@@ -1150,9 +1150,9 @@ public class GnollWarlord extends Mob {
 			} else {
 				//밀 곳이 없으면 짓누름 (방진은 그 자리에 멈춤)
 				if (foe( occ )){
-					int dmg = stronger() ? Random.NormalIntRange( 14, 20 ) : Random.NormalIntRange( 12, 18 );
+					//마비는 주지 않음 (끼인 채로 계속 짓눌리는 일이 없도록, 옆으로 빠져나갈 수 있게)
+					int dmg = stronger() ? Random.NormalIntRange( 10, 16 ) : Random.NormalIntRange( 9, 14 );
 					occ.damage( dmg, p );
-					if (occ.isAlive() && occ.buff( Paralysis.class ) == null) Buff.prolong( occ, Paralysis.class, 1f );
 					if (occ.sprite != null) occ.sprite.flash();
 					Sample.INSTANCE.play( Assets.Sounds.HIT_STRONG );
 					hurtHero( occ, 100, "wall_kill" );
