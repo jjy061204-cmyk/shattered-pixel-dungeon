@@ -2,6 +2,7 @@
  * Mirror Pixel Dungeon (Shattered Pixel Dungeon 모드)
  * 수정 광맥 꾸미기: 원작 광산 꾸미기에, 살아 있는 수정 광맥이 광산 전체를 뒤덮은 모습을 더함
  *  - 금맥 대신 통째로 수정인 수정맥 벽이 원작 금맥보다 자주, 옆으로 바닥을 마주한 벽에도 지나감
+ *  - 결정은 벽(수정맥)에 몰려 붙어 자라고, 벽에서 멀어질수록 드물어짐
  *  - 넓은 방 안쪽 모서리에 수정 기둥이 돋음 (원작 광산이 모서리를 바위로 메우는 것과 같은 조건이라 길을 막지 않음)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -112,15 +113,23 @@ public class CrystalVeinPainter extends CavesPainter {
 					if (map[i] != Terrain.EMPTY || level.traps.get(i) != null) continue;
 					switch (dist[i]) {
 						case 1:
+							//수정맥 바로 앞: 결정 무리가 벽에서 바닥으로 번져 나옴
 							if (Random.Int(10) < 3) map[i] = Terrain.GRASS;
+							else if (Random.Int(7) == 0) map[i] = Terrain.HIGH_GRASS;
 							else if (Random.Int(10) < 2) map[i] = Terrain.EMPTY_DECO;
 							break;
 						case 2:
 							if (Random.Int(10) < 2) map[i] = Terrain.GRASS;
-							else if (Random.Int(12) == 0) map[i] = Terrain.HIGH_GRASS;
 							break;
 						case 3:
-							if (Random.Int(10) == 0) map[i] = Terrain.GRASS;
+							if (Random.Int(12) == 0) map[i] = Terrain.GRASS;
+							break;
+						default:
+							//수정맥에서 먼 곳도 벽 밑동에는 가끔 작은 결정이 돋음 (방 한가운데엔 돋지 않음)
+							if (Random.Int(25) == 0 && (map[i - 1] == Terrain.WALL || map[i + 1] == Terrain.WALL
+									|| map[i - w] == Terrain.WALL || map[i + w] == Terrain.WALL)) {
+								map[i] = Terrain.GRASS;
+							}
 							break;
 					}
 				}

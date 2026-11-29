@@ -160,6 +160,7 @@ public class GnollEmpire {
 			case Terrain.REGION_DECO_ALT:return Messages.get( GnollEmpire.class, "scrap_name" );
 			case Terrain.WALL_DECO:      return Messages.get( GnollEmpire.class, "banner_wall_name" );
 			case Terrain.EMPTY_SP:       return Messages.get( GnollEmpire.class, "planks_name" );
+			case Terrain.BOOKSHELF:      return Messages.get( GnollEmpire.class, "hide_rack_name" );
 			default: return null;
 		}
 	}
@@ -172,6 +173,7 @@ public class GnollEmpire {
 			case Terrain.REGION_DECO:
 			case Terrain.REGION_DECO_ALT:return Messages.get( GnollEmpire.class, "scrap_desc" );
 			case Terrain.WALL_DECO:      return Messages.get( GnollEmpire.class, "banner_wall_desc" );
+			case Terrain.BOOKSHELF:      return Messages.get( GnollEmpire.class, "hide_rack_desc" );
 			default: return null;
 		}
 	}
