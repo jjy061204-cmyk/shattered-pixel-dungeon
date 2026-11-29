@@ -1,6 +1,6 @@
 /*
  * Mirror Pixel Dungeon (Shattered Pixel Dungeon 모드)
- * 놀 대족장 투기장의 전투 깃발 (원작 DM-300의 기둥과 같은 역할)
+ * 놀 대족장 투기장의 전투 깃발 (개편 뒤로는 투기장에 놓이지 않음, 예전 저장 파일용으로만 남김)
  *  - 평소에는 꽂혀 있기만 함. 대족장이 결집하면 깃발이 일어서고, 그 깃발이 서 있는 동안 대족장은 무적
  *  - 일어선 깃발 둘레 3칸의 놀은 공격력 +20%
  *  - 깃발을 부수면 결집이 풀림
@@ -118,11 +118,6 @@ public class WarBanner extends Mob {
 	public void die( Object cause ) {
 		super.die( cause );
 		Sample.INSTANCE.play( Assets.Sounds.TRAMPLE, 1f, 0.8f );
-		for (Mob m : Dungeon.level.mobs.toArray( new Mob[0] )){
-			if (m instanceof GnollWarlord){
-				((GnollWarlord) m).bannerFallen( this );
-			}
-		}
 	}
 
 	@Override

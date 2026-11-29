@@ -24,6 +24,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.CastleLight;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.VampireLord;
+import com.shatteredpixel.shatteredpixeldungeon.effects.Beam;
 import com.shatteredpixel.shatteredpixeldungeon.effects.CellEmitter;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Speck;
 import com.shatteredpixel.shatteredpixeldungeon.effects.particles.ShadowParticle;
@@ -57,30 +58,40 @@ public class VampireCastleBossLevel extends Level {
 		color2 = 0xc0303c;
 	}
 
-	private static final int W = 23;
+	private static final int W = 27;
 
 	//'#' 벽, 'w' 달빛 창이 난 벽, 'L' 화로, 'T' 옥좌, '_' 진홍 카펫, 'C' 관 제단, '~' 핏물, 'P' 군주의 석상, '<' 입구
+	//옥좌실 25x15 (원작 DM-300 방의 약 9할)
 	private static final String[] MAP = {
-			"#######################",
-			"#####w#####w#####w#####",
-			"#L.......__T__.......L#",
-			"#..P.....~~~~~.....P..#",
-			"#.........~~~.........#",
-			"#..P.......C.......P..#",
-			"#.........~~~.........#",
-			"#..P.....~~~~~.....P..#",
-			"#L...................L#",
-			"##########...##########",
-			"##########...##########",
-			"#########.....#########",
-			"#########..<..#########",
-			"#########.....#########",
-			"#######################"
+			"###########################",
+			"#####w####w#####w####w#####",
+			"#L.........__T__.........L#",
+			"#.........................#",
+			"#.........................#",
+			"#...P.................P...#",
+			"#.........................#",
+			"#............~............#",
+			"#...........~~~...........#",
+			"#L......P..~~C~~..P......L#",
+			"#...........~~~...........#",
+			"#............~............#",
+			"#.........................#",
+			"#...P.................P...#",
+			"#.........................#",
+			"#.........................#",
+			"#L.......................L#",
+			"############...############",
+			"############...############",
+			"############...############",
+			"###########.....###########",
+			"###########..<..###########",
+			"###########.....###########",
+			"###########################"
 	};
 
-	private static final int[] WINDOWS = { 5, 11, 17 };
-	private static final int ARENA_T = 2, ARENA_B = 8;
-	private static final int SEAL_ROW = 9;
+	private static final int[] WINDOWS = { 5, 10, 16, 21 };
+	public static final int ARENA_T = 2, ARENA_B = 16, ARENA_L = 1, ARENA_R = 25;
+	private static final int SEAL_ROW = 17, SEAL_L = 12, SEAL_R = 14;
 
 	private int throne = -1;
 	private int coffin = -1;
@@ -262,6 +273,27 @@ public class VampireCastleBossLevel extends Level {
 		if (l != null && light.lit) l.checkPull();
 	}
 
+	public int[] windows(){
+		return WINDOWS;
+	}
+
+	public boolean bloodMoonUp(){
+		return bloodMoon;
+	}
+
+	//핏빛 달의 혈광 줄기: 창에서 바닥까지 붉은 빛
+	public void bloodBeam( int x ){
+		if (x < ARENA_L || x > ARENA_R) return;
+		int top = x + width();
+		int bottom = x + ARENA_B * width();
+		boolean seen = false;
+		for (int y = ARENA_T; y <= ARENA_B; y++) seen |= heroFOV[x + y * width()];
+		if (!seen) return;
+		Beam beam = new Beam.LightRay( DungeonTilemap.tileCenterToWorld( top ), DungeonTilemap.raisedTileCenterToWorld( bottom ) );
+		beam.hardlight( 1f, 0.1f, 0.1f );
+		GameScene.effect( beam );
+	}
+
 	public void bloodMoon(){
 		bloodMoon = true;
 		GameScene.flash( 0x660000 );
@@ -276,7 +308,7 @@ public class VampireCastleBossLevel extends Level {
 		Statistics.qualifiedForBossChallengeBadge = true;
 
 		//입구 통로를 바위로 막음
-		for (int x = 10; x <= 12; x++){
+		for (int x = SEAL_L; x <= SEAL_R; x++){
 			int c = x + SEAL_ROW * width();
 			if (Actor.findChar( c ) != null) continue;
 			Heap heap = heaps.get( c );
@@ -296,7 +328,7 @@ public class VampireCastleBossLevel extends Level {
 	@Override
 	public void unseal() {
 		super.unseal();
-		for (int x = 10; x <= 12; x++){
+		for (int x = SEAL_L; x <= SEAL_R; x++){
 			int c = x + SEAL_ROW * width();
 			if (map[c] == Terrain.WALL){
 				set( c, Terrain.EMPTY );

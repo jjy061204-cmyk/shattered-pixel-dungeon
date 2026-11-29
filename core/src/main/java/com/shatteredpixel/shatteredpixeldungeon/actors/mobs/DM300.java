@@ -466,7 +466,7 @@ public class DM300 extends Mob {
 			GameScene.targetedCell(i, delay);
 		}
 		//don't want to overly punish players with slow move or attack speed
-		Buff.append(this, FallingRockBuff.class, delay).setRockPositions(rockCells);
+		Buff.append(this, rockBuffClass(), delay).setRockPositions(rockCells);
 
 	}
 
@@ -493,18 +493,27 @@ public class DM300 extends Mob {
 			}
 		}
 
-		int threshold;
-		if (Dungeon.isChallenged(Challenges.STRONGER_BOSSES)){
-			threshold = HT / 4 * (3 - pylonsActivated);
-		} else {
-			threshold = HT / 3 * (2 - pylonsActivated);
-		}
+		int threshold = chargeThreshold();
 
 		if (HP <= threshold && threshold > 0){
 			HP = threshold;
 			supercharge();
 		}
 
+	}
+
+	//모드: 과충전이 시작되는 체력 (수정 DM-300이 바꿔 씀)
+	protected int chargeThreshold(){
+		if (Dungeon.isChallenged(Challenges.STRONGER_BOSSES)){
+			return HT / 4 * (3 - pylonsActivated);
+		} else {
+			return HT / 3 * (2 - pylonsActivated);
+		}
+	}
+
+	//모드: 낙석 버프 (수정 DM-300은 떨어진 자리에 수정을 남김)
+	protected Class<? extends FallingRockBuff> rockBuffClass(){
+		return FallingRockBuff.class;
 	}
 
 	public int totalPylonsToActivate(){

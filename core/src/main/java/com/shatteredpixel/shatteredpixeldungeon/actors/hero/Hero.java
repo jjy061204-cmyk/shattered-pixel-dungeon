@@ -1399,6 +1399,19 @@ public class Hero extends Char {
 		if (Dungeon.level.adjacent(pos, action.dst)){
 			path = null;
 			//모드: 수정 광맥의 수정 기둥은 곡괭이 없이 내리쳐 깸 (두 번에 부서짐)
+			//모드: 수정 DM-300 방의 수정 덩어리도 두 번 내리쳐 깸
+			if (com.shatteredpixel.shatteredpixeldungeon.actors.mobs.CrystalCore.isCluster(action.dst)){
+				sprite.attack(action.dst, new Callback() {
+					@Override
+					public void call() {
+						com.shatteredpixel.shatteredpixeldungeon.actors.mobs.CrystalCore.hitCluster(action.dst);
+						Dungeon.observe();
+						spendAndNext(attackDelay());
+						ready();
+					}
+				});
+				return false;
+			}
 			if (com.shatteredpixel.shatteredpixeldungeon.levels.CrystalVeinLevel.isPillar(Dungeon.level.map[action.dst])
 					&& Dungeon.level instanceof com.shatteredpixel.shatteredpixeldungeon.levels.CrystalVeinLevel){
 				sprite.attack(action.dst, new Callback() {
@@ -2095,8 +2108,9 @@ public class Hero extends Char {
 			}
 
 		//TODO perhaps only trigger this if hero is already adjacent? reducing mistaps
-		} else if (Dungeon.level instanceof com.shatteredpixel.shatteredpixeldungeon.levels.CrystalVeinLevel
-				&& com.shatteredpixel.shatteredpixeldungeon.levels.CrystalVeinLevel.isPillar(Dungeon.level.map[cell])
+		} else if (((Dungeon.level instanceof com.shatteredpixel.shatteredpixeldungeon.levels.CrystalVeinLevel
+				&& com.shatteredpixel.shatteredpixeldungeon.levels.CrystalVeinLevel.isPillar(Dungeon.level.map[cell]))
+				|| com.shatteredpixel.shatteredpixeldungeon.actors.mobs.CrystalCore.isCluster(cell))
 				&& fieldOfView[cell]){
 
 			//모드: 수정 기둥을 누르면 다가가서 내리침

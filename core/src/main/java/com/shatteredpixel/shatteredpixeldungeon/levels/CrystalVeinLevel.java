@@ -148,7 +148,9 @@ public class CrystalVeinLevel extends CavesLevel {
 	}
 
 	public static boolean isVein(){
-		return Dungeon.level instanceof CrystalVeinLevel;
+		//수정 광맥 루트의 DM-300 방도 같은 그림 규칙 (수정맥 벽·번진 바닥·수정 기둥)
+		return Dungeon.level instanceof CrystalVeinLevel
+				|| (Dungeon.level instanceof CavesBossLevel && Routes.caves() == Routes.Caves.CRYSTAL_VEIN);
 	}
 
 	//수정 기둥 색: 원작 수정 채굴 퀘스트처럼 칸마다 푸른(절반)·초록·붉은 수정 중 하나, 모양도 둘 중 하나

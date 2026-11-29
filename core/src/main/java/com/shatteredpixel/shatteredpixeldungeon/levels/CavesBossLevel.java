@@ -95,6 +95,8 @@ public class CavesBossLevel extends Level {
 
 	@Override
 	public String tilesTex() {
+		//모드: 수정 광맥 루트에서는 수정 광맥 그림 (수정맥 벽·수정 덩어리)
+		if (Routes.caves() == Routes.Caves.CRYSTAL_VEIN) return Assets.Environment.TILES_CRYSTAL_VEIN;
 		return Assets.Environment.TILES_CAVES;
 	}
 
@@ -429,6 +431,11 @@ public class CavesBossLevel extends Level {
 
 	@Override
 	public String tileName( int tile ) {
+		//모드: 수정 광맥 루트 — 수정 덩어리·수정맥 벽·수정 기둥
+		if (tile == Terrain.MINE_CRYSTAL) return Messages.get(com.shatteredpixel.shatteredpixeldungeon.actors.mobs.CrystalCore.class, "cluster_name");
+		if (Routes.caves() == Routes.Caves.CRYSTAL_VEIN && (tile == Terrain.WALL_DECO || tile == Terrain.REGION_DECO || tile == Terrain.REGION_DECO_ALT)){
+			return Messages.get(CrystalVeinLevel.class, (tile == Terrain.WALL_DECO ? "wall_deco" : tile == Terrain.REGION_DECO ? "region_deco" : "region_deco_alt") + "_name");
+		}
 		switch (tile) {
 			case Terrain.GRASS:
 				return Messages.get(CavesLevel.class, "grass_name");
@@ -449,6 +456,10 @@ public class CavesBossLevel extends Level {
 
 	@Override
 	public String tileDesc( int tile ) {
+		if (tile == Terrain.MINE_CRYSTAL) return Messages.get(com.shatteredpixel.shatteredpixeldungeon.actors.mobs.CrystalCore.class, "cluster_desc");
+		if (Routes.caves() == Routes.Caves.CRYSTAL_VEIN && (tile == Terrain.WALL_DECO || tile == Terrain.REGION_DECO || tile == Terrain.REGION_DECO_ALT)){
+			return Messages.get(CrystalVeinLevel.class, (tile == Terrain.WALL_DECO ? "wall_deco" : tile == Terrain.REGION_DECO ? "region_deco" : "region_deco_alt") + "_desc");
+		}
 		switch (tile) {
 			case Terrain.WATER:
 				return super.tileDesc( tile ) + "\n\n" + Messages.get(CavesBossLevel.class, "water_desc");
