@@ -498,7 +498,7 @@ public class GnollEmpireBossLevel extends Level {
 		//바닥에 칠한 전쟁 문장과 흩어진 뼈·투창·핏자국
 		visuals.add( arenaImage( 0, 80, 112, 80, 13*S, 11*S ) );
 		for (int[] d : DECALS){
-			visuals.add( arenaImage( 112 + 16*d[2], 128, 16, 16, d[0]*S, d[1]*S ) );
+			visuals.add( arenaImage( 112 + 16*d[2], 144, 16, 16, d[0]*S, d[1]*S ) );
 		}
 
 		//내려가는 곳의 문턱 (3행, 몹 아래)
@@ -534,7 +534,7 @@ public class GnollEmpireBossLevel extends Level {
 		throneUp = arenaImage( bossDefeated ? 112 : 0, 64, 112, 16, THRONE_X*S, (THRONE_Y-1)*S );
 		wallVisuals.add( throneUp );
 		//입구 아치 (지나갈 때 머리 위로 지나가게 벽 위 층)
-		wallVisuals.add( arenaImage( 144, 80, 80, 40, 14*S, 21*S - 40 ) );
+		wallVisuals.add( arenaImage( 144, 80, 80, 60, 14*S, 21*S - 60 ) );
 		//내려가는 곳: 바위에 새긴 거대한 놀 해골, 그 입 안으로 이어진 돌계단
 		// 양옆 벽 기둥(0~1행)만 벽 위 층. 계단 칸과 그 위는 캐릭터 아래 층(addVisuals)이라 계단에 선 영웅을 가리지 않음
 		wallVisuals.add( arenaImage( 0, 160, 16, 32, 14*S, 0 ) );
