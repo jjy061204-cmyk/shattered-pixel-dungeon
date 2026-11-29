@@ -117,11 +117,14 @@ public class GnollEmpire {
 		}
 	}
 
-	//모닥불·용광로(특수 석상 칸)에 늘 타오르는 불꽃
+	//화로통(특수 석상 칸)과 횃불 기둥(석상 칸)에 늘 타오르는 불꽃
 	public static void addFireVisuals( Level level, Group group ){
 		for (int i = 0; i < level.length(); i++){
 			if (level.map[i] == Terrain.STATUE_SP){
-				group.add( new Brazier( i ) );
+				group.add( new Brazier( i, Terrain.STATUE_SP, -4, -10, 8, 6, 0.12f ) );
+			} else if (level.map[i] == Terrain.STATUE){
+				//횃불 기둥 꼭대기의 작은 불
+				group.add( new Brazier( i, Terrain.STATUE, -2, -17, 4, 3, 0.25f ) );
 			}
 		}
 	}
@@ -129,18 +132,20 @@ public class GnollEmpire {
 	private static class Brazier extends Emitter {
 
 		private final int pos;
+		private final int terrain;
 
-		Brazier( int pos ){
+		Brazier( int pos, int terrain, float dx, float dy, float w, float h, float interval ){
 			super();
 			this.pos = pos;
+			this.terrain = terrain;
 			PointF p = DungeonTilemap.tileCenterToWorld( pos );
-			pos( p.x - 4, p.y - 10, 8, 6 );
-			pour( FlameParticle.FACTORY, 0.12f );
+			pos( p.x + dx, p.y + dy, w, h );
+			pour( FlameParticle.FACTORY, interval );
 		}
 
 		@Override
 		public void update() {
-			if (Dungeon.level == null || pos >= Dungeon.level.length() || Dungeon.level.map[pos] != Terrain.STATUE_SP){
+			if (Dungeon.level == null || pos >= Dungeon.level.length() || Dungeon.level.map[pos] != terrain){
 				on = false;
 				killAndErase();
 				return;
