@@ -69,25 +69,19 @@ public class GnollEmpireBossLevel extends Level {
 			"############..,...,..############",
 			"############%.......%############",
 			"###############SSS###############",
-			"##===========##PPP##===========##",
-			"##=...........__T__...........=##",
-			"##=....,......_____......,....=##",
-			"##=.........,.......,.........=##",
-			"##=...%...................%...=##",
-			"#Gg...........,...,...........gG#",
-			"##=........%.........%........=##",
-			"##=.....f...............f.....=##",
-			"##=.,.......................,.=##",
-			"##=..............,............=##",
-			"##=..%.....................%..=##",
-			"##=......,.............,......=##",
-			"##=...........................=##",
-			"#Gg.....f...............f.....gG#",
-			"##=.............%.............=##",
-			"##=.......%...........%.......=##",
-			"##=...,...................,...=##",
-			"##=..........,.....,..........=##",
-			"##============#...#============##",
+			"#####========##PPP##========#####",
+			"#####=........__T__........=#####",
+			"#####=.,......_____......,.=#####",
+			"#####=...R..,.......,..R...=#####",
+			"####Gg.....................gG####",
+			"#####=.....................=#####",
+			"#####=,...................,=#####",
+			"#####=..R...............R..=#####",
+			"####Gg....,...........,....gG####",
+			"#####=..........,..........=#####",
+			"#####=.....RR.......RR.....=#####",
+			"#####=........,...,........=#####",
+			"#####=========#...#=========#####",
 			"################.################",
 			"################.################",
 			"##############.....##############",
@@ -96,8 +90,8 @@ public class GnollEmpireBossLevel extends Level {
 			"#################################"
 	};
 
-	//투기장 안쪽 (방책 안): 27x17
-	public static final int ARENA_L = 3, ARENA_R = 29, ARENA_T = 7, ARENA_B = 23;
+	//투기장 안쪽 (방책 안): 21x11, 'R' 바위 뭉치(시야·공격을 막는 엄폐물)
+	public static final int ARENA_L = 6, ARENA_R = 26, ARENA_T = 7, ARENA_B = 17;
 
 	private int throne = -1;
 	private int sealCell = -1;
@@ -154,7 +148,7 @@ public class GnollEmpireBossLevel extends Level {
 				char ch = row.charAt( x );
 				int t;
 				switch (ch){
-					case '#': t = Terrain.WALL; break;
+					case '#': case 'R': t = Terrain.WALL; break;
 					case '=': t = Terrain.BARRICADE; break;
 					case ',': t = Terrain.EMPTY_DECO; break;
 					case '_': t = Terrain.EMPTY_SP; break;
@@ -175,7 +169,7 @@ public class GnollEmpireBossLevel extends Level {
 		}
 
 		//입구 바로 위 통로 칸: 싸움이 시작되면 바위로 막힘
-		sealCell = 16 + 25 * W;
+		sealCell = 16 + 19 * W;
 
 		transitions.add( new LevelTransition( this, entrance, LevelTransition.Type.REGULAR_ENTRANCE ) );
 		//출구: 3x2 계단 어디를 밟아도 내려감
@@ -370,6 +364,11 @@ public class GnollEmpireBossLevel extends Level {
 		return throne;
 	}
 
+	//대족장이 땅속을 파고드는 동안 머무는 칸 (투기장에서 보이지 않는 깊은 바위 속)
+	public int burrowCell(){
+		return 1 + 23 * width();
+	}
+
 	//방책 전부에 불을 붙임 (최후의 함성)
 	public void ignitePalisades(){
 		for (int i = 0; i < length(); i++){
@@ -521,10 +520,10 @@ public class GnollEmpireBossLevel extends Level {
 
 	private static final int THRONE_X = 13, THRONE_Y = 6;
 	private static final int[][] DECALS = {
-			{6,9,0}, {25,13,1}, {7,20,2}, {27,18,3}, {21,22,4}, {4,13,5}, {12,18,6}, {20,9,0}, {11,23,3}, {24,8,6}, {18,20,5}, {5,22,1}
+			{7,9,0}, {25,11,1}, {7,16,2}, {25,15,3}, {19,16,4}, {10,11,5}, {13,15,6}, {21,10,0}, {9,17,3}, {23,17,6}
 	};
 	//성문 틈 (x, y) : 해골 기둥은 그 위 방책 두 칸에 세움
-	private static final int[][] GATE_GAPS = { {2,11}, {2,19}, {30,11}, {30,19} };
+	private static final int[][] GATE_GAPS = { {5,10}, {5,14}, {27,10}, {27,14} };
 
 	private com.watabou.noosa.Image throneLow, throneUp;
 	private final java.util.HashMap<Integer, com.watabou.noosa.Image> gatePosts = new java.util.HashMap<>();
@@ -542,7 +541,7 @@ public class GnollEmpireBossLevel extends Level {
 		int S = com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonTilemap.SIZE;
 
 		//바닥에 칠한 전쟁 문장과 흩어진 뼈·투창·핏자국
-		visuals.add( arenaImage( 0, 80, 112, 80, 13*S, 13*S ) );
+		visuals.add( arenaImage( 0, 80, 112, 80, 13*S, 10*S ) );
 		for (int[] d : DECALS){
 			visuals.add( arenaImage( 112 + 16*d[2], 144, 16, 16, d[0]*S, d[1]*S ) );
 		}
@@ -580,7 +579,7 @@ public class GnollEmpireBossLevel extends Level {
 		throneUp = arenaImage( bossDefeated ? 112 : 0, 64, 112, 16, THRONE_X*S, (THRONE_Y-1)*S );
 		wallVisuals.add( throneUp );
 		//입구 아치 (지나갈 때 머리 위로 지나가게 벽 위 층)
-		wallVisuals.add( arenaImage( 144, 80, 80, 60, 14*S, 25*S - 60 ) );
+		wallVisuals.add( arenaImage( 144, 80, 80, 60, 14*S, 19*S - 60 ) );
 		//내려가는 곳: 바위에 새긴 거대한 놀 해골, 그 입 안으로 이어진 돌계단
 		// 양옆 벽 기둥(0~1행)만 벽 위 층. 계단 칸과 그 위는 캐릭터 아래 층(addVisuals)이라 계단에 선 영웅을 가리지 않음
 		wallVisuals.add( arenaImage( 0, 160, 16, 32, 14*S, 0 ) );

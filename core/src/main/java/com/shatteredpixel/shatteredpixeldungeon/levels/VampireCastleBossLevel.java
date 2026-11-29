@@ -58,40 +58,37 @@ public class VampireCastleBossLevel extends Level {
 		color2 = 0xc0303c;
 	}
 
-	private static final int W = 27;
+	private static final int W = 23;
 
-	//'#' 벽, 'w' 달빛 창이 난 벽, 'L' 화로, 'T' 옥좌, '_' 진홍 카펫, 'C' 관 제단, '~' 핏물, 'P' 군주의 석상, '<' 입구
-	//옥좌실 25x15 (원작 DM-300 방의 약 9할)
+	//'#' 벽, 'w' 달빛 창이 난 벽, 'L' 화로, 'T' 옥좌, '_' 진홍 카펫, 'C' 관 제단, '~' 핏물 웅덩이, 'K' 세워 둔 관(시야·공격을 막는 엄폐물), '<' 입구
+	//옥좌실 21x12. 화로는 관 제단 둘레 여섯 칸 거리에 고리 모양으로
 	private static final String[] MAP = {
-			"###########################",
-			"#####w####w#####w####w#####",
-			"#L.........__T__.........L#",
-			"#.........................#",
-			"#.........................#",
-			"#...P.................P...#",
-			"#.........................#",
-			"#............~............#",
-			"#...........~~~...........#",
-			"#L......P..~~C~~..P......L#",
-			"#...........~~~...........#",
-			"#............~............#",
-			"#.........................#",
-			"#...P.................P...#",
-			"#.........................#",
-			"#.........................#",
-			"#L.......................L#",
-			"############...############",
-			"############...############",
-			"############...############",
-			"###########.....###########",
-			"###########..<..###########",
-			"###########.....###########",
-			"###########################"
+			"#######################",
+			"#####w#####w#####w#####",
+			"#........__T__........#",
+			"#.....................#",
+			"#....L..K.....K..L....#",
+			"#..........~..........#",
+			"#...~.............~...#",
+			"#..........~..........#",
+			"#..L...K..~C~..K...L..#",
+			"#..........~..........#",
+			"#...~.............~...#",
+			"#.........~.~.........#",
+			"#....L..K.....K..L....#",
+			"#.....................#",
+			"##########...##########",
+			"##########...##########",
+			"##########...##########",
+			"#########.....#########",
+			"#########..<..#########",
+			"#########.....#########",
+			"#######################"
 	};
 
-	private static final int[] WINDOWS = { 5, 10, 16, 21 };
-	public static final int ARENA_T = 2, ARENA_B = 16, ARENA_L = 1, ARENA_R = 25;
-	private static final int SEAL_ROW = 17, SEAL_L = 12, SEAL_R = 14;
+	private static final int[] WINDOWS = { 5, 11, 17 };
+	public static final int ARENA_T = 2, ARENA_B = 13, ARENA_L = 1, ARENA_R = 21;
+	private static final int SEAL_ROW = 14, SEAL_L = 10, SEAL_R = 12;
 
 	private int throne = -1;
 	private int coffin = -1;
@@ -154,6 +151,7 @@ public class VampireCastleBossLevel extends Level {
 					case 'C': t = Terrain.EMPTY_SP; coffin = cell; break;
 					case '~': t = Terrain.WATER; break;
 					case 'P': t = Terrain.STATUE_SP; break;
+					case 'K': t = Terrain.CUSTOM_DECO; break;
 					case '_': t = Terrain.EMPTY_SP; break;
 					case '<': t = Terrain.ENTRANCE; entrance = cell; break;
 					case '.': default: t = Terrain.EMPTY; break;
@@ -165,6 +163,24 @@ public class VampireCastleBossLevel extends Level {
 		transitions.add( new LevelTransition( this, entrance, LevelTransition.Type.REGULAR_ENTRANCE ) );
 		feeling = Feeling.NONE;
 		return true;
+	}
+
+	//세워 둔 관은 시야와 공격을 막는 벽
+	@Override
+	public void buildFlagMaps() {
+		super.buildFlagMaps();
+		for (int i = 0; i < length(); i++){
+			if (map[i] == Terrain.CUSTOM_DECO) losBlocking[i] = true;
+		}
+	}
+
+	//핏물 웅덩이 (피 분신이 솟아나는 곳)
+	public ArrayList<Integer> bloodPools(){
+		ArrayList<Integer> out = new ArrayList<>();
+		for (int i = 0; i < length(); i++){
+			if (map[i] == Terrain.WATER && inArena( i )) out.add( i );
+		}
+		return out;
 	}
 
 	public int coffinCell(){
@@ -406,6 +422,11 @@ public class VampireCastleBossLevel extends Level {
 			}
 		}
 
+		//세워 둔 관 (엄폐물)
+		for (int i = 0; i < length(); i++){
+			if (map[i] == Terrain.CUSTOM_DECO) visuals.add( place( VampireCastleSprites.tile( 8 ), i ) );
+		}
+
 		//옥좌와 군주의 관
 		visuals.add( place( VampireCastleSprites.tile( 20 ), throne ) );
 		Image c = new Image( VampireCastleSprites.tile( 16 ) ){
@@ -449,6 +470,7 @@ public class VampireCastleBossLevel extends Level {
 			case Terrain.EMPTY_SP: return Messages.get( this, "dais_name" );
 			case Terrain.EMPTY_DECO: return Messages.get( VampireCastleLevel.class, "castle_floor_deco_name" );
 			case Terrain.STATUE_SP:return Messages.get( this, "statue_name" );
+			case Terrain.CUSTOM_DECO: return Messages.get( this, "coffin_name" );
 			case Terrain.WALL:     return Messages.get( this, "wall_name" );
 		}
 		String n = VampireCastle.tileName( tile );
@@ -461,6 +483,7 @@ public class VampireCastleBossLevel extends Level {
 			case Terrain.EMPTY_SP: return Messages.get( this, "dais_desc" );
 			case Terrain.EMPTY_DECO: return Messages.get( VampireCastleLevel.class, "castle_floor_deco_desc" );
 			case Terrain.STATUE_SP:return Messages.get( this, "statue_desc" );
+			case Terrain.CUSTOM_DECO: return Messages.get( this, "coffin_desc" );
 			case Terrain.WALL:     return Messages.get( this, "wall_desc" );
 			case Terrain.EXIT:     return Messages.get( this, "exit_desc" );
 		}

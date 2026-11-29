@@ -1,14 +1,18 @@
 /*
  * Mirror Pixel Dungeon (Shattered Pixel Dungeon 모드)
- * 흡혈귀의 성 보스: 흡혈 군주 (15층 옥좌실 25x15). 체력·전리품·보스 점수는 DM-300과 같음
+ * 흡혈귀의 성 보스: 흡혈 군주 (15층 옥좌실 21x12). 체력·전리품·보스 점수는 DM-300과 같음
  *  빛 규칙: 화로·달빛 칸에서는 어둠 속 회복과 흡혈이 막히고, 빛 속에서 받는 피해가 25% 늘어남
- *  1단계: 근접 흡혈, 세 갈래 피의 화살, 박쥐 떼 돌진(영웅을 꿰뚫는 직선 예고, 어두운 칸에서 맞힌 만큼 흡혈,
- *         밝은 칸을 가로지르면 박쥐가 타서 군주가 다침)
+ *  옥좌실 곳곳의 세워 둔 관은 시야와 공격을 막고, 핏물 웅덩이에서는 피 분신이 솟아남
+ *  모든 공격은 미리 표시되어 피할 수 있음 (피할 수 없는 원거리 탄은 없음)
+ *  1단계: 근접 흡혈, 혈검 베기(앞쪽 부채꼴 2칸 1턴 예고), 박쥐 떼 돌진(영웅을 꿰뚫는 직선 예고, 밝은 칸을 지나면 박쥐가 탐),
+ *         안개 추적(멀리 떨어지거나 관 뒤로 숨으면 안개가 되어 영웅 곁 어두운 칸에 다시 모임, 1턴 예고)
  *  전환 '그림자 군단' (66%, 도전 75·50%): 똑같은 그림자 셋(도전 다섯)과 흩어짐. 화로가 모두 꺼짐
  *         가짜는 한 대에 흩어지고 빛에 들어서면 타 사라짐. 진짜는 빛 속에서만 다침 → 빛 속에서 맞히면 붙들림(2턴)
- *  2단계: 피의 사슬, 박쥐 떼 돌진, 곁의 화로를 끔, 가끔 그림자 미끼와 자리를 바꿈
+ *  2단계: 피 분신 — 영웅 가까운 핏물 웅덩이에서 군주의 거울상이 솟아남(1턴 예고). 군주가 혈검을 휘두르면 함께 휘두름.
+ *         한 대에 흩어지고 빛에 들어서면 증발, 10턴 뒤 사라짐
  *  전환 '핏빛 달' (33%, 도전 25%): 관 속으로 숨어 무적. 화로 3개(도전 4개)를 켜면 끌려 나옴. 창의 혈광이 옆으로 쓸기 시작
- *  3단계: 혈광 쓸기(창 네 줄기가 한 칸씩 옆으로, 1턴 예고, 도전은 양쪽으로), 화로가 하나씩 꺼짐, 어둠 속 회복 2배
+ *  3단계: 혈광 쓸기(창 세 줄기가 한 칸씩 옆으로, 1턴 예고, 도전은 양쪽으로), 화로가 하나씩 꺼짐, 어둠 속 회복 2배,
+ *         피 분신과 혈검이 잦아짐
  *  영웅이 뱀파이어면 등장·패배 대사만 다름
  *
  * This program is free software: you can redistribute it and/or modify
@@ -83,10 +87,16 @@ public class VampireLord extends Mob {
 	public boolean misted = false;    //핏빛 달 의식 (관 속)
 	public boolean moonPhase = false; //3단계 핏빛 달
 
-	private int boltCD = 2;
+	private int slashCD = 1;
 	private int dashCD = 4;
-	private int chainCD = 4;
-	private int decoyCD = 10;
+	private int mistCD = 3;
+	private int reflectCD = 4;
+	private int lostTurns = 0;
+
+	private int[] slashCells = null;  //예고한 혈검 부채꼴
+	private int mistDest = -1;        //안개가 다시 모일 칸
+	public boolean travelMist = false;
+	private int[] poolsPending = null; //피 분신이 솟을 웅덩이
 	private int legionTicks = 0;
 	private int moonTimer = 6;
 
@@ -98,7 +108,7 @@ public class VampireLord extends Mob {
 	private int sweepDir = 1;
 	private int[] sweepCols = null;
 
-	private boolean dashWarned, legionWarned, sweepWarned, shadeWarned;
+	private boolean dashWarned, legionWarned, sweepWarned, shadeWarned, slashWarned, mistWarned, reflectWarned;
 
 	private static boolean stronger(){
 		return Dungeon.isChallenged( Challenges.STRONGER_BOSSES );
@@ -195,114 +205,240 @@ public class VampireLord extends Mob {
 		}
 
 		if (dash != null) return doDash();
+		if (mistDest != -1) return reform();
+		if (slashCells != null) return doSlash();
+		if (poolsPending != null) return raiseReflections();
 
-		if (boltCD > 0) boltCD--;
+		if (slashCD > 0) slashCD--;
 		if (dashCD > 0) dashCD--;
-		if (chainCD > 0) chainCD--;
-		if (decoyCD > 0) decoyCD--;
+		if (mistCD > 0) mistCD--;
+		if (reflectCD > 0) reflectCD--;
 
 		//그림자 군단 동안에는 그림자들과 똑같이 쫓아오기만 함
-		if (!legion && state == HUNTING && enemy != null && enemy.isAlive()){
-			boolean adjacent = Dungeon.level.adjacent( pos, enemy.pos );
-			int dist = Dungeon.level.distance( pos, enemy.pos );
-			boolean los = new Ballistica( pos, enemy.pos, Ballistica.MAGIC_BOLT ).collisionPos == enemy.pos;
+		Char h = Dungeon.hero;
+		if (!legion && state == HUNTING && h.isAlive()){
+			int dist = Dungeon.level.distance( pos, h.pos );
+			boolean seen = fieldOfView != null && fieldOfView.length == Dungeon.level.length() && fieldOfView[h.pos];
+			lostTurns = seen ? 0 : lostTurns + 1;
 
-			//2단계부터: 곁의 화로를 끔 (영웅과 붙어 있지 않을 때)
-			if (phase() >= 2 && !adjacent && Random.Int( 3 ) == 0){
-				for (Mob m : Dungeon.level.mobs){
-					if (m instanceof CastleLight && !(m instanceof Chandelier) && ((CastleLight) m).lit
-							&& !((CastleLight) m).permanent && Dungeon.level.adjacent( pos, m.pos )){
-						if (sprite != null) sprite.turnTo( pos, m.pos );
-						((CastleLight) m).snuff( this );
-						spend( TICK );
-						return true;
-					}
+			//안개 추적: 멀리 떨어지거나 관 뒤로 숨으면 안개가 되어 곁으로
+			if (mistCD <= 0 && (dist > 5 || lostTurns >= 2)){
+				if (aimMist( h )) return true;
+			}
+
+			//2단계부터: 핏물 웅덩이에서 피 분신
+			if (phase() >= 2 && reflectCD <= 0){
+				if (aimReflections( h )) return true;
+			}
+
+			if (seen){
+				//혈검 베기 (앞쪽 부채꼴 2칸)
+				if (slashCD <= 0 && dist <= 2){
+					aimSlash( h );
+					return true;
 				}
-			}
-
-			//2단계부터: 피의 사슬 (밝은 칸에 들어서면 끊김)
-			if (phase() >= 2 && chainCD <= 0 && los && enemy == Dungeon.hero && dist <= 4
-					&& !VampireCastle.isLit( enemy.pos ) && enemy.buff( BloodChain.class ) == null){
-				chainCD = moonPhase ? 10 : 8;
-				BloodChain c = Buff.affect( enemy, BloodChain.class );
-				c.lord = id();
-				c.left = 6;
-				tether( enemy );
-				if (Dungeon.level.heroFOV[pos]) Sample.INSTANCE.play( Assets.Sounds.CHAINS );
-				GLog.w( Messages.get( this, "chain" ) );
-				spend( TICK );
-				return true;
-			}
-
-			//박쥐 떼 돌진
-			if (dashCD <= 0 && dist >= 2 && dist <= 7 && aimDash( enemy )) return true;
-
-			//2단계: 그림자 미끼
-			if (phase() == 2 && decoyCD <= 0){
-				spawnShades( stronger() ? 3 : 2, true );
-				decoyCD = stronger() ? 10 : 12;
-				spend( TICK );
-				return true;
-			}
-
-			//세 갈래 피의 화살
-			if (!adjacent && los && boltCD <= 0){
-				boltCD = 4;
-				return volley( enemy );
+				//박쥐 떼 돌진
+				if (dashCD <= 0 && dist >= 3 && dist <= 6 && aimDash( h )) return true;
 			}
 		}
 
 		return super.act();
 	}
 
-	// ── 세 갈래 피의 화살 ──
+	// ── 혈검 베기: 앞쪽 부채꼴 2칸 ──
 
-	private boolean volley( Char target ){
+	public static ArrayList<Integer> slashCone( int from, int toward, boolean wide ){
+		ArrayList<Integer> out = new ArrayList<>();
 		int w = Dungeon.level.width();
-		int dx = Integer.signum( target.pos % w - pos % w );
-		int dy = Integer.signum( target.pos / w - pos / w );
-		ArrayList<Integer> aims = new ArrayList<>();
-		aims.add( target.pos );
-		int[] sides = { target.pos + (-dy) + dx * w, target.pos + dy - dx * w };
-		for (int s : sides){
-			if (s >= 0 && s < Dungeon.level.length() && !Dungeon.level.solid[s] && s != pos && !aims.contains( s )) aims.add( s );
-		}
-
-		spend( TICK );
-		if (sprite != null && (sprite.visible || target.sprite.visible)){
-			sprite.turnTo( pos, target.pos );
-			if (sprite instanceof VampireCastleSprites.VampireLord) ((VampireCastleSprites.VampireLord) sprite).cast( target.pos );
-			Sample.INSTANCE.play( Assets.Sounds.ZAP );
-			final int[] left = { aims.size() };
-			for (int a : aims){
-				final int land = new Ballistica( pos, a, Ballistica.MAGIC_BOLT ).collisionPos;
-				((VampireCastleSprites.VampireLord) sprite).bolt( land, new Callback() {
-					@Override
-					public void call() {
-						boltHit( land );
-						if (--left[0] == 0) next();
-					}
-				} );
+		int fx = from % w, fy = from / w;
+		float tx = toward % w - fx, ty = toward / w - fy;
+		float tl = (float)Math.sqrt( tx*tx + ty*ty );
+		if (tl == 0) return out;
+		float minDot = wide ? 0.35f : 0.6f;
+		for (int dy = -2; dy <= 2; dy++){
+			for (int dx = -2; dx <= 2; dx++){
+				if (dx == 0 && dy == 0) continue;
+				int c = from + dx + dy * w;
+				if (c < 0 || c >= Dungeon.level.length() || Dungeon.level.solid[c]) continue;
+				float l = (float)Math.sqrt( dx*dx + dy*dy );
+				if ((dx*tx + dy*ty) / (l*tl) < minDot) continue;
+				//관·벽 너머로는 닿지 않음
+				if (new Ballistica( from, c, Ballistica.STOP_SOLID ).collisionPos != c) continue;
+				out.add( c );
 			}
-			return false;
-		} else {
-			for (int a : aims){
-				boltHit( new Ballistica( pos, a, Ballistica.MAGIC_BOLT ).collisionPos );
-			}
-			return true;
 		}
+		return out;
 	}
 
-	private void boltHit( int cell ){
-		Char ch = Actor.findChar( cell );
-		if (!foe( ch )) return;
-		if (hit( this, ch, true )){
-			int dmg = Random.NormalIntRange( 5, 10 );
+	private void aimSlash( Char target ){
+		ArrayList<Integer> cells = slashCone( pos, target.pos, stronger() );
+		slashCells = new int[cells.size()];
+		for (int i = 0; i < slashCells.length; i++){
+			slashCells[i] = cells.get( i );
+			GameScene.targetedCell( slashCells[i], 1f );
+		}
+		if (sprite != null){
+			sprite.turnTo( pos, target.pos );
+			sprite.showStatus( CharSprite.WARNING, Messages.get( this, "slash" ) );
+			sprite.emitter().burst( BloodParticle.BURST, 6 );
+		}
+		Sample.INSTANCE.play( Assets.Sounds.HIT_SLASH, 0.6f, 0.7f );
+		if (!slashWarned && Dungeon.level.heroFOV[pos]){
+			slashWarned = true;
+			GLog.w( Messages.get( this, "slash_warn" ) );
+		}
+		//피 분신도 함께 휘두름
+		for (Mob m : Dungeon.level.mobs){
+			if (m instanceof BloodReflection && m.isAlive()) ((BloodReflection) m).mirrorSlash( target.pos );
+		}
+		Dungeon.hero.interrupt();
+		spend( 1f );
+	}
+
+	private boolean doSlash(){
+		final int[] cells = slashCells;
+		slashCells = null;
+		slashCD = moonPhase ? 2 : 3;
+		spend( attackDelay() );
+		if (sprite != null && cells.length > 0){
+			sprite.attack( cells[0] );
+		}
+		Sample.INSTANCE.play( Assets.Sounds.HIT_SLASH );
+		int drained = 0;
+		for (int c : cells){
+			if (Dungeon.level.heroFOV[c]) CellEmitter.get( c ).burst( BloodParticle.BURST, 3 );
+			Char ch = Actor.findChar( c );
+			if (!foe( ch )) continue;
+			int dmg = stronger() ? Random.NormalIntRange( 16, 24 ) : Random.NormalIntRange( 14, 22 );
+			dmg = Math.max( 1, dmg - ch.drRoll() );
 			ch.damage( dmg, this );
-			if (ch.sprite != null && ch.sprite.visible) ch.sprite.emitter().burst( BloodParticle.BURST, 6 );
-			hurtHero( ch, "bolt_kill" );
-		} else if (ch.sprite != null){
-			ch.sprite.showStatus( CharSprite.NEUTRAL, ch.defenseVerb() );
+			if (ch.sprite != null) ch.sprite.flash();
+			if (!VampireCastle.isLit( pos )) drained += dmg / 2;
+			hurtHero( ch, "slash_kill" );
+		}
+		int heal = Math.min( VampireCastle.enemyDrain( drained ), HT - HP );
+		if (heal > 0){
+			HP += heal;
+			if (sprite != null) sprite.showStatusWithIcon( CharSprite.POSITIVE, Integer.toString( heal ), FloatingText.HEALING );
+		}
+		return true;
+	}
+
+	// ── 안개 추적: 멀어지면 안개가 되어 영웅 곁 어두운 칸에 다시 모임 ──
+
+	private boolean aimMist( Char target ){
+		int dest = -1;
+		ArrayList<Integer> near = new ArrayList<>();
+		for (int n : PathFinder.NEIGHBOURS8){
+			int c = target.pos + n;
+			if (Dungeon.level.passable[c] && !Dungeon.level.solid[c] && Actor.findChar( c ) == null && !VampireCastle.isLit( c )) near.add( c );
+		}
+		if (!near.isEmpty()){
+			dest = Random.element( near );
+		} else {
+			ArrayList<Integer> far = darkCells( target.pos, 2, 3 );
+			if (!far.isEmpty()) dest = far.get( 0 );
+		}
+		if (dest == -1) return false;
+
+		mistDest = dest;
+		travelMist = true;
+		GameScene.targetedCell( dest, 1f );
+		if (Dungeon.level.heroFOV[dest]) CellEmitter.get( dest ).burst( ShadowParticle.CURSE, 6 );
+		if (Dungeon.level.heroFOV[pos]) CellEmitter.get( pos ).burst( Speck.factory( Speck.SMOKE ), 8 );
+		if (sprite instanceof VampireCastleSprites.VampireLord) ((VampireCastleSprites.VampireLord) sprite).mist( true );
+		Sample.INSTANCE.play( Assets.Sounds.GHOST, 0.8f, 1.2f );
+		if (!mistWarned){
+			mistWarned = true;
+			GLog.w( Messages.get( this, "mist_warn" ) );
+		}
+		Dungeon.hero.interrupt();
+		spend( 1f );
+		return true;
+	}
+
+	private boolean reform(){
+		final int aimed = mistDest;
+		int dest = aimed;
+		mistDest = -1;
+		travelMist = false;
+		mistCD = moonPhase ? 5 : 6;
+		lostTurns = 0;
+		if (Actor.findChar( dest ) != null || Dungeon.level.solid[dest]){
+			dest = -1;
+			for (int n : PathFinder.NEIGHBOURS8){
+				int c = aimed + n;
+				if (c >= 0 && c < Dungeon.level.length() && Dungeon.level.passable[c] && Actor.findChar( c ) == null){
+					dest = c;
+					break;
+				}
+			}
+		}
+		if (dest != -1) blinkTo( dest );
+		if (sprite instanceof VampireCastleSprites.VampireLord) ((VampireCastleSprites.VampireLord) sprite).mist( false );
+		//다시 모이자마자 혈검을 바로 쓰지는 않음
+		slashCD = Math.max( slashCD, 1 );
+		spend( TICK );
+		return true;
+	}
+
+	// ── 피 분신: 핏물 웅덩이에서 솟아나는 군주의 거울상 ──
+
+	private int reflectionsAlive(){
+		int n = 0;
+		for (Mob m : Dungeon.level.mobs) if (m instanceof BloodReflection && m.isAlive()) n++;
+		return n;
+	}
+
+	private boolean aimReflections( Char target ){
+		VampireCastleBossLevel h = hall();
+		if (h == null) return false;
+		int want = Math.min( stronger() ? 3 : 2, 4 - reflectionsAlive() );
+		reflectCD = moonPhase ? (stronger() ? 4 : 5) : (stronger() ? 6 : 7);
+		if (want <= 0) return false;
+		ArrayList<Integer> pools = new ArrayList<>();
+		for (int c : h.bloodPools()){
+			int d = Dungeon.level.distance( c, target.pos );
+			if (d >= 2 && d <= 6 && Actor.findChar( c ) == null && !VampireCastle.isLit( c )) pools.add( c );
+		}
+		if (pools.isEmpty()) return false;
+		java.util.Collections.sort( pools, ( a, b ) -> Dungeon.level.distance( a, target.pos ) - Dungeon.level.distance( b, target.pos ) );
+		int n = Math.min( want, pools.size() );
+		poolsPending = new int[n];
+		for (int i = 0; i < n; i++){
+			poolsPending[i] = pools.get( i );
+			GameScene.targetedCell( poolsPending[i], 1f );
+			if (Dungeon.level.heroFOV[poolsPending[i]]) CellEmitter.get( poolsPending[i] ).burst( BloodParticle.BURST, 8 );
+		}
+		if (sprite != null) sprite.showStatus( CharSprite.WARNING, Messages.get( this, "reflect" ) );
+		Sample.INSTANCE.play( Assets.Sounds.GHOST, 0.7f, 0.8f );
+		if (!reflectWarned){
+			reflectWarned = true;
+			GLog.w( Messages.get( this, "reflect_hint" ) );
+		}
+		spend( 1f );
+		return true;
+	}
+
+	private boolean raiseReflections(){
+		int[] pools = poolsPending;
+		poolsPending = null;
+		for (int c : pools){
+			if (Actor.findChar( c ) != null) continue;
+			BloodReflection r = new BloodReflection();
+			r.pos = c;
+			GameScene.add( r );
+			Dungeon.level.occupyCell( r );
+			if (Dungeon.level.heroFOV[c]) CellEmitter.get( c ).burst( BloodParticle.BURST, 10 );
+		}
+		Sample.INSTANCE.play( Assets.Sounds.GHOST );
+		spend( TICK );
+		return true;
+	}
+
+	private void clearReflections(){
+		for (Mob m : Dungeon.level.mobs.toArray( new Mob[0] )){
+			if (m instanceof BloodReflection) ((BloodReflection) m).dissolve();
 		}
 	}
 
@@ -472,7 +608,7 @@ public class VampireLord extends Mob {
 
 	@Override
 	public boolean isInvulnerable( Class effect ) {
-		if (misted) return true;
+		if (misted || travelMist) return true;
 		if (legion && !VampireCastle.isLit( pos )) return true;
 		return super.isInvulnerable( effect );
 	}
@@ -480,6 +616,16 @@ public class VampireLord extends Mob {
 	private void shift(){
 		shiftsDone++;
 		dash = null;
+		slashCells = null;
+		poolsPending = null;
+		if (travelMist){
+			travelMist = false;
+			int d = mistDest;
+			mistDest = -1;
+			if (d != -1 && Actor.findChar( d ) == null) blinkTo( d );
+			if (sprite instanceof VampireCastleSprites.VampireLord) ((VampireCastleSprites.VampireLord) sprite).mist( false );
+		}
+		clearReflections();
 		for (BloodChain c : Dungeon.hero.buffs( BloodChain.class )) c.detach();
 		if (shiftsDone >= totalShifts()) startBloodMoon();
 		else startLegion();
@@ -577,10 +723,10 @@ public class VampireLord extends Mob {
 		legion = false;
 		legionTicks = 0;
 		clearShades();
-		boltCD = 2;
+		slashCD = 1;
 		dashCD = 3;
-		chainCD = 2;
-		decoyCD = 12;
+		mistCD = 2;
+		reflectCD = 3;
 		if (caught){
 			Buff.prolong( this, Paralysis.class, 2f );
 			if (sprite != null) CellEmitter.get( pos ).burst( Speck.factory( Speck.LIGHT ), 8 );
@@ -621,7 +767,7 @@ public class VampireLord extends Mob {
 
 		snuffAll();
 		if (lvl != null) lvl.bloodMoon();
-		sweepTimer = 2;
+		sweepTimer = 3;
 		sweepStep = 0;
 		BossHealthBar.bleed( true );
 
@@ -654,12 +800,13 @@ public class VampireLord extends Mob {
 		Buff.prolong( this, Paralysis.class, 2f );
 		yell( Messages.get( this, "pulled" ) );
 
-		moonTimer = stronger() ? 4 : 6;
+		moonTimer = stronger() ? 5 : 7;
 		NightBlood nb = buff( NightBlood.class );
 		if (nb != null) nb.power = 2;
 		dashCD = 2;
-		boltCD = 2;
-		chainCD = 4;
+		slashCD = 1;
+		mistCD = 2;
+		reflectCD = 3;
 		GLog.n( Messages.get( this, "blood_moon" ) );
 	}
 
@@ -680,7 +827,7 @@ public class VampireLord extends Mob {
 		if (misted || moonPhase) sweepTick();
 
 		if (moonPhase && --moonTimer <= 0){
-			moonTimer = stronger() ? 4 : 6;
+			moonTimer = stronger() ? 5 : 7;
 			ArrayList<CastleLight> litOnes = new ArrayList<>();
 			for (Mob m : Dungeon.level.mobs){
 				if (m instanceof CastleLight && ((CastleLight) m).lit && !((CastleLight) m).permanent) litOnes.add( (CastleLight) m );
@@ -700,7 +847,7 @@ public class VampireLord extends Mob {
 		if (sweepStep > 0){
 			if (sweepStep >= 3){
 				sweepStep = 0;
-				sweepTimer = stronger() ? 3 : 4;
+				sweepTimer = stronger() ? 4 : 6;
 				return;
 			}
 			sweepStep++;
@@ -771,7 +918,7 @@ public class VampireLord extends Mob {
 	@Override
 	public void updateSpriteState() {
 		super.updateSpriteState();
-		if (misted && sprite instanceof VampireCastleSprites.VampireLord){
+		if ((misted || travelMist) && sprite instanceof VampireCastleSprites.VampireLord){
 			((VampireCastleSprites.VampireLord) sprite).setMisted( true );
 		}
 	}
@@ -786,6 +933,7 @@ public class VampireLord extends Mob {
 		GameScene.bossSlain();
 
 		clearShades();
+		clearReflections();
 		for (Mob m : Dungeon.level.mobs.toArray( new Mob[0] )){
 			if (m instanceof Bat && m.alignment == Alignment.ENEMY) m.die( null );
 		}
@@ -838,7 +986,11 @@ public class VampireLord extends Mob {
 	private static final String LEGION = "legion";
 	private static final String MISTED = "misted";
 	private static final String MOON = "moon_phase";
-	private static final String CDS = "cooldowns";
+	private static final String CDS = "cooldowns3";
+	private static final String SLASH = "slash_cells";
+	private static final String POOLS = "pools_pending";
+	private static final String MIST_TO = "mist_dest";
+	private static final String TRAVEL = "travel_mist";
 	private static final String LEGION_T = "legion_ticks";
 	private static final String MOON_T = "moon_t";
 	private static final String DASH = "dash";
@@ -853,7 +1005,11 @@ public class VampireLord extends Mob {
 		bundle.put( LEGION, legion );
 		bundle.put( MISTED, misted );
 		bundle.put( MOON, moonPhase );
-		bundle.put( CDS, new int[]{ boltCD, dashCD, chainCD, decoyCD } );
+		bundle.put( CDS, new int[]{ slashCD, dashCD, mistCD, reflectCD, lostTurns } );
+		if (slashCells != null) bundle.put( SLASH, slashCells );
+		if (poolsPending != null) bundle.put( POOLS, poolsPending );
+		bundle.put( MIST_TO, mistDest );
+		bundle.put( TRAVEL, travelMist );
 		bundle.put( LEGION_T, legionTicks );
 		bundle.put( MOON_T, moonTimer );
 		if (dash != null) bundle.put( DASH, dash );
@@ -871,7 +1027,8 @@ public class VampireLord extends Mob {
 		moonPhase = bundle.getBoolean( MOON );
 		if (bundle.contains( CDS )){
 			int[] c = bundle.getIntArray( CDS );
-			boltCD = c[0]; dashCD = c[1]; chainCD = c[2]; decoyCD = c[3];
+			slashCD = c[0]; dashCD = c[1]; mistCD = c[2]; reflectCD = c[3];
+			if (c.length > 4) lostTurns = c[4];
 		}
 		legionTicks = bundle.getInt( LEGION_T );
 		moonTimer = bundle.getInt( MOON_T );
@@ -881,6 +1038,10 @@ public class VampireLord extends Mob {
 			sweepTimer = sw[0]; sweepStep = sw[1]; sweepDir = sw[2];
 		}
 		sweepCols = bundle.contains( SWEEP_COLS ) ? bundle.getIntArray( SWEEP_COLS ) : null;
+		slashCells = bundle.contains( SLASH ) ? bundle.getIntArray( SLASH ) : null;
+		poolsPending = bundle.contains( POOLS ) ? bundle.getIntArray( POOLS ) : null;
+		mistDest = bundle.contains( MIST_TO ) ? bundle.getInt( MIST_TO ) : -1;
+		travelMist = bundle.getBoolean( TRAVEL );
 		if (awake){
 			BossHealthBar.assignBoss( this );
 			if (misted || moonPhase) BossHealthBar.bleed( true );
