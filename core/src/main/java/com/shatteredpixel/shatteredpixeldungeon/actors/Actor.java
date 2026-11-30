@@ -153,6 +153,11 @@ public abstract class Actor implements Bundlable {
 	private static HashSet<Char> chars = new HashSet<>();
 	private static volatile Actor current;
 
+	//모드: 지금 행동 중인 행위자 (테이머 동료의 원거리 기술 피해를 레벨에 맞게 키울 때 씀)
+	public static Actor currentActor(){
+		return current;
+	}
+
 	private static SparseArray<Actor> ids = new SparseArray<>();
 	private static int nextID = 1;
 

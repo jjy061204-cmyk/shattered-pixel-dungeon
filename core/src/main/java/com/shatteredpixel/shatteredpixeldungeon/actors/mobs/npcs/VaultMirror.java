@@ -86,7 +86,7 @@ public class VaultMirror extends NPC {
 					reward = new com.shatteredpixel.shatteredpixeldungeon.items.artifacts.CrimsonGrail().upgrade(8).identify(false);
 					((com.shatteredpixel.shatteredpixeldungeon.items.artifacts.CrimsonGrail) reward).fillLife();
 					break;
-				case WARRIOR:
+				case WARRIOR: case TAMER:
 					reward = new BrokenSeal().upgrade().identify(false);
 					((BrokenSeal)reward).setGlyph(Armor.Glyph.random());
 					break;
@@ -138,7 +138,7 @@ public class VaultMirror extends NPC {
 							case VAMPIRE:
 								sceneText += Messages.get(VaultMirror.class, "scene_vampire");
 								break;
-							case WARRIOR:
+							case WARRIOR: case TAMER:
 								sceneText += Messages.get(VaultMirror.class, "scene_warrior");
 								break;
 							case MAGE:

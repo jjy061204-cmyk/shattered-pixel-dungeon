@@ -1,0 +1,354 @@
+/*
+ * Mirror Pixel Dungeon (Shattered Pixel Dungeon 모드)
+ * 테이머의 마도구, 테이밍 캡슐
+ *  - 쓰러뜨린 적이 남긴 '쓰러진 기운'에 던져 몬스터를 잡음
+ *  - 잡은 몬스터를 담아 두고, 한 번에 하나씩 꺼내 함께 싸움 (캡슐 안에서는 쉬며 체력을 되찾음)
+ *  - 강화하면 담을 수 있는 수와 동료의 능력치가 늘어남
+ */
+
+package com.shatteredpixel.shatteredpixeldungeon.items;
+
+import com.shatteredpixel.shatteredpixeldungeon.Assets;
+import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
+import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
+import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ChampionEnemy;
+import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.TamerPartner;
+import com.shatteredpixel.shatteredpixeldungeon.effects.CellEmitter;
+import com.shatteredpixel.shatteredpixeldungeon.effects.Speck;
+import com.shatteredpixel.shatteredpixeldungeon.mechanics.Ballistica;
+import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
+import com.shatteredpixel.shatteredpixeldungeon.scenes.CellSelector;
+import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
+import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
+import com.shatteredpixel.shatteredpixeldungeon.sprites.MissileSprite;
+import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
+import com.shatteredpixel.shatteredpixeldungeon.windows.WndTamer;
+import com.watabou.noosa.audio.Sample;
+import com.watabou.utils.Bundlable;
+import com.watabou.utils.Bundle;
+import com.watabou.utils.Callback;
+import com.watabou.utils.PathFinder;
+import com.watabou.utils.Random;
+
+import java.util.ArrayList;
+
+public class TamingCapsule extends Item {
+
+	public static final String AC_CAPTURE  = "CAPTURE";
+	public static final String AC_PARTNERS = "PARTNERS";
+
+	{
+		image = ItemSpriteSheet.TAMING_CAPSULE;
+		defaultAction = AC_PARTNERS;
+		unique = true;
+		bones = false;
+	}
+
+	//캡슐 안에서 쉬는 동료 (나와 있는 동료는 층에 있음)
+	public final ArrayList<Mob> stored = new ArrayList<>();
+	private int nextUid = 1;
+
+	public static TamingCapsule get(){
+		if (Dungeon.hero == null || Dungeon.hero.belongings == null) return null;
+		return Dungeon.hero.belongings.getItem( TamingCapsule.class );
+	}
+
+	public int slots(){
+		return Math.min( 6, 3 + level() );
+	}
+
+	public int count(){
+		return stored.size() + (TamerPartner.activePartner() != null ? 1 : 0);
+	}
+
+	//나와 있는 동료가 먼저, 그다음 캡슐 안의 동료 (창에 보이는 순서)
+	public ArrayList<Mob> partners(){
+		ArrayList<Mob> out = new ArrayList<>();
+		Mob a = TamerPartner.activePartner();
+		if (a != null) out.add( a );
+		out.addAll( stored );
+		return out;
+	}
+
+	@Override
+	public ArrayList<String> actions( Hero hero ){
+		ArrayList<String> actions = super.actions( hero );
+		actions.remove( AC_DROP );
+		actions.remove( AC_THROW );
+		actions.add( AC_CAPTURE );
+		actions.add( AC_PARTNERS );
+		return actions;
+	}
+
+	@Override
+	public String defaultAction(){
+		TamerPartner.Remnants r = Dungeon.hero == null ? null : Dungeon.hero.buff( TamerPartner.Remnants.class );
+		if (r != null && r.anyVisible()) return AC_CAPTURE;
+		return AC_PARTNERS;
+	}
+
+	@Override
+	public void execute( Hero hero, String action ){
+		super.execute( hero, action );
+		if (action.equals( AC_CAPTURE )){
+			if (count() >= slots()){
+				GLog.w( Messages.get( this, "full", slots() ) );
+				return;
+			}
+			TamerPartner.Remnants r = TamerPartner.Remnants.get();
+			if (r == null || !r.anyVisible()){
+				GLog.w( Messages.get( this, "no_remnant" ) );
+				return;
+			}
+			GameScene.selectCell( catcher );
+		} else if (action.equals( AC_PARTNERS )){
+			GameScene.show( new WndTamer( this ) );
+		}
+	}
+
+	private final CellSelector.Listener catcher = new CellSelector.Listener(){
+		@Override
+		public void onSelect( Integer cell ){
+			if (cell == null) return;
+			Hero hero = Dungeon.hero;
+			TamerPartner.Remnants r = TamerPartner.Remnants.get();
+			TamerPartner.Remnants.Entry e = r == null ? null : r.at( cell );
+			if (e == null || !Dungeon.level.heroFOV[cell]){
+				GLog.w( Messages.get( TamingCapsule.class, "no_remnant_there" ) );
+				return;
+			}
+			Ballistica path = new Ballistica( hero.pos, cell, Ballistica.STOP_TARGET | Ballistica.STOP_SOLID );
+			if (path.collisionPos != (int) cell){
+				GLog.w( Messages.get( TamingCapsule.class, "blocked" ) );
+				return;
+			}
+			throwAt( hero, cell, e );
+		}
+
+		@Override
+		public String prompt(){
+			return Messages.get( TamingCapsule.class, "capture_prompt" );
+		}
+	};
+
+	private void throwAt( final Hero hero, final int cell, final TamerPartner.Remnants.Entry e ){
+		hero.busy();
+		hero.sprite.zap( cell );
+		Sample.INSTANCE.play( Assets.Sounds.MISS, 0.8f, 1.2f );
+		((MissileSprite) hero.sprite.parent.recycle( MissileSprite.class )).reset( hero.sprite, cell, this, new Callback(){
+			@Override
+			public void call(){
+				resolve( cell, e );
+				hero.spendAndNext( 1f );
+			}
+		} );
+	}
+
+	@SuppressWarnings("unchecked")
+	private void resolve( int cell, TamerPartner.Remnants.Entry e ){
+		TamerPartner.Remnants r = TamerPartner.Remnants.get();
+		if (r != null) r.remove( e );
+		Mob m = null;
+		try {
+			Class<? extends ChampionEnemy> champ = e.champ == null ? null : (Class<? extends ChampionEnemy>) Class.forName( e.champ );
+			if (Random.Float() < (e.rare ? 0.65f : 1f)){
+				m = TamerPartner.create( (Class<? extends Mob>) Class.forName( e.cls ), e.level, nextUid++, champ );
+			}
+		} catch (Exception ex){
+			m = null;
+		}
+		if (m == null){
+			CellEmitter.get( cell ).burst( Speck.factory( Speck.WOOL ), 6 );
+			Sample.INSTANCE.play( Assets.Sounds.PUFF );
+			GLog.w( Messages.get( this, "escaped" ) );
+			return;
+		}
+		stored.add( m );
+		CellEmitter.get( cell ).burst( Speck.factory( Speck.LIGHT ), 10 );
+		CellEmitter.center( cell ).burst( Speck.factory( Speck.STAR ), 5 );
+		Sample.INSTANCE.play( Assets.Sounds.CHARMS, 1f, 1.2f );
+		TamerPartner.Bond b = m.buff( TamerPartner.Bond.class );
+		GLog.p( Messages.get( this, e.rare ? "caught_rare" : "caught", m.name(), b.level ) );
+		if (b.exclusive != null){
+			GLog.p( Messages.get( this, "has_exclusive", m.name(), b.exclusive.title() ) );
+		}
+		updateQuickslot();
+	}
+
+	// ───────────────────────── 꺼내기·들이기·놓아주기 ─────────────────────────
+
+	public boolean canSummon( Mob m ){
+		return m.HP * 2 >= m.HT;
+	}
+
+	//동료를 꺼냄 (이미 나와 있는 동료는 캡슐로 들여보내고 바꿈). 1턴
+	public void summon( Mob m ){
+		Hero hero = Dungeon.hero;
+		if (!stored.contains( m )) return;
+		if (!canSummon( m )){
+			GLog.w( Messages.get( this, "too_tired", m.name() ) );
+			return;
+		}
+		ArrayList<Integer> cells = new ArrayList<>();
+		for (int n : PathFinder.NEIGHBOURS8){
+			int c = hero.pos + n;
+			if (Dungeon.level.passable[c] && !Dungeon.level.avoid[c] && Actor.findChar( c ) == null) cells.add( c );
+		}
+		Mob old = TamerPartner.activePartner();
+		if (cells.isEmpty() && old != null && Dungeon.level.adjacent( old.pos, hero.pos )) cells.add( old.pos );
+		if (cells.isEmpty()){
+			GLog.w( Messages.get( this, "no_room" ) );
+			return;
+		}
+		if (old != null){
+			stow( old );
+			GLog.i( Messages.get( this, "recalled", old.name() ) );
+		}
+		stored.remove( m );
+		m.pos = Random.element( cells );
+		m.state = m.WANDERING;
+		//캡슐에 들어가 있던 동안 멈춘 시간을 지금으로 맞춤 (밀린 턴을 한꺼번에 움직이지 않게)
+		m.timeToNow();
+		for (Buff b : m.buffs()) b.timeToNow();
+		m.clearTime();
+		GameScene.add( m );
+		Dungeon.level.occupyCell( m );
+		if (m.sprite != null){
+			m.sprite.alpha( 0f );
+			m.sprite.parent.add( new com.watabou.noosa.tweeners.AlphaTweener( m.sprite, 1f, 0.3f ) );
+		}
+		CellEmitter.get( m.pos ).burst( Speck.factory( Speck.LIGHT ), 8 );
+		Sample.INSTANCE.play( Assets.Sounds.TELEPORT, 0.7f, 1.3f );
+		hero.sprite.zap( m.pos );
+		GLog.i( Messages.get( this, "summoned", m.name() ) );
+		hero.spendAndNext( 1f );
+		updateQuickslot();
+	}
+
+	//나와 있는 동료를 들여보냄. 1턴
+	public void recall(){
+		Mob m = TamerPartner.activePartner();
+		if (m == null) return;
+		CellEmitter.get( m.pos ).burst( Speck.factory( Speck.LIGHT ), 6 );
+		Sample.INSTANCE.play( Assets.Sounds.TELEPORT, 0.6f, 1.6f );
+		stow( m );
+		GLog.i( Messages.get( this, "recalled", m.name() ) );
+		Dungeon.hero.sprite.zap( Dungeon.hero.pos );
+		Dungeon.hero.spendAndNext( 1f );
+		updateQuickslot();
+	}
+
+	//동료를 층에서 빼 캡슐에 넣음. 유대·챔피언의 기운만 남기고 나머지 효과는 풀림
+	public void stow( Mob m ){
+		ArrayList<Buff> keep = new ArrayList<>();
+		for (Buff b : m.buffs()){
+			if (b instanceof TamerPartner.Bond || b instanceof ChampionEnemy) keep.add( b );
+		}
+		for (Buff b : keep) m.remove( b );
+		Dungeon.level.mobs.remove( m );
+		Actor.remove( m );
+		if (m.sprite != null) m.sprite.killAndErase();
+		for (Buff b : keep) m.add( b );
+		m.state = m.WANDERING;
+		if (!stored.contains( m )) stored.add( 0, m );
+		updateQuickslot();
+	}
+
+	public void release( Mob m ){
+		if (TamerPartner.activePartner() == m){
+			stow( m );
+		}
+		stored.remove( m );
+		GLog.i( Messages.get( this, "released", m.name() ) );
+		updateQuickslot();
+	}
+
+	public void teach( Mob m, TamerPartner.Skill s, TamerPartner.Skill replace ){
+		TamerPartner.Bond b = m.buff( TamerPartner.Bond.class );
+		if (b == null || b.tp < s.cost || b.level < s.minLevel || b.skills.contains( s )) return;
+		if (replace != null) b.skills.remove( replace );
+		if (b.skills.size() >= TamerPartner.skillSlots( b.level )) return;
+		b.tp -= s.cost;
+		b.skills.add( s );
+		GLog.p( Messages.get( this, "learned", m.name(), s.title() ) );
+		if (m.sprite != null && m.sprite.parent != null){
+			m.sprite.emitter().burst( Speck.factory( Speck.STAR ), 6 );
+		}
+	}
+
+	//캡슐 안에서 쉬며 체력을 되찾음 (매 턴)
+	public void restTick(){
+		for (Mob m : stored){
+			if (m.HP < m.HT) m.HP = Math.min( m.HT, m.HP + Math.max( 1, m.HT / 60 ) );
+		}
+	}
+
+	@Override
+	public Item upgrade(){
+		super.upgrade();
+		for (Mob m : partners()){
+			TamerPartner.Bond b = m.buff( TamerPartner.Bond.class );
+			if (b != null) b.refreshHT();
+		}
+		return this;
+	}
+
+	@Override
+	public boolean isUpgradable(){
+		return true;
+	}
+
+	@Override
+	public boolean isIdentified(){
+		return true;
+	}
+
+	@Override
+	public String status(){
+		return count() + "/" + slots();
+	}
+
+	@Override
+	public String desc(){
+		String d = Messages.get( this, "desc", slots(), 5 * level() );
+		ArrayList<Mob> ps = partners();
+		if (!ps.isEmpty()){
+			d += "\n\n" + Messages.get( this, "list_head" );
+			for (Mob m : ps){
+				TamerPartner.Bond b = m.buff( TamerPartner.Bond.class );
+				d += "\n- " + Messages.get( this, "list_line", m.name(), b == null ? 1 : b.level, m.HP, m.HT );
+			}
+		}
+		return d;
+	}
+
+	@Override
+	public int value(){
+		return 0;
+	}
+
+	private static final String PARTNERS = "partners", NEXT_UID = "next_uid";
+
+	@Override
+	public void storeInBundle( Bundle bundle ){
+		super.storeInBundle( bundle );
+		bundle.put( PARTNERS, stored );
+		bundle.put( NEXT_UID, nextUid );
+	}
+
+	@Override
+	public void restoreFromBundle( Bundle bundle ){
+		super.restoreFromBundle( bundle );
+		stored.clear();
+		if (bundle.contains( PARTNERS )){
+			for (Bundlable b : bundle.getCollection( PARTNERS )){
+				if (b instanceof Mob) stored.add( (Mob) b );
+			}
+		}
+		nextUid = Math.max( 1, bundle.getInt( NEXT_UID ) );
+	}
+}

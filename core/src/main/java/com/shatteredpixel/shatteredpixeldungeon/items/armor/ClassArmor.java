@@ -100,7 +100,7 @@ abstract public class ClassArmor extends Armor {
 		ClassArmor classArmor = null;
 		
 		switch (owner.heroClass) {
-			case WARRIOR:
+			case WARRIOR: case TAMER:
 				classArmor = new WarriorArmor();
 				break;
 			case MAGIC_KNIGHT:

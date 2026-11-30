@@ -123,6 +123,35 @@ public abstract class Mob extends Char {
 	public AiState FLEEING		= new Fleeing();
 	public AiState PASSIVE		= new Passive();
 	public AiState state = SLEEPING;
+
+	//모드: 테이머의 동료 몬스터 - 적이 없으면 언제나 영웅 곁으로 다가감
+	public AiState partnerFollowing(){
+		return new PartnerFollowing();
+	}
+
+	protected class PartnerFollowing extends Wandering {
+		@Override
+		public boolean act( boolean enemyInFOV, boolean justAlerted ) {
+			if (enemyInFOV) {
+				enemySeen = true;
+				notice();
+				alerted = true;
+				state = HUNTING;
+				target = enemy.pos;
+			} else {
+				enemySeen = false;
+				int oldPos = pos;
+				target = Dungeon.hero.pos;
+				if (Dungeon.level.distance( pos, target ) > 1 && getCloser( target )) {
+					spend( 1 / speed() );
+					return moveSprite( oldPos, pos );
+				} else {
+					spend( TICK );
+				}
+			}
+			return true;
+		}
+	}
 	
 	public Class<? extends CharSprite> spriteClass;
 	
@@ -1002,6 +1031,8 @@ public abstract class Mob extends Char {
 					Dungeon.hero.sprite.showStatusWithIcon(CharSprite.POSITIVE, Integer.toString(exp), FloatingText.EXPERIENCE);
 				}
 				Dungeon.hero.earnExp(exp, getClass());
+				//모드: 나와 있는 테이머의 동료도 경험치를 얻음
+				TamerPartner.shareExp( this );
 				//in the vault level we manually progress ring IDing. 5 enemies defeated to an ID
 				if (exp == 0 && Dungeon.level instanceof VaultLevel){
 					Item ring = Dungeon.hero.belongings.ring();
@@ -1024,6 +1055,9 @@ public abstract class Mob extends Char {
 	@Override
 	public void die( Object cause ) {
 
+		//모드: 테이머의 동료는 쓰러지면 캡슐로 돌아가 쉼
+		if (TamerPartner.faint( this, cause )) return;
+
 		//모드: 황금의 정령에 물든 적은 금화를 떨어뜨림
 		com.shatteredpixel.shatteredpixeldungeon.items.wands.ForestWand.onMobDeath( this );
 
@@ -1040,6 +1074,9 @@ public abstract class Mob extends Char {
 			}
 
 			rollToDropLoot();
+
+			//모드: 테이머가 잡을 수 있게 쓰러진 기운이 잠깐 남음
+			TamerPartner.onEnemyDeath( this, cause );
 
 			if (cause == Dungeon.hero || cause instanceof Weapon || cause instanceof Weapon.Enchantment){
 				if (Dungeon.hero.hasTalent(Talent.LETHAL_MOMENTUM)
@@ -1735,6 +1772,7 @@ public abstract class Mob extends Char {
 			//preserve directable allies or empowered intelligent allies no matter where they are
 			if (mob instanceof DirectableAlly
 				|| mob instanceof TamedFireElemental   //모드: 정령사가 길들인 화염 정령은 언제나 따라옴
+				|| mob.buff( TamerPartner.Bond.class ) != null   //모드: 테이머의 동료도 언제나 따라옴
 				|| (mob.intelligentAlly && PowerOfMany.getPoweredAlly() == mob)) {
 				if (mob instanceof DirectableAlly) {
 					((DirectableAlly) mob).clearDefensingPos();

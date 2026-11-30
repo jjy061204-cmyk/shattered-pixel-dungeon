@@ -1055,6 +1055,7 @@ public class ItemSpriteSheet {
 	public static final int ETHER_CLAY        = MOD_WEAPON+10;  //마법 기사의 에테르 점토
 	public static final int FOREST_WAND_GRAND = MOD_WEAPON+11;  //대 정령사의 완드 (큰 그림은 items_hd.png)
 	public static final int DEV_SUMMONER      = MOD_WEAPON+12;  //테스터 소환 기기 (무기 줄의 빈칸을 빌려 씀)
+	public static final int TAMING_CAPSULE    = MOD_WEAPON+13;  //테이머의 테이밍 캡슐
 	static{
 		assignItemRect(RIFT_DAGGER, 16, 16);
 		assignItemRect(KNIGHT_LONGSWORD, 16, 16);
@@ -1065,6 +1066,7 @@ public class ItemSpriteSheet {
 		assignItemRect(ETHER_CLAY, 16, 16);
 		assignItemRect(FOREST_WAND_GRAND, 16, 16);
 		assignItemRect(DEV_SUMMONER, 16, 16);
+		assignItemRect(TAMING_CAPSULE, 12, 12);
 		assignItemRect(FOREST_BOLT, 9, 9);
 		assignItemRect(GYERANPPANG, 14, 8);
 		assignItemRect(HOTTEOK, 14, 9);

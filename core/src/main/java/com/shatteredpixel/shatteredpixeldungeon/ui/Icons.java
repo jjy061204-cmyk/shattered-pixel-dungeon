@@ -491,6 +491,8 @@ public enum Icons {
 				return new ItemSprite(ItemSpriteSheet.FOREST_WAND);
 			case MAGIC_KNIGHT:
 				return new ItemSprite(ItemSpriteSheet.ETHER_CLAY);
+			case TAMER:
+				return new ItemSprite(ItemSpriteSheet.TAMING_CAPSULE);
 			default:
 				return null;
 		}

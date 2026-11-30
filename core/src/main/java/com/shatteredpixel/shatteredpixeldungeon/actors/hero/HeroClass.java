@@ -104,7 +104,9 @@ public enum HeroClass {
 	//모드: 정령사 - 숲의 완드에 지형지물의 정령을 깃들여 정령 마법을 씀 (전직·특성·갑옷 기술은 아직 전사의 것을 빌림)
 	ELEMENTALIST( HeroSubClass.SPIRIT_ENCHANTER, HeroSubClass.SPIRIT_CONTRACTOR ),
 	//모드: 마법 기사 - 레벨에 따라 자라는 에테르 점토를 같은 티어의 무기 모양으로 빚어 싸움 (전직·특성·갑옷 기술은 아직 전사의 것을 빌림)
-	MAGIC_KNIGHT( HeroSubClass.STARLIGHT_KNIGHT, HeroSubClass.FORM_KNIGHT, HeroSubClass.FLYING_BLADE );
+	MAGIC_KNIGHT( HeroSubClass.STARLIGHT_KNIGHT, HeroSubClass.FORM_KNIGHT, HeroSubClass.FLYING_BLADE ),
+	//모드: 테이머 - 쓰러뜨린 적을 테이밍 캡슐로 잡아 동료로 키움 (전직·특성·갑옷 기술은 아직 전사의 것을 빌림)
+	TAMER( HeroSubClass.BERSERKER, HeroSubClass.GLADIATOR );
 
 	private HeroSubClass[] subClasses;
 
@@ -176,6 +178,10 @@ public enum HeroClass {
 				initMagicKnight( hero );
 				break;
 
+			case TAMER:
+				initTamer( hero );
+				break;
+
 		}
 
 		//모드: 실험 모드 - 테스터가 쓰던 아이템을 들고 시작
@@ -208,7 +214,7 @@ public enum HeroClass {
 				return Badges.Badge.MASTERY_DUELIST;
 			case CLERIC:
 				return Badges.Badge.MASTERY_CLERIC;
-			case COLLECTOR: case VAMPIRE: case ELEMENTALIST: case MAGIC_KNIGHT:
+			case COLLECTOR: case VAMPIRE: case ELEMENTALIST: case MAGIC_KNIGHT: case TAMER:
 				return null;
 		}
 		return null;
@@ -318,6 +324,19 @@ public enum HeroClass {
 
 		new com.shatteredpixel.shatteredpixeldungeon.items.potions.PotionOfStrength().identify();
 		new com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfUpgrade().identify();
+	}
+
+	//테이머: 장갑과 테이밍 캡슐(빈 캡슐)을 들고 시작. 첫 몬스터는 직접 쓰러뜨려 잡음
+	private static void initTamer( Hero hero ) {
+		(hero.belongings.weapon = new Gloves()).identify();
+
+		com.shatteredpixel.shatteredpixeldungeon.items.TamingCapsule cap = new com.shatteredpixel.shatteredpixeldungeon.items.TamingCapsule();
+		cap.identify().collect();
+		Dungeon.quickslot.setSlot( 0, cap );
+		com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff.affect( hero, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.TamerPartner.Remnants.class );
+
+		new PotionOfMindVision().identify();
+		new ScrollOfLullaby().identify();
 	}
 
 	private static void initHuntress( Hero hero ) {
@@ -465,6 +484,8 @@ public enum HeroClass {
 				return Assets.Sprites.ELEMENTALIST;
 			case MAGIC_KNIGHT:
 				return Assets.Sprites.MAGIC_KNIGHT;
+			case TAMER:
+				return Assets.Sprites.TAMER;
 		}
 	}
 
@@ -474,6 +495,7 @@ public enum HeroClass {
 			case VAMPIRE:   return Assets.Sprites.VAMPIRE;
 			case ELEMENTALIST: return Assets.Sprites.ELEMENTALIST;
 			case MAGIC_KNIGHT: return Assets.Sprites.MAGIC_KNIGHT;
+			case TAMER:     return Assets.Sprites.TAMER;
 			default:        return null;
 		}
 	}
@@ -505,6 +527,8 @@ public enum HeroClass {
 				return Assets.Splashes.ELEMENTALIST;
 			case MAGIC_KNIGHT:
 				return Assets.Splashes.MAGIC_KNIGHT;
+			case TAMER:
+				return Assets.Splashes.TAMER;
 		}
 	}
 	
@@ -525,7 +549,7 @@ public enum HeroClass {
 				return Badges.isUnlocked(Badges.Badge.UNLOCK_DUELIST);
 			case CLERIC:
 				return Badges.isUnlocked(Badges.Badge.UNLOCK_CLERIC);
-			case COLLECTOR: case VAMPIRE: case ELEMENTALIST: case MAGIC_KNIGHT:
+			case COLLECTOR: case VAMPIRE: case ELEMENTALIST: case MAGIC_KNIGHT: case TAMER:
 				return true;
 		}
 	}

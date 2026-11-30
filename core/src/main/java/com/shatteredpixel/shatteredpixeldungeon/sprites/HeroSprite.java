@@ -141,6 +141,20 @@ public class HeroSprite extends CharSprite {
 					// → 문득 정신이 들어 멈칫, 볼부터 얼굴 전체가 빨개지고 귀가 처지며 식은땀·김이 뭉게뭉게, 부들부들
 					// → 귀가 펑 흩어지고 홱 돌아섬 → 다시 앞을 보며 아무 일 없었던 척
 					{9, 78, 79, 80, 80, 79, 81, 81, 82, 83, 84, 85, 86, 87, 88, 87, 88, 89, 90, 91, 92, 93, 92, 93, 94, 94, 95, 96, 97, 96, 97, 98, 99, 100, 100, 101, 101, 102, 102, 103, 103}};
+			case TAMER: return new int[][]{
+					//숨쉬기: 윗몸이 내려갔다 올라오고 머리는 반 박자 늦게, 코트 자락·등불이 흔들리고 캡슐 핵이 맥동. 세 바퀴에 한 번 눈 깜빡임
+					{12, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7,
+						0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 8, 9, 10, 6, 7, 7,
+						0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7},
+					{16, 11, 12, 13, 14, 15, 16, 17, 18},                  //머리를 숙이고 두 발을 번갈아, 코트 자락·등불은 뒤로 날림
+					{10, 41, 42, 43, 44, 45, 46, 47, 48},                  //움찔 → 무릎이 꺾여 주저앉고 고개를 떨굼, 캡슐이 굴러감
+					{18, 23, 24, 25, 26, 27, 28, 29},                      //캡슐을 치켜들었다가 앞으로 내리쳐 번쩍
+					{10, 30, 31, 32, 33, 34, 33, 34},                      //웅크려 캡슐을 바닥 쪽으로 내밀고 꼼지락
+					{4, 35, 36},
+					{10, 37, 38, 39, 38, 39, 40},                          //캡슐 손을 내리고 두루마리를 펼쳐 읽음
+					{10, 19, 20, 21, 22},                                  //멈추면 코트 자락·등불이 앞으로 쏠렸다 가라앉음
+					{9, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58},           //캡슐을 위로 톡 던졌다가 받음
+					{7, 59, 60, 61, 62, 63, 64, 65, 66}};                  //캡슐을 얼굴 곁으로 가져와 빛을 들여다보고 방긋
 			default: return null;
 		}
 	}
@@ -373,7 +387,8 @@ public class HeroSprite extends CharSprite {
 	@Override
 	public synchronized void attack( int cell, Callback callback ) {
 		super.attack( cell, callback );
-		if (look != null && look.hdSheet() != null && parent != null && ch != null && cell != ch.pos){
+		//테이머는 캡슐로 내리치는 동작 안에 번쩍임이 그려져 있어 따로 덧그리지 않음
+		if (look != null && look.hdSheet() != null && look != HeroClass.TAMER && parent != null && ch != null && cell != ch.pos){
 			//형상 기사: 빚은 무기 종류마다 다른 기본 공격 이펙트
 			if (look == HeroClass.MAGIC_KNIGHT && ch instanceof com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero
 					&& ((com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero) ch).subClass == com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroSubClass.FORM_KNIGHT){

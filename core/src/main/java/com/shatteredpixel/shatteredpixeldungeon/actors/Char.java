@@ -388,6 +388,8 @@ public abstract class Char extends Actor {
 		} else if (hit( this, enemy, accMulti, false )) {
 			
 			int dr = Math.round(enemy.drRoll() * AscensionChallenge.statModifier(enemy));
+			//모드: 테이머 동료의 레벨·기술에 따른 방어
+			dr += com.shatteredpixel.shatteredpixeldungeon.actors.mobs.TamerPartner.bonusDR( enemy );
 			
 			if (this instanceof Hero){
 				Hero h = (Hero)this;
@@ -469,6 +471,9 @@ public abstract class Char extends Actor {
 				dmg *= buff.meleeDamageFactor();
 			}
 
+			//모드: 테이머 동료의 레벨·기술에 따른 공격력 (놀 백부장 동료 곁의 테이머도)
+			dmg *= com.shatteredpixel.shatteredpixeldungeon.actors.mobs.TamerPartner.meleeFactor( this, enemy );
+
 			dmg *= AscensionChallenge.statModifier(this);
 
 			//friendly endure
@@ -515,6 +520,8 @@ public abstract class Char extends Actor {
 				}
 
 				effectiveDamage = attackProc(enemy, effectiveDamage);
+				//모드: 테이머 동료의 기술 (물어뜯기·가시 갑피 등)
+				effectiveDamage = com.shatteredpixel.shatteredpixeldungeon.actors.mobs.TamerPartner.afterAttack( this, enemy, effectiveDamage );
 			}
 			if (visibleFight) {
 				if (effectiveDamage > 0 || !enemy.blockSound(Random.Float(0.96f, 1.05f))) {
@@ -528,7 +535,12 @@ public abstract class Char extends Actor {
 				return true;
 			}
 
-			enemy.damage( effectiveDamage, this );
+			com.shatteredpixel.shatteredpixeldungeon.actors.mobs.TamerPartner.MELEE = true;
+			try {
+				enemy.damage( effectiveDamage, this );
+			} finally {
+				com.shatteredpixel.shatteredpixeldungeon.actors.mobs.TamerPartner.MELEE = false;
+			}
 
 			if (buff(FireImbue.class) != null)  buff(FireImbue.class).proc(enemy);
 			if (buff(FrostImbue.class) != null) buff(FrostImbue.class).proc(enemy);
@@ -643,6 +655,9 @@ public abstract class Char extends Actor {
 	public static boolean hit( Char attacker, Char defender, float accMulti, boolean magic ) {
 		float acuStat = attacker.attackSkill( defender );
 		float defStat = defender.defenseSkill( attacker );
+		//모드: 테이머 동료의 레벨·기술에 따른 명중·회피
+		acuStat = com.shatteredpixel.shatteredpixeldungeon.actors.mobs.TamerPartner.accuracy( attacker, acuStat );
+		defStat = com.shatteredpixel.shatteredpixeldungeon.actors.mobs.TamerPartner.evasion( defender, defStat );
 
 		if (defender instanceof Hero && ((Hero) defender).damageInterrupt){
 			((Hero) defender).interrupt();
@@ -859,6 +874,12 @@ public abstract class Char extends Actor {
 		if (!isAlive() || dmg < 0) {
 			return;
 		}
+
+		//모드: 테이머 동료의 빔·폭발에 영웅·아군이 다치지 않게, 동료의 원거리 기술 피해는 레벨에 맞게
+		if (com.shatteredpixel.shatteredpixeldungeon.actors.mobs.TamerPartner.blockFriendlyFire( this, src )) {
+			return;
+		}
+		dmg = com.shatteredpixel.shatteredpixeldungeon.actors.mobs.TamerPartner.scaleIndirect( this, dmg, src );
 
 		if(isInvulnerable(src.getClass())){
 			sprite.showStatus(CharSprite.POSITIVE, Messages.get(this, "invulnerable"));

@@ -88,6 +88,9 @@ public class WndHeroInfo extends WndTabbed {
 			case MAGIC_KNIGHT:
 				tabIcon = new ItemSprite(ItemSpriteSheet.ETHER_CLAY, null);
 				break;
+			case TAMER:
+				tabIcon = new ItemSprite(ItemSpriteSheet.TAMING_CAPSULE, null);
+				break;
 		}
 
 		int finalHeight = MIN_HEIGHT;
@@ -195,6 +198,12 @@ public class WndHeroInfo extends WndTabbed {
 					icons = new Image[]{ new ItemSprite(ItemSpriteSheet.ETHER_CLAY),
 							new ItemSprite(ItemSpriteSheet.LONGSWORD),
 							Icons.TALENT.get(),
+							new ItemSprite(ItemSpriteSheet.SCROLL_ISAZ)};
+					break;
+				case TAMER:
+					icons = new Image[]{ new ItemSprite(ItemSpriteSheet.TAMING_CAPSULE),
+							Icons.TALENT.get(),
+							new ItemSprite(ItemSpriteSheet.GLOVES),
 							new ItemSprite(ItemSpriteSheet.SCROLL_ISAZ)};
 					break;
 				case ELEMENTALIST:

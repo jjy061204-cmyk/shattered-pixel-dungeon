@@ -67,6 +67,22 @@ public class MobSpawner extends Actor {
 		return mobs;
 	}
 
+	//모드: 몬스터가 원래 처음 나오는 깊이 (희귀 변종은 원래 몬스터 기준). 없으면 0
+	public static int firstDepth( Class<? extends Mob> cls ){
+		Class<? extends Mob> base = cls;
+		for (java.util.Map.Entry<Class<? extends Mob>, Class<? extends Mob>> e : RARE_ALTS.entrySet()){
+			if (e.getValue() == cls) base = e.getKey();
+		}
+		for (int d = 1; d <= 26; d++){
+			if (standardMobRotation( d ).contains( base )) return d;
+		}
+		if (base == Thief.class) return 4;
+		if (base == Bat.class) return 9;
+		if (base == Ghoul.class || base == VampireBride.class || base == GnollCenturion.class) return 14;
+		if (base == Succubus.class) return 19;
+		return 0;
+	}
+
 	//returns a rotation of standard mobs, unshuffled.
 	private static ArrayList<Class<? extends Mob>> standardMobRotation( int depth ){
 		//모드: 갈림길 루트 '놀 제국'의 광산 (박쥐→척후병, 거미→투척병, DM-200→고철 갑주 놀 자리)
