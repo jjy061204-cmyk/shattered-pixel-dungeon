@@ -635,6 +635,35 @@ public class TamerPartner {
 			return TamingCapsule.powerBonus();
 		}
 
+		// ── 장비 보너스: 석상이 들고 있던 무기·갑옷이 동료의 능력치를 더 올림
+		//무기: 공격력 +(3×티어 + 6×강화)%, 명중 +(티어 + 2×강화) / 갑옷: 방어 +(티어 + 강화), 회피 +강화
+		public com.shatteredpixel.shatteredpixeldungeon.items.weapon.Weapon gearWeapon(){
+			return target instanceof Statue ? ((Statue) target).weapon : null;
+		}
+		public com.shatteredpixel.shatteredpixeldungeon.items.armor.Armor gearArmor(){
+			return target instanceof ArmoredStatue ? ((ArmoredStatue) target).armor : null;
+		}
+		public int gearDmgPct(){
+			com.shatteredpixel.shatteredpixeldungeon.items.weapon.Weapon w = gearWeapon();
+			if (w == null) return 0;
+			int tier = w instanceof com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.MeleeWeapon ? ((com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.MeleeWeapon) w).tier : 1;
+			return 3 * tier + 6 * Math.max( 0, w.level() );
+		}
+		public int gearAcc(){
+			com.shatteredpixel.shatteredpixeldungeon.items.weapon.Weapon w = gearWeapon();
+			if (w == null) return 0;
+			int tier = w instanceof com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.MeleeWeapon ? ((com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.MeleeWeapon) w).tier : 1;
+			return tier + 2 * Math.max( 0, w.level() );
+		}
+		public int gearDR(){
+			com.shatteredpixel.shatteredpixeldungeon.items.armor.Armor a = gearArmor();
+			return a == null ? 0 : a.tier + Math.max( 0, a.level() );
+		}
+		public int gearEva(){
+			com.shatteredpixel.shatteredpixeldungeon.items.armor.Armor a = gearArmor();
+			return a == null ? 0 : Math.max( 0, a.level() );
+		}
+
 		// ── 레벨에 따른 성장 (유형마다 더 크는 능력치가 다름)
 		//근접형: 체력 +1.5%/레벨·방어 +레벨/5, 원거리형: 공격력 +1.5%/레벨·명중 +레벨/4, 특수형: 체력·공격력 +0.8%/레벨·회피 +레벨/4
 		float kindHP(){
@@ -659,7 +688,7 @@ public class TamerPartner {
 		}
 
 		public float dmgMul(){
-			float f = dmgCurve( level ) / dmgCurve( nativeLvl ) * capsuleBonus() * kindDmg();
+			float f = dmgCurve( level ) / dmgCurve( nativeLvl ) * capsuleBonus() * kindDmg() * (1f + gearDmgPct() / 100f);
 			f *= 1f + 0.07f * talent( com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent.FERAL_POWER );
 			if (target != null && target.HP * 2 < target.HT) f *= 1f + sum( Tpl.LOW_HP_DMG, false );
 			if (has( Skill.COMMAND )) f *= 1.15f;
@@ -670,6 +699,7 @@ public class TamerPartner {
 			int b = Math.round( 1.3f * (level - nativeLvl) );
 			if (kind() == Kind.RANGED) b += level / 4;
 			b += Math.round( statSum( Tpl.STAT_ACC ) );
+			b += gearAcc();
 			b += 2 * talent( com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent.FERAL_POWER );
 			return b;
 		}
@@ -678,6 +708,7 @@ public class TamerPartner {
 			int b = Math.round( 1.1f * (level - nativeLvl) );
 			if (kind() == Kind.SPECIAL) b += level / 4;
 			b += Math.round( statSum( Tpl.STAT_EVA ) );
+			b += gearEva();
 			if (has( Skill.SHADOW_HAND )) b += 2 + level / 5;
 			return b;
 		}
@@ -686,6 +717,7 @@ public class TamerPartner {
 			int b = Math.max( 0, Math.round( 0.5f * (level - nativeLvl) ) );
 			if (kind() == Kind.MELEE) b += level / 5;
 			b += Math.round( statSum( Tpl.STAT_DR ) );
+			b += gearDR();
 			return b;
 		}
 
@@ -1058,6 +1090,10 @@ public class TamerPartner {
 		if (b.exclusive != null) names.add( "★" + b.exclusive.title() );
 		for (Skill k : b.skills) names.add( k.title() );
 		if (!names.isEmpty()) s += "\n" + Messages.get( TamerPartner.class, "info_skills", String.join( ", ", names ) );
+		//석상의 장비 보너스
+		if (b.gearWeapon() != null || b.gearArmor() != null){
+			s += "\n" + Messages.get( TamerPartner.class, "info_gear", b.gearDmgPct(), b.gearAcc(), b.gearDR(), b.gearEva() );
+		}
 		return s;
 	}
 
@@ -1074,16 +1110,54 @@ public class TamerPartner {
 	}
 
 	//새 동료 만들기 (잡을 때)
+	// ───────────────────────── 석상의 장비 ─────────────────────────
+
+	//움직이는 석상·갑옷 입은 석상이 들고 있던 무기·갑옷을 담아 둠 (쓰러뜨려 떨어뜨린 것과 별개로 동료가 그대로 지님)
+	public static Bundle gearOf( Mob m ){
+		if (!(m instanceof Statue) || ((Statue) m).weapon == null) return null;
+		Bundle g = new Bundle();
+		g.put( "weapon", ((Statue) m).weapon );
+		if (m instanceof ArmoredStatue && ((ArmoredStatue) m).armor != null) g.put( "armor", ((ArmoredStatue) m).armor );
+		return g;
+	}
+
+	static void applyGear( Statue s, Bundle g ){
+		s.createWeapon( false );
+		if (g == null) return;
+		try {
+			if (g.contains( "weapon" )){
+				com.shatteredpixel.shatteredpixeldungeon.items.weapon.Weapon w = (com.shatteredpixel.shatteredpixeldungeon.items.weapon.Weapon) g.get( "weapon" );
+				if (w != null){
+					w.cursed = false;
+					w.identify( false );
+					s.weapon = w;
+				}
+			}
+			if (s instanceof ArmoredStatue && g.contains( "armor" )){
+				com.shatteredpixel.shatteredpixeldungeon.items.armor.Armor a = (com.shatteredpixel.shatteredpixeldungeon.items.armor.Armor) g.get( "armor" );
+				if (a != null){
+					a.cursed = false;
+					a.identify( false );
+					((ArmoredStatue) s).armor = a;
+				}
+			}
+		} catch (Exception ignored){}
+	}
+
 	public static Mob create( Class<? extends Mob> cls, int level, int uid, Class<? extends ChampionEnemy> champion ){
 		return create( cls, level, uid, champion, false );
 	}
 
 	public static Mob create( Class<? extends Mob> cls, int level, int uid, Class<? extends ChampionEnemy> champion, boolean golden ){
+		return create( cls, level, uid, champion, golden, null );
+	}
+
+	public static Mob create( Class<? extends Mob> cls, int level, int uid, Class<? extends ChampionEnemy> champion, boolean golden, Bundle gear ){
 		if (golden) level = Math.min( MAX_LEVEL, level + 2 );
 		Mob m = Reflection.newInstance( cls );
 		if (m == null) return null;
 		//깊이에 맞춰 능력치가 정해지는 몬스터는 동료 레벨에 맞춰 새로 만듦
-		if (m instanceof Statue) ((Statue) m).createWeapon( false );
+		if (m instanceof Statue) applyGear( (Statue) m, gear );
 		if (m instanceof Mimic) ((Mimic) m).setLevel( level );
 		if (m instanceof Wraith) ((Wraith) m).adjustStats( level );
 		Bond b = new Bond();
@@ -1413,6 +1487,8 @@ public class TamerPartner {
 			public int cell, level, left;
 			public String cls, champ;
 			public boolean rare, golden;
+			//석상이 들고 있던 무기·갑옷 (잡으면 그대로 지님)
+			public Bundle gear;
 			Image ghost;
 		}
 
@@ -1439,6 +1515,7 @@ public class TamerPartner {
 			e.rare = isRare( m.getClass() ) || champ != null;
 			e.golden = !e.rare && Random.Float() < 0.02f * Dungeon.hero.pointsInTalent( com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent.RARE_HUNTER );
 			e.champ = champ == null ? null : champ.getName();
+			e.gear = gearOf( m );
 			r.list.add( e );
 			r.showGhost( e );
 			if (Dungeon.level.heroFOV[m.pos]){
@@ -1518,6 +1595,7 @@ public class TamerPartner {
 			for (int i = 0; i < n; i++){
 				Entry e = list.get( i );
 				cells[i] = e.cell; levels[i] = e.level; lefts[i] = e.left; classes[i] = e.cls; champs[i] = e.champ == null ? "" : e.champ; rares[i] = e.rare; goldens[i] = e.golden;
+				if (e.gear != null) bundle.put( "gear_" + i, e.gear );
 			}
 			bundle.put( CELLS, cells ); bundle.put( LEVELS, levels ); bundle.put( LEFTS, lefts );
 			bundle.put( CLASSES, classes ); bundle.put( CHAMPS, champs ); bundle.put( RARES, rares ); bundle.put( "goldens", goldens );
@@ -1537,6 +1615,7 @@ public class TamerPartner {
 					Entry e = new Entry();
 					e.cell = cells[i]; e.level = levels[i]; e.left = lefts[i]; e.cls = classes[i];
 					e.champ = champs[i].isEmpty() ? null : champs[i]; e.rare = rares[i]; e.golden = goldens[i];
+					if (bundle.contains( "gear_" + i )) e.gear = bundle.getBundle( "gear_" + i );
 					list.add( e );
 				}
 			}

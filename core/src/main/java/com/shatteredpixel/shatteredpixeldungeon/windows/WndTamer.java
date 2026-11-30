@@ -272,6 +272,19 @@ public class WndTamer extends Window {
 			add( st );
 			y = st.bottom() + 5;
 
+			//석상이 들고 있던 무기·갑옷과 그 장비 보너스 (아이콘을 누르면 장비 정보)
+			if (b != null && (b.gearWeapon() != null || b.gearArmor() != null)){
+				y = st.bottom() + 3;
+				RenderedTextBlock gh = PixelScene.renderTextBlock( Messages.get( WndTamer.class, "gear_head" ), 6 );
+				gh.hardlight( TITLE_COLOR );
+				gh.setPos( 0, y );
+				add( gh );
+				y = gh.bottom() + 2;
+				y = gearRow( this, b.gearWeapon(), Messages.get( WndTamer.class, "gear_weapon", b.gearDmgPct(), b.gearAcc() ), W, y );
+				y = gearRow( this, b.gearArmor(), Messages.get( WndTamer.class, "gear_armor", b.gearDR(), b.gearEva() ), W, y );
+				y += 3;
+			}
+
 			//기술 칸
 			int slots = b == null ? 1 : TamerPartner.skillSlots( b.level );
 			RenderedTextBlock sh = PixelScene.renderTextBlock( Messages.get( WndTamer.class, "skills_head", b == null ? 0 : b.skills.size(), slots, b == null ? 0 : b.tp ), 6 );
@@ -380,6 +393,23 @@ public class WndTamer extends Window {
 		}
 	}
 
+	static float gearRow( Window w, final com.shatteredpixel.shatteredpixeldungeon.items.Item it, String bonus, int W, float y ){
+			if (it == null) return y;
+			IconButton ib = new IconButton( new com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite( it ) ){
+				@Override
+				protected void onClick(){
+					GameScene.show( new com.shatteredpixel.shatteredpixeldungeon.windows.WndInfoItem( it ) );
+				}
+			};
+			ib.setRect( 0, y, 16, 16 );
+			w.add( ib );
+			RenderedTextBlock t = PixelScene.renderTextBlock( "_" + it.title() + "_\n" + bonus, 6 );
+			t.maxWidth( W - 19 );
+			t.setPos( 19, y + 1 );
+			w.add( t );
+			return Math.max( y + 16, t.bottom() ) + 2;
+		}
+
 	public static String stats( Mob m ){
 		TamerPartner.Bond b = m.buff( TamerPartner.Bond.class );
 		if (b == null) return "";
@@ -398,11 +428,14 @@ public class WndTamer extends Window {
 			Random.popGenerator();
 		}
 		try { acc = m.attackSkill( null ); } catch (Exception e){ acc = 10; }
+		//회피: 갑옷의 회피 배율·동료 보정까지 넣은 값
+		int eva;
+		try { eva = Math.round( TamerPartner.evasion( m, m.defenseSkill( null ) ) ); } catch (Exception e){ eva = Math.max( 0, m.defenseSkill + b.evaBonus() ); }
 		float mul = b.dmgMul();
 		return Messages.get( WndTamer.class, "stats",
 				Math.round( Math.max( 0, dmin ) * mul ), Math.round( dmax * mul ),
 				Math.max( 1, acc + b.accBonus() ),
-				Math.max( 0, m.defenseSkill + b.evaBonus() ),
+				Math.max( 0, eva ),
 				drmax + b.drBonus() );
 	}
 

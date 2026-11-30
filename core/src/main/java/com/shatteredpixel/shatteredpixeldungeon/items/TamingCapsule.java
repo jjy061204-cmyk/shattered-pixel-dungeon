@@ -240,7 +240,8 @@ public class TamingCapsule extends Item {
 		}
 		Class<? extends ChampionEnemy> champ = null;
 		for (ChampionEnemy c : target.buffs( ChampionEnemy.class )){ champ = c.getClass(); break; }
-		Mob m = TamerPartner.create( target.getClass(), TamerPartner.wildLevel( Dungeon.depth ), nextUid++, champ, false );
+		//석상은 들고 있던 장비를 그대로 지님 (쓰러뜨린 것으로 쳐서 장비는 따로 떨어뜨림)
+		Mob m = TamerPartner.create( target.getClass(), TamerPartner.wildLevel( Dungeon.depth ), nextUid++, champ, false, TamerPartner.gearOf( target ) );
 		if (m == null) return;
 		//쓰러뜨린 것으로 침: 전리품·퀘스트 진행·경험치는 그대로 (쓰러진 기운만 남기지 않음)
 		TamerPartner.SUPPRESS_REMNANT = true;
@@ -283,7 +284,7 @@ public class TamingCapsule extends Item {
 		try {
 			Class<? extends ChampionEnemy> champ = e.champ == null ? null : (Class<? extends ChampionEnemy>) Class.forName( e.champ );
 			if (Random.Float() < captureChance( e.rare )){
-				m = TamerPartner.create( (Class<? extends Mob>) Class.forName( e.cls ), e.level, nextUid++, champ, e.golden );
+				m = TamerPartner.create( (Class<? extends Mob>) Class.forName( e.cls ), e.level, nextUid++, champ, e.golden, e.gear );
 			}
 		} catch (Exception ex){
 			m = null;
