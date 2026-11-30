@@ -68,9 +68,14 @@ public class WndTamer extends Window {
 		return i;
 	}
 
-	static void showSkill( TamerPartner.Skill s, TamerPartner.Bond b ){
+	static int kindColor( TamerPartner.Kind k ){
+		return k == TamerPartner.Kind.MELEE ? 0xFF9A7A : k == TamerPartner.Kind.RANGED ? 0xFFD27A : 0xC8A0FF;
+	}
+
+	static void showSkill( TamerPartner.Skill s, TamerPartner.Bond b, Mob m ){
 		String txt = s.desc();
-		if (!s.exclusive) txt += "\n\n" + Messages.get( WndTamer.class, "skill_need", s.minLevel, s.cost );
+		if (!s.exclusive && m != null) txt += "\n\n" + Messages.get( WndTamer.class, "skill_need", TamerPartner.learnLevel( m, s ), TamerPartner.learnCost( m, s ) );
+		if (s.unique) txt = "_" + Messages.get( WndTamer.class, "unique_tag" ) + "_\n" + txt;
 		int max = TamerPartner.Bond.maxCooldown( s );
 		if (b != null && max > 0){
 			int cd = b.cooldown( s );
@@ -154,8 +159,10 @@ public class WndTamer extends Window {
 			RenderedTextBlock name = PixelScene.renderTextBlock( Messages.titleCase( m.name() ), 6 );
 			name.hardlight( b != null && b.exclusive != null ? 0xFFD84A : 0xFFFFFF );
 			add( name );
-			RenderedTextBlock lv = PixelScene.renderTextBlock( Messages.get( WndTamer.class, "lv", b == null ? 1 : b.level ), 6 );
-			lv.hardlight( 0x9FE0FF );
+			TamerPartner.Kind kd = TamerPartner.kindOf( m );
+			RenderedTextBlock lv = PixelScene.renderTextBlock( Messages.get( WndTamer.class, "lv", b == null ? 1 : b.level )
+					+ " " + Messages.get( WndTamer.class, "kshort_" + kd.name().toLowerCase() ), 6 );
+			lv.hardlight( kindColor( kd ) );
 			add( lv );
 			String st = out ? Messages.get( WndTamer.class, "out" ) : (cap.canSummon( m ) ? Messages.get( WndTamer.class, "in" ) : Messages.get( WndTamer.class, "resting" ));
 			RenderedTextBlock tag = PixelScene.renderTextBlock( st, 6 );
@@ -251,6 +258,14 @@ public class WndTamer extends Window {
 			add( et );
 
 			float y = Math.max( 38, et.bottom() ) + 4;
+			TamerPartner.Kind kind = TamerPartner.kindOf( m );
+			RenderedTextBlock kt = PixelScene.renderTextBlock( Messages.get( WndTamer.class, "kind_" + kind.name().toLowerCase() )
+					+ "  " + Messages.get( WndTamer.class, "growth_" + kind.name().toLowerCase() ), 6 );
+			kt.maxWidth( W );
+			kt.hardlight( kindColor( kind ) );
+			kt.setPos( 0, y );
+			add( kt );
+			y = kt.bottom() + 3;
 			RenderedTextBlock st = PixelScene.renderTextBlock( stats( m ), 6 );
 			st.maxWidth( W );
 			st.setPos( 0, y );
@@ -267,32 +282,37 @@ public class WndTamer extends Window {
 			ArrayList<TamerPartner.Skill> all = new ArrayList<>();
 			if (b != null && b.exclusive != null) all.add( b.exclusive );
 			if (b != null) all.addAll( b.skills );
+			//칸: 18x18, 한 줄에 다 안 들어가면 다음 줄로
+			final int BOX = 18, STEP = 20;
 			float x = 0;
 			for (final TamerPartner.Skill k : all){
-				ColorBlock under = new ColorBlock( 20, 20, k.exclusive ? 0x44FFD84A : 0x33FFFFFF );
+				if (x + BOX > W){ x = 0; y += STEP; }
+				ColorBlock under = new ColorBlock( BOX, BOX, k.exclusive ? 0x44FFD84A : (k.unique ? 0x44FFB0FF : 0x33FFFFFF) );
 				under.x = x; under.y = y; add( under );
 				Image icon = skillIcon( k, true );
 				if (b.cooldown( k ) > 0) icon.alpha( 0.4f );
 				IconButton ib = new IconButton( icon ){
 					@Override
-					protected void onClick(){ showSkill( k, b ); }
+					protected void onClick(){ showSkill( k, b, m ); }
 				};
-				ib.setRect( x, y, 20, 20 );
+				ib.setRect( x, y, BOX, BOX );
 				add( ib );
-				x += 23;
+				x += STEP;
 			}
-			//빈 기술 칸·잠긴 칸
-			for (int i = b == null ? 0 : b.skills.size(); i < 3; i++){
+			//빈 기술 칸·잠긴 칸 (최대 5칸: 처음 2칸, 레벨 8·15·22)
+			for (int i = b == null ? 0 : b.skills.size(); i < 5; i++){
+				if (x + BOX > W){ x = 0; y += STEP; }
 				boolean open = i < slots;
-				ColorBlock box = new ColorBlock( 20, 20, open ? 0x22FFFFFF : 0x11000000 ); box.x = x; box.y = y; add( box );
-				RenderedTextBlock t = PixelScene.renderTextBlock( open ? "+" : Messages.get( WndTamer.class, "locked", i == 1 ? 10 : 20 ), 6 );
+				ColorBlock box = new ColorBlock( BOX, BOX, open ? 0x22FFFFFF : 0x11000000 ); box.x = x; box.y = y; add( box );
+				int unlock = i < 2 ? 1 : (i == 2 ? 8 : (i == 3 ? 15 : 22));
+				RenderedTextBlock t = PixelScene.renderTextBlock( open ? "+" : Messages.get( WndTamer.class, "locked", unlock ), 6 );
 				t.hardlight( open ? 0x80FF80 : 0x666666 );
-				t.setPos( x + (20 - t.width()) / 2f, y + (20 - t.height()) / 2f );
+				t.setPos( x + (BOX - t.width()) / 2f, y + (BOX - t.height()) / 2f );
 				add( t );
-				x += 23;
+				x += STEP;
 			}
 			//기술 이름
-			y += 22;
+			y += STEP + 2;
 			if (!all.isEmpty()){
 				ArrayList<String> names = new ArrayList<>();
 				for (TamerPartner.Skill k : all) names.add( (k.exclusive ? "★" : "") + k.title() );
@@ -391,8 +411,14 @@ public class WndTamer extends Window {
 	public static class WndTeach extends Window {
 
 		public WndTeach( final TamingCapsule cap, final Mob m ){
+			this( cap, m, false );
+		}
+
+		//general=false: 이 몬스터만의 고유 기술 3개, true: 유형(근접·원거리·특수)의 일반 기술
+		public WndTeach( final TamingCapsule cap, final Mob m, final boolean general ){
 			int W = width();
 			final TamerPartner.Bond b = m.buff( TamerPartner.Bond.class );
+			final TamerPartner.Kind kind = TamerPartner.kindOf( m );
 			IconTitle title = new IconTitle( portrait( m, 16 ), Messages.get( WndTamer.class, "teach_title", m.name() ) );
 			title.setRect( 0, 0, W, 0 );
 			add( title );
@@ -401,14 +427,34 @@ public class WndTamer extends Window {
 			d.setPos( 0, title.bottom() + 3 );
 			add( d );
 			float y = d.bottom() + 4;
-			for (final TamerPartner.Skill s : TamerPartner.Skill.teachable()){
+			//쪽 바꾸기: 고유 기술 / 유형 기술
+			RedButton tabU = new RedButton( Messages.get( WndTamer.class, "tab_unique" ) ){
+				@Override
+				protected void onClick(){ hide(); GameScene.show( new WndTeach( cap, m, false ) ); }
+			};
+			RedButton tabG = new RedButton( Messages.get( WndTamer.class, "tab_" + kind.name().toLowerCase() ) ){
+				@Override
+				protected void onClick(){ hide(); GameScene.show( new WndTeach( cap, m, true ) ); }
+			};
+			tabU.setRect( 0, y, (W - 2) / 2f, 16 );
+			tabG.setRect( tabU.right() + 2, y, (W - 2) / 2f, 16 );
+			tabU.enable( general ); tabG.enable( !general );
+			tabU.textColor( general ? 0xFFFFFF : 0xFFB0FF );
+			tabG.textColor( !general ? 0xFFFFFF : 0xFFE070 );
+			add( tabU ); add( tabG );
+			y = tabU.bottom() + 3;
+			ArrayList<TamerPartner.Skill> list = new ArrayList<>();
+			if (general) list.addAll( TamerPartner.Skill.pool( kind ) );
+			else java.util.Collections.addAll( list, TamerPartner.speciesOf( m ).uniques );
+			for (final TamerPartner.Skill s : list){
+				final int lv = TamerPartner.learnLevel( m, s ), cost = TamerPartner.learnCost( m, s );
 				final boolean known = b.skills.contains( s );
-				final boolean can = !known && b.level >= s.minLevel && b.tp >= s.cost;
+				final boolean can = !known && b.level >= lv && b.tp >= cost;
 				Button row = new Button(){
 					@Override
 					protected void onClick(){
 						if (can) confirm( cap, m, s, WndTeach.this );
-						else showSkill( s, b );
+						else showSkill( s, b, m );
 					}
 				};
 				ColorBlock rb = new ColorBlock( W, 18, known ? 0xFF1E3226 : (can ? 0xFF2C2430 : 0xFF1A161C) ); rb.x = 0; rb.y = y; add( rb );
@@ -419,15 +465,15 @@ public class WndTamer extends Window {
 				if (!can && !known) ic.alpha( 0.4f );
 				add( ic );
 				RenderedTextBlock n = PixelScene.renderTextBlock( s.title(), 6 );
-				n.hardlight( known ? 0x80FF80 : (can ? 0xFFFFFF : 0x777777) );
+				n.hardlight( known ? 0x80FF80 : (can ? (s.unique ? 0xFFC8FF : 0xFFFFFF) : 0x777777) );
 				n.setPos( 20, y + 2 );
 				add( n );
 				RenderedTextBlock r = PixelScene.renderTextBlock( known ? Messages.get( WndTamer.class, "known" )
-						: Messages.get( WndTamer.class, "req", s.minLevel, s.cost ), 6 );
-				r.hardlight( known ? 0x80FF80 : (b.level >= s.minLevel ? (b.tp >= s.cost ? 0xFFE070 : 0xFF9060) : 0x777777) );
+						: Messages.get( WndTamer.class, "req", lv, cost ), 6 );
+				r.hardlight( known ? 0x80FF80 : (b.level >= lv ? (b.tp >= cost ? 0xFFE070 : 0xFF9060) : 0x777777) );
 				r.setPos( W - r.width() - 2, y + 2 );
 				add( r );
-				RenderedTextBlock sd = PixelScene.renderTextBlock( shortDesc( s ), 5 );
+				RenderedTextBlock sd = PixelScene.renderTextBlock( s.shortDesc(), 5 );
 				sd.hardlight( 0xAAAAAA );
 				sd.setPos( 20, y + 10 );
 				add( sd );
@@ -445,15 +491,11 @@ public class WndTamer extends Window {
 			resize( W, (int) back.bottom() );
 		}
 
-		private static String shortDesc( TamerPartner.Skill s ){
-			return Messages.get( TamerPartner.class, "skill_" + s.name().toLowerCase() + "_short" );
-		}
-
 		private static void confirm( final TamingCapsule cap, final Mob m, final TamerPartner.Skill s, final Window teachWnd ){
 			final TamerPartner.Bond b = m.buff( TamerPartner.Bond.class );
 			if (b.skills.size() < TamerPartner.skillSlots( b.level )){
 				GameScene.show( new WndOptions( skillIcon( s, true ), Messages.titleCase( s.title() ),
-						s.desc() + "\n\n" + Messages.get( WndTamer.class, "skill_need", s.minLevel, s.cost ),
+						s.desc() + "\n\n" + Messages.get( WndTamer.class, "skill_need", TamerPartner.learnLevel( m, s ), TamerPartner.learnCost( m, s ) ),
 						Messages.get( WndTamer.class, "learn" ), Messages.get( WndTamer.class, "release_no" ) ){
 					@Override
 					protected void onSelect( int i ){

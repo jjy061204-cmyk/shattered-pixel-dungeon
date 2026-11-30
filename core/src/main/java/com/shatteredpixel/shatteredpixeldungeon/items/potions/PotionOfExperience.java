@@ -21,7 +21,16 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.items.potions;
 
+import com.shatteredpixel.shatteredpixeldungeon.Assets;
+import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
+import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
+import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
+import com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroClass;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.TamerPartner;
+import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
+import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
+import com.watabou.noosa.audio.Sample;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Flare;
 import com.shatteredpixel.shatteredpixeldungeon.effects.FloatingText;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
@@ -45,6 +54,42 @@ public class PotionOfExperience extends Potion {
 		new Flare( 6, 32 ).color(0xFFFF00, true).show( curUser.sprite, 2f );
 	}
 	
+	//테이머의 동료에게 던지면 동료의 레벨이 2 오름
+	public static final int PARTNER_LEVELS = 2;
+
+	@Override
+	public void shatter( int cell ) {
+		Char ch = Actor.findChar( cell );
+		TamerPartner.Bond b = TamerPartner.bond( ch );
+		if (b != null && ch.isAlive()){
+			if (Dungeon.level.heroFOV[cell]) {
+				Sample.INSTANCE.play( Assets.Sounds.SHATTER );
+				splash( cell );
+			}
+			identify();
+			if (b.level >= TamerPartner.MAX_LEVEL){
+				GLog.w( Messages.get( this, "partner_max", ch.name() ) );
+				return;
+			}
+			GLog.p( Messages.get( this, "partner", ch.name() ) );
+			if (ch.sprite != null && ch.sprite.parent != null) {
+				new Flare( 6, 32 ).color( 0xFFFF00, true ).show( ch.sprite, 2f );
+			}
+			b.gainLevels( PARTNER_LEVELS );
+			return;
+		}
+		super.shatter( cell );
+	}
+
+	@Override
+	public String desc() {
+		String d = super.desc();
+		if (isKnown() && Dungeon.hero != null && Dungeon.hero.heroClass == HeroClass.TAMER) {
+			d += "\n\n" + Messages.get( this, "desc_tamer" );
+		}
+		return d;
+	}
+
 	@Override
 	public int value() {
 		return isKnown() ? 50 * quantity : super.value();

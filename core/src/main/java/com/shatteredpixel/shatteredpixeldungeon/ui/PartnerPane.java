@@ -106,8 +106,10 @@ public class PartnerPane extends Button {
 			add( portrait );
 			TamerPartner.Bond b = p.buff( TamerPartner.Bond.class );
 			if (b != null){
+				//전용 기술 → 재사용 대기가 있는 기술 → 늘 켜진 기술 순 (4개까지)
 				if (b.exclusive != null) iconSkills.add( b.exclusive );
-				iconSkills.addAll( b.skills );
+				for (TamerPartner.Skill s : b.skills) if (s.cd > 0) iconSkills.add( s );
+				for (TamerPartner.Skill s : b.skills) if (s.cd <= 0) iconSkills.add( s );
 			}
 			for (TamerPartner.Skill s : iconSkills){
 				if (icons.size() >= 4) break;

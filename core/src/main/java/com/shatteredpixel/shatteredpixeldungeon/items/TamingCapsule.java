@@ -378,11 +378,14 @@ public class TamingCapsule extends Item {
 
 	public void teach( Mob m, TamerPartner.Skill s, TamerPartner.Skill replace ){
 		TamerPartner.Bond b = m.buff( TamerPartner.Bond.class );
-		if (b == null || b.tp < s.cost || b.level < s.minLevel || b.skills.contains( s )) return;
+		if (b == null) return;
+		int lv = TamerPartner.learnLevel( m, s ), cost = TamerPartner.learnCost( m, s );
+		if (!TamerPartner.learnable( m ).contains( s ) || b.tp < cost || b.level < lv || b.skills.contains( s )) return;
 		if (replace != null) b.skills.remove( replace );
 		if (b.skills.size() >= TamerPartner.skillSlots( b.level )) return;
-		b.tp -= s.cost;
+		b.tp -= cost;
 		b.skills.add( s );
+		b.refreshHT();
 		GLog.p( Messages.get( this, "learned", m.name(), s.title() ) );
 		if (m.sprite != null && m.sprite.parent != null){
 			m.sprite.emitter().burst( Speck.factory( Speck.STAR ), 6 );

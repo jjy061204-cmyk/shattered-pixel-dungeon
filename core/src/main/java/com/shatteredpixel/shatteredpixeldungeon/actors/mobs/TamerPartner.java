@@ -24,6 +24,14 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Cripple;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Ooze;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Paralysis;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Weakness;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Vulnerable;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Hex;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Vertigo;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Roots;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Terror;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Charm;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Poison;
+import com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.effects.CellEmitter;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Speck;
@@ -46,6 +54,7 @@ import com.watabou.utils.Random;
 import com.watabou.utils.Reflection;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
 
 public class TamerPartner {
@@ -56,73 +65,341 @@ public class TamerPartner {
 
 	// ───────────────────────── 기술 ─────────────────────────
 
+	//동료 유형: 근접형 · 원거리형 · 특수형 (유형마다 배우는 일반 기술이 다름)
+	public enum Kind { MELEE, RANGED, SPECIAL }
+
+	//기술의 효과 틀 (기술은 틀 + 수치로 정의됨)
+	public enum Tpl { STAT_ACC, STAT_EVA, STAT_DR, STAT_HP, ON_HIT, HIT_HEAL, HIT_EXTRA, LOW_HP_DMG, REFLECT, DMG_REDUCE,
+		KNOCK, PULSE_DEBUFF, PULSE_DAMAGE, DASH, HEAL_SELF, HEAL_ALLY, BARRIER, BLINK, PULL, REGEN, RANGED_BONUS, BARRAGE, SPECIAL }
+
+	private static final int M_ = 0xFF8A6A, D_ = 0x8AC8FF, H_ = 0x8AF08A, S_ = 0xC8A0FF, R_ = 0xFFC86A, U_ = 0xFFFFFF, G_ = 0xFFD84A;
+
 	public enum Skill {
-		//가르칠 수 있는 기술 (배울 수 있는 레벨, 드는 훈련 점수)
-		TACKLE(1, 1), HARDEN(1, 1), AGILITY(3, 1), FOCUS(5, 2), FANG(6, 2), HOWL(8, 2),
-		RECOVER(10, 2), CHARGE(12, 3), THORNS(14, 2), DRAIN(16, 3), FRENZY(18, 3), QUAKE(20, 4),
+		// ── 근접형 일반 기술
+		TACKLE( 1, 1, Tpl.KNOCK, 0.6f, 0, 6, null, BuffIndicator.DUEL_BRAWL, M_ ),
+		HARDEN( 1, 1, Tpl.STAT_DR, 2, 4, 0, null, BuffIndicator.ARMOR, D_ ),
+		FANG( 4, 2, Tpl.ON_HIT, 0.3f, 0, 0, Bleeding.class, BuffIndicator.BLEEDING, M_ ),
+		CHARGE( 8, 2, Tpl.DASH, 4, 1.3f, 12, null, BuffIndicator.MOMENTUM, M_ ),
+		THORNS( 12, 2, Tpl.REFLECT, 0.25f, 0, 0, null, BuffIndicator.THORNS, D_ ),
+		DRAIN( 16, 3, Tpl.HIT_HEAL, 0.15f, 0, 0, null, BuffIndicator.HEART, H_ ),
+		FRENZY( 18, 3, Tpl.LOW_HP_DMG, 0.35f, 0, 0, null, BuffIndicator.RAGE, M_ ),
+		QUAKE( 22, 3, Tpl.PULSE_DAMAGE, 1, 1f, 18, Paralysis.class, BuffIndicator.DAZE, M_ ),
+		// ── 원거리형 일반 기술
+		FOCUS( 1, 1, Tpl.STAT_ACC, 3, 3, 0, null, BuffIndicator.TARGETED, R_ ),
+		AGILITY( 1, 1, Tpl.STAT_EVA, 3, 3, 0, null, BuffIndicator.DUEL_EVASIVE, D_ ),
+		MARKSMAN( 4, 2, Tpl.RANGED_BONUS, 0.3f, 3, 0, null, BuffIndicator.MARK, R_ ),
+		RECOVER( 6, 2, Tpl.HEAL_SELF, 0.4f, 0.35f, 30, null, BuffIndicator.HEALING, H_ ),
+		BARRAGE( 8, 2, Tpl.BARRAGE, 1.6f, 0, 8, null, BuffIndicator.THROWN_WEP, R_ ),
+		SHIELD( 12, 2, Tpl.BARRIER, 0.2f, 0, 25, null, BuffIndicator.ARMOR, S_ ),
+		VULN_SHOT( 16, 3, Tpl.ON_HIT, 0.3f, 3, 0, Vulnerable.class, BuffIndicator.VULNERABLE, R_ ),
+		// ── 특수형 일반 기술
+		HOWL( 1, 1, Tpl.PULSE_DEBUFF, 3, 6, 20, Weakness.class, BuffIndicator.TERROR, S_ ),
+		MEND( 6, 2, Tpl.HEAL_ALLY, 0.15f, 0, 20, null, BuffIndicator.HERB_HEALING, H_ ),
+		SNARE( 10, 2, Tpl.PULSE_DEBUFF, 2, 4, 15, Cripple.class, BuffIndicator.CRIPPLE, S_ ),
+		HEX_AURA( 14, 2, Tpl.PULSE_DEBUFF, 3, 5, 18, Hex.class, BuffIndicator.HEX, S_ ),
+
+		// ── 몬스터마다 고유한 기술 (종마다 3개, 레벨 5·12·20)
+		RAT_GNAW( Tpl.ON_HIT, 0.4f, 0, 0, Bleeding.class, BuffIndicator.BLEEDING ),
+		RAT_SCURRY( Tpl.STAT_EVA, 4, 3, 0, null, BuffIndicator.HASTE ),
+		RAT_TENACITY( Tpl.REGEN, 3, 0, 0, null, BuffIndicator.HERB_HEALING ),
+		SNAKE_VENOM( Tpl.ON_HIT, 0.4f, 0, 0, Poison.class, BuffIndicator.POISON ),
+		SNAKE_COIL( Tpl.STAT_EVA, 6, 2, 0, null, BuffIndicator.DUEL_EVASIVE ),
+		SNAKE_STRIKE( Tpl.HIT_EXTRA, 0.25f, 0.8f, 0, null, BuffIndicator.PREPARATION ),
+		GNOLL_SPEAR( Tpl.HIT_EXTRA, 0.3f, 0.5f, 0, null, BuffIndicator.WEAPON ),
+		GNOLL_YELL( Tpl.PULSE_DEBUFF, 2, 3, 25, Terror.class, BuffIndicator.TERROR ),
+		GNOLL_HIDE( Tpl.STAT_HP, 0.15f, 0, 0, null, BuffIndicator.BARKSKIN ),
+		CRAB_SHELL( Tpl.STAT_DR, 3, 3, 0, null, BuffIndicator.ARMOR ),
+		CRAB_PINCH( Tpl.ON_HIT, 0.4f, 3, 0, Cripple.class, BuffIndicator.CRIPPLE ),
+		CRAB_SIDESTEP( Tpl.STAT_EVA, 3, 4, 0, null, BuffIndicator.DUEL_EVASIVE ),
+		SLIME_GEL( Tpl.DMG_REDUCE, 0.15f, 0, 0, null, BuffIndicator.OOZE ),
+		SLIME_SPRAY( Tpl.PULSE_DEBUFF, 1, 0, 12, Ooze.class, BuffIndicator.OOZE ),
+		SLIME_REFORM( Tpl.REGEN, 2, 0, 0, null, BuffIndicator.HERB_HEALING ),
+		SKEL_SHARDS( Tpl.PULSE_DAMAGE, 1, 0.7f, 15, null, BuffIndicator.PINCUSHION ),
+		SKEL_UNDYING( Tpl.DMG_REDUCE, 0.1f, 0, 0, null, BuffIndicator.ANKH ),
+		SKEL_CRUSH( Tpl.ON_HIT, 0.3f, 3, 0, Vulnerable.class, BuffIndicator.VULNERABLE ),
+		THIEF_NIMBLE( Tpl.STAT_EVA, 4, 3, 0, null, BuffIndicator.HASTE ),
+		THIEF_FEINT( Tpl.ON_HIT, 0.3f, 2, 0, Blindness.class, BuffIndicator.BLINDNESS ),
+		THIEF_STAB( Tpl.HIT_EXTRA, 0.25f, 0.7f, 0, null, BuffIndicator.PREPARATION ),
+		DM100_POWER( Tpl.RANGED_BONUS, 0.25f, 1, 0, null, BuffIndicator.RECHARGING ),
+		DM100_SURGE( Tpl.ON_HIT, 0.15f, 1, 0, Paralysis.class, BuffIndicator.PARALYSIS ),
+		DM100_CIRCUIT( Tpl.BARRIER, 0.2f, 0, 25, null, BuffIndicator.LIGHT_SHIELD ),
+		GUARD_CHAIN( Tpl.PULL, 5, 0, 12, null, BuffIndicator.ROOTS ),
+		GUARD_STANCE( Tpl.STAT_DR, 3, 3, 0, null, BuffIndicator.ARMOR ),
+		GUARD_PRESS( Tpl.ON_HIT, 0.3f, 3, 0, Cripple.class, BuffIndicator.CRIPPLE ),
+		BAT_LEECH( Tpl.HIT_HEAL, 0.2f, 0, 0, null, BuffIndicator.HEART ),
+		BAT_WINGS( Tpl.STAT_EVA, 5, 3, 0, null, BuffIndicator.LEVITATION ),
+		BAT_SONIC( Tpl.PULSE_DEBUFF, 2, 3, 18, Vertigo.class, BuffIndicator.VERTIGO ),
+		BRUTE_RAGE( Tpl.LOW_HP_DMG, 0.4f, 0, 0, null, BuffIndicator.RAGE ),
+		BRUTE_STOMP( Tpl.KNOCK, 0.7f, 0, 8, null, BuffIndicator.DUEL_BRAWL ),
+		BRUTE_MUSCLE( Tpl.STAT_HP, 0.2f, 0, 0, null, BuffIndicator.BARKSKIN ),
+		SHAMAN_FOCUS( Tpl.RANGED_BONUS, 0.25f, 1, 0, null, BuffIndicator.WAND ),
+		SHAMAN_CURSE( Tpl.ON_HIT, 0.3f, 4, 0, Weakness.class, BuffIndicator.WEAKNESS ),
+		SHAMAN_VEIL( Tpl.STAT_EVA, 4, 3, 0, null, BuffIndicator.INVISIBLE ),
+		SPIN_WEB( Tpl.PULSE_DEBUFF, 2, 3, 15, Roots.class, BuffIndicator.ROOTS ),
+		SPIN_VENOM( Tpl.ON_HIT, 0.5f, 0, 0, Poison.class, BuffIndicator.POISON ),
+		SPIN_AMBUSH( Tpl.HIT_EXTRA, 0.25f, 0.7f, 0, null, BuffIndicator.PREPARATION ),
+		DM200_PLATE( Tpl.STAT_DR, 4, 3, 0, null, BuffIndicator.ARMOR ),
+		DM200_GAS( Tpl.PULSE_DEBUFF, 2, 0, 18, Poison.class, BuffIndicator.POISON ),
+		DM200_RAM( Tpl.DASH, 4, 1.3f, 14, null, BuffIndicator.MOMENTUM ),
+		ELEM_BURST( Tpl.PULSE_DAMAGE, 1, 0.8f, 15, Burning.class, BuffIndicator.FIRE ),
+		ELEM_ARMOR( Tpl.BARRIER, 0.2f, 0, 25, null, BuffIndicator.LIGHT_SHIELD ),
+		ELEM_SPARK( Tpl.HIT_EXTRA, 0.3f, 0.5f, 0, null, BuffIndicator.WAND ),
+		MONK_FLURRY( Tpl.HIT_EXTRA, 0.35f, 0.5f, 0, null, BuffIndicator.COMBO ),
+		MONK_PARRY( Tpl.STAT_EVA, 5, 3, 0, null, BuffIndicator.DUEL_EVASIVE ),
+		MONK_MEDITATE( Tpl.HEAL_SELF, 0.5f, 0.3f, 25, null, BuffIndicator.MONK_ENERGY ),
+		WARLOCK_HEX( Tpl.ON_HIT, 0.3f, 4, 0, Hex.class, BuffIndicator.HEX ),
+		WARLOCK_SIPHON( Tpl.HIT_HEAL, 0.15f, 0, 0, null, BuffIndicator.HEART ),
+		WARLOCK_SHROUD( Tpl.BARRIER, 0.2f, 0, 25, null, BuffIndicator.SHADOWS ),
+		GOLEM_PULL( Tpl.PULL, 4, 0, 12, null, BuffIndicator.ROOTS ),
+		GOLEM_STONE( Tpl.DMG_REDUCE, 0.2f, 0, 0, null, BuffIndicator.BARKSKIN ),
+		GOLEM_SLAM( Tpl.PULSE_DAMAGE, 1, 1f, 15, Paralysis.class, BuffIndicator.DAZE ),
+		SUCC_CHARM( Tpl.ON_HIT, 0.25f, 3, 0, Charm.class, BuffIndicator.HEART ),
+		SUCC_BLINK( Tpl.BLINK, 6, 0, 12, null, BuffIndicator.INVISIBLE ),
+		SUCC_DRAIN( Tpl.HIT_HEAL, 0.25f, 0, 0, null, BuffIndicator.HEART ),
+		EYE_PIERCE( Tpl.RANGED_BONUS, 0.3f, 3, 0, null, BuffIndicator.MIND_VISION ),
+		EYE_DREAD( Tpl.PULSE_DEBUFF, 3, 3, 20, Terror.class, BuffIndicator.TERROR ),
+		EYE_GAZE( Tpl.STAT_ACC, 5, 3, 0, null, BuffIndicator.FORESIGHT ),
+		SCORP_STING( Tpl.ON_HIT, 0.4f, 0, 0, Poison.class, BuffIndicator.POISON ),
+		SCORP_CARAPACE( Tpl.STAT_DR, 3, 3, 0, null, BuffIndicator.ARMOR ),
+		SCORP_SNIPE( Tpl.RANGED_BONUS, 0.3f, 3, 0, null, BuffIndicator.MARK ),
+		RIP_LEAP( Tpl.DASH, 5, 1.3f, 12, null, BuffIndicator.MOMENTUM ),
+		RIP_TEAR( Tpl.ON_HIT, 0.5f, 0, 0, Bleeding.class, BuffIndicator.BLEEDING ),
+		RIP_FURY( Tpl.LOW_HP_DMG, 0.4f, 0, 0, null, BuffIndicator.RAGE ),
+		SCOUT_STEP( Tpl.STAT_EVA, 4, 3, 0, null, BuffIndicator.HASTE ),
+		SCOUT_AMBUSH( Tpl.HIT_EXTRA, 0.3f, 0.6f, 0, null, BuffIndicator.PREPARATION ),
+		SCOUT_CHASE( Tpl.DASH, 4, 1.2f, 12, null, BuffIndicator.MOMENTUM ),
+		JAV_PRACTICE( Tpl.RANGED_BONUS, 0.25f, 2, 0, null, BuffIndicator.THROWN_WEP ),
+		JAV_PIERCE( Tpl.ON_HIT, 0.35f, 0, 0, Bleeding.class, BuffIndicator.BLEEDING ),
+		JAV_DISTANCE( Tpl.STAT_EVA, 4, 3, 0, null, BuffIndicator.DUEL_EVASIVE ),
+		SCRAP_ARMOR( Tpl.STAT_DR, 4, 3, 0, null, BuffIndicator.ARMOR ),
+		SCRAP_SWING( Tpl.KNOCK, 0.7f, 0, 8, null, BuffIndicator.DUEL_BRAWL ),
+		SCRAP_HIDE( Tpl.STAT_HP, 0.15f, 0, 0, null, BuffIndicator.BARKSKIN ),
+		CENT_FORMATION( Tpl.STAT_DR, 3, 3, 0, null, BuffIndicator.ARMOR ),
+		CENT_ORDER( Tpl.DASH, 4, 1.3f, 12, null, BuffIndicator.MOMENTUM ),
+		CENT_WARCRY( Tpl.PULSE_DEBUFF, 3, 5, 20, Weakness.class, BuffIndicator.CHALLENGE ),
+		KNIGHT_SHIELD( Tpl.STAT_DR, 4, 3, 0, null, BuffIndicator.ARMOR ),
+		KNIGHT_CHARGE( Tpl.DASH, 4, 1.4f, 12, null, BuffIndicator.MOMENTUM ),
+		KNIGHT_BLADE( Tpl.HIT_EXTRA, 0.3f, 0.5f, 0, null, BuffIndicator.WEAPON ),
+		BRIDE_LEECH( Tpl.HIT_HEAL, 0.25f, 0, 0, null, BuffIndicator.HEART ),
+		BRIDE_CHARM( Tpl.ON_HIT, 0.25f, 3, 0, Charm.class, BuffIndicator.HEART ),
+		BRIDE_VEIL( Tpl.BARRIER, 0.2f, 0, 25, null, BuffIndicator.SHADOWS ),
+		GEN_M_SMASH( Tpl.HIT_EXTRA, 0.3f, 0.5f, 0, null, BuffIndicator.WEAPON ),
+		GEN_M_GRIT( Tpl.LOW_HP_DMG, 0.3f, 0, 0, null, BuffIndicator.RAGE ),
+		GEN_M_TOUGH( Tpl.STAT_HP, 0.15f, 0, 0, null, BuffIndicator.BARKSKIN ),
+		GEN_R_AIM( Tpl.RANGED_BONUS, 0.25f, 2, 0, null, BuffIndicator.MARK ),
+		GEN_R_HARASS( Tpl.ON_HIT, 0.3f, 3, 0, Cripple.class, BuffIndicator.CRIPPLE ),
+		GEN_R_GUARD( Tpl.BARRIER, 0.2f, 0, 25, null, BuffIndicator.LIGHT_SHIELD ),
+		GEN_S_CONFUSE( Tpl.PULSE_DEBUFF, 2, 3, 18, Vertigo.class, BuffIndicator.VERTIGO ),
+		GEN_S_MEND( Tpl.HEAL_SELF, 0.4f, 0.3f, 25, null, BuffIndicator.HEALING ),
+		GEN_S_DODGE( Tpl.STAT_EVA, 4, 3, 0, null, BuffIndicator.DUEL_EVASIVE ),
+
 		//희귀 몬스터 전용 기술 (잡을 때부터 지니고 있고 가르칠 수 없음)
-		BLOOD_FANG, IRON_HIDE, ACID_BODY, SHADOW_HAND, EXILE_WILL, FLURRY, CORRODE, CHAOS_TOUCH, BLOOD_KISS, COMMAND, CHAMPION;
+		BLOOD_FANG( BuffIndicator.BLEEDING ), IRON_HIDE( BuffIndicator.BARKSKIN ), ACID_BODY( BuffIndicator.OOZE ),
+		SHADOW_HAND( BuffIndicator.SHADOWS ), EXILE_WILL( BuffIndicator.HERB_HEALING ), FLURRY( BuffIndicator.COMBO ),
+		CORRODE( BuffIndicator.POISON ), CHAOS_TOUCH( BuffIndicator.WAND ), BLOOD_KISS( BuffIndicator.HEART ),
+		COMMAND( BuffIndicator.CHALLENGE ), CHAMPION( BuffIndicator.CORRUPT );
 
-		public final int minLevel, cost;
-		public final boolean exclusive;
+		public final int minLevel, cost, cd, icon, tint;
+		public final Tpl tpl;
+		public final float a, b;
+		public final Class<? extends Buff> buff;
+		public final boolean exclusive, unique;
 
-		Skill( int minLevel, int cost ){
-			this.minLevel = minLevel; this.cost = cost; this.exclusive = false;
+		//일반 기술
+		Skill( int minLevel, int cost, Tpl tpl, float a, float b, int cd, Class<? extends Buff> buff, int icon, int tint ){
+			this.minLevel = minLevel; this.cost = cost; this.tpl = tpl; this.a = a; this.b = b; this.cd = cd; this.buff = buff;
+			this.icon = icon; this.tint = tint; this.exclusive = false; this.unique = false;
 		}
-		Skill(){
-			this.minLevel = 0; this.cost = 0; this.exclusive = true;
+		//고유 기술 (배울 레벨·점수는 종의 몇 번째 기술인지로 정함)
+		Skill( Tpl tpl, float a, float b, int cd, Class<? extends Buff> buff, int icon ){
+			this.minLevel = 0; this.cost = 0; this.tpl = tpl; this.a = a; this.b = b; this.cd = cd; this.buff = buff;
+			this.icon = icon; this.tint = 0xFFB0FF; this.exclusive = false; this.unique = true;
+		}
+		//전용 기술
+		Skill( int icon ){
+			this.minLevel = 0; this.cost = 0; this.tpl = Tpl.SPECIAL; this.a = 0; this.b = 0; this.cd = 0; this.buff = null;
+			this.icon = icon; this.tint = G_; this.exclusive = true; this.unique = false;
 		}
 
 		public String title(){
 			return Messages.get( TamerPartner.class, "skill_" + name().toLowerCase() );
 		}
+
+		//설명: 전용 기술은 따로 쓴 글, 나머지는 효과 틀 + 수치로 만듦
 		public String desc(){
-			return Messages.get( TamerPartner.class, "skill_" + name().toLowerCase() + "_desc" );
-		}
-
-		//기술 아이콘: 원작 버프 아이콘을 빌려 빛깔로 구분 (동료 창·동료 표시줄에 씀)
-		public int icon(){
-			switch (this){
-				case TACKLE: return com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator.DUEL_BRAWL;
-				case HARDEN: return com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator.ARMOR;
-				case AGILITY: return com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator.DUEL_EVASIVE;
-				case FOCUS: return com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator.TARGETED;
-				case FANG: case BLOOD_FANG: return com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator.BLEEDING;
-				case HOWL: return com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator.TERROR;
-				case RECOVER: return com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator.HEALING;
-				case CHARGE: return com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator.MOMENTUM;
-				case THORNS: return com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator.THORNS;
-				case DRAIN: case BLOOD_KISS: return com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator.HEART;
-				case FRENZY: return com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator.RAGE;
-				case QUAKE: return com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator.DAZE;
-				case IRON_HIDE: return com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator.BARKSKIN;
-				case ACID_BODY: return com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator.OOZE;
-				case SHADOW_HAND: return com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator.SHADOWS;
-				case EXILE_WILL: return com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator.HERB_HEALING;
-				case FLURRY: return com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator.COMBO;
-				case CORRODE: return com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator.POISON;
-				case CHAOS_TOUCH: return com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator.WAND;
-				case COMMAND: return com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator.CHALLENGE;
-				case CHAMPION: default: return com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator.CORRUPT;
+			if (exclusive) return Messages.get( TamerPartner.class, "skill_" + name().toLowerCase() + "_desc" );
+			String bn = buff == null ? "" : Messages.get( buff, "name" );
+			int pa = Math.round( a * 100 );
+			switch (tpl){
+				case STAT_ACC: case STAT_EVA: case STAT_DR:
+					return Messages.get( TamerPartner.class, "tpl_" + tpl.name().toLowerCase(), (int) a, (int) b );
+				case ON_HIT:
+					if (buff == Bleeding.class || buff == Poison.class) return Messages.get( TamerPartner.class, "tpl_on_hit_lvl", pa, bn );
+					return Messages.get( TamerPartner.class, "tpl_on_hit", pa, bn, (int) b );
+				case HIT_EXTRA: return Messages.get( TamerPartner.class, "tpl_hit_extra", pa, Math.round( b * 100 ) );
+				case PULSE_DEBUFF:
+					if (buff == Poison.class || buff == Ooze.class) return Messages.get( TamerPartner.class, "tpl_pulse_debuff_lvl", (int) a, bn, cd );
+					return Messages.get( TamerPartner.class, "tpl_pulse_debuff", (int) a, bn, (int) b, cd );
+				case PULSE_DAMAGE:
+					return Messages.get( TamerPartner.class, buff == null ? "tpl_pulse_damage" : "tpl_pulse_damage_buff", Math.round( b * 100 ), cd, bn );
+				case DASH: return Messages.get( TamerPartner.class, "tpl_dash", (int) a, Math.round( b * 100 ), cd );
+				case HEAL_SELF: return Messages.get( TamerPartner.class, "tpl_heal_self", pa, Math.round( b * 100 ), cd );
+				case HEAL_ALLY: case BARRIER: case KNOCK: return Messages.get( TamerPartner.class, "tpl_" + tpl.name().toLowerCase(), pa, cd );
+				case BLINK: case PULL: return Messages.get( TamerPartner.class, "tpl_" + tpl.name().toLowerCase(), (int) a, cd );
+				case REGEN: return Messages.get( TamerPartner.class, "tpl_regen", (int) a );
+				case RANGED_BONUS: return Messages.get( TamerPartner.class, (int) b <= 1 ? "tpl_ranged_bonus_any" : "tpl_ranged_bonus", pa, (int) b );
+				case BARRAGE: return Messages.get( TamerPartner.class, "tpl_barrage", cd, Math.round( (a - 1) * 100 ) );
+				default: return Messages.get( TamerPartner.class, "tpl_" + tpl.name().toLowerCase(), pa );
 			}
 		}
 
-		//전용 기술은 금빛, 공격 기술은 붉게, 지키는 기술은 푸르게, 회복은 초록
-		public int tint(){
-			if (exclusive) return 0xFFD84A;
-			switch (this){
-				case TACKLE: case FANG: case CHARGE: case FRENZY: case QUAKE: return 0xFF8A6A;
-				case HARDEN: case AGILITY: case THORNS: return 0x8AC8FF;
-				case RECOVER: case DRAIN: return 0x8AF08A;
-				default: return 0xFFFFFF;
+		public String shortDesc(){
+			if (exclusive) return "";
+			String bn = buff == null ? "" : Messages.get( buff, "name" );
+			int pa = Math.round( a * 100 );
+			switch (tpl){
+				case ON_HIT: case PULSE_DEBUFF:
+					return Messages.get( TamerPartner.class, "tplshort_" + tpl.name().toLowerCase(), tpl == Tpl.ON_HIT ? pa : (int) a, bn );
+				case HIT_EXTRA: return Messages.get( TamerPartner.class, "tplshort_hit_extra", pa, Math.round( b * 100 ) );
+				case KNOCK: case BARRAGE: return Messages.get( TamerPartner.class, "tplshort_" + tpl.name().toLowerCase(), cd );
+				case REGEN: return Messages.get( TamerPartner.class, "tplshort_regen", (int) a );
+				case STAT_ACC: case STAT_EVA: case STAT_DR: case PULSE_DAMAGE: case DASH: case HEAL_SELF: case HEAL_ALLY:
+				case BARRIER: case BLINK: case PULL:
+					return Messages.get( TamerPartner.class, "tplshort_" + tpl.name().toLowerCase() );
+				default: return Messages.get( TamerPartner.class, "tplshort_" + tpl.name().toLowerCase(), pa );
 			}
 		}
 
-		public static ArrayList<Skill> teachable(){
+		public int icon(){ return icon; }
+		public int tint(){ return tint; }
+
+		//설명에 적힌 원거리 적용: 원거리형 동료의 '근접 공격 시' 효과는 원거리 공격에도 걸림
+		public static ArrayList<Skill> pool( Kind k ){
 			ArrayList<Skill> out = new ArrayList<>();
-			for (Skill s : values()) if (!s.exclusive) out.add( s );
+			switch (k){
+				case MELEE: Collections.addAll( out, TACKLE, HARDEN, FANG, CHARGE, THORNS, DRAIN, FRENZY, QUAKE ); break;
+				case RANGED: Collections.addAll( out, FOCUS, AGILITY, MARKSMAN, RECOVER, BARRAGE, SHIELD, VULN_SHOT ); break;
+				case SPECIAL: Collections.addAll( out, HOWL, AGILITY, RECOVER, MEND, SNARE, SHIELD, HEX_AURA, DRAIN ); break;
+			}
 			return out;
 		}
+	}
+
+	//고유 기술 배울 레벨·훈련 점수 (종의 첫째·둘째·셋째 기술)
+	public static final int[] UNIQUE_LEVEL = { 5, 12, 20 }, UNIQUE_COST = { 2, 3, 4 };
+
+	//몬스터 종: 유형과 고유 기술 3개
+	public enum Species {
+		RAT( Kind.MELEE, Skill.RAT_GNAW, Skill.RAT_SCURRY, Skill.RAT_TENACITY ),
+		SNAKE( Kind.MELEE, Skill.SNAKE_VENOM, Skill.SNAKE_COIL, Skill.SNAKE_STRIKE ),
+		GNOLL( Kind.MELEE, Skill.GNOLL_SPEAR, Skill.GNOLL_YELL, Skill.GNOLL_HIDE ),
+		CRAB( Kind.MELEE, Skill.CRAB_SHELL, Skill.CRAB_PINCH, Skill.CRAB_SIDESTEP ),
+		SLIME( Kind.SPECIAL, Skill.SLIME_GEL, Skill.SLIME_SPRAY, Skill.SLIME_REFORM ),
+		SKELETON( Kind.MELEE, Skill.SKEL_SHARDS, Skill.SKEL_UNDYING, Skill.SKEL_CRUSH ),
+		THIEF( Kind.SPECIAL, Skill.THIEF_NIMBLE, Skill.THIEF_FEINT, Skill.THIEF_STAB ),
+		DM100( Kind.RANGED, Skill.DM100_POWER, Skill.DM100_SURGE, Skill.DM100_CIRCUIT ),
+		GUARD( Kind.SPECIAL, Skill.GUARD_CHAIN, Skill.GUARD_STANCE, Skill.GUARD_PRESS ),
+		BAT( Kind.MELEE, Skill.BAT_LEECH, Skill.BAT_WINGS, Skill.BAT_SONIC ),
+		BRUTE( Kind.MELEE, Skill.BRUTE_RAGE, Skill.BRUTE_STOMP, Skill.BRUTE_MUSCLE ),
+		SHAMAN( Kind.RANGED, Skill.SHAMAN_FOCUS, Skill.SHAMAN_CURSE, Skill.SHAMAN_VEIL ),
+		SPINNER( Kind.SPECIAL, Skill.SPIN_WEB, Skill.SPIN_VENOM, Skill.SPIN_AMBUSH ),
+		DM200( Kind.SPECIAL, Skill.DM200_PLATE, Skill.DM200_GAS, Skill.DM200_RAM ),
+		ELEMENTAL( Kind.SPECIAL, Skill.ELEM_BURST, Skill.ELEM_ARMOR, Skill.ELEM_SPARK ),
+		MONK( Kind.MELEE, Skill.MONK_FLURRY, Skill.MONK_PARRY, Skill.MONK_MEDITATE ),
+		WARLOCK( Kind.RANGED, Skill.WARLOCK_HEX, Skill.WARLOCK_SIPHON, Skill.WARLOCK_SHROUD ),
+		GOLEM( Kind.SPECIAL, Skill.GOLEM_PULL, Skill.GOLEM_STONE, Skill.GOLEM_SLAM ),
+		SUCCUBUS( Kind.SPECIAL, Skill.SUCC_CHARM, Skill.SUCC_BLINK, Skill.SUCC_DRAIN ),
+		EYE( Kind.RANGED, Skill.EYE_PIERCE, Skill.EYE_DREAD, Skill.EYE_GAZE ),
+		SCORPIO( Kind.RANGED, Skill.SCORP_STING, Skill.SCORP_CARAPACE, Skill.SCORP_SNIPE ),
+		RIPPER( Kind.MELEE, Skill.RIP_LEAP, Skill.RIP_TEAR, Skill.RIP_FURY ),
+		GNOLL_SCOUT( Kind.MELEE, Skill.SCOUT_STEP, Skill.SCOUT_AMBUSH, Skill.SCOUT_CHASE ),
+		JAVELINEER( Kind.RANGED, Skill.JAV_PRACTICE, Skill.JAV_PIERCE, Skill.JAV_DISTANCE ),
+		SCRAP_GNOLL( Kind.MELEE, Skill.SCRAP_ARMOR, Skill.SCRAP_SWING, Skill.SCRAP_HIDE ),
+		CENTURION( Kind.MELEE, Skill.CENT_FORMATION, Skill.CENT_ORDER, Skill.CENT_WARCRY ),
+		KNIGHT( Kind.MELEE, Skill.KNIGHT_SHIELD, Skill.KNIGHT_CHARGE, Skill.KNIGHT_BLADE ),
+		BRIDE( Kind.SPECIAL, Skill.BRIDE_LEECH, Skill.BRIDE_CHARM, Skill.BRIDE_VEIL ),
+		GENERIC_MELEE( Kind.MELEE, Skill.GEN_M_SMASH, Skill.GEN_M_GRIT, Skill.GEN_M_TOUGH ),
+		GENERIC_RANGED( Kind.RANGED, Skill.GEN_R_AIM, Skill.GEN_R_HARASS, Skill.GEN_R_GUARD ),
+		GENERIC_SPECIAL( Kind.SPECIAL, Skill.GEN_S_CONFUSE, Skill.GEN_S_MEND, Skill.GEN_S_DODGE );
+
+		public final Kind kind;
+		public final Skill[] uniques;
+		Species( Kind kind, Skill... uniques ){
+			this.kind = kind; this.uniques = uniques;
+		}
+	}
+
+	//몬스터 → 종 (희귀 변종·수정 광맥 변종은 원래 몬스터를 물려받아 같은 종)
+	public static Species speciesOf( Mob m ){
+		if (m == null) return Species.GENERIC_MELEE;
+		if (m instanceof Rat) return Species.RAT;
+		if (m instanceof Snake) return Species.SNAKE;
+		if (m instanceof GnollScout) return Species.GNOLL_SCOUT;
+		if (m instanceof GnollJavelineer) return Species.JAVELINEER;
+		if (m instanceof ScrapGnoll) return Species.SCRAP_GNOLL;
+		if (m instanceof GnollCenturion) return Species.CENTURION;
+		if (m instanceof Gnoll) return Species.GNOLL;
+		if (m instanceof Crab) return Species.CRAB;
+		if (m instanceof Slime) return Species.SLIME;
+		if (m instanceof Skeleton) return Species.SKELETON;
+		if (m instanceof Thief) return Species.THIEF;
+		if (m instanceof DM100) return Species.DM100;
+		if (m instanceof Guard) return Species.GUARD;
+		if (m instanceof Bat) return Species.BAT;
+		if (m instanceof Brute) return Species.BRUTE;
+		if (m instanceof Shaman) return Species.SHAMAN;
+		if (m instanceof Spinner) return Species.SPINNER;
+		if (m instanceof DM200) return Species.DM200;
+		if (m instanceof Elemental) return Species.ELEMENTAL;
+		if (m instanceof Monk) return Species.MONK;
+		if (m instanceof Warlock) return Species.WARLOCK;
+		if (m instanceof Golem) return Species.GOLEM;
+		if (m instanceof Succubus) return Species.SUCCUBUS;
+		if (m instanceof Eye) return Species.EYE;
+		if (m instanceof Scorpio) return Species.SCORPIO;
+		if (m instanceof RipperDemon) return Species.RIPPER;
+		if (m instanceof CastleKnight) return Species.KNIGHT;
+		if (m instanceof VampireBride) return Species.BRIDE;
+		//모르는 몬스터: 원거리 공격(canAttack)을 따로 정한 몬스터는 원거리형, 나머지는 근접형
+		Species cached = GENERIC_CACHE.get( m.getClass() );
+		if (cached != null) return cached;
+		Species out = Species.GENERIC_MELEE;
+		for (Class<?> c = m.getClass(); c != null && c != Mob.class; c = c.getSuperclass()){
+			try {
+				c.getDeclaredMethod( "canAttack", Char.class );
+				out = Species.GENERIC_RANGED;
+				break;
+			} catch (NoSuchMethodException ignored){}
+		}
+		GENERIC_CACHE.put( m.getClass(), out );
+		return out;
+	}
+	private static final HashMap<Class<?>, Species> GENERIC_CACHE = new HashMap<>();
+
+	public static Kind kindOf( Mob m ){
+		return speciesOf( m ).kind;
+	}
+
+	//이 동료가 배울 수 있는 기술: 유형의 일반 기술 + 그 종의 고유 기술 3개
+	public static ArrayList<Skill> learnable( Mob m ){
+		ArrayList<Skill> out = new ArrayList<>();
+		Collections.addAll( out, speciesOf( m ).uniques );
+		out.addAll( Skill.pool( kindOf( m ) ) );
+		return out;
+	}
+
+	public static int learnLevel( Mob m, Skill s ){
+		if (!s.unique) return s.minLevel;
+		Skill[] u = speciesOf( m ).uniques;
+		for (int i = 0; i < u.length; i++) if (u[i] == s) return UNIQUE_LEVEL[i];
+		return 99;
+	}
+
+	public static int learnCost( Mob m, Skill s ){
+		if (!s.unique) return s.cost;
+		Skill[] u = speciesOf( m ).uniques;
+		for (int i = 0; i < u.length; i++) if (u[i] == s) return UNIQUE_COST[i];
+		return 99;
 	}
 
 	//희귀 몬스터 → 전용 기술
@@ -179,13 +456,14 @@ public class TamerPartner {
 		return Math.max( 1, Math.min( MAX_LEVEL, depth + Random.IntRange( -1, 1 ) ) );
 	}
 
+	//다음 레벨까지 경험치 (테이머 5+5L 보다 훨씬 적음)
 	public static int expToLevel( int level ){
-		return 5 + 5 * level;
+		return 3 + 3 * level;
 	}
 
-	//기술 칸: 처음 1칸, 레벨 10·20에 1칸씩
+	//기술 칸: 처음 2칸, 레벨 8·15·22에 1칸씩 (최대 5칸)
 	public static int skillSlots( int level ){
-		return 1 + (level >= 10 ? 1 : 0) + (level >= 20 ? 1 : 0);
+		return 2 + (level >= 8 ? 1 : 0) + (level >= 15 ? 1 : 0) + (level >= 22 ? 1 : 0);
 	}
 
 	// ───────────────────────── 동료의 유대 (동료 몬스터에 붙음) ─────────────────────────
@@ -203,8 +481,8 @@ public class TamerPartner {
 		public ArrayList<Skill> skills = new ArrayList<>();
 		public Skill exclusive = null;
 
-		int cdTackle, cdHowl, cdRecover, cdCharge, cdQuake;
-		boolean tackleReady = true;
+		//기술별 재사용 대기 (턴)
+		final HashMap<Skill, Integer> cds = new HashMap<>();
 		int regen;
 
 		@Override
@@ -232,62 +510,89 @@ public class TamerPartner {
 			return Dungeon.hero == null ? 0 : Dungeon.hero.pointsInTalent( t );
 		}
 
+		public Kind kind(){
+			return target instanceof Mob ? kindOf( (Mob) target ) : Kind.MELEE;
+		}
+
+		//이 틀을 쓰는 기술의 수치 합 (같은 틀 기술이 여럿이면 더함)
+		float sum( Tpl t, boolean useB ){
+			float v = 0;
+			for (Skill s : skills) if (s.tpl == t) v += useB ? s.b : s.a;
+			return v;
+		}
+
+		float statSum( Tpl t ){
+			float v = 0;
+			for (Skill s : skills) if (s.tpl == t) v += s.a + (s.b > 0 ? level / s.b : 0);
+			return v;
+		}
+
 		//재사용 대기 (동료 표시줄·창에서 어둡게 그림). 0이면 준비됨
 		public int cooldown( Skill s ){
-			switch (s){
-				case TACKLE: return tackleReady ? 0 : cdTackle;
-				case HOWL: return cdHowl;
-				case RECOVER: return cdRecover;
-				case CHARGE: return cdCharge;
-				case QUAKE: return cdQuake;
-				default: return 0;
-			}
+			Integer c = cds.get( s );
+			return c == null ? 0 : c;
 		}
 		public static int maxCooldown( Skill s ){
-			switch (s){
-				case TACKLE: return 6;
-				case HOWL: return 20;
-				case RECOVER: return 30;
-				case CHARGE: return 12;
-				case QUAKE: return 18;
-				default: return 0;
-			}
+			return s.cd;
 		}
+		boolean ready( Skill s ){ return cooldown( s ) <= 0; }
+		void use( Skill s ){ cds.put( s, s.cd ); }
 
 		float capsuleBonus(){
 			return TamingCapsule.powerBonus();
 		}
 
+		// ── 레벨에 따른 성장 (유형마다 더 크는 능력치가 다름)
+		//근접형: 체력 +1.5%/레벨·방어 +레벨/5, 원거리형: 공격력 +1.5%/레벨·명중 +레벨/4, 특수형: 체력·공격력 +0.8%/레벨·회피 +레벨/4
+		float kindHP(){
+			switch (kind()){
+				case MELEE: return 1f + 0.015f * (level - 1);
+				case SPECIAL: return 1f + 0.008f * (level - 1);
+				default: return 1f;
+			}
+		}
+		float kindDmg(){
+			switch (kind()){
+				case RANGED: return 1f + 0.015f * (level - 1);
+				case SPECIAL: return 1f + 0.008f * (level - 1);
+				default: return 1f;
+			}
+		}
+
 		public int computeHT(){
 			float t = 1f + 0.1f * talent( com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent.HARDY_PARTNERS );
-			return Math.max( 4, Math.round( baseHT * hpCurve( level ) / hpCurve( nativeLvl ) * capsuleBonus() * t ) );
+			t += statSum( Tpl.STAT_HP );
+			return Math.max( 4, Math.round( baseHT * hpCurve( level ) / hpCurve( nativeLvl ) * capsuleBonus() * t * kindHP() ) );
 		}
 
 		public float dmgMul(){
-			float f = dmgCurve( level ) / dmgCurve( nativeLvl ) * capsuleBonus();
+			float f = dmgCurve( level ) / dmgCurve( nativeLvl ) * capsuleBonus() * kindDmg();
 			f *= 1f + 0.07f * talent( com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent.FERAL_POWER );
-			if (has( Skill.FRENZY ) && target != null && target.HP * 2 < target.HT) f *= 1.35f;
+			if (target != null && target.HP * 2 < target.HT) f *= 1f + sum( Tpl.LOW_HP_DMG, false );
 			if (has( Skill.COMMAND )) f *= 1.15f;
 			return f;
 		}
 
 		public int accBonus(){
 			int b = Math.round( 1.3f * (level - nativeLvl) );
-			if (has( Skill.FOCUS )) b += 3 + level / 3;
+			if (kind() == Kind.RANGED) b += level / 4;
+			b += Math.round( statSum( Tpl.STAT_ACC ) );
 			b += 2 * talent( com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent.FERAL_POWER );
 			return b;
 		}
 
 		public int evaBonus(){
 			int b = Math.round( 1.1f * (level - nativeLvl) );
-			if (has( Skill.AGILITY )) b += 3 + level / 3;
+			if (kind() == Kind.SPECIAL) b += level / 4;
+			b += Math.round( statSum( Tpl.STAT_EVA ) );
 			if (has( Skill.SHADOW_HAND )) b += 2 + level / 5;
 			return b;
 		}
 
 		public int drBonus(){
 			int b = Math.max( 0, Math.round( 0.5f * (level - nativeLvl) ) );
-			if (has( Skill.HARDEN )) b += 2 + level / 4;
+			if (kind() == Kind.MELEE) b += level / 5;
+			b += Math.round( statSum( Tpl.STAT_DR ) );
 			if (has( Skill.IRON_HIDE )) b += 2 + level / 3;
 			return b;
 		}
@@ -300,117 +605,212 @@ public class TamerPartner {
 			target.HP = Math.max( target.HP > 0 ? 1 : 0, Math.min( target.HT, target.HT - lost ) );
 		}
 
+		//레벨이 오르기 전후 능력치 (레벨업 알림에 씀)
+		int[] snapshot(){
+			return new int[]{ target == null ? 0 : target.HT, Math.round( dmgMul() * 100 ), accBonus(), evaBonus(), drBonus() };
+		}
+
 		public void gainExp( int amount ){
 			if (amount <= 0 || level >= MAX_LEVEL) return;
 			exp += amount;
-			boolean up = false;
+			int[] before = snapshot();
+			int from = level;
 			while (level < MAX_LEVEL && exp >= expToLevel( level )){
 				exp -= expToLevel( level );
 				level++;
 				tp++;
 				//훈련 교관 +2: 짝수 레벨마다 훈련 점수 1점 더
 				if (talent( com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent.DRILL_MASTER ) >= 2 && level % 2 == 0) tp++;
-				up = true;
 			}
 			if (level >= MAX_LEVEL) exp = 0;
-			if (up){
-				refreshHT();
-				if (target != null) target.HP = Math.min( target.HT, target.HP + target.HT / 5 );
-				if (target != null && target.sprite != null){
-					target.sprite.showStatus( CharSprite.POSITIVE, Messages.get( TamerPartner.class, "level_up_short", level ) );
-					target.sprite.emitter().burst( Speck.factory( Speck.STAR ), 6 );
-				}
-				GLog.p( Messages.get( TamerPartner.class, "level_up", target == null ? "" : target.name(), level ) );
-				if (skills.size() < skillSlots( level ) || tp > 0) {
-					GLog.i( Messages.get( TamerPartner.class, "can_learn" ) );
-				}
-			}
+			if (level > from) onLevelUp( from, before );
 		}
 
+		//레벨을 바로 올림 (경험 물약을 던졌을 때)
+		public void gainLevels( int n ){
+			int from = level;
+			int[] before = snapshot();
+			for (int i = 0; i < n && level < MAX_LEVEL; i++){
+				level++;
+				tp++;
+				if (talent( com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent.DRILL_MASTER ) >= 2 && level % 2 == 0) tp++;
+			}
+			if (level >= MAX_LEVEL) exp = 0;
+			if (level > from) onLevelUp( from, before );
+		}
+
+		private void onLevelUp( int from, int[] before ){
+			refreshHT();
+			if (target != null) target.HP = Math.min( target.HT, target.HP + target.HT / 5 );
+			int[] after = snapshot();
+			if (target != null && target.sprite != null && target.sprite.parent != null){
+				target.sprite.showStatus( CharSprite.POSITIVE, Messages.get( TamerPartner.class, "level_up_short", level ) );
+				target.sprite.emitter().burst( Speck.factory( Speck.STAR ), 6 );
+			}
+			Sample.INSTANCE.play( Assets.Sounds.LEVELUP, 0.6f, 1.3f );
+			GLog.p( Messages.get( TamerPartner.class, "level_up", target == null ? "" : target.name(), level ) );
+			GLog.i( Messages.get( TamerPartner.class, "level_gain", after[0] - before[0], after[1] - before[1], after[2] - before[2],
+					after[3] - before[3], after[4] - before[4] ) );
+			//새로 배울 수 있게 된 기술 알림
+			if (target instanceof Mob){
+				for (Skill s : learnable( (Mob) target )){
+					int ll = learnLevel( (Mob) target, s );
+					if (ll > from && ll <= level && !skills.contains( s )){
+						GLog.p( Messages.get( TamerPartner.class, "new_skill", target.name(), s.title() ) );
+					}
+				}
+			}
+			if (skillSlots( level ) > skillSlots( from )) GLog.p( Messages.get( TamerPartner.class, "new_slot", skillSlots( level ) ) );
+		}
+
+		// ── 매 턴: 재사용 대기, 재생, 기술 자동 사용
 		@Override
 		public boolean act(){
-			if (cdTackle > 0 && --cdTackle == 0) tackleReady = true;
-			if (cdHowl > 0) cdHowl--;
-			if (cdRecover > 0) cdRecover--;
-			if (cdCharge > 0) cdCharge--;
-			if (cdQuake > 0) cdQuake--;
-
+			for (Skill s : cds.keySet().toArray( new Skill[0] )){
+				int v = cds.get( s ) - 1;
+				if (v <= 0) cds.remove( s ); else cds.put( s, v );
+			}
 			if (target instanceof Mob && target.isAlive() && target.HP > 0){
 				Mob m = (Mob) target;
-				//추방자의 결의: 조금씩 체력을 되찾음
-				if (has( Skill.EXILE_WILL ) && target.HP < target.HT && ++regen >= 2){
+				//추방자의 결의·재생 기술
+				int period = has( Skill.EXILE_WILL ) ? 2 : 0;
+				for (Skill s : skills) if (s.tpl == Tpl.REGEN) period = period == 0 ? (int) s.a : Math.min( period, (int) s.a );
+				if (period > 0 && target.HP < target.HT && ++regen >= period){
 					regen = 0;
 					target.HP = Math.min( target.HT, target.HP + 1 + target.HT / 50 );
 				}
-				//숨 고르기: 체력이 40% 밑이면 크게 회복
-				if (has( Skill.RECOVER ) && cdRecover <= 0 && target.HP * 10 < target.HT * 4){
-					int heal = Math.round( target.HT * 0.35f );
-					target.HP = Math.min( target.HT, target.HP + heal );
-					if (target.sprite != null){
-						target.sprite.emitter().burst( Speck.factory( Speck.HEALING ), 4 );
-						target.sprite.showStatus( CharSprite.POSITIVE, Messages.get( TamerPartner.class, "fx_recover" ) );
-					}
-					cdRecover = 30;
-				}
 				Char enemy = m.enemy;
 				boolean fighting = m.state == m.HUNTING && enemy != null && enemy.isAlive() && enemy.alignment == Char.Alignment.ENEMY;
-				//위협의 포효: 3칸 안의 적을 약하게
-				if (fighting && has( Skill.HOWL ) && cdHowl <= 0 && Dungeon.level.distance( m.pos, enemy.pos ) <= 3){
+				for (Skill s : skills.toArray( new Skill[0] )){
+					if (!ready( s )) continue;
+					if (activate( m, s, enemy, fighting )) use( s );
+				}
+			}
+			spend( TICK );
+			return true;
+		}
+
+		//스스로 쓰는 기술. 썼으면 true
+		private boolean activate( Mob m, Skill s, Char enemy, boolean fighting ){
+			switch (s.tpl){
+				case HEAL_SELF:
+					if (target.HP < target.HT * s.a){
+						heal( target, Math.round( target.HT * s.b ) );
+						fx( m, "fx_recover", CharSprite.POSITIVE );
+						if (m.sprite != null) m.sprite.emitter().burst( Speck.factory( Speck.HEALING ), 4 );
+						return true;
+					}
+					return false;
+				case HEAL_ALLY:
+					if (Dungeon.hero.isAlive() && Dungeon.level.distance( m.pos, Dungeon.hero.pos ) <= 3
+							&& (Dungeon.hero.HP < Dungeon.hero.HT * 0.7f || target.HP < target.HT * 0.7f)){
+						heal( Dungeon.hero, Math.round( Dungeon.hero.HT * s.a ) );
+						heal( target, Math.round( target.HT * s.a ) );
+						if (Dungeon.hero.sprite != null) Dungeon.hero.sprite.emitter().burst( Speck.factory( Speck.HEALING ), 3 );
+						fx( m, "fx_mend", CharSprite.POSITIVE );
+						return true;
+					}
+					return false;
+				case BARRIER:
+					if (fighting){
+						Buff.affect( target, com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Barrier.class ).setShield( Math.max( 1, Math.round( target.HT * s.a ) ) );
+						fx( m, "fx_barrier", CharSprite.POSITIVE );
+						return true;
+					}
+					return false;
+				case KNOCK:
+					return false;   //준비되면 다음 근접 공격에 씀 (afterAttack 에서 재사용 대기를 걺)
+				case BARRAGE:
+					return false;   //준비되면 다음 원거리 공격에 씀
+				default:
+					break;
+			}
+			if (!fighting) return false;
+			int dist = Dungeon.level.distance( m.pos, enemy.pos );
+			switch (s.tpl){
+				case PULSE_DEBUFF: {
+					boolean any = false;
 					for (Mob e : Dungeon.level.mobs.toArray( new Mob[0] )){
-						if (e.alignment == Char.Alignment.ENEMY && Dungeon.level.distance( m.pos, e.pos ) <= 3){
-							Buff.prolong( e, Weakness.class, 6f );
+						if (e.alignment == Char.Alignment.ENEMY && e.isAlive() && Dungeon.level.distance( m.pos, e.pos ) <= (int) s.a
+								&& m.fieldOfView != null && m.fieldOfView[e.pos]){
+							debuff( e, s.buff, s.b, m );
+							any = true;
 						}
 					}
-					if (m.sprite != null){
-						m.sprite.showStatus( CharSprite.WARNING, Messages.get( TamerPartner.class, "fx_howl" ) );
-						m.sprite.emitter().burst( Speck.factory( Speck.SCREAM ), 3 );
+					if (any){
+						if (m.sprite != null) m.sprite.emitter().burst( Speck.factory( Speck.SCREAM ), 3 );
+						fx( m, "fx_skill", CharSprite.WARNING, s.title() );
 					}
-					Sample.INSTANCE.play( Assets.Sounds.CHALLENGE, 0.6f, 1.3f );
-					cdHowl = 20;
+					return any;
 				}
-				//돌진: 2~4칸 떨어진 적에게 곧장 달려들어 들이받음
-				if (fighting && has( Skill.CHARGE ) && cdCharge <= 0){
-					int dist = Dungeon.level.distance( m.pos, enemy.pos );
-					if (dist >= 2 && dist <= 4 && !m.rooted){
-						Ballistica path = new Ballistica( m.pos, enemy.pos, Ballistica.PROJECTILE );
-						if (path.collisionPos == enemy.pos && path.dist >= 2){
-							int dest = path.path.get( path.dist - 1 );
-							if (Actor.findChar( dest ) == null && Dungeon.level.passable[dest] && !Dungeon.level.avoid[dest]){
-								int from = m.pos;
-								m.pos = dest;
-								Dungeon.level.occupyCell( m );
-								if (m.sprite != null) m.sprite.move( from, dest );
-								int dmg = Math.round( m.damageRoll() * dmgMul() * 1.3f );
-								enemy.damage( dmg, m );
-								if (enemy.sprite != null) enemy.sprite.flash();
-								if (m.sprite != null) m.sprite.showStatus( CharSprite.WARNING, Messages.get( TamerPartner.class, "fx_charge" ) );
-								Sample.INSTANCE.play( Assets.Sounds.HIT_STRONG, 0.8f );
-								cdCharge = 12;
-							}
-						}
-					}
-				}
-				//대지 울리기: 곁의 적을 모두 치고 잠깐 얼어붙게
-				if (fighting && has( Skill.QUAKE ) && cdQuake <= 0){
+				case PULSE_DAMAGE: {
 					boolean any = false;
 					for (int n : PathFinder.NEIGHBOURS8){
 						Char ch = Actor.findChar( m.pos + n );
 						if (ch != null && ch.alignment == Char.Alignment.ENEMY){
 							any = true;
-							ch.damage( Math.round( (level / 2 + Random.NormalIntRange( 1, level )) * capsuleBonus() ), m );
-							if (ch.isAlive()) Buff.prolong( ch, Paralysis.class, 1f );
+							ch.damage( Math.round( (level / 2f + Random.NormalIntRange( 1, Math.max( 1, level ) )) * capsuleBonus() * s.b ), m );
+							if (ch.isAlive() && s.buff != null) debuff( ch, s.buff, 1, m );
 						}
 					}
 					if (any){
 						CellEmitter.get( m.pos ).burst( Speck.factory( Speck.ROCK ), 8 );
 						if (Dungeon.level.heroFOV[m.pos]) PixelScene.shake( 1, 0.3f );
 						Sample.INSTANCE.play( Assets.Sounds.ROCKS, 0.7f );
-						cdQuake = 18;
+						fx( m, "fx_skill", CharSprite.WARNING, s.title() );
 					}
+					return any;
 				}
+				case DASH: {
+					if (dist < 2 || dist > (int) s.a || m.rooted) return false;
+					Ballistica path = new Ballistica( m.pos, enemy.pos, Ballistica.PROJECTILE );
+					if (path.collisionPos != enemy.pos || path.dist < 2) return false;
+					int dest = path.path.get( path.dist - 1 );
+					if (Actor.findChar( dest ) != null || !Dungeon.level.passable[dest] || Dungeon.level.avoid[dest]) return false;
+					int from = m.pos;
+					m.pos = dest;
+					Dungeon.level.occupyCell( m );
+					if (m.sprite != null) m.sprite.move( from, dest );
+					enemy.damage( Math.round( m.damageRoll() * dmgMul() * s.b ), m );
+					if (enemy.sprite != null) enemy.sprite.flash();
+					Sample.INSTANCE.play( Assets.Sounds.HIT_STRONG, 0.8f );
+					fx( m, "fx_skill", CharSprite.WARNING, s.title() );
+					return true;
+				}
+				case BLINK: {
+					if (dist < 2 || dist > (int) s.a) return false;
+					ArrayList<Integer> spots = new ArrayList<>();
+					for (int n : PathFinder.NEIGHBOURS8){
+						int c = enemy.pos + n;
+						if (Dungeon.level.passable[c] && !Dungeon.level.avoid[c] && Actor.findChar( c ) == null) spots.add( c );
+					}
+					if (spots.isEmpty()) return false;
+					com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfTeleportation.appear( m, Random.element( spots ) );
+					fx( m, "fx_skill", CharSprite.WARNING, s.title() );
+					return true;
+				}
+				case PULL: {
+					if (dist < 2 || dist > (int) s.a || Char.hasProp( enemy, Char.Property.IMMOVABLE )) return false;
+					Ballistica path = new Ballistica( m.pos, enemy.pos, Ballistica.PROJECTILE );
+					if (path.collisionPos != enemy.pos) return false;
+					int dest = path.path.get( 1 );
+					if (Actor.findChar( dest ) != null || !Dungeon.level.passable[dest]) return false;
+					int from = enemy.pos;
+					enemy.pos = dest;
+					Dungeon.level.occupyCell( enemy );
+					if (enemy.sprite != null) enemy.sprite.move( from, dest );
+					Buff.prolong( enemy, Cripple.class, 2f );
+					Sample.INSTANCE.play( Assets.Sounds.CHAINS, 0.8f );
+					fx( m, "fx_skill", CharSprite.WARNING, s.title() );
+					return true;
+				}
+				default:
+					return false;
 			}
-			spend( TICK );
-			return true;
+		}
+
+		private void fx( Mob m, String key, int color, Object... args ){
+			if (m.sprite != null && m.sprite.parent != null) m.sprite.showStatus( color, Messages.get( TamerPartner.class, key, args ) );
 		}
 
 		@Override
@@ -425,7 +825,7 @@ public class TamerPartner {
 
 		@Override
 		public int icon(){
-			return com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator.HEART;
+			return BuffIndicator.HEART;
 		}
 
 		@Override
@@ -449,7 +849,7 @@ public class TamerPartner {
 		}
 
 		private static final String UID = "uid", LEVEL = "level", EXP = "exp", TP = "tp", NATIVE = "native", BASE_HT = "base_ht",
-				SKILLS = "skills", EXCL = "exclusive", CDS = "cds", TACKLE = "tackle_ready";
+				SKILLS = "skills", EXCL = "exclusive", CD_KEYS = "cd_keys", CD_VALS = "cd_vals", REGEN = "regen";
 
 		@Override
 		public void storeInBundle( Bundle bundle ){
@@ -464,8 +864,11 @@ public class TamerPartner {
 			for (int i = 0; i < s.length; i++) s[i] = skills.get( i ).name();
 			bundle.put( SKILLS, s );
 			if (exclusive != null) bundle.put( EXCL, exclusive.name() );
-			bundle.put( CDS, new int[]{ cdTackle, cdHowl, cdRecover, cdCharge, cdQuake, regen } );
-			bundle.put( TACKLE, tackleReady );
+			String[] ck = new String[cds.size()]; int[] cv = new int[cds.size()];
+			int i = 0;
+			for (Skill k : cds.keySet()){ ck[i] = k.name(); cv[i] = cds.get( k ); i++; }
+			bundle.put( CD_KEYS, ck ); bundle.put( CD_VALS, cv );
+			bundle.put( REGEN, regen );
 		}
 
 		@Override
@@ -487,11 +890,32 @@ public class TamerPartner {
 			if (bundle.contains( EXCL )){
 				try { exclusive = Skill.valueOf( bundle.getString( EXCL ) ); } catch (Exception ignored){}
 			}
-			if (bundle.contains( CDS )){
-				int[] c = bundle.getIntArray( CDS );
-				cdTackle = c[0]; cdHowl = c[1]; cdRecover = c[2]; cdCharge = c[3]; cdQuake = c[4]; regen = c[5];
+			cds.clear();
+			if (bundle.contains( CD_KEYS )){
+				String[] ck = bundle.getStringArray( CD_KEYS ); int[] cv = bundle.getIntArray( CD_VALS );
+				for (int i = 0; i < ck.length; i++){
+					try { cds.put( Skill.valueOf( ck[i] ), cv[i] ); } catch (Exception ignored){}
+				}
 			}
-			tackleReady = bundle.getBoolean( TACKLE );
+			regen = bundle.getInt( REGEN );
+		}
+	}
+
+	//적에게 나쁜 효과 걸기 (출혈·독은 동료 레벨에 따라 세짐)
+	static void debuff( Char e, Class<? extends Buff> cls, float dur, Mob src ){
+		if (cls == null || e == null || !e.isAlive()) return;
+		Bond b = bond( src );
+		int lvl = b == null ? 1 : b.level;
+		if (cls == Bleeding.class) Buff.affect( e, Bleeding.class ).set( 2 + lvl / 3f );
+		else if (cls == Poison.class) Buff.affect( e, Poison.class ).set( 3 + lvl / 3f );
+		else if (cls == Ooze.class) Buff.affect( e, Ooze.class ).set( Ooze.DURATION );
+		else if (cls == Burning.class) Buff.affect( e, Burning.class ).reignite( e, 3f );
+		else if (cls == Charm.class){ Charm c = Buff.affect( e, Charm.class, dur ); c.object = src == null ? 0 : src.id(); }
+		else if (cls == Terror.class){ Terror t = Buff.affect( e, Terror.class, dur ); t.object = src == null ? 0 : src.id(); }
+		else if (com.shatteredpixel.shatteredpixeldungeon.actors.buffs.FlavourBuff.class.isAssignableFrom( cls )){
+			Buff.prolong( e, (Class<? extends com.shatteredpixel.shatteredpixeldungeon.actors.buffs.FlavourBuff>) cls, dur );
+		} else {
+			Buff.affect( e, cls );
 		}
 	}
 
@@ -500,7 +924,8 @@ public class TamerPartner {
 		Bond b = m.buff( Bond.class );
 		if (b == null) return "";
 		String s = Messages.get( TamerPartner.class, "info_head", b.level,
-				b.level >= MAX_LEVEL ? "-" : (b.exp + "/" + expToLevel( b.level )) );
+				b.level >= MAX_LEVEL ? "-" : (b.exp + "/" + expToLevel( b.level )),
+				Messages.get( TamerPartner.class, "kind_" + kindOf( m ).name().toLowerCase() ) );
 		ArrayList<String> names = new ArrayList<>();
 		if (b.exclusive != null) names.add( "★" + b.exclusive.title() );
 		for (Skill k : b.skills) names.add( k.title() );
@@ -543,7 +968,7 @@ public class TamerPartner {
 		//금빛 기운: 가르칠 수 있는 기술 하나를 이미 알고 있음
 		if (golden){
 			ArrayList<Skill> can = new ArrayList<>();
-			for (Skill s : Skill.teachable()) if (s.minLevel <= b.level) can.add( s );
+			for (Skill s : learnable( m )) if (learnLevel( m, s ) <= b.level) can.add( s );
 			if (!can.isEmpty()) b.skills.add( Random.element( can ) );
 		}
 		b.attachTo( m );
@@ -576,7 +1001,12 @@ public class TamerPartner {
 		Bond b = bond( attacker );
 		if (b != null){
 			float f = b.dmgMul();
-			if (b.has( Skill.TACKLE ) && b.tackleReady) f *= 1.6f;
+			boolean adj = enemy != null && Dungeon.level.adjacent( attacker.pos, enemy.pos );
+			if (adj){
+				for (Skill s : b.skills) if (s.tpl == Tpl.KNOCK && b.ready( s )) f *= 1f + s.a;
+			} else if (enemy != null){
+				f *= rangedFactor( b, (Mob) attacker, enemy );   //전갈처럼 떨어져서 치는 공격
+			}
 			if (enemy != null && enemy.buff( PackMark.class ) != null){
 				f *= 1f + 0.15f * Bond.talent( com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent.PACK_TACTICS );
 			}
@@ -591,6 +1021,75 @@ public class TamerPartner {
 		return 1f;
 	}
 
+	//떨어진 적을 칠 때의 배율 (명사수·집중 사격 등). 집중 사격은 여기서 소모됨
+	static float rangedFactor( Bond b, Mob p, Char target ){
+		float f = 1f;
+		int dist = Dungeon.level.distance( p.pos, target.pos );
+		if (dist < 2) return f;
+		for (Skill s : b.skills){
+			if (s.tpl == Tpl.RANGED_BONUS && dist >= (int) s.b) f *= 1f + s.a;
+			if (s.tpl == Tpl.BARRAGE && b.ready( s )){
+				f *= s.a;
+				b.use( s );
+				if (p.sprite != null && p.sprite.parent != null) p.sprite.showStatus( CharSprite.WARNING, s.title() );
+			}
+		}
+		return f;
+	}
+
+	//동료가 적을 맞혔을 때 걸리는 효과 (근접은 그대로, 원거리형은 원거리 공격에도). 늘어난 피해를 돌려줌
+	static int onPartnerHit( Bond b, Mob partner, Char enemy, int dmg, boolean melee ){
+		int lvl = b.level;
+		for (Skill s : b.skills){
+			switch (s.tpl){
+				case ON_HIT:
+					if (Random.Float() < s.a) debuff( enemy, s.buff, s.b, partner );
+					break;
+				case HIT_EXTRA:
+					if (Random.Float() < s.a){
+						dmg += Math.round( dmg * s.b );
+						if (enemy.sprite != null) enemy.sprite.flash();
+					}
+					break;
+				case HIT_HEAL:
+					heal( partner, Math.round( dmg * s.a ) );
+					break;
+				case KNOCK:
+					if (melee && b.ready( s )){
+						b.use( s );
+						if (enemy.isAlive() && !Char.hasProp( enemy, Char.Property.IMMOVABLE )){
+							Ballistica knock = new Ballistica( enemy.pos, enemy.pos + (enemy.pos - partner.pos), Ballistica.MAGIC_BOLT );
+							WandOfBlastWave.throwChar( enemy, knock, 1, false, true, partner );
+						}
+					}
+					break;
+				default: break;
+			}
+		}
+		if (b.has( Skill.BLOOD_FANG )){
+			Buff.affect( enemy, Bleeding.class ).set( 2 + lvl / 3f );
+			heal( partner, dmg / 4 );
+		}
+		if (b.has( Skill.ACID_BODY )) Buff.affect( enemy, Ooze.class ).set( Ooze.DURATION );
+		if (b.has( Skill.SHADOW_HAND ) && Random.Int( 10 ) < 3){
+			Buff.prolong( enemy, Blindness.class, 2f );
+			Buff.prolong( enemy, Cripple.class, 3f );
+		}
+		if (b.has( Skill.CORRODE )) Buff.affect( enemy, Corrosion.class ).set( 2f, 1 + lvl / 4 );
+		if (b.has( Skill.CHAOS_TOUCH ) && Random.Int( 3 ) == 0){
+			switch (Random.Int( 3 )){
+				case 0: Buff.affect( enemy, Burning.class ).reignite( enemy, 3f ); break;
+				case 1: Buff.prolong( enemy, Chill.class, 3f ); break;
+				default: dmg += Math.round( dmg * 0.5f );
+					if (enemy.sprite != null) enemy.sprite.flash();
+					break;
+			}
+		}
+		if (b.has( Skill.FLURRY ) && Random.Int( 100 ) < 35) dmg += Math.round( dmg * 0.6f );
+		if (b.has( Skill.BLOOD_KISS ) && Dungeon.hero.isAlive()) heal( Dungeon.hero, Math.round( dmg * 0.1f ) );
+		return dmg;
+	}
+
 	//근접 공격이 맞은 뒤 (공격자·방어자 어느 쪽이 동료든)
 	public static int afterAttack( Char attacker, Char enemy, int dmg ){
 		if (attacker == Dungeon.hero && enemy.alignment == Char.Alignment.ENEMY
@@ -599,44 +1098,14 @@ public class TamerPartner {
 		}
 		Bond b = bond( attacker );
 		if (b != null && enemy.alignment != attacker.alignment){
-			int lvl = b.level;
-			if (b.has( Skill.TACKLE ) && b.tackleReady){
-				b.tackleReady = false;
-				b.cdTackle = 6;
-				if (enemy.isAlive() && !Char.hasProp( enemy, Char.Property.IMMOVABLE )){
-					Ballistica knock = new Ballistica( enemy.pos, enemy.pos + (enemy.pos - attacker.pos), Ballistica.MAGIC_BOLT );
-					WandOfBlastWave.throwChar( enemy, knock, 1, false, true, attacker );
-				}
-			}
-			if (b.has( Skill.FANG ) && Random.Int( 10 ) < 3) Buff.affect( enemy, Bleeding.class ).set( 2 + lvl / 3f );
-			if (b.has( Skill.BLOOD_FANG )){
-				Buff.affect( enemy, Bleeding.class ).set( 2 + lvl / 3f );
-				heal( attacker, dmg / 4 );
-			}
-			if (b.has( Skill.ACID_BODY )) Buff.affect( enemy, Ooze.class ).set( Ooze.DURATION );
-			if (b.has( Skill.SHADOW_HAND ) && Random.Int( 10 ) < 3){
-				Buff.prolong( enemy, Blindness.class, 2f );
-				Buff.prolong( enemy, Cripple.class, 3f );
-			}
-			if (b.has( Skill.CORRODE )) Buff.affect( enemy, Corrosion.class ).set( 2f, 1 + lvl / 4 );
-			if (b.has( Skill.CHAOS_TOUCH ) && Random.Int( 3 ) == 0){
-				switch (Random.Int( 3 )){
-					case 0: Buff.affect( enemy, Burning.class ).reignite( enemy, 3f ); break;
-					case 1: Buff.prolong( enemy, Chill.class, 3f ); break;
-					default: dmg += Math.round( dmg * 0.5f );
-						if (enemy.sprite != null) enemy.sprite.flash();
-						break;
-				}
-			}
-			if (b.has( Skill.FLURRY ) && Random.Int( 100 ) < 35) dmg += Math.round( dmg * 0.6f );
-			if (b.has( Skill.DRAIN )) heal( attacker, Math.round( dmg * 0.15f ) );
-			if (b.has( Skill.BLOOD_KISS ) && Dungeon.hero.isAlive()) heal( Dungeon.hero, Math.round( dmg * 0.1f ) );
+			dmg = onPartnerHit( b, (Mob) attacker, enemy, dmg, Dungeon.level.adjacent( attacker.pos, enemy.pos ) );
 		}
 		Bond d = bond( enemy );
 		if (d != null && attacker.alignment != enemy.alignment){
 			if (d.has( Skill.IRON_HIDE )) dmg = Math.round( dmg * 0.85f );
-			if (d.has( Skill.THORNS ) && dmg > 0 && attacker.isAlive() && Dungeon.level.adjacent( attacker.pos, enemy.pos )){
-				attacker.damage( Math.max( 1, dmg / 4 ), enemy );
+			float refl = d.sum( Tpl.REFLECT, false );
+			if (refl > 0 && dmg > 0 && attacker.isAlive() && Dungeon.level.adjacent( attacker.pos, enemy.pos )){
+				attacker.damage( Math.max( 1, Math.round( dmg * refl ) ), enemy );
 			}
 			if (d.has( Skill.ACID_BODY ) && attacker.isAlive() && Dungeon.level.adjacent( attacker.pos, enemy.pos )){
 				Buff.affect( attacker, Ooze.class ).set( Ooze.DURATION );
@@ -667,7 +1136,12 @@ public class TamerPartner {
 		Bond b = cur instanceof Mob ? ((Mob) cur).buff( Bond.class ) : null;
 		if (b == null) return dmg;
 		if (src instanceof Char && src != cur) return dmg;
-		return Math.round( dmg * b.dmgMul() );
+		Mob p = (Mob) cur;
+		int dist = Dungeon.level.distance( p.pos, target.pos );
+		dmg = Math.round( dmg * b.dmgMul() * rangedFactor( b, p, target ) );
+		//원거리형 동료는 '맞혔을 때' 기술이 원거리 공격에도 걸림 (붙어서 칠 때는 Char.attack 에서)
+		if (b.kind() == Kind.RANGED && dist >= 2) dmg = onPartnerHit( b, p, target, dmg, false );
+		return dmg;
 	}
 
 	//동료가 쓰러지면 죽지 않고 캡슐로 돌아감
@@ -706,8 +1180,8 @@ public class TamerPartner {
 	//동료가 얻는 경험치: 적의 레벨이 높을수록 많고, 동료보다 레벨이 높으면 더, 낮으면 덜 (최소 1)
 	public static int expFor( Mob killed, int partnerLevel ){
 		int le = enemyLevel( killed );
-		float mult = Math.max( 0.2f, Math.min( 2f, 1f + 0.15f * (le - partnerLevel) ) );
-		float e = (2f + 1.1f * le) * mult;
+		float mult = Math.max( 0.25f, Math.min( 2f, 1f + 0.15f * (le - partnerLevel) ) );
+		float e = (3f + 1.5f * le) * mult;
 		if (Char.hasProp( killed, Char.Property.BOSS )) e *= 3f;
 		else if (Char.hasProp( killed, Char.Property.MINIBOSS )) e *= 2f;
 		return Math.max( 1, Math.round( e ) );
@@ -759,6 +1233,11 @@ public class TamerPartner {
 	//곁을 지키는 유대: 테이머와 동료가 2칸 안에 있으면 둘 다 받는 피해가 줄어듦
 	public static int guard( Char target, int dmg ){
 		if (dmg <= 0 || Dungeon.hero == null) return dmg;
+		Bond tb = bond( target );
+		if (tb != null){
+			float red = tb.sum( Tpl.DMG_REDUCE, false );
+			if (red > 0) dmg = Math.max( 1, Math.round( dmg * (1f - Math.min( 0.5f, red )) ) );
+		}
 		int pts = Dungeon.hero.pointsInTalent( com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent.BOND_GUARD );
 		if (pts <= 0) return dmg;
 		Mob p = activePartner();
