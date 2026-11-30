@@ -61,6 +61,9 @@ public class HeroIcon extends Image {
 	public static final int STARLIGHT_KNIGHT  = 67;
 	public static final int FORM_KNIGHT       = 68;
 	public static final int FLYING_BLADE      = 69;
+	//모드: 테이머의 전직
+	public static final int PACKMASTER        = 70;
+	public static final int EXPLORER          = 71;
 
 	//abilities
 	public static final int HEROIC_LEAP     = 16;

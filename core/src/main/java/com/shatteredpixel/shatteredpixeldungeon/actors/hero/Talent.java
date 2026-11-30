@@ -245,6 +245,10 @@ public enum Talent {
 	SHARED_GROWTH(356), DRILL_MASTER(357), HARDY_PARTNERS(358), QUICK_REST(359), WEAKENED_CAPTURE(360),
 	//테이머 T3 (야성 해방 · 희귀 사냥꾼)
 	FERAL_POWER(361, 3), RARE_HUNTER(362, 3),
+	//무리 지휘관 T3 (큰 무리 · 무리 사냥 · 무리의 사기)
+	LARGER_PACK(363, 2), PACK_HUNT(364, 3), PACK_MORALE(365, 3),
+	//탐험가 T3 (넉넉한 가방 · 빠른 보충 · 덤으로 하나 더)
+	BIGGER_BAG(366, 3), QUICK_REFILL(367, 3), DOUBLE_DIP(368, 3),
 
 	//모드: 마법 기사 T1
 	ETHER_MEAL(305), WEAPON_SENSE(306), DEFT_HANDS(307), ETHER_VEIL(308),
@@ -1622,6 +1626,12 @@ public enum Talent {
 				break;
 			case FLYING_BLADE:
 				Collections.addAll(tierTalents, PINNING_THROW, WHIRLING_RECALL, FLASH_RETURN);
+				break;
+			case PACKMASTER:
+				Collections.addAll(tierTalents, LARGER_PACK, PACK_HUNT, PACK_MORALE);
+				break;
+			case EXPLORER:
+				Collections.addAll(tierTalents, BIGGER_BAG, QUICK_REFILL, DOUBLE_DIP);
 				break;
 			case BATTLEMAGE:
 				Collections.addAll(tierTalents, EMPOWERED_STRIKE, MYSTICAL_CHARGE, EXCESS_CHARGE);

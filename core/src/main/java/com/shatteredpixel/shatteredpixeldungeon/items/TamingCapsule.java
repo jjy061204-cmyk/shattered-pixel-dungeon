@@ -88,14 +88,13 @@ public class TamingCapsule extends Item {
 	}
 
 	public int count(){
-		return stored.size() + (TamerPartner.activePartner() != null ? 1 : 0);
+		return stored.size() + TamerPartner.activePartners().size();
 	}
 
 	//나와 있는 동료가 먼저, 그다음 캡슐 안의 동료 (창에 보이는 순서)
 	public ArrayList<Mob> partners(){
 		ArrayList<Mob> out = new ArrayList<>();
-		Mob a = TamerPartner.activePartner();
-		if (a != null) out.add( a );
+		out.addAll( TamerPartner.activePartners() );
 		out.addAll( stored );
 		return out;
 	}
@@ -310,7 +309,7 @@ public class TamingCapsule extends Item {
 		return m.HP >= m.HT * summonThreshold();
 	}
 
-	//동료를 꺼냄 (이미 나와 있는 동료는 캡슐로 들여보내고 바꿈). 1턴
+	//동료를 꺼냄 (꺼내 둘 수 있는 수가 차 있으면 먼저 나온 동료를 캡슐로 들여보내고 바꿈). 1턴
 	public void summon( Mob m ){
 		Hero hero = Dungeon.hero;
 		if (!stored.contains( m )) return;
@@ -323,7 +322,8 @@ public class TamingCapsule extends Item {
 			int c = hero.pos + n;
 			if (Dungeon.level.passable[c] && !Dungeon.level.avoid[c] && Actor.findChar( c ) == null) cells.add( c );
 		}
-		Mob old = TamerPartner.activePartner();
+		ArrayList<Mob> out = TamerPartner.activePartners();
+		Mob old = out.size() >= TamerPartner.maxOut() && !out.isEmpty() ? out.get( 0 ) : null;
 		if (cells.isEmpty() && old != null && Dungeon.level.adjacent( old.pos, hero.pos )) cells.add( old.pos );
 		if (cells.isEmpty()){
 			GLog.w( Messages.get( this, "no_room" ) );
@@ -356,8 +356,11 @@ public class TamingCapsule extends Item {
 
 	//나와 있는 동료를 들여보냄. 1턴
 	public void recall(){
-		Mob m = TamerPartner.activePartner();
-		if (m == null) return;
+		recall( TamerPartner.activePartner() );
+	}
+
+	public void recall( Mob m ){
+		if (m == null || !TamerPartner.activePartners().contains( m )) return;
 		CellEmitter.get( m.pos ).burst( Speck.factory( Speck.LIGHT ), 6 );
 		Sample.INSTANCE.play( Assets.Sounds.TELEPORT, 0.6f, 1.6f );
 		stow( m );
@@ -384,7 +387,7 @@ public class TamingCapsule extends Item {
 	}
 
 	public void release( Mob m ){
-		if (TamerPartner.activePartner() == m){
+		if (TamerPartner.activePartners().contains( m )){
 			stow( m );
 		}
 		stored.remove( m );

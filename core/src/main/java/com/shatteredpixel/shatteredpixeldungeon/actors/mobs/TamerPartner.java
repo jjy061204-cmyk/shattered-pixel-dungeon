@@ -1101,6 +1101,23 @@ public class TamerPartner {
 		return c instanceof Mob ? c.buff( Bond.class ) : null;
 	}
 
+	//나와 있는 동료 모두 (무리 지휘관은 여럿을 함께 꺼냄)
+	public static ArrayList<Mob> activePartners(){
+		ArrayList<Mob> out = new ArrayList<>();
+		if (Dungeon.level == null) return out;
+		for (Mob m : Dungeon.level.mobs){
+			if (m.buff( Bond.class ) != null && m.isAlive()) out.add( m );
+		}
+		return out;
+	}
+
+	//한 번에 꺼내 둘 수 있는 동료 수: 기본 1, 무리 지휘관 2 (+큰 무리 특성 한 점마다 1)
+	public static int maxOut(){
+		Hero h = Dungeon.hero;
+		if (h == null || h.subClass != com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroSubClass.PACKMASTER) return 1;
+		return 2 + h.pointsInTalent( com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent.LARGER_PACK );
+	}
+
 	public static Mob activePartner(){
 		if (Dungeon.level == null) return null;
 		for (Mob m : Dungeon.level.mobs){
@@ -1232,6 +1249,7 @@ public class TamerPartner {
 			} else if (enemy != null){
 				f *= rangedFactor( b, (Mob) attacker, enemy );   //전갈처럼 떨어져서 치는 공격
 			}
+			f *= packHunt( (Mob) attacker, enemy );
 			if (enemy != null && enemy.buff( PackMark.class ) != null){
 				f *= 1f + 0.15f * Bond.talent( com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent.PACK_TACTICS );
 			}
@@ -1239,9 +1257,20 @@ public class TamerPartner {
 		}
 		//놀 백부장 동료가 곁에 있으면 테이머도 힘이 남
 		if (attacker == Dungeon.hero){
-			Mob p = activePartner();
-			Bond pb = bond( p );
-			if (pb != null && pb.has( Skill.COMMAND ) && Dungeon.level.distance( p.pos, attacker.pos ) <= 3) return 1.1f;
+			for (Mob p : activePartners()){
+				Bond pb = bond( p );
+				if (pb != null && pb.has( Skill.COMMAND ) && Dungeon.level.distance( p.pos, attacker.pos ) <= 3) return 1.1f;
+			}
+		}
+		return 1f;
+	}
+
+	//무리 사냥 (무리 지휘관): 다른 동료가 그 적의 2칸 안에 있으면 피해 +10%씩
+	static float packHunt( Mob partner, Char enemy ){
+		int pts = Bond.talent( com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent.PACK_HUNT );
+		if (pts <= 0 || enemy == null) return 1f;
+		for (Mob o : activePartners()){
+			if (o != partner && Dungeon.level.distance( o.pos, enemy.pos ) <= 2) return 1f + 0.1f * pts;
 		}
 		return 1f;
 	}
@@ -1348,7 +1377,8 @@ public class TamerPartner {
 		if (src instanceof Char && src != cur) return dmg;
 		Mob p = (Mob) cur;
 		int dist = Dungeon.level.distance( p.pos, target.pos );
-		dmg = Math.round( dmg * b.dmgMul() * rangedFactor( b, p, target ) );
+		dmg = Math.round( dmg * b.dmgMul() * rangedFactor( b, p, target ) * packHunt( p, target )
+				* com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ExplorerTools.edgeFactor( p ) );
 		//원거리형 동료는 '맞혔을 때' 기술이 원거리 공격에도 걸림 (붙어서 칠 때는 Char.attack 에서)
 		if (b.kind() == Kind.RANGED && dist >= 2) dmg = onPartnerHit( b, p, target, dmg, false );
 		return dmg;
@@ -1381,6 +1411,16 @@ public class TamerPartner {
 			com.shatteredpixel.shatteredpixeldungeon.items.Heap h = Dungeon.level.drop( new com.shatteredpixel.shatteredpixeldungeon.items.Gold().random(), m.pos );
 			if (h != null && h.sprite != null) h.sprite.drop();
 		}
+		//무리의 사기 (무리 지휘관): 동료가 적을 쓰러뜨리면 나와 있는 다른 동료들이 체력을 되찾음
+		int morale = Bond.talent( com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent.PACK_MORALE );
+		if (kb != null && morale > 0){
+			for (Mob o : activePartners()){
+				if (o != cause && o.HP < o.HT){
+					heal( o, Math.max( 1, Math.round( o.HT * 0.04f * morale ) ) );
+					if (o.sprite != null) o.sprite.emitter().burst( Speck.factory( Speck.HEALING ), 2 );
+				}
+			}
+		}
 		if (SUPPRESS_REMNANT) return;
 		if (cause == Chasm.class || Dungeon.hero == null || !Dungeon.hero.isAlive()) return;
 		if (TamingCapsule.get() == null || !tamable( m )) return;
@@ -1412,14 +1452,15 @@ public class TamerPartner {
 		if (killed.EXP <= 0 && !universal( killed )) return;
 		TamingCapsule cap = TamingCapsule.get();
 		if (cap == null) return;
-		Mob p = activePartner();
-		Bond b = bond( p );
-		if (b != null && b.level < MAX_LEVEL){
-			int e = expFor( killed, b.level );
-			if (p.sprite != null && p.sprite.visible){
-				p.sprite.showStatusWithIcon( CharSprite.POSITIVE, Integer.toString( e ), com.shatteredpixel.shatteredpixeldungeon.effects.FloatingText.EXPERIENCE );
+		for (Mob p : activePartners()){
+			Bond b = bond( p );
+			if (b != null && b.level < MAX_LEVEL){
+				int e = expFor( killed, b.level );
+				if (p.sprite != null && p.sprite.visible){
+					p.sprite.showStatusWithIcon( CharSprite.POSITIVE, Integer.toString( e ), com.shatteredpixel.shatteredpixeldungeon.effects.FloatingText.EXPERIENCE );
+				}
+				b.gainExp( e );
 			}
-			b.gainExp( e );
 		}
 		int share = Bond.talent( com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent.SHARED_GROWTH );
 		if (share > 0){
@@ -1435,10 +1476,12 @@ public class TamerPartner {
 		int pts = hero.pointsInTalent( com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent.TAMERS_MEAL );
 		if (pts <= 0) return;
 		float pct = pts >= 2 ? 0.35f : 0.2f;
-		Mob p = activePartner();
-		if (p != null){
-			heal( p, Math.round( p.HT * pct ) );
-			if (p.sprite != null) p.sprite.emitter().burst( Speck.factory( Speck.HEALING ), 3 );
+		ArrayList<Mob> out = activePartners();
+		if (!out.isEmpty()){
+			for (Mob p : out){
+				heal( p, Math.round( p.HT * pct ) );
+				if (p.sprite != null) p.sprite.emitter().burst( Speck.factory( Speck.HEALING ), 3 );
+			}
 		} else {
 			TamingCapsule cap = TamingCapsule.get();
 			if (cap != null) for (Mob m : cap.stored) m.HP = Math.min( m.HT, m.HP + Math.round( m.HT * pct ) );
@@ -1467,10 +1510,11 @@ public class TamerPartner {
 		}
 		int pts = Dungeon.hero.pointsInTalent( com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent.BOND_GUARD );
 		if (pts <= 0) return dmg;
-		Mob p = activePartner();
-		if (p == null) return dmg;
-		if ((target == Dungeon.hero || target == p) && Dungeon.level.distance( p.pos, Dungeon.hero.pos ) <= 2){
-			return Math.round( dmg * (pts >= 2 ? 0.85f : 0.92f) );
+		if (target != Dungeon.hero && bond( target ) == null) return dmg;
+		for (Mob p : activePartners()){
+			if ((target == Dungeon.hero || target == p) && Dungeon.level.distance( p.pos, Dungeon.hero.pos ) <= 2){
+				return Math.round( dmg * (pts >= 2 ? 0.85f : 0.92f) );
+			}
 		}
 		return dmg;
 	}

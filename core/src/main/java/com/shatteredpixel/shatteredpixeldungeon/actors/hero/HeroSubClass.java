@@ -65,7 +65,10 @@ public enum HeroSubClass {
 	//모드: 마법 기사의 전직
 	STARLIGHT_KNIGHT(HeroIcon.STARLIGHT_KNIGHT),
 	FORM_KNIGHT(HeroIcon.FORM_KNIGHT),
-	FLYING_BLADE(HeroIcon.FLYING_BLADE);
+	FLYING_BLADE(HeroIcon.FLYING_BLADE),
+	//모드: 테이머의 전직
+	PACKMASTER(HeroIcon.PACKMASTER),
+	EXPLORER(HeroIcon.EXPLORER);
 
 	int icon;
 

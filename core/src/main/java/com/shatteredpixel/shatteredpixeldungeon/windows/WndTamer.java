@@ -109,9 +109,9 @@ public class WndTamer extends Window {
 			add( empty );
 			y = empty.bottom() + 4;
 		}
-		Mob active = TamerPartner.activePartner();
+		ArrayList<Mob> active = TamerPartner.activePartners();
 		for (final Mob m : list){
-			Row r = new Row( cap, m, m == active );
+			Row r = new Row( cap, m, active.contains( m ) );
 			r.setRect( 0, y, W, Row.H );
 			add( r );
 			y += Row.H + 2;
@@ -223,7 +223,7 @@ public class WndTamer extends Window {
 		public WndPartner( final TamingCapsule cap, final Mob m ){
 			int W = width();
 			final TamerPartner.Bond b = m.buff( TamerPartner.Bond.class );
-			final boolean out = TamerPartner.activePartner() == m;
+			final boolean out = TamerPartner.activePartners().contains( m );
 
 			//머리: 큰 그림 + 이름·레벨·상태
 			ColorBlock frame = new ColorBlock( 36, 36, 0xFF1A1418 ); frame.x = 0; frame.y = 0; add( frame );
@@ -345,7 +345,7 @@ public class WndTamer extends Window {
 				@Override
 				protected void onClick(){
 					hide();
-					if (out) cap.recall(); else cap.summon( m );
+					if (out) cap.recall( m ); else cap.summon( m );
 				}
 			};
 			b1.enable( out || cap.canSummon( m ) );

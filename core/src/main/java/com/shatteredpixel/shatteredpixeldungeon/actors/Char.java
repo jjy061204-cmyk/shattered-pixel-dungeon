@@ -473,6 +473,8 @@ public abstract class Char extends Actor {
 
 			//모드: 테이머 동료의 레벨·기술에 따른 공격력 (놀 백부장 동료 곁의 테이머도)
 			dmg *= com.shatteredpixel.shatteredpixeldungeon.actors.mobs.TamerPartner.meleeFactor( this, enemy );
+			//모드: 탐험가의 숫돌 가루 (다음 공격 피해 +50%)
+			dmg *= com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ExplorerTools.edgeFactor( this );
 
 			dmg *= AscensionChallenge.statModifier(this);
 
@@ -661,6 +663,9 @@ public abstract class Char extends Actor {
 		//모드: 테이머 동료의 레벨·기술에 따른 명중·회피
 		acuStat = com.shatteredpixel.shatteredpixeldungeon.actors.mobs.TamerPartner.accuracy( attacker, acuStat );
 		defStat = com.shatteredpixel.shatteredpixeldungeon.actors.mobs.TamerPartner.evasion( defender, defStat );
+		//모드: 탐험가의 집중 안약
+		acuStat *= com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ExplorerTools.accFactor( attacker );
+		defStat *= com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ExplorerTools.evaFactor( defender );
 
 		if (defender instanceof Hero && ((Hero) defender).damageInterrupt){
 			((Hero) defender).interrupt();
@@ -820,6 +825,8 @@ public abstract class Char extends Actor {
 		if ( buff( Haste.class ) != null) speed *= 3f;
 		if ( buff( Dread.class ) != null) speed *= 2f;
 
+		//모드: 탐험가의 질주 사탕
+		speed *= com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ExplorerTools.speedFactor(this);
 		speed *= Swiftness.speedBoost(this, glyphLevel(Swiftness.class));
 		speed *= Flow.speedBoost(this, glyphLevel(Flow.class));
 		speed *= Bulk.speedBoost(this, glyphLevel(Bulk.class));
@@ -884,6 +891,8 @@ public abstract class Char extends Actor {
 		}
 		dmg = com.shatteredpixel.shatteredpixeldungeon.actors.mobs.TamerPartner.scaleIndirect( this, dmg, src );
 		dmg = com.shatteredpixel.shatteredpixeldungeon.actors.mobs.TamerPartner.guard( this, dmg );
+		//모드: 탐험가의 마력 차단 부적 (받는 마법 피해 -40%)
+		dmg = com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ExplorerTools.ward( this, dmg, src );
 
 		if(isInvulnerable(src.getClass())){
 			sprite.showStatus(CharSprite.POSITIVE, Messages.get(this, "invulnerable"));

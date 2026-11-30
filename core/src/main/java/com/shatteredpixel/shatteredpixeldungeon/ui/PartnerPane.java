@@ -133,7 +133,9 @@ public class PartnerPane extends Button {
 		hp.visible = hpBg.visible = exp.visible = expBg.visible = out;
 		float bw = width - 28;
 		if (out){
-			lvl.text( Messages.get( PartnerPane.class, "lv", b.level ) );
+			//무리 지휘관: 함께 나와 있는 다른 동료 수
+			int others = TamerPartner.activePartners().size() - 1;
+			lvl.text( Messages.get( PartnerPane.class, "lv", b.level ) + (others > 0 ? " +" + others : "") );
 			lvl.measure();
 			lvl.hardlight( 0xFFFFFF );
 			float hr = p.HT <= 0 ? 0 : Math.max( 0, Math.min( 1, p.HP / (float) p.HT ) );
@@ -185,7 +187,7 @@ public class PartnerPane extends Button {
 		TamingCapsule cap = TamingCapsule.get();
 		if (cap == null) return;
 		Mob p = TamerPartner.activePartner();
-		if (p != null) GameScene.show( new WndTamer.WndPartner( cap, p ) );
+		if (p != null && TamerPartner.activePartners().size() == 1) GameScene.show( new WndTamer.WndPartner( cap, p ) );
 		else GameScene.show( new WndTamer( cap ) );
 	}
 
