@@ -87,11 +87,14 @@ public class DM201 extends DM200 {
 
 	@Override
 	protected boolean getCloser(int target) {
+		//모드: 테이머의 동료가 되면 움직일 수 있음
+		if (buff(TamerPartner.Bond.class) != null) return super.getCloser(target);
 		return false;
 	}
 
 	@Override
 	protected boolean getFurther(int target) {
+		if (buff(TamerPartner.Bond.class) != null) return super.getFurther(target);
 		return false;
 	}
 
@@ -113,7 +116,9 @@ public class DM201 extends DM200 {
 		@Override
 		public boolean act( boolean enemyInFOV, boolean justAlerted ) {
 
-			if (threatened && enemyInFOV){
+			//모드: 동료일 때는 테이머 곁(2칸 안)의 적에게 부식 가스를 던지지 않음
+			if (threatened && enemyInFOV && (buff(TamerPartner.Bond.class) == null
+					|| Dungeon.level.distance(enemy.pos, Dungeon.hero.pos) > 2)){
 				if (sprite != null && (sprite.visible || enemy.sprite.visible)) {
 					sprite.zap( enemy.pos );
 					return false;

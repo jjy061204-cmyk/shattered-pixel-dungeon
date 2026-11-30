@@ -152,6 +152,8 @@ public class CrystalGuardian extends Mob{
 
 	@Override
 	public boolean isAlive() {
+		//모드: 테이머의 동료는 쓰러지면 캡슐로 돌아감 (주저앉아 회복하지 않음)
+		if (HP <= 0 && buff(TamerPartner.Bond.class) != null) return super.isAlive();
 		if (HP <= 0){
 			HP = 1;
 

@@ -68,7 +68,8 @@ public class Piranha extends Mob {
 	
 	@Override
 	protected boolean act() {
-		
+		//모드: 테이머의 동료가 된 피라냐는 물 밖에서도 살 수 있음
+		if (partner()) return super.act();
 		if (!Dungeon.level.water[pos] || flying) {
 			if (sprite != null && buff(Levitation.class) != null){
 				sprite.emitter().burst(Speck.factory( Speck.JET ), 10);
@@ -129,9 +130,13 @@ public class Piranha extends Mob {
 		return true;
 	}
 	
+	boolean partner(){
+		return buff(TamerPartner.Bond.class) != null;
+	}
+
 	@Override
 	protected boolean getCloser( int target ) {
-		
+		if (partner()) return super.getCloser( target );
 		if (rooted) {
 			return false;
 		}
@@ -147,6 +152,7 @@ public class Piranha extends Mob {
 	
 	@Override
 	protected boolean getFurther( int target ) {
+		if (partner()) return super.getFurther( target );
 		int step = Dungeon.flee( this, target, BArray.and(Dungeon.level.water, Dungeon.level.passable, null), fieldOfView, true );
 		if (step != -1) {
 			move( step );
@@ -169,7 +175,7 @@ public class Piranha extends Mob {
 	private class Sleeping extends Mob.Sleeping{
 		@Override
 		public boolean act(boolean enemyInFOV, boolean justAlerted) {
-			if (enemyInFOV) {
+			if (enemyInFOV && !partner()) {
 				PathFinder.buildDistanceMap(enemy.pos, Dungeon.level.water, viewDistance);
 				enemyInFOV = PathFinder.distance[pos] != Integer.MAX_VALUE;
 			}
@@ -181,7 +187,7 @@ public class Piranha extends Mob {
 	private class Wandering extends Mob.Wandering{
 		@Override
 		public boolean act(boolean enemyInFOV, boolean justAlerted) {
-			if (enemyInFOV) {
+			if (enemyInFOV && !partner()) {
 				PathFinder.buildDistanceMap(enemy.pos, Dungeon.level.water, viewDistance);
 				enemyInFOV = PathFinder.distance[pos] != Integer.MAX_VALUE;
 			}
@@ -194,7 +200,7 @@ public class Piranha extends Mob {
 		
 		@Override
 		public boolean act(boolean enemyInFOV, boolean justAlerted) {
-			if (enemyInFOV) {
+			if (enemyInFOV && !partner()) {
 				PathFinder.buildDistanceMap(enemy.pos, Dungeon.level.water, viewDistance);
 				enemyInFOV = PathFinder.distance[pos] != Integer.MAX_VALUE;
 			}

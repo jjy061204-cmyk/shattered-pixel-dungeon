@@ -150,6 +150,8 @@ public class GnollSapper extends Mob {
 	public class Hunting extends Mob.Hunting {
 		@Override
 		public boolean act(boolean enemyInFOV, boolean justAlerted) {
+			//모드: 테이머의 동료는 퀘스트 광산의 바위 던지기·낙석 대신 평범하게 싸움
+			if (buff(TamerPartner.Bond.class) != null) return super.act(enemyInFOV, justAlerted);
 			if (!enemyInFOV) {
 				if (Dungeon.level.distance(spawnPos, target) > 3){
 					//don't chase something more than a few tiles out of spawning position

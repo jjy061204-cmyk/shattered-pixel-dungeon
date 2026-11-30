@@ -129,6 +129,8 @@ public class DM200 extends Mob {
 
 	protected boolean canVent(int target){
 		if (ventCooldown > 0) return false;
+		//모드: 테이머의 동료는 테이머 곁(2칸 안)에 독가스를 뿜지 않음
+		if (buff(TamerPartner.Bond.class) != null && Dungeon.level.distance(target, Dungeon.hero.pos) <= 2) return false;
 		PathFinder.buildDistanceMap(target, BArray.not(Dungeon.level.solid, null), Dungeon.level.distance(pos, target)+1);
 		//vent can go around blocking terrain, but not through it
 		if (PathFinder.distance[pos] == Integer.MAX_VALUE){

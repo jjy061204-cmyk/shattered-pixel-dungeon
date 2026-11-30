@@ -127,13 +127,21 @@ public class TamingCapsule extends Item {
 		return p <= 0 ? 0f : (p >= 2 ? 0.25f : 0.15f);
 	}
 
+	//쓰러지지 않고 주저앉아 회복하는 몬스터(수정 수호자)는 주저앉은 동안 특성 없이도 잡을 수 있음
+	public static boolean downed( Mob m ){
+		return m instanceof com.shatteredpixel.shatteredpixeldungeon.actors.mobs.CrystalGuardian
+				&& ((com.shatteredpixel.shatteredpixeldungeon.actors.mobs.CrystalGuardian) m).recovering()
+				&& TamerPartner.tamable( m );
+	}
+
 	public static boolean weakened( Mob m ){
+		if (m != null && downed( m )) return true;
 		float t = weakThreshold();
 		return t > 0 && m != null && m.isAlive() && TamerPartner.tamable( m ) && m.HP <= m.HT * t;
 	}
 
 	public static boolean anyWeakened(){
-		if (Dungeon.level == null || weakThreshold() <= 0) return false;
+		if (Dungeon.level == null) return false;
 		for (Mob m : Dungeon.level.mobs){
 			if (Dungeon.level.heroFOV[m.pos] && weakened( m )) return true;
 		}
@@ -234,8 +242,15 @@ public class TamingCapsule extends Item {
 		for (ChampionEnemy c : target.buffs( ChampionEnemy.class )){ champ = c.getClass(); break; }
 		Mob m = TamerPartner.create( target.getClass(), TamerPartner.wildLevel( Dungeon.depth ), nextUid++, champ, false );
 		if (m == null) return;
+		//쓰러뜨린 것으로 침: 전리품·퀘스트 진행·경험치는 그대로 (쓰러진 기운만 남기지 않음)
+		TamerPartner.SUPPRESS_REMNANT = true;
+		try {
+			target.die( Dungeon.hero );
+		} finally {
+			TamerPartner.SUPPRESS_REMNANT = false;
+		}
 		if (target.sprite != null) target.sprite.killAndErase();
-		target.destroy();
+		if (Actor.chars().contains( target )) target.destroy();
 		caught( cell, m, rare );
 	}
 

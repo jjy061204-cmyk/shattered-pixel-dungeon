@@ -613,6 +613,9 @@ public abstract class Char extends Actor {
 			
 		} else if (!Char.hasProp(enemy, Property.OBJECT)) {
 
+			//모드: 테이머 동료가 공격을 피함 (노련한 수도승의 역습)
+			com.shatteredpixel.shatteredpixeldungeon.actors.mobs.TamerPartner.onDodge( this, enemy );
+
 			//모드: 마법 기사 '반격의 점토'
 			if (enemy instanceof com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero){
 				com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent.onHeroDodged( (com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero) enemy, this );
@@ -1466,6 +1469,10 @@ public abstract class Char extends Actor {
 		//TODO any more of these and we should make it a property of the buff, like with resistances/immunities
 		if (buff(ChampionEnemy.Giant.class) != null) {
 			props.add(Property.LARGE);
+		}
+		//모드: 테이머의 동료는 원래 움직이지 않던 몬스터(DM-201 등)도 따라다님
+		if (buff(com.shatteredpixel.shatteredpixeldungeon.actors.mobs.TamerPartner.Bond.class) != null) {
+			props.remove(Property.IMMOVABLE);
 		}
 		return props;
 	}

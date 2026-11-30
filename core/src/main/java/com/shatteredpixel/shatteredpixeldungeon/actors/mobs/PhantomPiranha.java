@@ -48,6 +48,11 @@ public class PhantomPiranha extends Piranha {
 
 	@Override
 	public void damage(int dmg, Object src) {
+		//모드: 테이머의 동료는 맞아도 물속으로 달아나지 않음
+		if (partner()){
+			super.damage(dmg, src);
+			return;
+		}
 		Char dmgSource = null;
 		if (src instanceof Char) dmgSource = (Char)src;
 		if (src instanceof Wand || src instanceof ClericSpell) dmgSource = Dungeon.hero;
