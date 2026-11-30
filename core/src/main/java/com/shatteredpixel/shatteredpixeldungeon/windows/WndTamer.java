@@ -1,6 +1,9 @@
 /*
  * Mirror Pixel Dungeon (Shattered Pixel Dungeon 모드)
- * 테이밍 캡슐 창: 동료 목록 → 동료 정보(능력치·기술) → 꺼내기·들이기, 기술 가르치기, 놓아주기
+ * 테이머 전용 창
+ *  - 캡슐 창(WndTamer): 동료마다 한 줄 — 몬스터 그림 · 이름 · 레벨 · 체력/경험치 막대 · 기술 아이콘 · 상태(동행/쉬는 중)
+ *  - 동료 창(WndPartner): 큰 그림 · 체력/경험치 막대 · 능력치 · 기술 칸(아이콘, 누르면 설명) · 꺼내기/들이기 · 가르치기 · 놓아주기
+ *  - 기술 창(WndTeach): 가르칠 수 있는 기술 목록(아이콘 · 배울 레벨 · 훈련 점수)
  */
 
 package com.shatteredpixel.shatteredpixeldungeon.windows;
@@ -11,84 +14,357 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.TamerPartner;
 import com.shatteredpixel.shatteredpixeldungeon.items.TamingCapsule;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
+import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite;
+import com.shatteredpixel.shatteredpixeldungeon.ui.BuffIcon;
+import com.shatteredpixel.shatteredpixeldungeon.ui.Button;
+import com.shatteredpixel.shatteredpixeldungeon.ui.IconButton;
+import com.shatteredpixel.shatteredpixeldungeon.ui.RedButton;
+import com.shatteredpixel.shatteredpixeldungeon.ui.RenderedTextBlock;
+import com.shatteredpixel.shatteredpixeldungeon.ui.Window;
+import com.watabou.noosa.ColorBlock;
+import com.watabou.noosa.Group;
 import com.watabou.noosa.Image;
 import com.watabou.utils.Random;
 
 import java.util.ArrayList;
 
-public class WndTamer extends WndOptions {
+public class WndTamer extends Window {
 
-	//WndOptions 는 생성자 안에서 단추를 만들므로, 단추 정보는 생성 전에 정적 칸에 담아 둠
-	private static TamingCapsule sCap;
-	private static ArrayList<Mob> sList;
-	private static boolean sCapture;
-
-	private final TamingCapsule cap;
-	private final ArrayList<Mob> list;
-	private final boolean capture;
-
-	public WndTamer( TamingCapsule cap ){
-		super( new ItemSprite( prepare( cap ) ), Messages.titleCase( cap.name() ) + "  " + cap.count() + "/" + cap.slots(),
-				summary( cap ), labels( cap ) );
-		this.cap = sCap; this.list = sList; this.capture = sCapture;
+	private static int width(){
+		return PixelScene.landscape() ? 150 : 124;
 	}
 
-	private static TamingCapsule prepare( TamingCapsule cap ){
-		sCap = cap;
-		sList = cap.partners();
-		TamerPartner.Remnants r = Dungeon.hero.buff( TamerPartner.Remnants.class );
-		sCapture = r != null && r.anyVisible() && cap.count() < cap.slots();
-		return cap;
-	}
+	// ───────────────────────── 공용: 막대·그림·기술 아이콘 ─────────────────────────
 
-	private static String summary( TamingCapsule cap ){
-		return Messages.get( WndTamer.class, sList.isEmpty() ? "empty" : "pick" );
-	}
-
-	private static String[] labels( TamingCapsule cap ){
-		ArrayList<String> l = new ArrayList<>();
-		Mob active = TamerPartner.activePartner();
-		for (Mob m : sList){
-			TamerPartner.Bond b = m.buff( TamerPartner.Bond.class );
-			String s = Messages.get( WndTamer.class, "row", m.name(), b == null ? 1 : b.level, m.HP, m.HT );
-			if (m == active) s += " " + Messages.get( WndTamer.class, "out" );
-			else if (!cap.canSummon( m )) s += " " + Messages.get( WndTamer.class, "resting" );
-			l.add( s );
+	static void bar( Group g, float x, float y, float w, float h, float ratio, int fg, int bg ){
+		ColorBlock b = new ColorBlock( w, h, 0xFF000000 | bg ); b.x = x; b.y = y; g.add( b );
+		ratio = Math.max( 0, Math.min( 1, ratio ) );
+		if (ratio > 0){
+			ColorBlock f = new ColorBlock( Math.max( 1, w * ratio ), h, 0xFF000000 | fg ); f.x = x; f.y = y; g.add( f );
+			if (h >= 3){
+				ColorBlock s = new ColorBlock( Math.max( 1, w * ratio ), 1, 0x55FFFFFF ); s.x = x; s.y = y; g.add( s );
+			}
 		}
-		if (sCapture) l.add( Messages.get( WndTamer.class, "capture" ) );
-		return l.toArray( new String[0] );
 	}
 
-	@Override
-	protected boolean hasIcon( int index ){
-		return index < sList.size();
+	static int hpColor( float r ){
+		return r > 0.5f ? 0x60D040 : r > 0.25f ? 0xE0B030 : 0xE04030;
 	}
 
-	@Override
-	protected Image getIcon( int index ){
-		CharSprite s = sList.get( index ).sprite();
+	static CharSprite portrait( Mob m, float box ){
+		CharSprite s = m.sprite();
 		s.idle();
+		float k = Math.min( box / s.width, box / s.height );
+		k = k >= 1 ? (float) Math.floor( k ) : k;
+		s.scale.set( k );
 		return s;
 	}
 
-	@Override
-	protected void onSelect( int index ){
-		if (index < list.size()){
-			showPartner( cap, list.get( index ) );
-		} else if (capture){
-			cap.execute( Dungeon.hero, TamingCapsule.AC_CAPTURE );
+	static Image skillIcon( TamerPartner.Skill s, boolean large ){
+		BuffIcon i = new BuffIcon( s.icon(), large );
+		i.hardlight( s.tint() );
+		return i;
+	}
+
+	static void showSkill( TamerPartner.Skill s, TamerPartner.Bond b ){
+		String txt = s.desc();
+		if (!s.exclusive) txt += "\n\n" + Messages.get( WndTamer.class, "skill_need", s.minLevel, s.cost );
+		int max = TamerPartner.Bond.maxCooldown( s );
+		if (b != null && max > 0){
+			int cd = b.cooldown( s );
+			txt += "\n" + (cd > 0 ? Messages.get( WndTamer.class, "skill_cd", cd ) : Messages.get( WndTamer.class, "skill_ready" ));
+		}
+		GameScene.show( new WndTitledMessage( skillIcon( s, true ), Messages.titleCase( s.title() ), txt ) );
+	}
+
+	// ───────────────────────── 캡슐 창 (동료 목록) ─────────────────────────
+
+	public WndTamer( final TamingCapsule cap ){
+		int W = width();
+		IconTitle title = new IconTitle( new ItemSprite( cap ), Messages.titleCase( cap.name() ) + "  " + cap.count() + "/" + cap.slots() );
+		title.setRect( 0, 0, W, 0 );
+		add( title );
+		float y = title.bottom() + 3;
+
+		RenderedTextBlock info = PixelScene.renderTextBlock( Messages.get( WndTamer.class, "capsule_info",
+				cap.slots(), Math.round( (TamingCapsule.powerBonus() - 1f) * 100 ) ), 6 );
+		info.maxWidth( W );
+		info.setPos( 0, y );
+		add( info );
+		y = info.bottom() + 4;
+
+		ArrayList<Mob> list = cap.partners();
+		if (list.isEmpty()){
+			RenderedTextBlock empty = PixelScene.renderTextBlock( Messages.get( WndTamer.class, "empty" ), 6 );
+			empty.maxWidth( W );
+			empty.hardlight( 0xAAAAAA );
+			empty.setPos( 0, y );
+			add( empty );
+			y = empty.bottom() + 4;
+		}
+		Mob active = TamerPartner.activePartner();
+		for (final Mob m : list){
+			Row r = new Row( cap, m, m == active );
+			r.setRect( 0, y, W, Row.H );
+			add( r );
+			y += Row.H + 2;
+		}
+		//빈 칸 (몇 칸 더 담을 수 있는지)
+		for (int i = list.size(); i < cap.slots(); i++){
+			ColorBlock e = new ColorBlock( W, 1, 0x33FFFFFF ); e.x = 0; e.y = y + 4; add( e );
+			RenderedTextBlock t = PixelScene.renderTextBlock( Messages.get( WndTamer.class, "slot_empty" ), 6 );
+			t.hardlight( 0x666666 );
+			t.setPos( (W - t.width()) / 2f, y + 1 );
+			add( t );
+			y += 10;
+		}
+
+		if (TamingCapsule.anyRemnant() || TamingCapsule.anyWeakened()){
+			RedButton cb = new RedButton( Messages.get( WndTamer.class, "capture" ) ){
+				@Override
+				protected void onClick(){
+					hide();
+					cap.execute( Dungeon.hero, TamingCapsule.AC_CAPTURE );
+				}
+			};
+			cb.icon( new ItemSprite( cap ) );
+			cb.setRect( 0, y + 2, W, 18 );
+			add( cb );
+			y = cb.bottom();
+		}
+		resize( W, (int) y + 2 );
+	}
+
+	//동료 한 줄
+	private class Row extends Button {
+		static final int H = 26;
+		final TamingCapsule cap; final Mob m; final boolean out;
+		ColorBlock bg;
+
+		Row( TamingCapsule cap, Mob m, boolean out ){
+			super();
+			this.cap = cap; this.m = m; this.out = out;
+			TamerPartner.Bond b = m.buff( TamerPartner.Bond.class );
+			bg = new ColorBlock( 1, 1, out ? 0xFF203A28 : 0xFF241E26 );
+			add( bg );
+			CharSprite s = portrait( m, 20 );
+			add( s );
+			RenderedTextBlock name = PixelScene.renderTextBlock( Messages.titleCase( m.name() ), 6 );
+			name.hardlight( b != null && b.exclusive != null ? 0xFFD84A : 0xFFFFFF );
+			add( name );
+			RenderedTextBlock lv = PixelScene.renderTextBlock( Messages.get( WndTamer.class, "lv", b == null ? 1 : b.level ), 6 );
+			lv.hardlight( 0x9FE0FF );
+			add( lv );
+			String st = out ? Messages.get( WndTamer.class, "out" ) : (cap.canSummon( m ) ? Messages.get( WndTamer.class, "in" ) : Messages.get( WndTamer.class, "resting" ));
+			RenderedTextBlock tag = PixelScene.renderTextBlock( st, 6 );
+			tag.hardlight( out ? 0x80FF80 : cap.canSummon( m ) ? 0xCCCCCC : 0xFF9060 );
+			add( tag );
+			parts = new Object[]{ s, name, lv, tag, b };
+		}
+		Object[] parts;
+		boolean built = false;
+
+		@Override
+		protected void layout(){
+			super.layout();
+			if (parts == null || built) return;
+			built = true;
+			bg.x = x; bg.y = y; bg.size( width, height );
+			CharSprite s = (CharSprite) parts[0];
+			s.x = x + 2 + (22 - s.width * s.scale.x) / 2f;
+			s.y = y + height - 3 - s.height * s.scale.y;
+			PixelScene.align( s );
+			RenderedTextBlock name = (RenderedTextBlock) parts[1], lv = (RenderedTextBlock) parts[2], tag = (RenderedTextBlock) parts[3];
+			TamerPartner.Bond b = (TamerPartner.Bond) parts[4];
+			float tx = x + 27;
+			name.setPos( tx, y + 2 );
+			lv.setPos( name.right() + 3, y + 2 );
+			tag.setPos( x + width - tag.width() - 2, y + 2 );
+			float bw = width - 27 - 3;
+			float hr = m.HT <= 0 ? 0 : m.HP / (float) m.HT;
+			bar( this, tx, y + 11, bw, 3, hr, hpColor( hr ), 0x3A1010 );
+			float er = b == null || b.level >= TamerPartner.MAX_LEVEL ? 1f : b.exp / (float) TamerPartner.expToLevel( b.level );
+			bar( this, tx, y + 15, bw, 2, er, 0x60B8FF, 0x101A30 );
+			//기술 아이콘 (작게)
+			if (b != null){
+				float ix = tx;
+				ArrayList<TamerPartner.Skill> all = new ArrayList<>();
+				if (b.exclusive != null) all.add( b.exclusive );
+				all.addAll( b.skills );
+				for (TamerPartner.Skill k : all){
+					Image i = skillIcon( k, false );
+					i.x = ix; i.y = y + 18;
+					add( i );
+					ix += 9;
+				}
+			}
+		}
+
+		@Override
+		protected void onClick(){
+			hide();
+			GameScene.show( new WndPartner( cap, m ) );
 		}
 	}
 
-	// ───────────────────────── 동료 정보 ─────────────────────────
+	// ───────────────────────── 동료 창 ─────────────────────────
+
+	public static class WndPartner extends Window {
+
+		public WndPartner( final TamingCapsule cap, final Mob m ){
+			int W = width();
+			final TamerPartner.Bond b = m.buff( TamerPartner.Bond.class );
+			final boolean out = TamerPartner.activePartner() == m;
+
+			//머리: 큰 그림 + 이름·레벨·상태
+			ColorBlock frame = new ColorBlock( 36, 36, 0xFF1A1418 ); frame.x = 0; frame.y = 0; add( frame );
+			ColorBlock edge = new ColorBlock( 36, 1, out ? 0xFF60D040 : 0xFF8A7A90 ); edge.x = 0; edge.y = 35; add( edge );
+			CharSprite s = portrait( m, 32 );
+			s.x = (36 - s.width * s.scale.x) / 2f; s.y = 34 - s.height * s.scale.y;
+			PixelScene.align( s );
+			add( s );
+			RenderedTextBlock name = PixelScene.renderTextBlock( Messages.titleCase( m.name() ), 9 );
+			name.hardlight( b != null && b.exclusive != null ? 0xFFD84A : TITLE_COLOR );
+			name.setPos( 40, 0 );
+			add( name );
+			RenderedTextBlock lv = PixelScene.renderTextBlock( Messages.get( WndTamer.class, "lv", b == null ? 1 : b.level )
+					+ "  " + (out ? Messages.get( WndTamer.class, "out" ) : (cap.canSummon( m ) ? Messages.get( WndTamer.class, "in" ) : Messages.get( WndTamer.class, "resting" ))), 6 );
+			lv.hardlight( 0x9FE0FF );
+			lv.setPos( 40, name.bottom() + 1 );
+			add( lv );
+			//체력·경험치 막대 (숫자는 오른쪽)
+			float bw = W - 40;
+			RenderedTextBlock ht = PixelScene.renderTextBlock( Messages.get( WndTamer.class, "hp", m.HP, m.HT ), 6 );
+			ht.setPos( W - ht.width(), lv.top() );
+			add( ht );
+			float by = lv.bottom() + 2;
+			float hr = m.HT <= 0 ? 0 : m.HP / (float) m.HT;
+			bar( this, 40, by, bw, 4, hr, hpColor( hr ), 0x3A1010 );
+			float er = b == null || b.level >= TamerPartner.MAX_LEVEL ? 1f : b.exp / (float) TamerPartner.expToLevel( b.level );
+			bar( this, 40, by + 6, bw, 3, er, 0x60B8FF, 0x101A30 );
+			RenderedTextBlock et = PixelScene.renderTextBlock( b == null || b.level >= TamerPartner.MAX_LEVEL ? Messages.get( WndTamer.class, "exp_max" )
+					: Messages.get( WndTamer.class, "exp", b.exp, TamerPartner.expToLevel( b.level ) ), 6 );
+			et.hardlight( 0x9FC8FF );
+			et.setPos( W - et.width(), by + 11 );
+			add( et );
+
+			float y = Math.max( 38, et.bottom() ) + 4;
+			RenderedTextBlock st = PixelScene.renderTextBlock( stats( m ), 6 );
+			st.maxWidth( W );
+			st.setPos( 0, y );
+			add( st );
+			y = st.bottom() + 5;
+
+			//기술 칸
+			int slots = b == null ? 1 : TamerPartner.skillSlots( b.level );
+			RenderedTextBlock sh = PixelScene.renderTextBlock( Messages.get( WndTamer.class, "skills_head", b == null ? 0 : b.skills.size(), slots, b == null ? 0 : b.tp ), 6 );
+			sh.hardlight( TITLE_COLOR );
+			sh.setPos( 0, y );
+			add( sh );
+			y = sh.bottom() + 3;
+			ArrayList<TamerPartner.Skill> all = new ArrayList<>();
+			if (b != null && b.exclusive != null) all.add( b.exclusive );
+			if (b != null) all.addAll( b.skills );
+			float x = 0;
+			for (final TamerPartner.Skill k : all){
+				ColorBlock under = new ColorBlock( 20, 20, k.exclusive ? 0x44FFD84A : 0x33FFFFFF );
+				under.x = x; under.y = y; add( under );
+				Image icon = skillIcon( k, true );
+				if (b.cooldown( k ) > 0) icon.alpha( 0.4f );
+				IconButton ib = new IconButton( icon ){
+					@Override
+					protected void onClick(){ showSkill( k, b ); }
+				};
+				ib.setRect( x, y, 20, 20 );
+				add( ib );
+				x += 23;
+			}
+			//빈 기술 칸·잠긴 칸
+			for (int i = b == null ? 0 : b.skills.size(); i < 3; i++){
+				boolean open = i < slots;
+				ColorBlock box = new ColorBlock( 20, 20, open ? 0x22FFFFFF : 0x11000000 ); box.x = x; box.y = y; add( box );
+				RenderedTextBlock t = PixelScene.renderTextBlock( open ? "+" : Messages.get( WndTamer.class, "locked", i == 1 ? 10 : 20 ), 6 );
+				t.hardlight( open ? 0x80FF80 : 0x666666 );
+				t.setPos( x + (20 - t.width()) / 2f, y + (20 - t.height()) / 2f );
+				add( t );
+				x += 23;
+			}
+			//기술 이름
+			y += 22;
+			if (!all.isEmpty()){
+				ArrayList<String> names = new ArrayList<>();
+				for (TamerPartner.Skill k : all) names.add( (k.exclusive ? "★" : "") + k.title() );
+				RenderedTextBlock nt = PixelScene.renderTextBlock( String.join( ", ", names ), 6 );
+				nt.maxWidth( W );
+				nt.hardlight( 0xCCCCCC );
+				nt.setPos( 0, y );
+				add( nt );
+				y = nt.bottom() + 1;
+			}
+			RenderedTextBlock tip = PixelScene.renderTextBlock( Messages.get( WndTamer.class, "skill_tip" ), 6 );
+			tip.maxWidth( W ); tip.hardlight( 0x888888 ); tip.setPos( 0, y ); add( tip );
+			y = tip.bottom() + 5;
+
+			//단추
+			RedButton b1 = new RedButton( out ? Messages.get( WndTamer.class, "recall" ) : Messages.get( WndTamer.class, "summon" ) ){
+				@Override
+				protected void onClick(){
+					hide();
+					if (out) cap.recall(); else cap.summon( m );
+				}
+			};
+			b1.enable( out || cap.canSummon( m ) );
+			b1.setRect( 0, y, W, 18 );
+			add( b1 );
+			y = b1.bottom() + 2;
+			RedButton b2 = new RedButton( Messages.get( WndTamer.class, "teach" ) + (b != null && b.tp > 0 ? " (" + b.tp + ")" : "") ){
+				@Override
+				protected void onClick(){
+					hide();
+					GameScene.show( new WndTeach( cap, m ) );
+				}
+			};
+			b2.setRect( 0, y, (W - 2) / 2f, 18 );
+			if (b != null && b.tp > 0) b2.textColor( 0x80FF80 );
+			add( b2 );
+			RedButton b3 = new RedButton( Messages.get( WndTamer.class, "release" ) ){
+				@Override
+				protected void onClick(){
+					GameScene.show( new WndOptions( Messages.titleCase( m.name() ),
+							Messages.get( WndTamer.class, "release_confirm", m.name() ),
+							Messages.get( WndTamer.class, "release_yes" ), Messages.get( WndTamer.class, "release_no" ) ){
+						@Override
+						protected void onSelect( int i ){
+							if (i == 0){
+								WndPartner.this.hide();
+								cap.release( m );
+							}
+						}
+					} );
+				}
+			};
+			b3.setRect( b2.right() + 2, y, (W - 2) / 2f, 18 );
+			add( b3 );
+			RedButton back = new RedButton( Messages.get( WndTamer.class, "back" ) ){
+				@Override
+				protected void onClick(){
+					hide();
+					GameScene.show( new WndTamer( cap ) );
+				}
+			};
+			back.setRect( 0, b3.bottom() + 2, W, 16 );
+			add( back );
+			resize( W, (int) back.bottom() );
+		}
+	}
 
 	public static String stats( Mob m ){
 		TamerPartner.Bond b = m.buff( TamerPartner.Bond.class );
 		if (b == null) return "";
 		//피해·방어 범위는 굴려 보아 어림 (게임의 난수에 영향을 주지 않게 따로 굴림)
-		int dmin = Integer.MAX_VALUE, dmax = 0, drmax = 0, acc = 0;
+		int dmin = Integer.MAX_VALUE, dmax = 0, drmax = 0, acc;
 		Random.pushGenerator( 12345 );
 		try {
 			for (int i = 0; i < 40; i++){
@@ -103,115 +379,117 @@ public class WndTamer extends WndOptions {
 		}
 		try { acc = m.attackSkill( null ); } catch (Exception e){ acc = 10; }
 		float mul = b.dmgMul();
-		String s = Messages.get( WndTamer.class, "stats",
-				m.HP, m.HT,
+		return Messages.get( WndTamer.class, "stats",
 				Math.round( Math.max( 0, dmin ) * mul ), Math.round( dmax * mul ),
 				Math.max( 1, acc + b.accBonus() ),
 				Math.max( 0, m.defenseSkill + b.evaBonus() ),
-				drmax + b.drBonus(),
-				b.level >= TamerPartner.MAX_LEVEL ? "-" : (b.exp + "/" + TamerPartner.expToLevel( b.level )),
-				b.tp );
-		s += "\n\n" + Messages.get( WndTamer.class, "skills_head", b.skills.size(), TamerPartner.skillSlots( b.level ) );
-		if (b.exclusive != null){
-			s += "\n_★ " + b.exclusive.title() + "_: " + b.exclusive.desc();
-		}
-		for (TamerPartner.Skill k : b.skills){
-			s += "\n_" + k.title() + "_: " + k.desc();
-		}
-		if (b.skills.isEmpty() && b.exclusive == null) s += "\n" + Messages.get( WndTamer.class, "no_skills" );
-		return s;
-	}
-
-	public static void showPartner( final TamingCapsule cap, final Mob m ){
-		final TamerPartner.Bond b = m.buff( TamerPartner.Bond.class );
-		final boolean out = TamerPartner.activePartner() == m;
-		CharSprite icon = m.sprite();
-		icon.idle();
-		GameScene.show( new WndOptions( icon,
-				Messages.titleCase( m.name() ) + "  " + Messages.get( WndTamer.class, "lv", b == null ? 1 : b.level ),
-				stats( m ),
-				out ? Messages.get( WndTamer.class, "recall" ) : Messages.get( WndTamer.class, "summon" ),
-				Messages.get( WndTamer.class, "teach" ),
-				Messages.get( WndTamer.class, "release" ) ){
-			@Override
-			protected boolean enabled( int index ){
-				if (index == 0) return out || cap.canSummon( m );
-				return true;
-			}
-			@Override
-			protected void onSelect( int index ){
-				if (index == 0){
-					if (out) cap.recall();
-					else cap.summon( m );
-				} else if (index == 1){
-					showTeach( cap, m );
-				} else {
-					GameScene.show( new WndOptions( Messages.titleCase( m.name() ),
-							Messages.get( WndTamer.class, "release_confirm", m.name() ),
-							Messages.get( WndTamer.class, "release_yes" ), Messages.get( WndTamer.class, "release_no" ) ){
-						@Override
-						protected void onSelect( int i ){
-							if (i == 0) cap.release( m );
-							else showPartner( cap, m );
-						}
-					} );
-				}
-			}
-		} );
+				drmax + b.drBonus() );
 	}
 
 	// ───────────────────────── 기술 가르치기 ─────────────────────────
 
-	public static void showTeach( final TamingCapsule cap, final Mob m ){
-		final TamerPartner.Bond b = m.buff( TamerPartner.Bond.class );
-		if (b == null) return;
-		final ArrayList<TamerPartner.Skill> all = TamerPartner.Skill.teachable();
-		String[] opts = new String[all.size()];
-		for (int i = 0; i < opts.length; i++){
-			TamerPartner.Skill s = all.get( i );
-			opts[i] = Messages.get( WndTamer.class, b.skills.contains( s ) ? "skill_known" : "skill_row", s.title(), s.minLevel, s.cost );
-		}
-		CharSprite icon = m.sprite();
-		icon.idle();
-		GameScene.show( new WndOptions( icon, Messages.get( WndTamer.class, "teach_title", m.name() ),
-				Messages.get( WndTamer.class, "teach_desc", b.tp, b.skills.size(), TamerPartner.skillSlots( b.level ) ), opts ){
-			@Override
-			protected boolean enabled( int index ){
-				TamerPartner.Skill s = all.get( index );
-				return !b.skills.contains( s ) && b.level >= s.minLevel && b.tp >= s.cost;
+	public static class WndTeach extends Window {
+
+		public WndTeach( final TamingCapsule cap, final Mob m ){
+			int W = width();
+			final TamerPartner.Bond b = m.buff( TamerPartner.Bond.class );
+			IconTitle title = new IconTitle( portrait( m, 16 ), Messages.get( WndTamer.class, "teach_title", m.name() ) );
+			title.setRect( 0, 0, W, 0 );
+			add( title );
+			RenderedTextBlock d = PixelScene.renderTextBlock( Messages.get( WndTamer.class, "teach_desc", b.tp, b.skills.size(), TamerPartner.skillSlots( b.level ), b.level ), 6 );
+			d.maxWidth( W );
+			d.setPos( 0, title.bottom() + 3 );
+			add( d );
+			float y = d.bottom() + 4;
+			for (final TamerPartner.Skill s : TamerPartner.Skill.teachable()){
+				final boolean known = b.skills.contains( s );
+				final boolean can = !known && b.level >= s.minLevel && b.tp >= s.cost;
+				Button row = new Button(){
+					@Override
+					protected void onClick(){
+						if (can) confirm( cap, m, s, WndTeach.this );
+						else showSkill( s, b );
+					}
+				};
+				ColorBlock rb = new ColorBlock( W, 18, known ? 0xFF1E3226 : (can ? 0xFF2C2430 : 0xFF1A161C) ); rb.x = 0; rb.y = y; add( rb );
+				row.setRect( 0, y, W, 18 );
+				add( row );
+				Image ic = skillIcon( s, true );
+				ic.x = 1; ic.y = y + 1;
+				if (!can && !known) ic.alpha( 0.4f );
+				add( ic );
+				RenderedTextBlock n = PixelScene.renderTextBlock( s.title(), 6 );
+				n.hardlight( known ? 0x80FF80 : (can ? 0xFFFFFF : 0x777777) );
+				n.setPos( 20, y + 2 );
+				add( n );
+				RenderedTextBlock r = PixelScene.renderTextBlock( known ? Messages.get( WndTamer.class, "known" )
+						: Messages.get( WndTamer.class, "req", s.minLevel, s.cost ), 6 );
+				r.hardlight( known ? 0x80FF80 : (b.level >= s.minLevel ? (b.tp >= s.cost ? 0xFFE070 : 0xFF9060) : 0x777777) );
+				r.setPos( W - r.width() - 2, y + 2 );
+				add( r );
+				RenderedTextBlock sd = PixelScene.renderTextBlock( shortDesc( s ), 5 );
+				sd.hardlight( 0xAAAAAA );
+				sd.setPos( 20, y + 10 );
+				add( sd );
+				y += 20;
 			}
-			@Override
-			protected boolean hasInfo( int index ){
-				return true;
-			}
-			@Override
-			protected void onInfo( int index ){
-				TamerPartner.Skill s = all.get( index );
-				GameScene.show( new WndTitledMessage( new ItemSprite( cap ), Messages.titleCase( s.title() ),
-						s.desc() + "\n\n" + Messages.get( WndTamer.class, "skill_need", s.minLevel, s.cost ) ) );
-			}
-			@Override
-			protected void onSelect( int index ){
-				final TamerPartner.Skill s = all.get( index );
-				if (b.skills.size() < TamerPartner.skillSlots( b.level )){
-					cap.teach( m, s, null );
-					showPartner( cap, m );
-					return;
+			RedButton back = new RedButton( Messages.get( WndTamer.class, "back" ) ){
+				@Override
+				protected void onClick(){
+					hide();
+					GameScene.show( new WndPartner( cap, m ) );
 				}
-				//기술 칸이 차 있으면 잊을 기술을 고름
-				final ArrayList<TamerPartner.Skill> cur = new ArrayList<>( b.skills );
-				String[] names = new String[cur.size() + 1];
-				for (int i = 0; i < cur.size(); i++) names[i] = Messages.get( WndTamer.class, "forget", cur.get( i ).title() );
-				names[cur.size()] = Messages.get( WndTamer.class, "release_no" );
-				GameScene.show( new WndOptions( Messages.titleCase( s.title() ),
-						Messages.get( WndTamer.class, "replace_desc", m.name() ), names ){
+			};
+			back.setRect( 0, y + 1, W, 16 );
+			add( back );
+			resize( W, (int) back.bottom() );
+		}
+
+		private static String shortDesc( TamerPartner.Skill s ){
+			return Messages.get( TamerPartner.class, "skill_" + s.name().toLowerCase() + "_short" );
+		}
+
+		private static void confirm( final TamingCapsule cap, final Mob m, final TamerPartner.Skill s, final Window teachWnd ){
+			final TamerPartner.Bond b = m.buff( TamerPartner.Bond.class );
+			if (b.skills.size() < TamerPartner.skillSlots( b.level )){
+				GameScene.show( new WndOptions( skillIcon( s, true ), Messages.titleCase( s.title() ),
+						s.desc() + "\n\n" + Messages.get( WndTamer.class, "skill_need", s.minLevel, s.cost ),
+						Messages.get( WndTamer.class, "learn" ), Messages.get( WndTamer.class, "release_no" ) ){
 					@Override
 					protected void onSelect( int i ){
-						if (i < cur.size()) cap.teach( m, s, cur.get( i ) );
-						showPartner( cap, m );
+						if (i == 0){
+							teachWnd.hide();
+							cap.teach( m, s, null );
+							GameScene.show( new WndPartner( cap, m ) );
+						}
 					}
 				} );
+				return;
 			}
-		} );
+			//기술 칸이 차 있으면 잊을 기술을 고름
+			final ArrayList<TamerPartner.Skill> cur = new ArrayList<>( b.skills );
+			String[] names = new String[cur.size() + 1];
+			for (int i = 0; i < cur.size(); i++) names[i] = Messages.get( WndTamer.class, "forget", cur.get( i ).title() );
+			names[cur.size()] = Messages.get( WndTamer.class, "release_no" );
+			GameScene.show( new WndOptions( skillIcon( s, true ), Messages.titleCase( s.title() ),
+					Messages.get( WndTamer.class, "replace_desc", m.name() ), names ){
+				@Override
+				protected boolean hasIcon( int index ){
+					return index < cur.size();
+				}
+				@Override
+				protected Image getIcon( int index ){
+					return skillIcon( cur.get( index ), true );
+				}
+				@Override
+				protected void onSelect( int i ){
+					if (i < cur.size()){
+						teachWnd.hide();
+						cap.teach( m, s, cur.get( i ) );
+						GameScene.show( new WndPartner( cap, m ) );
+					}
+				}
+			} );
+		}
 	}
 }

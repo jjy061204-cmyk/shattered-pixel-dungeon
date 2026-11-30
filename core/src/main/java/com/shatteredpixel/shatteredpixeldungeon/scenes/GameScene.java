@@ -515,6 +515,13 @@ public class GameScene extends PixelScene {
 		}
 		add(boss);
 
+		//모드: 테이머 전용 동료 표시줄 (영웅 상태 아래 왼쪽, 큰 화면에서는 왼쪽 위)
+		com.shatteredpixel.shatteredpixeldungeon.ui.PartnerPane partnerPane = new com.shatteredpixel.shatteredpixeldungeon.ui.PartnerPane();
+		partnerPane.camera = uiCamera;
+		float partnerY = uiSize > 0 ? screentop + 2 : screentop + (landscape() ? 32 : 46) + (buffBarRowLimits[2] != 0 ? 7 : 0);
+		partnerPane.setRect( insets.left + 2, partnerY, com.shatteredpixel.shatteredpixeldungeon.ui.PartnerPane.WIDTH, com.shatteredpixel.shatteredpixeldungeon.ui.PartnerPane.HEIGHT );
+		add( partnerPane );
+
 		resume = new ResumeIndicator();
 		resume.camera = uiCamera;
 		add( resume );

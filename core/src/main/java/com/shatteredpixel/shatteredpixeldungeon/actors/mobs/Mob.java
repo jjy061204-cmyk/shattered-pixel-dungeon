@@ -1236,6 +1236,12 @@ public abstract class Mob extends Char {
 	public String info(){
 		String desc = description();
 
+		//모드: 테이머의 동료는 정보 창 맨 위에 동료 표시·레벨·기술
+		TamerPartner.Bond bond = buff( TamerPartner.Bond.class );
+		if (bond != null){
+			desc = TamerPartner.infoLine( this ) + "\n\n" + desc;
+		}
+
 		for (Buff b : buffs(ChampionEnemy.class)){
 			desc += "\n\n_" + Messages.titleCase(b.name()) + "_\n" + b.desc();
 		}

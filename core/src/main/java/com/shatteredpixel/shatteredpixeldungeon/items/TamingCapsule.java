@@ -57,8 +57,34 @@ public class TamingCapsule extends Item {
 		return Dungeon.hero.belongings.getItem( TamingCapsule.class );
 	}
 
+	//테이머 레벨에 따라 캡슐이 강해짐: 담을 수 있는 수 3 → 레벨 7·13·19에 하나씩 늘어 최대 6
+	public static int slotsFor( int heroLvl ){
+		return 3 + (heroLvl >= 7 ? 1 : 0) + (heroLvl >= 13 ? 1 : 0) + (heroLvl >= 19 ? 1 : 0);
+	}
+
 	public int slots(){
-		return Math.min( 6, 3 + level() );
+		return slotsFor( Dungeon.hero == null ? 1 : Dungeon.hero.lvl );
+	}
+
+	//동료 체력·공격력 보너스: 테이머 레벨마다 1.5%
+	public static float powerBonus(){
+		return 1f + 0.015f * Math.max( 0, (Dungeon.hero == null ? 1 : Dungeon.hero.lvl) - 1 );
+	}
+
+	public static void onHeroLevelUp( Hero hero ){
+		TamingCapsule cap = get();
+		if (cap == null) return;
+		cap.refreshPartners();
+		if (slotsFor( hero.lvl ) > slotsFor( hero.lvl - 1 )){
+			GLog.p( Messages.get( TamingCapsule.class, "more_slots", slotsFor( hero.lvl ) ) );
+		}
+	}
+
+	public void refreshPartners(){
+		for (Mob m : partners()){
+			TamerPartner.Bond b = m.buff( TamerPartner.Bond.class );
+			if (b != null) b.refreshHT();
+		}
 	}
 
 	public int count(){
@@ -86,9 +112,32 @@ public class TamingCapsule extends Item {
 
 	@Override
 	public String defaultAction(){
-		TamerPartner.Remnants r = Dungeon.hero == null ? null : Dungeon.hero.buff( TamerPartner.Remnants.class );
-		if (r != null && r.anyVisible()) return AC_CAPTURE;
+		if (Dungeon.hero != null && (anyRemnant() || anyWeakened())) return AC_CAPTURE;
 		return AC_PARTNERS;
+	}
+
+	public static boolean anyRemnant(){
+		TamerPartner.Remnants r = Dungeon.hero == null ? null : Dungeon.hero.buff( TamerPartner.Remnants.class );
+		return r != null && r.anyVisible();
+	}
+
+	//약해진 적 포획 특성: 체력이 15%(+2는 25%) 이하인 살아 있는 적도 잡을 수 있음
+	public static float weakThreshold(){
+		int p = Dungeon.hero == null ? 0 : Dungeon.hero.pointsInTalent( com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent.WEAKENED_CAPTURE );
+		return p <= 0 ? 0f : (p >= 2 ? 0.25f : 0.15f);
+	}
+
+	public static boolean weakened( Mob m ){
+		float t = weakThreshold();
+		return t > 0 && m != null && m.isAlive() && TamerPartner.tamable( m ) && m.HP <= m.HT * t;
+	}
+
+	public static boolean anyWeakened(){
+		if (Dungeon.level == null || weakThreshold() <= 0) return false;
+		for (Mob m : Dungeon.level.mobs){
+			if (Dungeon.level.heroFOV[m.pos] && weakened( m )) return true;
+		}
+		return false;
 	}
 
 	@Override
@@ -99,9 +148,8 @@ public class TamingCapsule extends Item {
 				GLog.w( Messages.get( this, "full", slots() ) );
 				return;
 			}
-			TamerPartner.Remnants r = TamerPartner.Remnants.get();
-			if (r == null || !r.anyVisible()){
-				GLog.w( Messages.get( this, "no_remnant" ) );
+			if (!anyRemnant() && !anyWeakened()){
+				GLog.w( Messages.get( this, weakThreshold() > 0 ? "no_target" : "no_remnant" ) );
 				return;
 			}
 			GameScene.selectCell( catcher );
@@ -117,8 +165,19 @@ public class TamingCapsule extends Item {
 			Hero hero = Dungeon.hero;
 			TamerPartner.Remnants r = TamerPartner.Remnants.get();
 			TamerPartner.Remnants.Entry e = r == null ? null : r.at( cell );
-			if (e == null || !Dungeon.level.heroFOV[cell]){
-				GLog.w( Messages.get( TamingCapsule.class, "no_remnant_there" ) );
+			Char ch = Actor.findChar( cell );
+			Mob weak = ch instanceof Mob && weakened( (Mob) ch ) ? (Mob) ch : null;
+			if ((e == null && weak == null) || !Dungeon.level.heroFOV[cell]){
+				GLog.w( Messages.get( TamingCapsule.class, ch instanceof Mob && weakThreshold() > 0 ? "not_weak" : "no_remnant_there" ) );
+				return;
+			}
+			if (weak != null){
+				Ballistica wp = new Ballistica( hero.pos, cell, Ballistica.PROJECTILE );
+				if (wp.collisionPos != (int) cell){
+					GLog.w( Messages.get( TamingCapsule.class, "blocked" ) );
+					return;
+				}
+				throwAtWeak( hero, cell, weak );
 				return;
 			}
 			Ballistica path = new Ballistica( hero.pos, cell, Ballistica.STOP_TARGET | Ballistica.STOP_SOLID );
@@ -148,6 +207,59 @@ public class TamingCapsule extends Item {
 		} );
 	}
 
+	//살아 있는 약해진 적에게 던짐: 성공하면 그 자리에서 캡슐로 빨려 들어감 (쓰러뜨린 것으로 침)
+	private void throwAtWeak( final Hero hero, final int cell, final Mob target ){
+		hero.busy();
+		hero.sprite.zap( cell );
+		Sample.INSTANCE.play( Assets.Sounds.MISS, 0.8f, 1.2f );
+		((MissileSprite) hero.sprite.parent.recycle( MissileSprite.class )).reset( hero.sprite, cell, this, new Callback(){
+			@Override
+			public void call(){
+				resolveWeak( cell, target );
+				hero.spendAndNext( 1f );
+			}
+		} );
+	}
+
+	private void resolveWeak( int cell, Mob target ){
+		if (!target.isAlive() || target.pos != cell) return;
+		boolean rare = TamerPartner.isRare( target.getClass() ) || !target.buffs( ChampionEnemy.class ).isEmpty();
+		if (Random.Float() >= captureChance( rare )){
+			CellEmitter.get( cell ).burst( Speck.factory( Speck.WOOL ), 6 );
+			Sample.INSTANCE.play( Assets.Sounds.PUFF );
+			GLog.w( Messages.get( this, "broke_free", target.name() ) );
+			return;
+		}
+		Class<? extends ChampionEnemy> champ = null;
+		for (ChampionEnemy c : target.buffs( ChampionEnemy.class )){ champ = c.getClass(); break; }
+		Mob m = TamerPartner.create( target.getClass(), TamerPartner.wildLevel( Dungeon.depth ), nextUid++, champ, false );
+		if (m == null) return;
+		if (target.sprite != null) target.sprite.killAndErase();
+		target.destroy();
+		caught( cell, m, rare );
+	}
+
+	public static float captureChance( boolean rare ){
+		if (!rare) return 1f;
+		int p = Dungeon.hero == null ? 0 : Dungeon.hero.pointsInTalent( com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent.CAPTURE_SENSE );
+		return 0.65f + 0.15f * p;
+	}
+
+	private void caught( int cell, Mob m, boolean rare ){
+		stored.add( m );
+		CellEmitter.get( cell ).burst( Speck.factory( Speck.LIGHT ), 10 );
+		CellEmitter.center( cell ).burst( Speck.factory( Speck.STAR ), 5 );
+		Sample.INSTANCE.play( Assets.Sounds.CHARMS, 1f, 1.2f );
+		TamerPartner.Bond b = m.buff( TamerPartner.Bond.class );
+		GLog.p( Messages.get( this, rare ? "caught_rare" : "caught", m.name(), b.level ) );
+		if (b.exclusive != null){
+			GLog.p( Messages.get( this, "has_exclusive", m.name(), b.exclusive.title() ) );
+		} else if (!b.skills.isEmpty()){
+			GLog.p( Messages.get( this, "has_golden", m.name(), b.skills.get( 0 ).title() ) );
+		}
+		updateQuickslot();
+	}
+
 	@SuppressWarnings("unchecked")
 	private void resolve( int cell, TamerPartner.Remnants.Entry e ){
 		TamerPartner.Remnants r = TamerPartner.Remnants.get();
@@ -155,8 +267,8 @@ public class TamingCapsule extends Item {
 		Mob m = null;
 		try {
 			Class<? extends ChampionEnemy> champ = e.champ == null ? null : (Class<? extends ChampionEnemy>) Class.forName( e.champ );
-			if (Random.Float() < (e.rare ? 0.65f : 1f)){
-				m = TamerPartner.create( (Class<? extends Mob>) Class.forName( e.cls ), e.level, nextUid++, champ );
+			if (Random.Float() < captureChance( e.rare )){
+				m = TamerPartner.create( (Class<? extends Mob>) Class.forName( e.cls ), e.level, nextUid++, champ, e.golden );
 			}
 		} catch (Exception ex){
 			m = null;
@@ -167,22 +279,19 @@ public class TamingCapsule extends Item {
 			GLog.w( Messages.get( this, "escaped" ) );
 			return;
 		}
-		stored.add( m );
-		CellEmitter.get( cell ).burst( Speck.factory( Speck.LIGHT ), 10 );
-		CellEmitter.center( cell ).burst( Speck.factory( Speck.STAR ), 5 );
-		Sample.INSTANCE.play( Assets.Sounds.CHARMS, 1f, 1.2f );
-		TamerPartner.Bond b = m.buff( TamerPartner.Bond.class );
-		GLog.p( Messages.get( this, e.rare ? "caught_rare" : "caught", m.name(), b.level ) );
-		if (b.exclusive != null){
-			GLog.p( Messages.get( this, "has_exclusive", m.name(), b.exclusive.title() ) );
-		}
-		updateQuickslot();
+		caught( cell, m, e.rare || e.golden );
 	}
 
 	// ───────────────────────── 꺼내기·들이기·놓아주기 ─────────────────────────
 
+	//빠른 휴식 특성: 체력 35%(+2는 25%)면 다시 나올 수 있음
+	public static float summonThreshold(){
+		int p = Dungeon.hero == null ? 0 : Dungeon.hero.pointsInTalent( com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent.QUICK_REST );
+		return p <= 0 ? 0.5f : (p >= 2 ? 0.25f : 0.35f);
+	}
+
 	public boolean canSummon( Mob m ){
-		return m.HP * 2 >= m.HT;
+		return m.HP >= m.HT * summonThreshold();
 	}
 
 	//동료를 꺼냄 (이미 나와 있는 동료는 캡슐로 들여보내고 바꿈). 1턴
@@ -282,24 +391,16 @@ public class TamingCapsule extends Item {
 
 	//캡슐 안에서 쉬며 체력을 되찾음 (매 턴)
 	public void restTick(){
+		int p = Dungeon.hero == null ? 0 : Dungeon.hero.pointsInTalent( com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent.QUICK_REST );
+		float rate = 1f + 0.5f * p;
 		for (Mob m : stored){
-			if (m.HP < m.HT) m.HP = Math.min( m.HT, m.HP + Math.max( 1, m.HT / 60 ) );
+			if (m.HP < m.HT) m.HP = Math.min( m.HT, m.HP + Math.max( 1, Math.round( m.HT / 60f * rate ) ) );
 		}
-	}
-
-	@Override
-	public Item upgrade(){
-		super.upgrade();
-		for (Mob m : partners()){
-			TamerPartner.Bond b = m.buff( TamerPartner.Bond.class );
-			if (b != null) b.refreshHT();
-		}
-		return this;
 	}
 
 	@Override
 	public boolean isUpgradable(){
-		return true;
+		return false;
 	}
 
 	@Override
@@ -314,7 +415,7 @@ public class TamingCapsule extends Item {
 
 	@Override
 	public String desc(){
-		String d = Messages.get( this, "desc", slots(), 5 * level() );
+		String d = Messages.get( this, "desc", slots(), Math.round( (powerBonus() - 1f) * 100 ) );
 		ArrayList<Mob> ps = partners();
 		if (!ps.isEmpty()){
 			d += "\n\n" + Messages.get( this, "list_head" );

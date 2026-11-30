@@ -105,7 +105,7 @@ public enum HeroClass {
 	ELEMENTALIST( HeroSubClass.SPIRIT_ENCHANTER, HeroSubClass.SPIRIT_CONTRACTOR ),
 	//모드: 마법 기사 - 레벨에 따라 자라는 에테르 점토를 같은 티어의 무기 모양으로 빚어 싸움 (전직·특성·갑옷 기술은 아직 전사의 것을 빌림)
 	MAGIC_KNIGHT( HeroSubClass.STARLIGHT_KNIGHT, HeroSubClass.FORM_KNIGHT, HeroSubClass.FLYING_BLADE ),
-	//모드: 테이머 - 쓰러뜨린 적을 테이밍 캡슐로 잡아 동료로 키움 (전직·특성·갑옷 기술은 아직 전사의 것을 빌림)
+	//모드: 테이머 - 쓰러뜨린 적을 테이밍 캡슐로 잡아 동료로 키움 (특성은 테이머 전용, 전직·갑옷 기술은 아직 전사의 것을 빌림)
 	TAMER( HeroSubClass.BERSERKER, HeroSubClass.GLADIATOR );
 
 	private HeroSubClass[] subClasses;

@@ -80,6 +80,44 @@ public class TamerPartner {
 			return Messages.get( TamerPartner.class, "skill_" + name().toLowerCase() + "_desc" );
 		}
 
+		//기술 아이콘: 원작 버프 아이콘을 빌려 빛깔로 구분 (동료 창·동료 표시줄에 씀)
+		public int icon(){
+			switch (this){
+				case TACKLE: return com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator.DUEL_BRAWL;
+				case HARDEN: return com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator.ARMOR;
+				case AGILITY: return com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator.DUEL_EVASIVE;
+				case FOCUS: return com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator.TARGETED;
+				case FANG: case BLOOD_FANG: return com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator.BLEEDING;
+				case HOWL: return com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator.TERROR;
+				case RECOVER: return com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator.HEALING;
+				case CHARGE: return com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator.MOMENTUM;
+				case THORNS: return com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator.THORNS;
+				case DRAIN: case BLOOD_KISS: return com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator.HEART;
+				case FRENZY: return com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator.RAGE;
+				case QUAKE: return com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator.DAZE;
+				case IRON_HIDE: return com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator.BARKSKIN;
+				case ACID_BODY: return com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator.OOZE;
+				case SHADOW_HAND: return com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator.SHADOWS;
+				case EXILE_WILL: return com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator.HERB_HEALING;
+				case FLURRY: return com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator.COMBO;
+				case CORRODE: return com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator.POISON;
+				case CHAOS_TOUCH: return com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator.WAND;
+				case COMMAND: return com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator.CHALLENGE;
+				case CHAMPION: default: return com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator.CORRUPT;
+			}
+		}
+
+		//전용 기술은 금빛, 공격 기술은 붉게, 지키는 기술은 푸르게, 회복은 초록
+		public int tint(){
+			if (exclusive) return 0xFFD84A;
+			switch (this){
+				case TACKLE: case FANG: case CHARGE: case FRENZY: case QUAKE: return 0xFF8A6A;
+				case HARDEN: case AGILITY: case THORNS: return 0x8AC8FF;
+				case RECOVER: case DRAIN: return 0x8AF08A;
+				default: return 0xFFFFFF;
+			}
+		}
+
 		public static ArrayList<Skill> teachable(){
 			ArrayList<Skill> out = new ArrayList<>();
 			for (Skill s : values()) if (!s.exclusive) out.add( s );
@@ -190,17 +228,44 @@ public class TamerPartner {
 			return exclusive == s || skills.contains( s );
 		}
 
+		static int talent( com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent t ){
+			return Dungeon.hero == null ? 0 : Dungeon.hero.pointsInTalent( t );
+		}
+
+		//재사용 대기 (동료 표시줄·창에서 어둡게 그림). 0이면 준비됨
+		public int cooldown( Skill s ){
+			switch (s){
+				case TACKLE: return tackleReady ? 0 : cdTackle;
+				case HOWL: return cdHowl;
+				case RECOVER: return cdRecover;
+				case CHARGE: return cdCharge;
+				case QUAKE: return cdQuake;
+				default: return 0;
+			}
+		}
+		public static int maxCooldown( Skill s ){
+			switch (s){
+				case TACKLE: return 6;
+				case HOWL: return 20;
+				case RECOVER: return 30;
+				case CHARGE: return 12;
+				case QUAKE: return 18;
+				default: return 0;
+			}
+		}
+
 		float capsuleBonus(){
-			TamingCapsule c = TamingCapsule.get();
-			return 1f + 0.05f * (c == null ? 0 : c.level());
+			return TamingCapsule.powerBonus();
 		}
 
 		public int computeHT(){
-			return Math.max( 4, Math.round( baseHT * hpCurve( level ) / hpCurve( nativeLvl ) * capsuleBonus() ) );
+			float t = 1f + 0.1f * talent( com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent.HARDY_PARTNERS );
+			return Math.max( 4, Math.round( baseHT * hpCurve( level ) / hpCurve( nativeLvl ) * capsuleBonus() * t ) );
 		}
 
 		public float dmgMul(){
 			float f = dmgCurve( level ) / dmgCurve( nativeLvl ) * capsuleBonus();
+			f *= 1f + 0.07f * talent( com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent.FERAL_POWER );
 			if (has( Skill.FRENZY ) && target != null && target.HP * 2 < target.HT) f *= 1.35f;
 			if (has( Skill.COMMAND )) f *= 1.15f;
 			return f;
@@ -209,6 +274,7 @@ public class TamerPartner {
 		public int accBonus(){
 			int b = Math.round( 1.3f * (level - nativeLvl) );
 			if (has( Skill.FOCUS )) b += 3 + level / 3;
+			b += 2 * talent( com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent.FERAL_POWER );
 			return b;
 		}
 
@@ -242,6 +308,8 @@ public class TamerPartner {
 				exp -= expToLevel( level );
 				level++;
 				tp++;
+				//훈련 교관 +2: 짝수 레벨마다 훈련 점수 1점 더
+				if (talent( com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent.DRILL_MASTER ) >= 2 && level % 2 == 0) tp++;
 				up = true;
 			}
 			if (level >= MAX_LEVEL) exp = 0;
@@ -355,6 +423,31 @@ public class TamerPartner {
 			return Messages.get( TamerPartner.class, "bond_desc", level );
 		}
 
+		@Override
+		public int icon(){
+			return com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator.HEART;
+		}
+
+		@Override
+		public void tintIcon( Image icon ){
+			icon.hardlight( 0x7FE0FF );
+		}
+
+		//동료 몬스터 머리 위에 작은 캡슐 표시 (적과 헷갈리지 않게)
+		private transient Mark mark;
+
+		@Override
+		public void fx( boolean on ){
+			if (on && target != null && target.sprite != null && target.sprite.parent != null){
+				if (mark != null) mark.killAndErase();
+				mark = new Mark( target.sprite );
+				target.sprite.parent.add( mark );
+			} else if (!on && mark != null){
+				mark.killAndErase();
+				mark = null;
+			}
+		}
+
 		private static final String UID = "uid", LEVEL = "level", EXP = "exp", TP = "tp", NATIVE = "native", BASE_HT = "base_ht",
 				SKILLS = "skills", EXCL = "exclusive", CDS = "cds", TACKLE = "tackle_ready";
 
@@ -402,6 +495,19 @@ public class TamerPartner {
 		}
 	}
 
+	//정보 창 맨 위에 붙는 동료 한 줄: 레벨·체력·경험치·기술
+	public static String infoLine( Mob m ){
+		Bond b = m.buff( Bond.class );
+		if (b == null) return "";
+		String s = Messages.get( TamerPartner.class, "info_head", b.level,
+				b.level >= MAX_LEVEL ? "-" : (b.exp + "/" + expToLevel( b.level )) );
+		ArrayList<String> names = new ArrayList<>();
+		if (b.exclusive != null) names.add( "★" + b.exclusive.title() );
+		for (Skill k : b.skills) names.add( k.title() );
+		if (!names.isEmpty()) s += "\n" + Messages.get( TamerPartner.class, "info_skills", String.join( ", ", names ) );
+		return s;
+	}
+
 	public static Bond bond( Char c ){
 		return c instanceof Mob ? c.buff( Bond.class ) : null;
 	}
@@ -416,6 +522,11 @@ public class TamerPartner {
 
 	//새 동료 만들기 (잡을 때)
 	public static Mob create( Class<? extends Mob> cls, int level, int uid, Class<? extends ChampionEnemy> champion ){
+		return create( cls, level, uid, champion, false );
+	}
+
+	public static Mob create( Class<? extends Mob> cls, int level, int uid, Class<? extends ChampionEnemy> champion, boolean golden ){
+		if (golden) level = Math.min( MAX_LEVEL, level + 2 );
 		Mob m = Reflection.newInstance( cls );
 		if (m == null) return null;
 		Bond b = new Bond();
@@ -423,11 +534,17 @@ public class TamerPartner {
 		b.level = level;
 		b.nativeLvl = nativeLevel( m );
 		b.baseHT = Math.max( 1, m.HT );
-		b.tp = 1 + level / 4;
+		b.tp = 1 + level / 4 + Bond.talent( com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent.DRILL_MASTER );
 		b.exclusive = EXCLUSIVE.get( cls );
 		if (champion != null){
 			b.exclusive = Skill.CHAMPION;
 			Buff.affect( m, champion );
+		}
+		//금빛 기운: 가르칠 수 있는 기술 하나를 이미 알고 있음
+		if (golden){
+			ArrayList<Skill> can = new ArrayList<>();
+			for (Skill s : Skill.teachable()) if (s.minLevel <= b.level) can.add( s );
+			if (!can.isEmpty()) b.skills.add( Random.element( can ) );
 		}
 		b.attachTo( m );
 		m.HT = b.computeHT();
@@ -460,6 +577,9 @@ public class TamerPartner {
 		if (b != null){
 			float f = b.dmgMul();
 			if (b.has( Skill.TACKLE ) && b.tackleReady) f *= 1.6f;
+			if (enemy != null && enemy.buff( PackMark.class ) != null){
+				f *= 1f + 0.15f * Bond.talent( com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent.PACK_TACTICS );
+			}
 			return f;
 		}
 		//놀 백부장 동료가 곁에 있으면 테이머도 힘이 남
@@ -473,6 +593,10 @@ public class TamerPartner {
 
 	//근접 공격이 맞은 뒤 (공격자·방어자 어느 쪽이 동료든)
 	public static int afterAttack( Char attacker, Char enemy, int dmg ){
+		if (attacker == Dungeon.hero && enemy.alignment == Char.Alignment.ENEMY
+				&& Dungeon.hero.hasTalent( com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent.PACK_TACTICS )){
+			Buff.prolong( enemy, PackMark.class, 3f );
+		}
 		Bond b = bond( attacker );
 		if (b != null && enemy.alignment != attacker.alignment){
 			int lvl = b.level;
@@ -572,13 +696,77 @@ public class TamerPartner {
 		Remnants.add( m, champ );
 	}
 
-	//적을 쓰러뜨리면 나와 있는 동료도 경험치를 얻음
+	//적의 레벨: 잡았을 때와 같은 기준(층 깊이), 보스는 +2
+	public static int enemyLevel( Mob m ){
+		int l = Math.max( 1, Dungeon.scalingDepth() );
+		if (Char.hasProp( m, Char.Property.BOSS ) || Char.hasProp( m, Char.Property.MINIBOSS )) l += 2;
+		return Math.min( MAX_LEVEL + 5, l );
+	}
+
+	//동료가 얻는 경험치: 적의 레벨이 높을수록 많고, 동료보다 레벨이 높으면 더, 낮으면 덜 (최소 1)
+	public static int expFor( Mob killed, int partnerLevel ){
+		int le = enemyLevel( killed );
+		float mult = Math.max( 0.2f, Math.min( 2f, 1f + 0.15f * (le - partnerLevel) ) );
+		float e = (2f + 1.1f * le) * mult;
+		if (Char.hasProp( killed, Char.Property.BOSS )) e *= 3f;
+		else if (Char.hasProp( killed, Char.Property.MINIBOSS )) e *= 2f;
+		return Math.max( 1, Math.round( e ) );
+	}
+
+	//누가 쓰러뜨렸든(테이머·동료·함정) 적이 쓰러지면 나와 있는 동료가 경험치를 얻음. '함께 크기' 특성이면 쉬는 동료도 일부
 	public static void shareExp( Mob killed ){
 		if (killed.EXP <= 0) return;
+		TamingCapsule cap = TamingCapsule.get();
+		if (cap == null) return;
 		Mob p = activePartner();
 		Bond b = bond( p );
-		if (b == null || b.level > killed.maxLvl + 2) return;
-		b.gainExp( killed.EXP );
+		if (b != null && b.level < MAX_LEVEL){
+			int e = expFor( killed, b.level );
+			if (p.sprite != null && p.sprite.visible){
+				p.sprite.showStatusWithIcon( CharSprite.POSITIVE, Integer.toString( e ), com.shatteredpixel.shatteredpixeldungeon.effects.FloatingText.EXPERIENCE );
+			}
+			b.gainExp( e );
+		}
+		int share = Bond.talent( com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent.SHARED_GROWTH );
+		if (share > 0){
+			for (Mob m : cap.stored){
+				Bond sb = m.buff( Bond.class );
+				if (sb != null && sb.level < MAX_LEVEL) sb.gainExp( Math.max( 1, Math.round( expFor( killed, sb.level ) * 0.25f * share ) ) );
+			}
+		}
+	}
+
+	//테이머의 도시락: 음식을 먹으면 나와 있는 동료(없으면 캡슐 안 동료 모두)가 체력을 되찾음
+	public static void onFoodEaten( Hero hero ){
+		int pts = hero.pointsInTalent( com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent.TAMERS_MEAL );
+		if (pts <= 0) return;
+		float pct = pts >= 2 ? 0.35f : 0.2f;
+		Mob p = activePartner();
+		if (p != null){
+			heal( p, Math.round( p.HT * pct ) );
+			if (p.sprite != null) p.sprite.emitter().burst( Speck.factory( Speck.HEALING ), 3 );
+		} else {
+			TamingCapsule cap = TamingCapsule.get();
+			if (cap != null) for (Mob m : cap.stored) m.HP = Math.min( m.HT, m.HP + Math.round( m.HT * pct ) );
+		}
+	}
+
+	//협공: 테이머가 친 적에게 표식, 동료가 그 적을 치면 더 아픔
+	public static class PackMark extends com.shatteredpixel.shatteredpixeldungeon.actors.buffs.FlavourBuff {
+		{ type = buffType.NEGATIVE; }
+	}
+
+	//곁을 지키는 유대: 테이머와 동료가 2칸 안에 있으면 둘 다 받는 피해가 줄어듦
+	public static int guard( Char target, int dmg ){
+		if (dmg <= 0 || Dungeon.hero == null) return dmg;
+		int pts = Dungeon.hero.pointsInTalent( com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent.BOND_GUARD );
+		if (pts <= 0) return dmg;
+		Mob p = activePartner();
+		if (p == null) return dmg;
+		if ((target == Dungeon.hero || target == p) && Dungeon.level.distance( p.pos, Dungeon.hero.pos ) <= 2){
+			return Math.round( dmg * (pts >= 2 ? 0.85f : 0.92f) );
+		}
+		return dmg;
 	}
 
 	// ───────────────────────── 쓰러진 기운 (영웅에 붙어 층마다 관리) ─────────────────────────
@@ -592,7 +780,7 @@ public class TamerPartner {
 		public static class Entry {
 			public int cell, level, left;
 			public String cls, champ;
-			public boolean rare;
+			public boolean rare, golden;
 			Image ghost;
 		}
 
@@ -615,13 +803,14 @@ public class TamerPartner {
 			e.cell = m.pos;
 			e.cls = m.getClass().getName();
 			e.level = wildLevel( Dungeon.depth );
-			e.left = 6;
+			e.left = 6 + 3 * Dungeon.hero.pointsInTalent( com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent.CAPTURE_SENSE );
 			e.rare = isRare( m.getClass() ) || champ != null;
+			e.golden = !e.rare && Random.Float() < 0.02f * Dungeon.hero.pointsInTalent( com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent.RARE_HUNTER );
 			e.champ = champ == null ? null : champ.getName();
 			r.list.add( e );
 			r.showGhost( e );
 			if (Dungeon.level.heroFOV[m.pos]){
-				GLog.i( Messages.get( TamerPartner.class, e.rare ? "remnant_rare" : "remnant", m.name() ) );
+				GLog.i( Messages.get( TamerPartner.class, e.golden ? "remnant_golden" : e.rare ? "remnant_rare" : "remnant", m.name() ) );
 			}
 		}
 
@@ -658,7 +847,7 @@ public class TamerPartner {
 				if (m == null) return;
 				CharSprite s = m.sprite();
 				s.idle();
-				Ghost g = new Ghost( s, e.cell, e.rare );
+				Ghost g = new Ghost( s, e.cell, e.rare || e.golden );
 				e.ghost = g;
 				GameScene.effect( g );
 			} catch (Exception ignored){}
@@ -693,13 +882,13 @@ public class TamerPartner {
 			int n = list.size();
 			int[] cells = new int[n], levels = new int[n], lefts = new int[n];
 			String[] classes = new String[n], champs = new String[n];
-			boolean[] rares = new boolean[n];
+			boolean[] rares = new boolean[n], goldens = new boolean[n];
 			for (int i = 0; i < n; i++){
 				Entry e = list.get( i );
-				cells[i] = e.cell; levels[i] = e.level; lefts[i] = e.left; classes[i] = e.cls; champs[i] = e.champ == null ? "" : e.champ; rares[i] = e.rare;
+				cells[i] = e.cell; levels[i] = e.level; lefts[i] = e.left; classes[i] = e.cls; champs[i] = e.champ == null ? "" : e.champ; rares[i] = e.rare; goldens[i] = e.golden;
 			}
 			bundle.put( CELLS, cells ); bundle.put( LEVELS, levels ); bundle.put( LEFTS, lefts );
-			bundle.put( CLASSES, classes ); bundle.put( CHAMPS, champs ); bundle.put( RARES, rares );
+			bundle.put( CLASSES, classes ); bundle.put( CHAMPS, champs ); bundle.put( RARES, rares ); bundle.put( "goldens", goldens );
 			bundle.put( DEPTH, depth ); bundle.put( BRANCH, branch );
 		}
 
@@ -711,15 +900,39 @@ public class TamerPartner {
 				int[] cells = bundle.getIntArray( CELLS ), levels = bundle.getIntArray( LEVELS ), lefts = bundle.getIntArray( LEFTS );
 				String[] classes = bundle.getStringArray( CLASSES ), champs = bundle.getStringArray( CHAMPS );
 				boolean[] rares = bundle.getBooleanArray( RARES );
+				boolean[] goldens = bundle.contains( "goldens" ) ? bundle.getBooleanArray( "goldens" ) : new boolean[cells.length];
 				for (int i = 0; i < cells.length; i++){
 					Entry e = new Entry();
 					e.cell = cells[i]; e.level = levels[i]; e.left = lefts[i]; e.cls = classes[i];
-					e.champ = champs[i].isEmpty() ? null : champs[i]; e.rare = rares[i];
+					e.champ = champs[i].isEmpty() ? null : champs[i]; e.rare = rares[i]; e.golden = goldens[i];
 					list.add( e );
 				}
 			}
 			depth = bundle.getInt( DEPTH );
 			branch = bundle.getInt( BRANCH );
+		}
+	}
+
+	//동료 표시: 머리 위에 떠 있는 작은 테이밍 캡슐 (스프라이트를 따라다님)
+	public static class Mark extends com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite {
+		private final CharSprite owner;
+		private float time = Random.Float( 3f );
+		public Mark( CharSprite owner ){
+			super( com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet.TAMING_CAPSULE );
+			this.owner = owner;
+			scale.set( 0.5f );
+		}
+		@Override
+		public void update(){
+			super.update();
+			if (owner == null || owner.parent == null || owner.ch == null || !owner.ch.isAlive()){
+				killAndErase();
+				return;
+			}
+			time += Game.elapsed;
+			visible = owner.visible;
+			x = owner.x + (owner.width() - width()) / 2f;
+			y = owner.y - height() - 1f - (float) Math.abs( Math.sin( time * 2.5f ) );
 		}
 	}
 

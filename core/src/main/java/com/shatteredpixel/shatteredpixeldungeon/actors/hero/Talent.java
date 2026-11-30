@@ -239,6 +239,13 @@ public enum Talent {
 	//정령 계약자 T3
 	GREATER_VITALITY(302, 3), SPIRIT_GATE(303, 3), SPIRIT_LINK(304, 3),
 
+	//모드: 테이머 T1 (나눠 먹는 도시락 · 포획 감각 · 협공 · 곁을 지키는 유대)
+	TAMERS_MEAL(352), CAPTURE_SENSE(353), PACK_TACTICS(354), BOND_GUARD(355),
+	//테이머 T2 (함께 크기 · 훈련 교관 · 강인한 동료 · 빠른 휴식 · 약해진 적 포획)
+	SHARED_GROWTH(356), DRILL_MASTER(357), HARDY_PARTNERS(358), QUICK_REST(359), WEAKENED_CAPTURE(360),
+	//테이머 T3 (야성 해방 · 희귀 사냥꾼)
+	FERAL_POWER(361, 3), RARE_HUNTER(362, 3),
+
 	//모드: 마법 기사 T1
 	ETHER_MEAL(305), WEAPON_SENSE(306), DEFT_HANDS(307), ETHER_VEIL(308),
 	//마법 기사 T2
@@ -566,6 +573,11 @@ public enum Talent {
 	}
 
 	public static void onTalentUpgraded( Hero hero, Talent talent ){
+		//모드: 강인한 동료 - 동료들의 최대 체력을 바로 다시 셈
+		if (talent == HARDY_PARTNERS){
+			com.shatteredpixel.shatteredpixeldungeon.items.TamingCapsule cap = com.shatteredpixel.shatteredpixeldungeon.items.TamingCapsule.get();
+			if (cap != null) cap.refreshPartners();
+		}
 		if (talent == WEAPON_SENSE && !ShardOfOblivion.passiveIDDisabled()){
 			if (hero.belongings.weapon() != null && weaponSense(hero, hero.belongings.weapon())) hero.belongings.weapon().identify();
 			if (hero.belongings.armor() != null && weaponSense(hero, hero.belongings.armor())) hero.belongings.armor().identify();
@@ -664,6 +676,8 @@ public enum Talent {
 	public static class NatureBerriesDropped extends CounterBuff{{revivePersists = true;}};
 
 	public static void onFoodEaten( Hero hero, float foodVal, Item foodSource ){
+		//모드: 테이머의 나눠 먹는 도시락
+		com.shatteredpixel.shatteredpixeldungeon.actors.mobs.TamerPartner.onFoodEaten( hero );
 		if (hero.hasTalent(ETHER_MEAL)){
 			//마력 식사: 다음 근접 공격 2/3번에 마력이 실림
 			EtherCharge.gain(hero, 1 + hero.pointsInTalent(ETHER_MEAL));
@@ -1457,6 +1471,9 @@ public enum Talent {
 			case MAGIC_KNIGHT:
 				Collections.addAll(tierTalents, ETHER_MEAL, WEAPON_SENSE, DEFT_HANDS, ETHER_VEIL);
 				break;
+			case TAMER:
+				Collections.addAll(tierTalents, TAMERS_MEAL, CAPTURE_SENSE, PACK_TACTICS, BOND_GUARD);
+				break;
 		}
 		for (Talent talent : tierTalents){
 			if (replacements.containsKey(talent)){
@@ -1498,6 +1515,9 @@ public enum Talent {
 			case MAGIC_KNIGHT:
 				Collections.addAll(tierTalents, WEAPON_ABSORB, SPELL_CONDENSE, FORM_ADAPTATION, GLOWING_CLAY, CLAY_RIPOSTE);
 				break;
+			case TAMER:
+				Collections.addAll(tierTalents, SHARED_GROWTH, DRILL_MASTER, HARDY_PARTNERS, QUICK_REST, WEAKENED_CAPTURE);
+				break;
 		}
 		for (Talent talent : tierTalents){
 			if (replacements.containsKey(talent)){
@@ -1538,6 +1558,9 @@ public enum Talent {
 				break;
 			case MAGIC_KNIGHT:
 				Collections.addAll(tierTalents, ETHER_TEMPERING, LIGHT_FORM);
+				break;
+			case TAMER:
+				Collections.addAll(tierTalents, FERAL_POWER, RARE_HUNTER);
 				break;
 		}
 		for (Talent talent : tierTalents){

@@ -2270,6 +2270,9 @@ public class Hero extends Char {
 				}
 			}
 			
+			//모드: 테이머 레벨이 오르면 테이밍 캡슐이 강해짐 (칸이 늘면 알림)
+			com.shatteredpixel.shatteredpixeldungeon.items.TamingCapsule.onHeroLevelUp( this );
+
 			Item.updateQuickslot();
 			
 			Badges.validateLevelReached();

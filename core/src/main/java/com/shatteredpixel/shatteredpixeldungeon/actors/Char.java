@@ -880,6 +880,7 @@ public abstract class Char extends Actor {
 			return;
 		}
 		dmg = com.shatteredpixel.shatteredpixeldungeon.actors.mobs.TamerPartner.scaleIndirect( this, dmg, src );
+		dmg = com.shatteredpixel.shatteredpixeldungeon.actors.mobs.TamerPartner.guard( this, dmg );
 
 		if(isInvulnerable(src.getClass())){
 			sprite.showStatus(CharSprite.POSITIVE, Messages.get(this, "invulnerable"));
