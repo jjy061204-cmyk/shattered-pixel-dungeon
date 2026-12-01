@@ -31,7 +31,7 @@ import com.watabou.utils.Callback;
 import com.watabou.utils.PointF;
 import com.watabou.utils.Random;
 
-//yog_fragment.png: 64x64 칸, 172프레임 (오른쪽을 봄). 테마: 위쪽 줄 묶음에 매달린 기괴한 목각인형
+//yog_fragment.png: 128x128 칸(게임 안에서는 0.5배로 그려 64x64 크기), 172프레임 (오른쪽을 봄). 테마: 위쪽 줄 묶음에 매달린 기괴한 목각인형
 //  줄은 머리·두 손목·두 무릎에 이어져 있고, 팔다리는 늘어져 진자처럼 흔들리며 발끝은 처짐.
 //  동작은 '멈춤 → 확 꺾임 → 덜덜 떨림'으로 끊기고, 머리는 사람이 못 꺾는 각도로 꺾임
 //    0-23  대기 (매달려 흔들림, 팔·칼·발끝이 늦게 따라옴, 머리가 툭 꺾였다 돌아옴, 눈알이 굴러감)
@@ -72,6 +72,10 @@ public class YogFragmentSprite extends MobSprite {
 	private int dieFx = -1;
 	private int rageFx = -1;
 
+	//그림 한 칸 크기와 그리는 배율 (좌표·효과 위치는 모두 64 기준)
+	private static final int FRAME = 128;
+	private static final float SCALE = 0.5f;
+
 	private static int[] range( int from, int count ){
 		int[] r = new int[count];
 		for (int i = 0; i < count; i++) r[i] = from + i;
@@ -95,7 +99,10 @@ public class YogFragmentSprite extends MobSprite {
 		super();
 
 		texture( Assets.Sprites.YOG_FRAGMENT );
-		TextureFilm frames = new TextureFilm( texture, 64, 64 );
+		//128x128 정밀 도트를 0.5배로: 크기는 64x64 그대로, 도트 단위만 절반
+		TextureFilm frames = new TextureFilm( texture, FRAME, FRAME );
+		HeroSprite.smooth( texture, SCALE );
+		scale.set( SCALE );
 
 		//매달린 대기: 머리가 꺾이는 곳(14·15)에서 잠깐 멈춤
 		idle = new Animation( 10, true );
@@ -172,7 +179,7 @@ public class YogFragmentSprite extends MobSprite {
 	// ── 칸 안의 위치 (오른쪽을 볼 때 기준, 왼쪽을 보면 뒤집음) ──
 
 	private PointF local( float lx, float ly ){
-		return new PointF( x + (flipHorizontal ? width - lx : lx), y + ly );
+		return new PointF( x + (flipHorizontal ? width() - lx : lx), y + ly );
 	}
 
 	//가슴의 요그제바 눈
@@ -183,7 +190,7 @@ public class YogFragmentSprite extends MobSprite {
 	//움직이는 중이면 도착할 곳의 눈 위치
 	public PointF destinationEye(){
 		PointF c = destinationCenter();
-		return new PointF( c.x + (flipHorizontal ? -1.5f : 1.5f), c.y - height / 2f + 21f );
+		return new PointF( c.x + (flipHorizontal ? -1.5f : 1.5f), c.y - height() / 2f + 21f );
 	}
 
 	//주먹 포구 (조준 자세)
@@ -607,6 +614,7 @@ public class YogFragmentSprite extends MobSprite {
 		Ghost( YogFragmentSprite s ){
 			super();
 			copy( s );
+			scale = new PointF( s.scale.x, s.scale.y );
 			x = s.x;
 			y = s.y;
 			flipHorizontal = s.flipHorizontal;
