@@ -1,15 +1,19 @@
 /*
  * Mirror Pixel Dungeon (Shattered Pixel Dungeon 모드)
  * 30층 보스: 요그제바 분체 - 시공의 힘으로 이 차원에 투사된 요그제바의 일면.
- *  가슴에 요그제바의 눈을 박은 날렵한 기동 기사의 모습 (그림·동작은 YogFragmentSprite)
+ *  가슴에 요그제바의 눈을 박은 날렵한 기동 기사. 위쪽에서 내려온 시공의 줄(머리·두 손목·두 무릎)에 매달려
+ *  기괴한 목각인형처럼 움직임 (그림·동작은 YogFragmentSprite)
  *
- *  - 가운데 발판에 떠 있음. 3턴마다 가운데·균열 발판 중 다른 곳으로 잔상을 남기며 돌진
- *  - 시공 화살: 칼을 거두고 주먹 포구로 영웅이 선 칸을 1턴 앞서 겨눈 뒤 다음 턴에 그 칸으로 쏨.
- *    맞으면 피해 + 잠시 느려짐 (표시된 칸에서 비키면 피할 수 있음). 붙어 서면 에너지 검으로 벰
- *  - 분열 (66%·33%): 허공으로 숨어 무적이 되고, 균열 발판 두 곳의 가지 끝에 지나온 보스의 '메아리'가 맺힘.
- *    둘을 쓰러뜨리면 아뮬렛의 빛이 그 가지를 끊고 분체가 돌아옴 (한 번에 체력 구간을 건너뛰지 않음)
- *  - 2단계(66~33%)부터: 바닥에 느린 원·빠른 원을 그림 (안에서는 영웅·몹 모두 행동 속도가 바뀜)
- *  - 3단계(33% 아래): 4턴마다 가장자리 발판이 무너짐(1턴 전 표시). 가운데 발판과 입구 길은 남음
+ *  1페이즈 (100~50%, 드워프 제왕의 방을 닮은 막힌 방)
+ *   - 3턴마다 방 가운데·네 소환진 중 다른 곳으로 잔상을 남기며 돌진
+ *   - 시공 화살: 칼을 거두고 주먹 포구로 영웅이 선 칸을 1턴 앞서 겨눈 뒤 다음 턴에 그 칸으로 쏨.
+ *     맞으면 피해 + 잠시 느려짐 (표시된 칸에서 비키면 피할 수 있음). 붙어 서면 에너지 검으로 벰
+ *   - 시간의 원: 칼을 하늘로 들어 바닥에 느린 원·빠른 원을 그림 (한 턴)
+ *  전환 (50%): 경련하듯 몸부림치다(무적) 뒤(위쪽) 벽을 부수고 나감 → 방의 네 벽이 세 턴에 걸쳐 무너짐
+ *  2페이즈 (50~0%, 깨진 차원 바닥까지 이어진 큰 방)
+ *   - 위의 것 모두 + 4턴마다 바닥이 허공으로 무너짐(1턴 전 표시, 방·균열 발판 둘레는 남음)
+ *   - 분열 (25%, 한 번): 시공의 틈으로 숨어 무적이 되고, 균열 발판에 지나온 보스의 '메아리' 둘(도전 셋)이 맺힘.
+ *     모두 쓰러뜨리면 아뮬렛의 빛이 가지를 끊고 분체가 돌아옴 (한 번에 체력 구간을 건너뛰지 않음)
  *  - 쓰러지면 남은 가지가 모두 걷히고 이차원의 봉인이 풀림 → 아뮬렛을 들고 지상으로 역행
  *
  * This program is free software: you can redistribute it and/or modify
@@ -48,6 +52,7 @@ import com.shatteredpixel.shatteredpixeldungeon.levels.DimensionBossLevel;
 import com.shatteredpixel.shatteredpixeldungeon.levels.DimensionChapter;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
+import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.YogFragmentSprite;
 import com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonTilemap;
@@ -84,8 +89,11 @@ public class YogFragment extends Mob {
 		return Dungeon.isChallenged( Challenges.STRONGER_BOSSES );
 	}
 
-	//0: 1단계, 1: 2단계(시간의 원), 2: 3단계(발판 붕괴)
+	//0: 막힌 방, 1 이상: 벽이 무너진 큰 방
 	private int phase = 0;
+	//벽을 부수고 나가는 중 (무적): 0 몸부림, 1·2 벽이 무너지는 중
+	private boolean breaking = false;
+	private int breakStage = 0;
 	private int splitsDone = 0;
 	private boolean splitting = false;
 	private boolean awake = false;
@@ -93,7 +101,7 @@ public class YogFragment extends Mob {
 	private int arrowCell = -1;
 	private int arrowCD = 1;
 	private int teleCD = 3;
-	private int fieldCD = 1;
+	private int fieldCD = 4;
 	private int collapseCD = 3;
 	private int[] collapseCells = null;
 
@@ -101,6 +109,10 @@ public class YogFragment extends Mob {
 
 	public boolean splitting(){
 		return splitting;
+	}
+
+	public boolean breaking(){
+		return breaking;
 	}
 
 	//주먹 포구로 겨누는 중 (다음 턴에 쏨)
@@ -123,6 +135,18 @@ public class YogFragment extends Mob {
 
 	private boolean foe( Char ch ){
 		return ch != null && ch != this && ch.isAlive() && ch.alignment != alignment && !(ch instanceof BossEcho);
+	}
+
+	//지금 싸울 수 있는 바닥 (벽이 무너지기 전에는 방 안만)
+	private boolean playable( int c ){
+		DimensionBossLevel lv = level();
+		return lv != null ? lv.playable( c ) : (c >= 0 && c < Dungeon.level.length() && Dungeon.level.passable[c]);
+	}
+
+	//벽이 무너지기 전인가
+	private boolean roomPhase(){
+		DimensionBossLevel lv = level();
+		return lv != null && !lv.isOpened() && phase == 0;
 	}
 
 	private void hurtHero( Char ch, String killKey ){
@@ -185,13 +209,13 @@ public class YogFragment extends Mob {
 
 	@Override
 	public boolean isInvulnerable( Class effect ) {
-		return splitting || !awake || super.isInvulnerable( effect );
+		return splitting || breaking || !awake || super.isInvulnerable( effect );
 	}
 
-	//체력 구간 (분열이 시작되는 체력)
+	//체력 구간: 막힌 방에서는 50%(벽을 부수고 나감), 큰 방에서는 25%(분열, 한 번)
 	private int threshold(){
-		if (splitsDone == 0) return Math.round( HT * 2 / 3f );
-		if (splitsDone == 1) return Math.round( HT / 3f );
+		if (roomPhase()) return Math.round( HT / 2f );
+		if (splitsDone == 0) return Math.round( HT / 4f );
 		return -1;
 	}
 
@@ -202,12 +226,13 @@ public class YogFragment extends Mob {
 			if (lv != null && !lv.locked) return;
 			awaken();
 		}
-		if (splitting){
+		if (splitting || breaking){
 			if (sprite != null && sprite.visible) sprite.showStatus( CharSprite.POSITIVE, Messages.get( this, "invulnerable" ) );
 			return;
 		}
 
 		int t = threshold();
+		boolean room = roomPhase();
 		//한 번에 체력 구간을 건너뛰지 않음
 		if (t > 0 && HP - dmg < t) dmg = Math.max( 0, HP - t );
 
@@ -219,9 +244,12 @@ public class YogFragment extends Mob {
 			lock.addTime( (pre - HP) * 0.5f );
 		}
 
+		if (pre > HP && isAlive() && knight() != null) knight().flinch();
+
 		if (t > 0 && isAlive() && HP <= t){
 			HP = t;
-			startSplit();
+			if (room) startBreakout();
+			else startSplit();
 		}
 		if (HP <= HT / 2 && !BossHealthBar.isBleeding() && isAlive()){
 			BossHealthBar.bleed( true );
@@ -240,6 +268,12 @@ public class YogFragment extends Mob {
 		Dungeon.level.updateFieldOfView( this, fieldOfView );
 
 		if (!awake){
+			spend( TICK );
+			return true;
+		}
+
+		if (breaking){
+			doBreakout();
 			spend( TICK );
 			return true;
 		}
@@ -270,14 +304,14 @@ public class YogFragment extends Mob {
 		boolean see = h != null && h.isAlive() && fieldOfView[h.pos] && h.invisible <= 0;
 		if (see) enemy = h;
 
-		//3단계: 발판 붕괴
-		if (phase >= 2 && collapseCD <= 0 && aimCollapse()){
+		//2페이즈: 바닥 붕괴
+		if (phase >= 1 && collapseCD <= 0 && aimCollapse()){
 			spend( TICK );
 			return true;
 		}
 
-		//2단계부터: 시간의 원 (칼을 하늘로 들어 그리는 데 한 턴)
-		if (phase >= 1 && fieldCD <= 0 && see){
+		//시간의 원 (칼을 하늘로 들어 그리는 데 한 턴)
+		if (fieldCD <= 0 && see){
 			drawFields( h );
 			spend( TICK );
 			return true;
@@ -320,8 +354,7 @@ public class YogFragment extends Mob {
 			ArrayList<Integer> side = new ArrayList<>();
 			for (int n : com.watabou.utils.PathFinder.NEIGHBOURS4){
 				int c = arrowCell + n;
-				DimensionBossLevel lv = level();
-				if (lv != null && lv.isPlatform( c )) side.add( c );
+				if (playable( c )) side.add( c );
 			}
 			extraArrow = side.isEmpty() ? -1 : Random.element( side );
 			if (extraArrow != -1) GameScene.targetedCell( extraArrow, 1f );
@@ -344,7 +377,7 @@ public class YogFragment extends Mob {
 		final int c2 = extraArrow;
 		arrowCell = -1;
 		extraArrow = -1;
-		arrowCD = phase >= 2 ? 1 : 2;
+		arrowCD = phase >= 1 && splitsDone > 0 ? 1 : 2;
 		spend( TICK );
 
 		Sample.INSTANCE.play( Assets.Sounds.ZAP );
@@ -382,12 +415,14 @@ public class YogFragment extends Mob {
 
 	// ── 순간이동 ──
 
+	//돌진할 곳: 막힌 방에서는 가운데·네 소환진, 큰 방에서는 + 네 균열 발판
 	private ArrayList<Integer> anchors(){
 		ArrayList<Integer> out = new ArrayList<>();
 		DimensionBossLevel lv = level();
 		if (lv == null) return out;
 		out.add( lv.centerCell() );
-		for (int r : lv.riftCells()) out.add( r );
+		for (int p : lv.pedestalCells()) if (p >= 0) out.add( p );
+		if (!roomPhase()) for (int r : lv.riftCells()) out.add( r );
 		return out;
 	}
 
@@ -397,8 +432,8 @@ public class YogFragment extends Mob {
 		for (int a : anchors()){
 			if (a == pos) continue;
 			if (Actor.findChar( a ) != null) continue;
-			//무너진 발판 위로는 가지 않음 (영웅이 닿을 수 있는 곳에만)
-			if (lv != null && !lv.isPlatform( a )) continue;
+			//무너진 바닥 위로는 가지 않음 (영웅이 닿을 수 있는 곳에만)
+			if (!playable( a )) continue;
 			cand.add( a );
 		}
 		if (cand.isEmpty()) return;
@@ -460,11 +495,8 @@ public class YogFragment extends Mob {
 		Collections.shuffle( rifts, new java.util.Random( Random.Long() ) );
 
 		ArrayList<BossEcho.Kind> pool = new ArrayList<>();
-		if (splitsDone == 1){
-			Collections.addAll( pool, BossEcho.Kind.GOO, BossEcho.Kind.TENGU, BossEcho.Kind.CAVES );
-		} else {
-			Collections.addAll( pool, BossEcho.Kind.KING, BossEcho.Kind.HALLS, BossEcho.Kind.CAVES );
-		}
+		Collections.addAll( pool, BossEcho.Kind.GOO, BossEcho.Kind.TENGU, BossEcho.Kind.CAVES,
+				BossEcho.Kind.KING, BossEcho.Kind.HALLS );
 		Collections.shuffle( pool, new java.util.Random( Random.Long() ) );
 
 		int n = stronger() ? 3 : 2;
@@ -497,10 +529,10 @@ public class YogFragment extends Mob {
 	}
 
 	private int freeNear( DimensionBossLevel lv, int anchor ){
-		if (lv.isPlatform( anchor ) && Actor.findChar( anchor ) == null) return anchor;
+		if (lv.playable( anchor ) && Actor.findChar( anchor ) == null) return anchor;
 		for (int nb : com.watabou.utils.PathFinder.NEIGHBOURS8){
 			int c = anchor + nb;
-			if (lv.isPlatform( c ) && Actor.findChar( c ) == null) return c;
+			if (lv.playable( c ) && Actor.findChar( c ) == null) return c;
 		}
 		return lv.nearestPlatform( anchor );
 	}
@@ -523,23 +555,76 @@ public class YogFragment extends Mob {
 
 	private void endSplit(){
 		splitting = false;
-		phase = Math.min( 2, splitsDone );
+		phase = Math.max( 1, phase );
 		if (knight() != null) knight().materialize();
 		else if (sprite != null) sprite.alpha( 1f );
-		yell( Messages.get( this, phase == 1 ? "return_1" : "return_2" ) );
-		if (phase == 1 && !fieldWarned){
-			fieldWarned = true;
-			GLog.w( Messages.get( this, "fields_warn" ) );
-		}
-		if (phase == 2 && !collapseWarned){
-			collapseWarned = true;
-			GLog.w( Messages.get( this, "collapse_warn" ) );
-		}
+		yell( Messages.get( this, "return_2" ) );
 		arrowCD = 2;
 		teleCD = 3;
-		fieldCD = 1;
+		fieldCD = 2;
 		collapseCD = 3;
 		branches( null );
+	}
+
+	// ── 벽을 부수고 나감 (50%) ──
+
+	private void startBreakout(){
+		breaking = true;
+		breakStage = 0;
+		arrowCell = -1;
+		extraArrow = -1;
+		collapseCells = null;
+
+		yell( Messages.get( this, "breakout" ) );
+		GLog.w( Messages.get( this, "breakout_hint" ) );
+		if (knight() != null) knight().rage();
+		PixelScene.shake( 2, 1f );
+		Sample.INSTANCE.play( Assets.Sounds.CURSED );
+		Sample.INSTANCE.play( Assets.Sounds.CHALLENGE, 0.8f, 0.6f );
+		if (Dungeon.hero != null) Dungeon.hero.interrupt();
+	}
+
+	private void doBreakout(){
+		DimensionBossLevel lv = level();
+		if (lv == null){
+			breaking = false;
+			phase = 1;
+			return;
+		}
+		if (breakStage == 0){
+			//뒤(위쪽) 벽을 부수며 바깥으로 돌진
+			int to = lv.breachTarget();
+			lv.crumbleWave( 0 );
+			if (to != -1 && to != pos && Actor.findChar( to ) == null){
+				int from = pos;
+				move( to, false );
+				if (knight() != null && knight().parent != null){
+					knight().dash( from, to );
+				} else if (sprite != null){
+					sprite.place( to );
+				}
+			}
+			breakStage = 1;
+		} else if (breakStage == 1){
+			lv.crumbleWave( 1 );
+			breakStage = 2;
+		} else {
+			lv.crumbleWave( 2 );
+			breaking = false;
+			breakStage = 0;
+			phase = 1;
+			if (knight() != null && !knight().isMoving) knight().idle();
+			yell( Messages.get( this, "opened" ) );
+			if (!collapseWarned){
+				collapseWarned = true;
+				GLog.w( Messages.get( this, "collapse_warn" ) );
+			}
+			arrowCD = 2;
+			teleCD = 3;
+			fieldCD = 3;
+			collapseCD = 3;
+			branches( null );
+		}
 	}
 
 	// ── 시간의 원 ──
@@ -553,15 +638,19 @@ public class YogFragment extends Mob {
 		//느린 원: 영웅 근처
 		ArrayList<Integer> near = new ArrayList<>();
 		for (int i = 0; i < lv.length(); i++){
-			if (lv.isPlatform( i ) && lv.distance( i, target.pos ) <= 1) near.add( i );
+			if (lv.playable( i ) && lv.distance( i, target.pos ) <= 1) near.add( i );
 		}
 		if (!near.isEmpty()) seedCircle( lv, Random.element( near ), TimeField.Slow.class, turns );
+		if (!fieldWarned){
+			fieldWarned = true;
+			GLog.w( Messages.get( this, "fields_warn" ) );
+		}
 
 		//빠른 원: 조금 떨어진 발판
 		ArrayList<Integer> far = new ArrayList<>();
 		for (int i = 0; i < lv.length(); i++){
 			int d = lv.distance( i, target.pos );
-			if (lv.isPlatform( i ) && d >= 3 && d <= 6) far.add( i );
+			if (lv.playable( i ) && d >= 3 && d <= 6) far.add( i );
 		}
 		if (!far.isEmpty()) seedCircle( lv, Random.element( far ), TimeField.Fast.class, turns );
 		if (knight() != null) knight().castFields();
@@ -571,7 +660,7 @@ public class YogFragment extends Mob {
 
 	private void seedCircle( DimensionBossLevel lv, int c, Class<? extends TimeField> type, int turns ){
 		for (int i = 0; i < lv.length(); i++){
-			if (lv.isPlatform( i ) && lv.distance( i, c ) <= 1){
+			if (lv.playable( i ) && lv.distance( i, c ) <= 1){
 				GameScene.add( Blob.seed( i, turns, type ) );
 			}
 		}
@@ -582,7 +671,7 @@ public class YogFragment extends Mob {
 	private boolean aimCollapse(){
 		DimensionBossLevel lv = level();
 		if (lv == null) return false;
-		//가운데에서 먼 칸부터, 영웅이 가운데로 돌아올 길은 끊지 않음
+		//가운데에서 먼 칸부터, 영웅이 방으로 돌아올 길은 끊지 않음
 		int[] pick = lv.pickCollapse( stronger() ? 6 : 4 );
 		if (pick.length == 0) return false;
 		collapseCells = pick;
@@ -649,6 +738,8 @@ public class YogFragment extends Mob {
 	private static final String CDS = "cds";
 	private static final String COLLAPSE = "collapse";
 	private static final String WARNED = "warned";
+	private static final String BREAKING = "breaking";
+	private static final String BREAK_STAGE = "break_stage";
 
 	@Override
 	public void storeInBundle( Bundle bundle ) {
@@ -662,6 +753,8 @@ public class YogFragment extends Mob {
 		bundle.put( CDS, new int[]{ arrowCD, teleCD, fieldCD, collapseCD } );
 		if (collapseCells != null) bundle.put( COLLAPSE, collapseCells );
 		bundle.put( WARNED, new boolean[]{ arrowWarned, fieldWarned, collapseWarned } );
+		bundle.put( BREAKING, breaking );
+		bundle.put( BREAK_STAGE, breakStage );
 	}
 
 	@Override
@@ -678,6 +771,8 @@ public class YogFragment extends Mob {
 			arrowCD = cds[0]; teleCD = cds[1]; fieldCD = cds[2]; collapseCD = cds[3];
 		}
 		collapseCells = bundle.contains( COLLAPSE ) ? bundle.getIntArray( COLLAPSE ) : null;
+		breaking = bundle.getBoolean( BREAKING );
+		breakStage = bundle.getInt( BREAK_STAGE );
 		boolean[] w = bundle.getBooleanArray( WARNED );
 		if (w != null && w.length >= 3){
 			arrowWarned = w[0]; fieldWarned = w[1]; collapseWarned = w[2];
