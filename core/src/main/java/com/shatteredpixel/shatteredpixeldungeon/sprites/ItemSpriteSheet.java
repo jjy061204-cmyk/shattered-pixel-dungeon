@@ -1058,6 +1058,13 @@ public class ItemSpriteSheet {
 	public static final int TAMING_CAPSULE    = MOD_WEAPON+13;  //테이머의 테이밍 캡슐
 	public static final int EXPLORER_TOOLBAG  = MOD_WEAPON+14;  //탐험가의 도구가방
 	public static final int EXPLORER_PARCEL   = MOD_WEAPON+15;  //도구가방에서 던지는 꾸러미
+
+	//모드 무기 둘째 줄
+	private static final int MOD_WEAPON2 =                                  xy(1, 44);  //16 slots
+	public static final int POKER_CARD        = MOD_WEAPON2+0;  //포커 카드 (5티어 투척 무기)
+	static{
+		assignItemRect( POKER_CARD, 10, 13 );
+	}
 	static{
 		assignItemRect(RIFT_DAGGER, 16, 16);
 		assignItemRect(KNIGHT_LONGSWORD, 16, 16);

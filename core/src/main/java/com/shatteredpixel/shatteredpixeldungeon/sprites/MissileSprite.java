@@ -113,6 +113,8 @@ public class MissileSprite extends ItemSprite implements Tweener.Listener {
 		ANGULAR_SPEEDS.put(Bolas.class,         1440);
 		
 		ANGULAR_SPEEDS.put(Shuriken.class,                  2160);
+		//모드: 포커 카드는 납작하게 빙글빙글 돌며 날아감
+		ANGULAR_SPEEDS.put(com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.PokerCard.class, 1800);
 		ANGULAR_SPEEDS.put(TenguSprite.TenguShuriken.class, 2160);
 	}
 
@@ -175,6 +177,9 @@ public class MissileSprite extends ItemSprite implements Tweener.Listener {
 				|| item instanceof ScorpioSprite.ScorpioShot
 				|| item instanceof TenguSprite.TenguShuriken){
 			speed *= 1.5f;
+		} else if (item instanceof com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.PokerCard){
+			//모드: 포커 카드는 다른 투척 무기의 두 배 빠르기로 날아감
+			speed *= 2f;
 		}
 		
 		PosTweener tweener = new PosTweener( this, to, d.length() / speed );
