@@ -359,7 +359,20 @@ abstract public class Weapon extends KindOfWeapon {
 		lvl = Math.max(0, lvl);
 
 		//strength req decreases at +1,+3,+6,+10,etc.
-		return (8 + tier * 2) - (int)(Math.sqrt(8 * lvl + 1) - 1)/2;
+		return (8 + tier * 2) - (int)(Math.sqrt(8 * lvl + 1) - 1)/2 + tamerPenalty();
+	}
+
+	//모드: 테이머는 무기를 다루는 힘이 2 부족함 (모든 무기의 필요한 힘 +2, 숙련의 물약으로 그 무기만큼은 상쇄)
+	public static final int TAMER_STR_PENALTY = 2;
+
+	public static int tamerPenalty(){
+		return Dungeon.hero != null && Dungeon.hero.heroClass == com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroClass.TAMER
+				? TAMER_STR_PENALTY : 0;
+	}
+
+	//무기 설명에 붙는 테이머 안내
+	public static String tamerNote(){
+		return tamerPenalty() > 0 ? " " + Messages.get(Weapon.class, "tamer_penalty", TAMER_STR_PENALTY) : "";
 	}
 
 	@Override

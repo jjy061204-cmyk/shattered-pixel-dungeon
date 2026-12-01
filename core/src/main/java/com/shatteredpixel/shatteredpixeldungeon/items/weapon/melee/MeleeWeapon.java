@@ -323,6 +323,8 @@ public class MeleeWeapon extends Weapon {
 				info += " " + Messages.get(MeleeWeapon.class, "probably_too_heavy");
 			}
 		}
+		//모드: 테이머의 무기 힘 페널티 안내
+		info += Weapon.tamerNote();
 
 		String statsInfo = statsInfo();
 		if (!statsInfo.equals("")) info += "\n\n" + statsInfo;

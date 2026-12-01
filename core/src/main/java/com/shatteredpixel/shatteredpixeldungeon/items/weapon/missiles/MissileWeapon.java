@@ -672,6 +672,8 @@ abstract public class MissileWeapon extends Weapon {
 				info += " " + Messages.get(MissileWeapon.class, "probably_too_heavy");
 			}
 		}
+		//모드: 테이머의 무기 힘 페널티 안내
+		info += Weapon.tamerNote();
 
 		if (enchantment != null && (cursedKnown || !enchantment.curse())){
 			info += "\n\n" + Messages.capitalize(Messages.get(Weapon.class, "enchanted", enchantment.name()));
