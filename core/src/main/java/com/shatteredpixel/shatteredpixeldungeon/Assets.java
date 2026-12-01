@@ -314,6 +314,7 @@ public class Assets {
 		public static final String ITEMS_HD     = "sprites/items_hd.png";
 		public static final String SANCTUARY_GOLEMS   = "sprites/sanctuary_golems.png";
 		public static final String SANCTUARY_COLOSSUS = "sprites/sanctuary_colossus.png";
+		public static final String YOG_FRAGMENT = "sprites/yog_fragment.png";
 		//모드: 놀 제국 몹과 장치(북·우리·바리케이드·깃발), 놀 대족장
 		public static final String GNOLL_EMPIRE       = "sprites/gnoll_empire.png";
 		public static final String GNOLL_EMPIRE_PROPS = "sprites/gnoll_empire_props.png";

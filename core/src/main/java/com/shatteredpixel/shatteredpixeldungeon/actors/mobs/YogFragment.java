@@ -1,10 +1,11 @@
 /*
  * Mirror Pixel Dungeon (Shattered Pixel Dungeon 모드)
- * 30층 보스: 요그제바 분체 - 이 차원에 뻗은 요그제바의 힘의 가지의 뿌리
+ * 30층 보스: 요그제바 분체 - 시공의 힘으로 이 차원에 투사된 요그제바의 일면.
+ *  가슴에 요그제바의 눈을 박은 날렵한 기동 기사의 모습 (그림·동작은 YogFragmentSprite)
  *
- *  - 가운데 발판에 떠서 움직이지 않음. 3턴마다 가운데·균열 발판 중 다른 곳으로 순간이동
- *  - 시공 화살: 영웅이 선 칸을 1턴 앞서 표시하고 다음 턴에 그 칸으로 쏨. 맞으면 피해 + 잠시 느려짐
- *    (표시된 칸에서 비키면 피할 수 있음). 붙어 서면 직접 내려침
+ *  - 가운데 발판에 떠 있음. 3턴마다 가운데·균열 발판 중 다른 곳으로 잔상을 남기며 돌진
+ *  - 시공 화살: 칼을 거두고 주먹 포구로 영웅이 선 칸을 1턴 앞서 겨눈 뒤 다음 턴에 그 칸으로 쏨.
+ *    맞으면 피해 + 잠시 느려짐 (표시된 칸에서 비키면 피할 수 있음). 붙어 서면 에너지 검으로 벰
  *  - 분열 (66%·33%): 허공으로 숨어 무적이 되고, 균열 발판 두 곳의 가지 끝에 지나온 보스의 '메아리'가 맺힘.
  *    둘을 쓰러뜨리면 아뮬렛의 빛이 그 가지를 끊고 분체가 돌아옴 (한 번에 체력 구간을 건너뛰지 않음)
  *  - 2단계(66~33%)부터: 바닥에 느린 원·빠른 원을 그림 (안에서는 영웅·몹 모두 행동 속도가 바뀜)
@@ -41,10 +42,8 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Vertigo;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Beam;
 import com.shatteredpixel.shatteredpixeldungeon.effects.CellEmitter;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Lightning;
-import com.shatteredpixel.shatteredpixeldungeon.effects.MagicMissile;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Speck;
 import com.shatteredpixel.shatteredpixeldungeon.effects.particles.ShadowParticle;
-import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfTeleportation;
 import com.shatteredpixel.shatteredpixeldungeon.levels.DimensionBossLevel;
 import com.shatteredpixel.shatteredpixeldungeon.levels.DimensionChapter;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
@@ -104,6 +103,20 @@ public class YogFragment extends Mob {
 		return splitting;
 	}
 
+	//주먹 포구로 겨누는 중 (다음 턴에 쏨)
+	public boolean isAiming(){
+		return arrowCell != -1;
+	}
+
+	//칼을 들고 솟구친 채 버티는 중 (다음 턴에 내리꽂아 발판을 무너뜨림)
+	public boolean isSlamming(){
+		return collapseCells != null;
+	}
+
+	private YogFragmentSprite knight(){
+		return sprite instanceof YogFragmentSprite ? (YogFragmentSprite) sprite : null;
+	}
+
 	private DimensionBossLevel level(){
 		return Dungeon.level instanceof DimensionBossLevel ? (DimensionBossLevel) Dungeon.level : null;
 	}
@@ -129,6 +142,8 @@ public class YogFragment extends Mob {
 		awake = true;
 		state = HUNTING;
 		BossHealthBar.assignBoss( this );
+		//틈에서 기사의 몸이 맞춰지며 나타남
+		if (knight() != null) knight().materialize();
 		yell( Messages.get( this, "notice" ) );
 		arrowCD = 1;
 		teleCD = 3;
@@ -238,9 +253,7 @@ public class YogFragment extends Mob {
 		}
 
 		if (arrowCell != -1){
-			fireArrow();
-			spend( TICK );
-			return true;
+			return fireArrow();
 		}
 		if (collapseCells != null){
 			doCollapse();
@@ -263,9 +276,11 @@ public class YogFragment extends Mob {
 			return true;
 		}
 
-		//2단계부터: 시간의 원
+		//2단계부터: 시간의 원 (칼을 하늘로 들어 그리는 데 한 턴)
 		if (phase >= 1 && fieldCD <= 0 && see){
 			drawFields( h );
+			spend( TICK );
+			return true;
 		}
 
 		//순간이동
@@ -312,7 +327,8 @@ public class YogFragment extends Mob {
 			if (extraArrow != -1) GameScene.targetedCell( extraArrow, 1f );
 		}
 		if (sprite != null && sprite.visible) sprite.showStatus( CharSprite.WARNING, Messages.get( this, "arrow" ) );
-		Sample.INSTANCE.play( Assets.Sounds.CHARGEUP, 0.7f, 1.3f );
+		if (knight() != null) knight().aim( arrowCell );
+		else Sample.INSTANCE.play( Assets.Sounds.CHARGEUP, 0.7f, 1.3f );
 		if (!arrowWarned){
 			arrowWarned = true;
 			GLog.w( Messages.get( this, "arrow_warn" ) );
@@ -322,27 +338,37 @@ public class YogFragment extends Mob {
 
 	private int extraArrow = -1;
 
-	private void fireArrow(){
-		int c = arrowCell;
-		int c2 = extraArrow;
+	//쏘기: 보이면 포구에서 화살이 날아가 닿을 때 피해를 줌 (그동안 다음 행동을 기다림)
+	private boolean fireArrow(){
+		final int c = arrowCell;
+		final int c2 = extraArrow;
 		arrowCell = -1;
 		extraArrow = -1;
 		arrowCD = phase >= 2 ? 1 : 2;
+		spend( TICK );
 
-		shoot( c );
-		if (c2 != -1) shoot( c2 );
-	}
-
-	private void shoot( int c ){
-		if (c < 0 || c >= Dungeon.level.length()) return;
-		if (sprite != null && sprite.parent != null && (Dungeon.level.heroFOV[pos] || Dungeon.level.heroFOV[c])){
-			MagicMissile.boltFromChar( sprite.parent, MagicMissile.SHADOW, sprite, c, new Callback() {
+		Sample.INSTANCE.play( Assets.Sounds.ZAP );
+		YogFragmentSprite k = knight();
+		if (k != null && k.parent != null && c >= 0 && c < Dungeon.level.length()
+				&& (Dungeon.level.heroFOV[pos] || Dungeon.level.heroFOV[c])){
+			k.fire( c, new Callback() {
 				@Override
 				public void call() {
+					hitArrow( c );
+					hitArrow( c2 );
+					next();
 				}
 			} );
+			if (c2 != -1) k.fire( c2, null );
+			return false;
 		}
-		Sample.INSTANCE.play( Assets.Sounds.ZAP );
+		hitArrow( c );
+		hitArrow( c2 );
+		return true;
+	}
+
+	private void hitArrow( int c ){
+		if (c < 0 || c >= Dungeon.level.length()) return;
 		Char ch = Actor.findChar( c );
 		if (!foe( ch )) return;
 		int dmg = stronger() ? Random.NormalIntRange( 18, 28 ) : Random.NormalIntRange( 16, 25 );
@@ -377,13 +403,14 @@ public class YogFragment extends Mob {
 		}
 		if (cand.isEmpty()) return;
 		int to = Random.element( cand );
-		if (Dungeon.level.heroFOV[pos]) CellEmitter.get( pos ).burst( ShadowParticle.UP, 10 );
-		if (sprite != null && sprite.parent != null){
-			ScrollOfTeleportation.appear( this, to );
-		} else {
-			move( to, false );
+		int from = pos;
+		//잔상을 남기며 돌진 (몸은 바로 옮기고 그림이 따라감)
+		move( to, false );
+		if (knight() != null && knight().parent != null){
+			knight().dash( from, to );
+		} else if (sprite != null){
+			sprite.place( to );
 		}
-		if (Dungeon.level.heroFOV[to]) CellEmitter.get( to ).burst( ShadowParticle.UP, 10 );
 		branches( null );
 	}
 
@@ -395,7 +422,8 @@ public class YogFragment extends Mob {
 		for (int r : from){
 			if (r == pos) continue;
 			if (!Dungeon.level.heroFOV[r] && !Dungeon.level.heroFOV[pos]) continue;
-			arcs.add( new Lightning.Arc( DungeonTilemap.raisedTileCenterToWorld( r ), sprite.center() ) );
+			arcs.add( new Lightning.Arc( DungeonTilemap.raisedTileCenterToWorld( r ),
+					knight() != null ? knight().destinationEye() : sprite.center() ) );
 		}
 		if (arcs.isEmpty()) return;
 		sprite.parent.add( new Lightning( arcs, null ) );
@@ -420,7 +448,8 @@ public class YogFragment extends Mob {
 
 		yell( Messages.get( this, "split" ) );
 		GLog.w( Messages.get( this, "split_hint" ) );
-		if (Dungeon.level.heroFOV[pos]) CellEmitter.get( pos ).burst( ShadowParticle.UP, 20 );
+		if (knight() != null) knight().vanish();
+		else if (Dungeon.level.heroFOV[pos]) CellEmitter.get( pos ).burst( ShadowParticle.UP, 20 );
 		Sample.INSTANCE.play( Assets.Sounds.CURSED );
 
 		DimensionBossLevel lv = level();
@@ -495,7 +524,8 @@ public class YogFragment extends Mob {
 	private void endSplit(){
 		splitting = false;
 		phase = Math.min( 2, splitsDone );
-		if (sprite != null) sprite.alpha( 1f );
+		if (knight() != null) knight().materialize();
+		else if (sprite != null) sprite.alpha( 1f );
 		yell( Messages.get( this, phase == 1 ? "return_1" : "return_2" ) );
 		if (phase == 1 && !fieldWarned){
 			fieldWarned = true;
@@ -534,6 +564,7 @@ public class YogFragment extends Mob {
 			if (lv.isPlatform( i ) && d >= 3 && d <= 6) far.add( i );
 		}
 		if (!far.isEmpty()) seedCircle( lv, Random.element( far ), TimeField.Fast.class, turns );
+		if (knight() != null) knight().castFields();
 
 		Sample.INSTANCE.play( Assets.Sounds.TELEPORT, 0.6f, 0.7f );
 	}
@@ -555,6 +586,7 @@ public class YogFragment extends Mob {
 		int[] pick = lv.pickCollapse( stronger() ? 6 : 4 );
 		if (pick.length == 0) return false;
 		collapseCells = pick;
+		if (knight() != null) knight().slamRaise();
 		for (int c : collapseCells){
 			GameScene.targetedCell( c, 1f );
 		}
@@ -567,6 +599,7 @@ public class YogFragment extends Mob {
 	private void doCollapse(){
 		int[] cells = collapseCells;
 		collapseCells = null;
+		if (knight() != null) knight().slamStrike();
 		DimensionBossLevel lv = level();
 		if (lv != null && cells != null) lv.collapse( cells );
 	}
