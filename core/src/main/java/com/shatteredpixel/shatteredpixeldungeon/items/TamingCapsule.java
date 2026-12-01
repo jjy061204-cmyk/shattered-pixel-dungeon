@@ -75,6 +75,11 @@ public class TamingCapsule extends Item {
 		TamingCapsule cap = get();
 		if (cap == null) return;
 		cap.refreshPartners();
+		//동료 레벨 상한이 풀림 → 모아 둔 경험치로 이어서 오름
+		for (Mob m : cap.partners()){
+			TamerPartner.Bond b = m.buff( TamerPartner.Bond.class );
+			if (b != null) b.catchUp();
+		}
 		if (slotsFor( hero.lvl ) > slotsFor( hero.lvl - 1 )){
 			GLog.p( Messages.get( TamingCapsule.class, "more_slots", slotsFor( hero.lvl ) ) );
 		}
@@ -282,7 +287,8 @@ public class TamingCapsule extends Item {
 		Mob m = null;
 		try {
 			Class<? extends ChampionEnemy> champ = e.champ == null ? null : (Class<? extends ChampionEnemy>) Class.forName( e.champ );
-			if (Random.Float() < captureChance( e.rare )){
+			//희귀 몬스터와 챔피언은 빠져나갈 수 있음 (65%, 포획 감각 특성으로 오름)
+			if (Random.Float() < captureChance( e.rare || e.champ != null )){
 				m = TamerPartner.create( (Class<? extends Mob>) Class.forName( e.cls ), e.level, nextUid++, champ, e.golden, e.gear );
 			}
 		} catch (Exception ex){

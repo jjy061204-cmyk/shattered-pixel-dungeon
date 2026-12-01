@@ -547,6 +547,13 @@ public class TamerPartner {
 		return Math.max( 1, Math.min( MAX_LEVEL, depth + Random.IntRange( -1, 1 ) ) );
 	}
 
+	//동료 레벨 상한: 테이머 레벨 +2 (최대 30)
+	public static final int CAP_OVER_TAMER = 2;
+	public static int levelCap(){
+		int hl = Dungeon.hero == null ? MAX_LEVEL : Dungeon.hero.lvl;
+		return Math.max( 1, Math.min( MAX_LEVEL, hl + CAP_OVER_TAMER ) );
+	}
+
 	//다음 레벨까지 경험치 (테이머 5+5L 보다 훨씬 적음)
 	public static int expToLevel( int level ){
 		return 3 + 3 * level;
@@ -735,11 +742,21 @@ public class TamerPartner {
 		}
 
 		public void gainExp( int amount ){
-			if (amount <= 0 || level >= MAX_LEVEL) return;
+			if (amount < 0 || level >= MAX_LEVEL) return;
+			int cap = levelCap();
+			//상한에 닿으면 경험치는 막대가 찰 때까지만 모이고, 테이머 레벨이 오르면 이어서 오름
+			if (level >= cap){
+				boolean wasFull = exp >= expToLevel( level );
+				exp = Math.min( expToLevel( level ), exp + amount );
+				if (!wasFull && exp >= expToLevel( level ) && target != null){
+					GLog.w( Messages.get( TamerPartner.class, "level_capped", target.name(), cap ) );
+				}
+				return;
+			}
 			exp += amount;
 			int[] before = snapshot();
 			int from = level;
-			while (level < MAX_LEVEL && exp >= expToLevel( level )){
+			while (level < cap && exp >= expToLevel( level )){
 				exp -= expToLevel( level );
 				level++;
 				tp++;
@@ -747,14 +764,21 @@ public class TamerPartner {
 				if (talent( com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent.DRILL_MASTER ) >= 2 && level % 2 == 0) tp++;
 			}
 			if (level >= MAX_LEVEL) exp = 0;
+			else if (level >= cap) exp = Math.min( exp, expToLevel( level ) );
 			if (level > from) onLevelUp( from, before );
 		}
 
-		//레벨을 바로 올림 (경험 물약을 던졌을 때)
+		//테이머 레벨이 올라 상한이 풀리면 모아 둔 경험치로 이어서 오름
+		public void catchUp(){
+			if (level < levelCap() && exp >= expToLevel( level )) gainExp( 0 );
+		}
+
+		//레벨을 바로 올림 (경험 물약을 던졌을 때). 상한까지만
 		public void gainLevels( int n ){
 			int from = level;
 			int[] before = snapshot();
-			for (int i = 0; i < n && level < MAX_LEVEL; i++){
+			int cap = levelCap();
+			for (int i = 0; i < n && level < cap; i++){
 				level++;
 				tp++;
 				if (talent( com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent.DRILL_MASTER ) >= 2 && level % 2 == 0) tp++;
@@ -1171,6 +1195,8 @@ public class TamerPartner {
 
 	public static Mob create( Class<? extends Mob> cls, int level, int uid, Class<? extends ChampionEnemy> champion, boolean golden, Bundle gear ){
 		if (golden) level = Math.min( MAX_LEVEL, level + 2 );
+		//잡은 동료도 테이머 레벨 +2를 넘지 않음
+		level = Math.min( level, levelCap() );
 		Mob m = Reflection.newInstance( cls );
 		if (m == null) return null;
 		//깊이에 맞춰 능력치가 정해지는 몬스터는 동료 레벨에 맞춰 새로 만듦
@@ -1563,7 +1589,7 @@ public class TamerPartner {
 			r.list.add( e );
 			r.showGhost( e );
 			if (Dungeon.level.heroFOV[m.pos]){
-				GLog.i( Messages.get( TamerPartner.class, e.golden ? "remnant_golden" : e.rare ? "remnant_rare" : "remnant", m.name() ) );
+				GLog.i( Messages.get( TamerPartner.class, e.golden ? "remnant_golden" : e.rare ? "remnant_rare" : e.champ != null ? "remnant_champ" : "remnant", m.name() ) );
 			}
 		}
 

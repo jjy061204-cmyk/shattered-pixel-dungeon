@@ -237,6 +237,7 @@ public class WndTamer extends Window {
 			name.setPos( 40, 0 );
 			add( name );
 			RenderedTextBlock lv = PixelScene.renderTextBlock( Messages.get( WndTamer.class, "lv", b == null ? 1 : b.level )
+					+ (b != null && b.level < TamerPartner.MAX_LEVEL && b.level >= TamerPartner.levelCap() ? " " + Messages.get( WndTamer.class, "capped" ) : "")
 					+ "  " + (out ? Messages.get( WndTamer.class, "out" ) : (cap.canSummon( m ) ? Messages.get( WndTamer.class, "in" ) : Messages.get( WndTamer.class, "resting" ))), 6 );
 			lv.hardlight( 0x9FE0FF );
 			lv.setPos( 40, name.bottom() + 1 );

@@ -69,6 +69,31 @@ public class EtherClay extends MeleeWeapon {
 		return Math.min( MAX_TIER, 1 + (int)(lvl / step) );
 	}
 
+	//모드(밸런스): 그 모양을 빚으려면 원작 무기와 같은 힘이 필요함 (5티어는 18).
+	//점토에 표시되는 필요 힘과 같은 값 = 그 무기의 필요 힘 - 점토 강화로 줄어드는 만큼 - 숙련의 물약 2 - 가벼운 형상 특성
+	//1티어 모양은 힘과 관계없이 언제나 빚을 수 있음
+	public int shapeReq( Class<? extends MeleeWeapon> cls ){
+		MeleeWeapon f = Reflection.newInstance( cls );
+		if (f == null) return 0;
+		int req = f.STRReq( level() );
+		if (masteryPotionBonus) req -= 2;
+		if (Dungeon.hero != null) req -= Dungeon.hero.pointsInTalent( Talent.LIGHT_FORM );
+		return req;
+	}
+
+	public int tierReq( int tier ){
+		int req = STRReq( tier, level() );
+		if (masteryPotionBonus) req -= 2;
+		if (Dungeon.hero != null) req -= Dungeon.hero.pointsInTalent( Talent.LIGHT_FORM );
+		return req;
+	}
+
+	public boolean canShape( Hero hero, Class<? extends MeleeWeapon> cls ){
+		if (hero == null || cls == null) return false;
+		if (tierOf( cls ) <= 1) return true;
+		return hero.STR() >= shapeReq( cls );
+	}
+
 	//빚을 수 있는 모양: 그 티어에서 던전에 실제로 나오는 근접 무기
 	public static ArrayList<Class<? extends MeleeWeapon>> formsOf( int tier ){
 		Generator.Category cat;
@@ -454,7 +479,10 @@ public class EtherClay extends MeleeWeapon {
 			return;
 		}
 		String[] opts = new String[max];
-		for (int t = 1; t <= max; t++) opts[max - t] = Messages.get( this, "tier", t );
+		for (int t = 1; t <= max; t++){
+			opts[max - t] = Messages.get( this, "tier", t );
+			if (t > 1 && hero.STR() < tierReq( t )) opts[max - t] += " " + Messages.get( this, "needs_str", tierReq( t ) );
+		}
 		GameScene.show( new WndOptions( new ItemSprite( this ),
 				title, Messages.get( this, "shape_tier", max ), opts ){
 			@Override
@@ -470,6 +498,7 @@ public class EtherClay extends MeleeWeapon {
 		for (int i = 0; i < forms.size(); i++){
 			MeleeWeapon w = Reflection.newInstance( forms.get( i ) );
 			opts[i] = Messages.titleCase( w.trueName() ) + (forms.get( i ) == formClass ? " " + Messages.get( EtherClay.class, "current" ) : "");
+			if (!canShape( hero, forms.get( i ) )) opts[i] += " " + Messages.get( EtherClay.class, "needs_str", shapeReq( forms.get( i ) ) );
 		}
 		GameScene.show( new WndOptions( new ItemSprite( this ),
 				title, Messages.get( this, "shape_form", tier ), opts ){
@@ -487,6 +516,10 @@ public class EtherClay extends MeleeWeapon {
 	//고른 모양으로 빚음 (이미 그 모양이면 아무것도 안 함)
 	public boolean doShape( Hero hero, Class<? extends MeleeWeapon> cls ){
 		if (cls == null || cls == formClass) return false;
+		if (!canShape( hero, cls )){
+			GLog.w( Messages.get( EtherClay.class, "too_weak", shapeReq( cls ) ) );
+			return false;
+		}
 		shape( cls );
 		MeleeWeapon w = Reflection.newInstance( cls );
 		GLog.p( Messages.get( EtherClay.class, "shaped", Messages.titleCase( w.trueName() ) ) );
@@ -556,6 +589,7 @@ public class EtherClay extends MeleeWeapon {
 	public String info() {
 		String info = super.info();
 		info += "\n\n" + Messages.get( this, "growth", maxTier( Dungeon.hero ) );
+		info += " " + Messages.get( this, "str_rule" );
 		if (formClass == null) info += " " + Messages.get( this, "unshaped" );
 		else info += " " + Messages.get( this, "current_form", Messages.titleCase( form().trueName() ), tier );
 		String tr = formTraits();

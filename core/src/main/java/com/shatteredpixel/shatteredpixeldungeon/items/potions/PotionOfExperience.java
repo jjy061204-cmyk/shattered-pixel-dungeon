@@ -71,6 +71,11 @@ public class PotionOfExperience extends Potion {
 				GLog.w( Messages.get( this, "partner_max", ch.name() ) );
 				return;
 			}
+			//동료 레벨 상한(테이머 레벨 +2)에 닿아 있으면 오르지 않음
+			if (b.level >= TamerPartner.levelCap()){
+				GLog.w( Messages.get( this, "partner_cap", ch.name(), TamerPartner.levelCap() ) );
+				return;
+			}
 			GLog.p( Messages.get( this, "partner", ch.name() ) );
 			if (ch.sprite != null && ch.sprite.parent != null) {
 				new Flare( 6, 32 ).color( 0xFFFF00, true ).show( ch.sprite, 2f );
