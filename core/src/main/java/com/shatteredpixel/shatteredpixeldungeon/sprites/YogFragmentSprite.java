@@ -31,22 +31,22 @@ import com.watabou.utils.Callback;
 import com.watabou.utils.PointF;
 import com.watabou.utils.Random;
 
-//yog_fragment.png: 128x128 칸(게임 안에서는 0.5배로 그려 64x64 크기), 172프레임 (오른쪽을 봄). 테마: 위쪽 줄 묶음에 매달린 기괴한 목각인형
-//  줄은 머리·두 손목·두 무릎에 이어져 있고, 팔다리는 늘어져 진자처럼 흔들리며 발끝은 처짐.
-//  동작은 '멈춤 → 확 꺾임 → 덜덜 떨림'으로 끊기고, 머리는 사람이 못 꺾는 각도로 꺾임
-//    0-23  대기 (매달려 흔들림, 팔·칼·발끝이 늦게 따라옴, 머리가 툭 꺾였다 돌아옴, 눈알이 굴러감)
+//yog_fragment.png: 192x192 칸(게임 안에서는 1/3배로 그려 64x64 크기, 영웅 정밀 도트와 같은 밀도), 173프레임, 오른쪽을 봄
+//  차원 조각으로 이루어진 모빌슈트풍 기사: 갈라진 장갑 사이로 허공의 빛이 새고, 등 뒤에 반투명 수정 날개
+//  평소 동작은 자연스러운 기체 움직임, 목각인형(위에서 내려온 줄)은 등장·몸부림·쓰러짐에만
+//    0-23  대기 (떠서 천천히 오르내림, 날개가 숨 쉬듯 펼쳐졌다 접힘, 파편이 몸 주위를 돎)
 //   24-29  돌진 (1판 그대로: 웅크림 → 분사 → 잔상 → 급제동)
-//   30-40  베기 (머리가 먼저 돌아봄 → 손목 줄이 두 번 끌어올림 → 젖힌 채 떨림 → 초승달 베기)
-//   41-47  베기 뒤 (팔이 진자처럼 넘어갔다 돌아오며 멈춤)
-//   48-55  조준 (머리를 옆으로 90도 꺾고, 칼이 줄어들며 팔을 세 번에 나눠 툭툭 들어 올림) / 56-59 조준 유지
-//   60-68  발사 (섬광 → 반동으로 몸이 뒤로 흔들림 → 팔이 툭 떨어짐 → 칼날이 지직거리며 다시 맺힘)
-//   69-82  시간의 원 (두 손목이 십자로 끌려 올라가고 머리가 뒤로 젖혀짐, 다리는 대롱대롱 → 줄이 풀리며 팔이 떨어짐)
-//   83-88  솟구침 (머리를 떨군 예비 동작 → 줄이 확 끌어올림 → 위아래로 튕김) / 89-92 공중에서 버팀
-//   93-102 내리꽂음 (줄이 풀려 떨어짐 → 꽂힘 → 줄 풀린 인형처럼 구겨짐 → 줄이 다시 홱 당겨 세움)
-//  103-118 몸부림 (벽을 부수기 전: 사방으로 꺾이고 머리가 이쪽저쪽 홱홱 → 웅크려 힘을 모음)
-//  119-124 움찔 (맞으면 머리가 뒤로 꺾이고 팔이 퍼덕임)
-//  125-130 축 늘어짐 (줄이 느슨해짐) / 131-137 시공 왜곡 / 138-141 숨음 / 142-145 다시 끌려 올라옴
-//  146-171 쓰러짐 (줄이 머리 → 앞 손목 → 뒤 손목 → 두 무릎 차례로 끊어짐 → 무너져 고꾸라짐 → 구겨진 채 꿈틀 → 조각나 틈으로 → 번쩍)
+//   30-40  베기 (가라앉아 힘을 모음 → 칼을 들어 젖힘 → 날개를 활짝 → 초승달 베기 → 끝까지 휘두름)
+//   41-47  베기 뒤 (평소 자세로 돌아옴)
+//   48-55  조준 (칼이 줄어들며 주먹 포구를 들어 올림) / 56-59 조준 유지 (충전 고리, 날개가 빛남)
+//   60-68  발사 (섬광 → 반동으로 뒤로 밀리며 날개가 확 펼쳐짐 → 칼이 다시 맺힘)
+//   69-82  시간의 원 (칼을 하늘로, 날개를 활짝 펴고 시계 고리가 커짐 → 내림)
+//   83-88  솟구침 / 89-92 공중에서 버팀 / 93-102 내리꽂음 (날개를 접고 떨어져 꽂힘 → 충격파 → 일어섬)
+//  103-118 몸부림 (감춰져 있던 줄이 드러나 경련하듯 꺾임 → 웅크려 힘을 모음)  ← 목각인형
+//  119-124 움찔
+//  125-130 몸이 허공 조각으로 풀림 / 131-137 시공 왜곡 / 138-141 숨음
+//  142-146 줄에 끌려 일어남 (등장·귀환의 끝)  ← 목각인형
+//  147-172 쓰러짐 (줄이 드러남 → 머리 → 앞 손목 → 뒤 손목 → 두 무릎 차례로 끊어짐 → 고꾸라짐 → 조각나 틈으로)  ← 목각인형
 public class YogFragmentSprite extends MobSprite {
 
 	private static final float DASH_TIME = 0.42f;
@@ -73,8 +73,8 @@ public class YogFragmentSprite extends MobSprite {
 	private int rageFx = -1;
 
 	//그림 한 칸 크기와 그리는 배율 (좌표·효과 위치는 모두 64 기준)
-	private static final int FRAME = 128;
-	private static final float SCALE = 0.5f;
+	private static final int FRAME = 192;
+	private static final float SCALE = 1f / 3f;
 
 	private static int[] range( int from, int count ){
 		int[] r = new int[count];
@@ -104,9 +104,9 @@ public class YogFragmentSprite extends MobSprite {
 		HeroSprite.smooth( texture, SCALE );
 		scale.set( SCALE );
 
-		//매달린 대기: 머리가 꺾이는 곳(14·15)에서 잠깐 멈춤
-		idle = new Animation( 10, true );
-		idle.frames( frames, (Object[]) box( cat( range( 0, 15 ), of( 15, 15 ), range( 16, 8 ) ) ) );
+		//떠서 천천히 오르내림
+		idle = new Animation( 9, true );
+		idle.frames( frames, (Object[]) box( range( 0, 24 ) ) );
 
 		dashStart = new Animation( 14, false );
 		dashStart.frames( frames, 24, 25 );
@@ -116,15 +116,15 @@ public class YogFragmentSprite extends MobSprite {
 		dashEnd.frames( frames, 28, 28, 29 );
 		run = dashLoop;
 
-		//베기: 끝 프레임(40)에서 맞음, 이어서 팔이 흔들리며 멈추는 동작은 기다리지 않음
+		//베기: 두 번째 초승달(36)에서 맞음, 이어서 끝까지 휘두르고 돌아오는 동작은 기다리지 않음
 		attack = new Animation( 18, false );
-		attack.frames( frames, (Object[]) box( of( 30, 31, 31, 32, 33, 34, 35, 36, 37, 36, 37, 38, 39, 40 ) ) );
-		attackRecover = new Animation( 12, false );
-		attackRecover.frames( frames, (Object[]) box( range( 41, 7 ) ) );
+		attack.frames( frames, (Object[]) box( of( 30, 31, 31, 32, 33, 34, 34, 35, 36 ) ) );
+		attackRecover = new Animation( 14, false );
+		attackRecover.frames( frames, (Object[]) box( cat( range( 37, 4 ), range( 41, 7 ) ) ) );
 
-		//조준: 툭 · 멈춤 · 툭 · 멈춤 · 툭
+		//조준: 칼이 줄어들며 주먹 포구를 들어 올림
 		aimUp = new Animation( 14, false );
-		aimUp.frames( frames, (Object[]) box( of( 48, 49, 49, 50, 51, 51, 52, 53, 53, 54, 55 ) ) );
+		aimUp.frames( frames, (Object[]) box( range( 48, 8 ) ) );
 		aimLoop = new Animation( 8, true );
 		aimLoop.frames( frames, 56, 57, 58, 59 );
 
@@ -132,14 +132,14 @@ public class YogFragmentSprite extends MobSprite {
 		zap.frames( frames, (Object[]) box( range( 60, 9 ) ) );
 
 		cast = new Animation( 12, false );
-		cast.frames( frames, (Object[]) box( cat( range( 69, 9 ), range( 72, 6 ), range( 78, 5 ) ) ) );
+		cast.frames( frames, (Object[]) box( cat( range( 69, 10 ), range( 72, 7 ), range( 79, 4 ) ) ) );
 
 		slamUp = new Animation( 12, false );
 		slamUp.frames( frames, (Object[]) box( range( 83, 6 ) ) );
 		slamHold = new Animation( 8, true );
 		slamHold.frames( frames, 89, 90, 91, 92 );
 		slamDown = new Animation( 13, false );
-		slamDown.frames( frames, (Object[]) box( of( 93, 94, 95, 96, 97, 97, 98, 99, 100, 101, 102 ) ) );
+		slamDown.frames( frames, (Object[]) box( of( 93, 94, 95, 96, 96, 97, 98, 99, 100, 101, 102 ) ) );
 
 		rage = new Animation( 14, false );
 		rage.frames( frames, (Object[]) box( of( 103, 104, 103, 104, 105, 106, 105, 106, 107, 108, 107, 108,
@@ -154,7 +154,8 @@ public class YogFragmentSprite extends MobSprite {
 		hidden = new Animation( 6, true );
 		hidden.frames( frames, 138, 139, 140, 141 );
 		materialize = new Animation( 12, false );
-		materialize.frames( frames, (Object[]) box( of( 137, 136, 135, 134, 133, 132, 131, 142, 143, 144, 145 ) ) );
+		materialize.frames( frames, (Object[]) box( of( 137, 136, 135, 134, 133, 132, 131, 130, 129, 128, 127, 126, 125,
+				142, 143, 143, 144, 145, 146 ) ) );
 
 		die = new Animation( 10, false );
 		die.frames( frames, (Object[]) box( DIE ) );
@@ -163,8 +164,8 @@ public class YogFragmentSprite extends MobSprite {
 	}
 
 	//쓰러짐 프레임 순서 (자리마다 덧붙는 효과는 update에서)
-	private static final int[] DIE = { 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 158,
-			159, 160, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171 };
+	private static final int[] DIE = { 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 159,
+			160, 161, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172 };
 
 	private static Integer[] box( int[] v ){
 		Integer[] r = new Integer[v.length];
@@ -184,13 +185,13 @@ public class YogFragmentSprite extends MobSprite {
 
 	//가슴의 요그제바 눈
 	public PointF eyePoint(){
-		return local( 33.5f, 21f );
+		return local( 33.4f, 20.6f );
 	}
 
 	//움직이는 중이면 도착할 곳의 눈 위치
 	public PointF destinationEye(){
 		PointF c = destinationCenter();
-		return new PointF( c.x + (flipHorizontal ? -1.5f : 1.5f), c.y - height() / 2f + 21f );
+		return new PointF( c.x + (flipHorizontal ? -0.4f : 0.4f), c.y - height() / 2f + 20.6f );
 	}
 
 	//주먹 포구 (조준 자세)
@@ -240,14 +241,14 @@ public class YogFragmentSprite extends MobSprite {
 		boolean body = bodyShown();
 		//발밑 추진 불꽃 (돌진·솟구칠 때는 더 세게)
 		boolean strong = curAnim == dashLoop || curAnim == slamUp || curAnim == slamHold;
-		float bob = (curAnim == idle) ? (float)Math.sin( curFrame / 26f * Math.PI * 4 ) * 0.9f : 0;
+		float bob = (curAnim == idle) ? (float)Math.sin( curFrame / 24f * Math.PI * 2 ) * 1.0f : 0;
 		if (thrustBack != null){
-			PointF p = local( 28f, 55f + bob + (curAnim == slamHold ? -4 : 0) );
+			PointF p = local( 28.3f, 53.6f + bob + (curAnim == slamHold ? -6 : 0) );
 			thrustBack.pos( p.x - 1, p.y, 2, 1 );
 			thrustBack.visible = visible;
 		}
 		if (thrustFront != null){
-			PointF p = local( 39f, 54f + bob + (curAnim == slamHold ? -4 : 0) );
+			PointF p = local( 39f, 53f + bob + (curAnim == slamHold ? -6 : 0) );
 			thrustFront.pos( p.x - 1, p.y, 2, 1 );
 			thrustFront.visible = visible;
 		}
@@ -288,7 +289,7 @@ public class YogFragmentSprite extends MobSprite {
 
 		//베는 순간
 		if (curAnim == attack){
-			if (curFrame == 11 && !slashFx){
+			if (curFrame == 7 && !slashFx){
 				slashFx = true;
 				if (visible){
 					Sample.INSTANCE.play( Assets.Sounds.HIT_SLASH, 1f, 0.75f );
