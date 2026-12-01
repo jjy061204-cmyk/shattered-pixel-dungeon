@@ -288,8 +288,22 @@ public class WndTamer extends Window {
 				gh.setPos( 0, y );
 				add( gh );
 				y = gh.bottom() + 2;
-				y = gearRow( this, b.gearWeapon(), Messages.get( WndTamer.class, "gear_weapon", b.gearDmgPct(), b.gearAcc() ), W, y );
-				y = gearRow( this, b.gearArmor(), Messages.get( WndTamer.class, "gear_armor", b.gearDR(), b.gearEva() ), W, y );
+				String ench = "", glyph = "";
+				if (b.gearWeapon() != null && b.gearWeapon().enchantment != null){
+					ench = "\n" + Messages.get( WndTamer.class, "gear_ench", Messages.titleCase( b.gearWeapon().enchantment.name() ), b.gearWeapon().enchantment.desc() );
+				}
+				if (b.gearArmor() != null && b.gearArmor().glyph != null){
+					glyph = "\n" + Messages.get( WndTamer.class, "gear_glyph", Messages.titleCase( b.gearArmor().glyph.name() ), b.gearArmor().glyph.desc() );
+				}
+				y = gearRow( this, b.gearWeapon(), Messages.get( WndTamer.class, "gear_weapon", b.gearDmgPct(), b.gearAcc() ) + ench, W, y );
+				y = gearRow( this, b.gearArmor(), Messages.get( WndTamer.class, "gear_armor", b.gearDR(), b.gearEva() ) + glyph, W, y );
+				if (!ench.isEmpty() || !glyph.isEmpty()){
+					RenderedTextBlock gp = PixelScene.renderTextBlock( Messages.get( WndTamer.class, "gear_proc", Math.round( TamerPartner.gearProcBonus( m ) * 100 ) ), 6 );
+					gp.maxWidth( W );
+					gp.setPos( 0, y );
+					add( gp );
+					y = gp.bottom() + 2;
+				}
 				y += 3;
 			}
 

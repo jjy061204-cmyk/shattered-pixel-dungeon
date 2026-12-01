@@ -333,6 +333,8 @@ public enum HeroClass {
 		com.shatteredpixel.shatteredpixeldungeon.items.TamingCapsule cap = new com.shatteredpixel.shatteredpixeldungeon.items.TamingCapsule();
 		cap.identify().collect();
 		Dungeon.quickslot.setSlot( 0, cap );
+		//처음부터 1레벨 슬라임을 캡슐에 담아 시작
+		cap.giveStarter();
 		com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff.affect( hero, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.TamerPartner.Remnants.class );
 		//탐험가의 도구가방: 모든 테이머가 처음부터 지님 (효과는 레벨 6마다 조금씩 강해짐)
 		com.shatteredpixel.shatteredpixeldungeon.items.ExplorerToolbag bag = new com.shatteredpixel.shatteredpixeldungeon.items.ExplorerToolbag();

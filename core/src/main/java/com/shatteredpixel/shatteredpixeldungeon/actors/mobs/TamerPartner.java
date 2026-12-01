@@ -1402,6 +1402,13 @@ public class TamerPartner {
 	// ───────────────────────── 석상의 장비 ─────────────────────────
 
 	//움직이는 석상·갑옷 입은 석상이 들고 있던 무기·갑옷을 담아 둠 (쓰러뜨려 떨어뜨린 것과 별개로 동료가 그대로 지님)
+	//석상 동료의 장비 마법부여·각인 발동 보너스: 레벨마다 +2%p (30레벨 +60%)
+	public static float gearProcBonus( Char ch ){
+		if (!(ch instanceof Statue)) return 0;
+		Bond b = bond( ch );
+		return b == null ? 0 : 0.02f * b.level;
+	}
+
 	public static Bundle gearOf( Mob m ){
 		if (!(m instanceof Statue) || ((Statue) m).weapon == null) return null;
 		Bundle g = new Bundle();

@@ -842,6 +842,8 @@ public class Armor extends EquipableItem {
 
 		public static float genericProcChanceMultiplier( Char defender ){
 			float multi = RingOfArcana.enchantPowerMultiplier(defender);
+			//모드: 테이머의 동료(석상)는 레벨에 따라 장비의 각인이 더 잘 발동
+			multi += com.shatteredpixel.shatteredpixeldungeon.actors.mobs.TamerPartner.gearProcBonus( defender );
 
 			if (Dungeon.hero.alignment == defender.alignment
 					&& Dungeon.hero.buff(AuraOfProtection.AuraBuff.class) != null

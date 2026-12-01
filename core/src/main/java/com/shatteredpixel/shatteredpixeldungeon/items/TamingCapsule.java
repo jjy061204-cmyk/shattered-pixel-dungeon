@@ -265,6 +265,12 @@ public class TamingCapsule extends Item {
 		return 0.65f + 0.15f * p;
 	}
 
+	//테이머가 처음부터 데리고 시작하는 1레벨 슬라임
+	public void giveStarter(){
+		Mob m = TamerPartner.create( com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Slime.class, 1, nextUid++, null, false, null );
+		if (m != null) stored.add( m );
+	}
+
 	private void caught( int cell, Mob m, boolean rare ){
 		stored.add( m );
 		CellEmitter.get( cell ).burst( Speck.factory( Speck.LIGHT ), 10 );
