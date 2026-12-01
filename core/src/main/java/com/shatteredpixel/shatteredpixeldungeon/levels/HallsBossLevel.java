@@ -247,6 +247,16 @@ public class HallsBossLevel extends Level {
 		}
 
 		super.occupyCell( ch );
+
+		//모드: 요그제바가 쓰러졌는데 아뮬렛이 어디에도 없으면 다시 놓음 (안전장치)
+		if (ch == Dungeon.hero && Dungeon.level == this){
+			DimensionChapter.ensureAmulet();
+		}
+	}
+
+	//요그제바가 떠 있는 칸 (아뮬렛이 생기는 자리)
+	public int bossCell(){
+		return exit() + width*3;
 	}
 
 	@Override
@@ -333,7 +343,13 @@ public class HallsBossLevel extends Level {
 
 	@Override
 	public boolean activateTransition(Hero hero, LevelTransition transition) {
+		//모드: 아뮬렛 없이는 26층 이차원으로 내려갈 수 없음
+		if (transition.type == LevelTransition.Type.REGULAR_EXIT && !DimensionChapter.canEnterDimension()){
+			return false;
+		}
+		//모드: 역행 시련은 30층 분체를 쓰러뜨린 뒤 25층에서 올라갈 때 시작 (그 전에는 그냥 올라감)
 		if (transition.type == LevelTransition.Type.REGULAR_ENTRANCE
+				&& DimensionChapter.fragmentDefeated
 				&& hero.belongings.getItem(Amulet.class) != null
 				&& hero.buff(AscensionChallenge.class) == null) {
 

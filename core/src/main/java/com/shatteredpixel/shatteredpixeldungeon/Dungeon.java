@@ -293,6 +293,7 @@ public class Dungeon {
 		Imp.Quest.reset();
 		com.shatteredpixel.shatteredpixeldungeon.levels.SanctuaryQuest.reset();
 		com.shatteredpixel.shatteredpixeldungeon.levels.Routes.reset();
+		com.shatteredpixel.shatteredpixeldungeon.levels.DimensionChapter.reset();
 
 		hero = new Hero();
 		hero.live();
@@ -372,7 +373,6 @@ public class Dungeon {
 				case 24:
 					switch (Routes.halls()){
 						case DRAGON_RUINS:        level = new DragonRuinsLevel(); break;
-						case SHATTERED_DIMENSION: level = new ShatteredDimensionLevel(); break;
 						case FROZEN_ABYSS:        level = new FrozenAbyssLevel(); break;
 						case DEMON_HALLS: default: level = new HallsLevel(); break;
 					}
@@ -380,8 +380,16 @@ public class Dungeon {
 				case 25:
 					level = new HallsBossLevel();
 					break;
+				//모드: 아뮬렛 뒤 챕터 '깨어진 이차원' (26~29층), 30층 요그제바 분체
+				//(원작 26층 아뮬렛 층은 쓰지 않음. 아뮬렛은 25층 요그제바 자리에 생김)
 				case 26:
-					level = new LastLevel();
+				case 27:
+				case 28:
+				case 29:
+					level = new ShatteredDimensionLevel();
+					break;
+				case 30:
+					level = new com.shatteredpixel.shatteredpixeldungeon.levels.DimensionBossLevel();
 					break;
 				default:
 					level = new DeadEndLevel();
@@ -481,7 +489,8 @@ public class Dungeon {
 	}
 	
 	public static boolean bossLevel( int depth ) {
-		return depth == 5 || depth == 10 || depth == 15 || depth == 20 || depth == 25;
+		return depth == 5 || depth == 10 || depth == 15 || depth == 20 || depth == 25
+				|| depth == com.shatteredpixel.shatteredpixeldungeon.levels.DimensionChapter.BOSS_DEPTH;
 	}
 
 	//value used for scaling of damage values and other effects.
@@ -554,6 +563,10 @@ public class Dungeon {
 		hero.curAction = hero.lastAction = null;
 
 		observe();
+
+		//모드: 25층에 아뮬렛이 반드시 있도록 (요그제바가 쓰러졌는데 없으면 다시 놓음)
+		com.shatteredpixel.shatteredpixeldungeon.levels.DimensionChapter.ensureAmulet();
+
 		try {
 			saveAll();
 		} catch (IOException e) {
@@ -713,6 +726,7 @@ public class Dungeon {
 			Imp			.Quest.storeInBundle( quests );
 			com.shatteredpixel.shatteredpixeldungeon.levels.SanctuaryQuest.storeInBundle( quests );
 			com.shatteredpixel.shatteredpixeldungeon.levels.Routes.storeInBundle( quests );
+			com.shatteredpixel.shatteredpixeldungeon.levels.DimensionChapter.storeInBundle( quests );
 			bundle.put( QUESTS, quests );
 			
 			SpecialRoom.storeRoomsInBundle( bundle );
@@ -840,7 +854,8 @@ public class Dungeon {
 			}
 
 			droppedItems = new SparseArray<>();
-			for (int i=1; i <= 26; i++) {
+			//모드: 30층까지 (허공·구덩이로 떨어진 물건을 잃지 않게)
+			for (int i=1; i <= 35; i++) {
 
 				//dropped items
 				ArrayList<Item> items = new ArrayList<>();
@@ -875,6 +890,16 @@ public class Dungeon {
 
 		Statistics.restoreFromBundle( bundle );
 		Generator.restoreFromBundle( bundle );
+
+		//모드: 이차원 챕터 상태 (예전 세이브 판단에 Statistics 를 쓰므로 그 뒤에 불러옴)
+		if (fullLoad){
+			Bundle quests = bundle.getBundle( QUESTS );
+			if (!quests.isNull()){
+				com.shatteredpixel.shatteredpixeldungeon.levels.DimensionChapter.restoreFromBundle( quests );
+			} else {
+				com.shatteredpixel.shatteredpixeldungeon.levels.DimensionChapter.legacy();
+			}
+		}
 
 	}
 	

@@ -50,6 +50,9 @@ import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.SurfaceScene;
 import com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonTilemap;
 import com.shatteredpixel.shatteredpixeldungeon.windows.WndMessage;
+import com.shatteredpixel.shatteredpixeldungeon.windows.WndTitledMessage;
+import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite;
+import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 import com.watabou.noosa.Game;
 import com.watabou.noosa.Group;
 import com.watabou.noosa.audio.Music;
@@ -145,6 +148,19 @@ public class SewerLevel extends RegularLevel {
 	@Override
 	public boolean activateTransition(Hero hero, LevelTransition transition) {
 		if (transition.type == LevelTransition.Type.SURFACE){
+			//모드: 30층 요그제바 분체를 쓰러뜨리기 전에는 이차원의 봉인이 계단을 막음
+			if (DimensionChapter.sealActive()) {
+				Game.runOnRenderThread(new Callback() {
+					@Override
+					public void call() {
+						GameScene.show( new WndTitledMessage( new ItemSprite( ItemSpriteSheet.AMULET ),
+								Messages.get( DimensionChapter.class, "seal_title" ),
+								Messages.get( DimensionChapter.class, "seal_text" ) ) );
+					}
+				});
+				return false;
+			}
+			DimensionChapter.recallAmulet();
 			if (hero.belongings.getItem( Amulet.class ) == null) {
 				Game.runOnRenderThread(new Callback() {
 					@Override
@@ -180,6 +196,14 @@ public class SewerLevel extends RegularLevel {
 	public Group addVisuals() {
 		super.addVisuals();
 		addSewerVisuals(this, visuals);
+		//모드: 1층 지상 계단에 걸린 이차원의 봉인
+		if (Dungeon.depth == 1 && DimensionChapter.sealActive()){
+			for (LevelTransition t : transitions){
+				if (t.type == LevelTransition.Type.SURFACE){
+					visuals.add( DimensionChapter.sealEmitter( t.cell() ) );
+				}
+			}
+		}
 		return visuals;
 	}
 

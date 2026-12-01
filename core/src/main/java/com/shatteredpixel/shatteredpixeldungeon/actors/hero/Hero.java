@@ -2029,6 +2029,13 @@ public class Hero extends Char {
 
 			if (Dungeon.level.pit[step] && !Dungeon.level.solid[step]
 					&& (!flying || Levitation.longest(this) != null && Levitation.longest(this).detachesWithinDelay(delay / speed()))){
+				//모드: 30층 허공에는 뛰어들 수 없음
+				if (Dungeon.level instanceof com.shatteredpixel.shatteredpixeldungeon.levels.DimensionBossLevel){
+					GLog.w( Messages.get( com.shatteredpixel.shatteredpixeldungeon.levels.DimensionBossLevel.class, "void_block" ) );
+					interrupt();
+					canSelfTrample = false;
+					return false;
+				}
 				if (!Chasm.jumpConfirmed){
 					Chasm.heroJump(this);
 					interrupt();
@@ -2156,7 +2163,8 @@ public class Hero extends Char {
 				&& (visibleEnemies.size() == 0 || cell == pos)
 				&& !Dungeon.level.locked
 				&& !Dungeon.level.plants.containsKey(cell)
-				&& (Dungeon.depth < 26 || Dungeon.level.getTransition(cell).type == LevelTransition.Type.REGULAR_ENTRANCE) ) {
+				&& (Dungeon.depth < 26 || !(Dungeon.level instanceof com.shatteredpixel.shatteredpixeldungeon.levels.LastLevel)
+					|| Dungeon.level.getTransition(cell).type == LevelTransition.Type.REGULAR_ENTRANCE) ) {
 
 			curAction = new HeroAction.LvlTransition( cell );
 			

@@ -68,6 +68,11 @@ public abstract class SecretRoom extends SpecialRoom {
 		
 		int region = depth/5;
 		int floor = depth%5;
+
+		//모드: 26~30층 (원작 배열 밖) - 층마다 0~1개
+		if (region >= regionSecretsThisRun.length){
+			return Random.Float() < 0.75f ? 1 : 0;
+		}
 		
 		int floorsLeft = 5 - floor;
 		

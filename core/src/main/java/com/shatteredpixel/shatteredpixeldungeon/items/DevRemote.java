@@ -104,13 +104,12 @@ public class DevRemote extends Item {
 
 	//1단계: 지역 고르기
 	private void chooseRegion( final boolean travel ){
-		String[] regions = new String[]{ txt( "region_0" ), txt( "region_1" ), txt( "region_2" ), txt( "region_3" ), txt( "region_4" ), txt( "depth_26" ), txt( "sanctuary" ) };
+		String[] regions = new String[]{ txt( "region_0" ), txt( "region_1" ), txt( "region_2" ), txt( "region_3" ), txt( "region_4" ), txt( "region_5" ), txt( "sanctuary" ) };
 		GameScene.show( new WndOptions( new ItemSprite( this ), txt( "travel_title" ),
 				txt( "travel_msg", Dungeon.depth ), regions ){
 			@Override
 			protected void onSelect( int index ) {
-				if (index == 5) travel( 26 );
-				else if (index == 6) chooseSanctuary();
+				if (index == 6) chooseSanctuary();
 				else if (index == 2 && com.shatteredpixel.shatteredpixeldungeon.levels.Routes.caves == null) chooseCavesRoute( index );
 				else chooseDepth( index );
 			}

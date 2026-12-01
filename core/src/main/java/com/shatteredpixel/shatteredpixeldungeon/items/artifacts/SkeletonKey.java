@@ -573,12 +573,28 @@ public class SkeletonKey extends Artifact {
 
 		{
 			revivePersists = true;
-			ironKeysNeeded = new int[26];
+			ironKeysNeeded = new int[DEPTHS];
 			Arrays.fill(ironKeysNeeded, -1);
-			goldenKeysNeeded = new int[26];
+			goldenKeysNeeded = new int[DEPTHS];
 			Arrays.fill(goldenKeysNeeded, -1);
-			crystalKeysNeeded = new int[26];
+			crystalKeysNeeded = new int[DEPTHS];
 			Arrays.fill(crystalKeysNeeded, -1);
+		}
+
+		//모드: 30층까지 (예전 세이브의 26칸 배열도 늘림)
+		private static final int DEPTHS = 32;
+
+		private static int[] grow( int[] a ){
+			if (a == null){
+				a = new int[DEPTHS];
+				Arrays.fill(a, -1);
+				return a;
+			}
+			if (a.length >= DEPTHS) return a;
+			int old = a.length;
+			a = Arrays.copyOf(a, DEPTHS);
+			Arrays.fill(a, old, DEPTHS, -1);
+			return a;
 		}
 
 		public void setupKeysForDepth(){
@@ -678,9 +694,9 @@ public class SkeletonKey extends Artifact {
 		@Override
 		public void restoreFromBundle(Bundle bundle) {
 			super.restoreFromBundle(bundle);
-			ironKeysNeeded = bundle.getIntArray(IRON_NEEDED);
-			goldenKeysNeeded = bundle.getIntArray(GOLDEN_NEEDED);
-			crystalKeysNeeded = bundle.getIntArray(CRYSTAL_NEEDED);
+			ironKeysNeeded = grow(bundle.getIntArray(IRON_NEEDED));
+			goldenKeysNeeded = grow(bundle.getIntArray(GOLDEN_NEEDED));
+			crystalKeysNeeded = grow(bundle.getIntArray(CRYSTAL_NEEDED));
 		}
 
 	}

@@ -1244,6 +1244,8 @@ public abstract class Char extends Actor {
 		if (buff( Speed.class ) != null) {
 			timeScale *= 2.0f;
 		}
+		//모드: 30층 요그제바 분체의 느린 원·빠른 원 (모든 행동이 1.5배 / 0.67배 걸림)
+		timeScale /= com.shatteredpixel.shatteredpixeldungeon.actors.blobs.TimeField.factor( this );
 		
 		super.spend( time / timeScale );
 	}

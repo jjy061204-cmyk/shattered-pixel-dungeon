@@ -522,6 +522,9 @@ public class YogDzewa extends Mob {
 	@Override
 	public void die( Object cause ) {
 
+		//모드: 쓰러진 자리에 옌더의 아뮬렛이 생김 (무엇보다 먼저)
+		com.shatteredpixel.shatteredpixeldungeon.levels.DimensionChapter.onYogDefeated( pos );
+
 		Bestiary.skipCountingEncounters = true;
 		for (Mob mob : (Iterable<Mob>)Dungeon.level.mobs.clone()) {
 			if (mob instanceof Larva || mob instanceof YogRipper || mob instanceof YogEye || mob instanceof YogScorpio) {
@@ -547,6 +550,9 @@ public class YogDzewa extends Mob {
 		super.die( cause );
 
 		yell( Messages.get(this, "defeated") );
+
+		//모드: 아뮬렛이 정말 놓였는지 한 번 더 확인
+		com.shatteredpixel.shatteredpixeldungeon.levels.DimensionChapter.ensureAmulet();
 	}
 
 	@Override

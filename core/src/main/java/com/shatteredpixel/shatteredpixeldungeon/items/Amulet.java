@@ -47,51 +47,31 @@ public class Amulet extends Item {
 		unique = true;
 	}
 	
+	//모드: 엔딩은 30층 요그제바 분체를 쓰러뜨린 뒤 아뮬렛을 들고 지상까지 올라가는 것뿐.
+	// 그 자리에서 끝내기(원작의 '끝내기')는 없고, 아뮬렛은 버리거나 던질 수 없음 (잃어버리는 일이 없게)
 	@Override
 	public ArrayList<String> actions( Hero hero ) {
 		ArrayList<String> actions = super.actions( hero );
-		if (hero.buff(AscensionChallenge.class) != null){
-			actions.clear();
-		} else {
-			actions.add(AC_END);
-		}
+		actions.clear();
 		return actions;
 	}
 	
 	@Override
 	public void execute( Hero hero, String action ) {
-
 		super.execute( hero, action );
+	}
 
-		if (action.equals(AC_END)) {
-			showAmuletScene( false );
-		}
+	//축복받지 않은 앙크로 되살아나도 잃지 않음
+	@Override
+	public boolean keptThroughLostInventory() {
+		return true;
 	}
 	
 	@Override
 	public boolean doPickUp(Hero hero, int pos) {
 		if (super.doPickUp( hero, pos )) {
-			
-			if (!Statistics.amuletObtained) {
-				Statistics.amuletObtained = true;
-				hero.spend(-hero.cooldown());
-
-				//delay with an actor here so pickup behaviour can fully process.
-				Actor.add(new Actor(){
-
-					{
-						actPriority = VFX_PRIO;
-					}
-
-					@Override
-					protected boolean act() {
-						Actor.remove(this);
-						showAmuletScene( true );
-						return false;
-					}
-				});
-			}
-			
+			//모드: 원작의 아뮬렛 장면 대신 이차원 챕터로 이어짐 (DimensionChapter)
+			com.shatteredpixel.shatteredpixeldungeon.levels.DimensionChapter.onAmuletPickedUp();
 			return true;
 		} else {
 			return false;
@@ -134,7 +114,9 @@ public class Amulet extends Item {
 	public String desc() {
 		String desc = super.desc();
 
-		if (Dungeon.hero == null || Dungeon.hero.buff(AscensionChallenge.class) == null){
+		if (!com.shatteredpixel.shatteredpixeldungeon.levels.DimensionChapter.fragmentDefeated){
+			desc += "\n\n" + Messages.get(this, "desc_dimension");
+		} else if (Dungeon.hero == null || Dungeon.hero.buff(AscensionChallenge.class) == null){
 			desc += "\n\n" + Messages.get(this, "desc_origins");
 		} else {
 			desc += "\n\n" + Messages.get(this, "desc_ascent");

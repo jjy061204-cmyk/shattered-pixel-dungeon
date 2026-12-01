@@ -1,6 +1,7 @@
 /*
  * Mirror Pixel Dungeon (Shattered Pixel Dungeon 모드)
  * 갈림길: 광산(11~15층)과 지옥(21~25층)에 들어갈 때 테마를 고름
+ *  - 깨어진 이차원은 지옥 갈림길이 아니라 아뮬렛 뒤 26~30층 챕터 (DimensionChapter)
  *  - 하수도·감옥·드워프 도시는 원작 그대로
  *  - 고른 테마는 저장되며 바꿀 수 없음. 고르지 않은 채 내려가면(예전 저장 등) 원작 테마
  *
@@ -45,7 +46,6 @@ public class Routes {
 	public enum Halls {
 		DEMON_HALLS( 3, true ),          //원작 지옥 (요그제바)
 		DRAGON_RUINS( 4, false ),        //요그제바가 고룡을 조종하는 용의 유적
-		SHATTERED_DIMENSION( 4, false ), //아뮬렛의 힘이 시공을 뒤틀어 온갖 테마가 뒤섞인 깨어진 이차원
 		FROZEN_ABYSS( 3, false );        //요그제바의 냉기가 지옥 불을 꺼 버린 얼어붙은 심연
 
 		public final int danger;

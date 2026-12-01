@@ -48,7 +48,8 @@ public class Statistics {
 	public static int treasureScore;
 	public static SparseArray<Float> floorsExplored = new SparseArray<>();
 	public static int exploreScore;
-	public static int[] bossScores = new int[5];
+	//모드: [5] = 30층 요그제바 분체
+	public static int[] bossScores = new int[6];
 	public static int totalBossScore;
 	public static int[] questScores = new int[5];
 	public static int totalQuestScore;
@@ -95,7 +96,7 @@ public class Statistics {
 		treasureScore   = 0;
 		floorsExplored  = new SparseArray<>();
 		exploreScore    = 0;
-		bossScores      = new int[5];
+		bossScores      = new int[6];
 		totalBossScore  = 0;
 		questScores     = new int[5];
 		totalQuestScore = 0;
@@ -181,7 +182,7 @@ public class Statistics {
 		bundle.put( PROG_SCORE,  progressScore );
 		bundle.put( ITEM_VAL,    heldItemValue );
 		bundle.put( TRES_SCORE,  treasureScore );
-		for (int i = 1; i < 26; i++){
+		for (int i = 1; i <= 30; i++){
 			if (floorsExplored.containsKey(i)){
 				bundle.put( FLR_EXPL+i, floorsExplored.get(i) );
 			}
@@ -234,14 +235,15 @@ public class Statistics {
 		heldItemValue   = bundle.getInt( ITEM_VAL );
 		treasureScore   = bundle.getInt( TRES_SCORE );
 		floorsExplored.clear();
-		for (int i = 1; i < 26; i++){
+		for (int i = 1; i <= 30; i++){
 			if (bundle.contains( FLR_EXPL+i )) {
 				floorsExplored.put(i, bundle.getFloat(FLR_EXPL + i));
 			}
 		}
 		exploreScore    = bundle.getInt( EXPL_SCORE );
 		if (bundle.contains( BOSS_SCORES )) bossScores = bundle.getIntArray( BOSS_SCORES );
-		else                                bossScores = new int[5];
+		else                                bossScores = new int[6];
+		if (bossScores.length < 6) bossScores = java.util.Arrays.copyOf( bossScores, 6 );
 		totalBossScore  = bundle.getInt( TOT_BOSS );
 		if (bundle.contains( QUEST_SCORES ))questScores = bundle.getIntArray( QUEST_SCORES );
 		else                                questScores = new int[5];

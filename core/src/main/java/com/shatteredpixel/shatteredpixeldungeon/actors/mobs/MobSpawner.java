@@ -85,6 +85,8 @@ public class MobSpawner extends Actor {
 
 	//returns a rotation of standard mobs, unshuffled.
 	private static ArrayList<Class<? extends Mob>> standardMobRotation( int depth ){
+		//모드: 26~29층 깨어진 이차원은 21~24층 지옥과 같은 자리 비율
+		if (depth >= 26) depth = Math.min( 24, depth - 5 );
 		//모드: 갈림길 루트 '놀 제국'의 광산 (박쥐→척후병, 거미→투척병, DM-200→고철 갑주 놀 자리)
 		if (depth >= 11 && depth <= 15 && com.shatteredpixel.shatteredpixeldungeon.levels.GnollEmpire.active()){
 			return gnollEmpireRotation( depth );

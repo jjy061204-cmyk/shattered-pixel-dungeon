@@ -72,8 +72,9 @@ public class DevSummoner extends Item {
 
 	//보스: 그 자리 소환이 되는 보스(구)와, 전용 무대가 있어야 하는 보스(그 층으로 이동)
 	public static final Class<?>[] BOSSES = { Goo.class, Tengu.class, DM300.class, DwarfKing.class, YogDzewa.class, SanctuaryColossus.class, GnollWarlord.class,
-			com.shatteredpixel.shatteredpixeldungeon.actors.mobs.VampireLord.class, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.CrystalDM300.class };
-	public static final int[] BOSS_DEPTH = { 5, 10, 15, 20, 25, -1, 15, 15, 15 };   //-1: 이차원의 성소 2층
+			com.shatteredpixel.shatteredpixeldungeon.actors.mobs.VampireLord.class, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.CrystalDM300.class,
+			com.shatteredpixel.shatteredpixeldungeon.actors.mobs.YogFragment.class };
+	public static final int[] BOSS_DEPTH = { 5, 10, 15, 20, 25, -1, 15, 15, 15, 30 };   //-1: 이차원의 성소 2층
 
 	//광산 보스는 그 갈림길 루트의 15층에만 있음
 	public static com.shatteredpixel.shatteredpixeldungeon.levels.Routes.Caves bossRoute( Class<?> boss ){

@@ -149,7 +149,9 @@ public class AttackIndicator extends Tag {
 			sprite = null;
 		}
 		
-		sprite = Reflection.newInstance(lastTarget.spriteClass);
+		//모드: 그림을 직접 만드는 몹(메아리 등)도 있으므로 spriteClass 가 없으면 sprite() 로
+		sprite = (lastTarget.spriteClass == null || lastTarget instanceof com.shatteredpixel.shatteredpixeldungeon.actors.mobs.BossEcho)
+				? lastTarget.sprite() : Reflection.newInstance(lastTarget.spriteClass);
 		active = true;
 		sprite.linkVisuals(lastTarget);
 		sprite.idle();

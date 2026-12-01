@@ -106,6 +106,13 @@ public class Chasm implements Hero.Doom {
 	
 	public static void heroFall( final int pos ) {
 
+		//모드: 30층 허공은 아래층이 없음 - 떨어지지 않고 발판으로 튕겨 나옴
+		if (Dungeon.level instanceof com.shatteredpixel.shatteredpixeldungeon.levels.DimensionBossLevel){
+			jumpConfirmed = false;
+			((com.shatteredpixel.shatteredpixeldungeon.levels.DimensionBossLevel) Dungeon.level).catchFromVoid( Dungeon.hero );
+			return;
+		}
+
 		//모드: 10층·20층에서 떨어지면, 떨어지기 전에 아래 지역의 갈림길 테마를 고름
 		if (com.shatteredpixel.shatteredpixeldungeon.levels.Routes.needsFallChoice() && Dungeon.hero.isAlive()){
 			Dungeon.hero.interrupt();
