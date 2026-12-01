@@ -64,6 +64,7 @@ public class HeroIcon extends Image {
 	//모드: 테이머의 전직
 	public static final int PACKMASTER        = 70;
 	public static final int EXPLORER          = 71;
+	public static final int COMMANDER         = 99;
 
 	//abilities
 	public static final int HEROIC_LEAP     = 16;

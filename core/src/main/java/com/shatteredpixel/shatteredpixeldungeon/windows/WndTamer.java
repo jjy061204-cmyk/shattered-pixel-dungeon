@@ -62,7 +62,14 @@ public class WndTamer extends Window {
 		return s;
 	}
 
-	static Image skillIcon( TamerPartner.Skill s, boolean large ){
+	//고유 기술은 전용 아이콘(16x16 / 7x7), 나머지는 원작 버프 아이콘에 빛깔
+	public static Image skillIcon( TamerPartner.Skill s, boolean large ){
+		if (s.uicon >= 0){
+			Image i = new Image( large ? "interfaces/partner_skills.png" : "interfaces/partner_skills_small.png" );
+			int sz = large ? 16 : 8;
+			i.frame( (s.uicon % 16) * sz, (s.uicon / 16) * sz, large ? 16 : 7, large ? 16 : 7 );
+			return i;
+		}
 		BuffIcon i = new BuffIcon( s.icon(), large );
 		i.hardlight( s.tint() );
 		return i;
@@ -388,7 +395,36 @@ public class WndTamer extends Window {
 					GameScene.show( new WndTamer( cap ) );
 				}
 			};
-			back.setRect( 0, b3.bottom() + 2, W, 16 );
+			float evoY = b3.bottom() + 2;
+			//진화: 정해진 레벨에 닿은 몬스터만
+			TamerPartner.Evolution ev = TamerPartner.evolutionOf( m );
+			if (ev != null){
+				final boolean ready = TamerPartner.canEvolve( m );
+				final String toName = Messages.get( ev.to, "name" );
+				RedButton evo = new RedButton( ready ? Messages.get( WndTamer.class, "evolve", toName )
+						: Messages.get( WndTamer.class, "evolve_lv", toName, ev.level ) ){
+					@Override
+					protected void onClick(){
+						GameScene.show( new WndOptions( Messages.titleCase( m.name() ),
+								Messages.get( WndTamer.class, "evolve_confirm", m.name(), toName ),
+								Messages.get( WndTamer.class, "evolve_yes" ), Messages.get( WndTamer.class, "release_no" ) ){
+							@Override
+							protected void onSelect( int i ){
+								if (i == 0){
+									WndPartner.this.hide();
+									cap.evolve( m );
+								}
+							}
+						} );
+					}
+				};
+				evo.enable( ready );
+				if (ready) evo.textColor( 0xFFE070 );
+				evo.setRect( 0, evoY, W, 18 );
+				add( evo );
+				evoY = evo.bottom() + 2;
+			}
+			back.setRect( 0, evoY, W, 16 );
 			add( back );
 			resize( W, (int) back.bottom() );
 		}

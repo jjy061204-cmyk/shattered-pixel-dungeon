@@ -35,30 +35,34 @@ public class ExplorerTools {
 		}
 	}
 
-	//도구를 아군에게 씀
+	//도구를 아군에게 씀 (pow: 도구가방의 위력, 처음 50%에서 테이머 레벨 6마다 10%씩 올라 30레벨에 100%)
 	public static void apply( Char ch, Tool t ){
+		apply( ch, t, 1f );
+	}
+
+	public static void apply( Char ch, Tool t, float pow ){
 		if (ch == null || !ch.isAlive()) return;
 		switch (t){
 			case SALVE:
-				heal( ch, Math.max( 1, Math.round( ch.HT * 0.3f ) ) );
+				heal( ch, Math.max( 1, Math.round( ch.HT * 0.3f * pow ) ) );
 				break;
 			case TONIC:
-				Buff.affect( ch, Tonic.class ).set( 10 );
+				Buff.affect( ch, Tonic.class ).set( 10, 0.03f * pow );
 				break;
 			case WHETSTONE:
-				Buff.affect( ch, Whetstone.class ).set( 2 );
+				Buff.affect( ch, Whetstone.class ).set( 2, 0.5f * pow );
 				break;
 			case SPRINT:
-				Buff.prolong( ch, Sprint.class, Sprint.DURATION );
+				Buff.prolong( ch, Sprint.class, Sprint.DURATION ).pow = pow;
 				break;
 			case WARD:
-				Buff.prolong( ch, Ward.class, Ward.DURATION );
+				Buff.prolong( ch, Ward.class, Ward.DURATION ).pow = pow;
 				break;
 			case TAPE:
-				Buff.affect( ch, Tape.class ).set( Math.max( 2, Math.round( ch.HT * 0.25f ) ) );
+				Buff.affect( ch, Tape.class ).set( Math.max( 2, Math.round( ch.HT * 0.25f * pow ) ) );
 				break;
 			case EYEDROP:
-				Buff.prolong( ch, Eyedrop.class, Eyedrop.DURATION );
+				Buff.prolong( ch, Eyedrop.class, Eyedrop.DURATION ).pow = pow;
 				break;
 			case CANDY:
 				for (Buff b : ch.buffs().toArray( new Buff[0] )){
@@ -66,7 +70,7 @@ public class ExplorerTools {
 						b.detach();
 					}
 				}
-				heal( ch, Math.max( 1, Math.round( ch.HT * 0.15f ) ) );
+				heal( ch, Math.max( 1, Math.round( ch.HT * 0.15f * pow ) ) );
 				break;
 		}
 		if (ch.sprite != null && ch.sprite.parent != null){
@@ -91,30 +95,50 @@ public class ExplorerTools {
 	public static float edgeFactor( Char attacker ){
 		Whetstone w = attacker == null ? null : attacker.buff( Whetstone.class );
 		if (w == null) return 1f;
+		float f = 1f + w.bonus;
 		w.use();
-		return 1.5f;
+		return f;
 	}
 
 	public static float speedFactor( Char ch ){
-		return ch.buff( Sprint.class ) != null ? 1.5f : 1f;
+		Sprint s = ch.buff( Sprint.class );
+		return s != null ? 1f + 0.5f * s.pow : 1f;
+	}
+
+	//도구가방 설명에 쓰는 도구 한 줄 (지금 위력 반영)
+	public static String toolDesc( Tool t, float pow ){
+		String k = "tool_" + t.name().toLowerCase() + "_desc";
+		switch (t){
+			case SALVE: return Messages.get( ExplorerTools.class, k, Math.round( 30 * pow ) );
+			case TONIC: return Messages.get( ExplorerTools.class, k, String.format( java.util.Locale.ROOT, "%.1f", 3 * pow ) );
+			case WHETSTONE: return Messages.get( ExplorerTools.class, k, Math.round( 50 * pow ) );
+			case SPRINT: return Messages.get( ExplorerTools.class, k, String.format( java.util.Locale.ROOT, "%.2f", 1 + 0.5f * pow ) );
+			case WARD: return Messages.get( ExplorerTools.class, k, Math.round( 40 * pow ) );
+			case TAPE: return Messages.get( ExplorerTools.class, k, Math.round( 25 * pow ) );
+			case EYEDROP: return Messages.get( ExplorerTools.class, k, Math.round( 30 * pow ), Math.round( 20 * pow ) );
+			default: return Messages.get( ExplorerTools.class, k, Math.round( 15 * pow ) );
+		}
 	}
 
 	//마력 차단 부적: 마법 피해(완드·마법 탄·빔 등)를 40% 덜 받음
 	public static int ward( Char ch, int dmg, Object src ){
-		if (dmg <= 0 || src == null || ch.buff( Ward.class ) == null) return dmg;
+		Ward w = ch.buff( Ward.class );
+		if (dmg <= 0 || src == null || w == null) return dmg;
 		Class<?> c = src instanceof Class ? (Class<?>) src : src.getClass();
 		for (Class<?> r : AntiMagic.RESISTS){
-			if (r.isAssignableFrom( c )) return Math.round( dmg * 0.6f );
+			if (r.isAssignableFrom( c )) return Math.round( dmg * (1f - 0.4f * w.pow) );
 		}
 		return dmg;
 	}
 
 	public static float accFactor( Char ch ){
-		return ch != null && ch.buff( Eyedrop.class ) != null ? 1.3f : 1f;
+		Eyedrop e = ch == null ? null : ch.buff( Eyedrop.class );
+		return e != null ? 1f + 0.3f * e.pow : 1f;
 	}
 
 	public static float evaFactor( Char ch ){
-		return ch != null && ch.buff( Eyedrop.class ) != null ? 1.2f : 1f;
+		Eyedrop e = ch == null ? null : ch.buff( Eyedrop.class );
+		return e != null ? 1f + 0.2f * e.pow : 1f;
 	}
 
 	// ───────────────────────── 버프 ─────────────────────────
@@ -124,15 +148,17 @@ public class ExplorerTools {
 		{ type = buffType.POSITIVE; }
 
 		int left;
+		float pct = 0.03f;
 
-		public void set( int turns ){
+		public void set( int turns, float pct ){
 			left = Math.max( left, turns );
+			this.pct = Math.max( this.pct == 0.03f && left == turns ? 0 : this.pct, pct );
 		}
 
 		@Override
 		public boolean act(){
 			if (target.HP < target.HT){
-				heal( target, Math.max( 1, Math.round( target.HT * 0.03f ) ) );
+				heal( target, Math.max( 1, Math.round( target.HT * pct ) ) );
 			}
 			if (--left <= 0) detach();
 			spend( TICK );
@@ -144,12 +170,14 @@ public class ExplorerTools {
 		@Override public float iconFadePercent(){ return Math.max( 0, (10f - left) / 10f ); }
 		@Override public String iconTextDisplay(){ return Integer.toString( left ); }
 		@Override public String name(){ return Messages.get( ExplorerTools.class, "tonic_name" ); }
-		@Override public String desc(){ return Messages.get( ExplorerTools.class, "tonic_desc", left ); }
+		@Override public String desc(){ return Messages.get( ExplorerTools.class, "tonic_desc", String.format( java.util.Locale.ROOT, "%.1f", pct * 100 ), left ); }
 
 		@Override
-		public void storeInBundle( Bundle bundle ){ super.storeInBundle( bundle ); bundle.put( "left", left ); }
+		public void storeInBundle( Bundle bundle ){ super.storeInBundle( bundle ); bundle.put( "left", left ); bundle.put( "pct", pct ); }
 		@Override
-		public void restoreFromBundle( Bundle bundle ){ super.restoreFromBundle( bundle ); left = bundle.getInt( "left" ); }
+		public void restoreFromBundle( Bundle bundle ){
+			super.restoreFromBundle( bundle ); left = bundle.getInt( "left" ); pct = bundle.contains( "pct" ) ? bundle.getFloat( "pct" ) : 0.03f;
+		}
 	}
 
 	//숫돌 가루: 다음 공격 2번의 피해 +50% (20턴 안에 쓰지 않으면 사라짐)
@@ -157,9 +185,11 @@ public class ExplorerTools {
 		{ type = buffType.POSITIVE; }
 
 		int hits, time;
+		float bonus = 0.5f;
 
-		public void set( int n ){
+		public void set( int n, float bonus ){
 			hits = Math.max( hits, n );
+			this.bonus = bonus;
 			time = 20;
 		}
 
@@ -178,12 +208,15 @@ public class ExplorerTools {
 		@Override public void tintIcon( Image icon ){ icon.hardlight( 0xFFB060 ); }
 		@Override public String iconTextDisplay(){ return Integer.toString( hits ); }
 		@Override public String name(){ return Messages.get( ExplorerTools.class, "whetstone_name" ); }
-		@Override public String desc(){ return Messages.get( ExplorerTools.class, "whetstone_desc", hits, time ); }
+		@Override public String desc(){ return Messages.get( ExplorerTools.class, "whetstone_desc", hits, Math.round( bonus * 100 ), time ); }
 
 		@Override
-		public void storeInBundle( Bundle bundle ){ super.storeInBundle( bundle ); bundle.put( "hits", hits ); bundle.put( "time", time ); }
+		public void storeInBundle( Bundle bundle ){ super.storeInBundle( bundle ); bundle.put( "hits", hits ); bundle.put( "time", time ); bundle.put( "bonus", bonus ); }
 		@Override
-		public void restoreFromBundle( Bundle bundle ){ super.restoreFromBundle( bundle ); hits = bundle.getInt( "hits" ); time = bundle.getInt( "time" ); }
+		public void restoreFromBundle( Bundle bundle ){
+			super.restoreFromBundle( bundle ); hits = bundle.getInt( "hits" ); time = bundle.getInt( "time" );
+			bonus = bundle.contains( "bonus" ) ? bundle.getFloat( "bonus" ) : 0.5f;
+		}
 	}
 
 	//질주 사탕: 이동 속도 1.5배
@@ -194,7 +227,10 @@ public class ExplorerTools {
 		@Override public void tintIcon( Image icon ){ icon.hardlight( 0x7AF0FF ); }
 		@Override public float iconFadePercent(){ return Math.max( 0, (DURATION - visualcooldown()) / DURATION ); }
 		@Override public String name(){ return Messages.get( ExplorerTools.class, "sprint_name" ); }
-		@Override public String desc(){ return Messages.get( ExplorerTools.class, "sprint_desc", dispTurns() ); }
+		@Override public String desc(){ return Messages.get( ExplorerTools.class, "sprint_desc", String.format( java.util.Locale.ROOT, "%.2f", 1 + 0.5f * pow ), dispTurns() ); }
+		public float pow = 1f;
+		@Override public void storeInBundle( Bundle b ){ super.storeInBundle( b ); b.put( "pow", pow ); }
+		@Override public void restoreFromBundle( Bundle b ){ super.restoreFromBundle( b ); pow = b.contains( "pow" ) ? b.getFloat( "pow" ) : 1f; }
 	}
 
 	//마력 차단 부적: 받는 마법 피해 -40%
@@ -205,7 +241,10 @@ public class ExplorerTools {
 		@Override public void tintIcon( Image icon ){ icon.hardlight( 0xC8A0FF ); }
 		@Override public float iconFadePercent(){ return Math.max( 0, (DURATION - visualcooldown()) / DURATION ); }
 		@Override public String name(){ return Messages.get( ExplorerTools.class, "ward_name" ); }
-		@Override public String desc(){ return Messages.get( ExplorerTools.class, "ward_desc", dispTurns() ); }
+		@Override public String desc(){ return Messages.get( ExplorerTools.class, "ward_desc", Math.round( 40 * pow ), dispTurns() ); }
+		public float pow = 1f;
+		@Override public void storeInBundle( Bundle b ){ super.storeInBundle( b ); b.put( "pow", pow ); }
+		@Override public void restoreFromBundle( Bundle b ){ super.restoreFromBundle( b ); pow = b.contains( "pow" ) ? b.getFloat( "pow" ) : 1f; }
 	}
 
 	//집중 안약: 명중 +30%, 회피 +20%
@@ -216,7 +255,10 @@ public class ExplorerTools {
 		@Override public void tintIcon( Image icon ){ icon.hardlight( 0x8AFFC8 ); }
 		@Override public float iconFadePercent(){ return Math.max( 0, (DURATION - visualcooldown()) / DURATION ); }
 		@Override public String name(){ return Messages.get( ExplorerTools.class, "eyedrop_name" ); }
-		@Override public String desc(){ return Messages.get( ExplorerTools.class, "eyedrop_desc", dispTurns() ); }
+		@Override public String desc(){ return Messages.get( ExplorerTools.class, "eyedrop_desc", Math.round( 30 * pow ), Math.round( 20 * pow ), dispTurns() ); }
+		public float pow = 1f;
+		@Override public void storeInBundle( Bundle b ){ super.storeInBundle( b ); b.put( "pow", pow ); }
+		@Override public void restoreFromBundle( Bundle b ){ super.restoreFromBundle( b ); pow = b.contains( "pow" ) ? b.getFloat( "pow" ) : 1f; }
 	}
 
 	//강철 테이프: 20턴 동안 유지되는 보호막 (줄어들지 않다가 시간이 다 되면 사라짐)

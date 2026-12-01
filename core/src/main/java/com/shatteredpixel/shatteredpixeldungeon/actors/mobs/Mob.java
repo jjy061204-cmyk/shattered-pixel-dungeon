@@ -132,6 +132,24 @@ public abstract class Mob extends Char {
 	protected class PartnerFollowing extends Wandering {
 		@Override
 		public boolean act( boolean enemyInFOV, boolean justAlerted ) {
+			//모드: 지휘관의 이동·방어 지시 (그 자리·테이머 곁을 지키며, 닿는 적만 침)
+			TamerPartner.Bond ob = buff( TamerPartner.Bond.class );
+			if (ob != null && ob.order != TamerPartner.ORDER_NONE){
+				if (enemyInFOV && enemy != null && enemy.alignment == Alignment.ENEMY && canAttack( enemy )){
+					enemySeen = true;
+					target = enemy.pos;
+					return doAttack( enemy );
+				}
+				int anchor = ob.order == TamerPartner.ORDER_HOLD ? ob.orderPos : Dungeon.hero.pos;
+				int need = ob.order == TamerPartner.ORDER_HOLD ? 0 : 1;
+				int oldPos = pos;
+				if (anchor >= 0 && Dungeon.level.distance( pos, anchor ) > need && getCloser( anchor )) {
+					spend( 1 / speed() );
+					return moveSprite( oldPos, pos );
+				}
+				spend( TICK );
+				return true;
+			}
 			if (enemyInFOV) {
 				enemySeen = true;
 				notice();

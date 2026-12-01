@@ -106,7 +106,7 @@ public enum HeroClass {
 	//모드: 마법 기사 - 레벨에 따라 자라는 에테르 점토를 같은 티어의 무기 모양으로 빚어 싸움 (전직·특성·갑옷 기술은 아직 전사의 것을 빌림)
 	MAGIC_KNIGHT( HeroSubClass.STARLIGHT_KNIGHT, HeroSubClass.FORM_KNIGHT, HeroSubClass.FLYING_BLADE ),
 	//모드: 테이머 - 쓰러뜨린 적을 테이밍 캡슐로 잡아 동료로 키움 (특성은 테이머 전용, 전직·갑옷 기술은 아직 전사의 것을 빌림)
-	TAMER( HeroSubClass.PACKMASTER, HeroSubClass.EXPLORER );
+	TAMER( HeroSubClass.PACKMASTER, HeroSubClass.COMMANDER );
 
 	private HeroSubClass[] subClasses;
 
@@ -334,6 +334,11 @@ public enum HeroClass {
 		cap.identify().collect();
 		Dungeon.quickslot.setSlot( 0, cap );
 		com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff.affect( hero, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.TamerPartner.Remnants.class );
+		//탐험가의 도구가방: 모든 테이머가 처음부터 지님 (효과는 레벨 6마다 조금씩 강해짐)
+		com.shatteredpixel.shatteredpixeldungeon.items.ExplorerToolbag bag = new com.shatteredpixel.shatteredpixeldungeon.items.ExplorerToolbag();
+		bag.identify().collect();
+		Dungeon.quickslot.setSlot( 1, bag );
+		com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff.affect( hero, com.shatteredpixel.shatteredpixeldungeon.items.ExplorerToolbag.Refill.class );
 
 		new PotionOfMindVision().identify();
 		new ScrollOfLullaby().identify();

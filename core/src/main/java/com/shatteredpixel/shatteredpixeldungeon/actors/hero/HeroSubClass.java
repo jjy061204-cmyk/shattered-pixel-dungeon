@@ -68,7 +68,8 @@ public enum HeroSubClass {
 	FLYING_BLADE(HeroIcon.FLYING_BLADE),
 	//모드: 테이머의 전직
 	PACKMASTER(HeroIcon.PACKMASTER),
-	EXPLORER(HeroIcon.EXPLORER);
+	EXPLORER(HeroIcon.EXPLORER),     //예전 세이브용 (지금은 고를 수 없음)
+	COMMANDER(HeroIcon.COMMANDER);
 
 	int icon;
 

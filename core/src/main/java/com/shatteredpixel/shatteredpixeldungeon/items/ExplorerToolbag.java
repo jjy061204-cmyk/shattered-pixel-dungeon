@@ -64,7 +64,13 @@ public class ExplorerToolbag extends Item {
 		GLog.p( Messages.get( ExplorerToolbag.class, "granted" ) );
 	}
 
-	//넉넉한 가방 특성: 한 점마다 충전 +1
+	//도구의 위력: 처음 50%, 테이머 레벨 6마다 10%씩 (30레벨에 100%)
+	public static float power(){
+		int lvl = Dungeon.hero == null ? 1 : Dungeon.hero.lvl;
+		return 0.5f + 0.1f * Math.min( 5, lvl / 6 );
+	}
+
+	//넉넉한 가방 특성: 한 점마다 충전 +1 (예전 탐험가 세이브)
 	public int chargeCap(){
 		return 5 + (Dungeon.hero == null ? 0 : Dungeon.hero.pointsInTalent( Talent.BIGGER_BAG ));
 	}
@@ -81,10 +87,6 @@ public class ExplorerToolbag extends Item {
 	public void execute( Hero hero, String action ){
 		super.execute( hero, action );
 		if (action.equals( AC_USE )){
-			if (hero.subClass != HeroSubClass.EXPLORER){
-				GLog.w( Messages.get( this, "not_explorer" ) );
-				return;
-			}
 			if (charge <= 0){
 				GLog.w( Messages.get( this, "no_charge" ) );
 				return;
@@ -139,11 +141,11 @@ public class ExplorerToolbag extends Item {
 		if (charge <= 0) return;
 		charge--;
 		ExplorerTools.Tool t = ExplorerTools.random( null );
-		ExplorerTools.apply( target, t );
+		ExplorerTools.apply( target, t, power() );
 		GLog.i( Messages.get( ExplorerToolbag.class, "used", t.title(), target == hero ? Messages.get( ExplorerToolbag.class, "self" ) : target.name() ) );
 		if (Random.Float() < 0.12f * hero.pointsInTalent( Talent.DOUBLE_DIP )){
 			ExplorerTools.Tool t2 = ExplorerTools.random( t );
-			ExplorerTools.apply( target, t2 );
+			ExplorerTools.apply( target, t2, power() );
 			GLog.p( Messages.get( ExplorerToolbag.class, "bonus", t2.title() ) );
 		}
 		Sample.INSTANCE.play( Assets.Sounds.DRINK, 0.6f, 1.4f );
@@ -182,10 +184,10 @@ public class ExplorerToolbag extends Item {
 
 	@Override
 	public String desc(){
-		String d = Messages.get( this, "desc", chargeCap(), (int) TURNS_PER_CHARGE );
+		String d = Messages.get( this, "desc", chargeCap(), (int) TURNS_PER_CHARGE, Math.round( power() * 100 ) );
 		StringBuilder list = new StringBuilder();
 		for (ExplorerTools.Tool t : ExplorerTools.Tool.values()){
-			list.append( "\n- _" ).append( t.title() ).append( "_: " ).append( Messages.get( ExplorerTools.class, "tool_" + t.name().toLowerCase() + "_desc" ) );
+			list.append( "\n- _" ).append( t.title() ).append( "_: " ).append( ExplorerTools.toolDesc( t, power() ) );
 		}
 		return d + "\n" + list;
 	}

@@ -37,7 +37,7 @@ public class PartnerPane extends Button {
 	private ItemSprite capsule;
 	private BitmapText lvl, count;
 	private ColorBlock hpBg, hp, expBg, exp;
-	private final ArrayList<BuffIcon> icons = new ArrayList<>();
+	private final ArrayList<com.watabou.noosa.Image> icons = new ArrayList<>();
 	private final ArrayList<TamerPartner.Skill> iconSkills = new ArrayList<>();
 
 	private Mob shown = null;
@@ -89,7 +89,7 @@ public class PartnerPane extends Button {
 
 	private void placeIcons(){
 		float ix = x + 25;
-		for (BuffIcon i : icons){
+		for (com.watabou.noosa.Image i : icons){
 			i.x = ix; i.y = y + 16;
 			ix += 8;
 		}
@@ -97,7 +97,7 @@ public class PartnerPane extends Button {
 
 	private void rebuild( Mob p ){
 		if (portrait != null){ portrait.killAndErase(); portrait = null; }
-		for (BuffIcon i : icons) i.killAndErase();
+		for (com.watabou.noosa.Image i : icons) i.killAndErase();
 		icons.clear(); iconSkills.clear();
 		shown = p;
 		if (p != null){
@@ -113,8 +113,7 @@ public class PartnerPane extends Button {
 			}
 			for (TamerPartner.Skill s : iconSkills){
 				if (icons.size() >= 4) break;
-				BuffIcon i = new BuffIcon( s.icon(), false );
-				i.hardlight( s.tint() );
+				com.watabou.noosa.Image i = com.shatteredpixel.shatteredpixeldungeon.windows.WndTamer.skillIcon( s, false );
 				icons.add( i );
 				add( i );
 			}

@@ -392,6 +392,57 @@ public class TamingCapsule extends Item {
 		updateQuickslot();
 	}
 
+	//진화: 같은 동료(레벨·경험치·기술·훈련 점수 그대로)가 새 모습으로 바뀜. 체력 비율은 유지
+	public void evolve( Mob m ){
+		TamerPartner.Evolution ev = TamerPartner.evolutionOf( m );
+		TamerPartner.Bond b = m.buff( TamerPartner.Bond.class );
+		if (ev == null || b == null || !TamerPartner.canEvolve( m )) return;
+		Mob n = com.watabou.utils.Reflection.newInstance( ev.to );
+		if (n == null) return;
+		boolean wasOut = TamerPartner.activePartners().contains( m );
+		int pos = m.pos;
+		if (wasOut) stow( m );
+		float ratio = m.HT > 0 ? m.HP / (float) m.HT : 1f;
+		String oldName = m.name();
+		ArrayList<Buff> keep = new ArrayList<>();
+		for (Buff x : m.buffs()){
+			if (x instanceof TamerPartner.Bond || x instanceof ChampionEnemy) keep.add( x );
+		}
+		for (Buff x : keep) m.remove( x );
+		b.baseHT = n.HT;
+		b.nativeLvl = ev.nativeLvl;
+		for (Buff x : keep) x.attachTo( n );
+		b.refreshHT();
+		n.HP = Math.max( 1, Math.round( n.HT * ratio ) );
+		int idx = stored.indexOf( m );
+		if (idx >= 0) stored.set( idx, n ); else stored.add( 0, n );
+		GLog.p( Messages.get( this, "evolved", oldName, n.name() ) );
+		Sample.INSTANCE.play( Assets.Sounds.LEVELUP, 0.8f, 0.8f );
+		if (wasOut){
+			//진화한 모습으로 그 자리에 다시 나옴 (턴을 쓰지 않음)
+			if (Actor.findChar( pos ) != null || !Dungeon.level.passable[pos]){
+				pos = -1;
+				for (int c : PathFinder.NEIGHBOURS8){
+					int cc = Dungeon.hero.pos + c;
+					if (Dungeon.level.passable[cc] && Actor.findChar( cc ) == null){ pos = cc; break; }
+				}
+			}
+			if (pos >= 0){
+				stored.remove( n );
+				n.pos = pos;
+				n.state = n.WANDERING;
+				n.timeToNow();
+				for (Buff x : n.buffs()) x.timeToNow();
+				n.clearTime();
+				GameScene.add( n );
+				Dungeon.level.occupyCell( n );
+				CellEmitter.get( n.pos ).burst( Speck.factory( Speck.STAR ), 12 );
+				CellEmitter.get( n.pos ).burst( Speck.factory( Speck.LIGHT ), 8 );
+			}
+		}
+		updateQuickslot();
+	}
+
 	public void release( Mob m ){
 		if (TamerPartner.activePartners().contains( m )){
 			stow( m );

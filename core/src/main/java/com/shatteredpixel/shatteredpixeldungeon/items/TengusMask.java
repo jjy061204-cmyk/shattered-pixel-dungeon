@@ -113,8 +113,8 @@ public class TengusMask extends Item {
 			Buff.affect(curUser, com.shatteredpixel.shatteredpixeldungeon.actors.buffs.FormQuick.class).refreshButton();
 		}
 		//모드: 테이머의 전직 (탐험가는 탐험가의 도구가방을 받음)
-		if (way == HeroSubClass.EXPLORER){
-			com.shatteredpixel.shatteredpixeldungeon.items.ExplorerToolbag.grant( curUser );
+		if (way == HeroSubClass.COMMANDER){
+			com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff.affect( curUser, com.shatteredpixel.shatteredpixeldungeon.actors.buffs.CommandOrders.class );
 		}
 		if (way == HeroSubClass.FLYING_BLADE){
 			Buff.affect(curUser, com.shatteredpixel.shatteredpixeldungeon.actors.buffs.FlyingClay.class).refreshButton();
