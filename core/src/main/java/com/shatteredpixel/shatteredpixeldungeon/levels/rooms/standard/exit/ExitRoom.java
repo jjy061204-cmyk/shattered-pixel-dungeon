@@ -120,6 +120,7 @@ public class ExitRoom extends StandardRoom {
 	}
 
 	public static StandardRoom createExit(){
-		return Reflection.newInstance(rooms.get(Random.chances(chances[Dungeon.depth])));
+		return Reflection.newInstance(rooms.get(Random.chances(chances[com.shatteredpixel.shatteredpixeldungeon.levels.rooms.standard.StandardRoom.structureOverride > 0
+				? com.shatteredpixel.shatteredpixeldungeon.levels.rooms.standard.StandardRoom.structureOverride : Dungeon.depth])));
 	}
 }

@@ -105,6 +105,8 @@ public class TerrainFeaturesTilemap extends DungeonTilemap {
 		int stage = (Dungeon.depth-1)/5;
 		if (Dungeon.depth == 21 && Dungeon.level instanceof LastShopLevel) stage--;
 		stage = Math.min(stage, 4);
+		//모드: 깨어진 이차원(26~29층)은 가져온 지역의 풀 그림
+		stage = com.shatteredpixel.shatteredpixeldungeon.levels.ShatteredDimensionLevel.visualStage( stage );
 		if (tile == Terrain.HIGH_GRASS){
 			if (DungeonTileSheet.getVisualWithAlts(DungeonTileSheet.RAISED_HIGH_GRASS, pos) == DungeonTileSheet.RAISED_HIGH_GRASS_ALT){
 				return 128 + 16*stage + 1;

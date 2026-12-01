@@ -191,6 +191,8 @@ public abstract class StandardRoom extends Room {
 	
 	//모드: 다른 지역의 방 모양을 빌려 쓸 때 (흡혈귀의 성 13·14층은 드워프 도시의 반듯한 방)
 	public static int depthOverride = 0;
+	//모드: 입구·출구·통로 방 모양까지 다른 지역 것으로 (깨어진 이차원 26~29층)
+	public static int structureOverride = 0;
 
 	public static StandardRoom createRoom(){
 		int d = depthOverride > 0 ? depthOverride : Dungeon.depth;

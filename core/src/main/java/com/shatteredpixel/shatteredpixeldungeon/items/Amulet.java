@@ -47,18 +47,28 @@ public class Amulet extends Item {
 		unique = true;
 	}
 	
-	//모드: 엔딩은 30층 요그제바 분체를 쓰러뜨린 뒤 아뮬렛을 들고 지상까지 올라가는 것뿐.
-	// 그 자리에서 끝내기(원작의 '끝내기')는 없고, 아뮬렛은 버리거나 던질 수 없음 (잃어버리는 일이 없게)
+	//모드: 30층 요그제바 분체를 쓰러뜨린 뒤에야 원작처럼 '여기서 끝내기'를 고를 수 있음 (역행 시련 중에는 없음).
+	// 아뮬렛은 버리거나 던질 수 없음 (잃어버리는 일이 없게)
 	@Override
 	public ArrayList<String> actions( Hero hero ) {
 		ArrayList<String> actions = super.actions( hero );
 		actions.clear();
+		if (com.shatteredpixel.shatteredpixeldungeon.levels.DimensionChapter.fragmentDefeated
+				&& hero.buff(AscensionChallenge.class) == null){
+			actions.add(AC_END);
+		}
 		return actions;
 	}
 	
 	@Override
 	public void execute( Hero hero, String action ) {
 		super.execute( hero, action );
+
+		if (action.equals(AC_END)
+				&& com.shatteredpixel.shatteredpixeldungeon.levels.DimensionChapter.fragmentDefeated
+				&& hero.buff(AscensionChallenge.class) == null) {
+			showScene( false );
+		}
 	}
 
 	//축복받지 않은 앙크로 되살아나도 잃지 않음
@@ -78,7 +88,8 @@ public class Amulet extends Item {
 		}
 	}
 	
-	private void showAmuletScene( boolean showText ) {
+	//모드: 분체를 쓰러뜨렸을 때도 이 장면을 띄움 (DimensionChapter)
+	public static void showScene( boolean showText ) {
 		AmuletScene.noText = !showText;
 		Game.switchScene( AmuletScene.class, new Game.SceneChangeCallback() {
 			@Override

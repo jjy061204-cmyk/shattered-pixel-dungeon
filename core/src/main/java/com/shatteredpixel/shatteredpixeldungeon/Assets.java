@@ -83,6 +83,16 @@ public class Assets {
 		public static final String CITY_QUEST       = "environment/custom_tiles/city_quest.png";
 		public static final String MODERN_ROAD      = "environment/custom_tiles/modern_road.png";
 		public static final String DIMENSION_RIFT  = "environment/custom_tiles/dimension_rift.png";
+		//모드: 26~29층 깨어진 이차원 (원작 지역 타일에 보랏빛·반투명 진파랑 균열)
+		public static final String DIMENSION_CRACKS = "environment/custom_tiles/dimension_cracks.png";
+		public static final String TILES_DIM_SEWERS = "environment/tiles_dim_sewers.png";
+		public static final String TILES_DIM_PRISON = "environment/tiles_dim_prison.png";
+		public static final String TILES_DIM_CAVES  = "environment/tiles_dim_caves.png";
+		public static final String TILES_DIM_CITY   = "environment/tiles_dim_city.png";
+		public static final String WATER_DIM_SEWERS = "environment/water_dim_sewers.png";
+		public static final String WATER_DIM_PRISON = "environment/water_dim_prison.png";
+		public static final String WATER_DIM_CAVES  = "environment/water_dim_caves.png";
+		public static final String WATER_DIM_CITY   = "environment/water_dim_city.png";
 		public static final String MODERN_GROUND   = "environment/custom_tiles/modern_ground.png";
 		public static final String MODERN_CITY     = "environment/custom_tiles/modern_city.png";
 		public static final String MODERN_CITY_TOP = "environment/custom_tiles/modern_city_top.png";

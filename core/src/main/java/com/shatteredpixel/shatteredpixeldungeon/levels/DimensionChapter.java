@@ -291,10 +291,11 @@ public class DimensionChapter {
 		amuletSpawned = true;
 
 		if (fragmentDefeated){
-			//분체를 쓰러뜨린 뒤 (또는 예전 세이브): 원작처럼 역행
+			//분체를 쓰러뜨린 뒤 (또는 예전 세이브): 원작처럼 '여기서 끝내기'와 '역행' 중 고름
 			if (!Statistics.amuletObtained){
 				Statistics.amuletObtained = true;
 				GLog.p( Messages.get( DimensionChapter.class, "ascend_now" ) );
+				showAmuletSceneLater();
 			}
 			return;
 		}
@@ -310,20 +311,41 @@ public class DimensionChapter {
 	public static void onFragmentDefeated(){
 		if (fragmentDefeated) return;
 		fragmentDefeated = true;
-		//여기서부터 원작에서 아뮬렛을 손에 넣은 뒤와 같은 '역행' 상태
+		//여기서부터 원작에서 아뮬렛을 손에 넣은 뒤와 같은 상태
 		Statistics.amuletObtained = true;
 		amuletSpawned = true;
 
-		try {
-			Badges.validateVictory();
-			Badges.validateChampion( Challenges.activeChallenges() );
-			Badges.saveGlobal();
-		} catch (Exception e){
-			ShatteredPixelDungeon.reportException( e );
-		}
-
 		GLog.p( Messages.get( DimensionChapter.class, "freed_log" ) );
-		showWindow( "freed_title", heroHasAmulet() ? "freed_text" : "freed_text_no_amulet" );
+
+		if (heroHasAmulet()){
+			//원작처럼 '여기서 끝내기'와 '역행(아직 할 일이 남았다)' 중 고르는 장면 (배지·저장은 장면에서)
+			showAmuletSceneLater();
+		} else {
+			try {
+				Badges.validateVictory();
+				Badges.validateChampion( Challenges.activeChallenges() );
+				Badges.saveGlobal();
+			} catch (Exception e){
+				ShatteredPixelDungeon.reportException( e );
+			}
+			showWindow( "freed_title", "freed_text_no_amulet" );
+		}
+	}
+
+	//지금 행동이 다 끝난 뒤 아뮬렛 장면으로 (원작 아뮬렛을 주울 때와 같은 방식)
+	private static void showAmuletSceneLater(){
+		com.shatteredpixel.shatteredpixeldungeon.actors.Actor.add( new com.shatteredpixel.shatteredpixeldungeon.actors.Actor() {
+			{
+				actPriority = VFX_PRIO;
+			}
+
+			@Override
+			protected boolean act() {
+				com.shatteredpixel.shatteredpixeldungeon.actors.Actor.remove( this );
+				Amulet.showScene( true );
+				return false;
+			}
+		} );
 	}
 
 	private static void showWindow( final String titleKey, final String textKey ){
