@@ -1,33 +1,51 @@
-# 도박사 동작: art.py 밑그림을 부위별로 '정수 칸'만 옮겨 만듦 (테이머 anim2.py 방식)
+# 도박사 동작: warp.py가 GPT 그림에서 만든 64x64 밑그림(base64.npy)을 부위별로 '정수 칸'만 옮겨 만듦 (테이머 anim2.py 방식)
 import math, json
 import numpy as np
 from PIL import Image
 from scipy import ndimage as ndi
-import art
 F = 64
-BASE = art.BASE
-PART = art.PART
-PALS = art.PALS
+BASE = np.load('base64.npy')
+P0 = np.load('parts64.npy', allow_pickle=True)
 A0 = BASE[..., 3] > 0
+YY, XX = np.mgrid[0:F, 0:F]
+PALS = {
+    'gold': [(150, 110, 46), (214, 172, 82), (250, 226, 150), (255, 244, 200)],
+    'green': [(20, 56, 32), (38, 98, 48), (84, 170, 80), (150, 220, 110)],
+    'card': [(150, 110, 46), (54, 86, 54), (214, 172, 82), (250, 226, 150)],
+}
+CARDBOX = (XX >= 40) & (XX <= 52) & (YY >= 9) & (YY <= 22)
+PART = np.full((F, F), 'torso', object)
+PART[P0 == 'head'] = 'head'
+PART[(P0 == 'hand') | (CARDBOX & A0)] = 'hand'
+body = (PART == 'torso')
+PART[body & (YY >= 50) & (XX >= 26) & (XX <= 32)] = 'legL'
+PART[body & (YY >= 50) & (XX >= 33) & (XX <= 38)] = 'legR'
+PART[body & (YY >= 44) & (XX < 26) & (PART == 'torso')] = 'coatL'
+PART[body & (YY >= 44) & (XX >= 39) & (PART == 'torso')] = 'coatR'
+PART[body & (YY >= 30) & (YY < 44) & (XX < 17) & (PART == 'torso')] = 'hairb'
 ORDER = ['hairb', 'coatL', 'coatR', 'legL', 'legR', 'torso', 'armL', 'head', 'hand']
 LAYERS = {n: A0 & (PART == n) for n in ORDER}
 assert sum(m.sum() for m in LAYERS.values()) == A0.sum(), '부위가 빠짐'
 UPPER = {'torso', 'head', 'hand', 'armL', 'hairb'}
-CARDZONE = LAYERS['hand'] & (np.mgrid[0:F, 0:F][0] <= 23) & (np.mgrid[0:F, 0:F][1] >= 41)
+CARDZONE = LAYERS['hand'] & CARDBOX
 NOZ = np.zeros((F, F), bool)
-SKIN = PALS['skin'][2]; LASH = (24, 18, 30)
+SKIN = tuple(int(v) for v in BASE[25, 33, :3]); LASH = (20, 14, 24)
 def eyes(img, state):
     if state is None: return img
     o = img.copy()
-    for x0 in (28, 35):
+    for x0 in (29, 35):
         for x in range(x0, x0 + 3):
-            for y in (22, 23, 24): o[y, x, :3] = SKIN
+            for y in (22, 23): o[y, x, :3] = SKIN
         if state == 'half':
-            for x in range(x0, x0 + 3): o[22, x, :3] = LASH; o[23, x, :3] = (54, 150, 70); o[24, x, :3] = (22, 70, 40)
+            for x in range(x0, x0 + 3): o[22, x, :3] = LASH; o[23, x, :3] = (30, 112, 60)
         else:
             for x in range(x0, x0 + 3): o[23, x, :3] = LASH
-            o[22, x0 - 1 if x0 < 32 else x0 + 3, :3] = LASH
     return o
+RING = (16, 10, 18)
+def ring(a):
+    al = a[..., 3] > 0
+    r = ndi.binary_dilation(al, np.ones((3, 3))) & ~al
+    a = a.copy(); a[r] = RING + (255,); return a
 def compose(off, eye=None, extra=None, hide_cards=False):
     img0 = eyes(BASE, eye)
     out = np.zeros((F, F, 4), np.uint8); cover = np.zeros((F, F), bool)
@@ -67,7 +85,7 @@ def spark(img, cx, cy, r=2, c=None):
     put(img, cx, cy, (255, 255, 255))
     for (dx, dy) in ((r, 0), (-r, 0), (0, r), (0, -r)): put(img, cx + dx, cy + dy, c)
 frames = []
-def add(img): frames.append(art.ring(img)); return len(frames) - 1
+def add(img): frames.append(ring(img)); return len(frames) - 1
 # ── 대기: 숨쉬기, 머리 반 박자 늦게, 긴 뒷머리·코트 자락이 산들 ──
 IDLE, IDLE_OFF = [], []
 for t in range(8):
