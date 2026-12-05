@@ -212,7 +212,8 @@ public class WndHeroInfo extends WndTabbed {
 				case GAMBLER:
 					icons = new Image[]{ new ItemSprite(ItemSpriteSheet.GAMBLER_DECK),
 							new ItemSprite(ItemSpriteSheet.TAROT_CARD),
-							new ItemSprite(ItemSpriteSheet.DAGGER),
+							Icons.TALENT.get(),
+							new ItemSprite(ItemSpriteSheet.TRUMP_DECK),
 							new ItemSprite(ItemSpriteSheet.SCROLL_ISAZ)};
 					break;
 				case ELEMENTALIST:

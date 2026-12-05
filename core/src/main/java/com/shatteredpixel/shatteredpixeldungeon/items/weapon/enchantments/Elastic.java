@@ -54,7 +54,7 @@ public class Elastic extends Weapon.Enchantment {
 			WandOfBlastWave.throwChar(defender,
 					trajectory,
 					Math.round(2 * powerMulti),
-					!(weapon instanceof MissileWeapon || weapon instanceof SpiritBow),
+					!(weapon instanceof MissileWeapon || weapon instanceof SpiritBow || weapon instanceof com.shatteredpixel.shatteredpixeldungeon.items.weapon.TrumpDeck),
 					true,
 					this);
 		}

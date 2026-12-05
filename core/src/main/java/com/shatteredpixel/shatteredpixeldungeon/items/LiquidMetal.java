@@ -23,6 +23,7 @@ package com.shatteredpixel.shatteredpixeldungeon.items;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
+import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Speck;
@@ -126,11 +127,35 @@ public class LiquidMetal extends Item {
 
 		@Override
 		public boolean itemSelectable(Item item) {
-			return item instanceof MissileWeapon && !(item instanceof Dart);
+			return (item instanceof MissileWeapon && !(item instanceof Dart))
+					|| item instanceof com.shatteredpixel.shatteredpixeldungeon.items.weapon.TrumpDeck;
 		}
 
 		@Override
 		public void onSelect( Item item ) {
+			//모드: 트럼프 덱은 신비한 송진의 지팡이 강화와 같은 방식으로 +3까지
+			if (item instanceof com.shatteredpixel.shatteredpixeldungeon.items.weapon.TrumpDeck){
+				com.shatteredpixel.shatteredpixeldungeon.items.weapon.TrumpDeck d = (com.shatteredpixel.shatteredpixeldungeon.items.weapon.TrumpDeck) item;
+				if (!d.metalUpgradable()){
+					GLog.w( Messages.get( LiquidMetal.class, "deck_too_high" ) );
+					return;
+				}
+				int need = d.metalCost();
+				if (quantity() < need){
+					GLog.w( Messages.get( LiquidMetal.class, "deck_not_enough", need ) );
+					return;
+				}
+				Catalog.countUses( LiquidMetal.class, need );
+				if (need < quantity()) quantity( quantity() - need );
+				else detachAll( Dungeon.hero.belongings.backpack );
+				d.applyMetal();
+				curUser.sprite.operate( curUser.pos );
+				Sample.INSTANCE.play( Assets.Sounds.DRINK );
+				curUser.sprite.emitter().start( Speck.factory( Speck.UP ), 0.2f, 3 );
+				curUser.spendAndNext( Actor.TICK );
+				GLog.p( Messages.get( LiquidMetal.class, "deck_apply", need ) );
+				return;
+			}
 			if (item != null && item instanceof MissileWeapon) {
 				MissileWeapon m = (MissileWeapon)item;
 

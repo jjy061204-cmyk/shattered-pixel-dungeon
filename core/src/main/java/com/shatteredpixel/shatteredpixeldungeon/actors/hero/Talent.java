@@ -530,7 +530,7 @@ public enum Talent {
 					return 26;
 				case MAGE:
 					return 58;
-				case ROGUE:
+				case ROGUE: case COLLECTOR: case GAMBLER:   //모드: 도적 특성을 빌려 쓰는 영웅은 도적의 영웅 기운 아이콘
 					return 90;
 				case HUNTRESS:
 					return 122;

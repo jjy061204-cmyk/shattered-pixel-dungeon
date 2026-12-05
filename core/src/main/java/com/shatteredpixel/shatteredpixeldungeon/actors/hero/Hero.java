@@ -333,6 +333,7 @@ public class Hero extends Char {
 	private static final String LEVEL		= "lvl";
 	private static final String EXPERIENCE	= "exp";
 	private static final String HTBOOST     = "htboost";
+	private static final String TRUMP_GIVEN = "trump_given";
 	
 	@Override
 	public void storeInBundle( Bundle bundle ) {
@@ -353,6 +354,7 @@ public class Hero extends Char {
 		bundle.put( EXPERIENCE, exp );
 		
 		bundle.put( HTBOOST, HTBoost );
+		bundle.put( TRUMP_GIVEN, true );
 
 		belongings.storeInBundle( bundle );
 	}
@@ -378,6 +380,13 @@ public class Hero extends Char {
 		STR = bundle.getInt( STRENGTH );
 
 		belongings.restoreFromBundle( bundle );
+		//모드: 트럼프 덱이 생기기 전에 시작한 도박사에게 한 번만 쥐여 줌
+		if (heroClass == HeroClass.GAMBLER && !bundle.getBoolean( TRUMP_GIVEN )
+				&& belongings.getItem( com.shatteredpixel.shatteredpixeldungeon.items.weapon.TrumpDeck.class ) == null){
+			com.shatteredpixel.shatteredpixeldungeon.items.weapon.TrumpDeck t = new com.shatteredpixel.shatteredpixeldungeon.items.weapon.TrumpDeck();
+			t.identify();
+			belongings.backpack.items.add( t );
+		}
 		//모드: 숲의 완드가 있으면 정령 바꾸기 버튼
 		if (belongings.getItem( com.shatteredpixel.shatteredpixeldungeon.items.wands.ForestWand.class ) != null){
 			com.shatteredpixel.shatteredpixeldungeon.actors.buffs.SpiritSwitch.attach( this );

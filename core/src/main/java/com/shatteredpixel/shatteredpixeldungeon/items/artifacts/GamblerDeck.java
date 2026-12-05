@@ -78,7 +78,7 @@ import java.util.ArrayList;
 //도박사 전용 카드덱. 충전 1을 써서 덱에서 카드 한 장을 무작위로 뽑아 던짐
 // - 적(또는 빈 칸 너머의 적)에게: 카드마다 다른 특수효과·속성 피해. 피해는 영웅 레벨에 비례
 // - 자기 자신(영웅 칸)을 고르면: 카드마다 다른 버프
-// - 처음 충전 최대치 5, 빠르게 다시 참. 카드를 던질수록 덱이 자라 최대치가 늘고 피해·충전 속도가 오름
+// - 처음 충전 최대치 5, 다른 유물처럼 천천히 다시 참(30턴에 1장). 카드를 던질수록 덱이 자라 최대치가 늘고 피해·충전 속도가 오름
 public class GamblerDeck extends Artifact {
 
 	public static final String AC_DRAW = "DRAW";
@@ -177,9 +177,9 @@ public class GamblerDeck extends Artifact {
 		return Math.round( dmg * (1f + 0.06f * level()) * ArcanaBuff.cardDamageMult( hero ) );
 	}
 
-	//다시 차는 데 드는 턴: 8턴에 1장, 덱 단계마다 0.4턴씩 빨라짐 (최대 +10: 4턴)
+	//다시 차는 데 드는 턴: 다른 유물 수준으로 30턴에 1장, 덱 단계마다 1.5턴씩 빨라짐 (최대 +10: 15턴)
 	public float turnsPerCharge(){
-		return Math.max( 4f, 8f - 0.4f * level() );
+		return Math.max( 15f, 30f - 1.5f * level() );
 	}
 
 	private final CellSelector.Listener thrower = new CellSelector.Listener() {
@@ -461,7 +461,7 @@ public class GamblerDeck extends Artifact {
 	public void charge( Hero target, float amount ) {
 		if (cursed || target.buff( MagicImmune.class ) != null) return;
 		if (charge < chargeCap){
-			partialCharge += amount;
+			partialCharge += 0.5f * amount;
 			while (partialCharge >= 1f && charge < chargeCap){ partialCharge--; charge++; }
 			if (charge >= chargeCap) partialCharge = 0;
 			updateQuickslot();

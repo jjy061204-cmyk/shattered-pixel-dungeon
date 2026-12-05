@@ -361,6 +361,10 @@ public enum HeroClass {
 		hero.belongings.artifact.activate( hero );
 		Dungeon.quickslot.setSlot( 0, deck );
 
+		com.shatteredpixel.shatteredpixeldungeon.items.weapon.TrumpDeck trump = new com.shatteredpixel.shatteredpixeldungeon.items.weapon.TrumpDeck();
+		trump.identify().collect();
+		Dungeon.quickslot.setSlot( 1, trump );
+
 		new ScrollOfRemoveCurse().identify();
 		new PotionOfMindVision().identify();
 	}

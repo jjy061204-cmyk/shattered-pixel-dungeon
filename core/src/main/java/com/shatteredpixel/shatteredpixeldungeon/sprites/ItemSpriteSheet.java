@@ -1065,10 +1065,12 @@ public class ItemSpriteSheet {
 	public static final int POKER_CARD        = MOD_WEAPON2+0;  //포커 카드 (5티어 투척 무기)
 	public static final int GAMBLER_DECK      = MOD_WEAPON2+1;  //도박사의 카드덱
 	public static final int TAROT_CARD        = MOD_WEAPON2+2;  //카드덱에서 던지는 타로 카드
+	public static final int TRUMP_DECK        = MOD_WEAPON2+3;  //도박사의 고유 아이템 트럼프 덱
 	static{
 		assignItemRect( POKER_CARD, 10, 13 );
 		assignItemRect( GAMBLER_DECK, 16, 16 );
 		assignItemRect( TAROT_CARD, 10, 13 );
+		assignItemRect( TRUMP_DECK, 15, 16 );
 	}
 	static{
 		assignItemRect(RIFT_DAGGER, 16, 16);
