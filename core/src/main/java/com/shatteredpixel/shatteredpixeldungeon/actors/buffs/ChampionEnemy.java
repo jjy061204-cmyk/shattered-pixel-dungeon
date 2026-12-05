@@ -260,10 +260,15 @@ public abstract class ChampionEnemy extends Buff {
 		}
 
 		private float multiplier = 1.19f;
+		public static final float PARTNER_MAX = 1.5f;
 
 		@Override
 		public boolean act() {
 			multiplier += 0.01f;
+			//테이머의 동료가 된 성장형은 끝없이 크지 않음 (최대 피해 ×1.5, 받는 피해 ×0.67)
+			if (target != null && target.alignment == Char.Alignment.ALLY){
+				multiplier = Math.min(multiplier, PARTNER_MAX);
+			}
 			spend(4*TICK);
 			return true;
 		}

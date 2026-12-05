@@ -145,7 +145,7 @@ public class SkeletonKey extends Artifact {
 						return;
 					}
 					if (Dungeon.level.map[target] == Terrain.LOCKED_DOOR){
-						if (Dungeon.level.locked || Dungeon.branch != 0){
+						if (Dungeon.level.locked || !com.shatteredpixel.shatteredpixeldungeon.items.keys.Key.worksHere()){
 							GLog.w(Messages.get(SkeletonKey.class, "wont_open"));
 							return;
 						}

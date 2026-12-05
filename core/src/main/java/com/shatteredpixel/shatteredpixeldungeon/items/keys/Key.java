@@ -22,6 +22,8 @@
 package com.shatteredpixel.shatteredpixeldungeon.items.keys;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
+import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
+import com.shatteredpixel.shatteredpixeldungeon.levels.SanctuaryLevel;
 import com.shatteredpixel.shatteredpixeldungeon.Statistics;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
@@ -44,6 +46,11 @@ public abstract class Key extends Item {
 
 	//TODO currently keys can only appear on branch = 0, add branch support here if that changes
 	public int depth;
+
+	//열쇠가 통하는 층인지: 본 층(가지 0)과 이차원의 성소(같은 20층 열쇠를 함께 씀)
+	public static boolean worksHere(){
+		return Dungeon.branch == 0 || Dungeon.branch == SanctuaryLevel.BRANCH;
+	}
 	
 	@Override
 	public boolean isSimilar( Item item ) {

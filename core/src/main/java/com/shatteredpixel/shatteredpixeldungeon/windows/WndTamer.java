@@ -20,6 +20,8 @@ import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite;
 import com.shatteredpixel.shatteredpixeldungeon.ui.BuffIcon;
 import com.shatteredpixel.shatteredpixeldungeon.ui.Button;
 import com.shatteredpixel.shatteredpixeldungeon.ui.IconButton;
+import com.shatteredpixel.shatteredpixeldungeon.ui.Icons;
+import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
 import com.shatteredpixel.shatteredpixeldungeon.ui.RedButton;
 import com.shatteredpixel.shatteredpixeldungeon.ui.RenderedTextBlock;
 import com.shatteredpixel.shatteredpixeldungeon.ui.Window;
@@ -374,6 +376,38 @@ public class WndTamer extends Window {
 			b1.setRect( 0, y, W, 18 );
 			add( b1 );
 			y = b1.bottom() + 2;
+			//고유 액티브 기술: 나와 있을 때 테이머가 직접 씀 (영웅 1턴)
+			if (b != null){
+				final TamerPartner.Active act = TamerPartner.activeOf( m );
+				final boolean ready = out && b.activeReady() && Dungeon.hero.ready;
+				String label = Messages.get( WndTamer.class, "active", act.title() )
+						+ (b.activeCd > 0 ? " " + Messages.get( WndTamer.class, "active_cd", b.activeCd ) : "");
+				RedButton ab = new RedButton( label ){
+					@Override
+					protected void onClick(){
+						hide();
+						if (b.useActive( m )){
+							Dungeon.hero.sprite.zap( m.pos );
+							Dungeon.hero.spendAndNext( 1f );
+						} else {
+							GLog.w( Messages.get( WndTamer.class, "active_fail", act.title() ) );
+						}
+					}
+				};
+				ab.enable( ready );
+				if (ready) ab.textColor( act.color );
+				ab.setRect( 0, y, W - 18, 18 );
+				add( ab );
+				IconButton info = new IconButton( Icons.get( Icons.INFO ) ){
+					@Override
+					protected void onClick(){
+						GameScene.show( new WndMessage( "_" + act.title() + "_\n\n" + act.desc() ) );
+					}
+				};
+				info.setRect( W - 16, y + 1, 16, 16 );
+				add( info );
+				y = ab.bottom() + 2;
+			}
 			RedButton b2 = new RedButton( Messages.get( WndTamer.class, "teach" ) + (b != null && b.tp > 0 ? " (" + b.tp + ")" : "") ){
 				@Override
 				protected void onClick(){

@@ -352,6 +352,23 @@ public class TamerPartner {
 		//하수구의 슬라임 → 거대 슬라임 (Lv15)
 		EVOLUTIONS.put( Slime.class, new Evolution( GiantSlime.class, 15, 15 ) );
 		EVOLUTIONS.put( CausticSlime.class, new Evolution( GiantSlime.class, 15, 15 ) );
+		//원작의 희귀 변종·상위 몬스터로 진화 (희귀 변종이 되면 그 전용 기술도 얻음)
+		EVOLUTIONS.put( Rat.class, new Evolution( Albino.class, 6, 1 ) );
+		EVOLUTIONS.put( Crab.class, new Evolution( HermitCrab.class, 8, 3 ) );
+		EVOLUTIONS.put( Thief.class, new Evolution( Bandit.class, 10, 6 ) );
+		EVOLUTIONS.put( Gnoll.class, new Evolution( Brute.class, 11, 11 ) );
+		EVOLUTIONS.put( Brute.class, new Evolution( ArmoredBrute.class, 18, 11 ) );
+		EVOLUTIONS.put( DM200.class, new Evolution( DM201.class, 18, 13 ) );
+		EVOLUTIONS.put( Elemental.FireElemental.class, new Evolution( Elemental.ChaosElemental.class, 20, 16 ) );
+		EVOLUTIONS.put( Elemental.FrostElemental.class, new Evolution( Elemental.ChaosElemental.class, 20, 16 ) );
+		EVOLUTIONS.put( Elemental.ShockElemental.class, new Evolution( Elemental.ChaosElemental.class, 20, 16 ) );
+		EVOLUTIONS.put( Monk.class, new Evolution( Senior.class, 21, 16 ) );
+		EVOLUTIONS.put( Scorpio.class, new Evolution( Acidic.class, 26, 21 ) );
+	}
+
+	//진화한 모습의 전용 기술 (희귀 변종이면)
+	public static Skill exclusiveOf( Class<? extends Mob> cls ){
+		return EXCLUSIVE.get( cls );
 	}
 
 	public static Evolution evolutionOf( Mob m ){
@@ -422,6 +439,107 @@ public class TamerPartner {
 		public final Skill[] uniques;
 		Species( Kind kind, Skill... uniques ){
 			this.kind = kind; this.uniques = uniques;
+		}
+	}
+
+	// ───────────────────────── 고유 액티브 기술 ─────────────────────────
+
+	//테이머가 동료 창에서 직접 쓰게 하는 종마다 하나뿐인 기술 (영웅 1턴, 동료마다 재사용 대기)
+	public enum ActKind {
+		STRIKE,  //노리는 적 하나에게 강한 일격 (+나쁜 효과)
+		NOVA,    //동료 둘레 r칸의 적 모두 (+나쁜 효과)
+		BLAST,   //노리는 적 둘레 1칸 폭발
+		LINE,    //노리는 적 쪽으로 꿰뚫는 광선
+		LEAP,    //r칸 안의 적에게 뛰어들어 일격
+		PULL,    //적을 끌어와 일격
+		GUARD,   //자신과 테이머에게 보호막, 적의 공격을 끌어옴
+		HEAL,    //테이머와 나와 있는 동료 모두 회복
+		RAGE,    //잠시 공격·이동이 빨라짐 (warcry면 테이머·동료 모두)
+		STEALTH, //모습을 감추고 다음 공격이 강해짐
+		SWARM    //동족을 불러냄
+	}
+
+	public enum Active {
+		RAT( ActKind.SWARM, 0, 0, null, 0, 45, 0xB49A7A ),
+		SNAKE( ActKind.STRIKE, 2.0f, 0, Poison.class, 0, 30, 0x80E060 ),
+		GNOLL( ActKind.STRIKE, 1.8f, 0, Cripple.class, 4, 30, 0xD8B070 ),
+		CRAB( ActKind.STRIKE, 2.2f, 0, Paralysis.class, 2, 35, 0xF07050 ),
+		SLIME( ActKind.NOVA, 1.0f, 2, Ooze.class, 0, 35, 0x60D070 ),
+		GIANT_SLIME( ActKind.NOVA, 1.6f, 2, Paralysis.class, 2, 40, 0x40C060 ),
+		SKELETON( ActKind.NOVA, 1.8f, 1, Weakness.class, 5, 40, 0xE8E8E0 ),
+		THIEF( ActKind.STEALTH, 0, 5, null, 0, 40, 0x9090A0 ),
+		DM100( ActKind.LINE, 1.5f, 6, Paralysis.class, 1, 35, 0x80D0FF ),
+		GUARD( ActKind.PULL, 1.3f, 5, Cripple.class, 4, 30, 0xE0B060 ),
+		BAT( ActKind.LEAP, 1.8f, 5, null, 0, 30, 0x9070B0 ),
+		BRUTE( ActKind.RAGE, 0, 8, null, 0, 50, 0xE05030 ),
+		SHAMAN( ActKind.STRIKE, 2.0f, 0, Vulnerable.class, 4, 30, 0xE0A060 ),
+		SPINNER( ActKind.NOVA, 0.5f, 2, Roots.class, 4, 40, 0xE8E8F0 ),
+		DM200( ActKind.NOVA, 0.8f, 2, Poison.class, 0, 40, 0xA0A8B8 ),
+		ELEMENTAL( ActKind.NOVA, 1.5f, 2, Burning.class, 0, 40, 0xFF9040 ),
+		MONK( ActKind.STRIKE, 2.4f, 0, Vertigo.class, 3, 35, 0xF0D090 ),
+		WARLOCK( ActKind.STRIKE, 1.6f, 0, Hex.class, 6, 30, 0xB060F0 ),
+		GOLEM( ActKind.NOVA, 2.0f, 1, Paralysis.class, 2, 45, 0xE0C090 ),
+		SUCCUBUS( ActKind.STRIKE, 1.0f, 0, Charm.class, 5, 40, 0xFF70B0 ),
+		EYE( ActKind.LINE, 1.5f, 8, null, 0, 45, 0xFF6060 ),
+		SCORPIO( ActKind.STRIKE, 1.8f, 0, Cripple.class, 4, 30, 0xC080FF ),
+		RIPPER( ActKind.LEAP, 2.2f, 5, Bleeding.class, 0, 35, 0xE03030 ),
+		GNOLL_SCOUT( ActKind.LEAP, 1.8f, 6, Cripple.class, 3, 30, 0xC0D0A0 ),
+		JAVELINEER( ActKind.LINE, 1.6f, 7, Bleeding.class, 0, 35, 0xD0B080 ),
+		SCRAP_GNOLL( ActKind.BLAST, 1.5f, 1, Burning.class, 0, 40, 0xFFA030 ),
+		CENTURION( ActKind.RAGE, 0, 6, null, 1, 60, 0xD0A040 ),
+		KNIGHT( ActKind.LEAP, 2.0f, 5, Paralysis.class, 1, 35, 0xC0C8E0 ),
+		BRIDE( ActKind.STRIKE, 1.6f, 0, null, 0, 35, 0xE03060 ),
+		STATUE( ActKind.GUARD, 0.3f, 6, null, 0, 45, 0xC0C0B0 ),
+		MIMIC( ActKind.STRIKE, 2.5f, 0, null, 0, 40, 0xE0A040 ),
+		WRAITH( ActKind.NOVA, 0, 3, Terror.class, 5, 45, 0xD0D0F0 ),
+		PIRANHA( ActKind.STRIKE, 2.2f, 0, Bleeding.class, 0, 30, 0xF08060 ),
+		CRYSTAL_GUARDIAN( ActKind.GUARD, 0.35f, 6, null, 0, 45, 0x60D0E0 ),
+		CRYSTAL_WISP( ActKind.LINE, 1.4f, 7, Blindness.class, 3, 35, 0xF0F0FF ),
+		GNOLL_GUARD( ActKind.NOVA, 1.5f, 1, Cripple.class, 3, 35, 0xC0A060 ),
+		GNOLL_SAPPER( ActKind.BLAST, 1.5f, 1, Cripple.class, 4, 40, 0xA08870 ),
+		GENERIC_MELEE( ActKind.STRIKE, 2.0f, 0, null, 0, 30, 0xE0A070 ),
+		GENERIC_RANGED( ActKind.STRIKE, 2.0f, 0, null, 0, 30, 0xE0E080 ),
+		GENERIC_SPECIAL( ActKind.HEAL, 0.2f, 0, null, 0, 45, 0x70F070 );
+
+		public final ActKind kind;
+		public final float mult;   //피해 배율 (GUARD: 보호막 비율, HEAL: 회복 비율)
+		public final int range;    //범위·사거리 (RAGE·STEALTH: 지속 턴)
+		public final Class<? extends Buff> buff;
+		public final int dur;      //나쁜 효과 지속 (RAGE: 1이면 함께 싸우는 모두)
+		public final int cd;
+		public final int color;
+
+		Active( ActKind kind, float mult, int range, Class<? extends Buff> buff, int dur, int cd, int color ){
+			this.kind = kind; this.mult = mult; this.range = range; this.buff = buff; this.dur = dur; this.cd = cd; this.color = color;
+		}
+
+		public String title(){
+			return Messages.get( TamerPartner.class, "act_" + name().toLowerCase() );
+		}
+
+		public String desc(){
+			String bn = buff == null ? "" : Messages.get( buff, "name" );
+			String body = Messages.get( TamerPartner.class, "actdesc_" + name().toLowerCase() );
+			String rule;
+			switch (kind){
+				case STRIKE: case BLAST: case LEAP: case PULL: case LINE: case NOVA:
+					rule = mult > 0 ? Messages.get( TamerPartner.class, "actrule_dmg", Math.round( mult * 100 ) ) : "";
+					if (buff != null) rule += (rule.isEmpty() ? "" : " ") + Messages.get( TamerPartner.class, "actrule_buff", bn );
+					break;
+				case GUARD: rule = Messages.get( TamerPartner.class, "actrule_guard", Math.round( mult * 100 ) ); break;
+				case HEAL: rule = Messages.get( TamerPartner.class, "actrule_heal", Math.round( mult * 100 ) ); break;
+				case RAGE: case STEALTH: rule = Messages.get( TamerPartner.class, "actrule_turns", range ); break;
+				default: rule = ""; break;
+			}
+			return body + (rule.isEmpty() ? "" : "\n" + rule) + "\n" + Messages.get( TamerPartner.class, "actrule_cd", cd );
+		}
+	}
+
+	public static Active activeOf( Mob m ){
+		try {
+			return Active.valueOf( speciesOf( m ).name() );
+		} catch (Exception e){
+			return Active.GENERIC_MELEE;
 		}
 	}
 
@@ -890,6 +1008,7 @@ public class TamerPartner {
 				int v = cds.get( s ) - 1;
 				if (v <= 0) cds.remove( s ); else cds.put( s, v );
 			}
+			if (activeCd > 0) activeCd--;
 			if (target instanceof Mob && target.isAlive() && target.HP > 0){
 				Mob m = (Mob) target;
 				//추방자의 결의·재생 기술
@@ -1204,6 +1323,216 @@ public class TamerPartner {
 			return true;
 		}
 
+		// ── 고유 액티브 기술 (테이머가 동료 창에서 씀)
+		public int activeCd = 0;
+
+		public boolean activeReady(){ return activeCd <= 0; }
+
+		//썼으면 true (노릴 적이 없거나 닿지 않으면 false, 재사용 대기도 걸리지 않음)
+		public boolean useActive( Mob m ){
+			if (!activeReady() || m == null || !m.isAlive()) return false;
+			Active a = activeOf( m );
+			boolean ok;
+			switch (a.kind){
+				case GUARD: ok = actGuard( m, a ); break;
+				case HEAL: ok = actHeal( m, a ); break;
+				case RAGE: ok = actRage( m, a ); break;
+				case STEALTH: ok = actStealth( m, a ); break;
+				case SWARM: ok = summon( m, Skill.RAT_SWARM ); if (ok) summon( m, Skill.RAT_SWARM ); break;
+				case NOVA: ok = actNova( m, a ); break;
+				default: {
+					Char t = commandTarget( m );
+					ok = t != null && actTarget( m, a, t );
+				}
+			}
+			if (ok){
+				activeCd = a.cd;
+				if (m.sprite != null && m.sprite.parent != null){
+					m.sprite.showStatus( a.color, a.title() );
+					burst( m.sprite, a.color, 8 );
+				}
+				GLog.p( Messages.get( TamerPartner.class, "act_used", m.name(), a.title() ) );
+			}
+			return ok;
+		}
+
+		private int actDamage( Mob m, Active a, Char t ){
+			int dmg = Math.round( m.damageRoll() * dmgMul() * a.mult );
+			//악마의 눈은 고유 기술로 쏘는 광선도 상한을 따름
+			if (m instanceof Eye) dmg = Math.min( dmg, eyeBeamCap( this, t ) );
+			return Math.max( 1, dmg );
+		}
+
+		private void actHit( Mob m, Active a, Char t ){
+			if (t == null || !t.isAlive() || t.alignment != Char.Alignment.ENEMY) return;
+			if (a.mult > 0){
+				t.damage( actDamage( m, a, t ), m );
+				if (t.sprite != null){
+					t.sprite.flash();
+					burst( t.sprite, a.color, 6 );
+				}
+			}
+			if (t.isAlive() && a.buff != null) debuff( t, a.buff, a.dur, m );
+		}
+
+		private boolean actTarget( Mob m, Active a, Char t ){
+			int dist = Dungeon.level.distance( m.pos, t.pos );
+			switch (a.kind){
+				case STRIKE: {
+					boolean adj = Dungeon.level.adjacent( m.pos, t.pos );
+					if (!adj){
+						if (kind() == Kind.MELEE && !(m instanceof Scorpio)) return false;   //근접형은 붙어 있어야 함
+						Ballistica path = new Ballistica( m.pos, t.pos, Ballistica.PROJECTILE );
+						if (path.collisionPos != t.pos || dist > 8) return false;
+						if (m.sprite != null && m.sprite.parent != null){
+							com.shatteredpixel.shatteredpixeldungeon.effects.MagicMissile.boltFromChar( m.sprite.parent,
+									com.shatteredpixel.shatteredpixeldungeon.effects.MagicMissile.FORCE, m.sprite, t.pos, null );
+						}
+					} else if (m.sprite != null){
+						m.sprite.attack( t.pos );
+					}
+					actHit( m, a, t );
+					//신부의 입맞춤: 준 피해로 테이머와 자신을 회복
+					if (a == Active.BRIDE){
+						heal( m, Math.round( m.HT * 0.15f ) );
+						heal( Dungeon.hero, Math.round( Dungeon.hero.HT * 0.1f ) );
+					}
+					Sample.INSTANCE.play( Assets.Sounds.HIT_STRONG, 0.9f );
+					return true;
+				}
+				case BLAST: {
+					Ballistica path = new Ballistica( m.pos, t.pos, Ballistica.PROJECTILE );
+					if (path.collisionPos != t.pos || dist > 7) return false;
+					if (m.sprite != null && m.sprite.parent != null){
+						com.shatteredpixel.shatteredpixeldungeon.effects.MagicMissile.boltFromChar( m.sprite.parent,
+								com.shatteredpixel.shatteredpixeldungeon.effects.MagicMissile.EARTH, m.sprite, t.pos, null );
+					}
+					actHit( m, a, t );
+					for (int n : PathFinder.NEIGHBOURS8){
+						Char ch = Actor.findChar( t.pos + n );
+						if (ch != null && ch != t) actHit( m, a, ch );
+					}
+					CellEmitter.get( t.pos ).burst( Speck.factory( Speck.ROCK ), 8 );
+					if (Dungeon.level.heroFOV[t.pos]) PixelScene.shake( 1, 0.3f );
+					Sample.INSTANCE.play( Assets.Sounds.BLAST, 0.8f );
+					return true;
+				}
+				case LINE: {
+					if (dist > a.range) return false;
+					Ballistica beam = new Ballistica( m.pos, t.pos, Ballistica.STOP_SOLID );
+					boolean hits = false;
+					for (int c : beam.subPath( 1, beam.dist )) if (c == t.pos) hits = true;
+					if (!hits) return false;
+					if (m.sprite != null && m.sprite.parent != null){
+						m.sprite.parent.add( m instanceof Eye
+								? new com.shatteredpixel.shatteredpixeldungeon.effects.Beam.DeathRay( m.sprite.center(), DungeonTilemap.raisedTileCenterToWorld( beam.collisionPos ) )
+								: new com.shatteredpixel.shatteredpixeldungeon.effects.Beam.LightRay( m.sprite.center(), DungeonTilemap.raisedTileCenterToWorld( beam.collisionPos ) ) );
+					}
+					for (int c : beam.subPath( 1, beam.dist )){
+						Char ch = Actor.findChar( c );
+						if (ch != null) actHit( m, a, ch );
+					}
+					Sample.INSTANCE.play( m instanceof Eye ? Assets.Sounds.RAY : Assets.Sounds.LIGHTNING, 0.8f );
+					return true;
+				}
+				case LEAP: {
+					if (dist > a.range || m.rooted) return false;
+					if (dist >= 2){
+						Ballistica path = new Ballistica( m.pos, t.pos, Ballistica.PROJECTILE );
+						if (path.collisionPos != t.pos) return false;
+						int dest = path.path.get( path.dist - 1 );
+						if (Actor.findChar( dest ) != null || !Dungeon.level.passable[dest] || Dungeon.level.avoid[dest]) return false;
+						int from = m.pos;
+						m.pos = dest;
+						Dungeon.level.occupyCell( m );
+						if (m.sprite != null) m.sprite.move( from, dest );
+					}
+					actHit( m, a, t );
+					if (a == Active.KNIGHT && t.isAlive() && !Char.hasProp( t, Char.Property.IMMOVABLE )){
+						Ballistica knock = new Ballistica( t.pos, t.pos + (t.pos - m.pos), Ballistica.MAGIC_BOLT );
+						WandOfBlastWave.throwChar( t, knock, 2, false, true, m );
+					}
+					if (a == Active.BAT) heal( m, Math.round( m.HT * 0.2f ) );
+					Sample.INSTANCE.play( Assets.Sounds.HIT_STRONG, 0.9f );
+					return true;
+				}
+				case PULL: {
+					if (dist > a.range) return false;
+					if (dist >= 2){
+						if (Char.hasProp( t, Char.Property.IMMOVABLE )) return false;
+						Ballistica path = new Ballistica( m.pos, t.pos, Ballistica.PROJECTILE );
+						if (path.collisionPos != t.pos) return false;
+						int dest = path.path.get( 1 );
+						if (Actor.findChar( dest ) != null || !Dungeon.level.passable[dest]) return false;
+						int from = t.pos;
+						t.pos = dest;
+						Dungeon.level.occupyCell( t );
+						if (t.sprite != null) t.sprite.move( from, dest );
+						Sample.INSTANCE.play( Assets.Sounds.CHAINS, 0.8f );
+					}
+					actHit( m, a, t );
+					return true;
+				}
+				default:
+					return false;
+			}
+		}
+
+		private boolean actNova( Mob m, Active a ){
+			boolean any = false;
+			for (Mob e : Dungeon.level.mobs.toArray( new Mob[0] )){
+				if (e.alignment == Char.Alignment.ENEMY && e.isAlive() && Dungeon.level.distance( m.pos, e.pos ) <= a.range
+						&& m.fieldOfView != null && m.fieldOfView[e.pos]){
+					actHit( m, a, e );
+					any = true;
+				}
+			}
+			if (any){
+				CellEmitter.center( m.pos ).burst( Speck.factory( Speck.ROCK ), 8 );
+				if (Dungeon.level.heroFOV[m.pos]) PixelScene.shake( 1, 0.3f );
+				Sample.INSTANCE.play( Assets.Sounds.BLAST, 0.7f );
+			}
+			return any;
+		}
+
+		private boolean actGuard( Mob m, Active a ){
+			Buff.affect( m, com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Barrier.class ).setShield( Math.max( 1, Math.round( m.HT * a.mult ) ) );
+			if (Dungeon.hero.isAlive()){
+				Buff.affect( Dungeon.hero, com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Barrier.class ).setShield( Math.max( 1, Math.round( Dungeon.hero.HT * a.mult / 2f ) ) );
+				if (Dungeon.hero.sprite != null) burst( Dungeon.hero.sprite, a.color, 6 );
+			}
+			Buff.prolong( m, com.shatteredpixel.shatteredpixeldungeon.items.stones.StoneOfAggression.Aggression.class, a.range );
+			Sample.INSTANCE.play( Assets.Sounds.HIT_PARRY, 0.9f );
+			return true;
+		}
+
+		private boolean actHeal( Mob m, Active a ){
+			if (Dungeon.hero.isAlive()) heal( Dungeon.hero, Math.max( 1, Math.round( Dungeon.hero.HT * a.mult ) ) );
+			for (Mob p : activePartners()) heal( p, Math.max( 1, Math.round( p.HT * a.mult * 1.25f ) ) );
+			Sample.INSTANCE.play( Assets.Sounds.DRINK, 0.8f, 1.3f );
+			return true;
+		}
+
+		private boolean actRage( Mob m, Active a ){
+			Buff.prolong( m, com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Adrenaline.class, a.range );
+			if (a.dur > 0){
+				//함께 싸우는 모두에게
+				for (Mob p : activePartners()) if (p != m) Buff.prolong( p, com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Adrenaline.class, a.range );
+				if (Dungeon.hero.isAlive()) Buff.prolong( Dungeon.hero, com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Adrenaline.class, a.range );
+			}
+			if (m.sprite != null) m.sprite.emitter().burst( Speck.factory( Speck.SCREAM ), 3 );
+			Sample.INSTANCE.play( Assets.Sounds.CHALLENGE, 0.8f );
+			return true;
+		}
+
+		private boolean actStealth( Mob m, Active a ){
+			Buff.affect( m, com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Invisibility.class, a.range );
+			counter = true;   //다음 공격이 강해짐 (역습과 같은 배율)
+			CellEmitter.get( m.pos ).burst( Speck.factory( Speck.WOOL ), 6 );
+			Sample.INSTANCE.play( Assets.Sounds.PUFF );
+			return true;
+		}
+
 		//지시받은 기술은 재사용 대기를 무시하고 바로 씀
 		public boolean forceSkill( Mob m, Skill s ){
 			Char t = commandTarget( m );
@@ -1269,7 +1598,8 @@ public class TamerPartner {
 
 		private static final String UID = "uid", LEVEL = "level", EXP = "exp", TP = "tp", NATIVE = "native", BASE_HT = "base_ht",
 				SKILLS = "skills", EXCL = "exclusive", CD_KEYS = "cd_keys", CD_VALS = "cd_vals", REGEN = "regen", COUNTER = "counter",
-				DEVOURED = "devoured", LAST_STAND = "last_stand", ORDER = "order", ORDER_POS = "order_pos", FOCUS = "focus";
+				DEVOURED = "devoured", LAST_STAND = "last_stand", ORDER = "order", ORDER_POS = "order_pos", FOCUS = "focus",
+				ACTIVE_CD = "active_cd";
 
 		@Override
 		public void storeInBundle( Bundle bundle ){
@@ -1295,6 +1625,7 @@ public class TamerPartner {
 			bundle.put( ORDER, order );
 			bundle.put( ORDER_POS, orderPos );
 			bundle.put( FOCUS, focusId );
+			bundle.put( ACTIVE_CD, activeCd );
 		}
 
 		@Override
@@ -1330,6 +1661,7 @@ public class TamerPartner {
 			order = bundle.getInt( ORDER );
 			orderPos = bundle.contains( ORDER_POS ) ? bundle.getInt( ORDER_POS ) : -1;
 			focusId = bundle.contains( FOCUS ) ? bundle.getInt( FOCUS ) : -1;
+			activeCd = bundle.getInt( ACTIVE_CD );
 		}
 	}
 
@@ -1383,11 +1715,16 @@ public class TamerPartner {
 		return out;
 	}
 
-	//한 번에 꺼내 둘 수 있는 동료 수: 기본 1, 무리 지휘관 2 (+큰 무리 특성 한 점마다 1)
+	//한 번에 꺼내 둘 수 있는 동료 수: 기본 2, 캡슐 +5 이상이면 1 더
+	//무리 지휘관은 1 더 (+큰 무리 특성 한 점마다 1)
+	public static final int OUT_UPGRADE = 5;
 	public static int maxOut(){
 		Hero h = Dungeon.hero;
-		if (h == null || h.subClass != com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroSubClass.PACKMASTER) return 1;
-		return 2 + h.pointsInTalent( com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent.LARGER_PACK );
+		int n = 2 + (TamingCapsule.capLevel() >= OUT_UPGRADE ? 1 : 0);
+		if (h != null && h.subClass == com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroSubClass.PACKMASTER){
+			n += 1 + h.pointsInTalent( com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent.LARGER_PACK );
+		}
+		return n;
 	}
 
 	public static Mob activePartner(){
@@ -1749,7 +2086,18 @@ public class TamerPartner {
 				* com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ExplorerTools.edgeFactor( p ) );
 		//원거리형 동료는 '맞혔을 때' 기술이 원거리 공격에도 걸림 (붙어서 칠 때는 Char.attack 에서)
 		if (b.kind() == Kind.RANGED && dist >= 2) dmg = onPartnerHit( b, p, target, dmg, false );
+		//악마의 눈 동료의 죽음의 시선: 배율이 겹쳐도 한 번에 너무 세지 않게 (보스에게는 더 낮게)
+		if (p instanceof Eye && src instanceof Eye.DeathGaze){
+			dmg = Math.min( dmg, eyeBeamCap( b, target ) );
+		}
 		return dmg;
+	}
+
+	//죽음의 시선 한 번의 최대 피해: 30 + 레벨×2 (30레벨 90), 보스에게는 그 60%
+	public static int eyeBeamCap( Bond b, Char target ){
+		int cap = 30 + 2 * b.level;
+		if (target != null && Char.hasProp( target, Char.Property.BOSS )) cap = Math.round( cap * 0.6f );
+		return cap;
 	}
 
 	//동료가 쓰러지면 죽지 않고 캡슐로 돌아감

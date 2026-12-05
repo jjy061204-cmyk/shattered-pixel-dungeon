@@ -66,9 +66,16 @@ public class TamingCapsule extends Item {
 		return slotsFor( Dungeon.hero == null ? 1 : Dungeon.hero.lvl );
 	}
 
-	//동료 체력·공격력 보너스: 테이머 레벨마다 1.5%
+	//캡슐의 강화 수치 (강화 주문서로 올림)
+	public static int capLevel(){
+		TamingCapsule c = get();
+		return c == null ? 0 : Math.max( 0, c.level() );
+	}
+
+	//동료 체력·공격력 보너스: 캡슐 강화 한 번마다 10% (테이머 레벨로는 더 이상 오르지 않음)
+	public static final float POWER_PER_UPGRADE = 0.10f;
 	public static float powerBonus(){
-		return 1f + 0.015f * Math.max( 0, (Dungeon.hero == null ? 1 : Dungeon.hero.lvl) - 1 );
+		return 1f + POWER_PER_UPGRADE * capLevel();
 	}
 
 	public static void onHeroLevelUp( Hero hero ){
@@ -417,6 +424,8 @@ public class TamingCapsule extends Item {
 		for (Buff x : keep) m.remove( x );
 		b.baseHT = n.HT;
 		b.nativeLvl = ev.nativeLvl;
+		//희귀 변종으로 진화하면 그 전용 기술을 얻음 (이미 전용 기술·챔피언 기운이 있으면 그대로)
+		if (b.exclusive == null) b.exclusive = TamerPartner.exclusiveOf( ev.to );
 		for (Buff x : keep) x.attachTo( n );
 		b.refreshHT();
 		n.HP = Math.max( 1, Math.round( n.HT * ratio ) );
@@ -479,13 +488,28 @@ public class TamingCapsule extends Item {
 		int p = Dungeon.hero == null ? 0 : Dungeon.hero.pointsInTalent( com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent.QUICK_REST );
 		float rate = 1f + 0.5f * p;
 		for (Mob m : stored){
+			TamerPartner.Bond b = m.buff( TamerPartner.Bond.class );
+			if (b != null && b.activeCd > 0) b.activeCd--;
 			if (m.HP < m.HT) m.HP = Math.min( m.HT, m.HP + Math.max( 1, Math.round( m.HT / 60f * rate ) ) );
 		}
 	}
 
 	@Override
 	public boolean isUpgradable(){
-		return false;
+		return true;
+	}
+
+	//강화하면 동료가 바로 강해지고, +5부터는 한 마리 더 꺼내 둘 수 있음
+	@Override
+	public Item upgrade(){
+		int outBefore = TamerPartner.maxOut();
+		super.upgrade();
+		refreshPartners();
+		GLog.p( Messages.get( TamingCapsule.class, "upgraded", Math.round( (powerBonus() - 1f) * 100 ) ) );
+		if (TamerPartner.maxOut() > outBefore){
+			GLog.p( Messages.get( TamingCapsule.class, "more_out", TamerPartner.maxOut() ) );
+		}
+		return this;
 	}
 
 	@Override
@@ -500,7 +524,7 @@ public class TamingCapsule extends Item {
 
 	@Override
 	public String desc(){
-		String d = Messages.get( this, "desc", slots(), Math.round( (powerBonus() - 1f) * 100 ) );
+		String d = Messages.get( this, "desc", slots(), Math.round( (powerBonus() - 1f) * 100 ), TamerPartner.maxOut() );
 		ArrayList<Mob> ps = partners();
 		if (!ps.isEmpty()){
 			d += "\n\n" + Messages.get( this, "list_head" );
