@@ -1,0 +1,41 @@
+# Mirror Pixel Dungeon — Claude Code 작업 메모
+
+Shattered Pixel Dungeon(녹픽던) 포크로 만드는 모드. 사용자와는 한국어로 이야기한다.
+진행 상황 전체 정리: `tools/art-src/summary_doc.md` (claude.ai 프로젝트 "녹픽던 모딩"의 `claude/미러픽셀던전_추가사항_정리.md`와 같은 내용)
+
+## 반드시 지킬 규칙
+- **뱀파이어 영웅의 그림과 기본 스탠딩은 건드리지 않는다.** 꼭 고쳐야 하면 어디를 고칠지 먼저 말하고 허락받는다. (스킬 이펙트는 해당 없음)
+- **맵 도트**: 사용자가 준 GPT 그림을 최대한 바탕으로 쓰고, 원작 녹픽던 맵 도트의 스타일·구조를 살린다. 멋대로 새 그림을 지어내지 않는다.
+- **보스 패턴**: 시간제한 패턴 금지. 피할 수 없는 원거리 공격 금지 — 모든 공격은 미리 표시(예고)한다.
+- 원작 녹픽던의 느낌을 지킨다.
+- 서명 키(keystore)는 공개 저장소에 있다 (사용자 확인함).
+
+## 빌드·배포
+- 커밋 끝에 붙임:
+  ```
+  Co-Authored-By: Claude <noreply@anthropic.com>
+  ```
+- 푸시: `git push origin HEAD:master HEAD:strawberry-milk`
+- master에 푸시하면 GitHub Actions(`.github/workflows/build.yml`)가 디버그 APK를 만들어 `latest` 릴리스에 올림:
+  https://github.com/jjy061204-cmyk/shattered-pixel-dungeon/releases/download/latest/MirrorPixelDungeon.apk
+- CI 확인: `gh run list -L 5`, `gh run view <id>`
+- PC에서 바로 실행해 확인: `./gradlew desktop:debug` (JDK 17 필요). 가능하면 고친 뒤 실행해서 확인한다.
+- 번역 문구: `core/src/main/assets/messages/*/*_ko.properties`(한국어)와 기본(영어) 파일 둘 다. `tools/art-src/tools/setprops.py`의 `set_keys(path, dict)`로 넣으면 줄바꿈이 `\n`으로 바뀌어 들어감.
+
+## 보고 방식
+- 짧은 한국어. APK 링크를 맨 앞에.
+- 빌드 통과 여부와, 게임을 직접 실행해 봤는지 아닌지를 항상 밝힌다.
+
+## 그림 만드는 도구
+- `tools/art-src/` : 지금까지 도트를 찍은 파이썬 스크립트 모음 (Pillow 필요). 원본 참고 그림(GPT 이미지 등)은 들어 있지 않음.
+  - `boss/eng.py` : 공용 도트 엔진 (모양·베벨 음영·외곽선·시트)
+  - `boss/colossus.py` : 성소 수호 거상
+  - `fragment/knight5.py` + `fragment/frames5.py` : 30층 요그제바 분체 3판 (192x192, 173프레임 → `yog_fragment5.png`를 `core/src/main/assets/sprites/yog_fragment.png`로)
+  - `dimtiles/` : 26~29층 차원 균열 타일
+- 정밀 도트(HD) 스프라이트는 크게 그린 뒤 `scale.set(...)` + `HeroSprite.smooth(texture, scale)`로 줄여 그린다 (예: `YogFragmentSprite` 192px × 1/3).
+
+## 남은 일 (2026-12 기준)
+- PC 버전 zip 배포: desktop 모듈의 `jpackageImage`로 Java 포함 Windows 실행 파일을 만들어 릴리스에 올리기.
+  그 전에 확인할 것 — 저장 폴더가 원작과 겹치지 않게(`appPackageName`/`DesktopLauncher`의 vendor), 원작 업데이트·뉴스 알림이 뜨지 않게(desktop은 githubUpdates·shatteredNews를 씀).
+- 26~29층 장치(균열 문·시간 왜곡 방·잔상·메아리 몹), 28층을 고른 광산 루트에 맞추기, 26~30층 몹 수치.
+- 마법 기사·유물수집가 마무리, 테이머 갑옷 능력.

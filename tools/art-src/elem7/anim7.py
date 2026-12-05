@@ -1,0 +1,341 @@
+# 정령사 동작 v7: 받은 그림(입만 원본으로 다시 계산)을 그대로 쓰고, 부위를 더 잘게 나눠 '정수 칸' 이동만으로 섬세하게 움직임
+#  - 드릴 머리는 6마디로 나눠 위에서 아래로 물결이 늦게 따라 내려가게(뒤따름)
+#  - 머리·리본·손·치마 3단·두 발을 따로 움직여 앞뒤 동작(예비 동작 → 본 동작 → 뒤따름 → 가라앉음)을 줌
+#  - 늘이거나 비트는 변형은 쓰지 않음 → 도트가 뭉개지거나 몸이 길어지지 않음
+import math, sys
+import numpy as np, cv2
+from PIL import Image
+from scipy import ndimage as ndi
+sys.path.insert(0, '/home/claude/work/chibi'); sys.path.insert(0, '/home/claude/work/hd')
+from anim64 import scroll
+
+F = 64
+RING = (16, 10, 18)
+REF = np.array(Image.open('base.png').convert('RGBA'))
+a = REF[..., 3] > 0
+isring = a & (REF[..., 0] == RING[0]) & (REF[..., 1] == RING[1]) & (REF[..., 2] == RING[2])
+outer = a & ~ndi.binary_erosion(a, np.ones((3, 3)))
+BASE = REF.copy(); BASE[isring & outer] = 0
+A0 = BASE[..., 3] > 0
+YY, XX = np.mgrid[0:F, 0:F]
+def poly(pts):
+    m = np.zeros((F, F), np.uint8); cv2.fillPoly(m, [np.array(pts, np.int32)], 1); return m.astype(bool)
+
+HEAD_ALL = (poly([(24, 2), (44, 2), (46, 10), (44, 19), (41, 24), (28, 24), (25, 19), (23, 10)]) |
+            poly([(19, 3), (27, 3), (27, 13), (19, 13)]) | poly([(37, 1), (48, 2), (48, 11), (38, 11)])) & A0
+BOWL = poly([(19, 3), (27, 3), (27, 12), (19, 12)]) & HEAD_ALL & (XX <= 26)
+BOWR = poly([(38, 1), (48, 2), (48, 10), (39, 10)]) & HEAD_ALL & (XX >= 39)
+HEAD = HEAD_ALL & ~BOWL & ~BOWR
+DRL = poly([(6, 7), (24, 5), (25, 14), (25, 24), (24, 32), (24, 43), (13, 44), (6, 37), (5, 20)]) & A0 & ~HEAD_ALL
+DRR = poly([(41, 4), (49, 5), (54, 12), (57, 22), (58, 30), (57, 41), (50, 43), (45, 41), (45, 28), (43, 20), (42, 12)]) & A0 & ~HEAD_ALL
+TORSO_ALL = (YY >= 22) & (YY < 37) & A0 & ~HEAD_ALL & ~DRL & ~DRR
+HAND = TORSO_ALL & (XX >= 37) & (XX <= 42) & (YY >= 27) & (YY <= 32)
+TORSO = TORSO_ALL & ~HAND
+LEGS = (YY >= 56) & (XX >= 26) & (XX <= 42) & A0
+SKIRT = A0 & ~HEAD_ALL & ~DRL & ~DRR & ~TORSO_ALL & ~LEGS
+CUTS = [0, 14, 20, 26, 32, 38, 64]           # 드릴 마디 (뿌리 → 끝)
+LAYERS = {'skirt': SKIRT & (YY < 42), 'skirtMid': SKIRT & (YY >= 42) & (YY < 48), 'skirtHem': SKIRT & (YY >= 48),
+          'legsL': LEGS & (XX <= 33), 'legsR': LEGS & (XX >= 34), 'torso': TORSO, 'hand': HAND}
+for i in range(6):
+    LAYERS[f'dl{i}'] = DRL & (YY >= CUTS[i]) & (YY < CUTS[i + 1])
+    LAYERS[f'dr{i}'] = DRR & (YY >= CUTS[i]) & (YY < CUTS[i + 1])
+LAYERS.update({'head': HEAD, 'bowL': BOWL, 'bowR': BOWR})
+ORDER = ['skirt', 'skirtMid', 'skirtHem', 'legsL', 'legsR', 'torso', 'hand'] + [f'dl{i}' for i in range(6)] + \
+        [f'dr{i}' for i in range(6)] + ['head', 'bowL', 'bowR']
+assert sum(m.sum() for m in LAYERS.values()) == A0.sum(), '부위가 그림을 빠짐없이·겹침없이 나눠야 함'
+UPPER = {'torso', 'hand', 'head', 'bowL', 'bowR'} | {f'd{s}{i}' for s in 'lr' for i in range(6)}
+HEADED = {'head', 'bowL', 'bowR', 'dl0', 'dr0'}
+
+# ── 눈: 그림의 칸을 옮겨서만 감음 ──
+EYES = [dict(lash=[(30, 18), (31, 18), (32, 18), (29, 19)], iris=[(30, 19), (31, 19), (32, 19), (30, 20), (31, 20)]),
+        dict(lash=[(36, 17), (37, 17), (38, 17), (39, 18)], iris=[(36, 18), (37, 18), (38, 18), (36, 19), (37, 19)])]
+FACE_BOX = (28, 16, 41, 23)
+def eye_image(img, state):
+    if state is None: return img
+    out = img.copy()
+    for e in EYES:
+        cells = e['lash'] + e['iris']
+        lash = {(x, y): tuple(img[y, x]) for (x, y) in e['lash']}
+        below = {x: max(c[1] for c in cells if c[0] == x) + 1 for (x, _) in cells}
+        if state == 'closed':
+            for (x, y) in cells: out[y, x] = img[below[x], x]
+            for (x, y), c in lash.items(): out[y + 1, x] = c
+        else:
+            top = min(c[1] for c in e['iris'])
+            for (x, y) in e['iris']:
+                if y == top:
+                    above = [c for (lx, ly), c in lash.items() if lx == x]
+                    if above: out[y, x] = above[0]
+    return out
+
+def compose(off, eyes=None):
+    """off: {부위: (dx, dy)} + 'all'(전체) 'upper'(윗몸) 'head'(머리·리본·드릴 뿌리)"""
+    img_e = eye_image(BASE, eyes)
+    out = np.zeros((F, F, 4), np.uint8); cover = np.zeros((F, F), bool)
+    ga = off.get('all', (0, 0)); up = off.get('upper', (0, 0)); hd = off.get('head', (0, 0))
+    for name in ORDER:
+        dx, dy = off.get(name, (0, 0)) if name != 'head' else (0, 0)
+        dx += ga[0]; dy += ga[1]
+        if name in UPPER: dx += up[0]; dy += up[1]
+        if name in HEADED: dx += hd[0]; dy += hd[1]
+        if name in ('dl1', 'dr1'): dx += int(round(hd[0]*0.5)); dy += int(round(hd[1]*0.5))
+        src = img_e if name == 'head' else BASE
+        ys, xs = np.where(LAYERS[name]); ny, nx = ys + dy, xs + dx
+        ok = (ny >= 0) & (ny < F) & (nx >= 0) & (nx < F)
+        out[ny[ok], nx[ok]] = src[ys[ok], xs[ok]]; cover[ny[ok], nx[ok]] = True
+    inside = np.zeros_like(cover)
+    ys0, xs0 = np.where(A0); ny0, nx0 = ys0 + ga[1], xs0 + ga[0]
+    ok0 = (ny0 >= 0) & (ny0 < F) & (nx0 >= 0) & (nx0 < F); inside[ny0[ok0], nx0[ok0]] = True
+    closed = ndi.binary_closing(cover, np.ones((3, 3)), iterations=2) | ndi.binary_fill_holes(cover)
+    gap = closed & ~cover & (inside | ndi.binary_fill_holes(cover))
+    if gap.any():
+        _, (iy, ix) = ndi.distance_transform_edt(~cover, return_indices=True)
+        out[gap] = out[iy[gap], ix[gap]]
+    return out
+
+def ring(img):
+    a = img[..., 3] > 0
+    r = ndi.binary_dilation(a, np.ones((3, 3))) & ~a
+    img = img.copy(); img[r] = RING + (255,); return img
+
+def wave(t, n, amps, lag, phase=0.0, sign=1):
+    """드릴 6마디의 가로 흔들림: 아래 마디일수록 크고 늦게 (정수 칸으로 반올림)"""
+    return [int(round(sign*amps[k]*math.sin(2*math.pi*t/n + phase - lag*k))) for k in range(6)]
+def drills(off, L, R):
+    for k in range(6):
+        off[f'dl{k}'] = (off.get(f'dl{k}', (0, 0))[0] + L[k], off.get(f'dl{k}', (0, 0))[1])
+        off[f'dr{k}'] = (off.get(f'dr{k}', (0, 0))[0] + R[k], off.get(f'dr{k}', (0, 0))[1])
+    return off
+
+# ── 소품 (칸 단위로 찍음) ──
+WOOD = (190, 128, 66); WOOD_L = (226, 172, 104); WOOD_D = (96, 58, 32); LEAF = (86, 172, 72); LEAF_L = (150, 220, 110)
+GEM = (110, 236, 150); GEM_L = (226, 255, 226)
+def put(img, x, y, c):
+    x, y = int(round(x)), int(round(y))
+    if 0 <= x < F and 0 <= y < F: img[y, x] = tuple(c) + (255,)
+def line_pts(x0, y0, x1, y1):
+    pts = []; dx, dy = abs(x1 - x0), -abs(y1 - y0); sx = 1 if x0 < x1 else -1; sy = 1 if y0 < y1 else -1; err = dx + dy
+    while True:
+        pts.append((x0, y0))
+        if x0 == x1 and y0 == y1: break
+        e2 = 2*err
+        if e2 >= dy: err += dy; x0 += sx
+        if e2 <= dx: err += dx; y0 += sy
+    return pts
+def wand(img, hx, hy, ang, L=11):
+    a = math.radians(ang); ca, sa = math.cos(a), math.sin(a)
+    tx, ty = int(round(hx + ca*L)), int(round(hy + sa*L)); bx, by = int(round(hx - ca*2)), int(round(hy - sa*2))
+    pts = line_pts(bx, by, tx, ty); n = (-sa, ca)
+    for (x, y) in pts: put(img, x + n[0], y + n[1], WOOD_D)
+    for i, (x, y) in enumerate(pts): put(img, x, y, WOOD_L if i > len(pts)*0.55 else WOOD)
+    put(img, tx, ty, GEM_L); put(img, tx + (1 if ca >= 0 else -1), ty, GEM); put(img, tx, ty + (1 if sa >= 0 else -1), GEM)
+    put(img, tx - ca*2 + n[0]*2, ty - sa*2 + n[1]*2, LEAF); put(img, tx - ca*2 - n[0]*2, ty - sa*2 - n[1]*2, LEAF)
+    return (tx, ty)
+def sparkle(img, cx, cy, r, fade=0):
+    cols = [(255, 255, 236), (190, 255, 170), (110, 220, 120)]
+    if fade < 2: put(img, cx, cy, cols[fade])
+    for i in range(1, r + 1):
+        c = cols[min(2, i - 1 + fade)]
+        for (dx, dy) in ((i, 0), (-i, 0), (0, i), (0, -i)): put(img, cx + dx, cy + dy, c)
+        if i >= 2 and i == r:
+            for (dx, dy) in ((i - 1, i - 1), (-i + 1, i - 1), (i - 1, -i + 1), (-i + 1, -i + 1)): put(img, cx + dx, cy + dy, cols[2])
+def leaf(img, x, y, d):
+    """작은 잎 조각 (2칸): d=0 가로, 1 세로"""
+    put(img, x, y, LEAF_L); put(img, x + (1 if d == 0 else 0), y + (1 if d == 1 else 0), LEAF)
+def sprite(img, grid, pal, cx, cy):
+    h = len(grid); w = len(grid[0])
+    for y, row in enumerate(grid):
+        for x, ch in enumerate(row):
+            if ch in pal: put(img, cx - w//2 + x, cy - h//2 + y, pal[ch])
+WISP = ["..w..", ".wGw.", "wGWGw", ".wGw.", "..w.."]; WISP_S = [".w.", "wWw", ".w."]
+WISPC = {'w': (90, 210, 110), 'G': (170, 255, 170), 'W': (255, 255, 240)}
+GRIP = (40, 30)
+
+BODY = {}     # 검사용: 소품 없이 몸만 그린 프레임
+def frame(off, eyes=None):
+    b = compose(off, eyes); BODY[len(BODY)] = (b, eyes, off); return ring(b)
+
+# ───────── 동작 ─────────
+def idle_off(t):
+    n = 12
+    breath = [0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0][t]
+    head = [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0][t]            # 숨을 내쉴 때 머리가 한 박자 늦게 올라옴
+    bow = [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0][t]             # 리본이 그 뒤에 살짝 톡
+    o = {'upper': (0, breath), 'head': (0, head), 'bowL': (0, bow), 'bowR': (0, bow),
+         'skirtHem': (int(round(0.8*math.sin(2*math.pi*t/n - 1.6))), 0)}
+    return drills(o, wave(t, n, [0, 0.4, 0.8, 1.1, 1.5, 1.8], 0.55, 0, -1), wave(t, n, [0, 0.4, 0.8, 1.1, 1.5, 1.8], 0.55, 1.2, 1))
+def idle(): return [frame(idle_off(t)) for t in range(12)]
+def blink(): return [frame(idle_off(6), 'half'), frame(idle_off(6), 'closed'), frame(idle_off(7), 'half')]
+
+def walk():
+    bob = [0, -2, -3, -1, 0, -2, -3, -1]
+    headlag = [0, 1, 0, 0, 0, 1, 0, 0]        # 몸이 튀어 오를 때 머리가 한 박자 늦게
+    bow = [0, 0, 1, 0, 0, 0, 1, 0]
+    footL = [(0, 0), (1, -2), (2, -3), (1, -1), (0, 0), (-1, 0), (-1, 0), (0, 0)]
+    footR = [(0, 0), (-1, 0), (-1, 0), (0, 0), (0, 0), (1, -2), (2, -3), (1, -1)]
+    hem = [-1, 0, 1, 2, 1, 0, -1, -2]          # 발보다 한 박자 늦게 흔들리는 치맛단
+    mid = [0, 0, 0, 1, 1, 0, 0, -1]
+    out = []
+    for t in range(8):
+        o = {'all': (0, bob[t]), 'upper': (1, 0), 'head': (0, headlag[t]), 'bowL': (0, bow[t]), 'bowR': (0, bow[t]),
+             'skirtHem': (hem[t], 0), 'skirtMid': (mid[t], 0), 'legsL': footL[t], 'legsR': footR[t]}
+        trail = [0, -1, -1, -2, -2, -3]           # 뒤로 날림
+        w = wave(t, 4, [0, 0.3, 0.6, 0.8, 1.0, 1.0], 0.9)
+        L = [trail[k] + w[k] for k in range(6)]; R = [trail[k] + w[k] for k in range(6)]
+        out.append(frame(drills(o, L, R)))
+    return out
+
+def stop():
+    seq = [([0, 0, 1, 1, 2, 2], 1, 1), ([0, 0, 0, 1, 1, 1], 0, 0), ([0, 0, 0, 0, -1, -1], -1, 0), ([0, 0, 0, 0, 0, 0], 0, 0)]
+    out = []
+    for tips, hem, bow in seq:
+        o = {'skirtHem': (hem, 0), 'bowL': (0, bow), 'bowR': (0, bow)}
+        out.append(frame(drills(o, tips, tips)))
+    return out
+
+def attack():
+    #        윗몸 손(dx,dy) 완드각 빛  드릴끝  치맛단 리본
+    specs = [(-1, (0, 0), 110, 0, 1, 0, 0),     # 예비 동작: 몸을 뒤로, 완드를 아래 뒤로
+             (0, (0, -1), -60, 1, 1, 0, 1),     # 들어 올림
+             (0, (0, -1), -70, 2, 0, 0, 0),     # 머리 옆으로 세워 빛을 모음 (얼굴을 가리지 않게)
+             (1, (0, 0), -35, 0, -1, 1, 0),     # 앞으로 휘두름
+             (2, (0, 0), -6, 4, -2, 1, 1),      # 겨눠 터뜨림
+             (1, (0, 0), 4, 3, -2, 0, 0),       # 빛이 퍼짐 (뒤따름)
+             (0, (0, 0), 40, 0, -1, -1, 0),     # 내림
+             (0, (0, 0), 70, 0, 1, 0, 0)]       # 가라앉음
+    out = []
+    for i, (lean, hand, ang, r, tip, hem, bow) in enumerate(specs):
+        o = {'upper': (lean, 0), 'hand': hand, 'skirtHem': (hem, 0), 'bowL': (0, bow), 'bowR': (0, bow)}
+        ramp = [0, 0, 0, 1, 1, 2]
+        o = drills(o, [int(round(tip*ramp[k]/2)) for k in range(6)], [int(round(tip*ramp[k]/2)) for k in range(6)])
+        img = frame(o)
+        tip_xy = wand(img, GRIP[0] + lean + hand[0], GRIP[1] + hand[1], ang)
+        ca, sa = math.cos(math.radians(ang)), math.sin(math.radians(ang))
+        if i == 2:      # 빛이 모여듦
+            for (dx, dy) in ((-4, -2), (3, -4), (4, 2)): put(img, tip_xy[0] + dx, tip_xy[1] + dy, (170, 255, 170))
+        if r: sparkle(img, tip_xy[0] + int(round(ca*2)), tip_xy[1] + int(round(sa*2)), r, fade=1 if i == 5 else 0)
+        if i in (4, 5, 6):   # 흩날리는 잎
+            d = (i - 3)*3
+            for k, (lx, ly) in enumerate(((3, -4), (5, 2), (1, 5), (6, -1))):
+                leaf(img, tip_xy[0] + lx + d, tip_xy[1] + ly + (d//2 if k % 2 else -d//2), k % 2)
+        out.append(img)
+    return out
+
+def shear(img, k):
+    out = np.zeros_like(img)
+    for y in range(F):
+        s = (62 - y)//k if k else 0
+        if s > 0: out[y, s:] = img[y, :F - s]
+        else: out[y] = img[y]
+    return out
+def lying(img, lift=0):
+    r = np.rot90(img, k=-1); ys, xs = np.where(r[..., 3] > 0)
+    h = ys.max() - ys.min() + 1; w = xs.max() - xs.min() + 1
+    out = np.zeros_like(r); oy = 62 - h - lift; ox = (F - w)//2
+    out[oy:oy + h, ox:ox + w] = r[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
+    return out
+def die():
+    fr = []
+    fr.append(frame({'upper': (-1, 0), 'head': (-1, 0)}, 'half'))                    # 움찔
+    fr.append(frame({'upper': (0, 1), 'head': (0, 1), 'bowL': (0, 1), 'bowR': (0, 1)}, 'closed'))   # 무릎이 꺾임
+    b = compose({'upper': (0, 2), 'head': (0, 1)}, 'closed'); BODY[len(BODY)] = (b, 'closed', None)
+    fr.append(ring(shear(b, 8))); fr.append(ring(shear(b, 4)))
+    flat = compose(drills({'skirtHem': (0, 0)}, [0, 0, 0, -1, -1, -2], [0, 0, 0, 1, 1, 2]), 'closed')
+    BODY[len(BODY)] = (flat, 'closed', None)
+    fr.append(ring(lying(flat, 3))); fr.append(ring(lying(flat, 1)))
+    flat2 = compose(drills({}, [0, 0, -1, -1, -2, -2], [0, 0, 1, 1, 2, 2]), 'closed'); BODY[len(BODY)] = (flat2, 'closed', None)
+    fr.append(ring(lying(flat2, 0))); fr.append(ring(lying(flat2, 0)))
+    return fr
+
+def operate():
+    hand = [(0, 0), (-1, 1), (0, 1), (-1, 0), (0, 1), (-1, 1)]
+    out = []
+    for t in range(6):
+        o = {'upper': (0, 1), 'head': (0, 1 if t else 0), 'hand': hand[t], 'bowL': (0, 1 if t in (1, 4) else 0), 'bowR': (0, 1 if t in (2, 5) else 0)}
+        o = drills(o, wave(t, 6, [0, 0, 0.5, 0.8, 1, 1], 0.6), wave(t, 6, [0, 0, 0.5, 0.8, 1, 1], 0.6, 1.5))
+        out.append(frame(o))
+    return out
+
+def fly():
+    out = []
+    for t in range(4):
+        o = {'all': (0, [-3, -4, -5, -4][t]), 'legsL': (0, -1), 'legsR': (0, -1),
+             'skirtHem': ([1, 0, -1, 0][t], 0), 'skirtMid': ([0, 1, 0, -1][t], 0), 'bowL': (0, [0, 1, 0, 0][t]), 'bowR': (0, [0, 0, 1, 0][t])}
+        L = [-int(round(0.35*k)) + v for k, v in enumerate(wave(t, 4, [0, 0, 0.5, 0.7, 1, 1], 0.8))]
+        R = [int(round(0.35*k)) + v for k, v in enumerate(wave(t, 4, [0, 0, 0.5, 0.7, 1, 1], 0.8, 1.5))]
+        out.append(frame(drills(o, L, R)))
+    return out
+
+def read():
+    out = []
+    specs = [(0, None, 0, 0), (1, None, 1, 0), (1, 'half', 2, 0), (1, 'half', 2, 1), (1, None, 2, 0)]
+    for hd, eyes, sc, dxh in specs:
+        img = frame({'head': (dxh, hd), 'hand': (0, 1 if sc else 0)}, eyes)
+        if sc: scroll(img, 36, 34 + sc)
+        out.append(img)
+    return out
+
+def spirit():
+    path = [((52, 36), 0), ((55, 27), 1), ((52, 15), 2), ((42, 4), 2), ((27, 3), 2), ((14, 13), 2),
+            ((14, 27), 2), ((24, 34), 2), ((34, 33), 2), ((35, 31), 3), ((35, 30), 3), ((35, 28), 4)]
+    look = [(1, 0), (1, 0), (1, 0), (0, 0), (-1, 0), (-1, 0), (-1, 0), (0, 0), (0, 1), (0, 1), (0, 1), (0, 0)]
+    out = []
+    for i, ((wx, wy), sz) in enumerate(path):
+        eyes = 'closed' if i in (9, 10) else None
+        o = {'head': look[i], 'hand': (0, -1) if i in (8, 9, 10) else (0, 0), 'bowL': (0, 1 if i in (4, 10) else 0), 'bowR': (0, 1 if i in (2, 10) else 0)}
+        o = drills(o, wave(i, 12, [0, 0, 0.4, 0.6, 0.8, 1], 0.6), wave(i, 12, [0, 0, 0.4, 0.6, 0.8, 1], 0.6, 1.4))
+        img = frame(o, eyes)
+        if 1 <= i <= 8:      # 지나온 자리에 남는 작은 빛
+            (px, py), _ = path[i - 1]; put(img, px, py, (120, 220, 130))
+        if sz == 0: put(img, wx, wy, (200, 255, 190))
+        elif sz == 1: sprite(img, WISP_S, WISPC, wx, wy)
+        elif sz == 2: sprite(img, WISP, WISPC, wx, wy)
+        elif sz == 3: sparkle(img, wx, wy, 2 if i == 9 else 1)
+        else:
+            for (dx, dy) in ((-7, -1), (7, -2), (-5, 4), (6, 4), (8, -6)): sprite(img, WISP_S, WISPC, wx + dx, wy + dy)
+        out.append(img)
+    return out
+
+def curtsy():
+    dip = [0, 1, 2, 3, 3, 3, 2, 1, 0, 0]
+    head = [0, 0, 1, 1, 1, 1, 1, 0, 0, 0]
+    eyes = [None, None, 'half', 'closed', 'closed', 'closed', 'half', None, None, None]
+    tip = [0, 0, 1, 1, 2, 1, 0, -1, 0, 0]
+    out = []
+    for t in range(10):
+        o = {'upper': (0, dip[t]), 'head': (0, head[t]), 'skirtHem': (0, -1 if dip[t] >= 3 else 0),
+             'bowL': (0, 1 if t in (3, 8) else 0), 'bowR': (0, 1 if t in (3, 8) else 0)}
+        ramp = [0, 0, 0, 1, 1, 1]
+        o = drills(o, [-tip[t]*ramp[k] for k in range(6)], [tip[t]*ramp[k] for k in range(6)])
+        out.append(frame(o, eyes[t]))
+    return out
+
+LAYOUT = [('idle', idle), ('run', walk), ('die', die), ('attack', attack), ('operate', operate), ('fly', fly),
+          ('read', read), ('spirit', spirit), ('curtsy', curtsy), ('stop', stop), ('blink', blink)]
+
+if __name__ == '__main__':
+    allf = []; index = {}
+    for name, fn in LAYOUT:
+        fr = fn(); index[name] = list(range(len(allf), len(allf) + len(fr))); allf += fr
+    s = np.zeros((F, F*len(allf), 4), np.uint8)
+    for i, f in enumerate(allf): s[:, i*F:(i+1)*F] = f
+    Image.fromarray(s).save('elementalist_hd.png')
+    import json; json.dump(index, open('index.json', 'w'))
+    print({k: (v[0], v[-1]) for k, v in index.items()}, 'total', len(allf))
+    # ───── 검사 ─────
+    problems = []
+    ref_face = BASE[FACE_BOX[1]:FACE_BOX[3], FACE_BOX[0]:FACE_BOX[2]].astype(int)
+    base_h = np.ptp(np.where(A0)[0]) + 1
+    for i, (b, eyes, off) in BODY.items():
+        al = b[..., 3] > 0
+        holes = (ndi.binary_fill_holes(al) & ~al).sum()
+        ncomp = ndi.label(al, np.ones((3, 3)))[1]
+        h = np.ptp(np.where(al)[0]) + 1
+        if holes: problems.append((i, 'holes', holes))
+        if ncomp != 1: problems.append((i, 'pieces', ncomp))
+        if h > base_h: problems.append((i, 'taller', h - base_h))
+        if eyes is None:
+            best = min(np.abs(b[FACE_BOX[1]+dy:FACE_BOX[3]+dy, FACE_BOX[0]+dx:FACE_BOX[2]+dx].astype(int) - ref_face).sum()
+                       for dy in range(-6, 6) for dx in range(-3, 4))
+            if best: problems.append((i, 'face changed', best))
+    print('checked', len(BODY), 'body frames; problems:', problems if problems else 'none')
