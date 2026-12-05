@@ -80,7 +80,7 @@ public class DevRemote extends Item {
 			@Override
 			protected void onSelect( int index ) {
 				Hero h = Dungeon.hero;
-				int to = index < 4 ? h.lvl + delta[index] : (index == 4 ? 1 : Hero.MAX_LEVEL);
+				int to = index < 4 ? h.lvl + delta[index] : (index == 4 ? 1 : Hero.maxLevel());
 				h.devSetLevel( to );
 				GLog.p( txt( "level_set", h.lvl, h.HT ) );
 				h.sprite.showStatus( com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite.POSITIVE, txt( "level_status", h.lvl ) );

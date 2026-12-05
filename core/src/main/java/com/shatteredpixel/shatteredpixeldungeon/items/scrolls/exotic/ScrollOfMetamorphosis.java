@@ -217,6 +217,7 @@ public class ScrollOfMetamorphosis extends ExoticScroll {
 				if (cls == HeroClass.ELEMENTALIST && Dungeon.hero.heroClass != HeroClass.ELEMENTALIST) continue;
 				if (cls == HeroClass.MAGIC_KNIGHT && Dungeon.hero.heroClass != HeroClass.MAGIC_KNIGHT) continue;
 				if (cls == HeroClass.TAMER && Dungeon.hero.heroClass != HeroClass.TAMER) continue; //테이머 특성은 캡슐이 있어야 쓸모 있음
+				if (cls == HeroClass.GAMBLER) continue; //도박사는 아직 도적 특성을 빌려 써서 겹침
 
 				ArrayList<LinkedHashMap<Talent, Integer>> clsTalents = new ArrayList<>();
 				Talent.initClassTalents(cls, clsTalents);

@@ -106,7 +106,9 @@ public enum HeroClass {
 	//모드: 마법 기사 - 레벨에 따라 자라는 에테르 점토를 같은 티어의 무기 모양으로 빚어 싸움 (전직·특성·갑옷 기술은 아직 전사의 것을 빌림)
 	MAGIC_KNIGHT( HeroSubClass.STARLIGHT_KNIGHT, HeroSubClass.FORM_KNIGHT, HeroSubClass.FLYING_BLADE ),
 	//모드: 테이머 - 쓰러뜨린 적을 테이밍 캡슐로 잡아 동료로 키움 (특성은 테이머 전용, 전직·갑옷 기술은 아직 전사의 것을 빌림)
-	TAMER( HeroSubClass.PACKMASTER, HeroSubClass.COMMANDER );
+	TAMER( HeroSubClass.PACKMASTER, HeroSubClass.COMMANDER ),
+	//모드: 도박사 - 타로 메이저 아르카나 22장 + 조커가 든 카드덱을 던져 싸움 (전직·갑옷 기술은 아직 도적의 것을 빌림)
+	GAMBLER( HeroSubClass.ASSASSIN, HeroSubClass.FREERUNNER );
 
 	private HeroSubClass[] subClasses;
 
@@ -182,6 +184,10 @@ public enum HeroClass {
 				initTamer( hero );
 				break;
 
+			case GAMBLER:
+				initGambler( hero );
+				break;
+
 		}
 
 		//모드: 실험 모드 - 테스터가 쓰던 아이템을 들고 시작
@@ -214,7 +220,7 @@ public enum HeroClass {
 				return Badges.Badge.MASTERY_DUELIST;
 			case CLERIC:
 				return Badges.Badge.MASTERY_CLERIC;
-			case COLLECTOR: case VAMPIRE: case ELEMENTALIST: case MAGIC_KNIGHT: case TAMER:
+			case COLLECTOR: case VAMPIRE: case ELEMENTALIST: case MAGIC_KNIGHT: case TAMER: case GAMBLER:
 				return null;
 		}
 		return null;
@@ -346,6 +352,19 @@ public enum HeroClass {
 		new ScrollOfLullaby().identify();
 	}
 
+	//도박사: 단검과 도박사의 카드덱(고유 유물)을 들고 시작
+	private static void initGambler( Hero hero ) {
+		(hero.belongings.weapon = new Dagger()).identify();
+
+		com.shatteredpixel.shatteredpixeldungeon.items.artifacts.GamblerDeck deck = new com.shatteredpixel.shatteredpixeldungeon.items.artifacts.GamblerDeck();
+		(hero.belongings.artifact = deck).identify();
+		hero.belongings.artifact.activate( hero );
+		Dungeon.quickslot.setSlot( 0, deck );
+
+		new ScrollOfRemoveCurse().identify();
+		new PotionOfMindVision().identify();
+	}
+
 	private static void initHuntress( Hero hero ) {
 
 		(hero.belongings.weapon = new Gloves()).identify();
@@ -447,7 +466,7 @@ public enum HeroClass {
 				return new ArmorAbility[]{new HeroicLeap(), new Shockwave(), new Endure()};
 			case MAGE:
 				return new ArmorAbility[]{new ElementalBlast(), new WildMagic(), new WarpBeacon()};
-			case ROGUE: case COLLECTOR:   //유물수집가 전용 갑옷 기술은 아직 없어 도적의 것을 빌림
+			case ROGUE: case COLLECTOR: case GAMBLER:   //유물수집가 전용 갑옷 기술은 아직 없어 도적의 것을 빌림
 				return new ArmorAbility[]{new SmokeBomb(), new DeathMark(), new ShadowClone()};
 			case VAMPIRE:
 				return new ArmorAbility[]{new com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.vampire.HeartPierce(),
@@ -493,6 +512,8 @@ public enum HeroClass {
 				return Assets.Sprites.MAGIC_KNIGHT;
 			case TAMER:
 				return Assets.Sprites.TAMER;
+			case GAMBLER:
+				return Assets.Sprites.GAMBLER;
 		}
 	}
 
@@ -503,6 +524,7 @@ public enum HeroClass {
 			case ELEMENTALIST: return Assets.Sprites.ELEMENTALIST;
 			case MAGIC_KNIGHT: return Assets.Sprites.MAGIC_KNIGHT;
 			case TAMER:     return Assets.Sprites.TAMER;
+			case GAMBLER:   return Assets.Sprites.GAMBLER;
 			default:        return null;
 		}
 	}
@@ -536,6 +558,8 @@ public enum HeroClass {
 				return Assets.Splashes.MAGIC_KNIGHT;
 			case TAMER:
 				return Assets.Splashes.TAMER;
+			case GAMBLER:
+				return Assets.Splashes.GAMBLER;
 		}
 	}
 	
@@ -556,7 +580,7 @@ public enum HeroClass {
 				return Badges.isUnlocked(Badges.Badge.UNLOCK_DUELIST);
 			case CLERIC:
 				return Badges.isUnlocked(Badges.Badge.UNLOCK_CLERIC);
-			case COLLECTOR: case VAMPIRE: case ELEMENTALIST: case MAGIC_KNIGHT: case TAMER:
+			case COLLECTOR: case VAMPIRE: case ELEMENTALIST: case MAGIC_KNIGHT: case TAMER: case GAMBLER:
 				return true;
 		}
 	}

@@ -112,7 +112,7 @@ abstract public class ClassArmor extends Armor {
 			case ELEMENTALIST:
 				classArmor = new ElementalistArmor();
 				break;
-			case ROGUE: case COLLECTOR:
+			case ROGUE: case COLLECTOR: case GAMBLER:
 				classArmor = new RogueArmor();
 				break;
 			case MAGE:

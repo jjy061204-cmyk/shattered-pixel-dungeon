@@ -493,6 +493,8 @@ public enum Icons {
 				return new ItemSprite(ItemSpriteSheet.ETHER_CLAY);
 			case TAMER:
 				return new ItemSprite(ItemSpriteSheet.TAMING_CAPSULE);
+			case GAMBLER:
+				return new ItemSprite(ItemSpriteSheet.GAMBLER_DECK);
 			default:
 				return null;
 		}

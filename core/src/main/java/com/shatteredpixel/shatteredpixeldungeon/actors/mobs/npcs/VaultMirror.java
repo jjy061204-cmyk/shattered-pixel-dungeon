@@ -94,6 +94,10 @@ public class VaultMirror extends NPC {
 					reward = new MagesStaff().upgrade(3).identify(false);
 					((MagesStaff)reward).enchant();
 					break;
+				case GAMBLER:
+					//모드: 도박사는 +8 카드덱 (충전 가득)
+					reward = new com.shatteredpixel.shatteredpixeldungeon.items.artifacts.GamblerDeck().upgrade(8).identify(false);
+					break;
 				case ROGUE: case COLLECTOR:
 					reward = new CloakOfShadows().upgrade(8).identify(false);
 					((CloakOfShadows) reward).directCharge(8);
@@ -144,7 +148,7 @@ public class VaultMirror extends NPC {
 							case MAGE:
 								sceneText += Messages.get(VaultMirror.class, "scene_mage");
 								break;
-							case ROGUE: case COLLECTOR:
+							case ROGUE: case COLLECTOR: case GAMBLER:
 								sceneText += Messages.get(VaultMirror.class, "scene_rogue");
 								break;
 							case HUNTRESS:

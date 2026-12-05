@@ -205,6 +205,17 @@ public class Hero extends Char {
 	}
 	
 	public static final int MAX_LEVEL = 30;
+	//모드: 25층에 닿으면 영웅 레벨 상한이 5 늘어남 (35), 늘어난 레벨에서 4티어 특성 점수 2
+	public static final int DEEP_BONUS_LEVELS = 5, DEEP_BONUS_DEPTH = 25;
+
+	public static int maxLevel(){
+		return MAX_LEVEL + (Statistics.deepestFloor >= DEEP_BONUS_DEPTH ? DEEP_BONUS_LEVELS : 0);
+	}
+
+	//레벨 33·35에 4티어 특성 점수 1씩
+	public int deepTalentPoints(){
+		return (lvl >= MAX_LEVEL + 3 ? 1 : 0) + (lvl >= MAX_LEVEL + 5 ? 1 : 0);
+	}
 
 	public static final int STARTING_STR = 10;
 	
@@ -261,7 +272,7 @@ public class Hero extends Char {
 	
 	//모드: 테스터 리모컨의 레벨 조정
 	public void devSetLevel( int newLvl ){
-		newLvl = Math.max( 1, Math.min( MAX_LEVEL, newLvl ) );
+		newLvl = Math.max( 1, Math.min( maxLevel(), newLvl ) );
 		int diff = newLvl - lvl;
 		if (diff == 0) return;
 		lvl = newLvl;
@@ -432,12 +443,13 @@ public class Hero extends Char {
 				|| (tier == 3 && subClass == HeroSubClass.NONE)
 				|| (tier == 4 && armorAbility == null)) {
 			return 0;
-		} else if (buff(PotionOfDivineInspiration.DivineInspirationTracker.class) != null
-					&& buff(PotionOfDivineInspiration.DivineInspirationTracker.class).isBoosted(tier)) {
-			return 2;
-		} else {
-			return 0;
 		}
+		int bonus = tier == 4 ? deepTalentPoints() : 0;
+		if (buff(PotionOfDivineInspiration.DivineInspirationTracker.class) != null
+					&& buff(PotionOfDivineInspiration.DivineInspirationTracker.class).isBoosted(tier)) {
+			bonus += 2;
+		}
+		return bonus;
 	}
 	
 	public String className() {
@@ -2234,7 +2246,7 @@ public class Hero extends Char {
 				buff(Talent.WandPreservationCounter.class).detach();
 			}
 
-			if (lvl < MAX_LEVEL) {
+			if (lvl < maxLevel()) {
 				lvl++;
 				levelUp = true;
 				
@@ -2270,7 +2282,7 @@ public class Hero extends Char {
 				GLog.p( Messages.get(this, heroClass == HeroClass.VAMPIRE ? "new_level_vampire" : "new_level") );
 				sprite.showStatus( CharSprite.POSITIVE, Messages.get(Hero.class, "level_up") );
 				Sample.INSTANCE.play( Assets.Sounds.LEVELUP );
-				if (lvl < Talent.tierLevelThresholds[Talent.MAX_TALENT_TIERS+1]){
+				if (lvl < Talent.tierLevelThresholds[Talent.MAX_TALENT_TIERS+1] || lvl == MAX_LEVEL + 3 || lvl == MAX_LEVEL + 5){
 					GLog.newLine();
 					GLog.p( Messages.get(this, "new_talent") );
 					StatusPane.talentBlink = 10f;
