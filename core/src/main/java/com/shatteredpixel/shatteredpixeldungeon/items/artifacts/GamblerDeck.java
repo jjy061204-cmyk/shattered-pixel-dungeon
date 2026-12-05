@@ -14,6 +14,7 @@ import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Adrenaline;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ArcanaBuff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ArtifactRecharge;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Barkskin;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Barrier;
@@ -156,7 +157,7 @@ public class GamblerDeck extends Artifact {
 	public int cardDamage( Hero hero ){
 		int lvl = hero.lvl;
 		int dmg = Random.NormalIntRange( 1 + lvl / 2, 4 + lvl );
-		return Math.round( dmg * (1f + 0.06f * level()) );
+		return Math.round( dmg * (1f + 0.06f * level()) * ArcanaBuff.cardDamageMult( hero ) );
 	}
 
 	//다시 차는 데 드는 턴: 8턴에 1장, 덱 단계마다 0.4턴씩 빨라짐 (최대 +10: 4턴)
@@ -171,7 +172,7 @@ public class GamblerDeck extends Artifact {
 			final Hero hero = Dungeon.hero;
 			if (charge < 1) return;
 			final Card card = Random.element( Card.values() );
-			charge--;
+			if (!ArcanaBuff.freeCard( hero )) charge--;
 			gainExp();
 			Invisibility.dispel();
 			Sample.INSTANCE.play( Assets.Sounds.MISS, 1f, 1.3f );
@@ -334,55 +335,60 @@ public class GamblerDeck extends Artifact {
 		if (t.isAlive()) artifactProc( t, visiblyUpgraded(), 1 );
 	}
 
-	//── 자신에게 던진 카드 ──
+	//── 자신에게 쓴 카드: 카드마다 전용 버프 (ArcanaBuff) ──
 	private void selfEffect( Hero hero, Card card ){
 		int ht = hero.HT;
 		switch (card){
-			case FOOL:      Buff.prolong( hero, Levitation.class, 10f ); break;
-			case MAGICIAN:  Buff.affect( hero, Recharging.class, 8f ); break;
-			case HIGH_PRIESTESS: Buff.affect( hero, MindVision.class, 15f ); Dungeon.observe(); break;
-			case EMPRESS:   heal( hero, Math.round( ht * 0.2f ) ); break;
-			case EMPEROR:   Buff.affect( hero, Barrier.class ).setShield( Math.round( ht * 0.15f ) ); break;
-			case HIEROPHANT:Buff.prolong( hero, Bless.class, 15f ); break;
-			case LOVERS:    heal( hero, Math.round( ht * 0.1f ) ); Buff.affect( hero, Barrier.class ).incShield( Math.round( ht * 0.1f ) ); break;
-			case CHARIOT:   Buff.prolong( hero, Haste.class, 6f ); break;
-			case STRENGTH:  Buff.prolong( hero, Adrenaline.class, 10f ); break;
-			case HERMIT:    Buff.affect( hero, Invisibility.class, 10f ); break;
+			case FOOL:      ArcanaBuff.give( hero, ArcanaBuff.Fool.class ); break;
+			case MAGICIAN:  ArcanaBuff.give( hero, ArcanaBuff.Magician.class ); break;
+			case HIGH_PRIESTESS: ArcanaBuff.give( hero, ArcanaBuff.HighPriestess.class ); Buff.prolong( hero, MindVision.class, 2f ); Dungeon.observe(); break;
+			case EMPRESS:   ArcanaBuff.give( hero, ArcanaBuff.Empress.class ); break;
+			case EMPEROR:   ArcanaBuff.give( hero, ArcanaBuff.Emperor.class ); break;
+			case HIEROPHANT:ArcanaBuff.give( hero, ArcanaBuff.Hierophant.class ); break;
+			case LOVERS:    ArcanaBuff.give( hero, ArcanaBuff.Lovers.class ); break;
+			case CHARIOT:   ArcanaBuff.give( hero, ArcanaBuff.Chariot.class ); break;
+			case STRENGTH:  ArcanaBuff.give( hero, ArcanaBuff.Strength.class ); break;
+			case HERMIT:    ArcanaBuff.give( hero, ArcanaBuff.Hermit.class ); break;
 			case WHEEL:
 				for (int i = 0; i < 2; i++){ Card c = randomPlain(); showCard( hero, c ); selfEffect( hero, c ); }
 				break;
-			case JUSTICE:   PotionOfCleansing.cleanse( hero ); break;
-			case HANGED_MAN:Buff.affect( hero, Barkskin.class ).set( 2 + hero.lvl / 2, 8 ); break;
-			case DEATH:     //죽음: 곁의 모든 적에게 그림자 피해
+			case JUSTICE:   ArcanaBuff.give( hero, ArcanaBuff.Justice.class ); break;
+			case HANGED_MAN:ArcanaBuff.give( hero, ArcanaBuff.HangedMan.class ); break;
+			case DEATH:     //죽음: 곁의 적에게 그림자 피해 + 처형의 낫
 				for (int n : PathFinder.NEIGHBOURS8){
 					Char o = Actor.findChar( hero.pos + n );
 					if (o != null && o.alignment == Char.Alignment.ENEMY){ hurt( hero, o, 0.8f ); o.sprite.emitter().burst( ShadowParticle.UP, 5 ); }
 				}
+				ArcanaBuff.give( hero, ArcanaBuff.Death.class );
 				break;
-			case TEMPERANCE:Buff.affect( hero, Healing.class ).setHeal( Math.round( ht * 0.25f ), 0f, 2 ); break;
-			case DEVIL:     //악마의 거래: 생명력 15%를 내고 카드 3장
+			case TEMPERANCE:ArcanaBuff.give( hero, ArcanaBuff.Temperance.class ); break;
+			case DEVIL:     //악마의 계약: 생명력 15%를 내고 카드 3장 + 계약
 				selfCost( hero, 0.15f );
 				charge = Math.min( chargeCap, charge + 3 );
+				ArcanaBuff.give( hero, ArcanaBuff.Devil.class );
 				break;
-			case TOWER:     //탑: 곁의 적을 2턴 기절
+			case TOWER:     //탑: 곁의 적을 2턴 기절 + 번개 사슬
 				for (int n : PathFinder.NEIGHBOURS8){
 					Char o = Actor.findChar( hero.pos + n );
 					if (o != null && o.alignment == Char.Alignment.ENEMY) Buff.prolong( o, Paralysis.class, 2f );
 				}
 				Sample.INSTANCE.play( Assets.Sounds.LIGHTNING );
+				ArcanaBuff.give( hero, ArcanaBuff.Tower.class );
 				break;
-			case STAR:      Buff.affect( hero, ArtifactRecharge.class ).set( 10 ); break;
-			case MOON:      Buff.affect( hero, Shadows.class ).prolong(); break;
-			case SUN:       heal( hero, Math.round( ht * 0.1f ) ); Buff.affect( hero, Light.class, 50f ); Buff.detach( hero, Blindness.class ); break;
-			case JUDGEMENT: Buff.affect( hero, Barrier.class ).incShield( Math.round( ht * 0.25f ) ); break;
-			case WORLD:     heal( hero, Math.round( ht * 0.1f ) ); Buff.prolong( hero, Haste.class, 4f ); Buff.prolong( hero, Bless.class, 8f ); break;
+			case STAR:      ArcanaBuff.give( hero, ArcanaBuff.Star.class ); break;
+			case MOON:      ArcanaBuff.give( hero, ArcanaBuff.Moon.class ); break;
+			case SUN:       ArcanaBuff.give( hero, ArcanaBuff.Sun.class ); Buff.detach( hero, Blindness.class ); break;
+			case JUDGEMENT: ArcanaBuff.give( hero, ArcanaBuff.Judgement.class ); break;
+			case WORLD:     ArcanaBuff.give( hero, ArcanaBuff.World.class ); break;
 			case JOKER:     //조커: 반반 도박
 				if (Random.Int( 2 ) == 0){
 					heal( hero, Math.round( ht * 0.25f ) );
 					charge = Math.min( chargeCap, charge + 2 );
+					ArcanaBuff.give( hero, ArcanaBuff.Jackpot.class );
 					hero.sprite.showStatus( CharSprite.POSITIVE, Messages.get( this, "jackpot" ) );
 				} else {
 					selfCost( hero, 0.1f );
+					ArcanaBuff.give( hero, ArcanaBuff.Bust.class );
 					hero.sprite.showStatus( CharSprite.NEGATIVE, Messages.get( this, "bust" ) );
 				}
 				break;
@@ -447,7 +453,7 @@ public class GamblerDeck extends Artifact {
 		@Override
 		public boolean act() {
 			if (charge < chargeCap && !cursed && target.buff( MagicImmune.class ) == null && Regeneration.regenOn()){
-				partialCharge += RingOfEnergy.artifactChargeMultiplier( target ) / turnsPerCharge();
+				partialCharge += RingOfEnergy.artifactChargeMultiplier( target ) * ArcanaBuff.deckRechargeMult( target ) / turnsPerCharge();
 				while (partialCharge >= 1f && charge < chargeCap){
 					partialCharge--;
 					charge++;

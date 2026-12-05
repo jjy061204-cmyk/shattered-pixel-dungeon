@@ -607,6 +607,8 @@ public class Hero extends Char {
 		if (buff(Talent.FormAdaptation.class) != null){
 			accuracy *= Talent.FormAdaptation.BONUS;
 		}
+		//모드: 도박사의 아르카나 버프
+		accuracy *= com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ArcanaBuff.accuracyMult( this );
 		
 		if (!RingOfForce.fightingUnarmed(this)) {
 			return Math.max(1, Math.round(attackSkill * accuracy * wep.accuracyFactor( this, target )));
@@ -652,6 +654,8 @@ public class Hero extends Char {
 		if (buff(Talent.FormAdaptation.class) != null){
 			evasion *= Talent.FormAdaptation.BONUS;
 		}
+		//모드: 도박사의 아르카나 버프
+		evasion *= com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ArcanaBuff.evasionMult( this );
 		
 		if (paralysed > 0) {
 			evasion /= 2;
@@ -760,6 +764,9 @@ public class Hero extends Char {
 			dmg = Math.round(dmg * (1.025f + .025f*pointsInTalent(Talent.WEAPON_RECHARGING)));
 		}
 
+		//모드: 도박사의 아르카나 버프
+		dmg = Math.round( dmg * com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ArcanaBuff.damageMult( this ) );
+
 		if (dmg < 0) dmg = 0;
 		return dmg;
 	}
@@ -781,6 +788,7 @@ public class Hero extends Char {
 		speed *= RingOfHaste.speedMultiplier(this);
 		speed *= CollectorBonus.speedMultiplier(this);
 		speed *= com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.vampire.CrimsonCrown.speedMultiplier(this);
+		speed *= com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ArcanaBuff.speedMult(this);
 		
 		if (belongings.armor() != null) {
 			speed = belongings.armor().speedFactor(this, speed);
@@ -1648,6 +1656,8 @@ public class Hero extends Char {
 	@Override
 	public int attackProc( final Char enemy, int damage ) {
 		damage = super.attackProc( enemy, damage );
+		//모드: 도박사의 아르카나 버프 (흡혈·처형·불붙임·번개 사슬)
+		com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ArcanaBuff.onHeroHit( this, enemy, damage );
 
 		//모드: 수호의 반지 - 융합한 속성의 타격 효과
 
@@ -1747,6 +1757,8 @@ public class Hero extends Char {
 		if (rockArmor != null) {
 			damage = rockArmor.absorb(damage);
 		}
+		//모드: 도박사의 정의 (받은 근접 피해의 절반을 되돌려 줌)
+		com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ArcanaBuff.onHeroDefended( this, enemy, damage );
 		
 		return super.defenseProc( enemy, damage );
 	}
@@ -1786,6 +1798,8 @@ public class Hero extends Char {
 		//모드: 진조의 왕관 - 받는 피해 25% 감소
 		dmg = com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.vampire.CrimsonCrown.reduceDamage( this, dmg );
 		dmg = com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.vampire.UndyingBlood.reduceDamage( this, dmg );
+		//모드: 도박사의 아르카나 버프 (황제·매달린 남자·악마·세계)
+		if (dmg > 0) dmg = Math.max( 1, Math.round( dmg * com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ArcanaBuff.takenMult( this ) ) );
 
 		//regular damage interrupt, triggers on any damage except specific mild DOT effects
 		// unless the player recently hit 'continue moving', in which case this is ignored
@@ -2366,6 +2380,10 @@ public class Hero extends Char {
 
 		//모드: 불멸의 피가 이어지는 동안 쓰러지면 되살아남
 		if (com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.vampire.UndyingBlood.tryRevive( this )){
+			return;
+		}
+		//모드: 도박사의 심판 카드
+		if (com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ArcanaBuff.tryRevive( this )){
 			return;
 		}
 		//모드: 불완전한 생명의 정령이 깃든 갑옷이 남은 힘을 모두 써서 되살림

@@ -1354,6 +1354,8 @@ public abstract class Char extends Actor {
 		float stealth = 0;
 
 		stealth += Obfuscation.stealthBoost(this, glyphLevel(Obfuscation.class));
+		//모드: 도박사의 은둔자 카드
+		stealth += com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ArcanaBuff.stealthBonus(this);
 
 		return stealth;
 	}
