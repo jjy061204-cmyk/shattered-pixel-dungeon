@@ -597,10 +597,14 @@ def draw(P):
         q2=hT(33.8+(38.0-33.8)*t,11.75)
         if t>0.15: cv.put(hp(q2[0]),hp(q2[1]),CY[max(0,min(5,vis))] if vis>0 else VM[1],glow=vis>1)
     fh=poly([hT(32.0,7.2),hT(35.6,6.8),hT(35.8,8.6),hT(32.4,8.9)]); mpart(fh,'ar',6,grad=1.0,seed=100)
-    v1=poly([hT(32.6,7.8),hT(34.6,8.8),hT(27.6,2.2),hT(26.4,1.6),hT(27.0,1.2)]); v1m=mpart(v1,'sv',5,grad=1.8,seed=102)
-    v2=poly([hT(33.4,8.8),hT(35.4,7.8),hT(41.0,1.2),hT(41.8,1.4),hT(41.4,2.4)]); v2m=mpart(v2,'sv',5,grad=1.8,seed=103)
-    fline(hT(33.4,8.0),hT(27.2,1.8),SV[6],only=v1m); fline(hT(34.4,8.2),hT(41.2,1.6),SV[6],only=v2m)
-    for tip in (hT(26.8,1.4),hT(41.6,1.4)): pip(tip,EN[4],True,2)
+    # 머리 장식: 기계 V자 뿔 대신, 투구에서 뒤로 비스듬히 자라난 차원 수정 셋 (길이·각이 제각각)
+    for (b0,b1,mid,tip,base_,sd) in (((31.0,8.7),(32.4,8.1),(28.6,6.0),(26.8,4.4),2,104),
+                                      ((32.4,8.0),(34.2,7.6),(30.6,4.4),(29.0,0.9),3,102),
+                                      ((34.4,7.7),(35.6,8.1),(36.2,5.4),(36.0,3.2),2,103)):
+        cm=mpart(poly([hT(*b0),hT(*mid),hT(*tip),hT(mid[0]+1.1,mid[1]+0.5),hT(*b1)]),'en',base_,grad=1.6,seed=sd,sep=False)
+        fline(hT(*b0),hT(*mid),EN[5],True,only=cm); fline(hT(*mid),hT(*tip),WHITE,True,only=cm)
+        fline(hT((b0[0]+b1[0])/2,(b0[1]+b1[1])/2+0.2),hT(mid[0]+0.5,mid[1]+0.3),EN[1],only=cm)
+        pip(hT(*tip),EN[5],True,1)
     pip(hT(33.9,7.9),EY[4],True,2); fput(hT(33.6,7.6),EY[5],True)
     fput(hT(30.3,11.4),EN[4],True); fput(hT(30.3,12.0),EN[3],True)
     ANCH['head']=hT(33.2,6.8)
