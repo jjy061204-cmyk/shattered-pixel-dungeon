@@ -66,6 +66,10 @@ import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
 import com.watabou.noosa.audio.Sample;
 import com.watabou.utils.Bundle;
 import com.watabou.utils.Callback;
+import com.watabou.utils.PointF;
+import com.shatteredpixel.shatteredpixeldungeon.effects.CardFX;
+import com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonTilemap;
+import com.shatteredpixel.shatteredpixeldungeon.windows.WndDeckCards;
 import com.watabou.utils.PathFinder;
 import com.watabou.utils.Random;
 
@@ -78,6 +82,7 @@ import java.util.ArrayList;
 public class GamblerDeck extends Artifact {
 
 	public static final String AC_DRAW = "DRAW";
+	public static final String AC_CARDS = "CARDS";
 
 	public static final int BASE_CAP = 5;
 
@@ -106,6 +111,13 @@ public class GamblerDeck extends Artifact {
 		public String title(){ return Messages.get( GamblerDeck.class, "card_" + name().toLowerCase() ); }
 		public String enemyDesc(){ return Messages.get( GamblerDeck.class, "card_" + name().toLowerCase() + "_enemy" ); }
 		public String selfDesc(){ return Messages.get( GamblerDeck.class, "card_" + name().toLowerCase() + "_self" ); }
+		//맞을 때 화면이 흔들리는 센 카드
+		public boolean strong(){
+			switch (this){
+				case MAGICIAN: case STRENGTH: case JUSTICE: case DEATH: case TOWER: case STAR: case WORLD: case JOKER: return true;
+				default: return false;
+			}
+		}
 		//카드 이름이 머리 위에 뜰 때의 색
 		public int color(){
 			switch (this){
@@ -129,12 +141,17 @@ public class GamblerDeck extends Artifact {
 	public ArrayList<String> actions( Hero hero ) {
 		ArrayList<String> actions = super.actions( hero );
 		if (isEquipped( hero ) && !cursed && hero.buff( MagicImmune.class ) == null) actions.add( AC_DRAW );
+		actions.add( AC_CARDS );
 		return actions;
 	}
 
 	@Override
 	public void execute( Hero hero, String action ) {
 		super.execute( hero, action );
+		if (action.equals( AC_CARDS )){
+			GameScene.show( new WndDeckCards( this ) );
+			return;
+		}
 		if (hero.buff( MagicImmune.class ) != null) return;
 		if (action.equals( AC_DRAW )){
 			if (!isEquipped( hero )) GLog.i( Messages.get( Artifact.class, "need_to_equip" ) );
@@ -179,6 +196,7 @@ public class GamblerDeck extends Artifact {
 			if (cell == hero.pos){
 				hero.sprite.operate( hero.pos );
 				showCard( hero, card );
+				CardFX.onSelf( hero.sprite, card.color() );
 				selfEffect( hero, card );
 				updateQuickslot();
 				hero.spendAndNext( 1f );
@@ -189,10 +207,14 @@ public class GamblerDeck extends Artifact {
 			hero.sprite.zap( dest );
 			hero.busy();
 			showCard( hero, card );
-			((MissileSprite) hero.sprite.parent.recycle( MissileSprite.class )).reset( hero.sprite, dest, new ThrownCard(), new Callback() {
+			final MissileSprite missile = (MissileSprite) hero.sprite.parent.recycle( MissileSprite.class );
+			missile.reset( hero.sprite, dest, new ThrownCard(), new Callback() {
 				@Override
 				public void call() {
 					Char target = Actor.findChar( dest );
+					PointF at = (target != null && target.sprite != null) ? target.sprite.center()
+							: DungeonTilemap.raisedTileCenterToWorld( dest );
+					CardFX.onHit( hero.sprite.parent, at, card.color(), card.strong() && target != null );
 					if (target != null && target != hero){
 						enemyEffect( hero, target, card, path );
 					} else {
@@ -202,6 +224,7 @@ public class GamblerDeck extends Artifact {
 					hero.spendAndNext( 1f );
 				}
 			} );
+			CardFX.onThrow( hero.sprite, missile, card.color() );
 		}
 
 		@Override
@@ -426,11 +449,7 @@ public class GamblerDeck extends Artifact {
 			d += "\n\n" + Messages.get( this, "stats", 1 + Dungeon.hero.lvl / 2, 4 + Dungeon.hero.lvl,
 					Math.round( 6 * level() ), Messages.decimalFormat( "#.#", turnsPerCharge() ) );
 		}
-		StringBuilder sb = new StringBuilder();
-		for (Card c : Card.values()){
-			sb.append( "\n_" ).append( c.title() ).append( "_: " ).append( c.enemyDesc() ).append( " / " ).append( c.selfDesc() );
-		}
-		return d + "\n\n" + Messages.get( this, "cards_title" ) + sb;
+		return d + "\n\n" + Messages.get( this, "cards_hint" );
 	}
 
 	@Override
