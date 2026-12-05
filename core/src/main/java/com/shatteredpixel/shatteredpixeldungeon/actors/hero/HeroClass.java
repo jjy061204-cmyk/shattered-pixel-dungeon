@@ -534,8 +534,18 @@ public enum HeroClass {
 	}
 
 	//모드: 세밀한 도트 영웅을 그릴 때 곱하는 크기. 마법 기사는 64칸 안에 그린 몸(49칸)이 뱀파이어(57칸)보다 작아서 키를 맞춰 키움
+	//도박사는 128칸 도트라 절반으로 줄여서 다른 영웅과 같은 크기
 	public float hdScale(){
-		return this == MAGIC_KNIGHT ? 57f / 49f : 1f;
+		switch (this){
+			case MAGIC_KNIGHT: return 57f / 49f;
+			case GAMBLER:      return 64f / hdFrame();
+			default:           return 1f;
+		}
+	}
+
+	//모드: 세밀한 도트 영웅 시트의 한 프레임 크기 (정사각형). 도박사만 128칸, 나머지는 64칸
+	public int hdFrame(){
+		return this == GAMBLER ? 128 : 64;
 	}
 
 	public String splashArt(){

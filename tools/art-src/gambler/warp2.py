@@ -84,7 +84,8 @@ if __name__ == '__main__':
     print('ok', (e[..., 3] > 0).sum())
 
 # ── 칸마다 '가장 많은 대표색'으로 줄이는 판 (중간색으로 뭉개지거나 점이 튀지 않게) ──
-def build_mode(K=22, accent=0.3):
+def build_mode(K=22, accent=0.3, N=64, mean=False):
+    st = 64 / N   # 출력 한 칸의 크기(64칸 기준 좌표)
     rgbI = Image.new('RGB', (W0, H0), (0, 0, 0))
     rgbI.paste(Image.fromarray(SRC.astype(np.uint8)), mask=Image.fromarray((A * 255).astype(np.uint8)))
     q = rgbI.quantize(K, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
@@ -93,7 +94,7 @@ def build_mode(K=22, accent=0.3):
     LUM = PAL @ np.array([0.3, 0.59, 0.11])
     SATR = PAL.max(1) - PAL.min(1)
     ACC = (LUM > 120) | (SATR > 70)                 # 금테·흰 주름·밝은 초록·피부 = 강조색
-    out = np.zeros((64, 64, 4), np.uint8); parts = np.full((64, 64), '', object)
+    out = np.zeros((N, N, 4), np.uint8); parts = np.full((N, N), '', object)
     S1 = 1
     def rng(lo, hi, n):
         a = int(np.clip(np.floor(min(lo, hi)), 0, n)); b = int(np.clip(np.ceil(max(lo, hi)), 0, n))
@@ -101,19 +102,21 @@ def build_mode(K=22, accent=0.3):
     spec = []
     # 위와 같은 좌표 함수를 S=1로
     def xm_body(ox, oy):
-        s = bsx(oy + 0.5); return (CXB + inv_body(ox - 32, s), CXB + inv_body(ox + 1 - 32, s))
-    def ym_body(oy): return None if oy + 1 < 27.5 else (by(oy), by(oy + 1))
-    def xm_head(ox, oy): s = hxs(oy + 0.5); return (CXH + (ox - 32) / s, CXH + (ox + 1 - 32) / s)
-    def ym_head(oy): return None if oy > 28 else (hy(oy), hy(oy + 1))
-    def xm_hand(ox, oy): return (HMID + (ox - HAX) / SC, HMID + (ox + 1 - HAX) / SC)
-    def ym_hand(oy): return (HANDBOX[3] - (oy + 1 - HAY) / SC, HANDBOX[3] - (oy - HAY) / SC)
+        s = bsx(oy + st / 2); return (CXB + inv_body(ox - 32, s), CXB + inv_body(ox + st - 32, s))
+    def ym_body(oy): return None if oy + st < 27.5 else (by(oy), by(oy + st))
+    def xm_head(ox, oy): s = hxs(oy + st / 2); return (CXH + (ox - 32) / s, CXH + (ox + st - 32) / s)
+    def ym_head(oy): return None if oy > 28 else (hy(oy), hy(oy + st))
+    def xm_hand(ox, oy): return (HMID + (ox - HAX) / SC, HMID + (ox + st - HAX) / SC)
+    def ym_hand(oy): return (HANDBOX[3] - (oy + st - HAY) / SC, HANDBOX[3] - (oy - HAY) / SC)
     for name, mask, xm, ym in (('body', BODY, xm_body, ym_body), ('head', HEAD, xm_head, ym_head), ('hand', HAND, xm_hand, ym_hand)):
         M = mask & (A > 0.5)
-        for oy in range(64):
+        for jy in range(N):
+            oy = jy * st
             yr = ym(oy)
             if yr is None: continue
             y0, y1 = rng(yr[0], yr[1], H0)
-            for ox in range(64):
+            for jx in range(N):
+                ox = jx * st
                 xr = xm(ox, oy)
                 if max(xr) <= 0 or min(xr) >= W0 or max(yr) <= 0 or min(yr) >= H0: continue
                 x0, x1 = rng(xr[0], xr[1], W0)
@@ -125,5 +128,10 @@ def build_mode(K=22, accent=0.3):
                 if not ACC[k]:
                     ca = np.where(ACC, cnt, 0)
                     if ca.max() >= accent * cnt.sum(): k = int(ca.argmax())
-                out[oy, ox, :3] = PAL[k]; out[oy, ox, 3] = 255; parts[oy, ox] = name
+                if mean:   # 이긴 대표색에 속한 원본 점들의 평균색 (색이 탁해지지 않게)
+                    sel = (IDX[y0:y1, x0:x1] == k) & m
+                    out[jy, jx, :3] = SRC[y0:y1, x0:x1, :3][sel].mean(0)
+                else:
+                    out[jy, jx, :3] = PAL[k]
+                out[jy, jx, 3] = 255; parts[jy, jx] = name
     return out, parts

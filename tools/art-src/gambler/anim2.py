@@ -1,26 +1,34 @@
-# 도박사 동작 (2판 자세, 3판 밑그림 draw3.py): 밑그림(머리 작게, 팔을 내리고 카드를 허리 옆에 쥔 선 자세)을 부위별로 '정수 칸'만 옮겨 만듦
+# 도박사 동작 2판: base2.py 밑그림(머리 작게, 팔을 내리고 카드를 허리 옆에 쥔 선 자세)을 부위별로 '정수 칸'만 옮겨 만듦
 # 프레임 순서·개수는 1판(anim.py)과 같아서 HeroSprite 코드는 그대로
 import math, json
 import numpy as np
 from PIL import Image
 from scipy import ndimage as ndi
 F = 64
-BASE = np.load('base64c.npy')
-P0 = np.load('parts64c.npy', allow_pickle=True)
+BASE = np.load('base64b.npy')
+P0 = np.load('parts64b.npy', allow_pickle=True)
 A0 = BASE[..., 3] > 0
 YY, XX = np.mgrid[0:F, 0:F]
 PALS = {
     'gold': [(150, 110, 46), (214, 172, 82), (250, 226, 150), (255, 244, 200)],
     'green': [(20, 56, 32), (38, 98, 48), (84, 170, 80), (150, 220, 110)],
-    'card': [(64, 46, 40), (204, 194, 172), (240, 234, 216), (255, 250, 236)],   # 손에 쥔 트럼프 카드와 같은 크림색
+    'card': [(150, 110, 46), (54, 86, 54), (214, 172, 82), (250, 226, 150)],
 }
 CARDBOX = (XX >= 37) & (XX <= 48) & (YY >= 43) & (YY <= 52)
-PART = np.where(P0 == '', 'torso', P0).astype(object)   # draw3.py가 부위 이름을 직접 붙여 둠
+PART = np.full((F, F), 'torso', object)
+PART[P0 == 'head'] = 'head'
+PART[P0 == 'hand'] = 'hand'
+body = (PART == 'torso')
+PART[body & (YY >= 50) & (XX >= 26) & (XX <= 32)] = 'legL'
+PART[body & (YY >= 50) & (XX >= 33) & (XX <= 38)] = 'legR'
+PART[body & (YY >= 44) & (XX < 26) & (PART == 'torso')] = 'coatL'
+PART[body & (YY >= 44) & (XX >= 39) & (PART == 'torso')] = 'coatR'
+PART[body & (YY >= 30) & (YY < 46) & (XX < 19) & (PART == 'torso')] = 'hairb'
 ORDER = ['hairb', 'coatL', 'coatR', 'legL', 'legR', 'torso', 'armL', 'head', 'hand']
 LAYERS = {n: A0 & (PART == n) for n in ORDER}
 assert sum(m.sum() for m in LAYERS.values()) == A0.sum(), '부위가 빠짐'
 UPPER = {'torso', 'head', 'hand', 'armL', 'hairb'}
-CARDZONE = LAYERS['hand'] & CARDBOX & (YY >= 45)
+CARDZONE = LAYERS['hand'] & CARDBOX & (YY >= 44)
 NOZ = np.zeros((F, F), bool)
 SKIN = tuple(int(v) for v in BASE[25, 33, :3]); LASH = (20, 14, 24)
 def eyes(img, state):
@@ -31,8 +39,8 @@ def eyes(img, state):
             for y in (22, 23): o[y, x, :3] = SKIN
         if state == 'half':
             for x in range(x0, x0 + 3): o[22, x, :3] = LASH; o[23, x, :3] = (30, 112, 60)
-        else:   # 감은 눈: 위 속눈썹을 걷고 한 줄로 (바깥 끝 한 칸만 남겨 살짝 휘게)
-            for x in range(x0, x0 + 3): o[21, x, :3] = SKIN; o[22, x, :3] = LASH
+        else:
+            for x in range(x0, x0 + 3): o[23, x, :3] = LASH
     return o
 RING = (16, 10, 18)
 def ring(a):
@@ -72,7 +80,7 @@ def card(img, cx, cy, flip=0):
         for i in range(3):
             edge = i in (0, 2) or j in (0, 4)
             put(img, cx - 1 + i, cy - 2 + j, CARD[0] if edge else (GR[1] if flip == 2 else CARD[2]))
-    put(img, cx, cy, (198, 40, 48) if flip != 2 else GOLD[2])
+    put(img, cx, cy, GR[2] if flip != 2 else GOLD[2])
 def spark(img, cx, cy, r=2, c=None):
     c = c or GOLD[3]
     put(img, cx, cy, (255, 255, 255))
