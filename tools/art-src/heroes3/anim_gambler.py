@@ -2,7 +2,7 @@
 import math, sys
 import numpy as np
 sys.path.insert(0, '/home/claude/work/heroes3')
-from hanim import Rig, put, spark, F, XX, YY, idle2, run2, stop2, run_spd, SPD_BODY, run_v7, run_v8, stop_v8
+from hanim import Rig, put, spark, F, XX, YY, idle2, run2, stop2, run_spd, SPD_BODY, run_v7, run_v8, stop_v8, walk_rig, run_v9
 import hanim
 hanim.RING = (10, 20, 16)   # 바깥 테두리도 퍼스널 컬러가 도는 검정
 import make3
@@ -65,8 +65,9 @@ def scroll(o, w):
 if __name__ == '__main__':
     IDLE, OFFS = idle2(R, hairL=('hairL0', 'hairL1', 'hairL2'), hairR=('hairR0', 'hairR1'))
     BLINK = R.blink(OFFS[5])
-    # 걸음: 정령사처럼 몸 전체가 통통 이동, 머리·모자 리본이 차례로 늦게, 긴 머리는 뒤로 살짝 날리며 흔들림, 카드 손도 한 박자 늦게
-    RUN = run_v8(R, hairL=('hairL0', 'hairL1', 'hairL2'), hairR=('hairR0', 'hairR1'), bows=('ribbon',), lag=('hand',))
+    # 걸음: 정령사처럼 몸 전체가 통통 이동하며 발을 번갈아 내딛고, 머리·모자 리본이 차례로 늦게, 긴 머리는 뒤로 살짝 날리며 흔들림, 카드 손도 한 박자 늦게
+    RW = walk_rig(R, (YY >= 56) & (XX >= 23) & (XX <= 29), (YY >= 56) & (XX >= 30) & (XX <= 37))
+    RUN = run_v9(RW, R, hairL=('hairL0', 'hairL1', 'hairL2'), hairR=('hairR0', 'hairR1'), bows=('ribbon',), lag=('hand',), top=int(np.where(A0)[0].min()))
     STOP = stop_v8(R, hairL=('hairL0', 'hairL1', 'hairL2'), hairR=('hairR0', 'hairR1'), bows=('ribbon',))
     # 공격: 카드 손을 뒤로 젖혔다가 앞으로 휘둘러 던짐 → 카드가 몸 앞을 지나 일자로 날아감
     ATTACK = []

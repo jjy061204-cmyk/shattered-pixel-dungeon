@@ -276,3 +276,49 @@ def stop_v8(R, hairL=(), hairR=(), bows=(), extra=None):
         for n in bows: o[n] = (0, bw)
         ids.append(R.add(R.compose(o, extra=extra)))
     return ids
+
+
+# ═══ 걸음 v9: 정령사 걸음의 짜임을 그대로 — 몸 전체가 통통(0,-1,-2,-1), 그 사이 발을 번갈아 내딛음 ═══
+#   디디는 발: 차고 오르며 들려 앞으로(1,-1) → 앞으로 내려 디딤(1,0) → 몸이 지나가며 제자리, 버티는 발은 몸과 함께
+#   (정령사 발 (1,-2)(2,-3)(1,-1)의 1/2~1/3 크기. 버티는 발까지 뒤로 밀면 두 다리가 한 덩어리로 붙어 보여서 디디는 발만)
+#   윗몸 앞으로 1칸, 머리는 한 박자 늦게, 리본·옆머리는 그다음 박자,
+#   머리카락은 뒤로 날리며 물결, 자락은 앞뒤로 1칸 — 모두 정령사와 같은 박자
+V9_BOB = [0, -1, -2, -1, 0, -1, -2, -1]
+V9_STEP = [(0, 0), (1, -1), (1, -1), (1, 0)]
+V9_PUSH = [(0, 0), (0, 0), (0, 0), (0, 0)]
+V9_LEG_L = V9_STEP + V9_PUSH
+V9_LEG_R = V9_PUSH + V9_STEP
+
+def walk_rig(R, legL, legR):
+    """걸음 전용 Rig: 다리를 '코트 아래로 보이는 진짜 다리·부츠' 칸으로만 다시 나눔 (다른 동작은 원래 Rig 그대로)"""
+    legs = (legL | legR) & R.A0
+    old = np.zeros((F, F), bool)
+    parts = {}
+    for n, m in R.parts.items():
+        if n in ('legL', 'legR', 'footL', 'footR'): old |= m
+        else: parts[n] = m & ~legs
+    parts['torso'] = parts['torso'] | (old & ~legs)          # 예전 다리 칸 중 코트·앞치마는 몸통으로
+    parts['legL'] = legL & R.A0
+    parts['legR'] = legR & R.A0 & ~legL
+    order = [n for n in R.order if n not in ('footL', 'footR')]
+    i = order.index('legL'); order[i:i + 2] = ['legR', 'legL']    # 화면 왼쪽 다리가 앞쪽(가까운) 다리라 위에 그림
+    return Rig(R.base, parts, order, list(R.upper), eyes=R.eyes, hide=R.hide, headed=tuple(R.headed))
+
+def run_v9(R, out, hairL=(), hairR=(), bows=(), lag=(), swing=None, extra=None, top=None):
+    """R: walk_rig로 나눈 걸음용 Rig, out: 프레임을 넣을 원래 Rig
+    top: 밑그림 맨 윗줄 — 튀어 오를 때 머리(모자)가 틀 밖으로 나가 테두리가 잘리지 않을 만큼만 머리를 늦춤"""
+    ids = []
+    for t in range(8):
+        b = V9_BOB[t]; hd = V8_HEAD[t]
+        if top is not None: hd = max(hd, 1 - (top + b))
+        o = {'all': (0, b), 'upper': (1, 0), 'head': (0, hd), 'legL': V9_LEG_L[t], 'legR': V9_LEG_R[t],
+             'hemL': (V8_HEM[t], 0), 'hemR': (V8_HEM[t], 0), 'coatL': (V8_MID[t], 0), 'coatR': (V8_MID[t], 0)}
+        trail = [0, -1, -1, -2]
+        w = _wave(t, 4, [0, 0.3, 0.6, 0.8], 0.9)
+        for k, n in enumerate(hairL): o[n] = (trail[k] + w[k], 0)
+        for k, n in enumerate(hairR): o[n] = (trail[k] + w[k], 0)
+        for n in bows: o[n] = (0, V8_BOW[t])
+        for n in lag: o[n] = (0, V8_HEAD[t])
+        for n, xs in (swing or {}).items(): o[n] = (xs[t], o.get(n, (0, 0))[1])
+        ids.append(out.add(R.compose(o, extra=(lambda img, t=t: extra(img, t, V9_BOB[t])) if extra else None)))
+    return ids

@@ -2,7 +2,7 @@
 import math, sys
 import numpy as np
 sys.path.insert(0, '/home/claude/work/heroes3')
-from hanim import Rig, put, spark, F, XX, YY, idle2, run2, stop2, run_spd, SPD_BODY, run_v7, run_v8, stop_v8
+from hanim import Rig, put, spark, F, XX, YY, idle2, run2, stop2, run_spd, SPD_BODY, run_v7, run_v8, stop_v8, walk_rig, run_v9
 import hanim
 hanim.RING = (30, 12, 10)   # 바깥 테두리도 퍼스널 컬러가 도는 검정
 import make3
@@ -62,9 +62,10 @@ def scroll(o, w):
 if __name__ == '__main__':
     IDLE, OFFS = idle2(R, extra=lambda o, t: pulse(o, t in (2, 3), (0, 1 if 2 <= t <= 5 else 0)))
     BLINK = R.blink(OFFS[5])
-    # 걸음: 정령사와 같은 통통 걸음 + 배낭은 한 박자 늦게 들썩, 캡슐 손·등불은 걸음 반대로 흔들림
-    # 걸음: 정령사처럼 몸 전체가 통통 이동, 머리가 한 박자 늦고 옆머리는 그다음 박자에 톡, 배낭도 한 박자 늦게 들썩, 등불은 살짝 흔들림
-    RUN = run_v8(R, bows=('hairL', 'hairR'), lag=('pack',), swing={'lantern': [0, 0, 1, 1, 0, 0, -1, -1]})
+    # 걸음: 정령사처럼 몸 전체가 통통 이동하며 발을 번갈아 내딛고, 머리가 한 박자 늦고 옆머리는 그다음 박자에 톡, 배낭도 한 박자 늦게 들썩, 등불은 살짝 흔들림
+    # 걸음 v9: 코트 아래로 보이는 다리·부츠(56줄 아래)만 다리로 — 정령사처럼 몸 전체가 통통, 그 사이 발을 번갈아 1칸 내딛음
+    RW = walk_rig(R, (YY >= 56) & (XX >= 22) & (XX <= 31), (YY >= 56) & (XX >= 32) & (XX <= 43))
+    RUN = run_v9(RW, R, bows=('hairL', 'hairR'), lag=('pack',), swing={'lantern': [0, 0, 1, 1, 0, 0, -1, -1]})
     STOP = stop_v8(R, bows=('hairL', 'hairR'))
     # 공격: 캡슐을 치켜들었다가 앞으로 내리쳐 번쩍
     ATTACK = []

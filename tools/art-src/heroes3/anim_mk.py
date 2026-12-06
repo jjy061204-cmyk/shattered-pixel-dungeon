@@ -3,7 +3,7 @@
 import math, sys
 import numpy as np
 sys.path.insert(0, '/home/claude/work/heroes3')
-from hanim import Rig, put, spark, F, XX, YY, idle2, run2, stop2, run_spd, SPD_BODY, run_v7, run_v8, stop_v8, V8_BOB, WALK_BOB
+from hanim import Rig, put, spark, F, XX, YY, idle2, run2, stop2, run_spd, SPD_BODY, run_v7, run_v8, stop_v8, V8_BOB, WALK_BOB, walk_rig, run_v9
 import hanim
 hanim.RING = (16, 10, 32)   # 바깥 테두리도 퍼스널 컬러가 도는 검정
 import make3
@@ -112,8 +112,9 @@ if __name__ == '__main__':
     OX, OY = 48, 36   # 점토 구슬 기본 자리
     IDLE, OFFS = idle2(R, extra=lambda o, t: orb(o, OX, OY + (1 if 2 <= t <= 5 else 0), t))
     BLINK = R.blink(OFFS[5], extra=lambda o: orb(o, OX, OY + 1, 1))
-    # 걸음: 정령사처럼 몸 전체가 통통 이동, 머리·리본·옆머리가 차례로 늦게 따라오고 망토 자락이 산들. 점토 구슬도 한 박자 늦게 둥실
-    RUN = run_v8(R, hairL=('hairL0', 'hairL1'), hairR=('hairR0', 'hairR1'), bows=('bow',),
+    # 걸음: 정령사처럼 몸 전체가 통통 이동하며 발을 번갈아 내딛고, 머리·리본·옆머리가 차례로 늦게 따라오고 망토 자락이 산들. 점토 구슬도 한 박자 늦게 둥실
+    RW = walk_rig(R, (YY >= 52) & (XX >= 19) & (XX <= 28) & ~((YY <= 56) & (XX <= 20)), (YY >= 52) & (XX >= 31) & (XX <= 38))
+    RUN = run_v9(RW, R, hairL=('hairL0', 'hairL1'), hairR=('hairR0', 'hairR1'), bows=('bow',),
                  extra=lambda o, t, b: orb(o, OX - 1, OY + V8_BOB[(t - 1) % 8], t))
     STOP = stop_v8(R, hairL=('hairL0', 'hairL1'), hairR=('hairR0', 'hairR1'), bows=('bow',), extra=lambda o: orb(o, OX, OY, 0))
     # 공격 (9장): 점토를 손 앞에 모아 칼날로 뽑음 → 치켜듦 → 내려벰(잔상 호) → 끝 섬광 → 빛가루로 풀려 돌아감
