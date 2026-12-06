@@ -125,16 +125,15 @@ if __name__ == '__main__':
             else:
                 orb(o, OX, OY, 1)
         return ex
-    AOFF = [{'upper': (0, 0)}, {'upper': (-1, 0)}, {'upper': (-1, -1), 'head': (-1, 0)}, {'upper': (1, 0), 'head': (1, 0)},
-            {'upper': (2, 1), 'head': (1, 0), 'coatR': (1, 0)}, {'upper': (2, 1), 'head': (1, 1)}, {'upper': (1, 0)}, {}, {}]
+    AOFF = [{}, {}, {'upper': (-1, 0)}, {'upper': (1, 0)}, {'upper': (1, 0)}, {'upper': (1, 0)}, {}, {}, {}]
     ATTACK = [R.add(R.compose(AOFF[i], extra=atk(i))) for i in range(9)]
     # 조작 (6장): 앞쪽 바닥을 보고 웅크려 점토를 바닥에 대며 반짝
     OPERATE = []
-    for i, (u, ox, oy) in enumerate(((1, 47, 40), (2, 46, 46), (3, 45, 52), (3, 45, 54), (2, 46, 48), (0, OX, OY))):
+    for i, (u, ox, oy) in enumerate(((1, 47, 40), (1, 46, 46), (2, 45, 52), (2, 45, 54), (1, 46, 48), (0, OX, OY))):
         def ex(o, i=i, ox=ox, oy=oy):
             orb(o, ox, oy, i, 2 if i in (0, 5) else 1)
             if i == 3: spark(o, 46, 57, 2, E[2]); motes(o, [(42, 58), (50, 57)])
-        OPERATE.append(R.add(R.compose({'upper': (1 if u >= 2 else 0, u), 'head': (0, 1 if u >= 2 else 0), 'coatL': (0, u // 2), 'coatR': (0, u // 2)}, extra=ex)))
+        OPERATE.append(R.add(R.compose({'upper': (0, u)}, extra=ex)))
     FLY = R.fly(extra=lambda o: orb(o, OX, OY - 2, 2))
     # 읽기 (6장): 점토에서 두루마리가 빚어짐 → 펼침 → 읽음 → 빛남 → 빛가루가 점토로 스며듦
     P = [(130, 110, 200), (214, 206, 246), (244, 240, 255)]
@@ -195,9 +194,9 @@ if __name__ == '__main__':
     cute(flip=True, eye='half', ex=lambda o: orb(o, OX, OY, 2, 2))
     cute(ex=lambda o: orb(o, 44, 32, 3, 2))                                          # 점토가 떠올라
     cute(ex=lambda o: heart(o, 44, 30))                                              # 하트로 빚어짐
-    cute({'all': (0, -2)}, 'closed', lambda o: heart(o, 44, 28))                     # 통통 (눈웃음)
+    cute({'all': (0, -1)}, 'closed', lambda o: heart(o, 44, 29))                     # 통통 (눈웃음)
     cute({}, 'closed', lambda o: heart(o, 44, 30))
-    cute({'all': (0, -2)}, 'closed', lambda o: heart(o, 44, 28))
+    cute({'all': (0, -1)}, 'closed', lambda o: heart(o, 44, 29))
     cute({}, None, lambda o: (heart(o, 36, 18, 0), heart(o, 30, 18, 0)))            # 하트가 둘로 나뉘어 머리 위로
     cute({}, None, lambda o: ears(o))                                                # 고양이 귀
     cute({'head': (1, 0)}, 'closed', lambda o: (ears(o, 0), heart(o, 40, 27, 0)))   # 갸웃 + 볼에 작은 하트

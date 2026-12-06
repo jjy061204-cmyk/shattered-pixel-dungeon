@@ -58,15 +58,15 @@ if __name__ == '__main__':
     IDLE, OFFS = idle2(R, extra=lambda o, t: pulse(o, t in (2, 3), (0, 1 if 2 <= t <= 5 else 0)))
     BLINK = R.blink(OFFS[5])
     # 걸음: 정령사와 같은 통통 걸음 + 배낭은 한 박자 늦게 들썩, 캡슐 손·등불은 걸음 반대로 흔들림
-    RUN = run2(R, swing={'hand': [0, 0, -1, -1, 0, 0, 1, 1], 'lantern': [0, 1, 1, 0, 0, -1, -1, 0]}, lag=('pack', 'lantern'))
+    RUN = run2(R, swing={'hand': [0, 0, -1, 0, 0, 0, 1, 0], 'lantern': [0, 0, 0, 1, 0, 0, 0, -1]})
     STOP = stop2(R)
     # 공격: 캡슐을 치켜들었다가 앞으로 내리쳐 번쩍
     ATTACK = []
-    for off, fl in (({'hand': (0, -2), 'upper': (-1, 0)}, 0),
-                    ({'hand': (-1, -5), 'upper': (-1, -1), 'head': (0, 0)}, 0),
-                    ({'hand': (0, -6), 'upper': (-1, -1)}, 1),
-                    ({'hand': (3, 0), 'upper': (1, 0), 'head': (1, 0)}, 2),
-                    ({'hand': (3, 1), 'upper': (1, 1), 'head': (1, 0), 'coatR': (1, 0)}, 3),
+    for off, fl in (({'hand': (0, -1)}, 0),
+                    ({'hand': (0, -3), 'upper': (-1, 0)}, 0),
+                    ({'hand': (0, -4), 'upper': (-1, 0)}, 1),
+                    ({'hand': (2, 0), 'upper': (1, 0)}, 2),
+                    ({'hand': (2, 1), 'upper': (1, 0)}, 3),
                     ({'hand': (1, 0)}, 1),
                     ({}, 0)):
         def ex(o, fl=fl, off=off):
@@ -80,11 +80,11 @@ if __name__ == '__main__':
         ATTACK.append(R.add(R.compose(off, extra=ex)))
     # 조작: 웅크려 캡슐을 바닥 쪽으로 내밀고 꼼지락
     OPERATE = []
-    for i, (hx, hy) in enumerate(((0, 2), (1, 4), (1, 5), (2, 5), (1, 5))):
+    for i, (hx, hy) in enumerate(((0, 1), (1, 2), (1, 3), (1, 3), (1, 3))):
         def ex(o, i=i, hx=hx, hy=hy):
             pulse(o, i in (2, 4), (hx, hy + 1))
             if i in (2, 4): spark(o, 46 + hx, 40 + hy, 1, CAP[2])
-        OPERATE.append(R.add(R.compose({'upper': (0, 1), 'head': (1, 0), 'hand': (hx, hy)}, extra=ex)))
+        OPERATE.append(R.add(R.compose({'upper': (0, 1), 'hand': (hx, hy)}, extra=ex)))
     FLY = R.fly()
     # 읽기: 캡슐 손을 내리고 두루마리를 펼쳐 읽음
     READ = [R.add(R.compose({'hand': (0, 2), 'head': (0, 1)}, extra=lambda o: scroll(o, 1))),
@@ -101,22 +101,22 @@ if __name__ == '__main__':
         DIE.append(R.add(R.compose(off, eye=e, hide=k >= 2, extra=ex)))
     # 고유 대기 1: 캡슐을 위로 톡 던졌다가 받음 (10장)
     TOSS = []
-    ys = [None, 33, 27, 22, 20, 22, 27, 33, None, None]
+    ys = [None, 34, 30, 27, 26, 27, 30, 34, None, None]
     for t in range(10):
         def ex(o, t=t):
             if ys[t] is not None: capsule(o, 42, ys[t], glow=2 if t == 4 else 1)
-            if t == 4: spark(o, 46, 17, 1, CAP[2])
-        h = (0, 1) if t in (0, 8) else ((0, -2) if t in (1, 7) else (0, 0))
-        TOSS.append(R.add(R.compose({'hand': h, 'upper': (0, 1 if t in (0, 8) else 0), 'head': (0, -1 if 2 <= t <= 6 else 0)},
+            if t == 4: spark(o, 46, 23, 1, CAP[2])
+        h = (0, 1) if t in (0, 8) else ((0, -1) if t in (1, 7) else (0, 0))
+        TOSS.append(R.add(R.compose({'hand': h, 'upper': (0, 1 if t in (0, 8) else 0)},
                                     hide=ys[t] is not None, extra=ex)))
     # 고유 대기 2: 캡슐을 얼굴 곁으로 가져와 빛을 들여다보고 방긋 (8장)
     PEEK = []
-    for (h, e, g) in (((0, -2), None, 0), ((-1, -5), None, 0), ((-2, -7), None, 1), ((-2, -7), 'half', 1), ((-2, -7), 'closed', 2),
-                      ((-2, -7), 'closed', 2), ((-1, -4), None, 0), ((0, 0), None, 0)):
+    for (h, e, g) in (((0, -1), None, 0), ((-1, -3), None, 0), ((-1, -4), None, 1), ((-1, -4), 'half', 1), ((-1, -4), 'closed', 2),
+                      ((-1, -4), 'closed', 2), ((0, -2), None, 0), ((0, 0), None, 0)):
         def ex(o, g=g, h=h):
             pulse(o, g >= 1, h)
             if g >= 2: spark(o, 45 + h[0], 36 + h[1], 2, CAP[2])
-        PEEK.append(R.add(R.compose({'hand': h, 'head': (1 if e else 0, 0)}, eye=e, extra=ex)))
+        PEEK.append(R.add(R.compose({'hand': h}, eye=e, extra=ex)))
     TABLE = dict(idle=IDLE, blink=BLINK, run=RUN, stop=STOP, attack=ATTACK, operate=OPERATE, fly=FLY, read=READ, die=DIE, toss=TOSS, peek=PEEK)
     order = sum(TABLE.values(), [])
     assert order == list(range(67)), order

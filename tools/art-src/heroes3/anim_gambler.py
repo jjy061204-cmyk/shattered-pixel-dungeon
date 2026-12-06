@@ -65,11 +65,11 @@ if __name__ == '__main__':
     STOP = stop2(R, hairL=('hairL0', 'hairL1', 'hairL2'), hairR=('hairR0', 'hairR1'))
     # 공격: 카드 손을 뒤로 젖혔다가 앞으로 휘둘러 던짐 → 카드가 몸 앞을 지나 일자로 날아감
     ATTACK = []
-    for off, cd in (({'hand': (-1, -1), 'upper': (-1, 0)}, None),
-                    ({'hand': (-2, -2), 'upper': (-1, 0), 'head': (-1, 0)}, None),
-                    ({'hand': (2, 1), 'upper': (1, 0), 'head': (1, 0)}, (46, 33, 0)),
-                    ({'hand': (3, 2), 'upper': (1, 0), 'head': (1, 0), 'coatR': (1, 0)}, (53, 32, 0)),
-                    ({'hand': (2, 1), 'upper': (1, 0)}, (60, 31, 1)),
+    for off, cd in (({'hand': (-1, 0)}, None),
+                    ({'hand': (-1, -1), 'upper': (-1, 0)}, None),
+                    ({'hand': (1, 1), 'upper': (1, 0)}, (46, 33, 0)),
+                    ({'hand': (2, 1), 'upper': (1, 0)}, (53, 32, 0)),
+                    ({'hand': (1, 0)}, (60, 31, 1)),
                     ({'hand': (1, 0)}, None),
                     ({}, None)):
         def ex(o, cd=cd):
@@ -79,10 +79,10 @@ if __name__ == '__main__':
         ATTACK.append(R.add(R.compose(off, extra=ex)))
     # 조작: 살짝 숙여 카드를 앞으로 내밀고 꼼지락
     OPERATE = []
-    for i, (hx, hy) in enumerate(((1, 1), (2, 2), (2, 1), (3, 2), (2, 1))):
+    for i, (hx, hy) in enumerate(((1, 0), (1, 1), (1, 1), (2, 1), (1, 1))):
         def ex(o, i=i, hx=hx, hy=hy):
             if i in (2, 4): spark(o, 21 + hx, 27 + hy, 1, GOLD)
-        OPERATE.append(R.add(R.compose({'upper': (0, 1), 'head': (0, 0), 'hand': (hx, hy)}, extra=ex)))
+        OPERATE.append(R.add(R.compose({'upper': (0, 1), 'hand': (hx, hy)}, extra=ex)))
     FLY = R.fly()
     # 읽기: 카드를 거두고 두루마리를 펼쳐 내려다봄
     READ = [R.add(R.compose({'head': (0, 1)}, hide=True, extra=lambda o: scroll(o, 1))),
@@ -100,21 +100,21 @@ if __name__ == '__main__':
         DIE.append(R.add(R.compose(off, eye=e, hide=k >= 2, extra=ex)))
     # 고유 대기 1: 카드 한 장을 위로 튕겨 올려 빙글 돌리다 받음
     FLIP = []
-    ys = [None, 22, 17, 13, 11, 13, 17, 22, None, None]
+    ys = [None, 23, 20, 18, 17, 18, 20, 23, None, None]
     fl = [0, 0, 1, 2, 1, 0, 1, 2, 0, 0]
     for t in range(10):
         def ex(o, t=t):
             if ys[t] is not None: card(o, 15, ys[t], fl[t])
-            if t == 4: spark(o, 18, 8, 1, GOLD)
-        h = (0, 1) if t in (0, 8) else ((0, -2) if t in (1, 7) else (0, 0))
+            if t == 4: spark(o, 18, 14, 1, GOLD)
+        h = (0, 1) if t in (0, 8) else ((0, -1) if t in (1, 7) else (0, 0))
         FLIP.append(R.add(R.compose({'hand': h, 'upper': (0, 1 if t in (0, 8) else 0)}, extra=ex)))
     # 고유 대기 2: 카드 부채를 얼굴 곁으로 당겨 슬쩍 보고 눈웃음 → 반짝
     PEEK = []
-    for (h, e, g) in (((1, 0), None, 0), ((2, -1), None, 0), ((3, -1), 'half', 0), ((3, -1), 'closed', 1), ((3, -1), 'closed', 2),
-                      ((3, -1), 'closed', 1), ((2, -1), None, 0), ((0, 0), None, 0)):
+    for (h, e, g) in (((1, 0), None, 0), ((1, 0), None, 0), ((2, -1), 'half', 0), ((2, -1), 'closed', 1), ((2, -1), 'closed', 2),
+                      ((2, -1), 'closed', 1), ((1, 0), None, 0), ((0, 0), None, 0)):
         def ex(o, g=g, h=h):
             if g: spark(o, 13 + h[0], 25 + h[1], g, GOLD)
-        PEEK.append(R.add(R.compose({'hand': h, 'head': (0, 1 if e else 0)}, eye=e, extra=ex)))
+        PEEK.append(R.add(R.compose({'hand': h}, eye=e, extra=ex)))
     TABLE = dict(idle=IDLE, blink=BLINK, run=RUN, stop=STOP, attack=ATTACK, operate=OPERATE, fly=FLY, read=READ, die=DIE, flip=FLIP, peek=PEEK)
     order = sum(TABLE.values(), [])
     assert order == list(range(66)), order

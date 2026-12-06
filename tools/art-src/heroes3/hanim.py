@@ -114,13 +114,13 @@ class Rig:
                 self.add(self.compose({'legL': (0, -2), 'legR': (0, -1), 'coatL': (-1, 0), 'coatR': (1, -1), 'hairb': (-1, 1)}, extra=extra))]
 
     DIE = [({'all': (-1, 0)}, None),
-           ({'upper': (-1, 2), 'coatL': (0, 1), 'coatR': (0, 1), 'legL': (-1, 0), 'legR': (1, 0)}, None),
-           ({'upper': (0, 4), 'coatL': (-1, 3), 'coatR': (1, 3), 'legL': (-2, 0), 'legR': (2, 0)}, 'closed'),
-           ({'upper': (0, 6), 'coatL': (-2, 4), 'coatR': (2, 4), 'legL': (-3, 0), 'legR': (3, 0)}, 'closed'),
-           ({'upper': (0, 7), 'head': (1, 1), 'coatL': (-2, 5), 'coatR': (2, 5), 'legL': (-3, 0), 'legR': (3, 0)}, 'closed'),
-           ({'upper': (0, 7), 'head': (2, 2), 'coatL': (-2, 5), 'coatR': (2, 5), 'legL': (-3, 0), 'legR': (3, 0)}, 'closed'),
-           ({'upper': (0, 7), 'head': (2, 3), 'coatL': (-2, 5), 'coatR': (2, 5), 'legL': (-3, 0), 'legR': (3, 0)}, 'closed'),
-           ({'upper': (0, 7), 'head': (2, 3), 'coatL': (-2, 5), 'coatR': (2, 5), 'legL': (-3, 0), 'legR': (3, 0)}, 'closed')]
+           ({'upper': (0, 1), 'coatL': (0, 1), 'coatR': (0, 1)}, None),
+           ({'upper': (0, 2), 'coatL': (0, 2), 'coatR': (0, 2), 'legL': (-1, 0), 'legR': (1, 0)}, 'closed'),
+           ({'upper': (0, 3), 'coatL': (-1, 2), 'coatR': (1, 2), 'legL': (-1, 0), 'legR': (1, 0)}, 'closed'),
+           ({'upper': (0, 4), 'head': (1, 0), 'coatL': (-1, 3), 'coatR': (1, 3), 'legL': (-2, 0), 'legR': (2, 0)}, 'closed'),
+           ({'upper': (0, 4), 'head': (1, 1), 'coatL': (-1, 3), 'coatR': (1, 3), 'legL': (-2, 0), 'legR': (2, 0)}, 'closed'),
+           ({'upper': (0, 4), 'head': (1, 1), 'coatL': (-1, 3), 'coatR': (1, 3), 'legL': (-2, 0), 'legR': (2, 0)}, 'closed'),
+           ({'upper': (0, 4), 'head': (1, 1), 'coatL': (-1, 3), 'coatR': (1, 3), 'legL': (-2, 0), 'legR': (2, 0)}, 'closed')]
 
     def sheet(self, cols=None):
         n = len(self.frames)
@@ -158,32 +158,32 @@ def idle2(R, hairL=(), hairR=(), hems=('hemL', 'hemR'), extra=None):
     head = [0, 0, 0, 0, 0, 0, 1, 0]          # 숨을 내쉬고 올라올 때 머리가 한 박자 늦게
     for t in range(8):
         o = {'upper': (0, breath[t]), 'head': (0, head[t])}
-        sway = int(round(0.8 * math.sin(2 * math.pi * t / 8 - 1.6)))
+        sway = int(round(0.6 * math.sin(2 * math.pi * t / 8 - 1.6)))
         for h in hems: o[h] = (sway if h.endswith('L') else -sway, 0)
-        wl = _wave(t, 8, [0, 0.5, 1.0][:len(hairL)], 0.6)
-        wr = _wave(t, 8, [0, 0.5, 1.0][:len(hairR)], 0.6, 1.2)
+        wl = _wave(t, 8, [0, 0.3, 0.6][:len(hairL)], 0.6)
+        wr = _wave(t, 8, [0, 0.3, 0.6][:len(hairR)], 0.6, 1.2)
         for k, n in enumerate(hairL): o[n] = (wl[k], 0)
         for k, n in enumerate(hairR): o[n] = (-wr[k], 0)
         offs.append(o)
         ids.append(R.add(R.compose(o, extra=(lambda img, t=t: extra(img, t)) if extra else None)))
     return ids, offs
 
-WALK_BOB = [0, -2, -3, -1, 0, -2, -3, -1]
-WALK_HEAD = [0, 1, 0, 0, 0, 1, 0, 0]
-WALK_FOOT_L = [(0, 0), (1, -2), (2, -3), (1, -1), (0, 0), (-1, 0), (-1, 0), (0, 0)]
-WALK_FOOT_R = [(0, 0), (-1, 0), (-1, 0), (0, 0), (0, 0), (1, -2), (2, -3), (1, -1)]
-WALK_HEM = [-1, -1, 0, 1, 0, -1, -2, -2]       # 뒤로 쏠린 채 발보다 한 박자 늦게 흔들림
-WALK_MID = [0, 0, 0, 1, 1, 0, 0, -1]
+WALK_BOB = [0, -1, -1, 0, 0, -1, -1, 0]          # 1칸만 살짝 (원작 영웅처럼)
+WALK_HEAD = [0, 0, 0, 0, 0, 0, 0, 0]
+WALK_FOOT_L = [(0, 0), (1, -1), (1, -1), (0, 0), (0, 0), (-1, 0), (-1, 0), (0, 0)]   # 발은 앞으로 1칸, 1칸만 들림
+WALK_FOOT_R = [(0, 0), (-1, 0), (-1, 0), (0, 0), (0, 0), (1, -1), (1, -1), (0, 0)]
+WALK_HEM = [0, 0, -1, -1, 0, 0, -1, -1]          # 자락 끝은 발보다 한 박자 늦게 1칸만
+WALK_MID = [0, 0, 0, 0, 0, 0, 0, 0]
 
 def run2(R, hairL=(), hairR=(), extra=None, swing=None, lag=None, maxhop=3):
     """swing: {부위: [8칸 x 흔들림]}, lag: {부위: 머리처럼 한 박자 늦게 따라오는 부위들}"""
     ids = []
     for t in range(8):
-        o = {'all': (0, max(WALK_BOB[t], -maxhop)), 'upper': (1, 0), 'head': (0, WALK_HEAD[t]),
+        o = {'all': (0, max(WALK_BOB[t], -maxhop)), 'upper': (0, 0), 'head': (0, WALK_HEAD[t]),
              'legL': WALK_FOOT_L[t], 'legR': WALK_FOOT_R[t],
              'hemL': (WALK_HEM[t], 0), 'hemR': (WALK_HEM[t], 0), 'coatL': (WALK_MID[t], 0), 'coatR': (WALK_MID[t], 0)}
-        trail = [0, -1, -2]
-        w = _wave(t, 4, [0, 0.6, 1.0], 0.9)
+        trail = [0, 0, -1]
+        w = _wave(t, 4, [0, 0.3, 0.5], 0.9)
         for k, n in enumerate(hairL): o[n] = (trail[k] + w[k], WALK_HEAD[t] if k == 0 else 0)
         for k, n in enumerate(hairR): o[n] = (trail[k] + w[k], WALK_HEAD[t] if k == 0 else 0)
         for n, xs in (swing or {}).items(): o[n] = (xs[t], o.get(n, (0, 0))[1])
@@ -192,7 +192,7 @@ def run2(R, hairL=(), hairR=(), extra=None, swing=None, lag=None, maxhop=3):
     return ids
 
 def stop2(R, hairL=(), hairR=(), extra=None):
-    seq = [([0, 1, 2], 1, 1), ([0, 0, 1], 0, 0), ([0, 0, -1], -1, 0), ([0, 0, 0], 0, 0)]
+    seq = [([0, 0, 1], 0, 0), ([0, 0, 0], 0, 0), ([0, 0, 0], 0, 0), ([0, 0, 0], 0, 0)]
     ids = []
     for tips, hem, h in seq:
         o = {'hemL': (hem, 0), 'hemR': (hem, 0), 'head': (0, h)}
