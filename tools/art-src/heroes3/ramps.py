@@ -53,6 +53,7 @@ def build_ramps(name, M):
 # 영웅마다의 퍼스널 컬러 (그림자·중간 톤을 이 색 쪽으로 물들임) 와 선 색
 PERSONAL = {'tamer': (196, 78, 24), 'magic_knight': (108, 64, 214), 'gambler': (24, 150, 84)}
 LINE = {'tamer': (30, 12, 10), 'magic_knight': (16, 10, 32), 'gambler': (10, 20, 16)}
+MIRROR = {'magic_knight'}
 TINT = {'tamer': 0.4, 'magic_knight': 0.35, 'gambler': 0.25}
 
 def tint(ramps, rgb, strength=0.75):
@@ -74,7 +75,7 @@ def tint(ramps, rgb, strength=0.75):
     return out
 
 def paint(name, alpha=0.4, sharpen=0.7):
-    base = np.load(f'/home/claude/work/heroes3/base_{name}.npy')
+    base = np.load(f'/home/claude/work/heroes3/base_{name}_flat.npy')
     a = base[..., 3] > 0
     prot = protected(name, base)
     # 얼굴 살색은 지금 그대로 (얼굴이 얼룩지지 않게)
@@ -132,7 +133,9 @@ if __name__ == '__main__':
     for n in ('tamer', 'magic_knight', 'gambler'):
         o, ramps = paint(n)
         np.save(f'/home/claude/work/heroes3/rich_{n}.npy', o)
+        # 게임 속 영웅은 오른쪽을 보고 그려야 함: 마법 기사는 GPT 그림이 왼쪽을 봐서 좌우를 뒤집음
+        np.save(f'/home/claude/work/heroes3/base_{n}.npy', o[:, ::-1].copy() if n in MIRROR else o)
         ramp_img(ramps, f'/tmp/ramps_{n}.png')
-        ims += [np.load(f'/home/claude/work/heroes3/base_{n}.npy'), o]
+        ims += [np.load(f'/home/claude/work/heroes3/base_{n}_flat.npy'), np.load(f'/home/claude/work/heroes3/base_{n}.npy')]
         print(n, len({tuple(c) for c in o[..., :3][o[..., 3] > 0]}))
     show(ims, '/tmp/rich.png', 4)

@@ -13,10 +13,10 @@ A0 = BASE[..., 3] > 0
 SKIN = make3.skin_color(BASE, 'magic_knight')
 
 head = YY <= 30
-legL = (YY >= 52) & (XX >= 24) & (XX <= 33)
-legR = ((YY >= 52) & (XX >= 34) & (XX <= 41)) | ((YY >= 57) & (XX >= 34) & (XX <= 45))
-coatL = (YY >= 41) & (XX <= 24) & ~legL
-coatR = (YY >= 41) & (XX >= 42) & ~legR
+legL = (YY >= 50) & (XX >= 17) & (XX <= 26)
+legR = (YY >= 50) & (XX >= 29) & (XX <= 38)
+coatL = (YY >= 41) & (XX <= 22) & ~legL
+coatR = (YY >= 41) & (XX >= 39) & ~legR
 torso = ~(head | legL | legR | coatL | coatR)
 parts = dict(coatL=coatL, coatR=coatR, legL=legL, legR=legR, torso=torso, head=head)
 

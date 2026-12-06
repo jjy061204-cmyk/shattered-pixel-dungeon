@@ -17,8 +17,8 @@ hand = (XX >= 38) & (XX <= 46) & (YY >= 33) & (YY <= 41)
 head = (YY <= 29) & (XX >= 16)
 pack = (XX <= 21) & (YY >= 26) & (YY <= 45) & ~head
 lantern = (XX >= 26) & (XX <= 31) & (YY >= 43) & (YY <= 47)
-legL = (YY >= 49) & (XX >= 22) & (XX <= 31) & ~((YY < 55) & (XX < 24))
-legR = (YY >= 49) & (XX >= 32) & (XX <= 41) & ~((YY < 55) & (XX > 38))
+legL = (YY >= 48) & (XX >= 22) & (XX <= 29) & ~((YY < 55) & (XX < 24))
+legR = (YY >= 48) & (XX >= 30) & (XX <= 38) & ~((YY < 55) & (XX > 37))
 coatL = (YY >= 44) & (XX <= 25) & ~legL & ~pack
 coatR = (YY >= 44) & (XX >= 38) & ~legR & ~hand
 torso = ~(hand | head | pack | lantern | legL | legR | coatL | coatR)
@@ -55,7 +55,7 @@ def scroll(o, w):
 if __name__ == '__main__':
     IDLE, OFFS = R.idle(extra=lambda o, t: pulse(o, t in (2, 3), (0, 1 if t in (2, 3, 4) else 0)), sway=('coatL', 'coatR'))
     BLINK = R.blink(OFFS[5])
-    RUN = R.run()
+    RUN = R.run(swing={'hand': -1, 'lantern': 1})
     STOP = R.stop()
     # 공격: 캡슐을 치켜들었다가 앞으로 내리쳐 번쩍
     ATTACK = []

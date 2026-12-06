@@ -158,7 +158,7 @@ if __name__ == '__main__':
     res = {}
     for n in HEROES:
         res[n] = make(n)
-        np.save(f'/home/claude/work/heroes3/base_{n}.npy', res[n])
+        np.save(f'/home/claude/work/heroes3/base_{n}_flat.npy', res[n])
     vamp = np.array(Image.open('/home/claude/shattered-pixel-dungeon/core/src/main/assets/sprites/vampire_hd.png').convert('RGBA').crop((0, 0, 64, 64)))
     vamp[vamp[..., 3] < 128] = 0
     show([vamp] + list(res.values()), '/tmp/base3.png', 6)

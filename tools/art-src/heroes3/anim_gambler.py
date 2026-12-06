@@ -17,10 +17,10 @@ EYEPX = make3.eye_pixels('gambler')
 hand = CARDM
 head = (YY <= 29) & ~hand
 hairb = (((XX <= 20) & (YY >= 30) & (YY <= 50)) | ((XX >= 44) & (YY >= 30) & (YY <= 47))) & ~hand
-legL = (YY >= 49) & (XX >= 27) & (XX <= 32)
-legR = (YY >= 49) & (XX >= 33) & (XX <= 38)
-coatL = (YY >= 47) & (XX <= 26) & ~hairb
-coatR = (YY >= 47) & (XX >= 39) & ~hairb
+legL = (YY >= 50) & (XX >= 22) & (XX <= 28)
+legR = (YY >= 50) & (XX >= 29) & (XX <= 35)
+coatL = (YY >= 45) & (XX <= 21) & ~hairb
+coatR = (YY >= 45) & (XX >= 36) & ~hairb
 torso = ~(hand | head | hairb | legL | legR | coatL | coatR)
 parts = dict(hairb=hairb, coatL=coatL, coatR=coatR, legL=legL, legR=legR, torso=torso, head=head, hand=hand)
 

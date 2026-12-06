@@ -86,16 +86,18 @@ class Rig:
     def blink(self, off, extra=None):
         return [self.add(self.compose(off, eye=e, extra=extra)) for e in ('half', 'closed', 'half')]
 
-    def run(self, extra=None, lean=1):
+    # 걸음 (8장): 앞발 디딤 → 내려앉음(뒷발 들림) → 지나감(뒷발 2칸 들려 앞으로) → 솟음 → 반대 발
+    WALK = [((1, 0), (-1, 0), 0), ((1, 0), (-1, -1), 1), ((0, 0), (0, -2), 0), ((-1, 0), (1, -1), 0),
+            ((-1, 0), (1, 0), 0), ((-1, -1), (1, 0), 1), ((0, -2), (0, 0), 0), ((1, -1), (-1, 0), 0)]
+    def run(self, extra=None, lean=1, swing=None):
+        """swing: {부위: 세기} — 걸음에 맞춰 앞뒤로 흔들리는 소품(손·등불 등). 세기>0이면 왼발과 같은 쪽"""
         ids = []
-        for t in range(8):
-            ph = 2 * math.pi * t / 8
-            up = 1 if t in (1, 2, 5, 6) else 0
-            lx = int(round(1.4 * math.sin(ph))); rx = -lx
-            ly = -1 if math.cos(ph) > 0.4 else 0; ry = -1 if math.cos(ph) < -0.4 else 0
-            flap = (t % 4) < 2
-            off = {'upper': (0, up), 'head': (lean, 1 if t in (2, 6) else 0), 'hairb': (-1, 0 if flap else 1),
-                   'legL': (lx, ly), 'legR': (rx, ry), 'coatL': (-1, up - (1 if flap else 0)), 'coatR': (-1 if flap else 0, up)}
+        for t, (l, r, down) in enumerate(self.WALK):
+            flap = 1 if t % 4 in (1, 2) else 0
+            off = {'upper': (0, down), 'head': (lean, 0), 'legL': l, 'legR': r,
+                   'hairb': (-1 - flap, 0), 'coatL': (-1 - flap, down), 'coatR': (-1, down - flap)}
+            for name, k in (swing or {}).items():
+                off[name] = (int(round(k * l[0])), 0)
             ids.append(self.add(self.compose(off, extra=(lambda o, t=t: extra(o, t)) if extra else None)))
         return ids
 
