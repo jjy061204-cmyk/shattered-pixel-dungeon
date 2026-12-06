@@ -1026,8 +1026,6 @@ public abstract class Mob extends Char {
 			if (alignment == Alignment.ENEMY) {
 				Statistics.enemiesSlain++;
 				Talent.onEnemySlain( Dungeon.hero );
-				//모드: 운명의 딜러의 행운 칩 (적 10마리·챔피언 3마리마다 1개)
-				com.shatteredpixel.shatteredpixeldungeon.actors.buffs.LuckyChips.onEnemySlain( this );
 				com.shatteredpixel.shatteredpixeldungeon.actors.hero.CollectorBonus.onEnemySlain( Dungeon.hero );
 				com.shatteredpixel.shatteredpixeldungeon.items.artifacts.CrimsonGrail.onKill( this );
 				Badges.validateMonstersSlain();
@@ -1053,6 +1051,8 @@ public abstract class Mob extends Char {
 				if (exp > 0) {
 					Dungeon.hero.sprite.showStatusWithIcon(CharSprite.POSITIVE, Integer.toString(exp), FloatingText.EXPERIENCE);
 				}
+				//모드: 운명의 딜러의 행운 칩 (적 10마리·챔피언 3마리마다 1개, 경험치를 주는 처치만 셈)
+				com.shatteredpixel.shatteredpixeldungeon.actors.buffs.LuckyChips.onEnemySlain( this, exp > 0 );
 				Dungeon.hero.earnExp(exp, getClass());
 				//모드: 나와 있는 테이머의 동료도 경험치를 얻음
 				TamerPartner.shareExp( this );

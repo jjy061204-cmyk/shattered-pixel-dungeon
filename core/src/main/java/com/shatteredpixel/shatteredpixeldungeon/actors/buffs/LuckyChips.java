@@ -38,7 +38,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 
 //운명의 딜러의 행운 칩. 뽑기 1번에 칩 1개.
-// - 적 10마리(단골 손님으로 9/8/7마리)를 쓰러뜨릴 때마다 1개
+// - 적 10마리(단골 손님으로 9/8/7마리)를 쓰러뜨릴 때마다 1개 (경험치를 주는 처치만)
 // - 챔피언(희귀 변종 포함) 3마리마다 1개 더
 // - 보스를 쓰러뜨리면 10개, 전직하면 기념으로 10개
 // 오른쪽 아래 행동 버튼을 누르면 뽑기 창이 열림
@@ -100,9 +100,10 @@ public class LuckyChips extends Buff implements ActionIndicator.Action {
 		return m.buff( ChampionEnemy.class ) != null || MobSpawner.RARE_ALTS.containsValue( m.getClass() );
 	}
 
-	public static void onEnemySlain( Mob m ){
+	//givesExp: 경험치를 주는 처치인지 (영웅 레벨이 너무 높거나, 분열·소환으로 생긴 적은 경험치가 없어 세지 않음)
+	public static void onEnemySlain( Mob m, boolean givesExp ){
 		Hero hero = Dungeon.hero;
-		if (!isDealer( hero )) return;
+		if (!isDealer( hero ) || !givesExp) return;
 		//보스 방이 잠긴 동안에는 졸개를 세지 않음 (보스는 따로 10개)
 		if (!Regeneration.regenOn()) return;
 		LuckyChips lc = Buff.affect( hero, LuckyChips.class );

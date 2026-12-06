@@ -462,7 +462,7 @@ public class WndGacha extends Window {
 
 			//글은 왼쪽 화살표(x 3~14)를 피해 안쪽에서 시작
 			float tx = x + 17;
-			int textW = (int) Math.max( 40, ox - 26 - tx );
+			int textW = (int) Math.max( 40, ox - (featured.size() > 1 ? 40 : 26) - tx );
 			name.maxWidth( textW );
 			sub.maxWidth( textW );
 			name.setPos( tx, ribbon.y + ribbon.height() + 4 );
