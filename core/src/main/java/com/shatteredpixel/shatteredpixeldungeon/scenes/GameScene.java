@@ -1657,6 +1657,8 @@ public class GameScene extends PixelScene {
 	
 	public static void bossSlain() {
 		if (Dungeon.hero.isAlive()) {
+			//모드: 운명의 딜러는 보스를 쓰러뜨리면 행운 칩 10개
+			com.shatteredpixel.shatteredpixeldungeon.actors.buffs.LuckyChips.onBossSlain();
 			Banner bossSlain = new Banner( BannerSprites.get( BannerSprites.Type.BOSS_SLAIN ) );
 			bossSlain.show( 0xFFFFFF, 0.3f, 5f );
 			scene.showBanner( bossSlain );

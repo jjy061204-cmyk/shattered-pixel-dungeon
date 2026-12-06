@@ -63,6 +63,8 @@ public abstract class AllyBuff extends Buff {
 			enemy.rollToDropLoot();
 
 			Statistics.enemiesSlain++;
+			//모드: 운명의 딜러의 행운 칩
+			LuckyChips.onEnemySlain( enemy );
 			Badges.validateMonstersSlain();
 			Statistics.qualifiedForNoKilling = false;
 			Bestiary.setSeen(enemy.getClass());

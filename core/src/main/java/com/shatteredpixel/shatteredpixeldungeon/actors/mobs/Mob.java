@@ -1026,6 +1026,8 @@ public abstract class Mob extends Char {
 			if (alignment == Alignment.ENEMY) {
 				Statistics.enemiesSlain++;
 				Talent.onEnemySlain( Dungeon.hero );
+				//모드: 운명의 딜러의 행운 칩 (적 10마리·챔피언 3마리마다 1개)
+				com.shatteredpixel.shatteredpixeldungeon.actors.buffs.LuckyChips.onEnemySlain( this );
 				com.shatteredpixel.shatteredpixeldungeon.actors.hero.CollectorBonus.onEnemySlain( Dungeon.hero );
 				com.shatteredpixel.shatteredpixeldungeon.items.artifacts.CrimsonGrail.onKill( this );
 				Badges.validateMonstersSlain();

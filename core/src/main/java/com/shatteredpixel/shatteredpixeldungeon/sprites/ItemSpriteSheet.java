@@ -1066,11 +1066,24 @@ public class ItemSpriteSheet {
 	public static final int GAMBLER_DECK      = MOD_WEAPON2+1;  //도박사의 카드덱
 	public static final int TAROT_CARD        = MOD_WEAPON2+2;  //카드덱에서 던지는 타로 카드
 	public static final int TRUMP_DECK        = MOD_WEAPON2+3;  //도박사의 고유 아이템 트럼프 덱
+	//운명의 딜러 뽑기 전용 장비 (4성 특수 장비 3, 5성 전용 장비 3)
+	public static final int DICE_MACE         = MOD_WEAPON2+4;  //주사위 철퇴
+	public static final int DEALERS_RAKE      = MOD_WEAPON2+5;  //딜러의 갈퀴
+	public static final int CHIP_MAIL         = MOD_WEAPON2+6;  //칩 갑옷
+	public static final int JACKPOT_HAMMER    = MOD_WEAPON2+7;  //잭팟
+	public static final int ROYAL_FLUSH       = MOD_WEAPON2+8;  //로열 플러시
+	public static final int HIGH_ROLLER_SUIT  = MOD_WEAPON2+9;  //하이 롤러 수트
 	static{
 		assignItemRect( POKER_CARD, 10, 13 );
 		assignItemRect( GAMBLER_DECK, 16, 16 );
 		assignItemRect( TAROT_CARD, 10, 13 );
 		assignItemRect( TRUMP_DECK, 15, 16 );
+		assignItemRect( DICE_MACE, 16, 16 );
+		assignItemRect( DEALERS_RAKE, 16, 16 );
+		assignItemRect( CHIP_MAIL, 16, 16 );
+		assignItemRect( JACKPOT_HAMMER, 16, 16 );
+		assignItemRect( ROYAL_FLUSH, 16, 16 );
+		assignItemRect( HIGH_ROLLER_SUIT, 16, 16 );
 	}
 	static{
 		assignItemRect(RIFT_DAGGER, 16, 16);

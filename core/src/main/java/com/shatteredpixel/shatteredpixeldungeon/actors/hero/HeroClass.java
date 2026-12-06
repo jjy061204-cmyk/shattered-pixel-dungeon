@@ -108,7 +108,7 @@ public enum HeroClass {
 	//모드: 테이머 - 쓰러뜨린 적을 테이밍 캡슐로 잡아 동료로 키움 (특성은 테이머 전용, 전직·갑옷 기술은 아직 전사의 것을 빌림)
 	TAMER( HeroSubClass.PACKMASTER, HeroSubClass.COMMANDER ),
 	//모드: 도박사 - 타로 메이저 아르카나 22장 + 조커가 든 카드덱을 던져 싸움 (전직·갑옷 기술은 아직 도적의 것을 빌림)
-	GAMBLER( HeroSubClass.ASSASSIN, HeroSubClass.FREERUNNER );
+	GAMBLER( HeroSubClass.FATE_DEALER, HeroSubClass.FREERUNNER );   //두 번째 전직은 아직 도적의 것을 빌림
 
 	private HeroSubClass[] subClasses;
 

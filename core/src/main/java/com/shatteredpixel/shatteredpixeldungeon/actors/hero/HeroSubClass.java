@@ -69,7 +69,9 @@ public enum HeroSubClass {
 	//모드: 테이머의 전직
 	PACKMASTER(HeroIcon.PACKMASTER),
 	EXPLORER(HeroIcon.EXPLORER),     //예전 세이브용 (지금은 고를 수 없음)
-	COMMANDER(HeroIcon.COMMANDER);
+	COMMANDER(HeroIcon.COMMANDER),
+	//모드: 도박사의 전직 (행운 칩으로 뽑기를 돌림)
+	FATE_DEALER(HeroIcon.FATE_DEALER);
 
 	int icon;
 

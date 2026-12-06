@@ -65,6 +65,8 @@ public class HeroIcon extends Image {
 	public static final int PACKMASTER        = 70;
 	public static final int EXPLORER          = 71;
 	public static final int COMMANDER         = 99;
+	//모드: 도박사의 첫 번째 전직
+	public static final int FATE_DEALER       = 100;
 
 	//abilities
 	public static final int HEROIC_LEAP     = 16;
@@ -133,6 +135,7 @@ public class HeroIcon extends Image {
 	public static final int ETHER_ARTS      = 111;   //모드: 에테르 기사의 에테르 기술
 	public static final int CLAY_THROW      = 112;   //모드: 비검 기사의 투척
 	public static final int CLAY_RECALL     = 113;   //모드: 비검 기사의 회수
+	public static final int GACHA           = 101;   //모드: 운명의 딜러의 뽑기 버튼
 
 	//모드: 정령사의 갑옷 능력
 	public static final int SPIRIT_VOLLEY   = 148;

@@ -110,6 +110,7 @@ public class Assets {
 
 	public static class Interfaces {
 		public static final String EXCALIBUR_SEAL = "interfaces/excalibur_seal.png";
+		public static final String GACHA = "interfaces/gacha.png";   //모드: 운명의 딜러의 뽑기 창 (배너·카드·별)
 		public static final String ARCS_BG  = "interfaces/arcs1.png";
 		public static final String ARCS_FG  = "interfaces/arcs2.png";
 

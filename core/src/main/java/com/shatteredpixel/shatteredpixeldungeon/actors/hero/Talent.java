@@ -251,6 +251,8 @@ public enum Talent {
 	BIGGER_BAG(366, 3), QUICK_REFILL(367, 3), DOUBLE_DIP(368, 3),
 	//지휘관 T3 (필살 훈련 · 재빠른 호령 · 굳건한 방진)
 	SIGNATURE_DRILL(369, 3), QUICK_COMMAND(370, 3), STEADY_GUARD(371, 3),
+	//모드: 운명의 딜러 T3 (단골 손님 · 카드 카운팅 · 덤 카드)
+	REGULAR_CUSTOMER(372, 3), CARD_COUNTING(373, 3), BONUS_CARD(374, 3),
 
 	//모드: 마법 기사 T1
 	ETHER_MEAL(305), WEAPON_SENSE(306), DEFT_HANDS(307), ETHER_VEIL(308),
@@ -1637,6 +1639,9 @@ public enum Talent {
 				break;
 			case COMMANDER:
 				Collections.addAll(tierTalents, SIGNATURE_DRILL, QUICK_COMMAND, STEADY_GUARD);
+				break;
+			case FATE_DEALER:
+				Collections.addAll(tierTalents, REGULAR_CUSTOMER, CARD_COUNTING, BONUS_CARD);
 				break;
 			case BATTLEMAGE:
 				Collections.addAll(tierTalents, EMPOWERED_STRIKE, MYSTICAL_CHARGE, EXCESS_CHARGE);
