@@ -2,7 +2,7 @@
 import math, sys
 import numpy as np
 sys.path.insert(0, '/home/claude/work/heroes3')
-from hanim import Rig, put, spark, F, XX, YY, idle2, run2, stop2, run_spd, SPD_BODY, run_v7
+from hanim import Rig, put, spark, F, XX, YY, idle2, run2, stop2, run_spd, SPD_BODY, run_v7, run_v8, stop_v8
 import hanim
 hanim.RING = (10, 20, 16)   # 바깥 테두리도 퍼스널 컬러가 도는 검정
 import make3
@@ -15,7 +15,8 @@ SKIN = make3.skin_color(BASE, 'gambler')
 EYEPX = make3.eye_pixels('gambler')
 
 hand = CARDM | ((XX >= 13) & (XX <= 21) & (YY >= 33) & (YY <= 36))
-head = (YY <= 29) & ~hand
+ribbon = (XX <= 21) & (YY >= 5) & (YY <= 22) & ~hand                 # 모자의 초록 리본 자락
+head = (YY <= 29) & ~hand & ~ribbon
 hairL0 = (XX <= 21) & (YY >= 30) & (YY <= 36) & ~hand
 hairL1 = (XX <= 21) & (YY >= 37) & (YY <= 44)
 hairL2 = (XX <= 21) & (YY >= 45) & (YY <= 52)
@@ -30,15 +31,16 @@ coatL = (XX <= 21) & (YY >= 53) & (YY <= 56) & ~hairs
 hemL = (XX <= 21) & (YY >= 57)
 coatR = (XX >= 36) & (YY >= 45) & (YY <= 53) & ~hairs
 hemR = (XX >= 36) & (YY >= 54)
-torso = ~(hand | head | hairs | legL | legR | footL | footR | coatL | hemL | coatR | hemR)
+torso = ~(hand | head | ribbon | hairs | legL | legR | footL | footR | coatL | hemL | coatR | hemR)
 parts = dict(hemL=hemL, hemR=hemR, coatL=coatL, coatR=coatR, hairL2=hairL2, hairL1=hairL1, hairL0=hairL0, hairR1=hairR1, hairR0=hairR0,
-             legL=legL, legR=legR, footL=footL, footR=footR, torso=torso, head=head, hand=hand)
+             legL=legL, legR=legR, footL=footL, footR=footR, torso=torso, head=head, ribbon=ribbon, hand=hand)
 
 def eyes(img, state):
     return make3.draw_eyes(img, 'gambler', state, SKIN)
 
-R = Rig(BASE, parts, ['hemL', 'hemR', 'coatL', 'coatR', 'hairL2', 'hairL1', 'hairL0', 'hairR1', 'hairR0', 'legL', 'legR', 'footL', 'footR', 'torso', 'head', 'hand'],
-        ['torso', 'head', 'hand', 'hairL0', 'hairL1', 'hairL2', 'hairR0', 'hairR1'], eyes=eyes, hide=CARDM)
+R = Rig(BASE, parts, ['hemL', 'hemR', 'coatL', 'coatR', 'hairL2', 'hairL1', 'hairL0', 'hairR1', 'hairR0', 'legL', 'legR', 'footL', 'footR', 'torso', 'head', 'ribbon', 'hand'],
+        ['torso', 'head', 'ribbon', 'hand', 'hairL0', 'hairL1', 'hairL2', 'hairR0', 'hairR1'], eyes=eyes, hide=CARDM,
+        headed=('ribbon', 'hairL0', 'hairR0'))
 
 CE = (40, 34, 48); CF = (236, 234, 240); CG = (70, 160, 76); GOLD = (232, 196, 110)
 def card(img, cx, cy, flip=0):
@@ -63,8 +65,9 @@ def scroll(o, w):
 if __name__ == '__main__':
     IDLE, OFFS = idle2(R, hairL=('hairL0', 'hairL1', 'hairL2'), hairR=('hairR0', 'hairR1'))
     BLINK = R.blink(OFFS[5])
-    RUN = run_v7(R, hairL=('hairL0', 'hairL1', 'hairL2'), hairR=('hairR0', 'hairR1'))
-    STOP = stop2(R, hairL=('hairL0', 'hairL1', 'hairL2'), hairR=('hairR0', 'hairR1'))
+    # 걸음: 정령사처럼 몸 전체가 통통 이동, 머리·모자 리본이 차례로 늦게, 긴 머리는 뒤로 살짝 날리며 흔들림, 카드 손도 한 박자 늦게
+    RUN = run_v8(R, hairL=('hairL0', 'hairL1', 'hairL2'), hairR=('hairR0', 'hairR1'), bows=('ribbon',), lag=('hand',))
+    STOP = stop_v8(R, hairL=('hairL0', 'hairL1', 'hairL2'), hairR=('hairR0', 'hairR1'), bows=('ribbon',))
     # 공격: 카드 손을 뒤로 젖혔다가 앞으로 휘둘러 던짐 → 카드가 몸 앞을 지나 일자로 날아감
     ATTACK = []
     for off, cd in (({'hand': (-1, 0)}, None),

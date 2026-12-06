@@ -134,7 +134,11 @@ if __name__ == '__main__':
         o, ramps = paint(n)
         np.save(f'/home/claude/work/heroes3/rich_{n}.npy', o)
         # 게임 속 영웅은 오른쪽을 보고 그려야 함: 마법 기사는 GPT 그림이 왼쪽을 봐서 좌우를 뒤집음
-        np.save(f'/home/claude/work/heroes3/base_{n}.npy', o[:, ::-1].copy() if n in MIRROR else o)
+        fin = o[:, ::-1].copy() if n in MIRROR else o
+        if n == 'magic_knight':          # 뭉개진 다리를 원본 그림대로 다시 찍음
+            from retouch_mk import mk_legs
+            fin = mk_legs(fin)
+        np.save(f'/home/claude/work/heroes3/base_{n}.npy', fin)
         ramp_img(ramps, f'/tmp/ramps_{n}.png')
         ims += [np.load(f'/home/claude/work/heroes3/base_{n}_flat.npy'), np.load(f'/home/claude/work/heroes3/base_{n}.npy')]
         print(n, len({tuple(c) for c in o[..., :3][o[..., 3] > 0]}))

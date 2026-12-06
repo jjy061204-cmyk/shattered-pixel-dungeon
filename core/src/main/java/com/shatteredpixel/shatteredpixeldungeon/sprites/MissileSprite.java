@@ -191,10 +191,8 @@ public class MissileSprite extends ItemSprite implements Tweener.Listener {
 		} else if (item instanceof com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.PokerCard){
 			//모드: 포커 카드는 다른 투척 무기의 두 배 빠르기로 날아감
 			speed *= 2f;
-		} else if (item instanceof com.shatteredpixel.shatteredpixeldungeon.items.weapon.TrumpDeck.TrumpCard){
-			//모드: 트럼프 카드는 세 배 빠르기로 슈욱
-			speed *= 3f;
 		}
+		//모드: 트럼프 카드(도박사 전용 무기)는 일반 투척 무기와 같은 빠르기 (돌지 않고 일자로 날아가는 모양만 다름)
 		
 		PosTweener tweener = new PosTweener( this, to, d.length() / speed );
 		tweener.listener = this;

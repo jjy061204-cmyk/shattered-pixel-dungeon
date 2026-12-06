@@ -29,12 +29,13 @@ def spark(img, cx, cy, r=2, c=(255, 240, 180)):
         for (sx, sy) in ((1, 0), (-1, 0), (0, 1), (0, -1)): put(img, cx + sx * d, cy + sy * d, cc)
 
 class Rig:
-    def __init__(self, base, parts, order, upper, eyes=None, hide=None):
+    def __init__(self, base, parts, order, upper, eyes=None, hide=None, headed=()):
         """parts: {이름: 칸 마스크}, order: 그리는 순서(뒤→앞), upper: 'upper' 이동에 같이 움직이는 부위
         eyes(img, state) → img : 눈 반쯤/감음, hide: 숨길 수 있는 칸 (손에 든 소품 등)"""
         self.base = base; self.A0 = base[..., 3] > 0
         self.parts = {n: self.A0 & m for n, m in parts.items()}
         self.order = order; self.upper = set(upper); self.eyes = eyes
+        self.headed = set(headed)      # 머리에 붙은 부위(리본·머리카락): 'head' 이동을 같이 받음
         self.hide = hide if hide is not None else np.zeros((F, F), bool)
         tot = sum(m.sum() for m in self.parts.values())
         assert tot == self.A0.sum(), ('부위가 겹치거나 빠짐', tot, self.A0.sum())
@@ -53,6 +54,8 @@ class Rig:
         for name in self.order:
             dx, dy = off.get(name, (0, 0)); dx += ga[0]; dy += ga[1]
             if name in self.upper: dx += up[0]; dy += up[1]
+            if name in self.headed:
+                hd = off.get('head', (0, 0)); dx += hd[0]; dy += hd[1]
             m = self.parts[name] & ~HM
             ys, xs = np.where(m); ny, nx = ys + dy, xs + dx
             ok = (ny >= 0) & (ny < F) & (nx >= 0) & (nx < F)
@@ -236,4 +239,40 @@ def run_v7(R, hairL=(), hairR=(), lag=(), extra=None, feet=('footL', 'footR')):
         for k, n in enumerate(hairR): o[n] = (trail[k] + w[k], V7_HEAD[t] if k == 0 else 0)
         for n in lag: o[n] = (0, V7_HEAD[t])
         ids.append(R.add(R.compose(o, extra=(lambda img, t=t, b=b: extra(img, t, b)) if extra else None)))
+    return ids
+
+
+# ═══ 걸음 v8: 정령사 걸음을 바탕으로 — 다리는 따로 안 움직이고 몸 전체가 통통 이동하며,
+#     머리는 한 박자 늦게, 리본은 그다음 박자에 톡, 머리카락은 뒤로 살짝 날리며 흔들리고, 자락은 앞뒤로 한 번 산들 ═══
+V8_BOB = [0, -1, -2, -1, 0, -1, -2, -1]          # 몸 전체 (정령사 0,-2,-3,-1 보다 작게)
+V8_HEAD = [0, 1, 0, 0, 0, 1, 0, 0]               # 튀어 오를 때 머리가 한 박자 늦게 (정령사와 같음)
+V8_BOW = [0, 0, 1, 0, 0, 0, 1, 0]                # 리본은 그다음 박자에 (정령사와 같음)
+V8_HEM = [-1, 0, 1, 1, 1, 0, -1, -1]             # 자락 끝: 정령사 치맛단 흔들림의 절반
+V8_MID = [0, 0, 0, 1, 1, 0, 0, -1]               # 자락 허리 쪽 (정령사와 같음)
+def run_v8(R, hairL=(), hairR=(), bows=(), lag=(), swing=None, extra=None):
+    """hairL/hairR: 뿌리→끝 순서의 머리카락 마디 (머리에 붙은 부위), bows: 리본·장식, lag: 한 박자 늦게 들썩이는 소품(배낭 등)"""
+    ids = []
+    for t in range(8):
+        o = {'all': (0, V8_BOB[t]), 'upper': (1, 0), 'head': (0, V8_HEAD[t]),
+             'hemL': (V8_HEM[t], 0), 'hemR': (V8_HEM[t], 0), 'coatL': (V8_MID[t], 0), 'coatR': (V8_MID[t], 0)}
+        trail = [0, -1, -1, -2]
+        w = _wave(t, 4, [0, 0.3, 0.6, 0.8], 0.9)
+        for k, n in enumerate(hairL): o[n] = (trail[k] + w[k], 0)
+        for k, n in enumerate(hairR): o[n] = (trail[k] + w[k], 0)
+        for n in bows: o[n] = (0, V8_BOW[t])
+        for n in lag: o[n] = (0, V8_HEAD[t])
+        for n, xs in (swing or {}).items(): o[n] = (xs[t], o.get(n, (0, 0))[1])
+        ids.append(R.add(R.compose(o, extra=(lambda img, t=t: extra(img, t, V8_BOB[t])) if extra else None)))
+    return ids
+
+def stop_v8(R, hairL=(), hairR=(), bows=(), extra=None):
+    """멈춤: 머리카락 끝이 앞으로 쏠렸다 돌아오고, 자락이 1칸 앞→뒤로 가라앉고, 리본이 한 번 톡 (정령사와 같음, 작게)"""
+    seq = [([0, 0, 1, 1], 1, 1), ([0, 0, 0, 1], 0, 0), ([0, 0, 0, 0], -1, 0), ([0, 0, 0, 0], 0, 0)]
+    ids = []
+    for tips, hem, bw in seq:
+        o = {'hemL': (hem, 0), 'hemR': (hem, 0)}
+        for k, n in enumerate(hairL): o[n] = (tips[k], 0)
+        for k, n in enumerate(hairR): o[n] = (tips[k], 0)
+        for n in bows: o[n] = (0, bw)
+        ids.append(R.add(R.compose(o, extra=extra)))
     return ids

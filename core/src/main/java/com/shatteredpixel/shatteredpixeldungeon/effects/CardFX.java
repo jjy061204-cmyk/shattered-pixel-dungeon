@@ -127,7 +127,8 @@ public class CardFX {
 	//트럼프 덱: 카드가 일자로 슈욱 날아가며 뒤로 가는 잔상 줄
 	public static void streak( Visual missile, int color ){
 		if (missile == null || missile.parent == null) return;
-		missile.parent.addToBack( new Trail( missile, color, 0f, 0.18f, 0.003f ) );
+		//일반 투척 무기 빠르기에 맞춘 잔상 길이 (약 두 칸)
+		missile.parent.addToBack( new Trail( missile, color, 0f, 0.12f, 0.005f ) );
 	}
 
 	public static void onThrow( CharSprite thrower, Visual missile, int color ){

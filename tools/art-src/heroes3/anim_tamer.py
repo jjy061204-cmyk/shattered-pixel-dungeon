@@ -2,7 +2,7 @@
 import math, sys
 import numpy as np
 sys.path.insert(0, '/home/claude/work/heroes3')
-from hanim import Rig, put, spark, F, XX, YY, idle2, run2, stop2, run_spd, SPD_BODY, run_v7
+from hanim import Rig, put, spark, F, XX, YY, idle2, run2, stop2, run_spd, SPD_BODY, run_v7, run_v8, stop_v8
 import hanim
 hanim.RING = (30, 12, 10)   # 바깥 테두리도 퍼스널 컬러가 도는 검정
 import make3
@@ -14,8 +14,10 @@ r_, g_, b_ = [BASE[..., i].astype(int) for i in range(3)]
 CAPS = A0 & (b_ > r_ + 40) & (b_ > 120) & (XX >= 38) & (YY >= 33) & (YY <= 41)
 
 hand = (XX >= 38) & (XX <= 46) & (YY >= 33) & (YY <= 41)
-head = (YY <= 29) & (XX >= 15) & ~hand
-pack = (XX <= 21) & (YY >= 26) & (YY <= 45) & ~head
+hairL = (XX >= 15) & (XX <= 20) & (YY >= 21) & (YY <= 29)        # 뒤쪽(왼쪽) 옆머리
+hairR = (XX >= 37) & (XX <= 41) & (YY >= 21) & (YY <= 29)        # 앞쪽 옆머리
+head = (YY <= 29) & (XX >= 15) & ~hand & ~hairL & ~hairR
+pack = (XX <= 21) & (YY >= 26) & (YY <= 45) & ~head & ~hairL
 lantern = (XX >= 25) & (XX <= 31) & (YY >= 43) & (YY <= 48)
 legL = (YY >= 48) & (YY <= 56) & (XX >= 22) & (XX <= 29) & ~lantern
 legR = (YY >= 48) & (YY <= 56) & (XX >= 30) & (XX <= 38) & ~lantern
@@ -25,14 +27,15 @@ coatL = (XX <= 21) & (YY >= 46) & (YY <= 52) & ~pack
 hemL = (XX <= 21) & (YY >= 53)
 coatR = (XX >= 39) & (YY >= 42) & (YY <= 52) & ~hand
 hemR = (XX >= 39) & (YY >= 53)
-torso = ~(hand | head | pack | lantern | legL | legR | footL | footR | coatL | hemL | coatR | hemR)
-parts = dict(hemL=hemL, hemR=hemR, coatL=coatL, coatR=coatR, pack=pack, legL=legL, legR=legR, footL=footL, footR=footR, torso=torso, lantern=lantern, head=head, hand=hand)
+torso = ~(hand | head | hairL | hairR | pack | lantern | legL | legR | footL | footR | coatL | hemL | coatR | hemR)
+parts = dict(hemL=hemL, hemR=hemR, coatL=coatL, coatR=coatR, pack=pack, legL=legL, legR=legR, footL=footL, footR=footR, torso=torso,
+             hairL=hairL, hairR=hairR, lantern=lantern, head=head, hand=hand)
 
 def eyes(img, state):
     return make3.draw_eyes(img, 'tamer', state, SKIN)
 
-R = Rig(BASE, parts, ['hemL', 'hemR', 'coatL', 'coatR', 'pack', 'legL', 'legR', 'footL', 'footR', 'torso', 'lantern', 'head', 'hand'],
-        ['torso', 'head', 'hand', 'pack', 'lantern'], eyes=eyes, hide=CAPS)
+R = Rig(BASE, parts, ['hemL', 'hemR', 'coatL', 'coatR', 'pack', 'legL', 'legR', 'footL', 'footR', 'torso', 'lantern', 'hairL', 'hairR', 'head', 'hand'],
+        ['torso', 'head', 'hand', 'pack', 'lantern', 'hairL', 'hairR'], eyes=eyes, hide=CAPS, headed=('hairL', 'hairR'))
 
 CAP = [(20, 70, 140), (50, 150, 230), (120, 220, 255), (230, 252, 255)]
 SHELL = (60, 52, 58)
@@ -60,8 +63,9 @@ if __name__ == '__main__':
     IDLE, OFFS = idle2(R, extra=lambda o, t: pulse(o, t in (2, 3), (0, 1 if 2 <= t <= 5 else 0)))
     BLINK = R.blink(OFFS[5])
     # 걸음: 정령사와 같은 통통 걸음 + 배낭은 한 박자 늦게 들썩, 캡슐 손·등불은 걸음 반대로 흔들림
-    RUN = run_v7(R, lag=('pack',))
-    STOP = stop2(R)
+    # 걸음: 정령사처럼 몸 전체가 통통 이동, 머리가 한 박자 늦고 옆머리는 그다음 박자에 톡, 배낭도 한 박자 늦게 들썩, 등불은 살짝 흔들림
+    RUN = run_v8(R, bows=('hairL', 'hairR'), lag=('pack',), swing={'lantern': [0, 0, 1, 1, 0, 0, -1, -1]})
+    STOP = stop_v8(R, bows=('hairL', 'hairR'))
     # 공격: 캡슐을 치켜들었다가 앞으로 내리쳐 번쩍
     ATTACK = []
     for off, fl in (({'hand': (0, -1)}, 0),
