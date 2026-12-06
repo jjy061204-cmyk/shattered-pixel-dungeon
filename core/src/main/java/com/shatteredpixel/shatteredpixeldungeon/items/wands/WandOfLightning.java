@@ -21,6 +21,8 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.items.wands;
 
+import com.watabou.utils.PointF;
+import com.shatteredpixel.shatteredpixeldungeon.mechanics.CrystalBounce;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Badges;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
@@ -169,6 +171,39 @@ public class WandOfLightning extends DamageWand {
 		}
 	}
 	
+	//모드: 수정맥 벽에서 튕기는 번개 — 첫 줄기는 벽 앞까지 그림만 (벽에 붙어 서서 쏴도 자신을 맞히지 않음),
+	//  꺾인 둘째 줄기가 닿은 대상에서부터 원래처럼 번져 나감
+	@Override
+	public void fxToWall(Ballistica bolt, Callback callback) {
+		affected.clear();
+		arcs.clear();
+		arcs.add( new Lightning.Arc(curUser.sprite.center(), CrystalBounce.facePoint(bolt)));
+		curUser.sprite.parent.addToFront( new Lightning( arcs, null ) );
+		Sample.INSTANCE.play( Assets.Sounds.LIGHTNING );
+		callback.call();
+	}
+
+	@Override
+	public void fxBounce(PointF from, Ballistica bolt, Callback callback) {
+		affected.clear();
+		arcs.clear();
+		int cell = bolt.collisionPos;
+		Char ch = Actor.findChar( cell );
+		if (ch != null) {
+			if (ch instanceof DwarfKing){
+				Statistics.qualifiedForBossChallengeBadge = false;
+			}
+			affected.add( ch );
+			arcs.add( new Lightning.Arc(from, ch.sprite.center()));
+			arc(ch);
+		} else {
+			arcs.add( new Lightning.Arc(from, DungeonTilemap.raisedTileCenterToWorld(cell)));
+			CellEmitter.center( cell ).burst( SparkParticle.FACTORY, 3 );
+		}
+		curUser.sprite.parent.addToFront( new Lightning( arcs, null ) );
+		callback.call();
+	}
+
 	@Override
 	public void fx(Ballistica bolt, Callback callback) {
 

@@ -21,6 +21,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.items.wands;
 
+import com.shatteredpixel.shatteredpixeldungeon.mechanics.CrystalBounce;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Badges;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
@@ -168,6 +169,22 @@ public class WandOfTransfusion extends DamageWand {
 			GLog.p( Messages.get(this, "charged") );
 			attacker.sprite.emitter().burst(BloodParticle.BURST, 20);
 		}
+	}
+
+	//모드: 수정맥 벽에서 꺾이는 줄기
+	@Override
+	public void fxToWall(Ballistica beam, Callback callback) {
+		curUser.sprite.parent.add(
+				new Beam.HealthRay(curUser.sprite.center(), CrystalBounce.facePoint(beam)));
+		Sample.INSTANCE.play( Assets.Sounds.RAY );
+		callback.call();
+	}
+
+	@Override
+	public void fxBounce(PointF from, Ballistica beam, Callback callback) {
+		curUser.sprite.parent.add(
+				new Beam.HealthRay(from, DungeonTilemap.raisedTileCenterToWorld(beam.collisionPos)));
+		callback.call();
 	}
 
 	@Override

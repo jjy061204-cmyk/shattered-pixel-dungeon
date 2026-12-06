@@ -50,6 +50,14 @@ public class Ballistica {
 
 	public static final int WONT_STOP =     0;
 
+	//모드: 이 캐릭터는 맞히지 않고 지나감 (수정벽에서 튕긴 마법 탄이 쏜 이에게 되돌아올 때). 줄기를 만드는 동안만 잠깐 씀
+	public static com.shatteredpixel.shatteredpixeldungeon.actors.Char passThrough = null;
+
+	private static boolean blocking( int cell ){
+		com.shatteredpixel.shatteredpixeldungeon.actors.Char c = Actor.findChar( cell );
+		return c != null && c != passThrough;
+	}
+
 
 	public Ballistica( int from, int to, int params ){
 		sourcePos = from;
@@ -121,7 +129,7 @@ public class Ballistica {
 					&& cell != sourcePos
 					&& !Dungeon.level.passable[cell]
 					&& !Dungeon.level.avoid[cell]
-					&& Actor.findChar(cell) == null) {
+					&& !blocking(cell)) {
 				collide(path.get(path.size() - 1));
 			}
 
@@ -134,7 +142,7 @@ public class Ballistica {
 					collide(cell);
 				}
 			}
-			if (collisionPos == null && cell != sourcePos && stopChars && Actor.findChar( cell ) != null) {
+			if (collisionPos == null && cell != sourcePos && stopChars && blocking( cell )) {
 				collide(cell);
 			}
 			if (collisionPos == null && cell == to && stopTarget){

@@ -114,6 +114,12 @@ public class WandOfFrost extends DamageWand {
 		return Integer.toString(2 + level);
 	}
 
+	//모드: 수정맥 벽에서 튕긴 둘째 줄기도 같은 빛깔의 탄
+	@Override
+	protected int bounceMissile() {
+		return MagicMissile.FROST;
+	}
+
 	@Override
 	public void fx(Ballistica bolt, Callback callback) {
 		MagicMissile.boltFromChar(curUser.sprite.parent,

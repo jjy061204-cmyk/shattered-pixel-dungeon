@@ -57,6 +57,8 @@ import com.shatteredpixel.shatteredpixeldungeon.items.trinkets.ShardOfOblivion;
 import com.shatteredpixel.shatteredpixeldungeon.items.trinkets.WondrousResin;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.MagesStaff;
 import com.shatteredpixel.shatteredpixeldungeon.mechanics.Ballistica;
+import com.shatteredpixel.shatteredpixeldungeon.mechanics.CrystalBounce;
+import com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonTilemap;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.CellSelector;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
@@ -447,6 +449,32 @@ public abstract class Wand extends Item {
 		Sample.INSTANCE.play( Assets.Sounds.ZAP );
 	}
 
+	// ── 모드: 수정 광맥의 마법 탄 반사 (mechanics.CrystalBounce) ──
+	//수정맥 벽에 닿으면 튕기는 탄인지 (와드 설치처럼 탄이 아닌 것은 false)
+	public boolean bouncesOffCrystal(){
+		return true;
+	}
+
+	//튕기기 전 첫 줄기: 쏜 이 → 수정맥 벽 면. 기본은 이 완드의 탄 빛깔 (광선·번개 완드는 바꿔서 씀)
+	public void fxToWall( Ballistica bolt, Callback callback ){
+		MagicMissile missile = (MagicMissile) curUser.sprite.parent.recycle( MagicMissile.class );
+		missile.reset( bounceMissile(), curUser.sprite.center(), CrystalBounce.facePoint( bolt ), callback );
+		Sample.INSTANCE.play( Assets.Sounds.ZAP );
+	}
+
+	//튕긴 둘째 줄기: 벽 면(from) → 닿은 자리
+	public void fxBounce( PointF from, Ballistica bolt, Callback callback ){
+		MagicMissile missile = (MagicMissile) curUser.sprite.parent.recycle( MagicMissile.class );
+		Char ch = Actor.findChar( bolt.collisionPos );
+		missile.reset( bounceMissile(), from,
+				ch != null && ch.sprite != null ? ch.sprite.destinationCenter() : DungeonTilemap.raisedTileCenterToWorld( bolt.collisionPos ),
+				callback );
+	}
+
+	protected int bounceMissile(){
+		return MagicMissile.MAGIC_MISSILE;
+	}
+
 	public void staffFx( MagesStaff.StaffParticle particle ){
 		particle.color(0xFFFFFF); particle.am = 0.3f;
 		particle.setLifespan( 1f);
@@ -678,8 +706,12 @@ public abstract class Wand extends Item {
 
 				final Ballistica shot = new Ballistica( curUser.pos, target, curWand.collisionProperties(target));
 				int cell = shot.collisionPos;
+
+				//모드: 수정 광맥 — 탄이 수정맥 벽에 닿으면 한 번 튕김 (벽에 붙어 서서 벽으로 쏴도 튕김)
+				final Ballistica bounce = (curWand.cursed || !curWand.bouncesOffCrystal() || target == curUser.pos)
+						? null : CrystalBounce.bounce( shot, target, curUser );
 				
-				if (target == curUser.pos || cell == curUser.pos) {
+				if (target == curUser.pos || (cell == curUser.pos && bounce == null)) {
 					if (target == curUser.pos && curUser.hasTalent(Talent.SHIELD_BATTERY)){
 
 						if (curUser.buff(MagicImmune.class) != null){
@@ -708,10 +740,12 @@ public abstract class Wand extends Item {
 					return;
 				}
 
-				curUser.sprite.zap(cell);
+				curUser.sprite.zap(bounce != null && cell == curUser.pos ? CrystalBounce.wallOf(shot) : cell);
 
 				//attempts to target the cell aimed at if something is there, otherwise targets the collision pos.
-				if (Actor.findChar(target) != null)
+				if (bounce != null && Actor.findChar(bounce.collisionPos) != null)
+					QuickSlotButton.target(Actor.findChar(bounce.collisionPos));
+				else if (Actor.findChar(target) != null)
 					QuickSlotButton.target(Actor.findChar(target));
 				else
 					QuickSlotButton.target(Actor.findChar(cell));
@@ -764,9 +798,11 @@ public abstract class Wand extends Item {
 									}
 								});
 					} else {
-						curWand.fx(shot, new Callback() {
+						//튕기면: 벽까지 날아가 수정 빛을 튀기며 꺾여, 둘째 줄기가 닿은 자리에 효과
+						final Ballistica hit = bounce != null ? bounce : shot;
+						final Callback afterZap = new Callback() {
 							public void call() {
-								curWand.onZap(shot);
+								curWand.onZap(hit);
 								if (Random.Float() < WondrousResin.extraCurseEffectChance()){
 									WondrousResin.forcePositive = true;
 									CursedWand.cursedZap(curWand,
@@ -782,7 +818,18 @@ public abstract class Wand extends Item {
 									curWand.wandUsed();
 								}
 							}
-						});
+						};
+						if (bounce == null){
+							curWand.fx(shot, afterZap);
+						} else {
+							curWand.fxToWall(shot, new Callback() {
+								@Override
+								public void call() {
+									CrystalBounce.flash(shot, bounce);
+									curWand.fxBounce(CrystalBounce.facePoint(shot), bounce, afterZap);
+								}
+							});
+						}
 
 					}
 					curWand.cursedKnown = true;

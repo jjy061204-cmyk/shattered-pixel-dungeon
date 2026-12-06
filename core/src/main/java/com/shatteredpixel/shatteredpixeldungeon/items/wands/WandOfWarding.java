@@ -61,6 +61,12 @@ public class WandOfWarding extends Wand {
 		usesTargeting = false; //player usually targets wards or spaces, not enemies
 	}
 
+	//모드: 와드 설치는 수정맥 벽에서 튕기지 않음
+	@Override
+	public boolean bouncesOffCrystal() {
+		return false;
+	}
+
 	@Override
 	public int collisionProperties(int target) {
 		if (cursed)                                 return super.collisionProperties(target);

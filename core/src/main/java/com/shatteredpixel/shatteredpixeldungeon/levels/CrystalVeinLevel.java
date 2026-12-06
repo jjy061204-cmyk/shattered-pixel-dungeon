@@ -5,7 +5,7 @@
  *    통째로 수정: 수정맥 벽(벽면·테두리), 결정 바닥(특수 바닥), 수정 석상, 수정 기둥(칸마다 색이 다름)
  *    스며든 수정: 바위 결·벽 밑동·문 옆·책장·자갈 틈·사다리·우물·받침대·방책, 긴 풀 대신 결정 덤불, 풀 대신 수정 가루
  *  - 방·몹·아이템 수는 원작 광산과 같은 예산. 트롤 대장장이 퀘스트는 그대로
- *  - 아직 타일·지형만: 몹(수정 위습·결정화된 놀·프리즘 술사…), 마법 탄 반사, 수정 DM-300은 차례로 채울 예정
+ *  - 벽 기믹: 볼트형 마법이 수정맥 벽에 닿으면 한 번 튕김 (mechanics.CrystalBounce)
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -81,6 +81,9 @@ public class CrystalVeinLevel extends CavesLevel {
 	}
 
 	public static class PillarShard {}
+
+	//마법 탄이 수정맥 벽에 처음 튕길 때 한 번만 알려 줌 (층에 들어올 때마다)
+	public boolean bounceTold = false;
 
 	public static void shatterPillar( int cell ){
 		Level level = Dungeon.level;

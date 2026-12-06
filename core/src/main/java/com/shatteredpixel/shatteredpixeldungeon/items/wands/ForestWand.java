@@ -84,6 +84,7 @@ import com.shatteredpixel.shatteredpixeldungeon.levels.Level;
 import com.shatteredpixel.shatteredpixeldungeon.levels.PrisonLevel;
 import com.shatteredpixel.shatteredpixeldungeon.levels.Terrain;
 import com.shatteredpixel.shatteredpixeldungeon.mechanics.Ballistica;
+import com.shatteredpixel.shatteredpixeldungeon.mechanics.CrystalBounce;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.CellSelector;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
@@ -597,7 +598,60 @@ public class ForestWand extends Weapon {
 		public void cast( Hero user, int dst ) {
 			Spirit s = active();
 			if (s != null && user.sprite != null) user.sprite.centerEmitter().burst( s.particle(), 3 );
+			//수정 광맥: 정령 탄도 수정맥 벽에 닿으면 한 번 튕겨 모서리 너머로 날아감
+			if (dst != user.pos){
+				Ballistica first = new Ballistica( user.pos, dst, Ballistica.PROJECTILE );
+				Ballistica second = CrystalBounce.bounce( first, dst, user );
+				if (second != null && throwPos( user, dst ) == first.collisionPos){
+					castBounced( user, first, second );
+					return;
+				}
+			}
 			super.cast( user, dst );
+		}
+
+		//Item.cast와 같은 흐름을 두 줄기로: 쏜 이 → 벽 앞 칸(수정 빛이 튐) → 닿은 자리
+		private void castBounced( final Hero user, final Ballistica first, final Ballistica second ){
+			final int bounceCell = first.collisionPos;
+			final int cell = second.collisionPos;
+			user.sprite.zap( bounceCell == user.pos ? CrystalBounce.wallOf( first ) : bounceCell );
+			user.busy();
+			throwSound();
+			final Char enemy = Actor.findChar( cell );
+			QuickSlotButton.target( enemy );
+			final float delay = castDelay( user, cell );
+			final SpiritBolt bolt = this;
+			final Callback land = new Callback() {
+				@Override
+				public void call() {
+					curUser = user;
+					Item i = bolt.detach( user.belongings.backpack );
+					if (enemy != null){
+						if (i != null) bolt.onThrow( cell );
+						if (user.buff( Talent.LethalMomentumTracker.class ) != null){
+							user.buff( Talent.LethalMomentumTracker.class ).detach();
+							user.next();
+						} else {
+							user.spendAndNext( delay );
+						}
+					} else {
+						user.spend( delay );
+						if (i != null) bolt.onThrow( cell );
+						user.next();
+					}
+				}
+			};
+			final com.watabou.utils.PointF face = CrystalBounce.facePoint( first );
+			((com.shatteredpixel.shatteredpixeldungeon.sprites.MissileSprite) user.sprite.parent.recycle( com.shatteredpixel.shatteredpixeldungeon.sprites.MissileSprite.class ))
+					.reset( user.sprite.center(), face, this, new Callback() {
+						@Override
+						public void call() {
+							CrystalBounce.flash( first, second );
+							com.shatteredpixel.shatteredpixeldungeon.sprites.MissileSprite leg =
+									(com.shatteredpixel.shatteredpixeldungeon.sprites.MissileSprite) user.sprite.parent.recycle( com.shatteredpixel.shatteredpixeldungeon.sprites.MissileSprite.class );
+							leg.reset( face, enemy != null && enemy.sprite != null ? enemy.sprite.center() : DungeonTilemap.raisedTileCenterToWorld( cell ), bolt, land );
+						}
+					} );
 		}
 
 		//닿은 자리에서 정령 빛깔로 터짐 (맞든 빗나가든)
@@ -1216,23 +1270,39 @@ public class ForestWand extends Weapon {
 	}
 
 	//생명의 정령이 가운데 있을 때의 정령 탄: 곧은 빛줄기가 처음 닿는 대상을 꿰뚫음 (빗나가지 않음)
+	//  수정 광맥에서는 수정맥 벽에 닿으면 한 번 꺾임
 	private void lifeBeam( final Hero user, int dst ){
 		Ballistica b = new Ballistica( user.pos, dst, Ballistica.MAGIC_BOLT );
-		int cell = b.collisionPos;
-		user.sprite.zap( cell );
+		Ballistica bounced = dst == user.pos ? null : CrystalBounce.bounce( b, dst, user );
+		int cell = bounced != null ? bounced.collisionPos : b.collisionPos;
+		user.sprite.zap( bounced != null && b.collisionPos == user.pos ? CrystalBounce.wallOf( b ) : b.collisionPos );
 		Sample.INSTANCE.play( Assets.Sounds.RAY );
 		Invisibility.dispel();
 		Char ch = Actor.findChar( cell );
 		QuickSlotButton.target( ch );
+		if (bounced != null){
+			if (user.sprite.parent != null){
+				com.shatteredpixel.shatteredpixeldungeon.effects.Beam first = new com.shatteredpixel.shatteredpixeldungeon.effects.Beam.LightRay(
+						user.sprite.center(), CrystalBounce.facePoint( b ) );
+				first.hardlight( Spirit.LIFE.color );
+				user.sprite.parent.add( first );
+				com.shatteredpixel.shatteredpixeldungeon.effects.Beam second = new com.shatteredpixel.shatteredpixeldungeon.effects.Beam.LightRay(
+						CrystalBounce.facePoint( b ),
+						ch != null && ch.sprite != null ? ch.sprite.center() : DungeonTilemap.raisedTileCenterToWorld( cell ) );
+				second.hardlight( Spirit.LIFE.color );
+				user.sprite.parent.add( second );
+			}
+			CrystalBounce.flash( b, bounced );
+		}
 		if (ch != null && ch != user){
-			lifeRay( user, ch );
+			if (bounced == null) lifeRay( user, ch );
 			burst( ch, Spirit.LIFE.particle(), 12 );
 			fx( ch, Spirit.LIFE, "life" );
 			elemHit( Spirit.LIFE, ch, LIFE_BEAM_MUL * (SpiritSurge.active( user ) ? SpiritSurge.SPIRIT : 1f) );
 			lifeUsed();
 			if (!ch.isAlive()) SpiritSurge.onKill( user );
 		} else {
-			if (user.sprite.parent != null){
+			if (bounced == null && user.sprite.parent != null){
 				com.shatteredpixel.shatteredpixeldungeon.effects.Beam ray = new com.shatteredpixel.shatteredpixeldungeon.effects.Beam.LightRay(
 						user.sprite.center(), DungeonTilemap.raisedTileCenterToWorld( cell ) );
 				ray.hardlight( Spirit.LIFE.color );

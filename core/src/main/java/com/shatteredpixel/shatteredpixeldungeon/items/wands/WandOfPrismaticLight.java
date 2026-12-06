@@ -21,6 +21,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.items.wands;
 
+import com.shatteredpixel.shatteredpixeldungeon.mechanics.CrystalBounce;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Challenges;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
@@ -150,6 +151,23 @@ public class WandOfPrismaticLight extends DamageWand {
 		} else {
 			return Integer.toString(10 + 5*level);
 		}
+	}
+
+	//모드: 수정맥 벽에서 꺾이는 빛줄기 — 첫 줄기도 지나는 곳을 비추고, 벽 면에서 꺾여 둘째 줄기가 이어짐
+	@Override
+	public void fxToWall(Ballistica beam, Callback callback) {
+		affectMap(beam);
+		curUser.sprite.parent.add(
+				new Beam.LightRay(curUser.sprite.center(), CrystalBounce.facePoint(beam)));
+		Sample.INSTANCE.play( Assets.Sounds.RAY );
+		callback.call();
+	}
+
+	@Override
+	public void fxBounce(PointF from, Ballistica beam, Callback callback) {
+		curUser.sprite.parent.add(
+				new Beam.LightRay(from, DungeonTilemap.raisedTileCenterToWorld(beam.collisionPos)));
+		callback.call();
 	}
 
 	@Override
