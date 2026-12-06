@@ -227,7 +227,7 @@ public class HeroSprite extends CharSprite {
 
 		TextureFilm film;
 		if (look != null && look.hdSheet() != null){
-			film = new TextureFilm( texture, look.hdFrame(), look.hdFrame() );
+			film = new TextureFilm( texture, HD_WIDTH, HD_HEIGHT );
 			//칸 아래 가운데를 기준으로 커지므로 발은 그대로 땅에 붙음
 			float s = HD_SCALE * look.hdScale();
 			smooth( texture, s );
@@ -447,13 +447,11 @@ public class HeroSprite extends CharSprite {
 	//모드: 세밀한 도트 영웅의 첫 프레임에서 몸이 있는 가운데 부분(48x64)을 잘라 height 높이로 줄인 그림.
 	//몸을 키워 그리는 영웅(마법 기사)은 그만큼 좁게 잘라서, 초상화에서도 다른 영웅과 키가 같아 보이게 함
 	public static Image hdPortrait( HeroClass cl, float height ){
-		int f = cl.hdFrame();
-		float u = f / 64f;              //64칸 기준 한 칸이 시트에서 몇 칸인지
-		float k = cl.hdScale() * u;     //64칸 영웅에 견준 몸 크기
-		int w = Math.round( 48f * u / k );
-		int h = Math.min( f, Math.round( 64f * u / k ) );
-		int x0 = Math.max( 0, Math.round( f / 2f - w / 2f - 0.5f ) );
-		Image hd = new Image( cl.hdSheet(), x0, f - h, w, h );
+		float k = cl.hdScale();
+		int w = Math.round( 48f / k );
+		int h = Math.min( HD_HEIGHT, Math.round( HD_HEIGHT / k ) );
+		int x0 = Math.max( 0, Math.round( HD_WIDTH / 2f - w / 2f - 0.5f ) );
+		Image hd = new Image( cl.hdSheet(), x0, HD_HEIGHT - h, w, h );
 		smooth( hd.texture );
 		hd.scale.set( height / h );
 		return hd;

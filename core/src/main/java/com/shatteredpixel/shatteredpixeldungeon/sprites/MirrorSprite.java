@@ -60,7 +60,7 @@ public class MirrorSprite extends MobSprite {
 		TextureFilm film;
 		HeroClass cl = Dungeon.hero != null ? Dungeon.hero.heroClass : HeroClass.WARRIOR;
 		if (cl.hdSheet() != null){
-			film = new TextureFilm( texture, cl.hdFrame(), cl.hdFrame() );
+			film = new TextureFilm( texture, HeroSprite.HD_WIDTH, HeroSprite.HD_HEIGHT );
 			float s = HeroSprite.HD_SCALE * cl.hdScale();
 			HeroSprite.smooth( texture, s );
 			scale.set( s );
