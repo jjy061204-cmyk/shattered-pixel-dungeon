@@ -87,8 +87,8 @@ public class WndGachaInfo extends Window {
 		//배너 규칙
 		y = header( c, Messages.get( this, "h_banner" ), 0xFFFFFF, y );
 		switch (banner){
-			case CASINO: {
-				Item feat = preview( Gacha.featuredGear(), 1 );
+			case CASINO: case ROULETTE: case LOUNGE: {
+				Item feat = preview( Gacha.featuredGear( banner ), 1 );
 				y = text( c, Messages.get( this, "rule_casino", feat.name() ), y );
 				break;
 			}
@@ -108,11 +108,12 @@ public class WndGachaInfo extends Window {
 
 		//5성
 		y = header( c, Messages.get( this, "h_five" ), Gacha.starColor( 5 ), y, 5 );
-		boolean gearOnly = banner == Gacha.Banner.AUCTION && Gacha.featuredArtifact() != null;
-		if (!gearOnly){
+		//유물 픽업 배너는 유물이 남아 있는 동안 5성이 모두 유물
+		boolean relicOnly = banner == Gacha.Banner.AUCTION && Gacha.featuredArtifact() != null;
+		if (!relicOnly){
 			for (Class<?> g : Gacha.FIVE_GEAR){
 				Item it = preview( g, 1 );
-				boolean feat = banner == Gacha.Banner.CASINO && g == Gacha.featuredGear();
+				boolean feat = banner.gearPickup() && g == Gacha.featuredGear( banner );
 				y = itemRow( c, it, Messages.get( this, feat ? "row_five_pickup" : "row_five", it.name() ), y );
 			}
 		}

@@ -271,6 +271,120 @@ def banner_table():
                 c = cv.get(x, y); cv.put(x, y, mix(c, hexc('#020a04'), 0.35))
     return cv.im
 
+def banner_roulette():
+    """황금 룰렛: 호박빛 바탕에 커다란 룰렛판이 픽업 아이템 뒤에서 빛남"""
+    cv = Canvas(W, H)
+    pal = [hexc('#140a02'), hexc('#24120a'), hexc('#3a1e0c'), hexc('#542c10'), hexc('#6e3c14'), hexc('#8a521c'), hexc('#a86a24')]
+    for y in range(H):
+        for x in range(W):
+            d = math.hypot((x - FX) * 0.85, (y - FY) * 1.15) / 112.0
+            t = 0.95 - d - (0.12 if x < 60 else 0) * (1 - x / 60.0)
+            cv.put(x, y, ramp(pal, t, x, y))
+    rays(cv, FX, FY, 20, hexc('#b8782c'), None, 36, 90, x0=48)
+    # 룰렛판: 금 테 · 칸 37개(초록 0 하나) · 안쪽 금 고리 · 나무 원뿔과 바퀴살
+    R0, R1, R2, R3 = 35.5, 33.0, 25.5, 23.0
+    for y in range(H):
+        for x in range(W):
+            d = math.hypot(x - FX, y - FY)
+            if d > R0: continue
+            ang = (math.degrees(math.atan2(y - FY, x - FX)) + 90 + 4) % 360
+            if d > R1:
+                c = hexc('#f4d27a') if (ang < 180) else hexc('#b8862a')
+                if int(ang / 10) % 3 == 0: c = hexc('#fff0b0')
+            elif d > R2:
+                pocket = int(ang / (360 / 37.0))
+                if pocket == 0: c = hexc('#22a046')
+                elif pocket % 2: c = hexc('#c82838')
+                else: c = hexc('#221a26')
+                # 칸 사이 금 줄
+                if (ang % (360 / 37.0)) < 1.4: c = hexc('#d8a84a')
+                if d > R1 - 1.2: c = mix(c, hexc('#000000'), 0.35)
+            elif d > R3:
+                c = hexc('#e8c060')
+            else:
+                spoke = min(abs(((ang + 22.5) % 45) - 22.5), 99) < 4
+                c = ramp([hexc('#4a2a12'), hexc('#6e4220'), hexc('#8a5a2a'), hexc('#a8743a')], 0.9 - d / 30.0, x, y)
+                if spoke and d > 8: c = hexc('#e8c060')
+            cv.put(x, y, c)
+    glow(cv, FX, FY, 24, hexc('#fff0b0'), 0.7)
+    # 굴러가는 공 (흰 공)
+    for (bx, by) in [(FX + 20, FY - 21)]:
+        cv.sprite([".WW.", "WWWs", "WWss", ".ss."], {'W': hexc('#ffffff'), 's': hexc('#c8c2d0')}, bx - 2, by - 2)
+    # 흩날리는 칩·금화
+    for (cx, cy) in [(70, 18), (78, 66), (150, 10), (152, 70), (62, 46)]:
+        cv.sprite(COIN_S, PAL_S, cx - 2, cy - 2)
+    cv.sprite(CHIP_S, PAL_S, 140, 60)
+    cv.sprite(CHIP_S, PAL_S, 76, 30)
+    for (cx, cy, b) in [(92, 8, True), (138, 6, False), (154, 46, True), (84, 52, False), (66, 10, False), (100, 74, False)]:
+        sparkle(cv, cx, cy, hexc('#fff6c8'), b)
+    for y in range(H):
+        for x in range(0, 72):
+            k = (1 - x / 72.0) * 0.4
+            if k > bayer(x, y) * 0.8:
+                c = cv.get(x, y); cv.put(x, y, mix(c, hexc('#0a0402'), 0.3))
+    return cv.im
+
+def banner_lounge():
+    """VIP 라운지: 남보라 밤빛, 아르데코 금빛 부채무늬, 보랏빛 조명, 벨벳 줄"""
+    cv = Canvas(W, H)
+    pal = [hexc('#05040e'), hexc('#0a0818'), hexc('#120e26'), hexc('#1c1436'), hexc('#281a48'), hexc('#36225a')]
+    for y in range(H):
+        for x in range(W):
+            d = math.hypot((x - FX) * 0.9, (y - FY) * 1.1) / 110.0
+            t = 0.95 - d - (0.12 if x < 60 else 0) * (1 - x / 60.0)
+            cv.put(x, y, ramp(pal, t, x, y))
+    # 아르데코 부채: 받침 가운데(아래)에서 위로 퍼지는 금 줄과 동심 호
+    ox, oy = FX, FY + 30
+    for y in range(H):
+        for x in range(40, W):
+            dx, dy = x - ox, y - oy
+            if dy > 0: continue
+            d = math.hypot(dx, dy)
+            if d < 10 or d > 58: continue
+            ang = math.degrees(math.atan2(-dy, dx))       # 0~180
+            line = (ang % 12) < 1.3
+            arc = any(abs(d - r) < 0.6 for r in (24, 36, 48))
+            if line or arc:
+                fade = 1 - (d - 10) / 50.0
+                # 가까운 곳은 또렷하게, 먼 곳만 점점이 흐려짐
+                if d < 44 or fade > bayer(x, y) * 0.9:
+                    cv.put(x, y, hexc('#e0b050') if arc else hexc('#a8782c'))
+    glow(cv, FX, FY, 30, hexc('#c88cff'), 0.55)
+    glow(cv, FX, FY, 15, hexc('#f4e0ff'), 0.75)
+    # 위에서 내려오는 보랏빛 조명 두 줄기
+    for (sx, tx) in [(92, 104), (138, 124)]:
+        for y in range(0, 60):
+            cx = sx + (tx - sx) * y / 60.0
+            w = 2 + y * 0.18
+            for x in range(int(cx - w), int(cx + w) + 1):
+                if 0.35 * (1 - y / 70.0) > bayer(x, y) * 0.9:
+                    cv.put(x, y, hexc('#b48cff', 110))
+    # 받침: 검은 대리석 단 + 금테
+    for y in range(FY + 16, FY + 24):
+        for x in range(FX - 20, FX + 21):
+            edge = y == FY + 16
+            c = hexc('#f0c64a') if edge else (hexc('#2a2238') if (x + y) % 7 else hexc('#3a3050'))
+            cv.put(x, y, c)
+    # 벨벳 줄과 금 기둥 (아래)
+    for px in (72, 152):
+        for y in range(56, 76):
+            cv.put(px, y, hexc('#f0c64a')); cv.put(px + 1, y, hexc('#a8781e'))
+        for (dx, dy) in [(-1, 55), (0, 54), (1, 54), (2, 55)]:
+            cv.put(px + dx, dy, hexc('#ffe27a'))
+    for x in range(74, 152):
+        t = (x - 74) / 78.0
+        y = int(60 + 8 * math.sin(t * math.pi))
+        cv.put(x, y, hexc('#a01830')); cv.put(x, y + 1, hexc('#6a0e20'))
+    for (cx, cy, b) in [(96, 10, True), (132, 6, False), (150, 24, True), (86, 34, False), (68, 14, False), (124, 72, False)]:
+        sparkle(cv, cx, cy, hexc('#f0e0ff'), b)
+    for y in range(H):
+        for x in range(0, 72):
+            k = (1 - x / 72.0) * 0.4
+            if k > bayer(x, y) * 0.8:
+                c = cv.get(x, y); cv.put(x, y, mix(c, hexc('#020108'), 0.3))
+    return cv.im
+
+
 # ---------- 카드 ----------
 CW, CH = 22, 30
 def card_base(border, inner, body, corner=True):
@@ -404,8 +518,9 @@ def halo():
     return cv.im
 
 def build_sheet():
-    sh = Image.new('RGBA', (256, 256), (0, 0, 0, 0))
-    for i, f in enumerate((banner_casino, banner_auction, banner_table)):
+    # 배너는 Gacha.Banner 순서대로 세로로 (로열 카지노 · 골동품 경매 · 행운의 테이블 · 황금 룰렛 · VIP 라운지)
+    sh = Image.new('RGBA', (256, 512), (0, 0, 0, 0))
+    for i, f in enumerate((banner_casino, banner_auction, banner_table, banner_roulette, banner_lounge)):
         sh.alpha_composite(f(), (0, i * 80))
     sh.alpha_composite(card_back(), (160, 0))
     for i, s in enumerate((3, 4, 5)):
@@ -423,13 +538,15 @@ def build_sheet():
     sh.alpha_composite(ribbon(hexc('#e8404c'), hexc('#c0283a'), hexc('#8a1428')), (160, 68))
     sh.alpha_composite(ribbon(hexc('#3aa8b8'), hexc('#1e7a8a'), hexc('#0e4e5e')), (160, 78))
     sh.alpha_composite(ribbon(hexc('#4ac06a'), hexc('#2a8a46'), hexc('#145a2a')), (160, 88))
+    sh.alpha_composite(ribbon(hexc('#f0b030'), hexc('#c8801c'), hexc('#8a5010')), (160, 98))
+    sh.alpha_composite(ribbon(hexc('#a070e0'), hexc('#7040b0'), hexc('#46207a')), (160, 108))
     sh.alpha_composite(halo(), (206, 68))
     return sh
 
 if __name__ == '__main__':
     sh = build_sheet()
     sh.save(OUT + 'gacha.png')
-    pv = sh.resize((256 * 4, 256 * 4), Image.NEAREST)
+    pv = sh.resize((256 * 2, 512 * 2), Image.NEAREST)
     bg = Image.new('RGBA', pv.size, (60, 56, 70, 255)); bg.alpha_composite(pv); bg.save(OUT + 'gacha_pv.png')
     if len(sys.argv) > 1 and sys.argv[1] == 'write':
         sh.save(A + 'interfaces/gacha.png'); print('written')

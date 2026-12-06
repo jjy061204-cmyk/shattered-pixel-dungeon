@@ -86,12 +86,14 @@ public class WndGacha extends Window {
 		pos = title.bottom() + 3;
 
 		//배너
-		final Gacha.Banner[] banners = Gacha.Banner.values();
-		int start = Math.max( 0, Math.min( banners.length - 1, chips.lastBanner ) );
+		//넘기는 순서: 장비 픽업 셋 → 유물 픽업 → 상시 (마지막에 본 배너부터)
+		final Gacha.Banner[] banners = Gacha.DISPLAY;
+		Gacha.Banner last = Gacha.Banner.values()[ Math.max( 0, Math.min( Gacha.Banner.values().length - 1, chips.lastBanner ) ) ];
+		int start = Gacha.displayIndex( last );
 		carousel = new GachaCarousel( banners.length, start, new GachaCarousel.Listener() {
 			@Override
 			public void onPageChanged( int page ) {
-				chips.lastBanner = page;
+				chips.lastBanner = banners[page].ordinal();
 				Sample.INSTANCE.play( Assets.Sounds.CLICK, 0.5f, 1.3f );
 				refresh();
 			}
@@ -277,11 +279,11 @@ public class WndGacha extends Window {
 	}
 
 	public Gacha.Banner banner(){
-		return Gacha.Banner.values()[ carousel.page() ];
+		return Gacha.DISPLAY[ carousel.page() ];
 	}
 
 	private void refreshTexts(){
-		Gacha.Banner b = carousel == null ? Gacha.Banner.values()[0] : banner();
+		Gacha.Banner b = carousel == null ? Gacha.DISPLAY[0] : banner();
 
 		rates.text( Messages.get( this, "rates" ) );
 
@@ -292,7 +294,7 @@ public class WndGacha extends Window {
 		if (b.pickup() && chips.guaranteed[ b.ordinal() ]){
 			p += "\n" + Messages.get( this, "guaranteed" );
 		} else {
-			p += "\n" + Messages.get( this, "note_" + b.name().toLowerCase() );
+			p += "\n" + Messages.get( this, "note_" + (b.gearPickup() ? "casino" : b.name().toLowerCase()) );
 		}
 		pity.text( p );
 
@@ -379,7 +381,12 @@ public class WndGacha extends Window {
 			add( art );
 
 			halo = GachaArt.halo();
-			halo.hardlight( banner == Gacha.Banner.AUCTION ? 0x9CF0FF : 0xFFE08A );
+			switch (banner){
+				case AUCTION: halo.hardlight( 0x9CF0FF ); break;
+				case LOUNGE:  halo.hardlight( 0xE0A8FF ); break;
+				case ROULETTE: halo.hardlight( 0xFFF0B0 ); break;
+				default:      halo.hardlight( 0xFFE08A ); break;
+			}
 			halo.alpha( 0.55f );
 			halo.origin.set( halo.width / 2f, halo.height / 2f );
 			add( halo );
@@ -411,8 +418,8 @@ public class WndGacha extends Window {
 
 		private String subText(){
 			switch (banner){
-				case CASINO: {
-					Item it = (Item) Reflection.newInstance( Gacha.featuredGear() );
+				case CASINO: case ROULETTE: case LOUNGE: {
+					Item it = (Item) Reflection.newInstance( Gacha.featuredGear( banner ) );
 					return Messages.get( WndGacha.class, "sub_casino", it.name() );
 				}
 				case AUCTION: {
@@ -430,8 +437,8 @@ public class WndGacha extends Window {
 		private ArrayList<Item> showcase(){
 			ArrayList<Item> list = new ArrayList<>();
 			switch (banner){
-				case CASINO:
-					list.add( (Item) Reflection.newInstance( Gacha.featuredGear() ) );
+				case CASINO: case ROULETTE: case LOUNGE:
+					list.add( (Item) Reflection.newInstance( Gacha.featuredGear( banner ) ) );
 					break;
 				case AUCTION: {
 					Class<? extends Artifact> a = Gacha.featuredArtifact();
@@ -439,7 +446,10 @@ public class WndGacha extends Window {
 					break;
 				}
 				case TABLE: default:
-					for (Class<?> c : Gacha.FIVE_GEAR) list.add( (Item) Reflection.newInstance( c ) );
+					//상시 배너: 이번 지역의 장비 픽업 셋을 부채꼴로
+					for (Gacha.Banner g : Gacha.DISPLAY){
+						if (g.gearPickup()) list.add( (Item) Reflection.newInstance( Gacha.featuredGear( g ) ) );
+					}
 					break;
 			}
 			return list;

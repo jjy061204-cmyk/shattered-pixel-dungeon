@@ -16,6 +16,7 @@ import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.items.armor.Armor;
 import com.shatteredpixel.shatteredpixeldungeon.items.armor.ChipMail;
 import com.shatteredpixel.shatteredpixeldungeon.items.armor.HighRollerSuit;
+import com.shatteredpixel.shatteredpixeldungeon.items.armor.PokerFace;
 import com.shatteredpixel.shatteredpixeldungeon.items.artifacts.Artifact;
 import com.shatteredpixel.shatteredpixeldungeon.items.food.BananaMilk;
 import com.shatteredpixel.shatteredpixeldungeon.items.food.Bonster;
@@ -32,9 +33,14 @@ import com.shatteredpixel.shatteredpixeldungeon.items.modern.CanCoffee;
 import com.shatteredpixel.shatteredpixeldungeon.items.modern.IcedAmericano;
 import com.shatteredpixel.shatteredpixeldungeon.items.wands.Wand;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.Weapon;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.AceOfSpades;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.DealersRake;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.DiceMace;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.DoubleOrNothing;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.JackpotHammer;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.LuckySeven;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.QueenOfHearts;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.RouletteShield;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.RoyalFlush;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.watabou.utils.Random;
@@ -45,7 +51,7 @@ import java.util.ArrayList;
 //운명의 딜러의 뽑기: 확률·천장·배너·보상 상자
 // - 5성 5%, 4성 15%, 3성 80%
 // - 10번 안에 4성 이상 1개는 꼭 나옴, 5성이 50번(카드 카운팅으로 45/40/35번) 안 나오면 다음은 5성
-// - 픽업 배너의 5성은 반반, 지면 다음 5성은 그 배너의 픽업이 확정 (천장은 세 배너가 함께 씀)
+// - 픽업 배너(장비 셋 + 유물 하나)의 5성은 반반, 지면 다음 5성은 그 배너의 픽업이 확정 (천장은 모든 배너가 함께 씀)
 // - 3성: 물약·주문서·음식·버프 아이템
 // - 4성: +1~2 장비(무기·갑옷·완드·반지) 또는 뽑기에서만 나오는 4티어 특수 장비(+0)
 // - 5성: 강화된 유물(+3~4) 또는 5성 전용 5티어 장비(+1~2)
@@ -61,10 +67,20 @@ public class Gacha {
 	//4성 일반 장비의 비율 (무기 · 갑옷 · 완드 · 반지)
 	public static final float[] FOUR_SPLIT = { 35, 25, 20, 20 };
 
+	//배너 (순서는 저장에 쓰이므로 새 배너는 뒤에 붙임. 화면에 보이는 순서는 DISPLAY)
 	public enum Banner {
-		CASINO,     //로열 카지노: 5성 전용 장비 픽업
-		AUCTION,    //골동품 경매: 강화 유물 픽업
-		TABLE;      //행운의 테이블: 상시
+		CASINO   ( 0 ),     //로열 카지노: 5성 전용 장비 픽업 1
+		AUCTION  ( -1 ),    //골동품 경매: 강화 유물 픽업
+		TABLE    ( -1 ),    //행운의 테이블: 상시
+		ROULETTE ( 1 ),     //황금 룰렛: 5성 전용 장비 픽업 2
+		LOUNGE   ( 2 );     //VIP 라운지: 5성 전용 장비 픽업 3
+
+		//장비 픽업 배너의 자리 (-1이면 장비 픽업이 아님)
+		public final int gearSlot;
+
+		Banner( int gearSlot ){
+			this.gearSlot = gearSlot;
+		}
 
 		public String title(){
 			return Messages.get( Gacha.class, "banner_" + name().toLowerCase() );
@@ -77,10 +93,26 @@ public class Gacha {
 		public boolean pickup(){
 			return this != TABLE;
 		}
+
+		public boolean gearPickup(){
+			return gearSlot >= 0;
+		}
 	}
 
-	//5성 전용 장비: 로열 카지노의 픽업이 5층마다 차례로 바뀜
-	public static final Class<?>[] FIVE_GEAR = { JackpotHammer.class, RoyalFlush.class, HighRollerSuit.class };
+	//뽑기 창에서 넘기는 순서: 장비 픽업 셋 → 유물 픽업 → 상시
+	public static final Banner[] DISPLAY = { Banner.CASINO, Banner.ROULETTE, Banner.LOUNGE, Banner.AUCTION, Banner.TABLE };
+
+	public static int displayIndex( Banner b ){
+		for (int i = 0; i < DISPLAY.length; i++) if (DISPLAY[i] == b) return i;
+		return 0;
+	}
+
+	//5성 전용 장비 9종: 5층마다 장비 픽업 배너 셋이 세 개씩 차례로 픽업함
+	// 1~5층 잭팟·로열 플러시·하이 롤러 수트, 6~10층 스페이드 에이스·하트 퀸·더블 오어 낫싱,
+	// 11~15층 룰렛·럭키 세븐·포커 페이스, 16층부터 다시 처음부터
+	public static final Class<?>[] FIVE_GEAR = { JackpotHammer.class, RoyalFlush.class, HighRollerSuit.class,
+			AceOfSpades.class, QueenOfHearts.class, DoubleOrNothing.class,
+			RouletteShield.class, LuckySeven.class, PokerFace.class };
 	//4성 특수 장비
 	public static final Class<?>[] FOUR_GEAR = { DiceMace.class, DealersRake.class, ChipMail.class };
 
@@ -106,8 +138,10 @@ public class Gacha {
 		return Math.max( 0, (Dungeon.depth - 1) / 5 );
 	}
 
-	public static Class<?> featuredGear(){
-		return FIVE_GEAR[ region() % FIVE_GEAR.length ];
+	//장비 픽업 배너의 이번 지역 픽업
+	public static Class<?> featuredGear( Banner b ){
+		int slot = Math.max( 0, b.gearSlot );
+		return FIVE_GEAR[ (region() * 3 + slot) % FIVE_GEAR.length ];
 	}
 
 	public static Class<?> otherGear( Class<?> not ){
@@ -186,8 +220,8 @@ public class Gacha {
 	private static Item fiveStar( LuckyChips st, Banner b, Result res ){
 		int g = b.ordinal();
 		switch (b){
-			case CASINO: {
-				Class<?> feat = featuredGear();
+			case CASINO: case ROULETTE: case LOUNGE: {
+				Class<?> feat = featuredGear( b );
 				if (st.guaranteed[g] || Random.Int( 2 ) == 0){
 					st.guaranteed[g] = false;
 					res.featured = true;

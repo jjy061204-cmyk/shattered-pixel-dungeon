@@ -1073,6 +1073,12 @@ public class ItemSpriteSheet {
 	public static final int JACKPOT_HAMMER    = MOD_WEAPON2+7;  //잭팟
 	public static final int ROYAL_FLUSH       = MOD_WEAPON2+8;  //로열 플러시
 	public static final int HIGH_ROLLER_SUIT  = MOD_WEAPON2+9;  //하이 롤러 수트
+	public static final int ACE_OF_SPADES     = MOD_WEAPON2+10; //스페이드 에이스
+	public static final int QUEEN_OF_HEARTS   = MOD_WEAPON2+11; //하트 퀸
+	public static final int DOUBLE_OR_NOTHING = MOD_WEAPON2+12; //더블 오어 낫싱
+	public static final int ROULETTE_SHIELD   = MOD_WEAPON2+13; //룰렛
+	public static final int LUCKY_SEVEN       = MOD_WEAPON2+14; //럭키 세븐
+	public static final int POKER_FACE        = MOD_WEAPON2+15; //포커 페이스
 	static{
 		assignItemRect( POKER_CARD, 10, 13 );
 		assignItemRect( GAMBLER_DECK, 16, 16 );
@@ -1084,6 +1090,12 @@ public class ItemSpriteSheet {
 		assignItemRect( JACKPOT_HAMMER, 16, 16 );
 		assignItemRect( ROYAL_FLUSH, 16, 16 );
 		assignItemRect( HIGH_ROLLER_SUIT, 16, 16 );
+		assignItemRect( ACE_OF_SPADES, 16, 16 );
+		assignItemRect( QUEEN_OF_HEARTS, 16, 16 );
+		assignItemRect( DOUBLE_OR_NOTHING, 16, 16 );
+		assignItemRect( ROULETTE_SHIELD, 16, 16 );
+		assignItemRect( LUCKY_SEVEN, 16, 16 );
+		assignItemRect( POKER_FACE, 16, 16 );
 	}
 	static{
 		assignItemRect(RIFT_DAGGER, 16, 16);

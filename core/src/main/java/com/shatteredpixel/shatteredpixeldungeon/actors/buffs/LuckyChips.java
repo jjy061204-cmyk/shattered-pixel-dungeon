@@ -65,7 +65,7 @@ public class LuckyChips extends Buff implements ActionIndicator.Action {
 	public int pity4 = 0;
 	public int pulls = 0;
 	public boolean[] guaranteed = new boolean[ Gacha.Banner.values().length ];
-	public int lastBanner = 0;
+	public int lastBanner = 0;      //마지막에 본 배너 (Gacha.Banner 순서 번호)
 	private boolean welcomed = false;
 
 	//뽑기 기록 (최근 것이 뒤)

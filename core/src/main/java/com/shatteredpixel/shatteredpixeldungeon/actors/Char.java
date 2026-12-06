@@ -621,6 +621,8 @@ public abstract class Char extends Actor {
 			//모드: 마법 기사 '반격의 점토'
 			if (enemy instanceof com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero){
 				com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent.onHeroDodged( (com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero) enemy, this );
+				//모드: 포커 페이스 갑옷의 블러프
+				com.shatteredpixel.shatteredpixeldungeon.items.armor.PokerFace.onHeroDodged( (com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero) enemy );
 			}
 
 			if (enemy.sprite != null){

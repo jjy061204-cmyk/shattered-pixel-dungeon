@@ -568,7 +568,7 @@ public class WndJournal extends WndTabbed {
 	public static class CatalogTab extends Component{
 		
 		private RedButton[] itemButtons;
-		private static final int NUM_BUTTONS = 4;
+		private static final int NUM_BUTTONS = 5;
 
 		public static int currentItemIdx   = 0;
 		private static float[] scrollPositions = new float[NUM_BUTTONS];
@@ -578,6 +578,7 @@ public class WndJournal extends WndTabbed {
 		private static final int CONSUM_IDX = 1;
 		private static final int BESTIARY_IDX = 2;
 		private static final int LORE_IDX = 3;
+		private static final int GACHA_IDX = 4;     //모드: 도박사 뽑기 전용 목록
 
 		private ScrollingGridPane grid;
 		
@@ -599,6 +600,7 @@ public class WndJournal extends WndTabbed {
 			itemButtons[CONSUM_IDX].icon(new ItemSprite(ItemSpriteSheet.POTION_HOLDER));
 			itemButtons[BESTIARY_IDX].icon(new ItemSprite(ItemSpriteSheet.MOB_HOLDER));
 			itemButtons[LORE_IDX].icon(new ItemSprite(ItemSpriteSheet.DOCUMENT_HOLDER));
+			itemButtons[GACHA_IDX].icon(new ItemSprite(ItemSpriteSheet.JACKPOT_HAMMER));
 
 			grid = new ScrollingGridPane(){
 				@Override
@@ -684,6 +686,22 @@ public class WndJournal extends WndTabbed {
 				for (Bestiary bestiary : Bestiary.values()){
 					grid.addHeader("_" + Messages.titleCase(bestiary.title()) + "_ (" + bestiary.totalSeen() + "/" + bestiary.totalEntities() + "):");
 					addGridEntities(grid, bestiary.entities());
+				}
+
+			} else if (currentItemIdx == GACHA_IDX){
+				//모드: 운명의 딜러 뽑기에서만 나오는 장비
+				int totalItems = 0;
+				int totalSeen = 0;
+				for (Catalog catalog : Catalog.gachaCatalogs){
+					totalItems += catalog.totalItems();
+					totalSeen += catalog.totalSeen();
+				}
+				grid.addHeader("_" + Messages.get(this, "title_gacha") + "_ (" + totalSeen + "/" + totalItems + ")", 9, true);
+				grid.addHeader(Messages.get(this, "gacha_note"), 6, false);
+
+				for (Catalog catalog : Catalog.gachaCatalogs){
+					grid.addHeader("_" + Messages.titleCase(catalog.title()) + "_ (" + catalog.totalSeen() + "/" + catalog.totalItems() + "):");
+					addGridItems(grid, catalog.items());
 				}
 
 			} else {

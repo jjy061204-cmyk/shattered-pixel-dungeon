@@ -170,7 +170,11 @@ public enum Catalog {
 	TIPPED_DARTS,
 	BREWS_ELIXIRS,
 	SPELLS,
-	MISC_CONSUMABLES;
+	MISC_CONSUMABLES,
+
+	//모드: 운명의 딜러(도박사) 뽑기에서만 나오는 장비 — 도감의 전용 목록
+	GACHA_FOUR,
+	GACHA_FIVE;
 
 	//tracks whether an item has been collected while identified
 	private final LinkedHashMap<Class<?>, Boolean> seen = new LinkedHashMap<>();
@@ -309,6 +313,15 @@ public enum Catalog {
 		equipmentCatalogs.add(ARTIFACTS);
 		equipmentCatalogs.add(TRINKETS);
 		equipmentCatalogs.add(MISC_EQUIPMENT);
+	}
+
+	//모드: 뽑기 전용 목록 (도감의 다섯 번째 쪽)
+	public static ArrayList<Catalog> gachaCatalogs = new ArrayList<>();
+	static {
+		GACHA_FOUR.addItems( com.shatteredpixel.shatteredpixeldungeon.items.gacha.Gacha.FOUR_GEAR );
+		GACHA_FIVE.addItems( com.shatteredpixel.shatteredpixeldungeon.items.gacha.Gacha.FIVE_GEAR );
+		gachaCatalogs.add( GACHA_FOUR );
+		gachaCatalogs.add( GACHA_FIVE );
 	}
 
 	public static ArrayList<Catalog> consumableCatalogs = new ArrayList<>();

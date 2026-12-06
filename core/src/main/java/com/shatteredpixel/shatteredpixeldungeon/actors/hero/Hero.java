@@ -1681,6 +1681,8 @@ public class Hero extends Char {
 		damage = Talent.onAttackProc( this, enemy, damage );
 		damage = com.shatteredpixel.shatteredpixeldungeon.actors.buffs.StarEther.onAttackProc( this, enemy, damage );
 		damage = CollectorBonus.onAttack( this, enemy, damage );
+		//모드: 포커 페이스 갑옷 — 피한 뒤의 공격 1.5배
+		damage = com.shatteredpixel.shatteredpixeldungeon.items.armor.PokerFace.onHeroAttack( this, enemy, damage );
 		damage = com.shatteredpixel.shatteredpixeldungeon.items.artifacts.CrimsonGrail.onHeroAttack( this, enemy, damage );
 		damage = com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.vampire.CrimsonCrown.onAttack( this, enemy, damage );
 		com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.vampire.UndyingBlood.onAttack( this, damage );
