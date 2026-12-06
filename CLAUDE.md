@@ -32,10 +32,11 @@ Shattered Pixel Dungeon(녹픽던) 포크로 만드는 모드. 사용자와는 �
   - `boss/colossus.py` : 성소 수호 거상
   - `fragment/knight5.py` + `fragment/frames5.py` : 30층 요그제바 분체 3판 (192x192, 173프레임 → `yog_fragment5.png`를 `core/src/main/assets/sprites/yog_fragment.png`로)
   - `dimtiles/` : 26~29층 차원 균열 타일
+  - `gacha/` : 운명의 딜러(도박사 첫 전직) 뽑기 — `icons.py` 뽑기 장비 6종(items.png 44줄), `ui.py` 뽑기 창 그림(`interfaces/gacha.png`: 배너 3장·카드·별·칩), `heroicons.py` 전직·버튼·특성 아이콘, `msgs.py` 한/영 문구, `mock2.py` 구현 화면 목업
 - 정밀 도트(HD) 스프라이트는 크게 그린 뒤 `scale.set(...)` + `HeroSprite.smooth(texture, scale)`로 줄여 그린다 (예: `YogFragmentSprite` 192px × 1/3).
 
 ## 남은 일 (2026-12 기준)
 - PC 버전 zip 배포: desktop 모듈의 `jpackageImage`로 Java 포함 Windows 실행 파일을 만들어 릴리스에 올리기.
   그 전에 확인할 것 — 저장 폴더가 원작과 겹치지 않게(`appPackageName`/`DesktopLauncher`의 vendor), 원작 업데이트·뉴스 알림이 뜨지 않게(desktop은 githubUpdates·shatteredNews를 씀).
 - 26~29층 장치(균열 문·시간 왜곡 방·잔상·메아리 몹), 28층을 고른 광산 루트에 맞추기, 26~30층 몹 수치.
-- 마법 기사·유물수집가 마무리, 테이머 갑옷 능력.
+- 마법 기사·유물수집가 마무리, 테이머 갑옷 능력, 도박사 두 번째 전직·특성·갑옷 기술(지금은 도적 것을 빌림).
