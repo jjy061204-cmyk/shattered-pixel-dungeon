@@ -2,7 +2,7 @@
 import math, sys
 import numpy as np
 sys.path.insert(0, '/home/claude/work/heroes3')
-from hanim import Rig, put, spark, F, XX, YY, idle2, run2, stop2
+from hanim import Rig, put, spark, F, XX, YY, idle2, run2, stop2, run_spd, SPD_BODY
 import hanim
 hanim.RING = (30, 12, 10)   # 바깥 테두리도 퍼스널 컬러가 도는 검정
 import make3
@@ -58,7 +58,7 @@ if __name__ == '__main__':
     IDLE, OFFS = idle2(R, extra=lambda o, t: pulse(o, t in (2, 3), (0, 1 if 2 <= t <= 5 else 0)))
     BLINK = R.blink(OFFS[5])
     # 걸음: 정령사와 같은 통통 걸음 + 배낭은 한 박자 늦게 들썩, 캡슐 손·등불은 걸음 반대로 흔들림
-    RUN = run2(R, swing={'hand': [0, 0, -1, 0, 0, 0, 1, 0], 'lantern': [0, 0, 0, 1, 0, 0, 0, -1]})
+    RUN = run_spd(R)
     STOP = stop2(R)
     # 공격: 캡슐을 치켜들었다가 앞으로 내리쳐 번쩍
     ATTACK = []

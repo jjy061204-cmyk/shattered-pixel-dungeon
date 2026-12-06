@@ -3,7 +3,7 @@
 import math, sys
 import numpy as np
 sys.path.insert(0, '/home/claude/work/heroes3')
-from hanim import Rig, put, spark, F, XX, YY, idle2, run2, stop2, WALK_BOB
+from hanim import Rig, put, spark, F, XX, YY, idle2, run2, stop2, run_spd, SPD_BODY, WALK_BOB
 import hanim
 hanim.RING = (16, 10, 32)   # 바깥 테두리도 퍼스널 컬러가 도는 검정
 import make3
@@ -101,8 +101,7 @@ if __name__ == '__main__':
     OX, OY = 48, 36   # 점토 구슬 기본 자리
     IDLE, OFFS = idle2(R, extra=lambda o, t: orb(o, OX, OY + (1 if 2 <= t <= 5 else 0), t))
     BLINK = R.blink(OFFS[5], extra=lambda o: orb(o, OX, OY + 1, 1))
-    RUN = run2(R, extra=lambda o, t: (orb(o, OX - 1, OY + WALK_BOB[t] + (1 if t in (2, 6) else 0), t),
-                                      motes(o, [(OX - 5 - (t % 3), OY + 2 + WALK_BOB[t]), (OX - 7, OY - 1 + (t % 2) + WALK_BOB[t])], E[2])))
+    RUN = run_spd(R, extra=lambda o, t: orb(o, OX, OY + SPD_BODY[t], t))
     STOP = stop2(R, extra=lambda o: orb(o, OX, OY, 0))
     # 공격 (9장): 점토를 손 앞에 모아 칼날로 뽑음 → 치켜듦 → 내려벰(잔상 호) → 끝 섬광 → 빛가루로 풀려 돌아감
     def atk(i):

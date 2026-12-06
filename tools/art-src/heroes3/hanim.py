@@ -200,3 +200,17 @@ def stop2(R, hairL=(), hairR=(), extra=None):
         for k, n in enumerate(hairR): o[n] = (tips[k], 0)
         ids.append(R.add(R.compose(o, extra=extra)))
     return ids
+
+
+# ═══ 원작 녹픽던식 걸음: 다리는 위아래로만, 몸은 다리와 함께 1칸 들썩 ═══
+SPD_BODY = [0, -1, -1, 0, 0, -1, -1, 0]       # 한쪽 다리를 들 때 몸도 1칸 올라감 (디딘 다리 위로)
+SPD_LEG_L = [0, -1, -2, 0, 0, 0, 0, 0]        # 왼발 들었다 내림 (앞뒤로는 안 움직임)
+SPD_LEG_R = [0, 0, 0, 0, 0, -1, -2, 0]
+def run_spd(R, extra=None, coats=('coatL', 'coatR', 'hemL', 'hemR')):
+    ids = []
+    for t in range(8):
+        b = SPD_BODY[t]
+        o = {'upper': (0, b), 'legL': (0, SPD_LEG_L[t]), 'legR': (0, SPD_LEG_R[t])}
+        for c in coats: o[c] = (0, b)
+        ids.append(R.add(R.compose(o, extra=(lambda img, t=t: extra(img, t)) if extra else None)))
+    return ids

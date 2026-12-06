@@ -2,7 +2,7 @@
 import math, sys
 import numpy as np
 sys.path.insert(0, '/home/claude/work/heroes3')
-from hanim import Rig, put, spark, F, XX, YY, idle2, run2, stop2
+from hanim import Rig, put, spark, F, XX, YY, idle2, run2, stop2, run_spd, SPD_BODY
 import hanim
 hanim.RING = (10, 20, 16)   # 바깥 테두리도 퍼스널 컬러가 도는 검정
 import make3
@@ -61,7 +61,7 @@ def scroll(o, w):
 if __name__ == '__main__':
     IDLE, OFFS = idle2(R, hairL=('hairL0', 'hairL1', 'hairL2'), hairR=('hairR0', 'hairR1'))
     BLINK = R.blink(OFFS[5])
-    RUN = run2(R, hairL=('hairL0', 'hairL1', 'hairL2'), hairR=('hairR0', 'hairR1'), swing={'hand': [0, 0, 1, 1, 0, 0, -1, -1]}, maxhop=2)
+    RUN = run_spd(R)
     STOP = stop2(R, hairL=('hairL0', 'hairL1', 'hairL2'), hairR=('hairR0', 'hairR1'))
     # 공격: 카드 손을 뒤로 젖혔다가 앞으로 휘둘러 던짐 → 카드가 몸 앞을 지나 일자로 날아감
     ATTACK = []
