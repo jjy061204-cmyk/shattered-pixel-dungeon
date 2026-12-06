@@ -16,6 +16,8 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroSubClass;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Statue;
+import com.shatteredpixel.shatteredpixeldungeon.levels.traps.GuardianTrap;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.MobSpawner;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Speck;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
@@ -100,10 +102,18 @@ public class LuckyChips extends Buff implements ActionIndicator.Action {
 		return m.buff( ChampionEnemy.class ) != null || MobSpawner.RARE_ALTS.containsValue( m.getClass() );
 	}
 
-	//givesExp: 경험치를 주는 처치인지 (영웅 레벨이 너무 높거나, 분열·소환으로 생긴 적은 경험치가 없어 세지 않음)
-	public static void onEnemySlain( Mob m, boolean givesExp ){
+	//칩으로 세는 적인지: 누가·무엇으로 쓰러뜨렸든(주문서·완드·물약·함정·낙하·동료·지형) 영웅 레벨과 상관없이 셈.
+	//끝없이 나오는 소환수·분열체·퀘스트 몹(maxLvl <= 0 이거나 원래 경험치가 없음)만 뺌
+	public static boolean countsForChips( Mob m ){
+		if (m == null || m.maxLvl <= 0) return false;
+		if (m.EXP > 0 || m.chipFell) return true;
+		//석상은 경험치가 없지만 진짜 적으로 셈 (함정 수호자는 뺌)
+		return m instanceof Statue && !(m instanceof GuardianTrap.Guardian);
+	}
+
+	public static void onEnemySlain( Mob m ){
 		Hero hero = Dungeon.hero;
-		if (!isDealer( hero ) || !givesExp) return;
+		if (!isDealer( hero ) || !countsForChips( m )) return;
 		//보스 방이 잠긴 동안에는 졸개를 세지 않음 (보스는 따로 10개)
 		if (!Regeneration.regenOn()) return;
 		LuckyChips lc = Buff.affect( hero, LuckyChips.class );

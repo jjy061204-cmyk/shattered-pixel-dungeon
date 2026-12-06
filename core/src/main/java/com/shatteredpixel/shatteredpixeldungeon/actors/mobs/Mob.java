@@ -178,6 +178,8 @@ public abstract class Mob extends Char {
 	public int defenseSkill = 0;
 	
 	public int EXP = 1;
+	//모드: 낙하로 경험치가 반으로 깎여 0이 되어도 행운 칩은 셈
+	public transient boolean chipFell = false;
 	public int maxLvl = Hero.MAX_LEVEL-1;
 	
 	protected Char enemy;
@@ -1051,8 +1053,8 @@ public abstract class Mob extends Char {
 				if (exp > 0) {
 					Dungeon.hero.sprite.showStatusWithIcon(CharSprite.POSITIVE, Integer.toString(exp), FloatingText.EXPERIENCE);
 				}
-				//모드: 운명의 딜러의 행운 칩 (적 10마리·챔피언 3마리마다 1개, 경험치를 주는 처치만 셈)
-				com.shatteredpixel.shatteredpixeldungeon.actors.buffs.LuckyChips.onEnemySlain( this, exp > 0 );
+				//모드: 운명의 딜러의 행운 칩 (적 10마리·챔피언 3마리마다 1개, 쓰러뜨린 방법·영웅 레벨과 상관없이 셈)
+				com.shatteredpixel.shatteredpixeldungeon.actors.buffs.LuckyChips.onEnemySlain( this );
 				Dungeon.hero.earnExp(exp, getClass());
 				//모드: 나와 있는 테이머의 동료도 경험치를 얻음
 				TamerPartner.shareExp( this );
@@ -1085,6 +1087,7 @@ public abstract class Mob extends Char {
 		com.shatteredpixel.shatteredpixeldungeon.items.wands.ForestWand.onMobDeath( this );
 
 		if (cause == Chasm.class){
+			if (EXP > 0) chipFell = true;
 			//50% chance to round up, 50% to round down
 			if (EXP % 2 == 1) EXP += Random.Int(2);
 			EXP /= 2;

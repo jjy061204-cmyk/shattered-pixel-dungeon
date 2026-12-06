@@ -71,8 +71,8 @@ public abstract class AllyBuff extends Buff {
 			AscensionChallenge.processEnemyKill(enemy);
 
 			int exp = hero.lvl <= enemy.maxLvl ? enemy.EXP : 0;
-			//모드: 운명의 딜러의 행운 칩 (경험치를 주는 처치만 셈)
-			LuckyChips.onEnemySlain( enemy, exp > 0 );
+			//모드: 운명의 딜러의 행운 칩 (영웅 레벨과 상관없이 셈)
+			LuckyChips.onEnemySlain( enemy );
 			if (exp > 0) {
 				hero.sprite.showStatusWithIcon(CharSprite.POSITIVE, Integer.toString(exp), FloatingText.EXPERIENCE);
 			}
