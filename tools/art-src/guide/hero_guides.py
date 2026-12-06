@@ -128,3 +128,37 @@ if __name__ == '__main__':
     guide1()
     for n in ('tamer', 'magic_knight', 'gambler'): guide2(n)
     print(os.listdir(OUT))
+
+# ── 가이드 2(한 장에 셋): 하루 첨부 한도가 2장이라 세 영웅을 한 장에 ──
+SHORT = {
+    'tamer': ['캡슐은 허리 높이로 내림', '뱀파이어와 같은 키·덩치'],
+    'magic_knight': ['키 49칸 → 7칸부터 57칸 키로', '몸 둘레 마법 불꽃 없이'],
+    'gambler': ['점·얼굴을 깔끔하게', '모자 리본은 머리 위로 모음', '카드는 허리 옆에 쥔 손'],
+}
+def guide2_all():
+    W, H = 1600, 900
+    im = Image.new('RGB', (W, H), BG); d = ImageDraw.Draw(im)
+    label(d, (40, 22), '테이머 · 마법 기사 · 도박사 — 디자인 원본(위)과 지금 인게임 도트(아래, 고칠 대상)', 30)
+    label(d, (40, 66), '세 명 모두 첫 번째 이미지(뱀파이어)의 크기·비율·자세·도트 밀도로 다시 그립니다. 디자인은 위의 일러스트를 따릅니다.', 19, SUB, False)
+    colw = (W - 80) // 3
+    for i, n in enumerate(('tamer', 'magic_knight', 'gambler')):
+        x0 = 40 + i * colw
+        d.rectangle((x0 + 6, 104, x0 + colw - 10, H - 20), fill=PANEL)
+        label(d, (x0 + colw // 2, 112), f'{i + 1}. {NAME[n]}', 26, anchor='ma')
+        sp = splash(n, 330)
+        if sp.width > colw - 40:
+            sp = sp.resize((colw - 40, round(sp.height * (colw - 40) / sp.width)), Image.LANCZOS)
+        im.paste(sp, (x0 + (colw - sp.width) // 2, 152))
+        k = 4
+        b = big(sprite(n), k)
+        bx = x0 + 22; by = 152 + 330 + 12
+        im.paste(b, (bx, by), b)
+        label(d, (bx + 256 + 14, by), '지금 그림', 18, SUB, False)
+        label(d, (bx + 256 + 14, by + 26), '(고칠 대상)', 16, SUB, False)
+        y = by + 256 + 14
+        for t in SHORT[n]:
+            label(d, (bx, y), '· ' + t, 18, TXT, False); y += 30
+    im.save(f'{OUT}/guide2_세영웅.png')
+
+if __name__ == '__main__':
+    guide2_all()
