@@ -3,6 +3,8 @@ import math, sys
 import numpy as np
 sys.path.insert(0, '/home/claude/work/heroes3')
 from hanim import Rig, put, spark, F, XX, YY
+import hanim
+hanim.RING = (30, 12, 10)   # 바깥 테두리도 퍼스널 컬러가 도는 검정
 import make3
 
 BASE = np.load('/home/claude/work/heroes3/base_tamer.npy')

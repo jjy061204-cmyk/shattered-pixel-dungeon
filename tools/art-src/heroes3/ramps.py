@@ -50,6 +50,29 @@ def build_ramps(name, M):
         ramps.append(steps)
     return km, ramps
 
+# 영웅마다의 퍼스널 컬러 (그림자·중간 톤을 이 색 쪽으로 물들임) 와 선 색
+PERSONAL = {'tamer': (196, 78, 24), 'magic_knight': (108, 64, 214), 'gambler': (24, 150, 84)}
+LINE = {'tamer': (30, 12, 10), 'magic_knight': (16, 10, 32), 'gambler': (10, 20, 16)}
+TINT = {'tamer': 0.4, 'magic_knight': 0.35, 'gambler': 0.25}
+
+def tint(ramps, rgb, strength=0.75):
+    P = rgb2lab((np.array(rgb, float) / 255.0)[None, None])[0, 0]
+    pc = np.hypot(P[1], P[2]); pa, pb = P[1] / pc, P[2] / pc
+    out = []
+    for r in ramps:
+        chroma = np.median(np.hypot(r[:, 1], r[:, 2]))
+        f = float(np.clip(1 - (chroma - 12) / 30, 0.1, 1.0))     # 이미 진한 재질(금·캡슐 빛·넥타이·리본)은 거의 그대로
+        r = r.copy()
+        for i, c in enumerate(r):
+            L = c[0]
+            w = strength * f * float(np.interp(L, [0, 12, 25, 50, 70, 90, 100], [0.1, 0.35, 0.95, 0.9, 0.55, 0.25, 0.15]))
+            depth = float(np.interp(L, [0, 30, 60, 100], [0.55, 0.95, 0.7, 0.35]))   # 어두울수록 진하게
+            ta, tb = pa * pc * depth, pb * pc * depth
+            r[i, 1] = c[1] * (1 - w) + ta * w
+            r[i, 2] = c[2] * (1 - w) + tb * w
+        out.append(r)
+    return out
+
 def paint(name, alpha=0.4, sharpen=0.7):
     base = np.load(f'/home/claude/work/heroes3/base_{name}.npy')
     a = base[..., 3] > 0
@@ -60,6 +83,7 @@ def paint(name, alpha=0.4, sharpen=0.7):
     face = np.zeros((64, 64), bool); face[19:30, 25:40] = True
     prot = prot | (face & skinish)
     km, ramps = build_ramps(name, FAMS[name])
+    ramps = tint(ramps, PERSONAL[name], TINT[name])
     B = boxes(name)
     Ld = np.zeros((64, 64)); fam = -np.ones((64, 64), int); dark = np.zeros((64, 64), bool)
     for y in range(64):
@@ -89,7 +113,7 @@ def paint(name, alpha=0.4, sharpen=0.7):
         r = ramps[fam[y, x]]
         i = int(np.argmin(np.abs(r[:, 0] - Ls[y, x])))
         out[y, x, :3] = np.clip(lab2rgb(r[i][None, None])[0, 0] * 255, 0, 255).astype(np.uint8)
-    out[dark, :3] = (16, 10, 18)
+    out[dark, :3] = LINE[name]
     return out, ramps
 
 def ramp_img(ramps, path):
