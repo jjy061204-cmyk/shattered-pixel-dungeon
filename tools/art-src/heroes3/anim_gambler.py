@@ -2,7 +2,7 @@
 import math, sys
 import numpy as np
 sys.path.insert(0, '/home/claude/work/heroes3')
-from hanim import Rig, put, spark, F, XX, YY
+from hanim import Rig, put, spark, F, XX, YY, idle2, run2, stop2
 import hanim
 hanim.RING = (10, 20, 16)   # 바깥 테두리도 퍼스널 컬러가 도는 검정
 import make3
@@ -14,21 +14,29 @@ make3.gambler_cards(BASE.copy(), CARDM)
 SKIN = make3.skin_color(BASE, 'gambler')
 EYEPX = make3.eye_pixels('gambler')
 
-hand = CARDM
+hand = CARDM | ((XX >= 13) & (XX <= 21) & (YY >= 33) & (YY <= 36))
 head = (YY <= 29) & ~hand
-hairb = (((XX <= 20) & (YY >= 30) & (YY <= 50)) | ((XX >= 44) & (YY >= 30) & (YY <= 47))) & ~hand
+hairL0 = (XX <= 21) & (YY >= 30) & (YY <= 36) & ~hand
+hairL1 = (XX <= 21) & (YY >= 37) & (YY <= 44)
+hairL2 = (XX <= 21) & (YY >= 45) & (YY <= 52)
+hairR0 = (XX >= 42) & (YY >= 30) & (YY <= 37)
+hairR1 = (XX >= 42) & (YY >= 38) & (YY <= 47)
+hairs = hairL0 | hairL1 | hairL2 | hairR0 | hairR1
 legL = (YY >= 50) & (XX >= 22) & (XX <= 28)
 legR = (YY >= 50) & (XX >= 29) & (XX <= 35)
-coatL = (YY >= 45) & (XX <= 21) & ~hairb
-coatR = (YY >= 45) & (XX >= 36) & ~hairb
-torso = ~(hand | head | hairb | legL | legR | coatL | coatR)
-parts = dict(hairb=hairb, coatL=coatL, coatR=coatR, legL=legL, legR=legR, torso=torso, head=head, hand=hand)
+coatL = (XX <= 21) & (YY >= 53) & (YY <= 56) & ~hairs
+hemL = (XX <= 21) & (YY >= 57)
+coatR = (XX >= 36) & (YY >= 45) & (YY <= 53) & ~hairs
+hemR = (XX >= 36) & (YY >= 54)
+torso = ~(hand | head | hairs | legL | legR | coatL | hemL | coatR | hemR)
+parts = dict(hemL=hemL, hemR=hemR, coatL=coatL, coatR=coatR, hairL2=hairL2, hairL1=hairL1, hairL0=hairL0, hairR1=hairR1, hairR0=hairR0,
+             legL=legL, legR=legR, torso=torso, head=head, hand=hand)
 
 def eyes(img, state):
     return make3.draw_eyes(img, 'gambler', state, SKIN)
 
-R = Rig(BASE, parts, ['hairb', 'coatL', 'coatR', 'legL', 'legR', 'torso', 'head', 'hand'],
-        ['torso', 'head', 'hand', 'hairb'], eyes=eyes, hide=hand)
+R = Rig(BASE, parts, ['hemL', 'hemR', 'coatL', 'coatR', 'hairL2', 'hairL1', 'hairL0', 'hairR1', 'hairR0', 'legL', 'legR', 'torso', 'head', 'hand'],
+        ['torso', 'head', 'hand', 'hairL0', 'hairL1', 'hairL2', 'hairR0', 'hairR1'], eyes=eyes, hide=CARDM)
 
 CE = (40, 34, 48); CF = (236, 234, 240); CG = (70, 160, 76); GOLD = (232, 196, 110)
 def card(img, cx, cy, flip=0):
@@ -51,10 +59,10 @@ def scroll(o, w):
             for x in range(31, 36, 2): put(o, x, y, P[0])
 
 if __name__ == '__main__':
-    IDLE, OFFS = R.idle()
+    IDLE, OFFS = idle2(R, hairL=('hairL0', 'hairL1', 'hairL2'), hairR=('hairR0', 'hairR1'))
     BLINK = R.blink(OFFS[5])
-    RUN = R.run()
-    STOP = R.stop()
+    RUN = run2(R, hairL=('hairL0', 'hairL1', 'hairL2'), hairR=('hairR0', 'hairR1'), swing={'hand': [0, 0, 1, 1, 0, 0, -1, -1]}, maxhop=2)
+    STOP = stop2(R, hairL=('hairL0', 'hairL1', 'hairL2'), hairR=('hairR0', 'hairR1'))
     # 공격: 카드 손을 뒤로 젖혔다가 앞으로 휘둘러 던짐 → 카드가 몸 앞을 지나 일자로 날아감
     ATTACK = []
     for off, cd in (({'hand': (-1, -1), 'upper': (-1, 0)}, None),

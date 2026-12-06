@@ -2,7 +2,7 @@
 import math, sys
 import numpy as np
 sys.path.insert(0, '/home/claude/work/heroes3')
-from hanim import Rig, put, spark, F, XX, YY
+from hanim import Rig, put, spark, F, XX, YY, idle2, run2, stop2
 import hanim
 hanim.RING = (30, 12, 10)   # 바깥 테두리도 퍼스널 컬러가 도는 검정
 import make3
@@ -14,20 +14,22 @@ r_, g_, b_ = [BASE[..., i].astype(int) for i in range(3)]
 CAPS = A0 & (b_ > r_ + 40) & (b_ > 120) & (XX >= 38) & (YY >= 33) & (YY <= 41)
 
 hand = (XX >= 38) & (XX <= 46) & (YY >= 33) & (YY <= 41)
-head = (YY <= 29) & (XX >= 16)
+head = (YY <= 29) & (XX >= 15) & ~hand
 pack = (XX <= 21) & (YY >= 26) & (YY <= 45) & ~head
-lantern = (XX >= 26) & (XX <= 31) & (YY >= 43) & (YY <= 47)
-legL = (YY >= 48) & (XX >= 22) & (XX <= 29) & ~((YY < 55) & (XX < 24))
-legR = (YY >= 48) & (XX >= 30) & (XX <= 38) & ~((YY < 55) & (XX > 37))
-coatL = (YY >= 44) & (XX <= 25) & ~legL & ~pack
-coatR = (YY >= 44) & (XX >= 38) & ~legR & ~hand
-torso = ~(hand | head | pack | lantern | legL | legR | coatL | coatR)
-parts = dict(coatL=coatL, coatR=coatR, pack=pack, legL=legL, legR=legR, torso=torso, lantern=lantern, head=head, hand=hand)
+lantern = (XX >= 25) & (XX <= 31) & (YY >= 43) & (YY <= 48)
+legL = (YY >= 48) & (XX >= 22) & (XX <= 29) & ~lantern
+legR = (YY >= 48) & (XX >= 30) & (XX <= 38) & ~lantern
+coatL = (XX <= 21) & (YY >= 46) & (YY <= 52) & ~pack
+hemL = (XX <= 21) & (YY >= 53)
+coatR = (XX >= 39) & (YY >= 42) & (YY <= 52) & ~hand
+hemR = (XX >= 39) & (YY >= 53)
+torso = ~(hand | head | pack | lantern | legL | legR | coatL | hemL | coatR | hemR)
+parts = dict(hemL=hemL, hemR=hemR, coatL=coatL, coatR=coatR, pack=pack, legL=legL, legR=legR, torso=torso, lantern=lantern, head=head, hand=hand)
 
 def eyes(img, state):
     return make3.draw_eyes(img, 'tamer', state, SKIN)
 
-R = Rig(BASE, parts, ['coatL', 'coatR', 'pack', 'legL', 'legR', 'torso', 'lantern', 'head', 'hand'],
+R = Rig(BASE, parts, ['hemL', 'hemR', 'coatL', 'coatR', 'pack', 'legL', 'legR', 'torso', 'lantern', 'head', 'hand'],
         ['torso', 'head', 'hand', 'pack', 'lantern'], eyes=eyes, hide=CAPS)
 
 CAP = [(20, 70, 140), (50, 150, 230), (120, 220, 255), (230, 252, 255)]
@@ -53,10 +55,11 @@ def scroll(o, w):
             for x in range(31, 36, 2): put(o, x, y, P[0])
 
 if __name__ == '__main__':
-    IDLE, OFFS = R.idle(extra=lambda o, t: pulse(o, t in (2, 3), (0, 1 if t in (2, 3, 4) else 0)), sway=('coatL', 'coatR'))
+    IDLE, OFFS = idle2(R, extra=lambda o, t: pulse(o, t in (2, 3), (0, 1 if 2 <= t <= 5 else 0)))
     BLINK = R.blink(OFFS[5])
-    RUN = R.run(swing={'hand': -1, 'lantern': 1})
-    STOP = R.stop()
+    # 걸음: 정령사와 같은 통통 걸음 + 배낭은 한 박자 늦게 들썩, 캡슐 손·등불은 걸음 반대로 흔들림
+    RUN = run2(R, swing={'hand': [0, 0, -1, -1, 0, 0, 1, 1], 'lantern': [0, 1, 1, 0, 0, -1, -1, 0]}, lag=('pack', 'lantern'))
+    STOP = stop2(R)
     # 공격: 캡슐을 치켜들었다가 앞으로 내리쳐 번쩍
     ATTACK = []
     for off, fl in (({'hand': (0, -2), 'upper': (-1, 0)}, 0),

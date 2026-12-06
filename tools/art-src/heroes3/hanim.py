@@ -46,6 +46,9 @@ class Rig:
         out = np.zeros((F, F, 4), np.uint8); cover = np.zeros((F, F), bool)
         if under: under(out)
         ga = off.get('all', (0, 0)); up = off.get('upper', (0, 0))
+        off = dict(off)
+        for h, c in (('hemL', 'coatL'), ('hemR', 'coatR')):   # 자락 끝은 따로 안 정하면 자락과 같이
+            if h not in off and c in off: off[h] = off[c]
         HM = self.hide if hide else np.zeros((F, F), bool)
         for name in self.order:
             dx, dy = off.get(name, (0, 0)); dx += ga[0]; dy += ga[1]
@@ -141,3 +144,59 @@ class Rig:
             for i, fi in enumerate(seen):
                 rv.alpha_composite(Image.fromarray(self.frames[fi]).resize((F * k, F * k), Image.NEAREST), (i * F * k, j * F * k))
         rv.save(path)
+
+
+# ═══ 정령사(이미 받아들여진 동작)와 같은 박자의 대기·걸음·멈춤 ═══
+#  걸음: 통통 튀는 걸음 — 몸 전체가 0,-2,-3,-1칸으로 튀어 오르고, 윗몸은 앞으로 1칸, 머리는 한 박자 늦게,
+#        공중에 뜬 발이 앞으로 1~2칸·위로 2~3칸, 자락 끝은 발보다 한 박자 늦게, 머리카락 마디는 아래일수록 뒤로·늦게
+def _wave(t, n, amps, lag, phase=0.0):
+    return [int(round(amps[k] * math.sin(2 * math.pi * t / n + phase - lag * k))) for k in range(len(amps))]
+
+def idle2(R, hairL=(), hairR=(), hems=('hemL', 'hemR'), extra=None):
+    ids, offs = [], []
+    breath = [0, 0, 1, 1, 1, 1, 0, 0]
+    head = [0, 0, 0, 0, 0, 0, 1, 0]          # 숨을 내쉬고 올라올 때 머리가 한 박자 늦게
+    for t in range(8):
+        o = {'upper': (0, breath[t]), 'head': (0, head[t])}
+        sway = int(round(0.8 * math.sin(2 * math.pi * t / 8 - 1.6)))
+        for h in hems: o[h] = (sway if h.endswith('L') else -sway, 0)
+        wl = _wave(t, 8, [0, 0.5, 1.0][:len(hairL)], 0.6)
+        wr = _wave(t, 8, [0, 0.5, 1.0][:len(hairR)], 0.6, 1.2)
+        for k, n in enumerate(hairL): o[n] = (wl[k], 0)
+        for k, n in enumerate(hairR): o[n] = (-wr[k], 0)
+        offs.append(o)
+        ids.append(R.add(R.compose(o, extra=(lambda img, t=t: extra(img, t)) if extra else None)))
+    return ids, offs
+
+WALK_BOB = [0, -2, -3, -1, 0, -2, -3, -1]
+WALK_HEAD = [0, 1, 0, 0, 0, 1, 0, 0]
+WALK_FOOT_L = [(0, 0), (1, -2), (2, -3), (1, -1), (0, 0), (-1, 0), (-1, 0), (0, 0)]
+WALK_FOOT_R = [(0, 0), (-1, 0), (-1, 0), (0, 0), (0, 0), (1, -2), (2, -3), (1, -1)]
+WALK_HEM = [-1, -1, 0, 1, 0, -1, -2, -2]       # 뒤로 쏠린 채 발보다 한 박자 늦게 흔들림
+WALK_MID = [0, 0, 0, 1, 1, 0, 0, -1]
+
+def run2(R, hairL=(), hairR=(), extra=None, swing=None, lag=None, maxhop=3):
+    """swing: {부위: [8칸 x 흔들림]}, lag: {부위: 머리처럼 한 박자 늦게 따라오는 부위들}"""
+    ids = []
+    for t in range(8):
+        o = {'all': (0, max(WALK_BOB[t], -maxhop)), 'upper': (1, 0), 'head': (0, WALK_HEAD[t]),
+             'legL': WALK_FOOT_L[t], 'legR': WALK_FOOT_R[t],
+             'hemL': (WALK_HEM[t], 0), 'hemR': (WALK_HEM[t], 0), 'coatL': (WALK_MID[t], 0), 'coatR': (WALK_MID[t], 0)}
+        trail = [0, -1, -2]
+        w = _wave(t, 4, [0, 0.6, 1.0], 0.9)
+        for k, n in enumerate(hairL): o[n] = (trail[k] + w[k], WALK_HEAD[t] if k == 0 else 0)
+        for k, n in enumerate(hairR): o[n] = (trail[k] + w[k], WALK_HEAD[t] if k == 0 else 0)
+        for n, xs in (swing or {}).items(): o[n] = (xs[t], o.get(n, (0, 0))[1])
+        for n in (lag or ()): o[n] = (o.get(n, (0, 0))[0], WALK_HEAD[t])
+        ids.append(R.add(R.compose(o, extra=(lambda img, t=t: extra(img, t)) if extra else None)))
+    return ids
+
+def stop2(R, hairL=(), hairR=(), extra=None):
+    seq = [([0, 1, 2], 1, 1), ([0, 0, 1], 0, 0), ([0, 0, -1], -1, 0), ([0, 0, 0], 0, 0)]
+    ids = []
+    for tips, hem, h in seq:
+        o = {'hemL': (hem, 0), 'hemR': (hem, 0), 'head': (0, h)}
+        for k, n in enumerate(hairL): o[n] = (tips[k], 0)
+        for k, n in enumerate(hairR): o[n] = (tips[k], 0)
+        ids.append(R.add(R.compose(o, extra=extra)))
+    return ids
