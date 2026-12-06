@@ -115,7 +115,7 @@ public class MissileSprite extends ItemSprite implements Tweener.Listener {
 		ANGULAR_SPEEDS.put(Shuriken.class,                  2160);
 		//모드: 포커 카드는 납작하게 빙글빙글 돌며 날아감
 		ANGULAR_SPEEDS.put(com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.PokerCard.class, 1800);
-		ANGULAR_SPEEDS.put(com.shatteredpixel.shatteredpixeldungeon.items.weapon.TrumpDeck.TrumpCard.class, 1800);
+		ANGULAR_SPEEDS.put(com.shatteredpixel.shatteredpixeldungeon.items.weapon.TrumpDeck.TrumpCard.class, 0);
 		ANGULAR_SPEEDS.put(com.shatteredpixel.shatteredpixeldungeon.items.artifacts.GamblerDeck.ThrownCard.class, 1440);
 		ANGULAR_SPEEDS.put(TenguSprite.TenguShuriken.class, 2160);
 	}
@@ -168,6 +168,15 @@ public class MissileSprite extends ItemSprite implements Tweener.Listener {
 			flipHorizontal = false;
 			updateFrame();
 		}
+
+		//모드: 트럼프 카드는 돌지 않고, 카드 윗변이 날아가는 쪽을 향한 채 일자로 슈욱
+		if (item instanceof com.shatteredpixel.shatteredpixeldungeon.items.weapon.TrumpDeck.TrumpCard){
+			angularSpeed = 0;
+			flipHorizontal = false;
+			angle = 90 + (float)(Math.atan2( d.y, d.x ) / Math.PI * 180);
+			updateFrame();
+			com.shatteredpixel.shatteredpixeldungeon.effects.CardFX.streak( this, 0xFFF4E8 );
+		}
 		
 		float speed = SPEED;
 		if (item instanceof Dart
@@ -179,10 +188,12 @@ public class MissileSprite extends ItemSprite implements Tweener.Listener {
 				|| item instanceof ScorpioSprite.ScorpioShot
 				|| item instanceof TenguSprite.TenguShuriken){
 			speed *= 1.5f;
-		} else if (item instanceof com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.PokerCard
-				|| item instanceof com.shatteredpixel.shatteredpixeldungeon.items.weapon.TrumpDeck.TrumpCard){
+		} else if (item instanceof com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.PokerCard){
 			//모드: 포커 카드는 다른 투척 무기의 두 배 빠르기로 날아감
 			speed *= 2f;
+		} else if (item instanceof com.shatteredpixel.shatteredpixeldungeon.items.weapon.TrumpDeck.TrumpCard){
+			//모드: 트럼프 카드는 세 배 빠르기로 슈욱
+			speed *= 3f;
 		}
 		
 		PosTweener tweener = new PosTweener( this, to, d.length() / speed );

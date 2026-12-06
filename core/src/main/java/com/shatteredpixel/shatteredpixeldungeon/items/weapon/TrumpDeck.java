@@ -13,6 +13,10 @@ import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Charm;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Vertigo;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Weakness;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Splash;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
@@ -28,10 +32,12 @@ import com.watabou.utils.Random;
 
 import java.util.ArrayList;
 
-//도박사의 고유 아이템. 영혼의 활처럼 장착하지 않고 쓰는 원거리 무기
+//도박사의 고유 아이템. 영혼의 활처럼 장착하지 않고 쓰는 원거리 무기 (적에게만, 자신에겐 못 던짐)
 // - 던질 때마다 54장(숫자 52장 + 조커 2장)에서 한 장을 뽑아 그 숫자만큼 피해: A=1 … K=13, 조커=26
-// - 피해의 크기는 영웅 레벨에 따라 커지고, 평균은 영혼의 활보다 약 12% 높음 (대신 들쭉날쭉)
-// - 강화 주문서로 따로 강화 가능 (레벨과 별개, 한 단계마다 카드 숫자당 +0.2)
+// - 영웅 레벨로는 강해지지 않음. 강화로만 강해짐 (한 단계마다 카드 숫자당 +0.2)
+// - 트럼프 카드 효과 (아르카나보다 훨씬 약함):
+//   A는 반반 확률로 1 또는 11 / J 현기증 2턴 / Q 매혹 2턴 / K 약화 3턴 / 조커는 J·Q·K 효과 중 하나
+//   바로 전에 던진 카드와 숫자가 같으면 '페어'로 피해 1.5배
 // - 액체 금속으로 +3까지 강화 가능: 신비한 송진의 지팡이 강화와 같은 방식
 //   (단계마다 15·30·45개, 강화 주문서 같은 다른 강화가 들어오면 액체 금속 강화를 덮어씀)
 public class TrumpDeck extends Weapon {
@@ -72,10 +78,9 @@ public class TrumpDeck extends Weapon {
 
 	//── 피해 ──
 
-	//카드 숫자 1당 피해. 영혼의 활 평균 (3.5 + 0.3×레벨)의 1.12배를 카드 평균(7.7)으로 나눔
+	//카드 숫자 1당 피해. 영웅 레벨과 상관없이 +0에서 0.55 (평균 약 4.3), 강화 한 단계마다 +0.2 (평균 약 +1.5)
 	public float unit( int lvl ){
-		int hl = Dungeon.hero == null ? 1 : Dungeon.hero.lvl;
-		return (3.5f + 0.3f * hl) * 1.12f / 7.7f + 0.2f * lvl;
+		return 0.55f + 0.2f * lvl;
 	}
 
 	@Override
@@ -98,9 +103,13 @@ public class TrumpDeck extends Weapon {
 		return Math.max( 1, Math.round( 26 * unit( buffedLvl() ) ) );
 	}
 
-	//마지막에 뽑은 카드 (맞은 적 머리 위에 띄움)
+	//마지막에 뽑은 카드 (맞은 적 머리 위에 띄우고 효과를 냄)
 	private transient int lastRank = 0;
 	private transient int lastSuit = 0;
+	private transient boolean lastPair = false;
+	private transient boolean lastAce11 = false;
+	//바로 전에 던진 카드의 숫자 (페어 판정, 저장됨)
+	private int prevRank = 0;
 
 	@Override
 	public int damageRoll( Char owner ) {
@@ -114,7 +123,12 @@ public class TrumpDeck extends Weapon {
 			lastSuit = c / 13;
 		}
 		lastRank = rank;
-		int damage = Math.max( 1, Math.round( rank * unit( buffedLvl() ) ) );
+		lastPair = rank <= 13 && rank == prevRank;
+		prevRank = rank;
+		lastAce11 = rank == 1 && Random.Int( 2 ) == 0;
+		float pts = lastAce11 ? 11 : rank;
+		if (lastPair) pts *= 1.5f;
+		int damage = Math.max( 1, Math.round( pts * unit( buffedLvl() ) ) );
 		damage = augment.damageFactor( damage );
 		if (owner instanceof Hero) {
 			int exStr = ((Hero) owner).STR() - STRReq();
@@ -127,13 +141,30 @@ public class TrumpDeck extends Weapon {
 
 	@Override
 	public int proc( Char attacker, Char defender, int damage ) {
-		if (lastRank > 0 && defender.sprite != null && defender.sprite.visible){
-			if (lastSuit < 0){
-				defender.sprite.showStatus( 0xFF66CC, Messages.get( TrumpDeck.class, "joker" ) );
-			} else {
-				//하트·다이아는 빨강, 스페이드·클로버는 흰색
-				int col = (lastSuit == 1 || lastSuit == 2) ? 0xFF5555 : 0xEEEEEE;
-				defender.sprite.showStatus( col, RANKS[lastRank] );
+		if (lastRank > 0 && defender != attacker && defender.isAlive()){
+			boolean seen = defender.sprite != null && defender.sprite.visible;
+			if (seen){
+				if (lastSuit < 0){
+					defender.sprite.showStatus( 0xFF66CC, Messages.get( TrumpDeck.class, "joker" ) );
+				} else {
+					//하트·다이아는 빨강, 스페이드·클로버는 흰색
+					int col = (lastSuit == 1 || lastSuit == 2) ? 0xFF5555 : 0xEEEEEE;
+					defender.sprite.showStatus( col, lastAce11 ? "A=11" : RANKS[lastRank] );
+				}
+				if (lastPair) defender.sprite.showStatus( 0xFFDD55, Messages.get( TrumpDeck.class, "pair" ) );
+			}
+			//그림 카드 효과 (조커는 셋 중 하나)
+			int face = lastRank;
+			if (face == 26) face = 11 + Random.Int( 3 );
+			switch (face){
+				case 11: Buff.prolong( defender, Vertigo.class, 2f ); break;
+				case 12: {
+					Charm ch = Buff.affect( defender, Charm.class, 2f );
+					ch.object = attacker.id();
+					ch.ignoreNextHit = true;   //이번에 맞은 카드로 바로 풀리지 않게
+					break;
+				}
+				case 13: Buff.prolong( defender, Weakness.class, 3f ); break;
 			}
 		}
 		lastRank = 0;
@@ -225,17 +256,20 @@ public class TrumpDeck extends Weapon {
 	}
 
 	private static final String METAL_BONUS = "metal_bonus";
+	private static final String PREV_RANK = "prev_rank";
 
 	@Override
 	public void storeInBundle( Bundle bundle ) {
 		super.storeInBundle( bundle );
 		bundle.put( METAL_BONUS, metalBonus );
+		bundle.put( PREV_RANK, prevRank );
 	}
 
 	@Override
 	public void restoreFromBundle( Bundle bundle ) {
 		super.restoreFromBundle( bundle );
 		metalBonus = bundle.getInt( METAL_BONUS );
+		prevRank = bundle.getInt( PREV_RANK );
 	}
 
 	//── 날아가는 카드 ──
@@ -316,7 +350,8 @@ public class TrumpDeck extends Weapon {
 	private final CellSelector.Listener thrower = new CellSelector.Listener() {
 		@Override
 		public void onSelect( Integer target ) {
-			if (target != null) {
+			//자신에게는 던질 수 없음
+			if (target != null && target != curUser.pos) {
 				new TrumpCard().cast( curUser, target );
 			}
 		}

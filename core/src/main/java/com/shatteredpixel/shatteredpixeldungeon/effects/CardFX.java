@@ -58,8 +58,12 @@ public class CardFX {
 	public static class Trail extends Emitter {
 		private final Visual target;
 		public Trail( Visual target, int color ){
+			this( target, color, 8f, 0.35f, 0.012f );
+		}
+		//spd 0 + 짧은 수명 + 촘촘한 간격 = 날아간 자리에 일자로 남는 잔상
+		public Trail( Visual target, int color, float spd, float life, float interval ){
 			this.target = target;
-			pour( glints( color, 8f, 0.35f ), 0.012f );
+			pour( glints( color, spd, life ), interval );
 			autoKill = false;
 		}
 		@Override
@@ -120,6 +124,12 @@ public class CardFX {
 	// ── 바깥에서 부르는 것들 ──
 
 	//던질 때 손끝 번쩍임 + 날아가는 카드 꼬리
+	//트럼프 덱: 카드가 일자로 슈욱 날아가며 뒤로 가는 잔상 줄
+	public static void streak( Visual missile, int color ){
+		if (missile == null || missile.parent == null) return;
+		missile.parent.addToBack( new Trail( missile, color, 0f, 0.18f, 0.003f ) );
+	}
+
 	public static void onThrow( CharSprite thrower, Visual missile, int color ){
 		if (thrower == null || thrower.parent == null) return;
 		new Flare( 5, 10 ).color( color, true ).show( thrower.parent, thrower.center(), 0.25f );
