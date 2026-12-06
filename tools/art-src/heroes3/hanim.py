@@ -47,7 +47,7 @@ class Rig:
         if under: under(out)
         ga = off.get('all', (0, 0)); up = off.get('upper', (0, 0))
         off = dict(off)
-        for h, c in (('hemL', 'coatL'), ('hemR', 'coatR')):   # 자락 끝은 따로 안 정하면 자락과 같이
+        for h, c in (('hemL', 'coatL'), ('hemR', 'coatR'), ('footL', 'legL'), ('footR', 'legR')):   # 자락 끝·발은 따로 안 정하면 자락·다리와 같이
             if h not in off and c in off: off[h] = off[c]
         HM = self.hide if hide else np.zeros((F, F), bool)
         for name in self.order:
@@ -213,4 +213,27 @@ def run_spd(R, extra=None, coats=('coatL', 'coatR', 'hemL', 'hemR')):
         o = {'upper': (0, b), 'legL': (0, SPD_LEG_L[t]), 'legR': (0, SPD_LEG_R[t])}
         for c in coats: o[c] = (0, b)
         ids.append(R.add(R.compose(o, extra=(lambda img, t=t: extra(img, t)) if extra else None)))
+    return ids
+
+
+# ═══ 걸음 v7: 다른 영웅(정령사·뱀파이어)처럼 '몸이 가볍게 튀고 머리카락·자락이 뒤로 날리는' 걸음,
+#     다리는 거의 그대로 두고 발끝(부츠)만 번갈아 1칸 들림 ═══
+V7_BOB = [0, -1, -2, -1, 0, -1, -2, -1]        # 몸 전체가 부드럽게 1~2칸 튐 (발은 땅에)
+V7_HEAD = [0, 1, 1, 0, 0, 1, 1, 0]             # 튀어 오를 때 머리는 한 박자 늦게
+V7_FOOT_L = [0, -1, -1, 0, 0, 0, 0, 0]         # 발끝만 1칸 (땅 기준)
+V7_FOOT_R = [0, 0, 0, 0, 0, -1, -1, 0]
+V7_HEM = [-1, -1, 0, -1, -1, -1, 0, -1]        # 자락 끝은 뒤로 1칸 쏠린 채 늦게 살짝
+def run_v7(R, hairL=(), hairR=(), lag=(), extra=None, feet=('footL', 'footR')):
+    ids = []
+    for t in range(8):
+        b = V7_BOB[t]
+        o = {'all': (0, b), 'upper': (1, 0), 'head': (0, V7_HEAD[t]),
+             'hemL': (V7_HEM[t], 0), 'hemR': (V7_HEM[t], 0),
+             feet[0]: (0, V7_FOOT_L[t] - b), feet[1]: (0, V7_FOOT_R[t] - b)}
+        trail = [0, -1, -1]
+        w = _wave(t, 4, [0, 0.4, 0.7], 0.9)
+        for k, n in enumerate(hairL): o[n] = (trail[k] + w[k], V7_HEAD[t] if k == 0 else 0)
+        for k, n in enumerate(hairR): o[n] = (trail[k] + w[k], V7_HEAD[t] if k == 0 else 0)
+        for n in lag: o[n] = (0, V7_HEAD[t])
+        ids.append(R.add(R.compose(o, extra=(lambda img, t=t, b=b: extra(img, t, b)) if extra else None)))
     return ids

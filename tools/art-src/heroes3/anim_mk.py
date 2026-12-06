@@ -3,7 +3,7 @@
 import math, sys
 import numpy as np
 sys.path.insert(0, '/home/claude/work/heroes3')
-from hanim import Rig, put, spark, F, XX, YY, idle2, run2, stop2, run_spd, SPD_BODY, WALK_BOB
+from hanim import Rig, put, spark, F, XX, YY, idle2, run2, stop2, run_spd, SPD_BODY, run_v7, WALK_BOB
 import hanim
 hanim.RING = (16, 10, 32)   # 바깥 테두리도 퍼스널 컬러가 도는 검정
 import make3
@@ -13,19 +13,21 @@ A0 = BASE[..., 3] > 0
 SKIN = make3.skin_color(BASE, 'magic_knight')
 
 head = YY <= 30
-legL = (YY >= 50) & (XX >= 17) & (XX <= 26)
-legR = (YY >= 50) & (XX >= 29) & (XX <= 38)
-coatL = (YY >= 41) & (YY <= 50) & (XX <= 22) & ~legL
-hemL = (YY >= 51) & (XX <= 22) & ~legL
-coatR = (YY >= 41) & (YY <= 50) & (XX >= 39) & ~legR
-hemR = (YY >= 51) & (XX >= 39) & ~legR
-torso = ~(head | legL | legR | coatL | hemL | coatR | hemR)
-parts = dict(hemL=hemL, hemR=hemR, coatL=coatL, coatR=coatR, legL=legL, legR=legR, torso=torso, head=head)
+legL = (YY >= 50) & (YY <= 56) & (XX >= 17) & (XX <= 26)
+legR = (YY >= 50) & (YY <= 56) & (XX >= 29) & (XX <= 38)
+footL = (YY >= 57) & (XX >= 17) & (XX <= 26)
+footR = (YY >= 57) & (XX >= 29) & (XX <= 38)
+coatL = (YY >= 41) & (YY <= 50) & (XX <= 22) & ~legL & ~footL
+hemL = (YY >= 51) & (XX <= 22) & ~legL & ~footL
+coatR = (YY >= 41) & (YY <= 50) & (XX >= 39) & ~legR & ~footR
+hemR = (YY >= 51) & (XX >= 39) & ~legR & ~footR
+torso = ~(head | legL | legR | footL | footR | coatL | hemL | coatR | hemR)
+parts = dict(hemL=hemL, hemR=hemR, coatL=coatL, coatR=coatR, legL=legL, legR=legR, footL=footL, footR=footR, torso=torso, head=head)
 
 def eyes(img, state):
     return make3.draw_eyes(img, 'magic_knight', state, SKIN)
 
-R = Rig(BASE, parts, ['hemL', 'hemR', 'coatL', 'coatR', 'legL', 'legR', 'torso', 'head'], ['torso', 'head'], eyes=eyes)
+R = Rig(BASE, parts, ['hemL', 'hemR', 'coatL', 'coatR', 'legL', 'legR', 'footL', 'footR', 'torso', 'head'], ['torso', 'head'], eyes=eyes)
 
 E = [(44, 30, 104), (88, 72, 200), (150, 132, 250), (222, 214, 255)]
 PINK = [(176, 60, 120), (236, 110, 168), (255, 176, 214)]
@@ -101,7 +103,7 @@ if __name__ == '__main__':
     OX, OY = 48, 36   # 점토 구슬 기본 자리
     IDLE, OFFS = idle2(R, extra=lambda o, t: orb(o, OX, OY + (1 if 2 <= t <= 5 else 0), t))
     BLINK = R.blink(OFFS[5], extra=lambda o: orb(o, OX, OY + 1, 1))
-    RUN = run_spd(R, extra=lambda o, t: orb(o, OX, OY + SPD_BODY[t], t))
+    RUN = run_v7(R, extra=lambda o, t, b: (orb(o, OX - 1, OY + b + (1 if t in (1, 2, 5, 6) else 0), t), motes(o, [(OX - 5 - (t % 3), OY + 2 + b)], E[2])))
     STOP = stop2(R, extra=lambda o: orb(o, OX, OY, 0))
     # 공격 (9장): 점토를 손 앞에 모아 칼날로 뽑음 → 치켜듦 → 내려벰(잔상 호) → 끝 섬광 → 빛가루로 풀려 돌아감
     def atk(i):
