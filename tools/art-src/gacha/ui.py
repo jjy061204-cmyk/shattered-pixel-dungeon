@@ -1,5 +1,5 @@
 # 운명의 딜러 뽑기 창 그림: interfaces/gacha.png (256x256)
-#  - 배너 3장 (160x80): 로열 카지노 / 골동품 경매 / 행운의 테이블  (테두리는 게임에서 그림)
+#  - 배너 5장 (160x80): 로열 카지노 / 골동품 경매 / 행운의 테이블 / 폭풍의 성 / 스팀펑크 공방  (테두리는 게임에서 그림)
 #  - 카드 뒷면·앞면(3·4·5성), 카드 후광, 별, 칩, 화살표, 쪽 점, 이름표 리본, 둥근 후광
 import math, random, sys
 from PIL import Image
@@ -385,6 +385,171 @@ def banner_lounge():
     return cv.im
 
 
+def _noise(x, y, s=1.0):
+    """정해진 값으로 나오는 부드러운 잡음 (구름·연기 무늬)"""
+    v = (math.sin(x * 0.11 * s + y * 0.07 * s) + math.sin(x * 0.051 * s - y * 0.13 * s + 1.7)
+         + math.sin((x + y) * 0.031 * s + 4.1) + 0.5 * math.sin(x * 0.23 * s + y * 0.19 * s))
+    return v / 3.5
+
+def banner_storm():
+    """폭풍의 성: 먹구름 낀 남보라 밤하늘, 오른쪽 벼랑 위 고딕 성(불 켜진 창), 픽업 뒤로 내리꽂는 벼락, 비, 까마귀"""
+    cv = Canvas(W, H)
+    sky = [hexc('#05040c'), hexc('#0a0918'), hexc('#121228'), hexc('#1c1c3a'), hexc('#28284e'), hexc('#363864')]
+    for y in range(H):
+        for x in range(W):
+            d = math.hypot((x - FX) * 0.8, (y - FY) * 1.2) / 115.0
+            t = 0.85 - d - (0.12 if x < 60 else 0) * (1 - x / 60.0)
+            # 먹구름: 위쪽에 짙은 구름 띠
+            n = _noise(x, y * 1.6)
+            if y < 34 and n > 0.15: t -= 0.18 * (1 - y / 34.0)
+            if y < 30 and n > 0.45: t += 0.12
+            cv.put(x, y, ramp(sky, t, x, y))
+    # 비: 기울어진 가는 줄
+    for i in range(70):
+        x0 = (i * 37 + 11) % 175; y0 = (i * 53 + 7) % 90 - 10; ln = 3 + i % 3
+        for k in range(ln):
+            cv.put(x0 - k // 2, y0 + k, hexc('#8090c8', 90))
+    # 벼락: 위에서 픽업 뒤로 지그재그
+    bolt = [(104, -1), (100, 10), (106, 16), (99, 28), (107, 34), (102, 44), (110, 56)]
+    for (a, b) in zip(bolt, bolt[1:]):
+        steps = max(abs(b[0] - a[0]), abs(b[1] - a[1]))
+        for k in range(steps + 1):
+            x = int(round(a[0] + (b[0] - a[0]) * k / steps)); y = int(round(a[1] + (b[1] - a[1]) * k / steps))
+            for dx in (-2, -1, 1, 2):
+                cv.put(x + dx, y, hexc('#6cb4ff', 140 if abs(dx) == 1 else 60))
+            cv.put(x, y, hexc('#ffffff'))
+    glow(cv, 104, 20, 22, hexc('#9fc8ff'), 0.35)
+    # 벼랑과 성 (실루엣, 왼쪽 가장자리만 번갯빛)
+    sil = hexc('#0b0a16'); rim = hexc('#5a6aa8'); win = hexc('#ffd070')
+    def solid(x, y):
+        # 벼랑
+        if y > 62 - (x - 118) * 0.18 and x >= 118: return True
+        if y > 70 - (x - 100) * 0.4 and 100 <= x < 118: return True
+        # 성벽
+        if 124 <= x <= 160 and y >= 40: return (y > 40 or (x % 4) < 2)
+        # 탑 셋 (가운데가 가장 높음)
+        for (cx, top, w) in ((130, 26, 4), (146, 12, 5), (157, 22, 4)):
+            if cx - w <= x <= cx + w and y >= top:
+                if y == top and (x - cx + w) % 3 == 2: return False   # 성가퀴
+                return True
+            # 뾰족 지붕
+            if abs(x - cx) <= (y - (top - 9)) * w / 9.0 and top - 9 <= y < top: return True
+        return False
+    for y in range(H):
+        for x in range(96, W):
+            if solid(x, y):
+                c = sil
+                if not solid(x - 1, y) or not solid(x, y - 1): c = rim
+                cv.put(x, y, c)
+    for (wx, wy) in ((130, 32), (146, 20), (146, 28), (157, 30), (138, 48), (151, 46), (130, 50)):
+        cv.put(wx, wy, win); cv.put(wx, wy + 1, hexc('#c88a30'))
+    # 픽업 뒤 차가운 빛
+    glow(cv, FX, FY, 28, hexc('#9fc8ff'), 0.55)
+    glow(cv, FX, FY, 13, hexc('#eaf6ff'), 0.7)
+    # 까마귀
+    for (rx, ry) in ((76, 14), (84, 9), (150, 4), (68, 24)):
+        for (dx, dy) in ((-2, -1), (-1, 0), (0, 0), (1, 0), (2, -1)):
+            cv.put(rx + dx, ry + dy, hexc('#05040a'))
+    for (cx, cy, b) in [(88, 30, False), (124, 8, True), (70, 50, False), (92, 66, False)]:
+        sparkle(cv, cx, cy, hexc('#cfe6ff'), b)
+    for y in range(H):
+        for x in range(0, 72):
+            k = (1 - x / 72.0) * 0.4
+            if k > bayer(x, y) * 0.8:
+                c = cv.get(x, y); cv.put(x, y, mix(c, hexc('#020208'), 0.3))
+    return cv.im
+
+def gear(cv, cx, cy, R, teeth, c_light, c_mid, c_dark, hole, spokes=6, rot=0.0):
+    for y in range(int(cy - R - 2), int(cy + R + 3)):
+        for x in range(int(cx - R - 2), int(cx + R + 3)):
+            dx, dy = x - cx, y - cy
+            d = math.hypot(dx, dy)
+            a = (math.atan2(dy, dx) + rot) % (2 * math.pi)
+            tooth = int(a / (2 * math.pi) * teeth * 2) % 2 == 0
+            outer = R if tooth else R - max(2, R * 0.12)
+            if d > outer: continue
+            inner = R * 0.72
+            if d < R * 0.18:
+                c = c_dark
+            elif d < R * 0.28:
+                c = c_mid
+            elif d < inner:
+                sp = (a * spokes / (2 * math.pi)) % 1.0
+                if abs(sp - 0.5) < 0.16 or d < R * 0.34 or d > inner - 1.5:
+                    c = c_mid
+                else:
+                    c = hole
+                    cv.put(x, y, c); continue
+            else:
+                c = c_mid
+            # 빛은 위 왼쪽에서
+            lit = (-dx - dy) / (R * 1.4)
+            if c is c_mid and lit > 0.25 - bayer(x, y) * 0.3: c = c_light
+            if c is c_mid and lit < -0.45 + bayer(x, y) * 0.3: c = c_dark
+            cv.put(x, y, c)
+
+def banner_steam():
+    """스팀펑크 공방: 세피아빛 공방, 픽업 뒤에서 도는 커다란 황동 톱니바퀴, 구리 관과 밸브, 압력계, 피어오르는 증기"""
+    cv = Canvas(W, H)
+    pal = [hexc('#0e0804'), hexc('#1a0f08'), hexc('#2a180c'), hexc('#3e2412'), hexc('#563218'), hexc('#70441e')]
+    for y in range(H):
+        for x in range(W):
+            d = math.hypot((x - FX) * 0.85, (y - FY) * 1.15) / 110.0
+            t = 0.9 - d - (0.12 if x < 60 else 0) * (1 - x / 60.0)
+            cv.put(x, y, ramp(pal, t, x, y))
+    # 뒤쪽 벽의 리벳 판 줄
+    for y in range(0, H, 16):
+        for x in range(60, W):
+            if (x + y) % 2 == 0: cv.put(x, y, hexc('#2a1a0c', 160))
+        for x in range(64, W, 10): cv.put(x, y + 3, hexc('#6e4820', 140))
+    # 톱니바퀴들
+    gear(cv, FX + 34, FY - 28, 15, 12, hexc('#c8904a'), hexc('#8a5a26'), hexc('#4a2c10'), hexc('#24140a'), 5, 0.3)
+    gear(cv, FX - 36, FY + 28, 13, 10, hexc('#c8904a'), hexc('#8a5a26'), hexc('#4a2c10'), hexc('#24140a'), 5, 0.1)
+    gear(cv, FX, FY, 31, 16, hexc('#f0c870'), hexc('#b88a3c'), hexc('#6a4618'), hexc('#2a180a'), 6, 0.0)
+    glow(cv, FX, FY, 26, hexc('#ffd890'), 0.6)
+    glow(cv, FX, FY, 12, hexc('#fff4d8'), 0.7)
+    # 아래 구리 관 (마디·리벳), 오른쪽으로 올라가는 관과 밸브
+    for x in range(56, W):
+        for k, c in enumerate(('#f0a060', '#c86a32', '#a04e22', '#6c3216')):
+            cv.put(x, 70 + k, hexc(c))
+        if x % 22 == 0:
+            for k in range(-1, 6): cv.put(x, 69 + k, hexc('#5a2a10')); cv.put(x + 1, 69 + k, hexc('#e08a4c'))
+    for y in range(20, 70):
+        for k, c in enumerate(('#f0a060', '#c86a32', '#a04e22', '#6c3216')):
+            cv.put(152 + k, y, hexc(c))
+    for (vx, vy) in ((154, 44),):
+        for y in range(vy - 4, vy + 5):
+            for x in range(vx - 4, vx + 5):
+                d = math.hypot(x - vx, y - vy)
+                if 3 <= d <= 4.3 or (abs(x - vx) < 1 or abs(y - vy) < 1) and d < 4: cv.put(x, y, hexc('#d83a2a') if d > 2.5 else hexc('#8a1c14'))
+    # 압력계 (위 오른쪽)
+    gx, gy = 140, 12
+    for y in range(gy - 8, gy + 9):
+        for x in range(gx - 8, gx + 9):
+            d = math.hypot(x - gx, y - gy)
+            if d <= 8:
+                c = hexc('#c89040') if d > 6.5 else hexc('#f4ead0')
+                if 5 < d <= 6.5 and int(math.degrees(math.atan2(y - gy, x - gx)) + 360) % 30 < 8: c = hexc('#3a2a1a')
+                cv.put(x, y, c)
+    for k in range(6):
+        cv.put(gx + int(round(k * 0.8)), gy - int(round(k * 0.6)), hexc('#c02020'))
+    cv.put(gx, gy, hexc('#2a1a0c'))
+    # 증기
+    for (sx, sy, r) in ((74, 62, 9), (84, 58, 7), (96, 64, 6), (150, 26, 6), (144, 30, 5), (128, 70, 6)):
+        for y in range(sy - r, sy + r + 1):
+            for x in range(sx - r, sx + r + 1):
+                d = math.hypot(x - sx, (y - sy) * 1.3) / r
+                if d < 1 and (1 - d) * 0.9 + _noise(x * 3, y * 3) * 0.3 > bayer(x, y) * 0.9:
+                    cv.put(x, y, hexc('#f4f0e8', 150 if d < 0.6 else 90))
+    for (cx, cy, b) in [(86, 12, True), (120, 74, False), (70, 36, False), (100, 6, False)]:
+        sparkle(cv, cx, cy, hexc('#fff0c8'), b)
+    for y in range(H):
+        for x in range(0, 72):
+            k = (1 - x / 72.0) * 0.4
+            if k > bayer(x, y) * 0.8:
+                c = cv.get(x, y); cv.put(x, y, mix(c, hexc('#060302'), 0.3))
+    return cv.im
+
 # ---------- 카드 ----------
 CW, CH = 22, 30
 def card_base(border, inner, body, corner=True):
@@ -518,9 +683,10 @@ def halo():
     return cv.im
 
 def build_sheet():
-    # 배너는 Gacha.Banner 순서대로 세로로 (로열 카지노 · 골동품 경매 · 행운의 테이블 · 황금 룰렛 · VIP 라운지)
+    # 배너는 Gacha.Banner 순서대로 세로로 (로열 카지노 · 골동품 경매 · 행운의 테이블 · 폭풍의 성 · 스팀펑크 공방)
+    # (12-07 저녁: 황금 룰렛·VIP 라운지 자리를 폭풍의 성·스팀펑크 공방이 이어받음)
     sh = Image.new('RGBA', (256, 512), (0, 0, 0, 0))
-    for i, f in enumerate((banner_casino, banner_auction, banner_table, banner_roulette, banner_lounge)):
+    for i, f in enumerate((banner_casino, banner_auction, banner_table, banner_storm, banner_steam)):
         sh.alpha_composite(f(), (0, i * 80))
     sh.alpha_composite(card_back(), (160, 0))
     for i, s in enumerate((3, 4, 5)):
@@ -538,8 +704,8 @@ def build_sheet():
     sh.alpha_composite(ribbon(hexc('#e8404c'), hexc('#c0283a'), hexc('#8a1428')), (160, 68))
     sh.alpha_composite(ribbon(hexc('#3aa8b8'), hexc('#1e7a8a'), hexc('#0e4e5e')), (160, 78))
     sh.alpha_composite(ribbon(hexc('#4ac06a'), hexc('#2a8a46'), hexc('#145a2a')), (160, 88))
-    sh.alpha_composite(ribbon(hexc('#f0b030'), hexc('#c8801c'), hexc('#8a5010')), (160, 98))
-    sh.alpha_composite(ribbon(hexc('#a070e0'), hexc('#7040b0'), hexc('#46207a')), (160, 108))
+    sh.alpha_composite(ribbon(hexc('#6a88d8'), hexc('#44589e'), hexc('#28346a')), (160, 98))   # 폭풍의 성: 먹구름 남색
+    sh.alpha_composite(ribbon(hexc('#e8944a'), hexc('#b45c2c'), hexc('#6c3418')), (160, 108))  # 스팀펑크: 구리
     sh.alpha_composite(halo(), (206, 68))
     return sh
 

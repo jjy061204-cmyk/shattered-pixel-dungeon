@@ -15,6 +15,10 @@ import com.shatteredpixel.shatteredpixeldungeon.items.Generator;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.items.armor.Armor;
 import com.shatteredpixel.shatteredpixeldungeon.items.armor.ChipMail;
+import com.shatteredpixel.shatteredpixeldungeon.items.armor.ClockworkArmor;
+import com.shatteredpixel.shatteredpixeldungeon.items.armor.RavenMail;
+import com.shatteredpixel.shatteredpixeldungeon.items.armor.RivetArmor;
+import com.shatteredpixel.shatteredpixeldungeon.items.armor.StormPlate;
 import com.shatteredpixel.shatteredpixeldungeon.items.armor.HighRollerSuit;
 import com.shatteredpixel.shatteredpixeldungeon.items.armor.PokerFace;
 import com.shatteredpixel.shatteredpixeldungeon.items.artifacts.Artifact;
@@ -42,6 +46,14 @@ import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.LuckySeven;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.QueenOfHearts;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.RouletteShield;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.RoyalFlush;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.DuskHalberd;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.EngineBlade;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.GearSaw;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.PistonGauntlet;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.PistonHammer;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.StormlordBlade;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.TempestBow;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.RavenBlade;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.watabou.utils.Random;
 import com.watabou.utils.Reflection;
@@ -51,10 +63,12 @@ import java.util.ArrayList;
 //운명의 딜러의 뽑기: 확률·천장·배너·보상 상자
 // - 5성 5%, 4성 15%, 3성 80%
 // - 10번 안에 4성 이상 1개는 꼭 나옴, 5성이 50번(카드 카운팅으로 45/40/35번) 안 나오면 다음은 5성
-// - 픽업 배너(장비 셋 + 유물 하나)의 5성은 반반, 지면 다음 5성은 그 배너의 픽업이 확정 (천장은 모든 배너가 함께 씀)
-// - 3성: 물약·주문서·음식·버프 아이템
-// - 4성: +1~2 장비(무기·갑옷·완드·반지) 또는 뽑기에서만 나오는 4티어 특수 장비(+0)
-// - 5성: 강화된 유물(+3~4) 또는 5성 전용 5티어 장비(+1~2)
+// - 배너 다섯 장: 테마 배너 셋(로열 카지노 · 폭풍의 성 · 스팀펑크 공방) + 유물 배너(골동품 경매) + 통상(행운의 테이블)
+// - 테마 배너: 5성은 그 테마의 전용 장비(+1~2)만, 층마다 바뀌는 픽업과 반반. 4성 특수 장비도 그 테마 것
+// - 유물 배너: 5성은 모두 강화 유물(+5~6), 유물은 이 배너에서만 나옴
+// - 통상: 모든 테마의 장비가 무작위로 (픽업 없음)
+// - 픽업 반반에서 지면 다음 5성은 그 배너의 픽업이 확정 (천장은 모든 배너가 함께 씀)
+// - 3성: 물약·주문서·음식·버프 아이템 / 4성: +1~2 장비 또는 4티어 특수 장비(+0)
 public class Gacha {
 
 	public static final float RATE_5 = 0.05f;
@@ -67,19 +81,44 @@ public class Gacha {
 	//4성 일반 장비의 비율 (무기 · 갑옷 · 완드 · 반지)
 	public static final float[] FOUR_SPLIT = { 35, 25, 20, 20 };
 
-	//배너 (순서는 저장에 쓰이므로 새 배너는 뒤에 붙임. 화면에 보이는 순서는 DISPLAY)
+	//뽑기 테마: 테마마다 4성 특수 장비와 5성 전용 장비
+	public enum Theme {
+		CASINO( new Class<?>[]{ DiceMace.class, DealersRake.class, ChipMail.class },
+				new Class<?>[]{ JackpotHammer.class, RoyalFlush.class, HighRollerSuit.class,
+						AceOfSpades.class, QueenOfHearts.class, DoubleOrNothing.class,
+						RouletteShield.class, LuckySeven.class, PokerFace.class } ),
+		STORM(  new Class<?>[]{ TempestBow.class, RavenBlade.class, RavenMail.class },
+				new Class<?>[]{ StormlordBlade.class, DuskHalberd.class, StormPlate.class } ),
+		STEAM(  new Class<?>[]{ PistonHammer.class, GearSaw.class, RivetArmor.class },
+				new Class<?>[]{ EngineBlade.class, PistonGauntlet.class, ClockworkArmor.class } );
+
+		public final Class<?>[] four;
+		public final Class<?>[] five;
+
+		Theme( Class<?>[] four, Class<?>[] five ){
+			this.four = four;
+			this.five = five;
+		}
+
+		public String title(){
+			return Messages.get( Gacha.class, "theme_" + name().toLowerCase() );
+		}
+	}
+
+	//배너 (순서는 저장에 쓰이므로 바꾸지 않음. 화면에 보이는 순서는 DISPLAY)
+	// 예전 황금 룰렛·VIP 라운지 자리를 폭풍의 성·스팀펑크 공방이 이어받음
 	public enum Banner {
-		CASINO   ( 0 ),     //로열 카지노: 5성 전용 장비 픽업 1
-		AUCTION  ( -1 ),    //골동품 경매: 강화 유물 픽업
-		TABLE    ( -1 ),    //행운의 테이블: 상시
-		ROULETTE ( 1 ),     //황금 룰렛: 5성 전용 장비 픽업 2
-		LOUNGE   ( 2 );     //VIP 라운지: 5성 전용 장비 픽업 3
+		CASINO  ( Theme.CASINO ),   //1 로열 카지노: 카지노 테마, 층마다 픽업
+		AUCTION ( null ),           //4 골동품 경매: 강화 유물 (유물은 여기서만)
+		TABLE   ( null ),           //5 행운의 테이블: 모든 테마 통상 뽑기
+		STORM   ( Theme.STORM ),    //2 폭풍의 성: 다크 판타지 테마
+		STEAM   ( Theme.STEAM );    //3 스팀펑크 공방: 스팀펑크 테마
 
-		//장비 픽업 배너의 자리 (-1이면 장비 픽업이 아님)
-		public final int gearSlot;
+		//테마 배너의 테마 (유물·통상 배너는 없음)
+		public final Theme theme;
 
-		Banner( int gearSlot ){
-			this.gearSlot = gearSlot;
+		Banner( Theme theme ){
+			this.theme = theme;
 		}
 
 		public String title(){
@@ -95,26 +134,27 @@ public class Gacha {
 		}
 
 		public boolean gearPickup(){
-			return gearSlot >= 0;
+			return theme != null;
 		}
 	}
 
-	//뽑기 창에서 넘기는 순서: 장비 픽업 셋 → 유물 픽업 → 상시
-	public static final Banner[] DISPLAY = { Banner.CASINO, Banner.ROULETTE, Banner.LOUNGE, Banner.AUCTION, Banner.TABLE };
+	//뽑기 창에서 넘기는 순서: 로열 카지노 → 폭풍의 성 → 스팀펑크 공방 → 골동품 경매 → 행운의 테이블
+	public static final Banner[] DISPLAY = { Banner.CASINO, Banner.STORM, Banner.STEAM, Banner.AUCTION, Banner.TABLE };
 
 	public static int displayIndex( Banner b ){
 		for (int i = 0; i < DISPLAY.length; i++) if (DISPLAY[i] == b) return i;
 		return 0;
 	}
 
-	//5성 전용 장비 9종: 5층마다 장비 픽업 배너 셋이 세 개씩 차례로 픽업함
-	// 1~5층 잭팟·로열 플러시·하이 롤러 수트, 6~10층 스페이드 에이스·하트 퀸·더블 오어 낫싱,
-	// 11~15층 룰렛·럭키 세븐·포커 페이스, 16층부터 다시 처음부터
-	public static final Class<?>[] FIVE_GEAR = { JackpotHammer.class, RoyalFlush.class, HighRollerSuit.class,
-			AceOfSpades.class, QueenOfHearts.class, DoubleOrNothing.class,
-			RouletteShield.class, LuckySeven.class, PokerFace.class };
-	//4성 특수 장비
-	public static final Class<?>[] FOUR_GEAR = { DiceMace.class, DealersRake.class, ChipMail.class };
+	//모든 테마의 5성 전용 장비·4성 특수 장비 (도감·통상 뽑기에 씀)
+	public static final Class<?>[] FIVE_GEAR = join( true );
+	public static final Class<?>[] FOUR_GEAR = join( false );
+
+	private static Class<?>[] join( boolean five ){
+		ArrayList<Class<?>> list = new ArrayList<>();
+		for (Theme t : Theme.values()) for (Class<?> c : (five ? t.five : t.four)) list.add( c );
+		return list.toArray( new Class<?>[0] );
+	}
 
 	public static final Class<?>[] FOODS = { Food.class, Pasty.class, SmallRation.class, Butter.class,
 			Pudding.class, StrawberryCake.class, Bungeoppang.class };
@@ -133,20 +173,21 @@ public class Gacha {
 		public boolean dropped;     //가방이 가득 차서 발밑에 떨어짐
 	}
 
-	//1~5층 = 0, 6~10층 = 1, ...
+	//1~5층 = 0, 6~10층 = 1, ... (골동품 경매의 픽업 유물이 바뀌는 단위)
 	public static int region(){
 		return Math.max( 0, (Dungeon.depth - 1) / 5 );
 	}
 
-	//장비 픽업 배너의 이번 지역 픽업
+	//테마 배너의 이번 층 픽업 (층마다 다음 장비로 바뀜)
 	public static Class<?> featuredGear( Banner b ){
-		int slot = Math.max( 0, b.gearSlot );
-		return FIVE_GEAR[ (region() * 3 + slot) % FIVE_GEAR.length ];
+		Class<?>[] five = b.theme != null ? b.theme.five : FIVE_GEAR;
+		return five[ Math.max( 0, Dungeon.depth - 1 ) % five.length ];
 	}
 
-	public static Class<?> otherGear( Class<?> not ){
+	//같은 테마의 다른 5성 장비
+	public static Class<?> otherGear( Theme t, Class<?> not ){
 		ArrayList<Class<?>> list = new ArrayList<>();
-		for (Class<?> c : FIVE_GEAR) if (c != not) list.add( c );
+		for (Class<?> c : t.five) if (c != not) list.add( c );
 		return list.isEmpty() ? not : Random.element( list );
 	}
 
@@ -208,7 +249,7 @@ public class Gacha {
 		} else if (stars == 4){
 			st.pity5++;
 			st.pity4 = 0;
-			res.item = fourStar();
+			res.item = fourStar( b );
 		} else {
 			st.pity5++;
 			st.pity4++;
@@ -219,48 +260,41 @@ public class Gacha {
 
 	private static Item fiveStar( LuckyChips st, Banner b, Result res ){
 		int g = b.ordinal();
-		switch (b){
-			case CASINO: case ROULETTE: case LOUNGE: {
-				Class<?> feat = featuredGear( b );
-				if (st.guaranteed[g] || Random.Int( 2 ) == 0){
-					st.guaranteed[g] = false;
-					res.featured = true;
-					return gear5( feat );
-				}
-				st.guaranteed[g] = true;
-				res.lost = true;
-				if (Random.Int( 2 ) == 0 || artifactsLeft().isEmpty()){
-					return gear5( otherGear( feat ) );
-				} else {
-					return artifact5( null );
-				}
+		if (b.theme != null){
+			//테마 배너: 그 테마의 5성 전용 장비만. 반반에서 지면 같은 테마의 다른 장비
+			Class<?> feat = featuredGear( b );
+			if (st.guaranteed[g] || Random.Int( 2 ) == 0){
+				st.guaranteed[g] = false;
+				res.featured = true;
+				return gear5( feat );
 			}
-			case AUCTION: {
-				Class<? extends Artifact> feat = featuredArtifact();
-				//유물이 다 나왔으면 5성 전용 장비로
-				if (feat == null) return gear5( Random.element( FIVE_GEAR ) );
-				ArrayList<Class<? extends Artifact>> others = artifactsLeft();
-				others.remove( feat );
-				if (st.guaranteed[g] || others.isEmpty() || Random.Int( 2 ) == 0){
-					st.guaranteed[g] = false;
-					res.featured = true;
-					return artifact5( feat );
-				}
-				st.guaranteed[g] = true;
-				res.lost = true;
-				return artifact5( Random.element( others ) );
-			}
-			case TABLE: default:
-				if (Random.Int( 2 ) == 0 || artifactsLeft().isEmpty()){
-					return gear5( Random.element( FIVE_GEAR ) );
-				}
-				return artifact5( null );
+			st.guaranteed[g] = true;
+			res.lost = true;
+			return gear5( otherGear( b.theme, feat ) );
 		}
+		if (b == Banner.AUCTION){
+			Class<? extends Artifact> feat = featuredArtifact();
+			//유물이 다 나왔으면 모든 테마의 5성 전용 장비로
+			if (feat == null) return gear5( Random.element( FIVE_GEAR ) );
+			ArrayList<Class<? extends Artifact>> others = artifactsLeft();
+			others.remove( feat );
+			if (st.guaranteed[g] || others.isEmpty() || Random.Int( 2 ) == 0){
+				st.guaranteed[g] = false;
+				res.featured = true;
+				return artifact5( feat );
+			}
+			st.guaranteed[g] = true;
+			res.lost = true;
+			return artifact5( Random.element( others ) );
+		}
+		//통상: 모든 테마의 5성 전용 장비 가운데 무작위
+		return gear5( Random.element( FIVE_GEAR ) );
 	}
 
-	private static Item fourStar(){
+	private static Item fourStar( Banner b ){
 		if (Random.Int( 2 ) == 0){
-			return special4( Random.element( FOUR_GEAR ) );
+			Class<?>[] pool = b.theme != null ? b.theme.four : FOUR_GEAR;
+			return special4( Random.element( pool ) );
 		}
 		return regular4();
 	}
@@ -323,7 +357,8 @@ public class Gacha {
 		return it;
 	}
 
-	//강화된 유물: 표시 강화 +3~4 (최대 +10 기준)
+	//강화된 유물: 표시 강화 +5~6 (최대 +10 기준, 유물 배너에서만 나옴)
+	public static final int RELIC_MIN = 5;
 	public static Item artifact5( Class<? extends Artifact> cls ){
 		Artifact a;
 		if (cls == null){
@@ -334,7 +369,7 @@ public class Gacha {
 			a = Reflection.newInstance( cls );
 		}
 		a.cursed = false;
-		a.transferUpgrade( 3 + Random.Int( 2 ) );
+		a.transferUpgrade( RELIC_MIN + Random.Int( 2 ) );
 		a.identify();
 		return a;
 	}

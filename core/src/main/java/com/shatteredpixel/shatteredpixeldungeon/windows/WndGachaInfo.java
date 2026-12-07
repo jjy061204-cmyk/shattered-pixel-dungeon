@@ -87,9 +87,9 @@ public class WndGachaInfo extends Window {
 		//배너 규칙
 		y = header( c, Messages.get( this, "h_banner" ), 0xFFFFFF, y );
 		switch (banner){
-			case CASINO: case ROULETTE: case LOUNGE: {
+			case CASINO: case STORM: case STEAM: {
 				Item feat = preview( Gacha.featuredGear( banner ), 1 );
-				y = text( c, Messages.get( this, "rule_casino", feat.name() ), y );
+				y = text( c, Messages.get( this, "rule_theme", banner.theme.title(), feat.name() ), y );
 				break;
 			}
 			case AUCTION: {
@@ -108,25 +108,25 @@ public class WndGachaInfo extends Window {
 
 		//5성
 		y = header( c, Messages.get( this, "h_five" ), Gacha.starColor( 5 ), y, 5 );
-		//유물 픽업 배너는 유물이 남아 있는 동안 5성이 모두 유물
+		//유물 배너는 유물이 남아 있는 동안 5성이 모두 유물 (유물은 이 배너에서만 나옴)
 		boolean relicOnly = banner == Gacha.Banner.AUCTION && Gacha.featuredArtifact() != null;
 		if (!relicOnly){
-			for (Class<?> g : Gacha.FIVE_GEAR){
+			Class<?>[] five = banner.theme != null ? banner.theme.five : Gacha.FIVE_GEAR;
+			for (Class<?> g : five){
 				Item it = preview( g, 1 );
 				boolean feat = banner.gearPickup() && g == Gacha.featuredGear( banner );
 				y = itemRow( c, it, Messages.get( this, feat ? "row_five_pickup" : "row_five", it.name() ), y );
 			}
-		}
-		if (banner == Gacha.Banner.AUCTION && Gacha.featuredArtifact() != null){
+		} else {
 			Artifact a = Reflection.newInstance( Gacha.featuredArtifact() );
 			a.identify();
 			y = itemRow( c, a, Messages.get( this, "row_artifact_pickup", a.name() ), y );
+			y = iconRow( c, ItemSpriteSheet.ARTIFACT_HOLDER, Messages.get( this, "row_artifact", Gacha.artifactsLeft().size() ), y );
 		}
-		y = iconRow( c, ItemSpriteSheet.ARTIFACT_HOLDER, Messages.get( this, "row_artifact", Gacha.artifactsLeft().size() ), y );
 
 		//4성
 		y = header( c, Messages.get( this, "h_four" ), Gacha.starColor( 4 ), y, 4 );
-		for (Class<?> g : Gacha.FOUR_GEAR){
+		for (Class<?> g : (banner.theme != null ? banner.theme.four : Gacha.FOUR_GEAR)){
 			Item it = preview( g, 0 );
 			y = itemRow( c, it, Messages.get( this, "row_four", it.name() ), y );
 		}

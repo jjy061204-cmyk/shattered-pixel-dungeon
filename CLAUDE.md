@@ -32,7 +32,7 @@ Shattered Pixel Dungeon(녹픽던) 포크로 만드는 모드. 사용자와는 �
   - `boss/colossus.py` : 성소 수호 거상
   - `fragment/knight5.py` + `fragment/frames5.py` : 30층 요그제바 분체 3판 (192x192, 173프레임 → `yog_fragment5.png`를 `core/src/main/assets/sprites/yog_fragment.png`로)
   - `dimtiles/` : 26~29층 차원 균열 타일
-  - `gacha/` : 운명의 딜러(도박사 첫 전직) 뽑기 — `icons.py` 뽑기 장비 6종(items.png 44줄), `ui.py` 뽑기 창 그림(`interfaces/gacha.png`: 배너 3장·카드·별·칩), `heroicons.py` 전직·버튼·특성 아이콘, `msgs.py` 한/영 문구, `mock2.py` 구현 화면 목업
+  - `gacha/` : 운명의 딜러(도박사 첫 전직) 뽑기 — `icons3.py` 카지노 테마 장비(items.png 44줄), `icons4.py` 폭풍의 성·스팀펑크 테마 장비(45줄)와 스페이드 에이스·하트 퀸, `ui.py` 뽑기 창 그림(`interfaces/gacha.png`: 배너 5장·카드·별·칩), `heroicons.py` 전직·버튼·특성 아이콘, `msgs.py` 한/영 문구, `mock2.py` 구현 화면 목업
 - 정밀 도트(HD) 스프라이트는 크게 그린 뒤 `scale.set(...)` + `HeroSprite.smooth(texture, scale)`로 줄여 그린다 (예: `YogFragmentSprite` 192px × 1/3).
 
 ## 남은 일 (2026-12 기준)

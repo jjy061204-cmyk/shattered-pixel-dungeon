@@ -31,7 +31,7 @@ public class ItemSpriteSheet {
 
 	private static final int TX_WIDTH = 256;
 	//모드: 아래쪽에 모드 전용 줄(33줄~)을 붙여서 높이를 늘림
-	private static final int TX_HEIGHT = 704;   //39~41줄: 에테르 점토 무기 모양, 42~43줄: 정령 탄, 44줄: 모드 무기 둘째 줄(포커 카드)
+	private static final int TX_HEIGHT = 720;   //39~41줄: 에테르 점토 무기 모양, 42~43줄: 정령 탄, 44줄: 모드 무기 둘째 줄(포커 카드), 45줄: 뽑기 테마 장비(폭풍의 성·스팀펑크)
 	//items.png 높이와 반드시 같아야 함 (다르면 모든 아이템 그림이 어긋남)
 
 	private static final int WIDTH = TX_WIDTH / SIZE;
@@ -1096,6 +1096,25 @@ public class ItemSpriteSheet {
 		assignItemRect( ROULETTE_SHIELD, 16, 16 );
 		assignItemRect( LUCKY_SEVEN, 16, 16 );
 		assignItemRect( POKER_FACE, 16, 16 );
+	}
+
+	//운명의 딜러 뽑기: 폭풍의 성(다크 판타지)·스팀펑크 테마 장비
+	private static final int MOD_WEAPON3 =                                  xy(1, 45);  //16 slots
+	public static final int TEMPEST_BOW       = MOD_WEAPON3+0;  //폭풍 장궁
+	public static final int RAVEN_BLADE       = MOD_WEAPON3+1;  //까마귀 투척검
+	public static final int RAVEN_MAIL        = MOD_WEAPON3+2;  //까마귀 깃 갑옷
+	public static final int STORMLORD_BLADE   = MOD_WEAPON3+3;  //폭풍 군주의 대검
+	public static final int DUSK_HALBERD      = MOD_WEAPON3+4;  //황혼의 할버드
+	public static final int STORM_PLATE       = MOD_WEAPON3+5;  //폭풍 군주의 판금
+	public static final int PISTON_HAMMER     = MOD_WEAPON3+6;  //증기 피스톤 망치
+	public static final int GEAR_SAW          = MOD_WEAPON3+7;  //톱니 회전검
+	public static final int RIVET_ARMOR       = MOD_WEAPON3+8;  //황동 리벳 갑옷
+	public static final int ENGINE_BLADE      = MOD_WEAPON3+9;  //엔진 대검
+	public static final int PISTON_GAUNTLET   = MOD_WEAPON3+10; //피스톤 건틀릿
+	public static final int CLOCKWORK_ARMOR   = MOD_WEAPON3+11; //태엽 갑옷
+	public static final int STORM_ARROW       = MOD_WEAPON3+12; //폭풍 장궁의 화살
+	static{
+		for (int i = TEMPEST_BOW; i <= STORM_ARROW; i++) assignItemRect( i, 16, 16 );
 	}
 	static{
 		assignItemRect(RIFT_DAGGER, 16, 16);

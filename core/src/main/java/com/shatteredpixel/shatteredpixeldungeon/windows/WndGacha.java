@@ -294,7 +294,7 @@ public class WndGacha extends Window {
 		if (b.pickup() && chips.guaranteed[ b.ordinal() ]){
 			p += "\n" + Messages.get( this, "guaranteed" );
 		} else {
-			p += "\n" + Messages.get( this, "note_" + (b.gearPickup() ? "casino" : b.name().toLowerCase()) );
+			p += "\n" + Messages.get( this, "note_" + b.name().toLowerCase() );
 		}
 		pity.text( p );
 
@@ -383,8 +383,8 @@ public class WndGacha extends Window {
 			halo = GachaArt.halo();
 			switch (banner){
 				case AUCTION: halo.hardlight( 0x9CF0FF ); break;
-				case LOUNGE:  halo.hardlight( 0xE0A8FF ); break;
-				case ROULETTE: halo.hardlight( 0xFFF0B0 ); break;
+				case STORM:   halo.hardlight( 0xA8C8FF ); break;
+				case STEAM:   halo.hardlight( 0xFFC890 ); break;
 				default:      halo.hardlight( 0xFFE08A ); break;
 			}
 			halo.alpha( 0.55f );
@@ -418,7 +418,7 @@ public class WndGacha extends Window {
 
 		private String subText(){
 			switch (banner){
-				case CASINO: case ROULETTE: case LOUNGE: {
+				case CASINO: case STORM: case STEAM: {
 					Item it = (Item) Reflection.newInstance( Gacha.featuredGear( banner ) );
 					return Messages.get( WndGacha.class, "sub_casino", it.name() );
 				}
@@ -437,7 +437,7 @@ public class WndGacha extends Window {
 		private ArrayList<Item> showcase(){
 			ArrayList<Item> list = new ArrayList<>();
 			switch (banner){
-				case CASINO: case ROULETTE: case LOUNGE:
+				case CASINO: case STORM: case STEAM:
 					list.add( (Item) Reflection.newInstance( Gacha.featuredGear( banner ) ) );
 					break;
 				case AUCTION: {

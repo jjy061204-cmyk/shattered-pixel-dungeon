@@ -215,3 +215,59 @@ def make_strip():
 
 if __name__ == '__main__' and len(sys.argv) > 1 and sys.argv[1] == 'strip':
     make_strip()
+
+
+# ---- 3차 (12-07 저녁): 테마 배너 셋(카지노·폭풍의 성·스팀펑크) + 유물 전용 + 통상, 도감 ----
+ITEM3 = [xy(1, 45) + i for i in range(13)]
+T_BOW, R_BLADE, R_MAIL, S_LORD, D_HAL, S_PLATE, P_HAM, G_SAW, R_ARM, E_BLADE, P_GAUNT, C_ARM, S_ARROW = ITEM3
+
+def catalog_mock3():
+    W, H = 150, 196
+    w = Win(W, H)
+    bw = W // 5
+    icons = [xy(1, 1) + 1, xy(1, 1) + 10, None, None, JACK]
+    for i in range(5):
+        w.button(i * bw, 0, bw, 18)
+        if icons[i] is not None:
+            w.paste(item(icons[i]), i * bw + bw // 2 - 8, 1)
+    w.text(W / 2, 22, '도박사 뽑기 전용 (7/24)', 9, (255, 255, 68), 'ma')
+    w.text(1, 36, '운명의 딜러가 행운 칩 뽑기로만 얻을 수 있는', 6, (220, 220, 220))
+    w.text(1, 44, '장비입니다. 얻으면 그림과 설명이 채워집니다.', 6, (220, 220, 220))
+    def row(y, label, its, seen):
+        w.text(1, y, label, 7, (255, 255, 68))
+        y += 11
+        for k, im in enumerate(its):
+            cx = 1 + (k % 6) * 25; cy = y + (k // 6) * 22
+            w.rect(cx, cy, cx + 22, cy + 19, (40, 36, 46, 255))
+            ic = item(im)
+            if not seen[k]:
+                a = ic.split()[3]; blk = Image.new('RGBA', ic.size, (60, 56, 70, 255)); blk.putalpha(a); ic = blk
+            w.paste(ic, cx + 3, cy + 2)
+        return y + ((len(its) + 5) // 6) * 22
+    four = [DICE, RAKE, CHIPM, T_BOW, R_BLADE, R_MAIL, P_HAM, G_SAW, R_ARM]
+    five = [JACK, ROYAL, SUIT, ACE, QUEEN, DOUBLE, ROUL, SEVEN7, POKER, S_LORD, D_HAL, S_PLATE, E_BLADE, P_GAUNT, C_ARM]
+    y = row(55, '4성 특수 장비 (4/9):', four, [True, False, True, True, False, False, True, False, False])
+    row(y + 2, '5성 전용 장비 (3/15):', five, [True] + [False] * 3 + [True] + [False] * 7 + [True, False, False])
+    return w
+
+def make_strip3():
+    b = [banner_only(0, '로열 카지노', '픽업', '5성 전용 장비\n룰렛 확률 UP!', [ROUL]).render(),
+         banner_only(3, '폭풍의 성', '픽업', '5성 전용 장비\n폭풍 군주의 대검\n확률 UP!', [S_LORD]).render(),
+         banner_only(4, '스팀펑크 공방', '픽업', '5성 전용 장비\n엔진 대검 확률 UP!', [E_BLADE]).render(),
+         banner_only(1, '골동품 경매', '유물 전용', '강화 유물\n시간의 모래시계\n확률 UP!', [xy(1, 16) + 4]).render(),
+         banner_only(2, '행운의 테이블', '통상', '모든 테마가 나오는\n통상 뽑기', [ROUL, S_LORD, E_BLADE]).render()]
+    cat = catalog_mock3().render()
+    pad = 20
+    bw, bh = b[0].width, b[0].height
+    Wt = bw * 3 + cat.width + pad * 5
+    Ht = max(bh * 2 + pad * 3, cat.height + pad * 2)
+    out = Image.new('RGBA', (Wt, Ht), (34, 30, 40, 255))
+    for i, im in enumerate(b):
+        r, c = divmod(i, 3)
+        out.alpha_composite(im, (pad + c * (bw + pad), pad + r * (bh + pad)))
+    out.alpha_composite(cat, (pad * 4 + bw * 3, pad))
+    out.save('/home/claude/mock/gacha_banners_v3.png')
+    print(out.size)
+
+if __name__ == '__main__' and len(sys.argv) > 1 and sys.argv[1] == 'strip3':
+    make_strip3()
