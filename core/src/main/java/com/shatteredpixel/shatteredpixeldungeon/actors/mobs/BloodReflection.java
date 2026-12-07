@@ -110,7 +110,7 @@ public class BloodReflection extends Mob {
 		slash = new int[cells.size()];
 		for (int i = 0; i < slash.length; i++){
 			slash[i] = cells.get( i );
-			GameScene.targetedCell( slash[i], 1f );
+			GameScene.targetedCell( slash[i], VampireLord.WARN_COLOR, 1f );
 		}
 		if (sprite != null) sprite.turnTo( pos, targetCell );
 	}

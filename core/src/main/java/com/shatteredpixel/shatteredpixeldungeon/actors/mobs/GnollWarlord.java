@@ -79,6 +79,9 @@ import java.util.ArrayList;
 
 public class GnollWarlord extends Mob {
 
+	//예고 칸 색: 놀 대족장 — 주황
+	public static final int WARN_COLOR = 0xFF8A1E;
+
 	{
 		spriteClass = GnollWarlordSprite.class;
 
@@ -103,6 +106,7 @@ public class GnollWarlord extends Mob {
 	private int burrowLeft = 0;
 	private int[] eruptCells = null;
 	private int eruptCenter = -1;
+	private int eruptWait = 0; //솟구치기 전 남은 예고 턴
 
 	private int chargeCD = 3;
 	private int leapCD = 5;
@@ -301,7 +305,7 @@ public class GnollWarlord extends Mob {
 		if (b.dist < 2) return false;
 		chargeAim = b.collisionPos;
 		for (int c : b.subPath( 1, b.dist )){
-			GameScene.targetedCell( c, (ricochet || (finalStand && stronger())) ? 1f : 2f );
+			GameScene.targetedCell( c, WARN_COLOR, (ricochet || (finalStand && stronger())) ? 1f : 2f );
 		}
 		if (sprite != null){
 			sprite.turnTo( pos, target.pos );
@@ -434,7 +438,7 @@ public class GnollWarlord extends Mob {
 		whirlAimed = true;
 		for (int n : PathFinder.NEIGHBOURS8){
 			int c = pos + n;
-			if (!Dungeon.level.solid[c]) GameScene.targetedCell( c, 1f );
+			if (!Dungeon.level.solid[c]) GameScene.targetedCell( c, WARN_COLOR, 1f );
 		}
 		if (sprite != null){
 			sprite.showStatus( CharSprite.WARNING, Messages.get( this, "whirl" ) );
@@ -496,7 +500,7 @@ public class GnollWarlord extends Mob {
 	private void aimSlam(){
 		slamAimed = true;
 		for (int c : slamCells()){
-			if (!Dungeon.level.solid[c]) GameScene.targetedCell( c, 1f );
+			if (!Dungeon.level.solid[c]) GameScene.targetedCell( c, WARN_COLOR, 2f );
 		}
 		if (sprite != null){
 			sprite.showStatus( CharSprite.WARNING, Messages.get( this, "slam" ) );
@@ -508,7 +512,8 @@ public class GnollWarlord extends Mob {
 			GLog.w( Messages.get( this, "slam_warn" ) );
 		}
 		Dungeon.hero.interrupt();
-		spend( 1f );
+		//2턴 예고: 붙어 있던 영웅이 둘레 2칸 밖으로 나갈 수 있게
+		spend( 2f );
 	}
 
 	private boolean slam(){
@@ -542,13 +547,13 @@ public class GnollWarlord extends Mob {
 		return true;
 	}
 
-	// ── 도약 내려찍기: 영웅이 서 있던 자리로 뛰어내림 (둘레 9칸 1턴 예고) ──
+	// ── 도약 내려찍기: 영웅이 서 있던 자리로 뛰어내림 (둘레 9칸 2턴 예고) ──
 
 	private void aimLeap( Char target ){
 		leapAim = target.pos;
 		for (int n : PathFinder.NEIGHBOURS9){
 			int c = leapAim + n;
-			if (!Dungeon.level.solid[c]) GameScene.targetedCell( c, 1f );
+			if (!Dungeon.level.solid[c]) GameScene.targetedCell( c, WARN_COLOR, 2f );
 		}
 		if (sprite != null){
 			sprite.showStatus( CharSprite.WARNING, Messages.get( this, "leap" ) );
@@ -559,7 +564,8 @@ public class GnollWarlord extends Mob {
 			GLog.w( Messages.get( this, "leap_warn" ) );
 		}
 		Dungeon.hero.interrupt();
-		spend( 1f );
+		//2턴 예고: 영웅 둘레 3x3은 한 턴(한 칸)으로는 벗어날 수 없으므로
+		spend( 2f );
 	}
 
 	private boolean leap(){
@@ -626,6 +632,7 @@ public class GnollWarlord extends Mob {
 		burrowLeft = count;
 		eruptCells = null;
 		eruptCenter = -1;
+		eruptWait = 0;
 		chargeAim = -1;
 		leapAim = -1;
 		whirlAimed = false;
@@ -664,7 +671,7 @@ public class GnollWarlord extends Mob {
 	private void burrowTick(){
 		Char h = Dungeon.hero;
 		if (eruptCells == null){
-			//영웅 발밑이 울리기 시작 (1턴 예고)
+			//영웅 발밑이 울리기 시작 (2턴 예고)
 			int center = h.isAlive() ? h.pos : eruptCenter;
 			if (center == -1 && arena() != null) center = arena().throneCell() + 3 * Dungeon.level.width();
 			ArrayList<Integer> cells = eruptArea( center );
@@ -683,12 +690,18 @@ public class GnollWarlord extends Mob {
 			eruptCells = new int[cells.size()];
 			for (int i = 0; i < eruptCells.length; i++){
 				eruptCells[i] = cells.get( i );
-				GameScene.targetedCell( eruptCells[i], 1f );
+				GameScene.targetedCell( eruptCells[i], WARN_COLOR, 2f );
 				if (Dungeon.level.heroFOV[eruptCells[i]]) CellEmitter.get( eruptCells[i] ).burst( Speck.factory( Speck.DUST ), 2 );
 			}
 			Sample.INSTANCE.play( Assets.Sounds.ROCKS, 0.5f, 0.7f );
 			PixelScene.shake( 1, 0.4f );
 			Dungeon.hero.interrupt();
+			//2턴 예고: 영웅 발밑 3x3은 한 칸 움직여서는 벗어날 수 없으므로 한 턴 더 기다림
+			eruptWait = 1;
+			return;
+		}
+		if (eruptWait > 0){
+			eruptWait--;
 			return;
 		}
 
@@ -921,6 +934,7 @@ public class GnollWarlord extends Mob {
 		bundle.put( FINAL, finalStand );
 		bundle.put( BURROW, new int[]{ burrowed ? 1 : 0, burrowWindow ? 1 : 0, burrowLeft, eruptCenter } );
 		if (eruptCells != null) bundle.put( ERUPT, eruptCells );
+		bundle.put( "erupt_wait", eruptWait );
 		bundle.put( CDS, new int[]{ chargeCD, leapCD, whirlCD, ambushCD } );
 		bundle.put( ADJ, adjacentTurns );
 		bundle.put( CHG_AIM, chargeAim );
@@ -943,6 +957,7 @@ public class GnollWarlord extends Mob {
 			burrowed = b[0] == 1; burrowWindow = b[1] == 1; burrowLeft = b[2]; eruptCenter = b[3];
 		}
 		eruptCells = bundle.contains( ERUPT ) ? bundle.getIntArray( ERUPT ) : null;
+		eruptWait = bundle.getInt( "erupt_wait" );
 		if (bundle.contains( CDS )){
 			int[] c = bundle.getIntArray( CDS );
 			chargeCD = c[0]; leapCD = c[1]; whirlCD = c[2]; ambushCD = c[3];

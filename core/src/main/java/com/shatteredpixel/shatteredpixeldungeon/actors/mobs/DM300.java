@@ -463,7 +463,7 @@ public class DM300 extends Mob {
 		}
 		float delay = GameMath.gate(TICK, (int)Math.ceil(target.cooldown()), 3*TICK);
 		for (int i : rockCells){
-			GameScene.targetedCell(i, delay);
+			GameScene.targetedCell(i, warnColor(), delay);
 		}
 		//don't want to overly punish players with slow move or attack speed
 		Buff.append(this, rockBuffClass(), delay).setRockPositions(rockCells);
@@ -713,4 +713,10 @@ public class DM300 extends Mob {
 		}
 
 	}
+
+	//모드: 낙석 예고 칸 색 (원작 DM-300은 빨강, 수정 DM-300은 수정 하늘빛)
+	protected int warnColor(){
+		return com.shatteredpixel.shatteredpixeldungeon.effects.TargetedCell.DEFAULT_COLOR;
+	}
+
 }

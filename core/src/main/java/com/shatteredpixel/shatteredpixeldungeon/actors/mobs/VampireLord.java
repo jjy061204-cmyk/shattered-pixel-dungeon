@@ -68,6 +68,9 @@ import java.util.ArrayList;
 
 public class VampireLord extends Mob {
 
+	//예고 칸 색: 흡혈 군주 — 핏빛 자홍
+	public static final int WARN_COLOR = 0xE0287A;
+
 	{
 		spriteClass = VampireCastleSprites.VampireLord.class;
 
@@ -275,7 +278,7 @@ public class VampireLord extends Mob {
 		slashCells = new int[cells.size()];
 		for (int i = 0; i < slashCells.length; i++){
 			slashCells[i] = cells.get( i );
-			GameScene.targetedCell( slashCells[i], 1f );
+			GameScene.targetedCell( slashCells[i], WARN_COLOR, 1f );
 		}
 		if (sprite != null){
 			sprite.turnTo( pos, target.pos );
@@ -343,7 +346,7 @@ public class VampireLord extends Mob {
 
 		mistDest = dest;
 		travelMist = true;
-		GameScene.targetedCell( dest, 1f );
+		GameScene.targetedCell( dest, WARN_COLOR, 1f );
 		if (Dungeon.level.heroFOV[dest]) CellEmitter.get( dest ).burst( ShadowParticle.CURSE, 6 );
 		if (Dungeon.level.heroFOV[pos]) CellEmitter.get( pos ).burst( Speck.factory( Speck.SMOKE ), 8 );
 		if (sprite instanceof VampireCastleSprites.VampireLord) ((VampireCastleSprites.VampireLord) sprite).mist( true );
@@ -407,7 +410,7 @@ public class VampireLord extends Mob {
 		poolsPending = new int[n];
 		for (int i = 0; i < n; i++){
 			poolsPending[i] = pools.get( i );
-			GameScene.targetedCell( poolsPending[i], 1f );
+			GameScene.targetedCell( poolsPending[i], WARN_COLOR, 1f );
 			if (Dungeon.level.heroFOV[poolsPending[i]]) CellEmitter.get( poolsPending[i] ).burst( BloodParticle.BURST, 8 );
 		}
 		if (sprite != null) sprite.showStatus( CharSprite.WARNING, Messages.get( this, "reflect" ) );
@@ -483,7 +486,7 @@ public class VampireLord extends Mob {
 		dash = new int[path.size()];
 		for (int i = 0; i < dash.length; i++){
 			dash[i] = path.get( i );
-			GameScene.targetedCell( dash[i], 1f );
+			GameScene.targetedCell( dash[i], WARN_COLOR, 1f );
 		}
 		if (sprite != null){
 			sprite.turnTo( pos, target.pos );
@@ -883,7 +886,7 @@ public class VampireLord extends Mob {
 				int c = sweepCols[i] + y * w;
 				if (sweepCols[i] >= VampireCastleBossLevel.ARENA_L && sweepCols[i] <= VampireCastleBossLevel.ARENA_R
 						&& !Dungeon.level.solid[c]){
-					GameScene.targetedCell( c, 1f );
+					GameScene.targetedCell( c, WARN_COLOR, 1f );
 				}
 			}
 		}

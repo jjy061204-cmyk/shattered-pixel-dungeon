@@ -34,12 +34,20 @@ public class TargetedCell extends Image implements Bundlable {
 
 	public int pos;
 	public float time;
+	//모드: 예고 칸 색 (기본은 원작 빨강, 모드 보스는 저마다 고유한 색)
+	public int color = DEFAULT_COLOR;
+	public static final int DEFAULT_COLOR = 0xFF0000;
 
 	private float alpha;
 
 	public static SparseArray<TargetedCell> cells = new SparseArray<>();
 
 	public void reset( int pos, float time ){
+		reset( pos, time, DEFAULT_COLOR );
+	}
+
+	public void reset( int pos, float time, int color ){
+		this.color = color;
 		copy(Icons.get(Icons.TARGET));
 		origin.set( width/2f );
 		camera = null;
@@ -47,7 +55,7 @@ public class TargetedCell extends Image implements Bundlable {
 		this.pos = pos;
 		point( DungeonTilemap.tileToWorld( pos ) );
 
-		hardlight(0xFF0000);
+		hardlight(color);
 
 		alpha = 1f;
 		this.time = time;
@@ -94,12 +102,14 @@ public class TargetedCell extends Image implements Bundlable {
 	public void storeInBundle(Bundle bundle) {
 		bundle.put(POS, pos);
 		bundle.put(TIME, time);
+		bundle.put(COLOR, color);
 	}
 
 	@Override
 	public void restoreFromBundle(Bundle bundle) {
 		pos = bundle.getInt(POS);
 		time = bundle.getInt(TIME);
+		color = bundle.contains(COLOR) ? bundle.getInt(COLOR) : DEFAULT_COLOR;
 	}
 
 }

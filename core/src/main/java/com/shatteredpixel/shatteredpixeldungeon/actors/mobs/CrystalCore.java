@@ -271,8 +271,8 @@ public class CrystalCore extends Mob {
 	}
 
 	private void markRings(){
-		for (int c : ringCells( ringR )) GameScene.targetedCell( c, 1f );
-		if (stronger()) for (int c : ringCells( ringR - 2 )) GameScene.targetedCell( c, 1f );
+		for (int c : ringCells( ringR )) GameScene.targetedCell( c, CrystalDM300.WARN_COLOR, 1f );
+		if (stronger()) for (int c : ringCells( ringR - 2 )) GameScene.targetedCell( c, CrystalDM300.WARN_COLOR, 1f );
 		Dungeon.hero.interrupt();
 	}
 
@@ -366,7 +366,7 @@ public class CrystalCore extends Mob {
 		beamCells = new int[cells.size()];
 		for (int i = 0; i < beamCells.length; i++){
 			beamCells[i] = cells.get( i );
-			GameScene.targetedCell( beamCells[i], 1f );
+			GameScene.targetedCell( beamCells[i], CrystalDM300.WARN_COLOR, 1f );
 		}
 		beamSegs = new int[segs.size()];
 		for (int i = 0; i < beamSegs.length; i++) beamSegs[i] = segs.get( i );
@@ -435,7 +435,7 @@ public class CrystalCore extends Mob {
 		growCells = new int[pick.size()];
 		for (int i = 0; i < growCells.length; i++){
 			growCells[i] = pick.get( i );
-			GameScene.targetedCell( growCells[i], 1f );
+			GameScene.targetedCell( growCells[i], CrystalDM300.WARN_COLOR, 1f );
 			if (Dungeon.level.heroFOV[growCells[i]]) CellEmitter.get( growCells[i] ).burst( Speck.factory( Speck.STAR ), 2 );
 		}
 	}
@@ -463,7 +463,7 @@ public class CrystalCore extends Mob {
 		burstAimed = true;
 		for (int n : PathFinder.NEIGHBOURS8){
 			int c = pos + n;
-			if (!Dungeon.level.solid[c]) GameScene.targetedCell( c, 1f );
+			if (!Dungeon.level.solid[c]) GameScene.targetedCell( c, CrystalDM300.WARN_COLOR, 1f );
 		}
 		if (sprite != null) sprite.showStatus( CharSprite.WARNING, Messages.get( this, "burst" ) );
 		Dungeon.hero.interrupt();

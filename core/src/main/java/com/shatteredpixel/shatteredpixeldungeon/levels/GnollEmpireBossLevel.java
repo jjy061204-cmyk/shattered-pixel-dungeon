@@ -401,7 +401,7 @@ public class GnollEmpireBossLevel extends Level {
 				int d = Math.min( Math.min( x - ARENA_L, ARENA_R - x ), Math.min( y - ARENA_T, ARENA_B - y ) );
 				if (d == ring - 1 && !solid[cell] && heroFOV[cell]){
 					CellEmitter.get( cell ).burst( FlameParticle.FACTORY, 2 );
-					if (Random.Int( 3 ) == 0) GameScene.targetedCell( cell, 1f );
+					if (Random.Int( 3 ) == 0) GameScene.targetedCell( cell, GnollWarlord.WARN_COLOR, 1f );
 				}
 			}
 		}

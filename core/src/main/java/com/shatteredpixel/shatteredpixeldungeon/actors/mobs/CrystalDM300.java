@@ -41,6 +41,14 @@ import java.util.ArrayList;
 
 public class CrystalDM300 extends DM300 {
 
+	//예고 칸 색: 수정 DM-300 — 수정 하늘빛
+	public static final int WARN_COLOR = 0x40E0FF;
+
+	@Override
+	protected int warnColor(){
+		return WARN_COLOR;
+	}
+
 	{
 		spriteClass = CrystalVeinSprites.DM300.class;
 	}
@@ -207,7 +215,7 @@ public class CrystalDM300 extends DM300 {
 		if (waves.isEmpty() || waves.get(0).isEmpty()) return;
 		float delay = GameMath.gate(TICK, (int)Math.ceil(Dungeon.hero.cooldown()), 3*TICK);
 		for (int i : waves.get(0)){
-			GameScene.targetedCell(i, delay);
+			GameScene.targetedCell(i, WARN_COLOR, delay);
 		}
 		Actor.addDelayed(new Eruption(this, waves), delay);
 	}
@@ -299,7 +307,7 @@ public class CrystalDM300 extends DM300 {
 
 			if (!waves.isEmpty()){
 				for (int i : waves.get(0)){
-					GameScene.targetedCell(i, TICK);
+					GameScene.targetedCell(i, WARN_COLOR, TICK);
 				}
 				spend(TICK);
 			} else {
