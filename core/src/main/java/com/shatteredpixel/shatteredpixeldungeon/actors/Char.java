@@ -1224,7 +1224,7 @@ public abstract class Char extends Actor {
 			return;
 		}
 
-		Swiftthistle.TimeBubble bubble = buff(Swiftthistle.TimeBubble.class);
+		Swiftthistle.TimeBubble bubble = Swiftthistle.TimeBubble.of(this);
 		if (bubble != null){
 			bubble.processTime(time);
 			return;

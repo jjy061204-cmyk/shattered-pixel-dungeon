@@ -832,7 +832,7 @@ public abstract class Mob extends Char {
 	public void updateSpriteState() {
 		super.updateSpriteState();
 		if (Dungeon.hero.buff(TimekeepersHourglass.timeFreeze.class) != null
-				|| Dungeon.hero.buff(Swiftthistle.TimeBubble.class) != null)
+				|| Swiftthistle.TimeBubble.of(Dungeon.hero) != null)
 			sprite.add( CharSprite.State.PARALYSED );
 	}
 	

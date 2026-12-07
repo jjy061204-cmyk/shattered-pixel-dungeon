@@ -97,6 +97,14 @@ public class Swiftthistle extends Plant {
 			return Integer.toString((int)(left + 0.001f));
 		}
 
+		//모드: 시간 거품이나 태엽식 강화 외골격의 가동 (buff()는 클래스가 정확히 같아야 찾으므로 둘 다 봄)
+		public static TimeBubble of( com.shatteredpixel.shatteredpixeldungeon.actors.Char ch ){
+			if (ch == null) return null;
+			TimeBubble b = ch.buff( TimeBubble.class );
+			if (b == null) b = ch.buff( com.shatteredpixel.shatteredpixeldungeon.items.artifacts.ClockworkExoskeleton.Drive.class );
+			return b;
+		}
+
 		public void reset(){
 			reset(6);
 		}

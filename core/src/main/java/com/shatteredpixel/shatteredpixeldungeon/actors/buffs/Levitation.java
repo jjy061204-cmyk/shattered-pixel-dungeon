@@ -90,7 +90,7 @@ public class Levitation extends FlavourBuff {
 
 	//used to determine if levitation is about to end
 	public boolean detachesWithinDelay(float delay){
-		if (target.buff(Swiftthistle.TimeBubble.class) != null){
+		if (Swiftthistle.TimeBubble.of(target) != null){
 			return false;
 		}
 

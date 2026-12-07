@@ -625,7 +625,7 @@ public abstract class Level implements Bundlable {
 		//time freeze effects need to resolve their pressed cells before transitioning
 		TimekeepersHourglass.timeFreeze timeFreeze = Dungeon.hero.buff(TimekeepersHourglass.timeFreeze.class);
 		if (timeFreeze != null) timeFreeze.disarmPresses();
-		Swiftthistle.TimeBubble timeBubble = Dungeon.hero.buff(Swiftthistle.TimeBubble.class);
+		Swiftthistle.TimeBubble timeBubble = Swiftthistle.TimeBubble.of(Dungeon.hero);
 		if (timeBubble != null) timeBubble.disarmPresses();
 
 		//iron stomach and challenge arena do not persist between floors
@@ -1276,7 +1276,7 @@ public abstract class Level implements Bundlable {
 				Dungeon.hero.buff(TimekeepersHourglass.timeFreeze.class);
 
 		Swiftthistle.TimeBubble bubble =
-				Dungeon.hero.buff(Swiftthistle.TimeBubble.class);
+				Swiftthistle.TimeBubble.of(Dungeon.hero);
 
 		if (trap != null) {
 			if (bubble != null){
