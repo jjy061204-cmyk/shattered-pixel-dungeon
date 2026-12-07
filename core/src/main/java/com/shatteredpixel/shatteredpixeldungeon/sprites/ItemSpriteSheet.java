@@ -31,7 +31,7 @@ public class ItemSpriteSheet {
 
 	private static final int TX_WIDTH = 256;
 	//모드: 아래쪽에 모드 전용 줄(33줄~)을 붙여서 높이를 늘림
-	private static final int TX_HEIGHT = 720;   //39~41줄: 에테르 점토 무기 모양, 42~43줄: 정령 탄, 44줄: 모드 무기 둘째 줄(포커 카드), 45줄: 뽑기 테마 장비(폭풍의 성·스팀펑크)
+	private static final int TX_HEIGHT = 736;   //39~41줄: 에테르 점토 무기 모양, 42~43줄: 정령 탄, 44줄: 모드 무기 둘째 줄(포커 카드), 45~46줄: 뽑기 테마 장비(폭풍의 성·스팀펑크)·카지노 음식
 	//items.png 높이와 반드시 같아야 함 (다르면 모든 아이템 그림이 어긋남)
 
 	private static final int WIDTH = TX_WIDTH / SIZE;
@@ -1113,8 +1113,22 @@ public class ItemSpriteSheet {
 	public static final int PISTON_GAUNTLET   = MOD_WEAPON3+10; //피스톤 건틀릿
 	public static final int CLOCKWORK_ARMOR   = MOD_WEAPON3+11; //태엽 갑옷
 	public static final int STORM_ARROW       = MOD_WEAPON3+12; //폭풍 장궁의 화살
+	public static final int FORTUNE_COOKIE    = MOD_WEAPON3+13; //포춘 쿠키 (카지노 3성 음식)
+	public static final int CHOCO_COIN        = MOD_WEAPON3+14; //금박 초콜릿 코인
+	public static final int VIP_STEAK         = MOD_WEAPON3+15; //VIP 스테이크
 	static{
-		for (int i = TEMPEST_BOW; i <= STORM_ARROW; i++) assignItemRect( i, 16, 16 );
+		for (int i = TEMPEST_BOW; i <= VIP_STEAK; i++) assignItemRect( i, 16, 16 );
+	}
+
+	private static final int MOD_WEAPON4 =                                  xy(1, 46);  //16 slots
+	public static final int THUNDER_JAVELIN   = MOD_WEAPON4+0;  //뇌신의 투창
+	public static final int STORM_AEGIS       = MOD_WEAPON4+1;  //폭풍 방벽
+	public static final int SHADE_STILETTO    = MOD_WEAPON4+2;  //그림자 송곳
+	public static final int FURNACE_AXE       = MOD_WEAPON4+3;  //용광로 도끼
+	public static final int PRESSURE_LANCE    = MOD_WEAPON4+4;  //압력 랜스
+	public static final int CLOCKWORK_EXOSKELETON = MOD_WEAPON4+5; //태엽식 강화 외골격
+	static{
+		for (int i = THUNDER_JAVELIN; i <= CLOCKWORK_EXOSKELETON; i++) assignItemRect( i, 16, 16 );
 	}
 	static{
 		assignItemRect(RIFT_DAGGER, 16, 16);

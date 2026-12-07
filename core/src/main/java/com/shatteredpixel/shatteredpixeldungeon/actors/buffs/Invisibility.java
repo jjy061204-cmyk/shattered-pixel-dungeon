@@ -109,7 +109,8 @@ public class Invisibility extends FlavourBuff {
 		}
 
 		Swiftthistle.TimeBubble bubble =  ch.buff( Swiftthistle.TimeBubble.class );
-		if (bubble != null){
+		//모드: 태엽식 강화 외골격의 가동은 공격해도 풀리지 않음
+		if (bubble != null && !(bubble instanceof com.shatteredpixel.shatteredpixeldungeon.items.artifacts.ClockworkExoskeleton.Drive)){
 			bubble.detach();
 		}
 

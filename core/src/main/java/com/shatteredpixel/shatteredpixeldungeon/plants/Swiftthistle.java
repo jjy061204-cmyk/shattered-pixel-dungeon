@@ -74,7 +74,7 @@ public class Swiftthistle extends Plant {
 			announced = true;
 		}
 		
-		private float left;
+		protected float left; //모드: 태엽식 강화 외골격의 가동(Drive)이 이어받아 씀
 		ArrayList<Integer> presses = new ArrayList<>();
 		
 		@Override

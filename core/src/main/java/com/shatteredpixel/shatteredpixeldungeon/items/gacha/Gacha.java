@@ -15,6 +15,15 @@ import com.shatteredpixel.shatteredpixeldungeon.items.Generator;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.items.armor.Armor;
 import com.shatteredpixel.shatteredpixeldungeon.items.armor.ChipMail;
+import com.shatteredpixel.shatteredpixeldungeon.items.artifacts.ClockworkExoskeleton;
+import com.shatteredpixel.shatteredpixeldungeon.items.food.ChocoCoin;
+import com.shatteredpixel.shatteredpixeldungeon.items.food.FortuneCookie;
+import com.shatteredpixel.shatteredpixeldungeon.items.food.VipSteak;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.FurnaceAxe;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.PressureLance;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.ShadeStiletto;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.StormAegis;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.ThunderJavelin;
 import com.shatteredpixel.shatteredpixeldungeon.items.armor.ClockworkArmor;
 import com.shatteredpixel.shatteredpixeldungeon.items.armor.RavenMail;
 import com.shatteredpixel.shatteredpixeldungeon.items.armor.RivetArmor;
@@ -88,9 +97,11 @@ public class Gacha {
 						AceOfSpades.class, QueenOfHearts.class, DoubleOrNothing.class,
 						RouletteShield.class, LuckySeven.class, PokerFace.class } ),
 		STORM(  new Class<?>[]{ TempestBow.class, RavenBlade.class, RavenMail.class },
-				new Class<?>[]{ StormlordBlade.class, DuskHalberd.class, StormPlate.class } ),
+				new Class<?>[]{ StormlordBlade.class, DuskHalberd.class, StormPlate.class,
+						ThunderJavelin.class, StormAegis.class, ShadeStiletto.class } ),
 		STEAM(  new Class<?>[]{ PistonHammer.class, GearSaw.class, RivetArmor.class },
-				new Class<?>[]{ EngineBlade.class, PistonGauntlet.class, ClockworkArmor.class } );
+				new Class<?>[]{ EngineBlade.class, PistonGauntlet.class, ClockworkArmor.class,
+						ClockworkExoskeleton.class, FurnaceAxe.class, PressureLance.class } );
 
 		public final Class<?>[] four;
 		public final Class<?>[] five;
@@ -158,6 +169,10 @@ public class Gacha {
 
 	public static final Class<?>[] FOODS = { Food.class, Pasty.class, SmallRation.class, Butter.class,
 			Pudding.class, StrawberryCake.class, Bungeoppang.class };
+	//로열 카지노 3성 고유 음식 (카지노 배너의 음식 칸은 60%가 이것)
+	public static final Class<?>[] CASINO_FOODS = { FortuneCookie.class, ChocoCoin.class, VipSteak.class };
+	public static final float CASINO_FOOD_CHANCE = 0.6f;
+
 	public static final Class<?>[] BUFFS = { CupCoffee.class, BananaMilk.class, StrawberryMilk.class,
 			Bonster.class, IcedAmericano.class, CanCoffee.class };
 
@@ -253,7 +268,7 @@ public class Gacha {
 		} else {
 			st.pity5++;
 			st.pity4++;
-			res.item = threeStar();
+			res.item = threeStar( b );
 		}
 		return res;
 	}
@@ -299,13 +314,16 @@ public class Gacha {
 		return regular4();
 	}
 
-	private static Item threeStar(){
+	private static Item threeStar( Banner b ){
 		switch (Random.chances( THREE_SPLIT )){
 			case 0: default:
 				return Generator.randomUsingDefaults( Generator.Category.POTION );   //힘 물약은 나오지 않음
 			case 1:
 				return Generator.randomUsingDefaults( Generator.Category.SCROLL );   //강화 주문서는 나오지 않음
 			case 2:
+				if (b == Banner.CASINO && Random.Float() < CASINO_FOOD_CHANCE){
+					return make( Random.element( CASINO_FOODS ) );
+				}
 				return make( Random.element( FOODS ) );
 			case 3:
 				return make( Random.element( BUFFS ) );
@@ -327,6 +345,11 @@ public class Gacha {
 
 	public static Item gear5( Class<?> cls ){
 		Item it = make( cls );
+		if (it instanceof Artifact){
+			//테마 고유 유물(태엽식 강화 외골격): 표시 강화 +3~4
+			((Artifact) it).transferUpgrade( 3 + Random.Int( 2 ) );
+			return clean( it );
+		}
 		it.level( 1 + Random.Int( 2 ) );
 		return clean( it );
 	}

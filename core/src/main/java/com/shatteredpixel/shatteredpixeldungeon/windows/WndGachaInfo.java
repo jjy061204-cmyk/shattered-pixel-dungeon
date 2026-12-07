@@ -137,6 +137,13 @@ public class WndGachaInfo extends Window {
 		y = iconRow( c, ItemSpriteSheet.POTION_HOLDER, Messages.get( this, "row_potion" ), y );
 		y = iconRow( c, ItemSpriteSheet.SCROLL_HOLDER, Messages.get( this, "row_scroll" ), y );
 		y = iconRow( c, ItemSpriteSheet.FOOD_HOLDER, Messages.get( this, "row_food" ), y );
+		if (banner == Gacha.Banner.CASINO){
+			//로열 카지노 고유 음식: 음식 칸의 60%
+			for (Class<?> f : Gacha.CASINO_FOODS){
+				Item it = preview( f, 0 );
+				y = itemRow( c, it, Messages.get( this, "row_casino_food", it.name() ), y );
+			}
+		}
 		y = iconRow( c, ItemSpriteSheet.STRAWBERRY_MILK, Messages.get( this, "row_buff" ), y );
 
 		//칩 얻는 법
