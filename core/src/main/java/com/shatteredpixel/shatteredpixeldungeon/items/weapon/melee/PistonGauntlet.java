@@ -9,6 +9,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee;
 
+import com.shatteredpixel.shatteredpixeldungeon.items.gacha.Gacha;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
@@ -48,7 +49,7 @@ public class PistonGauntlet extends MeleeWeapon {
 	@Override
 	public int proc( Char attacker, Char defender, int damage ) {
 		damage = super.proc( attacker, defender, damage );
-		if (Random.Float() < PUNCH_CHANCE){
+		if (Random.Float() < Gacha.luck( this, PUNCH_CHANCE )){
 			if (defender.sprite != null && defender.sprite.visible){
 				defender.sprite.showStatus( 0xF0B870, Messages.get( this, "punch" ) );
 				defender.sprite.emitter().burst( Speck.factory( Speck.STEAM ), 6 );
@@ -77,6 +78,6 @@ public class PistonGauntlet extends MeleeWeapon {
 	@Override
 	public ItemSprite.Glowing glowing() {
 		ItemSprite.Glowing g = super.glowing();
-		return g != null ? g : GOLDEN;
+		return g != null ? g : Gacha.glow( this, GOLDEN );
 	}
 }

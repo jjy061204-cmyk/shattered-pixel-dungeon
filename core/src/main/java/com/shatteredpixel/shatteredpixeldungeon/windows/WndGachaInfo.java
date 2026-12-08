@@ -106,51 +106,67 @@ public class WndGachaInfo extends Window {
 				break;
 		}
 
-		//5성
-		//어나더 캐릭터 마스터: 6성
-		if (Gacha.master()){
+		boolean m = Gacha.master();
+		//어나더 캐릭터 마스터: 6성 전설 장비
+		if (m){
 			y = header( c, Messages.get( this, "h_six" ), Gacha.starColor( 6 ), y, 6 );
-			y = text( c, Messages.get( this, "six_" + (banner.theme != null ? "theme" : banner.name().toLowerCase()),
-					Gacha.SIX_GEAR_MIN, Gacha.SIX_GEAR_MIN + 1, Gacha.SIX_RELIC_MIN, Gacha.SIX_RELIC_MIN + 1 ), y );
+			Class<?> legend = Gacha.legendOf( banner );
+			y = text( c, Messages.get( this, legend != null ? "six_one" : "six_any", Gacha.LEGEND_LVL ), y );
+			for (Class<?> g : (legend != null ? new Class<?>[]{ legend } : Gacha.LEGENDS)){
+				Item it = Gacha.legend( g );
+				y = itemRow( c, it, Messages.get( this, "row_six", it.name() ), y );
+			}
 		}
-		y = header( c, Messages.get( this, "h_five" ), Gacha.starColor( 5 ), y, 5 );
+
+		//5성
+		y = header( c, Messages.get( this, m ? "h_five_m" : "h_five" ), Gacha.starColor( 5 ), y, 5 );
 		//유물 배너는 유물이 남아 있는 동안 5성이 모두 유물 (유물은 이 배너에서만 나옴)
 		boolean relicOnly = banner == Gacha.Banner.AUCTION && Gacha.featuredArtifact() != null;
+		if (m) y = text( c, Messages.get( this, relicOnly ? "five_master_relic" : "five_master" ), y );
 		if (!relicOnly){
 			Class<?>[] five = banner.theme != null ? banner.theme.five : Gacha.FIVE_GEAR;
 			for (Class<?> g : five){
 				Item it = preview( g, 1 );
+				it.masterForged = m;
 				boolean feat = banner.gearPickup() && g == Gacha.featuredGear( banner );
 				y = itemRow( c, it, Messages.get( this, feat ? "row_five_pickup" : "row_five", it.name() ), y );
 			}
 		} else {
 			Artifact a = Reflection.newInstance( Gacha.featuredArtifact() );
 			a.identify();
-			y = itemRow( c, a, Messages.get( this, "row_artifact_pickup", a.name() ), y );
-			y = iconRow( c, ItemSpriteSheet.ARTIFACT_HOLDER, Messages.get( this, "row_artifact", Gacha.artifactsLeft().size() ), y );
+			y = itemRow( c, a, Messages.get( this, m ? "row_artifact_pickup_m" : "row_artifact_pickup", a.name() ), y );
+			y = iconRow( c, ItemSpriteSheet.ARTIFACT_HOLDER, Messages.get( this, m ? "row_artifact_m" : "row_artifact", Gacha.artifactsLeft().size() ), y );
 		}
 
 		//4성
-		y = header( c, Messages.get( this, "h_four" ), Gacha.starColor( 4 ), y, 4 );
+		y = header( c, Messages.get( this, m ? "h_four_m" : "h_four" ), Gacha.starColor( 4 ), y, 4 );
 		for (Class<?> g : (banner.theme != null ? banner.theme.four : Gacha.FOUR_GEAR)){
 			Item it = preview( g, 0 );
 			y = itemRow( c, it, Messages.get( this, "row_four", it.name() ), y );
 		}
 		y = iconRow( c, ItemSpriteSheet.WEAPON_HOLDER, Messages.get( this, "row_regular" ), y );
+		if (m){
+			y = iconRow( c, ItemSpriteSheet.POTION_HOLDER, Messages.get( this, "row_exotic" ), y );
+		}
 
 		//3성
-		y = header( c, Messages.get( this, "h_three" ), Gacha.starColor( 3 ), y, 3 );
-		y = iconRow( c, ItemSpriteSheet.POTION_HOLDER, Messages.get( this, "row_potion" ), y );
-		y = iconRow( c, ItemSpriteSheet.SCROLL_HOLDER, Messages.get( this, "row_scroll" ), y );
-		y = iconRow( c, ItemSpriteSheet.FOOD_HOLDER, Messages.get( this, "row_food" ), y );
-		if (banner == Gacha.Banner.CASINO){
-			//로열 카지노 고유 음식: 음식 칸의 60%
-			for (Class<?> f : Gacha.CASINO_FOODS){
-				Item it = preview( f, 0 );
-				y = itemRow( c, it, Messages.get( this, "row_casino_food", it.name() ), y );
+		y = header( c, Messages.get( this, m ? "h_three_m" : "h_three" ), Gacha.starColor( 3 ), y, 3 );
+		if (m){
+			y = iconRow( c, ItemSpriteSheet.SEED_HOLDER, Messages.get( this, "row_seed" ), y );
+			y = iconRow( c, ItemSpriteSheet.STONE_HOLDER, Messages.get( this, "row_stone" ), y );
+		} else {
+			y = iconRow( c, ItemSpriteSheet.POTION_HOLDER, Messages.get( this, "row_potion" ), y );
+			y = iconRow( c, ItemSpriteSheet.SCROLL_HOLDER, Messages.get( this, "row_scroll" ), y );
+			y = iconRow( c, ItemSpriteSheet.FOOD_HOLDER, Messages.get( this, "row_food" ), y );
+			if (banner == Gacha.Banner.CASINO){
+				//로열 카지노 고유 음식: 음식 칸의 60%
+				for (Class<?> f : Gacha.CASINO_FOODS){
+					Item it = preview( f, 0 );
+					y = itemRow( c, it, Messages.get( this, "row_casino_food", it.name() ), y );
+				}
 			}
+			y = iconRow( c, ItemSpriteSheet.STRAWBERRY_MILK, Messages.get( this, "row_buff" ), y );
 		}
-		y = iconRow( c, ItemSpriteSheet.STRAWBERRY_MILK, Messages.get( this, "row_buff" ), y );
 
 		//칩 얻는 법
 		y = header( c, Messages.get( this, "h_chips" ), LuckyChips.CHIP_COLOR, y );

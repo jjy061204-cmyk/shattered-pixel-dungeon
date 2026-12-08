@@ -1127,8 +1127,12 @@ public class ItemSpriteSheet {
 	public static final int FURNACE_AXE       = MOD_WEAPON4+3;  //용광로 도끼
 	public static final int PRESSURE_LANCE    = MOD_WEAPON4+4;  //압력 랜스
 	public static final int CLOCKWORK_EXOSKELETON = MOD_WEAPON4+5; //태엽식 강화 외골격
+	public static final int HOUSE_OF_FORTUNE  = MOD_WEAPON4+6;  //하우스 오브 포춘 (마스터 6성)
+	public static final int STORMBRINGER      = MOD_WEAPON4+7;  //스톰브링어 (마스터 6성)
+	public static final int PRIME_MOVER       = MOD_WEAPON4+8;  //증기 거신 갑주 (마스터 6성)
+	public static final int FORTUNA_COIN      = MOD_WEAPON4+9;  //포르투나의 금화 (마스터 6성)
 	static{
-		for (int i = THUNDER_JAVELIN; i <= CLOCKWORK_EXOSKELETON; i++) assignItemRect( i, 16, 16 );
+		for (int i = THUNDER_JAVELIN; i <= FORTUNA_COIN; i++) assignItemRect( i, 16, 16 );
 	}
 	static{
 		assignItemRect(RIFT_DAGGER, 16, 16);

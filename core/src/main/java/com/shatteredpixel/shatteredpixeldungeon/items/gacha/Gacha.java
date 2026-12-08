@@ -64,6 +64,13 @@ import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.StormlordBlad
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.TempestBow;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.RavenBlade;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
+import com.shatteredpixel.shatteredpixeldungeon.items.armor.PrimeMover;
+import com.shatteredpixel.shatteredpixeldungeon.items.artifacts.FortunaCoin;
+import com.shatteredpixel.shatteredpixeldungeon.items.potions.exotic.ExoticPotion;
+import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.exotic.ExoticScroll;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.HouseOfFortune;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Stormbringer;
+import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite;
 import com.watabou.utils.Random;
 import com.watabou.utils.Reflection;
 
@@ -78,6 +85,7 @@ import java.util.ArrayList;
 // - 통상: 모든 테마의 장비가 무작위로 (픽업 없음)
 // - 픽업 반반에서 지면 다음 5성은 그 배너의 픽업이 확정 (천장은 모든 배너가 함께 씀)
 // - 3성: 물약·주문서·음식·버프 아이템 / 4성: +1~2 장비 또는 4티어 특수 장비(+0)
+// - 어나더 마스터: 3성 씨앗·룬석 / 4성 장비 또는 고급 물약·주문서 2~3개 / 5성 '마스터의' 변형 장비 / 6성 전설 장비
 public class Gacha {
 
 	public static final float RATE_5 = 0.05f;
@@ -91,6 +99,20 @@ public class Gacha {
 	public static final float MASTER_RATE_5 = 0.005f;
 	public static final float MASTER_RATE_4 = 0.143f;
 	public static final int PITY_5_MASTER = 160;
+
+	//마스터의 변형 장비: 피해·방어 배율, 특수 효과 확률 배율, 빛깔
+	public static final float MASTER_MULT = 1.2f;
+	public static final float MASTER_LUCK = 1.25f;
+	public static final ItemSprite.Glowing MASTER_GLOW = new ItemSprite.Glowing( 0xB98CFF, 1.6f );
+	public static final ItemSprite.Glowing LEGEND_GLOW = new ItemSprite.Glowing( 0xFF6AD8, 1.2f );
+
+	public static float luck( Item it, float chance ){
+		return it != null && it.masterForged ? Math.min( 1f, chance * MASTER_LUCK ) : chance;
+	}
+
+	public static ItemSprite.Glowing glow( Item it, ItemSprite.Glowing normal ){
+		return it != null && it.masterForged ? MASTER_GLOW : normal;
+	}
 
 	public static boolean master(){
 		return com.shatteredpixel.shatteredpixeldungeon.AnotherMode.isMaster( Dungeon.hero );
@@ -296,26 +318,35 @@ public class Gacha {
 		return res;
 	}
 
-	//6성 (마스터 전용): 그 배너의 픽업을 크게 강화한 것
-	// 테마 배너 = 픽업 장비 +4~5 / 골동품 경매 = 픽업 유물 +8~9 / 통상 = 모든 테마 5성 장비 중 하나 +4~5
-	public static final int SIX_GEAR_MIN = 4;
-	public static final int SIX_RELIC_MIN = 8;
+	//6성 (마스터 전용): 전설 장비
+	// 로열 카지노 = 하우스 오브 포춘 / 폭풍의 성 = 스톰브링어 / 스팀펑크 공방 = 증기 거신 갑주 '프라임 무버'
+	// 골동품 경매 = 포르투나의 금화(전설 유물, +10) / 행운의 테이블 = 넷 중 하나
+	// 무기·갑옷은 +3으로 나옴
+	public static final int LEGEND_LVL = 3;
+	public static final Class<?>[] LEGENDS = { HouseOfFortune.class, Stormbringer.class, PrimeMover.class, FortunaCoin.class };
+
+	public static Class<?> legendOf( Banner b ){
+		switch (b){
+			case CASINO:  return HouseOfFortune.class;
+			case STORM:   return Stormbringer.class;
+			case STEAM:   return PrimeMover.class;
+			case AUCTION: return FortunaCoin.class;
+			default:      return null;
+		}
+	}
 
 	private static Item sixStar( Banner b ){
-		Item it;
-		if (b.theme != null){
-			it = make( featuredGear( b ) );
-		} else if (b == Banner.AUCTION && featuredArtifact() != null){
-			Artifact a = (Artifact) make( featuredArtifact() );
-			a.transferUpgrade( SIX_RELIC_MIN + Random.Int( 2 ) );
-			return clean( a );
-		} else {
-			it = make( Random.element( FIVE_GEAR ) );
-		}
+		Class<?> cls = legendOf( b );
+		if (cls == null) cls = Random.element( LEGENDS );
+		return legend( cls );
+	}
+
+	public static Item legend( Class<?> cls ){
+		Item it = make( cls );
 		if (it instanceof Artifact){
-			((Artifact) it).transferUpgrade( SIX_RELIC_MIN + Random.Int( 2 ) );
+			((Artifact) it).transferUpgrade( 10 );
 		} else {
-			it.level( SIX_GEAR_MIN + Random.Int( 2 ) );
+			it.level( LEGEND_LVL );
 		}
 		return clean( it );
 	}
@@ -354,6 +385,8 @@ public class Gacha {
 	}
 
 	private static Item fourStar( Banner b ){
+		//마스터: 반은 4성 장비, 반은 고급 물약·주문서 2~3개
+		if (master() && Random.Int( 2 ) == 0) return exotic();
 		if (Random.Int( 2 ) == 0){
 			Class<?>[] pool = b.theme != null ? b.theme.four : FOUR_GEAR;
 			return special4( Random.element( pool ) );
@@ -361,7 +394,27 @@ public class Gacha {
 		return regular4();
 	}
 
+	//고급 물약 또는 고급 주문서 한 종류 2~3개 (힘·강화의 고급형은 나오지 않음)
+	public static Item exotic(){
+		Item it;
+		if (Random.Int( 2 ) == 0){
+			Item p = Generator.randomUsingDefaults( Generator.Category.POTION );
+			Class<?> exo = ExoticPotion.regToExo.get( p.getClass() );
+			it = exo != null ? make( exo ) : p;
+		} else {
+			Item sc = Generator.randomUsingDefaults( Generator.Category.SCROLL );
+			Class<?> exo = ExoticScroll.regToExo.get( sc.getClass() );
+			it = exo != null ? make( exo ) : sc;
+		}
+		it.quantity( 2 + Random.Int( 2 ) );
+		return it;
+	}
+
 	private static Item threeStar( Banner b ){
+		//마스터: 씨앗 또는 룬석
+		if (master()){
+			return Generator.randomUsingDefaults( Random.Int( 2 ) == 0 ? Generator.Category.SEED : Generator.Category.STONE );
+		}
 		switch (Random.chances( THREE_SPLIT )){
 			case 0: default:
 				return Generator.randomUsingDefaults( Generator.Category.POTION );   //힘 물약은 나오지 않음
@@ -392,6 +445,8 @@ public class Gacha {
 
 	public static Item gear5( Class<?> cls ){
 		Item it = make( cls );
+		//마스터: '마스터의' 변형 장비 (피해·방어 +20%, 특수 효과 확률 1.25배)
+		it.masterForged = master();
 		if (it instanceof Artifact){
 			//테마 고유 유물(태엽식 강화 외골격): 표시 강화 +3~4
 			((Artifact) it).transferUpgrade( 3 + Random.Int( 2 ) );
@@ -439,7 +494,8 @@ public class Gacha {
 			a = Reflection.newInstance( cls );
 		}
 		a.cursed = false;
-		a.transferUpgrade( RELIC_MIN + Random.Int( 2 ) );
+		//마스터는 한 단계 더 (+6~7)
+		a.transferUpgrade( RELIC_MIN + Random.Int( 2 ) + (master() ? 1 : 0) );
 		a.identify();
 		return a;
 	}

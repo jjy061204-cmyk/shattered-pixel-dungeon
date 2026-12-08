@@ -9,6 +9,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.items.armor;
 
+import com.shatteredpixel.shatteredpixeldungeon.items.gacha.Gacha;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Speck;
@@ -37,7 +38,7 @@ public class HighRollerSuit extends Armor {
 	@Override
 	public int proc( Char attacker, Char defender, int damage ) {
 		damage = super.proc( attacker, defender, damage );
-		if (damage > 0 && Random.Float() < BLOCK_CHANCE){
+		if (damage > 0 && Random.Float() < Gacha.luck( this, BLOCK_CHANCE )){
 			int back = damage;
 			damage = 0;
 			if (defender.sprite != null && defender.sprite.visible){
@@ -60,6 +61,6 @@ public class HighRollerSuit extends Armor {
 	@Override
 	public ItemSprite.Glowing glowing() {
 		ItemSprite.Glowing g = super.glowing();
-		return g != null ? g : GOLDEN;
+		return g != null ? g : Gacha.glow( this, GOLDEN );
 	}
 }

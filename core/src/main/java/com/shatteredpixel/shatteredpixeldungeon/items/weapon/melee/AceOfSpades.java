@@ -9,6 +9,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee;
 
+import com.shatteredpixel.shatteredpixeldungeon.items.gacha.Gacha;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.effects.particles.ShadowParticle;
@@ -46,7 +47,7 @@ public class AceOfSpades extends MeleeWeapon {
 		int left = defender.HP - damage;
 		if (defender.isAlive() && left > 0 && left <= Math.round( defender.HT * EXECUTE_HP )
 				&& !Char.hasProp( defender, Char.Property.BOSS ) && !Char.hasProp( defender, Char.Property.MINIBOSS )
-				&& Random.Float() < EXECUTE_CHANCE){
+				&& Random.Float() < Gacha.luck( this, EXECUTE_CHANCE )){
 			damage = defender.HP + defender.shielding();
 			if (defender.sprite != null && defender.sprite.visible){
 				defender.sprite.showStatus( 0xB08CFF, Messages.get( this, "execute" ) );
@@ -62,6 +63,6 @@ public class AceOfSpades extends MeleeWeapon {
 	@Override
 	public ItemSprite.Glowing glowing() {
 		ItemSprite.Glowing g = super.glowing();
-		return g != null ? g : GOLDEN;
+		return g != null ? g : Gacha.glow( this, GOLDEN );
 	}
 }

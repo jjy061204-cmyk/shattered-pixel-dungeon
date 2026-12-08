@@ -9,6 +9,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee;
 
+import com.shatteredpixel.shatteredpixeldungeon.items.gacha.Gacha;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
@@ -39,7 +40,7 @@ public class FurnaceAxe extends MeleeWeapon {
 
 	@Override
 	public int proc( Char attacker, Char defender, int damage ) {
-		if (Random.Float() < IGNITE_CHANCE){
+		if (Random.Float() < Gacha.luck( this, IGNITE_CHANCE )){
 			Buff.affect( defender, Burning.class ).reignite( defender );
 			if (defender.sprite != null && defender.sprite.visible){
 				defender.sprite.showStatus( 0xFF8A30, Messages.get( this, "ignite" ) );
@@ -53,6 +54,6 @@ public class FurnaceAxe extends MeleeWeapon {
 	@Override
 	public ItemSprite.Glowing glowing() {
 		ItemSprite.Glowing g = super.glowing();
-		return g != null ? g : GOLDEN;
+		return g != null ? g : Gacha.glow( this, GOLDEN );
 	}
 }

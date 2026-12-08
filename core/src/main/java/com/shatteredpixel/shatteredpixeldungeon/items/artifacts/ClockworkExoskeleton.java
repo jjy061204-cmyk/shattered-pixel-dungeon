@@ -9,6 +9,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.items.artifacts;
 
+import com.shatteredpixel.shatteredpixeldungeon.items.gacha.Gacha;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
@@ -56,7 +57,7 @@ public class ClockworkExoskeleton extends Artifact {
 
 	//충전 칸: 3칸에서 강화 3마다 +1 (최대 6칸)
 	private void updateCap(){
-		chargeCap = 3 + level() / 3;
+		chargeCap = 3 + level() / 3 + (masterForged ? 1 : 0);   //마스터의 변형: +1칸
 		if (charge > chargeCap) charge = chargeCap;
 	}
 
@@ -144,6 +145,7 @@ public class ClockworkExoskeleton extends Artifact {
 		if (isEquipped( Dungeon.hero )){
 			desc += "\n\n" + (cursed ? Messages.get( this, "desc_cursed" ) : Messages.get( this, "desc_worn", chargeCap ));
 		}
+		if (masterForged) desc += "\n\n" + Messages.get( this, "master_desc" );
 		return desc;
 	}
 
@@ -171,7 +173,7 @@ public class ClockworkExoskeleton extends Artifact {
 		public boolean act() {
 			if (charge < chargeCap && !cursed && target.buff( MagicImmune.class ) == null
 					&& target.buff( Drive.class ) == null && Regeneration.regenOn()){
-				float gain = 1f / (45f - 1.5f * level());
+				float gain = 1f / (45f - 1.5f * level()) * (masterForged ? 1.25f : 1f);
 				gain *= RingOfEnergy.artifactChargeMultiplier( target );
 				partialCharge += gain;
 				while (partialCharge >= 1f){
@@ -206,7 +208,7 @@ public class ClockworkExoskeleton extends Artifact {
 	@Override
 	public ItemSprite.Glowing glowing() {
 		ItemSprite.Glowing g = super.glowing();
-		return g != null ? g : GOLDEN;
+		return g != null ? g : Gacha.glow( this, GOLDEN );
 	}
 
 	//가동 중: 시간 거품처럼 영웅의 행동이 시간을 쓰지 않음. 공격해도 풀리지 않음

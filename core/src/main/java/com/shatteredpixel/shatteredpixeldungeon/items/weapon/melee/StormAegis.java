@@ -9,6 +9,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee;
 
+import com.shatteredpixel.shatteredpixeldungeon.items.gacha.Gacha;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
@@ -67,7 +68,7 @@ public class StormAegis extends MeleeWeapon {
 
 	@Override
 	public int proc( Char attacker, Char defender, int damage ) {
-		if (Random.Float() < SHOCK_CHANCE && !defender.properties().contains( Char.Property.BOSS )){
+		if (Random.Float() < Gacha.luck( this, SHOCK_CHANCE ) && !defender.properties().contains( Char.Property.BOSS )){
 			Buff.prolong( defender, Paralysis.class, 1f );
 			if (defender.sprite != null && attacker.sprite != null && defender.sprite.visible){
 				defender.sprite.parent.addToFront( new Lightning( attacker.sprite.center(), defender.sprite.center(), null ) );
@@ -83,6 +84,6 @@ public class StormAegis extends MeleeWeapon {
 	@Override
 	public ItemSprite.Glowing glowing() {
 		ItemSprite.Glowing g = super.glowing();
-		return g != null ? g : GOLDEN;
+		return g != null ? g : Gacha.glow( this, GOLDEN );
 	}
 }

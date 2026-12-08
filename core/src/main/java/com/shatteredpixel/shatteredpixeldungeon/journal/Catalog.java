@@ -175,7 +175,8 @@ public enum Catalog {
 	//모드: 운명의 딜러(도박사) 뽑기에서만 나오는 장비 — 도감의 전용 목록
 	GACHA_FOUR,
 	GACHA_FIVE,
-	GACHA_FOOD;
+	GACHA_FOOD,
+	GACHA_SIX;
 
 	//tracks whether an item has been collected while identified
 	private final LinkedHashMap<Class<?>, Boolean> seen = new LinkedHashMap<>();
@@ -325,6 +326,8 @@ public enum Catalog {
 		gachaCatalogs.add( GACHA_FIVE );
 		GACHA_FOOD.addItems( com.shatteredpixel.shatteredpixeldungeon.items.gacha.Gacha.CASINO_FOODS );
 		gachaCatalogs.add( GACHA_FOOD );
+		GACHA_SIX.addItems( com.shatteredpixel.shatteredpixeldungeon.items.gacha.Gacha.LEGENDS );
+		gachaCatalogs.add( GACHA_SIX );
 	}
 
 	public static ArrayList<Catalog> consumableCatalogs = new ArrayList<>();

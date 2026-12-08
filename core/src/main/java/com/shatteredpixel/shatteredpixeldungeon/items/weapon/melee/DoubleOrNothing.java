@@ -9,6 +9,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee;
 
+import com.shatteredpixel.shatteredpixeldungeon.items.gacha.Gacha;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Speck;
@@ -43,7 +44,7 @@ public class DoubleOrNothing extends MeleeWeapon {
 	@Override
 	public int proc( Char attacker, Char defender, int damage ) {
 		boolean seen = defender.sprite != null && defender.sprite.visible;
-		if (Random.Int( 2 ) == 0){
+		if (Random.Float() < Gacha.luck( this, 0.5f )){
 			damage = Math.round( damage * WIN_MULT );
 			if (seen){
 				defender.sprite.showStatus( 0xFFD45A, Messages.get( this, "win" ) );
@@ -62,6 +63,6 @@ public class DoubleOrNothing extends MeleeWeapon {
 	@Override
 	public ItemSprite.Glowing glowing() {
 		ItemSprite.Glowing g = super.glowing();
-		return g != null ? g : GOLDEN;
+		return g != null ? g : Gacha.glow( this, GOLDEN );
 	}
 }

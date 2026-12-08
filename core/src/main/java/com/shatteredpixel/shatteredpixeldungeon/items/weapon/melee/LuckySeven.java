@@ -9,6 +9,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee;
 
+import com.shatteredpixel.shatteredpixeldungeon.items.gacha.Gacha;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Speck;
@@ -47,7 +48,7 @@ public class LuckySeven extends MeleeWeapon {
 
 	@Override
 	public int proc( Char attacker, Char defender, int damage ) {
-		if (Random.Int( 100 ) < CHANCE_PERCENT){
+		if (Random.Float() * 100f < Gacha.luck( this, CHANCE_PERCENT )){
 			boolean boss = Char.hasProp( defender, Char.Property.BOSS ) || Char.hasProp( defender, Char.Property.MINIBOSS );
 			damage = Math.round( damage * (boss ? BOSS_MULT : LUCKY_MULT) );
 			if (defender.sprite != null && defender.sprite.visible){
@@ -66,6 +67,6 @@ public class LuckySeven extends MeleeWeapon {
 	@Override
 	public ItemSprite.Glowing glowing() {
 		ItemSprite.Glowing g = super.glowing();
-		return g != null ? g : GOLDEN;
+		return g != null ? g : Gacha.glow( this, GOLDEN );
 	}
 }

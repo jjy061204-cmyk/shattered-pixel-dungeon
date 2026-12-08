@@ -125,7 +125,8 @@ public class LuckyChips extends Buff implements ActionIndicator.Action {
 		if (!Regeneration.regenOn()) return;
 		LuckyChips lc = Buff.affect( hero, LuckyChips.class );
 		//딜러의 갈퀴를 들고 있으면 처치를 두 배로 셈
-		int k = hero.belongings.weapon() instanceof DealersRake ? 2 : 1;
+		int k = (hero.belongings.weapon() instanceof DealersRake
+				|| hero.belongings.weapon() instanceof com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.HouseOfFortune) ? 2 : 1;
 		lc.addKills( k, isChampion( m ) );
 	}
 

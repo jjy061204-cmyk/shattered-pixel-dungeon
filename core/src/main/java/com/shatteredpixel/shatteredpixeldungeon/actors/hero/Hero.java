@@ -1693,6 +1693,8 @@ public class Hero extends Char {
 		damage = CollectorBonus.onAttack( this, enemy, damage );
 		//모드: 포커 페이스 갑옷 — 피한 뒤의 공격 1.5배
 		damage = com.shatteredpixel.shatteredpixeldungeon.items.armor.PokerFace.onHeroAttack( this, enemy, damage );
+		//모드: 포르투나의 금화 — 뒷면이면 피해 2배
+		damage = com.shatteredpixel.shatteredpixeldungeon.items.artifacts.FortunaCoin.onHeroAttack( this, enemy, damage );
 		damage = com.shatteredpixel.shatteredpixeldungeon.items.artifacts.CrimsonGrail.onHeroAttack( this, enemy, damage );
 		damage = com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.vampire.CrimsonCrown.onAttack( this, enemy, damage );
 		com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.vampire.UndyingBlood.onAttack( this, damage );
@@ -1751,6 +1753,8 @@ public class Hero extends Char {
 	@Override
 	public int defenseProc( Char enemy, int damage ) {
 		Talent.onHeroDefended( this, enemy );
+		//모드: 포르투나의 금화 — 앞면이면 그 공격을 없앰
+		damage = com.shatteredpixel.shatteredpixeldungeon.items.artifacts.FortunaCoin.onHeroDefend( this, enemy, damage );
 		//모드: 에테르 갑주의 에테르 가시
 		com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.magicknight.EtherArmor.onHeroDefended( this, enemy );
 

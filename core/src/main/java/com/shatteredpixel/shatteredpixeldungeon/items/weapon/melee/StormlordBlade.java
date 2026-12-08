@@ -9,6 +9,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee;
 
+import com.shatteredpixel.shatteredpixeldungeon.items.gacha.Gacha;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
@@ -41,7 +42,7 @@ public class StormlordBlade extends MeleeWeapon {
 
 	@Override
 	public int proc( Char attacker, Char defender, int damage ) {
-		if (damage > 0 && Random.Float() < BOLT_CHANCE){
+		if (damage > 0 && Random.Float() < Gacha.luck( this, BOLT_CHANCE )){
 			int extra = Math.max( 1, Math.round( damage * 0.5f ) );
 			damage += extra;
 			ArrayList<Lightning.Arc> arcs = new ArrayList<>();
@@ -76,6 +77,6 @@ public class StormlordBlade extends MeleeWeapon {
 	@Override
 	public ItemSprite.Glowing glowing() {
 		ItemSprite.Glowing g = super.glowing();
-		return g != null ? g : GOLDEN;
+		return g != null ? g : Gacha.glow( this, GOLDEN );
 	}
 }

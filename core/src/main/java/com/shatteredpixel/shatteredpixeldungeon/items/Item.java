@@ -87,6 +87,8 @@ public class Item implements Bundlable {
 	
 	public boolean cursed;
 	public boolean cursedKnown;
+	//모드: 어나더 마스터의 5성 '마스터의' 변형 장비 (피해·방어 +20%, 특수 효과 확률 1.25배)
+	public boolean masterForged;
 	
 	// Unique items persist through revival
 	public boolean unique = false;
@@ -365,7 +367,7 @@ public class Item implements Bundlable {
 	}
 	
 	public boolean isSimilar( Item item ) {
-		return getClass() == item.getClass();
+		return getClass() == item.getClass() && masterForged == item.masterForged;
 	}
 
 	protected void onDetach(){}
@@ -497,6 +499,7 @@ public class Item implements Bundlable {
 	}
 	
 	public String name() {
+		if (masterForged) return Messages.get( Item.class, "master_name", trueName() );
 		return trueName();
 	}
 	
@@ -534,7 +537,12 @@ public class Item implements Bundlable {
 	}
 	
 	public String desc() {
-		return Messages.get(this, "desc");
+		return masterNote( Messages.get(this, "desc") );
+	}
+
+	//마스터의 변형 장비 설명 한 줄
+	public String masterNote( String desc ){
+		return masterForged ? desc + "\n\n" + Messages.get( Item.class, "master_desc" ) : desc;
 	}
 	
 	public int quantity() {
@@ -585,6 +593,7 @@ public class Item implements Bundlable {
 	private static final String QUICKSLOT		= "quickslotpos";
 	private static final String KEPT_LOST       = "kept_lost";
 	private static final String CUSTOM_NOTE_ID = "custom_note_id";
+	private static final String MASTER_FORGED = "master_forged";
 	
 	@Override
 	public void storeInBundle( Bundle bundle ) {
@@ -598,6 +607,7 @@ public class Item implements Bundlable {
 		}
 		bundle.put( KEPT_LOST, keptThoughLostInvent );
 		if (customNoteID != -1)     bundle.put(CUSTOM_NOTE_ID, customNoteID);
+		if (masterForged)           bundle.put( MASTER_FORGED, true );
 	}
 	
 	@Override
@@ -624,6 +634,7 @@ public class Item implements Bundlable {
 
 		keptThoughLostInvent = bundle.getBoolean( KEPT_LOST );
 		if (bundle.contains(CUSTOM_NOTE_ID))    customNoteID = bundle.getInt(CUSTOM_NOTE_ID);
+		masterForged = bundle.getBoolean( MASTER_FORGED );
 	}
 
 	public int targetingPos( Hero user, int dst ){

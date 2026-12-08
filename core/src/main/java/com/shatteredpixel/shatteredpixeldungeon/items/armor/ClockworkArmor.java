@@ -9,6 +9,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.items.armor;
 
+import com.shatteredpixel.shatteredpixeldungeon.items.gacha.Gacha;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
@@ -41,7 +42,7 @@ public class ClockworkArmor extends Armor {
 	@Override
 	public int proc( Char attacker, Char defender, int damage ) {
 		damage = super.proc( attacker, defender, damage );
-		if (defender.isAlive() && Random.Float() < WIND_CHANCE){
+		if (defender.isAlive() && Random.Float() < Gacha.luck( this, WIND_CHANCE )){
 			Buff.prolong( defender, Haste.class, HASTE_TURNS );
 			if (defender.sprite != null && defender.sprite.visible){
 				defender.sprite.showStatus( 0xF0B870, Messages.get( this, "overclock" ) );
@@ -56,6 +57,6 @@ public class ClockworkArmor extends Armor {
 	@Override
 	public ItemSprite.Glowing glowing() {
 		ItemSprite.Glowing g = super.glowing();
-		return g != null ? g : GOLDEN;
+		return g != null ? g : Gacha.glow( this, GOLDEN );
 	}
 }

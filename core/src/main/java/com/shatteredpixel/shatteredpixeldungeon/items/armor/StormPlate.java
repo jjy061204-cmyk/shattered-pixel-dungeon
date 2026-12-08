@@ -9,6 +9,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.items.armor;
 
+import com.shatteredpixel.shatteredpixeldungeon.items.gacha.Gacha;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
@@ -48,7 +49,7 @@ public class StormPlate extends Armor {
 	@Override
 	public int proc( Char attacker, Char defender, int damage ) {
 		damage = super.proc( attacker, defender, damage );
-		if (attacker != null && attacker != defender && attacker.isAlive() && Random.Float() < BOLT_CHANCE){
+		if (attacker != null && attacker != defender && attacker.isAlive() && Random.Float() < Gacha.luck( this, BOLT_CHANCE )){
 			attacker.damage( Random.NormalIntRange( boltMin(), boltMax() ), this );
 			if (attacker.sprite != null && defender.sprite != null && (attacker.sprite.visible || defender.sprite.visible)){
 				defender.sprite.parent.addToFront( new Lightning( defender.sprite.center(), attacker.sprite.center(), null ) );
@@ -65,6 +66,6 @@ public class StormPlate extends Armor {
 	@Override
 	public ItemSprite.Glowing glowing() {
 		ItemSprite.Glowing g = super.glowing();
-		return g != null ? g : GOLDEN;
+		return g != null ? g : Gacha.glow( this, GOLDEN );
 	}
 }

@@ -100,9 +100,9 @@ abstract public class MissileWeapon extends Weapon {
 	@Override
 	public int min() {
 		if (Dungeon.hero != null){
-			return Math.max(0, min(buffedLvl() + RingOfSharpshooting.levelDamageBonus(Dungeon.hero)));
+			return masterBoost( Math.max(0, min(buffedLvl() + RingOfSharpshooting.levelDamageBonus(Dungeon.hero))) );
 		} else {
-			return Math.max(0 , min( buffedLvl() ));
+			return masterBoost( Math.max(0 , min( buffedLvl() )) );
 		}
 	}
 	
@@ -115,9 +115,9 @@ abstract public class MissileWeapon extends Weapon {
 	@Override
 	public int max() {
 		if (Dungeon.hero != null){
-			return Math.max(0, max( buffedLvl() + RingOfSharpshooting.levelDamageBonus(Dungeon.hero) ));
+			return masterBoost( Math.max(0, max( buffedLvl() + RingOfSharpshooting.levelDamageBonus(Dungeon.hero) )) );
 		} else {
-			return Math.max(0 , max( buffedLvl() ));
+			return masterBoost( Math.max(0 , max( buffedLvl() )) );
 		}
 	}
 	
@@ -185,7 +185,7 @@ abstract public class MissileWeapon extends Weapon {
 	}
 
 	public boolean isSimilar( Item item ) {
-		return trueLevel() == item.trueLevel() && getClass() == item.getClass() && setID == (((MissileWeapon) item).setID);
+		return trueLevel() == item.trueLevel() && getClass() == item.getClass() && masterForged == item.masterForged && setID == (((MissileWeapon) item).setID);
 	}
 	
 	@Override

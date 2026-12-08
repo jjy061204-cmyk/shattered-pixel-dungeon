@@ -232,11 +232,16 @@ abstract public class KindOfWeapon extends EquipableItem {
 	}
 
 	public int min(){
-		return min(buffedLvl());
+		return masterBoost( min(buffedLvl()) );
 	}
 
 	public int max(){
-		return max(buffedLvl());
+		return masterBoost( max(buffedLvl()) );
+	}
+
+	//마스터의 변형 장비: 피해 +20%
+	protected int masterBoost( int v ){
+		return masterForged ? Math.round( v * com.shatteredpixel.shatteredpixeldungeon.items.gacha.Gacha.MASTER_MULT ) : v;
 	}
 
 	abstract public int min(int lvl);
