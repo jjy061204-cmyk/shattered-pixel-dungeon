@@ -150,6 +150,13 @@ public class Gacha {
 	}
 	private static java.util.HashMap<Class<?>, Integer> masterImages;
 
+	//뽑기 창·정보 창에 보여 줄 장비: 마스터라면 마스터판(전용 그림·이름)
+	public static Item showGear( Class<?> cls ){
+		Item it = (Item) com.watabou.utils.Reflection.newInstance( cls );
+		if (it != null && master() && masterImage( cls ) >= 0) it.masterForged = true;
+		return it;
+	}
+
 	public static int masterImage( Class<?> cls ){
 		if (masterImages == null){
 			masterImages = new java.util.HashMap<>();

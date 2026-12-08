@@ -186,7 +186,8 @@ public class WndGachaInfo extends Window {
 	}
 
 	private Item preview( Class<?> cls, int lvl ){
-		Item it = (Item) Reflection.newInstance( cls );
+		//마스터라면 마스터판(전용 그림·이름)으로
+		Item it = Gacha.showGear( cls );
 		it.level( lvl );
 		it.identify( false );
 		return it;

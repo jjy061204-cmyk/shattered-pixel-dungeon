@@ -424,7 +424,7 @@ public class WndGacha extends Window {
 		private String subText(){
 			switch (banner){
 				case CASINO: case STORM: case STEAM: case LIBRARY: case ALIEN: {
-					Item it = (Item) Reflection.newInstance( Gacha.featuredGear( banner ) );
+					Item it = Gacha.showGear( Gacha.featuredGear( banner ) );
 					return Messages.get( WndGacha.class, "sub_casino", it.name() );
 				}
 				case AUCTION: {
@@ -443,7 +443,7 @@ public class WndGacha extends Window {
 			ArrayList<Item> list = new ArrayList<>();
 			switch (banner){
 				case CASINO: case STORM: case STEAM: case LIBRARY: case ALIEN:
-					list.add( (Item) Reflection.newInstance( Gacha.featuredGear( banner ) ) );
+					list.add( Gacha.showGear( Gacha.featuredGear( banner ) ) );
 					break;
 				case AUCTION: {
 					Class<? extends Artifact> a = Gacha.featuredArtifact();
@@ -454,7 +454,7 @@ public class WndGacha extends Window {
 					//상시 배너: 이번 지역의 장비 픽업 셋을 부채꼴로
 					LuckyChips lc = Dungeon.hero == null ? null : Dungeon.hero.buff( LuckyChips.class );
 					for (Gacha.Banner g : (lc != null ? lc.display() : Gacha.Banner.values())){
-						if (g.gearPickup()) list.add( (Item) Reflection.newInstance( Gacha.featuredGear( g ) ) );
+						if (g.gearPickup()) list.add( Gacha.showGear( Gacha.featuredGear( g ) ) );
 					}
 					break;
 			}
