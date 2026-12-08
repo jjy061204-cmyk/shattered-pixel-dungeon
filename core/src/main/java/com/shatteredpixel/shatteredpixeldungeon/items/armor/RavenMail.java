@@ -9,6 +9,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.items.armor;
 
+import com.shatteredpixel.shatteredpixeldungeon.items.gacha.ParallelGear;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
@@ -39,6 +40,7 @@ public class RavenMail extends Armor {
 	@Override
 	public float evasionFactor( Char owner, float evasion ) {
 		evasion = super.evasionFactor( owner, evasion );
+		if (masterForged) return ParallelGear.evasion( this, owner, evasion );
 		if (owner != null && owner.HP * 2 <= owner.HT) evasion *= EVADE_BONUS;
 		return evasion;
 	}

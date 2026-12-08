@@ -321,6 +321,7 @@ public enum Catalog {
 	public static ArrayList<Catalog> gachaCatalogs = new ArrayList<>();
 	static {
 		GACHA_FOUR.addItems( com.shatteredpixel.shatteredpixeldungeon.items.gacha.Gacha.FOUR_GEAR );
+		GACHA_FOUR.addItems( com.shatteredpixel.shatteredpixeldungeon.items.gacha.Gacha.MASTER_FOUR );
 		GACHA_FIVE.addItems( com.shatteredpixel.shatteredpixeldungeon.items.gacha.Gacha.FIVE_GEAR );
 		gachaCatalogs.add( GACHA_FOUR );
 		gachaCatalogs.add( GACHA_FIVE );

@@ -9,6 +9,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.items.armor;
 
+import com.shatteredpixel.shatteredpixeldungeon.items.gacha.ParallelGear;
 import com.shatteredpixel.shatteredpixeldungeon.items.gacha.Gacha;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
@@ -41,6 +42,8 @@ public class ClockworkArmor extends Armor {
 
 	@Override
 	public int proc( Char attacker, Char defender, int damage ) {
+		//어나더 마스터: 평행세계 효과
+		if (masterForged) return ParallelGear.onDefend( this, attacker, defender, super.proc( attacker, defender, damage ) );
 		damage = super.proc( attacker, defender, damage );
 		if (defender.isAlive() && Random.Float() < Gacha.luck( this, WIND_CHANCE )){
 			Buff.prolong( defender, Haste.class, HASTE_TURNS );

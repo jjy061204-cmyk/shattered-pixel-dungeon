@@ -91,6 +91,8 @@ public class Item implements Bundlable {
 	public boolean masterForged;
 	//모드: 뽑기 장비의 돌파 단계 (기본 1, 같은 장비를 합치면 최대 5)
 	public int limitBreak = 1;
+	//모드: 평행세계 장비가 세는 값 (공격 횟수, 마지막 적 등 — ParallelGear)
+	public int parCount = 0;
 	
 	// Unique items persist through revival
 	public boolean unique = false;
@@ -628,6 +630,7 @@ public class Item implements Bundlable {
 		if (customNoteID != -1)     bundle.put(CUSTOM_NOTE_ID, customNoteID);
 		if (masterForged)           bundle.put( MASTER_FORGED, true );
 		if (limitBreak > 1)         bundle.put( "limit_break", limitBreak );
+		if (parCount != 0)          bundle.put( "par_count", parCount );
 	}
 	
 	@Override
@@ -656,6 +659,7 @@ public class Item implements Bundlable {
 		if (bundle.contains(CUSTOM_NOTE_ID))    customNoteID = bundle.getInt(CUSTOM_NOTE_ID);
 		masterForged = bundle.getBoolean( MASTER_FORGED );
 		limitBreak = bundle.contains( "limit_break" ) ? bundle.getInt( "limit_break" ) : 1;
+		parCount = bundle.getInt( "par_count" );
 	}
 
 	public int targetingPos( Hero user, int dst ){

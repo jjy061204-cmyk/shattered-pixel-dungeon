@@ -9,6 +9,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.items.armor;
 
+import com.shatteredpixel.shatteredpixeldungeon.items.gacha.ParallelGear;
 import com.shatteredpixel.shatteredpixeldungeon.items.gacha.Gacha;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
@@ -43,6 +44,13 @@ public class PokerFace extends Armor {
 		return super.evasionFactor( owner, evasion ) * EVASION_MULT;
 	}
 
+	@Override
+	public int proc( Char attacker, Char defender, int damage ) {
+		damage = super.proc( attacker, defender, damage );
+		if (masterForged) damage = ParallelGear.onDefend( this, attacker, defender, damage );
+		return damage;
+	}
+
 	private static boolean worn( Hero hero ){
 		return hero != null && hero.belongings.armor() instanceof PokerFace;
 	}
@@ -50,6 +58,8 @@ public class PokerFace extends Armor {
 	//영웅이 공격을 피했을 때 (Char.attack)
 	public static void onHeroDodged( Hero hero ){
 		if (!worn( hero ) || hero.buff( Bluff.class ) != null) return;
+		//평행세계의 철가면은 맞을 때 블러프가 생김
+		if (hero.belongings.armor().masterForged) return;
 		Buff.affect( hero, Bluff.class );
 		if (hero.sprite != null) hero.sprite.showStatus( 0xFFD45A, Messages.get( PokerFace.class, "bluff" ) );
 		Sample.INSTANCE.play( Assets.Sounds.CHARMS, 0.6f, 1.4f );

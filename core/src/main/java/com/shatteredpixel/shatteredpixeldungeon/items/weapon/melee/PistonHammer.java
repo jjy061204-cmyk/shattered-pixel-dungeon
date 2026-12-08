@@ -9,6 +9,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee;
 
+import com.shatteredpixel.shatteredpixeldungeon.items.gacha.ParallelGear;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
@@ -43,6 +44,8 @@ public class PistonHammer extends MeleeWeapon {
 
 	@Override
 	public int proc( Char attacker, Char defender, int damage ) {
+		//어나더 마스터: 평행세계 효과
+		if (masterForged) return super.proc( attacker, defender, ParallelGear.onHit( this, attacker, defender, damage ) );
 		pressure++;
 		if (pressure >= PRESSURE){
 			pressure = 0;

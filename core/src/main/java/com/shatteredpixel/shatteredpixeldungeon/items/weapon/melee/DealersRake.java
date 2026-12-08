@@ -9,6 +9,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee;
 
+import com.shatteredpixel.shatteredpixeldungeon.items.gacha.ParallelGear;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 
@@ -32,5 +33,12 @@ public class DealersRake extends MeleeWeapon {
 	public int max( int lvl ) {
 		return Math.round( 6.67f * (tier + 1) ) +     //33
 				lvl * Math.round( 1.33f * (tier + 1) ); //+7
+	}
+
+	@Override
+	public int proc( com.shatteredpixel.shatteredpixeldungeon.actors.Char attacker, com.shatteredpixel.shatteredpixeldungeon.actors.Char defender, int damage ) {
+		//어나더 마스터: 평행세계 효과 (끌어옴)
+		if (masterForged) damage = ParallelGear.onHit( this, attacker, defender, damage );
+		return super.proc( attacker, defender, damage );
 	}
 }

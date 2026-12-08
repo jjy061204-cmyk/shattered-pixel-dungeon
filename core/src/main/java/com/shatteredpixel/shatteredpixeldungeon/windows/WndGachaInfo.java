@@ -145,6 +145,13 @@ public class WndGachaInfo extends Window {
 			it.masterForged = m;
 			y = itemRow( c, it, Messages.get( this, "row_four", it.name() ), y );
 		}
+		if (m){
+			//마스터 전용 4성: 투척 무기·마법 막대
+			for (Class<?> g : Gacha.MASTER_FOUR){
+				Item it = preview( g, 0 );
+				y = itemRow( c, it, Messages.get( this, "row_four_master", it.name() ), y );
+			}
+		}
 		y = iconRow( c, ItemSpriteSheet.WEAPON_HOLDER, Messages.get( this, "row_regular" ), y );
 		if (m){
 			y = iconRow( c, ItemSpriteSheet.POTION_HOLDER, Messages.get( this, "row_exotic" ), y );

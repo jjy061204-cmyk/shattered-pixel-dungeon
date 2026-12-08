@@ -297,6 +297,13 @@ public class Gacha {
 	}
 
 	//모든 테마의 5성 전용 장비·4성 특수 장비 (도감·통상 뽑기에 씀)
+	//어나더 마스터 전용 4성 (모든 배너 공용): 투척 무기 셋 + 마법 막대 하나
+	public static final Class<?>[] MASTER_FOUR = {
+			com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.GildedShuriken.class,
+			com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.MirrorKnife.class,
+			com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.RiftJavelin.class,
+			com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfFortune.class };
+
 	public static final Class<?>[] FIVE_GEAR = join( true );
 	public static final Class<?>[] FOUR_GEAR = join( false );
 
@@ -495,7 +502,16 @@ public class Gacha {
 		if (master() && Random.Int( 2 ) == 0) return exotic();
 		if (Random.Int( 2 ) == 0){
 			Class<?>[] pool = b.theme != null ? b.theme.four : FOUR_GEAR;
-			return special4( Random.element( pool ) );
+			//마스터: 테마 특수 장비와 마스터 전용 4성(투척 무기·마법 막대)이 섞임
+			if (master()){
+				ArrayList<Class<?>> all = new ArrayList<>();
+				for (Class<?> c : pool) all.add( c );
+				for (Class<?> c : MASTER_FOUR) all.add( c );
+				Class<?> pick = Random.element( all );
+				for (Class<?> c : MASTER_FOUR) if (c == pick) return masterFour( pick );
+				return special4( pick );
+			}
+			return special4( pool[ Random.Int( pool.length ) ] );
 		}
 		return regular4();
 	}
@@ -560,6 +576,13 @@ public class Gacha {
 		}
 		it.level( 1 + Random.Int( 2 ) );
 		return clean( it );
+	}
+
+	//마스터 전용 4성: 그대로(+0) 감정해서, 막대는 가득 충전
+	public static Item masterFour( Class<?> cls ){
+		Item it = clean( make( cls ) );
+		if (it instanceof Wand) ((Wand) it).curCharges = ((Wand) it).maxCharges;
+		return it;
 	}
 
 	public static Item special4( Class<?> cls ){

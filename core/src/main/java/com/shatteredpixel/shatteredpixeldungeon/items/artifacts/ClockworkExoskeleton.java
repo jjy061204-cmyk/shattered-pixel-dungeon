@@ -44,6 +44,16 @@ public class ClockworkExoskeleton extends Artifact {
 
 	public static final String AC_ACTIVATE = "ACTIVATE";
 	public static final int TURNS_PER_CHARGE = 3;
+	//평행세계의 외골격(어나더 마스터): 1칸당 2턴, 대신 과열하지 않음
+	public static final int PARALLEL_TURNS = 2;
+
+	private int perCharge(){
+		return masterForged ? PARALLEL_TURNS : TURNS_PER_CHARGE;
+	}
+
+	private boolean hot( int used ){
+		return !masterForged && used >= 2;
+	}
 	public static final float OVERHEAT_DMG_PER_TURN = 0.04f;
 
 	{
@@ -104,7 +114,7 @@ public class ClockworkExoskeleton extends Artifact {
 			final int max = charge;
 			String[] opts = new String[ max ];
 			for (int i = 1; i <= max; i++){
-				opts[i - 1] = Messages.get( this, i >= 2 ? "opt_hot" : "opt", i, i * TURNS_PER_CHARGE );
+				opts[i - 1] = Messages.get( this, hot( i ) ? "opt_hot" : "opt", i, i * perCharge() );
 			}
 			GameScene.show( new WndOptions( new ItemSprite( this ), Messages.titleCase( name() ),
 					Messages.get( this, "prompt" ), opts ){
@@ -122,11 +132,11 @@ public class ClockworkExoskeleton extends Artifact {
 		updateQuickslot();
 
 		Drive d = Buff.affect( hero, Drive.class );
-		d.start( used * TURNS_PER_CHARGE, used >= 2 );
-		hero.sprite.showStatus( 0xF0B870, Messages.get( this, used >= 2 ? "overdrive" : "drive" ) );
+		d.start( used * perCharge(), hot( used ) );
+		hero.sprite.showStatus( 0xF0B870, Messages.get( this, hot( used ) ? "overdrive" : "drive" ) );
 		hero.sprite.emitter().burst( Speck.factory( Speck.STEAM ), 10 );
 		Sample.INSTANCE.play( Assets.Sounds.CHARGEUP, 1f, 1.3f );
-		GLog.p( Messages.get( this, "engaged", used * TURNS_PER_CHARGE ) );
+		GLog.p( Messages.get( this, "engaged", used * perCharge() ) );
 
 		//쓴 칸만큼 경험이 쌓여 강화됨
 		exp += used;
@@ -141,7 +151,7 @@ public class ClockworkExoskeleton extends Artifact {
 
 	@Override
 	public String desc() {
-		String desc = Messages.get( this, masterForged ? "master_desc" : "desc", TURNS_PER_CHARGE );
+		String desc = Messages.get( this, masterForged ? "master_desc" : "desc", perCharge() );
 		if (isEquipped( Dungeon.hero )){
 			desc += "\n\n" + (cursed ? Messages.get( this, "desc_cursed" ) : Messages.get( this, "desc_worn", chargeCap ));
 		}

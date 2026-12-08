@@ -1131,10 +1131,14 @@ public class ItemSpriteSheet {
 	public static final int STORMBRINGER      = MOD_WEAPON4+7;  //스톰브링어 (마스터 6성)
 	public static final int PRIME_MOVER       = MOD_WEAPON4+8;  //증기 거신 갑주 (마스터 6성)
 	public static final int FORTUNA_COIN      = MOD_WEAPON4+9;  //포르투나의 금화 (마스터 6성)
+	public static final int GILDED_SHURIKEN   = MOD_WEAPON4+10; //금화 표창 (마스터 4성)
+	public static final int MIRROR_KNIFE      = MOD_WEAPON4+11; //거울 단검 (마스터 4성)
+	public static final int RIFT_JAVELIN      = MOD_WEAPON4+12; //균열 투창 (마스터 4성)
+	public static final int WAND_FORTUNE      = MOD_WEAPON4+13; //행운의 마법 막대 (마스터 4성)
 	//어나더 마스터의 4·5성 변형 장비 30종 (Gacha.MASTER_ORDER 차례, tools/art-src/another/master_items.py)
 	public static final int MASTER_GEAR       =                     xy(1, 47);  //30 slots (47~48줄)
 	static{
-		for (int i = THUNDER_JAVELIN; i <= FORTUNA_COIN; i++) assignItemRect( i, 16, 16 );
+		for (int i = THUNDER_JAVELIN; i <= WAND_FORTUNE; i++) assignItemRect( i, 16, 16 );
 		for (int i = MASTER_GEAR; i < MASTER_GEAR + 30; i++) assignItemRect( i, 16, 16 );
 	}
 	static{

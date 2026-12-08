@@ -9,6 +9,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee;
 
+import com.shatteredpixel.shatteredpixeldungeon.items.gacha.Gacha;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
@@ -102,6 +103,18 @@ public class TempestBow extends MeleeWeapon {
 
 	private int arrowProc( Char attacker, Char defender, int damage ){
 		damage = proc( attacker, defender, damage );
+		if (masterForged){
+			//역풍 장궁: 돌풍이 거꾸로 불어 두 칸 이상 떨어진 적을 1칸 끌어옴
+			if (defender.isAlive() && Random.Float() < Gacha.luck( this, GUST_CHANCE )
+					&& Dungeon.level.distance( defender.pos, attacker.pos ) >= 2){
+				if (defender.sprite != null && defender.sprite.visible){
+					defender.sprite.showStatus( 0xFF8080, Messages.get( this, "headwind" ) );
+				}
+				Ballistica pull = new Ballistica( defender.pos, attacker.pos, Ballistica.MAGIC_BOLT );
+				if (pull.dist > 1) WandOfBlastWave.throwChar( defender, pull, 1, false, false, this );
+			}
+			return damage;
+		}
 		if (defender.isAlive() && Random.Float() < GUST_CHANCE){
 			if (defender.sprite != null && defender.sprite.visible){
 				defender.sprite.showStatus( 0x9FC8FF, Messages.get( this, "gust" ) );

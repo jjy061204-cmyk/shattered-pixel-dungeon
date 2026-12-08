@@ -9,6 +9,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.items.armor;
 
+import com.shatteredpixel.shatteredpixeldungeon.items.gacha.ParallelGear;
 import com.shatteredpixel.shatteredpixeldungeon.items.gacha.Gacha;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
@@ -48,6 +49,8 @@ public class StormPlate extends Armor {
 
 	@Override
 	public int proc( Char attacker, Char defender, int damage ) {
+		//어나더 마스터: 평행세계 효과
+		if (masterForged) return ParallelGear.onDefend( this, attacker, defender, super.proc( attacker, defender, damage ) );
 		damage = super.proc( attacker, defender, damage );
 		if (attacker != null && attacker != defender && attacker.isAlive() && Random.Float() < Gacha.luck( this, BOLT_CHANCE )){
 			attacker.damage( Random.NormalIntRange( boltMin(), boltMax() ), this );

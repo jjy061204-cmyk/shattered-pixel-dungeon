@@ -9,6 +9,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles;
 
+import com.shatteredpixel.shatteredpixeldungeon.items.gacha.ParallelGear;
 import com.shatteredpixel.shatteredpixeldungeon.items.gacha.Gacha;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
@@ -47,6 +48,8 @@ public class ThunderJavelin extends MissileWeapon {
 
 	@Override
 	public int proc( Char attacker, Char defender, int damage ) {
+		//어나더 마스터: 평행세계 효과
+		if (masterForged) return super.proc( attacker, defender, ParallelGear.onHit( this, attacker, defender, damage ) );
 		if (Random.Float() < Gacha.luck( this, SHOCK_CHANCE ) && !defender.properties().contains( Char.Property.BOSS )){
 			Buff.prolong( defender, Paralysis.class, 1f );
 			if (defender.sprite != null && defender.sprite.visible){

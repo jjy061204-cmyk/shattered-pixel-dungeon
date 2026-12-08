@@ -9,6 +9,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee;
 
+import com.shatteredpixel.shatteredpixeldungeon.items.gacha.ParallelGear;
 import com.shatteredpixel.shatteredpixeldungeon.items.gacha.Gacha;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
@@ -62,7 +63,7 @@ public class RouletteShield extends MeleeWeapon {
 	@Override
 	public String statsInfo() {
 		if (isIdentified()){
-			return Messages.get( this, "stats_desc", DRMax() );
+			return Messages.get( this, masterForged ? "master_stats" : "stats_desc", DRMax() );
 		} else {
 			return Messages.get( this, "typical_stats_desc", DRMax( 0 ) );
 		}
@@ -70,6 +71,8 @@ public class RouletteShield extends MeleeWeapon {
 
 	@Override
 	public int proc( Char attacker, Char defender, int damage ) {
+		//어나더 마스터: 평행세계 효과
+		if (masterForged) return super.proc( attacker, defender, ParallelGear.onHit( this, attacker, defender, damage ) );
 		int spin = Random.Int( 37 );
 		boolean seen = defender.sprite != null && defender.sprite.visible;
 		if (spin == 0){

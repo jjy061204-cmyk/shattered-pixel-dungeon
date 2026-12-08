@@ -376,6 +376,11 @@ public class MeleeWeapon extends Weapon {
 	}
 	
 	public String statsInfo(){
+		//어나더 마스터의 평행세계 장비: 뒤튼 효과 설명
+		if (masterForged){
+			String m = Messages.get(this, "master_stats");
+			if (!m.contains(Messages.NO_TEXT_FOUND)) return m;
+		}
 		return Messages.get(this, "stats_desc");
 	}
 
