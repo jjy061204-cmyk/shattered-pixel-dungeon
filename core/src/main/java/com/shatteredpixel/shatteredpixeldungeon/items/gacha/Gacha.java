@@ -264,7 +264,15 @@ public class Gacha {
 						ThunderJavelin.class, StormAegis.class, ShadeStiletto.class } ),
 		STEAM(  new Class<?>[]{ PistonHammer.class, GearSaw.class, RivetArmor.class },
 				new Class<?>[]{ EngineBlade.class, PistonGauntlet.class, ClockworkArmor.class,
-						ClockworkExoskeleton.class, FurnaceAxe.class, PressureLance.class } );
+						ClockworkExoskeleton.class, FurnaceAxe.class, PressureLance.class } ),
+		//낡은 도서관 (마스터: 이차원 도서관)
+		LIBRARY( new Class<?>[]{ com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.QuillDagger.class, com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.TomeMace.class, com.shatteredpixel.shatteredpixeldungeon.items.armor.LibrarianRobe.class },
+				new Class<?>[]{ com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.ForbiddenGrimoire.class, com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.CandleStaff.class, com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.BookmarkRapier.class,
+						com.shatteredpixel.shatteredpixeldungeon.items.armor.ArchivePlate.class, com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.RuneBookmark.class } ),
+		//외계 기술 (마스터: 외계 함선)
+		ALIEN(  new Class<?>[]{ com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.PlasmaCutter.class, com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.GravityDisc.class, com.shatteredpixel.shatteredpixeldungeon.items.armor.EnergySuit.class },
+				new Class<?>[]{ com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.PhotonBlade.class, com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.GravityHammer.class, com.shatteredpixel.shatteredpixeldungeon.items.armor.NanoArmor.class,
+						com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.QuantumSpear.class, com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.PlasmaGrenade.class } );
 
 		public final Class<?>[] four;
 		public final Class<?>[] five;
@@ -283,17 +291,27 @@ public class Gacha {
 	//배너 (순서는 저장에 쓰이므로 바꾸지 않음. 화면에 보이는 순서는 DISPLAY)
 	// 예전 황금 룰렛·VIP 라운지 자리를 폭풍의 성·스팀펑크 공방이 이어받음
 	public enum Banner {
-		CASINO  ( Theme.CASINO ),   //1 로열 카지노: 카지노 테마, 층마다 픽업
+		CASINO  ( Theme.CASINO, 0, 5 ),   //로열 카지노: 카지노 테마, 층마다 픽업 (마스터: 엔드리스 카지노)
 		AUCTION ( null ),           //4 골동품 경매: 강화 유물 (유물은 여기서만)
 		TABLE   ( null ),           //5 행운의 테이블: 모든 테마 통상 뽑기
-		STORM   ( Theme.STORM ),    //2 폭풍의 성: 다크 판타지 테마
-		STEAM   ( Theme.STEAM );    //3 스팀펑크 공방: 스팀펑크 테마
+		STORM   ( Theme.STORM, 3, 6 ),     //폭풍의 성: 다크 판타지 테마 (마스터: 적뢰의 성)
+		STEAM   ( Theme.STEAM, 4, 7 ),     //스팀펑크 공방 (마스터: 고대 기술 공방)
+		LIBRARY ( Theme.LIBRARY, 8, 10 ),  //낡은 도서관 (마스터: 이차원 도서관)
+		ALIEN   ( Theme.ALIEN, 9, 11 );    //외계 기술 (마스터: 외계 함선)
 
 		//테마 배너의 테마 (유물·통상 배너는 없음)
 		public final Theme theme;
+		//배너 그림·이름표 칸 (GachaArt): 기본 / 어나더 마스터
+		private final int artIdx, masterArtIdx;
 
 		Banner( Theme theme ){
+			this( theme, -1, -1 );
+		}
+
+		Banner( Theme theme, int artIdx, int masterArtIdx ){
 			this.theme = theme;
+			this.artIdx = artIdx < 0 ? ordinal() : artIdx;
+			this.masterArtIdx = masterArtIdx < 0 ? this.artIdx : masterArtIdx;
 		}
 
 		public String title(){
@@ -302,10 +320,9 @@ public class Gacha {
 			return Messages.get( Gacha.class, "banner_" + name().toLowerCase() );
 		}
 
-		//배너 그림·이름표 칸 (어나더 마스터의 테마 배너는 전용 그림: 5·6·7)
+		//배너 그림·이름표 칸 (어나더 마스터의 테마 배너는 전용 그림)
 		public int art(){
-			if (theme != null && master()) return 5 + theme.ordinal();
-			return ordinal();
+			return master() ? masterArtIdx : artIdx;
 		}
 
 		public String tag(){
@@ -321,12 +338,13 @@ public class Gacha {
 		}
 	}
 
-	//뽑기 창에서 넘기는 순서: 로열 카지노 → 폭풍의 성 → 스팀펑크 공방 → 골동품 경매 → 행운의 테이블
-	public static final Banner[] DISPLAY = { Banner.CASINO, Banner.STORM, Banner.STEAM, Banner.AUCTION, Banner.TABLE };
+	//테마 배너 칸 수: 뽑기 창에는 테마 배너 셋 + 골동품 경매 + 행운의 테이블 (테마 배너 셋은 보스를 쓰러뜨릴 때마다 무작위로 바뀜)
+	public static final int THEME_SLOTS = 3;
 
-	public static int displayIndex( Banner b ){
-		for (int i = 0; i < DISPLAY.length; i++) if (DISPLAY[i] == b) return i;
-		return 0;
+	public static ArrayList<Banner> themeBanners(){
+		ArrayList<Banner> list = new ArrayList<>();
+		for (Banner b : Banner.values()) if (b.theme != null) list.add( b );
+		return list;
 	}
 
 	//모든 테마의 5성 전용 장비·4성 특수 장비 (도감·통상 뽑기에 씀)

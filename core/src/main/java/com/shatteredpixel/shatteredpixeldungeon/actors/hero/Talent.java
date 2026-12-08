@@ -916,6 +916,7 @@ public enum Talent {
 
 	public static void onScrollUsed( Hero hero, int pos, float factor, Class<?extends Item> cls ){
 		com.shatteredpixel.shatteredpixeldungeon.actors.hero.GamblerTalents.onConsumableUsed( hero );   //모드: 도박사 판돈 올리기
+		com.shatteredpixel.shatteredpixeldungeon.items.gacha.ThemeFx.onScrollRead( hero );   //모드: 사서의 로브
 		if (hero.hasTalent(SPELL_CONDENSE)){
 			//주문 응집: 다음 근접 공격 2/3번에 마력이 실림
 			EtherCharge.gain(hero, Math.round(factor * (1 + hero.pointsInTalent(SPELL_CONDENSE))));

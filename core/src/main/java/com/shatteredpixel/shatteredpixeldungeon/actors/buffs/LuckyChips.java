@@ -68,6 +68,40 @@ public class LuckyChips extends Buff implements ActionIndicator.Action {
 	public int pulls = 0;
 	public boolean[] guaranteed = new boolean[ Gacha.Banner.values().length ];
 	public int lastBanner = 0;      //마지막에 본 배너 (Gacha.Banner 순서 번호)
+	//지금 열려 있는 테마 배너 셋 (Gacha.Banner 순서 번호). 보스를 쓰러뜨릴 때마다 무작위로 바뀜
+	private int[] slots = null;
+
+	public Gacha.Banner[] themeSlots(){
+		if (slots == null || slots.length != Gacha.THEME_SLOTS) rerollSlots();
+		Gacha.Banner[] out = new Gacha.Banner[ slots.length ];
+		for (int i = 0; i < slots.length; i++) out[i] = Gacha.Banner.values()[ slots[i] ];
+		return out;
+	}
+
+	//뽑기 창에서 넘기는 순서: 테마 배너 셋 → 골동품 경매 → 행운의 테이블
+	public Gacha.Banner[] display(){
+		Gacha.Banner[] t = themeSlots();
+		Gacha.Banner[] out = new Gacha.Banner[ t.length + 2 ];
+		System.arraycopy( t, 0, out, 0, t.length );
+		out[ t.length ] = Gacha.Banner.AUCTION;
+		out[ t.length + 1 ] = Gacha.Banner.TABLE;
+		return out;
+	}
+
+	public int displayIndex( Gacha.Banner b ){
+		Gacha.Banner[] d = display();
+		for (int i = 0; i < d.length; i++) if (d[i] == b) return i;
+		return 0;
+	}
+
+	//테마 배너 셋을 무작위로 (서로 다르게)
+	public void rerollSlots(){
+		ArrayList<Gacha.Banner> pool = Gacha.themeBanners();
+		java.util.Collections.shuffle( pool, new java.util.Random( Random.Long() ) );
+		int n = Math.min( Gacha.THEME_SLOTS, pool.size() );
+		slots = new int[ n ];
+		for (int i = 0; i < n; i++) slots[i] = pool.get( i ).ordinal();
+	}
 	private boolean welcomed = false;
 
 	//뽑기 기록 (최근 것이 뒤)
@@ -137,6 +171,15 @@ public class LuckyChips extends Buff implements ActionIndicator.Action {
 		LuckyChips lc = Buff.affect( hero, LuckyChips.class );
 		lc.gain( BOSS_CHIPS );
 		GLog.p( Messages.get( LuckyChips.class, "boss_chips", BOSS_CHIPS ) );
+		//테마 배너 셋이 새로 바뀜
+		lc.rerollSlots();
+		Gacha.Banner[] t = lc.themeSlots();
+		StringBuilder names = new StringBuilder();
+		for (int i = 0; i < t.length; i++){
+			if (i > 0) names.append( " · " );
+			names.append( t[i].title() );
+		}
+		GLog.h( Messages.get( LuckyChips.class, "banners_changed", names.toString() ) );
 	}
 
 	private void addKills( int k, boolean champ ){
@@ -371,6 +414,7 @@ public class LuckyChips extends Buff implements ActionIndicator.Action {
 		bundle.put( PULLS, pulls );
 		bundle.put( GUARANTEED, guaranteed );
 		bundle.put( LAST_BANNER, lastBanner );
+		if (slots != null) bundle.put( "theme_slots", slots );
 		bundle.put( WELCOMED, welcomed );
 
 		int n = history.size();
@@ -404,6 +448,13 @@ public class LuckyChips extends Buff implements ActionIndicator.Action {
 			for (int i = 0; i < g.length && i < guaranteed.length; i++) guaranteed[i] = g[i];
 		}
 		lastBanner = bundle.getInt( LAST_BANNER );
+		//예전 저장: 로열 카지노 · 폭풍의 성 · 스팀펑크 공방
+		if (bundle.contains( "theme_slots" )){
+			slots = bundle.getIntArray( "theme_slots" );
+			for (int s : slots) if (s < 0 || s >= Gacha.Banner.values().length || Gacha.Banner.values()[s].theme == null) slots = null;
+		} else {
+			slots = new int[]{ Gacha.Banner.CASINO.ordinal(), Gacha.Banner.STORM.ordinal(), Gacha.Banner.STEAM.ordinal() };
+		}
 		welcomed = bundle.getBoolean( WELCOMED );
 
 		history.clear();

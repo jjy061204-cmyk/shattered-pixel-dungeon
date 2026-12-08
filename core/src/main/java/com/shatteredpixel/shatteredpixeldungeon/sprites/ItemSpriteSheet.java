@@ -31,7 +31,7 @@ public class ItemSpriteSheet {
 
 	private static final int TX_WIDTH = 256;
 	//모드: 아래쪽에 모드 전용 줄(33줄~)을 붙여서 높이를 늘림
-	private static final int TX_HEIGHT = 768;   //47~48줄: 어나더 마스터의 4·5성 변형 장비 30종.   //39~41줄: 에테르 점토 무기 모양, 42~43줄: 정령 탄, 44줄: 모드 무기 둘째 줄(포커 카드), 45~46줄: 뽑기 테마 장비(폭풍의 성·스팀펑크)·카지노 음식
+	private static final int TX_HEIGHT = 800;   //47~48줄: 어나더 마스터의 4·5성 변형 장비 30종.   //39~41줄: 에테르 점토 무기 모양, 42~43줄: 정령 탄, 44줄: 모드 무기 둘째 줄(포커 카드), 45~46줄: 뽑기 테마 장비(폭풍의 성·스팀펑크)·카지노 음식
 	//items.png 높이와 반드시 같아야 함 (다르면 모든 아이템 그림이 어긋남)
 
 	private static final int WIDTH = TX_WIDTH / SIZE;
@@ -1137,10 +1137,29 @@ public class ItemSpriteSheet {
 	public static final int WAND_FORTUNE      = MOD_WEAPON4+13; //행운의 마법 막대 (마스터 4성)
 	public static final int BROKEN_DECK       = MOD_WEAPON4+14; //망가진 카드덱 (마스터)
 	//어나더 마스터의 4·5성 변형 장비 30종 (Gacha.MASTER_ORDER 차례, tools/art-src/another/master_items.py)
-	public static final int MASTER_GEAR       =                     xy(1, 47);  //30 slots (47~48줄)
+	public static final int MASTER_GEAR       =                     xy(1, 47);  //46 slots (47~49줄: 테마마다 4성 셋 → 5성, Gacha.masterOrder())
+	//낡은 도서관 · 외계 기술 테마 장비 16종 (50줄)
+	private static final int MOD_WEAPON5 =                                  xy(1, 50);  //16 slots
+	public static final int QUILL_DAGGER      = MOD_WEAPON5+0;  //깃펜 단검
+	public static final int TOME_MACE         = MOD_WEAPON5+1;  //고서 철퇴
+	public static final int LIBRARIAN_ROBE    = MOD_WEAPON5+2;  //사서의 로브
+	public static final int FORBIDDEN_GRIMOIRE= MOD_WEAPON5+3;  //금지된 마도서
+	public static final int CANDLE_STAFF      = MOD_WEAPON5+4;  //촛대 지팡이
+	public static final int BOOKMARK_RAPIER   = MOD_WEAPON5+5;  //책갈피 레이피어
+	public static final int ARCHIVE_PLATE     = MOD_WEAPON5+6;  //봉인된 서고 갑옷
+	public static final int RUNE_BOOKMARK     = MOD_WEAPON5+7;  //룬 책갈피
+	public static final int PLASMA_CUTTER     = MOD_WEAPON5+8;  //플라스마 커터
+	public static final int GRAVITY_DISC      = MOD_WEAPON5+9;  //반중력 원반
+	public static final int ENERGY_SUIT       = MOD_WEAPON5+10; //에너지 장갑복
+	public static final int PHOTON_BLADE      = MOD_WEAPON5+11; //광자 검
+	public static final int GRAVITY_HAMMER    = MOD_WEAPON5+12; //중력 망치
+	public static final int NANO_ARMOR        = MOD_WEAPON5+13; //나노 갑옷
+	public static final int QUANTUM_SPEAR     = MOD_WEAPON5+14; //양자 창
+	public static final int PLASMA_GRENADE    = MOD_WEAPON5+15; //플라스마 수류탄
 	static{
 		for (int i = THUNDER_JAVELIN; i <= BROKEN_DECK; i++) assignItemRect( i, 16, 16 );
-		for (int i = MASTER_GEAR; i < MASTER_GEAR + 30; i++) assignItemRect( i, 16, 16 );
+		for (int i = MASTER_GEAR; i < MASTER_GEAR + 48; i++) assignItemRect( i, 16, 16 );
+		for (int i = QUILL_DAGGER; i <= PLASMA_GRENADE; i++) assignItemRect( i, 16, 16 );
 	}
 	static{
 		assignItemRect(RIFT_DAGGER, 16, 16);

@@ -7,16 +7,26 @@
 # 실행: python3 parallel_items.py [preview]
 import colorsys, sys
 from PIL import Image
-from master_items import A, SRC, ORDER, DST_ROW
+from master_items import A, SRC as _SRC, ORDER as _ORDER, DST_ROW
+
+# 낡은 도서관 · 외계 기술 (12-08 밤, items.png 50줄) — Gacha.masterOrder() 차례대로 이어 붙임
+NEW = ['QUILL_DAGGER', 'TOME_MACE', 'LIBRARIAN_ROBE', 'FORBIDDEN_GRIMOIRE', 'CANDLE_STAFF', 'BOOKMARK_RAPIER',
+       'ARCHIVE_PLATE', 'RUNE_BOOKMARK', 'PLASMA_CUTTER', 'GRAVITY_DISC', 'ENERGY_SUIT', 'PHOTON_BLADE',
+       'GRAVITY_HAMMER', 'NANO_ARMOR', 'QUANTUM_SPEAR', 'PLASMA_GRENADE']
+SRC = dict(_SRC)
+for i, n in enumerate(NEW): SRC[n] = (49, i)
+ORDER = list(_ORDER) + NEW
 
 THEME = {}
 for i, n in enumerate(ORDER):
-    THEME[n] = 'casino' if i < 12 else ('storm' if i < 21 else 'steam')
+    THEME[n] = 'casino' if i < 12 else ('storm' if i < 21 else ('steam' if i < 30 else ('library' if i < 38 else 'alien')))
 
 ACCENT = {   # (테두리 빛, 조각 밝은 색, 조각 어두운 색)
     'casino': ((196, 120, 255), (236, 206, 255), (120, 60, 190)),
     'storm':  ((255, 70, 80), (255, 196, 180), (150, 20, 40)),
     'steam':  ((80, 220, 200), (200, 255, 240), (30, 120, 120)),
+    'library': ((120, 200, 255), (210, 240, 255), (40, 90, 170)),   # 이차원 도서관: 하늘빛
+    'alien':  ((255, 90, 200), (255, 210, 240), (150, 30, 110)),     # 외계 함선: 자홍
 }
 
 
@@ -55,6 +65,26 @@ def remap(c, theme):
             return rgb(330 / 360, s, v)
         if 20 <= deg < 38 and v < 0.65:
             return rgb(350 / 360, 0.25, 0.10 + 0.40 * v)
+        return c
+    if theme == 'library':
+        if 38 <= deg <= 58 and s >= 0.5 and v >= 0.7:  # 금은 그대로
+            return c
+        if 15 <= deg < 60 and s >= 0.2:             # 가죽·나무 → 짙은 쪽빛, 양피지 → 옅은 라일락
+            return rgb(255 / 360, min(1, s * 0.8), v * 0.85) if v < 0.75 else rgb(265 / 360, 0.18, v)
+        if 200 <= deg <= 260:                       # 남색 로브 → 보라
+            return rgb(280 / 360, s, v)
+        if 260 < deg <= 320:                        # 보랏빛 룬 → 하늘빛
+            return rgb(195 / 360, s, min(1, v * 1.1))
+        if deg < 15 or deg > 330:                   # 붉은 끈 → 보라
+            return rgb(290 / 360, s, v)
+        return c
+    if theme == 'alien':
+        if 80 <= deg < 170:                         # 초록 에너지 → 자홍
+            return rgb(318 / 360, s, v)
+        if 170 <= deg <= 250 and s > 0.3:           # 하늘빛 → 보라
+            return rgb(272 / 360, s, v)
+        if 290 <= deg <= 345:                       # 자홍 빛의 날 → 초록
+            return rgb(140 / 360, s, v)
         return c
     # steam
     if 36 <= deg <= 56:             # 황동 → 은 (밝기 그대로, 살짝 푸른)
@@ -117,7 +147,7 @@ def tiles():
 if __name__ == '__main__':
     ts = tiles()
     if len(sys.argv) > 1 and sys.argv[1] == 'preview':
-        out = Image.new('RGBA', (15 * 18 + 2, 4 * 18 + 2), (58, 48, 40, 255))
+        out = Image.new('RGBA', (15 * 18 + 2, ((len(ts) + 14) // 15) * 36 + 2), (58, 48, 40, 255))
         for i, (src, t) in enumerate(ts):
             x, y = 2 + (i % 15) * 18, 2 + (i // 15) * 36
             out.alpha_composite(src, (x, y)); out.alpha_composite(t, (x, y + 18))

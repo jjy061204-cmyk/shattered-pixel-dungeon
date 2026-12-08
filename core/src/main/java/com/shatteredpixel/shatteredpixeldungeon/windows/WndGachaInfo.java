@@ -87,7 +87,7 @@ public class WndGachaInfo extends Window {
 		//배너 규칙
 		y = header( c, Messages.get( this, "h_banner" ), 0xFFFFFF, y );
 		switch (banner){
-			case CASINO: case STORM: case STEAM: {
+			case CASINO: case STORM: case STEAM: case LIBRARY: case ALIEN: {
 				Item feat = preview( Gacha.featuredGear( banner ), 1 );
 				y = text( c, Messages.get( this, "rule_theme", banner.theme.title(), feat.name() ), y );
 				break;

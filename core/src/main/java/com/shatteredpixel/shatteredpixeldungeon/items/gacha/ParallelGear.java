@@ -272,6 +272,82 @@ public class ParallelGear {
 				Buff.prolong( defender, Chill.class, 4f );
 				say( defender, 0x9FE0FF, "frost" );
 			}
+		} else if (w instanceof com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.QuillDagger){
+			//이차원 도서관 · 거꾸로 쓴 깃펜: 30% 4턴 약화
+			if (Random.Float() < Gacha.luck( w, 0.30f )){
+				Buff.prolong( defender, com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Weakness.class, 4f );
+				say( defender, VOID, "reverse_ink" );
+			}
+		} else if (w instanceof com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.TomeMace){
+			//끝없는 장: 네 번째 공격마다 반드시 3턴 어지러움
+			w.parCount++;
+			if (w.parCount >= 4){
+				w.parCount = 0;
+				Buff.prolong( defender, com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Vertigo.class, 3f );
+				say( defender, VOID, "chapter" );
+			}
+			w.updateQuickslot();
+		} else if (w instanceof com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.ForbiddenGrimoire){
+			//이계의 금서: 20% 피해 1.25배 + 약화·느려짐·저주 중 하나 4턴
+			if (Random.Float() < Gacha.luck( w, 0.20f )){
+				damage = Math.round( damage * 1.25f );
+				switch (Random.Int( 3 )){
+					case 0: Buff.prolong( defender, com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Weakness.class, 4f ); break;
+					case 1: Buff.prolong( defender, Slow.class, 4f ); break;
+					default: Buff.prolong( defender, com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Hex.class, 4f ); break;
+				}
+				say( defender, VOID, "forbidden" );
+			}
+		} else if (w instanceof com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.CandleStaff){
+			//꺼진 촛대: 빛은 그대로, 20% 2턴 실명
+			Buff.prolong( attacker, com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Light.class, 10f );
+			if (Random.Float() < Gacha.luck( w, 0.20f )){
+				Buff.prolong( defender, Blindness.class, 2f );
+				say( defender, VOID, "snuffed" );
+			}
+		} else if (w instanceof com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.BookmarkRapier){
+			//첫 장: 다친 데 없는 적에게 1.75배
+			if (defender.HP >= defender.HT){
+				damage = Math.round( damage * 1.75f );
+				say( defender, VOID, "first_page" );
+			}
+		} else if (w instanceof com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.RuneBookmark){
+			//두 번 읽기: 25% 피해 1.5배
+			if (Random.Float() < Gacha.luck( w, 0.25f )){
+				damage = Math.round( damage * 1.5f );
+				say( defender, VOID, "reread" );
+			}
+		} else if (w instanceof com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.PlasmaCutter){
+			//외계 함선 · 극저온 커터: 25% 4턴 냉기
+			if (Random.Float() < Gacha.luck( w, 0.25f )){
+				Buff.prolong( defender, Chill.class, 4f );
+				say( defender, 0x9FE0FF, "cryo" );
+			}
+		} else if (w instanceof com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.GravityDisc){
+			//인력 원반: 두 칸 이상 떨어진 적을 1칸 끌어옴
+			pullLater( defender, attacker, w );
+		} else if (w instanceof com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.PhotonBlade){
+			//분광 검: 20% 대상 둘레 적 모두에게 피해 40%
+			if (Random.Float() < Gacha.luck( w, 0.20f )){
+				ThemeFx.splash( attacker, defender.pos, Math.round( damage * 0.4f ), w, defender );
+				say( defender, VOID, "prism" );
+			}
+		} else if (w instanceof com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.GravityHammer){
+			//압착 망치: 25% 3턴 불구 + 3턴 느려짐
+			if (Random.Float() < Gacha.luck( w, 0.25f )){
+				Buff.prolong( defender, Cripple.class, 3f );
+				Buff.prolong( defender, Slow.class, 3f );
+				say( defender, VOID, "crush" );
+			}
+		} else if (w instanceof com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.QuantumSpear){
+			//위상 중첩: 15% 피해 2배
+			if (Random.Float() < Gacha.luck( w, 0.15f )){
+				damage *= 2;
+				say( defender, VOID, "superpose" );
+			}
+		} else if (w instanceof com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.PlasmaGrenade){
+			//초신성 수류탄: 2칸 안의 적 모두에게 피해 35%
+			ThemeFx.blast( attacker, defender.pos, 2, Math.round( damage * 0.35f ), w, defender );
 		} else if (w instanceof PressureLance){
 			//역압 랜스: 붙어 있는 적에게 1.5배
 			if (Dungeon.level.adjacent( attacker.pos, defender.pos )){
@@ -330,6 +406,24 @@ public class ParallelGear {
 			//은 리벳: 25% 확률로 보호막
 			if (Random.Float() < Gacha.luck( a, 0.25f )){
 				shield( defender, 4 + a.buffedLvl() );
+			}
+		} else if (a instanceof com.shatteredpixel.shatteredpixeldungeon.items.armor.ArchivePlate){
+			//풀린 봉인: 20% 공격자 1턴 마비(보스 제외)
+			if (attacker != null && attacker != defender && attacker.isAlive() && !boss( attacker )
+					&& Random.Float() < Gacha.luck( a, 0.20f )){
+				Buff.prolong( attacker, Paralysis.class, 1f );
+				say( attacker, VOID, "unseal" );
+			}
+		} else if (a instanceof com.shatteredpixel.shatteredpixeldungeon.items.armor.EnergySuit){
+			//반사 장갑복: 25% 공격자에게 3+강화 피해를 되돌림
+			if (attacker != null && attacker != defender && attacker.isAlive() && Random.Float() < Gacha.luck( a, 0.25f )){
+				attacker.damage( 3 + a.buffedLvl(), a );
+				say( defender, 0x9FE0FF, "reflect" );
+			}
+		} else if (a instanceof com.shatteredpixel.shatteredpixeldungeon.items.armor.NanoArmor){
+			//나노 방벽: 20% 최대 체력 5% 보호막
+			if (defender.isAlive() && Random.Float() < Gacha.luck( a, 0.20f )){
+				shield( defender, Math.max( 1, Math.round( defender.HT * 0.05f ) ) );
 			}
 		} else if (a instanceof ClockworkArmor){
 			//역행 태엽: 20% 확률로 공격자 3턴 느려짐

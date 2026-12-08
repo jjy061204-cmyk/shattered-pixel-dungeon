@@ -44,6 +44,8 @@ public class WndGacha extends Window {
 	private static final int BTN_H = 18;
 
 	private final LuckyChips chips;
+	//이 창을 열 때의 배너 차례 (테마 배너 셋 + 골동품 경매 + 행운의 테이블)
+	private Gacha.Banner[] display;
 	private final int width;
 	private final int viewW;
 
@@ -87,9 +89,10 @@ public class WndGacha extends Window {
 
 		//배너
 		//넘기는 순서: 장비 픽업 셋 → 유물 픽업 → 상시 (마지막에 본 배너부터)
-		final Gacha.Banner[] banners = Gacha.DISPLAY;
+		final Gacha.Banner[] banners = chips.display();
+		display = banners;
 		Gacha.Banner last = Gacha.Banner.values()[ Math.max( 0, Math.min( Gacha.Banner.values().length - 1, chips.lastBanner ) ) ];
-		int start = Gacha.displayIndex( last );
+		int start = chips.displayIndex( last );
 		carousel = new GachaCarousel( banners.length, start, new GachaCarousel.Listener() {
 			@Override
 			public void onPageChanged( int page ) {
@@ -279,11 +282,11 @@ public class WndGacha extends Window {
 	}
 
 	public Gacha.Banner banner(){
-		return Gacha.DISPLAY[ carousel.page() ];
+		return display[ carousel.page() ];
 	}
 
 	private void refreshTexts(){
-		Gacha.Banner b = carousel == null ? Gacha.DISPLAY[0] : banner();
+		Gacha.Banner b = carousel == null ? display[0] : banner();
 
 		rates.text( Messages.get( this, Gacha.master() ? "rates_master" : "rates" ) );
 
@@ -385,6 +388,8 @@ public class WndGacha extends Window {
 				case AUCTION: halo.hardlight( 0x9CF0FF ); break;
 				case STORM:   halo.hardlight( Gacha.master() ? 0xFF8090 : 0xA8C8FF ); break;
 				case STEAM:   halo.hardlight( Gacha.master() ? 0x90F0E0 : 0xFFC890 ); break;
+				case LIBRARY: halo.hardlight( Gacha.master() ? 0xC8A0FF : 0xFFD8A0 ); break;
+				case ALIEN:   halo.hardlight( Gacha.master() ? 0xFF90E0 : 0x90FFB0 ); break;
 				default:      halo.hardlight( Gacha.master() && banner == Gacha.Banner.CASINO ? 0xD8B0FF : 0xFFE08A ); break;
 			}
 			halo.alpha( 0.55f );
@@ -418,7 +423,7 @@ public class WndGacha extends Window {
 
 		private String subText(){
 			switch (banner){
-				case CASINO: case STORM: case STEAM: {
+				case CASINO: case STORM: case STEAM: case LIBRARY: case ALIEN: {
 					Item it = (Item) Reflection.newInstance( Gacha.featuredGear( banner ) );
 					return Messages.get( WndGacha.class, "sub_casino", it.name() );
 				}
@@ -437,7 +442,7 @@ public class WndGacha extends Window {
 		private ArrayList<Item> showcase(){
 			ArrayList<Item> list = new ArrayList<>();
 			switch (banner){
-				case CASINO: case STORM: case STEAM:
+				case CASINO: case STORM: case STEAM: case LIBRARY: case ALIEN:
 					list.add( (Item) Reflection.newInstance( Gacha.featuredGear( banner ) ) );
 					break;
 				case AUCTION: {
@@ -447,7 +452,7 @@ public class WndGacha extends Window {
 				}
 				case TABLE: default:
 					//상시 배너: 이번 지역의 장비 픽업 셋을 부채꼴로
-					for (Gacha.Banner g : Gacha.DISPLAY){
+					for (Gacha.Banner g : display){
 						if (g.gearPickup()) list.add( (Item) Reflection.newInstance( Gacha.featuredGear( g ) ) );
 					}
 					break;
