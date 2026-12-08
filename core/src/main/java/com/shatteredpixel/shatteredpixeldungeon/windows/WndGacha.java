@@ -285,7 +285,7 @@ public class WndGacha extends Window {
 	private void refreshTexts(){
 		Gacha.Banner b = carousel == null ? Gacha.DISPLAY[0] : banner();
 
-		rates.text( Messages.get( this, "rates" ) );
+		rates.text( Messages.get( this, Gacha.master() ? "rates_master" : "rates" ) );
 
 		int to5 = Math.max( 1, LuckyChips.pity5Cap( Dungeon.hero ) - chips.pity5 );
 		int to4 = Math.max( 1, Gacha.PITY_4 - chips.pity4 );

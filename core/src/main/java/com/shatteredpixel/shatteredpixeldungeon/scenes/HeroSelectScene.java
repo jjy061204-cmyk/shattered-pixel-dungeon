@@ -118,6 +118,8 @@ public class HeroSelectScene extends PixelScene {
 	private RenderedTextBlock heroDesc; //only on landscape
 	private StyledButton startBtn;
 	private IconButton infoButton;
+	//모드: 어나더 캐릭터로 바꾸는 단추 (그 영웅의 어나더가 열려 있을 때만)
+	private StyledButton anotherBtn;
 	private IconButton btnOptions;
 	private GameOptions optionsPane;
 	private IconButton btnExit;
@@ -221,6 +223,20 @@ public class HeroSelectScene extends PixelScene {
 		infoButton.visible = infoButton.active = false;
 		infoButton.setSize(20, 21);
 		add(infoButton);
+
+		anotherBtn = new StyledButton(Chrome.Type.GREY_BUTTON_TR, Messages.get(com.shatteredpixel.shatteredpixeldungeon.AnotherMode.class, "button"), 7){
+			@Override
+			protected void onClick() {
+				super.onClick();
+				HeroClass cls = GamesInProgress.selectedClass;
+				if (cls == null || !com.shatteredpixel.shatteredpixeldungeon.AnotherMode.available(cls)) return;
+				com.shatteredpixel.shatteredpixeldungeon.AnotherMode.selected = !com.shatteredpixel.shatteredpixeldungeon.AnotherMode.selected;
+				setSelectedHero(cls);
+			}
+		};
+		anotherBtn.setSize(anotherBtn.reqWidth() + 6, 21);
+		anotherBtn.visible = anotherBtn.active = false;
+		add(anotherBtn);
 
 		for (HeroClass cl : HeroClass.values()){
 			HeroBtn button = new HeroBtn(cl);
@@ -444,6 +460,12 @@ public class HeroSelectScene extends PixelScene {
 	private void setSelectedHero(HeroClass cl){
 		GamesInProgress.selectedClass = cl;
 		GamesInProgress.randomizedClass = false;
+		//모드: 어나더 캐릭터 (열려 있지 않은 영웅이면 기본으로)
+		boolean anotherOk = com.shatteredpixel.shatteredpixeldungeon.AnotherMode.available(cl);
+		if (!anotherOk) com.shatteredpixel.shatteredpixeldungeon.AnotherMode.selected = false;
+		boolean another = com.shatteredpixel.shatteredpixeldungeon.AnotherMode.selected;
+		String clTitle = another ? com.shatteredpixel.shatteredpixeldungeon.AnotherMode.title(cl) : cl.title();
+		String clShort = another ? com.shatteredpixel.shatteredpixeldungeon.AnotherMode.shortDesc(cl) : cl.shortDesc();
 
 		try {
 			//loading these big jpgs fails sometimes, so we have a catch for it
@@ -455,17 +477,18 @@ public class HeroSelectScene extends PixelScene {
 		}
 		background.visible = true;
 		background.hardlight(1.5f,1.5f,1.5f);
+		if (another) background.hardlight(1.6f,1.25f,1.75f);   //어나더는 보랏빛으로 (전용 그림이 오기 전까지)
 
 		float leftPortion = Math.max(100, (Camera.main.width - insets.left - insets.right)/3f);
 
 		if (landscape()) {
 
-			heroName.text(Messages.titleCase(cl.title()));
+			heroName.text(Messages.titleCase(clTitle));
 			heroName.hardlight(Window.TITLE_COLOR);
 			heroName.setPos(insets.left + (leftPortion - heroName.width() - 20)/2f, heroName.top());
 			align(heroName);
 
-			heroDesc.text(cl.shortDesc());
+			heroDesc.text(clShort);
 			heroDesc.maxWidth(80);
 			heroDesc.setPos(insets.left +(leftPortion - heroDesc.width())/2f, heroName.bottom() + 5);
 			align(heroDesc);
@@ -484,13 +507,17 @@ public class HeroSelectScene extends PixelScene {
 			infoButton.setPos(heroName.right(), heroName.top() + (heroName.height() - infoButton.height())/2f);
 			align(infoButton);
 
+			anotherBtn.visible = anotherBtn.active = anotherOk;
+			anotherBtn.setPos(insets.left + (leftPortion - anotherBtn.width())/2f, heroDesc.bottom() + 3);
+			align(anotherBtn);
+
 			btnOptions.visible = btnOptions.active = !SPDSettings.intro();
 
 		} else {
 			title.visible = false;
 
 			startBtn.visible = startBtn.active = true;
-			startBtn.text(Messages.titleCase(cl.title()));
+			startBtn.text(Messages.titleCase(clTitle));
 			startBtn.setSize(startBtn.reqWidth() + 8, 21);
 
 			startBtn.setPos((Camera.main.width - startBtn.width())/2f, (Camera.main.height - insets.bottom - heroBarHeight + 2 - startBtn.height()));
@@ -499,11 +526,19 @@ public class HeroSelectScene extends PixelScene {
 			infoButton.visible = infoButton.active = true;
 			infoButton.setPos(startBtn.right(), startBtn.top());
 
+			anotherBtn.visible = anotherBtn.active = anotherOk;
+			anotherBtn.setPos(infoButton.right() + 2, startBtn.top());
+			align(anotherBtn);
+
 			btnOptions.visible = btnOptions.active = !SPDSettings.intro();
 			btnOptions.setPos(startBtn.left()-btnOptions.width(), startBtn.top());
 
 			optionsPane.setPos(heroBtns.get(0).left(), startBtn.top() - optionsPane.height() - 2);
 			align(optionsPane);
+		}
+
+		if (anotherOk){
+			anotherBtn.textColor(another ? 0xFFD45A : 0xCCCCCC);
 		}
 
 		updateOptionsColor();
@@ -553,6 +588,8 @@ public class HeroSelectScene extends PixelScene {
 		btnOptions.icon().alpha(alpha);
 		infoButton.enable(alpha != 0);
 		infoButton.icon().alpha(alpha);
+		anotherBtn.enable(anotherBtn.visible && alpha != 0);
+		anotherBtn.alpha(alpha);
 
 		if (landscape()){
 

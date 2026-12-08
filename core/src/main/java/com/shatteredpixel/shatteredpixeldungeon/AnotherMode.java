@@ -1,0 +1,85 @@
+/*
+ * Shattered Pixel Dungeon 모드: 어나더 캐릭터
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ */
+
+package com.shatteredpixel.shatteredpixeldungeon;
+
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.LuckyChips;
+import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
+import com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroClass;
+import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
+import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
+
+//어나더 캐릭터: 기본 캐릭터로 한 번 클리어하면(옌더의 부적을 들고 끝내면) 열리는 또 다른 모습.
+//영웅 선택 화면에서 기본 캐릭터와 바꿔 고를 수 있음. 지금 있는 것: 도박사 ↔ 마스터
+// - 해금은 기기 설정에 저장 (영웅별 "another_<영웅>")
+// - 고른 판은 영웅에 another로 저장
+public class AnotherMode {
+
+	//영웅 선택 화면에서 어나더를 골랐는지
+	public static boolean selected = false;
+
+	//어나더 모습이 만들어져 있는 영웅
+	public static boolean supported( HeroClass cls ){
+		return cls == HeroClass.GAMBLER;
+	}
+
+	private static String key( HeroClass cls ){
+		return "another_" + cls.name().toLowerCase();
+	}
+
+	public static boolean unlocked( HeroClass cls ){
+		return cls != null && SPDSettings.getBoolean( key( cls ), false );
+	}
+
+	public static void unlock( HeroClass cls ){
+		if (cls == null || unlocked( cls )) return;
+		SPDSettings.put( key( cls ), true );
+	}
+
+	//영웅 선택 화면에서 고를 수 있는지
+	public static boolean available( HeroClass cls ){
+		return supported( cls ) && unlocked( cls );
+	}
+
+	public static String title( HeroClass cls ){
+		return Messages.get( AnotherMode.class, cls.name().toLowerCase() + "_title" );
+	}
+
+	public static String shortDesc( HeroClass cls ){
+		return Messages.get( AnotherMode.class, cls.name().toLowerCase() + "_short" );
+	}
+
+	public static String unlockedText( HeroClass cls ){
+		return Messages.get( AnotherMode.class, "unlocked", cls.title(), title( cls ) );
+	}
+
+	public static boolean isMaster( Hero hero ){
+		return hero != null && hero.another && hero.heroClass == HeroClass.GAMBLER;
+	}
+
+	//새 판을 시작할 때 (Dungeon.init, 영웅이 만들어진 뒤)
+	public static void onGameStart( Hero hero ){
+		hero.another = selected && available( hero.heroClass );
+		if (isMaster( hero )){
+			//마스터: 뽑기를 처음부터 가지고 시작
+			Buff.affect( hero, LuckyChips.class ).welcomeMaster();
+		}
+	}
+
+	//클리어 (Dungeon.win): 기본 캐릭터로 클리어하면 그 영웅의 어나더가 열림
+	public static void onWin( Hero hero ){
+		if (hero == null || hero.another) return;
+		boolean was = unlocked( hero.heroClass );
+		unlock( hero.heroClass );
+		if (!was && supported( hero.heroClass )){
+			GLog.p( unlockedText( hero.heroClass ) );
+		}
+	}
+}

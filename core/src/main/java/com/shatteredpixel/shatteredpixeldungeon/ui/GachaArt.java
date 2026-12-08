@@ -14,7 +14,7 @@ import com.watabou.noosa.Image;
 
 //gacha.png 배치 (256x512)
 // (0,0)~ 배너 그림 160x80 다섯 장을 Gacha.Banner 순서대로 세로로
-//        (로열 카지노 · 골동품 경매 · 행운의 테이블 · 황금 룰렛 · VIP 라운지)
+//        (로열 카지노 · 골동품 경매 · 행운의 테이블 · 폭풍의 성 · 스팀펑크 공방)
 // (160,0) 카드 뒷면, (182,0)/(204,0)/(226,0) 3·4·5성 카드 앞면 (22x30)
 // (160,30) 카드 뒤 후광 30x38 (흰색, 별 색으로 물들임)
 // (190,30) 큰 별 7x7 (5·4·3성), (190,37) 작은 별 5x5 (5·4·3성)
@@ -22,6 +22,7 @@ import com.watabou.noosa.Image;
 // (190,44) 쪽 점 (꺼짐 3x3, 켜짐 5x3)
 // (160,68) 배너 이름표 리본 46x10 다섯 장 (배너 순서)
 // (206,68) 둥근 후광 50x50 (흰색)
+// (160,120) 6성 카드 앞면 22x30, (182,120) 6성 큰 별 7x7, (189,120) 6성 작은 별 5x5 (어나더 캐릭터 마스터)
 public class GachaArt {
 
 	public static final int ART_W = 160;
@@ -41,6 +42,7 @@ public class GachaArt {
 	}
 
 	public static Image cardFace( int stars ){
+		if (stars >= 6) return new Image( Assets.Interfaces.GACHA, 160, 120, CARD_W, CARD_H );
 		int s = Math.max( 3, Math.min( 5, stars ) );
 		return new Image( Assets.Interfaces.GACHA, 182 + (s - 3) * CARD_W, 0, CARD_W, CARD_H );
 	}
@@ -50,6 +52,10 @@ public class GachaArt {
 	}
 
 	public static Image star( int stars, boolean big ){
+		if (stars >= 6){
+			if (big) return new Image( Assets.Interfaces.GACHA, 182, 120, 7, 7 );
+			else     return new Image( Assets.Interfaces.GACHA, 189, 120, 5, 5 );
+		}
 		int s = Math.max( 3, Math.min( 5, stars ) );
 		if (big) return new Image( Assets.Interfaces.GACHA, 190 + (5 - s) * 7, 30, 7, 7 );
 		else     return new Image( Assets.Interfaces.GACHA, 190 + (5 - s) * 5, 37, 5, 5 );

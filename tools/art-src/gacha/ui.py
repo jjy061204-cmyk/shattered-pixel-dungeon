@@ -600,6 +600,41 @@ def card_face(stars):
             cv.put(x, y, hexc('#d8b0ff'))
     return cv.im
 
+RAINBOW = ['#ff5a6a', '#ffa84a', '#ffe85a', '#6ae07a', '#5ab4ff', '#a07aff', '#ff6ad8']
+
+def card_face6():
+    """6성 카드 (어나더 캐릭터 마스터): 무지갯빛 테두리, 별 띠는 밤하늘빛, 네 모서리에 흰 반짝임"""
+    def body(x, y):
+        if y >= 21: return hexc('#1a1030')
+        return hexc('#fdf8f0') if y < 11 else hexc('#f4ecdc')
+    cv = card_base(hexc('#ffffff'), hexc('#ffffff'), body)
+    # 테두리 두 줄을 둘레를 따라 무지개로
+    per = 2 * (CW + CH)
+    for y in range(CH):
+        for x in range(CW):
+            b1 = x in (1, CW-2) or y in (1, CH-2)
+            b2 = x in (2, CW-3) or y in (2, CH-3)
+            if not (b1 or b2) or x < 1 or y < 1 or x > CW-2 or y > CH-2: continue
+            if (x in (0, CW-1)) and (y in (0, CH-1)): continue
+            t = ((x + y) / float(CW + CH)) * len(RAINBOW)
+            c = hexc(RAINBOW[int(t) % len(RAINBOW)])
+            cv.put(x, y, c if b1 else mix(c, hexc('#3a2050'), 0.45))
+    for x in range(3, CW-3): cv.put(x, 20, hexc('#6a4aa8'))
+    for (x, y) in [(3, 3), (CW-4, 3), (4, 3), (3, 4), (CW-5, 3), (CW-4, 4), (3, 18), (CW-4, 18)]:
+        cv.put(x, y, hexc('#ffffff'))
+    return cv.im
+
+def star6(rows):
+    """6성 별: 위에서 아래로 무지갯빛"""
+    h = len(rows); w = len(rows[0])
+    cv = Canvas(w, h)
+    for y, r in enumerate(rows):
+        for x, ch in enumerate(r):
+            if ch == 'X':
+                c = hexc(RAINBOW[min(len(RAINBOW)-1, int(y / float(h) * len(RAINBOW)))])
+                cv.put(x, y, hexc('#ffffff') if (y <= h//2 and x == w//2) else c)
+    return cv.im
+
 def card_glow():
     cv = Canvas(30, 38)
     for y in range(38):
@@ -707,6 +742,10 @@ def build_sheet():
     sh.alpha_composite(ribbon(hexc('#6a88d8'), hexc('#44589e'), hexc('#28346a')), (160, 98))   # 폭풍의 성: 먹구름 남색
     sh.alpha_composite(ribbon(hexc('#e8944a'), hexc('#b45c2c'), hexc('#6c3418')), (160, 108))  # 스팀펑크: 구리
     sh.alpha_composite(halo(), (206, 68))
+    # 6성 (어나더 캐릭터 마스터): 카드 앞면 · 큰 별 · 작은 별
+    sh.alpha_composite(card_face6(), (160, 120))
+    sh.alpha_composite(star6(STAR7), (182, 120))
+    sh.alpha_composite(star6(STAR5), (189, 120))
     return sh
 
 if __name__ == '__main__':

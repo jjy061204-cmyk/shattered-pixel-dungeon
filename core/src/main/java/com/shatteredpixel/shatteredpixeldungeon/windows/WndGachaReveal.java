@@ -165,7 +165,7 @@ public class WndGachaReveal extends Window {
 		for (Card c : cards){
 			if (!c.revealed){
 				c.revealNow( false );
-				if (c.res.stars == 5) five = true;
+				if (c.res.stars >= 5) five = true;
 			}
 		}
 		if (five) bigReveal();
@@ -186,7 +186,7 @@ public class WndGachaReveal extends Window {
 		while (next < cards.size() && time >= nextAt){
 			Card c = cards.get( next );
 			c.start();
-			nextAt = time + (c.res.stars == 5 ? 0.95f : 0.13f);
+			nextAt = time + (c.res.stars >= 5 ? (c.res.stars == 6 ? 1.3f : 0.95f) : 0.13f);
 			next++;
 		}
 
@@ -281,19 +281,21 @@ public class WndGachaReveal extends Window {
 			icon.x = cx - icon.width / 2f;
 			icon.y = cy - 3 * k - icon.height / 2f;
 			float sw = 5 * k;
-			float total = stars.size() * sw - (stars.size() - 1) * k;
+			//6성은 별이 많아 더 겹쳐 놓음 (카드 너비 안에 들게)
+			float ov = stars.size() >= 6 ? 2 * k : k;
+			float total = stars.size() * sw - (stars.size() - 1) * ov;
 			float sx = cx - total / 2f;
 			for (Image s : stars){
 				s.x = sx;
 				s.y = cy + 8 * k;
-				sx += sw - k;
+				sx += sw - ov;
 			}
 		}
 
 		void start(){
 			if (shimmer >= 0 || t >= 0 || revealed) return;
-			if (res.stars == 5){
-				shimmer = 0.6f;
+			if (res.stars >= 5){
+				shimmer = res.stars == 6 ? 1.0f : 0.6f;
 				Sample.INSTANCE.play( Assets.Sounds.CHARGEUP, 0.8f, 1.2f );
 			} else {
 				t = 0;
@@ -306,7 +308,7 @@ public class WndGachaReveal extends Window {
 			face.visible = true;
 			icon.visible = true;
 			if (sound){
-				if (res.stars == 5)      bigReveal();
+				if (res.stars >= 5)      bigReveal();
 				else if (res.stars == 4) Sample.INSTANCE.play( Assets.Sounds.CHARMS, 0.9f, 1.15f );
 				else                     Sample.INSTANCE.play( Assets.Sounds.CLICK, 0.6f, 1.25f );
 			}

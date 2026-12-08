@@ -85,6 +85,17 @@ public class Gacha {
 	public static final int PITY_4 = 10;
 	public static final int PITY_5 = 50;
 
+	//어나더 캐릭터 마스터: 적 한 마리마다 칩 1개 대신 확률이 낮음
+	// 6성 0.1% · 5성 0.5% · 4성 14.3% · 3성 85.1%, 5성 천장 160회 (6성은 천장 없음)
+	public static final float MASTER_RATE_6 = 0.001f;
+	public static final float MASTER_RATE_5 = 0.005f;
+	public static final float MASTER_RATE_4 = 0.143f;
+	public static final int PITY_5_MASTER = 160;
+
+	public static boolean master(){
+		return com.shatteredpixel.shatteredpixeldungeon.AnotherMode.isMaster( Dungeon.hero );
+	}
+
 	//3성 안에서의 비율 (물약 · 주문서 · 음식 · 버프 아이템)
 	public static final float[] THREE_SPLIT = { 30, 30, 20, 20 };
 	//4성 일반 장비의 비율 (무기 · 갑옷 · 완드 · 반지)
@@ -245,19 +256,31 @@ public class Gacha {
 	//한 번 뽑기 (천장·반반 상태는 칩 버프에 남음)
 	public static Result roll( LuckyChips st, Banner b ){
 		int stars;
-		if (st.pity5 + 1 >= pity5Cap()) {
+		boolean m = master();
+		float r6 = m ? MASTER_RATE_6 : 0f;
+		float r5 = m ? MASTER_RATE_5 : RATE_5;
+		float r4 = m ? MASTER_RATE_4 : RATE_4;
+		float r = Random.Float();
+		if (r < r6) {
+			stars = 6;
+		} else if (st.pity5 + 1 >= pity5Cap()) {
 			stars = 5;
 		} else {
-			float r = Random.Float();
-			if (r < RATE_5)                                         stars = 5;
-			else if (r < RATE_5 + RATE_4 || st.pity4 + 1 >= PITY_4) stars = 4;
-			else                                                    stars = 3;
+			if (r < r6 + r5)                                         stars = 5;
+			else if (r < r6 + r5 + r4 || st.pity4 + 1 >= PITY_4)    stars = 4;
+			else                                                     stars = 3;
 		}
 
 		Result res = new Result();
 		res.stars = stars;
 		res.banner = b;
-		if (stars == 5){
+		if (stars == 6){
+			//6성은 5성 천장과 따로 셈 (4성 보장만 채움)
+			st.pity5++;
+			st.pity4 = 0;
+			res.featured = true;
+			res.item = sixStar( b );
+		} else if (stars == 5){
 			st.pity5 = 0;
 			st.pity4 = 0;
 			res.item = fiveStar( st, b, res );
@@ -271,6 +294,30 @@ public class Gacha {
 			res.item = threeStar( b );
 		}
 		return res;
+	}
+
+	//6성 (마스터 전용): 그 배너의 픽업을 크게 강화한 것
+	// 테마 배너 = 픽업 장비 +4~5 / 골동품 경매 = 픽업 유물 +8~9 / 통상 = 모든 테마 5성 장비 중 하나 +4~5
+	public static final int SIX_GEAR_MIN = 4;
+	public static final int SIX_RELIC_MIN = 8;
+
+	private static Item sixStar( Banner b ){
+		Item it;
+		if (b.theme != null){
+			it = make( featuredGear( b ) );
+		} else if (b == Banner.AUCTION && featuredArtifact() != null){
+			Artifact a = (Artifact) make( featuredArtifact() );
+			a.transferUpgrade( SIX_RELIC_MIN + Random.Int( 2 ) );
+			return clean( a );
+		} else {
+			it = make( Random.element( FIVE_GEAR ) );
+		}
+		if (it instanceof Artifact){
+			((Artifact) it).transferUpgrade( SIX_RELIC_MIN + Random.Int( 2 ) );
+		} else {
+			it.level( SIX_GEAR_MIN + Random.Int( 2 ) );
+		}
+		return clean( it );
 	}
 
 	private static Item fiveStar( LuckyChips st, Banner b, Result res ){
@@ -400,6 +447,7 @@ public class Gacha {
 	//별 색 (3성 파랑, 4성 보라, 5성 금색)
 	public static int starColor( int stars ){
 		switch (stars){
+			case 6: return 0xFF6AD8;
 			case 5: return 0xFFD45A;
 			case 4: return 0xC88CFF;
 			default: return 0x7CC4FF;

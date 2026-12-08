@@ -81,10 +81,16 @@ public class LuckyChips extends Buff implements ActionIndicator.Action {
 	// ---- 특성 ----
 
 	public static int killsPerChip( Hero hero ){
+		//마스터: 적 한 마리마다 칩 1개
+		if (com.shatteredpixel.shatteredpixeldungeon.AnotherMode.isMaster( hero )) return 1;
 		return KILLS_PER_CHIP - (hero == null ? 0 : hero.pointsInTalent( Talent.REGULAR_CUSTOMER ));
 	}
 
 	public static int pity5Cap( Hero hero ){
+		//마스터: 확률이 낮은 대신 칩이 많으므로 천장이 높음 (카드 카운팅은 10회씩)
+		if (com.shatteredpixel.shatteredpixeldungeon.AnotherMode.isMaster( hero )){
+			return Gacha.PITY_5_MASTER - 10 * hero.pointsInTalent( Talent.CARD_COUNTING );
+		}
 		return Gacha.PITY_5 - 5 * (hero == null ? 0 : hero.pointsInTalent( Talent.CARD_COUNTING ));
 	}
 
@@ -95,7 +101,8 @@ public class LuckyChips extends Buff implements ActionIndicator.Action {
 	// ---- 칩 얻기 ----
 
 	private static boolean isDealer( Hero hero ){
-		return hero != null && hero.isAlive() && hero.subClass == HeroSubClass.FATE_DEALER;
+		return hero != null && hero.isAlive()
+				&& (hero.subClass == HeroSubClass.FATE_DEALER || com.shatteredpixel.shatteredpixeldungeon.AnotherMode.isMaster( hero ));
 	}
 
 	public static boolean isChampion( Mob m ){
@@ -163,6 +170,15 @@ public class LuckyChips extends Buff implements ActionIndicator.Action {
 		}
 	}
 
+	//마스터: 처음부터 뽑기를 가지고 시작 (시작 칩 10개, 한 번만)
+	public void welcomeMaster(){
+		if (!welcomed){
+			welcomed = true;
+			chips += WELCOME_CHIPS;
+		}
+		refreshButton();
+	}
+
 	//전직 기념 칩 (한 번만)
 	public void welcome(){
 		if (!welcomed){
@@ -210,8 +226,8 @@ public class LuckyChips extends Buff implements ActionIndicator.Action {
 				r.dropped = true;
 			}
 			if (r.stars >= 4){
-				String msg = Messages.get( this, r.stars == 5 ? "got_5" : "got_4", it.title() );
-				if (r.stars == 5) GLog.p( msg ); else GLog.i( msg );
+				String msg = Messages.get( this, r.stars == 6 ? "got_6" : (r.stars == 5 ? "got_5" : "got_4"), it.title() );
+				if (r.stars >= 5) GLog.p( msg ); else GLog.i( msg );
 			}
 		}
 		int threes = 0;
@@ -252,7 +268,8 @@ public class LuckyChips extends Buff implements ActionIndicator.Action {
 
 	private boolean wantsButton(){
 		return target instanceof Hero && target == Dungeon.hero && target.isAlive()
-				&& ((Hero) target).subClass == HeroSubClass.FATE_DEALER;
+				&& (((Hero) target).subClass == HeroSubClass.FATE_DEALER
+					|| com.shatteredpixel.shatteredpixeldungeon.AnotherMode.isMaster( (Hero) target ));
 	}
 
 	public void refreshButton(){

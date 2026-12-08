@@ -324,6 +324,7 @@ public class Hero extends Char {
 	}
 
 	private static final String CLASS       = "class";
+	private static final String ANOTHER     = "another";
 	private static final String SUBCLASS    = "subClass";
 	private static final String ABILITY     = "armorAbility";
 
@@ -341,6 +342,7 @@ public class Hero extends Char {
 		super.storeInBundle( bundle );
 
 		bundle.put( CLASS, heroClass );
+		bundle.put( ANOTHER, another );
 		bundle.put( SUBCLASS, subClass );
 		bundle.put( ABILITY, armorAbility );
 		Talent.storeTalentsInBundle( bundle, this );
@@ -370,6 +372,7 @@ public class Hero extends Char {
 		super.restoreFromBundle( bundle );
 
 		heroClass = bundle.getEnum( CLASS, HeroClass.class );
+		another = bundle.getBoolean( ANOTHER );
 		subClass = bundle.getEnum( SUBCLASS, HeroSubClass.class );
 		armorAbility = (ArmorAbility)bundle.get( ABILITY );
 		Talent.restoreTalentsFromBundle( bundle, this );
@@ -461,7 +464,14 @@ public class Hero extends Char {
 		return bonus;
 	}
 	
+	//모드: 어나더 캐릭터인지 (도박사 ↔ 마스터 등)
+	public boolean another = false;
+
 	public String className() {
+		if ((subClass == null || subClass == HeroSubClass.NONE) && another
+				&& com.shatteredpixel.shatteredpixeldungeon.AnotherMode.supported( heroClass )){
+			return com.shatteredpixel.shatteredpixeldungeon.AnotherMode.title( heroClass );
+		}
 		return subClass == null || subClass == HeroSubClass.NONE ? heroClass.title() : subClass.title();
 	}
 

@@ -301,6 +301,7 @@ public class Dungeon {
 		Badges.reset();
 		
 		GamesInProgress.selectedClass.initHero( hero );
+		AnotherMode.onGameStart( hero );   //모드: 어나더 캐릭터
 	}
 
 	public static boolean isChallenged( int mask ) {
@@ -965,6 +966,8 @@ public class Dungeon {
 		Statistics.gameWon = true;
 
 		hero.belongings.identify();
+
+		AnotherMode.onWin( hero );   //모드: 기본 캐릭터로 클리어하면 어나더 해금
 
 		Rankings.INSTANCE.submit( true, cause );
 	}

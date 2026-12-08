@@ -38,6 +38,7 @@ public class DevRemote extends Item {
 	public static final String AC_TRAVEL = "TRAVEL";
 	public static final String AC_SUMMONER = "SUMMONER";   //예전 저장: 소환 기기가 없으면 받기
 	public static final String AC_LEVEL = "LEVEL";
+	public static final String AC_ANOTHER = "ANOTHER";   //어나더 캐릭터 해금 (클리어한 것으로 침)
 
 	{
 		image = ItemSpriteSheet.DEV_REMOTE;
@@ -51,6 +52,8 @@ public class DevRemote extends Item {
 		ArrayList<String> actions = super.actions( hero );
 		actions.add( AC_TRAVEL );
 		actions.add( AC_LEVEL );
+		if (com.shatteredpixel.shatteredpixeldungeon.AnotherMode.supported( hero.heroClass )
+				&& !com.shatteredpixel.shatteredpixeldungeon.AnotherMode.unlocked( hero.heroClass )) actions.add( AC_ANOTHER );
 		if (hero.belongings.getItem( DevSummoner.class ) == null) actions.add( AC_SUMMONER );
 		return actions;
 	}
@@ -69,6 +72,9 @@ public class DevRemote extends Item {
 			}
 		} else if (action.equals( AC_LEVEL )){
 			chooseLevel();
+		} else if (action.equals( AC_ANOTHER )){
+			com.shatteredpixel.shatteredpixeldungeon.AnotherMode.unlock( hero.heroClass );
+			GLog.p( com.shatteredpixel.shatteredpixeldungeon.AnotherMode.unlockedText( hero.heroClass ) );
 		}
 	}
 

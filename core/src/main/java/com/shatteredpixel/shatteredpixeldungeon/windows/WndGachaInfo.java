@@ -82,7 +82,7 @@ public class WndGachaInfo extends Window {
 
 		//확률과 천장
 		y = header( c, Messages.get( this, "h_rates" ), 0xFFFFFF, y );
-		y = text( c, Messages.get( this, "rates", LuckyChips.pity5Cap( Dungeon.hero ) ), y );
+		y = text( c, Messages.get( this, Gacha.master() ? "rates_master" : "rates", LuckyChips.pity5Cap( Dungeon.hero ) ), y );
 
 		//배너 규칙
 		y = header( c, Messages.get( this, "h_banner" ), 0xFFFFFF, y );
@@ -107,6 +107,12 @@ public class WndGachaInfo extends Window {
 		}
 
 		//5성
+		//어나더 캐릭터 마스터: 6성
+		if (Gacha.master()){
+			y = header( c, Messages.get( this, "h_six" ), Gacha.starColor( 6 ), y, 6 );
+			y = text( c, Messages.get( this, "six_" + (banner.theme != null ? "theme" : banner.name().toLowerCase()),
+					Gacha.SIX_GEAR_MIN, Gacha.SIX_GEAR_MIN + 1, Gacha.SIX_RELIC_MIN, Gacha.SIX_RELIC_MIN + 1 ), y );
+		}
 		y = header( c, Messages.get( this, "h_five" ), Gacha.starColor( 5 ), y, 5 );
 		//유물 배너는 유물이 남아 있는 동안 5성이 모두 유물 (유물은 이 배너에서만 나옴)
 		boolean relicOnly = banner == Gacha.Banner.AUCTION && Gacha.featuredArtifact() != null;
