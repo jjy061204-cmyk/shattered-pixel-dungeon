@@ -377,15 +377,15 @@ public class WndGacha extends Window {
 		}
 
 		private void build(){
-			art = GachaArt.banner( banner.ordinal(), viewW );
+			art = GachaArt.banner( banner.art(), viewW );
 			add( art );
 
 			halo = GachaArt.halo();
 			switch (banner){
 				case AUCTION: halo.hardlight( 0x9CF0FF ); break;
-				case STORM:   halo.hardlight( 0xA8C8FF ); break;
-				case STEAM:   halo.hardlight( 0xFFC890 ); break;
-				default:      halo.hardlight( 0xFFE08A ); break;
+				case STORM:   halo.hardlight( Gacha.master() ? 0xFF8090 : 0xA8C8FF ); break;
+				case STEAM:   halo.hardlight( Gacha.master() ? 0x90F0E0 : 0xFFC890 ); break;
+				default:      halo.hardlight( Gacha.master() && banner == Gacha.Banner.CASINO ? 0xD8B0FF : 0xFFE08A ); break;
 			}
 			halo.alpha( 0.55f );
 			halo.origin.set( halo.width / 2f, halo.height / 2f );
@@ -396,7 +396,7 @@ public class WndGacha extends Window {
 			shade.alpha( 0.35f );
 			add( shade );
 
-			ribbon = GachaArt.ribbon( banner.ordinal() );
+			ribbon = GachaArt.ribbon( banner.art() );
 			add( ribbon );
 			tag = PixelScene.renderTextBlock( banner.tag(), 6 );
 			tag.hardlight( 0xFFFFFF );

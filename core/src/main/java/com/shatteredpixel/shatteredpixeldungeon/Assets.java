@@ -31,7 +31,8 @@ public class Assets {
 		public static final String TEXT_ICONS   = "effects/text_icons.png";
 		public static final String RIFT_SLASH   = "effects/rift_slash.png";
 		public static final String SWORD_SLASH  = "effects/sword_slash.png";
-		public static final String AURORA_SLASH = "effects/aurora_slash.png";   //모드: 에테르 기사의 오로라 참격
+		public static final String AURORA_SLASH = "effects/aurora_slash.png";
+		public static final String CRYSTAL_MOTES = "effects/crystal_motes.png"; //모드: 어나더 마스터 장비의 자수정·붉은 결정 조각   //모드: 에테르 기사의 오로라 참격
 	}
 
 	public static class Environment {

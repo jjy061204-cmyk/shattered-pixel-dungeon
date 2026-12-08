@@ -22,6 +22,7 @@ import com.watabou.noosa.Image;
 // (190,44) 쪽 점 (꺼짐 3x3, 켜짐 5x3)
 // (160,68) 배너 이름표 리본 46x10 다섯 장 (배너 순서)
 // (206,68) 둥근 후광 50x50 (흰색)
+// (0,400)(0,480)(0,560) 어나더 마스터 전용 배너 3장(엔드리스 카지노·적뢰의 성·고대 기술 공방), (160,152~172) 그 이름표 리본
 // (160,120) 6성 카드 앞면 22x30, (182,120) 6성 큰 별 7x7, (189,120) 6성 작은 별 5x5 (어나더 캐릭터 마스터)
 public class GachaArt {
 
@@ -75,6 +76,8 @@ public class GachaArt {
 	}
 
 	public static Image ribbon( int idx ){
+		//5~7: 어나더 마스터 전용 테마 배너의 이름표
+		if (idx >= 5) return new Image( Assets.Interfaces.GACHA, 160, 152 + (idx - 5) * 10, 46, 10 );
 		return new Image( Assets.Interfaces.GACHA, 160, 68 + idx * 10, 46, 10 );
 	}
 

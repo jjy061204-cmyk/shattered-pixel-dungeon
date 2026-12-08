@@ -216,8 +216,27 @@ public class Gacha {
 				Math.round( BREAK_POWER * 100 * (n - 1) ), Math.round( BREAK_LUCK * 100 * (n - 1) ) );
 	}
 
+	//마스터의 장비는 색이 일렁이는 대신 결정 조각이 떠오름 (masterEmitter)
 	public static ItemSprite.Glowing glow( Item it, ItemSprite.Glowing normal ){
-		return it != null && it.masterForged ? MASTER_GLOW : normal;
+		return it != null && it.masterForged ? null : normal;
+	}
+
+	public static Theme themeOf( Class<?> cls ){
+		for (Theme t : Theme.values()){
+			for (Class<?> c : t.four) if (c == cls) return t;
+			for (Class<?> c : t.five) if (c == cls) return t;
+		}
+		return null;
+	}
+
+	//마스터의 장비 둘레의 반투명한 결정 조각: 적뢰의 성은 붉은빛, 나머지는 자수정
+	public static com.watabou.noosa.particles.Emitter masterEmitter( Item it ){
+		com.watabou.noosa.particles.Emitter e = new com.watabou.noosa.particles.Emitter();
+		e.fillTarget = true;
+		e.pour( themeOf( it.getClass() ) == Theme.STORM
+				? com.shatteredpixel.shatteredpixeldungeon.effects.particles.CrystalMote.RED_FACTORY
+				: com.shatteredpixel.shatteredpixeldungeon.effects.particles.CrystalMote.AMETHYST_FACTORY, 0.35f );
+		return e;
 	}
 
 	public static boolean master(){
@@ -251,7 +270,8 @@ public class Gacha {
 		}
 
 		public String title(){
-			return Messages.get( Gacha.class, "theme_" + name().toLowerCase() );
+			//어나더 마스터: 엔드리스 카지노 · 적뢰의 성 · 고대 기술 공방
+			return Messages.get( Gacha.class, (master() ? "mtheme_" : "theme_") + name().toLowerCase() );
 		}
 	}
 
@@ -272,7 +292,15 @@ public class Gacha {
 		}
 
 		public String title(){
+			//어나더 마스터의 테마 배너는 이름이 다름
+			if (theme != null && master()) return Messages.get( Gacha.class, "mbanner_" + name().toLowerCase() );
 			return Messages.get( Gacha.class, "banner_" + name().toLowerCase() );
+		}
+
+		//배너 그림·이름표 칸 (어나더 마스터의 테마 배너는 전용 그림: 5·6·7)
+		public int art(){
+			if (theme != null && master()) return 5 + theme.ordinal();
+			return ordinal();
 		}
 
 		public String tag(){

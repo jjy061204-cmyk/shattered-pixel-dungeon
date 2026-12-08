@@ -59,6 +59,16 @@ public class Lightning extends Group {
 		this(Arrays.asList(new Arc(from, to)), callback);
 	}
 	
+	//모드: 번개 빛깔·투명도 (어나더 마스터의 적뢰: 반투명한 붉은 번개)
+	private float alphaMul = 1f;
+
+	public Lightning tint( int color, float alpha ){
+		for (Arc arc : arcs) arc.tint( color );
+		alphaMul = alpha;
+		for (Arc arc : arcs) arc.alpha( alphaMul );
+		return this;
+	}
+
 	public Lightning( List<Arc> arcs, Callback callback ) {
 		
 		super();
@@ -85,7 +95,7 @@ public class Lightning extends Group {
 			
 		} else {
 			
-			float alpha = life / DURATION;
+			float alpha = life / DURATION * alphaMul;
 			
 			for (Arc arc : arcs) {
 				arc.alpha(alpha);
@@ -143,6 +153,11 @@ public class Lightning extends Group {
 
 		public void alpha(float alpha) {
 			arc1.am = arc2.am = alpha;
+		}
+
+		public void tint(int color) {
+			arc1.hardlight(color);
+			arc2.hardlight(color);
 		}
 
 		@Override

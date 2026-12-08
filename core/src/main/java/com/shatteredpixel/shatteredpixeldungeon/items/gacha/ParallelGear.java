@@ -67,7 +67,8 @@ import com.watabou.utils.Random;
 // 무기: proc 맨 앞에서 onHit (super.proc 앞), 갑옷: super.proc 뒤에 onDefend
 public class ParallelGear {
 
-	public static final int VOID = 0xC890FF;   //평행세계 글씨 빛깔
+	public static final int VOID = 0xC890FF;   //글씨 빛깔 (자수정)
+	public static final int RED_BOLT = 0xFF3048;   //적뢰: 반투명한 붉은 번개
 
 	private static boolean boss( Char ch ){
 		return Char.hasProp( ch, Char.Property.BOSS ) || Char.hasProp( ch, Char.Property.MINIBOSS );
@@ -217,7 +218,7 @@ public class ParallelGear {
 					if (Dungeon.level.distance( defender.pos, ch.pos ) > 3) continue;
 					ch.damage( damage, w );
 					if (defender.sprite != null && ch.sprite != null){
-						defender.sprite.parent.addToFront( new Lightning( defender.sprite.center(), ch.sprite.center(), null ) );
+						defender.sprite.parent.addToFront( new Lightning( defender.sprite.center(), ch.sprite.center(), null ).tint( RED_BOLT, 0.65f ) );
 					}
 					Sample.INSTANCE.play( Assets.Sounds.LIGHTNING );
 					break;
@@ -282,7 +283,7 @@ public class ParallelGear {
 
 	private static void bolt( Char ch ){
 		if (ch.sprite != null && ch.sprite.visible){
-			ch.sprite.parent.addToFront( new Lightning( ch.sprite.center().offset( 0, -16 ), ch.sprite.center(), null ) );
+			ch.sprite.parent.addToFront( new Lightning( ch.sprite.center().offset( 0, -16 ), ch.sprite.center(), null ).tint( RED_BOLT, 0.65f ) );
 			ch.sprite.showStatus( 0xFF5050, Messages.get( ParallelGear.class, "red_bolt" ) );
 		}
 		Sample.INSTANCE.play( Assets.Sounds.LIGHTNING );
@@ -320,7 +321,7 @@ public class ParallelGear {
 					if (!foe( defender, ch )) continue;
 					ch.damage( Math.max( 1, dmg ), a );
 					if (ch.sprite != null && defender.sprite != null){
-						defender.sprite.parent.addToFront( new Lightning( defender.sprite.center(), ch.sprite.center(), null ) );
+						defender.sprite.parent.addToFront( new Lightning( defender.sprite.center(), ch.sprite.center(), null ).tint( RED_BOLT, 0.65f ) );
 					}
 				}
 				Sample.INSTANCE.play( Assets.Sounds.LIGHTNING );
