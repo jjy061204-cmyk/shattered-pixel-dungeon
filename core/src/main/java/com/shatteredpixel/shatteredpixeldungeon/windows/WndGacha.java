@@ -452,7 +452,8 @@ public class WndGacha extends Window {
 				}
 				case TABLE: default:
 					//상시 배너: 이번 지역의 장비 픽업 셋을 부채꼴로
-					for (Gacha.Banner g : display){
+					LuckyChips lc = Dungeon.hero == null ? null : Dungeon.hero.buff( LuckyChips.class );
+					for (Gacha.Banner g : (lc != null ? lc.display() : Gacha.Banner.values())){
 						if (g.gearPickup()) list.add( (Item) Reflection.newInstance( Gacha.featuredGear( g ) ) );
 					}
 					break;
