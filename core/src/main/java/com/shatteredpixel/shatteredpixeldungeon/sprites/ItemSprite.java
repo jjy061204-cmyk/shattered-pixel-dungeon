@@ -200,7 +200,10 @@ public class ItemSprite extends MovieClip {
 	}
 
 	public ItemSprite view( Item item ){
-		view(item.image(), item.glowing());
+		//모드: 어나더 마스터의 장비는 반투명한 자수정빛(적뢰의 성은 붉은빛)이 덧씌워짐 — 마법부여처럼 색만
+		Glowing g = item.glowing();
+		if (g == null && item.masterForged) g = com.shatteredpixel.shatteredpixeldungeon.items.gacha.Gacha.masterGlow( item );
+		view(item.image(), g);
 		Emitter emitter = item.emitter();
 		if (emitter != null && parent != null) {
 			emitter.pos( this );

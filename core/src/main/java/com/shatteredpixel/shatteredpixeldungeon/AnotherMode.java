@@ -105,6 +105,27 @@ public class AnotherMode {
 		if (isMaster( hero )){
 			//마스터: 뽑기를 처음부터 가지고 시작
 			Buff.affect( hero, LuckyChips.class ).welcomeMaster();
+			//특성은 마스터 것으로
+			for (java.util.LinkedHashMap<com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent, Integer> tier : hero.talents) tier.clear();
+			com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent.initClassTalents( hero );
+			//도박사의 카드덱·트럼프 덱 대신 망가진 카드덱 ("마스터는 오래전 운명을 져버렸다.")
+			//(게임을 시작하기 전이라 장착 해제 대신 손에서 치우고 충전 버프만 뗌)
+			for (Buff b : hero.buffs()){
+				if (b instanceof com.shatteredpixel.shatteredpixeldungeon.items.artifacts.GamblerDeck.DeckRecharge) b.detach();
+			}
+			for (com.shatteredpixel.shatteredpixeldungeon.items.Item it : new java.util.ArrayList<>( hero.belongings.backpack.items )){
+				if (it instanceof com.shatteredpixel.shatteredpixeldungeon.items.artifacts.GamblerDeck
+						|| it instanceof com.shatteredpixel.shatteredpixeldungeon.items.weapon.TrumpDeck){
+					it.detachAll( hero.belongings.backpack );
+				}
+			}
+			hero.belongings.artifact = null;
+			com.shatteredpixel.shatteredpixeldungeon.items.BrokenDeck deck = new com.shatteredpixel.shatteredpixeldungeon.items.BrokenDeck();
+			deck.identify().collect( hero.belongings.backpack );
+			Dungeon.quickslot.clearSlot( 0 );
+			Dungeon.quickslot.clearSlot( 1 );
+			Dungeon.quickslot.setSlot( 0, deck );
+			Buff.affect( hero, com.shatteredpixel.shatteredpixeldungeon.items.BrokenDeck.Recharge.class );
 		}
 	}
 

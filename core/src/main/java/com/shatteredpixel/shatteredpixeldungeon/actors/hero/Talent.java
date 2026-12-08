@@ -259,6 +259,12 @@ public enum Talent {
 	TOAST(379), RAISE_STAKES(380), SLEIGHT_OF_HAND(381), HOUSE_EDGE(382), SPARE_CARDS(383),
 	//도박사 T3 (올인 · 연승)
 	ALL_IN(384, 3), WINNING_STREAK(385, 3),
+	//모드: 어나더 마스터 T1 (황금 만찬 · 하우스의 눈 · 금 간 아르카나 · 냉정한 응수)
+	GILDED_FEAST(386), HOUSE_EYE(387), CRACKED_ARCANA(388), COLD_COUNTER(389),
+	//마스터 T2 (이계의 공명 · 칩 이자 · 다시 섞기 · 승자의 여유 · 돌파의 비결)
+	OTHERWORLD_RESONANCE(390), CHIP_INTEREST(391), RESHUFFLE(392), WINNERS_GRACE(393), BREAKTHROUGH_ART(394),
+	//마스터 T3 (운명 거부 · 하우스 마스터)
+	DEFY_FATE(395, 3), HOUSE_MASTER(396, 3),
 
 	//모드: 마법 기사 T1
 	ETHER_MEAL(305), WEAPON_SENSE(306), DEFT_HANDS(307), ETHER_VEIL(308),
@@ -693,6 +699,7 @@ public enum Talent {
 		//모드: 도박사 운수 좋은 식사 · 축배
 		com.shatteredpixel.shatteredpixeldungeon.actors.hero.GamblerTalents.onFoodEaten( hero );
 		com.shatteredpixel.shatteredpixeldungeon.actors.hero.GamblerTalents.onFoodEatenToast( hero );
+		com.shatteredpixel.shatteredpixeldungeon.actors.hero.MasterTalents.onFoodEaten( hero );   //모드: 마스터 황금 만찬
 		//모드: 테이머의 나눠 먹는 도시락
 		com.shatteredpixel.shatteredpixeldungeon.actors.mobs.TamerPartner.onFoodEaten( hero );
 		if (hero.hasTalent(ETHER_MEAL)){
@@ -1298,6 +1305,7 @@ public enum Talent {
 	public static int onAttackProc( Hero hero, Char enemy, int dmg ){
 		//모드: 도박사 허세 · 연승
 		dmg = com.shatteredpixel.shatteredpixeldungeon.actors.hero.GamblerTalents.onAttackProc( hero, dmg );
+		com.shatteredpixel.shatteredpixeldungeon.actors.hero.MasterTalents.onAttack( hero, enemy );   //모드: 마스터 냉정한 응수
 
 		//---- 모드: 마법 기사 ----
 		if (!(hero.belongings.attackingWeapon() instanceof MissileWeapon)){
@@ -1447,8 +1455,21 @@ public enum Talent {
 
 	public static final int MAX_TALENT_TIERS = 4;
 
+	//모드: 어나더 캐릭터의 특성 (영웅에서 부를 때는 그 영웅을, 영웅 정보 창에서는 고른 모습을 따름)
+	private static Boolean anotherOverride = null;
+
+	private static boolean another( HeroClass cls ){
+		if (anotherOverride != null) return anotherOverride && com.shatteredpixel.shatteredpixeldungeon.AnotherMode.supported( cls );
+		return com.shatteredpixel.shatteredpixeldungeon.AnotherMode.drawAnother( cls );
+	}
+
 	public static void initClassTalents( Hero hero ){
-		initClassTalents( hero.heroClass, hero.talents, hero.metamorphedTalents );
+		anotherOverride = hero.another;
+		try {
+			initClassTalents( hero.heroClass, hero.talents, hero.metamorphedTalents );
+		} finally {
+			anotherOverride = null;
+		}
 	}
 
 	public static void initClassTalents( HeroClass cls, ArrayList<LinkedHashMap<Talent, Integer>> talents){
@@ -1474,7 +1495,8 @@ public enum Talent {
 				Collections.addAll(tierTalents, CACHED_RATIONS, THIEFS_INTUITION, SUCKER_PUNCH, PROTECTIVE_SHADOWS);
 				break;
 			case GAMBLER:
-				Collections.addAll(tierTalents, LUCKY_MEAL, GAMBLERS_EYE, OPENING_HAND, GAMBLER_BLUFF);
+				if (another( cls )) Collections.addAll(tierTalents, GILDED_FEAST, HOUSE_EYE, CRACKED_ARCANA, COLD_COUNTER);
+				else Collections.addAll(tierTalents, LUCKY_MEAL, GAMBLERS_EYE, OPENING_HAND, GAMBLER_BLUFF);
 				break;
 			case HUNTRESS:
 				Collections.addAll(tierTalents, NATURES_BOUNTY, SURVIVALISTS_INTUITION, FOLLOWUP_STRIKE, NATURES_AID);
@@ -1521,7 +1543,8 @@ public enum Talent {
 				Collections.addAll(tierTalents, MYSTICAL_MEAL, INSCRIBED_STEALTH, WIDE_SEARCH, SILENT_STEPS, ROGUES_FORESIGHT);
 				break;
 			case GAMBLER:
-				Collections.addAll(tierTalents, TOAST, RAISE_STAKES, SLEIGHT_OF_HAND, HOUSE_EDGE, SPARE_CARDS);
+				if (another( cls )) Collections.addAll(tierTalents, OTHERWORLD_RESONANCE, CHIP_INTEREST, RESHUFFLE, WINNERS_GRACE, BREAKTHROUGH_ART);
+				else Collections.addAll(tierTalents, TOAST, RAISE_STAKES, SLEIGHT_OF_HAND, HOUSE_EDGE, SPARE_CARDS);
 				break;
 			case HUNTRESS:
 				Collections.addAll(tierTalents, INVIGORATING_MEAL, LIQUID_NATURE, REJUVENATING_STEPS, HEIGHTENED_SENSES, DURABLE_PROJECTILES);
@@ -1568,7 +1591,8 @@ public enum Talent {
 				Collections.addAll(tierTalents, ENHANCED_RINGS, LIGHT_CLOAK);
 				break;
 			case GAMBLER:
-				Collections.addAll(tierTalents, ALL_IN, WINNING_STREAK);
+				if (another( cls )) Collections.addAll(tierTalents, DEFY_FATE, HOUSE_MASTER);
+				else Collections.addAll(tierTalents, ALL_IN, WINNING_STREAK);
 				break;
 			case HUNTRESS:
 				Collections.addAll(tierTalents, POINT_BLANK, SEER_SHOT);

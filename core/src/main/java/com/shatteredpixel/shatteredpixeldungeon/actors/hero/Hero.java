@@ -1888,6 +1888,8 @@ public class Hero extends Char {
 
 		//모드: 도박사 연승 (피해를 받으면 절반)
 		if (!(src instanceof Hunger)) GamblerTalents.onHeroDamaged( this );
+		//모드: 마스터 냉정한 응수
+		if (!(src instanceof Hunger)) MasterTalents.onHeroDamaged( this );
 
 		if (buff(Challenge.DuelParticipant.class) != null){
 			buff(Challenge.DuelParticipant.class).addDamage(effectiveDamage);
@@ -2412,6 +2414,10 @@ public class Hero extends Char {
 		}
 		//모드: 도박사의 심판 카드
 		if (com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ArcanaBuff.tryRevive( this )){
+			return;
+		}
+		//모드: 마스터 운명 거부
+		if (MasterTalents.defyFate( this )){
 			return;
 		}
 		//모드: 불완전한 생명의 정령이 깃든 갑옷이 남은 힘을 모두 써서 되살림

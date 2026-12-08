@@ -264,6 +264,24 @@ public class GamblerDeck extends Artifact {
 
 	//모드: 이번 카드의 효과 배율 (축배·올인), 카드를 쓰는 동안만 1이 아님
 	public static float effectMult = 1f;
+	//모드: 상태 이상 지속 시간 배율 (마스터의 망가진 카드덱)
+	public static float durMult = 1f;
+
+	private static float dur( float turns ){
+		return durMult == 1f ? turns : Math.max( 1f, turns * durMult );
+	}
+
+	//모드: 마스터의 망가진 카드덱이 적에게 던진 카드 (피해·지속 시간에 mult를 곱함)
+	public void enemyCard( Hero hero, Char t, Card card, Ballistica path, float mult ){
+		effectMult = mult;
+		durMult = mult;
+		try {
+			enemyEffect( hero, t, card, path );
+		} finally {
+			effectMult = 1f;
+			durMult = 1f;
+		}
+	}
 
 	//충전 칸 (특성에서 씀)
 	public int charges(){ return charge; }
@@ -286,20 +304,20 @@ public class GamblerDeck extends Artifact {
 		boolean boss = t.properties().contains( Char.Property.BOSS ) || t.properties().contains( Char.Property.MINIBOSS );
 		switch (card){
 			case FOOL:      //바보: 피해 + 어지러움
-				hurt( hero, t, 1f ); Buff.prolong( t, Vertigo.class, 5f ); break;
+				hurt( hero, t, 1f ); Buff.prolong( t, Vertigo.class, dur( 5f ) ); break;
 			case MAGICIAN:  //마법사: 강한 비전 피해
 				hurt( hero, t, 1.4f ); t.sprite.emitter().burst( Speck.factory( Speck.STAR ), 6 ); break;
 			case HIGH_PRIESTESS: //여사제: 피해 + 둔화
-				hurt( hero, t, 1f ); Buff.prolong( t, Slow.class, 4f ); break;
+				hurt( hero, t, 1f ); Buff.prolong( t, Slow.class, dur( 4f ) ); break;
 			case EMPRESS:   //여황제: 피해 + 덩굴 속박
-				hurt( hero, t, 1f ); Buff.prolong( t, Roots.class, 4f ); CellEmitter.get( t.pos ).burst( Speck.factory( Speck.WOOL ), 4 ); break;
+				hurt( hero, t, 1f ); Buff.prolong( t, Roots.class, dur( 4f ) ); CellEmitter.get( t.pos ).burst( Speck.factory( Speck.WOOL ), 4 ); break;
 			case EMPEROR:   //황제: 피해 + 약화
-				hurt( hero, t, 1f ); Buff.prolong( t, Weakness.class, 10f ); break;
+				hurt( hero, t, 1f ); Buff.prolong( t, Weakness.class, dur( 10f ) ); break;
 			case HIEROPHANT: //교황: 피해 + 저주(명중·회피 하락)
-				hurt( hero, t, 1f ); Buff.prolong( t, Hex.class, 10f ); break;
+				hurt( hero, t, 1f ); Buff.prolong( t, Hex.class, dur( 10f ) ); break;
 			case LOVERS:    //연인: 약한 피해 + 매혹
 				hurt( hero, t, 0.5f );
-				if (t.isAlive()){ Charm c = Buff.affect( t, Charm.class, boss ? 2f : 5f ); c.object = hero.id(); t.sprite.centerEmitter().start( Speck.factory( Speck.HEART ), 0.2f, 4 ); }
+				if (t.isAlive()){ Charm c = Buff.affect( t, Charm.class, dur( boss ? 2f : 5f ) ); c.object = hero.id(); t.sprite.centerEmitter().start( Speck.factory( Speck.HEART ), 0.2f, 4 ); }
 				break;
 			case CHARIOT:   //전차: 피해 + 3칸 밀쳐냄
 				hurt( hero, t, 1f );
@@ -311,7 +329,7 @@ public class GamblerDeck extends Artifact {
 			case STRENGTH:  //힘: 아주 강한 피해
 				hurt( hero, t, 1.6f ); break;
 			case HERMIT:    //은둔자: 피해 + 실명
-				hurt( hero, t, 1f ); Buff.prolong( t, Blindness.class, 5f ); break;
+				hurt( hero, t, 1f ); Buff.prolong( t, Blindness.class, dur( 5f ) ); break;
 			case WHEEL:     //운명의 수레바퀴: 다른 카드 두 장의 효과가 연달아
 				for (int i = 0; i < 2 && t.isAlive(); i++){
 					Card c = randomPlain();
@@ -322,7 +340,7 @@ public class GamblerDeck extends Artifact {
 			case JUSTICE:   //정의: 내가 잃은 생명력이 많을수록 강한 피해 (최대 2배)
 				hurt( hero, t, 1f + (hero.HT - hero.HP) / (float) hero.HT ); break;
 			case HANGED_MAN://매달린 남자: 피해 + 마비 (보스는 짧게)
-				hurt( hero, t, 0.8f ); if (t.isAlive()) Buff.prolong( t, Paralysis.class, boss ? 1f : 3f ); break;
+				hurt( hero, t, 0.8f ); if (t.isAlive()) Buff.prolong( t, Paralysis.class, dur( boss ? 1f : 3f ) ); break;
 			case DEATH:     //죽음: 강한 피해, 보스가 아니고 생명력 20% 아래면 즉사
 				hurt( hero, t, 1.3f );
 				if (t.isAlive() && !boss && t.HP <= t.HT / 5){
@@ -331,10 +349,10 @@ public class GamblerDeck extends Artifact {
 				}
 				break;
 			case TEMPERANCE://절제: 냉기 피해 + 냉기
-				hurt( hero, t, 1f ); if (t.isAlive()) Buff.prolong( t, Chill.class, 5f ); break;
+				hurt( hero, t, 1f ); if (t.isAlive()) Buff.prolong( t, Chill.class, dur( 5f ) ); break;
 			case DEVIL:     //악마: 피해 + 중독 + 불구
 				hurt( hero, t, 0.8f );
-				if (t.isAlive()){ Buff.affect( t, Poison.class ).set( 3 + hero.lvl / 3f ); Buff.prolong( t, Cripple.class, 5f ); }
+				if (t.isAlive()){ Buff.affect( t, Poison.class ).set( dur( 3 + hero.lvl / 3f ) ); Buff.prolong( t, Cripple.class, dur( 5f ) ); }
 				break;
 			case TOWER:     //탑: 번개 피해, 곁의 적에게 튀어 감
 				hurt( hero, t, 1.3f );
@@ -356,11 +374,11 @@ public class GamblerDeck extends Artifact {
 				}
 				break;
 			case MOON:      //달: 피해 + 공포
-				hurt( hero, t, 0.8f ); if (t.isAlive()){ Terror tr = Buff.affect( t, Terror.class, boss ? 2f : 8f ); tr.object = hero.id(); } break;
+				hurt( hero, t, 0.8f ); if (t.isAlive()){ Terror tr = Buff.affect( t, Terror.class, dur( boss ? 2f : 8f ) ); tr.object = hero.id(); } break;
 			case SUN:       //태양: 화염 피해 + 불붙음
 				hurt( hero, t, 1.3f ); if (t.isAlive()) Buff.affect( t, Burning.class ).reignite( t ); break;
 			case JUDGEMENT: //심판: 피해 + 취약 (받는 피해 증가)
-				hurt( hero, t, 1.2f ); if (t.isAlive()) Buff.prolong( t, Vulnerable.class, 8f ); break;
+				hurt( hero, t, 1.2f ); if (t.isAlive()) Buff.prolong( t, Vulnerable.class, dur( 8f ) ); break;
 			case WORLD:     //세계: 대상과 2칸 안의 모든 적에게 피해
 				hurt( hero, t, 1f );
 				for (Mob m : Dungeon.level.mobs.toArray( new Mob[0] )){

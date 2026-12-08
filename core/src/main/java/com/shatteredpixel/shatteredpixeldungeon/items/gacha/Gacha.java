@@ -112,19 +112,30 @@ public class Gacha {
 	//마스터의 변형 장비: 피해·방어 배율, 특수 효과 확률 배율, 빛깔
 	public static final float MASTER_MULT = 1.2f;
 	public static final float MASTER_LUCK = 1.25f;
-	public static final ItemSprite.Glowing MASTER_GLOW = new ItemSprite.Glowing( 0xB98CFF, 1.6f );
+	//어나더 마스터의 장비: 마법부여처럼 색만 덧씌우는 반투명한 빛 (맑은 자수정 / 적뢰의 성은 붉은빛)
+	public static final ItemSprite.Glowing AMETHYST_GLOW = soft( 0xD9AEFF );
+	public static final ItemSprite.Glowing RED_GLOW = soft( 0xFF5466 );
+
+	private static ItemSprite.Glowing soft( int color ){
+		ItemSprite.Glowing g = new ItemSprite.Glowing( color, 1.8f );
+		g.min = 0.06f;
+		g.max = 0.34f;
+		return g;
+	}
 	public static final ItemSprite.Glowing LEGEND_GLOW = new ItemSprite.Glowing( 0xFF6AD8, 1.2f );
 
 	public static float luck( Item it, float chance ){
 		if (it == null) return chance;
-		float m = (it.masterForged ? MASTER_LUCK : 1f) * (1f + BREAK_LUCK * (it.limitBreak - 1));
+		float m = (it.masterForged ? MASTER_LUCK * com.shatteredpixel.shatteredpixeldungeon.actors.hero.MasterTalents.resonance( Dungeon.hero ) : 1f)
+				* (1f + BREAK_LUCK * (it.limitBreak - 1));
 		return Math.min( 1f, chance * m );
 	}
 
 	//피해·방어 배율 (마스터의 변형 +20%, 돌파 단계마다 +5%)
 	public static float powerMult( Item it ){
 		if (it == null) return 1f;
-		return (it.masterForged ? MASTER_MULT : 1f) * (1f + BREAK_POWER * (it.limitBreak - 1));
+		float step = BREAK_POWER + (it.masterForged ? com.shatteredpixel.shatteredpixeldungeon.actors.hero.MasterTalents.breakBonus( Dungeon.hero ) : 0f);
+		return (it.masterForged ? MASTER_MULT : 1f) * (1f + step * (it.limitBreak - 1));
 	}
 
 	// ───── 마스터의 변형 장비 그림 ─────
@@ -216,9 +227,13 @@ public class Gacha {
 				Math.round( BREAK_POWER * 100 * (n - 1) ), Math.round( BREAK_LUCK * 100 * (n - 1) ) );
 	}
 
-	//마스터의 장비는 색이 일렁이는 대신 결정 조각이 떠오름 (masterEmitter)
+	//마스터의 장비: 원래 금빛 대신 반투명한 자수정빛(적뢰의 성은 붉은빛)
 	public static ItemSprite.Glowing glow( Item it, ItemSprite.Glowing normal ){
-		return it != null && it.masterForged ? null : normal;
+		return it != null && it.masterForged ? masterGlow( it ) : normal;
+	}
+
+	public static ItemSprite.Glowing masterGlow( Item it ){
+		return themeOf( it.getClass() ) == Theme.STORM ? RED_GLOW : AMETHYST_GLOW;
 	}
 
 	public static Theme themeOf( Class<?> cls ){
@@ -227,16 +242,6 @@ public class Gacha {
 			for (Class<?> c : t.five) if (c == cls) return t;
 		}
 		return null;
-	}
-
-	//마스터의 장비 둘레의 반투명한 결정 조각: 적뢰의 성은 붉은빛, 나머지는 자수정
-	public static com.watabou.noosa.particles.Emitter masterEmitter( Item it ){
-		com.watabou.noosa.particles.Emitter e = new com.watabou.noosa.particles.Emitter();
-		e.fillTarget = true;
-		e.pour( themeOf( it.getClass() ) == Theme.STORM
-				? com.shatteredpixel.shatteredpixeldungeon.effects.particles.CrystalMote.RED_FACTORY
-				: com.shatteredpixel.shatteredpixeldungeon.effects.particles.CrystalMote.AMETHYST_FACTORY, 0.35f );
-		return e;
 	}
 
 	public static boolean master(){
@@ -420,7 +425,7 @@ public class Gacha {
 	public static Result roll( LuckyChips st, Banner b ){
 		int stars;
 		boolean m = master();
-		float r6 = m ? MASTER_RATE_6 : 0f;
+		float r6 = m ? MASTER_RATE_6 + com.shatteredpixel.shatteredpixeldungeon.actors.hero.MasterTalents.sixBonus( Dungeon.hero ) : 0f;
 		float r5 = m ? MASTER_RATE_5 : RATE_5;
 		float r4 = m ? MASTER_RATE_4 : RATE_4;
 		float r = Random.Float();

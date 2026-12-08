@@ -531,11 +531,7 @@ public class Item implements Bundlable {
 		return null;
 	}
 
-	public Emitter emitter() {
-		//모드: 어나더 마스터의 장비는 반투명한 결정 조각이 떠오름
-		if (masterForged) return com.shatteredpixel.shatteredpixeldungeon.items.gacha.Gacha.masterEmitter( this );
-		return null;
-	}
+	public Emitter emitter() { return null; }
 	
 	public String info() {
 

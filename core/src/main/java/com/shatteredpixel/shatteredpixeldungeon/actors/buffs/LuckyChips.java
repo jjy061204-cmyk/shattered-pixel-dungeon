@@ -89,7 +89,8 @@ public class LuckyChips extends Buff implements ActionIndicator.Action {
 	public static int pity5Cap( Hero hero ){
 		//마스터: 확률이 낮은 대신 칩이 많으므로 천장이 높음 (카드 카운팅은 10회씩)
 		if (com.shatteredpixel.shatteredpixeldungeon.AnotherMode.isMaster( hero )){
-			return Gacha.PITY_5_MASTER - 10 * hero.pointsInTalent( Talent.CARD_COUNTING );
+			return Gacha.PITY_5_MASTER - 10 * hero.pointsInTalent( Talent.CARD_COUNTING )
+					- com.shatteredpixel.shatteredpixeldungeon.actors.hero.MasterTalents.pityBonus( hero );
 		}
 		return Gacha.PITY_5 - 5 * (hero == null ? 0 : hero.pointsInTalent( Talent.CARD_COUNTING ));
 	}
@@ -231,6 +232,9 @@ public class LuckyChips extends Buff implements ActionIndicator.Action {
 				if (r.stars >= 5) GLog.p( msg ); else GLog.i( msg );
 			}
 		}
+		//모드: 마스터 하우스의 눈 · 승자의 여유
+		com.shatteredpixel.shatteredpixeldungeon.actors.hero.MasterTalents.onPulled( hero, results );
+
 		int threes = 0;
 		for (Gacha.Result r : results) if (r.stars == 3) threes++;
 		if (threes > 0) GLog.i( Messages.get( this, "got_3", threes ) );
