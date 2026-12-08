@@ -54,14 +54,10 @@ public class WndGameInProgress extends Window {
 		final GamesInProgress.Info info = GamesInProgress.check(slot);
 		
 		String className = null;
-		if (info.subClass != HeroSubClass.NONE){
-			className = info.subClass.title();
-		} else {
-			className = info.heroClass.title();
-		}
+		className = com.shatteredpixel.shatteredpixeldungeon.AnotherMode.className(info.heroClass, info.subClass, info.another);
 		
 		IconTitle title = new IconTitle();
-		title.icon( HeroSprite.avatar(info.heroClass, info.armorTier) );
+		title.icon( com.shatteredpixel.shatteredpixeldungeon.AnotherMode.avatar(info.heroClass, info.armorTier, info.another) );
 		title.label((Messages.get(this, "title", info.level, className)).toUpperCase(Locale.ENGLISH));
 		title.color(Window.TITLE_COLOR);
 		title.setRect( 0, 0, WIDTH, 0 );

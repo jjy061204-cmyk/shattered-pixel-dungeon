@@ -467,6 +467,8 @@ public class HeroSelectScene extends PixelScene {
 		String clTitle = another ? com.shatteredpixel.shatteredpixeldungeon.AnotherMode.title(cl) : cl.title();
 		String clShort = another ? com.shatteredpixel.shatteredpixeldungeon.AnotherMode.shortDesc(cl) : cl.shortDesc();
 
+		//어나더 캐릭터는 어나더 그림으로 (이 화면에서는 고른 것을 따름)
+		com.shatteredpixel.shatteredpixeldungeon.AnotherMode.lookOverride = another;
 		try {
 			//loading these big jpgs fails sometimes, so we have a catch for it
 			background.texture(cl.splashArt());
@@ -477,7 +479,8 @@ public class HeroSelectScene extends PixelScene {
 		}
 		background.visible = true;
 		background.hardlight(1.5f,1.5f,1.5f);
-		if (another) background.hardlight(1.6f,1.25f,1.75f);   //어나더는 보랏빛으로 (전용 그림이 오기 전까지)
+		//전용 그림이 없는 어나더는 보랏빛으로
+		if (another && cl.splashArt().equals(com.shatteredpixel.shatteredpixeldungeon.AnotherMode.baseSplash(cl))) background.hardlight(1.6f,1.25f,1.75f);
 
 		float leftPortion = Math.max(100, (Camera.main.width - insets.left - insets.right)/3f);
 
@@ -526,8 +529,9 @@ public class HeroSelectScene extends PixelScene {
 			infoButton.visible = infoButton.active = true;
 			infoButton.setPos(startBtn.right(), startBtn.top());
 
+			//어나더 단추: 시작 단추 줄 위 오른쪽 (화면 밖으로 잘리지 않게)
 			anotherBtn.visible = anotherBtn.active = anotherOk;
-			anotherBtn.setPos(infoButton.right() + 2, startBtn.top());
+			anotherBtn.setPos(Camera.main.width - insets.right - anotherBtn.width() - 2, startBtn.top() - anotherBtn.height() - 3);
 			align(anotherBtn);
 
 			btnOptions.visible = btnOptions.active = !SPDSettings.intro();
@@ -618,6 +622,13 @@ public class HeroSelectScene extends PixelScene {
 		//starts fading after 4 seconds, fades over 4 seconds.
 		uiAlpha = 2f;
 		updateFade();
+	}
+
+	@Override
+	public void destroy() {
+		//다른 화면에서는 지금 판(또는 그 화면이 정한 것)을 따름
+		com.shatteredpixel.shatteredpixeldungeon.AnotherMode.lookOverride = null;
+		super.destroy();
 	}
 
 	@Override

@@ -158,6 +158,7 @@ public class GamesInProgress {
 		info.shld = Dungeon.hero.shielding();
 		info.heroClass = Dungeon.hero.heroClass;
 		info.subClass = Dungeon.hero.subClass;
+		info.another = Dungeon.hero.another;
 		info.armorTier = Dungeon.hero.tier();
 		
 		info.goldCollected = Statistics.goldCollected;
@@ -196,6 +197,7 @@ public class GamesInProgress {
 		public int shld;
 		public HeroClass heroClass;
 		public HeroSubClass subClass;
+		public boolean another;     //모드: 어나더 캐릭터
 		public int armorTier;
 		
 		public int goldCollected;

@@ -379,7 +379,7 @@ public class Armor extends EquipableItem {
 
 	public final int DRMax(){
 		int v = DRMax(buffedLvl());
-		return masterForged ? Math.round( v * com.shatteredpixel.shatteredpixeldungeon.items.gacha.Gacha.MASTER_MULT ) : v;
+		return Math.round( v * com.shatteredpixel.shatteredpixeldungeon.items.gacha.Gacha.powerMult( this ) );
 	}
 
 	public int DRMax(int lvl){
@@ -397,7 +397,7 @@ public class Armor extends EquipableItem {
 
 	public final int DRMin(){
 		int v = DRMin(buffedLvl());
-		return masterForged ? Math.round( v * com.shatteredpixel.shatteredpixeldungeon.items.gacha.Gacha.MASTER_MULT ) : v;
+		return Math.round( v * com.shatteredpixel.shatteredpixeldungeon.items.gacha.Gacha.powerMult( this ) );
 	}
 
 	public int DRMin(int lvl){

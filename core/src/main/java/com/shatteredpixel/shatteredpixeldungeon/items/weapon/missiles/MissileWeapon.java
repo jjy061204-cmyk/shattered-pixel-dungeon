@@ -185,7 +185,7 @@ abstract public class MissileWeapon extends Weapon {
 	}
 
 	public boolean isSimilar( Item item ) {
-		return trueLevel() == item.trueLevel() && getClass() == item.getClass() && masterForged == item.masterForged && setID == (((MissileWeapon) item).setID);
+		return trueLevel() == item.trueLevel() && getClass() == item.getClass() && masterForged == item.masterForged && limitBreak == item.limitBreak && setID == (((MissileWeapon) item).setID);
 	}
 	
 	@Override

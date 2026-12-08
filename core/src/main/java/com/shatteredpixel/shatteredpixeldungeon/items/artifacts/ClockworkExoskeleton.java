@@ -141,11 +141,12 @@ public class ClockworkExoskeleton extends Artifact {
 
 	@Override
 	public String desc() {
-		String desc = Messages.get( this, "desc", TURNS_PER_CHARGE );
+		String desc = Messages.get( this, masterForged ? "master_desc" : "desc", TURNS_PER_CHARGE );
 		if (isEquipped( Dungeon.hero )){
 			desc += "\n\n" + (cursed ? Messages.get( this, "desc_cursed" ) : Messages.get( this, "desc_worn", chargeCap ));
 		}
-		if (masterForged) desc += "\n\n" + Messages.get( this, "master_desc" );
+		if (masterForged) desc += "\n\n" + Messages.get( this, "master_note" );
+		desc += Gacha.breakNote( this );
 		return desc;
 	}
 
@@ -173,7 +174,7 @@ public class ClockworkExoskeleton extends Artifact {
 		public boolean act() {
 			if (charge < chargeCap && !cursed && target.buff( MagicImmune.class ) == null
 					&& target.buff( Drive.class ) == null && Regeneration.regenOn()){
-				float gain = 1f / (45f - 1.5f * level()) * (masterForged ? 1.25f : 1f);
+				float gain = 1f / (45f - 1.5f * level()) * (masterForged ? 1.25f : 1f) * (1f + Gacha.BREAK_LUCK * (limitBreak - 1));
 				gain *= RingOfEnergy.artifactChargeMultiplier( target );
 				partialCharge += gain;
 				while (partialCharge >= 1f){

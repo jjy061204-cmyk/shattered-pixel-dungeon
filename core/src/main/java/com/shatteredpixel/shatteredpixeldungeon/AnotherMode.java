@@ -60,6 +60,41 @@ public class AnotherMode {
 		return Messages.get( AnotherMode.class, "unlocked", cls.title(), title( cls ) );
 	}
 
+	//어나더 모습(그림)으로 그릴지. 화면마다 정함: 영웅 선택 화면은 고른 것, 기록 화면은 그 기록,
+	// 그 밖에는 지금 판의 영웅. (null = 지금 판을 따름)
+	public static Boolean lookOverride = null;
+
+	public static boolean drawAnother( HeroClass cls ){
+		if (!supported( cls )) return false;
+		if (lookOverride != null) return lookOverride;
+		Hero h = Dungeon.hero;
+		return h != null && h.another && h.heroClass == cls;
+	}
+
+	//어나더가 아닌 기본 그림 (어나더 전용 그림이 있는지 견줄 때)
+	public static String baseSplash( HeroClass cls ){
+		Boolean was = lookOverride;
+		lookOverride = false;
+		String s = cls.splashArt();
+		lookOverride = was;
+		return s;
+	}
+
+	//기록·저장 칸에 쓰는 이름: 전직 전이면 어나더 이름
+	public static String className( HeroClass cls, com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroSubClass sub, boolean another ){
+		if (sub != null && sub != com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroSubClass.NONE) return sub.title();
+		return another && supported( cls ) ? title( cls ) : cls.title();
+	}
+
+	//어나더 모습으로 초상화를 만듦
+	public static com.watabou.noosa.Image avatar( HeroClass cls, int tier, boolean another ){
+		Boolean was = lookOverride;
+		lookOverride = another;
+		com.watabou.noosa.Image im = com.shatteredpixel.shatteredpixeldungeon.sprites.HeroSprite.avatar( cls, tier );
+		lookOverride = was;
+		return im;
+	}
+
 	public static boolean isMaster( Hero hero ){
 		return hero != null && hero.another && hero.heroClass == HeroClass.GAMBLER;
 	}

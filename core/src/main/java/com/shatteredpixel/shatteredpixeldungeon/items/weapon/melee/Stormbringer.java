@@ -50,7 +50,7 @@ public class Stormbringer extends MeleeWeapon {
 	@Override
 	public int proc( Char attacker, Char defender, int damage ) {
 		sinceBolt++;
-		if (damage > 0 && (sinceBolt >= SURE_EVERY || Random.Float() < BOLT_CHANCE)){
+		if (damage > 0 && (sinceBolt >= SURE_EVERY || Random.Float() < Gacha.luck( this, BOLT_CHANCE ))){
 			sinceBolt = 0;
 			int bolt = Math.max( 1, Math.round( damage * BOLT_RATIO ) );
 			damage += bolt;

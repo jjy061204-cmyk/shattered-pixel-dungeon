@@ -239,9 +239,10 @@ abstract public class KindOfWeapon extends EquipableItem {
 		return masterBoost( max(buffedLvl()) );
 	}
 
-	//마스터의 변형 장비: 피해 +20%
+	//마스터의 변형 장비 피해 +20%, 돌파 단계마다 +5%
 	protected int masterBoost( int v ){
-		return masterForged ? Math.round( v * com.shatteredpixel.shatteredpixeldungeon.items.gacha.Gacha.MASTER_MULT ) : v;
+		float m = com.shatteredpixel.shatteredpixeldungeon.items.gacha.Gacha.powerMult( this );
+		return m != 1f ? Math.round( v * m ) : v;
 	}
 
 	abstract public int min(int lvl);

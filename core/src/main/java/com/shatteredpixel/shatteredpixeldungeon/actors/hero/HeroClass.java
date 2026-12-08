@@ -528,7 +528,8 @@ public enum HeroClass {
 			case ELEMENTALIST: return Assets.Sprites.ELEMENTALIST;
 			case MAGIC_KNIGHT: return Assets.Sprites.MAGIC_KNIGHT;
 			case TAMER:     return Assets.Sprites.TAMER;
-			case GAMBLER:   return Assets.Sprites.GAMBLER;
+			case GAMBLER:   return com.shatteredpixel.shatteredpixeldungeon.AnotherMode.drawAnother( this )
+					? Assets.Sprites.GAMBLER_MASTER : Assets.Sprites.GAMBLER;
 			default:        return null;
 		}
 	}
@@ -563,7 +564,9 @@ public enum HeroClass {
 			case TAMER:
 				return Assets.Splashes.TAMER;
 			case GAMBLER:
-				return Assets.Splashes.GAMBLER;
+				//어나더 마스터: 초록을 금빛으로 다시 칠한 그림
+				return com.shatteredpixel.shatteredpixeldungeon.AnotherMode.drawAnother( this )
+						? Assets.Splashes.GAMBLER_MASTER : Assets.Splashes.GAMBLER;
 		}
 	}
 	

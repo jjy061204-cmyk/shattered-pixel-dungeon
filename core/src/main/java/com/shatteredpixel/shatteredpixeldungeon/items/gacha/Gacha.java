@@ -71,6 +71,15 @@ import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.exotic.ExoticScrol
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.HouseOfFortune;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Stormbringer;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite;
+import com.shatteredpixel.shatteredpixeldungeon.Assets;
+import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
+import com.shatteredpixel.shatteredpixeldungeon.effects.Speck;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.MissileWeapon;
+import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
+import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
+import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
+import com.shatteredpixel.shatteredpixeldungeon.windows.WndBag;
+import com.watabou.noosa.audio.Sample;
 import com.watabou.utils.Random;
 import com.watabou.utils.Reflection;
 
@@ -107,7 +116,104 @@ public class Gacha {
 	public static final ItemSprite.Glowing LEGEND_GLOW = new ItemSprite.Glowing( 0xFF6AD8, 1.2f );
 
 	public static float luck( Item it, float chance ){
-		return it != null && it.masterForged ? Math.min( 1f, chance * MASTER_LUCK ) : chance;
+		if (it == null) return chance;
+		float m = (it.masterForged ? MASTER_LUCK : 1f) * (1f + BREAK_LUCK * (it.limitBreak - 1));
+		return Math.min( 1f, chance * m );
+	}
+
+	//피해·방어 배율 (마스터의 변형 +20%, 돌파 단계마다 +5%)
+	public static float powerMult( Item it ){
+		if (it == null) return 1f;
+		return (it.masterForged ? MASTER_MULT : 1f) * (1f + BREAK_POWER * (it.limitBreak - 1));
+	}
+
+	// ───── 마스터의 변형 장비 그림 ─────
+	//items.png 47~48줄의 차례: 테마마다 4성 셋 → 5성 (tools/art-src/another/master_items.py 와 같음)
+	public static Class<?>[] masterOrder(){
+		ArrayList<Class<?>> list = new ArrayList<>();
+		for (Theme t : Theme.values()){
+			for (Class<?> c : t.four) list.add( c );
+			for (Class<?> c : t.five) list.add( c );
+		}
+		return list.toArray( new Class<?>[0] );
+	}
+	private static java.util.HashMap<Class<?>, Integer> masterImages;
+
+	public static int masterImage( Class<?> cls ){
+		if (masterImages == null){
+			masterImages = new java.util.HashMap<>();
+			Class<?>[] order = masterOrder();
+			for (int i = 0; i < order.length; i++) masterImages.put( order[i], ItemSpriteSheet.MASTER_GEAR + i );
+		}
+		Integer i = masterImages.get( cls );
+		return i == null ? -1 : i;
+	}
+
+	// ───── 돌파: 같은 뽑기 장비를 합쳐 최대 5단계 ─────
+	public static final String AC_BREAK = "BREAKTHROUGH";
+	public static final int MAX_BREAK = 5;
+	public static final float BREAK_POWER = 0.05f;   //단계마다 피해·방어 +5%
+	public static final float BREAK_LUCK = 0.10f;    //단계마다 특수 효과 확률 +10%
+
+	//돌파할 수 있는 장비: 4성 특수·5성 전용·6성 전설 (투척 무기는 개수로 쌓이므로 뺌)
+	public static boolean breakable( Item it ){
+		if (it == null || it instanceof MissileWeapon) return false;
+		Class<?> c = it.getClass();
+		for (Class<?> k : FOUR_GEAR) if (k == c) return true;
+		for (Class<?> k : FIVE_GEAR) if (k == c) return true;
+		for (Class<?> k : LEGENDS) if (k == c) return true;
+		return false;
+	}
+
+	private static boolean partner( Hero hero, Item it, Item other ){
+		return other != it && other.getClass() == it.getClass() && other.masterForged == it.masterForged
+				&& !other.isEquipped( hero ) && it.limitBreak + other.limitBreak <= MAX_BREAK;
+	}
+
+	public static boolean canBreak( Hero hero, Item it ){
+		if (hero == null || !breakable( it ) || it.limitBreak >= MAX_BREAK) return false;
+		for (Item other : hero.belongings) if (partner( hero, it, other )) return true;
+		return false;
+	}
+
+	public static void selectBreak( final Hero hero, final Item it ){
+		GameScene.selectItem( new WndBag.ItemSelector() {
+			@Override
+			public String textPrompt() {
+				return Messages.get( Gacha.class, "break_prompt", it.name() );
+			}
+			@Override
+			public boolean itemSelectable( Item item ) {
+				return partner( hero, it, item );
+			}
+			@Override
+			public void onSelect( Item item ) {
+				if (item != null && partner( hero, it, item )) doBreak( hero, it, item );
+			}
+		} );
+	}
+
+	public static void doBreak( Hero hero, Item it, Item other ){
+		it.limitBreak = Math.min( MAX_BREAK, it.limitBreak + other.limitBreak );
+		//강화 수치는 더 높은 쪽을 따름
+		if (other.level() > it.level()) it.level( other.level() );
+		other.detachAll( hero.belongings.backpack );
+		hero.sprite.operate( hero.pos );
+		hero.sprite.emitter().burst( Speck.factory( Speck.STAR ), 14 );
+		hero.sprite.showStatus( starColor( 5 ), Messages.get( Gacha.class, "break_status", it.limitBreak ) );
+		Sample.INSTANCE.play( Assets.Sounds.EVOKE );
+		GLog.p( Messages.get( Gacha.class, "break_done", it.name(), it.limitBreak ) );
+		hero.spend( 1f );
+		hero.busy();
+		it.updateQuickslot();
+	}
+
+	//설명 끝에 붙는 돌파 안내
+	public static String breakNote( Item it ){
+		if (!breakable( it )) return "";
+		int n = it.limitBreak;
+		return "\n\n" + Messages.get( Gacha.class, "break_note", n, MAX_BREAK,
+				Math.round( BREAK_POWER * 100 * (n - 1) ), Math.round( BREAK_LUCK * 100 * (n - 1) ) );
 	}
 
 	public static ItemSprite.Glowing glow( Item it, ItemSprite.Glowing normal ){
@@ -457,7 +563,10 @@ public class Gacha {
 	}
 
 	public static Item special4( Class<?> cls ){
-		return clean( make( cls ) );
+		Item it = make( cls );
+		//마스터: 4성 특수 장비도 마스터의 변형
+		it.masterForged = master();
+		return clean( it );
 	}
 
 	public static Item regular4(){

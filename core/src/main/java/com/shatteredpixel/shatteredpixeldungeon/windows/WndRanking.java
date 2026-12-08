@@ -166,13 +166,13 @@ public class WndRanking extends WndTabbed {
 		public StatsTab() {
 			super();
 			
-			String heroClass = record.heroClass.name();
+			String heroClass = com.shatteredpixel.shatteredpixeldungeon.AnotherMode.className( record.heroClass, null, record.another );
 			if (Dungeon.hero != null){
 				heroClass = Dungeon.hero.className();
 			}
 			
 			IconTitle title = new IconTitle();
-			title.icon( HeroSprite.avatar( record.heroClass, record.armorTier ) );
+			title.icon( com.shatteredpixel.shatteredpixeldungeon.AnotherMode.avatar( record.heroClass, record.armorTier, record.another ) );
 			title.label( Messages.get(this, "title", record.herolevel, heroClass ).toUpperCase( Locale.ENGLISH ) );
 			title.color(Window.TITLE_COLOR);
 			title.setRect( 0, 0, WIDTH, 0 );

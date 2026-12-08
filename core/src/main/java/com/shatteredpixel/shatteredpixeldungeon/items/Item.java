@@ -87,8 +87,10 @@ public class Item implements Bundlable {
 	
 	public boolean cursed;
 	public boolean cursedKnown;
-	//모드: 어나더 마스터의 5성 '마스터의' 변형 장비 (피해·방어 +20%, 특수 효과 확률 1.25배)
+	//모드: 어나더 마스터의 4·5성 변형 장비 (전용 그림·이름·설명, 피해·방어 +20%, 특수 효과 확률 1.25배)
 	public boolean masterForged;
+	//모드: 뽑기 장비의 돌파 단계 (기본 1, 같은 장비를 합치면 최대 5)
+	public int limitBreak = 1;
 	
 	// Unique items persist through revival
 	public boolean unique = false;
@@ -113,6 +115,8 @@ public class Item implements Bundlable {
 		ArrayList<String> actions = new ArrayList<>();
 		actions.add( AC_DROP );
 		actions.add( AC_THROW );
+		//모드: 뽑기 장비 돌파 (같은 장비를 합침)
+		if (com.shatteredpixel.shatteredpixeldungeon.items.gacha.Gacha.canBreak( hero, this )) actions.add( com.shatteredpixel.shatteredpixeldungeon.items.gacha.Gacha.AC_BREAK );
 		return actions;
 	}
 
@@ -162,7 +166,11 @@ public class Item implements Bundlable {
 		curUser = hero;
 		curItem = this;
 		
-		if (action.equals( AC_DROP )) {
+		if (action.equals( com.shatteredpixel.shatteredpixeldungeon.items.gacha.Gacha.AC_BREAK )) {
+
+			com.shatteredpixel.shatteredpixeldungeon.items.gacha.Gacha.selectBreak( hero, this );
+
+		} else if (action.equals( AC_DROP )) {
 			
 			if (hero.belongings.backpack.contains(this) || isEquipped(hero)) {
 				doDrop(hero);
@@ -367,7 +375,7 @@ public class Item implements Bundlable {
 	}
 	
 	public boolean isSimilar( Item item ) {
-		return getClass() == item.getClass() && masterForged == item.masterForged;
+		return getClass() == item.getClass() && masterForged == item.masterForged && limitBreak == item.limitBreak;
 	}
 
 	protected void onDetach(){}
@@ -499,8 +507,10 @@ public class Item implements Bundlable {
 	}
 	
 	public String name() {
-		if (masterForged) return Messages.get( Item.class, "master_name", trueName() );
-		return trueName();
+		//마스터의 변형 장비: 전용 이름 (없으면 '마스터의 ○○')
+		String n = masterForged ? Messages.get( this, "master_name", trueName() ) : trueName();
+		if (limitBreak > 1) n = Messages.get( Item.class, "break_name", n, limitBreak );
+		return n;
 	}
 	
 	public final String trueName() {
@@ -508,6 +518,10 @@ public class Item implements Bundlable {
 	}
 	
 	public int image() {
+		if (masterForged){
+			int m = com.shatteredpixel.shatteredpixeldungeon.items.gacha.Gacha.masterImage( getClass() );
+			if (m >= 0) return m;
+		}
 		return image;
 	}
 	
@@ -540,9 +554,14 @@ public class Item implements Bundlable {
 		return masterNote( Messages.get(this, "desc") );
 	}
 
-	//마스터의 변형 장비 설명 한 줄
+	//마스터의 변형 장비: 전용 설명(있으면 원래 설명 대신) + 변형 장비 안내, 돌파 단계 안내
 	public String masterNote( String desc ){
-		return masterForged ? desc + "\n\n" + Messages.get( Item.class, "master_desc" ) : desc;
+		if (masterForged){
+			String md = Messages.get( this, "master_desc" );
+			if (!md.contains( Messages.NO_TEXT_FOUND )) desc = md;
+			desc += "\n\n" + Messages.get( Item.class, "master_note" );
+		}
+		return desc + com.shatteredpixel.shatteredpixeldungeon.items.gacha.Gacha.breakNote( this );
 	}
 	
 	public int quantity() {
@@ -608,6 +627,7 @@ public class Item implements Bundlable {
 		bundle.put( KEPT_LOST, keptThoughLostInvent );
 		if (customNoteID != -1)     bundle.put(CUSTOM_NOTE_ID, customNoteID);
 		if (masterForged)           bundle.put( MASTER_FORGED, true );
+		if (limitBreak > 1)         bundle.put( "limit_break", limitBreak );
 	}
 	
 	@Override
@@ -635,6 +655,7 @@ public class Item implements Bundlable {
 		keptThoughLostInvent = bundle.getBoolean( KEPT_LOST );
 		if (bundle.contains(CUSTOM_NOTE_ID))    customNoteID = bundle.getInt(CUSTOM_NOTE_ID);
 		masterForged = bundle.getBoolean( MASTER_FORGED );
+		limitBreak = bundle.contains( "limit_break" ) ? bundle.getInt( "limit_break" ) : 1;
 	}
 
 	public int targetingPos( Hero user, int dst ){

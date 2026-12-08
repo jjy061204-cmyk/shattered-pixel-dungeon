@@ -113,6 +113,7 @@ public enum Rankings {
 		rec.cause = cause instanceof Class ? (Class)cause : cause.getClass();
 		rec.win		= win;
 		rec.heroClass	= Dungeon.hero.heroClass;
+		rec.another     = Dungeon.hero.another;
 		rec.armorTier	= Dungeon.hero.tier();
 		rec.herolevel	= Dungeon.hero.lvl;
 		if (Statistics.highestAscent == 0){
@@ -500,6 +501,7 @@ public enum Rankings {
 		public boolean win;
 
 		public HeroClass heroClass;
+		public boolean another;     //모드: 어나더 캐릭터로 한 판
 		public int armorTier;
 		public int herolevel;
 		public int depth;
@@ -551,6 +553,7 @@ public enum Rankings {
 			daily       = bundle.getBoolean( DAILY );
 
 			heroClass	= bundle.getEnum( CLASS, HeroClass.class );
+			another     = bundle.getBoolean( "another" );
 			armorTier	= bundle.getInt( TIER );
 			herolevel   = bundle.getInt( LEVEL );
 			depth       = bundle.getInt( DEPTH );
@@ -581,6 +584,7 @@ public enum Rankings {
 			bundle.put( DAILY, daily );
 
 			bundle.put( CLASS, heroClass );
+			if (another) bundle.put( "another", true );
 			bundle.put( TIER, armorTier );
 			bundle.put( LEVEL, herolevel );
 			bundle.put( DEPTH, depth );

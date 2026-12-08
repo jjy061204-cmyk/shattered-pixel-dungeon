@@ -31,7 +31,7 @@ public class ItemSpriteSheet {
 
 	private static final int TX_WIDTH = 256;
 	//모드: 아래쪽에 모드 전용 줄(33줄~)을 붙여서 높이를 늘림
-	private static final int TX_HEIGHT = 736;   //39~41줄: 에테르 점토 무기 모양, 42~43줄: 정령 탄, 44줄: 모드 무기 둘째 줄(포커 카드), 45~46줄: 뽑기 테마 장비(폭풍의 성·스팀펑크)·카지노 음식
+	private static final int TX_HEIGHT = 768;   //47~48줄: 어나더 마스터의 4·5성 변형 장비 30종.   //39~41줄: 에테르 점토 무기 모양, 42~43줄: 정령 탄, 44줄: 모드 무기 둘째 줄(포커 카드), 45~46줄: 뽑기 테마 장비(폭풍의 성·스팀펑크)·카지노 음식
 	//items.png 높이와 반드시 같아야 함 (다르면 모든 아이템 그림이 어긋남)
 
 	private static final int WIDTH = TX_WIDTH / SIZE;
@@ -1131,8 +1131,11 @@ public class ItemSpriteSheet {
 	public static final int STORMBRINGER      = MOD_WEAPON4+7;  //스톰브링어 (마스터 6성)
 	public static final int PRIME_MOVER       = MOD_WEAPON4+8;  //증기 거신 갑주 (마스터 6성)
 	public static final int FORTUNA_COIN      = MOD_WEAPON4+9;  //포르투나의 금화 (마스터 6성)
+	//어나더 마스터의 4·5성 변형 장비 30종 (Gacha.MASTER_ORDER 차례, tools/art-src/another/master_items.py)
+	public static final int MASTER_GEAR       =                     xy(1, 47);  //30 slots (47~48줄)
 	static{
 		for (int i = THUNDER_JAVELIN; i <= FORTUNA_COIN; i++) assignItemRect( i, 16, 16 );
+		for (int i = MASTER_GEAR; i < MASTER_GEAR + 30; i++) assignItemRect( i, 16, 16 );
 	}
 	static{
 		assignItemRect(RIFT_DAGGER, 16, 16);

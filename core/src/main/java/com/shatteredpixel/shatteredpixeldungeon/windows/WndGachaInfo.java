@@ -142,6 +142,7 @@ public class WndGachaInfo extends Window {
 		y = header( c, Messages.get( this, m ? "h_four_m" : "h_four" ), Gacha.starColor( 4 ), y, 4 );
 		for (Class<?> g : (banner.theme != null ? banner.theme.four : Gacha.FOUR_GEAR)){
 			Item it = preview( g, 0 );
+			it.masterForged = m;
 			y = itemRow( c, it, Messages.get( this, "row_four", it.name() ), y );
 		}
 		y = iconRow( c, ItemSpriteSheet.WEAPON_HOLDER, Messages.get( this, "row_regular" ), y );

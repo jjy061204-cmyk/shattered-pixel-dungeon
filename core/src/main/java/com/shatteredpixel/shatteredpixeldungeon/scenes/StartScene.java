@@ -214,14 +214,10 @@ public class StartScene extends PixelScene {
 				}
 			} else {
 				
-				if (info.subClass != HeroSubClass.NONE){
-					name.text(Messages.titleCase(info.subClass.title()));
-				} else {
-					name.text(Messages.titleCase(info.heroClass.title()));
-				}
+				name.text(Messages.titleCase(com.shatteredpixel.shatteredpixeldungeon.AnotherMode.className(info.heroClass, info.subClass, info.another)));
 				
 				if (hero == null){
-					hero = com.shatteredpixel.shatteredpixeldungeon.sprites.HeroSprite.avatar(info.heroClass, info.armorTier);
+					hero = com.shatteredpixel.shatteredpixeldungeon.AnotherMode.avatar(info.heroClass, info.armorTier, info.another);
 					add(hero);
 					
 					steps = new Image(Icons.get(Icons.STAIRS));
@@ -234,10 +230,12 @@ public class StartScene extends PixelScene {
 					level = new BitmapText(PixelScene.pixelFont);
 					add(level);
 				} else {
-					hero.copy(com.shatteredpixel.shatteredpixeldungeon.sprites.HeroSprite.avatar(info.heroClass, info.armorTier));
+					hero.copy(com.shatteredpixel.shatteredpixeldungeon.AnotherMode.avatar(info.heroClass, info.armorTier, info.another));
 					
 					classIcon.copy(Icons.get(info.heroClass));
 				}
+				classIcon.resetColor();
+				if (info.another && com.shatteredpixel.shatteredpixeldungeon.AnotherMode.supported(info.heroClass)) classIcon.hardlight(1.6f, 1.3f, 0.5f);
 
 				long diff = Game.realTime - info.lastPlayed;
 				if (diff > 99L * 30 * 24 * 60 * 60_000){
