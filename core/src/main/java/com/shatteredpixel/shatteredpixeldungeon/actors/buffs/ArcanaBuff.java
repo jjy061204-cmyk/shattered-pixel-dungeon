@@ -103,6 +103,8 @@ public abstract class ArcanaBuff extends Buff {
 	public static <T extends ArcanaBuff> T give( Char ch, Class<T> cls ){
 		T b = Buff.affect( ch, cls );
 		b.reset();
+		//모드: 도박사 축배·올인 — 이번 카드의 버프 지속이 늘어남
+		if (GamblerDeck.effectMult > 1f) b.left = Math.max( b.left, b.duration() * GamblerDeck.effectMult );
 		return b;
 	}
 

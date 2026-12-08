@@ -73,6 +73,7 @@ public abstract class AllyBuff extends Buff {
 			int exp = hero.lvl <= enemy.maxLvl ? enemy.EXP : 0;
 			//모드: 운명의 딜러의 행운 칩 (영웅 레벨과 상관없이 셈)
 			LuckyChips.onEnemySlain( enemy );
+			if (LuckyChips.countsForChips( enemy )) com.shatteredpixel.shatteredpixeldungeon.actors.hero.GamblerTalents.onEnemySlain( enemy );   //모드: 도박사 연승
 			if (exp > 0) {
 				hero.sprite.showStatusWithIcon(CharSprite.POSITIVE, Integer.toString(exp), FloatingText.EXPERIENCE);
 			}

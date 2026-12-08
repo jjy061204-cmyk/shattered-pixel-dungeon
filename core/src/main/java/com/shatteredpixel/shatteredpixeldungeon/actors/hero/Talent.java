@@ -253,6 +253,12 @@ public enum Talent {
 	SIGNATURE_DRILL(369, 3), QUICK_COMMAND(370, 3), STEADY_GUARD(371, 3),
 	//모드: 운명의 딜러 T3 (단골 손님 · 카드 카운팅 · 덤 카드)
 	REGULAR_CUSTOMER(372, 3), CARD_COUNTING(373, 3), BONUS_CARD(374, 3),
+	//모드: 도박사 T1 (운수 좋은 식사 · 꾼의 눈썰미 · 첫 패 · 허세)
+	LUCKY_MEAL(375), GAMBLERS_EYE(376), OPENING_HAND(377), GAMBLER_BLUFF(378),
+	//도박사 T2 (축배 · 판돈 올리기 · 손기술 · 하우스 엣지 · 예비 카드)
+	TOAST(379), RAISE_STAKES(380), SLEIGHT_OF_HAND(381), HOUSE_EDGE(382), SPARE_CARDS(383),
+	//도박사 T3 (올인 · 연승)
+	ALL_IN(384, 3), WINNING_STREAK(385, 3),
 
 	//모드: 마법 기사 T1
 	ETHER_MEAL(305), WEAPON_SENSE(306), DEFT_HANDS(307), ETHER_VEIL(308),
@@ -684,6 +690,9 @@ public enum Talent {
 	public static class NatureBerriesDropped extends CounterBuff{{revivePersists = true;}};
 
 	public static void onFoodEaten( Hero hero, float foodVal, Item foodSource ){
+		//모드: 도박사 운수 좋은 식사 · 축배
+		com.shatteredpixel.shatteredpixeldungeon.actors.hero.GamblerTalents.onFoodEaten( hero );
+		com.shatteredpixel.shatteredpixeldungeon.actors.hero.GamblerTalents.onFoodEatenToast( hero );
 		//모드: 테이머의 나눠 먹는 도시락
 		com.shatteredpixel.shatteredpixeldungeon.actors.mobs.TamerPartner.onFoodEaten( hero );
 		if (hero.hasTalent(ETHER_MEAL)){
@@ -846,6 +855,7 @@ public enum Talent {
 	}
 
 	public static void onPotionUsed( Hero hero, int cell, float factor ){
+		com.shatteredpixel.shatteredpixeldungeon.actors.hero.GamblerTalents.onConsumableUsed( hero );   //모드: 도박사 판돈 올리기
 		CollectorBonus.onPotionUsed( hero );
 		if (hero.hasTalent(LIQUID_WILLPOWER)){
 			// 6.5/10% of max HP
@@ -898,6 +908,7 @@ public enum Talent {
 	}
 
 	public static void onScrollUsed( Hero hero, int pos, float factor, Class<?extends Item> cls ){
+		com.shatteredpixel.shatteredpixeldungeon.actors.hero.GamblerTalents.onConsumableUsed( hero );   //모드: 도박사 판돈 올리기
 		if (hero.hasTalent(SPELL_CONDENSE)){
 			//주문 응집: 다음 근접 공격 2/3번에 마력이 실림
 			EtherCharge.gain(hero, Math.round(factor * (1 + hero.pointsInTalent(SPELL_CONDENSE))));
@@ -1073,6 +1084,7 @@ public enum Talent {
 	}
 	//반격의 점토: 적의 근접 공격을 피하면 점토가 반사적으로 그 적을 벰 (기본 공격의 30% / 50%, 방어 무시)
 	public static void onHeroDodged( Hero hero, Char enemy ){
+		com.shatteredpixel.shatteredpixeldungeon.actors.hero.GamblerTalents.onHeroDodged( hero );   //모드: 도박사 허세
 		if (enemy == null || !enemy.isAlive() || !hero.hasTalent(CLAY_RIPOSTE)) return;
 		if (!(hero.belongings.weapon() instanceof com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.EtherClay)) return;
 		if (!Dungeon.level.adjacent(hero.pos, enemy.pos)) return;
@@ -1265,6 +1277,7 @@ public enum Talent {
 	}
 
 	public static void onItemCollected( Hero hero, Item item ){
+		com.shatteredpixel.shatteredpixeldungeon.actors.hero.GamblerTalents.onItemCollected( hero, item );   //모드: 도박사 꾼의 눈썰미
 		if (weaponSense(hero, item) && !item.isIdentified()){
 			if (ShardOfOblivion.passiveIDDisabled()){
 				if (item instanceof Weapon) ((Weapon) item).setIDReady();
@@ -1283,6 +1296,8 @@ public enum Talent {
 	}
 
 	public static int onAttackProc( Hero hero, Char enemy, int dmg ){
+		//모드: 도박사 허세 · 연승
+		dmg = com.shatteredpixel.shatteredpixeldungeon.actors.hero.GamblerTalents.onAttackProc( hero, dmg );
 
 		//---- 모드: 마법 기사 ----
 		if (!(hero.belongings.attackingWeapon() instanceof MissileWeapon)){
@@ -1455,8 +1470,11 @@ public enum Talent {
 			case MAGE:
 				Collections.addAll(tierTalents, EMPOWERING_MEAL, SCHOLARS_INTUITION, LINGERING_MAGIC, BACKUP_BARRIER);
 				break;
-			case ROGUE: case GAMBLER:   //도박사 전용 특성은 아직 없어 도적의 것을 빌림
+			case ROGUE:
 				Collections.addAll(tierTalents, CACHED_RATIONS, THIEFS_INTUITION, SUCKER_PUNCH, PROTECTIVE_SHADOWS);
+				break;
+			case GAMBLER:
+				Collections.addAll(tierTalents, LUCKY_MEAL, GAMBLERS_EYE, OPENING_HAND, GAMBLER_BLUFF);
 				break;
 			case HUNTRESS:
 				Collections.addAll(tierTalents, NATURES_BOUNTY, SURVIVALISTS_INTUITION, FOLLOWUP_STRIKE, NATURES_AID);
@@ -1499,8 +1517,11 @@ public enum Talent {
 			case MAGE:
 				Collections.addAll(tierTalents, ENERGIZING_MEAL, INSCRIBED_POWER, WAND_PRESERVATION, ARCANE_VISION, SHIELD_BATTERY);
 				break;
-			case ROGUE: case GAMBLER:
+			case ROGUE:
 				Collections.addAll(tierTalents, MYSTICAL_MEAL, INSCRIBED_STEALTH, WIDE_SEARCH, SILENT_STEPS, ROGUES_FORESIGHT);
+				break;
+			case GAMBLER:
+				Collections.addAll(tierTalents, TOAST, RAISE_STAKES, SLEIGHT_OF_HAND, HOUSE_EDGE, SPARE_CARDS);
 				break;
 			case HUNTRESS:
 				Collections.addAll(tierTalents, INVIGORATING_MEAL, LIQUID_NATURE, REJUVENATING_STEPS, HEIGHTENED_SENSES, DURABLE_PROJECTILES);
@@ -1543,8 +1564,11 @@ public enum Talent {
 			case MAGE:
 				Collections.addAll(tierTalents, DESPERATE_POWER, ALLY_WARP);
 				break;
-			case ROGUE: case GAMBLER:
+			case ROGUE:
 				Collections.addAll(tierTalents, ENHANCED_RINGS, LIGHT_CLOAK);
+				break;
+			case GAMBLER:
+				Collections.addAll(tierTalents, ALL_IN, WINNING_STREAK);
 				break;
 			case HUNTRESS:
 				Collections.addAll(tierTalents, POINT_BLANK, SEER_SHOT);

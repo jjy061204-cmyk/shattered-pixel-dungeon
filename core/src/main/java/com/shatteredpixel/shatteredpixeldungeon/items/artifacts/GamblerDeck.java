@@ -190,6 +190,8 @@ public class GamblerDeck extends Artifact {
 			if (charge < 1) return;
 			final Card card = Random.element( Card.values() );
 			if (!ArcanaBuff.freeCard( hero )) charge--;
+			//모드: 도박사 축배 · 올인 (마지막 한 장)
+			final float mult = com.shatteredpixel.shatteredpixeldungeon.actors.hero.GamblerTalents.cardEffectMult( hero, charge == 0 );
 			gainExp();
 			Invisibility.dispel();
 			Sample.INSTANCE.play( Assets.Sounds.MISS, 1f, 1.3f );
@@ -197,7 +199,9 @@ public class GamblerDeck extends Artifact {
 				hero.sprite.operate( hero.pos );
 				showCard( hero, card );
 				CardFX.onSelf( hero.sprite, card.color() );
+				effectMult = mult;
 				selfEffect( hero, card );
+				effectMult = 1f;
 				updateQuickslot();
 				hero.spendAndNext( 1f );
 				return;
@@ -216,7 +220,9 @@ public class GamblerDeck extends Artifact {
 							: DungeonTilemap.raisedTileCenterToWorld( dest );
 					CardFX.onHit( hero.sprite.parent, at, card.color(), card.strong() && target != null );
 					if (target != null && target != hero){
+						effectMult = mult;
 						enemyEffect( hero, target, card, path );
+						effectMult = 1f;
 					} else {
 						CellEmitter.get( dest ).burst( Speck.factory( Speck.LIGHT ), 3 );
 					}
@@ -256,7 +262,20 @@ public class GamblerDeck extends Artifact {
 		return this;
 	}
 
+	//모드: 이번 카드의 효과 배율 (축배·올인), 카드를 쓰는 동안만 1이 아님
+	public static float effectMult = 1f;
+
+	//충전 칸 (특성에서 씀)
+	public int charges(){ return charge; }
+	public int maxCharges(){ return chargeCap; }
+	public void addCharges( int n ){
+		charge = Math.min( chargeCap, charge + n );
+		updateQuickslot();
+	}
+
 	private void hurt( Hero hero, Char target, float mult ){
+		//모드: 축배·올인 배율, 도박사 연승
+		mult *= effectMult * com.shatteredpixel.shatteredpixeldungeon.actors.hero.GamblerTalents.streakMult( hero );
 		int dmg = Math.max( 1, Math.round( cardDamage( hero ) * mult ) );
 		target.damage( dmg, this );
 		if (target.sprite != null) target.sprite.flash();

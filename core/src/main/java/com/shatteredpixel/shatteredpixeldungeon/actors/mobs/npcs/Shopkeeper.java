@@ -199,7 +199,8 @@ public class Shopkeeper extends NPC {
 
 	//shopkeepers are greedy!
 	public static int sellPrice(Item item){
-		return item.value() * 5 * (Dungeon.depth / 5 + 1);
+		//모드: 도박사 하우스 엣지 (상점 가격 -10/20%)
+		return com.shatteredpixel.shatteredpixeldungeon.actors.hero.GamblerTalents.shopPrice( item.value() * 5 * (Dungeon.depth / 5 + 1) );
 	}
 	
 	public static WndBag sell() {

@@ -434,6 +434,8 @@ public class Dungeon {
 
 			if (depth > Statistics.deepestFloor && branch == 0) {
 				Statistics.deepestFloor = depth;
+				//모드: 도박사 예비 카드 (새 층에 처음 내려가면 카드덱 충전)
+				if (depth > 1) com.shatteredpixel.shatteredpixeldungeon.actors.hero.GamblerTalents.onNewFloor( hero );
 
 				if (Statistics.qualifiedForNoKilling) {
 					Statistics.completedWithNoKilling = true;

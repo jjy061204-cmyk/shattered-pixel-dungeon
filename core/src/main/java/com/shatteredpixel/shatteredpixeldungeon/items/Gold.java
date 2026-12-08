@@ -62,6 +62,7 @@ public class Gold extends Item {
 		Catalog.setSeen(getClass());
 		Statistics.itemTypesDiscovered.add(getClass());
 
+		quantity = com.shatteredpixel.shatteredpixeldungeon.actors.hero.GamblerTalents.goldBonus( quantity );   //모드: 도박사 하우스 엣지
 		Dungeon.gold += quantity;
 		Statistics.goldCollected += quantity;
 		Badges.validateGoldCollected();

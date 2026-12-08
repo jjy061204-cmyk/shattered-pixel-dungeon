@@ -125,8 +125,11 @@ public class TrumpDeck extends Weapon {
 		lastRank = rank;
 		lastPair = rank <= 13 && rank == prevRank;
 		prevRank = rank;
-		lastAce11 = rank == 1 && Random.Int( 2 ) == 0;
+		//모드: 도박사 손기술 (A가 11일 확률 50 → 75/100%)
+		lastAce11 = rank == 1 && Random.Float() < com.shatteredpixel.shatteredpixeldungeon.actors.hero.GamblerTalents.aceHighChance( owner );
 		float pts = lastAce11 ? 11 : rank;
+		//모드: 도박사 판돈 올리기 (다음 카드 숫자 +3/+5)
+		pts += com.shatteredpixel.shatteredpixeldungeon.actors.hero.GamblerTalents.takeStakes( owner );
 		if (lastPair) pts *= 1.5f;
 		int damage = Math.max( 1, Math.round( pts * unit( buffedLvl() ) ) );
 		damage = augment.damageFactor( damage );
@@ -167,6 +170,8 @@ public class TrumpDeck extends Weapon {
 				case 13: Buff.prolong( defender, Weakness.class, 3f ); break;
 			}
 		}
+		//모드: 도박사 첫 패 (처음 맞히는 적에게는 페어)
+		if (lastRank > 0 && defender != attacker) damage = com.shatteredpixel.shatteredpixeldungeon.actors.hero.GamblerTalents.onTrumpHit( attacker, defender, damage, lastPair );
 		lastRank = 0;
 		return super.proc( attacker, defender, damage );
 	}

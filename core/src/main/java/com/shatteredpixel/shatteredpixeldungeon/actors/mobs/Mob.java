@@ -1055,6 +1055,8 @@ public abstract class Mob extends Char {
 				}
 				//모드: 운명의 딜러의 행운 칩 (적 10마리·챔피언 3마리마다 1개, 쓰러뜨린 방법·영웅 레벨과 상관없이 셈)
 				com.shatteredpixel.shatteredpixeldungeon.actors.buffs.LuckyChips.onEnemySlain( this );
+				//모드: 도박사 연승 (끝없이 생기는 소환수·분열체는 뺌)
+				if (com.shatteredpixel.shatteredpixeldungeon.actors.buffs.LuckyChips.countsForChips( this )) com.shatteredpixel.shatteredpixeldungeon.actors.hero.GamblerTalents.onEnemySlain( this );
 				Dungeon.hero.earnExp(exp, getClass());
 				//모드: 나와 있는 테이머의 동료도 경험치를 얻음
 				TamerPartner.shareExp( this );

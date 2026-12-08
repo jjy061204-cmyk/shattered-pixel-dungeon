@@ -1872,6 +1872,9 @@ public class Hero extends Char {
 
 		if (effectiveDamage <= 0) return;
 
+		//모드: 도박사 연승 (피해를 받으면 절반)
+		if (!(src instanceof Hunger)) GamblerTalents.onHeroDamaged( this );
+
 		if (buff(Challenge.DuelParticipant.class) != null){
 			buff(Challenge.DuelParticipant.class).addDamage(effectiveDamage);
 		}
