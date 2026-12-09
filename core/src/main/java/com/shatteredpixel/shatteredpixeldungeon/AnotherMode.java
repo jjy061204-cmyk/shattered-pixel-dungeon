@@ -126,6 +126,8 @@ public class AnotherMode {
 			Dungeon.quickslot.clearSlot( 1 );
 			Dungeon.quickslot.setSlot( 0, deck );
 			Buff.affect( hero, com.shatteredpixel.shatteredpixeldungeon.items.BrokenDeck.Recharge.class );
+			//뽑기 장비를 담을 장비 가방
+			com.shatteredpixel.shatteredpixeldungeon.items.bags.GearCase.grant( hero );
 		}
 	}
 

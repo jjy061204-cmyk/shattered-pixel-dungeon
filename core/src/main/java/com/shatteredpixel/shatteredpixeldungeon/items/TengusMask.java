@@ -119,6 +119,7 @@ public class TengusMask extends Item {
 		//모드: 운명의 딜러는 행운 칩(뽑기 버튼)과 전직 기념 칩을 받음
 		if (way == HeroSubClass.FATE_DEALER){
 			Buff.affect(curUser, com.shatteredpixel.shatteredpixeldungeon.actors.buffs.LuckyChips.class).welcome();
+			com.shatteredpixel.shatteredpixeldungeon.items.bags.GearCase.grant( curUser );
 		}
 		if (way == HeroSubClass.FLYING_BLADE){
 			Buff.affect(curUser, com.shatteredpixel.shatteredpixeldungeon.actors.buffs.FlyingClay.class).refreshButton();

@@ -69,6 +69,8 @@ public class WndGacha extends Window {
 	public WndGacha( LuckyChips chips ){
 		super();
 		this.chips = chips;
+		//예전 저장: 장비 가방이 없으면 이때 받음
+		com.shatteredpixel.shatteredpixeldungeon.items.bags.GearCase.grant( com.shatteredpixel.shatteredpixeldungeon.Dungeon.hero );
 
 		width = Math.min( PixelScene.landscape() ? WIDTH_L : WIDTH_P, (int) PixelScene.uiCamera.width - 10 );
 		viewW = Math.min( width, GachaArt.ART_W );

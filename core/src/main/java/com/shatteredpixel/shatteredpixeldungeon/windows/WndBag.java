@@ -416,6 +416,8 @@ public class WndBag extends WndTabbed {
 			return Icons.get( Icons.POTION_BANDOLIER );
 		} else if (bag instanceof com.shatteredpixel.shatteredpixeldungeon.items.bags.FoodBag) {
 			return Icons.get( Icons.FOOD_BAG );
+		} else if (bag instanceof com.shatteredpixel.shatteredpixeldungeon.items.bags.GearCase) {
+			return Icons.get( ((com.shatteredpixel.shatteredpixeldungeon.items.bags.GearCase) bag).master ? Icons.GEAR_CASE_M : Icons.GEAR_CASE );
 		} else {
 			return Icons.get( Icons.BACKPACK );
 		}

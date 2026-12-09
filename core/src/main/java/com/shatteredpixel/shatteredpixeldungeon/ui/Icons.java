@@ -126,6 +126,8 @@ public enum Icons {
 	WAND_HOLSTER,
 	POTION_BANDOLIER,
 	FOOD_BAG,
+	GEAR_CASE,
+	GEAR_CASE_M,
 
 	//icons that appear in the about screen, variable spacing
 	LIBGDX,
@@ -406,6 +408,12 @@ public enum Icons {
 				break;
 			case FOOD_BAG:
 				icon.frame( icon.texture.uvRectBySize( 226, 80, 10, 10 ) );
+				break;
+			case GEAR_CASE:
+				icon.frame( icon.texture.uvRectBySize( 236, 80, 10, 10 ) );
+				break;
+			case GEAR_CASE_M:
+				icon.frame( icon.texture.uvRectBySize( 246, 80, 10, 10 ) );
 				break;
 		
 			case LIBGDX:

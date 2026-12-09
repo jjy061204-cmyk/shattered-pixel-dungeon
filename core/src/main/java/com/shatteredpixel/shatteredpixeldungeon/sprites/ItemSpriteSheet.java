@@ -801,6 +801,8 @@ public class ItemSpriteSheet {
 	public static final int HOLSTER     = BAGS+5;
 	public static final int VIAL        = BAGS+6;
 	public static final int FOOD_BAG    = BAGS+7;   //모드: 음식 바구니
+	public static final int GEAR_CASE   = BAGS+8;   //모드: 장비 가방(운명의 딜러)
+	public static final int GEAR_CASE_M = BAGS+9;   //모드: 장비 가방(마스터)
 	static{
 		assignItemRect(WATERSKIN,   16, 14);
 		assignItemRect(BACKPACK,    16, 16);
@@ -810,6 +812,8 @@ public class ItemSpriteSheet {
 		assignItemRect(HOLSTER,     15, 16);
 		assignItemRect(VIAL,        12, 12);
 		assignItemRect(FOOD_BAG,    16, 16);
+		assignItemRect(GEAR_CASE,   16, 16);
+		assignItemRect(GEAR_CASE_M, 16, 16);
 	}
 
 	private static final int DOCUMENTS  =                                   xy(1, 32);  //16 slots

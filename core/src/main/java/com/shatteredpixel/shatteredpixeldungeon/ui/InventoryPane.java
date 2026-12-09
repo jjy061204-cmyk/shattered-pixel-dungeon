@@ -183,8 +183,8 @@ public class InventoryPane extends Component {
 		}
 
 		bags = new ArrayList<>();
-		//모드: 음식 바구니가 생겨 가방 칸이 6개 (배낭 + 가방 5종)
-		for (int i = 0; i < 6; i++){
+		//모드: 음식 바구니가 생겨 가방 칸이 6개 (배낭 + 가방 5종), 장비 가방이 있으면 7개
+		for (int i = 0; i < 7; i++){
 			BagButton btn = new BagButton(null, i+1);
 			bags.add(btn);
 			add(btn);
@@ -241,7 +241,8 @@ public class InventoryPane extends Component {
 		energy.y = energyTxt.y;
 
 		//가방 버튼이 남은 폭에 다 들어가도록 너비를 맞춤
-		float bagW = Math.min(SLOT_WIDTH, (float)Math.floor((x + width - 3 - left) / bags.size()) - 1);
+		//보통은 6칸 너비로, 가방이 7개(장비 가방)면 7칸으로 나눔
+		float bagW = Math.min(SLOT_WIDTH, (float)Math.floor((x + width - 3 - left) / bagCols()) - 1);
 		for (BagButton b : bags){
 			b.setRect(left, y + 14, bagW, 14);
 			left = b.right()+1;
@@ -350,6 +351,7 @@ public class InventoryPane extends Component {
 		}
 
 		ArrayList<Bag> inventBags = stuff.getBags();
+		int cols = bagCols();
 		for (int i = 0; i < bags.size(); i++){
 			if (inventBags.size() > i){
 				bags.get(i).bag(inventBags.get(i));
@@ -357,6 +359,7 @@ public class InventoryPane extends Component {
 				bags.get(i).bag(null);
 			}
 		}
+		if (cols != bagCols()) layout();
 
 		boolean lostInvent = Dungeon.hero.belongings.lostInventory();
 		for (InventorySlot b : equipped){
@@ -488,6 +491,8 @@ public class InventoryPane extends Component {
 			return Icons.get( Icons.POTION_BANDOLIER );
 		} else if (bag instanceof com.shatteredpixel.shatteredpixeldungeon.items.bags.FoodBag) {
 			return Icons.get( Icons.FOOD_BAG );
+		} else if (bag instanceof com.shatteredpixel.shatteredpixeldungeon.items.bags.GearCase) {
+			return Icons.get( ((com.shatteredpixel.shatteredpixeldungeon.items.bags.GearCase) bag).master ? Icons.GEAR_CASE_M : Icons.GEAR_CASE );
 		} else {
 			return Icons.get( Icons.BACKPACK );
 		}
@@ -609,6 +614,12 @@ public class InventoryPane extends Component {
 				//do nothing
 			}
 		}
+	}
+
+	private int bagCols(){
+		int n = 0;
+		for (BagButton b : bags) if (b.visible) n++;
+		return Math.max( 6, n );
 	}
 
 	private class BagButton extends IconButton {
