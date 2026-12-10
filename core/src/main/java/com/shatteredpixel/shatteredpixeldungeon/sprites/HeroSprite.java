@@ -212,7 +212,6 @@ public class HeroSprite extends CharSprite {
 		updateArmor();
 	}
 	
-	//모드: 수호의 반지 갑옷은 영웅 위에 따로 씌우는 반투명 껍데기(AegisShell)로 그림. 영웅 모습은 그대로
 	public void updateArmor() {
 
 		TextureFilm film;

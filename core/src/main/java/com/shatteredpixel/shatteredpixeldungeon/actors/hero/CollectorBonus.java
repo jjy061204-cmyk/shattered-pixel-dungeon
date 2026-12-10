@@ -33,7 +33,6 @@ import com.shatteredpixel.shatteredpixeldungeon.items.artifacts.SkeletonKey;
 import com.shatteredpixel.shatteredpixeldungeon.items.artifacts.TalismanOfForesight;
 import com.shatteredpixel.shatteredpixeldungeon.items.artifacts.TimekeepersHourglass;
 import com.shatteredpixel.shatteredpixeldungeon.items.artifacts.UnstableSpellbook;
-import com.shatteredpixel.shatteredpixeldungeon.items.quest.RuneAegis;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
 import com.watabou.utils.Random;
@@ -52,7 +51,6 @@ import com.watabou.utils.Random;
 // - 불안정한 마법서: 책을 읽으면 마법 막대와 유물이 2턴씩 충전
 // - 연금술사의 도구: 60턴마다 연금술 에너지 1
 // - 해골 열쇠: 수정 자물쇠를 여는 충전 4(원래 5), 잠긴 공기의 벽이 40% 더 오래 감
-// - 수호의 반지: 갑옷의 보호막 최대치 +15%
 public class CollectorBonus {
 
 	//유물수집가가 저주받지 않은 그 유물을 장착하고 있는지
@@ -245,11 +243,6 @@ public class CollectorBonus {
 	//드롭률: 대도의 팔찌
 	public static float lootMultiplier( Hero hero ){
 		return active( hero, MasterThievesArmband.class ) ? 1.25f : 1f;
-	}
-
-	//수호의 반지: 보호막 최대치
-	public static float aegisShieldMultiplier( Hero hero ){
-		return active( hero, RuneAegis.class ) ? 1.15f : 1f;
 	}
 
 	//유물 설명 아래에 붙는 고유 효과 문구 (유물수집가일 때만)

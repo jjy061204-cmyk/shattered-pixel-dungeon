@@ -1679,8 +1679,6 @@ public class Hero extends Char {
 		//모드: 도박사의 아르카나 버프 (흡혈·처형·불붙임·번개 사슬)
 		com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ArcanaBuff.onHeroHit( this, enemy, damage );
 
-		//모드: 수호의 반지 - 융합한 속성의 타격 효과
-
 
 		KindOfWeapon wep;
 		if (RingOfForce.fightingUnarmed(this) && !RingOfForce.unarmedGetsWeaponEnchantment(this)){
@@ -1758,8 +1756,7 @@ public class Hero extends Char {
 		//모드: 에테르 갑주의 에테르 가시
 		com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.magicknight.EtherArmor.onHeroDefended( this, enemy );
 
-		//모드: 수호의 반지 - 융합한 속성의 반격
-		
+
 		if (damage > 0 && subClass == HeroSubClass.BERSERKER){
 			Berserk berserk = Buff.affect(this, Berserk.class);
 			berserk.damage(damage);

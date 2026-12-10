@@ -85,6 +85,7 @@ public class ScrollingGridPane extends ScrollPane {
 		boolean freshRow = true; //whether the previous group is still on its first row
 		boolean lastWasSmallheader = false; //whether the last UI element was a header on its own
 		float widthThisGroup = 0; //how wide the current group is (we use a min of 3 items)
+		float headerRight = 0; //모드: 이 줄에 놓인 앞 제목 글자의 오른쪽 끝 (한국어 제목이 길어 겹치던 문제)
 
 		for (int i = 0; i < items.size(); i++){
 			Component item = items.get(i);
@@ -106,7 +107,10 @@ public class ScrollingGridPane extends ScrollPane {
 						}
 					}
 					spaceReq = Math.max(spaceReq, MIN_GROUP_SIZE);
-					if (!((GridHeader) item).center && freshRow && spaceLeft >= spaceReq){
+					//모드: 앞 제목 글자가 끝난 뒤에, 이 제목 글자가 남은 폭 안에 다 들어갈 때만 나란히 놓음
+					boolean textFits = left + spacing >= headerRight + 4
+							&& ((GridHeader) item).text.width() <= spaceLeft;
+					if (!((GridHeader) item).center && freshRow && spaceLeft >= spaceReq && textFits){
 						left = left + spacing;
 						top -= item.height()+1;
 						ColorBlock sep;
@@ -128,6 +132,7 @@ public class ScrollingGridPane extends ScrollPane {
 					}
 				}
 				item.setRect(left, top, width(), item.height());
+				headerRight = left + ((GridHeader) item).text.width();
 				top += item.height()+1;
 				widthThisGroup = 0;
 

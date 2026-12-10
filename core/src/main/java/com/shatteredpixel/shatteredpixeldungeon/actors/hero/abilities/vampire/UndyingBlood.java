@@ -211,7 +211,7 @@ public class UndyingBlood extends ArmorAbility {
 			return Messages.get( this, "desc", (int) left );
 		}
 
-		//수호의 반지와 같은 껍데기를 붉은빛으로 씌움
+		//마법 껍데기를 붉은빛으로 씌움
 		private com.shatteredpixel.shatteredpixeldungeon.effects.AegisShell shell;
 
 		@Override

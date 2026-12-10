@@ -1,5 +1,5 @@
 /*
- * Shattered Pixel Dungeon 모드: 수호의 반지 마법 갑옷
+ * Shattered Pixel Dungeon 모드: 영웅을 감싸는 반투명 마법 껍데기 (뱀파이어 불멸의 피)
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -54,18 +54,13 @@ public class AegisShell extends Image {
 		return target;
 	}
 
-	//영웅의 모습에 맞는 껍데기: 세밀한 도트 영웅(뱀파이어)은 맞춤 껍데기
-	public static AegisShell forSprite( CharSprite sprite ){
-		return forSprite( sprite, false );
-	}
-
 	//undying: 불멸의 피용 붉은빛 껍데기 (머리까지 영웅 그림 전체를 감쌈)
 	public static AegisShell forSprite( CharSprite sprite, boolean undying ){
 		com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroClass look = null;
 		if (sprite.ch instanceof com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero){
 			look = ((com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero) sprite.ch).heroClass;
 		}
-		String kind = undying ? "_undying.png" : "_aegis.png";
+		String kind = "_undying.png";
 		if (look == com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroClass.VAMPIRE){
 			return new AegisShell( sprite, "sprites/vampire" + kind, true );
 		}

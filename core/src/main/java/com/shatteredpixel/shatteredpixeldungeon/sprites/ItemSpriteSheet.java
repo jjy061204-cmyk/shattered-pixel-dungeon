@@ -1027,7 +1027,6 @@ public class ItemSpriteSheet {
 	public static final int CHESTNUTS         = MOD_MISC2+10;
 	public static final int DEV_REMOTE        = MOD_MISC2+11;   //테스터 리모컨
 	public static final int GOLEM_HEART       = MOD_MISC2+12;   //성소 보스가 남기는 심장
-	public static final int RUNE_AEGIS        = MOD_MISC2+14;   //룬 성갑의 문장
 	public static final int RUNE_CRYSTAL      = MOD_MISC2+13;   //성소 고유 투척 수정
 	public static final int CRIMSON_GRAIL     = MOD_MISC2+15;   //뱀파이어의 핏빛 성배
 	static{
@@ -1189,7 +1188,6 @@ public class ItemSpriteSheet {
 		assignItemRect(GOLEM_HEART, 16, 16);
 		assignItemRect(CRIMSON_GRAIL, 16, 16);
 		assignItemRect(RUNE_CRYSTAL, 16, 16);
-		assignItemRect(RUNE_AEGIS, 16, 16);
 	}
 
 	//==== 촘촘한(고해상도) 아이템 ====
