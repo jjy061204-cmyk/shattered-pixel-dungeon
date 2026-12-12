@@ -1140,6 +1140,8 @@ public class ItemSpriteSheet {
 	public static final int WAND_FORTUNE      = MOD_WEAPON4+13; //행운의 마법 막대 (마스터 4성)
 	public static final int BROKEN_DECK       = MOD_WEAPON4+14; //망가진 카드덱 (마스터)
 	//어나더 마스터의 4·5성 변형 장비 30종 (Gacha.MASTER_ORDER 차례, tools/art-src/another/master_items.py)
+	public static final int AKASHIC_RECORD    =                     xy(15, 49); //아카식 레코드 (마스터 6성)
+	public static final int EVENT_HORIZON     =                     xy(16, 49); //이벤트 호라이즌 (마스터 6성)
 	public static final int MASTER_GEAR       =                     xy(1, 47);  //46 slots (47~49줄: 테마마다 4성 셋 → 5성, Gacha.masterOrder())
 	//낡은 도서관 · 외계 기술 테마 장비 16종 (50줄)
 	private static final int MOD_WEAPON5 =                                  xy(1, 50);  //16 slots

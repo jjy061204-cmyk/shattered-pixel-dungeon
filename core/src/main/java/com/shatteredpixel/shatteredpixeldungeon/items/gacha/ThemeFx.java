@@ -124,6 +124,8 @@ public class ThemeFx {
 
 	//사서의 로브: 주문서를 읽으면 보호막 (마스터의 것은 회복) — Talent.onScrollUsed
 	public static void onScrollRead( Hero hero ){
+		//아카식 레코드: 책장이 가득 참
+		com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.AkashicRecord.onScrollRead( hero );
 		Armor a = hero.belongings.armor();
 		if (!(a instanceof LibrarianRobe)) return;
 		if (a.masterForged) heal( hero, Math.max( 1, Math.round( hero.HT * 0.06f ) ) );

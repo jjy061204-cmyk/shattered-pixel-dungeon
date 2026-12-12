@@ -491,16 +491,21 @@ public class Gacha {
 
 	//6성 (마스터 전용): 전설 장비
 	// 로열 카지노 = 하우스 오브 포춘 / 폭풍의 성 = 스톰브링어 / 스팀펑크 공방 = 증기 거신 갑주 '프라임 무버'
-	// 골동품 경매 = 포르투나의 금화(전설 유물, +10) / 행운의 테이블 = 넷 중 하나
+	// 낡은 도서관 = 아카식 레코드 / 외계 기술 = 기함 역장 갑주 '이벤트 호라이즌'
+	// 골동품 경매 = 포르투나의 금화(전설 유물, +10) / 행운의 테이블 = 전설 장비 가운데 하나
 	// 무기·갑옷은 +3으로 나옴
 	public static final int LEGEND_LVL = 3;
-	public static final Class<?>[] LEGENDS = { HouseOfFortune.class, Stormbringer.class, PrimeMover.class, FortunaCoin.class };
+	public static final Class<?>[] LEGENDS = { HouseOfFortune.class, Stormbringer.class, PrimeMover.class,
+			com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.AkashicRecord.class,
+			com.shatteredpixel.shatteredpixeldungeon.items.armor.EventHorizon.class, FortunaCoin.class };
 
 	public static Class<?> legendOf( Banner b ){
 		switch (b){
 			case CASINO:  return HouseOfFortune.class;
 			case STORM:   return Stormbringer.class;
 			case STEAM:   return PrimeMover.class;
+			case LIBRARY: return com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.AkashicRecord.class;
+			case ALIEN:   return com.shatteredpixel.shatteredpixeldungeon.items.armor.EventHorizon.class;
 			case AUCTION: return FortunaCoin.class;
 			default:      return null;
 		}

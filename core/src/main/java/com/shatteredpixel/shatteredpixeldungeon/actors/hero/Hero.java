@@ -1692,7 +1692,7 @@ public class Hero extends Char {
 		damage = CollectorBonus.onAttack( this, enemy, damage );
 		//모드: 포커 페이스 갑옷 — 피한 뒤의 공격 1.5배
 		damage = com.shatteredpixel.shatteredpixeldungeon.items.armor.PokerFace.onHeroAttack( this, enemy, damage );
-		//모드: 포르투나의 금화 — 맞힐 때마다 황금 피해와 무작위 행운
+		//모드: 포르투나의 금화 — 앞면이면 피해 2배
 		damage = com.shatteredpixel.shatteredpixeldungeon.items.artifacts.FortunaCoin.onHeroAttack( this, enemy, damage );
 		damage = com.shatteredpixel.shatteredpixeldungeon.items.artifacts.CrimsonGrail.onHeroAttack( this, enemy, damage );
 		damage = com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.vampire.CrimsonCrown.onAttack( this, enemy, damage );
@@ -1822,6 +1822,8 @@ public class Hero extends Char {
 		dmg = com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.vampire.UndyingBlood.reduceDamage( this, dmg );
 		//모드: 도박사의 아르카나 버프 (황제·매달린 남자·악마·세계)
 		if (dmg > 0) dmg = Math.max( 1, Math.round( dmg * com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ArcanaBuff.takenMult( this ) ) );
+		//모드: 포르투나의 금화 — 앞면이면 받는 피해 절반
+		if (!(src instanceof Hunger)) dmg = com.shatteredpixel.shatteredpixeldungeon.items.artifacts.FortunaCoin.onHeroDamaged( this, dmg, src );
 
 		//regular damage interrupt, triggers on any damage except specific mild DOT effects
 		// unless the player recently hit 'continue moving', in which case this is ignored
