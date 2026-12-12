@@ -113,6 +113,7 @@ public class WndTabbed extends Window {
 		chrome.size(
 			width + chrome.marginHor(),
 			height + chrome.marginVer() );
+		layoutSilk();
 		
 		camera.resize( (int)chrome.width, chrome.marginTop() + height + tabHeight() );
 		camera.x = (int)(Game.width - camera.screenWidth()) / 2;
@@ -187,6 +188,10 @@ public class WndTabbed extends Window {
 				remove( bg );
 			}
 			
+			//모드: 마스터의 비단 창이면 탭도 비단·금실
+			if (WndTabbed.this.silk != null){
+				bg = Chrome.get( selected ? Chrome.Type.MASTER_TAB_SELECTED : Chrome.Type.MASTER_TAB_UNSELECTED );
+			} else
 			bg = Chrome.get( selected ?
 				Chrome.Type.TAB_SELECTED :
 				Chrome.Type.TAB_UNSELECTED );

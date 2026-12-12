@@ -48,6 +48,7 @@ public class WndGachaInfo extends Window {
 
 	public WndGachaInfo( Gacha.Banner banner ){
 		super();
+		useMasterSilk();
 
 		width = Math.min( PixelScene.landscape() ? WIDTH_L : WIDTH_P, (int) PixelScene.uiCamera.width - 10 );
 		int height = Math.min( PixelScene.landscape() ? 170 : 230, (int) PixelScene.uiCamera.height - 30 );

@@ -110,7 +110,9 @@ public class Assets {
 
 	public static class Interfaces {
 		public static final String EXCALIBUR_SEAL = "interfaces/excalibur_seal.png";
-		public static final String GACHA = "interfaces/gacha.png";   //모드: 운명의 딜러의 뽑기 창 (배너·카드·별)
+		public static final String GACHA = "interfaces/gacha.png";
+		public static final String MASTER_UI = "interfaces/master_ui.png";     //모드: 어나더 마스터의 비단 창 틀·금실 수놓기
+		public static final String MASTER_SILK = "interfaces/master_silk.png"; //모드: 마스터 창 안쪽 비단 무늬 (이어 깔림)   //모드: 운명의 딜러의 뽑기 창 (배너·카드·별)
 		public static final String ARCS_BG  = "interfaces/arcs1.png";
 		public static final String ARCS_FG  = "interfaces/arcs2.png";
 

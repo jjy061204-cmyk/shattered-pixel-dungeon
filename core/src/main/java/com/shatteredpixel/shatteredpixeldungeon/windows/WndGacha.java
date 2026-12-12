@@ -68,6 +68,7 @@ public class WndGacha extends Window {
 
 	public WndGacha( LuckyChips chips ){
 		super();
+		useMasterSilk();   //모드: 마스터의 비단 뽑기 창
 		this.chips = chips;
 		//예전 저장: 장비 가방이 없으면 이때 받음
 		com.shatteredpixel.shatteredpixeldungeon.items.bags.GearCase.grant( com.shatteredpixel.shatteredpixeldungeon.Dungeon.hero );

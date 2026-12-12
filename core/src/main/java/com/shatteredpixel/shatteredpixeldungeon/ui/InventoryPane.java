@@ -61,6 +61,7 @@ import java.util.ArrayList;
 public class InventoryPane extends Component {
 
 	private NinePatch bg;
+	private MasterSilk silk;   //모드: 마스터의 비단 바탕
 
 	//used to prevent clicks through the BG normally, or to cancel selectors if they're enabled
 	private PointerArea blocker;
@@ -114,8 +115,16 @@ public class InventoryPane extends Component {
 	@Override
 	protected void createChildren() {
 
-		bg = Chrome.get(Chrome.Type.TOAST_TR_HEAVY);
-		add(bg);
+		//모드: 어나더 마스터는 붉은 비단·금실 판
+		if (MasterSilk.on()){
+			bg = Chrome.get(Chrome.Type.MASTER_TOAST);
+			add(bg);
+			silk = new MasterSilk(1, 1);
+			add(silk);
+		} else {
+			bg = Chrome.get(Chrome.Type.TOAST_TR_HEAVY);
+			add(bg);
+		}
 
 		blocker = new PointerArea(0, 0, PixelScene.uiCamera.width, PixelScene.uiCamera.height){
 			@Override
@@ -212,6 +221,7 @@ public class InventoryPane extends Component {
 		bg.x = x;
 		bg.y = y;
 		bg.size(width, height);
+		if (silk != null) silk.place(x + 3, y + 3, width - 6, height - 6);
 
 		float left = x+4;
 		for (InventorySlot i : equipped){
@@ -264,6 +274,7 @@ public class InventoryPane extends Component {
 	
 	public void alpha( float value ){
 		bg.alpha( value );
+		if (silk != null) silk.alpha( value );
 		
 		for (InventorySlot slot : equipped){
 			slot.alpha( value );

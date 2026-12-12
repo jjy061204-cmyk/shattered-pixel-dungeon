@@ -31,6 +31,7 @@ public class WndGachaHistory extends Window {
 
 	public WndGachaHistory( LuckyChips chips ){
 		super();
+		useMasterSilk();
 
 		int width = Math.min( PixelScene.landscape() ? WIDTH_L : WIDTH_P, (int) PixelScene.uiCamera.width - 10 );
 		int height = Math.min( PixelScene.landscape() ? 170 : 220, (int) PixelScene.uiCamera.height - 30 );

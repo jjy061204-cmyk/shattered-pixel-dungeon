@@ -28,12 +28,19 @@ import com.watabou.noosa.Game;
 import com.watabou.noosa.Image;
 import com.watabou.noosa.PointerArea;
 import com.watabou.noosa.audio.Sample;
+import com.watabou.noosa.particles.Emitter;
+import com.shatteredpixel.shatteredpixeldungeon.effects.Beam;
+import com.shatteredpixel.shatteredpixeldungeon.effects.Lightning;
+import com.shatteredpixel.shatteredpixeldungeon.effects.Speck;
+import com.shatteredpixel.shatteredpixeldungeon.effects.particles.EnergyParticle;
+import com.shatteredpixel.shatteredpixeldungeon.effects.particles.PurpleParticle;
+import com.shatteredpixel.shatteredpixeldungeon.effects.particles.SparkParticle;
 import com.watabou.noosa.ui.Component;
 import com.watabou.utils.PointF;
 
 import java.util.ArrayList;
 
-//뽑기 결과: 카드가 한 장씩 뒤집히며 나옴. 5성 카드는 뒤집히기 전에 금빛으로 떨리고, 뒤집힐 때 화면이 번쩍임
+//뽑기 결과: 카드가 한 장씩 뒤집히며 나옴. 카드 뒷면·뒤집힐 때 효과·번쩍이는 빛깔은 배너마다 다름(마스터는 붉은 비단·금판). 5성 카드는 뒤집히기 전에 금빛으로 떨리고, 뒤집힐 때 화면이 번쩍임
 //카드를 누르면 남은 카드를 한꺼번에 뒤집고, 다 뒤집힌 뒤에 누르면 그 아이템의 정보를 보여 줌
 public class WndGachaReveal extends Window {
 
@@ -62,6 +69,7 @@ public class WndGachaReveal extends Window {
 
 	public WndGachaReveal( WndGacha from, Gacha.Banner banner, ArrayList<Gacha.Result> results ){
 		super();
+		useMasterSilk();
 		this.from = from;
 		this.banner = banner;
 		this.count = results.size() >= 10 ? 10 : 1;
@@ -173,8 +181,87 @@ public class WndGachaReveal extends Window {
 
 	private void bigReveal(){
 		flashA = 0.85f;
+		flash.hardlight( flashColor() );
 		Sample.INSTANCE.play( Assets.Sounds.BADGE );
 		Sample.INSTANCE.play( Assets.Sounds.GOLD, 1f, 1.2f );
+	}
+
+	// ---- 배너별 연출 ----
+	//5성 이상이 뒤집힐 때 화면이 번쩍이는 빛깔
+	private int flashColor(){
+		boolean m = Gacha.master();
+		switch (banner){
+			case CASINO:  return 0xFFE070;
+			case AUCTION: return 0xFFF0B0;
+			case STORM:   return m ? 0xFF6070 : 0xAEE0FF;
+			case STEAM:   return 0xFFC080;
+			case LIBRARY: return 0xD0A0FF;
+			case ALIEN:   return 0x80F0FF;
+			default:      return 0xFFFFFF;
+		}
+	}
+
+	//5성 이상이 뒤집히기 전 카드 뒷면이 물드는 빛깔
+	private int shimmerColor( int stars ){
+		if (stars >= 6) return 0xFF6AD8;
+		boolean m = Gacha.master();
+		switch (banner){
+			case STORM:   return m ? 0xFF5466 : 0x8AD0FF;
+			case LIBRARY: return 0xC58CFF;
+			case ALIEN:   return 0x60E8FF;
+			case STEAM:   return 0xFFB060;
+			default:      return 0xFFD45A;
+		}
+	}
+
+	//카드가 뒤집힐 때 배너마다 다른 효과 (별이 많을수록 크게)
+	private void flipFx( Card c ){
+		int stars = c.res.stars;
+		int n = stars >= 5 ? 14 : (stars == 4 ? 7 : 3);
+		boolean big = stars >= 4;
+		boolean m = Gacha.master();
+		Emitter em = new Emitter();
+		em.pos( c.left() + 2, c.top() + 2, c.width() - 4, c.height() - 4 );
+		add( em );
+		PointF center = new PointF( c.left() + c.width() / 2f, c.top() + c.height() / 2f );
+		switch (banner){
+			case CASINO:
+				em.burst( Speck.factory( Speck.COIN ), n );
+				if (big) Sample.INSTANCE.play( Assets.Sounds.GOLD, 0.8f, 1.1f );
+				break;
+			case AUCTION:
+				em.burst( Speck.factory( Speck.STAR ), n );
+				if (big) Sample.INSTANCE.play( Assets.Sounds.HIT_STRONG, 0.6f, 0.7f );   //경매 망치
+				break;
+			case STORM: {
+				em.burst( SparkParticle.FACTORY, n );
+				if (big){
+					Lightning l = new Lightning( new PointF( center.x + (c.width() / 4f), 0 ), center, null );
+					if (m) l.tint( 0xFF4050, 0.85f );
+					add( l );
+					Sample.INSTANCE.play( Assets.Sounds.LIGHTNING, 0.7f );
+				}
+				break;
+			}
+			case STEAM:
+				em.burst( Speck.factory( Speck.STEAM ), n );
+				if (big) Sample.INSTANCE.play( Assets.Sounds.PUFF, 0.8f, 0.9f );
+				break;
+			case LIBRARY:
+				em.burst( PurpleParticle.BURST, n + 2 );
+				if (big) Sample.INSTANCE.play( Assets.Sounds.READ, 0.8f, 1.1f );
+				break;
+			case ALIEN:
+				em.burst( EnergyParticle.FACTORY, n + 2 );
+				if (big){
+					add( new Beam.LightRay( new PointF( center.x, 0 ), center ) );
+					Sample.INSTANCE.play( Assets.Sounds.RAY, 0.6f, 1.3f );
+				}
+				break;
+			default:
+				em.burst( Speck.factory( Speck.LIGHT ), n );
+				break;
+		}
 	}
 
 	@Override
@@ -238,7 +325,7 @@ public class WndGachaReveal extends Window {
 			glow.alpha( 0 );
 			add( glow );
 
-			back = GachaArt.cardBack();
+			back = GachaArt.cardBack( banner, Gacha.master() );
 			back.origin.set( back.width / 2f, back.height / 2f );
 			back.scale.set( k );
 			add( back );
@@ -249,11 +336,7 @@ public class WndGachaReveal extends Window {
 			face.visible = false;
 			add( face );
 
-			icon = new ItemSprite( shownItem() );
-			icon.origin.set( icon.width / 2f, icon.height / 2f );
-			icon.scale.set( k );
-			icon.visible = false;
-			add( icon );
+			//아이템 그림은 뒤집히는 순간에 만듦 (ItemSprite는 스스로 visible을 켜서, 미리 만들어 두면 뒷면 위로 비침)
 
 			for (int i = 0; i < res.stars; i++){
 				Image s = GachaArt.star( res.stars, false );
@@ -278,8 +361,10 @@ public class WndGachaReveal extends Window {
 			back.y = cy - back.height / 2f;
 			face.x = back.x;
 			face.y = back.y;
-			icon.x = cx - icon.width / 2f;
-			icon.y = cy - 3 * k - icon.height / 2f;
+			if (icon != null){
+				icon.x = cx - icon.width / 2f;
+				icon.y = cy - 3 * k - icon.height / 2f;
+			}
 			float sw = 5 * k;
 			//6성은 별이 많아 더 겹쳐 놓음 (카드 너비 안에 들게)
 			float ov = stars.size() >= 6 ? 2 * k : k;
@@ -306,7 +391,14 @@ public class WndGachaReveal extends Window {
 		private void showFace( boolean sound ){
 			back.visible = false;
 			face.visible = true;
-			icon.visible = true;
+			if (icon == null){
+				icon = new ItemSprite( shownItem() );
+				icon.origin.set( icon.width / 2f, icon.height / 2f );
+				icon.scale.set( k );
+				add( icon );
+				layout();
+			}
+			flipFx( this );
 			if (sound){
 				if (res.stars >= 5)      bigReveal();
 				else if (res.stars == 4) Sample.INSTANCE.play( Assets.Sounds.CHARMS, 0.9f, 1.15f );
@@ -323,8 +415,9 @@ public class WndGachaReveal extends Window {
 
 		private void finishFlip(){
 			face.scale.set( k );
-			icon.scale.set( k );
+			if (icon != null) icon.scale.set( k );
 			back.brightness( 1f );
+			back.resetColor();
 			for (Image s : stars) s.visible = true;
 			revealed = true;
 		}
@@ -339,6 +432,11 @@ public class WndGachaReveal extends Window {
 				shimmer -= e;
 				float w = (float) Math.sin( time * 40f );
 				back.brightness( 1.3f + 0.4f * w );
+				int sc = shimmerColor( res.stars );
+				float st = 0.25f + 0.15f * w;
+				back.ra = ((sc >> 16) & 0xFF) / 255f * st;
+				back.ga = ((sc >> 8) & 0xFF) / 255f * st;
+				back.ba = (sc & 0xFF) / 255f * st;
 				back.x = cx - back.width / 2f + w * 0.6f * k;
 				glow.alpha( Math.min( 0.8f, glow.alpha() + e * 2f ) );
 				if (shimmer < 0){
@@ -353,7 +451,7 @@ public class WndGachaReveal extends Window {
 					if (!face.visible) showFace( true );
 					float s = Math.min( 1f, (t - 0.5f) * 2f );
 					face.scale.x = k * Math.max( 0.01f, s );
-					icon.scale.x = k * Math.max( 0.01f, s );
+					if (icon != null) icon.scale.x = k * Math.max( 0.01f, s );
 				}
 				if (t >= 1f) finishFlip();
 			}

@@ -44,6 +44,13 @@ public class GachaArt {
 		return new Image( Assets.Interfaces.GACHA, 160, 0, CARD_W, CARD_H );
 	}
 
+	//배너별 카드 뒷면 (160,230)~ 4장씩 한 줄: Gacha.Banner 순서 일곱 장, 그다음 마스터판 일곱 장
+	//로열 카지노 스페이드 · 골동품 경매 왕관 · 행운의 테이블(원래 뒷면) · 폭풍의 성 번개 · 스팀펑크 톱니 · 낡은 도서관 책 · 외계 기술 행성
+	public static Image cardBack( com.shatteredpixel.shatteredpixeldungeon.items.gacha.Gacha.Banner b, boolean master ){
+		int i = b.ordinal() + (master ? 7 : 0);
+		return new Image( Assets.Interfaces.GACHA, 160 + (i % 4) * CARD_W, 230 + (i / 4) * CARD_H, CARD_W, CARD_H );
+	}
+
 	public static Image cardFace( int stars ){
 		if (stars >= 6) return new Image( Assets.Interfaces.GACHA, 160, 120, CARD_W, CARD_H );
 		int s = Math.max( 3, Math.min( 5, stars ) );

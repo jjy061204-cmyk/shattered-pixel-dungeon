@@ -41,6 +41,12 @@ public class Chrome {
 		TAB_SET,
 		TAB_SELECTED,
 		TAB_UNSELECTED,
+		//모드: 어나더 마스터의 붉은 비단·금실 틀 (원작 틀과 같은 크기·여백)
+		MASTER_WINDOW,
+		MASTER_TAB_SET,
+		MASTER_TAB_SELECTED,
+		MASTER_TAB_UNSELECTED,
+		MASTER_TOAST,
 		BLANK
 	}
 	
@@ -76,6 +82,16 @@ public class Chrome {
 			return new NinePatch( Asset, 65, 22, 8, 13, 3, 7, 3, 5 );
 		case TAB_UNSELECTED:
 			return new NinePatch( Asset, 75, 22, 8, 13, 3, 7, 3, 5 );
+		case MASTER_WINDOW:
+			return new NinePatch( Assets.Interfaces.MASTER_UI, 0, 0, 20, 20, 6 );
+		case MASTER_TAB_SET:
+			return new NinePatch( Assets.Interfaces.MASTER_UI, 20, 0, 20, 20, 6 );
+		case MASTER_TAB_SELECTED:
+			return new NinePatch( Assets.Interfaces.MASTER_UI, 40, 0, 8, 13, 3, 7, 3, 5 );
+		case MASTER_TAB_UNSELECTED:
+			return new NinePatch( Assets.Interfaces.MASTER_UI, 48, 0, 8, 13, 3, 7, 3, 5 );
+		case MASTER_TOAST:
+			return new NinePatch( Assets.Interfaces.MASTER_UI, 56, 0, 9, 9, 4 );
 		case BLANK:
 			return new NinePatch( Asset, 45, 0, 1, 1, 0, 0, 0, 0 );
 		default:

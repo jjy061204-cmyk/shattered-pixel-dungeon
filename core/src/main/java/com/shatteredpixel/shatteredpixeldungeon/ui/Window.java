@@ -49,6 +49,8 @@ public class Window extends Group implements Signal.Listener<KeyEvent> {
 	protected PointerArea blocker;
 	protected ShadowBox shadow;
 	protected NinePatch chrome;
+	//모드: 어나더 마스터의 비단 바탕 (useMasterSilk)
+	protected com.shatteredpixel.shatteredpixeldungeon.ui.MasterSilk silk;
 
 	public static final int WHITE = 0xFFFFFF;
 	public static final int TITLE_COLOR = 0xFFFF44;
@@ -126,6 +128,7 @@ public class Window extends Group implements Signal.Listener<KeyEvent> {
 		chrome.size(
 			width + chrome.marginHor(),
 			height + chrome.marginVer() );
+		layoutSilk();
 		
 		camera.resize( (int)chrome.width, (int)chrome.height );
 
@@ -224,4 +227,27 @@ public class Window extends Group implements Signal.Listener<KeyEvent> {
 		hide();
 	}
 
+
+	//모드: 마스터라면 창 틀을 붉은 비단·금실 틀로 바꾸고 안쪽에 비단 무늬를 깖 (인벤토리·뽑기 창)
+	protected void useMasterSilk(){
+		if (silk != null || !com.shatteredpixel.shatteredpixeldungeon.ui.MasterSilk.on()) return;
+		NinePatch n = Chrome.get( this instanceof com.shatteredpixel.shatteredpixeldungeon.windows.WndTabbed
+				? Chrome.Type.MASTER_TAB_SET : Chrome.Type.MASTER_WINDOW );
+		n.x = chrome.x;
+		n.y = chrome.y;
+		n.size( chrome.width, chrome.height );
+		int idx = indexOf( chrome );
+		replace( chrome, n );
+		chrome = n;
+		silk = new com.shatteredpixel.shatteredpixeldungeon.ui.MasterSilk( width, height );
+		//틀 바로 위(내용보다 뒤)에 깖
+		add( silk );
+		members.remove( silk );
+		members.add( idx + 1, silk );
+		layoutSilk();
+	}
+
+	protected void layoutSilk(){
+		if (silk != null) silk.place( 0, 0, width, height );
+	}
 }

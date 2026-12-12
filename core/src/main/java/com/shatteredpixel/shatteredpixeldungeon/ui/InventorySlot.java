@@ -36,6 +36,13 @@ public class InventorySlot extends ItemSlot {
 
 	private static final int NORMAL		= 0x9953564D;
 	private static final int EQUIPPED	= 0x9991938C;
+	//모드: 어나더 마스터 — 비단 위의 어두운 붉은 칸, 장착한 칸은 금빛
+	private static final int NORMAL_M	= 0x88300810;
+	private static final int EQUIPPED_M	= 0x99B08A34;
+
+	private static int normal(){
+		return com.shatteredpixel.shatteredpixeldungeon.ui.MasterSilk.on() ? NORMAL_M : NORMAL;
+	}
 
 	private ColorBlock bg;
 
@@ -46,7 +53,7 @@ public class InventorySlot extends ItemSlot {
 
 	@Override
 	protected void createChildren() {
-		bg = new ColorBlock( 1, 1, NORMAL );
+		bg = new ColorBlock( 1, 1, normal() );
 		add( bg );
 
 		super.createChildren();
@@ -84,7 +91,7 @@ public class InventorySlot extends ItemSlot {
 					item == Dungeon.hero.belongings.ring ||
 					item == Dungeon.hero.belongings.secondWep;
 
-			bg.texture( TextureCache.createSolid( equipped ? EQUIPPED : NORMAL ) );
+			bg.texture( TextureCache.createSolid( equipped ? (com.shatteredpixel.shatteredpixeldungeon.ui.MasterSilk.on() ? EQUIPPED_M : EQUIPPED) : normal() ) );
 			bg.resetColor();
 			if (item.cursed && item.cursedKnown) {
 				bg.ra = +0.3f;
@@ -107,7 +114,7 @@ public class InventorySlot extends ItemSlot {
 				enable(false);
 			}
 		} else {
-			bg.texture( TextureCache.createSolid( NORMAL ) );
+			bg.texture( TextureCache.createSolid( normal() ) );
 			bg.resetColor();
 		}
 	}

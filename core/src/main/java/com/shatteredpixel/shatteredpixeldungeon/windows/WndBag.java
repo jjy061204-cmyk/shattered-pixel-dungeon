@@ -90,6 +90,7 @@ public class WndBag extends WndTabbed {
 	public WndBag( Bag bag, ItemSelector selector ) {
 		
 		super();
+		useMasterSilk();   //모드: 마스터의 비단 인벤토리
 		
 		if( INSTANCE != null ){
 			INSTANCE.hide();
