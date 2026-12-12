@@ -32,6 +32,17 @@ import com.watabou.noosa.audio.Sample;
 public class StyledButton extends Button {
 	
 	protected NinePatch bg;
+	private Chrome.Type bgType;
+
+	//모드: 마스터의 비단 창 안에서는 붉은 단추를 어두운 포도주빛 단추로
+	public void masterSilk(){
+		if (bgType != Chrome.Type.RED_BUTTON) return;
+		bgType = Chrome.Type.MASTER_BUTTON;
+		NinePatch n = Chrome.get( Chrome.Type.MASTER_BUTTON );
+		replace( bg, n );
+		bg = n;
+		layout();
+	}
 	protected RenderedTextBlock text;
 	protected Image icon;
 	public boolean leftJustify = false;
@@ -45,6 +56,7 @@ public class StyledButton extends Button {
 	public StyledButton(Chrome.Type type, String label, int size ){
 		super();
 		
+		bgType = type;
 		bg = Chrome.get( type );
 		addToBack( bg );
 		

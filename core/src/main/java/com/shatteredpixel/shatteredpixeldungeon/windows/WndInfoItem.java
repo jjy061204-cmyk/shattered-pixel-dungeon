@@ -41,6 +41,7 @@ public class WndInfoItem extends Window {
 	public WndInfoItem( Heap heap ) {
 
 		super();
+		useMasterSilk();   //모드: 마스터의 비단 아이템 창
 
 		if (INSTANCE != null){
 			INSTANCE.hide();
@@ -58,6 +59,7 @@ public class WndInfoItem extends Window {
 	
 	public WndInfoItem( Item item ) {
 		super();
+		useMasterSilk();   //모드: 마스터의 비단 아이템 창
 
 		if (INSTANCE != null){
 			INSTANCE.hide();

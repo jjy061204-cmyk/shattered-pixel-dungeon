@@ -721,7 +721,7 @@ public class Toolbar extends Component {
 		}
 
 		public void icon( int x, int y, int width, int height){
-			if (icon == null) icon = new Image( Assets.Interfaces.TOOLBAR );
+			if (icon == null) icon = new Image( MasterSilk.on() ? Assets.Interfaces.TOOLBAR_MASTER : Assets.Interfaces.TOOLBAR );
 			add(icon);
 
 			icon.frame( x, y, width, height);
@@ -731,7 +731,8 @@ public class Toolbar extends Component {
 		protected void createChildren() {
 			super.createChildren();
 			
-			base = new Image( Assets.Interfaces.TOOLBAR );
+			//모드: 마스터는 비단 빛깔 핫바
+			base = new Image( MasterSilk.on() ? Assets.Interfaces.TOOLBAR_MASTER : Assets.Interfaces.TOOLBAR );
 			add( base );
 		}
 		

@@ -47,6 +47,7 @@ public class Chrome {
 		MASTER_TAB_SELECTED,
 		MASTER_TAB_UNSELECTED,
 		MASTER_TOAST,
+		MASTER_BUTTON,
 		BLANK
 	}
 	
@@ -91,7 +92,9 @@ public class Chrome {
 		case MASTER_TAB_UNSELECTED:
 			return new NinePatch( Assets.Interfaces.MASTER_UI, 48, 0, 8, 13, 3, 7, 3, 5 );
 		case MASTER_TOAST:
-			return new NinePatch( Assets.Interfaces.MASTER_UI, 56, 0, 9, 9, 4 );
+			return new NinePatch( Assets.Interfaces.MASTER_UI, 32, 24, 9, 9, 4 );
+		case MASTER_BUTTON:
+			return new NinePatch( Assets.Interfaces.MASTER_UI, 41, 24, 6, 6, 2 );
 		case BLANK:
 			return new NinePatch( Asset, 45, 0, 1, 1, 0, 0, 0, 0 );
 		default:

@@ -1,7 +1,8 @@
 # 마스터 전용 비단 UI (12-13)
 #  - interfaces/master_ui.png 64x64: 원작 창 틀(chrome.png)을 붉은 비단·금실 빛깔로 옮긴 조각들 + 금실 수놓기 모서리 장식
 #      (0,0) 창 20x20(여백 6) · (20,0) 탭 묶음 창 20x20(여백 6) · (40,0) 고른 탭 8x13 · (48,0)안 고른 탭 8x13
-#      (56,0) 반투명 판(가방 칸 바탕) 9x9(여백 4) · (0,24) 왼쪽 위 모서리 수놓기 16x16 · (16,24) 오른쪽 아래 16x16
+#      (0,24) 왼쪽 위 모서리 수놓기 16x16 · (16,24) 오른쪽 아래 16x16 · (32,24) 반투명 판 9x9(여백 4) · (41,24) 단추 6x6(여백 2)
+#  - interfaces/toolbar_master.png: 퀵슬롯 핫바 단추 바탕을 같은 빛깔로
 #  - interfaces/master_silk.png 32x32: 창 안쪽에 깔리는 비단 무늬(이어 붙여 깔림) — 붉은 비단결 + 은은한 구름 무늬 + 드문드문 금실 매화
 #  - gacha.png (160,230)~ 배너별 카드 뒷면 22x30 14장 (일곱 배너 × 도박사·마스터), 4장씩 한 줄
 # 실행: python3 master_ui.py [저장소 뿌리]
@@ -10,46 +11,49 @@ from PIL import Image
 ROOT = sys.argv[1] if len(sys.argv) > 1 else '.'
 CH = Image.open(f'{ROOT}/core/src/main/assets/interfaces/chrome.png').convert('RGBA')
 
-# 원작 틀의 밝기 단계 → 붉은 비단·금실
+# 원작 틀의 밝기 → 차분한 포도주빛 비단·바랜 금실 (12-13 저녁: 눈이 덜 피로하게 채도·밝기를 낮춤)
 def lum(c): return c[0]*0.3 + c[1]*0.59 + c[2]*0.11
-STEPS = [  # (원작 밝기 이하, 새 색)
-    (48,  (58, 8, 16)),
-    (54,  (76, 10, 20)),
-    (60,  (100, 16, 28)),   # 창 안쪽(비단 바탕)
-    (66,  (104, 18, 30)),
-    (75,  (88, 14, 26)),
-    (83,  (124, 72, 22)),
-    (92,  (146, 96, 28)),   # 어두운 금
-    (106, (170, 120, 38)),
-    (125, (214, 162, 52)),  # 금
-    (135, (226, 176, 66)),
-    (150, (242, 202, 98)),
-    (999, (255, 230, 140)), # 밝은 금
+STOPS = [  # (원작 밝기, 새 색) 사이는 고르게 섞음
+    (40,  (30, 10, 15)),
+    (59,  (60, 20, 28)),    # 창 안쪽 = 비단 바탕
+    (70,  (72, 30, 34)),
+    (85,  (104, 70, 42)),   # 어두운 금실
+    (123, (150, 116, 70)),  # 금실
+    (160, (190, 160, 110)), # 밝은 금실
+    (200, (214, 190, 140)),
 ]
-def recolor(c):
+def grad(l, stops=STOPS):
+    if l <= stops[0][0]: return stops[0][1]
+    for (l0, c0), (l1, c1) in zip(stops, stops[1:]):
+        if l <= l1:
+            t = (l - l0) / (l1 - l0)
+            return tuple(round(c0[i] + (c1[i] - c0[i]) * t) for i in range(3))
+    return stops[-1][1]
+def recolor(c, stops=STOPS):
     if c[3] == 0: return c
-    l = lum(c)
-    for lim, col in STEPS:
-        if l <= lim: return col + (c[3],)
-def swap(x, y, w, h):
-    src = CH.crop((x, y, x+w, y+h)); out = Image.new('RGBA', (w, h))
+    return grad(lum(c), stops) + (c[3],)
+def swap(x, y, w, h, stops=STOPS, src_img=None):
+    src = (src_img or CH).crop((x, y, x+w, y+h)); out = Image.new('RGBA', (w, h))
     for j in range(h):
         for i in range(w):
-            out.putpixel((i, j), recolor(src.getpixel((i, j))))
+            out.putpixel((i, j), recolor(src.getpixel((i, j)), stops))
     return out
+# 붉은 단추 → 어두운 포도주빛 단추
+BTN_STOPS = [(30, (34, 10, 14)), (60, (62, 22, 28)), (90, (96, 44, 44)), (130, (136, 84, 66)), (200, (176, 138, 98))]
 
-UI = Image.new('RGBA', (64, 64), (0, 0, 0, 0))
+UI = Image.new('RGBA', (64, 64), (0, 0, 0, 0))   # (32,24) 반투명 판 9x9 · (41,24) 단추 6x6
 win = swap(0, 0, 20, 20)
 # 안쪽 가운데는 비단 바탕색과 같게
 UI.paste(win, (0, 0))
 UI.paste(swap(64, 0, 20, 20), (20, 0))
 UI.paste(swap(65, 22, 8, 13), (40, 0))
 UI.paste(swap(75, 22, 8, 13), (48, 0))
-UI.paste(swap(29, 9, 9, 9), (56, 0))
+UI.paste(swap(29, 9, 9, 9), (32, 24))
+UI.paste(swap(38, 0, 6, 6, BTN_STOPS), (41, 24))
 
 # 모서리 수놓기: 모서리의 금실 모란(가운데 붉은 수술) + 위·왼쪽 가장자리를 따라 뻗는 덩굴과 잎
-GOLD, GOLD_D, GOLD_L = (226, 176, 66), (164, 112, 34), (255, 232, 150)
-CC = {'G': GOLD + (235,), 'g': GOLD_D + (220,), 'Y': GOLD_L + (240,), 'R': (196, 36, 52, 255), 'r': (150, 24, 40, 255)}
+GOLD, GOLD_D, GOLD_L = (150, 118, 70), (110, 82, 48), (184, 154, 104)
+CC = {'G': GOLD + (210,), 'g': GOLD_D + (190,), 'Y': GOLD_L + (220,), 'R': (128, 38, 46, 255), 'r': (96, 26, 34, 255)}
 CORNER = [
  "................",
  ".gGGGg..........",
@@ -79,22 +83,20 @@ UI.alpha_composite(c, (0, 24))
 UI.alpha_composite(c.transpose(Image.ROTATE_180), (16, 24))
 UI.save(f'{ROOT}/core/src/main/assets/interfaces/master_ui.png')
 
-# 비단 무늬 32x32: 붉은 비단 바탕에 옅은 마름모 무늬(능화문), 마름모가 만나는 곳마다 금실 꽃
-BASE = (100, 16, 28)
+# 비단 무늬 32x32: 차분한 포도주빛 비단에 아주 옅은 마름모 무늬(능화문), 마름모가 만나는 곳 하나 건너 하나에 바랜 금실 점
+BASE = (60, 20, 28)
 silk = Image.new('RGBA', (32, 32), BASE + (255,))
 px = silk.load()
 for y in range(32):
     for x in range(32):
         r, g, b = BASE
-        if (x + 2 * y) % 8 in (0, 1): r, g, b = r + 4, g + 2, b + 2      # 비단결
-        if (x + y) % 16 == 0 or (x - y) % 16 == 0: r, g, b = 116, 24, 36  # 마름모
+        if (x + 2 * y) % 8 in (0, 1): r, g, b = r + 3, g + 1, b + 1      # 비단결
+        if (x + y) % 16 == 0 or (x - y) % 16 == 0: r, g, b = 70, 26, 34    # 마름모
         px[x, y] = (r, g, b, 255)
-for (cx, cy) in ((0, 0), (16, 16), (0, 16), (16, 0)):
-    gold = (cx + cy) % 32 == 0
-    col = (196, 142, 50) if gold else (134, 34, 46)
+for (cx, cy) in ((0, 0), (16, 16)):
     for dx, dy in ((0, -1), (-1, 0), (1, 0), (0, 1)):
-        px[(cx + dx) % 32, (cy + dy) % 32] = col + (255,)
-    px[cx, cy] = ((240, 196, 92) if gold else (150, 40, 52)) + (255,)
+        px[(cx + dx) % 32, (cy + dy) % 32] = (84, 44, 38, 255)
+    px[cx, cy] = (126, 98, 60, 255)
 silk.save(f'{ROOT}/core/src/main/assets/interfaces/master_silk.png')
 
 # ---- 배너별 카드 뒷면 22x30 ----
@@ -250,10 +252,10 @@ PALS = {  # 바탕, 바탕 무늬, 무늬 밝은, 무늬 어두운, 테두리, �
  'alien':   ((12, 16, 26), (40, 140, 170), (150, 245, 255), (60, 190, 220), (120, 140, 160), (220, 240, 250), (50, 60, 80)),
 }
 # 마스터: 붉은 비단 바탕 + 금실 무늬·금테 (적뢰의 성만 무늬가 붉은 번개)
-MPAL = lambda k: ((92, 14, 26), (126, 30, 42),
-                  (255, 120, 120) if k == 'storm' else (255, 226, 130),
-                  (200, 50, 60) if k == 'storm' else (190, 140, 46),
-                  (226, 176, 66), (255, 232, 150), (120, 70, 20))
+MPAL = lambda k: ((62, 20, 28), (80, 30, 38),
+                  (214, 110, 110) if k == 'storm' else (206, 172, 112),
+                  (150, 60, 64) if k == 'storm' else (150, 116, 66),
+                  (150, 118, 70), (190, 160, 110), (78, 52, 30))
 
 G = Image.open(f'{ROOT}/core/src/main/assets/interfaces/gacha.png').convert('RGBA')
 ORIG_BACK = G.crop((160, 0, 182, 30))
@@ -292,8 +294,10 @@ def master_table():
         for x in range(22):
             r, g, b, al = p[x, y]
             if al == 0: continue
-            if b > r + 20:  # 남색 바탕 → 붉은 비단
-                p[x, y] = (int(b * 0.75) + 30, int(g * 0.3), int(g * 0.4) + 10, al)
+            if b > r + 20:  # 남색 바탕 → 포도주빛 비단
+                p[x, y] = (int(b * 0.45) + 24, int(g * 0.25) + 8, int(g * 0.3) + 12, al)
+            elif r > 150 and g > 110:  # 금테 → 바랜 금
+                p[x, y] = (int(r * 0.72), int(g * 0.72), int(b * 0.8), al)
     return im
 backs = []
 for k in ORDER:
@@ -305,8 +309,18 @@ for i, b in enumerate(backs):
     G.paste(Image.new('RGBA', (22, 30), (0, 0, 0, 0)), (x, y)); G.alpha_composite(b, (x, y))
 G.save(f'{ROOT}/core/src/main/assets/interfaces/gacha.png')
 
+# 퀵슬롯 핫바(toolbar.png): 단추 바탕(왼쪽 150칸)만 같은 빛깔로, 가방·시계·돋보기 아이콘은 그대로
+TB = Image.open(f'{ROOT}/core/src/main/assets/interfaces/toolbar.png').convert('RGBA')
+TB_STOPS = [(50, (34, 12, 18)), (73, (58, 22, 28)), (100, (86, 40, 40)), (140, (128, 92, 62)), (175, (162, 132, 92)), (220, (190, 162, 118))]
+tbm = TB.copy()
+for y in range(TB.height):
+    for x in range(150):
+        tc = TB.getpixel((x, y))
+        if tc[3]: tbm.putpixel((x, y), recolor(tc, TB_STOPS))
+tbm.save(f'{ROOT}/core/src/main/assets/interfaces/toolbar_master.png')
+
 # 미리보기
-prev = Image.new('RGBA', (14 * 24 + 4, 34 + 70), (40, 36, 44, 255))
+prev = Image.new('RGBA', (14 * 24 + 4, 34 + 70 + 34), (40, 36, 44, 255))
 for i, b in enumerate(backs): prev.alpha_composite(b, (2 + i * 24, 2))
 win_demo = Image.new('RGBA', (100, 60))
 # 창 미리보기: 틀 + 비단 깔기
@@ -323,5 +337,8 @@ for y in range(6, 54):
         w.putpixel((x, y), silk.getpixel(((x - 6) % 32, (y - 6) % 32)))
 w.alpha_composite(c, (6, 6)); w.alpha_composite(c.transpose(Image.ROTATE_180), (94 - 16, 54 - 16))
 prev.alpha_composite(w, (2, 38))
+prev.alpha_composite(tbm.crop((0, 0, 200, 30)), (110, 40))
+btn = ninepatch(UI.crop((41, 24, 47, 30)), 60, 16, 2)
+prev.alpha_composite(btn, (110, 75))
 prev.resize((prev.width * 4, prev.height * 4), Image.NEAREST).save('/tmp/mu/preview.png')
 print('ok')

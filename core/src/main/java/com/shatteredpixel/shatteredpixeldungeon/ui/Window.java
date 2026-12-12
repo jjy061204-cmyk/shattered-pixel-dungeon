@@ -247,6 +247,35 @@ public class Window extends Group implements Signal.Listener<KeyEvent> {
 		layoutSilk();
 	}
 
+	//비단 창 안의 붉은 단추를 모두 포도주빛으로 (처음 그리기 전에 한 번, 나중에 붙는 것은 add에서)
+	private boolean silkStyled = false;
+	private static void silkButtons( Group g ){
+		for (int i = 0; i < g.length; i++){
+			com.watabou.noosa.Gizmo m = g.member( i );
+			if (m instanceof StyledButton) ((StyledButton) m).masterSilk();
+			if (m instanceof Group) silkButtons( (Group) m );
+		}
+	}
+
+	@Override
+	public synchronized com.watabou.noosa.Gizmo add( com.watabou.noosa.Gizmo g ) {
+		com.watabou.noosa.Gizmo r = super.add( g );
+		if (silk != null && silkStyled){
+			if (g instanceof StyledButton) ((StyledButton) g).masterSilk();
+			if (g instanceof Group) silkButtons( (Group) g );
+		}
+		return r;
+	}
+
+	@Override
+	public synchronized void update() {
+		if (silk != null && !silkStyled){
+			silkStyled = true;
+			silkButtons( this );
+		}
+		super.update();
+	}
+
 	protected void layoutSilk(){
 		if (silk != null) silk.place( 0, 0, width, height );
 	}

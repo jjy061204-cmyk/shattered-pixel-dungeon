@@ -92,6 +92,11 @@ public class Group extends Gizmo {
 		super.kill();
 	}
 	
+	//모드: 바깥 패키지에서 자식을 하나씩 훑을 때 (마스터 비단 창의 단추 바꾸기)
+	public synchronized Gizmo member( int i ) {
+		return members.get( i );
+	}
+
 	public synchronized int indexOf( Gizmo g ) {
 		return members.indexOf( g );
 	}
