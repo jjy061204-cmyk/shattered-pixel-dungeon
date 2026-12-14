@@ -1,4 +1,4 @@
-# 정령사 동작 v14: elem14 손도트(paint14.py → elem14.txt → final14.py → base.npy, parts.npz)로 elem11/anim12.py와 같은 동작 80장(꽃 핀 숲의 지팡이 포함, 사뿐한 걸음).
+# 정령사 동작 v11 3판: make3.py가 손본 2판 밑그림(base.npy, parts.npz)으로 anim12.py와 똑같은 동작 80장(꽃 핀 숲의 지팡이 포함, 사뿐한 걸음).
 # elem7/anim7.py·elem8/anim8.py와 같은 동작·같은 차례(80장, HeroSprite의 ELEMENTALIST 표 그대로)를 만듦
 #  - 부위를 정수 칸으로만 옮김 (드릴 머리 6마디 물결, 머리·리본 한 박자 늦게, 치마 3단·두 발 따로)
 #  - 캐릭터 선택 그림처럼 앞손(화면 오른쪽)에 꽃 달린 긴 숲의 지팡이를 늘 들고 있음: 손을 따라 움직이고 동작마다 기울기가 바뀜.
@@ -8,7 +8,7 @@ import math, os, json
 import numpy as np, cv2
 from PIL import Image
 from scipy import ndimage as ndi
-from final14 import eye_pixels, LINE_RING as LINE, K2, GRIP as BODY_GRIP
+from make3 import eye_pixels, LINE_RING as LINE, K2, GRIP as BODY_GRIP
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, '..', '..', '..', 'core', 'src', 'main', 'assets', 'sprites', 'elementalist_hd.png')
@@ -29,9 +29,9 @@ DRR = P['drillR'] & A0 & ~HEAD_ALL & ~HAND & ~DRL
 HANDL = P['backhand'] & A0 & ~HEAD_ALL & ~DRL & ~DRR
 LEGS = P['legs'] & A0 & ~HEAD_ALL & ~DRL & ~DRR
 _used = HEAD_ALL | HAND | DRL | DRR | HANDL | LEGS
-TORSO = A0 & ~_used & (YY < 41)
+TORSO = A0 & ~_used & (YY < 40)
 SKIRT = A0 & ~_used & ~TORSO
-CUTS = [0, 18, 22, 26, 30, 34, 64]           # 드릴 마디 (뿌리 → 끝)
+CUTS = [0, 17, 22, 27, 32, 37, 64]           # 드릴 마디 (뿌리 → 끝)
 LAYERS = {'skirt': SKIRT & (YY < 45), 'skirtMid': SKIRT & (YY >= 45) & (YY < 50), 'skirtHem': SKIRT & (YY >= 50),
           'legsL': LEGS & (XX <= 31), 'legsR': LEGS & (XX >= 32), 'torso': TORSO, 'handL': HANDL, 'hand': HAND}
 for i in range(6):
@@ -43,13 +43,13 @@ ORDER = ['skirt', 'skirtMid', 'skirtHem', 'legsL', 'legsR', 'torso', 'handL'] + 
 assert sum(m.sum() for m in LAYERS.values()) == A0.sum(), '부위가 그림을 빠짐없이·겹침없이 나눠야 함'
 UPPER = {'torso', 'hand', 'handL', 'head', 'bowL', 'bowR'} | {f'd{s}{i}' for s in 'lr' for i in range(6)}
 HEADED = {'head', 'bowL', 'bowR', 'dl0', 'dr0'}
-GLOVE = HAND & (BASE[..., :3].min(-1) > 150) & (XX >= 46) & (YY <= 39)       # 지팡이를 감싸 쥔 장갑 칸 (지팡이 위에 다시 그림)
+GLOVE = HAND & (BASE[..., :3].min(-1) > 150) & (XX >= 43)       # 지팡이를 감싸 쥔 장갑 칸 (지팡이 위에 다시 그림)
 
 # ── 눈: 그림의 칸을 옮겨서만 감음 ──
 _ep = eye_pixels()
 EYES = [dict(lash=[(x, y) for (x, y, k) in _ep if k == 'L' and (x < 32) == left],
              iris=[(x, y) for (x, y, k) in _ep if k != 'L' and (x < 32) == left]) for left in (True, False)]
-FACE_BOX = (25, 21, 41, 30)
+FACE_BOX = (26, 22, 42, 31)
 def eye_image(img, state):
     if state is None: return img
     out = img.copy()
