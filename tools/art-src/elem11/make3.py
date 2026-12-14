@@ -10,10 +10,41 @@ import numpy as np
 from scipy import ndimage as ndi
 from skimage.color import rgb2lab, lab2rgb
 import make as M
-from make2 import flat, paint, deepen, neck, legs, eye_pixels, parts, LINE_RING, K2, GRIP, EYEC
+from make2 import flat, paint, deepen, neck, legs, parts, LINE_RING, K2, GRIP, EYEC
+from make2 import eye_pixels as _eye2
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 N8 = [(dx, dy) for dy in (-1, 0, 1) for dx in (-1, 0, 1) if dx or dy]
+
+# 4판 손질(12-14 밤): 꼬마 느낌을 살리려 눈 아래에 홍채 한 줄을 더해 눈을 한 칸 키움 (깜빡일 때 함께 감김)
+EYE_ROW = {'left': [(28, 27, 'M'), (29, 27, 'B'), (30, 27, 'M')], 'right': [(35, 28, 'M'), (36, 28, 'B'), (37, 28, 'M')]}
+def eye_pixels():
+    out = list(_eye2())
+    # 원래 둘째 줄(M B M)은 한 단 짙게(D M D)로 바꿔 위에서 아래로 짙음 → 밝음이 되게 (k는 색 이름)
+    out = [(x, y, {'M': 'D', 'B': 'M'}.get(k, k) if (x, y) in ((28, 26), (29, 26), (30, 26), (35, 27), (36, 27), (37, 27)) else k) for (x, y, k) in out]
+    return out + EYE_ROW['left'] + EYE_ROW['right']
+
+def polish(o, prot):
+    """조금만 손보는 꼬마 느낌: 얼굴 흰빛을 따뜻한 살빛으로, 볼에 홍조, 목·어깨의 새까만 칸을 짙은 갈색으로"""
+    out = o.copy()
+    lab = rgb2lab(o[..., :3] / 255.0)
+    x0, y0, x1, y1 = 25, 21, 38, 32                                   # 얼굴 (머리카락 칸은 색이 진해 해당 없음)
+    for y in range(y0, y1):
+        for x in range(x0, x1):
+            if not o[y, x, 3] or prot[y, x]: continue
+            L, a, b = lab[y, x]
+            if L > 62 and abs(a) < 8 and abs(b) < 12:                  # 흰빛·회빛 살 → 살구빛 살
+                t = min(1.0, max(0.0, (L - 62) / 36))
+                lo, hi = np.array([214, 168, 152]), np.array([255, 240, 228])
+                out[y, x, :3] = (lo + (hi - lo) * t).astype(np.uint8)
+    for (x, y) in ((27, 28), (28, 28), (29, 28), (35, 29), (36, 29)):     # 볼 홍조
+        if o[y, x, 3]: out[y, x, :3] = (250, 178, 166) if (x, y) not in ((27, 28), (36, 29)) else (246, 196, 182)
+    dark = (o[..., 3] > 0) & (o[..., :3].max(-1) < 24)
+    YY, XX = np.mgrid[0:64, 0:64]
+    dark &= (YY >= 29) & (YY <= 36) & (XX >= 26) & (XX <= 46)
+    out[dark, :3] = (70, 32, 28)
+    for (x, y, k) in eye_pixels(): out[y, x, :3] = M.EYEC[k]; out[y, x, 3] = 255
+    return out
 
 def make2_base():
     """make2.py의 __main__과 똑같이 2판 밑그림과 겹 지도를 만듦"""
@@ -96,5 +127,6 @@ if __name__ == '__main__':
     floor[P['head'] | P['drillL'] | P['drillR']] = 28.0
     d = lift_green(d, prot, floor)
     d = separate(d, P)
+    d = polish(d, prot)
     np.save(os.path.join(HERE, 'base.npy'), d)
     np.savez_compressed(os.path.join(HERE, 'parts.npz'), **P)

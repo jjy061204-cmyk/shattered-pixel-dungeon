@@ -1,4 +1,5 @@
-# 정령사 동작 v11 3판: make3.py가 손본 2판 밑그림(base.npy, parts.npz)으로 anim12.py와 똑같은 동작 80장(꽃 핀 숲의 지팡이 포함, 사뿐한 걸음).
+# 정령사 동작 v11 4판: make3.py가 손본 2판 밑그림(base.npy, parts.npz)으로 anim12.py와 같은 동작 80장(꽃 핀 숲의 지팡이 포함, 사뿐한 걸음)
+#  + 고유 대기 동작 셋(80~): 네 정령 빛방울 · 꽃 피우기 · '오호호' 웃음.
 # elem7/anim7.py·elem8/anim8.py와 같은 동작·같은 차례(80장, HeroSprite의 ELEMENTALIST 표 그대로)를 만듦
 #  - 부위를 정수 칸으로만 옮김 (드릴 머리 6마디 물결, 머리·리본 한 박자 늦게, 치마 3단·두 발 따로)
 #  - 캐릭터 선택 그림처럼 앞손(화면 오른쪽)에 꽃 달린 긴 숲의 지팡이를 늘 들고 있음: 손을 따라 움직이고 동작마다 기울기가 바뀜.
@@ -395,8 +396,135 @@ def curtsy():
         out.append(frame(o, eyes[t], tilt=tl[t])[0])
     return out
 
+
+# ───────── 4판(12-14 밤)에 더한 고유 대기 동작 ─────────
+ORBS = [((70, 150, 240), (190, 232, 255)),     # 물
+        ((236, 100, 52), (255, 214, 130)),     # 불
+        ((176, 128, 58), (238, 206, 138)),     # 땅
+        ((110, 210, 150), (226, 255, 236))]    # 바람
+def orb(img, x, y, k, size=2, behind=False):
+    """정령 빛방울: size 1 = 한 칸, 2 = 십자 3x3. behind면 몸 뒤라 빈 칸에만"""
+    c, cl = ORBS[k]; dk = tuple(int(v * 0.62) for v in c)
+    if size == 1: cells = [((0, 0), cl)]
+    elif size == 2: cells = [((0, 0), cl), ((1, 0), c), ((-1, 0), c), ((0, 1), c), ((0, -1), c)]
+    else:                                             # 마름모 빛방울: 가운데 흰빛, 둘레로 갈수록 짙게
+        cells = [((0, 0), (255, 255, 246)), ((-1, 0), cl), ((0, -1), cl), ((1, 0), c), ((0, 1), c),
+                 ((-1, -1), c), ((1, -1), c), ((-1, 1), c), ((1, 1), dk), ((-2, 0), c), ((2, 0), dk), ((0, -2), c), ((0, 2), dk)]
+    for (dx, dy), col in cells:
+        X, Y = int(round(x)) + dx, int(round(y)) + dy
+        if 0 <= X < F and 0 <= Y < F and (not behind or img[Y, X, 3] == 0): img[Y, X] = col + (255,)
+
+def elements():
+    """네 정령 빛방울(물·불·땅·바람)이 지팡이 꽃에서 하나씩 나와 몸 둘레를 돌고, 고개로 좇다가 꽃으로 모여 반짝 → 방긋"""
+    n = 14; cx, cy, rx, ry = 32.5, 38, 30, 11
+    out = []
+    for t in range(n):
+        o = {'bowL': (0, 1 if t in (3, 9) else 0), 'bowR': (0, 1 if t in (5, 11) else 0)}
+        pos = []
+        for k in range(4):
+            if t < k: continue
+            if t >= 10:                               # 꽃으로 모여듦
+                pos.append(('in', k, (t - 9) / 3.0)); continue
+            if t == k: pos.append(('flower', k, 0)); continue
+            th = -0.6 + 0.85 * (t - k) + k * 0.25     # 꽃(오른쪽 위) 쪽에서 출발해 앞 → 왼쪽 → 뒤로 돎
+            pos.append(('orbit', k, th))
+        # 고개: 빛방울들이 몰린 쪽을 봄
+        xs = [cx + rx * math.cos(p[2]) for p in pos if p[0] == 'orbit']
+        mx = np.mean(xs) if xs else 40
+        o['head'] = (1 if mx > 38 else (-1 if mx < 26 else 0), 0)
+        eyes = 'closed' if t in (12, 13) else None
+        o = drills(o, wave(t, n, [0, 0.3, 0.6, 0.8, 1, 1.2], 0.6, 0, -1), wave(t, n, [0, 0.3, 0.6, 0.8, 1, 1.2], 0.6, 1.2, 1))
+        img, top = frame(o, eyes, tilt=[4, 3, 2, 2, 2, 3, 3, 3, 4, 4, 3, 2, 4, 4][t])
+        fx, fy = top[0], top[1] - 1
+        for (kind, k, v) in pos:
+            if kind == 'flower': orb(img, fx + (k % 2) * 2 - 1, fy - 3, k, 2)
+            elif kind == 'orbit':
+                x = cx + rx * math.cos(v); y = cy + ry * math.sin(v)
+                orb(img, x, y, k, 3, behind=math.sin(v) < -0.55)
+            else:
+                th = -0.6 + 0.85 * (9 - k) + k * 0.25
+                x0 = cx + rx * math.cos(th); y0 = cy + ry * math.sin(th)
+                a = min(1.0, v)
+                orb(img, x0 + (fx - x0) * a, y0 + (fy - 2 - y0) * a, k, 3 if a < 0.6 else 2)
+        if t == 12: sparkle(img, fx, fy - 2, 3)
+        if t == 13:
+            sparkle(img, fx, fy - 2, 1, fade=1)
+            for k, (dx, dy) in enumerate(((-6, 2), (5, -3), (-3, -6), (6, 4))): put(img, fx + dx, fy + dy, ORBS[k][1])
+        out.append(img)
+    return out
+
+FLW = [(236, 118, 164), (252, 250, 240), (252, 212, 84), (176, 140, 240)]      # 분홍·흰·노랑·보라 꽃
+SPOTS = [(14, 62, 0), (49, 62, 1), (20, 63, 2), (55, 61, 3), (8, 61, 1), (43, 63, 0)]
+def flower(img, x, y, stage, k):
+    """발치 꽃: 0 새싹 · 1 줄기+잎+봉오리 · 2 활짝(꽃잎 다섯 + 노란 꽃술) · 3 꽃잎이 떨어지며 작아짐"""
+    G1, G2 = (70, 150, 62), (150, 220, 110); c = FLW[k]; dk = tuple(int(v * 0.7) for v in c)
+    if stage == 0: put(img, x, y, G2); put(img, x - 1, y, G1)
+    elif stage == 1:
+        put(img, x, y, G1); put(img, x, y - 1, G1); put(img, x - 1, y - 1, G2); put(img, x, y - 2, c); put(img, x, y - 3, dk)
+    elif stage == 2:
+        put(img, x, y, G1); put(img, x, y - 1, G1); put(img, x - 1, y - 1, G2); put(img, x + 1, y, G2)
+        for (dx, dy) in ((0, -5), (-1, -4), (1, -4), (-1, -3), (1, -3)): put(img, x + dx, y + dy, c)
+        put(img, x - 2, y - 4, dk); put(img, x + 2, y - 4, dk); put(img, x, y - 2, dk); put(img, x, y - 4, PISTIL); put(img, x, y - 3, (226, 170, 70))
+    else:
+        put(img, x, y, G1); put(img, x, y - 1, G1); put(img, x, y - 2, dk); put(img, x - 1, y - 3, c)
+
+def bloom():
+    """지팡이로 바닥을 톡 치면 발치에 꽃이 차례로 피고, 꽃잎이 바람에 흩날리며 사라짐"""
+    n = 12; out = []
+    hand = [(0, 0), (0, -2), (0, 1), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0)]
+    dip = [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+    for t in range(n):
+        o = {'hand': hand[t], 'upper': (0, dip[t]), 'bowL': (0, 1 if t in (2, 7) else 0), 'bowR': (0, 1 if t in (2, 7) else 0),
+             'head': ((-1 if 3 <= t <= 5 else (1 if 6 <= t <= 8 else 0)), 1 if 3 <= t <= 8 else 0)}   # 발치를 내려다봄
+        o = drills(o, wave(t, n, [0, 0.3, 0.5, 0.7, 0.9, 1.1], 0.6, 0, -1), wave(t, n, [0, 0.3, 0.5, 0.7, 0.9, 1.1], 0.6, 1.2, 1))
+        eyes = 'closed' if t in (7, 8) else ('half' if t in (3, 4, 5, 6) else None)
+        img, top = frame(o, eyes)
+        hx, hy = hand_off(o); _, bot = staff_pts(BODY_GRIP[0] + hx, BODY_GRIP[1] + hy, STAFF_TILT)
+        if t == 2:                                   # 바닥에 닿은 자리에 퍼지는 빛 고리
+            for dx in (-3, -2, 2, 3): put(img, bot[0] + dx, min(63, bot[1]), (170, 255, 170))
+            put(img, bot[0] - 1, bot[1] - 1, (226, 255, 226)); put(img, bot[0] + 1, bot[1] - 1, (226, 255, 226))
+        if t == 3:
+            for dx in (-5, -4, 4, 5): put(img, bot[0] + dx, min(63, bot[1]), (110, 220, 120))
+        for i, (x, y, k) in enumerate(SPOTS):
+            st = t - 3 - i // 2                      # 둘씩 차례로 핌
+            if t >= 10: st = 3 if t == 10 else -1
+            elif st > 2: st = 2
+            if st >= 0: flower(img, x, y, st, k)
+        if t >= 9:                                   # 흩날리는 꽃잎
+            d = t - 8
+            for i, (x, y, k) in enumerate(SPOTS):
+                put(img, x + d + (i % 2), y - 6 - 3 * d - (i % 3), FLW[k]); put(img, x + d + 1 + (i % 2), y - 6 - 3 * d - (i % 3), tuple(int(v * 0.8) for v in FLW[k]))
+                if t == 11: put(img, x + d * 2, y - 12 - (i % 2) * 2, FLW[(k + 1) % 4])
+        out.append(img)
+    return out
+
+def laugh():
+    """'오호호': 고개를 살짝 젖히고 눈웃음, 어깨가 통통 들썩이며 드릴 머리가 따라 튀고, 둘레에 작은 반짝임"""
+    n = 12; out = []
+    bob = [0, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0, 0]
+    lean = [0, -1, -1, -1, -1, -1, -1, -1, -1, -1, 0, 0]
+    for t in range(n):
+        o = {'upper': (lean[t], bob[t]), 'head': (-1 if 1 <= t <= 9 else 0, 0),
+             'bowL': (0, 1 if bob[t] == 0 and 2 <= t <= 9 else 0), 'bowR': (0, 1 if bob[t] == 0 and 2 <= t <= 9 else 0)}
+        tip = 1 if bob[t] else -1
+        for k in range(6):                            # 드릴 끝이 위아래로 통통
+            if k >= 3 and 2 <= t <= 9:
+                o[f'dl{k}'] = (0, -tip if k >= 4 else 0); o[f'dr{k}'] = (0, -tip if k >= 4 else 0)
+        o = drills(o, [0, 0, 0, -1 if t in (3, 7) else 0, -1 if t in (3, 7) else 0, -1 if t in (3, 7) else 0],
+                   [0, 0, 0, 1 if t in (5, 9) else 0, 1 if t in (5, 9) else 0, 1 if t in (5, 9) else 0])
+        eyes = 'closed' if 1 <= t <= 9 else (None if t != 10 else 'half')
+        img, top = frame(o, eyes, tilt=[4, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4][t])
+        hx = lean[t] + o['head'][0]; hy = bob[t]
+        if 2 <= t <= 9:                               # 웃는 입
+            put(img, 33 + hx, 30 + hy, (196, 92, 98)); put(img, 34 + hx, 30 + hy, (226, 128, 128))
+            sp = [((13, 12), 1), ((52, 6), 1), ((9, 20), 0), ((56, 16), 0)][t % 4]
+            sparkle(img, sp[0][0], sp[0][1], sp[1] + 2, fade=0 if t % 2 else 1)
+        out.append(img)
+    return out
+
 LAYOUT = [('idle', idle), ('run', walk), ('die', die), ('attack', attack), ('operate', operate), ('fly', fly),
-          ('read', read), ('spirit', spirit), ('curtsy', curtsy), ('stop', stop), ('blink', blink)]
+          ('read', read), ('spirit', spirit), ('curtsy', curtsy), ('stop', stop), ('blink', blink),
+          ('elements', elements), ('bloom', bloom), ('laugh', laugh)]
 
 if __name__ == '__main__':
     allf = []; index = {}
