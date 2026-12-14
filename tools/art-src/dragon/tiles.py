@@ -127,7 +127,7 @@ def ash_heap(seed):
 
 def water_bank(mask, floor):
     """물가 테두리 (원작 WATER 16칸: +1 위, +2 오른쪽, +4 아래, +8 왼쪽이 땅)
-    땅 쪽부터: 비늘 바닥 → 금 테두리 돌(밝은 윗면) → 물에 드리운 그늘 (반투명)"""
+    땅 쪽부터: 판석 바닥 → 금 테두리 돌(밝은 윗면) → 물에 드리운 그늘 (반투명)"""
     from overlay import edge_depth
     im = Image.new('RGBA', (16, 16)); p = im.load(); f = floor.load()
     for y in range(16):
