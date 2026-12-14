@@ -45,6 +45,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Sleep;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Terror;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Vertigo;
 import com.shatteredpixel.shatteredpixeldungeon.effects.CellEmitter;
+import com.shatteredpixel.shatteredpixeldungeon.effects.DragonFx;
 import com.shatteredpixel.shatteredpixeldungeon.effects.MagicMissile;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Pushing;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Speck;
@@ -237,9 +238,14 @@ public class RedDragon extends Mob {
 		return phase >= 3;
 	}
 
+	//날아가 있는 동안만 맞지 않음 (날개가 찢겨 땅에서 숨을 들이마실 때는 맞음)
+	private boolean airborne(){
+		return bStage > 0 && !grounded;
+	}
+
 	@Override
 	public boolean isInvulnerable( Class effect ) {
-		return bStage > 0 || super.isInvulnerable( effect );
+		return airborne() || super.isInvulnerable( effect );
 	}
 
 	//몸이 25칸이라 한 번의 범위 공격(번개 사슬·가스·휩쓸기 등)이 여러 칸에 맞아도 한 번만 셈
@@ -254,7 +260,7 @@ public class RedDragon extends Mob {
 		lastHitTime = Actor.now();
 
 		if (!awake) awaken();
-		if (bStage > 0 || wantBreath){
+		if (airborne() || (wantBreath && bStage == 0)){
 			if (sprite != null && sprite.visible) sprite.showStatus( CharSprite.POSITIVE, Messages.get( this, "invulnerable" ) );
 			return;
 		}
@@ -281,9 +287,76 @@ public class RedDragon extends Mob {
 		for (Part p : parts()){ p.HP = HP; p.HT = HT; }
 	}
 
+	// ───── 부위 파괴 ─────
+	//머리·앞발·날개·꼬리에 따로 쌓이는 손상. 다 차면 그 부위가 부서지고 고룡이 2턴 비틀거림, 그 부위 공격이 약해짐
+	public static final int BP_HEAD = 0, BP_CLAW = 1, BP_WING = 2, BP_TAIL = 3;
+	private int[] partDmg = new int[4];
+	private boolean[] broken = new boolean[4];
+
+	public boolean broken( int part ){
+		return broken[part];
+	}
+
+	private int breakAt(){
+		return Math.round( HT * 0.10f );
+	}
+
+	//부위 칸(본체 기준 ox, oy)이 지금 바라보는 쪽에서 어느 부위인지 (-1: 몸통 안쪽)
+	private int partZone( int ox, int oy ){
+		int fx = ox * facing;
+		if (fx >= 2) return BP_HEAD;
+		if (fx <= -2) return BP_TAIL;
+		if (Math.abs( oy ) >= 2) return fx >= 0 ? BP_CLAW : BP_WING;
+		return -1;
+	}
+
+	void damageFromPart( Part p, int dmg, Object src ){
+		int pre = HP;
+		damage( dmg, src );
+		int lost = pre - HP;
+		if (lost <= 0 || !isAlive()) return;
+		int z = partZone( p.ox, p.oy );
+		if (z < 0 || broken[z]) return;
+		partDmg[z] += lost;
+		if (partDmg[z] >= breakAt()) breakPart( z );
+	}
+
+	private void breakPart( int z ){
+		broken[z] = true;
+		//예고해 둔 공격은 취소하고 2턴 비틀거림 (브레스 중에는 브레스를 이어 감)
+		if (bStage == 0){
+			pend = P_NONE;
+			pendCells = new int[0];
+			pendWait = 0;
+			recover = Math.max( recover, 2 );
+			if (sprite instanceof RedDragonSprite) ((RedDragonSprite) sprite).stagger();
+		}
+		for (Part p : parts()){
+			if (partZone( p.ox, p.oy ) == z) DragonFx.show( DragonFx.SHATTER, p.pos, facing < 0, false, Random.Float( 0.15f ) );
+		}
+		Sample.INSTANCE.play( Assets.Sounds.HIT_STRONG, 1f, 0.8f );
+		Sample.INSTANCE.play( Assets.Sounds.ROCKS, 0.7f, 1.2f );
+		PixelScene.shake( 2, 0.4f );
+		if (sprite != null && sprite.visible) sprite.showStatus( CharSprite.POSITIVE, Messages.get( this, "broken_" + z ) );
+		GLog.p( Messages.get( this, "break_" + z ) );
+	}
+
+	@Override
+	public String description() {
+		String d = super.description();
+		StringBuilder b = new StringBuilder();
+		for (int i = 0; i < 4; i++){
+			if (!broken[i]) continue;
+			if (b.length() > 0) b.append( ", " );
+			b.append( Messages.get( this, "part_" + i ) );
+		}
+		if (b.length() > 0) d += "\n\n" + Messages.get( this, "broken_list", b.toString() );
+		return d;
+	}
+
 	@Override
 	public int defenseSkill( Char enemy ) {
-		return bStage > 0 ? INFINITE_EVASION : super.defenseSkill( enemy );
+		return airborne() ? INFINITE_EVASION : super.defenseSkill( enemy );
 	}
 
 	@Override
@@ -342,8 +415,12 @@ public class RedDragon extends Mob {
 	// ───── 행동 ─────
 
 	//예고해 둔 공격
-	private static final int P_NONE = 0, P_BITE = 1, P_CONE = 2, P_CLAW = 3, P_WING = 4, P_TAIL = 5,
-			P_MOVE = 6, P_TURN = 7, P_FIRE = 8, P_FLOOD = 9;
+	//P_TONGUE(2)는 예전 저장의 '짧은 불길' 자리를 그대로 씀
+	private static final int P_NONE = 0, P_BITE = 1, P_TONGUE = 2, P_CLAW = 3, P_WING = 4, P_TAIL = 5,
+			P_MOVE = 6, P_TURN = 7, P_FIRE = 8, P_FLOOD = 9, P_SLAM = 10;
+	private int pendWait = 0;       //2턴 예고: 남은 기다림
+	private int slamCD = 4;
+	private boolean grounded = false;	//날개가 찢겨 땅에서 브레스
 	private int pend = P_NONE;
 	private int[] pendCells = new int[0];
 	private int pendStep = -1;      //걷기: 새 가운데 칸
@@ -389,11 +466,18 @@ public class RedDragon extends Mob {
 			return true;
 		}
 
+		if (pend != P_NONE && pendWait > 0){
+			pendWait--;
+			if (sprite instanceof RedDragonSprite) ((RedDragonSprite) sprite).hold( pend );
+			spend( TICK );
+			return true;
+		}
+
 		if (pend != P_NONE){
 			int was = pend;
 			resolve();
 			//분노: 치고 나서 곧바로 다음 공격을 예고 (넘어뜨린 뒤에는 쉬어 줌)
-			if (phase >= 4 && pend == P_NONE && !wantBreath && recover == 0 && was != P_TAIL && was != P_MOVE){
+			if (phase >= 4 && pend == P_NONE && !wantBreath && recover == 0 && was != P_TAIL && was != P_MOVE && was != P_SLAM){
 				decide( false );
 			}
 			return true;
@@ -452,11 +536,12 @@ public class RedDragon extends Mob {
 
 		switch (z){
 			case Z_FRONT: {
-				boolean cone = hdy >= -2 && hdy <= 1 && Random.Int( phase >= 2 ? 2 : 3 ) == 0;
-				if (cone){
-					for (int dy = -2; dy <= 1; dy++) cells.add( rel( 3, dy ) );
-					for (int dy = -3; dy <= 2; dy++) cells.add( rel( 4, dy ) );
-					telegraph( P_CONE, cells, "cone" );
+				//머리: 물기, 또는 고개를 내밀고 앞으로 곧게 불을 뿜는 '불꽃 혀' (지나간 자리가 잠시 탐)
+				boolean tongue = Random.Int( phase >= 2 ? 2 : 3 ) == 0;
+				if (tongue){
+					int len = broken[BP_HEAD] ? 5 : 8;
+					for (int fx = 3; fx <= len; fx++) cells.add( rel( fx, hdy ) );
+					telegraph( P_TONGUE, cells, "tongue" );
 				} else {
 					for (int dy = hdy - 1; dy <= hdy + 1; dy++) if (dy >= -3 && dy <= 3) cells.add( rel( 3, dy ) );
 					telegraph( P_BITE, cells, "bite" );
@@ -465,7 +550,8 @@ public class RedDragon extends Mob {
 			}
 			case Z_CLAW: {
 				int s = hdy > 0 ? 1 : -1;
-				for (int fx = -1; fx <= 3; fx++) cells.add( rel( fx, 3 * s ) );
+				int from = broken[BP_CLAW] ? 0 : -1, to = broken[BP_CLAW] ? 2 : 3;
+				for (int fx = from; fx <= to; fx++) cells.add( rel( fx, 3 * s ) );
 				telegraph( P_CLAW, cells, "claw" );
 				break;
 			}
@@ -473,7 +559,7 @@ public class RedDragon extends Mob {
 				int s = hdy > 0 ? 1 : -1;
 				for (int fx = -3; fx <= -1; fx++){
 					cells.add( rel( fx, 3 * s ) );
-					cells.add( rel( fx, 4 * s ) );
+					if (!broken[BP_WING]) cells.add( rel( fx, 4 * s ) );
 				}
 				pendDir = s;
 				telegraph( P_WING, cells, "wing" );
@@ -486,7 +572,8 @@ public class RedDragon extends Mob {
 					break;
 				}
 				backCount++;
-				for (int dy = -3; dy <= 3; dy++) cells.add( rel( -3, dy ) );
+				int r = broken[BP_TAIL] ? 2 : 3;
+				for (int dy = -r; dy <= r; dy++) cells.add( rel( -3, dy ) );
 				telegraph( P_TAIL, cells, "tail" );
 				break;
 			}
@@ -497,7 +584,9 @@ public class RedDragon extends Mob {
 			}
 			case Z_FAR: default: {
 				int dist = Dungeon.level.distance( pos, t.pos );
-				if (fireCD <= 0 && dist >= 5){
+				if (slamCD <= 0 && hfx >= 4 && hfx <= 6 && Math.abs( hdy ) <= 2 && aimSlam( t )){
+					//앞에서 조금 떨어져 있으면 몸을 일으켜 두 칸 앞으로 내려찍음
+				} else if (fireCD <= 0 && dist >= 5){
 					aimFireballs( t );
 				} else if (hfx < -3){
 					telegraphTurn();
@@ -507,20 +596,27 @@ public class RedDragon extends Mob {
 				break;
 			}
 		}
+		if (slamCD > 0) slamCD--;
 		if (fireCD > 0) fireCD--;
 		if (spendTurn) spend( TICK );
 	}
 
 	private void telegraph( int type, ArrayList<Integer> cells, String key ){
+		telegraph( type, cells, key, 1 );
+	}
+
+	private void telegraph( int type, ArrayList<Integer> cells, String key, int turns ){
 		ArrayList<Integer> ok = new ArrayList<>();
 		for (int c : cells){
-			if (c < 0 || c >= Dungeon.level.length() || inBody( c )) continue;
+			if (c < 0 || c >= Dungeon.level.length() || inBody( c ) || ok.contains( c )) continue;
 			if (Dungeon.level.solid[c] && !Dungeon.level.passable[c]) continue;
 			ok.add( c );
 		}
+		guard( ok, turns );
 		pend = type;
+		pendWait = turns - 1;
 		pendCells = toArray( ok );
-		for (int c : pendCells) GameScene.targetedCell( c, WARN, 1f );
+		for (int c : pendCells) GameScene.targetedCell( c, WARN, turns );
 		if (sprite instanceof RedDragonSprite) ((RedDragonSprite) sprite).windup( type );
 		if (sprite != null && sprite.visible) sprite.showStatus( CharSprite.WARNING, Messages.get( this, key ) );
 		if (!warnedOnce){
@@ -535,6 +631,70 @@ public class RedDragon extends Mob {
 		pendCells = new int[0];
 		if (sprite != null && sprite.visible) sprite.showStatus( CharSprite.WARNING, Messages.get( this, "turn" ) );
 	}
+
+	// ───── 피할 수 있는지 ─────
+	//예고 칸 안의 영웅이 예고 턴 수만큼 걸어서 예고 밖으로 나갈 수 있는지
+	private boolean escapable( int from, java.util.Collection<Integer> cells, int turns ){
+		int len = Dungeon.level.length();
+		int[] dist = new int[len];
+		java.util.Arrays.fill( dist, -1 );
+		ArrayList<Integer> q = new ArrayList<>();
+		q.add( from ); dist[from] = 0;
+		for (int qi = 0; qi < q.size(); qi++){
+			int c = q.get( qi );
+			if (dist[c] > 0 && !cells.contains( c )) return true;
+			if (dist[c] >= turns) continue;
+			for (int n : PathFinder.NEIGHBOURS8){
+				int d = c + n;
+				if (d < 0 || d >= len || dist[d] != -1) continue;
+				if (Math.abs( d % W() - c % W() ) > 1) continue;
+				if (!safeFloor( d ) || Actor.findChar( d ) != null) continue;
+				dist[d] = dist[c] + 1;
+				q.add( d );
+			}
+		}
+		return false;
+	}
+
+	//영웅이 피할 수 없으면 영웅 곁 한 칸을 예고에서 빼서 숨을 자리를 남김
+	private void guard( ArrayList<Integer> cells, int turns ){
+		Char h = Dungeon.hero;
+		if (h == null || !h.isAlive() || !cells.contains( h.pos )) return;
+		if (escapable( h.pos, cells, turns )) return;
+		int best = -1, bs = Integer.MIN_VALUE;
+		for (int n : PathFinder.NEIGHBOURS8){
+			int c = h.pos + n;
+			if (c < 0 || c >= Dungeon.level.length() || Math.abs( c % W() - h.pos % W() ) > 1) continue;
+			if (!safeFloor( c ) || Actor.findChar( c ) != null) continue;
+			int score = Dungeon.level.distance( c, pos ) * 4 + (cells.contains( c ) ? 0 : 100);
+			if (score > bs){ bs = score; best = c; }
+		}
+		if (best != -1) cells.remove( (Integer) best );
+	}
+
+	//앞발 내려찍기: 몸을 일으켰다가 두 칸 앞으로 내려찍음 (2턴 예고). 짓밟히는 두 줄 + 앞쪽 한 줄 충격파(불붙은 금)
+	private boolean aimSlam( Char t ){
+		int newC = at( 2 * facing, 0 );
+		if (newC == -1 || !fits( newC )) return false;
+		ArrayList<Integer> cells = new ArrayList<>();
+		for (int fx = 3; fx <= 5; fx++) for (int dy = -2; dy <= 2; dy++){
+			int c = rel( fx, dy );
+			if (c != -1) cells.add( c );
+		}
+		//영웅이 두 턴 안에 빠져나갈 수 없으면 쓰지 않음
+		Char h = Dungeon.hero;
+		if (h != null && cells.contains( h.pos ) && !escapable( h.pos, cells, 2 )) return false;
+		pendStep = newC;
+		telegraph( P_SLAM, cells, "slam", 2 );
+		slamCD = 7;
+		if (!slamWarned){
+			slamWarned = true;
+			GLog.w( Messages.get( this, "slam_warn" ) );
+		}
+		return true;
+	}
+
+	private boolean slamWarned = false;
 
 	//다가가기: 한 칸 옮길 곳과 새로 밟을 칸을 예고
 	private boolean aimStep( Char t ){
@@ -556,15 +716,18 @@ public class RedDragon extends Mob {
 			int c = at( step, dx, dy );
 			if (c != -1 && !inBody( c )) cells.add( c );
 		}
+		Char h = Dungeon.hero;
+		if (h != null && cells.contains( h.pos ) && !escapable( h.pos, cells, 1 )) return false;
 		pendStep = step;
 		pend = P_MOVE;
+		pendWait = 0;
 		pendCells = toArray( cells );
 		for (int c : pendCells) GameScene.targetedCell( c, WARN, 1f );
 		if (sprite instanceof RedDragonSprite) ((RedDragonSprite) sprite).windup( P_MOVE );
 		return true;
 	}
 
-	//불덩이: 영웅 둘레 3x3 (2단계부터 둘, 도전 모드는 셋)
+	//불씨탄: 떨어진 칸에서 네 방향으로 두 칸씩 불이 튀는 십자 (2단계부터 둘, 도전 모드는 셋). 대각선으로 피함
 	private void aimFireballs( Char t ){
 		ArrayList<Integer> centers = new ArrayList<>();
 		centers.add( t.pos );
@@ -581,14 +744,28 @@ public class RedDragon extends Mob {
 			if (!cand.isEmpty()) centers.add( Random.element( cand ) );
 		}
 		HashSet<Integer> cells = new HashSet<>();
-		for (int c : centers){
-			cells.add( c );
-			for (int n : PathFinder.NEIGHBOURS8) cells.add( c + n );
-		}
+		for (int c : centers) cells.addAll( cross( c ) );
 		ArrayList<Integer> list = new ArrayList<>( cells );
 		pendFire = toArray( centers );
 		telegraph( P_FIRE, list, "fireball" );
 		fireCD = phase >= 3 ? 3 : 4;
+	}
+
+	private ArrayList<Integer> cross( int c ){
+		ArrayList<Integer> out = new ArrayList<>();
+		int w = W(), x = c % w, y = c / w;
+		out.add( c );
+		int[][] dirs = { {1, 0}, {-1, 0}, {0, 1}, {0, -1} };
+		for (int[] d : dirs){
+			for (int k = 1; k <= 2; k++){
+				int nx = x + d[0] * k, ny = y + d[1] * k;
+				if (nx < 0 || ny < 0 || nx >= w || ny >= Dungeon.level.height()) break;
+				int n = nx + ny * w;
+				if (Dungeon.level.solid[n]) break;
+				out.add( n );
+			}
+		}
+		return out;
 	}
 
 	// ───── 예고한 공격이 들어옴 ─────
@@ -615,11 +792,15 @@ public class RedDragon extends Mob {
 			case P_FLOOD:
 				doFlood( cells );
 				return;
+			case P_SLAM:
+				doSlam( cells );
+				return;
 		}
 
 		if (s != null) s.strike( type );
-		Sample.INSTANCE.play( type == P_CONE ? Assets.Sounds.BURNING : Assets.Sounds.HIT_CRUSH, 1f, 0.7f );
+		Sample.INSTANCE.play( type == P_TONGUE ? Assets.Sounds.BURNING : Assets.Sounds.HIT_CRUSH, 1f, 0.7f );
 		if (type == P_TAIL || type == P_WING) PixelScene.shake( 2, 0.3f );
+		strikeFx( type, cells );
 
 		for (int c : cells){
 			Char ch = Actor.findChar( c );
@@ -627,11 +808,12 @@ public class RedDragon extends Mob {
 			switch (type){
 				case P_BITE: {
 					int dmg = phys( ch, 34, 50 );
+					if (broken[BP_HEAD]) dmg = Math.round( dmg * 0.7f );
 					ch.damage( dmg, this );
 					if (ch.isAlive()) Buff.affect( ch, Bleeding.class ).set( 8 );
 					break;
 				}
-				case P_CONE: {
+				case P_TONGUE: {
 					int dmg = scale( Random.NormalIntRange( 22, 32 ) );
 					ch.damage( dmg, new DragonFire() );
 					if (ch.isAlive() && !ch.isImmune( Burning.class )) Buff.affect( ch, Burning.class ).reignite( ch, 5f );
@@ -642,18 +824,46 @@ public class RedDragon extends Mob {
 					break;
 				case P_WING:
 					ch.damage( phys( ch, 18, 26 ), this );
-					if (ch.isAlive()) knockback( ch, pendDir, phase >= 4 ? 3 : 2 );
+					if (ch.isAlive()) knockback( ch, pendDir * W(), broken[BP_WING] ? 1 : (phase >= 4 ? 3 : 2) );
 					break;
 				case P_TAIL:
 					ch.damage( phys( ch, 18, 28 ), this );
-					if (ch.isAlive()) Buff.prolong( ch, Paralysis.class, 1f );
-					recover = 1;
+					if (ch.isAlive() && !broken[BP_TAIL]){
+						Buff.prolong( ch, Paralysis.class, 1f );
+						recover = 1;
+					}
 					break;
 			}
-			afterHit( ch, type == P_CONE ? "fire_kill" : "kill" );
+			afterHit( ch, type == P_TONGUE ? "fire_kill" : "kill" );
 		}
-		if (type == P_CONE){
-			for (int c : cells) if (Dungeon.level.heroFOV[c]) CellEmitter.get( c ).burst( FlameParticle.FACTORY, 6 );
+		if (type == P_TONGUE){
+			//불꽃 혀가 지나간 줄은 잠시 탐
+			for (int c : cells){
+				if (!Dungeon.level.solid[c] && !Dungeon.level.pit[c] && Dungeon.level.map[c] != Terrain.WATER){
+					GameScene.add( Blob.seed( c, 3, Fire.class ) );
+				}
+			}
+		}
+	}
+
+	//공격마다 전용 이펙트
+	private void strikeFx( int type, int[] cells ){
+		boolean flip = facing < 0;
+		int w = W();
+		for (int c : cells){
+			int fx = (c % w - cx()) * facing;
+			int dy = c / w - cy();
+			switch (type){
+				case P_BITE:   DragonFx.show( DragonFx.BITE, c, flip, false, 0.05f ); break;
+				//앞발: 뒤에서 앞으로 긋는 발톱 자국
+				case P_CLAW:   DragonFx.show( DragonFx.CLAW, c, flip, dy > 0, (fx + 1) * 0.04f ); break;
+				//날개: 밀어내는 쪽으로 바람
+				case P_WING:   DragonFx.show( DragonFx.WIND, c, flip, pendDir > 0, 0.02f * Math.abs( fx ) ); break;
+				//꼬리: 위에서 아래로 휩씀
+				case P_TAIL:   DragonFx.show( DragonFx.TAIL, c, !flip, false, (dy + 3) * 0.035f ); break;
+				//불꽃 혀: 입에서 멀어질수록 늦게
+				case P_TONGUE: DragonFx.show( DragonFx.EMBER, c, flip, false, (fx - 3) * 0.04f ); break;
+			}
 		}
 	}
 
@@ -687,14 +897,15 @@ public class RedDragon extends Mob {
 		}
 	}
 
-	//날개에 밀려남: 벽·기둥에 부딪히면 추가 피해, 용암으로 밀리면 용암에 빠짐
-	private void knockback( Char ch, int dir, int power ){
+	//밀려남 (step: 한 칸 옮길 때 더하는 값): 벽·기둥에 부딪히면 추가 피해, 용암으로 밀리면 용암에 빠짐
+	private void knockback( Char ch, int step, int power ){
 		if (Char.hasProp( ch, Property.IMMOVABLE ) || ch.rooted) return;
 		int w = W();
 		int cur = ch.pos;
 		boolean hitWall = false;
 		for (int i = 0; i < power; i++){
-			int nx = cur + dir * w;
+			int nx = cur + step;
+			if (Math.abs( step ) == 1 && nx / w != cur / w) { hitWall = true; break; }
 			if (nx < 0 || nx >= Dungeon.level.length()) { hitWall = true; break; }
 			if (Dungeon.level.solid[nx] || (!Dungeon.level.passable[nx] && !Dungeon.level.pit[nx])
 					|| Actor.findChar( nx ) != null || inBody( nx )){
@@ -732,6 +943,10 @@ public class RedDragon extends Mob {
 
 	//몸에 깔린 캐릭터를 몸 밖 가까운 빈칸으로 (짓밟힘)
 	private boolean shove( Char ch, int center, boolean hurt ){
+		return shove( ch, center, hurt, 20, 30 );
+	}
+
+	private boolean shove( Char ch, int center, boolean hurt, int lo, int hi ){
 		int best = -1, bd = Integer.MAX_VALUE;
 		int w = W();
 		int px = ch.pos % w, py = ch.pos / w;
@@ -749,7 +964,7 @@ public class RedDragon extends Mob {
 		}
 		if (best == -1) return false;
 		if (hurt && foe( ch )){
-			ch.damage( phys( ch, 20, 30 ), this );
+			ch.damage( phys( ch, lo, hi ), this );
 			afterHit( ch, "kill" );
 		}
 		if (ch.isAlive()) pushTo( ch, best );
@@ -781,6 +996,55 @@ public class RedDragon extends Mob {
 		//발 디딘 자리에 짐이 있으면 그대로 둠 (날지만 땅에 서 있는 큰 몸)
 	}
 
+	//앞발 내려찍기: 짓밟히는 두 줄은 큰 피해와 함께 밀려나고, 앞쪽 한 줄은 충격파(피해 + 한 칸 밀림 + 불붙은 금)
+	private void doSlam( int[] cells ){
+		int newC = pendStep;
+		pendStep = -1;
+		int w = W();
+		ArrayList<Integer> lead = new ArrayList<>(), shock = new ArrayList<>();
+		for (int c : cells){
+			int fx = (c % w - cx()) * facing;
+			if (fx >= 5) shock.add( c ); else lead.add( c );
+		}
+		boolean move = newC != -1 && fits( newC );
+		if (move){
+			for (int c : lead){
+				Char ch = Actor.findChar( c );
+				if (ch == null || ch == this || ch instanceof Part) continue;
+				if (!shove( ch, newC, true, 30, 42 )) { move = false; break; }
+			}
+			if (move){
+				for (int dy = -2; dy <= 2; dy++) for (int dx = -2; dx <= 2; dx++){
+					Char ch = Actor.findChar( at( newC, dx, dy ) );
+					if (ch != null && ch != this && !(ch instanceof Part)) move = false;
+				}
+			}
+		}
+		if (move){
+			int from = pos;
+			pos = newC;
+			placeParts();
+			if (sprite instanceof RedDragonSprite) ((RedDragonSprite) sprite).lunge( from, newC );
+		} else if (sprite instanceof RedDragonSprite){
+			((RedDragonSprite) sprite).strike( P_SLAM );
+		}
+		PixelScene.shake( 4, 0.6f );
+		Sample.INSTANCE.play( Assets.Sounds.BLAST, 1f, 0.6f );
+		Sample.INSTANCE.play( Assets.Sounds.ROCKS );
+		for (int c : cells) DragonFx.show( DragonFx.SLAM, c, false, false, 0.12f + Random.Float( 0.08f ) );
+		for (int c : shock){
+			Char ch = Actor.findChar( c );
+			if (foe( ch )){
+				ch.damage( phys( ch, 22, 32 ), this );
+				if (ch.isAlive()) knockback( ch, facing, 1 );
+				afterHit( ch, "kill" );
+			}
+			if (!Dungeon.level.solid[c] && !Dungeon.level.pit[c] && Dungeon.level.map[c] != Terrain.WATER && Random.Int( 2 ) == 0){
+				GameScene.add( Blob.seed( c, 2, Fire.class ) );
+			}
+		}
+	}
+
 	private void dropFireballs(){
 		final int[] centers = pendFire;
 		pendFire = new int[0];
@@ -795,15 +1059,14 @@ public class RedDragon extends Mob {
 		}
 		Sample.INSTANCE.play( Assets.Sounds.BURNING );
 		for (int c : centers){
-			ArrayList<Integer> area = new ArrayList<>();
-			area.add( c );
-			for (int n : PathFinder.NEIGHBOURS8) area.add( c + n );
+			ArrayList<Integer> area = cross( c );
 			for (int a : area){
+				DragonFx.show( DragonFx.EMBER, a, false, false, 0.25f + 0.05f * Dungeon.level.distance( a, c ) );
 				if (a < 0 || a >= Dungeon.level.length()) continue;
 				Char ch = Actor.findChar( a );
 				if (foe( ch )){
 					int dmg = scale( Random.NormalIntRange( 24, 36 ) );
-					if (a != c) dmg = Math.round( dmg * 0.6f );
+					if (a != c) dmg = Math.round( dmg * 0.7f );
 					ch.damage( dmg, new DragonFire() );
 					if (ch.isAlive() && !ch.isImmune( Burning.class )) Buff.affect( ch, Burning.class ).reignite( ch, 4f );
 					afterHit( ch, "fire_kill" );
@@ -868,10 +1131,27 @@ public class RedDragon extends Mob {
 		bLeft = breathsDone >= 3 ? 2 : 1;
 		pend = P_NONE;
 		pendCells = new int[0];
+		pendWait = 0;
 		Char h = Dungeon.hero;
+		if (broken[BP_WING]){
+			//날개가 찢겨 날아오르지 못함: 그 자리에서 영웅 쪽으로 몸을 틀고 숨을 들이마심 (이때는 맞음)
+			breatheHere( h );
+			spend( TICK );
+			return;
+		}
+		grounded = false;
 		boolean right = h != null && h.pos % W() < DragonBossLevel.NEST_X;	//영웅에게서 먼 쪽 끝
 		flyToPerch( right );
 		spend( TICK );
+	}
+
+	private void breatheHere( Char h ){
+		grounded = true;
+		if (h != null) facing = h.pos % W() >= cx() ? 1 : -1;
+		if (sprite instanceof RedDragonSprite) ((RedDragonSprite) sprite).face( facing );
+		aimBreath();
+		bStage = 1;
+		bTurns = 2;
 	}
 
 	private void flyToPerch( boolean right ){
@@ -973,9 +1253,18 @@ public class RedDragon extends Mob {
 
 	private boolean breathAct(){
 		if (bStage == 2){
-			//반대쪽 끝으로 날아가 다시 들이마심
-			boolean right = cx() < DragonBossLevel.NEST_X;
-			flyToPerch( right );
+			if (grounded){
+				//날개가 찢겼으면 반대쪽으로 몸을 틀어 다시 들이마심
+				facing = -facing;
+				if (sprite instanceof RedDragonSprite) ((RedDragonSprite) sprite).face( facing );
+				aimBreath();
+				bStage = 1;
+				bTurns = 2;
+			} else {
+				//반대쪽 끝으로 날아가 다시 들이마심
+				boolean right = cx() < DragonBossLevel.NEST_X;
+				flyToPerch( right );
+			}
 			spend( TICK );
 			return true;
 		}
@@ -992,6 +1281,7 @@ public class RedDragon extends Mob {
 			bStage = 2;
 		} else {
 			bStage = 0;
+			grounded = false;
 			enterPhase( breathsDone + 1 );
 		}
 		return true;
@@ -1005,7 +1295,12 @@ public class RedDragon extends Mob {
 		Sample.INSTANCE.play( Assets.Sounds.BURNING, 1f, 0.6f );
 		Sample.INSTANCE.play( Assets.Sounds.BLAST, 0.8f, 0.6f );
 		int fireAmt = phase >= 3 ? 6 : 4;
+		int mouth = mouthCell();
 		for (int c : bCells){
+			//입에서 멀어질수록 늦게 터지는 불길 (물결처럼 번짐)
+			if (Random.Int( 2 ) == 0 || Dungeon.level.distance( c, mouth ) < 4){
+				DragonFx.show( DragonFx.EMBER, c, facing < 0, false, Dungeon.level.trueDistance( c, mouth ) * 0.03f );
+			}
 			Char ch = Actor.findChar( c );
 			boolean water = Dungeon.level.map[c] == Terrain.WATER;
 			if (foe( ch )){
@@ -1129,6 +1424,12 @@ public class RedDragon extends Mob {
 	private static final String B_CELLS = "b_cells";
 	private static final String B_PILLARS = "b_pillars";
 	private static final String WARNED = "warned";
+	private static final String PART_DMG = "part_dmg";
+	private static final String BROKEN = "broken";
+	private static final String PEND_WAIT = "pend_wait";
+	private static final String SLAM_CD = "slam_cd";
+	private static final String GROUNDED = "grounded";
+	private static final String SLAM_WARNED = "slam_warned";
 
 	@Override
 	public void storeInBundle( Bundle bundle ) {
@@ -1152,6 +1453,12 @@ public class RedDragon extends Mob {
 		bundle.put( B_CELLS, bCells );
 		bundle.put( B_PILLARS, bPillars );
 		bundle.put( WARNED, breathWarned );
+		bundle.put( PART_DMG, partDmg );
+		bundle.put( BROKEN, broken );
+		bundle.put( PEND_WAIT, pendWait );
+		bundle.put( SLAM_CD, slamCD );
+		bundle.put( GROUNDED, grounded );
+		bundle.put( SLAM_WARNED, slamWarned );
 	}
 
 	@Override
@@ -1181,6 +1488,16 @@ public class RedDragon extends Mob {
 		if (pendFire == null) pendFire = new int[0];
 		if (bCells == null) bCells = new int[0];
 		if (bPillars == null) bPillars = new int[0];
+		if (bundle.contains( PART_DMG )){
+			int[] pd = bundle.getIntArray( PART_DMG );
+			boolean[] br = bundle.getBooleanArray( BROKEN );
+			if (pd != null && pd.length == 4) partDmg = pd;
+			if (br != null && br.length == 4) broken = br;
+		}
+		pendWait = bundle.getInt( PEND_WAIT );
+		if (bundle.contains( SLAM_CD )) slamCD = bundle.getInt( SLAM_CD );
+		grounded = bundle.getBoolean( GROUNDED );
+		slamWarned = bundle.getBoolean( SLAM_WARNED );
 		if (awake){
 			BossHealthBar.assignBoss( this );
 			if (HP <= HT / 2) BossHealthBar.bleed( true );
@@ -1264,7 +1581,7 @@ public class RedDragon extends Mob {
 		public void damage( int dmg, Object src ) {
 			RedDragon c = core();
 			if (c == null || gone) return;
-			c.damage( dmg, src );
+			c.damageFromPart( this, dmg, src );
 			if (c.isAlive()) HP = c.HP;
 		}
 

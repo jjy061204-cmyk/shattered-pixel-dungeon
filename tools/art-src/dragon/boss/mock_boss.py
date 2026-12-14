@@ -39,7 +39,8 @@ for y in range(H):
             im.alpha_composite(t(0, 15), (x * 16, y * 16 - 16))
 
 breath = len(sys.argv) > 2 and sys.argv[2] == 'breath'
-FW, FH, AX, BY = 432, 368, 274, 355
+empty = len(sys.argv) > 2 and sys.argv[2] == 'empty'
+FW, FH, AX, BY = 432, 400, 274, 387
 sheet = Image.open(A + 'sprites/dragon_boss.png').convert('RGBA')
 def dragon(cx, cy, frame, facing):
     r, c = divmod(frame, 8)
@@ -86,7 +87,7 @@ if breath:
     warn(cells)
     dragon(cx, cy, 33, f)
     put_hero(10, 9)
-else:
+elif not empty:
     dragon(15, 14, 0, 1)
     put_hero(15, 20)
 im.save(sys.argv[1])

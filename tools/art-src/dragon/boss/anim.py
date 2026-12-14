@@ -11,8 +11,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = sys.argv[1] if len(sys.argv) > 1 else HERE
 OUT = sys.argv[2] if len(sys.argv) > 2 else HERE
 
-FW, FH = 432, 368
-AX, BY = 274, 355
+FW, FH = 432, 400
+AX, BY = 274, 387
 COLS = 8
 
 def load(k):
@@ -22,6 +22,8 @@ STAND = load('stand')
 H0, W0 = STAND.shape[:2]
 # 자세별 (몸 가운데 x, 발바닥 y)
 FEET = {'stand': (247, 326), 'inhale': (270, 324), 'breath': (220, 337)}
+PADT = 48
+FEET['standp'] = (FEET['stand'][0] + PADT, FEET['stand'][1] + PADT)
 
 YY, XX = np.mgrid[0:H0, 0:W0].astype(np.float32)
 
@@ -58,7 +60,10 @@ def layer(mask):
 L_WING = layer(m_wing)
 L_TAIL = layer(m_tail)
 L_BASE = STAND.copy()
-L_BASE[(m_wing > 0.5) | (m_tail > 0.5)] = 0
+# 뿌리 둘레는 앞 겹에도 남겨 둠 (날개·꼬리가 움직여도 몸에 구멍이 나지 않게)
+_root_t = np.hypot(XX - 186, YY - 240) < 44
+_root_w = np.hypot(XX - 222, YY - 150) < 30
+L_BASE[((m_wing > 0.5) & ~_root_w) | ((m_tail > 0.5) & ~_root_t)] = 0
 
 # 부드러운 변형 가중치 (앞 겹)
 # 머리·목: 위쪽은 통째로, 목 아래로 갈수록 0
@@ -76,6 +81,8 @@ w_jaw = jaw_mask()
 w_front = poly_mask([(244, 236), (330, 236), (330, 330), (240, 330)], 4) * smooth(236, 300, YY)
 w_far = poly_mask([(330, 226), (382, 226), (382, 330), (326, 330)], 4) * smooth(226, 290, YY)
 w_hind = poly_mask([(110, 262), (206, 250), (206, 330), (110, 330)], 4) * smooth(252, 300, YY)
+# 몸통 오르내림: 발끝(아래)은 땅에 붙어 있고 위로 갈수록 몸과 함께 움직임
+w_body = smooth(322, 262, YY)
 # 가슴 (숨 쉬기)
 w_chest = poly_mask([(288, 140), (368, 150), (372, 250), (300, 262), (270, 210)], 10)
 CHEST_C = (330, 200)
@@ -103,6 +110,8 @@ def bent_layer(img, ang, piv, R, k=1.4, lift=(0, 0)):
 
 def base_warp(p):
     sx = XX.copy(); sy = YY.copy()
+    bob = p.get('bob', 0)
+    if bob: sy -= w_body * bob
     # 머리: 이동 + 목뿌리 기준 회전
     if p.get('head_rot', 0):
         rx, ry = rot_src(math.radians(p['head_rot']), (282, 205), XX, YY, w_head)
@@ -173,15 +182,49 @@ def over(dst, src):
     d[..., 3:4] = np.maximum(d[..., 3:4], src[..., 3:4])
     return d.astype(np.uint8)
 
+def wing_layer(img, ang, flap, lift=(0, 0)):
+    # 뿌리 기준으로 휘며 돌고(ang), 날개막이 접히거나(flap>0) 펼쳐짐(flap<0) — 끝으로 갈수록 크게
+    X = XX - lift[0]; Y = YY - lift[1]
+    px, py = WING_PIV
+    d = np.hypot(X - px, Y - py)
+    s = np.clip(d / 150, 0, 1)
+    sx, sy = rot_src(math.radians(ang), WING_PIV, X, Y, s ** 1.3)
+    if flap:
+        sy = py + (sy - py) * (1 + flap * s)
+        sx = px + (sx - px) * (1 + 0.5 * flap * s)
+    return remap(img, sx, sy)
+
+def wave_layer(img, ang, amp, phase, lift=(0, 0), k=2.6):
+    # 꼬리: 뿌리에서 끝으로 물결이 번져 나가며 흔들림 (끝이 늦게 따라옴)
+    X = XX - lift[0]; Y = YY - lift[1]
+    px, py = TAIL_PIV
+    s = np.clip(np.hypot(X - px, Y - py) / 170, 0, 1)
+    a = math.radians(ang) * s ** 1.6 + math.radians(amp) * np.sin(phase - k * s) * s ** 1.2
+    sx, sy = rot_src(1.0, TAIL_PIV, X, Y, a)
+    return remap(img, sx, sy)
+
+FOOT_PIV = (150, 324)
+
+def tilt_img(img, deg, piv=FOOT_PIV):
+    # 뒷발을 축으로 몸 전체를 기울임 (앞을 들어 올리면 deg > 0, 화면에서 시계 반대 방향)
+    M = cv2.getRotationMatrix2D(piv, deg, 1.0)
+    return cv2.warpAffine(img, M, (img.shape[1], img.shape[0]), flags=cv2.INTER_NEAREST,
+                          borderMode=cv2.BORDER_CONSTANT, borderValue=(0, 0, 0, 0))
+
 def stand_frame(p):
-    wing = bent_layer(L_WING, p.get('wing', 0), WING_PIV, 150, 1.3, p.get('wing_lift', (0, 0)))
-    tail = bent_layer(L_TAIL, p.get('tail', 0), TAIL_PIV, 170, 1.6)
+    bob = p.get('bob', 0)
+    wl = p.get('wing_lift', (0, 0))
+    wing = wing_layer(L_WING, p.get('wing', 0), p.get('flap', 0), (wl[0], wl[1] - bob))
+    tail = wave_layer(L_TAIL, p.get('tail', 0), p.get('wave', 0), p.get('wphase', 0), (0, -bob * 0.8))
     base = base_warp(p)
     img = np.zeros_like(STAND)
     img = over(img, wing)
     img = over(img, tail)
     img = over(img, base)
     img = glow(img, p.get('glow', 0))
+    # 기울여도 잘리지 않게 둘레에 여백 (발 위치는 FEET['standp'])
+    img = np.pad(img, ((PADT, PADT), (PADT, PADT), (0, 0)))
+    if p.get('tilt', 0): img = tilt_img(img, p['tilt'], (FOOT_PIV[0] + PADT, FOOT_PIV[1] + PADT))
     return img
 
 def place(img, pose, dx=0, dy=0, squash=1.0):
@@ -200,17 +243,29 @@ def place(img, pose, dx=0, dy=0, squash=1.0):
     return f
 
 def outline_fix(f):
+    # 몸 안에 생긴 작은 구멍(겹 사이 틈)은 둘레 색으로 메움
+    a = (f[..., 3] > 0).astype(np.uint8)
+    n, lab, st, _ = cv2.connectedComponentsWithStats(1 - a, connectivity=4)
+    hole = np.zeros(a.shape, np.uint8)
+    for i in range(1, n):
+        x, y, w, h, area = st[i]
+        if area < 400 and x > 0 and y > 0 and x + w < a.shape[1] and y + h < a.shape[0]:
+            hole[lab == i] = 1
+    if hole.any():
+        rgb = cv2.inpaint(np.ascontiguousarray(f[..., :3]), hole, 3, cv2.INPAINT_TELEA)
+        f[hole > 0, :3] = rgb[hole > 0]
+        f[hole > 0, 3] = 255
     # 변형으로 생긴 외톨이 조각 정리 (작은 섬 지우기)
     a = (f[..., 3] > 0).astype(np.uint8)
     n, lab, st, _ = cv2.connectedComponentsWithStats(a, connectivity=8)
     for i in range(1, n):
-        if st[i][4] < 60: f[lab == i] = 0
+        if st[i][4] < 40: f[lab == i] = 0
     return f
 
 FRAMES = []
 def S(name, **p):
     dx = p.pop('dx', 0); dy = p.pop('dy', 0); sq = p.pop('squash', 1.0)
-    FRAMES.append((name, outline_fix(place(stand_frame(p), 'stand', dx, dy, sq))))
+    FRAMES.append((name, outline_fix(place(stand_frame(p), 'standp', dx, dy, sq))))
 def P(name, pose, dx=0, dy=0, g=0.0, hot=False):
     img = load(pose)
     if g: img = glow_pose(img, g, hot)
@@ -226,66 +281,75 @@ def glow_pose(img, amt, hot):
     return np.clip(o, 0, 255).astype(np.uint8)
 
 # ── 프레임 표 (자바 RedDragonSprite 와 차례를 맞출 것) ──
-# 0-5 대기: 숨 쉬기 (가슴이 부풀고 머리가 살짝 오르내림, 날개 끝·꼬리 끝이 천천히 흔들림)
-for i in range(6):
-    t = math.sin(i / 6 * 2 * math.pi)
-    S('idle%d' % i, chest=1.6 * t, head=(0, -2.2 * t), wing=1.6 * t, tail=2.0 * math.sin(i / 6 * 2 * math.pi + 1.2),
-      glow=0.08 + 0.06 * t)
-# 6-11 걷기: 앞발·뒷발 번갈아 들고 몸이 쿵 내려앉음
-WALK = [dict(front=(6, -12), hind=(0, 0), far=(0, 0), dy=-3, head=(3, -2), tail=3),
-        dict(front=(10, -5), hind=(0, 0), far=(0, 0), dy=-1, head=(4, 0), tail=1),
-        dict(front=(0, 0), hind=(0, 0), far=(0, 0), dy=2, head=(1, 3), tail=-2, squash=0.985),
-        dict(front=(0, 0), hind=(6, -12), far=(5, -10), dy=-3, head=(-1, -2), tail=-3),
-        dict(front=(0, 0), hind=(10, -4), far=(8, -3), dy=-1, head=(0, 0), tail=-1),
-        dict(front=(0, 0), hind=(0, 0), far=(0, 0), dy=2, head=(1, 3), tail=2, squash=0.985)]
-for i, w in enumerate(WALK):
-    S('walk%d' % i, wing=-2 + i % 3, **w)
-# 12-16 물기: 머리를 뒤로 젖혔다가 앞으로 내리꽂으며 턱을 벌려 묾
-S('bite0', head=(-8, -6), head_rot=-6, chest=1, glow=0.1)
-S('bite1', head=(-12, -10), head_rot=-10, jaw=10, chest=1.5, glow=0.15)
-S('bite2', head=(14, 8), head_rot=8, jaw=22, dy=0)
-S('bite3', head=(20, 14), head_rot=12, jaw=4)
-S('bite4', head=(8, 6), head_rot=4, jaw=0)
-# 17-20 할퀴기: 앞발을 높이 들었다가 옆으로 쓸어내림
-S('claw0', front=(-6, -26), head=(-4, -3), wing=3)
-S('claw1', front=(4, -40), head=(-6, -5), wing=5, dy=-2)
-S('claw2', front=(30, -8), head=(6, 3), wing=-2)
-S('claw3', front=(22, 0), head=(3, 2))
-# 21-24 날개 치기: 날개를 뒤로 젖혔다가 앞으로 크게 후려침
-S('wing0', wing=-14, head=(-3, -2))
-S('wing1', wing=-24, head=(-4, -4), dy=-2)
-S('wing2', wing=20, head=(3, 2), dy=1)
-S('wing3', wing=8, head=(1, 1))
-# 25-28 꼬리 휘두르기: 꼬리를 들어 올렸다가 크게 휘두름
-S('tail0', tail=14, head=(-2, 0))
-S('tail1', tail=26, head=(-3, -2), dy=-1)
-S('tail2', tail=-8, head=(2, 2), dy=1)
-S('tail3', tail=-3, head=(1, 0))
-# 29-30 숨 들이마시기로 넘어가는 동작 (서 있는 자세에서 고개를 들며 목이 달아오름)
-S('pre0', head=(-4, -8), head_rot=-8, chest=2.5, glow=0.4)
-S('pre1', head=(-6, -12), head_rot=-12, chest=3.5, glow=0.7)
-# 31-34 숨 들이마시기 (GPT 둘째 자세, 가슴 불빛이 점점 밝아짐)
+TAU = 2 * math.pi
+# 0-7 대기: 가슴이 천천히 부풀고, 날개가 한 박자 늦게 들썩, 꼬리는 뿌리에서 끝으로 느린 물결
+for i in range(8):
+    t = i / 8 * TAU
+    S('idle%d' % i, chest=1.8 * math.sin(t), head=(0.6 * math.sin(t - 0.9), -2.4 * math.sin(t - 0.5)),
+      bob=1.2 * math.sin(t), wing=2.8 * math.sin(t - 0.8), flap=0.025 * math.sin(t - 0.4),
+      wave=5, wphase=t, tail=1.0, glow=0.08 + 0.06 * math.sin(t))
+# 8-15 걷기: 가까운 앞발 ↔ 뒷발·먼 앞발이 엇갈려 딛고, 발을 디딜 때마다 몸이 내려앉음.
+#        날개는 걸음에 맞춰 가볍게 들썩이고, 꼬리는 걸음 반대쪽으로 물결치며, 머리는 몸보다 한 박자 늦게
+def leg(u, lift=13, stride=7):
+    return (-stride * math.cos(u), -lift * max(0.0, math.sin(u)))
+for i in range(8):
+    t = i / 8 * TAU
+    S('walk%d' % i, front=leg(t), hind=leg(t + math.pi), far=leg(t + math.pi, 10, 6),
+      bob=2.6 * math.cos(2 * t) - 0.6, head=(2.2 * math.sin(t - 0.7), 2.4 * math.cos(2 * t - 0.9)),
+      wing=4.0 * math.sin(t - 0.6), flap=0.04 * math.sin(2 * t - 0.5),
+      wave=9, wphase=t + math.pi, tail=1.5 * math.sin(t), chest=0.6 * math.sin(2 * t))
+# 16-17 물기 준비 / 18-20 물기: 머리를 뒤로 젖혔다가 앞으로 내리꽂으며 턱을 벌려 묾
+S('bite0', head=(-8, -6), head_rot=-6, chest=1, glow=0.1, wing=-3, wave=4, wphase=0.5)
+S('bite1', head=(-12, -10), head_rot=-10, jaw=10, chest=1.5, glow=0.15, wing=-5, wave=4, wphase=1.2, bob=1)
+S('bite2', head=(14, 8), head_rot=8, jaw=22, wing=3, wave=6, wphase=2.2, bob=-1)
+S('bite3', head=(20, 14), head_rot=12, jaw=4, wing=4, wave=6, wphase=3.0, bob=-2)
+S('bite4', head=(8, 6), head_rot=4, jaw=0, wing=1, wave=4, wphase=3.8)
+# 21-22 할퀴기 준비 / 23-24 할퀴기: 앞발을 높이 들었다가 옆으로 쓸어내림 (몸이 뒤로 젖혀졌다 앞으로 쏠림)
+S('claw0', front=(-6, -26), head=(-4, -3), wing=4, bob=2, wave=4, wphase=0.6)
+S('claw1', front=(4, -40), head=(-6, -5), wing=7, bob=4, tilt=2, wave=5, wphase=1.4)
+S('claw2', front=(30, -8), head=(6, 3), wing=-3, bob=-2, tilt=-1, wave=7, wphase=2.4)
+S('claw3', front=(22, 0), head=(3, 2), wing=-1, wave=5, wphase=3.2)
+# 25-26 날개 젖힘 / 27-28 날개 치기: 날개를 뒤로 크게 젖혔다가 앞으로 후려침 (막이 펴졌다 접힘)
+S('wing0', wing=-14, flap=-0.06, head=(-3, -2), bob=1, wave=4, wphase=0.8)
+S('wing1', wing=-24, flap=-0.10, head=(-4, -4), bob=3, wave=5, wphase=1.6)
+S('wing2', wing=20, flap=0.12, head=(3, 2), bob=-2, wave=6, wphase=2.6)
+S('wing3', wing=8, flap=0.05, head=(1, 1), wave=4, wphase=3.4)
+# 29-30 꼬리 듦 / 31-32 꼬리 휘두르기: 꼬리를 감아 올렸다가 끝이 채찍처럼 늦게 따라오며 내려침
+S('tail0', tail=14, wave=8, wphase=1.0, head=(-2, 0), wing=2)
+S('tail1', tail=26, wave=12, wphase=2.0, head=(-3, -2), bob=1, wing=3)
+S('tail2', tail=-8, wave=16, wphase=4.0, head=(2, 2), bob=-1, wing=-2)
+S('tail3', tail=-3, wave=8, wphase=5.0, head=(1, 0))
+# 33-34 숨 들이마시기로 넘어가는 동작 (고개를 들며 목이 달아오름)
+S('pre0', head=(-4, -8), head_rot=-8, chest=2.5, glow=0.4, wing=-4, flap=-0.04, bob=1)
+S('pre1', head=(-6, -12), head_rot=-12, chest=3.5, glow=0.7, wing=-8, flap=-0.07, bob=2)
+# 35-38 숨 들이마시기 (GPT 둘째 자세, 가슴 불빛이 점점 밝아짐)
 P('inhale0', 'inhale', g=0.0)
 P('inhale1', 'inhale', g=0.5)
 P('inhale2', 'inhale', g=1.0)
 P('inhale3', 'inhale', g=0.6, hot=True)
-# 35-37 브레스 (GPT 셋째 자세, 입가 불길이 일렁임 — 큰 불길은 게임 안 효과)
+# 39-41 브레스 (GPT 셋째 자세, 입가 불길이 일렁임 — 큰 불길은 게임 안 효과)
 P('breath0', 'breath', g=0.4)
 P('breath1', 'breath', dx=-2, g=0.9, hot=True)
 P('breath2', 'breath', dx=-1, g=0.6)
-# 38-40 날아오르기: 날개를 크게 쳐 올리고 다리를 웅크림 (높이는 자바에서 올림)
-S('fly0', wing=26, front=(4, -10), far=(4, -10), hind=(4, -10), head=(0, -4), tail=-8)
-S('fly1', wing=8, front=(6, -16), far=(6, -16), hind=(6, -16), head=(0, -2), tail=-12)
-S('fly2', wing=-18, front=(6, -14), far=(6, -14), hind=(6, -14), head=(0, 0), tail=-6)
-# 41-42 비틀거림: 고개가 떨어지고 날개가 처짐
-S('stagger0', head=(4, 10), head_rot=10, wing=-8, tail=-4, dy=2)
-S('stagger1', head=(2, 14), head_rot=14, wing=-12, tail=-6, dy=3, squash=0.98)
-# 43-47 쓰러짐: 무릎이 꺾이며 몸이 내려앉고 고개·날개가 바닥으로
+# 42-44 날갯짓 (날아오르기·내려앉기): 막이 크게 펴졌다 접히며, 다리는 웅크리고 꼬리는 늘어짐
+S('fly0', wing=26, flap=-0.10, front=(4, -10), far=(4, -10), hind=(4, -10), head=(0, -4), tail=-8, wave=6, wphase=0)
+S('fly1', wing=8, flap=0.0, front=(6, -16), far=(6, -16), hind=(6, -16), head=(0, -2), tail=-12, wave=8, wphase=2)
+S('fly2', wing=-18, flap=0.12, front=(6, -14), far=(6, -14), hind=(6, -14), head=(0, 0), tail=-6, wave=6, wphase=4)
+# 45-46 비틀거림
+S('stagger0', head=(4, 10), head_rot=10, wing=-8, flap=0.06, tail=-4, wave=5, wphase=1, bob=-2)
+S('stagger1', head=(2, 14), head_rot=14, wing=-12, flap=0.08, tail=-6, wave=5, wphase=2.5, bob=-4)
+# 47-51 쓰러짐
 S('die0', head=(-6, -8), head_rot=-10, wing=10, jaw=14, glow=0.3)
 S('die1', head=(4, 10), head_rot=12, wing=-8, tail=-4, dy=4, squash=0.97)
-S('die2', head=(8, 26), head_rot=22, wing=-16, tail=-6, dy=10, squash=0.93)
-S('die3', head=(10, 40), head_rot=30, wing=-22, tail=-8, dy=18, squash=0.88)
-S('die4', head=(10, 48), head_rot=34, wing=-26, tail=-9, dy=24, squash=0.85)
+S('die2', head=(8, 26), head_rot=22, wing=-16, flap=0.06, tail=-6, dy=10, squash=0.93)
+S('die3', head=(10, 40), head_rot=30, wing=-22, flap=0.10, tail=-8, dy=18, squash=0.88)
+S('die4', head=(10, 48), head_rot=34, wing=-26, flap=0.12, tail=-9, dy=24, squash=0.85)
+# 52-53 앞발 내려찍기 준비: 뒷발로 버티고 몸 앞을 치켜듦 (날개를 펴 균형) / 54 내려찍음
+S('rear0', tilt=7, front=(4, -12), far=(3, -10), head=(-3, -6), head_rot=-6, wing=-10, flap=-0.06, tail=-4, wave=6, wphase=1)
+S('rear1', tilt=13, front=(8, -22), far=(6, -18), head=(-5, -10), head_rot=-10, wing=-18, flap=-0.10, tail=-7, wave=8, wphase=2, glow=0.15)
+S('slam', tilt=-2, front=(10, 2), far=(8, 2), head=(10, 10), head_rot=10, jaw=8, wing=16, flap=0.10, tail=4, wave=10, wphase=4, bob=-4, squash=0.97)
+# 55 불꽃 혀: 고개를 내밀고 입을 벌려 불을 뿜음 (목이 달아오름)
+S('spit', head=(10, 2), head_rot=4, jaw=18, glow=0.6, wing=-4, bob=-1, wave=5, wphase=2)
 
 def main():
     n = len(FRAMES)
