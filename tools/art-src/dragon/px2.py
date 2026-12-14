@@ -18,7 +18,43 @@ PAL = {
     'L': (150, 104, 62), 'l': (104, 70, 42), 'I': (200, 206, 214), 'i': (130, 138, 150),
     # 짙은 칸 (입 안·그림자)
     'K': (52, 40, 36), 'k': (92, 72, 62),
+    # 12-15 추가: 뼈 중간빛·붉은 넋불·찢어진 날개막
+    'p': (222, 214, 196), 'H': (255, 170, 140), 'h': (132, 26, 26), 'P': (158, 136, 142), 'Q': (108, 90, 100),
 }
+
+# 명암 단계 (밝음 → 어두움)
+DARKER = {'W': 'w', 'w': 's', 's': 'S', 'Y': 'y', 'y': 'o', 'o': 'O', 'M': 'm', 'm': 'n',
+          'C': 'c', 'c': 'x', 'B': 'p', 'p': 'b', 'b': 'g', 'L': 'l', 'P': 'Q', 'r': 'q'}
+LIGHTER = {'w': 'W', 's': 'w', 'y': 'Y', 'o': 'y', 'm': 'M', 'c': 'C', 'p': 'B', 'b': 'p', 'l': 'L', 'Q': 'P', 'q': 'r'}
+
+def shade(c, keep=''):
+    """덩어리 아래 가장자리는 한 단계 어둡게, 위 가장자리는 한 단계 밝게 (두께 2칸 이상인 곳만)"""
+    out = dict(c)
+    for (x, y), ch in c.items():
+        if ch in keep: continue
+        up, dn = (x, y - 1) in c, (x, y + 1) in c
+        if up and not dn and ch in DARKER and (x, y - 2) in c: out[(x, y)] = DARKER[ch]
+        elif dn and not up and ch in LIGHTER and (x, y + 2) in c: out[(x, y)] = LIGHTER[ch]
+    return out
+
+def scales(c, area='W', to='w', step=3):
+    """넓은 흰 비늘 면에 비늘 무늬 (사방이 같은 색일 때만)"""
+    out = dict(c)
+    for (x, y), ch in c.items():
+        if ch != area: continue
+        if (x + 2 * y) % step: continue
+        if all(c.get((x + dx, y + dy)) == area for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+            out[(x, y)] = to
+    return out
+
+def line(c, a, b, ch, over=True):
+    (x0, y0), (x1, y1) = a, b; n = max(abs(x1 - x0), abs(y1 - y0), 1)
+    pts = []
+    for t in range(n + 1):
+        p = (round(x0 + (x1 - x0) * t / n), round(y0 + (y1 - y0) * t / n))
+        if over or p not in c: c[p] = ch
+        pts.append(p)
+    return pts
 OUTLINE = (52, 40, 38, 255)
 
 def grid(rows):
@@ -50,7 +86,7 @@ def render(canvas, W, H, outline=True):
                 if p[x, y][3]: continue
                 for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
                     nx, ny = x + dx, y + dy
-                    if 0 <= nx < W and 0 <= ny < H and p[nx, ny][3] and p[nx, ny][:3] != PAL['f'] and p[nx, ny][:3] != PAL['F']:
+                    if 0 <= nx < W and 0 <= ny < H and p[nx, ny][3] and p[nx, ny][:3] not in (PAL['f'], PAL['F'], PAL['H']):
                         q[x, y] = OUTLINE; break
         im = out
     return im

@@ -425,6 +425,7 @@ public class Assets {
 		public static final String DN_HUNTER     = "sprites/dn_hunter.png";
 		public static final String DN_WHELP      = "sprites/dn_whelp.png";
 		public static final String DN_BONE_DRAGON= "sprites/dn_bone_dragon.png";
+		public static final String DN_BONE_TAIL  = "sprites/dn_bone_tail.png";
 		public static final String DN_EGG_NEST   = "sprites/dn_egg_nest.png";
 		public static final String SPAWNER  = "sprites/spawner.png";
 		public static final String TRAINING_DUMMY = "sprites/training_dummy.png";   //모드: 테스터 소환 기기의 허수아비

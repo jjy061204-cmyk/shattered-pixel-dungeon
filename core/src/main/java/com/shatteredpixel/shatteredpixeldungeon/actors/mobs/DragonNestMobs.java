@@ -27,7 +27,15 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Blob;
 import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Fire;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Burning;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.AllyBuff;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Amok;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Charm;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Dread;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Invisibility;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.MagicalSleep;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Sleep;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Terror;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Vertigo;
 import com.shatteredpixel.shatteredpixeldungeon.effects.CellEmitter;
 import com.shatteredpixel.shatteredpixeldungeon.effects.particles.FlameParticle;
 import com.shatteredpixel.shatteredpixeldungeon.items.Dewdrop;
@@ -45,6 +53,7 @@ import com.shatteredpixel.shatteredpixeldungeon.sprites.DragonNestSprites;
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
 import com.watabou.noosa.audio.Sample;
 import com.watabou.utils.Bundle;
+import com.watabou.utils.PathFinder;
 import com.watabou.utils.Random;
 import com.watabou.utils.Reflection;
 
@@ -336,16 +345,18 @@ public class DragonNestMobs {
 	}
 
 	// ───── 용골 망령 (희귀, 2.5%) ─────
-	//뼈만 남은 용. 걸음은 느리지만(2턴에 한 칸) 단단하고, 물리 피해를 덜 받음
+	//뼈만 남은 용. 머리 칸(몸통)과 꼬리 칸, 두 칸을 차지함
+	//걸음은 느리지만(2턴에 한 칸) 단단하고, 꼬리 칸에 입힌 피해는 몸통으로 이어짐
+	//머리에서 떨어져 꼬리 곁에만 있는 적은 꼬리로 후려침 (근접)
 	public static class BoneDragon extends Mob {
 		{
 			spriteClass = DragonNestSprites.BoneDragonSprite.class;
 
-			HP = HT = 160;
+			HP = HT = 180;
 			defenseSkill = 16;
 			viewDistance = com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Light.DISTANCE;
 
-			EXP = 20;
+			EXP = 22;
 			maxLvl = 28;
 
 			baseSpeed = 0.5f;
@@ -355,6 +366,84 @@ public class DragonNestMobs {
 
 			properties.add( Property.UNDEAD );
 			properties.add( Property.INORGANIC );
+		}
+
+		private int tailId = -1;
+
+		public BoneTail tail(){
+			if (tailId == -1) return null;
+			Actor a = Actor.findById( tailId );
+			return a instanceof BoneTail && ((BoneTail) a).isAlive() ? (BoneTail) a : null;
+		}
+
+		@Override
+		protected boolean act() {
+			if (tail() == null) spawnTail();
+			return super.act();
+		}
+
+		//꼬리를 놓을 칸: 옆 칸(등뼈가 이어져 보임)을 먼저, 그다음 영웅에게서 먼 쪽
+		private void spawnTail(){
+			int best = -1; float bestScore = -999;
+			for (int n : PathFinder.NEIGHBOURS8){
+				int c = pos + n;
+				if (c < 0 || c >= Dungeon.level.length()) continue;
+				if (!Dungeon.level.passable[c] || Dungeon.level.avoid[c] || Dungeon.level.pit[c]) continue;
+				if (Actor.findChar( c ) != null) continue;
+				float score = (n == 1 || n == -1) ? 3 : (Math.abs( n ) == Dungeon.level.width() ? 0 : 1);
+				score += Dungeon.level.distance( c, Dungeon.hero.pos ) * 0.5f + Random.Float();
+				if (score > bestScore){ bestScore = score; best = c; }
+			}
+			if (best == -1) return;
+			BoneTail t = new BoneTail();
+			t.pos = best;
+			t.headId = id();
+			t.HT = HT; t.HP = HP;
+			t.alignment = alignment;
+			GameScene.add( t );
+			tailId = t.id();
+			if (t.sprite != null) t.sprite.turnTo( t.pos, pos );
+		}
+
+		//자기 꼬리 칸으로는 몸을 돌려 나갈 수 있음 (머리와 꼬리가 자리를 바꿈)
+		@Override
+		protected boolean cellIsPathable( int cell ) {
+			BoneTail t = tail();
+			if (t != null && cell == t.pos){
+				return Dungeon.level.passable[cell] || (flying && !Dungeon.level.avoid[cell]);
+			}
+			return super.cellIsPathable( cell );
+		}
+
+		//머리가 움직이면 꼬리가 머리가 있던 칸으로 따라옴
+		@Override
+		public void move( int step, boolean travelling ) {
+			int from = pos;
+			BoneTail t = tail();
+			super.move( step, travelling );
+			if (t == null) return;
+			if (travelling && pos != from && Dungeon.level.adjacent( from, pos )){
+				int tFrom = t.pos;
+				if (tFrom != from){
+					t.follow( tFrom, from );
+				}
+			} else if (!Dungeon.level.adjacent( t.pos, pos )){
+				t.reattach( this );
+			}
+		}
+
+		@Override
+		public void damage( int dmg, Object src ) {
+			super.damage( dmg, src );
+			BoneTail t = tail();
+			if (t != null && isAlive()) t.HP = HP;
+		}
+
+		@Override
+		public void die( Object cause ) {
+			BoneTail t = tail();
+			super.die( cause );
+			if (t != null) t.headDied( cause );
 		}
 
 		@Override
@@ -370,6 +459,210 @@ public class DragonNestMobs {
 		@Override
 		public int drRoll() {
 			return super.drRoll() + Random.NormalIntRange( 8, 20 );
+		}
+
+		private static final String TAIL_ID = "tail_id";
+
+		@Override
+		public void storeInBundle( Bundle bundle ) {
+			super.storeInBundle( bundle );
+			bundle.put( TAIL_ID, tailId );
+		}
+
+		@Override
+		public void restoreFromBundle( Bundle bundle ) {
+			super.restoreFromBundle( bundle );
+			tailId = bundle.contains( TAIL_ID ) ? bundle.getInt( TAIL_ID ) : -1;
+		}
+	}
+
+	//용골 망령의 꼬리 칸. 체력은 몸통과 같고, 여기 입힌 피해는 몸통으로 이어짐
+	public static class BoneTail extends Mob {
+		{
+			spriteClass = DragonNestSprites.BoneTailSprite.class;
+
+			HP = HT = 180;
+			defenseSkill = 16;
+
+			EXP = 0;
+			maxLvl = -2;
+			lootChance = 0;
+
+			flying = true;     //가벼운 뼈라 덫을 밟지 않음
+			state = PASSIVE;
+
+			properties.add( Property.UNDEAD );
+			properties.add( Property.INORGANIC );
+			properties.add( Property.IMMOVABLE );
+
+			immunities.add( AllyBuff.class );
+			immunities.add( Charm.class );
+			immunities.add( Terror.class );
+			immunities.add( Dread.class );
+			immunities.add( Amok.class );
+			immunities.add( Sleep.class );
+			immunities.add( MagicalSleep.class );
+			immunities.add( Vertigo.class );
+		}
+
+		int headId = -1;
+		private boolean withHead = false;
+
+		public BoneDragon head(){
+			if (headId == -1) return null;
+			Actor a = Actor.findById( headId );
+			return a instanceof BoneDragon && ((BoneDragon) a).isAlive() ? (BoneDragon) a : null;
+		}
+
+		@Override
+		protected boolean act() {
+			BoneDragon h = head();
+			if (h == null){
+				headDied( null );
+				return true;
+			}
+			alignment = h.alignment;
+			HT = h.HT; HP = h.HP;
+
+			if (!Dungeon.level.adjacent( pos, h.pos )) reattach( h );
+
+			if (h.state != h.SLEEPING && paralysed <= 0){
+				Char target = tailTarget( h );
+				if (target != null){
+					enemy = target;
+					if (sprite != null && (sprite.visible || Dungeon.level.heroFOV[target.pos])){
+						sprite.attack( target.pos );
+						return false;   //onAttackComplete에서 때리고 시간을 씀
+					} else {
+						attack( target );
+						spend( attackDelay() );
+						return true;
+					}
+				}
+			}
+
+			if (sprite != null && !sprite.isMoving) sprite.turnTo( pos, h.pos );
+			spend( TICK );
+			return true;
+		}
+
+		@Override
+		public void onAttackComplete() {
+			super.onAttackComplete();
+			BoneDragon h = head();
+			if (h != null && sprite != null) sprite.turnTo( pos, h.pos );
+		}
+
+		//머리 곁이 아닌, 꼬리 곁에만 있는 적
+		private Char tailTarget( BoneDragon h ){
+			for (int n : PathFinder.NEIGHBOURS8){
+				Char c = Actor.findChar( pos + n );
+				if (c == null || c == h || c == this || !c.isAlive()) continue;
+				if (c.alignment == alignment || c.alignment == Alignment.NEUTRAL) continue;
+				if (c.invisible > 0) continue;
+				if (Dungeon.level.adjacent( c.pos, h.pos )) continue;
+				return c;
+			}
+			return null;
+		}
+
+		void follow( int from, int to ){
+			move( to, true );
+			if (sprite != null) moveSprite( from, to );
+		}
+
+		//머리에서 떨어지면 (순간이동·밀려남 등) 머리 곁 빈칸으로 다시 붙음
+		void reattach( BoneDragon h ){
+			int best = -1; int bestDist = Integer.MAX_VALUE;
+			for (int n : PathFinder.NEIGHBOURS8){
+				int c = h.pos + n;
+				if (c < 0 || c >= Dungeon.level.length()) continue;
+				if (!Dungeon.level.passable[c] || Dungeon.level.pit[c]) continue;
+				if (Actor.findChar( c ) != null) continue;
+				int d = Dungeon.level.distance( c, pos ) * 2 + ((n == 1 || n == -1) ? 0 : 1);
+				if (d < bestDist){ bestDist = d; best = c; }
+			}
+			if (best == -1) return;
+			pos = best;
+			if (sprite != null){
+				sprite.place( best );
+				sprite.turnTo( best, h.pos );
+				sprite.visible = Dungeon.level.heroFOV[best];
+			}
+		}
+
+		void headDied( Object cause ){
+			if (withHead) return;
+			withHead = true;
+			HP = 0;
+			//도감·처치 수·경험치에 꼬리가 따로 잡히지 않게
+			alignment = Alignment.NEUTRAL;
+			super.die( cause );
+		}
+
+		@Override
+		public void die( Object cause ) {
+			BoneDragon h = head();
+			if (h != null && !withHead){
+				h.die( cause );   //꼬리만 따로 쓰러지지 않음
+				return;
+			}
+			headDied( cause );
+		}
+
+		@Override
+		public void damage( int dmg, Object src ) {
+			BoneDragon h = head();
+			if (h == null || withHead) return;
+			h.damage( dmg, src );
+			if (h.isAlive()) HP = h.HP;
+		}
+
+		@Override
+		public boolean surprisedBy( Char enemy, boolean attacking ) {
+			BoneDragon h = head();
+			return h != null ? h.surprisedBy( enemy, attacking ) : super.surprisedBy( enemy, attacking );
+		}
+
+		@Override
+		public int defenseSkill( Char enemy ) {
+			BoneDragon h = head();
+			return h != null ? h.defenseSkill( enemy ) : super.defenseSkill( enemy );
+		}
+
+		@Override
+		public int drRoll() {
+			BoneDragon h = head();
+			return h != null ? h.drRoll() : super.drRoll();
+		}
+
+		@Override
+		public int damageRoll() {
+			return Random.NormalIntRange( 16, 26 );
+		}
+
+		@Override
+		public int attackSkill( Char target ) {
+			return 36;
+		}
+
+		@Override
+		public float attackDelay() {
+			return 2f;
+		}
+
+		private static final String HEAD_ID = "head_id";
+
+		@Override
+		public void storeInBundle( Bundle bundle ) {
+			super.storeInBundle( bundle );
+			bundle.put( HEAD_ID, headId );
+		}
+
+		@Override
+		public void restoreFromBundle( Bundle bundle ) {
+			super.restoreFromBundle( bundle );
+			headId = bundle.contains( HEAD_ID ) ? bundle.getInt( HEAD_ID ) : -1;
 		}
 	}
 

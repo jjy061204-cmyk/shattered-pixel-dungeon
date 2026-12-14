@@ -2,7 +2,7 @@
 #  0~3 날갯짓 대기(위·가운데·아래·가운데)  4~5 물기  6~7 숨 들이마시기(목을 젖히고 입에 불빛)  8~10 쓰러짐
 import sys, math
 sys.path.insert(0, '/home/claude/shattered-pixel-dungeon/tools/art-src/dragon')
-from px2 import draw, render, sheet, preview
+from px2 import draw, render, sheet, preview, shade, scales
 
 W, H = 20, 18
 
@@ -10,17 +10,17 @@ BODY = [
     "....................",   # 0
     "............o.......",   # 1  뿔 끝 (뒤로 휨)
     ".............oy.....",   # 2
-    "..............wWW...",   # 3  머리
-    ".............wWRWWWw",   # 4  눈·긴 주둥이
+    ".............swWWw..",   # 3  머리
+    ".............wSRWWsW",   # 4  눈·긴 주둥이
     ".............swWWsss",   # 5
-    "...........swW.yy...",   # 6  금빛 아래턱
+    "...........swW.yWy..",   # 6  금빛 아래턱
     "..........swW.......",   # 7  목
     ".........swW........",   # 8
-    "......wWWWWs........",   # 9  작은 몸
-    "..swwwWWWWWWs.......",   # 10 꼬리 시작
-    ".ss..syyyyyys.......",   # 11 배 금빛
+    "...y.ywWsWWs........",   # 9  작은 몸
+    "..swwwWsWWsWs.......",   # 10 꼬리 시작
+    ".ss..syoyoyys.......",   # 11 배 금빛
     "yo.....sS.ss........",   # 12 꼬리 끝 가시 / 접은 다리
-    "yy.....o..o.........",   # 13
+    "yy.....oY.oY........",   # 13
     "....................",   # 14
     "....................",   # 15
     "....................",   # 16
@@ -102,7 +102,7 @@ def frame(wpose, head='idle', fall=0):
     if fall:
         # 쓰러짐: 아래로 내려앉고 날개가 처짐
         c = {(x, y + fall): ch for (x, y), ch in c.items()}
-    return render(c, W, H)
+    return render(shade(scales(c)), W, H)
 
 def die_frame(k):
     """떨어져 누움: 날개를 접고 아래로, 머리는 점점 숙임"""
@@ -115,7 +115,7 @@ def die_frame(k):
         out[(x, min(17, y + dy))] = ch
     if k == 2:
         out = {p: ch for p, ch in out.items() if ch not in 'R'}
-    return render(out, W, H)
+    return render(shade(scales(out)), W, H)
 
 def build():
     frames = [frame('up'), frame('mid'), frame('down'), frame('mid'),

@@ -177,11 +177,12 @@ public class DragonNestSprites {
 	}
 
 	//용골 망령: 리퍼 악마 칸 배치, 크게
+	//용골 망령 (두 칸 몹): 머리 칸과 꼬리 칸을 따로 그림. 24x20, 칸보다 양옆 4px씩 넘쳐 등뼈가 이어짐
 	public static class BoneDragonSprite extends MobSprite {
 		public BoneDragonSprite(){
 			super();
 			texture( Assets.Sprites.DN_BONE_DRAGON );
-			TextureFilm frames = new TextureFilm( texture, 22, 18 );
+			TextureFilm frames = new TextureFilm( texture, 24, 20 );
 
 			idle = new Animation( 3, true );
 			idle.frames( frames, 0, 0, 1, 0 );
@@ -196,6 +197,43 @@ public class DragonNestSprites {
 			die.frames( frames, 9, 10, 11, 12 );
 
 			play( idle );
+		}
+
+		@Override
+		public int blood() {
+			return 0xFFCCCCCC;
+		}
+	}
+
+	public static class BoneTailSprite extends MobSprite {
+		public BoneTailSprite(){
+			super();
+			texture( Assets.Sprites.DN_BONE_TAIL );
+			TextureFilm frames = new TextureFilm( texture, 24, 20 );
+
+			idle = new Animation( 2, true );
+			idle.frames( frames, 0, 0, 1, 1 );
+
+			run = new Animation( 6, true );
+			run.frames( frames, 2, 3, 4, 5 );
+
+			attack = new Animation( 10, false );
+			attack.frames( frames, 6, 7, 7, 8 );
+
+			die = new Animation( 8, false );
+			die.frames( frames, 9, 10, 11, 12 );
+
+			play( idle );
+		}
+
+		//꼬리는 그림 왼쪽(꼬리 끝 쪽)으로 후려치므로, 공격할 때는 적을 등지게 돌림
+		@Override
+		public synchronized void attack( int cell, Callback callback ) {
+			super.attack( cell, callback );
+			if (ch != null && Dungeon.level != null
+					&& cell % Dungeon.level.width() != ch.pos % Dungeon.level.width()) {
+				flipHorizontal = !flipHorizontal;
+			}
 		}
 
 		@Override

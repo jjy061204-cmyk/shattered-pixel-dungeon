@@ -5,7 +5,7 @@
 #    0~1 대기  2~5 걷기  6~8 활 당기고 쏘기  9~11 쓰러짐
 import sys
 sys.path.insert(0, '/home/claude/shattered-pixel-dungeon/tools/art-src/dragon')
-from px2 import draw, render, sheet, preview
+from px2 import draw, render, sheet, preview, shade, scales
 
 W, H = 14, 16
 
@@ -16,14 +16,14 @@ PRIESTESS = [
     "...rrqswRwwkwY",   # 3  눈, 긴 주둥이(콧구멍) / 향로
     "...rqqs.ssSSSy",   # 4  턱
     "...qq..yssy..y",   # 5  금 목걸이
-    "...q.yCCCCy..y",   # 6  어깨 금테
+    "...q.yYRYCy..y",   # 6  어깨 금테
     "....cCCcCCCw.y",   # 7  옷 주름, 앞팔
-    "....cCCcCCc.wy",   # 8  손이 지팡이를 쥠
+    "....cCCcCCy.wy",   # 8  손이 지팡이를 쥠
     "....crrrrrc..y",   # 9  붉은 허리띠
-    "....cCCcCrc..y",   # 10 띠 술
+    "....cCCcCrc..o",   # 10 띠 술
     "...cCCcCCrCc.y",   # 11
     "sw.cCCcCCCCc.y",   # 12 꼬리
-    ".swcCCcCCCCCcy",   # 13
+    ".swcCCyCCyCCcy",   # 13
     "...xyyyyyyyx.y",   # 14 금 옷단
     "....ss...ss..o",   # 15 발
 ]
@@ -32,14 +32,14 @@ HUNTER = [
     "....oo........",   # 0  뿔
     ".....oWW......",   # 1
     "....wWWWWw....",   # 2  머리
-    "....wWWRWWWw..",   # 3  눈, 주둥이
+    "....wWSRWWWw..",   # 3  눈, 주둥이
     "....swWWWsss.y",   # 4  턱 / 활 위끝
-    "..r..syyss...o",   # 5  화살 깃 / 금 목걸이
-    ".rlL.wWWWWw..o",   # 6  화살통 / 어깨
+    ".rWr.syyss...o",   # 5  화살 깃 / 금 목걸이
+    ".rlL.wWWWyo..o",   # 6  화살통 / 어깨
     ".llL.LLLLLLw.i",   # 7  가죽 갑옷, 앞팔
-    ".llL.LlLLLL.wo",   # 8  손이 활을 쥠
+    ".llL.LlLlLL.wo",   # 8  손이 활을 쥠
     ".llL.LLLLLL..o",   # 9
-    "..l..LyyyyL..i",   # 10 금 허리띠
+    "..l..LyYoyL..i",   # 10 금 허리띠
     "s....wLLLLw..o",   # 11
     "sw...wl..lw..y",   # 12 꼬리 / 다리
     ".sw..ws..sw...",   # 13
@@ -97,7 +97,7 @@ def priestess_frames():
         c[(min(13, 1 + (15 - y) * 12 // 15), 11 + x * 4 // 12)] = ch
     for x in range(0, 9): c[(x, 15)] = 'y'
     fr.append(c)
-    return [render(f, W, H) for f in fr]
+    return [render(shade(scales(f)), W, H) for f in fr]
 
 def hunter_frames():
     fr = []
@@ -139,7 +139,7 @@ def hunter_frames():
     for (x, y), ch in H0().items():
         c[(1 + (15 - y) * 12 // 16, 11 + x * 4 // 14)] = ch
     fr.append(c)
-    return [render(f, W, H) for f in fr]
+    return [render(shade(scales(f)), W, H) for f in fr]
 
 if __name__ == '__main__':
     A = '/home/claude/shattered-pixel-dungeon/core/src/main/assets/sprites/'

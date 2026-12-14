@@ -1,5 +1,5 @@
 # 고룡의 둥지 몹 그림
-# 12-15: 와이번·용인 무녀·용인 사냥꾼·새끼 비룡·용골 망령은 손도트로 새로 그림 (wyvern2.py·kin.py·whelp2.py).
+# 12-15: 와이번·용인 무녀·용인 사냥꾼·새끼 비룡·용골 망령은 손도트로 새로 그림 (wyvern2.py·kin.py·whelp2.py·bone2.py).
 # 이 파일의 원작 다시 칠하기(make)는 예전 1차 판이라 쓰지 않음. 알 둥지(egg_nest)만 씀
 import sys
 sys.path.insert(0, '/home/claude/shattered-pixel-dungeon/tools/art-src/vc')
@@ -114,9 +114,9 @@ def egg_nest():
 if __name__ == '__main__':
     egg_nest()
     import subprocess
-    for f in ('wyvern2.py', 'kin.py', 'whelp2.py'):
+    for f in ('wyvern2.py', 'kin.py', 'whelp2.py', 'bone2.py'):
         subprocess.run([sys.executable, '/home/claude/shattered-pixel-dungeon/tools/art-src/dragon/' + f, '/tmp/_dn_' + f + '.png'], check=True)
-    names = ['dn_priestess', 'dn_wyvern', 'dn_hunter', 'dn_whelp', 'dn_bone_dragon', 'dn_egg_nest']
+    names = ['dn_priestess', 'dn_wyvern', 'dn_hunter', 'dn_whelp', 'dn_bone_dragon', 'dn_bone_tail', 'dn_egg_nest']
     ims = [Image.open(R + n + '.png').convert('RGBA') for n in names]
     H = sum(min(im.height, 32) + 4 for im in ims)
     out = Image.new('RGBA', (256, H), (70, 66, 74, 255)); y = 0

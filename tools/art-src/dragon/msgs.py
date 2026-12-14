@@ -85,8 +85,11 @@ p(M + 'eggnest.desc', '금빛 무늬가 새겨진 흰 알들이 지푸라기 둥
   'White eggs patterned with gold rest in a straw nest. Every so often a drake whelp breaks free.\n\nFire warms the eggs and makes them hatch even faster.')
 p(M + 'eggnest.on_death', '알 둥지가 부서졌다!', 'The egg nest is destroyed!')
 p(M + 'bonedragon.name', '용골 망령', 'bone dragon wraith')
-p(M + 'bonedragon.desc', '살이 다 떨어져 뼈만 남은 용이 청록 넋불을 눈에 품고 일어섰습니다.\n\n걸음은 느리지만 뼈가 단단해 웬만한 공격은 튕겨 냅니다.',
-  'A dragon stripped to bare bone rises, teal soul-fire in its eyes.\n\nIt moves slowly, but its bones are hard enough to turn aside most blows.')
+p(M + 'bonedragon.desc', '살이 다 떨어져 뼈만 남은 용이 붉은 넋불을 눈에 품고 일어섰습니다. 몸집이 커서 머리와 꼬리가 두 칸을 차지합니다.\n\n걸음은 느리지만 뼈가 단단해 웬만한 공격은 튕겨 냅니다. 꼬리를 쳐도 몸통이 함께 다칩니다.',
+  'A dragon stripped to bare bone rises, red soul-fire in its eyes. It is so large that its head and tail take up two tiles.\n\nIt moves slowly, but its bones are hard enough to turn aside most blows. Striking the tail wounds the whole body.')
+p(M + 'bonetail.name', '용골 망령의 꼬리', 'bone dragon wraith\'s tail')
+p(M + 'bonetail.desc', '용골 망령의 등뼈에 이어진 꼬리입니다. 여기에 입힌 피해는 몸통으로 그대로 이어집니다.\n\n머리에서 떨어져 꼬리 곁에만 서 있으면, 칼날 같은 꼬리 끝으로 후려칩니다.',
+  'The tail joined to the bone dragon wraith\'s spine. Damage dealt here carries straight through to the body.\n\nStand beside the tail but away from the head, and it will lash you with its bladed tip.')
 
 if __name__ == '__main__':
     for pre, f in (('levels.', 'levels/levels'), ('actors.', 'actors/actors')):

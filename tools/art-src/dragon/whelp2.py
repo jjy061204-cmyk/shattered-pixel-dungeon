@@ -1,29 +1,29 @@
 # 새끼 비룡 (15x14, 리퍼 악마와 같은 칸 배치 17장) — 네 발로 걷는 작은 비룡, 접은 금빛 날개
 #  0~2 대기  3~8 달리기  9 웅크림(도약 준비)  10 물기  11 할퀴기  12 도약  13~16 쓰러짐
-# 용골 망령 (22x18) — 뼈만 남은 비룡, 청록 넋불 눈
+# (예전) 용골 망령 22x18 한 칸판 — 12-15부터 bone2.py를 씀
 #  0~1 대기  2~5 걷기  6~8 물기  9~12 무너짐
 import sys
 sys.path.insert(0, '/home/claude/shattered-pixel-dungeon/tools/art-src/dragon')
-from px2 import draw, render, sheet, preview
+from px2 import draw, render, sheet, preview, shade, scales
 
 W, H = 15, 14
 BASE = [
     "..........oo...",   # 0  금빛 뿔 두 개 (뒤로)
     "...........oy..",   # 1
     "..........wWWw.",   # 2  머리
-    ".........wWRWWW",   # 3  눈, 긴 주둥이
+    ".........wSRWWs",   # 3  눈, 긴 주둥이
     ".........swwsss",   # 4  턱
     "........sWw....",   # 5  목
-    "...n.y.sWw.....",   # 6  접은 날개 끝 / 등 가시
+    "...n.y.sWy.....",   # 6  접은 날개 끝 / 등 가시
     "..nMMyWWWs.....",   # 7  접은 금빛 날개
     "yssmMMWWWWs....",   # 8  긴 꼬리, 끝은 금빛 가시
     ".ossmWWWWWWs...",   # 9
-    "....ssyyyyss...",   # 10 금빛 배
+    "....ssyoyoss...",   # 10 금빛 배
 ]
 LEGS = [
     "...sS...sS.....",   # 11
     "...s....s......",   # 12
-    "...oo...oo.....",   # 13
+    "...oY...oY.....",   # 13
 ]
 
 def base(legs=LEGS):
@@ -95,7 +95,7 @@ def whelp_frames():
             if k == 3 and ch == 'R': ch = 'S'
             c[(x, ny)] = ch
         fr.append(c)
-    return [render(f, W, H) for f in fr]
+    return [render(shade(scales(f)), W, H) for f in fr]
 
 # ───── 용골 망령 ─────
 BW, BH = 22, 18
@@ -164,5 +164,5 @@ def bone_frames():
 if __name__ == '__main__':
     A = '/home/claude/shattered-pixel-dungeon/core/src/main/assets/sprites/'
     w = sheet(whelp_frames(), W, H); w.save(A + 'dn_whelp.png')
-    b = sheet(bone_frames(), BW, BH); b.save(A + 'dn_bone_dragon.png')
-    preview([w, b], sys.argv[1] if len(sys.argv) > 1 else '/tmp/wb.png', 6)
+    # 용골 망령은 12-15부터 bone2.py (두 칸 몹)
+    preview([w], sys.argv[1] if len(sys.argv) > 1 else '/tmp/wb.png', 6)
