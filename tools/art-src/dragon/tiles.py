@@ -159,6 +159,40 @@ def base_sheet(src):
         else:               out = smooth(out, 0.36, 1.0, box, Lmin=0.04, Lmax=0.70)
     return out
 
+def marble_floor(seed=0, vein='soft', faint=False):
+    """12-15 3판 바닥: 반들반들한 대리석 판석 한 장 (칸마다 한 장, 오른쪽·아래 1px 줄눈으로 격자)
+    윗·왼 가장자리는 살짝 밝게, 아래·오른 가장자리는 살짝 어둡게. 결은 은은한 곡선 한두 줄.
+    vein: 'soft' 은은한 결, 'gold' 금맥 한 줄, 'none' 결 없음"""
+    BASE, LIGHT, HI, SHADE, GROUT = (142, 128, 113), (148, 134, 119), (158, 145, 129), (132, 119, 106), (114, 102, 91)
+    VL, VD = (158, 145, 129), (133, 120, 107)
+    if faint: VL, VD = (150, 136, 121), (137, 123, 109)
+    im = blank(); p = im.load(); rnd = random.Random(seed)
+    for y in range(16):
+        for x in range(16):
+            c = BASE
+            if (x * 7 + y * 13 + seed * 5) % 17 == 0: c = LIGHT        # 아주 옅은 돌 얼룩
+            if y == 0 or x == 0: c = HI
+            elif y == 14 or x == 14: c = SHADE
+            if y == 15 or x == 15: c = GROUT
+            p[x, y] = c + (255,)
+    if vein in ('soft', 'gold'):
+        # 대각선으로 흐르는 결: 시작·기울기·물결을 씨앗마다 다르게
+        a = rnd.uniform(-0.9, 0.9); b = rnd.uniform(3, 11); w = rnd.uniform(0.25, 0.55); ph = rnd.uniform(0, 6)
+        for x in range(1, 14):
+            y = int(round(b + a * (x - 7) + 1.6 * math.sin(x * w + ph)))
+            if 1 <= y <= 13:
+                if vein == 'gold':
+                    p[x, y] = (G4 if x % 3 else G5) + (255,)
+                    if y + 1 <= 13: p[x, y + 1] = G2 + (255,)
+                else:
+                    p[x, y] = (VL if x % 4 else VD) + (255,)
+        if vein == 'soft' and rnd.random() < 0.6:                    # 가는 곁가지
+            x0 = rnd.randrange(3, 10); y0 = int(round(b + a * (x0 - 7) + 1.6 * math.sin(x0 * w + ph)))
+            for k in range(1, rnd.randrange(3, 5)):
+                x, y = x0 + k, y0 + (k if a < 0 else -k) // 2
+                if 1 <= x <= 13 and 1 <= y <= 13: p[x, y] = VD + (255,)
+    return im
+
 def floor_tile(sheet, col=0):
     return sheet.crop((col * 16, 0, col * 16 + 16, 16))
 
@@ -192,8 +226,10 @@ def deco_on(base, deco, seed=0):
 def build():
     src = Image.open(SRC).convert('RGBA')
     sheet = base_sheet(src)
-    fl = floor_tile(sheet, 0); fl_alt = floor_tile(sheet, 6)
-    # 바닥: FLOOR 0·DECO 1·ALT 6 은 원작 판석을 다시 칠한 그대로 (DECO 는 금맥), EMBERS 3·9 → 판석 위 금빛 불씨
+    # 바닥 무늬는 깔끔한 대리석 판석 (12-15 3판, 원작 육각 판석 대신 — 빛깔은 2판 그대로)
+    fl = marble_floor(1, faint=True); fl_alt = marble_floor(5)
+    put(sheet, 0, 0, fl); put(sheet, 1, 0, marble_floor(2, 'gold')); put(sheet, 6, 0, fl_alt)
+    # 바닥: FLOOR 0·ALT 6 대리석 판석, DECO 1 금맥 지난 판석, EMBERS 3·9 → 판석 위 금빛 불씨
     # GRASS 2·8 → 금빛 풀, FLOOR_SP 4·ALT_SP 10 → 금 상감 판석, ALT 7 → 금 룬 조각, ALT_2 12 → 용의 뼈 조각
     put(sheet, 2, 0, deco_on(fl, 'grass', 3)); put(sheet, 8, 0, deco_on(fl_alt, 'grass', 7))
     put(sheet, 4, 0, gold_floor()); put(sheet, 10, 0, gold_floor(True))
