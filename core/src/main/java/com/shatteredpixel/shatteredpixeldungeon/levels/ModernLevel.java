@@ -15,7 +15,6 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.ModernClerk;
-import com.shatteredpixel.shatteredpixeldungeon.items.DimensionTicket;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.items.armor.Armor;
 import com.shatteredpixel.shatteredpixeldungeon.items.armor.Hoodie;
@@ -476,7 +475,6 @@ public class ModernLevel extends Level {
 			conv.addStock( new Pudding(),        n( 2, 4 ), ModernClerk.DEAL_NONE, "snack" );
 			conv.addStock( new PotatoChips(),    n( 3, 6 ), ModernClerk.DEAL_NONE, "snack" );
 			conv.addStock( new HandWarmer(),     n( 2, 4 ), ModernClerk.DEAL_NONE, "etc" );
-			conv.addStock( new DimensionTicket(), n( 1, 2 ), ModernClerk.DEAL_NONE, "etc" );
 		}
 
 		//카페: 오늘의 메뉴 하나 30% 할인

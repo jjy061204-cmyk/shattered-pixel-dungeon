@@ -230,8 +230,8 @@ public class Gacha {
 	public static String breakNote( Item it ){
 		if (!breakable( it )) return "";
 		int n = it.limitBreak;
-		return "\n\n" + Messages.get( Gacha.class, "break_note", n, MAX_BREAK,
-				Math.round( BREAK_POWER * 100 * (n - 1) ), Math.round( BREAK_LUCK * 100 * (n - 1) ) );
+		//12-14: 수치 없이 짧게 (단계와 합칠 수 있다는 것만)
+		return "\n\n" + Messages.get( Gacha.class, n >= MAX_BREAK ? "break_note_max" : "break_note", n, MAX_BREAK );
 	}
 
 	//마스터의 장비: 원래 금빛 대신 반투명한 자수정빛(적뢰의 성은 붉은빛)

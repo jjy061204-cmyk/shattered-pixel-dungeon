@@ -28,7 +28,6 @@ import com.shatteredpixel.shatteredpixeldungeon.items.Ankh;
 import com.shatteredpixel.shatteredpixeldungeon.items.ArcaneResin;
 import com.shatteredpixel.shatteredpixeldungeon.items.BrokenSeal;
 import com.shatteredpixel.shatteredpixeldungeon.items.Dewdrop;
-import com.shatteredpixel.shatteredpixeldungeon.items.DimensionReturnTicket;
 import com.shatteredpixel.shatteredpixeldungeon.items.DimensionTicket;
 import com.shatteredpixel.shatteredpixeldungeon.items.EnergyCrystal;
 import com.shatteredpixel.shatteredpixeldungeon.items.Generator;
@@ -295,7 +294,7 @@ public enum Catalog {
 				GooBlob.class, TengusMask.class, MetalShard.class, KingsCrown.class,
 				LiquidMetal.class, ArcaneResin.class,
 				SealShard.class, BrokenStaff.class, CloakScrap.class, BowFragment.class, BrokenHilt.class, TornPage.class,
-				DimensionTicket.class, DimensionReturnTicket.class,
+				DimensionTicket.class,
 				Bandage.class, Painkiller.class, Antidote.class, PainPatch.class, EyeDrops.class,
 				CityMap.class, Encyclopedia.class, Workbook.class, ComicBook.class,
 				Flashlight.class, DuctTape.class, FireExtinguisher.class, Whistle.class, ModernCoin.class,
