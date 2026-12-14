@@ -1,7 +1,7 @@
 /*
  * Mirror Pixel Dungeon (Shattered Pixel Dungeon 모드)
- * 고룡의 둥지 몹 그림. 원작 몹 그림(같은 크기·같은 칸 배치)을 흰 비늘·금으로 다시 칠한 그림을 씀
- * (tools/art-src/dragon/mobs.py)
+ * 고룡의 둥지 몹 그림 (12-15 손도트로 새로 그림: tools/art-src/dragon/wyvern2.py·kin.py·whelp2.py)
+ *  와이번 20x18 · 용인 무녀/사냥꾼 14x16 · 새끼 비룡 15x14(리퍼 악마와 같은 칸 배치) · 용골 망령 22x18
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -22,11 +22,31 @@ import com.watabou.utils.Callback;
 
 public class DragonNestSprites {
 
-	//용 숭배 무녀: 서큐버스와 같은 칸 배치
-	public static class Priestess extends SuccubusSprite {
+	//용 숭배 무녀: 붉은 면사포·흰 예복의 용인, 불꽃 향로 지팡이
+	public static class Priestess extends MobSprite {
 		public Priestess(){
 			super();
 			texture( Assets.Sprites.DN_PRIESTESS );
+			TextureFilm frames = new TextureFilm( texture, 14, 16 );
+
+			idle = new Animation( 6, true );
+			idle.frames( frames, 0, 0, 0, 1, 0, 0, 2, 2, 0, 1 );
+
+			run = new Animation( 12, true );
+			run.frames( frames, 3, 4, 5, 6, 7, 8 );
+
+			attack = new Animation( 10, false );
+			attack.frames( frames, 9, 10, 11, 10 );
+
+			die = new Animation( 8, false );
+			die.frames( frames, 12, 13, 14 );
+
+			play( idle );
+		}
+
+		@Override
+		public int blood() {
+			return 0xFFE8D8B0;
 		}
 	}
 
@@ -39,24 +59,23 @@ public class DragonNestSprites {
 		public WyvernSprite(){
 			super();
 			texture( Assets.Sprites.DN_WYVERN );
-			TextureFilm frames = new TextureFilm( texture, 15, 15 );
+			TextureFilm frames = new TextureFilm( texture, 20, 18 );
 
-			idle = new Animation( 8, true );
-			idle.frames( frames, 0, 1 );
+			idle = new Animation( 7, true );
+			idle.frames( frames, 0, 1, 2, 1 );
 
 			run = new Animation( 12, true );
-			run.frames( frames, 0, 1 );
+			run.frames( frames, 0, 1, 2, 1 );
 
 			attack = new Animation( 12, false );
-			attack.frames( frames, 2, 3, 0, 1 );
+			attack.frames( frames, 4, 5, 1 );
 
-			inhale = new Animation( 10, true );
-			inhale.frames( frames, 2, 3 );
+			inhale = new Animation( 8, true );
+			inhale.frames( frames, 6, 7 );
 
-			die = new Animation( 12, false );
-			die.frames( frames, 4, 5, 6 );
+			die = new Animation( 10, false );
+			die.frames( frames, 8, 9, 10 );
 
-			scale.set( 1.2f );
 			play( idle );
 		}
 
@@ -91,21 +110,21 @@ public class DragonNestSprites {
 		public Hunter(){
 			super();
 			texture( Assets.Sprites.DN_HUNTER );
-			TextureFilm frames = new TextureFilm( texture, 12, 15 );
+			TextureFilm frames = new TextureFilm( texture, 14, 16 );
 
 			idle = new Animation( 2, true );
 			idle.frames( frames, 0, 0, 0, 1, 0, 0, 1, 1 );
 
 			run = new Animation( 12, true );
-			run.frames( frames, 4, 5, 6, 7 );
+			run.frames( frames, 2, 3, 4, 5 );
 
 			attack = new Animation( 12, false );
-			attack.frames( frames, 2, 3, 0 );
+			attack.frames( frames, 6, 7, 8 );
 
 			zap = attack.clone();
 
-			die = new Animation( 12, false );
-			die.frames( frames, 8, 9, 10 );
+			die = new Animation( 10, false );
+			die.frames( frames, 9, 10, 11 );
 
 			play( idle );
 		}
@@ -149,7 +168,6 @@ public class DragonNestSprites {
 		public WhelpSprite(){
 			super();
 			texture( Assets.Sprites.DN_WHELP );
-			scale.set( 0.9f );
 		}
 
 		@Override
@@ -163,21 +181,20 @@ public class DragonNestSprites {
 		public BoneDragonSprite(){
 			super();
 			texture( Assets.Sprites.DN_BONE_DRAGON );
-			TextureFilm frames = new TextureFilm( texture, 15, 14 );
+			TextureFilm frames = new TextureFilm( texture, 22, 18 );
 
-			idle = new Animation( 6, true );
-			idle.frames( frames, 1, 0, 1, 2 );
+			idle = new Animation( 3, true );
+			idle.frames( frames, 0, 0, 1, 0 );
 
-			run = new Animation( 8, true );
-			run.frames( frames, 3, 4, 5, 6, 7, 8 );
+			run = new Animation( 6, true );
+			run.frames( frames, 2, 3, 4, 5 );
 
-			attack = new Animation( 10, false );
-			attack.frames( frames, 0, 9, 10, 9 );
+			attack = new Animation( 9, false );
+			attack.frames( frames, 6, 7, 8 );
 
-			die = new Animation( 10, false );
-			die.frames( frames, 1, 13, 14, 15, 16 );
+			die = new Animation( 8, false );
+			die.frames( frames, 9, 10, 11, 12 );
 
-			scale.set( 1.3f );
 			play( idle );
 		}
 
