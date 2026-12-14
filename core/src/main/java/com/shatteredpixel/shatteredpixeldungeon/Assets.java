@@ -66,6 +66,8 @@ public class Assets {
 		public static final String TILES_DRAGON_NEST = "environment/tiles_dragon_nest.png";
 		public static final String WATER_DRAGON_NEST = "environment/water_dragon_nest.png";
 		public static final String DRAGON_NEST_OVERLAY = "environment/custom_tiles/dragon_nest.png";
+		//모드: 25층 고룡 보스 방 횃불 (벽 횃불·용암 화로 기둥, 꺼짐/켜짐)
+		public static final String DRAGON_TORCH = "environment/custom_tiles/dragon_torch.png";
 
 		public static final String TILES_CAVES_CRYSTAL  = "environment/tiles_caves_crystal.png";
 		public static final String TILES_CAVES_GNOLL    = "environment/tiles_caves_gnoll.png";
@@ -116,6 +118,7 @@ public class Assets {
 	public static class Interfaces {
 		public static final String EXCALIBUR_SEAL = "interfaces/excalibur_seal.png";
 		public static final String GACHA = "interfaces/gacha.png";
+		public static final String DRAGON_HP = "interfaces/dragon_hp.png";   //모드: 붉은 고룡 전용 보스 체력바
 		public static final String MASTER_UI = "interfaces/master_ui.png";     //모드: 어나더 마스터의 비단 창 틀·금실 수놓기
 		public static final String MASTER_SILK = "interfaces/master_silk.png"; //모드: 마스터 창 안쪽 비단 무늬 (이어 깔림)
 		public static final String TOOLBAR_MASTER = "interfaces/toolbar_master.png"; //모드: 마스터의 퀵슬롯 핫바 (비단 빛깔)   //모드: 운명의 딜러의 뽑기 창 (배너·카드·별)

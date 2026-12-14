@@ -26,7 +26,10 @@ import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.SPDSettings;
 import com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.RedDragon;
 import com.shatteredpixel.shatteredpixeldungeon.effects.particles.BloodParticle;
+import com.shatteredpixel.shatteredpixeldungeon.effects.particles.FlameParticle;
+import com.watabou.noosa.Game;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
 import com.shatteredpixel.shatteredpixeldungeon.windows.WndInfoMob;
@@ -60,6 +63,28 @@ public class BossHealthBar extends Component {
 
 	private boolean large;
 
+	//모드: 붉은 고룡 전용 체력바 (금 테두리 틀·용 머리 초상·불길 막대·숨결 단계 눈금, 막대 끝 불티)
+	private boolean dragonLook;
+	private Emitter embers;
+	//처음 나타날 때 막대가 차오름 (1이면 끝남)
+	private static float introFill = 1f;
+
+	private static boolean dragonBoss(){
+		return boss instanceof RedDragon;
+	}
+
+	public static void playIntroFill(){
+		introFill = 0f;
+	}
+
+	private void rebuild(){
+		clear();
+		if (buffs != null) BuffIndicator.setBossInstance(null);
+		buffs = null;
+		createChildren();
+		layout();
+	}
+
 	public BossHealthBar() {
 		super();
 		visible = active = (boss != null);
@@ -76,6 +101,10 @@ public class BossHealthBar extends Component {
 	@Override
 	protected void createChildren() {
 		this.large = SPDSettings.interfaceSize() != 0;
+		dragonLook = dragonBoss();
+		String asset = dragonLook ? Assets.Interfaces.DRAGON_HP : BossHealthBar.asset;
+		//고룡 그림의 작은 막대 자리 (원작은 x 71)
+		int sx = dragonLook ? 64 : 71;
 
 		bar = large ? new Image(asset, 0, 16, 128, 30) : new Image(asset, 0, 0, 64, 16);
 		add(bar);
@@ -83,13 +112,13 @@ public class BossHealthBar extends Component {
 		width = bar.width;
 		height = bar.height;
 
-		shieldHP = large ? new Image(asset, 0, 55, 96, 9) : new Image(asset, 71, 5, 47, 4);
+		shieldHP = large ? new Image(asset, 0, 55, 96, 9) : new Image(asset, sx, 5, 47, 4);
 		add(shieldHP);
 
-		hp = large ? new Image(asset, 0, 46, 96, 9) : new Image(asset, 71, 0, 47, 4);
+		hp = large ? new Image(asset, 0, 46, 96, 9) : new Image(asset, sx, 0, 47, 4);
 		add(hp);
 
-		Dot = large ? new Image(asset, 0, 46, 96, 9) : new Image(asset, 71, 0, 47, 4);
+		Dot = large ? new Image(asset, 0, 46, 96, 9) : new Image(asset, sx, 0, 47, 4);
 		Dot.hardlight(0, 0, 0);
 		Dot.alpha(0.25f);
 		add(Dot);
@@ -123,12 +152,22 @@ public class BossHealthBar extends Component {
 			add(buffs);
 		}
 
-		if (boss != null && large) {
+		if (dragonLook) {
+			skull = large ? new Image(asset, 100, 46, 24, 24) : new Image(asset, 112, 0, 12, 12);
+		} else if (boss != null && large) {
 			skull = boss.sprite();
 		} else {
 			skull = new Image(asset, 64, 0, 6, 6);
 		}
 		add(skull);
+
+		embers = new Emitter();
+		embers.autoKill = false;
+		embers.on = false;
+		if (dragonLook){
+			embers.pour(FlameParticle.FACTORY, large ? 0.18f : 0.3f);
+		}
+		add(embers);
 
 		blood = new Emitter();
 		blood.pos(skull);
@@ -198,6 +237,14 @@ public class BossHealthBar extends Component {
 				float shieldPercent = shield/(float)max;
 				float DOTPercent    = incomingDOT/(float)max;
 
+				if (introFill < 1f){
+					introFill = Math.min(1f, introFill + Game.elapsed / 1.2f);
+					float k = introFill * introFill * (3 - 2 * introFill);
+					healthPercent *= k;
+					shieldPercent *= k;
+					DOTPercent *= k;
+				}
+
 				if (healthPercent + shieldPercent > 1f){
 					float excess = healthPercent + shieldPercent;
 					healthPercent /= excess;
@@ -207,6 +254,12 @@ public class BossHealthBar extends Component {
 
 				hp.scale.x = healthPercent;
 				shieldHP.scale.x = healthPercent + shieldPercent;
+
+				//고룡: 막대 끝에서 불티가 피어오름
+				if (dragonLook && embers != null){
+					embers.on = healthPercent > 0.01f;
+					embers.pos(hp.x + hp.width() - 2, hp.y, 2, hp.height());
+				}
 				Dot.scale.x = Math.min(DOTPercent, shieldHP.scale.x);
 				Dot.x = shieldHP.x + shieldHP.width() - Dot.width();
 
@@ -237,7 +290,7 @@ public class BossHealthBar extends Component {
 	public static void assignBoss(Mob boss, boolean forceSpriteRefresh){
 		if (BossHealthBar.boss == boss && instance != null) {
 			//re-assign sprite if it has changed
-			if (forceSpriteRefresh && instance.large){
+			if (forceSpriteRefresh && instance.large && !instance.dragonLook){
 				ShatteredPixelDungeon.runOnRenderThread(new Callback() {
 					@Override
 					public void call() {
@@ -258,8 +311,11 @@ public class BossHealthBar extends Component {
 				@Override
 				public void call() {
 					instance.visible = instance.active = true;
+					if (instance.dragonLook != dragonBoss()){
+						instance.rebuild();
+					}
 					if (boss != null){
-						if (instance.large){
+						if (instance.large && !instance.dragonLook){
 							if (instance.skull != null){
 								instance.remove(instance.skull);
 								instance.skull.destroy();

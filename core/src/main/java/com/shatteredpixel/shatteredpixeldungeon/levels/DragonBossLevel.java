@@ -117,6 +117,19 @@ public class DragonBossLevel extends Level implements DragonNest {
 	private boolean fightStarted = false;
 	private boolean bossDefeated = false;
 
+	// ── 횃불 (입장 컷씬에서 차례로 켜지고, 켜지면 방 전체가 보임) ──
+	//{x, y, 화로 기둥(1)·벽 횃불(0), 켜지는 차례}: 입구 쪽 양옆 화로 기둥부터 위로, 마지막에 북쪽 벽 횃불이 바깥에서 안으로
+	public static final int[][] TORCHES = {
+			{1, 23, 1, 0}, {29, 23, 1, 0}, {1, 19, 1, 1}, {29, 19, 1, 1}, {1, 15, 1, 2}, {29, 15, 1, 2},
+			{1, 11, 1, 3}, {29, 11, 1, 3}, {1, 7, 1, 4}, {29, 7, 1, 4},
+			{3, 2, 0, 5}, {27, 2, 0, 5}, {6, 2, 0, 6}, {24, 2, 0, 6}, {9, 2, 0, 7}, {21, 2, 0, 7}, {12, 2, 0, 8}, {18, 2, 0, 8}
+	};
+	public static final int TORCH_WAVES = 9;
+	private boolean lit = false;
+	//컷씬 동안 켜진 횃불 둘레만 보임 (null 이면 방 전체)
+	private boolean[] litCells = null;
+	private final ArrayList<DragonTorch> torches = new ArrayList<>();
+
 	@Override
 	public boolean[] lavaMap() {
 		return lava;
@@ -374,6 +387,79 @@ public class DragonBossLevel extends Level implements DragonNest {
 		return super.drop( item, cell );
 	}
 
+	//횃불이 켜진 뒤로는 방(용암 수로·벽 포함) 안에 있으면 방 전체가 보임
+	@Override
+	public void updateFieldOfView( Char c, boolean[] fieldOfView ) {
+		super.updateFieldOfView( c, fieldOfView );
+		if (lit && c == Dungeon.hero && c.isAlive() && inRoom( c.pos )
+				&& c.buff( com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Blindness.class ) == null){
+			for (int i = 0; i < length() && i < fieldOfView.length; i++){
+				if (inRoom( i ) && (litCells == null || litCells[i])) fieldOfView[i] = true;
+			}
+		}
+	}
+
+	private boolean inRoom( int cell ){
+		return cell >= 0 && cell / width() < SEAL_ROW;
+	}
+
+	// ── 입장 컷씬 ──
+
+	//영웅이 방에 들어서면: 입구가 무너지고, 횃불이 입구 쪽부터 켜지며, 잠든 고룡이 깨어나 포효
+	public boolean startIntro( RedDragon d ){
+		if (fightStarted || bossDefeated || d == null) return false;
+		if (!(Game.scene() instanceof GameScene) || d.sprite == null) return false;
+		lit = true;
+		litCells = new boolean[length()];
+		d.wakeSilently();
+		Dungeon.hero.interrupt();
+		final RedDragon dr = d;
+		com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon.runOnRenderThread( new Callback() {
+			@Override
+			public void call() {
+				GameScene.show( new DragonIntro( DragonBossLevel.this, dr ) );
+			}
+		} );
+		return true;
+	}
+
+	//한 차례의 횃불을 켬 (둘레가 밝아짐)
+	public void igniteWave( int wave, boolean fx ){
+		int w = width();
+		boolean any = false;
+		for (DragonTorch t : torches){
+			if (t.wave == wave && !t.on){
+				t.ignite( fx );
+				any = true;
+			}
+		}
+		if (litCells != null){
+			for (int[] t : TORCHES){
+				if (t[3] != wave) continue;
+				for (int i = 0; i < length(); i++){
+					int dx = i % w - t[0], dy = i / w - t[1];
+					if (dx * dx + dy * dy <= 30) litCells[i] = true;
+				}
+			}
+		}
+		if (fx && any) Sample.INSTANCE.play( Assets.Sounds.BURNING, 0.6f, Random.Float( 0.9f, 1.1f ) );
+		if (wave >= TORCH_WAVES - 1) litCells = null;
+		Dungeon.observe();
+	}
+
+	//모든 횃불을 켜고 방 전체를 밝힘 (컷씬이 끝나거나 건너뛸 때)
+	public void finishLighting(){
+		lit = true;
+		for (DragonTorch t : torches) if (!t.on) t.ignite( false );
+		litCells = null;
+		Dungeon.observe();
+	}
+
+	//포효에 횃불이 크게 일렁임
+	public void flareTorches(){
+		for (DragonTorch t : torches) t.flare();
+	}
+
 	public RedDragon dragon(){
 		for (Mob m : mobs){
 			if (m instanceof RedDragon) return (RedDragon) m;
@@ -546,7 +632,63 @@ public class DragonBossLevel extends Level implements DragonNest {
 	@Override
 	public Group addVisuals() {
 		super.addVisuals();
+		torches.clear();
+		for (int[] t : TORCHES){
+			DragonTorch d = new DragonTorch( t[0], t[1], t[2] == 1, t[3], width(), lit );
+			torches.add( d );
+			visuals.add( d );
+		}
 		return visuals;
+	}
+
+	//횃불 하나: 그림(꺼짐·켜짐) + 불꽃 입자 + 불빛 (원작 감옥 횃불처럼)
+	public static class DragonTorch extends Group {
+
+		public final int cell, wave;
+		private final boolean post;
+		private final com.watabou.noosa.Image img;
+		private final com.watabou.noosa.particles.Emitter flame;
+		private final com.watabou.noosa.Halo halo;
+		public boolean on = false;
+
+		public DragonTorch( int x, int y, boolean post, int wave, int w, boolean lit ){
+			this.cell = x + y * w;
+			this.wave = wave;
+			this.post = post;
+			img = new com.watabou.noosa.Image( Assets.Environment.DRAGON_TORCH, post ? 32 : 0, 0, 16, 32 );
+			img.x = x * 16;
+			img.y = y * 16 - 16;
+			add( img );
+			flame = new com.watabou.noosa.particles.Emitter();
+			if (post) flame.pos( x * 16 + 4, y * 16 - 12, 8, 1 );
+			else flame.pos( x * 16 + 6, y * 16 + 2, 4, 1 );
+			flame.autoKill = false;
+			add( flame );
+			halo = new com.watabou.noosa.Halo( post ? 20 : 15, 0xFFC880, 0.45f ).point( x * 16 + 8, post ? y * 16 - 10 : y * 16 + 4 );
+			halo.visible = false;
+			add( halo );
+			if (lit) ignite( false );
+		}
+
+		public void ignite( boolean burst ){
+			on = true;
+			img.frame( post ? 48 : 16, 0, 16, 32 );
+			flame.pour( FlameParticle.FACTORY, post ? 0.07f : 0.12f );
+			halo.visible = true;
+			if (burst) flame.burst( FlameParticle.FACTORY, post ? 12 : 8 );
+		}
+
+		public void flare(){
+			if (on) flame.burst( FlameParticle.FACTORY, post ? 10 : 6 );
+		}
+
+		@Override
+		public void update() {
+			boolean[] fov = Dungeon.level.heroFOV;
+			if (visible = (cell < fov.length && fov[cell])){
+				super.update();
+			}
+		}
 	}
 
 	// ── 저장 ──
@@ -559,6 +701,7 @@ public class DragonBossLevel extends Level implements DragonNest {
 	private static final String FIGHT = "fight";
 	private static final String DEFEATED = "defeated";
 	private static final String BOSS_CELL = "boss_cell";
+	private static final String LIT = "torches_lit";
 
 	@Override
 	public void storeInBundle( Bundle bundle ) {
@@ -571,6 +714,7 @@ public class DragonBossLevel extends Level implements DragonNest {
 		bundle.put( FIGHT, fightStarted );
 		bundle.put( DEFEATED, bossDefeated );
 		bundle.put( BOSS_CELL, bossCell );
+		bundle.put( LIT, lit );
 	}
 
 	@Override
@@ -588,5 +732,8 @@ public class DragonBossLevel extends Level implements DragonNest {
 		fightStarted = bundle.getBoolean( FIGHT );
 		bossDefeated = bundle.getBoolean( DEFEATED );
 		if (bundle.contains( BOSS_CELL )) bossCell = bundle.getInt( BOSS_CELL );
+		//예전 저장: 싸움이 시작됐으면 횃불이 켜진 채로
+		lit = bundle.contains( LIT ) ? bundle.getBoolean( LIT ) : (fightStarted || bossDefeated);
+		litCells = null;
 	}
 }

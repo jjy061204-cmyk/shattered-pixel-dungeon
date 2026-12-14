@@ -210,7 +210,14 @@ def leg_layer(name, p, bob):
     w = w_leg[name]
     return gather(L[name], XX - w * lx, YY - w * ly + bob * w_body)
 
+# 잠든 눈: 눈 두 칸을 눈꺼풀 빛으로
+EYE = [(166, 52), (167, 52)]
+L_BODY_SHUT = L['body'].copy()
+for (ex, ey) in EYE:
+    L_BODY_SHUT[ey + PAD, ex + PAD] = (88, 22, 30, 255)
+
 def body_layer(p, bob):
+    src = L_BODY_SHUT if p.get('eye') == 'shut' else L['body']
     sx = XX.copy(); sy = YY + bob * w_body
     if p.get('head_rot', 0):
         rx, ry = rot_src(math.radians(p['head_rot']), NECK_PIV, XX, YY, w_head)
@@ -221,9 +228,9 @@ def body_layer(p, bob):
     if cs:
         sx -= w_chest * cs * (XX - CHEST_C[0]) * 0.02
         sy -= w_chest * cs * (YY - CHEST_C[1]) * 0.02
-    out = gather(L['body'], sx, sy)
+    out = gather(src, sx, sy)
     if p.get('head_rot', 0):
-        rs = rs_sample(up8('body', L['body']), sx, sy)
+        rs = rs_sample(up8('body' + str(p.get('eye')), src), sx, sy)
         hm = w_head > 0.02
         out[hm] = rs[hm]
     jaw = p.get('jaw', 0)
@@ -239,7 +246,16 @@ def body_layer(p, bob):
         o = out.copy()
         o[jm] = 0
         o[jm2] = moved[jm2]
-        o[mouth] = (70, 12, 14, 255)
+        mc = p.get('mouth', (70, 12, 14))
+        o[mouth] = tuple(mc) + (255,)
+        if p.get('mouth'):
+            # 목구멍 불빛: 입 안 가운데 줄은 한 단 더 밝게
+            ys_, xs_ = np.nonzero(mouth)
+            if len(xs_):
+                mid = {}
+                for yy_, xx_ in zip(ys_, xs_): mid.setdefault(xx_, []).append(yy_)
+                for xx_, col in mid.items():
+                    if len(col) >= 3: o[sorted(col)[len(col) // 2], xx_] = (255, 196, 90, 255)
         ys, xs = np.nonzero(mouth)
         if len(xs):
             for fx in range(int(xs.min()) + 2, int(xs.max()) - 1, 4):
@@ -345,12 +361,13 @@ def glow_pose(img, amt, hot):
 
 # ── 프레임 표 (자바 RedDragonSprite 와 차례를 맞출 것). 길이 단위는 이 그림의 칸 ──
 TAU = 2 * math.pi
-# 0-7 대기: 가슴이 천천히 부풀고, 날개가 한 박자 늦게 들썩, 꼬리는 뿌리에서 끝으로 느린 물결
+# 0-7 대기: 숨을 크게 쉬며 가슴이 부풀고 몸이 오르내림, 날개가 한 박자 늦게 들썩, 꼬리는 뿌리에서 끝으로 느린 물결,
+#        고개는 숨에 맞춰 살짝 들렸다 내려옴 (게임 안 2/3배에서도 보이게 2칸 안팎으로)
 for i in range(8):
     t = i / 8 * TAU
-    S('idle%d' % i, chest=1.8 * math.sin(t), head=(0, -1.2 * math.sin(t - 0.5)),
-      bob=1.0 * math.sin(t), wing=2.8 * math.sin(t - 0.8), flap=0.025 * math.sin(t - 0.4),
-      wave=5, wphase=t, tail=1.0, glow=0.08 + 0.06 * math.sin(t))
+    S('idle%d' % i, chest=3.0 * math.sin(t), head=(0.8 * math.sin(t - 0.9), -2.2 * math.sin(t - 0.5)),
+      head_rot=-2.0 * math.sin(t - 0.6), bob=1.6 * math.sin(t), wing=5.0 * math.sin(t - 0.8), flap=0.04 * math.sin(t - 0.4),
+      wave=8, wphase=t, tail=2.0 * math.sin(t - 1.2), glow=0.08 + 0.08 * math.sin(t))
 # 8-15 걷기: 가까운 앞발·먼 뒷발 ↔ 뒷발·먼 앞발이 엇갈려 딛고, 디딜 때마다 몸이 내려앉음.
 #        날개는 걸음에 맞춰 가볍게 들썩이고, 꼬리는 걸음 반대쪽으로 물결치며, 머리는 몸보다 한 박자 늦게
 def leg(u, lift=6, stride=4):
@@ -408,11 +425,58 @@ S('die2', head=(4, 13), head_rot=22, wing=-16, flap=0.06, tail=-6, dy=5, squash=
 S('die3', head=(5, 20), head_rot=30, wing=-22, flap=0.10, tail=-8, dy=9, squash=0.88)
 S('die4', head=(5, 24), head_rot=34, wing=-26, flap=0.12, tail=-9, dy=12, squash=0.85)
 # 52-53 앞발 내려찍기 준비: 뒷발로 버티고 몸 앞을 치켜듦 (날개를 위로 펴 균형) / 54 내려찍음
-S('rear0', tilt=7, front=(2, -6), far=(1, -5), head=(-1, -3), head_rot=-6, wing=4, flap=-0.06, tail=-4, wave=6, wphase=1)
-S('rear1', tilt=13, front=(4, -11), far=(3, -9), head=(-2, -5), head_rot=-10, wing=9, flap=-0.10, tail=-7, wave=8, wphase=2, glow=0.15)
+S('rear0', tilt=7, front=(2, -6), far=(1, -5), head=(-1, -3), head_rot=-6, wing=4, flap=-0.06, tail=3, wave=6, wphase=1)
+S('rear1', tilt=13, front=(4, -11), far=(3, -9), head=(-2, -5), head_rot=-10, wing=12, flap=-0.06, wing_lift=(6, -2), tail=8, wave=8, wphase=2, glow=0.15)
 S('slam', tilt=-2, front=(5, 1), far=(4, 1), head=(5, 5), head_rot=10, jaw=8, wing=16, flap=0.10, tail=4, wave=10, wphase=4, bob=-2, squash=0.97)
 # 55 불꽃 혀: 고개를 내밀고 입을 벌려 불을 뿜음 (목이 달아오름)
-S('spit', head=(5, 1), head_rot=4, jaw=18, glow=0.6, wing=-4, bob=-1, wave=5, wphase=2)
+S('spit', mouth=(232, 120, 48), head=(5, 1), head_rot=4, jaw=18, glow=0.6, wing=-4, bob=-1, wave=5, wphase=2)
+
+# ── 12-15 덧붙인 프레임 (56~) ──
+# 56-67 무거운 걸음 (한 칸에 12장): 발을 높이 들어 내딛고, 디딜 때마다 몸이 쿵 내려앉아 눌렸다가(가슴·머리가 한 박자 늦게 출렁)
+#        다음 발을 들며 다시 솟음. 가까운 앞발·먼 뒷발 ↔ 뒷발·먼 앞발. 디디는 장은 0(앞발)·6(뒷발) — 자바에서 흔들림·먼지·소리
+def hleg(u, lift=10, stride=6):
+    # 들 때는 천천히 높이, 내릴 때는 빠르게 쿵
+    s_ = math.sin(u)
+    return (-stride * math.cos(u), -lift * (max(0.0, s_) ** 0.7))
+for i in range(12):
+    t = i / 12 * TAU
+    impact = math.cos(2 * t)                      # 1 = 디딤
+    S('hwalk%d' % i, front=hleg(t), hind=hleg(t + math.pi), far=hleg(t + math.pi, 8, 5),
+      bob=2.2 * (1 - impact) / 2 * 1.6 - 1.6 * max(0.0, impact) ** 3,
+      head=(1.6 * math.sin(t - 0.6), 2.6 * math.cos(2 * t - 0.8)), head_rot=2.0 * math.cos(2 * t - 0.9),
+      wing=5.0 * math.cos(2 * t - 0.5), flap=0.05 * math.cos(2 * t - 0.4),
+      wave=12, wphase=t + math.pi, tail=3.0 * math.sin(t), chest=1.2 * impact,
+      squash=1.0 - 0.02 * max(0.0, impact) ** 4)
+# 68-71 잠: 고개를 앞발 곁에 떨구고 날개를 접은 채 웅크려 잠듦, 느린 숨 (눈 감음)
+for i in range(4):
+    t = i / 4 * TAU
+    S('sleep%d' % i, eye='shut', head=(4, 17 + 0.8 * math.sin(t)), head_rot=22, chest=1.6 * math.sin(t),
+      bob=-3 + 0.8 * math.sin(t), wing=-6 + 1.5 * math.sin(t - 0.5), flap=0.14, tail=-5, wave=3, wphase=t,
+      front=(0, -1), squash=0.97)
+# 72-75 깨어남: 눈을 뜨고 고개를 들며 몸을 일으켜 날개를 폄
+S('wake0', head=(4, 15), head_rot=20, bob=-3, wing=-5, flap=0.13, tail=-5, wave=3, wphase=1, squash=0.97, glow=0.1)
+S('wake1', head=(2, 8), head_rot=10, bob=-1, wing=-2, flap=0.08, tail=-3, wave=5, wphase=2, chest=1, glow=0.2)
+S('wake2', head=(0, 1), head_rot=2, bob=1, wing=3, flap=0.02, tail=0, wave=6, wphase=3, chest=2, glow=0.25)
+S('wake3', head=(-1, -2), head_rot=-3, bob=1, wing=6, flap=-0.04, tail=2, wave=6, wphase=4, chest=2.5, glow=0.3)
+# 76-81 포효(등장): 고개를 치켜들고 날개를 활짝 펴며 턱을 크게 벌림 → 78·79를 번갈아 떨며 버팀 → 가라앉음
+S('roar0', mouth=(214, 84, 36), head=(-3, -7), head_rot=-12, chest=3.0, glow=0.35, wing=-2, flap=-0.10, wing_lift=(0, -2), bob=1, tail=4, wave=6, wphase=1, jaw=6)
+S('roar1', mouth=(214, 84, 36), head=(-4, -9), head_rot=-16, chest=3.6, glow=0.5, wing=-4, flap=-0.14, wing_lift=(0, -3), bob=2, tail=6, wave=8, wphase=2, jaw=16)
+S('roar2', mouth=(214, 84, 36), head=(-4, -10), head_rot=-18, chest=4.0, glow=0.7, wing=-5, flap=-0.17, wing_lift=(0, -4), bob=2, tail=7, wave=10, wphase=3, jaw=26)
+S('roar3', mouth=(214, 84, 36), head=(-3, -10), head_rot=-17, chest=4.0, glow=0.8, wing=-4, flap=-0.16, wing_lift=(0, -4), bob=2, tail=7, wave=10, wphase=3.6, jaw=24, dx=1)
+S('roar4', mouth=(214, 84, 36), head=(-2, -6), head_rot=-10, chest=2.5, glow=0.4, wing=-2, flap=-0.09, wing_lift=(0, -2), bob=1, tail=4, wave=8, wphase=4.5, jaw=10)
+S('roar5', head=(-1, -2), head_rot=-3, chest=1.0, glow=0.15, wing=0, flap=-0.02, bob=0, tail=1, wave=6, wphase=5.5, jaw=2)
+# 82-89 특별 대기 1 — 둘러보고 콧김: 고개를 들어 둘러보다가 앞으로 숙이며 콧김을 내뿜음 (자바에서 연기)
+for name, kw in (('look0', dict(head=(-1, -2), head_rot=-4)), ('look1', dict(head=(-2, -4), head_rot=-8, chest=1)),
+                 ('look2', dict(head=(-2, -5), head_rot=-9, chest=1.5)), ('look3', dict(head=(-1, -4), head_rot=-7, chest=2)),
+                 ('look4', dict(head=(2, 1), head_rot=3, chest=2.5, glow=0.15)), ('look5', dict(head=(3, 3), head_rot=6, jaw=7, chest=-1, glow=0.3)),
+                 ('look6', dict(head=(2, 2), head_rot=4, jaw=3, glow=0.15)), ('look7', dict(head=(1, 0), head_rot=1))):
+    S(name, wave=5, wphase=len(FRAMES) * 0.7, wing=1, **kw)
+# 90-95 특별 대기 2 — 꼬리 휘두름: 꼬리를 감아 들었다가 바닥을 쓸 듯 크게 휘두름
+for k, (tl, wv, ph) in enumerate(((8, 8, 1.0), (16, 10, 1.8), (12, 14, 3.0), (-4, 16, 4.2), (-6, 12, 5.0), (-2, 8, 5.8))):
+    S('swish%d' % k, tail=tl, wave=wv, wphase=ph, head=(-1 if k < 2 else 0, 0), wing=1 + (k % 2))
+# 96-101 특별 대기 3 — 날개 펴기: 날개를 위로 쭉 펴 막을 늘였다가 접음
+for k, (wg, fl, hb) in enumerate(((0, -0.05, 0), (-2, -0.11, 1), (-3, -0.16, 1), (-3, -0.15, 1), (-1, -0.06, 0), (1, 0.02, 0))):
+    S('stretch%d' % k, wing=wg, flap=fl, bob=hb, wing_lift=(0, -2 * hb), head=(-1 if 1 <= k <= 3 else 0, -1 if 1 <= k <= 3 else 0), wave=5, wphase=k, chest=1.5 if 1 <= k <= 3 else 0)
 
 def sheet_of(frames):
     n = len(frames)

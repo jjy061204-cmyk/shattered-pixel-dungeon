@@ -373,28 +373,44 @@ public class RedDragon extends Mob {
 
 	public void awaken(){
 		if (awake) return;
-		awake = true;
-		state = HUNTING;
-		enemySeen = true;
+		//고룡의 둥지 보스 방: 횃불이 켜지고 포효하는 입장 컷씬 (깨어나는 일은 컷씬이 맡음)
+		if (Dungeon.level instanceof DragonBossLevel && ((DragonBossLevel) Dungeon.level).startIntro( this )) return;
+		wakeSilently();
 		BossHealthBar.assignBoss( this );
-		Char h = Dungeon.hero;
-		if (h != null) facing = h.pos % W() >= cx() ? 1 : -1;
-		if (sprite instanceof RedDragonSprite){
-			((RedDragonSprite) sprite).face( facing );
-			((RedDragonSprite) sprite).roar();
-		}
+		if (sprite instanceof RedDragonSprite) ((RedDragonSprite) sprite).roar();
 		PixelScene.shake( 3, 1f );
 		Sample.INSTANCE.play( Assets.Sounds.CHALLENGE, 1f, 0.7f );
 		yell( Messages.get( this, "notice" ) );
+	}
+
+	//싸움 상태로만 바꿈 (그림은 컷씬이 깨움)
+	public void wakeSilently(){
+		if (awake) return;
+		awake = true;
+		state = HUNTING;
+		enemySeen = true;
+		Char h = Dungeon.hero;
+		if (h != null) facing = h.pos % W() >= cx() ? 1 : -1;
+		if (sprite instanceof RedDragonSprite) ((RedDragonSprite) sprite).face( facing );
 		if (Dungeon.level instanceof DragonBossLevel) ((DragonBossLevel) Dungeon.level).onFightStart();
 		fireCD = 3;
 		recover = 1;	//깨어나며 포효하는 데 한 턴
 	}
 
+	//입장 컷씬의 포효: 날개를 펴고 울부짖음 (땅이 크게 울림)
+	public void introRoar(){
+		if (sprite instanceof RedDragonSprite) ((RedDragonSprite) sprite).roarIntro();
+		PixelScene.shake( 4, 1.6f );
+		Sample.INSTANCE.play( Assets.Sounds.CHALLENGE, 1f, 0.55f );
+		Sample.INSTANCE.play( Assets.Sounds.BLAST, 0.5f, 0.5f );
+		yell( Messages.get( this, "notice" ) );
+	}
+
 	@Override
 	public void notice() {
 		super.notice();
-		if (awake && !BossHealthBar.isAssigned()) BossHealthBar.assignBoss( this );
+		//입장 컷씬 중에는 컷씬 끝에 체력바가 나타남
+		if (awake && !BossHealthBar.isAssigned() && !com.shatteredpixel.shatteredpixeldungeon.levels.DragonIntro.running()) BossHealthBar.assignBoss( this );
 	}
 
 	@Override

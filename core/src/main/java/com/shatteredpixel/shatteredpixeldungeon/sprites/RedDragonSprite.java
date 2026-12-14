@@ -13,6 +13,8 @@
  *   39-41  브레스 (셋째 자세)          42-44 날갯짓 (날아오르기·내려앉기)
  *   45-46  비틀거림                    47-51 쓰러짐
  *   52-53  몸을 일으킴 (내려찍기 준비)  54 내려찍기   55 불꽃 혀
+ *   56-67  무거운 걸음 (디디는 장 0·6)   68-71 잠   72-75 깨어남   76-81 포효
+ *   82-89  특별 대기: 둘러보고 콧김      90-95 꼬리 휘두름   96-101 날개 펴기
  *  발바닥 기준선 BY, 몸 가운데 AX: 5x5 몸의 가운데 칸 아래로 두 칸 내려간 곳이 발바닥
  *
  * This program is free software: you can redistribute it and/or modify
@@ -48,11 +50,22 @@ public class RedDragonSprite extends MobSprite {
 	//발바닥 기준선과 몸 가운데 (칸 안 좌표)
 	private static final int AX = 145, BY = 193;
 	//한 칸 걷는 데 걸리는 시간 (큰 몸이 천천히 내딛게)
-	private static final float STEP_TIME = 0.42f;
+	private static final float STEP_TIME = 0.6f;
 
 	private Animation biteUp, bite, clawUp, claw, wingUp, wing, tailUp, tail, moveUp;
 	private Animation pre, inhale, breath, fly, flinchA, roarA, fireS;
 	private Animation rear, rearHold, slamA, spit, staggerA;
+	private Animation sleepA, wakeA, roarIntroA, lookA, swishA, stretchA;
+
+	//잠든 채로 둠 (입장 컷씬에서 깨울 때까지)
+	private boolean dozing = false;
+	//가만히 있을 때 가끔 특별 대기 동작
+	private int idleLoops = 0, nextSpecial = 3;
+	private int lastFrame = -1;
+	//영웅이 그림 뒤에 가려질 때만 비침
+	private float fade = 1f;
+	private com.watabou.noosa.Halo eyeGlow;
+	private float eyeT = 0;
 
 	private float breathTime = 0;
 	private float corruptT = 0;
@@ -68,8 +81,9 @@ public class RedDragonSprite extends MobSprite {
 		idle = new Animation( 6, true );
 		idle.frames( frames, 0, 1, 2, 3, 4, 5, 6, 7 );
 
-		run = new Animation( 19, true );
-		run.frames( frames, 8, 9, 10, 11, 12, 13, 14, 15 );
+		//무거운 걸음: 한 칸에 12장, 디디는 장(0·6)에서 땅이 울림
+		run = new Animation( 20, true );
+		run.frames( frames, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67 );
 
 		//기본 공격 동작은 쓰지 않음 (예고 → 들어옴 은 아래 동작들로)
 		attack = new Animation( 12, false );
@@ -99,7 +113,7 @@ public class RedDragonSprite extends MobSprite {
 
 		//걷기 전에 앞발을 들어 올림
 		moveUp = new Animation( 10, false );
-		moveUp.frames( frames, 8, 9, 10 );
+		moveUp.frames( frames, 56, 57, 58 );
 
 		pre = new Animation( 8, false );
 		pre.frames( frames, 33, 34 );
@@ -113,8 +127,20 @@ public class RedDragonSprite extends MobSprite {
 		flinchA.frames( frames, 45, 0 );
 		staggerA = new Animation( 4, false );
 		staggerA.frames( frames, 45, 46, 46, 46, 45 );
-		roarA = new Animation( 6, false );
-		roarA.frames( frames, 33, 34, 34, 34, 33, 0 );
+		roarA = new Animation( 8, false );
+		roarA.frames( frames, 76, 77, 78, 79, 78, 79, 80, 81 );
+		roarIntroA = new Animation( 7, false );
+		roarIntroA.frames( frames, 76, 77, 78, 79, 78, 79, 78, 79, 78, 79, 80, 81 );
+		sleepA = new Animation( 2, true );
+		sleepA.frames( frames, 68, 69, 70, 71 );
+		wakeA = new Animation( 6, false );
+		wakeA.frames( frames, 72, 73, 74, 75 );
+		lookA = new Animation( 7, false );
+		lookA.frames( frames, 82, 83, 84, 84, 85, 86, 87, 87, 88, 89 );
+		swishA = new Animation( 8, false );
+		swishA.frames( frames, 90, 91, 92, 93, 94, 95 );
+		stretchA = new Animation( 6, false );
+		stretchA.frames( frames, 96, 97, 98, 99, 99, 100, 101 );
 		fireS = new Animation( 12, false );
 		fireS.frames( frames, 17, 18, 18, 0 );
 
@@ -161,9 +187,66 @@ public class RedDragonSprite extends MobSprite {
 	@Override
 	public void link( Char ch ) {
 		super.link( ch );
-		if (ch instanceof RedDragon) flipHorizontal = ((RedDragon) ch).facing < 0;
+		if (ch instanceof RedDragon){
+			flipHorizontal = ((RedDragon) ch).facing < 0;
+			dozing = !((RedDragon) ch).awake();
+		}
 		place( ch.pos );
 		renderShadow = false;
+		idle();
+	}
+
+	@Override
+	public void idle() {
+		if (dozing) play( sleepA );
+		else play( idle );
+	}
+
+	// ── 입장 컷씬 ──
+
+	public void doze(){
+		dozing = true;
+		play( sleepA );
+	}
+
+	public boolean dozing(){
+		return dozing;
+	}
+
+	//눈을 뜨고 몸을 일으킴 (끝나면 그대로 선 자세)
+	public void wakeUp(){
+		dozing = false;
+		play( wakeA );
+		if (parent != null && visible){
+			PointF e = eyePoint( 191, 96 );
+			if (eyeGlow != null) eyeGlow.killAndErase();
+			eyeGlow = new com.watabou.noosa.Halo( 5, 0xFF3A20, 0.9f ).point( e.x, e.y );
+			eyeT = 1.2f;
+			parent.add( eyeGlow );
+		}
+	}
+
+	//등장 포효: 날개를 활짝 펴고 고개를 치켜들어 길게 울부짖음
+	public void roarIntro(){
+		dozing = false;
+		play( roarIntroA );
+		if (parent != null && visible){
+			PointF m = mouth();
+			com.watabou.noosa.particles.Emitter e = com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene.emitter();
+			if (e != null){
+				e.pos( m.x - 12, m.y - 14, 10, 8 );
+				e.burst( FlameParticle.FACTORY, 14 );
+			}
+			int w = Dungeon.level.width();
+			for (int dx = -3; dx <= 3; dx++){
+				int c = ch.pos + dx + 2 * w;
+				if (c >= 0 && c < Dungeon.level.length()) CellEmitter.get( c ).burst( Speck.factory( Speck.DUST ), 4 );
+			}
+		}
+	}
+
+	private PointF eyePoint( float fx, float fy ){
+		return new PointF( flipHorizontal ? x + (FW - fx) * SCALE : x + fx * SCALE, y + fy * SCALE );
 	}
 
 	// ── 동작 ──
@@ -223,23 +306,18 @@ public class RedDragonSprite extends MobSprite {
 		return new PointF( mx, my );
 	}
 
-	//걸음: 쿵 하고 내려앉음
+	//걸음: 발을 높이 들어 쿵 하고 내딛음
 	public void stomp( int from, int to ){
 		if (parent == null){
 			place( to );
 			return;
 		}
+		//먼지·땅울림은 걸음의 디디는 장에서 (footfall)
 		move( from, to );
-		if (visible){
-			for (int k = 0; k < 3; k++){
-				int c = to + (k - 1) + 2 * Dungeon.level.width();
-				if (c >= 0 && c < Dungeon.level.length()) CellEmitter.get( c ).burst( Speck.factory( Speck.DUST ), 3 );
-			}
-		}
 	}
 
 	public void flinch(){
-		if (curAnim == idle) play( flinchA );
+		if (curAnim == idle || curAnim == lookA || curAnim == swishA || curAnim == stretchA) play( flinchA );
 	}
 
 	//부위가 부서져 비틀거림
@@ -256,7 +334,15 @@ public class RedDragonSprite extends MobSprite {
 	@Override
 	public void move( int from, int to ) {
 		play( run );
-		motion = new com.watabou.noosa.tweeners.PosTweener( this, worldToCamera( to ), STEP_TIME );
+		lastFrame = -1;
+		//디딜 때(시작·한가운데·끝) 거의 멈추고, 발을 들어 옮길 때 앞으로 쏠림
+		motion = new com.watabou.noosa.tweeners.PosTweener( this, worldToCamera( to ), STEP_TIME ){
+			@Override
+			protected void updateValues( float progress ) {
+				float a = (float)(4 * Math.PI);
+				super.updateValues( progress - (float)Math.sin( progress * a ) / a );
+			}
+		};
 		motion.listener = this;
 		parent.add( motion );
 		isMoving = true;
@@ -334,8 +420,65 @@ public class RedDragonSprite extends MobSprite {
 		play( idle );
 	}
 
+	//발을 디딤: 땅이 울리고 발치에 먼지
+	private void footfall( boolean front ){
+		if (ch == null || !visible || parent == null) return;
+		PixelScene.shake( 1.3f, 0.14f );
+		com.watabou.noosa.audio.Sample.INSTANCE.play( Assets.Sounds.ROCKS, 0.35f, 0.55f );
+		int w = Dungeon.level.width();
+		int f = flipHorizontal ? -1 : 1;
+		int[] xs = front ? new int[]{ f, 2 * f } : new int[]{ -f, -2 * f };
+		for (int dx : xs){
+			int c = ch.pos + dx + 2 * w;
+			if (c >= 0 && c < Dungeon.level.length()) CellEmitter.get( c ).burst( Speck.factory( Speck.DUST ), 3 );
+		}
+	}
+
+	//콧김: 고개를 숙이며 콧구멍에서 연기와 불티
+	private void snort(){
+		if (!visible || parent == null) return;
+		PointF m = mouth();
+		com.watabou.noosa.particles.Emitter e = com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene.emitter();
+		if (e != null){
+			e.pos( m.x - 2 * (flipHorizontal ? -1 : 1), m.y + 1, 4, 3 );
+			e.burst( Speck.factory( Speck.SMOKE ), 2 );
+		}
+		com.watabou.noosa.particles.Emitter e2 = com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene.emitter();
+		if (e2 != null){
+			e2.pos( m.x - 2, m.y, 4, 3 );
+			e2.burst( FlameParticle.FACTORY, 3 );
+		}
+	}
+
+	//화면 좌표 (wx, wy)에 지금 고룡 그림의 칸이 있는지
+	private boolean opaqueAt( float wx, float wy ){
+		if (texture == null || frame == null) return false;
+		float lx = (wx - x) / scale.x, ly = (wy - y) / scale.y;
+		if (lx < 0 || ly < 0 || lx >= FW || ly >= FH) return false;
+		if (flipHorizontal) lx = FW - 1 - lx;
+		int tx = (int)(frame.left * texture.width + lx), ty = (int)(frame.top * texture.height + ly);
+		if (tx < 0 || ty < 0 || tx >= texture.width || ty >= texture.height) return false;
+		return (texture.getPixel( tx, ty ) >>> 24) > 0x60;
+	}
+
 	@Override
 	public void onComplete( Animation anim ) {
+		if (anim == idle && !dozing && ch instanceof RedDragon && ch.isAlive() && !isMoving){
+			if (++idleLoops >= nextSpecial){
+				idleLoops = 0;
+				nextSpecial = Random.IntRange( 2, 4 );
+				switch (Random.Int( 3 )){
+					case 0: play( lookA ); break;
+					case 1: play( swishA ); break;
+					default: play( stretchA ); break;
+				}
+				return;
+			}
+		}
+		if (anim == lookA || anim == swishA || anim == stretchA || anim == wakeA || anim == roarIntroA){
+			idle();
+			return;
+		}
 		if (anim == bite || anim == claw || anim == wing || anim == tail || anim == flinchA || anim == roarA || anim == fireS
 				|| anim == slamA || anim == spit || anim == staggerA){
 			idle();
@@ -354,7 +497,9 @@ public class RedDragonSprite extends MobSprite {
 
 	@Override
 	public void onComplete( Tweener tweener ) {
+		boolean stepDone = tweener == motion && curAnim == run;
 		super.onComplete( tweener );
+		if (stepDone) footfall( false );
 		if (!isMoving && curAnim == run) idle();
 		if (!isMoving && curAnim == slamA && finished) idle();
 	}
@@ -365,6 +510,24 @@ public class RedDragonSprite extends MobSprite {
 
 		if (breathTime > 0 && (breathTime -= Game.elapsed) <= 0 && curAnim == breath){
 			idle();
+		}
+
+		//걸음의 디딤 · 콧김 (장이 바뀔 때)
+		if (curAnim != null && curFrame != lastFrame){
+			lastFrame = curFrame;
+			//앞발은 걸음 한가운데(6장)에서 디딤, 뒷발은 한 칸 이동이 끝날 때 (onComplete)
+			if (curAnim == run && curFrame == 6) footfall( true );
+			if (curAnim == lookA && curFrame == 6) snort();
+		}
+		if (curAnim != run && curAnim != lookA) lastFrame = -1;
+
+		if (eyeGlow != null){
+			eyeT -= Game.elapsed;
+			eyeGlow.alpha( Math.max( 0f, Math.min( 1f, eyeT ) ) );
+			if (eyeT <= 0){
+				eyeGlow.killAndErase();
+				eyeGlow = null;
+			}
 		}
 
 		if (ch instanceof RedDragon && ch.isAlive()){
@@ -386,13 +549,17 @@ public class RedDragonSprite extends MobSprite {
 				ra = 0.05f * p; ga = 0; ba = 0.12f * p;
 			}
 
-			//영웅이 몸 뒤(위쪽)에 서면 살짝 비쳐 보이게
+			//영웅이 고룡 그림(날개·꼬리·머리) 뒤에 실제로 가려질 때만 살짝 비침
 			Char h = Dungeon.hero;
-			if (h != null && h.sprite != null){
-				int hx = h.pos % w, hy = h.pos / w, cx = d.pos % w, cy = d.pos / w;
-				boolean behind = hy < cy + 2 && hy >= cy - 5 && Math.abs( hx - cx ) <= 5;
-				alpha( behind ? 0.6f : 1f );
+			boolean covered = false;
+			if (h != null && h.sprite != null && h.sprite.visible && visible){
+				PointF hc = h.sprite.center();
+				covered = opaqueAt( hc.x, hc.y ) || opaqueAt( hc.x, hc.y - 4 ) || opaqueAt( hc.x - 3, hc.y + 2 ) || opaqueAt( hc.x + 3, hc.y + 2 );
 			}
+			float target = covered ? 0.55f : 1f;
+			fade += (target - fade) * Math.min( 1f, Game.elapsed * 8f );
+			if (Math.abs( fade - target ) < 0.01f) fade = target;
+			alpha( fade );
 		}
 	}
 
