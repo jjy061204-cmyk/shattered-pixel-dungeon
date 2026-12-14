@@ -38,7 +38,10 @@ public class MagicalHolster extends Bag {
 	
 	@Override
 	public boolean canHold( Item item ) {
-		if (item instanceof Wand || item instanceof MissileWeapon || item instanceof Bomb){
+		//차원 이동 카드(·예전 귀환 카드)도 마법 보관집에 들어감
+		if (item instanceof Wand || item instanceof MissileWeapon || item instanceof Bomb
+				|| item instanceof com.shatteredpixel.shatteredpixeldungeon.items.DimensionTicket
+				|| item instanceof com.shatteredpixel.shatteredpixeldungeon.items.DimensionReturnTicket){
 			return super.canHold(item);
 		} else {
 			return false;
