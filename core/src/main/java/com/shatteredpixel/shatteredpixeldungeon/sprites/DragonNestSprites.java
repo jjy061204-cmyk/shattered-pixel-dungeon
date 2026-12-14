@@ -167,6 +167,7 @@ public class DragonNestSprites {
 	public static class WhelpSprite extends RipperSprite {
 		public WhelpSprite(){
 			super();
+			//칸 좌표는 리퍼 그림(256x16) 기준 — dn_whelp.png도 256x16으로 맞춰 둠
 			texture( Assets.Sprites.DN_WHELP );
 		}
 

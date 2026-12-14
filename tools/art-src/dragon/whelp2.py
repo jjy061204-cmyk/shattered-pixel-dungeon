@@ -163,6 +163,9 @@ def bone_frames():
 
 if __name__ == '__main__':
     A = '/home/claude/shattered-pixel-dungeon/core/src/main/assets/sprites/'
-    w = sheet(whelp_frames(), W, H); w.save(A + 'dn_whelp.png')
+    w = sheet(whelp_frames(), W, H)
+    # WhelpSprite는 리퍼 악마 그림의 칸 좌표(256x16 기준)를 그대로 쓰므로 그림 크기를 똑같이 맞춤
+    from PIL import Image
+    pad = Image.new('RGBA', (256, 16), (0, 0, 0, 0)); pad.alpha_composite(w, (0, 0)); pad.save(A + 'dn_whelp.png')
     # 용골 망령은 12-15부터 bone2.py (두 칸 몹)
     preview([w], sys.argv[1] if len(sys.argv) > 1 else '/tmp/wb.png', 6)

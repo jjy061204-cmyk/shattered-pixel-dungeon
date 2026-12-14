@@ -1,6 +1,6 @@
 # 고룡의 둥지 덧그림 (custom_tiles/dragon_nest.png, 256x32)
-#  0~3 용암 수로 (금빛 녹은 돌, 검게 굳은 껍질 조각)   4~7 요그의 타락 (검보라 촉수가 바닥을 뒤덮음, 반투명)
-#  8~11 벽화 (흰 벽면 위 금선 그림: 맹약·잠·봉인·타락)   12~13 금빛 물 (water 대신 쓰는 32x32 는 따로)
+#  0~3 용암 수로 (붉은 주황 녹은 돌, 검붉은 결 — 12-15 물과 확실히 구분되게)   4~7 요그의 타락 (검보라 촉수가 바닥을 뒤덮음, 반투명)
+#  8~11 벽화 (흰 벽면 위 금선 그림: 맹약·잠·봉인·타락)   물은 water_dragon_nest.png 32x32 청록 성수 샘
 import sys, math, random
 sys.path.insert(0, '/home/claude/shattered-pixel-dungeon/tools/art-src/dragon')
 from PIL import Image
@@ -9,21 +9,22 @@ from recolor import GOLD, MARBLE
 ENV = '/home/claude/shattered-pixel-dungeon/core/src/main/assets/environment/'
 
 def lava(seed):
-    """금빛 용암: 부드러운 물결 띠 (밝은 금 → 주황), 굳은 껍질은 작은 조각 하나만"""
+    """용암: 붉은 주황 녹은 돌이 물결치고, 물결 골에 식어 가는 검붉은 결"""
     im = Image.new('RGBA', (16, 16)); p = im.load(); rnd = random.Random(seed)
     for y in range(16):
         for x in range(16):
             # 16칸마다 이어지게 2π 주기
             v = math.sin((x + y) * math.pi / 8) * 0.7 + math.sin((2 * x - y) * math.pi / 8 + 1.0) * 0.45 + math.sin((x - 3 * y) * math.pi / 8 + 2.0) * 0.25
-            if v > 0.95: c = (255, 240, 170)
-            elif v > 0.35: c = (252, 204, 96)
-            elif v > -0.4: c = (240, 160, 64)
-            else: c = (214, 112, 44)
+            if v > 1.05: c = (255, 232, 140)
+            elif v > 0.45: c = (255, 168, 52)
+            elif v > -0.3: c = (232, 92, 30)
+            else: c = (178, 46, 26)
             p[x, y] = c + (255,)
-    cx, cy = rnd.uniform(4, 12), rnd.uniform(4, 12)
-    for (dx, dy) in ((0, 0), (1, 0), (0, 1)):
-        p[int(cx) + dx, int(cy) + dy] = (120, 62, 36, 255)
-    p[int(cx) + 1, int(cy) + 1] = (168, 90, 44, 255)
+    # 식어 가는 검붉은 결 몇 칸 (점처럼 보이지 않게 물결 골을 따라 가늘게)
+    for y in range(16):
+        for x in range(16):
+            v = math.sin((x + y) * math.pi / 8) * 0.7 + math.sin((2 * x - y) * math.pi / 8 + 1.0) * 0.45 + math.sin((x - 3 * y) * math.pi / 8 + 2.0) * 0.25
+            if v < -1.05: p[x, y] = (122, 30, 22, 255)
     return im
 
 def corruption(seed):
@@ -121,13 +122,17 @@ def mural(i):
     return im
 
 def water():
-    """금빛이 비치는 맑은 샘물 (32x32 이어 붙는 무늬): 밝은 크림 바탕에 금빛 물결 줄"""
+    """맑은 성수 샘 (32x32 이어 붙는 무늬): 용암과 헷갈리지 않게 차가운 물빛 — 청록 물결, 흰 반짝임, 가끔 금빛 윤슬"""
     im = Image.new('RGBA', (32, 32)); p = im.load()
     for y in range(32):
         for x in range(32):
             v = math.sin(x * math.pi / 16 + math.sin(y * math.pi / 16) * 1.5) * 0.6 + math.sin(y * math.pi / 8 + x * math.pi / 16) * 0.5
-            c = (236, 220, 170) if v > 0.8 else (220, 200, 146) if v > 0.1 else (204, 182, 128) if v > -0.6 else (190, 166, 112)
+            c = (196, 240, 236) if v > 0.85 else (122, 204, 210) if v > 0.15 else (84, 170, 190) if v > -0.55 else (62, 138, 168)
             p[x, y] = c + (255,)
+    for (x, y) in ((5, 7), (21, 3), (13, 20), (28, 25), (3, 28)):
+        p[x, y] = (255, 255, 250, 255)
+    for (x, y) in ((17, 12), (9, 15)):
+        p[x, y] = (255, 226, 130, 255); p[x + 1, y] = (240, 200, 110, 255)
     return im
 
 if __name__ == '__main__':
