@@ -15,6 +15,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.ModernClerk;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.MovieGoer;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.items.armor.Armor;
 import com.shatteredpixel.shatteredpixeldungeon.items.armor.Hoodie;
@@ -49,6 +50,7 @@ import java.util.HashMap;
 //- 차원 이동 카드로만 들어오고, 귀환 카드로만 나갈 수 있음 (계단 없음)
 //- 귀환의 신호기, 워프 신호기 등 다른 층간 순간이동은 막혀 있음 (Dungeon.interfloorTeleportAllowed 참고)
 //- 큰길 위쪽에 편의점·카페·금은방·약국·서점, 아래쪽에 철물점·분수 광장·옷가게
+//- 아랫길 건너편: 공원, 영화관(예전 주차장 자리, 로비·상영관·관객), 먹자골목
 //- 도착 지점 바로 위, 횡단보도 건너편이 금은방 (금화를 코인으로 바꾸는 곳)
 //- 물건은 바닥에 늘어놓지 않고, 계산대 점원에게 말을 걸어 메뉴판에서 삼 (ModernClerk 참고)
 //- 가게마다 던전 물건 대신 현대 물품을 팖 (items/modern 참고)
@@ -178,7 +180,7 @@ public class ModernLevel extends Level {
 	//공사장 기물
 	private static final int SITE_FENCE = 160, SITE_BARRIER = 161, SITE_SIGN = 162, SITE_SAND = 163, SITE_PIPES = 164,
 			SITE_MIXER = 165, SITE_TOILET = 166, SITE_DIRT = 167, SITE_EXCAVATOR = 168;
-	//주차장 자리 (왼쪽 위 칸, 크기 18x15)와 주차 칸 묶음 (왼쪽 칸 번호, 차 앞 방향: 1 오른쪽, -1 왼쪽)
+	//(쓰지 않음) 예전 주차장 자리 (왼쪽 위 칸, 크기 18x15)와 주차 칸 묶음 (왼쪽 칸 번호, 차 앞 방향: 1 오른쪽, -1 왼쪽)
 	private static final int PARK_X = 19, PARK_Y = 32, PARK_W = 18, PARK_H = 15;
 	private static final int[][] PARK_BLOCKS = { {1, 1}, {6, -1}, {8, 1}, {13, -1} };
 	//노점: 수레 왼쪽 칸 (주인은 바로 위 칸)
@@ -188,6 +190,58 @@ public class ModernLevel extends Level {
 	};
 	//공사장 (놀이터 자리)
 	private static final int SITE_X0 = 11, SITE_Y0 = 32, SITE_X1 = 17, SITE_Y1 = 37;
+
+	//==== 영화관 (예전 주차장 자리, x19~36 y32~46) ====
+	//앞벽 y32 (간판·포스터·문 두 짝) / 로비 y33~37 / 가운데 벽 y38 (스크린 윗부분, 상영관 문 둘) / 상영관 y39~45
+	public static final int CIN_X = 20, CIN_W = 16, CIN_LOBBY_Y = 33, CIN_HALL_Y = 39, CIN_HALL_H = 7;
+	//로비 (16x5). 맨 아랫줄은 가운데 벽 윗면에 아래 절반이 가려지므로 키 큰 집기는 두지 않음
+	// 1 매표원  R 매표 계산대(발권 화면)  C 붉은 계산대  2 매점 직원  O 팝콘 기계  H 핫도그·나초 보온기  D 음료 기계
+	// I 무인 발권기  Y u 영화 홍보판  b B 대기 소파(두 칸)  g 인형뽑기  f F 네 컷 사진 부스(두 칸)  p 화분  m 문 앞 깔개
+	private static final String[] CINEMA_LOBBY = {
+			"CR1CC..mm..CO2HD",
+			"................",
+			"I.g..Y.bB.u.fF.I",
+			"................",
+			"p..............p",
+	};
+	//상영관 (16x7): [ ] 커튼 아랫단  S 스크린 아랫단  k 스피커  h 의자  v 커플석 (의자는 지나갈 수 있음)
+	private static final String[] CINEMA_HALL = {
+			"..k.[SSSSSS].k..",
+			"................",
+			".hhhhhh..hhhhhh.",
+			".hhhhhh..hhhhhh.",
+			".hhhhhh..hhhhhh.",
+			".hhhhhh..hhhhhh.",
+			"..vvvvv..vvvvv..",
+	};
+	private static final HashMap<Character, Integer> CINEMA_IMG = new HashMap<>();
+	static {
+		CINEMA_IMG.put('R', 212); CINEMA_IMG.put('C', 213); CINEMA_IMG.put('O', 184); CINEMA_IMG.put('H', 185);
+		CINEMA_IMG.put('D', 186); CINEMA_IMG.put('I', 12);  CINEMA_IMG.put('Y', 187); CINEMA_IMG.put('u', 214);
+		CINEMA_IMG.put('b', 188); CINEMA_IMG.put('B', 189); CINEMA_IMG.put('g', 190);
+		CINEMA_IMG.put('f', 191); CINEMA_IMG.put('F', 192); CINEMA_IMG.put('p', 13);  CINEMA_IMG.put('k', 209);
+		CINEMA_IMG.put('[', 201); CINEMA_IMG.put(']', 208); CINEMA_IMG.put('h', 210); CINEMA_IMG.put('v', 211);
+	}
+	//그림 번호: 간판 176~179(앞벽 x22~25), 벽 포스터 180~183(앞벽 x30~33), 스크린·커튼 윗단 193~200(가운데 벽 x24~31), 아랫단 201~208
+	private static final int CIN_SIGN = 176, CIN_POSTER = 180, CIN_SCREEN_TOP = 193, CIN_SCREEN_BOT = 201;
+	//관객: {x, y, 생김새, 의자에 앉았는지}
+	private static final int[][] GOERS = { {26, 36, 2, 0}, {32, 36, 3, 0}, {24, 42, 1, 1}, {30, 41, 0, 1}, {31, 44, 3, 1} };
+	private int[] cinemaClerkPos = { -1, -1 };
+
+	//도시 지도 판 (영화관이 생긴 판 = 2). 예전 판으로 만들어진 층은 다시 만듦 (InterlevelScene 참고)
+	public static final int CITY_VERSION = 2;
+	private int cityVersion = CITY_VERSION;
+
+	public boolean outdated(){
+		return cityVersion < CITY_VERSION;
+	}
+
+	//상영관 안인지 (관람권을 쓸 수 있는 곳)
+	public boolean inTheater( int cell ){
+		if (width() != ModernCityData.W) return false;
+		int x = cell % width(), y = cell / width();
+		return x >= CIN_X && x < CIN_X + CIN_W && y >= CIN_HALL_Y && y < CIN_HALL_Y + CIN_HALL_H;
+	}
 
 	//거리 잡동사니 기물 (96번부터)
 	private static final int STREET_IMG = 96;
@@ -301,6 +355,8 @@ public class ModernLevel extends Level {
 			int matY = top < height() / 2 ? top + rowsN - 1 : top;
 			floors.data[(left + 4) + matY * width()] = 16 + o;
 		}
+		buildCinema( floors );
+
 		ModernGround ground = new ModernGround();
 		ground.setRect( 0, 0, width(), height() );
 		customTerrain.add( ground );
@@ -329,6 +385,39 @@ public class ModernLevel extends Level {
 		}
 
 		return arrival != -1;
+	}
+
+	//영화관 집기·바닥·벽 그림
+	private void buildCinema( ModernFloors floors ){
+		if (width() != ModernCityData.W || height() != ModernCityData.H) return;
+		int w = width();
+		//앞벽 간판과 포스터, 가운데 벽 스크린 윗단 (벽 칸 위에 덧그림)
+		for (int i = 0; i < 4; i++) props.data[(22 + i) + 32 * w] = CIN_SIGN + i;
+		for (int i = 0; i < 4; i++) props.data[(30 + i) + 32 * w] = CIN_POSTER + i;
+		for (int i = 0; i < 8; i++) props.data[(24 + i) + 38 * w] = CIN_SCREEN_TOP + i;
+		cinemaClerkPos[0] = cinemaClerkPos[1] = -1;
+		for (int part = 0; part < 2; part++){
+			String[] layout = part == 0 ? CINEMA_LOBBY : CINEMA_HALL;
+			int top = part == 0 ? CIN_LOBBY_Y : CIN_HALL_Y;
+			int screen = 0;
+			for (int y = 0; y < layout.length; y++){
+				for (int x = 0; x < CIN_W; x++){
+					char c = layout[y].charAt(x);
+					int cx = CIN_X + x, cy = top + y, cell = cx + cy * w;
+					//바닥
+					int f;
+					if (part == 0) f = (c == 'm') ? 28 : 24 + ((cx + cy) % 2);
+					else if (y == 0 && x >= 4 && x <= 11) f = 29;
+					else f = (x == 0 || x == 7 || x == 8 || x == 15) ? 27 : 26;
+					floors.data[cell] = f;
+					if (c == '1') { cinemaClerkPos[0] = cell; continue; }
+					if (c == '2') { cinemaClerkPos[1] = cell; continue; }
+					if (c == 'S') { setProp( cx, cy, CIN_SCREEN_BOT + 1 + screen++, true ); continue; }
+					Integer img = CINEMA_IMG.get( c );
+					if (img != null) setProp( cx, cy, img, !(c == 'h' || c == 'v') );
+				}
+			}
+		}
 	}
 
 	private void setProp( int x, int y, int img, boolean solid ){
@@ -419,6 +508,21 @@ public class ModernLevel extends Level {
 			mobs.add( clerk );
 			clerks[s] = clerk;
 		}
+		//영화관 매표원·매점 직원, 관객
+		ModernClerk.Shop[] cin = { ModernClerk.Shop.CINEMA, ModernClerk.Shop.CONCESSION };
+		for (int i = 0; i < 2; i++){
+			if (cinemaClerkPos[i] < 0) continue;
+			ModernClerk cc = new ModernClerk( cin[i] );
+			cc.pos = cinemaClerkPos[i];
+			mobs.add( cc );
+		}
+		if (width() == ModernCityData.W && height() == ModernCityData.H){
+			for (int[] g : GOERS){
+				MovieGoer mg = new MovieGoer( g[2], g[3] == 1 );
+				mg.pos = g[0] + g[1] * width();
+				mobs.add( mg );
+			}
+		}
 		for (int i = 0; i < ModernCityData.VENDOR_X.length && i < stallClerks.length; i++) {
 			ModernClerk v = new ModernClerk( ModernClerk.Shop.valueOf( ModernCityData.VENDOR_TYPE[i] ) );
 			v.pos = ModernCityData.VENDOR_X[i] + ModernCityData.VENDOR_Y[i] * width();
@@ -445,6 +549,9 @@ public class ModernLevel extends Level {
 		}
 		for (ModernClerk c : stallClerks){
 			if (c != null && c.shop == type) return c;
+		}
+		for (Mob m : mobs){
+			if (m instanceof ModernClerk && ((ModernClerk) m).shop == type) return (ModernClerk) m;
 		}
 		return null;
 	}
@@ -552,6 +659,20 @@ public class ModernLevel extends Level {
 			st.addStock( new Chestnuts(),   n( 2, 5 ), ModernClerk.DEAL_20_OFF, "food" );
 		}
 
+		//영화관 매표소: 관람권 / 매점: 팝콘 콤보 20% 할인
+		ModernClerk tix = clerk( ModernClerk.Shop.CINEMA );
+		if (tix != null) {
+			tix.addStock( new MovieTicket(), n( 4, 6 ), ModernClerk.DEAL_NONE, "ticket" );
+		}
+		ModernClerk snack = clerk( ModernClerk.Shop.CONCESSION );
+		if (snack != null) {
+			snack.addStock( new Popcorn(), n( 3, 6 ), ModernClerk.DEAL_20_OFF, "snack" );
+			snack.addStock( new Nachos(),  n( 2, 5 ), ModernClerk.DEAL_NONE, "snack" );
+			snack.addStock( new HotDog(),  n( 2, 4 ), ModernClerk.DEAL_NONE, "food" );
+			snack.addStock( new Cola(),    n( 3, 6 ), ModernClerk.DEAL_NONE, "drink" );
+			snack.addStock( new Cider(),   n( 3, 6 ), ModernClerk.DEAL_NONE, "drink" );
+		}
+
 		//옷가게: 시즌 오프, 전 품목 20% 할인
 		ModernClerk clothes = clerk( ModernClerk.Shop.CLOTHING );
 		if (clothes != null) {
@@ -631,11 +752,31 @@ public class ModernLevel extends Level {
 	//==== 집기 누르기 ====
 
 	private ModernProps props(){
-		if (customTiles == null) return null;
-		for (CustomTilemap t : customTiles){
-			if (t instanceof ModernProps) return (ModernProps) t;
+		if (props != null) return props;
+		for (java.util.ArrayList<CustomTilemap> list : new java.util.ArrayList[]{ customTerrain, customTiles }){
+			if (list == null) continue;
+			for (CustomTilemap t : list){
+				if (t instanceof ModernProps) return props = (ModernProps) t;
+			}
 		}
 		return null;
+	}
+
+	//영화관 집기 그림 번호 (없으면 -1)
+	private int cinemaAt( int cell ){
+		ModernProps p = props();
+		if (p == null || p.data == null || cell < 0 || cell >= p.data.length) return -1;
+		int d = p.data[cell];
+		if (d >= CIN_SIGN && d <= 215) return d;
+		//로비의 무인 발권기·화분 (가게 집기 그림을 같이 씀)
+		if ((d == 12 || d == 13) && inLobby( cell )) return d;
+		return -1;
+	}
+
+	private boolean inLobby( int cell ){
+		if (width() != ModernCityData.W) return false;
+		int x = cell % width(), y = cell / width();
+		return x >= CIN_X && x < CIN_X + CIN_W && y >= CIN_LOBBY_Y && y < CIN_LOBBY_Y + CINEMA_LOBBY.length;
 	}
 
 	private int propAt( int cell ){
@@ -688,6 +829,7 @@ public class ModernLevel extends Level {
 		if (map[cell] == Terrain.STATUE_SP) return true;      //자판기
 		if (map[cell] == Terrain.CUSTOM_DECO && isFountain( cell )) return true;
 		if (map[cell] == Terrain.CUSTOM_DECO && streetAt( cell ) >= 0) return true;
+		if (map[cell] == Terrain.CUSTOM_DECO && cinemaAt( cell ) >= 0) return true;
 		return map[cell] == Terrain.CUSTOM_DECO && propAt( cell ) >= 0;
 	}
 
@@ -755,6 +897,11 @@ public class ModernLevel extends Level {
 			tossCoin();
 			return;
 		}
+		int cin = cinemaAt( cell );
+		if (cin >= 0 && map[cell] == Terrain.CUSTOM_DECO){
+			interactCinema( cell, cin );
+			return;
+		}
 		int street = streetAt( cell );
 		if (street >= CART_IMG && street < CART_IMG + 8){
 			//노점: 주인이 있으면 메뉴판
@@ -814,6 +961,59 @@ public class ModernLevel extends Level {
 		clerk.openShop( cat );
 	}
 
+	//영화관 집기 누르기
+	private void interactCinema( int cell, int img ){
+		String key = ModernProps.cinemaKey( img );
+		boolean ticketSide = cell % width() < 28;
+		switch (key == null ? "" : key){
+			case "ticket_counter": case "cinema_counter": case "kiosk": case "popcorn_machine": case "food_warmer": case "soda_fountain": {
+				boolean tickets = key.equals( "kiosk" ) || (!key.equals( "popcorn_machine" ) && !key.equals( "food_warmer" )
+						&& !key.equals( "soda_fountain" ) && ticketSide);
+				ModernClerk c = findClerk( tickets ? ModernClerk.Shop.CINEMA : ModernClerk.Shop.CONCESSION );
+				if (c == null) { showFlavor( img, key, "no_clerk" ); return; }
+				c.say( c.line( "prop" ) );
+				c.openShop( null );
+				return;
+			}
+			case "screen": case "curtain": {
+				final MovieTicket t = Dungeon.hero.belongings.getItem( MovieTicket.class );
+				if (t != null && inTheater( Dungeon.hero.pos )){
+					//관람권 쓰기를 묻고, 가방에서 쓰는 것과 같은 길로 씀
+					com.watabou.noosa.Game.runOnRenderThread( new com.watabou.utils.Callback() {
+						@Override
+						public void call() {
+							com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene.show( new com.shatteredpixel.shatteredpixeldungeon.windows.WndOptions(
+									new com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite( t ),
+									Messages.titleCase( t.name() ), Messages.get( ModernLevel.class, "watch_ask" ),
+									Messages.get( ModernLevel.class, "watch_yes" ), Messages.get( ModernLevel.class, "watch_no" ) ) {
+								@Override
+								protected void onSelect( int index ) {
+									if (index == 0) t.execute( Dungeon.hero, MovieTicket.AC_WATCH );
+								}
+							} );
+						}
+					} );
+				} else {
+					showFlavor( img, key, t == null ? "screen_no_ticket" : key );
+				}
+				return;
+			}
+			case "claw_machine":
+				if (!ModernCoin.spend( 1 )) { GLog.i( Messages.get( ModernLevel.class, "fountain_no_coin" ) ); return; }
+				com.watabou.noosa.audio.Sample.INSTANCE.play( Assets.Sounds.CLICK );
+				if (Random.Int( 5 ) == 0) GLog.p( Messages.get( ModernLevel.class, "claw_win_" + Random.Int( 2 ) ) );
+				else GLog.i( Messages.get( ModernLevel.class, "claw_lose_" + Random.Int( 3 ) ) );
+				return;
+			case "photo_booth":
+				if (!ModernCoin.spend( 2 )) { GLog.i( Messages.get( ModernLevel.class, "photo_no_coin" ) ); return; }
+				com.watabou.noosa.audio.Sample.INSTANCE.play( Assets.Sounds.CLICK );
+				GLog.p( Messages.get( ModernLevel.class, "photo_" + Random.Int( 4 ) ) );
+				return;
+			default:
+				if (key != null) showFlavor( img, key, key );
+		}
+	}
+
 	private void showCity( final int cell, final String nameKey, final String useKey ){
 		final String title = Messages.titleCase( Messages.get( ModernLevel.class, "prop_" + nameKey + "_name" ) );
 		final String text = Messages.get( ModernLevel.class, "use_" + useKey + "_" + Random.Int( 2 ) );
@@ -858,6 +1058,7 @@ public class ModernLevel extends Level {
 	//==== 저장 ====
 
 	private static final String ARRIVAL = "modern_arrival";
+	private static final String CITY_VER = "modern_city_version";
 
 	private static final String VEND_CELLS = "vending_cells";
 	private static final String VEND_STOCK = "vending_stock";
@@ -866,6 +1067,7 @@ public class ModernLevel extends Level {
 	public void storeInBundle( Bundle bundle ) {
 		super.storeInBundle( bundle );
 		bundle.put( ARRIVAL, arrival );
+		bundle.put( CITY_VER, cityVersion );
 		int[] cells = new int[vending.size()];
 		int[] flat = new int[vending.size() * VENDING_SLOTS];
 		int k = 0;
@@ -883,6 +1085,7 @@ public class ModernLevel extends Level {
 	public void restoreFromBundle( Bundle bundle ) {
 		super.restoreFromBundle( bundle );
 		arrival = bundle.contains( ARRIVAL ) ? bundle.getInt( ARRIVAL ) : -1;
+		cityVersion = bundle.contains( CITY_VER ) ? bundle.getInt( CITY_VER ) : 1;
 		vending.clear();
 		if (bundle.contains( VEND_CELLS )){
 			int[] cells = bundle.getIntArray( VEND_CELLS );
@@ -1015,6 +1218,33 @@ public class ModernLevel extends Level {
 			if (ek != null) return ek;
 			if (img >= STREET_IMG && img < STREET_IMG + STREET_KEYS.length) return STREET_KEYS[img - STREET_IMG];
 			if (img >= FOUNTAIN_IMG && img < STREET_IMG) return "fountain";
+			String ck = cinemaKey( img );
+			if (ck != null) return ck;
+			return null;
+		}
+
+		//영화관 그림 번호 -> 이름 열쇠
+		public static String cinemaKey( int img ){
+			if (img >= 176 && img <= 179) return "cinema_sign";
+			if (img >= 180 && img <= 183) return "wall_poster";
+			if (img == 193 || img == 200 || img == 201 || img == 208) return "curtain";
+			if (img >= 194 && img <= 207) return "screen";
+			switch (img){
+				case 12: return "kiosk";
+				case 13: return "plant";
+				case 184: return "popcorn_machine";
+				case 185: return "food_warmer";
+				case 186: return "soda_fountain";
+				case 187: case 214: case 215: return "standee";
+				case 188: case 189: return "lobby_sofa";
+				case 190: return "claw_machine";
+				case 191: case 192: return "photo_booth";
+				case 209: return "speaker";
+				case 210: return "cinema_seat";
+				case 211: return "couple_seat";
+				case 212: return "ticket_counter";
+				case 213: return "cinema_counter";
+			}
 			return null;
 		}
 

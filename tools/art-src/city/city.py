@@ -4,6 +4,8 @@ import sys, random, math, json
 sys.path.insert(0, '/home/claude/work/city'); sys.path.insert(0, '/home/claude/work/art2')
 from PIL import Image, ImageDraw, ImageFilter
 import city_art as A
+import trees as TR
+sys.path.insert(0, '/home/claude/shattered-pixel-dungeon/tools/art-src/cinema')
 from px import mix
 
 W, H = 56, 48
@@ -30,7 +32,15 @@ for y in range(18, 25):
     for x in range(45, 55): TER[y][x] = '.'
 fillg(12, 17, 43, 25, 'P')
 fillg(1, 26, 54, 27, 'S'); fillg(1, 28, 54, 29, 'r'); fillg(1, 30, 54, 31, 'S')
-fillg(1, 32, 17, 46, 'G'); fillg(18, 32, 18, 46, 'G'); fillg(19, 32, 36, 46, 'K'); fillg(37, 32, 37, 46, 'G'); fillg(38, 32, 54, 46, 'A')
+fillg(1, 32, 17, 46, 'G'); fillg(18, 32, 18, 46, 'G'); fillg(37, 32, 37, 46, 'G'); fillg(38, 32, 54, 46, 'A')
+# 영화관 (예전 주차장 자리, x19~36 y32~46): 앞벽(간판·포스터·문 둘) / 로비 y33~37 / 가운데 벽(상영관 문 둘) / 상영관 y39~45 / 뒷벽
+for y in range(32, 47):
+    for x in range(19, 37):
+        TER[y][x] = '.' if (20 <= x <= 35 and (33 <= y <= 37 or 39 <= y <= 45)) else '#'
+for x in range(22, 26): TER[32][x] = 's'
+for x in range(30, 34): TER[32][x] = 's'
+TER[32][27] = '+'; TER[32][28] = '+'
+TER[38][21] = '+'; TER[38][34] = '+'
 fillg(11, 33, 16, 36, 'D')                                  # 공사장 안
 TER[23][27] = '@'
 CROSS_MAIN = (5, 27, 49); CROSS_SIDE = (10, 27, 45)
@@ -168,7 +178,7 @@ def manhole(cx, cy):
                 c = (78, 80, 86) if dd > 16 else (94, 96, 102)
                 if dd <= 16 and (xx + yy) % 3 == 0: c = (72, 74, 80)
                 gp[cx + xx, cy + yy] = c + (255,)
-for (mx, my) in ((12 * 16 + 8, 11 * 16 + 9), (37 * 16 + 4, 13 * 16 + 6), (20 * 16 + 8, 28 * 16 + 8), (46 * 16 + 4, 45 * 16 + 4), (31 * 16, 40 * 16)):
+for (mx, my) in ((12 * 16 + 8, 11 * 16 + 9), (37 * 16 + 4, 13 * 16 + 6), (20 * 16 + 8, 28 * 16 + 8), (46 * 16 + 4, 45 * 16 + 4)):
     manhole(mx, my)
 # 빗물받이 (도로 가장자리)
 for cx in range(3, 54, 9):
@@ -190,38 +200,6 @@ for c in CROSS_MAIN:
 for c in CROSS_SIDE:
     for x in (c - 1, c, c + 1): tactile(x, 27); tactile(x, 30)
 
-# ---- 주차장 칸 ----
-PX0, PY0 = 19, 32
-BLOCKS = [(1, 'L'), (6, 'R'), (8, 'L'), (13, 'R')]
-for c, side in BLOCKS:
-    x0, x1 = (PX0 + c) * 16, (PX0 + c) * 16 + 31
-    for r in range(1, 15):
-        y = (PY0 + r) * 16
-        d.rectangle([x0 + 1, y - 1, x1 - 1, y], fill=WHITE)
-    bx = x0 if side == 'L' else x1 - 1
-    d.rectangle([bx, (PY0 + 1) * 16 - 1, bx + 1, (PY0 + 14) * 16], fill=WHITE)
-    for r in range(1, 14):                          # 바퀴 멈춤턱
-        y = (PY0 + r) * 16 + 7
-        sx = x0 + 2 if side == 'L' else x1 - 5
-        d.rectangle([sx, y, sx + 3, y + 3], fill=(230, 196, 60, 255))
-def arrow(cx, cy, down):
-    for i in range(8):
-        yy = cy + (i if down else -i)
-        gp[cx, yy] = WHITE; gp[cx + 1, yy] = WHITE
-    tip = cy + (8 if down else -8)
-    for k in range(4):
-        yy = tip - (k if down else -k)
-        gp[cx - k, yy] = WHITE; gp[cx + 1 + k, yy] = WHITE
-for lx in ((PX0 + 4) * 16 + 7, (PX0 + 11) * 16 + 7):
-    for cyy, dn in ((PY0 * 16 + 60, True), (PY0 * 16 + 130, False), (PY0 * 16 + 200, True)):
-        arrow(lx, cyy, dn)
-# 주차장 위쪽 연석 (차가 드나드는 입구 두 곳은 낮춤)
-for cx in range(19, 37):
-    x0 = cx * 16; y0 = 32 * 16
-    if 22 <= cx <= 24 or 29 <= cx <= 31:
-        d.rectangle([x0, y0, x0 + 15, y0 + 1], fill=(150, 146, 140, 255))
-    else:
-        d.rectangle([x0, y0, x0 + 15, y0 + 2], fill=CURB)
 # 골목: 가운데 배수로, 양옆 연석
 for py in range(32 * 16, 47 * 16):
     gp[46 * 16 + 8, py] = (60, 60, 66, 255)
@@ -349,7 +327,17 @@ grate = A.tree_grate()
 def street_tree(x, y, seed):
     # 나무 구멍 덮개는 바닥에, 나무는 기물
     G.alpha_composite(grate, (x * 16, y * 16))
-    place(A.street_tree(seed, rnd.choice([(70, 150, 64), (84, 160, 70), (64, 138, 72)])), x, y, key='street_tree', shadow=(13, 4))
+    kind = TREE_PLAN.get((x, y), 'zelkova')
+    img = {'ginkgo': lambda: TR.ginkgo(seed), 'ginkgo_gold': lambda: TR.ginkgo(seed, True), 'cherry': lambda: TR.cherry(seed),
+           'maple': lambda: TR.maple(seed), 'zelkova': lambda: TR.zelkova(seed, rnd.choice([(70, 150, 64), (64, 138, 72)]))}[kind]()
+    place(img, x, y, key=TREE_KEY[kind], shadow=(13, 4))
+# 가로수 종류: 큰길 위쪽은 은행나무 길, 큰길 아래·아랫길은 느티나무·벚나무·단풍나무가 섞임
+TREE_PLAN = {(9, 10): 'ginkgo', (21, 10): 'ginkgo_gold', (33, 10): 'ginkgo', (44, 10): 'ginkgo_gold',
+             (8, 16): 'zelkova', (22, 16): 'cherry', (30, 16): 'zelkova', (47, 16): 'cherry',
+             (3, 27): 'maple', (15, 27): 'cherry', (21, 27): 'zelkova', (33, 27): 'maple', (39, 27): 'cherry', (51, 27): 'ginkgo_gold',
+             (4, 31): 'zelkova', (16, 31): 'maple', (40, 31): 'ginkgo', (50, 31): 'cherry'}
+TREE_KEY = {'ginkgo': 'ginkgo', 'ginkgo_gold': 'ginkgo', 'cherry': 'cherry_tree', 'maple': 'maple_tree', 'zelkova': 'street_tree',
+            'pine': 'pine_tree', 'birch': 'birch', 'willow': 'willow', 'metasequoia': 'metasequoia'}
 def lamp(x, y): place(A.lamp(), x, y, key='lamp', shadow=(4, 2), dx=-3)
 def bollard(x, y): place(A.bollard(), x, y, key='bollard', shadow=(3, 2))
 for y in (10, 15):
@@ -377,7 +365,7 @@ place(A.signpost(), 25, 16, key='signpost', shadow=(4, 2))
 # ---- 광장 ----
 place(A.fountain(), 25, 21, 6, 3, key='fountain', shadow=None)
 for (x, y) in ((15, 19), (40, 19), (15, 23), (40, 23)):
-    place(A.round_planter_tree(x * 3 + y), x, y, key='planter_tree', shadow=(12, 3))
+    place((TR.topiary if x == 15 else TR.cone_planter)(x * 3 + y), x, y, key='planter_tree', shadow=(12, 3))
 place(A.bench(True), 22, 18, 2, 1, key='bench'); place(A.bench(True), 32, 18, 2, 1, key='bench')
 place(A.bench(False), 21, 24, 2, 1, key='bench'); place(A.bench(False), 33, 24, 2, 1, key='bench')
 for (x, y) in ((19, 20), (36, 20), (19, 24), (36, 24)): lamp(x, y)
@@ -398,9 +386,15 @@ place(A.trash_bin(), 30, 26, key='trash_bin', shadow=(5, 2)); place(A.hydrant(),
 vending(24, 26, (60, 150, 90))
 place(A.phonebooth(), 54, 31, key='phone_booth', shadow=(6, 2)); place(A.bikerack(), 1, 31, key='bike_rack', shadow=(7, 2))
 # ---- 공원 ----
-PARK_TREES = [(1, 32, 0), (6, 32, 1), (2, 37, 2), (6, 41, 0), (1, 43, 1), (13, 39, 2), (16, 46, 0), (5, 46, 1), (13, 45, 2), (16, 38, 1)]
+# 공원 나무: 연못가 버드나무, 소나무, 자작나무, 메타세쿼이아, 느티나무
+PARK_TREES = [(1, 32, 'birch'), (6, 32, 'willow'), (2, 37, 'willow'), (6, 41, 'pine'), (1, 43, 'metasequoia'), (13, 39, 'pine'),
+              (16, 46, 'metasequoia'), (5, 46, 'birch'), (13, 45, 'maple'), (16, 38, 'zelkova')]
+PARK_FN = {'birch': TR.birch, 'willow': TR.willow, 'pine': TR.pine, 'metasequoia': TR.metasequoia,
+           'maple': lambda s: TR.maple(s), 'zelkova': lambda s: TR.zelkova(s)}
 for i, (x, y, k) in enumerate(PARK_TREES):
-    if free(x, y): place(A.park_tree(i * 5 + 1, k), x, y, key='tree', shadow=(15, 5))
+    if free(x, y):
+        key = TREE_KEY[k] if k in ('pine', 'birch', 'willow', 'metasequoia', 'maple') else 'tree'
+        place(PARK_FN[k](i * 5 + 1), x, y, key=key, shadow=(15, 5))
 for i, (x, y) in enumerate(((8, 33), (3, 41), (15, 43), (7, 44), (12, 46), (1, 45))):
     if free(x, y): place(A.shrub(i, flowers=[None, (250, 120, 160), (250, 220, 60)][i % 3]), x, y, key='bush', shadow=(7, 3))
 place(A.bench(True), 6, 37, 2, 1, key='bench'); place(A.bench(False), 11, 42, 2, 1, key='bench')
@@ -433,17 +427,11 @@ def hedge_col(x, y0, y1, gaps=()):
         if y in gaps: continue
         img = A.shrub(x * 31 + y, base=(52, 124, 58))
         place(img, x, y, key='hedge', shadow=None, dy=1)
-hedge_col(18, 33, 46); hedge_col(37, 33, 46, gaps=(38, 39))
-# ---- 주차장 ----
-COLORS = [(60, 110, 200), (200, 50, 50), (236, 236, 240), (56, 58, 66), (230, 200, 80)]
-for c, side in BLOCKS:
-    x = PX0 + c
-    for r in range(1, 14):
-        if rnd.random() < 0.35: continue
-        col = rnd.choice(COLORS)
-        place(A.car(col, side == 'L'), x, PY0 + r, 2, 1, key='parked_car', shadow=(14, 3))
-place(A.booth(), 35, 33, key='parking_booth', shadow=(7, 2)); place(A.paymachine(), 36, 34, key='pay_machine', shadow=(5, 2))
-place(A.cone(), 25, 32, key='cone', shadow=(4, 2)); place(A.cone(), 28, 32, key='cone', shadow=(4, 2))
+hedge_col(18, 33, 46); hedge_col(37, 33, 46)
+# ---- 영화관 앞 ----
+import cinema_art as CA
+place(CA.lightbox(0), 24, 31, key='movie_poster', shadow=(7, 2)); place(CA.lightbox(1), 31, 31, key='movie_poster', shadow=(7, 2))
+place(CA.lightbox(2), 34, 31, key='movie_poster', shadow=(7, 2))
 # ---- 먹자골목: 천막 4개, 탁자, 줄전구 ----
 TENTS = [(39, 'tteokbokki', A.d_tteok), (43, 'fishbread', A.d_fish), (47, 'skewer', A.d_skew), (51, 'potato', A.d_potato)]
 ROOFS = [((210, 70, 40), (236, 110, 60)), ((220, 120, 40), (240, 160, 70)), ((214, 90, 40), (240, 140, 60)), ((200, 110, 50), (226, 150, 80))]

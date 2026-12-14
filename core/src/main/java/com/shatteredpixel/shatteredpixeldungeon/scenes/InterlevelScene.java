@@ -37,6 +37,7 @@ import com.shatteredpixel.shatteredpixeldungeon.items.artifacts.SkeletonKey;
 import com.shatteredpixel.shatteredpixeldungeon.journal.Document;
 import com.shatteredpixel.shatteredpixeldungeon.journal.Notes;
 import com.shatteredpixel.shatteredpixeldungeon.levels.Level;
+import com.shatteredpixel.shatteredpixeldungeon.levels.ModernLevel;
 import com.shatteredpixel.shatteredpixeldungeon.levels.Terrain;
 import com.shatteredpixel.shatteredpixeldungeon.levels.features.Chasm;
 import com.shatteredpixel.shatteredpixeldungeon.levels.features.LevelTransition;
@@ -725,6 +726,8 @@ public class InterlevelScene extends PixelScene {
 		Dungeon.branch = returnBranch;
 		if (Dungeon.levelHasBeenGenerated(Dungeon.depth, Dungeon.branch)) {
 			level = Dungeon.loadLevel( GamesInProgress.curSlot );
+			//모드: 예전 판(주차장 시절) 현대 도시는 새로 만듦
+			if (level instanceof ModernLevel && ((ModernLevel) level).outdated()) level = Dungeon.newLevel();
 		} else {
 			level = Dungeon.newLevel();
 		}
@@ -744,7 +747,13 @@ public class InterlevelScene extends PixelScene {
 			Dungeon.switchLevel( Dungeon.loadLevel( GamesInProgress.curSlot ), -1 );
 		} else {
 			Level level = Dungeon.loadLevel( GamesInProgress.curSlot );
-			Dungeon.switchLevel( level, Dungeon.hero.pos );
+			//모드: 예전 판(주차장 시절) 현대 도시에서 이어 하면 새로 만든 도시의 도착 지점으로
+			if (level instanceof ModernLevel && ((ModernLevel) level).outdated()) {
+				level = Dungeon.newLevel();
+				Dungeon.switchLevel( level, -1 );
+			} else {
+				Dungeon.switchLevel( level, Dungeon.hero.pos );
+			}
 		}
 	}
 	

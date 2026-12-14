@@ -27,12 +27,38 @@ VT = re.findall(r'"(\w+)"', re.search(r'VENDOR_TYPE = \{([^}]*)\}', data).group(
 
 SHOP_POS = [tuple(map(int, p)) for p in re.findall(r'\{(\d+), (\d+)\}', re.search(r'SHOP_POS = \{(.*?)\};', lvl, re.S).group(1))]
 SHOP_ORDER = ['CONVENIENCE', 'CAFE', 'PHARMACY', 'BOOKSTORE', 'HARDWARE', 'CLOTHING', 'JEWELRY',
-              'TTEOKBOKKI', 'FISHBREAD', 'SKEWER', 'POTATO']
+              'TTEOKBOKKI', 'FISHBREAD', 'SKEWER', 'POTATO', 'CINEMA', 'CONCESSION']
 SHOP_TYPES = [SHOP_ORDER.index(t) for t in re.findall(r'ModernClerk\.Shop\.(\w+)', re.search(r'SHOP_TYPES = \{(.*?)\};', lvl, re.S).group(1))]
 lb = lvl[lvl.index('String[][] SHOP_LAYOUTS'):lvl.index('//집기 그림 번호')]
 LAYOUTS = [re.findall(r'"([^"]*)"', blk) for blk in re.findall(r'\{ //[^\n]*\n(.*?)\n\t\t\}', lb, re.S)]
 PROP_IMG = {c: int(n) for c, n in re.findall(r"PROP_IMG\.put\('(.)', (\d+)\)", lvl)}
 SIGN_IMG = 32
+# 영화관 (ModernLevel.buildCinema 와 같은 규칙)
+def jarr(name): return re.findall(r'"([^"]*)"', re.search(name + r' = \{(.*?)\};', lvl, re.S).group(1))
+CIN_LOBBY, CIN_HALL = jarr('CINEMA_LOBBY'), jarr('CINEMA_HALL')
+CIN_IMG = {c: int(n) for c, n in re.findall(r"CINEMA_IMG\.put\('(.)', (\d+)\)", lvl)}
+GOERS = [tuple(map(int, g)) for g in re.findall(r'\{(\d+), (\d+), (\d+), (\d+)\}', re.search(r'GOERS = \{(.*?)\};', lvl, re.S).group(1))]
+CIN_X, CIN_LOBBY_Y, CIN_HALL_Y = 20, 33, 39
+def cinema():
+    """(바닥 {칸: 번호}, 집기 [(x, y, 그림)], 직원·관객 [(x, y, clerks 줄)])"""
+    fl, pr, people = {}, [], []
+    for i in range(4): pr.append((22 + i, 32, 176 + i)); pr.append((30 + i, 32, 180 + i))
+    for i in range(8): pr.append((24 + i, 38, 193 + i))
+    for part, (lay, top) in enumerate(((CIN_LOBBY, CIN_LOBBY_Y), (CIN_HALL, CIN_HALL_Y))):
+        scr = 0
+        for y, row in enumerate(lay):
+            for x, c in enumerate(row):
+                cx, cy = CIN_X + x, top + y
+                if part == 0: f = 28 if c == 'm' else 24 + (cx + cy) % 2
+                elif y == 0 and 4 <= x <= 11: f = 29
+                else: f = 27 if x in (0, 7, 8, 15) else 26
+                fl[(cx, cy)] = f
+                if c == '1': people.append((cx, cy, 11))
+                elif c == '2': people.append((cx, cy, 12))
+                elif c == 'S': pr.append((cx, cy, 202 + scr)); scr += 1
+                elif c in CIN_IMG: pr.append((cx, cy, CIN_IMG[c]))
+    for (x, y, look, seat) in GOERS: people.append((x, y, 13 + look))
+    return fl, pr, people
 
 def sheet(p): return Image.open(A + p).convert('RGBA')
 def cut(im, i, cols=16): return im.crop(((i % cols) * 16, (i // cols) * 16, (i % cols) * 16 + 16, (i // cols) * 16 + 16))
@@ -58,6 +84,8 @@ def render():
                 floors[(left + x, top + y)] = o * 2 + v
         maty = top + len(lay) - 1 if top < H // 2 else top
         floors[(left + 4, maty)] = 16 + o
+    cfl, cpr, cpeople = cinema()
+    floors.update(cfl)
     for (x, y), f in floors.items(): img.alpha_composite(cut(FL, f), (x * 16, y * 16))
     over = []
     for y in range(H):                                          # 벽·문 (원작 벽 그리기 흉내)
@@ -83,6 +111,8 @@ def render():
             for x, c in enumerate(row):
                 if c in PROP_IMG: img.alpha_composite(cut(PR, PROP_IMG[c]), ((left + x) * 16, (top + y) * 16))
                 if c == '@': clerks.append(((left + x) * 16 + 1, (top + y) * 16 + 1, o))
+    for (x, y, i) in cpr: img.alpha_composite(cut(PR, i), (x * 16, y * 16))
+    for (x, y, r) in cpeople: clerks.append((x * 16 + 1, y * 16 + 1, r))
     for X, Y, t in over:
         if Y >= 0: img.alpha_composite(t, (X, Y))
     for X, Y, r in clerks: img.alpha_composite(CL.crop((14, r * 14, 28, r * 14 + 14)), (X, Y))

@@ -53,4 +53,19 @@ public class ClerkSprite extends ShopkeeperSprite {
 	public static class Fishbread   extends ClerkSprite { @Override protected int row(){ return 8; } }
 	public static class Skewer      extends ClerkSprite { @Override protected int row(){ return 9; } }
 	public static class Potato      extends ClerkSprite { @Override protected int row(){ return 10; } }
+	//영화관 매표원·매점 직원
+	public static class Cinema      extends ClerkSprite { @Override protected int row(){ return 11; } }
+	public static class Concession  extends ClerkSprite { @Override protected int row(){ return 12; } }
+	//영화관 관객 넷 (MovieGoer): 점원과 달리 동전을 튕기지 않음
+	public static class GoerSprite  extends ClerkSprite {
+		@Override
+		public void onComplete( Animation anim ) {
+			if (anim == idle) return;
+			super.onComplete( anim );
+		}
+	}
+	public static class GoerA       extends GoerSprite { @Override protected int row(){ return 13; } }
+	public static class GoerB       extends GoerSprite { @Override protected int row(){ return 14; } }
+	public static class GoerC       extends GoerSprite { @Override protected int row(){ return 15; } }
+	public static class GoerD       extends GoerSprite { @Override protected int row(){ return 16; } }
 }

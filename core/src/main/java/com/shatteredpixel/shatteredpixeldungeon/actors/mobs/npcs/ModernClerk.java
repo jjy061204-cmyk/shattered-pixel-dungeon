@@ -52,7 +52,9 @@ public class ModernClerk extends Shopkeeper {
 	public enum Shop {
 		CONVENIENCE, CAFE, PHARMACY, BOOKSTORE, HARDWARE, CLOTHING, JEWELRY,
 		//먹자골목 노점
-		TTEOKBOKKI, FISHBREAD, SKEWER, POTATO
+		TTEOKBOKKI, FISHBREAD, SKEWER, POTATO,
+		//영화관 매표소·매점
+		CINEMA, CONCESSION
 	}
 
 	//금은방 환전 단위
@@ -99,6 +101,8 @@ public class ModernClerk extends Shopkeeper {
 			case FISHBREAD: spriteClass = ClerkSprite.Fishbread.class; break;
 			case SKEWER:    spriteClass = ClerkSprite.Skewer.class; break;
 			case POTATO:    spriteClass = ClerkSprite.Potato.class; break;
+			case CINEMA:    spriteClass = ClerkSprite.Cinema.class; break;
+			case CONCESSION: spriteClass = ClerkSprite.Concession.class; break;
 		}
 	}
 
@@ -116,6 +120,8 @@ public class ModernClerk extends Shopkeeper {
 			case FISHBREAD: return 0x326ED2;
 			case SKEWER:    return 0xE09A1E;
 			case POTATO:    return 0x8C5A32;
+			case CINEMA:    return 0xB2222E;
+			case CONCESSION: return 0xC83C46;
 		}
 	}
 

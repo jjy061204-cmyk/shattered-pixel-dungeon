@@ -267,7 +267,8 @@ public enum Catalog {
 				TriangleKimbap.class, CupRamen.class, ChocoBar.class, BottledWater.class, IonDrink.class,
 				CafeLatte.class, Croissant.class, Macaron.class, BubbleTea.class, Parfait.class, BarleyTea.class, Cider.class, Cola.class, CanCoffee.class, Sikhye.class, GrapeJuice.class,
 				HotBar.class, PotatoChips.class, Dosirak.class, IcedAmericano.class, Waffle.class,
-				Tteokbokki.class, Sundae.class, Odeng.class, Gyeranppang.class, Hotteok.class, Dakkochi.class, Sotteok.class, SweetPotato.class, Chestnuts.class );
+				Tteokbokki.class, Sundae.class, Odeng.class, Gyeranppang.class, Hotteok.class, Dakkochi.class, Sotteok.class, SweetPotato.class, Chestnuts.class,
+				Popcorn.class, Nachos.class, HotDog.class );
 
 		EXOTIC_POTIONS.addItems(ExoticPotion.exoToReg.keySet().toArray(new Class[0]));
 
@@ -298,7 +299,8 @@ public enum Catalog {
 				Bandage.class, Painkiller.class, Antidote.class, PainPatch.class, EyeDrops.class,
 				CityMap.class, Encyclopedia.class, Workbook.class, ComicBook.class,
 				Flashlight.class, DuctTape.class, FireExtinguisher.class, Whistle.class, ModernCoin.class,
-				BurnOintment.class, MotionPill.class, SurvivalGuide.class, Crossword.class, HandWarmer.class);
+				BurnOintment.class, MotionPill.class, SurvivalGuide.class, Crossword.class, HandWarmer.class,
+				MovieTicket.class);
 
 	}
 

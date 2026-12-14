@@ -1246,6 +1246,18 @@ public class ItemSpriteSheet {
 		assignItemRect(TRENCH_COAT, 14, 13);
 	}
 
+	//영화관 매점·매표소 (MOD_ARMOR 줄 남는 칸)
+	public static final int POPCORN           = MOD_ARMOR+8;
+	public static final int NACHOS            = MOD_ARMOR+9;
+	public static final int HOTDOG            = MOD_ARMOR+10;
+	public static final int MOVIE_TICKET      = MOD_ARMOR+11;
+	static{
+		assignItemRect(POPCORN, 13, 16);
+		assignItemRect(NACHOS, 16, 14);
+		assignItemRect(HOTDOG, 16, 9);
+		assignItemRect(MOVIE_TICKET, 16, 11);
+	}
+
 	//for smaller 8x8 icons that often accompany an item sprite
 	public static class Icons {
 
