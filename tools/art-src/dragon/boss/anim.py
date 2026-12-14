@@ -1,97 +1,175 @@
-# 고룡 보스 동작 시트: GPT 디자인 시트의 세 자세(extract.py)를 바탕으로 프레임을 만듦
-#  - 서 있는 자세를 부위(날개·꼬리 = 뒤 겹, 나머지 몸 = 앞 겹)로 나눠 돌리고, 머리·다리·가슴은 부드러운 변형으로 움직임
-#  - 숨 들이마시기·브레스는 GPT가 따로 그린 두 자세를 그대로 씀 (몸 크기·발 위치를 맞춰 둠)
-#  - 칸 크기 FW x FH (게임 안에서는 1/3배), 발바닥 기준선 BY, 몸 가운데 AX — 자바 RedDragonSprite 와 맞출 것
+# 고룡 보스 동작 시트 (다시 찍은 도트 판)
+#  바탕 그림: rd_stand / rd_inhale / rd_breath — GPT 디자인 시트를 부위별로 녹픽던식으로 다시 찍은 세 자세
+#   (한 칸 = GPT 도트 한 칸, 예전 extract.py 판의 절반 크기. 게임 안에서는 2/3배로 그림)
+#  서 있는 자세를 겹 여섯 장으로 나눔 (뒤에서부터): 날개 · 먼 앞다리 · 꼬리 · 몸(머리·목 포함) · 뒷다리 · 앞다리
+#   - 앞 겹에 가려진 곳은 뒤 겹을 이어 칠해 둠 (다리가 움직여도 꼬리·몸에 틈이 나지 않게)
+#   - 다리: 엉덩이·어깨는 몸을 따라가고 발끝으로 갈수록 크게 움직임 (칸 단위로 반올림, 늘이지 않음)
+#   - 꼬리: 세로줄마다 통째로 오르내리는 물결 (가시가 끊기지 않음)
+#   - 날개·몸 기울이기: 8배로 키워(EPX) 돌린 뒤 다시 줄임 (RotSprite 방식, 계단이 덜 튐)
+#  칸 크기 FW x FH, 발바닥 줄 BY, 몸 가운데 AX — 자바 RedDragonSprite 와 맞출 것
 #  출력: dragon_boss.png (8열), 확인용 contact.png
 import os, sys, math
 import numpy as np, cv2
 from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SRC = sys.argv[1] if len(sys.argv) > 1 else HERE
-OUT = sys.argv[2] if len(sys.argv) > 2 else HERE
+OUT = sys.argv[1] if len(sys.argv) > 1 else HERE
 
-FW, FH = 432, 400
-AX, BY = 274, 387
+FW, FH = 232, 208
+AX, BY = 145, 193
 COLS = 8
 
 def load(k):
-    return np.asarray(Image.open(os.path.join(SRC, 'pose_%s.png' % k)).convert('RGBA')).copy()
+    return np.ascontiguousarray(np.asarray(Image.open(os.path.join(HERE, 'rd_%s.png' % k)).convert('RGBA')))
 
-STAND = load('stand')
+PAD = 24          # 머리를 내밀거나 몸을 기울여도 잘리지 않게 둘레 여백을 두고 작업
+STAND = np.pad(load('stand'), ((PAD, PAD), (PAD, PAD), (0, 0)))
 H0, W0 = STAND.shape[:2]
-# 자세별 (몸 가운데 x, 발바닥 y)
-FEET = {'stand': (247, 326), 'inhale': (270, 324), 'breath': (220, 337)}
-PADT = 48
-FEET['standp'] = (FEET['stand'][0] + PADT, FEET['stand'][1] + PADT)
+# 자세별 (몸 가운데 x, 발바닥 줄 y) — rd_* 그림 좌표
+FEET = {'stand': (124, 164), 'inhale': (136, 163), 'breath': (111, 169)}
+FEET['standp'] = (FEET['stand'][0] + PAD, FEET['stand'][1] + PAD)
 
 YY, XX = np.mgrid[0:H0, 0:W0].astype(np.float32)
+OPAQ = STAND[..., 3] > 0
 
-def poly_mask(pts, blur=0):
+def poly(pts):
+    # 좌표는 rd_stand 기준 (여백만큼 밀어서 칠함)
     m = np.zeros((H0, W0), np.uint8)
-    cv2.fillPoly(m, [np.array(pts, np.int32)], 255)
-    m = m.astype(np.float32) / 255
-    if blur: m = cv2.GaussianBlur(m, (0, 0), blur)
-    return m
+    cv2.fillPoly(m, [np.array(pts, np.int32) + PAD], 1)
+    return m > 0
+
+def soft(pts, blur):
+    m = poly(pts).astype(np.float32)
+    return cv2.GaussianBlur(m, (0, 0), blur) if blur else m
 
 def smooth(e0, e1, v):
     t = np.clip((v - e0) / (e1 - e0), 0, 1)
     return t * t * (3 - 2 * t)
 
-# ── 부위 ──
-WING = [(0, 140), (15, 105), (40, 80), (70, 55), (100, 30), (150, 12), (180, 0), (225, 0), (232, 25),
-        (226, 60), (226, 110), (234, 140), (232, 158), (215, 166), (195, 168), (170, 163), (150, 170),
-        (118, 176), (110, 200), (90, 202), (70, 172), (42, 192), (22, 252), (0, 262)]
-WING_PIV = (222, 150)
-TAIL = [(14, 240), (22, 212), (45, 194), (80, 188), (112, 192), (138, 204), (162, 210), (186, 216),
-        (192, 240), (176, 262), (142, 270), (112, 286), (80, 294), (40, 292), (16, 272)]
-TAIL_PIV = (186, 240)
+# ── 부위 (rd_stand 좌표) ──
+WING = [(-3, 71), (8, 53), (21, 41), (36, 28), (51, 16), (76, 7), (91, -3), (118, -3), (128, 8), (126, 18), (117, 21), (114, 31),
+        (114, 56), (118, 71), (117, 80), (108, 84), (98, 85), (86, 82), (76, 86), (60, 89), (56, 100),
+        (46, 100), (36, 87), (22, 97), (12, 101), (9, 112), (8, 130), (-3, 136)]
+TAIL = [(9, 101), (12, 96), (47, 96), (50, 101), (56, 101), (60, 95), (70, 91), (80, 91), (79, 105), (79, 126), (72, 129), (68, 136),
+        (64, 141), (56, 143), (8, 148)]
+HIND = [(79, 93), (86, 90), (98, 89), (105, 93), (109, 100), (110, 113), (108, 127), (103, 133), (95, 136),
+        (93, 142), (97, 147), (99, 160), (93, 166), (55, 166), (54, 150), (61, 143), (68, 140), (69, 131),
+        (75, 128), (79, 124), (79, 105)]
+FRONT = [(112, 100), (148, 97), (153, 112), (152, 124), (150, 135), (152, 146), (162, 151), (164, 166),
+         (121, 166), (117, 158), (109, 140), (107, 131), (110, 125)]
+FAR = [(152, 124), (160, 119), (176, 118), (186, 126), (190, 140), (192, 162), (156, 162), (155, 148), (152, 135)]
 
-m_wing = poly_mask(WING)
-m_tail = poly_mask(TAIL) * (1 - m_wing)
-alpha0 = STAND[..., 3] > 0
+M = {}
+M['wing'] = poly(WING) & OPAQ
+M['tail'] = poly(TAIL) & OPAQ & ~M['wing']
+M['hind'] = poly(HIND) & OPAQ & ~M['wing'] & ~M['tail']
+M['front'] = poly(FRONT) & OPAQ & ~M['hind']
+M['far'] = poly(FAR) & OPAQ & ~M['front']
+M['body'] = OPAQ & ~(M['wing'] | M['tail'] | M['hind'] | M['front'] | M['far'])
 
-def layer(mask):
-    out = STAND.copy()
-    keep = mask > 0.5
-    out[~keep] = 0
-    return out
+def cut(m):
+    o = STAND.copy()
+    o[~m] = 0
+    return o
 
-L_WING = layer(m_wing)
-L_TAIL = layer(m_tail)
-L_BASE = STAND.copy()
-# 뿌리 둘레는 앞 겹에도 남겨 둠 (날개·꼬리가 움직여도 몸에 구멍이 나지 않게)
-_root_t = np.hypot(XX - 186, YY - 240) < 44
-_root_w = np.hypot(XX - 222, YY - 150) < 30
-L_BASE[((m_wing > 0.5) & ~_root_w) | ((m_tail > 0.5) & ~_root_t)] = 0
+def key(img):
+    return np.ascontiguousarray(img).view(np.uint32)[..., 0]
 
-# 부드러운 변형 가중치 (앞 겹)
-# 머리·목: 위쪽은 통째로, 목 아래로 갈수록 0
-w_head = smooth(214, 128, YY) * smooth(232, 246, XX)
-# 턱 아래 (입 벌리기): 윗턱 선 (318,117)-(368,126) 아래, 목 앞쪽
-JAW_HINGE = (318, 118)
+def grow(img, allowed, iters):
+    # 가려진 곳을 둘레 색으로 이어 칠함: 이웃 8칸에서 가장 많은 색 (검은 외곽선 색은 되도록 피함)
+    img = img.copy()
+    k = key(img)
+    lum = img[..., :3].astype(np.int32).sum(2)
+    for _ in range(iters):
+        a = img[..., 3] > 0
+        fr = allowed & ~a & (cv2.dilate(a.astype(np.uint8), np.ones((3, 3), np.uint8)) > 0)
+        ys, xs = np.nonzero(fr)
+        if not len(ys): break
+        new = []
+        for y, x in zip(ys, xs):
+            cnt = {}
+            for dy in (-1, 0, 1):
+                for dx in (-1, 0, 1):
+                    yy, xx = y + dy, x + dx
+                    if (dy or dx) and 0 <= yy < H0 and 0 <= xx < W0 and a[yy, xx]:
+                        c = int(k[yy, xx]); w = 1 if lum[yy, xx] > 105 else 0.3
+                        cnt[c] = cnt.get(c, 0) + w
+            if cnt: new.append((y, x, max(cnt, key=cnt.get)))
+        for y, x, c in new:
+            k[y, x] = c
+        img = k.view(np.uint8).reshape(H0, W0, 4)
+        lum = img[..., :3].astype(np.int32).sum(2)
+    return img.copy()
+
+L = {n: cut(M[n]) for n in M}
+# 앞 겹에 가려진 곳 이어 칠하기
+#  몸: 넓적다리·어깨 자리 (배 선 위쪽)
+L['body'] = grow(L['body'], (M['hind'] & (YY - PAD < 127)) | (M['front'] & (YY - PAD < 127)), 30)
+#  꼬리: 정강이 뒤로 이어지는 꼬리 아랫배
+L['tail'] = grow(L['tail'], M['hind'] & (YY - PAD > 96) & (YY - PAD < 141) & (XX - PAD < 92), 14)
+#  날개: 어깨 뒤로 들어간 뿌리
+L['wing'] = grow(L['wing'], (np.hypot(XX - PAD - 112, YY - PAD - 78) < 13) & ~L['wing'][..., 3].astype(bool), 8)
+#  먼 앞다리: 가슴 밑으로 조금 더
+L['far'] = grow(L['far'], poly([(154, 110), (180, 110), (184, 126), (152, 126)]) & M['body'], 6)
+
+# ── 움직임 가중치 ──
+P_ = lambda x, y: (x + PAD, y + PAD)
+WING_PIV = P_(112, 77)
+TAIL_RX, TAIL_LEN = 90 + PAD, 82
+FOOT_PIV = P_(76, 163)
+JAW_HINGE = P_(160, 60)
+CHEST_C = P_(166, 101)
+NECK_PIV = P_(141, 103)
+Yr = YY - PAD          # rd_stand 기준 y
+w_body = smooth(162, 132, Yr)                      # 발끝은 땅에, 위로 갈수록 몸과 함께
+# 머리·목: 몸 겹에서 x 115 오른쪽만 (날개는 따로 움직이므로 경계에 남는 칸이 없게), 목 아래로 갈수록 0
+w_head = cv2.GaussianBlur(poly([(114, -PAD), (192 + PAD, -PAD), (192 + PAD, 120), (114, 120)]).astype(np.float32), (0, 0), 1.5) \
+    * smooth(104, 66, Yr)
+w_leg = {'hind': smooth(98, 146, Yr), 'front': smooth(108, 150, Yr), 'far': smooth(122, 152, Yr)}
+w_chest = soft([(145, 71), (185, 76), (187, 126), (151, 132), (136, 106)], 5)
+w_glow = soft([(149, 61), (181, 65), (187, 126), (154, 132), (143, 91)], 4)
+
 def jaw_mask():
     m = np.zeros((H0, W0), np.float32)
-    # 선 아래 & 주둥이 범위
-    line_y = 117 + (XX - 318) * (9 / 50)
-    m[(XX >= 314) & (XX <= 372) & (YY >= line_y) & (YY <= 146)] = 1
-    return cv2.GaussianBlur(m, (0, 0), 1.0)
-w_jaw = jaw_mask()
-# 다리 (발끝으로 갈수록 크게)
-w_front = poly_mask([(244, 236), (330, 236), (330, 330), (240, 330)], 4) * smooth(236, 300, YY)
-w_far = poly_mask([(330, 226), (382, 226), (382, 330), (326, 330)], 4) * smooth(226, 290, YY)
-w_hind = poly_mask([(110, 262), (206, 250), (206, 330), (110, 330)], 4) * smooth(252, 300, YY)
-# 몸통 오르내림: 발끝(아래)은 땅에 붙어 있고 위로 갈수록 몸과 함께 움직임
-w_body = smooth(322, 262, YY)
-# 가슴 (숨 쉬기)
-w_chest = poly_mask([(288, 140), (368, 150), (372, 250), (300, 262), (270, 210)], 10)
-CHEST_C = (330, 200)
-# 목·가슴 안쪽 불빛
-w_glow = poly_mask([(296, 120), (360, 128), (372, 250), (306, 262), (284, 180)], 8)
+    X = XX - PAD; Y = YY - PAD
+    line_y = 59.5 + (X - 160) * (9 / 50)
+    m[(X >= 158) & (X <= 187) & (Y >= line_y) & (Y <= 74)] = 1
+    return m
 
-def remap(img, mx, my):
-    return cv2.remap(img, mx.astype(np.float32), my.astype(np.float32), cv2.INTER_NEAREST,
-                     borderMode=cv2.BORDER_CONSTANT, borderValue=(0, 0, 0, 0))
+w_jaw = jaw_mask()
+
+def gather(img, sx, sy):
+    # 칸 단위 (반올림) 옮기기
+    ix = np.rint(sx).astype(np.int32); iy = np.rint(sy).astype(np.int32)
+    ok = (ix >= 0) & (ix < img.shape[1]) & (iy >= 0) & (iy < img.shape[0])
+    out = np.zeros(ix.shape + (4,), np.uint8)
+    out[ok] = img[iy[ok], ix[ok]]
+    return out
+
+# RotSprite: EPX 로 8배 키워 두고, 돌린 자리에서 칸을 집어 옴
+def scale2x(img):
+    k = key(img)
+    H, W = k.shape
+    P = np.pad(k, 1, mode='edge')
+    B = P[0:H, 1:W + 1]; D = P[1:H + 1, 0:W]; F = P[1:H + 1, 2:W + 2]; Hh = P[2:H + 2, 1:W + 1]; E = k
+    out = np.empty((2 * H, 2 * W), np.uint32)
+    out[0::2, 0::2] = np.where((D == B) & (B != F) & (D != Hh), D, E)
+    out[0::2, 1::2] = np.where((B == F) & (B != D) & (F != Hh), F, E)
+    out[1::2, 0::2] = np.where((D == Hh) & (D != B) & (Hh != F), D, E)
+    out[1::2, 1::2] = np.where((Hh == F) & (D != Hh) & (B != F), F, E)
+    return out.view(np.uint8).reshape(2 * H, 2 * W, 4)
+
+_UP = {}
+def up8(name, img):
+    if name not in _UP:
+        u = img
+        for _ in range(3): u = scale2x(u)
+        _UP[name] = u
+    return _UP[name]
+
+def rs_sample(up, sx, sy):
+    mx = ((sx + 0.5) * 8 - 0.5).astype(np.float32); my = ((sy + 0.5) * 8 - 0.5).astype(np.float32)
+    return cv2.remap(up, mx, my, cv2.INTER_NEAREST, borderMode=cv2.BORDER_CONSTANT, borderValue=(0, 0, 0, 0))
 
 def rot_src(ang, piv, X, Y, w=1.0):
     a = ang * w
@@ -99,132 +177,128 @@ def rot_src(ang, piv, X, Y, w=1.0):
     px, py = piv
     return px + c * (X - px) + s * (Y - py), py - s * (X - px) + c * (Y - py)
 
-def bent_layer(img, ang, piv, R, k=1.4, lift=(0, 0)):
-    # ang > 0: 화면에서 시계 방향 (날개는 치켜듦, 꼬리는 들어 올림), ang < 0: 내림
-    # 뿌리는 그대로, 끝으로 갈수록 더 돌아감 (휘는 날개·꼬리)
-    X = XX - lift[0]; Y = YY - lift[1]
-    d = np.hypot(X - piv[0], Y - piv[1])
-    w = np.clip(d / R, 0, 1) ** k
-    sx, sy = rot_src(math.radians(ang), piv, X, Y, w)
-    return remap(img, sx, sy)
+def over(dst, src):
+    a = src[..., 3] > 0
+    dst = dst.copy()
+    dst[a] = src[a]
+    return dst
 
-def base_warp(p):
-    sx = XX.copy(); sy = YY.copy()
-    bob = p.get('bob', 0)
-    if bob: sy -= w_body * bob
-    # 머리: 이동 + 목뿌리 기준 회전
+# ── 겹마다 움직이기 ──
+def wing_layer(p, bob):
+    # 뿌리 기준으로 휘며 돌고(wing, 시계 방향 +), 막이 접히거나(flap>0) 펼쳐짐(flap<0)
+    lx, ly = p.get('wing_lift', (0, 0))
+    X = XX - lx; Y = YY - ly + np.rint(bob)
+    px, py = WING_PIV
+    s = np.clip(np.hypot(X - px, Y - py) / 75, 0, 1)
+    sx, sy = rot_src(math.radians(p.get('wing', 0)), WING_PIV, X, Y, s ** 1.3)
+    flap = p.get('flap', 0)
+    if flap:
+        sy = py + (sy - py) * (1 + flap * s)
+        sx = px + (sx - px) * (1 + 0.5 * flap * s)
+    return rs_sample(up8('wing', L['wing']), sx, sy)
+
+def tail_layer(p, bob):
+    # 세로줄마다 통째로 오르내림: 뿌리는 몸을 따라가고, 끝으로 갈수록 물결이 늦게 번짐
+    d = np.clip(TAIL_RX - XX, 0, None)
+    s = np.clip(d / TAIL_LEN, 0, 1)
+    a = math.radians(p.get('tail', 0)) * s ** 1.6 + math.radians(p.get('wave', 0)) * np.sin(p.get('wphase', 0) - 2.6 * s) * s ** 1.2
+    dy = -d * np.sin(a) - bob * np.maximum(w_body, 0.6)
+    return gather(L['tail'], XX, YY - dy)
+
+def leg_layer(name, p, bob):
+    lx, ly = p.get(name, (0, 0))
+    w = w_leg[name]
+    return gather(L[name], XX - w * lx, YY - w * ly + bob * w_body)
+
+def body_layer(p, bob):
+    sx = XX.copy(); sy = YY + bob * w_body
     if p.get('head_rot', 0):
-        rx, ry = rot_src(math.radians(p['head_rot']), (282, 205), XX, YY, w_head)
+        rx, ry = rot_src(math.radians(p['head_rot']), NECK_PIV, XX, YY, w_head)
         sx += (rx - XX); sy += (ry - YY)
     hx, hy = p.get('head', (0, 0))
     sx -= w_head * hx; sy -= w_head * hy
-    # 다리 들기 (발이 위·앞으로)
-    for key, w in (('front', w_front), ('far', w_far), ('hind', w_hind)):
-        lx, ly = p.get(key, (0, 0))
-        sx -= w * lx; sy -= w * ly
-    # 가슴 부풀기
     cs = p.get('chest', 0)
     if cs:
         sx -= w_chest * cs * (XX - CHEST_C[0]) * 0.02
         sy -= w_chest * cs * (YY - CHEST_C[1]) * 0.02
-    out = remap(L_BASE, sx, sy)
-    # 입 벌리기: 턱 부분만 경첩 기준으로 아래로
+    out = gather(L['body'], sx, sy)
+    if p.get('head_rot', 0):
+        rs = rs_sample(up8('body', L['body']), sx, sy)
+        hm = w_head > 0.02
+        out[hm] = rs[hm]
     jaw = p.get('jaw', 0)
     if jaw:
-        # 머리 변형이 끝난 그림에서 턱 자리를 다시 계산
-        jx, jy = JAW_HINGE
-        jx += hx; jy += hy
-        jm = cv2.remap(w_jaw, sx.astype(np.float32), sy.astype(np.float32), cv2.INTER_LINEAR)
-        jsx, jsy = rot_src(math.radians(jaw), (jx, jy), XX, YY)
-        moved = remap(out, jsx, jsy)
-        jm2 = cv2.remap(jm, jsx.astype(np.float32), jsy.astype(np.float32), cv2.INTER_LINEAR)
-        # 입 안: 원래 턱 자리 중 턱이 떠난 곳을 어둡게
-        mouth = (jm > 0.5) & (jm2 <= 0.5)
+        jm = (gather(np.dstack([w_jaw * 255] * 4).astype(np.uint8), sx, sy)[..., 0] > 127) & (out[..., 3] > 0)
+        # 머리를 옮기고 돌린 뒤의 턱 경첩 자리 (원래 경첩을 집어 오는 칸)
+        k = np.argmin((sx - JAW_HINGE[0]) ** 2 + (sy - JAW_HINGE[1]) ** 2)
+        hinge = (float(XX.flat[k]), float(YY.flat[k]))
+        jsx, jsy = rot_src(math.radians(jaw + p.get('head_rot', 0) * 0), hinge, XX, YY)
+        moved = gather(out, jsx, jsy)
+        jm2 = gather(np.dstack([jm * 255] * 4).astype(np.uint8), jsx, jsy)[..., 0] > 127
+        mouth = jm & ~jm2
         o = out.copy()
-        o[jm > 0.5] = 0
-        put = jm2 > 0.5
-        o[put] = moved[put]
+        o[jm] = 0
+        o[jm2] = moved[jm2]
         o[mouth] = (70, 12, 14, 255)
-        # 송곳니 몇 개 (입 안 위쪽 가장자리)
         ys, xs = np.nonzero(mouth)
         if len(xs):
-            for fx in range(int(xs.min()) + 4, int(xs.max()) - 2, 9):
+            for fx in range(int(xs.min()) + 2, int(xs.max()) - 1, 4):
                 col = ys[xs == fx]
-                if len(col):
-                    top = col.min()
-                    for k in range(3):
-                        if 0 <= top + k < H0: o[top + k, fx] = (236, 214, 170, 255)
+                if len(col): o[col.min(), fx] = (236, 214, 170, 255)
         out = o
     return out
 
-def glow(img, amt, hot=False):
+# 불빛은 그림에 있는 색(+ 금빛 단계) 안에서만 밝아짐 → 도트 느낌 유지
+GOLD = [(90, 36, 20), (142, 64, 26), (192, 98, 36), (226, 132, 48), (244, 166, 68), (252, 200, 104), (255, 228, 156)]
+def _palette():
+    cs = [load(k).reshape(-1, 4) for k in ('stand', 'inhale', 'breath')]
+    c = np.concatenate(cs); c = c[c[:, 3] > 0][:, :3]
+    return np.unique(np.concatenate([c, np.array(GOLD, np.uint8)]), axis=0).astype(np.float32)
+PALETTE = _palette()
+
+def snap(rgb):
+    # 밝기 차이를 더 무겁게 보고 가장 가까운 색
+    wts = np.array([1.3, 1.6, 0.8], np.float32)
+    d = (((rgb[:, None, :] - PALETTE[None]) * wts) ** 2).sum(2)
+    return PALETTE[d.argmin(1)].astype(np.uint8)
+
+def glow(img, amt, hot=False, mask=None):
     if amt <= 0: return img
+    # 금빛 비늘(가슴판)은 한두 단계 밝게, 둘레 붉은 비늘은 살짝 주황으로 — 4단계로 끊어서
     o = img.astype(np.float32)
     a = img[..., 3] > 0
-    g = w_glow * amt
-    col = np.array([255, 150, 50] if not hot else [255, 200, 90], np.float32)
-    lum = o[..., :3].mean(2, keepdims=True) / 255
-    o[..., :3] = o[..., :3] * (1 - g[..., None] * 0.55) + col * g[..., None] * (0.45 + 0.55 * lum)
-    o[~a] = img[~a]
-    return np.clip(o, 0, 255).astype(np.uint8)
+    g = np.round((w_glow if mask is None else mask) * amt * 4) / 4
+    sel = a & (g > 0)
+    if not sel.any(): return img
+    c = o[sel, :3]; gg = g[sel][:, None]
+    warm = ((c[:, 0] > 170) & (c[:, 1] > 85) & (c[:, 2] < 130))[:, None]
+    add = np.array([60, 55, 20] if not hot else [70, 70, 40], np.float32)
+    tint = np.array([255, 120, 40], np.float32)
+    c = np.where(warm, c + add * gg, c * (1 - 0.3 * gg) + tint * 0.3 * gg * (c.mean(1, keepdims=True) / 150))
+    out = img.copy()
+    out[sel, :3] = snap(np.clip(c, 0, 255))
+    return out
 
-def tint(img, rgb, amt):
-    o = img.astype(np.float32)
-    a = img[..., 3] > 0
-    o[..., :3] = o[..., :3] * (1 - amt) + np.array(rgb, np.float32) * amt * (o[..., :3].mean(2, keepdims=True) / 160)
-    o[~a] = img[~a]
-    return np.clip(o, 0, 255).astype(np.uint8)
-
-def over(dst, src):
-    a = src[..., 3:4].astype(np.float32) / 255
-    d = dst.astype(np.float32)
-    d[..., :3] = src[..., :3] * a + d[..., :3] * (1 - a)
-    d[..., 3:4] = np.maximum(d[..., 3:4], src[..., 3:4])
-    return d.astype(np.uint8)
-
-def wing_layer(img, ang, flap, lift=(0, 0)):
-    # 뿌리 기준으로 휘며 돌고(ang), 날개막이 접히거나(flap>0) 펼쳐짐(flap<0) — 끝으로 갈수록 크게
-    X = XX - lift[0]; Y = YY - lift[1]
-    px, py = WING_PIV
-    d = np.hypot(X - px, Y - py)
-    s = np.clip(d / 150, 0, 1)
-    sx, sy = rot_src(math.radians(ang), WING_PIV, X, Y, s ** 1.3)
-    if flap:
-        sy = py + (sy - py) * (1 + flap * s)
-        sx = px + (sx - px) * (1 + 0.5 * flap * s)
-    return remap(img, sx, sy)
-
-def wave_layer(img, ang, amp, phase, lift=(0, 0), k=2.6):
-    # 꼬리: 뿌리에서 끝으로 물결이 번져 나가며 흔들림 (끝이 늦게 따라옴)
-    X = XX - lift[0]; Y = YY - lift[1]
-    px, py = TAIL_PIV
-    s = np.clip(np.hypot(X - px, Y - py) / 170, 0, 1)
-    a = math.radians(ang) * s ** 1.6 + math.radians(amp) * np.sin(phase - k * s) * s ** 1.2
-    sx, sy = rot_src(1.0, TAIL_PIV, X, Y, a)
-    return remap(img, sx, sy)
-
-FOOT_PIV = (150, 324)
-
-def tilt_img(img, deg, piv=FOOT_PIV):
-    # 뒷발을 축으로 몸 전체를 기울임 (앞을 들어 올리면 deg > 0, 화면에서 시계 반대 방향)
-    M = cv2.getRotationMatrix2D(piv, deg, 1.0)
-    return cv2.warpAffine(img, M, (img.shape[1], img.shape[0]), flags=cv2.INTER_NEAREST,
-                          borderMode=cv2.BORDER_CONSTANT, borderValue=(0, 0, 0, 0))
+def tilt_img(img, deg, piv):
+    # 뒷발을 축으로 몸 전체를 기울임 (앞을 들어 올리면 deg > 0) — RotSprite
+    H, W = img.shape[:2]
+    Y, X = np.mgrid[0:H, 0:W].astype(np.float32)
+    sx, sy = rot_src(-math.radians(deg), piv, X, Y)
+    up = img
+    for _ in range(3): up = scale2x(up)
+    return rs_sample(up, sx, sy)
 
 def stand_frame(p):
     bob = p.get('bob', 0)
-    wl = p.get('wing_lift', (0, 0))
-    wing = wing_layer(L_WING, p.get('wing', 0), p.get('flap', 0), (wl[0], wl[1] - bob))
-    tail = wave_layer(L_TAIL, p.get('tail', 0), p.get('wave', 0), p.get('wphase', 0), (0, -bob * 0.8))
-    base = base_warp(p)
     img = np.zeros_like(STAND)
-    img = over(img, wing)
-    img = over(img, tail)
-    img = over(img, base)
+    img = over(img, wing_layer(p, bob))
+    img = over(img, leg_layer('far', p, bob))
+    img = over(img, tail_layer(p, bob))
+    img = over(img, body_layer(p, bob))
+    img = over(img, leg_layer('hind', p, bob))
+    img = over(img, leg_layer('front', p, bob))
     img = glow(img, p.get('glow', 0))
-    # 기울여도 잘리지 않게 둘레에 여백 (발 위치는 FEET['standp'])
-    img = np.pad(img, ((PADT, PADT), (PADT, PADT), (0, 0)))
-    if p.get('tilt', 0): img = tilt_img(img, p['tilt'], (FOOT_PIV[0] + PADT, FOOT_PIV[1] + PADT))
+    if p.get('tilt', 0): img = tilt_img(img, p['tilt'], FOOT_PIV)
     return img
 
 def place(img, pose, dx=0, dy=0, squash=1.0):
@@ -242,140 +316,135 @@ def place(img, pose, dx=0, dy=0, squash=1.0):
     f[y0:y1, x0:x1] = img[y0 - oy:y1 - oy, x0 - ox:x1 - ox]
     return f
 
-def outline_fix(f):
-    # 몸 안에 생긴 작은 구멍(겹 사이 틈)은 둘레 색으로 메움
-    a = (f[..., 3] > 0).astype(np.uint8)
-    n, lab, st, _ = cv2.connectedComponentsWithStats(1 - a, connectivity=4)
-    hole = np.zeros(a.shape, np.uint8)
-    for i in range(1, n):
-        x, y, w, h, area = st[i]
-        if area < 400 and x > 0 and y > 0 and x + w < a.shape[1] and y + h < a.shape[0]:
-            hole[lab == i] = 1
-    if hole.any():
-        rgb = cv2.inpaint(np.ascontiguousarray(f[..., :3]), hole, 3, cv2.INPAINT_TELEA)
-        f[hole > 0, :3] = rgb[hole > 0]
-        f[hole > 0, 3] = 255
-    # 변형으로 생긴 외톨이 조각 정리 (작은 섬 지우기)
+def tidy(f):
+    # 변형으로 생긴 1~2칸짜리 외톨이 조각만 지움
     a = (f[..., 3] > 0).astype(np.uint8)
     n, lab, st, _ = cv2.connectedComponentsWithStats(a, connectivity=8)
     for i in range(1, n):
-        if st[i][4] < 40: f[lab == i] = 0
+        if st[i][4] <= 2: f[lab == i] = 0
     return f
 
 FRAMES = []
 def S(name, **p):
     dx = p.pop('dx', 0); dy = p.pop('dy', 0); sq = p.pop('squash', 1.0)
-    FRAMES.append((name, outline_fix(place(stand_frame(p), 'standp', dx, dy, sq))))
+    FRAMES.append((name, tidy(place(stand_frame(p), 'standp', dx, dy, sq))))
 def P(name, pose, dx=0, dy=0, g=0.0, hot=False):
     img = load(pose)
     if g: img = glow_pose(img, g, hot)
-    FRAMES.append((name, outline_fix(place(img, pose, dx, dy))))
+    FRAMES.append((name, place(img, pose, dx, dy)))
 
 def glow_pose(img, amt, hot):
-    # 다른 자세: 주황빛 칸(가슴)만 더 밝게 → 불빛이 오르내림
+    # 다른 자세: 주황빛 칸(가슴)만 더 밝게 → 불빛이 오르내림 (그림에 있는 색 안에서)
     o = img.astype(np.float32)
     r, g, b = o[..., 0], o[..., 1], o[..., 2]
     warm = (r > 180) & (g > 90) & (b < 120) & (img[..., 3] > 0)
     add = np.array([40, 34, 10] if not hot else [50, 50, 30], np.float32) * amt
-    o[warm, :3] += add
-    return np.clip(o, 0, 255).astype(np.uint8)
+    out = img.copy()
+    if warm.any(): out[warm, :3] = snap(np.clip(o[warm, :3] + add, 0, 255))
+    return out
 
-# ── 프레임 표 (자바 RedDragonSprite 와 차례를 맞출 것) ──
+# ── 프레임 표 (자바 RedDragonSprite 와 차례를 맞출 것). 길이 단위는 이 그림의 칸 ──
 TAU = 2 * math.pi
 # 0-7 대기: 가슴이 천천히 부풀고, 날개가 한 박자 늦게 들썩, 꼬리는 뿌리에서 끝으로 느린 물결
 for i in range(8):
     t = i / 8 * TAU
-    S('idle%d' % i, chest=1.8 * math.sin(t), head=(0.6 * math.sin(t - 0.9), -2.4 * math.sin(t - 0.5)),
-      bob=1.2 * math.sin(t), wing=2.8 * math.sin(t - 0.8), flap=0.025 * math.sin(t - 0.4),
+    S('idle%d' % i, chest=1.8 * math.sin(t), head=(0, -1.2 * math.sin(t - 0.5)),
+      bob=1.0 * math.sin(t), wing=2.8 * math.sin(t - 0.8), flap=0.025 * math.sin(t - 0.4),
       wave=5, wphase=t, tail=1.0, glow=0.08 + 0.06 * math.sin(t))
-# 8-15 걷기: 가까운 앞발 ↔ 뒷발·먼 앞발이 엇갈려 딛고, 발을 디딜 때마다 몸이 내려앉음.
+# 8-15 걷기: 가까운 앞발·먼 뒷발 ↔ 뒷발·먼 앞발이 엇갈려 딛고, 디딜 때마다 몸이 내려앉음.
 #        날개는 걸음에 맞춰 가볍게 들썩이고, 꼬리는 걸음 반대쪽으로 물결치며, 머리는 몸보다 한 박자 늦게
-def leg(u, lift=13, stride=7):
+def leg(u, lift=6, stride=4):
     return (-stride * math.cos(u), -lift * max(0.0, math.sin(u)))
 for i in range(8):
     t = i / 8 * TAU
-    S('walk%d' % i, front=leg(t), hind=leg(t + math.pi), far=leg(t + math.pi, 10, 6),
-      bob=2.6 * math.cos(2 * t) - 0.6, head=(2.2 * math.sin(t - 0.7), 2.4 * math.cos(2 * t - 0.9)),
+    S('walk%d' % i, front=leg(t), hind=leg(t + math.pi), far=leg(t + math.pi, 5, 3),
+      bob=1.4 * math.cos(2 * t) - 0.3, head=(1.1 * math.sin(t - 0.7), 1.2 * math.cos(2 * t - 0.9)),
       wing=4.0 * math.sin(t - 0.6), flap=0.04 * math.sin(2 * t - 0.5),
       wave=9, wphase=t + math.pi, tail=1.5 * math.sin(t), chest=0.6 * math.sin(2 * t))
 # 16-17 물기 준비 / 18-20 물기: 머리를 뒤로 젖혔다가 앞으로 내리꽂으며 턱을 벌려 묾
-S('bite0', head=(-8, -6), head_rot=-6, chest=1, glow=0.1, wing=-3, wave=4, wphase=0.5)
-S('bite1', head=(-12, -10), head_rot=-10, jaw=10, chest=1.5, glow=0.15, wing=-5, wave=4, wphase=1.2, bob=1)
-S('bite2', head=(14, 8), head_rot=8, jaw=22, wing=3, wave=6, wphase=2.2, bob=-1)
-S('bite3', head=(20, 14), head_rot=12, jaw=4, wing=4, wave=6, wphase=3.0, bob=-2)
-S('bite4', head=(8, 6), head_rot=4, jaw=0, wing=1, wave=4, wphase=3.8)
+S('bite0', head=(-4, -3), head_rot=-6, chest=1, glow=0.1, wing=-3, wave=4, wphase=0.5)
+S('bite1', head=(-6, -5), head_rot=-10, jaw=10, chest=1.5, glow=0.15, wing=-5, wave=4, wphase=1.2, bob=1)
+S('bite2', head=(7, 4), head_rot=8, jaw=22, wing=3, wave=6, wphase=2.2, bob=-1)
+S('bite3', head=(10, 7), head_rot=12, jaw=4, wing=4, wave=6, wphase=3.0, bob=-1)
+S('bite4', head=(4, 3), head_rot=4, jaw=0, wing=1, wave=4, wphase=3.8)
 # 21-22 할퀴기 준비 / 23-24 할퀴기: 앞발을 높이 들었다가 옆으로 쓸어내림 (몸이 뒤로 젖혀졌다 앞으로 쏠림)
-S('claw0', front=(-6, -26), head=(-4, -3), wing=4, bob=2, wave=4, wphase=0.6)
-S('claw1', front=(4, -40), head=(-6, -5), wing=7, bob=4, tilt=2, wave=5, wphase=1.4)
-S('claw2', front=(30, -8), head=(6, 3), wing=-3, bob=-2, tilt=-1, wave=7, wphase=2.4)
-S('claw3', front=(22, 0), head=(3, 2), wing=-1, wave=5, wphase=3.2)
+S('claw0', front=(-3, -13), head=(-2, -1), wing=4, bob=1, wave=4, wphase=0.6)
+S('claw1', front=(2, -20), head=(-3, -2), wing=7, bob=2, tilt=2, wave=5, wphase=1.4)
+S('claw2', front=(15, -4), head=(3, 1), wing=-3, bob=-1, tilt=-1, wave=7, wphase=2.4)
+S('claw3', front=(11, 0), head=(1, 1), wing=-1, wave=5, wphase=3.2)
 # 25-26 날개 젖힘 / 27-28 날개 치기: 날개를 뒤로 크게 젖혔다가 앞으로 후려침 (막이 펴졌다 접힘)
-S('wing0', wing=-14, flap=-0.06, head=(-3, -2), bob=1, wave=4, wphase=0.8)
-S('wing1', wing=-24, flap=-0.10, head=(-4, -4), bob=3, wave=5, wphase=1.6)
-S('wing2', wing=20, flap=0.12, head=(3, 2), bob=-2, wave=6, wphase=2.6)
-S('wing3', wing=8, flap=0.05, head=(1, 1), wave=4, wphase=3.4)
+S('wing0', wing=-14, flap=-0.06, head=(-1, -1), bob=1, wave=4, wphase=0.8)
+S('wing1', wing=-24, flap=-0.10, head=(-2, -2), bob=1, wave=5, wphase=1.6)
+S('wing2', wing=20, flap=0.12, head=(1, 1), bob=-1, wave=6, wphase=2.6)
+S('wing3', wing=8, flap=0.05, head=(1, 0), wave=4, wphase=3.4)
 # 29-30 꼬리 듦 / 31-32 꼬리 휘두르기: 꼬리를 감아 올렸다가 끝이 채찍처럼 늦게 따라오며 내려침
-S('tail0', tail=14, wave=8, wphase=1.0, head=(-2, 0), wing=2)
-S('tail1', tail=26, wave=12, wphase=2.0, head=(-3, -2), bob=1, wing=3)
-S('tail2', tail=-8, wave=16, wphase=4.0, head=(2, 2), bob=-1, wing=-2)
+S('tail0', tail=14, wave=8, wphase=1.0, head=(-1, 0), wing=2)
+S('tail1', tail=26, wave=12, wphase=2.0, head=(-2, -1), bob=1, wing=3)
+S('tail2', tail=-8, wave=16, wphase=4.0, head=(1, 1), bob=-1, wing=-2)
 S('tail3', tail=-3, wave=8, wphase=5.0, head=(1, 0))
 # 33-34 숨 들이마시기로 넘어가는 동작 (고개를 들며 목이 달아오름)
-S('pre0', head=(-4, -8), head_rot=-8, chest=2.5, glow=0.4, wing=-4, flap=-0.04, bob=1)
-S('pre1', head=(-6, -12), head_rot=-12, chest=3.5, glow=0.7, wing=-8, flap=-0.07, bob=2)
-# 35-38 숨 들이마시기 (GPT 둘째 자세, 가슴 불빛이 점점 밝아짐)
+S('pre0', head=(-2, -4), head_rot=-8, chest=2.5, glow=0.4, wing=-4, flap=-0.04, bob=1)
+S('pre1', head=(-3, -6), head_rot=-12, chest=3.5, glow=0.7, wing=-8, flap=-0.07, bob=1)
+# 35-38 숨 들이마시기 (다시 찍은 둘째 자세, 가슴 불빛이 점점 밝아짐)
 P('inhale0', 'inhale', g=0.0)
 P('inhale1', 'inhale', g=0.5)
 P('inhale2', 'inhale', g=1.0)
 P('inhale3', 'inhale', g=0.6, hot=True)
-# 39-41 브레스 (GPT 셋째 자세, 입가 불길이 일렁임 — 큰 불길은 게임 안 효과)
+# 39-41 브레스 (다시 찍은 셋째 자세, 입가 불길이 일렁임 — 큰 불길은 게임 안 효과)
 P('breath0', 'breath', g=0.4)
-P('breath1', 'breath', dx=-2, g=0.9, hot=True)
+P('breath1', 'breath', dx=-1, g=0.9, hot=True)
 P('breath2', 'breath', dx=-1, g=0.6)
 # 42-44 날갯짓 (날아오르기·내려앉기): 막이 크게 펴졌다 접히며, 다리는 웅크리고 꼬리는 늘어짐
-S('fly0', wing=26, flap=-0.10, front=(4, -10), far=(4, -10), hind=(4, -10), head=(0, -4), tail=-8, wave=6, wphase=0)
-S('fly1', wing=8, flap=0.0, front=(6, -16), far=(6, -16), hind=(6, -16), head=(0, -2), tail=-12, wave=8, wphase=2)
-S('fly2', wing=-18, flap=0.12, front=(6, -14), far=(6, -14), hind=(6, -14), head=(0, 0), tail=-6, wave=6, wphase=4)
+S('fly0', wing=26, flap=-0.10, front=(2, -5), far=(2, -5), hind=(2, -5), head=(0, -2), tail=-8, wave=6, wphase=0)
+S('fly1', wing=8, flap=0.0, front=(3, -8), far=(3, -8), hind=(3, -8), head=(0, -1), tail=-12, wave=8, wphase=2)
+S('fly2', wing=-18, flap=0.12, front=(3, -7), far=(3, -7), hind=(3, -7), head=(0, 0), tail=-6, wave=6, wphase=4)
 # 45-46 비틀거림
-S('stagger0', head=(4, 10), head_rot=10, wing=-8, flap=0.06, tail=-4, wave=5, wphase=1, bob=-2)
-S('stagger1', head=(2, 14), head_rot=14, wing=-12, flap=0.08, tail=-6, wave=5, wphase=2.5, bob=-4)
+S('stagger0', head=(2, 5), head_rot=10, wing=-8, flap=0.06, tail=-4, wave=5, wphase=1, bob=-1)
+S('stagger1', head=(1, 7), head_rot=14, wing=-12, flap=0.08, tail=-6, wave=5, wphase=2.5, bob=-2)
 # 47-51 쓰러짐
-S('die0', head=(-6, -8), head_rot=-10, wing=10, jaw=14, glow=0.3)
-S('die1', head=(4, 10), head_rot=12, wing=-8, tail=-4, dy=4, squash=0.97)
-S('die2', head=(8, 26), head_rot=22, wing=-16, flap=0.06, tail=-6, dy=10, squash=0.93)
-S('die3', head=(10, 40), head_rot=30, wing=-22, flap=0.10, tail=-8, dy=18, squash=0.88)
-S('die4', head=(10, 48), head_rot=34, wing=-26, flap=0.12, tail=-9, dy=24, squash=0.85)
-# 52-53 앞발 내려찍기 준비: 뒷발로 버티고 몸 앞을 치켜듦 (날개를 펴 균형) / 54 내려찍음
-S('rear0', tilt=7, front=(4, -12), far=(3, -10), head=(-3, -6), head_rot=-6, wing=-10, flap=-0.06, tail=-4, wave=6, wphase=1)
-S('rear1', tilt=13, front=(8, -22), far=(6, -18), head=(-5, -10), head_rot=-10, wing=-18, flap=-0.10, tail=-7, wave=8, wphase=2, glow=0.15)
-S('slam', tilt=-2, front=(10, 2), far=(8, 2), head=(10, 10), head_rot=10, jaw=8, wing=16, flap=0.10, tail=4, wave=10, wphase=4, bob=-4, squash=0.97)
+S('die0', head=(-3, -4), head_rot=-10, wing=10, jaw=14, glow=0.3)
+S('die1', head=(2, 5), head_rot=12, wing=-8, tail=-4, dy=2, squash=0.97)
+S('die2', head=(4, 13), head_rot=22, wing=-16, flap=0.06, tail=-6, dy=5, squash=0.93)
+S('die3', head=(5, 20), head_rot=30, wing=-22, flap=0.10, tail=-8, dy=9, squash=0.88)
+S('die4', head=(5, 24), head_rot=34, wing=-26, flap=0.12, tail=-9, dy=12, squash=0.85)
+# 52-53 앞발 내려찍기 준비: 뒷발로 버티고 몸 앞을 치켜듦 (날개를 위로 펴 균형) / 54 내려찍음
+S('rear0', tilt=7, front=(2, -6), far=(1, -5), head=(-1, -3), head_rot=-6, wing=4, flap=-0.06, tail=-4, wave=6, wphase=1)
+S('rear1', tilt=13, front=(4, -11), far=(3, -9), head=(-2, -5), head_rot=-10, wing=9, flap=-0.10, tail=-7, wave=8, wphase=2, glow=0.15)
+S('slam', tilt=-2, front=(5, 1), far=(4, 1), head=(5, 5), head_rot=10, jaw=8, wing=16, flap=0.10, tail=4, wave=10, wphase=4, bob=-2, squash=0.97)
 # 55 불꽃 혀: 고개를 내밀고 입을 벌려 불을 뿜음 (목이 달아오름)
-S('spit', head=(10, 2), head_rot=4, jaw=18, glow=0.6, wing=-4, bob=-1, wave=5, wphase=2)
+S('spit', head=(5, 1), head_rot=4, jaw=18, glow=0.6, wing=-4, bob=-1, wave=5, wphase=2)
 
-def main():
-    n = len(FRAMES)
+def sheet_of(frames):
+    n = len(frames)
     rows = (n + COLS - 1) // COLS
     sheet = np.zeros((rows * FH, COLS * FW, 4), np.uint8)
-    for i, (name, f) in enumerate(FRAMES):
+    for i, (name, f) in enumerate(frames):
         r, c = divmod(i, COLS)
         sheet[r * FH:(r + 1) * FH, c * FW:(c + 1) * FW] = f
+    return sheet
+
+def main():
+    sheet = sheet_of(FRAMES)
     Image.fromarray(sheet, 'RGBA').save(os.path.join(OUT, 'dragon_boss.png'))
-    # 확인용: 게임 안 크기(1/3)를 3배로 키운 모양 + 이름
-    small = []
-    for name, f in FRAMES:
-        bg = np.zeros((FH, FW, 4), np.uint8); bg[...] = (196, 188, 172, 255)
-        small.append(over(bg, f))
-    cs = np.zeros((rows * FH, COLS * FW, 4), np.uint8)
-    for i, f in enumerate(small):
-        r, c = divmod(i, COLS)
-        cs[r * FH:(r + 1) * FH, c * FW:(c + 1) * FW] = f
-    im = Image.fromarray(cs, 'RGBA').resize((cs.shape[1] // 3, cs.shape[0] // 3), Image.LANCZOS)
+    # 확인용 (배경 깔고 번호·이름)
+    bg = np.zeros_like(sheet); bg[...] = (196, 188, 172, 255)
+    a = sheet[..., 3:4] > 0
+    cs = np.where(a, sheet, bg)
+    im = Image.fromarray(cs, 'RGBA')
     from PIL import ImageDraw
     d = ImageDraw.Draw(im)
     for i, (name, _) in enumerate(FRAMES):
         r, c = divmod(i, COLS)
-        d.text((c * FW // 3 + 2, r * FH // 3 + 2), '%d %s' % (i, name), fill=(0, 0, 0))
+        d.text((c * FW + 2, r * FH + 2), '%d %s' % (i, name), fill=(0, 0, 0))
     im.save(os.path.join(OUT, 'contact.png'))
-    print(n, 'frames', sheet.shape)
+    # 겹 나눈 모양 (확인용)
+    cols = {'wing': (0, 220, 255), 'far': (255, 0, 255), 'tail': (255, 230, 0), 'body': (160, 160, 160),
+            'hind': (0, 230, 0), 'front': (0, 120, 255)}
+    lab = np.zeros((H0, W0, 4), np.uint8)
+    for n, c in cols.items():
+        lab[M[n]] = c + (255,)
+    Image.fromarray(np.concatenate([STAND, lab], 1)[PAD:-PAD], 'RGBA').save(os.path.join(OUT, 'layers.png'))
+    print(len(FRAMES), 'frames', sheet.shape)
 
 if __name__ == '__main__':
     main()

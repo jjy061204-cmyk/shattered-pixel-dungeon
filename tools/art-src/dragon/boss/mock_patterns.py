@@ -9,16 +9,17 @@ room = Image.open('/tmp/_room.png').convert('RGBA')
 sheet = Image.open(A + 'sprites/dragon_boss.png').convert('RGBA')
 fx = Image.open(A + 'effects/dragon_fx.png').convert('RGBA')
 hero = Image.open(A + 'sprites/warrior.png').convert('RGBA').crop((0, 0, 12, 15))
-FW, FH, AX, BY = 432, 400, 274, 387
+FW, FH, AX, BY = 232, 208, 145, 193   # 게임 안에서는 2/3배
+SC = 2 / 3
 font = ImageFont.truetype('/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc', 13)
 CX, CY = 15, 14
 
 def dragon(im, frame, facing=1):
     r, c = divmod(frame, 8)
-    f = sheet.crop((c * FW, r * FH, (c + 1) * FW, (r + 1) * FH)).resize((FW // 3, FH // 3), Image.LANCZOS)
+    f = sheet.crop((c * FW, r * FH, (c + 1) * FW, (r + 1) * FH)).resize((round(FW * SC), round(FH * SC)), Image.LANCZOS)
     ax = AX
     if facing < 0: f = f.transpose(Image.FLIP_LEFT_RIGHT); ax = FW - AX
-    im.alpha_composite(f, (int((CX + 0.5) * 16 - ax / 3), int((CY + 3) * 16 - 3 - BY / 3)))
+    im.alpha_composite(f, (int((CX + 0.5) * 16 - ax * SC), int((CY + 3) * 16 - 3 - BY * SC)))
 
 def warn(im, cells):
     ov = Image.new('RGBA', im.size, (0, 0, 0, 0)); d = ImageDraw.Draw(ov)

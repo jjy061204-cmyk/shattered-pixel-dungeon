@@ -40,15 +40,16 @@ for y in range(H):
 
 breath = len(sys.argv) > 2 and sys.argv[2] == 'breath'
 empty = len(sys.argv) > 2 and sys.argv[2] == 'empty'
-FW, FH, AX, BY = 432, 400, 274, 387
+FW, FH, AX, BY = 232, 208, 145, 193   # 게임 안에서는 2/3배
+SC = 2 / 3
 sheet = Image.open(A + 'sprites/dragon_boss.png').convert('RGBA')
 def dragon(cx, cy, frame, facing):
     r, c = divmod(frame, 8)
-    f = sheet.crop((c * FW, r * FH, (c + 1) * FW, (r + 1) * FH)).resize((FW // 3, FH // 3), Image.LANCZOS)
+    f = sheet.crop((c * FW, r * FH, (c + 1) * FW, (r + 1) * FH)).resize((round(FW * SC), round(FH * SC)), Image.LANCZOS)
     ax = AX
     if facing < 0:
         f = f.transpose(Image.FLIP_LEFT_RIGHT); ax = FW - AX
-    x = int((cx + 0.5) * 16 - ax / 3); y = int((cy + 3) * 16 - 3 - BY / 3)
+    x = int((cx + 0.5) * 16 - ax * SC); y = int((cy + 3) * 16 - 3 - BY * SC)
     im.alpha_composite(f, (x, y))
 hero = Image.open(A + 'sprites/warrior.png').convert('RGBA').crop((0, 0, 12, 15))
 def put_hero(x, y): im.alpha_composite(hero, (x * 16 + 2, y * 16 + 1))

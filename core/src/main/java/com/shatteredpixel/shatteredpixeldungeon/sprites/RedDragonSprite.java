@@ -2,14 +2,15 @@
  * Mirror Pixel Dungeon (Shattered Pixel Dungeon 모드)
  * 붉은 고룡 (25층 고룡의 둥지 보스)
  *
- * dragon_boss.png: 432x400 칸(게임 안에서는 1/3배로 그려 144x133), 56프레임, 오른쪽을 봄
- *  GPT 디자인 시트의 세 자세를 오려 만든 정밀 도트 (tools/art-src/dragon/boss: extract.py → anim.py)
- *  날개·꼬리는 따로 움직이는 겹: 꼬리는 뿌리에서 끝으로 물결이 번지고, 날개는 휘며 막이 접혔다 펴짐
+ * dragon_boss.png: 232x208 칸(게임 안에서는 2/3배로 그려 155x139), 56프레임, 오른쪽을 봄
+ *  GPT 디자인 시트를 부위별로 녹픽던식으로 다시 찍은 세 자세(rd_stand·rd_inhale·rd_breath)로 만듦
+ *  (tools/art-src/dragon/boss/anim.py). 서 있는 자세는 겹 여섯 장(날개·먼 앞다리·꼬리·몸·뒷다리·앞다리)으로 나눠
+ *  따로 움직임: 꼬리는 뿌리에서 끝으로 물결이 번지고, 날개는 휘며 막이 접혔다 펴지고, 다리는 칸 단위로 엇갈려 딛음
  *    0-7   대기 (숨 쉬기, 날개·꼬리가 한 박자씩 늦게)   8-15  걷기 (네 발이 엇갈려 딛고 몸이 오르내림)
  *   16-17  물기 준비 / 18-20 물기      21-22 할퀴기 준비 / 23-24 할퀴기
  *   25-26  날개 젖힘 / 27-28 날개 치기  29-30 꼬리 듦 / 31-32 꼬리 휘두르기
- *   33-34  고개를 들며 달아오름        35-38 숨 들이마시기 (GPT 둘째 자세)
- *   39-41  브레스 (GPT 셋째 자세)      42-44 날갯짓 (날아오르기·내려앉기)
+ *   33-34  고개를 들며 달아오름        35-38 숨 들이마시기 (둘째 자세)
+ *   39-41  브레스 (셋째 자세)          42-44 날갯짓 (날아오르기·내려앉기)
  *   45-46  비틀거림                    47-51 쓰러짐
  *   52-53  몸을 일으킴 (내려찍기 준비)  54 내려찍기   55 불꽃 혀
  *  발바닥 기준선 BY, 몸 가운데 AX: 5x5 몸의 가운데 칸 아래로 두 칸 내려간 곳이 발바닥
@@ -42,10 +43,10 @@ import com.watabou.utils.Random;
 
 public class RedDragonSprite extends MobSprite {
 
-	public static final int FW = 432, FH = 400;
-	public static final float SCALE = 1f / 3f;
+	public static final int FW = 232, FH = 208;
+	public static final float SCALE = 2f / 3f;
 	//발바닥 기준선과 몸 가운데 (칸 안 좌표)
-	private static final int AX = 274, BY = 387;
+	private static final int AX = 145, BY = 193;
 	//한 칸 걷는 데 걸리는 시간 (큰 몸이 천천히 내딛게)
 	private static final float STEP_TIME = 0.42f;
 
@@ -217,8 +218,8 @@ public class RedDragonSprite extends MobSprite {
 
 	//입 자리 (화면 좌표)
 	private PointF mouth(){
-		float mx = flipHorizontal ? x + (FW - 395) * SCALE : x + 395 * SCALE;
-		float my = y + 182 * SCALE;
+		float mx = flipHorizontal ? x + (FW - 206) * SCALE : x + 206 * SCALE;
+		float my = y + 91 * SCALE;
 		return new PointF( mx, my );
 	}
 
