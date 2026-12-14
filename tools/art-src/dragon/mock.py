@@ -2,9 +2,11 @@
 import sys
 from PIL import Image
 A = '/home/claude/shattered-pixel-dungeon/core/src/main/assets/'
-T = Image.open(A + 'environment/tiles_dragon_nest.png').convert('RGBA')
+import os
+T = Image.open(os.environ.get('SHEET', A + 'environment/tiles_dragon_nest.png')).convert('RGBA')
+HALLS = 'SHEET' in os.environ and 'halls' in os.environ['SHEET']
 O = Image.open(A + 'environment/custom_tiles/dragon_nest.png').convert('RGBA')
-WAT = Image.open(A + 'environment/water_dragon_nest.png').convert('RGBA')
+WAT = Image.open(A + 'environment/' + ('water4.png' if HALLS else 'water_dragon_nest.png')).convert('RGBA')
 def t(c, r, im=T): return im.crop((c * 16, r * 16, c * 16 + 16, r * 16 + 16))
 LAY = [
     "##############",

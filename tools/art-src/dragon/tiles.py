@@ -1,6 +1,7 @@
 # 고룡의 둥지 타일 시트 (tiles_dragon_nest.png, 256x256, 원작 악마의 전당 시트와 같은 칸 배치)
-#  1) 원작 시트를 흰 대리석·금으로 다시 칠함 (벽·문·계단·석상 모양은 원작 그대로)
-#  2) 바닥(용 비늘 돌바닥)·특수 바닥(금 상감)·풀(금빛 풀)·높은 풀(잿더미)·벽 장식(금빛 룬 창)은 새로 찍음
+#  1) 원작 시트의 명암 구조를 그대로 두고 빛깔만 옮김 (12-15 2판: 바닥 육각 판석은 회갈색 대리석으로 벽보다 어둡게, 벽은 흰 대리석, 붉은 균열은 금맥)
+#  2) 특수 바닥(금 상감)·풀(금빛 풀)·불씨·뼈·룬 장식·높은 풀(잿더미)·물가·벽 장식(금빛 룬 창)은 새로 찍음
+#  scale_floor(용 비늘 바닥)는 1판에서 쓰던 것 — 지금은 쓰지 않음
 import sys, random, math
 sys.path.insert(0, '/home/claude/shattered-pixel-dungeon/tools/art-src/dragon')
 from PIL import Image
@@ -145,21 +146,62 @@ def water_bank(mask, floor):
             elif best == 2 and top: p[x, y] = (96, 62, 30, 50)
     return im
 
+FLOOR_ROWS = (0, 1, 2, 4)
+
+def base_sheet(src):
+    """12-15 2판: 원작 악마의 전당 시트의 명암 구조를 그대로 두고 빛깔만 옮김.
+    바닥(육각 판석)은 차분한 회갈색 대리석으로 벽보다 어둡게, 벽은 밝은 흰 대리석, 붉은 균열은 금맥"""
+    from recolor import smooth
+    out = src.copy()
+    for r in range(16):
+        box = (0, r * 16, 256, r * 16 + 16)
+        if r in FLOOR_ROWS: out = smooth(out, 0.30, 0.60, box, Lmin=0.04, Lmax=0.34)
+        else:               out = smooth(out, 0.36, 1.0, box, Lmin=0.04, Lmax=0.70)
+    return out
+
+def floor_tile(sheet, col=0):
+    return sheet.crop((col * 16, 0, col * 16 + 16, 16))
+
+def deco_on(base, deco, seed=0):
+    """판석 위 장식: 용의 뼈 조각 / 금 룬 / 금빛 풀"""
+    im = base.copy(); p = im.load()
+    if deco == 'bone':
+        for (x, y) in ((4, 9), (5, 9), (6, 10), (7, 10), (8, 11), (9, 11), (10, 12)):
+            p[x, y] = M5 + (255,); p[x, y + 1] = M2 + (255,)
+        for (x, y) in ((3, 8), (4, 8), (10, 11), (11, 12)): p[x, y] = M5 + (255,)
+    if deco == 'rune':
+        for (x, y) in ((7, 5), (8, 5), (6, 6), (9, 6), (7, 7), (8, 7), (7, 8), (8, 8), (6, 9), (9, 9)):
+            p[x, y] = G3 + (255,)
+        p[7, 6] = G4 + (255,); p[8, 6] = G4 + (255,)
+    if deco == 'embers':                        # 금빛 불씨 몇 알 (원작 불씨 칸은 검은 점이 많아 지저분해서 새로)
+        rnd = random.Random(seed)
+        for k in range(7):
+            x, y = rnd.randrange(1, 15), rnd.randrange(1, 15)
+            p[x, y] = rnd.choice((G4, G5, (240, 140, 60))) + (255,)
+            if k % 2 == 0 and y + 1 < 16: p[x, y + 1] = G1 + (255,)
+    if deco == 'grass':
+        rnd = random.Random(seed)
+        for k in range(7):
+            x0, y0 = rnd.randrange(1, 14), rnd.randrange(3, 15)
+            for j in range(rnd.randrange(2, 4)):
+                x, y = x0 + rnd.choice((-1, 0, 1)), y0 - j
+                if 0 <= x < 16 and 0 <= y < 16: p[x, y] = (G4 if j else G2) + (255,)
+            if 0 <= x0 + 1 < 16: p[x0 + 1, y0] = G3 + (255,)
+    return im
+
 def build():
     src = Image.open(SRC).convert('RGBA')
-    sheet = recolor(src)
-    bright = recolor(src, bright=1.35)
-    for (c0, r0, c1, r1) in ((0, 3, 15, 3), (0, 5, 15, 6), (0, 8, 15, 15)):   # 벽 칸은 더 밝은 흰 대리석
-        box = (c0 * 16, r0 * 16, (c1 + 1) * 16, (r1 + 1) * 16)
-        sheet.paste(bright.crop(box), box[:2])
-    # 바닥: FLOOR 0, FLOOR_DECO 1, GRASS 2, (EMBERS 3 은 다시 칠한 그대로), FLOOR_SP 4, ALT 6~10, ALT_2 12
-    put(sheet, 0, 0, scale_floor(1)); put(sheet, 1, 0, scale_floor(2, 'bone')); put(sheet, 2, 0, gold_grass(3)); put(sheet, 3, 0, scale_floor(4, 'embers'))
-    put(sheet, 4, 0, gold_floor()); put(sheet, 6, 0, scale_floor(5, 'gold', alt=True)); put(sheet, 7, 0, scale_floor(6, 'rune', alt=True))
-    put(sheet, 8, 0, gold_grass(7)); put(sheet, 9, 0, scale_floor(8, 'embers', alt=True)); put(sheet, 10, 0, gold_floor(True)); put(sheet, 12, 0, scale_floor(9, 'gold'))
-    # 우물 바닥처럼 계단 둘레 바닥을 쓰는 칸은 원작 모양 그대로 다시 칠한 것을 씀
+    sheet = base_sheet(src)
+    fl = floor_tile(sheet, 0); fl_alt = floor_tile(sheet, 6)
+    # 바닥: FLOOR 0·DECO 1·ALT 6 은 원작 판석을 다시 칠한 그대로 (DECO 는 금맥), EMBERS 3·9 → 판석 위 금빛 불씨
+    # GRASS 2·8 → 금빛 풀, FLOOR_SP 4·ALT_SP 10 → 금 상감 판석, ALT 7 → 금 룬 조각, ALT_2 12 → 용의 뼈 조각
+    put(sheet, 2, 0, deco_on(fl, 'grass', 3)); put(sheet, 8, 0, deco_on(fl_alt, 'grass', 7))
+    put(sheet, 4, 0, gold_floor()); put(sheet, 10, 0, gold_floor(True))
+    put(sheet, 7, 0, deco_on(fl_alt, 'rune')); put(sheet, 12, 0, deco_on(fl, 'bone'))
+    put(sheet, 3, 0, deco_on(fl, 'embers', 4)); put(sheet, 9, 0, deco_on(fl_alt, 'embers', 8))
     # 높은 풀 → 잿더미: 납작 그림 (4줄 2·3·5·6칸), 솟은 그림 (7줄 10·11·13·14칸 + 14줄 같은 칸 윗부분)
     for i, (col, row) in enumerate(((2, 4), (3, 4), (5, 4), (6, 4))):
-        a = ash_heap(i + 1); flat = Image.new('RGBA', (16, 16)); flat.alpha_composite(scale_floor(20 + i)); flat.alpha_composite(a.crop((0, 6, 16, 22)))
+        a = ash_heap(i + 1); flat = Image.new('RGBA', (16, 16)); flat.alpha_composite(fl); flat.alpha_composite(a.crop((0, 6, 16, 22)))
         put(sheet, col, row, flat)
     for i, col in enumerate((10, 11, 13, 14)):
         a = ash_heap(i + 11)
@@ -167,7 +209,6 @@ def build():
         top = Image.new('RGBA', (16, 16)); top.alpha_composite(a.crop((0, 0, 16, 6)), (0, 10))
         put(sheet, col, 14, top)
     # 물가 테두리 (3줄 0~15칸): 원작의 어두운 바위 물가 대신 비늘 바닥 + 금 테두리 + 그늘
-    fl = scale_floor(1)
     for m in range(16): put(sheet, m, 2, water_bank(m, fl))
     # 벽 장식(스테인드글라스) → 금빛 룬 창: 채도 높은 칸을 밝기에 따라 금으로
     p = sheet.load(); q = Image.open(SRC).convert('RGBA').load()

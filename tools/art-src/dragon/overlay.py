@@ -30,10 +30,6 @@ def lava(seed):
 
 def corruption(seed):
     im = Image.new('RGBA', (16, 16)); p = im.load(); rnd = random.Random(seed)
-    # 바닥 전체에 옅은 검보라 막
-    for y in range(16):
-        for x in range(16):
-            p[x, y] = (40, 20, 52, 70)
     # 촉수 두세 가닥 (구불구불한 굵은 선, 가운데 밝은 보라 줄무늬)
     for k in range(3):
         x, y = rnd.uniform(0, 16), rnd.choice((0.0, 16.0)) if k % 2 else rnd.uniform(0, 16)
@@ -46,6 +42,14 @@ def corruption(seed):
                         d = math.hypot(xx + .5 - x, yy + .5 - y)
                         if d < w: p[xx, yy] = ((92, 52, 112, 235) if d < w * 0.45 else (34, 16, 44, 235))
             w = max(0.7, w - 0.02)
+    # 촉수 둘레에만 옅은 검보라 번짐 (칸 전체를 덮으면 네모가 드러나서 12-15에 바꿈)
+    solid = {(x, y) for y in range(16) for x in range(16) if p[x, y][3] > 200}
+    for y in range(16):
+        for x in range(16):
+            if (x, y) in solid: continue
+            d = min((abs(x - a) + abs(y - b) for a, b in solid), default=99)
+            if d <= 1: p[x, y] = (40, 20, 52, 110)
+            elif d <= 2: p[x, y] = (40, 20, 52, 55)
     # 눈 하나 (가끔)
     if seed % 2 == 0:
         cx, cy = rnd.randrange(4, 12), rnd.randrange(4, 12)
