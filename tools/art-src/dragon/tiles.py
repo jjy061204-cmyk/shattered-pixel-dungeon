@@ -159,39 +159,62 @@ def base_sheet(src):
         else:               out = smooth(out, 0.36, 1.0, box, Lmin=0.04, Lmax=0.70)
     return out
 
-def brick_floor(seed=0, layout='a', gold=False):
-    """12-15 4판 바닥: 원작 지옥 바닥처럼 돌을 이어 붙인 모양 — 크기가 조금씩 다른 직사각형 대리석 돌(7~9 x 5~6)을
-    엇갈려 깔고 연한 줄눈으로 이음. 16칸마다 이어지게 그림: 칸 가장자리에 걸친 돌은 늘 같은 빛깔이라 이웃 칸과 맞음.
-    layout 'a'·'b' 는 돌 배치가 다른 두 가지. gold=True 면 줄눈 몇 토막을 금 상감으로"""
+def hex_floor(src, col=0, seed=0):
+    """12-15 5판 바닥: 원작 지옥 바닥의 육각 판석 모양을 그대로 따르고, 줄눈은 짙게(너무 검지 않은 흑갈색),
+    판석마다 빛깔을 살짝 달리하고 위는 밝게·아래는 그늘지게 명암을 넣음.
+    원작 칸의 빛깔로 자리를 가름: 줄눈 / 판석 / 아래 그늘 줄 / 위 밝은 줄 / 붉은 균열(→ 금맥)"""
+    t = src.crop((col * 16, 0, col * 16 + 16, 16)).convert('RGBA'); q = t.load()
+    KIND = {(26, 17, 17): 'g', (46, 31, 31): 's', (57, 31, 31): 'd', (57, 41, 41): 'h'}
+    kind = {}
+    for y in range(16):
+        for x in range(16):
+            c = q[x, y][:3]
+            kind[(x, y)] = KIND.get(c, 'v')           # 'v' 붉은 균열
+    GROUT = (98, 86, 78)                               # 짙은 줄눈 (너무 검지 않게)
+    EDGE_D = (120, 107, 96)                            # 판석 아래 가장자리 그늘
+    EDGE_H = (160, 147, 131)                           # 판석 위 가장자리 밝음
     BASE = (142, 128, 113)
-    TONES = [(146, 132, 117), (139, 125, 111), (144, 130, 115), (137, 123, 109)]
-    GROUT = (88, 76, 70)                 # 짙은 줄눈 (원작 던전 바닥처럼 돌 사이가 어둡게)
-    if layout == 'a': rows = [(5, [0, 9]), (5, [4, 12]), (6, [0, 7])]
-    else:             rows = [(5, [2, 11]), (5, [6, 14]), (6, [3, 10])]   # 줄 높이는 'a'와 같게 (줄눈이 이어지게)
-    im = blank(); p = im.load(); rnd = random.Random(seed)
-    y0 = 0
-    for (h, joints) in rows:
-        js = sorted(joints)
-        for i, j0 in enumerate(js):
-            j1 = js[i + 1] if i + 1 < len(js) else js[0] + 16
-            tone = TONES[rnd.randrange(len(TONES))] if (j0 > 0 and j1 < 16) else BASE
-            for xx in range(j0, j1):
-                x = xx % 16
-                for dy in range(h):
-                    y = y0 + dy
-                    if dy == h - 1 or xx == j0:                 # 아래 줄눈·왼쪽 이음매
-                        c = GROUT
-                    else:
-                        d = 4 if dy == 0 else (-4 if dy == h - 2 else 0)
-                        if xx == j1 - 1: d = min(d, -2)            # 오른쪽 끝은 살짝 그늘
-                        if dy == 0 and xx == j0 + 1: d = 6         # 왼쪽 위 모서리 반짝
-                        c = tuple(max(0, min(255, v + d)) for v in tone)
-                    p[x, y] = c + (255,)
-        y0 += h
-    if gold:                                                     # 줄눈 몇 토막을 금 상감으로
-        for x in range(1, 9): p[x, 4] = (G3 if x % 2 else G4) + (255,)
-        for x in range(5, 12): p[x, 9] = (G3 if x % 2 else G4) + (255,)
-        for y in range(5, 9): p[12, y] = G3 + (255,)
+    TONES = [(147, 133, 118), (138, 124, 110), (144, 130, 116), (136, 122, 109)]
+    # 판석 덩어리 나누기 (칸 가장자리를 넘어 이어지는 판석은 같은 덩어리로 — 이웃 칸과 이어지게 BASE)
+    comp = {}; n = 0
+    for y in range(16):
+        for x in range(16):
+            if kind[(x, y)] not in 'sdh' or (x, y) in comp: continue
+            stack = [(x, y)]; comp[(x, y)] = n; cells = []; wraps = False
+            while stack:
+                cx, cy = stack.pop(); cells.append((cx, cy))
+                for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                    nx, ny = cx + dx, cy + dy
+                    if not (0 <= nx < 16 and 0 <= ny < 16): wraps = True; continue
+                    if kind[(nx, ny)] in 'sdh' and (nx, ny) not in comp:
+                        comp[(nx, ny)] = n; stack.append((nx, ny))
+            n += 1
+    rnd = random.Random(seed)
+    tone_of = {}
+    for (x, y), k in comp.items():
+        if k in tone_of: continue
+        cells = [c for c, kk in comp.items() if kk == k]
+        edge = any(c[0] in (0, 15) or c[1] in (0, 15) for c in cells)
+        tone_of[k] = BASE if edge else TONES[rnd.randrange(len(TONES))]
+    im = blank(); p = im.load()
+    for y in range(16):
+        for x in range(16):
+            k = kind[(x, y)]
+            if k == 'g': c = GROUT
+            elif k == 'v':
+                v = q[x, y][0] / 170
+                c = G4 if v > 0.75 else (G3 if v > 0.6 else G2)
+            else:
+                tone = tone_of[comp[(x, y)]]
+                if k == 'h': c = tuple(max(t_, e) for t_, e in zip(tone, EDGE_H)) if False else tuple((a_ + b_ * 2) // 3 for a_, b_ in zip(tone, EDGE_H))
+                elif k == 'd': c = tuple((a_ + b_ * 2) // 3 for a_, b_ in zip(tone, EDGE_D))
+                else:
+                    # 판석 안쪽 명암: 위쪽 두 줄은 조금 밝게, 아래쪽 두 줄은 조금 어둡게
+                    up = sum(1 for d in (1, 2) if kind.get((x, (y - d) % 16)) in 'sdh')
+                    dn = sum(1 for d in (1, 2) if kind.get((x, (y + d) % 16)) in 'sdh')
+                    dlt = 4 if up < 2 else (-4 if dn < 2 else 0)
+                    c = tuple(max(0, min(255, v_ + dlt)) for v_ in tone)
+            p[x, y] = c + (255,)
     return im
 
 def floor_tile(sheet, col=0):
@@ -227,10 +250,10 @@ def deco_on(base, deco, seed=0):
 def build():
     src = Image.open(SRC).convert('RGBA')
     sheet = base_sheet(src)
-    # 바닥 무늬: 연한 줄눈으로 이은 직사각형 대리석 벽돌 (12-15 4판, 빛깔은 2판 그대로)
-    fl = brick_floor(1); fl_alt = brick_floor(5, 'b')
-    put(sheet, 0, 0, fl); put(sheet, 1, 0, brick_floor(2, gold=True)); put(sheet, 6, 0, fl_alt)
-    # 바닥: FLOOR 0·ALT 6 대리석 벽돌, DECO 1 금 상감 줄눈, EMBERS 3·9 → 판석 위 금빛 불씨
+    # 바닥 무늬: 원작 지옥의 육각 판석 + 짙은 줄눈 + 판석마다 명암 (12-15 5판, 빛깔은 2판 그대로)
+    fl = hex_floor(src, 0, 1); fl_alt = hex_floor(src, 6, 5)
+    put(sheet, 0, 0, fl); put(sheet, 1, 0, hex_floor(src, 1, 2)); put(sheet, 6, 0, fl_alt)
+    # 바닥: FLOOR 0·ALT 6 육각 판석, DECO 1 금맥 판석, EMBERS 3·9 → 판석 위 금빛 불씨
     # GRASS 2·8 → 금빛 풀, FLOOR_SP 4·ALT_SP 10 → 금 상감 판석, ALT 7 → 금 룬 조각, ALT_2 12 → 용의 뼈 조각
     put(sheet, 2, 0, deco_on(fl, 'grass', 3)); put(sheet, 8, 0, deco_on(fl_alt, 'grass', 7))
     put(sheet, 4, 0, gold_floor()); put(sheet, 10, 0, gold_floor(True))
