@@ -676,6 +676,8 @@ public class Hero extends Char {
 		}
 		//모드: 도박사의 아르카나 버프
 		evasion *= com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ArcanaBuff.evasionMult( this );
+		//모드: 공포 영화의 여운
+		evasion *= com.shatteredpixel.shatteredpixeldungeon.actors.buffs.MovieAfterglow.evasionMult( this );
 		
 		if (paralysed > 0) {
 			evasion /= 2;
@@ -786,6 +788,8 @@ public class Hero extends Char {
 
 		//모드: 도박사의 아르카나 버프
 		dmg = Math.round( dmg * com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ArcanaBuff.damageMult( this ) );
+		//모드: 액션 영화의 여운
+		dmg = Math.round( dmg * com.shatteredpixel.shatteredpixeldungeon.actors.buffs.MovieAfterglow.damageMult( this ) );
 
 		if (dmg < 0) dmg = 0;
 		return dmg;

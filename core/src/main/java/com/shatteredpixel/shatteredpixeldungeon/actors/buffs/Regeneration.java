@@ -95,6 +95,9 @@ public class Regeneration extends Buff {
 				//모드: 진조 흡혈귀의 '불사의 육체' - 자연 재생 +25/50/75%
 				delay /= 1f + 0.25f * Dungeon.hero.pointsInTalent(com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent.UNDYING_FLESH);
 
+				//모드: 코미디 영화의 여운 - 자연 회복 +50%
+				delay /= MovieAfterglow.regenMult( target );
+
 				partialRegen += 1f / delay;
 
 				if (partialRegen >= 1) {

@@ -38,6 +38,7 @@ import java.util.ArrayList;
 // 1 코미디: 체력 30% 회복
 // 2 공포: 경험치 조금
 // 3 SF: 마법 막대 충전 (20턴)
+//그리고 장르마다 '~의 여운' 버프(MovieAfterglow)가 붙음
 public class MovieTicket extends Item {
 
 	public static final String AC_WATCH = "WATCH";
@@ -91,6 +92,8 @@ public class MovieTicket extends Item {
 				Buff.affect( hero, Recharging.class, 20f );
 				break;
 		}
+		//영화의 여운 (도시를 나온 뒤 300턴, 한 번에 하나)
+		com.shatteredpixel.shatteredpixeldungeon.actors.buffs.MovieAfterglow.watched( hero, genre );
 		hero.spendAndNext( TIME_TO_WATCH );
 
 		Game.runOnRenderThread( new Callback() {

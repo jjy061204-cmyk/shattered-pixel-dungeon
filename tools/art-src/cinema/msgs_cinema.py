@@ -184,30 +184,52 @@ p(I + 'hotdog.eat_msg', '톡 터지는 소시지가 든든하다!', 'The snappy 
 p(I + 'hotdog.discover_hint', HINT_KO, HINT_EN)
 p(I + 'movieticket.name', '영화 관람권', 'movie ticket')
 p(I + 'movieticket.ac_watch', '관람', 'WATCH')
-p(I + 'movieticket.desc', '현대 도시 영화관 "미러 시네마"의 관람권입니다. 좌석은 자유석입니다.\n\n_상영관 안에서_ 쓰면 영화 한 편을 봅니다(10턴). 오늘 상영작 넷 중 무엇을 볼지는 들어가 봐야 압니다.\n- 액션: 방어막(최대 체력의 1/4)과 축복\n- 코미디: 체력 30% 회복\n- 공포: 경험치\n- SF: 20턴 동안 마법 막대 충전',
-  'A ticket for "Mirror Cinema" in the modern city. Open seating.\n\nUse it _inside the screening hall_ to watch a film (10 turns). Which of today\'s four films you get is a surprise.\n- Action: a barrier (1/4 of max HP) and bless\n- Comedy: restores 30% HP\n- Horror: experience\n- Sci-fi: wand recharging for 20 turns')
+p(I + 'movieticket.desc', '현대 도시 영화관 "미러 시네마"의 관람권입니다. 좌석은 자유석입니다.\n\n_상영관 안에서_ 쓰면 영화 한 편을 봅니다(10턴). 오늘 상영작 넷 중 무엇을 볼지는 들어가 봐야 압니다.\n- 액션: 방어막(최대 체력의 1/4)과 축복\n- 코미디: 체력 30% 회복\n- 공포: 경험치\n- SF: 20턴 동안 마법 막대 충전\n\n본 영화의 _여운_이 도시를 나간 뒤 _300턴_ 동안 남습니다(여운은 하나만, 새 영화를 보면 바뀜).\n- 액션: 물리 피해 +10%\n- 코미디: 자연 회복 +50%\n- 공포: 회피 +20%\n- SF: 마법 막대 충전 +25%',
+  'A ticket for "Mirror Cinema" in the modern city. Open seating.\n\nUse it _inside the screening hall_ to watch a film (10 turns). Which of today\'s four films you get is a surprise.\n- Action: a barrier (1/4 of max HP) and bless\n- Comedy: restores 30% HP\n- Horror: experience\n- Sci-fi: wand recharging for 20 turns\n\nThe film\'s _afterglow_ then lasts _300 turns_ after you leave the city (only one at a time; a new film replaces it).\n- Action: +10% physical damage\n- Comedy: +50% natural regeneration\n- Horror: +20% evasion\n- Sci-fi: +25% wand recharge')
 p(I + 'movieticket.not_here', '영화관 상영관 안에서만 쓸 수 있다.', 'You can only use this inside the cinema screening hall.')
 p(I + 'movieticket.discover_hint', '이 아이템은 현대 세계의 영화관 매표소에서 살 수 있습니다.', 'This item can be bought at the cinema ticket counter in the modern world.')
 FILMS = [
     ('액션 「강철 심장 7」', 'Action: "Heart of Steel 7"',
      '폭발, 추격, 또 폭발. 주인공은 백 번 쓰러지고 백한 번 일어난다. 상영관을 나서는 발걸음이 단단하다.',
      'Explosions, chases, more explosions. The hero falls a hundred times and rises a hundred and one. You leave with a firmer step.',
-     '방어막을 얻고 축복받았다.', 'You gain a barrier and are blessed.'),
+     '방어막을 얻고 축복받았다. 도시를 나가면 300턴 동안 「강철 심장 7」의 여운이 남는다.', 'You gain a barrier and are blessed. The afterglow lingers for 300 turns after you leave the city.'),
     ('코미디 「우리 집 고양이는 마왕」', 'Comedy: "My Cat Is the Demon Lord"',
      '세계 정복을 꿈꾸는 고양이가 매번 캣타워에서 떨어진다. 배가 아플 만큼 웃었다.',
      'A cat who dreams of world domination keeps falling off its cat tower. You laugh until your stomach hurts.',
-     '웃다 보니 몸이 가벼워졌다. (체력 30% 회복)', 'Laughter lightens your body. (30% HP restored)'),
+     '웃다 보니 몸이 가벼워졌다. (체력 30% 회복) 도시를 나가면 300턴 동안 「우리 집 고양이는 마왕」의 여운이 남는다.', 'Laughter lightens your body. (30% HP restored) The afterglow lingers for 300 turns after you leave the city.'),
     ('공포 「지하 26층」', 'Horror: "Floor 26"',
      '끝없이 내려가는 계단, 깨진 거울, 뒤에서 들리는 발소리... 던전보다 무섭다. 그래도 많은 걸 배웠다.',
      'Endless stairs going down, broken mirrors, footsteps behind you... scarier than the dungeon. But you learned a lot.',
-     '경험을 얻었다.', 'You gain experience.'),
+     '경험을 얻었다. 도시를 나가면 300턴 동안 「지하 26층」의 여운이 남는다.', 'You gain experience. The afterglow lingers for 300 turns after you leave the city.'),
     ('SF 「별의 정원사」', 'Sci-fi: "Gardener of Stars"',
      '고리 행성 사이를 떠도는 정원사가 별에 물을 준다. 마법 막대가 스크린 빛을 받아 은은하게 웅웅거린다.',
      'A gardener drifting between ringed planets waters the stars. Your wands hum softly in the screen light.',
-     '20턴 동안 마법 막대가 빠르게 충전된다.', 'Your wands recharge quickly for 20 turns.'),
+     '20턴 동안 마법 막대가 빠르게 충전된다. 도시를 나가면 300턴 동안 「별의 정원사」의 여운이 남는다.', 'Your wands recharge quickly for 20 turns. The afterglow lingers for 300 turns after you leave the city.'),
 ]
 for i, (tk, te, sk, se, ek, ee) in enumerate(FILMS):
     p(I + 'movieticket.title_%d' % i, tk, te); p(I + 'movieticket.story_%d' % i, sk, se); p(I + 'movieticket.effect_%d' % i, ek, ee)
+
+
+# ---------------- 영화의 여운 (버프) ----------------
+B = 'actors.buffs.movieafterglow.'
+AG = [
+    ('「강철 심장 7」의 여운', 'Afterglow of "Heart of Steel 7"',
+     '쓰러져도 다시 일어서던 주인공이 아직 눈앞에 선합니다. 주먹에 힘이 들어갑니다.\n\n주는 물리 피해가 _10%_ 늘어납니다.',
+     'The hero who kept getting back up is still vivid in your mind. Your grip tightens.\n\nPhysical damage you deal is increased by _10%_.'),
+    ('「우리 집 고양이는 마왕」의 여운', 'Afterglow of "My Cat Is the Demon Lord"',
+     '캣타워에서 떨어지던 마왕 고양이가 떠올라 자꾸 웃음이 납니다. 마음이 가벼우니 몸도 가볍습니다.\n\n자연 회복이 _50%_ 빨라집니다.',
+     'You keep giggling at the memory of the demon lord cat falling off its tower. A light heart makes a light body.\n\nNatural regeneration is _50%_ faster.'),
+    ('「지하 26층」의 여운', 'Afterglow of "Floor 26"',
+     '뒤에서 들리던 발소리가 아직 귓가에 맴돕니다. 작은 기척에도 몸이 먼저 반응합니다.\n\n회피가 _20%_ 늘어납니다.',
+     'Those footsteps behind you still echo in your ears. Your body reacts to the slightest sound.\n\nEvasion is increased by _20%_.'),
+    ('「별의 정원사」의 여운', 'Afterglow of "Gardener of Stars"',
+     '별에 물을 주던 정원사의 손길이 떠오릅니다. 마법 막대들이 아직 은은하게 웅웅거립니다.\n\n마법 막대가 _25%_ 빨리 충전됩니다.',
+     'You remember the gardener watering the stars. Your wands still hum softly.\n\nWands recharge _25%_ faster.'),
+]
+for i, (nk, ne, dk, de) in enumerate(AG):
+    p(B + 'name_%d' % i, nk, ne); p(B + 'desc_%d' % i, dk, de)
+p(B + 'paused', '도시 안에서는 여운이 줄지 않습니다. 도시를 나가면 %d턴 동안 이어집니다.', 'The afterglow does not fade inside the city. It lasts %d turns after you leave.')
+p(B + 'left', '여운이 %d턴 남았습니다. 다른 영화를 보면 그 영화의 여운으로 바뀝니다.', 'The afterglow lasts %d more turns. Watching another film replaces it.')
 
 def split(d, prefix):
     return {k: v for k, v in d.items() if k.startswith(prefix)}
