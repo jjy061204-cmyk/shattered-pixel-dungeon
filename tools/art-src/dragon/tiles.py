@@ -217,6 +217,47 @@ def hex_floor(src, col=0, seed=0):
             p[x, y] = c + (255,)
     return im
 
+def brick_floor(seed=0, layout='a', gold=False):
+    """12-15 6판 바닥: 직사각형 대리석 돌(7~9 x 5~6)을 엇갈려 깔고, 짙되 너무 검지 않은 줄눈으로 이음.
+    돌마다 명암 — 위·왼 가장자리는 빛을 받아 밝고 아래·오른 가장자리는 그늘, 안쪽에 아주 옅은 돌결 점.
+    16칸마다 이어지게: 칸 가장자리에 걸친 돌은 늘 같은 빛깔이라 이웃 칸과 맞음.
+    layout 'a'·'b' 는 돌 배치가 다른 두 가지(줄 높이는 같음). gold=True 면 줄눈 몇 토막을 금 상감으로"""
+    BASE = (142, 128, 113)
+    TONES = [(147, 133, 118), (139, 125, 111), (144, 130, 116), (136, 122, 109)]
+    GROUT = (104, 92, 83)                # 줄눈: 돌보다 짙되 너무 검지 않게
+    if layout == 'a': rows = [(5, [0, 9]), (5, [4, 12]), (6, [0, 7])]
+    else:             rows = [(5, [2, 11]), (5, [6, 14]), (6, [3, 10])]
+    im = blank(); p = im.load(); rnd = random.Random(seed)
+    y0 = 0
+    for (h, joints) in rows:
+        js = sorted(joints)
+        for i, j0 in enumerate(js):
+            j1 = js[i + 1] if i + 1 < len(js) else js[0] + 16
+            tone = TONES[rnd.randrange(len(TONES))] if (j0 > 0 and j1 < 16) else BASE
+            for xx in range(j0, j1):
+                x = xx % 16
+                for dy in range(h):
+                    y = y0 + dy
+                    if dy == h - 1 or xx == j0:                 # 아래 줄눈·왼쪽 이음매
+                        c = GROUT
+                    else:
+                        d = 0
+                        if dy == 0: d += 8                       # 윗줄 빛
+                        if xx == j0 + 1: d += 4                  # 왼줄 빛
+                        if dy == h - 2: d -= 9                   # 아랫줄 그늘
+                        if xx == j1 - 1: d -= 5                  # 오른줄 그늘
+                        if dy == 0 and xx == j0 + 1: d = 12      # 왼쪽 위 모서리
+                        if dy == h - 2 and xx == j1 - 1: d = -13 # 오른쪽 아래 모서리
+                        if d == 0 and (x * 5 + y * 3 + seed) % 7 == 0: d = -3   # 옅은 돌결
+                        c = tuple(max(0, min(255, v + d)) for v in tone)
+                    p[x, y] = c + (255,)
+        y0 += h
+    if gold:                                                     # 줄눈 몇 토막을 금 상감으로
+        for x in range(1, 9): p[x, 4] = (G3 if x % 2 else G4) + (255,)
+        for x in range(5, 12): p[x, 9] = (G3 if x % 2 else G4) + (255,)
+        for y in range(5, 9): p[12, y] = G3 + (255,)
+    return im
+
 def floor_tile(sheet, col=0):
     return sheet.crop((col * 16, 0, col * 16 + 16, 16))
 
@@ -250,10 +291,11 @@ def deco_on(base, deco, seed=0):
 def build():
     src = Image.open(SRC).convert('RGBA')
     sheet = base_sheet(src)
-    # 바닥 무늬: 원작 지옥의 육각 판석 + 짙은 줄눈 + 판석마다 명암 (12-15 5판, 빛깔은 2판 그대로)
-    fl = hex_floor(src, 0, 1); fl_alt = hex_floor(src, 6, 5)
-    put(sheet, 0, 0, fl); put(sheet, 1, 0, hex_floor(src, 1, 2)); put(sheet, 6, 0, fl_alt)
-    # 바닥: FLOOR 0·ALT 6 육각 판석, DECO 1 금맥 판석, EMBERS 3·9 → 판석 위 금빛 불씨
+    # 바닥 무늬: 직사각형 대리석 돌 + 짙되 너무 검지 않은 줄눈 + 돌마다 명암 (12-15 6판, 빛깔은 2판 그대로)
+    # (5판 육각 판석 hex_floor 는 남겨 두지만 쓰지 않음)
+    fl = brick_floor(1); fl_alt = brick_floor(5, 'b')
+    put(sheet, 0, 0, fl); put(sheet, 1, 0, brick_floor(2, gold=True)); put(sheet, 6, 0, fl_alt)
+    # 바닥: FLOOR 0·ALT 6 대리석 돌, DECO 1 금 상감 줄눈, EMBERS 3·9 → 판석 위 금빛 불씨
     # GRASS 2·8 → 금빛 풀, FLOOR_SP 4·ALT_SP 10 → 금 상감 판석, ALT 7 → 금 룬 조각, ALT_2 12 → 용의 뼈 조각
     put(sheet, 2, 0, deco_on(fl, 'grass', 3)); put(sheet, 8, 0, deco_on(fl_alt, 'grass', 7))
     put(sheet, 4, 0, gold_floor()); put(sheet, 10, 0, gold_floor(True))
