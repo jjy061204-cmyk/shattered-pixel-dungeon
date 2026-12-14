@@ -15,6 +15,7 @@ LAY = [
     "#..LLL...ccc.#",
     "#.g....s..ww.#",
     "#....h....ww.#",
+    "#.........w..#",
     "##############",
 ]
 W, H = len(LAY[0]), len(LAY)
@@ -37,9 +38,15 @@ for y in range(H):
         if ch == 'g': im.alpha_composite(t(2, 0), (X, Y))
         if ch == 's': im.alpha_composite(t(4, 0), (X, Y))
         if ch == '+': im.alpha_composite(t(0, 7), (X, Y))
-        if ch == 'L': im.alpha_composite(t((x + y) % 4, 0, O), (X, Y))
+        if ch == 'L':
+            im.alpha_composite(t((x + y) % 4, 0, O), (X, Y))
+            m = sum(b for b, (dx, dy) in ((1, (0, -1)), (2, (1, 0)), (4, (0, 1)), (8, (-1, 0))) if at(x + dx, y + dy) != 'L')
+            if m: im.alpha_composite(t(m, 1, O), (X, Y))
         if ch == 'c': im.alpha_composite(t(4 + (x + y) % 4, 0, O), (X, Y))
-        if ch == 'w': im.alpha_composite(WAT.crop(((x % 2) * 16, (y % 2) * 16, (x % 2) * 16 + 16, (y % 2) * 16 + 16)), (X, Y))
+        if ch == 'w':
+            im.alpha_composite(WAT.crop(((x % 2) * 16, (y % 2) * 16, (x % 2) * 16 + 16, (y % 2) * 16 + 16)), (X, Y))
+            m = sum(b for b, (dx, dy) in ((1, (0, -1)), (2, (1, 0)), (4, (0, 1)), (8, (-1, 0))) if at(x + dx, y + dy) not in 'w#M')
+            im.alpha_composite(t(m, 2), (X, Y))
         if ch == 'h':
             im.alpha_composite(t(10, 7), (X, Y)); im.alpha_composite(t(10, 14), (X, Y - 16))
 S = A + 'sprites/'

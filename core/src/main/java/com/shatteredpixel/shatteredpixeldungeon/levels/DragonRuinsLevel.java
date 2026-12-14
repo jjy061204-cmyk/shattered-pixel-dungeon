@@ -288,6 +288,15 @@ public class DragonRuinsLevel extends HallsLevel {
 		DragonMurals mu = new DragonMurals();
 		mu.setRect( 0, 0, width(), height() );
 		customTiles.add( mu );
+		addLavaRim();
+	}
+
+	//용암 테두리 (12-15): 예전 저장에도 붙음
+	private void addLavaRim(){
+		for (CustomTilemap c : customTiles) if (c instanceof DragonLavaRim) return;
+		DragonLavaRim rim = new DragonLavaRim();
+		rim.setRect( 0, 0, width(), height() );
+		customTiles.add( rim );
 	}
 
 	// ==================== 용암에 빠짐 ====================
@@ -483,6 +492,41 @@ public class DragonRuinsLevel extends HallsLevel {
 		}
 	}
 
+	//용암 테두리 (16~31번 그림): 용암이 아닌 이웃 쪽에 식은 껍질과 달아오른 금빛 줄
+	public static class DragonLavaRim extends CustomTilemap {
+		{
+			texture = Assets.Environment.DRAGON_NEST_OVERLAY;
+		}
+
+		@Override
+		public Tilemap create() {
+			Tilemap v = super.create();
+			int[] data = new int[tileW * tileH];
+			Arrays.fill( data, -1 );
+			Level l = Dungeon.level;
+			if (l instanceof DragonRuinsLevel && ((DragonRuinsLevel) l).lava != null){
+				boolean[] lava = ((DragonRuinsLevel) l).lava;
+				int w = l.width();
+				for (int i = 0; i < data.length && i < l.length(); i++){
+					if (!lava[i]) continue;
+					int x = i % w, y = i / w, m = 0;
+					if (y == 0        || !lava[i - w]) m |= 1;
+					if (x == w - 1    || !lava[i + 1]) m |= 2;
+					if (i + w >= l.length() || !lava[i + w]) m |= 4;
+					if (x == 0        || !lava[i - 1]) m |= 8;
+					if (m != 0) data[i] = 16 + m;
+				}
+			}
+			v.map( data, tileW );
+			return v;
+		}
+
+		@Override
+		public Image image( int tileX, int tileY ) {
+			return null;
+		}
+	}
+
 	//벽화 (벽 앞면 위, 8~11번 그림): 살펴보면 이야기
 	public static class DragonMurals extends CustomTilemap {
 		{
@@ -558,5 +602,6 @@ public class DragonRuinsLevel extends HallsLevel {
 		corrupt = bundle.contains( CORRUPT ) ? bundle.getBooleanArray( CORRUPT ) : new boolean[length()];
 		muralCells = bundle.contains( MURAL_CELLS ) ? bundle.getIntArray( MURAL_CELLS ) : new int[0];
 		muralIds = bundle.contains( MURAL_IDS ) ? bundle.getIntArray( MURAL_IDS ) : new int[0];
+		addLavaRim();
 	}
 }

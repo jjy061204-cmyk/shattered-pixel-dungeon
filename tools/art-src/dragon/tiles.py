@@ -124,6 +124,27 @@ def ash_heap(seed):
             q[x, y] = rnd.choice((G5, G4, (240, 140, 60))) + (255,)
     return out
 
+def water_bank(mask, floor):
+    """물가 테두리 (원작 WATER 16칸: +1 위, +2 오른쪽, +4 아래, +8 왼쪽이 땅)
+    땅 쪽부터: 비늘 바닥 → 금 테두리 돌(밝은 윗면) → 물에 드리운 그늘 (반투명)"""
+    from overlay import edge_depth
+    im = Image.new('RGBA', (16, 16)); p = im.load(); f = floor.load()
+    for y in range(16):
+        for x in range(16):
+            best = None; top = False
+            for side, bit in (('n', 1), ('e', 2), ('s', 4), ('w', 8)):
+                if not mask & bit: continue
+                t, d = {'n': (x, y), 's': (x, 15 - y), 'w': (y, x), 'e': (y, 15 - x)}[side]
+                r = d - edge_depth(side, t, 3)
+                if best is None or r < best: best = r; top = side == 'n'
+            if best is None: continue
+            if best < -1: p[x, y] = f[x, y]
+            elif best == -1: p[x, y] = (G5 if (x + y) % 5 else G6) + (255,)
+            elif best == 0: p[x, y] = G2 + (255,)                       # 테두리 돌 옆면
+            elif best == 1: p[x, y] = (96, 62, 30, 130 if top else 90)  # 물에 드리운 그늘
+            elif best == 2 and top: p[x, y] = (96, 62, 30, 50)
+    return im
+
 def build():
     src = Image.open(SRC).convert('RGBA')
     sheet = recolor(src)
@@ -145,6 +166,9 @@ def build():
         put(sheet, col, 7, a.crop((0, 6, 16, 22)))
         top = Image.new('RGBA', (16, 16)); top.alpha_composite(a.crop((0, 0, 16, 6)), (0, 10))
         put(sheet, col, 14, top)
+    # 물가 테두리 (3줄 0~15칸): 원작의 어두운 바위 물가 대신 비늘 바닥 + 금 테두리 + 그늘
+    fl = scale_floor(1)
+    for m in range(16): put(sheet, m, 2, water_bank(m, fl))
     # 벽 장식(스테인드글라스) → 금빛 룬 창: 채도 높은 칸을 밝기에 따라 금으로
     p = sheet.load(); q = Image.open(SRC).convert('RGBA').load()
     import colorsys

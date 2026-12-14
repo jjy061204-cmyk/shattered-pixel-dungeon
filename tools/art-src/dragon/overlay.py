@@ -1,6 +1,7 @@
 # 고룡의 둥지 덧그림 (custom_tiles/dragon_nest.png, 256x32)
 #  0~3 용암 수로 (붉은 주황 녹은 돌, 검붉은 결 — 12-15 물과 확실히 구분되게)   4~7 요그의 타락 (검보라 촉수가 바닥을 뒤덮음, 반투명)
-#  8~11 벽화 (흰 벽면 위 금선 그림: 맹약·잠·봉인·타락)   물은 water_dragon_nest.png 32x32 청록 성수 샘
+#  8~11 벽화 (흰 벽면 위 금선 그림: 맹약·잠·봉인·타락)   물은 water_dragon_nest.png 32x32 금빛 샘
+#  16~31 용암 테두리 16가지 (16 + 용암이 아닌 이웃: 1 위·2 오른쪽·4 아래·8 왼쪽)
 import sys, math, random
 sys.path.insert(0, '/home/claude/shattered-pixel-dungeon/tools/art-src/dragon')
 from PIL import Image
@@ -122,17 +123,43 @@ def mural(i):
     return im
 
 def water():
-    """맑은 성수 샘 (32x32 이어 붙는 무늬): 용암과 헷갈리지 않게 차가운 물빛 — 청록 물결, 흰 반짝임, 가끔 금빛 윤슬"""
+    """금빛이 비치는 맑은 샘물 (32x32 이어 붙는 무늬): 밝은 크림 바탕에 금빛 물결 줄"""
     im = Image.new('RGBA', (32, 32)); p = im.load()
     for y in range(32):
         for x in range(32):
             v = math.sin(x * math.pi / 16 + math.sin(y * math.pi / 16) * 1.5) * 0.6 + math.sin(y * math.pi / 8 + x * math.pi / 16) * 0.5
-            c = (196, 240, 236) if v > 0.85 else (122, 204, 210) if v > 0.15 else (84, 170, 190) if v > -0.55 else (62, 138, 168)
+            c = (236, 220, 170) if v > 0.8 else (220, 200, 146) if v > 0.1 else (204, 182, 128) if v > -0.6 else (190, 166, 112)
             p[x, y] = c + (255,)
-    for (x, y) in ((5, 7), (21, 3), (13, 20), (28, 25), (3, 28)):
-        p[x, y] = (255, 255, 250, 255)
-    for (x, y) in ((17, 12), (9, 15)):
-        p[x, y] = (255, 226, 130, 255); p[x + 1, y] = (240, 200, 110, 255)
+    return im
+
+def edge_depth(side, t, base=2):
+    """가장자리 띠 두께: 칸 끝(t=0,15)에서는 base로 모여 이웃 칸과 이어지고, 가운데는 물결"""
+    k = {'n': 0.0, 'e': 1.7, 's': 3.1, 'w': 4.6}[side]
+    mid = math.sin(t * math.pi / 15)          # 0 → 1 → 0
+    return base + round(mid * (0.8 + 0.9 * math.sin(t * 0.9 + k)))
+
+def lava_rim(mask):
+    """용암 테두리 (mask: 1 위, 2 오른쪽, 4 아래, 8 왼쪽이 용암이 아님)
+    바깥부터: 검붉게 식은 껍질 → 달아오른 금빛 줄 → 주황 번짐 (반투명)"""
+    im = Image.new('RGBA', (16, 16)); p = im.load()
+    sides = [('n', 1), ('e', 2), ('s', 4), ('w', 8)]
+    for y in range(16):
+        for x in range(16):
+            best = None
+            for side, bit in sides:
+                if not mask & bit: continue
+                t, d = {'n': (x, y), 's': (x, 15 - y), 'w': (y, x), 'e': (y, 15 - x)}[side]
+                dep = edge_depth(side, t)
+                r = d - dep          # 음수면 껍질 안
+                if best is None or r < best: best = r
+            if best is None: continue
+            if best < -1: c = (64, 30, 26, 255)
+            elif best < 0: c = (104, 44, 30, 255)
+            elif best == 0: c = (255, 222, 130, 255)
+            elif best == 1: c = (255, 176, 70, 200)
+            elif best == 2: c = (255, 150, 60, 90)
+            else: continue
+            p[x, y] = c
     return im
 
 if __name__ == '__main__':
@@ -140,6 +167,7 @@ if __name__ == '__main__':
     for i in range(4): sheet.alpha_composite(lava(i + 1), (i * 16, 0))
     for i in range(4): sheet.alpha_composite(corruption(i + 10), ((4 + i) * 16, 0))
     for i in range(4): sheet.alpha_composite(mural(i), ((8 + i) * 16, 0))
+    for m in range(16): sheet.alpha_composite(lava_rim(m), (m * 16, 16))
     sheet.save(ENV + 'custom_tiles/dragon_nest.png')
     water().save(ENV + 'water_dragon_nest.png')
     if len(sys.argv) > 1:
