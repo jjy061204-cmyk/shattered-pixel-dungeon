@@ -56,7 +56,9 @@ public class Regeneration extends Buff {
 				Buff.affect(Dungeon.hero, ChaoticCenser.CenserGasTracker.class);
 			}
 
-			if (regenOn() && target.HP < regencap() && !((Hero)target).isStarving()) {
+			//모드: 고룡의 둥지 '요그의 타락' 위에서는 자연 회복이 멈춤
+			if (regenOn() && target.HP < regencap() && !((Hero)target).isStarving()
+					&& !com.shatteredpixel.shatteredpixeldungeon.levels.DragonRuinsLevel.isCorrupt( target.pos )) {
 				boolean chaliceCursed = false;
 				int chaliceLevel = -1;
 				if (target.buff(MagicImmune.class) == null) {

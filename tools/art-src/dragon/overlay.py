@@ -1,0 +1,142 @@
+# 고룡의 둥지 덧그림 (custom_tiles/dragon_nest.png, 256x32)
+#  0~3 용암 수로 (금빛 녹은 돌, 검게 굳은 껍질 조각)   4~7 요그의 타락 (검보라 촉수가 바닥을 뒤덮음, 반투명)
+#  8~11 벽화 (흰 벽면 위 금선 그림: 맹약·잠·봉인·타락)   12~13 금빛 물 (water 대신 쓰는 32x32 는 따로)
+import sys, math, random
+sys.path.insert(0, '/home/claude/shattered-pixel-dungeon/tools/art-src/dragon')
+from PIL import Image
+from recolor import GOLD, MARBLE
+
+ENV = '/home/claude/shattered-pixel-dungeon/core/src/main/assets/environment/'
+
+def lava(seed):
+    """금빛 용암: 부드러운 물결 띠 (밝은 금 → 주황), 굳은 껍질은 작은 조각 하나만"""
+    im = Image.new('RGBA', (16, 16)); p = im.load(); rnd = random.Random(seed)
+    for y in range(16):
+        for x in range(16):
+            # 16칸마다 이어지게 2π 주기
+            v = math.sin((x + y) * math.pi / 8) * 0.7 + math.sin((2 * x - y) * math.pi / 8 + 1.0) * 0.45 + math.sin((x - 3 * y) * math.pi / 8 + 2.0) * 0.25
+            if v > 0.95: c = (255, 240, 170)
+            elif v > 0.35: c = (252, 204, 96)
+            elif v > -0.4: c = (240, 160, 64)
+            else: c = (214, 112, 44)
+            p[x, y] = c + (255,)
+    cx, cy = rnd.uniform(4, 12), rnd.uniform(4, 12)
+    for (dx, dy) in ((0, 0), (1, 0), (0, 1)):
+        p[int(cx) + dx, int(cy) + dy] = (120, 62, 36, 255)
+    p[int(cx) + 1, int(cy) + 1] = (168, 90, 44, 255)
+    return im
+
+def corruption(seed):
+    im = Image.new('RGBA', (16, 16)); p = im.load(); rnd = random.Random(seed)
+    # 바닥 전체에 옅은 검보라 막
+    for y in range(16):
+        for x in range(16):
+            p[x, y] = (40, 20, 52, 70)
+    # 촉수 두세 가닥 (구불구불한 굵은 선, 가운데 밝은 보라 줄무늬)
+    for k in range(3):
+        x, y = rnd.uniform(0, 16), rnd.choice((0.0, 16.0)) if k % 2 else rnd.uniform(0, 16)
+        ang = rnd.uniform(0, 6.28); w = rnd.uniform(1.2, 2.0)
+        for step in range(40):
+            ang += rnd.uniform(-0.5, 0.5); x += math.cos(ang) * 0.6; y += math.sin(ang) * 0.6
+            for yy in range(int(y - 2), int(y + 3)):
+                for xx in range(int(x - 2), int(x + 3)):
+                    if 0 <= xx < 16 and 0 <= yy < 16:
+                        d = math.hypot(xx + .5 - x, yy + .5 - y)
+                        if d < w: p[xx, yy] = ((92, 52, 112, 235) if d < w * 0.45 else (34, 16, 44, 235))
+            w = max(0.7, w - 0.02)
+    # 눈 하나 (가끔)
+    if seed % 2 == 0:
+        cx, cy = rnd.randrange(4, 12), rnd.randrange(4, 12)
+        for (dx, dy) in ((0, 0), (1, 0), (0, 1), (1, 1)): p[cx + dx, cy + dy] = (30, 10, 30, 255)
+        p[cx, cy] = (214, 60, 80, 255)
+    return im
+
+MURAL = [
+    # 0 맹약: 왕(작은 사람)이 검을 들고 고룡 머리 앞에
+    ["................",
+     "..GGGGGGGGGGGG..",
+     ".G............G.",
+     ".G.......gg...G.",
+     ".G......gggg..G.",
+     ".G..k....gg.g.G.",
+     ".G..k...gggggg..",
+     ".G.ppp...gggg.G.",
+     ".G..p.....gg..G.",
+     ".G.p.p........G.",
+     ".G............G.",
+     "..GGGGGGGGGGGG..",
+     "................"],
+    # 1 잠: 몸을 말고 잠든 고룡
+    ["................",
+     "..GGGGGGGGGGGG..",
+     ".G............G.",
+     ".G...gggggg...G.",
+     ".G..g......g..G.",
+     ".G.g..gggg..g.G.",
+     ".G.g.g.oo.g.g.G.",
+     ".G..g.gggg.g..G.",
+     ".G...g....g...G.",
+     ".G....gggg....G.",
+     ".G............G.",
+     "..GGGGGGGGGGGG..",
+     "................"],
+    # 2 봉인: 문과 검, 룬 원
+    ["................",
+     "..GGGGGGGGGGGG..",
+     ".G.....gggg...G.",
+     ".G....g....g..G.",
+     ".G...g..k...g.G.",
+     ".G...g..k...g.G.",
+     ".G...g.kkk..g.G.",
+     ".G...g..k...g.G.",
+     ".G....g....g..G.",
+     ".G.....gggg...G.",
+     ".G............G.",
+     "..GGGGGGGGGGGG..",
+     "................"],
+    # 3 타락: 고룡 머리에 박힌 눈, 검은 촉수
+    ["................",
+     "..GGGGGGGGGGGG..",
+     ".G............G.",
+     ".G...gggg.....G.",
+     ".G..gggggg.v..G.",
+     ".G..gg.e.g.v..G.",
+     ".G..gggggg..v.G.",
+     ".G...gggg..v..G.",
+     ".G.v.....v.v..G.",
+     ".G..v.v.v.....G.",
+     ".G............G.",
+     "..GGGGGGGGGGGG..",
+     "................"],
+]
+def mural(i):
+    face = Image.open(ENV + 'tiles_dragon_nest.png').convert('RGBA').crop((0, 5 * 16, 16, 6 * 16))   # 솟은 벽 앞면 바탕
+    im = face.copy(); p = im.load()
+    cols = {'G': GOLD[2], 'g': GOLD[4], 'k': (250, 247, 238), 'p': GOLD[3], 'o': GOLD[5], 'e': (214, 60, 80), 'v': (52, 24, 62)}
+    for y, row in enumerate(MURAL[i]):
+        for x, ch in enumerate(row):
+            if ch in cols:
+                yy = y + 2
+                if yy < 16: p[x, yy] = cols[ch] + (255,)
+    return im
+
+def water():
+    """금빛이 비치는 맑은 샘물 (32x32 이어 붙는 무늬): 밝은 크림 바탕에 금빛 물결 줄"""
+    im = Image.new('RGBA', (32, 32)); p = im.load()
+    for y in range(32):
+        for x in range(32):
+            v = math.sin(x * math.pi / 16 + math.sin(y * math.pi / 16) * 1.5) * 0.6 + math.sin(y * math.pi / 8 + x * math.pi / 16) * 0.5
+            c = (236, 220, 170) if v > 0.8 else (220, 200, 146) if v > 0.1 else (204, 182, 128) if v > -0.6 else (190, 166, 112)
+            p[x, y] = c + (255,)
+    return im
+
+if __name__ == '__main__':
+    sheet = Image.new('RGBA', (256, 32))
+    for i in range(4): sheet.alpha_composite(lava(i + 1), (i * 16, 0))
+    for i in range(4): sheet.alpha_composite(corruption(i + 10), ((4 + i) * 16, 0))
+    for i in range(4): sheet.alpha_composite(mural(i), ((8 + i) * 16, 0))
+    sheet.save(ENV + 'custom_tiles/dragon_nest.png')
+    water().save(ENV + 'water_dragon_nest.png')
+    if len(sys.argv) > 1:
+        bg = Image.new('RGBA', (256, 32), (226, 218, 202, 255)); bg.alpha_composite(sheet)
+        bg.resize((1024, 128), Image.NEAREST).save(sys.argv[1])

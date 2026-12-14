@@ -2088,6 +2088,13 @@ public class Hero extends Char {
 
 			if (Dungeon.level.pit[step] && !Dungeon.level.solid[step]
 					&& (!flying || Levitation.longest(this) != null && Levitation.longest(this).detachesWithinDelay(delay / speed()))){
+				//모드: 고룡의 둥지 용암 수로에는 들어갈 수 없음
+				if (com.shatteredpixel.shatteredpixeldungeon.levels.DragonRuinsLevel.isLava( step )){
+					GLog.w( Messages.get( com.shatteredpixel.shatteredpixeldungeon.levels.DragonRuinsLevel.class, "lava_block" ) );
+					interrupt();
+					canSelfTrample = false;
+					return false;
+				}
 				//모드: 30층 허공에는 뛰어들 수 없음
 				if (Dungeon.level instanceof com.shatteredpixel.shatteredpixeldungeon.levels.DimensionBossLevel){
 					GLog.w( Messages.get( com.shatteredpixel.shatteredpixeldungeon.levels.DimensionBossLevel.class, "void_block" ) );

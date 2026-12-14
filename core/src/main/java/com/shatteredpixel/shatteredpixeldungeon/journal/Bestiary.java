@@ -35,6 +35,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Bat;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Bee;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Brute;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.CrystalVeinMobs;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.DragonNestMobs;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.CausticSlime;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Crab;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.CrystalGuardian;
@@ -285,6 +286,12 @@ public enum Bestiary {
 		classConversions.put(VaultGolem.class,                  Golem.class);
 		//모드: 수정 광맥 몹은 원작 몹으로 셈
 		classConversions.put(CrystalVeinMobs.CrystalBat.class,          Bat.class);
+		//모드: 고룡의 둥지 몹은 같은 자리의 원작 몹으로 셈
+		classConversions.put(DragonNestMobs.DragonPriestess.class,  Succubus.class);
+		classConversions.put(DragonNestMobs.Wyvern.class,           Eye.class);
+		classConversions.put(DragonNestMobs.DragonkinHunter.class,  Scorpio.class);
+		classConversions.put(DragonNestMobs.Whelp.class,            RipperDemon.class);
+		classConversions.put(DragonNestMobs.EggNest.class,          DemonSpawner.class);
 		classConversions.put(CrystalVeinMobs.CrystalBrute.class,        Brute.class);
 		classConversions.put(CrystalVeinMobs.CrystalArmoredBrute.class, ArmoredBrute.class);
 		classConversions.put(CrystalVeinMobs.CrystalRedShaman.class,    Shaman.RedShaman.class);

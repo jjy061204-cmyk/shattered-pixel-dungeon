@@ -61,6 +61,10 @@ public class Assets {
 		//모드: 갈림길 테마 수정 광맥
 		public static final String TILES_CRYSTAL_VEIN   = "environment/tiles_crystal_vein.png";
 		public static final String TILES_HALLS  = "environment/tiles_halls.png";
+		//모드: 지옥 갈림길 '고룡의 둥지' (흰 대리석·금)
+		public static final String TILES_DRAGON_NEST = "environment/tiles_dragon_nest.png";
+		public static final String WATER_DRAGON_NEST = "environment/water_dragon_nest.png";
+		public static final String DRAGON_NEST_OVERLAY = "environment/custom_tiles/dragon_nest.png";
 
 		public static final String TILES_CAVES_CRYSTAL  = "environment/tiles_caves_crystal.png";
 		public static final String TILES_CAVES_GNOLL    = "environment/tiles_caves_gnoll.png";
@@ -415,6 +419,13 @@ public class Assets {
 		public static final String NECRO    = "sprites/necromancer.png";
 		public static final String GHOUL    = "sprites/ghoul.png";
 		public static final String RIPPER   = "sprites/ripper.png";
+		//모드: 고룡의 둥지 몹
+		public static final String DN_PRIESTESS  = "sprites/dn_priestess.png";
+		public static final String DN_WYVERN     = "sprites/dn_wyvern.png";
+		public static final String DN_HUNTER     = "sprites/dn_hunter.png";
+		public static final String DN_WHELP      = "sprites/dn_whelp.png";
+		public static final String DN_BONE_DRAGON= "sprites/dn_bone_dragon.png";
+		public static final String DN_EGG_NEST   = "sprites/dn_egg_nest.png";
 		public static final String SPAWNER  = "sprites/spawner.png";
 		public static final String TRAINING_DUMMY = "sprites/training_dummy.png";   //모드: 테스터 소환 기기의 허수아비
 		public static final String DM100    = "sprites/dm100.png";

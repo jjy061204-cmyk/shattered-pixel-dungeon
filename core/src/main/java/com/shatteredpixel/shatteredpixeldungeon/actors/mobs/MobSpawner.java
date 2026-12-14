@@ -62,6 +62,8 @@ public class MobSpawner extends Actor {
 	public static ArrayList<Class<? extends Mob>> getMobRotation(int depth ){
 		ArrayList<Class<? extends Mob>> mobs = standardMobRotation( depth );
 		addRareMobs(depth, mobs);
+		//모드: 고룡의 둥지 희귀 몹 (용골 망령, 2.5%)
+		if (dragonNest( depth )) DragonNestMobs.addRare( mobs );
 		swapMobAlts(mobs);
 		Random.shuffle(mobs);
 		return mobs;
@@ -83,8 +85,15 @@ public class MobSpawner extends Actor {
 		return 0;
 	}
 
+	private static boolean dragonNest( int depth ){
+		return depth >= 21 && depth <= 25 && Dungeon.branch == 0
+				&& com.shatteredpixel.shatteredpixeldungeon.levels.Routes.halls() == com.shatteredpixel.shatteredpixeldungeon.levels.Routes.Halls.DRAGON_RUINS;
+	}
+
 	//returns a rotation of standard mobs, unshuffled.
 	private static ArrayList<Class<? extends Mob>> standardMobRotation( int depth ){
+		//모드: 갈림길 루트 '고룡의 둥지'의 지옥 (서큐버스→무녀, 악마의 눈→와이번, 전갈→용인 사냥꾼)
+		if (dragonNest( depth )) return DragonNestMobs.rotation( depth );
 		//모드: 26~29층 깨어진 이차원은 21~24층 지옥과 같은 자리 비율
 		if (depth >= 26) depth = Math.min( 24, depth - 5 );
 		//모드: 갈림길 루트 '놀 제국'의 광산 (박쥐→척후병, 거미→투척병, DM-200→고철 갑주 놀 자리)

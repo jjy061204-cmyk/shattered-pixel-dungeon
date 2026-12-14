@@ -81,7 +81,12 @@ public class DemonSpawner extends Mob {
 		return true;
 	}
 
-	private float spawnCooldown = 0;
+	//모드: 깨어나는 몹 (고룡의 둥지 알 둥지는 새끼 비룡)
+	protected Mob newSpawn(){
+		return new RipperDemon();
+	}
+
+	protected float spawnCooldown = 0;
 
 	//pre-v3.3.0 , leftover from when these could record their spawn on act
 	public boolean spawnRecorded = false;
@@ -113,7 +118,7 @@ public class DemonSpawner extends Mob {
 			}
 
 			if (!candidates.isEmpty()) {
-				RipperDemon spawn = new RipperDemon();
+				Mob spawn = newSpawn();
 
 				spawn.pos = Random.element( candidates );
 				spawn.state = spawn.HUNTING;
