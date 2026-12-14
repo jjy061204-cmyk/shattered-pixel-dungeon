@@ -33,6 +33,7 @@ Shattered Pixel Dungeon(녹픽던) 포크로 만드는 모드. 사용자와는 �
   - `fragment/knight5.py` + `fragment/frames5.py` : 30층 요그제바 분체 3판 (192x192, 173프레임 → `yog_fragment5.png`를 `core/src/main/assets/sprites/yog_fragment.png`로)
   - `dimtiles/` : 26~29층 차원 균열 타일
   - `city/` : 현대 도시 — `city.py`(도시 전체를 한 장으로 그려 타일로 자름, 실행 전 /home/claude/work/{city,art2} 링크와 work/tiles/tiles_modern.png 필요) → `gen_java.py`(ModernCityData.java), `trees.py` 나무 9종(은행·벚·단풍·느티·소나무·자작·버드·메타세쿼이아·화분), `render_now.py` 게임 자료 그대로 맵 전체 그림
+  - `dragon/` : 지옥 갈림길 '고룡의 둥지'(흰 대리석·금) — `tiles.py` 타일 시트(원작 악마의 전당 시트를 다시 칠하고 바닥·잿더미·룬 창은 새로 찍음, `recolor.py` 공용), `overlay.py` 용암·타락·벽화 덧그림과 금빛 샘, `mobs.py` 몹 6종 그림, `msgs.py` 문구, `mock.py` 확인용 장면
   - `cinema/` : 영화관(예전 주차장 자리) — `cinema_art.py` 집기·스크린·바닥·직원·관객·아이템 그림을 게임 파일에 바로 붙임, `msgs_cinema.py` 문구. 배치는 ModernLevel의 CINEMA_LOBBY/CINEMA_HALL
   - `elem11/` : 정령사 게임 안 도트 4판(12-14 밤, 지금 쓰는 판) — 사용자가 고른 2판 느낌 그대로, 앞으로도 조금씩만 손봄. `down2.py` 세 겹 축소 → `make2.py` 2판 칠하기 → `make3.py`가 그 위에서 튀는 칸 정리·검은 초록 올리기·드릴/리본 경계·얼굴 살빛·눈 한 칸 키움·볼 홍조만 손봄 → base.npy·parts.npz, `anim3.py` 동작 118장(anim12의 80장 + 고유 대기 셋: 네 정령 빛방울·꽃 피우기·'오호호' 웃음, HeroSprite ELEMENTALIST 표와 차례를 맞출 것) → sprites/elementalist_hd.png. 고칠 때: make3 → anim3. 다시 칠하거나 손도트로 바꾸지 말 것(사용자가 2판 느낌을 원함). 손도트 elem13·elem14는 버림, elem8~10도 버림(elem9/src.py만 씀)
   - `splash3/` : 영웅 선택 시작화면(12-14) — `cut.py` 인물 오려 내기(정령사 GPT 그림 `elem_gpt_src.png`, 테이머는 예전 시작화면에서, 도박사 `../gambler/cut.png`, 마스터는 그 금빛판), `bgs3.py` 배경 네 장(정령의 온실·탐험가의 야영지·비밀 카드룸·끝없는 카지노 회랑)을 400x225로 그려 합성 → splashes/
@@ -44,4 +45,5 @@ Shattered Pixel Dungeon(녹픽던) 포크로 만드는 모드. 사용자와는 �
 - PC 버전 zip 배포: desktop 모듈의 `jpackageImage`로 Java 포함 Windows 실행 파일을 만들어 릴리스에 올리기.
   그 전에 확인할 것 — 저장 폴더가 원작과 겹치지 않게(`appPackageName`/`DesktopLauncher`의 vendor), 원작 업데이트·뉴스 알림이 뜨지 않게(desktop은 githubUpdates·shatteredNews를 씀).
 - 26~29층 장치(균열 문·시간 왜곡 방·잔상·메아리 몹), 28층을 고른 광산 루트에 맞추기, 26~30층 몹 수치.
+- 고룡의 둥지: 25층 고룡 보스, 층별 구조(22 기둥 회랑·23 증기 분출구·24 지구라트), 용의 보물 더미 방, 엑스칼리버 이벤트.
 - 마법 기사·유물수집가 마무리, 테이머 갑옷 능력, 도박사 두 번째 전직·갑옷 기술(지금은 도적 것을 빌림).
