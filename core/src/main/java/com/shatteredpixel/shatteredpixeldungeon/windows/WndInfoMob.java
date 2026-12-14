@@ -35,8 +35,17 @@ public class WndInfoMob extends WndTitledMessage {
 	
 	public WndInfoMob( Mob mob ) {
 
-		super( new MobTitle( mob ), mob.info() );
+		super( new MobTitle( core( mob ) ), core( mob ).info() );
 		
+	}
+
+	//모드: 고룡의 부위 칸을 살펴보면 고룡 본체 정보
+	private static Mob core( Mob mob ){
+		if (mob instanceof com.shatteredpixel.shatteredpixeldungeon.actors.mobs.RedDragon.Part){
+			Mob c = ((com.shatteredpixel.shatteredpixeldungeon.actors.mobs.RedDragon.Part) mob).core();
+			if (c != null) return c;
+		}
+		return mob;
 	}
 	
 	private static class MobTitle extends Component {
@@ -55,6 +64,10 @@ public class WndInfoMob extends WndTitledMessage {
 			add( name );
 			
 			image = mob.sprite();
+			//모드: 몸이 큰 보스(고룡 등)는 창에 맞게 줄여 그림
+			if (image.height() > 64){
+				image.scale.set( image.scale.x * 64f / image.height() );
+			}
 			add( image );
 
 			health = new HealthBar();

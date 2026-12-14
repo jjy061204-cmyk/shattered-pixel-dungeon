@@ -53,7 +53,21 @@ import com.watabou.utils.Random;
 import java.util.ArrayList;
 import java.util.Arrays;
 
-public class DragonRuinsLevel extends HallsLevel {
+public class DragonRuinsLevel extends HallsLevel implements DragonNest {
+
+	@Override
+	public boolean[] lavaMap() {
+		return lava;
+	}
+
+	@Override
+	public boolean[] corruptMap() {
+		return corrupt;
+	}
+
+	private static boolean flag( boolean[] m, int cell ){
+		return m != null && cell >= 0 && cell < m.length && m[cell];
+	}
 
 	{
 		color1 = 0xe8dcc0;
@@ -73,14 +87,18 @@ public class DragonRuinsLevel extends HallsLevel {
 
 	public static boolean isLava( int cell ){
 		Level l = Dungeon.level;
-		return l instanceof DragonRuinsLevel && ((DragonRuinsLevel) l).lava != null
-				&& cell >= 0 && cell < ((DragonRuinsLevel) l).lava.length && ((DragonRuinsLevel) l).lava[cell];
+		return l instanceof DragonNest && flag( ((DragonNest) l).lavaMap(), cell );
+	}
+
+	//요그의 타락 칸 위에 있거나, 타락한 고룡에게 맞아 '요그의 타락' 상태이면 회복이 멈춤
+	public static boolean noHeal( Char ch ){
+		return ch != null && (isCorrupt( ch.pos )
+				|| ch.buff( com.shatteredpixel.shatteredpixeldungeon.actors.mobs.RedDragon.Blight.class ) != null);
 	}
 
 	public static boolean isCorrupt( int cell ){
 		Level l = Dungeon.level;
-		return l instanceof DragonRuinsLevel && ((DragonRuinsLevel) l).corrupt != null
-				&& cell >= 0 && cell < ((DragonRuinsLevel) l).corrupt.length && ((DragonRuinsLevel) l).corrupt[cell];
+		return l instanceof DragonNest && flag( ((DragonNest) l).corruptMap(), cell );
 	}
 
 	@Override
@@ -305,10 +323,14 @@ public class DragonRuinsLevel extends HallsLevel {
 
 	//용암 칸에 들어간(밀려 들어간) 캐릭터: 큰 불 피해 + 화상, 가까운 바닥으로 튕겨 나옴
 	public void lavaBurn( Char ch ){
+		lavaBurn( this, ch );
+	}
+
+	public static void lavaBurn( Level lv, Char ch ){
 		if (ch == null || !ch.isAlive()) return;
 		int from = ch.pos;
-		int safe = nearestFloor( from );
-		if (heroFOV[from]){
+		int safe = nearestFloor( lv, from );
+		if (lv.heroFOV[from]){
 			CellEmitter.center( from ).burst( FlameParticle.FACTORY, 14 );
 			Sample.INSTANCE.play( Assets.Sounds.BURNING );
 		}
@@ -324,8 +346,8 @@ public class DragonRuinsLevel extends HallsLevel {
 		int dmg = Math.max( 1, Math.round( ch.HT * 0.15f ) ) + Random.NormalIntRange( Dungeon.scalingDepth() / 2, Dungeon.scalingDepth() );
 		ch.damage( dmg, new LavaBurn() );
 		if (ch.isAlive()){
-			Buff.affect( ch, Burning.class ).reignite( ch, 6f );
-			if (safe != -1 && !moved) occupyCell( ch );
+			if (!ch.isImmune( Burning.class )) Buff.affect( ch, Burning.class ).reignite( ch, 6f );
+			if (safe != -1 && !moved) lv.occupyCell( ch );
 		}
 		if (ch == Dungeon.hero){
 			Dungeon.hero.interrupt();
@@ -341,12 +363,16 @@ public class DragonRuinsLevel extends HallsLevel {
 	}
 
 	private int nearestFloor( int from ){
+		return nearestFloor( this, from );
+	}
+
+	private static int nearestFloor( Level lv, int from ){
 		int best = -1; int bd = Integer.MAX_VALUE;
 		for (int r = 1; r <= 4 && best == -1; r++){
-			for (int i = 0; i < length(); i++){
-				if (distance( i, from ) != r) continue;
-				if (!passable[i] || pit[i] || solid[i] || Actor.findChar( i ) != null) continue;
-				int d = distance( i, from );
+			for (int i = 0; i < lv.length(); i++){
+				if (lv.distance( i, from ) != r) continue;
+				if (!lv.passable[i] || lv.pit[i] || lv.solid[i] || Actor.findChar( i ) != null) continue;
+				int d = lv.distance( i, from );
 				if (d < bd){ bd = d; best = i; }
 			}
 		}
@@ -458,18 +484,34 @@ public class DragonRuinsLevel extends HallsLevel {
 		public Tilemap create() {
 			Tilemap v = super.create();
 			int[] data = new int[tileW * tileH];
-			Arrays.fill( data, -1 );
-			Level l = Dungeon.level;
-			if (l instanceof DragonRuinsLevel){
-				DragonRuinsLevel d = (DragonRuinsLevel) l;
-				for (int i = 0; i < data.length && i < l.length(); i++){
-					int var = (i * 7 + (i / l.width()) * 3) & 3;
-					if (d.lava != null && d.lava[i]) data[i] = var;
-					else if (d.corrupt != null && d.corrupt[i]) data[i] = 4 + var;
-				}
-			}
+			fill( data );
 			v.map( data, tileW );
 			return v;
+		}
+
+		private void fill( int[] data ){
+			Arrays.fill( data, -1 );
+			Level l = Dungeon.level;
+			if (l instanceof DragonNest){
+				boolean[] lava = ((DragonNest) l).lavaMap(), corrupt = ((DragonNest) l).corruptMap();
+				for (int i = 0; i < data.length && i < l.length(); i++){
+					int var = (i * 7 + (i / l.width()) * 3) & 3;
+					if (lava != null && lava[i]) data[i] = var;
+					else if (corrupt != null && corrupt[i]) data[i] = 4 + var;
+				}
+			}
+		}
+
+		//보스 방에서 용암이 넘칠 때 다시 그림
+		@Override
+		protected void updateAll( int[] data ) {
+			fill( data );
+		}
+
+		@Override
+		protected boolean updateCell( int cell, int[] data ) {
+			fill( data );
+			return true;
 		}
 
 		@Override
@@ -502,10 +544,27 @@ public class DragonRuinsLevel extends HallsLevel {
 		public Tilemap create() {
 			Tilemap v = super.create();
 			int[] data = new int[tileW * tileH];
+			fill( data );
+			v.map( data, tileW );
+			return v;
+		}
+
+		@Override
+		protected void updateAll( int[] data ) {
+			fill( data );
+		}
+
+		@Override
+		protected boolean updateCell( int cell, int[] data ) {
+			fill( data );
+			return true;
+		}
+
+		private void fill( int[] data ){
 			Arrays.fill( data, -1 );
 			Level l = Dungeon.level;
-			if (l instanceof DragonRuinsLevel && ((DragonRuinsLevel) l).lava != null){
-				boolean[] lava = ((DragonRuinsLevel) l).lava;
+			if (l instanceof DragonNest && ((DragonNest) l).lavaMap() != null){
+				boolean[] lava = ((DragonNest) l).lavaMap();
 				int w = l.width();
 				for (int i = 0; i < data.length && i < l.length(); i++){
 					if (!lava[i]) continue;
@@ -517,8 +576,6 @@ public class DragonRuinsLevel extends HallsLevel {
 					if (m != 0) data[i] = 16 + m;
 				}
 			}
-			v.map( data, tileW );
-			return v;
 		}
 
 		@Override

@@ -51,7 +51,7 @@ public class Healing extends Buff {
 	public boolean act(){
 
 		//모드: 고룡의 둥지 '요그의 타락' 위에서는 치유가 멈춤 (회복량은 그대로 남아 벗어나면 이어짐)
-		if (com.shatteredpixel.shatteredpixeldungeon.levels.DragonRuinsLevel.isCorrupt( target.pos )){
+		if (com.shatteredpixel.shatteredpixeldungeon.levels.DragonRuinsLevel.noHeal( target )){
 			spend( TICK );
 			return true;
 		}

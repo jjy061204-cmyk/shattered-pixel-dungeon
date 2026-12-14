@@ -1,0 +1,592 @@
+/*
+ * Mirror Pixel Dungeon (Shattered Pixel Dungeon 모드)
+ * 고룡의 둥지 보스 층 (25층): 붉은 고룡의 둥지
+ *  - 흰 대리석 큰 방(27x21), 둘레에 용암 수로, 흰 대리석 기둥 넷, 금빛 샘 둘, 네 귀퉁이의 보물 더미
+ *  - 가운데 금빛 고리 안에 고룡이 잠들어 있음. 영웅이 방에 들어서면 깨어나고 입구 통로가 무너져 막힘
+ *  - 기둥은 브레스를 막아 주는 그늘. 한 번 막을 때마다 금이 가고 두 번째에 무너짐
+ *  - 고룡이 쓰러지면 위쪽 금빛 감실에 아래로 내려가는 계단이 열리고 쓰러진 자리에 옌더의 아뮬렛이 생김
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ */
+
+package com.shatteredpixel.shatteredpixeldungeon.levels;
+
+import com.shatteredpixel.shatteredpixeldungeon.Assets;
+import com.shatteredpixel.shatteredpixeldungeon.Bones;
+import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
+import com.shatteredpixel.shatteredpixeldungeon.Statistics;
+import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
+import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.AscensionChallenge;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
+import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.RedDragon;
+import com.shatteredpixel.shatteredpixeldungeon.effects.CellEmitter;
+import com.shatteredpixel.shatteredpixeldungeon.effects.Speck;
+import com.shatteredpixel.shatteredpixeldungeon.effects.particles.FlameParticle;
+import com.shatteredpixel.shatteredpixeldungeon.items.Amulet;
+import com.shatteredpixel.shatteredpixeldungeon.items.Gold;
+import com.shatteredpixel.shatteredpixeldungeon.items.Heap;
+import com.shatteredpixel.shatteredpixeldungeon.items.Item;
+import com.shatteredpixel.shatteredpixeldungeon.levels.features.LevelTransition;
+import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
+import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
+import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
+import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite;
+import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
+import com.shatteredpixel.shatteredpixeldungeon.ui.BossHealthBar;
+import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
+import com.shatteredpixel.shatteredpixeldungeon.windows.WndOptions;
+import com.watabou.noosa.Game;
+import com.watabou.noosa.Group;
+import com.watabou.noosa.audio.Music;
+import com.watabou.noosa.audio.Sample;
+import com.watabou.utils.Bundle;
+import com.watabou.utils.Callback;
+import com.watabou.utils.PathFinder;
+import com.watabou.utils.Random;
+
+import java.util.ArrayList;
+
+public class DragonBossLevel extends Level implements DragonNest {
+
+	{
+		color1 = 0xe8dcc0;
+		color2 = 0xd8a840;
+	}
+
+	public static final int W = 31;
+
+	//'#' 벽, '~' 용암 수로, '.' 대리석 바닥, ',' 금줄 박힌 바닥(둥지 고리), '$' 금빛 바닥(보물 더미), '_' 금빛 감실,
+	//'P' 흰 대리석 기둥, '=' 금빛 샘, 'X' 고룡을 쓰러뜨리면 열리는 계단, '<' 입구
+	private static final String[] MAP = {
+			"###############################",
+			"##############_X_##############",
+			"#############_____#############",
+			"#~~~~~~~~~~~~_____~~~~~~~~~~~~#",
+			"#~...........................~#",
+			"#~.$$.........===.........$$.~#",
+			"#~.$..........===..........$.~#",
+			"#~...........................~#",
+			"#~...........................~#",
+			"#~.......P...,,,,,...P.......~#",
+			"#~..........,.....,..........~#",
+			"#~.........,.......,.........~#",
+			"#~........,.........,........~#",
+			"#~........,.........,........~#",
+			"#~........,.........,........~#",
+			"#~........,.........,........~#",
+			"#~........,.........,........~#",
+			"#~.........,.......,.........~#",
+			"#~..........,.....,..........~#",
+			"#~.......P...,,,,,...P.......~#",
+			"#~...........................~#",
+			"#~...........................~#",
+			"#~.$..........===..........$.~#",
+			"#~.$$.........===.........$$.~#",
+			"#~...........................~#",
+			"#~~~~~~~~~~~~~...~~~~~~~~~~~~~#",
+			"##############...##############",
+			"##############...##############",
+			"#############.....#############",
+			"#############..<..#############",
+			"#############.....#############",
+			"###############################"
+	};
+
+	//방 안 (용암 수로 안쪽)
+	public static final int ARENA_L = 2, ARENA_R = 28, ARENA_T = 4, ARENA_B = 24;
+	//입구 통로 (싸움이 시작되면 무너져 막힘)
+	private static final int SEAL_ROW = 26, SEAL_L = 14, SEAL_R = 16;
+	//고룡이 잠든 자리 (둥지 고리 가운데)
+	public static final int NEST_X = 15, NEST_Y = 14;
+	//브레스를 뿜으려 날아가 앉는 자리 (왼쪽·오른쪽 끝)
+	public static final int PERCH_Y = 14, PERCH_L = 4, PERCH_R = 26;
+
+	public boolean[] lava;
+	public boolean[] corrupt;
+	//기둥: 칸 → 금 간 횟수
+	private int[] pillarCells = new int[0];
+	private int[] pillarCracks = new int[0];
+
+	private int exitCell = -1;
+	private boolean fightStarted = false;
+	private boolean bossDefeated = false;
+
+	@Override
+	public boolean[] lavaMap() {
+		return lava;
+	}
+
+	@Override
+	public boolean[] corruptMap() {
+		return corrupt;
+	}
+
+	@Override
+	public String tilesTex() {
+		return Assets.Environment.TILES_DRAGON_NEST;
+	}
+
+	@Override
+	public String waterTex() {
+		return Assets.Environment.WATER_DRAGON_NEST;
+	}
+
+	@Override
+	public String entryText() {
+		return bossDefeated ? null : Messages.get( this, "entry" );
+	}
+
+	@Override
+	public void playLevelMusic() {
+		if (locked){
+			if (BossHealthBar.isBleeding()){
+				Music.INSTANCE.play( Assets.Music.HALLS_BOSS_FINALE, true );
+			} else {
+				Music.INSTANCE.play( Assets.Music.HALLS_BOSS, true );
+			}
+		} else if (!bossDefeated){
+			Music.INSTANCE.end();
+		} else {
+			Music.INSTANCE.playTracks( HallsLevel.HALLS_TRACK_LIST, HallsLevel.HALLS_TRACK_CHANCES, false );
+		}
+	}
+
+	public void playLevelMusicLater(){
+		Game.runOnRenderThread( new Callback() {
+			@Override
+			public void call() {
+				playLevelMusic();
+			}
+		} );
+	}
+
+	// ── 만들기 ──
+
+	@Override
+	protected boolean build() {
+		setSize( W, MAP.length );
+		lava = new boolean[length()];
+		corrupt = new boolean[length()];
+		ArrayList<Integer> pillars = new ArrayList<>();
+
+		int entrance = -1;
+		for (int y = 0; y < MAP.length; y++){
+			String row = MAP[y];
+			for (int x = 0; x < W; x++){
+				int cell = x + y * W;
+				int t;
+				switch (row.charAt( x )){
+					case '#': t = Terrain.WALL; break;
+					case '~': t = Terrain.CHASM; lava[cell] = true; break;
+					case ',': t = Terrain.EMPTY_DECO; break;
+					case '$': case '_': t = Terrain.EMPTY_SP; break;
+					case 'P': t = Terrain.STATUE; pillars.add( cell ); break;
+					case '=': t = Terrain.WATER; break;
+					case 'X': t = Terrain.EMPTY_SP; exitCell = cell; break;
+					case '<': t = Terrain.ENTRANCE; entrance = cell; break;
+					case '.': default:
+						//대리석 바닥에 가끔 잿더미 무늬
+						t = Random.Int( 14 ) == 0 ? Terrain.EMBERS : Terrain.EMPTY; break;
+				}
+				map[cell] = t;
+			}
+		}
+		pillarCells = new int[pillars.size()];
+		pillarCracks = new int[pillars.size()];
+		for (int i = 0; i < pillarCells.length; i++) pillarCells[i] = pillars.get( i );
+
+		transitions.add( new LevelTransition( this, entrance, LevelTransition.Type.REGULAR_ENTRANCE ) );
+		feeling = Feeling.NONE;
+		return true;
+	}
+
+	@Override
+	public void create() {
+		super.create();
+		DragonRuinsLevel.DragonOverlay ov = new DragonRuinsLevel.DragonOverlay();
+		ov.setRect( 0, 0, width(), height() );
+		customTiles.add( ov );
+		DragonRuinsLevel.DragonLavaRim rim = new DragonRuinsLevel.DragonLavaRim();
+		rim.setRect( 0, 0, width(), height() );
+		customTiles.add( rim );
+	}
+
+	@Override
+	protected void createMobs() {
+		RedDragon boss = new RedDragon();
+		boss.pos = NEST_X + NEST_Y * W;
+		mobs.add( boss );
+		//둘레 24칸은 부위 칸 (맞으면 본체가 다침)
+		mobs.addAll( RedDragon.makeParts( boss.pos, W ) );
+	}
+
+	@Override
+	public Actor addRespawner() {
+		return null;
+	}
+
+	@Override
+	protected void createItems() {
+		Random.pushGenerator( Random.Long() );
+			ArrayList<Item> bonesItems = Bones.get();
+			if (bonesItems != null){
+				int pos;
+				do {
+					pos = randomRespawnCell( null );
+				} while (pos == entrance());
+				if (pos != -1){
+					for (Item i : bonesItems){
+						drop( i, pos ).setHauntedIfCursed().type = Heap.Type.REMAINS;
+					}
+				}
+			}
+		Random.popGenerator();
+	}
+
+	@Override
+	public int randomRespawnCell( Char ch ) {
+		//싸우는 동안(입구가 막힌 동안)은 방 안의 빈 바닥으로 (순간이동으로 싸움을 벗어나지 않게)
+		if (locked){
+			ArrayList<Integer> in = new ArrayList<>();
+			for (int i = 0; i < length(); i++){
+				if (!inArena( i ) || !passable[i] || lava[i] || Actor.findChar( i ) != null) continue;
+				in.add( i );
+			}
+			if (!in.isEmpty()) return Random.element( in );
+		}
+		ArrayList<Integer> candidates = new ArrayList<>();
+		for (int i : PathFinder.NEIGHBOURS8){
+			int cell = entrance() + i;
+			if (passable[cell] && Actor.findChar( cell ) == null){
+				candidates.add( cell );
+			}
+		}
+		return candidates.isEmpty() ? -1 : Random.element( candidates );
+	}
+
+	// ── 칸 ──
+
+	public boolean inArena( int cell ){
+		int x = cell % width(), y = cell / width();
+		return x >= ARENA_L && x <= ARENA_R && y >= ARENA_T && y <= ARENA_B;
+	}
+
+	public boolean isPillar( int cell ){
+		for (int p : pillarCells) if (p == cell && (map[p] == Terrain.STATUE || map[p] == Terrain.STATUE_SP)) return true;
+		return false;
+	}
+
+	//브레스를 막은 기둥: 금이 가고, 두 번째(도전 모드는 첫 번째)에 무너짐
+	public void crackPillar( int cell, boolean breakNow ){
+		for (int i = 0; i < pillarCells.length; i++){
+			if (pillarCells[i] != cell) continue;
+			if (map[cell] != Terrain.STATUE && map[cell] != Terrain.STATUE_SP) return;
+			pillarCracks[i]++;
+			boolean visible = heroFOV[cell];
+			if (breakNow || pillarCracks[i] >= 2){
+				set( cell, Terrain.EMBERS );
+				GameScene.updateMap( cell );
+				if (visible){
+					CellEmitter.get( cell ).burst( Speck.factory( Speck.ROCK ), 12 );
+					Sample.INSTANCE.play( Assets.Sounds.ROCKS );
+					PixelScene.shake( 2, 0.5f );
+					GLog.w( Messages.get( this, "pillar_breaks" ) );
+				}
+			} else {
+				set( cell, Terrain.STATUE_SP );
+				GameScene.updateMap( cell );
+				if (visible){
+					CellEmitter.get( cell ).burst( Speck.factory( Speck.ROCK ), 5 );
+					Sample.INSTANCE.play( Assets.Sounds.ROCKS, 0.6f );
+				}
+			}
+			Dungeon.observe();
+			return;
+		}
+	}
+
+	//용암이 넘침: 바닥 칸이 용암 수로가 됨
+	public void flood( int cell ){
+		if (cell < 0 || cell >= length() || lava[cell]) return;
+		lava[cell] = true;
+		set( cell, Terrain.CHASM );
+		if (heroFOV[cell]) CellEmitter.get( cell ).burst( FlameParticle.FACTORY, 6 );
+		Heap h = heaps.get( cell );
+		if (h != null){
+			heaps.remove( cell );
+			for (Item it : h.items) drop( it, cell );
+			if (h.sprite != null) h.sprite.kill();
+		}
+	}
+
+	//용암 수로 바로 안쪽 바닥 (넘칠 수 있는 칸)
+	public ArrayList<Integer> floodCandidates(){
+		ArrayList<Integer> out = new ArrayList<>();
+		for (int i = 0; i < length(); i++){
+			if (!inArena( i ) || lava[i]) continue;
+			if (map[i] != Terrain.EMPTY && map[i] != Terrain.EMPTY_DECO && map[i] != Terrain.EMBERS && map[i] != Terrain.EMPTY_SP) continue;
+			int x = i % width(), y = i / width();
+			//입구 앞·감실 앞, 브레스 자리는 남김
+			if (y >= ARENA_B - 1 && x >= 13 && x <= 17) continue;
+			if (y <= ARENA_T + 1 && x >= 12 && x <= 18) continue;
+			if (Math.abs( y - PERCH_Y ) <= 2 && (x <= PERCH_L + 2 || x >= PERCH_R - 2)) continue;
+			boolean edge = false;
+			for (int n : PathFinder.NEIGHBOURS4) if (lava[i + n]) edge = true;
+			if (edge) out.add( i );
+		}
+		return out;
+	}
+
+	@Override
+	public void occupyCell( Char ch ) {
+		if (!ch.flying && lava != null && ch.pos >= 0 && ch.pos < lava.length && lava[ch.pos]){
+			DragonRuinsLevel.lavaBurn( this, ch );
+			return;
+		}
+		super.occupyCell( ch );
+		if (ch == Dungeon.hero && !bossDefeated && inArena( ch.pos )){
+			RedDragon d = dragon();
+			if (!fightStarted && d != null) d.awaken();
+			if (fightStarted && !locked) seal();
+		}
+		if (ch == Dungeon.hero && Dungeon.level == this){
+			DimensionChapter.ensureAmulet();
+		}
+	}
+
+	@Override
+	public Heap drop( Item item, int cell ) {
+		//용암에 떨어진 물건은 가장자리로 밀려 나옴
+		if (lava != null && cell >= 0 && cell < lava.length && lava[cell]){
+			int safe = -1;
+			for (int n : PathFinder.NEIGHBOURS8){
+				int c = cell + n;
+				if (c >= 0 && c < length() && !lava[c] && passable[c]){ safe = c; break; }
+			}
+			if (safe != -1) cell = safe;
+		}
+		return super.drop( item, cell );
+	}
+
+	public RedDragon dragon(){
+		for (Mob m : mobs){
+			if (m instanceof RedDragon) return (RedDragon) m;
+		}
+		return null;
+	}
+
+	// ── 싸움 ──
+
+	public void onFightStart(){
+		if (fightStarted) return;
+		fightStarted = true;
+		if (inArena( Dungeon.hero.pos )) seal();
+		playLevelMusicLater();
+	}
+
+	public boolean fightStarted(){
+		return fightStarted;
+	}
+
+	@Override
+	public void seal() {
+		if (locked) return;
+		super.seal();
+		Statistics.qualifiedForBossChallengeBadge = true;
+		for (int x = SEAL_L; x <= SEAL_R; x++){
+			int c = x + SEAL_ROW * width();
+			if (Actor.findChar( c ) != null) continue;
+			Heap heap = heaps.get( c );
+			if (heap != null){
+				drop( heap.pickUp(), c - width() ).seen = heap.seen;
+			}
+			set( c, Terrain.WALL );
+			GameScene.updateMap( c );
+			CellEmitter.get( c ).start( Speck.factory( Speck.ROCK ), 0.07f, 10 );
+		}
+		PixelScene.shake( 3, 0.7f );
+		Sample.INSTANCE.play( Assets.Sounds.ROCKS );
+		Dungeon.observe();
+		playLevelMusicLater();
+	}
+
+	@Override
+	public void unseal() {
+		super.unseal();
+		for (int x = SEAL_L; x <= SEAL_R; x++){
+			int c = x + SEAL_ROW * width();
+			if (map[c] == Terrain.WALL){
+				set( c, Terrain.EMPTY );
+				GameScene.updateMap( c );
+			}
+		}
+		Dungeon.observe();
+	}
+
+	public boolean bossDefeated(){
+		return bossDefeated;
+	}
+
+	//아뮬렛이 생기는 자리 (고룡이 쓰러진 자리, 모르면 둥지 가운데)
+	private int bossCell = NEST_X + NEST_Y * W;
+
+	public int bossCell(){
+		return bossCell;
+	}
+
+	public void onBossDefeated( int where ){
+		if (bossDefeated) return;
+		bossDefeated = true;
+		bossCell = where;
+		unseal();
+
+		//위쪽 금빛 감실에 아래로 내려가는 계단이 열림
+		if (exitCell != -1){
+			set( exitCell, Terrain.EXIT );
+			GameScene.updateMap( exitCell );
+			transitions.add( new LevelTransition( this, exitCell, LevelTransition.Type.REGULAR_EXIT ) );
+			CellEmitter.get( exitCell ).burst( Speck.factory( Speck.LIGHT ), 12 );
+		}
+		//보물 더미에서 금화가 흘러나옴
+		for (int i = 0; i < length(); i++){
+			if (map[i] == Terrain.EMPTY_SP && inArena( i ) && Random.Int( 3 ) == 0){
+				Heap h = drop( new Gold( Random.IntRange( 40, 90 ) ), i );
+				if (h != null && h.sprite != null) h.sprite.drop();
+			}
+		}
+		PixelScene.shake( 2, 1f );
+		Sample.INSTANCE.play( Assets.Sounds.ROCKS );
+		GLog.h( Messages.get( this, "victory" ) );
+		Dungeon.observe();
+
+		Game.runOnRenderThread( new Callback() {
+			@Override
+			public void call() {
+				Music.INSTANCE.fadeOut( 5f, new Callback() {
+					@Override
+					public void call() {
+						Music.INSTANCE.play( Assets.Music.THEME_FINALE, true );
+					}
+				} );
+			}
+		} );
+	}
+
+	@Override
+	public boolean activateTransition( Hero hero, LevelTransition transition ) {
+		//아뮬렛 없이는 26층 이차원으로 내려갈 수 없음
+		if (transition.type == LevelTransition.Type.REGULAR_EXIT && !DimensionChapter.canEnterDimension()){
+			return false;
+		}
+		//역행 시련은 30층 분체를 쓰러뜨린 뒤 25층에서 올라갈 때 시작
+		if (transition.type == LevelTransition.Type.REGULAR_ENTRANCE
+				&& DimensionChapter.fragmentDefeated
+				&& hero.belongings.getItem( Amulet.class ) != null
+				&& hero.buff( AscensionChallenge.class ) == null){
+			Game.runOnRenderThread( new Callback() {
+				@Override
+				public void call() {
+					GameScene.show( new WndOptions( new ItemSprite( ItemSpriteSheet.AMULET ),
+							Messages.get( Amulet.class, "ascent_title" ),
+							Messages.get( Amulet.class, "ascent_desc" ),
+							Messages.get( Amulet.class, "ascent_yes" ),
+							Messages.get( Amulet.class, "ascent_no" ) ){
+						@Override
+						protected void onSelect( int index ) {
+							if (index == 0){
+								Buff.affect( hero, AscensionChallenge.class );
+								Statistics.highestAscent = 25;
+								DragonBossLevel.super.activateTransition( hero, transition );
+							}
+						}
+					} );
+				}
+			} );
+			return false;
+		}
+		return super.activateTransition( hero, transition );
+	}
+
+	// ── 이름·설명 ──
+
+	@Override
+	public String tileName( int tile ) {
+		switch (tile){
+			case Terrain.CHASM: return Messages.get( DragonRuinsLevel.class, "lava_name" );
+			case Terrain.WATER: return Messages.get( DragonRuinsLevel.class, "water_name" );
+			case Terrain.STATUE: return Messages.get( this, "pillar_name" );
+			case Terrain.STATUE_SP: return Messages.get( this, "cracked_pillar_name" );
+			case Terrain.EMPTY_SP: return Messages.get( this, "hoard_name" );
+			case Terrain.EMPTY_DECO: return Messages.get( this, "nest_name" );
+			default: return super.tileName( tile );
+		}
+	}
+
+	@Override
+	public String tileDesc( int tile ) {
+		switch (tile){
+			case Terrain.CHASM: return Messages.get( DragonRuinsLevel.class, "lava_desc" );
+			case Terrain.WATER: return Messages.get( this, "spring_desc" );
+			case Terrain.STATUE: return Messages.get( this, "pillar_desc" );
+			case Terrain.STATUE_SP: return Messages.get( this, "cracked_pillar_desc" );
+			case Terrain.EMPTY_SP: return Messages.get( this, "hoard_desc" );
+			case Terrain.EMPTY_DECO: return Messages.get( this, "nest_desc" );
+			case Terrain.EMPTY: return Messages.get( DragonRuinsLevel.class, "floor_desc" );
+			case Terrain.EXIT: return Messages.get( this, "exit_desc" );
+			default: return super.tileDesc( tile );
+		}
+	}
+
+	@Override
+	public Group addVisuals() {
+		super.addVisuals();
+		return visuals;
+	}
+
+	// ── 저장 ──
+
+	private static final String LAVA = "dn_lava";
+	private static final String CORRUPT = "dn_corrupt";
+	private static final String PILLARS = "pillars";
+	private static final String CRACKS = "cracks";
+	private static final String EXIT_CELL = "exit_cell";
+	private static final String FIGHT = "fight";
+	private static final String DEFEATED = "defeated";
+	private static final String BOSS_CELL = "boss_cell";
+
+	@Override
+	public void storeInBundle( Bundle bundle ) {
+		super.storeInBundle( bundle );
+		bundle.put( LAVA, lava );
+		bundle.put( CORRUPT, corrupt );
+		bundle.put( PILLARS, pillarCells );
+		bundle.put( CRACKS, pillarCracks );
+		bundle.put( EXIT_CELL, exitCell );
+		bundle.put( FIGHT, fightStarted );
+		bundle.put( DEFEATED, bossDefeated );
+		bundle.put( BOSS_CELL, bossCell );
+	}
+
+	@Override
+	public void restoreFromBundle( Bundle bundle ) {
+		super.restoreFromBundle( bundle );
+		lava = bundle.getBooleanArray( LAVA );
+		corrupt = bundle.getBooleanArray( CORRUPT );
+		if (lava == null) lava = new boolean[length()];
+		if (corrupt == null) corrupt = new boolean[length()];
+		pillarCells = bundle.getIntArray( PILLARS );
+		pillarCracks = bundle.getIntArray( CRACKS );
+		if (pillarCells == null) pillarCells = new int[0];
+		if (pillarCracks == null || pillarCracks.length != pillarCells.length) pillarCracks = new int[pillarCells.length];
+		exitCell = bundle.getInt( EXIT_CELL );
+		fightStarted = bundle.getBoolean( FIGHT );
+		bossDefeated = bundle.getBoolean( DEFEATED );
+		if (bundle.contains( BOSS_CELL )) bossCell = bundle.getInt( BOSS_CELL );
+	}
+}

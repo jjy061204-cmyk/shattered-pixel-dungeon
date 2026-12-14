@@ -379,7 +379,12 @@ public class Dungeon {
 					}
 					break;
 				case 25:
-					level = new HallsBossLevel();
+					//모드: 고룡의 둥지 루트는 붉은 고룡의 둥지
+					if (Routes.halls() == Routes.Halls.DRAGON_RUINS){
+						level = new com.shatteredpixel.shatteredpixeldungeon.levels.DragonBossLevel();
+					} else {
+						level = new HallsBossLevel();
+					}
 					break;
 				//모드: 아뮬렛 뒤 챕터 '깨어진 이차원' (26~29층), 30층 요그제바 분체
 				//(원작 26층 아뮬렛 층은 쓰지 않음. 아뮬렛은 25층 요그제바 자리에 생김)

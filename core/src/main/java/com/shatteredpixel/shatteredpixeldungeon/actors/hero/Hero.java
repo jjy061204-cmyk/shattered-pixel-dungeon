@@ -1931,6 +1931,12 @@ public class Hero extends Char {
 				Notes.add(m.landmark());
 			}
 
+			//모드: 고룡의 부위 칸은 영웅 곁에 붙은 것만 적으로 셈 (몸 하나가 25칸)
+			if (m instanceof com.shatteredpixel.shatteredpixeldungeon.actors.mobs.RedDragon.Part
+					&& !Dungeon.level.adjacent( m.pos, pos )){
+				continue;
+			}
+
 			if (fieldOfView[ m.pos ] && m.alignment == Alignment.ENEMY) {
 				visible.add(m);
 				if (!visibleEnemies.contains( m )) {
