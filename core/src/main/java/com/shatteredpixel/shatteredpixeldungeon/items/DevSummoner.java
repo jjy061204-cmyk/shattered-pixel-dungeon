@@ -67,14 +67,24 @@ public class DevSummoner extends Item {
 		  com.shatteredpixel.shatteredpixeldungeon.actors.mobs.CrystalVeinMobs.CrystalArmoredBrute.class, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.CrystalVeinMobs.CrystalRedShaman.class,
 		  com.shatteredpixel.shatteredpixeldungeon.actors.mobs.CrystalVeinMobs.CrystalBlueShaman.class, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.CrystalVeinMobs.CrystalPurpleShaman.class,
 		  com.shatteredpixel.shatteredpixeldungeon.actors.mobs.CrystalVeinMobs.CrystalSpinner.class, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.CrystalVeinMobs.CrystalDM200.class,
-		  com.shatteredpixel.shatteredpixeldungeon.actors.mobs.CrystalVeinMobs.CrystalDM201.class }
+		  com.shatteredpixel.shatteredpixeldungeon.actors.mobs.CrystalVeinMobs.CrystalDM201.class },
+		//갈림길: 고룡의 둥지 (21~24층)
+		{ DragonNestMobs.DragonPriestess.class, DragonNestMobs.Wyvern.class, DragonNestMobs.DragonkinHunter.class,
+		  DragonNestMobs.Whelp.class, DragonNestMobs.EggNest.class, DragonNestMobs.BoneDragon.class }
 	};
 
 	//보스: 그 자리 소환이 되는 보스(구)와, 전용 무대가 있어야 하는 보스(그 층으로 이동)
-	public static final Class<?>[] BOSSES = { Goo.class, Tengu.class, DM300.class, DwarfKing.class, YogDzewa.class, SanctuaryColossus.class, GnollWarlord.class,
+	public static final Class<?>[] BOSSES = { Goo.class, Tengu.class, DM300.class, DwarfKing.class, YogDzewa.class, RedDragon.class, SanctuaryColossus.class, GnollWarlord.class,
 			com.shatteredpixel.shatteredpixeldungeon.actors.mobs.VampireLord.class, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.CrystalDM300.class,
 			com.shatteredpixel.shatteredpixeldungeon.actors.mobs.YogFragment.class };
-	public static final int[] BOSS_DEPTH = { 5, 10, 15, 20, 25, -1, 15, 15, 15, 30 };   //-1: 이차원의 성소 2층
+	public static final int[] BOSS_DEPTH = { 5, 10, 15, 20, 25, 25, -1, 15, 15, 15, 30 };   //-1: 이차원의 성소 2층
+
+	//25층 보스는 고른 지옥 테마에 따라 다름 (요그제바 = 원작 지옥, 붉은 고룡 = 고룡의 둥지)
+	public static com.shatteredpixel.shatteredpixeldungeon.levels.Routes.Halls hallsRoute( Class<?> boss ){
+		if (boss == YogDzewa.class) return com.shatteredpixel.shatteredpixeldungeon.levels.Routes.Halls.DEMON_HALLS;
+		if (boss == RedDragon.class) return com.shatteredpixel.shatteredpixeldungeon.levels.Routes.Halls.DRAGON_RUINS;
+		return null;
+	}
 
 	//광산 보스는 그 갈림길 루트의 15층에만 있음
 	public static com.shatteredpixel.shatteredpixeldungeon.levels.Routes.Caves bossRoute( Class<?> boss ){
@@ -94,6 +104,7 @@ public class DevSummoner extends Item {
 			case 7:  return DevRemote.txt( "gnoll_empire" );
 			case 8:  return DevRemote.txt( "vampire_castle" );
 			case 9:  return DevRemote.txt( "crystal_vein" );
+			case 10: return DevRemote.txt( "dragon_nest" );
 			default: return DevRemote.txt( "bosses" );
 		}
 	}
@@ -190,6 +201,14 @@ public class DevSummoner extends Item {
 				com.shatteredpixel.shatteredpixeldungeon.levels.SanctuaryQuest.travel(
 						com.shatteredpixel.shatteredpixeldungeon.levels.SanctuaryBossLevel.BRANCH );
 			}
+		} else if (hallsRoute( BOSSES[index] ) != null){
+			//25층 보스: 그 보스의 지옥 테마로 바꾸고(테스트용, 21~25층을 새로 만듦) 보스 층을 새로 만들어 이동
+			if (Dungeon.level != null && Dungeon.level.locked){
+				GLog.w( DevRemote.txt( "locked" ) );
+				return;
+			}
+			DevRemote.setHallsRoute( hallsRoute( BOSSES[index] ) );
+			DevRemote.travelFresh( 25 );
 		} else if (bossRoute( BOSSES[index] ) != null){
 			//광산 보스: 그 루트가 아니면 못 감, 루트를 아직 안 골랐으면 그 루트로 정함
 			com.shatteredpixel.shatteredpixeldungeon.levels.Routes.Caves need = bossRoute( BOSSES[index] );

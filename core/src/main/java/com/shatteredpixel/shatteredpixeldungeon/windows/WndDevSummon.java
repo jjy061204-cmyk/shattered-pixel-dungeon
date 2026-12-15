@@ -146,6 +146,12 @@ public class WndDevSummon extends Window {
 	//몹 그림을 16칸 안에 맞춘 아이콘
 	private static Image icon( Mob m ){
 		Image icon;
+		if (m instanceof com.shatteredpixel.shatteredpixeldungeon.actors.mobs.RedDragon){
+			//고룡은 그림이 너무 커서 16칸으로 줄이면 알아볼 수 없음 → 체력바의 용 머리 초상
+			icon = new Image( com.shatteredpixel.shatteredpixeldungeon.Assets.Interfaces.DRAGON_HP, 100, 58, 24, 24 );
+			icon.scale.set( 16f / 24f );
+			return icon;
+		}
 		try {
 			if (m instanceof Mimic) m.alignment = com.shatteredpixel.shatteredpixeldungeon.actors.Char.Alignment.ENEMY;
 			CharSprite sprite = m.sprite();

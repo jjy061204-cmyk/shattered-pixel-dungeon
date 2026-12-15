@@ -117,6 +117,7 @@ public class DevRemote extends Item {
 			protected void onSelect( int index ) {
 				if (index == 6) chooseSanctuary();
 				else if (index == 2 && com.shatteredpixel.shatteredpixeldungeon.levels.Routes.caves == null) chooseCavesRoute( index );
+				else if (index == 4) chooseHallsRoute( index );
 				else chooseDepth( index );
 			}
 		});
@@ -160,6 +161,39 @@ public class DevRemote extends Item {
 				return all[index].ready;
 			}
 		});
+	}
+
+	//지옥 층으로 갈 때: 지옥 테마를 고름 (테스트용이라 언제든 바꿀 수 있음, 바꾸면 21~25층을 새로 만듦)
+	private void chooseHallsRoute( final int region ){
+		final com.shatteredpixel.shatteredpixeldungeon.levels.Routes.Halls[] all = com.shatteredpixel.shatteredpixeldungeon.levels.Routes.Halls.values();
+		final com.shatteredpixel.shatteredpixeldungeon.levels.Routes.Halls now = com.shatteredpixel.shatteredpixeldungeon.levels.Routes.halls;
+		String[] names = new String[all.length];
+		for (int i = 0; i < all.length; i++){
+			if (!all[i].ready) names[i] = Messages.get( com.shatteredpixel.shatteredpixeldungeon.levels.Routes.class, "not_ready", all[i].title() );
+			else if (all[i] == now) names[i] = txt( "route_now", all[i].title() );
+			else names[i] = all[i].title();
+		}
+		GameScene.show( new WndOptions( new ItemSprite( this ), txt( "halls_route_title" ), txt( "halls_route_msg" ), names ){
+			@Override
+			protected void onSelect( int index ) {
+				setHallsRoute( all[index] );
+				chooseDepth( region );
+			}
+			@Override
+			protected boolean enabled( int index ) {
+				return all[index].ready;
+			}
+		});
+	}
+
+	//지옥 테마를 바꿈 (다르면 21~25층을 지워 다음에 갈 때 새 테마로 만들어지게)
+	public static void setHallsRoute( com.shatteredpixel.shatteredpixeldungeon.levels.Routes.Halls r ){
+		boolean changed = com.shatteredpixel.shatteredpixeldungeon.levels.Routes.halls() != r;
+		com.shatteredpixel.shatteredpixeldungeon.levels.Routes.halls = r;
+		if (changed){
+			for (int d = 21; d <= 25; d++) Dungeon.generatedLevels.remove( (Integer) d );
+			GLog.i( txt( "halls_switched", r.title() ) );
+		}
 	}
 
 	//이차원의 성소 1·2층으로 바로 이동 (테스트용)
