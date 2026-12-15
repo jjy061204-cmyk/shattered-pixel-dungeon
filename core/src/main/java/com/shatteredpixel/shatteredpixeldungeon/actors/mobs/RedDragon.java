@@ -9,7 +9,7 @@
  *  - 모든 공격은 주홍빛 예고 칸을 먼저 보여 주고 다음 차례에 들어옴 (시간제한 없음, 피할 수 없는 원거리 공격 없음)
  *  - 근접 공격을 두세 번 몰아친 뒤에는 1~2턴 숨을 고름 (그동안은 공격하지 않음: 때릴 틈)
  *  - 몰아치던 중에 적이 몸을 빼면 곧장 쫓아오지 않고, 한 번은 앞발을 뻗어 한두 칸 떨어진 자리까지 할퀴려 듦 (1턴 예고)
- *  - 두꺼운 비늘: 받는 피해 20% 감소, 모든 속성 피해(모드 속성 피해와 원작 불·냉기·번개)는 거기서 30% 더 덜 받음
+ *  - 두꺼운 비늘: 물리 피해(무기·몸으로 치는 공격) 20% 감소, 모든 속성 피해(모드 속성 피해와 원작 불·냉기·번개) 30% 감소
  *  - 근접 공격·내려찍기·짓밟기에 맞으면 연소와 따로 작은 화염 피해가 묻어남
  *  - 체력 75%·50%·25%마다 방 끝으로 날아가 2턴 동안 숨을 들이마신 뒤, 제자리에서 고개만 돌려 부채꼴을
  *      다섯(도전 모드 여섯) 갈래로 나눠 한 턴에 한 갈래씩 쓸어 내는 브레스. 다음에 탈 갈래가 늘 한 턴 앞서 밝게 표시됨
@@ -303,11 +303,13 @@ public class RedDragon extends Mob {
 		lastHitTime = Actor.now();
 
 		if (!awake) awaken();
-		//두꺼운 비늘: 받는 피해 20% 감소, 원작의 불·냉기·번개 피해는 30% 더 (모드 속성 피해는 resist 에서)
-		if (dmg > 0){
-			float f = 0.8f;
-			if (src != null && !(src instanceof ElementalDamage) && vanillaElemental( src.getClass() )) f *= 0.7f;
-			dmg = Math.max( 1, Math.round( dmg * f ) );
+		//두꺼운 비늘: 물리 피해 20% 감소, 원작의 불·냉기·번개 피해 30% 감소 (모드 속성 피해 30%는 resist 에서)
+		if (dmg > 0 && src != null){
+			float f = 1f;
+			if (src instanceof ElementalDamage) f = 1f;
+			else if (vanillaElemental( src.getClass() )) f = 0.7f;
+			else if (src instanceof Char || src instanceof com.shatteredpixel.shatteredpixeldungeon.items.weapon.Weapon) f = 0.8f;
+			if (f < 1f) dmg = Math.max( 1, Math.round( dmg * f ) );
 		}
 		if (airborne() || (wantBreath && bStage == 0)){
 			if (sprite != null && sprite.visible) sprite.showStatus( CharSprite.POSITIVE, Messages.get( this, "invulnerable" ) );
