@@ -478,6 +478,78 @@ for k, (tl, wv, ph) in enumerate(((8, 8, 1.0), (16, 10, 1.8), (12, 14, 3.0), (-4
 for k, (wg, fl, hb) in enumerate(((0, -0.05, 0), (-2, -0.11, 1), (-3, -0.16, 1), (-3, -0.15, 1), (-1, -0.06, 0), (1, 0.02, 0))):
     S('stretch%d' % k, wing=wg, flap=fl, bob=hb, wing_lift=(0, -2 * hb), head=(-1 if 1 <= k <= 3 else 0, -1 if 1 <= k <= 3 else 0), wave=5, wphase=k, chest=1.5 if 1 <= k <= 3 else 0)
 
+# ── 12-15 둘째 덧붙임 (102~) ──
+# 102-115 브레스 쓸기: 브레스 자세(rd_breath)에서 머리(입가 불길 포함)만 목 뿌리를 축으로 들었다 숙임.
+#         고개 각도 일곱 단계(-15 … +15도, 음수가 위) x 불빛 두 장(일렁임). 자바 RedDragonSprite.sweep 이 단계를 고름
+PB = PAD
+BRE = np.pad(load('breath'), ((PB, PB), (PB, PB), (0, 0)))
+HB, WB = BRE.shape[:2]
+YB, XB = np.mgrid[0:HB, 0:WB].astype(np.float32)
+FEET['breathp'] = (FEET['breath'][0] + PB, FEET['breath'][1] + PB)
+HEAD_B = [(110, 40), (121, 30), (128, 14), (160, 8), (192, 24), (196, 60), (196, 141), (172, 141), (160, 128), (156, 113),
+          (152, 100), (146, 94), (132, 91), (116, 87), (104, 70), (106, 50)]
+def _polyb(pts):
+    m = np.zeros((HB, WB), np.uint8)
+    cv2.fillPoly(m, [np.array(pts, np.int32) + PB], 1)
+    return m > 0
+_HM = _polyb(HEAD_B) & (BRE[..., 3] > 0)
+_BH = BRE.copy(); _BH[~_HM] = 0
+_BB = BRE.copy(); _BB[_HM] = 0
+
+def _grow_b(img, allowed, iters):
+    img = img.copy(); k = key(img)
+    for _ in range(iters):
+        a = img[..., 3] > 0
+        fr = allowed & ~a & (cv2.dilate(a.astype(np.uint8), np.ones((3, 3), np.uint8)) > 0)
+        ys, xs = np.nonzero(fr)
+        if not len(ys): break
+        new = []
+        for y, x in zip(ys, xs):
+            cnt = {}
+            for dy in (-1, 0, 1):
+                for dx in (-1, 0, 1):
+                    yy, xx = y + dy, x + dx
+                    if (dy or dx) and 0 <= yy < HB and 0 <= xx < WB and a[yy, xx]:
+                        c = int(k[yy, xx]); w = 1 if int(img[yy, xx, :3].astype(np.int32).sum()) > 105 else 0.3
+                        cnt[c] = cnt.get(c, 0) + w
+            if cnt: new.append((y, x, max(cnt, key=cnt.get)))
+        for y, x, c in new: k[y, x] = c
+        img = k.view(np.uint8).reshape(HB, WB, 4)
+    return img.copy()
+# 고개를 들면 드러나는 목·가슴 윗부분을 이어 칠함
+_BB = _grow_b(_BB, _HM & (YB - PB > 52) & (XB - PB < 150), 14)
+_PIV_B = (118 + PB, 86 + PB)
+_WR_B = smooth(108, 132, XB - PB)          # 목이 x 108~132 사이에서 휘어짐
+_UP_B = _BH
+for _ in range(3): _UP_B = scale2x(_UP_B)
+_OLC = (40, 10, 14, 255)
+
+def breath_head(deg, lift):
+    sx, sy = rot_src(math.radians(deg), _PIV_B, XB, YB, _WR_B)
+    hr = rs_sample(_UP_B, sx, sy + lift * _WR_B)
+    out = over(_BB, hr)
+    # 머리가 비켜나며 드러난 몸 가장자리에 외곽선
+    a = out[..., 3] > 0
+    near = cv2.dilate(_HM.astype(np.uint8), np.ones((3, 3), np.uint8)) > 0
+    from_body = a & (hr[..., 3] == 0)
+    empty = ~a
+    nb = np.zeros_like(a)
+    nb[1:] |= empty[:-1]; nb[:-1] |= empty[1:]; nb[:, 1:] |= empty[:, :-1]; nb[:, :-1] |= empty[:, 1:]
+    edge = from_body & nb & near
+    out[edge] = _OLC
+    return out
+
+for k, (deg, lift) in enumerate(((-15, 2), (-10, 1), (-5, 1), (0, 0), (5, -1), (10, -1), (15, -2))):
+    img = breath_head(deg, lift)
+    FRAMES.append(('sweep%da' % k, tidy(place(glow_pose(img, 0.5, False), 'breathp'))))
+    FRAMES.append(('sweep%db' % k, tidy(place(glow_pose(img, 0.9, True), 'breathp', dx=-1))))
+# 116-119 숨 고르기 (연타 뒤 쉬는 틈): 고개를 떨군 채 입을 벌리고 가슴이 크게 오르내림 (자바에서 콧김 연기)
+for i in range(4):
+    t = i / 4 * TAU
+    S('pant%d' % i, head=(3, 5 + 1.4 * math.sin(t)), head_rot=7 + 2.0 * math.sin(t), jaw=7 + 4 * max(0.0, math.sin(t)),
+      chest=3.4 * math.sin(t), bob=-1 + 1.3 * math.sin(t), wing=-3 + 2.0 * math.sin(t - 0.6), flap=0.05,
+      tail=-3, wave=4, wphase=t)
+
 def sheet_of(frames):
     n = len(frames)
     rows = (n + COLS - 1) // COLS

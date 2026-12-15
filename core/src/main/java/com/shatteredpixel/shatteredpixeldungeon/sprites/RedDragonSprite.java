@@ -15,6 +15,8 @@
  *   52-53  몸을 일으킴 (내려찍기 준비)  54 내려찍기   55 불꽃 혀
  *   56-67  무거운 걸음 (디디는 장 0·6)   68-71 잠   72-75 깨어남   76-81 포효
  *   82-89  특별 대기: 둘러보고 콧김      90-95 꼬리 휘두름   96-101 날개 펴기
+ * 102-115  브레스 쓸기: 브레스 자세에서 고개만 일곱 단계(위 → 아래)로 돌림, 단계마다 불빛 두 장
+ * 116-119  숨 고르기 (연타 뒤 쉬는 틈): 고개를 떨구고 입을 벌린 채 가슴이 크게 오르내림
  *  발바닥 기준선 BY, 몸 가운데 AX: 5x5 몸의 가운데 칸 아래로 두 칸 내려간 곳이 발바닥
  *
  * This program is free software: you can redistribute it and/or modify
@@ -30,9 +32,9 @@ import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.RedDragon;
 import com.shatteredpixel.shatteredpixeldungeon.effects.CellEmitter;
-import com.shatteredpixel.shatteredpixeldungeon.effects.MagicMissile;
+import com.shatteredpixel.shatteredpixeldungeon.effects.DragonBreathJet;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Speck;
-import com.shatteredpixel.shatteredpixeldungeon.effects.particles.FlameParticle;
+import com.shatteredpixel.shatteredpixeldungeon.effects.particles.DragonFlameParticle;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
 import com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonTilemap;
 import com.watabou.noosa.Camera;
@@ -56,6 +58,14 @@ public class RedDragonSprite extends MobSprite {
 	private Animation pre, inhale, breath, fly, flinchA, roarA, fireS;
 	private Animation rear, rearHold, slamA, spit, staggerA;
 	private Animation sleepA, wakeA, roarIntroA, lookA, swishA, stretchA;
+	//브레스 쓸기: 고개 단계마다 (0 위 … 6 아래), 단계 사이를 넘어가는 한 번짜리 동작
+	public static final int PITCHES = 7;
+	private final Animation[] sweepA = new Animation[PITCHES];
+	private Animation sweepTurn, pantA;
+	private int sweepPitch = 3, sweepTarget = 3;
+	private TextureFilm film;
+	//연타 뒤 숨 고르는 중
+	private boolean panting = false;
 
 	//잠든 채로 둠 (입장 컷씬에서 깨울 때까지)
 	private boolean dozing = false;
@@ -75,6 +85,7 @@ public class RedDragonSprite extends MobSprite {
 
 		texture( Assets.Sprites.DRAGON_BOSS );
 		TextureFilm frames = new TextureFilm( texture, FW, FH );
+		film = frames;
 		HeroSprite.smooth( texture, SCALE );
 		scale.set( SCALE );
 
@@ -156,6 +167,13 @@ public class RedDragonSprite extends MobSprite {
 		die = new Animation( 7, false );
 		die.frames( frames, 45, 46, 46, 47, 48, 49, 50, 51 );
 
+		for (int i = 0; i < PITCHES; i++){
+			sweepA[i] = new Animation( 10, true );
+			sweepA[i].frames( frames, 102 + 2 * i, 103 + 2 * i, 102 + 2 * i, 103 + 2 * i, 103 + 2 * i );
+		}
+		pantA = new Animation( 4, true );
+		pantA.frames( frames, 116, 117, 118, 119, 118, 117 );
+
 		play( idle );
 	}
 
@@ -190,6 +208,7 @@ public class RedDragonSprite extends MobSprite {
 		if (ch instanceof RedDragon){
 			flipHorizontal = ((RedDragon) ch).facing < 0;
 			dozing = !((RedDragon) ch).awake();
+			panting = ((RedDragon) ch).resting();
 		}
 		place( ch.pos );
 		renderShadow = false;
@@ -199,7 +218,108 @@ public class RedDragonSprite extends MobSprite {
 	@Override
 	public void idle() {
 		if (dozing) play( sleepA );
+		else if (panting) play( pantA );
 		else play( idle );
+	}
+
+	// ── 숨 고르기 (연타 뒤 쉬는 틈) ──
+
+	public void pant( boolean on ){
+		panting = on;
+		if (on){
+			if (curAnim != pantA) play( pantA );
+			puff();
+		} else if (curAnim == pantA){
+			play( idle );
+		}
+	}
+
+	public boolean panting(){
+		return panting;
+	}
+
+	//숨을 몰아쉬며 콧구멍에서 연기 (가끔 불티)
+	private void puff(){
+		if (!visible || parent == null) return;
+		PointF m = mouth();
+		com.watabou.noosa.particles.Emitter e = com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene.emitter();
+		if (e != null){
+			e.pos( m.x - 3, m.y + 2, 6, 4 );
+			e.burst( Speck.factory( Speck.SMOKE ), 3 );
+		}
+		if (Random.Int( 2 ) == 0){
+			com.watabou.noosa.particles.Emitter e2 = com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene.emitter();
+			if (e2 != null){
+				e2.pos( m.x - 2, m.y + 2, 4, 3 );
+				e2.burst( DragonFlameParticle.SPARK, 2 );
+			}
+		}
+	}
+
+	// ── 브레스 쓸기 ──
+
+	//고개를 pitch 단계(0 위 … 6 아래)로 돌리며 cells 로 불줄기를 뿜음 (다음 갈래까지 그 자세로 불을 뿜고 있음)
+	public void sweep( int pitch, int[] cells ){
+		pitch = Math.max( 0, Math.min( PITCHES - 1, pitch ) );
+		boolean inSweep = curAnim == sweepTurn || isSweep( curAnim );
+		int from = inSweep ? sweepPitch : 3;
+		sweepTarget = pitch;
+		if (from != pitch){
+			int n = Math.abs( pitch - from ), d = pitch > from ? 1 : -1;
+			int[] fr = new int[n];
+			for (int i = 0; i < n; i++) fr[i] = 102 + 2 * (from + d * (i + 1));
+			sweepTurn = new Animation( 22, false );
+			sweepTurn.frames( film, toObj( fr ) );
+			play( sweepTurn );
+		} else {
+			play( sweepA[pitch] );
+		}
+		sweepPitch = pitch;
+		breathTime = 0;
+		if (parent != null && visible){
+			PointF m = sweepMouth( pitch );
+			DragonBreathJet.fire( m, cells, 0.6f, 110f, true );
+			com.watabou.noosa.particles.Emitter e = com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene.emitter();
+			if (e != null){
+				e.pos( m.x - 6, m.y - 6, 12, 12 );
+				e.burst( DragonFlameParticle.FACTORY, 10 );
+			}
+		}
+	}
+
+	//다 쓸고 나서 고개를 거둠
+	public void sweepEnd(){
+		breathTime = 0.5f;
+	}
+
+	private boolean isSweep( Animation a ){
+		if (a == null) return false;
+		for (Animation s : sweepA) if (s == a) return true;
+		return false;
+	}
+
+	private static Object[] toObj( int[] a ){
+		Object[] o = new Object[a.length];
+		for (int i = 0; i < a.length; i++) o[i] = a[i];
+		return o;
+	}
+
+	//쓸기 자세의 입 (화면 좌표): 브레스 그림의 입(176, 80)을 목 뿌리(118, 86)를 축으로 돌림 — tools/art-src/dragon/boss/anim.py
+	private PointF sweepMouth( int pitch ){
+		float deg = -15 + 5 * pitch;
+		float lift = new float[]{ 2, 1, 1, 0, -1, -1, -2 }[pitch];
+		double a = Math.toRadians( deg );
+		float dx = 176 - 118, dy = 80 - 86;
+		//브레스 그림 좌표 → 칸 좌표 (발바닥 (111,169) 이 (AX, BY))
+		float fx = 118 + (float)(Math.cos( a ) * dx - Math.sin( a ) * dy) + (AX - 111);
+		float fy = 86 + (float)(Math.sin( a ) * dx + Math.cos( a ) * dy) - lift + (BY - 169);
+		float mx = flipHorizontal ? x + (FW - fx) * SCALE : x + fx * SCALE;
+		return new PointF( mx, y + fy * SCALE );
+	}
+
+	public PointF mouthPoint(){
+		if (isSweep( curAnim ) || curAnim == sweepTurn) return sweepMouth( sweepPitch );
+		return mouth();
 	}
 
 	// ── 입장 컷씬 ──
@@ -235,7 +355,7 @@ public class RedDragonSprite extends MobSprite {
 			com.watabou.noosa.particles.Emitter e = com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene.emitter();
 			if (e != null){
 				e.pos( m.x - 12, m.y - 14, 10, 8 );
-				e.burst( FlameParticle.FACTORY, 14 );
+				e.burst( DragonFlameParticle.FACTORY, 16 );
 			}
 			int w = Dungeon.level.width();
 			for (int dx = -3; dx <= 3; dx++){
@@ -283,11 +403,8 @@ public class RedDragonSprite extends MobSprite {
 
 	private void fireCone(){
 		if (ch == null || !visible) return;
-		PointF m = mouth();
-		for (int i = 0; i < 14; i++){
-			((FlameParticle) GameScene_emitter().recycle( FlameParticle.class )).reset(
-					m.x + Random.Float( -4, 4 ), m.y + Random.Float( -4, 4 ) );
-		}
+		com.watabou.noosa.particles.Emitter e = GameScene_emitter();
+		if (e != null) e.burst( DragonFlameParticle.FACTORY, 12 );
 	}
 
 	private com.watabou.noosa.particles.Emitter GameScene_emitter(){
@@ -317,7 +434,7 @@ public class RedDragonSprite extends MobSprite {
 	}
 
 	public void flinch(){
-		if (curAnim == idle || curAnim == lookA || curAnim == swishA || curAnim == stretchA) play( flinchA );
+		if (curAnim == idle || curAnim == lookA || curAnim == swishA || curAnim == stretchA || curAnim == pantA) play( flinchA );
 	}
 
 	//부위가 부서져 비틀거림
@@ -395,23 +512,7 @@ public class RedDragonSprite extends MobSprite {
 			com.watabou.noosa.particles.Emitter e = com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene.emitter();
 			if (e != null){
 				e.pos( m.x - 10, m.y, 20, 30 );
-				e.burst( FlameParticle.FACTORY, 10 );
-			}
-		}
-	}
-
-	//브레스: 입에서 불줄기가 뻗고 예고했던 칸들이 불길에 휩싸임
-	public void breathe( int mouthCell, int[] cells ){
-		play( breath );
-		breathTime = 1.1f;
-		if (parent == null) return;
-		int shown = 0;
-		for (int c : cells){
-			if (c < 0 || c >= Dungeon.level.length() || !Dungeon.level.heroFOV[c]) continue;
-			CellEmitter.get( c ).burst( FlameParticle.FACTORY, 4 );
-			if (shown < 10 && Random.Int( 6 ) == 0){
-				shown++;
-				((MagicMissile) parent.recycle( MagicMissile.class )).reset( MagicMissile.FIRE, mouthCell, c, null );
+				e.burst( DragonFlameParticle.FACTORY, 10 );
 			}
 		}
 	}
@@ -446,7 +547,7 @@ public class RedDragonSprite extends MobSprite {
 		com.watabou.noosa.particles.Emitter e2 = com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene.emitter();
 		if (e2 != null){
 			e2.pos( m.x - 2, m.y, 4, 3 );
-			e2.burst( FlameParticle.FACTORY, 3 );
+			e2.burst( DragonFlameParticle.SPARK, 3 );
 		}
 	}
 
@@ -463,6 +564,14 @@ public class RedDragonSprite extends MobSprite {
 
 	@Override
 	public void onComplete( Animation anim ) {
+		if (anim == sweepTurn){
+			play( sweepA[sweepTarget] );
+			return;
+		}
+		if (anim == pantA){
+			puff();
+			return;
+		}
 		if (anim == idle && !dozing && ch instanceof RedDragon && ch.isAlive() && !isMoving){
 			if (++idleLoops >= nextSpecial){
 				idleLoops = 0;
@@ -508,7 +617,7 @@ public class RedDragonSprite extends MobSprite {
 	public void update() {
 		super.update();
 
-		if (breathTime > 0 && (breathTime -= Game.elapsed) <= 0 && curAnim == breath){
+		if (breathTime > 0 && (breathTime -= Game.elapsed) <= 0 && (curAnim == breath || isSweep( curAnim ) || curAnim == sweepTurn)){
 			idle();
 		}
 

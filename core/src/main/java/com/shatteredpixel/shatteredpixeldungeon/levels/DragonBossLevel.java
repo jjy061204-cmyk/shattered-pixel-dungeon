@@ -388,6 +388,7 @@ public class DragonBossLevel extends Level implements DragonNest {
 	}
 
 	//횃불이 켜진 뒤로는 방(용암 수로·벽 포함) 안에 있으면 방 전체가 보임
+	//  원작 시야 갱신(Dungeon.observe)은 영웅 둘레 시야 거리 안의 안개만 걷으므로, 방 전체를 '가 본 곳'으로 하고 안개도 방 전체를 다시 그림
 	@Override
 	public void updateFieldOfView( Char c, boolean[] fieldOfView ) {
 		super.updateFieldOfView( c, fieldOfView );
@@ -395,6 +396,12 @@ public class DragonBossLevel extends Level implements DragonNest {
 				&& c.buff( com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Blindness.class ) == null){
 			for (int i = 0; i < length() && i < fieldOfView.length; i++){
 				if (inRoom( i ) && (litCells == null || litCells[i])) fieldOfView[i] = true;
+			}
+			if (fieldOfView == heroFOV){
+				for (int i = 0; i < length() && i < visited.length; i++){
+					if (fieldOfView[i] && inRoom( i )) visited[i] = true;
+				}
+				GameScene.updateFog( 0, 0, width(), SEAL_ROW );
 			}
 		}
 	}
@@ -445,6 +452,25 @@ public class DragonBossLevel extends Level implements DragonNest {
 		if (fx && any) Sample.INSTANCE.play( Assets.Sounds.BURNING, 0.6f, Random.Float( 0.9f, 1.1f ) );
 		if (wave >= TORCH_WAVES - 1) litCells = null;
 		Dungeon.observe();
+	}
+
+	//둥지 고리의 금줄이 고룡의 숨결에 달아올라, 잠든 고룡과 둘레가 한꺼번에 드러남 (컷씬에서 카메라가 고룡에게 갈 때)
+	public void revealNest( RedDragon d ){
+		if (litCells == null || d == null) return;
+		int w = width();
+		int cx = d.pos % w, cy = d.pos / w;
+		for (int i = 0; i < length(); i++){
+			int dx = i % w - cx, dy = i / w - cy;
+			//고룡 그림이 몸 칸 위로 세 칸쯤 솟아 있어서 위쪽을 넉넉히
+			if (Math.abs( dx ) <= 6 && dy >= -7 && dy <= 4) litCells[i] = true;
+		}
+		Dungeon.observe();
+		for (int i = 0; i < length(); i++){
+			if (map[i] == Terrain.EMPTY_DECO && heroFOV[i] && Random.Int( 3 ) == 0){
+				CellEmitter.get( i ).burst( Speck.factory( Speck.LIGHT ), 2 );
+			}
+		}
+		Sample.INSTANCE.play( Assets.Sounds.BURNING, 0.4f, 0.7f );
 	}
 
 	//모든 횃불을 켜고 방 전체를 밝힘 (컷씬이 끝나거나 건너뛸 때)

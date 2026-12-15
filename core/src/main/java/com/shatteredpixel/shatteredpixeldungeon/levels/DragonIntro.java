@@ -4,7 +4,7 @@
  *
  *  영웅이 보스 방에 들어서면(입구는 이미 무너짐) 조작을 잠그고:
  *   1) 입구 쪽 양옆 화로 기둥부터 위로, 마지막에 북쪽 벽 횃불이 차례로 켜지며 방이 밝아짐
- *   2) 카메라가 둥지에 잠든 고룡에게로
+ *   2) 카메라가 둥지에 잠든 고룡에게로 — 둥지 고리가 달아오르며 고룡의 온몸이 한꺼번에 드러남
  *   3) 고룡이 눈을 뜨고 몸을 일으킴 → 날개를 활짝 펴고 포효 (땅이 크게 울리고 횃불이 일렁임)
  *   4) 카메라가 영웅에게 돌아오며 고룡 전용 체력바가 차오름
  *  게임 시간은 흐르지 않음 (영웅이 움직이지 않으니 고룡도 움직이지 않음). 1.2초 뒤부터 화면을 누르면 건너뜀
@@ -33,8 +33,10 @@ public class DragonIntro extends Window {
 
 	private static DragonIntro instance;
 
-	private static final float WAVE0 = 0.6f, WAVE_GAP = 0.28f;
-	private static final float T_PAN = 0.9f;
+	private static final float WAVE0 = 0.5f, WAVE_GAP = 0.24f;
+	private static final float T_PAN = 0.8f;
+	//카메라가 다가가는 동안 둥지가 달아오름
+	private static final float T_NEST = 1.0f;
 	private static final float T_WAKE = WAVE0 + WAVE_GAP * (DragonBossLevel.TORCH_WAVES - 1) + 0.5f;
 	private static final float T_ROAR = T_WAKE + 0.75f;
 	private static final float T_BACK = T_ROAR + 1.75f;
@@ -45,7 +47,7 @@ public class DragonIntro extends Window {
 
 	private float t = 0;
 	private int wave = 0;
-	private boolean panned, woke, roared, barShown, done;
+	private boolean panned, nestLit, woke, roared, barShown, done;
 
 	public DragonIntro( DragonBossLevel level, RedDragon dragon ){
 		super();
@@ -75,8 +77,14 @@ public class DragonIntro extends Window {
 
 		if (!panned && t >= T_PAN){
 			panned = true;
+			//고룡 그림 한가운데(몸 칸보다 위로 솟음)로
 			PointF p = DungeonTilemap.tileCenterToWorld( dragon.pos );
-			Camera.main.panTo( new PointF( p.x, p.y - 12 ), 2.2f );
+			Camera.main.panTo( new PointF( p.x, p.y - 24 ), 2.4f );
+		}
+
+		if (!nestLit && t >= T_NEST){
+			nestLit = true;
+			level.revealNest( dragon );
 		}
 
 		if (!woke && t >= T_WAKE){
@@ -104,6 +112,10 @@ public class DragonIntro extends Window {
 	private void finish(){
 		if (done) return;
 		done = true;
+		if (!nestLit){
+			nestLit = true;
+			level.revealNest( dragon );
+		}
 		while (wave < DragonBossLevel.TORCH_WAVES) level.igniteWave( wave++, false );
 		level.finishLighting();
 		if (dragon.sprite instanceof RedDragonSprite){

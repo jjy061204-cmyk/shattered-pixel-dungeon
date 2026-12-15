@@ -8,7 +8,7 @@ ROOT = os.path.join(HERE, '..', '..', '..', '..', 'core', 'src', 'main', 'assets
 A = 'actors.mobs.reddragon.'
 KO_A = {
     A+'name': '붉은 고룡',
-    A+'desc': '벽화에 새겨진 맹약의 용입니다. 오래전 요그제바를 봉인하는 일을 돕고 이 둥지에서 긴 잠에 들었지만, 그 꿈속으로 요그제바의 기운이 스며들었습니다. 이제 고룡은 맹약을 잊고, 둥지에 들어서는 모든 것을 적으로 여깁니다.\n\n몸집이 워낙 커서 머리, 앞발, 날개, 꼬리가 저마다 따로 싸웁니다. 어느 쪽에 붙어 있느냐에 따라 날아드는 공격이 달라지고, 한 부위만 계속 노리면 그 부위를 부술 수도 있습니다.\n\n크게 다칠 때마다 방 끝으로 물러나 숨을 들이마십니다. 그 숨결 앞에서 버틸 수 있는 것은 흰 대리석 기둥과 금빛 샘뿐입니다.',
+    A+'desc': '벽화에 새겨진 맹약의 용입니다. 오래전 요그제바를 봉인하는 일을 돕고 이 둥지에서 긴 잠에 들었지만, 그 꿈속으로 요그제바의 기운이 스며들었습니다. 이제 고룡은 맹약을 잊고, 둥지에 들어서는 모든 것을 적으로 여깁니다.\n\n몸집이 워낙 커서 머리, 앞발, 날개, 꼬리가 저마다 따로 싸웁니다. 어느 쪽에 붙어 있느냐에 따라 날아드는 공격이 달라지고, 한 부위만 계속 노리면 그 부위를 부술 수도 있습니다. 비늘에 불기운이 서려 있어서 어느 공격에 맞든 살갗이 그을립니다. 몇 번 몰아친 뒤에는 숨을 고르느라 잠시 멈춥니다.\n\n크게 다칠 때마다 방 끝으로 물러나 숨을 들이마시고, 고개를 돌려 가며 방을 불길로 쓸어 냅니다. 흰 대리석 기둥 뒤와 금빛 샘, 그리고 불길이 이미 지나간 자리가 몸을 피할 곳입니다.',
     A+'notice': '...누가 내 잠을 깨우느냐.',
     A+'invulnerable': '닿지 않음',
     A+'bite': '물기!',
@@ -21,8 +21,10 @@ KO_A = {
     A+'fireball': '불씨탄!',
     A+'inhale': '숨을 들이마신다!',
     A+'warn_first': '고룡이 노리는 칸이 붉게 빛납니다. 다음 차례에 그곳으로 공격이 들어옵니다.',
-    A+'breath_warn': '고룡이 깊게 숨을 들이마십니다! 기둥 뒤나 금빛 샘으로 몸을 피하십시오.',
+    A+'breath_warn': '고룡이 깊게 숨을 들이마십니다! 불길은 고개를 따라 방을 한 갈래씩 쓸고 지나갑니다. 밝게 빛나는 칸이 다음에 탈 자리이니, 기둥 뒤나 금빛 샘, 이미 불길이 지나간 자리로 몸을 피하십시오.',
     A+'breath_again': '고룡이 다시 숨을 들이마십니다!',
+    A+'rest': '숨 고르기',
+    A+'rest_first': '몰아치던 고룡이 고개를 떨구고 숨을 몰아쉽니다. 지금이 틈입니다!',
     A+'slam_warn': '고룡이 뒷발로 몸을 일으킵니다! 내려찍기 전에 앞을 비키십시오.',
     A+'flood': '둥지가 흔들리고 용암 수로가 넘쳐흐르기 시작합니다!',
     A+'phase2': '용암 수로가 부글부글 끓어오릅니다.',
@@ -51,10 +53,12 @@ KO_A = {
     'actors.mobs.reddragon$part.desc': '붉은 고룡의 거대한 몸입니다.',
     'actors.mobs.reddragon$blight.name': '요그제바의 타락',
     'actors.mobs.reddragon$blight.desc': '타락한 고룡에게 입은 상처에 보랏빛 기운이 스며들었습니다. 이 기운이 남아 있는 동안은 체력이 회복되지 않습니다.\n\n남은 시간: %s턴.',
+    'actors.blobs.dragonflame.name': '용의 불',
+    'actors.blobs.dragonflame.desc': '여기에 용의 불길이 사납게 치솟고 있다.',
 }
 EN_A = {
     A+'name': 'red elder dragon',
-    A+'desc': 'The dragon of the pact carved into the murals. Long ago it helped seal Yog-Dzewa away and then fell into a deep sleep in this nest, but Yog-Dzewa\'s influence seeped into its dreams. Now the dragon has forgotten the pact and treats anything that enters its nest as an enemy.\n\nIt is so large that its head, claws, wings and tail each fight on their own. The attacks you face depend on which side of it you stand, and if you keep striking one part, you may be able to break it.\n\nWhenever it is badly hurt, it retreats to the edge of the room and draws in a deep breath. Only the white marble pillars and the golden springs can stand up to that fire.',
+    A+'desc': 'The dragon of the pact carved into the murals. Long ago it helped seal Yog-Dzewa away and then fell into a deep sleep in this nest, but Yog-Dzewa\'s influence seeped into its dreams. Now the dragon has forgotten the pact and treats anything that enters its nest as an enemy.\n\nIt is so large that its head, claws, wings and tail each fight on their own. The attacks you face depend on which side of it you stand, and if you keep striking one part, you may be able to break it. Heat clings to its scales, so every blow it lands scorches the skin. After a few strikes in a row it stops to catch its breath.\n\nWhenever it is badly hurt, it retreats to the edge of the room, draws in a deep breath, and sweeps the room with fire as it turns its head. Shelter lies behind the white marble pillars, in the golden springs, and where the flames have already passed.',
     A+'notice': '...Who dares wake me?',
     A+'invulnerable': 'out of reach',
     A+'bite': 'bite!',
@@ -67,8 +71,10 @@ EN_A = {
     A+'fireball': 'fire bomb!',
     A+'inhale': 'inhaling!',
     A+'warn_first': 'The tiles the dragon is aiming at glow red. Its attack will land there on its next turn.',
-    A+'breath_warn': 'The dragon draws a deep breath! Take cover behind a pillar or in a golden spring.',
+    A+'breath_warn': 'The dragon draws a deep breath! Its fire will sweep the room one swath at a time, following its head. The brightly marked tiles burn next - take cover behind a pillar, in a golden spring, or where the flames have already passed.',
     A+'breath_again': 'The dragon draws breath again!',
+    A+'rest': 'catching breath',
+    A+'rest_first': 'The dragon lowers its head and heaves for breath after its onslaught. Now is your chance!',
     A+'slam_warn': 'The dragon rears up on its hind legs! Get out from in front of it before it comes down.',
     A+'flood': 'The nest shakes and the lava channel begins to overflow!',
     A+'phase2': 'The lava channel begins to boil.',
@@ -97,6 +103,8 @@ EN_A = {
     'actors.mobs.reddragon$part.desc': 'The vast body of the red elder dragon.',
     'actors.mobs.reddragon$blight.name': 'Yog-Dzewa\'s corruption',
     'actors.mobs.reddragon$blight.desc': 'Purple taint has seeped into a wound from the corrupted dragon. While it lingers, you cannot regain health.\n\nTurns remaining: %s.',
+    'actors.blobs.dragonflame.name': 'dragonfire',
+    'actors.blobs.dragonflame.desc': 'Dragonfire is roaring here.',
 }
 L = 'levels.dragonbosslevel.'
 KO_L = {
