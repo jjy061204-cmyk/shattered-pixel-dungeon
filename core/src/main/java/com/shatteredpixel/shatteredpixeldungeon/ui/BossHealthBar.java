@@ -28,7 +28,6 @@ import com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.RedDragon;
 import com.shatteredpixel.shatteredpixeldungeon.effects.particles.BloodParticle;
-import com.shatteredpixel.shatteredpixeldungeon.effects.particles.FlameParticle;
 import com.watabou.noosa.Game;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
@@ -63,9 +62,9 @@ public class BossHealthBar extends Component {
 
 	private boolean large;
 
-	//모드: 붉은 고룡 전용 체력바 (금 테두리 틀·용 머리 초상·불길 막대·숨결 단계 눈금, 막대 끝 불티)
+	//모드: 붉은 고룡 전용 체력바 — 원작 체력바 그대로에 금 테두리만 둘러씌우고(바깥으로 BM칸 넘침), 초상은 용 머리
 	private boolean dragonLook;
-	private Emitter embers;
+	private static final int BM = 3;
 	//처음 나타날 때 막대가 차오름 (1이면 끝남)
 	private static float introFill = 1f;
 
@@ -103,22 +102,32 @@ public class BossHealthBar extends Component {
 		this.large = SPDSettings.interfaceSize() != 0;
 		dragonLook = dragonBoss();
 		String asset = dragonLook ? Assets.Interfaces.DRAGON_HP : BossHealthBar.asset;
-		//고룡 그림의 작은 막대 자리 (원작은 x 71)
-		int sx = dragonLook ? 64 : 71;
 
+		if (dragonLook){
+			bar = large ? new Image(asset, 0, 22, 134, 36) : new Image(asset, 0, 0, 70, 22);
+			add(bar);
+			width = bar.width - 2 * BM;
+			height = bar.height - 2 * BM;
+			shieldHP = large ? new Image(asset, 0, 67, 96, 9) : new Image(asset, 72, 5, 47, 4);
+			add(shieldHP);
+			hp = large ? new Image(asset, 0, 58, 96, 9) : new Image(asset, 72, 0, 47, 4);
+			add(hp);
+			Dot = large ? new Image(asset, 0, 58, 96, 9) : new Image(asset, 72, 0, 47, 4);
+		} else {
 		bar = large ? new Image(asset, 0, 16, 128, 30) : new Image(asset, 0, 0, 64, 16);
 		add(bar);
 
 		width = bar.width;
 		height = bar.height;
 
-		shieldHP = large ? new Image(asset, 0, 55, 96, 9) : new Image(asset, sx, 5, 47, 4);
+		shieldHP = large ? new Image(asset, 0, 55, 96, 9) : new Image(asset, 71, 5, 47, 4);
 		add(shieldHP);
 
-		hp = large ? new Image(asset, 0, 46, 96, 9) : new Image(asset, sx, 0, 47, 4);
+		hp = large ? new Image(asset, 0, 46, 96, 9) : new Image(asset, 71, 0, 47, 4);
 		add(hp);
 
-		Dot = large ? new Image(asset, 0, 46, 96, 9) : new Image(asset, sx, 0, 47, 4);
+		Dot = large ? new Image(asset, 0, 46, 96, 9) : new Image(asset, 71, 0, 47, 4);
+		}
 		Dot.hardlight(0, 0, 0);
 		Dot.alpha(0.25f);
 		add(Dot);
@@ -153,21 +162,13 @@ public class BossHealthBar extends Component {
 		}
 
 		if (dragonLook) {
-			skull = large ? new Image(asset, 100, 46, 24, 24) : new Image(asset, 112, 0, 12, 12);
+			skull = large ? new Image(asset, 100, 58, 24, 24) : new Image(asset, 122, 0, 12, 12);
 		} else if (boss != null && large) {
 			skull = boss.sprite();
 		} else {
 			skull = new Image(asset, 64, 0, 6, 6);
 		}
 		add(skull);
-
-		embers = new Emitter();
-		embers.autoKill = false;
-		embers.on = false;
-		if (dragonLook){
-			embers.pour(FlameParticle.FACTORY, large ? 0.18f : 0.3f);
-		}
-		add(embers);
 
 		blood = new Emitter();
 		blood.pos(skull);
@@ -179,11 +180,13 @@ public class BossHealthBar extends Component {
 
 	@Override
 	protected void layout() {
-		bar.x = x;
-		bar.y = y;
+		//고룡: 테두리 그림만 바깥으로 넘치고, 막대·초상 자리는 원작과 같음
+		int bm = dragonLook ? BM : 0;
+		bar.x = x - bm;
+		bar.y = y - bm;
 
-		hp.x = shieldHP.x = Dot.x = bar.x+(large ? 30 : 15);
-		hp.y = shieldHP.y = Dot.y = bar.y+(large ? 2 : 3);
+		hp.x = shieldHP.x = Dot.x = x+(large ? 30 : 15);
+		hp.y = shieldHP.y = Dot.y = y+(large ? 2 : 3);
 
 		if (!large) hpText.scale.set(PixelScene.align(0.5f));
 		hpText.x = hp.x + (large ? (96-hpText.width())/2f : 1);
@@ -191,7 +194,7 @@ public class BossHealthBar extends Component {
 		hpText.y -= 0.001f; //prefer to be slightly higher
 		PixelScene.align(hpText);
 
-		bossInfo.setRect(x, y, bar.width, bar.height);
+		bossInfo.setRect(x, y, width, height);
 
 		if (buffs != null) {
 			buffs.maxBuffs = 12;
@@ -209,8 +212,8 @@ public class BossHealthBar extends Component {
 			skull.scale.set(skull.scale.x * PixelScene.align(24f/Math.max(skull.width(), skull.height())));
 		}
 
-		skull.x = bar.x + (paneSize - skull.width())/2f;
-		skull.y = bar.y + (paneSize - skull.height())/2f;
+		skull.x = x + (paneSize - skull.width())/2f;
+		skull.y = y + (paneSize - skull.height())/2f;
 	}
 
 	@Override
@@ -255,11 +258,6 @@ public class BossHealthBar extends Component {
 				hp.scale.x = healthPercent;
 				shieldHP.scale.x = healthPercent + shieldPercent;
 
-				//고룡: 막대 끝에서 불티가 피어오름
-				if (dragonLook && embers != null){
-					embers.on = healthPercent > 0.01f;
-					embers.pos(hp.x + hp.width() - 2, hp.y, 2, hp.height());
-				}
 				Dot.scale.x = Math.min(DOTPercent, shieldHP.scale.x);
 				Dot.x = shieldHP.x + shieldHP.width() - Dot.width();
 
