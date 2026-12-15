@@ -64,6 +64,23 @@ public class DragonSwipe extends Image {
 		GameScene.effect( s );
 	}
 
+	//뻗어 할퀴기(앞): 칸 a(위)에서 칸 b(아래)까지 세로 한 줄을 위에서 아래로 긋음
+	public static void clawDown( int top, int bottom, boolean faceLeft, float delay ){
+		if (!seen( top, bottom )) return;
+		DragonSwipe s = new DragonSwipe( CLAW, delay );
+		int w = Dungeon.level.width();
+		float x0 = (top % w + 0.5f) * DungeonTilemap.SIZE, y0 = (top / w + 0.5f) * DungeonTilemap.SIZE;
+		float y1 = (bottom / w + 0.5f) * DungeonTilemap.SIZE;
+		float len = Math.abs( y1 - y0 ) + DungeonTilemap.SIZE;
+		s.scale.set( len / CW, 0.5f );
+		s.x = x0 - CW / 2f;
+		s.y = (y0 + y1) / 2f - CH / 2f;
+		s.angle = 90;
+		//발톱 끝이 고룡 쪽(뒤)으로 휘게
+		s.flipVertical = !faceLeft;
+		GameScene.effect( s );
+	}
+
 	//꼬리: 칸 a(위)에서 칸 b(아래)까지 세로 한 줄. 휩쓴 자국이 몸 바깥쪽(뒤)으로 볼록하게
 	public static void tail( int top, int bottom, boolean faceLeft, float delay ){
 		if (!seen( top, bottom )) return;

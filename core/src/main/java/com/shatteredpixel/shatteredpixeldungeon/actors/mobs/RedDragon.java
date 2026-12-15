@@ -8,6 +8,8 @@
  *      멀리 = 다가오거나(2턴에 한 칸) 불덩이
  *  - 모든 공격은 주홍빛 예고 칸을 먼저 보여 주고 다음 차례에 들어옴 (시간제한 없음, 피할 수 없는 원거리 공격 없음)
  *  - 근접 공격을 두세 번 몰아친 뒤에는 1~2턴 숨을 고름 (그동안은 공격하지 않음: 때릴 틈)
+ *  - 몰아치던 중에 적이 몸을 빼면 곧장 쫓아오지 않고, 한 번은 앞발을 뻗어 한두 칸 떨어진 자리까지 할퀴려 듦 (1턴 예고)
+ *  - 두꺼운 비늘: 받는 피해 20% 감소, 모든 속성 피해(모드 속성 피해와 원작 불·냉기·번개)는 거기서 30% 더 덜 받음
  *  - 근접 공격·내려찍기·짓밟기에 맞으면 연소와 따로 작은 화염 피해가 묻어남
  *  - 체력 75%·50%·25%마다 방 끝으로 날아가 2턴 동안 숨을 들이마신 뒤, 제자리에서 고개만 돌려 부채꼴을
  *      다섯(도전 모드 여섯) 갈래로 나눠 한 턴에 한 갈래씩 쓸어 내는 브레스. 다음에 탈 갈래가 늘 한 턴 앞서 밝게 표시됨
@@ -48,6 +50,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Paralysis;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Sleep;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Terror;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Vertigo;
+import com.shatteredpixel.shatteredpixeldungeon.actors.elemental.ElementalDamage;
 import com.shatteredpixel.shatteredpixeldungeon.effects.CellEmitter;
 import com.shatteredpixel.shatteredpixeldungeon.effects.DragonBreathJet;
 import com.shatteredpixel.shatteredpixeldungeon.effects.DragonFireball;
@@ -260,6 +263,34 @@ public class RedDragon extends Mob {
 		return airborne() || super.isInvulnerable( effect );
 	}
 
+	//모든 속성 피해 30% 덜 받음 (정령 속성·에테르 — ElementalDamage.hit 이 Char.damage 를 거치며 여기서 줄어듦)
+	@Override
+	public float resist( Class effect ) {
+		float r = super.resist( effect );
+		if (effect != null && ElementalDamage.class.isAssignableFrom( effect )) r *= 0.7f;
+		return r;
+	}
+
+	//원작의 원소 피해 출처 (불·냉기·번개)
+	private static final Class<?>[] VANILLA_ELEMENTAL = {
+			com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Electricity.class,
+			com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfFireblast.class,
+			com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfFrost.class,
+			com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfLightning.class,
+			com.shatteredpixel.shatteredpixeldungeon.items.weapon.enchantments.Blazing.class,
+			com.shatteredpixel.shatteredpixeldungeon.items.weapon.enchantments.Shocking.class,
+			com.shatteredpixel.shatteredpixeldungeon.items.weapon.enchantments.Chilling.class,
+			Burning.class, Frost.class,
+			com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Chill.class,
+			com.shatteredpixel.shatteredpixeldungeon.levels.traps.ShockingTrap.class,
+			com.shatteredpixel.shatteredpixeldungeon.levels.traps.StormTrap.class
+	};
+
+	private static boolean vanillaElemental( Class<?> c ){
+		for (Class<?> v : VANILLA_ELEMENTAL) if (v.isAssignableFrom( c )) return true;
+		return false;
+	}
+
 	//몸이 25칸이라 한 번의 범위 공격(번개 사슬·가스·휩쓸기 등)이 여러 칸에 맞아도 한 번만 셈
 	private Object lastHitKey = null;
 	private float lastHitTime = -1;
@@ -272,6 +303,12 @@ public class RedDragon extends Mob {
 		lastHitTime = Actor.now();
 
 		if (!awake) awaken();
+		//두꺼운 비늘: 받는 피해 20% 감소, 원작의 불·냉기·번개 피해는 30% 더 (모드 속성 피해는 resist 에서)
+		if (dmg > 0){
+			float f = 0.8f;
+			if (src != null && !(src instanceof ElementalDamage) && vanillaElemental( src.getClass() )) f *= 0.7f;
+			dmg = Math.max( 1, Math.round( dmg * f ) );
+		}
 		if (airborne() || (wantBreath && bStage == 0)){
 			if (sprite != null && sprite.visible) sprite.showStatus( CharSprite.POSITIVE, Messages.get( this, "invulnerable" ) );
 			return;
@@ -445,7 +482,7 @@ public class RedDragon extends Mob {
 	//예고해 둔 공격
 	//P_TONGUE(2)는 예전 저장의 '짧은 불길' 자리를 그대로 씀
 	private static final int P_NONE = 0, P_BITE = 1, P_TONGUE = 2, P_CLAW = 3, P_WING = 4, P_TAIL = 5,
-			P_MOVE = 6, P_TURN = 7, P_FIRE = 8, P_FLOOD = 9, P_SLAM = 10;
+			P_MOVE = 6, P_TURN = 7, P_FIRE = 8, P_FLOOD = 9, P_SLAM = 10, P_REACH = 11;
 	private int pendWait = 0;       //2턴 예고: 남은 기다림
 	private int slamCD = 4;
 	private boolean grounded = false;	//날개가 찢겨 땅에서 브레스
@@ -472,6 +509,8 @@ public class RedDragon extends Mob {
 
 	//연타 뒤 숨 고르기
 	private int combo = 0;
+	//몰아치던 중인지 (적이 몸을 빼면 곧장 쫓지 않고 앞발을 뻗어 한 번 할퀴려 듦)
+	private boolean engaged = false;
 	private boolean resting = false, restWarned = false;
 
 	private boolean breathWarned = false, warnedOnce = false;
@@ -628,7 +667,11 @@ public class RedDragon extends Mob {
 			}
 			case Z_FAR: default: {
 				int dist = Dungeon.level.distance( pos, t.pos );
-				if (slamCD <= 0 && hfx >= 4 && hfx <= 6 && Math.abs( hdy ) <= 2 && aimSlam( t )){
+				boolean wasEngaged = engaged;
+				engaged = false;
+				if (wasEngaged && aimReach( t )){
+					//몰아치다가 적이 몸을 빼면 곧장 쫓아오지 않고 앞발을 뻗어 할퀴려 듦
+				} else if (slamCD <= 0 && hfx >= 4 && hfx <= 6 && Math.abs( hdy ) <= 2 && aimSlam( t )){
 					//앞에서 조금 떨어져 있으면 몸을 일으켜 두 칸 앞으로 내려찍음
 				} else if (fireCD <= 0 && dist >= 5){
 					aimFireballs( t );
@@ -740,6 +783,39 @@ public class RedDragon extends Mob {
 
 	private boolean slamWarned = false;
 
+	//뻗어 할퀴기: 몸에서 한두 칸 떨어진 적에게 (옆이면 그 줄과 안쪽 줄을 가로로, 앞이면 그 세로줄과 안쪽 세로줄을 위에서 아래로)
+	//  앞발톱이 부서졌으면 한 줄·세 칸. 뒤쪽(꼬리 쪽)으로 달아난 적에게는 쓰지 않음
+	private boolean aimReach( Char t ){
+		int hdy = t.pos / W() - cy();
+		int hfx = (t.pos % W() - cx()) * facing;
+		int m = Math.max( Math.abs( hfx ), Math.abs( hdy ) );
+		if (m < 4 || m > 5 || hfx < -2) return false;
+		int half = broken[BP_CLAW] ? 1 : 2;
+		ArrayList<Integer> cells = new ArrayList<>();
+		if (hfx < 3 || Math.abs( hdy ) > Math.abs( hfx )){
+			int s = hdy > 0 ? 1 : -1;
+			for (int row : new int[]{ hdy, hdy - s }){
+				if (Math.abs( row ) < 3 || (broken[BP_CLAW] && row != hdy)) continue;
+				for (int fx = hfx - half; fx <= hfx + half; fx++){
+					if (fx >= -2 && fx <= 6) cells.add( rel( fx, row ) );
+				}
+			}
+			pendDir = s;
+		} else {
+			for (int col : new int[]{ hfx, hfx - 1 }){
+				if (col < 3 || (broken[BP_CLAW] && col != hfx)) continue;
+				for (int dy = hdy - half; dy <= hdy + half; dy++){
+					if (Math.abs( dy ) <= 6) cells.add( rel( col, dy ) );
+				}
+			}
+			pendDir = 0;
+		}
+		while (cells.remove( (Integer) (-1) )) ;
+		if (cells.isEmpty()) return false;
+		telegraph( P_REACH, cells, "claw" );
+		return true;
+	}
+
 	//다가가기: 한 칸 옮길 곳과 새로 밟을 칸을 예고
 	private boolean aimStep( Char t ){
 		boolean[] ok = new boolean[Dungeon.level.length()];
@@ -823,11 +899,13 @@ public class RedDragon extends Mob {
 		spend( TICK );
 
 		//근접 공격을 몇 번 이었는지 (걷기·몸 틀기·불씨탄이 끼면 끊김)
-		if (type == P_BITE || type == P_TONGUE || type == P_CLAW || type == P_WING || type == P_TAIL || type == P_SLAM){
+		if (type == P_BITE || type == P_TONGUE || type == P_CLAW || type == P_WING || type == P_TAIL || type == P_SLAM || type == P_REACH){
 			combo++;
 		} else if (type == P_MOVE || type == P_TURN || type == P_FIRE){
 			combo = 0;
 		}
+		//뻗어 할퀸 뒤에는 쫓아감 (계속 뻗어 할퀴지 않게)
+		engaged = type != P_REACH && type != P_MOVE && type != P_TURN && type != P_FIRE && type != P_FLOOD;
 
 		switch (type){
 			case P_TURN:
@@ -871,7 +949,7 @@ public class RedDragon extends Mob {
 					if (ch.isAlive() && !ch.isImmune( Burning.class )) Buff.affect( ch, Burning.class ).reignite( ch, 5f );
 					break;
 				}
-				case P_CLAW:
+				case P_CLAW: case P_REACH:
 					ch.damage( phys( ch, 28, 40 ), this );
 					ember( ch );
 					break;
@@ -918,6 +996,7 @@ public class RedDragon extends Mob {
 
 	private void startRest(){
 		combo = 0;
+		engaged = false;
 		recover = Math.max( recover, phase <= 2 ? 2 : 1 );
 		resting = true;
 		if (sprite instanceof RedDragonSprite) ((RedDragonSprite) sprite).pant( true );
@@ -943,6 +1022,22 @@ public class RedDragon extends Mob {
 			if (type == P_CLAW) DragonSwipe.claw( lo, hi, flip, pendDir < 0, 0.02f );
 			else DragonSwipe.tail( lo, hi, flip, 0.04f );
 		}
+		if (cells.length > 0 && type == P_REACH){
+			//뻗어 할퀴기: 줄(옆은 가로, 앞은 세로)마다 발톱 세 개가 그어짐
+			HashSet<Integer> lines = new HashSet<>();
+			for (int c : cells) lines.add( pendDir != 0 ? c / w : c % w );
+			for (int line : lines){
+				int lo = -1, hi = -1;
+				for (int c : cells){
+					if ((pendDir != 0 ? c / w : c % w) != line) continue;
+					int k = pendDir != 0 ? c % w : c / w;
+					if (lo == -1 || k < (pendDir != 0 ? lo % w : lo / w)) lo = c;
+					if (hi == -1 || k > (pendDir != 0 ? hi % w : hi / w)) hi = c;
+				}
+				if (pendDir != 0) DragonSwipe.claw( lo, hi, flip, pendDir < 0, 0.02f );
+				else DragonSwipe.clawDown( lo, hi, flip, 0.02f );
+			}
+		}
 		if (type == P_TONGUE && sprite instanceof RedDragonSprite && sprite.visible){
 			DragonBreathJet.fire( ((RedDragonSprite) sprite).mouthPoint(), cells, 0.35f, 90f, true );
 		}
@@ -952,7 +1047,7 @@ public class RedDragon extends Mob {
 			switch (type){
 				case P_BITE:   DragonFx.show( DragonFx.BITE, c, flip, false, 0.05f ); break;
 				//앞발: 큰 휩쓸기에 더해 칸마다 불똥
-				case P_CLAW:
+				case P_CLAW: case P_REACH:
 					if (Dungeon.level.heroFOV[c]) CellEmitter.get( c ).start( DragonFlameParticle.SPARK, 0.03f, 3 );
 					break;
 				//날개: 밀어내는 쪽으로 바람
@@ -1232,6 +1327,7 @@ public class RedDragon extends Mob {
 		pendCells = new int[0];
 		pendWait = 0;
 		combo = 0;
+		engaged = false;
 		recover = 0;
 		if (resting){
 			resting = false;
@@ -1643,6 +1739,7 @@ public class RedDragon extends Mob {
 	private static final String COMBO = "combo";
 	private static final String RESTING = "resting";
 	private static final String REST_WARNED = "rest_warned";
+	private static final String ENGAGED = "engaged";
 
 	@Override
 	public void storeInBundle( Bundle bundle ) {
@@ -1679,6 +1776,7 @@ public class RedDragon extends Mob {
 		bundle.put( COMBO, combo );
 		bundle.put( RESTING, resting );
 		bundle.put( REST_WARNED, restWarned );
+		bundle.put( ENGAGED, engaged );
 	}
 
 	@Override
@@ -1728,6 +1826,7 @@ public class RedDragon extends Mob {
 		combo = bundle.getInt( COMBO );
 		resting = bundle.getBoolean( RESTING );
 		restWarned = bundle.getBoolean( REST_WARNED );
+		engaged = bundle.getBoolean( ENGAGED );
 		if (awake){
 			BossHealthBar.assignBoss( this );
 			if (HP <= HT / 2) BossHealthBar.bleed( true );

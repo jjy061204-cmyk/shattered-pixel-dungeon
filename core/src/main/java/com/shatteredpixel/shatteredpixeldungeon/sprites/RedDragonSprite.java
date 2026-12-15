@@ -371,13 +371,13 @@ public class RedDragonSprite extends MobSprite {
 
 	// ── 동작 ──
 
-	private static final int P_BITE = 1, P_TONGUE = 2, P_CLAW = 3, P_WING = 4, P_TAIL = 5, P_MOVE = 6, P_FIRE = 8, P_SLAM = 10;
+	private static final int P_BITE = 1, P_TONGUE = 2, P_CLAW = 3, P_WING = 4, P_TAIL = 5, P_MOVE = 6, P_FIRE = 8, P_SLAM = 10, P_REACH = 11;
 
 	public void windup( int type ){
 		switch (type){
 			case P_BITE: case P_TONGUE: case P_FIRE: play( biteUp ); break;
 			case P_SLAM: play( rear ); break;
-			case P_CLAW: play( clawUp ); break;
+			case P_CLAW: case P_REACH: play( clawUp ); break;
 			case P_WING: play( wingUp ); break;
 			case P_TAIL: play( tailUp ); break;
 			case P_MOVE: play( moveUp ); break;
@@ -394,7 +394,7 @@ public class RedDragonSprite extends MobSprite {
 				break;
 			case P_SLAM: play( slamA ); break;
 			case P_FIRE: play( fireS ); break;
-			case P_CLAW: play( claw ); break;
+			case P_CLAW: case P_REACH: play( claw ); break;
 			case P_WING: play( wing ); break;
 			case P_TAIL: play( tail ); break;
 			default: idle(); break;
