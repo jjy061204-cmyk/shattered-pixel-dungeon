@@ -34,7 +34,8 @@ import com.watabou.utils.Random;
 public class WndSlots extends Window {
 
 	private static final int WIDTH = 130;
-	private static final int SYM = 16;
+	private static final int SYM = 20;      //릴 그림 한 칸 (slots.png: 왼쪽 26칸 너비 띠 = 릴 면 + 그림)
+	private static final int REEL_W = 26;
 	private static final int MX = 1;                  //몸체 왼쪽 자리
 	private static final int BODY_W = 108, BODY_H = 106, LEVER_W = 20;
 	//릴 창 (x0,y0,x1,y1, 몸체 안 좌표, 끝 칸 포함)
@@ -82,7 +83,7 @@ public class WndSlots extends Window {
 			felt.x = MX + w[0]; felt.y = w[1];
 			add( felt );
 			reels[i] = new Image( Assets.Interfaces.SLOTS );
-			reels[i].x = MX + w[0] + (ww - SYM) / 2; reels[i].y = w[1];
+			reels[i].x = MX + w[0] + (ww - REEL_W) / 2; reels[i].y = w[1];
 			reelTop[i] = centerTop( Random.Int( STRIP.length ) );
 			setReel( i );
 			add( reels[i] );
@@ -137,7 +138,7 @@ public class WndSlots extends Window {
 		float bw = (WIDTH - (n - 1) * 2) / (float) n;
 		for (int i = 0; i < n; i++){
 			final int idx = i;
-			betBtns[i] = new CasinoButton( Integer.toString( HighRollerSlots.BETS[i] ), 7 ){
+			betBtns[i] = new CasinoButton( Integer.toString( HighRollerSlots.BETS[i] ), 6 ){
 				@Override
 				protected void onClick() {
 					if (animating) return;
@@ -145,39 +146,39 @@ public class WndSlots extends Window {
 					refresh();
 				}
 			};
-			betBtns[i].setRect( Math.round( i * (bw + 2) ), pos, Math.round( bw ), 14 );
+			betBtns[i].setRect( Math.round( i * (bw + 2) ), pos, Math.round( bw ), 13 );
 			add( betBtns[i] );
 		}
-		pos += 16;
+		pos += 15;
 
-		btnSpin = new CasinoButton( "" ){
+		btnSpin = new CasinoButton( "", 7 ){
 			@Override
 			protected void onClick() {
 				pull();
 			}
 		};
-		btnSpin.setRect( 0, pos, WIDTH, 18 );
+		btnSpin.setRect( 0, pos, WIDTH, 16 );
 		add( btnSpin );
-		pos += 20;
+		pos += 18;
 
-		btnTable = new CasinoButton( Messages.get( this, "table" ), 7 ){
+		btnTable = new CasinoButton( Messages.get( this, "table" ), 6 ){
 			@Override
 			protected void onClick() {
 				GameScene.show( new WndMessage( payTable() ) );
 			}
 		};
-		btnTable.setRect( 0, pos, WIDTH / 2 - 1, 15 );
+		btnTable.setRect( 0, pos, WIDTH / 2 - 1, 13 );
 		add( btnTable );
-		btnShop = new CasinoButton( Messages.get( this, "shop" ), 7 ){
+		btnShop = new CasinoButton( Messages.get( this, "shop" ), 6 ){
 			@Override
 			protected void onClick() {
 				if (animating) return;
 				GameScene.show( new WndPlatinumShop() );
 			}
 		};
-		btnShop.setRect( WIDTH / 2 + 1, pos, WIDTH / 2 - 1, 15 );
+		btnShop.setRect( WIDTH / 2 + 1, pos, WIDTH / 2 - 1, 13 );
 		add( btnShop );
-		pos += 15;
+		pos += 13;
 
 		resize( WIDTH, (int) pos );
 		if (betIndex >= n) betIndex = 0;
@@ -193,7 +194,7 @@ public class WndSlots extends Window {
 	private void setReel( int i ){
 		float top = ((reelTop[i] % STRIP_H) + STRIP_H) % STRIP_H;
 		top = Math.round( top );
-		reels[i].frame( reels[i].texture.uvRectBySize( 0, top, SYM, winH[i] ) );
+		reels[i].frame( reels[i].texture.uvRectBySize( 0, top, REEL_W, winH[i] ) );
 	}
 
 	private int bet(){

@@ -19,6 +19,9 @@ import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 import com.shatteredpixel.shatteredpixeldungeon.ui.Button;
+import com.shatteredpixel.shatteredpixeldungeon.sprites.HeroSprite;
+import com.watabou.input.PointerEvent;
+import com.watabou.noosa.PointerArea;
 import com.shatteredpixel.shatteredpixeldungeon.ui.RenderedTextBlock;
 import com.shatteredpixel.shatteredpixeldungeon.ui.Window;
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
@@ -95,7 +98,7 @@ public class WndPlatinumShop extends Window {
 	private Entry selected;
 	private int rows;
 	private boolean landscape;
-	private int detailH = 56;
+	private int detailH = 52;
 
 	//자리
 	private float gridX, gridY, detailX, detailY, detailW;
@@ -117,8 +120,8 @@ public class WndPlatinumShop extends Window {
 			// ── 세로: 머리 52 / 탭 / 카드 / 쪽 / 자세히 ──
 			width = BODY_W;
 			rows = availH >= 250 ? 3 : 2;
-			buildHeaderH( 0, 0, BODY_W, 56 );
-			float y = 58;
+			buildHeaderH( 0, 0, BODY_W, 60 );
+			float y = 62;
 			gridX = 0; gridY = y + TAB_H + 2;
 			tabsY = y;
 			float gh = rows * (CARD_H + 2) + 10;
@@ -128,7 +131,7 @@ public class WndPlatinumShop extends Window {
 			// ── 가로: 왼쪽(주인·자세히) / 오른쪽(탭·카드) ──
 			int left = 88;
 			width = left + 4 + BODY_W;
-			float headH = availH >= 160 ? 94 : 70;
+			float headH = availH >= 160 ? 94 : 68;
 			detailH = 66;
 			buildHeaderV( 0, 0, left, headH );
 			detailX = 0; detailY = headH + 2; detailW = left;
@@ -153,9 +156,31 @@ public class WndPlatinumShop extends Window {
 		return new Image( Assets.Interfaces.PLATINUM_SHOP, 176, 0, 7, 7 );
 	}
 
-	//주인 그림: 게임 안 1배 도트 60x53
+	//주인 그림: 사용자가 준 GPT 그림을 원래 도트 격자 가까이 줄인 110x100을 1/2로 그림 (게임 안 55x50)
 	private Image keeper(){
-		return new Image( Assets.Interfaces.PLATINUM_KEEPER );
+		Image k = new Image( Assets.Interfaces.PLATINUM_KEEPER );
+		k.scale.set( 0.5f );
+		HeroSprite.smooth( k.texture, 0.5f );
+		return k;
+	}
+
+	private Image keeperImg;
+	private float keeperY, hop = 0;
+
+	private void addKeeper( Image k ){
+		keeperImg = k;
+		keeperY = k.y;
+		add( k );
+		//주인을 누르면 한 마디 (살짝 폴짝)
+		PointerArea tap = new PointerArea( k.x, k.y, 55, 50 ){
+			@Override
+			protected void onClick( PointerEvent event ) {
+				hop = 0.18f;
+				Sample.INSTANCE.play( Assets.Sounds.CLICK, 0.6f, 1.4f );
+				say( pick( "idle", IDLE ) );
+			}
+		};
+		add( tap );
 	}
 
 	// ---- 머리 (세로 화면: 가로로 긴 판) ----
@@ -164,20 +189,17 @@ public class WndPlatinumShop extends Window {
 		bg.x = x; bg.y = y; bg.size( w, h );
 		add( bg );
 		Image k = keeper();
-		k.x = x + 1; k.y = y + h - 53 - 1;
-		add( k );
+		k.x = x + 2; k.y = y + h - 50 - 1;
+		addKeeper( k );
 
 		RenderedTextBlock name = PixelScene.renderTextBlock( Messages.get( this, "title" ), 8 );
 		name.hardlight( GOLD );
-		name.setPos( x + 62, y + 4 );
+		name.setPos( x + 60, y + 4 );
 		add( name );
-		RenderedTextBlock sub = PixelScene.renderTextBlock( Messages.get( this, "keeper" ), 5 );
-		sub.hardlight( DIM );
-		sub.setPos( x + 62, name.bottom() + 2 );
-		add( sub );
 		buildPill( x + w - 4, y + 3 );
 
-		speechX = x + 66; speechY = sub.bottom() + 3; speechW = w - 66 - 3;
+		//말풍선은 아래쪽에 붙고 대사가 길면 위로 늘어남
+		speechX = x + 63; speechW = w - 63 - 3; speechBottom = y + h - 3; speechTop = y + 19;
 		buildBubble();
 	}
 
@@ -192,40 +214,87 @@ public class WndPlatinumShop extends Window {
 		add( name );
 		buildPill( x + w - 4, y + 3 );
 		Image k = keeper();
-		k.x = x + (w - 60) / 2; k.y = y + 15;
-		add( k );
+		k.x = x + (w - 55) / 2f; k.y = y + 15;
+		addKeeper( k );
 		if (h >= 90){
-			speechX = x + 5; speechY = k.y + 53 + 1; speechW = w - 10;
+			speechX = x + 4; speechW = w - 8; speechBottom = y + h - 3; speechTop = y + 20;
 			buildBubble();
 		}
 	}
 
+	private float speechBottom, speechTop;
+	private NinePatch nameTag;
+	private RenderedTextBlock nameText;
+
 	private void buildBubble(){
-		bubble = patch( BUBBLE );
+		bubble = new NinePatch( Assets.Interfaces.PLATINUM_SHOP, 0, 32, 24, 20, 7 );
 		add( bubble );
 		if (!landscape){
-			tail = new Image( Assets.Interfaces.PLATINUM_SHOP, 168, 1, 6, 5 );
+			tail = new Image( Assets.Interfaces.PLATINUM_SHOP, 24, 38, 7, 7 );
 			add( tail );
 		}
 		speech = PixelScene.renderTextBlock( "", 6 );
 		speech.hardlight( 0x4A2A2A );
 		add( speech );
+		//말풍선 왼쪽 위 이름표
+		nameTag = new NinePatch( Assets.Interfaces.PLATINUM_SHOP, 32, 32, 14, 9, 4 );
+		add( nameTag );
+		nameText = PixelScene.renderTextBlock( Messages.get( this, "keeper_name" ), 5 );
+		nameText.hardlight( 0xFFE8A0 );
+		add( nameText );
 	}
 
 	private void say( String text ){
 		if (speech == null) return;
-		speech.maxWidth( (int) speechW - 8 );
+		idle = 0;
+		speech.maxWidth( (int) speechW - 10 );
 		speech.text( text );
-		float bw = Math.min( speechW, speech.width() + 8 );
+		float bh = Math.max( 18, Math.min( speechBottom - speechTop, speech.height() + 10 ) );
+		speechY = speechBottom - bh;
 		bubble.x = speechX; bubble.y = speechY;
-		bubble.size( bw, speech.height() + 7 );
-		speech.setPos( speechX + 4, speechY + 3.5f );
+		bubble.size( speechW, bh );
+		speech.setPos( speechX + 5, speechY + (bh - speech.height()) / 2f + 0.5f );
 		PixelScene.align( speech );
-		if (tail != null){ tail.x = speechX - 5; tail.y = speechY + 4; }
+		if (tail != null){ tail.x = speechX - 5; tail.y = speechBottom - 13; }
+		float tw = nameText.width() + 8;
+		nameTag.x = speechX + 4; nameTag.y = speechY - 5;
+		nameTag.size( tw, 9 );
+		nameText.setPos( nameTag.x + 4, nameTag.y + (9 - nameText.height()) / 2f );
+		PixelScene.align( nameText );
+	}
+
+	//대사 고르기: 같은 말을 연달아 하지 않음
+	private static final int GREET = 12, RICH = 6, THANKS = 10, POOR = 6, IDLE = 16;
+	private String lastLine = "";
+	private String pick( String key, int n ){
+		String s;
+		int guard = 0;
+		do { s = Messages.get( this, key + "_" + Random.Int( n ) ); } while (s.equals( lastLine ) && guard++ < 5);
+		lastLine = s;
+		return s;
 	}
 
 	private void greet(){
-		say( Messages.get( this, "greet_" + Random.Int( 3 ) ) );
+		if (Dungeon.platinum >= 150 && Random.Int( 2 ) == 0) say( pick( "rich", RICH ) );
+		else if (Dungeon.platinum < 12) say( pick( "poor", POOR ) );
+		else say( pick( "greet", GREET ) );
+	}
+
+	private float idle = 0;
+
+	@Override
+	public synchronized void update() {
+		super.update();
+		float dt = com.watabou.noosa.Game.elapsed;
+		//가만히 있으면 가끔 혼잣말
+		idle += dt;
+		if (idle > 16f) say( pick( "idle", IDLE ) );
+		if (keeperImg != null){
+			if (hop > 0){
+				hop -= dt;
+				keeperImg.y = keeperY - (hop > 0.09f ? 2 : 1);
+			} else keeperImg.y = keeperY;
+		}
 	}
 
 	private void buildPill( float right, float y ){
@@ -331,6 +400,7 @@ public class WndPlatinumShop extends Window {
 			cat = c; lastCat = c; page = 0;
 			selectFirst();
 			rebuild();
+			say( Messages.get( WndPlatinumShop.class, "cat_say_" + c.name().toLowerCase() ) );
 		}
 		@Override
 		protected String hoverText() { return c.title(); }
@@ -444,6 +514,7 @@ public class WndPlatinumShop extends Window {
 			Sample.INSTANCE.play( Assets.Sounds.CLICK );
 			selected = e;
 			rebuild();
+			say( Messages.get( WndPlatinumShop.class, "item_" + e.cls.getSimpleName().toLowerCase() ) );
 		}
 
 		@Override
@@ -460,7 +531,7 @@ public class WndPlatinumShop extends Window {
 		final Item it = Reflection.newInstance( selected.cls );
 
 		ItemSprite big = dyn( new ItemSprite( it ) );
-		big.x = detailX + 6; big.y = detailY + 6;
+		big.x = detailX + 6; big.y = detailY + 5;
 		Button info = dyn( new Button(){
 			@Override
 			protected void onClick() {
@@ -472,7 +543,7 @@ public class WndPlatinumShop extends Window {
 		RenderedTextBlock name = dyn( PixelScene.renderTextBlock( Messages.titleCase( it.name() ), 7 ) );
 		name.hardlight( GOLD );
 		name.maxWidth( (int) detailW - 30 );
-		name.setPos( detailX + 25, detailY + 6 );
+		name.setPos( detailX + 25, detailY + 5 );
 		boolean narrow = detailW < 100;
 		String tagText = Messages.get( this, "tag_" + selected.cat.name().toLowerCase() );
 		if (narrow) tagText += " · " + Messages.get( this, "owned", owned( selected.cls ) );
@@ -484,10 +555,10 @@ public class WndPlatinumShop extends Window {
 		RenderedTextBlock desc = dyn( PixelScene.renderTextBlock( Messages.get( it, "short" ), 6 ) );
 		desc.hardlight( CREAM );
 		desc.maxWidth( (int) detailW - 12 );
-		desc.setPos( detailX + 6, Math.max( detailY + 24, tag.bottom() + 2 ) );
+		desc.setPos( detailX + 6, Math.max( detailY + 22, tag.bottom() + 2 ) );
 
 		// 아래 줄: 값 · 보유 · [사기]
-		float by = detailY + detailH - 18;
+		float by = detailY + detailH - 16;
 		final boolean afford = Dungeon.platinum >= selected.price;
 		Image chip = dyn( chipIcon() );
 		chip.x = detailX + 6; chip.y = by + 4;
@@ -508,12 +579,12 @@ public class WndPlatinumShop extends Window {
 				if (Dungeon.platinum >= e.price) buy( e );
 				else {
 					Sample.INSTANCE.play( Assets.Sounds.CLICK, 1f, 0.7f );
-					say( Messages.get( WndPlatinumShop.class, "poor" ) );
+					say( pick( "poor", POOR ) );
 				}
 			}
 		} );
 		float bw = Math.min( 44, detailW / 2f - 4 );
-		buy.setRect( detailX + detailW - bw - 5, by, bw, 14 );
+		buy.setRect( detailX + detailW - bw - 5, by, bw, 13 );
 	}
 
 	private class BuyButton extends Button {
@@ -525,7 +596,7 @@ public class WndPlatinumShop extends Window {
 			this.on = on;
 			bg = patch( on ? BTN : BTN_OFF );
 			add( bg );
-			t = PixelScene.renderTextBlock( text, 7 );
+			t = PixelScene.renderTextBlock( text, 6 );
 			t.hardlight( on ? 0x3A2008 : 0xD8D0DC );
 			add( t );
 		}
@@ -555,7 +626,7 @@ public class WndPlatinumShop extends Window {
 		Sample.INSTANCE.play( Assets.Sounds.GOLD, 1f, 1.4f );
 		GLog.p( Messages.get( this, "bought", it.name(), e.price ) );
 		Item.updateQuickslot();
-		say( Messages.get( this, "thanks_" + Random.Int( 3 ) ) );
+		say( pick( "thanks", THANKS ) );
 		refreshChips();
 		rebuild();
 	}

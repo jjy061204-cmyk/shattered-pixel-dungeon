@@ -67,19 +67,26 @@ BTN = (104, 0, 24, 16, 5); BUBBLE = (152, 0, 16, 16, 4); PILL = (184, 0, 16, 11,
 GOLD = (255, 216, 96); CREAM = (244, 232, 216); DIM = (154, 138, 152)
 CHIPS = 37
 
+def bubble(c, sx, bottom, sw, top, msg, tail=True):
+    tmp = Canvas(200, 80)
+    mw, mh = tmp.text(msg, 0, 0, 6, (0, 0, 0), maxw=sw - 10)
+    bh = max(18, min(bottom - top, mh + 10))
+    sy = bottom - bh
+    c.img(nine((0, 32, 24, 20, 7), int(sw), int(bh)), sx, sy)
+    if tail: c.img(UI.crop((24, 38, 31, 45)), sx - 5, bottom - 13)
+    c.text(msg, sx + 5, sy + (bh - mh) / 2 + 0.5, 6, (74, 42, 42), maxw=sw - 10)
+    tw, _ = tmp.text('바니', 0, 0, 5, (0, 0, 0))
+    c.img(nine((32, 32, 14, 9, 4), int(tw + 8), 9), sx + 4, sy - 5)
+    c.text('바니', sx + 8, sy - 4.5, 5, (255, 232, 160))
+
 def header_h(c, x, y, w, h):
     c.img(nine(PANEL, w, h), x, y)
-    c.img(KEEP, x + 1, y + h - 54)
-    c.text('래빗 홀', x + 62, y + 4, 8, GOLD)
-    c.text('플래티넘 라운지 · 주인 바니', x + 62, y + 15, 5, DIM)
-    tmp = Canvas(200, 50)
-    msg = '어서 오세요~ 오늘도 한 판 크게 이기셨나요?'
-    sx, sy, sw = x + 66, y + 24, w - 69
-    mw, mh = tmp.text(msg, 0, 0, 6, (0, 0, 0), maxw=sw - 8)
-    c.img(nine(BUBBLE, int(min(sw, mw + 8)), int(mh + 6)), sx, sy)
-    c.img(UI.crop((168, 1, 174, 6)), sx - 5, sy + 4)
-    c.text(msg, sx + 4, sy + 3, 6, (74, 42, 42), maxw=sw - 8)
+    c.img(KEEP, x + 2, y + h - 51, 0.5)
+    c.text('래빗 홀', x + 60, y + 4, 8, GOLD)
+    bubble(c, x + 63, y + h - 3, w - 66, y + 19, MSG)
     pill(c, x + w - 4, y + 3)
+
+MSG = '칩만 있으면 뭐든 드릴게요. 금화는 사양이에요!'
 
 def pill(c, right, y):
     tmp = Canvas(60, 20)
@@ -115,17 +122,17 @@ def body(c, x, y, rows, detail_xywh, dh=56):
     c.text('<', x + 128 - 38, py - 1, 8, GOLD); c.text('1/3', x + 128 - 28, py + 1, 6, CREAM); c.text('>', x + 128 - 8, py - 1, 8, GOLD)
     dx, dy, dw = detail_xywh
     c.img(nine(PANEL, int(dw), dh), dx, dy)
-    c.img(pitem('TONIC_FORTUNE'), dx + 6, dy + 6)
-    c.text('행운의 영약', dx + 25, dy + 6, 7, GOLD)
+    c.img(pitem('TONIC_FORTUNE'), dx + 6, dy + 5)
+    c.text('행운의 영약', dx + 25, dy + 5, 7, GOLD)
     c.text('영약 · 마시면 곧바로', dx + 25, dy + 15, 5, DIM)
-    c.text('150턴 동안 쓰러뜨린 적이 금화를 떨어뜨림.', dx + 6, dy + 24, 6, CREAM, maxw=dw - 12)
-    by = dy + dh - 18
+    c.text('150턴 동안 쓰러뜨린 적이 금화를 떨어뜨림.', dx + 6, dy + 22, 6, CREAM, maxw=dw - 12)
+    by = dy + dh - 16
     c.img(UI.crop((176, 0, 183, 7)), dx + 6, by + 4)
     c.text('15', dx + 15, by + 3, 8, (232, 240, 255))
     c.text('보유 0', dx + 30, by + 5, 5, DIM)
     bw = min(44, dw / 2 - 4)
-    c.img(nine(BTN, int(bw), 14), dx + dw - bw - 5, by)
-    c.text('사기', dx + dw - bw - 5, by + 3, 7, (58, 32, 8), center_w=bw)
+    c.img(nine(BTN, int(bw), 13), dx + dw - bw - 5, by)
+    c.text('사기', dx + dw - bw - 5, by + 3, 6, (58, 32, 8), center_w=bw)
 
 def chrome(w, h):
     # 원작 창 틀 (chrome.png 왼쪽 위 20x20, 여백 6)
@@ -142,23 +149,21 @@ if __name__ == '__main__':
     land = len(sys.argv) > 1 and sys.argv[1] == 'land'
     if not land:
         W, rows = 128, 2
-        H = int(58 + 20 + rows * 34 + 10 + 56)
+        H = int(62 + 20 + rows * 34 + 10 + 52)
         c = Canvas(W, H)
-        header_h(c, 0, 0, 128, 56)
-        body(c, 0, 58, rows, (0, 58 + 20 + rows * 34 + 10, 128))
+        header_h(c, 0, 0, 128, 60)
+        body(c, 0, 62, rows, (0, 62 + 20 + rows * 34 + 10, 128), 52)
     else:
         W, H = 88 + 4 + 128, 94 + 2 + 66
         c = Canvas(W, H)
         c.img(nine(PANEL, 88, 94), 0, 0)
         c.text('래빗 홀', 5, 4, 8, GOLD)
         pill(c, 84, 3)
-        c.img(KEEP, (88 - 60) // 2, 15)
-        tmp = Canvas(200, 50); mw, mh = tmp.text('어서 오세요~ 오늘도 한 판 크게 이기셨나요?', 0, 0, 6, (0, 0, 0), maxw=70)
-        c.img(nine(BUBBLE, int(mw + 8), int(mh + 6)), 5, 69)
-        c.text('어서 오세요~ 오늘도 한 판 크게 이기셨나요?', 9, 72, 6, (74, 42, 42), maxw=70)
+        c.img(KEEP, (88 - 55) / 2, 15, 0.5)
+        bubble(c, 4, 91, 80, 20, MSG, tail=False)
         rows = max(2, min(4, int((H - 20 - 10) / 34)))
         body(c, 92, 0, rows, (0, 96, 88), 66)
     out = Image.new('RGBA', ((W + 12) * Z + 40, (H + 12) * Z + 40), (40, 44, 40, 255))
     out.alpha_composite(chrome(W, H), (20, 20))
     out.alpha_composite(c.im, (20 + 6 * Z, 20 + 6 * Z))
-    out.save('/home/claude/work/shop/mock_shop_%s.png' % ('land' if land else 'port'))
+    out.save('/home/claude/work/px2/mock_shop_%s.png' % ('land' if land else 'port'))

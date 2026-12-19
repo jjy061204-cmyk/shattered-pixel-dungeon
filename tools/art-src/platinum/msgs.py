@@ -282,3 +282,84 @@ set_keys(M + 'items/items.properties', EN_I)
 set_keys(M + 'windows/windows_ko.properties', KO_W)
 set_keys(M + 'windows/windows.properties', EN_W)
 print('ok', len(KO_A), len(KO_I), len(KO_W))
+
+# ---- 12-20 바니 대사 늘림 (말풍선에 3줄 안쪽으로 짧게) ----
+LINES_KO = {
+ 'keeper_name': '바니',
+ 'greet': ['어서 오세요~ 래빗 홀이에요!', '오늘도 한 판 크게 이기셨나요?', '칩만 있으면 뭐든 드릴게요. 금화는 사양이에요!',
+           '천천히 둘러보세요. 고르면 아래에서 살 수 있어요.', '어머, 또 오셨네요? 단골 대우 해 드릴게요~', '던전 깊은 곳까지 배달은 안 돼요. 여기서 사 가세요!',
+           '오늘의 추천은... 비밀이에요. 직접 골라 보세요.', '반가워요! 귀가 쫑긋하네요, 손님 냄새에.', '살아서 오셨네요. 다행이에요, 정말로.',
+           '토끼는 운이 좋대요. 저랑 거래하면 운이 옮을지도?', '조용히 들어오셨네요. 도박사다운 걸음이에요.', '플래티넘 라운지에 잘 오셨어요, 하이 롤러님.'],
+ 'rich': ['와, 칩이 두둑하시네요! 오늘은 큰손이시네요.', '그만큼 따셨으면 앙크 하나쯤은 어때요?', '칩 냄새가 진동하네요~ 마음껏 고르세요!',
+          '부자 손님은 언제나 환영이에요. 특히 오늘은요!', '그 칩, 전부 슬롯에서? 대단하신데요!', '오늘 같은 날엔 부착물 세 개 다 채우셔도 돼요.'],
+ 'thanks': ['좋은 선택이에요! 행운을 빌게요~', '감사합니다~ 또 오세요!', '그거 제가 제일 아끼던 거예요. 소중히 써 주세요!',
+            '포장은 생략할게요. 바로 쓰실 거죠?', '거래 성립! 귀가 저절로 흔들리네요.', '그걸로 꼭 살아 돌아오셔야 해요.',
+            '칩 잘 받았어요. 슬롯머신이 또 기다려요~', '탁월한 안목이세요. 딜러로서 인정할게요.', '하나 더 사시면... 아뇨, 강요는 안 해요. 아마도요.',
+            '고마워요! 다음엔 더 좋은 걸 들여 놓을게요.'],
+ 'poor': ['칩이 조금 모자라요... 슬롯머신에서 한 판 더 어때요?', '외상은 안 돼요. 토끼도 먹고살아야 하거든요.', '구경은 공짜예요! 칩은 나중에 가져오세요~',
+          '금화를 칩으로 바꾸려면 레버를 당기셔야죠!', '조금만 더 모으면 살 수 있어요. 힘내요!', '그 칩으론 부적 하나가 딱이에요.'],
+ 'idle': ['귀 만지지 마세요! ...조금은 괜찮아요.', '이 카운터, 사실 제가 직접 닦아요.', '오른쪽 주머니 자루요? 영업 비밀이에요.',
+          '등불은 꺼지면 안 돼요. 손님이 길을 잃거든요.', '저는 뽑기보다 슬롯이 좋아요. 손맛이 있잖아요.', '토끼 귀는 장식 아니에요. 다 들려요~',
+          '가끔 칩이 자꾸 사라져요. 고양이 짓일까요?', '요그제바요? 그 손님은 출입 금지예요.', '영약은 흔들지 마세요. 거품이 나요!',
+          '미니 앙크는 정말 작아요. 그래도 효과는 커요.', '부적은 종이라 불에 약... 아니, 불을 막아 줘요!', '하이 롤러는 손이 떨리면 안 된대요. 어때요?',
+          '저도 예전엔 모험가였어요. 무릎에 화살을... 농담이에요.', '오늘 매상이요? 손님이 오셨으니 대박이죠!', '심심하면 저 보고 계셔도 돼요. 공짜예요.',
+          '레버는 세게 당긴다고 잘 나오는 게 아니에요~'],
+ 'cat_say': {'all': '전부 다 보여 드릴게요. 천천히 고르세요.', 'tonic': '마시면 바로 듣는 영약이에요. 원작... 아니, 평범한 물약과는 달라요.',
+             'card': '원하는 아르카나를 딱 한 번! 도박사님 전용이에요.', 'charm': '근접 무기에 세 개까지 붙여요. 강화도 옮겨 가요!',
+             'ankh': '최후의 보험이에요. 가방에 하나쯤은 꼭이요.', 'talisman': '가방에 넣어 두면 알아서 타올라 지켜 줘요.'},
+ 'item': {'reversaltonic': '숨이 넘어갈 때 마시면 역전! 체력이 적을수록 좋아요.', 'fortunetonic': '마시고 나면 적이 금화를 흘려요. 슬롯 밑천으로 딱!',
+          'laststandtonic': '15턴 동안 절대 안 쓰러져요. 그 사이에 도망치세요!', 'focustonic': '15턴 동안 백발백중. 보스전에 좋아요.',
+          'arcanacard': '22장 중 하나를 골라 쓰는 백지 카드예요. 덱 충전은 안 써요.', 'whetstonecharm': '날을 늘 세워 주는 숫돌 조각. 피해가 조금 늘어요.',
+          'feathercharm': '빈틈을 찾아가는 깃털이에요. 명중이 올라가요.', 'ribboncharm': '쓰러지기 직전의 적에게 더 아프게 들어가요.',
+          'chipcharm': '맞힐 때마다 짤랑~ 가끔 금화가 들어와요.', 'bellcharm': '차가운 방울 소리에 적이 느려져요.',
+          'knotcharm': '마무리 일격마다 체력이 조금 돌아와요.', 'fangcharm': '알아채기 전에 끝내는 사냥꾼의 송곳니예요.',
+          'miniankh': '작아도 앙크예요! 쓰러지면 한 번 일으켜 줘요.', 'firetalisman': '불에 붙는 순간 대신 타 줘요. 용 둥지 가실 땐 필수!',
+          'poisontalisman': '독이 몸에 퍼지기 전에 막아 줘요.', 'paralysistalisman': '몸이 굳는 순간을 막아 줘요. 마비는 정말 위험하거든요.',
+          'frosttalisman': '얼어붙는 걸 막아 줘요. 손님 귀가 얼면 안 되니까요.', 'shocktalisman': '번개를 한 번 받아 내요. 찌릿한 건 제 귀만으로 충분해요.'},
+}
+LINES_EN = {
+ 'keeper_name': 'Bunny',
+ 'greet': ['Welcome to the Rabbit Hole~!', 'Did you win big again today?', 'Chips only, sweetie. No gold, please!',
+           'Take your time. Pick something and buy it below.', 'Oh, you again? Regulars get the good smile~', "I don't deliver to the depths. Shop here!",
+           "Today's pick is... a secret. Choose for yourself.", 'Hi! My ears perked up the moment you walked in.', "You made it back alive. I'm glad, really.",
+           'Rabbits are lucky, they say. Maybe it rubs off?', 'You came in so quietly. Very gambler-like.', 'Welcome to the Platinum Lounge, high roller.'],
+ 'rich': ['Wow, look at all those chips! Big spender today.', 'With that many chips, how about an ankh?', 'I can smell the chips from here~ Go wild!',
+          'Rich customers are always welcome. Especially today!', 'All of that from the slots? Impressive!', 'Today you could fill all three charm slots.'],
+ 'thanks': ['Great choice! Good luck out there~', 'Thank you~ Come again!', 'That one was my favorite. Take good care of it!',
+            "I'll skip the gift wrap. You'll use it right away, right?", 'Deal! My ears are wiggling on their own.', 'Make sure you come back alive with that.',
+            'Chips received. The slots are waiting for you~', 'You have a good eye. I approve, as a dealer.', "One more? No pressure. Probably.",
+            "Thanks! I'll stock something even better next time."],
+ 'poor': ["You're a little short... One more spin at the slots?", 'No credit, sorry. Rabbits need to eat too.', 'Looking is free! Bring chips later~',
+          'Pull the lever to turn gold into chips!', "Just a bit more and you'll have it. Hang in there!", 'Those chips are just right for a talisman.'],
+ 'idle': ["Don't touch the ears! ...A little is fine.", 'I polish this counter myself, you know.', "The sack on the right? Trade secret.",
+          "The lantern must never go out. Customers get lost.", 'I like slots better than draws. You can feel the pull.', "These ears aren't decoration. I hear everything~",
+          'Chips keep disappearing. Is it the cat?', "Yog-Dzewa? That customer is banned.", "Don't shake the tonics. They foam!",
+          'The mini ankh is tiny, but it works big.', 'Talismans are paper, but they stop fire. Funny, right?', "A high roller's hand mustn't shake. How's yours?",
+          'I used to be an adventurer like you... just kidding.', "Today's sales? You came in, so it's a great day!", "You can keep looking at me if you're bored. It's free.",
+          "Pulling the lever harder doesn't help~"],
+ 'cat_say': {'all': "I'll show you everything. Take your time.", 'tonic': 'Tonics work the moment you drink them. Not your usual potions.',
+             'card': 'Any arcana you want, once! Gamblers only.', 'charm': 'Up to three per melee weapon. They carry upgrades too!',
+             'ankh': 'Your last insurance. Always keep one in the bag.', 'talisman': 'Keep them in your bag and they burn up to protect you.'},
+ 'item': {'reversaltonic': 'Drink it when you\'re on the brink. The lower your HP, the better.', 'fortunetonic': 'Enemies drop gold afterwards. Perfect slot money!',
+          'laststandtonic': "You can't go down for 15 turns. Run while you can!", 'focustonic': 'Every hit lands for 15 turns. Great for bosses.',
+          'arcanacard': 'A blank card that becomes any of 22 arcana. No deck charge used.', 'whetstonecharm': 'Keeps the edge honed. A bit more damage.',
+          'feathercharm': 'This feather finds openings. Better accuracy.', 'ribboncharm': 'Bites harder into enemies on the brink.',
+          'chipcharm': 'Jingle~ Sometimes gold comes in on a hit.', 'bellcharm': 'Its cold chime slows enemies down.',
+          'knotcharm': 'Every finishing blow gives a little HP back.', 'fangcharm': "A hunter's fang. End it before they notice.",
+          'miniankh': "Small, but still an ankh! It lifts you up once.", 'firetalisman': 'Burns in your place. A must for the dragon nest!',
+          'poisontalisman': 'Stops poison before it spreads.', 'paralysistalisman': 'Stops you from freezing up. Paralysis is deadly.',
+          'frosttalisman': "Keeps you from freezing. Can't have your ears freeze!", 'shocktalisman': "Takes one lightning hit. My ears are zappy enough."},
+}
+def _flat(L, D):
+    for k, v in L.items():
+        if isinstance(v, list):
+            for i, line in enumerate(v): D['windows.wndplatinumshop.%s_%d' % (k, i)] = line
+        elif isinstance(v, dict):
+            for kk, line in v.items(): D['windows.wndplatinumshop.%s_%s' % (k, kk)] = line
+        else:
+            D['windows.wndplatinumshop.' + k] = v
+_K, _E = {}, {}
+_flat(LINES_KO, _K); _flat(LINES_EN, _E)
+set_keys(M + 'windows/windows_ko.properties', _K)
+set_keys(M + 'windows/windows.properties', _E)
+print('lines', len(_K))

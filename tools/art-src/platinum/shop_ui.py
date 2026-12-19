@@ -1,6 +1,7 @@
 # 도박사 전용 상점(플래티넘 라운지 '래빗 홀') 창 그림 (12-20)
 #  - interfaces/platinum_shop.png : 나인패치(판·카드·고른 카드·탭·단추·말풍선·칩 알약)와 작은 칩 아이콘
-#  - interfaces/platinum_keeper.png : 상점 주인(사용자가 준 GPT 그림 keeper_src.png를 게임 안 1배 도트 60x53으로, 검은 바탕은 투명, 1칸 외곽선)
+#  - interfaces/platinum_keeper.png : 상점 주인(사용자가 준 GPT 그림 keeper_src.png를 원래 도트 격자 가까이 110x100으로, 게임에서 1/2로 그림 — 사용자가 이 판을 고름)
+#  - (0,32) 꾸민 말풍선 24x20(여백 7) · (24,38) 꼬리 7x7 · (32,32) 이름표 14x9(여백 4)
 # 좌표는 WndPlatinumShop 의 상수와 맞출 것. 실행: python3 shop_ui.py [write]
 import sys, os
 import numpy as np
@@ -13,7 +14,7 @@ OUT = '/home/claude/work/shop/'
 def hexc(h, a=255):
     h = h.lstrip('#'); return (int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16), a)
 
-SHEET = Image.new('RGBA', (256, 32), (0, 0, 0, 0))
+SHEET = Image.new('RGBA', (256, 64), (0, 0, 0, 0))
 P = SHEET.load()
 
 def box(x0, y0, w, h, rings, fill, top=None, bottom=None, round_=True):
@@ -75,17 +76,63 @@ for x in range(48):
 for x in (0, 47): P[x, 25] = hexc('#7a5418')
 
 def keeper():
-    # 12-20 도트판: 게임 안 1배(60x53)로 줄이고 바깥에 1칸 외곽선 (pixelize.py)
-    sys.path.insert(0, HERE)
-    from pixelize import pixelize
-    src = Image.open(os.path.join(HERE, 'keeper_src.png'))
-    c = src.crop((100, 20, 1190, 1075))
-    im = pixelize(c, 60, 58, colors=36)
-    return im.crop((0, 0, 60, 53))
+    # 사용자가 고른 판: 원래 도트 격자 가까이(110x113) 48색, 카운터 아래는 잘라 110x100 → 게임에서 1/2로 그림
+    src = Image.open(os.path.join(HERE, 'keeper_src.png')).convert('RGB')
+    c = src.crop((60, 22, 1220, 1210)).filter(ImageFilter.MedianFilter(5))
+    s = c.resize((110, 113), Image.BOX)
+    q = s.quantize(48, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).convert('RGB')
+    a = np.array(q).astype(int)
+    alpha = np.full(a.shape[:2], 255, np.uint8)
+    dark = a.sum(2) < 45
+    h, w = dark.shape; seen = np.zeros_like(dark)
+    st = [(y, x) for y in range(h) for x in (0, w - 1)] + [(y, x) for x in range(w) for y in (0, h - 1)]
+    while st:
+        y, x = st.pop()
+        if 0 <= y < h and 0 <= x < w and not seen[y, x] and dark[y, x]:
+            seen[y, x] = 1; st += [(y + 1, x), (y - 1, x), (y, x + 1), (y, x - 1)]
+    alpha[seen.astype(bool)] = 0
+    im = Image.fromarray(np.dstack([a.astype('uint8'), alpha]), 'RGBA')
+    return im.crop((0, 0, 110, 100))
+
+# ---- 12-20 꾸민 말풍선: 갈색 외곽선 + 금테(오른쪽·아래는 짙은 금) + 크림 안쪽(아래 두 줄 그늘) + 네 귀퉁이 금 마름모 ----
+def bubble2():
+    W, H = 24, 20
+    rows = []
+    for y in range(H):
+        r = ''
+        for x in range(W):
+            d = min(x, y, W - 1 - x, H - 1 - y)
+            corner = (x in (0, W - 1)) and (y in (0, H - 1))
+            if corner: r += '.'
+            elif d == 0: r += 'k'
+            elif d == 1: r += 'D' if (x == W - 2 or y == H - 2) else 'G'
+            elif d == 2: r += 'w'
+            else: r += 's' if y >= H - 5 else 'c'
+        rows.append(list(r))
+    for (cx, cy) in ((4, 4), (W - 5, 4), (4, H - 5), (W - 5, H - 5)):
+        rows[cy][cx] = 'G'; rows[cy - 1][cx] = 'g'; rows[cy + 1][cx] = 'D'; rows[cy][cx - 1] = 'g'; rows[cy][cx + 1] = 'D'
+    pal = {'k': '#3a1e22', 'G': '#e8b840', 'g': '#fff0a0', 'D': '#a06c14', 'w': '#fffaf0', 'c': '#fbf0dc', 's': '#f0e0c4'}
+    for y in range(H):
+        for x in range(W):
+            ch = rows[y][x]
+            if ch != '.': P[x, 32 + y] = hexc(pal[ch])
+    tail = ["......k", "....kkG", "..kkGww", "kkGwwcc", "..kkGww", "....kkD", "......k"]
+    for j, r in enumerate(tail):
+        for i, ch in enumerate(r):
+            if ch != '.': P[24 + i, 32 + 6 + j] = hexc(pal[ch])
+    # 이름표 14x9 (여백 4): 포도주빛 + 금테
+    for y in range(9):
+        for x in range(14):
+            d = min(x, y, 13 - x, 8 - y)
+            if (x in (0, 13)) and (y in (0, 8)): continue
+            c = '#3a1e22' if d == 0 else ('#e8b840' if d == 1 else ('#9a2234' if y < 4 else '#7a1828'))
+            P[32 + x, 32 + y] = hexc(c)
+
+bubble2()
 
 if __name__ == '__main__':
     k = keeper()
-    SHEET.resize((256 * 4, 32 * 4), Image.NEAREST).save(OUT + 'shop_ui_pv.png')
+    SHEET.resize((256 * 4, 64 * 4), Image.NEAREST).save(OUT + 'shop_ui_pv.png')
     if len(sys.argv) > 1 and sys.argv[1] == 'write':
         SHEET.save(A + 'platinum_shop.png')
         k.save(A + 'platinum_keeper.png')

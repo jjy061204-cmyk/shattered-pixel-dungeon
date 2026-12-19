@@ -113,12 +113,12 @@ public class WndRoulette extends Window {
 			y += 16;
 			effectY = y;
 			y += 22;
-			btn.setRect( (width - 72) / 2f, y, 72, 18 );
+			btn.setRect( Math.round( (width - 64) / 2f ), y, 64, 15 );
 			resize( width, (int) btn.bottom() + 1 );
 		} else {
 			ribbonY = title.bottom() + 10;
 			effectY = ribbonY + 18;
-			btn.setRect( textX + (textW - 72) / 2f, cy + RIM_R - 18, 72, 18 );
+			btn.setRect( Math.round( textX + (textW - 64) / 2f ), cy + RIM_R - 16, 64, 15 );
 			resize( width, (int) (cy + RIM_R + 2) );
 		}
 		layoutText();
@@ -316,7 +316,7 @@ public class WndRoulette extends Window {
 			super();
 			bg = new NinePatch( Assets.Interfaces.ROULETTE_PX, 138, 32, 16, 12, 4 );
 			add( bg );
-			label = PixelScene.renderTextBlock( text, 8 );
+			label = PixelScene.renderTextBlock( text, 7 );
 			label.hardlight( 0xFFE8A0 );
 			add( label );
 		}
@@ -343,7 +343,7 @@ public class WndRoulette extends Window {
 			super.layout();
 			bg.x = x; bg.y = y;
 			bg.size( width, height );
-			label.setPos( x + (width - label.width()) / 2f, y + (height - label.height()) / 2f - 0.5f );
+			label.setPos( x + (width - label.width()) / 2f, y + (height - label.height()) / 2f );
 			PixelScene.align( label );
 		}
 
