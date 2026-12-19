@@ -109,44 +109,31 @@ public abstract class WeaponCharm extends Item {
 			GLog.w( Messages.get( WeaponCharm.class, "full", MAX_CHARMS ) );
 			return;
 		}
-		boolean carried = level() > 0;
 		WeaponCharm one = (WeaponCharm) detach( hero.belongings.backpack );
 		if (one == null) return;
 		w.charms.add( kind().ordinal() );
-		if (carried) w.upgrade();
 		hero.sprite.operate( hero.pos );
 		Sample.INSTANCE.play( Assets.Sounds.UNLOCK );
-		GLog.p( Messages.get( WeaponCharm.class, carried ? "attached_up" : "attached", one.name(), w.name() ) );
+		GLog.p( Messages.get( WeaponCharm.class, "attached", one.name(), w.name() ) );
 		hero.spendAndNext( 1f );
 		updateQuickslot();
 	}
 
-	//무기에서 떼어 냄 (무기 강화 1을 가져감)
+	//무기에서 떼어 냄 (12-20: 강화 옮기기는 없앰 — 무기 강화는 그대로)
 	public static void detachFrom( Hero hero, Weapon w, Kind k ){
 		if (!w.charms.remove( (Integer) k.ordinal() )) return;
 		WeaponCharm c = Reflection.newInstance( k.cls() );
-		boolean took = false;
-		if (w.level() > 0){
-			w.degrade();
-			c.upgrade();
-			took = true;
-		}
 		if (!c.collect( hero.belongings.backpack )){
 			Dungeon.level.drop( c, hero.pos ).sprite.drop();
 		}
 		Sample.INSTANCE.play( Assets.Sounds.UNLOCK, 1f, 0.8f );
-		GLog.i( Messages.get( WeaponCharm.class, took ? "detached_up" : "detached", c.name(), w.name() ) );
+		GLog.i( Messages.get( WeaponCharm.class, "detached", c.name(), w.name() ) );
 		hero.spendAndNext( 1f );
 		Item.updateQuickslot();
 	}
 
 	@Override
-	public int level() { return Math.min( 1, super.level() ); }
-
-	@Override
-	public boolean isSimilar( Item item ) {
-		return super.isSimilar( item ) && item.level() == level();
-	}
+	public int level() { return 0; }   //예전 판의 강화 지닌 부착물도 0으로 (강화 옮기기 없앰)
 
 	@Override
 	public boolean isUpgradable() { return false; }
@@ -160,7 +147,6 @@ public abstract class WeaponCharm extends Item {
 	@Override
 	public String desc() {
 		String d = Messages.get( this, "desc" ) + "\n\n" + Messages.get( WeaponCharm.class, "rules", MAX_CHARMS );
-		if (level() > 0) d += "\n\n" + Messages.get( WeaponCharm.class, "carrying" );
 		return d;
 	}
 
