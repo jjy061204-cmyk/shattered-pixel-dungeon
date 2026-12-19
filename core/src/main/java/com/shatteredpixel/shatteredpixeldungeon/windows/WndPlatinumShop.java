@@ -55,11 +55,39 @@ public class WndPlatinumShop extends Window {
 	private static final int TAB_H = 18;
 	private static final int GOLD = 0xFFD860, CREAM = 0xF4E8D8, DIM = 0x9A8A98, RED = 0xFF6A6A;
 
+	//구매 제한: 층마다 / 구역(5층)마다 몇 개, 지닐 수 있는 수
+	public enum Limit { NONE, FLOOR, REGION }
+
 	public static class Entry {
 		public final Class<? extends Item> cls;
 		public final int price;
 		public final Cat cat;
+		public Limit limit = Limit.NONE;
+		public int perPeriod = 0, maxHeld = 0;
 		Entry( Cat cat, Class<? extends Item> cls, int price ){ this.cat = cat; this.cls = cls; this.price = price; }
+		Entry limit( Limit l, int per, int held ){ limit = l; perPeriod = per; maxHeld = held; return this; }
+
+		String periodKey(){
+			if (limit == Limit.FLOOR) return cls.getSimpleName() + "@" + Dungeon.depth;
+			if (limit == Limit.REGION) return cls.getSimpleName() + "#" + ((Dungeon.depth - 1) / 5);
+			return null;
+		}
+		//지금 더 살 수 있는 수 (제한 없으면 -1)
+		int left(){
+			int l = -1;
+			if (limit != Limit.NONE){
+				com.shatteredpixel.shatteredpixeldungeon.actors.buffs.HighRollerSlots hs = Dungeon.hero == null ? null
+						: Dungeon.hero.buff( com.shatteredpixel.shatteredpixeldungeon.actors.buffs.HighRollerSlots.class );
+				int got = hs == null ? 0 : hs.bought( periodKey() );
+				l = Math.max( 0, perPeriod - got );
+			}
+			if (maxHeld > 0){
+				int h = Math.max( 0, maxHeld - owned( cls ) );
+				l = l < 0 ? h : Math.min( l, h );
+			}
+			return l;
+		}
+		boolean soldOut(){ return left() == 0; }
 	}
 
 	public enum Cat {
@@ -73,7 +101,7 @@ public class WndPlatinumShop extends Window {
 	public static final Entry[] CATALOG = {
 			new Entry( Cat.TONIC, ReversalTonic.class, 18 ),
 			new Entry( Cat.TONIC, FortuneTonic.class, 15 ),
-			new Entry( Cat.TONIC, LastStandTonic.class, 30 ),
+			new Entry( Cat.TONIC, LastStandTonic.class, 30 ).limit( Limit.FLOOR, 1, 0 ),
 			new Entry( Cat.TONIC, FocusTonic.class, 20 ),
 			new Entry( Cat.CARD, ArcanaCard.class, 22 ),
 			new Entry( Cat.CHARM, WhetstoneCharm.class, 45 ),
@@ -83,7 +111,7 @@ public class WndPlatinumShop extends Window {
 			new Entry( Cat.CHARM, BellCharm.class, 40 ),
 			new Entry( Cat.CHARM, KnotCharm.class, 40 ),
 			new Entry( Cat.CHARM, FangCharm.class, 40 ),
-			new Entry( Cat.ANKH, MiniAnkh.class, 120 ),
+			new Entry( Cat.ANKH, MiniAnkh.class, 120 ).limit( Limit.REGION, 1, 1 ),
 			new Entry( Cat.TALISMAN, FireTalisman.class, 12 ),
 			new Entry( Cat.TALISMAN, PoisonTalisman.class, 12 ),
 			new Entry( Cat.TALISMAN, ParalysisTalisman.class, 15 ),
@@ -192,14 +220,12 @@ public class WndPlatinumShop extends Window {
 		k.x = x + 2; k.y = y + h - 50 - 1;
 		addKeeper( k );
 
-		RenderedTextBlock name = PixelScene.renderTextBlock( Messages.get( this, "title" ), 8 );
-		name.hardlight( GOLD );
-		name.setPos( x + 60, y + 4 );
-		add( name );
+		//가게 이름은 말풍선 이름표에 ('바니 · 래빗 홀'), 오른쪽 위엔 가진 칩
 		buildPill( x + w - 4, y + 3 );
 
-		//말풍선은 아래쪽에 붙고 대사가 길면 위로 늘어남
-		speechX = x + 63; speechW = w - 63 - 3; speechBottom = y + h - 3; speechTop = y + 19;
+		//말풍선은 주인 오른쪽 어깨에 조금 걸치고, 아래쪽에 붙어 대사가 길면 위로 늘어남
+		speechX = x + 50; speechW = w - 50 - 3; speechBottom = y + h - 3; speechTop = y + 10;
+		tagFull = true;
 		buildBubble();
 	}
 
@@ -217,12 +243,13 @@ public class WndPlatinumShop extends Window {
 		k.x = x + (w - 55) / 2f; k.y = y + 15;
 		addKeeper( k );
 		if (h >= 90){
-			speechX = x + 4; speechW = w - 8; speechBottom = y + h - 3; speechTop = y + 20;
+			speechX = x + 3; speechW = w - 6; speechBottom = y + h - 3; speechTop = y + 18;
 			buildBubble();
 		}
 	}
 
 	private float speechBottom, speechTop;
+	private boolean tagFull = false;
 	private NinePatch nameTag;
 	private RenderedTextBlock nameText;
 
@@ -233,13 +260,13 @@ public class WndPlatinumShop extends Window {
 			tail = new Image( Assets.Interfaces.PLATINUM_SHOP, 24, 38, 7, 7 );
 			add( tail );
 		}
-		speech = PixelScene.renderTextBlock( "", 6 );
-		speech.hardlight( 0x4A2A2A );
+		speech = PixelScene.renderTextBlock( "", 7 );
+		speech.hardlight( 0x24100C );
 		add( speech );
 		//말풍선 왼쪽 위 이름표
 		nameTag = new NinePatch( Assets.Interfaces.PLATINUM_SHOP, 32, 32, 14, 9, 4 );
 		add( nameTag );
-		nameText = PixelScene.renderTextBlock( Messages.get( this, "keeper_name" ), 5 );
+		nameText = PixelScene.renderTextBlock( Messages.get( this, tagFull ? "keeper_tag" : "keeper_name" ), 5 );
 		nameText.hardlight( 0xFFE8A0 );
 		add( nameText );
 	}
@@ -247,13 +274,13 @@ public class WndPlatinumShop extends Window {
 	private void say( String text ){
 		if (speech == null) return;
 		idle = 0;
-		speech.maxWidth( (int) speechW - 10 );
+		speech.maxWidth( (int) speechW - 9 );
 		speech.text( text );
-		float bh = Math.max( 18, Math.min( speechBottom - speechTop, speech.height() + 10 ) );
+		float bh = Math.max( 18, Math.min( speechBottom - speechTop, speech.height() + 9 ) );
 		speechY = speechBottom - bh;
 		bubble.x = speechX; bubble.y = speechY;
 		bubble.size( speechW, bh );
-		speech.setPos( speechX + 5, speechY + (bh - speech.height()) / 2f + 0.5f );
+		speech.setPos( speechX + 5, speechY + (bh - speech.height()) / 2f );
 		PixelScene.align( speech );
 		if (tail != null){ tail.x = speechX - 5; tail.y = speechBottom - 13; }
 		float tw = nameText.width() + 8;
@@ -467,6 +494,7 @@ public class WndPlatinumShop extends Window {
 		private ItemSprite sprite;
 		private Image chip;
 		private BitmapText price, have;
+		private RenderedTextBlock soldTag;
 
 		Card( Entry e ){
 			super();
@@ -479,6 +507,12 @@ public class WndPlatinumShop extends Window {
 			add( chip );
 			price = new BitmapText( Integer.toString( e.price ), PixelScene.pixelFont );
 			price.hardlight( Dungeon.platinum >= e.price ? 0xE8F0FF : RED );
+			if (e.soldOut()){
+				sprite.alpha( 0.35f );
+				soldTag = PixelScene.renderTextBlock( Messages.get( WndPlatinumShop.class, "sold_tag" ), 5 );
+				soldTag.hardlight( 0xFF7070 );
+				add( soldTag );
+			}
 			price.measure();
 			add( price );
 			int o = owned( e.cls );
@@ -502,6 +536,10 @@ public class WndPlatinumShop extends Window {
 			PixelScene.align( chip );
 			price.x = chip.x + 9; price.y = chip.y + (7 - price.baseLine()) / 2f;
 			PixelScene.align( price );
+			if (soldTag != null){
+				soldTag.setPos( x + (width - soldTag.width()) / 2f, y + 9 );
+				PixelScene.align( soldTag );
+			}
 			if (have != null){
 				have.x = x + width - 3 - have.width(); have.y = y + 2;
 				PixelScene.align( have );
@@ -546,6 +584,9 @@ public class WndPlatinumShop extends Window {
 		name.setPos( detailX + 25, detailY + 5 );
 		boolean narrow = detailW < 100;
 		String tagText = Messages.get( this, "tag_" + selected.cat.name().toLowerCase() );
+		if (selected.limit != Limit.NONE || selected.maxHeld > 0){
+			tagText = Messages.get( this, "limit_" + selected.cls.getSimpleName().toLowerCase() );
+		}
 		if (narrow) tagText += " · " + Messages.get( this, "owned", owned( selected.cls ) );
 		RenderedTextBlock tag = dyn( PixelScene.renderTextBlock( tagText, 5 ) );
 		tag.maxWidth( (int) detailW - 30 );
@@ -559,7 +600,8 @@ public class WndPlatinumShop extends Window {
 
 		// 아래 줄: 값 · 보유 · [사기]
 		float by = detailY + detailH - 16;
-		final boolean afford = Dungeon.platinum >= selected.price;
+		final boolean soldOut = selected.soldOut();
+		final boolean afford = Dungeon.platinum >= selected.price && !soldOut;
 		Image chip = dyn( chipIcon() );
 		chip.x = detailX + 6; chip.y = by + 4;
 		RenderedTextBlock price = dyn( PixelScene.renderTextBlock( Integer.toString( selected.price ), 8 ) );
@@ -573,10 +615,13 @@ public class WndPlatinumShop extends Window {
 		}
 
 		final Entry e = selected;
-		BuyButton buy = dyn( new BuyButton( afford ? Messages.get( this, "buy" ) : Messages.get( this, "no_chips" ), afford ){
+		BuyButton buy = dyn( new BuyButton( soldOut ? Messages.get( this, "sold_out" ) : (afford ? Messages.get( this, "buy" ) : Messages.get( this, "no_chips" )), afford ){
 			@Override
 			protected void onClick() {
-				if (Dungeon.platinum >= e.price) buy( e );
+				if (e.soldOut()){
+					Sample.INSTANCE.play( Assets.Sounds.CLICK, 1f, 0.7f );
+					say( Messages.get( WndPlatinumShop.class, "say_sold_" + e.cls.getSimpleName().toLowerCase() ) );
+				} else if (Dungeon.platinum >= e.price) buy( e );
 				else {
 					Sample.INSTANCE.play( Assets.Sounds.CLICK, 1f, 0.7f );
 					say( pick( "poor", POOR ) );
@@ -618,8 +663,14 @@ public class WndPlatinumShop extends Window {
 	}
 
 	private void buy( Entry e ){
+		if (e.soldOut()) return;
 		Item it = Reflection.newInstance( e.cls );
 		Dungeon.platinum -= e.price;
+		if (e.limit != Limit.NONE){
+			com.shatteredpixel.shatteredpixeldungeon.actors.buffs.HighRollerSlots hs =
+					Dungeon.hero.buff( com.shatteredpixel.shatteredpixeldungeon.actors.buffs.HighRollerSlots.class );
+			if (hs != null) hs.addBought( e.periodKey() );
+		}
 		if (!it.collect( Dungeon.hero.belongings.backpack )){
 			Dungeon.level.drop( it, Dungeon.hero.pos ).sprite.drop();
 		}

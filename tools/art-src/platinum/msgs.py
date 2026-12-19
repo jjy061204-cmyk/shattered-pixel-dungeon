@@ -363,3 +363,51 @@ _flat(LINES_KO, _K); _flat(LINES_EN, _E)
 set_keys(M + 'windows/windows_ko.properties', _K)
 set_keys(M + 'windows/windows.properties', _E)
 print('lines', len(_K))
+
+# ---- 12-20 밤: 배수진의 영약·미니 앙크 제한, 말풍선 이름표 ----
+_K2 = {
+ 'windows.wndplatinumshop.keeper_tag': '바니 · 래빗 홀',
+ 'windows.wndplatinumshop.sold_out': '품절', 'windows.wndplatinumshop.sold_tag': '품절',
+ 'windows.wndplatinumshop.limit_laststandtonic': '영약 · 층마다 1개만 팜',
+ 'windows.wndplatinumshop.limit_miniankh': '5층마다 1개 · 1개만 지님',
+ 'windows.wndplatinumshop.say_sold_laststandtonic': '배수진은 층마다 하나뿐이에요. 다음 층에서 또 봬요!',
+ 'windows.wndplatinumshop.say_sold_miniankh': '앙크는 귀해서 5층에 하나, 그리고 하나만 지닐 수 있어요.',
+ 'windows.wndplatinumshop.item_laststandtonic': '10턴 동안 안 쓰러져요. 대신 한동안 다시는 못 마셔요!',
+ 'windows.wndplatinumshop.item_miniankh': '한 번 일으켜 줘요. 같은 층에서 두 번은 안 돼요!',
+}
+_E2 = {
+ 'windows.wndplatinumshop.keeper_tag': 'Bunny · Rabbit Hole',
+ 'windows.wndplatinumshop.sold_out': 'Sold out', 'windows.wndplatinumshop.sold_tag': 'SOLD',
+ 'windows.wndplatinumshop.limit_laststandtonic': 'Tonic · one per floor',
+ 'windows.wndplatinumshop.limit_miniankh': 'One per 5 floors · carry one',
+ 'windows.wndplatinumshop.say_sold_laststandtonic': 'Only one Last Stand per floor. See you on the next one!',
+ 'windows.wndplatinumshop.say_sold_miniankh': 'Ankhs are rare. One per 5 floors, and you can only carry one.',
+ 'windows.wndplatinumshop.item_laststandtonic': "You can't go down for 10 turns. But you can't drink another for a while!",
+ 'windows.wndplatinumshop.item_miniankh': "It lifts you up once. Not twice on the same floor!",
+}
+_KI = {
+ 'items.platinum.laststandtonic.desc': '마시면 _10턴_ 동안 어떤 피해를 받아도 체력이 _1 밑으로 떨어지지 않습니다_. 그 사이에 위기를 벗어나야 합니다.\n\n마신 뒤 _200턴_ 동안은 _배수진의 반동_으로 다시 마실 수 없습니다. 플래티넘 상점에서도 _층마다 하나_만 팝니다.',
+ 'items.platinum.laststandtonic.short': '10턴 동안 체력이 1 밑으로 안 떨어짐. 200턴 동안 다시 못 마심.',
+ 'items.platinum.laststandtonic.backlash_name': '배수진의 반동',
+ 'items.platinum.laststandtonic.backlash_desc': '몸이 아직 배수진의 영약을 버티지 못합니다. 이 동안은 다시 마실 수 없습니다.\n\n남은 턴: %s',
+ 'items.platinum.laststandtonic.backlash_block': '배수진의 반동이 남아 있어 마실 수 없습니다. (%d턴)',
+ 'items.platinum.miniankh.desc': '손바닥만 한 작은 앙크입니다. 가방에 있으면 쓰러질 때 저절로 부서지며 _최대 체력 20%_로 되살려 줍니다. 원작 앙크보다 먼저 쓰이며, 물건을 잃지 않습니다.\n\n같은 층에서는 _한 번만_ 듣습니다. 플래티넘 상점에서는 _5층마다 하나_만 팔고, _하나만_ 지닐 수 있습니다.',
+ 'items.platinum.miniankh.short': '쓰러지면 20%로 되살림. 같은 층에서 한 번만, 하나만 지님.',
+ 'items.platinum.miniankh.spent_name': '이 층에서 쓴 미니 앙크',
+ 'items.platinum.miniankh.spent_desc': '이 층에서는 이미 미니 앙크가 부서졌습니다. 다음 층으로 내려가기 전까지는 다른 미니 앙크도 듣지 않습니다.',
+}
+_EI = {
+ 'items.platinum.laststandtonic.desc': 'For _10 turns_ after drinking this, no damage can bring your HP _below 1_. Use the time to escape.\n\nAfterwards, _Last Stand backlash_ prevents drinking another for _200 turns_. The platinum shop sells only _one per floor_.',
+ 'items.platinum.laststandtonic.short': 'HP cannot drop below 1 for 10 turns. 200-turn cooldown.',
+ 'items.platinum.laststandtonic.backlash_name': 'Last Stand backlash',
+ 'items.platinum.laststandtonic.backlash_desc': 'Your body cannot take another tonic of last stand yet. You cannot drink one until this wears off.\n\nTurns remaining: %s',
+ 'items.platinum.laststandtonic.backlash_block': 'The backlash of your last stand prevents you from drinking this. (%d turns)',
+ 'items.platinum.miniankh.desc': 'A palm-sized ankh. If it is in your bag when you would die, it shatters and revives you with _20% of your max HP_. It is used before a regular ankh, and you keep all your items.\n\nIt works only _once per floor_. The platinum shop sells _one per 5 floors_, and you can carry only _one_.',
+ 'items.platinum.miniankh.short': 'Revives you at 20% HP. Once per floor; carry only one.',
+ 'items.platinum.miniankh.spent_name': 'Mini ankh spent',
+ 'items.platinum.miniankh.spent_desc': 'A mini ankh already shattered on this floor. No other mini ankh will work until you go to another floor.',
+}
+set_keys(M + 'windows/windows_ko.properties', _K2)
+set_keys(M + 'windows/windows.properties', _E2)
+set_keys(M + 'items/items_ko.properties', _KI)
+set_keys(M + 'items/items.properties', _EI)

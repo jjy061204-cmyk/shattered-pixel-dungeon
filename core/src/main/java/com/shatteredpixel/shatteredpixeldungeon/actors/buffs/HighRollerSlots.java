@@ -90,6 +90,10 @@ public class HighRollerSlots extends Buff implements ActionIndicator.Action {
 	}
 
 	private boolean welcomed = false;
+	//도박사 전용 상점 구매 제한 기록 (물건@층, 물건#구역 → 산 수)
+	private final java.util.HashMap<String, Integer> bought = new java.util.HashMap<>();
+	public int bought( String key ){ return key == null || !bought.containsKey( key ) ? 0 : bought.get( key ); }
+	public void addBought( String key ){ if (key != null) bought.put( key, bought( key ) + 1 ); }
 	public int spins = 0;
 	public int bestWin = 0;
 
@@ -218,6 +222,11 @@ public class HighRollerSlots extends Buff implements ActionIndicator.Action {
 		bundle.put( "welcomed", welcomed );
 		bundle.put( "spins", spins );
 		bundle.put( "best", bestWin );
+		String[] keys = bought.keySet().toArray( new String[0] );
+		int[] vals = new int[keys.length];
+		for (int i = 0; i < keys.length; i++) vals[i] = bought.get( keys[i] );
+		bundle.put( "bought_k", keys );
+		bundle.put( "bought_v", vals );
 	}
 
 	@Override
@@ -226,6 +235,12 @@ public class HighRollerSlots extends Buff implements ActionIndicator.Action {
 		welcomed = bundle.getBoolean( "welcomed" );
 		spins = bundle.getInt( "spins" );
 		bestWin = bundle.getInt( "best" );
+		bought.clear();
+		if (bundle.contains( "bought_k" )){
+			String[] keys = bundle.getStringArray( "bought_k" );
+			int[] vals = bundle.getIntArray( "bought_v" );
+			for (int i = 0; i < keys.length && i < vals.length; i++) bought.put( keys[i], vals[i] );
+		}
 	}
 
 	public static void playWin( float mult ){

@@ -67,23 +67,22 @@ BTN = (104, 0, 24, 16, 5); BUBBLE = (152, 0, 16, 16, 4); PILL = (184, 0, 16, 11,
 GOLD = (255, 216, 96); CREAM = (244, 232, 216); DIM = (154, 138, 152)
 CHIPS = 37
 
-def bubble(c, sx, bottom, sw, top, msg, tail=True):
+def bubble(c, sx, bottom, sw, top, msg, tail=True, tag='바니'):
     tmp = Canvas(200, 80)
-    mw, mh = tmp.text(msg, 0, 0, 6, (0, 0, 0), maxw=sw - 10)
-    bh = max(18, min(bottom - top, mh + 10))
+    mw, mh = tmp.text(msg, 0, 0, 7, (0, 0, 0), maxw=sw - 9)
+    bh = max(18, min(bottom - top, mh + 9))
     sy = bottom - bh
     c.img(nine((0, 32, 24, 20, 7), int(sw), int(bh)), sx, sy)
     if tail: c.img(UI.crop((24, 38, 31, 45)), sx - 5, bottom - 13)
-    c.text(msg, sx + 5, sy + (bh - mh) / 2 + 0.5, 6, (74, 42, 42), maxw=sw - 10)
-    tw, _ = tmp.text('바니', 0, 0, 5, (0, 0, 0))
+    c.text(msg, sx + 5, sy + (bh - mh) / 2, 7, (36, 16, 12), maxw=sw - 9)
+    tw, _ = tmp.text(tag, 0, 0, 5, (0, 0, 0))
     c.img(nine((32, 32, 14, 9, 4), int(tw + 8), 9), sx + 4, sy - 5)
-    c.text('바니', sx + 8, sy - 4.5, 5, (255, 232, 160))
+    c.text(tag, sx + 8, sy - 4.5, 5, (255, 232, 160))
 
 def header_h(c, x, y, w, h):
     c.img(nine(PANEL, w, h), x, y)
     c.img(KEEP, x + 2, y + h - 51, 0.5)
-    c.text('래빗 홀', x + 60, y + 4, 8, GOLD)
-    bubble(c, x + 63, y + h - 3, w - 66, y + 19, MSG)
+    bubble(c, x + 50, y + h - 3, w - 53, y + 10, MSG, tag='바니 · 래빗 홀')
     pill(c, x + w - 4, y + 3)
 
 MSG = '칩만 있으면 뭐든 드릴게요. 금화는 사양이에요!'
@@ -160,7 +159,7 @@ if __name__ == '__main__':
         c.text('래빗 홀', 5, 4, 8, GOLD)
         pill(c, 84, 3)
         c.img(KEEP, (88 - 55) / 2, 15, 0.5)
-        bubble(c, 4, 91, 80, 20, MSG, tail=False)
+        bubble(c, 3, 91, 82, 18, MSG, tail=False)
         rows = max(2, min(4, int((H - 20 - 10) / 34)))
         body(c, 92, 0, rows, (0, 96, 88), 66)
     out = Image.new('RGBA', ((W + 12) * Z + 40, (H + 12) * Z + 40), (40, 44, 40, 255))
