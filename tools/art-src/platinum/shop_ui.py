@@ -1,6 +1,6 @@
 # 도박사 전용 상점(플래티넘 라운지 '래빗 홀') 창 그림 (12-20)
 #  - interfaces/platinum_shop.png : 나인패치(판·카드·고른 카드·탭·단추·말풍선·칩 알약)와 작은 칩 아이콘
-#  - interfaces/platinum_keeper.png : 상점 주인(사용자가 준 GPT 그림 keeper_src.png를 원래 도트 격자 가까이 줄여 48색으로, 검은 바탕은 투명) 110x100(카운터 아래 잘라 냄), 게임에서 1/2로 그림
+#  - interfaces/platinum_keeper.png : 상점 주인(사용자가 준 GPT 그림 keeper_src.png를 게임 안 1배 도트 60x53으로, 검은 바탕은 투명, 1칸 외곽선)
 # 좌표는 WndPlatinumShop 의 상수와 맞출 것. 실행: python3 shop_ui.py [write]
 import sys, os
 import numpy as np
@@ -75,22 +75,13 @@ for x in range(48):
 for x in (0, 47): P[x, 25] = hexc('#7a5418')
 
 def keeper():
-    src = Image.open(os.path.join(HERE, 'keeper_src.png')).convert('RGB')
-    c = src.crop((60, 22, 1220, 1210)).filter(ImageFilter.MedianFilter(5))
-    s = c.resize((110, 113), Image.BOX)
-    q = s.quantize(48, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).convert('RGB')
-    a = np.array(q).astype(int)
-    alpha = np.full(a.shape[:2], 255, np.uint8)
-    dark = a.sum(2) < 45
-    h, w = dark.shape; seen = np.zeros_like(dark)
-    st = [(y, x) for y in range(h) for x in (0, w - 1)] + [(y, x) for x in range(w) for y in (0, h - 1)]
-    while st:
-        y, x = st.pop()
-        if 0 <= y < h and 0 <= x < w and not seen[y, x] and dark[y, x]:
-            seen[y, x] = 1; st += [(y + 1, x), (y - 1, x), (y, x + 1), (y, x - 1)]
-    alpha[seen.astype(bool)] = 0
-    im = Image.fromarray(np.dstack([a.astype('uint8'), alpha]), 'RGBA')
-    return im.crop((0, 0, 110, 100))   #카운터 앞판 아래쪽은 잘라 냄 (게임 안 55x50)
+    # 12-20 도트판: 게임 안 1배(60x53)로 줄이고 바깥에 1칸 외곽선 (pixelize.py)
+    sys.path.insert(0, HERE)
+    from pixelize import pixelize
+    src = Image.open(os.path.join(HERE, 'keeper_src.png'))
+    c = src.crop((100, 20, 1190, 1075))
+    im = pixelize(c, 60, 58, colors=36)
+    return im.crop((0, 0, 60, 53))
 
 if __name__ == '__main__':
     k = keeper()

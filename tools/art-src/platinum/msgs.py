@@ -271,6 +271,10 @@ for k, (ko, en) in SHORT.items():
     KO_I['items.platinum.' + k + '.short'] = ko
     EN_I['items.platinum.' + k + '.short'] = en
 
+KO_W['windows.wndslots.ready'] = '판돈을 고르고 레버를 당기세요'
+KO_W['windows.wndslots.spinning'] = '릴이 돌아갑니다...'
+EN_W['windows.wndslots.ready'] = 'Pick a bet and pull the lever'
+EN_W['windows.wndslots.spinning'] = 'The reels are spinning...'
 set_keys(M + 'actors/actors_ko.properties', KO_A)
 set_keys(M + 'actors/actors.properties', EN_A)
 set_keys(M + 'items/items_ko.properties', KO_I)

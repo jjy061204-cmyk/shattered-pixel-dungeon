@@ -15,11 +15,9 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.RouletteSpins.Secto
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
-import com.shatteredpixel.shatteredpixeldungeon.sprites.HeroSprite;
 import com.shatteredpixel.shatteredpixeldungeon.ui.Button;
 import com.shatteredpixel.shatteredpixeldungeon.ui.RenderedTextBlock;
 import com.shatteredpixel.shatteredpixeldungeon.ui.Window;
-import com.watabou.glwrap.Texture;
 import com.watabou.noosa.Game;
 import com.watabou.noosa.Image;
 import com.watabou.noosa.NinePatch;
@@ -28,16 +26,17 @@ import com.watabou.utils.Random;
 
 import java.util.ArrayList;
 
-//판은 3배로 그린 그림을 1/3로 줄여 그림 (tools/art-src/roulette/roulette2.py).
-//1) 뒤로 살짝 당겼다가 2) 빠르게 돌며 점점 느려지고(빠를 때는 흐림판을 겹침) 3) 정해 둔 칸에 멈춤.
+//모두 게임 안 1배 도트 (tools/art-src/roulette/roulette_px.py). 판은 5도마다 미리 찍어 둔 72장을 갈아 끼워 돌림
+//(빨리 돌 때는 아이콘 없이 칸 색만 번진 판 72장). 판이 멈추는 각도도 5도 단위.
+//1) 뒤로 살짝 당겼다가 2) 빠르게 돌며 점점 느려지고 3) 정해 둔 칸에 멈춤.
 //칸막이 핀이 바늘을 지날 때마다 바늘이 튕기고 딸깍 소리, 테두리 전구는 판 빠르기에 맞춰 쫓아 돌고,
 //멈추면 당첨 칸이 빛나며 전구가 한꺼번에 깜빡임. 멈출 칸은 기술을 쓸 때 이미 정해져 있고,
 //도중에 닫거나 건너뛰어도 그 칸의 버프를 받음
 public class WndRoulette extends Window {
 
-	private static final float S = 1f / 3f;           //그림 배율
-	private static final float RIM_R = 56f;           //테두리 바깥 반지름 (게임 안)
-	private static final float BULB_R = 155f / 3f;    //전구 자리 반지름
+	private static final float RIM_R = 56f;           //테두리 바깥 반지름
+	private static final float BULB_R = 51.9f;        //전구 자리 반지름
+	private static final int FRAME = 98;              //판 한 장 크기 (roulette_frames.png 12칸 x 12줄)
 	private static final int BULBS = 24;
 	private static final float WINDUP = 0.3f, SPIN = 3.4f;
 
@@ -45,7 +44,7 @@ public class WndRoulette extends Window {
 	private final Sector result;
 
 	private RenderedTextBlock title, name, effect;
-	private Image wheel, blur, wedge, gloss, rim, hub, pointer;
+	private Image wheel, spot, rim, hub, pointer;
 	private final Image[] bulbOn = new Image[BULBS], glows = new Image[BULBS];
 	private NinePatch ribbon;
 	private CasinoButton btn;
@@ -73,7 +72,7 @@ public class WndRoulette extends Window {
 		if (!land){
 			width = 124;
 			title.setPos( (width - title.width()) / 2f, 2 );
-			wheelTop = title.bottom() + 7;
+			wheelTop = Math.round( title.bottom() + 7 );
 			cx = width / 2f;
 			textX = 0; textW = width;
 		} else {
@@ -88,8 +87,7 @@ public class WndRoulette extends Window {
 		buildWheel();
 		add( title );
 
-		ribbon = new NinePatch( Assets.Interfaces.ROULETTE_PARTS, 282, 0, 48, 24, 8 );
-		ribbon.scale.set( S );
+		ribbon = new NinePatch( Assets.Interfaces.ROULETTE_PX, 170, 32, 20, 12, 5 );
 		ribbon.visible = false;
 		add( ribbon );
 		name = PixelScene.renderTextBlock( "", 9 );
@@ -125,10 +123,14 @@ public class WndRoulette extends Window {
 		}
 		layoutText();
 
-		//멈출 각도: 결과 칸 안쪽(가장자리 18%는 피함)
-		float margin = result.width() * 0.18f;
-		float local = result.start() + margin + Random.Float( result.width() - 2 * margin );
-		startAngle = Random.Float( 360f );
+		//멈출 각도: 결과 칸 안쪽(가장자리 6도는 피함)의 5도 단위 자리 가운데 하나 (판 그림이 5도마다 있음)
+		ArrayList<Integer> stops = new ArrayList<>();
+		for (int k = 0; k < 72; k++){
+			float l = k * 5f;
+			if (l >= result.start() + 6f && l <= result.start() + result.width() - 6f) stops.add( k );
+		}
+		float local = stops.isEmpty() ? result.start() + result.width() / 2f : stops.get( Random.Int( stops.size() ) ) * 5f;
+		startAngle = Random.Int( 72 ) * 5f;
 		float end = ((-local) % 360f + 360f) % 360f;
 		float diff = ((end - startAngle) % 360f + 360f) % 360f;
 		totalTurn = diff + 360f * 5;
@@ -137,44 +139,29 @@ public class WndRoulette extends Window {
 		Sample.INSTANCE.play( Assets.Sounds.UNLOCK, 1f, 0.8f );
 	}
 
-	private Image part( String tx, int x, int y, int w, int h, float ox, float oy ){
-		Image i = new Image( tx, x, y, w, h );
-		i.scale.set( S );
-		i.origin.set( ox, oy );
-		HeroSprite.smooth( i.texture, S );
-		return i;
-	}
-
 	private void buildWheel(){
-		wheel = part( Assets.Interfaces.ROULETTE_WHEEL, 0, 0, 288, 288, 144, 144 );
-		wheel.texture.filter( Texture.LINEAR, Texture.LINEAR );
-		blur = part( Assets.Interfaces.ROULETTE_BLUR, 0, 0, 288, 288, 144, 144 );
-		blur.texture.filter( Texture.LINEAR, Texture.LINEAR );
-		blur.alpha( 0 );
-		int wx = result == Sector.JACKPOT ? 288 : 0;
-		wedge = part( Assets.Interfaces.ROULETTE_WEDGE, wx, 0, 288, 288, 144, 144 );
-		wedge.texture.filter( Texture.LINEAR, Texture.LINEAR );
-		wedge.visible = false;
-		gloss = part( Assets.Interfaces.ROULETTE_PARTS, 224, 30, 288, 288, 144, 144 );
-		rim = part( Assets.Interfaces.ROULETTE_RIM, 0, 0, 336, 336, 168, 168 );
-		hub = part( Assets.Interfaces.ROULETTE_PARTS, 126, 0, 96, 96, 48, 48 );
-		pointer = part( Assets.Interfaces.ROULETTE_PARTS, 78, 0, 48, 66, 24, 10 );
+		wheel = new Image( Assets.Interfaces.ROULETTE_FRAMES, 0, 0, FRAME, FRAME );
+		wheel.x = cx - FRAME / 2; wheel.y = cy - FRAME / 2;
+		spot = new Image( Assets.Interfaces.ROULETTE_SPOT );
+		spot.x = wheel.x; spot.y = wheel.y;
+		spot.visible = false;
+		rim = new Image( Assets.Interfaces.ROULETTE_PX, 0, 0, 112, 112 );
+		rim.x = cx - 56; rim.y = cy - 56;
+		hub = new Image( Assets.Interfaces.ROULETTE_PX, 112, 32, 26, 26 );
+		hub.x = cx - 13; hub.y = cy - 13;
+		pointer = new Image( Assets.Interfaces.ROULETTE_PX, 112 + 3 * 24, 8, 24, 24 );
+		pointer.x = cx - 12; pointer.y = (cy - 52) - 6;
 
-		for (Image i : new Image[]{ wheel, blur, wedge, gloss }){ i.x = cx - 144; i.y = cy - 144; }
-		rim.x = cx - 168; rim.y = cy - 168;
-		hub.x = cx - 48; hub.y = cy - 48;
-		pointer.x = cx - 24; pointer.y = (cy - 59) - 10;
-
-		add( wheel ); add( blur ); add( wedge ); add( gloss ); add( rim );
+		add( wheel ); add( spot ); add( rim );
 		for (int i = 0; i < BULBS; i++){
 			double a = Math.toRadians( i * 360f / BULBS );
 			float bx = cx + BULB_R * (float) Math.sin( a ), by = cy - BULB_R * (float) Math.cos( a );
-			glows[i] = part( Assets.Interfaces.ROULETTE_PARTS, 36, 0, 42, 42, 21, 21 );
-			glows[i].x = bx - 21; glows[i].y = by - 21;
-			Image off = part( Assets.Interfaces.ROULETTE_PARTS, 0, 0, 18, 18, 9, 9 );
-			off.x = bx - 9; off.y = by - 9;
-			bulbOn[i] = part( Assets.Interfaces.ROULETTE_PARTS, 18, 0, 18, 18, 9, 9 );
-			bulbOn[i].x = bx - 9; bulbOn[i].y = by - 9;
+			glows[i] = new Image( Assets.Interfaces.ROULETTE_PX, 118, 0, 7, 7 );
+			glows[i].x = Math.round( bx - 3.5f ); glows[i].y = Math.round( by - 3.5f );
+			Image off = new Image( Assets.Interfaces.ROULETTE_PX, 112, 0, 3, 3 );
+			off.x = Math.round( bx - 1.5f ); off.y = Math.round( by - 1.5f );
+			bulbOn[i] = new Image( Assets.Interfaces.ROULETTE_PX, 115, 0, 3, 3 );
+			bulbOn[i].x = off.x; bulbOn[i].y = off.y;
 			add( glows[i] ); add( off ); add( bulbOn[i] );
 		}
 		add( hub );
@@ -182,9 +169,16 @@ public class WndRoulette extends Window {
 		setLights( 0 );
 	}
 
+	private float shownAngle;
+	private boolean fastFrames;
+
+	//판 그림: 5도 단위 가장 가까운 장 (빠르면 번진 판)
 	private void setAngle( float a ){
-		wheel.angle = a;
-		blur.angle = a;
+		shownAngle = a;
+		int k = Math.round( a / 5f ) % 72;
+		if (k < 0) k += 72;
+		if (fastFrames) k += 72;
+		wheel.frame( (k % 12) * FRAME, (k / 12) * FRAME, FRAME, FRAME );
 	}
 
 	//phase: -2 모두 켬, -3 모두 끔, 그 밖은 네 칸마다 하나 (쫓아 도는 불빛)
@@ -203,7 +197,7 @@ public class WndRoulette extends Window {
 		name.setPos( textX + (textW - name.width()) / 2f, ribbonY + 3 );
 		PixelScene.align( name );
 		float rw = Math.max( 60, name.width() + 18 );
-		ribbon.size( rw / S, 15 / S );
+		ribbon.size( rw, 14 );
 		ribbon.x = textX + (textW - rw) / 2f; ribbon.y = ribbonY;
 		effect.maxWidth( (int) textW );
 		effect.setPos( textX + (textW - effect.width()) / 2f, effectY );
@@ -212,8 +206,8 @@ public class WndRoulette extends Window {
 
 	private void finish(){
 		done = true;
+		fastFrames = false;
 		setAngle( startAngle + totalTurn );
-		blur.alpha( 0 );
 		pVel -= 120;
 		if (!applied){
 			applied = true;
@@ -234,8 +228,7 @@ public class WndRoulette extends Window {
 			}
 			effect.hardlight( 0xF4E8D8 );
 			layoutText();
-			wedge.visible = true;
-			wedge.angle = wheel.angle + result.start() + result.width() / 2f;
+			spot.visible = true;
 		}
 		btn.text( Messages.get( this, "close" ) );
 	}
@@ -277,9 +270,9 @@ public class WndRoulette extends Window {
 					clickCool = 0.035f;
 				}
 			}
+			fastFrames = speed > 520f;
 			setAngle( a );
 			prevAngle = a;
-			blur.alpha( Math.max( 0f, Math.min( 0.85f, (speed - 220f) / 700f ) ) );
 			chase += speed * dt / 20f;
 			setLights( (int) chase );
 			if (end) finish();
@@ -293,9 +286,8 @@ public class WndRoulette extends Window {
 				//천천히 두 갈래로 번갈아
 				setLights( ((int) (life * 2.5f)) % 2 == 0 ? 0 : 2 );
 			}
-			if (wedge.visible){
-				wedge.alpha( 0.55f + 0.35f * (float) Math.sin( life * 6f ) );
-				wedge.angle = wheel.angle + result.start() + result.width() / 2f;
+			if (spot.visible){
+				spot.alpha( ((int) (life * 5f)) % 2 == 0 ? 1f : 0.45f );
 			}
 		}
 
@@ -303,7 +295,9 @@ public class WndRoulette extends Window {
 		pVel += (-260f * pAngle - 14f * pVel) * dt;
 		pAngle += pVel * dt;
 		pAngle = Math.max( -34f, Math.min( 10f, pAngle ) );
-		pointer.angle = pAngle;
+		//바늘: -30·-20·-10·0·+10도 다섯 장 가운데 가장 가까운 장
+		int pi = Math.max( 0, Math.min( 4, Math.round( (pAngle + 30f) / 10f ) ) );
+		pointer.frame( 112 + pi * 24, 8, 24, 24 );
 	}
 
 	@Override
@@ -313,32 +307,42 @@ public class WndRoulette extends Window {
 		super.hide();
 	}
 
-	//빨간 옻칠 + 금테 카지노 단추
-	private static class CasinoButton extends Button {
+	//빨간 옻칠 + 금테 카지노 단추 (도트 나인패치, 슬롯머신 창도 씀)
+	public static class CasinoButton extends Button {
 		private NinePatch bg;
 		private RenderedTextBlock label;
 
-		CasinoButton( String text ){
+		public CasinoButton( String text ){
 			super();
-			bg = new NinePatch( Assets.Interfaces.ROULETTE_PARTS, 222, 0, 30, 24, 7 );
-			bg.scale.set( S );
-			HeroSprite.smooth( bg.texture, S );
+			bg = new NinePatch( Assets.Interfaces.ROULETTE_PX, 138, 32, 16, 12, 4 );
 			add( bg );
 			label = PixelScene.renderTextBlock( text, 8 );
 			label.hardlight( 0xFFE8A0 );
 			add( label );
 		}
 
-		void text( String s ){
+		public void text( String s ){
 			label.text( s );
 			layout();
+		}
+
+		public void textColor( int c ){
+			label.hardlight( c );
+		}
+
+		private boolean enabled = true;
+		public void enable( boolean on ){
+			enabled = on;
+			active = on;
+			bg.alpha( on ? 1f : 0.45f );
+			label.alpha( on ? 1f : 0.45f );
 		}
 
 		@Override
 		protected void layout() {
 			super.layout();
 			bg.x = x; bg.y = y;
-			bg.size( width / S, height / S );
+			bg.size( width, height );
 			label.setPos( x + (width - label.width()) / 2f, y + (height - label.height()) / 2f - 0.5f );
 			PixelScene.align( label );
 		}
@@ -347,6 +351,14 @@ public class WndRoulette extends Window {
 		protected void onPointerDown() {
 			bg.brightness( 0.8f );
 			Sample.INSTANCE.play( Assets.Sounds.CLICK );
+		}
+
+		public CasinoButton( String text, int size ){
+			this( text );
+			remove( label );
+			label = PixelScene.renderTextBlock( text, size );
+			label.hardlight( 0xFFE8A0 );
+			add( label );
 		}
 
 		@Override

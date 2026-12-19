@@ -69,12 +69,12 @@ CHIPS = 37
 
 def header_h(c, x, y, w, h):
     c.img(nine(PANEL, w, h), x, y)
-    c.img(KEEP, x + 2, y + h - 51, 0.5)
-    c.text('래빗 홀', x + 58, y + 4, 8, GOLD)
-    c.text('플래티넘 라운지 · 주인 바니', x + 58, y + 15, 5, DIM)
+    c.img(KEEP, x + 1, y + h - 54)
+    c.text('래빗 홀', x + 62, y + 4, 8, GOLD)
+    c.text('플래티넘 라운지 · 주인 바니', x + 62, y + 15, 5, DIM)
     tmp = Canvas(200, 50)
     msg = '어서 오세요~ 오늘도 한 판 크게 이기셨나요?'
-    sx, sy, sw = x + 62, y + 24, w - 66
+    sx, sy, sw = x + 66, y + 24, w - 69
     mw, mh = tmp.text(msg, 0, 0, 6, (0, 0, 0), maxw=sw - 8)
     c.img(nine(BUBBLE, int(min(sw, mw + 8)), int(mh + 6)), sx, sy)
     c.img(UI.crop((168, 1, 174, 6)), sx - 5, sy + 4)
@@ -142,22 +142,22 @@ if __name__ == '__main__':
     land = len(sys.argv) > 1 and sys.argv[1] == 'land'
     if not land:
         W, rows = 128, 2
-        H = int(54 + 20 + rows * 34 + 10 + 56)
+        H = int(58 + 20 + rows * 34 + 10 + 56)
         c = Canvas(W, H)
-        header_h(c, 0, 0, 128, 52)
-        body(c, 0, 54, rows, (0, 54 + 20 + rows * 34 + 10, 128))
+        header_h(c, 0, 0, 128, 56)
+        body(c, 0, 58, rows, (0, 58 + 20 + rows * 34 + 10, 128))
     else:
-        W, H = 88 + 4 + 128, 92 + 2 + 66
+        W, H = 88 + 4 + 128, 94 + 2 + 66
         c = Canvas(W, H)
-        c.img(nine(PANEL, 88, 92), 0, 0)
+        c.img(nine(PANEL, 88, 94), 0, 0)
         c.text('래빗 홀', 5, 4, 8, GOLD)
         pill(c, 84, 3)
-        c.img(KEEP, (88 - 55) / 2, 16, 0.5)
+        c.img(KEEP, (88 - 60) // 2, 15)
         tmp = Canvas(200, 50); mw, mh = tmp.text('어서 오세요~ 오늘도 한 판 크게 이기셨나요?', 0, 0, 6, (0, 0, 0), maxw=70)
-        c.img(nine(BUBBLE, int(mw + 8), int(mh + 6)), 5, 68)
-        c.text('어서 오세요~ 오늘도 한 판 크게 이기셨나요?', 9, 71, 6, (74, 42, 42), maxw=70)
+        c.img(nine(BUBBLE, int(mw + 8), int(mh + 6)), 5, 69)
+        c.text('어서 오세요~ 오늘도 한 판 크게 이기셨나요?', 9, 72, 6, (74, 42, 42), maxw=70)
         rows = max(2, min(4, int((H - 20 - 10) / 34)))
-        body(c, 92, 0, rows, (0, 94, 88), 66)
+        body(c, 92, 0, rows, (0, 96, 88), 66)
     out = Image.new('RGBA', ((W + 12) * Z + 40, (H + 12) * Z + 40), (40, 44, 40, 255))
     out.alpha_composite(chrome(W, H), (20, 20))
     out.alpha_composite(c.im, (20 + 6 * Z, 20 + 6 * Z))

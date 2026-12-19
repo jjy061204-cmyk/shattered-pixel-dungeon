@@ -16,7 +16,6 @@ import com.shatteredpixel.shatteredpixeldungeon.items.platinum.*;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
-import com.shatteredpixel.shatteredpixeldungeon.sprites.HeroSprite;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 import com.shatteredpixel.shatteredpixeldungeon.ui.Button;
@@ -118,8 +117,8 @@ public class WndPlatinumShop extends Window {
 			// ── 세로: 머리 52 / 탭 / 카드 / 쪽 / 자세히 ──
 			width = BODY_W;
 			rows = availH >= 250 ? 3 : 2;
-			buildHeaderH( 0, 0, BODY_W, 52 );
-			float y = 54;
+			buildHeaderH( 0, 0, BODY_W, 56 );
+			float y = 58;
 			gridX = 0; gridY = y + TAB_H + 2;
 			tabsY = y;
 			float gh = rows * (CARD_H + 2) + 10;
@@ -129,7 +128,7 @@ public class WndPlatinumShop extends Window {
 			// ── 가로: 왼쪽(주인·자세히) / 오른쪽(탭·카드) ──
 			int left = 88;
 			width = left + 4 + BODY_W;
-			float headH = availH >= 160 ? 92 : 70;
+			float headH = availH >= 160 ? 94 : 70;
 			detailH = 66;
 			buildHeaderV( 0, 0, left, headH );
 			detailX = 0; detailY = headH + 2; detailW = left;
@@ -154,11 +153,9 @@ public class WndPlatinumShop extends Window {
 		return new Image( Assets.Interfaces.PLATINUM_SHOP, 176, 0, 7, 7 );
 	}
 
+	//주인 그림: 게임 안 1배 도트 60x53
 	private Image keeper(){
-		Image k = new Image( Assets.Interfaces.PLATINUM_KEEPER );
-		k.scale.set( 0.5f );
-		HeroSprite.smooth( k.texture, 0.5f );
-		return k;
+		return new Image( Assets.Interfaces.PLATINUM_KEEPER );
 	}
 
 	// ---- 머리 (세로 화면: 가로로 긴 판) ----
@@ -167,20 +164,20 @@ public class WndPlatinumShop extends Window {
 		bg.x = x; bg.y = y; bg.size( w, h );
 		add( bg );
 		Image k = keeper();
-		k.x = x + 2; k.y = y + h - 50 - 1;
+		k.x = x + 1; k.y = y + h - 53 - 1;
 		add( k );
 
 		RenderedTextBlock name = PixelScene.renderTextBlock( Messages.get( this, "title" ), 8 );
 		name.hardlight( GOLD );
-		name.setPos( x + 58, y + 4 );
+		name.setPos( x + 62, y + 4 );
 		add( name );
 		RenderedTextBlock sub = PixelScene.renderTextBlock( Messages.get( this, "keeper" ), 5 );
 		sub.hardlight( DIM );
-		sub.setPos( x + 58, name.bottom() + 2 );
+		sub.setPos( x + 62, name.bottom() + 2 );
 		add( sub );
 		buildPill( x + w - 4, y + 3 );
 
-		speechX = x + 62; speechY = sub.bottom() + 3; speechW = w - 62 - 4;
+		speechX = x + 66; speechY = sub.bottom() + 3; speechW = w - 66 - 3;
 		buildBubble();
 	}
 
@@ -195,10 +192,10 @@ public class WndPlatinumShop extends Window {
 		add( name );
 		buildPill( x + w - 4, y + 3 );
 		Image k = keeper();
-		k.x = x + (w - 55) / 2f; k.y = y + 16;
+		k.x = x + (w - 60) / 2; k.y = y + 15;
 		add( k );
 		if (h >= 90){
-			speechX = x + 5; speechY = k.y + 50 + 2; speechW = w - 10;
+			speechX = x + 5; speechY = k.y + 53 + 1; speechW = w - 10;
 			buildBubble();
 		}
 	}

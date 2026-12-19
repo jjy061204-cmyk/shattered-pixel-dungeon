@@ -120,14 +120,13 @@ public class Assets {
 	public static class Interfaces {
 		public static final String EXCALIBUR_SEAL = "interfaces/excalibur_seal.png";
 		public static final String GACHA = "interfaces/gacha.png";
+		public static final String ROULETTE_FRAMES = "interfaces/roulette_frames.png"; //모드: 운명의 룰렛 판 98x98 x144장 (5도마다, tools/art-src/roulette/roulette_px.py)
+		public static final String ROULETTE_PX = "interfaces/roulette_px.png";         //테두리·전구·바늘·덮개·단추·결과 띠
+		public static final String ROULETTE_SPOT = "interfaces/roulette_spot.png";     //당첨 빛줄기
 		public static final String SLOTS = "interfaces/slots.png";
+		public static final String SLOT_MACHINE = "interfaces/slot_machine.png";   //모드: 슬롯머신 몸체·레버 3장 (사용자 GPT 그림을 도트로, tools/art-src/platinum/slot_machine.py)
 		public static final String PLATINUM_SHOP = "interfaces/platinum_shop.png";     //모드: 플래티넘 라운지 창 나인패치
 		public static final String PLATINUM_KEEPER = "interfaces/platinum_keeper.png"; //모드: 플래티넘 라운지 주인 (GPT 그림, 1/2로 그림)                   //모드: 하이 롤러 슬롯머신 릴 그림
-		public static final String ROULETTE_WHEEL = "interfaces/roulette_wheel.png"; //모드: 운명의 룰렛 판 288px (1/3로 돌려 그림, tools/art-src/roulette/roulette2.py)
-		public static final String ROULETTE_BLUR = "interfaces/roulette_blur.png";   //빨리 돌 때 겹치는 흐림판
-		public static final String ROULETTE_WEDGE = "interfaces/roulette_wedge.png"; //당첨 칸 빛 (보통·잭팟)
-		public static final String ROULETTE_RIM = "interfaces/roulette_rim.png";     //마호가니 테두리 336px
-		public static final String ROULETTE_PARTS = "interfaces/roulette_parts.png"; //전구·빛무리·바늘·덮개·광택·단추·결과 띠
 		public static final String DRAGON_HP = "interfaces/dragon_hp.png";   //모드: 붉은 고룡 전용 보스 체력바
 		public static final String MASTER_UI = "interfaces/master_ui.png";     //모드: 어나더 마스터의 비단 창 틀·금실 수놓기
 		public static final String MASTER_SILK = "interfaces/master_silk.png"; //모드: 마스터 창 안쪽 비단 무늬 (이어 깔림)
