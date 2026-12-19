@@ -71,7 +71,9 @@ public enum HeroSubClass {
 	EXPLORER(HeroIcon.EXPLORER),     //예전 세이브용 (지금은 고를 수 없음)
 	COMMANDER(HeroIcon.COMMANDER),
 	//모드: 도박사의 전직 (행운 칩으로 뽑기를 돌림)
-	FATE_DEALER(HeroIcon.FATE_DEALER);
+	FATE_DEALER(HeroIcon.FATE_DEALER),
+	//모드: 도박사의 두 번째 전직 (적 10마리마다 룰렛을 돌려 전투 버프)
+	HIGH_ROLLER(HeroIcon.HIGH_ROLLER);
 
 	int icon;
 

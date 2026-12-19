@@ -253,6 +253,8 @@ public enum Talent {
 	SIGNATURE_DRILL(369, 3), QUICK_COMMAND(370, 3), STEADY_GUARD(371, 3),
 	//모드: 운명의 딜러 T3 (단골 손님 · 카드 카운팅 · 덤 카드)
 	REGULAR_CUSTOMER(372, 3), CARD_COUNTING(373, 3), BONUS_CARD(374, 3),
+	//모드: 하이 롤러 T3 (침착한 손 · 더블 다운 · 렛 잇 라이드)
+	STEADY_HAND(397, 3), DOUBLE_DOWN(398, 3), LET_IT_RIDE(399, 3),
 	//모드: 도박사 T1 (운수 좋은 식사 · 꾼의 눈썰미 · 첫 패 · 허세)
 	LUCKY_MEAL(375), GAMBLERS_EYE(376), OPENING_HAND(377), GAMBLER_BLUFF(378),
 	//도박사 T2 (축배 · 판돈 올리기 · 손기술 · 하우스 엣지 · 예비 카드)
@@ -1306,6 +1308,7 @@ public enum Talent {
 	public static int onAttackProc( Hero hero, Char enemy, int dmg ){
 		//모드: 도박사 허세 · 연승
 		dmg = com.shatteredpixel.shatteredpixeldungeon.actors.hero.GamblerTalents.onAttackProc( hero, dmg );
+		dmg = com.shatteredpixel.shatteredpixeldungeon.actors.buffs.RouletteSpins.onAttackProc( hero, enemy, dmg );   //모드: 하이 롤러 룰렛 버프
 		com.shatteredpixel.shatteredpixeldungeon.actors.hero.MasterTalents.onAttack( hero, enemy );   //모드: 마스터 냉정한 응수
 
 		//---- 모드: 마법 기사 ----
@@ -1691,6 +1694,9 @@ public enum Talent {
 				break;
 			case FATE_DEALER:
 				Collections.addAll(tierTalents, REGULAR_CUSTOMER, CARD_COUNTING, BONUS_CARD);
+				break;
+			case HIGH_ROLLER:
+				Collections.addAll(tierTalents, STEADY_HAND, DOUBLE_DOWN, LET_IT_RIDE);
 				break;
 			case BATTLEMAGE:
 				Collections.addAll(tierTalents, EMPOWERED_STRIKE, MYSTICAL_CHARGE, EXCESS_CHARGE);

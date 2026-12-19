@@ -1660,6 +1660,7 @@ public class GameScene extends PixelScene {
 		if (Dungeon.hero.isAlive()) {
 			//모드: 운명의 딜러는 보스를 쓰러뜨리면 행운 칩 10개
 			com.shatteredpixel.shatteredpixeldungeon.actors.buffs.LuckyChips.onBossSlain();
+			com.shatteredpixel.shatteredpixeldungeon.actors.buffs.RouletteSpins.onBossSlain();   //모드: 하이 롤러는 보스를 쓰러뜨리면 룰렛 1번
 			//모드: 차원 이동 카드는 보스를 쓰러뜨릴 때마다 1칸 참
 			com.shatteredpixel.shatteredpixeldungeon.items.DimensionTicket.onBossSlain();
 			Banner bossSlain = new Banner( BannerSprites.get( BannerSprites.Type.BOSS_SLAIN ) );
