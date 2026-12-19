@@ -57,3 +57,9 @@ set_keys(M + 'actors/actors.properties', EN_A)
 set_keys(M + 'windows/windows_ko.properties', KO_W)
 set_keys(M + 'windows/windows.properties', EN_W)
 print('ok')
+
+# 12-20 룰렛 창 2판
+set_keys(M + 'windows/windows_ko.properties', {'windows.wndroulette.title': '운명의 룰렛', 'windows.wndroulette.skip': '건너뛰기',
+    'windows.wndroulette.close': '확인', 'windows.wndroulette.spinning': '두근두근... 판이 돌고 있습니다'})
+set_keys(M + 'windows/windows.properties', {'windows.wndroulette.title': 'Fate Roulette', 'windows.wndroulette.skip': 'Skip',
+    'windows.wndroulette.close': 'OK', 'windows.wndroulette.spinning': 'The wheel is spinning...'})

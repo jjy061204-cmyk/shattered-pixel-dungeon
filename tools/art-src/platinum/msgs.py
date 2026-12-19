@@ -223,6 +223,54 @@ EN_W = {
  'windows.wndarcanapick.use': 'Use this card',
  'windows.wndarcanapick.back': 'Look at others',
 }
+
+# ---- 12-20 상점 새 창 ----
+SHOP_KO = {
+ 'title': '래빗 홀', 'keeper': '플래티넘 라운지 · 주인 바니',
+ 'greet_0': '어서 오세요~ 오늘도 한 판 크게 이기셨나요?', 'greet_1': '칩만 있으면 뭐든 드릴게요. 금화는 안 받아요!', 'greet_2': '천천히 둘러보세요. 고르시면 아래에서 사실 수 있어요.',
+ 'thanks_0': '좋은 선택이에요! 행운을 빌게요~', 'thanks_1': '감사합니다~ 또 오세요!', 'thanks_2': '그거 제가 제일 아끼던 거예요. 소중히 써 주세요!',
+ 'poor': '칩이 조금 모자라요... 슬롯머신에서 한 판 더 어때요?',
+ 'count': '%1$s · %2$d종', 'owned': '보유 %d', 'buy': '사기', 'no_chips': '칩 부족',
+ 'cat_all': '전체', 'cat_tonic': '특수 영약', 'cat_card': '아르카나 카드', 'cat_charm': '무기 부착물', 'cat_ankh': '미니 앙크', 'cat_talisman': '부적',
+ 'tag_tonic': '영약 · 마시면 곧바로', 'tag_card': '카드 · 1회용', 'tag_charm': '부착물 · 근접 무기에 붙임', 'tag_ankh': '가방에 두면 저절로', 'tag_talisman': '부적 · 가방에 두면 저절로',
+ 'bought': '%1$s을(를) 샀습니다 (플래티넘 칩 -%2$d).',
+}
+SHOP_EN = {
+ 'title': 'Rabbit Hole', 'keeper': 'Platinum Lounge · owner Bunny',
+ 'greet_0': 'Welcome~ Did you win big again today?', 'greet_1': 'Chips only, sweetie. I don\'t take gold!', 'greet_2': 'Take your time. Pick something and buy it below.',
+ 'thanks_0': 'Great choice! Good luck out there~', 'thanks_1': 'Thank you~ Come again!', 'thanks_2': 'That one was my favorite. Take good care of it!',
+ 'poor': 'You\'re a little short on chips... One more spin at the slots?',
+ 'count': '%1$s · %2$d', 'owned': 'Owned %d', 'buy': 'Buy', 'no_chips': 'Short',
+ 'cat_all': 'All', 'cat_tonic': 'Tonics', 'cat_card': 'Arcana cards', 'cat_charm': 'Weapon charms', 'cat_ankh': 'Mini ankh', 'cat_talisman': 'Talismans',
+ 'tag_tonic': 'Tonic · instant on drinking', 'tag_card': 'Card · single use', 'tag_charm': 'Charm · attaches to a melee weapon', 'tag_ankh': 'Works from your bag', 'tag_talisman': 'Talisman · works from your bag',
+ 'bought': 'You bought the %1$s (-%2$d platinum chips).',
+}
+SHORT = {
+ 'reversaltonic': ('잃은 체력의 절반을 회복하고 10턴 동안 받는 피해 -25%.', 'Restores half of your missing HP; -25% damage taken for 10 turns.'),
+ 'fortunetonic': ('150턴 동안 쓰러뜨린 적이 금화를 떨어뜨림.', 'Defeated enemies drop gold for 150 turns.'),
+ 'laststandtonic': ('15턴 동안 체력이 1 밑으로 떨어지지 않음.', 'Your HP cannot drop below 1 for 15 turns.'),
+ 'focustonic': ('15턴 동안 모든 공격이 반드시 맞음.', 'All of your attacks hit for 15 turns.'),
+ 'arcanacard': ('메이저 아르카나 22장 중 원하는 카드 한 장을 골라 씀.', 'Use any one of the 22 major arcana, your choice.'),
+ 'whetstonecharm': ('붙인 무기의 피해 +12%.', 'The weapon deals +12% damage.'),
+ 'feathercharm': ('붙인 무기의 명중 +25%.', 'The weapon gains +25% accuracy.'),
+ 'ribboncharm': ('체력 30% 이하인 적에게 피해 +35%.', '+35% damage to enemies at or below 30% HP.'),
+ 'chipcharm': ('맞힐 때 15% 확률로 금화(2+층).', '15% chance on hit to gain gold (2 + depth).'),
+ 'bellcharm': ('맞힐 때 15% 확률로 적 2턴 느려짐.', '15% chance on hit to slow the enemy for 2 turns.'),
+ 'knotcharm': ('적을 쓰러뜨리는 일격이면 체력 회복(2+층/3).', 'Killing blows restore HP (2 + depth/3).'),
+ 'fangcharm': ('알아채지 못한 적을 칠 때 피해 +50%.', '+50% damage on surprise attacks.'),
+ 'miniankh': ('쓰러지면 부서지며 최대 체력 20%로 되살림. 물건은 그대로.', 'Shatters to revive you at 20% HP. You keep your items.'),
+ 'firetalisman': ('불타기를 한 번 막고, 10턴 동안 계속 막음.', 'Blocks burning once, then for 10 more turns.'),
+ 'poisontalisman': ('중독을 한 번 막고, 10턴 동안 계속 막음.', 'Blocks poison once, then for 10 more turns.'),
+ 'paralysistalisman': ('마비를 한 번 막고, 10턴 동안 계속 막음.', 'Blocks paralysis once, then for 10 more turns.'),
+ 'frosttalisman': ('얼어붙음·냉기를 한 번 막고, 10턴 동안 계속 막음.', 'Blocks freezing and chill once, then for 10 more turns.'),
+ 'shocktalisman': ('번개 피해를 한 번 막고, 10턴 동안 계속 막음.', 'Blocks lightning damage once, then for 10 more turns.'),
+}
+for k, v in SHOP_KO.items(): KO_W['windows.wndplatinumshop.' + k] = v
+for k, v in SHOP_EN.items(): EN_W['windows.wndplatinumshop.' + k] = v
+for k, (ko, en) in SHORT.items():
+    KO_I['items.platinum.' + k + '.short'] = ko
+    EN_I['items.platinum.' + k + '.short'] = en
+
 set_keys(M + 'actors/actors_ko.properties', KO_A)
 set_keys(M + 'actors/actors.properties', EN_A)
 set_keys(M + 'items/items_ko.properties', KO_I)

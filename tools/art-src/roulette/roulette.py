@@ -1,4 +1,4 @@
-# 하이 롤러(도박사 두 번째 전직) 룰렛 그림 (12-19)
+# [1판 — 판·테두리 그림은 roulette2.py로 바뀜] 이 파일은 이제 특성 아이콘(talent_icons 397~399)만 씀 (12-19)
 #  - interfaces/roulette_wheel.png : 돌아가는 판 192x192 (게임에서 1/2로 줄이고 LINEAR로 돌림)
 #  - interfaces/roulette.png       : 둘레 테두리 두 장(전구 깜빡임, 108x108) · 바늘 · 가운데 덮개 (NEAREST)
 #  - hero_icons 102(전직) · 103(룰렛 버튼), talent_icons 397~399(침착한 손·더블 다운·렛 잇 라이드)
@@ -399,13 +399,6 @@ if __name__ == '__main__':
         pv.alpha_composite(im.resize((48, 48), Image.NEAREST), (10 + i * 58, 108 * 3 + 20))
     pv.save(OUT + 'roulette_pv.png')
     if len(sys.argv) > 1 and sys.argv[1] == 'write':
-        w.save(A + 'interfaces/roulette_wheel.png')
-        sheet.save(A + 'interfaces/roulette.png')
-        hi = Image.open(A + 'interfaces/hero_icons.png').convert('RGBA')
-        for idx, im in ((102, icons[0]), (103, icons[1])):
-            x = (idx % 8) * 16; y = (idx // 8) * 16
-            hi.paste((0, 0, 0, 0), (x, y, x + 16, y + 16)); hi.alpha_composite(im, (x, y))
-        hi.save(A + 'interfaces/hero_icons.png')
         ti = Image.open(A + 'interfaces/talent_icons.png').convert('RGBA')
         for idx, im in ((397, icons[2]), (398, icons[3]), (399, icons[4])):
             x = (idx % 32) * 16; y = (idx // 32) * 16
