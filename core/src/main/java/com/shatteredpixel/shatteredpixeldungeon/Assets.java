@@ -120,6 +120,7 @@ public class Assets {
 	public static class Interfaces {
 		public static final String EXCALIBUR_SEAL = "interfaces/excalibur_seal.png";
 		public static final String GACHA = "interfaces/gacha.png";
+		public static final String SLOTS = "interfaces/slots.png";                   //모드: 하이 롤러 슬롯머신 릴 그림
 		public static final String ROULETTE = "interfaces/roulette.png";             //모드: 하이 롤러 룰렛 테두리·바늘·덮개
 		public static final String ROULETTE_WHEEL = "interfaces/roulette_wheel.png"; //모드: 하이 롤러 룰렛 판 (192px, 1/2로 돌려 그림)
 		public static final String DRAGON_HP = "interfaces/dragon_hp.png";   //모드: 붉은 고룡 전용 보스 체력바

@@ -36,18 +36,15 @@ import com.watabou.utils.Random;
 
 import java.util.ArrayList;
 
-//하이 롤러의 룰렛. 적 10마리를 쓰러뜨릴 때마다 1번 돌림 (세는 방법은 운명의 딜러의 행운 칩과 같음)
-// - 보스를 쓰러뜨리면 1번, 전직하면 기념으로 1번
-// - 오른쪽 아래 룰렛 버튼 → 판이 돌고, 누른 순간 바늘 아래 칸의 전투 버프를 받음 (나쁜 칸 없음)
-public class RouletteSpins extends Buff implements ActionIndicator.Action {
+//도박사 갑옷 기술 '운명의 룰렛'의 칸·버프 (판을 돌려 무작위 칸의 전투 버프를 받음, 나쁜 칸 없음)
+// 예전(12-19 낮)에는 하이 롤러 전직의 룰렛 횟수 버프였음 — 예전 저장에 붙어 있으면 스스로 떨어짐
+public class RouletteSpins extends Buff {
 
 	{
 		type = buffType.POSITIVE;
 		revivePersists = true;
 	}
 
-	public static final int KILLS_PER_SPIN = 10;
-	public static final float TIME_TO_SPIN = 1f;
 	public static final float BOON_TURNS = 20f;
 
 	//룰렛 칸: 위쪽 0도에서 시계 방향 (tools/art-src/roulette/roulette.py 와 같은 차례·너비)
@@ -83,102 +80,60 @@ public class RouletteSpins extends Buff implements ActionIndicator.Action {
 		}
 	}
 
-	public int spins = 0;
-	public int kills = 0;
-	private boolean welcomed = false;
+	@Override
+	public boolean act() {
+		//예전 저장의 하이 롤러 룰렛 횟수 버프: 슬롯머신으로 바꿔 주고 떨어짐
+		if (target instanceof Hero && ((Hero) target).subClass == HeroSubClass.HIGH_ROLLER
+				&& target.buff( HighRollerSlots.class ) == null){
+			Buff.affect( target, HighRollerSlots.class ).welcome();
+		}
+		detach();
+		return true;
+	}
 
 	// ---- 특성 ----
 
-	//침착한 손: 판이 15/30/45% 느리게 돎
-	public static float wheelSpeed( Hero hero ){
-		float base = 280f;   //초당 도
-		return base * (1f - 0.15f * (hero == null ? 0 : hero.pointsInTalent( Talent.STEADY_HAND )));
+	//잭팟 확률: 판 너비 그대로 5%, 기운 바퀴 한 단계마다 +4%p
+	public static float jackpotChance( Hero hero ){
+		return Sector.JACK_W / 360f + 0.04f * (hero == null ? 0 : hero.pointsInTalent( Talent.LOADED_WHEEL ));
 	}
 
-	//더블 다운: 룰렛 버프 지속 시간·보호막 +25/50/75%
+	//판을 돌려 멈출 칸 (잭팟이 아니면 일곱 칸 가운데 고르게)
+	public static Sector roll( Hero hero ){
+		if (Random.Float() < jackpotChance( hero )) return Sector.JACKPOT;
+		return Sector.values()[ Random.Int( 7 ) ];
+	}
+
+	//더블 다운: 룰렛 버프 지속 시간·보호막 +25/50/75/100%
 	public static float boonMult( Hero hero ){
 		return 1f + 0.25f * (hero == null ? 0 : hero.pointsInTalent( Talent.DOUBLE_DOWN ));
 	}
 
-	// ---- 횟수 얻기 ----
-
-	private static boolean isRoller( Hero hero ){
-		return hero != null && hero.isAlive() && hero.subClass == HeroSubClass.HIGH_ROLLER;
-	}
-
+	//쓰러뜨린 적: 렛 잇 라이드(룰렛 버프 지속 +1/2/3/4턴) · 하이 롤러 현상금
 	public static void onEnemySlain( Mob m ){
 		Hero hero = Dungeon.hero;
-		if (!isRoller( hero ) || !LuckyChips.countsForChips( m )) return;
-		//보스 방이 잠긴 동안에는 졸개를 세지 않음 (보스는 따로 1번)
-		if (!Regeneration.regenOn()) return;
-		RouletteSpins rs = Buff.affect( hero, RouletteSpins.class );
-		int k = (hero.belongings.weapon() instanceof DealersRake
-				|| hero.belongings.weapon() instanceof HouseOfFortune) ? 2 : 1;
-		//렛 잇 라이드: 룰렛 버프가 걸린 동안의 처치는 1/3·2/3·모두 두 마리로 셈
+		if (hero == null || !hero.isAlive() || !LuckyChips.countsForChips( m )) return;
 		int ride = hero.pointsInTalent( Talent.LET_IT_RIDE );
-		if (ride > 0 && hasBoon( hero ) && Random.Int( 3 ) < ride) k *= 2;
-		rs.addKills( k );
-	}
-
-	public static void onBossSlain(){
-		Hero hero = Dungeon.hero;
-		if (!isRoller( hero )) return;
-		Buff.affect( hero, RouletteSpins.class ).gain( 1 );
-		GLog.p( Messages.get( RouletteSpins.class, "boss_spin" ) );
-	}
-
-	private void addKills( int k ){
-		kills += k;
-		int got = 0;
-		while (kills >= KILLS_PER_SPIN){
-			kills -= KILLS_PER_SPIN;
-			got++;
+		if (ride > 0){
+			for (Boon b : hero.buffs( Boon.class )){
+				b.extend( ride );
+				b.total = Math.max( b.total, b.cooldown() );
+			}
+			if (hasBoon( hero )) BuffIndicator.refreshHero();
 		}
-		if (got > 0) gain( got );
-		else refreshButton();
-	}
-
-	public void gain( int n ){
-		spins += n;
-		if (target != null && target.sprite != null){
-			target.sprite.showStatus( 0xFFD45A, Messages.get( this, "gain", n ) );
-			target.sprite.emitter().burst( Speck.factory( Speck.STAR ), 4 );
-		}
-		Sample.INSTANCE.play( Assets.Sounds.GOLD, 0.7f, 1.5f );
-		refreshButton();
-		if (ActionIndicator.action == this && ActionIndicator.instance != null){
-			ActionIndicator.instance.flash();
-		}
-	}
-
-	public void welcome(){
-		if (!welcomed){
-			welcomed = true;
-			spins += 1;
-			GLog.p( Messages.get( this, "welcome" ) );
-		}
-		refreshButton();
-	}
-
-	// ---- 돌리기 ----
-
-	public boolean canSpin(){
-		return spins > 0 && target instanceof Hero && ((Hero) target).ready && target.isAlive();
+		HighRollerSlots.onEnemySlain( m );
+		com.shatteredpixel.shatteredpixeldungeon.items.platinum.PlatinumTonic.onEnemySlain( m );
 	}
 
 	//바늘이 멈춘 칸의 버프를 줌. 잭팟은 서로 다른 버프 셋. 받은 칸 목록을 돌려줌
-	public ArrayList<Sector> spin( Sector s ){
-		if (!canSpin()) return null;
-		Hero hero = (Hero) target;
-		spins--;
-
+	public static ArrayList<Sector> apply( Hero hero, Sector s ){
 		ArrayList<Sector> got = new ArrayList<>();
 		if (s == Sector.JACKPOT){
 			ArrayList<Sector> pool = new ArrayList<>();
 			for (Sector x : Sector.values()) if (x != Sector.JACKPOT) pool.add( x );
 			Random.shuffle( pool );
 			for (int i = 0; i < 3; i++) got.add( pool.get( i ) );
-			GLog.p( Messages.get( this, "jackpot" ) );
+			GLog.p( Messages.get( RouletteSpins.class, "jackpot" ) );
 			Sample.INSTANCE.play( Assets.Sounds.LEVELUP, 0.8f, 1.2f );
 		} else {
 			got.add( s );
@@ -187,20 +142,16 @@ public class RouletteSpins extends Buff implements ActionIndicator.Action {
 		float mult = boonMult( hero );
 		for (Sector x : got){
 			grant( hero, x, mult );
-			GLog.p( Messages.get( this, "got", x.title(), x.effect() ) );
+			GLog.p( Messages.get( RouletteSpins.class, "got", x.title(), x.effect() ) );
 		}
 
 		if (hero.sprite != null){
-			hero.sprite.operate( hero.pos );
 			hero.sprite.showStatus( got.size() > 1 ? Sector.JACKPOT.color : got.get( 0 ).color,
 					got.size() > 1 ? Sector.JACKPOT.title() : got.get( 0 ).title() );
 			hero.sprite.emitter().burst( Speck.factory( got.size() > 1 ? Speck.STAR : Speck.COIN ), got.size() > 1 ? 12 : 6 );
 		}
 		Sample.INSTANCE.play( Assets.Sounds.GOLD, 1f, 0.9f );
-		refreshButton();
 		BuffIndicator.refreshHero();
-
-		hero.spendAndNext( TIME_TO_SPIN );
 		return got;
 	}
 
@@ -267,6 +218,7 @@ public class RouletteSpins extends Buff implements ActionIndicator.Action {
 	public static abstract class Boon extends FlavourBuff {
 		{ type = buffType.POSITIVE; announced = true; }
 		public float total = BOON_TURNS;
+		public void extend( float turns ){ spend( turns ); }
 		protected abstract Sector sector();
 		protected abstract int iconIndex();
 
@@ -319,91 +271,4 @@ public class RouletteSpins extends Buff implements ActionIndicator.Action {
 		protected int iconIndex(){ return BuffIndicator.HEART; }
 	}
 
-	// ---- 행동 버튼 ----
-
-	private boolean wantsButton(){
-		return target instanceof Hero && target == Dungeon.hero && target.isAlive()
-				&& ((Hero) target).subClass == HeroSubClass.HIGH_ROLLER;
-	}
-
-	public void refreshButton(){
-		if (wantsButton()){
-			if (ActionIndicator.action != this) ActionIndicator.setAction( this );
-			else ActionIndicator.refresh();
-		} else if (ActionIndicator.action == this){
-			ActionIndicator.clearAction( this );
-		}
-	}
-
-	@Override
-	public boolean act() {
-		if (ActionIndicator.action == null) refreshButton();
-		spend( TICK );
-		return true;
-	}
-
-	@Override
-	public void fx( boolean on ) {
-		if (on) refreshButton();
-	}
-
-	@Override
-	public void detach() {
-		super.detach();
-		ActionIndicator.clearAction( this );
-	}
-
-	@Override
-	public String actionName() {
-		return Messages.get( this, "action_name" );
-	}
-
-	@Override
-	public int actionIcon() {
-		return HeroIcon.ROULETTE;
-	}
-
-	@Override
-	public Visual secondaryVisual() {
-		BitmapText txt = new BitmapText( PixelScene.pixelFont );
-		txt.text( Integer.toString( spins ) );
-		txt.hardlight( spins > 0 ? 0xFFE080 : 0x999999 );
-		txt.measure();
-		return txt;
-	}
-
-	@Override
-	public int indicatorColor() {
-		return spins > 0 ? 0x2E8A4A : 0x40504A;
-	}
-
-	@Override
-	public void doAction() {
-		GameScene.show( new WndRoulette( this ) );
-	}
-
-	// ---- 버프 정보 (아이콘은 따로 띄우지 않음: 버튼에 횟수가 보임) ----
-
-	@Override
-	public String desc() {
-		return Messages.get( this, "desc", spins, kills, KILLS_PER_SPIN );
-	}
-
-	// ---- 저장 ----
-
-	@Override
-	public void storeInBundle( Bundle bundle ) {
-		super.storeInBundle( bundle );
-		bundle.put( "spins", spins );
-		bundle.put( "kills", kills );
-		bundle.put( "welcomed", welcomed );
-	}
-
-	@Override
-	public void restoreFromBundle( Bundle bundle ) {
-		super.restoreFromBundle( bundle );
-		spins = bundle.getInt( "spins" );
-		kills = bundle.getInt( "kills" );
-		welcomed = bundle.getBoolean( "welcomed" );
-	}
 }

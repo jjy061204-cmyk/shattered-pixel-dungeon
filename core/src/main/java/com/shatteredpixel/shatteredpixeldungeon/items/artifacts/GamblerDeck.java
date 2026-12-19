@@ -239,6 +239,44 @@ public class GamblerDeck extends Artifact {
 		}
 	};
 
+	//모드: 도박사 전용 상점의 1회용 아르카나 카드 — 고른 카드를 덱 충전·경험 없이 씀 (자신을 누르면 자신에게)
+	public void playChosen( final Hero hero, final Card card, final int cell ){
+		Invisibility.dispel();
+		Sample.INSTANCE.play( Assets.Sounds.MISS, 1f, 1.3f );
+		if (cell == hero.pos){
+			hero.sprite.operate( hero.pos );
+			showCard( hero, card );
+			CardFX.onSelf( hero.sprite, card.color() );
+			selfEffect( hero, card );
+			updateQuickslot();
+			hero.spendAndNext( 1f );
+			return;
+		}
+		final Ballistica path = new Ballistica( hero.pos, cell, Ballistica.PROJECTILE );
+		final int dest = path.collisionPos;
+		hero.sprite.zap( dest );
+		hero.busy();
+		showCard( hero, card );
+		final MissileSprite missile = (MissileSprite) hero.sprite.parent.recycle( MissileSprite.class );
+		missile.reset( hero.sprite, dest, new ThrownCard(), new Callback() {
+			@Override
+			public void call() {
+				Char target = Actor.findChar( dest );
+				PointF at = (target != null && target.sprite != null) ? target.sprite.center()
+						: DungeonTilemap.raisedTileCenterToWorld( dest );
+				CardFX.onHit( hero.sprite.parent, at, card.color(), card.strong() && target != null );
+				if (target != null && target != hero){
+					enemyEffect( hero, target, card, path );
+				} else {
+					CellEmitter.get( dest ).burst( Speck.factory( Speck.LIGHT ), 3 );
+				}
+				updateQuickslot();
+				hero.spendAndNext( 1f );
+			}
+		} );
+		CardFX.onThrow( hero.sprite, missile, card.color() );
+	}
+
 	private static void showCard( Hero hero, Card card ){
 		hero.sprite.showStatus( card.color(), card.title() );
 	}

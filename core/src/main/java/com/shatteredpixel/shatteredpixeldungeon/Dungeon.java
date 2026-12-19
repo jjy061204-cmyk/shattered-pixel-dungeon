@@ -209,6 +209,8 @@ public class Dungeon {
 
 	public static int gold;
 	public static int energy;
+	//모드: 하이 롤러가 도박으로 얻는 플래티넘 칩 (도박사 전용 상점의 돈)
+	public static int platinum;
 	
 	public static HashSet<Integer> chapters;
 
@@ -280,6 +282,7 @@ public class Dungeon {
 
 		gold = 0;
 		energy = 0;
+		platinum = 0;
 
 		droppedItems = new SparseArray<>();
 
@@ -710,6 +713,7 @@ public class Dungeon {
 
 			bundle.put( GOLD, gold );
 			bundle.put( ENERGY, energy );
+			bundle.put( "platinum", platinum );
 
 			for (int d : droppedItems.keyArray()) {
 				bundle.put(Messages.format(DROPPED, d), droppedItems.get(d));
@@ -896,6 +900,7 @@ public class Dungeon {
 
 		gold = bundle.getInt( GOLD );
 		energy = bundle.getInt( ENERGY );
+		platinum = bundle.getInt( "platinum" );
 
 		Statistics.restoreFromBundle( bundle );
 		Generator.restoreFromBundle( bundle );

@@ -571,6 +571,8 @@ public class Hero extends Char {
 
 	@Override
 	public int attackSkill( Char target ) {
+		//모드: 필중의 영약
+		if (com.shatteredpixel.shatteredpixeldungeon.items.platinum.PlatinumTonic.sureHit( this )) return INFINITE_ACCURACY;
 		KindOfWeapon wep = belongings.attackingWeapon();
 		
 		float accuracy = 1;
@@ -1812,6 +1814,8 @@ public class Hero extends Char {
 				|| buff(TimeStasis.class) != null) {
 			return;
 		}
+		//모드: 번개 부적
+		if (com.shatteredpixel.shatteredpixeldungeon.items.platinum.Talisman.blocksDamage( this, src )) return;
 
 
 		//모드: 불완전한 생명의 정령을 지닌 동안 언데드에게 받는 피해 1 감소 (따로 표시하지 않음)
@@ -1832,6 +1836,8 @@ public class Hero extends Char {
 		if (dmg > 0) dmg = Math.max( 1, Math.round( dmg * com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ArcanaBuff.takenMult( this ) ) );
 		//모드: 포르투나의 금화 — 앞면이면 받는 피해 절반
 		if (!(src instanceof Hunger)) dmg = com.shatteredpixel.shatteredpixeldungeon.items.artifacts.FortunaCoin.onHeroDamaged( this, dmg, src );
+		//모드: 역전의 영약 · 배수진의 영약
+		dmg = com.shatteredpixel.shatteredpixeldungeon.items.platinum.PlatinumTonic.onHeroDamaged( this, dmg );
 
 		//regular damage interrupt, triggers on any damage except specific mild DOT effects
 		// unless the player recently hit 'continue moving', in which case this is ignored
@@ -2442,6 +2448,10 @@ public class Hero extends Char {
 		}
 		//모드: 불완전한 생명의 정령이 깃든 갑옷이 남은 힘을 모두 써서 되살림
 		if (com.shatteredpixel.shatteredpixeldungeon.items.wands.ForestWand.lifeRevive( this )){
+			return;
+		}
+		//모드: 도박사 전용 상점의 미니 앙크 (원작 앙크보다 먼저)
+		if (com.shatteredpixel.shatteredpixeldungeon.items.platinum.MiniAnkh.tryRevive( this )){
 			return;
 		}
 

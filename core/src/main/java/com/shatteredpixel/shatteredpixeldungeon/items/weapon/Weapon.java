@@ -129,12 +129,17 @@ abstract public class Weapon extends KindOfWeapon {
 	protected float availableUsesToID = usesToID()/2f;
 	
 	public Enchantment enchantment;
+	//모드: 도박사 전용 상점의 부착물 (WeaponCharm.Kind 순서 번호, 최대 3개)
+	public java.util.ArrayList<Integer> charms = new java.util.ArrayList<>();
 	public boolean enchantHardened = false;
 	public boolean curseInfusionBonus = false;
 	public boolean masteryPotionBonus = false;
 	
 	@Override
 	public int proc( Char attacker, Char defender, int damage ) {
+
+		//모드: 부착물
+		damage = com.shatteredpixel.shatteredpixeldungeon.items.platinum.WeaponCharm.proc( this, attacker, defender, damage );
 
 		if (attacker.buff(MagicImmune.class) == null) {
 			Enchantment trinityEnchant = null;
@@ -233,6 +238,11 @@ abstract public class Weapon extends KindOfWeapon {
 		bundle.put( CURSE_INFUSION_BONUS, curseInfusionBonus );
 		bundle.put( MASTERY_POTION_BONUS, masteryPotionBonus );
 		bundle.put( AUGMENT, augment );
+		if (!charms.isEmpty()){
+			int[] c = new int[charms.size()];
+			for (int i = 0; i < c.length; i++) c[i] = charms.get( i );
+			bundle.put( "charms", c );
+		}
 	}
 	
 	@Override
@@ -246,6 +256,8 @@ abstract public class Weapon extends KindOfWeapon {
 		masteryPotionBonus = bundle.getBoolean( MASTERY_POTION_BONUS );
 
 		augment = bundle.getEnum(AUGMENT, Augment.class);
+		charms.clear();
+		if (bundle.contains( "charms" )) for (int c : bundle.getIntArray( "charms" )) charms.add( c );
 	}
 	
 	@Override
@@ -300,6 +312,7 @@ abstract public class Weapon extends KindOfWeapon {
 			ACC /= 5;
 		}
 
+		ACC *= com.shatteredpixel.shatteredpixeldungeon.items.platinum.WeaponCharm.accuracyMult( this );   //모드: 행운의 깃털
 		return encumbrance > 0 ? (float)(ACC / Math.pow( 1.5, encumbrance )) : ACC;
 	}
 	

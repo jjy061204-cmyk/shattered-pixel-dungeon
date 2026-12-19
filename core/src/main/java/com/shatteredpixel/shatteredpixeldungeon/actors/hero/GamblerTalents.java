@@ -210,8 +210,10 @@ public class GamblerTalents {
 		Hero hero = Dungeon.hero;
 		if (hero == null) return quantity;
 		int pts = hero.pointsInTalent( Talent.HOUSE_EDGE );
-		if (pts <= 0) return quantity;
-		return Math.round( quantity * (1f + 0.1f * pts) );
+		//모드: 하이 롤러 황금 손 (+15/30/45%)
+		int gt = hero.pointsInTalent( Talent.GOLDEN_TOUCH );
+		if (pts <= 0 && gt <= 0) return quantity;
+		return Math.round( quantity * (1f + 0.1f * pts + 0.15f * gt) );
 	}
 
 	public static int shopPrice( int price ){

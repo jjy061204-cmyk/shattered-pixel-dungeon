@@ -121,9 +121,9 @@ public class TengusMask extends Item {
 			Buff.affect(curUser, com.shatteredpixel.shatteredpixeldungeon.actors.buffs.LuckyChips.class).welcome();
 			com.shatteredpixel.shatteredpixeldungeon.items.bags.GearCase.grant( curUser );
 		}
-		//모드: 하이 롤러는 룰렛 버튼과 전직 기념 1회
+		//모드: 하이 롤러는 슬롯머신 버튼과 전직 기념 플래티넘 칩
 		if (way == HeroSubClass.HIGH_ROLLER){
-			Buff.affect(curUser, com.shatteredpixel.shatteredpixeldungeon.actors.buffs.RouletteSpins.class).welcome();
+			Buff.affect(curUser, com.shatteredpixel.shatteredpixeldungeon.actors.buffs.HighRollerSlots.class).welcome();
 		}
 		if (way == HeroSubClass.FLYING_BLADE){
 			Buff.affect(curUser, com.shatteredpixel.shatteredpixeldungeon.actors.buffs.FlyingClay.class).refreshButton();

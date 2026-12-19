@@ -545,6 +545,8 @@ public abstract class Level implements Bundlable {
 
 		Mob m = Reflection.newInstance(mobsToSpawn.remove(0));
 		ChampionEnemy.rollForChampion(m);
+		//모드: 아주 드물게 황금 몹
+		com.shatteredpixel.shatteredpixeldungeon.actors.buffs.GoldenEnemy.roll(m);
 		return m;
 	}
 

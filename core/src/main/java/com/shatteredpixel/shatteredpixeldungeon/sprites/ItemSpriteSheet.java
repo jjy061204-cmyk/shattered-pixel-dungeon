@@ -31,7 +31,7 @@ public class ItemSpriteSheet {
 
 	private static final int TX_WIDTH = 256;
 	//모드: 아래쪽에 모드 전용 줄(33줄~)을 붙여서 높이를 늘림
-	private static final int TX_HEIGHT = 800;   //47~48줄: 어나더 마스터의 4·5성 변형 장비 30종.   //39~41줄: 에테르 점토 무기 모양, 42~43줄: 정령 탄, 44줄: 모드 무기 둘째 줄(포커 카드), 45~46줄: 뽑기 테마 장비(폭풍의 성·스팀펑크)·카지노 음식
+	private static final int TX_HEIGHT = 832;   //51~52줄: 도박사 전용 상점(플래티넘) 물건   //47~48줄: 어나더 마스터의 4·5성 변형 장비 30종.   //39~41줄: 에테르 점토 무기 모양, 42~43줄: 정령 탄, 44줄: 모드 무기 둘째 줄(포커 카드), 45~46줄: 뽑기 테마 장비(폭풍의 성·스팀펑크)·카지노 음식
 	//items.png 높이와 반드시 같아야 함 (다르면 모든 아이템 그림이 어긋남)
 
 	private static final int WIDTH = TX_WIDTH / SIZE;
@@ -1161,6 +1161,30 @@ public class ItemSpriteSheet {
 	public static final int NANO_ARMOR        = MOD_WEAPON5+13; //나노 갑옷
 	public static final int QUANTUM_SPEAR     = MOD_WEAPON5+14; //양자 창
 	public static final int PLASMA_GRENADE    = MOD_WEAPON5+15; //플라스마 수류탄
+	//모드: 도박사 전용 상점(플래티넘 칩) 물건 (51~52줄, tools/art-src/platinum/items.py)
+	private static final int MOD_PLAT =                                     xy(1, 51);  //32 slots
+	public static final int TONIC_REVERSAL    = MOD_PLAT+0;   //역전의 영약
+	public static final int TONIC_FORTUNE     = MOD_PLAT+1;   //행운의 영약
+	public static final int TONIC_LASTSTAND   = MOD_PLAT+2;   //배수진의 영약
+	public static final int TONIC_FOCUS       = MOD_PLAT+3;   //필중의 영약
+	public static final int ARCANA_CARD       = MOD_PLAT+4;   //1회용 아르카나 카드
+	public static final int MINI_ANKH         = MOD_PLAT+5;   //미니 앙크
+	public static final int CHARM_WHETSTONE   = MOD_PLAT+6;   //부착물 7종
+	public static final int CHARM_FEATHER     = MOD_PLAT+7;
+	public static final int CHARM_RIBBON      = MOD_PLAT+8;
+	public static final int CHARM_CHIP        = MOD_PLAT+9;
+	public static final int CHARM_BELL        = MOD_PLAT+10;
+	public static final int CHARM_KNOT        = MOD_PLAT+11;
+	public static final int CHARM_FANG        = MOD_PLAT+12;
+	public static final int TALISMAN_FIRE     = MOD_PLAT+13;  //부적 5종
+	public static final int TALISMAN_POISON   = MOD_PLAT+14;
+	public static final int TALISMAN_PARALYSIS= MOD_PLAT+15;
+	public static final int TALISMAN_FROST    = MOD_PLAT+16;
+	public static final int TALISMAN_SHOCK    = MOD_PLAT+17;
+	public static final int PLATINUM_CHIP     = MOD_PLAT+18;  //플래티넘 칩 (창에 그리는 그림)
+	static{
+		for (int i = TONIC_REVERSAL; i <= PLATINUM_CHIP; i++) assignItemRect( i, 16, 16 );
+	}
 	static{
 		for (int i = THUNDER_JAVELIN; i <= BROKEN_DECK; i++) assignItemRect( i, 16, 16 );
 		for (int i = MASTER_GEAR; i < MASTER_GEAR + 48; i++) assignItemRect( i, 16, 16 );

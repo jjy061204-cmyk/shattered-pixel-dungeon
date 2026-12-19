@@ -1,0 +1,55 @@
+/*
+ * Shattered Pixel Dungeon 모드: 도박사 전용 상점 물건
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ */
+
+package com.shatteredpixel.shatteredpixeldungeon.items.platinum;
+
+import com.shatteredpixel.shatteredpixeldungeon.Assets;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Invulnerability;
+import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
+import com.shatteredpixel.shatteredpixeldungeon.effects.SpellSprite;
+import com.shatteredpixel.shatteredpixeldungeon.items.Item;
+import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
+import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
+import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
+import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
+import com.watabou.noosa.audio.Sample;
+
+//미니 앙크: 가방에 있으면 쓰러질 때 저절로 부서지며 최대 체력 20%로 되살림 (원작 앙크보다 먼저, 물건은 잃지 않음)
+public class MiniAnkh extends Item {
+
+	{
+		image = ItemSpriteSheet.MINI_ANKH;
+		stackable = true;
+		bones = false;
+	}
+
+	public static boolean tryRevive( Hero hero ){
+		MiniAnkh a = hero.belongings.getItem( MiniAnkh.class );
+		if (a == null) return false;
+		a.detach( hero.belongings.backpack );
+		hero.interrupt();
+		hero.HP = Math.max( 1, Math.round( hero.HT * 0.2f ) );
+		Buff.prolong( hero, Invulnerability.class, 2f );
+		SpellSprite.show( hero, SpellSprite.ANKH );
+		GameScene.flash( 0x80FFE080 );
+		Sample.INSTANCE.play( Assets.Sounds.TELEPORT );
+		GLog.w( Messages.get( MiniAnkh.class, "revive" ) );
+		return true;
+	}
+
+	@Override
+	public boolean isUpgradable() { return false; }
+
+	@Override
+	public boolean isIdentified() { return true; }
+
+	@Override
+	public int value() { return 100 * quantity; }
+}

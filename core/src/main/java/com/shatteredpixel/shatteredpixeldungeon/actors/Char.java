@@ -1291,6 +1291,12 @@ public abstract class Char extends Actor {
 
 	public synchronized boolean add( Buff buff ) {
 
+		//모드: 도박사 전용 상점의 부적 (불·독·마비·냉기)
+		if (this instanceof com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero
+				&& com.shatteredpixel.shatteredpixeldungeon.items.platinum.Talisman.blocks( (com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero) this, buff )){
+			return false;
+		}
+
 		if (buff(PotionOfCleansing.Cleanse.class) != null) { //cleansing buff
 			if (buff.type == Buff.buffType.NEGATIVE
 					&& !(buff instanceof AllyBuff)

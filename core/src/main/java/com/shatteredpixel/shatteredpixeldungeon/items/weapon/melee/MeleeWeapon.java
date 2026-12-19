@@ -88,11 +88,16 @@ public class MeleeWeapon extends Weapon {
 		if (isEquipped(hero) && hero.heroClass == HeroClass.DUELIST){
 			actions.add(AC_ABILITY);
 		}
+		//모드: 부착물 떼기
+		if (!charms.isEmpty()) actions.add(com.shatteredpixel.shatteredpixeldungeon.items.platinum.WeaponCharm.AC_DETACH);
 		return actions;
 	}
 
 	@Override
 	public String actionName(String action, Hero hero) {
+		if (action.equals(com.shatteredpixel.shatteredpixeldungeon.items.platinum.WeaponCharm.AC_DETACH)){
+			return Messages.get(com.shatteredpixel.shatteredpixeldungeon.items.platinum.WeaponCharm.class, "ac_detach");
+		}
 		if (action.equals(AC_ABILITY)){
 			return Messages.upperCase(Messages.get(this, "ability_name"));
 		} else {
@@ -103,6 +108,30 @@ public class MeleeWeapon extends Weapon {
 	@Override
 	public void execute(Hero hero, String action) {
 		super.execute(hero, action);
+
+		//모드: 부착물 떼기 (고른 부착물이 무기 강화 1을 가져감)
+		if (action.equals(com.shatteredpixel.shatteredpixeldungeon.items.platinum.WeaponCharm.AC_DETACH) && !charms.isEmpty()){
+			final com.shatteredpixel.shatteredpixeldungeon.items.platinum.WeaponCharm.Kind[] ks = new com.shatteredpixel.shatteredpixeldungeon.items.platinum.WeaponCharm.Kind[charms.size()];
+			String[] opts = new String[ks.length + 1];
+			for (int i = 0; i < ks.length; i++){
+				ks[i] = com.shatteredpixel.shatteredpixeldungeon.items.platinum.WeaponCharm.Kind.values()[charms.get(i)];
+				opts[i] = ks[i].title();
+			}
+			opts[ks.length] = Messages.get(com.shatteredpixel.shatteredpixeldungeon.items.platinum.WeaponCharm.class, "cancel");
+			final MeleeWeapon self = this;
+			com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene.show(new com.shatteredpixel.shatteredpixeldungeon.windows.WndOptions(
+					new com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite(this),
+					Messages.titleCase(name()),
+					Messages.get(com.shatteredpixel.shatteredpixeldungeon.items.platinum.WeaponCharm.class, "detach_prompt"), opts){
+				@Override
+				protected void onSelect(int index) {
+					if (index >= 0 && index < ks.length){
+						com.shatteredpixel.shatteredpixeldungeon.items.platinum.WeaponCharm.detachFrom(hero, self, ks[index]);
+					}
+				}
+			});
+			return;
+		}
 
 		if (action.equals(AC_ABILITY)){
 			usesTargeting = false;
@@ -325,6 +354,9 @@ public class MeleeWeapon extends Weapon {
 		}
 		//모드: 테이머의 무기 힘 페널티 안내
 		info += Weapon.tamerNote();
+		//모드: 부착물
+		String charmInfo = com.shatteredpixel.shatteredpixeldungeon.items.platinum.WeaponCharm.info(this);
+		if (!charmInfo.isEmpty()) info += "\n\n" + charmInfo;
 
 		String statsInfo = statsInfo();
 		if (!statsInfo.equals("")) info += "\n\n" + statsInfo;
