@@ -371,10 +371,13 @@ public class WndPlatinumShop extends Window {
 		return n;
 	}
 
+	//탭·카드·자세히 칸을 새로 만듦. 뺀 것은 꼭 destroy() — 단추의 누름 판(PointerArea)이 입력 신호에서 빠져야 함
+	//(12-20 고침: 예전엔 빼기만 해서, 닫은 상점 창의 옛 탭이 계속 눌려 rebuild를 부르고 튕겼음)
 	private void rebuild(){
+		if (members == null) return;   //이미 닫힌 창
 		for (Gizmo g : dynamic){
-			g.killAndErase();
 			remove( g );
+			g.destroy();
 		}
 		dynamic.clear();
 		buildTabs();
