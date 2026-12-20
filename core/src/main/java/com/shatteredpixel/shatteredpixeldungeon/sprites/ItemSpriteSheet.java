@@ -1182,8 +1182,20 @@ public class ItemSpriteSheet {
 	public static final int TALISMAN_FROST    = MOD_PLAT+16;
 	public static final int TALISMAN_SHOCK    = MOD_PLAT+17;
 	public static final int PLATINUM_CHIP     = MOD_PLAT+18;  //플래티넘 칩 (창에 그리는 그림)
+	public static final int PLAT_STEAK        = MOD_PLAT+19;  //음식 4종 (12-20 저녁, tools/art-src/platinum/items4.py)
+	public static final int PLAT_MACARON      = MOD_PLAT+20;
+	public static final int PLAT_CAKE         = MOD_PLAT+21;
+	public static final int PLAT_COCKTAIL     = MOD_PLAT+22;
+	public static final int LUCKY_DIE         = MOD_PLAT+23;  //소모품 4종
+	public static final int ESCAPE_CHIP       = MOD_PLAT+24;
+	public static final int SMOKE_CARD        = MOD_PLAT+25;
+	public static final int FIRST_AID         = MOD_PLAT+26;
+	public static final int GOLD_CENSER       = MOD_PLAT+27;  //금화 장치 4종
+	public static final int GOLD_SEAL         = MOD_PLAT+28;
+	public static final int GOLD_HOURGLASS    = MOD_PLAT+29;
+	public static final int GOLD_SCALES       = MOD_PLAT+30;
 	static{
-		for (int i = TONIC_REVERSAL; i <= PLATINUM_CHIP; i++) assignItemRect( i, 16, 16 );
+		for (int i = TONIC_REVERSAL; i <= GOLD_SCALES; i++) assignItemRect( i, 16, 16 );
 	}
 	static{
 		for (int i = THUNDER_JAVELIN; i <= BROKEN_DECK; i++) assignItemRect( i, 16, 16 );

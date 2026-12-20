@@ -127,6 +127,7 @@ public class Assets {
 		public static final String SLOT_MACHINE = "interfaces/slot_machine.png";   //모드: 슬롯머신 몸체·레버 3장 (사용자 GPT 그림을 도트로, tools/art-src/platinum/slot_machine.py)
 		public static final String PLATINUM_SHOP = "interfaces/platinum_shop.png";     //모드: 플래티넘 라운지 창 나인패치
 		public static final String PLATINUM_KEEPER = "interfaces/platinum_keeper.png"; //모드: 플래티넘 라운지 주인 (GPT 그림, 1/2로 그림)                   //모드: 하이 롤러 슬롯머신 릴 그림
+		public static final String PLATINUM_LOUNGE = "interfaces/platinum_lounge.png"; //모드: 플래티넘 라운지 머리 판 배경(라운지 벽)
 		public static final String DRAGON_HP = "interfaces/dragon_hp.png";   //모드: 붉은 고룡 전용 보스 체력바
 		public static final String MASTER_UI = "interfaces/master_ui.png";     //모드: 어나더 마스터의 비단 창 틀·금실 수놓기
 		public static final String MASTER_SILK = "interfaces/master_silk.png"; //모드: 마스터 창 안쪽 비단 무늬 (이어 깔림)
