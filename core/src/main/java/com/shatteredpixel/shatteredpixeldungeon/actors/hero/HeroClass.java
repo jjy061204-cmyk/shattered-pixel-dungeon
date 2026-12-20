@@ -329,7 +329,7 @@ public enum HeroClass {
 		Dungeon.quickslot.setSlot( 0, clay );
 
 		new com.shatteredpixel.shatteredpixeldungeon.items.potions.PotionOfStrength().identify();
-		new com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfUpgrade().identify();
+		new com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfIdentify().identify();
 	}
 
 	//테이머: 장갑과 테이밍 캡슐(빈 캡슐)을 들고 시작. 첫 몬스터는 직접 쓰러뜨려 잡음

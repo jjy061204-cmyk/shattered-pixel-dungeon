@@ -142,7 +142,25 @@ public class MasterTalents {
 
 	// ── T3 ──
 
-	//운명 거부: 층마다 한 번, 쓰러질 때 체력 1로 버티고 최대 체력 10/20/30% 보호막
+	//운명 거부 (12-20 밤 개편): 체력이 절반 아래로 내려갈수록 회피 +20/40/60%·받는 피해 -5/10/15%까지 (체력 0에 가까울 때 최대)
+	//얼마나 깊이 들어왔는지: 체력 50% 이상 0, 체력 0에 가까우면 1
+	private static float defyDepth( Hero hero ){
+		if (hero == null || pts( hero, Talent.DEFY_FATE ) <= 0 || hero.HT <= 0) return 0;
+		float f = (0.5f - hero.HP / (float) hero.HT) / 0.5f;
+		return Math.max( 0f, Math.min( 1f, f ) );
+	}
+
+	public static float defyEvasion( Hero hero ){
+		return 1f + 0.2f * pts( hero, Talent.DEFY_FATE ) * defyDepth( hero );
+	}
+
+	public static int defyDamage( Hero hero, int dmg ){
+		if (dmg <= 0) return dmg;
+		float f = 1f - 0.05f * pts( hero, Talent.DEFY_FATE ) * defyDepth( hero );
+		return f >= 1f ? dmg : Math.max( 1, Math.round( dmg * f ) );
+	}
+
+	//예전 운명 거부(층마다 한 번 체력 1로 버팀) — 더는 쓰지 않음, 예전 저장의 DefyUsed 버프 때문에 남겨 둠
 	public static boolean defyFate( Hero hero ){
 		int p = pts( hero, Talent.DEFY_FATE );
 		if (p <= 0) return false;

@@ -156,6 +156,14 @@ public class WndGachaInfo extends Window {
 		y = iconRow( c, ItemSpriteSheet.WEAPON_HOLDER, Messages.get( this, "row_regular" ), y );
 		if (m){
 			y = iconRow( c, ItemSpriteSheet.POTION_HOLDER, Messages.get( this, "row_exotic" ), y );
+			//12-20 밤: 3성에서 올라온 귀한 씨앗·룬석
+			for (Class<?> g : new Class<?>[]{ com.shatteredpixel.shatteredpixeldungeon.plants.Sungrass.Seed.class,
+					com.shatteredpixel.shatteredpixeldungeon.plants.Starflower.Seed.class,
+					com.shatteredpixel.shatteredpixeldungeon.items.stones.StoneOfEnchantment.class,
+					com.shatteredpixel.shatteredpixeldungeon.items.stones.StoneOfClairvoyance.class }){
+				Item it = preview( g, 0 );
+				y = itemRow( c, it, Messages.get( this, "row_rare_supply", it.name() ), y );
+			}
 		}
 
 		//3성

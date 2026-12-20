@@ -58,7 +58,7 @@ public class WndGacha extends Window {
 	private final ArrayList<Image> dotsOn = new ArrayList<>();
 	private float dotY;
 	private RenderedTextBlock rates, pity, progress;
-	private RedButton btnInfo, btnHistory, btnOne, btnTen;
+	private RedButton btnInfo, btnHistory, btnSell, btnOne, btnTen;
 
 	private float pityY;
 	private float carouselY;
@@ -166,6 +166,14 @@ public class WndGacha extends Window {
 			}
 		};
 		add( btnHistory );
+		//12-20 밤: 뽑은 물건 등을 그 자리에서 금화로 팔기 (상점과 같은 값)
+		btnSell = new RedButton( Messages.get( this, "sell" ), 7 ){
+			@Override
+			protected void onClick() {
+				GameScene.selectItem( SELL );
+			}
+		};
+		add( btnSell );
 
 		btnOne = new RedButton( Messages.get( this, "pull_one" ), 7 ){
 			@Override
@@ -276,13 +284,36 @@ public class WndGacha extends Window {
 		pos = progress.bottom() + 4;
 
 		float half = (width - MARGIN) / 2f;
-		btnInfo.setRect( 0, pos, half, 14 );
-		btnHistory.setRect( half + MARGIN, pos, half, 14 );
+		float third = (width - 2 * MARGIN) / 3f;
+		btnInfo.setRect( 0, pos, third, 14 );
+		btnHistory.setRect( third + MARGIN, pos, third, 14 );
+		btnSell.setRect( 2 * (third + MARGIN), pos, third, 14 );
 		pos = btnHistory.bottom() + MARGIN;
 		btnOne.setRect( 0, pos, half, BTN_H );
 		btnTen.setRect( half + MARGIN, pos, half, BTN_H );
 		return btnTen.bottom();
 	}
+
+	//판매: 상점에 파는 것과 같은 물건·값 (원작 판매 창을 그대로 씀)
+	private static final WndBag.ItemSelector SELL = new WndBag.ItemSelector() {
+		@Override
+		public String textPrompt() {
+			return Messages.get( WndGacha.class, "sell_prompt" );
+		}
+
+		@Override
+		public boolean itemSelectable( Item item ) {
+			return com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Shopkeeper.canSell( item );
+		}
+
+		@Override
+		public void onSelect( Item item ) {
+			if (item != null && Dungeon.hero != null && Dungeon.hero.isAlive()){
+				WndBag parent = GameScene.selectItem( this );
+				GameScene.show( new WndTradeItem( item, parent ) );
+			}
+		}
+	};
 
 	public Gacha.Banner banner(){
 		return display[ carousel.page() ];

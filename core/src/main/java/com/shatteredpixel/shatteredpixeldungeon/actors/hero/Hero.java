@@ -660,6 +660,8 @@ public class Hero extends Char {
 		float evasion = defenseSkill;
 		
 		evasion *= RingOfEvasion.evasionMultiplier( this );
+		//모드: 마스터 운명 거부 (체력이 낮을수록 회피 상승)
+		evasion *= MasterTalents.defyEvasion( this );
 
 		if (buff(Talent.LiquidAgilEVATracker.class) != null){
 			if (pointsInTalent(Talent.LIQUID_AGILITY) == 1){
@@ -1816,6 +1818,8 @@ public class Hero extends Char {
 		}
 		//모드: 번개 부적
 		if (com.shatteredpixel.shatteredpixeldungeon.items.platinum.Talisman.blocksDamage( this, src )) return;
+		//모드: 마스터 운명 거부 (체력이 낮을수록 받는 피해 감소)
+		dmg = MasterTalents.defyDamage( this, dmg );
 
 
 		//모드: 불완전한 생명의 정령을 지닌 동안 언데드에게 받는 피해 1 감소 (따로 표시하지 않음)
@@ -2440,10 +2444,6 @@ public class Hero extends Char {
 		}
 		//모드: 도박사의 심판 카드
 		if (com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ArcanaBuff.tryRevive( this )){
-			return;
-		}
-		//모드: 마스터 운명 거부
-		if (MasterTalents.defyFate( this )){
 			return;
 		}
 		//모드: 불완전한 생명의 정령이 깃든 갑옷이 남은 힘을 모두 써서 되살림

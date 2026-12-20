@@ -561,8 +561,12 @@ public class Gacha {
 	}
 
 	private static Item fourStar( Banner b ){
-		//마스터: 반은 4성 장비, 반은 고급 물약·주문서 2~3개
-		if (master() && Random.Int( 2 ) == 0) return exotic();
+		//마스터: 4성 장비 40% · 고급 물약·주문서 2~3개 40% · 귀한 씨앗·룬석 20% (12-20 밤: 3성에서 올라옴)
+		if (master()){
+			int r = Random.Int( 5 );
+			if (r < 2) return exotic();
+			if (r == 2) return rareSupply();
+		}
 		if (Random.Int( 2 ) == 0){
 			Class<?>[] pool = b.theme != null ? b.theme.four : FOUR_GEAR;
 			//마스터: 테마 특수 장비와 마스터 전용 4성(투척 무기·마법 막대)이 섞임
@@ -595,10 +599,35 @@ public class Gacha {
 		return it;
 	}
 
+	//마스터 4성의 귀한 씨앗·룬석: 태양초 씨앗·별꽃 씨앗(2개) 또는 마법 부여의 돌·청명의 돌(1개)
+	private static final Class<?>[] RARE_SUPPLY = {
+			com.shatteredpixel.shatteredpixeldungeon.plants.Sungrass.Seed.class,
+			com.shatteredpixel.shatteredpixeldungeon.plants.Starflower.Seed.class,
+			com.shatteredpixel.shatteredpixeldungeon.items.stones.StoneOfEnchantment.class,
+			com.shatteredpixel.shatteredpixeldungeon.items.stones.StoneOfClairvoyance.class };
+
+	public static Item rareSupply(){
+		Item it = make( Random.element( RARE_SUPPLY ) );
+		if (it instanceof com.shatteredpixel.shatteredpixeldungeon.plants.Plant.Seed) it.quantity( 2 );
+		return it;
+	}
+
+	//마스터 3성에서 빠지는 것: 4성으로 올라간 넷 + 증강의 돌(아예 나오지 않음)
+	private static boolean masterThreeBanned( Item it ){
+		for (Class<?> c : RARE_SUPPLY) if (c == it.getClass()) return true;
+		return it instanceof com.shatteredpixel.shatteredpixeldungeon.items.stones.StoneOfAugmentation;
+	}
+
 	private static Item threeStar( Banner b ){
-		//마스터: 씨앗 또는 룬석
+		//마스터: 씨앗 또는 룬석 (귀한 넷은 4성으로, 증강의 돌은 빠짐)
 		if (master()){
-			return Generator.randomUsingDefaults( Random.Int( 2 ) == 0 ? Generator.Category.SEED : Generator.Category.STONE );
+			Item it = null;
+			for (int i = 0; i < 40; i++){
+				it = Generator.randomUsingDefaults( Random.Int( 2 ) == 0 ? Generator.Category.SEED : Generator.Category.STONE );
+				if (!masterThreeBanned( it )) break;
+				it = null;
+			}
+			return it != null ? it : new com.shatteredpixel.shatteredpixeldungeon.plants.Fadeleaf.Seed();
 		}
 		switch (Random.chances( THREE_SPLIT )){
 			case 0: default:
