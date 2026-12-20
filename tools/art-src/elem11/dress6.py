@@ -22,6 +22,7 @@ F = 64
 B4 = np.load(os.path.join(HERE, 'base_v4.npy'))
 P4 = dict(np.load(os.path.join(HERE, 'parts_v4.npz')))
 TOP = 37
+TAIL_CELLS = set()
 
 PAL = {
     # 초록 (주름 골 → 빛 받은 결)
@@ -188,14 +189,21 @@ def build():
         "  0yyyy0 0 0 0yyy0   ",   # 44
     ])
     def tail(x0, y0, n, dx, lit):
+        before = set(cv.c)
+        _tail(x0, y0, n, dx, lit)
+        TAIL_CELLS.update(k for k in cv.c if k[1] >= y0)
+    def _tail(x0, y0, n, dx, lit):
         for i in range(n):
             cx = int(round(x0 + i * dx)); y = y0 + i
             if lit: cv.put(cx - 1, y, 'Y' if i % 2 else 'y'); cv.put(cx, y, '4'); cv.put(cx + 1, y, '2')
             else:   cv.put(cx - 1, y, '3'); cv.put(cx, y, '2'); cv.put(cx + 1, y, 'y')
         cx = int(round(x0 + n * dx)); y = y0 + n         # 제비꼬리 끝
         cv.put(cx - 1, y, 'y' if lit else '2'); cv.put(cx + 1, y, '2' if lit else 'y')
+    TAIL_CELLS.clear()
+    tc = Canvas(); cvbak = cv.c; cv.c = tc.c         # 꼬리는 따로 모아 '꼬리' 부위로 (걸을 때 한 박자 늦게 흔들림)
     tail(31.0, 46, 9, -0.42, True)
     tail(34.4, 46, 8, 0.48, False)
+    tails = dict(cv.c); cv.c = cvbak
 
     # 6) 왼손: 종 모양 소맷부리가 드릴 끝 아래로 나오고, 흰 장갑 손이 치마 자락에 얹힘
     left_hand = {}
@@ -221,10 +229,10 @@ def build():
     for j, row in enumerate(LEG):
         for i, ch in enumerate(row):
             if ch != ' ': legs[(25 + i, 58 + j)] = ch
-    return cv.c, left_hand, right_cuff, legs
+    return cv.c, left_hand, right_cuff, legs, tails
 
 def compose():
-    body, left_hand, right_cuff, legs = build()
+    body, left_hand, right_cuff, legs, tails = build()
     A4 = B4[..., 3] > 0
     YY = np.mgrid[0:F, 0:F][0]
     rgb = B4[..., :3].astype(int)
@@ -232,7 +240,7 @@ def compose():
     drills = (P4['drillL'] | P4['drillR']) & A4 & ((YY < TOP) | hairish)
     keep = ((P4['bowL'] | P4['bowR'] | P4['arm']) & A4) | drills | (A4 & (YY < TOP))
     out = np.zeros_like(B4); out[keep] = B4[keep]
-    parts = {k: np.zeros((F, F), bool) for k in ('head', 'bowL', 'bowR', 'arm', 'drillL', 'drillR', 'backhand', 'legs')}
+    parts = {k: np.zeros((F, F), bool) for k in ('head', 'bowL', 'bowR', 'arm', 'drillL', 'drillR', 'backhand', 'legs', 'tails')}
     for k in ('bowL', 'bowR', 'drillL', 'drillR', 'arm'):
         parts[k] = P4[k] & A4 & keep & (drills if k.startswith('drill') else True)
     parts['head'] = P4['head'] & A4 & keep & (YY < TOP)
@@ -242,6 +250,9 @@ def compose():
         if not keep[y, x]: put(x, y, ch)
     for (x, y), ch in legs.items():
         put(x, y, ch); parts['legs'][y, x] = True
+    for (x, y), ch in tails.items():
+        if keep[y, x]: continue
+        put(x, y, ch); parts['tails'][y, x] = True
     for (x, y), ch in left_hand.items():
         if parts['drillL'][y, x]: continue
         put(x, y, ch); parts['backhand'][y, x] = True
@@ -250,7 +261,7 @@ def compose():
         put(x, y, ch); parts['arm'][y, x] = True
         for k in ('drillR', 'drillL', 'head'): parts[k][y, x] = False
     # 부위끼리 겹치지 않게
-    order = ['arm', 'head', 'bowL', 'bowR', 'drillL', 'drillR', 'backhand', 'legs']
+    order = ['arm', 'head', 'bowL', 'bowR', 'drillL', 'drillR', 'backhand', 'tails', 'legs']
     used = np.zeros((F, F), bool)
     for k in order:
         parts[k] &= ~used & (out[..., 3] > 0); used |= parts[k]

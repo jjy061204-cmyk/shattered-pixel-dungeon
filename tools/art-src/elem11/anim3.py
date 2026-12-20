@@ -29,20 +29,23 @@ DRL = P['drillL'] & A0 & ~HEAD_ALL & ~HAND
 DRR = P['drillR'] & A0 & ~HEAD_ALL & ~HAND & ~DRL
 HANDL = P['backhand'] & A0 & ~HEAD_ALL & ~DRL & ~DRR
 LEGS = P['legs'] & A0 & ~HEAD_ALL & ~DRL & ~DRR
-_used = HEAD_ALL | HAND | DRL | DRR | HANDL | LEGS
-TORSO = A0 & ~_used & (YY < 40)
+TAILS = (P['tails'] if 'tails' in P else np.zeros((F, F), bool)) & A0 & ~HEAD_ALL & ~HAND & ~DRL & ~DRR & ~HANDL & ~LEGS
+_used = HEAD_ALL | HAND | DRL | DRR | HANDL | LEGS | TAILS
+TORSO = A0 & ~_used & (YY < 45)          # 6판: 몸판 + 허리 리본까지
 SKIRT = A0 & ~_used & ~TORSO
 CUTS = [0, 17, 22, 27, 32, 37, 64]           # 드릴 마디 (뿌리 → 끝)
-LAYERS = {'skirt': SKIRT & (YY < 45), 'skirtMid': SKIRT & (YY >= 45) & (YY < 50), 'skirtHem': SKIRT & (YY >= 50),
+# 치마는 네 띠로: 허리 아래 · 가운데 · 아래 · 밑단 — 아래 띠일수록 크게·늦게 흔들려 자락이 물결침
+LAYERS = {'skirt': SKIRT & (YY < 49), 'skirtMid': SKIRT & (YY >= 49) & (YY < 53), 'skirtLow': SKIRT & (YY >= 53) & (YY < 57),
+          'skirtHem': SKIRT & (YY >= 57), 'tails': TAILS,
           'legsL': LEGS & (XX <= 31), 'legsR': LEGS & (XX >= 32), 'torso': TORSO, 'handL': HANDL, 'hand': HAND}
 for i in range(6):
     LAYERS[f'dl{i}'] = DRL & (YY >= CUTS[i]) & (YY < CUTS[i + 1])
     LAYERS[f'dr{i}'] = DRR & (YY >= CUTS[i]) & (YY < CUTS[i + 1])
 LAYERS.update({'head': HEAD, 'bowL': BOWL, 'bowR': BOWR})
-ORDER = ['skirt', 'skirtMid', 'skirtHem', 'legsL', 'legsR', 'torso', 'handL'] + [f'dl{i}' for i in range(6)] + \
+ORDER = ['skirt', 'skirtMid', 'skirtLow', 'skirtHem', 'legsL', 'legsR', 'tails', 'torso', 'handL'] + [f'dl{i}' for i in range(6)] + \
         [f'dr{i}' for i in range(6)] + ['hand', 'head', 'bowL', 'bowR']
 assert sum(m.sum() for m in LAYERS.values()) == A0.sum(), '부위가 그림을 빠짐없이·겹침없이 나눠야 함'
-UPPER = {'torso', 'hand', 'handL', 'head', 'bowL', 'bowR'} | {f'd{s}{i}' for s in 'lr' for i in range(6)}
+UPPER = {'torso', 'tails', 'hand', 'handL', 'head', 'bowL', 'bowR'} | {f'd{s}{i}' for s in 'lr' for i in range(6)}
 HEADED = {'head', 'bowL', 'bowR', 'dl0', 'dr0'}
 GLOVE = HAND & (BASE[..., :3].min(-1) > 150) & (XX >= 43)       # 지팡이를 감싸 쥔 장갑 칸 (지팡이 위에 다시 그림)
 
@@ -72,6 +75,10 @@ def eye_image(img, state):
 def compose(off, eyes=None):
     """off: {부위: (dx, dy)} + 'all'(전체) 'upper'(윗몸) 'head'(머리·리본·드릴 뿌리)"""
     img_e = eye_image(BASE, eyes)
+    off = dict(off)
+    if 'skirtLow' not in off and ('skirtHem' in off or 'skirtMid' in off):     # 예전 동작: 아래 띠는 가운데·밑단의 중간
+        m_, h_ = off.get('skirtMid', (0, 0)), off.get('skirtHem', (0, 0))
+        off['skirtLow'] = (int(round((m_[0] + h_[0]) / 2)), int(round((m_[1] + h_[1]) / 2)))
     out = np.zeros((F, F, 4), np.uint8); cover = np.zeros((F, F), bool)
     ga = off.get('all', (0, 0)); up = off.get('upper', (0, 0)); hd = off.get('head', (0, 0))
     for name in ORDER:
@@ -127,7 +134,7 @@ def drills(off, L, R):
     return off
 
 # ── 소품 (칸 단위로 찍음) ──
-WOOD = (190, 128, 66); WOOD_L = (226, 172, 104); WOOD_D = (96, 58, 32); LEAF = (86, 172, 72); LEAF_L = (150, 220, 110)
+WOOD = (138, 92, 52); WOOD_L = (186, 136, 82); WOOD_D = (74, 46, 30); LEAF = (86, 172, 72); LEAF_L = (150, 220, 110)   # 원화처럼 짙은 나뭇가지 빛
 GEM = (110, 236, 150); GEM_L = (226, 255, 226)
 def put(img, x, y, c):
     x, y = int(round(x)), int(round(y))
@@ -146,8 +153,10 @@ STAFF_UP, STAFF_DOWN = 26, 27            # 쥔 자리에서 꽃 끝까지 · 바
 STAFF_TILT = 4                            # 평소 기울기(도): 꽃 끝이 살짝 앞(오른쪽)으로
 PETAL, PETAL_S, PISTIL = (252, 250, 242), (214, 208, 198), (240, 204, 92)
 STEM_GEM, STEM_GOLD = (60, 196, 150), (226, 182, 98)
-FLOWER = {(-1, -3): LEAF, (-2, -2): LEAF_L, (0, -2): PETAL, (1, -2): PETAL_S, (-1, -1): PETAL, (0, -1): PISTIL,
-          (1, -1): PETAL, (2, -1): LEAF, (-1, 0): PETAL_S, (0, 0): PETAL, (1, 0): PETAL_S, (2, -3): LEAF_L}
+# 꼭대기: 가지가 두 갈래로 갈라져 흰 꽃 한 송이(노란 꽃술)를 받치고, 갈래 사이에 에메랄드, 양옆에 잎
+FLOWER = {(0, -4): PETAL, (-1, -3): PETAL, (0, -3): PISTIL, (1, -3): PETAL, (-1, -2): PETAL_S, (1, -2): PETAL_S, (0, -2): PETAL,
+          (-1, -1): WOOD, (1, -1): WOOD_D, (0, -1): STEM_GEM, (0, 0): WOOD,
+          (-2, -2): LEAF, (-3, -3): LEAF_L, (-2, -1): LEAF_L, (2, -2): LEAF, (3, -3): LEAF_L, (2, -1): LEAF}
 def staff_pts(gx, gy, tilt):
     a = math.radians(tilt); s_, c_ = math.sin(a), math.cos(a)
     top = (int(round(gx + s_ * STAFF_UP)), int(round(gy - c_ * STAFF_UP)))
@@ -159,9 +168,14 @@ def staff(img, gx, gy, tilt, glove=None):
     top, bot = staff_pts(gx, gy, tilt)
     pts = line_pts(bot[0], bot[1], top[0], top[1] + 1)
     cells = {}
+    n = len(pts)
     for i, (x, y) in enumerate(pts):
-        cells[(x, y)] = WOOD_L if i % 6 == 2 else WOOD
+        bend = 1 if i > n - 6 else 0                    # 꼭대기 다섯 칸은 바깥으로 살짝 휜 가지
+        x += bend
+        cells[(x, y)] = WOOD_L if i % 7 == 3 else WOOD
         if (x + 1, y) not in cells: cells[(x + 1, y)] = WOOD_D
+        if i % 7 == 3 and 4 < i < n - 8: cells[(x - 1, y)] = WOOD_D       # 옹이: 가지가 조금 불룩
+    top = (top[0] + 1, top[1])
     gy9 = gy + 9                                     # 손 아래 자루에 박힌 작은 에메랄드와 금테
     for (x, y) in list(cells):
         if y == gy9 and cells[(x, y)] != WOOD_D: cells[(x, y)] = STEM_GEM; cells[(x, y - 1)] = STEM_GOLD; cells[(x, y + 1)] = STEM_GOLD
@@ -232,26 +246,33 @@ def idle_off(t):
     head = [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0][t]            # 숨을 내쉴 때 머리가 한 박자 늦게 올라옴
     bow = [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0][t]             # 리본이 그 뒤에 살짝 톡
     o = {'upper': (0, breath), 'head': (0, head), 'bowL': (0, bow), 'bowR': (0, bow),
-         'skirtHem': (int(round(0.8*math.sin(2*math.pi*t/n - 1.6))), 0)}
+         'skirtHem': (int(round(0.8*math.sin(2*math.pi*t/n - 1.6))), 0),
+         'tails': (int(round(0.7*math.sin(2*math.pi*t/n - 2.4))), 0)}
     return drills(o, wave(t, n, [0, 0.4, 0.8, 1.1, 1.5, 1.8], 0.55, 0, -1), wave(t, n, [0, 0.4, 0.8, 1.1, 1.5, 1.8], 0.55, 1.2, 1))
 def idle(): return [frame(idle_off(t))[0] for t in range(12)]
 def blink(): return [frame(idle_off(6), 'half')[0], frame(idle_off(6), 'closed')[0], frame(idle_off(7), 'half')[0]]
 
 def walk():
-    """긴 드레스의 영애답게 사뿐사뿐: 몸은 한 칸씩만 오르내리고(통통 튀지 않음), 두 발이 번갈아 살짝 들리며 앞으로,
-    치맛단은 디딘 발 반대쪽으로 반 박자 늦게 흔들리고, 드릴 머리는 위에서 아래로 물결치며 끝이 뒤로 날림, 지팡이는 걸음에 맞춰 짚듯이"""
+    """긴 드레스의 영애답게 사뿐사뿐 (오른쪽으로 걸음):
+    몸은 한 칸씩만 오르내리고, 앞자락 사이로 두 발이 번갈아 살짝 들리며 나옴.
+    치마는 허리 → 가운데 → 아래 → 밑단으로 갈수록 크게·늦게 흔들려 자락이 물결치고(걷는 반대쪽으로 살짝 끌림),
+    리본 꼬리는 허리보다 한 박자 늦게 흔들림. 드릴 머리는 위에서 아래로 물결치며 끝이 뒤로 날림, 지팡이는 걸음에 맞춰 짚듯이"""
+    n = 8
     bob = [0, -1, -1, 0, 0, -1, -1, 0]
     headlag = [0, 0, 1, 0, 0, 0, 1, 0]
     bow = [0, 0, 0, 1, 0, 0, 0, 1]
-    footL = [(0, 0), (1, -1), (1, -2), (0, -1), (0, 0), (0, 0), (-1, 0), (0, 0)]
-    footR = [(0, 0), (0, 0), (-1, 0), (0, 0), (0, 0), (1, -1), (1, -2), (0, -1)]
-    hem = [0, -1, -1, 0, 0, 1, 1, 0]
-    mid = [0, 0, -1, 0, 0, 0, 1, 0]
+    footL = [(0, 0), (0, 0), (-1, 0), (0, 0), (0, 0), (1, -1), (1, -2), (0, -1)]
+    footR = [(0, 0), (1, -1), (1, -2), (0, -1), (0, 0), (0, 0), (-1, 0), (0, 0)]
     tilt = [3, 4, 6, 5, 3, 2, 1, 2]
+    def sway(t, amp, lag, drag):
+        return int(round(amp * math.sin(2 * math.pi * t / n - lag))) - drag
     out = []
-    for t in range(8):
+    for t in range(n):
         o = {'all': (0, bob[t]), 'upper': (1, 0), 'head': (0, headlag[t]), 'bowL': (0, bow[t]), 'bowR': (0, bow[t]),
-             'skirtHem': (hem[t], 0), 'skirtMid': (mid[t], 0), 'legsL': footL[t], 'legsR': footR[t]}
+             'skirtMid': (sway(t, 0.6, 0.6, 0), 0), 'skirtLow': (sway(t, 1.1, 1.2, 0), 0),
+             'skirtHem': (sway(t, 1.6, 1.8, 1), 0),
+             'tails': (sway(t, 1.2, 2.2, 0), 0),
+             'legsL': footL[t], 'legsR': footR[t]}
         trail = [0, 0, -1, -1, -2, -2]
         w = wave(t, 4, [0, 0.3, 0.5, 0.7, 0.9, 1.0], 0.9)
         L = [trail[k] + w[k] for k in range(6)]; R = [trail[k] + w[k] for k in range(6)]
@@ -278,7 +299,10 @@ def attack():
              (0, (0, 0), 4, 0, 1, 0, 0)]        # 가라앉음
     out = []
     for i, (lean, hand, tl, r, tip, hem, bow) in enumerate(specs):
-        o = {'upper': (lean, 0), 'hand': hand, 'skirtHem': (hem, 0), 'bowL': (0, bow), 'bowR': (0, bow)}
+        flare = [0, 0, 0, 1, 2, 2, 1, 0][i]           # 휘두를 때 치맛자락이 뒤따라 펄럭이고 리본 꼬리가 날림
+        o = {'upper': (lean, 0), 'hand': hand, 'skirtHem': (hem + flare - (1 if i == 0 else 0), 0),
+             'skirtLow': (int(round((hem + flare) * 0.6)), 0), 'tails': ([-1, 0, 0, 1, 2, 2, 1, 0][i], 0),
+             'bowL': (0, bow), 'bowR': (0, bow)}
         ramp = [0, 0, 0, 1, 1, 2]
         o = drills(o, [int(round(tip*ramp[k]/2)) for k in range(6)], [int(round(tip*ramp[k]/2)) for k in range(6)])
         img, top = frame(o, tilt=tl)
