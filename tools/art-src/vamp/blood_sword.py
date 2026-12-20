@@ -2,6 +2,8 @@
 #  - (0,0) 16x7: 피로 빚은 검 (오른쪽을 겨눔, 손잡이 (3,3)이 돌림 축) — 짙은 핏빛 칼날에 가운데 밝은 홈, 검붉은 날밑과 손잡이, 붉은 보석 끝
 #  - (0,8) 24x24 x 5장: 휘두를 때 남는 초승달 자국 (오른쪽으로 휘어 짐, 둘레가 가장 밝고 안쪽으로 식음, 1장 → 5장 점점 흐려짐)
 #  - (0,32) 16x16: 갑옷 능력 아이콘 (hero_icons 115)에도 같은 검을 비스듬히
+#  - (0,48) 48x48 x 6장: 버프 동안의 근접 참격 — 반투명한 붉은빛 초승달이 휘둘러지며 커지고(1~3장) 흩어짐(4~6장),
+#    날 끝 가장자리는 흰빛에 가깝게 밝고 안쪽은 반투명한 핏빛, 둘레에 작은 불티
 import os
 from PIL import Image
 import math
@@ -25,7 +27,7 @@ SWORD = [
 ]
 
 def main():
-    img = Image.new('RGBA', (120, 48), (0, 0, 0, 0))
+    img = Image.new('RGBA', (288, 96), (0, 0, 0, 0))
     px = img.load()
     for y, row in enumerate(SWORD):
         for x, ch in enumerate(row):
@@ -69,6 +71,39 @@ def main():
                                         for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))):
                 op[x, y] = (24, 4, 10, 255)
     img.paste(out, (0, 32))
+    # 반투명 핏빛 참격 6장
+    import random
+    rnd = random.Random(7)
+    for f in range(6):
+        ox, oy = f * 48, 48
+        grow = [0.35, 0.7, 1.0, 1.0, 1.0, 1.0][f]
+        fade = [0.85, 1.0, 1.0, 0.7, 0.42, 0.18][f]
+        thick = [0.7, 1.0, 1.0, 0.85, 0.6, 0.4][f]
+        R2 = 21.0; span = 80 * grow
+        start = -80
+        for y in range(48):
+            for x in range(48):
+                dx, dy = x + 0.5 - 14, y + 0.5 - 24
+                r = math.hypot(dx, dy); a = math.degrees(math.atan2(dy, dx))
+                if not (start <= a <= start + 2 * span): continue
+                k = (a - start) / max(1e-3, 2 * span)          # 0 = 휘두르기 시작(꼬리) → 1 = 날 끝(머리)
+                taper = math.sin(math.pi * min(1, k * 1.05)) ** 0.7
+                w = (1.5 + 6.5 * taper) * thick
+                r1 = R2 - w
+                if r1 <= r <= R2:
+                    u = (r - r1) / max(0.5, R2 - r1)          # 0 안쪽 → 1 바깥 날
+                    if u > 0.82: col, al = (255, 236, 236), 235
+                    elif u > 0.62: col, al = (255, 120, 130), 200
+                    elif u > 0.35: col, al = (220, 40, 64), 150
+                    else: col, al = (150, 14, 40), 95
+                    al = int(al * fade * (0.45 + 0.55 * taper))
+                    if al > 14: px[ox + x, oy + y] = col + (al,)
+        # 불티
+        for _ in range([2, 5, 7, 6, 4, 2][f]):
+            a = math.radians(rnd.uniform(start, start + 2 * span)); r = rnd.uniform(R2 + 1, R2 + 4 + 2 * f)
+            x, y = int(14 + r * math.cos(a)), int(24 + r * math.sin(a))
+            if 0 <= x < 48 and 0 <= y < 48:
+                px[ox + x, oy + y] = (255, 170, 170, int(220 * fade))
     img.save(OUT)
     # 갑옷 능력 아이콘 칸에 붙임
     hp = os.path.join(ROOT, 'interfaces', 'hero_icons.png')

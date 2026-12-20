@@ -18,7 +18,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Invisibility;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.ArmorAbility;
-import com.shatteredpixel.shatteredpixeldungeon.effects.BloodBlade;
+import com.shatteredpixel.shatteredpixeldungeon.effects.BloodSwordFX;
 import com.shatteredpixel.shatteredpixeldungeon.effects.FloatingText;
 import com.shatteredpixel.shatteredpixeldungeon.effects.VampireFX;
 import com.shatteredpixel.shatteredpixeldungeon.items.armor.ClassArmor;
@@ -37,9 +37,10 @@ import com.watabou.utils.Random;
 
 import java.util.ArrayList;
 
-//뱀파이어 갑옷 능력 3: 생명선 (12-21, 불멸의 피 자리 — 불멸의 피는 진조의 왕관에 합침)
-// 자신의 피를 뽑아 피의 검을 빚어 냄. 15턴(끝없는 밤 +3턴씩) 동안
-//  근접으로 맞힐 때마다 피의 검이 함께 휘둘러져: 근접 피해 +30%, 입힌 피해의 20%(선혈의 칼날 +8%p씩)만큼 흡혈
+//뱀파이어 갑옷 능력 3(궁극기): 생명선 (12-21, 불멸의 피 자리 — 불멸의 피는 진조의 왕관에 합침)
+// 성배 기술 '피의 검'을 온전한 칼날로 구체화하는 소환 이펙트. 15턴(끝없는 밤 +3턴씩) 동안
+//  근접 공격 동작이 반투명한 붉은빛 참격으로 바뀌고(HeroSprite.attack → BloodSwordFX.slash),
+//  근접으로 맞힐 때 근접 피해 +30%, 입힌 피해의 20%(선혈의 칼날 +8%p씩)만큼 흡혈
 //  피의 검기(특성): 바로 옆의 다른 적 하나에게도 그 피해의 15/30/45/60%
 // 다시 쓰면 지속 시간을 처음부터 다시 셈
 public class Lifeline extends ArmorAbility {
@@ -56,14 +57,12 @@ public class Lifeline extends ArmorAbility {
 	protected void activate( ClassArmor armor, Hero hero, Integer target ) {
 		float dur = DURATION + 3f * hero.pointsInTalent( Talent.ENDLESS_NIGHT );
 		Blade b = Buff.affect( hero, Blade.class );
-		boolean fresh = b.left <= 0;
 		b.left = dur;
 		b.total = dur;
 
 		hero.sprite.operate( hero.pos );
-		//핏줄기가 칼날 꼴로 곧게 솟았다가 검으로 굳음
-		VampireFX.on( hero.sprite, VampireFX.BLADE, 0.55f, 0.45f ).offset( hero.sprite.flipHorizontal ? -6f : 6f, -2f );
-		if (fresh || b.blade == null) Blade.ensureFx( hero.sprite, true );
+		//성배 기술 '피의 검'이 온전한 칼날로 구체화됨
+		BloodSwordFX.summon( hero.sprite );
 		GameScene.flash( 0x30CC1030 );
 		Sample.INSTANCE.play( Assets.Sounds.CHARGEUP, 0.9f, 1.2f );
 		Sample.INSTANCE.play( Assets.Sounds.HIT_SLASH, 0.8f, 0.7f );
@@ -116,7 +115,6 @@ public class Lifeline extends ArmorAbility {
 			}
 		}
 
-		if (b.blade != null && enemy.sprite != null) b.blade.swing( enemy.sprite.center() );
 		Sample.INSTANCE.play( Assets.Sounds.HIT_SLASH, 0.7f, Random.Float( 0.85f, 1.0f ) );
 		return damage;
 	}
@@ -140,7 +138,6 @@ public class Lifeline extends ArmorAbility {
 
 		public float left = 0;
 		public float total = DURATION;
-		BloodBlade blade;
 
 		@Override
 		public boolean act() {
@@ -178,26 +175,6 @@ public class Lifeline extends ArmorAbility {
 			Hero h = target instanceof Hero ? (Hero) target : null;
 			int leech = Math.round( 100 * (h != null ? leech( h ) : LEECH) );
 			return Messages.get( this, "desc", Math.round( DAMAGE * 100 ), leech, (int) left );
-		}
-
-		@Override
-		public void fx( boolean on ) {
-			if (on){
-				if (left > 0) ensureFx( target.sprite, false );      // 막 붙은 때(left 0)는 activate가 맺히는 연출과 함께 띄움
-			} else if (blade != null){
-				blade.end();
-				blade = null;
-			}
-		}
-
-		//검 그림이 지금 영웅 그림을 따라다니는지 확인하고, 없으면 다시 띄움 (층을 옮기면 영웅 그림이 새로 만들어짐)
-		public static synchronized void ensureFx( CharSprite s, boolean form ){
-			if (s == null || s.ch == null || s.parent == null) return;
-			Blade b = s.ch.buff( Blade.class );
-			if (b == null) return;
-			if (b.blade != null && b.blade.parent != null && b.blade.follows( s )) return;
-			if (b.blade != null) b.blade.killAndErase();
-			b.blade = BloodBlade.on( s, form );
 		}
 
 		private static final String LEFT = "left", TOTAL = "total";

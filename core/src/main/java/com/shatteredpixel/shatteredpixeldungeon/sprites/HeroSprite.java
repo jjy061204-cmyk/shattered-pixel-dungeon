@@ -361,7 +361,6 @@ public class HeroSprite extends CharSprite {
 		if (ch != null && ch.flying) com.shatteredpixel.shatteredpixeldungeon.actors.buffs.BloodWings.ensureFx( this );
 		//모드: 진조의 왕관도 새 그림 위에 다시 얹음
 		if (ch != null && parent != null) com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.vampire.CrimsonCrown.Crown.ensureFx( this );
-		if (ch != null && parent != null) com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.vampire.Lifeline.Blade.ensureFx( this, false );
 
 		//가만히 서 있으면 몇 초마다 고유 대기 동작을 함
 		if (specials != null && ch != null && ch.isAlive() && !sleeping && !isMoving && curAnim == idle && !ch.flying){
@@ -408,6 +407,11 @@ public class HeroSprite extends CharSprite {
 				int row = com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.EtherForms.typeOf( form ).ordinal();
 				parent.add( new com.shatteredpixel.shatteredpixeldungeon.effects.HeroAttackFX( this, cell,
 						com.shatteredpixel.shatteredpixeldungeon.effects.HeroAttackFX.FORM_FX, row, 0.15f, true, 0.6f, 0.3f ) );
+				return;
+			}
+			//모드: 뱀파이어 궁극기 '생명선'이 이어지는 동안은 반투명한 붉은빛 참격
+			if (look == HeroClass.VAMPIRE && com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.vampire.Lifeline.active( ch )){
+				com.shatteredpixel.shatteredpixeldungeon.effects.BloodSwordFX.slash( this, cell );
 				return;
 			}
 			parent.add( new com.shatteredpixel.shatteredpixeldungeon.effects.HeroAttackFX( this, cell,
