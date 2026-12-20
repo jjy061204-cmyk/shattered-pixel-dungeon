@@ -50,10 +50,13 @@ HEADED = {'head', 'bowL', 'bowR', 'dl0', 'dr0'}
 GLOVE = HAND & (BASE[..., :3].min(-1) > 150) & (XX >= 43)       # 지팡이를 감싸 쥔 장갑 칸 (지팡이 위에 다시 그림)
 
 # ── 눈: 그림의 칸을 옮겨서만 감음 ──
-_ep = eye_pixels()
+# 6판(12-21 새벽): 얼굴·몸을 뒤집어 오른쪽을 보게 함 → 4판 좌표로 된 눈·얼굴 칸도 x 32.5 축으로 뒤집음
+MIRROR = bool(P['mirror'][0]) if 'mirror' in P else False
+MXF = (lambda x: 65 - x) if MIRROR else (lambda x: x)
+_ep = [(MXF(x), y, k) for (x, y, k) in eye_pixels()]
 EYES = [dict(lash=[(x, y) for (x, y, k) in _ep if k == 'L' and (x < 32) == left],
              iris=[(x, y) for (x, y, k) in _ep if k != 'L' and (x < 32) == left]) for left in (True, False)]
-FACE_BOX = (26, 22, 42, 31)
+FACE_BOX = (66 - 42, 22, 66 - 26, 31) if MIRROR else (26, 22, 42, 31)      # 4판 [26:42] 열을 뒤집으면 [24:40]
 def eye_image(img, state):
     if state is None: return img
     out = img.copy()
@@ -540,7 +543,7 @@ def laugh():
         img, top = frame(o, eyes, tilt=[4, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4][t])
         hx = lean[t] + o['head'][0]; hy = bob[t]
         if 2 <= t <= 9:                               # 웃는 입
-            put(img, 33 + hx, 30 + hy, (196, 92, 98)); put(img, 34 + hx, 30 + hy, (226, 128, 128))
+            put(img, MXF(33) + hx, 30 + hy, (196, 92, 98)); put(img, MXF(34) + hx, 30 + hy, (226, 128, 128))
             sp = [((13, 12), 1), ((52, 6), 1), ((9, 20), 0), ((56, 16), 0)][t % 4]
             sparkle(img, sp[0][0], sp[0][1], sp[1] + 2, fade=0 if t % 2 else 1)
         out.append(img)

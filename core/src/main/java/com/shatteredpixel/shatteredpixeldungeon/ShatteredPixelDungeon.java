@@ -58,6 +58,14 @@ public class ShatteredPixelDungeon extends Game {
 				com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Shortsword.class,
 				"com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.UsagiRod" );
 
+		//모드: 뱀파이어 갑옷 능력 '불멸의 피'는 진조의 왕관에 합쳐지고 그 자리는 '생명선'이 됨 (예전 저장은 생명선으로)
+		com.watabou.utils.Bundle.addAlias(
+				com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.vampire.Lifeline.class,
+				"com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.vampire.UndyingBlood" );
+		com.watabou.utils.Bundle.addAlias(
+				com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.vampire.Lifeline.Blade.class,
+				"com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.vampire.UndyingBlood$Tracker" );
+
 	}
 	
 	@Override

@@ -1710,7 +1710,7 @@ public class Hero extends Char {
 		damage = com.shatteredpixel.shatteredpixeldungeon.items.artifacts.FortunaCoin.onHeroAttack( this, enemy, damage );
 		damage = com.shatteredpixel.shatteredpixeldungeon.items.artifacts.CrimsonGrail.onHeroAttack( this, enemy, damage );
 		damage = com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.vampire.CrimsonCrown.onAttack( this, enemy, damage );
-		com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.vampire.UndyingBlood.onAttack( this, damage );
+		damage = com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.vampire.Lifeline.onAttack( this, enemy, damage );
 
 		if (wep != null) {
 			damage = wep.proc( this, enemy, damage );
@@ -1837,7 +1837,6 @@ public class Hero extends Char {
 
 		//모드: 진조의 왕관 - 받는 피해 25% 감소
 		dmg = com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.vampire.CrimsonCrown.reduceDamage( this, dmg );
-		dmg = com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.vampire.UndyingBlood.reduceDamage( this, dmg );
 		//모드: 도박사의 아르카나 버프 (황제·매달린 남자·악마·세계)
 		if (dmg > 0) dmg = Math.max( 1, Math.round( dmg * com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ArcanaBuff.takenMult( this ) ) );
 		//모드: 포르투나의 금화 — 앞면이면 받는 피해 절반
@@ -2441,7 +2440,7 @@ public class Hero extends Char {
 		curAction = null;
 
 		//모드: 불멸의 피가 이어지는 동안 쓰러지면 되살아남
-		if (com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.vampire.UndyingBlood.tryRevive( this )){
+		if (com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.vampire.CrimsonCrown.tryRevive( this )){
 			return;
 		}
 		//모드: 도박사의 심판 카드

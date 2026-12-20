@@ -243,6 +243,33 @@ def build():
             if ch != ' ': legs[(25 + i, 58 + j)] = ch
     return cv.c, left_hand, right_cuff, legs, tails
 
+# 12-21 새벽: 게임은 영웅 그림이 '오른쪽을 본다'고 여기고 왼쪽으로 갈 때 뒤집는데, 4판 얼굴·몸(원화를 뒤집어 만든 것)은
+#  왼쪽을 보고 있어 걷거나 칠 때 반대쪽을 보는 것처럼 보였음 → 얼굴·머리·드레스(몸 전체)를 가운데(x 32.5)를 축으로 뒤집어 오른쪽을 보게 하고,
+#  지팡이를 든 오른팔·소맷부리, 치마에 얹은 왼손, 내딛는 발은 뒤집지 않음(지팡이·내딛는 발은 앞쪽인 오른쪽에 있어야 하므로).
+#  뒤집으면 오른팔에 가려 있던 드릴 아래쪽(4판에 그림이 없음)이 왼쪽에 비어서, 그 자리는 드릴 마디를 새로 찍어 메움
+MIRROR = True
+HAIR = {'a': (84, 38, 34), 'b': (140, 55, 35), 'd': (207, 116, 74), 'f': (242, 165, 108), 'h': (251, 187, 142),
+        'i': (251, 214, 169), 'j': (254, 239, 201)}
+
+def curl(cells, cx, top, w, h, flip=False):
+    """둥근 드릴 마디: 위가 밝은 금발, 아래로 짙어지고, 빛 받는 쪽에 비스듬한 윤기, 아래 가장자리에 짙은 주름선"""
+    for y in range(top, top + h):
+        t = (y - top) / max(1, h - 1)
+        half = w / 2 * (0.8 + 0.2 * (1 - abs(2 * t - 1)))
+        x0, x1 = int(round(cx - half)), int(round(cx + half)) - 1
+        for x in range(x0, x1 + 1):
+            u = (x - x0) / max(1, x1 - x0)
+            if flip: u = 1 - u
+            v = 0.45 * u + 0.7 * t
+            if y == top + h - 1: ch = 'b' if 0 < x - x0 < x1 - x0 else 'a'
+            elif abs((x - x0) - (1 + (y - top))) < 0.6 and t < 0.8: ch = 'j'
+            elif v < 0.35: ch = 'j'
+            elif v < 0.62: ch = 'i'
+            elif v < 0.85: ch = 'f'
+            else: ch = 'd'
+            if x in (x0, x1) and ch in 'ji': ch = 'f'
+            cells[(x, y)] = ch
+
 def compose():
     body, left_hand, right_cuff, legs, tails = build()
     A4 = B4[..., 3] > 0
@@ -250,33 +277,84 @@ def compose():
     rgb = B4[..., :3].astype(int)
     hairish = (rgb[..., 0] > rgb[..., 1] + 12) & (rgb[..., 0] > 70)     # 금발·적갈색 머리칼 (4판 드릴 영역에 섞인 몸통 칸은 뺌)
     drills = (P4['drillL'] | P4['drillR']) & A4 & ((YY < TOP) | hairish)
-    keep = ((P4['bowL'] | P4['bowR'] | P4['arm']) & A4) | drills | (A4 & (YY < TOP))
-    out = np.zeros_like(B4); out[keep] = B4[keep]
-    parts = {k: np.zeros((F, F), bool) for k in ('head', 'bowL', 'bowR', 'arm', 'drillL', 'drillR', 'backhand', 'legs', 'tails')}
-    for k in ('bowL', 'bowR', 'drillL', 'drillR', 'arm'):
-        parts[k] = P4[k] & A4 & keep & (drills if k.startswith('drill') else True)
-    parts['head'] = P4['head'] & A4 & keep & (YY < TOP)
-    def put(x, y, ch):
-        out[y, x, :3] = PAL[ch]; out[y, x, 3] = 255
+    ARM4 = P4['arm'] & A4
+    keep = (((P4['bowL'] | P4['bowR']) & A4) | drills | (A4 & (YY < TOP))) & ~ARM4
+
+    # 1) 뒤집을 바탕: 얼굴·머리·드릴·목 + 드레스 + 리본 꼬리
+    bg = np.zeros_like(B4); bg[keep] = B4[keep]
+    pb = {k: np.zeros((F, F), bool) for k in ('head', 'bowL', 'bowR', 'drillL', 'drillR', 'tails')}
+    for k in ('bowL', 'bowR'): pb[k] = P4[k] & A4 & keep
+    for k in ('drillL', 'drillR'): pb[k] = P4[k] & drills & keep
+    pb['head'] = P4['head'] & A4 & keep & (YY < TOP)
+    def putb(x, y, ch):
+        bg[y, x, :3] = PAL[ch]; bg[y, x, 3] = 255
     for (x, y), ch in body.items():
-        if not keep[y, x]: put(x, y, ch)
-    for (x, y), ch in legs.items():
-        put(x, y, ch); parts['legs'][y, x] = True
+        if not keep[y, x]: putb(x, y, ch)
     for (x, y), ch in tails.items():
         if keep[y, x]: continue
-        put(x, y, ch); parts['tails'][y, x] = True
+        putb(x, y, ch); pb['tails'][y, x] = True
+
+    # 2) 뒤집기 (왼쪽 ↔ 오른쪽 부위 이름도 바꿈)
+    out = np.zeros_like(B4)
+    parts = {k: np.zeros((F, F), bool) for k in ('head', 'bowL', 'bowR', 'arm', 'drillL', 'drillR', 'backhand', 'legs', 'tails')}
+    swap = {'bowL': 'bowR', 'bowR': 'bowL', 'drillL': 'drillR', 'drillR': 'drillL'}
+    for y, x in zip(*np.where(bg[..., 3] > 0)):
+        nx = 65 - x if MIRROR else x
+        if not 0 <= nx < F: continue
+        out[y, nx] = bg[y, x]
+        for k, m in pb.items():
+            if m[y, x]: parts[swap.get(k, k) if MIRROR else k][y, nx] = True
+
+    # 3) 오른팔에 가려 있던 드릴 아래쪽을 새로 찍어 메움 (뒤집힌 왼쪽)
+    if MIRROR:
+        gap = np.zeros((F, F), bool)
+        for y, x in zip(*np.where(ARM4)):
+            if 0 <= 65 - x < F: gap[y, 65 - x] = True
+        # 4판 왼쪽 드릴의 아래 마디(34줄 아래, 그림이 온전함)를 뒤집힌 왼쪽 드릴 밑에 옮겨 붙임 (가운데를 맞춰 5칸 왼쪽으로)
+        src = P4['drillL'] & A4 & hairish & (YY >= 33)
+        for y, x in zip(*np.where(src)):
+            nx = x - 5
+            if not (0 <= nx < F): continue
+            if out[y, nx, 3] == 0 or gap[y, nx] or parts['drillL'][y, nx]:
+                out[y, nx] = B4[y, x]
+                for k in parts: parts[k][y, nx] = False
+                parts['drillL'][y, nx] = True
+        # 남은 빈틈(팔 자리였던 칸 가운데 드릴 테두리 안쪽)은 둘레 머리칼 색으로 메움
+        from scipy import ndimage as ndi
+        hair = parts['drillL'].copy()
+        fill = ndi.binary_closing(hair, np.ones((3, 3)), iterations=2) & ~hair & gap & (out[..., 3] == 0)
+        if fill.any():
+            _, (iy, ix) = ndi.distance_transform_edt(~hair, return_indices=True)
+            out[fill] = out[iy[fill], ix[fill]]
+            parts['drillL'] |= fill
+
+    # 4) 뒤집지 않는 것: 지팡이 든 오른팔(4판)과 늘어진 소맷부리, 치마에 얹은 왼손, 내딛는 발
+    def put(x, y, ch):
+        out[y, x, :3] = PAL[ch]; out[y, x, 3] = 255
+    for y, x in zip(*np.where(ARM4)):
+        out[y, x] = B4[y, x]
+        for k in parts: parts[k][y, x] = False
+        parts['arm'][y, x] = True
+    for (x, y), ch in right_cuff.items():
+        if ARM4[y, x]: continue
+        put(x, y, ch)
+        for k in parts: parts[k][y, x] = False
+        parts['arm'][y, x] = True
     for (x, y), ch in left_hand.items():
         if parts['drillL'][y, x]: continue
-        put(x, y, ch); parts['backhand'][y, x] = True
-    for (x, y), ch in right_cuff.items():
-        if P4['arm'][y, x] and A4[y, x]: continue
-        put(x, y, ch); parts['arm'][y, x] = True
-        for k in ('drillR', 'drillL', 'head'): parts[k][y, x] = False
+        put(x, y, ch)
+        for k in parts: parts[k][y, x] = False
+        parts['backhand'][y, x] = True
+    for (x, y), ch in legs.items():
+        put(x, y, ch)
+        for k in parts: parts[k][y, x] = False
+        parts['legs'][y, x] = True
     # 부위끼리 겹치지 않게
     order = ['arm', 'head', 'bowL', 'bowR', 'drillL', 'drillR', 'backhand', 'tails', 'legs']
     used = np.zeros((F, F), bool)
     for k in order:
         parts[k] &= ~used & (out[..., 3] > 0); used |= parts[k]
+    parts['mirror'] = np.array([MIRROR])
     return out, parts
 
 if __name__ == '__main__':

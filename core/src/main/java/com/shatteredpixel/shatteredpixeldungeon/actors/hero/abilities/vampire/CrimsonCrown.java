@@ -36,10 +36,11 @@ import com.watabou.utils.Random;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Weakness;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
 
-//뱀파이어 갑옷 능력 2: 진조의 왕관 (성직자의 승천자의 형상처럼)
-// 핏빛 왕관을 쓰고 15턴 동안 진조의 힘을 깨움
-//  공격 피해 +30%, 준 피해의 20%만큼 회복, 받는 피해 -25%, 이동 속도 1.5배, 성배 기술 생명력 소모 절반,
+//뱀파이어 갑옷 능력 2: 진조의 왕관 (성직자의 승천자의 형상처럼) — 12-21: 예전 '불멸의 피'를 합침
+// 핏빛 왕관을 쓰는 순간 피가 끓어올라 최대 체력의 20%를 회복하고 해로운 효과를 씻어 냄. 15턴 동안 진조의 힘을 깨움
+//  공격 피해 +25%, 준 피해의 15%만큼 회복, 받는 피해 -20%, 이동 속도 1.25배, 성배 기술 생명력 소모 절반,
 //  맞힐 때마다 성배에 생명력 0.5
+//  불사: 왕관을 쓴 동안 한 번, 쓰러질 피해를 받으면 왕관이 부서지며 최대 체력의 30%로 되살아나고 잠시 무적 (왕관 효과는 끝남)
 //  왕관을 쓰는 동안 핏빛 성배에 '왕관 기술'이 열림: 진조의 칙령(기본) + 특성으로 권속 소환·핏빛 낙창·피의 옥좌
 public class CrimsonCrown extends ArmorAbility {
 
@@ -48,6 +49,7 @@ public class CrimsonCrown extends ArmorAbility {
 	}
 
 	public static final float DURATION = 15f;
+	public static final float HEAL = 0.2f, DAMAGE = 0.25f, LEECH = 0.15f, GUARD = 0.2f, SPEED = 1.25f, REVIVE = 0.3f;
 
 	@Override
 	protected void activate( ClassArmor armor, Hero hero, Integer target ) {
@@ -56,6 +58,13 @@ public class CrimsonCrown extends ArmorAbility {
 		Crown c = Buff.prolong( hero, Crown.class, dur );
 		c.total = Math.max( dur, c.cooldown() );
 		c.extended = false;
+		//끓는 피: 곧바로 최대 체력의 20% 회복, 독·출혈·불구 같은 해로운 효과를 태워 버림
+		int heal = Math.min( Math.round( hero.HT * HEAL ), hero.HT - hero.HP );
+		if (heal > 0){
+			hero.HP += heal;
+			hero.sprite.showStatusWithIcon( CharSprite.POSITIVE, Integer.toString( heal ), FloatingText.HEALING );
+		}
+		com.shatteredpixel.shatteredpixeldungeon.items.potions.PotionOfHealing.cure( hero );
 		GLog.p( Messages.get( this, "awaken" ) );
 
 		hero.sprite.operate( hero.pos );
@@ -75,11 +84,11 @@ public class CrimsonCrown extends ArmorAbility {
 		return ch != null && ch.buff( Crown.class ) != null;
 	}
 
-	//공격 피해 +30%, 준 피해의 20%만큼 회복
+	//공격 피해 +25%, 준 피해의 15%만큼 회복
 	public static int onAttack( Hero hero, Char enemy, int damage ){
 		if (!active( hero ) || damage <= 0) return damage;
-		damage = Math.round( damage * 1.3f );
-		int heal = Math.min( Math.max( 1, Math.round( damage * 0.2f ) ), hero.HT - hero.HP );
+		damage = Math.round( damage * (1f + DAMAGE) );
+		int heal = Math.min( Math.max( 1, Math.round( damage * LEECH ) ), hero.HT - hero.HP );
 		if (heal > 0){
 			hero.HP += heal;
 			hero.sprite.showStatusWithIcon( CharSprite.POSITIVE, Integer.toString( heal ), FloatingText.HEALING );
@@ -89,10 +98,34 @@ public class CrimsonCrown extends ArmorAbility {
 		return damage;
 	}
 
-	//받는 피해 -25%
+	//받는 피해 -20%
 	public static int reduceDamage( Char ch, int dmg ){
 		if (!active( ch ) || dmg <= 0) return dmg;
-		return Math.max( 1, Math.round( dmg * 0.75f ) );
+		return Math.max( 1, Math.round( dmg * (1f - GUARD) ) );
+	}
+
+	//불사: Hero.die에서 가장 먼저 부름. 왕관을 쓴 동안 쓰러지면 왕관이 부서지며 되살아나고 true (왕관마다 한 번)
+	public static boolean tryRevive( Hero hero ){
+		Crown c = hero.buff( Crown.class );
+		if (c == null) return false;
+		c.detach();
+		hero.interrupt();
+		hero.HP = Math.max( 1, Math.round( hero.HT * REVIVE ) );
+		com.shatteredpixel.shatteredpixeldungeon.items.potions.PotionOfHealing.cure( hero );
+		Buff.prolong( hero, com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Invulnerability.class,
+				com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Invulnerability.DURATION );
+		if (hero.sprite != null){
+			hero.sprite.idle();
+			hero.sprite.emitter().burst( com.shatteredpixel.shatteredpixeldungeon.effects.particles.BloodParticle.BURST, 18 );
+			VampireFX.onBig( hero.sprite, VampireFX.B_REVIVE, 0.5f, 0.9f );
+			hero.sprite.showStatus( CharSprite.POSITIVE, Messages.get( CrimsonCrown.class, "revived_status" ) );
+		}
+		GameScene.flash( 0x80CC1030 );
+		PixelScene.shake( 2f, 0.4f );
+		Sample.INSTANCE.play( Assets.Sounds.SHATTER, 0.8f, 0.8f );
+		Sample.INSTANCE.play( Assets.Sounds.TELEPORT );
+		GLog.p( Messages.get( CrimsonCrown.class, "revive" ) );
+		return true;
 	}
 
 	//피의 옥좌: 왕관을 한 번 쓸 때마다 한 번만 지속 시간을 늘림
@@ -106,7 +139,7 @@ public class CrimsonCrown extends ArmorAbility {
 	}
 
 	public static float speedMultiplier( Char ch ){
-		return active( ch ) ? 1.5f : 1f;
+		return active( ch ) ? SPEED : 1f;
 	}
 
 	//성배 기술 생명력 소모 절반
@@ -152,7 +185,7 @@ public class CrimsonCrown extends ArmorAbility {
 
 		@Override
 		public String desc() {
-			return Messages.get( this, "desc", dispTurns() );
+			return Messages.get( this, "desc", Math.round( DAMAGE * 100 ), Math.round( GUARD * 100 ), Math.round( LEECH * 100 ), dispTurns() );
 		}
 
 		@Override

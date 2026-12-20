@@ -305,7 +305,7 @@ public class VampireFX extends Image {
 		public void update() {
 			super.update();
 			if (follow.parent == null || follow.ch == null || !follow.ch.isAlive()
-					|| follow.ch.buff( com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.vampire.UndyingBlood.Tracker.class ) == null){
+					|| follow.ch.buff( com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.vampire.CrimsonCrown.Crown.class ) == null){
 				killAndErase();
 				return;
 			}

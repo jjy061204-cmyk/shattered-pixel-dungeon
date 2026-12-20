@@ -477,7 +477,7 @@ public enum HeroClass {
 			case VAMPIRE:
 				return new ArmorAbility[]{new com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.vampire.HeartPierce(),
 						new com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.vampire.CrimsonCrown(),
-						new com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.vampire.UndyingBlood()};
+						new com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.vampire.Lifeline()};
 			case ELEMENTALIST:
 				return new ArmorAbility[]{new com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.elementalist.SpiritVolley(),
 						new com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.elementalist.SpiritSurge(),
