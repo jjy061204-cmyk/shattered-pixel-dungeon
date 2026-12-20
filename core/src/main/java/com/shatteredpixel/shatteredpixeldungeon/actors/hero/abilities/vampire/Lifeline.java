@@ -40,8 +40,9 @@ import java.util.ArrayList;
 //뱀파이어 갑옷 능력 3(궁극기): 생명선 (12-21, 불멸의 피 자리 — 불멸의 피는 진조의 왕관에 합침)
 // 성배 기술 '피의 검'을 온전한 칼날로 구체화하는 소환 이펙트. 15턴(끝없는 밤 +3턴씩) 동안
 //  근접 공격 동작이 반투명한 붉은빛 참격으로 바뀌고(HeroSprite.attack → BloodSwordFX.slash),
-//  근접으로 맞힐 때 근접 피해 +30%, 입힌 피해의 20%(선혈의 칼날 +8%p씩)만큼 흡혈
-//  피의 검기(특성): 바로 옆의 다른 적 하나에게도 그 피해의 15/30/45/60%
+//  근접으로 맞힐 때 근접 피해 +30%, 입힌 피해의 20%(선혈의 칼날 +8%p씩)만큼 흡혈,
+//  참격이 둘레 1칸의 다른 적 모두와 대상 너머 한 칸까지 휩쓸어 그 피해의 50%
+//  피의 상흔(특성, 예전 피의 검기 자리): 참격에 맞은 적 모두 출혈
 // 다시 쓰면 지속 시간을 처음부터 다시 셈
 public class Lifeline extends ArmorAbility {
 
@@ -78,6 +79,14 @@ public class Lifeline extends ArmorAbility {
 		return ch != null && ch.buff( Blade.class ) != null;
 	}
 
+	public static final float SWEEP = 0.5f;
+
+	//피의 상흔(특성): 참격에 맞은 적이 피를 흘림 (출혈 수치 = 그 피해의 6%씩, 출혈은 모두 합쳐 그 3~4배쯤)
+	private static void bleed( Char ch, int dmg, int pts ){
+		if (pts <= 0 || ch == null || !ch.isAlive()) return;
+		Buff.affect( ch, com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Bleeding.class ).set( Math.max( 1, dmg * 0.06f * pts ) );
+	}
+
 	public static float leech( Hero hero ){
 		return LEECH + 0.08f * hero.pointsInTalent( Talent.FRESH_BLOOD );
 	}
@@ -97,23 +106,27 @@ public class Lifeline extends ArmorAbility {
 			hero.sprite.showStatusWithIcon( CharSprite.POSITIVE, Integer.toString( heal ), FloatingText.HEALING );
 		}
 
-		//피의 검기: 바로 옆의 다른 적 하나
+		//참격의 범위: 뱀파이어 둘레 1칸의 다른 적 모두 + 대상 너머 한 칸(참격이 꿰뚫음) — 그 피해의 50%
 		int pts = hero.pointsInTalent( Talent.BLOOD_RETURN );
-		if (pts > 0){
-			ArrayList<Char> near = new ArrayList<>();
-			for (int n : PathFinder.NEIGHBOURS8){
-				Char ch = Actor.findChar( enemy.pos + n );
-				if (ch != null && ch != hero && ch != enemy && Char.foeTarget( ch ) && Dungeon.level.adjacent( hero.pos, ch.pos )) near.add( ch );
-			}
-			if (!near.isEmpty()){
-				Char other = Random.element( near );
-				other.damage( Math.max( 1, Math.round( damage * 0.15f * pts ) ), hero );
-				if (other.sprite != null){
-					other.sprite.bloodBurstA( hero.sprite.center(), 3 );
-					other.sprite.flash();
-				}
-			}
+		int beyond = enemy.pos + (enemy.pos - hero.pos);
+		ArrayList<Char> swept = new ArrayList<>();
+		for (int n : PathFinder.NEIGHBOURS8){
+			Char ch = Actor.findChar( hero.pos + n );
+			if (ch != null && ch != enemy && Char.foeTarget( ch )) swept.add( ch );
 		}
+		if (Dungeon.level.adjacent( hero.pos, enemy.pos ) && beyond >= 0 && beyond < Dungeon.level.length() && !Dungeon.level.solid[beyond]){
+			Char ch = Actor.findChar( beyond );
+			if (ch != null && ch != enemy && Char.foeTarget( ch ) && !swept.contains( ch )) swept.add( ch );
+		}
+		BloodSwordFX.impact( enemy, 0.12f );
+		bleed( enemy, damage, pts );
+		int splash = Math.max( 1, Math.round( damage * SWEEP ) );
+		for (Char ch : swept){
+			ch.damage( splash, hero );
+			BloodSwordFX.impact( ch, 0.2f );
+			if (ch.isAlive()) bleed( ch, splash, pts );
+		}
+		com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene.shake( swept.isEmpty() ? 1f : 1.6f, 0.14f );
 
 		Sample.INSTANCE.play( Assets.Sounds.HIT_SLASH, 0.7f, Random.Float( 0.85f, 1.0f ) );
 		return damage;

@@ -3,8 +3,10 @@
  * 뱀파이어 궁극기 '생명선'의 이펙트 (effects/blood_sword.png)
  *  - 소환: 핏빛 성배 기술 '피의 검'의 솟는 핏줄기가 온전한 칼날로 굳어, 영웅 앞에 검이 곧게 서서 붉게 빛났다가
  *    앞으로 한 번 그어 내리며 핏빛 빛으로 흩어져 몸에 스며듦 (검은 남지 않음)
- *  - 참격: 생명선이 이어지는 동안 근접 공격마다 반투명한 붉은빛 초승달 참격이 크게 휘둘러지고,
- *    한 박자 늦게 반대 방향의 작은 참격이 엇갈려 그어짐 (빛 섞기라 반투명하게 빛남)
+ *  - 참격(12-21 손질): 생명선이 이어지는 동안 근접 공격마다 반지름 1.5칸이 넘는 반투명한 붉은빛 대참격이 170도를 휩쓸고
+ *    (흰빛 날 끝·안쪽 겹날·바깥 빠르기 줄·불티), 조금 비껴 잔상이 한 번 더, 둘레를 한 바퀴 도는 핏빛 회오리,
+ *    한 박자 늦게 반대 방향의 참격이 엇갈려 그어짐.
+ *    맞은 적마다 십자 섬광·퍼지는 고리·핏방울의 충격(impact), 화면이 살짝 흔들림 (모두 빛 섞기라 반투명하게 빛남)
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -14,6 +16,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.effects;
 
+import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.effects.particles.BloodParticle;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
@@ -36,7 +39,7 @@ public class BloodSwordFX {
 		s.parent.add( new Summon( s ) );
 	}
 
-	//근접 공격 동작: 반투명한 붉은빛 참격 두 줄기
+	//근접 공격 동작: 반투명한 붉은빛 대참격 + 잔상 + 엇갈리는 참격
 	public static void slash( CharSprite from, int cell ){
 		if (from == null || from.parent == null) return;
 		PointF c = from.center();
@@ -47,12 +50,120 @@ public class BloodSwordFX {
 		dx /= len; dy /= len;
 		float a = (float) Math.toDegrees( Math.atan2( dy, dx ) );
 		boolean right = Math.abs( dx ) < 0.05f ? !from.flipHorizontal : dx > 0;
-		//큰 참격: 위에서 아래로 (왼쪽을 볼 땐 거울처럼)
-		from.parent.add( new Slash( c.x - dx * 2f, c.y - dy * 2f, a, 0.78f, !right, 0.1f ) );
-		//엇갈리는 작은 참격: 아래에서 위로, 조금 비스듬히
-		from.parent.add( new Slash( c.x + dx * 1f, c.y + dy * 1f, a + (right ? 18f : -18f), 0.6f, right, 0.19f ) );
+		float tilt = right ? 1 : -1;
+		//대참격: 위에서 아래로 (왼쪽을 볼 땐 거울처럼)
+		from.parent.add( new Great( c.x - dx * 2f, c.y - dy * 2f, a, 1.15f, !right, 0.08f, 1f ) );
+		//잔상: 조금 비껴 한 번 더
+		from.parent.add( new Great( c.x - dx * 2f, c.y - dy * 2f, a - 14f * tilt, 0.95f, !right, 0.13f, 0.5f ) );
+		//핏빛 회오리: 둘레 한 바퀴 (둘레의 적을 모두 휩쓰는 것을 보여 줌)
+		from.parent.add( new Whirl( c.x, c.y, a, !right, 0.1f ) );
+		//엇갈리는 참격: 아래에서 위로
+		from.parent.add( new Slash( c.x + dx * 1f, c.y + dy * 1f, a + 22f * tilt, 0.8f, right, 0.2f ) );
+	}
+
+	//참격에 맞은 자리: 십자 섬광 + 퍼지는 고리 + 핏방울
+	public static void impact( Char ch, float delay ){
+		if (ch == null || ch.sprite == null || ch.sprite.parent == null) return;
+		PointF c = ch.sprite.center();
+		ch.sprite.parent.add( new Impact( c.x, c.y, delay ) );
 		Emitter e = GameScene.emitter();
-		if (e != null){ e.pos( t.x - 3, t.y - 3, 6, 6 ); e.burst( BloodParticle.BURST, 7 ); }
+		if (e != null){ e.pos( c.x - 3, c.y - 3, 6, 6 ); e.burst( BloodParticle.BURST, 8 ); }
+	}
+
+	public static class Great extends Image {
+		private final float delay, s, peak;
+		private float t = 0;
+		Great( float cx, float cy, float angleDeg, float scale, boolean mirror, float delay, float peak ){
+			super( TEX );
+			frame( 0, 96, 64, 64 );
+			origin.set( 18, 32 );
+			x = cx - 18; y = cy - 32;
+			angle = angleDeg;
+			this.s = scale; this.delay = delay; this.peak = peak;
+			this.scale.set( scale );
+			flipVertical = mirror;
+			alpha( peak );
+			visible = false;
+		}
+		@Override
+		public void update() {
+			super.update();
+			t += Game.elapsed;
+			if (t < delay) return;
+			visible = true;
+			int f = (int)((t - delay) / 0.045f);
+			if (f >= 7){ killAndErase(); return; }
+			frame( f * 64, 96, 64, 64 );
+			scale.set( s * (1f + 0.05f * f) );
+		}
+		@Override
+		public void draw() {
+			Blending.setLightMode();
+			super.draw();
+			Blending.setNormalMode();
+		}
+	}
+
+	public static class Whirl extends Image {
+		private final float delay;
+		private float t = 0;
+		Whirl( float cx, float cy, float angleDeg, boolean mirror, float delay ){
+			super( TEX );
+			frame( 0, 192, 64, 64 );
+			origin.set( 32, 32 );
+			x = cx - 32; y = cy - 32;
+			angle = angleDeg;
+			flipVertical = mirror;
+			this.delay = delay;
+			visible = false;
+		}
+		@Override
+		public void update() {
+			super.update();
+			t += Game.elapsed;
+			if (t < delay) return;
+			visible = true;
+			int f = (int)((t - delay) / 0.045f);
+			if (f >= 6){ killAndErase(); return; }
+			frame( f * 64, 192, 64, 64 );
+			scale.set( 1f + 0.03f * f );
+		}
+		@Override
+		public void draw() {
+			Blending.setLightMode();
+			super.draw();
+			Blending.setNormalMode();
+		}
+	}
+
+	public static class Impact extends Image {
+		private final float delay;
+		private float t = 0;
+		Impact( float cx, float cy, float delay ){
+			super( TEX );
+			frame( 0, 160, 32, 32 );
+			origin.set( 16, 16 );
+			x = cx - 16; y = cy - 16;
+			this.delay = delay;
+			scale.set( 0.7f );
+			visible = false;
+		}
+		@Override
+		public void update() {
+			super.update();
+			t += Game.elapsed;
+			if (t < delay) return;
+			visible = true;
+			int f = (int)((t - delay) / 0.05f);
+			if (f >= 5){ killAndErase(); return; }
+			frame( f * 32, 160, 32, 32 );
+		}
+		@Override
+		public void draw() {
+			Blending.setLightMode();
+			super.draw();
+			Blending.setNormalMode();
+		}
 	}
 
 	public static class Slash extends Image {
