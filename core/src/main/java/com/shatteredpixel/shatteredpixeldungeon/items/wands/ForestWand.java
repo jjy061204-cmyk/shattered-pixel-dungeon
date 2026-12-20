@@ -770,8 +770,16 @@ public class ForestWand extends Weapon {
 		//원소 숙련: 정령사 편이 입히는 속성 피해 +15/30/45%
 		if (Dungeon.hero != null && target != Dungeon.hero && target.alignment != Char.Alignment.ALLY){
 			dmg *= 1f + 0.15f * Dungeon.hero.pointsInTalent( Talent.ELEMENTAL_MASTERY );
+			//모드: 정령사가 충전의 주문서의 힘을 받는 동안 정령 속성 피해 1.2배
+			dmg *= rechargeBoost( Dungeon.hero );
 		}
 		return ElementalDamage.hit( target, dmg, src );
+	}
+
+	public static final float RECHARGE_BOOST = 1.2f;
+	public static float rechargeBoost( Char ch ){
+		return ch instanceof Hero && ((Hero) ch).heroClass == com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroClass.ELEMENTALIST
+				&& ch.buff( com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Recharging.class ) != null ? RECHARGE_BOOST : 1f;
 	}
 
 	//룬 각인: 10턴 동안 남고, 셋이 쌓이면 터짐

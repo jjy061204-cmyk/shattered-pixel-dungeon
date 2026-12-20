@@ -47,6 +47,17 @@ public class Recharging extends FlavourBuff {
 		return Math.max(0, (DURATION - visualcooldown()) / DURATION);
 	}
 
+	//모드: 정령사는 마법 막대를 못 쓰는 대신, 이 힘으로 정령 속성 피해가 1.2배
+	@Override
+	public String desc() {
+		String d = super.desc();
+		if (target instanceof com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero
+				&& ((com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero) target).heroClass == com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroClass.ELEMENTALIST){
+			d += "\n\n" + com.shatteredpixel.shatteredpixeldungeon.messages.Messages.get( this, "elementalist" );
+		}
+		return d;
+	}
+
 	//want to process partial turns for this buff, and not count it when it's expiring.
 	//firstly, if this buff has half a turn left, should give out half the benefit.
 	//secondly, recall that buffs execute in random order, so this can cause a problem where we can't simply check

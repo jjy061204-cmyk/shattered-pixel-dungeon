@@ -50,6 +50,11 @@ public class ScrollOfRecharging extends Scroll {
 		Sample.INSTANCE.play( Assets.Sounds.CHARGEUP );
 
 		GLog.i( Messages.get(this, "surge") );
+		//모드: 정령사는 마법 막대 대신 정령이 힘을 받음
+		if (curUser instanceof com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero
+				&& ((com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero) curUser).heroClass == com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroClass.ELEMENTALIST){
+			GLog.p( Messages.get(this, "spirit_surge") );
+		}
 		SpellSprite.show( curUser, SpellSprite.CHARGE );
 		identify();
 
@@ -63,6 +68,16 @@ public class ScrollOfRecharging extends Scroll {
 		}
 	}
 	
+	@Override
+	public String desc() {
+		String d = super.desc();
+		if (com.shatteredpixel.shatteredpixeldungeon.Dungeon.hero != null
+				&& com.shatteredpixel.shatteredpixeldungeon.Dungeon.hero.heroClass == com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroClass.ELEMENTALIST){
+			d += "\n\n" + Messages.get(this, "spirit_desc");
+		}
+		return d;
+	}
+
 	@Override
 	public int value() {
 		return isKnown() ? 30 * quantity : super.value();
