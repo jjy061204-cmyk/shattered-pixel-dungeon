@@ -50,31 +50,33 @@ def pill(c, right, y):
     c.text(str(CHIPS), right - pw + 12, y + 0.5, 7, CHIPC)
 
 from PIL import ImageFont, ImageDraw
-GAL = ImageFont.truetype(A + 'fonts/galmuri7.ttf', 8 * Z)
-def gal_lines(msg, maxw):
-    out = []; cur = ''
-    for w in msg.split(' '):
-        t = (cur + ' ' + w) if cur else w
-        if cur and GAL.getlength(t) / Z > maxw: out.append(cur); cur = w
-        else: cur = t
+FONT = ImageFont.truetype(M.FONT, 7 * Z)
+
+def lines_for(t, maxw):
+    out, cur = [], ''
+    for ch in t:
+        if cur and FONT.getlength(cur + ch) / Z > maxw: out.append(cur); cur = ch
+        else: cur += ch
     out.append(cur); return out
 
 def bubble(c, sx, bottom, sw, top, msg, tail, tag):
-    ls = gal_lines(msg, sw - 10)
-    mh = 6 + 10 * (len(ls) - 1)
-    bh = max(18, min(bottom - top, mh + 10)); sy = bottom - bh
+    # 원래 글꼴(검은 테두리) + 크림색 글자, 어두운 말풍선 — WndPlatinumShop.say 와 같은 여백
+    ls = lines_for(msg, sw - 12)
+    mh = 9 * len(ls) - 2
+    bh = max(18, min(bottom - top, mh + 12)); sy = bottom - bh
     c.img(M.nine((0, 32, 24, 20, 7), int(sw), int(bh)), sx, sy)
     if tail: c.img(UI2.crop((24, 38, 31, 45)), sx - 5, bottom - 13)
     d = ImageDraw.Draw(c.im)
-    ty = sy + (bh - mh) / 2
+    ty = sy + (bh - mh) / 2 + 1
     for i, l in enumerate(ls):
-        d.text((round((sx + 5) * Z), round((ty + i * 10 - 1.5) * Z)), l, font=GAL, fill=(42, 20, 14))
-    tw, _ = tw_(tag, 5)
-    c.img(M.nine((32, 32, 14, 9, 4), int(tw + 8), 9), sx + 4, sy - 5)
-    c.text(tag, sx + 8, sy - 4.5, 5, (255, 232, 160))
+        d.text((round((sx + 6) * Z), round((ty + i * 9 - 1.5) * Z)), l, font=FONT, fill=(255, 242, 220),
+               stroke_width=Z // 2 + 1, stroke_fill=(0, 0, 0))
+    tw, _ = tw_(tag, 6)
+    c.img(M.nine((32, 32, 14, 9, 4), int(tw + 8), 11), sx + 4, sy - 6)
+    c.text(tag, sx + 8, sy - 5.5, 6, (255, 232, 160))
 
-MSG = '칩만 있으면 뭐든 드릴게요. 금화는 사양이에요!'
-MSG2 = '금화를 바치면 몇 번이고 힘을 빌려줘요. 금화가 남아돌면 딱이죠.'
+MSG = '여긴 칩으로만 계산해요. 금화는 슬롯에서 바꿔 오세요.'
+MSG2 = '칩이 조금 모자라요. 슬롯 한 판 더 돌려 보실래요?'
 
 def tabs_grid(c, tx0, ty, gx, gy, gw, gh, rows, sel=0, port=False):
     span = 128 - 6; tw = 16; gap = (span - 7 * tw) / 6
@@ -151,7 +153,7 @@ def port():
     c.img(nine(PANEL, 128, 60), 0, 0)
     c.img(LOUNGE.crop((0, 0, 120, 52)), 4, 4)
     c.img(KEEP, 4, 6, 0.5)
-    bubble(c, 46, 55, 77, 8, MSG2, True, '바니 - 상점 주인')
+    bubble(c, 46, 55, 77, 11, MSG2, True, '바니 - 상점 주인')
     tabs_grid(c, 3, 62, 0, 78, 128, gh, rows, port=True)
     detail(c, 0, 78 + gh + 2, 128, 62)
     return c

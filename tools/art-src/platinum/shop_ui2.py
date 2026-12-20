@@ -152,6 +152,32 @@ for n, (gx, col, flip) in enumerate([(208, G2, True), (214, G2, False), (220, '#
             xx = (4 - i) if not flip else i
             put(gx + xx, 14 + j, K if ch == 'k' else col)
 
+# ---- 말풍선 2판 (12-20 밤): 어두운 포도주빛 안쪽 + 금테 — 원래 글꼴(글자마다 검은 테두리)을 밝은 크림색으로 쓰면 또렷함 ----
+def dark_bubble():
+    Wd, Hd = 24, 20
+    for y in range(Hd):
+        for x in range(Wd):
+            P[x, 32 + y] = (0, 0, 0, 0)
+            if (x in (0, Wd - 1)) and (y in (0, Hd - 1)): continue
+            d = min(x, y, Wd - 1 - x, Hd - 1 - y)
+            if d == 0: c = K
+            elif d == 1: c = G3 if (x == Wd - 2 or y == Hd - 2) else (G1 if (y == 1 or x == 1) else G2)
+            elif d == 2: c = G4
+            elif y <= 4: c = '#3e1a2c'
+            elif y >= Hd - 5: c = '#24091a'
+            else: c = '#2e1022'
+            put(x, 32 + y, c)
+    for (cx, cy) in ((4, 4), (Wd - 5, 4), (4, Hd - 5), (Wd - 5, Hd - 5)):
+        put(cx, 32 + cy, G2); put(cx, 32 + cy - 1, G1); put(cx - 1, 32 + cy, G1); put(cx + 1, 32 + cy, G3); put(cx, 32 + cy + 1, G3)
+    tail = ["......k", "....kkG", "..kkGww", "kkGwwww", "..kkGww", "....kkD", "......k"]
+    pal = {'k': K, 'G': G2, 'D': G3, 'w': '#2e1022'}
+    for j, r in enumerate(tail):
+        for i, ch in enumerate(r):
+            P[24 + i, 38 + j] = (0, 0, 0, 0)
+            if ch != '.': put(24 + i, 38 + j, pal[ch])
+
+dark_bubble()
+
 # ---------------- 라운지 벽 (머리 판 안쪽) ----------------
 def lounge(w, h, rail_y, lamps):
     im = Image.new('RGBA', (w, h), hx('#26091a'))

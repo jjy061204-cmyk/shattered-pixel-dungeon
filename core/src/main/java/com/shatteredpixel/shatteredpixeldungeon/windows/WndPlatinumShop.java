@@ -259,7 +259,7 @@ public class WndPlatinumShop extends Window {
 		pillLeft = true;
 
 		//말풍선은 주인 오른쪽 어깨에 걸치고, 아래쪽에 붙어 대사가 길면 위로 늘어남 (위 판 테두리 바로 밑까지)
-		speechX = x + 46; speechW = w - 46 - 5; speechBottom = y + h - 5; speechTop = y + 8;
+		speechX = x + 46; speechW = w - 46 - 5; speechBottom = y + h - 5; speechTop = y + 11;
 		tagFull = true;
 		buildBubble();
 	}
@@ -290,16 +290,14 @@ public class WndPlatinumShop extends Window {
 			tail = new Image( Assets.Interfaces.PLATINUM_SHOP, 24, 38, 7, 7 );
 			add( tail );
 		}
-		//대사는 전용 픽셀 글꼴(갈무리7, 테두리 없이)로 또렷하게 — 원래 글꼴은 검은 테두리가 있어 어두운 글자가 뭉개졌음
-		speech = PixelScene.renderTextBlock( "", 8 );
-		speech.font( SPEECH_FONT, false );
-		speech.lineGap( 4 );
-		speech.hardlight( 0x2A140E );
+		//대사는 원래 글꼴 그대로. 원래 글꼴은 글자마다 검은 테두리가 있어서, 어두운 말풍선 위에 밝은 크림색 글자로 또렷하게
+		speech = PixelScene.renderTextBlock( "", 7 );
+		speech.hardlight( 0xFFF2DC );
 		add( speech );
 		//말풍선 왼쪽 위 이름표
 		nameTag = new NinePatch( Assets.Interfaces.PLATINUM_SHOP, 32, 32, 14, 9, 4 );
 		add( nameTag );
-		nameText = PixelScene.renderTextBlock( Messages.get( this, tagFull ? "keeper_tag" : "keeper_name" ), 5 );
+		nameText = PixelScene.renderTextBlock( Messages.get( this, tagFull ? "keeper_tag" : "keeper_name" ), 6 );
 		nameText.hardlight( 0xFFE8A0 );
 		add( nameText );
 	}
@@ -307,19 +305,19 @@ public class WndPlatinumShop extends Window {
 	private void say( String text ){
 		if (speech == null) return;
 		idle = 0;
-		speech.maxWidth( (int) speechW - 10 );
+		speech.maxWidth( (int) speechW - 12 );
 		speech.text( text );
-		float bh = Math.max( 18, Math.min( speechBottom - speechTop, speech.height() + 10 ) );
+		float bh = Math.max( 18, Math.min( speechBottom - speechTop, speech.height() + 12 ) );
 		speechY = speechBottom - bh;
 		bubble.x = speechX; bubble.y = speechY;
 		bubble.size( speechW, bh );
-		speech.setPos( speechX + 5, speechY + (bh - speech.height()) / 2f + 0.5f );
+		speech.setPos( speechX + 6, speechY + (bh - speech.height()) / 2f + 1 );
 		PixelScene.align( speech );
 		if (tail != null){ tail.x = speechX - 5; tail.y = speechBottom - 13; }
 		float tw = nameText.width() + 8;
-		nameTag.x = speechX + 4; nameTag.y = speechY - 5;
-		nameTag.size( tw, 9 );
-		nameText.setPos( nameTag.x + 4, nameTag.y + (9 - nameText.height()) / 2f );
+		nameTag.x = speechX + 4; nameTag.y = speechY - 6;
+		nameTag.size( tw, 11 );
+		nameText.setPos( nameTag.x + 4, nameTag.y + (11 - nameText.height()) / 2f );
 		PixelScene.align( nameText );
 	}
 
@@ -367,8 +365,6 @@ public class WndPlatinumShop extends Window {
 			bigSprite.scale.set( s );
 		}
 	}
-
-	public static final String SPEECH_FONT = "fonts/galmuri7.ttf";
 
 	private NinePatch pill;
 	private Image pillIcon;
