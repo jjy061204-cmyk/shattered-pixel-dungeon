@@ -60,13 +60,17 @@ public class WndWandmaker extends Window {
 		titlebar.setRect(0, 0, WIDTH, 0);
 		add( titlebar );
 
+		//모드: 정령사에게는 마법 막대 대신 반지 (예전 판에서 이미 마법 막대가 정해져 있었으면 여기서 반지로 바꿈)
+		Wandmaker.Quest.ensureRings();
+		String sfx = Wandmaker.Quest.rings() ? "_ring" : "";
+
 		String msg = "";
 		if (item instanceof CorpseDust){
-			msg = Messages.get(this, "dust");
+			msg = Messages.get(this, "dust" + sfx);
 		} else if (item instanceof Embers){
-			msg = Messages.get(this, "ember");
+			msg = Messages.get(this, "ember" + sfx);
 		} else if (item instanceof Rotberry.Seed){
-			msg = Messages.get(this, "berry");
+			msg = Messages.get(this, "berry" + sfx);
 		}
 
 		RenderedTextBlock message = PixelScene.renderTextBlock( msg, 6 );

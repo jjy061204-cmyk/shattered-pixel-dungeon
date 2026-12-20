@@ -125,7 +125,11 @@ public class UnstableSpellbook extends Artifact {
 
 		if (action.equals( AC_READ )) {
 
-			if (hero.buff( Blindness.class ) != null) GLog.w( Messages.get(this, "blinded") );
+			//모드: 정령사는 정령의 기운이 책 속 불안정한 마법과 반발해 읽을 수 없음
+			if (hero.heroClass == com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroClass.ELEMENTALIST){
+				GLog.w( Messages.get( this, "spirit_repel" ) );
+				if (hero.sprite != null) hero.sprite.centerEmitter().burst( com.shatteredpixel.shatteredpixeldungeon.effects.particles.LeafParticle.GENERAL, 6 );
+			} else if (hero.buff( Blindness.class ) != null) GLog.w( Messages.get(this, "blinded") );
 			else if (!isEquipped( hero ))             GLog.i( Messages.get(Artifact.class, "need_to_equip") );
 			else if (charge <= 0)                     GLog.i( Messages.get(this, "no_charge") );
 			else if (cursed)                          GLog.i( Messages.get(this, "cursed") );
@@ -300,6 +304,10 @@ public class UnstableSpellbook extends Artifact {
 	@Override
 	public String desc() {
 		String desc = super.desc();
+
+		if (Dungeon.hero != null && Dungeon.hero.heroClass == com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroClass.ELEMENTALIST){
+			desc += "\n\n" + Messages.get(this, "spirit_repel_desc");
+		}
 
 		if (isEquipped(Dungeon.hero)) {
 			if (cursed) {

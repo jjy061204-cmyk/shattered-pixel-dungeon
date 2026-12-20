@@ -194,7 +194,7 @@ public class Wandmaker extends NPC {
 					break;
 			}
 
-			msg2 += Messages.get(this, "intro_2");
+			msg2 += Messages.get(this, Quest.rings() ? "intro_2_ring" : "intro_2");
 			final String msg1Final = msg1;
 			final String msg2Final = msg2;
 			
@@ -228,8 +228,9 @@ public class Wandmaker extends NPC {
 		
 		private static boolean given;
 		
-		public static Wand wand1;
-		public static Wand wand2;
+		//모드: 정령사에게는 마법 막대 대신 +1~2 반지 (Item으로 둠)
+		public static Item wand1;
+		public static Item wand2;
 		
 		public static void reset() {
 			spawned = false;
@@ -283,8 +284,8 @@ public class Wandmaker extends NPC {
 				
 				given = node.getBoolean( GIVEN );
 				
-				wand1 = (Wand)node.get( WAND1 );
-				wand2 = (Wand)node.get( WAND2 );
+				wand1 = (Item)node.get( WAND1 );
+				wand2 = (Item)node.get( WAND2 );
 
 				if (type == 2){
 					CeremonialCandle.ritualPos = node.getInt( RITUALPOS );
@@ -334,6 +335,10 @@ public class Wandmaker extends NPC {
 				spawned = true;
 
 				given = false;
+				if (rings()){
+					wand1 = questRing( null );
+					wand2 = questRing( wand1 );
+				} else {
 				wand1 = (Wand) Generator.random(Generator.Category.WAND);
 				wand1.cursed = false;
 				wand1.upgrade();
@@ -349,10 +354,36 @@ public class Wandmaker extends NPC {
 				}
 				wand2.cursed = false;
 				wand2.upgrade();
+				}
 				
 			}
 		}
 		
+		//정령사는 마법 막대를 못 쓰므로 보상이 반지
+		public static boolean rings(){
+			return Dungeon.hero != null && Dungeon.hero.heroClass == com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroClass.ELEMENTALIST;
+		}
+
+		public static void ensureRings(){
+			if (rings() && wand1 instanceof Wand){
+				wand1 = questRing( null );
+				wand2 = questRing( wand1 );
+			}
+		}
+
+		private static Item questRing( Item other ){
+			Item r = Generator.random( Generator.Category.RING );
+			ArrayList<Item> toUndo = new ArrayList<>();
+			while (other != null && r.getClass() == other.getClass()){
+				toUndo.add( r );
+				r = Generator.random( Generator.Category.RING );
+			}
+			for (Item i : toUndo) Generator.undoDrop( i );
+			r.cursed = false;
+			r.level( Random.IntRange( 1, 2 ) );
+			return r;
+		}
+
 		public static ArrayList<Room> spawnRoom( ArrayList<Room> rooms) {
 			questRoomSpawned = false;
 			if (!spawned && (type != 0 || (Dungeon.depth > 6 && Random.Int( 10 - Dungeon.depth ) == 0))) {

@@ -120,6 +120,9 @@ public abstract class Wand extends Item {
 		super.execute( hero, action );
 
 		if (action.equals( AC_ZAP )) {
+
+			//모드: 정령사는 몸에 깃든 정령의 기운이 마법 막대의 마력과 반발해 쏠 수 없음
+			if (spiritRepels( hero )) return;
 			
 			curUser = hero;
 			curItem = this;
@@ -149,7 +152,21 @@ public abstract class Wand extends Item {
 		return 1f;
 	}
 
+	//모드: 정령사가 마법 막대를 쓰려 하면 정령의 기운이 반발함
+	public static boolean spiritRepels( Hero hero ){
+		if (hero == null || hero.heroClass != com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroClass.ELEMENTALIST) return false;
+		GLog.w( Messages.get( Wand.class, "spirit_repel" ) );
+		if (hero.sprite != null){
+			hero.sprite.centerEmitter().burst( com.shatteredpixel.shatteredpixeldungeon.effects.particles.LeafParticle.GENERAL, 6 );
+			hero.sprite.centerEmitter().burst( com.shatteredpixel.shatteredpixeldungeon.effects.particles.SparkParticle.FACTORY, 6 );
+		}
+		com.watabou.noosa.audio.Sample.INSTANCE.play( com.shatteredpixel.shatteredpixeldungeon.Assets.Sounds.DEGRADE, 0.8f, 1.2f );
+		return true;
+	}
+
 	public boolean tryToZap( Hero owner, int target ){
+
+		if (spiritRepels( owner )) return false;
 
 		if (owner.buff(WildMagic.WildMagicTracker.class) == null && owner.buff(MagicImmune.class) != null){
 			GLog.w( Messages.get(this, "no_magic") );
@@ -295,6 +312,10 @@ public abstract class Wand extends Item {
 		String desc = super.info();
 
 		desc += "\n\n" + statsDesc();
+
+		if (Dungeon.hero != null && Dungeon.hero.heroClass == com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroClass.ELEMENTALIST){
+			desc += "\n\n" + Messages.get(Wand.class, "spirit_repel_desc");
+		}
 
 		if (resinBonus == 1){
 			desc += "\n\n" + Messages.get(Wand.class, "resin_one");
