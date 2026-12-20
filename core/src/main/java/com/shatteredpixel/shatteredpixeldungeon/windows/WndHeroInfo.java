@@ -33,6 +33,7 @@ import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 import com.shatteredpixel.shatteredpixeldungeon.ui.IconButton;
 import com.shatteredpixel.shatteredpixeldungeon.ui.Icons;
 import com.shatteredpixel.shatteredpixeldungeon.ui.RenderedTextBlock;
+import com.shatteredpixel.shatteredpixeldungeon.ui.ScrollPane;
 import com.shatteredpixel.shatteredpixeldungeon.ui.TalentButton;
 import com.shatteredpixel.shatteredpixeldungeon.ui.TalentsPane;
 import com.watabou.noosa.Game;
@@ -99,15 +100,28 @@ public class WndHeroInfo extends WndTabbed {
 		int finalHeight = MIN_HEIGHT;
 
 		heroInfo = new HeroInfoTab(cl);
-		add(heroInfo);
 		heroInfo.setSize(WIDTH, MIN_HEIGHT);
-		finalHeight = (int)Math.max(finalHeight, heroInfo.height());
+		//모드: 설명이 화면보다 길면 스크롤 (영웅 설명이 긴 모드 영웅들 — 창이 화면 밖으로 넘치던 문제)
+		final int maxH = Math.max( MIN_HEIGHT, (int) PixelScene.uiCamera.height - 60 );
+		final Component heroView;
+		if (heroInfo.height() > maxH){
+			ScrollPane sp = new ScrollPane( heroInfo );
+			add( sp );
+			sp.setRect( 0, 0, WIDTH, maxH );
+			heroScroll = sp;
+			heroView = sp;
+			finalHeight = (int)Math.max(finalHeight, maxH);
+		} else {
+			add(heroInfo);
+			heroView = heroInfo;
+			finalHeight = (int)Math.max(finalHeight, heroInfo.height());
+		}
 
 		add( new IconTab( tabIcon ){
 			@Override
 			protected void select(boolean value) {
 				super.select(value);
-				heroInfo.visible = heroInfo.active = value;
+				heroView.visible = heroView.active = value;
 			}
 		});
 
@@ -163,9 +177,12 @@ public class WndHeroInfo extends WndTabbed {
 
 	}
 
+	private ScrollPane heroScroll;
+
 	@Override
 	public void offset(int xOffset, int yOffset) {
 		super.offset(xOffset, yOffset);
+		if (heroScroll != null) heroScroll.setRect( heroScroll.left(), heroScroll.top(), heroScroll.width(), heroScroll.height() );
 		talentInfo.layout();
 	}
 

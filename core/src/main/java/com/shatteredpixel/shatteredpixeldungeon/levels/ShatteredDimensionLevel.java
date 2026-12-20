@@ -29,7 +29,6 @@ import com.shatteredpixel.shatteredpixeldungeon.levels.painters.PrisonPainter;
 import com.shatteredpixel.shatteredpixeldungeon.levels.painters.RegularPainter;
 import com.shatteredpixel.shatteredpixeldungeon.levels.painters.SewerPainter;
 import com.shatteredpixel.shatteredpixeldungeon.levels.rooms.Room;
-import com.shatteredpixel.shatteredpixeldungeon.levels.rooms.special.DemonSpawnerRoom;
 import com.shatteredpixel.shatteredpixeldungeon.levels.rooms.standard.StandardRoom;
 import com.shatteredpixel.shatteredpixeldungeon.levels.traps.AlarmTrap;
 import com.shatteredpixel.shatteredpixeldungeon.levels.traps.BlazingTrap;
@@ -171,11 +170,10 @@ public class ShatteredDimensionLevel extends RegularLevel {
 
 	@Override
 	protected ArrayList<Room> initRooms() {
-		ArrayList<Room> rooms = super.initRooms();
-		//악마 소환진은 원작 지옥처럼 그대로
-		rooms.add( new DemonSpawnerRoom() );
-		return rooms;
+		//12-20 밤: 악마 소환진은 없앰 (층마다 그 지역 몹만)
+		return super.initRooms();
 	}
+
 
 	@Override
 	protected int standardRooms( boolean forceMax ) {
@@ -420,6 +418,10 @@ public class ShatteredDimensionLevel extends RegularLevel {
 			region = bundle.contains( REGION ) ? Region.valueOf( bundle.getString( REGION ) ) : Region.forDepth( Dungeon.depth );
 		} catch (Exception e){
 			region = Region.forDepth( Dungeon.depth );
+		}
+		//12-20 밤: 예전 저장에 남은 악마 소환진도 치움
+		for (com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob m : mobs.toArray( new com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob[0] )){
+			if (m instanceof com.shatteredpixel.shatteredpixeldungeon.actors.mobs.DemonSpawner) mobs.remove( m );
 		}
 	}
 
