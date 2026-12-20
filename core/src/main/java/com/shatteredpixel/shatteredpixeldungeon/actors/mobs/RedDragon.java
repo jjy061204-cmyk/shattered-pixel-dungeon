@@ -51,6 +51,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.LockedFloor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.MagicalSleep;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Paralysis;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Sleep;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Slow;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Terror;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Vertigo;
 import com.shatteredpixel.shatteredpixeldungeon.actors.elemental.ElementalDamage;
@@ -311,11 +312,11 @@ public class RedDragon extends Mob {
 		return super.isImmune( effect );
 	}
 
-	//잠(마법 수면·수면)은 마비 3턴으로 바꿔 받음 (잠든 채 깨지 않는 일이 없게)
+	//잠(마법 수면·수면)은 느려짐 3턴으로 바꿔 받음 (잠든 채 깨지 않는 일이 없게, 마비는 면역)
 	@Override
 	public synchronized boolean add( Buff buff ) {
 		if (buff instanceof MagicalSleep || buff instanceof Sleep){
-			if (awake && isAlive()) Buff.prolong( this, Paralysis.class, 10f );
+			if (awake && isAlive()) Buff.prolong( this, Slow.class, 10f );
 			return false;
 		}
 		return super.add( buff );
@@ -546,7 +547,8 @@ public class RedDragon extends Mob {
 	//예고해 둔 공격
 	//P_TONGUE(2)는 예전 저장의 '짧은 불길' 자리를 그대로 씀
 	private static final int P_NONE = 0, P_BITE = 1, P_TONGUE = 2, P_CLAW = 3, P_WING = 4, P_TAIL = 5,
-			P_MOVE = 6, P_TURN = 7, P_FIRE = 8, P_FLOOD = 9, P_SLAM = 10, P_REACH = 11, P_DIVE = 12;
+			P_MOVE = 6, P_TURN = 7, P_FIRE = 8, P_FLOOD = 9, P_SLAM = 10, P_REACH = 11, P_DIVE = 12, P_FLAME_CLAW = 13;
+	private int clawCount = 0;	//앞발 할퀴기 횟수 (세 번째는 2턴 모았다가 불꽃 발톱)
 	private int diveCD = 3;
 	private boolean diving = false;	//강습: 날아올라 떠 있음 (맞지 않음)
 	private int pendWait = 0;       //2턴 예고: 남은 기다림
@@ -596,11 +598,12 @@ public class RedDragon extends Mob {
 
 		if (bStage > 0) return breathAct();
 
-		//마비·빙결(30%만 받음)·비틀거림: 예고해 둔 공격은 취소됨 (예고가 끝난 칸을 치지 않게). 숨결 중에는 받지 않음
-		if (paralysed > 0 || (buff( Vertigo.class ) != null && Random.Int( 3 ) == 0)){
+		//비틀거림(30%만 받음): 세 번에 한 번 비틀거리며 예고해 둔 공격을 거둠 (예고가 끝난 칸을 치지 않게). 숨결 중에는 받지 않음
+		paralysed = 0;	//마비·빙결 면역
+		if (buff( Vertigo.class ) != null && Random.Int( 3 ) == 0){
 			cancelPending();
 			if (sprite instanceof RedDragonSprite) ((RedDragonSprite) sprite).stagger();
-			if (paralysed <= 0 && sprite != null && sprite.visible) sprite.showStatus( CharSprite.NEUTRAL, Messages.get( this, "reel" ) );
+			if (sprite != null && sprite.visible) sprite.showStatus( CharSprite.NEUTRAL, Messages.get( this, "reel" ) );
 			spend( TICK );
 			return true;
 		}
@@ -708,8 +711,24 @@ public class RedDragon extends Mob {
 			case Z_CLAW: {
 				int s = hdy > 0 ? 1 : -1;
 				int from = broken[BP_CLAW] ? 0 : -1, to = broken[BP_CLAW] ? 2 : 3;
-				for (int fx = from; fx <= to; fx++) cells.add( rel( fx, 3 * s ) );
 				pendDir = s;
+				if (clawCount >= 2){
+					//세 번째 할퀴기: 앞발에 불을 2턴 모았다가 불꽃 발톱 — 붙은 줄과 그 바깥 줄을 함께 그음
+					for (int fx = from; fx <= to + 1; fx++){
+						cells.add( rel( fx, 3 * s ) );
+						cells.add( rel( fx, 4 * s ) );
+					}
+					while (cells.remove( (Integer) (-1) )) ;
+					clawCount = 0;
+					telegraph( P_FLAME_CLAW, cells, "flame_claw", 2 );
+					chargeClaw( s );
+					if (!flameClawWarned){
+						flameClawWarned = true;
+						GLog.w( Messages.get( this, "flame_claw_warn" ) );
+					}
+					break;
+				}
+				for (int fx = from; fx <= to; fx++) cells.add( rel( fx, 3 * s ) );
 				telegraph( P_CLAW, cells, "claw" );
 				break;
 			}
@@ -977,7 +996,8 @@ public class RedDragon extends Mob {
 		spend( TICK );
 
 		//근접 공격을 몇 번 이었는지 (걷기·몸 틀기·불씨탄이 끼면 끊김)
-		if (type == P_BITE || type == P_TONGUE || type == P_CLAW || type == P_WING || type == P_TAIL || type == P_SLAM || type == P_REACH){
+		if (type == P_CLAW) clawCount++;
+		if (type == P_BITE || type == P_TONGUE || type == P_CLAW || type == P_WING || type == P_TAIL || type == P_SLAM || type == P_REACH || type == P_FLAME_CLAW){
 			combo++;
 		} else if (type == P_MOVE || type == P_TURN || type == P_FIRE){
 			combo = 0;
@@ -1005,6 +1025,9 @@ public class RedDragon extends Mob {
 				return;
 			case P_DIVE:
 				doDive( cells );
+				return;
+			case P_FLAME_CLAW:
+				doFlameClaw( cells );
 				return;
 		}
 
@@ -1319,6 +1342,62 @@ public class RedDragon extends Mob {
 			}
 			if (!Dungeon.level.solid[c] && !Dungeon.level.pit[c] && Dungeon.level.map[c] != Terrain.WATER && Random.Int( 2 ) == 0){
 				GameScene.add( Blob.seed( c, 2, DragonFlame.class ) );
+			}
+		}
+	}
+
+	// ───── 불꽃 발톱 (12-20 밤 2) ─────
+	//붙어 있는 동안 세 번째 할퀴기: 앞발을 치켜든 채 2턴 동안 발톱에 불을 모음(발톱 자리에 불티가 몰려듦)
+	private boolean flameClawWarned = false;
+
+	private void chargeClaw( int s ){
+		if (sprite instanceof RedDragonSprite) ((RedDragonSprite) sprite).chargeClaw();
+		for (int fx = 0; fx <= 2; fx++){
+			int c = rel( fx, 2 * s );
+			if (c != -1 && Dungeon.level.heroFOV[c]){
+				CellEmitter.get( c ).start( DragonFlameParticle.TILE, 0.06f, 24 );
+				CellEmitter.get( c ).start( DragonFlameParticle.SPARK, 0.12f, 10 );
+			}
+		}
+		Sample.INSTANCE.play( Assets.Sounds.BURNING, 1f, 0.6f );
+	}
+
+	//불꽃 발톱: 두 줄을 불타는 발톱 세 개가 긋고, 지나간 자리가 탐. 큰 피해 + 화상 + 바깥으로 한 칸 밀림
+	private void doFlameClaw( int[] cells ){
+		RedDragonSprite s = sprite instanceof RedDragonSprite ? (RedDragonSprite) sprite : null;
+		if (s != null) s.strike( P_CLAW );
+		Sample.INSTANCE.play( Assets.Sounds.BURNING, 1f, 0.8f );
+		Sample.INSTANCE.play( Assets.Sounds.HIT_CRUSH, 1f, 0.6f );
+		PixelScene.shake( 3, 0.4f );
+		int w = W();
+		boolean flip = facing < 0;
+		//줄마다 발톱 휩쓸기
+		HashSet<Integer> rows = new HashSet<>();
+		for (int c : cells) rows.add( c / w );
+		for (int row : rows){
+			int lo = -1, hi = -1;
+			for (int c : cells){
+				if (c / w != row) continue;
+				if (lo == -1 || c % w < lo % w) lo = c;
+				if (hi == -1 || c % w > hi % w) hi = c;
+			}
+			if (lo != -1) DragonSwipe.claw( lo, hi, flip, pendDir < 0, 0.02f );
+		}
+		for (int c : cells){
+			int fx = (c % w - cx()) * facing;
+			DragonFlameBurst.show( c, 0.05f + 0.04f * (fx + 1) );
+			Char ch = Actor.findChar( c );
+			if (foe( ch )){
+				ch.damage( phys( ch, 34, 48 ), this );
+				if (ch.isAlive() && !ch.isImmune( Burning.class )){
+					ch.damage( scale( Random.NormalIntRange( 8, 14 ) ), new DragonFire() );
+					if (ch.isAlive()) Buff.affect( ch, Burning.class ).reignite( ch, 6f );
+				}
+				if (ch.isAlive()) knockback( ch, pendDir * w, 1 );
+				afterHit( ch, "fire_kill" );
+			}
+			if (!Dungeon.level.solid[c] && !Dungeon.level.pit[c] && Dungeon.level.map[c] != Terrain.WATER){
+				GameScene.add( Blob.seed( c, 4, DragonFlame.class ) );
 			}
 		}
 	}
@@ -1881,6 +1960,9 @@ public class RedDragon extends Mob {
 		immunities.add( AllyBuff.class );
 		immunities.add( Corruption.class );
 		immunities.add( Burning.class );
+		//12-20 밤 2: 마비는 면역 (빙결도 몸이 굳는 효과라 함께 면역, 냉기(느려짐)는 받음)
+		immunities.add( Paralysis.class );
+		immunities.add( Frost.class );
 	}
 
 	private static int[] toArray( ArrayList<Integer> l ){
@@ -1970,6 +2052,8 @@ public class RedDragon extends Mob {
 		bundle.put( "dive_cd", diveCD );
 		bundle.put( "diving", diving );
 		bundle.put( "dive_warned", diveWarned );
+		bundle.put( "claw_count", clawCount );
+		bundle.put( "flame_claw_warned", flameClawWarned );
 	}
 
 	@Override
@@ -2023,6 +2107,8 @@ public class RedDragon extends Mob {
 		if (bundle.contains( "dive_cd" )) diveCD = bundle.getInt( "dive_cd" );
 		diving = bundle.getBoolean( "diving" );
 		diveWarned = bundle.getBoolean( "dive_warned" );
+		clawCount = bundle.getInt( "claw_count" );
+		flameClawWarned = bundle.getBoolean( "flame_claw_warned" );
 		if (diving && pend != P_DIVE) diving = false;
 		if (awake){
 			BossHealthBar.assignBoss( this );
