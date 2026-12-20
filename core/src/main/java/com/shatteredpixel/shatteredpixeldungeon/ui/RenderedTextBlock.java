@@ -55,6 +55,23 @@ public class RenderedTextBlock extends Component {
 	public static final int RIGHT_ALIGN = 3;
 	private int alignment = LEFT_ALIGN;
 	
+	//모드: 따로 넣은 글꼴 파일로 그리기 (예: 플래티넘 라운지 주인 대사 — fonts/galmuri7.ttf 픽셀 글꼴)
+	private String customFont = null;
+	private boolean customBorder = false;
+	//모드: 줄 사이 간격 (원래 2)
+	private float lineGap = 2f;
+
+	public void lineGap( float gap ){
+		lineGap = gap;
+		layout();
+	}
+
+	public void font( String customFont, boolean border ){
+		this.customFont = customFont;
+		this.customBorder = border;
+		if (text != null && !text.equals("")) text(text);
+	}
+
 	public RenderedTextBlock(int size){
 		this.size = size;
 	}
@@ -127,6 +144,7 @@ public class RenderedTextBlock extends Component {
 				words.add(SPACE);
 			} else {
 				RenderedText word = new RenderedText(str, size);
+				if (customFont != null) word.font(customFont, customBorder);
 				
 				if (highlighting) word.hardlight(hightlightColor);
 				else if (color != -1) word.hardlight(color);
@@ -220,7 +238,7 @@ public class RenderedTextBlock extends Component {
 				x += 1.667f;
 			} else if (word == NEWLINE) {
 				//newline
-				y += height+2f;
+				y += height+lineGap;
 				x = this.x;
 				nLines++;
 				curLine = new ArrayList<>();
@@ -241,7 +259,7 @@ public class RenderedTextBlock extends Component {
 				}
 
 				if ((x - this.x) + fullWidth - 0.001f > maxWidth && !curLine.isEmpty()){
-					y += height+2f;
+					y += height+lineGap;
 					x = this.x;
 					nLines++;
 					curLine = new ArrayList<>();

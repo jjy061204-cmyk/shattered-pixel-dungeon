@@ -49,19 +49,34 @@ def pill(c, right, y):
     c.img(CHIP, right - pw + 3, y + 2)
     c.text(str(CHIPS), right - pw + 12, y + 0.5, 7, CHIPC)
 
+from PIL import ImageFont, ImageDraw
+GAL = ImageFont.truetype(A + 'fonts/galmuri7.ttf', 8 * Z)
+def gal_lines(msg, maxw):
+    out = []; cur = ''
+    for w in msg.split(' '):
+        t = (cur + ' ' + w) if cur else w
+        if cur and GAL.getlength(t) / Z > maxw: out.append(cur); cur = w
+        else: cur = t
+    out.append(cur); return out
+
 def bubble(c, sx, bottom, sw, top, msg, tail, tag):
-    mw, mh = Canvas(200, 80).text(msg, 0, 0, 7, (0, 0, 0), maxw=sw - 9)
-    bh = max(18, min(bottom - top, mh + 9)); sy = bottom - bh
+    ls = gal_lines(msg, sw - 10)
+    mh = 6 + 10 * (len(ls) - 1)
+    bh = max(18, min(bottom - top, mh + 10)); sy = bottom - bh
     c.img(M.nine((0, 32, 24, 20, 7), int(sw), int(bh)), sx, sy)
     if tail: c.img(UI2.crop((24, 38, 31, 45)), sx - 5, bottom - 13)
-    c.text(msg, sx + 5, sy + (bh - mh) / 2, 7, (36, 16, 12), maxw=sw - 9)
+    d = ImageDraw.Draw(c.im)
+    ty = sy + (bh - mh) / 2
+    for i, l in enumerate(ls):
+        d.text((round((sx + 5) * Z), round((ty + i * 10 - 1.5) * Z)), l, font=GAL, fill=(42, 20, 14))
     tw, _ = tw_(tag, 5)
     c.img(M.nine((32, 32, 14, 9, 4), int(tw + 8), 9), sx + 4, sy - 5)
     c.text(tag, sx + 8, sy - 4.5, 5, (255, 232, 160))
 
 MSG = '칩만 있으면 뭐든 드릴게요. 금화는 사양이에요!'
+MSG2 = '금화를 바치면 몇 번이고 힘을 빌려줘요. 금화가 남아돌면 딱이죠.'
 
-def tabs_grid(c, tx0, ty, gx, gy, gw, gh, rows, sel=0):
+def tabs_grid(c, tx0, ty, gx, gy, gw, gh, rows, sel=0, port=False):
     span = 128 - 6; tw = 16; gap = (span - 7 * tw) / 6
     for i, ic in enumerate(CATS):
         if i == sel: continue
@@ -96,7 +111,10 @@ def tabs_grid(c, tx0, ty, gx, gy, gw, gh, rows, sel=0):
             c.text('x2', cx + 28 - hw - 3, cy + 0.7, 5, GOLD)
     py = gy + gh - 13
     c.img(nine(DIV, gw - 10, 3), gx + 5, py - 3)
-    c.text('전체 · 30종', gx + 7, py, 6, DIM)
+    if port:
+        w, _ = tw_(str(CHIPS), 7); pw = w + 17
+        c.img(nine(PILL, pw, 11), gx + 6, py - 1); c.img(CHIP, gx + 9, py + 1); c.text(str(CHIPS), gx + 18, py - 0.5, 7, CHIPC)
+    else: c.text('전체 · 30종', gx + 7, py, 6, DIM)
     right = gx + gw - 7
     c.img(UI2.crop((214, 14, 219, 21)), right - 7, py + 1)
     pw, _ = tw_('1/3', 6)
@@ -133,9 +151,8 @@ def port():
     c.img(nine(PANEL, 128, 60), 0, 0)
     c.img(LOUNGE.crop((0, 0, 120, 52)), 4, 4)
     c.img(KEEP, 4, 6, 0.5)
-    pill(c, 122, 5)
-    bubble(c, 52, 55, 71, 18, MSG, True, '바니 · 래빗 홀')
-    tabs_grid(c, 3, 62, 0, 78, 128, gh, rows)
+    bubble(c, 46, 55, 77, 8, MSG2, True, '바니 - 상점 주인')
+    tabs_grid(c, 3, 62, 0, 78, 128, gh, rows, port=True)
     detail(c, 0, 78 + gh + 2, 128, 62)
     return c
 
@@ -147,7 +164,7 @@ def land():
     c.text('래빗 홀', 7, 6, 7, GOLD)
     pill(c, 82, 5)
     c.img(KEEP, (88 - 55) / 2, 16, 0.5)
-    bubble(c, 5, headH - 5, 78, 20, MSG, False, '바니')
+    bubble(c, 5, headH - 5, 78, 20, MSG2, False, '바니 - 상점 주인')
     detail(c, 0, headH + 2, 88, 74)
     gh = H - 16; rows = max(2, min(4, int((gh - 19) // 32)))
     tabs_grid(c, 92 + 3, 0, 92, 16, 128, gh, rows)

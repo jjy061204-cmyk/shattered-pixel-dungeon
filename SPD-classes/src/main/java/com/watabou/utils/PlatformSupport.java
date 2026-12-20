@@ -120,6 +120,7 @@ public abstract class PlatformSupport {
 			}
 			fonts = null;
 		}
+		customGenerators.clear();
 		if (setupAfter) setupFontGenerators(pageSize, systemfont);
 	}
 
@@ -141,6 +142,25 @@ public abstract class PlatformSupport {
 		}
 	}
 
+	//모드: 따로 넣은 글꼴 파일(예: fonts/galmuri7.ttf 픽셀 글꼴)로 그리기. 글꼴 파일마다 생성기 하나, 픽셀 글꼴은 안티앨리어싱 없이(mono)
+	protected static HashMap<String, FreeTypeFontGenerator> customGenerators = new HashMap<>();
+
+	public BitmapFont getFont(int size, String text, boolean flipped, boolean border, String customFont) {
+		if (customFont == null || fonts == null) return getFont(size, text, flipped, border);
+		FreeTypeFontGenerator generator = customGenerators.get(customFont);
+		if (generator == null || !fonts.containsKey(generator)){
+			try {
+				generator = new FreeTypeFontGenerator(Gdx.files.internal(customFont));
+			} catch (Exception e){
+				Game.reportException(e);
+				return getFont(size, text, flipped, border);
+			}
+			customGenerators.put(customFont, generator);
+			fonts.put(generator, new HashMap<>());
+		}
+		return fontFor(generator, size, flipped, border, true);
+	}
+
 	//flipped is needed because Shattered's graphics are y-down, while GDX graphics are y-up.
 	//this is very confusing, I know.
 	public BitmapFont getFont(int size, String text, boolean flipped, boolean border) {
@@ -149,6 +169,10 @@ public abstract class PlatformSupport {
 		if (generator == null){
 			return null;
 		}
+		return fontFor(generator, size, flipped, border, false);
+	}
+
+	protected BitmapFont fontFor(FreeTypeFontGenerator generator, int size, boolean flipped, boolean border, boolean mono) {
 
 		int key = size;
 		if (border) key += Short.MAX_VALUE; //surely we'll never have a size above 32k
@@ -166,6 +190,7 @@ public abstract class PlatformSupport {
 				parameters.renderCount = 3;
 			}
 			parameters.hinting = FreeTypeFontGenerator.Hinting.None;
+			if (mono) parameters.mono = true;
 			parameters.spaceX = -(int) parameters.borderWidth;
 			parameters.incremental = true;
 			parameters.characters = "�";

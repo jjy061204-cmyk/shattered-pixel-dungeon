@@ -254,11 +254,12 @@ public class WndPlatinumShop extends Window {
 		k.x = x + 4; k.y = y + h - 4 - 50;
 		addKeeper( k );
 
-		//가게 이름은 말풍선 이름표에 ('바니 · 래빗 홀'), 오른쪽 위엔 가진 칩
-		buildPill( x + w - 6, y + 5 );
+		//이름은 말풍선 이름표에 ('바니 - 상점 주인'), 가진 칩은 칸 판 아래 줄 왼쪽에 (말풍선이 머리 판 높이를 다 쓰게)
+		buildPill( 0, 0 );
+		pillLeft = true;
 
-		//말풍선은 주인 오른쪽 어깨에 조금 걸치고, 아래쪽에 붙어 대사가 길면 위로 늘어남
-		speechX = x + 52; speechW = w - 52 - 5; speechBottom = y + h - 5; speechTop = y + 18;
+		//말풍선은 주인 오른쪽 어깨에 걸치고, 아래쪽에 붙어 대사가 길면 위로 늘어남 (위 판 테두리 바로 밑까지)
+		speechX = x + 46; speechW = w - 46 - 5; speechBottom = y + h - 5; speechTop = y + 8;
 		tagFull = true;
 		buildBubble();
 	}
@@ -289,8 +290,11 @@ public class WndPlatinumShop extends Window {
 			tail = new Image( Assets.Interfaces.PLATINUM_SHOP, 24, 38, 7, 7 );
 			add( tail );
 		}
-		speech = PixelScene.renderTextBlock( "", 7 );
-		speech.hardlight( 0x24100C );
+		//대사는 전용 픽셀 글꼴(갈무리7, 테두리 없이)로 또렷하게 — 원래 글꼴은 검은 테두리가 있어 어두운 글자가 뭉개졌음
+		speech = PixelScene.renderTextBlock( "", 8 );
+		speech.font( SPEECH_FONT, false );
+		speech.lineGap( 4 );
+		speech.hardlight( 0x2A140E );
 		add( speech );
 		//말풍선 왼쪽 위 이름표
 		nameTag = new NinePatch( Assets.Interfaces.PLATINUM_SHOP, 32, 32, 14, 9, 4 );
@@ -303,13 +307,13 @@ public class WndPlatinumShop extends Window {
 	private void say( String text ){
 		if (speech == null) return;
 		idle = 0;
-		speech.maxWidth( (int) speechW - 9 );
+		speech.maxWidth( (int) speechW - 10 );
 		speech.text( text );
-		float bh = Math.max( 18, Math.min( speechBottom - speechTop, speech.height() + 9 ) );
+		float bh = Math.max( 18, Math.min( speechBottom - speechTop, speech.height() + 10 ) );
 		speechY = speechBottom - bh;
 		bubble.x = speechX; bubble.y = speechY;
 		bubble.size( speechW, bh );
-		speech.setPos( speechX + 5, speechY + (bh - speech.height()) / 2f );
+		speech.setPos( speechX + 5, speechY + (bh - speech.height()) / 2f + 0.5f );
 		PixelScene.align( speech );
 		if (tail != null){ tail.x = speechX - 5; tail.y = speechBottom - 13; }
 		float tw = nameText.width() + 8;
@@ -364,9 +368,12 @@ public class WndPlatinumShop extends Window {
 		}
 	}
 
+	public static final String SPEECH_FONT = "fonts/galmuri7.ttf";
+
 	private NinePatch pill;
 	private Image pillIcon;
 	private float pillRight, pillY;
+	private boolean pillLeft = false;   //세로 화면: 칸 판 아래 줄 왼쪽에 (왼쪽 끝 기준)
 
 	private void buildPill( float right, float y ){
 		chipsText = PixelScene.renderTextBlock( "", 7 );
@@ -383,7 +390,7 @@ public class WndPlatinumShop extends Window {
 	private void refreshChips(){
 		chipsText.text( Integer.toString( Dungeon.platinum ) );
 		float w = chipsText.width() + 7 + 10;
-		pill.x = pillRight - w; pill.y = pillY; pill.size( w, 11 );
+		pill.x = pillLeft ? pillRight : pillRight - w; pill.y = pillY; pill.size( w, 11 );
 		pillIcon.x = pill.x + 3; pillIcon.y = pillY + 2;
 		chipsText.setPos( pillIcon.x + 9, pillY + (11 - chipsText.height()) / 2f );
 		PixelScene.align( chipsText );
@@ -508,10 +515,17 @@ public class WndPlatinumShop extends Window {
 		//아래 줄: 분류 이름·수 | 쪽 넘김
 		float py = gridY + gridH - 13;
 		dyn( patch( DIV, gridX + 5, py - 3, gridW - 10, 3 ) );
-		RenderedTextBlock label = dyn( PixelScene.renderTextBlock( Messages.get( this, "count", cat.title(), s.size() ), 6 ) );
-		label.hardlight( DIM );
-		label.setPos( gridX + 7, py + (9 - label.height()) / 2f );
-		PixelScene.align( label );
+		if (pillLeft){
+			//세로 화면: 아래 줄 왼쪽에 가진 칩
+			pillRight = gridX + 6; pillY = py - 1;
+			refreshChips();
+			pill.parent.bringToFront( pill ); pillIcon.parent.bringToFront( pillIcon ); chipsText.parent.bringToFront( chipsText );
+		} else {
+			RenderedTextBlock label = dyn( PixelScene.renderTextBlock( Messages.get( this, "count", cat.title(), s.size() ), 6 ) );
+			label.hardlight( DIM );
+			label.setPos( gridX + 7, py + (9 - label.height()) / 2f );
+			PixelScene.align( label );
+		}
 		if (pages > 1){
 			RenderedTextBlock pg = dyn( PixelScene.renderTextBlock( (page + 1) + "/" + pages, 6 ) );
 			pg.hardlight( CREAM );

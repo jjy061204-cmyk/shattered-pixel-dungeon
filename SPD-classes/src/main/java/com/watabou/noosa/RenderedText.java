@@ -42,6 +42,9 @@ public class RenderedText extends Image {
 	
 	private BitmapFont font = null;
 	private int size;
+	//모드: 따로 넣은 글꼴 파일 (null이면 원래 글꼴), 그 글꼴의 테두리 여부
+	private String customFont = null;
+	private boolean customBorder = false;
 	private String text;
 	
 	public RenderedText( ) {
@@ -70,6 +73,12 @@ public class RenderedText extends Image {
 		return text;
 	}
 	
+	public void font( String customFont, boolean border ){
+		this.customFont = customFont;
+		this.customBorder = border;
+		measure();
+	}
+
 	public void size( int size ){
 		this.size = size;
 		measure();
@@ -92,7 +101,8 @@ public class RenderedText extends Image {
 			visible = true;
 		}
 		
-		font = Game.platform.getFont(size, text, true, true);
+		font = customFont == null ? Game.platform.getFont(size, text, true, true)
+				: Game.platform.getFont(size, text, true, customBorder, customFont);
 		
 		if (font != null){
 			GlyphLayout glyphs = new GlyphLayout( font, text);
