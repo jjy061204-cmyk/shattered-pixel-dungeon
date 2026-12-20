@@ -9,7 +9,8 @@ import math, os, json
 import numpy as np, cv2
 from PIL import Image
 from scipy import ndimage as ndi
-from make3 import eye_pixels, LINE_RING as LINE, K2, GRIP as BODY_GRIP
+from make3 import eye_pixels, LINE_RING as LINE, K2
+from body5 import GRIP as BODY_GRIP          # 5판: 몸 아래를 손도트로 다시 찍으며 쥔 자리가 옮겨짐
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, '..', '..', '..', 'core', 'src', 'main', 'assets', 'sprites', 'elementalist_hd.png')
@@ -142,8 +143,8 @@ def line_pts(x0, y0, x1, y1):
         if e2 <= dx: err += dx; y0 += sy
     return pts
 # ── 숲의 지팡이 (캐릭터 선택 그림처럼 꽃이 핀 긴 나무 지팡이) ──
-STAFF_UP, STAFF_DOWN = 26, 27            # 쥔 자리에서 꽃 끝까지 · 바닥 끝까지
-STAFF_TILT = 4                            # 평소 기울기(도): 꽃 끝이 살짝 앞(오른쪽)으로
+STAFF_UP, STAFF_DOWN = 25, 25            # 쥔 자리에서 꽃 끝까지 · 바닥 끝까지
+STAFF_TILT = 11                           # 평소 기울기(도): 꽃 끝이 살짝 앞(오른쪽)으로
 PETAL, PETAL_S, PISTIL = (252, 250, 242), (214, 208, 198), (240, 204, 92)
 STEM_GEM, STEM_GOLD = (60, 196, 150), (226, 182, 98)
 FLOWER = {(-1, -3): LEAF, (-2, -2): LEAF_L, (0, -2): PETAL, (1, -2): PETAL_S, (-1, -1): PETAL, (0, -1): PISTIL,
