@@ -23,6 +23,7 @@ import com.shatteredpixel.shatteredpixeldungeon.effects.FloatingText;
 import com.shatteredpixel.shatteredpixeldungeon.effects.VampireFX;
 import com.shatteredpixel.shatteredpixeldungeon.items.armor.ClassArmor;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.MissileWeapon;
+import com.shatteredpixel.shatteredpixeldungeon.mechanics.Ballistica;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
@@ -39,9 +40,9 @@ import java.util.ArrayList;
 
 //뱀파이어 갑옷 능력 3(궁극기): 생명선 (12-21, 불멸의 피 자리 — 불멸의 피는 진조의 왕관에 합침)
 // 성배 기술 '피의 검'을 온전한 칼날로 구체화하는 소환 이펙트. 15턴(끝없는 밤 +3턴씩) 동안
-//  근접 공격 동작이 반투명한 붉은빛 참격으로 바뀌고(HeroSprite.attack → BloodSwordFX.slash),
-//  근접으로 맞힐 때 근접 피해 +30%, 입힌 피해의 20%(선혈의 칼날 +8%p씩)만큼 흡혈,
-//  참격이 둘레 1칸의 다른 적 모두와 대상 너머 한 칸까지 휩쓸어 그 피해의 50%
+//  근접 공격이 기사의 장검처럼 3연격으로 바뀜(HeroSprite.attack → BloodSwordFX.slash) — 1타 내려베기 → 2타 올려베기 → 3타 찌르기,
+//  2턴 안에 다시 치면 다음 타로 이어지고 아니면 1타부터. 근접 피해 +30%, 입힌 피해의 20%(선혈의 칼날 +8%p씩)만큼 흡혈,
+//  베기(1·2타)는 둘레 1칸의 다른 적 모두에게, 찌르기(3타)는 피해 1.5배로 대상 너머 일직선 두 칸까지 꿰뚫어 그 피해의 50%
 //  피의 상흔(특성, 예전 피의 검기 자리): 참격에 맞은 적 모두 출혈
 // 다시 쓰면 지속 시간을 처음부터 다시 셈
 public class Lifeline extends ArmorAbility {
@@ -91,6 +92,38 @@ public class Lifeline extends ArmorAbility {
 		return LEECH + 0.08f * hero.pointsInTalent( Talent.FRESH_BLOOD );
 	}
 
+	public static final float THRUST = 1.5f;
+	public static final int PIERCE = 2;
+
+	//이번 공격이 몇 번째 타인지 (0 내려베기, 1 올려베기, 2 찌르기). 그림(HeroSprite.attack)과 피해(onAttack)가 같은 순간에 물어 같은 답을 받음
+	public static int swingStep( Char ch ){
+		Blade b = ch == null ? null : ch.buff( Blade.class );
+		return b == null ? 0 : b.stepNow();
+	}
+
+	//이번 타에 대상 말고 함께 맞는 적: 베기는 둘레 1칸의 다른 적 모두, 찌르기는 대상 너머 일직선 두 칸
+	public static ArrayList<Char> struck( Char hero, Char enemy, int step ){
+		ArrayList<Char> list = new ArrayList<>();
+		if (hero == null || enemy == null) return list;
+		if (step % 3 != 2){
+			for (int n : PathFinder.NEIGHBOURS8){
+				Char ch = Actor.findChar( hero.pos + n );
+				if (ch != null && ch != enemy && ch != hero && Char.foeTarget( ch )) list.add( ch );
+			}
+		} else {
+			Ballistica line = new Ballistica( hero.pos, enemy.pos, Ballistica.WONT_STOP );
+			int idx = line.path.indexOf( enemy.pos );
+			if (idx < 0) return list;
+			for (int i = idx + 1; i <= idx + PIERCE && i < line.path.size(); i++){
+				int cell = line.path.get( i );
+				if (Dungeon.level.solid[cell]) break;
+				Char ch = Actor.findChar( cell );
+				if (ch != null && ch != hero && Char.foeTarget( ch )) list.add( ch );
+			}
+		}
+		return list;
+	}
+
 	//Hero.attackProc: 근접으로 맞힌 공격만 (던지기·원거리 제외)
 	public static int onAttack( Hero hero, Char enemy, int damage ){
 		Blade b = hero.buff( Blade.class );
@@ -98,7 +131,9 @@ public class Lifeline extends ArmorAbility {
 		if (hero.belongings.attackingWeapon() instanceof MissileWeapon) return damage;
 		if (!Dungeon.level.adjacent( hero.pos, enemy.pos ) && Dungeon.level.distance( hero.pos, enemy.pos ) > 2) return damage;
 
+		int step = b.stepNow();
 		damage = Math.round( damage * (1f + DAMAGE) );
+		if (step == 2) damage = Math.round( damage * THRUST );
 
 		int heal = Math.min( Math.max( 1, Math.round( damage * leech( hero ) ) ), hero.HT - hero.HP );
 		if (heal > 0){
@@ -106,29 +141,18 @@ public class Lifeline extends ArmorAbility {
 			hero.sprite.showStatusWithIcon( CharSprite.POSITIVE, Integer.toString( heal ), FloatingText.HEALING );
 		}
 
-		//참격의 범위: 뱀파이어 둘레 1칸의 다른 적 모두 + 대상 너머 한 칸(참격이 꿰뚫음) — 그 피해의 50%
+		//함께 맞는 적 — 그 피해의 50% (이펙트는 BloodSwordFX.slash에서 날이 지나가는 순간에 그림)
 		int pts = hero.pointsInTalent( Talent.BLOOD_RETURN );
-		int beyond = enemy.pos + (enemy.pos - hero.pos);
-		ArrayList<Char> swept = new ArrayList<>();
-		for (int n : PathFinder.NEIGHBOURS8){
-			Char ch = Actor.findChar( hero.pos + n );
-			if (ch != null && ch != enemy && Char.foeTarget( ch )) swept.add( ch );
-		}
-		if (Dungeon.level.adjacent( hero.pos, enemy.pos ) && beyond >= 0 && beyond < Dungeon.level.length() && !Dungeon.level.solid[beyond]){
-			Char ch = Actor.findChar( beyond );
-			if (ch != null && ch != enemy && Char.foeTarget( ch ) && !swept.contains( ch )) swept.add( ch );
-		}
-		BloodSwordFX.impact( enemy, 0.12f );
+		ArrayList<Char> swept = struck( hero, enemy, step );
 		bleed( enemy, damage, pts );
 		int splash = Math.max( 1, Math.round( damage * SWEEP ) );
 		for (Char ch : swept){
 			ch.damage( splash, hero );
-			BloodSwordFX.impact( ch, 0.2f );
 			if (ch.isAlive()) bleed( ch, splash, pts );
 		}
-		com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene.shake( swept.isEmpty() ? 1f : 1.6f, 0.14f );
 
-		Sample.INSTANCE.play( Assets.Sounds.HIT_SLASH, 0.7f, Random.Float( 0.85f, 1.0f ) );
+		if (step == 2) Sample.INSTANCE.play( Assets.Sounds.HIT_STAB, 0.9f, Random.Float( 0.75f, 0.85f ) );
+		else Sample.INSTANCE.play( Assets.Sounds.HIT_SLASH, 0.7f, Random.Float( 0.85f, 1.0f ) );
 		return damage;
 	}
 
@@ -151,6 +175,21 @@ public class Lifeline extends ArmorAbility {
 
 		public float left = 0;
 		public float total = DURATION;
+
+		//3연격: 마지막으로 휘두른 때와 그때의 타 (2턴 안에 다시 치면 다음 타)
+		private int step = 0;
+		private float lastSwing = -100;
+		private float decided = -1;
+
+		public int stepNow(){
+			float now = Actor.now();
+			if (decided != now){
+				step = now - lastSwing <= 2.01f ? (step + 1) % 3 : 0;
+				lastSwing = now;
+				decided = now;
+			}
+			return step;
+		}
 
 		@Override
 		public boolean act() {
@@ -187,16 +226,19 @@ public class Lifeline extends ArmorAbility {
 		public String desc() {
 			Hero h = target instanceof Hero ? (Hero) target : null;
 			int leech = Math.round( 100 * (h != null ? leech( h ) : LEECH) );
-			return Messages.get( this, "desc", Math.round( DAMAGE * 100 ), leech, (int) left );
+			int next = Actor.now() - lastSwing <= 2.01f ? (step + 1) % 3 : 0;
+			return Messages.get( this, "desc", Math.round( DAMAGE * 100 ), leech, (int) left, Messages.get( this, "step" + next ) );
 		}
 
-		private static final String LEFT = "left", TOTAL = "total";
+		private static final String LEFT = "left", TOTAL = "total", STEP = "step", LAST = "last_swing";
 
 		@Override
 		public void storeInBundle( Bundle bundle ) {
 			super.storeInBundle( bundle );
 			bundle.put( LEFT, left );
 			bundle.put( TOTAL, total );
+			bundle.put( STEP, step );
+			bundle.put( LAST, lastSwing );
 		}
 
 		@Override
@@ -204,6 +246,7 @@ public class Lifeline extends ArmorAbility {
 			super.restoreFromBundle( bundle );
 			left = bundle.getFloat( LEFT );
 			if (bundle.contains( TOTAL )) total = bundle.getFloat( TOTAL );
+			if (bundle.contains( STEP )){ step = bundle.getInt( STEP ); lastSwing = bundle.getFloat( LAST ); }
 		}
 	}
 }

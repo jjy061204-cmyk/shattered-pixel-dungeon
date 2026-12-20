@@ -409,9 +409,10 @@ public class HeroSprite extends CharSprite {
 						com.shatteredpixel.shatteredpixeldungeon.effects.HeroAttackFX.FORM_FX, row, 0.15f, true, 0.6f, 0.3f ) );
 				return;
 			}
-			//모드: 뱀파이어 궁극기 '생명선'이 이어지는 동안은 반투명한 붉은빛 참격
+			//모드: 뱀파이어 궁극기 '생명선'이 이어지는 동안은 반투명한 붉은빛 3연격(내려베기 → 올려베기 → 찌르기)
 			if (look == HeroClass.VAMPIRE && com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.vampire.Lifeline.active( ch )){
-				com.shatteredpixel.shatteredpixeldungeon.effects.BloodSwordFX.slash( this, cell );
+				com.shatteredpixel.shatteredpixeldungeon.effects.BloodSwordFX.slash( this, cell,
+						com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.vampire.Lifeline.swingStep( ch ) );
 				return;
 			}
 			parent.add( new com.shatteredpixel.shatteredpixeldungeon.effects.HeroAttackFX( this, cell,

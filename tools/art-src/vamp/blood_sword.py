@@ -1,13 +1,15 @@
-# 뱀파이어 갑옷 능력 '생명선'의 피의 검 그림 (effects/blood_sword.png)
-#  - (0,0) 16x7: 피로 빚은 검 (오른쪽을 겨눔, 손잡이 (3,3)이 돌림 축) — 짙은 핏빛 칼날에 가운데 밝은 홈, 검붉은 날밑과 손잡이, 붉은 보석 끝
-#  - (0,8) 24x24 x 5장: 휘두를 때 남는 초승달 자국 (오른쪽으로 휘어 짐, 둘레가 가장 밝고 안쪽으로 식음, 1장 → 5장 점점 흐려짐)
-#  - (0,32) 16x16: 갑옷 능력 아이콘 (hero_icons 115)에도 같은 검을 비스듬히
-#  - (0,48) 48x48 x 6장: 버프 동안의 근접 참격 — 반투명한 붉은빛 초승달이 휘둘러지며 커지고(1~3장) 흩어짐(4~6장),
-#    날 끝 가장자리는 흰빛에 가깝게 밝고 안쪽은 반투명한 핏빛, 둘레에 작은 불티
-#  - (0,96) 64x64 x 7장: 궁극기 대참격 — 반지름 28의 커다란 초승달이 170도를 휩쓸며(1~3장) 흰빛 날 끝이 달려가고,
-#    안쪽에 겹날(두 번째 얇은 초승달)·바깥에 빠르기 줄, 4~7장은 식어 가며 흩어짐
-#  - (0,160) 32x32 x 5장: 맞은 자리의 핏빛 충격 — 십자 섬광 + 퍼지는 고리 + 튀는 핏방울
-#  - (0,192) 64x64 x 6장: 핏빛 회오리 — 뱀파이어 둘레를 한 바퀴 도는 반지름 22의 고리 참격(흰빛 머리 + 식어 가는 꼬리)
+# 뱀파이어 궁극기 '생명선'의 그림 (effects/blood_sword.png, 1760x208) — 12-21 2판: 3연격(내려베기 → 올려베기 → 찌르기)
+#  모든 동작은 '시간'으로 계산해 촘촘한 장(0.018초마다 한 장)으로 찍음 → 게임에서 끊기지 않고 매끄럽게 이어짐.
+#  불티·핏방울은 장마다 새로 뿌리지 않고 정해 둔 알갱이가 장을 넘어 이어 움직임(깜빡이지 않음)
+#  - (0,0) 16x7: 피로 빚은 검(소환 연출) — 짙은 핏빛 칼날에 가운데 밝은 홈, 검붉은 날밑과 손잡이, 붉은 보석 끝
+#  - (16,0) 16x16: 능력 아이콘 (hero_icons 115에도 붙임)
+#  - (32,0) 40x9: 적 몸에 남는 핏빛 칼자국 (가운데 흰빛, 양 끝이 가늘어짐)
+#  - (0,16) 64x64 x 20장: 큰 참격 — 축 (18,32), 오른쪽을 겨눈 채 위(-120도)에서 아래(+115도)로 휩쓺(1타; 2타는 게임에서 위아래 뒤집어 올려베기).
+#    날 끝이 빠르게 출발해 끝에서 느려지고, 지나간 자리는 흰빛 → 분홍 → 핏빛으로 식으며 가늘어짐. 안쪽 겹날(한 박자 늦은 잔상)·바깥 빠르기 줄·불티
+#  - (0,80) 80x32 x 22장: 찌르기(3타) — 축 (8,16), 오른쪽으로. 앞에 핏빛 빛이 모였다가 창끝처럼 뾰족한 핏빛 칼날이 3칸 넘게 뻗고,
+#    두 갈래 띠가 칼날을 감아 돌며, 끝에서 세로 충격파 고리와 십자 섬광, 칼날은 밑동부터 흩어짐
+#  - (0,112) 32x32 x 8장: 맞은 자리의 핏빛 충격 — 십자 섬광 + 퍼지는 고리 + 튀는 핏방울
+#  - (0,144) 64x64 x 12장: 베기 때 뱀파이어 둘레로 퍼지는 검풍 고리(둘레 1칸의 적을 휩쓸었음을 보여 줌)
 import os
 from PIL import Image
 import math
@@ -15,6 +17,7 @@ import math
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, '..', '..', '..', 'core', 'src', 'main', 'assets')
 OUT = os.path.join(ROOT, 'effects', 'blood_sword.png')
+W, H = 1760, 208
 
 C = {
     'k': (44, 6, 16), 'd': (112, 10, 28), 'm': (176, 22, 44), 'l': (232, 66, 80), 'h': (255, 190, 196),
@@ -31,28 +34,11 @@ SWORD = [
 ]
 
 def main():
-    img = Image.new('RGBA', (448, 256), (0, 0, 0, 0))
+    img = Image.new('RGBA', (W, H), (0, 0, 0, 0))
     px = img.load()
     for y, row in enumerate(SWORD):
         for x, ch in enumerate(row):
             if ch != '.': px[x, y] = C[ch] + (255,)
-    # 초승달 자국
-    for f in range(5):
-        ox, oy = f * 24, 8
-        fade = [1.0, 0.95, 0.7, 0.45, 0.22][f]
-        span = [55, 75, 80, 80, 78][f]
-        for y in range(24):
-            for x in range(24):
-                dx, dy = x + 0.5 - 6, y + 0.5 - 12
-                r = math.hypot(dx, dy); a = math.degrees(math.atan2(dy, dx))
-                if abs(a) > span: continue
-                taper = 1 - abs(a) / span
-                r2 = 15.5; r1 = r2 - (1.2 + 3.6 * taper)
-                if r1 <= r <= r2:
-                    u = (r - r1) / max(0.5, r2 - r1)
-                    col = C['h'] if u > 0.8 else C['l'] if u > 0.5 else C['m'] if u > 0.25 else C['d']
-                    al = int(255 * fade * (0.55 + 0.45 * u) * (0.4 + 0.6 * taper))
-                    if al > 20: px[ox + x, oy + y] = col + (al,)
     # 아이콘: 검을 비스듬히 (왼쪽 아래 손잡이 → 오른쪽 위 칼끝), 둘레 핏방울
     icon = Image.new('RGBA', (16, 16), (0, 0, 0, 0)); ip = icon.load()
     pts = [(2 + i, 13 - i) for i in range(12)]
@@ -74,124 +60,12 @@ def main():
             if ip[x, y][3] == 0 and any(0 <= x + dx < 16 and 0 <= y + dy < 16 and ip[x + dx, y + dy][3] > 0
                                         for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))):
                 op[x, y] = (24, 4, 10, 255)
-    img.paste(out, (0, 32))
-    # 반투명 핏빛 참격 6장
-    import random
-    rnd = random.Random(7)
-    for f in range(6):
-        ox, oy = f * 48, 48
-        grow = [0.35, 0.7, 1.0, 1.0, 1.0, 1.0][f]
-        fade = [0.85, 1.0, 1.0, 0.7, 0.42, 0.18][f]
-        thick = [0.7, 1.0, 1.0, 0.85, 0.6, 0.4][f]
-        R2 = 21.0; span = 80 * grow
-        start = -80
-        for y in range(48):
-            for x in range(48):
-                dx, dy = x + 0.5 - 14, y + 0.5 - 24
-                r = math.hypot(dx, dy); a = math.degrees(math.atan2(dy, dx))
-                if not (start <= a <= start + 2 * span): continue
-                k = (a - start) / max(1e-3, 2 * span)          # 0 = 휘두르기 시작(꼬리) → 1 = 날 끝(머리)
-                taper = math.sin(math.pi * min(1, k * 1.05)) ** 0.7
-                w = (1.5 + 6.5 * taper) * thick
-                r1 = R2 - w
-                if r1 <= r <= R2:
-                    u = (r - r1) / max(0.5, R2 - r1)          # 0 안쪽 → 1 바깥 날
-                    if u > 0.82: col, al = (255, 236, 236), 235
-                    elif u > 0.62: col, al = (255, 120, 130), 200
-                    elif u > 0.35: col, al = (220, 40, 64), 150
-                    else: col, al = (150, 14, 40), 95
-                    al = int(al * fade * (0.45 + 0.55 * taper))
-                    if al > 14: px[ox + x, oy + y] = col + (al,)
-        # 불티
-        for _ in range([2, 5, 7, 6, 4, 2][f]):
-            a = math.radians(rnd.uniform(start, start + 2 * span)); r = rnd.uniform(R2 + 1, R2 + 4 + 2 * f)
-            x, y = int(14 + r * math.cos(a)), int(24 + r * math.sin(a))
-            if 0 <= x < 48 and 0 <= y < 48:
-                px[ox + x, oy + y] = (255, 170, 170, int(220 * fade))
-    # 궁극기 대참격 7장 (64x64, 초승달 중심 (18,32))
-    for f in range(7):
-        ox, oy = f * 64, 96
-        grow = [0.3, 0.65, 1.0, 1.0, 1.0, 1.0, 1.0][f]
-        fade = [0.9, 1.0, 1.0, 0.82, 0.6, 0.38, 0.18][f]
-        thick = [0.8, 1.0, 1.0, 0.9, 0.75, 0.55, 0.4][f]
-        R2 = 28.0; start = -85; end = start + 170 * grow
-        for y in range(64):
-            for x in range(64):
-                dx, dy = x + 0.5 - 18, y + 0.5 - 32
-                r = math.hypot(dx, dy); a = math.degrees(math.atan2(dy, dx))
-                if not (start <= a <= end): continue
-                k = (a - start) / max(1e-3, end - start)
-                taper = math.sin(math.pi * min(1, k * 1.04)) ** 0.6
-                head = max(0.0, 1 - (end - a) / 22) if f <= 2 else 0     # 달려가는 날 끝이 가장 밝음
-                w = (2 + 9 * taper) * thick
-                r1 = R2 - w
-                col = None
-                if r1 <= r <= R2:
-                    u = (r - r1) / max(0.5, R2 - r1)
-                    if u > 0.85 or head > 0.6: col, al = (255, 244, 240), 240
-                    elif u > 0.66: col, al = (255, 128, 138), 210
-                    elif u > 0.38: col, al = (226, 36, 62), 160
-                    else: col, al = (140, 10, 36), 100
-                    al = int(al * fade * (0.4 + 0.6 * taper))
-                # 겹날: 안쪽의 얇은 초승달
-                elif R2 - w - 5 <= r <= R2 - w - 3 and taper > 0.35:
-                    col, al = (255, 90, 104), int(150 * fade * taper)
-                # 빠르기 줄: 바깥쪽 짧은 선 (각도 12도마다)
-                elif R2 + 1.5 <= r <= R2 + 4.5 and (int(a) % 12) in (0, 1) and taper > 0.3 and f >= 1:
-                    col, al = (255, 170, 176), int(130 * fade * taper)
-                if col and al > 14:
-                    px[ox + x, oy + y] = col + (min(255, al),)
-        for _ in range([3, 7, 10, 9, 7, 4, 2][f]):
-            a = math.radians(rnd.uniform(start, end)); r = rnd.uniform(R2 + 2, R2 + 6 + 2 * f)
-            x, y = int(18 + r * math.cos(a)), int(32 + r * math.sin(a))
-            if 0 <= x < 64 and 0 <= y < 64:
-                px[ox + x, oy + y] = (255, 190, 190, int(230 * fade))
-    # 핏빛 충격 5장 (32x32)
-    for f in range(5):
-        ox, oy = f * 32, 160
-        fade = [1.0, 0.9, 0.7, 0.45, 0.2][f]
-        rr = [4, 7, 10, 12, 13][f]
-        for y in range(32):
-            for x in range(32):
-                dx, dy = x + 0.5 - 16, y + 0.5 - 16
-                r = math.hypot(dx, dy)
-                col = None
-                if abs(r - rr) < 1.2: col, al = (255, 110, 120), 200
-                elif f <= 1 and (abs(dx) < 1 and abs(dy) < 9 - 3 * f or abs(dy) < 1 and abs(dx) < 11 - 3 * f): col, al = (255, 246, 240), 250
-                elif f <= 1 and r < 3.5 - f: col, al = (255, 200, 200), 230
-                if col: px[ox + x, oy + y] = col + (int(al * fade),)
-        for _ in range(6 - f):
-            a = rnd.uniform(0, 6.283); r = rr + rnd.uniform(1, 4)
-            x, y = int(16 + r * math.cos(a)), int(16 + r * math.sin(a))
-            if 0 <= x < 32 and 0 <= y < 32: px[ox + x, oy + y] = (200, 20, 46, int(240 * fade))
-    # 핏빛 회오리 6장 (64x64, 중심 (32,32)) — 시계 방향으로 돎
-    for f in range(6):
-        ox, oy = f * 64, 192
-        head = -60 + 80 * f                     # 머리 각도
-        span = [110, 200, 260, 280, 260, 220][f]
-        fade = [0.85, 1.0, 1.0, 0.8, 0.5, 0.25][f]
-        Rr = 22.0
-        for y in range(64):
-            for x in range(64):
-                dx, dy = x + 0.5 - 32, y + 0.5 - 32
-                r = math.hypot(dx, dy)
-                back = (head - math.degrees(math.atan2(dy, dx))) % 360   # 머리에서 뒤로 몇 도
-                if back > span: continue
-                k = back / span                       # 0 = 머리, 1 = 꼬리 끝
-                w = 5.5 * (1 - k) ** 0.8 + 1.0
-                off = r - Rr                           # +면 바깥쪽
-                if abs(off) > w / 2: continue
-                u = 1 - abs(off) / (w / 2)
-                if off > w / 2 - 1.4 and k < 0.35: col, al = (255, 240, 236), 235      # 바깥 날 끝
-                elif off > 0 and k < 0.6: col, al = (255, 120, 132), 215
-                elif u > 0.3: col, al = (220, 30, 58), 175
-                else: col, al = (128, 8, 34), 115
-                al = int(al * fade * (1 - k) ** 0.7)
-                if al > 14: px[ox + x, oy + y] = col + (al,)
-        for _ in range([2, 5, 7, 6, 4, 2][f]):
-            a = math.radians(head - rnd.uniform(0, span * 0.6)); r = Rr + rnd.uniform(2, 6)
-            x, y = int(32 + r * math.cos(a)), int(32 + r * math.sin(a))
-            if 0 <= x < 64 and 0 <= y < 64: px[ox + x, oy + y] = (255, 180, 186, int(220 * fade))
+    img.paste(out, (16, 0))
+    cut_mark(px)
+    sweep(px)
+    thrust(px)
+    impact(px)
+    ring(px)
     img.save(OUT)
     # 갑옷 능력 아이콘 칸에 붙임
     hp = os.path.join(ROOT, 'interfaces', 'hero_icons.png')
@@ -201,6 +75,259 @@ def main():
     hi.alpha_composite(out, ((idx % 8) * 16, (idx // 8) * 16))
     hi.save(hp)
     print('saved', OUT)
+
+
+# ---- 공용 ----
+WHITE = (255, 244, 238); PINK = (255, 150, 160); ROSE = (244, 78, 98); CRIM = (210, 28, 56); DARK = (128, 8, 34)
+
+def put(px, ox, oy, w, h, x, y, col, al):
+    x, y = int(math.floor(x)), int(math.floor(y))
+    if 0 <= x < w and 0 <= y < h and al > 12:
+        old = px[ox + x, oy + y]
+        if old[3] >= al: return
+        px[ox + x, oy + y] = tuple(col) + (min(255, int(al)),)
+
+def clamp(v, a=0.0, b=1.0): return max(a, min(b, v))
+
+
+# ---- 적 몸에 남는 칼자국 40x9 at (32,0) ----
+def cut_mark(px):
+    for x in range(40):
+        k = (x + 0.5) / 40
+        h = 4.2 * math.sin(math.pi * k) ** 0.75
+        for y in range(9):
+            d = abs(y + 0.5 - 4.5)
+            if d > h: continue
+            u = d / max(0.01, h)
+            if u < 0.28: col, al = WHITE, 250
+            elif u < 0.6: col, al = PINK, 220
+            elif u < 0.85: col, al = CRIM, 180
+            else: col, al = DARK, 120
+            px[32 + x, y] = col + (al,)
+
+
+# ---- 큰 참격 (0,16) 64x64 x 20 ----
+SW_N, SW_DT, SW_T = 20, 0.018, 0.20
+A0, A1, R = -120.0, 115.0, 27.0
+SW_E = 2.5
+def sw_head(t):
+    u = clamp(t / SW_T)
+    return A0 + (A1 - A0) * (1 - (1 - u) ** SW_E)
+def sw_pass(th):
+    k = clamp((th - A0) / (A1 - A0))
+    return SW_T * (1 - (1 - k) ** (1 / SW_E))
+def sw_decay(tau, life=0.2):
+    return clamp(1 - tau / life) ** 0.9
+
+def sweep(px):
+    import random
+    rnd = random.Random(21)
+    sparks = []
+    for _ in range(30):
+        th = rnd.uniform(A0 + 12, A1 - 6)
+        sparks.append((th, sw_pass(th), rnd.uniform(70, 150), rnd.uniform(0.10, 0.2), rnd.uniform(-60, 60), rnd.random() < 0.3))
+    drops = []
+    for _ in range(9):
+        th = rnd.uniform(A0 + 40, A1 - 10)
+        drops.append((th, sw_pass(th), rnd.uniform(40, 90), rnd.uniform(0.15, 0.26)))
+    OX0, OY = 0, 16; CX, CY = 18, 32
+    for f in range(SW_N):
+        ox = OX0 + f * 64
+        t = (f + 1) * SW_DT
+        head = sw_head(t)
+        for y in range(64):
+            for x in range(64):
+                dx, dy = x + 0.5 - CX, y + 0.5 - CY
+                r = math.hypot(dx, dy); th = math.degrees(math.atan2(dy, dx))
+                if th < A0 - 1 or th > head: continue
+                tau = t - sw_pass(th)
+                if tau < 0: continue
+                k = (th - A0) / (A1 - A0)
+                taper = math.sin(math.pi * clamp(k * 0.94 + 0.04)) ** 0.55
+                tip = clamp((head - th) / 7.0) ** 0.5          # 날 끝은 뾰족하게
+                dec = sw_decay(tau)
+                w = 12.0 * taper * dec * tip
+                col = None
+                if w > 0.6 and R - w <= r <= R:
+                    u = (r - (R - w)) / w                    # 0 안쪽 → 1 바깥 날
+                    if u > 1 - 1.3 / max(w, 1.3):
+                        col, al = (WHITE if tau < 0.07 else PINK), 245
+                    elif u > 0.55: col, al = (PINK if tau < 0.02 else ROSE), 215
+                    elif u > 0.25: col, al = CRIM, 175
+                    else: col, al = DARK, 115
+                    al *= 0.35 + 0.65 * dec
+                else:
+                    # 겹날: 한 박자 늦은 안쪽 잔상
+                    tau2 = tau - 0.035
+                    if tau2 >= 0:
+                        w2 = 4.0 * taper * sw_decay(tau2, 0.14)
+                        Re = R - 7
+                        if w2 > 0.7 and Re - w2 <= r <= Re:
+                            u = (r - (Re - w2)) / w2
+                            col, al = (PINK if u > 0.6 else CRIM), 150 * sw_decay(tau2, 0.14)
+                    # 빠르기 줄: 바깥 짧은 선
+                    if col is None and R + 1.5 <= r <= R + 4.2 and 0.006 < tau < 0.09 and ((th - A0) % 14) < 4.5 and 0.15 < k < 0.92:
+                        col, al = PINK, 160 * (1 - tau / 0.09)
+                if col: put(px, ox, OY, 64, 64, x, y, col, al)
+        # 불티: 날 끝이 지날 때 태어나 바깥으로 날아감 (장을 넘어 이어짐)
+        for (th, tb, v, life, drift, big) in sparks:
+            age = t - tb
+            if age < 0 or age > life: continue
+            rr = R + 1 + v * age; a = math.radians(th + drift * age)
+            p = age / life
+            col = WHITE if p < 0.25 else PINK if p < 0.6 else CRIM
+            x, y = CX + rr * math.cos(a), CY + rr * math.sin(a)
+            put(px, ox, OY, 64, 64, x, y, col, 240 * (1 - p * 0.8))
+            if big and p < 0.5: put(px, ox, OY, 64, 64, x + 1, y, col, 200 * (1 - p))
+        # 핏방울: 조금 굵고 느리게
+        for (th, tb, v, life) in drops:
+            age = t - tb
+            if age < 0.02 or age > life: continue
+            rr = R - 2 + v * age; a = math.radians(th + 25 * age)
+            x, y = CX + rr * math.cos(a), CY + rr * math.sin(a)
+            p = age / life
+            for (ex, ey) in ((0, 0), (1, 0), (0, 1)):
+                if (ex or ey) and p > 0.55: continue
+                put(px, ox, OY, 64, 64, x + ex, y + ey, (176, 14, 38), 235 * (1 - p * 0.7))
+
+
+# ---- 찌르기 (0,80) 80x32 x 22 ----
+TH_N, TH_DT = 22, 0.018
+TH_W0, TH_S, TH_H = 0.07, 0.06, 0.06          # 모으기 / 뻗기 / 멈춤
+X0, XT, LEN = 10.0, 12.0, 54.0
+def th_tip(t):
+    if t < TH_W0: return XT
+    s = clamp((t - TH_W0) / TH_S)
+    return XT + LEN * (1 - (1 - s) ** 2)
+
+def thrust(px):
+    import random
+    rnd = random.Random(33)
+    OX0, OY, CY = 0, 80, 16
+    gather = [(rnd.uniform(0, 6.283), rnd.uniform(8, 13)) for _ in range(10)]
+    dashes = [(rnd.choice((-1, 1)) * rnd.uniform(5, 10), rnd.uniform(0.07, 0.15), rnd.uniform(5, 10)) for _ in range(9)]
+    drops = [(rnd.uniform(-1, 1), rnd.uniform(50, 110), rnd.uniform(0.12, 0.22)) for _ in range(8)]
+    T_END = TH_W0 + TH_S + TH_H
+    for f in range(TH_N):
+        ox = OX0 + f * 80
+        t = (f + 1) * TH_DT
+        tip = th_tip(t)
+        # 모으기: 앞에 핏빛 빛이 모임
+        if t < TH_W0 + 0.02:
+            p = clamp(t / TH_W0)
+            rad = 1 + 2.2 * p
+            for y in range(32):
+                for x in range(20):
+                    d = math.hypot(x + 0.5 - 13, y + 0.5 - CY)
+                    if d < rad: put(px, ox, OY, 80, 32, x, y, WHITE if d < rad * 0.45 else PINK, 240)
+                    elif d < rad + 1.2: put(px, ox, OY, 80, 32, x, y, CRIM, 170)
+            for (a, r0) in gather:
+                rr = r0 * (1 - p)
+                if rr > rad + 0.5:
+                    put(px, ox, OY, 80, 32, 13 + rr * math.cos(a), CY + rr * math.sin(a), PINK, 220)
+        # 칼날
+        if t >= TH_W0:
+            fade = 1.0 if t < T_END else clamp(1 - (t - T_END) / 0.17)
+            base = X0 if t < T_END else X0 + (tip - X0) * clamp((t - T_END) / 0.15) ** 0.8   # 밑동부터 흩어짐
+            L = max(1.0, tip - X0)
+            for x in range(80):
+                xc = x + 0.5
+                if xc < base or xc > tip: continue
+                q = (xc - X0) / L                                    # 0 밑동 → 1 끝
+                prof = (q / 0.16) ** 0.6 if q < 0.16 else 1 - ((q - 0.16) / 0.84) ** 1.5
+                hw = 4.4 * prof * clamp((xc - base) / 4 + 0.25) * (0.35 + 0.65 * fade)
+                if q > 0.97: hw = min(hw, 0.6)
+                for y in range(32):
+                    d = abs(y + 0.5 - CY)
+                    if d > hw + 0.6: continue
+                    if d < 0.75 and q < 0.92: col, al = WHITE, 250
+                    elif d < hw * 0.55: col, al = PINK, 225
+                    elif d < hw: col, al = CRIM, 190
+                    else: col, al = DARK, 120
+                    put(px, ox, OY, 80, 32, x, y, col, al * (0.3 + 0.7 * fade))
+                # 감아 도는 두 갈래 띠
+                if xc < tip - 4 and q > 0.08:
+                    phase = 0.2 * xc - 40 * t
+                    yy = CY + (hw + 1.3) * math.sin(phase)
+                    front = math.cos(phase) > 0
+                    put(px, ox, OY, 80, 32, x, yy, PINK if front else ROSE, (210 if front else 110) * fade * (1 - q * 0.6))
+            # 끝의 충격파 고리(세로로 납작한 타원)와 십자 섬광
+            if t > TH_W0 + TH_S * 0.7:
+                a2 = t - (TH_W0 + TH_S * 0.7)
+                ry = 3 + 55 * a2; rx = 1.2 + 12 * a2
+                al = 230 * clamp(1 - a2 / 0.15)
+                cx = XT + LEN + 1
+                for y in range(32):
+                    for x in range(80):
+                        e = math.hypot((x + 0.5 - cx) / rx, (y + 0.5 - CY) / ry)
+                        if abs(e - 1) < 0.16 + 0.5 / max(rx, 1): put(px, ox, OY, 80, 32, x, y, PINK if a2 < 0.08 else CRIM, al)
+                if a2 < 0.07:
+                    ln = 8 * (1 - a2 / 0.07) + 2
+                    for i in range(-int(ln), int(ln) + 1):
+                        put(px, ox, OY, 80, 32, cx + 0.5, CY + i, WHITE, 240)
+                        put(px, ox, OY, 80, 32, cx + 0.5 + i * 0.6, CY, WHITE, 240)
+            # 빠르기 줄: 칼날 위아래로 앞으로 달리는 짧은 선
+            for (yo, t0, ln) in dashes:
+                a2 = t - t0
+                if a2 < 0 or a2 > 0.1: continue
+                xs = 10 + 420 * a2
+                for i in range(int(ln)):
+                    put(px, ox, OY, 80, 32, xs - i, CY + yo, PINK, 170 * (1 - a2 / 0.1) * (1 - i / ln))
+            # 핏방울: 대상 자리(16칸 앞)에서 앞쪽으로 튐
+            for (sy, v, life) in drops:
+                a2 = t - (TH_W0 + TH_S * 0.35)
+                if a2 < 0 or a2 > life: continue
+                x = 26 + v * a2; y = CY + sy * v * 0.45 * a2 + 60 * a2 * a2
+                put(px, ox, OY, 80, 32, x, y, (176, 14, 38), 235 * (1 - a2 / life * 0.7))
+
+
+# ---- 맞은 자리 충격 (0,112) 32x32 x 8 ----
+def impact(px):
+    import random
+    rnd = random.Random(5)
+    drops = [(rnd.uniform(0, 6.283), rnd.uniform(50, 110)) for _ in range(12)]
+    OY = 112
+    for f in range(8):
+        ox = f * 32
+        t = (f + 1) * 0.03
+        rr = 2 + 9 * (1 - (1 - min(1, t / 0.2)) ** 2)
+        al = 235 * clamp(1 - t / 0.2) ** 1.3
+        for y in range(32):
+            for x in range(32):
+                d = math.hypot(x + 0.5 - 16, y + 0.5 - 16)
+                if abs(d - rr) < 0.9: put(px, ox, OY, 32, 32, x, y, PINK if t < 0.1 else CRIM, al)
+                elif f < 2 and d < 2.6 - f: put(px, ox, OY, 32, 32, x, y, WHITE, 250)
+        if f < 3:
+            ln = [10, 7, 4][f]
+            for i in range(-ln, ln + 1):
+                a = 250 if abs(i) < ln - 2 else 170
+                put(px, ox, OY, 32, 32, 16 + i, 15.5, WHITE, a); put(px, ox, OY, 32, 32, 15.5, 16 + i, WHITE, a)
+        for (a, v) in drops:
+            rr2 = 3 + v * t
+            x, y = 16 + rr2 * math.cos(a), 16 + rr2 * math.sin(a) + 60 * t * t
+            al2 = 245 * clamp(1 - t / 0.26)
+            put(px, ox, OY, 32, 32, x, y, (196, 18, 46), al2)
+            if t < 0.13: put(px, ox, OY, 32, 32, x + 1, y, (150, 10, 34), al2); put(px, ox, OY, 32, 32, x, y + 1, (150, 10, 34), al2)
+
+
+# ---- 검풍 고리 (0,144) 64x64 x 12 ----
+def ring(px):
+    OY = 144
+    for f in range(12):
+        ox = f * 64
+        u = (f + 1) / 12
+        rr = 5 + 23 * (1 - (1 - u) ** 2)
+        wdt = 2.2 - 1.2 * u
+        al = 220 * (1 - u) ** 0.8 + 20
+        for y in range(64):
+            for x in range(64):
+                d = math.hypot(x + 0.5 - 32, y + 0.5 - 32)
+                e = d - rr
+                if -wdt <= e <= 0.4:
+                    col = PINK if e > -0.9 else CRIM
+                    put(px, ox, OY, 64, 64, x, y, col, al)
+                elif -wdt - 2.5 < e < -wdt and u < 0.7:
+                    put(px, ox, OY, 64, 64, x, y, DARK, al * 0.45)
 
 if __name__ == '__main__':
     main()
