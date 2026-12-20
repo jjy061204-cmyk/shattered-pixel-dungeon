@@ -194,6 +194,12 @@ public abstract class Mob extends Char {
 		if (firstAdded) {
 			//modify health for ascension challenge if applicable, only on first add
 			float percent = HP / (float) HT;
+			//모드: 깨어진 이차원(26~29층)의 적 — 경험치·최대 레벨, 종마다 능력 하나
+			if (com.shatteredpixel.shatteredpixeldungeon.actors.buffs.RiftEmpowered.active() && alignment == Alignment.ENEMY){
+				EXP = com.shatteredpixel.shatteredpixeldungeon.actors.buffs.RiftEmpowered.riftExp( EXP );
+				maxLvl = Math.max( maxLvl, 30 );
+				com.shatteredpixel.shatteredpixeldungeon.actors.buffs.RiftEmpowered.prepare( this );
+			}
 			HT = Math.round(HT * AscensionChallenge.statModifier(this));
 			HP = Math.round(HT * percent);
 			firstAdded = false;
@@ -1087,6 +1093,9 @@ public abstract class Mob extends Char {
 
 		//모드: 테이머의 동료는 쓰러지면 캡슐로 돌아가 쉼
 		if (TamerPartner.faint( this, cause )) return;
+
+		//모드: 깨어진 이차원 원소 정령의 원소 폭주
+		com.shatteredpixel.shatteredpixeldungeon.actors.buffs.RiftEmpowered.onDie( this );
 
 		//모드: 황금의 정령에 물든 적은 금화를 떨어뜨림
 		com.shatteredpixel.shatteredpixeldungeon.items.wands.ForestWand.onMobDeath( this );

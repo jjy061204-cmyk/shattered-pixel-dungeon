@@ -94,7 +94,8 @@ public class MobSpawner extends Actor {
 	private static ArrayList<Class<? extends Mob>> standardMobRotation( int depth ){
 		//모드: 갈림길 루트 '고룡의 둥지'의 지옥 (서큐버스→무녀, 악마의 눈→와이번, 전갈→용인 사냥꾼)
 		if (dragonNest( depth )) return DragonNestMobs.rotation( depth );
-		//모드: 26~29층 깨어진 이차원은 21~24층 지옥과 같은 자리 비율
+		//모드: 26~29층 깨어진 이차원은 층마다 하수도·감옥·광산·드워프 도시 몹 (균열에 물들어 강해짐, RiftEmpowered)
+		if (depth >= 26 && depth <= 29) return com.shatteredpixel.shatteredpixeldungeon.actors.buffs.RiftEmpowered.rotation( depth );
 		if (depth >= 26) depth = Math.min( 24, depth - 5 );
 		//모드: 갈림길 루트 '놀 제국'의 광산 (박쥐→척후병, 거미→투척병, DM-200→고철 갑주 놀 자리)
 		if (depth >= 11 && depth <= 15 && com.shatteredpixel.shatteredpixeldungeon.levels.GnollEmpire.active()){

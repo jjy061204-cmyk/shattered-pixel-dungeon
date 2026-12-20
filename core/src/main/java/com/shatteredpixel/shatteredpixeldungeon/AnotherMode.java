@@ -52,6 +52,11 @@ public class AnotherMode {
 		return Messages.get( AnotherMode.class, cls.name().toLowerCase() + "_title" );
 	}
 
+	//영웅 정보 창의 긴 설명 (문단은 빈 줄로 나눔)
+	public static String desc( HeroClass cls ){
+		return Messages.get( AnotherMode.class, cls.name().toLowerCase() + "_desc" );
+	}
+
 	public static String shortDesc( HeroClass cls ){
 		return Messages.get( AnotherMode.class, cls.name().toLowerCase() + "_short" );
 	}

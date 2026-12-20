@@ -177,11 +177,15 @@ public class WndHeroInfo extends WndTabbed {
 
 		public HeroInfoTab(HeroClass cls){
 			super();
-			title = PixelScene.renderTextBlock(Messages.titleCase(cls.title()), 9);
+			//모드: 어나더 캐릭터를 골랐으면 어나더의 이름·설명 (마스터)
+			boolean another = com.shatteredpixel.shatteredpixeldungeon.AnotherMode.supported( cls )
+					&& com.shatteredpixel.shatteredpixeldungeon.AnotherMode.drawAnother( cls );
+			title = PixelScene.renderTextBlock(Messages.titleCase(another
+					? com.shatteredpixel.shatteredpixeldungeon.AnotherMode.title( cls ) : cls.title()), 9);
 			title.hardlight(TITLE_COLOR);
 			add(title);
 
-			String[] desc_entries = cls.desc().split("\n\n");
+			String[] desc_entries = (another ? com.shatteredpixel.shatteredpixeldungeon.AnotherMode.desc( cls ) : cls.desc()).split("\n\n");
 
 			info = new RenderedTextBlock[desc_entries.length];
 
@@ -210,6 +214,14 @@ public class WndHeroInfo extends WndTabbed {
 							new ItemSprite(ItemSpriteSheet.SCROLL_ISAZ)};
 					break;
 				case GAMBLER:
+					if (another){
+						icons = new Image[]{ new ItemSprite(ItemSpriteSheet.GEAR_CASE_M),
+								new ItemSprite(ItemSpriteSheet.HOUSE_OF_FORTUNE),
+								new ItemSprite(ItemSpriteSheet.BROKEN_DECK),
+								Icons.TALENT.get(),
+								new ItemSprite(ItemSpriteSheet.SCROLL_ISAZ)};
+						break;
+					}
 					icons = new Image[]{ new ItemSprite(ItemSpriteSheet.GAMBLER_DECK),
 							new ItemSprite(ItemSpriteSheet.TAROT_CARD),
 							Icons.TALENT.get(),

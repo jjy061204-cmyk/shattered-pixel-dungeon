@@ -103,6 +103,10 @@ public class AscensionChallenge extends Buff {
 	}
 
 	public static float statModifier(Char ch){
+		//모드: 깨어진 이차원(26~29층)의 적은 층마다 정한 배율 (RiftEmpowered)
+		float rift = RiftEmpowered.modifier( ch );
+		if (rift > 0) return rift;
+
 		if (Dungeon.hero == null || Dungeon.hero.buff(AscensionChallenge.class) == null){
 			return 1;
 		}
@@ -121,6 +125,19 @@ public class AscensionChallenge extends Buff {
 			}
 		}
 
+		return 1;
+	}
+
+	//모드: 몹 종류별 기본 배율 (승천 도전과 같은 표, 없으면 1)
+	public static float baseModifier( Char ch ){
+		if (ch instanceof Ratmogrify.TransmogRat){
+			ch = ((Ratmogrify.TransmogRat) ch).getOriginal();
+		}
+		for (Class<?extends Mob> cls : modifiers.keySet()){
+			if (cls.isAssignableFrom(ch.getClass())){
+				return modifiers.get(cls);
+			}
+		}
 		return 1;
 	}
 
