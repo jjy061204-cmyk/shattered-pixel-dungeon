@@ -27,7 +27,7 @@ public class DragonFireball extends Group {
 	private float t = 0;
 	private boolean landed = false;
 	private final Emitter trail, core;
-	private final DragonFlameTongue[] ring = new DragonFlameTongue[3];
+	private final Emitter smoke;
 
 	private DragonFireball( PointF from, int target, float delay ){
 		int w = Dungeon.level.width();
@@ -44,11 +44,9 @@ public class DragonFireball extends Group {
 		core = new Emitter();
 		core.autoKill = false;
 		add( core );
-		for (int i = 0; i < ring.length; i++){
-			ring[i] = new DragonFlameTongue();
-			ring[i].visible = false;
-			add( ring[i] );
-		}
+		smoke = new Emitter();
+		smoke.autoKill = false;
+		addToBack( smoke );
 		visible = delay <= 0;
 	}
 
@@ -76,20 +74,17 @@ public class DragonFireball extends Group {
 		if (!landed){
 			trail.pos( x - 3, y - 3, 6, 6 );
 			core.pos( x - 2, y - 2, 4, 4 );
-			if (!trail.on) trail.pour( DragonFlameParticle.FACTORY, 0.012f );
-			if (!core.on) core.pour( DragonFlameParticle.SPARK, 0.04f );
-			for (int i = 0; i < ring.length; i++){
-				DragonFlameTongue r = ring[i];
-				if (!r.alive || !r.visible) r.reset( x, y + 6, 0, 0.9f );
-				r.x = x - DragonFlameTongue.W / 2f + (i - 1) * 3;
-				r.y = y - DragonFlameTongue.H + 8;
-			}
+			smoke.pos( x - 2, y - 2, 4, 4 );
+			//불덩이: 흰빛 심지를 금·주황 불꽃이 감싸고, 뒤로 불똥과 검붉은 연기 꼬리
+			if (!trail.on) trail.pour( DragonFlameParticle.FACTORY, 0.01f );
+			if (!core.on) core.pour( DragonFlameParticle.SPARK, 0.03f );
+			if (!smoke.on) smoke.pour( DragonFlameParticle.SMOKE, 0.05f );
 		}
 		if (p >= 1f && !landed){
 			landed = true;
 			trail.on = false;
 			core.on = false;
-			for (DragonFlameTongue r : ring) r.kill();
+			smoke.on = false;
 			DragonFlameBurst.show( target, 5, 6, 1.15f, 0 );
 		}
 		if (landed && t > dur + 0.9f) killAndErase();

@@ -371,7 +371,7 @@ public class RedDragonSprite extends MobSprite {
 
 	// ── 동작 ──
 
-	private static final int P_BITE = 1, P_TONGUE = 2, P_CLAW = 3, P_WING = 4, P_TAIL = 5, P_MOVE = 6, P_FIRE = 8, P_SLAM = 10, P_REACH = 11;
+	private static final int P_BITE = 1, P_TONGUE = 2, P_CLAW = 3, P_WING = 4, P_TAIL = 5, P_MOVE = 6, P_FIRE = 8, P_SLAM = 10, P_REACH = 11, P_DIVE = 12;
 
 	public void windup( int type ){
 		switch (type){
@@ -445,6 +445,69 @@ public class RedDragonSprite extends MobSprite {
 	//2턴 예고 동안 자세를 유지
 	public void hold( int type ){
 		if (type == P_SLAM && curAnim != rearHold) play( rearHold );
+		if (type == P_DIVE && curAnim != fly) play( fly );
+	}
+
+	// ── 강습 (12-20 밤) ──
+	//날개를 크게 쳐 날아올라 떠 있음 (2턴 예고 동안): 발치에 먼지·바람, 몸이 위로 뜸
+	public void soar(){
+		play( fly );
+		if (ch == null || parent == null) return;
+		PointF up = worldToCamera( ch.pos );
+		up.y -= 28;
+		motion = new com.watabou.noosa.tweeners.PosTweener( this, up, 0.45f );
+		motion.listener = this;
+		parent.add( motion );
+		isMoving = true;
+		if (visible){
+			PixelScene.shake( 1.5f, 0.35f );
+			com.watabou.noosa.audio.Sample.INSTANCE.play( Assets.Sounds.PUFF, 1f, 0.5f );
+			int w = Dungeon.level.width();
+			for (int dx = -2; dx <= 2; dx++){
+				int c = ch.pos + dx + 2 * w;
+				if (c >= 0 && c < Dungeon.level.length()) CellEmitter.get( c ).burst( Speck.factory( Speck.DUST ), 4 );
+			}
+		}
+	}
+
+	//낮게 활공해 내리꽂음: 떠 있던 자리에서 낮은 호를 그리며 빠르게 날아가 쿵
+	public void dive( int from, final int to, final int facing ){
+		play( fly );
+		if (parent == null){
+			flipHorizontal = facing < 0;
+			place( to );
+			idle();
+			return;
+		}
+		flipHorizontal = facing < 0;
+		jump( from, to, 10, 0.3f, new Callback() {
+			@Override
+			public void call() {
+				flipHorizontal = facing < 0;
+				place( to );
+				play( slamA );
+				if (visible){
+					PixelScene.shake( 5, 0.6f );
+					int w = Dungeon.level.width();
+					for (int dy = -2; dy <= 2; dy++) for (int dx = -2; dx <= 2; dx++){
+						if (Math.abs( dx ) < 2 && Math.abs( dy ) < 2) continue;
+						int c = to + dx + dy * w;
+						if (c >= 0 && c < Dungeon.level.length()) CellEmitter.get( c ).burst( Speck.factory( Speck.DUST ), 3 );
+					}
+				}
+			}
+		} );
+	}
+
+	//강습이 취소됨: 제자리로 내려앉음
+	public void settle(){
+		if (ch == null) return;
+		if (parent == null){ place( ch.pos ); idle(); return; }
+		motion = new com.watabou.noosa.tweeners.PosTweener( this, worldToCamera( ch.pos ), 0.3f );
+		motion.listener = this;
+		parent.add( motion );
+		isMoving = true;
+		play( slamA );
 	}
 
 	//한 칸 걷기: 큰 몸이 천천히 내딛음

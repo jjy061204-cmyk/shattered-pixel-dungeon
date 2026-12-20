@@ -69,6 +69,15 @@ public class DragonBreathJet extends Emitter {
 			float d = Math.max( 1f, (float) Math.hypot( dx, dy ) );
 			float sp = SPEED * Random.Float( 0.85f, 1.15f );
 			((DragonFlameParticle) emitter.recycle( DragonFlameParticle.class )).resetJet( x, y, dx / d * sp, dy / d * sp, d / sp * 1.15f );
+			//불줄기 둘레로 튀는 불똥과 피어오르는 검붉은 연기 (원작식 네모 입자)
+			if (Random.Int( 3 ) == 0){
+				float k = Random.Float( 0.2f, 0.9f );
+				((DragonFlameParticle) emitter.recycle( DragonFlameParticle.class )).resetSpark( x + dx * k, y + dy * k );
+			}
+			if (Random.Int( 7 ) == 0){
+				float k = Random.Float( 0.4f, 1f );
+				((DragonFlameParticle) emitter.recycle( DragonFlameParticle.class )).resetSmoke( x + dx * k, y + dy * k - 4 );
+			}
 		}
 		@Override
 		public boolean lightMode() {

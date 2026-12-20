@@ -12,7 +12,6 @@
 package com.shatteredpixel.shatteredpixeldungeon.actors.blobs;
 
 import com.shatteredpixel.shatteredpixeldungeon.effects.BlobEmitter;
-import com.shatteredpixel.shatteredpixeldungeon.effects.DragonFlameTongue;
 import com.shatteredpixel.shatteredpixeldungeon.effects.particles.DragonFlameParticle;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.watabou.noosa.particles.Emitter;
@@ -20,23 +19,23 @@ import com.watabou.utils.Random;
 
 public class DragonFlame extends Fire {
 
+	//원작 불 칸처럼 칸 전체에서 네모 불꽃이 촘촘히 피어오름 (12-20 밤: 손그림 불길 혀를 빼고 원작식으로)
+	//  + 가끔 튀는 불똥과 검붉은 연기 한 줄기
 	@Override
 	public void use( BlobEmitter emitter ) {
 		this.emitter = emitter;
-		//불길 혀 밑동이 칸 아래쪽에 오게
-		emitter.bound.set( 0.08f, 0.55f, 0.92f, 1.0f );
-		emitter.pour( FACTORY, 0.07f );
+		emitter.pour( FACTORY, 0.03f );
 	}
 
 	public static final Emitter.Factory FACTORY = new Emitter.Factory() {
 		@Override
 		public void emit( Emitter emitter, int index, float x, float y ) {
-			if (Random.Int( 5 ) < 3){
-				((DragonFlameTongue) emitter.recycle( DragonFlameTongue.class )).reset( x, y + 1, 0, Random.Float( 0.8f, 1.15f ) );
-			}
-			((DragonFlameParticle) emitter.recycle( DragonFlameParticle.class )).reset( x, y - 5 );
-			if (Random.Int( 4 ) == 0){
-				((DragonFlameParticle) emitter.recycle( DragonFlameParticle.class )).resetSpark( x, y - 8 );
+			((DragonFlameParticle) emitter.recycle( DragonFlameParticle.class )).resetTile( x, y );
+			int r = Random.Int( 12 );
+			if (r < 2){
+				((DragonFlameParticle) emitter.recycle( DragonFlameParticle.class )).resetSpark( x, y - 3 );
+			} else if (r == 2){
+				((DragonFlameParticle) emitter.recycle( DragonFlameParticle.class )).resetSmoke( x, y - 6 );
 			}
 		}
 		@Override

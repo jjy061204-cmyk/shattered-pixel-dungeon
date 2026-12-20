@@ -40,6 +40,9 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Bleeding;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Burning;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Charm;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Corrosion;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Weakness;
+import com.watabou.utils.Reflection;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Corruption;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Dread;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.FlavourBuff;
@@ -255,20 +258,76 @@ public class RedDragon extends Mob {
 
 	//날아가 있는 동안만 맞지 않음 (날개가 찢겨 땅에서 숨을 들이마실 때는 맞음)
 	private boolean airborne(){
-		return bStage > 0 && !grounded;
+		return (bStage > 0 && !grounded) || diving;
 	}
 
 	@Override
 	public boolean isInvulnerable( Class effect ) {
+		//가운데 본체 칸은 둘레 부위에 둘러싸여 닿을 수 없으므로, 동료(몹)는 본체 대신 부위 칸을 노리게 함
+		//(원작 동료 AI는 한 번 고른 적을 닿지 못해도 계속 노림 — 거울상이 가만히 서 있던 까닭)
+		if (!viaPart && effect != null && Mob.class.isAssignableFrom( effect )) return true;
+		return bodyInvulnerable( effect );
+	}
+
+	public boolean bodyInvulnerable( Class effect ){
 		return airborne() || super.isInvulnerable( effect );
 	}
+
+	private boolean viaPart = false;
 
 	//모든 속성 피해 30% 덜 받음 (정령 속성·에테르 — ElementalDamage.hit 이 Char.damage 를 거치며 여기서 줄어듦)
 	@Override
 	public float resist( Class effect ) {
 		float r = super.resist( effect );
 		if (effect != null && ElementalDamage.class.isAssignableFrom( effect )) r *= 0.7f;
+		//해로운 상태(지속 시간·지속 피해)는 70% 줄어든 30%만 (부식은 그대로)
+		if (effect != null && negativeBuff( effect )) r *= DEBUFF_MULT;
 		return r;
+	}
+
+	public static final float DEBUFF_MULT = 0.3f;
+	private static final java.util.HashMap<Class, Boolean> NEG = new java.util.HashMap<>();
+
+	//해로운 상태 버프인지 (부식은 빼고). 버프 종류마다 한 번만 만들어 봄
+	public static boolean negativeBuff( Class effect ){
+		if (!Buff.class.isAssignableFrom( effect ) || effect == Corrosion.class) return false;
+		Boolean b = NEG.get( effect );
+		if (b == null){
+			try {
+				Buff inst = (Buff) Reflection.newInstance( effect );
+				b = inst != null && inst.type == Buff.buffType.NEGATIVE;
+			} catch (Exception e){
+				b = false;
+			}
+			NEG.put( effect, b );
+		}
+		return b;
+	}
+
+	//움직이지 않는 몸이라 원작에선 어지러움에 면역이지만, 고룡은 비틀거림으로 받음
+	@Override
+	public boolean isImmune( Class effect ) {
+		if (effect == Vertigo.class) return false;
+		return super.isImmune( effect );
+	}
+
+	//잠(마법 수면·수면)은 마비 3턴으로 바꿔 받음 (잠든 채 깨지 않는 일이 없게)
+	@Override
+	public synchronized boolean add( Buff buff ) {
+		if (buff instanceof MagicalSleep || buff instanceof Sleep){
+			if (awake && isAlive()) Buff.prolong( this, Paralysis.class, 10f );
+			return false;
+		}
+		return super.add( buff );
+	}
+
+	//매혹·공포의 대상은 노리지 않음
+	private boolean shuns( Char c ){
+		Charm ch = buff( Charm.class );
+		if (ch != null && ch.object == c.id()) return true;
+		Terror t = buff( Terror.class );
+		if (t != null && t.object == c.id()) return true;
+		return false;
 	}
 
 	//원작의 원소 피해 출처 (불·냉기·번개)
@@ -363,7 +422,12 @@ public class RedDragon extends Mob {
 
 	void damageFromPart( Part p, int dmg, Object src ){
 		int pre = HP;
-		damage( dmg, src );
+		viaPart = true;
+		try {
+			damage( dmg, src );
+		} finally {
+			viaPart = false;
+		}
 		int lost = pre - HP;
 		if (lost <= 0 || !isAlive()) return;
 		int z = partZone( p.ox, p.oy );
@@ -376,9 +440,7 @@ public class RedDragon extends Mob {
 		broken[z] = true;
 		//예고해 둔 공격은 취소하고 2턴 비틀거림 (브레스 중에는 브레스를 이어 감)
 		if (bStage == 0){
-			pend = P_NONE;
-			pendCells = new int[0];
-			pendWait = 0;
+			cancelPending();
 			recover = Math.max( recover, 2 );
 			if (sprite instanceof RedDragonSprite) ((RedDragonSprite) sprite).stagger();
 		}
@@ -484,7 +546,9 @@ public class RedDragon extends Mob {
 	//예고해 둔 공격
 	//P_TONGUE(2)는 예전 저장의 '짧은 불길' 자리를 그대로 씀
 	private static final int P_NONE = 0, P_BITE = 1, P_TONGUE = 2, P_CLAW = 3, P_WING = 4, P_TAIL = 5,
-			P_MOVE = 6, P_TURN = 7, P_FIRE = 8, P_FLOOD = 9, P_SLAM = 10, P_REACH = 11;
+			P_MOVE = 6, P_TURN = 7, P_FIRE = 8, P_FLOOD = 9, P_SLAM = 10, P_REACH = 11, P_DIVE = 12;
+	private int diveCD = 3;
+	private boolean diving = false;	//강습: 날아올라 떠 있음 (맞지 않음)
 	private int pendWait = 0;       //2턴 예고: 남은 기다림
 	private int slamCD = 4;
 	private boolean grounded = false;	//날개가 찢겨 땅에서 브레스
@@ -532,6 +596,15 @@ public class RedDragon extends Mob {
 
 		if (bStage > 0) return breathAct();
 
+		//마비·빙결(30%만 받음)·비틀거림: 예고해 둔 공격은 취소됨 (예고가 끝난 칸을 치지 않게). 숨결 중에는 받지 않음
+		if (paralysed > 0 || (buff( Vertigo.class ) != null && Random.Int( 3 ) == 0)){
+			cancelPending();
+			if (sprite instanceof RedDragonSprite) ((RedDragonSprite) sprite).stagger();
+			if (paralysed <= 0 && sprite != null && sprite.visible) sprite.showStatus( CharSprite.NEUTRAL, Messages.get( this, "reel" ) );
+			spend( TICK );
+			return true;
+		}
+
 		if (wantBreath){
 			startBreath();
 			return true;
@@ -573,12 +646,12 @@ public class RedDragon extends Mob {
 
 	private Char target(){
 		Char h = Dungeon.hero;
-		if (h != null && h.isAlive() && h.invisible <= 0 && fieldOfView[h.pos]) return h;
+		if (h != null && h.isAlive() && h.invisible <= 0 && fieldOfView[h.pos] && !shuns( h )) return h;
 		Char best = null; int bd = Integer.MAX_VALUE;
 		for (Char c : Actor.chars()){
 			if (c == this || c instanceof Part || !c.isAlive()) continue;
 			if (c.alignment == alignment || c.alignment == Alignment.NEUTRAL) continue;
-			if (c.invisible > 0 || !fieldOfView[c.pos]) continue;
+			if (c.invisible > 0 || !fieldOfView[c.pos] || shuns( c )) continue;
 			int d = Dungeon.level.distance( pos, c.pos );
 			if (d < bd){ bd = d; best = c; }
 		}
@@ -673,6 +746,8 @@ public class RedDragon extends Mob {
 				engaged = false;
 				if (wasEngaged && aimReach( t )){
 					//몰아치다가 적이 몸을 빼면 곧장 쫓아오지 않고 앞발을 뻗어 할퀴려 듦
+				} else if (diveCD <= 0 && dist >= 9 && !broken[BP_WING] && aimDive( t )){
+					//너무 멀어지면 날아올라 영웅 곁으로 빠르게 내리꽂음 (2턴 예고)
 				} else if (slamCD <= 0 && hfx >= 4 && hfx <= 6 && Math.abs( hdy ) <= 2 && aimSlam( t )){
 					//앞에서 조금 떨어져 있으면 몸을 일으켜 두 칸 앞으로 내려찍음
 				} else if (fireCD <= 0 && dist >= 5){
@@ -687,6 +762,7 @@ public class RedDragon extends Mob {
 		}
 		if (slamCD > 0) slamCD--;
 		if (fireCD > 0) fireCD--;
+		if (diveCD > 0) diveCD--;
 		if (spendTurn) spend( TICK );
 	}
 
@@ -908,6 +984,7 @@ public class RedDragon extends Mob {
 		}
 		//뻗어 할퀸 뒤에는 쫓아감 (계속 뻗어 할퀴지 않게)
 		engaged = type != P_REACH && type != P_MOVE && type != P_TURN && type != P_FIRE && type != P_FLOOD;
+		if (type == P_DIVE) combo = 0;
 
 		switch (type){
 			case P_TURN:
@@ -925,6 +1002,9 @@ public class RedDragon extends Mob {
 				return;
 			case P_SLAM:
 				doSlam( cells );
+				return;
+			case P_DIVE:
+				doDive( cells );
 				return;
 		}
 
@@ -1071,6 +1151,7 @@ public class RedDragon extends Mob {
 
 	private int scale( int dmg ){
 		if (phase >= 4) dmg = Math.round( dmg * 1.2f );
+		if (buff( Weakness.class ) != null) dmg = Math.round( dmg * 0.67f );
 		if (stronger()) dmg = Math.round( dmg * 1.15f );
 		return dmg;
 	}
@@ -1242,6 +1323,117 @@ public class RedDragon extends Mob {
 		}
 	}
 
+	// ───── 강습 (12-20 밤) ─────
+	//영웅이 너무 멀어지면 날아올라(2턴 동안 맞지 않음) 영웅 곁에 내리꽂음.
+	//내려앉을 5x5 자리와 그 둘레 한 줄(충격파)을 2턴 예고 — 영웅은 내려앉을 자리 바로 곁(둘레 줄)에 있도록 고르므로
+	//한 칸만 물러나면 피함. 날개가 찢기면 쓰지 않음
+	private boolean aimDive( Char t ){
+		int w = W();
+		int tx = t.pos % w, ty = t.pos / w;
+		int best = -1, bs = Integer.MAX_VALUE;
+		for (int dy = -3; dy <= 3; dy++) for (int dx = -3; dx <= 3; dx++){
+			if (Math.max( Math.abs( dx ), Math.abs( dy ) ) != 3) continue;
+			int L = at( t.pos, -dx, -dy );		//영웅이 몸 둘레 (dx,dy) 자리에 오게
+			if (L == -1 || !fits( L )) continue;
+			boolean blocked = false;
+			for (int ey = -2; ey <= 2 && !blocked; ey++) for (int ex = -2; ex <= 2 && !blocked; ex++){
+				Char ch = Actor.findChar( at( L, ex, ey ) );
+				if (ch != null && ch != this && !(ch instanceof Part) && ch.alignment != Alignment.ALLY) blocked = true;
+			}
+			if (blocked) continue;
+			//영웅이 몸 앞(머리 쪽)에 오고, 지금 자리에서 가까운 곳을 좋게
+			int score = Dungeon.level.distance( L, pos ) * 2 + (Math.abs( dx ) == 3 && Math.abs( dy ) <= 1 ? 0 : 12);
+			if (score < bs){ bs = score; best = L; }
+		}
+		if (best == -1) return false;
+		ArrayList<Integer> cells = new ArrayList<>();
+		for (int dy = -3; dy <= 3; dy++) for (int dx = -3; dx <= 3; dx++){
+			int c = at( best, dx, dy );
+			if (c != -1) cells.add( c );
+		}
+		Char h = Dungeon.hero;
+		if (h != null && cells.contains( h.pos ) && !escapable( h.pos, cells, 2 )) return false;
+		pendStep = best;
+		diving = true;
+		telegraph( P_DIVE, cells, "dive", 2 );
+		diveCD = stronger() ? 7 : 9;
+		if (sprite instanceof RedDragonSprite) ((RedDragonSprite) sprite).soar();
+		if (!diveWarned){
+			diveWarned = true;
+			GLog.w( Messages.get( this, "dive_warn" ) );
+		}
+		return true;
+	}
+
+	private boolean diveWarned = false;
+
+	private void doDive( int[] cells ){
+		int L = pendStep;
+		pendStep = -1;
+		diving = false;
+		recover = 1;	//내려앉고 한 턴 숨을 고름
+		if (L == -1 || !fits( L )){
+			if (sprite instanceof RedDragonSprite) ((RedDragonSprite) sprite).settle();
+			return;
+		}
+		//내려앉을 자리의 캐릭터는 짓밟혀 밀려남 (동료 포함, 밀어낼 곳이 없으면 제자리에 내려앉음)
+		for (int dy = -2; dy <= 2; dy++) for (int dx = -2; dx <= 2; dx++){
+			Char ch = Actor.findChar( at( L, dx, dy ) );
+			if (ch == null || ch == this || ch instanceof Part) continue;
+			if (!shove( ch, L, true, 30, 42 )){
+				if (sprite instanceof RedDragonSprite) ((RedDragonSprite) sprite).settle();
+				return;
+			}
+		}
+		Char h = Dungeon.hero;
+		int from = pos;
+		pos = L;
+		placeParts();
+		if (h != null) facing = h.pos % W() >= cx() ? 1 : -1;
+		if (sprite instanceof RedDragonSprite){
+			((RedDragonSprite) sprite).dive( from, L, facing );
+			((RedDragonSprite) sprite).face( facing );
+		}
+		Sample.INSTANCE.play( Assets.Sounds.BLAST, 1f, 0.55f );
+		Sample.INSTANCE.play( Assets.Sounds.ROCKS, 1f, 0.7f );
+		//둘레 한 줄: 충격파 (피해 + 한 칸 밀림 + 튀는 불길)
+		int w = W();
+		for (int c : cells){
+			if (inBody( c )) continue;
+			float delay = 0.3f + 0.03f * Dungeon.level.distance( c, L );
+			DragonFx.show( DragonFx.SLAM, c, false, false, delay );
+			if (Random.Int( 3 ) == 0) DragonFlameBurst.small( c, delay + 0.05f );
+			Char ch = Actor.findChar( c );
+			if (foe( ch )){
+				ch.damage( phys( ch, 26, 38 ), this );
+				ember( ch );
+				if (ch.isAlive()){
+					int sx = Integer.signum( c % w - L % w ), sy = Integer.signum( c / w - L / w );
+					knockback( ch, sx + sy * w, 1 );
+				}
+				afterHit( ch, "kill" );
+			}
+			if (!Dungeon.level.solid[c] && !Dungeon.level.pit[c] && Dungeon.level.map[c] != Terrain.WATER && Random.Int( 4 ) == 0){
+				GameScene.add( Blob.seed( c, 2, DragonFlame.class ) );
+			}
+		}
+	}
+
+	//예고해 둔 공격을 거둠 (마비·비틀거림)
+	private void cancelPending(){
+		if (pend == P_NONE) return;
+		if (pend == P_DIVE){
+			diving = false;
+			if (sprite instanceof RedDragonSprite) ((RedDragonSprite) sprite).settle();
+		}
+		pend = P_NONE;
+		pendCells = new int[0];
+		pendFire = new int[0];
+		pendStep = -1;
+		pendWait = 0;
+		combo = 0;
+	}
+
 	private void dropFireballs(){
 		final int[] centers = pendFire;
 		pendFire = new int[0];
@@ -1324,6 +1516,10 @@ public class RedDragon extends Mob {
 	private void startBreath(){
 		wantBreath = false;
 		breathsDone++;
+		if (diving){
+			diving = false;
+			if (sprite instanceof RedDragonSprite) ((RedDragonSprite) sprite).settle();
+		}
 		bLeft = breathsDone >= 3 ? 2 : 1;
 		pend = P_NONE;
 		pendCells = new int[0];
@@ -1680,17 +1876,9 @@ public class RedDragon extends Mob {
 
 	// ───── 면역 ─────
 
+	//12-20 밤: 해로운 상태를 받되 30%만 (resist). 아군 만들기·타락만 면역, 불길은 제 불 속에 서 있는 불의 용이라 면역(FIERY)
 	{
 		immunities.add( AllyBuff.class );
-		immunities.add( Charm.class );
-		immunities.add( Terror.class );
-		immunities.add( Dread.class );
-		immunities.add( Amok.class );
-		immunities.add( Sleep.class );
-		immunities.add( MagicalSleep.class );
-		immunities.add( Paralysis.class );
-		immunities.add( Frost.class );
-		immunities.add( Vertigo.class );
 		immunities.add( Corruption.class );
 		immunities.add( Burning.class );
 	}
@@ -1779,6 +1967,9 @@ public class RedDragon extends Mob {
 		bundle.put( RESTING, resting );
 		bundle.put( REST_WARNED, restWarned );
 		bundle.put( ENGAGED, engaged );
+		bundle.put( "dive_cd", diveCD );
+		bundle.put( "diving", diving );
+		bundle.put( "dive_warned", diveWarned );
 	}
 
 	@Override
@@ -1829,6 +2020,10 @@ public class RedDragon extends Mob {
 		resting = bundle.getBoolean( RESTING );
 		restWarned = bundle.getBoolean( REST_WARNED );
 		engaged = bundle.getBoolean( ENGAGED );
+		if (bundle.contains( "dive_cd" )) diveCD = bundle.getInt( "dive_cd" );
+		diving = bundle.getBoolean( "diving" );
+		diveWarned = bundle.getBoolean( "dive_warned" );
+		if (diving && pend != P_DIVE) diving = false;
 		if (awake){
 			BossHealthBar.assignBoss( this );
 			if (HP <= HT / 2) BossHealthBar.bleed( true );
@@ -1856,19 +2051,7 @@ public class RedDragon extends Mob {
 			properties.add( Property.LARGE );
 			properties.add( Property.FIERY );
 			properties.add( Property.IMMOVABLE );
-
-			immunities.add( AllyBuff.class );
-			immunities.add( Charm.class );
-			immunities.add( Terror.class );
-			immunities.add( Dread.class );
-			immunities.add( Amok.class );
-			immunities.add( Sleep.class );
-			immunities.add( MagicalSleep.class );
-			immunities.add( Paralysis.class );
-			immunities.add( Frost.class );
-			immunities.add( Vertigo.class );
-			immunities.add( Corruption.class );
-			immunities.add( Burning.class );
+			//면역·저항은 본체를 따름 (isImmune·resist)
 		}
 
 		public int ox, oy;
@@ -1892,8 +2075,59 @@ public class RedDragon extends Mob {
 			}
 			alignment = c.alignment;
 			HT = c.HT; HP = c.HP;
+			//깨어 있는 동안은 싸우는 상태로 (원작 동료·거울상은 가만히 있는(PASSIVE) 몹을 노리지 않음)
+			state = c.awake() ? HUNTING : PASSIVE;
+			//본체로 옮긴 마비·빙결이 부위 칸에도 남긴 표시는 지움 (attachTo 가 넘겨받은 칸에도 셈을 올림)
+			paralysed = 0;
+			//부위에 걸린 해로운 상태는 본체로 옮김 (예전 저장 등)
+			for (Buff b : buffs()){
+				if (b.type == Buff.buffType.NEGATIVE) moveToCore( b, c );
+			}
 			spend( TICK );
 			return true;
+		}
+
+		//부위 칸에 거는 해로운 상태는 본체에 걸림: 같은 종류가 이미 있으면 그것을 돌려줘서(Buff.affect·prolong) 늘어나게
+		@Override
+		public synchronized <T extends Buff> T buff( Class<T> c ) {
+			RedDragon core = core();
+			if (core != null){
+				T b = core.buff( c );
+				if (b != null && b.type == Buff.buffType.NEGATIVE) return b;
+			}
+			return super.buff( c );
+		}
+
+		@Override
+		public synchronized boolean add( Buff buff ) {
+			RedDragon c = core();
+			if (c != null && !gone && buff.type == Buff.buffType.NEGATIVE){
+				//본체에 붙임 (붙인 버프의 target 은 본체가 됨, 뒤이은 spend 도 본체의 것에)
+				return buff.attachTo( c );
+			}
+			return super.add( buff );
+		}
+
+		private void moveToCore( Buff b, RedDragon c ){
+			com.watabou.utils.Bundle bd = new com.watabou.utils.Bundle();
+			b.storeInBundle( bd );
+			Class<? extends Buff> cls = b.getClass();
+			b.detach();
+			if (c.buff( cls ) != null) return;
+			Buff nb = Reflection.newInstance( cls );
+			if (nb != null && nb.attachTo( c )) nb.restoreFromBundle( bd );
+		}
+
+		@Override
+		public boolean isImmune( Class effect ) {
+			RedDragon c = core();
+			return c != null ? c.isImmune( effect ) : super.isImmune( effect );
+		}
+
+		@Override
+		public float resist( Class effect ) {
+			RedDragon c = core();
+			return c != null ? c.resist( effect ) : super.resist( effect );
 		}
 
 		@Override
@@ -1919,7 +2153,7 @@ public class RedDragon extends Mob {
 		@Override
 		public boolean isInvulnerable( Class effect ) {
 			RedDragon c = core();
-			return c != null ? c.isInvulnerable( effect ) : super.isInvulnerable( effect );
+			return c != null ? c.bodyInvulnerable( effect ) : super.isInvulnerable( effect );
 		}
 
 		@Override

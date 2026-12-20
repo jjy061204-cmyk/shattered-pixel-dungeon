@@ -64,12 +64,10 @@ public class DragonFlameBurst extends Group {
 		t += Game.elapsed;
 		if (!fired && t >= delay){
 			fired = true;
-			for (int i = 0; i < tongues; i++){
-				DragonFlameTongue tg = (DragonFlameTongue) recycle( DragonFlameTongue.class );
-				tg.reset( cx + Random.Float( -6, 6 ), cy + Random.Float( -2, 3 ), i * Random.Float( 0.03f, 0.07f ),
-						scl * Random.Float( 0.85f, 1.25f ) );
-			}
-			glow.burst( DragonFlameParticle.FACTORY, 3 + tongues );
+			//원작식 네모 불꽃이 터져 퍼지고(가닥 수만큼 크게), 한가운데 흰빛 섬광, 위로 연기
+			glow.burst( DragonFlameParticle.BURST, Math.round( (4 + tongues * 4) * scl ) );
+			glow.burst( DragonFlameParticle.TILE, 2 + tongues * 2 );
+			if (tongues >= 3) glow.burst( DragonFlameParticle.SMOKE, tongues - 1 );
 			if (sparks > 0){
 				Emitter sp = new Emitter();
 				sp.pos( cx - 4, cy - 8, 8, 6 );
