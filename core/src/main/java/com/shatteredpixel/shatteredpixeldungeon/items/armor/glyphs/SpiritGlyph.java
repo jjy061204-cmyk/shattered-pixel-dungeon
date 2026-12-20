@@ -119,15 +119,29 @@ public class SpiritGlyph extends Armor.Glyph {
 					CellEmitter.bottom( attacker.pos ).burst( LeafParticle.GENERAL, 10 );
 				}
 				return damage;
-			case FIRE: case FLAME:   //불·화염: 때린 적을 불꽃으로 되받아치고 불태움
+			case FIRE:      //불: 때린 적을 불꽃으로 되받아치고 불태움
 				if (adjacent){
-					boolean strong = s == ForestWand.Spirit.FLAME;
-					if (attacker.sprite != null) attacker.sprite.centerEmitter().burst( FlameParticle.FACTORY, strong ? 14 : 10 );
+					if (attacker.sprite != null) attacker.sprite.centerEmitter().burst( FlameParticle.FACTORY, 10 );
 					ForestWand.fx( defender, s, "g_fire" );
-					ForestWand.elemHit( s, attacker, (strong ? 0.75f : 0.4f)*pow );
-					if (attacker.isAlive()) Buff.affect( attacker, Burning.class ).reignite( attacker, strong ? 8f : 4f );
+					ForestWand.elemHit( s, attacker, 0.4f*pow );
+					if (attacker.isAlive()) Buff.affect( attacker, Burning.class ).reignite( attacker, 4f );
 				}
 				return damage;
+			case FLAME: {   //화염: 몸에서 불꽃이 터져 둘레의 적을 모두 태움. 쓰는 이 몸의 불은 꺼짐
+				Buff.detach( defender, Burning.class );
+				ForestWand.fx( defender, s, "g_flame" );
+				Sample.INSTANCE.play( Assets.Sounds.BURNING );
+				for (int n : com.watabou.utils.PathFinder.NEIGHBOURS8){
+					int c = defender.pos + n;
+					if (!Dungeon.level.solid[c]) CellEmitter.get( c ).burst( FlameParticle.FACTORY, 6 );
+					Char other = com.shatteredpixel.shatteredpixeldungeon.actors.Actor.findChar( c );
+					if (hostile( defender, other )){
+						ForestWand.elemHit( s, other, (other == attacker ? 0.6f : 0.4f)*pow );
+						if (other.isAlive()) Buff.affect( other, Burning.class ).reignite( other, 5f );
+					}
+				}
+				return damage;
+			}
 			case EARTH:     //땅: 피해를 1/3 줄이고, 붙어 있는 적의 발을 흙으로 묶음
 				CellEmitter.bottom( defender.pos ).burst( EarthParticle.FACTORY, 8 );
 				ForestWand.fx( defender, s, "g_earth" );
@@ -174,10 +188,14 @@ public class SpiritGlyph extends Armor.Glyph {
 					ForestWand.elemHit( s, attacker, (0.3f)*pow );
 				}
 				return damage;
-			case GOLD:      //황금: 금빛 장막이 피해를 1/4 막고, 붙어 있는 적은 금빛에 눈이 부심
+			case GOLD:      //황금: 금빛 장막이 피해를 1/4 막고, 때린 적을 금빛으로 물들임 (그동안 쓰러지면 금화)
 				if (defender.sprite != null) defender.sprite.centerEmitter().burst( Speck.factory( Speck.YELLOW_LIGHT ), 8 );
 				ForestWand.fx( defender, s, "g_gold" );
-				if (adjacent) Buff.prolong( attacker, Blindness.class, 2f*pow );
+				if (attacker != null && attacker.isAlive() && attacker instanceof com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob
+						&& attacker.alignment == Char.Alignment.ENEMY){
+					Buff.prolong( attacker, ForestWand.Gilded.class, 5f );
+					if (attacker.sprite != null) attacker.sprite.centerEmitter().burst( Speck.factory( Speck.COIN ), 4 );
+				}
 				return damage - damage/4;
 			case DARK:      //어둠: 붙어 있는 적의 눈을 가리고, 그림자에 몸을 숨김
 				if (defender.sprite != null) defender.sprite.centerEmitter().burst( ShadowParticle.UP, 10 );
@@ -216,21 +234,66 @@ public class SpiritGlyph extends Armor.Glyph {
 					ForestWand.elemHit( s, attacker, 0.3f*pow );
 				}
 				return damage - damage/4;
-			//상급 정령: 바탕 원소의 보호 능력을 훨씬 강하게
-			case UNDINE:
+			//운디네 '물의 장막': 피해를 1/3 막고 남은 피해의 1/4만큼 회복, 몸의 불을 끄고 둘레를 물바다로, 붙어 있는 적을 모두 물살로 밀어냄
+			case UNDINE: {
 				ForestWand.fx( defender, s, "g_undine" );
-				return defend( ForestWand.Spirit.WATER, attacker, defender, damage, level, pow*1.6f );
+				Buff.detach( defender, Burning.class );
+				Sample.INSTANCE.play( Assets.Sounds.WATER, 1f, 0.85f );
+				int taken = damage - damage/3;
+				int heal = Math.min( Math.max( 1, Math.round( taken/4f*pow ) ), defender.HT - defender.HP );
+				if (heal > 0){
+					defender.HP += heal;
+					if (defender.sprite != null){
+						defender.sprite.emitter().burst( Speck.factory( Speck.HEALING ), 3 );
+						defender.sprite.showStatusWithIcon( CharSprite.POSITIVE, Integer.toString( heal ), FloatingText.HEALING );
+					}
+				}
+				for (int n : com.watabou.utils.PathFinder.NEIGHBOURS9){
+					int c = defender.pos + n;
+					if (Dungeon.level.solid[c]) continue;
+					Dungeon.level.setCellToWater( false, c );
+					CellEmitter.get( c ).burst( FlowParticle.FACTORY, 4 );
+				}
+				for (int n : com.watabou.utils.PathFinder.NEIGHBOURS8){
+					Char other = com.shatteredpixel.shatteredpixeldungeon.actors.Actor.findChar( defender.pos + n );
+					if (hostile( defender, other )){
+						ForestWand.elemHit( ForestWand.Spirit.WATER, other, 0.5f*pow );
+						if (other.isAlive()) ForestWand.knockAway( defender, other, 1, false );
+					}
+				}
+				return taken;
+			}
+			//샐러맨더 '불꽃 갑주': 몇 턴 동안 몸이 불꽃에 휩싸여 불에 타지 않고, 매 턴 붙어 있는 적을 태움
 			case SALAMANDER:
 				ForestWand.fx( defender, s, "g_salamander" );
-				return defend( ForestWand.Spirit.FLAME, attacker, defender, damage, level, pow*1.4f );
+				Sample.INSTANCE.play( Assets.Sounds.BURNING, 1f, 0.8f );
+				Buff.detach( defender, Burning.class );
+				Buff.affect( defender, SalamanderMantle.class ).set( 4, pow );
+				if (defender.sprite != null) defender.sprite.centerEmitter().burst( FlameParticle.FACTORY, 16 );
+				return damage;
+			//노움 '돌 요새': 바위 껍질이 피해를 절반 막고, 몇 턴 동안 단단한 돌가죽(나무껍질처럼 방어)을 두르며, 붙어 있는 적의 발을 묶음
 			case GNOME:
 				ForestWand.fx( defender, s, "g_gnome" );
-				return defend( ForestWand.Spirit.ROCK, attacker, defender,
-						defend( ForestWand.Spirit.EARTH, attacker, defender, damage, level, pow ), level, pow*1.3f );
+				CellEmitter.bottom( defender.pos ).burst( EarthParticle.FACTORY, 14 );
+				if (defender.sprite != null) defender.sprite.centerEmitter().burst( EarthParticle.SMALL, 10 );
+				Sample.INSTANCE.play( Assets.Sounds.ROCKS, 0.8f, 0.9f );
+				Buff.affect( defender, Barkskin.class ).set( Math.round( (3 + level)*pow ), 2 );
+				if (adjacent) Buff.prolong( attacker, Cripple.class, 3f );
+				return damage/2;
+			//실피드 '바람의 가호': 바람이 공격을 흘려 피해를 절반 막고, 둘레의 적을 모두 밀쳐 내며 크게 빨라짐
 			case SYLPH:
 				ForestWand.fx( defender, s, "g_sylph" );
-				Buff.prolong( defender, Haste.class, 5f );
-				return defend( ForestWand.Spirit.WIND, attacker, defender, damage, level, pow*1.5f );
+				CellEmitter.get( defender.pos ).burst( Speck.factory( Speck.JET ), 8 );
+				if (defender.sprite != null) defender.sprite.centerEmitter().burst( WindParticle.FACTORY, 14 );
+				for (int n : com.watabou.utils.PathFinder.NEIGHBOURS8){
+					Char other = com.shatteredpixel.shatteredpixeldungeon.actors.Actor.findChar( defender.pos + n );
+					if (hostile( defender, other )){
+						if (other.sprite != null) other.sprite.centerEmitter().burst( WindParticle.FACTORY, 6 );
+						ForestWand.knockAway( defender, other, 2, true );
+					}
+				}
+				Buff.prolong( defender, Haste.class, 3f );
+				return damage/2;
 			case CHAOS: default:
 				ForestWand.Spirit[] pool = { ForestWand.Spirit.WATER, ForestWand.Spirit.WIND, ForestWand.Spirit.NATURE,
 						ForestWand.Spirit.FIRE, ForestWand.Spirit.EARTH, ForestWand.Spirit.ROCK,
@@ -239,6 +302,68 @@ public class SpiritGlyph extends Armor.Glyph {
 				ForestWand.fx( defender, s, "chaos" );
 				return defend( Random.element( pool ), attacker, defender, damage, level, pow );
 		}
+	}
+
+	private static boolean hostile( Char me, Char other ){
+		return other != null && other != me && other.isAlive() && other.alignment != me.alignment
+				&& !Char.hasProp( other, Char.Property.OBJECT )
+				&& !(other instanceof com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.NPC);
+	}
+
+	//샐러맨더의 불꽃 갑주: 불에 타지 않고, 매 턴 붙어 있는 적에게 불꽃을 옮김
+	public static class SalamanderMantle extends Buff {
+		{
+			type = buffType.POSITIVE;
+			announced = true;
+			immunities.add( Burning.class );
+		}
+		public float pow = 1f;
+		public int left = 0;
+		private com.watabou.noosa.particles.Emitter fire;
+
+		public void set( int turns, float p ){
+			left = Math.max( left, turns );
+			pow = Math.max( pow, p );
+		}
+
+		@Override
+		public boolean act() {
+			if (target.isAlive()){
+				for (int n : com.watabou.utils.PathFinder.NEIGHBOURS8){
+					Char other = com.shatteredpixel.shatteredpixeldungeon.actors.Actor.findChar( target.pos + n );
+					if (hostile( target, other )){
+						ForestWand.elemHit( ForestWand.Spirit.FIRE, other, 0.3f*pow );
+						if (other.isAlive()) Buff.affect( other, Burning.class ).reignite( other, 3f );
+					}
+				}
+			}
+			left--;
+			if (left <= 0) detach();
+			else spend( TICK );
+			return true;
+		}
+
+		@Override public int icon() { return com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator.FIRE; }
+		@Override public void tintIcon( com.watabou.noosa.Image icon ) { icon.hardlight( 1f, 0.75f, 0.2f ); }
+		@Override public float iconFadePercent() { return Math.max( 0, (4f - left) / 4f ); }
+		@Override public String iconTextDisplay() { return Integer.toString( left ); }
+		@Override public String desc() { return Messages.get( this, "desc", left ); }
+
+		@Override
+		public void fx( boolean on ) {
+			if (on && target.sprite != null){
+				if (fire == null || fire.parent == null){
+					fire = target.sprite.emitter();
+					if (fire != null) fire.pour( FlameParticle.FACTORY, 0.07f );
+				}
+			} else if (fire != null){
+				fire.on = false;
+				fire = null;
+			}
+		}
+
+		@Override public void storeInBundle( Bundle b ) { super.storeInBundle( b ); b.put( "pow", pow ); b.put( "left", left ); }
+		@Override public void restoreFromBundle( Bundle b ) { super.restoreFromBundle( b ); pow = b.getFloat( "pow" ); left = b.getInt( "left" ); }
 	}
 
 	@Override

@@ -956,6 +956,8 @@ public class Hero extends Char {
 
 		//모드: 엑스칼리버를 들고 있으면 가호 버프
 		com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ExcaliburBlessing.update( this );
+		//모드: 상급·강한 정령이 깃든 장비를 장착하면 둘레에 정령이 맴돌거나 에너지가 피어오름
+		com.shatteredpixel.shatteredpixeldungeon.effects.SpiritAura.refresh( this );
 
 		if (buff(Endure.EndureTracker.class) != null){
 			buff(Endure.EndureTracker.class).endEnduring();

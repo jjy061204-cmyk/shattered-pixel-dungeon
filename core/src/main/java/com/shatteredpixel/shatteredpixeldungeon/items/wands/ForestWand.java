@@ -816,10 +816,63 @@ public class ForestWand extends Weapon {
 		{ type = buffType.NEUTRAL; announced = false; }
 	}
 	public static void onMobDeath( Mob mob ){
+		brandBurst( mob );
 		if (mob.buff( Gilded.class ) == null || Dungeon.level == null) return;
 		int amount = Random.IntRange( 2, 4 + Dungeon.scalingDepth() );
 		Dungeon.level.drop( new Gold( amount ), mob.pos ).sprite.drop();
 		CellEmitter.center( mob.pos ).burst( Speck.factory( Speck.COIN ), 6 );
+	}
+
+	//쓰는 이 → 대상 방향으로, 대상 뒤의 칸들 (벽에서 멈춤)
+	public static ArrayList<Integer> lineBehind( Char from, Char target, int n ){
+		ArrayList<Integer> cells = new ArrayList<>();
+		if (from == null || target == null || from.pos == target.pos) return cells;
+		int w = Dungeon.level.width();
+		int fx = from.pos % w, fy = from.pos / w, tx = target.pos % w, ty = target.pos / w;
+		int dx = Integer.signum( tx - fx ), dy = Integer.signum( ty - fy );
+		int x = tx, y = ty;
+		for (int i = 0; i < n; i++){
+			x += dx; y += dy;
+			if (x < 0 || y < 0 || x >= w || y >= Dungeon.level.height()) break;
+			int c = x + y*w;
+			if (Dungeon.level.solid[c]) break;
+			cells.add( c );
+		}
+		return cells;
+	}
+
+	//샐러맨더의 불꽃 낙인: 낙인이 남은 채 쓰러지면 둘레 1칸의 적에게 불꽃이 터짐 (쓰는 이 편은 다치지 않음)
+	public static class SalamanderBrand extends FlavourBuff {
+		public static final float DURATION = 6f;
+		{ type = buffType.NEGATIVE; announced = false; }
+		public float mul = 1f;
+		@Override public int icon() { return BuffIndicator.FIRE; }
+		@Override public void tintIcon( Image icon ) { icon.hardlight( 1f, 0.45f, 0.15f ); }
+		@Override public float iconFadePercent() { return Math.max( 0, (DURATION - visualcooldown()) / DURATION ); }
+		@Override public String desc() { return Messages.get( this, "desc", dispTurns() ); }
+		@Override public void storeInBundle( Bundle b ) { super.storeInBundle( b ); b.put( "mul", mul ); }
+		@Override public void restoreFromBundle( Bundle b ) { super.restoreFromBundle( b ); mul = b.getFloat( "mul" ); }
+	}
+
+	private static void brandBurst( Mob mob ){
+		SalamanderBrand b = mob.buff( SalamanderBrand.class );
+		if (b == null || Dungeon.level == null) return;
+		float mul = b.mul;
+		b.detach();
+		Sample.INSTANCE.play( Assets.Sounds.BLAST, 0.8f, 1.1f );
+		for (int n : PathFinder.NEIGHBOURS9){
+			int c = mob.pos + n;
+			if (Dungeon.level.solid[c]) continue;
+			CellEmitter.get( c ).burst( FlameParticle.FACTORY, 8 );
+			Char other = Actor.findChar( c );
+			if (other != null && other != mob && other.isAlive() && other.alignment != Char.Alignment.ALLY
+					&& other != Dungeon.hero && !Char.hasProp( other, Char.Property.OBJECT )
+					&& !(other instanceof com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.NPC)){
+				elemHit( Spirit.FLAME, other, mul*0.75f );
+				if (other.isAlive()) Buff.affect( other, Burning.class ).reignite( other, 4f );
+			}
+		}
+		if (mob.sprite != null && mob.sprite.visible) PixelScene.shake( 1, 0.15f );
 	}
 
 	//얼리기는 맞는 순간 피해에 깨지므로, 공격이 끝난 직후에 얼림
@@ -868,7 +921,10 @@ public class ForestWand extends Weapon {
 				Sample.INSTANCE.play( Assets.Sounds.WATER, 0.9f, Random.Float( 0.9f, 1.1f ) );
 				fx( defender, s, "water" );
 				elemHit( s, defender, mul );
-				Dungeon.level.setCellToWater( false, defender.pos );
+				//물살이 휩쓸고 간 자리: 대상 칸과 십자 네 칸에 물이 고임 (번개 정령과 이어짐)
+				int wc = defender.pos;
+				Dungeon.level.setCellToWater( false, wc );
+				for (int n : PathFinder.NEIGHBOURS4) Dungeon.level.setCellToWater( false, wc + n );
 				knockAway( attacker, defender, 1, false );
 				break;
 			}
@@ -1011,42 +1067,88 @@ public class ForestWand extends Weapon {
 				break;
 			}
 
-			//운디네: 물의 힘이 훨씬 거세고, 준 피해의 1/3만큼 쓰는 이를 치유
+			//운디네 '해일': 대상과 그 뒤 일직선 두 칸을 물결이 휩쓸고 지나감 — 맞은 적 모두 밀려나고 지나간 자리는 물바다,
+			//  쓰는 이는 준 피해의 1/4만큼 회복
 			case UNDINE: {
 				fx( defender, s, "undine" );
-				int before = defender.HP;
-				damage = spiritHit( Spirit.WATER, attacker, defender, damage, mul*1.5f );
-				heal( attacker, Math.max( 1, (before - Math.max( 0, defender.HP ))/3 ) );
+				Sample.INSTANCE.play( Assets.Sounds.WATER, 1f, 0.8f );
+				int dealt = 0;
+				ArrayList<Char> swept = new ArrayList<>();
+				for (int c : lineBehind( attacker, defender, 2 )){
+					Splash.at( DungeonTilemap.tileCenterToWorld( c ), 0xFF3FA8FF, 8 );
+					Dungeon.level.setCellToWater( false, c );
+					Char other = Actor.findChar( c );
+					if (foe( attacker, other ) && other != defender) swept.add( other );
+				}
+				Buff.detach( defender, Burning.class );
+				burst( defender, FlowParticle.FACTORY, 16 );
+				Splash.at( defender.sprite != null ? defender.sprite.center() : DungeonTilemap.tileCenterToWorld( defender.pos ), 0xFF3FA8FF, 16 );
+				dealt += elemHit( Spirit.WATER, defender, mul*1.5f );
+				Dungeon.level.setCellToWater( false, defender.pos );
+				for (Char o : swept){
+					dealt += elemHit( Spirit.WATER, o, mul*0.75f );
+					if (o.isAlive()) knockAway( attacker, o, 1, false );
+				}
+				knockAway( attacker, defender, 1, false );
+				heal( attacker, Math.max( 1, dealt/4 ) );
 				break;
 			}
 
-			//샐러맨더: 화염 폭발이 더 거세게 번지고, 타고 있는 적은 불길이 거세짐
-			case SALAMANDER:
+			//샐러맨더 '불꽃 낙인': 거센 화염 피해와 함께 불을 붙이고 낙인을 새김. 낙인이 남은 채 쓰러지면 불꽃이 터져 둘레의 적을 태움
+			case SALAMANDER: {
 				fx( defender, s, "salamander" );
-				if (defender.buff( Burning.class ) != null) elemHit( Spirit.FIRE, defender, mul*0.5f );
-				damage = spiritHit( Spirit.FLAME, attacker, defender, damage, mul*1.25f );
-				break;
-
-			//노움: 바위의 일격과 대지 결속이 한꺼번에
-			case GNOME:
-				fx( defender, s, "gnome" );
-				damage = spiritHit( Spirit.ROCK, attacker, defender, damage, mul );
-				if (defender.isAlive()) damage = spiritHit( Spirit.EARTH, attacker, defender, damage, mul );
-				break;
-
-			//실피드: 거센 돌풍으로 날려 보내고, 둘레의 적도 칼바람에 베임
-			case SYLPH:
-				fx( defender, s, "sylph" );
-				for (int n : PathFinder.NEIGHBOURS8){
-					Char other = Actor.findChar( defender.pos + n );
-					if (foe( attacker, other ) && other != defender){
-						elemHit( Spirit.WIND, other, mul*0.4f );
-						if (other.sprite != null) other.sprite.centerEmitter().burst( WindParticle.FACTORY, 5 );
-					}
+				burst( defender, FlameParticle.FACTORY, 18 );
+				Sample.INSTANCE.play( Assets.Sounds.BURNING, 1f, 0.8f );
+				elemHit( Spirit.FLAME, defender, mul*1.25f );
+				if (defender.isAlive()){
+					Buff.affect( defender, Burning.class ).reignite( defender );
+					SalamanderBrand b = Buff.prolong( defender, SalamanderBrand.class, SalamanderBrand.DURATION );
+					if (b != null) b.mul = Math.max( b.mul, mul );
 				}
-				damage = spiritHit( Spirit.WIND, attacker, defender, damage, mul*1.5f );
+				break;
+			}
+
+			//노움 '대지 붕괴': 발밑에서 바위가 솟구쳐 큰 바위 피해, 2턴 동안 묶고 3턴 동안 껍질을 깨뜨림(취약)
+			case GNOME: {
+				fx( defender, s, "gnome" );
+				CellEmitter.bottom( defender.pos ).burst( EarthParticle.FACTORY, 18 );
+				burst( defender, EarthParticle.SMALL, 12 );
+				for (int n : PathFinder.NEIGHBOURS4){
+					int c = defender.pos + n;
+					if (!Dungeon.level.solid[c]) CellEmitter.bottom( c ).burst( EarthParticle.FACTORY, 4 );
+				}
+				if (defender.sprite != null && defender.sprite.visible) PixelScene.shake( 2, 0.2f );
+				Sample.INSTANCE.play( Assets.Sounds.ROCKS, 1f, 0.8f );
+				damage = Math.round( damage * 1.15f );
+				elemHit( Spirit.ROCK, defender, mul*1.1f );
+				if (defender.isAlive()){
+					if (!defender.flying && !defender.properties().contains( Char.Property.IMMOVABLE )) Buff.prolong( defender, Roots.class, 2f );
+					Buff.prolong( defender, Vulnerable.class, 3f );
+				}
+				break;
+			}
+
+			//실피드 '바람 칼날': 칼날 같은 돌풍이 대상을 꿰뚫고 뒤로 세 칸까지 뻗어 그 줄의 적을 모두 벰. 대상은 멀리 날아가고 쓰는 이는 빨라짐
+			case SYLPH: {
+				fx( defender, s, "sylph" );
+				Sample.INSTANCE.play( Assets.Sounds.BLAST, 0.6f, 1.6f );
+				ArrayList<Char> cut = new ArrayList<>();
+				for (int c : lineBehind( attacker, defender, 3 )){
+					CellEmitter.get( c ).burst( Speck.factory( Speck.JET ), 4 );
+					CellEmitter.center( c ).burst( WindParticle.FACTORY, 6 );
+					Char other = Actor.findChar( c );
+					if (foe( attacker, other ) && other != defender) cut.add( other );
+				}
+				burst( defender, WindParticle.FACTORY, 16 );
+				elemHit( Spirit.WIND, defender, mul*1.25f );
+				for (Char o : cut){
+					elemHit( Spirit.WIND, o, mul*0.75f );
+					if (o.sprite != null) o.sprite.centerEmitter().burst( WindParticle.FACTORY, 6 );
+				}
+				knockAway( attacker, defender, 2, true );
 				if (attacker != null && attacker.isAlive()) Buff.prolong( attacker, Haste.class, 3f );
 				break;
+			}
 
 			//황금: 금빛 파편이 박히고, 금빛에 물든 적은 쓰러질 때 금화를 떨어뜨림
 			case GOLD:
