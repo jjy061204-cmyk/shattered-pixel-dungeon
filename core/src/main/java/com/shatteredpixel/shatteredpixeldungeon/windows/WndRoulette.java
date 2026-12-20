@@ -63,7 +63,7 @@ public class WndRoulette extends Window {
 		this.hero = hero;
 		this.result = result;
 
-		boolean land = PixelScene.landscape() && PixelScene.uiCamera.width >= 230;
+		land = PixelScene.landscape() && PixelScene.uiCamera.width >= 230;
 
 		title = PixelScene.renderTextBlock( Messages.titleCase( Messages.get( this, "title" ) ), 9 );
 		title.hardlight( TITLE_COLOR );
@@ -193,6 +193,8 @@ public class WndRoulette extends Window {
 		}
 	}
 
+	private boolean land;
+
 	private void layoutText(){
 		name.setPos( textX + (textW - name.width()) / 2f, ribbonY + 3 );
 		PixelScene.align( name );
@@ -202,6 +204,17 @@ public class WndRoulette extends Window {
 		effect.maxWidth( (int) textW );
 		effect.setPos( textX + (textW - effect.width()) / 2f, effectY );
 		PixelScene.align( effect );
+		//결과 줄이 많으면(잭팟 다섯 줄) 단추를 아래로 내리고 창을 늘림
+		if (!land && btn != null){
+			float by = Math.max( effectY + 22, effect.bottom() + 5 );
+			if (Math.abs( by - btn.top() ) > 0.5f){
+				btn.setPos( btn.left(), by );
+				resize( width, (int) btn.bottom() + 1 );
+			}
+		} else if (land && btn != null && effect.bottom() + 4 > btn.top()){
+			btn.setPos( btn.left(), effect.bottom() + 4 );
+			resize( width, (int) Math.max( height, btn.bottom() + 1 ) );
+		}
 	}
 
 	private void finish(){
@@ -211,21 +224,17 @@ public class WndRoulette extends Window {
 		pVel -= 120;
 		if (!applied){
 			applied = true;
-			ArrayList<Sector> got = RouletteSpins.apply( hero, result );
+			ArrayList<String> got = RouletteSpins.apply( hero, result );
 			celebrate = result == Sector.JACKPOT ? 3f : 1.6f;
 			name.text( result.title() );
 			name.hardlight( result.color );
 			ribbon.visible = true;
-			if (got.size() > 1){
-				StringBuilder sb = new StringBuilder();
-				for (int i = 0; i < got.size(); i++){
-					if (i > 0) sb.append( "\n" );
-					sb.append( "_" ).append( got.get( i ).title() ).append( "_ " ).append( got.get( i ).effect() );
-				}
-				effect.text( sb.toString() );
-			} else {
-				effect.text( result.effect() );
+			StringBuilder sb = new StringBuilder();
+			for (int i = 0; i < got.size(); i++){
+				if (i > 0) sb.append( "\n" );
+				sb.append( got.get( i ) );
 			}
+			effect.text( sb.toString() );
 			effect.hardlight( 0xF4E8D8 );
 			layoutText();
 			spot.visible = true;
@@ -305,6 +314,8 @@ public class WndRoulette extends Window {
 		//도중에 닫아도 정해진 칸의 버프를 받음
 		if (!applied) finish();
 		super.hide();
+		//혼돈·속임수·기적은 창이 닫힌 뒤에 터짐 (보이게)
+		RouletteSpins.firePending();
 	}
 
 	//빨간 옻칠 + 금테 카지노 단추 (도트 나인패치, 슬롯머신 창도 씀)

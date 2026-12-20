@@ -22,7 +22,7 @@ import com.shatteredpixel.shatteredpixeldungeon.ui.HeroIcon;
 import com.shatteredpixel.shatteredpixeldungeon.windows.WndRoulette;
 import com.watabou.noosa.audio.Sample;
 
-//룰렛판을 돌려 무작위 칸의 전투 버프를 받음 (나쁜 칸 없음, 좁은 잭팟 칸은 버프 셋)
+//룰렛판을 돌려 금화·연금술 에너지·칩·행운 버프를 얻거나 혼돈·속임수·기적 효과를 터뜨림 (좁은 잭팟 칸은 한꺼번에, RouletteSpins)
 //멈출 칸은 쓰는 순간 정해지고, 창에서는 판이 돌다가 그 칸에 멈추는 모습을 보여 줌
 public class FateRoulette extends ArmorAbility {
 

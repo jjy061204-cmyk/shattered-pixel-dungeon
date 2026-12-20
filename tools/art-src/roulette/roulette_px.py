@@ -20,15 +20,15 @@ NORMAL_W = (360.0 - JACK_W) / 7
 def width(i): return JACK_W if i == 7 else NORMAL_W
 def start(i): return i * NORMAL_W
 
-# 칸마다 (어두움, 중간, 밝음, 주머니 띠)
+# 칸마다 (어두움, 중간, 밝음, 주머니 띠) — 12-20 밤 개편: 금화·행운 버프·혼돈·연금술 에너지·속임수·칩·기적·잭팟
 SHADES = [
-    ('#8a1820', '#c82c34', '#e8504c', '#5a0e14'),   # 맹공
-    ('#0e6a76', '#1ea2ae', '#4ccad0', '#084650'),   # 질풍
-    ('#1c3c94', '#3060cc', '#5a8ae8', '#122660'),   # 철벽
-    ('#1c6a28', '#34a044', '#5cc864', '#10461a'),   # 정조준
-    ('#4c1c84', '#7a40be', '#a068dc', '#30105a'),   # 그림자 걸음
-    ('#a04a08', '#e07a14', '#f8a43c', '#6a3006'),   # 급소
-    ('#861c56', '#c83888', '#e860a8', '#5a1038'),   # 흡혈
+    ('#a04a08', '#e07a14', '#f8a43c', '#6a3006'),   # 금화
+    ('#8a1820', '#c82c34', '#e8504c', '#5a0e14'),   # 행운 버프
+    ('#4c1c84', '#7a40be', '#a068dc', '#30105a'),   # 혼돈
+    ('#0e6a76', '#1ea2ae', '#4ccad0', '#084650'),   # 연금술 에너지
+    ('#1c6a28', '#34a044', '#5cc864', '#10461a'),   # 속임수
+    ('#1c3c94', '#3060cc', '#5a8ae8', '#122660'),   # 칩
+    ('#861c56', '#c83888', '#e860a8', '#5a1038'),   # 기적
     ('#a87410', '#e8b428', '#ffe070', '#6a4a08'),   # 잭팟
 ]
 GOLD = hexc('#f0c048'); GOLD_L = hexc('#fff0a0'); GOLD_D = hexc('#a06c14'); INK = hexc('#2a1410')
@@ -36,6 +36,84 @@ WOOD = hexc('#6e2a16'); WOOD_L = hexc('#94401e'); WOOD_D = hexc('#3e160a')
 
 # 11x11 아이콘 (k 외곽선, W 흰색, 그 밖 색)
 ICONS = {
+ 'coin': [
+  "...kkkkk...",
+  "..kYYYYYk..",
+  ".kYWYYYYBk.",
+  "kYWYkkkYYBk",
+  "kYYkYYYkYBk",
+  "kYYkYYYkYBk",
+  "kYYkYYYkYBk",
+  "kYYYkkkYYBk",
+  ".kYYYYYYBk.",
+  "..kBBBBBk..",
+  "...kkkkk...",
+ ],
+ 'wand': [
+  ".......kWk.",
+  "..k.....k..",
+  ".kWk...kk..",
+  "..k...kWWk.",
+  ".....kWWk..",
+  "....kWWk...",
+  "...kBBk....",
+  "..kBBk..k..",
+  ".kBBk..kWk.",
+  "kBBk....k..",
+  "kkk........",
+ ],
+ 'energy': [
+  ".....k.....",
+  "....kWk....",
+  "...kWWWk...",
+  "..kWWEWWk..",
+  ".kWWEWWWWk.",
+  "kWWEWWWWWWk",
+  ".kWWWWWWEk.",
+  "..kWWWWEk..",
+  "...kWWWk...",
+  "....kWk....",
+  ".....k.....",
+ ],
+ 'cards': [
+  ".kkkkkkk...",
+  ".kWWWWWkkk.",
+  ".kWRWWWkWk.",
+  ".kWWRWWkWk.",
+  ".kWRRRWkWk.",
+  ".kRRRRRkWk.",
+  ".kWWRWWkWk.",
+  ".kWWWWWkWk.",
+  ".kWWWWRkWk.",
+  ".kkkkkkkWk.",
+  "...kkkkkkk.",
+ ],
+ 'chip': [
+  "...kkkkk...",
+  "..kWCWCWk..",
+  ".kCWWWWWCk.",
+  "kWWkkkkkWWk",
+  "kCWkCCCkWCk",
+  "kWWkCWCkWWk",
+  "kCWkCCCkWCk",
+  "kWWkkkkkWWk",
+  ".kCWWWWWCk.",
+  "..kWCWCWk..",
+  "...kkkkk...",
+ ],
+ 'sparkle': [
+  "....k......",
+  "...kWk...k.",
+  "...kWk..kWk",
+  "..kWYWk..k.",
+  "kkWYYYWkk..",
+  "kWYYYYYWk..",
+  "kkWYYYWkk..",
+  "..kWYWk....",
+  "...kWk..k..",
+  "...kWk.kWk.",
+  "....k...k..",
+ ],
  'power': [
   ".....k.....",
   "....kWk....",
@@ -139,7 +217,8 @@ ICONS = {
   ".kkk...",
  ],
 }
-ICON_PAL = {'k': INK, 'W': hexc('#fffaf0'), 'Y': hexc('#ffd84a'), 'B': hexc('#8a5a2a'), 'R': hexc('#e0283a'), 'P': hexc('#ffc8dc')}
+ICON_PAL = {'k': INK, 'W': hexc('#fffaf0'), 'Y': hexc('#ffd84a'), 'B': hexc('#8a5a2a'), 'R': hexc('#e0283a'), 'P': hexc('#ffc8dc'),
+            'C': hexc('#3060cc'), 'E': hexc('#8ae8f0')}
 ICON_PAL_GUARD = dict(ICON_PAL, B=hexc('#7a9ae8'))
 
 def icon_arr(name):
@@ -241,7 +320,7 @@ def wheel_frame(rot, fast=False):
         dd = np.hypot(xx - px, yy - py)
         img[dd < 0.75] = GOLD
     # 아이콘
-    for i, name in enumerate(['power', 'swift', 'guard', 'focus', 'dodge', 'crit', 'leech', 'jackpot']):
+    for i, name in enumerate(['coin', 'crit', 'wand', 'energy', 'cards', 'chip', 'sparkle', 'jackpot']):
         if fast: break
         c = start(i) + width(i) / 2
         rr = 36 if i == 7 else 28
