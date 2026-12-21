@@ -5,9 +5,10 @@
  *    앞으로 한 번 그어 내리며 핏빛 빛으로 흩어져 몸에 스며듦 (검은 남지 않음)
  *  - 참격(12-21 2판): 기사의 장검처럼 3연격 — 1타 내려베기 → 2타 올려베기(서로 다른 방향) → 3타 찌르기.
  *    베기는 큰 참격이 휩쓸고(날 끝이 빠르게 출발해 끝에서 느려지며, 지나간 자리는 달아오른 주홍 → 진홍 → 검붉게 식음)
- *    뱀파이어 둘레로 검풍 고리가 퍼짐. 찌르기는 앞에 붉은 빛이 모였다가 창끝처럼 뾰족한 칼날이 약 3칸(꿰뚫는 마지막 칸)까지 뻗고 끝에서 충격파.
+ *    찌르기는 앞에 붉은 빛이 모였다가 창끝처럼 뾰족한 칼날이 약 3칸(꿰뚫는 마지막 칸)까지 뻗고 끝에서 충격파.
  *    12-21 3판: 기존 뱀파이어 기술(밝은 핏빛)과 다르게 짙은 적색 — 빛 섞기 없이 보통으로 겹쳐 그려 짙게 보임, 큰 참격은 조금 앞으로
  *    12-21 5판: 큰 참격은 몸 겹(짙은 적색, 보통) 위에 빛 겹(날 테두리·날 끝 섬광·반짝임·불티, 빛 섞기)을 덧그려 화려하게
+ *    12-21 6판: 베기 때 퍼지던 검풍 고리는 뺌, 칼자국은 얇고 길게(48x6)
  *    날이 실제로 지나가는 순간에 맞은 적마다 십자 섬광·고리·핏방울(Impact)과 칼자국(Cut), 큰 타격에 화면 흔들림.
  *    그림은 0.018초마다 한 장씩 촘촘히 찍어 두었고 시간으로 장을 고르므로 끊기지 않음
  *
@@ -40,7 +41,7 @@ public class BloodSwordFX {
 	public static final String TEX = "effects/blood_sword.png";
 
 	//그림 자리 (blood_sword.py와 맞출 것)
-	private static final int SWEEP_Y = 16, THRUST_Y = 80, IMPACT_Y = 112, RING_Y = 144, GLOW_Y = 208;
+	private static final int SWEEP_Y = 16, THRUST_Y = 80, IMPACT_Y = 112, GLOW_Y = 208;
 	//큰 참격: 64x64 20장, 0.018초마다, 축 (18,32). 날 끝은 -120도 → +115도를 0.2초 동안 (1-(1-u)^2.5)로 휩쓺
 	private static final int SW_N = 20;
 	private static final float SW_DT = 0.018f, SW_T = 0.2f, A0 = -120f, A1 = 115f, SW_E = 2.5f;
@@ -81,7 +82,7 @@ public class BloodSwordFX {
 			//3타: 찌르기 — 대상과 그 너머를 꿰뚫음
 			from.parent.add( new Thrust( c.x, c.y, a, TH_DELAY ) );
 			float tt = TH_DELAY + thrustReach( len );
-			from.parent.add( new Cut( t.x + dx * 6f, t.y + dy * 6f, a, tt, 1.25f ) );
+			from.parent.add( new Cut( t.x + dx * 6f, t.y + dy * 6f, a, tt, 1.1f ) );
 			if (target != null) impactOn( target, tt, 2.2f );
 			for (Char ch : hit) impactOn( ch, TH_DELAY + thrustReach( distTo( c, ch ) ), 0 );
 		} else {
@@ -91,7 +92,6 @@ public class BloodSwordFX {
 			from.parent.add( new Sweep( c.x + dx * 3f, c.y + dy * 3f, a, mirror, SW_DELAY, false ) );
 			//12-21 5판: 같은 장·같은 축의 빛 겹(달아오른 날 테두리·날 끝 섬광·반짝임·불티)을 빛 섞기로 덧그림
 			from.parent.add( new Sweep( c.x + dx * 3f, c.y + dy * 3f, a, mirror, SW_DELAY, true ) );
-			from.parent.add( new Ring( c.x, c.y, SW_DELAY + 0.03f ) );
 			float tt = SW_DELAY + sweepPass( a, a, mirror );
 			from.parent.add( new Cut( t.x, t.y, step % 3 == 0 ? a + 55f * side : a - 50f * side, tt, 1f ) );
 			if (target != null) impactOn( target, tt, hit.isEmpty() ? 1.1f : 1.5f );
@@ -107,7 +107,7 @@ public class BloodSwordFX {
 		return (float) Math.hypot( p.x - c.x, p.y - c.y );
 	}
 
-	//큰 참격의 날 끝이 그 방향을 지나는 때 (참격 시작부터). 참격 밖(바로 뒤)은 검풍 고리가 닿을 때
+	//큰 참격의 날 끝이 그 방향을 지나는 때 (참격 시작부터). 참격 밖(바로 뒤)은 휩쓸기가 거의 끝날 때
 	private static float sweepPass( float aim, float dirDeg, boolean mirror ){
 		float rel = dirDeg - aim;
 		while (rel > 180) rel -= 360;
@@ -197,41 +197,17 @@ public class BloodSwordFX {
 		}
 	}
 
-	//베기 때 뱀파이어 둘레로 퍼지는 검풍 고리
-	public static class Ring extends Image {
-		private final float delay;
-		private float t = 0;
-		Ring( float cx, float cy, float delay ){
-			super( TEX );
-			frame( 0, RING_Y, 64, 64 );
-			origin.set( 32, 32 );
-			x = cx - 32; y = cy - 32;
-			this.delay = delay;
-			visible = false;
-		}
-		@Override
-		public void update() {
-			super.update();
-			t += Game.elapsed;
-			if (t < delay) return;
-			int f = (int)((t - delay) / 0.02f);
-			if (f >= 12){ killAndErase(); return; }
-			visible = true;
-			frame( f * 64, RING_Y, 64, 64 );
-		}
-	}
-
 	//적 몸에 남는 핏빛 칼자국: 한쪽 끝에서 쭉 그어진 뒤 가늘어지며 사라짐 (크기는 매 순간 바뀌어 끊기지 않음)
 	public static class Cut extends Image {
 		private final float delay, size;
 		private float t = 0;
 		Cut( float cx, float cy, float angleDeg, float delay, float size ){
 			super( TEX );
-			frame( 32, 0, 40, 9 );
-			origin.set( 0, 4.5f );
+			frame( 32, 0, 48, 6 );
+			origin.set( 0, 3f );
 			double r = Math.toRadians( angleDeg );
-			x = cx - (float) Math.cos( r ) * 20f * size;
-			y = cy - (float) Math.sin( r ) * 20f * size - 4.5f;
+			x = cx - (float) Math.cos( r ) * 24f * size;
+			y = cy - (float) Math.sin( r ) * 24f * size - 3f;
 			angle = angleDeg;
 			this.delay = delay;
 			this.size = size;

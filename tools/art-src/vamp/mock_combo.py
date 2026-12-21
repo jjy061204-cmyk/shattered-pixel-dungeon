@@ -42,14 +42,13 @@ for k,step in enumerate((0,1,2)):
     if step==2:
         events.append(('thrust',t0+TH_DELAY,a))
         tt=TH_DELAY+thrust_reach(16)
-        events.append(('cut',t0+tt,64+6,40,a,1.25))
+        events.append(('cut',t0+tt,64+6,40,a,1.1))
         events.append(('impact',t0+tt,'target'))
         events.append(('impact',t0+TH_DELAY+thrust_reach(32),'beyond1'))
         events.append(('impact',t0+TH_DELAY+thrust_reach(48),'beyond2'))
     else:
         mirror = (not right) if step==0 else right
         events.append(('sweep',t0+SW_DELAY,a,mirror))
-        events.append(('ring',t0+SW_DELAY+0.03))
         tt=SW_DELAY+sweep_pass(0,mirror)
         events.append(('cut',t0+tt,64,40,a+55*side if step==0 else a-50*side,1.0))
         events.append(('impact',t0+tt,'target'))
@@ -99,8 +98,8 @@ for i in range(int(T/dt)):
             else:
                 p=(u-0.05)/0.25; sx,sy,al=size*(1+0.08*p),size*(1-0.7*p),1-p
             r=math.radians(e[4])
-            wx=e[2]-math.cos(r)*20*size; wy=e[3]-math.sin(r)*20*size
-            place(base, tex.crop((32,0,72,9)),(0,4.5),e[4],max(0.02,sx),max(0.05,sy),wx,wy,al)
+            wx=e[2]-math.cos(r)*24*size; wy=e[3]-math.sin(r)*24*size
+            place(base, tex.crop((32,0,80,6)),(0,3),e[4],max(0.02,sx),max(0.05,sy),wx,wy,al)
         elif kind=='impact':
             u=t-e[1]
             if u<0: continue
@@ -113,7 +112,7 @@ pal=Image.new('RGB',(W*K,H*K*3))
 for j,fi in enumerate((12,40,62)): pal.paste(frames[fi],(0,j*H*K))
 pal=pal.quantize(255)
 out=[f.quantize(palette=pal) for f in frames]
-out[0].save('생명선_3연격_5판.gif',save_all=True,append_images=out[1:],duration=20,loop=0)
+out[0].save('생명선_3연격_6판.gif',save_all=True,append_images=out[1:],duration=20,loop=0)
 # 확인용 한 장: 1타·2타·3타에서 고른 장면들
 picks=[8,10,12,14,17,36,38,40,42,45,63,64,66,68,72]
 sheet=Image.new('RGB',(W*2*5,H*2*3))
