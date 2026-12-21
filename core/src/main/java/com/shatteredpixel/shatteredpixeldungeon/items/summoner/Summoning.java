@@ -1,0 +1,182 @@
+/*
+ * Mirror Pixel Dungeon (Shattered Pixel Dungeon 모드)
+ * 어나더 테이머 '소환사'의 소환 (소환 주문서로 부르는 1~5성 소환수, 같은 별끼리 합쳐 승급)
+ *
+ *  - 소환수는 테이머의 동료와 똑같이 캡슐에 담기고 꺼내 싸움 (TamerPartner.Bond에 별(stars) 1~5)
+ *  - 종은 지금 층에 나오는 몬스터 가운데 하나, 레벨은 층 깊이 ±1 (잡은 동료와 같음)
+ *  - 별에 따라 능력치: 체력 ×1 / 1.25 / 1.6 / 2.05 / 2.6, 공격력 ×1 / 1.2 / 1.45 / 1.75 / 2.1,
+ *    명중·회피 +2·별(1성 위), 방어 +1·별 (TamerPartner.Bond)
+ *  - 별 확률: 1성 46 · 2성 30 · 3성 16 · 4성 6.5 · 5성 1.5% — 계약 반지 강화마다 1성 몫이 2·3·4·5성으로 옮겨 감
+ *  - 승급: 1·2성은 연금술 에너지(8 / 16)만으로 올리거나, 같은 별 소환수 2마리를 합침.
+ *          3성부터는 같은 별 소환수 3마리를 합쳐야 함 (고른 한 마리가 남고 나머지는 재료로 사라짐)
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ */
+
+package com.shatteredpixel.shatteredpixeldungeon.items.summoner;
+
+import com.shatteredpixel.shatteredpixeldungeon.Assets;
+import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
+import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.MobSpawner;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Rat;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.TamerPartner;
+import com.shatteredpixel.shatteredpixeldungeon.effects.CellEmitter;
+import com.shatteredpixel.shatteredpixeldungeon.effects.Speck;
+import com.shatteredpixel.shatteredpixeldungeon.items.TamingCapsule;
+import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
+import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
+import com.watabou.noosa.audio.Sample;
+import com.watabou.utils.Random;
+import com.watabou.utils.Reflection;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class Summoning {
+
+	public static final int MAX_STARS = 5;
+
+	//별 확률 (1~5성, 합 100)
+	private static final float[] BASE_ODDS = { 46f, 30f, 16f, 6.5f, 1.5f };
+	//계약 반지 강화 한 번마다 1성 몫에서 옮겨 가는 양 (2·3·4·5성)
+	private static final float[] RING_SHIFT = { 0f, 2f, 1.5f, 0.8f, 0.3f };
+
+	public static float[] odds( int ringLevel ){
+		float[] o = BASE_ODDS.clone();
+		for (int s = 1; s < 5; s++){
+			float d = RING_SHIFT[s] * ringLevel;
+			o[s] += d;
+			o[0] -= d;
+		}
+		return o;
+	}
+
+	public static int rollStars( int ringLevel ){
+		float[] o = odds( ringLevel );
+		float r = Random.Float( 100f );
+		for (int s = 0; s < 5; s++){
+			if (r < o[s]) return s + 1;
+			r -= o[s];
+		}
+		return 1;
+	}
+
+	public static int stars( Mob m ){
+		TamerPartner.Bond b = m == null ? null : m.buff( TamerPartner.Bond.class );
+		return b == null ? 0 : b.stars;
+	}
+
+	//지금 층에 나오는 몬스터 가운데 동료가 될 수 있는 것 하나
+	public static Class<? extends Mob> pickSpecies(){
+		int d = Math.max( 1, Math.min( 25, Dungeon.depth ) );
+		ArrayList<Class<? extends Mob>> rot = new ArrayList<>();
+		try { rot.addAll( MobSpawner.getMobRotation( d ) ); } catch (Exception ignored){}
+		Random.shuffle( rot );
+		for (Class<? extends Mob> c : rot){
+			Mob t = Reflection.newInstance( c );
+			if (t != null && TamerPartner.tamable( t )) return c;
+		}
+		return Rat.class;
+	}
+
+	//소환 주문서를 읽음: 새 소환수가 캡슐에 들어감. 실패하면 false (주문서를 쓰지 않음)
+	public static boolean summon( Hero hero ){
+		TamingCapsule cap = TamingCapsule.get();
+		if (cap == null){
+			GLog.w( Messages.get( Summoning.class, "no_capsule" ) );
+			return false;
+		}
+		if (cap.count() >= cap.slots()){
+			GLog.w( Messages.get( Summoning.class, "full", cap.slots() ) );
+			return false;
+		}
+		ContractRing ring = ContractRing.equipped( hero );
+		int stars = rollStars( ring == null ? 0 : ring.level() );
+		int lvl = TamerPartner.wildLevel( Math.max( 1, Math.min( 25, Dungeon.depth ) ) );
+		Mob m = TamerPartner.create( pickSpecies(), lvl, cap.newUid(), null, false, null );
+		if (m == null) return false;
+		TamerPartner.Bond b = m.buff( TamerPartner.Bond.class );
+		b.stars = stars;
+		b.refreshHT();
+		m.HP = m.HT;
+		cap.stored.add( m );
+
+		hero.sprite.operate( hero.pos );
+		CellEmitter.get( hero.pos ).burst( Speck.factory( Speck.LIGHT ), 6 + 2 * stars );
+		CellEmitter.center( hero.pos ).burst( Speck.factory( Speck.STAR ), 3 + 2 * stars );
+		Sample.INSTANCE.play( Assets.Sounds.READ );
+		Sample.INSTANCE.play( stars >= 4 ? Assets.Sounds.LEVELUP : Assets.Sounds.CHARMS, 1f, 0.9f + 0.1f * stars );
+		String line = Messages.get( Summoning.class, "summoned", stars, m.name(), b.level );
+		if (stars >= 4) GLog.h( line ); else GLog.p( line );
+		if (ring != null) ring.onSummon( hero );
+		cap.updateQuickslot();
+		return true;
+	}
+
+	// ───────────────────────── 승급 ─────────────────────────
+
+	//1·2성은 연금술 에너지만으로도 올릴 수 있음 (3성부터는 0 = 에너지로는 못 올림)
+	public static int energyCost( int stars ){
+		return stars == 1 ? 8 : stars == 2 ? 16 : 0;
+	}
+
+	//합칠 때 필요한 같은 별 소환수 수 (고른 한 마리 포함)
+	public static int copiesNeeded( int stars ){
+		return stars >= 3 ? 3 : 2;
+	}
+
+	//재료가 될 수 있는 소환수: 같은 별의 다른 소환수 (나와 있는 것도 됨)
+	public static ArrayList<Mob> materials( TamingCapsule cap, Mob m ){
+		ArrayList<Mob> out = new ArrayList<>();
+		int s = stars( m );
+		if (cap == null || s <= 0) return out;
+		for (Mob o : cap.partners()) if (o != m && stars( o ) == s) out.add( o );
+		return out;
+	}
+
+	public static boolean canAscend( Mob m ){
+		int s = stars( m );
+		return s > 0 && s < MAX_STARS;
+	}
+
+	//별 하나 올림. mats = 재료(사라짐), energy = 쓰는 연금술 에너지
+	public static void ascend( TamingCapsule cap, Mob m, List<Mob> mats, int energy ){
+		TamerPartner.Bond b = m.buff( TamerPartner.Bond.class );
+		if (cap == null || b == null || !canAscend( m )) return;
+		if (energy > Dungeon.energy) return;
+		for (Mob o : mats){
+			if (o == m || stars( o ) != b.stars) return;
+		}
+		Dungeon.energy -= energy;
+		int bestLvl = b.level;
+		for (Mob o : mats){
+			TamerPartner.Bond ob = o.buff( TamerPartner.Bond.class );
+			if (ob != null) bestLvl = Math.max( bestLvl, ob.level );
+			if (TamerPartner.activePartners().contains( o )) cap.stow( o );
+			cap.stored.remove( o );
+		}
+		int from = b.stars;
+		b.stars++;
+		//재료 가운데 레벨이 더 높은 것이 있으면 그 레벨을 이어받고, 재료 하나마다 훈련 점수 1
+		if (bestLvl > b.level){
+			b.level = Math.min( bestLvl, TamerPartner.MAX_LEVEL );
+			b.exp = 0;
+		}
+		b.tp += mats.size();
+		b.refreshHT();
+		m.HP = m.HT;
+		if (m.sprite != null && m.sprite.parent != null && TamerPartner.activePartners().contains( m )){
+			CellEmitter.get( m.pos ).burst( Speck.factory( Speck.STAR ), 8 + 2 * b.stars );
+			CellEmitter.get( m.pos ).burst( Speck.factory( Speck.LIGHT ), 10 );
+			m.sprite.showStatus( 0xFFE070, Messages.get( Summoning.class, "stars_short", b.stars ) );
+		}
+		Sample.INSTANCE.play( Assets.Sounds.LEVELUP, 1f, 0.8f + 0.1f * b.stars );
+		GLog.p( Messages.get( Summoning.class, "ascended", m.name(), from, b.stars ) );
+		cap.updateQuickslot();
+	}
+}

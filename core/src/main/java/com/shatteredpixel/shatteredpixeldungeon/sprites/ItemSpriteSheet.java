@@ -31,7 +31,7 @@ public class ItemSpriteSheet {
 
 	private static final int TX_WIDTH = 256;
 	//모드: 아래쪽에 모드 전용 줄(33줄~)을 붙여서 높이를 늘림
-	private static final int TX_HEIGHT = 832;   //51~52줄: 도박사 전용 상점(플래티넘) 물건   //47~48줄: 어나더 마스터의 4·5성 변형 장비 30종.   //39~41줄: 에테르 점토 무기 모양, 42~43줄: 정령 탄, 44줄: 모드 무기 둘째 줄(포커 카드), 45~46줄: 뽑기 테마 장비(폭풍의 성·스팀펑크)·카지노 음식
+	private static final int TX_HEIGHT = 848;   //53줄: 어나더 테이머 '소환사'(소환 주문서·계약 반지, tools/art-src/summoner/icons.py)   //51~52줄: 도박사 전용 상점(플래티넘) 물건   //47~48줄: 어나더 마스터의 4·5성 변형 장비 30종.   //39~41줄: 에테르 점토 무기 모양, 42~43줄: 정령 탄, 44줄: 모드 무기 둘째 줄(포커 카드), 45~46줄: 뽑기 테마 장비(폭풍의 성·스팀펑크)·카지노 음식
 	//items.png 높이와 반드시 같아야 함 (다르면 모든 아이템 그림이 어긋남)
 
 	private static final int WIDTH = TX_WIDTH / SIZE;
@@ -1196,6 +1196,13 @@ public class ItemSpriteSheet {
 	public static final int GOLD_SCALES       = MOD_PLAT+30;
 	static{
 		for (int i = TONIC_REVERSAL; i <= GOLD_SCALES; i++) assignItemRect( i, 16, 16 );
+	}
+	//모드: 어나더 테이머 '소환사' (53줄)
+	public static final int SUMMON_SCROLL     =                     xy(1, 53);  //소환 주문서
+	public static final int CONTRACT_RING     =                     xy(2, 53);  //계약 반지
+	static{
+		assignItemRect( SUMMON_SCROLL, 15, 14 );
+		assignItemRect( CONTRACT_RING, 8, 10 );
 	}
 	static{
 		for (int i = THUNDER_JAVELIN; i <= BROKEN_DECK; i++) assignItemRect( i, 16, 16 );

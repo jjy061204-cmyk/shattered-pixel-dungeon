@@ -170,7 +170,8 @@ public class WndTamer extends Window {
 			add( name );
 			TamerPartner.Kind kd = TamerPartner.kindOf( m );
 			RenderedTextBlock lv = PixelScene.renderTextBlock( Messages.get( WndTamer.class, "lv", b == null ? 1 : b.level )
-					+ " " + Messages.get( WndTamer.class, "kshort_" + kd.name().toLowerCase() ), 6 );
+					+ " " + Messages.get( WndTamer.class, "kshort_" + kd.name().toLowerCase() )
+					+ (b != null && b.stars > 0 ? " " + Messages.get( WndTamer.class, "stars", b.stars ) : ""), 6 );
 			lv.hardlight( kindColor( kd ) );
 			add( lv );
 			String st = out ? Messages.get( WndTamer.class, "out" ) : (cap.canSummon( m ) ? Messages.get( WndTamer.class, "in" ) : Messages.get( WndTamer.class, "resting" ));
@@ -245,7 +246,8 @@ public class WndTamer extends Window {
 			name.hardlight( b != null && b.exclusive != null ? 0xFFD84A : TITLE_COLOR );
 			name.setPos( 40, 0 );
 			add( name );
-			RenderedTextBlock lv = PixelScene.renderTextBlock( Messages.get( WndTamer.class, "lv", b == null ? 1 : b.level )
+			RenderedTextBlock lv = PixelScene.renderTextBlock( (b != null && b.stars > 0 ? Messages.get( WndTamer.class, "stars", b.stars ) + "  " : "")
+					+ Messages.get( WndTamer.class, "lv", b == null ? 1 : b.level )
 					+ (b != null && b.level < TamerPartner.MAX_LEVEL && b.level >= TamerPartner.levelCap() ? " " + Messages.get( WndTamer.class, "capped" ) : "")
 					+ "  " + (out ? Messages.get( WndTamer.class, "out" ) : (cap.canSummon( m ) ? Messages.get( WndTamer.class, "in" ) : Messages.get( WndTamer.class, "resting" ))), 6 );
 			lv.hardlight( 0x9FE0FF );
@@ -472,10 +474,107 @@ public class WndTamer extends Window {
 				add( evo );
 				evoY = evo.bottom() + 2;
 			}
+			//모드: 소환사의 소환수 승급 (같은 별끼리 합치거나 1·2성은 연금술 에너지로)
+			if (com.shatteredpixel.shatteredpixeldungeon.items.summoner.Summoning.canAscend( m )){
+				final int curStars = b.stars;
+				RedButton asc = new RedButton( Messages.get( WndTamer.class, "ascend", curStars, curStars + 1 ) ){
+					@Override
+					protected void onClick(){
+						ascendMenu( cap, m, WndPartner.this );
+					}
+				};
+				asc.textColor( 0xFFE070 );
+				asc.setRect( 0, evoY, W, 18 );
+				add( asc );
+				evoY = asc.bottom() + 2;
+			}
 			back.setRect( 0, evoY, W, 16 );
 			add( back );
 			resize( W, (int) back.bottom() );
 		}
+	}
+
+	// ───────────────────────── 소환사: 승급 ─────────────────────────
+
+	static void ascendMenu( final TamingCapsule cap, final Mob m, final Window from ){
+		final TamerPartner.Bond b = m.buff( TamerPartner.Bond.class );
+		if (b == null) return;
+		final int st = b.stars;
+		final int cost = com.shatteredpixel.shatteredpixeldungeon.items.summoner.Summoning.energyCost( st );
+		final int need = com.shatteredpixel.shatteredpixeldungeon.items.summoner.Summoning.copiesNeeded( st ) - 1;
+		final ArrayList<Mob> cands = com.shatteredpixel.shatteredpixeldungeon.items.summoner.Summoning.materials( cap, m );
+		final boolean energyWay = cost > 0;
+		String body = Messages.get( WndTamer.class, "ascend_desc", m.name(), st, st + 1, need + 1, cands.size() );
+		if (energyWay) body += "\n" + Messages.get( WndTamer.class, "ascend_energy_desc", cost, com.shatteredpixel.shatteredpixeldungeon.Dungeon.energy );
+		ArrayList<String> opts = new ArrayList<>();
+		if (energyWay) opts.add( Messages.get( WndTamer.class, "ascend_by_energy", cost ) );
+		opts.add( Messages.get( WndTamer.class, "ascend_by_merge", need ) );
+		opts.add( Messages.get( WndTamer.class, "release_no" ) );
+		GameScene.show( new WndOptions( Messages.titleCase( m.name() ), body, opts.toArray( new String[0] ) ){
+			@Override
+			protected boolean enabled( int i ){
+				if (energyWay && i == 0) return com.shatteredpixel.shatteredpixeldungeon.Dungeon.energy >= cost;
+				if (i == (energyWay ? 1 : 0)) return cands.size() >= need;
+				return true;
+			}
+			@Override
+			protected void onSelect( int i ){
+				if (energyWay && i == 0){
+					from.hide();
+					com.shatteredpixel.shatteredpixeldungeon.items.summoner.Summoning.ascend( cap, m, new ArrayList<Mob>(), cost );
+					GameScene.show( new WndPartner( cap, m ) );
+				} else if (i == (energyWay ? 1 : 0)){
+					pickMaterial( cap, m, from, need, new ArrayList<Mob>() );
+				}
+			}
+		} );
+	}
+
+	//재료를 한 마리씩 고름 → 다 고르면 확인
+	static void pickMaterial( final TamingCapsule cap, final Mob m, final Window from, final int need, final ArrayList<Mob> chosen ){
+		final ArrayList<Mob> left = com.shatteredpixel.shatteredpixeldungeon.items.summoner.Summoning.materials( cap, m );
+		left.removeAll( chosen );
+		if (chosen.size() >= need){
+			StringBuilder names = new StringBuilder();
+			for (Mob o : chosen){
+				if (names.length() > 0) names.append( ", " );
+				TamerPartner.Bond ob = o.buff( TamerPartner.Bond.class );
+				names.append( Messages.get( WndTamer.class, "ascend_item", Messages.titleCase( o.name() ), ob == null ? 1 : ob.level ) );
+			}
+			final int st = com.shatteredpixel.shatteredpixeldungeon.items.summoner.Summoning.stars( m );
+			GameScene.show( new WndOptions( Messages.titleCase( m.name() ),
+					Messages.get( WndTamer.class, "ascend_confirm", names.toString(), m.name(), st + 1 ),
+					Messages.get( WndTamer.class, "ascend_yes" ), Messages.get( WndTamer.class, "release_no" ) ){
+				@Override
+				protected void onSelect( int i ){
+					if (i == 0){
+						from.hide();
+						com.shatteredpixel.shatteredpixeldungeon.items.summoner.Summoning.ascend( cap, m, chosen, 0 );
+						GameScene.show( new WndPartner( cap, m ) );
+					}
+				}
+			} );
+			return;
+		}
+		if (left.isEmpty()) return;
+		String[] opts = new String[left.size() + 1];
+		for (int i = 0; i < left.size(); i++){
+			Mob o = left.get( i );
+			TamerPartner.Bond ob = o.buff( TamerPartner.Bond.class );
+			opts[i] = Messages.get( WndTamer.class, "ascend_item", Messages.titleCase( o.name() ), ob == null ? 1 : ob.level )
+					+ (TamerPartner.activePartners().contains( o ) ? " " + Messages.get( WndTamer.class, "out" ) : "");
+		}
+		opts[left.size()] = Messages.get( WndTamer.class, "release_no" );
+		GameScene.show( new WndOptions( Messages.titleCase( m.name() ),
+				Messages.get( WndTamer.class, "ascend_pick", chosen.size() + 1, need ), opts ){
+			@Override
+			protected void onSelect( int i ){
+				if (i >= 0 && i < left.size()){
+					chosen.add( left.get( i ) );
+					pickMaterial( cap, m, from, need, chosen );
+				}
+			}
+		} );
 	}
 
 	static float gearRow( Window w, final com.shatteredpixel.shatteredpixeldungeon.items.Item it, String bonus, int W, float y ){

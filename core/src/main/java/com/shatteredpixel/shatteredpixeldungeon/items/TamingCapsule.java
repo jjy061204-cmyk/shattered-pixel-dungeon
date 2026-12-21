@@ -52,6 +52,11 @@ public class TamingCapsule extends Item {
 	public final ArrayList<Mob> stored = new ArrayList<>();
 	private int nextUid = 1;
 
+	//모드: 새 동료 번호 (소환사의 소환 주문서가 씀)
+	public int newUid(){
+		return nextUid++;
+	}
+
 	public static TamingCapsule get(){
 		if (Dungeon.hero == null || Dungeon.hero.belongings == null) return null;
 		return Dungeon.hero.belongings.getItem( TamingCapsule.class );

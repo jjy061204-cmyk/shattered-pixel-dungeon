@@ -755,6 +755,11 @@ public class TamerPartner {
 
 		public int uid;
 		public int level = 1, exp = 0, tp = 0;
+		//모드: 어나더 테이머 '소환사'의 소환수 별 (1~5성, 0 = 잡은 동료). 별에 따라 능력치가 오름 (items/summoner/Summoning)
+		public int stars = 0;
+		static final float[] STAR_HP  = { 1f, 1f, 1.25f, 1.6f, 2.05f, 2.6f };
+		static final float[] STAR_DMG = { 1f, 1f, 1.2f, 1.45f, 1.75f, 2.1f };
+		int starStep(){ return Math.max( 0, Math.min( 5, stars ) - 1 ); }
 		public int nativeLvl = 1, baseHT = 10;
 		public ArrayList<Skill> skills = new ArrayList<>();
 		public Skill exclusive = null;
@@ -876,11 +881,12 @@ public class TamerPartner {
 		public int computeHT(){
 			float t = 1f + 0.1f * talent( com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent.HARDY_PARTNERS );
 			t += statSum( Tpl.STAT_HP );
-			return Math.max( 4, Math.round( baseHT * hpCurve( level ) / hpCurve( nativeLvl ) * capsuleBonus() * t * kindHP() ) ) + devoured;
+			return Math.max( 4, Math.round( baseHT * hpCurve( level ) / hpCurve( nativeLvl ) * capsuleBonus() * t * kindHP() * STAR_HP[Math.max( 0, Math.min( 5, stars ) )] ) ) + devoured;
 		}
 
 		public float dmgMul(){
 			float f = dmgCurve( level ) / dmgCurve( nativeLvl ) * capsuleBonus() * kindDmg() * (1f + gearDmgPct() / 100f);
+			f *= STAR_DMG[Math.max( 0, Math.min( 5, stars ) )];
 			f *= 1f + 0.07f * talent( com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent.FERAL_POWER );
 			if (target != null && target.HP * 2 < target.HT) f *= 1f + sum( Tpl.LOW_HP_DMG, false );
 			if (has( Skill.COMMAND )) f *= 1.15f;
@@ -898,6 +904,7 @@ public class TamerPartner {
 			b += Math.round( statSum( Tpl.STAT_ACC ) );
 			b += gearAcc();
 			b += 2 * talent( com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent.FERAL_POWER );
+			b += 2 * starStep();
 			return b;
 		}
 
@@ -907,6 +914,7 @@ public class TamerPartner {
 			b += Math.round( statSum( Tpl.STAT_EVA ) );
 			b += gearEva();
 			if (has( Skill.SHADOW_HAND )) b += 2 + level / 5;
+			b += 2 * starStep();
 			return b;
 		}
 
@@ -915,6 +923,7 @@ public class TamerPartner {
 			if (kind() == Kind.MELEE) b += level / 5;
 			b += Math.round( statSum( Tpl.STAT_DR ) );
 			b += gearDR();
+			b += starStep();
 			return b;
 		}
 
@@ -1626,6 +1635,7 @@ public class TamerPartner {
 			bundle.put( ORDER_POS, orderPos );
 			bundle.put( FOCUS, focusId );
 			bundle.put( ACTIVE_CD, activeCd );
+			bundle.put( "stars", stars );
 		}
 
 		@Override
@@ -1658,6 +1668,7 @@ public class TamerPartner {
 			counter = bundle.getBoolean( COUNTER );
 			devoured = bundle.getInt( DEVOURED );
 			lastStandDepth = bundle.contains( LAST_STAND ) ? bundle.getInt( LAST_STAND ) : -1;
+			stars = bundle.contains( "stars" ) ? bundle.getInt( "stars" ) : 0;
 			order = bundle.getInt( ORDER );
 			orderPos = bundle.contains( ORDER_POS ) ? bundle.getInt( ORDER_POS ) : -1;
 			focusId = bundle.contains( FOCUS ) ? bundle.getInt( FOCUS ) : -1;

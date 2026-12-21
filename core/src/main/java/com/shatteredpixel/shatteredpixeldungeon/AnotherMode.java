@@ -17,7 +17,7 @@ import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
 
 //어나더 캐릭터: 기본 캐릭터로 한 번 클리어하면(옌더의 부적을 들고 끝내면) 열리는 또 다른 모습.
-//영웅 선택 화면에서 기본 캐릭터와 바꿔 고를 수 있음. 지금 있는 것: 도박사 ↔ 마스터
+//영웅 선택 화면에서 기본 캐릭터와 바꿔 고를 수 있음. 지금 있는 것: 도박사 ↔ 마스터, 테이머 ↔ 소환사(12-21)
 // - 해금은 기기 설정에 저장 (영웅별 "another_<영웅>")
 // - 고른 판은 영웅에 another로 저장
 public class AnotherMode {
@@ -27,7 +27,7 @@ public class AnotherMode {
 
 	//어나더 모습이 만들어져 있는 영웅
 	public static boolean supported( HeroClass cls ){
-		return cls == HeroClass.GAMBLER;
+		return cls == HeroClass.GAMBLER || cls == HeroClass.TAMER;
 	}
 
 	private static String key( HeroClass cls ){
@@ -104,6 +104,11 @@ public class AnotherMode {
 		return hero != null && hero.another && hero.heroClass == HeroClass.GAMBLER;
 	}
 
+	//어나더 테이머 '소환사'
+	public static boolean isSummoner( Hero hero ){
+		return hero != null && hero.another && hero.heroClass == HeroClass.TAMER;
+	}
+
 	//새 판을 시작할 때 (Dungeon.init, 영웅이 만들어진 뒤)
 	public static void onGameStart( Hero hero ){
 		hero.another = selected && available( hero.heroClass );
@@ -133,6 +138,20 @@ public class AnotherMode {
 			Buff.affect( hero, com.shatteredpixel.shatteredpixeldungeon.items.BrokenDeck.Recharge.class );
 			//뽑기 장비를 담을 장비 가방
 			com.shatteredpixel.shatteredpixeldungeon.items.bags.GearCase.grant( hero );
+		}
+		if (isSummoner( hero )){
+			//소환사: 테이머의 1레벨 슬라임 대신 소환 주문서 한 장, 전용 유물 계약 반지를 끼고 시작
+			com.shatteredpixel.shatteredpixeldungeon.items.TamingCapsule cap = hero.belongings.getItem( com.shatteredpixel.shatteredpixeldungeon.items.TamingCapsule.class );
+			if (cap != null) cap.stored.clear();
+			com.shatteredpixel.shatteredpixeldungeon.items.summoner.SummonScroll scroll = new com.shatteredpixel.shatteredpixeldungeon.items.summoner.SummonScroll();
+			scroll.collect( hero.belongings.backpack );
+			for (int s = 0; s < com.shatteredpixel.shatteredpixeldungeon.QuickSlot.SIZE; s++){
+				if (Dungeon.quickslot.getItem( s ) == null){ Dungeon.quickslot.setSlot( s, scroll ); break; }
+			}
+			com.shatteredpixel.shatteredpixeldungeon.items.summoner.ContractRing ring = new com.shatteredpixel.shatteredpixeldungeon.items.summoner.ContractRing();
+			ring.identify();
+			hero.belongings.artifact = ring;
+			ring.activate( hero );
 		}
 	}
 
