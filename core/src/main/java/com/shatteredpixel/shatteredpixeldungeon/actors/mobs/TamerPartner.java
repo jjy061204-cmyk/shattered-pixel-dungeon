@@ -2439,6 +2439,19 @@ public class TamerPartner {
 	}
 
 	//동료가 쓰러지면 죽지 않고 캡슐로 돌아감
+	//층 정리 등으로 동료가 destroy 되려 할 때: 캡슐(소환수 책)로 들여보내고 true (지우지 않음)
+	public static boolean rescue( Mob m ){
+		if (m == null || m.alignment != Char.Alignment.ALLY) return false;
+		Bond b = m.buff( Bond.class );
+		if (b == null) return false;
+		TamingCapsule cap = TamingCapsule.get();
+		if (cap == null || cap.stored.contains( m )) return false;
+		if (m.HP <= 0) m.HP = 1;
+		cap.stow( m );
+		GLog.i( Messages.get( TamerPartner.class, "rescued", m.name() ) );
+		return true;
+	}
+
 	public static boolean faint( Mob m, Object cause ){
 		Bond b = m.buff( Bond.class );
 		if (b == null) return false;

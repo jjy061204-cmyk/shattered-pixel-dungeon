@@ -1019,6 +1019,10 @@ public abstract class Mob extends Char {
 	
 	@Override
 	public void destroy() {
+
+		//모드: 테이머의 동료·소환사의 소환수가 쓰러지지 않고 지워지려 하면(텐구 방 바뀜처럼 층이 정리될 때)
+		// 사라지지 않게 캡슐·소환수 책으로 돌려보냄
+		if (TamerPartner.rescue( this )) return;
 		
 		super.destroy();
 		
