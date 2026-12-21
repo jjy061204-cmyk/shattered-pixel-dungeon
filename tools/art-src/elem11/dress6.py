@@ -120,59 +120,62 @@ def build():
         if not m_ul[min(F - 1, y + 1), x]: cv.put(x, y, 'c' if x % 2 else 'q')
 
     # 2) 가운데 상아 프릴 네 단: 단마다 위는 밝고, 밑단은 물결(밝음·어둠 번갈아), 그 아래 한 줄 그늘, 세로 잔주름
+    # 9판(12-21 밤): 가운데 프릴을 또렷한 가로 단으로 — 단 맨 윗줄은 위 단이 드리운 그늘, 그 아래 밝은 상아(군데군데 흰빛),
+    #  세 칸마다 옅은 세로 주름 한 칸, 밑줄은 물결 밑단(밝음·중간 번갈아). 오른쪽(그늘 쪽)으로 갈수록 한 단 어둡게. 회색 칸은 거의 쓰지 않음
     TIERS = [42, 46, 50, 54, 59]
     def ruffle(x, y):
-        # 단마다 세로 주름(밝음·중간·그늘 세 칸 결, 단마다 한 칸씩 어긋남), 윗단 밑으로 한 단 짙은 그늘, 밑단은 주름 골이 한 칸 처져 물결
         t = max(i for i, ty in enumerate(TIERS) if ty <= y) if y >= TIERS[0] else 0
         top, bot = TIERS[t], TIERS[min(t + 1, len(TIERS) - 1)]
+        r = y - top
         cx = 32 - (y - 42) * 0.15
-        side = x - cx
-        ramp = ['V', 'W', 'C'] if side < -4 else ['W', 'C', 'c'] if side < 5 else ['C', 'c', 'q']
-        fold = (x + t) % 3
-        k = ramp[fold]
-        dark = {'V': 'W', 'W': 'C', 'C': 'c', 'c': 'q', 'q': 'q'}
-        if y == top and t > 0: k = dark[k]
-        if y == bot - 1 and fold == 2: k = 'q'
+        side = x + 0.5 - cx
+        if r == 0 and t > 0: k = 'c' if x % 2 else 'C'          # 위 단 밑 그늘
+        elif y == bot - 1: k = 'W' if x % 2 else 'C'            # 물결 밑단
+        elif r == 1: k = 'V' if (x + t) % 3 == 0 else 'W'       # 빛 받는 윗부분
+        else: k = 'C' if (x + t) % 3 == 1 else 'W'              # 세로 잔주름
+        if side > 4.5: k = {'V': 'W', 'W': 'C', 'C': 'c', 'c': 'q', 'q': 'q'}[k]
+        elif side < -4.5 and k == 'C' and r > 0: k = 'W'
         return k
     cv.fill(m_ruf, ruffle)
 
     # 3) 겉치마 자락: 허리에서 모여 아래로 퍼지는 큰 주름 셋(마루는 빛을 받아 밝고, 마루 오른쪽은 그늘, 골은 가장 짙음),
     #    앞자락 가장자리 금테, 밑단은 금테 두 줄 + 그 위 금실 잎 — 밑단 선이 주름을 따라 물결짐
     def drape(x, y, waist, hems, lit):
-        """주름 하나를 둥근 관처럼: 마루(밝음) → 중간 → 골(짙음)으로 이어지는 결이 주름마다 되풀이, 허리에서 모여 밑단으로 퍼짐"""
+        """9판: 큰 주름 셋 — 허리에서 모여 밑단으로 퍼지는 주름 마루마다 밝은 줄(빛 받는 쪽 한 칸 더), 마루 바로 뒤는 그늘 줄.
+        칸마다 가장 가까운 마루와의 거리로만 정해 줄이 끊기지 않고 매끈하게 이어짐 (7·8판은 칸마다 들쭉날쭉해 얼룩져 보였음)"""
         t = max(0.0, min(1.0, (y - 42) / 20)) ** 0.85
-        rs = sorted(waist + (h - waist) * t for h in hems)
-        sp = max(1.2, (rs[-1] - rs[0]) / max(1, len(rs) - 1))
-        rs = [rs[0] - sp] + rs + [rs[-1] + sp]
-        for i in range(len(rs) - 1):
-            if rs[i] <= x + 0.5 < rs[i + 1]:
-                ph = (x + 0.5 - rs[i]) / (rs[i + 1] - rs[i]); break
-        else:
-            ph = 0.5
-        ramp = ['4', '3', '3', '2', '2', '1', '0'] if lit else ['3', '2', '2', '2', '1', '1', '0']
-        k = ramp[min(len(ramp) - 1, int(ph * len(ramp)))]
-        if lit and ph < 0.12 and y < 55: k = '5'
-        return k
-    cv.fill(m_lp, lambda x, y: drape(x, y, 27.5, [12.6, 16.2, 19.8], True))
-    cv.fill(m_rp, lambda x, y: drape(x, y, 38.0, [45.2, 48.8, 52.4], False))
-    for m, ruf_side in ((m_lp, 1), (m_rp, -1)):
+        d = min((x + 0.5 - (waist + (h - waist) * t) for h in hems), key=abs)
+        if lit:
+            if -0.5 <= d < 0.5: return '5' if y < 50 else '4'
+            if -1.5 <= d < -0.5: return '3'
+            if 0.5 <= d < 1.5: return '1'
+            return '2'
+        if -0.5 <= d < 0.5: return '4' if y < 49 else '3'
+        if -1.5 <= d < -0.5: return '3'
+        if 0.5 <= d < 1.5: return '1'
+        return '2'
+    cv.fill(m_lp, lambda x, y: drape(x, y, 27.5, [10.4, 13.8, 17.2, 20.6], True))
+    cv.fill(m_rp, lambda x, y: drape(x, y, 38.0, [44.8, 48.4, 52.0, 55.4], False))
+    for m, ruf_side, lit in ((m_lp, 1, True), (m_rp, -1, False)):
         ys, xs = np.where(m)
         for y, x in zip(ys, xs):
-            below = m[min(F - 1, y + 1), x]
-            # 앞자락 가장자리: 금테
+            # 앞자락 가장자리 금테
             if m_ruf[y, x + ruf_side] and not m[y, x + ruf_side]:
-                cv.put(x, y, 'Y' if ruf_side > 0 and y % 2 == 0 else 'y')
-            # 8판: 바깥 가장자리에도 금테 (원화처럼 치마 둘레 전체가 금테), 바깥이 빈 칸이거나 프릴이면
+                cv.put(x, y, 'Y' if lit and y % 2 == 0 else 'y')
+            # 바깥 가장자리 금테 (원화처럼 치마 둘레 전체)
             out_x = x - ruf_side
             if y >= 44 and 0 <= out_x < F and not m[y, out_x] and not m_bod[y, out_x]:
-                cv.put(x, y, 'Y' if ruf_side > 0 and y % 3 == 0 else 'y' if ruf_side > 0 else 'o')
-            # 밑단: 맨 아래 짙은 금, 그 위 밝은 금 (빛 받는 왼쪽 자락은 더 밝게)
-            if not below:
-                cv.put(x, y, 'o')
-                if m[y - 1, x]: cv.put(x, y - 1, 'Y' if ruf_side > 0 and x % 2 else 'y')
-            # 금실 잎: 밑단 위 셋째 줄에 세 칸마다 작은 잎 (잎 가운데 금, 아래 짙은 금)
-            elif not m[min(F - 1, y + 3), x] and m[min(F - 1, y + 2), x] and y >= 50:
-                if x % 3 == 0: cv.put(x, y, 'y'); cv.put(x, y + 1, 'o')
+                cv.put(x, y, ('Y' if y % 3 == 0 else 'y') if lit else 'o')
+        # 밑단: 맨 아래 짙은 금, 그 위 밝은 금 두 줄 테, 그 위로 네 칸마다 금실 잎(위 밝은 금·아래 금) — 밑단 물결을 따라감
+        for x in range(F):
+            col = np.where(m[:, x])[0]
+            if not len(col): continue
+            yb = col.max()
+            if yb < 50: continue
+            cv.put(x, yb, 'o')
+            if m[yb - 1, x]: cv.put(x, yb - 1, 'Y' if lit and x % 2 else 'y')
+            if x % 4 == (2 if lit else 0) and m[yb - 3, x] and m[yb - 4, x] and yb - 3 >= 50:
+                cv.put(x, yb - 3, 'y' if lit else 'o'); cv.put(x, yb - 4, 'Y' if lit else 'y')
 
     # 4) 몸판: 짙은 초록 + 가운데 상아 레이스(금끈 엮음) + 옆구리 그늘
     def bodice(x, y):
