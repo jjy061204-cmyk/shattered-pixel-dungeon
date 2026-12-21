@@ -39,8 +39,16 @@ public abstract class SummonSprite extends MobSprite {
 	//5성 전설: 원작 영웅 도트를 바탕으로 한 20x20 16장 (원작 HeroSprite와 같은 차례 — 0-1 대기, 2-7 걷기, 8-12 쓰러짐, 13-15 공격)
 	public static abstract class Legend extends SummonSprite {
 		public Legend( String tex ){
-			super( tex, 20, 20 );
-			TextureFilm frames = new TextureFilm( texture, 20, 20 );
+			this( tex, 20 );
+		}
+		//size > 20: GPT 그림을 다듬은 48x48 정밀 도트(tools/art-src/summoner/gpt_legends/build.py) — 0.5배로 그려 원작 영웅과 같은 키
+		public Legend( String tex, int size ){
+			super( tex, size, size );
+			TextureFilm frames = new TextureFilm( texture, size, size );
+			if (size > 20){
+				HeroSprite.smooth( texture, 0.5f );
+				scale.set( 0.5f );
+			}
 			idle = new Animation( 1, true );
 			idle.frames( frames, 0, 0, 0, 1, 0, 0, 1, 1 );
 			run = new Animation( 20, true );
@@ -92,9 +100,9 @@ public abstract class SummonSprite extends MobSprite {
 	public static class Harpy extends SummonSprite { public Harpy(){ super( "sprites/summons/harpy.png", 23, 20 ); } }
 	public static class Siren extends SummonSprite { public Siren(){ super( "sprites/summons/siren.png", 20, 21 ); } }
 	public static class Mermaid extends SummonSprite { public Mermaid(){ super( "sprites/summons/mermaid.png", 20, 22 ); } }
-	public static class Astrea extends Legend { public Astrea(){ super( "sprites/summons/legend_astrea.png" ); } }
-	public static class Lunaris extends Legend { public Lunaris(){ super( "sprites/summons/legend_lunaris.png" ); } }
-	public static class Elysia extends Legend { public Elysia(){ super( "sprites/summons/legend_elysia.png" ); } }
+	public static class Astrea extends Legend { public Astrea(){ super( "sprites/summons/legend_astrea.png", 48 ); } }
+	public static class Lunaris extends Legend { public Lunaris(){ super( "sprites/summons/legend_lunaris.png", 48 ); } }
+	public static class Elysia extends Legend { public Elysia(){ super( "sprites/summons/legend_elysia.png", 48 ); } }
 	public static class Garon extends Legend { public Garon(){ super( "sprites/summons/legend_garon.png" ); } }
 	public static class Silphina extends Legend { public Silphina(){ super( "sprites/summons/legend_silphina.png" ); } }
 

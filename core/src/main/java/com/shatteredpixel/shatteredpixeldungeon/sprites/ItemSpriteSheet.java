@@ -1200,9 +1200,9 @@ public class ItemSpriteSheet {
 	//모드: 어나더 테이머 '소환사' (53줄)
 	public static final int SUMMON_SCROLL     =                     xy(1, 53);  //소환 주문서
 	public static final int CONTRACT_RING     =                     xy(2, 53);  //계약 반지
-	public static final int SUMMON_VAULT      =                     xy(3, 53);  //소환사의 보관함 (예전)
-	public static final int SUMMON_TOME       =                     xy(5, 53);  //『이차원 소환서』
-	public static final int TIME_CRYSTAL      =                     xy(6, 53);  //시공의 결정 1~4성 (6~9칸)
+	public static final int SUMMON_VAULT      =                     xy(4, 53);  //소환사의 보관함 (예전)
+	public static final int SUMMON_TOME       =                     xy(6, 53);  //『이차원 소환서』
+	public static final int TIME_CRYSTAL      =                     xy(7, 53);  //시공의 결정 1~4성 (7~10칸)
 	static{
 		assignItemRect( SUMMON_SCROLL, 15, 14 );
 		assignItemRect( CONTRACT_RING, 8, 10 );

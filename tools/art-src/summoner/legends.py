@@ -340,12 +340,19 @@ def build(name, sp):
     for i, im in enumerate(frames): s.alpha_composite(im, (i * W, 0))
     return s
 
+# GPT 그림을 다듬은 정밀판(48x48, gpt_legends/build.py)이 있는 전설은 여기서 덮어쓰지 않음
+GPT_DONE = ('astrea', 'lunaris', 'elysia')
+
 def main(preview=None, write=True):
     sheets = []
     for name, sp in LEGENDS.items():
         sh = build(name, sp)
-        if write: sh.save(os.path.join(OUT, 'legend_' + name + '.png'))
+        if write and name not in GPT_DONE: sh.save(os.path.join(OUT, 'legend_' + name + '.png'))
         sheets.append(sh)
+    if write:
+        sys.path.insert(0, os.path.join(HERE, 'gpt_legends'))
+        import build as gpt_build
+        gpt_build.main()
     if preview:
         k = 5
         pv = Image.new('RGBA', (W * 16 * k + 10, len(sheets) * (H * k + 6) + 6), (70, 66, 80, 255))

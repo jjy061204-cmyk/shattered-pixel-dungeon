@@ -132,6 +132,7 @@ public class Messages {
 
 		String value = getFromBundle(key.toLowerCase(Locale.ENGLISH));
 		if (value != null){
+			value = com.shatteredpixel.shatteredpixeldungeon.AnotherMode.reword( key, value );
 			if (args.length > 0) return format(value, args);
 			else return value;
 		} else {

@@ -109,6 +109,32 @@ public class AnotherMode {
 		return hero != null && hero.another && hero.heroClass == HeroClass.TAMER;
 	}
 
+	//소환사로 하는 판에서는 동료·캡슐 문구의 '테이머/동료/캡슐'을 '소환사/소환수/소환서'로 바꿔 보여 줌
+	private static final String[] REWORD_KEYS = { "actors.mobs.tamerpartner.", "windows.wndtamer.", "ui.partnerpane.",
+			"actors.mobs.summons.", "items.potions.potionofexperience.partner", "items.tamingcapsule." };
+	private static final String[][] REWORD_KO = {
+			{"테이밍 캡슐로 잡아", "이차원 소환서로 불러내"},
+			{"캡슐에서", "소환서에서"}, {"캡슐로", "소환서로"}, {"캡슐을", "소환서를"}, {"캡슐이", "소환서가"},
+			{"캡슐은", "소환서는"}, {"캡슐과", "소환서와"}, {"캡슐", "소환서"}, {"테이밍 소환서", "이차원 소환서"},
+			{"테이머", "소환사"}, {"동료", "소환수"} };
+	private static final String[][] REWORD_EN = {
+			{"Taming Capsule", "Summoning Tome"}, {"taming capsule", "summoning tome"}, {"capsule", "tome"}, {"Capsule", "Tome"},
+			{"Tamer", "Summoner"}, {"tamer", "summoner"}, {"partner", "summon"}, {"Partner", "Summon"} };
+
+	public static String reword( String key, String value ){
+		if (value == null || !isSummoner( Dungeon.hero )) return value;
+		boolean hit = false;
+		for (String k : REWORD_KEYS) if (key.startsWith( k )) { hit = true; break; }
+		if (!hit && key.startsWith( "actors.hero.talent." )
+				&& com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon.scene() instanceof com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene){
+			hit = true;
+		}
+		if (!hit) return value;
+		for (String[] r : REWORD_KO) value = value.replace( r[0], r[1] );
+		for (String[] r : REWORD_EN) value = value.replace( r[0], r[1] );
+		return value;
+	}
+
 	//새 판을 시작할 때 (Dungeon.init, 영웅이 만들어진 뒤)
 	public static void onGameStart( Hero hero ){
 		hero.another = selected && available( hero.heroClass );
