@@ -106,8 +106,14 @@ def roster(path, k=5):
         for nm, v in m.SPECS.items():
             b = px3.build(textured(nm, v)); fw, fh = b.info['frame']; r.append(b.crop((0, 0, fw, fh)))
         rows.append(r)
-    import legends
-    rows.append([sh.crop((0, 0, legends.W, legends.H)) for sh in legends.main(write=False)])
+    import legends, os as _os
+    lr = []
+    for n in legends.LEGENDS:      # 게임에 쓰는 파일 그대로 (48칸 정밀판은 0.5배로 줄여 게임 크기로)
+        im = Image.open(_os.path.join(legends.OUT, 'legend_' + n + '.png')).convert('RGBA')
+        f = im.height; fr = im.crop((0, 0, f, f))
+        if f > 20: fr = fr.resize((f // 2, f // 2), Image.LANCZOS)
+        lr.append(fr)
+    rows.append(lr)
     cw = 22 * k + 8
     W = max(len(r) for r in rows) * cw + 40
     H = len(rows) * (22 * k + 14) + 10

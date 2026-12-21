@@ -87,14 +87,21 @@ def glow(layer, amt):
 def frames(name):
     sp = LEG[name]
     body, weap = base(name)
+    return frames_from(body, weap, sp)
+
+def frames_from(body, weap, sp):
+    """몸 겹·무기 겹 → 16장. sp: kind(sword·shift·custom), pivot, neck, split, angles/poses/attack, hand(앞손 칸 — 무기 위에 다시 얹음)"""
     fy = 44; px, py = sp['pivot']
+    hand = np.zeros_like(body)
+    for (x, y) in sp.get('hand', ()): hand[y, x] = body[y, x]
+    def comp(b, w, dx=0, dy=0):
+        return over(over(b, w), shift(hand, dx, dy) if (dx or dy) else hand)
     fr = []
-    full = over(body, weap)
+    full = comp(body, weap)
     fr.append(full)                                     # 0
-    b1 = body.copy(); top = body.copy(); top[sp['neck'] + 1:] = 0
+    top = body.copy(); top[sp['neck'] + 1:] = 0
     low = body.copy(); low[:sp['neck'] + 1] = 0
-    b1 = over(low, shift(top, 0, 1))
-    fr.append(over(b1, weap))                           # 1 숨쉬기
+    fr.append(comp(over(low, shift(top, 0, 1)), weap))  # 1 숨쉬기
     # 걷기 6장: 몸 들썩임 + 발 하나씩 들기
     plan = [(0, 'L'), (-1, 'L'), (-1, None), (0, 'R'), (-1, 'R'), (-1, None)]
     for bob, foot in plan:
@@ -115,24 +122,28 @@ def frames(name):
         a = np.asarray(c).copy(); a[..., 3] = (a[..., 3].astype(float) * (1.45 * k - 0.43)).clip(0, 255).astype(np.uint8)
         fr.append(a)
     # 공격 3장
-    if sp['kind'] == 'sword':
-        poses = [(-35, 0, 0), (140, 1, 0), (30, 1, 0)]      # 뒤로 치켜듦 → 앞으로 내려벰 → 되돌림
-        for ang, lean, lift in poses:
-            fr.append(shift(over(body, rot(weap, (px, py), ang)), lean, 0))
+    kind = sp['kind']
+    if kind == 'sword':
+        for ang, lean in zip(sp.get('angles', (-35, 140, 30)), (0, 1, 1)):   # 뒤로 치켜듦 → 앞으로 내려벰 → 되돌림
+            fr.append(shift(comp(body, rot(weap, (px, py), ang)), lean, 0))
+    elif kind == 'custom':
+        for w, lean in zip(sp['attack'](weap), (0, 1, 1)):
+            fr.append(shift(comp(body, w), lean, 0))
     else:
-        poses = [(0, -3, 0, 0), (2, -1, 1, 90), (1, 0, 1, 40)]   # 치켜듦 → 앞으로 내밀며 끝이 빛남 → 되돌림 (가는 지팡이는 돌리면 끊겨서 옮기기만)
+        poses = sp.get('poses', [(0, -3, 0, 0), (2, -1, 1, 90), (1, 0, 1, 40)])   # 치켜듦 → 앞으로 내밀며 끝이 빛남 → 되돌림 (가는 지팡이는 돌리면 끊겨서 옮기기만)
         for dx, lift, lean, g in poses:
             w = shift(weap, dx, lift)
             if g: w = glow(w, g)
-            fr.append(shift(over(body, w), lean, 0))
+            fr.append(shift(comp(body, w, dx, lift) if sp.get('hand_moves') else comp(body, w), lean, 0))
     sheet = Image.new('RGBA', (F * 16, F))
     for i, a in enumerate(fr): sheet.alpha_composite(Image.fromarray(a.astype(np.uint8)), (i * F, 0))
     return sheet
 
 def main(preview=None, write=True):
     sheets = {}
-    for n in LEG:
-        sh = frames(n); sheets[n] = sh
+    import variants
+    for n in list(LEG) + list(variants.VAR):
+        sh = frames(n) if n in LEG else variants.frames(n); sheets[n] = sh
         if write: sh.save(os.path.join(OUT, 'legend_' + n + '.png'))
     if preview:
         k = 4

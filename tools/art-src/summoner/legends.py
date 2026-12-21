@@ -341,7 +341,7 @@ def build(name, sp):
     return s
 
 # GPT 그림을 다듬은 정밀판(48x48, gpt_legends/build.py)이 있는 전설은 여기서 덮어쓰지 않음
-GPT_DONE = ('astrea', 'lunaris', 'elysia')
+GPT_DONE = ('astrea', 'lunaris', 'elysia', 'garon', 'silphina', 'barkan', 'kael', 'freya')
 
 def main(preview=None, write=True):
     sheets = []

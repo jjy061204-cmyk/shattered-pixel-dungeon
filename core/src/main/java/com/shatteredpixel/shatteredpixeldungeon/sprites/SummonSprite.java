@@ -95,16 +95,16 @@ public abstract class SummonSprite extends MobSprite {
 	public static class Magitech extends SummonSprite { public Magitech(){ super( "sprites/summons/magitech.png", 17, 18 ); } }
 	public static class ElfArcher extends SummonSprite { public ElfArcher(){ super( "sprites/summons/elf_archer.png", 17, 17 ); } }
 	public static class OrcWarrior extends SummonSprite { public OrcWarrior(){ super( "sprites/summons/orc_warrior.png", 16, 18 ); } }
-	public static class MonolithGolem extends SummonSprite { public MonolithGolem(){ super( "sprites/summons/monolith_golem.png", 22, 20 ); } }
-	public static class Minotaur extends SummonSprite { public Minotaur(){ super( "sprites/summons/minotaur.png", 20, 22 ); } }
-	public static class Harpy extends SummonSprite { public Harpy(){ super( "sprites/summons/harpy.png", 23, 20 ); } }
-	public static class Siren extends SummonSprite { public Siren(){ super( "sprites/summons/siren.png", 20, 21 ); } }
-	public static class Mermaid extends SummonSprite { public Mermaid(){ super( "sprites/summons/mermaid.png", 20, 22 ); } }
+	public static class MonolithGolem extends SummonSprite { public MonolithGolem(){ super( "sprites/summons/monolith_golem.png", 27, 24 ); } }
+	public static class Minotaur extends SummonSprite { public Minotaur(){ super( "sprites/summons/minotaur.png", 24, 24 ); } }
+	public static class Harpy extends SummonSprite { public Harpy(){ super( "sprites/summons/harpy.png", 26, 24 ); } }
+	public static class Siren extends SummonSprite { public Siren(){ super( "sprites/summons/siren.png", 24, 24 ); } }
+	public static class Mermaid extends SummonSprite { public Mermaid(){ super( "sprites/summons/mermaid.png", 25, 24 ); } }
 	public static class Astrea extends Legend { public Astrea(){ super( "sprites/summons/legend_astrea.png", 48 ); } }
 	public static class Lunaris extends Legend { public Lunaris(){ super( "sprites/summons/legend_lunaris.png", 48 ); } }
 	public static class Elysia extends Legend { public Elysia(){ super( "sprites/summons/legend_elysia.png", 48 ); } }
-	public static class Garon extends Legend { public Garon(){ super( "sprites/summons/legend_garon.png" ); } }
-	public static class Silphina extends Legend { public Silphina(){ super( "sprites/summons/legend_silphina.png" ); } }
+	public static class Garon extends Legend { public Garon(){ super( "sprites/summons/legend_garon.png", 48 ); } }
+	public static class Silphina extends Legend { public Silphina(){ super( "sprites/summons/legend_silphina.png", 48 ); } }
 
 	public static class HornRabbit extends SummonSprite { public HornRabbit(){ super( "sprites/summons/horn_rabbit.png", 18, 17 ); } }
 	public static class Mushling extends SummonSprite { public Mushling(){ super( "sprites/summons/mushling.png", 18, 16 ); } }
@@ -115,10 +115,10 @@ public abstract class SummonSprite extends MobSprite {
 	public static class Centaur extends SummonSprite { public Centaur(){ super( "sprites/summons/centaur.png", 18, 18 ); } }
 	public static class Salamander extends SummonSprite { public Salamander(){ super( "sprites/summons/salamander.png", 21, 16 ); } }
 	public static class DarkElf extends SummonSprite { public DarkElf(){ super( "sprites/summons/dark_elf.png", 18, 17 ); } }
-	public static class Griffin extends SummonSprite { public Griffin(){ super( "sprites/summons/griffin.png", 22, 20 ); } }
-	public static class Unicorn extends SummonSprite { public Unicorn(){ super( "sprites/summons/unicorn.png", 22, 21 ); } }
-	public static class Dullahan extends SummonSprite { public Dullahan(){ super( "sprites/summons/dullahan.png", 22, 20 ); } }
-	public static class Barkan extends Legend { public Barkan(){ super( "sprites/summons/legend_barkan.png" ); } }
-	public static class Kael extends Legend { public Kael(){ super( "sprites/summons/legend_kael.png" ); } }
-	public static class Freya extends Legend { public Freya(){ super( "sprites/summons/legend_freya.png" ); } }
+	public static class Griffin extends SummonSprite { public Griffin(){ super( "sprites/summons/griffin.png", 27, 24 ); } }
+	public static class Unicorn extends SummonSprite { public Unicorn(){ super( "sprites/summons/unicorn.png", 26, 24 ); } }
+	public static class Dullahan extends SummonSprite { public Dullahan(){ super( "sprites/summons/dullahan.png", 25, 24 ); } }
+	public static class Barkan extends Legend { public Barkan(){ super( "sprites/summons/legend_barkan.png", 48 ); } }
+	public static class Kael extends Legend { public Kael(){ super( "sprites/summons/legend_kael.png", 48 ); } }
+	public static class Freya extends Legend { public Freya(){ super( "sprites/summons/legend_freya.png", 48 ); } }
 }
