@@ -15,6 +15,7 @@
 #    · 빛은 왼쪽 위, 재질마다 4~6단(초록 6 · 상아 5 · 금 4)
 # 결과: base.npy · parts.npz → anim3.py (GRIP은 4판 그대로)
 import os
+import math
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -74,12 +75,14 @@ class Canvas:
 # 7판(12-21 밤): 뱀파이어 SD처럼 겉치마 자락이 바닥까지 흘러내려 드러나게 — 앞이 갈라진 겉치마 양쪽 자락이 61~62줄까지 늘어지고,
 #  자락 밑단은 큰 주름마다 물결지게(주름 마루는 아래로, 골은 위로), 가운데 앞자락 사이로만 프릴과 짧은 다리가 보임
 RUFFLE = [(28.5, 42.5), (36.5, 42.5), (39, 46), (41, 50), (42.6, 54), (43.4, 58.6), (21.6, 58.6), (22.4, 54), (24, 50), (26, 46)]
+# 8판(12-21 저녁): 원화처럼 겉치마가 양옆 끝까지 퍼지고(바깥 가장자리에도 금테), 바깥쪽 치맛단이 살짝 들려
+#  그 아래로만 상아 프릴이 겹겹이(가로 물결 단) 비어져 나옴 — 7판은 옆구리를 따라 상아 프릴이 세로 띠로 길게 보여 어색했음
 LEFT_PANEL = [(26.0, 41.2), (30.0, 42.2), (28.0, 46), (25.8, 50), (23.8, 54), (22.6, 58), (22.2, 61.2),
-              (20.4, 62.6), (18.4, 61.6), (16.4, 62.7), (14.4, 61.4), (12.8, 59.4), (12.6, 56), (13.8, 52), (16.4, 48.6), (19.8, 45.6), (23.2, 43.2)]
-RIGHT_PANEL = [(35.6, 42.2), (39.6, 41.2), (43.6, 43.4), (48.2, 46.2), (51.6, 49.6), (53.6, 53.4), (53.8, 57.4), (52.6, 60.6),
-               (50.6, 62.6), (48.4, 61.6), (46.2, 62.7), (44.0, 61.4), (43.0, 58), (41.6, 54), (39.8, 50), (37.6, 46)]
-BUSTLE = [(46, 44.4), (51.4, 46.8), (55.0, 50.4), (56.2, 54.6), (55.8, 59), (54.2, 62.4), (50, 63.4), (46, 63.0)]
-UNDER_L = [(11.6, 55.0), (13.6, 63.4), (17.6, 63.4), (22.0, 63.4), (22.2, 60.0), (12.8, 54.0)]
+              (20.4, 62.4), (18.2, 61.4), (15.8, 60.6), (13.2, 59.4), (10.8, 57.8), (10.0, 54.8), (11.2, 51.2), (13.8, 47.8), (17.6, 44.8), (22.6, 42.6)]
+RIGHT_PANEL = [(35.6, 42.2), (39.6, 41.2), (44.0, 43.2), (49.0, 45.6), (52.6, 48.6), (54.8, 52.2), (55.6, 55.8), (54.8, 58.0),
+               (52.4, 59.6), (50.4, 61.4), (48.2, 61.6), (46.2, 62.6), (44.0, 61.4), (43.0, 58), (41.6, 54), (39.8, 50), (37.6, 46)]
+BUSTLE = [(44.0, 61.0), (49.0, 60.6), (53.0, 59.0), (55.6, 56.8), (57.8, 57.2), (58.2, 60.2), (57.4, 63.4), (44.0, 63.4)]
+UNDER_L = [(22.0, 61.4), (17.6, 61.0), (13.0, 59.6), (10.0, 57.6), (7.8, 57.8), (7.4, 60.6), (8.4, 63.4), (22.0, 63.4)]
 BODICE = [(26.5, 37), (40.6, 37), (39.4, 41.6), (36.8, 42.6), (28.2, 42.6), (27.2, 41.6)]
 
 def shade_green(x, y, ridges, left_lit=True, base=2):
@@ -99,13 +102,17 @@ def build():
 
     # 1) 뒤에 깔린 프릴: 오른쪽 버슬 · 왼쪽 밑단 아래 프릴 — 겹겹이 물결
     def frill(x, y, x0, light_left=True):
-        band = (y + (1 if (x // 2) % 2 else 0)) % 3       # 비스듬한 겹 물결
-        k = ['W', 'C', 'c'][band]
-        if (x * 7 + y * 3) % 11 == 0 and k == 'C': k = 'W'
-        if not light_left and k == 'W' and x > x0 + 6: k = 'C'
+        # 8판: 가로로 겹친 프릴 단(3줄) — 윗줄 밝은 상아(군데군데 흰빛), 가운데 상아, 밑줄은 물결 밑단(두 칸마다 골이 짙음),
+        #  바깥 끝 두 칸은 한 단 어둡게 → 단과 단 사이가 또렷해 겹겹 프릴로 읽힘
+        band = y % 3
+        if band == 0: k = 'V' if x % 4 == 1 else 'W'
+        elif band == 1: k = 'W' if (x // 2) % 2 else 'C'
+        else: k = 'c' if x % 2 else 'C'
+        far = (x < x0 + 2) if light_left else (x > x0 + 11)
+        if far: k = {'V': 'W', 'W': 'C', 'C': 'c', 'c': 'q', 'q': 'q'}[k]
         return k
-    cv.fill(m_bus, lambda x, y: frill(x, y, 44, False))
-    cv.fill(m_ul, lambda x, y: frill(x, y, 11))
+    cv.fill(m_bus, lambda x, y: frill(x, y, 45, False))
+    cv.fill(m_ul, lambda x, y: frill(x, y, 7))
     # 버슬 아래 가장자리 물결 그늘
     for y, x in zip(*np.where(m_bus)):
         if not m_bus[min(F - 1, y + 1), x]: cv.put(x, y, 'c' if x % 2 else 'q')
@@ -146,8 +153,8 @@ def build():
         k = ramp[min(len(ramp) - 1, int(ph * len(ramp)))]
         if lit and ph < 0.12 and y < 55: k = '5'
         return k
-    cv.fill(m_lp, lambda x, y: drape(x, y, 27.5, [13.8, 16.9, 20.0], True))
-    cv.fill(m_rp, lambda x, y: drape(x, y, 38.0, [44.6, 47.8, 51.0], False))
+    cv.fill(m_lp, lambda x, y: drape(x, y, 27.5, [12.6, 16.2, 19.8], True))
+    cv.fill(m_rp, lambda x, y: drape(x, y, 38.0, [45.2, 48.8, 52.4], False))
     for m, ruf_side in ((m_lp, 1), (m_rp, -1)):
         ys, xs = np.where(m)
         for y, x in zip(ys, xs):
@@ -155,6 +162,10 @@ def build():
             # 앞자락 가장자리: 금테
             if m_ruf[y, x + ruf_side] and not m[y, x + ruf_side]:
                 cv.put(x, y, 'Y' if ruf_side > 0 and y % 2 == 0 else 'y')
+            # 8판: 바깥 가장자리에도 금테 (원화처럼 치마 둘레 전체가 금테), 바깥이 빈 칸이거나 프릴이면
+            out_x = x - ruf_side
+            if y >= 44 and 0 <= out_x < F and not m[y, out_x] and not m_bod[y, out_x]:
+                cv.put(x, y, 'Y' if ruf_side > 0 and y % 3 == 0 else 'y' if ruf_side > 0 else 'o')
             # 밑단: 맨 아래 짙은 금, 그 위 밝은 금 (빛 받는 왼쪽 자락은 더 밝게)
             if not below:
                 cv.put(x, y, 'o')
@@ -248,7 +259,7 @@ def build():
 #  지팡이를 든 오른팔·소맷부리, 치마에 얹은 왼손, 내딛는 발은 뒤집지 않음(지팡이·내딛는 발은 앞쪽인 오른쪽에 있어야 하므로).
 #  뒤집으면 오른팔에 가려 있던 드릴 아래쪽(4판에 그림이 없음)이 왼쪽에 비어서, 그 자리는 드릴 마디를 새로 찍어 메움
 MIRROR = True
-HAIR = {'a': (84, 38, 34), 'b': (140, 55, 35), 'd': (207, 116, 74), 'f': (242, 165, 108), 'h': (251, 187, 142),
+HAIR = {'a': (84, 38, 34), 'b': (140, 55, 35), 'e': (168, 82, 50), 'd': (207, 116, 74), 'f': (242, 165, 108), 'h': (251, 187, 142),
         'i': (251, 214, 169), 'j': (254, 239, 201)}
 
 def curl(cells, cx, top, w, h, flip=False):
@@ -269,6 +280,33 @@ def curl(cells, cx, top, w, h, flip=False):
             else: ch = 'd'
             if x in (x0, x1) and ch in 'ji': ch = 'f'
             cells[(x, y)] = ch
+
+
+# 8판 드릴 다시 칠하기 (화면 좌표, 뒤집은 뒤) — 2판 그림의 결(밝고 어두운 칸 배치)은 그대로 두고 빛깔만 바로잡음.
+#  4판에서 옮겨 온 드릴 아래쪽은 짙은 적갈색 칸이 대부분이라 '덜 칠한' 것처럼 보였음 →
+#  드릴을 5줄씩 마디로 나눠 마디마다 칸의 밝기 순서를 매겨, 원화 드릴처럼 복숭앗빛 금발(밝음) ~ 주황 그늘 ~ 주황 갈색 선(가장 짙음)
+#  여섯 단계에 차례대로 나눠 줌. 마디마다 밝은 칸이 생겨 롤이 겹친 모양이 살고, 검붉은 얼룩은 주황 갈색 선이 됨
+HAIR_RAMP = ['e', 'd', 'f', 'h', 'i', 'j']
+HAIR_SHARE = [0.12, 0.30, 0.54, 0.76, 0.91, 1.0]     # 어두운 쪽부터 누적 비율
+
+def paint_drills(out, parts):
+    YY = np.mgrid[0:F, 0:F][0]
+    for side in ('drillL', 'drillR'):
+        m = parts[side] & (YY < 43)
+        ys, xs = np.where(m)
+        if not len(ys): continue
+        y0 = ys.min()
+        lum = out[..., :3].astype(float) @ np.array([0.3, 0.55, 0.15])
+        for band in range(0, 64, 5):
+            sel = m & (YY >= y0 + band) & (YY < y0 + band + 5)
+            by, bx = np.where(sel)
+            if not len(by): continue
+            order = np.argsort(lum[by, bx], kind='stable')
+            n = len(order)
+            for r, idx in enumerate(order):
+                q = (r + 0.5) / n
+                k = next(i for i, c in enumerate(HAIR_SHARE) if q <= c)
+                out[by[idx], bx[idx], :3] = HAIR[HAIR_RAMP[k]]
 
 def compose():
     body, left_hand, right_cuff, legs, tails = build()
@@ -327,6 +365,9 @@ def compose():
             _, (iy, ix) = ndi.distance_transform_edt(~hair, return_indices=True)
             out[fill] = out[iy[fill], ix[fill]]
             parts['drillL'] |= fill
+
+    # 3-2) 8판(12-21 저녁): 드릴 끝이 덜 칠해 보이던 것 — 모양·결은 그대로, 빛깔만 마디별로 바로잡음 (paint_drills)
+    paint_drills(out, parts)
 
     # 4) 뒤집지 않는 것: 지팡이 든 오른팔(4판)과 늘어진 소맷부리, 치마에 얹은 왼손, 내딛는 발
     def put(x, y, ch):
