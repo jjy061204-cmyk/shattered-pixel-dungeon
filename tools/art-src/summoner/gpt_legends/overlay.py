@@ -33,16 +33,28 @@ def render(shapes, mats):
     return g, names
 
 def apply(o, shapes, mats):
-    """mats: {이름: (외곽선, 그늘, 바탕, 빛[, 'flat'])}"""
+    """mats: {이름: (외곽선, 그늘, 바탕, 빛[, 'flat' | 'tint'])}
+       tint: 밑그림이 있는 칸은 밑그림의 밝기 차례대로 네 단에 옮겨 칠함(밑그림의 주름·명암을 살림), 새로 생기는 칸만 베벨"""
     g, names = render(shapes, mats)
+    base = o.copy()
     o = o.copy()
     o[g == ERASE] = 0
     pal = {i + 1: mats[n] for i, n in enumerate(names)}
+    lum = lambda c: 0.3 * int(c[0]) + 0.59 * int(c[1]) + 0.11 * int(c[2])
+    tints = {}
+    for k, m in pal.items():
+        if len(m) > 4 and m[4] == 'tint':
+            ls = sorted(lum(base[y, x]) for y, x in zip(*np.where((g == k) & (base[..., 3] > 0))))
+            tints[k] = ls
     for y in range(F):
         for x in range(F):
             k = g[y, x]
             if k == 0 or k == ERASE: continue
             m = pal[k]
+            if k in tints and base[y, x, 3]:
+                ls = tints[k]; r = np.searchsorted(ls, lum(base[y, x])) / max(1, len(ls))
+                c = m[0] if r < 0.12 else m[1] if r < 0.45 else m[2] if r < 0.85 else m[3]
+                o[y, x, :3] = c; o[y, x, 3] = 255; continue
             if len(m) > 4 and m[4] == 'flat': c = m[2]
             else:
                 same = lambda xx, yy: 0 <= xx < F and 0 <= yy < F and g[yy, xx] == k
@@ -63,7 +75,7 @@ def apply(o, shapes, mats):
     for y in range(F):
         for x in range(F):
             k = g[y, x]
-            if k == 0 or k == ERASE or (len(pal[k]) > 4 and pal[k][4] == 'flat'): continue
+            if k == 0 or k == ERASE or (len(pal[k]) > 4 and pal[k][4] in ('flat', 'tint')): continue
             for dx, dy in ((1, 0), (0, 1)):
                 xx, yy = x + dx, y + dy
                 if 0 <= xx < F and 0 <= yy < F and g[yy, xx] == 0 and o[yy, xx, 3]:
