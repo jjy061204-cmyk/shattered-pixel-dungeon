@@ -1,5 +1,6 @@
 /*
  * Mirror Pixel Dungeon (Shattered Pixel Dungeon 모드)
+ * (12-22 아침부터 쓰지 않음 — 저장을 불러오면 무기 SummonTome으로 옮겨짐. 아래는 예전 설명)
  * 『이차원 소환서』: 어나더 테이머 '소환사'의 전용 유물 (예전 이름 계약 반지 — 클래스 이름은 저장 호환 때문에 그대로)
  *  - 소환수 저장: 소환수는 이 책 속에 담김 (vault — 담는 수 제한 없음, TamingCapsule.get()이 이 책의 저장소를 돌려줌)
  *  - 계약: 고른 주문서들을 바치면 장수만큼 계약이 쌓이고, 5장마다 소환 주문서 한 장 (남는 장수는 이어짐) — WndContract
@@ -74,6 +75,10 @@ public class ContractRing extends Artifact {
 		return mastery;
 	}
 
+	public int masteryExp(){
+		return masteryExp;
+	}
+
 	public static ContractRing equipped( Hero hero ){
 		if (hero == null || hero.belongings == null) return null;
 		return hero.belongings.artifact instanceof ContractRing ? (ContractRing) hero.belongings.artifact
@@ -100,7 +105,8 @@ public class ContractRing extends Artifact {
 	public void execute( Hero hero, String action ){
 		super.execute( hero, action );
 		if (action.equals( AC_CONTRACT )){
-			GameScene.show( new WndContract( this ) );
+			SummonTome t = SummonTome.held( hero );
+			if (t != null) GameScene.show( new WndContract( t ) );
 		} else if (action.equals( AC_BOOK )){
 			GameScene.show( new WndSummonBook( vault() ) );
 		}

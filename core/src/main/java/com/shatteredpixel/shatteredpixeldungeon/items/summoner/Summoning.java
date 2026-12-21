@@ -101,8 +101,8 @@ public class Summoning {
 			GLog.w( Messages.get( Summoning.class, "full", cap.slots() ) );
 			return false;
 		}
-		ContractRing ring = ContractRing.equipped( hero );
-		ContractRing tome = ring != null ? ring : ContractRing.held( hero );
+		SummonTome ring = SummonTome.equipped( hero );
+		SummonTome tome = ring != null ? ring : SummonTome.held( hero );
 		int stars = rollStars( ring == null ? 0 : ring.mastery() );
 		Class<? extends com.shatteredpixel.shatteredpixeldungeon.actors.mobs.summons.SummonMob> species;
 		if (stars == MAX_STARS){

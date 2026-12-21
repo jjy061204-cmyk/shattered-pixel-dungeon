@@ -79,7 +79,7 @@ public class SummonScroll extends Item {
 
 	@Override
 	public String desc(){
-		ContractRing ring = ContractRing.equipped( com.shatteredpixel.shatteredpixeldungeon.Dungeon.hero );
+		SummonTome ring = SummonTome.equipped( com.shatteredpixel.shatteredpixeldungeon.Dungeon.hero );
 		float[] o = Summoning.odds( ring == null ? 0 : ring.mastery() );
 		return Messages.get( this, "desc", fmt( o[0] ), fmt( o[1] ), fmt( o[2] ), fmt( o[3] ), fmt( o[4] ) );
 	}

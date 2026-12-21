@@ -1075,6 +1075,7 @@ public class TamerPartner {
 		//모드: 어나더 테이머 '소환사'의 소환수 별 (1~5성, 0 = 잡은 동료). 별에 따라 능력치가 오름 (items/summoner/Summoning)
 		public int stars = 0;
 		static final float[] STAR_HP  = { 1f, 1f, 1.1f, 1.2f, 1.32f, 1.45f };   //12-22 너프 (예전 1.25·1.6·2.05·2.6)
+		public static final float SUMMON_DMG = 0.4f;   //12-22 아침: 마법서 +10 원거리 200~300 → 약 70~90
 		static final float[] STAR_DMG = { 1f, 1f, 1.06f, 1.13f, 1.21f, 1.3f };   //12-22 너프 (예전 1.2·1.45·1.75·2.1)
 		int starStep(){ return Math.max( 0, Math.min( 5, stars ) - 1 ); }
 		public int nativeLvl = 1, baseHT = 10;
@@ -1148,6 +1149,10 @@ public class TamerPartner {
 		float capsuleBonus(){
 			return TamingCapsule.powerBonus();
 		}
+		//기술 피해 배율: 소환수는 SUMMON_DMG 를 함께 곱함
+		float skillBonus(){
+			return capsuleBonus() * (target instanceof com.shatteredpixel.shatteredpixeldungeon.actors.mobs.summons.SummonMob ? 0.6f : 1f);
+		}
 
 		// ── 장비 보너스: 석상이 들고 있던 무기·갑옷이 동료의 능력치를 더 올림
 		//무기: 공격력 +(3×티어 + 6×강화)%, 명중 +(티어 + 2×강화) / 갑옷: 방어 +(티어 + 강화), 회피 +강화
@@ -1204,10 +1209,14 @@ public class TamerPartner {
 		public float dmgMul(){
 			float f = dmgCurve( level ) / dmgCurve( nativeLvl ) * capsuleBonus() * kindDmg() * (1f + gearDmgPct() / 100f);
 			f *= STAR_DMG[Math.max( 0, Math.min( 5, stars ) )];
+			//소환수: 바탕 능력치가 1~5성 표에서 오고 원래 깊이가 낮아 레벨 배율이 너무 큼 → 깎음
+			if (target instanceof com.shatteredpixel.shatteredpixeldungeon.actors.mobs.summons.SummonMob) f *= SUMMON_DMG;
 			f *= 1f + 0.07f * talent( com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent.FERAL_POWER );
 			if (target != null && target.HP * 2 < target.HT) f *= 1f + sum( Tpl.LOW_HP_DMG, false );
 			f *= 1f + sum( Tpl.STAT_DMG, false );
 			if (has( Skill.COMMAND )) f *= 1.15f;
+			//소환서 궁극기 '이차원 강림'
+			if (target != null && target.buff( com.shatteredpixel.shatteredpixeldungeon.items.summoner.SummonTome.Advent.class ) != null) f *= 1.5f;
 			//광란·먹이 광란: 쓰러뜨릴 때마다 쌓임
 			if (target != null){
 				PartnerFrenzy fr = target.buff( PartnerFrenzy.class );
@@ -1439,11 +1448,11 @@ public class TamerPartner {
 					return false;
 				case THORN_AURA: {
 					//원소 기운: 매 턴 곁의 적에게 작은 피해 (재사용 대기 없음)
-					int dmg = Math.max( 1, Math.round( level * s.a * capsuleBonus() ) );
+					int dmg = Math.max( 1, Math.round( level * s.a * skillBonus() ) );
 					for (int n : PathFinder.NEIGHBOURS8){
 						Char ch = Actor.findChar( m.pos + n );
 						if (ch != null && ch.alignment == Char.Alignment.ENEMY && ch.isAlive()){
-							ch.damage( dmg, m );
+							hit( ch, dmg, m );
 							if (ch.sprite != null) burst( ch.sprite, s.tint, 2 );
 						}
 					}
@@ -1484,7 +1493,7 @@ public class TamerPartner {
 						Char ch = Actor.findChar( m.pos + n );
 						if (ch != null && ch.alignment == Char.Alignment.ENEMY){
 							any = true;
-							ch.damage( Math.round( (level / 2f + Random.NormalIntRange( 1, Math.max( 1, level ) )) * capsuleBonus() * s.b ), m );
+							hit( ch, Math.round( (level / 2f + Random.NormalIntRange( 1, Math.max( 1, level ) )) * skillBonus() * s.b ), m );
 							if (ch.isAlive() && s.buff != null) debuff( ch, s.buff, 1, m );
 						}
 					}
@@ -1506,7 +1515,7 @@ public class TamerPartner {
 					m.pos = dest;
 					Dungeon.level.occupyCell( m );
 					if (m.sprite != null) m.sprite.move( from, dest );
-					enemy.damage( Math.round( m.damageRoll() * dmgMul() * s.b ), m );
+					hit( enemy, Math.round( m.damageRoll() * dmgMul() * s.b ), m );
 					if (enemy.sprite != null) enemy.sprite.flash();
 					Sample.INSTANCE.play( Assets.Sounds.HIT_STRONG, 0.8f );
 					fx( m, "fx_skill", CharSprite.WARNING, s.title() );
@@ -1553,13 +1562,13 @@ public class TamerPartner {
 			if (Dungeon.level.distance( m.pos, enemy.pos ) > range || m.fieldOfView == null || !m.fieldOfView[enemy.pos]) return false;
 			Ballistica path = new Ballistica( m.pos, enemy.pos, Ballistica.PROJECTILE );
 			if (path.collisionPos != enemy.pos) return false;
-			int dmg = Math.round( (level / 2f + Random.NormalIntRange( 1, Math.max( 1, level ) )) * capsuleBonus() * mult );
+			int dmg = Math.round( (level / 2f + Random.NormalIntRange( 1, Math.max( 1, level ) )) * skillBonus() * mult );
 			if (m.sprite != null && m.sprite.parent != null){
 				com.shatteredpixel.shatteredpixeldungeon.effects.MagicMissile.boltFromChar( m.sprite.parent,
 						s == Skill.SAP_ROCK ? com.shatteredpixel.shatteredpixeldungeon.effects.MagicMissile.EARTH
 								: com.shatteredpixel.shatteredpixeldungeon.effects.MagicMissile.FORCE, m.sprite, enemy.pos, null );
 			}
-			enemy.damage( dmg, m );
+			hit( enemy, dmg, m );
 			if (enemy.isAlive() && debuffCls != null) debuff( enemy, debuffCls, 2f, m );
 			if (enemy.sprite != null) enemy.sprite.flash();
 			Sample.INSTANCE.play( Assets.Sounds.HIT_CRUSH, 0.7f, 1.3f );
@@ -1636,7 +1645,7 @@ public class TamerPartner {
 				com.shatteredpixel.shatteredpixeldungeon.effects.MagicMissile.boltFromChar( m.sprite.parent,
 						com.shatteredpixel.shatteredpixeldungeon.effects.MagicMissile.FORCE, m.sprite, t.pos, null );
 			}
-			t.damage( dmg, m );
+			hit( t, dmg, m );
 			if (t.sprite != null){
 				t.sprite.flash();
 				burst( t.sprite, 0xFFE070, 10 );
@@ -1694,7 +1703,7 @@ public class TamerPartner {
 		private void actHit( Mob m, Active a, Char t ){
 			if (t == null || !t.isAlive() || t.alignment != Char.Alignment.ENEMY) return;
 			if (a.mult > 0){
-				t.damage( actDamage( m, a, t ), m );
+				hit( t, actDamage( m, a, t ), m );
 				if (t.sprite != null){
 					t.sprite.flash();
 					burst( t.sprite, a.color, 6 );
@@ -2050,7 +2059,8 @@ public class TamerPartner {
 	public static final int OUT_UPGRADE = 5;
 	public static int maxOut(){
 		Hero h = Dungeon.hero;
-		int n = 2 + (TamingCapsule.capLevel() >= OUT_UPGRADE ? 1 : 0);
+		boolean vault = TamingCapsule.get() instanceof com.shatteredpixel.shatteredpixeldungeon.items.summoner.SummonVault;
+		int n = 2 + (!vault && TamingCapsule.capLevel() >= OUT_UPGRADE ? 1 : 0);
 		if (h != null && h.subClass == com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroSubClass.PACKMASTER){
 			n += 1 + h.pointsInTalent( com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent.LARGER_PACK );
 		}
@@ -2332,7 +2342,7 @@ public class TamerPartner {
 				for (int n : PathFinder.NEIGHBOURS8){
 					Char ch = Actor.findChar( partner.pos + n );
 					if (ch != null && ch != enemy && ch.alignment == Char.Alignment.ENEMY && ch.isAlive()){
-						ch.damage( Math.max( 1, Math.round( dmg * s.a ) ), partner );
+						hit( ch, Math.max( 1, Math.round( dmg * s.a ) ), partner );
 						if (ch.sprite != null) burst( ch.sprite, s.tint, 3 );
 					}
 				}
@@ -2342,7 +2352,7 @@ public class TamerPartner {
 					if (jumps >= 2) break;
 					if (o == enemy || o.alignment != Char.Alignment.ENEMY || !o.isAlive()) continue;
 					if (Dungeon.level.distance( o.pos, enemy.pos ) > 3 || !Dungeon.level.heroFOV[o.pos]) continue;
-					o.damage( Math.max( 1, Math.round( dmg * s.b ) ), partner );
+					hit( o, Math.max( 1, Math.round( dmg * s.b ) ), partner );
 					if (o.sprite != null){
 						o.sprite.flash();
 						burst( o.sprite, s.tint, 4 );
@@ -2413,8 +2423,16 @@ public class TamerPartner {
 	}
 
 	//동료의 원거리 기술·마법 피해도 레벨에 맞게 키움 (근접은 Char.attack 에서 이미 키움)
+	//기술 피해는 이미 레벨·강화로 계산해 넣으므로 Char.damage 에서 다시 키우지 않음 (12-22 아침: 두 번 곱해져 200~300이 나오던 것)
+	public static boolean RAW = false;
+	static void hit( Char ch, int dmg, Object src ){
+		boolean was = RAW;
+		RAW = true;
+		try { ch.damage( dmg, src ); } finally { RAW = was; }
+	}
+
 	public static int scaleIndirect( Char target, int dmg, Object src ){
-		if (MELEE || target.alignment != Char.Alignment.ENEMY) return dmg;
+		if (RAW || MELEE || target.alignment != Char.Alignment.ENEMY) return dmg;
 		Actor cur = Actor.currentActor();
 		Bond b = cur instanceof Mob ? ((Mob) cur).buff( Bond.class ) : null;
 		if (b == null) return dmg;
@@ -2472,11 +2490,11 @@ public class TamerPartner {
 		//죽음의 저주·고철 폭발: 쓰러지면서 곁의 적들에게 피해
 		for (Skill s : b.skills){
 			if (s.tpl == Tpl.FAINT_BURST){
-				int dmg = Math.round( (b.level / 2f + Random.NormalIntRange( 1, Math.max( 1, b.level ) )) * b.capsuleBonus() * s.a );
+				int dmg = Math.round( (b.level / 2f + Random.NormalIntRange( 1, Math.max( 1, b.level ) )) * b.skillBonus() * s.a );
 				for (int n : PathFinder.NEIGHBOURS8){
 					Char ch = Actor.findChar( m.pos + n );
 					if (ch != null && ch.alignment == Char.Alignment.ENEMY && ch.isAlive()){
-						ch.damage( dmg, m );
+						hit( ch, dmg, m );
 						if (ch.sprite != null) burst( ch.sprite, s.tint, 5 );
 					}
 				}

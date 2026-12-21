@@ -65,7 +65,7 @@ public class TamingCapsule extends Item {
 	public static TamingCapsule get(){
 		if (Dungeon.hero == null || Dungeon.hero.belongings == null) return null;
 		//소환사: 『이차원 소환서』 속의 저장소
-		com.shatteredpixel.shatteredpixeldungeon.items.summoner.ContractRing tome = Dungeon.hero.belongings.getItem( com.shatteredpixel.shatteredpixeldungeon.items.summoner.ContractRing.class );
+		com.shatteredpixel.shatteredpixeldungeon.items.summoner.SummonTome tome = Dungeon.hero.belongings.getItem( com.shatteredpixel.shatteredpixeldungeon.items.summoner.SummonTome.class );
 		if (tome != null) return tome.vault();
 		return Dungeon.hero.belongings.getItem( TamingCapsule.class );
 	}
@@ -88,6 +88,8 @@ public class TamingCapsule extends Item {
 	//동료 체력·공격력 보너스: 캡슐 강화 한 번마다 10% (테이머 레벨로는 더 이상 오르지 않음)
 	public static final float POWER_PER_UPGRADE = 0.10f;
 	public static float powerBonus(){
+		//소환사의 소환서: 강화 한 번마다 1.5%만 (대신 +5 전용기·+10 궁극기)
+		if (get() instanceof com.shatteredpixel.shatteredpixeldungeon.items.summoner.SummonVault) return 1f + 0.015f * capLevel();
 		return 1f + POWER_PER_UPGRADE * capLevel();
 	}
 

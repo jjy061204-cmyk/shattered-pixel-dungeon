@@ -521,6 +521,11 @@ public class GameScene extends PixelScene {
 		float partnerY = uiSize > 0 ? screentop + 2 : screentop + (landscape() ? 32 : 46) + (buffBarRowLimits[2] != 0 ? 7 : 0);
 		partnerPane.setRect( insets.left + 2, partnerY, com.shatteredpixel.shatteredpixeldungeon.ui.PartnerPane.WIDTH, com.shatteredpixel.shatteredpixeldungeon.ui.PartnerPane.HEIGHT );
 		add( partnerPane );
+		//모드: 소환사 전용 소환수 표시줄 (같은 자리, 소환수마다 한 줄)
+		com.shatteredpixel.shatteredpixeldungeon.ui.SummonPane summonPane = new com.shatteredpixel.shatteredpixeldungeon.ui.SummonPane();
+		summonPane.camera = uiCamera;
+		summonPane.setPos( insets.left + 2, partnerY );
+		add( summonPane );
 
 		resume = new ResumeIndicator();
 		resume.camera = uiCamera;

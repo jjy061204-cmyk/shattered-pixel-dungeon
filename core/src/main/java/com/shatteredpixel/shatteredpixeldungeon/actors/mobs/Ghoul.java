@@ -151,7 +151,10 @@ public class Ghoul extends Mob {
 
 	@Override
 	public void die(Object cause) {
-		if (cause != Chasm.class && cause != GhoulLifeLink.class && !Dungeon.level.pit[pos]){
+		//모드: 테이머 동료·소환수가 쓰러뜨린 구울은 다시 일어나지 않음 (드워프 왕 2페이즈가 끝나지 않던 것)
+		boolean byPartner = (cause instanceof Char && ((Char) cause).buff( TamerPartner.Bond.class ) != null)
+				|| cause instanceof com.shatteredpixel.shatteredpixeldungeon.actors.mobs.summons.SummonMob.SummonBolt;
+		if (!byPartner && cause != Chasm.class && cause != GhoulLifeLink.class && !Dungeon.level.pit[pos]){
 			Ghoul nearby = GhoulLifeLink.searchForHost(this);
 			if (nearby != null){
 				beingLifeLinked = true;

@@ -75,18 +75,64 @@ public class TimeCrystal extends Item {
 				GLog.w( Messages.get( this, "merge_need", need, stars ) );
 				return;
 			}
-			if (quantity() == need) detachAll( hero.belongings.backpack ); else quantity( quantity() - need );
-			TimeCrystal up = new TimeCrystal( stars + 1 );
-			if (!up.collect( hero.belongings.backpack )) Dungeon.level.drop( up, hero.pos ).sprite.drop();
-			GLog.p( Messages.get( this, "merged", need, stars, stars + 1 ) );
-			Sample.INSTANCE.play( Assets.Sounds.CHARMS, 1f, 0.9f + 0.1f * stars );
-			if (hero.sprite != null){
-				hero.sprite.operate( hero.pos );
-				hero.sprite.emitter().burst( Speck.factory( Speck.STAR ), 4 + 2 * stars );
+			//두 번 이상 합칠 수 있으면 막대로 몇 번 합칠지 고름
+			if (quantity() >= 2 * need || canCascade( hero )){
+				com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene.show( new com.shatteredpixel.shatteredpixeldungeon.windows.WndCrystalMerge( this ) );
+			} else {
+				merge( hero, 1, false );
 			}
-			hero.spendAndNext( 1f );
-			updateQuickslot();
 		}
+	}
+
+	//위 단계로 이어서 합칠 수 있는지 (한 번 합친 뒤 위 별 결정이 합칠 만큼 모이는지)
+	private boolean canCascade( Hero hero ){
+		if (stars + 1 >= MAX_STARS) return false;
+		TimeCrystal up = find( hero, stars + 1 );
+		int have = (up == null ? 0 : up.quantity()) + quantity() / mergeCost( stars );
+		return have >= mergeCost( stars + 1 );
+	}
+
+	public static TimeCrystal find( Hero hero, int stars ){
+		for (Item it : hero.belongings.backpack){
+			if (it instanceof TimeCrystal && ((TimeCrystal) it).stars == stars) return (TimeCrystal) it;
+		}
+		return null;
+	}
+
+	//times번 합침. cascade면 만든 결정을 위 별까지 모두 이어서 합침. 모두 1턴
+	public void merge( Hero hero, int times, boolean cascade ){
+		int need = mergeCost( stars );
+		times = Math.max( 0, Math.min( times, quantity() / need ) );
+		if (times <= 0 || stars >= MAX_STARS) return;
+		int used = times * need;
+		if (quantity() == used) detachAll( hero.belongings.backpack ); else quantity( quantity() - used );
+		TimeCrystal up = new TimeCrystal( stars + 1 );
+		up.quantity( times );
+		if (!up.collect( hero.belongings.backpack )) Dungeon.level.drop( up, hero.pos ).sprite.drop();
+		GLog.p( Messages.get( this, "merged_n", used, stars, times, stars + 1 ) );
+		int top = stars + 1;
+		if (cascade){
+			for (int s = stars + 1; s < MAX_STARS; s++){
+				TimeCrystal c = find( hero, s );
+				if (c == null) break;
+				int n = c.quantity() / mergeCost( s );
+				if (n <= 0) break;
+				int u = n * mergeCost( s );
+				if (c.quantity() == u) c.detachAll( hero.belongings.backpack ); else c.quantity( c.quantity() - u );
+				TimeCrystal nx = new TimeCrystal( s + 1 );
+				nx.quantity( n );
+				if (!nx.collect( hero.belongings.backpack )) Dungeon.level.drop( nx, hero.pos ).sprite.drop();
+				GLog.p( Messages.get( this, "merged_n", u, s, n, s + 1 ) );
+				top = s + 1;
+			}
+		}
+		Sample.INSTANCE.play( Assets.Sounds.CHARMS, 1f, 0.9f + 0.1f * top );
+		if (hero.sprite != null){
+			hero.sprite.operate( hero.pos );
+			hero.sprite.emitter().burst( Speck.factory( Speck.STAR ), Math.min( 20, 4 + 2 * top + times ) );
+		}
+		hero.spendAndNext( 1f );
+		updateQuickslot();
 	}
 
 	@Override

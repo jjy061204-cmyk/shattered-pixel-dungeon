@@ -119,6 +119,15 @@ public abstract class SummonMob extends Mob {
 		return super.drRoll() + Random.NormalIntRange( 0, drMax );
 	}
 
+	//소환서 궁극기 '이차원 강림' 동안 받는 피해 40% 감소
+	@Override
+	public void damage( int dmg, Object src ){
+		if (dmg > 0 && buff( com.shatteredpixel.shatteredpixeldungeon.items.summoner.SummonTome.Advent.class ) != null){
+			dmg = Math.max( 1, Math.round( dmg * 0.6f ) );
+		}
+		super.damage( dmg, src );
+	}
+
 	@Override
 	public float attackDelay(){
 		float d = super.attackDelay();

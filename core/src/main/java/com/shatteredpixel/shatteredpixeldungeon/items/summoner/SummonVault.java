@@ -76,7 +76,7 @@ public class SummonVault extends TamingCapsule {
 
 	//지금 영웅의 보관함 (없으면 null)
 	public static SummonVault get(){
-		ContractRing r = ContractRing.held( Dungeon.hero );
+		SummonTome r = SummonTome.held( Dungeon.hero );
 		return r == null ? null : r.vault();
 	}
 
@@ -86,5 +86,25 @@ public class SummonVault extends TamingCapsule {
 		old.stored.clear();
 		adoptUid( old );
 		level( old.level() );
+	}
+
+	//소환수는 소환서 안에서 빨리 회복함 (테이머의 캡슐보다 2.5배, 체력 35%면 다시 부를 수 있음 — 특성으로 더 낮아짐)
+	@Override
+	public boolean canSummon( com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob m ){
+		return m.HP >= m.HT * (summonThreshold() - 0.15f);
+	}
+
+	@Override
+	public void restTick(){
+		int p = com.shatteredpixel.shatteredpixeldungeon.Dungeon.hero == null ? 0
+				: com.shatteredpixel.shatteredpixeldungeon.Dungeon.hero.pointsInTalent( com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent.QUICK_REST );
+		float rate = 1f + 0.5f * p;
+		SummonTome tome = SummonTome.held( com.shatteredpixel.shatteredpixeldungeon.Dungeon.hero );
+		if (tome != null) tome.tick();
+		for (com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob m : stored){
+			com.shatteredpixel.shatteredpixeldungeon.actors.mobs.TamerPartner.Bond b = m.buff( com.shatteredpixel.shatteredpixeldungeon.actors.mobs.TamerPartner.Bond.class );
+			if (b != null && b.activeCd > 0) b.activeCd--;
+			if (m.HP < m.HT) m.HP = Math.min( m.HT, m.HP + Math.max( 1, Math.round( m.HT / 24f * rate ) ) );
+		}
 	}
 }

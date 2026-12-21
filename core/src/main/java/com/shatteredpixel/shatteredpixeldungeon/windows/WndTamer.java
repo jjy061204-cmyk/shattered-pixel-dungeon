@@ -268,9 +268,16 @@ public class WndTamer extends Window {
 
 	// ───────────────────────── 동료 창 ─────────────────────────
 
+	//소환사의 창은 남빛·은 테두리 (테이머와 구분)
+	public static com.watabou.noosa.NinePatch chromeFor( TamingCapsule cap ){
+		if (cap instanceof com.shatteredpixel.shatteredpixeldungeon.items.summoner.SummonVault) return com.shatteredpixel.shatteredpixeldungeon.ui.SummonPane.windowChrome();
+		return com.shatteredpixel.shatteredpixeldungeon.Chrome.get( com.shatteredpixel.shatteredpixeldungeon.Chrome.Type.WINDOW );
+	}
+
 	public static class WndPartner extends Window {
 
 		public WndPartner( final TamingCapsule cap, final Mob m ){
+			super( 0, 0, chromeFor( cap ) );
 			int W = width();
 			final TamerPartner.Bond b = m.buff( TamerPartner.Bond.class );
 			final boolean out = TamerPartner.activePartners().contains( m );
@@ -727,11 +734,31 @@ public class WndTamer extends Window {
 	public static class WndTeach extends Window {
 
 		public WndTeach( final TamingCapsule cap, final Mob m ){
-			this( cap, m, false );
+			this( cap, m, canLearnAny( m ) ? 2 : 0 );
 		}
 
-		//general=false: 이 몬스터만의 고유 기술 3개, true: 유형(근접·원거리·특수)의 일반 기술
 		public WndTeach( final TamingCapsule cap, final Mob m, final boolean general ){
+			this( cap, m, general ? 1 : 0 );
+		}
+
+		//지금 바로 배울 수 있는 기술만 (소환수 표시줄의 '+' 배지)
+		public static WndTeach ready( TamingCapsule cap, Mob m ){
+			return new WndTeach( cap, m, 2 );
+		}
+
+		static boolean canLearnAny( Mob m ){
+			TamerPartner.Bond b = m.buff( TamerPartner.Bond.class );
+			if (b == null) return false;
+			for (TamerPartner.Skill k : TamerPartner.learnable( m )){
+				if (!b.skills.contains( k ) && b.level >= TamerPartner.learnLevel( m, k ) && b.tp >= TamerPartner.learnCost( m, k )) return true;
+			}
+			return false;
+		}
+
+		//mode 0: 이 몬스터만의 고유 기술, 1: 유형(근접·원거리·특수)의 일반 기술, 2: 지금 배울 수 있는 것 모두 (배울 레벨 순)
+		private WndTeach( final TamingCapsule cap, final Mob m, final int mode ){
+			super( 0, 0, chromeFor( cap ) );
+			final boolean general = mode == 1;
 			int W = width();
 			final TamerPartner.Bond b = m.buff( TamerPartner.Bond.class );
 			final TamerPartner.Kind kind = TamerPartner.kindOf( m );
@@ -744,23 +771,42 @@ public class WndTamer extends Window {
 			add( d );
 			float y = d.bottom() + 4;
 			//쪽 바꾸기: 고유 기술 / 유형 기술
-			RedButton tabU = new RedButton( Messages.get( WndTamer.class, "tab_unique" ) ){
+			RedButton tabR = new RedButton( Messages.get( WndTamer.class, "tab_ready" ), 7 ){
 				@Override
-				protected void onClick(){ hide(); GameScene.show( new WndTeach( cap, m, false ) ); }
+				protected void onClick(){ hide(); GameScene.show( new WndTeach( cap, m, 2 ) ); }
 			};
-			RedButton tabG = new RedButton( Messages.get( WndTamer.class, "tab_" + kind.name().toLowerCase() ) ){
+			RedButton tabU = new RedButton( Messages.get( WndTamer.class, "tab_unique" ), 7 ){
 				@Override
-				protected void onClick(){ hide(); GameScene.show( new WndTeach( cap, m, true ) ); }
+				protected void onClick(){ hide(); GameScene.show( new WndTeach( cap, m, 0 ) ); }
 			};
-			tabU.setRect( 0, y, (W - 2) / 2f, 16 );
-			tabG.setRect( tabU.right() + 2, y, (W - 2) / 2f, 16 );
-			tabU.enable( general ); tabG.enable( !general );
-			tabU.textColor( general ? 0xFFFFFF : 0xFFB0FF );
-			tabG.textColor( !general ? 0xFFFFFF : 0xFFE070 );
-			add( tabU ); add( tabG );
+			RedButton tabG = new RedButton( Messages.get( WndTamer.class, "tab_" + kind.name().toLowerCase() ), 7 ){
+				@Override
+				protected void onClick(){ hide(); GameScene.show( new WndTeach( cap, m, 1 ) ); }
+			};
+			float tw = (W - 4) / 3f;
+			tabR.setRect( 0, y, tw, 16 );
+			tabU.setRect( tabR.right() + 2, y, tw, 16 );
+			tabG.setRect( tabU.right() + 2, y, tw, 16 );
+			tabR.enable( mode != 2 ); tabU.enable( mode != 0 ); tabG.enable( mode != 1 );
+			tabR.textColor( mode == 2 ? 0xFFFFFF : 0x80FF90 );
+			tabU.textColor( mode == 0 ? 0xFFFFFF : 0xFFB0FF );
+			tabG.textColor( mode == 1 ? 0xFFFFFF : 0xFFE070 );
+			add( tabR ); add( tabU ); add( tabG );
 			y = tabU.bottom() + 3;
 			ArrayList<TamerPartner.Skill> list = new ArrayList<>();
-			if (general){
+			if (mode == 2){
+				for (TamerPartner.Skill k : TamerPartner.learnable( m )){
+					if (!b.skills.contains( k ) && b.level >= TamerPartner.learnLevel( m, k ) && b.tp >= TamerPartner.learnCost( m, k )) list.add( k );
+				}
+				if (list.isEmpty()){
+					RenderedTextBlock none = PixelScene.renderTextBlock( Messages.get( WndTamer.class, "none_ready" ), 6 );
+					none.hardlight( 0xAAAAAA );
+					none.maxWidth( W );
+					none.setPos( 0, y + 2 );
+					add( none );
+					y = none.bottom() + 4;
+				}
+			} else if (general){
 				//유형(계통) 기술: 배울 수 있는 것 가운데 고유 기술이 아닌 것 (소환수는 계통 공용 기술)
 				for (TamerPartner.Skill k : TamerPartner.learnable( m )) if (!k.unique) list.add( k );
 			}

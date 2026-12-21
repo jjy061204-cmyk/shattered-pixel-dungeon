@@ -11,6 +11,7 @@ import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.Scroll;
 import com.shatteredpixel.shatteredpixeldungeon.items.summoner.ContractRing;
+import com.shatteredpixel.shatteredpixeldungeon.items.summoner.SummonTome;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
@@ -30,15 +31,15 @@ public class WndContract extends Window {
 	private static final int ROW = 18;
 	private static final int PER_PAGE = 6;
 
-	private final ContractRing tome;
+	private final SummonTome tome;
 	private final LinkedHashMap<Item, Integer> picks;
 	private final int page;
 
-	public WndContract( ContractRing tome ){
+	public WndContract( SummonTome tome ){
 		this( tome, new LinkedHashMap<Item, Integer>(), 0 );
 	}
 
-	private WndContract( ContractRing tome, LinkedHashMap<Item, Integer> picks, int page ){
+	private WndContract( SummonTome tome, LinkedHashMap<Item, Integer> picks, int page ){
 		super();
 		this.tome = tome;
 		this.picks = picks;

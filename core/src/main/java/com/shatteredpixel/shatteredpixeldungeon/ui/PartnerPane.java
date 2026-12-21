@@ -161,7 +161,8 @@ public class PartnerPane extends Button {
 	public void update(){
 		super.update();
 		TamingCapsule cap = Dungeon.hero == null ? null : TamingCapsule.get();
-		visible = cap != null;
+		//소환사는 SummonPane이 대신 보여 줌
+		visible = cap != null && !(cap instanceof com.shatteredpixel.shatteredpixeldungeon.items.summoner.SummonVault);
 		hotArea.active = visible;
 		if (!visible) return;
 		glow += Game.elapsed;

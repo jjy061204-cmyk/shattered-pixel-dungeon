@@ -170,11 +170,11 @@ public class AnotherMode {
 			stripTamerKit( hero );
 			com.shatteredpixel.shatteredpixeldungeon.items.summoner.SummonScroll scroll = new com.shatteredpixel.shatteredpixeldungeon.items.summoner.SummonScroll();
 			scroll.collect( hero.belongings.backpack );
-			com.shatteredpixel.shatteredpixeldungeon.items.summoner.ContractRing ring = new com.shatteredpixel.shatteredpixeldungeon.items.summoner.ContractRing();
-			ring.identify();
-			hero.belongings.artifact = ring;
-			ring.activate( hero );
-			Dungeon.quickslot.setSlot( 0, ring );
+			//『이차원 소환서』는 무기 (테이머의 장갑 대신 손에 듦)
+			com.shatteredpixel.shatteredpixeldungeon.items.summoner.SummonTome tome = new com.shatteredpixel.shatteredpixeldungeon.items.summoner.SummonTome();
+			tome.identify();
+			hero.belongings.weapon = tome;
+			Dungeon.quickslot.setSlot( 0, tome );
 			Dungeon.quickslot.setSlot( 1, scroll );
 		}
 	}
@@ -203,7 +203,9 @@ public class AnotherMode {
 	//저장을 불러온 뒤 (Dungeon.loadGame): 예전 판 소환사 — 테이밍 캡슐·소환수 책 아이템 속 소환수를 『이차원 소환서』로 옮기고 도구가방을 치움
 	public static void onLoad( Hero hero ){
 		if (!isSummoner( hero )) return;
-		com.shatteredpixel.shatteredpixeldungeon.items.summoner.ContractRing ring = com.shatteredpixel.shatteredpixeldungeon.items.summoner.ContractRing.held( hero );
+		//12-22 아침: 예전 유물 『이차원 소환서』(ContractRing) → 무기 SummonTome
+		migrateTome( hero );
+		com.shatteredpixel.shatteredpixeldungeon.items.summoner.SummonTome ring = com.shatteredpixel.shatteredpixeldungeon.items.summoner.SummonTome.held( hero );
 		java.util.ArrayList<com.shatteredpixel.shatteredpixeldungeon.items.TamingCapsule> olds = new java.util.ArrayList<>();
 		int slot = -1;
 		for (com.shatteredpixel.shatteredpixeldungeon.items.Item it : hero.belongings.backpack){
@@ -216,7 +218,7 @@ public class AnotherMode {
 		if (olds.isEmpty() && !hadBag && ring != null) return;
 		stripTamerKit( hero );
 		if (ring == null){
-			ring = new com.shatteredpixel.shatteredpixeldungeon.items.summoner.ContractRing();
+			ring = new com.shatteredpixel.shatteredpixeldungeon.items.summoner.SummonTome();
 			ring.identify();
 			if (!ring.collect( hero.belongings.backpack )) Dungeon.level.drop( ring, hero.pos );
 		}
@@ -229,6 +231,26 @@ public class AnotherMode {
 			Dungeon.quickslot.clearItem( c );
 		}
 		if (slot >= 0) Dungeon.quickslot.setSlot( slot, ring );
+	}
+
+	private static void migrateTome( Hero hero ){
+		com.shatteredpixel.shatteredpixeldungeon.items.summoner.ContractRing old = hero.belongings.getItem( com.shatteredpixel.shatteredpixeldungeon.items.summoner.ContractRing.class );
+		if (old == null) return;
+		int slot = Dungeon.quickslot.getSlot( old );
+		if (hero.belongings.artifact == old) hero.belongings.artifact = null;
+		else if (hero.belongings.misc == old) hero.belongings.misc = null;
+		else old.detachAll( hero.belongings.backpack );
+		for (Buff b : hero.buffs()){
+			if (b instanceof com.shatteredpixel.shatteredpixeldungeon.items.summoner.ContractRing.Pact) b.detach();
+		}
+		Dungeon.quickslot.clearItem( old );
+		com.shatteredpixel.shatteredpixeldungeon.items.summoner.SummonTome tome = com.shatteredpixel.shatteredpixeldungeon.items.summoner.SummonTome.from( old );
+		if (hero.belongings.weapon == null){
+			hero.belongings.weapon = tome;
+		} else if (!tome.collect( hero.belongings.backpack )){
+			Dungeon.level.drop( tome, hero.pos );
+		}
+		if (slot >= 0) Dungeon.quickslot.setSlot( slot, tome );
 	}
 
 	//기록·이어하기 칸의 영웅 아이콘 빛깔 (어나더)

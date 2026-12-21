@@ -156,6 +156,8 @@ public class DwarfKing extends Mob {
 		if (phase == 1 && HP <= (Dungeon.isChallenged(Challenges.STRONGER_BOSSES) ? 100 : 50)){
 			damage( 0, this );
 		}
+		//모드: 체력바가 안 붙은 채로 싸움이 이어지면 (동료가 먼저 깨운 경우 등) 영웅이 볼 때 붙임
+		if (!BossHealthBar.isAssigned() && Dungeon.level.heroFOV[pos]) notice();
 
 		if (pos == CityBossLevel.throne){
 			throwItems();

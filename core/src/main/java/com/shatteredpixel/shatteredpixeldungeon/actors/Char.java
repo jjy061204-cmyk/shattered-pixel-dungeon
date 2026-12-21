@@ -1021,6 +1021,7 @@ public abstract class Char extends Actor {
 			//모드: 에테르 갑주 + 에테르 차폐의 마법 방어력
 			if (this instanceof Hero) {
 				dmg -= com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.magicknight.EtherArmor.magicBlock( (Hero) this );
+				dmg -= com.shatteredpixel.shatteredpixeldungeon.items.summoner.SummonTome.magicBlock( (Hero) this );
 			}
 			if (dmg < 0) dmg = 0;
 		}
