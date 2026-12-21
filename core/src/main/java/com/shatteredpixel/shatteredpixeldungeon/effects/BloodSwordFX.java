@@ -4,10 +4,11 @@
  *  - 소환: 핏빛 성배 기술 '피의 검'의 솟는 핏줄기가 온전한 칼날로 굳어, 영웅 앞에 검이 곧게 서서 붉게 빛났다가
  *    앞으로 한 번 그어 내리며 핏빛 빛으로 흩어져 몸에 스며듦 (검은 남지 않음)
  *  - 참격(12-21 2판): 기사의 장검처럼 3연격 — 1타 내려베기 → 2타 올려베기(서로 다른 방향) → 3타 찌르기.
- *    베기는 반투명한 붉은빛 큰 참격이 휩쓸고(날 끝이 빠르게 출발해 끝에서 느려지며, 지나간 자리는 흰빛 → 분홍 → 핏빛으로 식음)
- *    뱀파이어 둘레로 검풍 고리가 퍼짐. 찌르기는 앞에 핏빛 빛이 모였다가 창끝처럼 뾰족한 핏빛 칼날이 3칸 넘게 뻗고 끝에서 충격파.
+ *    베기는 큰 참격이 휩쓸고(날 끝이 빠르게 출발해 끝에서 느려지며, 지나간 자리는 달아오른 주홍 → 진홍 → 검붉게 식음)
+ *    뱀파이어 둘레로 검풍 고리가 퍼짐. 찌르기는 앞에 붉은 빛이 모였다가 창끝처럼 뾰족한 칼날이 약 3칸(꿰뚫는 마지막 칸)까지 뻗고 끝에서 충격파.
+ *    12-21 3판: 기존 뱀파이어 기술(밝은 핏빛)과 다르게 짙은 적색 — 빛 섞기 없이 보통으로 겹쳐 그려 짙게 보임, 큰 참격은 조금 앞으로
  *    날이 실제로 지나가는 순간에 맞은 적마다 십자 섬광·고리·핏방울(Impact)과 칼자국(Cut), 큰 타격에 화면 흔들림.
- *    그림은 0.018초마다 한 장씩 촘촘히 찍어 두었고 시간으로 장을 고르므로 끊기지 않음 (모두 빛 섞기라 반투명하게 빛남)
+ *    그림은 0.018초마다 한 장씩 촘촘히 찍어 두었고 시간으로 장을 고르므로 끊기지 않음
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -42,9 +43,9 @@ public class BloodSwordFX {
 	//큰 참격: 64x64 20장, 0.018초마다, 축 (18,32). 날 끝은 -120도 → +115도를 0.2초 동안 (1-(1-u)^2.5)로 휩쓺
 	private static final int SW_N = 20;
 	private static final float SW_DT = 0.018f, SW_T = 0.2f, A0 = -120f, A1 = 115f, SW_E = 2.5f;
-	//찌르기: 80x32 22장, 0.018초마다, 축 (8,16). 0.07초 모으고 0.06초 동안 칼끝이 그림 x 12 → 66으로 뻗음 (1-(1-s)^2)
+	//찌르기: 80x32 22장, 0.018초마다, 축 (8,16). 0.07초 모으고 0.06초 동안 칼끝이 그림 x 12 → 53으로 뻗음 (1-(1-s)^2) — 영웅에게서 약 3칸
 	private static final int TH_N = 22;
-	private static final float TH_DT = 0.018f, TH_W0 = 0.07f, TH_S = 0.06f, TH_X0 = 12f, TH_LEN = 54f, TH_AXIS = 8f;
+	private static final float TH_DT = 0.018f, TH_W0 = 0.07f, TH_S = 0.06f, TH_X0 = 12f, TH_LEN = 41f, TH_AXIS = 8f;
 
 	//영웅의 내려베는 동작(초당 18장, 3번째 장부터 내려벰)에 맞춘 시작 시각
 	private static final float SW_DELAY = 0.15f, TH_DELAY = 0.1f;
@@ -85,7 +86,8 @@ public class BloodSwordFX {
 		} else {
 			//1타: 위에서 아래로 내려베기 / 2타: 아래에서 위로 올려베기 (왼쪽을 볼 땐 거울처럼 — 위아래는 늘 같게)
 			boolean mirror = step % 3 == 0 ? !right : right;
-			from.parent.add( new Sweep( c.x - dx * 2f, c.y - dy * 2f, a, mirror, SW_DELAY ) );
+			//12-21 3판: 큰 참격을 조금 앞으로 (축이 영웅 중심보다 3칸의 1/5쯤 앞)
+			from.parent.add( new Sweep( c.x + dx * 3f, c.y + dy * 3f, a, mirror, SW_DELAY ) );
 			from.parent.add( new Ring( c.x, c.y, SW_DELAY + 0.03f ) );
 			float tt = SW_DELAY + sweepPass( a, a, mirror );
 			from.parent.add( new Cut( t.x, t.y, step % 3 == 0 ? a + 55f * side : a - 50f * side, tt, 1f ) );
@@ -127,7 +129,7 @@ public class BloodSwordFX {
 		ch.sprite.parent.add( new Impact( ch.sprite, delay, shake ) );
 	}
 
-	//큰 참격 (빛 섞기)
+	//큰 참격
 	public static class Sweep extends Image {
 		private final float delay;
 		private float t = 0;
@@ -152,15 +154,9 @@ public class BloodSwordFX {
 			visible = true;
 			frame( f * 64, SWEEP_Y, 64, 64 );
 		}
-		@Override
-		public void draw() {
-			Blending.setLightMode();
-			super.draw();
-			Blending.setNormalMode();
-		}
 	}
 
-	//찌르기 (빛 섞기)
+	//찌르기
 	public static class Thrust extends Image {
 		private final float delay;
 		private float t = 0;
@@ -183,12 +179,6 @@ public class BloodSwordFX {
 			if (f >= TH_N){ killAndErase(); return; }
 			visible = true;
 			frame( f * 80, THRUST_Y, 80, 32 );
-		}
-		@Override
-		public void draw() {
-			Blending.setLightMode();
-			super.draw();
-			Blending.setNormalMode();
 		}
 	}
 
@@ -213,12 +203,6 @@ public class BloodSwordFX {
 			if (f >= 12){ killAndErase(); return; }
 			visible = true;
 			frame( f * 64, RING_Y, 64, 64 );
-		}
-		@Override
-		public void draw() {
-			Blending.setLightMode();
-			super.draw();
-			Blending.setNormalMode();
 		}
 	}
 
@@ -257,12 +241,6 @@ public class BloodSwordFX {
 				killAndErase();
 			}
 		}
-		@Override
-		public void draw() {
-			Blending.setLightMode();
-			super.draw();
-			Blending.setNormalMode();
-		}
 	}
 
 	//맞은 자리: 십자 섬광 + 퍼지는 고리 + 핏방울 (적을 따라 움직임)
@@ -298,12 +276,6 @@ public class BloodSwordFX {
 			if (f >= 8){ killAndErase(); return; }
 			visible = on.visible;
 			frame( f * 32, IMPACT_Y, 32, 32 );
-		}
-		@Override
-		public void draw() {
-			Blending.setLightMode();
-			super.draw();
-			Blending.setNormalMode();
 		}
 	}
 
