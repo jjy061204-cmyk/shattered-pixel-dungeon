@@ -94,14 +94,21 @@ def frames_from(body, weap, sp):
     fy = 44; px, py = sp['pivot']
     hand = np.zeros_like(body)
     for (x, y) in sp.get('hand', ()): hand[y, x] = body[y, x]
-    def comp(b, w, dx=0, dy=0):
+    def comp(b, w, dx=0, dy=0, under=False):
+        if under: return over(over(w, b), hand)          # 무기를 몸 뒤에 (대기·걷기 때 땅에 꽂거나 등에 멘 무기)
         return over(over(b, w), shift(hand, dx, dy) if (dx or dy) else hand)
     fr = []
-    full = comp(body, weap)
+    if sp.get('rest_weapon') is not None:
+        rw = sp['rest_weapon'](weap)
+        full = comp(body, rw, under=sp.get('rest_under', False))
+    else:
+        full = comp(body, weap)
     fr.append(full)                                     # 0
     top = body.copy(); top[sp['neck'] + 1:] = 0
     low = body.copy(); low[:sp['neck'] + 1] = 0
-    fr.append(comp(over(low, shift(top, 0, 1)), weap))  # 1 숨쉬기
+    fr.append(over(over(low, shift(top, 0, 1)), full) if False else
+              (comp(over(low, shift(top, 0, 1)), sp['rest_weapon'](weap), under=sp.get('rest_under', False)) if sp.get('rest_weapon') is not None
+               else comp(over(low, shift(top, 0, 1)), weap)))  # 1 숨쉬기
     # 걷기 6장: 몸 들썩임 + 발 하나씩 들기
     plan = [(0, 'L'), (-1, 'L'), (-1, None), (0, 'R'), (-1, 'R'), (-1, None)]
     for bob, foot in plan:

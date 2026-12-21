@@ -51,9 +51,20 @@ def apply(o, shapes, mats):
             k = g[y, x]
             if k == 0 or k == ERASE: continue
             m = pal[k]
-            if k in tints and base[y, x, 3]:
+            opt = m[5] if len(m) > 5 else {}
+            if opt.get('under') and base[y, x, 3]:
+                continue                                              # 몸 뒤: 밑그림이 있는 칸은 그대로
+            if k in tints and base[y, x, 3] and not opt.get('repaint'):
                 ls = tints[k]; r = np.searchsorted(ls, lum(base[y, x])) / max(1, len(ls))
                 c = m[0] if r < 0.12 else m[1] if r < 0.45 else m[2] if r < 0.85 else m[3]
+                o[y, x, :3] = c; o[y, x, 3] = 255; continue
+            if 'pat' in opt:
+                # 새로 생기는 칸: 결 무늬(머리 가닥·천 주름) + 왼쪽 위 빛·오른쪽 아래 그늘
+                same = lambda xx, yy: 0 <= xx < F and 0 <= yy < F and g[yy, xx] == k
+                v = opt['pat'](x, y)
+                if not same(x - 1, y) or not same(x, y - 1): v += 0.22
+                if not same(x + 1, y) or not same(x, y + 1): v -= 0.22
+                c = m[0] if v < 0.14 else m[1] if v < 0.42 else m[2] if v < 0.74 else m[3]
                 o[y, x, :3] = c; o[y, x, 3] = 255; continue
             if len(m) > 4 and m[4] == 'flat': c = m[2]
             else:
@@ -69,15 +80,38 @@ def apply(o, shapes, mats):
             if o[y, x, 3]: continue
             for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
                 xx, yy = x + dx, y + dy
-                if 0 <= xx < F and 0 <= yy < F and 0 < g[yy, xx] < ERASE and o[yy, xx, 3]:
+                if 0 <= xx < F and 0 <= yy < F and 0 < g[yy, xx] < ERASE and o[yy, xx, 3] and not (len(pal[g[yy, xx]]) > 4 and pal[g[yy, xx]][4] == 'flat'):
                     o[y, x, :3] = pal[g[yy, xx]][0]; o[y, x, 3] = 255; break
     # 덧씌운 칸과 아래 몸 사이의 경계: 덧씌운 쪽 가장자리 아래·오른쪽을 외곽선 색으로 한 칸 (겹이 또렷하게)
     for y in range(F):
         for x in range(F):
             k = g[y, x]
             if k == 0 or k == ERASE or (len(pal[k]) > 4 and pal[k][4] in ('flat', 'tint')): continue
+            if len(pal[k]) > 5 and pal[k][5].get('under'): continue
             for dx, dy in ((1, 0), (0, 1)):
                 xx, yy = x + dx, y + dy
                 if 0 <= xx < F and 0 <= yy < F and g[yy, xx] == 0 and o[yy, xx, 3]:
                     o[y, x, :3] = pal[k][0]; break
     return o
+
+
+# ---------- 결 무늬 (0~1) ----------
+import math
+def strands(ang_deg, period=2.6, base=0.55, amp=0.22, grad=0.012):
+    """머리 가닥: ang 방향으로 흐르는 줄 + 위가 밝게"""
+    a = math.radians(ang_deg); nx, ny = -math.sin(a), math.cos(a)
+    def f(x, y):
+        t = (x * nx + y * ny) / period
+        return base + amp * math.sin(t * 2 * math.pi) - grad * (y - 20)
+    return f
+
+def folds(period=3.2, base=0.55, amp=0.2, grad=0.01):
+    """천 주름: 세로 주름 + 아래로 갈수록 어둡게"""
+    def f(x, y):
+        return base + amp * math.sin(x / period * 2 * math.pi + y * 0.15) - grad * (y - 30)
+    return f
+
+def smooth(base=0.55, grad=0.02, cx=0, cy=0):
+    def f(x, y):
+        return base - grad * ((x - cx) + (y - cy)) * 0.5
+    return f
