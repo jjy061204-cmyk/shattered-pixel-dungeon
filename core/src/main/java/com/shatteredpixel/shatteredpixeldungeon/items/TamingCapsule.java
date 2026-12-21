@@ -382,6 +382,7 @@ public class TamingCapsule extends Item {
 		Sample.INSTANCE.play( Assets.Sounds.TELEPORT, 0.7f, 1.3f );
 		hero.sprite.zap( m.pos );
 		GLog.i( Messages.get( this, "summoned", m.name() ) );
+		com.shatteredpixel.shatteredpixeldungeon.actors.mobs.summons.LegendVoice.say( m, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.summons.LegendVoice.APPEAR );
 		hero.spendAndNext( 1f );
 		updateQuickslot();
 	}

@@ -124,6 +124,13 @@ public class ContractRing extends Artifact {
 			charge -= PER_SCROLL;
 			made++;
 		}
+		//특성 '비전의 잉크': 만든 주문서마다 점수당 20% 확률로 한 장 더
+		int ink = hero.pointsInTalent( com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent.ARCANE_INK );
+		if (ink > 0){
+			int extra = 0;
+			for (int i = 0; i < made; i++) if (com.watabou.utils.Random.Float() < 0.2f * ink) extra++;
+			made += extra;
+		}
 		if (made > 0){
 			SummonScroll s = new SummonScroll();
 			s.quantity( made );

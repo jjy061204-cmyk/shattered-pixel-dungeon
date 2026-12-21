@@ -269,6 +269,12 @@ public enum Talent {
 	OTHERWORLD_RESONANCE(390), CHIP_INTEREST(391), RESHUFFLE(392), WINNERS_GRACE(393), BREAKTHROUGH_ART(394),
 	//마스터 T3 (운명 거부 · 하우스 마스터)
 	DEFY_FATE(395, 3), HOUSE_MASTER(396, 3),
+	//모드: 어나더 테이머 '소환사' T1 (소환사의 간식 · 비전의 잉크 · 성좌의 연계 · 수호 문양)
+	SUMMONERS_SNACK(403), ARCANE_INK(404), ASTRAL_LINK(405), WARD_SIGIL(406),
+	//소환사 T2 (별빛 성장 · 소환 훈련 · 에테르 육체 · 공명하는 휴식 · 별의 배열)
+	ASTRAL_GROWTH(407), SUMMON_DRILL(408), ETHER_BODY(409), RESONANT_REST(410), STAR_ALIGNMENT(411),
+	//소환사 T3 (각성한 유대 · 결정의 메아리)
+	AWAKENED_BOND(412, 3), CRYSTAL_ECHO(413, 3),
 
 	//모드: 마법 기사 T1
 	ETHER_MEAL(305), WEAPON_SENSE(306), DEFT_HANDS(307), ETHER_VEIL(308),
@@ -1462,6 +1468,22 @@ public enum Talent {
 	public static final int MAX_TALENT_TIERS = 4;
 
 	//모드: 어나더 캐릭터의 특성 (영웅에서 부를 때는 그 영웅을, 영웅 정보 창에서는 고른 모습을 따름)
+	//모드: 소환사 특성 중 테이머 특성과 효과가 같은 것 — 테이머 특성을 묻는 곳에서 소환사 특성 점수를 씀
+	private static final java.util.EnumMap<Talent, Talent> SUMMONER_ALIAS = new java.util.EnumMap<>(Talent.class);
+	static {
+		SUMMONER_ALIAS.put(TAMERS_MEAL, SUMMONERS_SNACK);
+		SUMMONER_ALIAS.put(PACK_TACTICS, ASTRAL_LINK);
+		SUMMONER_ALIAS.put(BOND_GUARD, WARD_SIGIL);
+		SUMMONER_ALIAS.put(SHARED_GROWTH, ASTRAL_GROWTH);
+		SUMMONER_ALIAS.put(DRILL_MASTER, SUMMON_DRILL);
+		SUMMONER_ALIAS.put(HARDY_PARTNERS, ETHER_BODY);
+		SUMMONER_ALIAS.put(QUICK_REST, RESONANT_REST);
+		SUMMONER_ALIAS.put(FERAL_POWER, AWAKENED_BOND);
+	}
+	public static Talent summonerAlias( Talent t ){
+		return SUMMONER_ALIAS.get( t );
+	}
+
 	private static Boolean anotherOverride = null;
 
 	private static boolean another( HeroClass cls ){
@@ -1526,7 +1548,8 @@ public enum Talent {
 				Collections.addAll(tierTalents, ETHER_MEAL, WEAPON_SENSE, DEFT_HANDS, ETHER_VEIL);
 				break;
 			case TAMER:
-				Collections.addAll(tierTalents, TAMERS_MEAL, CAPTURE_SENSE, PACK_TACTICS, BOND_GUARD);
+				if (another( cls )) Collections.addAll(tierTalents, SUMMONERS_SNACK, ARCANE_INK, ASTRAL_LINK, WARD_SIGIL);
+				else Collections.addAll(tierTalents, TAMERS_MEAL, CAPTURE_SENSE, PACK_TACTICS, BOND_GUARD);
 				break;
 		}
 		for (Talent talent : tierTalents){
@@ -1574,7 +1597,8 @@ public enum Talent {
 				Collections.addAll(tierTalents, WEAPON_ABSORB, SPELL_CONDENSE, FORM_ADAPTATION, GLOWING_CLAY, CLAY_RIPOSTE);
 				break;
 			case TAMER:
-				Collections.addAll(tierTalents, SHARED_GROWTH, DRILL_MASTER, HARDY_PARTNERS, QUICK_REST, WEAKENED_CAPTURE);
+				if (another( cls )) Collections.addAll(tierTalents, ASTRAL_GROWTH, SUMMON_DRILL, ETHER_BODY, RESONANT_REST, STAR_ALIGNMENT);
+				else Collections.addAll(tierTalents, SHARED_GROWTH, DRILL_MASTER, HARDY_PARTNERS, QUICK_REST, WEAKENED_CAPTURE);
 				break;
 		}
 		for (Talent talent : tierTalents){
@@ -1622,7 +1646,8 @@ public enum Talent {
 				Collections.addAll(tierTalents, ETHER_TEMPERING, LIGHT_FORM);
 				break;
 			case TAMER:
-				Collections.addAll(tierTalents, FERAL_POWER, RARE_HUNTER);
+				if (another( cls )) Collections.addAll(tierTalents, AWAKENED_BOND, CRYSTAL_ECHO);
+				else Collections.addAll(tierTalents, FERAL_POWER, RARE_HUNTER);
 				break;
 		}
 		for (Talent talent : tierTalents){

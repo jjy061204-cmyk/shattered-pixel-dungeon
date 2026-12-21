@@ -49,6 +49,8 @@ public abstract class SummonMob extends Mob {
 		BERSERK, HEAVY, SMASH, DAZE, DOUBLE, BLIND, HEAL_ALL, SLAYER, POISON, ROOT, TERROR }
 
 	public int tier = 1;
+	//5성 전설 대사 (LegendVoice) — 저장하지 않는 잠깐의 상태
+	public int voiceCd = 0, heroLowCd = 0, bossSaid = -1, idleTurns = 0;
 	public TamerPartner.Kind kind = TamerPartner.Kind.MELEE;
 	public Trait trait = Trait.NONE;
 	public int bolt = -1;          //원거리·지원형의 탄 (MagicMissile), -1이면 근접만
@@ -230,6 +232,7 @@ public abstract class SummonMob extends Mob {
 	@Override
 	protected boolean act(){
 		if (alignment == Alignment.ALLY && Dungeon.hero != null && Dungeon.hero.isAlive()){
+			LegendVoice.tick( this );
 			tick++;
 			if (trait == Trait.REGEN && tick % 3 == 0 && HP < HT) HP++;
 			if (trait == Trait.HEAL_HERO && tick % (tier >= 4 ? 6 : 7) == 0) heal( Dungeon.hero, tier >= 4 ? 1 + tier : 1 + tier / 2 );
@@ -241,6 +244,22 @@ public abstract class SummonMob extends Mob {
 			}
 		}
 		return super.act();
+	}
+
+	//소환사와 자리를 바꿀 때 가끔 말을 걺 (5성)
+	@Override
+	public boolean interact( Char c ){
+		boolean r = super.interact( c );
+		if (c == Dungeon.hero) LegendVoice.maybe( this, LegendVoice.INTERACT, 0.2f );
+		return r;
+	}
+
+	//적을 쓰러뜨렸을 때 가끔 한마디 (5성)
+	@Override
+	public void onAttackComplete(){
+		Char e = enemy;
+		super.onAttackComplete();
+		if (e != null && !e.isAlive()) LegendVoice.maybe( this, LegendVoice.KILL, 0.3f );
 	}
 
 	private void heal( Char c, int amt ){

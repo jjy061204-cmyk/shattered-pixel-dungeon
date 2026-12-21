@@ -152,6 +152,11 @@ public class DwarfKing extends Mob {
 
 	@Override
 	protected boolean act() {
+		//모드: 다른 길로 체력이 문턱 아래로 떨어져도 단계가 넘어가게 (피해를 받을 때만 확인하던 것을 매 턴 확인)
+		if (phase == 1 && HP <= (Dungeon.isChallenged(Challenges.STRONGER_BOSSES) ? 100 : 50)){
+			damage( 0, this );
+		}
+
 		if (pos == CityBossLevel.throne){
 			throwItems();
 		}

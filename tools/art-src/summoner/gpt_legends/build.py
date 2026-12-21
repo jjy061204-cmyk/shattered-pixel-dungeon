@@ -142,9 +142,46 @@ def frames_from(body, weap, sp):
             w = shift(weap, dx, lift)
             if g: w = glow(w, g)
             fr.append(shift(comp(body, w, dx, lift) if sp.get('hand_moves') else comp(body, w), lean, 0))
-    sheet = Image.new('RGBA', (F * 16, F))
+    # 특별 대기 8장 (16~23): 가만히 있을 때 가끔 — 무기를 돌려 보거나·지팡이 끝을 빛내거나·시위를 당겨 보거나·방패를 들어 봄, 몸은 숨쉬기
+    spec = sp.get('special')
+    if spec is not None:
+        layers = spec(weap)
+    elif kind == 'sword':
+        layers = [rot(weap, (px, py), a) for a in (0, -25, -50, -75, -50, -25, 0, 0)]
+    elif kind == 'shift':
+        lifts = (0, -1, -2, -2, -2, -1, 0, 0); gl = (0, 40, 80, 120, 80, 40, 0, 0)
+        layers = []
+        for i, (d, g) in enumerate(zip(lifts, gl)):
+            l = shift(weap, 0, d)
+            if g: l = glow(l, g)
+            if sp.get('sparkle', True) and 2 <= i <= 5: l = sparkle(l, i)
+            layers.append(l)
+    else:
+        layers = [weap] * 8
+    breath = over(low, shift(top, 0, 1))
+    for i, l in enumerate(layers):
+        b = body if i % 4 < 2 else breath
+        if sp.get('rest_under') and i in (0, 7): fr.append(comp(b, l, under=True))
+        else: fr.append(comp(b, l))
+    sheet = Image.new('RGBA', (F * len(fr), F))
     for i, a in enumerate(fr): sheet.alpha_composite(Image.fromarray(a.astype(np.uint8)), (i * F, 0))
     return sheet
+
+def sparkle(layer, t):
+    """무기 맨 위 칸 둘레에 반짝임 (특별 대기)"""
+    out = layer.copy()
+    ys, xs = np.where(layer[..., 3] > 0)
+    if not len(ys): return out
+    y0 = ys.min(); x0 = int(round(xs[ys == y0].mean()))
+    pts = [((-3, -1), (3, 1)), ((-2, -3), (3, -2)), ((-4, 1), (2, -4)), ((3, -3), (-3, 2))][(t - 2) % 4]
+    for dx, dy in pts:
+        x, y = x0 + dx, y0 + dy
+        if 0 <= x < F and 0 <= y < F and out[y, x, 3] == 0:
+            out[y, x] = (255, 252, 220, 255)
+            for ex, ey in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                if 0 <= x + ex < F and 0 <= y + ey < F and out[y + ey, x + ex, 3] == 0:
+                    out[y + ey, x + ex] = (255, 236, 150, 170)
+    return out
 
 def main(preview=None, write=True):
     sheets = {}
@@ -154,7 +191,7 @@ def main(preview=None, write=True):
         if write: sh.save(os.path.join(OUT, 'legend_' + n + '.png'))
     if preview:
         k = 4
-        pv = Image.new('RGBA', (F * 16 * k + 10, len(sheets) * (F * k + 6) + 6), (62, 58, 72, 255))
+        pv = Image.new('RGBA', (F * 24 * k + 10, len(sheets) * (F * k + 6) + 6), (62, 58, 72, 255))
         for i, sh in enumerate(sheets.values()):
             pv.alpha_composite(sh.resize((sh.width * k, sh.height * k), Image.NEAREST), (5, 4 + i * (F * k + 6)))
         pv.save(preview)

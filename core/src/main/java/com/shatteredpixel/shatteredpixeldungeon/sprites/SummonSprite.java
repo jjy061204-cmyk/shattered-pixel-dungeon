@@ -58,7 +58,43 @@ public abstract class SummonSprite extends MobSprite {
 			attack = new Animation( 15, false );
 			attack.frames( frames, 13, 14, 15, 0 );
 			zap = attack.clone();
+			//특별 대기 (정밀판 16~23장): 가만히 있으면 가끔 무기를 돌려 보거나 지팡이 끝을 빛냄
+			if (size > 20 && texture.width >= size * 24){
+				special = new Animation( 9, false );
+				special.frames( frames, 16, 17, 18, 19, 20, 21, 22, 23 );
+			}
 			play( idle );
+		}
+
+		public Animation special;
+		private float idleT = 0, nextSpecial = 5f + com.watabou.utils.Random.Float( 6f );
+
+		public void playSpecial(){
+			if (special != null){ idleT = 0; play( special ); }
+		}
+
+		@Override
+		public void update(){
+			super.update();
+			if (special != null && curAnim == idle && visible && (ch == null || ch.isAlive())){
+				idleT += com.watabou.noosa.Game.elapsed;
+				if (idleT >= nextSpecial){
+					idleT = 0;
+					nextSpecial = 7f + com.watabou.utils.Random.Float( 8f );
+					play( special );
+				}
+			} else if (curAnim != special){
+				idleT = 0;
+			}
+		}
+
+		@Override
+		public void onComplete( Animation anim ){
+			if (anim == special){
+				idle();
+				return;
+			}
+			super.onComplete( anim );
 		}
 	}
 

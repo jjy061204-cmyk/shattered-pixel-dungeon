@@ -54,6 +54,11 @@ public class Summoning {
 			o[s] += d;
 			o[0] -= d;
 		}
+		//특성 '별의 배열': 4성 +2%p·5성 +1%p (점수마다), 1성 몫에서 옮김
+		int sa = Dungeon.hero == null ? 0 : Dungeon.hero.pointsInTalent( com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent.STAR_ALIGNMENT );
+		if (sa > 0){
+			o[3] += 2f * sa; o[4] += 1f * sa; o[0] -= 3f * sa;
+		}
 		return o;
 	}
 
@@ -159,6 +164,9 @@ public class Summoning {
 			}
 			cap.stored.remove( m );
 			got[s]++; n++;
+			//특성 '결정의 메아리': 점수마다 20% 확률로 같은 별의 결정 하나 더
+			int ce = hero.pointsInTalent( com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent.CRYSTAL_ECHO );
+			if (ce > 0 && Random.Float() < 0.2f * ce) got[s]++;
 		}
 		if (n == 0) return;
 		for (int s = 1; s <= UNSUMMON_MAX; s++){

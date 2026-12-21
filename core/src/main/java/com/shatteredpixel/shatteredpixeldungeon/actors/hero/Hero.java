@@ -419,6 +419,9 @@ public class Hero extends Char {
 				if (f == talent) return tier.get(f);
 			}
 		}
+		//모드: 소환사는 테이머 특성 대신 같은 효과의 소환사 특성을 가짐
+		Talent alias = Talent.summonerAlias( talent );
+		if (alias != null) return pointsInTalent( alias );
 		return 0;
 	}
 

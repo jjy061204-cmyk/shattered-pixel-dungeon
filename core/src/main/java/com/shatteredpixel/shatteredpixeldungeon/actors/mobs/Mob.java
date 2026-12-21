@@ -531,6 +531,13 @@ public abstract class Mob extends Char {
 				}
 			}
 
+			//모드: 테이머·소환사의 동료는 절반이 보스를 먼저 노림 (드워프 왕처럼 부하가 끝없이 되살아나면 보스에게 손이 안 가 다음 단계로 못 넘어감)
+			if (alignment == Alignment.ALLY && buff( com.shatteredpixel.shatteredpixeldungeon.actors.mobs.TamerPartner.Bond.class ) != null && (id() & 1) == 0){
+				for (Char c : enemies){
+					if (Char.hasProp( c, Property.BOSS )) return c;
+				}
+			}
+
 			//neutral characters in particular do not choose enemies.
 			if (enemies.isEmpty()){
 				return null;

@@ -1316,6 +1316,7 @@ public class TamerPartner {
 			GLog.p( Messages.get( TamerPartner.class, "level_up", target == null ? "" : target.name(), level ) );
 			GLog.i( Messages.get( TamerPartner.class, "level_gain", after[0] - before[0], after[1] - before[1], after[2] - before[2],
 					after[3] - before[3], after[4] - before[4] ) );
+			if (target instanceof Mob) com.shatteredpixel.shatteredpixeldungeon.actors.mobs.summons.LegendVoice.say( (Mob) target, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.summons.LegendVoice.LEVELUP );
 			//새로 배울 수 있게 된 기술 알림
 			if (target instanceof Mob){
 				for (Skill s : learnable( (Mob) target )){
@@ -2489,6 +2490,7 @@ public class TamerPartner {
 			CellEmitter.get( m.pos ).burst( Speck.factory( Speck.LIGHT ), 6 );
 		}
 		GLog.w( Messages.get( TamerPartner.class, "fainted", m.name() ) );
+		com.shatteredpixel.shatteredpixeldungeon.actors.mobs.summons.LegendVoice.say( m, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.summons.LegendVoice.FAINT );
 		Sample.INSTANCE.play( Assets.Sounds.DEGRADE, 0.7f, 1.2f );
 		cap.stow( m );
 		return true;

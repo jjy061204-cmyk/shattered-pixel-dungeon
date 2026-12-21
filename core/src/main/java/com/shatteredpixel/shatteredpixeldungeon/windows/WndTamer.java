@@ -415,8 +415,21 @@ public class WndTamer extends Window {
 				}
 			};
 			b1.enable( out || cap.canSummon( m ) );
-			b1.setRect( 0, y, W, 18 );
+			final boolean legend = com.shatteredpixel.shatteredpixeldungeon.actors.mobs.summons.LegendVoice.isLegend( m );
+			b1.setRect( 0, y, legend ? (W - 2) / 2f : W, 18 );
 			add( b1 );
+			//5성 전설: 전용 창 (배경 이야기·말 걸기)
+			if (legend){
+				RedButton story = new RedButton( Messages.get( com.shatteredpixel.shatteredpixeldungeon.actors.mobs.summons.LegendVoice.class, "story" ) ){
+					@Override
+					protected void onClick(){
+						GameScene.show( new WndLegend( m ) );
+					}
+				};
+				story.textColor( 0xFFD84A );
+				story.setRect( (W + 2) / 2f, y, (W - 2) / 2f, 18 );
+				add( story );
+			}
 			y = b1.bottom() + 2;
 			//고유 액티브 기술: 나와 있을 때 테이머가 직접 씀 (영웅 1턴)
 			if (b != null){

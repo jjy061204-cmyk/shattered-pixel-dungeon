@@ -221,6 +221,17 @@ def garon():
     o = overlay.apply(o, sh, M)
     return o, greatsword()
 
+def garon_special(w):
+    """땅에 꽂은 대검을 뽑아 한 바퀴 돌려 보고 다시 꽂음"""
+    return [planted(w)] + [rot(w, (32, 31), a) for a in (120, 60, 0, -40, 0, 60)] + [planted(w)]
+
+def kael_special(_w):
+    front, back = dagger(30, 21), dagger(14, 35, flip=True)
+    return [over(rot(front, (32, 31), a), back) for a in (0, 90, 180, 270, 0, 90, 180, 0)]
+
+def silphina_special(_w):
+    return [bow(p) for p in (0, 1, 2, 3, 3, 2, 1, 0)]
+
 def planted(w):
     """대검을 거꾸로 땅에 꽂고 손잡이를 쥔 자세 (발바닥 아래는 잘라 땅에 박힌 듯)"""
     r = rot(w, (32, 31), 180)
@@ -235,20 +246,22 @@ def silphina():
     for y in range(36, F):                                         # 긴 망토 자락(외곽선까지) 없앰
         for x in range(0, 17):
             o[y, x] = 0; cl[y, x] = ''
-    remap(o, cl, 'hair', [(16, 56, 66), (24, 96, 108), (34, 148, 148), (62, 194, 178), (126, 226, 200), (196, 246, 228)])
+    remap(o, cl, 'hair', [(12, 48, 58), (20, 84, 96), (32, 128, 128), (58, 170, 156), (110, 208, 184), (164, 232, 208)])
     remap(o, cl, 'ribbon', [(28, 70, 32), (72, 144, 52), (156, 214, 86)])
-    remap(o, cl, 'eye', [(30, 150, 120), (90, 214, 172)])
+    remap(o, cl, 'eye', [(20, 110, 70), (70, 190, 110)])
     remap(o, cl, 'light', [(118, 148, 118), (180, 206, 170), (226, 238, 214), (248, 252, 240)])
     remap(o, cl, 'accent', [(34, 90, 60), (62, 142, 82), (112, 192, 112)])
     remap(o, cl, 'cape', [(18, 54, 40), (32, 90, 58), (52, 128, 76), (82, 162, 96)])
     remap(o, cl, 'navy', [(16, 34, 28), (28, 54, 40)])
     remap(o, cl, 'gold', [(92, 56, 30), (152, 102, 56), (204, 152, 82)])
     remap(o, cl, 'boot', [(70, 46, 30), (110, 76, 48), (152, 112, 72)])
-    M = {'hair': ((12, 44, 52), (28, 104, 112), (52, 170, 164), (134, 230, 204), 'tint', {'pat': overlay.strands(-75, 3.4, 0.56, 0.12)}),
-         'quiver': ((26, 14, 8), (88, 54, 30), (128, 86, 48), (170, 122, 74), 'tint', {'pat': overlay.folds(2.4, 0.5, 0.12), 'under': True}),
+    M = {'hair': ((10, 40, 48), (24, 92, 100), (40, 140, 136), (96, 200, 176), 'tint', {'pat': overlay.strands(-75, 4.0, 0.5, 0.07), 'repaint': True}),
+         'quiver': ((26, 14, 8), (96, 60, 34), (138, 94, 54), (182, 134, 84), 'tint', {'pat': overlay.smooth(0.5, 0.03), 'under': True}),
+         'rim': ((0, 0, 0), (0, 0, 0), (214, 170, 92), (0, 0, 0), 'flat', {'under': True}),
+         'ear': ((60, 30, 24), (226, 168, 136), (250, 212, 184), (255, 232, 214), 'tint', {'pat': overlay.smooth(0.6, 0.02), 'repaint': True}),
          'fletch': ((0, 0, 0), (0, 0, 0), (236, 232, 214), (0, 0, 0), 'flat', {'under': True}),
          'fletch2': ((0, 0, 0), (0, 0, 0), (120, 196, 110), (0, 0, 0), 'flat', {'under': True}),
-         'hood': ((10, 30, 20), (30, 76, 46), (48, 112, 64), (84, 156, 90), 'tint', {'pat': overlay.folds(2.2, 0.5, 0.26), 'repaint': True}),
+         'hood': ((10, 30, 20), (38, 92, 54), (58, 130, 74), (98, 172, 100), 'tint', {'pat': overlay.folds(2.4, 0.56, 0.18), 'repaint': True}),
          'vest': ((40, 24, 12), (96, 62, 34), (138, 94, 54), (182, 134, 84), 'tint'),
          'tunic': ((10, 30, 20), (34, 84, 50), (54, 120, 70), (90, 164, 98), 'tint'),
          'pants': ((26, 14, 8), (80, 52, 32), (116, 80, 50), (154, 114, 74), 'tint'),
@@ -257,8 +270,10 @@ def silphina():
          'circ': ((0, 0, 0), (0, 0, 0), (238, 200, 92), (0, 0, 0), 'flat'),
          'gem': ((0, 0, 0), (0, 0, 0), (90, 236, 150), (0, 0, 0), 'flat')}
     sh = [('hair', 'poly', [(18, 27), (13.4, 26.4), (11, 22.4), (10.6, 17.4), (12, 13.8), (15, 12.4), (17.6, 14), (18.6, 21)]),
-          ('quiver', 'poly', [(7.6, 22.6), (11, 21.4), (16.6, 34.6), (13.2, 36)]),
-          ('fletch', 'line', [(8.2, 21.6), (7.4, 18.6)], 0.8), ('fletch2', 'line', [(9.8, 21), (9.6, 17.8)], 0.8), ('fletch', 'line', [(11, 20.6), (11.8, 17.8)], 0.8),
+          ('quiver', 'poly', [(9.2, 22.4), (11.6, 21.6), (16.6, 33.6), (14.2, 34.6)]),
+          ('rim', 'line', [(9, 22.6), (11.8, 21.6)], 0.7),
+          ('fletch', 'line', [(9.6, 21.4), (8.6, 18.4)], 0.8), ('fletch2', 'line', [(10.6, 21), (10.6, 17.6)], 0.8), ('fletch', 'line', [(11.6, 20.8), (12.4, 18)], 0.8),
+          ('ear', 'poly', [(19.6, 23.6), (16.4, 19.6), (20.4, 21.6)]),
           ('hood', 'poly', [(11.6, 26.2), (19.6, 27), (19.6, 30.6), (15, 32.4), (11.2, 30.6)]),
           ('vest', 'poly', [(18.5, 29), (28, 29), (29, 35.4), (17.8, 35.4)]),
           ('tunic', 'poly', [(17, 35.4), (29.6, 35.4), (30.4, 38.6), (16.4, 38.6)]),
@@ -415,10 +430,10 @@ def freya():
 def hands_astrea(): return [(32, 30), (32, 31), (32, 32)]
 
 VAR = {
-    'garon':    dict(make=garon, kind='sword', pivot=(32, 31), neck=28, split=24, angles=(-30, 135, 25), hand=hands_astrea(), rest_weapon=planted),
-    'silphina': dict(make=silphina, kind='custom', attack=silphina_attack, pivot=(32, 31), neck=28, split=24, hand=hands_astrea()),
-    'barkan':   dict(make=barkan, kind='shift', poses=[(-2, 0, 0, 0), (3, 0, 1, 70), (1, 0, 1, 0)], pivot=(32, 31), neck=28, split=24),
-    'kael':     dict(make=kael, kind='custom', attack=kael_attack, pivot=(32, 31), neck=28, split=24, hand=hands_astrea()),
+    'garon':    dict(make=garon, kind='sword', pivot=(32, 31), neck=28, split=24, angles=(-30, 135, 25), hand=hands_astrea(), rest_weapon=planted, special=garon_special),
+    'silphina': dict(make=silphina, kind='custom', attack=silphina_attack, special=silphina_special, pivot=(32, 31), neck=28, split=24, hand=hands_astrea()),
+    'barkan':   dict(make=barkan, kind='shift', sparkle=False, poses=[(-2, 0, 0, 0), (3, 0, 1, 70), (1, 0, 1, 0)], pivot=(32, 31), neck=28, split=24),
+    'kael':     dict(make=kael, kind='custom', attack=kael_attack, special=kael_special, pivot=(32, 31), neck=28, split=24, hand=hands_astrea()),
     'freya':    dict(make=freya, kind='shift', pivot=(34, 31), neck=29, split=24),
 }
 
