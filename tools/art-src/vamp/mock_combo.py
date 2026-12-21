@@ -111,7 +111,7 @@ pal=Image.new('RGB',(W*K,H*K*3))
 for j,fi in enumerate((12,40,62)): pal.paste(frames[fi],(0,j*H*K))
 pal=pal.quantize(255)
 out=[f.quantize(palette=pal) for f in frames]
-out[0].save('생명선_3연격_짙은적색.gif',save_all=True,append_images=out[1:],duration=20,loop=0)
+out[0].save('생명선_3연격_4판.gif',save_all=True,append_images=out[1:],duration=20,loop=0)
 # 확인용 한 장: 1타·2타·3타에서 고른 장면들
 picks=[8,10,12,14,17,36,38,40,42,45,63,64,66,68,72]
 sheet=Image.new('RGB',(W*2*5,H*2*3))

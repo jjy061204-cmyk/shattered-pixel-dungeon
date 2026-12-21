@@ -42,7 +42,8 @@ import java.util.ArrayList;
 // 성배 기술 '피의 검'을 온전한 칼날로 구체화하는 소환 이펙트. 15턴(끝없는 밤 +3턴씩) 동안
 //  근접 공격이 기사의 장검처럼 3연격으로 바뀜(HeroSprite.attack → BloodSwordFX.slash) — 1타 내려베기 → 2타 올려베기 → 3타 찌르기,
 //  2턴 안에 다시 치면 다음 타로 이어지고 아니면 1타부터. 근접 피해 +30%, 입힌 피해의 20%(선혈의 칼날 +8%p씩)만큼 흡혈,
-//  베기(1·2타)는 둘레 1칸의 다른 적 모두에게, 찌르기(3타)는 피해 1.5배로 대상 너머 일직선 두 칸까지 꿰뚫어 그 피해의 50%
+//  베기(1·2타)는 둘레 1칸의 다른 적 모두에게, 찌르기(3타)는 피해 1.5배로 대상 너머 일직선 두 칸까지 꿰뚫어 그 피해의 50%,
+//  찌르기에 맞은 적은 모두 출혈(맞은 피해의 12%, 12-21)
 //  피의 상흔(특성, 예전 피의 검기 자리): 참격에 맞은 적 모두 출혈
 // 다시 쓰면 지속 시간을 처음부터 다시 셈
 public class Lifeline extends ArmorAbility {
@@ -83,10 +84,13 @@ public class Lifeline extends ArmorAbility {
 	public static final float SWEEP = 0.5f;
 
 	//피의 상흔(특성): 참격에 맞은 적이 피를 흘림 (출혈 수치 = 그 피해의 6%씩, 출혈은 모두 합쳐 그 3~4배쯤)
-	private static void bleed( Char ch, int dmg, int pts ){
-		if (pts <= 0 || ch == null || !ch.isAlive()) return;
-		Buff.affect( ch, com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Bleeding.class ).set( Math.max( 1, dmg * 0.06f * pts ) );
+	private static void bleed( Char ch, int dmg, float frac ){
+		if (frac <= 0 || ch == null || !ch.isAlive()) return;
+		Buff.affect( ch, com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Bleeding.class ).set( Math.max( 1, dmg * frac ) );
 	}
+
+	//찌르기(3타)는 맞은 적 모두 기본으로 출혈 (세기 = 맞은 피해의 12%, 출혈은 모두 합쳐 그 3~4배쯤), 피의 상흔과 더해짐
+	public static final float THRUST_BLEED = 0.12f;
 
 	public static float leech( Hero hero ){
 		return LEECH + 0.08f * hero.pointsInTalent( Talent.FRESH_BLOOD );
@@ -144,11 +148,12 @@ public class Lifeline extends ArmorAbility {
 		//함께 맞는 적 — 그 피해의 50% (이펙트는 BloodSwordFX.slash에서 날이 지나가는 순간에 그림)
 		int pts = hero.pointsInTalent( Talent.BLOOD_RETURN );
 		ArrayList<Char> swept = struck( hero, enemy, step );
-		bleed( enemy, damage, pts );
+		float bleedFrac = 0.06f * pts + (step == 2 ? THRUST_BLEED : 0f);
+		bleed( enemy, damage, bleedFrac );
 		int splash = Math.max( 1, Math.round( damage * SWEEP ) );
 		for (Char ch : swept){
 			ch.damage( splash, hero );
-			if (ch.isAlive()) bleed( ch, splash, pts );
+			if (ch.isAlive()) bleed( ch, splash, bleedFrac );
 		}
 
 		if (step == 2) Sample.INSTANCE.play( Assets.Sounds.HIT_STAB, 0.9f, Random.Float( 0.75f, 0.85f ) );

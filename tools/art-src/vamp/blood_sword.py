@@ -1,4 +1,4 @@
-# 뱀파이어 궁극기 '생명선'의 그림 (effects/blood_sword.png, 1760x208) — 12-21 2판: 3연격(내려베기 → 올려베기 → 찌르기), 3판: 짙은 적색·짧은 찌르기
+# 뱀파이어 궁극기 '생명선'의 그림 (effects/blood_sword.png, 1760x208) — 12-21 2판: 3연격(내려베기 → 올려베기 → 찌르기), 3판: 짙은 적색·짧은 찌르기, 4판: 베기 참격을 더 굵고 반투명하게
 #  모든 동작은 '시간'으로 계산해 촘촘한 장(0.018초마다 한 장)으로 찍음 → 게임에서 끊기지 않고 매끄럽게 이어짐.
 #  불티·핏방울은 장마다 새로 뿌리지 않고 정해 둔 알갱이가 장을 넘어 이어 움직임(깜빡이지 않음)
 #  - (0,0) 16x7: 피로 빚은 검(소환 연출) — 짙은 핏빛 칼날에 가운데 밝은 홈, 검붉은 날밑과 손잡이, 붉은 보석 끝
@@ -113,6 +113,7 @@ def cut_mark(px):
 SW_N, SW_DT, SW_T = 20, 0.018, 0.20
 A0, A1, R = -120.0, 115.0, 27.0
 SW_E = 2.5
+SW_ALPHA = 1.0          # 반투명 정도는 위 알파값에서 정함(4판에서 낮춤)
 def sw_head(t):
     u = clamp(t / SW_T)
     return A0 + (A1 - A0) * (1 - (1 - u) ** SW_E)
@@ -149,16 +150,16 @@ def sweep(px):
                 taper = math.sin(math.pi * clamp(k * 0.94 + 0.04)) ** 0.55
                 tip = clamp((head - th) / 7.0) ** 0.5          # 날 끝은 뾰족하게
                 dec = sw_decay(tau)
-                w = 12.0 * taper * dec * tip
+                w = 17.0 * taper * dec * tip                    # 4판: 더 굵게 (3판 12)
                 col = None
                 if w > 0.6 and R - w <= r <= R:
                     u = (r - (R - w)) / w                    # 0 안쪽 → 1 바깥 날
-                    if u > 1 - 1.3 / max(w, 1.3):
-                        col, al = (WHITE if tau < 0.07 else PINK), 245
-                    elif u > 0.55: col, al = (PINK if tau < 0.02 else ROSE), 215
-                    elif u > 0.25: col, al = CRIM, 175
-                    else: col, al = DARK, 115
-                    al *= 0.35 + 0.65 * dec
+                    if u > 1 - 1.5 / max(w, 1.5):
+                        col, al = (WHITE if tau < 0.07 else PINK), 200
+                    elif u > 0.55: col, al = (PINK if tau < 0.02 else ROSE), 150
+                    elif u > 0.25: col, al = CRIM, 118
+                    else: col, al = DARK, 72
+                    al *= (0.35 + 0.65 * dec) * SW_ALPHA        # 4판: 더 반투명하게
                 else:
                     # 겹날: 한 박자 늦은 안쪽 잔상
                     tau2 = tau - 0.035
@@ -167,10 +168,10 @@ def sweep(px):
                         Re = R - 7
                         if w2 > 0.7 and Re - w2 <= r <= Re:
                             u = (r - (Re - w2)) / w2
-                            col, al = (PINK if u > 0.6 else CRIM), 150 * sw_decay(tau2, 0.14)
+                            col, al = (PINK if u > 0.6 else CRIM), 110 * sw_decay(tau2, 0.14)
                     # 빠르기 줄: 바깥 짧은 선
                     if col is None and R + 1.5 <= r <= R + 4.2 and 0.006 < tau < 0.09 and ((th - A0) % 14) < 4.5 and 0.15 < k < 0.92:
-                        col, al = PINK, 160 * (1 - tau / 0.09)
+                        col, al = PINK, 120 * (1 - tau / 0.09)
                 if col: put(px, ox, OY, 64, 64, x, y, col, al)
         # 불티: 날 끝이 지날 때 태어나 바깥으로 날아감 (장을 넘어 이어짐)
         for (th, tb, v, life, drift, big) in sparks:
