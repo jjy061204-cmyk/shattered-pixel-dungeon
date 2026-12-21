@@ -46,6 +46,8 @@ public class SummonPane extends Component {
 	public static boolean canLearn( Mob m ){
 		TamerPartner.Bond b = m.buff( TamerPartner.Bond.class );
 		if (b == null) return false;
+		//기술 칸이 다 찼으면 배지를 띄우지 않음 (바꿔 배우기는 소환수 창에서)
+		if (b.skills.size() >= TamerPartner.skillSlots( b.level )) return false;
 		for (TamerPartner.Skill s : TamerPartner.learnable( m )){
 			if (b.skills.contains( s )) continue;
 			if (b.level >= TamerPartner.learnLevel( m, s ) && b.tp >= TamerPartner.learnCost( m, s )) return true;

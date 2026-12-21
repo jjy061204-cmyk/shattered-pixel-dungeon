@@ -238,8 +238,16 @@ public abstract class SummonMob extends Mob {
 		return damage;
 	}
 
+	//불러온 뒤 처음 움직일 때 최대 체력을 지금 공식으로 맞춤 (저장되지 않음)
+	private boolean htChecked = false;
+
 	@Override
 	protected boolean act(){
+		if (!htChecked){
+			htChecked = true;
+			TamerPartner.Bond hb = buff( TamerPartner.Bond.class );
+			if (hb != null) hb.refreshHT();
+		}
 		if (alignment == Alignment.ALLY && Dungeon.hero != null && Dungeon.hero.isAlive()){
 			LegendVoice.tick( this );
 			tick++;

@@ -303,9 +303,11 @@ public class WndTamer extends Window {
 			//체력·경험치 막대 (숫자는 오른쪽)
 			float bw = W - 40;
 			RenderedTextBlock ht = PixelScene.renderTextBlock( Messages.get( WndTamer.class, "hp", m.HP, m.HT ), 6 );
-			ht.setPos( W - ht.width(), lv.top() );
+			//상태 글과 체력 숫자가 겹치면 체력 숫자를 한 줄 아래로
+			boolean htBelow = lv.right() + 4 > W - ht.width();
+			ht.setPos( W - ht.width(), htBelow ? lv.bottom() + 1 : lv.top() );
 			add( ht );
-			float by = lv.bottom() + 2;
+			float by = (htBelow ? ht.bottom() : lv.bottom()) + 2;
 			float hr = m.HT <= 0 ? 0 : m.HP / (float) m.HT;
 			bar( this, 40, by, bw, 4, hr, hpColor( hr ), 0x3A1010 );
 			float er = b == null || b.level >= TamerPartner.MAX_LEVEL ? 1f : b.exp / (float) TamerPartner.expToLevel( b.level );
@@ -734,79 +736,77 @@ public class WndTamer extends Window {
 	public static class WndTeach extends Window {
 
 		public WndTeach( final TamingCapsule cap, final Mob m ){
-			this( cap, m, canLearnAny( m ) ? 2 : 0 );
+			this( cap, m, !canLearnIn( m, false ) && canLearnIn( m, true ), new java.util.LinkedHashSet<TamerPartner.Skill>() );
 		}
 
 		public WndTeach( final TamingCapsule cap, final Mob m, final boolean general ){
-			this( cap, m, general ? 1 : 0 );
+			this( cap, m, general, new java.util.LinkedHashSet<TamerPartner.Skill>() );
 		}
 
-		//지금 바로 배울 수 있는 기술만 (소환수 표시줄의 '+' 배지)
+		//소환수 표시줄의 '+' 배지에서 (배울 수 있는 기술이 있는 쪽을 먼저 보여 줌)
 		public static WndTeach ready( TamingCapsule cap, Mob m ){
-			return new WndTeach( cap, m, 2 );
+			return new WndTeach( cap, m );
 		}
 
-		static boolean canLearnAny( Mob m ){
+		static boolean learnableNow( Mob m, TamerPartner.Bond b, TamerPartner.Skill k ){
+			return !b.skills.contains( k ) && b.level >= TamerPartner.learnLevel( m, k ) && b.tp >= TamerPartner.learnCost( m, k );
+		}
+
+		//general=false 고유 기술 쪽 / true 유형 기술 쪽에 지금 배울 수 있는 것이 있는지
+		static boolean canLearnIn( Mob m, boolean general ){
 			TamerPartner.Bond b = m.buff( TamerPartner.Bond.class );
 			if (b == null) return false;
 			for (TamerPartner.Skill k : TamerPartner.learnable( m )){
-				if (!b.skills.contains( k ) && b.level >= TamerPartner.learnLevel( m, k ) && b.tp >= TamerPartner.learnCost( m, k )) return true;
+				if (k.unique == !general && learnableNow( m, b, k )) return true;
 			}
 			return false;
 		}
 
-		//mode 0: 이 몬스터만의 고유 기술, 1: 유형(근접·원거리·특수)의 일반 기술, 2: 지금 배울 수 있는 것 모두 (배울 레벨 순)
-		private WndTeach( final TamingCapsule cap, final Mob m, final int mode ){
+		static boolean canLearnAny( Mob m ){
+			return canLearnIn( m, false ) || canLearnIn( m, true );
+		}
+
+		//general=false: 이 몬스터만의 고유 기술, true: 유형(근접·원거리·특수)의 일반 기술
+		//배울 수 있는 기술은 눌러서 여러 개 고른 뒤 한 번에 배움 (고른 것은 쪽을 바꿔도 남음). 길게 누르면 설명
+		private WndTeach( final TamingCapsule cap, final Mob m, final boolean general, final java.util.LinkedHashSet<TamerPartner.Skill> picked ){
 			super( 0, 0, chromeFor( cap ) );
-			final boolean general = mode == 1;
 			int W = width();
 			final TamerPartner.Bond b = m.buff( TamerPartner.Bond.class );
 			final TamerPartner.Kind kind = TamerPartner.kindOf( m );
+			final int slots = TamerPartner.skillSlots( b.level );
+			//고른 것 가운데 더는 못 배우는 것은 뺌
+			for (TamerPartner.Skill k : new ArrayList<>( picked )) if (!learnableNow( m, b, k )) picked.remove( k );
+			int pickCost = 0;
+			for (TamerPartner.Skill k : picked) pickCost += TamerPartner.learnCost( m, k );
+			final int tpLeft = b.tp - pickCost;
+			final int slotsLeft = slots - b.skills.size() - picked.size();
+
 			IconTitle title = new IconTitle( portrait( m, 16 ), Messages.get( WndTamer.class, "teach_title", m.name() ) );
 			title.setRect( 0, 0, W, 0 );
 			add( title );
-			RenderedTextBlock d = PixelScene.renderTextBlock( Messages.get( WndTamer.class, "teach_desc", b.tp, b.skills.size(), TamerPartner.skillSlots( b.level ), b.level ), 6 );
+			RenderedTextBlock d = PixelScene.renderTextBlock( Messages.get( WndTamer.class, "teach_desc", b.tp, b.skills.size(), slots, b.level ), 6 );
 			d.maxWidth( W );
 			d.setPos( 0, title.bottom() + 3 );
 			add( d );
 			float y = d.bottom() + 4;
-			//쪽 바꾸기: 고유 기술 / 유형 기술
-			RedButton tabR = new RedButton( Messages.get( WndTamer.class, "tab_ready" ), 7 ){
+			//쪽 바꾸기: 고유 기술 / 유형 기술 (배울 수 있는 것이 있으면 초록 점)
+			RedButton tabU = new RedButton( Messages.get( WndTamer.class, "tab_unique" ) + (canLearnIn( m, false ) ? " +" : "") ){
 				@Override
-				protected void onClick(){ hide(); GameScene.show( new WndTeach( cap, m, 2 ) ); }
+				protected void onClick(){ hide(); GameScene.show( new WndTeach( cap, m, false, picked ) ); }
 			};
-			RedButton tabU = new RedButton( Messages.get( WndTamer.class, "tab_unique" ), 7 ){
+			RedButton tabG = new RedButton( Messages.get( WndTamer.class, "tab_" + kind.name().toLowerCase() ) + (canLearnIn( m, true ) ? " +" : "") ){
 				@Override
-				protected void onClick(){ hide(); GameScene.show( new WndTeach( cap, m, 0 ) ); }
+				protected void onClick(){ hide(); GameScene.show( new WndTeach( cap, m, true, picked ) ); }
 			};
-			RedButton tabG = new RedButton( Messages.get( WndTamer.class, "tab_" + kind.name().toLowerCase() ), 7 ){
-				@Override
-				protected void onClick(){ hide(); GameScene.show( new WndTeach( cap, m, 1 ) ); }
-			};
-			float tw = (W - 4) / 3f;
-			tabR.setRect( 0, y, tw, 16 );
-			tabU.setRect( tabR.right() + 2, y, tw, 16 );
-			tabG.setRect( tabU.right() + 2, y, tw, 16 );
-			tabR.enable( mode != 2 ); tabU.enable( mode != 0 ); tabG.enable( mode != 1 );
-			tabR.textColor( mode == 2 ? 0xFFFFFF : 0x80FF90 );
-			tabU.textColor( mode == 0 ? 0xFFFFFF : 0xFFB0FF );
-			tabG.textColor( mode == 1 ? 0xFFFFFF : 0xFFE070 );
-			add( tabR ); add( tabU ); add( tabG );
+			tabU.setRect( 0, y, (W - 2) / 2f, 16 );
+			tabG.setRect( tabU.right() + 2, y, (W - 2) / 2f, 16 );
+			tabU.enable( general ); tabG.enable( !general );
+			tabU.textColor( general ? 0xFFFFFF : 0xFFB0FF );
+			tabG.textColor( !general ? 0xFFFFFF : 0xFFE070 );
+			add( tabU ); add( tabG );
 			y = tabU.bottom() + 3;
 			ArrayList<TamerPartner.Skill> list = new ArrayList<>();
-			if (mode == 2){
-				for (TamerPartner.Skill k : TamerPartner.learnable( m )){
-					if (!b.skills.contains( k ) && b.level >= TamerPartner.learnLevel( m, k ) && b.tp >= TamerPartner.learnCost( m, k )) list.add( k );
-				}
-				if (list.isEmpty()){
-					RenderedTextBlock none = PixelScene.renderTextBlock( Messages.get( WndTamer.class, "none_ready" ), 6 );
-					none.hardlight( 0xAAAAAA );
-					none.maxWidth( W );
-					none.setPos( 0, y + 2 );
-					add( none );
-					y = none.bottom() + 4;
-				}
-			} else if (general){
+			if (general){
 				//유형(계통) 기술: 배울 수 있는 것 가운데 고유 기술이 아닌 것 (소환수는 계통 공용 기술)
 				for (TamerPartner.Skill k : TamerPartner.learnable( m )) if (!k.unique) list.add( k );
 			}
@@ -814,28 +814,48 @@ public class WndTamer extends Window {
 			for (final TamerPartner.Skill s : list){
 				final int lv = TamerPartner.learnLevel( m, s ), cost = TamerPartner.learnCost( m, s );
 				final boolean known = b.skills.contains( s );
+				final boolean sel = picked.contains( s );
+				//고를 수 있음: 지금 배울 수 있고, 고른 것들의 점수·칸을 빼고도 남을 때 (칸이 다 찼으면 바꿔 배우기)
 				final boolean can = !known && b.level >= lv && b.tp >= cost;
+				final boolean pickable = sel || (can && cost <= tpLeft && slotsLeft > 0);
 				Button row = new Button(){
 					@Override
 					protected void onClick(){
-						if (can) confirm( cap, m, s, WndTeach.this );
-						else showSkill( s, b, m );
+						if (sel){
+							picked.remove( s );
+							hide(); GameScene.show( new WndTeach( cap, m, general, picked ) );
+						} else if (pickable){
+							picked.add( s );
+							hide(); GameScene.show( new WndTeach( cap, m, general, picked ) );
+						} else if (can && slots - b.skills.size() <= 0 && picked.isEmpty()){
+							//칸이 다 찼으면 예전처럼 잊을 기술을 골라 바꿈
+							confirm( cap, m, s, WndTeach.this );
+						} else showSkill( s, b, m );
+					}
+					@Override
+					protected boolean onLongClick(){
+						showSkill( s, b, m );
+						return true;
 					}
 				};
-				ColorBlock rb = new ColorBlock( W, 18, known ? 0xFF1E3226 : (can ? 0xFF2C2430 : 0xFF1A161C) ); rb.x = 0; rb.y = y; add( rb );
+				int rc = known ? 0xFF1E3226 : sel ? 0xFF24406A : (pickable || can ? 0xFF2C2430 : 0xFF1A161C);
+				ColorBlock rb = new ColorBlock( W, 18, rc ); rb.x = 0; rb.y = y; add( rb );
+				if (sel){
+					ColorBlock edge = new ColorBlock( 2, 18, 0xFF80C0FF ); edge.x = 0; edge.y = y; add( edge );
+				}
 				row.setRect( 0, y, W, 18 );
 				add( row );
 				Image ic = skillIcon( s, true );
 				ic.x = 1; ic.y = y + 1;
 				if (!can && !known) ic.alpha( 0.4f );
 				add( ic );
-				RenderedTextBlock n = PixelScene.renderTextBlock( s.title(), 6 );
-				n.hardlight( known ? 0x80FF80 : (can ? (s.unique ? 0xFFC8FF : 0xFFFFFF) : 0x777777) );
+				RenderedTextBlock n = PixelScene.renderTextBlock( (sel ? "> " : "") + s.title(), 6 );
+				n.hardlight( known ? 0x80FF80 : sel ? 0xA8D8FF : (can ? (s.unique ? 0xFFC8FF : 0xFFFFFF) : 0x777777) );
 				n.setPos( 20, y + 2 );
 				add( n );
 				RenderedTextBlock r = PixelScene.renderTextBlock( known ? Messages.get( WndTamer.class, "known" )
 						: Messages.get( WndTamer.class, "req", lv, cost ), 6 );
-				r.hardlight( known ? 0x80FF80 : (b.level >= lv ? (b.tp >= cost ? 0xFFE070 : 0xFF9060) : 0x777777) );
+				r.hardlight( known ? 0x80FF80 : sel ? 0xA8D8FF : (b.level >= lv ? (pickable ? 0xFFE070 : 0xFF9060) : 0x777777) );
 				r.setPos( W - r.width() - 2, y + 2 );
 				add( r );
 				RenderedTextBlock sd = PixelScene.renderTextBlock( s.shortDesc(), 5 );
@@ -844,6 +864,27 @@ public class WndTamer extends Window {
 				add( sd );
 				y += 20;
 			}
+			RenderedTextBlock hint = PixelScene.renderTextBlock( Messages.get( WndTamer.class, slots - b.skills.size() <= 0 ? "pick_full" : "pick_hint" ), 5 );
+			hint.hardlight( 0x9A9AB0 );
+			hint.maxWidth( W );
+			hint.setPos( 0, y + 1 );
+			add( hint );
+			y = hint.bottom() + 3;
+			final int nPick = picked.size();
+			final int cost = pickCost;
+			RedButton learn = new RedButton( nPick > 0 ? Messages.get( WndTamer.class, "learn_n", nPick, cost ) : Messages.get( WndTamer.class, "learn_none" ) ){
+				@Override
+				protected void onClick(){
+					for (TamerPartner.Skill k : new ArrayList<>( picked )) cap.teach( m, k, null );
+					picked.clear();
+					hide();
+					GameScene.show( new WndPartner( cap, m ) );
+				}
+			};
+			learn.enable( nPick > 0 );
+			if (nPick > 0) learn.textColor( 0x80FF90 );
+			learn.setRect( 0, y, W, 18 );
+			add( learn );
 			RedButton back = new RedButton( Messages.get( WndTamer.class, "back" ) ){
 				@Override
 				protected void onClick(){
@@ -851,7 +892,7 @@ public class WndTamer extends Window {
 					GameScene.show( new WndPartner( cap, m ) );
 				}
 			};
-			back.setRect( 0, y + 1, W, 16 );
+			back.setRect( 0, learn.bottom() + 2, W, 16 );
 			add( back );
 			resize( W, (int) back.bottom() );
 		}

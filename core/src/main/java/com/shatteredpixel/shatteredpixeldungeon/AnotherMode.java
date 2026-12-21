@@ -205,6 +205,9 @@ public class AnotherMode {
 		if (!isSummoner( hero )) return;
 		//12-22 아침: 예전 유물 『이차원 소환서』(ContractRing) → 무기 SummonTome
 		migrateTome( hero );
+		//소환수 체력 공식이 바뀌면 불러올 때 바로 맞춤
+		com.shatteredpixel.shatteredpixeldungeon.items.TamingCapsule vc = com.shatteredpixel.shatteredpixeldungeon.items.TamingCapsule.get();
+		if (vc != null) vc.refreshPartners();
 		com.shatteredpixel.shatteredpixeldungeon.items.summoner.SummonTome ring = com.shatteredpixel.shatteredpixeldungeon.items.summoner.SummonTome.held( hero );
 		java.util.ArrayList<com.shatteredpixel.shatteredpixeldungeon.items.TamingCapsule> olds = new java.util.ArrayList<>();
 		int slot = -1;
