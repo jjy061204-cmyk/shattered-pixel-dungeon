@@ -1076,6 +1076,7 @@ public class TamerPartner {
 		public int stars = 0;
 		static final float[] STAR_HP  = { 1f, 1f, 1.1f, 1.2f, 1.32f, 1.45f };   //12-22 너프 (예전 1.25·1.6·2.05·2.6)
 		public static final float SUMMON_HP = 0.7f;
+		public static final float SUMMON_HP_FLOOR = 0.9f;
 		public static final float SUMMON_DMG = 0.4f;   //12-22 아침: 마법서 +10 원거리 200~300 → 약 70~90
 		static final float[] STAR_DMG = { 1f, 1f, 1.06f, 1.13f, 1.21f, 1.3f };   //12-22 너프 (예전 1.2·1.45·1.75·2.1)
 		int starStep(){ return Math.max( 0, Math.min( 5, stars ) - 1 ); }
@@ -1208,7 +1209,14 @@ public class TamerPartner {
 			//→ 레벨마다 바탕의 20%씩 곧게 늘고 0.7배 (12-22 오전: 30레벨 5성 체력 약 400~1900 → 80~450)
 			float grow = target instanceof com.shatteredpixel.shatteredpixeldungeon.actors.mobs.summons.SummonMob
 					? (1f + 0.2f * (level - 1)) * SUMMON_HP : hpCurve( level ) / hpCurve( nativeLvl );
-			return Math.max( 4, Math.round( baseHT * grow * capsuleBonus() * t * kindHP() * STAR_HP[Math.max( 0, Math.min( 5, stars ) )] ) ) + devoured;
+			float raw = baseHT * grow * capsuleBonus() * t * kindHP() * STAR_HP[Math.max( 0, Math.min( 5, stars ) )];
+			if (target instanceof com.shatteredpixel.shatteredpixeldungeon.actors.mobs.summons.SummonMob){
+				//12-22 오전 3: 원거리·근접 차이가 너무 커서 — 같은 레벨 영웅 기본 체력의 90%를 바닥으로,
+				//그보다 높은 몫은 절반만 (30레벨: 원거리 약 150 · 특수 약 200 · 근접 탱커 약 290)
+				float floor = SUMMON_HP_FLOOR * (20 + 5 * (level - 1)) * capsuleBonus() * t;
+				raw = floor + 0.5f * Math.max( 0, raw - floor );
+			}
+			return Math.max( 4, Math.round( raw ) ) + devoured;
 		}
 
 		public float dmgMul(){
