@@ -86,7 +86,8 @@ public class CharSprite extends MovieClip implements Tweener.Listener, MovieClip
 	public boolean visibleOutOfFFOV = false;
 
 	public enum State {
-		BURNING, LEVITATING, INVISIBLE, PARALYSED, FROZEN, ILLUMINATED, CHILLED, DARKENED, MARKED, HEALING, SHIELDED, HEARTS, GLOWING, AURA
+		BURNING, LEVITATING, INVISIBLE, PARALYSED, FROZEN, ILLUMINATED, CHILLED, DARKENED, MARKED, HEALING, SHIELDED, HEARTS, GLOWING, AURA,
+		BLOODSTAINED //모드: 뱀파이어 궁극기 '생명선'의 핏빛 낙인 — 몸이 붉게 물듦 (맨 끝에 둠)
 	}
 	
 	protected Animation idle;
@@ -109,6 +110,9 @@ public class CharSprite extends MovieClip implements Tweener.Listener, MovieClip
 	
 	protected IceBlock iceBlock;
 	protected DarkBlock darkBlock;
+	//모드: 핏빛 낙인으로 붉게 물든 상태. 따로 기즈모를 두지 않고 update() 끝에서 물들임 —
+	//  파멸(어둡게)·빙결(얼음) 기즈모는 스프라이트보다 나중에 갱신되므로 그쪽이 이기고, 맞아서 번쩍이는 동안은 물들이지 않음
+	protected boolean bloodstained = false;
 	protected GlowBlock glowBlock;
 	protected TorchHalo light;
 	protected ShieldHalo shield;
@@ -428,6 +432,9 @@ public class CharSprite extends MovieClip implements Tweener.Listener, MovieClip
 				if (darkBlock != null) darkBlock.killAndErase();
 				darkBlock = DarkBlock.darken(this);
 				break;
+			case BLOODSTAINED:
+				bloodstained = true;
+				break;
 			case MARKED:
 				if (marked != null) marked.on = false;
 				marked = emitter();
@@ -531,6 +538,12 @@ public class CharSprite extends MovieClip implements Tweener.Listener, MovieClip
 				if (darkBlock != null) {
 					darkBlock.lighten();
 					darkBlock = null;
+				}
+				break;
+			case BLOODSTAINED:
+				if (bloodstained) {
+					bloodstained = false;
+					resetColor();
 				}
 				break;
 			case MARKED:
@@ -643,6 +656,12 @@ public class CharSprite extends MovieClip implements Tweener.Listener, MovieClip
 			if (emo != null && emo.alive) {
 				emo.visible = visible;
 			}
+		}
+
+		//모드: 핏빛 낙인 — 짙은 적색으로 은은하게 맥박치며 물듦 (알파는 건드리지 않아 투명화와 겹쳐도 됨)
+		if (bloodstained && flashTime <= 0) {
+			float p = 0.5f + 0.5f * (float)Math.sin( Game.timeTotal * 4f );
+			tint( 0.78f, 0.03f, 0.08f, 0.36f + 0.1f * p );
 		}
 	}
 	

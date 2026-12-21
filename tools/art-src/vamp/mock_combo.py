@@ -33,7 +33,8 @@ def sweep_pass(rel, mirror):
 def thrust_reach(d):
     x=TH_AXIS+d/SC; q=max(0,min(1,(x-TH_X0)/TH_LEN)); s=1-math.sqrt(1-q); return TH_W0+TH_S*s
 hc=(48,40)
-mobs={'target':(64,40),'beyond1':(80,40),'beyond2':(96,40),'behind':(32,24)}
+mobs={'target':(64,40),'beyond1':(80,40),'beyond2':(96,40),'side_up':(64,24),'side_down':(64,56),'behind':(32,24)}
+stained={}   # 핏빛 낙인이 찍힌 때 (맞은 순간부터 3턴 — 확인 GIF에서는 끝까지)
 events=[]
 for k,step in enumerate((0,1,2)):
     t0=k*0.55
@@ -52,8 +53,10 @@ for k,step in enumerate((0,1,2)):
         tt=SW_DELAY+sweep_pass(0,mirror)
         events.append(('cut',t0+tt,64,40,a+55*side if step==0 else a-50*side,1.0))
         events.append(('impact',t0+tt,'target'))
-        bx,by=mobs['behind']; rel=math.degrees(math.atan2(by-hc[1],bx-hc[0]))
-        events.append(('impact',t0+SW_DELAY+sweep_pass(rel,mirror),'behind'))
+        # 12-21: 베기는 대상의 양옆만 (오른쪽 대상이면 오른쪽 위·오른쪽 아래), 뒤쪽 적은 안 맞음
+        for side in ('side_up','side_down'):
+            bx,by=mobs[side]; rel=math.degrees(math.atan2(by-hc[1],bx-hc[0]))
+            events.append(('impact',t0+SW_DELAY+sweep_pass(rel,mirror),side))
 frames=[]
 T=1.75; dt=0.02
 for i in range(int(T/dt)):
@@ -63,7 +66,14 @@ for i in range(int(T/dt)):
         for ty in range(0,H,16):
             if (tx//16+ty//16)%2: bg.paste((53,49,60),(tx,ty,tx+16,ty+16))
     bg=bg.convert('RGBA')
-    for n,(mx,my) in mobs.items(): bg.paste((96,128,92,255),(mx-5,my-6,mx+5,my+6))
+    for e in events:
+        if e[0]=='impact' and e[1]<=t and e[2] not in stained: stained[e[2]]=e[1]
+    for n,(mx,my) in mobs.items():
+        col=(96,128,92)
+        if n in stained and t>=stained[n]+0.33:   # 피해는 공격 동작 끝에 들어가고 그때 물듦
+            ph=0.5+0.5*math.sin(t*4); st=0.36+0.1*ph
+            col=tuple(int(c*(1-st)+k*255*st) for c,k in zip(col,(0.78,0.03,0.08)))
+        bg.paste(col+(255,),(mx-5,my-6,mx+5,my+6))
     hf=0
     for e in events:
         if e[0]=='hero' and e[1]<=t<e[1]+0.333: hf=22+min(5,int((t-e[1])*18))
@@ -112,7 +122,7 @@ pal=Image.new('RGB',(W*K,H*K*3))
 for j,fi in enumerate((12,40,62)): pal.paste(frames[fi],(0,j*H*K))
 pal=pal.quantize(255)
 out=[f.quantize(palette=pal) for f in frames]
-out[0].save('생명선_3연격_6판.gif',save_all=True,append_images=out[1:],duration=20,loop=0)
+out[0].save('생명선_3연격_7판.gif',save_all=True,append_images=out[1:],duration=20,loop=0)
 # 확인용 한 장: 1타·2타·3타에서 고른 장면들
 picks=[8,10,12,14,17,36,38,40,42,45,63,64,66,68,72]
 sheet=Image.new('RGB',(W*2*5,H*2*3))
