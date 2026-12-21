@@ -1,31 +1,55 @@
-# 소환수 시트를 모두 만들어 sprites/summons/<이름>.png 로 씀 + 확인용 모음
+# 소환수 시트를 모두 만들어 sprites/summons/<이름>.png 로 씀 + 확인용 모음 (3판: px3)
 import os, sys
 from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import px
+import px3
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'core', 'src', 'main', 'assets', 'sprites', 'summons')
-GLOW = {'G': (255, 250, 210), 'g': (255, 214, 130)}
+TIERS = ('tier1', 'tier2', 'tier3', 'tier4', 'tier5')
+SIZES = {}
+JAVA = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'core', 'src', 'main', 'java', 'com', 'shatteredpixel',
+                    'shatteredpixeldungeon', 'sprites', 'SummonSprite.java')
 
-def all_specs():
-    specs = {}
-    for mod in ('tier1', 'tier2', 'tier3', 'tier4', 'tier5'):
+def write_java():
+    """SummonSprite의 칸 크기를 그림에 맞춤 (넘치는 종은 칸이 넓어짐)"""
+    import re
+    s = open(JAVA).read()
+    for name, (w, h) in SIZES.items():
+        s, n = re.subn(r'("sprites/summons/%s\.png", )\d+, \d+' % re.escape(name), r'\g<1>%d, %d' % (w, h), s)
+        if n != 1: print('WARN java size', name, n)
+    open(JAVA, 'w').write(s)
+
+def all_specs(only=None):
+    specs = []
+    for mod in TIERS:
+        if only and mod not in only: continue
         try: m = __import__(mod)
-        except ImportError: continue
-        specs.update(m.SPECS)
+        except ImportError as e:
+            print('skip', mod, e); continue
+        specs += [(mod, k, v) for k, v in m.SPECS.items()]
     return specs
 
-def main(preview=None):
-    os.makedirs(OUT, exist_ok=True)
+def check(name, s):
+    for k in ('A', 'B', 'C', 'C0'):
+        if isinstance(s.get(k), list):
+            if len(s[k]) != s['H']: print('WARN rows', name, k, len(s[k]))
+            for i, r in enumerate(s[k]):
+                if len(r) != s['W']: print('WARN', name, k, i, len(r))
+    for k in ('legsB', 'legsB2'):
+        if k in s:
+            for i, r in enumerate(s[k][1]):
+                if len(r) != s['W']: print('WARN', name, k, i, len(r))
+
+def main(preview=None, only=None, write=True):
     sheets = []
-    for name, s in all_specs().items():
-        for k in ('A', 'B', 'C'):
-            if k in s:
-                for i, r in enumerate(s[k]):
-                    if len(r) != s['W']: print('WARN', name, k, i, len(r))
-        pal = dict(GLOW); pal.update(s['pal']); s = dict(s); s['pal'] = pal
-        sh = px.build(s)
-        sh.save(os.path.join(OUT, name + '.png'))
+    for mod, name, s in all_specs(only):
+        check(name, s)
+        sh = px3.build(s)
+        if write:
+            os.makedirs(OUT, exist_ok=True)
+            sh.save(os.path.join(OUT, name + '.png'))
         sheets.append((name, sh))
+        SIZES[name] = sh.info['frame']
+    if write: write_java()
     if preview:
         k = 4
         W = max(sh.width for _, sh in sheets) * k + 10
@@ -35,6 +59,30 @@ def main(preview=None):
             pv.alpha_composite(sh.resize((sh.width * k, sh.height * k), Image.NEAREST), (5, y)); y += sh.height * k + 6
         pv.save(preview)
     print(len(sheets), 'sheets')
+    return sheets
 
 if __name__ == '__main__':
-    main(sys.argv[1] if len(sys.argv) > 1 else None)
+    args = sys.argv[1:]
+    only = [a for a in args if a.startswith('tier')]
+    pv = [a for a in args if a.endswith('.png')]
+    main(pv[0] if pv else None, only or None, write='--nowrite' not in args)
+
+def roster(path, k=5):
+    """별마다 한 줄, 첫 장(서 있는 모습)만 모아 보기"""
+    rows = []
+    for mod in TIERS:
+        m = __import__(mod)
+        r = []
+        for v in m.SPECS.values():
+            b = px3.build(v); fw, fh = b.info['frame']; r.append(b.crop((0, 0, fw, fh)))
+        rows.append(r)
+    cw = 22 * k + 8
+    W = max(len(r) for r in rows) * cw + 40
+    H = len(rows) * (22 * k + 14) + 10
+    pv = Image.new('RGBA', (W, H), (62, 58, 72, 255))
+    for j, r in enumerate(rows):
+        for i, im in enumerate(r):
+            x = 30 + i * cw + (22 - im.width) * k // 2
+            y = 8 + j * (22 * k + 14) + (22 - im.height) * k
+            pv.alpha_composite(im.resize((im.width * k, im.height * k), Image.NEAREST), (x, y))
+    pv.save(path)

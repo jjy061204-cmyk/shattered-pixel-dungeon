@@ -1,6 +1,6 @@
 /*
  * Mirror Pixel Dungeon (Shattered Pixel Dungeon 모드)
- * 소환사의 소환수 28종 (1~5성, 원작에 없는 몬스터) — 소환 주문서로만 나오고 늘 소환사의 편 (TamerPartner 동료와 같은 틀)
+ * 소환사의 소환수 43종 (1~5성, 원작에 없는 몬스터) — 소환 주문서로만 나오고 늘 소환사의 편 (TamerPartner 동료와 같은 틀)
  *  그림: sprites/summons/*.png (tools/art-src/summoner/make.py + tier1~5.py), SummonSprite
  *  능력치: 별(종의 등급)마다 1레벨 기준 체력·공격·명중·회피·방어가 정해지고(setup), 종마다 배율·특성.
  *  성장은 테이머 동료와 같음 (레벨 곡선 + 캡슐 강화 + 별 배율 TamerPartner.Bond.stars)
@@ -23,6 +23,9 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Burning;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Chill;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Cripple;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Paralysis;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Poison;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Roots;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Terror;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Vertigo;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Weakness;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
@@ -43,13 +46,14 @@ import java.util.ArrayList;
 public abstract class SummonMob extends Mob {
 
 	public enum Trait { NONE, SOFT, CHILL, BURN, WEAKEN, QUICK, HEAL_HERO, CRIPPLE, BLEED, PACK, THORNS, REGEN, STUN,
-		BERSERK, HEAVY, SMASH, DAZE, DOUBLE, BLIND, HEAL_ALL, SLAYER }
+		BERSERK, HEAVY, SMASH, DAZE, DOUBLE, BLIND, HEAL_ALL, SLAYER, POISON, ROOT, TERROR }
 
 	public int tier = 1;
 	public TamerPartner.Kind kind = TamerPartner.Kind.MELEE;
 	public Trait trait = Trait.NONE;
 	public int bolt = -1;          //원거리·지원형의 탄 (MagicMissile), -1이면 근접만
 	protected int dmgMin, dmgMax, acc, eva, drMax;
+	protected float spd = 1f;      //종마다 이동 속도 배율
 	private int tick = 0;
 
 	{
@@ -111,10 +115,7 @@ public abstract class SummonMob extends Mob {
 
 	@Override
 	public float speed(){
-		float s = super.speed();
-		if (this instanceof GrayWolf || this instanceof Harpy) s *= 1.5f;
-		if (this instanceof MudGolem || this instanceof MonolithGolem) s *= 0.8f;
-		return s;
+		return super.speed() * spd;
 	}
 
 	// ───── 원거리 (원작 주술사와 같은 방식: 붙어 있으면 근접, 떨어져 있으면 탄)
@@ -191,6 +192,9 @@ public abstract class SummonMob extends Mob {
 						} break;
 			case BERSERK: if (HP * 2 < HT) damage = Math.round( damage * 1.3f ); break;
 			case SLAYER:  if (boss) damage = Math.round( damage * 1.4f ); break;
+			case POISON:  if (Random.Int( 10 ) < 3) Buff.affect( enemy, Poison.class ).set( 2 + tier ); break;
+			case ROOT:    if (!boss && Random.Int( 5 ) == 0 && !enemy.flying) Buff.prolong( enemy, Roots.class, 2f ); break;
+			case TERROR:  if (!boss && Random.Int( 20 ) < 3) Buff.prolong( enemy, Terror.class, 3f ).object = id(); break;
 			case PACK:
 				for (int n : PathFinder.NEIGHBOURS8){
 					Char c = Actor.findChar( enemy.pos + n );
@@ -247,11 +251,16 @@ public abstract class SummonMob extends Mob {
 	// ───── 등급별 종 (Summoning.pickSpecies)
 	@SuppressWarnings("unchecked")
 	public static final Class<? extends SummonMob>[][] TIERS = new Class[][]{
-		{ Slime.class, BlueSlime.class, RedSlime.class, BlackSlime.class, Goblin.class, EarthWisp.class, Fairy.class, MudGolem.class },
-		{ StoneGolem.class, Kobold.class, GoblinShaman.class, GrayWolf.class, SpikeTurtle.class },
-		{ Lizardman.class, RockGolem.class, Magitech.class, ElfArcher.class, OrcWarrior.class },
-		{ MonolithGolem.class, Minotaur.class, Harpy.class, Siren.class, Mermaid.class },
-		{ Astrea.class, Lunaris.class, Elysia.class, Garon.class, Silphina.class },
+		{ Slime.class, BlueSlime.class, RedSlime.class, BlackSlime.class, Goblin.class, EarthWisp.class, Fairy.class, MudGolem.class,
+				HornRabbit.class, Mushling.class, Firefly.class },
+		{ StoneGolem.class, Kobold.class, GoblinShaman.class, GrayWolf.class, SpikeTurtle.class,
+				Sapling.class, FrogKnight.class, Cockatrice.class },
+		{ Lizardman.class, RockGolem.class, Magitech.class, ElfArcher.class, OrcWarrior.class,
+				Centaur.class, Salamander.class, DarkElf.class },
+		{ MonolithGolem.class, Minotaur.class, Harpy.class, Siren.class, Mermaid.class,
+				Griffin.class, Unicorn.class, Dullahan.class },
+		{ Astrea.class, Lunaris.class, Elysia.class, Garon.class, Silphina.class,
+				Barkan.class, Kael.class, Freya.class },
 	};
 
 	public static Class<? extends SummonMob> random( int stars ){
@@ -321,6 +330,7 @@ public abstract class SummonMob extends Mob {
 
 	public static class MudGolem extends SummonMob {
 		{
+			spd = 0.8f;
 			spriteClass = SummonSprite.MudGolem.class;
 			setup( 1, TamerPartner.Kind.MELEE, 1.3f, 1.0f, 1, 0, -1 );
 			trait = Trait.CRIPPLE;
@@ -356,6 +366,7 @@ public abstract class SummonMob extends Mob {
 
 	public static class GrayWolf extends SummonMob {
 		{
+			spd = 1.5f;
 			spriteClass = SummonSprite.GrayWolf.class;
 			setup( 2, TamerPartner.Kind.MELEE, 1.0f, 1.0f, 0, 1, 2 );
 			trait = Trait.PACK;
@@ -417,6 +428,7 @@ public abstract class SummonMob extends Mob {
 
 	public static class MonolithGolem extends SummonMob {
 		{
+			spd = 0.8f;
 			spriteClass = SummonSprite.MonolithGolem.class;
 			setup( 4, TamerPartner.Kind.MELEE, 1.5f, 1.2f, 5, 0, -3 );
 			trait = Trait.HEAVY;
@@ -434,6 +446,7 @@ public abstract class SummonMob extends Mob {
 
 	public static class Harpy extends SummonMob {
 		{
+			spd = 1.5f;
 			spriteClass = SummonSprite.Harpy.class;
 			setup( 4, TamerPartner.Kind.MELEE, 0.9f, 1.0f, 0, 2, 4 );
 			trait = Trait.BLEED;
@@ -503,6 +516,142 @@ public abstract class SummonMob extends Mob {
 			setup( 5, TamerPartner.Kind.RANGED, 0.9f, 1.05f, 0, 4, 3 );
 			trait = Trait.DOUBLE;
 			bolt = MagicMissile.FORCE;
+		}
+	}
+
+	// ───── 12-21 추가 15종
+	public static class HornRabbit extends SummonMob {
+		{
+			spriteClass = SummonSprite.HornRabbit.class;
+			setup( 1, TamerPartner.Kind.MELEE, 0.85f, 1.0f, 0, 1, 3 );
+			trait = Trait.QUICK;
+			spd = 1.5f;
+		}
+	}
+
+	public static class Mushling extends SummonMob {
+		{
+			spriteClass = SummonSprite.Mushling.class;
+			setup( 1, TamerPartner.Kind.MELEE, 1.1f, 0.9f, 0, 0, 0 );
+			trait = Trait.POISON;
+		}
+	}
+
+	public static class Firefly extends SummonMob {
+		{
+			spriteClass = SummonSprite.Firefly.class;
+			setup( 1, TamerPartner.Kind.RANGED, 0.75f, 0.9f, 0, 1, 3 );
+			trait = Trait.BLIND;
+			bolt = MagicMissile.BEACON;
+			flying = true;
+		}
+	}
+
+	public static class Sapling extends SummonMob {
+		{
+			spriteClass = SummonSprite.Sapling.class;
+			setup( 2, TamerPartner.Kind.MELEE, 1.2f, 0.9f, 1, 0, -1 );
+			trait = Trait.ROOT;
+			spd = 0.9f;
+		}
+	}
+
+	public static class FrogKnight extends SummonMob {
+		{
+			spriteClass = SummonSprite.FrogKnight.class;
+			setup( 2, TamerPartner.Kind.MELEE, 1.05f, 1.0f, 1, 1, 1 );
+			trait = Trait.DOUBLE;
+		}
+	}
+
+	public static class Cockatrice extends SummonMob {
+		{
+			spriteClass = SummonSprite.Cockatrice.class;
+			setup( 2, TamerPartner.Kind.MELEE, 0.95f, 1.0f, 0, 1, 1 );
+			trait = Trait.STUN;
+		}
+	}
+
+	public static class Centaur extends SummonMob {
+		{
+			spriteClass = SummonSprite.Centaur.class;
+			setup( 3, TamerPartner.Kind.RANGED, 1.0f, 1.0f, 1, 3, 1 );
+			trait = Trait.CRIPPLE;
+			bolt = MagicMissile.FORCE;
+			spd = 1.5f;
+		}
+	}
+
+	public static class Salamander extends SummonMob {
+		{
+			spriteClass = SummonSprite.Salamander.class;
+			setup( 3, TamerPartner.Kind.RANGED, 1.0f, 1.0f, 0, 1, 1 );
+			trait = Trait.BURN;
+			bolt = MagicMissile.FIRE;
+			properties.add( Property.FIERY );
+		}
+	}
+
+	public static class DarkElf extends SummonMob {
+		{
+			spriteClass = SummonSprite.DarkElf.class;
+			setup( 3, TamerPartner.Kind.MELEE, 0.95f, 1.05f, 0, 3, 4 );
+			trait = Trait.BLEED;
+		}
+	}
+
+	public static class Griffin extends SummonMob {
+		{
+			spriteClass = SummonSprite.Griffin.class;
+			setup( 4, TamerPartner.Kind.MELEE, 1.15f, 1.05f, 1, 2, 2 );
+			trait = Trait.STUN;
+			flying = true;
+			spd = 1.5f;
+		}
+	}
+
+	public static class Unicorn extends SummonMob {
+		{
+			spriteClass = SummonSprite.Unicorn.class;
+			setup( 4, TamerPartner.Kind.SPECIAL, 1.1f, 1.0f, 1, 2, 2 );
+			trait = Trait.HEAL_HERO;
+			spd = 1.25f;
+		}
+	}
+
+	public static class Dullahan extends SummonMob {
+		{
+			spriteClass = SummonSprite.Dullahan.class;
+			setup( 4, TamerPartner.Kind.MELEE, 1.25f, 1.1f, 3, 1, -1 );
+			trait = Trait.TERROR;
+			properties.add( Property.UNDEAD );
+		}
+	}
+
+	public static class Barkan extends SummonMob {
+		{
+			spriteClass = SummonSprite.Barkan.class;
+			setup( 5, TamerPartner.Kind.MELEE, 1.5f, 0.95f, 6, 1, -1 );
+			trait = Trait.THORNS;
+		}
+	}
+
+	public static class Kael extends SummonMob {
+		{
+			spriteClass = SummonSprite.Kael.class;
+			setup( 5, TamerPartner.Kind.MELEE, 0.95f, 1.15f, 0, 4, 5 );
+			trait = Trait.BLEED;
+			spd = 1.25f;
+		}
+	}
+
+	public static class Freya extends SummonMob {
+		{
+			spriteClass = SummonSprite.Freya.class;
+			setup( 5, TamerPartner.Kind.RANGED, 0.95f, 1.1f, 1, 3, 2 );
+			trait = Trait.CHILL;
+			bolt = MagicMissile.FROST;
+			flying = true;
 		}
 	}
 }

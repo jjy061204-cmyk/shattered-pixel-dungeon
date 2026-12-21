@@ -229,7 +229,14 @@ public class HeroSelectScene extends PixelScene {
 			protected void onClick() {
 				super.onClick();
 				HeroClass cls = GamesInProgress.selectedClass;
-				if (cls == null || !com.shatteredpixel.shatteredpixeldungeon.AnotherMode.available(cls)) return;
+				if (cls == null || !com.shatteredpixel.shatteredpixeldungeon.AnotherMode.supported(cls)) return;
+				if (!com.shatteredpixel.shatteredpixeldungeon.AnotherMode.available(cls)){
+					//아직 열리지 않음: 여는 방법을 알려 줌
+					ShatteredPixelDungeon.scene().addToFront( new com.shatteredpixel.shatteredpixeldungeon.windows.WndMessage(
+							Messages.get(com.shatteredpixel.shatteredpixeldungeon.AnotherMode.class, "locked",
+									cls.title(), com.shatteredpixel.shatteredpixeldungeon.AnotherMode.title(cls)) ) );
+					return;
+				}
 				com.shatteredpixel.shatteredpixeldungeon.AnotherMode.selected = !com.shatteredpixel.shatteredpixeldungeon.AnotherMode.selected;
 				setSelectedHero(cls);
 			}
@@ -462,6 +469,8 @@ public class HeroSelectScene extends PixelScene {
 		GamesInProgress.randomizedClass = false;
 		//모드: 어나더 캐릭터 (열려 있지 않은 영웅이면 기본으로)
 		boolean anotherOk = com.shatteredpixel.shatteredpixeldungeon.AnotherMode.available(cl);
+		//어나더가 있는 영웅이면 잠겨 있어도 단추는 보임 (누르면 여는 방법)
+		boolean anotherShown = com.shatteredpixel.shatteredpixeldungeon.AnotherMode.supported(cl);
 		if (!anotherOk) com.shatteredpixel.shatteredpixeldungeon.AnotherMode.selected = false;
 		boolean another = com.shatteredpixel.shatteredpixeldungeon.AnotherMode.selected;
 		String clTitle = another ? com.shatteredpixel.shatteredpixeldungeon.AnotherMode.title(cl) : cl.title();
@@ -510,7 +519,7 @@ public class HeroSelectScene extends PixelScene {
 			infoButton.setPos(heroName.right(), heroName.top() + (heroName.height() - infoButton.height())/2f);
 			align(infoButton);
 
-			anotherBtn.visible = anotherBtn.active = anotherOk;
+			anotherBtn.visible = anotherBtn.active = anotherShown;
 			anotherBtn.setPos(insets.left + (leftPortion - anotherBtn.width())/2f, heroDesc.bottom() + 3);
 			align(anotherBtn);
 
@@ -530,7 +539,7 @@ public class HeroSelectScene extends PixelScene {
 			infoButton.setPos(startBtn.right(), startBtn.top());
 
 			//어나더 단추: 시작 단추 줄 위 오른쪽 (화면 밖으로 잘리지 않게)
-			anotherBtn.visible = anotherBtn.active = anotherOk;
+			anotherBtn.visible = anotherBtn.active = anotherShown;
 			anotherBtn.setPos(Camera.main.width - insets.right - anotherBtn.width() - 2, startBtn.top() - anotherBtn.height() - 3);
 			align(anotherBtn);
 
@@ -541,8 +550,8 @@ public class HeroSelectScene extends PixelScene {
 			align(optionsPane);
 		}
 
-		if (anotherOk){
-			anotherBtn.textColor(another ? 0xFFD45A : 0xCCCCCC);
+		if (anotherShown){
+			anotherBtn.textColor(!anotherOk ? 0x777777 : another ? 0xFFD45A : 0xCCCCCC);
 		}
 
 		updateOptionsColor();
