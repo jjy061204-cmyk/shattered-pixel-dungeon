@@ -77,10 +77,11 @@ class Canvas:
 RUFFLE = [(28.5, 42.5), (36.5, 42.5), (39, 46), (41, 50), (42.6, 54), (43.4, 58.6), (21.6, 58.6), (22.4, 54), (24, 50), (26, 46)]
 # 8판(12-21 저녁): 원화처럼 겉치마가 양옆 끝까지 퍼지고(바깥 가장자리에도 금테), 바깥쪽 치맛단이 살짝 들려
 #  그 아래로만 상아 프릴이 겹겹이(가로 물결 단) 비어져 나옴 — 7판은 옆구리를 따라 상아 프릴이 세로 띠로 길게 보여 어색했음
+# 10판(12-21 밤): 치맛단 아래 상아 프릴(하얀 벽돌처럼 보였음)을 없애고, 겉치마가 바닥까지 내려와 주름마다 물결진 금테 밑단으로 끝남
 LEFT_PANEL = [(26.0, 41.2), (30.0, 42.2), (28.0, 46), (25.8, 50), (23.8, 54), (22.6, 58), (22.2, 61.2),
-              (20.4, 62.4), (18.2, 61.4), (15.8, 60.6), (13.2, 59.4), (10.8, 57.8), (10.0, 54.8), (11.2, 51.2), (13.8, 47.8), (17.6, 44.8), (22.6, 42.6)]
-RIGHT_PANEL = [(35.6, 42.2), (39.6, 41.2), (44.0, 43.2), (49.0, 45.6), (52.6, 48.6), (54.8, 52.2), (55.6, 55.8), (54.8, 58.0),
-               (52.4, 59.6), (50.4, 61.4), (48.2, 61.6), (46.2, 62.6), (44.0, 61.4), (43.0, 58), (41.6, 54), (39.8, 50), (37.6, 46)]
+              (20.4, 62.6), (18.4, 61.8), (16.2, 62.9), (14.0, 61.9), (11.8, 62.5), (10.0, 60.4), (9.6, 56.6), (10.6, 52.6), (13.2, 48.4), (17.4, 45.0), (22.6, 42.6)]
+RIGHT_PANEL = [(35.6, 42.2), (39.6, 41.2), (44.0, 43.2), (49.0, 45.6), (52.6, 48.6), (54.8, 52.2), (55.9, 56.2), (55.8, 59.8),
+               (54.2, 62.5), (52.2, 61.7), (50.2, 62.9), (48.2, 61.9), (46.2, 62.7), (44.0, 61.4), (43.0, 58), (41.6, 54), (39.8, 50), (37.6, 46)]
 BUSTLE = [(44.0, 61.0), (49.0, 60.6), (53.0, 59.0), (55.6, 56.8), (57.8, 57.2), (58.2, 60.2), (57.4, 63.4), (44.0, 63.4)]
 UNDER_L = [(22.0, 61.4), (17.6, 61.0), (13.0, 59.6), (10.0, 57.6), (7.8, 57.8), (7.4, 60.6), (8.4, 63.4), (22.0, 63.4)]
 BODICE = [(26.5, 37), (40.6, 37), (39.4, 41.6), (36.8, 42.6), (28.2, 42.6), (27.2, 41.6)]
@@ -111,30 +112,24 @@ def build():
         far = (x < x0 + 2) if light_left else (x > x0 + 11)
         if far: k = {'V': 'W', 'W': 'C', 'C': 'c', 'c': 'q', 'q': 'q'}[k]
         return k
-    cv.fill(m_bus, lambda x, y: frill(x, y, 45, False))
-    cv.fill(m_ul, lambda x, y: frill(x, y, 7))
-    # 버슬 아래 가장자리 물결 그늘
-    for y, x in zip(*np.where(m_bus)):
-        if not m_bus[min(F - 1, y + 1), x]: cv.put(x, y, 'c' if x % 2 else 'q')
-    for y, x in zip(*np.where(m_ul)):
-        if not m_ul[min(F - 1, y + 1), x]: cv.put(x, y, 'c' if x % 2 else 'q')
+    # 10판: 치맛단 아래 프릴(버슬·왼쪽 밑 프릴)은 그리지 않음
 
     # 2) 가운데 상아 프릴 네 단: 단마다 위는 밝고, 밑단은 물결(밝음·어둠 번갈아), 그 아래 한 줄 그늘, 세로 잔주름
     # 9판(12-21 밤): 가운데 프릴을 또렷한 가로 단으로 — 단 맨 윗줄은 위 단이 드리운 그늘, 그 아래 밝은 상아(군데군데 흰빛),
     #  세 칸마다 옅은 세로 주름 한 칸, 밑줄은 물결 밑단(밝음·중간 번갈아). 오른쪽(그늘 쪽)으로 갈수록 한 단 어둡게. 회색 칸은 거의 쓰지 않음
     TIERS = [42, 46, 50, 54, 59]
     def ruffle(x, y):
+        """10판: 벽돌처럼 보이던 세로 주름 줄을 없앰 — 단마다 윗줄은 위 단이 드리운 옅은 그늘, 몸은 밝은 상아가 왼쪽(빛)에서
+        오른쪽(그늘)으로 한 단씩 어두워지고, 밑줄만 둥근 물결(단마다 물결 자리를 한 칸 엇갈림)"""
         t = max(i for i, ty in enumerate(TIERS) if ty <= y) if y >= TIERS[0] else 0
         top, bot = TIERS[t], TIERS[min(t + 1, len(TIERS) - 1)]
         r = y - top
         cx = 32 - (y - 42) * 0.15
         side = x + 0.5 - cx
-        if r == 0 and t > 0: k = 'c' if x % 2 else 'C'          # 위 단 밑 그늘
-        elif y == bot - 1: k = 'W' if x % 2 else 'C'            # 물결 밑단
-        elif r == 1: k = 'V' if (x + t) % 3 == 0 else 'W'       # 빛 받는 윗부분
-        else: k = 'C' if (x + t) % 3 == 1 else 'W'              # 세로 잔주름
-        if side > 4.5: k = {'V': 'W', 'W': 'C', 'C': 'c', 'c': 'q', 'q': 'q'}[k]
-        elif side < -4.5 and k == 'C' and r > 0: k = 'W'
+        k = 'V' if side < -3.5 else 'W' if side < 3.5 else 'C'
+        dark = {'V': 'W', 'W': 'C', 'C': 'c', 'c': 'c'}
+        if r == 0 and t > 0: k = dark[k]                         # 위 단 밑 그늘
+        elif y == bot - 1 and (x + t) % 2: k = dark[k]           # 물결 밑단
         return k
     cv.fill(m_ruf, ruffle)
 
@@ -311,6 +306,23 @@ def paint_drills(out, parts):
                 k = next(i for i, c in enumerate(HAIR_SHARE) if q <= c)
                 out[by[idx], bx[idx], :3] = HAIR[HAIR_RAMP[k]]
 
+def clean_hair_specks(out, parts):
+    lum = out[..., :3].astype(float) @ np.array([0.3, 0.55, 0.15])
+    hair = parts['head'] & ~parts['bowL'] & ~parts['bowR'] & (out[..., 3] > 0)
+    fixes = []
+    for y in range(1, 21):
+        for x in range(1, F - 1):
+            if not hair[y, x]: continue
+            nb = [(y + dy, x + dx) for dy in (-1, 0, 1) for dx in (-1, 0, 1) if (dy or dx) and hair[y + dy, x + dx]]
+            if len(nb) < 7: continue                                   # 가장자리·리본 곁은 건드리지 않음
+            nl = sorted(lum[p] for p in nb)
+            med = nl[len(nl) // 2]
+            if lum[y, x] < med - 70 and sum(1 for v in nl if v < lum[y, x] + 40) <= 1:
+                bright = sorted(nb, key=lambda p: abs(lum[p] - med))[0]
+                fixes.append((y, x, out[bright].copy()))
+    for y, x, c in fixes: out[y, x] = c
+    return len(fixes)
+
 def compose():
     body, left_hand, right_cuff, legs, tails = build()
     A4 = B4[..., 3] > 0
@@ -371,6 +383,8 @@ def compose():
 
     # 3-2) 8판(12-21 저녁): 드릴 끝이 덜 칠해 보이던 것 — 모양·결은 그대로, 빛깔만 마디별로 바로잡음 (paint_drills)
     paint_drills(out, parts)
+    # 3-3) 10판: 정수리 금발 속에 홀로 박힌 짙은 칸(먼지처럼 보임)만 둘레 머리칼 빛깔로 — 눈썹·눈(21줄 아래)과 리본은 그대로
+    clean_hair_specks(out, parts)
 
     # 4) 뒤집지 않는 것: 지팡이 든 오른팔(4판)과 늘어진 소맷부리, 치마에 얹은 왼손, 내딛는 발
     def put(x, y, ch):
