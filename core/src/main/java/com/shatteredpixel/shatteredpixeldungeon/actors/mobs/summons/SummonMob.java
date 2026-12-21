@@ -55,6 +55,9 @@ public abstract class SummonMob extends Mob {
 	public Trait trait = Trait.NONE;
 	public int bolt = -1;          //원거리·지원형의 탄 (MagicMissile), -1이면 근접만
 	protected int dmgMin, dmgMax, acc, eva, drMax;
+	//종의 체력 배율 (setup의 hpMul) — 소환수 최대 체력 계산(TamerPartner.Bond.computeHT)
+	public float hpMul = 1f;
+	public int baseDR(){ return drMax; }
 	protected float spd = 1f;      //종마다 이동 속도 배율
 	private int tick = 0;
 
@@ -68,6 +71,7 @@ public abstract class SummonMob extends Mob {
 	protected void setup( int tier, TamerPartner.Kind kind, float hpMul, float dmgMul, int drPlus, int accPlus, int evaPlus ){
 		this.tier = tier;
 		this.kind = kind;
+		this.hpMul = hpMul;
 		//12-22 너프: 레벨이 오르면 테이머 동료처럼 크게 자라므로 1레벨 바탕은 별 차이를 작게
 		int[] HT_ = { 9, 10, 11, 12, 13 }, MIN = { 1, 1, 1, 2, 2 }, MAX = { 3, 3, 4, 4, 5 },
 				ACC = { 8, 9, 10, 11, 12 }, EVA = { 3, 4, 5, 6, 7 }, DR = { 0, 1, 1, 1, 2 };

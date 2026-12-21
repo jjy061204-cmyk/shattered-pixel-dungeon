@@ -1205,18 +1205,28 @@ public class TamerPartner {
 		public int computeHT(){
 			float t = 1f + 0.1f * talent( com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent.HARDY_PARTNERS );
 			t += statSum( Tpl.STAT_HP );
-			//소환수: 원래 깊이가 1이라 레벨 배율(체력 곡선)이 30레벨에 20배까지 커져 보스만큼 단단해짐
-			//→ 레벨마다 바탕의 20%씩 곧게 늘고 0.7배 (12-22 오전: 30레벨 5성 체력 약 400~1900 → 80~450)
-			float grow = target instanceof com.shatteredpixel.shatteredpixeldungeon.actors.mobs.summons.SummonMob
-					? (1f + 0.2f * (level - 1)) * SUMMON_HP : hpCurve( level ) / hpCurve( nativeLvl );
-			float raw = baseHT * grow * capsuleBonus() * t * kindHP() * STAR_HP[Math.max( 0, Math.min( 5, stars ) )];
 			if (target instanceof com.shatteredpixel.shatteredpixeldungeon.actors.mobs.summons.SummonMob){
-				//12-22 오전 3: 원거리·근접 차이가 너무 커서 — 같은 레벨 영웅 기본 체력의 90%를 바닥으로,
-				//그보다 높은 몫은 절반만 (30레벨: 원거리 약 150 · 특수 약 200 · 근접 탱커 약 290)
-				float floor = SUMMON_HP_FLOOR * (20 + 5 * (level - 1)) * capsuleBonus() * t;
-				raw = floor + 0.5f * Math.max( 0, raw - floor );
+				return summonHT( (com.shatteredpixel.shatteredpixeldungeon.actors.mobs.summons.SummonMob) target, t ) + devoured;
 			}
+			float raw = baseHT * hpCurve( level ) / hpCurve( nativeLvl ) * capsuleBonus() * t * kindHP() * STAR_HP[Math.max( 0, Math.min( 5, stars ) )];
 			return Math.max( 4, Math.round( raw ) ) + devoured;
+		}
+
+		//소환수 최대 체력 (12-22 오전 4): 같은 레벨 영웅 기본 체력(20+5×(레벨-1))에 배율을 곱함
+		//  배율 = 유형(원거리 0.9·특수 1.0·근접 1.1) × 종 체력 배율 × 별 → 0.9를 바닥으로, 넘는 몫은 절반만이고
+		//  방어가 높을수록 더 깎임(×20/(20+최대 방어)), 1.3에서 멈춤. 체력 기술·특성과 소환서 강화는 절반만 반영, 모두 합쳐 1.5까지
+		//  (30레벨 예: 원거리 약 160 · 특수 약 170 · 바르칸 약 190, 영웅 165)
+		int summonHT( com.shatteredpixel.shatteredpixeldungeon.actors.mobs.summons.SummonMob sm, float t ){
+			float heroBase = 20 + 5 * (level - 1);
+			float kindR = kind() == Kind.RANGED ? 0.9f : kind() == Kind.MELEE ? 1.1f : 1f;
+			float mul = kindR * sm.hpMul * STAR_HP[Math.max( 0, Math.min( 5, stars ) )];
+			int dr = sm.baseDR() + drBonus();
+			float ex = Math.max( 0, mul - SUMMON_HP_FLOOR ) * 0.5f * 20f / (20f + dr);
+			mul = Math.min( 1.3f, SUMMON_HP_FLOOR + ex );
+			mul *= 1f + 0.5f * Math.max( 0, t - 1f );
+			mul *= 1f + 0.5f * Math.max( 0, capsuleBonus() - 1f );
+			mul = Math.min( 1.5f, mul );
+			return Math.max( 4, Math.round( heroBase * mul ) );
 		}
 
 		public float dmgMul(){
