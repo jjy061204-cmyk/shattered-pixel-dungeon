@@ -3,7 +3,8 @@
  * 어나더 테이머 '소환사'의 소환 (소환 주문서로 부르는 1~5성 소환수, 같은 별끼리 합쳐 승급)
  *
  *  - 소환수는 테이머의 동료와 똑같이 캡슐에 담기고 꺼내 싸움 (TamerPartner.Bond에 별(stars) 1~5)
- *  - 종은 지금 층에 나오는 몬스터 가운데 하나, 레벨은 층 깊이 ±1 (잡은 동료와 같음)
+ *  - 종은 별마다 정해진 소환사 전용 몬스터 가운데 하나 (actors/mobs/summons/SummonMob.TIERS — 1성 슬라임·고블린·요정…,
+ *    5성은 이름을 가진 전설), 레벨은 층 깊이 ±1 (잡은 동료와 같음). 승급해도 종은 그대로
  *  - 별에 따라 능력치: 체력 ×1 / 1.25 / 1.6 / 2.05 / 2.6, 공격력 ×1 / 1.2 / 1.45 / 1.75 / 2.1,
  *    명중·회피 +2·별(1성 위), 방어 +1·별 (TamerPartner.Bond)
  *  - 별 확률: 1성 46 · 2성 30 · 3성 16 · 4성 6.5 · 5성 1.5% — 계약 반지 강화마다 1성 몫이 2·3·4·5성으로 옮겨 감
@@ -98,7 +99,7 @@ public class Summoning {
 		ContractRing ring = ContractRing.equipped( hero );
 		int stars = rollStars( ring == null ? 0 : ring.level() );
 		int lvl = TamerPartner.wildLevel( Math.max( 1, Math.min( 25, Dungeon.depth ) ) );
-		Mob m = TamerPartner.create( pickSpecies(), lvl, cap.newUid(), null, false, null );
+		Mob m = TamerPartner.create( com.shatteredpixel.shatteredpixeldungeon.actors.mobs.summons.SummonMob.random( stars ), lvl, cap.newUid(), null, false, null );
 		if (m == null) return false;
 		TamerPartner.Bond b = m.buff( TamerPartner.Bond.class );
 		b.stars = stars;

@@ -546,6 +546,9 @@ public class TamerPartner {
 	//몬스터 → 종 (희귀 변종·수정 광맥 변종은 원래 몬스터를 물려받아 같은 종)
 	public static Species speciesOf( Mob m ){
 		if (m == null) return Species.GENERIC_MELEE;
+		//모드: 소환사의 소환수는 근접·원거리·지원형 일반 기술
+		if (m instanceof com.shatteredpixel.shatteredpixeldungeon.actors.mobs.summons.SummonMob)
+			return ((com.shatteredpixel.shatteredpixeldungeon.actors.mobs.summons.SummonMob) m).species();
 		if (m instanceof Statue) return Species.STATUE;
 		if (m instanceof Mimic) return Species.MIMIC;
 		if (m instanceof Wraith) return Species.WRAITH;
