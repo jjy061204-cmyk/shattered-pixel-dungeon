@@ -29,9 +29,9 @@ TEXTURES = {
  'lizardman': {'H': 'scale', 'V': 'cloth'}, 'rock_golem': {'R': 'stone', 'H': 'stone', 'a': 'stone', 'b': 'stone'},
  'magitech': {'Y': 'metal'}, 'elf_archer': {'C': 'cloth'}, 'orc_warrior': {'A': 'cloth'},
  'centaur': {'D': 'fur', 'C': 'cloth'}, 'salamander': {'R': 'scale'}, 'dark_elf': {'Q': 'cloth', 'C': 'cloth'},
- 'monolith_golem': {'S': 'stone', 'H': 'stone', 'a': 'stone', 'b': 'stone'}, 'minotaur': {'B': 'fur', 'M': 'fur'},
- 'harpy': {'O': 'fur', 'T': 'fur'}, 'siren': {'D': 'cloth'}, 'mermaid': {'T': 'scale'},
- 'griffin': {'B': 'fur', 'W': 'fur'}, 'unicorn': {'B': 'fur', 'H': 'fur'}, 'dullahan': {'A': 'metal', 'C': 'cloth'},
+ 'monolith_golem': {'S': 'stone', 'H': 'stone', 'a': 'stone', 'b': 'stone'}, 'minotaur': {'B': 'fur'},
+ 'harpy': {'T': 'fur'}, 'siren': {'D': 'cloth'}, 'mermaid': {'T': 'scale'},
+ 'griffin': {'B': 'fur'}, 'unicorn': {'B': 'fur', 'H': 'fur'}, 'dullahan': {'C': 'cloth'},
 }
 
 def textured(name, s):

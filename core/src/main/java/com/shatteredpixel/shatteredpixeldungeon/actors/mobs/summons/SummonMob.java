@@ -276,8 +276,16 @@ public abstract class SummonMob extends Mob {
 	};
 
 	public static Class<? extends SummonMob> random( int stars ){
+		return random( stars, null );
+	}
+
+	//skip에 이름(클래스 getName)이 든 종은 빼고 고름. 남는 종이 없으면 null
+	public static Class<? extends SummonMob> random( int stars, java.util.Set<String> skip ){
 		Class<? extends SummonMob>[] pool = TIERS[Math.max( 0, Math.min( 4, stars - 1 ) )];
-		return pool[Random.Int( pool.length )];
+		java.util.ArrayList<Class<? extends SummonMob>> left = new java.util.ArrayList<>();
+		for (Class<? extends SummonMob> c : pool) if (skip == null || !skip.contains( c.getName() )) left.add( c );
+		if (left.isEmpty()) return null;
+		return left.get( Random.Int( left.size() ) );
 	}
 
 	public static class Slime extends SummonMob {

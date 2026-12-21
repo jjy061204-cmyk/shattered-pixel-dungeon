@@ -97,9 +97,26 @@ public class Summoning {
 			return false;
 		}
 		ContractRing ring = ContractRing.equipped( hero );
+		ContractRing tome = ring != null ? ring : ContractRing.held( hero );
 		int stars = rollStars( ring == null ? 0 : ring.mastery() );
+		Class<? extends com.shatteredpixel.shatteredpixeldungeon.actors.mobs.summons.SummonMob> species;
+		if (stars == MAX_STARS){
+			//5성은 한 번 나온 전설이 다시 나오지 않음 (지금 책에 있는 5성 종도 뺌). 다 나왔으면 4성으로
+			java.util.HashSet<String> skip = new java.util.HashSet<>();
+			if (tome != null) skip.addAll( tome.legends() );
+			for (Mob o : cap.partners()) if (stars( o ) == MAX_STARS) skip.add( o.getClass().getName() );
+			species = com.shatteredpixel.shatteredpixeldungeon.actors.mobs.summons.SummonMob.random( stars, skip );
+			if (species == null){
+				stars = MAX_STARS - 1;
+				species = com.shatteredpixel.shatteredpixeldungeon.actors.mobs.summons.SummonMob.random( stars );
+			} else if (tome != null){
+				tome.legends().add( species.getName() );
+			}
+		} else {
+			species = com.shatteredpixel.shatteredpixeldungeon.actors.mobs.summons.SummonMob.random( stars );
+		}
 		int lvl = TamerPartner.wildLevel( Math.max( 1, Math.min( 25, Dungeon.depth ) ) );
-		Mob m = TamerPartner.create( com.shatteredpixel.shatteredpixeldungeon.actors.mobs.summons.SummonMob.random( stars ), lvl, cap.newUid(), null, false, null );
+		Mob m = TamerPartner.create( species, lvl, cap.newUid(), null, false, null );
 		if (m == null) return false;
 		TamerPartner.Bond b = m.buff( TamerPartner.Bond.class );
 		b.stars = stars;

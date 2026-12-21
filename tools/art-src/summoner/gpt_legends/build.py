@@ -141,9 +141,9 @@ def frames_from(body, weap, sp):
 
 def main(preview=None, write=True):
     sheets = {}
-    import variants
-    for n in list(LEG) + list(variants.VAR):
-        sh = frames(n) if n in LEG else variants.frames(n); sheets[n] = sh
+    import hero_variants        # 나머지 다섯: 원작 영웅 도트 + 덧붙임 (variants.py의 GPT 몸 틀판은 12-22 밤 1판, 이제 안 씀)
+    for n in list(LEG) + list(hero_variants.CH):
+        sh = frames(n) if n in LEG else hero_variants.frames(n); sheets[n] = sh
         if write: sh.save(os.path.join(OUT, 'legend_' + n + '.png'))
     if preview:
         k = 4

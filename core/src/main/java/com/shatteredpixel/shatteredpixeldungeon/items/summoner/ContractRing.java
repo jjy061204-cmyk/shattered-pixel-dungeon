@@ -32,6 +32,7 @@ import com.watabou.noosa.audio.Sample;
 import com.watabou.utils.Bundle;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.Map;
 
 public class ContractRing extends Artifact {
@@ -55,6 +56,9 @@ public class ContractRing extends Artifact {
 	private SummonVault vault = new SummonVault();
 	//숙련 (끼고 소환할수록, 최대 5) — 별 확률
 	private int mastery = 0;
+	//한 번 나온 5성 전설(종 클래스 이름) — 같은 전설은 다시 나오지 않음
+	private final HashSet<String> legends = new HashSet<>();
+	public HashSet<String> legends(){ return legends; }
 	private int masteryExp = 0;
 
 	public SummonVault vault(){
@@ -223,7 +227,7 @@ public class ContractRing extends Artifact {
 		return true;
 	}
 
-	private static final String VAULT = "vault", MASTERY = "mastery", MASTERY_EXP = "mastery_exp";
+	private static final String VAULT = "vault", MASTERY = "mastery", MASTERY_EXP = "mastery_exp", LEGENDS = "legends";
 
 	@Override
 	public void storeInBundle( Bundle bundle ){
@@ -231,6 +235,7 @@ public class ContractRing extends Artifact {
 		bundle.put( VAULT, vault() );
 		bundle.put( MASTERY, mastery );
 		bundle.put( MASTERY_EXP, masteryExp );
+		bundle.put( LEGENDS, legends.toArray( new String[0] ) );
 	}
 
 	@Override
@@ -250,5 +255,7 @@ public class ContractRing extends Artifact {
 			level( 0 );
 		}
 		vault().level( level() );
+		legends.clear();
+		if (bundle.contains( LEGENDS )) for (String n : bundle.getStringArray( LEGENDS )) legends.add( n );
 	}
 }
