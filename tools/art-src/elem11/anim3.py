@@ -266,7 +266,7 @@ def walk():
     bow = [0, 0, 0, 1, 0, 0, 0, 1]
     footL = [(0, 0), (0, 0), (-1, 0), (0, 0), (0, 0), (1, -1), (1, -2), (0, -1)]
     footR = [(0, 0), (1, -1), (1, -2), (0, -1), (0, 0), (0, 0), (-1, 0), (0, 0)]
-    tilt = [3, 4, 6, 5, 3, 2, 1, 2]
+    tilt = [1, 2, 3, 2, 1, 0, -1, 0]          # 12-21: 꽃 끝이 그림 오른쪽 끝에서 잘리지 않게 3도씩 뒤로 (흔들림 폭은 그대로)
     def sway(t, amp, lag, drag):
         return int(round(amp * math.sin(2 * math.pi * t / n - lag))) - drag
     out = []
@@ -291,19 +291,21 @@ def stop():
     return out
 
 def attack():
-    #        윗몸 손(dx,dy) 기울기 빛  드릴끝  치맛단 리본
-    specs = [(-1, (0, 1), -6, 0, 1, 0, 0),      # 예비 동작: 몸을 뒤로, 지팡이를 뒤로 눕힘
-             (0, (0, -2), 0, 1, 1, 0, 1),       # 곧게 들어 올림
-             (0, (0, -3), 2, 2, 0, 0, 0),       # 꽃 끝에 빛을 모음
-             (1, (1, -1), 16, 0, -1, 1, 0),     # 앞으로 휘두름
-             (2, (1, 0), 24, 4, -2, 1, 1),      # 겨눠 터뜨림
-             (1, (1, 0), 22, 3, -2, 0, 0),      # 빛이 퍼짐 (뒤따름)
-             (0, (0, 0), 10, 0, -1, -1, 0),     # 내림
-             (0, (0, 0), 4, 0, 1, 0, 0)]        # 가라앉음
+    # 12-21: 휘두를 때 꽃 끝·빛·잎이 64칸 그림 오른쪽 끝에서 잘리던 문제 — 기울기를 조금 줄이고,
+    #   휘두르는 동안 몸 전체를 한두 칸 뒤로 물려(지팡이 무게를 받치듯) 꽃 끝이 오른쪽 끝에서 3칸 넘게 떨어지게, 잎은 아래·뒤로 흩날림
+    #        윗몸 손(dx,dy) 기울기 빛  드릴끝  치맛단 리본 몸 전체
+    specs = [(-1, (0, 1), -6, 0, 1, 0, 0, 0),      # 예비 동작: 몸을 뒤로, 지팡이를 뒤로 눕힘
+             (0, (0, -2), 0, 1, 1, 0, 1, 0),       # 곧게 들어 올림
+             (0, (0, -3), 2, 2, 0, 0, 0, 0),       # 꽃 끝에 빛을 모음
+             (1, (-1, -1), 10, 0, -1, 1, 0, -3),   # 앞으로 휘두름 (몸을 뒤로 물리고 손을 몸쪽으로 당기며 꽃 끝을 앞으로)
+             (1, (-2, 0), 14, 3, -2, 1, 1, -3),    # 겨눠 터뜨림
+             (1, (-2, 0), 12, 2, -2, 0, 0, -3),    # 빛이 퍼짐 (뒤따름)
+             (0, (-1, 0), 7, 0, -1, -1, 0, -2),    # 내림
+             (0, (0, 0), 4, 0, 1, 0, 0, 0)]        # 가라앉음
     out = []
-    for i, (lean, hand, tl, r, tip, hem, bow) in enumerate(specs):
+    for i, (lean, hand, tl, r, tip, hem, bow, back) in enumerate(specs):
         flare = [0, 0, 0, 1, 2, 2, 1, 0][i]           # 휘두를 때 치맛자락이 뒤따라 펄럭이고 리본 꼬리가 날림
-        o = {'upper': (lean, 0), 'hand': hand, 'skirtHem': (hem + flare - (1 if i == 0 else 0), 0),
+        o = {'all': (back, 0), 'upper': (lean, 0), 'hand': hand, 'skirtHem': (hem + flare - (1 if i == 0 else 0), 0),
              'skirtLow': (int(round((hem + flare) * 0.6)), 0), 'tails': ([-1, 0, 0, 1, 2, 2, 1, 0][i], 0),
              'bowL': (0, bow), 'bowR': (0, bow)}
         ramp = [0, 0, 0, 1, 1, 2]
@@ -314,10 +316,11 @@ def attack():
         if i == 2:      # 빛이 모여듦
             for (dx, dy) in ((-4, -1), (3, -3), (4, 2), (-3, 3)): put(img, top[0] + dx, top[1] + dy, (170, 255, 170))
         if r: sparkle(img, fx, fy, r, fade=1 if i == 5 else 0)
-        if i in (4, 5, 6):   # 흩날리는 잎
-            d = (i - 3)*3
-            for k, (lx, ly) in enumerate(((2, -3), (4, 3), (0, 5), (5, 0))):
-                leaf(img, top[0] + lx + d, top[1] + ly + (d//2 if k % 2 else -d//2), k % 2)
+        if i in (4, 5, 6):   # 흩날리는 잎: 꽃 끝에서 아래·뒤로 흩어짐 (오른쪽 끝을 넘지 않게)
+            d = (i - 3)*2
+            for k, (lx, ly) in enumerate(((1, -3), (3, 3), (-2, 4), (2, 0))):
+                leaf(img, min(F - 4, top[0] + lx - d // 2), top[1] + ly + d * (1 if k % 2 else -1) + d // 2, k % 2)
+        assert not img[:, F - 1, 3].any() and not img[0, :, 3].any(), f'attack frame {i}: 그림 끝에서 잘림'
         out.append(img)
     return out
 
@@ -334,7 +337,7 @@ def lying(img, lift=0):
     out = np.zeros_like(r); oy = 62 - h - lift; ox = (F - w)//2
     out[oy:oy + h, ox:ox + w] = r[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
     return out
-def ground_staff(img, x0=8, x1=58, y=61, bounce=0):
+def ground_staff(img, x0=4, x1=54, y=61, bounce=0):     # 12-21: 꽃 끝이 오른쪽 끝에서 잘리지 않게 왼쪽으로 4칸
     """쓰러지며 놓친 지팡이가 바닥에 누움 (몸 뒤)"""
     base = np.zeros_like(img)
     for x in range(x0, x1 + 1):
@@ -347,9 +350,9 @@ def ground_staff(img, x0=8, x1=58, y=61, bounce=0):
 def die():
     fr = []
     fr.append(frame({'upper': (-1, 0), 'head': (-1, 0)}, 'half', tilt=2)[0])                     # 움찔
-    fr.append(frame({'upper': (0, 1), 'head': (0, 1), 'bowL': (0, 1), 'bowR': (0, 1)}, 'closed', tilt=12)[0])   # 무릎이 꺾이고 지팡이가 기욺
+    fr.append(frame({'upper': (0, 1), 'head': (0, 1), 'bowL': (0, 1), 'bowR': (0, 1), 'hand': (-3, 0)}, 'closed', tilt=12)[0])   # 무릎이 꺾이고 지팡이가 기욺 (손이 몸쪽으로 처져 꽃 끝이 잘리지 않게)
     b = compose({'upper': (0, 2), 'head': (0, 1)}, 'closed'); BODY[len(BODY)] = (b, 'closed', None)
-    fr.append(ground_staff(ring(shear(b, 8)), bounce=2)); fr.append(ground_staff(ring(shear(b, 4)), bounce=1))
+    fr.append(ground_staff(ring(shear(b, 8)), bounce=2)); fr.append(ground_staff(ring(shear(b, 5)), bounce=1))   # 12-21: 4 → 5 (오른쪽 끝에서 잘리던 것)
     flat = compose(drills({'skirtHem': (0, 0)}, [0, 0, 0, -1, -1, -2], [0, 0, 0, 1, 1, 2]), 'closed')
     BODY[len(BODY)] = (flat, 'closed', None)
     fr.append(ground_staff(ring(lying(flat, 3)))); fr.append(ground_staff(ring(lying(flat, 1))))
@@ -387,8 +390,8 @@ def read():
 
 def spirit():
     """작은 숲의 정령빛이 몸 둘레를 한 바퀴 돌고, 고개로 좇다가 지팡이 끝 꽃에 내려앉아 방긋 → 반짝이며 흩어짐"""
-    path = [((10, 47), 0), ((7, 35), 1), ((10, 22), 2), ((18, 8), 2), ((31, 2), 2), ((40, 3), 2),
-            ((57, 12), 2), ((59, 24), 2), ((53, 16), 2), (None, 3), (None, 3), (None, 4)]
+    path = [((10, 47), 0), ((7, 35), 1), ((10, 22), 2), ((18, 8), 2), ((31, 4), 2), ((40, 4), 2),
+            ((56, 12), 2), ((58, 24), 2), ((53, 16), 2), (None, 3), (None, 3), (None, 4)]   # 12-21: 위·오른쪽 끝에서 잘리지 않게
     look = [(-1, 0), (-1, 0), (-1, 0), (0, 0), (0, 0), (1, 0), (1, 0), (1, 0), (1, 0), (1, 0), (1, 0), (0, 0)]
     out = []; prev = None
     for i, (wp, sz) in enumerate(path):
@@ -403,7 +406,7 @@ def spirit():
         elif sz == 2: sprite(img, WISP, WISPC, wx, wy)
         elif sz == 3: sparkle(img, wx, wy, 2 if i == 9 else 1)
         else:
-            for (dx, dy) in ((-7, 1), (6, -1), (-5, 5), (5, 5), (2, -4)): sprite(img, WISP_S, WISPC, wx + dx, wy + dy)
+            for (dx, dy) in ((-7, 1), (4, -2), (-5, 5), (4, 5), (1, -4)): sprite(img, WISP_S, WISPC, wx + dx, wy + dy)
         prev = (wx, wy)
         out.append(img)
     return out
@@ -443,7 +446,7 @@ def orb(img, x, y, k, size=2, behind=False):
 
 def elements():
     """네 정령 빛방울(물·불·땅·바람)이 지팡이 꽃에서 하나씩 나와 몸 둘레를 돌고, 고개로 좇다가 꽃으로 모여 반짝 → 방긋"""
-    n = 14; cx, cy, rx, ry = 32.5, 38, 30, 11
+    n = 14; cx, cy, rx, ry = 32.5, 38, 27, 11     # 12-21: rx 30 → 27 (오른쪽 끝에서 빛방울이 잘리던 것)
     out = []
     for t in range(n):
         o = {'bowL': (0, 1 if t in (3, 9) else 0), 'bowR': (0, 1 if t in (5, 11) else 0)}
