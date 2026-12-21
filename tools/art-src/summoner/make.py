@@ -4,7 +4,7 @@ from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import px3
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'core', 'src', 'main', 'assets', 'sprites', 'summons')
-TIERS = ('tier1', 'tier2', 'tier3', 'tier4', 'tier5')
+TIERS = ('tier1', 'tier2', 'tier3', 'tier4')   # 5성 전설은 legends.py (원작 영웅 도트 바탕)
 SIZES = {}
 JAVA = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'core', 'src', 'main', 'java', 'com', 'shatteredpixel',
                     'shatteredpixeldungeon', 'sprites', 'SummonSprite.java')
@@ -49,7 +49,10 @@ def main(preview=None, only=None, write=True):
             sh.save(os.path.join(OUT, name + '.png'))
         sheets.append((name, sh))
         SIZES[name] = sh.info['frame']
-    if write: write_java()
+    if write:
+        write_java()
+        import legends
+        legends.main()
     if preview:
         k = 4
         W = max(sh.width for _, sh in sheets) * k + 10
@@ -76,6 +79,8 @@ def roster(path, k=5):
         for v in m.SPECS.values():
             b = px3.build(v); fw, fh = b.info['frame']; r.append(b.crop((0, 0, fw, fh)))
         rows.append(r)
+    import legends
+    rows.append([sh.crop((0, 0, legends.W, legends.H)) for sh in legends.main(write=False)])
     cw = 22 * k + 8
     W = max(len(r) for r in rows) * cw + 40
     H = len(rows) * (22 * k + 14) + 10

@@ -36,6 +36,24 @@ public abstract class SummonSprite extends MobSprite {
 		play( idle );
 	}
 
+	//5성 전설: 원작 영웅 도트를 바탕으로 한 20x20 16장 (원작 HeroSprite와 같은 차례 — 0-1 대기, 2-7 걷기, 8-12 쓰러짐, 13-15 공격)
+	public static abstract class Legend extends SummonSprite {
+		public Legend( String tex ){
+			super( tex, 20, 20 );
+			TextureFilm frames = new TextureFilm( texture, 20, 20 );
+			idle = new Animation( 1, true );
+			idle.frames( frames, 0, 0, 0, 1, 0, 0, 1, 1 );
+			run = new Animation( 20, true );
+			run.frames( frames, 2, 3, 4, 5, 6, 7 );
+			die = new Animation( 20, false );
+			die.frames( frames, 8, 9, 10, 11, 12, 11 );
+			attack = new Animation( 15, false );
+			attack.frames( frames, 13, 14, 15, 0 );
+			zap = attack.clone();
+			play( idle );
+		}
+	}
+
 	@Override
 	public void zap( int cell ){
 		super.zap( cell );
@@ -74,11 +92,11 @@ public abstract class SummonSprite extends MobSprite {
 	public static class Harpy extends SummonSprite { public Harpy(){ super( "sprites/summons/harpy.png", 23, 20 ); } }
 	public static class Siren extends SummonSprite { public Siren(){ super( "sprites/summons/siren.png", 20, 21 ); } }
 	public static class Mermaid extends SummonSprite { public Mermaid(){ super( "sprites/summons/mermaid.png", 20, 22 ); } }
-	public static class Astrea extends SummonSprite { public Astrea(){ super( "sprites/summons/legend_astrea.png", 20, 22 ); } }
-	public static class Lunaris extends SummonSprite { public Lunaris(){ super( "sprites/summons/legend_lunaris.png", 20, 23 ); } }
-	public static class Elysia extends SummonSprite { public Elysia(){ super( "sprites/summons/legend_elysia.png", 20, 23 ); } }
-	public static class Garon extends SummonSprite { public Garon(){ super( "sprites/summons/legend_garon.png", 23, 21 ); } }
-	public static class Silphina extends SummonSprite { public Silphina(){ super( "sprites/summons/legend_silphina.png", 20, 20 ); } }
+	public static class Astrea extends Legend { public Astrea(){ super( "sprites/summons/legend_astrea.png" ); } }
+	public static class Lunaris extends Legend { public Lunaris(){ super( "sprites/summons/legend_lunaris.png" ); } }
+	public static class Elysia extends Legend { public Elysia(){ super( "sprites/summons/legend_elysia.png" ); } }
+	public static class Garon extends Legend { public Garon(){ super( "sprites/summons/legend_garon.png" ); } }
+	public static class Silphina extends Legend { public Silphina(){ super( "sprites/summons/legend_silphina.png" ); } }
 
 	public static class HornRabbit extends SummonSprite { public HornRabbit(){ super( "sprites/summons/horn_rabbit.png", 18, 17 ); } }
 	public static class Mushling extends SummonSprite { public Mushling(){ super( "sprites/summons/mushling.png", 18, 16 ); } }
@@ -92,7 +110,7 @@ public abstract class SummonSprite extends MobSprite {
 	public static class Griffin extends SummonSprite { public Griffin(){ super( "sprites/summons/griffin.png", 22, 20 ); } }
 	public static class Unicorn extends SummonSprite { public Unicorn(){ super( "sprites/summons/unicorn.png", 22, 21 ); } }
 	public static class Dullahan extends SummonSprite { public Dullahan(){ super( "sprites/summons/dullahan.png", 22, 20 ); } }
-	public static class Barkan extends SummonSprite { public Barkan(){ super( "sprites/summons/legend_barkan.png", 20, 21 ); } }
-	public static class Kael extends SummonSprite { public Kael(){ super( "sprites/summons/legend_kael.png", 20, 20 ); } }
-	public static class Freya extends SummonSprite { public Freya(){ super( "sprites/summons/legend_freya.png", 20, 22 ); } }
+	public static class Barkan extends Legend { public Barkan(){ super( "sprites/summons/legend_barkan.png" ); } }
+	public static class Kael extends Legend { public Kael(){ super( "sprites/summons/legend_kael.png" ); } }
+	public static class Freya extends Legend { public Freya(){ super( "sprites/summons/legend_freya.png" ); } }
 }

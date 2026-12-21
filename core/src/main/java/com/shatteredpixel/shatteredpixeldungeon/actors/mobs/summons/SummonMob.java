@@ -82,12 +82,23 @@ public abstract class SummonMob extends Mob {
 		return bolt >= 0;
 	}
 
+	//종: 클래스 이름을 대문자 밑줄로 (예: BlueSlime → SM_BLUE_SLIME) — 고유 기술 5개
+	private static final java.util.HashMap<Class<?>, TamerPartner.Species> SPECIES = new java.util.HashMap<>();
 	public TamerPartner.Species species(){
-		switch (kind){
-			case RANGED:  return TamerPartner.Species.GENERIC_RANGED;
-			case SPECIAL: return TamerPartner.Species.GENERIC_SPECIAL;
-			default:      return TamerPartner.Species.GENERIC_MELEE;
+		TamerPartner.Species sp = SPECIES.get( getClass() );
+		if (sp != null) return sp;
+		String n = getClass().getSimpleName().replaceAll( "([a-z])([A-Z])", "$1_$2" ).toUpperCase( java.util.Locale.ROOT );
+		try {
+			sp = TamerPartner.Species.valueOf( "SM_" + n );
+		} catch (Exception e){
+			switch (kind){
+				case RANGED:  sp = TamerPartner.Species.GENERIC_RANGED; break;
+				case SPECIAL: sp = TamerPartner.Species.GENERIC_SPECIAL; break;
+				default:      sp = TamerPartner.Species.GENERIC_MELEE; break;
+			}
 		}
+		SPECIES.put( getClass(), sp );
+		return sp;
 	}
 
 	@Override

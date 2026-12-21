@@ -72,6 +72,8 @@ public class TamerPartner {
 	public enum Tpl { STAT_ACC, STAT_EVA, STAT_DR, STAT_HP, ON_HIT, HIT_HEAL, HIT_EXTRA, LOW_HP_DMG, REFLECT, DMG_REDUCE,
 		KNOCK, PULSE_DEBUFF, PULSE_DAMAGE, DASH, HEAL_SELF, HEAL_ALLY, BARRIER, BLINK, PULL, REGEN, RANGED_BONUS, BARRAGE,
 		TAUNT, BONUS_VS,
+		//모드: 소환수 계통 공용 기술 (주는 피해 +a)
+		STAT_DMG,
 		//고유 기술 전용 틀
 		SUMMON, CLEAVE, CHAIN, EXECUTE, DOUBLE, KILL_HEAL, KILL_FRENZY, SPIT, SHIELD_TAMER, LAST_STAND, FAINT_BURST,
 		THORN_AURA, MARK, STEALTH_KILL, HASTE_ON_HIT, AMBUSH, COUNTER, DEVOUR, STEAL, SHED,
@@ -225,6 +227,239 @@ public class TamerPartner {
 		GEN_S_MEND( Tpl.HEAL_SELF, 0.4f, 0.21f, 32, null, 118, 0x70F070 ),
 		GEN_S_DODGE( Tpl.STAT_EVA, 4, 3, 0, null, 119, 0xC0E0F0 ),
 
+		// ── 소환사의 소환수 고유 기술 (종마다 5개, 레벨 3·8·14·20·26). uskills/gen_summon.py 로 만든 표
+		SMS_SLIME_BOUNCE( Tpl.KNOCK, 0.3f, 0, 6, null, 120, 0x7CD060 ),
+		SMS_SLIME_JELLY( Tpl.DMG_REDUCE, 0.1f, 0, 0, null, 121, 0x90E080 ),
+		SMS_SLIME_STICK( Tpl.ON_HIT, 0.3f, 2, 0, Cripple.class, 122, 0x60C050 ),
+		SMS_SLIME_REFORM( Tpl.REGEN, 3, 0, 0, null, 123, 0xA0F080 ),
+		SMS_SLIME_SPLASH( Tpl.PULSE_DAMAGE, 1, 0.6f, 20, Cripple.class, 124, 0x50B040 ),
+		SMS_BSLIME_CHILL( Tpl.ON_HIT, 0.3f, 3, 0, Chill.class, 125, 0x8AC8FF ),
+		SMS_BSLIME_FROST( Tpl.DMG_REDUCE, 0.1f, 0, 0, null, 126, 0xA8DCFF ),
+		SMS_BSLIME_RIPPLE( Tpl.PULSE_DEBUFF, 2, 3, 24, Chill.class, 127, 0x70B0F0 ),
+		SMS_BSLIME_DEW( Tpl.HEAL_SELF, 0.4f, 0.21f, 36, null, 128, 0xC0E8FF ),
+		SMS_BSLIME_SHELL( Tpl.BARRIER, 0.14f, 0, 32, null, 129, 0x5A96E0 ),
+		SMS_RSLIME_EMBER( Tpl.ON_HIT, 0.2f, 0, 0, Burning.class, 130, 0xF07050 ),
+		SMS_RSLIME_WARM( Tpl.STAT_HP, 0.12f, 0, 0, null, 131, 0xFF9A70 ),
+		SMS_RSLIME_FLARE( Tpl.PULSE_DAMAGE, 1, 0.6f, 22, Burning.class, 132, 0xE04830 ),
+		SMS_RSLIME_RAGE( Tpl.LOW_HP_DMG, 0.2f, 0, 0, null, 133, 0xFF6040 ),
+		SMS_RSLIME_POP( Tpl.FAINT_BURST, 1.1f, 0, 0, null, 134, 0xFFB060 ),
+		SMS_KSLIME_SHADE( Tpl.ON_HIT, 0.3f, 3, 0, Weakness.class, 135, 0x8070A8 ),
+		SMS_KSLIME_GULP( Tpl.DEVOUR, 1, 2, 0, null, 136, 0x605080 ),
+		SMS_KSLIME_DIM( Tpl.STAT_EVA, 3, 3, 0, null, 137, 0x9080B0 ),
+		SMS_KSLIME_DREAD( Tpl.PULSE_DEBUFF, 2, 3, 28, Blindness.class, 138, 0x504070 ),
+		SMS_KSLIME_SIPHON( Tpl.HIT_HEAL, 0.09f, 0, 0, null, 139, 0xC04060 ),
+		SMS_GOB_STAB( Tpl.HIT_EXTRA, 0.3f, 0.3f, 0, null, 140, 0xA8D070 ),
+		SMS_GOB_FILCH( Tpl.STEAL, 0.15f, 0, 0, null, 141, 0xFFD040 ),
+		SMS_GOB_DODGE( Tpl.STAT_EVA, 3, 3, 0, null, 142, 0xC0E090 ),
+		SMS_GOB_GANG( Tpl.BONUS_VS, 0.2f, 0, 0, Cripple.class, 143, 0x90C060 ),
+		SMS_GOB_FLEE( Tpl.STEALTH_KILL, 0, 3, 0, null, 144, 0x708060 ),
+		SMS_EWISP_PEBBLE( Tpl.SPIT, 4, 0.6f, 8, null, 145, 0xC09A68 ),
+		SMS_EWISP_HARD( Tpl.STAT_DR, 3, 3, 0, null, 146, 0xB08A58 ),
+		SMS_EWISP_MOSS( Tpl.REGEN, 4, 0, 0, null, 147, 0x80B060 ),
+		SMS_EWISP_TREMOR( Tpl.PULSE_DAMAGE, 1, 0.55f, 22, Cripple.class, 148, 0xA07848 ),
+		SMS_EWISP_GUARD( Tpl.SHIELD_TAMER, 0.09f, 0, 35, null, 149, 0xD0A878 ),
+		SMS_FAIRY_DUST( Tpl.PULSE_DEBUFF, 2, 3, 26, Vertigo.class, 150, 0xFFF0A0 ),
+		SMS_FAIRY_MEND( Tpl.HEAL_ALLY, 0.1f, 0, 24, null, 151, 0xA0F0A0 ),
+		SMS_FAIRY_FLIT( Tpl.STAT_EVA, 4, 3, 0, null, 152, 0xC0F0FF ),
+		SMS_FAIRY_BLESS( Tpl.SHIELD_TAMER, 0.09f, 0, 32, null, 153, 0xFFE0F0 ),
+		SMS_FAIRY_PRANK( Tpl.ON_HIT, 0.25f, 2, 0, Blindness.class, 154, 0xF0D0FF ),
+		SMS_MUD_SQUELCH( Tpl.ON_HIT, 0.3f, 3, 0, Cripple.class, 155, 0xA07850 ),
+		SMS_MUD_THICK( Tpl.STAT_HP, 0.15f, 0, 0, null, 156, 0x907048 ),
+		SMS_MUD_MIRE( Tpl.PULSE_DEBUFF, 2, 3, 26, Roots.class, 157, 0x806040 ),
+		SMS_MUD_PATCH( Tpl.HEAL_SELF, 0.4f, 0.21f, 38, null, 158, 0xB08860 ),
+		SMS_MUD_SLAM( Tpl.KNOCK, 0.36f, 0, 7, null, 159, 0x704E30 ),
+		SMS_RAB_GORE( Tpl.ON_HIT, 0.28f, 0, 0, Bleeding.class, 160, 0xF0E0A0 ),
+		SMS_RAB_HOP( Tpl.DASH, 4, 1.04f, 14, null, 161, 0xF8F0E8 ),
+		SMS_RAB_EARS( Tpl.STAT_EVA, 4, 3, 0, null, 162, 0xF0C0C8 ),
+		SMS_RAB_KICK( Tpl.KNOCK, 0.3f, 0, 6, null, 163, 0xE8D8C8 ),
+		SMS_RAB_RUSH( Tpl.HASTE_ON_HIT, 0, 3, 12, null, 164, 0xFFF0D0 ),
+		SMS_MUSH_SPORE( Tpl.ON_HIT, 0.3f, 0, 0, Poison.class, 165, 0xD05040 ),
+		SMS_MUSH_CAP( Tpl.STAT_DR, 3, 3, 0, null, 166, 0xE07060 ),
+		SMS_MUSH_CLOUD( Tpl.PULSE_DEBUFF, 2, 0, 26, Poison.class, 167, 0xB06050 ),
+		SMS_MUSH_ROOT( Tpl.REGEN, 4, 0, 0, null, 168, 0xF0D8B0 ),
+		SMS_MUSH_SLEEP( Tpl.ON_HIT, 0.15f, 1, 0, Paralysis.class, 169, 0xF0A0A0 ),
+		SMS_FLY_GLOW( Tpl.RANGED_BONUS, 0.15f, 2, 0, null, 170, 0xFFF080 ),
+		SMS_FLY_DAZZLE( Tpl.ON_HIT, 0.25f, 2, 0, Blindness.class, 171, 0xFFFFC0 ),
+		SMS_FLY_FLUTTER( Tpl.STAT_EVA, 4, 3, 0, null, 172, 0xE0F0FF ),
+		SMS_FLY_SWARM( Tpl.BARRAGE, 1.3f, 0, 12, null, 173, 0xFFE060 ),
+		SMS_FLY_LANTERN( Tpl.HEAL_ALLY, 0.08f, 0, 26, null, 174, 0xFFD8A0 ),
+		SMS_SGOLEM_WALL( Tpl.TAUNT, 4, 0, 15, null, 175, 0xB0B4C0 ),
+		SMS_SGOLEM_PLATE( Tpl.STAT_DR, 4, 3, 0, null, 176, 0xA0A4B0 ),
+		SMS_SGOLEM_SLAM( Tpl.PULSE_DAMAGE, 1, 0.65f, 20, Paralysis.class, 177, 0x8890A0 ),
+		SMS_SGOLEM_RUNE( Tpl.BARRIER, 0.14f, 0, 34, null, 178, 0x70C8FF ),
+		SMS_SGOLEM_GRIND( Tpl.DMG_REDUCE, 0.1f, 0, 0, null, 179, 0xC8CCD8 ),
+		SMS_KOB_SPEAR( Tpl.ON_HIT, 0.28f, 0, 0, Bleeding.class, 180, 0xE08050 ),
+		SMS_KOB_PACK( Tpl.BONUS_VS, 0.2f, 0, 0, Bleeding.class, 181, 0xD06040 ),
+		SMS_KOB_TRAP( Tpl.ON_HIT, 0.2f, 2, 0, Roots.class, 182, 0xB08060 ),
+		SMS_KOB_SCALES( Tpl.STAT_DR, 3, 3, 0, null, 183, 0xC07048 ),
+		SMS_KOB_FRENZY( Tpl.KILL_FRENZY, 0.08f, 8, 0, null, 184, 0xF09060 ),
+		SMS_GSHA_FIRE( Tpl.ON_HIT, 0.18f, 0, 0, Burning.class, 185, 0xFF8040 ),
+		SMS_GSHA_TOTEM( Tpl.RANGED_BONUS, 0.15f, 2, 0, null, 186, 0xC8A060 ),
+		SMS_GSHA_CHANT( Tpl.PULSE_DEBUFF, 2, 4, 28, Weakness.class, 187, 0xB080D0 ),
+		SMS_GSHA_TWIN( Tpl.DOUBLE, 0.17f, 0.42f, 0, null, 188, 0xFFA060 ),
+		SMS_GSHA_WARD( Tpl.BARRIER, 0.12f, 0, 34, null, 189, 0x9060C0 ),
+		SMS_WOLF_BITE( Tpl.ON_HIT, 0.25f, 0, 0, Bleeding.class, 190, 0xC8C8D0 ),
+		SMS_WOLF_HOWL( Tpl.PULSE_DEBUFF, 2, 3, 28, Terror.class, 191, 0xA0A0B0 ),
+		SMS_WOLF_POUNCE( Tpl.DASH, 4, 1.08f, 15, null, 192, 0xB8B8C8 ),
+		SMS_WOLF_HUNT( Tpl.MARK, 0.15f, 6, 0, null, 193, 0xE0E0E8 ),
+		SMS_WOLF_THROAT( Tpl.EXECUTE, 0.3f, 0.3f, 0, null, 194, 0x9090A0 ),
+		SMS_TUR_SHELL( Tpl.DMG_REDUCE, 0.12f, 0, 0, null, 195, 0x90B060 ),
+		SMS_TUR_SPIKES( Tpl.REFLECT, 0.15f, 0, 0, null, 196, 0xE8DCC0 ),
+		SMS_TUR_SNAP( Tpl.ON_HIT, 0.2f, 2, 0, Cripple.class, 197, 0xA0C070 ),
+		SMS_TUR_SLOW( Tpl.HEAL_SELF, 0.45f, 0.2f, 40, null, 198, 0x80A050 ),
+		SMS_TUR_THORN( Tpl.THORN_AURA, 0.2f, 0, 0, null, 199, 0xC0B080 ),
+		SMS_SAP_ROOT( Tpl.ON_HIT, 0.25f, 2, 0, Roots.class, 200, 0x80B060 ),
+		SMS_SAP_BARK( Tpl.STAT_DR, 3, 3, 0, null, 201, 0x9A7048 ),
+		SMS_SAP_SUN( Tpl.REGEN, 3, 0, 0, null, 202, 0xC0E070 ),
+		SMS_SAP_BRANCH( Tpl.CLEAVE, 0.3f, 0, 0, null, 203, 0x70A050 ),
+		SMS_SAP_GROVE( Tpl.PULSE_DEBUFF, 2, 3, 28, Roots.class, 204, 0x608840 ),
+		SMS_FROG_TONGUE( Tpl.PULL, 3, 0, 14, null, 205, 0xF08090 ),
+		SMS_FROG_PAD( Tpl.BARRIER, 0.12f, 0, 32, null, 206, 0x70C070 ),
+		SMS_FROG_LEAP( Tpl.DASH, 4, 1.04f, 15, null, 207, 0x90D080 ),
+		SMS_FROG_RIPOSTE( Tpl.COUNTER, 0.21f, 0.52f, 0, null, 208, 0xB0E0A0 ),
+		SMS_FROG_SLIME( Tpl.ON_HIT, 0.25f, 2, 0, Vertigo.class, 209, 0x60A060 ),
+		SMS_COCK_PECK( Tpl.ON_HIT, 0.15f, 1, 0, Paralysis.class, 210, 0xF0D060 ),
+		SMS_COCK_GLARE( Tpl.PULSE_DEBUFF, 2, 2, 28, Cripple.class, 211, 0x90D070 ),
+		SMS_COCK_TAIL( Tpl.ON_HIT, 0.3f, 0, 0, Poison.class, 212, 0x70A080 ),
+		SMS_COCK_CROW( Tpl.TAUNT, 3, 0, 18, null, 213, 0xE04030 ),
+		SMS_COCK_WING( Tpl.KNOCK, 0.3f, 0, 7, null, 214, 0xD0A060 ),
+		SMS_LIZ_REGEN( Tpl.REGEN, 3, 0, 0, null, 215, 0x60C0A0 ),
+		SMS_LIZ_SLASH( Tpl.CLEAVE, 0.3f, 0, 0, null, 216, 0x80D0B0 ),
+		SMS_LIZ_TAIL( Tpl.KNOCK, 0.36f, 0, 7, null, 217, 0x50A080 ),
+		SMS_LIZ_SCALES( Tpl.STAT_DR, 4, 3, 0, null, 218, 0x408870 ),
+		SMS_LIZ_SHED( Tpl.SHED, 0.35f, 0.21f, 40, null, 219, 0xB0E0C0 ),
+		SMS_RGOLEM_CRUSH( Tpl.ON_HIT, 0.1f, 1, 0, Paralysis.class, 220, 0xC08060 ),
+		SMS_RGOLEM_CRYSTAL( Tpl.REFLECT, 0.12f, 0, 0, null, 221, 0xA088F0 ),
+		SMS_RGOLEM_QUAKE( Tpl.PULSE_DAMAGE, 1, 0.7f, 20, Paralysis.class, 222, 0xA06848 ),
+		SMS_RGOLEM_ANCHOR( Tpl.DMG_REDUCE, 0.12f, 0, 0, null, 223, 0x906050 ),
+		SMS_RGOLEM_GUARD( Tpl.TAUNT, 4, 0, 15, null, 224, 0xD09878 ),
+		SMS_MAGI_ARC( Tpl.CHAIN, 0.24f, 0.35f, 0, null, 225, 0x80D0FF ),
+		SMS_MAGI_LENS( Tpl.RANGED_BONUS, 0.18f, 3, 0, null, 226, 0xA0E8FF ),
+		SMS_MAGI_SHIELD( Tpl.BARRIER, 0.14f, 0, 32, null, 227, 0x60A0E0 ),
+		SMS_MAGI_OVERLOAD( Tpl.ON_HIT, 0.1f, 1, 0, Paralysis.class, 228, 0xFFF080 ),
+		SMS_MAGI_REPAIR( Tpl.HEAL_SELF, 0.4f, 0.21f, 38, null, 229, 0xD8B070 ),
+		SMS_ELF_EYE( Tpl.RANGED_BONUS, 0.18f, 3, 0, null, 230, 0xA0E090 ),
+		SMS_ELF_VOLLEY( Tpl.BARRAGE, 1.35f, 0, 12, null, 231, 0x80C070 ),
+		SMS_ELF_STEP( Tpl.STAT_EVA, 4, 3, 0, null, 232, 0xC0F0B0 ),
+		SMS_ELF_PIN( Tpl.ON_HIT, 0.24f, 3, 0, Cripple.class, 233, 0x90B080 ),
+		SMS_ELF_SONG( Tpl.HEAL_ALLY, 0.08f, 0, 26, null, 234, 0xE0FFD0 ),
+		SMS_ORC_RAGE( Tpl.LOW_HP_DMG, 0.24f, 0, 0, null, 235, 0xE05030 ),
+		SMS_ORC_AXE( Tpl.CLEAVE, 0.32f, 0, 0, null, 236, 0xA0B080 ),
+		SMS_ORC_ROAR( Tpl.PULSE_DEBUFF, 2, 4, 28, Weakness.class, 237, 0x90A060 ),
+		SMS_ORC_THICK( Tpl.STAT_HP, 0.15f, 0, 0, null, 238, 0x80A050 ),
+		SMS_ORC_FEAST( Tpl.KILL_HEAL, 0.1f, 0, 0, null, 239, 0xD0B090 ),
+		SMS_CEN_GALLOP( Tpl.HASTE_ON_HIT, 0, 3, 12, null, 240, 0xC89060 ),
+		SMS_CEN_HOOF( Tpl.KNOCK, 0.36f, 0, 7, null, 241, 0xA07040 ),
+		SMS_CEN_LEG( Tpl.ON_HIT, 0.26f, 3, 0, Cripple.class, 242, 0xD0A070 ),
+		SMS_CEN_PLAINS( Tpl.RANGED_BONUS, 0.18f, 3, 0, null, 243, 0xE0C080 ),
+		SMS_CEN_STAMINA( Tpl.STAT_HP, 0.12f, 0, 0, null, 244, 0xB08050 ),
+		SMS_SAL_SCORCH( Tpl.ON_HIT, 0.22f, 0, 0, Burning.class, 245, 0xFF7030 ),
+		SMS_SAL_BLAZE( Tpl.PULSE_DAMAGE, 1, 0.6f, 22, Burning.class, 246, 0xF05020 ),
+		SMS_SAL_HEAT( Tpl.RANGED_BONUS, 0.15f, 2, 0, null, 247, 0xFFA050 ),
+		SMS_SAL_MAGMA( Tpl.STAT_DR, 3, 3, 0, null, 248, 0xC04020 ),
+		SMS_SAL_SPIT( Tpl.SPIT, 5, 0.7f, 7, Burning.class, 249, 0xFFC060 ),
+		SMS_DELF_SHADOW( Tpl.AMBUSH, 0.3f, 0, 0, null, 250, 0x9080C0 ),
+		SMS_DELF_VEIN( Tpl.ON_HIT, 0.28f, 0, 0, Bleeding.class, 251, 0xE04060 ),
+		SMS_DELF_FADE( Tpl.STEALTH_KILL, 0, 3, 0, null, 252, 0x605080 ),
+		SMS_DELF_DANCE( Tpl.STAT_EVA, 4, 3, 0, null, 253, 0xB0A0E0 ),
+		SMS_DELF_FINISH( Tpl.EXECUTE, 0.3f, 0.35f, 0, null, 254, 0xD0C0F0 ),
+		SMS_MONO_BULWARK( Tpl.DMG_REDUCE, 0.14f, 0, 0, null, 255, 0x8890A8 ),
+		SMS_MONO_RUNE( Tpl.THORN_AURA, 0.22f, 0, 0, null, 256, 0x70F0E0 ),
+		SMS_MONO_GUARD( Tpl.SHIELD_TAMER, 0.1f, 0, 32, null, 257, 0xA0A8C0 ),
+		SMS_MONO_QUAKE( Tpl.PULSE_DAMAGE, 1, 0.75f, 20, Paralysis.class, 258, 0x606880 ),
+		SMS_MONO_TAUNT( Tpl.TAUNT, 4, 0, 15, null, 259, 0xC0C8E0 ),
+		SMS_MINO_GORE( Tpl.DASH, 4, 1.12f, 15, null, 260, 0xB07040 ),
+		SMS_MINO_AXE( Tpl.CLEAVE, 0.36f, 0, 0, null, 261, 0xC8C8D0 ),
+		SMS_MINO_RAGE( Tpl.LOW_HP_DMG, 0.24f, 0, 0, null, 262, 0xE04020 ),
+		SMS_MINO_STOMP( Tpl.KNOCK, 0.42f, 0, 8, null, 263, 0x906040 ),
+		SMS_MINO_FEAST( Tpl.KILL_FRENZY, 0.09f, 10, 0, null, 264, 0xD09060 ),
+		SMS_HARP_TALON( Tpl.ON_HIT, 0.28f, 0, 0, Bleeding.class, 265, 0xE0A060 ),
+		SMS_HARP_DIVE( Tpl.DASH, 5, 1.04f, 14, null, 266, 0xC09060 ),
+		SMS_HARP_SHRIEK( Tpl.PULSE_DEBUFF, 2, 3, 26, Vertigo.class, 267, 0xD080C0 ),
+		SMS_HARP_GUST( Tpl.KNOCK, 0.3f, 0, 6, null, 268, 0xE0D0B0 ),
+		SMS_HARP_SKY( Tpl.STAT_EVA, 4, 3, 0, null, 269, 0xF0E0C0 ),
+		SMS_SIR_LULL( Tpl.ON_HIT, 0.2f, 2, 0, Vertigo.class, 270, 0xD090F0 ),
+		SMS_SIR_CHARM( Tpl.PULSE_DEBUFF, 2, 3, 30, Charm.class, 271, 0xFF80C0 ),
+		SMS_SIR_ECHO( Tpl.DOUBLE, 0.17f, 0.42f, 0, null, 272, 0xB070E0 ),
+		SMS_SIR_TIDE( Tpl.BARRIER, 0.12f, 0, 32, null, 273, 0x70C0E0 ),
+		SMS_SIR_HIGH( Tpl.RANGED_BONUS, 0.15f, 2, 0, null, 274, 0xF0C0FF ),
+		SMS_MER_HEAL( Tpl.HEAL_ALLY, 0.12f, 0, 24, null, 275, 0x80E0D0 ),
+		SMS_MER_BUBBLE( Tpl.SHIELD_TAMER, 0.1f, 0, 30, null, 276, 0xA0E0FF ),
+		SMS_MER_WAVE( Tpl.KNOCK, 0.3f, 0, 7, null, 277, 0x50B0C0 ),
+		SMS_MER_PEARL( Tpl.REGEN, 3, 0, 0, null, 278, 0xF0F0FF ),
+		SMS_MER_CHILL( Tpl.PULSE_DEBUFF, 2, 3, 26, Chill.class, 279, 0x60A0E0 ),
+		SMS_GRIF_DIVE( Tpl.DASH, 5, 1.12f, 15, null, 280, 0xE0C080 ),
+		SMS_GRIF_TALON( Tpl.HIT_EXTRA, 0.3f, 0.35f, 0, null, 281, 0xC09050 ),
+		SMS_GRIF_SCREECH( Tpl.PULSE_DEBUFF, 2, 2, 26, Paralysis.class, 282, 0xF0F0E0 ),
+		SMS_GRIF_WINGS( Tpl.STAT_EVA, 4, 3, 0, null, 283, 0xA07040 ),
+		SMS_GRIF_PRIDE( Tpl.BONUS_VS, 0.2f, 0, 0, Paralysis.class, 284, 0xFFD060 ),
+		SMS_UNI_HORN( Tpl.HEAL_ALLY, 0.12f, 0, 24, null, 285, 0xFFE0A0 ),
+		SMS_UNI_PURE( Tpl.SHIELD_TAMER, 0.1f, 0, 30, null, 286, 0xF0F0FF ),
+		SMS_UNI_RAINBOW( Tpl.PULSE_DEBUFF, 2, 3, 28, Blindness.class, 287, 0xF0A0E0 ),
+		SMS_UNI_CHARGE( Tpl.DASH, 4, 1.08f, 15, null, 288, 0xE0E0F0 ),
+		SMS_UNI_GRACE( Tpl.REGEN, 3, 0, 0, null, 289, 0xC0F0C0 ),
+		SMS_DUL_DREAD( Tpl.ON_HIT, 0.15f, 3, 0, Terror.class, 290, 0x80F0C0 ),
+		SMS_DUL_SOUL( Tpl.HIT_HEAL, 0.1f, 0, 0, null, 291, 0x60E0A0 ),
+		SMS_DUL_UNDYING( Tpl.LAST_STAND, 0, 2, 0, null, 292, 0x707890 ),
+		SMS_DUL_WAIL( Tpl.PULSE_DEBUFF, 2, 3, 30, Terror.class, 293, 0xC0D0E0 ),
+		SMS_DUL_EXECUTE( Tpl.EXECUTE, 0.3f, 0.4f, 0, null, 294, 0xA0B0C0 ),
+		SMS_AST_FLASH( Tpl.DOUBLE, 0.2f, 0.5f, 0, null, 295, 0xE8F4FF ),
+		SMS_AST_CLEAVE( Tpl.CLEAVE, 0.4f, 0, 0, null, 296, 0xC0D8FF ),
+		SMS_AST_PARRY( Tpl.COUNTER, 0.25f, 0.6f, 0, null, 297, 0x90B0F0 ),
+		SMS_AST_FOCUS( Tpl.STAT_ACC, 4, 2, 0, null, 298, 0xFFFFFF ),
+		SMS_AST_FINISH( Tpl.EXECUTE, 0.35f, 0.4f, 0, null, 299, 0xF0E0A0 ),
+		SMS_LUN_STAR( Tpl.RANGED_BONUS, 0.2f, 2, 0, null, 300, 0xFFF0A0 ),
+		SMS_LUN_METEOR( Tpl.PULSE_DAMAGE, 1, 0.8f, 22, Blindness.class, 301, 0xB090FF ),
+		SMS_LUN_TWIN( Tpl.DOUBLE, 0.2f, 0.45f, 0, null, 302, 0xD0C0FF ),
+		SMS_LUN_VEIL( Tpl.BARRIER, 0.15f, 0, 30, null, 303, 0x8060C0 ),
+		SMS_LUN_CURSE( Tpl.ON_HIT, 0.25f, 4, 0, Hex.class, 304, 0xA070E0 ),
+		SMS_ELY_PRAYER( Tpl.HEAL_ALLY, 0.14f, 0, 22, null, 305, 0xFFF0C0 ),
+		SMS_ELY_SANCT( Tpl.SHIELD_TAMER, 0.12f, 0, 28, null, 306, 0xFFE8A0 ),
+		SMS_ELY_LIGHT( Tpl.PULSE_DEBUFF, 2, 3, 26, Blindness.class, 307, 0xFFFFE0 ),
+		SMS_ELY_GRACE( Tpl.REGEN, 2, 0, 0, null, 308, 0xF0FFD0 ),
+		SMS_ELY_SMITE( Tpl.BONUS_VS, 0.25f, 0, 0, Blindness.class, 309, 0xE8C060 ),
+		SMS_GAR_SLAY( Tpl.BONUS_VS, 0.2f, 0, 0, Vulnerable.class, 310, 0xE04030 ),
+		SMS_GAR_GREAT( Tpl.CLEAVE, 0.4f, 0, 0, null, 311, 0xD0D8E8 ),
+		SMS_GAR_SCAR( Tpl.LOW_HP_DMG, 0.25f, 0, 0, null, 312, 0xC04030 ),
+		SMS_GAR_ARMOR( Tpl.DMG_REDUCE, 0.12f, 0, 0, null, 313, 0x909AB0 ),
+		SMS_GAR_BREAK( Tpl.ON_HIT, 0.3f, 3, 0, Vulnerable.class, 314, 0xFF8050 ),
+		SMS_SIL_GALE( Tpl.BARRAGE, 1.4f, 0, 10, null, 315, 0x80F0E0 ),
+		SMS_SIL_WIND( Tpl.RANGED_BONUS, 0.2f, 3, 0, null, 316, 0xC0FFF0 ),
+		SMS_SIL_STEP( Tpl.STAT_EVA, 5, 3, 0, null, 317, 0xE0FFF8 ),
+		SMS_SIL_BOLT( Tpl.CHAIN, 0.25f, 0.4f, 0, null, 318, 0xA0E0FF ),
+		SMS_SIL_PIN( Tpl.ON_HIT, 0.25f, 2, 0, Roots.class, 319, 0x60C0B0 ),
+		SMS_BAR_WALL( Tpl.TAUNT, 5, 0, 14, null, 320, 0x7090D0 ),
+		SMS_BAR_GUARD( Tpl.SHIELD_TAMER, 0.12f, 0, 28, null, 321, 0xF0D070 ),
+		SMS_BAR_BASH( Tpl.KNOCK, 0.42f, 0, 7, null, 322, 0xA0B0D0 ),
+		SMS_BAR_HOLD( Tpl.DMG_REDUCE, 0.15f, 0, 0, null, 323, 0xC0C8E0 ),
+		SMS_BAR_SPIKE( Tpl.REFLECT, 0.18f, 0, 0, null, 324, 0xE0E8F0 ),
+		SMS_KAEL_TWIN( Tpl.DOUBLE, 0.2f, 0.45f, 0, null, 325, 0xB080F0 ),
+		SMS_KAEL_VEIN( Tpl.ON_HIT, 0.32f, 0, 0, Bleeding.class, 326, 0xE03050 ),
+		SMS_KAEL_SHADOW( Tpl.AMBUSH, 0.36f, 0, 0, null, 327, 0x6050A0 ),
+		SMS_KAEL_VANISH( Tpl.STEALTH_KILL, 0, 4, 0, null, 328, 0x404070 ),
+		SMS_KAEL_MARK( Tpl.MARK, 0.2f, 6, 0, null, 329, 0xD060F0 ),
+		SMS_FRE_ICE( Tpl.ON_HIT, 0.35f, 3, 0, Chill.class, 330, 0xC0F0FF ),
+		SMS_FRE_BLIZZ( Tpl.PULSE_DAMAGE, 1, 0.75f, 22, Chill.class, 331, 0x90D8FF ),
+		SMS_FRE_CROWN( Tpl.BARRIER, 0.15f, 0, 30, null, 332, 0xE0F8FF ),
+		SMS_FRE_SHARD( Tpl.BONUS_VS, 0.22f, 0, 0, Chill.class, 333, 0xA0E0FF ),
+		SMS_FRE_FROST( Tpl.PULSE_DEBUFF, 2, 2, 28, Roots.class, 334, 0x70B0E0 ),
+		// ── 소환수 계통 공용 기술 (수수한 능력 상승)
+		SMK_M_POWER( Tpl.STAT_DMG, 0.1f, 0, 1, 1, 335, 0xFF9A7A, true ),
+		SMK_M_GUARD( Tpl.STAT_DR, 2, 4, 1, 1, 336, 0x8AC8FF, true ),
+		SMK_M_VIGOR( Tpl.STAT_HP, 0.15f, 0, 6, 2, 337, 0x8AF08A, true ),
+		SMK_M_SENSE( Tpl.STAT_ACC, 3, 3, 10, 2, 338, 0xFFC86A, true ),
+		SMK_M_STEADY( Tpl.DMG_REDUCE, 0.08f, 0, 14, 3, 339, 0xC0C8E0, true ),
+		SMK_R_AIM( Tpl.STAT_ACC, 3, 3, 1, 1, 340, 0xFFC86A, true ),
+		SMK_R_STEP( Tpl.STAT_EVA, 3, 3, 1, 1, 341, 0x8AC8FF, true ),
+		SMK_R_RANGE( Tpl.RANGED_BONUS, 0.12f, 2, 6, 2, 342, 0xFFE080, true ),
+		SMK_R_POWER( Tpl.STAT_DMG, 0.08f, 0, 10, 2, 343, 0xFF9A7A, true ),
+		SMK_R_VIGOR( Tpl.STAT_HP, 0.12f, 0, 14, 3, 344, 0x8AF08A, true ),
+		SMK_S_STEP( Tpl.STAT_EVA, 3, 3, 1, 1, 345, 0x8AC8FF, true ),
+		SMK_S_WARD( Tpl.DMG_REDUCE, 0.06f, 0, 1, 1, 346, 0xC8A0FF, true ),
+		SMK_S_VIGOR( Tpl.STAT_HP, 0.15f, 0, 6, 2, 347, 0x8AF08A, true ),
+		SMK_S_GUARD( Tpl.STAT_DR, 2, 4, 10, 2, 348, 0xA0B0D0, true ),
+		SMK_S_REST( Tpl.REGEN, 6, 0, 14, 3, 349, 0x70F070, true ),
+
 		//희귀 몬스터 전용 기술 (잡을 때부터 지니고 있고 가르칠 수 없음)
 		BLOOD_FANG( BuffIndicator.BLEEDING ), IRON_HIDE( BuffIndicator.BARKSKIN ), ACID_BODY( BuffIndicator.OOZE ),
 		SHADOW_HAND( BuffIndicator.SHADOWS ), EXILE_WILL( BuffIndicator.HERB_HEALING ), FLURRY( BuffIndicator.COMBO ),
@@ -248,6 +483,11 @@ public class TamerPartner {
 		Skill( Tpl tpl, float a, float b, int cd, Class<? extends Buff> buff, int uicon, int color ){
 			this.minLevel = 0; this.cost = 0; this.tpl = tpl; this.a = a; this.b = b; this.cd = cd; this.buff = buff;
 			this.icon = BuffIndicator.NONE; this.tint = color; this.exclusive = false; this.unique = true; this.uicon = uicon;
+		}
+		//소환수 계통 공용 기술 (배울 레벨·점수가 정해진 일반 기술, 전용 아이콘)
+		Skill( Tpl tpl, float a, float b, int minLevel, int cost, int uicon, int color, boolean shared ){
+			this.minLevel = minLevel; this.cost = cost; this.tpl = tpl; this.a = a; this.b = b; this.cd = 0; this.buff = null;
+			this.icon = BuffIndicator.NONE; this.tint = color; this.exclusive = false; this.unique = false; this.uicon = uicon;
 		}
 		//전용 기술
 		Skill( int icon ){
@@ -391,6 +631,22 @@ public class TamerPartner {
 
 	//고유 기술 배울 레벨·훈련 점수 (종의 첫째·둘째·셋째 기술)
 	public static final int[] UNIQUE_LEVEL = { 5, 12, 20 }, UNIQUE_COST = { 2, 3, 4 };
+	//소환수는 고유 기술 5개
+	public static final int[] UNIQUE_LEVEL5 = { 3, 8, 14, 20, 26 }, UNIQUE_COST5 = { 1, 2, 2, 3, 4 };
+
+	//소환수 계통 공용 기술 (수수한 능력 상승 — 근접·원거리·지원 계통마다 5개)
+	private static final HashMap<Kind, Skill[]> SUMMON_POOL = new HashMap<>();
+	static {
+		//소환수 계통 공용 기술 묶음 (gen_summon.py)
+		SUMMON_POOL.put( Kind.MELEE, new Skill[]{ Skill.SMK_M_POWER, Skill.SMK_M_GUARD, Skill.SMK_M_VIGOR, Skill.SMK_M_SENSE, Skill.SMK_M_STEADY } );
+		SUMMON_POOL.put( Kind.RANGED, new Skill[]{ Skill.SMK_R_AIM, Skill.SMK_R_STEP, Skill.SMK_R_RANGE, Skill.SMK_R_POWER, Skill.SMK_R_VIGOR } );
+		SUMMON_POOL.put( Kind.SPECIAL, new Skill[]{ Skill.SMK_S_STEP, Skill.SMK_S_WARD, Skill.SMK_S_VIGOR, Skill.SMK_S_GUARD, Skill.SMK_S_REST } );
+		//묶음 끝
+	}
+
+	public static boolean isSummonSpecies( Species sp ){
+		return sp != null && sp.name().startsWith( "SM_" );
+	}
 
 	//몬스터 종: 유형과 고유 기술 3개
 	public enum Species {
@@ -431,6 +687,50 @@ public class TamerPartner {
 		CRYSTAL_WISP( Kind.RANGED, Skill.CW_PRISM, Skill.CW_FLASH, Skill.CW_REFRACT ),
 		GNOLL_GUARD( Kind.MELEE, Skill.GG_RIPOSTE, Skill.GG_THRUST, Skill.GG_SHOUT ),
 		GNOLL_SAPPER( Kind.SPECIAL, Skill.SAP_TREMOR, Skill.SAP_ROCK, Skill.SAP_PICK ),
+		// 소환사의 소환수 (종마다 고유 기술 5개)
+		SM_SLIME( Kind.MELEE, Skill.SMS_SLIME_BOUNCE, Skill.SMS_SLIME_JELLY, Skill.SMS_SLIME_STICK, Skill.SMS_SLIME_REFORM, Skill.SMS_SLIME_SPLASH ),
+		SM_BLUE_SLIME( Kind.MELEE, Skill.SMS_BSLIME_CHILL, Skill.SMS_BSLIME_FROST, Skill.SMS_BSLIME_RIPPLE, Skill.SMS_BSLIME_DEW, Skill.SMS_BSLIME_SHELL ),
+		SM_RED_SLIME( Kind.MELEE, Skill.SMS_RSLIME_EMBER, Skill.SMS_RSLIME_WARM, Skill.SMS_RSLIME_FLARE, Skill.SMS_RSLIME_RAGE, Skill.SMS_RSLIME_POP ),
+		SM_BLACK_SLIME( Kind.MELEE, Skill.SMS_KSLIME_SHADE, Skill.SMS_KSLIME_GULP, Skill.SMS_KSLIME_DIM, Skill.SMS_KSLIME_DREAD, Skill.SMS_KSLIME_SIPHON ),
+		SM_GOBLIN( Kind.MELEE, Skill.SMS_GOB_STAB, Skill.SMS_GOB_FILCH, Skill.SMS_GOB_DODGE, Skill.SMS_GOB_GANG, Skill.SMS_GOB_FLEE ),
+		SM_EARTH_WISP( Kind.MELEE, Skill.SMS_EWISP_PEBBLE, Skill.SMS_EWISP_HARD, Skill.SMS_EWISP_MOSS, Skill.SMS_EWISP_TREMOR, Skill.SMS_EWISP_GUARD ),
+		SM_FAIRY( Kind.SPECIAL, Skill.SMS_FAIRY_DUST, Skill.SMS_FAIRY_MEND, Skill.SMS_FAIRY_FLIT, Skill.SMS_FAIRY_BLESS, Skill.SMS_FAIRY_PRANK ),
+		SM_MUD_GOLEM( Kind.MELEE, Skill.SMS_MUD_SQUELCH, Skill.SMS_MUD_THICK, Skill.SMS_MUD_MIRE, Skill.SMS_MUD_PATCH, Skill.SMS_MUD_SLAM ),
+		SM_HORN_RABBIT( Kind.MELEE, Skill.SMS_RAB_GORE, Skill.SMS_RAB_HOP, Skill.SMS_RAB_EARS, Skill.SMS_RAB_KICK, Skill.SMS_RAB_RUSH ),
+		SM_MUSHLING( Kind.MELEE, Skill.SMS_MUSH_SPORE, Skill.SMS_MUSH_CAP, Skill.SMS_MUSH_CLOUD, Skill.SMS_MUSH_ROOT, Skill.SMS_MUSH_SLEEP ),
+		SM_FIREFLY( Kind.RANGED, Skill.SMS_FLY_GLOW, Skill.SMS_FLY_DAZZLE, Skill.SMS_FLY_FLUTTER, Skill.SMS_FLY_SWARM, Skill.SMS_FLY_LANTERN ),
+		SM_STONE_GOLEM( Kind.MELEE, Skill.SMS_SGOLEM_WALL, Skill.SMS_SGOLEM_PLATE, Skill.SMS_SGOLEM_SLAM, Skill.SMS_SGOLEM_RUNE, Skill.SMS_SGOLEM_GRIND ),
+		SM_KOBOLD( Kind.MELEE, Skill.SMS_KOB_SPEAR, Skill.SMS_KOB_PACK, Skill.SMS_KOB_TRAP, Skill.SMS_KOB_SCALES, Skill.SMS_KOB_FRENZY ),
+		SM_GOBLIN_SHAMAN( Kind.RANGED, Skill.SMS_GSHA_FIRE, Skill.SMS_GSHA_TOTEM, Skill.SMS_GSHA_CHANT, Skill.SMS_GSHA_TWIN, Skill.SMS_GSHA_WARD ),
+		SM_GRAY_WOLF( Kind.MELEE, Skill.SMS_WOLF_BITE, Skill.SMS_WOLF_HOWL, Skill.SMS_WOLF_POUNCE, Skill.SMS_WOLF_HUNT, Skill.SMS_WOLF_THROAT ),
+		SM_SPIKE_TURTLE( Kind.MELEE, Skill.SMS_TUR_SHELL, Skill.SMS_TUR_SPIKES, Skill.SMS_TUR_SNAP, Skill.SMS_TUR_SLOW, Skill.SMS_TUR_THORN ),
+		SM_SAPLING( Kind.MELEE, Skill.SMS_SAP_ROOT, Skill.SMS_SAP_BARK, Skill.SMS_SAP_SUN, Skill.SMS_SAP_BRANCH, Skill.SMS_SAP_GROVE ),
+		SM_FROG_KNIGHT( Kind.MELEE, Skill.SMS_FROG_TONGUE, Skill.SMS_FROG_PAD, Skill.SMS_FROG_LEAP, Skill.SMS_FROG_RIPOSTE, Skill.SMS_FROG_SLIME ),
+		SM_COCKATRICE( Kind.MELEE, Skill.SMS_COCK_PECK, Skill.SMS_COCK_GLARE, Skill.SMS_COCK_TAIL, Skill.SMS_COCK_CROW, Skill.SMS_COCK_WING ),
+		SM_LIZARDMAN( Kind.MELEE, Skill.SMS_LIZ_REGEN, Skill.SMS_LIZ_SLASH, Skill.SMS_LIZ_TAIL, Skill.SMS_LIZ_SCALES, Skill.SMS_LIZ_SHED ),
+		SM_ROCK_GOLEM( Kind.MELEE, Skill.SMS_RGOLEM_CRUSH, Skill.SMS_RGOLEM_CRYSTAL, Skill.SMS_RGOLEM_QUAKE, Skill.SMS_RGOLEM_ANCHOR, Skill.SMS_RGOLEM_GUARD ),
+		SM_MAGITECH( Kind.RANGED, Skill.SMS_MAGI_ARC, Skill.SMS_MAGI_LENS, Skill.SMS_MAGI_SHIELD, Skill.SMS_MAGI_OVERLOAD, Skill.SMS_MAGI_REPAIR ),
+		SM_ELF_ARCHER( Kind.RANGED, Skill.SMS_ELF_EYE, Skill.SMS_ELF_VOLLEY, Skill.SMS_ELF_STEP, Skill.SMS_ELF_PIN, Skill.SMS_ELF_SONG ),
+		SM_ORC_WARRIOR( Kind.MELEE, Skill.SMS_ORC_RAGE, Skill.SMS_ORC_AXE, Skill.SMS_ORC_ROAR, Skill.SMS_ORC_THICK, Skill.SMS_ORC_FEAST ),
+		SM_CENTAUR( Kind.RANGED, Skill.SMS_CEN_GALLOP, Skill.SMS_CEN_HOOF, Skill.SMS_CEN_LEG, Skill.SMS_CEN_PLAINS, Skill.SMS_CEN_STAMINA ),
+		SM_SALAMANDER( Kind.RANGED, Skill.SMS_SAL_SCORCH, Skill.SMS_SAL_BLAZE, Skill.SMS_SAL_HEAT, Skill.SMS_SAL_MAGMA, Skill.SMS_SAL_SPIT ),
+		SM_DARK_ELF( Kind.MELEE, Skill.SMS_DELF_SHADOW, Skill.SMS_DELF_VEIN, Skill.SMS_DELF_FADE, Skill.SMS_DELF_DANCE, Skill.SMS_DELF_FINISH ),
+		SM_MONOLITH_GOLEM( Kind.MELEE, Skill.SMS_MONO_BULWARK, Skill.SMS_MONO_RUNE, Skill.SMS_MONO_GUARD, Skill.SMS_MONO_QUAKE, Skill.SMS_MONO_TAUNT ),
+		SM_MINOTAUR( Kind.MELEE, Skill.SMS_MINO_GORE, Skill.SMS_MINO_AXE, Skill.SMS_MINO_RAGE, Skill.SMS_MINO_STOMP, Skill.SMS_MINO_FEAST ),
+		SM_HARPY( Kind.MELEE, Skill.SMS_HARP_TALON, Skill.SMS_HARP_DIVE, Skill.SMS_HARP_SHRIEK, Skill.SMS_HARP_GUST, Skill.SMS_HARP_SKY ),
+		SM_SIREN( Kind.RANGED, Skill.SMS_SIR_LULL, Skill.SMS_SIR_CHARM, Skill.SMS_SIR_ECHO, Skill.SMS_SIR_TIDE, Skill.SMS_SIR_HIGH ),
+		SM_MERMAID( Kind.SPECIAL, Skill.SMS_MER_HEAL, Skill.SMS_MER_BUBBLE, Skill.SMS_MER_WAVE, Skill.SMS_MER_PEARL, Skill.SMS_MER_CHILL ),
+		SM_GRIFFIN( Kind.MELEE, Skill.SMS_GRIF_DIVE, Skill.SMS_GRIF_TALON, Skill.SMS_GRIF_SCREECH, Skill.SMS_GRIF_WINGS, Skill.SMS_GRIF_PRIDE ),
+		SM_UNICORN( Kind.SPECIAL, Skill.SMS_UNI_HORN, Skill.SMS_UNI_PURE, Skill.SMS_UNI_RAINBOW, Skill.SMS_UNI_CHARGE, Skill.SMS_UNI_GRACE ),
+		SM_DULLAHAN( Kind.MELEE, Skill.SMS_DUL_DREAD, Skill.SMS_DUL_SOUL, Skill.SMS_DUL_UNDYING, Skill.SMS_DUL_WAIL, Skill.SMS_DUL_EXECUTE ),
+		SM_ASTREA( Kind.MELEE, Skill.SMS_AST_FLASH, Skill.SMS_AST_CLEAVE, Skill.SMS_AST_PARRY, Skill.SMS_AST_FOCUS, Skill.SMS_AST_FINISH ),
+		SM_LUNARIS( Kind.RANGED, Skill.SMS_LUN_STAR, Skill.SMS_LUN_METEOR, Skill.SMS_LUN_TWIN, Skill.SMS_LUN_VEIL, Skill.SMS_LUN_CURSE ),
+		SM_ELYSIA( Kind.SPECIAL, Skill.SMS_ELY_PRAYER, Skill.SMS_ELY_SANCT, Skill.SMS_ELY_LIGHT, Skill.SMS_ELY_GRACE, Skill.SMS_ELY_SMITE ),
+		SM_GARON( Kind.MELEE, Skill.SMS_GAR_SLAY, Skill.SMS_GAR_GREAT, Skill.SMS_GAR_SCAR, Skill.SMS_GAR_ARMOR, Skill.SMS_GAR_BREAK ),
+		SM_SILPHINA( Kind.RANGED, Skill.SMS_SIL_GALE, Skill.SMS_SIL_WIND, Skill.SMS_SIL_STEP, Skill.SMS_SIL_BOLT, Skill.SMS_SIL_PIN ),
+		SM_BARKAN( Kind.MELEE, Skill.SMS_BAR_WALL, Skill.SMS_BAR_GUARD, Skill.SMS_BAR_BASH, Skill.SMS_BAR_HOLD, Skill.SMS_BAR_SPIKE ),
+		SM_KAEL( Kind.MELEE, Skill.SMS_KAEL_TWIN, Skill.SMS_KAEL_VEIN, Skill.SMS_KAEL_SHADOW, Skill.SMS_KAEL_VANISH, Skill.SMS_KAEL_MARK ),
+		SM_FREYA( Kind.RANGED, Skill.SMS_FRE_ICE, Skill.SMS_FRE_BLIZZ, Skill.SMS_FRE_CROWN, Skill.SMS_FRE_SHARD, Skill.SMS_FRE_FROST ),
 		GENERIC_MELEE( Kind.MELEE, Skill.GEN_M_SMASH, Skill.GEN_M_GRIT, Skill.GEN_M_TOUGH ),
 		GENERIC_RANGED( Kind.RANGED, Skill.GEN_R_AIM, Skill.GEN_R_HARASS, Skill.GEN_R_GUARD ),
 		GENERIC_SPECIAL( Kind.SPECIAL, Skill.GEN_S_CONFUSE, Skill.GEN_S_MEND, Skill.GEN_S_DODGE );
@@ -536,10 +836,16 @@ public class TamerPartner {
 	}
 
 	public static Active activeOf( Mob m ){
+		Species sp = speciesOf( m );
 		try {
-			return Active.valueOf( speciesOf( m ).name() );
+			return Active.valueOf( sp.name() );
 		} catch (Exception e){
-			return Active.GENERIC_MELEE;
+			//소환수 등 고유기가 따로 없는 종은 계통의 기본 고유기
+			switch (sp.kind){
+				case RANGED: return Active.GENERIC_RANGED;
+				case SPECIAL: return Active.GENERIC_SPECIAL;
+				default: return Active.GENERIC_MELEE;
+			}
 		}
 	}
 
@@ -610,22 +916,30 @@ public class TamerPartner {
 	//이 동료가 배울 수 있는 기술: 유형의 일반 기술 + 그 종의 고유 기술 3개
 	public static ArrayList<Skill> learnable( Mob m ){
 		ArrayList<Skill> out = new ArrayList<>();
-		Collections.addAll( out, speciesOf( m ).uniques );
-		out.addAll( Skill.pool( kindOf( m ) ) );
+		Species sp = speciesOf( m );
+		Collections.addAll( out, sp.uniques );
+		if (isSummonSpecies( sp )){
+			Skill[] pool = SUMMON_POOL.get( sp.kind );
+			if (pool != null) Collections.addAll( out, pool );
+		} else {
+			out.addAll( Skill.pool( kindOf( m ) ) );
+		}
 		return out;
 	}
 
 	public static int learnLevel( Mob m, Skill s ){
 		if (!s.unique) return s.minLevel;
 		Skill[] u = speciesOf( m ).uniques;
-		for (int i = 0; i < u.length; i++) if (u[i] == s) return UNIQUE_LEVEL[i];
+		int[] lv = u.length >= 5 ? UNIQUE_LEVEL5 : UNIQUE_LEVEL;
+		for (int i = 0; i < u.length; i++) if (u[i] == s) return lv[Math.min( i, lv.length - 1 )];
 		return 99;
 	}
 
 	public static int learnCost( Mob m, Skill s ){
 		if (!s.unique) return s.cost;
 		Skill[] u = speciesOf( m ).uniques;
-		for (int i = 0; i < u.length; i++) if (u[i] == s) return UNIQUE_COST[i];
+		int[] c = u.length >= 5 ? UNIQUE_COST5 : UNIQUE_COST;
+		for (int i = 0; i < u.length; i++) if (u[i] == s) return c[Math.min( i, c.length - 1 )];
 		return 99;
 	}
 
@@ -892,6 +1206,7 @@ public class TamerPartner {
 			f *= STAR_DMG[Math.max( 0, Math.min( 5, stars ) )];
 			f *= 1f + 0.07f * talent( com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent.FERAL_POWER );
 			if (target != null && target.HP * 2 < target.HT) f *= 1f + sum( Tpl.LOW_HP_DMG, false );
+			f *= 1f + sum( Tpl.STAT_DMG, false );
 			if (has( Skill.COMMAND )) f *= 1.15f;
 			//광란·먹이 광란: 쓰러뜨릴 때마다 쌓임
 			if (target != null){

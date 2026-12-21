@@ -36,6 +36,12 @@ import java.util.ArrayList;
 
 public class WndTamer extends Window {
 
+	//캡슐(테이머)은 목록 창, 소환사의 소환수 책은 도감처럼 칸을 늘어놓은 창
+	public static Window open( TamingCapsule cap ){
+		if (cap instanceof com.shatteredpixel.shatteredpixeldungeon.items.summoner.SummonVault) return new WndSummonBook( cap );
+		return new WndTamer( cap );
+	}
+
 	private static int width(){
 		return PixelScene.landscape() ? 150 : 124;
 	}
@@ -53,11 +59,11 @@ public class WndTamer extends Window {
 		}
 	}
 
-	static int hpColor( float r ){
+	public static int hpColor( float r ){
 		return r > 0.5f ? 0x60D040 : r > 0.25f ? 0xE0B030 : 0xE04030;
 	}
 
-	static CharSprite portrait( Mob m, float box ){
+	public static CharSprite portrait( Mob m, float box ){
 		CharSprite s = m.sprite();
 		s.idle();
 		float k = Math.min( box / s.width, box / s.height );
@@ -476,7 +482,7 @@ public class WndTamer extends Window {
 				@Override
 				protected void onClick(){
 					hide();
-					GameScene.show( new WndTamer( cap ) );
+					GameScene.show( WndTamer.open( cap ) );
 				}
 			};
 			float evoY = b3.bottom() + 2;
@@ -695,7 +701,10 @@ public class WndTamer extends Window {
 			add( tabU ); add( tabG );
 			y = tabU.bottom() + 3;
 			ArrayList<TamerPartner.Skill> list = new ArrayList<>();
-			if (general) list.addAll( TamerPartner.Skill.pool( kind ) );
+			if (general){
+				//유형(계통) 기술: 배울 수 있는 것 가운데 고유 기술이 아닌 것 (소환수는 계통 공용 기술)
+				for (TamerPartner.Skill k : TamerPartner.learnable( m )) if (!k.unique) list.add( k );
+			}
 			else java.util.Collections.addAll( list, TamerPartner.speciesOf( m ).uniques );
 			for (final TamerPartner.Skill s : list){
 				final int lv = TamerPartner.learnLevel( m, s ), cost = TamerPartner.learnCost( m, s );

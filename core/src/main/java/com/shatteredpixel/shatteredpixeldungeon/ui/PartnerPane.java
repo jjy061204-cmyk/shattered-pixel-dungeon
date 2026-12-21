@@ -189,14 +189,14 @@ public class PartnerPane extends Button {
 		if (cap == null) return;
 		Mob p = TamerPartner.activePartner();
 		if (p != null && TamerPartner.activePartners().size() == 1) GameScene.show( new WndTamer.WndPartner( cap, p ) );
-		else GameScene.show( new WndTamer( cap ) );
+		else GameScene.show( WndTamer.open( cap ) );
 	}
 
 	@Override
 	protected boolean onLongClick(){
 		TamingCapsule cap = TamingCapsule.get();
 		if (cap == null) return false;
-		GameScene.show( new WndTamer( cap ) );
+		GameScene.show( WndTamer.open( cap ) );
 		return true;
 	}
 

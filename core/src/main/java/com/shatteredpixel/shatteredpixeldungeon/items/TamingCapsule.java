@@ -183,7 +183,7 @@ public class TamingCapsule extends Item {
 			}
 			GameScene.selectCell( catcher );
 		} else if (action.equals( AC_PARTNERS )){
-			GameScene.show( new WndTamer( this ) );
+			GameScene.show( WndTamer.open( this ) );
 		}
 	}
 
