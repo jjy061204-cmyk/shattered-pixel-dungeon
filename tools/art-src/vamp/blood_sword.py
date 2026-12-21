@@ -1,4 +1,4 @@
-# 뱀파이어 궁극기 '생명선'의 그림 (effects/blood_sword.png, 1760x208) — 12-21 2판: 3연격(내려베기 → 올려베기 → 찌르기), 3판: 짙은 적색·짧은 찌르기, 4판: 베기 참격을 더 굵고 반투명하게
+# 뱀파이어 궁극기 '생명선'의 그림 (effects/blood_sword.png, 1760x272) — 12-21 2판: 3연격(내려베기 → 올려베기 → 찌르기), 3판: 짙은 적색·짧은 찌르기, 4판: 베기 참격을 더 굵고 반투명하게, 5판: 베기 참격을 화려하게(빛 겹 (0,208)을 따로 찍어 빛 섞기로 덧그림)
 #  모든 동작은 '시간'으로 계산해 촘촘한 장(0.018초마다 한 장)으로 찍음 → 게임에서 끊기지 않고 매끄럽게 이어짐.
 #  불티·핏방울은 장마다 새로 뿌리지 않고 정해 둔 알갱이가 장을 넘어 이어 움직임(깜빡이지 않음)
 #  - (0,0) 16x7: 피로 빚은 검(소환 연출) — 짙은 핏빛 칼날에 가운데 밝은 홈, 검붉은 날밑과 손잡이, 붉은 보석 끝
@@ -10,6 +10,9 @@
 #    두 갈래 띠가 칼날을 감아 돌며, 끝에서 세로 충격파 고리와 십자 섬광, 칼날은 밑동부터 흩어짐
 #  - (0,112) 32x32 x 8장: 맞은 자리의 핏빛 충격 — 십자 섬광 + 퍼지는 고리 + 튀는 핏방울
 #  - (0,144) 64x64 x 12장: 베기 때 뱀파이어 둘레로 퍼지는 검풍 고리(둘레 1칸의 적을 휩쓸었음을 보여 줌)
+#  - (0,208) 64x64 x 20장: 큰 참격의 빛 겹(5판) — 큰 참격과 같은 장·같은 축으로 빛 섞기로 덧그림: 달아오른 바깥 날 테두리·안쪽 날 선,
+#    휩쓰는 동안 날 끝의 4갈래 섬광, 지나간 자리 곳곳에서 커졌다 줄어드는 반짝임, 불티, 빠르기 줄.
+#    몸 겹(0,16)은 짙은 적색 바탕에 날 끝을 따라 끌리는 밝은 결 세 줄·바깥 빛무리·핏방울
 import os
 from PIL import Image
 import math
@@ -17,7 +20,7 @@ import math
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, '..', '..', '..', 'core', 'src', 'main', 'assets')
 OUT = os.path.join(ROOT, 'effects', 'blood_sword.png')
-W, H = 1760, 208
+W, H = 1760, 272
 
 C = {
     'k': (44, 6, 16), 'd': (112, 10, 28), 'm': (176, 22, 44), 'l': (232, 66, 80), 'h': (255, 190, 196),
@@ -123,18 +126,34 @@ def sw_pass(th):
 def sw_decay(tau, life=0.2):
     return clamp(1 - tau / life) ** 0.9
 
+GLOW_Y = 208        # 5판: 큰 참격의 빛 겹(게임에서 빛 섞기로 덧그림)
+
+def star(px, ox, oy, x, y, arm, core, edge, al, w=64, h=64):
+    """4갈래 반짝임: 가운데 한 칸 + 가로세로 팔 (끝으로 갈수록 흐림)"""
+    put(px, ox, oy, w, h, x, y, core, al)
+    for i in range(1, arm + 1):
+        a2 = al * (1 - (i - 1) / (arm + 0.5)) * 0.9
+        for (ex, ey) in ((i, 0), (-i, 0), (0, i), (0, -i)):
+            put(px, ox, oy, w, h, x + ex, y + ey, edge, a2)
+
 def sweep(px):
+    """5판: 몸 겹(짙은 적색, 보통 겹치기 — (0,16)) + 빛 겹(테두리·날 끝 섬광·반짝임·불티 — (0,GLOW_Y), 빛 섞기)"""
     import random
     rnd = random.Random(21)
     sparks = []
-    for _ in range(30):
+    for _ in range(34):
         th = rnd.uniform(A0 + 12, A1 - 6)
         sparks.append((th, sw_pass(th), rnd.uniform(70, 150), rnd.uniform(0.10, 0.2), rnd.uniform(-60, 60), rnd.random() < 0.3))
     drops = []
     for _ in range(9):
         th = rnd.uniform(A0 + 40, A1 - 10)
         drops.append((th, sw_pass(th), rnd.uniform(40, 90), rnd.uniform(0.15, 0.26)))
-    OX0, OY = 0, 16; CX, CY = 18, 32
+    glints = []
+    for _ in range(16):
+        th = rnd.uniform(A0 + 18, A1 - 8)
+        glints.append((th, sw_pass(th) + rnd.uniform(0.0, 0.04), rnd.uniform(2, 11), rnd.uniform(0.10, 0.18)))
+    STREAKS = ((0.80, 0.07), (0.56, 0.11), (0.33, 0.15))   # 띠 안 줄의 자리(안 0 → 바깥 1)와 남는 시간: 바깥 줄이 짧게, 안쪽 줄이 길게 끌림
+    OX0, OY, GY = 0, 16, GLOW_Y; CX, CY = 18, 32
     for f in range(SW_N):
         ox = OX0 + f * 64
         t = (f + 1) * SW_DT
@@ -150,40 +169,59 @@ def sweep(px):
                 taper = math.sin(math.pi * clamp(k * 0.94 + 0.04)) ** 0.55
                 tip = clamp((head - th) / 7.0) ** 0.5          # 날 끝은 뾰족하게
                 dec = sw_decay(tau)
-                w = 17.0 * taper * dec * tip                    # 4판: 더 굵게 (3판 12)
+                w = 17.0 * taper * dec * tip
                 col = None
                 if w > 0.6 and R - w <= r <= R:
                     u = (r - (R - w)) / w                    # 0 안쪽 → 1 바깥 날
-                    if u > 1 - 1.5 / max(w, 1.5):
-                        col, al = (WHITE if tau < 0.07 else PINK), 200
-                    elif u > 0.55: col, al = (PINK if tau < 0.02 else ROSE), 150
+                    # 몸 겹: 짙은 적색 바탕
+                    if u > 0.82: col, al = ROSE, 150
                     elif u > 0.25: col, al = CRIM, 118
-                    else: col, al = DARK, 72
-                    al *= (0.35 + 0.65 * dec) * SW_ALPHA        # 4판: 더 반투명하게
+                    else: col, al = DARK, 76
+                    # 띠 안을 흐르는 결: 날 끝을 따라 끌리는 세 줄 (밝은 진홍)
+                    for (us, life) in STREAKS:
+                        if abs(u - us) * w < 0.62 and tau < life and w > 4:
+                            col, al = (PINK if tau < life * 0.45 else ROSE), 175 * (1 - tau / life) + 60
+                    al *= 0.35 + 0.65 * dec
+                    put(px, ox, OY, 64, 64, x, y, col, al)
+                    # 빛 겹: 바깥 날 테두리 (막 지난 곳은 주홍빛으로 달아오름)
+                    if r >= R - 1.7:
+                        gc = (255, 150, 118) if tau < 0.035 else (255, 72, 52) if tau < 0.1 else (190, 22, 28)
+                        put(px, ox, GY, 64, 64, x, y, gc, 235 * dec ** 1.2)
+                    elif w > 3.5 and r <= R - w + 1.0:
+                        put(px, ox, GY, 64, 64, x, y, (176, 14, 26), 120 * dec)      # 안쪽 날 선
                 else:
-                    # 겹날: 한 박자 늦은 안쪽 잔상
-                    tau2 = tau - 0.035
-                    if tau2 >= 0:
-                        w2 = 4.0 * taper * sw_decay(tau2, 0.14)
-                        Re = R - 7
-                        if w2 > 0.7 and Re - w2 <= r <= Re:
-                            u = (r - (Re - w2)) / w2
-                            col, al = (PINK if u > 0.6 else CRIM), 110 * sw_decay(tau2, 0.14)
-                    # 빠르기 줄: 바깥 짧은 선
-                    if col is None and R + 1.5 <= r <= R + 4.2 and 0.006 < tau < 0.09 and ((th - A0) % 14) < 4.5 and 0.15 < k < 0.92:
-                        col, al = PINK, 120 * (1 - tau / 0.09)
-                if col: put(px, ox, OY, 64, 64, x, y, col, al)
-        # 불티: 날 끝이 지날 때 태어나 바깥으로 날아감 (장을 넘어 이어짐)
+                    # 바깥 은은한 빛무리 (몸 겹)
+                    if R < r <= R + 2.4 and tau < 0.16 and taper > 0.2:
+                        put(px, ox, OY, 64, 64, x, y, ROSE, 70 * sw_decay(tau, 0.16) * (1 - (r - R) / 2.6))
+                    # 빠르기 줄 (빛 겹)
+                    if R + 2.0 <= r <= R + 4.6 and 0.006 < tau < 0.09 and ((th - A0) % 14) < 4.5 and 0.15 < k < 0.92:
+                        put(px, ox, GY, 64, 64, x, y, (230, 40, 40), 170 * (1 - tau / 0.09))
+        # 날 끝 섬광: 휩쓰는 동안 날 끝에 4갈래 빛
+        if t < SW_T * 0.95:
+            a = math.radians(head - 2)
+            hx, hy = CX + (R - 3) * math.cos(a), CY + (R - 3) * math.sin(a)
+            star(px, ox, GY, hx, hy, 4, (255, 214, 190), (255, 96, 70), 245)
+            star(px, ox, GY, hx, hy, 1, (255, 240, 225), (255, 150, 120), 250)
+        # 반짝임: 날 끝이 지난 자리 곳곳에서 4갈래 빛이 커졌다 줄어듦
+        for (th, tb, depth, life) in glints:
+            age = t - tb
+            if age < 0 or age > life: continue
+            p = age / life
+            arm = int(round(2.6 * math.sin(math.pi * p)))
+            a = math.radians(th)
+            gx, gy = CX + (R - depth) * math.cos(a), CY + (R - depth) * math.sin(a)
+            star(px, ox, GY, gx, gy, arm, (255, 196, 170), (255, 80, 60), 235 * (1 - p * 0.5))
+        # 불티 (빛 겹): 날 끝이 지날 때 태어나 바깥으로 날아감
         for (th, tb, v, life, drift, big) in sparks:
             age = t - tb
             if age < 0 or age > life: continue
             rr = R + 1 + v * age; a = math.radians(th + drift * age)
             p = age / life
-            col = WHITE if p < 0.25 else PINK if p < 0.6 else CRIM
+            col = (255, 170, 140) if p < 0.25 else (255, 70, 50) if p < 0.6 else (180, 16, 24)
             x, y = CX + rr * math.cos(a), CY + rr * math.sin(a)
-            put(px, ox, OY, 64, 64, x, y, col, 240 * (1 - p * 0.8))
-            if big and p < 0.5: put(px, ox, OY, 64, 64, x + 1, y, col, 200 * (1 - p))
-        # 핏방울: 조금 굵고 느리게
+            put(px, ox, GY, 64, 64, x, y, col, 240 * (1 - p * 0.8))
+            if big and p < 0.5: put(px, ox, GY, 64, 64, x + 1, y, col, 200 * (1 - p))
+        # 핏방울 (몸 겹)
         for (th, tb, v, life) in drops:
             age = t - tb
             if age < 0.02 or age > life: continue

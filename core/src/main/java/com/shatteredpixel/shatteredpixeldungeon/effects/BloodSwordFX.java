@@ -7,6 +7,7 @@
  *    베기는 큰 참격이 휩쓸고(날 끝이 빠르게 출발해 끝에서 느려지며, 지나간 자리는 달아오른 주홍 → 진홍 → 검붉게 식음)
  *    뱀파이어 둘레로 검풍 고리가 퍼짐. 찌르기는 앞에 붉은 빛이 모였다가 창끝처럼 뾰족한 칼날이 약 3칸(꿰뚫는 마지막 칸)까지 뻗고 끝에서 충격파.
  *    12-21 3판: 기존 뱀파이어 기술(밝은 핏빛)과 다르게 짙은 적색 — 빛 섞기 없이 보통으로 겹쳐 그려 짙게 보임, 큰 참격은 조금 앞으로
+ *    12-21 5판: 큰 참격은 몸 겹(짙은 적색, 보통) 위에 빛 겹(날 테두리·날 끝 섬광·반짝임·불티, 빛 섞기)을 덧그려 화려하게
  *    날이 실제로 지나가는 순간에 맞은 적마다 십자 섬광·고리·핏방울(Impact)과 칼자국(Cut), 큰 타격에 화면 흔들림.
  *    그림은 0.018초마다 한 장씩 촘촘히 찍어 두었고 시간으로 장을 고르므로 끊기지 않음
  *
@@ -39,7 +40,7 @@ public class BloodSwordFX {
 	public static final String TEX = "effects/blood_sword.png";
 
 	//그림 자리 (blood_sword.py와 맞출 것)
-	private static final int SWEEP_Y = 16, THRUST_Y = 80, IMPACT_Y = 112, RING_Y = 144;
+	private static final int SWEEP_Y = 16, THRUST_Y = 80, IMPACT_Y = 112, RING_Y = 144, GLOW_Y = 208;
 	//큰 참격: 64x64 20장, 0.018초마다, 축 (18,32). 날 끝은 -120도 → +115도를 0.2초 동안 (1-(1-u)^2.5)로 휩쓺
 	private static final int SW_N = 20;
 	private static final float SW_DT = 0.018f, SW_T = 0.2f, A0 = -120f, A1 = 115f, SW_E = 2.5f;
@@ -87,7 +88,9 @@ public class BloodSwordFX {
 			//1타: 위에서 아래로 내려베기 / 2타: 아래에서 위로 올려베기 (왼쪽을 볼 땐 거울처럼 — 위아래는 늘 같게)
 			boolean mirror = step % 3 == 0 ? !right : right;
 			//12-21 3판: 큰 참격을 조금 앞으로 (축이 영웅 중심보다 3칸의 1/5쯤 앞)
-			from.parent.add( new Sweep( c.x + dx * 3f, c.y + dy * 3f, a, mirror, SW_DELAY ) );
+			from.parent.add( new Sweep( c.x + dx * 3f, c.y + dy * 3f, a, mirror, SW_DELAY, false ) );
+			//12-21 5판: 같은 장·같은 축의 빛 겹(달아오른 날 테두리·날 끝 섬광·반짝임·불티)을 빛 섞기로 덧그림
+			from.parent.add( new Sweep( c.x + dx * 3f, c.y + dy * 3f, a, mirror, SW_DELAY, true ) );
 			from.parent.add( new Ring( c.x, c.y, SW_DELAY + 0.03f ) );
 			float tt = SW_DELAY + sweepPass( a, a, mirror );
 			from.parent.add( new Cut( t.x, t.y, step % 3 == 0 ? a + 55f * side : a - 50f * side, tt, 1f ) );
@@ -132,10 +135,12 @@ public class BloodSwordFX {
 	//큰 참격
 	public static class Sweep extends Image {
 		private final float delay;
+		private final boolean glow;
 		private float t = 0;
-		Sweep( float cx, float cy, float angleDeg, boolean mirror, float delay ){
+		Sweep( float cx, float cy, float angleDeg, boolean mirror, float delay, boolean glow ){
 			super( TEX );
-			frame( 0, SWEEP_Y, 64, 64 );
+			this.glow = glow;
+			frame( 0, glow ? GLOW_Y : SWEEP_Y, 64, 64 );
 			origin.set( 18, 32 );
 			x = cx - 18; y = cy - 32;
 			angle = angleDeg;
@@ -152,7 +157,17 @@ public class BloodSwordFX {
 			int f = (int)((t - delay) / SW_DT);
 			if (f >= SW_N){ killAndErase(); return; }
 			visible = true;
-			frame( f * 64, SWEEP_Y, 64, 64 );
+			frame( f * 64, glow ? GLOW_Y : SWEEP_Y, 64, 64 );
+		}
+		@Override
+		public void draw() {
+			if (glow){
+				Blending.setLightMode();
+				super.draw();
+				Blending.setNormalMode();
+			} else {
+				super.draw();
+			}
 		}
 	}
 

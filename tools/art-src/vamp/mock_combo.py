@@ -10,7 +10,7 @@ SW_DT,SW_T,A0,A1,SW_E=0.018,0.2,-120,115,2.5
 TH_DT,TH_W0,TH_S,TH_X0,TH_LEN,TH_AXIS=0.018,0.07,0.06,12,41,8
 SW_DELAY,TH_DELAY,SC=0.15,0.1,1.1
 def hero(fr): return vamp.crop((fr*64,0,fr*64+64,64)).resize((20,20),Image.LANCZOS)
-def place(base, crop, origin, ang, sx, sy, wx, wy, alpha=1.0, flipv=False):
+def place(base, crop, origin, ang, sx, sy, wx, wy, alpha=1.0, flipv=False, add=False):
     if flipv: crop=crop.transpose(Image.FLIP_TOP_BOTTOM); origin=(origin[0], crop.size[1]-origin[1])
     w,h=crop.size
     nw,nh=max(1,int(round(w*sx*4))),max(1,int(round(h*sy*4)))
@@ -24,7 +24,8 @@ def place(base, crop, origin, ang, sx, sy, wx, wy, alpha=1.0, flipv=False):
     X0,Y0=max(0,x0),max(0,y0); X1,Y1=min(W,x0+ww),min(H,y0+hh)
     if X1<=X0 or Y1<=Y0: return
     sub=a[Y0-y0:Y1-y0,X0-x0:X1-x0]; al=sub[...,3:4]/255.*alpha
-    base[Y0:Y1,X0:X1,:3]=base[Y0:Y1,X0:X1,:3]*(1-al)+sub[...,:3]*al   # 3판: 보통 겹치기(빛 섞기 아님)
+    if add: base[Y0:Y1,X0:X1,:3]=np.minimum(255,base[Y0:Y1,X0:X1,:3]+sub[...,:3]*al)   # 빛 섞기
+    else: base[Y0:Y1,X0:X1,:3]=base[Y0:Y1,X0:X1,:3]*(1-al)+sub[...,:3]*al   # 보통 겹치기
 def sweep_pass(rel, mirror):
     th=-rel if mirror else rel
     if th<A0 or th>A1: return 0.14
@@ -77,6 +78,7 @@ for i in range(int(T/dt)):
             f=int(u/SW_DT)
             if f>=20: continue
             place(base, tex.crop((f*64,16,f*64+64,80)),(18,32),e[2],SC,SC,hc[0]+3,hc[1],1.0,e[3])
+            place(base, tex.crop((f*64,208,f*64+64,272)),(18,32),e[2],SC,SC,hc[0]+3,hc[1],1.0,e[3],add=True)   # 5판 빛 겹
         elif kind=='ring':
             u=t-e[1]
             if u<0: continue
@@ -111,7 +113,7 @@ pal=Image.new('RGB',(W*K,H*K*3))
 for j,fi in enumerate((12,40,62)): pal.paste(frames[fi],(0,j*H*K))
 pal=pal.quantize(255)
 out=[f.quantize(palette=pal) for f in frames]
-out[0].save('생명선_3연격_4판.gif',save_all=True,append_images=out[1:],duration=20,loop=0)
+out[0].save('생명선_3연격_5판.gif',save_all=True,append_images=out[1:],duration=20,loop=0)
 # 확인용 한 장: 1타·2타·3타에서 고른 장면들
 picks=[8,10,12,14,17,36,38,40,42,45,63,64,66,68,72]
 sheet=Image.new('RGB',(W*2*5,H*2*3))
