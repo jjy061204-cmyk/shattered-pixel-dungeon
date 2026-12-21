@@ -235,7 +235,7 @@ public class StartScene extends PixelScene {
 					classIcon.copy(Icons.get(info.heroClass));
 				}
 				classIcon.resetColor();
-				if (info.another && com.shatteredpixel.shatteredpixeldungeon.AnotherMode.supported(info.heroClass)) classIcon.hardlight(1.6f, 1.3f, 0.5f);
+				if (info.another && com.shatteredpixel.shatteredpixeldungeon.AnotherMode.supported(info.heroClass)) com.shatteredpixel.shatteredpixeldungeon.AnotherMode.tintIcon(classIcon, info.heroClass);
 
 				long diff = Game.realTime - info.lastPlayed;
 				if (diff > 99L * 30 * 24 * 60 * 60_000){

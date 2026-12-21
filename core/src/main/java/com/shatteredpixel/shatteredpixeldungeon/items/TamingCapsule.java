@@ -57,6 +57,11 @@ public class TamingCapsule extends Item {
 		return nextUid++;
 	}
 
+	//다른 캡슐의 번호를 이어받음 (소환사 보관함으로 옮길 때)
+	protected void adoptUid( TamingCapsule old ){
+		nextUid = Math.max( nextUid, old.nextUid );
+	}
+
 	public static TamingCapsule get(){
 		if (Dungeon.hero == null || Dungeon.hero.belongings == null) return null;
 		return Dungeon.hero.belongings.getItem( TamingCapsule.class );
@@ -510,9 +515,9 @@ public class TamingCapsule extends Item {
 		int outBefore = TamerPartner.maxOut();
 		super.upgrade();
 		refreshPartners();
-		GLog.p( Messages.get( TamingCapsule.class, "upgraded", Math.round( (powerBonus() - 1f) * 100 ) ) );
+		GLog.p( Messages.get( this, "upgraded", Math.round( (powerBonus() - 1f) * 100 ) ) );
 		if (TamerPartner.maxOut() > outBefore){
-			GLog.p( Messages.get( TamingCapsule.class, "more_out", TamerPartner.maxOut() ) );
+			GLog.p( Messages.get( this, "more_out", TamerPartner.maxOut() ) );
 		}
 		return this;
 	}

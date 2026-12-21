@@ -913,6 +913,8 @@ public class Dungeon {
 			} else {
 				com.shatteredpixel.shatteredpixeldungeon.levels.DimensionChapter.legacy();
 			}
+			//모드: 예전 판 소환사 — 테이밍 캡슐을 보관함으로, 도구가방은 치움
+			if (hero != null) com.shatteredpixel.shatteredpixeldungeon.AnotherMode.onLoad( hero );
 		}
 
 	}

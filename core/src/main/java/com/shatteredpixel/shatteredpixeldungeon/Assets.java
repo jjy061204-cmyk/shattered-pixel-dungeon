@@ -317,6 +317,7 @@ public class Assets {
 		public static final String TAMER = "splashes/tamer.png";
 		public static final String GAMBLER = "splashes/gambler.png";
 		public static final String GAMBLER_MASTER = "splashes/gambler_master.png";
+		public static final String TAMER_SUMMONER = "splashes/tamer_summoner.png";
 
 		public static final String SEWERS   = "splashes/sewers.jpg";
 		public static final String PRISON   = "splashes/prison.jpg";
@@ -380,6 +381,7 @@ public class Assets {
 		public static final String TAMER = "sprites/tamer_hd.png";
 		public static final String GAMBLER = "sprites/gambler_hd.png";
 		public static final String GAMBLER_MASTER = "sprites/gambler_master_hd.png";
+		public static final String TAMER_SUMMONER = "sprites/tamer_summoner_hd.png";
 		public static final String AVATARS  = "sprites/avatars.png";
 		public static final String PET      = "sprites/pet.png";
 		public static final String AMULET   = "sprites/amulet.png";

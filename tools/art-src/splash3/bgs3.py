@@ -344,6 +344,9 @@ if __name__ == '__main__':
         compose(camp_bg(), 'tamer_cut.png', os.path.join(OUT, 'tamer.png'), height=412, feet=440)
     if 'gambler' in which:
         compose(cardroom_bg(), 'gambler_cut.png', os.path.join(OUT, 'gambler.png'), height=418, feet=444)
+    if 'summoner' in which:
+        #어나더 소환사: 테이머 그림을 남색·짙은 푸른색으로 (../another/summoner_recolor.py가 summoner_cut.png를 만듦)
+        compose(camp_bg(), 'summoner_cut.png', os.path.join(OUT, 'tamer_summoner.png'), height=412, feet=440)
     if 'master' in which:
         compose(endless_bg(), 'master_cut.png', os.path.join(OUT, 'gambler_master.png'), height=418, feet=444)
     print('ok')

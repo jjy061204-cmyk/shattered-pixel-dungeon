@@ -35,6 +35,7 @@ public class PartnerPane extends Button {
 	private ColorBlock frameBg;
 	private CharSprite portrait;
 	private ItemSprite capsule;
+	private int capImage = ItemSpriteSheet.TAMING_CAPSULE;   //소환사는 보관함 그림
 	private BitmapText lvl, count;
 	private ColorBlock hpBg, hp, expBg, exp;
 	private final ArrayList<com.watabou.noosa.Image> icons = new ArrayList<>();
@@ -147,7 +148,8 @@ public class PartnerPane extends Button {
 				icons.get( k ).alpha( cd > 0 ? 0.35f : 1f );
 			}
 		} else if (cap != null){
-			count.text( cap.count() + "/" + cap.slots() );
+			count.text( cap.status() );
+			if (capImage != cap.image){ capImage = cap.image; capsule.view( cap.image, null ); }
 			count.measure();
 			boolean hint = TamingCapsule.anyRemnant() || TamingCapsule.anyWeakened();
 			count.hardlight( hint ? 0xFFE070 : 0xCCCCCC );

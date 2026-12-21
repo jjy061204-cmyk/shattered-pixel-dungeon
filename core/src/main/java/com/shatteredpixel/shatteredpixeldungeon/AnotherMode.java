@@ -140,19 +140,70 @@ public class AnotherMode {
 			com.shatteredpixel.shatteredpixeldungeon.items.bags.GearCase.grant( hero );
 		}
 		if (isSummoner( hero )){
-			//소환사: 테이머의 1레벨 슬라임 대신 소환 주문서 한 장, 전용 유물 계약 반지를 끼고 시작
-			com.shatteredpixel.shatteredpixeldungeon.items.TamingCapsule cap = hero.belongings.getItem( com.shatteredpixel.shatteredpixeldungeon.items.TamingCapsule.class );
-			if (cap != null) cap.stored.clear();
+			//소환사: 테이밍 캡슐·탐험가의 도구가방 대신 전용 보관함(담는 수 제한 없음), 소환 주문서 한 장, 전용 유물 계약 반지를 끼고 시작
+			stripTamerKit( hero );
+			com.shatteredpixel.shatteredpixeldungeon.items.summoner.SummonVault vault = new com.shatteredpixel.shatteredpixeldungeon.items.summoner.SummonVault();
+			vault.identify().collect( hero.belongings.backpack );
 			com.shatteredpixel.shatteredpixeldungeon.items.summoner.SummonScroll scroll = new com.shatteredpixel.shatteredpixeldungeon.items.summoner.SummonScroll();
 			scroll.collect( hero.belongings.backpack );
-			for (int s = 0; s < com.shatteredpixel.shatteredpixeldungeon.QuickSlot.SIZE; s++){
-				if (Dungeon.quickslot.getItem( s ) == null){ Dungeon.quickslot.setSlot( s, scroll ); break; }
-			}
+			Dungeon.quickslot.setSlot( 0, vault );
+			Dungeon.quickslot.setSlot( 1, scroll );
 			com.shatteredpixel.shatteredpixeldungeon.items.summoner.ContractRing ring = new com.shatteredpixel.shatteredpixeldungeon.items.summoner.ContractRing();
 			ring.identify();
 			hero.belongings.artifact = ring;
 			ring.activate( hero );
 		}
+	}
+
+	//소환사에게서 테이머의 도구(테이밍 캡슐·탐험가의 도구가방·쓰러진 기운)를 치움. 돌려줌: 치운 캡슐(없으면 null)
+	private static com.shatteredpixel.shatteredpixeldungeon.items.TamingCapsule stripTamerKit( Hero hero ){
+		com.shatteredpixel.shatteredpixeldungeon.items.TamingCapsule old = null;
+		for (com.shatteredpixel.shatteredpixeldungeon.items.Item it : new java.util.ArrayList<>( hero.belongings.backpack.items )){
+			if (it instanceof com.shatteredpixel.shatteredpixeldungeon.items.TamingCapsule
+					&& !(it instanceof com.shatteredpixel.shatteredpixeldungeon.items.summoner.SummonVault)){
+				old = (com.shatteredpixel.shatteredpixeldungeon.items.TamingCapsule) it;
+				it.detachAll( hero.belongings.backpack );
+				Dungeon.quickslot.clearItem( it );
+			} else if (it instanceof com.shatteredpixel.shatteredpixeldungeon.items.ExplorerToolbag){
+				it.detachAll( hero.belongings.backpack );
+				Dungeon.quickslot.clearItem( it );
+			}
+		}
+		for (Buff b : hero.buffs()){
+			if (b instanceof com.shatteredpixel.shatteredpixeldungeon.items.ExplorerToolbag.Refill
+					|| b instanceof com.shatteredpixel.shatteredpixeldungeon.actors.mobs.TamerPartner.Remnants) b.detach();
+		}
+		return old;
+	}
+
+	//저장을 불러온 뒤 (Dungeon.loadGame): 예전 판 소환사의 테이밍 캡슐을 보관함으로 바꾸고 도구가방을 치움
+	public static void onLoad( Hero hero ){
+		if (!isSummoner( hero )) return;
+		boolean hadVault = hero.belongings.getItem( com.shatteredpixel.shatteredpixeldungeon.items.summoner.SummonVault.class ) != null;
+		int slot = -1;
+		com.shatteredpixel.shatteredpixeldungeon.items.TamingCapsule oldCap = null;
+		for (com.shatteredpixel.shatteredpixeldungeon.items.Item it : hero.belongings.backpack.items){
+			if (it instanceof com.shatteredpixel.shatteredpixeldungeon.items.TamingCapsule
+					&& !(it instanceof com.shatteredpixel.shatteredpixeldungeon.items.summoner.SummonVault)){
+				oldCap = (com.shatteredpixel.shatteredpixeldungeon.items.TamingCapsule) it;
+				slot = Dungeon.quickslot.getSlot( it );
+			}
+		}
+		boolean hadBag = hero.belongings.getItem( com.shatteredpixel.shatteredpixeldungeon.items.ExplorerToolbag.class ) != null;
+		if (oldCap == null && !hadBag && hadVault) return;
+		stripTamerKit( hero );
+		if (!hadVault){
+			com.shatteredpixel.shatteredpixeldungeon.items.summoner.SummonVault vault = new com.shatteredpixel.shatteredpixeldungeon.items.summoner.SummonVault();
+			if (oldCap != null) vault.takeFrom( oldCap );
+			vault.identify().collect( hero.belongings.backpack );
+			if (slot >= 0) Dungeon.quickslot.setSlot( slot, vault );
+		}
+	}
+
+	//기록·이어하기 칸의 영웅 아이콘 빛깔 (어나더)
+	public static void tintIcon( com.watabou.noosa.Image icon, HeroClass cls ){
+		if (cls == HeroClass.TAMER) icon.hardlight( 0.55f, 0.75f, 1.6f );   //소환사: 남색
+		else icon.hardlight( 1.6f, 1.3f, 0.5f );                            //마스터: 금빛
 	}
 
 	//클리어 (Dungeon.win): 기본 캐릭터로 클리어하면 그 영웅의 어나더가 열림

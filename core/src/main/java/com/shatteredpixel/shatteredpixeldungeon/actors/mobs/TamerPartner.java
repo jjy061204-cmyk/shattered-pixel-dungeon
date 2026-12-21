@@ -2219,6 +2219,8 @@ public class TamerPartner {
 		if (SUPPRESS_REMNANT) return;
 		if (cause == Chasm.class || Dungeon.hero == null || !Dungeon.hero.isAlive()) return;
 		if (TamingCapsule.get() == null || !tamable( m )) return;
+		//소환사의 보관함은 잡지 않음 (쓰러진 기운을 남기지 않음)
+		if (TamingCapsule.get() instanceof com.shatteredpixel.shatteredpixeldungeon.items.summoner.SummonVault) return;
 		if (m.getClass() == null || Reflection.newInstance( m.getClass() ) == null) return;
 		Class<? extends ChampionEnemy> champ = null;
 		for (ChampionEnemy c : m.buffs( ChampionEnemy.class )){ champ = c.getClass(); break; }

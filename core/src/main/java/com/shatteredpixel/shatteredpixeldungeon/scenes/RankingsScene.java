@@ -281,7 +281,7 @@ public class RankingsScene extends PixelScene {
 			}
 			//모드: 어나더 캐릭터 기록은 금빛
 			if (rec.another && com.shatteredpixel.shatteredpixeldungeon.AnotherMode.supported( rec.heroClass )){
-				classIcon.hardlight( 1.6f, 1.3f, 0.5f );
+				com.shatteredpixel.shatteredpixeldungeon.AnotherMode.tintIcon( classIcon, rec.heroClass );
 			}
 		}
 		

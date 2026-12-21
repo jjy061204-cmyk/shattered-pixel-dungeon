@@ -30,6 +30,8 @@ import com.watabou.noosa.Group;
 import com.watabou.noosa.Image;
 import com.watabou.utils.Random;
 
+import com.watabou.noosa.ui.Component;
+
 import java.util.ArrayList;
 
 public class WndTamer extends Window {
@@ -97,42 +99,66 @@ public class WndTamer extends Window {
 
 	public WndTamer( final TamingCapsule cap ){
 		int W = width();
-		IconTitle title = new IconTitle( new ItemSprite( cap ), Messages.titleCase( cap.name() ) + "  " + cap.count() + "/" + cap.slots() );
+		boolean vault = cap instanceof com.shatteredpixel.shatteredpixeldungeon.items.summoner.SummonVault;
+		IconTitle title = new IconTitle( new ItemSprite( cap ), Messages.titleCase( cap.name() ) + "  "
+				+ (vault ? Messages.get( WndTamer.class, "vault_count", cap.count() ) : cap.count() + "/" + cap.slots()) );
 		title.setRect( 0, 0, W, 0 );
 		add( title );
 		float y = title.bottom() + 3;
 
-		RenderedTextBlock info = PixelScene.renderTextBlock( Messages.get( WndTamer.class, "capsule_info",
-				cap.slots(), Math.round( (TamingCapsule.powerBonus() - 1f) * 100 ) ), 6 );
+		RenderedTextBlock info = PixelScene.renderTextBlock( vault
+				? Messages.get( WndTamer.class, "vault_info", Math.round( (TamingCapsule.powerBonus() - 1f) * 100 ) )
+				: Messages.get( WndTamer.class, "capsule_info", cap.slots(), Math.round( (TamingCapsule.powerBonus() - 1f) * 100 ) ), 6 );
 		info.maxWidth( W );
 		info.setPos( 0, y );
 		add( info );
 		y = info.bottom() + 4;
 
-		ArrayList<Mob> list = cap.partners();
-		if (list.isEmpty()){
-			RenderedTextBlock empty = PixelScene.renderTextBlock( Messages.get( WndTamer.class, "empty" ), 6 );
+		//동료 목록 (소환사 보관함은 끝이 없으니 길면 굴려 봄)
+		ArrayList<Mob> ps = cap.partners();
+		float need = (ps.isEmpty() ? 20 : 0) + ps.size() * (Row.H + 2) + (vault ? 0 : Math.max( 0, cap.slots() - ps.size() ) * 10);
+		float maxList = Math.max( 60, PixelScene.uiCamera.height - 40 - y - 24 );
+		boolean scroll = need > maxList;
+		Component list = new Component();
+		//굴리지 않을 때는 창 안의 자리에 바로 놓음 (줄은 처음 놓인 자리에서 그려짐)
+		float base = scroll ? 0 : y;
+		float ly = base;
+		if (ps.isEmpty()){
+			RenderedTextBlock empty = PixelScene.renderTextBlock( Messages.get( WndTamer.class, vault ? "vault_empty" : "empty" ), 6 );
 			empty.maxWidth( W );
 			empty.hardlight( 0xAAAAAA );
-			empty.setPos( 0, y );
-			add( empty );
-			y = empty.bottom() + 4;
+			empty.setPos( 0, ly );
+			list.add( empty );
+			ly = empty.bottom() + 4;
 		}
 		ArrayList<Mob> active = TamerPartner.activePartners();
-		for (final Mob m : list){
+		for (final Mob m : ps){
 			Row r = new Row( cap, m, active.contains( m ) );
-			r.setRect( 0, y, W, Row.H );
-			add( r );
-			y += Row.H + 2;
+			r.setRect( 0, ly, W, Row.H );
+			list.add( r );
+			ly += Row.H + 2;
 		}
-		//빈 칸 (몇 칸 더 담을 수 있는지)
-		for (int i = list.size(); i < cap.slots(); i++){
-			ColorBlock e = new ColorBlock( W, 1, 0x33FFFFFF ); e.x = 0; e.y = y + 4; add( e );
-			RenderedTextBlock t = PixelScene.renderTextBlock( Messages.get( WndTamer.class, "slot_empty" ), 6 );
-			t.hardlight( 0x666666 );
-			t.setPos( (W - t.width()) / 2f, y + 1 );
-			add( t );
-			y += 10;
+		//빈 칸 (몇 칸 더 담을 수 있는지) — 보관함은 없음
+		if (!vault){
+			for (int i = ps.size(); i < cap.slots(); i++){
+				ColorBlock e = new ColorBlock( W, 1, 0x33FFFFFF ); e.x = 0; e.y = ly + 4; list.add( e );
+				RenderedTextBlock t = PixelScene.renderTextBlock( Messages.get( WndTamer.class, "slot_empty" ), 6 );
+				t.hardlight( 0x666666 );
+				t.setPos( (W - t.width()) / 2f, ly + 1 );
+				list.add( t );
+				ly += 10;
+			}
+		}
+		list.setSize( W, ly - base );
+		if (scroll){
+			com.shatteredpixel.shatteredpixeldungeon.ui.ScrollPane sp = new com.shatteredpixel.shatteredpixeldungeon.ui.ScrollPane( list );
+			add( sp );
+			sp.setRect( 0, y, W, maxList );
+			listPane = sp;
+			y += maxList + 2;
+		} else {
+			add( list );
+			y = ly;
 		}
 
 		if (TamingCapsule.anyRemnant() || TamingCapsule.anyWeakened()){
@@ -149,6 +175,14 @@ public class WndTamer extends Window {
 			y = cb.bottom();
 		}
 		resize( W, (int) y + 2 );
+	}
+
+	private com.shatteredpixel.shatteredpixeldungeon.ui.ScrollPane listPane;
+
+	@Override
+	public void offset( int xOffset, int yOffset ){
+		super.offset( xOffset, yOffset );
+		if (listPane != null) listPane.setRect( listPane.left(), listPane.top(), listPane.width(), listPane.height() );
 	}
 
 	//동료 한 줄
@@ -174,7 +208,7 @@ public class WndTamer extends Window {
 					+ (b != null && b.stars > 0 ? " " + Messages.get( WndTamer.class, "stars", b.stars ) : ""), 6 );
 			lv.hardlight( kindColor( kd ) );
 			add( lv );
-			String st = out ? Messages.get( WndTamer.class, "out" ) : (cap.canSummon( m ) ? Messages.get( WndTamer.class, "in" ) : Messages.get( WndTamer.class, "resting" ));
+			String st = out ? Messages.get( WndTamer.class, "out" ) : (cap.canSummon( m ) ? Messages.get( WndTamer.class, cap instanceof com.shatteredpixel.shatteredpixeldungeon.items.summoner.SummonVault ? "vault_in" : "in" ) : Messages.get( WndTamer.class, "resting" ));
 			RenderedTextBlock tag = PixelScene.renderTextBlock( st, 6 );
 			tag.hardlight( out ? 0x80FF80 : cap.canSummon( m ) ? 0xCCCCCC : 0xFF9060 );
 			add( tag );
@@ -249,7 +283,7 @@ public class WndTamer extends Window {
 			RenderedTextBlock lv = PixelScene.renderTextBlock( (b != null && b.stars > 0 ? Messages.get( WndTamer.class, "stars", b.stars ) + "  " : "")
 					+ Messages.get( WndTamer.class, "lv", b == null ? 1 : b.level )
 					+ (b != null && b.level < TamerPartner.MAX_LEVEL && b.level >= TamerPartner.levelCap() ? " " + Messages.get( WndTamer.class, "capped" ) : "")
-					+ "  " + (out ? Messages.get( WndTamer.class, "out" ) : (cap.canSummon( m ) ? Messages.get( WndTamer.class, "in" ) : Messages.get( WndTamer.class, "resting" ))), 6 );
+					+ "  " + (out ? Messages.get( WndTamer.class, "out" ) : (cap.canSummon( m ) ? Messages.get( WndTamer.class, cap instanceof com.shatteredpixel.shatteredpixeldungeon.items.summoner.SummonVault ? "vault_in" : "in" ) : Messages.get( WndTamer.class, "resting" ))), 6 );
 			lv.hardlight( 0x9FE0FF );
 			lv.setPos( 40, name.bottom() + 1 );
 			add( lv );
@@ -367,7 +401,7 @@ public class WndTamer extends Window {
 			y = tip.bottom() + 5;
 
 			//단추
-			RedButton b1 = new RedButton( out ? Messages.get( WndTamer.class, "recall" ) : Messages.get( WndTamer.class, "summon" ) ){
+			RedButton b1 = new RedButton( out ? Messages.get( WndTamer.class, cap instanceof com.shatteredpixel.shatteredpixeldungeon.items.summoner.SummonVault ? "vault_recall" : "recall" ) : Messages.get( WndTamer.class, "summon" ) ){
 				@Override
 				protected void onClick(){
 					hide();

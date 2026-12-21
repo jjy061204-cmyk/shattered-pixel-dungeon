@@ -90,7 +90,8 @@ public class WndHeroInfo extends WndTabbed {
 				tabIcon = new ItemSprite(ItemSpriteSheet.ETHER_CLAY, null);
 				break;
 			case TAMER:
-				tabIcon = new ItemSprite(ItemSpriteSheet.TAMING_CAPSULE, null);
+				tabIcon = new ItemSprite(com.shatteredpixel.shatteredpixeldungeon.AnotherMode.drawAnother(cl)
+						? ItemSpriteSheet.SUMMON_VAULT : ItemSpriteSheet.TAMING_CAPSULE, null);
 				break;
 			case GAMBLER:
 				tabIcon = new ItemSprite(ItemSpriteSheet.GAMBLER_DECK, null);
@@ -225,6 +226,16 @@ public class WndHeroInfo extends WndTabbed {
 							new ItemSprite(ItemSpriteSheet.SCROLL_ISAZ)};
 					break;
 				case TAMER:
+					if (another){
+						//소환사: 소환 주문서 · 보관함 · 계약 반지 · 승급 · 꺼내 싸우기 · 시작 장비
+						icons = new Image[]{ new ItemSprite(ItemSpriteSheet.SUMMON_SCROLL),
+								new ItemSprite(ItemSpriteSheet.SUMMON_VAULT),
+								new ItemSprite(ItemSpriteSheet.CONTRACT_RING),
+								Icons.TALENT.get(),
+								new ItemSprite(ItemSpriteSheet.GLOVES),
+								new ItemSprite(ItemSpriteSheet.SCROLL_ISAZ)};
+						break;
+					}
 					icons = new Image[]{ new ItemSprite(ItemSpriteSheet.TAMING_CAPSULE),
 							Icons.TALENT.get(),
 							new ItemSprite(ItemSpriteSheet.GLOVES),
