@@ -66,15 +66,16 @@ public abstract class SummonMob extends Mob {
 	protected void setup( int tier, TamerPartner.Kind kind, float hpMul, float dmgMul, int drPlus, int accPlus, int evaPlus ){
 		this.tier = tier;
 		this.kind = kind;
-		int[] HT_ = { 10, 13, 16, 19, 22 }, MIN = { 1, 2, 2, 3, 3 }, MAX = { 4, 5, 6, 7, 8 },
-				ACC = { 9, 10, 11, 12, 14 }, EVA = { 4, 5, 6, 7, 8 }, DR = { 1, 2, 2, 3, 3 };
+		//12-22 너프: 레벨이 오르면 테이머 동료처럼 크게 자라므로 1레벨 바탕은 별 차이를 작게
+		int[] HT_ = { 9, 10, 11, 12, 13 }, MIN = { 1, 1, 1, 2, 2 }, MAX = { 3, 3, 4, 4, 5 },
+				ACC = { 8, 9, 10, 11, 12 }, EVA = { 3, 4, 5, 6, 7 }, DR = { 0, 1, 1, 1, 2 };
 		int i = Math.max( 0, Math.min( 4, tier - 1 ) );
 		HP = HT = Math.max( 4, Math.round( HT_[i] * hpMul ) );
 		dmgMin = Math.max( 1, Math.round( MIN[i] * dmgMul ) );
 		dmgMax = Math.max( dmgMin + 1, Math.round( MAX[i] * dmgMul ) );
 		acc = ACC[i] + accPlus;
 		eva = Math.max( 0, EVA[i] + evaPlus );
-		drMax = DR[i] + drPlus;
+		drMax = DR[i] + drPlus / 2;
 		defenseSkill = eva;
 	}
 
@@ -119,7 +120,7 @@ public abstract class SummonMob extends Mob {
 	@Override
 	public float attackDelay(){
 		float d = super.attackDelay();
-		if (trait == Trait.QUICK) d *= 0.8f;
+		if (trait == Trait.QUICK) d *= 0.85f;
 		if (trait == Trait.HEAVY) d *= 1.3f;
 		return d;
 	}
@@ -157,7 +158,7 @@ public abstract class SummonMob extends Mob {
 		Char enemy = this.enemy;
 		if (enemy == null) return;
 		if (hit( this, enemy, true )){
-			int shots = (trait == Trait.DOUBLE && Random.Int( 4 ) == 0) ? 2 : 1;
+			int shots = (trait == Trait.DOUBLE && Random.Int( 5 ) == 0) ? 2 : 1;
 			for (int s = 0; s < shots && enemy.isAlive(); s++){
 				int dmg = damageRoll();
 				dmg = procTrait( enemy, dmg );
@@ -178,9 +179,9 @@ public abstract class SummonMob extends Mob {
 	public int attackProc( Char enemy, int damage ){
 		damage = super.attackProc( enemy, damage );
 		damage = procTrait( enemy, damage );
-		if (trait == Trait.DOUBLE && kind == TamerPartner.Kind.MELEE && Random.Int( 10 ) < 3 && enemy.isAlive()){
-			//검성: 30% 한 번 더 벰 (그 피해의 60%)
-			enemy.damage( Math.max( 1, Math.round( damage * 0.6f ) ), this );
+		if (trait == Trait.DOUBLE && kind == TamerPartner.Kind.MELEE && Random.Int( 4 ) == 0 && enemy.isAlive()){
+			//연격: 25% 한 번 더 벰 (그 피해의 50%)
+			enemy.damage( Math.max( 1, Math.round( damage * 0.5f ) ), this );
 			if (enemy.sprite != null) enemy.sprite.flash();
 		}
 		return damage;
@@ -197,19 +198,19 @@ public abstract class SummonMob extends Mob {
 			case STUN:    if (!boss && Random.Int( 20 ) < 3) Buff.prolong( enemy, Paralysis.class, 1f ); break;
 			case DAZE:    if (!boss && Random.Int( 10 ) < 3) Buff.prolong( enemy, Vertigo.class, 2f ); break;
 			case BLIND:   if (Random.Int( 4 ) == 0) Buff.prolong( enemy, Blindness.class, 2f ); break;
-			case SMASH:   if (Random.Int( 4 ) == 0){
-							damage = Math.round( damage * 1.6f );
+			case SMASH:   if (Random.Int( 5 ) == 0){
+							damage = Math.round( damage * 1.4f );
 							if (enemy.sprite != null) enemy.sprite.showStatus( CharSprite.WARNING, Messages.get( SummonMob.class, "smash" ) );
 						} break;
-			case BERSERK: if (HP * 2 < HT) damage = Math.round( damage * 1.3f ); break;
-			case SLAYER:  if (boss) damage = Math.round( damage * 1.4f ); break;
+			case BERSERK: if (HP * 2 < HT) damage = Math.round( damage * 1.2f ); break;
+			case SLAYER:  if (boss) damage = Math.round( damage * 1.25f ); break;
 			case POISON:  if (Random.Int( 10 ) < 3) Buff.affect( enemy, Poison.class ).set( 2 + tier ); break;
 			case ROOT:    if (!boss && Random.Int( 5 ) == 0 && !enemy.flying) Buff.prolong( enemy, Roots.class, 2f ); break;
 			case TERROR:  if (!boss && Random.Int( 20 ) < 3) Buff.prolong( enemy, Terror.class, 3f ).object = id(); break;
 			case PACK:
 				for (int n : PathFinder.NEIGHBOURS8){
 					Char c = Actor.findChar( enemy.pos + n );
-					if (c != null && c != this && c.alignment == Alignment.ALLY){ damage = Math.round( damage * 1.25f ); break; }
+					if (c != null && c != this && c.alignment == Alignment.ALLY){ damage = Math.round( damage * 1.15f ); break; }
 				}
 				break;
 			default: break;
@@ -221,7 +222,7 @@ public abstract class SummonMob extends Mob {
 	public int defenseProc( Char enemy, int damage ){
 		damage = super.defenseProc( enemy, damage );
 		if (trait == Trait.THORNS && enemy != null && enemy.isAlive() && Dungeon.level.adjacent( pos, enemy.pos )){
-			enemy.damage( Random.IntRange( 1, 3 ) + tier, this );
+			enemy.damage( Random.IntRange( 1, 2 ) + tier / 2, this );
 		}
 		return damage;
 	}
@@ -230,12 +231,12 @@ public abstract class SummonMob extends Mob {
 	protected boolean act(){
 		if (alignment == Alignment.ALLY && Dungeon.hero != null && Dungeon.hero.isAlive()){
 			tick++;
-			if (trait == Trait.REGEN && tick % 2 == 0 && HP < HT) HP++;
-			if (trait == Trait.HEAL_HERO && tick % (tier >= 4 ? 5 : 6) == 0) heal( Dungeon.hero, tier >= 4 ? 2 + tier : 1 + tier / 2 );
-			if (trait == Trait.HEAL_ALL && tick % 4 == 0){
-				heal( Dungeon.hero, 3 + tier );
+			if (trait == Trait.REGEN && tick % 3 == 0 && HP < HT) HP++;
+			if (trait == Trait.HEAL_HERO && tick % (tier >= 4 ? 6 : 7) == 0) heal( Dungeon.hero, tier >= 4 ? 1 + tier : 1 + tier / 2 );
+			if (trait == Trait.HEAL_ALL && tick % 5 == 0){
+				heal( Dungeon.hero, 2 + tier );
 				for (Mob m : Dungeon.level.mobs.toArray( new Mob[0] )){
-					if (m != this && m.alignment == Alignment.ALLY && Dungeon.level.distance( pos, m.pos ) <= 3) heal( m, 2 + tier );
+					if (m != this && m.alignment == Alignment.ALLY && Dungeon.level.distance( pos, m.pos ) <= 3) heal( m, 1 + tier );
 				}
 			}
 		}

@@ -1,6 +1,6 @@
 /*
  * Mirror Pixel Dungeon (Shattered Pixel Dungeon 모드)
- * 소환사의 전용 보관함 — 소환수를 담아 두는 곳 (테이머의 테이밍 캡슐 대신)
+ * 소환사의 소환수 저장소 — 『이차원 소환서』(ContractRing) 속에 들어 있음 (가방에 따로 들고 다니지 않음, 예전 판의 '소환수 책' 아이템)
  *  - 담을 수 있는 수에 제한이 없음
  *  - 포획(쓰러진 기운에 던지기)은 없음: 소환수는 소환 주문서로만 얻음
  *  - 꺼내기·들이기·쉬기·기술·승급·강화(소환수 체력·공격력 +10%씩)는 테이밍 캡슐과 같은 틀 (TamingCapsule을 이어받음)
@@ -21,7 +21,7 @@ import java.util.ArrayList;
 public class SummonVault extends TamingCapsule {
 
 	{
-		image = ItemSpriteSheet.SUMMON_VAULT;
+		image = ItemSpriteSheet.SUMMON_TOME;
 		defaultAction = AC_PARTNERS;
 	}
 
@@ -76,8 +76,8 @@ public class SummonVault extends TamingCapsule {
 
 	//지금 영웅의 보관함 (없으면 null)
 	public static SummonVault get(){
-		if (Dungeon.hero == null || Dungeon.hero.belongings == null) return null;
-		return Dungeon.hero.belongings.getItem( SummonVault.class );
+		ContractRing r = ContractRing.held( Dungeon.hero );
+		return r == null ? null : r.vault();
 	}
 
 	//예전 판(캡슐에 소환수가 들어 있던 소환사)에서 옮겨 담음

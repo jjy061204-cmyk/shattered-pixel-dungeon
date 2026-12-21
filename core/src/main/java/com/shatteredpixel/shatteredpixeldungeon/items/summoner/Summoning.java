@@ -97,7 +97,7 @@ public class Summoning {
 			return false;
 		}
 		ContractRing ring = ContractRing.equipped( hero );
-		int stars = rollStars( ring == null ? 0 : ring.level() );
+		int stars = rollStars( ring == null ? 0 : ring.mastery() );
 		int lvl = TamerPartner.wildLevel( Math.max( 1, Math.min( 25, Dungeon.depth ) ) );
 		Mob m = TamerPartner.create( com.shatteredpixel.shatteredpixeldungeon.actors.mobs.summons.SummonMob.random( stars ), lvl, cap.newUid(), null, false, null );
 		if (m == null) return false;
@@ -117,6 +117,49 @@ public class Summoning {
 		if (ring != null) ring.onSummon( hero );
 		cap.updateQuickslot();
 		return true;
+	}
+
+	// ───────────────────────── 역소환 ─────────────────────────
+
+	//역소환할 수 있는 별 (5성 전설은 안 됨)
+	public static final int UNSUMMON_MAX = 4;
+
+	public static boolean canUnsummon( Mob m ){
+		int s = stars( m );
+		return s >= 1 && s <= UNSUMMON_MAX;
+	}
+
+	//소환수를 돌려보내고 그 별의 시공의 결정을 하나씩 얻음
+	public static void unsummon( TamingCapsule cap, Hero hero, List<Mob> ms ){
+		int[] got = new int[MAX_STARS + 1];
+		int n = 0;
+		for (Mob m : ms){
+			if (!canUnsummon( m ) || !cap.partners().contains( m )) continue;
+			int s = stars( m );
+			if (TamerPartner.activePartners().contains( m )){
+				CellEmitter.get( m.pos ).burst( Speck.factory( Speck.LIGHT ), 6 );
+				cap.stow( m );
+			}
+			cap.stored.remove( m );
+			got[s]++; n++;
+		}
+		if (n == 0) return;
+		for (int s = 1; s <= UNSUMMON_MAX; s++){
+			if (got[s] <= 0) continue;
+			TimeCrystal c = new TimeCrystal( s );
+			c.quantity( got[s] );
+			if (!c.collect( hero.belongings.backpack )) Dungeon.level.drop( c, hero.pos ).sprite.drop();
+		}
+		StringBuilder sb = new StringBuilder();
+		for (int s = 1; s <= UNSUMMON_MAX; s++){
+			if (got[s] <= 0) continue;
+			if (sb.length() > 0) sb.append( ", " );
+			sb.append( Messages.get( Summoning.class, "crystal_part", s, got[s] ) );
+		}
+		GLog.p( Messages.get( Summoning.class, "unsummoned", n, sb.toString() ) );
+		Sample.INSTANCE.play( Assets.Sounds.TELEPORT, 0.8f, 0.8f );
+		if (hero.sprite != null) hero.sprite.emitter().burst( Speck.factory( Speck.STAR ), Math.min( 12, 3 + n ) );
+		cap.updateQuickslot();
 	}
 
 	// ───────────────────────── 승급 ─────────────────────────
@@ -145,14 +188,19 @@ public class Summoning {
 		return s > 0 && s < MAX_STARS;
 	}
 
-	//별 하나 올림. mats = 재료(사라짐), energy = 쓰는 연금술 에너지
 	public static void ascend( TamingCapsule cap, Mob m, List<Mob> mats, int energy ){
+		ascend( cap, m, mats, energy, 0 );
+	}
+
+	//별 하나 올림. mats = 재료 소환수(사라짐), energy = 쓰는 연금술 에너지, crystals = 재료로 쓰는 같은 별 시공의 결정 수
+	public static void ascend( TamingCapsule cap, Mob m, List<Mob> mats, int energy, int crystals ){
 		TamerPartner.Bond b = m.buff( TamerPartner.Bond.class );
 		if (cap == null || b == null || !canAscend( m )) return;
 		if (energy > Dungeon.energy) return;
 		for (Mob o : mats){
 			if (o == m || stars( o ) != b.stars) return;
 		}
+		if (crystals > 0 && !TimeCrystal.consume( Dungeon.hero, b.stars, crystals )) return;
 		Dungeon.energy -= energy;
 		int bestLvl = b.level;
 		for (Mob o : mats){
@@ -168,7 +216,7 @@ public class Summoning {
 			b.level = Math.min( bestLvl, TamerPartner.MAX_LEVEL );
 			b.exp = 0;
 		}
-		b.tp += mats.size();
+		b.tp += mats.size() + crystals;
 		b.refreshHT();
 		m.HP = m.HT;
 		if (m.sprite != null && m.sprite.parent != null && TamerPartner.activePartners().contains( m )){

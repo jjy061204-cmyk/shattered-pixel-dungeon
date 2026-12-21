@@ -52,6 +52,35 @@ def num(v):
     if isinstance(v, float) and not v.is_integer(): return '%gf' % v
     return str(int(v))
 
+# 12-22 너프: 효과 틀마다 수치를 낮춤 (a 배율, b 배율, 재사용 대기 배율)
+NERF = {
+ 'ON_HIT': (0.8, 1, 1), 'HIT_EXTRA': (0.85, 0.75, 1), 'HIT_HEAL': (0.7, 1, 1), 'CLEAVE': (0.7, 1, 1),
+ 'DOUBLE': (0.8, 0.75, 1), 'CHAIN': (0.8, 0.75, 1), 'PULSE_DAMAGE': (1, 0.75, 1.15), 'PULSE_DEBUFF': (1, 0.8, 1.2),
+ 'DASH': (1, 0.85, 1.15), 'KNOCK': (0.75, 1, 1.15), 'BARRIER': (0.75, 1, 1.15), 'SHIELD_TAMER': (0.75, 1, 1.15),
+ 'HEAL_ALLY': (0.75, 1, 1.15), 'HEAL_SELF': (0.75, 1, 1.15), 'DMG_REDUCE': (0.7, 1, 1), 'REFLECT': (0.7, 1, 1),
+ 'THORN_AURA': (0.7, 1, 1), 'LOW_HP_DMG': (0.7, 1, 1), 'BONUS_VS': (0.7, 1, 1), 'EXECUTE': (0.85, 0.75, 1),
+ 'COUNTER': (0.8, 0.75, 1), 'AMBUSH': (0.7, 1, 1), 'KILL_HEAL': (0.7, 1, 1), 'KILL_FRENZY': (0.7, 1, 1),
+ 'MARK': (0.7, 1, 1), 'RANGED_BONUS': (0.7, 1, 1), 'SPIT': (1, 0.75, 1.15), 'STAT_HP': (0.7, 1, 1),
+ 'STAT_DMG': (0.7, 1, 1), 'FAINT_BURST': (0.75, 1, 1), 'SHED': (0.8, 0.8, 1.15),
+}
+INT_A = {'STAT_ACC', 'STAT_EVA', 'STAT_DR'}
+def nerf(tpl, a, b, cd):
+    if tpl in INT_A:
+        a = max(1, round(a * 0.7))
+    elif tpl == 'BARRAGE':
+        a = round(1 + (a - 1) * 0.7, 2); cd = round(cd * 1.15)
+    elif tpl == 'REGEN':
+        a = max(2, round(a * 1.35))
+    elif tpl in NERF:
+        fa, fb, fc = NERF[tpl]
+        a = round(a * fa, 3) if isinstance(a, float) or fa != 1 else a
+        if tpl in ('PULSE_DEBUFF',): b = max(1, round(b * fb)) if b else b
+        else: b = round(b * fb, 3) if fb != 1 else b
+        cd = round(cd * fc)
+    if isinstance(a, float): a = round(a, 2)
+    if isinstance(b, float): b = round(b, 2)
+    return a, b, cd
+
 def build():
     icons, java, names_ko, names_en = [], [], {}, {}
     idx = BASE
@@ -59,12 +88,14 @@ def build():
     for sp, kind, ss in SUMMONS:
         for (enum, tpl, a, b, cd, buff, glyph, color, ko, en) in ss:
             assert buff is None or buff in BUF, buff
+            a, b, cd = nerf(tpl, a, b, cd)
             java.append("\t\t%s( Tpl.%s, %s, %s, %d, %s, %d, 0x%06X )," % (enum, tpl, num(a), num(b), cd,
                         (buff + '.class') if buff else 'null', idx, color))
             icons.append((glyph, color, False)); names_ko[enum] = ko; names_en[enum] = en; idx += 1
     java.append("\t\t// ── 소환수 계통 공용 기술 (수수한 능력 상승)")
     for kind, ss in SHARED.items():
         for (enum, lv, cost, tpl, a, b, ko, en, glyph, color) in ss:
+            a, b, _ = nerf(tpl, a, b, 0)
             java.append("\t\t%s( Tpl.%s, %s, %s, %d, %d, %d, 0x%06X, true )," % (enum, tpl, num(a), num(b), lv, cost, idx, color))
             icons.append((glyph, color, True)); names_ko[enum] = ko; names_en[enum] = en; idx += 1
     species = ["\t\t// 소환사의 소환수 (종마다 고유 기술 5개)"]

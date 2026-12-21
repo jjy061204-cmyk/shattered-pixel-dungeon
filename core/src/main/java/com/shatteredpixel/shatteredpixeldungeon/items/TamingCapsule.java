@@ -64,6 +64,9 @@ public class TamingCapsule extends Item {
 
 	public static TamingCapsule get(){
 		if (Dungeon.hero == null || Dungeon.hero.belongings == null) return null;
+		//소환사: 『이차원 소환서』 속의 저장소
+		com.shatteredpixel.shatteredpixeldungeon.items.summoner.ContractRing tome = Dungeon.hero.belongings.getItem( com.shatteredpixel.shatteredpixeldungeon.items.summoner.ContractRing.class );
+		if (tome != null) return tome.vault();
 		return Dungeon.hero.belongings.getItem( TamingCapsule.class );
 	}
 

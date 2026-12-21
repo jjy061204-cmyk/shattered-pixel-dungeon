@@ -18,6 +18,33 @@ def write_java():
         if n != 1: print('WARN java size', name, n)
     open(JAVA, 'w').write(s)
 
+# 12-22 2판: 재질 결 (px3 'fur'·'scale'·'stone'·'cloth'·'leaf'·'metal') — 종: {글자: 결}
+TEXTURES = {
+ 'goblin': {'V': 'cloth'}, 'earth_wisp': {'R': 'stone', 'r': 'stone'}, 'mud_golem': {'M': 'stone'},
+ 'horn_rabbit': {'H': 'fur', 'B': 'fur'}, 'mushling': {'S': 'cloth'},
+ 'stone_golem': {'S': 'stone', 'H': 'stone', 'a': 'stone', 'b': 'stone'}, 'kobold': {'R': 'scale', 'V': 'cloth'},
+ 'goblin_shaman': {'R': 'cloth', 'T': 'cloth'}, 'gray_wolf': {'B': 'fur', 'F': 'fur'},
+ 'spike_turtle': {'S': 'scale', 'U': 'scale'}, 'sapling': {'L': 'leaf', 'l': 'leaf', 'T': 'stone'},
+ 'frog_knight': {'B': 'metal', 'G': 'scale'}, 'cockatrice': {'B': 'fur', 'H': 'fur'},
+ 'lizardman': {'H': 'scale', 'V': 'cloth'}, 'rock_golem': {'R': 'stone', 'H': 'stone', 'a': 'stone', 'b': 'stone'},
+ 'magitech': {'Y': 'metal'}, 'elf_archer': {'C': 'cloth'}, 'orc_warrior': {'A': 'cloth'},
+ 'centaur': {'D': 'fur', 'C': 'cloth'}, 'salamander': {'R': 'scale'}, 'dark_elf': {'Q': 'cloth', 'C': 'cloth'},
+ 'monolith_golem': {'S': 'stone', 'H': 'stone', 'a': 'stone', 'b': 'stone'}, 'minotaur': {'B': 'fur', 'M': 'fur'},
+ 'harpy': {'O': 'fur', 'T': 'fur'}, 'siren': {'D': 'cloth'}, 'mermaid': {'T': 'scale'},
+ 'griffin': {'B': 'fur', 'W': 'fur'}, 'unicorn': {'B': 'fur', 'H': 'fur'}, 'dullahan': {'A': 'metal', 'C': 'cloth'},
+}
+
+def textured(name, s):
+    tx = TEXTURES.get(name)
+    if not tx: return s
+    s = dict(s); m = dict(s['mat'])
+    for k, f in tx.items():
+        if k in m:
+            v = m[k]
+            m[k] = (v[0], ((v[1] if len(v) > 1 else '') + ' ' + f).strip()) + tuple(v[2:])
+    s['mat'] = m
+    return s
+
 def all_specs(only=None):
     specs = []
     for mod in TIERS:
@@ -25,7 +52,7 @@ def all_specs(only=None):
         try: m = __import__(mod)
         except ImportError as e:
             print('skip', mod, e); continue
-        specs += [(mod, k, v) for k, v in m.SPECS.items()]
+        specs += [(mod, k, textured(k, v)) for k, v in m.SPECS.items()]
     return specs
 
 def check(name, s):
@@ -76,8 +103,8 @@ def roster(path, k=5):
     for mod in TIERS:
         m = __import__(mod)
         r = []
-        for v in m.SPECS.values():
-            b = px3.build(v); fw, fh = b.info['frame']; r.append(b.crop((0, 0, fw, fh)))
+        for nm, v in m.SPECS.items():
+            b = px3.build(textured(nm, v)); fw, fh = b.info['frame']; r.append(b.crop((0, 0, fw, fh)))
         rows.append(r)
     import legends
     rows.append([sh.crop((0, 0, legends.W, legends.H)) for sh in legends.main(write=False)])

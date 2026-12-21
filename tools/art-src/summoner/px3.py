@@ -31,6 +31,29 @@ def ramp(base, shine=False, cool=0.62, warm=0.13):
         out.append((round(rr * 255), round(gg * 255), round(bb * 255)))
     return out
 
+def ramp8(base, shine=False, cool=0.64, warm=0.12):
+    """8단 (12-22 2판): 0 가장 짙음 … 4 바탕 … 7 반짝임 — 비슷한 색조를 여럿 써서 명암을 곱게"""
+    r, g, b = [v / 255 for v in base[:3]]
+    h, l, s = colorsys.rgb_to_hls(r, g, b)
+    steps = ((-0.36, 0.075, 0.07), (-0.28, 0.06, 0.06), (-0.19, 0.04, 0.04), (-0.095, 0.02, 0.02), (0.0, 0.0, 0.0),
+             (0.07, -0.015, -0.01), (0.14, -0.03, -0.04), (0.25 if shine else 0.2, -0.045, -0.09))
+    out = []
+    for dl, dh, ds in steps:
+        tgt = cool if dh > 0 else warm
+        d = ((tgt - h + 0.5) % 1.0) - 0.5
+        lim = abs(dh) * (0.45 if 0.07 < h < 0.22 else 1.0)   # 노랑·주황은 그늘에서 붉게 타지 않게 조금만
+        hh = (h + max(-lim, min(lim, d)) * (1 if s > 0.08 else 0)) % 1.0
+        ll = max(0.03, min(0.97, l * (1 + dl * 1.5) if dl < 0 else l + dl * (1 - l) * 1.6))
+        # 채도가 높은 빛깔은 그늘에서 채도를 낮춤 (진흙빛·빨강으로 뭉개지지 않게)
+        ss = s + ds if (s < 0.6 or dl >= 0) else s + dl * 0.9
+        ss = max(0.0, min(1.0, ss))
+        rr, gg, bb = colorsys.hls_to_rgb(hh, ll, ss)
+        out.append((round(rr * 255), round(gg * 255), round(bb * 255)))
+    return out
+
+def _hash(x, y):
+    return ((x * 73856093) ^ (y * 19349663) ^ 0x5bd1e995) & 0xffff
+
 def parse(rows, dx=0, dy=0):
     c = {}
     for y, r in enumerate(rows):
@@ -126,7 +149,8 @@ def shade(c, spec):
     """칸마다 (재질, 단계) → 색. 반환 dict (x,y)->rgba"""
     mats = spec['mat']          # 글자 -> (색, 'shine'|'' , 선택: 밝기 치우침)
     fix = spec.get('fix', {})   # 글자 -> 색(rgba 가능)
-    ramps = {k: ramp(v[0], 'shine' in (v[1] if len(v) > 1 else '')) for k, v in mats.items()}
+    hq = spec.get('hq', True)
+    ramps = {k: (ramp8 if hq else ramp)(v[0], 'shine' in (v[1] if len(v) > 1 else '')) for k, v in mats.items()}
     for k, v in spec.get('ramps', {}).items(): ramps[k] = v
     ys = [y for (_, y) in c] or [0]
     y0, y1 = min(ys), max(ys)
@@ -173,12 +197,60 @@ def shade(c, spec):
             if not small and above is not None and above != ch and above in mats and above not in spec.get('noao', ''):
                 b -= 0.24
             b += bias
-            t = 3 + b * 4.2
-            hi = 5 if 'shine' in flags else 4
-            lo = 1 if 'soft' in flags else 0
-            if 'face' in flags: lo, t = 2, t + 0.6
-            t = int(round(max(lo, min(hi, t))))
-            col[p] = ramps[ch][t] + (255,)
+            if not hq:
+                t = 3 + b * 4.2
+                hi = 5 if 'shine' in flags else 4
+                lo = 1 if 'soft' in flags else 0
+                if 'face' in flags: lo, t = 2, t + 0.6
+                t = int(round(max(lo, min(hi, t))))
+                col[p] = ramps[ch][t] + (255,)
+                continue
+            big = len(reg) >= 10
+            hsh = _hash(x, y)
+            # 재질 결 (털·비늘·돌·천·잎·쇠)
+            if big and not small:
+                inner = all((x + d[0], y + d[1]) in rs for d in ((1, 0), (-1, 0), (0, 1), (0, -1)))
+                if 'fur' in flags and inner:
+                    if (x * 3 + y * 5) % 7 in (0, 3): b -= 0.2
+                    elif (x + 2 * y) % 5 == 0: b += 0.14
+                if 'scale' in flags and inner and (x + 2 * (y % 2)) % 4 == 0: b -= 0.17
+                if 'stone' in flags:
+                    if hsh % 7 == 0: b -= 0.26
+                    elif hsh % 7 == 1: b += 0.18
+                if 'cloth' in flags and inner and x % 4 == 1: b -= 0.11
+                if 'leaf' in flags:
+                    if hsh % 5 == 0: b += 0.17
+                    elif hsh % 5 == 1: b -= 0.17
+                if 'metal' in flags: b *= 1.3
+            # 뒤쪽 테두리 빛 (오른쪽 가장자리, 아주 옅게)
+            if big and (x + 1, y) not in c and (x, y - 1) in rs: b += 0.1
+            # 윗가장자리 빛 (하늘을 향한 칸)
+            if big and (x, y - 1) not in c: b += 0.14
+            # 안쪽 경계선: 아래·오른쪽이 다른 재질이면 한 단 짙게 (부위가 또렷하게)
+            if not small:
+                for d in ((0, 1), (1, 0)):
+                    nb = c.get((x + d[0], y + d[1]))
+                    if nb is not None and nb != ch and nb in mats:
+                        b -= 0.18; break
+            tf = 4 + b * 5.2
+            hi = 7 if 'shine' in flags else 6
+            lo = 2 if 'light' in flags else 1 if 'soft' in flags else 0
+            if 'face' in flags: lo, tf = 3, tf + 0.7
+            tf = max(lo, min(hi, tf))
+            fl = math.floor(tf); fr = tf - fl
+            # 단계 경계는 바둑판 무늬로 섞음 (넓은 덩어리만)
+            if big and 'face' not in flags and 0.36 < fr < 0.64:
+                t = fl + ((x + y) & 1)
+            else:
+                t = int(round(tf))
+            t = int(max(lo, min(hi, t)))
+            v = ramps[ch][t]
+            # 위는 살짝 따뜻하게, 아래는 살짝 차갑게 (비슷한 색조를 여럿)
+            if y1 > y0:
+                k = (y - y0) / (y1 - y0)
+                if k < 0.35: v = _mix( v, (255, 236, 196), 0.06 * (0.35 - k) / 0.35 )
+                elif k > 0.7: v = _mix( v, (52, 56, 112), 0.08 * (k - 0.7) / 0.3 )
+            col[p] = v + (255,)
     for p, ch in c.items():
         if p in col: continue
         if ch == 'K': col[p] = INK + (255,)

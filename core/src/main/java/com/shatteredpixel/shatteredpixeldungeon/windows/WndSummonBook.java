@@ -113,6 +113,20 @@ public class WndSummonBook extends Window {
 			y = empty.bottom() + 3;
 		}
 
+		//4성 이하 소환수 한꺼번에 역소환 (나와 있는 소환수는 빼고)
+		com.shatteredpixel.shatteredpixeldungeon.ui.RedButton bulk = new com.shatteredpixel.shatteredpixeldungeon.ui.RedButton(
+				Messages.get( WndSummonBook.class, "unsummon" ), 7 ){
+			@Override
+			protected void onClick(){
+				bulkUnsummon();
+			}
+		};
+		bulk.textColor( 0xA0C8FF );
+		bulk.setRect( 0, y, W, 16 );
+		bulk.enable( !cap.stored.isEmpty() );
+		add( bulk );
+		y += 18;
+
 		//쪽 넘기기
 		IconButton prev = new IconButton( Icons.LEFTARROW.get() ){
 			@Override
@@ -140,6 +154,46 @@ public class WndSummonBook extends Window {
 		y += 16;
 
 		resize( W, (int) y + 1 );
+	}
+
+	private ArrayList<Mob> upTo( int stars ){
+		ArrayList<Mob> out = new ArrayList<>();
+		for (Mob m : cap.stored){
+			int s = com.shatteredpixel.shatteredpixeldungeon.items.summoner.Summoning.stars( m );
+			if (s >= 1 && s <= stars && com.shatteredpixel.shatteredpixeldungeon.items.summoner.Summoning.canUnsummon( m )) out.add( m );
+		}
+		return out;
+	}
+
+	private void bulkUnsummon(){
+		final int max = com.shatteredpixel.shatteredpixeldungeon.items.summoner.Summoning.UNSUMMON_MAX;
+		String[] opts = new String[max + 1];
+		for (int s = 1; s <= max; s++) opts[s - 1] = Messages.get( WndSummonBook.class, "upto", s, upTo( s ).size() );
+		opts[max] = Messages.get( WndTamer.class, "release_no" );
+		GameScene.show( new WndOptions( Messages.get( WndSummonBook.class, "unsummon" ),
+				Messages.get( WndSummonBook.class, "unsummon_desc" ), opts ){
+			@Override
+			protected boolean enabled( int i ){
+				return i >= max || !upTo( i + 1 ).isEmpty();
+			}
+			@Override
+			protected void onSelect( final int i ){
+				if (i < 0 || i >= max) return;
+				final ArrayList<Mob> list = upTo( i + 1 );
+				GameScene.show( new WndOptions( Messages.get( WndSummonBook.class, "unsummon" ),
+						Messages.get( WndSummonBook.class, "unsummon_confirm", i + 1, list.size() ),
+						Messages.get( WndTamer.class, "unsummon_yes" ), Messages.get( WndTamer.class, "release_no" ) ){
+					@Override
+					protected void onSelect( int j ){
+						if (j == 0){
+							WndSummonBook.this.hide();
+							com.shatteredpixel.shatteredpixeldungeon.items.summoner.Summoning.unsummon( cap, com.shatteredpixel.shatteredpixeldungeon.Dungeon.hero, list );
+							GameScene.show( new WndSummonBook( cap ) );
+						}
+					}
+				} );
+			}
+		} );
 	}
 
 	private void turn( int d ){
