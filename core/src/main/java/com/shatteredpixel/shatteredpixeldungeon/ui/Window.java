@@ -264,11 +264,29 @@ public class Window extends Group implements Signal.Listener<KeyEvent> {
 			if (g instanceof StyledButton) ((StyledButton) g).masterSilk();
 			if (g instanceof Group) silkButtons( (Group) g );
 		}
+		if (summonStyled){
+			if (g instanceof StyledButton) ((StyledButton) g).summonStyle();
+			if (g instanceof Group) summonButtons( (Group) g );
+		}
 		return r;
+	}
+
+	//모드: 소환사 창(SummonPane.windowChrome) 안의 붉은 단추를 남빛으로
+	private boolean summonStyled = false;
+	private static void summonButtons( Group g ){
+		for (int i = 0; i < g.length; i++){
+			com.watabou.noosa.Gizmo m = g.member( i );
+			if (m instanceof StyledButton) ((StyledButton) m).summonStyle();
+			if (m instanceof Group) summonButtons( (Group) m );
+		}
 	}
 
 	@Override
 	public synchronized void update() {
+		if (!summonStyled && chrome instanceof SummonPane.Frame){
+			summonStyled = true;
+			summonButtons( this );
+		}
 		if (silk != null && !silkStyled){
 			silkStyled = true;
 			silkButtons( this );

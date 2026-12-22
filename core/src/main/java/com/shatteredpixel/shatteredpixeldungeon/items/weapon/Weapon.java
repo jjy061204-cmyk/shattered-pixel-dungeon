@@ -385,6 +385,7 @@ abstract public class Weapon extends KindOfWeapon {
 
 	//무기 설명에 붙는 테이머 안내
 	public static String tamerNote(){
+		if (com.shatteredpixel.shatteredpixeldungeon.AnotherMode.isSummoner( Dungeon.hero )) return " " + Messages.get(Weapon.class, "summoner_penalty", TAMER_STR_PENALTY);
 		return tamerPenalty() > 0 ? " " + Messages.get(Weapon.class, "tamer_penalty", TAMER_STR_PENALTY) : "";
 	}
 

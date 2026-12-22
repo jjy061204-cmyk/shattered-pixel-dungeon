@@ -91,6 +91,44 @@ public class Summoning {
 	}
 
 	//소환 주문서를 읽음: 새 소환수가 캡슐에 들어감. 실패하면 false (주문서를 쓰지 않음)
+	private static boolean quiet = false;
+	private static int lastStars = 0;
+
+	private static void effects( Hero hero, int stars ){
+		hero.sprite.operate( hero.pos );
+		CellEmitter.get( hero.pos ).burst( Speck.factory( Speck.LIGHT ), 6 + 2 * stars );
+		CellEmitter.center( hero.pos ).burst( Speck.factory( Speck.STAR ), 3 + 2 * stars );
+		Sample.INSTANCE.play( Assets.Sounds.READ );
+		Sample.INSTANCE.play( stars >= 4 ? Assets.Sounds.LEVELUP : Assets.Sounds.CHARMS, 1f, 0.9f + 0.1f * stars );
+	}
+
+	//주문서 n장을 한꺼번에: 실제로 소환한 수를 돌려줌. 결과는 별마다 모아 한 줄로
+	public static int summonMany( Hero hero, int n ){
+		int[] got = new int[MAX_STARS + 1];
+		int done = 0, best = 0;
+		quiet = true;
+		try {
+			for (int i = 0; i < n; i++){
+				if (!summon( hero )) break;
+				got[lastStars]++;
+				best = Math.max( best, lastStars );
+				done++;
+			}
+		} finally {
+			quiet = false;
+		}
+		if (done == 0) return 0;
+		effects( hero, best );
+		StringBuilder sb = new StringBuilder();
+		for (int s = MAX_STARS; s >= 1; s--){
+			if (got[s] <= 0) continue;
+			if (sb.length() > 0) sb.append( " · " );
+			sb.append( Messages.get( Summoning.class, "many_part", s, got[s] ) );
+		}
+		GLog.p( Messages.get( Summoning.class, "many", done, sb.toString() ) );
+		return done;
+	}
+
 	public static boolean summon( Hero hero ){
 		TamingCapsule cap = TamingCapsule.get();
 		if (cap == null){
@@ -129,13 +167,15 @@ public class Summoning {
 		m.HP = m.HT;
 		cap.stored.add( m );
 
-		hero.sprite.operate( hero.pos );
-		CellEmitter.get( hero.pos ).burst( Speck.factory( Speck.LIGHT ), 6 + 2 * stars );
-		CellEmitter.center( hero.pos ).burst( Speck.factory( Speck.STAR ), 3 + 2 * stars );
-		Sample.INSTANCE.play( Assets.Sounds.READ );
-		Sample.INSTANCE.play( stars >= 4 ? Assets.Sounds.LEVELUP : Assets.Sounds.CHARMS, 1f, 0.9f + 0.1f * stars );
+		lastStars = stars;
 		String line = Messages.get( Summoning.class, "summoned", stars, m.name(), b.level );
-		if (stars >= 4) GLog.h( line ); else GLog.p( line );
+		if (quiet){
+			//여러 장을 한꺼번에: 5성만 따로 알리고 나머지는 summonMany가 모아서 알림
+			if (stars >= MAX_STARS) GLog.h( line );
+		} else {
+			effects( hero, stars );
+			if (stars >= 4) GLog.h( line ); else GLog.p( line );
+		}
 		if (ring != null) ring.onSummon( hero );
 		cap.updateQuickslot();
 		return true;
@@ -171,9 +211,7 @@ public class Summoning {
 		if (n == 0) return;
 		for (int s = 1; s <= UNSUMMON_MAX; s++){
 			if (got[s] <= 0) continue;
-			TimeCrystal c = new TimeCrystal( s );
-			c.quantity( got[s] );
-			if (!c.collect( hero.belongings.backpack )) Dungeon.level.drop( c, hero.pos ).sprite.drop();
+			TimeCrystal.give( hero, s, got[s] );
 		}
 		StringBuilder sb = new StringBuilder();
 		for (int s = 1; s <= UNSUMMON_MAX; s++){

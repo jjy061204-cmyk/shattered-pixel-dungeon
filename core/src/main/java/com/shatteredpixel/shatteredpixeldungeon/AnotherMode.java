@@ -105,6 +105,9 @@ public class AnotherMode {
 	}
 
 	//어나더 테이머 '소환사'
+	//소환사: 받는 모든 피해 +15% (Hero.damage)
+	public static final float SUMMONER_FRAIL = 0.15f;
+
 	public static boolean isSummoner( Hero hero ){
 		return hero != null && hero.another && hero.heroClass == HeroClass.TAMER;
 	}
@@ -218,6 +221,8 @@ public class AnotherMode {
 			}
 		}
 		boolean hadBag = hero.belongings.getItem( com.shatteredpixel.shatteredpixeldungeon.items.ExplorerToolbag.class ) != null;
+		//12-22 밤: 가방의 시공의 결정은 소환서 안으로
+		if (ring != null) ring.absorbCrystals( hero );
 		if (olds.isEmpty() && !hadBag && ring != null) return;
 		stripTamerKit( hero );
 		if (ring == null){

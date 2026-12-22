@@ -1,6 +1,7 @@
 /*
  * Mirror Pixel Dungeon (Shattered Pixel Dungeon 모드)
  * 시공의 결정: 소환수를 역소환하면 그 별의 결정 하나가 남음 (1~4성)
+ *  - 소환서(SummonTome.crystals) 속에 보관됨 — 가방 칸을 쓰지 않음 (12-22 밤). 이 아이템은 소환서가 없을 때·바닥에 떨어진 것만
  *  - 소환수 승급의 재료로 같은 별 소환수 대신 쓸 수 있음 (WndTamer.ascendMenu)
  *  - 같은 별끼리 합쳐 한 단계 높은 결정으로 (1·2성은 2개, 3성은 3개 → 최대 4성)
  */
@@ -65,66 +66,56 @@ public class TimeCrystal extends Item {
 		return actions;
 	}
 
+	//주우면 가방이 아니라 『이차원 소환서』 속에 담김
+	@Override
+	public boolean doPickUp( Hero hero, int pos ){
+		SummonTome t = SummonTome.held( hero );
+		if (t == null) return super.doPickUp( hero, pos );
+		t.addCrystals( stars, quantity() );
+		com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene.pickUp( this, pos );
+		Sample.INSTANCE.play( Assets.Sounds.ITEM );
+		hero.spendAndNext( pickupDelay() );
+		return true;
+	}
+
+	//얻은 결정을 넣음: 소환서가 있으면 그 속에, 없으면 가방에
+	public static void give( Hero hero, int stars, int n ){
+		if (n <= 0) return;
+		SummonTome t = SummonTome.held( hero );
+		if (t != null){ t.addCrystals( stars, n ); return; }
+		TimeCrystal c = new TimeCrystal( stars );
+		c.quantity( n );
+		if (!c.collect( hero.belongings.backpack )) Dungeon.level.drop( c, hero.pos ).sprite.drop();
+	}
+
 	@Override
 	public void execute( Hero hero, String action ){
 		super.execute( hero, action );
 		if (action.equals( AC_MERGE )){
-			int need = mergeCost( stars );
 			if (stars >= MAX_STARS) return;
-			if (quantity() < need){
-				GLog.w( Messages.get( this, "merge_need", need, stars ) );
+			SummonTome t = SummonTome.held( hero );
+			if (t != null) t.absorbCrystals( hero );
+			if (count( hero, stars ) < mergeCost( stars )){
+				GLog.w( Messages.get( this, "merge_need", mergeCost( stars ), stars ) );
 				return;
 			}
-			//두 번 이상 합칠 수 있으면 막대로 몇 번 합칠지 고름
-			if (quantity() >= 2 * need || canCascade( hero )){
-				com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene.show( new com.shatteredpixel.shatteredpixeldungeon.windows.WndCrystalMerge( this ) );
-			} else {
-				merge( hero, 1, false );
-			}
+			com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene.show( new com.shatteredpixel.shatteredpixeldungeon.windows.WndCrystalMerge( stars, null ) );
 		}
 	}
 
-	//위 단계로 이어서 합칠 수 있는지 (한 번 합친 뒤 위 별 결정이 합칠 만큼 모이는지)
-	private boolean canCascade( Hero hero ){
-		if (stars + 1 >= MAX_STARS) return false;
-		TimeCrystal up = find( hero, stars + 1 );
-		int have = (up == null ? 0 : up.quantity()) + quantity() / mergeCost( stars );
-		return have >= mergeCost( stars + 1 );
-	}
-
-	public static TimeCrystal find( Hero hero, int stars ){
-		for (Item it : hero.belongings.backpack){
-			if (it instanceof TimeCrystal && ((TimeCrystal) it).stars == stars) return (TimeCrystal) it;
-		}
-		return null;
-	}
-
-	//times번 합침. cascade면 만든 결정을 위 별까지 모두 이어서 합침. 모두 1턴
-	public void merge( Hero hero, int times, boolean cascade ){
-		int need = mergeCost( stars );
-		times = Math.max( 0, Math.min( times, quantity() / need ) );
-		if (times <= 0 || stars >= MAX_STARS) return;
-		int used = times * need;
-		if (quantity() == used) detachAll( hero.belongings.backpack ); else quantity( quantity() - used );
-		TimeCrystal up = new TimeCrystal( stars + 1 );
-		up.quantity( times );
-		if (!up.collect( hero.belongings.backpack )) Dungeon.level.drop( up, hero.pos ).sprite.drop();
-		GLog.p( Messages.get( this, "merged_n", used, stars, times, stars + 1 ) );
-		int top = stars + 1;
-		if (cascade){
-			for (int s = stars + 1; s < MAX_STARS; s++){
-				TimeCrystal c = find( hero, s );
-				if (c == null) break;
-				int n = c.quantity() / mergeCost( s );
-				if (n <= 0) break;
-				int u = n * mergeCost( s );
-				if (c.quantity() == u) c.detachAll( hero.belongings.backpack ); else c.quantity( c.quantity() - u );
-				TimeCrystal nx = new TimeCrystal( s + 1 );
-				nx.quantity( n );
-				if (!nx.collect( hero.belongings.backpack )) Dungeon.level.drop( nx, hero.pos ).sprite.drop();
-				GLog.p( Messages.get( this, "merged_n", u, s, n, s + 1 ) );
-				top = s + 1;
-			}
+	//stars성 결정을 times번 합침. cascade면 만든 결정을 위 별까지 모두 이어서 합침. 모두 1턴
+	public static void merge( Hero hero, int stars, int times, boolean cascade ){
+		if (stars < 1 || stars >= MAX_STARS || !hero.ready || !hero.isAlive()) return;
+		times = Math.min( times, count( hero, stars ) / mergeCost( stars ) );
+		if (times <= 0) return;
+		int top = stars;
+		for (int s = stars; s < MAX_STARS; s++){
+			int n = s == stars ? times : count( hero, s ) / mergeCost( s );
+			if (n <= 0 || !consume( hero, s, n * mergeCost( s ) )) break;
+			give( hero, s + 1, n );
+			GLog.p( Messages.get( TimeCrystal.class, "merged_n", n * mergeCost( s ), s, n, s + 1 ) );
+			top = s + 1;
+			if (!cascade) break;
 		}
 		Sample.INSTANCE.play( Assets.Sounds.CHARMS, 1f, 0.9f + 0.1f * top );
 		if (hero.sprite != null){
@@ -147,18 +138,25 @@ public class TimeCrystal extends Item {
 		return d;
 	}
 
-	//가방에서 n성 결정 몇 개인지
+	//소환서 속(과 가방에 남은) n성 결정 몇 개인지
 	public static int count( Hero hero, int stars ){
-		int n = 0;
+		SummonTome t = SummonTome.held( hero );
+		int n = t == null ? 0 : t.crystals( stars );
 		for (Item it : hero.belongings.backpack){
 			if (it instanceof TimeCrystal && ((TimeCrystal) it).stars == stars) n += it.quantity();
 		}
 		return n;
 	}
 
-	//가방에서 n성 결정을 k개 씀
+	//n성 결정을 k개 씀 (소환서 속 것부터)
 	public static boolean consume( Hero hero, int stars, int k ){
 		if (count( hero, stars ) < k) return false;
+		SummonTome t = SummonTome.held( hero );
+		if (t != null){
+			int take = Math.min( k, t.crystals( stars ) );
+			t.addCrystals( stars, -take );
+			k -= take;
+		}
 		ArrayList<Item> all = new ArrayList<>();
 		for (Item it : hero.belongings.backpack) all.add( it );
 		for (Item it : all){

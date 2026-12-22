@@ -73,6 +73,34 @@ public class SummonTome extends MeleeWeapon {
 	private final HashSet<String> legends = new HashSet<>();
 	public int skillCd = 0, ultCd = 0;
 
+	//시공의 결정 보관함 (1~4성, 칸 0은 안 씀)
+	private final int[] crystals = new int[TimeCrystal.MAX_STARS + 1];
+
+	public int crystals( int stars ){
+		return stars < 1 || stars > TimeCrystal.MAX_STARS ? 0 : crystals[stars];
+	}
+	public void addCrystals( int stars, int n ){
+		if (stars < 1 || stars > TimeCrystal.MAX_STARS) return;
+		crystals[stars] = Math.max( 0, crystals[stars] + n );
+	}
+	//가방에 있는 결정을 모두 책 속으로
+	public void absorbCrystals( Hero hero ){
+		if (hero == null) return;
+		ArrayList<TimeCrystal> all = new ArrayList<>();
+		for (Item it : hero.belongings.backpack) if (it instanceof TimeCrystal) all.add( (TimeCrystal) it );
+		for (TimeCrystal c : all){
+			addCrystals( c.stars, c.quantity() );
+			c.detachAll( hero.belongings.backpack );
+			Dungeon.quickslot.clearItem( c );
+		}
+	}
+
+	//소환사는 다른 무기를 쓸 때만 힘이 2 더 필요함 — 소환서는 예외
+	@Override
+	public int STRReq( int lvl ){
+		return super.STRReq( lvl ) - tamerPenalty();
+	}
+
 	public SummonVault vault(){
 		if (vault == null) vault = new SummonVault();
 		return vault;
@@ -361,7 +389,7 @@ public class SummonTome extends MeleeWeapon {
 	}
 
 	private static final String VAULT = "vault", MASTERY = "mastery", MASTERY_EXP = "mastery_exp", LEGENDS = "legends",
-			CONTRACTS = "contracts", SKILL_CD_K = "skill_cd", ULT_CD_K = "ult_cd";
+			CONTRACTS = "contracts", SKILL_CD_K = "skill_cd", ULT_CD_K = "ult_cd", CRYSTALS = "crystals";
 
 	@Override
 	public void storeInBundle( Bundle bundle ){
@@ -372,6 +400,7 @@ public class SummonTome extends MeleeWeapon {
 		bundle.put( CONTRACTS, contracts );
 		bundle.put( SKILL_CD_K, skillCd );
 		bundle.put( ULT_CD_K, ultCd );
+		bundle.put( CRYSTALS, crystals );
 		bundle.put( LEGENDS, legends.toArray( new String[0] ) );
 	}
 
@@ -385,6 +414,10 @@ public class SummonTome extends MeleeWeapon {
 		contracts = bundle.getInt( CONTRACTS );
 		skillCd = bundle.getInt( SKILL_CD_K );
 		ultCd = bundle.getInt( ULT_CD_K );
+		if (bundle.contains( CRYSTALS )){
+			int[] c = bundle.getIntArray( CRYSTALS );
+			for (int i = 0; i < crystals.length && i < c.length; i++) crystals[i] = c[i];
+		}
 		legends.clear();
 		if (bundle.contains( LEGENDS )) for (String n : bundle.getStringArray( LEGENDS )) legends.add( n );
 		vault().level( level() );

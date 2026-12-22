@@ -66,7 +66,7 @@ public class WndTamer extends Window {
 	public static CharSprite portrait( Mob m, float box ){
 		CharSprite s = m.sprite();
 		s.idle();
-		float k = Math.min( box / s.width, box / s.height );
+		float k = com.shatteredpixel.shatteredpixeldungeon.sprites.SummonSprite.fit( s, box );
 		k = k >= 1 ? (float) Math.floor( k ) : k;
 		s.scale.set( k );
 		return s;

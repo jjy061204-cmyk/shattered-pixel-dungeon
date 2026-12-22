@@ -23,8 +23,7 @@ import java.util.ArrayList;
 public class SummonScroll extends Item {
 
 	public static final String AC_READ = "READ";
-	public static final String AC_READ10 = "READ10";   //한 번에 최대 10장 연속
-	public static final int MULTI = 10;
+	public static final String AC_READ_N = "READ_N";   //원하는 장수만큼 한꺼번에 (WndSummonCount)
 
 	{
 		image = ItemSpriteSheet.SUMMON_SCROLL;
@@ -37,14 +36,8 @@ public class SummonScroll extends Item {
 	public ArrayList<String> actions( Hero hero ){
 		ArrayList<String> actions = super.actions( hero );
 		actions.add( AC_READ );
-		if (quantity() >= 2) actions.add( AC_READ10 );
+		if (quantity() >= 2) actions.add( AC_READ_N );
 		return actions;
-	}
-
-	@Override
-	public String actionName( String action, Hero hero ){
-		if (action.equals( AC_READ10 )) return Messages.get( this, "ac_read10", Math.min( MULTI, quantity() ) );
-		return super.actionName( action, hero );
 	}
 
 	@Override
@@ -59,22 +52,27 @@ public class SummonScroll extends Item {
 				detach( hero.belongings.backpack );
 				hero.spendAndNext( 1f );
 			}
-		} else if (action.equals( AC_READ10 )){
+		} else if (action.equals( AC_READ_N )){
 			if (hero.buff( Blindness.class ) != null){
 				GLog.w( Messages.get( this, "blinded" ) );
 				return;
 			}
-			int n = Math.min( MULTI, quantity() ), done = 0;
-			for (int i = 0; i < n; i++){
-				if (!Summoning.summon( hero )) break;
-				detach( hero.belongings.backpack );
-				done++;
-			}
-			if (done > 0){
-				GLog.p( Messages.get( this, "read_many", done ) );
-				hero.spendAndNext( 1f );
-			}
+			com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene.show( new com.shatteredpixel.shatteredpixeldungeon.windows.WndSummonCount( this, null ) );
 		}
+	}
+
+	//n장을 한꺼번에 읽음 (1턴)
+	public void readMany( Hero hero, int n ){
+		if (!hero.ready || !hero.isAlive()) return;
+		if (hero.buff( Blindness.class ) != null){
+			GLog.w( Messages.get( this, "blinded" ) );
+			return;
+		}
+		int done = Summoning.summonMany( hero, Math.max( 1, Math.min( n, quantity() ) ) );
+		if (done <= 0) return;
+		if (done >= quantity()) detachAll( hero.belongings.backpack ); else quantity( quantity() - done );
+		updateQuickslot();
+		hero.spendAndNext( 1f );
 	}
 
 	@Override

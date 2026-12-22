@@ -4,6 +4,7 @@
 #  (48,0) 8x8  '배울 기술 있음' 배지 (책장 + 빛)
 #  (56,0) 8x8  소환서 머리 아이콘 (표시줄 첫 줄)
 #  (48,8) 5x5  별 (표시줄 별 수)
+#  (0,16) 8x8  남빛 단추 나인패치 (여백 3) — Chrome.Type.SUMMON_BUTTON, 소환사 창의 붉은 단추 대신
 import os, sys
 import numpy as np
 from PIL import Image
@@ -36,6 +37,19 @@ def window_patch():
     o = lu.frame((BAND, ACC, BG, 'star', STAR))
     return o
 
+def button_patch():
+    o = np.zeros((8, 8, 4), np.uint8); o[..., 3] = 255
+    B = (62, 60, 134)
+    for y in range(8):
+        for x in range(8):
+            d = min(x, y, 7-x, 7-y)
+            if d == 0: c = (18, 16, 44)
+            elif d == 1: c = (112, 116, 200) if y == 1 else (84, 84, 168) if x == 1 else (36, 32, 88)
+            else: c = B
+            o[y, x, :3] = c
+    for x, y in ((0, 0), (7, 0), (0, 7), (7, 7)): o[y, x, 3] = 0
+    return o
+
 BADGE = [
     '.xXXXx..',
     'xXoOoXx.',
@@ -56,12 +70,12 @@ BOOK = [
     'xXXXXXxx',
     '.xxxxxx.',
 ]
-STAR5 = [
-    '..X..',
-    '.XOX.',
-    'XOOOX',
-    '.XOX.',
-    'X...X',
+STAR5 = [       # 3칸짜리 반짝별 (나란히 놓아도 붙어 보이지 않게)
+    '.....',
+    '.X...',
+    'XOX..',
+    '.X...',
+    '.....',
 ]
 
 def put(o, ox, oy, grid, pal):
@@ -74,9 +88,10 @@ def main(preview=None):
     o = np.zeros((32, 64, 4), np.uint8)
     o[0:16, 0:16] = row_patch()
     o[0:32, 16:48] = window_patch()
+    o[16:24, 0:8] = button_patch()
     put(o, 48, 0, BADGE, {'X': (90, 200, 120), 'x': (30, 80, 50), 'o': (40, 120, 70), 'O': (240, 255, 220)})
     put(o, 56, 0, BOOK, {'X': (96, 80, 190), 'x': (40, 30, 90), 'o': (220, 214, 250), 'O': (150, 140, 220), 'a': (120, 110, 190)})
-    put(o, 48, 8, STAR5, {'X': (170, 140, 60), 'O': STAR})
+    put(o, 48, 8, STAR5, {'X': (255, 212, 74), 'O': (255, 250, 214)})
     Image.fromarray(o).save(OUT)
     if preview:
         Image.fromarray(o).resize((64 * 6, 32 * 6), Image.NEAREST).save(preview)

@@ -48,6 +48,8 @@ public class Chrome {
 		MASTER_TAB_UNSELECTED,
 		MASTER_TOAST,
 		MASTER_BUTTON,
+		//모드: 소환사 창의 남빛 단추
+		SUMMON_BUTTON,
 		BLANK
 	}
 	
@@ -93,6 +95,8 @@ public class Chrome {
 			return new NinePatch( Assets.Interfaces.MASTER_UI, 48, 0, 8, 13, 3, 7, 3, 5 );
 		case MASTER_TOAST:
 			return new NinePatch( Assets.Interfaces.MASTER_UI, 32, 24, 9, 9, 4 );
+		case SUMMON_BUTTON:
+			return new NinePatch( "interfaces/summon_ui.png", 0, 16, 8, 8, 3 );
 		case MASTER_BUTTON:
 			return new NinePatch( Assets.Interfaces.MASTER_UI, 41, 24, 6, 6, 2 );
 		case BLANK:

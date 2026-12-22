@@ -40,7 +40,7 @@ public class WndContract extends Window {
 	}
 
 	private WndContract( SummonTome tome, LinkedHashMap<Item, Integer> picks, int page ){
-		super();
+		super( 0, 0, com.shatteredpixel.shatteredpixeldungeon.ui.SummonPane.windowChrome() );
 		this.tome = tome;
 		this.picks = picks;
 		int W = PixelScene.landscape() ? 170 : 130;

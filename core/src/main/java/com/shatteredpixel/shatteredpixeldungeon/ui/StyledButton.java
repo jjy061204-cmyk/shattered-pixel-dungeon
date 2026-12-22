@@ -43,6 +43,15 @@ public class StyledButton extends Button {
 		bg = n;
 		layout();
 	}
+	//모드: 소환사의 남빛 창 안에서는 남빛 단추로
+	public void summonStyle(){
+		if (bgType != Chrome.Type.RED_BUTTON) return;
+		bgType = Chrome.Type.SUMMON_BUTTON;
+		NinePatch n = Chrome.get( Chrome.Type.SUMMON_BUTTON );
+		replace( bg, n );
+		bg = n;
+		layout();
+	}
 	protected RenderedTextBlock text;
 	protected Image icon;
 	public boolean leftJustify = false;

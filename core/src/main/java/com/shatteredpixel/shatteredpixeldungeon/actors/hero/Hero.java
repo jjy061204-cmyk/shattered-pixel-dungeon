@@ -1844,6 +1844,11 @@ public class Hero extends Char {
 		if (dmg > 0) dmg = Math.max( 1, Math.round( dmg * com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ArcanaBuff.takenMult( this ) ) );
 		//모드: 포르투나의 금화 — 앞면이면 받는 피해 절반
 		if (!(src instanceof Hunger)) dmg = com.shatteredpixel.shatteredpixeldungeon.items.artifacts.FortunaCoin.onHeroDamaged( this, dmg, src );
+		//모드: 소환사는 몸이 약해 받는 모든 피해가 15% 늘어남 (소수점은 확률로 — 작은 피해도 평균 15%)
+		if (dmg > 0 && com.shatteredpixel.shatteredpixeldungeon.AnotherMode.isSummoner( this )){
+			float ex = dmg * com.shatteredpixel.shatteredpixeldungeon.AnotherMode.SUMMONER_FRAIL;
+			dmg += (int) ex + (Random.Float() < ex - (int) ex ? 1 : 0);
+		}
 		//모드: 역전의 영약 · 배수진의 영약
 		dmg = com.shatteredpixel.shatteredpixeldungeon.items.platinum.PlatinumTonic.onHeroDamaged( this, dmg );
 

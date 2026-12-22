@@ -37,7 +37,11 @@ public class SummonPane extends Component {
 	public static final int WIDTH = 62, ROW_H = 16, HEAD_H = 12;
 
 	public static NinePatch rowPatch(){ return new NinePatch( UI, 0, 0, 16, 16, 4 ); }
-	public static NinePatch windowChrome(){ return new NinePatch( UI, 16, 0, 32, 32, 9 ); }
+	//소환사 창 테두리 (Window가 이 틀을 보고 안의 단추도 남빛으로 바꿈)
+	public static class Frame extends NinePatch {
+		public Frame(){ super( UI, 16, 0, 32, 32, 9 ); }
+	}
+	public static NinePatch windowChrome(){ return new Frame(); }
 	public static Image badge(){ Image i = new Image( UI ); i.frame( 48, 0, 8, 8 ); return i; }
 	public static Image bookIcon(){ Image i = new Image( UI ); i.frame( 56, 0, 8, 8 ); return i; }
 	public static Image star(){ Image i = new Image( UI ); i.frame( 48, 8, 5, 5 ); return i; }
@@ -223,15 +227,15 @@ public class SummonPane extends Component {
 			super.layout();
 			bg.x = x; bg.y = y; bg.size( width, height );
 			if (face != null){
-				float s = Math.min( 1f, Math.min( 12f / face.width, 12f / face.height ) );
+				float s = Math.min( 1f, com.shatteredpixel.shatteredpixeldungeon.sprites.SummonSprite.fit( face, 12f ) );
 				face.scale.set( s );
 				face.x = x + 2 + (12 - face.width * s) / 2f;
 				face.y = y + 2 + 12 - face.height * s;
 				PixelScene.align( face );
 			}
 			float sx = x + 16;
-			for (Image s : stars){ s.x = sx; s.y = y + 2; sx += 5; }
-			lvl.x = x + 17 + 5 * Math.max( 1, stars.size() ); lvl.y = y + 2;
+			for (Image s : stars){ s.x = sx; s.y = y + 2; sx += 4; }
+			lvl.x = x + 18 + 4 * Math.max( 1, stars.size() ); lvl.y = y + 2;
 			hpBg.x = x + 16; hpBg.y = y + 10; hpBg.size( width - 19, 2 );
 			badge.setRect( x + width + 1, y + 2, 12, 12 );
 		}
