@@ -233,4 +233,4 @@ def main(names, write=True, prev='/home/claude/work/epic'):
     p = os.path.join(prev, 'info.json'); old = json.load(open(p)) if os.path.exists(p) else {}
     old.update(info); json.dump(old, open(p, 'w'))
 if __name__ == '__main__':
-    main([a for a in sys.argv[1:] if a in ALL] or list(ALL), write='write' in sys.argv)
+    main([a for a in sys.argv[1:] if a in ALL] or ['minotaur'], write='write' in sys.argv)      # 나머지 일곱은 gem_epics/gem.py
