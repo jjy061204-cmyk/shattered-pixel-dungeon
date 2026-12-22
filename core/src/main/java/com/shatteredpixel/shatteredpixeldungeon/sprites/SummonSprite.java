@@ -98,8 +98,22 @@ public abstract class SummonSprite extends MobSprite {
 		}
 	}
 
+	//5성의 던전 안 배율. 카엘·프레야는 새 그림을 받을 때까지 예전 크기 그대로(0)
+	public static float legendScale( CharSprite s ){
+		if (s instanceof Astrea || s instanceof Lunaris || s instanceof Elysia) return 0.5f;
+		if (s instanceof Garon || s instanceof Silphina || s instanceof Barkan) return 0.4f;
+		return 0;
+	}
+
 	//그림을 box 칸에 맞추는 배율 (4성 정밀판은 빈 둘레를 빼고 몸 크기로)
 	public static float fit( CharSprite s, float box ){
+		//5성은 던전에서의 배율 비율 그대로 — 그림마다 도트 촘촘함과 빈 둘레가 달라도 창에서 키가 같게 (20 = 5성이 차지하는 칸)
+		float ds = legendScale( s );
+		if (ds > 0){
+			float r = box / 20f;
+			if (r >= 2.5f) r = 2.5f * (float) Math.floor( r / 2.5f );   //크게 볼 때는 도트가 고르게 1배·1.25배로
+			return ds * r;
+		}
 		if (s instanceof Epic) return Math.min( box / ((Epic) s).bodyW, box / ((Epic) s).bodyH );
 		return Math.min( box / s.width, box / s.height );
 	}

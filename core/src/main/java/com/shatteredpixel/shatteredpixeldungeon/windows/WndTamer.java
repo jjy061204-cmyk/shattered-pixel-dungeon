@@ -67,7 +67,7 @@ public class WndTamer extends Window {
 		CharSprite s = m.sprite();
 		s.idle();
 		float k = com.shatteredpixel.shatteredpixeldungeon.sprites.SummonSprite.fit( s, box );
-		k = k >= 1 ? (float) Math.floor( k ) : k;
+		if (com.shatteredpixel.shatteredpixeldungeon.sprites.SummonSprite.legendScale( s ) == 0) k = k >= 1 ? (float) Math.floor( k ) : k;
 		s.scale.set( k );
 		return s;
 	}
