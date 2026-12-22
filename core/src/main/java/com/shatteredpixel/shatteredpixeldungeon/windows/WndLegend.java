@@ -116,6 +116,7 @@ public class WndLegend extends Window {
 			protected void onClick(){
 				say( LegendVoice.INTERACT );
 				if (big instanceof SummonSprite.Legend) ((SummonSprite.Legend) big).playSpecial();
+				else if (big instanceof SummonSprite.Epic) ((SummonSprite.Epic) big).playSpecial();
 				Sample.INSTANCE.play( com.shatteredpixel.shatteredpixeldungeon.Assets.Sounds.CHARMS, 0.6f, 1.2f );
 			}
 		};

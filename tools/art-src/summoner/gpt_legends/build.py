@@ -186,7 +186,8 @@ def sparkle(layer, t):
 def main(preview=None, write=True):
     sheets = {}
     import variants             # 나머지 다섯: GPT 몸 틀을 다시 칠함 + 씌울 그림(overlay.py)으로 머리·갑옷 바꿈 (hero_variants.py 원작 영웅판은 사용자가 되돌림)
-    for n in list(LEG) + list(variants.VAR):
+    import native               # 가론·실피나·바르칸(12-23): GPT 그림의 칸 그대로 36장 — native.py가 따로 만듦
+    for n in list(LEG) + [v for v in variants.VAR if v not in native.ALL]:
         sh = frames(n) if n in LEG else variants.frames(n); sheets[n] = sh
         if write: sh.save(os.path.join(OUT, 'legend_' + n + '.png'))
     if preview:

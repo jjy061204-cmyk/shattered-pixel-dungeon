@@ -114,11 +114,15 @@ public abstract class SummonSprite extends MobSprite {
 		private float idleT = 0, nextSpecial = 6f + com.watabou.utils.Random.Float( 8f );
 
 		public Epic( String tex, int w, int h, int bodyW, int bodyH ){
+			this( tex, w, h, bodyW, bodyH, SCALE );
+		}
+		//5성 GPT 정밀판(tools/art-src/summoner/gpt_legends/native.py)은 0.4배 — 다른 5성과 같은 키
+		public Epic( String tex, int w, int h, int bodyW, int bodyH, float drawScale ){
 			super( tex, w, h );
 			this.bodyW = bodyW; this.bodyH = bodyH;
 			TextureFilm frames = new TextureFilm( texture, w, h );
-			HeroSprite.smooth( texture, SCALE );
-			scale.set( SCALE );
+			HeroSprite.smooth( texture, drawScale );
+			scale.set( drawScale );
 			idle = new Animation( 6, true );
 			idle.frames( frames, 0, 1, 2, 3, 4, 5 );
 			run = new Animation( 16, true );
@@ -131,6 +135,10 @@ public abstract class SummonSprite extends MobSprite {
 			special = new Animation( 9, false );
 			special.frames( frames, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35 );
 			play( idle );
+		}
+
+		public void playSpecial(){
+			if (special != null){ idleT = 0; play( special ); }
 		}
 
 		@Override
@@ -199,8 +207,8 @@ public abstract class SummonSprite extends MobSprite {
 	public static class Astrea extends Legend { public Astrea(){ super( "sprites/summons/legend_astrea.png", 48 ); } }
 	public static class Lunaris extends Legend { public Lunaris(){ super( "sprites/summons/legend_lunaris.png", 48 ); } }
 	public static class Elysia extends Legend { public Elysia(){ super( "sprites/summons/legend_elysia.png", 48 ); } }
-	public static class Garon extends Legend { public Garon(){ super( "sprites/summons/legend_garon.png", 48 ); } }
-	public static class Silphina extends Legend { public Silphina(){ super( "sprites/summons/legend_silphina.png", 48 ); } }
+	public static class Garon extends Epic { public Garon(){ super( "sprites/summons/legend_garon.png", 108, 65, 48, 46, 0.4f ); } }
+	public static class Silphina extends Epic { public Silphina(){ super( "sprites/summons/legend_silphina.png", 98, 56, 43, 45, 0.4f ); } }
 
 	public static class HornRabbit extends SummonSprite { public HornRabbit(){ super( "sprites/summons/horn_rabbit.png", 18, 17 ); } }
 	public static class Mushling extends SummonSprite { public Mushling(){ super( "sprites/summons/mushling.png", 18, 16 ); } }
@@ -214,7 +222,7 @@ public abstract class SummonSprite extends MobSprite {
 	public static class Griffin extends Epic { public Griffin(){ super( "sprites/summons/griffin.png", 98, 89, 77, 82 ); } }
 	public static class Unicorn extends Epic { public Unicorn(){ super( "sprites/summons/unicorn.png", 108, 82, 76, 73 ); } }
 	public static class Dullahan extends Epic { public Dullahan(){ super( "sprites/summons/dullahan.png", 106, 81, 66, 68 ); } }
-	public static class Barkan extends Legend { public Barkan(){ super( "sprites/summons/legend_barkan.png", 48 ); } }
+	public static class Barkan extends Epic { public Barkan(){ super( "sprites/summons/legend_barkan.png", 98, 58, 34, 49, 0.4f ); } }
 	public static class Kael extends Legend { public Kael(){ super( "sprites/summons/legend_kael.png", 48 ); } }
 	public static class Freya extends Legend { public Freya(){ super( "sprites/summons/legend_freya.png", 48 ); } }
 }
