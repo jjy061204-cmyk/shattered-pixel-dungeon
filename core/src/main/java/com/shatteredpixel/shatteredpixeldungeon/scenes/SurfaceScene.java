@@ -218,6 +218,8 @@ public class SurfaceScene extends PixelScene {
 			allySprite.add(CharSprite.State.PARALYSED);
 			allySprite.scale = new PointF(2, 2);
 			allySprite.x = a.x - allySprite.width()*0.75f;
+			//모드: 긴 머리가 날릴 자리만큼 칸이 넓어서, 머리가 창 밖으로 잘리지 않게 조금 안쪽으로
+			if (allySprite instanceof RoseSpiritSprite) allySprite.x += 6;
 			allySprite.y = SKY_HEIGHT - allySprite.height();
 			align(allySprite);
 			window.add(allySprite);

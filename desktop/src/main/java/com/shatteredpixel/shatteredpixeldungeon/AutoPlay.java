@@ -237,7 +237,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 	void rose( Hero h ){
 		for (Mob m : Dungeon.level.mobs.toArray( new Mob[0] )){ m.destroy(); if (m.sprite != null) m.sprite.killAndErase(); }
 		int w = Dungeon.level.width(), ht = Dungeon.level.height(); ox = Math.max( 7, Math.min( w - 8, h.pos % w ) ); oy = Math.max( 6, Math.min( ht - 7, h.pos / w ) );
-		for (int x = -6; x <= 6; x++) for (int y = -5; y <= 5; y++) Level.set( at( x, y ), Math.abs( x ) == 6 || Math.abs( y ) == 5 ? Terrain.WALL : x > 2 && y > 0 ? Terrain.WATER : x < -2 && y > 0 ? Terrain.GRASS : x > 2 ? Terrain.EMPTY_SP : Terrain.EMPTY );
+		for (int x = -6; x <= 6; x++) for (int y = -5; y <= 5; y++) Level.set( at( x, y ), Math.abs( x ) == 6 || Math.abs( y ) == 5 ? Terrain.WALL : y < -1 && x < -2 ? Terrain.WATER : y < -1 && x > 0 ? Terrain.EMPTY_SP : Terrain.EMPTY );
 		h.pos = at( 0, 0 ); h.sprite.place( h.pos ); Dungeon.level.buildFlagMaps(); Dungeon.level.cleanWalls(); GameScene.updateMap(); Dungeon.observe(); GameScene.updateFog();
 		com.watabou.noosa.Camera.main.zoom( 7 ); com.watabou.noosa.Camera.main.snapTo( h.sprite.center() );
 		try { for (String n : new String[]{ "spawned", "given", "processed" }){ Field f = com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Ghost.Quest.class.getDeclaredField( n ); f.setAccessible( true ); f.setBoolean( null, true ); } 
@@ -252,16 +252,16 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		if (turns == 1){ waitUntil = System.currentTimeMillis() + 900; return; }
 		if (turns == 2){ log( "ROSE 전 " + who() ); shot( "ghost", 1 ); film( "change", 14 ); new com.shatteredpixel.shatteredpixeldungeon.items.artifacts.DriedRose.Petal().doPickUp( h, h.pos ); log( "ROSE 뒤 " + who() ); waitUntil = System.currentTimeMillis() + 3500; return; }
 		if (turns == 3){ film( "idle", 95 ); waitUntil = System.currentTimeMillis() + 10500; return; }
-		if (turns == 4){ film( "move", 30 ); spirit.directTocell( at( 4, 3 ) ); h.rest( false ); h.next(); return; }
+		if (turns == 4){ film( "move", 60 ); spirit.directTocell( at( -5, -3 ) ); h.rest( false ); h.next(); return; }
 		if (turns <= 8){ h.rest( false ); h.next(); return; }
-		if (turns == 9){ spirit.directTocell( at( -4, 3 ) ); h.rest( false ); h.next(); return; }
+		if (turns == 9){ spirit.directTocell( at( 1, -3 ) ); h.rest( false ); h.next(); return; }
 		if (turns <= 18){ h.rest( false ); h.next(); return; }
-		if (turns == 19){ dummy = new Rat(); dummy.HT = dummy.HP = 4000; dummy.pos = at( -1, 2 ); GameScene.add( dummy ); spirit.directTocell( dummy.pos ); film( "hit", 45 ); h.rest( false ); h.next(); return; }
+		if (turns == 19){ dummy = new Rat(); dummy.HT = dummy.HP = 4000; dummy.pos = at( -2, -2 ); GameScene.add( dummy ); spirit.directTocell( dummy.pos ); film( "hit", 45 ); h.rest( false ); h.next(); return; }
 		if (turns <= 27){ h.rest( false ); h.next(); return; }
 		if (turns == 28){ Buff.affect( spirit, com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Barrier.class ).setShield( 30 ); waitUntil = System.currentTimeMillis() + 700; film( "shield", 6 ); return; }
 		if (turns == 29){ live = 0; GameScene.show( new com.shatteredpixel.shatteredpixeldungeon.windows.WndInfoMob( spirit ) ); waitUntil = System.currentTimeMillis() + 500; return; }
 		if (turns == 30){ Bundle b = new Bundle(); b.put( "g", spirit ); Mob g = (Mob) b.get( "g" ); Class now = g.sprite().getClass(); rose.level( 9 ); Class low = g.sprite().getClass(); rose.level( 10 );
-			log( "ROSE 저장 뒤 +10=" + now.getSimpleName() + " +9=" + low.getSimpleName() + " 장미의 유령 그대로=" + (rose.status() != null) ); film( "die", 16 ); spirit.die( null ); waitUntil = System.currentTimeMillis() + 2200; return; }
+			log( "ROSE 저장 뒤 +10=" + now.getSimpleName() + " +9=" + low.getSimpleName() + " 장미의 유령 그대로=" + (rose.status() != null) ); film( "die", 24 ); spirit.die( null ); waitUntil = System.currentTimeMillis() + 2200; return; }
 		if (turns == 31){ live = 0; log( "ROSE 사라진 뒤 상태=" + rose.status() ); Game.switchScene( com.shatteredpixel.shatteredpixeldungeon.scenes.SurfaceScene.class ); waitUntil = System.currentTimeMillis() + 60000; return; }
 	}
 
