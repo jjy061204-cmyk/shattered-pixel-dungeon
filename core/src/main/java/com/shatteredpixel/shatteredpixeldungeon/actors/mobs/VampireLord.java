@@ -118,6 +118,7 @@ public class VampireLord extends Mob {
 	}
 
 	public int totalShifts(){
+		if (com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.on()) return stronger() ? 2 : 1;
 		return stronger() ? 3 : 2;
 	}
 
@@ -301,7 +302,7 @@ public class VampireLord extends Mob {
 	private boolean doSlash(){
 		final int[] cells = slashCells;
 		slashCells = null;
-		slashCD = moonPhase ? 2 : 3;
+		slashCD = com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.pace( moonPhase ? 2 : 3 );
 		spend( attackDelay() );
 		if (sprite != null && cells.length > 0){
 			sprite.attack( cells[0] );
@@ -365,7 +366,7 @@ public class VampireLord extends Mob {
 		int dest = aimed;
 		mistDest = -1;
 		travelMist = false;
-		mistCD = moonPhase ? 5 : 6;
+		mistCD = com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.pace( moonPhase ? 5 : 6 );
 		lostTurns = 0;
 		if (Actor.findChar( dest ) != null || Dungeon.level.solid[dest]){
 			dest = -1;
@@ -397,7 +398,7 @@ public class VampireLord extends Mob {
 		VampireCastleBossLevel h = hall();
 		if (h == null) return false;
 		int want = Math.min( stronger() ? 3 : 2, 4 - reflectionsAlive() );
-		reflectCD = moonPhase ? (stronger() ? 4 : 5) : (stronger() ? 6 : 7);
+		reflectCD = com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.pace( moonPhase ? (stronger() ? 4 : 5) : (stronger() ? 6 : 7) );
 		if (want <= 0) return false;
 		ArrayList<Integer> pools = new ArrayList<>();
 		for (int c : h.bloodPools()){
@@ -506,7 +507,7 @@ public class VampireLord extends Mob {
 	private boolean doDash(){
 		final int[] path = dash;
 		dash = null;
-		dashCD = moonPhase ? 4 : (shiftsDone >= 1 ? 6 : 5);
+		dashCD = com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.pace( moonPhase ? 4 : (shiftsDone >= 1 ? 6 : 5) );
 		spend( TICK );
 
 		final int end = path[path.length - 1];
@@ -597,7 +598,7 @@ public class VampireLord extends Mob {
 			}
 		}
 
-		int threshold = stronger() ? HT / 4 * (3 - shiftsDone) : HT / 3 * (2 - shiftsDone);
+		int threshold = HT / (totalShifts() + 1) * (totalShifts() - shiftsDone);
 		if (HP <= threshold && threshold > 0){
 			HP = threshold;
 			shift();
@@ -779,6 +780,7 @@ public class VampireLord extends Mob {
 	}
 
 	private int pullNeeded(){
+		if (com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.on()) return stronger() ? 3 : 2;
 		return stronger() ? 4 : 3;
 	}
 

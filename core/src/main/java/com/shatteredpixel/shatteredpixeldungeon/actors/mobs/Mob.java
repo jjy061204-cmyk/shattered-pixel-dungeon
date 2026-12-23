@@ -1139,6 +1139,7 @@ public abstract class Mob extends Char {
 
 		//모드: 깨어진 이차원 원소 정령의 원소 폭주
 		com.shatteredpixel.shatteredpixeldungeon.actors.buffs.RiftEmpowered.onDie( this );
+		com.shatteredpixel.shatteredpixeldungeon.actors.buffs.InvertedGift.onDie( this );
 
 		//모드: 황금의 정령에 물든 적은 금화를 떨어뜨림
 		com.shatteredpixel.shatteredpixeldungeon.items.wands.ForestWand.onMobDeath( this );

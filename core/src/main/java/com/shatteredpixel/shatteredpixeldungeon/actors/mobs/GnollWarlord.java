@@ -130,6 +130,7 @@ public class GnollWarlord extends Mob {
 	}
 
 	public int totalWindows(){
+		if (com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.on()) return stronger() ? 2 : 1;
 		return stronger() ? 3 : 2;
 	}
 
@@ -267,7 +268,7 @@ public class GnollWarlord extends Mob {
 			//2단계부터: 멀리 떨어지거나 바위 뒤에 숨으면 땅속으로 파고들어 발밑에서 솟구침
 			if (phase() >= 2 && ambushCD <= 0 && h.isAlive()
 					&& (!enemyInFOV || Dungeon.level.distance( pos, h.pos ) >= 5)){
-				ambushCD = stronger() ? 8 : 10;
+				ambushCD = com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.pace( stronger() ? 8 : 10 );
 				startBurrow( 1, false );
 				return true;
 			}
@@ -326,7 +327,7 @@ public class GnollWarlord extends Mob {
 	private boolean charge(){
 		final int aim = chargeAim;
 		chargeAim = -1;
-		chargeCD = finalStand ? 4 : 5;
+		chargeCD = com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.pace( finalStand ? 4 : 5 );
 
 		final Ballistica b = new Ballistica( pos, aim, Ballistica.STOP_SOLID | Ballistica.STOP_CHARS );
 		int coll = b.collisionPos;
@@ -455,7 +456,7 @@ public class GnollWarlord extends Mob {
 
 	private boolean whirl(){
 		whirlAimed = false;
-		whirlCD = finalStand ? 5 : 7;
+		whirlCD = com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.pace( finalStand ? 5 : 7 );
 		adjacentTurns = 0;
 		spend( attackDelay() );
 		if (sprite instanceof GnollWarlordSprite) ((GnollWarlordSprite) sprite).spin();
@@ -572,7 +573,7 @@ public class GnollWarlord extends Mob {
 		final int aim = leapAim;
 		leapAim = -1;
 		onThrone = false;
-		leapCD = stronger() ? 5 : 7;
+		leapCD = com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.pace( stronger() ? 5 : 7 );
 		spend( TICK );
 
 		int land = aim;
@@ -794,7 +795,7 @@ public class GnollWarlord extends Mob {
 			}
 		}
 
-		int threshold = stronger() ? HT / 4 * (3 - windowsDone) : HT / 3 * (2 - windowsDone);
+		int threshold = HT / (totalWindows() + 1) * (totalWindows() - windowsDone);
 		if (HP <= threshold && threshold > 0 && !burrowed){
 			HP = threshold;
 			windowsDone++;

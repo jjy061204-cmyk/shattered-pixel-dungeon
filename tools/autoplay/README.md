@@ -1,0 +1,6 @@
+# 자동 전투 점검 (AutoPlay)
+실제 게임(desktop)을 GitHub Actions의 가상 화면(xvfb + Mesa)에서 띄워, 봇이 '뒤집힌 던전' 보스 층·후반 층·지옥 층·결말까지 직접 싸우고 기록(log.txt)과 화면(png)을 남김.
+- 가지: `check-inverted` (master와 따로, APK를 만들지 않음). 작업 폴더 `/home/claude/inv_wt`에 `git worktree add`로 꺼내고,
+  AutoPlay.java.txt → `desktop/src/main/java/com/shatteredpixel/shatteredpixeldungeon/AutoPlay.java`, desktop_build.gradle → `desktop/build.gradle`, workflow.yml → `.github/workflows/build.yml`
+- `runchk.sh "정규식"` 지금 작업 폴더의 core를 그 가지에 올려 돌림 (이름 예: p06_dwarfking, p16_tenguS(강한 보스 도전), p25_gifts, p01_halls, p25_ending) → `wait.sh`가 기다렸다가 /tmp/ap/ap 에 결과를 받음
+- 영웅은 체력 9000으로 매 턴 채우고 받은 피해만 셈. 레벨이 오르는 순간의 8900 안팎은 최대 체력이 다시 계산된 것(피해 아님)

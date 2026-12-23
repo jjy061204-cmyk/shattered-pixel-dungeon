@@ -30,6 +30,9 @@ Shattered Pixel Dungeon(녹픽던) 포크로 만드는 모드. 사용자와는 �
 - `Dungeon.depth`는 진행도(1→25)로 그대로 두고, 화면에 층을 쓸 때는 `InvertedDungeon.floor(...)`, 지형·지역·몹 구성을 층으로 가를 때는 `InvertedDungeon.eq()`를 쓸 것. 아이템·피해 등 성장 곡선은 `Dungeon.depth` 그대로.
 - 새 몹·보스를 넣으면 `NATIVE`(원래 층)나 `bossRow`에 더하고, 보스가 `ch.damage(...)`로 직접 주는 피해는 `InvertedDungeon.bossDmg(...)`로 감쌀 것.
 
+- 후반(진행도 16~25) 몬스터 특수 능력은 `actors/buffs/InvertedGift`(종마다 하나, 26~29층 RiftEmpowered와 겹치지 않게), 예고 공격은 `actors/buffs/InvertedStrike.aim(...)`(피할 칸을 하나 남김), 광산 보스 기술 간격은 `InvertedDungeon.pace(...)`.
+- **실제 게임으로 확인하기**: `tools/autoplay/README.md` — GitHub Actions 가상 화면에서 봇이 보스와 싸우고 기록·화면을 남김.
+
 ## 그림 만드는 도구
 - `tools/art-src/` : 지금까지 도트를 찍은 파이썬 스크립트 모음 (Pillow 필요). 원본 참고 그림(GPT 이미지 등)은 들어 있지 않음.
   - `boss/eng.py` : 공용 도트 엔진 (모양·베벨 음영·외곽선·시트)

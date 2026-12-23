@@ -300,9 +300,16 @@ public class Tengu extends Mob {
 
 				if (level.heroFOV[pos]) CellEmitter.get( pos ).burst( Speck.factory( Speck.WOOL ), 6 );
 				
+				int left = pos;
 				sprite.move( pos, newPos );
 				move( newPos );
 				
+				//모드: 뒤집힌 던전 — 떠난 자리에 폭탄 잔상을 남김 (3턴 예고)
+				if (com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.on() && left != newPos){
+					throwingChar = this;
+					new BombAbility.BombItem().onThrow( left );
+				}
+
 				if (arenaJumps < 4) arenaJumps++;
 				
 				if (level.heroFOV[newPos]) CellEmitter.get( newPos ).burst( Speck.factory( Speck.WOOL ), 6 );
@@ -366,6 +373,7 @@ public class Tengu extends Mob {
 		bundle.put( ABILITIES_USED, abilitiesUsed );
 		bundle.put( ARENA_JUMPS, arenaJumps );
 		bundle.put( ABILITY_COOLDOWN, abilityCooldown );
+		bundle.put( "fan_cooldown", fanCooldown );
 	}
 	
 	@Override
@@ -377,6 +385,7 @@ public class Tengu extends Mob {
 		abilitiesUsed = bundle.getInt( ABILITIES_USED );
 		arenaJumps = bundle.getInt( ARENA_JUMPS );
 		abilityCooldown = bundle.getInt( ABILITY_COOLDOWN );
+		fanCooldown = bundle.getInt( "fan_cooldown" );
 		
 		BossHealthBar.assignBoss(this);
 		if (HP <= HT/2) BossHealthBar.bleed(true);
@@ -394,6 +403,9 @@ public class Tengu extends Mob {
 				if (canUseAbility()){
 					return useAbility();
 				}
+
+				//모드: 뒤집힌 던전 — 투기장에서 예고되는 수리검 부채
+				if (com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.on() && HP <= HT/2 && --fanCooldown <= 0 && throwFan()) return true;
 
 				recentlyAttackedBy.clear();
 				target = enemy.pos;
@@ -447,6 +459,36 @@ public class Tengu extends Mob {
 	private static final int FIRE_ABILITY    = 1;
 	private static final int SHOCKER_ABILITY = 2;
 	
+	//───── 모드: 뒤집힌 던전의 수리검 부채 — 영웅 쪽으로 세 갈래, 붉은 표시 뒤에 날아감 ─────
+	private int fanCooldown = 3;
+
+	private boolean throwFan(){
+		Char h = Dungeon.hero;
+		if (!h.isAlive() || h.invisible > 0 || !Dungeon.level.heroFOV[pos]) return false;
+		fanCooldown = Dungeon.isChallenged(Challenges.STRONGER_BOSSES) ? 5 : 6;
+		java.util.HashSet<Integer> cells = new java.util.HashSet<>();
+		int w = Dungeon.level.width(), hgt = Dungeon.level.height();
+		double base = Math.atan2( h.pos / w - pos / w, h.pos % w - pos % w );
+		for (int i = -1; i <= 1; i++){
+			int to = h.pos;
+			if (i != 0){
+				int x = (int) Math.round( pos % w + Math.cos( base + i * Math.PI / 6 ) * 9 );
+				int y = (int) Math.round( pos / w + Math.sin( base + i * Math.PI / 6 ) * 9 );
+				to = Math.max( 1, Math.min( w - 2, x ) ) + w * Math.max( 1, Math.min( hgt - 2, y ) );
+				if (to == pos) continue;
+			}
+			Ballistica b = new Ballistica( pos, to, Ballistica.STOP_SOLID | Ballistica.IGNORE_SOFT_SOLID );
+			for (int c : b.subPath( 1, Math.min( b.dist, 9 ) )) if (!Dungeon.level.solid[c]) cells.add( c );
+		}
+		if (cells.isEmpty()) return false;
+		sprite.turnTo( pos, h.pos );
+		sprite.showStatus( CharSprite.WARNING, Messages.get( com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.class, "tengu_fan" ) );
+		Sample.INSTANCE.play( Assets.Sounds.MISS, 1f, 0.7f );
+		com.shatteredpixel.shatteredpixeldungeon.actors.buffs.InvertedStrike.aim( this, com.shatteredpixel.shatteredpixeldungeon.actors.buffs.InvertedStrike.Kind.SHURIKEN, cells, 14, 24, 0, Tengu.class );
+		spend( TICK );
+		return true;
+	}
+
 	//expects to be called once per turn;
 	public boolean canUseAbility(){
 		

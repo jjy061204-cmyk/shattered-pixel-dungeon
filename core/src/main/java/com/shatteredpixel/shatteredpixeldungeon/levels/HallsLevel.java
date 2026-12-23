@@ -63,7 +63,8 @@ public class HallsLevel extends RegularLevel {
 
 	{
 		
-		viewDistance = Math.min( com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.on() ? 4 + Dungeon.depth : 26 - Dungeon.depth, viewDistance );
+		//모드: 뒤집힌 던전의 지옥은 어둡지 않음
+		if (!com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.on()) viewDistance = Math.min( 26 - Dungeon.depth, viewDistance );
 		
 		color1 = 0x801500;
 		color2 = 0xa68521;
@@ -118,8 +119,10 @@ public class HallsLevel extends RegularLevel {
 	
 	@Override
 	public void create() {
-		addItemToSpawn( new Torch() );
-		addItemToSpawn( new Torch() );
+		if (!com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.on()){
+			addItemToSpawn( new Torch() );
+			addItemToSpawn( new Torch() );
+		}
 		super.create();
 	}
 	

@@ -472,6 +472,8 @@ public abstract class Char extends Actor {
 			}
 			//모드: 깨어진 이차원 몹의 근접 능력 (놀 광분·수도승 연타)
 			dmg *= com.shatteredpixel.shatteredpixeldungeon.actors.buffs.RiftEmpowered.meleeFactor( this );
+			//모드: 뒤집힌 던전 후반 몬스터의 능력
+			dmg *= com.shatteredpixel.shatteredpixeldungeon.actors.buffs.InvertedGift.meleeFactor( this, enemy );
 
 			//모드: 테이머 동료의 레벨·기술에 따른 공격력 (놀 백부장 동료 곁의 테이머도)
 			dmg *= com.shatteredpixel.shatteredpixeldungeon.actors.mobs.TamerPartner.meleeFactor( this, enemy );
@@ -511,6 +513,7 @@ public abstract class Char extends Actor {
 			int effectiveDamage = enemy.defenseProc( this, Math.round(dmg) );
 			//모드: 깨어진 이차원 DM-100의 정전기
 			com.shatteredpixel.shatteredpixeldungeon.actors.buffs.RiftEmpowered.onDefend( enemy, this );
+			com.shatteredpixel.shatteredpixeldungeon.actors.buffs.InvertedGift.onDefend( enemy, this );
 			//do not trigger on-hit logic if defenseProc returned a negative value
 			if (effectiveDamage >= 0) {
 				effectiveDamage = Math.max(effectiveDamage - dr, 0);
@@ -530,6 +533,7 @@ public abstract class Char extends Actor {
 				effectiveDamage = com.shatteredpixel.shatteredpixeldungeon.actors.mobs.TamerPartner.afterAttack( this, enemy, effectiveDamage );
 				//모드: 깨어진 이차원 몹이 맞혔을 때의 능력
 				effectiveDamage = com.shatteredpixel.shatteredpixeldungeon.actors.buffs.RiftEmpowered.afterAttack( this, enemy, effectiveDamage );
+				com.shatteredpixel.shatteredpixeldungeon.actors.buffs.InvertedGift.afterAttack( this, enemy, effectiveDamage );
 			}
 			if (visibleFight) {
 				if (effectiveDamage > 0 || !enemy.blockSound(Random.Float(0.96f, 1.05f))) {
@@ -1011,6 +1015,7 @@ public abstract class Char extends Actor {
 		}
 		//모드: 깨어진 이차원 몹의 갑옷 (해골·DM-200·골렘)
 		dmg = com.shatteredpixel.shatteredpixeldungeon.actors.buffs.RiftEmpowered.damageTaken( this, dmg, src );
+		dmg = com.shatteredpixel.shatteredpixeldungeon.actors.buffs.InvertedGift.damageTaken( this, dmg, src );
 		
 		//TODO improve this when I have proper damage source logic
 		if (AntiMagic.RESISTS.contains(src.getClass())){

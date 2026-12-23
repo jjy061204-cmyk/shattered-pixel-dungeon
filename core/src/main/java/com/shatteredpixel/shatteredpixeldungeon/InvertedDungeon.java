@@ -170,7 +170,7 @@ public class InvertedDungeon {
 		//10층: 텐구 = DM-300의 능력치
 		if (ch instanceof Tengu)        return new float[]{ strong() ? 400 : 300, 2.1f, 1.15f, 1f, 2f, 30 };
 		//5층: 구 = 드워프 왕의 능력치 (왕이 옥좌에서 두르는 보호막 몫까지 체력으로. 공격력은 Goo.damageRoll)
-		if (ch instanceof Goo)          return new float[]{ strong() ? 600 : 450, 1f, 2.2f, 2.5f, 4f, 40 };
+		if (ch instanceof Goo)          return new float[]{ strong() ? 700 : 550, 1f, 2.8f, 2.5f, 4f, 40 };
 		return null;
 	}
 
@@ -245,6 +245,16 @@ public class InvertedDungeon {
 		return Math.max( 1, Math.round( dmg * f ) );
 	}
 
+	//후반: 감옥·하수도 (화면 9~1층) — 몬스터가 특수 능력을 하나씩 지님 (InvertedGift)
+	public static boolean lateGame(){
+		return on() && Dungeon.branch == 0 && Dungeon.depth >= 16 && Dungeon.depth <= FLOORS;
+	}
+
+	//두 번째 보스(광산)의 기술 간격: 텐구 자리에 맞게 40% 느리게
+	public static int pace( int cooldown ){
+		return on() && Dungeon.depth == 11 ? (int) Math.ceil( cooldown * 1.4f ) : cooldown;
+	}
+
 	//몹이 층에 놓일 때 (Mob.onAdd): 체력·최대 레벨은 한 번만(저장됨), 경험치는 저장되지 않아 불러올 때마다
 	public static void onAdd( Mob m ){
 		if (!m.invertedXp){
@@ -260,6 +270,7 @@ public class InvertedDungeon {
 				m.HT = Math.max( 1, Math.round( m.HT * f ) );
 				m.HP = m.HP <= 0 ? m.HP : Math.max( 1, Math.round( m.HT * percent ) );
 				if (nativeDepth( m ) > 0 && m.maxLvl > 0) m.maxLvl = Dungeon.depth + 4;
+				com.shatteredpixel.shatteredpixeldungeon.actors.buffs.InvertedGift.grant( m );
 			}
 		}
 	}

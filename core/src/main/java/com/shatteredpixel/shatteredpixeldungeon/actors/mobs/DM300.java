@@ -109,8 +109,8 @@ public class DM300 extends Mob {
 	public boolean supercharged = false;
 	public boolean chargeAnnounced = false;
 
-	private final int MIN_COOLDOWN = 5;
-	private final int MAX_COOLDOWN = Dungeon.isChallenged(Challenges.STRONGER_BOSSES) ? 7 : 9;
+	private final int MIN_COOLDOWN = com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.pace( 5 );
+	private final int MAX_COOLDOWN = com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.pace( Dungeon.isChallenged(Challenges.STRONGER_BOSSES) ? 7 : 9 );
 
 	private int turnsSinceLastAbility = -1;
 	private int abilityCooldown = Random.NormalIntRange(MIN_COOLDOWN, MAX_COOLDOWN);
@@ -383,12 +383,12 @@ public class DM300 extends Mob {
 			@Override
 			protected boolean act() {
 				int gasVented = 0;
-				GameScene.add(Blob.seed(trajectory.collisionPos, 100*gasMulti, ToxicGas.class));
+				GameScene.add(Blob.seed(trajectory.collisionPos, (com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.on() ? 60 : 100)*gasMulti, ToxicGas.class));
 				for (int i : trajectory.subPath(0, trajectory.dist)){
 					GameScene.add(Blob.seed(i, 20*gasMulti, ToxicGas.class));
 					gasVented += 20*gasMulti;
 				}
-				if (gasVented < 250*gasMulti){
+				if (!com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.on() && gasVented < 250*gasMulti){
 					int toVentAround = (int)Math.ceil(((250*gasMulti) - gasVented)/8f);
 					for (int i : PathFinder.NEIGHBOURS8){
 						GameScene.add(Blob.seed(pos+i, toVentAround, ToxicGas.class));
@@ -504,7 +504,10 @@ public class DM300 extends Mob {
 
 	//모드: 과충전이 시작되는 체력 (수정 DM-300이 바꿔 씀)
 	protected int chargeThreshold(){
-		if (Dungeon.isChallenged(Challenges.STRONGER_BOSSES)){
+		if (com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.on()){
+			int n = totalPylonsToActivate();
+			return HT / (n + 1) * (n - pylonsActivated);
+		} else if (Dungeon.isChallenged(Challenges.STRONGER_BOSSES)){
 			return HT / 4 * (3 - pylonsActivated);
 		} else {
 			return HT / 3 * (2 - pylonsActivated);
@@ -517,6 +520,7 @@ public class DM300 extends Mob {
 	}
 
 	public int totalPylonsToActivate(){
+		if (com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.on()) return Dungeon.isChallenged(Challenges.STRONGER_BOSSES) ? 2 : 1;   //모드: 뒤집힌 던전의 두 번째 보스
 		return Dungeon.isChallenged(Challenges.STRONGER_BOSSES) ? 3 : 2;
 	}
 
@@ -705,7 +709,7 @@ public class DM300 extends Mob {
 					ch.damage(com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.bossDmg( Random.NormalIntRange(6, 12) ), this);
 				}
 				if (ch.isAlive()) {
-					Buff.prolong(ch, Paralysis.class, Dungeon.isChallenged(Challenges.STRONGER_BOSSES) ? 5 : 3);
+					Buff.prolong(ch, Paralysis.class, com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.on() ? 2 : Dungeon.isChallenged(Challenges.STRONGER_BOSSES) ? 5 : 3);
 				} else if (ch == Dungeon.hero){
 					Dungeon.fail( target );
 					GLog.n( Messages.get( GnollGeomancer.class, "rockfall_kill") );

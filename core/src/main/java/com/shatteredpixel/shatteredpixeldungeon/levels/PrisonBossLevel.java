@@ -829,6 +829,8 @@ public class PrisonBossLevel extends Level {
 		//fill ramps up much faster during challenge, effectively 78%-90%
 		if (Dungeon.isChallenged(Challenges.STRONGER_BOSSES)){
 			fill = 0.675f + fill/4f;
+		} else if (com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.on()){
+			fill = 0.55f + fill/3f;   //모드: 세 번째 보스라 함정이 더 촘촘함
 		}
 
 		int tries = 0;
