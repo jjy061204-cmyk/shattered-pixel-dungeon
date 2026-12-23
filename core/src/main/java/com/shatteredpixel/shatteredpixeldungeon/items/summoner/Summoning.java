@@ -291,4 +291,18 @@ public class Summoning {
 		GLog.p( Messages.get( Summoning.class, "ascended", m.name(), from, b.stars ) );
 		cap.updateQuickslot();
 	}
+
+	// ───────────────────────── 진화 ─────────────────────────
+
+	//지금 별로 될 수 있는 같은 계통의 상위 소환수 (SummonMob.LINE)
+	public static ArrayList<Class<? extends com.shatteredpixel.shatteredpixeldungeon.actors.mobs.summons.SummonMob>> evolutions( Mob m, int stars ){
+		if (!(m instanceof com.shatteredpixel.shatteredpixeldungeon.actors.mobs.summons.SummonMob)) return new ArrayList<>();
+		return com.shatteredpixel.shatteredpixeldungeon.actors.mobs.summons.SummonMob.evolutions( m.getClass(), stars );
+	}
+
+	//별·레벨·경험치·기술·훈련 점수는 그대로, 모습·능력치·특성만 바뀜. 새 모습을 돌려줌
+	public static Mob evolve( TamingCapsule cap, Mob m, Class<? extends Mob> to ){
+		if (cap == null || !cap.partners().contains( m ) || !evolutions( m, stars( m ) ).contains( to )) return null;
+		return cap.evolve( m, to, TamerPartner.nativeLevel( Reflection.newInstance( to ) ) );
+	}
 }

@@ -430,8 +430,14 @@ public class TamingCapsule extends Item {
 		TamerPartner.Evolution ev = TamerPartner.evolutionOf( m );
 		TamerPartner.Bond b = m.buff( TamerPartner.Bond.class );
 		if (ev == null || b == null || !TamerPartner.canEvolve( m )) return;
-		Mob n = com.watabou.utils.Reflection.newInstance( ev.to );
-		if (n == null) return;
+		evolve( m, ev.to, ev.nativeLvl );
+	}
+
+	//바뀐 새 모습을 돌려줌 (소환수 승급 진화도 이것을 씀: Summoning.evolve)
+	public Mob evolve( Mob m, Class<? extends Mob> to, int nativeLvl ){
+		TamerPartner.Bond b = m.buff( TamerPartner.Bond.class );
+		Mob n = b == null ? null : com.watabou.utils.Reflection.newInstance( to );
+		if (n == null) return null;
 		boolean wasOut = TamerPartner.activePartners().contains( m );
 		int pos = m.pos;
 		if (wasOut) stow( m );
@@ -443,9 +449,9 @@ public class TamingCapsule extends Item {
 		}
 		for (Buff x : keep) m.remove( x );
 		b.baseHT = n.HT;
-		b.nativeLvl = ev.nativeLvl;
+		b.nativeLvl = nativeLvl;
 		//희귀 변종으로 진화하면 그 전용 기술을 얻음 (이미 전용 기술·챔피언 기운이 있으면 그대로)
-		if (b.exclusive == null) b.exclusive = TamerPartner.exclusiveOf( ev.to );
+		if (b.exclusive == null) b.exclusive = TamerPartner.exclusiveOf( to );
 		for (Buff x : keep) x.attachTo( n );
 		b.refreshHT();
 		n.HP = Math.max( 1, Math.round( n.HT * ratio ) );
@@ -476,6 +482,7 @@ public class TamingCapsule extends Item {
 			}
 		}
 		updateQuickslot();
+		return n;
 	}
 
 	public void release( Mob m ){

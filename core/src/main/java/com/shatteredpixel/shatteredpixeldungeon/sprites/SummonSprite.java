@@ -195,10 +195,32 @@ public abstract class SummonSprite extends MobSprite {
 		}
 	}
 
-	public static class Slime extends SummonSprite { public Slime(){ super( "sprites/summons/slime.png", 19, 16 ); } }
-	public static class BlueSlime extends SummonSprite { public BlueSlime(){ super( "sprites/summons/slime_blue.png", 19, 16 ); } }
-	public static class RedSlime extends SummonSprite { public RedSlime(){ super( "sprites/summons/slime_red.png", 19, 16 ); } }
-	public static class BlackSlime extends SummonSprite { public BlackSlime(){ super( "sprites/summons/slime_black.png", 19, 16 ); } }
+	//1성 슬라임: 원작 슬라임 도트에 색만 바꿈 (tools/art-src/summoner/slimes.py) — 동작도 원작 SlimeSprite 그대로
+	public static abstract class ClassicSlime extends SummonSprite {
+		private final int blood;
+		public ClassicSlime( String tex, int blood ){
+			super( tex, 14, 12 );
+			this.blood = blood;
+			TextureFilm frames = new TextureFilm( texture, 14, 12 );
+			idle = new Animation( 3, true );
+			idle.frames( frames, 0, 1, 1, 0 );
+			run = new Animation( 10, true );
+			run.frames( frames, 0, 2, 3, 3, 2, 0 );
+			attack = new Animation( 15, false );
+			attack.frames( frames, 2, 3, 4, 6, 5 );
+			zap = attack.clone();
+			die = new Animation( 10, false );
+			die.frames( frames, 0, 5, 6, 7 );
+			play( idle );
+		}
+		@Override
+		public int blood(){ return blood; }
+	}
+
+	public static class Slime extends ClassicSlime { public Slime(){ super( "sprites/summons/slime.png", 0xFF88CC44 ); } }
+	public static class BlueSlime extends ClassicSlime { public BlueSlime(){ super( "sprites/summons/slime_blue.png", 0xFF4AA0F0 ); } }
+	public static class RedSlime extends ClassicSlime { public RedSlime(){ super( "sprites/summons/slime_red.png", 0xFFF05030 ); } }
+	public static class BlackSlime extends ClassicSlime { public BlackSlime(){ super( "sprites/summons/slime_black.png", 0xFF4A3A70 ); } }
 	public static class Goblin extends SummonSprite { public Goblin(){ super( "sprites/summons/goblin.png", 16, 18 ); } }
 	public static class EarthWisp extends SummonSprite { public EarthWisp(){ super( "sprites/summons/earth_wisp.png", 18, 16 ); } }
 	public static class Fairy extends SummonSprite { public Fairy(){ super( "sprites/summons/fairy.png", 17, 18 ); } }

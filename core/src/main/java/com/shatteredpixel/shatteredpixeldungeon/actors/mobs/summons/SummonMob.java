@@ -296,8 +296,14 @@ public abstract class SummonMob extends Mob {
 
 	@Override
 	public String description(){
+		StringBuilder evo = new StringBuilder();
+		for (Class<? extends SummonMob> n : nextForms( getClass() )){
+			if (evo.length() > 0) evo.append( ", " );
+			evo.append( Messages.get( SummonMob.class, "evo_item", Messages.get( n, "name" ), tierOf( n ) ) );
+		}
 		return Messages.get( this, "desc" ) + "\n\n" + Messages.get( SummonMob.class, "trait_" + trait.name().toLowerCase() )
-				+ "\n" + Messages.get( SummonMob.class, "tier", tier );
+				+ "\n" + Messages.get( SummonMob.class, "tier", tier )
+				+ (evo.length() > 0 ? "\n" + Messages.get( SummonMob.class, "evo", evo.toString() ) : "");
 	}
 
 	// ───── 등급별 종 (Summoning.pickSpecies)
@@ -314,6 +320,72 @@ public abstract class SummonMob extends Mob {
 		{ Astrea.class, Lunaris.class, Elysia.class, Garon.class, Silphina.class,
 				Barkan.class, Kael.class, Freya.class },
 	};
+
+	// ───── 계통: 승급해 별이 오르면 그 별 이하의 상위 종으로 진화할 수 있음 (12-23)
+	//  대지 진흙 골렘·땅 정령 → 돌 골렘 → 바위 골렘/마도 기계 → 거석 골렘
+	//  전사 고블린 → 고블린 주술사 → 오크 전사 → 미노타우로스      야수 뿔토끼 → 회색 늑대 → 켄타우로스 → 유니콘
+	//  숲   슬라임·요정·버섯 꼬마 → 꼬마 트렌트 → 엘프 궁수 → 유니콘   하늘 반딧불 정령 → 코카트리스 → (4성) 그리폰/하피
+	//  물   푸른 슬라임 → 개구리 기사 → 리자드맨 / (4성) 인어·세이렌    불   붉은 슬라임·코볼트 → 샐러맨더, 코볼트·가시 거북 → 리자드맨
+	//  어둠 검은 슬라임 → (3성) 다크엘프 → 듀라한.  5성 전설은 하나뿐이라 진화로는 얻을 수 없음
+	private static final java.util.HashMap<Class<? extends SummonMob>, Class<? extends SummonMob>[]> LINE = new java.util.HashMap<>();
+	@SafeVarargs
+	private static void line( Class<? extends SummonMob> from, Class<? extends SummonMob>... to ){ LINE.put( from, to ); }
+	static {
+		line( MudGolem.class, StoneGolem.class );
+		line( EarthWisp.class, StoneGolem.class );
+		line( StoneGolem.class, RockGolem.class, Magitech.class );
+		line( RockGolem.class, MonolithGolem.class );
+		line( Magitech.class, MonolithGolem.class );
+		line( Goblin.class, GoblinShaman.class );
+		line( GoblinShaman.class, OrcWarrior.class );
+		line( OrcWarrior.class, Minotaur.class );
+		line( HornRabbit.class, GrayWolf.class );
+		line( GrayWolf.class, Centaur.class );
+		line( Centaur.class, Unicorn.class );
+		line( Slime.class, Sapling.class );
+		line( Fairy.class, Sapling.class );
+		line( Mushling.class, Sapling.class );
+		line( Sapling.class, ElfArcher.class );
+		line( ElfArcher.class, Unicorn.class );
+		line( Firefly.class, Cockatrice.class );
+		line( Cockatrice.class, Griffin.class, Harpy.class );
+		line( BlueSlime.class, FrogKnight.class );
+		line( FrogKnight.class, Lizardman.class, Mermaid.class, Siren.class );
+		line( RedSlime.class, Salamander.class );
+		line( Kobold.class, Lizardman.class, Salamander.class );
+		line( SpikeTurtle.class, Lizardman.class );
+		line( BlackSlime.class, DarkElf.class );
+		line( DarkElf.class, Dullahan.class );
+	}
+
+	//종의 별 (TIERS에서 찾음, 없으면 0)
+	public static int tierOf( Class<?> c ){
+		for (int t = 0; t < TIERS.length; t++) for (Class<?> k : TIERS[t]) if (k == c) return t + 1;
+		return 0;
+	}
+
+	//바로 다음 모습들
+	public static ArrayList<Class<? extends SummonMob>> nextForms( Class<?> c ){
+		ArrayList<Class<? extends SummonMob>> out = new ArrayList<>();
+		Class<? extends SummonMob>[] to = LINE.get( c );
+		if (to != null) java.util.Collections.addAll( out, to );
+		return out;
+	}
+
+	//별이 stars일 때 진화할 수 있는 모습: 갈래마다 갈 수 있는 가장 높은 종
+	public static ArrayList<Class<? extends SummonMob>> evolutions( Class<?> c, int stars ){
+		ArrayList<Class<? extends SummonMob>> out = new ArrayList<>();
+		for (Class<? extends SummonMob> n : nextForms( c )){
+			if (tierOf( n ) > stars) continue;
+			ArrayList<Class<? extends SummonMob>> deeper = evolutions( n, stars );
+			if (deeper.isEmpty()){
+				if (!out.contains( n )) out.add( n );
+			} else {
+				for (Class<? extends SummonMob> d : deeper) if (!out.contains( d )) out.add( d );
+			}
+		}
+		return out;
+	}
 
 	public static Class<? extends SummonMob> random( int stars ){
 		return random( stars, null );

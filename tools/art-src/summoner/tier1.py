@@ -307,11 +307,7 @@ FIREFLY = [
 "................",
 ]
 
-SPECS = {
-  'slime':       slime((104, 196, 76)),
-  'slime_blue':  slime((84, 146, 232)),
-  'slime_red':   slime((226, 86, 70)),
-  'slime_black': slime((80, 68, 104), eye=(244, 60, 84), bub=(150, 130, 180)),
+SPECS = {      # 슬라임 넷은 slimes.py (원작 슬라임 도트에 색만 바꿈)
   'goblin':      dict(W=16, H=16, A=GOBLIN, legsB=GOBLIN_LEGS, legsB2=GOBLIN_LEGS2, C0=GOBLIN_C, C=GOBLIN_STAB, waist=10, top=3,
                       mat={'G': ((128, 186, 80),), 'g': ((128, 186, 80),), 'a': ((128, 186, 80),), 'N': ((112, 168, 70),),
                            'h': ((132, 88, 56),), 'V': ((170, 92, 62),), 'B': ((104, 70, 46),), 'P': ((112, 100, 132),),

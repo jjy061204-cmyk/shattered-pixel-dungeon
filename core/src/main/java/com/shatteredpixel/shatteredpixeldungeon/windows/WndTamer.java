@@ -536,6 +536,7 @@ public class WndTamer extends Window {
 				add( evo );
 				evoY = evo.bottom() + 2;
 			}
+			final boolean canEvo = !com.shatteredpixel.shatteredpixeldungeon.items.summoner.Summoning.evolutions( m, b.stars ).isEmpty();
 			//모드: 소환사의 소환수 승급 (같은 별끼리 합치거나 1·2성은 연금술 에너지로)
 			if (com.shatteredpixel.shatteredpixeldungeon.items.summoner.Summoning.canAscend( m )){
 				final int curStars = b.stars;
@@ -546,9 +547,23 @@ public class WndTamer extends Window {
 					}
 				};
 				asc.textColor( 0xFFE070 );
-				asc.setRect( 0, evoY, W, 18 );
+				asc.setRect( 0, evoY, canEvo ? (W - 2) / 2f : W, 18 );
 				add( asc );
-				evoY = asc.bottom() + 2;
+				if (!canEvo) evoY = asc.bottom() + 2;
+			}
+			//모드: 별이 오른 소환수는 같은 계통의 상위 종으로 진화
+			if (canEvo){
+				boolean half = com.shatteredpixel.shatteredpixeldungeon.items.summoner.Summoning.canAscend( m );
+				RedButton evo = new RedButton( Messages.get( WndTamer.class, "sm_evolve" ) ){
+					@Override
+					protected void onClick(){
+						evolveMenu( cap, m, WndPartner.this );
+					}
+				};
+				evo.textColor( 0x90F0C0 );
+				evo.setRect( half ? (W - 2) / 2f + 2 : 0, evoY, half ? (W - 2) / 2f : W, 18 );
+				add( evo );
+				evoY = evo.bottom() + 2;
 			}
 			//모드: 소환수 역소환 (4성 이하 → 시공의 결정)
 			if (com.shatteredpixel.shatteredpixeldungeon.items.summoner.Summoning.canUnsummon( m )){
@@ -583,6 +598,13 @@ public class WndTamer extends Window {
 		String body = Messages.get( WndTamer.class, "ascend_desc", m.name(), st, st + 1, need + 1, cands.size() );
 		body += "\n" + Messages.get( WndTamer.class, "ascend_crystal_desc", st, crystals );
 		if (energyWay) body += "\n" + Messages.get( WndTamer.class, "ascend_energy_desc", cost, com.shatteredpixel.shatteredpixeldungeon.Dungeon.energy );
+		//이번 승급으로 새로 열리는 진화
+		StringBuilder evo = new StringBuilder();
+		for (Class<? extends com.shatteredpixel.shatteredpixeldungeon.actors.mobs.summons.SummonMob> n : com.shatteredpixel.shatteredpixeldungeon.items.summoner.Summoning.evolutions( m, st + 1 )){
+			if (evo.length() > 0) evo.append( ", " );
+			evo.append( Messages.get( n, "name" ) );
+		}
+		if (evo.length() > 0) body += "\n" + Messages.get( WndTamer.class, "ascend_evo_desc", evo.toString() );
 		ArrayList<String> opts = new ArrayList<>();
 		if (energyWay) opts.add( Messages.get( WndTamer.class, "ascend_by_energy", cost ) );
 		opts.add( Messages.get( WndTamer.class, "ascend_by_merge", need ) );
@@ -599,7 +621,7 @@ public class WndTamer extends Window {
 				if (energyWay && i == 0){
 					from.hide();
 					com.shatteredpixel.shatteredpixeldungeon.items.summoner.Summoning.ascend( cap, m, new ArrayList<Mob>(), cost );
-					GameScene.show( new WndPartner( cap, m ) );
+					afterAscend( cap, m );
 				} else if (i == (energyWay ? 1 : 0)){
 					pickMaterial( cap, m, from, need, new ArrayList<Mob>(), 0 );
 				}
@@ -632,7 +654,7 @@ public class WndTamer extends Window {
 					if (i == 0){
 						from.hide();
 						com.shatteredpixel.shatteredpixeldungeon.items.summoner.Summoning.ascend( cap, m, chosen, 0, crys );
-						GameScene.show( new WndPartner( cap, m ) );
+						afterAscend( cap, m );
 					}
 				}
 			} );
@@ -663,6 +685,40 @@ public class WndTamer extends Window {
 					chosen.add( left.get( j ) );
 					pickMaterial( cap, m, from, need, chosen, crys );
 				}
+			}
+		} );
+	}
+
+	//승급한 뒤: 소환수 창을 다시 열고, 진화할 수 있으면 이어서 물어봄
+	static void afterAscend( TamingCapsule cap, Mob m ){
+		WndPartner w = new WndPartner( cap, m );
+		GameScene.show( w );
+		if (!com.shatteredpixel.shatteredpixeldungeon.items.summoner.Summoning.evolutions( m, com.shatteredpixel.shatteredpixeldungeon.items.summoner.Summoning.stars( m ) ).isEmpty()) evolveMenu( cap, m, w );
+	}
+
+	//진화할 모습을 고름. 오른쪽 i 단추로 그 모습의 설명을 볼 수 있고, 나중에 해도 됨
+	static void evolveMenu( final TamingCapsule cap, final Mob m, final Window from ){
+		final ArrayList<Class<? extends com.shatteredpixel.shatteredpixeldungeon.actors.mobs.summons.SummonMob>> to =
+				com.shatteredpixel.shatteredpixeldungeon.items.summoner.Summoning.evolutions( m, com.shatteredpixel.shatteredpixeldungeon.items.summoner.Summoning.stars( m ) );
+		if (to.isEmpty()) return;
+		String[] opts = new String[to.size() + 1];
+		for (int i = 0; i < to.size(); i++) opts[i] = Messages.get( WndTamer.class, "evolve", Messages.get( to.get( i ), "name" ) );
+		opts[to.size()] = Messages.get( WndTamer.class, "sm_evolve_later" );
+		GameScene.show( new WndOptions( portrait( m, 16 ), Messages.titleCase( m.name() ),
+				Messages.get( WndTamer.class, "sm_evolve_desc", m.name() ), opts ){
+			@Override
+			protected boolean hasInfo( int i ){ return i < to.size(); }
+			@Override
+			protected void onInfo( int i ){
+				Mob n = com.watabou.utils.Reflection.newInstance( to.get( i ) );
+				if (n != null) GameScene.show( new WndTitledMessage( portrait( n, 32 ), Messages.titleCase( n.name() ), n.description() ) );
+			}
+			@Override
+			protected void onSelect( int i ){
+				if (i < 0 || i >= to.size()) return;
+				from.hide();
+				Mob n = com.shatteredpixel.shatteredpixeldungeon.items.summoner.Summoning.evolve( cap, m, to.get( i ) );
+				GameScene.show( new WndPartner( cap, n == null ? m : n ) );
 			}
 		} );
 	}
