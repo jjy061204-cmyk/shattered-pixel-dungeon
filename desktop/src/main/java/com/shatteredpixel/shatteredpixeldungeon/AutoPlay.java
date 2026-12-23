@@ -55,6 +55,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		for (int b = 0; b * 9 < nb; b++) list.add( new Sc( "p03_summon" + (b < 10 ? "0" : "") + b, 3, null, false, "summon" ) );
 		list.add( new Sc( "p03_overlap", 3, null, false, "overlap" ) );
 		list.add( new Sc( "p03_rose", 3, null, false, "rose" ) );
+		list.add( new Sc( "p03_gear", 3, null, false, "rosegear" ) );
 		list.add( new Sc( "p25_ending", 25, null, false, "end" ) );
 		if (a.length > 0 && !a[0].isEmpty()) for (Iterator<Sc> it = list.iterator(); it.hasNext();) if (!it.next().name.matches( a[0] )) it.remove();
 		Game.version = "4.0.2"; Game.versionCode = 922;
@@ -227,6 +228,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		}
 		if (s.kind.equals( "overlap" )) overlap( h );
 		if (s.kind.equals( "rose" )) rose( h );
+		if (s.kind.equals( "rosegear" )) gear( h );
 		if (s.kind.equals( "end" )) for (Mob m : Dungeon.level.mobs.toArray( new Mob[0] )) if (m.alignment == Char.Alignment.ENEMY) m.destroy();
 	}
 
@@ -263,6 +265,48 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		if (turns == 30){ Bundle b = new Bundle(); b.put( "g", spirit ); Mob g = (Mob) b.get( "g" ); Class now = g.sprite().getClass(); rose.level( 9 ); Class low = g.sprite().getClass(); rose.level( 10 );
 			log( "ROSE 저장 뒤 +10=" + now.getSimpleName() + " +9=" + low.getSimpleName() + " 장미의 유령 그대로=" + (rose.status() != null) ); film( "die", 24 ); spirit.die( null ); waitUntil = System.currentTimeMillis() + 2200; return; }
 		if (turns == 31){ live = 0; log( "ROSE 사라진 뒤 상태=" + rose.status() ); Game.switchScene( com.shatteredpixel.shatteredpixeldungeon.scenes.SurfaceScene.class ); waitUntil = System.currentTimeMillis() + 60000; return; }
+	}
+
+	//유령 전용 장비: 퀘스트 보상 받기(표시) → 장미의 유령에게 돌려주기(확인 창) → 모험의 기록·여정의 발걸음, 장미 강화에 따라 오르는지, 팔기·장착·변환 막힘, 저장
+	com.shatteredpixel.shatteredpixeldungeon.items.weapon.Weapon giftW; com.shatteredpixel.shatteredpixeldungeon.items.armor.Armor giftA; Window gw;
+	static final Class ROSE = com.shatteredpixel.shatteredpixeldungeon.items.artifacts.DriedRose.class;
+	Object call( Object o, Class c, String m, Class[] t, Object... a ) throws Exception { Method x = c.getDeclaredMethod( m, t ); x.setAccessible( true ); return x.invoke( o, a ); }
+	Window roseWindow() throws Exception { java.lang.reflect.Constructor k = Class.forName( ROSE.getName() + "$WndGhostHero" ).getDeclaredConstructor( ROSE ); k.setAccessible( true ); Window w = (Window) k.newInstance( rose ); GameScene.show( w ); return w; }
+	Window top() throws Exception { Field f = Group.class.getDeclaredField( "members" ); f.setAccessible( true ); Window r = null; for (Object g : (ArrayList) f.get( Game.scene() )) if (g instanceof Window) r = (Window) g; return r; }
+	void gear( Hero h ){
+		rose( h ); rose.level( 2 );
+		com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Ghost g = new com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Ghost(); g.pos = at( 0, -2 ); GameScene.add( g );
+		giftW = new com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Spear(); giftW.level( 1 ); giftA = new MailArmor(); giftA.level( 3 );
+		com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Ghost.Quest.weapon = giftW; com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Ghost.Quest.armor = giftA;
+		com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Ghost.Quest.enchant = new com.shatteredpixel.shatteredpixeldungeon.items.weapon.enchantments.Blazing(); com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Ghost.Quest.glyph = new com.shatteredpixel.shatteredpixeldungeon.items.armor.glyphs.Obfuscation();
+		try {
+			com.shatteredpixel.shatteredpixeldungeon.windows.WndSadGhost w = new com.shatteredpixel.shatteredpixeldungeon.windows.WndSadGhost( g, 1 );
+			call( w, w.getClass(), "selectReward", new Class[]{ com.shatteredpixel.shatteredpixeldungeon.items.Item.class }, giftW );
+		} catch (Exception e){ log( "GEAR " + e ); e.printStackTrace( System.out ); }
+		giftA.identify(); giftA.collect();
+		log( "GEAR 받음 무기표시=" + giftW.ghostGift + " 갑옷표시=" + giftA.ghostGift + " 마법=" + giftW.enchantment + " 가방=" + h.belongings.contains( giftW ) + "/" + h.belongings.contains( giftA ) );
+	}
+	void gearStep( Hero h ) throws Exception {
+		waitUntil = System.currentTimeMillis() + 700; Class wc = Class.forName( ROSE.getName() + "$WndGhostHero" ), it = com.shatteredpixel.shatteredpixeldungeon.items.Item.class;
+		if (turns == 1) return;
+		if (turns == 2){ GameScene.show( new com.shatteredpixel.shatteredpixeldungeon.windows.WndInfoItem( giftW ) ); return; }
+		if (turns == 3){ gw = roseWindow(); call( gw, wc, "confirmGift", new Class[]{ it }, giftW ); return; }
+		if (turns == 4){ gw = roseWindow(); call( gw, wc, "confirmGift", new Class[]{ it }, giftW ); call( top(), top().getClass(), "onSelect", new Class[]{ int.class }, 0 ); top().hide();
+			call( gw, wc, "confirmGift", new Class[]{ it }, giftA ); call( top(), top().getClass(), "onSelect", new Class[]{ int.class }, 0 ); top().hide();
+			log( "GEAR 바뀜 " + rose.ghostWeapon().title() + " / " + rose.ghostArmor().title() + " 남은 원본=" + h.belongings.contains( giftW ) + "/" + h.belongings.contains( giftA ) + " 마법=" + rose.ghostWeapon().enchantment + "/" + rose.ghostArmor().glyph ); return; }
+		if (turns == 5){ GameScene.show( new com.shatteredpixel.shatteredpixeldungeon.windows.WndInfoItem( rose.ghostWeapon() ) ); return; }
+		if (turns == 6){ GameScene.show( new com.shatteredpixel.shatteredpixeldungeon.windows.WndInfoItem( rose.ghostArmor() ) ); return; }
+		if (turns == 7){ com.shatteredpixel.shatteredpixeldungeon.items.weapon.Weapon w = rose.ghostWeapon(); com.shatteredpixel.shatteredpixeldungeon.items.armor.Armor a = rose.ghostArmor(); String s = "";
+			while (rose.level() < 10){ rose.upgrade(); s += " 장미" + rose.level() + ":+" + w.level() + "/+" + a.level() + " " + w.min() + "~" + w.max() + " 막기" + a.DRMin() + "~" + a.DRMax(); }
+			log( "GEAR 장미 따라 " + s ); log( "GEAR 유령 피해 " + spirit.damageRoll() + "," + spirit.damageRoll() + "," + spirit.damageRoll() + " 막기 " + spirit.drRoll() + " 힘=" + rose.ghostStrength() );
+			for (com.shatteredpixel.shatteredpixeldungeon.items.EquipableItem e : new com.shatteredpixel.shatteredpixeldungeon.items.EquipableItem[]{ w, a }) log( "GEAR " + e.trueName() + " 팔기=" + com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Shopkeeper.canSell( e ) + " 값=" + e.value() + " 동작=" + e.actions( h ) + " 끼기=" + e.doEquip( h ) + " 강화가능=" + e.isUpgradable() + " 변환=" + call( new com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfTransmutation(), com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfTransmutation.class, "usableOnItem", new Class[]{ it }, e ) );
+			Bundle b = new Bundle(); b.put( "r", rose ); com.shatteredpixel.shatteredpixeldungeon.items.artifacts.DriedRose r2 = (com.shatteredpixel.shatteredpixeldungeon.items.artifacts.DriedRose) b.get( "r" ); log( "GEAR 저장 뒤 " + r2.ghostWeapon().title() + " / " + r2.ghostArmor().title() + " " + r2.ghostWeapon().getClass().getSimpleName() );
+			roseWindow(); return; }
+		if (turns == 8){ rose.ghostWeapon().collect(); rose.ghostArmor().collect(); GameScene.show( new com.shatteredpixel.shatteredpixeldungeon.windows.WndBag( h.belongings.backpack ) ); return; }
+		if (turns == 9){ GameScene.show( new com.shatteredpixel.shatteredpixeldungeon.windows.WndUseItem( null, rose.ghostWeapon() ) ); return; }
+		if (turns == 10){ Dungeon.level.drop( new com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.AdventureRecord(), at( -1, 1 ) ); Dungeon.level.drop( new com.shatteredpixel.shatteredpixeldungeon.items.armor.JourneySteps(), at( 1, -1 ) ); return; }
+		if (turns == 11){ shot( "floor", 1 ); return; }
+		next();
 	}
 
 	//큰 소환수 뒤의 묘비·풀·벽, 나란히 선 큰 소환수, 영웅 바로 앞을 막고 선 큰 소환수
@@ -314,7 +358,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 
 	void closeWindows() throws Exception {
 		Field f = Group.class.getDeclaredField( "members" ); f.setAccessible( true );
-		for (Object g : new ArrayList<Object>( (ArrayList) f.get( Game.scene() ) )) if (g instanceof Window){ shot( "window", 2 ); ((Window) g).hide(); }
+		for (Object g : new ArrayList<Object>( (ArrayList) f.get( Game.scene() ) )) if (g instanceof Window){ shot( "window", list.get( idx ).kind.equals( "rosegear" ) ? 12 : 2 ); ((Window) g).hide(); }
 	}
 
 	HashSet<Integer> danger() throws Exception {
@@ -376,6 +420,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		}
 		if (s.kind.equals( "overlap" )){ overlapStep( h, s ); return; }
 		if (s.kind.equals( "rose" )){ roseStep( h ); return; }
+		if (s.kind.equals( "rosegear" )){ gearStep( h ); return; }
 		if (s.kind.equals( "look" )){ if (turns > 3) next(); else h.rest( false ); if (turns <= 3) h.next(); return; }
 		if (s.kind.equals( "end" )){
 			if (!l.adjacent( h.pos, l.exit() )){

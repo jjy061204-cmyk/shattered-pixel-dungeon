@@ -71,6 +71,8 @@ public class ScrollOfTransmutation extends InventoryScroll {
 	protected boolean usableOnItem(Item item) {
 		//all melee weapons, except pickaxe when in a mining level
 		if (item instanceof MeleeWeapon){
+			//모드: 장미의 유령 전용 무기는 바꿀 수 없음
+			if (item instanceof com.shatteredpixel.shatteredpixeldungeon.items.artifacts.RoseGear) return false;
 			//모드: 6티어 엑스칼리버는 바꿀 수 없음
 			if (item instanceof com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Excalibur) return false;
 			//모드: 마법 기사의 에테르 점토는 영웅과 함께 자라는 하나뿐인 무기라 다른 무기로 바뀌면 안 됨
@@ -262,6 +264,7 @@ public class ScrollOfTransmutation extends InventoryScroll {
 		n.cursed = w.cursed;
 		n.augment = w.augment;
 		n.enchantHardened = w.enchantHardened;
+		n.ghostGift = w.ghostGift;   //모드: 유령에게서 받은 무기는 모습이 바뀌어도 받은 무기
 
 		//technically a new set, ensure old one is destroyed (except for darts)
 		if (w instanceof MissileWeapon && w.isUpgradable()){

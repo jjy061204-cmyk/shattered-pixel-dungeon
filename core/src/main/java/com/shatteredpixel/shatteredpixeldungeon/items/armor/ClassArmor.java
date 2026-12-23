@@ -247,7 +247,7 @@ abstract public class ClassArmor extends Armor {
 
 							@Override
 							public boolean itemSelectable(Item item) {
-								return item instanceof Armor;
+								return item instanceof Armor && !(item instanceof com.shatteredpixel.shatteredpixeldungeon.items.artifacts.RoseGear);
 							}
 
 							@Override

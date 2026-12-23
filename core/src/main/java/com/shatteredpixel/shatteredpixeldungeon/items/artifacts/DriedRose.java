@@ -47,11 +47,14 @@ import com.shatteredpixel.shatteredpixeldungeon.effects.Speck;
 import com.shatteredpixel.shatteredpixeldungeon.effects.particles.ShaftParticle;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.items.armor.Armor;
+import com.shatteredpixel.shatteredpixeldungeon.items.armor.JourneySteps;
+import com.shatteredpixel.shatteredpixeldungeon.items.EquipableItem;
 import com.shatteredpixel.shatteredpixeldungeon.items.bags.Bag;
 import com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfEnergy;
 import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfRetribution;
 import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.exotic.ScrollOfPsionicBlast;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.Weapon;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.AdventureRecord;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.MeleeWeapon;
 import com.shatteredpixel.shatteredpixeldungeon.journal.Catalog;
 import com.shatteredpixel.shatteredpixeldungeon.levels.VaultLevel;
@@ -73,6 +76,7 @@ import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
 import com.shatteredpixel.shatteredpixeldungeon.windows.IconTitle;
 import com.shatteredpixel.shatteredpixeldungeon.windows.WndBag;
 import com.shatteredpixel.shatteredpixeldungeon.windows.WndInfoItem;
+import com.shatteredpixel.shatteredpixeldungeon.windows.WndOptions;
 import com.shatteredpixel.shatteredpixeldungeon.windows.WndQuest;
 import com.shatteredpixel.shatteredpixeldungeon.windows.WndUseItem;
 import com.watabou.noosa.Game;
@@ -352,6 +356,7 @@ public class DriedRose extends Artifact {
 		}
 
 		super.upgrade();
+		gearFollows();
 
 		//모드: 완전해진 장미 — 이미 불러낸 유령이 그 자리에서 모험가 시절의 모습을 되찾음
 		if (restored()){
@@ -360,6 +365,40 @@ public class DriedRose extends Artifact {
 		}
 
 		return this;
+	}
+
+	//모드: 유령 전용 장비의 강화 수치는 장미를 따라감
+	private void gearFollows(){
+		if (weapon instanceof RoseGear) ((RoseGear) weapon).followRose( level() );
+		if (armor instanceof RoseGear)  ((RoseGear) armor).followRose( level() );
+	}
+
+	private static boolean isGift( Item item ){
+		return item instanceof Weapon ? ((Weapon) item).ghostGift : item instanceof Armor && ((Armor) item).ghostGift;
+	}
+
+	//모드: 유령 퀘스트에서 받은 장비에 유령의 추억이 깃들어 전용 장비가 됨. 마법 부여·상형문자와 조정은 그대로 옮겨 감
+	private Item remember( Item item ){
+		if (item instanceof MeleeWeapon){
+			MeleeWeapon from = (MeleeWeapon) item;
+			AdventureRecord to = new AdventureRecord();
+			to.setBase( from.trueLevel() );
+			to.enchantment = from.enchantment;
+			to.enchantHardened = from.enchantHardened;
+			to.augment = from.augment;
+			to.charms.addAll( from.charms );   //붙여 둔 부착물은 떼어 낼 수 있음
+			to.followRose( level() );
+			return to;
+		} else {
+			Armor from = (Armor) item;
+			JourneySteps to = new JourneySteps();
+			to.setBase( from.trueLevel() );
+			to.inscribe( from.glyph );
+			to.glyphHardened = from.glyphHardened;
+			to.augment = from.augment;
+			to.followRose( level() );
+			return to;
+		}
 	}
 
 	//모드: +10이 된 장미의 유령은 모험가 시절의 모습 (능력치는 그대로)
@@ -939,9 +978,58 @@ public class DriedRose extends Artifact {
 		
 		private ItemButton btnWeapon;
 		private ItemButton btnArmor;
+		private final DriedRose rose;
+
+		//가방이나 몸에서 내려 유령에게 들려줌
+		private void outfit( Item item ){
+			if (item.isEquipped(Dungeon.hero)){
+				((EquipableItem) item).doUnequip(Dungeon.hero, false, false);
+			} else {
+				item.detach(Dungeon.hero.belongings.backpack);
+			}
+			if (item instanceof RoseGear) ((RoseGear) item).followRose( rose.level() );
+			hand(item);
+		}
+
+		private void hand( Item item ){
+			if (item instanceof MeleeWeapon){
+				rose.weapon = (MeleeWeapon) item;
+				btnWeapon.item(rose.weapon);
+			} else {
+				rose.armor = (Armor) item;
+				btnArmor.item(rose.armor);
+			}
+			updateQuickslot();
+		}
+
+		//모드: 유령 퀘스트에서 받은 장비 — 되돌릴 수 없으니 한 번 묻고 바꿈
+		private void confirmGift( final Item item ){
+			final Item gear = rose.remember( item );
+			GameScene.show(new WndOptions( new ItemSprite( gear ),
+					Messages.titleCase( gear.title() ),
+					Messages.get( WndGhostHero.class, "gift_warn", item.name(), Messages.get( gear, "name" ) ),
+					Messages.get( WndGhostHero.class, "gift_yes" ),
+					Messages.get( WndGhostHero.class, "gift_no" )){
+				@Override
+				protected void onSelect( int index ){
+					if (index != 0) return;
+					outfit( item );
+					hand( gear );
+					gear.identify();
+					GLog.p( Messages.get( DriedRose.class, "remembered", Messages.get( gear, "name" ) ) );
+					Sample.INSTANCE.play( Assets.Sounds.GHOST );
+					if (rose.ghost != null && rose.ghost.sprite != null && rose.ghost.sprite.visible){
+						rose.ghost.sprite.emitter().start( Speck.factory( Speck.LIGHT ), 0.2f, 5 );
+					}
+				}
+			});
+		}
 		
 		WndGhostHero(final DriedRose rose){
 			
+			this.rose = rose;
+			rose.gearFollows();
+
 			IconTitle titlebar = new IconTitle();
 			titlebar.icon( new ItemSprite(rose) );
 			titlebar.label( Messages.get(this, "title") );
@@ -985,12 +1073,17 @@ public class DriedRose extends Artifact {
 							public void onSelect(Item item) {
 								if (!(item instanceof MeleeWeapon)) {
 									//do nothing, should only happen when window is cancelled
+								} else if (item instanceof RoseGear) {
+									//모드: 유령 전용 장비는 힘·고유 아이템 제한 없이
+									outfit(item);
 								} else if (item.unique) {
 									GLog.w( Messages.get(WndGhostHero.class, "cant_unique"));
 									hide();
 								} else if (item.cursed || !item.cursedKnown) {
 									GLog.w(Messages.get(WndGhostHero.class, "cant_cursed"));
 									hide();
+								} else if (isGift(item)) {
+									confirmGift(item);
 								}  else if (!item.levelKnown && ((MeleeWeapon)item).STRReq(0) > rose.ghostStrength()){
 									GLog.w( Messages.get(WndGhostHero.class, "cant_strength_unknown"));
 									hide();
@@ -998,13 +1091,7 @@ public class DriedRose extends Artifact {
 									GLog.w( Messages.get(WndGhostHero.class, "cant_strength"));
 									hide();
 								} else {
-									if (item.isEquipped(Dungeon.hero)){
-										((MeleeWeapon) item).doUnequip(Dungeon.hero, false, false);
-									} else {
-										item.detach(Dungeon.hero.belongings.backpack);
-									}
-									rose.weapon = (MeleeWeapon) item;
-									item(rose.weapon);
+									outfit(item);
 								}
 								
 							}
@@ -1060,12 +1147,17 @@ public class DriedRose extends Artifact {
 							public void onSelect(Item item) {
 								if (!(item instanceof Armor)) {
 									//do nothing, should only happen when window is cancelled
+								} else if (item instanceof RoseGear) {
+									//모드: 유령 전용 장비는 힘·고유 아이템 제한 없이
+									outfit(item);
 								} else if (item.unique || ((Armor) item).checkSeal() != null) {
 									GLog.w( Messages.get(WndGhostHero.class, "cant_unique"));
 									hide();
 								} else if (item.cursed || !item.cursedKnown) {
 									GLog.w(Messages.get(WndGhostHero.class, "cant_cursed"));
 									hide();
+								} else if (isGift(item)) {
+									confirmGift(item);
 								}  else if (!item.levelKnown && ((Armor)item).STRReq(0) > rose.ghostStrength()){
 									GLog.w( Messages.get(WndGhostHero.class, "cant_strength_unknown"));
 									hide();
@@ -1073,13 +1165,7 @@ public class DriedRose extends Artifact {
 									GLog.w( Messages.get(WndGhostHero.class, "cant_strength"));
 									hide();
 								} else {
-									if (item.isEquipped(Dungeon.hero)){
-										((Armor) item).doUnequip(Dungeon.hero, false, false);
-									} else {
-										item.detach(Dungeon.hero.belongings.backpack);
-									}
-									rose.armor = (Armor) item;
-									item(rose.armor);
+									outfit(item);
 								}
 								
 							}

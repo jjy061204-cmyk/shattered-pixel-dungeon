@@ -1204,12 +1204,16 @@ public class ItemSpriteSheet {
 	public static final int SUMMON_TOME       =                     xy(6, 53);  //『이차원 소환서』
 	public static final int TIME_CRYSTAL      =                     xy(7, 53);  //시공의 결정 1~4성 (7~10칸)
 	public static final int CONTRACT_SEAL     =                     xy(11, 53); //계약의 인장
+	public static final int ADVENTURE_RECORD  =                     xy(12, 53); //모험의 기록 (장미의 유령 전용, tools/art-src/rose_spirit/gear_icons.py)
+	public static final int JOURNEY_STEPS     =                     xy(13, 53); //여정의 발걸음
 	static{
 		assignItemRect( SUMMON_SCROLL, 15, 14 );
 		assignItemRect( CONTRACT_RING, 8, 10 );
 		assignItemRect( SUMMON_VAULT, 14, 13 );
 		assignItemRect( SUMMON_TOME, 15, 15 );
 		assignItemRect( CONTRACT_SEAL, 15, 15 );
+		assignItemRect( ADVENTURE_RECORD, 15, 15 );
+		assignItemRect( JOURNEY_STEPS, 14, 11 );
 		for (int k = 0; k < 4; k++) assignItemRect( TIME_CRYSTAL + k, 12, 14 );
 	}
 	static{
