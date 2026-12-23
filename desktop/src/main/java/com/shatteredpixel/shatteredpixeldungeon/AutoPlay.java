@@ -105,7 +105,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 			if (!(Game.scene() instanceof WelcomeScene || Game.scene() instanceof TitleScene)) return;
 			leaving = true;
 			GamesInProgress.curSlot = 1; GamesInProgress.selectedClass = HeroClass.WARRIOR;
-			if (!list.isEmpty() && list.get( 0 ).kind.equals( "overlap" )){ GamesInProgress.selectedClass = HeroClass.TAMER; AnotherMode.selected = true; }
+			if (!list.isEmpty() && list.get( 0 ).kind.equals( "overlap" )){ GamesInProgress.selectedClass = HeroClass.TAMER; AnotherMode.unlock( HeroClass.TAMER ); AnotherMode.selected = true; }
 			Dungeon.hero = null; Dungeon.daily = false; Dungeon.initSeed();
 			InterlevelScene.mode = InterlevelScene.Mode.DESCEND;
 			Game.switchScene( InterlevelScene.class );
@@ -231,9 +231,9 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		for (int x = -8; x <= 8; x++) for (int y = -7; y <= 7; y++) Level.set( at( x, y ), Math.abs( x ) == 8 || Math.abs( y ) == 7 ? Terrain.WALL : Terrain.EMPTY );
 		int[][] st = { {-4,-3}, {-5,-2}, {-3,-3}, {3,-3}, {4,-3}, {5,-2}, {-4,2}, {-3,2}, {0,-4} };
 		for (int[] q : st) Level.set( at( q[0], q[1] ), Terrain.STATUE );
-		for (int[] q : new int[][]{ {4,2}, {5,2}, {3,3}, {4,3}, {5,3} }) Level.set( at( q[0], q[1] ), Terrain.HIGH_GRASS );
+		for (int[] q : new int[][]{ {-1,3}, {0,3}, {1,3}, {2,3}, {0,4}, {1,4}, {2,4}, {1,2} }) Level.set( at( q[0], q[1] ), Terrain.HIGH_GRASS );
 		h.pos = at( 0, 0 ); h.sprite.place( h.pos ); Dungeon.level.buildFlagMaps(); Dungeon.level.cleanWalls(); GameScene.updateMap(); Arrays.fill( Dungeon.level.mapped, true ); Dungeon.observe(); GameScene.updateFog();
-		Object[][] ms = { { SummonMob.EarthLord.class, -4, -2 }, { SummonMob.ElderTreant.class, 4, -2 }, { SummonMob.Dullahan.class, 0, 1 }, { SummonMob.MountainTurtle.class, -4, 3 }, { SummonMob.FrogKing.class, 4, 4 },
+		Object[][] ms = { { SummonMob.EarthLord.class, -4, -2 }, { SummonMob.ElderTreant.class, 4, -2 }, { SummonMob.Dullahan.class, 0, 1 }, { SummonMob.MountainTurtle.class, -4, 3 }, { SummonMob.FrogKing.class, 1, 4 },
 				{ SummonMob.Goblin.class, -4, -4 }, { SummonMob.Griffin.class, 1, -6 }, { SummonMob.Unicorn.class, -1, -3 }, { SummonMob.Minotaur.class, -5, 3 }, { SummonMob.EarthLord.class, 7, 0 } };
 		int i = 0;
 		for (Object[] q : ms){ Mob m = TamerPartner.create( (Class) q[0], 20, 2000 + i, null, false, null ); m.pos = at( (Integer) q[1], (Integer) q[2] ); if (i != 2) m.state = m.PASSIVE; else front = m; i++; GameScene.add( m ); }
@@ -248,7 +248,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		if (turns == 6){ log( "FRONT 뒤 " + (front.pos - h.pos) + " w=" + Dungeon.level.width() ); shot( "b", 1 ); waitUntil = System.currentTimeMillis() + 600; return; }
 		if (turns == 7){
 			ContractSeal a = (ContractSeal) h.belongings.artifact; Bundle b = new Bundle(); b.put( "x", a ); ContractSeal c = (ContractSeal) b.get( "x" );
-			a.execute( h, ContractSeal.AC_DIRECT ); Field f = GameScene.class.getDeclaredField( "cellSelector" ); f.setAccessible( true ); com.shatteredpixel.shatteredpixeldungeon.scenes.CellSelector cs = (com.shatteredpixel.shatteredpixeldungeon.scenes.CellSelector) f.get( null ); cs.select( at( 2, 3 ), 0 );
+			a.execute( h, ContractSeal.AC_DIRECT ); Field f = GameScene.class.getDeclaredField( "cellSelector" ); f.setAccessible( true ); com.shatteredpixel.shatteredpixeldungeon.scenes.CellSelector cs = (com.shatteredpixel.shatteredpixeldungeon.scenes.CellSelector) f.get( null ); cs.select( at( 3, 1 ), 0 );
 			log( "SEAL 저장 " + c + " / 지시 뒤 front 목표" ); return; }
 		if (turns <= 12){ h.rest( false ); h.next(); return; }
 		if (turns == 13){ log( "FRONT 지시 뒤 " + (front.pos % Dungeon.level.width() - ox) + "," + (front.pos / Dungeon.level.width() - oy) );
