@@ -90,7 +90,7 @@ public abstract class WeaponCharm extends Item {
 				}
 				@Override
 				public boolean itemSelectable( Item item ) {
-					return item instanceof MeleeWeapon;
+					return item instanceof MeleeWeapon && !(item instanceof com.shatteredpixel.shatteredpixeldungeon.items.artifacts.RoseGear);   //부착물은 영웅이 때릴 때만 듣는데, 유령 전용 무기는 영웅이 못 씀
 				}
 				@Override
 				public void onSelect( Item item ) {

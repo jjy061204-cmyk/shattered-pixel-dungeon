@@ -261,7 +261,8 @@ public class ItemSlot extends Button {
 			itemIcon.frame(ItemSpriteSheet.Icons.film.get(item.icon));
 			add(itemIcon);
 
-		} else if (item instanceof Weapon || item instanceof Armor) {
+		} else if ((item instanceof Weapon || item instanceof Armor)
+				&& !(item instanceof com.shatteredpixel.shatteredpixeldungeon.items.artifacts.RoseGear)) {   //유령 전용 장비는 영웅의 힘과 상관없음
 
 			if (item.levelKnown){
 				int str = item instanceof Weapon ? ((Weapon)item).STRReq() : ((Armor)item).STRReq();

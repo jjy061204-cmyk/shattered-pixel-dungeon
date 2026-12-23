@@ -75,6 +75,7 @@ public class PotionOfMastery extends ExoticPotion {
 
 		@Override
 		public boolean itemSelectable(Item item) {
+			if (item instanceof com.shatteredpixel.shatteredpixeldungeon.items.artifacts.RoseGear) return false;   //모드: 유령 전용 장비
 			return
 					(item instanceof Weapon && !(item instanceof SpiritBow) && !((Weapon) item).masteryPotionBonus)
 					|| (item instanceof Armor && !((Armor) item).masteryPotionBonus);

@@ -117,6 +117,9 @@ public class Armor extends EquipableItem {
 	public boolean glyphHardened = false;
 	public boolean curseInfusionBonus = false;
 	public boolean masteryPotionBonus = false;
+	//모드: 슬픈 유령 퀘스트에서 받은 장비 (장미의 유령에게 들려주면 전용 장비로 바뀜 — DriedRose.remember)
+	public boolean ghostGift = false;
+	private static final String GHOST_GIFT = "ghost_gift";
 	
 	protected BrokenSeal seal;
 	
@@ -155,6 +158,7 @@ public class Armor extends EquipableItem {
 		bundle.put( MASTERY_POTION_BONUS, masteryPotionBonus );
 		bundle.put( SEAL, seal);
 		bundle.put( AUGMENT, augment);
+		if (ghostGift) bundle.put( GHOST_GIFT, true );
 	}
 
 	@Override
@@ -169,11 +173,13 @@ public class Armor extends EquipableItem {
 		seal = (BrokenSeal)bundle.get(SEAL);
 		
 		augment = bundle.getEnum(AUGMENT, Augment.class);
+		ghostGift = bundle.getBoolean( GHOST_GIFT );
 	}
 
 	@Override
 	public void reset() {
 		super.reset();
+		ghostGift = false;   //모드: 다음 모험으로 넘어간 유품은 유령의 선물이 아님
 		usesLeftToID = USES_TO_ID;
 		availableUsesToID = USES_TO_ID/2f;
 		//armor can be kept in bones between runs, the seal cannot.
@@ -610,6 +616,8 @@ public class Armor extends EquipableItem {
 				info += " " + Messages.get(Armor.class, "probably_too_heavy");
 			}
 		}
+
+		if (ghostGift) info += "\n\n" + Messages.get(com.shatteredpixel.shatteredpixeldungeon.items.artifacts.DriedRose.class, "gift");
 
 		switch (augment) {
 			case EVASION:

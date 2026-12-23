@@ -354,6 +354,7 @@ public class MeleeWeapon extends Weapon {
 		}
 		//모드: 테이머의 무기 힘 페널티 안내
 		if (!(this instanceof com.shatteredpixel.shatteredpixeldungeon.items.summoner.SummonTome)) info += Weapon.tamerNote();
+		if (ghostGift) info += "\n\n" + Messages.get(com.shatteredpixel.shatteredpixeldungeon.items.artifacts.DriedRose.class, "gift");
 		//모드: 부착물
 		String charmInfo = com.shatteredpixel.shatteredpixeldungeon.items.platinum.WeaponCharm.info(this);
 		if (!charmInfo.isEmpty()) info += "\n\n" + charmInfo;

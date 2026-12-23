@@ -81,6 +81,10 @@ public class WndSadGhost extends Window {
 		message.setPos(0, titlebar.bottom() + GAP);
 		add( message );
 
+		//모드: 유령에게서 받은 장비라는 표시 (메마른 장미의 유령에게 들려주면 전용 장비로 바뀜)
+		if (Ghost.Quest.weapon != null) Ghost.Quest.weapon.ghostGift = true;
+		if (Ghost.Quest.armor != null)  Ghost.Quest.armor.ghostGift = true;
+
 		ItemButton btnWeapon = new ItemButton(){
 			@Override
 			protected void onClick() {

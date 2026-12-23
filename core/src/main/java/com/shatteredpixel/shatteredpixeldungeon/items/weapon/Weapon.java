@@ -134,6 +134,9 @@ abstract public class Weapon extends KindOfWeapon {
 	public boolean enchantHardened = false;
 	public boolean curseInfusionBonus = false;
 	public boolean masteryPotionBonus = false;
+	//모드: 슬픈 유령 퀘스트에서 받은 장비 (장미의 유령에게 들려주면 전용 장비로 바뀜 — DriedRose.remember)
+	public boolean ghostGift = false;
+	private static final String GHOST_GIFT = "ghost_gift";
 	
 	@Override
 	public int proc( Char attacker, Char defender, int damage ) {
@@ -238,6 +241,7 @@ abstract public class Weapon extends KindOfWeapon {
 		bundle.put( CURSE_INFUSION_BONUS, curseInfusionBonus );
 		bundle.put( MASTERY_POTION_BONUS, masteryPotionBonus );
 		bundle.put( AUGMENT, augment );
+		if (ghostGift) bundle.put( GHOST_GIFT, true );
 		if (!charms.isEmpty()){
 			int[] c = new int[charms.size()];
 			for (int i = 0; i < c.length; i++) c[i] = charms.get( i );
@@ -256,6 +260,7 @@ abstract public class Weapon extends KindOfWeapon {
 		masteryPotionBonus = bundle.getBoolean( MASTERY_POTION_BONUS );
 
 		augment = bundle.getEnum(AUGMENT, Augment.class);
+		ghostGift = bundle.getBoolean( GHOST_GIFT );
 		charms.clear();
 		if (bundle.contains( "charms" )) for (int c : bundle.getIntArray( "charms" )) charms.add( c );
 	}
@@ -263,6 +268,7 @@ abstract public class Weapon extends KindOfWeapon {
 	@Override
 	public void reset() {
 		super.reset();
+		ghostGift = false;   //모드: 다음 모험으로 넘어간 유품은 유령의 선물이 아님
 		usesLeftToID = usesToID();
 		availableUsesToID = usesToID()/2f;
 	}

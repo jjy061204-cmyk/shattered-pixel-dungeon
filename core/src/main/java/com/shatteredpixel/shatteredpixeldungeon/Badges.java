@@ -554,6 +554,8 @@ public class Badges {
 	}
 	
 	public static void validateItemLevelAquired( Item item ) {
+		//모드: 장미를 따라 저절로 오르는 유령 전용 장비는 강화한 것으로 치지 않음
+		if (item instanceof com.shatteredpixel.shatteredpixeldungeon.items.artifacts.RoseGear) return;
 		
 		// This method should be called:
 		// 1) When an item is obtained (Item.collect)
