@@ -1,0 +1,38 @@
+Note: /home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/SPD-classes/src/main/java/com/watabou/noosa/TextInput.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+Note: /home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/desktop/src/main/java/com/shatteredpixel/shatteredpixeldungeon/AutoPlay.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+[Controllers] added manager for application, 1 managers active
+[GAME] @@ 던전의 25층으로 올라왔다.
+[GAME] @@ 던전의 23층으로 돌아왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 초보 탐험가 (6레벨 도달)
+AP START p03_rose 화면층=23 level=HallsLevel feel=NONE view=8/8 lvl=6 HT=45 +1
+AP ROSE quest=true actions=[DROP, THROW, UNEQUIP, SUMMON, OUTFIT]
+[GAME] -- 슬픈 유령: "안녕하신가, 전사(이)여." 
+AP   t1 boss=- enemies=0 taken=0 max=0
+AP ROSE 전 GhostSprite 이름=슬픈 유령 HP=130/130 장미=9
+[GAME] -- 모험가의 영혼: "이 손, 이 목소리... 장미가 내 예전 모습을 기억하고 있었어." 
+[GAME] ++ 장미가 완전해졌다!
+AP ROSE 뒤 RoseSpiritSprite 이름=모험가의 영혼 HP=130/130 장미=10
+[GAME] -- 모험가의 영혼: "이동중..." 
+[GAME] -- 모험가의 영혼: "그 쪽으로 갈게." 
+[GAME] -- 모험가의 영혼: "알았어, 저 녀석을 공격할게." 
+AP   t21 boss=- enemies=1 taken=0 max=0
+AP ROSE 저장 뒤 +10=RoseSpiritSprite +9=GhostSprite 장미의 유령 그대로=true
+[GAME] -- 모험가의 영혼: "행운을 빌어..." 
+AP ROSE 사라진 뒤 상태=0%
+AP DONE
