@@ -110,6 +110,7 @@ runtime {
 dependencies {
     implementation project(':core')
 
+    implementation "com.badlogicgames.gdx:gdx-backend-headless:$gdxVersion"
     implementation "com.badlogicgames.gdx:gdx-freetype:$gdxVersion"
     implementation "com.badlogicgames.gdx:gdx-backend-lwjgl3:$gdxVersion"
     implementation "com.badlogicgames.gdx:gdx-platform:$gdxVersion:natives-desktop"
@@ -126,4 +127,10 @@ dependencies {
 
     implementation project(':services:updates:githubUpdates')
     implementation project(':services:news:shatteredNews')
+}
+tasks.register('invertedCheck', JavaExec) {
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = "com.shatteredpixel.shatteredpixeldungeon.InvertedCheck"
+    args '120'
+    jvmArgs '-Dfile.encoding=UTF-8', '-Dstdout.encoding=UTF-8'
 }
