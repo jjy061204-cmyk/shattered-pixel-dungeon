@@ -154,7 +154,7 @@ def split(l, y):                      # 숨쉬기: 허리 위만 내려앉음
 
 def seq(rig, pose):
     """공통 자세표 → 36장"""
-    I = [dict(t=i / 6, br=(0, 0, 1, 1, 1, 0)[i], blink=i == 4) for i in range(6)]
+    I = [dict(t=i / 6, br=(0, 0, 1, 1, 1, 0)[i], blink=i == 4, flakes=i / 6) for i in range(6)]
     R = []
     for i in range(8):
         t = i / 8; s = sn(t)
@@ -415,7 +415,177 @@ class Barkan(Rig):
             S.append(p)
         return S
 
-ALL = dict(garon=Garon, silphina=Silphina, barkan=Barkan)
+# ═════════ 카엘 (12-24)
+def dagger(hx, hy, ang, ln=11, half=1.9):
+    """단검 한 자루 — GPT 그림의 날 빛깔(흰 날·푸른 잿빛·남빛 외곽선). (hx,hy) = 쥔 손, ang = 칼끝 방향"""
+    a = math.radians(ang); ca, sa = math.cos(a), math.sin(a); up = 1 if ca >= 0 else -1
+    pal = {1: (250, 250, 254), 2: (196, 208, 230), 3: (150, 168, 212), 4: (70, 42, 52)}
+    def fn(x, y):
+        dx, dy = x - hx, y - hy; u = dx * ca + dy * sa; v = (-dx * sa + dy * ca) * up; ids = np.zeros(x.shape, int)
+        w = half * np.clip((ln + 2 - u) / 5, 0, 1); b = (u > 1.5) & (u < ln + 2) & (np.abs(v) <= w)
+        ids[b] = 2; ids[b & (v < -.2)] = 1; ids[b & (v > .7)] = 3; ids[(u > -2.4) & (u <= 1.5) & (np.abs(v) < .9)] = 4
+        return ids, pal
+    return rim(raster(fn), (28, 16, 62))
+def hand(l, x, y, c=((254, 196, 148), (240, 160, 124), (60, 30, 44))):
+    x, y = int(round(x)), int(round(y))
+    for dy, r in enumerate((' kk ', 'kabk', 'kabk', ' kk ')):
+        for dx, ch in enumerate(r):
+            if ch != ' ': l[y - 1 + dy, x - 1 + dx] = c['abk'.index(ch)] + (255,)
+    return l
+
+class Kael(Rig):
+    die = ((168, 96, 240), (232, 200, 255), (72, 36, 128)); fx = ((104, 44, 176), (190, 110, 246), (250, 236, 255))
+    def __init__(s):
+        vi = (132, 20, 220); super().__init__('kael', 26, {(27, 16): vi, (28, 16): vi, (33, 16): vi})
+        s.blB = s.cut(lambda x, y, c: x <= 13 and 33 <= y <= 40 and not (x == 13 and y == 33))
+        s.blF = s.cut(lambda x, y, c: x >= 39 and 25 <= y <= 31)
+        s.scU = s.cut(lambda x, y, c: (x <= 14 and 11 <= y <= 15) or (x <= 15 and 15 <= y <= 17) or (x <= 4 and 18 <= y <= 20))
+        s.scL = s.cut(lambda x, y, c: (x <= 15 and 18 <= y <= 22) or (x <= 12 and 23 <= y <= 24) or (x <= 9 and 25 <= y <= 31))
+        s.legs(38, (14, 24), (27, 39))
+        s.scUF = extend(s.scU, s.full, ((1, 0),), 4); s.scLF = extend(s.scL, s.full, ((1, 0),), 4)
+        s.armF = s.cut(lambda x, y, c: x >= 33 and 26 <= y <= 32, True); s.armB = s.cut(lambda x, y, c: 11 <= x <= 17 and 27 <= y <= 36 and not (x >= 17 and y >= 34), True)
+        s.gF, s.gB = s.P(37.5, 30.5), s.P(14.5, 33)
+        s.noF = s.body.copy(); s.noB = None
+        for y in range(26, 33):                            # 앞팔을 내밀 때 빈 소매 자리
+            for x in range(36, 40):
+                X, Y = s.P(x, y); s.noF[Y, X] = 0
+    def pose(s, p):
+        t = p.get('t', 0); bob = p.get('bob', 0); br = p.get('br', 0); run = p.get('run', 0); ln = p.get('lean', 0); cr = p.get('cr', 0)
+        up = sway_cols(s.scUF, s.ox + 14, 13, 2.3 + run * .6, t, .055, run * 1.5 + p.get('sl', 0)); lo = sway_cols(s.scLF, s.ox + 14, 13, 2.6 + run * .6, t + .3, .055, run * 2 + p.get('sl', 0))
+        fx_, fy_ = p.get('F', (0, 0)); bx, by = p.get('B', (0, 0)); body = (s.noF if (fx_, fy_) != (0, 0) else s.body).copy()
+        if p.get('blink'):
+            for x in (25, 26, 27, 28, 32, 33): s.put(body, {(x, 16): (70, 34, 70), (x, 17): (254, 200, 160)})
+        if p.get('eye'):                                   # 눈빛이 번뜩임
+            for x in (27, 28, 33): s.put(body, {(x, 16): (226, 130, 255)})
+            for x in (26, 27, 32): s.put(body, {(x, 17): (255, 220, 255)})
+        g1 = E()
+        aF = shift(s.armF, fx_, fy_); aB = shift(s.armB, bx, by); wF = shift(s.blF, fx_, fy_); wB = shift(s.blB, bx, by)
+        if 'wF' in p: wF = dagger(s.gF[0] + fx_ + 1, s.gF[1] + fy_, p['wF']) if p['wF'] is not None else E()
+        if 'wB' in p: wB = dagger(s.gB[0] + bx, s.gB[1] + by, p['wB'])
+        ls = [up, lo, body, over(wB, aB) if 'wB' in p or (bx, by) != (0, 0) else wB, over(wF, aF) if 'wF' in p or (fx_, fy_) != (0, 0) else wF]
+        out = E(); fade = p.get('fade')
+        for i, l in enumerate(ls):
+            if br and i >= 0:
+                if i == 2: a, b = split(l, s.oy + 33); l = over(b, shift(a, 0, br))
+                else: l = shift(l, 0, br)
+            if i == 2: out = over(out, s.leg(s.R, p.get('rd', 0), p.get('ry', 0)), s.leg(s.L, p.get('ld', 0), p.get('ly', 0)))
+            out = over(out, shift(l, ln, bob))
+        if fade is not None:                               # 그림자로 흩어짐 (아래부터 성긴 칸으로)
+            rng = np.random.RandomState(5); m = rng.rand(H, W) < fade; m[s.oy + 13:s.oy + 18, s.ox + 25:s.ox + 34] = False
+            keep = out[..., 3] > 0; out[m & keep] = 0; d = (~m) & keep & (fade > .3); d[s.oy + 13:s.oy + 18, s.ox + 25:s.ox + 34] = False
+            out[d, :3] = (out[d, :3] * (1 - fade * .6) + np.array((44, 20, 84)) * fade * .6).astype(np.uint8)
+            for y, x in zip(*np.where(m & keep)):
+                if rng.rand() < .10 and y > 14: glow1(out, y - int(rng.rand() * 9) - 2, x - int(rng.rand() * 5), (120, 60, 190), .7)
+        for f in p.get('fx', ()):
+            if f[0] == 'sw': out = over(out, swoosh(*f[1:], s.fx))
+            elif f[0] == 'toss': q = math.radians(f[3]); out = over(out, dagger(f[1] - 5.5 * math.cos(q), f[2] - 5.5 * math.sin(q), f[3]))   # 날 가운데를 축으로 돎
+            else: star(out, *f[1:])
+        return out
+    def attack(s):
+        cx, cy = s.P(26, 27); V = ((255, 255, 255), (206, 140, 255))      # 몸을 낮췄다 파고들며 앞날로 긋고, 뒷날로 엇갈려 긋기
+        return [dict(t=.1, br=2, lean=-2, F=(-2, 1), wF=-48, sl=1), dict(t=.2, br=3, lean=-3, F=(-3, 1), wF=-68, B=(-1, -1), wB=170, sl=2),
+                dict(t=.35, lean=4, F=(3, -1), wF=10, rd=3, sl=4, fx=[('sw', cx + 4, cy, 21, 27, -84, 34)]),
+                dict(t=.5, lean=6, F=(1, 2), wF=48, B=(8, -4), wB=14, rd=4, ld=-1, sl=4, fx=[('sw', cx + 6, cy, 20, 26, -40, 66), ('st', cx + 32, cy + 3, 4) + V]),
+                dict(t=.6, lean=5, F=(0, 1), wF=30, B=(5, -3), wB=-10, rd=3, sl=3, fx=[('st', cx + 32, cy + 3, 2) + V]), dict(t=.8, lean=1, br=1, sl=1)]
+    def special(s):
+        S = []; gx, gy = s.gF[0] + 1, s.gF[1]                             # 앞 단검을 빙그르 던졌다 거꾸로 받고, 눈빛이 번뜩임
+        for i in range(10):
+            p = dict(t=i / 5, br=1 if i in (0, 6) else 0)
+            if i in (1, 2, 3, 4, 5):
+                h = (0, 9, 20, 25, 21, 10)[i]; p.update(F=(0, -1 if i in (1, 5) else 0) if i in (1, 5) else (0, 0), wF=None, fx=[('toss', gx + 6, gy - h, (-30, -150, 90, -30, -150)[i - 1] % 360)])
+            if i in (6, 7): p.update(F=(-1, -1), wF=104)
+            if i == 8: p.update(F=(0, -1), wF=38)
+            if i in (7, 8): p['eye'] = 1
+            if i == 7: p.setdefault('fx', []).append(('st', *s.P(29, 15), 3, (255, 255, 255), (206, 140, 255)))
+            S.append(p)
+        return S
+
+# ═════════ 프레야 (12-24)
+class Freya(Rig):
+    die = ((150, 220, 255), (240, 252, 255), (84, 130, 226)); fx = ((70, 128, 224), (140, 214, 255), (246, 253, 255))
+    def __init__(s):
+        super().__init__('freya', 21, {(10, 35): (36, 40, 140), (10, 8): (24, 18, 96)})
+        s.staff = s.cut(lambda x, y, c: (x >= 32 and 10 <= y <= 22) or (x >= 34 and 23 <= y <= 24) or (x >= 35 and 25 <= y <= 32) or (x >= 36 and y == 33))
+        s.low = s.cut(lambda x, y, c: (x >= 33 and 38 <= y <= 46) or (x >= 34 and y == 47))
+        s.hand = s.cut(lambda x, y, c: x >= 33 and 33 <= y <= 38)
+        s.slv = s.cut(lambda x, y, c: 29 <= x <= 33 and 33 <= y <= 39, True)
+        cp = {39: 9, 40: 11, 41: 11, 42: 11, 43: 11, 44: 11, 45: 11, 46: 10, 47: 8, 48: 7, 49: 6, 50: 6}
+        s.cape = s.cut(lambda x, y, c: y in cp and x <= cp[y] and not (y == 39 and x <= 5))
+        s.brL = s.cut(lambda x, y, c: (x <= 12 and 27 <= y <= 34) or (x <= 9 and 35 <= y <= 39))
+        s.brR = s.cut(lambda x, y, c: x >= 29 and 26 <= y <= 32)
+        s.capeF = extend(s.cape, s.full, ((1, 0), (0, -1)), 4); s.brLF = extend(s.brL, s.full, ((1, 0),), 3)
+        for y in range(27, 35):                            # 땋은 머리가 흔들릴 때 드러나는 자리: 망토 안쪽
+            for x in range(10, 13): s.put(s.body, {(x, y): (28, 22, 104)})
+        s.tip = s.P(39, 18)
+    def pose(s, p):
+        t = p.get('t', 0); bob = p.get('bob', 0); br = p.get('br', 0); run = p.get('run', 0); ln = p.get('lean', 0); sx, sy = p.get('sx', 0), p.get('sy', 0)
+        cap = sway_cols(s.capeF, s.ox + 11, 11, 1.5 + run, t, .06, run * 1.2 + p.get('cl', 0)); bl = sway_rows(s.brLF, s.oy + 27, 12, 1.2 + run * .5, t + .1, .06); brr = sway_rows(s.brR, s.oy + 26, 8, .9, t + .2, .06)
+        body = s.body.copy()
+        dress = body.copy(); dress[:s.oy + 42] = 0; body[s.oy + 42:] = 0; dress = sway_rows(dress, s.oy + 43, 11, .75 + run * 1.0, t, .10)          # 치맛단 물결
+        if p.get('blink'):
+            sk = (253, 220, 212); dk = (52, 34, 104)
+            s.put(body, {(x, y): sk for x in (19, 20, 21, 22, 27, 28) for y in (20, 21)}); s.put(body, {(x, 22): dk for x in (19, 20, 21, 22, 27, 28)}); s.put(body, {(19, 20): (200, 190, 230), (19, 21): (190, 150, 200)})
+        st, lw = s.staff, s.low
+        if p.get('glow'):
+            g = p['glow']; st = st.copy(); c = st[..., :3].astype(int); m = (st[..., 3] > 0) & (c.sum(2) > 330); st[m, :3] = np.minimum(255, c[m] + np.array((g, g, g))).astype(np.uint8)
+        arm = over(shift(s.slv, sx - 1 if sx > 1 else sx, sy * .5), shift(s.hand, sx, sy)); wand = over(shift(over(st, lw), sx, sy))
+        ls = [cap, bl, body, brr, wand, arm]; out = E()
+        for i, l in enumerate(ls):
+            if br and i:
+                l = shift(l, 0, 1)
+                if i == 2: l[s.oy + 42:] = 0
+            if i == 2: out = over(out, shift(dress, round(ln * .5), 0 if bob >= 0 else bob))
+            out = over(out, shift(l, ln, bob))
+        fl = p.get('flakes')
+        if fl is not None:                                 # 지팡이에서 흩날리는 눈송이
+            for j, (x, y, v) in enumerate(((36, 22, .3), (43, 23, -.2), (40, 24, .5), (33, 25, -.4))):
+                q = (fl + j * .25) % 1; X, Y = int(s.ox + x + 3 * sn(q + v)), int(s.oy + y + q * 22)
+                if 0 <= X < W and Y < FOOT and not out[Y, X, 3]:
+                    glow1(out, Y, X, (236, 250, 255), .9 - q * .4)
+                    if j % 2 == 0:
+                        for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                            if X + dx < W and not out[Y + dy, X + dx, 3]: glow1(out, Y + dy, X + dx, (150, 214, 255), .5)
+        C0, C1 = (255, 255, 255), (150, 222, 255)
+        for f in p.get('fx', ()):
+            if f[0] == 'ring':                             # 얼음 결정 고리
+                _, cx, cy, r, ph, n = f
+                for j in range(n):
+                    a = ph + j / n; x, y = cx + r * cs(a), cy + r * .42 * sn(a)
+                    if sn(a) < 0 and out[int(y), int(x), 3]: continue
+                    star(out, x, y, 2 if j % 2 == 0 else 1, C0, C1)
+            elif f[0] == 'spike':                          # 발치에 솟는 얼음 결정
+                _, x, h = f
+                for q in range(int(h)):
+                    w = max(0, int((h - q) * .3))
+                    for d in range(-w - 1, w + 2):
+                        Y, X = FOOT - q, int(x + d)
+                        if 0 <= X < W: out[Y, X] = ((24, 40, 128) if abs(d) == w + 1 else (244, 252, 255) if d < 0 or w == 0 else (120, 200, 255)) + (255,)
+                Y = FOOT - int(h); out[Y, int(x)] = (24, 40, 128, 255)
+            elif f[0] == 'breath':                         # 지팡이 끝에서 앞으로 뻗는 찬 숨결
+                _, x, y, n = f; rng = np.random.RandomState(3)
+                for q in range(n):
+                    for _ in range(2):
+                        X, Y = int(x + q), int(y + (rng.rand() - .5) * (2 + q * .5))
+                        if 0 <= X < W and 0 <= Y < H: glow1(out, Y, X, (236, 250, 255) if rng.rand() < .4 else (130, 204, 255), .85 - q / n * .4)
+            else: star(out, *f[1:4], C0, C1)
+        return out
+    def attack(s):
+        x, y = s.tip                                       # 지팡이를 치켜들어 냉기를 모았다 앞으로 내밂
+        return [dict(t=.1, sy=-3, sx=-1, glow=30, fx=[('st', x - 1, y - 3, 3)]), dict(t=.2, sy=-6, sx=-2, lean=-1, glow=80, cl=1, fx=[('st', x - 3, y - 6, 6)]),
+                dict(t=.35, sy=-1, sx=3, lean=2, glow=60, cl=2, fx=[('breath', x + 10, y - 1, 7), ('st', x + 7, y - 1, 4)]), dict(t=.5, sy=0, sx=4, lean=2, glow=40, cl=2, fx=[('breath', x + 11, y, 12), ('st', x + 6, y, 2)]),
+                dict(t=.6, sy=0, sx=3, lean=1, glow=20, cl=1, fx=[('breath', x + 17, y, 7)]), dict(t=.8, sx=1)]
+    def special(s):
+        S = []; x, y = s.tip; cx, cy = W // 2 + 1, FOOT - 14        # 지팡이를 들자 얼음 결정이 둘레를 돌고 발치에 얼음꽃이 솟았다 짐
+        for i in range(10):
+            u = (.2, .6, 1, 1, 1, 1, 1, .7, .3, 0)[i]; p = dict(t=i / 5, sy=round(-5 * u), glow=int(80 * u), blink=i in (3, 4), br=0); f = []
+            if 1 <= i <= 8: f.append(('ring', cx, cy, 26 if i not in (1, 8) else 20, i / 9, 6))
+            hs = (0, 0, 3, 7, 10, 10, 9, 6, 3, 0)[i]
+            if hs: f += [('spike', W // 2 - 25, hs * .8), ('spike', W // 2 + 21, hs), ('spike', W // 2 + 26, hs * .6)]
+            if i in (4, 5): f.append(('st', x, y - 5, 5 if i == 4 else 3))
+            p['fx'] = f; S.append(p)
+        return S
+
+ALL = dict(garon=Garon, silphina=Silphina, barkan=Barkan, kael=Kael, freya=Freya)
 def build(name):
     r = ALL[name](); fr = seq(r, r.pose); st = np.stack(fr); al = st[..., 3] > 0
     xs = np.where(al.any((0, 1)))[0]; ys = np.where(al.any((0, 2)))[0]

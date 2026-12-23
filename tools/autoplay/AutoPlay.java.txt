@@ -49,6 +49,8 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		}
 		for (int p : new int[]{ 1, 3, 5 }) list.add( new Sc( "p0" + p + "_halls", p, null, false, "look" ) );
 		for (int p : new int[]{ 17, 20, 22, 25 }) list.add( new Sc( "p" + p + "_gifts", p, null, false, "gift" ) );
+		int nb = 0; for (Class[] row : com.shatteredpixel.shatteredpixeldungeon.actors.mobs.summons.SummonMob.TIERS) for (Class c : row) nb++;
+		for (int b = 0; b * 9 < nb; b++) list.add( new Sc( "p03_summon" + (b < 10 ? "0" : "") + b, 3, null, false, "summon" ) );
 		list.add( new Sc( "p25_ending", 25, null, false, "end" ) );
 		if (a.length > 0 && !a[0].isEmpty()) for (Iterator<Sc> it = list.iterator(); it.hasNext();) if (!it.next().name.matches( a[0] )) it.remove();
 		Game.version = "4.0.2"; Game.versionCode = 922;
@@ -141,7 +143,8 @@ public class AutoPlay extends ShatteredPixelDungeon {
 			if (idx >= 0 && Dungeon.depth == list.get( idx ).p && h.ready){ leaving = false; arrive(); }
 			return;
 		}
-		Game.timeScale = 4f;
+		Game.timeScale = holding ? 1f : 4f;
+		if (holding) sample();
 		if (System.currentTimeMillis() < waitUntil) return;
 		if (h.sprite == null || Actor.processing() && !h.ready) return;
 		if (!h.ready || h.curAction != null) return;
@@ -200,6 +203,17 @@ public class AutoPlay extends ShatteredPixelDungeon {
 				if (g != null && !have.containsKey( c )){ have.put( c, true ); System.out.println( "   desc " + g.desc().replace( '\n', ' ' ) ); }
 			}
 		}
+		if (s.kind.equals( "summon" )){
+			for (Mob m : Dungeon.level.mobs.toArray( new Mob[0] )) m.destroy();
+			for (Mob m : Dungeon.level.mobs.toArray( new Mob[0] )) if (m.sprite != null) m.sprite.killAndErase();
+			ArrayList<Class> all = new ArrayList<>(); for (Class[] row : com.shatteredpixel.shatteredpixeldungeon.actors.mobs.summons.SummonMob.TIERS) all.addAll( Arrays.asList( row ) );
+			int b = Integer.parseInt( s.name.substring( s.name.length() - 2 ) ); PathFinder.buildDistanceMap( h.pos, Dungeon.level.passable, 7 ); ArrayList<Integer> cells = new ArrayList<>();
+			for (int d = 1; d <= 6; d++) for (int i = 0; i < PathFinder.distance.length; i++) if (PathFinder.distance[i] == d && Actor.findChar( i ) == null && Dungeon.level.heroFOV[i] && (i % 2 == 0 || d > 3)) cells.add( i );
+			mine.clear(); bad.clear(); seen.clear(); samples = 0; holding = false;
+			for (int i = b * 9; i < Math.min( all.size(), b * 9 + 9 ) && !cells.isEmpty(); i++){
+				Mob m = TamerPartner.create( all.get( i ), 20, 1000 + i, null, false, null ); m.pos = cells.remove( 0 ); GameScene.add( m ); mine.add( m );
+			}
+		}
 		if (s.kind.equals( "end" )) for (Mob m : Dungeon.level.mobs.toArray( new Mob[0] )) if (m.alignment == Char.Alignment.ENEMY) m.destroy();
 	}
 
@@ -224,6 +238,20 @@ public class AutoPlay extends ShatteredPixelDungeon {
 			if (s.cooldown() <= 1.01f && !kind.equals( "SPAWN" )) for (int i : (int[]) c.get( s )) out.add( i );
 		}
 		return out;
+	}
+	ArrayList<Mob> mine = new ArrayList<>(); TreeMap<String, Integer> bad = new TreeMap<>(), seen = new TreeMap<>(); int samples; boolean holding, forced; long holdT;
+	void sample(){
+		try {
+			Field f = com.watabou.noosa.MovieClip.class.getDeclaredField( "curAnim" ); f.setAccessible( true ); samples++; long dt = System.currentTimeMillis() - holdT;
+			Field r = com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite.class.getDeclaredField( "run" ), id = com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite.class.getDeclaredField( "idle" ); r.setAccessible( true ); id.setAccessible( true );
+			for (Mob m : mine) if (m.sprite != null && dt > 400){
+				Object a = f.get( m.sprite ); String k = m.getClass().getSimpleName();
+				if (a == r.get( m.sprite )) bad.merge( k, 1, Integer::sum );
+				seen.merge( k + (a == id.get( m.sprite ) ? ".idle" : a == r.get( m.sprite ) ? ".RUN" : ".special"), 1, Integer::sum );
+			}
+			if (dt > 1200 && !forced){ forced = true; for (Mob m : mine) if (m.sprite instanceof com.shatteredpixel.shatteredpixeldungeon.sprites.SummonSprite) ((com.shatteredpixel.shatteredpixeldungeon.sprites.SummonSprite) m.sprite).playSpecial(); }
+			if (dt > 600) shot( "a", 1 ); if (dt > 1700) shot( "b", 1 ); if (dt > 2100) shot( "c", 1 );
+		} catch (Exception e){ log( "SAMPLE " + e ); }
 	}
 	HashSet<Object> marks = new HashSet<>();
 
@@ -251,6 +279,11 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		}
 		if (turns == 2 || turns == 40 || turns == 90 || turns == 150) shot( "t", 4 );
 
+		if (s.kind.equals( "summon" )){
+			if (holding){ holding = false; log( "SUMMON " + s.name + " n=" + mine.size() + " samples=" + samples + " runWhileStill=" + bad + " seen=" + seen ); next(); return; }
+			if (turns <= 6){ int c = h.pos; for (int n : PathFinder.NEIGHBOURS8) if (l.passable[h.pos + n] && Actor.findChar( h.pos + n ) == null && turns % 2 == 0 && l.getTransition( h.pos + n ) == null){ c = h.pos + n; break; } go( h, c ); if (c == h.pos) h.next(); return; }
+			holding = true; forced = false; holdT = System.currentTimeMillis(); waitUntil = holdT + 5000; Game.timeScale = 1f; return;
+		}
 		if (s.kind.equals( "look" )){ if (turns > 3) next(); else h.rest( false ); if (turns <= 3) h.next(); return; }
 		if (s.kind.equals( "end" )){
 			if (!l.adjacent( h.pos, l.exit() )){

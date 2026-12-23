@@ -20,4 +20,4 @@ def make():
         out[n] = Image.fromarray(o); out[n].save(os.path.join(A, 'summons', n + '.png'))
     return out
 if __name__ == '__main__':
-    make()
+    make(); import idle; idle.main()      # 고유 대기 동작을 이어 붙임

@@ -78,6 +78,7 @@ def main(preview=None, only=None, write=True):
         SIZES[name] = sh.info['frame']
     if write:
         write_java()
+        import idle; idle.main()      # 고유 대기 동작을 이어 붙임
         import legends
         legends.main()
     if preview:

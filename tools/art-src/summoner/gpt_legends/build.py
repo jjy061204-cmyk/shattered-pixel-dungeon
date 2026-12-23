@@ -41,10 +41,49 @@ def fix_lunaris(o):
     return o
 
 LEG = {
-    'astrea':  dict(cx=660, fy=990,  mask=m_astrea,  pivot=(32, 31), kind='sword', neck=28, split=24),
-    'lunaris': dict(cx=640, fy=1037, mask=m_lunaris, pivot=(33, 33), kind='staff', neck=30, split=24, fix=fix_lunaris),
-    'elysia':  dict(cx=640, fy=1060, mask=m_elysia,  pivot=(34, 31), kind='staff', neck=29, split=24),
+    'astrea':  dict(idle='astrea', cx=660, fy=990,  mask=m_astrea,  pivot=(32, 31), kind='sword', neck=28, split=24),
+    'lunaris': dict(idle='lunaris', cx=640, fy=1037, mask=m_lunaris, pivot=(33, 33), kind='staff', neck=30, split=24, fix=fix_lunaris),
+    'elysia':  dict(idle='elysia', cx=640, fy=1060, mask=m_elysia,  pivot=(34, 31), kind='staff', neck=29, split=24),
 }
+
+# ── 평소 대기 6장 (24~29, 12-24): 그림마다 흔들리는 곳이 다름
+def _sway(b, r, amp, n):
+    """머리·천 자락: 아래로 갈수록 크게 옆으로 (r = x0,y0,x1,y1)"""
+    x0, y0, x1, y1 = r; o = b.copy(); reg = b[y0:y1 + 1, x0:x1 + 1].copy(); o[y0:y1 + 1, x0:x1 + 1] = 0
+    for i in range(reg.shape[0]):
+        d = int(round(amp * min(1, (i + 1) / n)))
+        for j in range(reg.shape[1]):
+            if reg[i, j, 3] and 0 <= x0 + j + d < F: o[y0 + i, x0 + j + d] = reg[i, j]
+        if d < 0 and b[y0 + i, x1, 3] and x1 + 1 < F and b[y0 + i, x1 + 1, 3]:
+            for q in range(-d): o[y0 + i, x1 - q] = b[y0 + i, x1]
+    return o
+def _blink(b, eyes, skin, dark):
+    o = b.copy()
+    for (x, y) in eyes: o[y, x] = skin + (255,); o[y + 1, x] = dark + (255,)
+    return o
+def _px(a, x, y, c):
+    if 0 <= x < F and 0 <= y < F and not a[y, x, 3]: a[y, x] = c
+def idle_astrea(b, w, i):                    # 꼬리 머리와 망토가 바람에 날리고, 검날을 따라 빛이 흐름
+    s = np.sin(i / 6 * 2 * np.pi); b = _sway(b, (7, 21, 14, 35), 1.5 * s, 12); b = _sway(b, (9, 36, 14, 43), -1.4 * np.sin((i + 1) / 6 * 2 * np.pi), 6)
+    if i == 4: b = _blink(b, ((23, 23), (27, 23)), (253, 214, 180), (96, 44, 24))
+    w = w.copy(); y = 12 + i * 3
+    for q in (y, y + 1):
+        for x in range(31, 35):
+            if q < 27 and w[q, x, 3] and int(w[q, x, :3].sum()) > 300: w[q, x, :3] = (255, 255, 255)
+    return b, w
+def idle_lunaris(b, w, i):                   # 긴 머리가 넘실거리고, 지팡이 둘레로 별가루가 맴돎
+    s = np.sin(i / 6 * 2 * np.pi); b = _sway(b, (9, 29, 15, 40), 1.5 * s, 8)
+    if i == 4: b = _blink(b, ((23, 25), (24, 25), (27, 25), (28, 25)), (254, 214, 192), (58, 24, 88))
+    w = glow(w, (0, 25, 50, 60, 35, 10)[i]); o = w.copy()
+    for j in range(3):
+        a = 2 * np.pi * (i / 6 + j) / 3; _px(o, int(round(37 + 6 * np.cos(a))), int(round(22 + 5 * np.sin(a))), (255, 236, 150, 255) if j % 2 == 0 else (214, 160, 255, 255))
+    return b, o
+def idle_elysia(b, w, i):                    # 후광이 떠오르내리며 빛나고, 긴 금발이 살랑임
+    s = np.sin(i / 6 * 2 * np.pi); b = _sway(b, (8, 29, 13, 42), 1.4 * s, 9); h = b[7:13].copy(); b[7:13] = 0; g = (0, 10, 25, 35, 25, 10)[i]
+    m = h[..., 3] > 0; h[m, :3] = np.minimum(255, h[m, :3].astype(int) + g).astype(np.uint8); y = (0, -1, -2, -2, -1, 0)[i]; r = b[7 + y:13 + y]; m2 = m & (r[..., 3] == 0); r[m2] = h[m2]
+    if i == 4: b = _blink(b, ((24, 22), (28, 22)), (253, 214, 184), (112, 52, 20))
+    for j, x in enumerate((17, 23, 28)): _px(b, x, 7 - (i + j * 2) % 6, (255, 240, 170, 220))
+    return b, w
 
 def base(name):
     sp = LEG[name]
@@ -163,6 +202,11 @@ def frames_from(body, weap, sp):
         b = body if i % 4 < 2 else breath
         if sp.get('rest_under') and i in (0, 7): fr.append(comp(b, l, under=True))
         else: fr.append(comp(b, l))
+    if sp.get('idle'):
+        for i in range(6):
+            b, l = globals()['idle_' + sp['idle']](body, weap, i)
+            if i in (2, 3, 4): tp = b.copy(); tp[sp['neck'] + 1:] = 0; lw = b.copy(); lw[:sp['neck'] + 1] = 0; b = over(lw, shift(tp, 0, 1))
+            fr.append(comp(b, l))
     sheet = Image.new('RGBA', (F * len(fr), F))
     for i, a in enumerate(fr): sheet.alpha_composite(Image.fromarray(a.astype(np.uint8)), (i * F, 0))
     return sheet

@@ -1,7 +1,7 @@
 /*
  * Mirror Pixel Dungeon (Shattered Pixel Dungeon 모드)
  * 소환사의 소환수 그림 (sprites/summons/*.png, tools/art-src/summoner/make.py)
- *  칸 차례: 0-1 대기(깜빡임), 2-5 걷기, 6-8 공격(원거리·지원형은 같은 장으로 탄을 쏨), 9-12 쓰러짐
+ *  칸 차례: 0-1 대기(깜빡임), 2-5 걷기, 6-8 공격(원거리·지원형은 같은 장으로 탄을 쏨), 9-12 쓰러짐, 13-18 평소 대기, 19-28 고유 대기 (idle.py)
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -21,12 +21,29 @@ import com.watabou.utils.PointF;
 
 public abstract class SummonSprite extends MobSprite {
 
+	//1~3성 그림은 뛰거나 물건을 던질 자리로 칸 둘레에 여백이 있음 (tools/art-src/summoner/idle.py): 좌우 3칸, 위 5칸
+	public static final int PAD_X = 3, PAD_T = 5;
+	private final int artW, artH;     //여백을 뺀 칸 크기
+
 	public SummonSprite( String tex, int w, int h ){
+		this( tex, w, h, true );
+	}
+
+	protected SummonSprite( String tex, int w, int h, boolean padded ){
 		super();
+		artW = w;
+		artH = h;
 		texture( tex );
-		TextureFilm frames = new TextureFilm( texture, w, h );
-		idle = new Animation( 2, true );
-		idle.frames( frames, 0, 0, 0, 0, 0, 1 );
+		TextureFilm frames = padded ? new TextureFilm( texture, w + 2 * PAD_X, h + PAD_T ) : new TextureFilm( texture, w, h );
+		if (padded){
+			idle = new Animation( 6, true );
+			idle.frames( frames, 13, 14, 15, 16, 17, 18 );
+			special = new Animation( 8, false );
+			special.frames( frames, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28 );
+		} else {
+			idle = new Animation( 2, true );
+			idle.frames( frames, 0, 0, 0, 0, 0, 1 );
+		}
 		run = new Animation( 10, true );
 		run.frames( frames, 2, 3, 4, 5 );
 		attack = new Animation( 12, false );
@@ -35,6 +52,39 @@ public abstract class SummonSprite extends MobSprite {
 		die = new Animation( 10, false );
 		die.frames( frames, 9, 10, 11, 12 );
 		play( idle );
+	}
+
+	//───── 대기 ─────
+
+	//고유 대기 동작: 가만히 있으면 가끔 (종마다 다름)
+	protected Animation special;
+	private float idleT = 0, nextSpecial = 4f + com.watabou.utils.Random.Float( 6f );
+	private float still = 0;
+
+	public void playSpecial(){
+		if (special != null){ idleT = 0; play( special ); }
+	}
+
+	@Override
+	public void update(){
+		super.update();
+		//원작 몹은 한 칸 옮긴 뒤에도 다음 행동까지 걷는 동작이 이어짐 → 소환수는 멈춰 서면 바로 대기 동작으로
+		if (curAnim == run && !isMoving && ch != null){
+			still += com.watabou.noosa.Game.elapsed;
+			if (still > 0.12f) idle();
+		} else {
+			still = 0;
+		}
+		if (special != null && curAnim == idle && visible && (ch == null || ch.isAlive())){
+			idleT += com.watabou.noosa.Game.elapsed;
+			if (idleT >= nextSpecial){
+				idleT = 0;
+				nextSpecial = 7f + com.watabou.utils.Random.Float( 9f );
+				play( special );
+			}
+		} else if (curAnim != special){
+			idleT = 0;
+		}
 	}
 
 	//고유기를 쓰는 모습 (따로 없으면 공격 동작). 공격과 달리 끝나도 실제 공격으로 이어지지 않음
@@ -46,6 +96,10 @@ public abstract class SummonSprite extends MobSprite {
 
 	@Override
 	public synchronized void onComplete( Animation anim ){
+		if (anim != null && anim == special){
+			idle();
+			return;
+		}
 		if (animCallback == null && anim != null && (anim == castAnim || anim == zap)){
 			idle();
 			return;
@@ -60,7 +114,7 @@ public abstract class SummonSprite extends MobSprite {
 		}
 		//size > 20: GPT 그림을 다듬은 48x48 정밀 도트(tools/art-src/summoner/gpt_legends/build.py) — 0.5배로 그려 원작 영웅과 같은 키
 		public Legend( String tex, int size ){
-			super( tex, size, size );
+			super( tex, size, size, false );
 			TextureFilm frames = new TextureFilm( texture, size, size );
 			if (size > 20){
 				HeroSprite.smooth( texture, 0.5f );
@@ -80,45 +134,19 @@ public abstract class SummonSprite extends MobSprite {
 				special = new Animation( 9, false );
 				special.frames( frames, 16, 17, 18, 19, 20, 21, 22, 23 );
 			}
+			//평소 대기 (24~29장): 머리·망토가 날리고 검날·지팡이·후광이 빛남
+			if (size > 20 && texture.width >= size * 30){
+				idle = new Animation( 6, true );
+				idle.frames( frames, 24, 25, 26, 27, 28, 29 );
+			}
 			play( idle );
-		}
-
-		public Animation special;
-		private float idleT = 0, nextSpecial = 5f + com.watabou.utils.Random.Float( 6f );
-
-		public void playSpecial(){
-			if (special != null){ idleT = 0; play( special ); }
-		}
-
-		@Override
-		public void update(){
-			super.update();
-			if (special != null && curAnim == idle && visible && (ch == null || ch.isAlive())){
-				idleT += com.watabou.noosa.Game.elapsed;
-				if (idleT >= nextSpecial){
-					idleT = 0;
-					nextSpecial = 7f + com.watabou.utils.Random.Float( 8f );
-					play( special );
-				}
-			} else if (curAnim != special){
-				idleT = 0;
-			}
-		}
-
-		@Override
-		public synchronized void onComplete( Animation anim ){
-			if (anim == special){
-				idle();
-				return;
-			}
-			super.onComplete( anim );
 		}
 	}
 
-	//5성의 던전 안 배율. 카엘·프레야는 새 그림을 받을 때까지 예전 크기 그대로(0)
+	//5성의 던전 안 배율
 	public static float legendScale( CharSprite s ){
 		if (s instanceof Astrea || s instanceof Lunaris || s instanceof Elysia) return 0.5f;
-		if (s instanceof Garon || s instanceof Silphina || s instanceof Barkan) return 0.4f;
+		if (s instanceof Garon || s instanceof Silphina || s instanceof Barkan || s instanceof Kael || s instanceof Freya) return 0.4f;
 		return 0;
 	}
 
@@ -140,6 +168,7 @@ public abstract class SummonSprite extends MobSprite {
 			}
 			return k;
 		}
+		if (s instanceof SummonSprite) return Math.min( box / ((SummonSprite) s).artW, box / ((SummonSprite) s).artH );
 		return Math.min( box / s.width, box / s.height );
 	}
 
@@ -150,15 +179,13 @@ public abstract class SummonSprite extends MobSprite {
 		public static final float SCALE = 0.375f;
 		public final int bodyW, bodyH;
 		public final float drawScale;
-		private Animation special;
-		private float idleT = 0, nextSpecial = 6f + com.watabou.utils.Random.Float( 8f );
 
 		public Epic( String tex, int w, int h, int bodyW, int bodyH ){
 			this( tex, w, h, bodyW, bodyH, SCALE );
 		}
 		//5성 GPT 정밀판(tools/art-src/summoner/gpt_legends/native.py)은 0.4배 — 다른 5성과 같은 키
 		public Epic( String tex, int w, int h, int bodyW, int bodyH, float drawScale ){
-			super( tex, w, h );
+			super( tex, w, h, false );
 			this.bodyW = bodyW; this.bodyH = bodyH; this.drawScale = drawScale;
 			TextureFilm frames = new TextureFilm( texture, w, h );
 			own = snap();
@@ -208,10 +235,6 @@ public abstract class SummonSprite extends MobSprite {
 			return Math.max( 1f, (float) Math.floor( drawScale * cam.zoom + 0.4f ) ) / cam.zoom;
 		}
 
-		public void playSpecial(){
-			if (special != null){ idleT = 0; play( special ); }
-		}
-
 		@Override
 		public void update(){
 			super.update();
@@ -224,25 +247,6 @@ public abstract class SummonSprite extends MobSprite {
 					place( ch.pos );
 				}
 			}
-			if (special != null && curAnim == idle && visible && (ch == null || ch.isAlive())){
-				idleT += com.watabou.noosa.Game.elapsed;
-				if (idleT >= nextSpecial){
-					idleT = 0;
-					nextSpecial = 9f + com.watabou.utils.Random.Float( 10f );
-					play( special );
-				}
-			} else if (curAnim != special){
-				idleT = 0;
-			}
-		}
-
-		@Override
-		public synchronized void onComplete( Animation anim ){
-			if (anim == special){
-				idle();
-				return;
-			}
-			super.onComplete( anim );
 		}
 	}
 
@@ -293,9 +297,12 @@ public abstract class SummonSprite extends MobSprite {
 		public ClassicSlime( String tex, int blood, int w, int h ){
 			super( tex, w, h );
 			this.blood = blood;
-			TextureFilm frames = new TextureFilm( texture, w, h );
-			idle = new Animation( 3, true );
-			idle.frames( frames, 0, 1, 1, 0 );
+			//원래 8장(원작 슬라임 차례) + 8-13 평소 대기 + 14-23 고유 대기
+			TextureFilm frames = new TextureFilm( texture, w + 2 * PAD_X, h + PAD_T );
+			idle = new Animation( 5, true );
+			idle.frames( frames, 8, 9, 10, 11, 12, 13 );
+			special = new Animation( 9, false );
+			special.frames( frames, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23 );
 			run = new Animation( 10, true );
 			run.frames( frames, 0, 2, 3, 3, 2, 0 );
 			attack = new Animation( 15, false );
@@ -351,8 +358,8 @@ public abstract class SummonSprite extends MobSprite {
 	public static class Unicorn extends Epic { public Unicorn(){ super( "sprites/summons/unicorn.png", 112, 72, 59, 60, 0.5f ); } }
 	public static class Dullahan extends Epic { public Dullahan(){ super( "sprites/summons/dullahan.png", 116, 70, 61, 64, 0.5f ); } }
 	public static class Barkan extends Epic { public Barkan(){ super( "sprites/summons/legend_barkan.png", 98, 58, 34, 49, 0.4f ); } }
-	public static class Kael extends Legend { public Kael(){ super( "sprites/summons/legend_kael.png", 48 ); } }
-	public static class Freya extends Legend { public Freya(){ super( "sprites/summons/legend_freya.png", 48 ); } }
+	public static class Kael extends Epic { public Kael(){ super( "sprites/summons/legend_kael.png", 76, 60, 47, 49, 0.4f ); } }
+	public static class Freya extends Epic { public Freya(){ super( "sprites/summons/legend_freya.png", 86, 69, 46, 58, 0.4f ); } }
 
 	//12-23 진화형 41종. 4성은 굵은 손도트 (big1~4.py): 슬라임 1배, 나머지 0.75배
 	public static class SlimeHeap extends ClassicSlime { public SlimeHeap(){ super( "sprites/summons/slime_heap.png", 0xFF88CC44, 20, 18 ); } }

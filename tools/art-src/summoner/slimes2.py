@@ -159,4 +159,4 @@ def sheet(name):
 def make():
     for n in SIZE: sheet(n).save(os.path.join(A, 'summons', n + '.png'))
 if __name__ == '__main__':
-    make()
+    make(); import idle; idle.main()      # 고유 대기 동작을 이어 붙임
