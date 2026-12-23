@@ -62,6 +62,9 @@ public abstract class SummonMob extends Mob {
 	private int tick = 0;
 	//전용 평타를 센 횟수 (SummonSignature, 저장하지 않음)
 	int basicHits = 0;
+	//기술 이펙트가 겹치지 않게: 마지막으로 보인 때 (SummonSignature.skillFx)
+	int fxHit = -1;
+	final java.util.HashMap<TamerPartner.Skill, Integer> fxLast = new java.util.HashMap<>();
 
 	//중거리형: 이 칸 안이면 원거리 공격(피해 90%), 붙으면 전용 근접 공격(피해 115%)
 	public static final int MID_RANGE = 4;

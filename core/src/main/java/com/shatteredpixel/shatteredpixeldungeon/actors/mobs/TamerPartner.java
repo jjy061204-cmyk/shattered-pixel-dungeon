@@ -1436,7 +1436,7 @@ public class TamerPartner {
 		public static int maxCooldown( Skill s ){
 			return s.cd;
 		}
-		boolean ready( Skill s ){ return cooldown( s ) <= 0; }
+		public boolean ready( Skill s ){ return cooldown( s ) <= 0; }
 		void use( Skill s ){ cds.put( s, s.cd ); }
 
 		float capsuleBonus(){
@@ -1779,6 +1779,7 @@ public class TamerPartner {
 						if (ch != null && ch.alignment == Char.Alignment.ENEMY && ch.isAlive()){
 							hit( ch, dmg, m );
 							if (ch.sprite != null) burst( ch.sprite, s.tint, 2 );
+							com.shatteredpixel.shatteredpixeldungeon.actors.mobs.summons.SummonSignature.skillFx( m, s, ch );
 						}
 					}
 					return false;
@@ -1890,7 +1891,7 @@ public class TamerPartner {
 			int dmg = Math.round( (level / 2f + Random.NormalIntRange( 1, Math.max( 1, level ) )) * skillBonus() * mult );
 			com.shatteredpixel.shatteredpixeldungeon.actors.mobs.summons.SummonSignature sg = com.shatteredpixel.shatteredpixeldungeon.actors.mobs.summons.SummonSignature.of( m );
 			if (sg != null){
-				sg.shoot( m.sprite, enemy.pos, null );
+				sg.shoot( m.sprite, enemy.pos, null, true );
 			} else if (m.sprite != null && m.sprite.parent != null){
 				com.shatteredpixel.shatteredpixeldungeon.effects.MagicMissile.boltFromChar( m.sprite.parent,
 						s == Skill.SAP_ROCK ? com.shatteredpixel.shatteredpixeldungeon.effects.MagicMissile.EARTH
@@ -1941,7 +1942,7 @@ public class TamerPartner {
 		//고유 기술이 터질 때: 기술 빛깔의 파편과 (자주 터지지 않는 기술은) 이름
 		void flair( Mob m, Skill s, boolean name ){
 			if (m.sprite == null || m.sprite.parent == null) return;
-			burst( m.sprite, s.tint, 5 );
+			if (com.shatteredpixel.shatteredpixeldungeon.actors.mobs.summons.SummonSignature.of( m ) == null) burst( m.sprite, s.tint, 5 );   //전용 이펙트가 있으면 파편은 뺌
 			if (name) m.sprite.showStatus( s.tint, s.title() );
 			com.shatteredpixel.shatteredpixeldungeon.actors.mobs.summons.SummonSignature.skillFx( m, s, m.enemy );
 		}
@@ -2063,7 +2064,7 @@ public class TamerPartner {
 						Ballistica path = new Ballistica( m.pos, t.pos, Ballistica.PROJECTILE );
 						if (path.collisionPos != t.pos || dist > 8) return false;
 						if (com.shatteredpixel.shatteredpixeldungeon.actors.mobs.summons.SummonSignature.of( m ) != null){
-							com.shatteredpixel.shatteredpixeldungeon.actors.mobs.summons.SummonSignature.of( m ).shoot( m.sprite, t.pos, null );
+							com.shatteredpixel.shatteredpixeldungeon.actors.mobs.summons.SummonSignature.of( m ).shoot( m.sprite, t.pos, null, true );
 						} else if (m.sprite != null && m.sprite.parent != null){
 							com.shatteredpixel.shatteredpixeldungeon.effects.MagicMissile.boltFromChar( m.sprite.parent,
 									com.shatteredpixel.shatteredpixeldungeon.effects.MagicMissile.FORCE, m.sprite, t.pos, null );
@@ -2084,7 +2085,7 @@ public class TamerPartner {
 					Ballistica path = new Ballistica( m.pos, t.pos, Ballistica.PROJECTILE );
 					if (path.collisionPos != t.pos || dist > 7) return false;
 					if (com.shatteredpixel.shatteredpixeldungeon.actors.mobs.summons.SummonSignature.of( m ) != null){
-						com.shatteredpixel.shatteredpixeldungeon.actors.mobs.summons.SummonSignature.of( m ).shoot( m.sprite, t.pos, null );
+						com.shatteredpixel.shatteredpixeldungeon.actors.mobs.summons.SummonSignature.of( m ).shoot( m.sprite, t.pos, null, true );
 					} else if (m.sprite != null && m.sprite.parent != null){
 						com.shatteredpixel.shatteredpixeldungeon.effects.MagicMissile.boltFromChar( m.sprite.parent,
 								com.shatteredpixel.shatteredpixeldungeon.effects.MagicMissile.EARTH, m.sprite, t.pos, null );
@@ -2112,7 +2113,7 @@ public class TamerPartner {
 							com.shatteredpixel.shatteredpixeldungeon.effects.SummonFx.show( com.shatteredpixel.shatteredpixeldungeon.effects.SummonFx.HIT,
 									com.shatteredpixel.shatteredpixeldungeon.actors.mobs.summons.SummonSignature.of( m ).ordinal(), c, 1.1f, false, 0.035f * step++ );
 						}
-						com.shatteredpixel.shatteredpixeldungeon.actors.mobs.summons.SummonSignature.of( m ).shoot( m.sprite, beam.collisionPos, null );
+						com.shatteredpixel.shatteredpixeldungeon.actors.mobs.summons.SummonSignature.of( m ).shoot( m.sprite, beam.collisionPos, null, true );
 					} else if (m.sprite != null && m.sprite.parent != null){
 						m.sprite.parent.add( m instanceof Eye
 								? new com.shatteredpixel.shatteredpixeldungeon.effects.Beam.DeathRay( m.sprite.center(), DungeonTilemap.raisedTileCenterToWorld( beam.collisionPos ) )
@@ -2609,6 +2610,7 @@ public class TamerPartner {
 				f *= s.a;
 				b.use( s );
 				if (p.sprite != null && p.sprite.parent != null) p.sprite.showStatus( CharSprite.WARNING, s.title() );
+				com.shatteredpixel.shatteredpixeldungeon.actors.mobs.summons.SummonSignature.skillFx( p, s, target );
 			}
 		}
 		//원거리 강화 기술이 겹쳐도 1.6배까지
@@ -2628,23 +2630,36 @@ public class TamerPartner {
 		for (Skill s : b.skills){
 			switch (s.tpl){
 				case ON_HIT:
-					if (Random.Float() < s.a) debuff( enemy, s.buff, s.b, partner );
+					if (Random.Float() < s.a){
+						debuff( enemy, s.buff, s.b, partner );
+						com.shatteredpixel.shatteredpixeldungeon.actors.mobs.summons.SummonSignature.skillFx( partner, s, enemy );
+					}
 					break;
 				case HIT_EXTRA:
 					if (Random.Float() < s.a){
 						dmg += Math.round( dmg * s.b );
 						if (enemy.sprite != null) enemy.sprite.flash();
+						com.shatteredpixel.shatteredpixeldungeon.actors.mobs.summons.SummonSignature.skillFx( partner, s, enemy );
 					}
+					break;
+				case LOW_HP_DMG:
+					//피해는 dmgMul에서 이미 늘어남
+					if (partner.HP < partner.HT * 0.5f) com.shatteredpixel.shatteredpixeldungeon.actors.mobs.summons.SummonSignature.skillFx( partner, s, enemy );
 					break;
 				case HIT_HEAL:
 					heal( partner, Math.round( dmg * s.a ) );
+					com.shatteredpixel.shatteredpixeldungeon.actors.mobs.summons.SummonSignature.skillFx( partner, s, enemy );
 					break;
 				case BONUS_VS:
-					if (s.buff != null && enemy.buff( s.buff ) != null) dmg += Math.round( dmg * s.a );
+					if (s.buff != null && enemy.buff( s.buff ) != null){
+						dmg += Math.round( dmg * s.a );
+						com.shatteredpixel.shatteredpixeldungeon.actors.mobs.summons.SummonSignature.skillFx( partner, s, enemy );
+					}
 					break;
 				case KNOCK:
 					if (melee && b.ready( s )){
 						b.use( s );
+						com.shatteredpixel.shatteredpixeldungeon.actors.mobs.summons.SummonSignature.skillFx( partner, s, enemy );
 						if (enemy.isAlive() && !Char.hasProp( enemy, Char.Property.IMMOVABLE )){
 							Ballistica knock = new Ballistica( enemy.pos, enemy.pos + (enemy.pos - partner.pos), Ballistica.MAGIC_BOLT );
 							WandOfBlastWave.throwChar( enemy, knock, 1, false, true, partner );
@@ -2678,6 +2693,7 @@ public class TamerPartner {
 					Hunted h = Buff.prolong( enemy, Hunted.class, s.b );
 					h.bonus = Math.max( h.bonus, s.a );
 					h.color = s.tint;
+					com.shatteredpixel.shatteredpixeldungeon.actors.mobs.summons.SummonSignature.skillFx( partner, s, enemy );
 					break;
 				}
 				case STEAL:
@@ -2700,6 +2716,7 @@ public class TamerPartner {
 					if (ch != null && ch != enemy && ch.alignment == Char.Alignment.ENEMY && ch.isAlive()){
 						hit( ch, Math.max( 1, Math.round( dmg * s.a ) ), partner );
 						if (ch.sprite != null) burst( ch.sprite, s.tint, 3 );
+						com.shatteredpixel.shatteredpixeldungeon.actors.mobs.summons.SummonSignature.skillFx( partner, s, enemy );
 					}
 				}
 			} else if (s.tpl == Tpl.CHAIN && Random.Float() < s.a){
@@ -2747,6 +2764,7 @@ public class TamerPartner {
 			float refl = d.sum( Tpl.REFLECT, false ) + (d.has( Skill.IRON_HIDE ) ? 0.2f : 0f);
 			if (refl > 0 && dmg > 0 && attacker.isAlive() && Dungeon.level.adjacent( attacker.pos, enemy.pos )){
 				attacker.damage( Math.max( 1, Math.round( dmg * refl ) ), enemy );
+				for (Skill s : d.skills) if (s.tpl == Tpl.REFLECT && enemy instanceof Mob) com.shatteredpixel.shatteredpixeldungeon.actors.mobs.summons.SummonSignature.skillFx( (Mob) enemy, s, attacker );
 			}
 			//반격: 근접 공격을 받으면 확률로 곧바로 받아침
 			for (Skill s : d.skills){

@@ -245,19 +245,6 @@ public abstract class SummonSprite extends MobSprite {
 		}
 	}
 
-	//5성: 휘두르는 순간의 전용 이펙트 (두 모양을 번갈아)
-	private boolean secondSwing = false;
-	@Override
-	public synchronized void attack( int cell, Callback callback ){
-		super.attack( cell, callback );
-		int lg = ch == null ? -1 : com.shatteredpixel.shatteredpixeldungeon.effects.LegendFx.index( com.shatteredpixel.shatteredpixeldungeon.actors.mobs.summons.SummonSignature.of( ch ) );
-		if (lg >= 0){
-			//36장 시트(가론·실피나·바르칸)는 무기를 드는 장이 앞에 있어 조금 늦게
-			com.shatteredpixel.shatteredpixeldungeon.effects.LegendFx.swing( lg, ch.pos, cell, secondSwing, this instanceof Garon ? 0.02f : this instanceof Epic ? 0.12f : 0.03f );
-			secondSwing = !secondSwing;
-		}
-	}
-
 	@Override
 	public void zap( int cell ){
 		super.zap( cell );
@@ -270,7 +257,7 @@ public abstract class SummonSprite extends MobSprite {
 					public void call(){
 						m.onZapComplete();
 					}
-				} );
+				}, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.summons.SummonSignature.skilledShot( m, cell ) );
 				Sample.INSTANCE.play( sg.lash || this instanceof Kael ? Assets.Sounds.MISS : this instanceof Silphina ? Assets.Sounds.ATK_SPIRITBOW : Assets.Sounds.ZAP );
 				return;
 			}

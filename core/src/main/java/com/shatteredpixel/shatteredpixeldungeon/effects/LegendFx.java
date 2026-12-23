@@ -2,7 +2,7 @@
  * Mirror Pixel Dungeon (Shattered Pixel Dungeon 모드)
  * 5성 전설 8명의 전용 공격 이펙트 (effects/legend/*.png, tools/art-src/summoner/legend_fx.py)
  *  시트: 128x128 14장 x 4줄 — 0 휘두르기1 · 1 휘두르기2(지팡이·활은 쏘는 순간) · 2 명중 · 3 네 번째 공격 마무리
- *  휘두르기는 무기를 휘두를 때(빗나가도), 명중·마무리는 맞았을 때만 나옴. 5성 도트와 같은 굵기(0.5배)
+ *  평타에는 쓰지 않고(SkillFx.basic), 배운 기술이 터질 때 그 기술에 어울리는 줄만 씀 — skill(). 5성 도트와 같은 굵기(0.5배)
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -16,6 +16,7 @@ import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.TamerPartner;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.summons.SummonSignature;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
@@ -149,7 +150,73 @@ public class LegendFx extends Image {
 		GameScene.effect( fx );
 	}
 
-	//네 번째 공격의 마무리
+	//배운 기술이 터질 때. 어울리는 그림이 없으면 false (기술별 공용 그림 SkillFx를 씀)
+	public static boolean skill( int i, TamerPartner.Tpl t, int self, int foe ){
+		int hero = Dungeon.hero.pos;
+		switch (i){
+			case ASTREA:
+				switch (t){
+					case DOUBLE:  swing( i, self, foe, false, 0 ); swing( i, self, foe, true, 0.16f ); return true;   //섬광 이연격
+					case CLEAVE:  swing( i, self, foe, false, 0 ); return true;                                       //천 개의 전장
+					case COUNTER: swing( i, self, foe, true, 0 ); return true;                                        //흘려 베기
+					case EXECUTE: finish( i, self, foe ); return true;                                                //일섬
+					default: return false;
+				}
+			case LUNARIS:
+				switch (t){
+					case PULSE_DAMAGE: finish( i, self, self ); return true;         //작은 유성
+					case DOUBLE:       swing( i, self, foe, false, 0 ); return true; //쌍둥이 별
+					case ON_HIT:       impact( i, self, foe, 0.8f, 0 ); return true;   //별자리 저주
+					default: return false;
+				}
+			case ELYSIA:
+				switch (t){
+					case SHIELD_TAMER: finish( i, self, hero ); return true;         //성역
+					case PULSE_DEBUFF: impact( i, self, self, 1.3f, 0 ); return true;//성광
+					case BONUS_VS:     impact( i, self, foe, 1f, 0 ); return true;   //심판
+					default: return false;
+				}
+			case GARON:
+				switch (t){
+					case CLEAVE:     swing( i, self, foe, false, 0 ); return true;   //대검 휩쓸기
+					case LOW_HP_DMG: swing( i, self, foe, true, 0 ); return true;    //흉터의 기억
+					case ON_HIT:     impact( i, self, foe, 0.8f, 0 ); return true;     //갑주 깨기
+					case BONUS_VS:   finish( i, self, foe ); return true;            //용사냥꾼의 눈
+					default: return false;
+				}
+			case SILPHINA:
+				switch (t){
+					case BARRAGE: finish( i, self, foe ); return true;               //폭풍 연사
+					case ON_HIT:  impact( i, self, foe, 0.8f, 0 ); return true;        //꿰뚫어 박기
+					default: return false;
+				}
+			case BARKAN:
+				switch (t){
+					case TAUNT:        finish( i, self, self ); return true;         //철벽
+					case SHIELD_TAMER: impact( i, self, hero, 1f, 0 ); return true;  //주군 수호
+					case KNOCK:        swing( i, self, foe, false, 0 ); return true; //방패 밀치기
+					default: return false;
+				}
+			case KAEL:
+				switch (t){
+					case DOUBLE: swing( i, self, foe, false, 0 ); return true;       //쌍단검
+					case ON_HIT: impact( i, self, foe, 0.8f, 0 ); return true;         //핏줄 긋기
+					case AMBUSH: finish( i, self, foe ); return true;                //그림자 습격
+					default: return false;
+				}
+			case FREYA:
+				switch (t){
+					case PULSE_DAMAGE: finish( i, self, self ); return true;         //눈보라
+					case BONUS_VS:     swing( i, self, foe, false, 0 ); return true; //얼어붙은 적
+					case ON_HIT:       impact( i, self, foe, 0.8f, 0 ); return true;   //얼음 화살
+					default: return false;
+				}
+			default:
+				return false;
+		}
+	}
+
+	//가장 큰 한 방
 	public static void finish( int i, int from, int cell ){
 		if (!seen( cell )) return;
 		PointF c = center( cell );

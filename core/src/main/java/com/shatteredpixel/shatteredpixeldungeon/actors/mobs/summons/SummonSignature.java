@@ -32,6 +32,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Vertigo;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.TamerPartner;
 import com.shatteredpixel.shatteredpixeldungeon.effects.LegendFx;
+import com.shatteredpixel.shatteredpixeldungeon.effects.SkillFx;
 import com.shatteredpixel.shatteredpixeldungeon.effects.SummonFx;
 import com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfBlastWave;
 import com.shatteredpixel.shatteredpixeldungeon.mechanics.Ballistica;
@@ -136,18 +137,9 @@ public enum SummonSignature {
 	int onBasic( SummonMob m, Char enemy, int damage ){
 		if (enemy == null || Dungeon.level == null) return damage;
 		boolean big = ++m.basicHits % EVERY == 0;
-		//돕는 전용타(회복·보호막)의 정밀 이펙트는 소환사에게 뜨고, 적에게는 평타 이펙트
-		boolean aid = SummonFx.fine( ordinal() ) && (basic == Basic.HEAL || basic == Basic.SHIELD);
-		if (big && aid && Dungeon.hero != null && Dungeon.hero.isAlive()) SummonFx.show( SummonFx.BIG, ordinal(), Dungeon.hero.pos, 1f, false, 0.1f );
-		//5성은 전용 시트 (휘두르기는 SummonSprite.attack에서 먼저 나옴)
-		int lg = LegendFx.index( this );
-		if (lg >= 0){
-			if (big) LegendFx.finish( lg, m.pos, enemy.pos );
-			else LegendFx.impact( lg, m.pos, enemy.pos, 1f, 0 );
-		} else SummonFx.show( big && !aid ? SummonFx.BIG : SummonFx.HIT, ordinal(), enemy.pos, big ? 1.5f : 1f, flip( m, enemy ), 0 );
+		//평타 이펙트는 늘 단순하게 (모양 하나). 화려한 이펙트는 배운 기술이 터질 때만 — skillFx
+		SkillFx.basic( ordinal(), enemy.pos, flip( m, enemy ) );
 		if (!big) return damage;
-		if (lg < 0 && !SummonFx.fine( ordinal() )) SummonFx.show( SummonFx.HIT, ordinal(), enemy.pos, 1f, !flip( m, enemy ), 0.12f );
-		if (m.sprite != null && m.sprite.parent != null) m.sprite.showStatus( color, title() );
 		TamerPartner.Bond b = m.buff( TamerPartner.Bond.class );
 		switch (basic){
 			case SPLASH: {
@@ -156,8 +148,7 @@ public enum SummonSignature {
 					Char ch = Actor.findChar( enemy.pos + n );
 					if (ch == null || ch == enemy || ch.alignment != Char.Alignment.ENEMY || !ch.isAlive()) continue;
 					TamerPartner.hit( ch, dmg, m );
-					if (lg >= 0) LegendFx.impact( lg, enemy.pos, ch.pos, 0.75f, 0.12f );
-					else SummonFx.show( SummonFx.HIT, ordinal(), ch.pos, 1f, flip( m, ch ), 0.06f );
+					SkillFx.basic( ordinal(), ch.pos, flip( m, ch ) );
 					if (buff != null) TamerPartner.debuff( ch, buff, dur, m );
 				}
 				if (buff != null) TamerPartner.debuff( enemy, buff, dur, m );
@@ -177,7 +168,6 @@ public enum SummonSignature {
 			case HEAL:
 				if (Dungeon.hero != null && Dungeon.hero.isAlive()){
 					TamerPartner.heal( Dungeon.hero, part( Dungeon.hero, a ) );
-					SummonFx.skill( SummonFx.HEAL, Dungeon.hero.pos, color, 0.75f, false );
 				}
 				TamerPartner.heal( m, part( m, a ) );
 				break;
@@ -186,7 +176,6 @@ public enum SummonSignature {
 				break;
 			case DRAIN:
 				TamerPartner.heal( m, Math.max( 1, Math.round( damage * a ) ) );
-				SummonFx.skill( SummonFx.HEAL, m.pos, color, 0.75f, false );
 				break;
 		}
 		return damage;
@@ -201,7 +190,6 @@ public enum SummonSignature {
 	//지금 보호막보다 클 때만 새로 씌움
 	private void shield( Char c, float r ){
 		Buff.affect( c, Barrier.class ).setShield( part( c, r ) );
-		SummonFx.skill( SummonFx.WARD, c.pos, color, 0.75f, false );
 	}
 
 	// ───── 고유기
@@ -261,34 +249,165 @@ public enum SummonSignature {
 		return Messages.get( SummonMob.class, "extra_" + extra.name().toLowerCase( java.util.Locale.ROOT ), v );
 	}
 
-	//원거리 공격: 투사체 또는 혀·촉수
-	public void shoot( CharSprite from, int cell, com.watabou.utils.Callback callback ){
+	//원거리 공격: 투사체 또는 혀·촉수. skill: 배운 기술·고유기로 쏠 때만 화려한 투사체
+	public void shoot( CharSprite from, int cell, com.watabou.utils.Callback callback, boolean skill ){
 		int lg = LegendFx.index( this );
-		if (lg >= 0) LegendFx.bolt( lg, from.ch == null ? cell : from.ch.pos, from, cell, callback );
-		else if (lash) SummonFx.lash( ordinal(), from, cell, callback );
+		if (lash) SummonFx.lash( ordinal(), from, cell, callback );
+		else if (!skill) SkillFx.bolt( ordinal(), from, cell, callback );
+		else if (lg >= 0) LegendFx.bolt( lg, from.ch == null ? cell : from.ch.pos, from, cell, callback );
 		else SummonFx.bolt( ordinal(), from, cell, callback );
 	}
 
-	//고유 기술(다섯 가지)이 터질 때: 기술 틀에 맞는 모양을 기술 빛깔로
-	public static void skillFx( Mob m, TamerPartner.Skill s, Char enemy ){
-		if (of( m ) == null || Dungeon.level == null) return;
-		boolean fl = enemy != null && flip( m, enemy );
-		int at = m.pos, row;
-		float sc = 1f;
-		switch (s.tpl){
-			case PULSE_DAMAGE: row = SummonFx.PULSE; sc = 1.25f; break;
-			case PULSE_DEBUFF: row = SummonFx.ROAR; sc = 1.5f; break;
-			case TAUNT: row = SummonFx.ROAR; break;
-			case BARRIER: case LAST_STAND: row = SummonFx.WARD; break;
-			case SHIELD_TAMER: row = SummonFx.WARD; at = Dungeon.hero.pos; break;
-			case HEAL_SELF: case SHED: row = SummonFx.HEAL; break;
-			case HEAL_ALLY: row = SummonFx.HEAL; SummonFx.skill( row, Dungeon.hero.pos, s.tint, 1f, false ); break;
-			case DASH: case HASTE_ON_HIT: row = SummonFx.DASH; if (enemy != null) at = enemy.pos; break;
-			case CHAIN: row = SummonFx.CHAIN; if (enemy != null) at = enemy.pos; break;
-			case SPIT: row = SummonFx.SPLASH; if (enemy != null) at = enemy.pos; break;
-			case DOUBLE: case EXECUTE: case AMBUSH: case COUNTER: case KNOCK: row = SummonFx.STRIKE; if (enemy != null) at = enemy.pos; break;
-			default: return;
+	//이번 원거리 공격에 배운 원거리 기술(연사·사거리 강화)이 실리는지. 사거리 강화는 늘 걸리므로 세 번에 한 번만 보여 줌
+	public static boolean skilledShot( SummonMob m, int cell ){
+		TamerPartner.Bond b = m.buff( TamerPartner.Bond.class );
+		if (b == null) return false;
+		int dist = Dungeon.level.distance( m.pos, cell );
+		for (TamerPartner.Skill s : b.skills){
+			if (s.tpl == TamerPartner.Tpl.BARRAGE && b.ready( s )) return true;
+			if (s.tpl == TamerPartner.Tpl.RANGED_BONUS && dist >= (int) s.b && m.basicHits % 3 == 0) return true;
 		}
-		SummonFx.skill( row, at, s.tint, sc, fl );
+		return false;
+	}
+
+	// ───── 배운 기술이 터질 때의 이펙트
+	//때리면서 걸리는 기술: 한 번 때릴 때 하나만 보여 줌
+	private static boolean onHit( TamerPartner.Tpl t ){
+		switch (t){
+			case ON_HIT: case HIT_EXTRA: case HIT_HEAL: case BONUS_VS: case KNOCK: case EXECUTE: case AMBUSH: case DOUBLE:
+			case MARK: case STEAL: case CLEAVE: case CHAIN: case LOW_HP_DMG:
+				return true;
+			default:
+				return false;
+		}
+	}
+
+	//조건만 맞으면 매번 걸리는 기술: 네 번 때리는 동안 한 번만
+	private static boolean constant( TamerPartner.Tpl t ){
+		switch (t){
+			case BONUS_VS: case HIT_HEAL: case CLEAVE: case MARK: case LOW_HP_DMG: case REFLECT: case THORN_AURA:
+				return true;
+			default:
+				return false;
+		}
+	}
+
+	public static void skillFx( Mob mob, TamerPartner.Skill s, Char enemy ){
+		SummonSignature sg = of( mob );
+		if (sg == null || Dungeon.level == null || mob.sprite == null) return;
+		SummonMob m = (SummonMob) mob;
+		if (constant( s.tpl )){
+			Integer last = m.fxLast.get( s );
+			if (last != null && m.basicHits - last < EVERY) return;
+		}
+		if (onHit( s.tpl )){
+			if (m.fxHit == m.basicHits) return;
+			m.fxHit = m.basicHits;
+		}
+		m.fxLast.put( s, m.basicHits );
+
+		int row = sg.ordinal(), self = m.pos, foe = enemy == null ? m.pos : enemy.pos;
+		boolean fl = enemy != null && flip( m, enemy );
+		int lg = LegendFx.index( sg );
+		if (lg >= 0 && LegendFx.skill( lg, s.tpl, self, foe )) return;
+		if (sg.ownFx( s.tpl, self, foe, fl )) return;
+
+		int key = SkillFx.ofBuff( s.buff ), hero = Dungeon.hero.pos;
+		switch (s.tpl){
+			case PULSE_DEBUFF:
+				SkillFx.show( row, SkillFx.PULSE, self, s.tint, 1.25f, false, 0 );
+				int n = 0;
+				for (Mob e : Dungeon.level.mobs.toArray( new Mob[0] )){
+					if (n < 5 && e.alignment == Char.Alignment.ENEMY && e.isAlive() && Dungeon.level.distance( self, e.pos ) <= (int) s.a){
+						SkillFx.show( row, key < 0 ? SkillFx.SPARK : key, e.pos, s.tint, 1f, false, 0.12f );
+						n++;
+					}
+				}
+				break;
+			case PULSE_DAMAGE: case FAINT_BURST:
+				SkillFx.show( row, SkillFx.QUAKE, self, s.tint, 1.5f, false, 0 );
+				if (key >= 0 && foe != self) SkillFx.show( row, key, foe, s.tint, 1f, false, 0.12f );
+				break;
+			case ON_HIT: case BONUS_VS:
+				SkillFx.show( row, key < 0 ? SkillFx.STRIKE : key, foe, s.tint, 1f, fl, 0 );
+				break;
+			case SPIT:
+				SkillFx.show( row, key < 0 ? SkillFx.SPIT : key, foe, s.tint, 1f, fl, 0.1f );
+				break;
+			case HIT_EXTRA: case DOUBLE: case AMBUSH:   SkillFx.show( row, SkillFx.STRIKE, foe, s.tint, 1f, fl, 0 ); break;
+			case BARRAGE:       SkillFx.show( row, SkillFx.SPIT, foe, s.tint, 1.25f, fl, 0 ); break;
+			case CLEAVE:        SkillFx.show( row, SkillFx.SWEEP, foe, s.tint, 1.25f, fl, 0 ); break;
+			case CHAIN:         SkillFx.show( row, SkillFx.CHAIN, foe, s.tint, 1.25f, fl, 0 ); break;
+			case EXECUTE:       SkillFx.show( row, SkillFx.EXECUTE, foe, s.tint, 1f, fl, 0 ); break;
+			case KNOCK:         SkillFx.show( row, SkillFx.KNOCK, foe, s.tint, 1f, fl, 0 ); break;
+			case DASH:          SkillFx.show( row, SkillFx.DASH, foe, s.tint, 1f, fl, 0 ); break;
+			case HASTE_ON_HIT:  SkillFx.show( row, SkillFx.DASH, self, s.tint, 1f, fl, 0 ); break;
+			case MARK:          SkillFx.show( row, SkillFx.MARK, foe, s.tint, 1f, false, 0 ); break;
+			case COUNTER:       SkillFx.show( row, SkillFx.COUNTER, foe, s.tint, 1f, fl, 0 ); break;
+			case HIT_HEAL: case DEVOUR:  SkillFx.show( row, SkillFx.DRAIN, self, s.tint, 1f, false, 0 ); break;
+			case LOW_HP_DMG: case KILL_FRENZY:  SkillFx.show( row, SkillFx.RAGE, self, s.tint, 1f, false, 0 ); break;
+			case REFLECT: case THORN_AURA:      SkillFx.show( row, SkillFx.THORN, self, s.tint, 1f, false, 0 ); break;
+			case BARRIER: case LAST_STAND:      SkillFx.show( row, SkillFx.WARD, self, s.tint, 1f, false, 0 ); break;
+			case TAUNT:         SkillFx.show( row, SkillFx.ROAR, self, s.tint, 1f, false, 0 ); break;
+			case SHIELD_TAMER:  SkillFx.show( row, SkillFx.GUARD, hero, s.tint, 1f, false, 0 ); break;
+			case HEAL_ALLY:
+				SkillFx.show( row, SkillFx.HEAL, hero, s.tint, 1f, false, 0 );
+				SkillFx.show( row, SkillFx.HEAL, self, s.tint, 1f, false, 0 );
+				break;
+			case HEAL_SELF: case SHED: case KILL_HEAL:  SkillFx.show( row, SkillFx.HEAL, self, s.tint, 1f, false, 0 ); break;
+			case STEAL:         SkillFx.show( row, SkillFx.COIN, foe, s.tint, 1f, false, 0 ); break;
+			case STEALTH_KILL:  SkillFx.show( row, SkillFx.VANISH, self, s.tint, 1f, false, 0 ); break;
+			default: break;
+		}
+	}
+
+	//기존 4성 여덟: 종의 정밀 이펙트(effects/summon4)를 그 그림에 어울리는 배운 기술에
+	private boolean ownFx( TamerPartner.Tpl t, int self, int foe, boolean fl ){
+		int type, at = foe;
+		boolean dash = t == TamerPartner.Tpl.DASH, knock = t == TamerPartner.Tpl.KNOCK, guard = t == TamerPartner.Tpl.SHIELD_TAMER, wave = t == TamerPartner.Tpl.PULSE_DEBUFF;
+		switch (this){
+			case MONOLITH_GOLEM:    //대지 진동: 솟는 거석
+				if (t != TamerPartner.Tpl.PULSE_DAMAGE) return false;
+				type = SummonFx.BIG; at = self; break;
+			case MINOTAUR:          //뿔 돌진 · 쌍날 도끼
+				if (dash) type = SummonFx.BIG;
+				else if (t == TamerPartner.Tpl.CLEAVE) type = SummonFx.HIT;
+				else return false;
+				break;
+			case HARPY:             //급강하 · 발톱 할퀴기
+				if (dash) type = SummonFx.BIG;
+				else if (t == TamerPartner.Tpl.ON_HIT) type = SummonFx.HIT;
+				else return false;
+				break;
+			case SIREN:             //세이렌의 선율 · 홀리는 노래·메아리
+				if (wave){ type = SummonFx.BIG; at = self; }
+				else if (t == TamerPartner.Tpl.ON_HIT || t == TamerPartner.Tpl.DOUBLE) type = SummonFx.HIT;
+				else return false;
+				break;
+			case MERMAID:           //물방울 보호막 · 파도 밀기
+				if (guard){ type = SummonFx.BIG; at = Dungeon.hero.pos; }
+				else if (knock) type = SummonFx.HIT;
+				else return false;
+				break;
+			case GRIFFIN:           //하늘 강하 · 사자 발톱
+				if (dash) type = SummonFx.BIG;
+				else if (t == TamerPartner.Tpl.HIT_EXTRA) type = SummonFx.HIT;
+				else return false;
+				break;
+			case UNICORN:           //순백의 가호 · 뿔 돌격
+				if (guard){ type = SummonFx.BIG; at = Dungeon.hero.pos; }
+				else if (dash) type = SummonFx.HIT;
+				else return false;
+				break;
+			case DULLAHAN:          //머리의 울음 · 목 베기
+				if (wave){ type = SummonFx.BIG; at = self; }
+				else if (t == TamerPartner.Tpl.EXECUTE) type = SummonFx.HIT;
+				else return false;
+				break;
+			default:
+				return false;
+		}
+		SummonFx.show( type, ordinal(), at, 1f, fl, 0 );
+		return true;
 	}
 }

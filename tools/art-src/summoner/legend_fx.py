@@ -26,8 +26,8 @@ def n2(x, y, s=0):
     ix, iy = np.floor(x), np.floor(y); fx, fy = x-ix, y-iy; fx = fx*fx*(3-2*fx); fy = fy*fy*(3-2*fy)
     return (lat(ix, iy, s)*(1-fx)+lat(ix+1, iy, s)*fx)*(1-fy)+(lat(ix, iy+1, s)*(1-fx)+lat(ix+1, iy+1, s)*fx)*fy
 class C:
-    def __init__(s, w=128, h=128):
-        s.w, s.h = w, h; s.a = np.zeros((h, w, 4), np.uint8); yy, xx = np.mgrid[0:h, 0:w]; s.X, s.Y = xx+.5-w/2, yy+.5-h/2; s.B = BAY[yy % 2, xx % 2]; s.al = 1.
+    def __init__(s, w=128, h=128, q=1):      # q=2: 같은 그림을 두 배 굵은 도트로
+        s.w, s.h = w, h; s.a = np.zeros((h, w, 4), np.uint8); yy, xx = np.mgrid[0:h, 0:w]; s.q = q; s.X, s.Y = (xx+.5-w/2)*q, (yy+.5-h/2)*q; s.B = BAY[yy % 2, xx % 2]; s.al = 1.
     def mix(s, m, col, al):
         """반투명 겹치기: 밑그림 위에 col을 al만큼"""
         A = np.broadcast_to(np.asarray(al, float), m.shape)[m][:, None]; B = s.a[m, 3:4]/255.; O = A+B*(1-A); s.a[m, :3] = np.round((col*A+s.a[m, :3]*B*(1-A))/np.maximum(O, 1e-6)); s.a[m, 3] = np.round(O[:, 0]*255)
@@ -55,11 +55,11 @@ class C:
         """한 줄 베인 자국: 뻗고 → 벌어지고 → 가늘어지며 사라짐"""
         u, v = s.loc(x, y, ang); k = eo(seg(t, 0, .3)); tail = eo(seg(t, .45, 1), 1.6); a, b = -L+2*L*tail*.55, -L+2*L*k; W = w*(seg(t, 0, .25)*.6+.4)*(1-seg(t, .4, 1))**.8
         if W < .3 or b-a < 2: return
-        q = np.clip((u-a)/(b-a), 0, 1); pr = np.maximum(np.sin(math.pi*q**.8), 0)**.8*W; m = (u >= a) & (u <= b) & (np.abs(v) <= pr+.15); s.lay(m, 1.05-.75*(np.abs(v)/np.maximum(pr, .4))**1.3-.1*(v > 0), ramp, ol)
+        q = np.clip((u-a)/(b-a), 0, 1); pr = np.maximum(np.sin(math.pi*q**.8), 0)**.8*W; m = (u >= a) & (u <= b) & (np.abs(v) <= pr+.15+.6*(s.q-1)); s.lay(m, 1.05-.75*(np.abs(v)/np.maximum(pr, .4))**1.3-.1*(v > 0), ramp, ol)
     def streak(s, x, y, ang, r0, r1, w, ramp, v0=1., v1=.35, ol=False):
         """가운데에서 바깥으로 뻗는 빛살 (안쪽이 굵고 끝이 뾰족)"""
         if r1-r0 < 5: return
-        u, v = s.loc(x, y, ang); q = np.clip((u-r0)/(r1-r0), 0, 1); m = (u >= r0) & (u <= r1) & (np.abs(v) <= w*np.minimum(1, q*4+(.3 if r0 < 4 else .05))*(1-q)**.8*1.1+.1); s.lay(m, v0+(v1-v0)*q, ramp, ol)
+        u, v = s.loc(x, y, ang); q = np.clip((u-r0)/(r1-r0), 0, 1); m = (u >= r0) & (u <= r1) & (np.abs(v) <= w*np.minimum(1, q*4+(.3 if r0 < 4 else .05))*(1-q)**.8*1.1+.1+.6*(s.q-1)); s.lay(m, v0+(v1-v0)*q, ramp, ol)
     # ── 빛
     def glint(s, x, y, r, ramp=GOLD, rot=0, asp=1., ol=False):
         if r < .8: return
@@ -69,6 +69,7 @@ class C:
         d = np.hypot(s.X-x, s.Y-y)/r; h = np.hypot(s.X-x+r*.3, s.Y-y+r*.35)/r; s.lay(d <= 1, np.clip(1.15-h*(1-lo), 0, 1), ramp, ol)
     def ring(s, x, y, R, w, ramp, sq=1., er=0., seed=0, rot=0, v=1., ol=False, a0=0, a1=7):
         if R < 1 or w < .3: return
+        if s.q > 1: w = max(w, s.q*1.15)
         u, q = s.loc(x, y, rot); q = q/sq; r = np.hypot(u, q); a = np.mod(np.arctan2(q, u)-a0, 2*math.pi); e = (R-r)/w; m = (e >= 0) & (e <= 1) & (a <= a1)
         if er > 0: m &= n2(np.cos(a)*4+seed*9, np.sin(a)*4+r*.25, seed) > er
         s.lay(m, v-.6*e, ramp, ol)
@@ -114,16 +115,16 @@ class C:
         """꺾인 줄 (금·번개·별자리)"""
         m = np.zeros((s.h, s.w), bool); n = len(P)-1
         for i in range(n):
-            (x0, y0), (x1, y1) = P[i], P[i+1]; dx, dy = x1-x0, y1-y0; L = max(1e-6, dx*dx+dy*dy); q = np.clip(((s.X-x0)*dx+(s.Y-y0)*dy)/L, 0, 1); m |= np.hypot(s.X-x0-q*dx, s.Y-y0-q*dy) <= np.maximum(.55, w/2*(1-(i+q)/n*(.85 if taper else 0)))
+            (x0, y0), (x1, y1) = P[i], P[i+1]; dx, dy = x1-x0, y1-y0; L = max(1e-6, dx*dx+dy*dy); q = np.clip(((s.X-x0)*dx+(s.Y-y0)*dy)/L, 0, 1); m |= np.hypot(s.X-x0-q*dx, s.Y-y0-q*dy) <= np.maximum(.55*s.q, w/2*(1-(i+q)/n*(.85 if taper else 0)))
         s.lay(m, v, ramp, ol)
     def flake(s, x, y, R, ramp=ICE, rot=0, ol=True):
         """눈꽃: 여섯 가지와 곁가지"""
         if R < 2.2: s.glint(x, y, max(1, R), ramp); return
         m = np.zeros((s.h, s.w), bool)
         for k in range(6):
-            u, v = s.loc(x, y, rot+k*60*D); m |= (u >= 0) & (u <= R) & (np.abs(v) <= .6)
+            u, v = s.loc(x, y, rot+k*60*D); m |= (u >= 0) & (u <= R) & (np.abs(v) <= .6*s.q)
             for f, l in ((.5, .34), (.76, .22)):
-                w = np.abs(v); e = (u-R*f)-w*.62; m |= (np.abs(e) <= .7) & (w <= R*l) & (u > 0)
+                w = np.abs(v); e = (u-R*f)-w*.62; m |= (np.abs(e) <= .7*s.q) & (w <= R*l) & (u > 0)
         s.lay(m, 1.0-.35*np.hypot(s.X-x, s.Y-y)/R, ramp, ol and R >= 9, .3)
     def bits(s, t, n, R, fn, seed=0, grav=0., x=0, y=0, sp=(0, 360), r0=.12, life=(.55, 1.)):
         """n개를 흩뿌림: fn(x, y, 각도, 남은 크기 1→0, i)"""
