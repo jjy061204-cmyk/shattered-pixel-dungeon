@@ -170,7 +170,7 @@ public class InvertedDungeon {
 		//10층: 텐구 = DM-300의 능력치
 		if (ch instanceof Tengu)        return new float[]{ strong() ? 400 : 300, 2.1f, 1.15f, 1f, 2f, 30 };
 		//5층: 구 = 드워프 왕의 능력치 (왕이 옥좌에서 두르는 보호막 몫까지 체력으로. 공격력은 Goo.damageRoll)
-		if (ch instanceof Goo)          return new float[]{ strong() ? 600 : 450, 1f, 2.2f, 2.5f, 4f, 40 };
+		if (ch instanceof Goo)          return new float[]{ strong() ? 700 : 550, 1f, 2.8f, 2.5f, 4f, 40 };
 		return null;
 	}
 

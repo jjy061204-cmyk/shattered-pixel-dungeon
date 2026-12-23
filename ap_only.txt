@@ -1,1 +1,1 @@
-p06.*|p11_(vampire|mines).*|p16.*|p21.*
+p21.*|p17_gifts|p25_gifts|p11_(gnoll|crystal).*

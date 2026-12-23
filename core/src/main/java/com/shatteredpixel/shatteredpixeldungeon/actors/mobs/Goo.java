@@ -71,8 +71,8 @@ public class Goo extends Mob {
 		int pump = 3;
 		//모드: 뒤집힌 던전의 마지막 보스 (드워프 왕의 공격력)
 		if (com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.on()){
-			min = (HP*2 <= HT) ? 16 : 12;
-			max = (HP*2 <= HT) ? 26 : 22;
+			min = (HP*2 <= HT) ? 20 : 16;
+			max = (HP*2 <= HT) ? 32 : 28;
 			pump = 2;
 		}
 		if (pumpedUp > 0) {
