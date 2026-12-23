@@ -780,6 +780,7 @@ public class VampireLord extends Mob {
 	}
 
 	private int pullNeeded(){
+		if (com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.on()) return stronger() ? 3 : 2;
 		return stronger() ? 4 : 3;
 	}
 

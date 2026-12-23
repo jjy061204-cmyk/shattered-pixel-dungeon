@@ -171,6 +171,7 @@ public class Goo extends Mob {
 		//단계가 넘어갈 때마다 몸이 갈라져 조각이 솟아남
 		if (splits < phase - 1){
 			splits++;
+			skillCD = 1;   //갈라진 직후 새 단계의 기술을 보여 줌
 			java.util.ArrayList<Integer> open = new java.util.ArrayList<>();
 			for (int c = 0; c < Dungeon.level.length(); c++){
 				int d = Dungeon.level.distance( c, pos );

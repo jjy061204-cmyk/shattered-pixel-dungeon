@@ -348,6 +348,10 @@ public class DwarfKing extends Mob {
 				spend(2 * TICK);
 				return true;
 			}
+		} else if (summonsMade >= waveTotal() && getSubjects().isEmpty() && buffs(Summoning.class).isEmpty() && shielding() > 0){
+			//하수인을 모두 치웠는데 보호막이 남으면 (다른 길로 사라진 경우) 바로 다음 단계로
+			damage(shielding(), new KingDamager());
+			return true;
 		}
 		spend(TICK);
 		return true;
@@ -856,6 +860,12 @@ public class DwarfKing extends Mob {
 
 		@Override
 		public boolean act() {
+			//모드: 뒤집힌 던전은 하수인 한 마리 몫(15·12)이 작아, 저절로 차오르면 마지막 하나를 쓰러뜨려도 보호막이 남음 → 그대로 둠
+			if (com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.on()){
+				if (shielding() <= 0) detach();
+				spend( TICK );
+				return true;
+			}
 			incShield();
 			return super.act();
 		}

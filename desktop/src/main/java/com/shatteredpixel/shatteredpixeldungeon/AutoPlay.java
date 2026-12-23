@@ -260,6 +260,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 			if (endStage == 0 && endAt == 0 && !endShot){ endShot = true; h.handle( l.exit() ); h.next(); endAt = System.currentTimeMillis() + 2500; }
 			return;
 		}
+		if (boss instanceof Tengu && turns % 7 == 0) shot( "tengu", 5 );
 		if (boss == null) noBoss++; else noBoss = 0;
 		boolean tengu = l instanceof PrisonBossLevel;
 		boolean won = tengu ? ((PrisonBossLevel) l).state() == PrisonBossLevel.State.WON : seenBoss && noBoss > 12;
@@ -280,8 +281,12 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		}
 		int goal;
 		if (best != null) goal = best.pos;
-		else if (tengu && ((PrisonBossLevel) l).state() == PrisonBossLevel.State.START) goal = 10 + 27 * l.width();
-		else if (tengu && ((PrisonBossLevel) l).state() == PrisonBossLevel.State.FIGHT_PAUSE) goal = l.entrance();
+		else if (tengu && ((PrisonBossLevel) l).state() == PrisonBossLevel.State.START){ warp( h, l, 10 + 25 * l.width() ); goal = h.pos; }
+		else if (tengu && ((PrisonBossLevel) l).state() == PrisonBossLevel.State.FIGHT_PAUSE){
+			Field f = PrisonBossLevel.class.getDeclaredField( "startHallway" ); f.setAccessible( true ); Rect r = (Rect) f.get( null );
+			log( "PAUSE t" + turns ); shot( "pause", 1 ); warp( h, l, (r.left + r.width() / 2) + (r.top + 1) * l.width() ); goal = h.pos;
+		}
+		else if (boss instanceof VampireLord && boss.isInvulnerable( Hero.class ) && lamp( h, l ) != -1) goal = lamp( h, l );
 		else if (boss != null && !boss.isInvulnerable( Hero.class )) goal = boss.pos;
 		else if (l instanceof CityBossLevel && !seenBoss) goal = 7 + 33 * l.width();
 		else if (l instanceof CavesBossLevel && !seenBoss) goal = nearPylon( h, l );
@@ -290,6 +295,14 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		go( h, goal );
 	}
 
+	void warp( Hero h, Level l, int cell ){
+		h.pos = cell; h.sprite.place( cell ); Dungeon.observe(); GameScene.updateFog(); l.occupyCell( h );
+	}
+	int lamp( Hero h, Level l ){
+		Mob b = null;
+		for (Mob m : l.mobs) if (m instanceof CastleLight && !(m instanceof Chandelier) && !((CastleLight) m).lit && (b == null || l.distance( m.pos, h.pos ) < l.distance( b.pos, h.pos ))) b = m;
+		return b == null ? -1 : b.pos;
+	}
 	int nearPylon( Hero h, Level l ) throws Exception {
 		Field f = CavesBossLevel.class.getDeclaredField( "pylonPositions" ); f.setAccessible( true );
 		int[] ps = (int[]) f.get( null ); int b = ps[0]; for (int c : ps) if (l.distance( c, h.pos ) < l.distance( b, h.pos )) b = c;
@@ -305,6 +318,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		if (Dungeon.level.getTransition( cell ) != null) cell = h.pos;
 		if (cell != h.pos){
 			if (same > 6 && Actor.findChar( cell ) == null || same > 25){ int t = h.pos + PathFinder.NEIGHBOURS8[ Random.Int( 8 ) ]; if (Dungeon.level.passable[t]) cell = t; }
+			if (Dungeon.level.getTransition( cell ) != null){ h.rest( false ); return; }
 			ok = h.handle( cell );
 			if (ok){ h.next(); return; }
 		}
