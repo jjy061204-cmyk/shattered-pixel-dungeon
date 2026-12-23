@@ -22,12 +22,14 @@
 package com.shatteredpixel.shatteredpixeldungeon.sprites;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
+import com.shatteredpixel.shatteredpixeldungeon.effects.Speck;
+import com.shatteredpixel.shatteredpixeldungeon.effects.particles.ShaftParticle;
 import com.watabou.noosa.TextureFilm;
 import com.watabou.utils.PointF;
 
 //모드: 메마른 장미가 +10이 되면 슬픈 유령이 되찾는 모험가 시절의 모습 (tools/art-src/rose_spirit/spirit.py)
-//  원작 사냥꾼 도트(1배)에 포니테일. 색은 달빛으로 바랜 원래 빛깔이고, 빛 섞기·사라지는 빛은 GhostSprite 그대로라 바닥이 비침
-public class RoseSpiritSprite extends GhostSprite {
+//  원작 사냥꾼 도트(1배)에 가는 포니테일, 무채색. GhostSprite의 빛 섞기는 흰빛을 더하기만 해서 사람 모습이 허옇게 뭉개지므로 쓰지 않음
+public class RoseSpiritSprite extends MobSprite {
 
 	//칸 28x17 안에서 몸은 가운데 12x14 (왼쪽은 묶은 머리 자리)
 	private static final int BODY_W = 12, BODY_H = 14, BODY_TOP = 2;
@@ -81,5 +83,18 @@ public class RoseSpiritSprite extends GhostSprite {
 	@Override
 	public PointF center() {
 		return bodyCenter();
+	}
+
+	//사라질 때의 빛은 원작 유령과 같음
+	@Override
+	public void die() {
+		super.die();
+		emitter().start( ShaftParticle.FACTORY, 0.3f, 4 );
+		emitter().start( Speck.factory( Speck.LIGHT ), 0.2f, 3 );
+	}
+
+	@Override
+	public int blood() {
+		return 0xFFFFFFFF;
 	}
 }
