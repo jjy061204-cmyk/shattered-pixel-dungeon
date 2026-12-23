@@ -1,7 +1,7 @@
 /*
  * Mirror Pixel Dungeon (Shattered Pixel Dungeon 모드)
  * 계약의 인장: 어나더 테이머 '소환사'의 전용 유물 (12-24, 사용자 요청 — 두 번째 전직 '계약의 소환사' 대신)
- *  - 다른 효과는 없음. 장착 칸을 쓰지 않고 가방·퀵슬롯에서 바로 씀 (턴이 들지 않음)
+ *  - 다른 효과는 없음. 유물 칸에 장착해야 쓸 수 있음 (12-24 밤, 사용자 요청 — 전에는 칸을 쓰지 않는 가방 도구였음). 지시에는 턴이 들지 않음
  *  - 말린 장미처럼 칸을 골라 나와 있는 소환수 모두에게 지시: 적 = 집중 공격 / 빈 자리 = 가서 지킴 / 소환사 = 곁으로 돌아옴
  *
  * This program is free software: you can redistribute it and/or modify
@@ -29,6 +29,7 @@ import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
 import com.watabou.noosa.audio.Sample;
+import com.watabou.utils.Bundle;
 import com.watabou.utils.PathFinder;
 
 import java.util.ArrayList;
@@ -46,18 +47,38 @@ public class ContractSeal extends Artifact {
 		defaultAction = AC_DIRECT;
 	}
 
-	//끼거나 버릴 수 없음 — 가방에서 바로 쓰는 도구
+	//예전 저장의 인장(가방 도구)을 한 번만 유물 칸으로 옮기려고 적어 둠
+	private boolean slotted = false;
+	private static final String SLOTTED = "slotted";
+
+	@Override
+	public void storeInBundle( Bundle bundle ){
+		super.storeInBundle( bundle );
+		bundle.put( SLOTTED, slotted );
+	}
+
+	@Override
+	public void restoreFromBundle( Bundle bundle ){
+		super.restoreFromBundle( bundle );
+		slotted = bundle.getBoolean( SLOTTED );
+	}
+
+	//끼고 벗을 수 있지만 버리거나 던질 수는 없음 (전용 유물)
 	@Override
 	public ArrayList<String> actions( Hero hero ){
-		ArrayList<String> actions = new ArrayList<>();
-		actions.add( AC_DIRECT );
+		ArrayList<String> actions = super.actions( hero );
+		actions.remove( AC_DROP );
+		actions.remove( AC_THROW );
+		if (isEquipped( hero )) actions.add( AC_DIRECT );
 		return actions;
 	}
 
 	@Override
-	public boolean doEquip( Hero hero ){
-		return false;
+	protected ArtifactBuff passiveBuff(){
+		return new Mark();
 	}
+	//장착 중 표시. 효과는 없음
+	public class Mark extends ArtifactBuff {}
 
 	@Override
 	public boolean isIdentified(){
@@ -78,6 +99,10 @@ public class ContractSeal extends Artifact {
 	public void execute( Hero hero, String action ){
 		super.execute( hero, action );
 		if (action.equals( AC_DIRECT )){
+			if (!isEquipped( hero )){
+				GLog.i( Messages.get( Artifact.class, "need_to_equip" ) );
+				return;
+			}
 			if (TamerPartner.activePartners().isEmpty()){
 				GLog.w( Messages.get( this, "none_out" ) );
 				return;
@@ -151,17 +176,35 @@ public class ContractSeal extends Artifact {
 		return spots;
 	}
 
-	//시작할 때·예전 저장을 불러올 때: 없으면 주고 빈 퀵슬롯에 둠
-	//(가방을 잃은 동안에도 잡히도록 가방을 직접 훑음)
+	//시작할 때·예전 저장을 불러올 때: 없으면 주고, 처음 한 번은 빈 유물 칸(없으면 빈 만능 칸)에 끼워 둠
+	//(가방을 잃은 동안에도 잡히도록 칸과 가방을 직접 훑음)
 	public static void grant( Hero hero ){
-		for (Item it : hero.belongings.backpack) if (it instanceof ContractSeal) return;
-		ContractSeal seal = new ContractSeal();
-		//가방이 꽉 차 있어도 들어감 (버릴 수 없는 전용 도구)
-		if (!seal.collect( hero.belongings.backpack )) hero.belongings.backpack.items.add( seal );
-		for (int s = 0; s < com.shatteredpixel.shatteredpixeldungeon.QuickSlot.SIZE; s++){
-			if (Dungeon.quickslot.getItem( s ) == null){
-				Dungeon.quickslot.setSlot( s, seal );
-				break;
+		if (hero.belongings.artifact instanceof ContractSeal || hero.belongings.misc instanceof ContractSeal) return;
+		ContractSeal seal = null;
+		for (Item it : hero.belongings.backpack) if (it instanceof ContractSeal) seal = (ContractSeal) it;
+		boolean isNew = seal == null;
+		if (isNew) seal = new ContractSeal();
+
+		if (!seal.slotted && (hero.belongings.artifact == null || hero.belongings.misc == null)){
+			//detach는 퀵슬롯에서도 빼므로 자리를 기억했다가 되돌림
+			int slot = Dungeon.quickslot.getSlot( seal );
+			if (!isNew) seal.detach( hero.belongings.backpack );
+			if (hero.belongings.artifact == null) hero.belongings.artifact = seal;
+			else                                  hero.belongings.misc = seal;
+			seal.activate( hero );
+			if (slot != -1) Dungeon.quickslot.setSlot( slot, seal );
+		} else if (isNew && !seal.collect( hero.belongings.backpack )){
+			//가방이 꽉 차 있어도 들어감 (버릴 수 없는 전용 유물)
+			hero.belongings.backpack.items.add( seal );
+		}
+		seal.slotted = true;
+
+		if (isNew && Dungeon.quickslot.getSlot( seal ) == -1){
+			for (int s = 0; s < com.shatteredpixel.shatteredpixeldungeon.QuickSlot.SIZE; s++){
+				if (Dungeon.quickslot.getItem( s ) == null){
+					Dungeon.quickslot.setSlot( s, seal );
+					break;
+				}
 			}
 		}
 	}

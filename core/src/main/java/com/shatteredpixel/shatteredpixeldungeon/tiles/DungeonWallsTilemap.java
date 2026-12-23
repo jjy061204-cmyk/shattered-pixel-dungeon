@@ -39,9 +39,15 @@ public class DungeonWallsTilemap extends DungeonTilemap {
 	//모드: 큰 그림(세밀한 도트 영웅·정령·정령왕)이 선 칸이 바뀌면 그 위 두 칸을 다시 그림
 	private final java.util.HashSet<Integer> shown = new java.util.HashSet<>();
 
+	//모드: 큰 그림이 앞에 서 있으면 뒤의 묘비·동상·기둥·벽 윗부분은 캐릭터들 사이에 앞뒤 차례대로 그림
+	//(부모 생성자가 map()을 부를 때는 아직 없음)
+	private CoveredTerrain cover;
+
 	@Override
 	public void update() {
 		super.update();
+		if (cover == null) cover = new CoveredTerrain( this, 1 );
+		cover.update();
 		java.util.HashSet<Integer> now = RaisedTerrainTilemap.collectTall();
 		if (!now.equals( shown )){
 			java.util.HashSet<Integer> changed = new java.util.HashSet<>( shown );
@@ -57,6 +63,15 @@ public class DungeonWallsTilemap extends DungeonTilemap {
 
 	@Override
 	protected int getTileVisual(int pos, int tile, boolean flat){
+		return cover != null && cover.hides( pos ) ? -1 : visual( pos, tile, flat );
+	}
+
+	@Override
+	int uncoveredVisual( int pos ){
+		return map == null || pos < 0 || pos >= size ? -1 : visual( pos, map[pos], false );
+	}
+
+	private int visual(int pos, int tile, boolean flat){
 
 		if (flat) return -1;
 

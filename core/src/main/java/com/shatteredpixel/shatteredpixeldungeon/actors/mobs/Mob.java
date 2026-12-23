@@ -190,6 +190,13 @@ public abstract class Mob extends Char {
 					spend( 1 / speed() );
 					return moveSprite( oldPos, pos );
 				} else {
+					//키 큰 동료가 영웅 바로 앞(아래 칸)에서 쉬면 영웅을 가리므로 옆으로 비켜섬
+					int side = TamerPartner.stepAside( Mob.this );
+					if (side != -1) {
+						move( side );
+						spend( 1 / speed() );
+						return moveSprite( oldPos, pos );
+					}
 					spend( TICK );
 				}
 			}

@@ -1128,6 +1128,21 @@ public class GameScene extends PixelScene {
 		sortMobSprites();
 	}
 
+	//모드: 큰 그림 뒤의 지형 한 칸을 캐릭터들 사이에 끼움 (CoveredTerrain)
+	public static void addTerrainPiece( com.shatteredpixel.shatteredpixeldungeon.tiles.CoveredTerrain.Piece piece ){
+		if (scene != null && scene.mobs != null) scene.mobs.add( piece );
+	}
+
+	//모드: 같은 줄에 나란히 서서 겹칠 때의 차례 — 지형 < 넓은 그림 < 좁은 그림 < 영웅 (예전에는 소수점 차이나 들어온 차례로 뒤바뀌었음)
+	private static int sortLayer( Visual v ){
+		if (v instanceof com.shatteredpixel.shatteredpixeldungeon.tiles.CoveredTerrain.Piece){
+			return ((com.shatteredpixel.shatteredpixeldungeon.tiles.CoveredTerrain.Piece) v).layer;
+		}
+		if (scene != null && v == scene.hero) return 10000;
+		float w = v instanceof CharSprite ? ((CharSprite) v).bodyWidth() : v.width();
+		return 5000 - (int) Math.min( 4000, w );
+	}
+
 	//ensures that mob sprites are drawn from top to bottom, in case of overlap
 	public static void sortMobSprites(){
 		if (scene != null){
@@ -1137,8 +1152,12 @@ public class GameScene extends PixelScene {
 					public int compare(Object a, Object b) {
 						//elements that aren't visual go to the end of the list
 						if (a instanceof Visual && b instanceof Visual) {
-							return (int) Math.signum((((Visual) a).y + ((Visual) a).height())
-									- (((Visual) b).y + ((Visual) b).height()));
+							//모드: 화면 배율에 맞추느라 생기는 1픽셀 안쪽 차이는 같은 줄로 봄
+							int da = (int) Math.floor( (((Visual) a).y + ((Visual) a).height()) / 4f );
+							int db = (int) Math.floor( (((Visual) b).y + ((Visual) b).height()) / 4f );
+							if (da != db) return da < db ? -1 : 1;
+							int la = sortLayer( (Visual) a ), lb = sortLayer( (Visual) b );
+							return la == lb ? 0 : (la < lb ? -1 : 1);
 						} else if (a instanceof Visual){
 							return -1;
 						} else if (b instanceof Visual){

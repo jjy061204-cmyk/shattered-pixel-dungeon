@@ -1,5 +1,7 @@
 package com.shatteredpixel.shatteredpixeldungeon;
 
+import com.shatteredpixel.shatteredpixeldungeon.items.summoner.ContractSeal;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.summons.SummonMob;
 import com.badlogic.gdx.*;
 import com.badlogic.gdx.backends.lwjgl3.*;
 import com.badlogic.gdx.graphics.*;
@@ -51,6 +53,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		for (int p : new int[]{ 17, 20, 22, 25 }) list.add( new Sc( "p" + p + "_gifts", p, null, false, "gift" ) );
 		int nb = 0; for (Class[] row : com.shatteredpixel.shatteredpixeldungeon.actors.mobs.summons.SummonMob.TIERS) for (Class c : row) nb++;
 		for (int b = 0; b * 9 < nb; b++) list.add( new Sc( "p03_summon" + (b < 10 ? "0" : "") + b, 3, null, false, "summon" ) );
+		list.add( new Sc( "p03_overlap", 3, null, false, "overlap" ) );
 		list.add( new Sc( "p25_ending", 25, null, false, "end" ) );
 		if (a.length > 0 && !a[0].isEmpty()) for (Iterator<Sc> it = list.iterator(); it.hasNext();) if (!it.next().name.matches( a[0] )) it.remove();
 		Game.version = "4.0.2"; Game.versionCode = 922;
@@ -102,6 +105,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 			if (!(Game.scene() instanceof WelcomeScene || Game.scene() instanceof TitleScene)) return;
 			leaving = true;
 			GamesInProgress.curSlot = 1; GamesInProgress.selectedClass = HeroClass.WARRIOR;
+			if (!list.isEmpty() && list.get( 0 ).kind.equals( "overlap" )){ GamesInProgress.selectedClass = HeroClass.TAMER; AnotherMode.selected = true; }
 			Dungeon.hero = null; Dungeon.daily = false; Dungeon.initSeed();
 			InterlevelScene.mode = InterlevelScene.Mode.DESCEND;
 			Game.switchScene( InterlevelScene.class );
@@ -214,8 +218,46 @@ public class AutoPlay extends ShatteredPixelDungeon {
 				Mob m = TamerPartner.create( all.get( i ), 20, 1000 + i, null, false, null ); m.pos = cells.remove( 0 ); GameScene.add( m ); mine.add( m );
 			}
 		}
+		if (s.kind.equals( "overlap" )) overlap( h );
 		if (s.kind.equals( "end" )) for (Mob m : Dungeon.level.mobs.toArray( new Mob[0] )) if (m.alignment == Char.Alignment.ENEMY) m.destroy();
 	}
+
+	//큰 소환수 뒤의 묘비·풀·벽, 나란히 선 큰 소환수, 영웅 바로 앞을 막고 선 큰 소환수
+	int ox, oy; Mob front;
+	int at( int x, int y ){ return (oy + y) * Dungeon.level.width() + ox + x; }
+	void overlap( Hero h ){
+		for (Mob m : Dungeon.level.mobs.toArray( new Mob[0] )){ m.destroy(); if (m.sprite != null) m.sprite.killAndErase(); }
+		int w = Dungeon.level.width(), ht = Dungeon.level.height(); ox = Math.max( 9, Math.min( w - 10, h.pos % w ) ); oy = Math.max( 8, Math.min( ht - 9, h.pos / w ) );
+		for (int x = -8; x <= 8; x++) for (int y = -7; y <= 7; y++) Level.set( at( x, y ), Math.abs( x ) == 8 || Math.abs( y ) == 7 ? Terrain.WALL : Terrain.EMPTY );
+		int[][] st = { {-4,-3}, {-5,-2}, {-3,-3}, {3,-3}, {4,-3}, {5,-2}, {-4,2}, {-3,2}, {0,-4} };
+		for (int[] q : st) Level.set( at( q[0], q[1] ), Terrain.STATUE );
+		for (int[] q : new int[][]{ {4,2}, {5,2}, {3,3}, {4,3}, {5,3} }) Level.set( at( q[0], q[1] ), Terrain.HIGH_GRASS );
+		h.pos = at( 0, 0 ); h.sprite.place( h.pos ); Dungeon.level.buildFlagMaps(); Dungeon.level.cleanWalls(); GameScene.updateMap(); Arrays.fill( Dungeon.level.mapped, true ); Dungeon.observe(); GameScene.updateFog();
+		Object[][] ms = { { SummonMob.EarthLord.class, -4, -2 }, { SummonMob.ElderTreant.class, 4, -2 }, { SummonMob.Dullahan.class, 0, 1 }, { SummonMob.MountainTurtle.class, -4, 3 }, { SummonMob.FrogKing.class, 4, 4 },
+				{ SummonMob.Goblin.class, -4, -4 }, { SummonMob.Griffin.class, 1, -6 }, { SummonMob.Unicorn.class, -1, -3 }, { SummonMob.Minotaur.class, -5, 3 }, { SummonMob.EarthLord.class, 7, 0 } };
+		int i = 0;
+		for (Object[] q : ms){ Mob m = TamerPartner.create( (Class) q[0], 20, 2000 + i, null, false, null ); m.pos = at( (Integer) q[1], (Integer) q[2] ); if (i != 2) m.state = m.PASSIVE; else front = m; i++; GameScene.add( m ); }
+		com.watabou.noosa.Camera.main.zoom( 4 ); com.watabou.noosa.Camera.main.snapTo( h.sprite.center() );
+		ContractSeal a = h.belongings.artifact instanceof ContractSeal ? (ContractSeal) h.belongings.artifact : null;
+		log( "SEAL equipped=" + (a != null) + " another=" + h.another + " cls=" + h.heroClass + " quick=" + (a == null ? -9 : Dungeon.quickslot.getSlot( a )) + (a == null ? "" : " actions=" + a.actions( h )) );
+	}
+	void overlapStep( Hero h, Sc s ) throws Exception {
+		if (turns == 1){ waitUntil = System.currentTimeMillis() + 1200; return; }
+		if (turns == 2){ shot( "a", 1 ); log( "FRONT 전 " + (front.pos - h.pos) ); h.rest( false ); h.next(); return; }
+		if (turns <= 5){ h.rest( false ); h.next(); waitUntil = System.currentTimeMillis() + 500; return; }
+		if (turns == 6){ log( "FRONT 뒤 " + (front.pos - h.pos) + " w=" + Dungeon.level.width() ); shot( "b", 1 ); waitUntil = System.currentTimeMillis() + 600; return; }
+		if (turns == 7){
+			ContractSeal a = (ContractSeal) h.belongings.artifact; Bundle b = new Bundle(); b.put( "x", a ); ContractSeal c = (ContractSeal) b.get( "x" );
+			a.execute( h, ContractSeal.AC_DIRECT ); Field f = GameScene.class.getDeclaredField( "cellSelector" ); f.setAccessible( true ); com.shatteredpixel.shatteredpixeldungeon.scenes.CellSelector cs = (com.shatteredpixel.shatteredpixeldungeon.scenes.CellSelector) f.get( null ); cs.select( at( 2, 3 ), 0 );
+			log( "SEAL 저장 " + c + " / 지시 뒤 front 목표" ); return; }
+		if (turns <= 12){ h.rest( false ); h.next(); return; }
+		if (turns == 13){ log( "FRONT 지시 뒤 " + (front.pos % Dungeon.level.width() - ox) + "," + (front.pos / Dungeon.level.width() - oy) );
+			ContractSeal a = (ContractSeal) h.belongings.artifact; log( "벗기 " + a.doUnequip( h, true, true ) + " 칸=" + h.belongings.artifact + " 가방=" + h.belongings.backpack.contains( a ) + " 동작=" + a.actions( h ) + " 퀵=" + Dungeon.quickslot.getSlot( a ) ); return; }
+		if (turns == 14){ ContractSeal a = h.belongings.getItem( ContractSeal.class ); a.execute( h, ContractSeal.AC_DIRECT ); ContractSeal.grant( h ); log( "벗은 뒤 grant: 칸=" + h.belongings.artifact ); a.doEquip( h ); log( "끼기 칸=" + h.belongings.artifact ); return; }
+		if (turns == 15){ GameScene.show( new com.shatteredpixel.shatteredpixeldungeon.windows.WndBag( h.belongings.backpack ) ); waitUntil = System.currentTimeMillis() + 600; bagShot = true; return; }
+		next();
+	}
+	boolean bagShot;
 
 	void closeAll() throws Exception {
 		Field f = Group.class.getDeclaredField( "members" ); f.setAccessible( true );
@@ -284,6 +326,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 			if (turns <= 6){ int c = h.pos; for (int n : PathFinder.NEIGHBOURS8) if (l.passable[h.pos + n] && Actor.findChar( h.pos + n ) == null && turns % 2 == 0 && l.getTransition( h.pos + n ) == null){ c = h.pos + n; break; } go( h, c ); if (c == h.pos) h.next(); return; }
 			holding = true; forced = false; holdT = System.currentTimeMillis(); waitUntil = holdT + 5000; Game.timeScale = 1f; return;
 		}
+		if (s.kind.equals( "overlap" )){ overlapStep( h, s ); return; }
 		if (s.kind.equals( "look" )){ if (turns > 3) next(); else h.rest( false ); if (turns <= 3) h.next(); return; }
 		if (s.kind.equals( "end" )){
 			if (!l.adjacent( h.pos, l.exit() )){

@@ -1355,6 +1355,22 @@ public class TamerPartner {
 
 	// ───────────────────────── 동료의 유대 (동료 몬스터에 붙음) ─────────────────────────
 
+	//쉬고 있는 키 큰 동료가 영웅 바로 앞 칸을 막고 있으면 비켜설 칸 (없으면 -1): 영웅의 옆 → 비스듬한 앞
+	public static int stepAside( Mob m ){
+		if (Dungeon.hero == null || m.sprite == null || m.sprite.bodyHeight() <= com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonTilemap.SIZE + 6) return -1;
+		int w = Dungeon.level.width();
+		if (m.pos != Dungeon.hero.pos + w || m.rooted) return -1;
+		for (int c : new int[]{ m.pos - w + 1, m.pos - w - 1, m.pos + 1, m.pos - 1 }){
+			if (!Dungeon.level.insideMap( c ) || !Dungeon.level.adjacent( m.pos, c )) continue;
+			if (!Dungeon.level.passable[c] || Dungeon.level.avoid[c] || Actor.findChar( c ) != null) continue;
+			if (Char.hasProp( m, Char.Property.LARGE ) && !Dungeon.level.openSpace[c]) continue;
+			if (Dungeon.level.plants.get( c ) != null || Dungeon.level.map[c] == com.shatteredpixel.shatteredpixeldungeon.levels.Terrain.DOOR
+					|| Dungeon.level.map[c] == com.shatteredpixel.shatteredpixeldungeon.levels.Terrain.HIGH_GRASS) continue;
+			return c;
+		}
+		return -1;
+	}
+
 	public static class Bond extends Buff {
 
 		{

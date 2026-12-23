@@ -84,6 +84,17 @@ public abstract class DungeonTilemap extends Tilemap {
 
 	protected abstract int getTileVisual(int pos, int tile, boolean flat);
 
+	//모드: CoveredTerrain — 큰 그림 뒤의 칸을 떼어 그릴 때 쓰는 그 칸의 원래 그림 (떼어 냈는지와 상관없이)
+	int uncoveredVisual( int pos ){
+		return map == null || pos < 0 || pos >= size ? -1 : getTileVisual( pos, map[pos], false );
+	}
+	Object texture(){
+		return texture;
+	}
+	com.watabou.utils.RectF frameOf( int visual ){
+		return tileset.get( visual );
+	}
+
 	public int screenToTile(int x, int y ){
 		return screenToTile(x, y, false);
 	}

@@ -1209,7 +1209,7 @@ public class ItemSpriteSheet {
 		assignItemRect( CONTRACT_RING, 8, 10 );
 		assignItemRect( SUMMON_VAULT, 14, 13 );
 		assignItemRect( SUMMON_TOME, 15, 15 );
-		assignItemRect( CONTRACT_SEAL, 14, 16 );
+		assignItemRect( CONTRACT_SEAL, 15, 15 );
 		for (int k = 0; k < 4; k++) assignItemRect( TIME_CRYSTAL + k, 12, 14 );
 	}
 	static{

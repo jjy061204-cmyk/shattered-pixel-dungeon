@@ -70,9 +70,13 @@ public class RaisedTerrainTilemap extends DungeonTilemap {
 
 	private final HashSet<Integer> shown = new HashSet<>();
 
+	private CoveredTerrain cover;
+
 	@Override
 	public void update() {
 		super.update();
+		if (cover == null) cover = new CoveredTerrain( this, 0 );
+		cover.update();
 		HashSet<Integer> now = collectTall();
 		if (!now.equals( shown )){
 			HashSet<Integer> changed = new HashSet<>( shown );
@@ -88,6 +92,15 @@ public class RaisedTerrainTilemap extends DungeonTilemap {
 
 	@Override
 	protected int getTileVisual(int pos, int tile, boolean flat) {
+		return cover != null && cover.hides( pos ) ? -1 : visual( pos, tile, flat );
+	}
+
+	@Override
+	int uncoveredVisual( int pos ){
+		return map == null || pos < 0 || pos >= size ? -1 : visual( pos, map[pos], false );
+	}
+
+	private int visual(int pos, int tile, boolean flat) {
 		
 		if (flat) return -1;
 

@@ -247,7 +247,7 @@ public class SummonPane extends Component {
 			boolean advent = m.buff( SummonTome.Advent.class ) != null;
 			lvl.hardlight( advent ? 0xD0A0FF : 0xE0E4FF );
 			float r = m.HT <= 0 ? 0 : Math.max( 0, Math.min( 1, m.HP / (float) m.HT ) );
-			hp.x = hpBg.x; hp.y = hpBg.y; hp.size( Math.max( 0, hpBg.width * r ), 2 );
+			hp.x = hpBg.x; hp.y = hpBg.y; hp.size( Math.max( 0, (width - 19) * r ), 2 );   //hpBg.width는 바탕 그림 한 칸의 너비(1)라 막대가 늘 한 칸만 보였음
 			hp.hardlight( advent ? 0xB070FF : r > 0.5f ? 0x60D040 : r > 0.25f ? 0xE0B030 : 0xE04030 );
 			learn = canLearn( m );
 			badge.show( learn && visible );
