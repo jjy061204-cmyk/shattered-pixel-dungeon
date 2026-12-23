@@ -10,6 +10,7 @@ OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..',
 ORDER = ['astrea', 'lunaris', 'elysia', 'garon', 'silphina', 'barkan', 'kael', 'freya']; FR = 14; D = math.pi/180
 def rp(*c): return np.array([(int(q[:2], 16), int(q[2:4], 16), int(q[4:], 16)) for q in c], np.uint8)
 BLUE = rp('14205a', '2848a8', '4878e0', '78b0ff', 'b0dcff', 'e4f6ff', 'ffffff'); GOLD = rp('5a3008', 'a86414', 'e0a028', 'ffcc48', 'ffe68c', 'fffad4', 'ffffff')
+AMB = rp('8a4010', 'c86818', 'f89830', 'ffb84c', 'ffd484', 'ffe8b8', 'fff4dc')
 VIO = rp('1c0c48', '44209c', '7440d8', 'a474ff', 'd0b0ff', 'f0e0ff', 'ffffff'); NEB = rp('140a38', '2c1670', '5028a4', '8440d0', 'd060e0', 'ff98e0', 'ffe0f8')
 HOLY = rp('8a5c28', 'c89040', 'f0c060', 'ffe090', 'fff2c4', 'fffcec', 'ffffff'); FEA = rp('8c7488', 'b8a4b4', 'dccfd6', 'f2e8e6', 'fff8f0', 'ffffff', 'ffffff')
 FIRE = rp('2c0410', '80101c', 'c82820', 'f05c28', 'ff9c3c', 'ffdc78', 'fff8dc'); ROCK = rp('1a1216', '382c30', '5c4c4c', '8a7464', 'bca488', 'e4d4b4', 'fff4dc')
@@ -37,6 +38,7 @@ class C:
             q = np.zeros_like(m); q[1:] |= m[:-1]; q[:-1] |= m[1:]; q[:, 1:] |= m[:, :-1]; q[:, :-1] |= m[:, 1:]; q &= ~m
             s.mix(q, R[0 if s.al >= .7 and al is None else 1].astype(float), s.al if al is None else float(np.max(np.where(m, al, 0)))*.8)
         k = np.clip(np.floor(1+np.broadcast_to(v, m.shape)*5.99+s.B*di), 1, 6).astype(int); A = np.broadcast_to(np.asarray(s.al if al is None else al, float), m.shape)
+        if (R is HOLY or R is GOLD) and A[m].max() < .7: R = AMB; A = np.minimum(A+.08, .69)      # 금빛은 바닥과 섞이면 올리브색이 되어 호박빛으로
         # 비치는 칸은 흰빛·먹빛이 바닥과 섞여 탁해지지 않게 가운데 단의 맑은 빛깔만, 채도를 올려서 (연기·먼지는 그대로)
         thin = (A < .7) & (R is not SHAD) & (R is not ROCK); col = R[np.where(thin, 2+np.round((k-1)*.4).astype(int), k)[m]].astype(float); g = col.mean(1, keepdims=True); vivid = np.clip(g*1.04+(col-g)*1.55, 0, 255); s.mix(m, np.where(thin[m][:, None], vivid, col), A)
     def loc(s, x, y, ang): dx, dy = s.X-x, s.Y-y; c, n = math.cos(ang), math.sin(ang); return dx*c+dy*n, -dx*n+dy*c
