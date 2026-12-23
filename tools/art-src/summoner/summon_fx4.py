@@ -84,7 +84,7 @@ def axe(k, x, y, z, rot):
     for s in (-1, 1): m = k.poly(H([(s*2, -9), (s*9, -15), (s*14, -14), (s*16, -5), (s*14, 4), (s*9, 5), (s*2, -1)])); u = ((k.X-x)*c+(k.Y-y)*d)/z*s; k.lay(m, .34+np.clip((u-6)/10, 0, 1)*.7, IRON, '20100c')
     k.lay(k.poly(H([(-3, -10), (3, -10), (3, 0), (-3, 0)])), .6, GOLD, '20100c')
 def mino_hit(k, t):
-    k.slash(t, 44, -150, 60, .52, FIRE, -4, 2, .86, ol='4c0808'); k.burst(seg(t, .22, 1), 24, 9, FIRE, 12, 14, seed=3); embers(k, t, 12, 40, 14, seed=2, rise=22)
+    k.slash(t, 35, -140, 55, .46, FIRE, -4, 2, .86, ol='4c0808'); k.burst(seg(t, .22, 1), 24, 9, FIRE, 12, 14, seed=3); embers(k, t, 12, 40, 14, seed=2, rise=22)
 def mino_big(k, t):
     G = 34; dust(k, seg(t, 0, .8), 46, G, 12, 9); k.slash(seg(t, .02, .9), 46, 120, 285, .42, BONE, 6, 4, 1.05, ol='4c2c18', strands=.4); k.slash(seg(t, .02, .9), 46, 60, -105, .42, BONE, -6, 4, 1.05, ol='4c2c18', strands=.4)
     k.burst(seg(t, .15, .95), 52, 14, FIRE, 0, 0, seed=8, ol='5c0c0c'); debris(k, t, 9, 50, G, STONE, 4, .9, 7); embers(k, t, 18, 56, 20, seed=5, rise=44)
@@ -101,7 +101,7 @@ def mino_ult(k, t):
     G = 42; maze(k, 90, .40, G, out(seg(t, 0, .24)), FIRE, t*.5, seg(t, .72, .98))
     if .14 < t < .46: u = seg(t, .14, .46); z = 1.1+1.5*out(u, 1.6); dust(k, u, 60, G, 12, 9); bull(k, 0, 6+4*u, z*.86, t)
     if t > .42: u = seg(t, .42, .98); k.cracks(86, .40, G, seg(u, 0, .3), FIRE, FIRE[:1], 12, 4, w=2, fade=seg(u, .5, 1)) if u < .95 else None; dust(k, seg(u, 0, .75), 76, G, 18, 12)
-    k.slash(seg(t, .42, .86), 90, -165, 35, .46, FIRE, 0, 12, .82, ol='5c0c0c'); k.slash(seg(t, .52, .98), 88, -15, -215, .42, FIRE, 0, 12, .82, ol='5c0c0c')
+    k.slash(seg(t, .42, .86), 70, -165, 35, .42, FIRE, 0, 12, .82, ol='5c0c0c'); k.slash(seg(t, .52, .98), 68, -15, -215, .38, FIRE, 0, 12, .82, ol='5c0c0c')
     if .44 < t < .74: u = seg(t, .44, .74); axe(k, 0, -8, 1.9*(1-.25*u), -.9+u*4.4)
     k.burst(seg(t, .46, .92), 76, 16, FIRE, 0, 20, .8, seed=2, ol='5c0c0c', core=False); debris(k, seg(t, .44, 1), 12, 84, G, STONE, 31, .8, 8); embers(k, seg(t, .3, 1), 34, 88, 34, seed=9, rise=72)
 # ───── 하피
@@ -297,7 +297,7 @@ def ghost(k, x, y, r, t, seed=0, side=1, L=2.6):
         u = j/15; xx = x+math.sin(u*5-t*12+seed)*r*.6*u; yy = y+u*r*L; q = r*(1.02-u*.92); k.lay(k.ell(xx, yy, q, q), .62-u*.45, SOUL, '043038') if j == 0 else k.lay(k.ell(xx, yy, q, q), .60-u*.42+.18*(np.abs(k.X-xx) < q*.35), SOUL)
     k.flame(x, y+r*.1, r*1.12, r*1.9, t, SOUL, '043038', seed); k.skull(x, y, r*.92, ramp('14746c', '7cd8c0', 'd8fff0', 'ffffff'), BLOOD[2:], '04242c', .22*(.5+.5*math.sin(t*18+seed)), side)
 def dull_hit(k, t):
-    k.slash(t, 46, -128, 78, .44, SOUL, -6, 0, .95, ol='043038'); [k.flame(math.cos(a)*30-4, 12+math.sin(a)*24, 5, 20*math.sin(math.pi*seg(t, .15+i*.05, .75+i*.05)), t, SOUL, '043038', i) for i, a in enumerate((-.9, -.3, .3, .9))]; k.slash(seg(t, .08, .9), 38, -110, 66, .07, BLOOD, -6, 0, .95)
+    k.slash(t, 36, -122, 70, .40, SOUL, -6, 0, .95, ol='043038'); [k.flame(math.cos(a)*30-4, 12+math.sin(a)*24, 5, 20*math.sin(math.pi*seg(t, .15+i*.05, .75+i*.05)), t, SOUL, '043038', i) for i, a in enumerate((-.9, -.3, .3, .9))]; k.slash(seg(t, .08, .9), 38, -110, 66, .07, BLOOD, -6, 0, .95)
 def dull_big(k, t):
     G = 34; k.ring(56*(1-out(t)*.7), .40, G, 6, SOUL, .2, .8, brk=t); q = seg(t, .06, .92)
     k.slash(seg(t, 0, .6), 58, 200, 340, .26, SOUL, 0, 8, 1, ol='043038')
@@ -312,7 +312,7 @@ def dull_ult(k, t):
     for i, (x, r, d) in enumerate(((-54, 14, .18), (54, 14, .24), (-28, 11, .32), (30, 11, .36))): u = seg(t, d, .94); ghost(k, x+6*math.sin(t*9+i), G-8-(70+16*(i % 2))*out(u, 1.4), r*out(seg(u, 0, .22), 3)*(1-inn(seg(u, .80, 1))), t, i, 1 if x < 0 else -1)
     q = seg(t, .26, .48); w = seg(t, .48, .60)
     if .22 < t < .82: scythe(k, -6+8*w, 4, 1.55*out(seg(t, .22, .34), 3)*(1-inn(seg(t, .74, .82))), -1.25+.35*q-(-2.7)*out(w, 2) if t > .48 else -1.25-.35*q)
-    k.slash(seg(t, .47, .90), 92, -170, 60, .40, SOUL, 0, 10, .84, ol='043038'); k.slash(seg(t, .50, .92), 80, -160, 50, .06, BLOOD, 0, 10, .84)
+    k.slash(seg(t, .47, .90), 72, -170, 60, .36, SOUL, 0, 10, .84, ol='043038'); k.slash(seg(t, .50, .92), 62, -160, 50, .06, BLOOD, 0, 10, .84)
     if t > .54: v = seg(t, .54, .80); L = 92*out(v, 3); ww = 3.4*(1-v); k.lay((np.abs(k.Y+k.X*.34-4) < ww*(1-np.clip(np.abs(k.X)/L, 0, 1))**.5) & (np.abs(k.X) < L), 1, SOUL, '043038') if v < 1 else None; k.ring(94*out(seg(t, .54, 1)), .40, G, 10*(1-seg(t, .54, 1)), SOUL, .2, 1, brk=.3)
     for i in range(14): a = i/14*P2+.2; s = math.sin(a); hh = 34*math.sin(math.pi*seg(t, .10+.10*h(i), .86))*(.8+.5*h(i, 2)); (s >= 0) and k.flame(math.cos(a)*86, G+s*34, 8, hh, t, SOUL, '043038', i)
     embers(k, seg(t, .2, 1), 26, 88, G, SOUL, 7, 84)
