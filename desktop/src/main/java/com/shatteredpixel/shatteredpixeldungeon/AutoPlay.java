@@ -1,0 +1,276 @@
+package com.shatteredpixel.shatteredpixeldungeon;
+
+import com.badlogic.gdx.*;
+import com.badlogic.gdx.backends.lwjgl3.*;
+import com.badlogic.gdx.graphics.*;
+import com.shatteredpixel.shatteredpixeldungeon.actors.*;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.*;
+import com.shatteredpixel.shatteredpixeldungeon.actors.hero.*;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.*;
+import com.shatteredpixel.shatteredpixeldungeon.desktop.DesktopPlatformSupport;
+import com.shatteredpixel.shatteredpixeldungeon.items.armor.*;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.*;
+import com.shatteredpixel.shatteredpixeldungeon.levels.*;
+import com.shatteredpixel.shatteredpixeldungeon.messages.Languages;
+import com.shatteredpixel.shatteredpixeldungeon.scenes.*;
+import com.shatteredpixel.shatteredpixeldungeon.ui.Window;
+import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
+import com.watabou.noosa.*;
+import com.watabou.utils.*;
+import java.lang.reflect.Field;
+import java.lang.reflect.Method;
+import java.util.*;
+
+public class AutoPlay extends ShatteredPixelDungeon {
+
+	static class Sc { String name; int p; Routes.Caves c; boolean strong; String kind;
+		Sc( String n, int p, Routes.Caves c, boolean s, String k ){ name=n; this.p=p; this.c=c; strong=s; kind=k; } }
+	static ArrayList<Sc> list = new ArrayList<>();
+	int idx = -1, turns, shots, stuck, noBoss, lastHP = -1, taken, maxHit, trapped, dodges, tenguSeen;
+	boolean seenBoss, god, leaving, endShot; long lastReal = System.currentTimeMillis(), scStart, endAt;
+	HashMap<String, Integer> shotOf = new HashMap<>();
+	HashMap<Object, String> giftState = new HashMap<>();
+	TreeMap<String, Integer> events = new TreeMap<>();
+	static final int GOD = 9000;
+
+	static void log( String s ){ System.out.println( "AP " + s ); }
+
+	public AutoPlay(){ super( new DesktopPlatformSupport() ); }
+
+	public static void main( String[] a ){
+		for (boolean s : new boolean[]{ false, true }){
+			String t = s ? "S" : "";
+			list.add( new Sc( "p06_dwarfking" + t, 6, null, s, "boss" ) );
+			for (Routes.Caves c : Routes.Caves.values()) list.add( new Sc( "p11_" + c.name().toLowerCase() + t, 11, c, s, "boss" ) );
+			list.add( new Sc( "p16_tengu" + t, 16, null, s, "boss" ) );
+			list.add( new Sc( "p21_goo" + t, 21, null, s, "boss" ) );
+		}
+		for (int p : new int[]{ 1, 3, 5 }) list.add( new Sc( "p0" + p + "_halls", p, null, false, "look" ) );
+		for (int p : new int[]{ 17, 20, 22, 25 }) list.add( new Sc( "p" + p + "_gifts", p, null, false, "gift" ) );
+		list.add( new Sc( "p25_ending", 25, null, false, "end" ) );
+		if (a.length > 0 && !a[0].isEmpty()) for (Iterator<Sc> it = list.iterator(); it.hasNext();) if (!it.next().name.matches( a[0] )) it.remove();
+		Game.version = "4.0.2"; Game.versionCode = 922;
+		new java.io.File( "ap" ).mkdirs();
+		String base = new java.io.File( "ap/save" ).getAbsolutePath() + "/";
+		Lwjgl3ApplicationConfiguration cfg = new Lwjgl3ApplicationConfiguration();
+		cfg.setPreferencesConfig( base, Files.FileType.Absolute );
+		SPDSettings.set( new Lwjgl3Preferences( new Lwjgl3FileHandle( base + SPDSettings.DEFAULT_PREFS_FILE, Files.FileType.Absolute ) ) );
+		FileUtils.setDefaultFileProperties( Files.FileType.Absolute, base );
+		SPDSettings.intro( false );
+		SPDSettings.language( Languages.KOREAN );
+		SPDSettings.challenges( Challenges.INVERTED_DUNGEON );
+		cfg.setWindowedMode( 900, 720 );
+		cfg.disableAudio( true );
+		new Lwjgl3Application( new AutoPlay(), cfg );
+	}
+
+	@Override public void create(){
+		super.create();
+		Thread.setDefaultUncaughtExceptionHandler( new Thread.UncaughtExceptionHandler(){
+			public void uncaughtException( Thread t, Throwable e ){ log( "CRASH in " + cur() ); e.printStackTrace( System.out ); System.out.flush(); Runtime.getRuntime().halt( 3 ); }
+		} );
+		GLog.update.add( new Signal.Listener<String>(){
+			public boolean onSignal( String s ){ if (!s.trim().isEmpty()) System.out.println( "   log " + s.replace( '\n', ' ' ) ); return false; }
+		} );
+	}
+
+	@Override protected void logException( Throwable tr ){ log( "EXCEPTION in " + cur() ); tr.printStackTrace( System.out ); }
+
+	String cur(){ return idx >= 0 && idx < list.size() ? list.get( idx ).name : "-"; }
+
+	void shot( String tag, int max ){
+		String k = cur() + "_" + tag; int n = shotOf.containsKey( k ) ? shotOf.get( k ) : 0;
+		if (n >= max) return;
+		shotOf.put( k, n + 1 );
+		Pixmap px = Pixmap.createFromFrameBuffer( 0, 0, Gdx.graphics.getBackBufferWidth(), Gdx.graphics.getBackBufferHeight() );
+		PixmapIO.writePNG( Gdx.files.absolute( new java.io.File( "ap/" + k + "_" + n + ".png" ).getAbsolutePath() ), px, 6, true );
+		px.dispose();
+	}
+
+	@Override public void render(){
+		super.render();
+		try { tick(); } catch (Exception e){ log( "TICKEX " + e ); e.printStackTrace( System.out ); stuck += 1000; if (stuck > 20000) next(); }
+	}
+
+	void tick() throws Exception {
+		if (Game.scene() == null) return;
+		if (idx == -1 && !leaving){
+			if (!(Game.scene() instanceof WelcomeScene || Game.scene() instanceof TitleScene)) return;
+			leaving = true;
+			GamesInProgress.curSlot = 1; GamesInProgress.selectedClass = HeroClass.WARRIOR;
+			Dungeon.hero = null; Dungeon.daily = false; Dungeon.initSeed();
+			InterlevelScene.mode = InterlevelScene.Mode.DESCEND;
+			Game.switchScene( InterlevelScene.class );
+			return;
+		}
+		if (System.currentTimeMillis() - lastReal > 60000){
+			lastReal = System.currentTimeMillis();
+			log( "TIMEOUT 60s scene=" + Game.scene().getClass().getSimpleName() + " in " + cur() ); shot( "timeout", 1 );
+			for (Map.Entry<Thread, StackTraceElement[]> e : Thread.getAllStackTraces().entrySet()) if (e.getKey().getName().contains( "Actor" ) || e.getKey().getName().contains( "Thread" )) log( e.getKey().getName() + " " + Arrays.toString( e.getValue() ) );
+			if (Game.scene() instanceof GameScene) next(); else { finishAll(); }
+			return;
+		}
+		if (endAt > 0 && System.currentTimeMillis() > endAt){ shot( "ending", 2 ); log( "ending scene " + Game.scene().getClass().getSimpleName() ); endAt = 0; finishAll(); return; }
+		if (endAt > 0) return;
+		if (!(Game.scene() instanceof GameScene)) return;
+		Hero h = Dungeon.hero;
+		if (h == null || Dungeon.level == null) return;
+		if (leaving){
+			if (idx == -1 && h.ready){ leaving = false; next(); return; }
+			if (idx >= 0 && Dungeon.depth == list.get( idx ).p && h.ready){ leaving = false; arrive(); }
+			return;
+		}
+		Game.timeScale = 4f;
+		if (h.sprite == null || Actor.processing() && !h.ready) return;
+		if (!h.ready || h.curAction != null) return;
+		step( h );
+	}
+
+	void finishAll(){ log( "DONE" ); System.out.flush(); Runtime.getRuntime().halt( 0 ); }
+
+	void next(){
+		if (idx >= 0){
+			Sc s = list.get( idx );
+			log( "END " + s.name + " turns=" + turns + " taken=" + taken + " maxHit=" + maxHit + " dodges=" + dodges + " trapped=" + trapped + " events=" + events );
+		}
+		idx++;
+		if (idx >= list.size()){ finishAll(); return; }
+		Sc s = list.get( idx );
+		Hero h = Dungeon.hero;
+		turns = shots = stuck = noBoss = taken = maxHit = trapped = dodges = tenguSeen = 0; lastHP = -1; seenBoss = false; endShot = false; giftState.clear(); events.clear(); marks.clear();
+		Dungeon.challenges = Challenges.INVERTED_DUNGEON | (s.strong ? Challenges.STRONGER_BOSSES : 0);
+		if (s.c != null) Routes.caves = s.c;
+		Dungeon.level.locked = false;
+		for (Buff b : h.buffs()) if (b instanceof LockedFloor || b.type == Buff.buffType.NEGATIVE) b.detach();
+		Dungeon.generatedLevels.remove( (Integer) s.p );
+		Level.beforeTransition();
+		InterlevelScene.mode = InterlevelScene.Mode.RETURN;
+		InterlevelScene.returnDepth = s.p; InterlevelScene.returnBranch = 0; InterlevelScene.returnPos = -1;
+		leaving = true; lastReal = System.currentTimeMillis();
+		Game.switchScene( InterlevelScene.class );
+	}
+
+	void arrive(){
+		Sc s = list.get( idx ); Hero h = Dungeon.hero;
+		while (h.lvl < s.p + 3) h.earnExp( h.maxExp(), AutoPlay.class );
+		h.STR = 20;
+		int up = s.p / 3;
+		MeleeWeapon w = s.p <= 6 ? new Sword() : s.p <= 11 ? new Longsword() : new Greatsword();
+		Armor ar = s.p <= 6 ? new MailArmor() : s.p <= 11 ? new ScaleArmor() : new PlateArmor();
+		w.level( up ); ar.level( up ); w.identify(); ar.identify();
+		h.belongings.weapon = w; h.belongings.armor = ar;
+		h.updateHT( false ); log( "START " + s.name + " 화면층=" + InvertedDungeon.floor( s.p ) + " level=" + Dungeon.level.getClass().getSimpleName() + " feel=" + Dungeon.level.feeling + " view=" + Dungeon.level.viewDistance + "/" + h.viewDistance + " lvl=" + h.lvl + " HT=" + h.HT + " +" + up );
+		h.HT = h.HP = GOD; lastHP = GOD;
+		Arrays.fill( Dungeon.level.mapped, true );
+		if (s.kind.equals( "gift" )){
+			HashMap<Class, Boolean> have = new HashMap<>();
+			PathFinder.buildDistanceMap( h.pos, Dungeon.level.passable, 9 );
+			ArrayList<Integer> cells = new ArrayList<>();
+			for (int i = 0; i < PathFinder.distance.length; i++) if (PathFinder.distance[i] < 9 && PathFinder.distance[i] > 2 && Actor.findChar( i ) == null) cells.add( i );
+			Random.shuffle( cells );
+			Class[] kinds = s.p <= 20 ? new Class[]{ Skeleton.class, Thief.class, DM100.class, Guard.class, Necromancer.class, Bat.class } : new Class[]{ Rat.class, Rat.class, Rat.class, Snake.class, Gnoll.class, Gnoll.class, Swarm.class, Crab.class, Slime.class };
+			for (Class c : kinds){
+				if (cells.isEmpty()) break;
+				Mob m = (Mob) Reflection.newInstance( c ); m.pos = cells.remove( 0 ); m.state = m.HUNTING; GameScene.add( m );
+				InvertedGift g = m.buff( InvertedGift.class );
+				log( "  mob " + m.name() + " HT=" + m.HT + " gift=" + (g == null ? "없음" : g.kind + " " + g.name()) );
+				if (g != null && !have.containsKey( c )){ have.put( c, true ); System.out.println( "   desc " + g.desc().replace( '\n', ' ' ) ); }
+			}
+		}
+		if (s.kind.equals( "end" )) for (Mob m : Dungeon.level.mobs.toArray( new Mob[0] )) if (m.alignment == Char.Alignment.ENEMY) m.destroy();
+	}
+
+	void closeWindows() throws Exception {
+		Field f = Group.class.getDeclaredField( "members" ); f.setAccessible( true );
+		for (Object g : new ArrayList<Object>( (ArrayList) f.get( Game.scene() ) )) if (g instanceof Window){ shot( "window", 2 ); ((Window) g).hide(); }
+	}
+
+	HashSet<Integer> danger() throws Exception {
+		HashSet<Integer> out = new HashSet<>();
+		Field c = InvertedStrike.class.getDeclaredField( "cells" ), k = InvertedStrike.class.getDeclaredField( "kind" ); c.setAccessible( true ); k.setAccessible( true );
+		for (Char ch : Actor.chars()) for (InvertedStrike s : ch.buffs( InvertedStrike.class )){
+			String kind = k.get( s ).toString();
+			String id = "strike_" + kind;
+			if (!marks.contains( s )){ marks.add( s ); events.merge( id, 1, Integer::sum ); }
+			shot( id, 2 );
+			if (s.cooldown() <= 1.01f && !kind.equals( "SPAWN" )) for (int i : (int[]) c.get( s )) out.add( i );
+		}
+		return out;
+	}
+	HashSet<Object> marks = new HashSet<>();
+
+	void step( Hero h ) throws Exception {
+		Sc s = list.get( idx ); Level l = Dungeon.level;
+		lastReal = System.currentTimeMillis(); turns++;
+		if (h.HT != GOD){ h.HT = GOD; h.HP = Math.min( GOD, Math.max( h.HP, 1 ) ); if (lastHP < 0) lastHP = h.HP; }
+		if (lastHP > 0 && h.HP < lastHP){ taken += lastHP - h.HP; maxHit = Math.max( maxHit, lastHP - h.HP ); }
+		h.HP = GOD; lastHP = GOD;
+		Buff hun = h.buff( Hunger.class ); if (hun != null) ((Hunger) hun).satisfy( 100 );
+		closeWindows();
+		Mob boss = null; StringBuilder st = new StringBuilder();
+		for (Mob m : l.mobs){
+			if (Char.hasProp( m, Char.Property.BOSS )){ boss = m; seenBoss = true; }
+			for (InvertedGift g : m.buffs( InvertedGift.class )){
+				String v = field( g, "cd" ) + "/" + field( g, "cry" ) + "/" + field( g, "used" );
+				String old = giftState.put( g, v );
+				if (old != null && (Integer.parseInt( v.split( "/" )[0] ) > Integer.parseInt( old.split( "/" )[0] ) || !v.endsWith( old.split( "/" )[2] ))){ events.merge( g.kind.name(), 1, Integer::sum ); shot( "gift_" + g.kind, 1 ); }
+			}
+		}
+		if (turns % 20 == 1){
+			int minions = 0; for (Mob m : l.mobs) if (m.alignment == Char.Alignment.ENEMY && m != boss) minions++;
+			log( "  t" + turns + " boss=" + (boss == null ? "-" : boss.getClass().getSimpleName() + " " + boss.HP + "+" + boss.shielding() + "/" + boss.HT + (boss.isInvulnerable( Hero.class ) ? " 무적" : "")) + " enemies=" + minions + " taken=" + taken + " max=" + maxHit );
+		}
+		if (turns == 2 || turns == 40 || turns == 90 || turns == 150) shot( "t", 4 );
+
+		if (s.kind.equals( "look" )){ if (turns > 3) next(); else h.rest( false ); if (turns <= 3) h.next(); return; }
+		if (s.kind.equals( "end" )){
+			if (l.adjacent( h.pos, l.exit() ) && !endShot){
+				endShot = true;
+				for (Method m : InvertedDungeon.class.getDeclaredMethods()) if (m.getName().equals( "ending" )){ m.setAccessible( true ); m.invoke( null, true ); }
+				endAt = System.currentTimeMillis() + 9000; return;
+			}
+			if (turns > 200){ log( "ending not reached" ); next(); return; }
+			go( h, l.exit() ); return;
+		}
+		if (boss == null) noBoss++; else noBoss = 0;
+		boolean tengu = l instanceof PrisonBossLevel;
+		boolean won = tengu ? ((PrisonBossLevel) l).state() == PrisonBossLevel.State.WON : seenBoss && noBoss > 12;
+		if (s.kind.equals( "boss" ) && won){ log( "WIN " + s.name ); shot( "win", 1 ); next(); return; }
+		if (turns > (s.kind.equals( "gift" ) ? 160 : 600)){ log( s.kind.equals( "gift" ) ? "done" : "NOT FINISHED " + s.name ); shot( "end", 1 ); next(); return; }
+
+		HashSet<Integer> bad = danger();
+		if (bad.contains( h.pos ) && h.buff( Roots.class ) == null){
+			int to = -1;
+			for (int n : PathFinder.NEIGHBOURS8){ int c = h.pos + n; if (l.passable[c] && !l.avoid[c] && !bad.contains( c ) && Actor.findChar( c ) == null){ to = c; break; } }
+			if (to == -1){ trapped++; log( "TRAPPED" ); } else { dodges++; go( h, to ); return; }
+		}
+		Mob best = null; int bd = 999;
+		for (Mob m : l.mobs){
+			if (m.alignment != Char.Alignment.ENEMY || !m.isAlive() || m.isInvulnerable( Hero.class ) || !l.heroFOV[m.pos] || m.invisible > 0) continue;
+			int d = l.distance( h.pos, m.pos ); if (m == boss && d > 1) d += 2;
+			if (d < bd){ bd = d; best = m; }
+		}
+		int goal;
+		if (best != null) goal = best.pos;
+		else if (tengu && ((PrisonBossLevel) l).state() == PrisonBossLevel.State.START) goal = 10 + 27 * l.width();
+		else if (tengu && ((PrisonBossLevel) l).state() == PrisonBossLevel.State.FIGHT_PAUSE) goal = l.entrance();
+		else if (boss != null && !boss.isInvulnerable( Hero.class )) goal = boss.pos;
+		else if (l instanceof CavesBossLevel && !seenBoss) goal = 16 + 26 * l.width();
+		else if (boss == null && !seenBoss && s.kind.equals( "boss" )) goal = l.width() / 2 + l.width() * (l.height() / 2);
+		else { Mob any = null; for (Mob m : l.mobs) if (m.alignment == Char.Alignment.ENEMY && !m.isInvulnerable( Hero.class ) && (any == null || l.distance( h.pos, m.pos ) < l.distance( h.pos, any.pos ))) any = m; goal = any == null ? h.pos : any.pos; }
+		go( h, goal );
+	}
+
+	int px = -1, same = 0;
+	void go( Hero h, int cell ){
+		if (h.pos == px) same++; else same = 0; px = h.pos;
+		boolean ok = false;
+		if (cell != h.pos){
+			if (same > 6 && Actor.findChar( cell ) == null || same > 25){ int t = h.pos + PathFinder.NEIGHBOURS8[ Random.Int( 8 ) ]; if (Dungeon.level.passable[t]) cell = t; }
+			ok = h.handle( cell );
+			if (ok){ h.next(); return; }
+		}
+		h.rest( false );
+	}
+	static String field( Object o, String n ) throws Exception { Field f = o.getClass().getDeclaredField( n ); f.setAccessible( true ); return f.get( o ).toString(); }
+}

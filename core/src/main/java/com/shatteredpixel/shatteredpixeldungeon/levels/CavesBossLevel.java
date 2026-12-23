@@ -424,6 +424,8 @@ public class CavesBossLevel extends Level {
 			}
 		}
 		int finalPylonsRemaining = Dungeon.isChallenged(Challenges.STRONGER_BOSSES) ? 1 : 2;
+		//모드: 뒤집힌 던전의 두 번째 보스는 깨울 기둥이 하나씩 적음
+		if (com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.on()) finalPylonsRemaining++;
 		if (pylonsRemaining > finalPylonsRemaining) {
 			blobs.get(PylonEnergy.class).fullyClear();
 		}

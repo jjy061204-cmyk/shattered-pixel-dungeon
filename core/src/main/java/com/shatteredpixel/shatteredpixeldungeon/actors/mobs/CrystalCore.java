@@ -385,7 +385,7 @@ public class CrystalCore extends Mob {
 		int[] cells = beamCells, segs = beamSegs;
 		beamCells = null;
 		beamSegs = null;
-		beamCD = stronger() ? 4 : 5;
+		beamCD = com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.pace( stronger() ? 4 : 5 );
 
 		if (segs != null){
 			for (int i = 0; i + 1 < segs.length; i += 2){
@@ -430,7 +430,7 @@ public class CrystalCore extends Mob {
 			for (int k : PathFinder.NEIGHBOURS8) if (canGrow( pos + k )) near.add( pos + k );
 			if (!near.isEmpty()) pick.add( Random.element( near ) );
 		}
-		growCD = stronger() ? 5 : 7;
+		growCD = com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.pace( stronger() ? 5 : 7 );
 		if (pick.isEmpty()) return;
 		growCells = new int[pick.size()];
 		for (int i = 0; i < growCells.length; i++){
@@ -471,7 +471,7 @@ public class CrystalCore extends Mob {
 
 	private void doBurst(){
 		burstAimed = false;
-		burstCD = 4;
+		burstCD = com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.pace( 4 );
 		Sample.INSTANCE.play( Assets.Sounds.SHATTER );
 		PixelScene.shake( 2, 0.4f );
 		for (int n : PathFinder.NEIGHBOURS8){

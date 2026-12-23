@@ -110,8 +110,8 @@ public class DwarfKing extends Mob {
 
 	private float summonCooldown = 0;
 	private float abilityCooldown = 0;
-	private final int MIN_COOLDOWN = Dungeon.isChallenged(Challenges.STRONGER_BOSSES) ? 8 : 10;
-	private final int MAX_COOLDOWN = Dungeon.isChallenged(Challenges.STRONGER_BOSSES) ? 10 : 14;
+	private final int MIN_COOLDOWN = com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.on() ? 14 : Dungeon.isChallenged(Challenges.STRONGER_BOSSES) ? 8 : 10;
+	private final int MAX_COOLDOWN = com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.on() ? 18 : Dungeon.isChallenged(Challenges.STRONGER_BOSSES) ? 10 : 14;
 
 	private int lastAbility = 0;
 	private static final int NONE = 0;
@@ -165,7 +165,8 @@ public class DwarfKing extends Mob {
 
 		if (phase == 1) {
 
-			if (summonCooldown <= 0 && summonSubject(Dungeon.isChallenged(Challenges.STRONGER_BOSSES) ? 2 : 3)){
+			if (summonCooldown <= 0 && !crowded()
+					&& summonSubject(com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.on() ? 4 : Dungeon.isChallenged(Challenges.STRONGER_BOSSES) ? 2 : 3)){
 				summonsMade++;
 				summonCooldown += Random.NormalIntRange(MIN_COOLDOWN, MAX_COOLDOWN);
 			} else if (summonCooldown > 0){
@@ -190,11 +191,13 @@ public class DwarfKing extends Mob {
 					lastAbility = Random.Int(8) != 0 ? LINK : TELE;
 				}
 
+				if (com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.on()) lastAbility = LINK;   //모드: 뒤집힌 던전의 첫 보스는 하수인을 곁으로 순간이동시키지 않음
+
 				if (lastAbility == LINK && lifeLinkSubject()){
 					abilityCooldown += Random.NormalIntRange(MIN_COOLDOWN, MAX_COOLDOWN);
 					spend(TICK);
 					return true;
-				} else if (teleportSubject()) {
+				} else if (!com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.on() && teleportSubject()) {
 					lastAbility = TELE;
 					abilityCooldown += Random.NormalIntRange(MIN_COOLDOWN, MAX_COOLDOWN);
 					spend(TICK);
@@ -207,7 +210,9 @@ public class DwarfKing extends Mob {
 
 		} else if (phase == 2){
 
-			if (Dungeon.isChallenged(Challenges.STRONGER_BOSSES)){
+			if (com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.on()){
+				return invertedWave();
+			} else if (Dungeon.isChallenged(Challenges.STRONGER_BOSSES)){
 				//challenge logic
 				if (summonsMade < 6){
 					if (summonsMade == 0) {
@@ -300,11 +305,52 @@ public class DwarfKing extends Mob {
 					return true;
 				}
 			}
+		} else if (com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.on() && phase == 3){
+			if (buffs(Summoning.class).isEmpty() && !crowded() && summonSubject(4)) summonsMade++;
 		} else if (phase == 3 && buffs(Summoning.class).size() < 4){
 			if (summonSubject(Dungeon.isChallenged(Challenges.STRONGER_BOSSES) ? 2 : 3)) summonsMade++;
 		}
 
 		return super.act();
+	}
+
+	//───── 모드: 뒤집힌 던전의 첫 보스 (구 자리에 맞춰 단순하게) ─────
+
+	//하수인이 한꺼번에 둘(강한 보스 도전 셋)까지만
+	private boolean crowded(){
+		return com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.on() && getSubjects().size() + buffs(Summoning.class).size() >= (Dungeon.isChallenged(Challenges.STRONGER_BOSSES) ? 3 : 2);
+	}
+
+	//옥좌 단계에서 나오는 하수인 수. 하나가 쓰러질 때마다 보호막이 이 몫만큼 깎임
+	private static int waveTotal(){
+		if (Dungeon.isChallenged(Challenges.STRONGER_BOSSES)) return com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.on() ? 12 : 18;
+		return com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.on() ? 8 : 12;
+	}
+
+	//세 차례로 나눠 나옴: 3·3·2마리 (강한 보스 도전 4·4·4). 앞 차례를 모두 쓰러뜨려야 다음 차례
+	private boolean invertedWave(){
+		boolean strong = Dungeon.isChallenged(Challenges.STRONGER_BOSSES);
+		int size = strong ? 4 : 3;
+		int start = summonsMade / size * size;
+		if (summonsMade < waveTotal() && shielding() <= HT - HT / waveTotal() * start){
+			Class<?extends Mob> type = DKGhoul.class;
+			if (strong ? (summonsMade == 7 || summonsMade >= 10) : (summonsMade == 5 || summonsMade == 7)){
+				type = strong && summonsMade == 10 ? DKWarlock.class : strong && summonsMade == 11 ? DKMonk.class
+						: Random.Int(2) == 0 ? DKMonk.class : DKWarlock.class;
+			}
+			if (summonSubject(4, type)){
+				if (summonsMade == start){
+					sprite.centerEmitter().start(Speck.factory(Speck.SCREAM), 0.4f, 2);
+					Sample.INSTANCE.play(Assets.Sounds.CHALLENGE);
+					yell(Messages.get(this, "wave_" + (start / size + 1)));
+				}
+				summonsMade++;
+				spend(2 * TICK);
+				return true;
+			}
+		}
+		spend(TICK);
+		return true;
 	}
 
 	private boolean summonSubject( int delay ){
@@ -723,11 +769,7 @@ public class DwarfKing extends Mob {
 					Char ch = Actor.findChar(pos);
 					ch.damage(com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.bossDmg(Random.NormalIntRange(20, 40)), this);
 					if (((DwarfKing)target).phase == 2){
-						if (Dungeon.isChallenged(Challenges.STRONGER_BOSSES)){
-							target.damage(target.HT/18, new KingDamager());
-						} else {
-							target.damage(target.HT/12, new KingDamager());
-						}
+						target.damage(target.HT/waveTotal(), new KingDamager());
 					}
 					if (!ch.isAlive() && ch == Dungeon.hero) {
 						Dungeon.fail(DwarfKing.class);
@@ -803,7 +845,7 @@ public class DwarfKing extends Mob {
 			super.detach();
 			for (Mob m : Dungeon.level.mobs){
 				if (m instanceof DwarfKing){
-					int damage = m.HT / (Dungeon.isChallenged(Challenges.STRONGER_BOSSES) ? 18 : 12);
+					int damage = m.HT / waveTotal();
 					m.damage(damage, this);
 				}
 			}

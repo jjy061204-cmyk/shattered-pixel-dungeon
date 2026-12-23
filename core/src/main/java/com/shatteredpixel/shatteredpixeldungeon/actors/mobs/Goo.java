@@ -143,7 +143,104 @@ public class Goo extends Mob {
 			Dungeon.level.seal();
 		}
 
+		if (com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.on() && invertedAct()) return true;
+
 		return super.act();
+	}
+
+	//───── 모드: 뒤집힌 던전의 마지막 보스 — 왕관을 삼킨 구 ─────
+	// 1단계(체력 2/3까지) 점액 포격 · 2단계 갈라짐 + 포격 · 3단계(1/3부터) 왕관 파동 + 포격. 모두 바닥에 예고함
+
+	private int skillCD = 4;
+	private int splits = 0;
+	private boolean lastWave = false;
+
+	private int invertedPhase(){
+		return HP*3 > HT*2 ? 1 : HP*3 > HT ? 2 : 3;
+	}
+
+	private boolean invertedAct(){
+		Char h = Dungeon.hero;
+		if (state != HUNTING || paralysed > 0 || pumpedUp > 0 || !h.isAlive()) return false;
+		if (fieldOfView == null || fieldOfView.length != Dungeon.level.length()) fieldOfView = new boolean[Dungeon.level.length()];
+		Dungeon.level.updateFieldOfView( this, fieldOfView );
+
+		boolean strong = Dungeon.isChallenged(Challenges.STRONGER_BOSSES);
+		int phase = invertedPhase();
+
+		//단계가 넘어갈 때마다 몸이 갈라져 조각이 솟아남
+		if (splits < phase - 1){
+			splits++;
+			java.util.ArrayList<Integer> open = new java.util.ArrayList<>();
+			for (int c = 0; c < Dungeon.level.length(); c++){
+				int d = Dungeon.level.distance( c, pos );
+				if (d >= 2 && d <= 3 && Dungeon.level.passable[c] && fieldOfView[c] && Actor.findChar( c ) == null) open.add( c );
+			}
+			Random.shuffle( open );
+			java.util.HashSet<Integer> cells = new java.util.HashSet<>();
+			for (int i = 0; i < open.size() && i < (strong ? 3 : 2); i++) cells.add( open.get( i ) );
+			tell( "goo_split" );
+			yell( Messages.get( com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.class, "goo_split_yell" ) );
+			com.shatteredpixel.shatteredpixeldungeon.actors.buffs.InvertedStrike.aim( this, com.shatteredpixel.shatteredpixeldungeon.actors.buffs.InvertedStrike.Kind.SPAWN, cells, 0, 0, 1f, null );
+			spend( TICK );
+			return true;
+		}
+
+		if (skillCD > 0){
+			skillCD--;
+			return false;
+		}
+		if (!fieldOfView[h.pos] || h.invisible > 0 || Dungeon.level.distance( pos, h.pos ) > 8) return false;
+
+		skillCD = 8 - phase - (strong ? 1 : 0);
+		java.util.HashSet<Integer> cells = new java.util.HashSet<>();
+		if (phase == 3 && !lastWave){
+			//왕관 파동: 먼저 십자, 한 박자 뒤에 대각선
+			lastWave = true;
+			java.util.HashSet<Integer> diagonal = new java.util.HashSet<>();
+			for (int n : PathFinder.NEIGHBOURS8){
+				boolean straight = Math.abs( n ) == 1 || Math.abs( n ) == Dungeon.level.width();
+				int c = pos;
+				for (int i = 0; i < 7; i++){
+					c += n;
+					if (!Dungeon.level.insideMap( c ) || Dungeon.level.solid[c]) break;
+					(straight ? cells : diagonal).add( c );
+				}
+			}
+			tell( "goo_wave" );
+			com.shatteredpixel.shatteredpixeldungeon.actors.buffs.InvertedStrike.aim( this, com.shatteredpixel.shatteredpixeldungeon.actors.buffs.InvertedStrike.Kind.WAVE, cells, 16, 26, 0, Goo.class );
+			com.shatteredpixel.shatteredpixeldungeon.actors.buffs.InvertedStrike.aim( this, com.shatteredpixel.shatteredpixeldungeon.actors.buffs.InvertedStrike.Kind.WAVE, diagonal, 16, 26, 1f, Goo.class );
+			spend( 2*TICK );
+			return true;
+		}
+
+		//점액 포격: 영웅 자리와 그 둘레 몇 곳에 십자 모양으로
+		lastWave = false;
+		plus( h.pos, cells );
+		java.util.ArrayList<Integer> near = new java.util.ArrayList<>();
+		for (int c = 0; c < Dungeon.level.length(); c++){
+			int d = Dungeon.level.distance( c, h.pos );
+			if (d >= 2 && d <= 3 && !Dungeon.level.solid[c] && fieldOfView[c]) near.add( c );
+		}
+		Random.shuffle( near );
+		for (int i = 0; i < near.size() && i < 1 + phase; i++) plus( near.get( i ), cells );
+		tell( "goo_spit" );
+		com.shatteredpixel.shatteredpixeldungeon.actors.buffs.InvertedStrike.aim( this, com.shatteredpixel.shatteredpixeldungeon.actors.buffs.InvertedStrike.Kind.GOO, cells, 10 + 2*phase, 18 + 2*phase, 0, Goo.class );
+		spend( TICK );
+		return true;
+	}
+
+	private void tell( String key ){
+		if (sprite != null && sprite.visible) sprite.showStatus( CharSprite.WARNING, Messages.get( com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.class, key ) );
+		com.watabou.noosa.audio.Sample.INSTANCE.play( com.shatteredpixel.shatteredpixeldungeon.Assets.Sounds.CHARGEUP, 1f, 0.8f );
+	}
+
+	private static void plus( int center, java.util.HashSet<Integer> cells ){
+		cells.add( center );
+		for (int n : PathFinder.NEIGHBOURS4){
+			int c = center + n;
+			if (Dungeon.level.insideMap( c ) && !Dungeon.level.solid[c]) cells.add( c );
+		}
 	}
 
 	@Override
@@ -342,6 +439,9 @@ public class Goo extends Mob {
 
 		bundle.put( PUMPEDUP , pumpedUp );
 		bundle.put( HEALINC, healInc );
+		bundle.put( "skill_cd", skillCD );
+		bundle.put( "splits", splits );
+		bundle.put( "last_wave", lastWave );
 	}
 
 	@Override
@@ -354,6 +454,9 @@ public class Goo extends Mob {
 		if ((HP*2 <= HT)) BossHealthBar.bleed(true);
 
 		healInc = bundle.getInt(HEALINC);
+		skillCD = bundle.getInt( "skill_cd" );
+		splits = bundle.getInt( "splits" );
+		lastWave = bundle.getBoolean( "last_wave" );
 	}
 	
 }

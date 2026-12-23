@@ -270,6 +270,8 @@ public abstract class Level implements Bundlable {
 						feeling = Feeling.GRASS;
 						break;
 					case 3:
+						//모드: 뒤집힌 던전의 지옥(첫 다섯 층)에는 어두운 층이 없음
+						if (com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.on() && Dungeon.depth <= 5) break;
 						feeling = Feeling.DARK;
 						viewDistance = Math.round(5*viewDistance/8f);
 						break;

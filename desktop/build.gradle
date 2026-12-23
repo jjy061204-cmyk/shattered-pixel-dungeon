@@ -128,9 +128,11 @@ dependencies {
     implementation project(':services:updates:githubUpdates')
     implementation project(':services:news:shatteredNews')
 }
-tasks.register('invertedCheck', JavaExec) {
+tasks.register('autoPlay', JavaExec) {
     classpath = sourceSets.main.runtimeClasspath
-    mainClass = "com.shatteredpixel.shatteredpixeldungeon.InvertedCheck"
-    args '120'
+    mainClass = "com.shatteredpixel.shatteredpixeldungeon.AutoPlay"
+    workingDir = rootProject.projectDir
+    ignoreExitValue = true
+    args System.getenv('AP_ONLY') ?: ''
     jvmArgs '-Dfile.encoding=UTF-8', '-Dstdout.encoding=UTF-8'
 }
