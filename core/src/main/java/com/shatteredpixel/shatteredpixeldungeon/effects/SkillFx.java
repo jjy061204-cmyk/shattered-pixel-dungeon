@@ -48,9 +48,11 @@ public class SkillFx extends Image {
 			QUAKE = 20, WARD = 21, GUARD = 22, HEAL = 23, DASH = 24, ROAR = 25, KNOCK = 26, SPIT = 27, THORN = 28, DRAIN = 29,
 			COIN = 30, RAGE = 31, MARK = 32, VANISH = 33, COUNTER = 34, SPARK = 35;
 
-	//진화형 4성 열여섯은 굵은 도트
+	//진화형 4성은 굵은 도트 (12-24: 촘촘한 도트로 다시 그린 대지의 상급 정령·고대 트렌트는 빼고)
 	public static boolean coarse( int row ){
-		return row >= 8 && row < 24;
+		return row >= 8 && row < 24
+				&& row != com.shatteredpixel.shatteredpixeldungeon.actors.mobs.summons.SummonSignature.EARTH_LORD.ordinal()
+				&& row != com.shatteredpixel.shatteredpixeldungeon.actors.mobs.summons.SummonSignature.ELDER_TREANT.ordinal();
 	}
 
 	//나쁜 효과에 맞는 그림 (없으면 -1)

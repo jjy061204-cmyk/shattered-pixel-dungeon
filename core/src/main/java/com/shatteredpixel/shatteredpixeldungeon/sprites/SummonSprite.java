@@ -378,7 +378,7 @@ public abstract class SummonSprite extends MobSprite {
 	public static class GoblinKing extends Epic { public GoblinKing(){ super( "sprites/summons/goblin_king.png", 64, 41, 34, 40, 0.75f ); } }
 	public static class RockSpirit extends SummonSprite { public RockSpirit(){ super( "sprites/summons/rock_spirit.png", 22, 18 ); } }
 	public static class EarthSpirit extends SummonSprite { public EarthSpirit(){ super( "sprites/summons/earth_spirit.png", 21, 19 ); } }
-	public static class EarthLord extends Epic { public EarthLord(){ super( "sprites/summons/earth_lord.png", 66, 51, 46, 48, 0.75f ); } }
+	public static class EarthLord extends Epic { public EarthLord(){ super( "sprites/summons/earth_lord.png", 74, 63, 49, 59, 0.5f ); } }
 	public static class FlowerFairy extends SummonSprite { public FlowerFairy(){ super( "sprites/summons/flower_fairy.png", 17, 18 ); } }
 	public static class FairyPrincess extends SummonSprite { public FairyPrincess(){ super( "sprites/summons/fairy_princess.png", 22, 19 ); } }
 	public static class FairyQueen extends Epic { public FairyQueen(){ super( "sprites/summons/fairy_queen.png", 61, 41, 39, 37, 0.75f ); } }
@@ -398,7 +398,7 @@ public abstract class SummonSprite extends MobSprite {
 	public static class IronTurtle extends SummonSprite { public IronTurtle(){ super( "sprites/summons/iron_turtle.png", 24, 16 ); } }
 	public static class MountainTurtle extends Epic { public MountainTurtle(){ super( "sprites/summons/mountain_turtle.png", 68, 40, 52, 38, 0.75f ); } }
 	public static class Treant extends SummonSprite { public Treant(){ super( "sprites/summons/treant.png", 24, 22 ); } }
-	public static class ElderTreant extends Epic { public ElderTreant(){ super( "sprites/summons/elder_treant.png", 58, 48, 44, 48, 0.75f ); } }
+	public static class ElderTreant extends Epic { public ElderTreant(){ super( "sprites/summons/elder_treant.png", 72, 68, 57, 61, 0.5f ); } }
 	public static class FrogCommander extends SummonSprite { public FrogCommander(){ super( "sprites/summons/frog_commander.png", 20, 20 ); } }
 	public static class FrogKing extends Epic { public FrogKing(){ super( "sprites/summons/frog_king.png", 75, 45, 41, 36, 0.75f ); } }
 	public static class VenomCockatrice extends SummonSprite { public VenomCockatrice(){ super( "sprites/summons/venom_cockatrice.png", 25, 21 ); } }

@@ -1,4 +1,4 @@
-# 진화형 4성 1배 도트 3: 요정 여왕·대지의 정령왕·고대 트렌트·오로라 반딧불
+# 진화형 4성 1배 도트 3: 요정 여왕·오로라 반딧불
 from big import *
 # ── 요정 여왕
 FQ_WL = [
@@ -32,78 +32,7 @@ QUEEN = Beast('fairy_queen', [('wl', FQ_WL, -8, 0), ('wr', FQ_WR, 14, 0), ('hair
 # 아래 날개는 보라로: 'P'(꽃)와 겹치지 않게 겹에서만 바꿈
 QUEEN.layers = [(n, {p: ('p' if v == 'P' and n in ('wl', 'wr') else v) for p, v in c.items()}) for n, c in QUEEN.layers]
 
-# ── 대지의 정령왕
-EL_CROWN = ["...........A...........", "......A...AAA...A......", "......AA..AAA..AA......", "..A...AA..AAA..AA...A..", "..AA..AA..AAA..AA..AA..", "...AA.AAA.AAA.AAA.AA...", "...AAAAAAAAAAAAAAAAA...", "....AAAAAAAAAAAAAAA...."]
-EL_HEAD = ["..RRRRRRRRRRRRR..", ".RRRRRRRRRRRRRRR.", ".RRRRRRRRRRRRRRR.", ".rrrrrrRRRrrrrrr.", ".RKKKKKrRrKKKKKR.", ".RKEEEKRRRKEEEKR.", ".RRKKKRRRRRKKKRR.", ".RRRRRrRRRrRRRRR.", ".gRRRRrrrrrRRRRg.", ".ggggRRrrrRRgggg.", "ggggggggggggggggg", "gggggggggggggggg.", ".ggggggKKKggggggg", ".ggggggggggggggg.", "..ggggggggggggg..", "..gg.gggggggggg..", "...g..ggggggg.g..", "......ggggg.g....", ".......ggg.......", "........g........"]
-EL_BODY = [
-"......RRRRRRRRRRRRRR......", ".....RRRRRRRRRRRRRRRR.....", "....RRRRRRRRRRRRRRRRRR....", "....RRRRRRRRRRRRRRRRRR....", "....RRrRRRRRRRRRRRRrRR....", "....RRRrRRRRAARRRRrRRR....", ".....RRRRRRAAAARRRRRR.....", ".....RRRRRAAxAAARRRRR.....", "......RRRRAAAAAARRRR......", "......RRRRRAAAARRRRR......", ".......DDDDDAADDDDD.......", ".......DDDDDDDDDDDD.......", "........DDDDoDDDDD........", "........DDDDoDDDD.........", ".........DDDoDDDD.........", ".........DDDDoDD..........", "..........DDDoD...........", "..........DDDDD...........", "...........DDD............", "............D............."]
-EL_SHL = ["....A.........", "...AA..A......", "A..AA.AA......", "AA.AAAAA......", ".AAAAgggg.....", "..Agggggggg...", ".gggggggggggg.", ".gRgggRggRggg.", "RRRgRRRgRRRgRR", "RRRRRRRRRRRRRR", "RRRRrRRRRRRRR.", ".RRRRrRRRRRR..", "..RRRRRRRR...."]
-EL_HAND = ["..DDD......", ".DDDDD.....", "..DDD......", "...........", ".RRRRRRR...", "RRRRRRRRR..", "RRRAARRRR..", "RRAxxARRRR.", "RRRAARRRRR.", "RRRRRRRRRR.", "DD.DD.DD.DD", "DD.DD.DD.DD", "DD.DD.DD.D.", ".D.D..D...."]
-EL_PEB = ["...............DD.......", "..DD..........DDDD......", ".DDDD..........DD.......", "..DD....................", "........DD..............", ".......DDDD.............", "........DD.............."]
-EARTH = Beast('earth_lord', [('peb', EL_PEB, 1, 27), ('body', EL_BODY, 0, 12), ('sl', EL_SHL, -7, 5), ('sr', mirror(EL_SHL, 14), 19, 5), ('crown', EL_CROWN, 1, -10), ('head', EL_HEAD, 4, -4), ('hl', EL_HAND, -9, 16), ('hr', mirror(EL_HAND, 11), 24, 16)],
-    {'R': ((172, 128, 88), 'stone'), 'r': ((128, 90, 62),), 'D': ((124, 86, 62), 'stone'), 'g': ((94, 148, 62), 'leaf'), 'A': ((252, 176, 52), 'shine')},
-    {'E': (255, 226, 120), 'K': (48, 28, 24), 'x': (255, 250, 214), 'o': (255, 186, 72)}, flo(()), blink={'E': 'K'}, glow='')
-def earth_extra(P, k, i, n, fl):
-    s = lambda a: R(1.2*sn(i/n+a))
-    P['peb'] = lambda c: move(c, s(.25), s(0)); P['hl'] = lambda c: move(c, 0, s(.1)); P['hr'] = lambda c: move(c, 0, s(.4)); P['sl'] = lambda c: move(c, 0, 0); 
-    if k == 'atk': P['hr'] = lambda c: move(c, (-2, -5, 3, 8, 7, 3)[i], (-4, -11, -5, 5, 4, 1)[i])
-    if k == 'atk2': P['hl'] = lambda c: move(c, (-1, -3, 10, 22, 16, 5)[i], (-3, -9, -8, 3, 2, 0)[i])
-    if k == 'cast': P['hl'] = lambda c: move(c, (0, 0, 2, 5, 3, 1)[i], (-3, -9, -13, -6, -3, -1)[i]); P['hr'] = lambda c: move(c, (0, 0, -1, 4, 3, 1)[i], (-3, -9, -13, -6, -3, -1)[i])
-    if k == 'spec':
-        u = (0, 2, 4, 5, 5, 5, 5, 4, 2, 0)[i]; P['hl'] = lambda c: move(c, -R(u/3), -u); P['hr'] = lambda c: move(c, R(u/3), -u); P['peb'] = lambda c: move(c, s(.25), -u)
-EARTH.extra = earth_extra
-
-# ── 고대 트렌트
-LEAF = [["..223..", ".233442", "2334443", "1233432", ".122321", "..1.11."], [".22.33.", "2334434", "1234443", ".123332", "..12211", "...1..."], ["...23..", ".233443", "2344433", "1233322", ".12211.", ".1..1.."]]
-def canopy(W=43, H=25):
-    """잎 뭉치 하나하나가 보이게: 아래·뒤는 짙게, 위·왼쪽은 볕을 받게, 가장자리는 잎끝이 삐죽"""
-    g = [['.']*W for _ in range(H)]; P = []
-    for ry, n, y in ((19, 9, 18.5), (20.5, 10, 15.5), (20, 10, 12.5), (18.5, 9, 9.5), (15.5, 8, 6.5), (11.5, 6, 4), (6, 3, 2)):
-        for i in range(n): P.append((21+(-1+2*i/(n-1))*(ry-2.5)+((i*7+int(y)) % 3-1)*.8, y+((i*5+int(y)) % 3-1)*.9-2.6*abs(-1+2*i/(n-1))**2*(-1 if y > 14 else -.6)))
-    for k, (cx, cy) in enumerate(P):
-        st = LEAF[k*5 % 3]; sh = (1 if cy < 8 else 0)+(1 if cx < 17 and cy < 13 else 0)-(1 if cy > 14.5 else 0)-(1 if cx > 33 and cy > 9 else 0)
-        for j, r in enumerate(st):
-            for i, ch in enumerate(r):
-                x, y = R(cx-3+i), R(cy-3+j)
-                if ch != '.' and 0 <= x < W and 0 <= y < H: g[y][x] = str(max(1, min(5, int(ch)+sh)))
-    return [''.join(r) for r in g]
-TR_CAN = canopy()
-def flowers(g, pts):
-    g = [list(r) for r in g]
-    for x, y in pts:
-        for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1)): g[y+b][x+a] = 'P'
-        g[y][x] = 'y'
-    return [''.join(r) for r in g]
-TR_CAN = flowers(TR_CAN, [(6, 12), (14, 6), (24, 4), (32, 8), (37, 14), (21, 13), (11, 17), (29, 17)])
-TR_BODY = [
-"....TTTTTTTTTTTT....", "...TTTTTTTTTTTTTT...", "...TTTTTTTTTTTTTT...", "..TTTTTTTTTTTTTTTT..", "..TttttTTTTTTttttT..", "..TKKKKtTTTTtKKKKT..", "..TKeeKTTTTTTKeeKT..", "..TKexKTttttTKexKT..", "..TTKKTTttttTTKKTT..", "..TTTTTTttttTTTTTT..", "..TgggTTttttTTgggT..", "..TggggggttgggggT...", "...gggggggggggggT...", "...ggggKKKKKgggTT...", "...TgggggggggggTT...", "...TTgggggggggTTT...", "...TTTggggggggTTT...", "...TTTTgggggTTTTT...", "...TTTTTgggTTTTTT...", "..TTTTTTTgTTTTTTT...", "..TTtTTTTTTTTTtTTT..", ".TTTTtTTTTTTTtTTTTT.", ".TTTTTTTTTTTTTTTTTT.", "TTTTTTTTTTTTTTTTTTTT", "TTTTT..TTTTTT..TTTTT", "rrrr...rrrrrr...rrrr", "rr.rr..rr..rr..rr.rr"]
-TR_OPEN = TR_BODY[:12]+["...ggggKKKKKggggT...", "...gggKKKKKKKggTT...", "...TggKKKKKKKggTT...", "...TTggKKKKKggTTT..."]+TR_BODY[16:]
-TR_AL = ["..........bbbb", "........bbbbbb", ".......bbbbb..", "......bbbb....", ".....bbb......", "....bbb.......", "...lbbb.......", "..llbbb.......", "...lbbb.......", "....bbb.......", "...bbbbb......", "..bb.b.bb.....", "..b..b..b.....", ".b...b...b...."]
-TR_AR = ["......b...b..b..", "...b..b..bb.bb..", "...bb.bb.b.bb...", "....bbbbbbbb....", ".....bbbbbb.....", ".....bbbb.......", "......bbb.......", "..l...bbb.......", ".lll.bbbb.......", "bbllbbbb........", "bbbbbbb.........", "bbbbbb..........", ".bbb............"]
-TREE = Beast('elder_treant', [('al', TR_AL, -9, 14), ('head', TR_BODY, 3, 8), ('can', TR_CAN, -8, -10), ('ar', TR_AR, 20, 7)],
-    {'T': ((148, 106, 70), 'stone'), 't': ((104, 72, 50),), 'b': ((138, 98, 64),), 'r': ((112, 78, 52),), 'g': ((128, 178, 78), 'leaf'), 'l': ((134, 196, 82), 'leaf')},
-    {'e': (255, 196, 64), 'x': (255, 246, 190), 'K': (44, 28, 24), 'P': (255, 170, 204), 'y': (255, 236, 130), '1': (22, 66, 46), '2': (38, 100, 52), '3': (66, 142, 58), '4': (112, 184, 70), '5': (176, 222, 98)}, None, blink={'e': 'K', 'x': 'K'}, alt={'open': (TR_OPEN, 3, 8)})
-def tree_pose(b, kind, i, n):
-    if kind == 'die': return die(i)
-    P = {}; h = {'idle': (0, 0, -1, -1, -1, 0), 'run': (0, -1, -1, 0, 0, -1, -1, 0), 'atk': (0, -1, 0, 1, 1, 0), 'atk2': (0, -1, 0, 1, 1, 0), 'cast': (0, -1, -1, 1, 0, 0), 'spec': (0, -1, -1, -1, -1, -1, -1, -1, -1, 0)}[kind][i]
-    sw = {'idle': 0, 'run': R(sn(i/8)), 'atk': (-1, -2, 1, 2, 1, 0)[i] if kind == 'atk' else 0, 'atk2': (1, 2, -1, -2, -1, 0)[i%6], 'cast': (0, 1, -1, 2, -1, 0)[i%6], 'spec': R(1.3*sn(i/5))}[kind]
-    P['blink'] = kind == 'idle' and i == 5; P['can'] = lambda c: move(c, sw, h); P['al'] = lambda c: move(c, 0, h); P['ar'] = lambda c: move(c, 0, h)
-    if kind == 'run': P['head'] = lambda c: legs(c, [(3, 9, 30, 0), (17, 23, 30, .5)], i/8, 2); P['al'] = lambda c: move(rot(c, 8*sn(i/8), 4, 15), 0, h); P['ar'] = lambda c: move(rot(c, 6*sn(i/8), 21, 17), 0, h)
-    if kind == 'atk':
-        a = (-10, -24, 30, 62, 54, 20)[i]; k = (-.03, -.05, .04, .07, .05, 0)[i]; P['ar'] = lambda c: move(rot(c, a, 21, 17), 0, h); P['all'] = lambda c: move(shearx(c, k, 28), (0, -1, 1, 2, 1, 0)[i], 0)
-        if i in (2, 3, 4): P['swap'] = {'head': 'open'}
-    if kind == 'atk2':         # 왼팔로 후려침
-        a = (12, 34, -30, -78, -60, -20)[i]; k = (-.03, -.05, .05, .09, .06, 0)[i]; P['al'] = lambda c: move(rot(c, a, 4, 15), 0, h); P['all'] = lambda c: move(shearx(c, k, 28), (0, -1, 2, 3, 2, 0)[i], 0)
-        if i in (2, 3): P['swap'] = {'head': 'open'}
-    if kind == 'cast':         # 두 팔을 들어 뿌리를 부름
-        a = (-8, -22, -30, 26, 14, 4)[i]; P['ar'] = lambda c: move(rot(c, a, 21, 17), 0, h); P['al'] = lambda c: move(rot(c, -a, 4, 15), 0, h)
-        if i in (2, 3, 4): P['swap'] = {'head': 'open'}
-    if kind == 'spec':
-        a = (0, -6, -12, -16, -12, -16, -12, -8, -4, 0)[i]; P['ar'] = lambda c: move(rot(c, a, 21, 17), 0, h); P['al'] = lambda c: move(rot(c, -a, 4, 15), 0, h)
-        if 3 <= i <= 6: P['swap'] = {'head': 'open'}
-        if 1 <= i <= 8: P['dots'] = [(((7*j*5+i) % 40)-8, 6+((i*4+j*9) % 26), (255, 170, 204)) for j in range(5)]
-    return P
-TREE.pose = tree_pose
+# (대지의 정령왕·고대 트렌트는 12-24에 epic/earth.py·epic/treant.py로 다시 그림 — '대지의 상급 정령'으로 이름도 바뀜)
 
 # ── 오로라 반딧불
 def insect(root, tip, wide, bend=1, back=.55):

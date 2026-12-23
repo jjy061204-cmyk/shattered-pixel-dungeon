@@ -1,4 +1,4 @@
-# 4성 정밀판: 자세표 → sprites/summons/<이름>.png (12칸 x 3줄 = 36장)
+# 4성 정밀판 (지금 쓰는 것: 미노타우로스 36장, 대지의 상급 정령·고대 트렌트 48장): 자세표 → sprites/summons/<이름>.png (12칸 x 3줄 = 36장)
 #  0-5 대기 · 6-13 걷기 · 14-19 공격 · 20-25 쓰러짐(빛이 되어 흩어짐) · 26-35 특별 대기   (SummonSprite.Epic과 맞출 것)
 import os, sys, math, importlib, json
 from multiprocessing import Pool
@@ -163,8 +163,48 @@ def golem():
                       peb=[(16+i, 66-i*5, 2), (70-i, 70-i*5, 1), (88, 72-i*6, 2), (42, 74-i*2, 1)] if 1 < i < 9 else []))
     return dict(I=I, R=R, A=A, S=S, fx=fx, die=('#90f4ff', '#e0ffff', '#8e9aa8'), piv=(48, 75))
 
-ALL = dict(minotaur=minotaur, harpy=harpy, siren=siren, mermaid=mermaid, griffin=griffin, unicorn=unicorn, dullahan=dullahan, monolith_golem=golem)
-MOD = dict(monolith_golem='golem')
+# ── 진화형 둘 (12-24, 사용자 요청으로 다시 그림): 48장 — 끝에 36-41 둘째 공격(B) · 42-47 시전(C)
+#  가만히 있을 때는 겹을 칸 단위로만 옮김 (조금씩 어긋나게 옮기면 도트가 장마다 지글거림)
+def earth_lord():
+    r = lambda v: int(math.floor(v+.5))
+    I = [dict(by=(0, 0, -1, -1, -1, 0)[i], ay=(0, 1, 1, 0, -1, -1)[i], cy=(-1, 0, 1, 1, 0, -1)[i], tw=(0, 1, 1, 0, -1, -1)[i], sp=(0, 0, 1, 1, 1, 0)[i], lf=(0, 0, 1, 1, 0, -1)[i], blink=i == 5,
+              peb=[(17+(0, 1, 1, 0, 0, 0)[i], 52-(0, 0, 1, 1, 1, 0)[i], 0), (43, 53+(0, 1, 1, 0, 0, 0)[i], 1)]) for i in range(6)]
+    R = [dict(by=r(1.6*sn(i/8+.25))-1, lean=6, tw=-4+r(1.4*sn(i/8)), sp=1, ax=-3, ay=r(1.6*sn(i/8+.4)), cx=-2, cy=r(1.6*sn(i/8+.1)), ar=8, cr=6, lf=-2, peb=[(16-i % 4*2, 50+i % 3, 1), (22-(i+2) % 4*2, 56-i % 2, 3)]) for i in range(8)]
+    # 먼 주먹을 치켜들었다 내리찍음
+    A = [dict(cx=-1, cy=-5, lean=-3), dict(cx=-2, cy=-15, lean=-7, by=-1, gl=1, tw=1), dict(cx=6, cy=-11, lean=3, gl=1), dict(cx=8, cy=5, lean=8, by=1, gl=1, tw=-2, peb=[(60, 56, 0), (52, 54, 1), (63, 50, 3)]),
+         dict(cx=7, cy=5, lean=7, by=1, tw=-2, peb=[(62, 52, 0), (50, 50, 1), (64, 46, 3)]), dict(cx=3, cy=1, lean=2)]
+    B = [dict(ax=-1, ay=-3, lean=-3), dict(ax=-3, ay=-9, lean=-8, gl=1, ar=14), dict(ax=14, ay=-9, lean=2, gl=1, ar=-10), dict(ax=30, ay=-3, lean=9, by=1, gl=1, tw=-3), dict(ax=25, ay=-1, lean=7, by=1, tw=-2), dict(ax=9, ay=0, lean=2)]
+    P = lambda i: [(14+(i % 2), 56-i*6, 2), (46-(i % 2), 58-i*7, 0), (22, 60-i*5, 1), (39, 60-i*4, 2)]
+    C = [dict(ay=-4, cy=-4, gl=0, by=0), dict(ay=-11, cy=-11, ax=1, cx=-1, gl=1, by=-1, sp=1, peb=P(1)), dict(ay=-16, cy=-16, ax=3, cx=-3, gl=1, by=-2, sp=2, op=1, peb=P(3)), dict(ay=2, cy=2, ax=4, cx=-3, gl=1, by=2, sp=-2, peb=P(5)), dict(ay=2, cy=2, ax=3, cx=-2, gl=1, by=1, sp=-1, peb=P(6)), dict(ay=0, cy=0, ax=1)]
+    S = []                              # 팔을 벌리고 바위를 띄워 땅의 기운을 모음, 새싹이 흔들림
+    for i in range(10):
+        u = (0, 1, 2, 3, 3, 3, 3, 2, 1, 0)[i]
+        S.append(dict(by=-(u > 0)-(u > 2), ax=-(u > 1), cx=(u > 1), ay=-u*2, cy=-u*2+(i % 2), sy=-(u > 2), sp=u, tw=r(1.4*sn(i/5)), gl=int(u >= 3), blink=i in (1, 2), lf=r(2*sn(i/5)),
+                      peb=[(14+i % 3, 58-i*4, 0), (46-i % 2, 60-i*4, 2), (22, 61-i*3, 1), (38, 62-i*3, 3)] if 1 < i < 9 else []))
+    return dict(I=I, R=R, A=A, S=S, B=B, C=C, fx=FX('#c86412', '#ffc246', '#fffce4'), die=('#ffc246', '#fff0b0', '#a8cc52'), piv=(32, 56), hover=1)
+def elder_treant():
+    q = lambda n: n/.84; w = lambda n: n/.80           # 칸 단위로 맞춤
+    r = lambda v: int(math.floor(v+.5))
+    I = [dict(by=w((0, 0, -1, -1, -1, 0)[i]), cw=q((0, 1, 1, 0, -1, 0)[i]), vn=(0, -1, -1, 0, 1, 1)[i], a0=(0, 1, 2, 2, 1, 0)[i]*.8, b0=-(0, 0, 1, 2, 2, 1)[i]*.8, bs=(0, 0, 1, 1, 0, 0)[i], blink=i == 5) for i in range(6)]
+    R = []
+    for i in range(8):
+        t = i/8; s = sn(t)
+        R.append(dict(by=w(-r(1.2*abs(s))), f0=3.6*s, f1=-3.6*s, f0y=-max(0, cs(t))*3.2, f1y=-max(0, -cs(t))*3.2, lean=3+1.4*s, a0=-13*s, b0=-11*s, cw=q(-r(1.2*sn(t-.12))-1), vn=-2+r(sn(t)), bs=-1))
+    A = [dict(b0=-22, b1=-8, lean=-3, cw=q(-1)), dict(b0=-68, b1=-34, lean=-7, cw=q(-2), op=1), dict(b0=-58, b1=-10, lean=2, cw=q(-1), op=1, gl=1), dict(b0=-4, b1=16, lean=9, cw=q(3), op=1, gl=1, f1=3, pt=[(52, 6, 2), (58, 12, 3), (46, 3, 0)]),
+         dict(b0=8, b1=14, lean=8, cw=q(2), op=1, f1=3, pt=[(56, 14, 2), (61, 20, 3), (48, 8, 0)]), dict(b0=2, b1=4, lean=3, cw=q(-1))]
+    B = [dict(a0=16, a1=8, lean=-3), dict(a0=52, a1=26, lean=-7, cw=q(-1), op=1), dict(a0=-34, a1=-6, lean=2, op=1, gl=1), dict(a0=-98, a1=-16, lean=9, cw=q(2), op=1, gl=1, f0=3), dict(a0=-84, a1=-10, lean=7, cw=q(1), f0=3), dict(a0=-28, lean=2)]
+    D = lambda i: [(10-i % 2, 66-i, 4), (56+i % 2, 65-i, 4), (30, 66-i, 4)]
+    C = [dict(a0=16, b0=-16, by=w(0)), dict(a0=46, a1=16, b0=-46, b1=-16, by=w(-1), cw=q(-1), gl=1), dict(a0=66, a1=24, b0=-66, b1=-24, by=w(-1), cw=q(1), op=1, gl=1, pt=[(6, 20, 3), (58, 16, 2)]), dict(a0=-8, a1=-6, b0=8, b1=6, by=w(2), cw=q(-1), op=1, gl=1, f0=-2, f1=2, pt=D(3)),
+         dict(a0=-6, b0=6, by=w(1), op=1, gl=1, f0=-2, f1=2, cw=q(1), pt=D(7)), dict(a0=0, b0=0, by=w(0))]
+    S = []                              # 눈을 감고 가지를 흔들어 꽃잎을 흩뿌림
+    for i in range(10):
+        u = (0, .4, .8, 1, 1, 1, 1, .8, .4, 0)[i]
+        S.append(dict(a0=24*u, a1=10*u, b0=-24*u, b1=-10*u, by=w(-(u > .5)), cw=q((0, 1, 2, 1, -1, -2, -1, 1, 1, 0)[i]), vn=(0, -1, -2, -1, 1, 2, 1, -1, 0, 0)[i], blink=2 <= i <= 6, gl=int(i == 7), bs=(0, 0, 1, 1, 0, -1, -1, 0, 0, 0)[i],
+                      pt=[((7*j*5+i*2) % 52+4, 18+((i*5+j*11) % 42), j % 2) for j in range(5)]+[((13*j+i) % 50+4, 22+((i*6+j*17) % 40), 2) for j in range(2)] if 1 <= i <= 8 else []))
+    return dict(I=I, R=R, A=A, S=S, B=B, C=C, fx=FX('#3a8638', '#a0d050', '#f0fcb8'), die=('#a0d050', '#ffd0dc', '#66ae3e'), piv=(32, 64))
+
+ALL = dict(earth_lord=earth_lord, elder_treant=elder_treant, minotaur=minotaur, harpy=harpy, siren=siren, mermaid=mermaid, griffin=griffin, unicorn=unicorn, dullahan=dullahan, monolith_golem=golem)
+MOD = dict(monolith_golem='golem', earth_lord='earth', elder_treant='treant')
 PAD = 10
 EVO = {}
 def one(a):
@@ -200,8 +240,8 @@ def tasks(name):
         if name == 'griffin' or name == 'unicorn': q['lean'] = -q['lean']*.5; q['hy'] = 2*(j > 0); q['hr'] = min(20, j*8)
         if name == 'harpy': q['wa'] = 10+j*7
         fr.append(q)
-    fr += d['S']
-    assert len(fr) == 36, (name, len(fr))
+    fr += d['S']+d.get('B', [])+d.get('C', [])
+    assert len(fr) in (36, 48), (name, len(fr))
     return [(name, i, dict(p), d) for i, p in enumerate(fr)]
 def main(names, write=True, prev='/home/claude/work/epic'):
     os.makedirs(prev, exist_ok=True)
@@ -212,15 +252,16 @@ def main(names, write=True, prev='/home/claude/work/epic'):
         F = [r[2] for r in sorted([r for r in R if r[0] == n], key=lambda r: r[1])]
         A = np.stack([f[..., 3] > 0 for f in F]); H, W = F[0].shape[:2]
         # 테두리 잘림 확인
-        for i in range(36):
+        nf = len(F)
+        for i in range(nf):
             e = [s for s, v in (('위', A[i, 0].any()), ('왼', A[i, :, 0].any()), ('오른', A[i, :, -1].any())) if v]
             if e and i not in range(20, 26): print(n, i, '가장자리 닿음', e)
         idle = A[:6].any(0); ys, xs = np.where(idle); ix0, ix1, iy0, iy1 = xs.min(), xs.max()+1, ys.min(), ys.max()+1
         al = A[:, :iy1+1].any(0); ys, xs = np.where(al); cx = (ix0+ix1)/2
         hw = int(math.ceil(max(cx-xs.min(), xs.max()+1-cx))); x0 = int(round(cx-hw)); w = hw*2; y0 = ys.min(); y1 = iy1
-        if n in EVO and ALL[n]().get('hover'): y1 = max(iy1, np.where(A[[i for i in range(36) if not 20 <= i < 26]].any(0))[0].max()+1)   # 떠 있는 종: 아래로 처지는 장면까지
+        if (n in EVO or nf == 48) and ALL[n]().get('hover'): y1 = max(iy1, np.where(A[[i for i in range(nf) if not 20 <= i < 26]].any(0))[0].max()+1)   # 떠 있는 종: 아래로 처지는 장면까지
         h = y1-y0
-        sh = np.zeros((h*3, w*12, 4), np.uint8)
+        sh = np.zeros((h*(nf//12), w*12, 4), np.uint8)
         for i, f in enumerate(F):
             for yy in range(h):
                 for xx in range(w):
@@ -230,7 +271,7 @@ def main(names, write=True, prev='/home/claude/work/epic'):
         if write: Image.fromarray(sh).save(os.path.join(OUT, n+'.png'))
         Image.fromarray(sh).save(os.path.join(prev, 'sheet_%s.png' % n)); print(n, info[n], sh.shape)
         # GIF: 대기 → 걷기 → 공격 → 대기 → 특별 → 쓰러짐
-        seq = [(i, 160) for i in range(6)] + [(6+i, 70) for i in range(8)]*2 + [(14+i, 65) for i in range(6)] + [(i, 160) for i in range(3)] + [(26+i, 110) for i in range(10)] + [(20+i, 90) for i in range(6)]
+        seq = [(i, 160) for i in range(6)] + [(6+i, 70) for i in range(8)]*2 + [(14+i, 65) for i in range(6)] + [(i, 160) for i in range(3)] + [(26+i, 110) for i in range(10)] + ([(36+i, 70) for i in range(6)] + [(i, 160) for i in range(2)] + [(42+i, 95) for i in range(6)] if nf == 48 else []) + [(20+i, 90) for i in range(6)]
         ims = [big(sh[(i//12)*h:(i//12+1)*h, (i % 12)*w:(i % 12+1)*w], 4).convert('RGB') for i, _ in seq]
         ims[0].save(os.path.join(prev, 'an_%s.gif' % n), save_all=True, append_images=ims[1:], duration=[d for _, d in seq], loop=0)
     if write:                               # SummonSprite.Epic 칸 크기 (칸 w·h, 몸 w·h)를 자바에 맞춤
