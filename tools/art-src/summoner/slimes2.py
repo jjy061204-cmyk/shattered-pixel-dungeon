@@ -1,6 +1,6 @@
 # 슬라임 계통 2·3성 여덟 (12-23) — 원작 슬라임의 짜임 그대로(짙은 외곽선 한 줄 + 반투명 몸 + 비스듬한 빛 세 칸, 같은 8장 동작)
 #  몸만 키우고, 종마다 위·안에 얹는 것(작은 슬라임·투구·고드름·수정·불꽃·용암 껍질·눈)을 몸의 꼭대기·가운데에 맞춰 붙임
-import os, sys
+import math, os, sys
 import numpy as np
 from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -11,6 +11,49 @@ PAL = {
  'green': ((0, 128, 0), (0, 255, 0, 153), (128, 255, 128)), 'blue': ((0, 64, 160), (32, 150, 255, 160), (160, 220, 255)),
  'red': ((144, 16, 8), (255, 60, 24, 165), (255, 178, 136)), 'black': ((14, 10, 24), (58, 44, 88, 215), (150, 128, 200)),
 }
+# 액체 빛깔 사다리: 짙은 그늘 → 바탕 → 밝음 → 빛 고임 → 반짝임
+LIQ = {
+ 'green': ((4, 92, 20), (10, 140, 28), (26, 190, 40), (74, 226, 70), (150, 250, 120), (236, 255, 214)),
+ 'blue':  ((10, 58, 142), (18, 94, 192), (38, 136, 232), (86, 184, 250), (158, 222, 255), (240, 252, 255)),
+ 'red':   ((130, 18, 10), (186, 36, 14), (232, 70, 20), (255, 122, 34), (255, 184, 76), (255, 240, 180)),
+ 'black': ((24, 14, 48), (42, 26, 80), (66, 44, 118), (98, 68, 160), (144, 108, 212), (224, 204, 255)),
+}
+def liquid(im, m, cx, bot, w, h, pal, phase=0.0, alpha=235, bubbles=True, shine=True):
+    """m: {(x, y)} 몸 칸(그림 좌표). 물처럼: 위는 맑고 가운데는 깊고, 빛이 건너편(오른쪽 아래)에 고임 + 물결 한 줄 + 젖은 반짝임 + 떠오르는 거품"""
+    L = LIQ[pal]; line = PAL[pal][0]; top = bot - h + 1; N4 = ((1, 0), (-1, 0), (0, 1), (0, -1))
+    dist = {p: 1 for p in m if any((p[0]+a, p[1]+b) not in m for a, b in N4)}; fr = list(dist); k = 1
+    while fr:
+        nx = []
+        for p in fr:
+            for a, b in N4:
+                q = (p[0]+a, p[1]+b)
+                if q in m and q not in dist: dist[q] = k + 1; nx.append(q)
+        fr = nx; k += 1
+    for (x, y) in m:
+        d = dist[(x, y)]; u = (x - cx + .5) / (w / 2); v = (y - top + .5) / h
+        if d == 1: put(im, x, y, line + (255,)); continue
+        t = 2.0 - 1.1 * max(0, 1 - abs(v - .62) / .3) * max(0, 1 - abs(u) * .8)          # 가운데는 깊고 짙게
+        if v < .34: t += .7 * (1 - v / .34)                                               # 윗면은 맑게
+        g = u * .75 + v * .95 - 1.02                                                      # 오른쪽 아래에 고인 빛
+        if d in (2, 3) and g > 0: t += min(1.7, 1.1 + g * 1.8) - (d == 3) * .7
+        if d == 2 and g < -.55 and v < .7: t += .8                                        # 왼쪽 위 안쪽 테두리
+        wy = .40 + .035 * math.sin(u * 5.0 + phase * 6.283)                               # 몸속 물결 한 줄
+        if h > 8 and abs(v - wy) < .5 / h: t += .9
+        elif h > 8 and 0 < v - wy < 1.6 / h: t -= .35
+        f = math.floor(t); t = f + (1 if t - f > .62 or (t - f > .42 and (x + y) % 2) else 0)
+        put(im, x, y, L[max(0, min(4, t))] + (alpha,))
+    if bubbles and h > 9:
+        for i, (bx, r, sp) in enumerate(((-.42, 1, 1), (.30, 0, 2), (.52, 1, 1), (-.08, 0, 1), (-.62, 0, 2))):
+            q = (phase * sp + i * .23) % 1; x, y = int(cx + bx * w / 2), int(bot - 2 - q * h * .6)
+            ring = ((0, -1), (-1, 0), (1, 0), (0, 1)) if r else ((0, 0),)
+            if all(dist.get((x+a, y+b), 0) > 2 for a, b in ring):
+                for a, b in ring: put(im, x+a, y+b, L[4 if (a, b) != (0, -1) else 5] + (255,))
+    if shine and h > 5:                                                                   # 젖은 반짝임: 굽은 띠와 점
+        s = max(1, w // 12); px = int(cx - w * .27); py = top + max(2, h // 6)
+        band = [(0, 2), (1, 1), (2, 0), (3, 0)] if w < 24 else [(-1, 4), (-1, 3), (0, 3), (0, 2), (1, 2), (1, 1), (2, 1), (3, 0), (4, 0), (2, 2)]
+        for a, b in band + ([(-1, 5)] if w < 24 else [(-2, 7), (-2, 6)]):
+            if dist.get((px+a, py+b), 0) > 1: put(im, px+a, py+b, L[5] + (255,))
+PHASE = [0.0]
 def body(im, cx, bot, w, h, pal, hl=True):
     line, fill, li = PAL[pal]; top = bot - h + 1; m = {}
     for r in range(h):
@@ -19,13 +62,7 @@ def body(im, cx, bot, w, h, pal, hl=True):
         ww = max(4, int(round(w * k / 2)) * 2)
         if r == h - 1: ww = w - 2
         for x in range(cx - ww // 2, cx - ww // 2 + ww): m[(x, top + r)] = 1
-    for (x, y) in m:
-        edge = any((x + a, y + b) not in m for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1)))
-        c = line + (255,) if edge else fill
-        if not edge and y >= bot - max(1, h // 5): c = tuple(int(v * .8) for v in fill[:3]) + (min(255, fill[3] + 30),)   # 바닥 쪽 한 줄 짙게
-        put(im, x, y, c)
-    if hl and h >= 5:
-        for i in range(2 if w < 14 else 3): put(im, cx + 1 + i, top + 2 + i if h > 6 else top + 1 + min(i, 1), li + (255,))
+    liquid(im, m, cx, bot, w, h, pal, PHASE[0], 215 if pal != 'black' else 240, shine=hl)
     return top, m
 def put(im, x, y, c):
     if 0 <= x < im.width and 0 <= y < im.height: im.putpixel((x, y), c if len(c) > 3 else tuple(c) + (255,))
@@ -41,7 +78,7 @@ FP = {'o': H('ff6a1c'), 'y': H('ffb82c'), 'w': H('fff0a0')}
 
 def draw(name, f):
     """f번째 장. 돌려주는 그림의 크기는 SIZE[name]"""
-    W, Hh, big = SIZE[name]; w, h, up = POSE[f]
+    W, Hh, big = SIZE[name]; w, h, up = POSE[f]; PHASE[0] = f / 8
     im = Image.new('RGBA', (W, Hh), (0, 0, 0, 0)); cx = W // 2; bot = Hh - 1 - up * 2
     w = w + (2 if big == 2 else 6); h = h + (1 if big == 2 else 3) - (f >= 5) * (1 if big == 3 else 0)
     if name == 'slime_heap':

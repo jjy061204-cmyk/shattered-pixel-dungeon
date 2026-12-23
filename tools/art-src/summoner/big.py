@@ -1,6 +1,6 @@
 # 진화형 4성 1배 도트 엔진 (12-23 밤): 원작 몬스터처럼 굵은 칸으로 한 칸씩 찍는 큰 몬스터
 #  그림 = 겹(layer) 여러 장. 겹마다 재질 글자 격자를 px3로 칠하고 저마다 외곽선을 두른 뒤 포갬 → 겹친 곳도 또렷함
-#  동작은 겹을 칸 단위로 옮기기·기울이기(줄마다 한 칸씩 밀기)·돌리기로 만듦. 36장(SummonSprite.Epic 차례): 0-5 대기·6-13 걷기·14-19 공격·20-25 쓰러짐·26-35 특별
+#  동작은 겹을 칸 단위로 옮기기·기울이기(줄마다 한 칸씩 밀기)·돌리기로 만듦. 48장(SummonSprite.Epic 차례): 0-5 대기·6-13 걷기·14-19 공격·20-25 쓰러짐·26-35 특별·36-41 둘째 공격(atk2)·42-47 시전(cast)
 import math, os, re, sys
 from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -67,7 +67,9 @@ class Beast:
         s.y1 = max(p[1] for _, c in s.layers for p in c)
     def frame(s, kind, i, n, W=96, H=80, ox=30, oy=34):
         im = Image.new('RGBA', (W, H)); P = s.pose(s, kind, i, n); al = P.get('alpha', 255); sq = P.get('squash')
-        for nm, c in s.layers:
+        L = s.layers
+        if kind == 'atk2': L = [q for q in L if q[0] == 'weap']+[q for q in L if q[0] != 'weap']      # 무기 말고 다른 것으로 칠 때는 무기를 몸 뒤로
+        for nm, c in L:
             if P.get('swap', {}).get(nm): c = s.alts[P['swap'][nm]]
             if P.get('blink'): c = {p: s.blink.get(v, v) for p, v in c.items()}
             f = P.get(nm)
@@ -81,22 +83,22 @@ class Beast:
         for (x, y, col) in P.get('dots', []): im.putpixel((x+ox, y+oy), tuple(col)+(255,))
         if al < 255: im.putalpha(im.getchannel('A').point(lambda v: v*al//255))
         return im
-    def frames(s): return [s.frame(k, i, n) for k, n in (('idle', 6), ('run', 8), ('atk', 6), ('die', 6), ('spec', 10)) for i in range(n)]
+    def frames(s): return [s.frame(k, i, n) for k, n in (('idle', 6), ('run', 8), ('atk', 6), ('die', 6), ('spec', 10), ('atk2', 6), ('cast', 6)) for i in range(n)]
 def die(i): return dict(squash=(.92, .78, .62, .46, .34, .24)[i], alpha=(255, 255, 235, 205, 165, 110)[i], blink=1)
 
 def sheet(b, write=True, prev='/home/claude/work/big'):
     F = b.frames(); os.makedirs(prev, exist_ok=True)
     bx = [f.getbbox() for f in F]; I = [bx[i] for i in range(6)]; ix0, iy0, ix1, iy1 = min(q[0] for q in I), min(q[1] for q in I), max(q[2] for q in I), max(q[3] for q in I)
-    rest = [bx[i] for i in range(36) if not 20 <= i < 26]; x0, y0, x1, y1 = min(q[0] for q in rest), min(q[1] for q in rest), max(q[2] for q in rest), max(max(q[3] for q in rest), iy1)
+    rest = [bx[i] for i in range(len(F)) if not 20 <= i < 26]; x0, y0, x1, y1 = min(q[0] for q in rest), min(q[1] for q in rest), max(q[2] for q in rest), max(max(q[3] for q in rest), iy1)
     cx = (ix0+ix1)/2; hw = math.ceil(max(cx-x0, x1-cx)); X = int(math.floor(cx-hw)); w = 2*hw+(1 if (ix0+ix1) % 2 else 0); h = y1-y0
-    s = Image.new('RGBA', (w*12, h*3))
+    s = Image.new('RGBA', (w*12, h*4))
     for i, f in enumerate(F): s.paste(f.crop((X, y0, X+w, y1)), ((i % 12)*w, (i//12)*h))
     s.save(os.path.join(prev, b.name+'.png')); info = (w, h, ix1-ix0, iy1-iy0)
     if write:
         s.save(os.path.join(OUT, b.name+'.png')); jp = os.path.join(MAIN, 'java/com/shatteredpixel/shatteredpixeldungeon/sprites/SummonSprite.java'); j = open(jp).read()
         j, k = re.subn(r'("sprites/summons/%s\.png", )[^)]*\)' % b.name, r'\g<1>%d, %d, %d, %d, %s )' % (info+(b.scale,)), j); assert k == 1, b.name; open(jp, 'w').write(j)
     return s, info
-def contact(L, path, fr=(0, 3, 6, 8, 10, 14, 16, 17, 18, 21, 23, 29, 31), k=3):
+def contact(L, path, fr=(0, 3, 8, 16, 17, 23, 31, 37, 38, 39, 40, 43, 44, 45), k=3):
     S = [sheet(b, False) for b in L]; W = max(i[0] for _, i in S)*k+4; H = sum(i[1]*k+6 for _, i in S)
     im = Image.new('RGBA', (W*len(fr), H), (70, 66, 80, 255)); y = 0
     for s, (w, h, *_) in S:

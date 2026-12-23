@@ -19,15 +19,15 @@ CRYSTAL_SLIME 3 MELEE 90D8FF | REFLECT crystal 빙정 갑주/Crystal Mail | HIT.
 GLACIER_SLIME 4 MELEE A8E0FF | BLAST:Chill quake2 빙하 붕괴/Glacier Collapse | DRED pillar 만년빙/Eternal Ice | WAVE:Roots snow 얼어붙은 대지/Frozen Ground | THORN crystalplus 한기 뿜기/Cold Aura | PREY:Chill skull 겨울의 심판/Winter's Judgement
 FLAME_SLIME 2 MELEE FF7840 | HIT.Burning fistfire 불꽃 비비기/Flame Rub | RAGE angry 활활/Ablaze | SPIT:Burning drops 불똥 튀기기/Spark Spit | HASTE wind 달아오름/Heat Up | BURST skullburst 불꽃놀이/Firework
 LAVA_SLIME 3 MELEE F06028 | DR stone 암석 껍질/Rock Crust | HIT.Burning drops 용암 방울/Lava Drip | THORN aura 열기 뿜기/Heat Haze | BLAST:Burning burst 껍질 터뜨리기/Crust Burst | MEND stonehand 다시 굳기/Reharden
-VOLCANO_SLIME 4 MELEE FF5020 | BLAST:Burning quake2 대분화/Eruption | SPIT:Burning rock 화산탄/Lava Bomb | RAGE angry 끓는 분노/Boiling Rage | DRED pillar 화산암 갑주/Basalt Mail | BURST skullburst 마지막 분화/Last Eruption
+VOLCANO_SLIME 4 MID FF5020 | BLAST:Burning quake2 대분화/Eruption | SPIT:Burning rock 화산탄/Lava Bomb | RAGE angry 끓는 분노/Boiling Rage | DRED pillar 화산암 갑주/Basalt Mail | BURST skullburst 마지막 분화/Last Eruption
 SHADOW_SLIME 2 MELEE 8068B0 | HIT.Weakness darkeye 그림자 뿔/Shadow Horns | HIDE smoke 어둠에 스미기/Seep Into Dark | AMBUSH moon 어둠 속 박치기/Dark Pounce | WAVE:Blindness darkeye2 그림자 번지기/Spreading Shade | EVA smoke 흐릿한 몸/Blurred Body
 VOID_SLIME 3 MELEE A070F0 | HIT.Hex hexstar 공허의 저주/Void Hex | DRAIN orb 별빛 흡수/Starlight Drain | EXTRA swirl 촉수 휘감기/Tendril Lash | WAVE:Weakness eye 외눈의 응시/One-Eyed Stare | WARD veil 공허 장막/Void Veil
-ABYSS_SLIME 4 MELEE B050E0 | DEVOUR bigmouth 심연 삼키기/Abyssal Gulp | WAVE:Terror darkeye2 수많은 눈/Many Eyes | DRAIN teeth 끝없는 허기/Endless Hunger | CLEAVE swirl2 촉수 휩쓸기/Tentacle Sweep | EXEC mouth 심연의 끝/End of the Abyss
+ABYSS_SLIME 4 MID B050E0 | DEVOUR bigmouth 심연 삼키기/Abyssal Gulp | WAVE:Terror darkeye2 수많은 눈/Many Eyes | DRAIN teeth 끝없는 허기/Endless Hunger | CLEAVE swirl2 촉수 휩쓸기/Tentacle Sweep | EXEC mouth 심연의 끝/End of the Abyss
 GOBLIN_WARLOCK 3 RANGED 80D860 | HIT.Burning fistfire 도깨비불/Wisp Fire | HIT.Hex skull 뼈 저주/Bone Hex | RANGE staff 해골 지팡이/Skull Staff | WAVE:Weakness music 저주의 북소리/Cursed Drums | HEAL heartplus 부족의 의술/Tribal Medicine
-GOBLIN_KING 4 RANGED F0C040 | RANGE staff 왕의 홀/King's Scepter | VOLLEY burst 불덩이 세례/Fireball Barrage | WAVE:Terror shout 왕의 호통/King's Bellow | STEAL coin 세금 걷기/Tax Collection | KNOCK hammer 홀로 내려치기/Scepter Smash
+GOBLIN_KING 4 MID F0C040 | RANGE staff 왕의 홀/King's Scepter | VOLLEY burst 불덩이 세례/Fireball Barrage | WAVE:Terror shout 왕의 호통/King's Bellow | STEAL coin 세금 걷기/Tax Collection | KNOCK hammer 홀로 내려치기/Scepter Smash
 ROCK_SPIRIT 2 MELEE C09A68 | HIT.Paralysis stonehand 바위 손/Rock Hand | DR stone 단단한 바위/Solid Rock | SPIT rock 돌 던지기/Stone Throw | GUARD shieldperson 바위 막이/Boulder Guard | BLAST:Cripple quake 땅 두드리기/Ground Pound
 EARTH_SPIRIT 3 MELEE D8A050 | KNOCK bigfist 대지의 손바닥/Earthen Palm | WARD orb 호박 핵/Amber Core | WAVE:Roots quake 땅 붙잡기/Earthen Grasp | DRED stone 대지의 몸/Body of Earth | REGEN lotus 땅의 숨결/Earth's Breath
-EARTH_LORD 4 MELEE FFB840 | BLAST:Paralysis quake2 지진/Earthquake | GUARD shieldwall 산맥의 가호/Mountain's Ward | CLEAVE bigfist 두 손 휩쓸기/Twin-Hand Sweep | THORN crystal 호박 맥동/Amber Pulse | LAST pillar 무너지지 않는 땅/Unbroken Ground
+EARTH_LORD 4 MID FFB840 | BLAST:Paralysis quake2 지진/Earthquake | GUARD shieldwall 산맥의 가호/Mountain's Ward | CLEAVE bigfist 두 손 휩쓸기/Twin-Hand Sweep | THORN crystal 호박 맥동/Amber Pulse | LAST pillar 무너지지 않는 땅/Unbroken Ground
 FLOWER_FAIRY 2 SPECIAL FF90C0 | HEAL rose 꽃향기/Floral Scent | WAVE:Vertigo lotus 꽃가루/Pollen | EVA feather 꽃잎 걸음/Petal Step | GUARD aura 꽃잎 방패/Petal Shield | HIT.Roots rose 덩굴 감기/Vine Wrap
 FAIRY_PRINCESS 3 SPECIAL C0A8FF | HEAL twosparks 별빛 치유/Starlight Mend | GUARD aura 공주의 축복/Princess's Blessing | HIT.Blindness flash 별 가루/Star Dust | RANGE staff 별 지팡이/Star Wand | REGEN heartplus 맑은 마음/Pure Heart
 FAIRY_QUEEN 4 SPECIAL FF9CE0 | HEAL rose 만개/Full Bloom | GUARD aura 여왕의 가호/Queen's Ward | WAVE:Charm heartarrow 여왕의 매혹/Queen's Allure | WARD veil 무지개 날개/Iridescent Wings | DOUBLE prism 꽃별 쌍빛/Twin Flower Stars
@@ -36,12 +36,12 @@ WAR_RABBIT 3 MELEE E8C8A0 | DASH horn 뿔창 돌격/Horn Lance | DOUBLE fists �
 MOON_RABBIT 4 MELEE B8A8FF | DASH moon 달빛 도약/Moonlit Leap | DOUBLE horn 초승달 뿔/Crescent Horn | EVA moon 달그림자/Moon Shadow | HIT.Blindness flash 달빛 가루/Moon Dust | HIDE veil 밤하늘 망토/Night-Sky Cloak
 MUSH_BRAWLER 2 MELEE E87848 | HIT.Poison fist 독 주먹/Poison Punch | DOUBLE fists 원투 펀치/One-Two | COUNTER fist 받아치기/Counterpunch | HP heartplus 맷집/Toughness | WAVE:Poison smoke 포자 날리기/Spore Puff
 MUSH_KNIGHT 3 MELEE B070D8 | HIT.Poison spear 독 창/Venom Lance | TAUNT shield 방패 두드리기/Shield Bash Taunt | DR helm 갓 투구/Cap Helm | PREY:Poison target 독 찌르기/Toxic Thrust | WARD shieldwall 버섯 방패/Mushroom Shield
-MUSH_LORD 4 MELEE E078C0 | WAVE:Poison smoke 포자 폭풍/Spore Storm | REGEN lotus 균사 그물/Mycelial Web | HIT.Roots chain 균사 얽기/Mycelium Snare | THORN drops 썩음의 기운/Aura of Rot | HEAL heartplus 숲의 순환/Cycle of the Forest
+MUSH_LORD 4 MID E078C0 | WAVE:Poison smoke 포자 폭풍/Spore Storm | REGEN lotus 균사 그물/Mycelial Web | HIT.Roots chain 균사 얽기/Mycelium Snare | THORN drops 썩음의 기운/Aura of Rot | HEAL heartplus 숲의 순환/Cycle of the Forest
 LANTERN_FLY 2 RANGED FFD050 | HIT.Blindness flash 등불 번쩍/Lantern Flash | RANGE orb 불빛 모으기/Focused Light | EVA wing 가벼운 날개/Light Wings | HEAL heartplus 따스한 등불/Warm Lantern | SPIT orb 빛방울/Light Drop
 STAR_FLY 3 RANGED 90B0FF | RANGE twosparks 별빛 겨누기/Star Aim | VOLLEY twosparks 별똥별/Shooting Stars | HIT.Blindness flash 별빛 눈부심/Star Glare | WARD veil 별가루 장막/Stardust Veil | EVA wing 별길 날기/Star Path
 AURORA_FLY 4 RANGED 70F0C0 | VOLLEY prism 오로라 빛줄기/Aurora Rays | WAVE:Blindness flash 한밤의 태양/Midnight Sun | CHAIN beam 빛의 굴절/Refracted Light | GUARD aura 오로라 장막/Aurora Curtain | RANGE orb 별무리 등불/Star-Cluster Lantern
 KOBOLD_CAPTAIN 3 MELEE 6090D8 | CLEAVE spear2 미늘창 휘두르기/Halberd Swing | HIT.Bleeding barb 미늘 걸기/Barbed Hook | GUARD banner 대장의 명령/Captain's Order | FRENZY shout 돌격 신호/Signal to Charge | PREY:Bleeding bloodscent 상처 노리기/Seek the Wound
-DRAGON_KOBOLD 4 MELEE F06038 | SPIT:Burning fistfire 용의 숨결/Dragon Breath | HIT.Bleeding claw 용의 발톱/Dragon Claw | DR plate 용의 비늘/Dragon Scales | DASH wing 날개 돌격/Winged Charge | RAGE angry 끓는 용혈/Boiling Dragonblood
+DRAGON_KOBOLD 4 MID F06038 | SPIT:Burning fistfire 용의 숨결/Dragon Breath | HIT.Bleeding claw 용의 발톱/Dragon Claw | DR plate 용의 비늘/Dragon Scales | DASH wing 날개 돌격/Winged Charge | RAGE angry 끓는 용혈/Boiling Dragonblood
 SILVER_WOLF 3 MELEE C0D0F0 | HIT.Bleeding fangs 은빛 송곳니/Silver Fangs | WAVE:Terror moon 달 울음/Moon Howl | DASH claw 은빛 도약/Silver Leap | PREY:Bleeding bloodscent 우두머리의 사냥/Alpha's Hunt | HASTE wind 달밤의 질주/Moonlit Run
 FENRIR 4 MELEE 80D8FF | HIT.Bleeding fangs 신을 문 이빨/God-Biting Fangs | WAVE:Terror shout 종말의 울음/Howl of the End | EXEC teeth 삼키는 턱/Devouring Jaws | HIT.Chill snow 서리 갈기/Frost Mane | LAST chain 끊어진 사슬/Broken Chain
 IRON_TURTLE 3 MELEE A0A8C0 | REFLECT spikes 강철 가시/Steel Spikes | TAUNT shieldwall 버티고 서기/Hold the Line | DR plate 철갑 등딱지/Ironclad Shell | KNOCK ram 등딱지 밀기/Shell Shove | WARD shield 웅크리기/Withdraw
@@ -49,9 +49,9 @@ MOUNTAIN_TURTLE 4 MELEE 90B870 | GUARD pillar 산의 그늘/Mountain's Shade | T
 TREANT 3 MELEE 80B858 | HIT.Roots chain 뿌리 감기/Root Grip | REGEN lotus 햇볕 쬐기/Bask in Sunlight | TAUNT pillar 숲지기/Forest Warden | CLEAVE bigfist 가지 휘두르기/Branch Swing | HP heartplus 굵은 나이테/Thick Rings
 ELDER_TREANT 4 MELEE 70A048 | WAVE:Roots quake 뿌리의 바다/Sea of Roots | HEAL lotus 숲의 품/Forest's Embrace | DRED stone 고목의 껍질/Ancient Bark | BLAST:Roots quake2 뿌리 솟구침/Root Upheaval | GUARD shieldperson 잎사귀 그늘/Canopy Shade
 FROG_COMMANDER 3 MELEE 60C868 | DOUBLE sword 세검 연격/Rapier Flurry | DASH lance 도약 찌르기/Leaping Thrust | COUNTER shield 연잎 흘리기/Lily Parry | GUARD banner 기사단의 맹세/Knight's Oath | ACC aim 단장의 눈/Commander's Eye
-FROG_KING 4 MELEE 58D060 | EXTRA spear2 왕의 혀/King's Tongue | WAVE:Vertigo megaphone 우렁찬 개골/Mighty Croak | BLAST:Cripple wave 풍덩/Big Splash | GUARD lotus 연꽃 홀의 은총/Lotus Grace | DOUBLE twojav 재빠른 혀/Quick Tongue
+FROG_KING 4 MID 58D060 | EXTRA spear2 왕의 혀/King's Tongue | WAVE:Vertigo megaphone 우렁찬 개골/Mighty Croak | BLAST:Cripple wave 풍덩/Big Splash | GUARD lotus 연꽃 홀의 은총/Lotus Grace | DOUBLE twojav 재빠른 혀/Quick Tongue
 VENOM_COCKATRICE 3 MELEE B070D0 | HIT.Poison fangdrop 독 부리/Venom Beak | SPIT:Poison drops 독침 뱉기/Venom Spit | WAVE:Weakness eye 불길한 눈초리/Baleful Glare | EVA feather 독 깃 펼치기/Fan of Plumes | PREY:Poison target 쪼아 죽이기/Peck to Death
-BASILISK 4 MELEE C060E0 | HIT.Paralysis stone 돌 굳히기/Petrify | WAVE:Paralysis eye 바실리스크의 눈/Basilisk's Gaze | HIT.Poison fangdrop 왕뱀의 독/Serpent King's Venom | KNOCK wind 용 날개 바람/Dragon Wing Gust | EXEC skull 석화 분쇄/Shatter Stone
+BASILISK 4 MID C060E0 | HIT.Paralysis stone 돌 굳히기/Petrify | WAVE:Paralysis eye 바실리스크의 눈/Basilisk's Gaze | HIT.Poison fangdrop 왕뱀의 독/Serpent King's Venom | KNOCK wind 용 날개 바람/Dragon Wing Gust | EXEC skull 석화 분쇄/Shatter Stone
 """
 def mix(c, t, k): return tuple(int(c[i]*(1-k)+t[i]*k) for i in range(3))
 def load():

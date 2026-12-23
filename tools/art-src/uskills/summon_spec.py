@@ -157,7 +157,7 @@ SUMMONS = [
   ('SMS_CEN_LEG', 'ON_HIT', 0.26, 3, 0, 'Cripple', 'barb', 0xD0A070, '다리 노리기', 'Leg Shot'),
   ('SMS_CEN_PLAINS', 'RANGED_BONUS', 0.18, 3, 0, None, 'arrows', 0xE0C080, '초원의 활', 'Plains Bow'),
   ('SMS_CEN_STAMINA', 'STAT_HP', 0.12, 0, 0, None, 'heartplus', 0xB08050, '말의 체력', 'Horse Stamina')]),
- ('SALAMANDER', 'RANGED', [
+ ('SALAMANDER', 'MID', [
   ('SMS_SAL_SCORCH', 'ON_HIT', 0.22, 0, 0, 'Burning', 'fistfire', 0xFF7030, '그슬리기', 'Scorch'),
   ('SMS_SAL_BLAZE', 'PULSE_DAMAGE', 1, 0.6, 22, 'Burning', 'burst', 0xF05020, '불꽃 꼬리', 'Blaze Tail'),
   ('SMS_SAL_HEAT', 'RANGED_BONUS', 0.15, 2, 0, None, 'orb', 0xFFA050, '열기 모으기', 'Gather Heat'),
@@ -255,7 +255,7 @@ SUMMONS = [
   ('SMS_BAR_BASH', 'KNOCK', 0.42, 0, 7, None, 'shield', 0xA0B0D0, '방패 밀치기', 'Shield Bash'),
   ('SMS_BAR_HOLD', 'DMG_REDUCE', 0.15, 0, 0, None, 'pillar', 0xC0C8E0, '성문 지키기', 'Hold the Gate'),
   ('SMS_BAR_SPIKE', 'REFLECT', 0.18, 0, 0, None, 'spikes', 0xE0E8F0, '가시 방패', 'Spiked Shield')]),
- ('KAEL', 'MELEE', [
+ ('KAEL', 'MID', [
   ('SMS_KAEL_TWIN', 'DOUBLE', 0.2, 0.45, 0, None, 'crossswords', 0xB080F0, '쌍단검', 'Twin Daggers'),
   ('SMS_KAEL_VEIN', 'ON_HIT', 0.32, 0, 0, 'Bleeding', 'blooddrop', 0xE03050, '핏줄 긋기', 'Open Veins'),
   ('SMS_KAEL_SHADOW', 'AMBUSH', 0.36, 0, 0, None, 'smoke', 0x6050A0, '그림자 습격', 'Shadow Strike'),
@@ -289,4 +289,10 @@ SHARED = {
   ('SMK_S_VIGOR', 6, 2, 'STAT_HP', 0.15, 0, '체력 단련', 'Vigor', 'heartplus', 0x8AF08A),
   ('SMK_S_GUARD', 10, 2, 'STAT_DR', 2, 4, '단단한 몸', 'Sturdy Body', 'shield', 0xA0B0D0),
   ('SMK_S_REST', 14, 3, 'REGEN', 6, 0, '회복력', 'Resilience', 'lotus', 0x70F070)],
+ 'MID': [
+  ('SMK_X_SENSE', 1, 1, 'STAT_ACC', 3, 3, '거리 재기', 'Gauge Distance', 'crosshair', 0xFFC86A),
+  ('SMK_X_GUARD', 1, 1, 'STAT_DR', 2, 4, '단단한 몸', 'Sturdy Body', 'shield', 0x8AC8FF),
+  ('SMK_X_VIGOR', 6, 2, 'STAT_HP', 0.13, 0, '체력 단련', 'Vigor', 'heartplus', 0x8AF08A),
+  ('SMK_X_POWER', 10, 2, 'STAT_DMG', 0.09, 0, '힘 단련', 'Strength Drill', 'fist', 0xFF9A7A),
+  ('SMK_X_FLOW', 14, 3, 'STAT_EVA', 3, 3, '치고 빠지기', 'Hit and Run', 'wind', 0x9AE8C0)],
 }

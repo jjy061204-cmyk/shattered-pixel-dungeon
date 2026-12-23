@@ -60,6 +60,13 @@ public abstract class SummonMob extends Mob {
 	public int baseDR(){ return drMax; }
 	protected float spd = 1f;      //종마다 이동 속도 배율
 	private int tick = 0;
+	//전용 평타를 센 횟수 (SummonSignature, 저장하지 않음)
+	int basicHits = 0;
+
+	//중거리형: 이 칸 안이면 원거리 공격(피해 90%), 붙으면 전용 근접 공격(피해 115%)
+	public static final int MID_RANGE = 4;
+	public static final float MID_FAR = 0.9f, MID_NEAR = 1.15f;
+	public boolean mid(){ return kind == TamerPartner.Kind.MID; }
 
 	{
 		EXP = 1;
@@ -149,7 +156,7 @@ public abstract class SummonMob extends Mob {
 	@Override
 	protected boolean canAttack( Char enemy ){
 		return super.canAttack( enemy )
-				|| ranged() && new Ballistica( pos, enemy.pos, Ballistica.MAGIC_BOLT ).collisionPos == enemy.pos;
+				|| ranged() && (!mid() || Dungeon.level.distance( pos, enemy.pos ) <= MID_RANGE) && new Ballistica( pos, enemy.pos, Ballistica.MAGIC_BOLT ).collisionPos == enemy.pos;
 	}
 
 	@Override
@@ -176,6 +183,7 @@ public abstract class SummonMob extends Mob {
 			int shots = (trait == Trait.DOUBLE && Random.Int( 5 ) == 0) ? 2 : 1;
 			for (int s = 0; s < shots && enemy.isAlive(); s++){
 				int dmg = damageRoll();
+				if (mid()) dmg = Math.max( 1, Math.round( dmg * MID_FAR ) );
 				dmg = procTrait( enemy, dmg );
 				enemy.damage( dmg, new SummonBolt() );
 			}
@@ -193,8 +201,9 @@ public abstract class SummonMob extends Mob {
 	@Override
 	public int attackProc( Char enemy, int damage ){
 		damage = super.attackProc( enemy, damage );
+		if (mid() && Dungeon.level.adjacent( pos, enemy.pos )) damage = Math.round( damage * MID_NEAR );
 		damage = procTrait( enemy, damage );
-		if (trait == Trait.DOUBLE && kind == TamerPartner.Kind.MELEE && Random.Int( 4 ) == 0 && enemy.isAlive()){
+		if (trait == Trait.DOUBLE && (kind == TamerPartner.Kind.MELEE || mid()) && Random.Int( 4 ) == 0 && enemy.isAlive()){
 			//연격: 25% 한 번 더 벰 (그 피해의 50%)
 			enemy.damage( Math.max( 1, Math.round( damage * 0.5f ) ), this );
 			if (enemy.sprite != null) enemy.sprite.flash();
@@ -203,6 +212,8 @@ public abstract class SummonMob extends Mob {
 	}
 
 	protected int procTrait( Char enemy, int damage ){
+		SummonSignature sg = SummonSignature.of( this );
+		if (sg != null) damage = sg.onBasic( this, enemy, damage );
 		boolean boss = Char.hasProp( enemy, Property.BOSS ) || Char.hasProp( enemy, Property.MINIBOSS );
 		switch (trait){
 			case CHILL:   Buff.prolong( enemy, Chill.class, 2f ); break;
@@ -302,6 +313,9 @@ public abstract class SummonMob extends Mob {
 			evo.append( Messages.get( SummonMob.class, "evo_item", Messages.get( n, "name" ), tierOf( n ) ) );
 		}
 		return Messages.get( this, "desc" ) + "\n\n" + Messages.get( SummonMob.class, "trait_" + trait.name().toLowerCase() )
+				+ (mid() ? "\n" + Messages.get( SummonMob.class, "mid", MID_RANGE, Math.round( MID_FAR * 100 ), Math.round( MID_NEAR * 100 ) ) : "")
+				+ (SummonSignature.of( this ) != null ? "\n" + Messages.get( SummonMob.class, "basic", SummonSignature.of( this ).title(), SummonSignature.EVERY, SummonSignature.of( this ).desc() )
+						+ "\n" + Messages.get( SummonMob.class, "active", TamerPartner.activeOf( this ).title() ) : "")
 				+ "\n" + Messages.get( SummonMob.class, "tier", tier )
 				+ (evo.length() > 0 ? "\n" + Messages.get( SummonMob.class, "evo", evo.toString() ) : "");
 	}
@@ -714,7 +728,7 @@ public abstract class SummonMob extends Mob {
 	public static class Salamander extends SummonMob {
 		{
 			spriteClass = SummonSprite.Salamander.class;
-			setup( 3, TamerPartner.Kind.RANGED, 1.0f, 1.0f, 0, 1, 1 );
+			setup( 3, TamerPartner.Kind.MID, 1.0f, 1.0f, 0, 1, 1 );
 			trait = Trait.BURN;
 			bolt = MagicMissile.FIRE;
 			properties.add( Property.FIERY );
@@ -768,9 +782,10 @@ public abstract class SummonMob extends Mob {
 	public static class Kael extends SummonMob {
 		{
 			spriteClass = SummonSprite.Kael.class;
-			setup( 5, TamerPartner.Kind.MELEE, 0.95f, 1.15f, 0, 4, 5 );
+			setup( 5, TamerPartner.Kind.MID, 0.95f, 1.15f, 0, 4, 5 );
 			trait = Trait.BLEED;
 			spd = 1.25f;
+			bolt = MagicMissile.SHADOW;
 		}
 	}
 
@@ -852,8 +867,9 @@ public abstract class SummonMob extends Mob {
 	public static class VolcanoSlime extends SummonMob {
 		{
 			spriteClass = SummonSprite.VolcanoSlime.class;
-			setup( 4, TamerPartner.Kind.MELEE, 1.3f, 1.15f, 3, 1, -1 );
+			setup( 4, TamerPartner.Kind.MID, 1.3f, 1.15f, 3, 1, -1 );
 			trait = Trait.BURN;
+			bolt = MagicMissile.FIRE;
 		}
 	}
 
@@ -876,8 +892,9 @@ public abstract class SummonMob extends Mob {
 	public static class AbyssSlime extends SummonMob {
 		{
 			spriteClass = SummonSprite.AbyssSlime.class;
-			setup( 4, TamerPartner.Kind.MELEE, 1.2f, 1.15f, 2, 2, 0 );
+			setup( 4, TamerPartner.Kind.MID, 1.2f, 1.15f, 2, 2, 0 );
 			trait = Trait.WEAKEN;
+			bolt = MagicMissile.SHADOW;
 		}
 	}
 
@@ -893,7 +910,7 @@ public abstract class SummonMob extends Mob {
 	public static class GoblinKing extends SummonMob {
 		{
 			spriteClass = SummonSprite.GoblinKing.class;
-			setup( 4, TamerPartner.Kind.RANGED, 1.15f, 1.1f, 2, 2, 0 );
+			setup( 4, TamerPartner.Kind.MID, 1.15f, 1.1f, 2, 2, 0 );
 			trait = Trait.BURN;
 			bolt = MagicMissile.FIRE;
 		}
@@ -922,10 +939,11 @@ public abstract class SummonMob extends Mob {
 	public static class EarthLord extends SummonMob {
 		{
 			spriteClass = SummonSprite.EarthLord.class;
-			setup( 4, TamerPartner.Kind.MELEE, 1.35f, 1.1f, 5, 1, -1 );
+			setup( 4, TamerPartner.Kind.MID, 1.35f, 1.1f, 5, 1, -1 );
 			trait = Trait.STUN;
 			flying = true;
 			properties.add( Property.INORGANIC );
+			bolt = MagicMissile.EARTH;
 		}
 	}
 
@@ -1005,8 +1023,9 @@ public abstract class SummonMob extends Mob {
 	public static class MushLord extends SummonMob {
 		{
 			spriteClass = SummonSprite.MushLord.class;
-			setup( 4, TamerPartner.Kind.MELEE, 1.3f, 1.05f, 2, 2, 0 );
+			setup( 4, TamerPartner.Kind.MID, 1.3f, 1.05f, 2, 2, 0 );
 			trait = Trait.POISON;
+			bolt = MagicMissile.POISON;
 		}
 	}
 
@@ -1051,8 +1070,9 @@ public abstract class SummonMob extends Mob {
 	public static class DragonKobold extends SummonMob {
 		{
 			spriteClass = SummonSprite.DragonKobold.class;
-			setup( 4, TamerPartner.Kind.MELEE, 1.2f, 1.15f, 2, 2, 1 );
+			setup( 4, TamerPartner.Kind.MID, 1.2f, 1.15f, 2, 2, 1 );
 			trait = Trait.BLEED;
+			bolt = MagicMissile.FIRE;
 		}
 	}
 
@@ -1120,8 +1140,9 @@ public abstract class SummonMob extends Mob {
 	public static class FrogKing extends SummonMob {
 		{
 			spriteClass = SummonSprite.FrogKing.class;
-			setup( 4, TamerPartner.Kind.MELEE, 1.25f, 1.1f, 2, 2, 1 );
+			setup( 4, TamerPartner.Kind.MID, 1.25f, 1.1f, 2, 2, 1 );
 			trait = Trait.DOUBLE;
+			bolt = MagicMissile.FORCE;
 		}
 	}
 
@@ -1136,9 +1157,10 @@ public abstract class SummonMob extends Mob {
 	public static class Basilisk extends SummonMob {
 		{
 			spriteClass = SummonSprite.Basilisk.class;
-			setup( 4, TamerPartner.Kind.MELEE, 1.15f, 1.15f, 2, 2, 1 );
+			setup( 4, TamerPartner.Kind.MID, 1.15f, 1.15f, 2, 2, 1 );
 			trait = Trait.STUN;
 			spd = 1.25f;
+			bolt = MagicMissile.POISON;
 		}
 	}
 }

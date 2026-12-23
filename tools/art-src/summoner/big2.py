@@ -1,6 +1,6 @@
 # 진화형 4성 1배 도트 2: 고블린 왕·버섯 군주·용혈 코볼트·개구리 왕
 from big import *
-def biped(L, hand, cape=None, wing=None, waist=20, fl='', soft=(), rest=0):
+def biped(L, hand, cape=None, wing=None, waist=20, fl='', soft=(), rest=0, atk2='bite'):
     # 두 발 공용 자세: 무기 겹 'weap'은 손(hand)을 축으로 돌림. fl: 불꽃 글자(장마다 흔들림)
     def pose(b, kind, i, n):
         P = {}; a = rest; wx = wy = 0; h = 0; cs = 0
@@ -11,12 +11,27 @@ def biped(L, hand, cape=None, wing=None, waist=20, fl='', soft=(), rest=0):
             a = rest+(-14, -34, 34, 72, 66, 24)[i]; dx = (-1, -2, 1, 2, 2, 1)[i]; k = (-.05, -.09, .06, .10, .08, .02)[i]; cs = (0, -1, 3, 4, 3, 1)[i]; h = (0, -1, 0, 1, 1, 0)[i]
             P['all'] = lambda c: move(shearx(c, k, b.y1-6), dx, 0); wx = (0, -1, 1, 1, 1, 0)[i]
             if 'open' in b.alts and i in (2, 3, 4): P['swap'] = {'head': 'open'}
+        elif kind == 'atk2':
+            # 둘째 공격: bite 머리를 내밀어 물기·박치기 / cap 갓으로 들이받기 / jump 뛰어올라 배로 깔아뭉개기. 무기는 뒤로 젖혀 둠
+            a = rest+(4, 10, 24, 34, 22, 8)[i]; k = (-.07, -.14, .10, .20, .14, .04)[i]; dx = (-1, -3, 3, 7, 5, 1)[i]; by = 0; cs = (0, -1, 3, 5, 3, 1)[i]
+            if atk2 == 'jump': by = (1, -3, -9, -6, 0, 0)[i]; k = (0, -.04, .04, .08, .03, 0)[i]; dx = (0, 0, 2, 5, 5, 2)[i]
+            P['all'] = lambda c: move(shearx(c, k, b.y1-6), dx, by)
+            if atk2 == 'jump' and i in (0, 4): P['squash'] = .86
+            if 'open' in b.alts and i in (1, 2, 3): P['swap'] = {'head': 'open'}
+        elif kind == 'cast':
+            # 시전: 무기를 치켜들었다가 앞으로 내밈
+            a = rest+(4, 9, 11, 18, 14, 5)[i]; wy = (-1, -4, -6, -2, -1, 0)[i]; h = (0, -1, -1, 0, 0, 0)[i]; k = (-.02, -.05, -.05, .05, .03, 0)[i]; cs = (0, 1, 2, 3, 2, 1)[i]
+            P['all'] = lambda c: shearx(c, k, b.y1-6)
+            if 'open' in b.alts and i in (2, 3, 4): P['swap'] = {'head': 'open'}
         elif kind == 'die': return die(i)
         else:
             h = (0, -1, -1, -1, -1, -1, -1, -1, -1, 0)[i]; wy = (0, -1, -2, -3, -3, -3, -3, -2, -1, 0)[i]; cs = (0, 1, 1, 2, 1, 2, 1, 2, 1, 0)[i]
             if 'open' in b.alts and 3 <= i <= 6: P['swap'] = {'head': 'open'}
         if kind in ('idle', 'spec', 'atk') and 'body' not in P and h: P['body'] = lambda c: px3.bob(c, waist) if h < 0 else c
         P['head'] = lambda c: move(c, 0, h)
+        if kind == 'atk2' and atk2 != 'jump':
+            hx, hy, hr = (-1, -3, 3, 6, 4, 1)[i], (0, -2, 1, 3, 2, 0)[i], (-3, -6, 14, 30, 20, 6)[i] if atk2 == 'cap' else 0
+            P['head'] = lambda c: move(rot(c, hr, 16, 12) if hr else c, hx, hy)
         for s in soft: P[s] = lambda c: move(c, 0, h)
         if cape: P[cape] = lambda c: shearx(move(c, 0, 0), -cs*.05, min(y for _, y in c)+3, up=False)
         if wing: P[wing] = lambda c: sheary(move(c, 0, h), (0, .04, .08, .08, .04, 0, -.06, -.1, 0, 0)[i % 10] if kind != 'run' else .1*sn(i/4), max(x for x, _ in c)-4)
@@ -151,7 +166,7 @@ ML_W = ["...TT......", "..TTTT..w..", "w.TxTTT.ww.", "ww.TTTT..ww", ".w..TT...w.
 MUSH = Beast('mush_lord', [('body', ML_BODY, 4, 16), ('face', ML_FACE, 8, 9), ('head', ML_CAP, 0, -7), ('weap', ML_W, 25, 7), ('hand', ["sss", "sss"], 28, 23)],
     {'C': ((190, 66, 150), 'shine'), 'O': ((250, 222, 226),), 'g': ((206, 180, 176),), 'G': ((168, 140, 144),), 'S': ((244, 226, 204),), 's': ((244, 226, 204),), 'b': ((232, 232, 242), 'fur light'), 'n': ((232, 200, 176),), 'R': ((70, 90, 166), 'cloth'), 'r': ((88, 110, 190), 'cloth'), 'P': ((150, 52, 124),), 'f': ((196, 170, 150),), 'w': ((134, 92, 58),), 'T': ((70, 214, 184), 'shine'), 'y': ((206, 146, 48),)},
     {'e': (40, 170, 150), 'K': (74, 48, 66), 'o': (90, 236, 200), 'x': (236, 255, 248)},
-    biped([(9, 14, 31, 0), (21, 27, 31, .5)], (29, 24), waist=24, soft=('face', 'hand')), blink={'e': 'K'}, glow='')
+    biped([(9, 14, 31, 0), (21, 27, 31, .5)], (29, 24), waist=24, soft=('face', 'hand'), atk2='cap'), blink={'e': 'K'}, glow='')
 
 # ── 용혈 코볼트
 DK_WING = dragonwing(24, 24, (20, 20), (14, 3), [(0, 6), (1, 15), (8, 21)])
@@ -264,7 +279,7 @@ FK_W = ["...P.P.P...", "..PPPPPPP..", ".PPPPPPPPP.", ".PPpPPPpPP.", "PPPpPPPpPPP
 FROG = Beast('frog_king', [('cape', FK_CAPE, -3, 15), ('body', FK_BODY, 2, 14), ('collar', FK_COLLAR, 3, 11), ('head', FK_HEAD, -1, -4), ('weap', FK_W, 25, 0), ('hand', ["GGGGG.", "GGGGGG", "..GGGG"], 25, 17)],
     {'G': ((88, 176, 78),), 'E': ((104, 194, 88),), 'a': ((78, 160, 72),), 'b': ((240, 228, 158),), 'C': ((112, 60, 172), 'cloth'), 'f': ((228, 228, 242), 'fur light'), 'P': ((246, 130, 176), 'shine'), 'l': ((78, 156, 74),), 'y': ((206, 146, 48),)},
     {'w': (255, 214, 92), 'K': (34, 40, 28), 'k': (60, 50, 62), 'o': (226, 52, 72), 'p': (246, 150, 150), 'm': (120, 30, 48), 'Q': (255, 236, 130)},
-    biped([(2, 10, 25, 0), (15, 24, 25, .5)], (29, 18), cape='cape', waist=24, soft=('collar', 'hand')), blink={'w': 'E', 'K': 'K'}, alt={'open': (FK_OPEN, -1, -4)})
+    biped([(2, 10, 25, 0), (15, 24, 25, .5)], (29, 18), cape='cape', waist=24, soft=('collar', 'hand'), atk2='jump'), blink={'w': 'E', 'K': 'K'}, alt={'open': (FK_OPEN, -1, -4)})
 def fr_pose(f):
     def pose(b, kind, i, n):
         P = f(b, kind, i, n)

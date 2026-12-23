@@ -86,7 +86,7 @@ public class WndTamer extends Window {
 	}
 
 	static int kindColor( TamerPartner.Kind k ){
-		return k == TamerPartner.Kind.MELEE ? 0xFF9A7A : k == TamerPartner.Kind.RANGED ? 0xFFD27A : 0xC8A0FF;
+		return k == TamerPartner.Kind.MELEE ? 0xFF9A7A : k == TamerPartner.Kind.RANGED ? 0xFFD27A : k == TamerPartner.Kind.MID ? 0x9AE8C0 : 0xC8A0FF;
 	}
 
 	static void showSkill( TamerPartner.Skill s, TamerPartner.Bond b, Mob m ){

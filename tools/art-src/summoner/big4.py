@@ -1,6 +1,7 @@
 # 진화형 4성 1배 도트 4: 슬라임 대왕·빙하·화산·심연 — 원작 슬라임 짜임(짙은 외곽선 한 줄 + 반투명 몸 + 비스듬한 빛)을 크게, 얹는 것은 px3 손도트
 from big import *
-from slimes2 import PAL, put
+import slimes2
+from slimes2 import PAL, put, liquid
 def dome(w, h):
     m = {}
     for r in range(h):
@@ -12,10 +13,11 @@ def dome(w, h):
 class Slime(Beast):
     scale = '1f'
     """spec: 몸 (너비, 높이), 몸속 inner(그림 겹 격자), 위 top(격자, 중심 x, 몸 꼭대기에서 아래로 겹치는 칸), face(격자, 꼭대기에서 떨어진 칸)"""
-    def __init__(s, name, pal, W, H, mat, fix, back=None, top=None, inner=(), face=None, shell=None, blink=None, open_=None, deco=None, glow='q', lift=1):
+    def __init__(s, name, pal, W, H, mat, fix, back=None, top=None, inner=(), face=None, shell=None, blink=None, open_=None, deco=None, glow='q', lift=1, skin=None, puddle=None, flat=False):
+        s.skin, s.puddle, s.flat = skin, puddle, flat
         m = dict(px3.LIB); m.update(mat); f = dict(px3.FIX); f.update(fix)
         for k in fix: m.pop(k, None)
-        s.name, s.pal, s.w, s.h, s.back, s.top, s.inner, s.face, s.shell, s.blink, s.open, s.deco = name, PAL[pal], W, H, back, top, inner, face, shell, blink or {}, open_, deco
+        s.name, s.pn, s.pal, s.w, s.h, s.back, s.top, s.inner, s.face, s.shell, s.blink, s.open, s.deco = name, pal, PAL[pal], W, H, back, top, inner, face, shell, blink or {}, open_, deco
         s.spec = dict(mat=m, fix=f, glow=glow)
     def lay(s, im, grid, x, y, sub=None, rel=None):
         c = parse(grid, x, y)
@@ -25,20 +27,23 @@ class Slime(Beast):
         # 원작 동작: 숨쉬기, 통통 뛰기, 뛰어올라 덮치기, 납작해지며 쓰러짐
         dw, dh, up, lean = {'idle': ((0, 0, 0), (0, 0, 0), (0, 1, 0), (0, 1, 0), (0, 1, 0), (0, 0, 0)), 'run': ((0, 0, 0), (2, -2, 0), (-2, 2, 0), (-4, 3, 3), (-4, 3, 5), (-2, 2, 3), (2, -2, 0), (0, 0, 0)),
             'atk': ((2, -2, 0), (-2, 2, 2), (-4, 3, 7), (4, -4, 0), (2, -2, 0), (0, 0, 0)), 'die': ((2, -3, 0), (4, -6, 0), (4, -9, 0), (6, -11, 0), (6, -13, 0), (6, -14, 0)),
-            'spec': ((0, 0, 0), (2, -1, 0), (2, -2, 0), (0, 1, 0), (-2, 2, 0), (0, 0, 0), (2, -1, 0), (0, 1, 0), (-2, 1, 0), (0, 0, 0))}[kind][i]+((-1, -2, 2, 4, 2, 0)[i] if kind == 'atk' else 0,)
+            'atk2': ((3, -3, 0), (4, -5, 0), (6, -4, 0), (10, -6, 0), (6, -3, 0), (2, -1, 0)), 'cast': ((2, -2, 0), (-2, 3, 0), (-4, 5, 0), (4, -4, 0), (2, -2, 0), (0, 0, 0)),
+            'spec': ((0, 0, 0), (2, -1, 0), (2, -2, 0), (0, 1, 0), (-2, 2, 0), (0, 0, 0), (2, -1, 0), (0, 1, 0), (-2, 1, 0), (0, 0, 0))}[kind][i]+({'atk': (-1, -2, 2, 4, 2, 0), 'atk2': (-1, -3, 5, 9, 5, 1), 'cast': (0, -1, -1, 2, 1, 0)}[kind][i] if kind in ('atk', 'atk2', 'cast') else 0,)
         w, h = s.w+dw, max(4, s.h+dh); im = Image.new('RGBA', (Wd, Hd)); cx, bot = 48+lean, 74-up*1; m = dome(w, h); top = bot-h+1; al = (255, 255, 235, 200, 150, 100)[i] if kind == 'die' else 255
         k = i/n; sink = 0 if kind != 'die' else (0, 1, 2, 3, 4, 5)[i]
-        if s.back: s.lay(im, *s.back(s, cx, top+sink, kind, i, k))
-        line, fill, li = s.pal
-        body = Image.new('RGBA', im.size)
-        for (x, r) in m:
-            X, Y = cx+x, bot+r; e = any((x+a, r+b) not in m for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1))); v = (r+h)/h
-            if e: put(body, X, Y, line+(255,)); continue
-            c = fill[:3]; q = 1.0 if v < .5 else .88 if v < .78 else .74
-            if (x+r) % 2 and (abs(v-.5) < .04 or abs(v-.78) < .04): q -= .07
-            if not any((x+a, r+b) not in m for a, b in ((0, -2), (-1, -1), (-2, 0))) or v > .6: pass
-            else: c = tuple(R(a*.6+b*.4) for a, b in zip(fill[:3], li))      # 왼쪽 위 안쪽 테두리 빛
-            put(body, X, Y, tuple(R(z*q) for z in c)+(min(255, fill[3]+45),))
+        if s.back:
+            bk = s.back(s, cx, top+sink, kind, i, k)
+            for b0 in (bk if isinstance(bk, list) else [bk]): s.lay(im, *b0)
+        li = s.pal[2]; body = Image.new('RGBA', im.size); ph = {'idle': i/6, 'run': i/8, 'spec': i/5}.get(kind, i/6)
+        cells = {(cx+x, bot+r): 1 for x, r in m}
+        if s.skin: s.skin(s, body, cells, cx, bot, w, h, kind, i, ph)
+        else: liquid(body, cells, cx, bot, w, h, s.pn, ph, 240)
+        if kind != 'die' or i < 4:                              # 바닥에 번진 웅덩이와 튄 방울
+            pc = (slimes2.LIQ[s.pn][1], slimes2.LIQ[s.pn][3], s.pal[0]) if not s.skin else s.puddle
+            for q in range(-w//2-1, w//2+1):
+                if up == 0 and im.getpixel((cx+q, bot))[3] == 0 and (abs(q) > w//2-4): put(im, cx+q, bot, (pc[0] if (q*3) % 7 else pc[1])+(235,))
+            if kind in ('run', 'atk', 'atk2') and up > 0:
+                for q, (a, c) in enumerate(((-w//2, 1), (w//2-1, 2), (-w//4, 3), (w//4, 2))): put(im, cx+a+(q % 2), bot+c+min(3, up//2), pc[1]+(255,)); put(im, cx+a+(q % 2), bot+c+1+min(3, up//2), pc[0]+(255,))
         im.alpha_composite(body)
         jig = R(1.2*sn(k*(1 if kind == 'idle' else 2)))
         for g, x, y, a in s.inner:                               # 몸속: 몸빛과 섞어 잠긴 듯이
@@ -49,18 +54,22 @@ class Slime(Beast):
                 if all((xx+p, r+q) in m for p, q in ((1, 0), (-1, 0), (0, 1), (0, -1))): msk.putpixel((cx+xx, bot+r), 255)
             im.paste(Image.alpha_composite(im, l), (0, 0), msk)
         if s.shell: s.lay(im, *s.shell(s, cx, top, bot, w, h, kind, i))
-        if li and not s.shell:
-            for a, b in ((-w//4-1, 3), (-w//4, 2), (-w//4+1, 2), (-w//4-2, 4), (-w//4-3, 6)): 
-                if h > 10: put(im, cx+a, top+b, li+(255,))
         shut = kind == 'die' or (kind == 'idle' and i == 5)
         if s.face and h > 7:
-            g, dy = (s.open or s.face) if (kind == 'atk' and i in (2, 3)) or (kind == 'spec' and 3 <= i <= 6) else s.face
-            s.lay(im, g, cx-len(g[0])//2, top+max(1, dy+dh//2-(2 if kind == 'die' else 0)), s.blink if shut else None)
+            if kind == 'die' and s.flat: s_face = (['KK......KK', '.KKKKKKKK.'], 6)
+            g, dy = s_face if kind == 'die' and s.flat else (s.open or s.face) if (kind == 'atk' and i in (2, 3)) or (kind == 'atk2' and i in (1, 2, 3)) or (kind == 'cast' and i in (2, 3, 4)) or (kind == 'spec' and 3 <= i <= 6) else s.face
+            fy = top+max(1, dy+dh//2-(2 if kind == 'die' else 0))
+            if s.flat:                                          # 외곽선 없이 그대로 (작은 이목구비가 뭉치지 않게)
+                for j, r in enumerate(g):
+                    for q, ch in enumerate(r):
+                        v = s.blink.get(ch, ch) if shut else ch
+                        if ch not in '. ' and (cx-len(r)//2+q, fy+j) in cells: put(im, cx-len(r)//2+q, fy+j, tuple(s.spec['fix'][v][:3])+(255,))
+            else: s.lay(im, g, cx-len(g[0])//2, fy, s.blink if shut else None)
         if s.top: g, dy = s.top; s.lay(im, g, cx-len(g[0])//2, top-len(g)+dy+sink)
         if s.deco: s.deco(s, im, cx, top, bot, kind, i)
         if al < 255: im.putalpha(im.getchannel('A').point(lambda v: v*al//255))
         return im
-    def frames(s): return [s.frame(k, i, n) for k, n in (('idle', 6), ('run', 8), ('atk', 6), ('die', 6), ('spec', 10)) for i in range(n)]
+    def frames(s): return [s.frame(k, i, n) for k, n in (('idle', 6), ('run', 8), ('atk', 6), ('die', 6), ('spec', 10), ('atk2', 6), ('cast', 6)) for i in range(n)]
 
 KING = Slime('slime_king', 'green', 32, 19, {'R': ((196, 44, 60), 'cloth'), 'f': ((228, 230, 242), 'fur light'), 'y': ((206, 146, 48),), 'S': ((224, 220, 196),)}, {'o': (90, 170, 255), 'r': (240, 70, 90), 'K': (10, 34, 16), 'x': (255, 255, 255), 'k': (60, 60, 50)},
     top=([
@@ -83,42 +92,89 @@ def snowcap(s, cx, top, bot, w, h, kind, i):
     return [''.join(g.get((x, y), '.') for x in range(min(xs), max(xs)+1)) for y in range(min(ys), max(ys)+1)], min(xs), min(ys)
 GLAC = Slime('slime_glacier', 'blue', 32, 19, ICEM, {'e': (170, 246, 255), 'K': (8, 30, 72), 'x': (255, 255, 255)}, back=crystals, shell=snowcap, inner=((["x.x.x", ".xxx.", "xxxxx", ".xxx.", "x.x.x"], -13, 8, .85), (["x.x", ".x.", "x.x"], 10, 5, .85), (["x.x", ".x.", "x.x"], -1, 4, .85)),
     face=(["KKK......KKK", "KeeK....KeeK", ".KKK....KKK."], 9), blink={'e': 'J'})
-def volc_shell(s, cx, top, bot, w, h, kind, i):
-    # 바위 산: 분화구에서 흘러내리는 용암. 납작해지면 같이 낮아짐
-    H = max(5, h+6); g = {}
-    for r in range(H-3):
-        v = r/(H-3); hw = 5+(w/2-5)*(v**1.25); edge = (0, 1, 2, 1, 0, 2, 3, 1)
-        for x in range(-int(hw), int(hw)+1):
-            if r > H-3-4+edge[(x+40) % 8]*1.2: continue
-            g[(cx+x, bot-H+1+r)] = 'S' if (x*7+r*3) % 23 else 's'
-    lv = [(-3, 0), (-3, 1), (-4, 2), (-4, 3), (-5, 4), (-4, 5), (-4, 6), (-5, 7), (-6, 8), (-6, 9), (-6, 10), (-7, 11), (1, 0), (1, 1), (0, 2), (1, 3), (1, 4), (1, 5), (4, 0), (4, 1), (5, 2), (6, 3), (6, 4), (7, 5), (8, 6), (8, 7), (8, 8), (9, 9), (10, 10), (10, 11), (10, 12)]
-    for x, r in lv:
-        for d in (0, 1):
-            p = (cx+x+d, bot-H+1+r)
-            if p in g: g[p] = 'q' if (r+i) % 4 else 'Q'
-    for x in range(-4, 5): g[(cx+x, bot-H+1)] = 'Q' if abs(x) < 3 else 'q'
-    xs = [p[0] for p in g]; ys = [p[1] for p in g]
-    return [''.join(g.get((x, y), '.') for x in range(min(xs), max(xs)+1)) for y in range(min(ys), max(ys)+1)], min(xs), min(ys)
-FL = [["....q....", "..q.qq...", "..qqqq.q.", ".qqQQqqq.", ".qQQQQqq.", "qqQxxQQq."], ["...q.....", "...qq..q.", ".q.qqq.q.", ".qqQQqqq.", ".qQQQQQq.", ".qQxxQQqq"], [".....q...", ".q..qq...", ".qq.qqq..", ".qqqQQqq.", ".qQQQQqq.", "qqQQxxQq."]]
+# ── 화산 슬라임 2판: 녹은 용암 몸(가운데가 하얗게 달아오름) + 떠다니는 검은 암석 판 + 흑요석 뿔 + 타오르는 불꽃 갈기
+MAG = [(92, 10, 14), (150, 22, 14), (206, 46, 14), (246, 92, 22), (255, 150, 40), (255, 206, 88), (255, 244, 190)]
+def magma(s, im, m, cx, bot, w, h, kind, i, ph):
+    N4 = ((1, 0), (-1, 0), (0, 1), (0, -1)); top = bot-h+1
+    for (x, y) in m:
+        if any((x+a, y+b) not in m for a, b in N4): put(im, x, y, (70, 10, 16, 255)); continue
+        u, v = (x-cx+.5)/(w/2), (y-top+.5)/h; r = math.hypot(u*.95, (v-.66)*1.5)
+        t = 5.6-r*4.9+.75*math.sin(u*6+v*7+ph*6.283)*math.cos(v*9-u*4)                          # 뜨거운 속에서 바깥으로, 흐르는 물결
+        if any((x+a*2, y+b*2) not in m for a, b in N4): t = min(t, 1.6)
+        f = math.floor(t); t = f+(1 if t-f > .6 or (t-f > .4 and (x+y) % 2) else 0); put(im, x, y, MAG[max(0, min(6, t))]+(255,))
+    # 떠다니는 암석 판: 조각마다 윗빛·바탕·그늘, 둘레는 달아오름
+    if h > 8:
+        for a, b, g in ((-.62, .40, ["..aab.", ".aabbc", "abbbcc", ".bccc."]), (.60, .36, [".aab..", "aabbc.", "abbbcc", ".bccc.", "..cc.."]), (-.80, .74, [".aab", "abbc", ".cc."]), (.84, .72, ["aab.", "abbc", ".ccc"]), (-.30, .90, ["aabbb", ".bccc"]), (.36, .90, [".aabb", "bbccc"])):
+            X, Y = R(cx+a*w/2-2), R(top+b*h-1+.8*math.sin((ph+a)*6.283))
+            for j, row in enumerate(g):
+                for k, ch in enumerate(row):
+                    if ch != '.' and (X+k, Y+j) in m:
+                        put(im, X+k, Y+j, {'a': (140, 104, 98), 'b': (84, 58, 62), 'c': (46, 30, 40)}[ch]+(255,))
+def mane(s, cx, top, kind, i, k):
+    """불꽃 갈기: 혀 여덟이 저마다 흔들리며 솟음 (바깥 주황 → 안쪽 노랑 → 흰빛)"""
+    c = {}; hot = kind in ('spec', 'cast', 'atk2', 'atk') and 1 <= i <= 6; ph = i*(1/6 if kind != 'run' else 1/8)
+    for q, (bx, L, r0) in enumerate(((-12, 9, 2.6), (-8.5, 14, 3.2), (-4.5, 12, 3.2), (0, 18, 4.0), (4.5, 13, 3.2), (8.5, 15, 3.2), (12, 9, 2.6))):
+        L = L*(1+.16*math.sin((ph*2+q*.37)*6.283))+(4 if hot else 0)
+        for st in range(33):
+            t = st/32; x = bx*(1+.18*t)+1.7*math.sin(t*4.4+(ph+q*.29)*6.283)*t; y = 5-L*t; r = r0*(1-t)**.75
+            for a in range(-5, 6):
+                for b in range(-2, 3):
+                    d = math.hypot(a, b*1.2)
+                    if d <= r+.25:
+                        v = 'x' if d < r*.30 and t < .35 else 'Q' if d < r*.62 and t < .72 else 'q'; p = (R(cx+x+a), R(top+y+b))
+                        if 'qQx'.index(v) >= 'qQx'.index(c.get(p, 'q')): c[p] = v
+    xs = [p[0] for p in c]; ys = [p[1] for p in c]
+    return [''.join(c.get((x, y), '.') for x in range(min(xs), max(xs)+1)) for y in range(min(ys), max(ys)+1)], min(xs), min(ys)
+CROWN = ["S......................S", "SS....................SS", "SSs..................sSS", ".SSs................sSS.", ".SSSs....s..ss..s..sSSS.", "..SSSSssSSssSSssSSSSSS..", "....SSSS..SSSS..SSSS...."]
 def volc_deco(s, im, cx, top, bot, kind, i):
-    H = im.height; t = min(y for y in range(H) for x in range(cx-3, cx+4) if im.getpixel((x, y))[3])
-    f = FL[i % 3]; big = kind in ('spec', 'atk') and 2 <= i <= 6
-    if kind == 'die' and i > 1: return
-    # 연기 → 불꽃 → 불티
-    sm = [["..kk..", ".kkkk.", "kkkkk.", ".kkkkk"], [".kk...", "kkkkk.", ".kkkkk", "..kkk."]][i % 2]; s.lay(im, sm, cx-6+i % 2, t-11-(2 if big else 0)); s.lay(im, sm, cx+1-i % 2, t-9-(2 if big else 0))
-    s.lay(im, f, cx-4, t-5)
-    if big: s.lay(im, f, cx-4, t-8)
-    for a, b in ((-8, 3), (7, 5), (-5, 9), (9, 1), (3, 12)): put(im, cx+a, t-b-(i*2 % 5)-(3 if big else 0), (255, 196, 80, 255))
-VOLC = Slime('slime_volcano', 'red', 32, 18, {'S': ((116, 88, 82), 'stone'), 's': ((80, 58, 60),), 'k': ((120, 112, 124),)}, {'q': (255, 116, 32), 'Q': (255, 206, 84), 'x': (255, 250, 214), 'e': (255, 214, 90), 'K': (40, 18, 22)}, shell=volc_shell, inner=(),
-    face=(["KKK......KKK", "KeeKK..KKeeK", ".KeeK..KeeK.", "..KKK..KKK.."], 6), blink={'e': 's'}, deco=volc_deco, glow='qQx')
-def tent(spec, cx, top, kind, i, k):
-    a = [["pp................................pp", "pTp..............................pTp", ".TT..............................TT.", ".TTT............................TTT.", "..TT............................TT..", "..TTT..........................TTT..", "...TPT........................TPT...", "...TTTT......................TTTT...", "....TPTT....................TTPT....", "....TTTTT..................TTTTT....", ".....TTPTT................TTPTT.....", "......TTTTT..............TTTTT......", ".......TTTTT............TTTTT......."],
-         [".pp..............................pp.", "pTT..............................TTp", "pTT..............................TTp", ".TT..............................TT.", ".TTT............................TTT.", "..TTT..........................TTT..", "..TPT..........................TPT..", "...TTTT......................TTTT...", "....TPTT....................TTPT....", "....TTTTT..................TTTTT....", ".....TTPTT................TTPTT.....", "......TTTTT..............TTTTT......", ".......TTTTT............TTTTT......."]][(i//2) % 2]
-    return a, cx-18, top-7
-AB_FACE = ["......rr....KKKK....rr......", ".....rRxr..KpppxK..rRxr.....", ".rr..rRRr.KpppKKpK.rRRr..rr.", ".rx...rr..KpppKKpK..rr...rx.", "...........KppppK...........", "............KKKK............", "...KKKKKKKKKKKKKKKKKKKKKK...", "...KtKtttKttKttKttKtttKtK...", "...KKqqtqqqtqqqqtqqqtqqKK...", "....KqtqqttqqttqqttqqtqK....", ".....KKKtttKttttKtttKKK.....", "........KKKKKKKKKKKK........"]
-AB_OPEN = AB_FACE[:6]+["..KKKKKKKKKKKKKKKKKKKKKKKK..", "..KtKtttKttKttKttKttKtttKtK.", "..KqqqtqqqtqqqqqtqqqtqqqqqK.", "..KqqqqQQQQQQQQQQQQQqqqqqK..", "...KqqqqQQQQQQQQQQQqqqqqK...", "...KqtqqqtqqqtqqqtqqqtqqK...", "....KKtttKtttKtttKtttKKK....", "......KKKKKKKKKKKKKKKK......"]
-ABYS = Slime('slime_abyss', 'black', 34, 21, {'T': ((92, 70, 140), 'shine'), 'P': ((206, 110, 236),), 't': ((236, 232, 224),)}, {'p': (190, 90, 246), 'x': (255, 240, 255), 'K': (12, 6, 22), 'r': (150, 20, 60), 'R': (250, 84, 110), 'q': (110, 34, 160), 'Q': (214, 120, 255)}, back=tent,
-    face=(AB_FACE, 4), open_=(AB_OPEN, 3), blink={'p': 'T', 'x': 'T', 'R': 'r'}, glow='')
+    if kind == 'die' and i > 2: return
+    for q in range(6): put(im, cx+(-13, 12, -9, 9, -5, 15)[q]+((i+q) % 3-1), top-4-((i*3+q*5) % 13), ((255, 196, 80), (255, 130, 40), (255, 240, 180))[q % 3]+(255,))
+VOLC = Slime('slime_volcano', 'red', 32, 20, {'S': ((92, 70, 80), 'shine'), 's': ((62, 44, 56),)}, {'q': (255, 110, 30), 'Q': (255, 196, 70), 'x': (255, 250, 214), 'e': (255, 252, 220), 'K': (48, 10, 18), 'm': (255, 224, 120)}, back=mane, top=(CROWN, 4),
+    face=(["KK..........KK", ".KKK......KKK.", ".KeeK....KeeK.", "..KeK....KeK..", "..............", "..K........K..", "..KKmKKKKmKK..", "...KKKmmKKK..."], 7),
+    open_=(["KK..........KK", ".KKK......KKK.", ".KeeK....KeeK.", "..KeK....KeK..", "..KKKKKKKKKK..", ".KKmKKmmKKmKK.", ".KxxxxxxxxxxK.", ".KKxxxxxxxxKK.", "..KKmKKKKmKK..", "....KKKKKK...."], 6), blink={'e': 'K'}, deco=volc_deco, glow='qQx', skin=magma, flat=True, puddle=((206, 46, 14), (255, 150, 40), (70, 10, 16)))
+# ── 심연의 슬라임 2판: 먹빛 액체 속의 밤하늘, 커다란 외눈, 휘감는 촉수, 떠도는 공허 조각
+NEB = [(10, 6, 24), (20, 12, 44), (36, 20, 74), (64, 32, 116), (112, 46, 158), (176, 72, 190), (244, 140, 214)]
+def galaxy(s, im, m, cx, bot, w, h, kind, i, ph):
+    N4 = ((1, 0), (-1, 0), (0, 1), (0, -1)); top = bot-h+1
+    for (x, y) in m:
+        if any((x+a, y+b) not in m for a, b in N4): put(im, x, y, (8, 4, 18, 255)); continue
+        u, v = (x-cx+.5)/(w/2), (y-top+.5)/h; an = math.atan2((v-.5)*1.4, u); r = math.hypot(u, (v-.5)*1.4)
+        t = 1.5+3.1*max(0, math.sin(an*2+r*6.0-ph*6.283))*max(0, 1-r*.62)+.8*max(0, 1-r*1.2)      # 소용돌이 은하
+        d2 = any((x+a*2, y+b*2) not in m for a, b in N4)
+        if d2: t = 3.2 if (u*.75+v*.95 > 1.1) or (u < -.2 and v < .45) else 1.0                  # 젖은 테두리 빛
+        f = math.floor(t); t = f+(1 if t-f > .6 or (t-f > .42 and (x+y) % 2) else 0); put(im, x, y, NEB[max(0, min(6, t))]+(255,))
+    for q in range(16):                                                                            # 별
+        x, y = cx+((q*37+5) % (w-6))-w//2+3, top+3+((q*23+7) % max(1, h-5))
+        if (x, y) in m and (x+1, y) in m and (x-1, y) in m and (q+i) % 5: put(im, x, y, ((255, 255, 255), (170, 200, 255), (255, 190, 236))[q % 3]+(255,))
+    for a, b in ((-.52, 2), (-.46, 2), (-.40, 2), (-.58, 3), (-.64, 4)):                           # 젖은 반짝임
+        x, y = R(cx+a*w/2), top+b+1
+        if (x, y) in m and h > 9: put(im, x, y, (216, 190, 255, 255))
+def tents(spec, cx, top, kind, i, k):
+    """촉수 넷: 저마다 따로 그려 외곽선이 살아 있게. 몸 옆에서 나와 바깥으로 휘었다가 끝이 말림"""
+    out = []; ph = {'idle': i/6, 'run': i/8, 'spec': i/5}.get(kind, i/6); reach = {'atk2': (0, -3, 5, 9, 5, 1), 'atk': (0, 2, 3, -2, 0, 0), 'cast': (0, 3, 5, 2, 1, 0)}.get(kind, (0,)*10)[i]
+    for sd, bx, by, L, out_, w0, f in ((-1, 5, 5, 15, 5, 2.0, .3), (1, 5, 5, 15, 5, 2.0, .8), (-1, 13, 15, 20, 9, 2.7, 0), (1, 13, 15, 20, 9, 2.7, .5)):
+        c = {}; an = 0; x, y = sd*bx, by; ang = -90+sd*38; n = 44; stp = L/n*1.35
+        for q in range(n+1):
+            t = q/n; wob = 26*math.sin((ph+f)*6.283+t*3.2)*t
+            a = math.radians(-90+sd*(46-70*t)+sd*wob*.6 if t < .68 else -90+sd*(46-70*.68)+sd*wob*.6-sd*(t-.68)*560); x += math.cos(a)*stp*(1+reach*.05*(sd > 0)); y += math.sin(a)*stp
+            r = w0*(1-t)**.62+.6
+            for p in range(-4, 5):
+                for z in range(-4, 5):
+                    if p*p+z*z <= r*r+.2: c.setdefault((R(cx+x+p), R(top+y+z)), 'T')
+            if q % 7 == 3 and t < .8: c[(R(cx+x-sd*(r-.8)), R(top+y+.4))] = 'P'
+        xs = [p[0] for p in c]; ys = [p[1] for p in c]
+        out.append(([''.join(c.get((x, y), '.') for x in range(min(xs), max(xs)+1)) for y in range(min(ys), max(ys)+1)], min(xs), min(ys)))
+    return out
+def abys_deco(s, im, cx, top, bot, kind, i):
+    if kind == 'die' and i > 2: return
+    for q in range(5):                                                                             # 떠도는 공허 조각
+        a = (i/6+q/5)*6.283; x, y = R(cx+math.cos(a)*(19+q % 2*2)), R(top+5+math.sin(a)*4-q % 2*3)
+        if math.sin(a) < .2 or q % 2: put(im, x, y, (206, 120, 255, 255)); put(im, x+1, y, (120, 60, 190, 255)); put(im, x, y+1, (120, 60, 190, 255))
+EYE = ["....KKKKKKKK....", "..KKpppppppppKK.", ".KpppPPPPPPPpppK", "KpppPPQKKQPPPppK", "KwppPQQKKQQPPppK", "KwwpPQQKKQQPPpwK", "KpwpPPQKKQPPPpwK", ".KppppPPPPPppppK", "..KKppppppppKKK.", "....KKKKKKKK...."]
+HALF = ["................", "................", "....KKKKKKKK....", "..KKKKKKKKKKKK..", ".KKwpPQKKQPppKK.", "KKKKKKKKKKKKKKKK", ".KKwwpppppwwKK..", "...KKKKKKKKKK..."]
+JAW = EYE[:8]+[".KKKppppppppKKK.", "KxKKKKKKKKKKKKxK", "KKxKxKKxKxKKxKKK", ".KqqqqqqqqqqqqK.", "..KxKqxKKxqKxK..", "...KKKKKKKKKK..."]
+ABYS = Slime('slime_abyss', 'black', 33, 21, {'T': ((84, 58, 138), 'shine')}, {'P': (226, 96, 232), 'Q': (255, 190, 250), 'p': (140, 60, 196), 'w': (238, 226, 250), 'x': (250, 240, 255), 'K': (10, 4, 20), 'q': (120, 30, 150)}, back=tents,
+    face=(EYE, 5), open_=(JAW, 4), blink={'P': 'p', 'Q': 'p', 'w': 'p', 'p': 'K'}, deco=abys_deco, glow='', skin=galaxy, flat=True, puddle=((20, 12, 44), (112, 46, 158), (8, 4, 18)))
 ALL = None
 def everything():
     import big1, big2, big3
@@ -128,4 +184,4 @@ if __name__ == '__main__':
     a = sys.argv[1:]; L = [b for b in everything() if not [x for x in a if x != 'write'] or b.name in a]
     if 'write' in a:
         for b in L: print(b.name, sheet(b)[1])
-    else: stand(L, '/home/claude/work/big_all.png', k=6); contact(L[:8], '/home/claude/work/bc1.png'); contact(L[8:], '/home/claude/work/bc2.png')
+    else: stand(L, '/home/claude/work/big_all.png', k=6); contact(L[:8], '/home/claude/work/bc1.png', k=2); contact(L[8:], '/home/claude/work/bc2.png', k=2)

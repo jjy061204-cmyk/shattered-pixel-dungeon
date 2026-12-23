@@ -66,7 +66,8 @@ public class TamerPartner {
 	// ───────────────────────── 기술 ─────────────────────────
 
 	//동료 유형: 근접형 · 원거리형 · 특수형 (유형마다 배우는 일반 기술이 다름)
-	public enum Kind { MELEE, RANGED, SPECIAL }
+	//모드: MID 중거리형(소환수) — SummonMob.MID_RANGE칸 안이면 쏘고, 붙으면 전용 근접 공격
+	public enum Kind { MELEE, RANGED, SPECIAL, MID }
 
 	//기술의 효과 틀 (기술은 틀 + 수치로 정의됨)
 	public enum Tpl { STAT_ACC, STAT_EVA, STAT_DR, STAT_HP, ON_HIT, HIT_HEAL, HIT_EXTRA, LOW_HP_DMG, REFLECT, DMG_REDUCE,
@@ -664,6 +665,11 @@ public class TamerPartner {
 		SMK_S_VIGOR( Tpl.STAT_HP, 0.1f, 0, 6, 2, 552, 0x8AF08A, true ),
 		SMK_S_GUARD( Tpl.STAT_DR, 1, 4, 10, 2, 553, 0xA0B0D0, true ),
 		SMK_S_REST( Tpl.REGEN, 8, 0, 14, 3, 554, 0x70F070, true ),
+		SMK_X_SENSE( Tpl.STAT_ACC, 2, 3, 1, 1, 555, 0xFFC86A, true ),
+		SMK_X_GUARD( Tpl.STAT_DR, 1, 4, 1, 1, 556, 0x8AC8FF, true ),
+		SMK_X_VIGOR( Tpl.STAT_HP, 0.09f, 0, 6, 2, 557, 0x8AF08A, true ),
+		SMK_X_POWER( Tpl.STAT_DMG, 0.06f, 0, 10, 2, 558, 0xFF9A7A, true ),
+		SMK_X_FLOW( Tpl.STAT_EVA, 2, 3, 14, 3, 559, 0x9AE8C0, true ),
 
 		//희귀 몬스터 전용 기술 (잡을 때부터 지니고 있고 가르칠 수 없음)
 		BLOOD_FANG( BuffIndicator.BLEEDING ), IRON_HIDE( BuffIndicator.BARKSKIN ), ACID_BODY( BuffIndicator.OOZE ),
@@ -773,6 +779,7 @@ public class TamerPartner {
 				case MELEE: Collections.addAll( out, TACKLE, HARDEN, FANG, CHARGE, THORNS, DRAIN, FRENZY, QUAKE ); break;
 				case RANGED: Collections.addAll( out, FOCUS, AGILITY, MARKSMAN, RECOVER, BARRAGE, SHIELD, VULN_SHOT ); break;
 				case SPECIAL: Collections.addAll( out, HOWL, AGILITY, RECOVER, MEND, SNARE, SHIELD, HEX_AURA, DRAIN ); break;
+				default: break;   //중거리형은 소환수만 (SUMMON_POOL)
 			}
 			return out;
 		}
@@ -846,6 +853,7 @@ public class TamerPartner {
 		SUMMON_POOL.put( Kind.MELEE, new Skill[]{ Skill.SMK_M_POWER, Skill.SMK_M_GUARD, Skill.SMK_M_VIGOR, Skill.SMK_M_SENSE, Skill.SMK_M_STEADY } );
 		SUMMON_POOL.put( Kind.RANGED, new Skill[]{ Skill.SMK_R_AIM, Skill.SMK_R_STEP, Skill.SMK_R_RANGE, Skill.SMK_R_POWER, Skill.SMK_R_VIGOR } );
 		SUMMON_POOL.put( Kind.SPECIAL, new Skill[]{ Skill.SMK_S_STEP, Skill.SMK_S_WARD, Skill.SMK_S_VIGOR, Skill.SMK_S_GUARD, Skill.SMK_S_REST } );
+		SUMMON_POOL.put( Kind.MID, new Skill[]{ Skill.SMK_X_SENSE, Skill.SMK_X_GUARD, Skill.SMK_X_VIGOR, Skill.SMK_X_POWER, Skill.SMK_X_FLOW } );
 		//묶음 끝
 	}
 
@@ -918,7 +926,7 @@ public class TamerPartner {
 		SM_ELF_ARCHER( Kind.RANGED, Skill.SMS_ELF_EYE, Skill.SMS_ELF_VOLLEY, Skill.SMS_ELF_STEP, Skill.SMS_ELF_PIN, Skill.SMS_ELF_SONG ),
 		SM_ORC_WARRIOR( Kind.MELEE, Skill.SMS_ORC_RAGE, Skill.SMS_ORC_AXE, Skill.SMS_ORC_ROAR, Skill.SMS_ORC_THICK, Skill.SMS_ORC_FEAST ),
 		SM_CENTAUR( Kind.RANGED, Skill.SMS_CEN_GALLOP, Skill.SMS_CEN_HOOF, Skill.SMS_CEN_LEG, Skill.SMS_CEN_PLAINS, Skill.SMS_CEN_STAMINA ),
-		SM_SALAMANDER( Kind.RANGED, Skill.SMS_SAL_SCORCH, Skill.SMS_SAL_BLAZE, Skill.SMS_SAL_HEAT, Skill.SMS_SAL_MAGMA, Skill.SMS_SAL_SPIT ),
+		SM_SALAMANDER( Kind.MID, Skill.SMS_SAL_SCORCH, Skill.SMS_SAL_BLAZE, Skill.SMS_SAL_HEAT, Skill.SMS_SAL_MAGMA, Skill.SMS_SAL_SPIT ),
 		SM_DARK_ELF( Kind.MELEE, Skill.SMS_DELF_SHADOW, Skill.SMS_DELF_VEIN, Skill.SMS_DELF_FADE, Skill.SMS_DELF_DANCE, Skill.SMS_DELF_FINISH ),
 		SM_MONOLITH_GOLEM( Kind.MELEE, Skill.SMS_MONO_BULWARK, Skill.SMS_MONO_RUNE, Skill.SMS_MONO_GUARD, Skill.SMS_MONO_QUAKE, Skill.SMS_MONO_TAUNT ),
 		SM_MINOTAUR( Kind.MELEE, Skill.SMS_MINO_GORE, Skill.SMS_MINO_AXE, Skill.SMS_MINO_RAGE, Skill.SMS_MINO_STOMP, Skill.SMS_MINO_FEAST ),
@@ -934,7 +942,7 @@ public class TamerPartner {
 		SM_GARON( Kind.MELEE, Skill.SMS_GAR_SLAY, Skill.SMS_GAR_GREAT, Skill.SMS_GAR_SCAR, Skill.SMS_GAR_ARMOR, Skill.SMS_GAR_BREAK ),
 		SM_SILPHINA( Kind.RANGED, Skill.SMS_SIL_GALE, Skill.SMS_SIL_WIND, Skill.SMS_SIL_STEP, Skill.SMS_SIL_BOLT, Skill.SMS_SIL_PIN ),
 		SM_BARKAN( Kind.MELEE, Skill.SMS_BAR_WALL, Skill.SMS_BAR_GUARD, Skill.SMS_BAR_BASH, Skill.SMS_BAR_HOLD, Skill.SMS_BAR_SPIKE ),
-		SM_KAEL( Kind.MELEE, Skill.SMS_KAEL_TWIN, Skill.SMS_KAEL_VEIN, Skill.SMS_KAEL_SHADOW, Skill.SMS_KAEL_VANISH, Skill.SMS_KAEL_MARK ),
+		SM_KAEL( Kind.MID, Skill.SMS_KAEL_TWIN, Skill.SMS_KAEL_VEIN, Skill.SMS_KAEL_SHADOW, Skill.SMS_KAEL_VANISH, Skill.SMS_KAEL_MARK ),
 		SM_FREYA( Kind.RANGED, Skill.SMS_FRE_ICE, Skill.SMS_FRE_BLIZZ, Skill.SMS_FRE_CROWN, Skill.SMS_FRE_SHARD, Skill.SMS_FRE_FROST ),
 		SM_SLIME_HEAP( Kind.MELEE, Skill.SMS_SLIME_HEAP_1, Skill.SMS_SLIME_HEAP_2, Skill.SMS_SLIME_HEAP_3, Skill.SMS_SLIME_HEAP_4, Skill.SMS_SLIME_HEAP_5 ),
 		SM_HELM_SLIME( Kind.MELEE, Skill.SMS_HELM_SLIME_1, Skill.SMS_HELM_SLIME_2, Skill.SMS_HELM_SLIME_3, Skill.SMS_HELM_SLIME_4, Skill.SMS_HELM_SLIME_5 ),
@@ -944,15 +952,15 @@ public class TamerPartner {
 		SM_GLACIER_SLIME( Kind.MELEE, Skill.SMS_GLACIER_SLIME_1, Skill.SMS_GLACIER_SLIME_2, Skill.SMS_GLACIER_SLIME_3, Skill.SMS_GLACIER_SLIME_4, Skill.SMS_GLACIER_SLIME_5 ),
 		SM_FLAME_SLIME( Kind.MELEE, Skill.SMS_FLAME_SLIME_1, Skill.SMS_FLAME_SLIME_2, Skill.SMS_FLAME_SLIME_3, Skill.SMS_FLAME_SLIME_4, Skill.SMS_FLAME_SLIME_5 ),
 		SM_LAVA_SLIME( Kind.MELEE, Skill.SMS_LAVA_SLIME_1, Skill.SMS_LAVA_SLIME_2, Skill.SMS_LAVA_SLIME_3, Skill.SMS_LAVA_SLIME_4, Skill.SMS_LAVA_SLIME_5 ),
-		SM_VOLCANO_SLIME( Kind.MELEE, Skill.SMS_VOLCANO_SLIME_1, Skill.SMS_VOLCANO_SLIME_2, Skill.SMS_VOLCANO_SLIME_3, Skill.SMS_VOLCANO_SLIME_4, Skill.SMS_VOLCANO_SLIME_5 ),
+		SM_VOLCANO_SLIME( Kind.MID, Skill.SMS_VOLCANO_SLIME_1, Skill.SMS_VOLCANO_SLIME_2, Skill.SMS_VOLCANO_SLIME_3, Skill.SMS_VOLCANO_SLIME_4, Skill.SMS_VOLCANO_SLIME_5 ),
 		SM_SHADOW_SLIME( Kind.MELEE, Skill.SMS_SHADOW_SLIME_1, Skill.SMS_SHADOW_SLIME_2, Skill.SMS_SHADOW_SLIME_3, Skill.SMS_SHADOW_SLIME_4, Skill.SMS_SHADOW_SLIME_5 ),
 		SM_VOID_SLIME( Kind.MELEE, Skill.SMS_VOID_SLIME_1, Skill.SMS_VOID_SLIME_2, Skill.SMS_VOID_SLIME_3, Skill.SMS_VOID_SLIME_4, Skill.SMS_VOID_SLIME_5 ),
-		SM_ABYSS_SLIME( Kind.MELEE, Skill.SMS_ABYSS_SLIME_1, Skill.SMS_ABYSS_SLIME_2, Skill.SMS_ABYSS_SLIME_3, Skill.SMS_ABYSS_SLIME_4, Skill.SMS_ABYSS_SLIME_5 ),
+		SM_ABYSS_SLIME( Kind.MID, Skill.SMS_ABYSS_SLIME_1, Skill.SMS_ABYSS_SLIME_2, Skill.SMS_ABYSS_SLIME_3, Skill.SMS_ABYSS_SLIME_4, Skill.SMS_ABYSS_SLIME_5 ),
 		SM_GOBLIN_WARLOCK( Kind.RANGED, Skill.SMS_GOBLIN_WARLOCK_1, Skill.SMS_GOBLIN_WARLOCK_2, Skill.SMS_GOBLIN_WARLOCK_3, Skill.SMS_GOBLIN_WARLOCK_4, Skill.SMS_GOBLIN_WARLOCK_5 ),
-		SM_GOBLIN_KING( Kind.RANGED, Skill.SMS_GOBLIN_KING_1, Skill.SMS_GOBLIN_KING_2, Skill.SMS_GOBLIN_KING_3, Skill.SMS_GOBLIN_KING_4, Skill.SMS_GOBLIN_KING_5 ),
+		SM_GOBLIN_KING( Kind.MID, Skill.SMS_GOBLIN_KING_1, Skill.SMS_GOBLIN_KING_2, Skill.SMS_GOBLIN_KING_3, Skill.SMS_GOBLIN_KING_4, Skill.SMS_GOBLIN_KING_5 ),
 		SM_ROCK_SPIRIT( Kind.MELEE, Skill.SMS_ROCK_SPIRIT_1, Skill.SMS_ROCK_SPIRIT_2, Skill.SMS_ROCK_SPIRIT_3, Skill.SMS_ROCK_SPIRIT_4, Skill.SMS_ROCK_SPIRIT_5 ),
 		SM_EARTH_SPIRIT( Kind.MELEE, Skill.SMS_EARTH_SPIRIT_1, Skill.SMS_EARTH_SPIRIT_2, Skill.SMS_EARTH_SPIRIT_3, Skill.SMS_EARTH_SPIRIT_4, Skill.SMS_EARTH_SPIRIT_5 ),
-		SM_EARTH_LORD( Kind.MELEE, Skill.SMS_EARTH_LORD_1, Skill.SMS_EARTH_LORD_2, Skill.SMS_EARTH_LORD_3, Skill.SMS_EARTH_LORD_4, Skill.SMS_EARTH_LORD_5 ),
+		SM_EARTH_LORD( Kind.MID, Skill.SMS_EARTH_LORD_1, Skill.SMS_EARTH_LORD_2, Skill.SMS_EARTH_LORD_3, Skill.SMS_EARTH_LORD_4, Skill.SMS_EARTH_LORD_5 ),
 		SM_FLOWER_FAIRY( Kind.SPECIAL, Skill.SMS_FLOWER_FAIRY_1, Skill.SMS_FLOWER_FAIRY_2, Skill.SMS_FLOWER_FAIRY_3, Skill.SMS_FLOWER_FAIRY_4, Skill.SMS_FLOWER_FAIRY_5 ),
 		SM_FAIRY_PRINCESS( Kind.SPECIAL, Skill.SMS_FAIRY_PRINCESS_1, Skill.SMS_FAIRY_PRINCESS_2, Skill.SMS_FAIRY_PRINCESS_3, Skill.SMS_FAIRY_PRINCESS_4, Skill.SMS_FAIRY_PRINCESS_5 ),
 		SM_FAIRY_QUEEN( Kind.SPECIAL, Skill.SMS_FAIRY_QUEEN_1, Skill.SMS_FAIRY_QUEEN_2, Skill.SMS_FAIRY_QUEEN_3, Skill.SMS_FAIRY_QUEEN_4, Skill.SMS_FAIRY_QUEEN_5 ),
@@ -961,12 +969,12 @@ public class TamerPartner {
 		SM_MOON_RABBIT( Kind.MELEE, Skill.SMS_MOON_RABBIT_1, Skill.SMS_MOON_RABBIT_2, Skill.SMS_MOON_RABBIT_3, Skill.SMS_MOON_RABBIT_4, Skill.SMS_MOON_RABBIT_5 ),
 		SM_MUSH_BRAWLER( Kind.MELEE, Skill.SMS_MUSH_BRAWLER_1, Skill.SMS_MUSH_BRAWLER_2, Skill.SMS_MUSH_BRAWLER_3, Skill.SMS_MUSH_BRAWLER_4, Skill.SMS_MUSH_BRAWLER_5 ),
 		SM_MUSH_KNIGHT( Kind.MELEE, Skill.SMS_MUSH_KNIGHT_1, Skill.SMS_MUSH_KNIGHT_2, Skill.SMS_MUSH_KNIGHT_3, Skill.SMS_MUSH_KNIGHT_4, Skill.SMS_MUSH_KNIGHT_5 ),
-		SM_MUSH_LORD( Kind.MELEE, Skill.SMS_MUSH_LORD_1, Skill.SMS_MUSH_LORD_2, Skill.SMS_MUSH_LORD_3, Skill.SMS_MUSH_LORD_4, Skill.SMS_MUSH_LORD_5 ),
+		SM_MUSH_LORD( Kind.MID, Skill.SMS_MUSH_LORD_1, Skill.SMS_MUSH_LORD_2, Skill.SMS_MUSH_LORD_3, Skill.SMS_MUSH_LORD_4, Skill.SMS_MUSH_LORD_5 ),
 		SM_LANTERN_FLY( Kind.RANGED, Skill.SMS_LANTERN_FLY_1, Skill.SMS_LANTERN_FLY_2, Skill.SMS_LANTERN_FLY_3, Skill.SMS_LANTERN_FLY_4, Skill.SMS_LANTERN_FLY_5 ),
 		SM_STAR_FLY( Kind.RANGED, Skill.SMS_STAR_FLY_1, Skill.SMS_STAR_FLY_2, Skill.SMS_STAR_FLY_3, Skill.SMS_STAR_FLY_4, Skill.SMS_STAR_FLY_5 ),
 		SM_AURORA_FLY( Kind.RANGED, Skill.SMS_AURORA_FLY_1, Skill.SMS_AURORA_FLY_2, Skill.SMS_AURORA_FLY_3, Skill.SMS_AURORA_FLY_4, Skill.SMS_AURORA_FLY_5 ),
 		SM_KOBOLD_CAPTAIN( Kind.MELEE, Skill.SMS_KOBOLD_CAPTAIN_1, Skill.SMS_KOBOLD_CAPTAIN_2, Skill.SMS_KOBOLD_CAPTAIN_3, Skill.SMS_KOBOLD_CAPTAIN_4, Skill.SMS_KOBOLD_CAPTAIN_5 ),
-		SM_DRAGON_KOBOLD( Kind.MELEE, Skill.SMS_DRAGON_KOBOLD_1, Skill.SMS_DRAGON_KOBOLD_2, Skill.SMS_DRAGON_KOBOLD_3, Skill.SMS_DRAGON_KOBOLD_4, Skill.SMS_DRAGON_KOBOLD_5 ),
+		SM_DRAGON_KOBOLD( Kind.MID, Skill.SMS_DRAGON_KOBOLD_1, Skill.SMS_DRAGON_KOBOLD_2, Skill.SMS_DRAGON_KOBOLD_3, Skill.SMS_DRAGON_KOBOLD_4, Skill.SMS_DRAGON_KOBOLD_5 ),
 		SM_SILVER_WOLF( Kind.MELEE, Skill.SMS_SILVER_WOLF_1, Skill.SMS_SILVER_WOLF_2, Skill.SMS_SILVER_WOLF_3, Skill.SMS_SILVER_WOLF_4, Skill.SMS_SILVER_WOLF_5 ),
 		SM_FENRIR( Kind.MELEE, Skill.SMS_FENRIR_1, Skill.SMS_FENRIR_2, Skill.SMS_FENRIR_3, Skill.SMS_FENRIR_4, Skill.SMS_FENRIR_5 ),
 		SM_IRON_TURTLE( Kind.MELEE, Skill.SMS_IRON_TURTLE_1, Skill.SMS_IRON_TURTLE_2, Skill.SMS_IRON_TURTLE_3, Skill.SMS_IRON_TURTLE_4, Skill.SMS_IRON_TURTLE_5 ),
@@ -974,9 +982,9 @@ public class TamerPartner {
 		SM_TREANT( Kind.MELEE, Skill.SMS_TREANT_1, Skill.SMS_TREANT_2, Skill.SMS_TREANT_3, Skill.SMS_TREANT_4, Skill.SMS_TREANT_5 ),
 		SM_ELDER_TREANT( Kind.MELEE, Skill.SMS_ELDER_TREANT_1, Skill.SMS_ELDER_TREANT_2, Skill.SMS_ELDER_TREANT_3, Skill.SMS_ELDER_TREANT_4, Skill.SMS_ELDER_TREANT_5 ),
 		SM_FROG_COMMANDER( Kind.MELEE, Skill.SMS_FROG_COMMANDER_1, Skill.SMS_FROG_COMMANDER_2, Skill.SMS_FROG_COMMANDER_3, Skill.SMS_FROG_COMMANDER_4, Skill.SMS_FROG_COMMANDER_5 ),
-		SM_FROG_KING( Kind.MELEE, Skill.SMS_FROG_KING_1, Skill.SMS_FROG_KING_2, Skill.SMS_FROG_KING_3, Skill.SMS_FROG_KING_4, Skill.SMS_FROG_KING_5 ),
+		SM_FROG_KING( Kind.MID, Skill.SMS_FROG_KING_1, Skill.SMS_FROG_KING_2, Skill.SMS_FROG_KING_3, Skill.SMS_FROG_KING_4, Skill.SMS_FROG_KING_5 ),
 		SM_VENOM_COCKATRICE( Kind.MELEE, Skill.SMS_VENOM_COCKATRICE_1, Skill.SMS_VENOM_COCKATRICE_2, Skill.SMS_VENOM_COCKATRICE_3, Skill.SMS_VENOM_COCKATRICE_4, Skill.SMS_VENOM_COCKATRICE_5 ),
-		SM_BASILISK( Kind.MELEE, Skill.SMS_BASILISK_1, Skill.SMS_BASILISK_2, Skill.SMS_BASILISK_3, Skill.SMS_BASILISK_4, Skill.SMS_BASILISK_5 ),
+		SM_BASILISK( Kind.MID, Skill.SMS_BASILISK_1, Skill.SMS_BASILISK_2, Skill.SMS_BASILISK_3, Skill.SMS_BASILISK_4, Skill.SMS_BASILISK_5 ),
 		GENERIC_MELEE( Kind.MELEE, Skill.GEN_M_SMASH, Skill.GEN_M_GRIT, Skill.GEN_M_TOUGH ),
 		GENERIC_RANGED( Kind.RANGED, Skill.GEN_R_AIM, Skill.GEN_R_HARASS, Skill.GEN_R_GUARD ),
 		GENERIC_SPECIAL( Kind.SPECIAL, Skill.GEN_S_CONFUSE, Skill.GEN_S_MEND, Skill.GEN_S_DODGE );
@@ -1043,6 +1051,39 @@ public class TamerPartner {
 		CRYSTAL_WISP( ActKind.LINE, 1.05f, 7, Blindness.class, 3, 44, 0xF0F0FF ),
 		GNOLL_GUARD( ActKind.NOVA, 1.12f, 1, Cripple.class, 3, 44, 0xC0A060 ),
 		GNOLL_SAPPER( ActKind.BLAST, 1.12f, 1, Cripple.class, 4, 50, 0xA08870 ),
+		//── 4성 이상 소환수의 고유기 (덧효과·이펙트는 summons/SummonSignature)
+		SM_MONOLITH_GOLEM( ActKind.NOVA, 1.3f, 2, Paralysis.class, 1, 54, 0x90F4FF ),
+		SM_MINOTAUR( ActKind.LEAP, 1.65f, 5, Paralysis.class, 1, 46, 0xFFB454 ),
+		SM_HARPY( ActKind.NOVA, 1.05f, 2, Bleeding.class, 0, 46, 0xFFD0A8 ),
+		SM_SIREN( ActKind.NOVA, 0.8f, 3, Charm.class, 4, 54, 0xC4A8FC ),
+		SM_MERMAID( ActKind.HEAL, 0.15f, 0, null, 0, 56, 0x9CE8FC ),
+		SM_GRIFFIN( ActKind.LEAP, 1.7f, 6, Paralysis.class, 1, 46, 0xFFE08C ),
+		SM_UNICORN( ActKind.HEAL, 0.15f, 0, null, 0, 56, 0xFF9CD4 ),
+		SM_DULLAHAN( ActKind.STRIKE, 1.85f, 0, Terror.class, 4, 46, 0x88FCD0 ),
+		SM_SLIME_KING( ActKind.NOVA, 1.2f, 2, Cripple.class, 3, 50, 0x7CF080 ),
+		SM_GLACIER_SLIME( ActKind.NOVA, 1.05f, 2, Roots.class, 2, 52, 0xB8ECFF ),
+		SM_VOLCANO_SLIME( ActKind.BLAST, 1.3f, 1, Burning.class, 0, 50, 0xFFC048 ),
+		SM_ABYSS_SLIME( ActKind.PULL, 1.5f, 5, Weakness.class, 6, 46, 0xE07CF4 ),
+		SM_GOBLIN_KING( ActKind.BLAST, 1.25f, 1, Burning.class, 0, 50, 0xB0FF74 ),
+		SM_EARTH_LORD( ActKind.NOVA, 1.3f, 2, Paralysis.class, 1, 54, 0xFFB83C ),
+		SM_FAIRY_QUEEN( ActKind.HEAL, 0.15f, 0, null, 0, 56, 0xFFD0E8 ),
+		SM_MOON_RABBIT( ActKind.LEAP, 1.6f, 6, Blindness.class, 3, 44, 0xC8D8FF ),
+		SM_MUSH_LORD( ActKind.NOVA, 0.75f, 3, Poison.class, 0, 50, 0xD45CB4 ),
+		SM_AURORA_FLY( ActKind.LINE, 1.2f, 8, Blindness.class, 4, 44, 0x54E8B4 ),
+		SM_DRAGON_KOBOLD( ActKind.LINE, 1.25f, 5, Burning.class, 0, 46, 0xFFC850 ),
+		SM_FENRIR( ActKind.RAGE, 0, 8, null, 1, 64, 0xC4F0FF ),
+		SM_MOUNTAIN_TURTLE( ActKind.GUARD, 0.22f, 6, null, 0, 56, 0xCCE078 ),
+		SM_ELDER_TREANT( ActKind.NOVA, 0.85f, 3, Roots.class, 3, 52, 0xBCE468 ),
+		SM_FROG_KING( ActKind.PULL, 1.6f, 5, Cripple.class, 4, 44, 0xFFB8D0 ),
+		SM_BASILISK( ActKind.STRIKE, 1.35f, 0, Paralysis.class, 3, 54, 0xD8E070 ),
+		SM_ASTREA( ActKind.LINE, 1.45f, 6, null, 0, 46, 0xD8ECFF ),
+		SM_LUNARIS( ActKind.BLAST, 1.45f, 1, Blindness.class, 3, 48, 0xD4C0FF ),
+		SM_ELYSIA( ActKind.HEAL, 0.2f, 0, null, 0, 58, 0xFFF0B0 ),
+		SM_GARON( ActKind.STRIKE, 2.1f, 0, Vulnerable.class, 5, 48, 0xFFB068 ),
+		SM_SILPHINA( ActKind.LINE, 1.35f, 8, Bleeding.class, 0, 44, 0xC0FCA0 ),
+		SM_BARKAN( ActKind.GUARD, 0.26f, 7, null, 0, 58, 0xD4E0FC ),
+		SM_KAEL( ActKind.LEAP, 1.8f, 6, Bleeding.class, 0, 46, 0xFF5C78 ),
+		SM_FREYA( ActKind.NOVA, 1.15f, 3, Roots.class, 2, 54, 0xD0F4FF ),
 		GENERIC_MELEE( ActKind.STRIKE, 1.5f, 0, null, 0, 38, 0xE0A070 ),
 		GENERIC_RANGED( ActKind.STRIKE, 1.5f, 0, null, 0, 38, 0xE0E080 ),
 		GENERIC_SPECIAL( ActKind.HEAL, 0.14f, 0, null, 0, 56, 0x70F070 );
@@ -1077,6 +1118,10 @@ public class TamerPartner {
 				case RAGE: case STEALTH: rule = Messages.get( TamerPartner.class, "actrule_turns", range ); break;
 				default: rule = ""; break;
 			}
+			if (name().startsWith( "SM_" )){
+				String ex = com.shatteredpixel.shatteredpixeldungeon.actors.mobs.summons.SummonSignature.valueOf( name().substring( 3 ) ).extraDesc();
+				if (!ex.isEmpty()) rule += (rule.isEmpty() ? "" : "\n") + ex;
+			}
 			return body + (rule.isEmpty() ? "" : "\n" + rule) + "\n" + Messages.get( TamerPartner.class, "actrule_cd", cd );
 		}
 	}
@@ -1088,7 +1133,7 @@ public class TamerPartner {
 		} catch (Exception e){
 			//소환수 등 고유기가 따로 없는 종은 계통의 기본 고유기
 			switch (sp.kind){
-				case RANGED: return Active.GENERIC_RANGED;
+				case RANGED: case MID: return Active.GENERIC_RANGED;
 				case SPECIAL: return Active.GENERIC_SPECIAL;
 				default: return Active.GENERIC_MELEE;
 			}
@@ -1443,7 +1488,7 @@ public class TamerPartner {
 		float kindDmg(){
 			switch (kind()){
 				case RANGED: return 1f + 0.015f * (level - 1);
-				case SPECIAL: return 1f + 0.008f * (level - 1);
+				case SPECIAL: case MID: return 1f + 0.008f * (level - 1);
 				default: return 1f;
 			}
 		}
@@ -1498,6 +1543,7 @@ public class TamerPartner {
 		public int accBonus(){
 			int b = Math.round( 1.3f * (level - nativeLvl) );
 			if (kind() == Kind.RANGED) b += level / 4;
+			if (kind() == Kind.MID) b += level / 8;
 			b += Math.round( statSum( Tpl.STAT_ACC ) );
 			b += gearAcc();
 			b += 2 * talent( com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent.FERAL_POWER );
@@ -1518,6 +1564,7 @@ public class TamerPartner {
 		public int drBonus(){
 			int b = Math.max( 0, Math.round( 0.5f * (level - nativeLvl) ) );
 			if (kind() == Kind.MELEE) b += level / 5;
+			if (kind() == Kind.MID) b += level / 10;
 			b += Math.round( statSum( Tpl.STAT_DR ) );
 			b += gearDR();
 			b += starStep() / 2;
@@ -1656,7 +1703,10 @@ public class TamerPartner {
 				}
 				for (Skill s : skills.toArray( new Skill[0] )){
 					if (!ready( s )) continue;
-					if (activate( m, s, enemy, fighting )) use( s );
+					if (activate( m, s, enemy, fighting )){
+						use( s );
+						if (!flairs( s )) com.shatteredpixel.shatteredpixeldungeon.actors.mobs.summons.SummonSignature.skillFx( m, s, enemy );
+					}
 				}
 			}
 			spend( TICK );
@@ -1838,7 +1888,10 @@ public class TamerPartner {
 			Ballistica path = new Ballistica( m.pos, enemy.pos, Ballistica.PROJECTILE );
 			if (path.collisionPos != enemy.pos) return false;
 			int dmg = Math.round( (level / 2f + Random.NormalIntRange( 1, Math.max( 1, level ) )) * skillBonus() * mult );
-			if (m.sprite != null && m.sprite.parent != null){
+			com.shatteredpixel.shatteredpixeldungeon.actors.mobs.summons.SummonSignature sg = com.shatteredpixel.shatteredpixeldungeon.actors.mobs.summons.SummonSignature.of( m );
+			if (sg != null){
+				sg.shoot( m.sprite, enemy.pos, null );
+			} else if (m.sprite != null && m.sprite.parent != null){
 				com.shatteredpixel.shatteredpixeldungeon.effects.MagicMissile.boltFromChar( m.sprite.parent,
 						s == Skill.SAP_ROCK ? com.shatteredpixel.shatteredpixeldungeon.effects.MagicMissile.EARTH
 								: com.shatteredpixel.shatteredpixeldungeon.effects.MagicMissile.FORCE, m.sprite, enemy.pos, null );
@@ -1880,11 +1933,17 @@ public class TamerPartner {
 			return true;
 		}
 
+		//flair()를 부르는 기술 (전용 이펙트를 거기서 띄움)
+		private static boolean flairs( Skill s ){
+			return s.tpl == Tpl.SHIELD_TAMER || s.tpl == Tpl.SPIT || s.tpl == Tpl.SHED || s.tpl == Tpl.SUMMON || s.exclusive;
+		}
+
 		//고유 기술이 터질 때: 기술 빛깔의 파편과 (자주 터지지 않는 기술은) 이름
 		void flair( Mob m, Skill s, boolean name ){
 			if (m.sprite == null || m.sprite.parent == null) return;
 			burst( m.sprite, s.tint, 5 );
 			if (name) m.sprite.showStatus( s.tint, s.title() );
+			com.shatteredpixel.shatteredpixeldungeon.actors.mobs.summons.SummonSignature.skillFx( m, s, m.enemy );
 		}
 
 		//지휘관: 지금 노릴 적 (공격 지시 대상 → 싸우던 적 → 가장 가까운 적)
@@ -1945,6 +2004,9 @@ public class TamerPartner {
 			if (!activeReady() || m == null || !m.isAlive()) return false;
 			Active a = activeOf( m );
 			boolean ok;
+			com.shatteredpixel.shatteredpixeldungeon.actors.mobs.summons.SummonSignature sg = com.shatteredpixel.shatteredpixeldungeon.actors.mobs.summons.SummonSignature.of( m );
+			Char seen = commandTarget( m );
+			int seenPos = seen == null ? m.pos : seen.pos;
 			switch (a.kind){
 				case GUARD: ok = actGuard( m, a ); break;
 				case HEAL: ok = actHeal( m, a ); break;
@@ -1953,12 +2015,16 @@ public class TamerPartner {
 				case SWARM: ok = summon( m, Skill.RAT_SWARM ); if (ok) summon( m, Skill.RAT_SWARM ); break;
 				case NOVA: ok = actNova( m, a ); break;
 				default: {
-					Char t = commandTarget( m );
+					Char t = seen;
 					ok = t != null && actTarget( m, a, t );
 				}
 			}
 			if (ok){
 				activeCd = a.cd;
+				if (sg != null){
+					com.shatteredpixel.shatteredpixeldungeon.actors.mobs.summons.SummonSignature.cast( m, seen );
+					sg.onActive( m, a, seen, seenPos );
+				}
 				if (m.sprite != null && m.sprite.parent != null){
 					m.sprite.showStatus( a.color, a.title() );
 					burst( m.sprite, a.color, 8 );
@@ -1996,11 +2062,13 @@ public class TamerPartner {
 						if (kind() == Kind.MELEE && !(m instanceof Scorpio)) return false;   //근접형은 붙어 있어야 함
 						Ballistica path = new Ballistica( m.pos, t.pos, Ballistica.PROJECTILE );
 						if (path.collisionPos != t.pos || dist > 8) return false;
-						if (m.sprite != null && m.sprite.parent != null){
+						if (com.shatteredpixel.shatteredpixeldungeon.actors.mobs.summons.SummonSignature.of( m ) != null){
+							com.shatteredpixel.shatteredpixeldungeon.actors.mobs.summons.SummonSignature.of( m ).shoot( m.sprite, t.pos, null );
+						} else if (m.sprite != null && m.sprite.parent != null){
 							com.shatteredpixel.shatteredpixeldungeon.effects.MagicMissile.boltFromChar( m.sprite.parent,
 									com.shatteredpixel.shatteredpixeldungeon.effects.MagicMissile.FORCE, m.sprite, t.pos, null );
 						}
-					} else if (m.sprite != null){
+					} else if (m.sprite != null && com.shatteredpixel.shatteredpixeldungeon.actors.mobs.summons.SummonSignature.of( m ) == null){
 						m.sprite.attack( t.pos );
 					}
 					actHit( m, a, t );
@@ -2015,7 +2083,9 @@ public class TamerPartner {
 				case BLAST: {
 					Ballistica path = new Ballistica( m.pos, t.pos, Ballistica.PROJECTILE );
 					if (path.collisionPos != t.pos || dist > 7) return false;
-					if (m.sprite != null && m.sprite.parent != null){
+					if (com.shatteredpixel.shatteredpixeldungeon.actors.mobs.summons.SummonSignature.of( m ) != null){
+						com.shatteredpixel.shatteredpixeldungeon.actors.mobs.summons.SummonSignature.of( m ).shoot( m.sprite, t.pos, null );
+					} else if (m.sprite != null && m.sprite.parent != null){
 						com.shatteredpixel.shatteredpixeldungeon.effects.MagicMissile.boltFromChar( m.sprite.parent,
 								com.shatteredpixel.shatteredpixeldungeon.effects.MagicMissile.EARTH, m.sprite, t.pos, null );
 					}
@@ -2035,7 +2105,15 @@ public class TamerPartner {
 					boolean hits = false;
 					for (int c : beam.subPath( 1, beam.dist )) if (c == t.pos) hits = true;
 					if (!hits) return false;
-					if (m.sprite != null && m.sprite.parent != null){
+					if (com.shatteredpixel.shatteredpixeldungeon.actors.mobs.summons.SummonSignature.of( m ) != null){
+						//지나가는 칸마다 전용 이펙트가 차례로 터짐
+						int step = 0;
+						for (int c : beam.subPath( 1, beam.dist )){
+							com.shatteredpixel.shatteredpixeldungeon.effects.SummonFx.show( com.shatteredpixel.shatteredpixeldungeon.effects.SummonFx.HIT,
+									com.shatteredpixel.shatteredpixeldungeon.actors.mobs.summons.SummonSignature.of( m ).ordinal(), c, 1.1f, false, 0.035f * step++ );
+						}
+						com.shatteredpixel.shatteredpixeldungeon.actors.mobs.summons.SummonSignature.of( m ).shoot( m.sprite, beam.collisionPos, null );
+					} else if (m.sprite != null && m.sprite.parent != null){
 						m.sprite.parent.add( m instanceof Eye
 								? new com.shatteredpixel.shatteredpixeldungeon.effects.Beam.DeathRay( m.sprite.center(), DungeonTilemap.raisedTileCenterToWorld( beam.collisionPos ) )
 								: new com.shatteredpixel.shatteredpixeldungeon.effects.Beam.LightRay( m.sprite.center(), DungeonTilemap.raisedTileCenterToWorld( beam.collisionPos ) ) );
@@ -2158,7 +2236,10 @@ public class TamerPartner {
 			} else {
 				ok = activate( m, s, t, true );
 			}
-			if (ok) use( s );
+			if (ok){
+				use( s );
+				if (!flairs( s )) com.shatteredpixel.shatteredpixeldungeon.actors.mobs.summons.SummonSignature.skillFx( m, s, t );
+			}
 			return ok;
 		}
 
@@ -2280,7 +2361,7 @@ public class TamerPartner {
 	}
 
 	//적에게 나쁜 효과 걸기 (출혈·독은 동료 레벨에 따라 세짐)
-	static void debuff( Char e, Class<? extends Buff> cls, float dur, Mob src ){
+	public static void debuff( Char e, Class<? extends Buff> cls, float dur, Mob src ){
 		if (cls == null || e == null || !e.isAlive()) return;
 		Bond b = bond( src );
 		int lvl = b == null ? 1 : b.level;
@@ -2682,7 +2763,7 @@ public class TamerPartner {
 		return dmg;
 	}
 
-	private static void heal( Char ch, int amount ){
+	public static void heal( Char ch, int amount ){
 		if (amount <= 0 || !ch.isAlive()) return;
 		ch.HP = Math.min( ch.HT, ch.HP + amount );
 		if (ch.sprite != null) ch.sprite.showStatus( CharSprite.POSITIVE, Integer.toString( amount ) );
@@ -2700,7 +2781,7 @@ public class TamerPartner {
 	//동료의 원거리 기술·마법 피해도 레벨에 맞게 키움 (근접은 Char.attack 에서 이미 키움)
 	//기술 피해는 이미 레벨·강화로 계산해 넣으므로 Char.damage 에서 다시 키우지 않음 (12-22 아침: 두 번 곱해져 200~300이 나오던 것)
 	public static boolean RAW = false;
-	static void hit( Char ch, int dmg, Object src ){
+	public static void hit( Char ch, int dmg, Object src ){
 		boolean was = RAW;
 		RAW = true;
 		try { ch.damage( dmg, src ); } finally { RAW = was; }
@@ -2717,7 +2798,7 @@ public class TamerPartner {
 		dmg = Math.round( dmg * b.dmgMul() * rangedFactor( b, p, target ) * packHunt( p, target )
 				* com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ExplorerTools.edgeFactor( p ) );
 		//원거리형 동료는 '맞혔을 때' 기술이 원거리 공격에도 걸림 (붙어서 칠 때는 Char.attack 에서)
-		if (b.kind() == Kind.RANGED && dist >= 2) dmg = onPartnerHit( b, p, target, dmg, false );
+		if ((b.kind() == Kind.RANGED || p instanceof com.shatteredpixel.shatteredpixeldungeon.actors.mobs.summons.SummonMob) && dist >= 2 && !(src instanceof Buff)) dmg = onPartnerHit( b, p, target, dmg, false );
 		//악마의 눈 동료의 죽음의 시선: 배율이 겹쳐도 한 번에 너무 세지 않게 (보스에게는 더 낮게)
 		if (p instanceof Eye && src instanceof Eye.DeathGaze){
 			dmg = Math.min( dmg, eyeBeamCap( b, target ) );
