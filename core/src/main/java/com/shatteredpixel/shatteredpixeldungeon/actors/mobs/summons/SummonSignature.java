@@ -135,9 +135,12 @@ public enum SummonSignature {
 	int onBasic( SummonMob m, Char enemy, int damage ){
 		if (enemy == null || Dungeon.level == null) return damage;
 		boolean big = ++m.basicHits % EVERY == 0;
-		SummonFx.show( SummonFx.HIT, ordinal(), enemy.pos, big ? 1.5f : 1f, flip( m, enemy ), 0 );
+		//돕는 전용타(회복·보호막)의 정밀 이펙트는 소환사에게 뜨고, 적에게는 평타 이펙트
+		boolean aid = SummonFx.fine( ordinal() ) && (basic == Basic.HEAL || basic == Basic.SHIELD);
+		if (big && aid && Dungeon.hero != null && Dungeon.hero.isAlive()) SummonFx.show( SummonFx.BIG, ordinal(), Dungeon.hero.pos, 1f, false, 0.1f );
+		SummonFx.show( big && !aid ? SummonFx.BIG : SummonFx.HIT, ordinal(), enemy.pos, big ? 1.5f : 1f, flip( m, enemy ), 0 );
 		if (!big) return damage;
-		SummonFx.show( SummonFx.HIT, ordinal(), enemy.pos, 1f, !flip( m, enemy ), 0.12f );
+		if (!SummonFx.fine( ordinal() )) SummonFx.show( SummonFx.HIT, ordinal(), enemy.pos, 1f, !flip( m, enemy ), 0.12f );
 		if (m.sprite != null && m.sprite.parent != null) m.sprite.showStatus( color, title() );
 		TamerPartner.Bond b = m.buff( TamerPartner.Bond.class );
 		switch (basic){

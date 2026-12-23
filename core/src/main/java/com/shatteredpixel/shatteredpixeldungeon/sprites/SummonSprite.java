@@ -183,6 +183,10 @@ public abstract class SummonSprite extends MobSprite {
 				zap.frames( frames, 42, 43, 44, 45, 46, 47 );
 				castAnim = new Animation( 11, false );
 				castAnim.frames( frames, 42, 43, 44, 44, 45, 46, 47 );
+			} else {
+				//기존 4성: 기운을 모으는 동작(특별 대기 앞부분)에서 이어 내지름
+				castAnim = new Animation( 16, false );
+				castAnim.frames( frames, 27, 28, 29, 30, 31, 14, 15, 16, 17, 18, 19 );
 			}
 			play( idle );
 		}

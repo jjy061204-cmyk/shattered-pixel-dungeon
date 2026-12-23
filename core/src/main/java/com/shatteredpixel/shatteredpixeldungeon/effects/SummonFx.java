@@ -2,6 +2,7 @@
  * Mirror Pixel Dungeon (Shattered Pixel Dungeon 모드)
  * 4성 이상 소환수의 전용 이펙트 (effects/summon_*.png, tools/art-src/summoner/summon_fx.py)
  *  hit 평타 32x32 7장 · ult 고유기 64x64 10장 · bolt 투사체와 혀·촉수 24x16 4장 — 줄은 SummonSignature 차례
+ *  앞 여덟 줄(기존 4성)은 effects/summon4/<이름>.png의 정밀판(Fine, 0.5배 — summon_fx4.py): 고유기 192x192 16장 · 네 번째 전용타 128x128 12장 · 평타 96x96 9장 · 투사체 48x32 4장
  *  skill 고유 기술 공용 48x48 8장 8줄 (흰 그림을 기술 빛깔로 물들임)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -26,7 +27,19 @@ import com.watabou.utils.PointF;
 
 public class SummonFx extends Image {
 
-	public static final int HIT = 0, ULT = 1, SKILL = 2;
+	public static final int HIT = 0, ULT = 1, SKILL = 2, BIG = 3;
+
+	//정밀판이 있는 줄 (SummonSignature 차례)
+	private static final String[] FINE = { "monolith_golem", "minotaur", "harpy", "siren", "mermaid", "griffin", "unicorn", "dullahan" };
+	public static boolean fine( int row ){ return row >= 0 && row < FINE.length; }
+	private static String fineTex( int row ){ return "effects/summon4/" + FINE[row] + ".png"; }
+	private static final float FINE_SCALE = 0.5f;
+
+	//도트 한 칸이 화면에서 정수 픽셀이 되게 맞춤
+	private static float snap( float scale ){
+		float z = com.watabou.noosa.Camera.main == null ? 1f : com.watabou.noosa.Camera.main.zoom;
+		return Math.max( 1, Math.round( scale * z ) ) / z;
+	}
 
 	//고유 기술 공용 이펙트 줄
 	public static final int PULSE = 0, WARD = 1, HEAL = 2, DASH = 3, STRIKE = 4, CHAIN = 5, ROAR = 6, SPLASH = 7;
@@ -50,13 +63,69 @@ public class SummonFx extends Image {
 		visible = delay <= 0;
 	}
 
+	//정밀판: 종류마다 칸 크기·장수·시트 윗줄·한 줄에 놓인 장수·한 장 시간·바닥 줄(가운데에서 아래로 몇 칸)
+	private static class Fine extends Image {
+		private final int size, frames, top, cols;
+		private final float dur;
+		private float delay, time = 0;
+
+		private Fine( int type, int row, float delay ){
+			super( fineTex( row ) );
+			boolean u = type == ULT, b = type == BIG;
+			size = u ? 192 : b ? 128 : 96;
+			frames = u ? 16 : b ? 12 : 9;
+			top = u ? 0 : b ? 384 : 512;
+			cols = u ? 8 : 16;
+			dur = u ? 0.065f : b ? 0.05f : 0.036f;
+			this.delay = delay;
+			set( 0 );
+			origin.set( size / 2f );
+			visible = delay <= 0;
+		}
+
+		private void set( int f ){
+			frame( f % cols * size, top + f / cols * size, size, size );
+		}
+
+		@Override
+		public void update(){
+			super.update();
+			if (delay > 0){
+				delay -= Game.elapsed;
+				if (delay > 0) return;
+				visible = true;
+			}
+			time += Game.elapsed;
+			int f = (int) (time / dur);
+			if (f >= frames) killAndErase();
+			else set( f );
+		}
+	}
+
+	private static void showFine( int type, int row, int cell, float scale, boolean flip, float delay ){
+		Fine fx = new Fine( type, row, delay );
+		float s = snap( FINE_SCALE * (type == ULT ? Math.max( 1f, scale * 0.72f ) : 1f) );
+		fx.scale.set( s );
+		fx.flipHorizontal = flip;
+		//바닥에 그린 마법진·금이 대상의 발밑에 오게
+		float ground = type == ULT ? 46 : type == BIG ? 33 : 0;
+		float cx = (cell % Dungeon.level.width() + 0.5f) * DungeonTilemap.SIZE;
+		float cy = (cell / Dungeon.level.width() + 0.5f) * DungeonTilemap.SIZE + (ground > 0 ? 5 - ground * s : -3);
+		fx.x = cx - fx.size / 2f;
+		fx.y = cy - fx.size / 2f;
+		GameScene.effect( fx );
+	}
+
 	//cell 가운데(조금 위)에 띄움
 	public static SummonFx show( int type, int row, int cell, float scale, boolean flip, float delay ){
 		if (row < 0 || Dungeon.level == null || cell < 0 || cell >= Dungeon.level.length() || !Dungeon.level.heroFOV[cell]) return null;
+		if (fine( row ) && type != SKILL){
+			showFine( type, row, cell, scale, flip, delay );
+			return null;
+		}
+		if (type == BIG) type = HIT;
 		SummonFx fx = new SummonFx( type, row, delay );
-		//도트 한 칸이 화면에서 정수 픽셀이 되게 맞춤
-		float z = com.watabou.noosa.Camera.main == null ? 1f : com.watabou.noosa.Camera.main.zoom;
-		fx.scale.set( Math.max( 1, Math.round( scale * z ) ) / z );
+		fx.scale.set( snap( scale ) );
 		fx.flipHorizontal = flip;
 		float cx = (cell % Dungeon.level.width() + 0.5f) * DungeonTilemap.SIZE;
 		float cy = (cell / Dungeon.level.width() + 0.5f) * DungeonTilemap.SIZE - (type == ULT ? 6 : 3);
@@ -125,14 +194,22 @@ public class SummonFx extends Image {
 		private Callback callback;
 
 		private Bolt( int row, PointF a, PointF b, Callback callback, boolean lash ){
-			super( "effects/summon_bolt.png" );
-			film = new TextureFilm( texture, 24, 16 );
+			super( fine( row ) ? fineTex( row ) : "effects/summon_bolt.png" );
+			film = fine( row ) ? null : new TextureFilm( texture, 24, 16 );
 			this.row = row; this.a = a; this.b = b; this.callback = callback; this.lash = lash;
 			dist = Math.max( 1f, PointF.distance( a, b ) );
-			frame( film.get( row * 4 ) );
+			set( 0 );
 			angle = (float) Math.toDegrees( Math.atan2( b.y - a.y, b.x - a.x ) );
-			if (lash) origin.set( 0, 8 ); else origin.set( 15, 8 );
+			if (film == null){
+				origin.set( 30, 16 );
+				scale.set( snap( FINE_SCALE ) );
+			} else if (lash) origin.set( 0, 8 ); else origin.set( 15, 8 );
 			place( 0 );
+		}
+
+		private void set( int f ){
+			if (film == null) frame( 864 + f % 2 * 48, 512 + f / 2 * 32, 48, 32 );
+			else frame( film.get( row * 4 + f ) );
 		}
 
 		private void place( float t ){
@@ -157,7 +234,7 @@ public class SummonFx extends Image {
 		public void update(){
 			super.update();
 			time += Game.elapsed;
-			frame( film.get( row * 4 + (int) (time / 0.06f) % 4 ) );
+			set( (int) (time / 0.06f) % 4 );
 			if (lash){
 				if (time < LASH) place( time / LASH );
 				else {
@@ -190,7 +267,7 @@ public class SummonFx extends Image {
 			super( src );
 			x = src.x; y = src.y; angle = src.angle;
 			origin.set( src.origin );
-			scale.set( 0.75f );
+			scale.set( src.scale.x * 0.75f );
 			am = 0.5f;
 		}
 		@Override
