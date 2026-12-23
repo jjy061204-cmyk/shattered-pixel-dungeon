@@ -98,7 +98,7 @@ public class SummonVault extends TamingCapsule {
 	public void restTick(){
 		int p = com.shatteredpixel.shatteredpixeldungeon.Dungeon.hero == null ? 0
 				: com.shatteredpixel.shatteredpixeldungeon.Dungeon.hero.pointsInTalent( com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent.QUICK_REST );
-		float rate = 1f + 0.5f * p;
+		float rate = 1f + 0.25f * p;
 		SummonTome tome = SummonTome.held( com.shatteredpixel.shatteredpixeldungeon.Dungeon.hero );
 		if (tome != null) tome.tick();
 		for (com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob m : stored){

@@ -222,6 +222,9 @@ public class SummonTome extends MeleeWeapon {
 			}
 		}
 		skillCd = SKILL_CD;
+		//계약의 소환사: 차원 결속이 지휘력 1을 되돌려 줌
+		com.shatteredpixel.shatteredpixeldungeon.actors.buffs.CommandOrders co = com.shatteredpixel.shatteredpixeldungeon.actors.buffs.CommandOrders.get( hero );
+		if (co != null) co.regain( 1f );
 		GLog.p( Messages.get( this, "skill_used" ) );
 		Sample.INSTANCE.play( Assets.Sounds.CHARMS, 1f, 1.2f );
 		hero.sprite.operate( hero.pos );
@@ -306,7 +309,7 @@ public class SummonTome extends MeleeWeapon {
 		int ink = hero.pointsInTalent( com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent.ARCANE_INK );
 		if (ink > 0){
 			int extra = 0;
-			for (int i = 0; i < made; i++) if (Random.Float() < 0.2f * ink) extra++;
+			for (int i = 0; i < made; i++) if (Random.Float() < 0.1f * ink) extra++;
 			made += extra;
 		}
 		if (made > 0){

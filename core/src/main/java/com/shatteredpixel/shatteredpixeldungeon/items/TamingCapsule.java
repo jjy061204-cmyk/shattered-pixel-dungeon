@@ -336,6 +336,7 @@ public class TamingCapsule extends Item {
 	//빠른 휴식 특성: 체력 35%(+2는 25%)면 다시 나올 수 있음
 	public static float summonThreshold(){
 		int p = Dungeon.hero == null ? 0 : Dungeon.hero.pointsInTalent( com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent.QUICK_REST );
+		if (com.shatteredpixel.shatteredpixeldungeon.AnotherMode.isSummoner( Dungeon.hero )) return 0.5f - 0.05f * p;   //소환서에서는 0.15를 뺌 → 35% · 30% · 25%
 		return p <= 0 ? 0.5f : (p >= 2 ? 0.25f : 0.35f);
 	}
 
@@ -385,7 +386,10 @@ public class TamingCapsule extends Item {
 		hero.sprite.zap( m.pos );
 		GLog.i( Messages.get( this, "summoned", m.name() ) );
 		com.shatteredpixel.shatteredpixeldungeon.actors.mobs.summons.LegendVoice.say( m, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.summons.LegendVoice.APPEAR );
-		hero.spendAndNext( 1f );
+		//군세의 소환사: 적이 보이지 않고 빈자리가 있으면 턴을 쓰지 않음
+		if (old == null && hero.visibleEnemies() == 0 && com.shatteredpixel.shatteredpixeldungeon.AnotherMode.isSummoner( hero )
+				&& hero.subClass == com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroSubClass.PACKMASTER) hero.next();
+		else hero.spendAndNext( 1f );
 		updateQuickslot();
 	}
 

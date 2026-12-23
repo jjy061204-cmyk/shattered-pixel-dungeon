@@ -106,6 +106,7 @@ public class WndHeroInfo extends WndTabbed {
 		final int maxH = Math.max( MIN_HEIGHT, (int) PixelScene.uiCamera.height - 60 );
 		final Component heroView;
 		if (heroInfo.height() > maxH){
+			heroInfo.setSize( WIDTH - 4, MIN_HEIGHT );   //오른쪽 스크롤 막대 자리
 			ScrollPane sp = new ScrollPane( heroInfo );
 			add( sp );
 			sp.setRect( 0, 0, WIDTH, maxH );
@@ -173,6 +174,8 @@ public class WndHeroInfo extends WndTabbed {
 
 		layoutTabs();
 		talentInfo.layout();
+		//모드: 창 크기가 정해진 뒤 스크롤 칸의 화면 위치를 다시 맞춤 (글이 오른쪽 아래로 밀려 잘리던 문제)
+		placeHeroScroll();
 
 		select(0);
 
@@ -180,10 +183,14 @@ public class WndHeroInfo extends WndTabbed {
 
 	private ScrollPane heroScroll;
 
+	private void placeHeroScroll(){
+		if (heroScroll != null) heroScroll.setRect( heroScroll.left(), heroScroll.top(), heroScroll.width(), heroScroll.height() );
+	}
+
 	@Override
 	public void offset(int xOffset, int yOffset) {
 		super.offset(xOffset, yOffset);
-		if (heroScroll != null) heroScroll.setRect( heroScroll.left(), heroScroll.top(), heroScroll.width(), heroScroll.height() );
+		placeHeroScroll();
 		talentInfo.layout();
 	}
 

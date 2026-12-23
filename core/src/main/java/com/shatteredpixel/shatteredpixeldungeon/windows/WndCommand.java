@@ -35,7 +35,8 @@ public class WndCommand extends Window {
 	private static final int GAP = 2;
 
 	public WndCommand( final CommandOrders orders ){
-		super();
+		super( 0, 0, com.shatteredpixel.shatteredpixeldungeon.AnotherMode.isSummoner( com.shatteredpixel.shatteredpixeldungeon.Dungeon.hero )
+				? com.shatteredpixel.shatteredpixeldungeon.ui.SummonPane.windowChrome() : com.shatteredpixel.shatteredpixeldungeon.Chrome.get( com.shatteredpixel.shatteredpixeldungeon.Chrome.Type.WINDOW ) );
 		final Hero hero = Dungeon.hero;
 		final Mob p = TamerPartner.activePartner();
 		final TamerPartner.Bond b = TamerPartner.bond( p );

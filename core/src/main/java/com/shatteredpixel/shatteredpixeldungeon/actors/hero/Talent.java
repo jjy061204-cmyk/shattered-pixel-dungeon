@@ -604,7 +604,7 @@ public enum Talent {
 
 	public static void onTalentUpgraded( Hero hero, Talent talent ){
 		//모드: 강인한 동료 - 동료들의 최대 체력을 바로 다시 셈
-		if (talent == HARDY_PARTNERS){
+		if (talent == HARDY_PARTNERS || talent == ETHER_BODY){
 			com.shatteredpixel.shatteredpixeldungeon.items.TamingCapsule cap = com.shatteredpixel.shatteredpixeldungeon.items.TamingCapsule.get();
 			if (cap != null) cap.refreshPartners();
 		}

@@ -134,7 +134,7 @@ public class ContractRing extends Artifact {
 		int ink = hero.pointsInTalent( com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent.ARCANE_INK );
 		if (ink > 0){
 			int extra = 0;
-			for (int i = 0; i < made; i++) if (com.watabou.utils.Random.Float() < 0.2f * ink) extra++;
+			for (int i = 0; i < made; i++) if (com.watabou.utils.Random.Float() < 0.1f * ink) extra++;
 			made += extra;
 		}
 		if (made > 0){

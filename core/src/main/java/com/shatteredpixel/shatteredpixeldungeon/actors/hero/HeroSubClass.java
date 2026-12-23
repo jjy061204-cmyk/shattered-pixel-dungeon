@@ -81,12 +81,18 @@ public enum HeroSubClass {
 		this.icon = icon;
 	}
 	
+	//모드: 소환사(어나더 테이머)는 같은 전직도 다른 이름·설명으로
+	private String key(){
+		return (this == PACKMASTER || this == COMMANDER)
+				&& com.shatteredpixel.shatteredpixeldungeon.AnotherMode.drawAnother( HeroClass.TAMER ) ? "summoner_" + name() : name();
+	}
+
 	public String title() {
-		return Messages.get(this, name());
+		return Messages.get(this, key());
 	}
 
 	public String shortDesc() {
-		return Messages.get(this, name()+"_short_desc");
+		return Messages.get(this, key()+"_short_desc");
 	}
 
 	public String desc() {
@@ -102,7 +108,7 @@ public enum HeroSubClass {
 			}
 			return desc;
 		} else {
-			return Messages.get(this, name() + "_desc");
+			return Messages.get(this, key() + "_desc");
 		}
 	}
 

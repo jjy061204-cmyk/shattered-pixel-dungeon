@@ -87,7 +87,13 @@ public class AnotherMode {
 
 	//기록·저장 칸에 쓰는 이름: 전직 전이면 어나더 이름
 	public static String className( HeroClass cls, com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroSubClass sub, boolean another ){
-		if (sub != null && sub != com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroSubClass.NONE) return sub.title();
+		if (sub != null && sub != com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroSubClass.NONE){
+			Boolean was = lookOverride;
+			lookOverride = another;
+			String t = sub.title();
+			lookOverride = was;
+			return t;
+		}
 		return another && supported( cls ) ? title( cls ) : cls.title();
 	}
 
@@ -114,7 +120,7 @@ public class AnotherMode {
 
 	//소환사로 하는 판에서는 동료·캡슐 문구의 '테이머/동료/캡슐'을 '소환사/소환수/소환서'로 바꿔 보여 줌
 	private static final String[] REWORD_KEYS = { "actors.mobs.tamerpartner.", "windows.wndtamer.", "ui.partnerpane.",
-			"actors.mobs.summons.", "items.potions.potionofexperience.partner", "items.tamingcapsule." };
+			"actors.mobs.summons.", "items.potions.potionofexperience.partner", "items.tamingcapsule.", "windows.wndcommand." };
 	private static final String[][] REWORD_KO = {
 			{"테이밍 캡슐로 잡아", "이차원 소환서로 불러내"},
 			{"캡슐에서", "소환서에서"}, {"캡슐로", "소환서로"}, {"캡슐을", "소환서를"}, {"캡슐이", "소환서가"},
@@ -124,13 +130,26 @@ public class AnotherMode {
 			{"Taming Capsule", "Summoning Tome"}, {"taming capsule", "summoning tome"}, {"capsule", "tome"}, {"Capsule", "Tome"},
 			{"Tamer", "Summoner"}, {"tamer", "summoner"}, {"partner", "summon"}, {"Partner", "Summon"} };
 
+	//전직 특성에 나오는 전직 이름 (특성 문구에만)
+	private static final String[][] REWORD_TALENT = {
+			{"무리 지휘관이", "군세의 소환사가"}, {"지휘관의", "계약의 소환사의"}, {"큰 무리", "큰 군세"}, {"무리 사냥", "군세의 사냥"}, {"무리의 사기", "군세의 사기"},
+			{"Packmaster", "Legion Summoner"}, {"Commander", "Pact Summoner"}, {"Larger Pack", "Larger Legion"}, {"Pack Hunt", "Legion Hunt"}, {"Pack Morale", "Legion Morale"} };
+
+	//지금 보는 화면이 소환사인지: 영웅 선택 화면에서는 고른 모습, 게임 안에서는 지금 영웅
+	private static boolean summonerView(){
+		if (lookOverride != null) return lookOverride && GamesInProgress.selectedClass == HeroClass.TAMER;
+		return isSummoner( Dungeon.hero );
+	}
+
 	public static String reword( String key, String value ){
-		if (value == null || !isSummoner( Dungeon.hero )) return value;
+		if (value == null || !summonerView()) return value;
 		boolean hit = false;
 		for (String k : REWORD_KEYS) if (key.startsWith( k )) { hit = true; break; }
 		if (!hit && key.startsWith( "actors.hero.talent." )
-				&& com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon.scene() instanceof com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene){
+				&& (lookOverride != null
+					|| com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon.scene() instanceof com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene)){
 			hit = true;
+			for (String[] r : REWORD_TALENT) value = value.replace( r[0], r[1] );
 		}
 		if (!hit) return value;
 		for (String[] r : REWORD_KO) value = value.replace( r[0], r[1] );

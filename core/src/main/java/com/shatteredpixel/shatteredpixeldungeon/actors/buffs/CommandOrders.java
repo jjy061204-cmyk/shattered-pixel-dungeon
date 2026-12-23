@@ -47,6 +47,11 @@ public class CommandOrders extends Buff implements ActionIndicator.Action {
 		return true;
 	}
 
+	public void regain( float n ){
+		points = Math.min( MAX_POINTS, points + n );
+		ActionIndicator.refresh();
+	}
+
 	@Override
 	public boolean act(){
 		if (points < MAX_POINTS && target instanceof Hero){
@@ -108,7 +113,7 @@ public class CommandOrders extends Buff implements ActionIndicator.Action {
 
 	@Override
 	public int indicatorColor(){
-		return 0x8A4A2A;
+		return com.shatteredpixel.shatteredpixeldungeon.AnotherMode.isSummoner( Dungeon.hero ) ? 0x4A44A0 : 0x8A4A2A;
 	}
 
 	@Override

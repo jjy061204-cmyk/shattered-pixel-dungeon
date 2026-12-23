@@ -1203,7 +1203,8 @@ public class TamerPartner {
 		}
 
 		public int computeHT(){
-			float t = 1f + 0.1f * talent( com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent.HARDY_PARTNERS );
+			//소환사의 '에테르 육체'는 아래 summonHT에서 절반만 들어감 → 점수마다 실제 +4%
+			float t = 1f + (com.shatteredpixel.shatteredpixeldungeon.AnotherMode.isSummoner( Dungeon.hero ) ? 0.08f : 0.1f) * talent( com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent.HARDY_PARTNERS );
 			t += statSum( Tpl.STAT_HP );
 			if (target instanceof com.shatteredpixel.shatteredpixeldungeon.actors.mobs.summons.SummonMob){
 				return summonHT( (com.shatteredpixel.shatteredpixeldungeon.actors.mobs.summons.SummonMob) target, t ) + devoured;
@@ -1310,11 +1311,16 @@ public class TamerPartner {
 				level++;
 				tp++;
 				//훈련 교관 +2: 짝수 레벨마다 훈련 점수 1점 더
-				if (talent( com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent.DRILL_MASTER ) >= 2 && level % 2 == 0) tp++;
+				if (talent( com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent.DRILL_MASTER ) >= 2 && level % drillStep() == 0) tp++;
 			}
 			if (level >= MAX_LEVEL) exp = 0;
 			else if (level >= cap) exp = Math.min( exp, expToLevel( level ) );
 			if (level > from) onLevelUp( from, before );
+		}
+
+		//훈련 교관 +2는 2레벨마다, 소환사의 '소환 훈련' +2는 4레벨마다
+		static int drillStep(){
+			return com.shatteredpixel.shatteredpixeldungeon.AnotherMode.isSummoner( Dungeon.hero ) ? 4 : 2;
 		}
 
 		//테이머 레벨이 올라 상한이 풀리면 모아 둔 경험치로 이어서 오름
@@ -1330,7 +1336,7 @@ public class TamerPartner {
 			for (int i = 0; i < n && level < cap; i++){
 				level++;
 				tp++;
-				if (talent( com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent.DRILL_MASTER ) >= 2 && level % 2 == 0) tp++;
+				if (talent( com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent.DRILL_MASTER ) >= 2 && level % drillStep() == 0) tp++;
 			}
 			if (level >= MAX_LEVEL) exp = 0;
 			if (level > from) onLevelUp( from, before );
@@ -2234,7 +2240,7 @@ public class TamerPartner {
 			//공격 지시 대상에게는 피해 +20%
 			if (enemy != null && b.focusId == enemy.id()) f *= 1.2f;
 			if (enemy != null && enemy.buff( PackMark.class ) != null){
-				f *= 1f + 0.15f * Bond.talent( com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent.PACK_TACTICS );
+				f *= 1f + (com.shatteredpixel.shatteredpixeldungeon.AnotherMode.isSummoner( Dungeon.hero ) ? 0.06f : 0.15f) * Bond.talent( com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent.PACK_TACTICS );
 			}
 			return f;
 		}
@@ -2634,7 +2640,7 @@ public class TamerPartner {
 		if (share > 0){
 			for (Mob m : cap.stored){
 				Bond sb = m.buff( Bond.class );
-				if (sb != null && sb.level < MAX_LEVEL) sb.gainExp( Math.max( 1, Math.round( expFor( killed, sb.level ) * 0.25f * share ) ) );
+				if (sb != null && sb.level < MAX_LEVEL) sb.gainExp( Math.max( 1, Math.round( expFor( killed, sb.level ) * (com.shatteredpixel.shatteredpixeldungeon.AnotherMode.isSummoner( Dungeon.hero ) ? 0.15f : 0.25f) * share ) ) );
 			}
 		}
 	}
@@ -2643,7 +2649,7 @@ public class TamerPartner {
 	public static void onFoodEaten( Hero hero ){
 		int pts = hero.pointsInTalent( com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent.TAMERS_MEAL );
 		if (pts <= 0) return;
-		float pct = pts >= 2 ? 0.35f : 0.2f;
+		float pct = com.shatteredpixel.shatteredpixeldungeon.AnotherMode.isSummoner( hero ) ? (pts >= 2 ? 0.18f : 0.1f) : (pts >= 2 ? 0.35f : 0.2f);
 		ArrayList<Mob> out = activePartners();
 		if (!out.isEmpty()){
 			for (Mob p : out){
@@ -2801,6 +2807,7 @@ public class TamerPartner {
 		if (target != Dungeon.hero && bond( target ) == null) return dmg;
 		for (Mob p : activePartners()){
 			if ((target == Dungeon.hero || target == p) && Dungeon.level.distance( p.pos, Dungeon.hero.pos ) <= 2){
+				if (com.shatteredpixel.shatteredpixeldungeon.AnotherMode.isSummoner( Dungeon.hero )) return Math.round( dmg * (pts >= 2 ? 0.92f : 0.96f) );
 				return Math.round( dmg * (pts >= 2 ? 0.85f : 0.92f) );
 			}
 		}
