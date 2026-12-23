@@ -117,7 +117,7 @@ public enum Rankings {
 		rec.armorTier	= Dungeon.hero.tier();
 		rec.herolevel	= Dungeon.hero.lvl;
 		if (Statistics.highestAscent == 0){
-			rec.depth = Statistics.deepestFloor;
+			rec.depth = InvertedDungeon.floor( Statistics.deepestFloor );
 			rec.ascending = false;
 		} else {
 			rec.depth = Statistics.highestAscent;
@@ -521,7 +521,9 @@ public enum Rankings {
 
 		public String desc(){
 			if (win){
-				if (ascending){
+				if (cause == InvertedDungeon.class){
+					return Messages.get(InvertedDungeon.class, "escaped");
+				} else if (ascending){
 					return Messages.get(this, "ascended");
 				} else {
 					return Messages.get(this, "won");

@@ -43,7 +43,7 @@ public class VampireCastleLevel extends CavesLevel {
 	}
 
 	private boolean castle(){
-		return Dungeon.depth >= 13;
+		return com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.eq() >= 13;
 	}
 
 	@Override
@@ -69,7 +69,7 @@ public class VampireCastleLevel extends CavesLevel {
 
 	@Override
 	public String entryText() {
-		return Dungeon.depth == 11 ? Messages.get( this, "entry" ) : null;
+		return com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.eq() == 11 ? Messages.get( this, "entry" ) : null;
 	}
 
 	@Override
@@ -95,14 +95,14 @@ public class VampireCastleLevel extends CavesLevel {
 	protected int specialRooms( boolean forceMax ) {
 		int n = super.specialRooms( forceMax );
 		//13층: 성배 제단이 특수방 하나를 대신함
-		if (Dungeon.depth == 13) n = Math.max( 1, n - 1 );
+		if (com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.eq() == 13) n = Math.max( 1, n - 1 );
 		return n;
 	}
 
 	// ── 장치 ──
 
 	private int coffinCount(){
-		switch (Dungeon.depth){
+		switch (com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.eq()){
 			case 12: case 13: return 1;
 			case 14:          return 2;
 			default:          return 0;
@@ -148,7 +148,7 @@ public class VampireCastleLevel extends CavesLevel {
 		}
 
 		//14층: 큰 방 천장의 샹들리에
-		if (Dungeon.depth == 14){
+		if (com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.eq() == 14){
 			int chandeliers = 1 + Random.Int( 2 );
 			for (int tries = 0; tries < 60 && chandeliers > 0; tries++){
 				Room r = Random.element( rooms );
@@ -160,7 +160,7 @@ public class VampireCastleLevel extends CavesLevel {
 		}
 
 		//13층: 성배 제단
-		if (Dungeon.depth == 13){
+		if (com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.eq() == 13){
 			for (int tries = 0; tries < 60; tries++){
 				int cell = randomPropCell( 6 );
 				if (cell != -1 && addProp( GrailAltar.create(), cell )) break;

@@ -211,6 +211,7 @@ public class Tengu extends Mob {
 	@Override
 	public void die( Object cause ) {
 		
+		//모드: 뒤집힌 던전에서는 두 번째 보스(광산)가 가면을 지님
 		if (Dungeon.hero.subClass == HeroSubClass.NONE) {
 			Dungeon.level.drop( new TengusMask(), pos ).sprite.drop();
 		}

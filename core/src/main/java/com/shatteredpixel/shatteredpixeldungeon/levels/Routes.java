@@ -103,15 +103,16 @@ public class Routes {
 	public static boolean needsChoice( LevelTransition transition ){
 		if (Dungeon.branch != 0 || transition.type != LevelTransition.Type.REGULAR_EXIT) return false;
 		if (Dungeon.depth == 10 && caves == null) return true;
-		if (Dungeon.depth == 20 && halls == null) return true;
+		if (Dungeon.depth == 20 && halls == null && !com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.on()) return true;
 		return false;
 	}
 
 	//낭떠러지·구덩이 함정으로 떨어질 때도 갈림길을 골라야 하는지 (10층→광산, 20층→지옥)
 	public static boolean needsFallChoice(){
+		if (com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.on()) return false;   //떨어지면 지나온 아래층
 		if (Dungeon.branch != 0) return false;
 		if (Dungeon.depth == 10 && caves == null) return true;
-		if (Dungeon.depth == 20 && halls == null) return true;
+		if (Dungeon.depth == 20 && halls == null && !com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.on()) return true;
 		return false;
 	}
 
@@ -142,7 +143,7 @@ public class Routes {
 			public void call() {
 				GameScene.show( new WndOptions( Icons.get( Icons.STAIRS ),
 						Messages.get( Routes.class, isCaves ? "title_caves" : "title_halls" ),
-						Messages.get( Routes.class, isCaves ? "msg_caves" : "msg_halls" ),
+						Messages.get( Routes.class, isCaves ? (com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.on() ? "msg_caves_up" : "msg_caves") : "msg_halls" ),
 						labels ){
 					@Override
 					protected void onSelect( int index ) {
@@ -183,7 +184,7 @@ public class Routes {
 		String desc = isCaves ? ((Caves) o).desc() : ((Halls) o).desc();
 		int danger = isCaves ? ((Caves) o).danger : ((Halls) o).danger;
 		GameScene.show( new WndOptions( Icons.get( Icons.STAIRS ), title,
-				desc + "\n\n" + Messages.get( Routes.class, "danger", stars( danger ) ) + "\n\n" + Messages.get( Routes.class, "confirm_msg" ),
+				desc + "\n\n" + Messages.get( Routes.class, "danger", stars( danger ) ) + "\n\n" + Messages.get( Routes.class, com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.on() ? "confirm_msg_up" : "confirm_msg" ),
 				Messages.get( Routes.class, "confirm_yes" ), Messages.get( Routes.class, "confirm_no" ) ){
 			@Override
 			protected void onSelect( int index ) {

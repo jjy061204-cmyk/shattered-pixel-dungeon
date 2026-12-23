@@ -106,6 +106,9 @@ public class AscensionChallenge extends Buff {
 		//모드: 깨어진 이차원(26~29층)의 적은 층마다 정한 배율 (RiftEmpowered)
 		float rift = RiftEmpowered.modifier( ch );
 		if (rift > 0) return rift;
+		//모드: 뒤집힌 던전 (피해 배율. 체력·명중·회피·방어는 InvertedDungeon.modifier)
+		float inv = com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.dmgModifier( ch );
+		if (inv > 0) return inv;
 
 		if (Dungeon.hero == null || Dungeon.hero.buff(AscensionChallenge.class) == null){
 			return 1;

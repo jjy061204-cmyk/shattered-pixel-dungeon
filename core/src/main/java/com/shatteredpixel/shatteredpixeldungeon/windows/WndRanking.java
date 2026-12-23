@@ -237,7 +237,7 @@ public class WndRanking extends WndTabbed {
 					pos = statSlot(this, Messages.get(this, "str"), Integer.toString(Dungeon.hero.STR), pos);
 				pos = statSlot(this, Messages.get(this, "duration"), num.format((int) Statistics.duration), pos);
 				if (Statistics.highestAscent == 0) {
-					pos = statSlot(this, Messages.get(this, "depth"), num.format(Statistics.deepestFloor), pos);
+					pos = statSlot(this, Messages.get(this, "depth"), num.format(com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.floor(Statistics.deepestFloor)), pos);
 				} else {
 					pos = statSlot(this, Messages.get(this, "ascent"), num.format(Statistics.highestAscent), pos);
 				}
@@ -481,9 +481,9 @@ public class WndRanking extends WndTabbed {
 				cb.active = false;
 
 				if (i > 0) {
-					pos += 1;
+					pos += 0;
 				}
-				cb.setRect( 0, pos, WIDTH-16, 15 );
+				cb.setRect( 0, pos, WIDTH-16, 14 );
 
 				add( cb );
 
@@ -496,7 +496,7 @@ public class WndRanking extends WndTabbed {
 						);
 					}
 				};
-				info.setRect(cb.right(), pos, 16, 15);
+				info.setRect(cb.right(), pos, 16, 14);
 				add(info);
 
 				pos = cb.bottom();

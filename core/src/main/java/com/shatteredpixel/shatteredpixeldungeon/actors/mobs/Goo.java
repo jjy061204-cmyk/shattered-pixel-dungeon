@@ -68,13 +68,20 @@ public class Goo extends Mob {
 	public int damageRoll() {
 		int min = 1;
 		int max = (HP*2 <= HT) ? 12 : 8;
+		int pump = 3;
+		//모드: 뒤집힌 던전의 마지막 보스 (드워프 왕의 공격력)
+		if (com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.on()){
+			min = (HP*2 <= HT) ? 16 : 12;
+			max = (HP*2 <= HT) ? 26 : 22;
+			pump = 2;
+		}
 		if (pumpedUp > 0) {
 			pumpedUp = 0;
 			if (enemy == Dungeon.hero) {
 				Statistics.qualifiedForBossChallengeBadge = false;
 				Statistics.bossScores[0] -= 100;
 			}
-			return Random.NormalIntRange( min*3, max*3 );
+			return Random.NormalIntRange( min*pump, max*pump );
 		} else {
 			return Random.NormalIntRange( min, max );
 		}
@@ -107,7 +114,8 @@ public class Goo extends Mob {
 		}
 
 		if (!flying && Dungeon.level.water[pos] && HP < HT) {
-			HP += healInc;
+			int heal = com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.on() ? healInc*4 : healInc;
+			HP += heal;
 			Statistics.qualifiedForBossChallengeBadge = false;
 
 			LockedFloor lock = Dungeon.hero.buff(LockedFloor.class);
@@ -117,7 +125,7 @@ public class Goo extends Mob {
 			}
 
 			if (Dungeon.level.heroFOV[pos] ){
-				sprite.showStatusWithIcon( CharSprite.POSITIVE, Integer.toString(healInc), FloatingText.HEALING );
+				sprite.showStatusWithIcon( CharSprite.POSITIVE, Integer.toString(heal), FloatingText.HEALING );
 			}
 			if (Dungeon.isChallenged(Challenges.STRONGER_BOSSES) && healInc < 3) {
 				healInc++;
@@ -299,6 +307,7 @@ public class Goo extends Mob {
 			Dungeon.level.drop( new GooBlob(), pos + ofs ).sprite.drop( pos );
 		}
 		
+		com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.bossReward( this );
 		Badges.validateBossSlain();
 		if (Statistics.qualifiedForBossChallengeBadge){
 			Badges.validateBossChallengeCompleted();

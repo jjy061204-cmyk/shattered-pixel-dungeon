@@ -71,6 +71,11 @@ public abstract class RegularPainter extends Painter {
 	
 	public RegularPainter setTraps(int num, Class<?>[] classes, float[] chances){
 		nTraps = num;
+		com.shatteredpixel.shatteredpixeldungeon.levels.RegularLevel src = com.shatteredpixel.shatteredpixeldungeon.levels.RegularLevel.trapSource();
+		if (src != null && num > 0){
+			classes = src.trapsForPainter();
+			chances = src.trapWeightsForPainter();
+		}
 		trapClasses = (Class<? extends Trap>[]) classes;
 		trapChances = chances;
 		return this;

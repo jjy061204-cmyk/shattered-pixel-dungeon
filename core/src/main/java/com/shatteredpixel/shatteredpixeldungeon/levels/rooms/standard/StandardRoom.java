@@ -195,7 +195,7 @@ public abstract class StandardRoom extends Room {
 	public static int structureOverride = 0;
 
 	public static StandardRoom createRoom(){
-		int d = depthOverride > 0 ? depthOverride : Dungeon.depth;
+		int d = depthOverride > 0 ? depthOverride : com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.eq();
 		return Reflection.newInstance(rooms.get(Random.chances(chances[d])));
 	}
 	

@@ -904,6 +904,33 @@ public abstract class RegularLevel extends Level {
 				roomExit = r;
 			}
 		}
+		if (com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.on() && Dungeon.branch == 0 && !Dungeon.bossLevel()) flipRooms();
 	}
+
+	@Override
+	protected void flipStairs() {
+		super.flipStairs();
+		flipRooms();
+	}
+
+	private void flipRooms(){
+		Room r = roomEntrance;
+		roomEntrance = roomExit;
+		roomExit = r;
+	}
+
+	//모드: 뒤집힌 던전 — 함정은 지형이 아니라 진행도에 맞는 지역 것으로 (첫 층 지옥에 즉사 함정이 깔리지 않게)
+	public static RegularLevel trapSource(){
+		if (!com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.on() || Dungeon.branch != 0) return null;
+		switch ((Dungeon.depth - 1) / 5){
+			case 0:  return new SewerLevel();
+			case 1:  return new PrisonLevel();
+			case 3:  return new CityLevel();
+			case 4:  return new HallsLevel();
+			default: return null;
+		}
+	}
+	public Class<?>[] trapsForPainter(){ return trapClasses(); }
+	public float[] trapWeightsForPainter(){ return trapChances(); }
 	
 }

@@ -457,7 +457,7 @@ public class Notes {
 				case TEXT: default:
 					return null;
 				case DEPTH:
-					BitmapText text = new BitmapText(Integer.toString(depth()), PixelScene.pixelFont);
+					BitmapText text = new BitmapText(Integer.toString(com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.floor(depth())), PixelScene.pixelFont);
 					text.measure();
 					return text;
 				case ITEM_TYPE:

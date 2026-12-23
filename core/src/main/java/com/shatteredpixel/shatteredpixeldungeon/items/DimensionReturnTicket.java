@@ -92,7 +92,7 @@ public class DimensionReturnTicket extends Item {
 	public String desc() {
 		String desc = super.desc();
 		if (returnDepth > 0) {
-			desc += "\n\n" + Messages.get(this, "dest", returnDepth);
+			desc += "\n\n" + Messages.get(this, "dest", com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.floor( returnDepth ));
 		}
 		return desc;
 	}

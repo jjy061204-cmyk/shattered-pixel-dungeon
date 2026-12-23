@@ -102,7 +102,7 @@ public class TerrainFeaturesTilemap extends DungeonTilemap {
 			}
 		}
 
-		int stage = (Dungeon.depth-1)/5;
+		int stage = (com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.eq()-1)/5;
 		if (Dungeon.depth == 21 && Dungeon.level instanceof LastShopLevel) stage--;
 		stage = Math.min(stage, 4);
 		//모드: 깨어진 이차원(26~29층)은 가져온 지역의 풀 그림

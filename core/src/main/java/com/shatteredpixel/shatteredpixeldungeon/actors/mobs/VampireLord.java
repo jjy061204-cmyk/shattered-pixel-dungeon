@@ -312,7 +312,7 @@ public class VampireLord extends Mob {
 			if (Dungeon.level.heroFOV[c]) CellEmitter.get( c ).burst( BloodParticle.BURST, 3 );
 			Char ch = Actor.findChar( c );
 			if (!foe( ch )) continue;
-			int dmg = stronger() ? Random.NormalIntRange( 16, 24 ) : Random.NormalIntRange( 14, 22 );
+			int dmg = stronger() ? com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.bossDmg( Random.NormalIntRange( 16, 24 ) ) : com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.bossDmg( Random.NormalIntRange( 14, 22 ) );
 			dmg = Math.max( 1, dmg - ch.drRoll() );
 			ch.damage( dmg, this );
 			if (ch.sprite != null) ch.sprite.flash();
@@ -544,7 +544,7 @@ public class VampireLord extends Mob {
 			if (VampireCastle.isLit( c )) litCrossed++;
 			Char ch = Actor.findChar( c );
 			if (!foe( ch )) continue;
-			int dmg = stronger() ? Random.NormalIntRange( 10, 18 ) : Random.NormalIntRange( 8, 16 );
+			int dmg = stronger() ? com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.bossDmg( Random.NormalIntRange( 10, 18 ) ) : com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.bossDmg( Random.NormalIntRange( 8, 16 ) );
 			ch.damage( dmg, this );
 			if (ch.sprite != null) ch.sprite.emitter().burst( BloodParticle.BURST, 6 );
 			if (stronger() && ch.isAlive()) Buff.affect( ch, Bleeding.class ).set( 3 );
@@ -907,7 +907,7 @@ public class VampireLord extends Mob {
 				if (Dungeon.level.heroFOV[c] && !Dungeon.level.solid[c]) CellEmitter.get( c ).burst( BloodParticle.BURST, 2 );
 				Char ch = Actor.findChar( c );
 				if (!foe( ch )) continue;
-				int dmg = stronger() ? Random.NormalIntRange( 10, 16 ) : Random.NormalIntRange( 8, 14 );
+				int dmg = stronger() ? com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.bossDmg( Random.NormalIntRange( 10, 16 ) ) : com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.bossDmg( Random.NormalIntRange( 8, 14 ) );
 				ch.damage( dmg, new BloodBeam() );
 				if (ch.isAlive()) Buff.affect( ch, Bleeding.class ).set( 3 );
 				hurtHero( ch, "beam_kill" );
@@ -956,6 +956,7 @@ public class VampireLord extends Mob {
 			Dungeon.level.drop( new MetalShard(), pos + ofs ).sprite.drop( pos );
 		}
 
+		com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.bossReward( this );
 		Badges.validateBossSlain();
 		if (Statistics.qualifiedForBossChallengeBadge){
 			Badges.validateBossChallengeCompleted();

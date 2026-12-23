@@ -313,6 +313,8 @@ public class Shopkeeper extends NPC {
 		if (Dungeon.hero.buff(AscensionChallenge.class) != null){
 			return Messages.get(this, "talk_ascent");
 		}
+		//모드: 뒤집힌 던전
+		if (com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.on()) return Messages.get(com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.class, "shop_talk");
 		switch (Dungeon.depth){
 			case 6: default:
 				return Messages.get(this, "talk_prison_intro") + "\n\n" + Messages.get(this, "talk_prison_" + Dungeon.hero.heroClass.name());

@@ -252,7 +252,7 @@ public class StartScene extends PixelScene {
 					lastPlayed.text(Messages.get(StartScene.class, "months_ago", diff / (30L * 24 * 60 * 60_000)));
 				}
 				
-				depth.text(Integer.toString(info.depth));
+				depth.text(Integer.toString(com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.floor(info.depth, info.challenges)));
 				depth.measure();
 				
 				level.text(Integer.toString(info.level));

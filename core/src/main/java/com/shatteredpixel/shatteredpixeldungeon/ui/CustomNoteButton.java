@@ -136,12 +136,12 @@ public class CustomNoteButton extends IconButton {
 					top += 17;
 				}
 				int finalI = i;
-				RedButton btnDepth = new RedButton(Integer.toString(finalI)){
+				RedButton btnDepth = new RedButton(Integer.toString(com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.floor(finalI))){
 					@Override
 					protected void onClick() {
 						addNote(WndDepthSelect.this, new Notes.CustomRecord(finalI, "", ""),
 								Messages.get(CustomNoteButton.class, "new_floor"),
-								Messages.get(CustomNoteButton.class, "new_floor_title", finalI));
+								Messages.get(CustomNoteButton.class, "new_floor_title", com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.floor(finalI)));
 					}
 				};
 				btnDepth.setRect(left, top, 23, 16);

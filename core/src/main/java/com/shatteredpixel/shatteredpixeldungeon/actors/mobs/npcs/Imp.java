@@ -303,7 +303,7 @@ public class Imp extends NPC {
 		}
 
 		public static ArrayList<Room> spawn( ArrayList<Room> rooms ) {
-			if (!spawned && Dungeon.depth > 16 && Random.Int( 20 - Dungeon.depth ) == 0) {
+			if (!spawned && com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.eq() > 16 && Random.Int( 20 - com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.eq() ) == 0) {
 
 				rooms.add(new AmbitiousImpRoom());
 				spawned = true;
@@ -395,6 +395,8 @@ public class Imp extends NPC {
 		}
 
 		public static boolean earnedShop() {
+			//모드: 뒤집힌 던전은 임프를 드워프 왕보다 나중에 만나므로 왕의 방 상점이 없음 (4층 상점이 대신)
+			if (com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.on()) return false;
 			return completed && (oldQuest || score > 2000);
 		}
 	}

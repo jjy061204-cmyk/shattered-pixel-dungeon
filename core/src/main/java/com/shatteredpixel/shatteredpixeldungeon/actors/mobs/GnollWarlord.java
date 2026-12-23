@@ -386,7 +386,7 @@ public class GnollWarlord extends Mob {
 
 		if (foe( victim )){
 			if (hit( this, victim, Char.INFINITE_ACCURACY, false )){
-				int dmg = Random.NormalIntRange( 20, 32 ) - victim.drRoll();
+				int dmg = com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.bossDmg( Random.NormalIntRange( 20, 32 ) ) - victim.drRoll();
 				victim.damage( Math.max( 1, dmg ), this );
 				if (victim.sprite != null) victim.sprite.flash();
 				Sample.INSTANCE.play( Assets.Sounds.HIT_STRONG );
@@ -469,7 +469,7 @@ public class GnollWarlord extends Mob {
 			Char ch = Actor.findChar( c );
 			if (!foe( ch )) continue;
 			if (hit( this, ch, Char.INFINITE_ACCURACY, false )){
-				int dmg = Random.NormalIntRange( 14, 24 ) - ch.drRoll();
+				int dmg = com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.bossDmg( Random.NormalIntRange( 14, 24 ) ) - ch.drRoll();
 				ch.damage( Math.max( 1, dmg ), this );
 				if (ch.sprite != null) ch.sprite.flash();
 				hurtHero( ch, 100, "whirl_kill" );
@@ -535,7 +535,7 @@ public class GnollWarlord extends Mob {
 			if (stronger() && outer && !Dungeon.level.solid[c]) GameScene.add( Blob.seed( c, 3, Fire.class ) );
 			Char ch = Actor.findChar( c );
 			if (!foe( ch )) continue;
-			int dmg = stronger() ? Random.NormalIntRange( 18, 28 ) : Random.NormalIntRange( 16, 26 );
+			int dmg = stronger() ? com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.bossDmg( Random.NormalIntRange( 18, 28 ) ) : com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.bossDmg( Random.NormalIntRange( 16, 26 ) );
 			ch.damage( dmg, this );
 			if (ch.sprite != null) ch.sprite.flash();
 			hurtHero( ch, 150, "slam_kill" );
@@ -615,7 +615,7 @@ public class GnollWarlord extends Mob {
 			if (Dungeon.level.heroFOV[c] && !Dungeon.level.solid[c]) CellEmitter.get( c ).burst( Speck.factory( Speck.ROCK ), 3 );
 			Char ch = Actor.findChar( c );
 			if (!foe( ch )) continue;
-			ch.damage( Random.NormalIntRange( 12, 20 ), this );
+			ch.damage( com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.bossDmg( Random.NormalIntRange( 12, 20 ) ), this );
 			hurtHero( ch, 100, "leap_kill" );
 			if (ch.isAlive() && ch.pos != center){
 				Ballistica knock = new Ballistica( ch.pos, ch.pos + (ch.pos - center), Ballistica.MAGIC_BOLT );
@@ -715,7 +715,7 @@ public class GnollWarlord extends Mob {
 			if (Dungeon.level.heroFOV[c]) CellEmitter.get( c ).burst( Speck.factory( Speck.ROCK ), 4 );
 			Char ch = Actor.findChar( c );
 			if (!foe( ch )) continue;
-			int dmg = stronger() ? Random.NormalIntRange( 14, 20 ) : Random.NormalIntRange( 12, 18 );
+			int dmg = stronger() ? com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.bossDmg( Random.NormalIntRange( 14, 20 ) ) : com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.bossDmg( Random.NormalIntRange( 12, 18 ) );
 			ch.damage( dmg, this );
 			if (ch.sprite != null) ch.sprite.flash();
 			hurtHero( ch, 100, "burrow_kill" );
@@ -871,6 +871,7 @@ public class GnollWarlord extends Mob {
 			Dungeon.level.drop( new MetalShard(), pos + ofs ).sprite.drop( pos );
 		}
 
+		com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.bossReward( this );
 		Badges.validateBossSlain();
 		if (Statistics.qualifiedForBossChallengeBadge){
 			Badges.validateBossChallengeCompleted();

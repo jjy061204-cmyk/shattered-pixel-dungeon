@@ -63,7 +63,7 @@ public class HallsLevel extends RegularLevel {
 
 	{
 		
-		viewDistance = Math.min( 26 - Dungeon.depth, viewDistance );
+		viewDistance = Math.min( com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.on() ? 4 + Dungeon.depth : 26 - Dungeon.depth, viewDistance );
 		
 		color1 = 0x801500;
 		color2 = 0xa68521;
@@ -88,7 +88,8 @@ public class HallsLevel extends RegularLevel {
 	protected ArrayList<Room> initRooms() {
 		ArrayList<Room> rooms = super.initRooms();
 
-		rooms.add(new DemonSpawnerRoom());
+		//모드: 뒤집힌 던전의 첫 층에는 없음
+		if (!com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.on() || Dungeon.depth > 1) rooms.add(new DemonSpawnerRoom());
 
 		return rooms;
 	}

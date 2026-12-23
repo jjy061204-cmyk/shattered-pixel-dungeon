@@ -82,7 +82,7 @@ public class GnollEmpireLevel extends CavesLevel {
 
 	@Override
 	public String entryText() {
-		return Dungeon.depth == 11 ? Messages.get( this, "entry" ) : null;
+		return com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.eq() == 11 ? Messages.get( this, "entry" ) : null;
 	}
 
 	@Override
@@ -97,7 +97,7 @@ public class GnollEmpireLevel extends CavesLevel {
 
 	private ArrayList<Room> structures(){
 		ArrayList<Room> list = new ArrayList<>();
-		switch (Dungeon.depth){
+		switch (com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.eq()){
 			case 11:
 				list.add( new GnollOutpostRoom() );
 				list.add( new GnollOutpostRoom() );
@@ -124,11 +124,14 @@ public class GnollEmpireLevel extends CavesLevel {
 		rooms.addAll( plan );
 		plan = null;
 
-		if (Dungeon.depth == 14){
+		if (com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.eq() == 14){
 			//출구 방은 요새, 특수방 하나는 전리품 창고
-			rooms.remove( roomExit );
-			roomExit = new GnollFortressRoom();
-			rooms.add( roomExit );
+			//(뒤집힌 던전에서는 출구 방으로 들어오게 되어 요새에 갇히므로 요새를 두지 않음)
+			if (!com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.on()){
+				rooms.remove( roomExit );
+				roomExit = new GnollFortressRoom();
+				rooms.add( roomExit );
+			}
 			rooms.add( new LootStoreRoom() );
 		}
 		return rooms;
@@ -148,7 +151,7 @@ public class GnollEmpireLevel extends CavesLevel {
 	@Override
 	protected int specialRooms( boolean forceMax ) {
 		int n = super.specialRooms( forceMax );
-		if (Dungeon.depth == 14) n = Math.max( 1, n - 1 );
+		if (com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.eq() == 14) n = Math.max( 1, n - 1 );
 		return n;
 	}
 
@@ -190,7 +193,7 @@ public class GnollEmpireLevel extends CavesLevel {
 		applyGateFlags();
 
 		//11층: 첫 북은 입구에서 보이는 자리에
-		if (Dungeon.depth == 11 && roomEntrance != null){
+		if (com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.eq() == 11 && roomEntrance != null){
 			for (int tries = 0; tries < 40; tries++){
 				int cell = pointToCell( roomEntrance.random( 1 ) );
 				int d = distance( cell, entrance() );
@@ -209,7 +212,7 @@ public class GnollEmpireLevel extends CavesLevel {
 		}
 
 		//13·14층: 반쯤의 확률로 포로 우리 하나 더
-		if ((Dungeon.depth == 13 || Dungeon.depth == 14) && Random.Int( 2 ) == 0){
+		if ((com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.eq() == 13 || com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.eq() == 14) && Random.Int( 2 ) == 0){
 			for (int tries = 0; tries < 30; tries++){
 				int cell = randomPropCell();
 				if (cell != -1 && addProp( GnollCage.random(), cell )) break;

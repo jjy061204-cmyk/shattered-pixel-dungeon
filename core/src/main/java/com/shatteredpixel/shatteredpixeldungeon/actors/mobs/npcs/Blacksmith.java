@@ -353,7 +353,7 @@ public class Blacksmith extends NPC {
 			//모드: 놀 제국 루트에서는 놀에게 붙잡힌 대장장이를 13층 노역장에서 만남 (못 만들었으면 14층)
 			boolean empire = Dungeon.branch == 0
 					&& com.shatteredpixel.shatteredpixeldungeon.levels.GnollEmpire.active();
-			boolean roll = empire ? Dungeon.depth >= 13 : (Dungeon.depth > 11 && Random.Int( 15 - Dungeon.depth ) == 0);
+			boolean roll = empire ? com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.eq() >= 13 : (com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.eq() > 11 && Random.Int( 15 - com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.eq() ) == 0);
 			if (!spawned && roll) {
 				
 				rooms.add(empire ? new com.shatteredpixel.shatteredpixeldungeon.levels.rooms.gnoll.GnollLaborCampRoom()

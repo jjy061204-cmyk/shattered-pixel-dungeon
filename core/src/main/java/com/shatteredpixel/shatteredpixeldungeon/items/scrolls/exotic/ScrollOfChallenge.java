@@ -107,7 +107,7 @@ public class ScrollOfChallenge extends ExoticScroll {
 		public void setup(int pos){
 
 			int dist;
-			if (Dungeon.depth == 5 || Dungeon.depth == 10 || Dungeon.depth == 20){
+			if (com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.eq() == 5 || com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.eq() == 10 || com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.eq() == 20){
 				dist = 1; //smaller boss arenas
 			} else {
 

@@ -86,7 +86,7 @@ public class BloodReflection extends Mob {
 				Char ch = Actor.findChar( c );
 				if (ch == null || ch == this || !ch.isAlive() || ch.alignment == alignment
 						|| ch instanceof VampireLord || ch instanceof VampireShade || ch instanceof BloodReflection) continue;
-				int dmg = Dungeon.isChallenged( Challenges.STRONGER_BOSSES ) ? Random.NormalIntRange( 9, 15 ) : Random.NormalIntRange( 8, 13 );
+				int dmg = Dungeon.isChallenged( Challenges.STRONGER_BOSSES ) ? com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.bossDmg( Random.NormalIntRange( 9, 15 ) ) : com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.bossDmg( Random.NormalIntRange( 8, 13 ) );
 				dmg = Math.max( 1, dmg - ch.drRoll() );
 				ch.damage( dmg, this );
 				if (ch == Dungeon.hero){

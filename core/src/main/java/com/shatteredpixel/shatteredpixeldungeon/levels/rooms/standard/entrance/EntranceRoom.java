@@ -89,7 +89,7 @@ public class EntranceRoom extends StandardRoom {
 		} while (level.findMob(entrance) != null);
 		Painter.set( level, entrance, Terrain.ENTRANCE );
 
-		if (Dungeon.depth == 1){
+		if (Dungeon.depth == 1 && !com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.on()){
 			level.transitions.add(new LevelTransition(level, entrance, LevelTransition.Type.SURFACE));
 		} else {
 			level.transitions.add(new LevelTransition(level, entrance, LevelTransition.Type.REGULAR_ENTRANCE));
@@ -184,7 +184,7 @@ public class EntranceRoom extends StandardRoom {
 
 	public static StandardRoom createEntrance(){
 		return Reflection.newInstance(rooms.get(Random.chances(chances[com.shatteredpixel.shatteredpixeldungeon.levels.rooms.standard.StandardRoom.structureOverride > 0
-				? com.shatteredpixel.shatteredpixeldungeon.levels.rooms.standard.StandardRoom.structureOverride : Dungeon.depth])));
+				? com.shatteredpixel.shatteredpixeldungeon.levels.rooms.standard.StandardRoom.structureOverride : com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.eq()])));
 	}
 
 }

@@ -127,7 +127,7 @@ public abstract class DungeonTilemap extends Tilemap {
 		}
 
 		//caves region deco is very wall-like, so it counts
-		if (Dungeon.depth >= 10 && Dungeon.depth <= 15
+		if (com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.eq() >= 10 && com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.eq() <= 15
 				&& (map[cell] == Terrain.REGION_DECO || map[cell] == Terrain.REGION_DECO_ALT)) {
 			return true;
 		}

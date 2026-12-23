@@ -113,6 +113,18 @@ public class Chasm implements Hero.Doom {
 			return;
 		}
 
+		//모드: 뒤집힌 던전의 맨 아래층은 더 떨어질 곳이 없음 → 어둠이 도로 밀어 올림
+		if (com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.on() && Dungeon.branch == 0 && Dungeon.depth <= 1 && Dungeon.hero.isAlive()){
+			jumpConfirmed = false;
+			Dungeon.hero.interrupt();
+			com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfTeleportation.appear( Dungeon.hero, Dungeon.level.entrance() );
+			Dungeon.level.occupyCell( Dungeon.hero );
+			Dungeon.observe();
+			GameScene.updateFog();
+			com.shatteredpixel.shatteredpixeldungeon.utils.GLog.w( Messages.get( com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.class, "no_fall" ) );
+			return;
+		}
+
 		//모드: 10층·20층에서 떨어지면, 떨어지기 전에 아래 지역의 갈림길 테마를 고름
 		if (com.shatteredpixel.shatteredpixeldungeon.levels.Routes.needsFallChoice() && Dungeon.hero.isAlive()){
 			Dungeon.hero.interrupt();

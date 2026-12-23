@@ -276,7 +276,7 @@ public class CrystalDM300 extends DM300 {
 				Char ch = Actor.findChar(i);
 				if (ch == null || ch instanceof DM300 || ch instanceof Pylon) continue;
 
-				int dmg = stronger ? Random.NormalIntRange(8, 18) : Random.NormalIntRange(6, 15);
+				int dmg = stronger ? com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.bossDmg( Random.NormalIntRange(8, 18) ) : com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.bossDmg( Random.NormalIntRange(6, 15) );
 				ch.damage(dmg, new CrystalSpike());
 
 				//보스에게서 먼 쪽으로 밀쳐냄 (수정 첨탑처럼)

@@ -301,7 +301,7 @@ public class Ghost extends NPC {
 		}
 		
 		public static void spawn( SewerLevel level, Room room ) {
-			if (!spawned && Dungeon.depth > 1 && Random.Int( 5 - Dungeon.depth ) == 0) {
+			if (!spawned && com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.eq() > 1 && Random.Int( 5 - com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.eq() ) == 0) {
 				
 				Ghost ghost = new Ghost();
 				do {
@@ -312,14 +312,17 @@ public class Ghost extends NPC {
 				spawned = true;
 				//dungeon depth determines type of quest.
 				//depth2=fetid rat, 3=gnoll trickster, 4=great crab
-				type = Dungeon.depth-1;
+				type = com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.eq()-1;
 				
 				given = false;
 				processed = false;
 				depth = Dungeon.depth;
 
+				//모드: 뒤집힌 던전에서는 막바지에 만나므로 4·5단계 장비
+				float[] tiers = com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.on() ? new float[]{0, 0, 0, 0, 6, 4} : new float[]{0, 0, 10, 6, 3, 1};
+
 				//50%:tier2, 30%:tier3, 15%:tier4, 5%:tier5
-				switch (Random.chances(new float[]{0, 0, 10, 6, 3, 1})){
+				switch (Random.chances(tiers)){
 					default:
 					case 2: armor = new LeatherArmor(); break;
 					case 3: armor = new MailArmor();    break;
@@ -327,7 +330,7 @@ public class Ghost extends NPC {
 					case 5: armor = new PlateArmor();   break;
 				}
 				//50%:tier2, 30%:tier3, 15%:tier4, 5%:tier5
-				int wepTier = Random.chances(new float[]{0, 0, 10, 6, 3, 1});
+				int wepTier = Random.chances(tiers);
 				weapon = (Weapon) Generator.random(Generator.wepTiers[wepTier - 1]);
 
 				//clear weapon's starting properties

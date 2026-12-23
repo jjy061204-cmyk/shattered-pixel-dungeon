@@ -89,7 +89,7 @@ public class WndGachaHistory extends Window {
 			c.add( icon );
 
 			String where = Messages.get( this, "where",
-					r.banner >= 0 && r.banner < banners.length ? banners[ r.banner ].title() : "?", r.depth );
+					r.banner >= 0 && r.banner < banners.length ? banners[ r.banner ].title() : "?", com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.floor( r.depth ) );
 			RenderedTextBlock t = PixelScene.renderTextBlock( 6 );
 			t.text( r.name + "\n" + where, width - (int)(ix + ICON + 4) );
 			t.setPos( ix + ICON + 3, y + Math.max( 0, (ICON - t.height()) / 2f ) );

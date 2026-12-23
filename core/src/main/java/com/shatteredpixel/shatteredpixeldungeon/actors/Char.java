@@ -387,7 +387,7 @@ public abstract class Char extends Actor {
 
 		} else if (hit( this, enemy, accMulti, false )) {
 			
-			int dr = Math.round(enemy.drRoll() * AscensionChallenge.statModifier(enemy));
+			int dr = Math.round(enemy.drRoll() * com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.modifier(enemy, com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.DR));
 			//모드: 테이머 동료의 레벨·기술에 따른 방어
 			dr += com.shatteredpixel.shatteredpixeldungeon.actors.mobs.TamerPartner.bonusDR( enemy );
 			
@@ -708,7 +708,7 @@ public abstract class Char extends Actor {
 		for (ChampionEnemy buff : attacker.buffs(ChampionEnemy.class)){
 			acuRoll *= buff.evasionAndAccuracyFactor();
 		}
-		acuRoll *= AscensionChallenge.statModifier(attacker);
+		acuRoll *= com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.modifier(attacker, com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.ACC);
 		if (Dungeon.hero.heroClass != HeroClass.CLERIC
 				&& Dungeon.hero.hasTalent(Talent.BLESS)
 				&& attacker.alignment == Alignment.ALLY){
@@ -724,7 +724,7 @@ public abstract class Char extends Actor {
 		for (ChampionEnemy buff : defender.buffs(ChampionEnemy.class)){
 			defRoll *= buff.evasionAndAccuracyFactor();
 		}
-		defRoll *= AscensionChallenge.statModifier(defender);
+		defRoll *= com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.modifier(defender, com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.EVA);
 		if (Dungeon.hero.heroClass != HeroClass.CLERIC
 				&& Dungeon.hero.hasTalent(Talent.BLESS)
 				&& defender.alignment == Alignment.ALLY){

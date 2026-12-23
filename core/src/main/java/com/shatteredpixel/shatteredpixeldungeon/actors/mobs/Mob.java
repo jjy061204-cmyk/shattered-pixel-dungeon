@@ -226,11 +226,15 @@ public abstract class Mob extends Char {
 				maxLvl = Math.max( maxLvl, 30 );
 				com.shatteredpixel.shatteredpixeldungeon.actors.buffs.RiftEmpowered.prepare( this );
 			}
-			HT = Math.round(HT * AscensionChallenge.statModifier(this));
+			if (!com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.on()) HT = Math.round(HT * AscensionChallenge.statModifier(this));
 			HP = Math.round(HT * percent);
 			firstAdded = false;
 		}
+		if (com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.on()) com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.onAdd( this );
 	}
+	//모드: 뒤집힌 던전 — 체력을 이미 바꿨는지(저장됨), 경험치를 이미 바꿨는지
+	public boolean invertedScaled = false;
+	public boolean invertedXp = false;
 
 	private static final String STATE	= "state";
 	private static final String SEEN	= "seen";
@@ -268,6 +272,7 @@ public abstract class Mob extends Char {
 		bundle.put( SEEN, enemySeen );
 		bundle.put( TARGET, target );
 		bundle.put( MAX_LVL, maxLvl );
+		if (invertedScaled) bundle.put( "inverted_scaled", true );
 
 		if (enemy != null) {
 			bundle.put(ENEMY_ID, enemy.id() );
@@ -320,6 +325,7 @@ public abstract class Mob extends Char {
 		target = bundle.getInt( TARGET );
 
 		maxLvl = bundle.getInt(MAX_LVL);
+		invertedScaled = bundle.getBoolean( "inverted_scaled" );
 
 		if (bundle.contains(ENEMY_ID)) {
 			enemyID = bundle.getInt(ENEMY_ID);

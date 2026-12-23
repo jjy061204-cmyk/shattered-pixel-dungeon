@@ -169,7 +169,8 @@ public abstract class SpecialRoom extends Room {
 		
 		} else {
 			
-			if (Dungeon.bossLevel(Dungeon.depth + 1)){
+			//모드: 뒤집힌 던전은 아래층이 이미 지나온 층이라 구덩이 방을 만들 수 없음
+			if (Dungeon.bossLevel(Dungeon.depth + 1) || com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.on()){
 				floorSpecials.remove(WeakFloorRoom.class);
 			}
 

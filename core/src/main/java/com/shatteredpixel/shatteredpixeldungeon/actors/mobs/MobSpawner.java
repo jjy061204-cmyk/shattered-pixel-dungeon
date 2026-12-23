@@ -60,6 +60,7 @@ public class MobSpawner extends Actor {
 	}
 
 	public static ArrayList<Class<? extends Mob>> getMobRotation(int depth ){
+		depth = com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.eq( depth );   //모드: 뒤집힌 던전
 		ArrayList<Class<? extends Mob>> mobs = standardMobRotation( depth );
 		addRareMobs(depth, mobs);
 		//모드: 고룡의 둥지 희귀 몹 (용골 망령, 2.5%)

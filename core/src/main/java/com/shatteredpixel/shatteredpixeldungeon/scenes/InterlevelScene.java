@@ -25,6 +25,7 @@ import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Chrome;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.GamesInProgress;
+import com.shatteredpixel.shatteredpixeldungeon.SPDSettings;
 import com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon;
 import com.shatteredpixel.shatteredpixeldungeon.Statistics;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
@@ -164,8 +165,13 @@ public class InterlevelScene extends PixelScene {
 				break;
 		}
 
+		//모드: 뒤집힌 던전 (이어하기·새 게임은 아직 Dungeon.challenges 가 준비되기 전)
+		int chals = Dungeon.challenges;
+		if (mode == Mode.CONTINUE)                                  chals = GamesInProgress.check(GamesInProgress.curSlot).challenges;
+		else if (mode == Mode.DESCEND && Dungeon.hero == null)      chals = SPDSettings.challenges();
+		inverted = com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.on( chals );
 		//flush the texture cache whenever moving between regions, helps reduce memory load
-		int region = (int)Math.ceil(loadingDepth / 5f);
+		int region = (int)Math.ceil(com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.eq( loadingDepth, chals ) / 5f);
 		if (region != lastRegion){
 			TextureCache.clear();
 			TitleBackground.reset();
@@ -267,7 +273,7 @@ public class InterlevelScene extends PixelScene {
 		im.scale.y = w;
 		add(im);
 
-		String text = Messages.get(Mode.class, mode.name());
+		String text = modeText();
 		
 		loadingText = PixelScene.renderTextBlock( text, 9 );
 		loadingText.setPos(
@@ -279,7 +285,7 @@ public class InterlevelScene extends PixelScene {
 
 		if (mode == Mode.DESCEND && lastRegion <= 5 && !DeviceCompat.isDebug()){
 			if (Dungeon.hero == null || (loadingDepth > Statistics.deepestFloor && loadingDepth % 5 == 1)){
-					storyMessage = PixelScene.renderTextBlock(Document.INTROS.pageBody(region), 6);
+					storyMessage = PixelScene.renderTextBlock(inverted ? com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.story( region ) : Document.INTROS.pageBody(region), 6);
 					storyMessage.maxWidth( PixelScene.landscape() ? 180 : 125);
 					storyMessage.setPos(insets.left+(w-storyMessage.width())/2f, insets.top+(h-storyMessage.height())/2f);
 
@@ -296,7 +302,7 @@ public class InterlevelScene extends PixelScene {
 							timeLeft = fadeTime;
 
 							btnContinue.enable(false);
-							Document.INTROS.readPage(region);
+							if (!inverted) Document.INTROS.readPage(region);
 						}
 					};
 					btnContinue.icon(Icons.STAIRS.get());
@@ -328,7 +334,7 @@ public class InterlevelScene extends PixelScene {
 									phase = Phase.FADE_OUT;
 									timeLeft = fadeTime;
 									btnContinue.enable(false);
-									Document.INTROS.readPage(region);
+									if (!inverted) Document.INTROS.readPage(region);
 								}
 								return true;
 							}
@@ -462,6 +468,15 @@ public class InterlevelScene extends PixelScene {
 		waitingTime = 0f;
 	}
 
+	//뒤집힌 던전에서는 앞으로 가는 것이 올라가는 것
+	private boolean inverted = false;
+	private String modeText(){
+		Mode m = mode;
+		if (inverted && mode == Mode.DESCEND) m = Mode.ASCEND;
+		else if (inverted && mode == Mode.ASCEND) m = Mode.DESCEND;
+		return Messages.get(Mode.class, m.name());
+	}
+
 	private int dots = 0;
 	private boolean textFadingIn = true;
 
@@ -474,7 +489,7 @@ public class InterlevelScene extends PixelScene {
 		}
 
 		if (mode != Mode.FALL && dots != Math.ceil(waitingTime / ((2*fadeTime)/3f))) {
-			String text = Messages.get(Mode.class, mode.name());
+			String text = modeText();
 			dots = (int)Math.ceil(waitingTime / ((2*fadeTime)/3f))%3;
 			switch (dots){
 				case 1: default:
@@ -648,7 +663,7 @@ public class InterlevelScene extends PixelScene {
 			Level level = Dungeon.newLevel();
 			Dungeon.switchLevel( level, -1 );
 		} else {
-			if (curTransition.destBranch != Dungeon.branch && Dungeon.depth >= 16 && Dungeon.depth <= 20
+			if (curTransition.destBranch != Dungeon.branch && com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.eq() >= 16 && com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.eq() <= 20
 				&& (curTransition.destBranch == 1 || Dungeon.branch == 1)) { //모드: 동료는 금고에만 못 데려감 (성소는 같이 감)
 				//FIXME avoids holding allies when entering city quest area, this is very sloppy though
 				// perhaps holding allies could be a property of the transition?
@@ -683,7 +698,7 @@ public class InterlevelScene extends PixelScene {
 		Dungeon.saveAll();
 
 		Level level;
-		Dungeon.depth++;
+		Dungeon.depth = com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.fallDepth();
 		if (Dungeon.levelHasBeenGenerated(Dungeon.depth, Dungeon.branch)) {
 			level = Dungeon.loadLevel( GamesInProgress.curSlot );
 		} else {
@@ -693,7 +708,7 @@ public class InterlevelScene extends PixelScene {
 	}
 
 	private void ascend() throws IOException {
-		if (curTransition.destBranch != Dungeon.branch && Dungeon.depth >= 16 && Dungeon.depth <= 20
+		if (curTransition.destBranch != Dungeon.branch && com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.eq() >= 16 && com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.eq() <= 20
 				&& (curTransition.destBranch == 1 || Dungeon.branch == 1)) { //모드: 동료는 금고에만 못 데려감 (성소는 같이 감)
 			//FIXME avoids holding allies when entering city quest area, this is very sloppy though
 			// perhaps holding allies could be a property of the transition?

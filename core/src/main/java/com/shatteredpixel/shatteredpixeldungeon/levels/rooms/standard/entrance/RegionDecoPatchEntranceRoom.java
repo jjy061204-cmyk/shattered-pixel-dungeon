@@ -95,7 +95,7 @@ public class RegionDecoPatchEntranceRoom extends RegionDecoPatchRoom {
 			Painter.set( level, entrance+i, Terrain.EMPTY );
 		}
 
-		if (Dungeon.depth == 1){
+		if (Dungeon.depth == 1 && !com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.on()){
 			level.transitions.add(new LevelTransition(level, entrance, LevelTransition.Type.SURFACE));
 		} else {
 			level.transitions.add(new LevelTransition(level, entrance, LevelTransition.Type.REGULAR_ENTRANCE));

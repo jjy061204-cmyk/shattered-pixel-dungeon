@@ -322,7 +322,7 @@ public class Dungeon {
 		
 		Level level;
 		if (branch == 0) {
-			switch (depth) {
+			switch (InvertedDungeon.eq( depth )) {
 				case 1:
 				case 2:
 				case 3:
@@ -404,7 +404,7 @@ public class Dungeon {
 					level = new DeadEndLevel();
 			}
 		} else if (branch == 1) {
-			switch (depth) {
+			switch (InvertedDungeon.eq( depth )) {
 				case 11:
 				case 12:
 				case 13:
@@ -493,6 +493,7 @@ public class Dungeon {
 	}
 	
 	public static boolean shopOnLevel() {
+		if (InvertedDungeon.on()) return branch == 0 && InvertedDungeon.shopLevel( depth );
 		return depth == 6 || depth == 11 || depth == 16;
 	}
 	
@@ -501,6 +502,7 @@ public class Dungeon {
 	}
 	
 	public static boolean bossLevel( int depth ) {
+		if (InvertedDungeon.on()) return InvertedDungeon.bossLevel( depth );
 		return depth == 5 || depth == 10 || depth == 15 || depth == 20 || depth == 25
 				|| depth == com.shatteredpixel.shatteredpixeldungeon.levels.DimensionChapter.BOSS_DEPTH;
 	}
@@ -589,7 +591,7 @@ public class Dungeon {
 	}
 
 	public static void dropToChasm( Item item ) {
-		int depth = Dungeon.depth + 1;
+		int depth = InvertedDungeon.dropDepth();
 		ArrayList<Item> dropped = Dungeon.droppedItems.get( depth );
 		if (dropped == null) {
 			Dungeon.droppedItems.put( depth, dropped = new ArrayList<>() );

@@ -25,6 +25,7 @@ import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.AscensionChallenge;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Barrier;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Charm;
@@ -78,18 +79,20 @@ public class Succubus extends Mob {
 		damage = super.attackProc( enemy, damage );
 		
 		if (enemy.buff(Charm.class) != null ){
-			int shield = (HP - HT) + (5 + damage);
+			//모드: 뒤집힌 던전에서는 체력에 맞춰 적게
+			int base = com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.on() ? Math.max( 1, Math.round( 5 * AscensionChallenge.statModifier( this ) ) ) : 5;
+			int shield = (HP - HT) + (base + damage);
 			if (shield > 0){
 				HP = HT;
-				if (shield < 5){
-					sprite.showStatusWithIcon(CharSprite.POSITIVE, Integer.toString(5-shield), FloatingText.HEALING);
+				if (shield < base){
+					sprite.showStatusWithIcon(CharSprite.POSITIVE, Integer.toString(base-shield), FloatingText.HEALING);
 				}
 
 				Buff.affect(this, Barrier.class).setShield(shield);
 				sprite.showStatusWithIcon(CharSprite.POSITIVE, Integer.toString(shield), FloatingText.SHIELDING);
 			} else {
-				HP += 5 + damage;
-				sprite.showStatusWithIcon(CharSprite.POSITIVE, "5", FloatingText.HEALING);
+				HP += base + damage;
+				sprite.showStatusWithIcon(CharSprite.POSITIVE, Integer.toString(base), FloatingText.HEALING);
 			}
 			if (Dungeon.level.heroFOV[pos]) {
 				Sample.INSTANCE.play( Assets.Sounds.CHARMS );

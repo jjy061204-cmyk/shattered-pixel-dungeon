@@ -318,12 +318,30 @@ public abstract class Level implements Bundlable {
 		buildFlagMaps();
 		cleanWalls();
 		
+		//모드: 뒤집힌 던전은 내려가는 계단으로 올라와 올라가는 계단으로 나감
+		if (com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.on() && Dungeon.branch == 0 && !Dungeon.bossLevel()) flipStairs();
+
 		createMobs();
 		createItems();
 
 		Random.popGenerator();
 	}
 	
+	//두 계단의 구실을 바꿈 (칸 그림은 그대로)
+	protected void flipStairs(){
+		for (LevelTransition t : transitions){
+			if (t.type == LevelTransition.Type.REGULAR_ENTRANCE){
+				t.type = LevelTransition.Type.REGULAR_EXIT;
+				t.destDepth = Dungeon.depth + 1;
+				t.destType = LevelTransition.Type.REGULAR_ENTRANCE;
+			} else if (t.type == LevelTransition.Type.REGULAR_EXIT){
+				t.type = LevelTransition.Type.REGULAR_ENTRANCE;
+				t.destDepth = Dungeon.depth - 1;
+				t.destType = LevelTransition.Type.REGULAR_EXIT;
+			}
+		}
+	}
+
 	public void setSize(int w, int h){
 		
 		width = w;
@@ -602,6 +620,9 @@ public abstract class Level implements Bundlable {
 		if (locked){
 			return false;
 		}
+
+		//모드: 뒤집힌 던전의 맨 아래 계단·지상 계단
+		if (com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.handleTransition( hero, transition )) return false;
 
 		//모드: 광산·지옥으로 내려가기 전 갈림길에서 테마를 고름
 		if (Routes.needsChoice( transition )){
@@ -1600,6 +1621,7 @@ public abstract class Level implements Bundlable {
 	}
 	
 	public String tileName( int tile ) {
+		tile = com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.stairTile( tile );
 		
 		switch (tile) {
 			case Terrain.CHASM:
@@ -1665,6 +1687,7 @@ public abstract class Level implements Bundlable {
 	}
 	
 	public String tileDesc( int tile ) {
+		tile = com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.stairTile( tile );
 		
 		switch (tile) {
 			case Terrain.CHASM:

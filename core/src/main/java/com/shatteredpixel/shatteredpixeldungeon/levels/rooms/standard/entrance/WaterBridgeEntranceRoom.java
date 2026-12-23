@@ -81,7 +81,7 @@ public class WaterBridgeEntranceRoom extends WaterBridgeRoom {
 		}
 
 		Painter.set( level, entrance, Terrain.ENTRANCE );
-		if (Dungeon.depth == 1){
+		if (Dungeon.depth == 1 && !com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.on()){
 			level.transitions.add(new LevelTransition(level, entrance, LevelTransition.Type.SURFACE));
 		} else {
 			level.transitions.add(new LevelTransition(level, entrance, LevelTransition.Type.REGULAR_ENTRANCE));

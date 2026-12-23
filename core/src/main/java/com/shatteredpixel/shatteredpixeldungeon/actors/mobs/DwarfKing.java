@@ -153,7 +153,7 @@ public class DwarfKing extends Mob {
 	@Override
 	protected boolean act() {
 		//모드: 다른 길로 체력이 문턱 아래로 떨어져도 단계가 넘어가게 (피해를 받을 때만 확인하던 것을 매 턴 확인)
-		if (phase == 1 && HP <= (Dungeon.isChallenged(Challenges.STRONGER_BOSSES) ? 100 : 50)){
+		if (phase == 1 && HP <= lastPhaseHP()){
 			damage( 0, this );
 		}
 		//모드: 체력바가 안 붙은 채로 싸움이 이어지면 (동료가 먼저 깨운 경우 등) 영웅이 볼 때 붙임
@@ -499,8 +499,8 @@ public class DwarfKing extends Mob {
 			int dmgTaken = preHP - HP;
 			abilityCooldown -= dmgTaken/8f;
 			summonCooldown -= dmgTaken/8f;
-			if (HP <= (Dungeon.isChallenged(Challenges.STRONGER_BOSSES) ? 100 : 50)) {
-				HP = (Dungeon.isChallenged(Challenges.STRONGER_BOSSES) ? 100 : 50);
+			if (HP <= lastPhaseHP()) {
+				HP = lastPhaseHP();
 				sprite.showStatus(CharSprite.POSITIVE, Messages.get(this, "invulnerable"));
 				ScrollOfTeleportation.appear(this, CityBossLevel.throne);
 				properties.add(Property.IMMOVABLE);
@@ -541,9 +541,16 @@ public class DwarfKing extends Mob {
 					});
 				}
 			});
-		} else if (phase == 3 && preHP > 20 && HP < 20 && isAlive()){
+		} else if (phase == 3 && preHP > lastPhaseHP()*2/5 && HP < lastPhaseHP()*2/5 && isAlive()){
 			yell( Messages.get(this, "losing") );
 		}
+	}
+
+	//마지막 단계로 넘어가는 체력 (모드: 뒤집힌 던전은 최대 체력이 달라 비율로)
+	private int lastPhaseHP(){
+		boolean strong = Dungeon.isChallenged(Challenges.STRONGER_BOSSES);
+		if (com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.on()) return strong ? HT*2/9 : HT/6;
+		return strong ? 100 : 50;
 	}
 
 	@Override
@@ -566,7 +573,9 @@ public class DwarfKing extends Mob {
 			h.destroy();
 		}
 
-		if (pos == CityBossLevel.throne){
+		if (com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.on()){
+			//모드: 뒤집힌 던전에서는 마지막 보스(구)가 왕관을 지님
+		} else if (pos == CityBossLevel.throne){
 			Dungeon.level.drop(new KingsCrown(), pos + Dungeon.level.width()).sprite.drop(pos);
 		} else {
 			Dungeon.level.drop(new KingsCrown(), pos).sprite.drop();
@@ -712,7 +721,7 @@ public class DwarfKing extends Mob {
 					}
 				} else {
 					Char ch = Actor.findChar(pos);
-					ch.damage(Random.NormalIntRange(20, 40), this);
+					ch.damage(com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.bossDmg(Random.NormalIntRange(20, 40)), this);
 					if (((DwarfKing)target).phase == 2){
 						if (Dungeon.isChallenged(Challenges.STRONGER_BOSSES)){
 							target.damage(target.HT/18, new KingDamager());

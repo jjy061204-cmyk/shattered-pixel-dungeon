@@ -78,6 +78,7 @@ public abstract class Elemental extends Mob {
 	}
 
 	protected boolean summonedALly;
+	public boolean isSummonedAlly(){ return summonedALly; }
 	
 	@Override
 	public int damageRoll() {

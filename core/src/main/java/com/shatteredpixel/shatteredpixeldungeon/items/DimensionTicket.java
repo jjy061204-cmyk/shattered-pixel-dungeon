@@ -137,7 +137,7 @@ public class DimensionTicket extends Item {
 	public String desc() {
 		String desc = super.desc() + "\n\n" + Messages.get(this, "charge", charge, MAX_CHARGE);
 		if (Dungeon.level instanceof ModernLevel && returnDepth > 0) {
-			desc += "\n" + Messages.get(this, "dest", returnDepth);
+			desc += "\n" + Messages.get(this, "dest", com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.floor( returnDepth ));
 		}
 		return desc;
 	}

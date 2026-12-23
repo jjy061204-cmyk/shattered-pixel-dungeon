@@ -234,7 +234,7 @@ public class CrystalVeinLevel extends CavesLevel {
 
 	@Override
 	public String entryText() {
-		return Dungeon.depth == 11 ? Messages.get( this, "entry" ) : null;
+		return com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.eq() == 11 ? Messages.get( this, "entry" ) : null;
 	}
 
 	@Override

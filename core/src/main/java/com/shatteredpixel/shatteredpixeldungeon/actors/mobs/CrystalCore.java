@@ -287,7 +287,7 @@ public class CrystalCore extends Mob {
 			}
 			Char ch = Actor.findChar( c );
 			if (!foe( ch )) continue;
-			int dmg = stronger() ? Random.NormalIntRange( 12, 18 ) : Random.NormalIntRange( 10, 16 );
+			int dmg = stronger() ? com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.bossDmg( Random.NormalIntRange( 12, 18 ) ) : com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.bossDmg( Random.NormalIntRange( 10, 16 ) );
 			ch.damage( dmg, new Resonance() );
 			hurtHero( ch, "ring_kill" );
 		}
@@ -400,7 +400,7 @@ public class CrystalCore extends Mob {
 		for (int c : cells){
 			Char ch = Actor.findChar( c );
 			if (!foe( ch )) continue;
-			int dmg = Random.NormalIntRange( 12, 20 );
+			int dmg = com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.bossDmg( Random.NormalIntRange( 12, 20 ) );
 			ch.damage( dmg, new Refraction() );
 			if (ch.sprite != null) ch.sprite.flash();
 			hurtHero( ch, "beam_kill" );
@@ -448,7 +448,7 @@ public class CrystalCore extends Mob {
 			if (ch != null){
 				//그 자리에 서 있었으면 솟는 결정에 찔림 (덩어리는 생기지 않음)
 				if (foe( ch )){
-					ch.damage( Random.NormalIntRange( 6, 10 ), new Resonance() );
+					ch.damage( com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.bossDmg( Random.NormalIntRange( 6, 10 ) ), new Resonance() );
 					hurtHero( ch, "grow_kill" );
 				}
 				continue;
@@ -479,7 +479,7 @@ public class CrystalCore extends Mob {
 			if (Dungeon.level.heroFOV[c] && !Dungeon.level.solid[c]) Splash.at( c, 0x66B3FF, 4 );
 			Char ch = Actor.findChar( c );
 			if (!foe( ch )) continue;
-			ch.damage( Random.NormalIntRange( 12, 20 ), new Resonance() );
+			ch.damage( com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.bossDmg( Random.NormalIntRange( 12, 20 ) ), new Resonance() );
 			hurtHero( ch, "burst_kill" );
 			if (ch.isAlive()){
 				Ballistica knock = new Ballistica( ch.pos, ch.pos + n, Ballistica.MAGIC_BOLT );
@@ -605,13 +605,13 @@ public class CrystalCore extends Mob {
 			if (ch == null || !ch.isAlive()) continue;
 			if (ch == core){
 				//핵 바로 옆 덩어리가 깨지면 공명이 끊겨 크게 다침
-				ch.damage( stronger() ? 10 : 12, new ResonanceBreak() );
+				ch.damage( com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.bossDmg( stronger() ? 10 : 12 ), new ResonanceBreak() );
 				if (ch.sprite != null) ch.sprite.showStatus( CharSprite.NEGATIVE, Messages.get( CrystalCore.class, "resonance_break" ) );
 				continue;
 			}
 			if (ch instanceof DM300 || ch instanceof Pylon) continue;
 			if (byHero && ch == Dungeon.hero) continue; //깨는 이는 다치지 않음
-			ch.damage( Random.NormalIntRange( 4, 8 ), new ResonanceBreak() );
+			ch.damage( com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.bossDmg( Random.NormalIntRange( 4, 8 ) ), new ResonanceBreak() );
 			if (ch.isAlive()) Buff.prolong( ch, Blindness.class, 1f );
 			else if (ch == Dungeon.hero){
 				Dungeon.fail( new ResonanceBreak() );
@@ -645,6 +645,7 @@ public class CrystalCore extends Mob {
 			Dungeon.level.drop( new MetalShard(), pos + ofs ).sprite.drop( pos );
 		}
 
+		com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.bossReward( this );
 		Badges.validateBossSlain();
 		if (Statistics.qualifiedForBossChallengeBadge){
 			Badges.validateBossChallengeCompleted();

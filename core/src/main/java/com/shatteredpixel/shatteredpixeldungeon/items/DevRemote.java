@@ -97,7 +97,7 @@ public class DevRemote extends Item {
 
 	//금고 안에서 나가 버리면 맡겨 둔 소지품이 꼬이므로 층 이동은 막음
 	public static boolean inVault(){
-		if (Dungeon.branch == 1 && Dungeon.depth >= 16 && Dungeon.depth <= 19){
+		if (Dungeon.branch == 1 && com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.eq() >= 16 && com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.eq() <= 19){
 			GLog.w( txt( "vault_locked" ) );
 			return true;
 		}
@@ -112,12 +112,12 @@ public class DevRemote extends Item {
 	private void chooseRegion( final boolean travel ){
 		String[] regions = new String[]{ txt( "region_0" ), txt( "region_1" ), txt( "region_2" ), txt( "region_3" ), txt( "region_4" ), txt( "region_5" ), txt( "sanctuary" ) };
 		GameScene.show( new WndOptions( new ItemSprite( this ), txt( "travel_title" ),
-				txt( "travel_msg", Dungeon.depth ), regions ){
+				txt( "travel_msg", com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.floor() ), regions ){
 			@Override
 			protected void onSelect( int index ) {
 				if (index == 6) chooseSanctuary();
 				else if (index == 2 && com.shatteredpixel.shatteredpixeldungeon.levels.Routes.caves == null) chooseCavesRoute( index );
-				else if (index == 4) chooseHallsRoute( index );
+				else if (index == 4 && !com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.on()) chooseHallsRoute( index );
 				else chooseDepth( index );
 			}
 		});
@@ -137,7 +137,7 @@ public class DevRemote extends Item {
 			}
 			@Override
 			protected boolean enabled( int index ) {
-				return region * 5 + index + 1 != Dungeon.depth || Dungeon.branch != 0;
+				return region * 5 + index + 1 != com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.floor() || Dungeon.branch != 0;
 			}
 		});
 	}
@@ -220,11 +220,12 @@ public class DevRemote extends Item {
 			GLog.w( txt( "locked" ) );
 			return;
 		}
-		Dungeon.generatedLevels.remove( (Integer)(depth) );
+		Dungeon.generatedLevels.remove( (Integer)com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.floor( depth ) );
 		GLog.i( txt( "boss_fresh" ) );
 		travel( depth );
 	}
 
+	//depth: 화면에 보이는 층 (뒤집힌 던전에서는 진행도로 바꿔 이동)
 	public static void travel( int depth ){
 		if (Dungeon.hero == null || !Dungeon.hero.isAlive()) return;
 		if (Dungeon.level != null && Dungeon.level.locked){
@@ -235,7 +236,7 @@ public class DevRemote extends Item {
 		Level.beforeTransition();
 		Invisibility.dispel();
 		InterlevelScene.mode = InterlevelScene.Mode.RETURN;
-		InterlevelScene.returnDepth = depth;
+		InterlevelScene.returnDepth = com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.floor( depth );
 		InterlevelScene.returnBranch = 0;
 		InterlevelScene.returnPos = -1;   //그 층 입구에 도착
 		Game.switchScene( InterlevelScene.class );
