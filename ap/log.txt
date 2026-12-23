@@ -1,0 +1,144 @@
+Note: /home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/SPD-classes/src/main/java/com/watabou/noosa/TextInput.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+/home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/desktop/src/main/java/com/shatteredpixel/shatteredpixeldungeon/AutoPlay.java:52: error: reference to Game is ambiguous
+		Game.version = "4.0.2"; Game.versionCode = 922;
+		^
+  both class com.watabou.noosa.Game in com.watabou.noosa and class com.badlogic.gdx.Game in com.badlogic.gdx match
+/home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/desktop/src/main/java/com/shatteredpixel/shatteredpixeldungeon/AutoPlay.java:52: error: reference to Game is ambiguous
+		Game.version = "4.0.2"; Game.versionCode = 922;
+		                        ^
+  both class com.watabou.noosa.Game in com.watabou.noosa and class com.badlogic.gdx.Game in com.badlogic.gdx match
+/home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/desktop/src/main/java/com/shatteredpixel/shatteredpixeldungeon/AutoPlay.java:96: error: reference to Game is ambiguous
+		if (Game.scene() == null) return;
+		    ^
+  both class com.watabou.noosa.Game in com.watabou.noosa and class com.badlogic.gdx.Game in com.badlogic.gdx match
+/home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/desktop/src/main/java/com/shatteredpixel/shatteredpixeldungeon/AutoPlay.java:98: error: reference to Game is ambiguous
+			if (!(Game.scene() instanceof WelcomeScene || Game.scene() instanceof TitleScene)) return;
+			      ^
+  both class com.watabou.noosa.Game in com.watabou.noosa and class com.badlogic.gdx.Game in com.badlogic.gdx match
+/home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/desktop/src/main/java/com/shatteredpixel/shatteredpixeldungeon/AutoPlay.java:98: error: reference to Game is ambiguous
+			if (!(Game.scene() instanceof WelcomeScene || Game.scene() instanceof TitleScene)) return;
+			                                              ^
+  both class com.watabou.noosa.Game in com.watabou.noosa and class com.badlogic.gdx.Game in com.badlogic.gdx match
+/home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/desktop/src/main/java/com/shatteredpixel/shatteredpixeldungeon/AutoPlay.java:103: error: reference to Game is ambiguous
+			Game.switchScene( InterlevelScene.class );
+			^
+  both class com.watabou.noosa.Game in com.watabou.noosa and class com.badlogic.gdx.Game in com.badlogic.gdx match
+/home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/desktop/src/main/java/com/shatteredpixel/shatteredpixeldungeon/AutoPlay.java:108: error: reference to Game is ambiguous
+			log( "TIMEOUT 60s scene=" + Game.scene().getClass().getSimpleName() + " in " + cur() ); shot( "timeout", 1 );
+			                            ^
+  both class com.watabou.noosa.Game in com.watabou.noosa and class com.badlogic.gdx.Game in com.badlogic.gdx match
+/home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/desktop/src/main/java/com/shatteredpixel/shatteredpixeldungeon/AutoPlay.java:110: error: reference to Game is ambiguous
+			if (Game.scene() instanceof GameScene) next(); else { finishAll(); }
+			    ^
+  both class com.watabou.noosa.Game in com.watabou.noosa and class com.badlogic.gdx.Game in com.badlogic.gdx match
+/home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/desktop/src/main/java/com/shatteredpixel/shatteredpixeldungeon/AutoPlay.java:113: error: reference to Game is ambiguous
+		if (endAt > 0 && System.currentTimeMillis() > endAt){ shot( "ending", 2 ); log( "ending scene " + Game.scene().getClass().getSimpleName() ); endAt = 0; finishAll(); return; }
+		                                                                                                  ^
+  both class com.watabou.noosa.Game in com.watabou.noosa and class com.badlogic.gdx.Game in com.badlogic.gdx match
+/home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/desktop/src/main/java/com/shatteredpixel/shatteredpixeldungeon/AutoPlay.java:115: error: reference to Game is ambiguous
+		if (!(Game.scene() instanceof GameScene)) return;
+		      ^
+  both class com.watabou.noosa.Game in com.watabou.noosa and class com.badlogic.gdx.Game in com.badlogic.gdx match
+/home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/desktop/src/main/java/com/shatteredpixel/shatteredpixeldungeon/AutoPlay.java:123: error: reference to Game is ambiguous
+		Game.timeScale = 4f;
+		^
+  both class com.watabou.noosa.Game in com.watabou.noosa and class com.badlogic.gdx.Game in com.badlogic.gdx match
+/home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/desktop/src/main/java/com/shatteredpixel/shatteredpixeldungeon/AutoPlay.java:150: error: reference to Game is ambiguous
+		Game.switchScene( InterlevelScene.class );
+		^
+  both class com.watabou.noosa.Game in com.watabou.noosa and class com.badlogic.gdx.Game in com.badlogic.gdx match
+/home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/desktop/src/main/java/com/shatteredpixel/shatteredpixeldungeon/AutoPlay.java:170: error: reference to Random is ambiguous
+			Random.shuffle( cells );
+			^
+  both class java.util.Random in java.util and class com.watabou.utils.Random in com.watabou.utils match
+/home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/desktop/src/main/java/com/shatteredpixel/shatteredpixeldungeon/AutoPlay.java:185: error: reference to Game is ambiguous
+		for (Object g : new ArrayList<Object>( (ArrayList) f.get( Game.scene() ) )) if (g instanceof Window){ shot( "window", 2 ); ((Window) g).hide(); }
+		                                                          ^
+  both class com.watabou.noosa.Game in com.watabou.noosa and class com.badlogic.gdx.Game in com.badlogic.gdx match
+/home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/desktop/src/main/java/com/shatteredpixel/shatteredpixeldungeon/AutoPlay.java:269: error: reference to Random is ambiguous
+			if (same > 6 && Actor.findChar( cell ) == null || same > 25){ int t = h.pos + PathFinder.NEIGHBOURS8[ Random.Int( 8 ) ]; if (Dungeon.level.passable[t]) cell = t; }
+			                                                                                                      ^
+  both class java.util.Random in java.util and class com.watabou.utils.Random in com.watabou.utils match
+Note: /home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/desktop/src/main/java/com/shatteredpixel/shatteredpixeldungeon/AutoPlay.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+15 errors
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':desktop:compileJava' (registered by plugin class 'org.gradle.api.plugins.JavaBasePlugin').
+> Compilation failed; see the compiler output below.
+  /home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/desktop/src/main/java/com/shatteredpixel/shatteredpixeldungeon/AutoPlay.java:52: error: reference to Game is ambiguous
+  		Game.version = "4.0.2"; Game.versionCode = 922;
+  		^
+    both class com.watabou.noosa.Game in com.watabou.noosa and class com.badlogic.gdx.Game in com.badlogic.gdx match
+  /home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/desktop/src/main/java/com/shatteredpixel/shatteredpixeldungeon/AutoPlay.java:52: error: reference to Game is ambiguous
+  		Game.version = "4.0.2"; Game.versionCode = 922;
+  		                        ^
+    both class com.watabou.noosa.Game in com.watabou.noosa and class com.badlogic.gdx.Game in com.badlogic.gdx match
+  /home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/desktop/src/main/java/com/shatteredpixel/shatteredpixeldungeon/AutoPlay.java:96: error: reference to Game is ambiguous
+  		if (Game.scene() == null) return;
+  		    ^
+    both class com.watabou.noosa.Game in com.watabou.noosa and class com.badlogic.gdx.Game in com.badlogic.gdx match
+  /home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/desktop/src/main/java/com/shatteredpixel/shatteredpixeldungeon/AutoPlay.java:98: error: reference to Game is ambiguous
+  			if (!(Game.scene() instanceof WelcomeScene || Game.scene() instanceof TitleScene)) return;
+  			      ^
+    both class com.watabou.noosa.Game in com.watabou.noosa and class com.badlogic.gdx.Game in com.badlogic.gdx match
+  /home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/desktop/src/main/java/com/shatteredpixel/shatteredpixeldungeon/AutoPlay.java:98: error: reference to Game is ambiguous
+  			if (!(Game.scene() instanceof WelcomeScene || Game.scene() instanceof TitleScene)) return;
+  			                                              ^
+    both class com.watabou.noosa.Game in com.watabou.noosa and class com.badlogic.gdx.Game in com.badlogic.gdx match
+  /home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/desktop/src/main/java/com/shatteredpixel/shatteredpixeldungeon/AutoPlay.java:103: error: reference to Game is ambiguous
+  			Game.switchScene( InterlevelScene.class );
+  			^
+    both class com.watabou.noosa.Game in com.watabou.noosa and class com.badlogic.gdx.Game in com.badlogic.gdx match
+  /home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/desktop/src/main/java/com/shatteredpixel/shatteredpixeldungeon/AutoPlay.java:108: error: reference to Game is ambiguous
+  			log( "TIMEOUT 60s scene=" + Game.scene().getClass().getSimpleName() + " in " + cur() ); shot( "timeout", 1 );
+  			                            ^
+    both class com.watabou.noosa.Game in com.watabou.noosa and class com.badlogic.gdx.Game in com.badlogic.gdx match
+  /home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/desktop/src/main/java/com/shatteredpixel/shatteredpixeldungeon/AutoPlay.java:110: error: reference to Game is ambiguous
+  			if (Game.scene() instanceof GameScene) next(); else { finishAll(); }
+  			    ^
+    both class com.watabou.noosa.Game in com.watabou.noosa and class com.badlogic.gdx.Game in com.badlogic.gdx match
+  /home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/desktop/src/main/java/com/shatteredpixel/shatteredpixeldungeon/AutoPlay.java:113: error: reference to Game is ambiguous
+  		if (endAt > 0 && System.currentTimeMillis() > endAt){ shot( "ending", 2 ); log( "ending scene " + Game.scene().getClass().getSimpleName() ); endAt = 0; finishAll(); return; }
+  		                                                                                                  ^
+    both class com.watabou.noosa.Game in com.watabou.noosa and class com.badlogic.gdx.Game in com.badlogic.gdx match
+  /home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/desktop/src/main/java/com/shatteredpixel/shatteredpixeldungeon/AutoPlay.java:115: error: reference to Game is ambiguous
+  		if (!(Game.scene() instanceof GameScene)) return;
+  		      ^
+    both class com.watabou.noosa.Game in com.watabou.noosa and class com.badlogic.gdx.Game in com.badlogic.gdx match
+  /home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/desktop/src/main/java/com/shatteredpixel/shatteredpixeldungeon/AutoPlay.java:123: error: reference to Game is ambiguous
+  		Game.timeScale = 4f;
+  		^
+    both class com.watabou.noosa.Game in com.watabou.noosa and class com.badlogic.gdx.Game in com.badlogic.gdx match
+  /home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/desktop/src/main/java/com/shatteredpixel/shatteredpixeldungeon/AutoPlay.java:150: error: reference to Game is ambiguous
+  		Game.switchScene( InterlevelScene.class );
+  		^
+    both class com.watabou.noosa.Game in com.watabou.noosa and class com.badlogic.gdx.Game in com.badlogic.gdx match
+  /home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/desktop/src/main/java/com/shatteredpixel/shatteredpixeldungeon/AutoPlay.java:170: error: reference to Random is ambiguous
+  			Random.shuffle( cells );
+  			^
+    both class java.util.Random in java.util and class com.watabou.utils.Random in com.watabou.utils match
+  /home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/desktop/src/main/java/com/shatteredpixel/shatteredpixeldungeon/AutoPlay.java:185: error: reference to Game is ambiguous
+  		for (Object g : new ArrayList<Object>( (ArrayList) f.get( Game.scene() ) )) if (g instanceof Window){ shot( "window", 2 ); ((Window) g).hide(); }
+  		                                                          ^
+    both class com.watabou.noosa.Game in com.watabou.noosa and class com.badlogic.gdx.Game in com.badlogic.gdx match
+  /home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/desktop/src/main/java/com/shatteredpixel/shatteredpixeldungeon/AutoPlay.java:269: error: reference to Random is ambiguous
+  			if (same > 6 && Actor.findChar( cell ) == null || same > 25){ int t = h.pos + PathFinder.NEIGHBOURS8[ Random.Int( 8 ) ]; if (Dungeon.level.passable[t]) cell = t; }
+  			                                                                                                      ^
+    both class java.util.Random in java.util and class com.watabou.utils.Random in com.watabou.utils match
+  Note: /home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/desktop/src/main/java/com/shatteredpixel/shatteredpixeldungeon/AutoPlay.java uses unchecked or unsafe operations.
+  Note: Recompile with -Xlint:unchecked for details.
+  15 errors
+
+* Try:
+> Check your code and dependencies to fix the compilation error(s)
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+
+BUILD FAILED in 41s
