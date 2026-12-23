@@ -231,9 +231,9 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		for (int x = -8; x <= 8; x++) for (int y = -7; y <= 7; y++) Level.set( at( x, y ), Math.abs( x ) == 8 || Math.abs( y ) == 7 ? Terrain.WALL : Terrain.EMPTY );
 		int[][] st = { {-4,-3}, {-5,-2}, {-3,-3}, {3,-3}, {4,-3}, {5,-2}, {-4,2}, {-3,2}, {0,-4} };
 		for (int[] q : st) Level.set( at( q[0], q[1] ), Terrain.STATUE );
-		for (int[] q : new int[][]{ {-1,3}, {0,3}, {1,3}, {2,3}, {0,4}, {1,4}, {2,4}, {1,2} }) Level.set( at( q[0], q[1] ), Terrain.HIGH_GRASS );
+		for (int[] q : new int[][]{ {3,1}, {4,1}, {5,1}, {3,2}, {4,2}, {5,2}, {4,0} }) Level.set( at( q[0], q[1] ), Terrain.HIGH_GRASS );
 		h.pos = at( 0, 0 ); h.sprite.place( h.pos ); Dungeon.level.buildFlagMaps(); Dungeon.level.cleanWalls(); GameScene.updateMap(); Arrays.fill( Dungeon.level.mapped, true ); Dungeon.observe(); GameScene.updateFog();
-		Object[][] ms = { { SummonMob.EarthLord.class, -4, -2 }, { SummonMob.ElderTreant.class, 4, -2 }, { SummonMob.Dullahan.class, 0, 1 }, { SummonMob.MountainTurtle.class, -4, 3 }, { SummonMob.FrogKing.class, 1, 4 },
+		Object[][] ms = { { SummonMob.EarthLord.class, -4, -2 }, { SummonMob.ElderTreant.class, 4, -2 }, { SummonMob.Dullahan.class, 0, 1 }, { SummonMob.MountainTurtle.class, -4, 3 }, { SummonMob.FrogKing.class, 4, 2 },
 				{ SummonMob.Goblin.class, -4, -4 }, { SummonMob.Griffin.class, 1, -6 }, { SummonMob.Unicorn.class, -1, -3 }, { SummonMob.Minotaur.class, -5, 3 }, { SummonMob.EarthLord.class, 7, 0 } };
 		int i = 0;
 		for (Object[] q : ms){ Mob m = TamerPartner.create( (Class) q[0], 20, 2000 + i, null, false, null ); m.pos = at( (Integer) q[1], (Integer) q[2] ); if (i != 2) m.state = m.PASSIVE; else front = m; i++; GameScene.add( m ); }
@@ -253,7 +253,11 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		if (turns <= 12){ h.rest( false ); h.next(); return; }
 		if (turns == 13){ log( "FRONT 지시 뒤 " + (front.pos % Dungeon.level.width() - ox) + "," + (front.pos / Dungeon.level.width() - oy) );
 			ContractSeal a = (ContractSeal) h.belongings.artifact; log( "벗기 " + a.doUnequip( h, true, true ) + " 칸=" + h.belongings.artifact + " 가방=" + h.belongings.backpack.contains( a ) + " 동작=" + a.actions( h ) + " 퀵=" + Dungeon.quickslot.getSlot( a ) ); return; }
-		if (turns == 14){ ContractSeal a = h.belongings.getItem( ContractSeal.class ); a.execute( h, ContractSeal.AC_DIRECT ); ContractSeal.grant( h ); log( "벗은 뒤 grant: 칸=" + h.belongings.artifact ); a.doEquip( h ); log( "끼기 칸=" + h.belongings.artifact ); return; }
+		if (turns == 14){ ContractSeal a = h.belongings.getItem( ContractSeal.class ); a.execute( h, ContractSeal.AC_DIRECT ); ContractSeal.grant( h ); log( "벗은 뒤 grant: 칸=" + h.belongings.artifact ); a.doEquip( h ); log( "끼기 칸=" + h.belongings.artifact );
+			//예전 저장: 가방에만 있던 인장 → 빈 유물 칸으로, 퀵슬롯은 그대로
+			a.doUnequip( h, false, true ); Dungeon.quickslot.clearItem( a ); ContractSeal old = new ContractSeal(); old.collect( h.belongings.backpack ); Dungeon.quickslot.setSlot( 2, old );
+			ContractSeal.grant( h ); int nn = 0; for (com.shatteredpixel.shatteredpixeldungeon.items.Item it : h.belongings) if (it instanceof ContractSeal) nn++;
+			log( "옮기기 같은 것=" + (h.belongings.artifact == old) + " 모두=" + nn + " 퀵=" + Dungeon.quickslot.getSlot( old ) + " 효과 붙음=" + (h.buff( ContractSeal.Mark.class ) != null) ); return; }
 		if (turns == 15){ GameScene.show( new com.shatteredpixel.shatteredpixeldungeon.windows.WndBag( h.belongings.backpack ) ); waitUntil = System.currentTimeMillis() + 600; bagShot = true; return; }
 		next();
 	}
