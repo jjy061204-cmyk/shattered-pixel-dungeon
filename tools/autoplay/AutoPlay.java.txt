@@ -231,12 +231,13 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		for (int x = -8; x <= 8; x++) for (int y = -7; y <= 7; y++) Level.set( at( x, y ), Math.abs( x ) == 8 || Math.abs( y ) == 7 ? Terrain.WALL : Terrain.EMPTY );
 		int[][] st = { {-4,-3}, {-5,-2}, {-3,-3}, {3,-3}, {4,-3}, {5,-2}, {-4,2}, {-3,2}, {0,-4} };
 		for (int[] q : st) Level.set( at( q[0], q[1] ), Terrain.STATUE );
-		for (int[] q : new int[][]{ {3,1}, {4,1}, {5,1}, {3,2}, {4,2}, {5,2}, {4,0} }) Level.set( at( q[0], q[1] ), Terrain.HIGH_GRASS );
+		for (int[] q : new int[][]{ {2,1}, {3,1}, {4,1}, {5,2} }) Level.set( at( q[0], q[1] ), Terrain.HIGH_GRASS );
 		h.pos = at( 0, 0 ); h.sprite.place( h.pos ); Dungeon.level.buildFlagMaps(); Dungeon.level.cleanWalls(); GameScene.updateMap(); Arrays.fill( Dungeon.level.mapped, true ); Dungeon.observe(); GameScene.updateFog();
-		Object[][] ms = { { SummonMob.EarthLord.class, -4, -2 }, { SummonMob.ElderTreant.class, 4, -2 }, { SummonMob.Dullahan.class, 0, 1 }, { SummonMob.MountainTurtle.class, -4, 3 }, { SummonMob.FrogKing.class, 4, 2 },
+		Object[][] ms = { { SummonMob.EarthLord.class, -4, -2 }, { SummonMob.ElderTreant.class, 4, -2 }, { SummonMob.Dullahan.class, 0, 1 }, { SummonMob.MountainTurtle.class, -4, 3 }, { SummonMob.FrogKing.class, 3, 2 },
 				{ SummonMob.Goblin.class, -4, -4 }, { SummonMob.Griffin.class, 1, -6 }, { SummonMob.Unicorn.class, -1, -3 }, { SummonMob.Minotaur.class, -5, 3 }, { SummonMob.EarthLord.class, 7, 0 } };
+		h.belongings.weapon = new com.shatteredpixel.shatteredpixeldungeon.items.summoner.SummonTome();   //소환수 표시줄은 소환서가 있어야 나옴
 		int i = 0;
-		for (Object[] q : ms){ Mob m = TamerPartner.create( (Class) q[0], 20, 2000 + i, null, false, null ); m.pos = at( (Integer) q[1], (Integer) q[2] ); if (i != 2) m.state = m.PASSIVE; else front = m; i++; GameScene.add( m ); }
+		for (Object[] q : ms){ Mob m = TamerPartner.create( (Class) q[0], 20, 2000 + i, null, false, null ); m.pos = at( (Integer) q[1], (Integer) q[2] ); if (i != 2) m.state = m.PASSIVE; else front = m; m.HP = Math.max( 1, m.HT * (i + 1) / 10 ); i++; GameScene.add( m ); }
 		com.watabou.noosa.Camera.main.zoom( 4 ); com.watabou.noosa.Camera.main.snapTo( h.sprite.center() );
 		ContractSeal a = h.belongings.artifact instanceof ContractSeal ? (ContractSeal) h.belongings.artifact : null;
 		log( "SEAL equipped=" + (a != null) + " another=" + h.another + " cls=" + h.heroClass + " quick=" + (a == null ? -9 : Dungeon.quickslot.getSlot( a )) + (a == null ? "" : " actions=" + a.actions( h )) );

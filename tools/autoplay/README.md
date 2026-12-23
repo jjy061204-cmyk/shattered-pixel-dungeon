@@ -4,4 +4,5 @@
   AutoPlay.java.txt → `desktop/src/main/java/com/shatteredpixel/shatteredpixeldungeon/AutoPlay.java`, desktop_build.gradle → `desktop/build.gradle`, workflow.yml → `.github/workflows/build.yml`
 - `runchk.sh "정규식"` 지금 작업 폴더의 core를 그 가지에 올려 돌림 (이름 예: p06_dwarfking, p16_tenguS(강한 보스 도전), p25_gifts, p01_halls, p25_ending) → `wait.sh`가 기다렸다가 /tmp/ap/ap 에 결과를 받음
 - 영웅은 체력 9000으로 매 턴 채우고 받은 피해만 셈. 레벨이 오르는 순간의 8900 안팎은 최대 체력이 다시 계산된 것(피해 아님)
+- `p03_overlap`: 큰 소환수를 묘비·벽·풀 앞과 나란히 세워 앞뒤가 맞는지, 영웅 앞을 비켜서는지, 계약의 인장 장착·지시·벗기·예전 저장 옮기기 (혼자 돌려야 소환사로 시작함)
 - `p03_summon00`~`09`: 소환수 84종을 아홉씩 세워 두고 멈춰 섰을 때 어떤 동작이 나오는지 셈 (runWhileStill이 비어 있어야 함) + 고유 대기 화면
