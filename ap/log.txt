@@ -1,0 +1,314 @@
+Note: /home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/SPD-classes/src/main/java/com/watabou/noosa/TextInput.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+Note: /home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/desktop/src/main/java/com/shatteredpixel/shatteredpixeldungeon/AutoPlay.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+[Controllers] added manager for application, 1 managers active
+[GAME] @@ 던전의 25층으로 올라왔다.
+[GAME] @@ 던전의 15층으로 돌아왔다.
+[GAME] ** 거대한 북소리와 함성이 투기장을 뒤흔듭니다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 초보 탐험가 (6레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 능숙한 탐험가 (12레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+AP START p11_gnoll_empire 화면층=15 level=GnollEmpireBossLevel feel=NONE view=8/8 lvl=14 HT=85 +3
+AP   t1 boss=GnollWarlord 200+0/200 enemies=0 taken=0 max=0
+[GAME] -- 놀 대족장: "기계 깡통 다음은 네놈이다! 부족이여, 북을 울려라!" 
+[GAME] -- 놀 대족장: "네놈이냐! 왕좌에서 직접 내려가 주마!" 
+[GAME] ** 대족장이 드릴 도끼를 크게 돌리려 합니다. 붉게 표시된 둘레에서 벗어나세요!
+[GAME] -- 놀 대족장: "드릴이 터지도록 파고들어 주마!" 
+[GAME] ** 대족장이 드릴로 땅속을 파고들었습니다! 땅속에 있는 동안은 피해를 받지 않습니다. 발밑이 울리는 칸에서 벗어나세요!
+[GAME] -- 놀 대족장: "아우우우! 이 광산은 놀의 것이다! 전부 불태워라!" 
+[GAME] ** 대족장은 맞을 때마다 분노가 쌓입니다. 5대를 맞으면 둘레를 크게 내려찍습니다!
+AP   t21 boss=GnollWarlord 41+0/200 enemies=0 taken=26 max=8
+[GAME] @@ 대족장이 쓰러지자 투기장을 메우던 북소리가 뚝 그친다.
+[GAME] @@ 배지 해금: 감옥지기 (감옥 끝의 보스를 처치)
+[GAME] -- 놀 대족장: "제국은... 무너지지... 않는다... 크으..." 
+[GAME] 당신은 놀 대족장을(를) 쓰러뜨렸다.
+[GAME] ** 왕좌 뒤 큰 문이 삐걱이며 무너지기 시작한다...
+[GAME] ++ 성문과 바위벽이 무너지고, 대족장이 지키던 아래층 계단이 드러났다!
+AP WIN p11_gnoll_empire
+AP END p11_gnoll_empire turns=36 taken=26 maxHit=8 dodges=0 trapped=0 events={}
+[GAME] @@ 던전의 15층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+AP START p11_crystal_vein 화면층=15 level=CavesBossLevel feel=NONE view=8/8 lvl=14 HT=85 +3
+AP   t1 boss=- enemies=0 taken=0 max=0
+[GAME] -- 수정 DM-300: "무단 침입자 감지!" 
+[GAME] -- 수정 DM-300: "동체 피해 발생! 전력탑 활성화!" 
+[GAME] ** DM-300은 전력탑에서 충전 중일 때는 피해를 받지 않는다!
+[GAME] -- 수정 DM-300: "파괴! 파괴! 파괴!" 
+[GAME] -- 수정 DM-300: "경고, 전력망의 불균형 감지!" 
+[GAME] 당신은 전력탑을(를) 쓰러뜨렸다.
+AP   t21 boss=CrystalDM300 140+0/200 enemies=0 taken=39 max=10
+[GAME] -- 수정 핵: "끼이이잉... 공명... 공명... 공명..." 
+[GAME] ** DM-300의 껍데기가 터지고 수정 핵이 뿌리내렸습니다! 핵 바로 옆의 수정 덩어리를 깨면 공명이 끊겨 핵이 크게 다칩니다.
+[GAME] 당신은 수정 DM-300을(를) 쓰러뜨렸다.
+[GAME] ** 핵에서 공명 파동이 고리 모양으로 퍼져 나갑니다. 수정 덩어리나 벽 뒤 그늘로 숨으세요!
+[GAME] ** 핵 바로 옆에 수정 덩어리가 붙어 있으면 받는 피해가 절반입니다. 덩어리를 두 번 내리쳐 깨세요!
+AP   t41 boss=CrystalCore 32+0/200 enemies=0 taken=83 max=10
+[GAME] @@ 배지 획득: 감옥지기
+[GAME] -- 수정 핵: "공명이... 멎는다..." 
+[GAME] 당신은 수정 핵을(를) 쓰러뜨렸다.
+AP WIN p11_crystal_vein
+AP END p11_crystal_vein turns=56 taken=83 maxHit=10 dodges=0 trapped=0 events={}
+[GAME] @@ 던전의 5층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 베테랑 탐험가 (18레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 마스터 탐험가 (24레벨 도달)
+AP START p21_goo 화면층=5 level=SewerBossLevel feel=NONE view=8/8 lvl=24 HT=135 +7
+AP   t1 boss=Goo 550+0/550 enemies=0 taken=0 max=0
+[GAME] -- 구: "꾸륵-꾸륵!" 
+[GAME] -- 구가 스스로의 몸집을 불리기 시작했다!
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] -- 구: "구루루룩... 쩌억!" 
+[GAME] -- 구: "꾸르르륵!" 
+[GAME] -- 구가 스스로의 몸집을 불리기 시작했다!
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] 당신은 구의 조각을(를) 쓰러뜨렸다.
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] 당신은 구의 조각을(를) 쓰러뜨렸다.
+[GAME] -- 구가 스스로의 몸집을 불리기 시작했다!
+AP   t21 boss=Goo 213+0/550 enemies=0 taken=84 max=33
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] -- 구가 스스로의 몸집을 불리기 시작했다!
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] -- 구: "구루루룩... 쩌억!" 
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] @@ 배지 해금: 정복자 왕 (도시의 끝에 있는 보스를 처치)
+[GAME] -- 구: "꾸륵...꾸륵..." 
+[GAME] 당신은 구을(를) 쓰러뜨렸다.
+[GAME] 당신은 구의 조각을(를) 쓰러뜨렸다.
+[GAME] 당신은 구의 조각을(를) 쓰러뜨렸다.
+AP   t41 boss=- enemies=0 taken=205 max=50
+AP WIN p21_goo
+AP END p21_goo turns=47 taken=205 maxHit=50 dodges=4 trapped=0 events={strike_GOO=2, strike_SPAWN=2, strike_WAVE=2}
+[GAME] @@ 던전의 15층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 거대한 북소리와 함성이 투기장을 뒤흔듭니다.
+AP START p11_gnoll_empireS 화면층=15 level=GnollEmpireBossLevel feel=NONE view=8/8 lvl=24 HT=135 +3
+AP   t1 boss=GnollWarlord 250+0/250 enemies=0 taken=0 max=0
+[GAME] -- 놀 대족장: "기계 깡통 다음은 네놈이다! 부족이여, 북을 울려라!" 
+[GAME] -- 놀 대족장: "네놈이냐! 왕좌에서 직접 내려가 주마!" 
+[GAME] ** 대족장이 드릴 도끼를 크게 돌리려 합니다. 붉게 표시된 둘레에서 벗어나세요!
+[GAME] -- 놀 대족장: "땅속이 네 무덤이다!" 
+[GAME] ** 대족장이 드릴로 땅속을 파고들었습니다! 땅속에 있는 동안은 피해를 받지 않습니다. 발밑이 울리는 칸에서 벗어나세요!
+[GAME] -- 놀 대족장: "크하하! 아직 멀었다!" 
+AP   t21 boss=GnollWarlord 89+0/250 enemies=0 taken=27 max=10
+[GAME] -- 놀 대족장: "드릴이 터지도록 파고들어 주마!" 
+[GAME] -- 놀 대족장: "아우우우! 이 광산은 놀의 것이다! 전부 불태워라!" 
+[GAME] ** 대족장은 맞을 때마다 분노가 쌓입니다. 4대를 맞으면 둘레를 크게 내려찍습니다!
+[GAME] @@ 배지 해금: 초보 몬스터 사냥꾼 (한 판에 적 10마리 처치)
+[GAME] @@ 대족장이 쓰러지자 투기장을 메우던 북소리가 뚝 그친다.
+[GAME] @@ 배지 획득: 감옥지기
+[GAME] -- 놀 대족장: "제국은... 무너지지... 않는다... 크으..." 
+[GAME] 당신은 놀 대족장을(를) 쓰러뜨렸다.
+[GAME] ** 왕좌 뒤 큰 문이 삐걱이며 무너지기 시작한다...
+[GAME] ++ 성문과 바위벽이 무너지고, 대족장이 지키던 아래층 계단이 드러났다!
+AP   t41 boss=- enemies=0 taken=67 max=10
+AP WIN p11_gnoll_empireS
+AP END p11_gnoll_empireS turns=51 taken=67 maxHit=10 dodges=0 trapped=0 events={}
+[GAME] @@ 던전의 15층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+AP START p11_crystal_veinS 화면층=15 level=CavesBossLevel feel=NONE view=8/8 lvl=24 HT=135 +3
+AP   t1 boss=- enemies=0 taken=0 max=0
+[GAME] -- 수정 DM-300: "무단 침입자 감지!" 
+[GAME] -- 수정 DM-300: "동체 피해 발생! 전력탑 활성화!" 
+[GAME] ** DM-300은 전력탑에서 충전 중일 때는 피해를 받지 않는다!
+[GAME] -- 수정 DM-300: "파괴! 파괴! 파괴!" 
+[GAME] -- 수정 DM-300: "전력탑 파괴됨! 내부 동력으로 전환 중!" 
+[GAME] 당신은 전력탑을(를) 쓰러뜨렸다.
+AP   t21 boss=CrystalDM300 200+0/250 enemies=0 taken=42 max=8
+[GAME] -- 수정 DM-300: "동체 피해 발생! 전력탑 활성화!" 
+[GAME] -- 수정 DM-300: "파괴! 파괴! 파괴!" 
+AP   t41 boss=CrystalDM300 150+0/250 무적 enemies=1 taken=92 max=17
+[GAME] -- 수정 DM-300: "경고, 전력망의 불균형 감지!" 
+[GAME] 당신은 전력탑을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 마비되었다!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] -- 수정 핵: "끼이이잉... 공명... 공명... 공명..." 
+[GAME] ** DM-300의 껍데기가 터지고 수정 핵이 뿌리내렸습니다! 핵 바로 옆의 수정 덩어리를 깨면 공명이 끊겨 핵이 크게 다칩니다.
+[GAME] 당신은 수정 DM-300을(를) 쓰러뜨렸다.
+[GAME] ** 핵에서 공명 파동이 고리 모양으로 퍼져 나갑니다. 수정 덩어리나 벽 뒤 그늘로 숨으세요!
+AP   t61 boss=CrystalCore 91+0/250 enemies=0 taken=8977 max=8860
+[GAME] ** 핵 바로 옆에 수정 덩어리가 붙어 있으면 받는 피해가 절반입니다. 덩어리를 두 번 내리쳐 깨세요!
+[GAME] @@ 배지 해금: 도적 해금! (한 판에 10번 기습 공격을 해서 도적 해금)
+[GAME] ** 핵이 빛을 모읍니다. 광선은 수정 덩어리에 닿으면 양옆으로 갈라집니다. 표시된 칸에서 벗어나세요!
+[GAME] @@ 배지 획득: 감옥지기
+[GAME] -- 수정 핵: "공명이... 멎는다..." 
+[GAME] 당신은 수정 핵을(를) 쓰러뜨렸다.
+AP WIN p11_crystal_veinS
+AP END p11_crystal_veinS turns=80 taken=8994 maxHit=8860 dodges=0 trapped=0 events={}
+[GAME] @@ 던전의 5층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+AP START p21_gooS 화면층=5 level=SewerBossLevel feel=NONE view=8/8 lvl=25 HT=140 +7
+AP   t1 boss=Goo 700+0/700 enemies=0 taken=0 max=0
+[GAME] -- 구: "꾸륵-꾸륵!" 
+[GAME] -- 구가 스스로의 몸집을 불리기 시작했다!
+[GAME] -- 구가 스스로의 몸집을 불리기 시작했다!
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] -- 구가 스스로의 몸집을 불리기 시작했다!
+[GAME] -- 구: "구루루룩... 쩌억!" 
+AP   t21 boss=Goo 432+0/700 enemies=0 taken=86 max=36
+[GAME] -- 구: "꾸르르륵!" 
+[GAME] -- 구가 스스로의 몸집을 불리기 시작했다!
+[GAME] -- 구: "구루루룩... 쩌억!" 
+[GAME] 당신은 구의 조각을(를) 쓰러뜨렸다.
+[GAME] -- 구가 스스로의 몸집을 불리기 시작했다!
+[GAME] -- 구가 스스로의 몸집을 불리기 시작했다!
+AP   t41 boss=Goo 155+0/700 enemies=5 taken=225 max=39
+[GAME] -- 구가 스스로의 몸집을 불리기 시작했다!
+[GAME] -- 구가 스스로의 몸집을 불리기 시작했다!
+[GAME] @@ 배지 획득: 정복자 왕
+[GAME] -- 구: "꾸륵...꾸륵..." 
+[GAME] 당신은 구을(를) 쓰러뜨렸다.
+[GAME] 당신은 구의 조각을(를) 쓰러뜨렸다.
+[GAME] 당신은 구의 조각을(를) 쓰러뜨렸다.
+[GAME] 당신은 구의 조각을(를) 쓰러뜨렸다.
+[GAME] 당신은 구의 조각을(를) 쓰러뜨렸다.
+AP   t61 boss=- enemies=1 taken=386 max=53
+AP WIN p21_gooS
+AP END p21_gooS turns=61 taken=386 maxHit=53 dodges=6 trapped=0 events={strike_GOO=4, strike_SPAWN=2, strike_WAVE=4}
+[GAME] @@ 던전의 9층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 당신은 물이 흐르는 소리를 들었다.
+AP START p17_gifts 화면층=9 level=PrisonLevel feel=WATER view=8/8 lvl=25 HT=140 +5
+AP   mob 해골 HT=65 gift=UNDYING 뒤집힌 힘
+   desc 뒤집힌 던전이 삼킨 힘이 이 몬스터에게 없던 능력을 주었습니다.  _불사의 뼈_: 처음 쓰러질 피해를 받으면 체력 30%로 다시 일어섭니다.
+AP   mob 미치광이 도둑 HT=44 gift=VITALS 뒤집힌 힘
+   desc 뒤집힌 던전이 삼킨 힘이 이 몬스터에게 없던 능력을 주었습니다.  _급소 찌르기_: 5턴마다 한 번 급소를 찔러 75% 더 큰 피해를 줍니다.
+AP   mob DM-100 HT=44 gift=OVERLOAD 뒤집힌 힘
+   desc 뒤집힌 던전이 삼킨 힘이 이 몬스터에게 없던 능력을 주었습니다.  _과부하_: 쓰러지면 바닥에 표시가 뜨고, 잠시 뒤 둘레 한 칸에 전기가 터집니다. 물러나면 피할 수 있습니다.
+AP   mob 감옥 경비원 HT=78 gift=BULWARK 뒤집힌 힘
+   desc 뒤집힌 던전이 삼킨 힘이 이 몬스터에게 없던 능력을 주었습니다.  _수문장의 방패_: 떨어진 곳에서 온 공격과 마법의 피해를 40% 덜 받습니다.
+AP   mob 사령술사 HT=78 gift=SOUL_SPLIT 뒤집힌 힘
+   desc 뒤집힌 던전이 삼킨 힘이 이 몬스터에게 없던 능력을 주었습니다.  _영혼 나누기_: 6칸 안에 해골이 있으면 받는 피해의 절반을 해골에게 넘깁니다.
+AP   mob 흡혈 박쥐 HT=47 gift=SHRIEK 뒤집힌 힘
+   desc 뒤집힌 던전이 삼킨 힘이 이 몬스터에게 없던 능력을 주었습니다.  _부르는 울음_: 물면서 울부짖어 10칸 안의 적들을 불러 모읍니다.
+AP   t1 boss=- enemies=14 taken=0 max=0
+[GAME] 당신은 흡혈 박쥐을(를) 쓰러뜨렸다.
+[GAME] ** 미치광이 도둑이 당신에게서 투척용 돌을(를) 훔쳤다!
+[GAME] 당신은 사령술사가 일으킨 해골을(를) 쓰러뜨렸다.
+[GAME] 당신은 DM-100을(를) 쓰러뜨렸다.
+[GAME] -- 미치광이 도둑이 당신의 투척용 돌을(를) 들고 탈출했다!
+[GAME] 당신은 사령술사가 일으킨 해골을(를) 쓰러뜨렸다.
+AP   t21 boss=- enemies=13 taken=64 max=27
+[GAME] 당신은 사령술사가 일으킨 해골을(를) 쓰러뜨렸다.
+[GAME] 당신은 사령술사가 일으킨 해골을(를) 쓰러뜨렸다.
+[GAME] 당신은 사령술사을(를) 쓰러뜨렸다.
+[GAME] 당신은 미치광이 도둑을(를) 쓰러뜨렸다.
+AP   t41 boss=- enemies=9 taken=130 max=27
+[GAME] 당신은 해골을(를) 쓰러뜨렸다.
+[GAME] -- 감옥 경비원: "이쪽으로 와라!" 
+[GAME] ** 당신은 불구가 되었다!
+[GAME] 당신은 감옥 경비원을(를) 쓰러뜨렸다.
+[GAME] 당신은 파리떼을(를) 쓰러뜨렸다.
+[GAME] 당신은 파리떼을(를) 쓰러뜨렸다.
+AP   t61 boss=- enemies=6 taken=138 max=27
+[GAME] 당신은 해골을(를) 쓰러뜨렸다.
+[GAME] 당신은 해골을(를) 쓰러뜨렸다.
+[GAME] 당신은 파리떼을(를) 쓰러뜨렸다.
+[GAME] 당신은 파리떼을(를) 쓰러뜨렸다.
+AP   t81 boss=- enemies=4 taken=165 max=27
+AP   t101 boss=- enemies=4 taken=165 max=27
+AP   t121 boss=- enemies=4 taken=169 max=27
+AP   t141 boss=- enemies=4 taken=169 max=27
+AP   t161 boss=- enemies=4 taken=169 max=27
+AP done
+AP END p17_gifts turns=161 taken=169 maxHit=27 dodges=1 trapped=0 events={UNDYING=4, VITALS=2, strike_SPARK=1}
+[GAME] @@ 던전의 1층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+AP START p25_gifts 화면층=1 level=SewerLevel feel=NONE view=8/8 lvl=28 HT=155 +8
+AP   mob 주머니쥐 HT=98 gift=PACK 뒤집힌 힘
+   desc 뒤집힌 던전이 삼킨 힘이 이 몬스터에게 없던 능력을 주었습니다.  _무리 사냥_: 물려는 대상 곁에 다른 쥐가 한 마리 있을 때마다 피해가 20% 늘어납니다(최대 60%).
+AP   mob 주머니쥐 HT=98 gift=PACK 뒤집힌 힘
+AP   mob 주머니쥐 HT=98 gift=PACK 뒤집힌 힘
+AP   mob 하수구 뱀 HT=42 gift=MOLT 뒤집힌 힘
+   desc 뒤집힌 던전이 삼킨 힘이 이 몬스터에게 없던 능력을 주었습니다.  _허물벗기_: 체력이 절반 아래로 떨어지면 한 번 허물을 벗어 체력 25%를 되찾고, 해로운 효과를 모두 벗고, 4턴 동안 빨라집니다.
+AP   mob 놀 정찰병 HT=110 gift=WARCRY 뒤집힌 힘
+   desc 뒤집힌 던전이 삼킨 힘이 이 몬스터에게 없던 능력을 주었습니다.  _전투 함성_: 영웅을 보면 15턴마다 소리쳐, 5칸 안의 적들의 근접 피해를 6턴 동안 25% 늘립니다.
+AP   mob 놀 정찰병 HT=110 gift=WARCRY 뒤집힌 힘
+AP   mob 파리떼 HT=176 gift=PLAGUE 뒤집힌 힘
+   desc 뒤집힌 던전이 삼킨 힘이 이 몬스터에게 없던 능력을 주었습니다.  _역병 안개_: 쓰러진 자리에 독가스를 남깁니다.
+AP   mob 하수구 게 HT=110 gift=SHELL 뒤집힌 힘
+   desc 뒤집힌 던전이 삼킨 힘이 이 몬스터에게 없던 능력을 주었습니다.  _단단한 등딱지_: 5턴마다 한 번, 무기나 몸으로 치는 공격을 완전히 막아 냅니다.
+AP   mob 슬라임 HT=122 gift=STICKY 뒤집힌 힘
+   desc 뒤집힌 던전이 삼킨 힘이 이 몬스터에게 없던 능력을 주었습니다.  _끈끈한 몸_: 붙어서 때리면 25% 확률로 때린 쪽의 발이 2턴 동안 묶입니다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼(J)을 눌러 읽어 보세요.
+AP   t1 boss=- enemies=13 taken=0 max=0
+[GAME] 당신은 하수구 게을(를) 쓰러뜨렸다.
+[GAME] 당신은 하수구 뱀을(를) 쓰러뜨렸다.
+[GAME] 당신은 슬라임을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] 당신은 파리떼을(를) 쓰러뜨렸다.
+AP   t21 boss=- enemies=10 taken=9418 max=8849
+[GAME] 당신은 파리떼을(를) 쓰러뜨렸다.
+[GAME] 당신은 주머니쥐을(를) 쓰러뜨렸다.
+[GAME] 당신은 주머니쥐을(를) 쓰러뜨렸다.
+AP   t41 boss=- enemies=6 taken=9703 max=8849
+AP   t61 boss=- enemies=6 taken=9804 max=8849
+AP   t81 boss=- enemies=6 taken=10064 max=8849
+[GAME] 당신은 주머니쥐을(를) 쓰러뜨렸다.
+AP   t101 boss=- enemies=5 taken=10334 max=8849
+AP   t121 boss=- enemies=5 taken=10466 max=8849
+AP   t141 boss=- enemies=5 taken=10632 max=8849
+AP   t161 boss=- enemies=5 taken=10741 max=8849
+AP done
+AP END p25_gifts turns=161 taken=10741 maxHit=8849 dodges=0 trapped=0 events={SHELL=1, WARCRY=12}
+AP DONE
