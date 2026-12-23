@@ -114,7 +114,15 @@ public abstract class SummonSprite extends MobSprite {
 			if (r >= 2.5f) r = 2.5f * (float) Math.floor( r / 2.5f );   //크게 볼 때는 도트가 고르게 1배·1.25배로
 			return ds * r;
 		}
-		if (s instanceof Epic) return Math.min( box / ((Epic) s).bodyW, box / ((Epic) s).bodyH );
+		if (s instanceof Epic){
+			float k = Math.min( box / ((Epic) s).bodyW, box / ((Epic) s).bodyH );
+			//굵은 도트(진화형 4성)를 작게 보일 때: 도트 한 칸이 화면에서 늘 같은 픽셀 수가 되게 맞춤 (일그러지지 않게)
+			if (((Epic) s).drawScale >= 0.75f && k < 1f){
+				float z = Math.max( 1f, com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene.defaultZoom );
+				k = Math.max( 1f, (float) Math.floor( k * z ) ) / z;
+			}
+			return k;
+		}
 		return Math.min( box / s.width, box / s.height );
 	}
 
@@ -124,6 +132,7 @@ public abstract class SummonSprite extends MobSprite {
 	public static abstract class Epic extends SummonSprite {
 		public static final float SCALE = 0.375f;
 		public final int bodyW, bodyH;
+		public final float drawScale;
 		private Animation special;
 		private float idleT = 0, nextSpecial = 6f + com.watabou.utils.Random.Float( 8f );
 
@@ -133,10 +142,11 @@ public abstract class SummonSprite extends MobSprite {
 		//5성 GPT 정밀판(tools/art-src/summoner/gpt_legends/native.py)은 0.4배 — 다른 5성과 같은 키
 		public Epic( String tex, int w, int h, int bodyW, int bodyH, float drawScale ){
 			super( tex, w, h );
-			this.bodyW = bodyW; this.bodyH = bodyH;
+			this.bodyW = bodyW; this.bodyH = bodyH; this.drawScale = drawScale;
 			TextureFilm frames = new TextureFilm( texture, w, h );
-			HeroSprite.smooth( texture, drawScale );
-			scale.set( drawScale );
+			own = snap();
+			HeroSprite.smooth( texture, own );
+			scale.set( own );
 			idle = new Animation( 6, true );
 			idle.frames( frames, 0, 1, 2, 3, 4, 5 );
 			run = new Animation( 16, true );
@@ -151,6 +161,14 @@ public abstract class SummonSprite extends MobSprite {
 			play( idle );
 		}
 
+		//굵은 도트(진화형 4성, 0.75배 이상)는 화면 확대에 맞춰 도트 한 칸이 늘 정수 픽셀이 되게 그림 (칸이 들쭉날쭉 일그러지지 않게)
+		private float own;
+		private float snap(){
+			com.watabou.noosa.Camera cam = com.watabou.noosa.Camera.main;
+			if (drawScale < 0.75f || cam == null || cam.zoom < 1f) return drawScale;
+			return Math.max( 1f, (float) Math.floor( drawScale * cam.zoom + 0.4f ) ) / cam.zoom;
+		}
+
 		public void playSpecial(){
 			if (special != null){ idleT = 0; play( special ); }
 		}
@@ -158,6 +176,15 @@ public abstract class SummonSprite extends MobSprite {
 		@Override
 		public void update(){
 			super.update();
+			//확대를 바꾸면 다시 맞춤 (창 속 그림은 창이 정한 크기 그대로)
+			if (ch != null && !isMoving && scale.x == own){
+				float s = snap();
+				if (s != own){
+					own = s;
+					scale.set( s );
+					place( ch.pos );
+				}
+			}
 			if (special != null && curAnim == idle && visible && (ch == null || ch.isAlive())){
 				idleT += com.watabou.noosa.Game.elapsed;
 				if (idleT >= nextSpecial){
@@ -266,46 +293,46 @@ public abstract class SummonSprite extends MobSprite {
 	public static class Kael extends Legend { public Kael(){ super( "sprites/summons/legend_kael.png", 48 ); } }
 	public static class Freya extends Legend { public Freya(){ super( "sprites/summons/legend_freya.png", 48 ); } }
 
-	//12-23 진화형 41종. 4성은 1/3배 정밀 도트 (epic/evo4.py)
+	//12-23 진화형 41종. 4성은 굵은 손도트 (big1~4.py): 슬라임 1배, 나머지 0.75배
 	public static class SlimeHeap extends ClassicSlime { public SlimeHeap(){ super( "sprites/summons/slime_heap.png", 0xFF88CC44, 20, 18 ); } }
 	public static class HelmSlime extends ClassicSlime { public HelmSlime(){ super( "sprites/summons/slime_helm.png", 0xFF88CC44, 24, 25 ); } }
-	public static class SlimeKing extends Epic { public SlimeKing(){ super( "sprites/summons/slime_king.png", 98, 92, 85, 75, 1/3f ); } }
+	public static class SlimeKing extends Epic { public SlimeKing(){ super( "sprites/summons/slime_king.png", 44, 38, 32, 29, 1f ); } }
 	public static class FrostSlime extends ClassicSlime { public FrostSlime(){ super( "sprites/summons/slime_frost.png", 0xFF4AA0F0, 20, 18 ); } }
 	public static class CrystalSlime extends ClassicSlime { public CrystalSlime(){ super( "sprites/summons/slime_crystal.png", 0xFF4AA0F0, 24, 24 ); } }
-	public static class GlacierSlime extends Epic { public GlacierSlime(){ super( "sprites/summons/slime_glacier.png", 108, 98, 91, 83, 1/3f ); } }
+	public static class GlacierSlime extends Epic { public GlacierSlime(){ super( "sprites/summons/slime_glacier.png", 44, 42, 32, 33, 1f ); } }
 	public static class FlameSlime extends ClassicSlime { public FlameSlime(){ super( "sprites/summons/slime_flame.png", 0xFFF05030, 20, 18 ); } }
 	public static class LavaSlime extends ClassicSlime { public LavaSlime(){ super( "sprites/summons/slime_lava.png", 0xFFF05030, 24, 23 ); } }
-	public static class VolcanoSlime extends Epic { public VolcanoSlime(){ super( "sprites/summons/slime_volcano.png", 98, 106, 85, 96, 1/3f ); } }
+	public static class VolcanoSlime extends Epic { public VolcanoSlime(){ super( "sprites/summons/slime_volcano.png", 44, 53, 32, 41, 1f ); } }
 	public static class ShadowSlime extends ClassicSlime { public ShadowSlime(){ super( "sprites/summons/slime_shadow.png", 0xFF4A3A70, 20, 18 ); } }
 	public static class VoidSlime extends ClassicSlime { public VoidSlime(){ super( "sprites/summons/slime_void.png", 0xFF4A3A70, 26, 23 ); } }
-	public static class AbyssSlime extends Epic { public AbyssSlime(){ super( "sprites/summons/slime_abyss.png", 120, 82, 102, 66, 1/3f ); } }
+	public static class AbyssSlime extends Epic { public AbyssSlime(){ super( "sprites/summons/slime_abyss.png", 46, 39, 38, 30, 1f ); } }
 	public static class GoblinWarlock extends SummonSprite { public GoblinWarlock(){ super( "sprites/summons/goblin_warlock.png", 20, 20 ); } }
-	public static class GoblinKing extends Epic { public GoblinKing(){ super( "sprites/summons/goblin_king.png", 168, 105, 84, 91, 1/3f ); } }
+	public static class GoblinKing extends Epic { public GoblinKing(){ super( "sprites/summons/goblin_king.png", 62, 40, 34, 40, 0.75f ); } }
 	public static class RockSpirit extends SummonSprite { public RockSpirit(){ super( "sprites/summons/rock_spirit.png", 22, 18 ); } }
 	public static class EarthSpirit extends SummonSprite { public EarthSpirit(){ super( "sprites/summons/earth_spirit.png", 21, 19 ); } }
-	public static class EarthLord extends Epic { public EarthLord(){ super( "sprites/summons/earth_lord.png", 122, 102, 86, 98, 1/3f ); } }
+	public static class EarthLord extends Epic { public EarthLord(){ super( "sprites/summons/earth_lord.png", 66, 50, 46, 48, 0.75f ); } }
 	public static class FlowerFairy extends SummonSprite { public FlowerFairy(){ super( "sprites/summons/flower_fairy.png", 17, 18 ); } }
 	public static class FairyPrincess extends SummonSprite { public FairyPrincess(){ super( "sprites/summons/fairy_princess.png", 22, 19 ); } }
-	public static class FairyQueen extends Epic { public FairyQueen(){ super( "sprites/summons/fairy_queen.png", 118, 94, 92, 84, 0.36f ); } }
+	public static class FairyQueen extends Epic { public FairyQueen(){ super( "sprites/summons/fairy_queen.png", 55, 39, 39, 37, 0.75f ); } }
 	public static class ThunderRabbit extends SummonSprite { public ThunderRabbit(){ super( "sprites/summons/thunder_rabbit.png", 19, 17 ); } }
 	public static class WarRabbit extends SummonSprite { public WarRabbit(){ super( "sprites/summons/war_rabbit.png", 20, 20 ); } }
-	public static class MoonRabbit extends Epic { public MoonRabbit(){ super( "sprites/summons/moon_rabbit.png", 126, 87, 81, 77, 0.36f ); } }
+	public static class MoonRabbit extends Epic { public MoonRabbit(){ super( "sprites/summons/moon_rabbit.png", 52, 41, 40, 39, 0.75f ); } }
 	public static class MushBrawler extends SummonSprite { public MushBrawler(){ super( "sprites/summons/mush_brawler.png", 20, 18 ); } }
 	public static class MushKnight extends SummonSprite { public MushKnight(){ super( "sprites/summons/mush_knight.png", 21, 20 ); } }
-	public static class MushLord extends Epic { public MushLord(){ super( "sprites/summons/mush_lord.png", 132, 100, 78, 89, 1/3f ); } }
+	public static class MushLord extends Epic { public MushLord(){ super( "sprites/summons/mush_lord.png", 67, 42, 37, 42, 0.75f ); } }
 	public static class LanternFly extends SummonSprite { public LanternFly(){ super( "sprites/summons/lantern_fly.png", 17, 17 ); } }
 	public static class StarFly extends SummonSprite { public StarFly(){ super( "sprites/summons/star_fly.png", 22, 18 ); } }
-	public static class AuroraFly extends Epic { public AuroraFly(){ super( "sprites/summons/aurora_fly.png", 108, 95, 87, 88, 1/3f ); } }
+	public static class AuroraFly extends Epic { public AuroraFly(){ super( "sprites/summons/aurora_fly.png", 43, 47, 35, 45, 0.75f ); } }
 	public static class KoboldCaptain extends SummonSprite { public KoboldCaptain(){ super( "sprites/summons/kobold_captain.png", 21, 20 ); } }
-	public static class DragonKobold extends Epic { public DragonKobold(){ super( "sprites/summons/dragon_kobold.png", 152, 98, 100, 83, 1/3f ); } }
+	public static class DragonKobold extends Epic { public DragonKobold(){ super( "sprites/summons/dragon_kobold.png", 76, 42, 46, 42, 0.75f ); } }
 	public static class SilverWolf extends SummonSprite { public SilverWolf(){ super( "sprites/summons/silver_wolf.png", 24, 17 ); } }
-	public static class Fenrir extends Epic { public Fenrir(){ super( "sprites/summons/fenrir.png", 128, 77, 94, 68, 1/3f ); } }
+	public static class Fenrir extends Epic { public Fenrir(){ super( "sprites/summons/fenrir.png", 60, 36, 48, 34, 0.75f ); } }
 	public static class IronTurtle extends SummonSprite { public IronTurtle(){ super( "sprites/summons/iron_turtle.png", 24, 16 ); } }
-	public static class MountainTurtle extends Epic { public MountainTurtle(){ super( "sprites/summons/mountain_turtle.png", 122, 77, 101, 75, 1/3f ); } }
+	public static class MountainTurtle extends Epic { public MountainTurtle(){ super( "sprites/summons/mountain_turtle.png", 68, 30, 52, 30, 0.75f ); } }
 	public static class Treant extends SummonSprite { public Treant(){ super( "sprites/summons/treant.png", 24, 22 ); } }
-	public static class ElderTreant extends Epic { public ElderTreant(){ super( "sprites/summons/elder_treant.png", 128, 98, 95, 93, 1/3f ); } }
+	public static class ElderTreant extends Epic { public ElderTreant(){ super( "sprites/summons/elder_treant.png", 56, 45, 44, 45, 0.75f ); } }
 	public static class FrogCommander extends SummonSprite { public FrogCommander(){ super( "sprites/summons/frog_commander.png", 20, 20 ); } }
-	public static class FrogKing extends Epic { public FrogKing(){ super( "sprites/summons/frog_king.png", 126, 94, 90, 83, 1/3f ); } }
+	public static class FrogKing extends Epic { public FrogKing(){ super( "sprites/summons/frog_king.png", 75, 36, 41, 36, 0.75f ); } }
 	public static class VenomCockatrice extends SummonSprite { public VenomCockatrice(){ super( "sprites/summons/venom_cockatrice.png", 25, 21 ); } }
-	public static class Basilisk extends Epic { public Basilisk(){ super( "sprites/summons/basilisk.png", 126, 87, 92, 77, 1/3f ); } }
+	public static class Basilisk extends Epic { public Basilisk(){ super( "sprites/summons/basilisk.png", 52, 43, 40, 43, 0.75f ); } }
 }
