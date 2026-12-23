@@ -114,6 +114,16 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		}
 		if (endAt > 0 && System.currentTimeMillis() > endAt){ shot( "ending", 2 ); log( "ending scene " + Game.scene().getClass().getSimpleName() ); endAt = 0; finishAll(); return; }
 		if (endAt > 0) return;
+		if (Game.scene() instanceof InterlevelScene){
+			Field f = InterlevelScene.class.getDeclaredField( "btnContinue" ); f.setAccessible( true );
+			Object b = f.get( Game.scene() );
+			if (b != null && ((com.shatteredpixel.shatteredpixeldungeon.ui.StyledButton) b).active){
+				Method m = null; Class c = b.getClass();
+				while (m == null){ try { m = c.getDeclaredMethod( "onClick" ); } catch (NoSuchMethodException e){ c = c.getSuperclass(); } }
+				m.setAccessible( true ); m.invoke( b );
+			}
+			return;
+		}
 		if (!(Game.scene() instanceof GameScene)) return;
 		Hero h = Dungeon.hero;
 		if (h == null || Dungeon.level == null) return;
