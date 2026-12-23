@@ -54,6 +54,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		int nb = 0; for (Class[] row : com.shatteredpixel.shatteredpixeldungeon.actors.mobs.summons.SummonMob.TIERS) for (Class c : row) nb++;
 		for (int b = 0; b * 9 < nb; b++) list.add( new Sc( "p03_summon" + (b < 10 ? "0" : "") + b, 3, null, false, "summon" ) );
 		list.add( new Sc( "p03_overlap", 3, null, false, "overlap" ) );
+		list.add( new Sc( "p03_rose", 3, null, false, "rose" ) );
 		list.add( new Sc( "p25_ending", 25, null, false, "end" ) );
 		if (a.length > 0 && !a[0].isEmpty()) for (Iterator<Sc> it = list.iterator(); it.hasNext();) if (!it.next().name.matches( a[0] )) it.remove();
 		Game.version = "4.0.2"; Game.versionCode = 922;
@@ -139,7 +140,13 @@ public class AutoPlay extends ShatteredPixelDungeon {
 			}
 			return;
 		}
+		if (Game.scene() instanceof com.shatteredpixel.shatteredpixeldungeon.scenes.SurfaceScene && idx >= 0 && list.get( idx ).kind.equals( "rose" )){
+			if (surfaceAt == 0) surfaceAt = System.currentTimeMillis() + 2500;
+			if (System.currentTimeMillis() > surfaceAt){ shot( "surface", 1 ); finishAll(); }
+			return;
+		}
 		if (!(Game.scene() instanceof GameScene)) return;
+		if (live > 0){ Game.timeScale = 1f; if (System.currentTimeMillis() >= live){ live = System.currentTimeMillis() + 90; shot( liveTag, liveMax ); } }
 		Hero h = Dungeon.hero;
 		if (h == null || Dungeon.level == null) return;
 		if (leaving){
@@ -147,7 +154,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 			if (idx >= 0 && Dungeon.depth == list.get( idx ).p && h.ready){ leaving = false; arrive(); }
 			return;
 		}
-		Game.timeScale = holding ? 1f : 4f;
+		Game.timeScale = holding || live > 0 ? 1f : 4f;
 		if (holding) sample();
 		if (System.currentTimeMillis() < waitUntil) return;
 		if (h.sprite == null || Actor.processing() && !h.ready) return;
@@ -219,7 +226,43 @@ public class AutoPlay extends ShatteredPixelDungeon {
 			}
 		}
 		if (s.kind.equals( "overlap" )) overlap( h );
+		if (s.kind.equals( "rose" )) rose( h );
 		if (s.kind.equals( "end" )) for (Mob m : Dungeon.level.mobs.toArray( new Mob[0] )) if (m.alignment == Char.Alignment.ENEMY) m.destroy();
+	}
+
+	//메마른 장미: +9 유령을 부르고 꽃잎으로 +10 → 모험가의 영혼. 대기·공격·이동·보호막·설명 창·사라짐·저장
+	long live = 0, surfaceAt = 0; String liveTag = ""; int liveMax = 0;
+	com.shatteredpixel.shatteredpixeldungeon.items.artifacts.DriedRose rose; com.shatteredpixel.shatteredpixeldungeon.items.artifacts.DriedRose.GhostHero spirit; Mob dummy;
+	void film( String tag, int max ){ liveTag = tag; liveMax = max; live = System.currentTimeMillis(); }
+	void rose( Hero h ){
+		for (Mob m : Dungeon.level.mobs.toArray( new Mob[0] )){ m.destroy(); if (m.sprite != null) m.sprite.killAndErase(); }
+		int w = Dungeon.level.width(), ht = Dungeon.level.height(); ox = Math.max( 7, Math.min( w - 8, h.pos % w ) ); oy = Math.max( 6, Math.min( ht - 7, h.pos / w ) );
+		for (int x = -6; x <= 6; x++) for (int y = -5; y <= 5; y++) Level.set( at( x, y ), Math.abs( x ) == 6 || Math.abs( y ) == 5 ? Terrain.WALL : y < -1 && x < -2 ? Terrain.WATER : y < -1 && x > 0 ? Terrain.EMPTY_SP : Terrain.EMPTY );
+		h.pos = at( 0, 0 ); h.sprite.place( h.pos ); Dungeon.level.buildFlagMaps(); Dungeon.level.cleanWalls(); GameScene.updateMap(); Dungeon.observe(); GameScene.updateFog();
+		com.watabou.noosa.Camera.main.zoom( 7 ); com.watabou.noosa.Camera.main.snapTo( h.sprite.center() );
+		try { for (String n : new String[]{ "spawned", "given", "processed" }){ Field f = com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Ghost.Quest.class.getDeclaredField( n ); f.setAccessible( true ); f.setBoolean( null, true ); } 
+			Field f = com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Ghost.Quest.class.getDeclaredField( "weapon" ); f.setAccessible( true ); f.set( null, null ); } catch (Exception e){ log( "QUEST " + e ); }
+		rose = new com.shatteredpixel.shatteredpixeldungeon.items.artifacts.DriedRose(); rose.level( 9 ); rose.identify(); rose.cursed = false; h.belongings.artifact = rose; rose.activate( h );
+		log( "ROSE quest=" + com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Ghost.Quest.completed() + " actions=" + rose.actions( h ) );
+		rose.execute( h, com.shatteredpixel.shatteredpixeldungeon.items.artifacts.DriedRose.AC_SUMMON );
+		for (Mob m : Dungeon.level.mobs) if (m instanceof com.shatteredpixel.shatteredpixeldungeon.items.artifacts.DriedRose.GhostHero) spirit = (com.shatteredpixel.shatteredpixeldungeon.items.artifacts.DriedRose.GhostHero) m;
+	}
+	String who(){ return spirit.sprite.getClass().getSimpleName() + " 이름=" + spirit.name() + " HP=" + spirit.HP + "/" + spirit.HT + " 장미=" + rose.level(); }
+	void roseStep( Hero h ) throws Exception {
+		if (turns == 1){ waitUntil = System.currentTimeMillis() + 900; return; }
+		if (turns == 2){ log( "ROSE 전 " + who() ); shot( "ghost", 1 ); film( "change", 14 ); new com.shatteredpixel.shatteredpixeldungeon.items.artifacts.DriedRose.Petal().doPickUp( h, h.pos ); log( "ROSE 뒤 " + who() ); waitUntil = System.currentTimeMillis() + 3500; return; }
+		if (turns == 3){ film( "idle", 95 ); waitUntil = System.currentTimeMillis() + 10500; return; }
+		if (turns == 4){ film( "move", 60 ); spirit.directTocell( at( -5, -3 ) ); h.rest( false ); h.next(); return; }
+		if (turns <= 8){ h.rest( false ); h.next(); return; }
+		if (turns == 9){ spirit.directTocell( at( 1, -3 ) ); h.rest( false ); h.next(); return; }
+		if (turns <= 18){ h.rest( false ); h.next(); return; }
+		if (turns == 19){ dummy = new Rat(); dummy.HT = dummy.HP = 4000; dummy.pos = at( -2, -2 ); GameScene.add( dummy ); spirit.directTocell( dummy.pos ); film( "hit", 45 ); h.rest( false ); h.next(); return; }
+		if (turns <= 27){ h.rest( false ); h.next(); return; }
+		if (turns == 28){ Buff.affect( spirit, com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Barrier.class ).setShield( 30 ); waitUntil = System.currentTimeMillis() + 700; film( "shield", 6 ); return; }
+		if (turns == 29){ live = 0; GameScene.show( new com.shatteredpixel.shatteredpixeldungeon.windows.WndInfoMob( spirit ) ); waitUntil = System.currentTimeMillis() + 500; return; }
+		if (turns == 30){ Bundle b = new Bundle(); b.put( "g", spirit ); Mob g = (Mob) b.get( "g" ); Class now = g.sprite().getClass(); rose.level( 9 ); Class low = g.sprite().getClass(); rose.level( 10 );
+			log( "ROSE 저장 뒤 +10=" + now.getSimpleName() + " +9=" + low.getSimpleName() + " 장미의 유령 그대로=" + (rose.status() != null) ); film( "die", 24 ); spirit.die( null ); waitUntil = System.currentTimeMillis() + 2200; return; }
+		if (turns == 31){ live = 0; log( "ROSE 사라진 뒤 상태=" + rose.status() ); Game.switchScene( com.shatteredpixel.shatteredpixeldungeon.scenes.SurfaceScene.class ); waitUntil = System.currentTimeMillis() + 60000; return; }
 	}
 
 	//큰 소환수 뒤의 묘비·풀·벽, 나란히 선 큰 소환수, 영웅 바로 앞을 막고 선 큰 소환수
@@ -332,6 +375,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 			holding = true; forced = false; holdT = System.currentTimeMillis(); waitUntil = holdT + 5000; Game.timeScale = 1f; return;
 		}
 		if (s.kind.equals( "overlap" )){ overlapStep( h, s ); return; }
+		if (s.kind.equals( "rose" )){ roseStep( h ); return; }
 		if (s.kind.equals( "look" )){ if (turns > 3) next(); else h.rest( false ); if (turns <= 3) h.next(); return; }
 		if (s.kind.equals( "end" )){
 			if (!l.adjacent( h.pos, l.exit() )){
