@@ -51,12 +51,12 @@ public class CharHealthIndicator extends HealthBar {
 			width = sprite.width()*(4/6f);
 			x = sprite.x + sprite.width()/6f;
 			y = sprite.y - 2;
-			//모드: 4성 정밀판은 휘두르는 무기·이펙트 몫으로 칸이 넓으므로 몸 크기에 맞춤
-			if (sprite instanceof com.shatteredpixel.shatteredpixeldungeon.sprites.SummonSprite.Epic){
-				com.shatteredpixel.shatteredpixeldungeon.sprites.SummonSprite.Epic e = (com.shatteredpixel.shatteredpixeldungeon.sprites.SummonSprite.Epic) sprite;
-				width = 16;
+			//모드: 칸에 여백이 많은 그림(새 직업·소환수·보스)은 몸 크기에 맞춤
+			if (sprite.looseFrame()){
+				width = Math.max( 12, sprite.bodyWidth()*(4/6f) );
+				if (sprite instanceof com.shatteredpixel.shatteredpixeldungeon.sprites.SummonSprite) width = Math.min( width, 16 );
 				x = sprite.x + (sprite.width() - width) / 2f;
-				y = sprite.y + sprite.height() - e.bodyH * sprite.scale.y - 2;
+				y = sprite.bodyTop() - 2;
 			}
 			level( target );
 			visible = target.HP < target.HT || target.shielding() > 0 || target.incomingDOT() > 0;

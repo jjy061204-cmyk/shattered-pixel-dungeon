@@ -55,6 +55,7 @@ import com.watabou.noosa.tweeners.PosTweener;
 import com.watabou.noosa.tweeners.Tweener;
 import com.watabou.utils.Callback;
 import com.watabou.utils.PointF;
+import com.watabou.utils.RectF;
 import com.watabou.utils.Random;
 
 import java.nio.Buffer;
@@ -177,6 +178,88 @@ public class CharSprite extends MovieClip implements Tweener.Listener, MovieClip
 		}
 	}
 
+	// ───── 모드: 실제 몸이 차지하는 자리
+	//새로 넣은 직업·소환수·보스는 무기를 휘두르거나 이펙트가 들어갈 자리까지 칸이 넓음. 보호막·파티클·체력바·상태 아이콘이
+	// 칸 크기를 쓰면 몸보다 훨씬 커지거나 떨어져 보이므로, 가만히 선 첫 장에서 칠해진 칸을 재서 그 크기를 씀.
+	// 칸에 딱 맞게 그린 원작 그림은 예전 값(칸 전체) 그대로
+	private static final java.util.WeakHashMap<com.watabou.gltextures.SmartTexture, java.util.HashMap<String, RectF>> BODIES = new java.util.WeakHashMap<>();
+	private Animation bodyOf;
+	private RectF body;     //칸 안에서의 자리 (배율 적용 전 픽셀), null이면 칸 전체
+
+	//늘 몸을 재야 하는 그림: 줄여 그리는 정밀 도트 (소환수는 모두 — SummonSprite)
+	protected boolean measured(){
+		return scale.x < 1f;
+	}
+
+	private RectF body(){
+		if (idle == null || idle.frames == null || idle.frames.length == 0 || texture == null) return null;
+		if (bodyOf != idle){
+			bodyOf = idle;
+			body = null;
+			try {
+				body = measure( texture, idle.frames[0] );
+				//원작처럼 1배로 그린 그림은 작은 칸이거나 여백이 별로 없으면 칸 전체를 그대로 씀
+				if (body != null && !measured() && (width <= 18 && height <= 18 || body.width() * body.height() >= width * height * 0.55f)) body = null;
+			} catch (Exception e){
+				body = null;
+			}
+		}
+		return body;
+	}
+
+	private static synchronized RectF measure( com.watabou.gltextures.SmartTexture tx, RectF uv ){
+		if (tx.bitmap == null) return null;
+		java.util.HashMap<String, RectF> map = BODIES.get( tx );
+		if (map == null) BODIES.put( tx, map = new java.util.HashMap<>() );
+		int l = Math.round( uv.left * tx.width ), t = Math.round( uv.top * tx.height ), r = Math.round( uv.right * tx.width ), b = Math.round( uv.bottom * tx.height );
+		if (l > r){ int q = l; l = r; r = q; }
+		String key = l + "," + t + "," + r + "," + b;
+		if (map.containsKey( key )) return map.get( key );
+		int x0 = r, y0 = b, x1 = l, y1 = t;
+		for (int y = t; y < b; y++){
+			for (int x = l; x < r; x++){
+				if ((tx.getPixel( x, y ) >>> 24) > 40){
+					if (x < x0) x0 = x;
+					if (x >= x1) x1 = x + 1;
+					if (y < y0) y0 = y;
+					if (y >= y1) y1 = y + 1;
+				}
+			}
+		}
+		RectF res = x1 > x0 && y1 > y0 ? new RectF( x0 - l, y0 - t, x1 - l, y1 - t ) : null;
+		map.put( key, res );
+		return res;
+	}
+
+	//칸에 여백이 많은 그림인지
+	public boolean looseFrame(){
+		return body() != null;
+	}
+
+	public float bodyWidth(){
+		RectF b = body();
+		return b == null ? width() : b.width() * scale.x;
+	}
+
+	public float bodyHeight(){
+		RectF b = body();
+		return b == null ? height() : b.height() * scale.y;
+	}
+
+	//칸 가운데(= 서 있는 타일 가운데)를 기준으로 한 몸의 왼쪽 끝. 좌우로 돌아서도 흔들리지 않게 가운데에 맞춤
+	public float bodyLeft(){
+		return x + (width() - bodyWidth()) / 2f;
+	}
+
+	public float bodyTop(){
+		RectF b = body();
+		return b == null ? y : y + b.top * scale.y;
+	}
+
+	public PointF bodyCenter(){
+		return new PointF( x + width() / 2f, bodyTop() + bodyHeight() / 2f );
+	}
+
 	//used for just updating a sprite based on a given character, not linking them or placing in the game
 	public void linkVisuals( Char ch ){
 		//do nothing by default
@@ -206,8 +289,9 @@ public class CharSprite extends MovieClip implements Tweener.Listener, MovieClip
 				text = Messages.format( text, args );
 			}
 			float x = destinationCenter().x;
-			float y = destinationCenter().y - height()/2f;
-			int pos = DungeonTilemap.worldToTile(x, y + height(), Dungeon.level.width());
+			//글자는 칸 꼭대기가 아니라 머리 위에서
+			float y = destinationCenter().y - (center().y - bodyTop());
+			int pos = DungeonTilemap.worldToTile(x, y + bodyHeight(), Dungeon.level.width());
 			if (ch != null) {
 				FloatingText.show( x, y, pos, text, color, icon, true );
 			} else {
@@ -245,7 +329,9 @@ public class CharSprite extends MovieClip implements Tweener.Listener, MovieClip
 	public PointF destinationCenter(){
 		PosTweener motion = this.motion;
 		if (motion != null && motion.elapsed >= 0){
-			return new PointF(motion.end.x + width()/2f, motion.end.y + height()/2f);
+			//center()를 몸 가운데로 바꾼 그림도 같은 자리를 가리키게
+			PointF c = center();
+			return new PointF(motion.end.x + (c.x - x), motion.end.y + (c.y - y));
 		} else {
 			return center();
 		}
@@ -326,7 +412,10 @@ public class CharSprite extends MovieClip implements Tweener.Listener, MovieClip
 	
 	public Emitter emitter() {
 		Emitter emitter = GameScene.emitter();
-		if (emitter != null) emitter.pos( this );
+		if (emitter != null){
+			if (looseFrame()) emitter.pos( this, bodyLeft() - x, bodyTop() - y, bodyWidth(), bodyHeight() );
+			else emitter.pos( this );
+		}
 		return emitter;
 	}
 	
@@ -338,7 +427,7 @@ public class CharSprite extends MovieClip implements Tweener.Listener, MovieClip
 	
 	public Emitter bottomEmitter() {
 		Emitter emitter = GameScene.emitter();
-		if (emitter != null) emitter.pos( x, y + height, width, 0 );
+		if (emitter != null) emitter.pos( bodyLeft(), bodyTop() + bodyHeight(), bodyWidth(), 0 );   //배율이 있는 그림에서도 발밑에
 		return emitter;
 	}
 	
@@ -460,7 +549,7 @@ public class CharSprite extends MovieClip implements Tweener.Listener, MovieClip
 				break;
 			case AURA:
 				if (aura != null)   aura.killAndErase();
-				float size = Math.max(width(), height());
+				float size = Math.max(bodyWidth(), bodyHeight());
 				size = Math.max(size+4, 16);
 				aura = new Flare(auraRays, size);
 				aura.angularSpeed = 90;
@@ -641,7 +730,7 @@ public class CharSprite extends MovieClip implements Tweener.Listener, MovieClip
 				aura.show(this, 0);
 			}
 			aura.visible = visible;
-			aura.point(center());
+			aura.point(bodyCenter());
 		}
 		if (glowBlock != null){
 			glowBlock.visible =visible;

@@ -65,8 +65,8 @@ public class EmoIcon extends Image {
 
 			if (camera != null) {
 				PointF center = centerPoint();
-				x = PixelScene.align(camera, owner.x + owner.width() - center.x);
-				y = PixelScene.align(camera, owner.y - center.y);
+				x = PixelScene.align(camera, owner.bodyLeft() + owner.bodyWidth() - center.x);
+				y = PixelScene.align(camera, owner.bodyTop() - center.y);
 			}
 		}
 	}
@@ -88,8 +88,8 @@ public class EmoIcon extends Image {
 			
 			scale.set( Random.Float( 1, maxSize ) );
 
-			x = owner.x + owner.width - width / 2;
-			y = owner.y - height;
+			x = owner.bodyLeft() + owner.bodyWidth() - width / 2;
+			y = owner.bodyTop() - height;
 		}
 
 		@Override
@@ -112,8 +112,8 @@ public class EmoIcon extends Image {
 			
 			scale.set( Random.Float( 1, maxSize ) );
 
-			x = owner.x + owner.width - width / 2;
-			y = owner.y - height;
+			x = owner.bodyLeft() + owner.bodyWidth() - width / 2;
+			y = owner.bodyTop() - height;
 		}
 
 		@Override
@@ -136,8 +136,8 @@ public class EmoIcon extends Image {
 
 			scale.set( Random.Float( 1, maxSize ) );
 
-			x = owner.x + owner.width - width / 2;
-			y = owner.y - height;
+			x = owner.bodyLeft() + owner.bodyWidth() - width / 2;
+			y = owner.bodyTop() - height;
 		}
 
 		@Override
@@ -159,8 +159,8 @@ public class EmoIcon extends Image {
 			
 			scale.set( Random.Float( 1, maxSize ) );
 			
-			x = owner.x + owner.width - width / 2;
-			y = owner.y - height;
+			x = owner.bodyLeft() + owner.bodyWidth() - width / 2;
+			y = owner.bodyTop() - height;
 		}
 
 		@Override

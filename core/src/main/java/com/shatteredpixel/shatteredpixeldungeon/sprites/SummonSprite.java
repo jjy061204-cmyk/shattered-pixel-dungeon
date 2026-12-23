@@ -17,6 +17,7 @@ import com.shatteredpixel.shatteredpixeldungeon.effects.MagicMissile;
 import com.watabou.noosa.TextureFilm;
 import com.watabou.noosa.audio.Sample;
 import com.watabou.utils.Callback;
+import com.watabou.utils.PointF;
 
 public abstract class SummonSprite extends MobSprite {
 
@@ -243,6 +244,17 @@ public abstract class SummonSprite extends MobSprite {
 			}
 			super.onComplete( anim );
 		}
+	}
+
+	@Override
+	protected boolean measured(){
+		return true;
+	}
+
+	//칸 위쪽에 무기 몫의 여백이 있어서, 투사체·피·파편의 기준점을 몸 가운데로
+	@Override
+	public PointF center(){
+		return bodyCenter();
 	}
 
 	@Override

@@ -4,7 +4,7 @@
 #  좌표: 칸 가운데 = 맞는 적, 오른쪽을 보고 때림 → 때리는 쪽은 x=-32 (한 칸 = 32도트). 쏘는 순간 줄은 칸 가운데 = 쏘는 사람
 #  python3 legend_fx.py write | python3 legend_fx.py 확인.png [이름…]
 import math, os, sys
-import numpy as np
+import numpy as np, tone
 from PIL import Image
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'core', 'src', 'main', 'assets', 'effects', 'legend')
 ORDER = ['astrea', 'lunaris', 'elysia', 'garon', 'silphina', 'barkan', 'kael', 'freya']; FR = 14; D = math.pi/180
@@ -423,8 +423,8 @@ def sheet(n):
 if __name__ == '__main__':
     if sys.argv[1] == 'write':
         os.makedirs(OUT, exist_ok=True); b = Image.new('RGBA', (64*6, 32*8))
-        for j, n in enumerate(ORDER): sheet(n).save(os.path.join(OUT, n+'.png')); [b.paste(bolt(n, f), (f*64, j*32)) for f in range(6)]
-        b.save(os.path.join(OUT, 'bolt.png'))
+        for j, n in enumerate(ORDER): tone.sheet(sheet(n), 128, 128).save(os.path.join(OUT, n+'.png')); [b.paste(bolt(n, f), (f*64, j*32)) for f in range(6)]
+        tone.sheet(b, 64, 32).save(os.path.join(OUT, 'bolt.png'))
     else:
         L = sys.argv[2:] or ORDER; fr = (1, 3, 5, 7, 9, 11); im = Image.new('RGBA', (len(fr)*256+260, len(L)*4*256), (62, 58, 70, 255))
         for j, n in enumerate(L):

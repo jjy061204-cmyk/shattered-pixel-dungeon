@@ -57,7 +57,8 @@ public class TorchHalo extends Halo {
 			am = phase * brightness;
 		}
 		
-		point( target.x + target.width() / 2, target.y + target.height() / 2 );
+		com.watabou.utils.PointF c = target.bodyCenter();
+		point( c.x, c.y );
 	}
 	
 	@Override

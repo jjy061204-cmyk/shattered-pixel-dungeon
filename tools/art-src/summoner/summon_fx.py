@@ -5,6 +5,7 @@
 import math, os, sys
 from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import tone
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'core', 'src', 'main', 'assets', 'effects')
 def hx(s): return (int(s[:2], 16), int(s[2:4], 16), int(s[4:], 16))
 def H(a, b=0): return ((a*73856093) ^ (b*19349663) ^ 0x5bd1e995) % 1000/1000
@@ -297,7 +298,7 @@ def make():
 if __name__ == '__main__':
     hit, ult, bo, sk = make()
     if sys.argv[1] == 'write':
-        for n, im in (('hit', hit), ('ult', ult), ('bolt', bo), ('skill', sk)): im.save(os.path.join(OUT, 'summon_%s.png' % n))
+        for n, im in (('hit', hit), ('ult', ult), ('bolt', bo), ('skill', sk)): tone.sheet(im, *dict(hit=(32, 32), ult=(64, 64), bolt=(24, 16), skill=(48, 48))[n]).save(os.path.join(OUT, 'summon_%s.png' % n))
     else:
         k = 2; W = (3*34+3*66+26)*k; pv = Image.new('RGBA', (W*4, 8*66*k), (62, 58, 70, 255))
         for j in range(32):

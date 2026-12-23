@@ -89,10 +89,10 @@ public class Transmuting extends Component {
 
 		if (passed == 0) {
 			oldSprite.x = target.sprite.center().x - oldSprite.width() / 2;
-			oldSprite.y = target.sprite.y - oldSprite.height();
+			oldSprite.y = target.sprite.bodyTop() - oldSprite.height();
 
 			newSprite.x = target.sprite.center().x - newSprite.width() / 2;
-			newSprite.y = target.sprite.y - newSprite.height();
+			newSprite.y = target.sprite.bodyTop() - newSprite.height();
 		}
 
 		switch (phase) {

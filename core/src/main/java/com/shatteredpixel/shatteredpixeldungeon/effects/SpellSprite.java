@@ -86,7 +86,7 @@ public class SpellSprite extends Image {
 
 		if (target != null && target.sprite != null) {
 			x = target.sprite.center().x - SIZE / 2;
-			y = target.sprite.y - SIZE;
+			y = target.sprite.bodyTop() - SIZE;
 		}
 
 		if (phase == null || target == null){

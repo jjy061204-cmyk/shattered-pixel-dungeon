@@ -6,7 +6,7 @@
 import math, os, sys
 import numpy as np
 from PIL import Image
-import legend_fx as L, summon_fx as S
+import legend_fx as L, summon_fx as S, tone
 from legend_fx import C, seg, eo, hs, n2, D, rp, S45
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'core', 'src', 'main', 'assets', 'effects', 'skill')
 mx = lambda a, b: tuple((x+y)//2 for x, y in zip(a, b))
@@ -112,7 +112,7 @@ def sheets(q):
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True); R = {q: sheets(q) for q in (1, 2)}
     if sys.argv[1] == 'write':
-        for q, t in ((1, 'fine'), (2, 'coarse')): [im.save(os.path.join(OUT, '%s_%s.png' % (n, t))) for n, im in zip(('basic', 'bolt', 'skill'), R[q])]
+        for q, t in ((1, 'fine'), (2, 'coarse')): [tone.sheet(im, *((48//q, 48//q, 6) if n == 'basic' else (32//q, 16//q, 4) if n == 'bolt' else (64//q, 64//q, 8))).save(os.path.join(OUT, '%s_%s.png' % (n, t))) for n, im in zip(('basic', 'bolt', 'skill'), R[q])]
     else:
         z = 3; P = Image.new('RGBA', (1800, 1560), (66, 62, 74, 255))
         for j in range(36):

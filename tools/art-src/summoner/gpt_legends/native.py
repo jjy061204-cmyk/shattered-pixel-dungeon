@@ -30,10 +30,13 @@ def place(o, cx):
     c[FOOT - h + 1:FOOT + 1, W // 2 - cx:W // 2 - cx + w] = o
     return c
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); import tone
 def over(a, *ls):
     out = a.copy()
     for b in ls:
-        m = b[..., 3] > 0; out[m] = b[m]
+        m = b[..., 3] > 0
+        if (b[..., 3][m] < 255).any(): out = tone.over(out, b); continue      # 비치는 잔상은 섞음
+        out[m] = b[m]
     return out
 E = lambda: np.zeros((H, W, 4), np.uint8)
 def shift(a, dx, dy):
@@ -92,15 +95,18 @@ def swoosh(cx, cy, r0, r1, a0, a1, cols, tip=.2):
         on = t <= 1; w = (tip + (1 - tip) * t) * (r1 - r0); ids = np.zeros(x.shape, int)
         for i, (f, c) in enumerate(((1, 0), (.62, .28), (.28, .58))): ids[on & (t >= c) & (r <= r1) & (r >= r1 - w * f)] = i + 1
         return ids, {i + 1: c for i, c in enumerate(cols)}
-    return raster(fn)
+    return tone.soft(raster(fn), cols[0])      # 반투명하고 짙게
+def glow1(l, y, x, c, a=.75):
+    """반짝임 한 칸: 비치고 짙게"""
+    c = np.array(c)*.86; B = l[y, x, 3]/255.; O = a+B*(1-a); l[y, x, :3] = np.round((c*a+l[y, x, :3]*B*(1-a))/O); l[y, x, 3] = round(O*255)
 def star(l, x, y, r, c0=(255, 255, 255), c1=(255, 232, 150)):
     x, y = int(x), int(y)
     for d in range(-r, r + 1):
         for (xx, yy) in ((x + d, y), (x, y + d)):
-            if 0 <= xx < W and 0 <= yy < H: l[yy, xx] = tuple(c0 if abs(d) <= r // 2 else c1) + (255,)
+            if 0 <= xx < W and 0 <= yy < H: glow1(l, yy, xx, c0 if abs(d) <= r // 2 else c1)
     if r > 2:
         for dx in (-1, 1):
-            for dy in (-1, 1): l[y + dy, x + dx] = tuple(c1) + (255,)
+            for dy in (-1, 1): glow1(l, y + dy, x + dx, c1)
     return l
 def dissolve(a, k, cols, seed):
     rng = np.random.RandomState(seed); noise = rng.rand(H, W); ys = np.linspace(1, 0, H)[:, None]

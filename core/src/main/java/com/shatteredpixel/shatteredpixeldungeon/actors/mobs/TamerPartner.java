@@ -3327,7 +3327,7 @@ public class TamerPartner {
 			time += Game.elapsed;
 			visible = owner.visible;
 			x = owner.x + (owner.width() - width()) / 2f;
-			y = owner.y - height() - 1f - (float) Math.abs( Math.sin( time * 2.5f ) );
+			y = owner.bodyTop() - height() - 1f - (float) Math.abs( Math.sin( time * 2.5f ) );
 		}
 	}
 

@@ -50,8 +50,8 @@ public class ShockingDart extends TippedDart {
 			CharSprite s = defender.sprite;
 			if (s != null && s.parent != null) {
 				ArrayList<Lightning.Arc> arcs = new ArrayList<>();
-				arcs.add(new Lightning.Arc(new PointF(s.x, s.y + s.height / 2), new PointF(s.x + s.width, s.y + s.height / 2)));
-				arcs.add(new Lightning.Arc(new PointF(s.x + s.width / 2, s.y), new PointF(s.x + s.width / 2, s.y + s.height)));
+				arcs.add(new Lightning.Arc(new PointF(s.bodyLeft(), s.bodyCenter().y), new PointF(s.bodyLeft() + s.bodyWidth(), s.bodyCenter().y)));
+				arcs.add(new Lightning.Arc(new PointF(s.bodyCenter().x, s.bodyTop()), new PointF(s.bodyCenter().x, s.bodyTop() + s.bodyHeight())));
 				s.parent.add(new Lightning(arcs, null));
 				Sample.INSTANCE.play(Assets.Sounds.LIGHTNING);
 			}

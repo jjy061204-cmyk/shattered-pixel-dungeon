@@ -66,7 +66,7 @@ public class Enchanting extends ItemSprite {
 		super.update();
 
 		x = target.sprite.center().x - width() / 2;
-		y = target.sprite.y - 8 - height()/2;
+		y = target.sprite.bodyTop() - 8 - height()/2;
 
 		switch (phase) {
 			case FADE_IN:

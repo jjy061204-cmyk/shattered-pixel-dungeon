@@ -48,7 +48,7 @@ public class RaisedTerrainTilemap extends DungeonTilemap {
 		if (ch == null || ch.sprite == null) return false;
 		if (ch instanceof Hero) return ((Hero) ch).heroClass.hdSheet() != null;
 		if (Dungeon.level == null || ch.pos < 0 || ch.pos >= Dungeon.level.length() || !Dungeon.level.heroFOV[ch.pos]) return false;
-		return ch.sprite.height() > DungeonTilemap.SIZE + 2;
+		return ch.sprite.bodyHeight() > DungeonTilemap.SIZE + 2;
 	}
 
 	//지금 큰 그림이 서 있는 칸 모음을 새로 셈. 바뀐 칸 목록을 돌려줌

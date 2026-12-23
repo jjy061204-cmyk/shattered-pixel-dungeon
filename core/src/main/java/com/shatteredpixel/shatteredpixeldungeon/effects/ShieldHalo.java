@@ -36,7 +36,7 @@ public class ShieldHalo extends Halo {
 	public ShieldHalo( CharSprite sprite ) {
 		
 		//rectangular sprite to circular radius. Pythagorean theorem
-		super( (float)Math.sqrt(Math.pow(sprite.width()/2f, 2) + Math.pow(sprite.height()/2f, 2)), 0xBBAACC, 1f );
+		super( sizeFor( sprite ), 0xBBAACC, 1f );
 		
 		am = -0.33f;
 		aa = +0.33f;
@@ -44,6 +44,12 @@ public class ShieldHalo extends Halo {
 		target = sprite;
 		
 		phase = 1;
+	}
+	
+	//모드: 칸에 여백이 많은 그림은 몸 크기에 맞춤 (칸 크기로 재면 두 배 넘게 커졌음)
+	private static float sizeFor( CharSprite sprite ){
+		if (sprite.looseFrame()) return Math.max( sprite.bodyWidth(), sprite.bodyHeight() ) / 2f + 1f;
+		return (float)Math.sqrt(Math.pow(sprite.width()/2f, 2) + Math.pow(sprite.height()/2f, 2));
 	}
 	
 	@Override
@@ -61,7 +67,7 @@ public class ShieldHalo extends Halo {
 		}
 		
 		if (visible = target.visible) {
-			PointF p = target.center();
+			PointF p = target.bodyCenter();
 			point( p.x, p.y );
 		}
 	}

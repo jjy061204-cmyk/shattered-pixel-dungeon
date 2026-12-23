@@ -347,5 +347,8 @@ if __name__ == '__main__':
     for S in SET:
         if sys.argv[2:] and S[0] not in sys.argv[2:]: continue
         im = sheet(S)
+        import tone; o = Image.new('RGBA', im.size)        # 반투명하고 짙게: 고유기·전용타·평타·투사체 따로
+        for box in ((0, 0, 1536, 384), (0, 384, 1536, 512), (0, 512, 864, 608), (864, 512, 960, 576)): q = im.crop(box); o.paste(tone.sheet(q, q.width, q.height), box[:2])
+        im = o
         if not wr: bg = Image.new('RGBA', im.size, (66, 62, 74, 255)); bg.alpha_composite(im); im = bg
         im.save(os.path.join(d, S[0]+'.png')); print(S[0])

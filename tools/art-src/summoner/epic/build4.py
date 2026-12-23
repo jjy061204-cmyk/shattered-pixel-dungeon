@@ -184,6 +184,12 @@ def one(a):
                 Q = [(f[1]+(r-.1)*math.cos(t), f[2]+(r-.1)*1.25*math.sin(t)) for t in np.linspace(1.2, -1.2, 14)]
                 c.poly(P+Q, 'fx%d' % k, smooth=False, flat=.5, line=False, shadow=0, glow=True)
     out = c.render(M)
+    if fxs:      # 휘두른 자국은 몸 위에 반투명하고 짙게 (summoner/tone.py)
+        import sys as _s; _s.path.insert(0, os.path.join(HERE, '..')); import tone
+        c0 = draw(p); c0.T = getattr(c0, 'fx0', np.eye(3)); base = c0.render(M); cols = [meta['fx']['fx%d' % j][0] for j in range(3)]
+        m = np.zeros(out.shape[:2], bool)
+        for q in cols: m |= (out[..., :3] == np.array(q)[:3]).all(2) & (out[..., 3] > 0)
+        m &= ~((out == base).all(2)); l = np.where(m[..., None], out, 0).astype(np.uint8); out = np.where(m[..., None], base, out).astype(np.uint8); out = tone.over(out, tone.soft(l, cols[0][:3]))
     if dk is not None and dk > 0: out = dissolve(out, dk, [hx(x) for x in meta['die']], 7+i)
     return name, i, out
 def tasks(name):
