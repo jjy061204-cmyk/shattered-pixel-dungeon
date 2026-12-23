@@ -26,7 +26,7 @@ import com.watabou.noosa.TextureFilm;
 import com.watabou.utils.PointF;
 
 //모드: 메마른 장미가 +10이 되면 슬픈 유령이 되찾는 모험가 시절의 모습 (tools/art-src/rose_spirit/spirit.py)
-//  원작 사냥꾼 도트에 머리를 길게 잇고 유령의 흰빛을 씌운 1배 도트. 빛 섞기·사라지는 빛은 GhostSprite 그대로
+//  원작 사냥꾼 도트에 늘어진 장발을 얹고 유령의 흰빛을 씌운 1배 도트. 빛 섞기·사라지는 빛은 GhostSprite 그대로
 public class RoseSpiritSprite extends GhostSprite {
 
 	//칸 28x17 안에서 몸은 가운데 12x15 (양옆은 긴 머리가 날리는 자리)
