@@ -537,7 +537,7 @@ public class WndTamer extends Window {
 				evoY = evo.bottom() + 2;
 			}
 			final boolean canEvo = !com.shatteredpixel.shatteredpixeldungeon.items.summoner.Summoning.evolutions( m, b.stars ).isEmpty();
-			//모드: 소환사의 소환수 승급 (같은 별끼리 합치거나 1·2성은 연금술 에너지로)
+			//모드: 소환사의 소환수 승급 (같은 별끼리 합침)
 			if (com.shatteredpixel.shatteredpixeldungeon.items.summoner.Summoning.canAscend( m )){
 				final int curStars = b.stars;
 				RedButton asc = new RedButton( Messages.get( WndTamer.class, "ascend", curStars, curStars + 1 ) ){
@@ -590,14 +590,11 @@ public class WndTamer extends Window {
 		final TamerPartner.Bond b = m.buff( TamerPartner.Bond.class );
 		if (b == null) return;
 		final int st = b.stars;
-		final int cost = com.shatteredpixel.shatteredpixeldungeon.items.summoner.Summoning.energyCost( st );
 		final int need = com.shatteredpixel.shatteredpixeldungeon.items.summoner.Summoning.copiesNeeded( st ) - 1;
 		final ArrayList<Mob> cands = com.shatteredpixel.shatteredpixeldungeon.items.summoner.Summoning.materials( cap, m );
 		final int crystals = com.shatteredpixel.shatteredpixeldungeon.items.summoner.TimeCrystal.count( com.shatteredpixel.shatteredpixeldungeon.Dungeon.hero, st );
-		final boolean energyWay = cost > 0;
 		String body = Messages.get( WndTamer.class, "ascend_desc", m.name(), st, st + 1, need + 1, cands.size() );
 		body += "\n" + Messages.get( WndTamer.class, "ascend_crystal_desc", st, crystals );
-		if (energyWay) body += "\n" + Messages.get( WndTamer.class, "ascend_energy_desc", cost, com.shatteredpixel.shatteredpixeldungeon.Dungeon.energy );
 		//이번 승급으로 새로 열리는 진화
 		StringBuilder evo = new StringBuilder();
 		for (Class<? extends com.shatteredpixel.shatteredpixeldungeon.actors.mobs.summons.SummonMob> n : com.shatteredpixel.shatteredpixeldungeon.items.summoner.Summoning.evolutions( m, st + 1 )){
@@ -606,31 +603,25 @@ public class WndTamer extends Window {
 		}
 		if (evo.length() > 0) body += "\n" + Messages.get( WndTamer.class, "ascend_evo_desc", evo.toString() );
 		ArrayList<String> opts = new ArrayList<>();
-		if (energyWay) opts.add( Messages.get( WndTamer.class, "ascend_by_energy", cost ) );
 		opts.add( Messages.get( WndTamer.class, "ascend_by_merge", need ) );
 		opts.add( Messages.get( WndTamer.class, "release_no" ) );
 		GameScene.show( new WndOptions( Messages.titleCase( m.name() ), body, opts.toArray( new String[0] ) ){
 			@Override
 			protected boolean enabled( int i ){
-				if (energyWay && i == 0) return com.shatteredpixel.shatteredpixeldungeon.Dungeon.energy >= cost;
-				if (i == (energyWay ? 1 : 0)) return cands.size() + crystals >= need;
+				if (i == 0) return cands.size() + crystals >= need;
 				return true;
 			}
 			@Override
 			protected void onSelect( int i ){
-				if (energyWay && i == 0){
-					from.hide();
-					com.shatteredpixel.shatteredpixeldungeon.items.summoner.Summoning.ascend( cap, m, new ArrayList<Mob>(), cost );
-					afterAscend( cap, m );
-				} else if (i == (energyWay ? 1 : 0)){
-					pickMaterial( cap, m, from, need, new ArrayList<Mob>(), 0 );
+				if (i == 0){
+					pickMaterial( cap, m, from, need, new ArrayList<Mob>(), 0, 0 );
 				}
 			}
 		} );
 	}
 
 	//재료를 하나씩 고름 (같은 별 소환수 또는 시공의 결정) → 다 고르면 확인
-	static void pickMaterial( final TamingCapsule cap, final Mob m, final Window from, final int need, final ArrayList<Mob> chosen, final int crys ){
+	static void pickMaterial( final TamingCapsule cap, final Mob m, final Window from, final int need, final ArrayList<Mob> chosen, final int crys, final int page ){
 		final ArrayList<Mob> left = com.shatteredpixel.shatteredpixeldungeon.items.summoner.Summoning.materials( cap, m );
 		left.removeAll( chosen );
 		final int st = com.shatteredpixel.shatteredpixeldungeon.items.summoner.Summoning.stars( m );
@@ -653,7 +644,7 @@ public class WndTamer extends Window {
 				protected void onSelect( int i ){
 					if (i == 0){
 						from.hide();
-						com.shatteredpixel.shatteredpixeldungeon.items.summoner.Summoning.ascend( cap, m, chosen, 0, crys );
+						com.shatteredpixel.shatteredpixeldungeon.items.summoner.Summoning.ascend( cap, m, chosen, crys );
 						afterAscend( cap, m );
 					}
 				}
@@ -661,32 +652,67 @@ public class WndTamer extends Window {
 			return;
 		}
 		if (left.isEmpty() && crysLeft <= 0) return;
+		//같은 종·같은 레벨은 한 줄로 묶음 (책 속에 있는 것부터 씀). 재료가 많아도 화면을 넘지 않게 여섯 줄씩
+		final ArrayList<ArrayList<Mob>> groups = new ArrayList<>();
+		for (int pass = 0; pass < 2; pass++){
+			for (Mob o : left){
+				boolean out = TamerPartner.activePartners().contains( o );
+				if (out != (pass == 1)) continue;
+				ArrayList<Mob> into = null;
+				if (!out) for (ArrayList<Mob> g : groups){
+					Mob h = g.get( 0 );
+					if (h.getClass() == o.getClass() && h.name().equals( o.name() ) && bondLevel( h ) == bondLevel( o )){ into = g; break; }
+				}
+				if (into == null){
+					into = new ArrayList<>();
+					//낮은 레벨이 위로 오게 끼워 넣음 (나와 있는 소환수는 맨 뒤)
+					int at = groups.size();
+					if (!out) for (int i = 0; i < groups.size(); i++) if (bondLevel( groups.get( i ).get( 0 ) ) > bondLevel( o )){ at = i; break; }
+					groups.add( at, into );
+				}
+				into.add( o );
+			}
+		}
+		final int perPage = 6;
+		final int pages = Math.max( 1, (groups.size() + perPage - 1) / perPage );
+		final int pg = Math.min( page, pages - 1 );
+		final int first = pg * perPage, shown = Math.min( perPage, groups.size() - first );
 		final boolean withCrystal = crysLeft > 0;
-		String[] opts = new String[left.size() + (withCrystal ? 1 : 0) + 1];
+		final boolean more = pages > 1;
+		String[] opts = new String[shown + (withCrystal ? 1 : 0) + (more ? 1 : 0) + 1];
 		int k = 0;
 		if (withCrystal) opts[k++] = Messages.get( WndTamer.class, "ascend_use_crystal", st, crysLeft );
-		for (int i = 0; i < left.size(); i++){
-			Mob o = left.get( i );
-			TamerPartner.Bond ob = o.buff( TamerPartner.Bond.class );
-			opts[k++] = Messages.get( WndTamer.class, "ascend_item", Messages.titleCase( o.name() ), ob == null ? 1 : ob.level )
+		for (int i = 0; i < shown; i++){
+			ArrayList<Mob> g = groups.get( first + i );
+			Mob o = g.get( 0 );
+			opts[k++] = Messages.get( WndTamer.class, "ascend_item", Messages.titleCase( o.name() ), bondLevel( o ) )
+					+ (g.size() > 1 ? " x" + g.size() : "")
 					+ (TamerPartner.activePartners().contains( o ) ? " " + Messages.get( WndTamer.class, "out" ) : "");
 		}
+		if (more) opts[k++] = Messages.get( WndTamer.class, "ascend_more", pg + 1, pages );
 		opts[k] = Messages.get( WndTamer.class, "release_no" );
 		GameScene.show( new WndOptions( Messages.titleCase( m.name() ),
 				Messages.get( WndTamer.class, "ascend_pick", chosen.size() + crys + 1, need ), opts ){
 			@Override
 			protected void onSelect( int i ){
 				if (withCrystal && i == 0){
-					pickMaterial( cap, m, from, need, chosen, crys + 1 );
+					pickMaterial( cap, m, from, need, chosen, crys + 1, pg );
 					return;
 				}
 				int j = i - (withCrystal ? 1 : 0);
-				if (j >= 0 && j < left.size()){
-					chosen.add( left.get( j ) );
-					pickMaterial( cap, m, from, need, chosen, crys );
+				if (j >= 0 && j < shown){
+					chosen.add( groups.get( first + j ).get( 0 ) );
+					pickMaterial( cap, m, from, need, chosen, crys, pg );
+				} else if (more && j == shown){
+					pickMaterial( cap, m, from, need, chosen, crys, (pg + 1) % pages );
 				}
 			}
 		} );
+	}
+
+	private static int bondLevel( Mob o ){
+		TamerPartner.Bond b = o.buff( TamerPartner.Bond.class );
+		return b == null ? 1 : b.level;
 	}
 
 	//승급한 뒤: 소환수 창을 다시 열고, 진화할 수 있으면 이어서 물어봄

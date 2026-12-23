@@ -8,6 +8,8 @@ sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(HERE, '..', 'tools'))
 from spec import G
 from summon_spec import SUMMONS, SHARED
+from evo_spec import EVO
+SUMMONS = SUMMONS + EVO      # 12-23 진화형 41종
 from PIL import Image
 
 ROOT = os.path.join(HERE, '..', '..', '..')

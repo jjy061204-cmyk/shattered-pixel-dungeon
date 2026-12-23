@@ -4,12 +4,12 @@
  *
  *  - 소환수는 테이머의 동료와 똑같이 캡슐에 담기고 꺼내 싸움 (TamerPartner.Bond에 별(stars) 1~5)
  *  - 종은 별마다 정해진 소환사 전용 몬스터 가운데 하나 (actors/mobs/summons/SummonMob.TIERS — 1성 슬라임·고블린·요정…,
- *    5성은 이름을 가진 전설), 레벨은 층 깊이 ±1 (잡은 동료와 같음). 승급해도 종은 그대로
+ *    5성은 이름을 가진 전설), 레벨은 층 깊이 ±1 (잡은 동료와 같음). 승급하면 같은 계통의 상위 종으로 진화할 수 있음
  *  - 별에 따라 능력치: 체력 ×1 / 1.25 / 1.6 / 2.05 / 2.6, 공격력 ×1 / 1.2 / 1.45 / 1.75 / 2.1,
  *    명중·회피 +2·별(1성 위), 방어 +1·별 (TamerPartner.Bond)
  *  - 별 확률: 1성 46 · 2성 30 · 3성 16 · 4성 6.5 · 5성 1.5% — 계약 반지 강화마다 1성 몫이 2·3·4·5성으로 옮겨 감
- *  - 승급: 1·2성은 연금술 에너지(8 / 16)만으로 올리거나, 같은 별 소환수 2마리를 합침.
- *          3성부터는 같은 별 소환수 3마리를 합쳐야 함 (고른 한 마리가 남고 나머지는 재료로 사라짐)
+ *  - 승급: 1·2성은 같은 별 소환수 2마리, 3성부터는 3마리를 합침 (고른 한 마리가 남고 나머지는 재료로 사라짐,
+ *          같은 별 시공의 결정으로 대신할 수 있음). 연금술 에너지로 올리는 길은 12-23에 없앰
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -227,11 +227,6 @@ public class Summoning {
 
 	// ───────────────────────── 승급 ─────────────────────────
 
-	//1·2성은 연금술 에너지만으로도 올릴 수 있음 (3성부터는 0 = 에너지로는 못 올림)
-	public static int energyCost( int stars ){
-		return stars == 1 ? 8 : stars == 2 ? 16 : 0;
-	}
-
 	//합칠 때 필요한 같은 별 소환수 수 (고른 한 마리 포함)
 	public static int copiesNeeded( int stars ){
 		return stars >= 3 ? 3 : 2;
@@ -251,20 +246,14 @@ public class Summoning {
 		return s > 0 && s < MAX_STARS;
 	}
 
-	public static void ascend( TamingCapsule cap, Mob m, List<Mob> mats, int energy ){
-		ascend( cap, m, mats, energy, 0 );
-	}
-
-	//별 하나 올림. mats = 재료 소환수(사라짐), energy = 쓰는 연금술 에너지, crystals = 재료로 쓰는 같은 별 시공의 결정 수
-	public static void ascend( TamingCapsule cap, Mob m, List<Mob> mats, int energy, int crystals ){
+	//별 하나 올림. mats = 재료 소환수(사라짐), crystals = 재료로 쓰는 같은 별 시공의 결정 수
+	public static void ascend( TamingCapsule cap, Mob m, List<Mob> mats, int crystals ){
 		TamerPartner.Bond b = m.buff( TamerPartner.Bond.class );
-		if (cap == null || b == null || !canAscend( m )) return;
-		if (energy > Dungeon.energy) return;
+		if (cap == null || b == null || !canAscend( m ) || mats.size() + crystals < copiesNeeded( b.stars ) - 1) return;
 		for (Mob o : mats){
 			if (o == m || stars( o ) != b.stars) return;
 		}
 		if (crystals > 0 && !TimeCrystal.consume( Dungeon.hero, b.stars, crystals )) return;
-		Dungeon.energy -= energy;
 		int bestLvl = b.level;
 		for (Mob o : mats){
 			TamerPartner.Bond ob = o.buff( TamerPartner.Bond.class );

@@ -166,12 +166,15 @@ def golem():
 ALL = dict(minotaur=minotaur, harpy=harpy, siren=siren, mermaid=mermaid, griffin=griffin, unicorn=unicorn, dullahan=dullahan, monolith_golem=golem)
 MOD = dict(monolith_golem='golem')
 PAD = 10
+EVO = {}
 def one(a):
     name, i, p, meta = a
-    m = importlib.import_module(MOD.get(name, name)); M = dict(m.M); M.update(meta['fx'])
+    if name in EVO: M0, draw = EVO[name]              # 진화형 4성 (evo4.py가 채움)
+    else: m = importlib.import_module(MOD.get(name, name)); M0, draw = m.M, m.draw
+    M = dict(M0); M.update(meta['fx'])
     lean = p.pop('_tilt', 0); dk = p.pop('_die', None); fxs = p.pop('fx', [])
-    c = m.draw(p)
-    c.T = np.eye(3)
+    c = draw(p)
+    c.T = getattr(c, 'fx0', np.eye(3))
     for f in fxs:
         if f[0] == 'sw': swoosh(c, *f[1:7])
         elif f[0] == 'st': star(c, f[1], f[2], f[3])
@@ -208,7 +211,9 @@ def main(names, write=True, prev='/home/claude/work/epic'):
             if e and i not in range(20, 26): print(n, i, '가장자리 닿음', e)
         idle = A[:6].any(0); ys, xs = np.where(idle); ix0, ix1, iy0, iy1 = xs.min(), xs.max()+1, ys.min(), ys.max()+1
         al = A[:, :iy1+1].any(0); ys, xs = np.where(al); cx = (ix0+ix1)/2
-        hw = int(math.ceil(max(cx-xs.min(), xs.max()+1-cx))); x0 = int(round(cx-hw)); w = hw*2; y0 = ys.min(); y1 = iy1; h = y1-y0
+        hw = int(math.ceil(max(cx-xs.min(), xs.max()+1-cx))); x0 = int(round(cx-hw)); w = hw*2; y0 = ys.min(); y1 = iy1
+        if n in EVO and ALL[n]().get('hover'): y1 = max(iy1, np.where(A[[i for i in range(36) if not 20 <= i < 26]].any(0))[0].max()+1)   # 떠 있는 종: 아래로 처지는 장면까지
+        h = y1-y0
         sh = np.zeros((h*3, w*12, 4), np.uint8)
         for i, f in enumerate(F):
             for yy in range(h):

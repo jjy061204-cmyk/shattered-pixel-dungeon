@@ -212,6 +212,11 @@ class Canvas:
                     if cand:
                         q = cand[0]; o2[y, x, :3] = M[self.parts[bi[q]]['mat']][0]; o2[y, x, 3] = 255
             out = o2
+        al = M.get('_alpha')          # 반투명 재질 (슬라임): 재질 이름 → 투명도, 외곽선은 그대로 진하게
+        if al:
+            for y, x in zip(*np.where(on)):
+                v = al.get(self.parts[bi[y, x]]['mat'])
+                if v and out[y, x, 3] == 255 and tone[y, x] > 1: out[y, x, 3] = v
         return out
 
 # ── 무늬

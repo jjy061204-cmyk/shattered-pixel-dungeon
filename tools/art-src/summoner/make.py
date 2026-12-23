@@ -4,7 +4,7 @@ from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import px3
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'core', 'src', 'main', 'assets', 'sprites', 'summons')
-TIERS = ('tier1', 'tier2', 'tier3')   # 4성은 epic/build4.py (12-22 밤 정밀판, tier4.py는 예전 판), 5성 전설은 legends.py (원작 영웅 도트 바탕)
+TIERS = ('tier1', 'tier2', 'tier3', 'evo')   # 4성은 epic/build4.py (12-22 밤 정밀판, tier4.py는 예전 판), 5성 전설은 legends.py (원작 영웅 도트 바탕)
 SIZES = {}
 JAVA = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'core', 'src', 'main', 'java', 'com', 'shatteredpixel',
                     'shatteredpixeldungeon', 'sprites', 'SummonSprite.java')

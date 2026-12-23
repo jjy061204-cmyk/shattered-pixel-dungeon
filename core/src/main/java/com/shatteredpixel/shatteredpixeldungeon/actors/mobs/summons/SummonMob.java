@@ -1,6 +1,6 @@
 /*
  * Mirror Pixel Dungeon (Shattered Pixel Dungeon 모드)
- * 소환사의 소환수 43종 (1~5성, 원작에 없는 몬스터) — 소환 주문서로만 나오고 늘 소환사의 편 (TamerPartner 동료와 같은 틀)
+ * 소환사의 소환수 84종 (1~5성, 원작에 없는 몬스터) — 소환 주문서로만 나오고 늘 소환사의 편 (TamerPartner 동료와 같은 틀)
  *  그림: sprites/summons/*.png (tools/art-src/summoner/make.py + tier1~5.py), SummonSprite
  *  능력치: 별(종의 등급)마다 1레벨 기준 체력·공격·명중·회피·방어가 정해지고(setup), 종마다 배율·특성.
  *  성장은 테이머 동료와 같음 (레벨 곡선 + 캡슐 강화 + 별 배율 TamerPartner.Bond.stars)
@@ -312,50 +312,47 @@ public abstract class SummonMob extends Mob {
 		{ Slime.class, BlueSlime.class, RedSlime.class, BlackSlime.class, Goblin.class, EarthWisp.class, Fairy.class, MudGolem.class,
 				HornRabbit.class, Mushling.class, Firefly.class },
 		{ StoneGolem.class, Kobold.class, GoblinShaman.class, GrayWolf.class, SpikeTurtle.class,
-				Sapling.class, FrogKnight.class, Cockatrice.class },
+				Sapling.class, FrogKnight.class, Cockatrice.class,
+				SlimeHeap.class, FrostSlime.class, FlameSlime.class, ShadowSlime.class, RockSpirit.class, FlowerFairy.class,
+				ThunderRabbit.class, MushBrawler.class, LanternFly.class },
 		{ Lizardman.class, RockGolem.class, Magitech.class, ElfArcher.class, OrcWarrior.class,
-				Centaur.class, Salamander.class, DarkElf.class },
+				Centaur.class, Salamander.class, DarkElf.class,
+				HelmSlime.class, CrystalSlime.class, LavaSlime.class, VoidSlime.class, GoblinWarlock.class, EarthSpirit.class,
+				FairyPrincess.class, WarRabbit.class, MushKnight.class, StarFly.class, KoboldCaptain.class, SilverWolf.class,
+				IronTurtle.class, Treant.class, FrogCommander.class, VenomCockatrice.class },
 		{ MonolithGolem.class, Minotaur.class, Harpy.class, Siren.class, Mermaid.class,
-				Griffin.class, Unicorn.class, Dullahan.class },
+				Griffin.class, Unicorn.class, Dullahan.class,
+				SlimeKing.class, GlacierSlime.class, VolcanoSlime.class, AbyssSlime.class, GoblinKing.class, EarthLord.class,
+				FairyQueen.class, MoonRabbit.class, MushLord.class, AuroraFly.class, DragonKobold.class, Fenrir.class,
+				MountainTurtle.class, ElderTreant.class, FrogKing.class, Basilisk.class },
 		{ Astrea.class, Lunaris.class, Elysia.class, Garon.class, Silphina.class,
 				Barkan.class, Kael.class, Freya.class },
 	};
 
-	// ───── 계통: 승급해 별이 오르면 그 별 이하의 상위 종으로 진화할 수 있음 (12-23)
-	//  대지 진흙 골렘·땅 정령 → 돌 골렘 → 바위 골렘/마도 기계 → 거석 골렘
-	//  전사 고블린 → 고블린 주술사 → 오크 전사 → 미노타우로스      야수 뿔토끼 → 회색 늑대 → 켄타우로스 → 유니콘
-	//  숲   슬라임·요정·버섯 꼬마 → 꼬마 트렌트 → 엘프 궁수 → 유니콘   하늘 반딧불 정령 → 코카트리스 → (4성) 그리폰/하피
-	//  물   푸른 슬라임 → 개구리 기사 → 리자드맨 / (4성) 인어·세이렌    불   붉은 슬라임·코볼트 → 샐러맨더, 코볼트·가시 거북 → 리자드맨
-	//  어둠 검은 슬라임 → (3성) 다크엘프 → 듀라한.  5성 전설은 하나뿐이라 진화로는 얻을 수 없음
+	// ───── 계통: 승급해 별이 오르면 그 별 이하의 상위 종으로 진화할 수 있음 (12-23 2판)
+	//  1성 11종은 저마다 2·3·4성이, 태생 2성 6종은 저마다 3·4성이 하나씩 이어짐 (골렘·고블린은 원래 있던 종을 씀).
+	//  계통에 들지 않는 태생 3·4성(리자드맨·미노타우로스 등)과 5성 전설은 소환으로만 얻음
 	private static final java.util.HashMap<Class<? extends SummonMob>, Class<? extends SummonMob>[]> LINE = new java.util.HashMap<>();
 	@SafeVarargs
 	private static void line( Class<? extends SummonMob> from, Class<? extends SummonMob>... to ){ LINE.put( from, to ); }
 	static {
-		line( MudGolem.class, StoneGolem.class );
-		line( EarthWisp.class, StoneGolem.class );
-		line( StoneGolem.class, RockGolem.class, Magitech.class );
-		line( RockGolem.class, MonolithGolem.class );
-		line( Magitech.class, MonolithGolem.class );
-		line( Goblin.class, GoblinShaman.class );
-		line( GoblinShaman.class, OrcWarrior.class );
-		line( OrcWarrior.class, Minotaur.class );
-		line( HornRabbit.class, GrayWolf.class );
-		line( GrayWolf.class, Centaur.class );
-		line( Centaur.class, Unicorn.class );
-		line( Slime.class, Sapling.class );
-		line( Fairy.class, Sapling.class );
-		line( Mushling.class, Sapling.class );
-		line( Sapling.class, ElfArcher.class );
-		line( ElfArcher.class, Unicorn.class );
-		line( Firefly.class, Cockatrice.class );
-		line( Cockatrice.class, Griffin.class, Harpy.class );
-		line( BlueSlime.class, FrogKnight.class );
-		line( FrogKnight.class, Lizardman.class, Mermaid.class, Siren.class );
-		line( RedSlime.class, Salamander.class );
-		line( Kobold.class, Lizardman.class, Salamander.class );
-		line( SpikeTurtle.class, Lizardman.class );
-		line( BlackSlime.class, DarkElf.class );
-		line( DarkElf.class, Dullahan.class );
+		line( Slime.class, SlimeHeap.class ); line( SlimeHeap.class, HelmSlime.class ); line( HelmSlime.class, SlimeKing.class );
+		line( BlueSlime.class, FrostSlime.class ); line( FrostSlime.class, CrystalSlime.class ); line( CrystalSlime.class, GlacierSlime.class );
+		line( RedSlime.class, FlameSlime.class ); line( FlameSlime.class, LavaSlime.class ); line( LavaSlime.class, VolcanoSlime.class );
+		line( BlackSlime.class, ShadowSlime.class ); line( ShadowSlime.class, VoidSlime.class ); line( VoidSlime.class, AbyssSlime.class );
+		line( Goblin.class, GoblinShaman.class ); line( GoblinShaman.class, GoblinWarlock.class ); line( GoblinWarlock.class, GoblinKing.class );
+		line( EarthWisp.class, RockSpirit.class ); line( RockSpirit.class, EarthSpirit.class ); line( EarthSpirit.class, EarthLord.class );
+		line( Fairy.class, FlowerFairy.class ); line( FlowerFairy.class, FairyPrincess.class ); line( FairyPrincess.class, FairyQueen.class );
+		line( MudGolem.class, StoneGolem.class ); line( StoneGolem.class, RockGolem.class ); line( RockGolem.class, MonolithGolem.class );
+		line( HornRabbit.class, ThunderRabbit.class ); line( ThunderRabbit.class, WarRabbit.class ); line( WarRabbit.class, MoonRabbit.class );
+		line( Mushling.class, MushBrawler.class ); line( MushBrawler.class, MushKnight.class ); line( MushKnight.class, MushLord.class );
+		line( Firefly.class, LanternFly.class ); line( LanternFly.class, StarFly.class ); line( StarFly.class, AuroraFly.class );
+		line( Kobold.class, KoboldCaptain.class ); line( KoboldCaptain.class, DragonKobold.class );
+		line( GrayWolf.class, SilverWolf.class ); line( SilverWolf.class, Fenrir.class );
+		line( SpikeTurtle.class, IronTurtle.class ); line( IronTurtle.class, MountainTurtle.class );
+		line( Sapling.class, Treant.class ); line( Treant.class, ElderTreant.class );
+		line( FrogKnight.class, FrogCommander.class ); line( FrogCommander.class, FrogKing.class );
+		line( Cockatrice.class, VenomCockatrice.class ); line( VenomCockatrice.class, Basilisk.class );
 	}
 
 	//종의 별 (TIERS에서 찾음, 없으면 0)
@@ -784,6 +781,364 @@ public abstract class SummonMob extends Mob {
 			trait = Trait.CHILL;
 			bolt = MagicMissile.FROST;
 			flying = true;
+		}
+	}
+
+	// ───── 12-23 진화형 41종 (tools/art-src/summoner/evo.py·slimes2.py·epic/evo4.py)
+	public static class SlimeHeap extends SummonMob {
+		{
+			spriteClass = SummonSprite.SlimeHeap.class;
+			setup( 2, TamerPartner.Kind.MELEE, 1.2f, 1.0f, 1, 0, 0 );
+			trait = Trait.SOFT;
+		}
+	}
+
+	public static class HelmSlime extends SummonMob {
+		{
+			spriteClass = SummonSprite.HelmSlime.class;
+			setup( 3, TamerPartner.Kind.MELEE, 1.25f, 1.0f, 3, 1, 0 );
+			trait = Trait.SOFT;
+		}
+	}
+
+	public static class SlimeKing extends SummonMob {
+		{
+			spriteClass = SummonSprite.SlimeKing.class;
+			setup( 4, TamerPartner.Kind.MELEE, 1.4f, 1.05f, 3, 1, 0 );
+			trait = Trait.SOFT;
+		}
+	}
+
+	public static class FrostSlime extends SummonMob {
+		{
+			spriteClass = SummonSprite.FrostSlime.class;
+			setup( 2, TamerPartner.Kind.MELEE, 1.1f, 1.0f, 1, 0, 0 );
+			trait = Trait.CHILL;
+		}
+	}
+
+	public static class CrystalSlime extends SummonMob {
+		{
+			spriteClass = SummonSprite.CrystalSlime.class;
+			setup( 3, TamerPartner.Kind.MELEE, 1.15f, 1.05f, 2, 1, 0 );
+			trait = Trait.CHILL;
+		}
+	}
+
+	public static class GlacierSlime extends SummonMob {
+		{
+			spriteClass = SummonSprite.GlacierSlime.class;
+			setup( 4, TamerPartner.Kind.MELEE, 1.3f, 1.1f, 3, 1, -1 );
+			trait = Trait.CHILL;
+		}
+	}
+
+	public static class FlameSlime extends SummonMob {
+		{
+			spriteClass = SummonSprite.FlameSlime.class;
+			setup( 2, TamerPartner.Kind.MELEE, 1.05f, 1.05f, 0, 1, 0 );
+			trait = Trait.BURN;
+		}
+	}
+
+	public static class LavaSlime extends SummonMob {
+		{
+			spriteClass = SummonSprite.LavaSlime.class;
+			setup( 3, TamerPartner.Kind.MELEE, 1.2f, 1.05f, 2, 0, 0 );
+			trait = Trait.BURN;
+		}
+	}
+
+	public static class VolcanoSlime extends SummonMob {
+		{
+			spriteClass = SummonSprite.VolcanoSlime.class;
+			setup( 4, TamerPartner.Kind.MELEE, 1.3f, 1.15f, 3, 1, -1 );
+			trait = Trait.BURN;
+		}
+	}
+
+	public static class ShadowSlime extends SummonMob {
+		{
+			spriteClass = SummonSprite.ShadowSlime.class;
+			setup( 2, TamerPartner.Kind.MELEE, 1.0f, 1.05f, 0, 1, 2 );
+			trait = Trait.WEAKEN;
+		}
+	}
+
+	public static class VoidSlime extends SummonMob {
+		{
+			spriteClass = SummonSprite.VoidSlime.class;
+			setup( 3, TamerPartner.Kind.MELEE, 1.05f, 1.1f, 1, 2, 1 );
+			trait = Trait.WEAKEN;
+		}
+	}
+
+	public static class AbyssSlime extends SummonMob {
+		{
+			spriteClass = SummonSprite.AbyssSlime.class;
+			setup( 4, TamerPartner.Kind.MELEE, 1.2f, 1.15f, 2, 2, 0 );
+			trait = Trait.WEAKEN;
+		}
+	}
+
+	public static class GoblinWarlock extends SummonMob {
+		{
+			spriteClass = SummonSprite.GoblinWarlock.class;
+			setup( 3, TamerPartner.Kind.RANGED, 0.95f, 1.05f, 1, 2, 1 );
+			trait = Trait.BURN;
+			bolt = MagicMissile.FIRE;
+		}
+	}
+
+	public static class GoblinKing extends SummonMob {
+		{
+			spriteClass = SummonSprite.GoblinKing.class;
+			setup( 4, TamerPartner.Kind.RANGED, 1.15f, 1.1f, 2, 2, 0 );
+			trait = Trait.BURN;
+			bolt = MagicMissile.FIRE;
+		}
+	}
+
+	public static class RockSpirit extends SummonMob {
+		{
+			spriteClass = SummonSprite.RockSpirit.class;
+			setup( 2, TamerPartner.Kind.MELEE, 1.15f, 0.95f, 3, 0, 0 );
+			trait = Trait.STUN;
+			flying = true;
+			properties.add( Property.INORGANIC );
+		}
+	}
+
+	public static class EarthSpirit extends SummonMob {
+		{
+			spriteClass = SummonSprite.EarthSpirit.class;
+			setup( 3, TamerPartner.Kind.MELEE, 1.2f, 1.0f, 4, 1, 0 );
+			trait = Trait.STUN;
+			flying = true;
+			properties.add( Property.INORGANIC );
+		}
+	}
+
+	public static class EarthLord extends SummonMob {
+		{
+			spriteClass = SummonSprite.EarthLord.class;
+			setup( 4, TamerPartner.Kind.MELEE, 1.35f, 1.1f, 5, 1, -1 );
+			trait = Trait.STUN;
+			flying = true;
+			properties.add( Property.INORGANIC );
+		}
+	}
+
+	public static class FlowerFairy extends SummonMob {
+		{
+			spriteClass = SummonSprite.FlowerFairy.class;
+			setup( 2, TamerPartner.Kind.SPECIAL, 0.85f, 0.85f, 0, 1, 3 );
+			trait = Trait.HEAL_HERO;
+			bolt = MagicMissile.RAINBOW;
+			flying = true;
+		}
+	}
+
+	public static class FairyPrincess extends SummonMob {
+		{
+			spriteClass = SummonSprite.FairyPrincess.class;
+			setup( 3, TamerPartner.Kind.SPECIAL, 0.9f, 0.9f, 0, 2, 3 );
+			trait = Trait.HEAL_HERO;
+			bolt = MagicMissile.RAINBOW;
+			flying = true;
+		}
+	}
+
+	public static class FairyQueen extends SummonMob {
+		{
+			spriteClass = SummonSprite.FairyQueen.class;
+			setup( 4, TamerPartner.Kind.SPECIAL, 1.0f, 1.0f, 1, 2, 3 );
+			trait = Trait.HEAL_HERO;
+			bolt = MagicMissile.RAINBOW;
+			flying = true;
+		}
+	}
+
+	public static class ThunderRabbit extends SummonMob {
+		{
+			spriteClass = SummonSprite.ThunderRabbit.class;
+			setup( 2, TamerPartner.Kind.MELEE, 0.9f, 1.0f, 0, 1, 3 );
+			trait = Trait.QUICK;
+			spd = 1.5f;
+		}
+	}
+
+	public static class WarRabbit extends SummonMob {
+		{
+			spriteClass = SummonSprite.WarRabbit.class;
+			setup( 3, TamerPartner.Kind.MELEE, 1.0f, 1.1f, 1, 2, 2 );
+			trait = Trait.QUICK;
+			spd = 1.5f;
+		}
+	}
+
+	public static class MoonRabbit extends SummonMob {
+		{
+			spriteClass = SummonSprite.MoonRabbit.class;
+			setup( 4, TamerPartner.Kind.MELEE, 1.05f, 1.1f, 1, 3, 4 );
+			trait = Trait.QUICK;
+			spd = 1.5f;
+		}
+	}
+
+	public static class MushBrawler extends SummonMob {
+		{
+			spriteClass = SummonSprite.MushBrawler.class;
+			setup( 2, TamerPartner.Kind.MELEE, 1.15f, 1.0f, 1, 0, 0 );
+			trait = Trait.POISON;
+		}
+	}
+
+	public static class MushKnight extends SummonMob {
+		{
+			spriteClass = SummonSprite.MushKnight.class;
+			setup( 3, TamerPartner.Kind.MELEE, 1.2f, 1.0f, 3, 1, 0 );
+			trait = Trait.POISON;
+		}
+	}
+
+	public static class MushLord extends SummonMob {
+		{
+			spriteClass = SummonSprite.MushLord.class;
+			setup( 4, TamerPartner.Kind.MELEE, 1.3f, 1.05f, 2, 2, 0 );
+			trait = Trait.POISON;
+		}
+	}
+
+	public static class LanternFly extends SummonMob {
+		{
+			spriteClass = SummonSprite.LanternFly.class;
+			setup( 2, TamerPartner.Kind.RANGED, 0.8f, 0.95f, 0, 2, 3 );
+			trait = Trait.BLIND;
+			bolt = MagicMissile.BEACON;
+			flying = true;
+		}
+	}
+
+	public static class StarFly extends SummonMob {
+		{
+			spriteClass = SummonSprite.StarFly.class;
+			setup( 3, TamerPartner.Kind.RANGED, 0.85f, 1.05f, 0, 3, 3 );
+			trait = Trait.BLIND;
+			bolt = MagicMissile.BEACON;
+			flying = true;
+		}
+	}
+
+	public static class AuroraFly extends SummonMob {
+		{
+			spriteClass = SummonSprite.AuroraFly.class;
+			setup( 4, TamerPartner.Kind.RANGED, 0.95f, 1.1f, 0, 3, 3 );
+			trait = Trait.BLIND;
+			bolt = MagicMissile.BEACON;
+			flying = true;
+		}
+	}
+
+	public static class KoboldCaptain extends SummonMob {
+		{
+			spriteClass = SummonSprite.KoboldCaptain.class;
+			setup( 3, TamerPartner.Kind.MELEE, 1.1f, 1.05f, 2, 2, 1 );
+			trait = Trait.BLEED;
+		}
+	}
+
+	public static class DragonKobold extends SummonMob {
+		{
+			spriteClass = SummonSprite.DragonKobold.class;
+			setup( 4, TamerPartner.Kind.MELEE, 1.2f, 1.15f, 2, 2, 1 );
+			trait = Trait.BLEED;
+		}
+	}
+
+	public static class SilverWolf extends SummonMob {
+		{
+			spriteClass = SummonSprite.SilverWolf.class;
+			setup( 3, TamerPartner.Kind.MELEE, 1.05f, 1.05f, 1, 2, 2 );
+			trait = Trait.PACK;
+			spd = 1.5f;
+		}
+	}
+
+	public static class Fenrir extends SummonMob {
+		{
+			spriteClass = SummonSprite.Fenrir.class;
+			setup( 4, TamerPartner.Kind.MELEE, 1.15f, 1.15f, 1, 3, 2 );
+			trait = Trait.PACK;
+			spd = 1.5f;
+		}
+	}
+
+	public static class IronTurtle extends SummonMob {
+		{
+			spriteClass = SummonSprite.IronTurtle.class;
+			setup( 3, TamerPartner.Kind.MELEE, 1.3f, 0.95f, 4, 0, -1 );
+			trait = Trait.THORNS;
+		}
+	}
+
+	public static class MountainTurtle extends SummonMob {
+		{
+			spriteClass = SummonSprite.MountainTurtle.class;
+			setup( 4, TamerPartner.Kind.MELEE, 1.45f, 1.0f, 6, 0, -2 );
+			trait = Trait.THORNS;
+			spd = 0.9f;
+		}
+	}
+
+	public static class Treant extends SummonMob {
+		{
+			spriteClass = SummonSprite.Treant.class;
+			setup( 3, TamerPartner.Kind.MELEE, 1.3f, 1.0f, 2, 0, -1 );
+			trait = Trait.ROOT;
+			spd = 0.9f;
+		}
+	}
+
+	public static class ElderTreant extends SummonMob {
+		{
+			spriteClass = SummonSprite.ElderTreant.class;
+			setup( 4, TamerPartner.Kind.MELEE, 1.4f, 1.1f, 4, 1, -2 );
+			trait = Trait.ROOT;
+			spd = 0.9f;
+		}
+	}
+
+	public static class FrogCommander extends SummonMob {
+		{
+			spriteClass = SummonSprite.FrogCommander.class;
+			setup( 3, TamerPartner.Kind.MELEE, 1.15f, 1.05f, 2, 2, 1 );
+			trait = Trait.DOUBLE;
+		}
+	}
+
+	public static class FrogKing extends SummonMob {
+		{
+			spriteClass = SummonSprite.FrogKing.class;
+			setup( 4, TamerPartner.Kind.MELEE, 1.25f, 1.1f, 2, 2, 1 );
+			trait = Trait.DOUBLE;
+		}
+	}
+
+	public static class VenomCockatrice extends SummonMob {
+		{
+			spriteClass = SummonSprite.VenomCockatrice.class;
+			setup( 3, TamerPartner.Kind.MELEE, 1.05f, 1.05f, 1, 2, 1 );
+			trait = Trait.POISON;
+		}
+	}
+
+	public static class Basilisk extends SummonMob {
+		{
+			spriteClass = SummonSprite.Basilisk.class;
+			setup( 4, TamerPartner.Kind.MELEE, 1.15f, 1.15f, 2, 2, 1 );
+			trait = Trait.STUN;
+			spd = 1.25f;
 		}
 	}
 }
