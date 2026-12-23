@@ -1,0 +1,98 @@
+Note: /home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/SPD-classes/src/main/java/com/watabou/noosa/TextInput.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+Note: /home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/desktop/src/main/java/com/shatteredpixel/shatteredpixeldungeon/AutoPlay.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+[Controllers] added manager for application, 1 managers active
+[GAME] @@ 던전의 25층으로 올라왔다.
+[GAME] @@ 던전의 23층으로 돌아왔다.
+[GAME] ** 이 층의 지형은 매우 위험해보인다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 초보 탐험가 (6레벨 도달)
+AP START p03_summon00 화면층=23 level=HallsLevel feel=TRAPS view=8/8 lvl=6 HT=45 +1
+AP   t1 boss=- enemies=0 taken=0 max=0
+AP SUMMON p03_summon00 n=9 samples=333 runWhileStill={} seen={BlackSlime.idle=237, BlackSlime.special=68, BlueSlime.idle=237, BlueSlime.special=68, EarthWisp.idle=228, EarthWisp.special=77, Fairy.idle=228, Fairy.special=77, Goblin.idle=228, Goblin.special=77, HornRabbit.idle=228, HornRabbit.special=77, MudGolem.idle=228, MudGolem.special=77, RedSlime.idle=237, RedSlime.special=68, Slime.idle=237, Slime.special=68}
+AP END p03_summon00 turns=8 taken=0 maxHit=0 dodges=0 trapped=0 events={}
+[GAME] @@ 던전의 23층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 당신은 진한 풀 냄새를 맡았다.
+AP START p03_summon01 화면층=23 level=HallsLevel feel=GRASS view=8/8 lvl=6 HT=45 +1
+[GAME] @@ 배지 해금: 초보 몬스터 사냥꾼 (한 판에 적 10마리 처치)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+AP   t1 boss=- enemies=0 taken=8950 max=8950
+AP SUMMON p03_summon01 n=9 samples=378 runWhileStill={} seen={Firefly.idle=261, Firefly.special=87, FrogKnight.idle=261, FrogKnight.special=87, GoblinShaman.idle=261, GoblinShaman.special=87, GrayWolf.idle=261, GrayWolf.special=87, Kobold.idle=261, Kobold.special=87, Mushling.idle=261, Mushling.special=87, Sapling.idle=261, Sapling.special=87, SpikeTurtle.idle=261, SpikeTurtle.special=87, StoneGolem.idle=261, StoneGolem.special=87}
+AP END p03_summon01 turns=8 taken=8950 maxHit=8950 dodges=0 trapped=0 events={}
+[GAME] @@ 던전의 23층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 이 층은 유난히 넓은 것 같다.
+AP START p03_summon02 화면층=23 level=HallsLevel feel=LARGE view=8/8 lvl=7 HT=50 +1
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+AP   t1 boss=- enemies=0 taken=8945 max=8945
+AP SUMMON p03_summon02 n=9 samples=310 runWhileStill={} seen={Cockatrice.idle=216, Cockatrice.special=70, FlameSlime.idle=225, FlameSlime.special=61, FlowerFairy.idle=216, FlowerFairy.special=70, FrostSlime.idle=225, FrostSlime.special=61, MushBrawler.idle=216, MushBrawler.special=70, RockSpirit.idle=216, RockSpirit.special=70, ShadowSlime.idle=225, ShadowSlime.special=61, SlimeHeap.idle=225, SlimeHeap.special=61, ThunderRabbit.idle=216, ThunderRabbit.special=70}
+AP END p03_summon02 turns=8 taken=8945 maxHit=8945 dodges=0 trapped=0 events={}
+[GAME] @@ 던전의 23층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 이 층은 유난히 넓은 것 같다.
+AP START p03_summon03 화면층=23 level=HallsLevel feel=LARGE view=8/8 lvl=8 HT=55 +1
+AP   t1 boss=- enemies=0 taken=0 max=0
+AP SUMMON p03_summon03 n=9 samples=313 runWhileStill={} seen={Centaur.idle=214, Centaur.special=72, DarkElf.idle=214, DarkElf.special=72, ElfArcher.idle=214, ElfArcher.special=72, LanternFly.idle=214, LanternFly.special=72, Lizardman.idle=214, Lizardman.special=72, Magitech.idle=214, Magitech.special=72, OrcWarrior.idle=214, OrcWarrior.special=72, RockGolem.idle=214, RockGolem.special=72, Salamander.idle=214, Salamander.special=72}
+AP END p03_summon03 turns=8 taken=0 maxHit=0 dodges=0 trapped=0 events={}
+[GAME] @@ 던전의 23층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 이 층은 유난히 넓은 것 같다.
+AP START p03_summon04 화면층=23 level=HallsLevel feel=LARGE view=8/8 lvl=8 HT=55 +1
+[GAME] @@ 배지 해금: 능숙한 몬스터 사냥꾼 (한 판에 적 50마리 처치)
+AP   t1 boss=- enemies=0 taken=0 max=0
+AP SUMMON p03_summon04 n=9 samples=261 runWhileStill={} seen={CrystalSlime.idle=189, CrystalSlime.special=51, EarthSpirit.idle=181, EarthSpirit.special=59, FairyPrincess.idle=181, FairyPrincess.special=59, GoblinWarlock.idle=181, GoblinWarlock.special=59, HelmSlime.idle=189, HelmSlime.special=51, LavaSlime.idle=189, LavaSlime.special=51, MushKnight.idle=181, MushKnight.special=59, VoidSlime.idle=189, VoidSlime.special=51, WarRabbit.idle=181, WarRabbit.special=59}
+AP END p03_summon04 turns=8 taken=0 maxHit=0 dodges=0 trapped=0 events={}
+[GAME] @@ 던전의 23층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 이 층은 유난히 넓은 것 같다.
+AP START p03_summon05 화면층=23 level=HallsLevel feel=LARGE view=8/8 lvl=8 HT=55 +1
+AP   t1 boss=- enemies=0 taken=0 max=0
+AP SUMMON p03_summon05 n=9 samples=292 runWhileStill={} seen={FrogCommander.idle=201, FrogCommander.special=69, IronTurtle.idle=201, IronTurtle.special=69, KoboldCaptain.idle=201, KoboldCaptain.special=69, Minotaur.idle=210, Minotaur.special=60, MonolithGolem.idle=210, MonolithGolem.special=60, SilverWolf.idle=201, SilverWolf.special=69, StarFly.idle=201, StarFly.special=69, Treant.idle=201, Treant.special=69, VenomCockatrice.idle=201, VenomCockatrice.special=69}
+AP END p03_summon05 turns=8 taken=0 maxHit=0 dodges=0 trapped=0 events={}
+[GAME] @@ 던전의 23층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 이 층은 유난히 넓은 것 같다.
+AP START p03_summon06 화면층=23 level=HallsLevel feel=LARGE view=8/8 lvl=8 HT=55 +1
+AP   t1 boss=- enemies=0 taken=0 max=0
+AP SUMMON p03_summon06 n=9 samples=266 runWhileStill={} seen={Dullahan.idle=189, Dullahan.special=54, GlacierSlime.idle=189, GlacierSlime.special=54, Griffin.idle=189, Griffin.special=54, Harpy.idle=189, Harpy.special=54, Mermaid.idle=189, Mermaid.special=54, Siren.idle=189, Siren.special=54, SlimeKing.idle=189, SlimeKing.special=54, Unicorn.idle=189, Unicorn.special=54, VolcanoSlime.idle=189, VolcanoSlime.special=54}
+AP END p03_summon06 turns=8 taken=0 maxHit=0 dodges=0 trapped=0 events={}
+[GAME] @@ 던전의 23층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 이 층은 유난히 넓은 것 같다.
+AP START p03_summon07 화면층=23 level=HallsLevel feel=LARGE view=8/8 lvl=8 HT=55 +1
+AP   t1 boss=- enemies=0 taken=0 max=0
+AP SUMMON p03_summon07 n=7 samples=277 runWhileStill={} seen={AbyssSlime.idle=198, AbyssSlime.special=56, AuroraFly.idle=198, AuroraFly.special=56, EarthLord.idle=198, EarthLord.special=56, FairyQueen.idle=198, FairyQueen.special=56, GoblinKing.idle=198, GoblinKing.special=56, MoonRabbit.idle=198, MoonRabbit.special=56, MushLord.idle=198, MushLord.special=56}
+AP END p03_summon07 turns=8 taken=0 maxHit=0 dodges=0 trapped=0 events={}
+[GAME] @@ 던전의 23층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 이 층은 유난히 넓은 것 같다.
+AP START p03_summon08 화면층=23 level=HallsLevel feel=LARGE view=8/8 lvl=8 HT=55 +1
+AP   t1 boss=- enemies=0 taken=0 max=0
+AP SUMMON p03_summon08 n=9 samples=250 runWhileStill={} seen={Astrea.idle=186, Astrea.special=43, Basilisk.idle=179, Basilisk.special=50, ElderTreant.idle=179, ElderTreant.special=50, Elysia.idle=186, Elysia.special=43, FrogKing.idle=179, FrogKing.special=50, Garon.idle=179, Garon.special=50, Lunaris.idle=186, Lunaris.special=43, MountainTurtle.idle=179, MountainTurtle.special=50, Silphina.idle=179, Silphina.special=50}
+AP END p03_summon08 turns=8 taken=0 maxHit=0 dodges=0 trapped=0 events={}
+[GAME] @@ 던전의 23층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 이 층은 유난히 넓은 것 같다.
+AP START p03_summon09 화면층=23 level=HallsLevel feel=LARGE view=8/8 lvl=8 HT=55 +1
+[GAME] @@ 배지 해금: 베테랑 몬스터 사냥꾼 (한 판에 적 100마리 처치)
+AP   t1 boss=- enemies=0 taken=0 max=0
+AP SUMMON p03_summon09 n=3 samples=267 runWhileStill={} seen={Barkan.idle=191, Barkan.special=54, Freya.idle=191, Freya.special=54, Kael.idle=191, Kael.special=54}
+AP END p03_summon09 turns=8 taken=0 maxHit=0 dodges=0 trapped=0 events={}
+AP DONE
