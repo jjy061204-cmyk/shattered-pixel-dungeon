@@ -1,0 +1,60 @@
+Note: /home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/SPD-classes/src/main/java/com/watabou/noosa/TextInput.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+Note: /home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/desktop/src/main/java/com/shatteredpixel/shatteredpixeldungeon/AutoPlay.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+[Controllers] added manager for application, 1 managers active
+[GAME] @@ 던전의 25층으로 올라왔다.
+[GAME] @@ 던전의 23층으로 돌아왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 초보 탐험가 (6레벨 도달)
+AP START p03_overlap 화면층=23 level=HallsLevel feel=NONE view=8/8 lvl=6 HT=45 +1
+AP SEAL equipped=false another=false cls=TAMER quick=-9
+AP   t1 boss=- enemies=0 taken=0 max=0
+AP FRONT 전 37
+AP FRONT 뒤 1 w=37
+AP TICKEX java.lang.NullPointerException: Cannot invoke "com.shatteredpixel.shatteredpixeldungeon.items.summoner.ContractSeal.execute(com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero, String)" because "a" is null
+java.lang.NullPointerException: Cannot invoke "com.shatteredpixel.shatteredpixeldungeon.items.summoner.ContractSeal.execute(com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero, String)" because "a" is null
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.overlapStep(AutoPlay.java:251)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.step(AutoPlay.java:329)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.tick(AutoPlay.java:155)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:99)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.main(AutoPlay.java:71)
+AP FRONT 지시 뒤 1,0
+AP TICKEX java.lang.NullPointerException: Cannot invoke "com.shatteredpixel.shatteredpixeldungeon.items.summoner.ContractSeal.doUnequip(com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero, boolean, boolean)" because "a" is null
+java.lang.NullPointerException: Cannot invoke "com.shatteredpixel.shatteredpixeldungeon.items.summoner.ContractSeal.doUnequip(com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero, boolean, boolean)" because "a" is null
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.overlapStep(AutoPlay.java:255)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.step(AutoPlay.java:329)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.tick(AutoPlay.java:155)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:99)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.main(AutoPlay.java:71)
+AP TICKEX java.lang.NullPointerException: Cannot invoke "com.shatteredpixel.shatteredpixeldungeon.items.summoner.ContractSeal.execute(com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero, String)" because "a" is null
+java.lang.NullPointerException: Cannot invoke "com.shatteredpixel.shatteredpixeldungeon.items.summoner.ContractSeal.execute(com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero, String)" because "a" is null
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.overlapStep(AutoPlay.java:256)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.step(AutoPlay.java:329)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.tick(AutoPlay.java:155)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:99)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.main(AutoPlay.java:71)
+AP END p03_overlap turns=16 taken=0 maxHit=0 dodges=0 trapped=0 events={}
+AP DONE
