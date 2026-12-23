@@ -34,6 +34,7 @@ import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.EarthGuardianSprite;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.GhostSprite;
+import com.shatteredpixel.shatteredpixeldungeon.sprites.RoseSpiritSprite;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.RatSprite;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.WardSprite;
 import com.shatteredpixel.shatteredpixeldungeon.ui.TitleBackground;
@@ -204,7 +205,7 @@ public class SurfaceScene extends PixelScene {
 		}
 		
 		if (roseLevel >= 3 && roseLevel >= earthLevel && roseLevel >= wardLevel){
-			allySprite = new GhostSprite();
+			allySprite = rose != null && rose.restored() ? new RoseSpiritSprite() : new GhostSprite();
 			if (dayTime) allySprite.alpha(0.4f);
 		} else if (earthLevel >= 3 && earthLevel >= wardLevel){
 			allySprite = new EarthGuardianSprite();

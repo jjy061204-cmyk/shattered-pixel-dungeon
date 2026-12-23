@@ -64,6 +64,7 @@ import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.GhostSprite;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
+import com.shatteredpixel.shatteredpixeldungeon.sprites.RoseSpiritSprite;
 import com.shatteredpixel.shatteredpixeldungeon.ui.BossHealthBar;
 import com.shatteredpixel.shatteredpixeldungeon.ui.ItemButton;
 import com.shatteredpixel.shatteredpixeldungeon.ui.RenderedTextBlock;
@@ -350,7 +351,20 @@ public class DriedRose extends Artifact {
 			ghost.HP = Math.min(ghost.HP+8, ghost.HT);
 		}
 
-		return super.upgrade();
+		super.upgrade();
+
+		//모드: 완전해진 장미 — 이미 불러낸 유령이 그 자리에서 모험가 시절의 모습을 되찾음
+		if (restored()){
+			if (ghost == null && ghostID != 0) findGhost();
+			if (ghost != null) ghost.restoreForm();
+		}
+
+		return this;
+	}
+
+	//모드: +10이 된 장미의 유령은 모험가 시절의 모습 (능력치는 그대로)
+	public boolean restored(){
+		return level() >= levelCap;
 	}
 	
 	public Weapon ghostWeapon(){
@@ -563,6 +577,41 @@ public class DriedRose extends Artifact {
 			this.rose = rose;
 			updateRose();
 			HP = HT;
+		}
+
+		//모드: 장미가 완전하면 모험가 시절의 모습. 도감·불러오기에서는 rose가 아직 비어 있을 수 있어 영웅의 장미를 봄 (rose에 넣지는 않음)
+		private boolean restored(){
+			DriedRose r = rose;
+			if (r == null && Dungeon.hero != null) r = Dungeon.hero.belongings.getItem(DriedRose.class);
+			return r != null && r.restored();
+		}
+
+		@Override
+		public CharSprite sprite() {
+			return restored() ? new RoseSpiritSprite() : super.sprite();
+		}
+
+		@Override
+		public String name() {
+			return restored() ? Messages.get(this, "name_restored") : super.name();
+		}
+
+		@Override
+		public String description() {
+			return restored() ? Messages.get(this, "desc_restored") : super.description();
+		}
+
+		private void restoreForm(){
+			if (sprite == null || sprite.parent == null || sprite instanceof RoseSpiritSprite || !isAlive()
+					|| !(ShatteredPixelDungeon.scene() instanceof GameScene)) return;
+			sprite.killAndErase();
+			GameScene.addSprite( this );
+			if (Dungeon.level.heroFOV[pos]) {
+				CellEmitter.get(pos).start(ShaftParticle.FACTORY, 0.3f, 4);
+				CellEmitter.get(pos).start(Speck.factory(Speck.LIGHT), 0.2f, 5);
+				Sample.INSTANCE.play( Assets.Sounds.GHOST );
+			}
+			yell( Messages.get(this, "restored") );
 		}
 
 		@Override
