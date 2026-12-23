@@ -17,7 +17,7 @@ def scene(t):
     for k in range(3):
         x = k * 48
         C.alpha_composite(warrior if k == 0 else hunt, (x + 3, 14)); g = gs.crop(((t // 1 % 2) * 14, 0, (t // 1 % 2) * 14 + 14, 15)); C = add(C, g, x + 27, 14)
-        idle = [0, 1, 2, 3] * 3 + [4, 5, 4, 5]; run = [6, 7, 8, 9, 10, 11]; at = [0, 0, 12, 13, 14, 0]
+        idle = [0] * 12 + [1] * 4; run = [2, 3, 4, 5, 6, 7]; at = [0, 0, 8, 9, 10, 0]
         C = add(C, F[idle[t % 16]], x + 10, 44); C = add(C, F[run[t % 6] if k < 2 else at[t % 6]], x + 10, 76)
     return C.resize((C.width * 6, C.height * 6), 0).convert('RGB')
 if __name__ == '__main__':

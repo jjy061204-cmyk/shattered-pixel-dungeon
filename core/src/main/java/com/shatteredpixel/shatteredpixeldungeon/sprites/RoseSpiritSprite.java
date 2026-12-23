@@ -26,10 +26,10 @@ import com.watabou.noosa.TextureFilm;
 import com.watabou.utils.PointF;
 
 //모드: 메마른 장미가 +10이 되면 슬픈 유령이 되찾는 모험가 시절의 모습 (tools/art-src/rose_spirit/spirit.py)
-//  원작 사냥꾼 도트에 자연스러운 장발을 얹고 유령의 흰빛을 씌운 1배 도트. 빛 섞기·사라지는 빛은 GhostSprite 그대로
+//  원작 사냥꾼 도트(1배)에 포니테일. 색은 달빛으로 바랜 원래 빛깔이고, 빛 섞기·사라지는 빛은 GhostSprite 그대로라 바닥이 비침
 public class RoseSpiritSprite extends GhostSprite {
 
-	//칸 28x17 안에서 몸은 가운데 12x14 (양옆은 긴 머리가 날리는 자리)
+	//칸 28x17 안에서 몸은 가운데 12x14 (왼쪽은 묶은 머리 자리)
 	private static final int BODY_W = 12, BODY_H = 14, BODY_TOP = 2;
 
 	public RoseSpiritSprite() {
@@ -39,22 +39,20 @@ public class RoseSpiritSprite extends GhostSprite {
 
 		TextureFilm frames = new TextureFilm( texture, 28, 17 );
 
-		//머리카락 끝이 살랑이다가, 원작 사냥꾼처럼 가끔 뒤를 돌아봄
-		idle = new Animation( 4, true );
-		idle.frames( frames,
-				0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3,
-				4, 5, 4, 5, 4, 5 );
+		//칸 차례·대기 동작은 원작 영웅과 같음 (가끔 뒤를 돌아봄, 머리카락은 흔들리지 않음)
+		idle = new Animation( 1, true );
+		idle.frames( frames, 0, 0, 0, 1, 0, 0, 1, 1 );
 
 		run = new Animation( 15, true );
-		run.frames( frames, 6, 7, 8, 9, 10, 11 );
+		run.frames( frames, 2, 3, 4, 5, 6, 7 );
 
 		attack = new Animation( 15, false );
-		attack.frames( frames, 12, 13, 14, 0 );
+		attack.frames( frames, 8, 9, 10, 0 );
 
 		zap = attack.clone();
 
 		die = new Animation( 8, false );
-		die.frames( frames, 0, 15, 16, 17, 18, 19 );
+		die.frames( frames, 0, 11, 12, 13, 14, 15 );
 
 		play( idle );
 	}
