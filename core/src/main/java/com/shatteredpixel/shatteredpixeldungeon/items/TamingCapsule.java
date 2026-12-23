@@ -421,6 +421,7 @@ public class TamingCapsule extends Item {
 		if (m.sprite != null) m.sprite.killAndErase();
 		for (Buff b : keep) m.add( b );
 		m.state = m.WANDERING;
+		if (TamerPartner.bond( m ) != null) TamerPartner.bond( m ).leaveFloor();
 		if (!stored.contains( m )) stored.add( 0, m );
 		updateQuickslot();
 	}

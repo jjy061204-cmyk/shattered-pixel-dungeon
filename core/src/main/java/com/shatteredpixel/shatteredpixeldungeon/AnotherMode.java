@@ -198,6 +198,8 @@ public class AnotherMode {
 			hero.belongings.weapon = tome;
 			Dungeon.quickslot.setSlot( 0, tome );
 			Dungeon.quickslot.setSlot( 1, scroll );
+			//소환수에게 지시하는 전용 유물
+			com.shatteredpixel.shatteredpixeldungeon.items.summoner.ContractSeal.grant( hero );
 		}
 	}
 
@@ -225,6 +227,11 @@ public class AnotherMode {
 	//저장을 불러온 뒤 (Dungeon.loadGame): 예전 판 소환사 — 테이밍 캡슐·소환수 책 아이템 속 소환수를 『이차원 소환서』로 옮기고 도구가방을 치움
 	public static void onLoad( Hero hero ){
 		if (!isSummoner( hero )) return;
+		//12-24: 두 번째 전직을 없앰 → 군세의 소환사로, 지시는 계약의 인장으로
+		dropPactSummoner( hero );
+		com.shatteredpixel.shatteredpixeldungeon.items.summoner.ContractSeal.grant( hero );
+		//가방을 잃은 동안에는 소환서를 못 찾아 새로 만들게 되므로 옮기기를 미룸
+		if (hero.belongings.lostInventory()) return;
 		//12-22 아침: 예전 유물 『이차원 소환서』(ContractRing) → 무기 SummonTome
 		migrateTome( hero );
 		//소환수 체력 공식이 바뀌면 불러올 때 바로 맞춤
@@ -258,6 +265,23 @@ public class AnotherMode {
 			Dungeon.quickslot.clearItem( c );
 		}
 		if (slot >= 0) Dungeon.quickslot.setSlot( slot, ring );
+	}
+
+	//예전 저장의 '계약의 소환사'(COMMANDER) → '군세의 소환사'(PACKMASTER). 전직 특성에 쓴 점수는 돌려받아 새 특성에 다시 씀
+	private static void dropPactSummoner( Hero hero ){
+		if (hero.subClass != com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroSubClass.COMMANDER) return;
+		hero.subClass = com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroSubClass.PACKMASTER;
+		com.shatteredpixel.shatteredpixeldungeon.actors.buffs.CommandOrders co = com.shatteredpixel.shatteredpixeldungeon.actors.buffs.CommandOrders.get( hero );
+		if (co != null) co.detach();
+		com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent[][] swap = {
+				{ com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent.SIGNATURE_DRILL, com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent.LARGER_PACK },
+				{ com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent.QUICK_COMMAND, com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent.PACK_HUNT },
+				{ com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent.STEADY_GUARD, com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent.PACK_MORALE } };
+		for (java.util.LinkedHashMap<com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent, Integer> tier : hero.talents){
+			for (com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent[] s : swap){
+				if (tier.remove( s[0] ) != null && !tier.containsKey( s[1] )) tier.put( s[1], 0 );
+			}
+		}
 	}
 
 	private static void migrateTome( Hero hero ){

@@ -1203,11 +1203,13 @@ public class ItemSpriteSheet {
 	public static final int SUMMON_VAULT      =                     xy(4, 53);  //소환사의 보관함 (예전)
 	public static final int SUMMON_TOME       =                     xy(6, 53);  //『이차원 소환서』
 	public static final int TIME_CRYSTAL      =                     xy(7, 53);  //시공의 결정 1~4성 (7~10칸)
+	public static final int CONTRACT_SEAL     =                     xy(11, 53); //계약의 인장
 	static{
 		assignItemRect( SUMMON_SCROLL, 15, 14 );
 		assignItemRect( CONTRACT_RING, 8, 10 );
 		assignItemRect( SUMMON_VAULT, 14, 13 );
 		assignItemRect( SUMMON_TOME, 15, 15 );
+		assignItemRect( CONTRACT_SEAL, 14, 16 );
 		for (int k = 0; k < 4; k++) assignItemRect( TIME_CRYSTAL + k, 12, 14 );
 	}
 	static{

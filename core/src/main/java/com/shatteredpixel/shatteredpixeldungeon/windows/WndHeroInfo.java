@@ -240,6 +240,7 @@ public class WndHeroInfo extends WndTabbed {
 								new ItemSprite(ItemSpriteSheet.SCROLL_ISAZ),
 								new ItemSprite(ItemSpriteSheet.TIME_CRYSTAL + 2),
 								Icons.TALENT.get(),
+								new ItemSprite(ItemSpriteSheet.CONTRACT_SEAL),
 								new ItemSprite(ItemSpriteSheet.GLOVES)};
 						break;
 					}

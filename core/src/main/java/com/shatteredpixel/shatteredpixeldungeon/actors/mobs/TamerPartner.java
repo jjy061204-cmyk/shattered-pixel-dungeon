@@ -787,7 +787,8 @@ public class TamerPartner {
 
 	// ───────────────────────── 지휘관의 지시 ─────────────────────────
 
-	public static final int ORDER_NONE = 0, ORDER_HOLD = 1, ORDER_GUARD = 2;
+	public static final int ORDER_NONE = 0, ORDER_HOLD = 1, ORDER_GUARD = 2,
+			ORDER_POST = 3;   //계약의 인장: 말린 장미처럼 그 자리로 먼저 간 뒤 지킴
 
 	// ───────────────────────── 진화 ─────────────────────────
 
@@ -1383,6 +1384,35 @@ public class TamerPartner {
 		int lastStandDepth = -1;
 		//지휘관의 지시: 이동(그 자리 지키기)·방어(테이머 곁)·공격 대상
 		public int order = ORDER_NONE, orderPos = -1, focusId = -1;
+		//계약의 인장: 자리로 가는 중(적을 무시함) / 길이 막혀 못 움직인 횟수
+		public boolean postMoving;
+		public int postStuck;
+
+		public void clearOrder(){
+			order = ORDER_NONE; orderPos = -1; focusId = -1;
+			postMoving = false; postStuck = 0;
+		}
+		//층을 옮기거나 소환서·캡슐로 돌아갈 때: 옛 자리·적을 가리키는 지시만 풂 (테이머 곁 지키기는 이어짐)
+		public void leaveFloor(){
+			if (order == ORDER_GUARD) focusId = -1;
+			else clearOrder();
+		}
+		public void followOrder(){
+			clearOrder();
+			Mob m = (Mob) target;
+			m.aggro( null );
+			m.state = m.WANDERING;
+		}
+		public void postOrder( int cell ){
+			followOrder();
+			order = ORDER_POST; orderPos = cell;
+			postMoving = true;
+		}
+		public void attackOrder( Char ch ){
+			clearOrder();
+			focusId = ch.id();
+			((Mob) target).aggro( ch );
+		}
 		//역습의 극의: 공격을 피하면 다음 공격이 강해짐
 		boolean counter;
 
@@ -1678,7 +1708,9 @@ public class TamerPartner {
 					target.HP = Math.min( target.HT, target.HP + 1 + target.HT / 50 );
 				}
 				//지시를 따름: 이동·방어 지시 중에는 쫓아가지 않음, 공격 지시 대상은 끝까지 노림
-				if (order != ORDER_NONE && m.state == m.HUNTING) m.state = m.WANDERING;
+				//(인장으로 보낸 자리가 소환사 눈에 안 보이면 거기서는 알아서 싸움)
+				if (order != ORDER_NONE && m.state == m.HUNTING
+						&& !(order == ORDER_POST && !postMoving && !Dungeon.level.heroFOV[orderPos])) m.state = m.WANDERING;
 				if (focusId >= 0){
 					Actor fa = Actor.findById( focusId );
 					if (fa instanceof Char && ((Char) fa).isAlive() && ((Char) fa).alignment == Char.Alignment.ENEMY){
@@ -2318,6 +2350,7 @@ public class TamerPartner {
 			bundle.put( LAST_STAND, lastStandDepth );
 			bundle.put( ORDER, order );
 			bundle.put( ORDER_POS, orderPos );
+			bundle.put( "post_moving", postMoving );
 			bundle.put( FOCUS, focusId );
 			bundle.put( ACTIVE_CD, activeCd );
 			bundle.put( "stars", stars );
@@ -2356,6 +2389,7 @@ public class TamerPartner {
 			stars = bundle.contains( "stars" ) ? bundle.getInt( "stars" ) : 0;
 			order = bundle.getInt( ORDER );
 			orderPos = bundle.contains( ORDER_POS ) ? bundle.getInt( ORDER_POS ) : -1;
+			postMoving = bundle.getBoolean( "post_moving" );
 			focusId = bundle.contains( FOCUS ) ? bundle.getInt( FOCUS ) : -1;
 			activeCd = bundle.getInt( ACTIVE_CD );
 		}

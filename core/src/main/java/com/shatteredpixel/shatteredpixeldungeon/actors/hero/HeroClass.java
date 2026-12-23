@@ -461,6 +461,10 @@ public enum HeroClass {
 	}
 
 	public HeroSubClass[] subClasses() {
+		//모드: 소환사(어나더 테이머)는 군세의 소환사 하나뿐 (지휘는 전용 유물 '계약의 인장'으로)
+		if (this == TAMER && com.shatteredpixel.shatteredpixeldungeon.AnotherMode.drawAnother( this )){
+			return new HeroSubClass[]{ HeroSubClass.PACKMASTER };
+		}
 		return subClasses;
 	}
 

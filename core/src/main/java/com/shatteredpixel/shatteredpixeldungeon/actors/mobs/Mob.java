@@ -134,7 +134,33 @@ public abstract class Mob extends Char {
 		public boolean act( boolean enemyInFOV, boolean justAlerted ) {
 			//모드: 지휘관의 이동·방어 지시 (그 자리·테이머 곁을 지키며, 닿는 적만 침)
 			TamerPartner.Bond ob = buff( TamerPartner.Bond.class );
-			if (ob != null && ob.order != TamerPartner.ORDER_NONE){
+			if (ob != null && ob.order == TamerPartner.ORDER_POST){
+				boolean foe = enemyInFOV && enemy != null && enemy.alignment == Alignment.ENEMY;
+				if (pos == ob.orderPos) ob.postMoving = false;
+				//자리에 닿기 전에는 적을 무시하고 감 (물러나게 할 수 있음)
+				if (foe && !ob.postMoving && canAttack( enemy )){
+					enemySeen = true;
+					target = enemy.pos;
+					return doAttack( enemy );
+				}
+				if (!(foe && !ob.postMoving && !Dungeon.level.heroFOV[ob.orderPos])){
+					enemySeen = false;
+					int oldPos = pos;
+					target = ob.orderPos;
+					if (pos != ob.orderPos && getCloser( ob.orderPos )){
+						ob.postStuck = 0;
+						spend( 1 / speed() );
+						return moveSprite( oldPos, pos );
+					}
+					//길이 막혀 세 번 못 움직이면 지금 자리를 지킴
+					if (ob.postMoving && ++ob.postStuck >= 3){
+						ob.orderPos = pos;
+						ob.postMoving = false;
+					}
+					spend( TICK );
+					return true;
+				}
+			} else if (ob != null && ob.order != TamerPartner.ORDER_NONE){
 				if (enemyInFOV && enemy != null && enemy.alignment == Alignment.ENEMY && canAttack( enemy )){
 					enemySeen = true;
 					target = enemy.pos;
@@ -1834,6 +1860,8 @@ public abstract class Mob extends Char {
 				if (mob instanceof DirectableAlly) {
 					((DirectableAlly) mob).clearDefensingPos();
 				}
+				//모드: 옛 층의 자리·적을 가리키는 지시는 층을 옮기면 풀림
+				if (mob.buff( TamerPartner.Bond.class ) != null) mob.buff( TamerPartner.Bond.class ).leaveFloor();
 				level.mobs.remove( mob );
 				heldAllies.add(mob);
 				

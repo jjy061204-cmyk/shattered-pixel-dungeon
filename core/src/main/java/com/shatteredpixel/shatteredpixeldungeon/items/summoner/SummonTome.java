@@ -222,9 +222,6 @@ public class SummonTome extends MeleeWeapon {
 			}
 		}
 		skillCd = SKILL_CD;
-		//계약의 소환사: 차원 결속이 지휘력 1을 되돌려 줌
-		com.shatteredpixel.shatteredpixeldungeon.actors.buffs.CommandOrders co = com.shatteredpixel.shatteredpixeldungeon.actors.buffs.CommandOrders.get( hero );
-		if (co != null) co.regain( 1f );
 		GLog.p( Messages.get( this, "skill_used" ) );
 		Sample.INSTANCE.play( Assets.Sounds.CHARMS, 1f, 1.2f );
 		hero.sprite.operate( hero.pos );
