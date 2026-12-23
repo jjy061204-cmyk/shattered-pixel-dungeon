@@ -26,10 +26,10 @@ import com.watabou.noosa.TextureFilm;
 import com.watabou.utils.PointF;
 
 //모드: 메마른 장미가 +10이 되면 슬픈 유령이 되찾는 모험가 시절의 모습 (tools/art-src/rose_spirit/spirit.py)
-//  원작 사냥꾼 도트(1배)에 포니테일. 색은 달빛으로 바랜 원래 빛깔이고, 빛 섞기·사라지는 빛은 GhostSprite 그대로라 바닥이 비침
+//  원작 사냥꾼 도트(1배)에 어깨 앞으로 떨어지는 장발을 얹고 유령의 흰빛을 씌움. 빛 섞기·사라지는 빛은 GhostSprite 그대로
 public class RoseSpiritSprite extends GhostSprite {
 
-	//칸 28x17 안에서 몸은 가운데 12x14 (왼쪽은 묶은 머리 자리)
+	//칸 28x17 안에서 몸은 가운데 12x14 (양옆은 여백)
 	private static final int BODY_W = 12, BODY_H = 14, BODY_TOP = 2;
 
 	public RoseSpiritSprite() {
