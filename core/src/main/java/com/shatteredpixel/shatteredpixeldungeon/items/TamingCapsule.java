@@ -341,7 +341,12 @@ public class TamingCapsule extends Item {
 	}
 
 	public boolean canSummon( Mob m ){
-		return m.HP >= m.HT * summonThreshold();
+		return m.HP >= m.HT * restThreshold();
+	}
+
+	//다시 꺼낼 수 있는 체력 비율 (소환서는 더 낮음)
+	protected float restThreshold(){
+		return summonThreshold();
 	}
 
 	//동료를 꺼냄 (꺼내 둘 수 있는 수가 차 있으면 먼저 나온 동료를 캡슐로 들여보내고 바꿈). 1턴
@@ -349,7 +354,7 @@ public class TamingCapsule extends Item {
 		Hero hero = Dungeon.hero;
 		if (!stored.contains( m )) return;
 		if (!canSummon( m )){
-			GLog.w( Messages.get( this, "too_tired", m.name() ) );
+			GLog.w( Messages.get( this, "too_tired", m.name(), Math.round( restThreshold() * 100 ) ) );
 			return;
 		}
 		ArrayList<Integer> cells = new ArrayList<>();

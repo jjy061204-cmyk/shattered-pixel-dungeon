@@ -3295,7 +3295,8 @@ public class TamerPartner {
 			}
 			//캡슐 안의 동료는 쉬면서 체력을 되찾음
 			TamingCapsule cap = TamingCapsule.get();
-			if (cap != null) cap.restTick();
+			//(소환사는 SummonVault.VaultRest가 돌림 — 두 번 돌지 않게)
+			if (cap != null && !(cap instanceof com.shatteredpixel.shatteredpixeldungeon.items.summoner.SummonVault)) cap.restTick();
 			spend( TICK );
 			return true;
 		}

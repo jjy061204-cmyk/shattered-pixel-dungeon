@@ -9,6 +9,7 @@
 package com.shatteredpixel.shatteredpixeldungeon.items.summoner;
 
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.TamerPartner;
@@ -90,8 +91,23 @@ public class SummonVault extends TamingCapsule {
 
 	//소환수는 소환서 안에서 빨리 회복함 (테이머의 캡슐보다 2.5배, 체력 35%면 다시 부를 수 있음 — 특성으로 더 낮아짐)
 	@Override
-	public boolean canSummon( com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob m ){
-		return m.HP >= m.HT * (summonThreshold() - 0.15f);
+	protected float restThreshold(){
+		return summonThreshold() - 0.15f;
+	}
+
+	//매 턴 소환서 속 휴식(체력·고유기 대기)과 소환서 전용기·궁극기 대기를 돌리는 버프
+	//(테이머는 '쓰러진 기운' Remnants가 돌리지만 소환사는 그 버프가 없음 — 12-24까지 회복이 아예 멈춰 있던 버그)
+	public static class VaultRest extends Buff {
+		{
+			revivePersists = true;
+		}
+		@Override
+		public boolean act(){
+			TamingCapsule cap = TamingCapsule.get();
+			if (cap instanceof SummonVault) cap.restTick();
+			spend( TICK );
+			return true;
+		}
 	}
 
 	@Override

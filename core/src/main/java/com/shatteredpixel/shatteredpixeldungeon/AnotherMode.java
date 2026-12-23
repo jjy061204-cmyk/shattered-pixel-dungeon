@@ -200,6 +200,7 @@ public class AnotherMode {
 			Dungeon.quickslot.setSlot( 1, scroll );
 			//소환수에게 지시하는 전용 유물
 			com.shatteredpixel.shatteredpixeldungeon.items.summoner.ContractSeal.grant( hero );
+			Buff.affect( hero, com.shatteredpixel.shatteredpixeldungeon.items.summoner.SummonVault.VaultRest.class );
 		}
 	}
 
@@ -230,6 +231,8 @@ public class AnotherMode {
 		//12-24: 두 번째 전직을 없앰 → 군세의 소환사로, 지시는 계약의 인장으로
 		dropPactSummoner( hero );
 		com.shatteredpixel.shatteredpixeldungeon.items.summoner.ContractSeal.grant( hero );
+		//소환서 속 휴식 (예전 저장에는 없음)
+		Buff.affect( hero, com.shatteredpixel.shatteredpixeldungeon.items.summoner.SummonVault.VaultRest.class );
 		//가방을 잃은 동안에는 소환서를 못 찾아 새로 만들게 되므로 옮기기를 미룸
 		if (hero.belongings.lostInventory()) return;
 		//12-22 아침: 예전 유물 『이차원 소환서』(ContractRing) → 무기 SummonTome
