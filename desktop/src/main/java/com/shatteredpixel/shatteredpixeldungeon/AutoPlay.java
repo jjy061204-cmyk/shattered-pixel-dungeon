@@ -29,7 +29,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		Sc( String n, int p, Routes.Caves c, boolean s, String k ){ name=n; this.p=p; this.c=c; strong=s; kind=k; } }
 	static ArrayList<Sc> list = new ArrayList<>();
 	int idx = -1, turns, shots, stuck, noBoss, lastHP = -1, taken, maxHit, trapped, dodges, tenguSeen;
-	boolean seenBoss, god, leaving, endShot; long lastReal = System.currentTimeMillis(), scStart, endAt;
+	boolean seenBoss, god, leaving, endShot; long lastReal = System.currentTimeMillis(), waitUntil, endAt; int endStage;
 	HashMap<String, Integer> shotOf = new HashMap<>();
 	HashMap<Object, String> giftState = new HashMap<>();
 	TreeMap<String, Integer> events = new TreeMap<>();
@@ -112,8 +112,17 @@ public class AutoPlay extends ShatteredPixelDungeon {
 			if (Game.scene() instanceof GameScene) next(); else { finishAll(); }
 			return;
 		}
-		if (endAt > 0 && System.currentTimeMillis() > endAt){ shot( "ending", 2 ); log( "ending scene " + Game.scene().getClass().getSimpleName() ); endAt = 0; finishAll(); return; }
-		if (endAt > 0) return;
+		if (endAt > 0){
+			if (System.currentTimeMillis() < endAt) return;
+			shot( "ending", 9 ); log( "ending stage " + endStage + " scene " + Game.scene().getClass().getSimpleName() );
+			endAt = System.currentTimeMillis() + 2500; endStage++;
+			if (endStage == 1){
+				boolean keep = true; closeAll();
+				for (Method m : InvertedDungeon.class.getDeclaredMethods()) if (m.getName().equals( "ending" )){ m.setAccessible( true ); m.invoke( null, true ); }
+			} else if (endStage == 2){ closeAll(); endAt += 5000; }
+			else finishAll();
+			return;
+		}
 		if (Game.scene() instanceof InterlevelScene){
 			Field f = InterlevelScene.class.getDeclaredField( "btnContinue" ); f.setAccessible( true );
 			Object b = f.get( Game.scene() );
@@ -133,6 +142,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 			return;
 		}
 		Game.timeScale = 4f;
+		if (System.currentTimeMillis() < waitUntil) return;
 		if (h.sprite == null || Actor.processing() && !h.ready) return;
 		if (!h.ready || h.curAction != null) return;
 		step( h );
@@ -163,6 +173,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 	}
 
 	void arrive(){
+		waitUntil = System.currentTimeMillis() + 2500;
 		Sc s = list.get( idx ); Hero h = Dungeon.hero;
 		while (h.lvl < s.p + 3) h.earnExp( h.maxExp(), AutoPlay.class );
 		h.STR = 20;
@@ -192,6 +203,11 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		if (s.kind.equals( "end" )) for (Mob m : Dungeon.level.mobs.toArray( new Mob[0] )) if (m.alignment == Char.Alignment.ENEMY) m.destroy();
 	}
 
+	void closeAll() throws Exception {
+		Field f = Group.class.getDeclaredField( "members" ); f.setAccessible( true );
+		for (Object g : new ArrayList<Object>( (ArrayList) f.get( Game.scene() ) )) if (g instanceof Window) ((Window) g).hide();
+	}
+
 	void closeWindows() throws Exception {
 		Field f = Group.class.getDeclaredField( "members" ); f.setAccessible( true );
 		for (Object g : new ArrayList<Object>( (ArrayList) f.get( Game.scene() ) )) if (g instanceof Window){ shot( "window", 2 ); ((Window) g).hide(); }
@@ -217,6 +233,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		if (h.HT != GOD){ h.HT = GOD; h.HP = Math.min( GOD, Math.max( h.HP, 1 ) ); if (lastHP < 0) lastHP = h.HP; }
 		if (lastHP > 0 && h.HP < lastHP){ taken += lastHP - h.HP; maxHit = Math.max( maxHit, lastHP - h.HP ); }
 		h.HP = GOD; lastHP = GOD;
+		if (h.buff( Charm.class ) != null) h.buff( Charm.class ).detach();
 		Buff hun = h.buff( Hunger.class ); if (hun != null) ((Hunger) hun).satisfy( 100 );
 		closeWindows();
 		Mob boss = null; StringBuilder st = new StringBuilder();
@@ -236,13 +253,12 @@ public class AutoPlay extends ShatteredPixelDungeon {
 
 		if (s.kind.equals( "look" )){ if (turns > 3) next(); else h.rest( false ); if (turns <= 3) h.next(); return; }
 		if (s.kind.equals( "end" )){
-			if (l.adjacent( h.pos, l.exit() ) && !endShot){
-				endShot = true;
-				for (Method m : InvertedDungeon.class.getDeclaredMethods()) if (m.getName().equals( "ending" )){ m.setAccessible( true ); m.invoke( null, true ); }
-				endAt = System.currentTimeMillis() + 9000; return;
+			if (!l.adjacent( h.pos, l.exit() )){
+				for (int n : PathFinder.NEIGHBOURS8) if (l.passable[l.exit() + n] && Actor.findChar( l.exit() + n ) == null){ h.pos = l.exit() + n; h.sprite.place( h.pos ); Dungeon.observe(); GameScene.updateFog(); break; }
+				h.rest( false ); h.next(); return;
 			}
-			if (turns > 200){ log( "ending not reached" ); next(); return; }
-			go( h, l.exit() ); return;
+			if (endStage == 0 && endAt == 0 && !endShot){ endShot = true; h.handle( l.exit() ); h.next(); endAt = System.currentTimeMillis() + 2500; }
+			return;
 		}
 		if (boss == null) noBoss++; else noBoss = 0;
 		boolean tengu = l instanceof PrisonBossLevel;
@@ -267,16 +283,26 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		else if (tengu && ((PrisonBossLevel) l).state() == PrisonBossLevel.State.START) goal = 10 + 27 * l.width();
 		else if (tengu && ((PrisonBossLevel) l).state() == PrisonBossLevel.State.FIGHT_PAUSE) goal = l.entrance();
 		else if (boss != null && !boss.isInvulnerable( Hero.class )) goal = boss.pos;
-		else if (l instanceof CavesBossLevel && !seenBoss) goal = 16 + 26 * l.width();
+		else if (l instanceof CityBossLevel && !seenBoss) goal = 7 + 33 * l.width();
+		else if (l instanceof CavesBossLevel && !seenBoss) goal = nearPylon( h, l );
 		else if (boss == null && !seenBoss && s.kind.equals( "boss" )) goal = l.width() / 2 + l.width() * (l.height() / 2);
 		else { Mob any = null; for (Mob m : l.mobs) if (m.alignment == Char.Alignment.ENEMY && !m.isInvulnerable( Hero.class ) && (any == null || l.distance( h.pos, m.pos ) < l.distance( h.pos, any.pos ))) any = m; goal = any == null ? h.pos : any.pos; }
 		go( h, goal );
+	}
+
+	int nearPylon( Hero h, Level l ) throws Exception {
+		Field f = CavesBossLevel.class.getDeclaredField( "pylonPositions" ); f.setAccessible( true );
+		int[] ps = (int[]) f.get( null ); int b = ps[0]; for (int c : ps) if (l.distance( c, h.pos ) < l.distance( b, h.pos )) b = c;
+		PathFinder.buildDistanceMap( h.pos, l.passable ); int best = h.pos, bd = 999;
+		for (int i = 0; i < l.length(); i++) if (PathFinder.distance[i] < Integer.MAX_VALUE && l.distance( i, b ) < bd){ bd = l.distance( i, b ); best = i; }
+		return best;
 	}
 
 	int px = -1, same = 0;
 	void go( Hero h, int cell ){
 		if (h.pos == px) same++; else same = 0; px = h.pos;
 		boolean ok = false;
+		if (Dungeon.level.getTransition( cell ) != null) cell = h.pos;
 		if (cell != h.pos){
 			if (same > 6 && Actor.findChar( cell ) == null || same > 25){ int t = h.pos + PathFinder.NEIGHBOURS8[ Random.Int( 8 ) ]; if (Dungeon.level.passable[t]) cell = t; }
 			ok = h.handle( cell );
