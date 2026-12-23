@@ -31,6 +31,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Roots;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Vertigo;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.TamerPartner;
+import com.shatteredpixel.shatteredpixeldungeon.effects.LegendFx;
 import com.shatteredpixel.shatteredpixeldungeon.effects.SummonFx;
 import com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfBlastWave;
 import com.shatteredpixel.shatteredpixeldungeon.mechanics.Ballistica;
@@ -138,9 +139,14 @@ public enum SummonSignature {
 		//돕는 전용타(회복·보호막)의 정밀 이펙트는 소환사에게 뜨고, 적에게는 평타 이펙트
 		boolean aid = SummonFx.fine( ordinal() ) && (basic == Basic.HEAL || basic == Basic.SHIELD);
 		if (big && aid && Dungeon.hero != null && Dungeon.hero.isAlive()) SummonFx.show( SummonFx.BIG, ordinal(), Dungeon.hero.pos, 1f, false, 0.1f );
-		SummonFx.show( big && !aid ? SummonFx.BIG : SummonFx.HIT, ordinal(), enemy.pos, big ? 1.5f : 1f, flip( m, enemy ), 0 );
+		//5성은 전용 시트 (휘두르기는 SummonSprite.attack에서 먼저 나옴)
+		int lg = LegendFx.index( this );
+		if (lg >= 0){
+			if (big) LegendFx.finish( lg, m.pos, enemy.pos );
+			else LegendFx.impact( lg, m.pos, enemy.pos, 1f, 0 );
+		} else SummonFx.show( big && !aid ? SummonFx.BIG : SummonFx.HIT, ordinal(), enemy.pos, big ? 1.5f : 1f, flip( m, enemy ), 0 );
 		if (!big) return damage;
-		if (!SummonFx.fine( ordinal() )) SummonFx.show( SummonFx.HIT, ordinal(), enemy.pos, 1f, !flip( m, enemy ), 0.12f );
+		if (lg < 0 && !SummonFx.fine( ordinal() )) SummonFx.show( SummonFx.HIT, ordinal(), enemy.pos, 1f, !flip( m, enemy ), 0.12f );
 		if (m.sprite != null && m.sprite.parent != null) m.sprite.showStatus( color, title() );
 		TamerPartner.Bond b = m.buff( TamerPartner.Bond.class );
 		switch (basic){
@@ -150,7 +156,8 @@ public enum SummonSignature {
 					Char ch = Actor.findChar( enemy.pos + n );
 					if (ch == null || ch == enemy || ch.alignment != Char.Alignment.ENEMY || !ch.isAlive()) continue;
 					TamerPartner.hit( ch, dmg, m );
-					SummonFx.show( SummonFx.HIT, ordinal(), ch.pos, 1f, flip( m, ch ), 0.06f );
+					if (lg >= 0) LegendFx.impact( lg, enemy.pos, ch.pos, 0.75f, 0.12f );
+					else SummonFx.show( SummonFx.HIT, ordinal(), ch.pos, 1f, flip( m, ch ), 0.06f );
 					if (buff != null) TamerPartner.debuff( ch, buff, dur, m );
 				}
 				if (buff != null) TamerPartner.debuff( enemy, buff, dur, m );
@@ -256,7 +263,9 @@ public enum SummonSignature {
 
 	//원거리 공격: 투사체 또는 혀·촉수
 	public void shoot( CharSprite from, int cell, com.watabou.utils.Callback callback ){
-		if (lash) SummonFx.lash( ordinal(), from, cell, callback );
+		int lg = LegendFx.index( this );
+		if (lg >= 0) LegendFx.bolt( lg, from.ch == null ? cell : from.ch.pos, from, cell, callback );
+		else if (lash) SummonFx.lash( ordinal(), from, cell, callback );
 		else SummonFx.bolt( ordinal(), from, cell, callback );
 	}
 
