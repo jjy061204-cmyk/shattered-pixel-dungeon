@@ -287,7 +287,7 @@ public class WndJournal extends WndTabbed {
 	public static class AlchemyTab extends Component {
 		
 		private RedButton[] pageButtons;
-		private static final int NUM_BUTTONS = 9;
+		private static final int NUM_BUTTONS = 10;
 		
 		private static final int[] sprites = {
 				ItemSpriteSheet.SEED_HOLDER,
@@ -298,7 +298,8 @@ public class WndJournal extends WndTabbed {
 				ItemSpriteSheet.BOMB_HOLDER,
 				ItemSpriteSheet.MISSILE_HOLDER,
 				ItemSpriteSheet.ELIXIR_HOLDER,
-				ItemSpriteSheet.SPELL_HOLDER
+				ItemSpriteSheet.SPELL_HOLDER,
+				ItemSpriteSheet.WEAPON_HOLDER   //모드: 합성
 		};
 		
 		public static int currentPageIdx   = 0;
@@ -362,7 +363,7 @@ public class WndJournal extends WndTabbed {
 					if (i == 4){
 						y += ITEM_HEIGHT;
 						x = 0;
-						buttonWidth = width()/4;
+						buttonWidth = width()/5;
 					}
 				}
 			}
@@ -376,7 +377,8 @@ public class WndJournal extends WndTabbed {
 		public void updateList() {
 
 			if (currentPageIdx != -1 && !Document.ALCHEMY_GUIDE.isPageFound(currentPageIdx)){
-				currentPageIdx = -1;
+				//모드: 아직 못 찾은 쪽이면 처음부터 알고 있는 합성 쪽을 보여 줌
+				currentPageIdx = Document.ALCHEMY_GUIDE.isPageFound(NUM_BUTTONS-1) ? NUM_BUTTONS-1 : -1;
 			}
 
 			for (int i = 0; i < NUM_BUTTONS; i++) {

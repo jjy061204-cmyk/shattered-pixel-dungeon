@@ -288,6 +288,8 @@ public enum Document {
 		ALCHEMY_GUIDE.pagesStates.put("Weapons",                debug ? READ : NOT_FOUND);
 		ALCHEMY_GUIDE.pagesStates.put("Brews_Elixirs",          debug ? READ : NOT_FOUND);
 		ALCHEMY_GUIDE.pagesStates.put("Spells",                 debug ? READ : NOT_FOUND);
+		//모드: 합성은 처음부터 알고 있음 (모든 쪽의 맨 끝, QuickRecipe.getRecipes 9번)
+		ALCHEMY_GUIDE.pagesStates.put("Synthesis",              READ);
 
 		INTROS.pagesStates.put("Dungeon",                       READ);
 		INTROS.pagesStates.put("Sewers",                        debug ? READ : NOT_FOUND);

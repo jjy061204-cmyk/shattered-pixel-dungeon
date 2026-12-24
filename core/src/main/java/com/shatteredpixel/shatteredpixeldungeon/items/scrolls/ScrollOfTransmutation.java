@@ -69,6 +69,8 @@ public class ScrollOfTransmutation extends InventoryScroll {
 
 	@Override
 	protected boolean usableOnItem(Item item) {
+		//모드: 연금술 솥에서 합성한 장비는 바꿀 수 없음
+		if (com.shatteredpixel.shatteredpixeldungeon.items.Synthesis.isMade(item)) return false;
 		//all melee weapons, except pickaxe when in a mining level
 		if (item instanceof MeleeWeapon){
 			//모드: 장미의 유령 전용 무기는 바꿀 수 없음

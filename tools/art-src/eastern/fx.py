@@ -1,0 +1,81 @@
+# 동양풍 무기·합성 장비의 타격 이펙트 (12-25) → effects/arms_fx.png 48칸 7장 x 19줄, 원작 도트와 같은 굵기 1배 (코드 effects/ArmsFX.java)
+#  평타마다 뜨지 않고 그 무기의 효과가 터졌을 때만 뜸(사용자 취향: 화려하고 난잡하지 않게). 그림을 돌리지 않고 0·45·90도를 따로 찍어 뒤집어 씀
+#  0~2 강철 참격(환도 발도·풍화륜·언월도 옆 베기) 3~5 호박빛 큰 참격(참마도) 6~8 귀신 참격(장도) 9~11 용의 참격(용살검·고룡대도) 12~14 부채 바람(철선)
+#  15 바람 고리(철선 능력) 16 회전 베기(언월도 능력) 17 룬 파동(룬 대검) 18 타격 별(죽도)      python3 fx.py [확인그림.png]
+import os, sys
+import numpy as np
+from PIL import Image
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, '..', 'thrower'))
+import arcane_fx as F
+A = F.A; hx = F.hx; N = 48; CNT = 7; ease, put, shard = F.ease, F.put, F.shard
+LAD = dict(steel=['6c7484', '8c96a6', 'aeb8c4', 'ccd4dc', 'e6ecf0', 'ffffff'], amber=['8a3c10', 'b85c18', 'dc8424', 'f0ac3c', 'fcd478', 'fff4d0'],
+           ghost=['3a1c70', '5a30a4', '7c4ad0', '9c6cec', 'c4a0ff', 'f0e4ff'], dragon=['701414', 'a01c18', 'd0341c', 'f06424', 'fcac40', 'fff0b8'],
+           wind=['4c8078', '68a094', '88bcac', 'a8d4c4', 'c8ecdc', 'f0fff8'], rune=['125c5c', '1a8482', '26aeac', '40e0d4', '90f4ea', 'e4fffa'])
+ALP = (.42, .52, .62, .72, .8, .88)
+def paint(v, lad, k=1.):
+    o = F.paint(np.clip(v, 0, 1), N, 1.); a = np.zeros_like(o); lv = np.zeros(o.shape[:2], int)
+    for i, c in enumerate(F.BLUE): lv[(o[..., :3] == c).all(-1) & (o[..., 3] > 0)] = i + 1
+    for i in range(1, 7): a[lv == i] = hx(LAD[lad][i - 1]) + (int(255 * ALP[i - 1] * k),)
+    return a
+def arc(v, u, w, cu, R, wd, a0, a1, b, tail=1.):
+    """(cu, 0)을 가운데로 한 반지름 R의 초승달: a0(꼬리) → a1(머리), 머리 쪽이 밝고 두꺼움"""
+    r = np.hypot(u - cu, w); a = np.degrees(np.arctan2(w, u - cu)); s = np.clip((a - a0) / max(1e-3, a1 - a0), 0, 1); th = wd * np.sin(np.pi * s ** .8) ** .75 + .25; q = (r - R + th * .5) / th      # 바깥 날은 또렷하고 안쪽은 옅은 초승달
+    return put(v, (s > 0) & (s < 1) & (np.abs(q) < 1), b * (.5 + .5 * s ** tail) * (.98 - .5 * np.clip(-q, 0, 1)))
+def slash(t, deg, lad, R, wd, sweep, bits=4):
+    u, w = F.field(N, deg); v = np.zeros_like(u); h = .35 + .65 * ease(t / .3, 1.6); f = 1 - max(0, t - .35) / .65; a1 = -sweep + 2 * sweep * h; a0 = -sweep + 1.7 * sweep * (max(0, t - .4) / .6) ** 1.3
+    v = arc(v, u, w, -R + 4, R, wd * f ** .7, a0, a1, .55 + .45 * f)
+    for i in range(bits):
+        if t < .2: break
+        a = np.radians(-sweep * .5 + sweep * 1.3 * i / max(1, bits - 1)); d = R + 1 + (3 + 5 * F.RA[i]) * ease(t); v = shard(v, u, w, -R + 4 + np.cos(a) * d, np.sin(a) * d, a + .9, 2.6 * f + .2, .9 * f + .2, .8 * f)
+    return u, w, v, f
+def steel(t, d): u, w, v, f = slash(t, d, 'steel', 16, 2.6, 68, 3); return paint(v, 'steel', .5 + .5 * f)
+def amber(t, d): u, w, v, f = slash(t, d, 'amber', 18, 4.2, 66, 4); return paint(v, 'amber', .5 + .5 * f)
+def dragon(t, d):
+    u, w, v, f = slash(t, d, 'dragon', 17, 3.8, 72, 5); v = arc(v, u, w, -18, 16, 1.5 * f + .1, -58 + 60 * t, -40 + 100 * ease(t / .4), .62 * f)
+    return paint(v, 'dragon', .5 + .5 * f)
+def ghost(t, d):
+    # 한 박자 늦게 따라오는 두 줄기 참격과 피어오르는 귀화
+    u, w, v, f = slash(t, d, 'ghost', 16, 2.6, 70, 0); g = max(0, t - .18) / .82
+    if g > 0: v = arc(v, u, w, -6, 15, 2.1 * (1 - g) ** .6 + .1, -62 + 80 * g ** 1.5, -30 + 92 * ease(g / .4), .7 * (1 - g) ** .5)
+    for i in range(4):
+        x = (i - 1.5) * 6 + 2 * np.sin(t * 5 + i); y = 6 - 13 * ease(t, 1.4) - 3 * F.RA[i]; X, Y = F.field(N, 0); z = max(0, 1 - t) ** .7
+        if t > .1: v = shard(v, -Y, X, -y, x, 0, 3.4 * z + .2, 1.3 * z + .2, .62 * z + .2)
+    return paint(v, 'ghost', .45 + .55 * f)
+def wind(t, d):
+    u, w = F.field(N, d); v = np.zeros_like(u); f = 1 - t
+    for i, (dl, R) in enumerate(((0, 13), (.14, 14), (.28, 15))):
+        g = min(1, max(0, t - dl) / (1 - dl))
+        if t >= dl: v = arc(v, u, w, -R + 1 + 11 * ease(g), R, 1.5 * (1 - g) ** .6 + .2, -46 + 6 * i, 46 - 6 * i, .85 * (1 - g) ** .5, .3)
+    return paint(v, 'wind', .5 + .5 * f)
+def ring(t, lad, r0, r1, wd, turn, blades):
+    """몸 둘레를 도는 초승달 날들이 밖으로 번짐"""
+    u, w = F.field(N, 0); v = np.zeros_like(u); f = 1 - max(0, t - .35) / .65; R = r0 + (r1 - r0) * ease(t); r = np.hypot(u, w); a = np.degrees(np.arctan2(w, u))
+    for i in range(blades):
+        s = ((turn * ease(t, 1.7) + 360 / blades * i - a) % 360) / (300 / blades); th = wd * f ** .6 * np.clip(1 - s, 0, 1) ** .7
+        v = put(v, (s < 1) & (np.abs(r - R + th * .3) < th), (1.02 - .6 * s) * (.5 + .5 * f))
+    return paint(v, lad, .5 + .5 * f)
+def rune(t):
+    # 룬 파동: 퍼지는 고리 둘과 그 사이의 룬 눈금
+    u, w = F.field(N, 0); v = np.zeros_like(u); f = 1 - t; r = np.hypot(u, w); R = 5 + 17 * ease(t, 2.)
+    v = put(v, np.abs(r - R) < 1.7 * f + .35, .95 * f ** .5 + .05); v = put(v, np.abs(r - R * .66) < .9 * f + .25, .6 * f ** .5)
+    for i in range(8):
+        a = i / 8 * 2 * np.pi + .2; d = R * .83; x, y = u - np.cos(a) * d, w - np.sin(a) * d; p, q = x * np.cos(a) + y * np.sin(a), -x * np.sin(a) + y * np.cos(a); z = f ** .4
+        v = put(v, (np.abs(q) < .75) & (np.abs(p) < 1.9 * z) | (i % 2 == 0) & (np.abs(p) < .75) & (np.abs(q) < 1.8 * z), .85 * z)
+    if t < .3: v = put(v, r < 5 * (1 - t / .3), 1.)
+    return paint(v, 'rune', .45 + .55 * f)
+def star(t):
+    u, w = F.field(N, 0); v = np.zeros_like(u); f = 1 - t; L = 5 + 6 * ease(t / .4)
+    v = put(v, (np.abs(u) / (1.9 * f + .1) + np.abs(w) / (L * f + .1) < 1) | (np.abs(w) / (1.9 * f + .1) + np.abs(u) / (L * f + .1) < 1), 1.)
+    for i in range(4): a = np.pi / 4 + i * np.pi / 2; d = 4 + 8 * ease(t); v = shard(v, u, w, np.cos(a) * d, np.sin(a) * d, a, 2.8 * f + .2, .9 * f + .2, .85)
+    return paint(v, 'steel', .5 + .5 * f)
+ROWS = [(fn, d) for fn in (steel, amber, ghost, dragon, wind) for d in (0, 45, 90)] + [(lambda t: ring(t, 'wind', 9, 21, 2.2, 200, 4), None), (lambda t: ring(t, 'steel', 13, 18, 4.2, 330, 2), None), (rune, None), (star, None)]
+def main(pv=None):
+    o = np.zeros((len(ROWS) * N, CNT * N, 4), np.uint8)
+    for r, (fn, d) in enumerate(ROWS):
+        for k in range(CNT): t = (k + .2) / CNT; o[r * N:r * N + N, k * N:k * N + N] = fn(t) if d is None else fn(t, d)
+    im = Image.fromarray(o); im.save(A + 'effects/arms_fx.png'); print(im.size)
+    if pv:
+        rows = [0, 1, 4, 7, 10, 12, 15, 16, 17, 18]; W = Image.new('RGBA', (2 * CNT * N + 8, 5 * N), (70, 62, 56, 255))
+        for j, r in enumerate(rows): W.alpha_composite(im.crop((0, r * N, CNT * N, r * N + N)), (j % 2 * (CNT * N + 8), j // 2 * N))
+        W.resize((W.width * 2, W.height * 2), 0).save(pv)
+if __name__ == '__main__': main(*sys.argv[1:2])

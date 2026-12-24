@@ -49,6 +49,11 @@ public class RiftDagger extends Dagger {
 		return armorPierce( buffedLvl() );
 	}
 
+	@Override
+	public float armorPierce( Char attacker, Char defender ) {
+		return armorPierce();
+	}
+
 	public static float armorPierce( int lvl ){
 		return Math.min( PIERCE_MAX, PIERCE_BASE + PIERCE_PER_LVL * Math.max( 0, lvl ) );
 	}

@@ -21,6 +21,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.items;
 
+import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon;
 import com.shatteredpixel.shatteredpixeldungeon.items.bombs.Bomb;
 import com.shatteredpixel.shatteredpixeldungeon.items.food.Blandfruit;
@@ -68,6 +69,11 @@ public abstract class Recipe {
 	public abstract boolean testIngredients(ArrayList<Item> ingredients);
 	
 	public abstract int cost(ArrayList<Item> ingredients);
+
+	//모드: 연금술 에너지와 함께 드는 금화 (합성)
+	public int goldCost(ArrayList<Item> ingredients){
+		return 0;
+	}
 	
 	public abstract Item brew(ArrayList<Item> ingredients);
 	
@@ -210,7 +216,8 @@ public abstract class Recipe {
 		new CurseInfusion.Recipe(),
 		new ReclaimTrap.Recipe(),
 		new WildEnergy.Recipe(),
-		new StewedMeat.twoMeat()
+		new StewedMeat.twoMeat(),
+		new Synthesis() //모드: 보스 소재 + 장비
 	};
 	
 	private static Recipe[] threeIngredientRecipes = new Recipe[]{
@@ -257,6 +264,8 @@ public abstract class Recipe {
 	public static boolean usableInRecipe(Item item){
 		//only upgradeable thrown weapons and wands allowed among equipment items
 		if (item instanceof EquipableItem){
+			//모드: 합성의 바탕이 되는 무기는 벗어 둔 것만
+			if (Synthesis.isBase(item)) return item.cursedKnown && !item.cursed && !item.isEquipped(Dungeon.hero);
 			return item.cursedKnown && !item.cursed &&
 					item instanceof MissileWeapon && item.isUpgradable();
 		} else if (item instanceof Wand) {

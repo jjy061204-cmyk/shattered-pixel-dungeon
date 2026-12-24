@@ -218,6 +218,9 @@ public enum Catalog {
 		MELEE_WEAPONS.addItems(Generator.Category.WEP_T3.classes);
 		MELEE_WEAPONS.addItems(Generator.Category.WEP_T4.classes);
 		MELEE_WEAPONS.addItems(Generator.Category.WEP_T5.classes);
+		//합성 장비 (연금술 솥, items/Synthesis)
+		MELEE_WEAPONS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.AncientRuneSword.class, com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.HauntedKatana.class,
+				com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.DragonSlayer.class, com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.GreatDragonBlade.class);
 
 		ARMOR.addItems(Generator.Category.ARMOR.classes);
 		ARMOR.addItems(Hoodie.class, PaddedJacket.class, LeatherJacket.class, Tracksuit.class, TrenchCoat.class);
@@ -239,6 +242,7 @@ public enum Catalog {
 		GLYPHS.addItems(Armor.Glyph.curses);
 
 		WANDS.addItems(Generator.Category.WAND.classes);
+		WANDS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.wands.DragonBreathStaff.class);   //합성
 
 		RINGS.addItems(Generator.Category.RING.classes);
 
@@ -293,7 +297,7 @@ public enum Catalog {
 				IronKey.class, GoldenKey.class, CrystalKey.class, WornKey.class,
 				TrinketCatalyst.class, Stylus.class, Torch.class, Honeypot.class, Ankh.class,
 				CorpseDust.class, Embers.class, CeremonialCandle.class, DarkGold.class, EscapeCrystal.class, VaultBeacon.class, DwarfToken.class, ImpStatue.class,
-				GooBlob.class, TengusMask.class, MetalShard.class, KingsCrown.class,
+				GooBlob.class, TengusMask.class, MetalShard.class, com.shatteredpixel.shatteredpixeldungeon.items.quest.GolemHeart.class, KingsCrown.class, com.shatteredpixel.shatteredpixeldungeon.items.quest.DragonHorn.class,
 				LiquidMetal.class, ArcaneResin.class,
 				SealShard.class, BrokenStaff.class, CloakScrap.class, BowFragment.class, BrokenHilt.class, TornPage.class,
 				DimensionTicket.class,

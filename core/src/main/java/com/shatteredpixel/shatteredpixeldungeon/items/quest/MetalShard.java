@@ -22,6 +22,7 @@
 package com.shatteredpixel.shatteredpixeldungeon.items.quest;
 
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
+import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 
 public class MetalShard extends Item {
@@ -39,6 +40,12 @@ public class MetalShard extends Item {
 	@Override
 	public boolean isIdentified() {
 		return true;
+	}
+	
+	//모드: 도와 합성 (items/Synthesis)
+	@Override
+	public String desc() {
+		return super.desc() + "\n\n" + Messages.get( this, "synth" );
 	}
 	
 	@Override

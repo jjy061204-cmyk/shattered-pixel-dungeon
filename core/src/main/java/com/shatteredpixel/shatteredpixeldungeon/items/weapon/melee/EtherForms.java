@@ -77,11 +77,12 @@ public class EtherForms {
 	private static final HashMap<Class<? extends MeleeWeapon>, Type> TYPES = new HashMap<>();
 	static {
 		for (Class<? extends MeleeWeapon> c : new Class[]{ WornShortsword.class, Rapier.class, Shortsword.class, Sword.class,
-				Scimitar.class, Longsword.class, RunicBlade.class, Katana.class, Greatsword.class, KnightLongsword.class }) TYPES.put( c, Type.BLADE );
+				Scimitar.class, Longsword.class, RunicBlade.class, Katana.class, Greatsword.class, KnightLongsword.class,
+				BambooSword.class, Hwando.class, WindFireWheels.class, HorseCleaver.class }) TYPES.put( c, Type.BLADE );
 		for (Class<? extends MeleeWeapon> c : new Class[]{ Dagger.class, Dirk.class, Sai.class, AssassinsBlade.class, RiftDagger.class }) TYPES.put( c, Type.DAGGER );
-		for (Class<? extends MeleeWeapon> c : new Class[]{ HandAxe.class, Sickle.class, BattleAxe.class, Greataxe.class, WarScythe.class }) TYPES.put( c, Type.AXE );
-		for (Class<? extends MeleeWeapon> c : new Class[]{ Cudgel.class, Mace.class, Flail.class, WarHammer.class }) TYPES.put( c, Type.BLUNT );
-		for (Class<? extends MeleeWeapon> c : new Class[]{ Spear.class, Quarterstaff.class, Glaive.class }) TYPES.put( c, Type.POLE );
+		for (Class<? extends MeleeWeapon> c : new Class[]{ HandAxe.class, Sickle.class, BattleAxe.class, Greataxe.class, WarScythe.class, ChainSickle.class }) TYPES.put( c, Type.AXE );
+		for (Class<? extends MeleeWeapon> c : new Class[]{ Cudgel.class, Mace.class, Flail.class, WarHammer.class, IronFan.class }) TYPES.put( c, Type.BLUNT );
+		for (Class<? extends MeleeWeapon> c : new Class[]{ Spear.class, Quarterstaff.class, Glaive.class, CrescentBlade.class, SkyHalberd.class }) TYPES.put( c, Type.POLE );
 		TYPES.put( Whip.class, Type.WHIP );
 		TYPES.put( RoundShield.class, Type.SHIELD );
 		TYPES.put( Greatshield.class, Type.SHIELD );

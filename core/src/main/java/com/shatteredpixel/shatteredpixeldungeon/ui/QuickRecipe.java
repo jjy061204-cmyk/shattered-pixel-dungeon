@@ -28,6 +28,7 @@ import com.shatteredpixel.shatteredpixeldungeon.items.Generator;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.items.LiquidMetal;
 import com.shatteredpixel.shatteredpixeldungeon.items.Recipe;
+import com.shatteredpixel.shatteredpixeldungeon.items.Synthesis;
 import com.shatteredpixel.shatteredpixeldungeon.items.bombs.Bomb;
 import com.shatteredpixel.shatteredpixeldungeon.items.food.Blandfruit;
 import com.shatteredpixel.shatteredpixeldungeon.items.food.Food;
@@ -121,7 +122,7 @@ public class QuickRecipe extends Component {
 				ArrayList<Item> similar = Dungeon.hero.belongings.getAllSimilar(in);
 				for (Item sim : similar) {
 					//if we are looking for a specific item, it must be IDed
-					if (sim.getClass() != in.getClass() || sim.isIdentified())
+					if ((sim.getClass() != in.getClass() || sim.isIdentified()) && !sim.isEquipped(Dungeon.hero))
 						quantity += sim.quantity();
 				}
 				if (quantity < in.quantity()) {
@@ -383,6 +384,13 @@ public class QuickRecipe extends Component {
 				result.add(new QuickRecipe(new ReclaimTrap.Recipe()));
 				result.add(new QuickRecipe(new SummonElemental.Recipe()));
 				result.add(new QuickRecipe(new BeaconOfReturning.Recipe()));
+				return result;
+			case 9:
+				//모드: 합성
+				Synthesis syn = new Synthesis();
+				for (ArrayList<Item> in : Synthesis.examples()){
+					result.add(new QuickRecipe(syn, in, syn.sampleOutput(in)));
+				}
 				return result;
 		}
 	}
