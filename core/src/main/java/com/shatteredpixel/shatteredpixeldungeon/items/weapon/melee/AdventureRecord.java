@@ -59,7 +59,7 @@ public class AdventureRecord extends MeleeWeapon implements RoseGear {
 
 	@Override
 	public void followRose( int roseLevel ) {
-		level( Math.max( base, roseLevel ) );
+		level( Math.max( base, Math.min( MAX_FOLLOW, roseLevel ) ) );
 	}
 
 	//산 사람의 손에는 잡히지 않음
@@ -144,5 +144,6 @@ public class AdventureRecord extends MeleeWeapon implements RoseGear {
 	public void restoreFromBundle( Bundle bundle ) {
 		super.restoreFromBundle( bundle );
 		base = bundle.getInt( BASE );
+		followRose( trueLevel() );   //+10까지 오르던 판에서 저장한 것도 +7로
 	}
 }
