@@ -10,7 +10,10 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.*;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.*;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.*;
 import com.shatteredpixel.shatteredpixeldungeon.desktop.DesktopPlatformSupport;
+import com.shatteredpixel.shatteredpixeldungeon.items.BladeOil;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
+import com.shatteredpixel.shatteredpixeldungeon.items.OilKit;
+import com.shatteredpixel.shatteredpixeldungeon.items.TengusMask;
 import com.shatteredpixel.shatteredpixeldungeon.items.Synthesis;
 import com.shatteredpixel.shatteredpixeldungeon.items.armor.*;
 import com.shatteredpixel.shatteredpixeldungeon.items.quest.*;
@@ -76,6 +79,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		list.add( new Sc( "p03_synth", 3, null, false, "synth" ) );
 		list.add( new Sc( "p03_relic", 3, null, false, "relic" ) );
 		list.add( new Sc( "p03_wands", 3, null, false, "wands" ) );
+		list.add( new Sc( "p03_oil", 3, null, false, "oil" ) );
 		for (int p : new int[]{ 2, 3, 4, 5, 7, 8, 9, 10 }) list.add( new Sc( "p" + (p < 10 ? "0" : "") + p + "_early", p, null, false, "early" ) );
 		list.add( new Sc( "p25_ending", 25, null, false, "end" ) );
 		if (a.length > 0 && !a[0].isEmpty()) for (Iterator<Sc> it = list.iterator(); it.hasNext();) if (!it.next().name.matches( a[0] )) it.remove();
@@ -89,7 +93,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		SPDSettings.intro( false );
 		SPDSettings.language( Languages.KOREAN );
 		SPDSettings.challenges( Challenges.INVERTED_DUNGEON );
-		if (!list.isEmpty() && list.get( 0 ).kind.matches( "book|start|shop|coin|msub|thrower|bows|bowfx|devbow|arms|synth|relic" )){ cfg.setWindowedMode( 675, 1500 ); SPDSettings.put( SPDSettings.KEY_FULLSCREEN, false ); SPDSettings.scale( 5 ); SPDSettings.interfaceSize( 0 ); }   //세로 휴대폰 화면 (135x300칸)
+		if (!list.isEmpty() && list.get( 0 ).kind.matches( "book|start|shop|coin|msub|thrower|bows|bowfx|devbow|arms|synth|relic|wands|oil" )){ cfg.setWindowedMode( 675, 1500 ); SPDSettings.put( SPDSettings.KEY_FULLSCREEN, false ); SPDSettings.scale( 5 ); SPDSettings.interfaceSize( 0 ); }   //세로 휴대폰 화면 (135x300칸)
 		else cfg.setWindowedMode( 900, 720 );
 		cfg.disableAudio( true );
 		new Lwjgl3Application( new AutoPlay(), cfg );
@@ -132,6 +136,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 			if (!list.isEmpty() && list.get( 0 ).kind.matches( "overlap|book|fairy" )){ GamesInProgress.selectedClass = HeroClass.TAMER; AnotherMode.unlock( HeroClass.TAMER ); AnotherMode.selected = true; }
 			if (!list.isEmpty() && list.get( 0 ).kind.equals( "coin" )) GamesInProgress.selectedClass = HeroClass.GAMBLER;
 			if (!list.isEmpty() && list.get( 0 ).kind.matches( "thrower|bows|bowfx" )) GamesInProgress.selectedClass = HeroClass.HUNTRESS;
+			if (!list.isEmpty() && list.get( 0 ).kind.equals( "oil" )) GamesInProgress.selectedClass = HeroClass.ROGUE;
 			if (!list.isEmpty() && list.get( 0 ).kind.matches( "arms|synth|relic" )) GamesInProgress.selectedClass = HeroClass.DUELIST;
 			if (!list.isEmpty() && list.get( 0 ).kind.equals( "msub" )){ GamesInProgress.selectedClass = HeroClass.GAMBLER; AnotherMode.unlock( HeroClass.GAMBLER ); AnotherMode.selected = true; }
 			Dungeon.hero = null; Dungeon.daily = false; Dungeon.initSeed();
@@ -1065,6 +1070,59 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		if (yp == ++k){ shot( "pot", 9 ); log( "T4 언월도가 있을 때 솥:" + slots() ); call( pot(), AlchemyScene.class, "combine", new Class[]{ int.class }, 0 ); return; }
 		if (yp == ++k){ shot( "pot", 9 ); String r = ""; for (Item i : h.belongings) r += " " + i.title() + (i.isEquipped( h ) ? "(장착)" : ""); log( "T4 합성 뒤 가방:" + r ); finishAll(); }
 	}
+	//도적 세 번째 전직 자객: 전직 → 창 → 열네 가지 효과(보통·기습, 기름 둘) → 실제 평타 → 짜내기 → 겹쳐 바르기 → 저장·바꿔 들기 → 쓰러뜨려 얻기·풀에서 씨앗 → 면역 적·보스 → 문구
+	int os = 0, oj = 0; OilKit ok;
+	void coat( Hero h, BladeOil.Kind k, boolean plant ){ BladeOil.coat( h, BladeOil.weapon( h ), k, plant ); }
+	String coats( Hero h ){ String r = ""; for (BladeOil c : BladeOil.weapon( h ).coats) r += " " + c.title() + (c.plant ? "(식물)" : "") + c.left; for (Buff b : h.buffs()) if (b instanceof com.shatteredpixel.shatteredpixeldungeon.actors.buffs.OilSheen) r += " [버프 " + b.name() + " " + b.iconTextDisplay() + "]"; return r; }
+	void oilStep( Hero h ) throws Exception {
+		waitUntil = System.currentTimeMillis() + 900; os++; int k = 0; BladeOil.Kind[] all = BladeOil.Kind.values();
+		if (os == ++k){ Gdx.graphics.setWindowedMode( 675, 1500 ); waitUntil += 4000; return; }
+		if (os == ++k){ h.lvl = 20; h.updateHT( true ); h.HP = h.HT; arena( h ); TengusMask tm = new TengusMask(); tm.collect(); tm.execute( h, "WEAR" ); return; }
+		if (os == ++k){ shot( "mask", 1 ); coinFits( "전직 고르기" ); GameScene.show( new com.shatteredpixel.shatteredpixeldungeon.windows.WndInfoSubclass( HeroClass.ROGUE, HeroSubClass.CUTTHROAT ) ); return; }
+		if (os == ++k){ shot( "info", 1 ); coinFits( "자객 설명" ); closeAll(); h.belongings.getItem( TengusMask.class ).execute( h, "WEAR" ); return; }
+		if (os == ++k){ tap( text( top(), "_자객_" ) != null ? "_자객_" : "자객" ); return; }
+		if (os == ++k){ tap( "예, 결정했습니다" ); waitUntil += 1500; return; }
+		if (os == ++k){ closeAll(); if (h.subClass != HeroSubClass.CUTTHROAT){ log( "OIL 창으로 못 고름 → 직접" ); h.subClass = HeroSubClass.CUTTHROAT; Talent.initSubclassTalents( h ); OilKit.grant( h ); } ok = h.belongings.getItem( OilKit.class ); String r = ""; for (Item i : h.belongings) r += " " + i.name() + "x" + i.quantity(); log( "OIL 전직=" + h.subClass + " 특성 " + h.talents.get( 2 ) + " 짐승 " + ok.animal + " 식물 " + ok.plant + " 퀵슬롯 " + Dungeon.quickslot.getSlot( ok ) + " 가방" + r ); GameScene.show( new com.shatteredpixel.shatteredpixeldungeon.windows.WndUseItem( null, ok ) ); return; }
+		if (os == ++k){ shot( "kit", 1 ); coinFits( "기름 추출 세트" ); closeAll(); ok.execute( h, "COAT" ); return; }
+		if (os == ++k){ shot( "wnd", 9 ); coinFits( "처음 창" ); closeAll(); for (BladeOil.Kind q : all) if (q.source != null) ((Item) Reflection.newInstance( q.source )).quantity( 2 ).collect(); ok.animal = 12; ok.chosen = BladeOil.Kind.HOLY; ok.usePlant = true; coat( h, BladeOil.Kind.FIRE, false ); ok.execute( h, "COAT" ); return; }
+		if (os == ++k){ shot( "wnd", 9 ); coinFits( "씨앗 모두·바꿔 바르기" ); closeAll(); BladeOil.weapon( h ).coats.clear(); BladeOil.refresh( h ); ok.chosen = BladeOil.Kind.GOO; ok.execute( h, "COAT" ); return; }
+		if (os == ++k){ shot( "wnd", 9 ); coinFits( "구의 점액" ); closeAll();
+			wield( h, Longsword.class, 0 ); h.STR = 20;
+			for (BladeOil.Kind q : all) for (int pl = 0; pl < 2; pl++) { if (q == BladeOil.Kind.GOO && pl == 1) continue; String r = "";
+				for (int su = 0; su < 2; su++){ foes( h, 1, false, 100000 ); am[0].state = am[0].HUNTING; BladeOil.weapon( h ).coats.clear(); coat( h, q, pl == 1 ); h.HP = h.HT / 2; int hp0 = h.HP, n = 0; long dmg = 0; Field sf = Mob.class.getDeclaredField( "enemySeen" ); sf.setAccessible( true );
+					int first = BladeOil.weapon( h ).coats.get( 0 ).left; String b1 = "";
+					while (!BladeOil.weapon( h ).coats.isEmpty() && n < 60){ sf.set( am[0], su == 0 ); am[0].fieldOfView = null; int e0 = am[0].HP; h.attack( am[0], 1, 0, Char.INFINITE_ACCURACY ); dmg += e0 - am[0].HP; n++; if (n == 1){ b1 = buffsOf( am[0] ) + " / 나" + buffsOf( h ); for (Buff b : am[0].buffs()) if (b.icon() != 127 && b.iconTextDisplay().length() > 0) b1 += " " + b.iconTextDisplay(); } for (Buff b : am[0].buffs().toArray( new Buff[0] )) if (b instanceof Paralysis){ b1 += "*"; b.detach(); } if (Dungeon.level.distance( h.pos, am[0].pos ) > 1){ b1 += ">" + Dungeon.level.distance( h.pos, am[0].pos ); am[0].pos = at( -1, 0 ); am[0].sprite.place( am[0].pos ); } }
+					r += "  " + (su == 0 ? "보통" : "기습") + " " + first + "회→" + n + "번, 평균 " + dmg / n + ", 회복 " + (h.HP - hp0) + " 첫 타:" + b1; for (Buff b : h.buffs().toArray( new Buff[0] )) if (b instanceof Bless || b instanceof Adrenaline) b.detach(); }
+				log( "OIL " + q.title() + (pl == 1 ? "(식물)" : "") + " '" + BladeOil.effect( h, q, pl == 1 ) + "'" + r ); }
+			return; }
+		//실제로 눌러서: 불꽃(보통), 독(투명해져 기습)
+		if (os == ++k){ foes( h, 1, false, 500 ); wield( h, Dagger.class, 0 ); coat( h, BladeOil.Kind.FIRE, false ); film( "fire", 7 ); a0 = astate( h ) + coats( h ); call( h, Hero.class, "checkVisibleMobs", new Class[0] ); h.interrupt(); GameScene.handleCell( am[0].pos ); waitUntil += 1200; return; }
+		if (os == ++k){ live = 0; log( "OIL 평타 " + a0 + " → " + astate( h ) + coats( h ) ); shot( "buff", 1 ); foes( h, 1, false, 500 ); coat( h, BladeOil.Kind.VENOM, true ); Buff.prolong( h, Invisibility.class, 10f ); film( "venom", 7 ); a0 = astate( h ) + coats( h ); GameScene.handleCell( am[0].pos ); waitUntil += 1200; return; }
+		if (os == ++k){ live = 0; log( "OIL 기습 " + a0 + " → " + astate( h ) + coats( h ) );
+			//짜내기
+			String r = ""; ok.animal = ok.plant = 0; for (Item i : new Item[]{ new com.shatteredpixel.shatteredpixeldungeon.items.food.MysteryMeat(), new com.shatteredpixel.shatteredpixeldungeon.items.food.StewedMeat(), new com.shatteredpixel.shatteredpixeldungeon.items.food.Butter(), new com.shatteredpixel.shatteredpixeldungeon.items.food.Berry(), new com.shatteredpixel.shatteredpixeldungeon.items.food.Blandfruit(), new com.shatteredpixel.shatteredpixeldungeon.plants.Icecap.Seed(), new com.shatteredpixel.shatteredpixeldungeon.items.food.MysteryMeat(), new com.shatteredpixel.shatteredpixeldungeon.items.food.MysteryMeat() }){ i.collect(); Item it = h.belongings.getItem( i.getClass() ); int q0 = it.quantity(); call( ok, OilKit.class, "press", new Class[]{ Hero.class, Item.class }, h, it ); Item left = h.belongings.getItem( i.getClass() ); r += " " + i.name() + "→" + ok.animal + "/" + ok.plant + "(" + q0 + "→" + (left == null ? 0 : left.quantity()) + ")"; }
+			log( "OIL 짜내기 짐승/식물" + r ); return; }
+		if (os == ++k){ ok.execute( h, "PRESS" ); return; }
+		if (os == ++k){ shot( "press", 1 ); closeAll(); h.talents.get( 2 ).put( Talent.LAYERED_COAT, 1 ); h.talents.get( 2 ).put( Talent.CLINGING_BLEND, 3 ); h.talents.get( 2 ).put( Talent.OPEN_WOUNDS, 3 ); wield( h, Longsword.class, 0 ); String r = " 짐승 " + BladeOil.hits( h, BladeOil.Kind.FIRE, false ) + " 식물 " + BladeOil.hits( h, BladeOil.Kind.FIRE, true ) + " 점액 " + BladeOil.hits( h, BladeOil.Kind.GOO, false ); for (int i = 1; i <= 2; i++){ h.talents.get( 2 ).put( Talent.CLINGING_BLEND, i ); r += " | +" + i + " " + BladeOil.hits( h, BladeOil.Kind.FIRE, false ) + "/" + BladeOil.hits( h, BladeOil.Kind.FIRE, true ); } h.talents.get( 2 ).put( Talent.CLINGING_BLEND, 3 );
+			coat( h, BladeOil.Kind.FROST, true ); coat( h, BladeOil.Kind.GOO, false ); r += " | 겹" + coats( h ); foes( h, 1, false, 5000 ); h.attack( am[0], 1, 0, Char.INFINITE_ACCURACY ); r += " → 한 대 뒤" + coats( h ) + " 적" + buffsOf( am[0] ); coat( h, BladeOil.Kind.HOLY, false ); r += " → 셋째를 바름" + coats( h ); log( "OIL 특성" + r );
+			Bundle b = new Bundle(); b.put( "w", aw ); b.put( "k", ok ); Bundle c = again( b ); MeleeWeapon w2 = (MeleeWeapon) c.get( "w" ); String z = ""; for (BladeOil o : w2.coats) z += " " + o.title() + o.left; OilKit k2 = (OilKit) c.get( "k" ); log( "OIL 저장" + z + " 세트 " + k2.animal + "/" + k2.plant + " " + k2.chosen + " 설명에 있음=" + w2.info().contains( "발려" ) );
+			ok.chosen = BladeOil.Kind.FIRE; ok.execute( h, "COAT" ); return; }
+		if (os == ++k){ shot( "wnd", 9 ); coinFits( "겹쳐 바른 창" ); closeAll(); GameScene.show( new com.shatteredpixel.shatteredpixeldungeon.windows.WndInfoItem( aw ) ); return; }
+		if (os == ++k){ shot( "sword", 1 ); closeAll(); Dagger d = new Dagger(); d.identify(); d.collect(); MeleeWeapon old = aw; String r = coats( h ); d.doEquip( h ); waitUntil += 700; r += " → 단검 들기" + coats( h ); log( "OIL 바꿔 들기" + r ); return; }
+		if (os == ++k){ log( "OIL 단검 든 뒤 버프" + coats( h ) ); aw.doEquip( h ); return; }
+		if (os == ++k){ log( "OIL 다시 장검" + coats( h ) );
+			//쓰러뜨려 얻기
+			String r = ""; Class[] mc = { Rat.class, Bat.class, Brute.class, Skeleton.class, Golem.class, Slime.class, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Succubus.class }; for (Class q : mc){ int n = 0; for (int i = 0; i < 200; i++){ ok.animal = 0; OilKit.onKill( (Mob) Reflection.newInstance( q ) ); n += ok.animal; } r += " " + ((Mob) Reflection.newInstance( q )).name() + " " + n; } ok.animal = 5; log( "OIL 200마리씩 쓰러뜨려 얻은 기름" + r );
+			//풀에서 씨앗
+			for (HeroSubClass sc : new HeroSubClass[]{ HeroSubClass.ASSASSIN, HeroSubClass.CUTTHROAT }){ h.subClass = sc; int n = 0; for (int i = 0; i < 4000; i++){ Level.set( h.pos, Terrain.HIGH_GRASS ); com.shatteredpixel.shatteredpixeldungeon.levels.features.HighGrass.trample( Dungeon.level, h.pos ); for (com.shatteredpixel.shatteredpixeldungeon.items.Heap q : Dungeon.level.heaps.valueList().toArray( new com.shatteredpixel.shatteredpixeldungeon.items.Heap[0] )){ for (Item i2 : q.items) if (i2 instanceof com.shatteredpixel.shatteredpixeldungeon.plants.Plant.Seed) n++; q.destroy(); } } log( "OIL 풀 4000칸 " + sc + " 씨앗 " + n ); }
+			return; }
+		if (os == ++k){ arena( h ); int bad = 0; for (Class q : new Class[]{ Goo.class, Golem.class, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Elemental.FireElemental.class, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Elemental.FrostElemental.class, Skeleton.class, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Statue.class, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Succubus.class }) for (BladeOil.Kind o : all){ try { for (Mob m : Dungeon.level.mobs.toArray( new Mob[0] )){ m.destroy(); if (m.sprite != null) m.sprite.killAndErase(); } Mob m = (Mob) Reflection.newInstance( q ); m.pos = at( -1, 0 ); GameScene.add( m ); m.HT = m.HP = 9000; wield( h, Longsword.class, 0 ); h.HP = h.HT; coat( h, o, true ); for (int i = 0; i < 12; i++){ m.pos = at( -1, 0 ); h.attack( m, 1, 0, Char.INFINITE_ACCURACY ); if (q == Goo.class && o == BladeOil.Kind.VANISH && m.pos != at( -1, 0 )) log( "OIL 구가 날아감!" ); } } catch (Throwable e){ bad++; log( "OIL 오류 " + q.getSimpleName() + " " + o + " " + e ); e.printStackTrace( System.out ); } } log( "OIL 면역 적·보스 오류 " + bad ); Dungeon.level.locked = false; return; }
+		if (os == ++k){ closeAll(); for (Languages lang : new Languages[]{ Languages.ENGLISH, Languages.KOREAN }){ Messages.setup( lang ); int bad = 0; for (BladeOil.Kind o : all) for (int pl = 0; pl < 2; pl++){ String t = o.title() + BladeOil.effect( h, o, pl == 1 ) + ok.info(); if (t.toLowerCase().contains( "no text" ) || t.matches( "(?s).*%[0-9]*\\$?[ds].*" ) || t.contains( "%%" )){ bad++; log( "OIL 문구 문제 " + o + " " + t ); } } log( "OIL 문구 " + lang + " 문제 " + bad ); } Messages.setup( Languages.ENGLISH ); wield( h, Longsword.class, 0 ); ok.plant = 4; ok.chosen = BladeOil.Kind.HOLY; coat( h, BladeOil.Kind.VENOM, true ); ok.execute( h, "COAT" ); return; }
+		if (os == ++k){ shot( "wnd", 9 ); coinFits( "영어 창" ); closeAll(); GameScene.show( new com.shatteredpixel.shatteredpixeldungeon.windows.WndInfoSubclass( HeroClass.ROGUE, HeroSubClass.CUTTHROAT ) ); return; }
+		if (os == ++k){ shot( "info", 2 ); coinFits( "영어 자객 설명" ); closeAll(); Messages.setup( Languages.KOREAN ); Gdx.graphics.setWindowedMode( 2000, 900 ); waitUntil += 5000; return; }
+		if (os == ++k){ ok.chosen = BladeOil.Kind.VENOM; ok.execute( h, "COAT" ); return; }
+		if (os == ++k){ shot( "wnd", 9 ); coinFits( "가로 창" ); closeAll(); finishAll(); }
+	}
 	int ss = 0;
 	void startStep( Hero h ) throws Exception {
 		waitUntil = System.currentTimeMillis() + 900; ss++; int k = 0; Level l = Dungeon.level; int w = l.width();
@@ -1222,6 +1280,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		if (s.kind.equals( "synth" )){ synthStep( h ); return; }
 		if (s.kind.equals( "relic" )){ relicStep( h ); return; }
 		if (s.kind.equals( "wands" )){ wandsStep( h ); return; }
+		if (s.kind.equals( "oil" )){ oilStep( h ); return; }
 		if (s.kind.equals( "boss" ) && Dungeon.depth != s.p){ log( "UP " + s.name + " → 진행도 " + Dungeon.depth + " " + l.getClass().getSimpleName() + " 시도=" + upStage ); next(); return; }
 		if (s.kind.equals( "boss" ) && turns == 1){ room( l, h.pos, s.name ); com.watabou.noosa.Camera.main.snapTo( h.sprite.center() ); shot( "in", 1 ); }
 		if (s.kind.equals( "fairy" )){ fairyStep( h ); return; }

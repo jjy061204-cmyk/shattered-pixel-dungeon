@@ -62,11 +62,32 @@ import java.util.ArrayList;
 
 public class MeleeWeapon extends Weapon {
 
+	//모드: 자객이 발라 둔 기름 (보통 하나, 겹쳐 바르기 특성이면 둘)
+	public java.util.ArrayList<com.shatteredpixel.shatteredpixeldungeon.items.BladeOil> coats = new java.util.ArrayList<>();
+
+	private static final String COATS = "blade_coats";
+
+	@Override
+	public void storeInBundle( Bundle bundle ) {
+		super.storeInBundle( bundle );
+		if (!coats.isEmpty()) bundle.put( COATS, coats );
+	}
+
+	@Override
+	public void restoreFromBundle( Bundle bundle ) {
+		super.restoreFromBundle( bundle );
+		coats.clear();
+		if (bundle.contains( COATS )){
+			for (com.watabou.utils.Bundlable b : bundle.getCollection( COATS )) coats.add( (com.shatteredpixel.shatteredpixeldungeon.items.BladeOil) b );
+		}
+	}
+
 	public static String AC_ABILITY = "ABILITY";
 
 	@Override
 	public void activate(Char ch) {
 		super.activate(ch);
+		if (!coats.isEmpty() && ch instanceof Hero && ((Hero) ch).belongings.weapon == this) com.shatteredpixel.shatteredpixeldungeon.items.BladeOil.refresh( (Hero) ch );   //모드
 		if (ch instanceof Hero && ((Hero) ch).heroClass == HeroClass.DUELIST){
 			Buff.affect(ch, Charger.class);
 		}
@@ -408,6 +429,11 @@ public class MeleeWeapon extends Weapon {
 		//the mage's staff has no ability as it can only be gained by the mage
 		if (Dungeon.hero != null && Dungeon.hero.heroClass == HeroClass.DUELIST && !(this instanceof MagesStaff) && !(this instanceof EtherClay)){
 			info += "\n\n" + abilityInfo();
+		}
+
+		//모드: 자객이 바른 기름
+		for (com.shatteredpixel.shatteredpixeldungeon.items.BladeOil c : coats){
+			info += "\n\n" + Messages.get(com.shatteredpixel.shatteredpixeldungeon.items.BladeOil.class, "on_weapon", c.title(), c.left);
 		}
 		
 		return info;

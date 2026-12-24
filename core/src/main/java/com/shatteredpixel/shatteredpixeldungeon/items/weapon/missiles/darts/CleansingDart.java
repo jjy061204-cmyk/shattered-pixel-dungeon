@@ -57,13 +57,7 @@ public class CleansingDart extends TippedDart {
 			PotionOfCleansing.cleanse(defender, PotionOfCleansing.Cleanse.DURATION*2f);
 			return 0; //also skips on-hit fx like enchants for allies
 		} else {
-			for (Buff b : defender.buffs()){
-				if (!(b instanceof ChampionEnemy)
-						&& b.type == Buff.buffType.POSITIVE
-						&& !(b instanceof Crossbow.ChargedShot)){
-					b.detach();
-				}
-			}
+			stripBuffs( defender );
 			//for when cleansed effects were keeping defender alive (e.g. raging brutes)
 			if (!defender.isAlive()){
 				defender.die(attacker);
@@ -86,5 +80,21 @@ public class CleansingDart extends TippedDart {
 		}
 
 		return super.proc(attacker, defender, damage);
+	}
+
+	//모드: 이로운 효과를 걷어 냄 (자객의 마법꽃 기름은 이것만)
+	private static void stripBuffs( Char defender ){
+		for (Buff b : defender.buffs()){
+			if (!(b instanceof ChampionEnemy)
+					&& b.type == Buff.buffType.POSITIVE
+					&& !(b instanceof Crossbow.ChargedShot)){
+				b.detach();
+			}
+		}
+	}
+
+	public static void strip( Char attacker, Char defender ){
+		stripBuffs( defender );
+		if (!defender.isAlive()) defender.die( attacker );
 	}
 }

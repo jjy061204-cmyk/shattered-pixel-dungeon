@@ -137,6 +137,10 @@ public class TengusMask extends Item {
 		if (way == HeroSubClass.THROWER){
 			Buff.affect(curUser, com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ThrowerBelt.class).refreshButton();
 		}
+		//모드: 도적 자객은 기름 추출 세트
+		if (way == HeroSubClass.CUTTHROAT){
+			OilKit.grant( curUser );
+		}
 		if (way == HeroSubClass.FLYING_BLADE){
 			Buff.affect(curUser, com.shatteredpixel.shatteredpixeldungeon.actors.buffs.FlyingClay.class).refreshButton();
 		}

@@ -1743,6 +1743,9 @@ public class Hero extends Char {
 			}
 		}
 		
+		//모드: 자객이 무기에 바른 기름
+		damage = com.shatteredpixel.shatteredpixeldungeon.items.BladeOil.onAttack( this, enemy, damage, wep );
+
 		switch (subClass) {
 		case SNIPER:
 			if (wep instanceof MissileWeapon && !(wep instanceof SpiritBow.SpiritArrow) && enemy != this) {
