@@ -1,0 +1,150 @@
+Note: /home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/SPD-classes/src/main/java/com/watabou/noosa/TextInput.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+Note: /home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/desktop/src/main/java/com/shatteredpixel/shatteredpixeldungeon/AutoPlay.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+[Controllers] added manager for application, 1 managers active
+[GAME] @@ 던전의 25층으로 올라왔다.
+[GAME] @@ 던전의 23층으로 돌아왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 초보 탐험가 (6레벨 도달)
+AP START p03_thrower 화면층=23 level=HallsLevel feel=NONE view=8/8 lvl=6 HT=45 +1
+AP COIN 창 전직 고르기 130x157 화면 135x300 넘침={}
+AP COIN 창 투척수 설명 120x199 화면 135x300 넘침={}
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 영혼의 활에 새로운 힘이 깃든 것 같습니다. (활 아이템 창의 변형 단추)
+AP THROW 전직=THROWER 버튼=true 특성 {POINT_BLANK=0, SEER_SHOT=0, RETURNING_GRIP=0, HEFTY_THROW=0, ANYTHING_FLIES=0}
+[GAME] @@ 배지 해금: 결투자 해금! (2티어 이상의 무기를 힘 패널티 없이 착용해 결투자 해금)
+[GAME] @@ 배지 해금: 초보 인챈터 (강화 수치 3레벨 이상 도달)
+AP THROW 등록 검=가능 판금 갑옷=가능 앙크=가능 마탄의 마법 막대=가능 가넷 반지=가능 풍요의 뿔=가능 신비한 바늘=가능 횃불=가능 영혼의 활=불가 투척용 칼=불가 옥색 물약=불가 비상식량=불가 화염초의 씨앗=불가
+AP THROW 활 평균 15.496155 등록 평균 31.02155 배율 2.0018869196907234 · 묵직한 투척 +3 검 2.18 2.36 2.54
+AP COIN 창 빈 슬롯 창 123x102 화면 135x300 넘침={}
+AP THROW 빈 슬롯 누름 → WndBag
+AP COIN 창 아이템 창 120x99 화면 135x300 넘침={}
+[GAME] ++ 검: 투척 슬롯에 등록했습니다.
+[GAME] ++ 판금 갑옷: 투척 슬롯에 등록했습니다.
+[GAME] ++ 횃불: 투척 슬롯에 등록했습니다.
+[GAME] ** 투척 슬롯 3칸이 모두 찼습니다. 먼저 하나를 빼야 합니다.
+AP THROW 등록 셋=3 넷째=false 검 바로 쓰기=THROW 막대=ZAP
+AP COIN 창 찬 슬롯 창 123x102 화면 135x300 넘침={}
+AP THROW 퀵슬롯으로 검: 표적 77/77 | 바닥 수정 열쇠@3 상아색 물약@7 벨카난 룬의 주문서@7 | 퀵슬롯 영혼의 활x1 가죽 물통x1 - 검x1 횃불x2 - | 슬롯 3  →  표적 41/77 | 바닥 수정 열쇠@3 검@0 상아색 물약@7 벨카난 룬의 주문서@7 | 퀵슬롯 영혼의 활x1 가죽 물통x1 - 검x0 횃불x2 - | 슬롯 3
+AP COIN 창 던져 둔 슬롯 창 123x102 화면 135x300 넘침={}
+AP THROW 주운 뒤: 표적 41/77 | 바닥 | 퀵슬롯 영혼의 활x1 가죽 물통x1 - 검x1 횃불x2 - | 슬롯 3 등록됨=true 같은 검=true
+[GAME] @@ 배지 해금: 초보 몬스터 사냥꾼 (한 판에 적 10마리 처치)
+AP THROW 장착한 검: 장착=true 표적 77/77 | 바닥 | 퀵슬롯 영혼의 활x1 가죽 물통x1 - 검x1 횃불x2 - | 슬롯 3  →  손=null 표적 47/77 | 바닥 검@0 | 퀵슬롯 영혼의 활x1 가죽 물통x1 - 검x0 횃불x2 - | 슬롯 3
+AP THROW 주운 뒤 퀵슬롯: 표적 47/77 | 바닥 | 퀵슬롯 영혼의 활x1 가죽 물통x1 - 검x1 횃불x2 - | 슬롯 3
+AP THROW 갑옷: 표적 77/77 | 바닥 | 퀵슬롯 영혼의 활x1 가죽 물통x1 - 검x1 횃불x2 - | 슬롯 3  →  표적 63/77 | 바닥 판금 갑옷@0 | 퀵슬롯 영혼의 활x1 가죽 물통x1 - 검x1 횃불x2 - | 슬롯 3
+AP THROW 횃불 한 개째: 표적 53/77 | 바닥 횃불@0 | 퀵슬롯 영혼의 활x1 가죽 물통x1 - 검x1 횃불x1 - | 슬롯 3
+AP THROW 횃불 두 개째: 표적 17/77 | 바닥 횃불@0 | 퀵슬롯 영혼의 활x1 가죽 물통x1 - 검x1 횃불x0 - | 슬롯 3
+AP THROW 새 횃불을 주우면 이어서 등록=true 표적 17/77 | 바닥 | 퀵슬롯 영혼의 활x1 가죽 물통x1 - 검x1 횃불x1 - | 슬롯 3
+[GAME] @@ 배지 해금: 사냥꾼 해금! (한 판에 투척 무기로 적을 10번 공격해서 사냥꾼 해금)
+AP THROW 되돌려 잡기 3점: 400번 가운데 303번 돌아옴 (다친 400번)
+AP THROW 되돌려 잡기 한 번: 표적 39/77 | 바닥 | 퀵슬롯 영혼의 활x1 가죽 물통x1 - 검x1 횃불x1 - | 슬롯 3 갑옷 가방에=true
+AP THROW 그 밖의 물건 비상식량: 표적 77/77 | 바닥 | 퀵슬롯 영혼의 활x1 가죽 물통x1 - 검x1 횃불x1 - | 슬롯 3  →  표적 69/77 | 바닥 비상식량@0 | 퀵슬롯 영혼의 활x1 가죽 물통x1 - 검x1 횃불x1 - | 슬롯 3
+[GAME] 물병이 깨지며 안에 든 액체가 무해하게 쏟아졌다.
+AP THROW 그 밖의 물건 치유 물약: 표적 77/77 | 바닥 | 퀵슬롯 영혼의 활x1 가죽 물통x1 - 검x1 횃불x1 - | 슬롯 3  →  표적 69/77 | 바닥 | 퀵슬롯 영혼의 활x1 가죽 물통x1 - 검x1 횃불x1 - | 슬롯 3
+AP THROW 그 밖의 물건 서리의 물약: 표적 77/77 | 바닥 | 퀵슬롯 영혼의 활x1 가죽 물통x1 - 검x1 횃불x1 - | 슬롯 3  →  표적 68/77 한기 | 바닥 | 퀵슬롯 영혼의 활x1 가죽 물통x1 - 검x1 횃불x1 - | 슬롯 3
+AP THROW 그 밖의 물건 신속엉겅퀴의 씨앗: 표적 77/77 | 바닥 | 퀵슬롯 영혼의 활x1 가죽 물통x1 - 검x1 횃불x1 - | 슬롯 3  →  표적 68/77 | 바닥 | 퀵슬롯 영혼의 활x1 가죽 물통x1 - 검x1 횃불x1 - | 슬롯 3
+AP THROW 그 밖의 물건 투척용 칼: 표적 77/77 | 바닥 | 퀵슬롯 영혼의 활x1 가죽 물통x1 - 검x1 횃불x1 - | 슬롯 3  →  표적 65/77 부착 | 바닥 | 퀵슬롯 영혼의 활x1 가죽 물통x1 - 검x1 횃불x1 - | 슬롯 3
+AP THROW 물약 속성: 힘의 물약=바위 치유 물약=생명 심안의 물약=수정 서리의 물약=냉기 액체 화염 물약=불 유독 가스의 물약=자연 신속의 물약=바람 투명화의 물약=어둠 부유의 물약=바람 마비 가스의 물약=번개 정화의 물약=물 경험의 물약=룬 불안정한 혼합물=혼돈
+AP THROW 추가 피해 / 활 평균 (0~3점): 0.5149579182826154 0.7771573250081804 0.9835696239197953 1.2352553064804237
+AP THROW 저장: 칸 3 모습 com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Sword@258d79be 검 번호 1=1
+AP THROW 등록 해제: 칸 3 퀵슬롯 비움=false 바로 쓰기=THROW
+[GAME] ** 투척 슬롯 3칸이 모두 찼습니다. 먼저 하나를 빼야 합니다.
+AP THROW 막대 등록 뒤 바로 쓰기=ZAP
+[GAME] 검: 투척 슬롯에서 뺐습니다.
+AP COIN 창 영어 슬롯 창 123x102 화면 135x300 넘침={}
+AP COIN 창 영어 투척수 120x232 화면 135x300 넘침={}
+AP COIN 창 가로 슬롯 창 124x102 화면 400x180 넘침={}
+AP COIN 창 가로 투척수 220x146 화면 400x180 넘침={}
+AP END p03_thrower turns=42 taken=0 maxHit=0 dodges=0 trapped=0 events={}
+[GAME] @@ 던전의 23층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+AP START p03_bows 화면층=23 level=HallsLevel feel=NONE view=8/8 lvl=20 HT=115 +1
+[GAME] @@ 배지 해금: 능숙한 몬스터 사냥꾼 (한 판에 적 50마리 처치)
+AP BOW 처음 SPIRIT '영혼의 활' +2 피해 3~10 힘 보너스 0.0 치명타 0.0 행동 [DROP, THROW, SHOOT, TRANSFORM] 그림 144
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+AP BOW 전직 SNIPER: SPIRIT '영혼의 활' +2 피해 3~10 힘 보너스 0.0 치명타 0.0 행동 [DROP, THROW, SHOOT, TRANSFORM] 그림 144
+AP COIN 창 활 창 SNIPER 120x185 화면 135x300 넘침={}
+AP COIN 창 변형 묻는 창 SNIPER 120x106 화면 135x300 넘침={}
+AP BOW 그대로 둔다 → SPIRIT
+[GAME] ++ 영혼의 활이 저격의 활로 변했습니다!
+AP BOW 변형한다 → SNIPER '저격의 활' +2 피해 3~10 힘 보너스 0.0 치명타 0.12 행동 [DROP, THROW, SHOOT] 그림 860 되풀이 막힘=true
+AP COIN 창 변형한 활 창 SNIPER 120x161 화면 135x300 넘침={}
+AP BOW 셈 SNIPER: 치명타 451/4000 속박 0 생장 0 (/1500) · 쏘는 시간 맨땅 1.0 풀 1.0 · 명중 85.08% → 표적지 89.56% · 평균 피해 8.99542
+AP BOW 한 발 SNIPER: 표적 388/400
+[GAME] ++ 영혼의 활에 새로운 힘이 깃든 것 같습니다. (활 아이템 창의 변형 단추)
+AP BOW 전직 WARDEN: SPIRIT '영혼의 활' +2 피해 3~10 힘 보너스 0.0 치명타 0.0 행동 [DROP, THROW, SHOOT, TRANSFORM] 그림 144
+AP COIN 창 활 창 WARDEN 120x185 화면 135x300 넘침={}
+AP COIN 창 변형 묻는 창 WARDEN 120x112 화면 135x300 넘침={}
+AP BOW 그대로 둔다 → SPIRIT
+[GAME] ++ 영혼의 활이 생명의 활로 변했습니다!
+AP BOW 변형한다 → WARDEN '생명의 활' +2 피해 3~10 힘 보너스 0.0 치명타 0.0 행동 [DROP, THROW, SHOOT] 그림 861 되풀이 막힘=true
+AP COIN 창 변형한 활 창 WARDEN 120x168 화면 135x300 넘침={}
+AP BOW 셈 WARDEN: 치명타 0/4000 속박 138 생장 154 (/1500) · 쏘는 시간 맨땅 1.0 풀 0.8333333 · 명중 85.1725% → 표적지 89.535% · 평균 피해 9.01436
+AP BOW 한 발 WARDEN: 표적 389/400
+[GAME] ++ 영혼의 활에 새로운 힘이 깃든 것 같습니다. (활 아이템 창의 변형 단추)
+AP BOW 전직 THROWER: SPIRIT '영혼의 활' +2 피해 3~10 힘 보너스 0.0 치명타 0.0 행동 [DROP, THROW, SHOOT, TRANSFORM] 그림 144
+AP COIN 창 활 창 THROWER 120x185 화면 135x300 넘침={}
+AP COIN 창 변형 묻는 창 THROWER 120x106 화면 135x300 넘침={}
+AP BOW 그대로 둔다 → SPIRIT
+[GAME] ++ 영혼의 활이 표적의 활로 변했습니다!
+AP BOW 변형한다 → THROWER '표적의 활' +2 피해 3~10 힘 보너스 1.4 치명타 0.0 행동 [DROP, THROW, SHOOT] 그림 862 되풀이 막힘=true
+AP COIN 창 변형한 활 창 THROWER 120x161 화면 135x300 넘침={}
+AP BOW 셈 THROWER: 치명타 0/4000 속박 0 생장 0 (/1500) · 쏘는 시간 맨땅 1.0 풀 1.0 · 명중 84.96% → 표적지 89.5375% · 평균 피해 10.39582
+AP BOW 한 발 THROWER: 표적 391/400 표적지
+AP BOW 29레벨 SPIRIT '영혼의 활' +5 피해 6~17 힘 보너스 0.0 치명타 0.0 행동 [DROP, THROW, SHOOT, TRANSFORM] 그림 144 진화=false
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 영혼의 활에 새로운 힘이 깃든 것 같습니다. (활 아이템 창의 변형 단추)
+[GAME] ++ 오래 함께한 영혼의 활이 눈부시게 빛납니다. 이제 진화할 수 있을 것 같습니다! (활 아이템 창의 진화 단추)
+[GAME] @@ 배지 해금: 최고의 탐험가 (30레벨 도달)
+AP BOW 30레벨 SPIRIT '영혼의 활' +6 피해 7~18 힘 보너스 0.0 치명타 0.0 행동 [DROP, THROW, SHOOT, TRANSFORM, EVOLVE] 그림 144 진화=true
+AP COIN 창 진화할 수 있는 활 창 120x191 화면 135x300 넘침={}
+AP COIN 창 진화 묻는 창 120x111 화면 135x300 넘침={}
+[GAME] ++ 영혼의 활이 영혼의 마법궁으로 진화했습니다!
+AP BOW 진화 → ARCANE '영혼의 마법궁' +7 피해 8~20 힘 보너스 3.0 치명타 0.2 행동 [DROP, THROW, SHOOT] 그림 845
+AP COIN 창 마법궁 창 120x179 화면 135x300 넘침={}
+AP BOW 줄 [1, 0] 세움=true
+AP BOW 관통 77 77 77 · 셋째 겨눔=true 날아갈 칸=셋째 true  →  55 52 54 계속 겨눔=첫째 true 차례=true
+AP BOW 줄 [-1, 0] 세움=true
+[GAME] @@ 배지 해금: 도적 해금! (한 판에 10번 기습 공격을 해서 도적 해금)
+AP BOW 관통 77 77 77 · 셋째 겨눔=true 날아갈 칸=셋째 true  →  52 56 56 계속 겨눔=첫째 true 차례=true
+AP BOW 줄 [0, 1] 세움=true
+AP BOW 관통 77 77 77 · 셋째 겨눔=true 날아갈 칸=셋째 true  →  53 45 51 계속 겨눔=첫째 true 차례=true
+AP BOW 줄 [1, 1] 세움=true
+AP BOW 관통 77 77 77 · 셋째 겨눔=true 날아갈 칸=셋째 true  →  53 55 50 계속 겨눔=첫째 true 차례=true
+[GAME] 당신은 드워프 수도승을(를) 쓰러뜨렸다.
+[GAME] 당신은 드워프 수도승을(를) 쓰러뜨렸다.
+AP BOW 둘째를 겨눠 뒤의 둘 처치: 50 0 0 살아 있음 false false 차례=true
+AP BOW 빈 칸: 77 77 77 → 77 77 77 차례=true
+AP BOW 가운데가 아군이면 건너뜀: 77 77 77 → 52 77 53
+AP BOW 저격수 표식 SPEED: 77 77 77 → 46 39 48 특수 끝남=true 차례=true
+AP BOW 저격수 표식 DAMAGE: 77 77 77 → 6 6 31 특수 끝남=true 차례=true
+AP BOW 저격수 표식 NONE: 77 77 77 → 60 60 43 특수 끝남=true 차례=true
+AP BOW 마법궁 셈: 치명타 794/4000 평균 피해 23.49579 (진화 전 19.00939 +6 · 35레벨 마법궁 +8)
+AP BOW 저장: ARCANE · 예전 저장 SPIRIT
+[GAME] @@ 배지 해금: 능숙한 인챈터 (강화 수치 6레벨 이상 도달)
+AP BOW 바닥에서 주움: ARCANE '영혼의 마법궁' +7 피해 8~20 힘 보너스 3.0 치명타 0.2 행동 [DROP, THROW, SHOOT] 그림 845
+AP COIN 창 영어 마법궁 120x199 화면 135x300 넘침={}
+AP COIN 창 영어 활 (변형·진화 둘 다) 120x204 화면 135x300 넘침={}
+AP COIN 창 영어 변형 묻는 창 120x106 화면 135x300 넘침={}
+AP COIN 창 영어 저격수 설명 120x212 화면 135x300 넘침={}
+AP COIN 창 저격수 설명 120x193 화면 135x300 넘침={}
+AP COIN 창 숲지기 설명 120x166 화면 135x300 넘침={}
+AP COIN 창 가로 활 창 220x145 화면 400x180 넘침={}
+AP COIN 창 가로 진화 묻는 창 144x111 화면 400x180 넘침={}
+AP END p03_bows turns=77 taken=0 maxHit=0 dodges=0 trapped=0 events={}
+AP DONE
