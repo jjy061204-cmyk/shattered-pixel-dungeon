@@ -1,0 +1,409 @@
+Note: /home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/SPD-classes/src/main/java/com/watabou/noosa/TextInput.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+Note: /home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/desktop/src/main/java/com/shatteredpixel/shatteredpixeldungeon/AutoPlay.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+[Controllers] added manager for application, 1 managers active
+[GAME] @@ 던전의 25층으로 올라왔다.
+[GAME] @@ 던전의 24층으로 돌아왔다.
+[GAME] ** 이 층엔 많은 비밀이 숨겨져 있는 것 같다...
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+AP START p02_early 화면층=24 level=HallsLevel feel=SECRETS view=8/8 lvl=5 HT=40 +0
+AP   mob 서큐버스 HT=8 gift=없음
+AP   mob 서큐버스 HT=8 gift=없음
+AP   mob 악마의 눈 HT=9 gift=없음
+AP   mob 악마의 눈 HT=9 gift=없음
+AP   mob 전갈 HT=10 gift=없음
+AP   mob 산성 전갈 HT=10 gift=없음
+AP   mob 리퍼 악마 HT=6 gift=없음
+AP   mob 리퍼 악마 HT=6 gift=없음
+AP   t1 boss=- enemies=17 taken=0 max=0
+[GAME] ** 리퍼 악마가 도약하려고 한다!
+[GAME] 당신은 서큐버스을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 불구가 되었다!
+[GAME] 당신은 리퍼 악마을(를) 쓰러뜨렸다.
+[GAME] 당신은 악마의 눈을(를) 쓰러뜨렸다.
+[GAME] 당신은 악마의 눈을(를) 쓰러뜨렸다.
+[GAME] 당신은 전갈을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 무언가를 눈치챘다.
+[GAME] 당신은 서큐버스을(를) 쓰러뜨렸다.
+[GAME] 당신은 서큐버스을(를) 쓰러뜨렸다.
+[GAME] @@ 소환수가 죽으면서, 이곳에 있는 악마의 기운이 감소한 느낌이 든다.
+[GAME] 당신은 악마 소환수을(를) 쓰러뜨렸다.
+AP   t21 boss=- enemies=9 taken=1 max=1
+AP   t41 boss=- enemies=9 taken=1 max=1
+[GAME] 치유 물약을(를) 얻었다.
+AP   t61 boss=- enemies=9 taken=1 max=1
+AP   t81 boss=- enemies=9 taken=1 max=1
+AP   t101 boss=- enemies=9 taken=1 max=1
+AP   t121 boss=- enemies=9 taken=1 max=1
+AP   t141 boss=- enemies=9 taken=1 max=1
+AP   t161 boss=- enemies=9 taken=1 max=1
+AP done
+AP END p02_early turns=161 taken=1 maxHit=1 dodges=0 trapped=0 events={}
+[GAME] @@ 던전의 23층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 초보 탐험가 (6레벨 도달)
+AP START p03_early 화면층=23 level=HallsLevel feel=NONE view=8/8 lvl=6 HT=45 +1
+AP   mob 서큐버스 HT=11 gift=없음
+AP   mob 서큐버스 HT=11 gift=없음
+AP   mob 악마의 눈 HT=13 gift=없음
+AP   mob 악마의 눈 HT=13 gift=없음
+AP   mob 전갈 HT=14 gift=없음
+AP   mob 산성 전갈 HT=14 gift=없음
+AP   mob 리퍼 악마 HT=8 gift=없음
+AP   mob 리퍼 악마 HT=8 gift=없음
+AP   t1 boss=- enemies=16 taken=0 max=0
+[GAME] 당신은 서큐버스을(를) 쓰러뜨렸다.
+[GAME] @@ 배지 해금: 초보 몬스터 사냥꾼 (한 판에 적 10마리 처치)
+[GAME] 당신은 산성 전갈을(를) 쓰러뜨렸다.
+[GAME] 당신은 악마의 눈을(를) 쓰러뜨렸다.
+[GAME] 당신은 리퍼 악마을(를) 쓰러뜨렸다.
+[GAME] 당신은 악마의 눈을(를) 쓰러뜨렸다.
+[GAME] 당신은 전갈을(를) 쓰러뜨렸다.
+[GAME] 당신은 악마의 눈을(를) 쓰러뜨렸다.
+[GAME] 당신은 서큐버스을(를) 쓰러뜨렸다.
+AP   t21 boss=- enemies=8 taken=10 max=3
+[GAME] ** 당신은 무언가를 눈치챘다.
+[GAME] ** 리퍼 악마가 도약하려고 한다!
+[GAME] 당신은 리퍼 악마을(를) 쓰러뜨렸다.
+[GAME] 당신은 악마의 눈을(를) 쓰러뜨렸다.
+[GAME] 당신은 서큐버스을(를) 쓰러뜨렸다.
+[GAME] 당신은 서큐버스을(를) 쓰러뜨렸다.
+[GAME] 당신은 서큐버스을(를) 쓰러뜨렸다.
+[GAME] 당신은 서큐버스을(를) 쓰러뜨렸다.
+AP   t41 boss=- enemies=3 taken=14 max=4
+[GAME] ** 리퍼 악마가 도약하려고 한다!
+[GAME] @@ 소환수가 죽으면서, 이곳에 있는 악마의 기운이 감소한 느낌이 든다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] 당신은 악마 소환수을(를) 쓰러뜨렸다.
+[GAME] 당신은 리퍼 악마을(를) 쓰러뜨렸다.
+[GAME] 당신은 악마의 눈을(를) 쓰러뜨렸다.
+[GAME] 당신은 악마의 눈을(를) 쓰러뜨렸다.
+[GAME] 당신은 서큐버스을(를) 쓰러뜨렸다.
+AP   t61 boss=- enemies=0 taken=8964 max=8950
+[GAME] 당신은 악마의 눈을(를) 쓰러뜨렸다.
+AP   t81 boss=- enemies=0 taken=8968 max=8950
+AP   t101 boss=- enemies=0 taken=8968 max=8950
+[GAME] 당신은 악마의 눈을(를) 쓰러뜨렸다.
+AP   t121 boss=- enemies=0 taken=8971 max=8950
+AP   t141 boss=- enemies=1 taken=8971 max=8950
+[GAME] 깊은 수면의 돌을(를) 얻었다.
+[GAME] 당신은 서큐버스을(를) 쓰러뜨렸다.
+AP   t161 boss=- enemies=0 taken=8971 max=8950
+AP done
+AP END p03_early turns=161 taken=8971 maxHit=8950 dodges=0 trapped=0 events={}
+[GAME] @@ 던전의 22층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+AP START p04_early 화면층=22 level=HallsLevel feel=NONE view=8/8 lvl=7 HT=50 +1
+AP   mob 서큐버스 HT=15 gift=없음
+AP   mob 서큐버스 HT=15 gift=없음
+AP   mob 악마의 눈 HT=17 gift=없음
+AP   mob 악마의 눈 HT=17 gift=없음
+AP   mob 전갈 HT=18 gift=없음
+AP   mob 산성 전갈 HT=18 gift=없음
+AP   mob 리퍼 악마 HT=10 gift=없음
+AP   mob 리퍼 악마 HT=10 gift=없음
+AP   t1 boss=- enemies=16 taken=0 max=0
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] 당신은 서큐버스을(를) 쓰러뜨렸다.
+[GAME] 당신은 서큐버스을(를) 쓰러뜨렸다.
+[GAME] ** 리퍼 악마가 도약하려고 한다!
+[GAME] ** 당신은 불구가 되었다!
+[GAME] 당신은 리퍼 악마을(를) 쓰러뜨렸다.
+[GAME] 당신은 악마의 눈을(를) 쓰러뜨렸다.
+[GAME] 당신은 전갈을(를) 쓰러뜨렸다.
+[GAME] 당신은 전갈을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 무언가를 눈치챘다.
+[GAME] 당신은 전갈을(를) 쓰러뜨렸다.
+AP   t21 boss=- enemies=9 taken=11 max=4
+[GAME] 당신은 악마의 눈을(를) 쓰러뜨렸다.
+[GAME] 당신은 서큐버스을(를) 쓰러뜨렸다.
+[GAME] 당신은 악마의 눈을(를) 쓰러뜨렸다.
+[GAME] ** 리퍼 악마가 도약하려고 한다!
+[GAME] ** 당신은 피를 흘린다!
+[GAME] 당신은 리퍼 악마을(를) 쓰러뜨렸다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] 당신은 서큐버스을(를) 쓰러뜨렸다.
+[GAME] 당신은 악마의 눈을(를) 쓰러뜨렸다.
+AP   t41 boss=- enemies=5 taken=8973 max=8946
+[GAME] 당신은 악마의 눈을(를) 쓰러뜨렸다.
+[GAME] 당신은 서큐버스을(를) 쓰러뜨렸다.
+[GAME] 당신은 리퍼 악마을(를) 쓰러뜨렸다.
+AP   t61 boss=- enemies=3 taken=8982 max=8946
+[GAME] 당신은 악마의 눈을(를) 쓰러뜨렸다.
+[GAME] 당신은 산성 전갈을(를) 쓰러뜨렸다.
+[GAME] 숨겨진 냉동 함정이(가) 발동했다!
+[GAME] 당신은 리퍼 악마을(를) 쓰러뜨렸다.
+[GAME] @@ 소환수가 죽으면서, 이곳에 있는 악마의 기운이 감소한 느낌이 든다.
+[GAME] @@ 배지 해금: 능숙한 몬스터 사냥꾼 (한 판에 적 50마리 처치)
+[GAME] 당신은 악마 소환수을(를) 쓰러뜨렸다.
+[GAME] 금화을(를) 얻었다.
+[GAME] 당신은 악마의 눈을(를) 쓰러뜨렸다.
+AP   t81 boss=- enemies=0 taken=8987 max=8946
+[GAME] 당신은 전갈을(를) 쓰러뜨렸다.
+AP   t101 boss=- enemies=0 taken=8987 max=8946
+AP   t121 boss=- enemies=1 taken=8987 max=8946
+[GAME] 당신은 악마의 눈을(를) 쓰러뜨렸다.
+AP   t141 boss=- enemies=0 taken=8991 max=8946
+AP   t161 boss=- enemies=1 taken=8991 max=8946
+AP done
+AP END p04_early turns=161 taken=8991 maxHit=8946 dodges=0 trapped=0 events={}
+[GAME] @@ 던전의 21층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+AP START p05_early 화면층=21 level=HallsLevel feel=NONE view=8/8 lvl=8 HT=55 +1
+AP   mob 서큐버스 HT=18 gift=없음
+AP   mob 서큐버스 HT=18 gift=없음
+AP   mob 악마의 눈 HT=21 gift=없음
+AP   mob 악마의 눈 HT=21 gift=없음
+AP   mob 전갈 HT=22 gift=없음
+AP   mob 산성 전갈 HT=22 gift=없음
+AP   mob 리퍼 악마 HT=13 gift=없음
+AP   mob 리퍼 악마 HT=13 gift=없음
+AP   t1 boss=- enemies=14 taken=0 max=0
+[GAME] 당신은 산성 전갈을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 불구가 되었다!
+[GAME] 당신은 리퍼 악마을(를) 쓰러뜨렸다.
+[GAME] 당신은 악마의 눈을(를) 쓰러뜨렸다.
+[GAME] 당신은 서큐버스을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 불구가 되었다!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] 당신은 전갈을(를) 쓰러뜨렸다.
+[GAME] 당신은 전갈을(를) 쓰러뜨렸다.
+AP   t21 boss=- enemies=8 taken=8956 max=8940
+[GAME] ** 당신은 무언가를 눈치챘다.
+[GAME] 당신은 서큐버스을(를) 쓰러뜨렸다.
+[GAME] 당신은 악마의 눈을(를) 쓰러뜨렸다.
+[GAME] 당신은 악마의 눈을(를) 쓰러뜨렸다.
+[GAME] 당신은 악마의 눈을(를) 쓰러뜨렸다.
+[GAME] 당신은 리퍼 악마을(를) 쓰러뜨렸다.
+AP   t41 boss=- enemies=4 taken=8964 max=8940
+[GAME] @@ 소환수가 죽으면서, 이곳에 있는 악마의 기운이 감소한 느낌이 든다.
+[GAME] 당신은 악마 소환수을(를) 쓰러뜨렸다.
+[GAME] ** 리퍼 악마가 도약하려고 한다!
+[GAME] ** 당신은 피를 흘린다!
+[GAME] 당신은 리퍼 악마을(를) 쓰러뜨렸다.
+[GAME] 당신은 서큐버스을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 불구가 되었다!
+[GAME] 당신은 전갈을(를) 쓰러뜨렸다.
+AP   t61 boss=- enemies=1 taken=8969 max=8940
+[GAME] 당신은 전갈을(를) 쓰러뜨렸다.
+AP   t81 boss=- enemies=0 taken=8972 max=8940
+[GAME] ** 당신은 불구가 되었다!
+[GAME] 당신은 전갈을(를) 쓰러뜨렸다.
+AP   t101 boss=- enemies=0 taken=8974 max=8940
+[GAME] 당신은 악마의 눈을(를) 쓰러뜨렸다.
+AP   t121 boss=- enemies=0 taken=8980 max=8940
+AP   t141 boss=- enemies=1 taken=8980 max=8940
+[GAME] 당신은 서큐버스을(를) 쓰러뜨렸다.
+AP   t161 boss=- enemies=0 taken=8980 max=8940
+AP done
+AP END p05_early turns=161 taken=8980 maxHit=8940 dodges=0 trapped=0 events={}
+[GAME] @@ 던전의 19층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+AP START p07_early 화면층=19 level=CityLevel feel=NONE view=8/8 lvl=10 HT=65 +2
+AP   mob 드워프 구울 HT=22 gift=없음
+AP   mob 드워프 구울 HT=22 gift=없음
+AP   mob 화염 정령 HT=29 gift=없음
+AP   mob 서리 정령 HT=29 gift=없음
+AP   mob 전기 정령 HT=29 gift=없음
+AP   mob 혼돈 정령 HT=29 gift=없음
+AP   mob 드워프 흑마법사 HT=32 gift=없음
+AP   mob 드워프 수도승 HT=32 gift=없음
+AP   mob 골렘 HT=49 gift=없음
+AP   t1 boss=- enemies=18 taken=0 max=0
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] 당신은 드워프 흑마법사을(를) 쓰러뜨렸다.
+[GAME] 당신은 골렘을(를) 쓰러뜨렸다.
+[GAME] ** 치유 물약이(가) 얼어붙었다!
+[GAME] 물병이 깨지며 안에 든 액체가 무해하게 쏟아졌다.
+AP   t21 boss=- enemies=18 taken=8974 max=8935
+[GAME] 당신은 화염 정령을(를) 쓰러뜨렸다.
+[GAME] 당신은 드워프 구울을(를) 쓰러뜨렸다.
+[GAME] 당신은 드워프 구울을(를) 쓰러뜨렸다.
+[GAME] 당신은 혼돈 정령을(를) 쓰러뜨렸다.
+[GAME] 당신은 전기 정령을(를) 쓰러뜨렸다.
+[GAME] 당신은 드워프 구울을(를) 쓰러뜨렸다.
+[GAME] 당신은 드워프 구울을(를) 쓰러뜨렸다.
+[GAME] ** 장비가 약해진 느낌을 받았다!
+AP   t41 boss=- enemies=11 taken=17944 max=8936
+[GAME] 당신은 드워프 흑마법사을(를) 쓰러뜨렸다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 능숙한 탐험가 (12레벨 도달)
+[GAME] 당신은 전기 정령을(를) 쓰러뜨렸다.
+[GAME] 당신은 드워프 수도승을(를) 쓰러뜨렸다.
+AP   t61 boss=- enemies=10 taken=35805 max=8936
+[GAME] 당신은 드워프 구울을(를) 쓰러뜨렸다.
+[GAME] 당신은 거대 피라냐을(를) 쓰러뜨렸다.
+[GAME] 당신은 거대 피라냐을(를) 쓰러뜨렸다.
+AP   t81 boss=- enemies=8 taken=35875 max=8936
+[GAME] 당신은 거대 피라냐을(를) 쓰러뜨렸다.
+[GAME] 당신은 드워프 구울을(를) 쓰러뜨렸다.
+AP   t101 boss=- enemies=5 taken=35884 max=8936
+[GAME] 당신은 드워프 구울을(를) 쓰러뜨렸다.
+AP   t121 boss=- enemies=3 taken=35887 max=8936
+[GAME] @@ 배지 해금: 초보 보물 사냥꾼 (한 판에 250골드 획득)
+[GAME] 금화을(를) 얻었다.
+AP   t141 boss=- enemies=3 taken=35887 max=8936
+AP   t161 boss=- enemies=3 taken=35887 max=8936
+AP done
+AP END p07_early turns=161 taken=35887 maxHit=8936 dodges=0 trapped=0 events={}
+[GAME] @@ 던전의 18층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+AP START p08_early 화면층=18 level=CityLevel feel=NONE view=8/8 lvl=12 HT=75 +2
+AP   mob 드워프 구울 HT=25 gift=없음
+AP   mob 드워프 구울 HT=25 gift=없음
+AP   mob 화염 정령 HT=33 gift=없음
+AP   mob 서리 정령 HT=33 gift=없음
+AP   mob 전기 정령 HT=33 gift=없음
+AP   mob 혼돈 정령 HT=33 gift=없음
+AP   mob 드워프 흑마법사 HT=36 gift=없음
+AP   mob 드워프 수도승 HT=36 gift=없음
+AP   mob 골렘 HT=56 gift=없음
+AP   t1 boss=- enemies=17 taken=0 max=0
+[GAME] 당신은 골렘을(를) 쓰러뜨렸다.
+[GAME] 당신은 드워프 구울을(를) 쓰러뜨렸다.
+[GAME] @@ 배지 해금: 베테랑 몬스터 사냥꾼 (한 판에 적 100마리 처치)
+[GAME] 당신은 서리 정령을(를) 쓰러뜨렸다.
+AP   t21 boss=- enemies=16 taken=50 max=11
+[GAME] 당신은 드워프 수도승을(를) 쓰러뜨렸다.
+[GAME] 당신은 전기 정령을(를) 쓰러뜨렸다.
+[GAME] 당신은 드워프 흑마법사을(를) 쓰러뜨렸다.
+[GAME] 당신은 화염 정령을(를) 쓰러뜨렸다.
+[GAME] 당신은 서리 정령을(를) 쓰러뜨렸다.
+[GAME] 당신은 거대 피라냐을(를) 쓰러뜨렸다.
+AP   t41 boss=- enemies=10 taken=96 max=11
+[GAME] 당신은 전기 정령을(를) 쓰러뜨렸다.
+[GAME] 당신은 드워프 수도승을(를) 쓰러뜨렸다.
+[GAME] 당신은 드워프 구울을(를) 쓰러뜨렸다.
+AP   t61 boss=- enemies=6 taken=99 max=11
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] 당신은 드워프 구울을(를) 쓰러뜨렸다.
+[GAME] 당신은 화염 정령을(를) 쓰러뜨렸다.
+[GAME] 당신은 드워프 구울을(를) 쓰러뜨렸다.
+[GAME] 당신은 드워프 구울을(를) 쓰러뜨렸다.
+[GAME] 당신은 혼돈 정령을(를) 쓰러뜨렸다.
+AP   t81 boss=- enemies=4 taken=9027 max=8920
+[GAME] 당신은 드워프 흑마법사을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 무언가를 눈치챘다.
+[GAME] 당신은 드워프 수도승을(를) 쓰러뜨렸다.
+AP   t101 boss=- enemies=2 taken=9041 max=8920
+[GAME] 당신은 드워프 구울을(를) 쓰러뜨렸다.
+[GAME] 당신은 드워프 흑마법사을(를) 쓰러뜨렸다.
+[GAME] 당신은 전기 정령을(를) 쓰러뜨렸다.
+AP   t121 boss=- enemies=0 taken=9049 max=8920
+AP   t141 boss=- enemies=1 taken=9049 max=8920
+[GAME] 당신은 드워프 흑마법사을(를) 쓰러뜨렸다.
+AP   t161 boss=- enemies=0 taken=9049 max=8920
+AP done
+AP END p08_early turns=161 taken=9049 maxHit=8920 dodges=0 trapped=0 events={}
+[GAME] @@ 던전의 17층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+AP START p09_early 화면층=17 level=CityLevel feel=NONE view=8/8 lvl=13 HT=80 +3
+AP   mob 드워프 구울 HT=28 gift=없음
+AP   mob 드워프 구울 HT=28 gift=없음
+AP   mob 화염 정령 HT=37 gift=없음
+AP   mob 서리 정령 HT=37 gift=없음
+AP   mob 전기 정령 HT=37 gift=없음
+AP   mob 혼돈 정령 HT=37 gift=없음
+AP   mob 드워프 흑마법사 HT=40 gift=없음
+AP   mob 드워프 수도승 HT=40 gift=없음
+AP   mob 골렘 HT=62 gift=없음
+AP   t1 boss=- enemies=17 taken=0 max=0
+[GAME] 당신은 골렘을(를) 쓰러뜨렸다.
+[GAME] 당신은 혼돈 정령을(를) 쓰러뜨렸다.
+[GAME] 당신은 드워프 구울을(를) 쓰러뜨렸다.
+[GAME] 당신은 드워프 흑마법사을(를) 쓰러뜨렸다.
+AP   t21 boss=- enemies=15 taken=11 max=8
+[GAME] 당신은 드워프 수도승을(를) 쓰러뜨렸다.
+[GAME] 당신은 전기 정령을(를) 쓰러뜨렸다.
+[GAME] 당신은 드워프 수도승을(를) 쓰러뜨렸다.
+AP   t41 boss=- enemies=12 taken=11 max=8
+[GAME] 당신은 드워프 구울을(를) 쓰러뜨렸다.
+[GAME] 당신은 드워프 흑마법사을(를) 쓰러뜨렸다.
+[GAME] 당신은 드워프 구울을(를) 쓰러뜨렸다.
+[GAME] 숨겨진 산성 점액 함정이(가) 발동했다!
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+AP   t61 boss=- enemies=7 taken=15 max=8
+[GAME] ** 당신은 무언가를 눈치챘다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] 당신은 골렘을(를) 쓰러뜨렸다.
+AP   t81 boss=- enemies=6 taken=8971 max=8917
+[GAME] 당신은 서리 정령을(를) 쓰러뜨렸다.
+[GAME] 당신은 화염 정령을(를) 쓰러뜨렸다.
+[GAME] 당신은 드워프 수도승을(를) 쓰러뜨렸다.
+[GAME] 당신은 드워프 수도승을(를) 쓰러뜨렸다.
+[GAME] 당신은 전기 정령을(를) 쓰러뜨렸다.
+AP   t101 boss=- enemies=2 taken=8984 max=8917
+[GAME] 당신은 드워프 흑마법사을(를) 쓰러뜨렸다.
+[GAME] ** 장비가 약해진 느낌을 받았다!
+[GAME] 당신은 드워프 흑마법사을(를) 쓰러뜨렸다.
+AP   t121 boss=- enemies=0 taken=26822 max=8923
+[GAME] 숨겨진 쇠덫 함정이(가) 발동했다!
+[GAME] ** 당신은 피를 흘린다!
+[GAME] ** 당신은 불구가 되었다!
+[GAME] 당신은 드워프 흑마법사을(를) 쓰러뜨렸다.
+[GAME] 당신은 서리 정령을(를) 쓰러뜨렸다.
+AP   t141 boss=- enemies=0 taken=26839 max=8923
+AP   t161 boss=- enemies=1 taken=26839 max=8923
+AP done
+AP END p09_early turns=161 taken=26839 maxHit=8923 dodges=0 trapped=0 events={}
+[GAME] @@ 던전의 16층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+AP START p10_early 화면층=16 level=CityLevel feel=NONE view=8/8 lvl=14 HT=85 +3
+AP   mob 드워프 구울 HT=29 gift=없음
+AP   mob 드워프 구울 HT=29 gift=없음
+AP   mob 화염 정령 HT=39 gift=없음
+AP   mob 서리 정령 HT=39 gift=없음
+AP   mob 전기 정령 HT=39 gift=없음
+AP   mob 혼돈 정령 HT=39 gift=없음
+AP   mob 드워프 흑마법사 HT=42 gift=없음
+AP   mob 드워프 수도승 HT=42 gift=없음
+AP   mob 골렘 HT=66 gift=없음
+AP   t1 boss=- enemies=12 taken=0 max=0
+[GAME] 당신은 골렘을(를) 쓰러뜨렸다.
+[GAME] 당신은 전기 정령을(를) 쓰러뜨렸다.
+[GAME] 당신은 드워프 구울을(를) 쓰러뜨렸다.
+AP   t21 boss=- enemies=11 taken=70 max=14
+[GAME] 당신은 화염 정령을(를) 쓰러뜨렸다.
+[GAME] 당신은 서리 정령을(를) 쓰러뜨렸다.
+[GAME] 당신은 혼돈 정령을(를) 쓰러뜨렸다.
+[GAME] 당신은 드워프 구울을(를) 쓰러뜨렸다.
+[GAME] 당신은 드워프 흑마법사을(를) 쓰러뜨렸다.
+AP   t41 boss=- enemies=4 taken=85 max=14
+[GAME] 당신은 드워프 흑마법사을(를) 쓰러뜨렸다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] 당신은 서리 정령을(를) 쓰러뜨렸다.
+[GAME] 당신은 드워프 수도승을(를) 쓰러뜨렸다.
+AP   t61 boss=- enemies=2 taken=9004 max=8910
+[GAME] 당신은 드워프 흑마법사을(를) 쓰러뜨렸다.
+AP   t81 boss=- enemies=1 taken=9004 max=8910
+AP   t101 boss=- enemies=1 taken=9004 max=8910
+AP   t121 boss=- enemies=1 taken=9004 max=8910
+AP   t141 boss=- enemies=1 taken=9004 max=8910
+AP   t161 boss=- enemies=1 taken=9004 max=8910
+AP done
+AP END p10_early turns=161 taken=9004 maxHit=8910 dodges=0 trapped=0 events={}
+AP DONE
