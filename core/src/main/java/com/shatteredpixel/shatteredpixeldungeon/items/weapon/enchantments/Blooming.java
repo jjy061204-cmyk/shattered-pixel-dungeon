@@ -59,41 +59,46 @@ public class Blooming extends Weapon.Enchantment {
 				plants = (float)Math.floor(plants);
 			}
 			
-			if (plantGrass(defender.pos)){
-				plants--;
-				if (plants <= 0){
-					return damage;
-				}
-			}
-			
-			ArrayList<Integer> positions = new ArrayList<>();
-			for (int i : PathFinder.NEIGHBOURS8){
-				if (defender.pos + i != attacker.pos) {
-					positions.add(defender.pos + i);
-				}
-			}
-			Random.shuffle( positions );
+			grow(attacker, defender, plants);
 
-			//The attacker's position is always lowest priority
-			if (Dungeon.level.adjacent(attacker.pos, defender.pos)){
-				positions.add(attacker.pos);
-			}
-
-			for (int i : positions){
-				if (plantGrass(i)){
-					plants--;
-					if (plants <= 0) {
-						return damage;
-					}
-				}
-			}
-			
 		}
 		
 		return damage;
 	}
+
+	//모드: 숲지기의 생명의 활도 같은 생장을 씀 (원작 코드를 떼어 냄)
+	public static void grow(Char attacker, Char defender, float plants){
+		if (plantGrass(defender.pos)){
+			plants--;
+			if (plants <= 0){
+				return;
+			}
+		}
+
+		ArrayList<Integer> positions = new ArrayList<>();
+		for (int i : PathFinder.NEIGHBOURS8){
+			if (defender.pos + i != attacker.pos) {
+				positions.add(defender.pos + i);
+			}
+		}
+		Random.shuffle( positions );
+
+		//The attacker's position is always lowest priority
+		if (Dungeon.level.adjacent(attacker.pos, defender.pos)){
+			positions.add(attacker.pos);
+		}
+
+		for (int i : positions){
+			if (plantGrass(i)){
+				plants--;
+				if (plants <= 0) {
+					return;
+				}
+			}
+		}
+	}
 	
-	private boolean plantGrass(int cell){
+	private static boolean plantGrass(int cell){
 		int t = Dungeon.level.map[cell];
 		if ((t == Terrain.EMPTY || t == Terrain.EMPTY_DECO || t == Terrain.EMBERS
 				|| t == Terrain.GRASS || t == Terrain.FURROWED_GRASS)

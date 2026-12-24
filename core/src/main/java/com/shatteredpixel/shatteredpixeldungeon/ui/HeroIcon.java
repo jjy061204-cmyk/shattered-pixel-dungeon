@@ -72,6 +72,9 @@ public class HeroIcon extends Image {
 	//모드: 어나더 마스터의 전직 (tools/art-src/another/master_subs.py)
 	public static final int CHIP_SHOOTER      = 116;
 	public static final int EDGE_GAMBLER      = 117;
+	//모드: 사냥꾼의 세 번째 전직 투척수와 투척 슬롯 버튼 (tools/art-src/thrower/thrower_art.py)
+	public static final int THROWER           = 118;
+	public static final int THROW_BELT        = 119;
 
 	//abilities
 	public static final int HEROIC_LEAP     = 16;

@@ -133,6 +133,10 @@ public class TengusMask extends Item {
 			Buff.affect(curUser, com.shatteredpixel.shatteredpixeldungeon.actors.buffs.LuckyChips.class)
 					.gain( com.shatteredpixel.shatteredpixeldungeon.items.gacha.Gacha.EDGE_CHIPS );
 		}
+		//모드: 사냥꾼 투척수는 투척 슬롯 버튼
+		if (way == HeroSubClass.THROWER){
+			Buff.affect(curUser, com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ThrowerBelt.class).refreshButton();
+		}
 		if (way == HeroSubClass.FLYING_BLADE){
 			Buff.affect(curUser, com.shatteredpixel.shatteredpixeldungeon.actors.buffs.FlyingClay.class).refreshButton();
 		}
@@ -144,6 +148,8 @@ public class TengusMask extends Item {
 		e.pos(e.x-2, e.y-6, 4, 4);
 		e.start(Speck.factory(Speck.MASK), 0.05f, 20);
 		GLog.p( Messages.get(this, "used"));
+		//모드: 사냥꾼의 영혼의 활에 새로운 힘이 깃듦 (변형은 활 아이템 창에서 고름)
+		com.shatteredpixel.shatteredpixeldungeon.items.weapon.SpiritBow.hint( curUser );
 		
 	}
 }

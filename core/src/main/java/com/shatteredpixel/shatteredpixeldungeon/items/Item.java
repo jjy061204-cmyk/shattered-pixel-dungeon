@@ -30,6 +30,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Blindness;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Degrade;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ThrowerBelt;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Belongings;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent;
@@ -93,6 +94,10 @@ public class Item implements Bundlable {
 	public int limitBreak = 1;
 	//모드: 평행세계 장비가 세는 값 (공격 횟수, 마지막 적 등 — ParallelGear)
 	public int parCount = 0;
+	//모드: 투척수의 투척 슬롯에 등록된 번호 (0이면 등록 안 됨, ThrowerBelt)
+	public int throwId = 0;
+	//모드: 장착한 채 던질 때 원래 있던 퀵슬롯 자리를 잠깐 기억
+	protected int quickMemo = -1;
 	
 	// Unique items persist through revival
 	public boolean unique = false;
@@ -119,10 +124,13 @@ public class Item implements Bundlable {
 		actions.add( AC_THROW );
 		//모드: 뽑기 장비 돌파 (같은 장비를 합침)
 		if (com.shatteredpixel.shatteredpixeldungeon.items.gacha.Gacha.canBreak( hero, this )) actions.add( com.shatteredpixel.shatteredpixeldungeon.items.gacha.Gacha.AC_BREAK );
+		//모드: 투척수의 투척 슬롯 등록·해제
+		if (ThrowerBelt.canRegister( hero, this )) actions.add( ThrowerBelt.AC_BELT );
 		return actions;
 	}
 
 	public String actionName(String action, Hero hero){
+		if (action.equals( ThrowerBelt.AC_BELT ) && ThrowerBelt.registered( this )) return Messages.get( Item.class, "ac_belt_off" );
 		return Messages.get(this, "ac_" + action);
 	}
 
@@ -172,6 +180,10 @@ public class Item implements Bundlable {
 
 			com.shatteredpixel.shatteredpixeldungeon.items.gacha.Gacha.selectBreak( hero, this );
 
+		} else if (action.equals( ThrowerBelt.AC_BELT )) {
+
+			ThrowerBelt.toggle( hero, this );
+
 		} else if (action.equals( AC_DROP )) {
 			
 			if (hero.belongings.backpack.contains(this) || isEquipped(hero)) {
@@ -193,10 +205,23 @@ public class Item implements Bundlable {
 	}
 	
 	public void execute( Hero hero ) {
-		String action = defaultAction();
+		String action = quickAction();
 		if (action != null) {
-			execute(hero, defaultAction());
+			execute(hero, action);
 		}
+	}
+
+	//모드: 퀵슬롯·가방에서 바로 쓸 때의 행동. 투척수가 등록한 아이템은 무엇이든 던지기 (평소엔 defaultAction 그대로)
+	public final String quickAction(){
+		return ThrowerBelt.registered( this ) ? AC_THROW : defaultAction();
+	}
+
+	public final boolean quickTargets(){
+		return usesTargeting || ThrowerBelt.registered( this );
+	}
+
+	public final int quickAim( Hero user, int dst ){
+		return ThrowerBelt.registered( this ) ? throwPos( user, dst ) : targetingPos( user, dst );
 	}
 	
 	protected void onThrow( int cell ) {
@@ -220,6 +245,7 @@ public class Item implements Bundlable {
 		if (quantity <= 0){
 			return true;
 		}
+		ThrowerBelt.onCollect( this );   //모드: 투척 슬롯이 비어 기다리던 같은 종류(횃불 등)면 이어서 등록
 
 		ArrayList<Item> items = container.items;
 
@@ -242,6 +268,7 @@ public class Item implements Bundlable {
 		if (stackable) {
 			for (Item item:items) {
 				if (isSimilar( item )) {
+					if (throwId != 0 && item.throwId == 0) item.throwId = throwId;
 					item.merge( this );
 					item.updateQuickslot();
 					if (Dungeon.hero != null && Dungeon.hero.isAlive()) {
@@ -591,6 +618,7 @@ public class Item implements Bundlable {
 		
 		item.quantity = 0;
 		item.level = level;
+		item.throwId = throwId;
 		return item;
 	}
 	
@@ -631,6 +659,7 @@ public class Item implements Bundlable {
 		if (masterForged)           bundle.put( MASTER_FORGED, true );
 		if (limitBreak > 1)         bundle.put( "limit_break", limitBreak );
 		if (parCount != 0)          bundle.put( "par_count", parCount );
+		if (throwId != 0)           bundle.put( "throw_id", throwId );
 	}
 	
 	@Override
@@ -660,6 +689,7 @@ public class Item implements Bundlable {
 		masterForged = bundle.getBoolean( MASTER_FORGED );
 		limitBreak = bundle.contains( "limit_break" ) ? bundle.getInt( "limit_break" ) : 1;
 		parCount = bundle.getInt( "par_count" );
+		throwId = bundle.getInt( "throw_id" );
 	}
 
 	public int targetingPos( Hero user, int dst ){
@@ -685,7 +715,8 @@ public class Item implements Bundlable {
 		Char enemy = Actor.findChar( cell );
 		QuickSlotButton.target(enemy);
 		
-		final float delay = castDelay(user, cell);
+		final float delay = enemy != null && enemy != user && ThrowerBelt.registered( this )
+				? ThrowerBelt.delay( user, this ) : castDelay(user, cell);
 
 		if (enemy != null) {
 			((MissileSprite) user.sprite.parent.recycle(MissileSprite.class)).
@@ -696,8 +727,8 @@ public class Item implements Bundlable {
 						@Override
 						public void call() {
 							curUser = user;
-							Item i = Item.this.detach(user.belongings.backpack);
-							if (i != null) i.onThrow(cell);
+							Item i = detachToThrow(user);
+							if (i != null) land(user, i, cell);
 							if (curUser.hasTalent(Talent.IMPROVISED_PROJECTILES)
 									&& !(Item.this instanceof MissileWeapon)
 									&& curUser.buff(Talent.ImprovisedProjectileCooldown.class) == null){
@@ -724,15 +755,39 @@ public class Item implements Bundlable {
 						@Override
 						public void call() {
 							curUser = user;
-							Item i = Item.this.detach(user.belongings.backpack);
+							Item i = detachToThrow(user);
 							user.spend(delay);
-							if (i != null) i.onThrow(cell);
+							if (i != null) land(user, i, cell);
 							user.next();
 						}
 					});
 		}
 	}
 	
+	//모드: 투척수가 등록한 아이템은 하나뿐이라도 퀵슬롯 자리를 비워 두지 않고, 주우면 그 자리로 돌아옴
+	private Item detachToThrow( Hero user ){
+		int slot = ThrowerBelt.registered( this ) ? Math.max( quickMemo, Dungeon.quickslot.getSlot( this ) ) : -1;
+		quickMemo = -1;
+		Item i = detach( user.belongings.backpack );
+		if (slot != -1 && Dungeon.quickslot.getItem( slot ) == null){
+			Item hold = virtual();
+			if (hold != null) Dungeon.quickslot.setSlot( slot, hold );
+			updateQuickslot();
+		}
+		return i;
+	}
+
+	//모드: 던진 물건이 닿은 자리. 투척수가 등록한 아이템은 투척 무기처럼 때리고(손으로 돌아오기도 함),
+	// 투척 무기가 아닌 다른 물건은 추가 피해를 준 뒤 원래대로 처리
+	private static void land( Hero user, Item i, int cell ){
+		if (ThrowerBelt.registered( i )){
+			if (ThrowerBelt.hurl( user, i, cell )) return;
+		} else {
+			ThrowerBelt.extraHit( user, i, cell );
+		}
+		i.onThrow( cell );
+	}
+
 	public float castDelay( Char user, int cell ){
 		return TIME_TO_THROW;
 	}

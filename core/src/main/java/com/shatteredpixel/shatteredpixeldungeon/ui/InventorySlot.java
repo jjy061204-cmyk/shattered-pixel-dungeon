@@ -107,6 +107,9 @@ public class InventorySlot extends ItemSlot {
 				}
 			}
 
+			//모드: 투척수의 투척 슬롯에 등록한 아이템은 초록빛 칸
+			if (com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ThrowerBelt.registered( item )) bg.ga += 0.28f;
+
 			if (item.name() == null) {
 				enable( false );
 			} else if (Dungeon.hero.belongings.lostInventory()

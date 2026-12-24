@@ -89,7 +89,9 @@ public class QuickSlot {
 
 	public void replacePlaceholder(Item item) {
 		for (int i = 0; i < SIZE; i++) {
-			if (isPlaceholder(i) && item.isSimilar(getItem(i))) {
+			//모드: 투척수가 등록한 아이템의 빈자리는 바로 그 아이템(쌓이는 것은 같은 종류)만 채움
+			int id = getItem(i) == null ? 0 : getItem(i).throwId;
+			if (isPlaceholder(i) && item.isSimilar(getItem(i)) && (id == 0 || item.stackable || id == item.throwId)) {
 				setSlot(i, item);
 			}
 		}

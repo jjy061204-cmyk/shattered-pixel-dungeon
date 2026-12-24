@@ -62,7 +62,7 @@ public class WndUseItem extends WndInfoItem {
 							item.execute(Dungeon.hero, action);
 						}
 						Item.updateQuickslot();
-						if (action.equals(item.defaultAction()) && item.usesTargeting && owner == null) {
+						if (action.equals(item.quickAction()) && item.quickTargets() && owner == null) {
 							InventoryPane.useTargeting();
 						}
 					}
@@ -71,8 +71,11 @@ public class WndUseItem extends WndInfoItem {
 				buttons.add(btn);
 				add(btn);
 
-				if (action.equals(item.defaultAction())) {
+				if (action.equals(item.quickAction())) {
 					btn.textColor(TITLE_COLOR);
+				} else if (action.equals( com.shatteredpixel.shatteredpixeldungeon.items.weapon.SpiritBow.AC_TRANSFORM )
+						|| action.equals( com.shatteredpixel.shatteredpixeldungeon.items.weapon.SpiritBow.AC_EVOLVE )) {
+					btn.textColor( 0x9CECFF );   //모드: 활에 깃든 새 힘
 				}
 
 			}

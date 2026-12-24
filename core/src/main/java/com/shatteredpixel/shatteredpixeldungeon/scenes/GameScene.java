@@ -683,6 +683,9 @@ public class GameScene extends PixelScene {
 				GLog.h(Messages.get(this, "return"), com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.floor());
 			}
 
+			//모드: 예전에 전직해 둔 사냥꾼도 활의 새 힘을 알 수 있게
+			com.shatteredpixel.shatteredpixeldungeon.items.weapon.SpiritBow.hint( Dungeon.hero );
+
 			if (Dungeon.hero.hasTalent(Talent.ROGUES_FORESIGHT)
 					&& Dungeon.level instanceof RegularLevel && Dungeon.branch == 0){
 				int reqSecrets = Dungeon.level.feeling == Level.Feeling.SECRETS ? 2 : 1;

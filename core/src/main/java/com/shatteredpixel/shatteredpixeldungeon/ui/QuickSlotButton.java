@@ -100,7 +100,7 @@ public class QuickSlotButton extends Button {
 					if (Dungeon.hero.belongings.contains(item) && !GameScene.cancel()) {
 						GameScene.centerNextWndOnInvPane();
 						item.execute(Dungeon.hero);
-						if (item.usesTargeting) {
+						if (item.quickTargets()) {
 							useTargeting();
 						}
 					}
@@ -247,7 +247,7 @@ public class QuickSlotButton extends Button {
 
 		@Override
 		public boolean itemSelectable(Item item) {
-			return item.defaultAction() != null;
+			return item.quickAction() != null;
 		}
 
 		@Override
@@ -355,7 +355,7 @@ public class QuickSlotButton extends Button {
 		}
 
 		//first try to directly target
-		if (item.targetingPos(Dungeon.hero, target.pos) == target.pos) {
+		if (item.quickAim(Dungeon.hero, target.pos) == target.pos) {
 			return target.pos;
 		}
 
@@ -363,7 +363,7 @@ public class QuickSlotButton extends Button {
 		PathFinder.buildDistanceMap( target.pos, BArray.not( new boolean[Dungeon.level.length()], null ), 2 );
 		for (int i = 0; i < PathFinder.distance.length; i++) {
 			if (PathFinder.distance[i] < Integer.MAX_VALUE
-					&& item.targetingPos(Dungeon.hero, i) == target.pos)
+					&& item.quickAim(Dungeon.hero, i) == target.pos)
 				return i;
 		}
 

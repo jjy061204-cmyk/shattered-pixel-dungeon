@@ -272,6 +272,8 @@ public enum Talent {
 	//마스터의 전직 (12-25): 칩 슈터 (거스름돈 · 도탄 · 두둑한 밑천) / 극한의 승부사 (벼랑 끝 승부 · 티끌 모아 태산 · 별의 위광)
 	CHANGE_BACK(414, 3), RICOCHET(415, 3), DEEP_POCKETS(416, 3),
 	CLIFF_EDGE(417, 3), GRAINS_TO_MOUNTAIN(418, 3), STAR_MAJESTY(419, 3),
+	//모드: 사냥꾼 투척수 T3 (되돌려 잡기 · 묵직한 투척 · 뭐든지 투척)
+	RETURNING_GRIP(420, 3), HEFTY_THROW(421, 3), ANYTHING_FLIES(422, 3),
 	//모드: 어나더 테이머 '소환사' T1 (소환사의 간식 · 비전의 잉크 · 성좌의 연계 · 수호 문양)
 	SUMMONERS_SNACK(403), ARCANE_INK(404), ASTRAL_LINK(405), WARD_SIGIL(406),
 	//소환사 T2 (별빛 성장 · 소환 훈련 · 에테르 육체 · 공명하는 휴식 · 별의 배열)
@@ -1730,6 +1732,9 @@ public enum Talent {
 				break;
 			case CHIP_SHOOTER:
 				Collections.addAll(tierTalents, CHANGE_BACK, RICOCHET, DEEP_POCKETS);
+				break;
+			case THROWER:
+				Collections.addAll(tierTalents, RETURNING_GRIP, HEFTY_THROW, ANYTHING_FLIES);
 				break;
 			case EDGE_GAMBLER:
 				Collections.addAll(tierTalents, CLIFF_EDGE, GRAINS_TO_MOUNTAIN, STAR_MAJESTY);

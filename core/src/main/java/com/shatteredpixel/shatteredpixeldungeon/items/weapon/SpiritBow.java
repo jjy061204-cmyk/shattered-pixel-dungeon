@@ -21,6 +21,18 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.items.weapon;
 
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Bullseye;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Roots;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.enchantments.Blooming;
+import com.shatteredpixel.shatteredpixeldungeon.levels.Terrain;
+import com.shatteredpixel.shatteredpixeldungeon.effects.ArcaneBowFX;
+import com.shatteredpixel.shatteredpixeldungeon.effects.Flare;
+import com.shatteredpixel.shatteredpixeldungeon.mechanics.Ballistica;
+import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite;
+import com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonTilemap;
+import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
+import com.shatteredpixel.shatteredpixeldungeon.windows.WndOptions;
+import com.watabou.utils.Bundle;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
@@ -69,6 +81,207 @@ public class SpiritBow extends Weapon {
 		bones = false;
 	}
 	
+	public static final String AC_TRANSFORM = "TRANSFORM";
+	public static final String AC_EVOLVE    = "EVOLVE";
+
+	//모드: 사냥꾼이 전직하면 활에 새 힘이 깃들고, 원하면 '변형'할 수 있음 (12-25, 사용자 결정: 할지 말지 고름, 되돌릴 수 없음)
+	// 저격의 활: 레벨마다 1%의 치명타(2배) / 생명의 활: 드물게 속박 또는 생장, 풀 위에서 +20% 공격 속도 / 표적의 활: 표적지 표식, 힘의 10% 추가 피해
+	//변형하지 않은 채 30레벨이 되면 '영혼의 마법궁'으로 진화할 수 있음: 5레벨만큼 센 피해와 강화 +1(30레벨에 +7), 힘의 15% 추가 피해, 치명타 20%, 적 관통
+	public enum Form {
+		SPIRIT, SNIPER, WARDEN, THROWER, ARCANE;
+		public String key(){ return name().toLowerCase(); }
+		public int image(){
+			switch (this){
+				case SPIRIT: return ItemSpriteSheet.SPIRIT_BOW;
+				case ARCANE: return ItemSpriteSheet.ARCANE_BOW;
+				default:     return ItemSpriteSheet.SUBCLASS_BOW + ordinal() - 1;
+			}
+		}
+	}
+
+	public static final float CRIT_PER_LEVEL = 0.01f;
+	public static final float LIFE_CHANCE = 0.1f;          //속박 10%, 생장 10%
+	public static final float GRASS_SPEED = 0.2f;
+	public static final float STR_BONUS = 0.1f;
+	public static final int   EVOLVE_LEVEL = 30;
+	public static final float ARCANE_CRIT = 0.2f;
+	public static final float ARCANE_STR = 0.15f;
+	public static final int   ARCANE_LEVELS = 5;           //피해와 강화 수치를 셀 때 더하는 레벨
+
+	private Form form = Form.SPIRIT;
+	private boolean powerHinted = false, evolveHinted = false;
+
+	public Form form(){
+		return form;
+	}
+
+	public static Form ofSubclass( Hero h ){
+		if (h == null || h.subClass == null) return Form.SPIRIT;
+		switch (h.subClass){
+			case SNIPER:  return Form.SNIPER;
+			case WARDEN:  return Form.WARDEN;
+			case THROWER: return Form.THROWER;
+			default:      return Form.SPIRIT;
+		}
+	}
+
+	public boolean canTransform( Hero h ){
+		return form == Form.SPIRIT && ofSubclass( h ) != Form.SPIRIT;
+	}
+
+	public boolean canEvolve( Hero h ){
+		return form == Form.SPIRIT && h != null && h.lvl >= EVOLVE_LEVEL;
+	}
+
+	//변형·진화할 수 있게 된 순간 한 번씩만 알림 (전직·레벨 업·이어하기 때 불림)
+	public static void hint( Hero hero ){
+		if (hero == null || !hero.isAlive()) return;
+		SpiritBow b = hero.belongings.getItem( SpiritBow.class );
+		if (b == null) return;
+		boolean told = false;
+		if (!b.powerHinted && b.canTransform( hero )){
+			b.powerHinted = told = true;
+			GLog.p( Messages.get( SpiritBow.class, "power_hint" ) );
+		}
+		if (!b.evolveHinted && b.canEvolve( hero )){
+			b.evolveHinted = told = true;
+			GLog.p( Messages.get( SpiritBow.class, "evolve_hint" ) );
+		}
+		if (told && hero.sprite != null && hero.sprite.parent != null) ArcaneBowFX.motes( hero.sprite, 12 );
+	}
+
+	private void confirm( final Hero hero, final Form to ){
+		GameScene.show( new WndOptions( new ItemSprite( to.image(), null ),
+				Messages.titleCase( formName( to ) ),
+				Messages.get( SpiritBow.class, to == Form.ARCANE ? "evolve_ask" : "transform_ask", effectDesc( to ) ),
+				Messages.get( SpiritBow.class, to == Form.ARCANE ? "evolve_yes" : "transform_yes" ),
+				Messages.get( SpiritBow.class, "transform_no" ) ){
+			@Override
+			protected void onSelect( int index ) {
+				if (index == 0 && hero.isAlive() && hero.belongings.contains( SpiritBow.this )
+						&& (to == Form.ARCANE ? canEvolve( hero ) : canTransform( hero ))) become( hero, to );
+			}
+		} );
+	}
+
+	public void become( Hero hero, Form to ){
+		form = to;
+		updateQuickslot();
+		GLog.p( Messages.get( SpiritBow.class, to == Form.ARCANE ? "evolved" : "changed", formName( to ) ) );
+		hero.sprite.operate( hero.pos );
+		if (to == Form.ARCANE){
+			Sample.INSTANCE.play( Assets.Sounds.MASTERY );
+			Sample.INSTANCE.play( Assets.Sounds.CHARGEUP, 0.7f, 1.1f );
+			new Flare( 8, 40 ).color( 0x58C8FF, true ).show( hero.sprite, 2.2f );
+			ArcaneBowFX.motes( hero.sprite, 30 );
+			ArcaneBowFX.burst( hero.sprite.center(), false );
+		} else {
+			Sample.INSTANCE.play( Assets.Sounds.EVOKE );
+			if (to == Form.WARDEN) hero.sprite.emitter().burst( LeafParticle.GENERAL, 16 );
+			else ArcaneBowFX.motes( hero.sprite, 16 );
+		}
+		hero.spendAndNext( Actor.TICK );
+	}
+
+	public float critChance( Hero hero ){
+		return critChance( form, hero );
+	}
+	private static float critChance( Form f, Hero hero ){
+		if (f == Form.SNIPER) return Math.min( 1f, CRIT_PER_LEVEL * hero.lvl );
+		return f == Form.ARCANE ? ARCANE_CRIT : 0f;
+	}
+
+	public float strBonus( Hero hero ){
+		return strBonus( form, hero );
+	}
+	private static float strBonus( Form f, Hero hero ){
+		return hero.STR() * (f == Form.THROWER ? STR_BONUS : f == Form.ARCANE ? ARCANE_STR : 0f);
+	}
+
+	private static boolean onGrass( Char ch ){
+		int t = Dungeon.level.map[ch.pos];
+		return t == Terrain.GRASS || t == Terrain.HIGH_GRASS || t == Terrain.FURROWED_GRASS;
+	}
+
+	@Override
+	public int image() {
+		return form == Form.SPIRIT ? super.image() : form.image();
+	}
+
+	public static String formName( Form f ){
+		return Messages.get( SpiritBow.class, f == Form.SPIRIT ? "name" : f.key() + "_name" );
+	}
+
+	@Override
+	public String name() {
+		if (form == Form.SPIRIT) return super.name();
+		String n = formName( form );
+		return enchantment != null && (cursedKnown || !enchantment.curse()) ? enchantment.name( n ) : n;
+	}
+
+	@Override
+	public String desc() {
+		return form == Form.SPIRIT ? super.desc() : Messages.get( SpiritBow.class, form.key() + "_desc" );
+	}
+
+	private static String effectDesc( Form f ){
+		Hero h = Dungeon.hero;
+		switch (f){
+			case SNIPER:  return Messages.get( SpiritBow.class, "sniper_effect", Math.round( 100 * critChance( f, h ) ) );
+			case WARDEN:  return Messages.get( SpiritBow.class, "warden_effect", Math.round( 100 * LIFE_CHANCE ), Math.round( 100 * GRASS_SPEED ) );
+			case THROWER: return Messages.get( SpiritBow.class, "thrower_effect", Math.round( 100 * (1f - Bullseye.EVASION) ), (int) Bullseye.DURATION, Messages.decimalFormat( "#.#", strBonus( f, h ) ) );
+			case ARCANE:  return Messages.get( SpiritBow.class, "arcane_effect", Math.round( 100 * ARCANE_CRIT ), Messages.decimalFormat( "#.#", strBonus( f, h ) ) );
+			default:      return null;
+		}
+	}
+
+	//화살이 맞은 순간 활의 힘
+	private int formProc( Char attacker, Char defender, int damage ){
+		if (!(attacker instanceof Hero)) return damage;
+		boolean crit = damage > 0 && Random.Float() < critChance( (Hero) attacker );
+		if (crit){
+			damage *= 2;
+			if (defender.sprite != null) defender.sprite.showStatus( 0xFFD040, Messages.get( SpiritBow.class, "crit" ) );
+			Sample.INSTANCE.play( Assets.Sounds.HIT_STRONG, 0.8f, 1.2f );
+		}
+		switch (form){
+			case WARDEN:
+				float r = Random.Float();
+				if (r < LIFE_CHANCE && !defender.flying && !defender.isImmune( Roots.class )){
+					Buff.prolong( defender, Roots.class, 3f );
+					if (defender.sprite != null) defender.sprite.emitter().burst( LeafParticle.GENERAL, 8 );
+				} else if (r < 2 * LIFE_CHANCE){
+					Blooming.grow( attacker, defender, 3 );
+				}
+				break;
+			case THROWER:
+				Buff.prolong( defender, Bullseye.class, Bullseye.DURATION );
+				break;
+			case ARCANE:
+				if (defender.sprite != null && defender.sprite.visible) ArcaneBowFX.burst( defender.sprite.center(), crit );
+				break;
+		}
+		return damage;
+	}
+
+	private static final String FORM = "form", POWER_HINTED = "power_hinted", EVOLVE_HINTED = "evolve_hinted";
+
+	@Override
+	public void storeInBundle( Bundle bundle ) {
+		super.storeInBundle( bundle );
+		bundle.put( FORM, form );
+		bundle.put( POWER_HINTED, powerHinted );
+		bundle.put( EVOLVE_HINTED, evolveHinted );
+	}
+
+	@Override
+	public void restoreFromBundle( Bundle bundle ) {
+		super.restoreFromBundle( bundle );
+		form = bundle.contains( FORM ) ? bundle.getEnum( FORM, Form.class ) : Form.SPIRIT;
+		powerHinted = bundle.getBoolean( POWER_HINTED );
+		evolveHinted = bundle.getBoolean( EVOLVE_HINTED );
+	}
+
 	public boolean sniperSpecial = false;
 	public float sniperSpecialBonusDamage = 0f;
 	
@@ -77,6 +290,8 @@ public class SpiritBow extends Weapon {
 		ArrayList<String> actions = super.actions(hero);
 		actions.remove(AC_EQUIP);
 		actions.add(AC_SHOOT);
+		if (canTransform( hero )) actions.add( AC_TRANSFORM );
+		if (canEvolve( hero ))    actions.add( AC_EVOLVE );
 		return actions;
 	}
 	
@@ -91,6 +306,10 @@ public class SpiritBow extends Weapon {
 			curItem = this;
 			GameScene.selectCell( shooter );
 			
+		} else if (action.equals( AC_TRANSFORM ) && canTransform( hero )) {
+			confirm( hero, ofSubclass( hero ) );
+		} else if (action.equals( AC_EVOLVE ) && canEvolve( hero )) {
+			confirm( hero, Form.ARCANE );
 		}
 	}
 
@@ -131,7 +350,7 @@ public class SpiritBow extends Weapon {
 
 		}
 
-		return super.proc(attacker, defender, damage);
+		return formProc( attacker, defender, super.proc(attacker, defender, damage) );
 	}
 
 	@Override
@@ -149,6 +368,11 @@ public class SpiritBow extends Weapon {
 			info += " " + Messages.get(Weapon.class, "excess_str", Dungeon.hero.STR() - STRReq());
 		}
 		
+		if (effectDesc( form ) != null) info += "\n\n" + effectDesc( form );
+		if (canTransform( Dungeon.hero )) info += "\n\n" + Messages.get( SpiritBow.class, "power_info", formName( ofSubclass( Dungeon.hero ) ) )
+				+ (canEvolve( Dungeon.hero ) ? "" : " " + Messages.get( SpiritBow.class, "power_later" ));
+		if (canEvolve( Dungeon.hero ))    info += "\n\n" + Messages.get( SpiritBow.class, "evolve_info", formName( Form.ARCANE ) );
+
 		switch (augment) {
 			case SPEED:
 				info += "\n\n" + Messages.get(Weapon.class, "faster");
@@ -185,19 +409,24 @@ public class SpiritBow extends Weapon {
 		return STRReq(1, lvl); //tier 1
 	}
 	
+	//모드: 영혼의 마법궁은 영웅 레벨이 5 높은 것처럼 셈
+	private int heroLevel(){
+		return Dungeon.hero.lvl + (form == Form.ARCANE ? ARCANE_LEVELS : 0);
+	}
+
 	@Override
 	public int min(int lvl) {
-		int dmg = 1 + Dungeon.hero.lvl/5
+		int dmg = 1 + heroLevel()/5
 				+ RingOfSharpshooting.levelDamageBonus(Dungeon.hero)
-				+ (curseInfusionBonus ? 1 + Dungeon.hero.lvl/30 : 0);
+				+ (curseInfusionBonus ? 1 + heroLevel()/30 : 0);
 		return Math.max(0, dmg);
 	}
 	
 	@Override
 	public int max(int lvl) {
-		int dmg = 6 + (int)(Dungeon.hero.lvl/2.5f)
+		int dmg = 6 + (int)(heroLevel()/2.5f)
 				+ 2*RingOfSharpshooting.levelDamageBonus(Dungeon.hero)
-				+ (curseInfusionBonus ? 2 + Dungeon.hero.lvl/15 : 0);
+				+ (curseInfusionBonus ? 2 + heroLevel()/15 : 0);
 		return Math.max(0, dmg);
 	}
 
@@ -217,6 +446,9 @@ public class SpiritBow extends Weapon {
 			if (exStr > 0) {
 				damage += Hero.heroDamageIntRange( 0, exStr );
 			}
+			//모드: 표적의 활은 힘의 10%, 영혼의 마법궁은 15%
+			float sb = strBonus( (Hero) owner );
+			if (sb > 0) damage += (int) sb + (Random.Float() < sb % 1f ? 1 : 0);
 		}
 
 		if (sniperSpecial){
@@ -261,6 +493,7 @@ public class SpiritBow extends Weapon {
 	@Override
 	protected float speedMultiplier(Char owner) {
 		float speed = super.speedMultiplier(owner);
+		if (owner instanceof Hero && form == Form.WARDEN && onGrass( owner )) speed += GRASS_SPEED;   //모드: 생명의 활
 		if (owner.buff(NaturesPower.naturesPowerTracker.class) != null){
 			// +33% speed to +50% speed, depending on talent points
 			speed += ((8 + ((Hero)owner).pointsInTalent(Talent.GROWING_POWER)) / 24f);
@@ -270,7 +503,7 @@ public class SpiritBow extends Weapon {
 
 	@Override
 	public int level() {
-		int level = Dungeon.hero == null ? 0 : Dungeon.hero.lvl/5;
+		int level = Dungeon.hero == null ? 0 : heroLevel()/5;
 		if (curseInfusionBonus) level += 1 + level/6;
 		return level;
 	}
@@ -300,6 +533,72 @@ public class SpiritBow extends Weapon {
 			setID = 0;
 		}
 
+		public boolean arcane(){
+			return form == Form.ARCANE;
+		}
+
+		@Override
+		public int image() {
+			return arcane() ? ItemSpriteSheet.ARCANE_ARROW : super.image();
+		}
+
+		//모드: 영혼의 마법궁의 화살은 적을 꿰뚫음. 겨눈 칸을 지나는 줄에서 보이는 적 가운데 가장 먼 적까지 날아가며 모두 맞힘
+		private int aimed = -1;
+
+		private int reach( Hero user, int dst ){
+			return new Ballistica( user.pos, dst, Ballistica.STOP_TARGET | Ballistica.STOP_SOLID ).collisionPos;
+		}
+
+		private ArrayList<Integer> line( Hero user, int dst ){
+			Ballistica b = new Ballistica( user.pos, dst, Ballistica.STOP_SOLID );
+			int aim = reach( user, dst ), end = b.path.indexOf( aim );
+			for (int i = 1; i <= b.dist; i++){
+				int c = b.path.get( i );
+				Char ch = Actor.findChar( c );
+				if (ch != null && ch.alignment == Char.Alignment.ENEMY && Dungeon.level.heroFOV[c]) end = Math.max( end, i );
+			}
+			return new ArrayList<>( b.path.subList( Math.min( 1, end ), end + 1 ) );
+		}
+
+		//'투영' 마법부여로 벽 너머를 겨눌 때는 꿰뚫지 않음
+		private boolean overWall( Hero user, int dst ){
+			return reach( user, dst ) != dst && super.throwPos( user, dst ) == dst;
+		}
+
+		@Override
+		public int targetingPos( Hero user, int dst ) {
+			if (!arcane()) return super.targetingPos( user, dst );
+			return overWall( user, dst ) ? dst : reach( user, dst );
+		}
+
+		@Override
+		public int throwPos( Hero user, int dst ) {
+			if (!arcane() || user.pos == dst) return super.throwPos( user, dst );
+			if (overWall( user, dst )) return dst;
+			ArrayList<Integer> l = line( user, dst );
+			return l.isEmpty() ? reach( user, dst ) : l.get( l.size() - 1 );
+		}
+
+		private void pierce( int cell ){
+			ArrayList<Integer> l = aimed == -1 || curUser.pos == aimed || overWall( curUser, aimed ) ? new ArrayList<Integer>() : line( curUser, aimed );
+			if (!l.contains( cell )) l.add( cell );
+			ArcaneBowFX.streak( curUser.sprite.center(), cell );
+			boolean any = false;
+			for (int c : l){
+				Char ch = Actor.findChar( c );
+				if (ch != null && ch != curUser && ch.isAlive() && (c == cell || c == aimed || ch.alignment == Char.Alignment.ENEMY)){
+					any = true;
+					if (!curUser.shoot( ch, this )) Splash.at( c, 0xCC99FFFF, 1 );
+				}
+				if (c == cell) break;
+			}
+			if (!any){
+				parent = null;
+				ArcaneBowFX.burst( DungeonTilemap.tileCenterToWorld( cell ), false );
+			}
+			if (sniperSpecial && SpiritBow.this.augment != Augment.SPEED) sniperSpecial = false;
+		}
+
 		@Override
 		public ArrayList<String> actions(Hero hero) {
 			return new ArrayList<>();
@@ -317,6 +616,7 @@ public class SpiritBow extends Weapon {
 
 		@Override
 		public Emitter emitter() {
+			if (arcane()) return ArcaneBowFX.trail();
 			if (Dungeon.hero.buff(NaturesPower.naturesPowerTracker.class) != null && !sniperSpecial){
 				Emitter e = new Emitter();
 				e.pos(5, 5);
@@ -364,6 +664,10 @@ public class SpiritBow extends Weapon {
 
 		@Override
 		protected void onThrow( int cell ) {
+			if (arcane()){
+				pierce( cell );
+				return;
+			}
 			Char enemy = Actor.findChar( cell );
 			if (enemy == null || enemy == curUser) {
 				parent = null;
@@ -383,6 +687,11 @@ public class SpiritBow extends Weapon {
 
 		@Override
 		public void throwSound() {
+			if (arcane()){
+				Sample.INSTANCE.play( Assets.Sounds.ATK_SPIRITBOW, 1, Random.Float( 0.72f, 0.84f ) );
+				Sample.INSTANCE.play( Assets.Sounds.RAY, 0.3f, Random.Float( 1.3f, 1.5f ) );
+				return;
+			}
 			Sample.INSTANCE.play( Assets.Sounds.ATK_SPIRITBOW, 1, Random.Float(0.87f, 1.15f) );
 		}
 
@@ -391,8 +700,10 @@ public class SpiritBow extends Weapon {
 
 		@Override
 		public void cast(final Hero user, final int dst) {
+			aimed = dst;
 			final int cell = throwPos( user, dst );
 			SpiritBow.this.targetPos = cell;
+			if (arcane()) ArcaneBowFX.cast( user.sprite.center(), cell );
 			if (sniperSpecial && SpiritBow.this.augment == Augment.SPEED){
 				if (flurryCount == -1) flurryCount = 3;
 				
@@ -485,7 +796,10 @@ public class SpiritBow extends Weapon {
 					}
 				}
 
+				Char first = arcane() ? Actor.findChar( targetingPos( user, dst ) ) : null;
 				super.cast(user, dst);
+				//모드: 꿰뚫고 지나간 뒤의 적이 아니라 겨눈 적을 계속 겨눔
+				if (first != null && first != user) QuickSlotButton.target( first );
 			}
 		}
 	}
