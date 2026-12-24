@@ -153,7 +153,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 			Game.switchScene( InterlevelScene.class );
 			return;
 		}
-		if (menuAt > 0){ if (System.currentTimeMillis() < menuAt) return; shot( "menu", 9 ); if (++menuStage < 3){ menuAt = System.currentTimeMillis() + 4000; if (menuStage == 1) ShatteredPixelDungeon.switchNoFade( com.shatteredpixel.shatteredpixeldungeon.scenes.StartScene.class ); else { GamesInProgress.selectedClass = HeroClass.TAMER; AnotherMode.selected = true; ShatteredPixelDungeon.switchNoFade( com.shatteredpixel.shatteredpixeldungeon.scenes.HeroSelectScene.class ); } } else finishAll(); return; }
+		if (menuAt > 0){ if (System.currentTimeMillis() < menuAt) return; shot( "menu", 9 ); if (++menuStage < 5){ menuAt = System.currentTimeMillis() + 4000; if (menuStage == 3) Gdx.graphics.setWindowedMode( 2000, 900 ); else if (menuStage == 4){ AnotherMode.selected = false; ShatteredPixelDungeon.switchNoFade( com.shatteredpixel.shatteredpixeldungeon.scenes.HeroSelectScene.class ); } else if (menuStage == 1) ShatteredPixelDungeon.switchNoFade( com.shatteredpixel.shatteredpixeldungeon.scenes.StartScene.class ); else { GamesInProgress.selectedClass = HeroClass.TAMER; AnotherMode.selected = true; ShatteredPixelDungeon.switchNoFade( com.shatteredpixel.shatteredpixeldungeon.scenes.HeroSelectScene.class ); } } else finishAll(); return; }
 		if (System.currentTimeMillis() - lastReal > 60000){
 			lastReal = System.currentTimeMillis();
 			log( "TIMEOUT 60s scene=" + Game.scene().getClass().getSimpleName() + " in " + cur() ); shot( "timeout", 1 );
