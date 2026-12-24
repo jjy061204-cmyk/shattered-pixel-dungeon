@@ -10,7 +10,6 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.items.quest;
 
-import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 
 //모드: 눈부신 주먹과 어두운 주먹의 힘이 한 덩어리로 굳은 파편 (요그제바의 전리품, 합성 재료)
@@ -18,12 +17,5 @@ public class LightDarkShard extends YogRelic {
 
 	{
 		image = ItemSpriteSheet.LIGHT_DARK_SHARD;
-	}
-
-	private static final ItemSprite.Glowing GLOW = new ItemSprite.Glowing( 0xC8A0FF, 2f );
-
-	@Override
-	public ItemSprite.Glowing glowing() {
-		return GLOW;
 	}
 }

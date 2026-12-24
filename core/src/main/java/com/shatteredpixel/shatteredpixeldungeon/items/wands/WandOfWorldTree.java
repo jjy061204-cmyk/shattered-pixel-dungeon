@@ -64,6 +64,12 @@ public class WandOfWorldTree extends WandOfRegrowth {
 		return chargesPerCast() >= 2 ? new Sapling() : null;
 	}
 
+	//치유가 닿도록 가까운 쪽에 돋음
+	@Override
+	protected boolean sproutsNear() {
+		return true;
+	}
+
 	@Override
 	protected int chargeLimit( int heroLvl, int wndLvl ) {
 		int limit = super.chargeLimit( heroLvl, wndLvl );
@@ -89,7 +95,7 @@ public class WandOfWorldTree extends WandOfRegrowth {
 
 		@Override
 		public boolean inRange( int pos ) {
-			return Dungeon.level.trueDistance( this.pos, pos ) <= Math.max( 3, wandLvl );
+			return Dungeon.level.trueDistance( this.pos, pos ) <= Math.max( 4, wandLvl );
 		}
 
 		@Override

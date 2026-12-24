@@ -20,7 +20,7 @@ public class AbyssRoot extends YogRelic {
 		image = ItemSpriteSheet.ABYSS_ROOT;
 	}
 
-	private static final ItemSprite.Glowing GLOW = new ItemSprite.Glowing( 0xE02858, 2f );
+	private static final ItemSprite.Glowing GLOW = new ItemSprite.Glowing( 0x90183C, 2f );
 
 	@Override
 	public ItemSprite.Glowing glowing() {

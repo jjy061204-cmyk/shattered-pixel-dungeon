@@ -134,7 +134,7 @@ public class WandOfRegrowth extends Wand {
 				GameScene.add(l);
 			} else {
 				for (int i = bolt.path.size()-1; i >= 0; i--){
-					int c = bolt.path.get(i);
+					int c = bolt.path.get(sproutsNear() ? bolt.path.size()-1-i : i);
 					if (cells.contains(c) && Actor.findChar(c) == null){
 						cells.remove((Integer)c);
 						l.pos = c;
@@ -203,6 +203,11 @@ public class WandOfRegrowth extends Wand {
 	//함께 돋는 연꽃 (세계수의 마법 막대는 새싹)
 	protected Lotus sprout(){
 		return chargesPerCast() >= 3 ? new Lotus() : null;
+	}
+
+	//겨눈 칸이 막혀 있을 때 쏜 이에게 가까운 쪽부터 자리를 찾는지 (원래는 먼 쪽부터)
+	protected boolean sproutsNear(){
+		return false;
 	}
 
 	private int chargeLimit( int heroLvl ){

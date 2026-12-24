@@ -940,8 +940,10 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		finishAll();
 	}
 	String made( com.shatteredpixel.shatteredpixeldungeon.items.Item i ){ String r = i.title() + " +" + i.trueLevel() + " 감정 " + i.isIdentified() + " 그림 " + i.image(); if (i instanceof com.shatteredpixel.shatteredpixeldungeon.items.weapon.Weapon){ com.shatteredpixel.shatteredpixeldungeon.items.weapon.Weapon w = (com.shatteredpixel.shatteredpixeldungeon.items.weapon.Weapon) i; r += " 부여 " + (w.enchantment == null ? "-" : w.enchantment.name()) + " 증강 " + w.augment + " 숙련 " + w.masteryPotionBonus + " 굳힘 " + w.enchantHardened; } else if (i instanceof com.shatteredpixel.shatteredpixeldungeon.items.wands.Wand){ com.shatteredpixel.shatteredpixeldungeon.items.wands.Wand w = (com.shatteredpixel.shatteredpixeldungeon.items.wands.Wand) i; r += " 충전 " + w.status() + " 수지 " + w.resinBonus + " 레벨 " + w.level(); } return r; }
+	boolean labs; MagesStaff ms;
 	HashSet<Class> madeSeen = new HashSet<>();
 	void potStep() throws Exception {
+		if (labs){ String r = ""; Dungeon.challenges = 0; for (int n = 0; n < 8; n++) for (int d = 26; d <= 29; d++){ if (d == 26) Dungeon.LimitedDrops.LAB_ROOM.count = 5; Dungeon.depth = d; Level l = Dungeon.newLevel(); int pots = 0; for (int t : l.map) if (t == Terrain.ALCHEMY) pots++; r += (d == 26 ? " |" : "") + " " + d + "층:" + pots; } log( "REL 연금술 솥" + r ); finishAll(); return; }
 		waitUntil = System.currentTimeMillis() + 900; yp++; int k = 0; Hero h = Dungeon.hero; Object[] comb = (Object[]) pf( "combines" );
 		if (yp == ++k){ waitUntil += 900; return; }
 		if (yp == ++k){ ArrayList<com.shatteredpixel.shatteredpixeldungeon.items.Item> in = fresh( yr[0] ); pot().populate( in, h.belongings ); return; }
@@ -997,7 +999,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		if (rs == ++k){ shot( "armor", 1 ); wield( h, Dagger.class, 0 ); return; }
 		//마법 막대
 		if (rs == ++k){ if (ri == 0 || NW[ri] != NW[ri-1]){ if (rw != null) rw.detachAll( h.belongings.backpack ); rw = (Wand) mk( NW[ri], 4 ); rw.collect(); String r = rw.title() + " " + rw.status() + " · " + rw.statsDesc().replace( '\n', ' ' ) + " 강화 " + rw.upgradeStat1( 5 ) + "/" + rw.upgradeStat2( 5 ) + "/" + rw.upgradeStat3( 5 ); log( "REL 막대 " + r ); }
-			if (ri < 2 || ri > 7 || ri == 2 || ri == 5) crowd( h, ri == 10 ? 8 : 3000 ); if (ri == 8){ h.HP = h.HT / 2; }
+			if (ri < 3 || ri > 7 || ri == 5){ h.pos = at( 0, 0 ); arena( h ); } if (ri < 3 || ri > 7 || ri == 5) crowd( h, ri == 10 ? 8 : 3000 ); if (ri == 8){ h.HP = h.HT / 2; }
 			if (ri == 10) for (Mob m : am){ m.HT = 3000; }
 			rw.curCharges = Math.max( rw.curCharges, 3 ); film( "wand" + (ri < 10 ? "0" : "") + ri, 9 ); a0 = astate( h ); for (Buff b : h.buffs().toArray( new Buff[0] )) if (b instanceof Invisibility) b.detach(); rw.execute( h, "ZAP" ); GameScene.handleCell( am[ri == 7 ? 1 : 0].pos ); waitUntil += 1800; return; }
 		if (rs == ++k){ live = 0; String extra = ""; for (Mob m : Dungeon.level.mobs) if (m instanceof WandOfLivingEarth.EarthGuardian || m instanceof WandOfRegrowth.Lotus) extra += " <" + m.name() + " " + m.HP + "/" + m.HT + ">"; if (h.buff( WandOfLivingEarth.RockArmor.class ) != null) extra += " 암석 장갑 " + h.buff( WandOfLivingEarth.RockArmor.class ).iconTextDisplay();
@@ -1025,7 +1027,10 @@ public class AutoPlay extends ShatteredPixelDungeon {
 			for (Item i : yr[0]) i.collect(); Dungeon.gold = 300; Dungeon.energy = 45; h.belongings.weapon = null; h.belongings.armor = null; Game.switchScene( AlchemyScene.class ); return; }
 		if (rs == ++k){ Dungeon.level.locked = false; String r = ""; for (int n = 0; n < 6; n++){ for (com.shatteredpixel.shatteredpixeldungeon.items.Heap q : Dungeon.level.heaps.valueList()) q.destroy(); YogDzewa y = new YogDzewa(); y.pos = at( 0, 0 ); GameScene.add( y ); if (n == 5) film( "yog", 6 ); y.die( null ); r += " ["; for (com.shatteredpixel.shatteredpixeldungeon.items.Heap q : Dungeon.level.heaps.valueList()) for (Item i : q.items) r += i.name() + "x" + i.quantity() + "@" + (q.pos % Dungeon.level.width() - ox) + "," + (q.pos / Dungeon.level.width() - oy) + " "; r += "]"; } log( "REL 요그제바가 남긴 것:" + r ); waitUntil += 1500; return; }
 		if (rs == ++k){ live = 0; shot( "drops", 1 ); return; }
-		if (rs == ++k){ String r = ""; Dungeon.challenges = 0; for (int n = 0; n < 8; n++) for (int d = 26; d <= 29; d++){ if (d == 26) Dungeon.LimitedDrops.LAB_ROOM.count = 5; Dungeon.depth = d; Level l = Dungeon.newLevel(); int pots = 0; for (int t : l.map) if (t == Terrain.ALCHEMY) pots++; r += (d == 26 ? " |" : "") + " " + d + "층:" + pots; } log( "REL 연금술 솥" + r ); finishAll(); }
+		if (rs == ++k){ //지팡이에 넣어 두 번 쏨
+			h.pos = at( 0, 0 ); arena( h ); crowd( h, 3000 ); ms = new MagesStaff( (Wand) mk( WandOfLightAndDark.class, 3 ) ); ms.identify(); ms.collect(); ms.execute( h, "ZAP" ); GameScene.handleCell( am[0].pos ); waitUntil += 1200; return; }
+		if (rs == ++k){ log( "REL 지팡이 빛 " + ms.status() + " " + astate( h ) ); ms.execute( h, "ZAP" ); GameScene.handleCell( am[0].pos ); waitUntil += 1200; return; }
+		if (rs == ++k){ log( "REL 지팡이 어둠 " + ms.status() + " " + astate( h ) + " 다음=" + ms.info().contains( "다음 광선은 _빛_" ) ); labs = true; Game.switchScene( AlchemyScene.class ); }
 	}
 	int ss = 0;
 	void startStep( Hero h ) throws Exception {
