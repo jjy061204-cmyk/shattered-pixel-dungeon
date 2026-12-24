@@ -42,6 +42,9 @@ public class WandOfAbyss extends WandOfCorruption {
 
 	{
 		image = ItemSpriteSheet.WAND_ABYSS;
+
+		//겨눈 칸에서 멈춰 폭발함 (빈 칸을 겨눠 여럿을 한꺼번에 휘말리게 할 수 있음)
+		collisionProperties = Ballistica.PROJECTILE;
 	}
 
 	@Override
