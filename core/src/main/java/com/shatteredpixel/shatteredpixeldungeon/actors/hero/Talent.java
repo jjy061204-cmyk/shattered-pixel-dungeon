@@ -255,8 +255,8 @@ public enum Talent {
 	REGULAR_CUSTOMER(372, 3), CARD_COUNTING(373, 3), BONUS_CARD(374, 3),
 	//모드: 하이 롤러 T3 (황금 손 · 현상금 · 캐시백)
 	GOLDEN_TOUCH(400, 3), BOUNTY(401, 3), CASHBACK(402, 3),
-	//모드: 도박사 갑옷 기술 운명의 룰렛 (기운 바퀴 · 더블 다운 · 렛 잇 라이드)
-	LOADED_WHEEL(397, 4), DOUBLE_DOWN(398, 4), LET_IT_RIDE(399, 4),
+	//모드: 도박사 갑옷 기술 운명의 동전 (기울어진 동전 · 더블 다운 · 렛 잇 라이드)
+	LOADED_COIN(397, 4), DOUBLE_DOWN(398, 4), LET_IT_RIDE(399, 4),
 	//모드: 도박사 T1 (운수 좋은 식사 · 꾼의 눈썰미 · 첫 패 · 허세)
 	LUCKY_MEAL(375), GAMBLERS_EYE(376), OPENING_HAND(377), GAMBLER_BLUFF(378),
 	//도박사 T2 (축배 · 판돈 올리기 · 손기술 · 하우스 엣지 · 예비 카드)
@@ -1316,7 +1316,7 @@ public enum Talent {
 	public static int onAttackProc( Hero hero, Char enemy, int dmg ){
 		//모드: 도박사 허세 · 연승
 		dmg = com.shatteredpixel.shatteredpixeldungeon.actors.hero.GamblerTalents.onAttackProc( hero, dmg );
-		dmg = com.shatteredpixel.shatteredpixeldungeon.actors.buffs.RouletteSpins.onAttackProc( hero, enemy, dmg );   //모드: 하이 롤러 룰렛 버프
+		dmg = com.shatteredpixel.shatteredpixeldungeon.actors.buffs.CoinFlip.onAttackProc( hero, enemy, dmg );   //모드: 운명의 동전 버프
 		com.shatteredpixel.shatteredpixeldungeon.actors.hero.MasterTalents.onAttack( hero, enemy );   //모드: 마스터 냉정한 응수
 
 		//---- 모드: 마법 기사 ----
@@ -1811,7 +1811,8 @@ public enum Talent {
 
 	private static final HashMap<String, String> renamedTalents = new HashMap<>();
 	static{
-		//nothing atm
+		//모드: 도박사 갑옷 기술이 룰렛에서 동전으로 바뀜
+		renamedTalents.put("LOADED_WHEEL", "LOADED_COIN");
 	}
 
 	public static void restoreTalentsFromBundle( Bundle bundle, Hero hero ){

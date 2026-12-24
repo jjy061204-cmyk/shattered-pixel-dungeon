@@ -61,6 +61,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		list.add( new Sc( "p01_start", 1, null, false, "start" ) );
 		list.add( new Sc( "p06_shop", 6, null, false, "shop" ) );
 		list.add( new Sc( "p03_fairy", 3, null, false, "fairy" ) );
+		list.add( new Sc( "p03_coin", 3, null, false, "coin" ) );
 		for (int p : new int[]{ 2, 3, 4, 5, 7, 8, 9, 10 }) list.add( new Sc( "p" + (p < 10 ? "0" : "") + p + "_early", p, null, false, "early" ) );
 		list.add( new Sc( "p25_ending", 25, null, false, "end" ) );
 		if (a.length > 0 && !a[0].isEmpty()) for (Iterator<Sc> it = list.iterator(); it.hasNext();) if (!it.next().name.matches( a[0] )) it.remove();
@@ -74,7 +75,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		SPDSettings.intro( false );
 		SPDSettings.language( Languages.KOREAN );
 		SPDSettings.challenges( Challenges.INVERTED_DUNGEON );
-		if (!list.isEmpty() && list.get( 0 ).kind.matches( "book|start|shop" )){ cfg.setWindowedMode( 675, 1500 ); SPDSettings.put( SPDSettings.KEY_FULLSCREEN, false ); SPDSettings.scale( 5 ); SPDSettings.interfaceSize( 0 ); }   //세로 휴대폰 화면 (135x300칸)
+		if (!list.isEmpty() && list.get( 0 ).kind.matches( "book|start|shop|coin" )){ cfg.setWindowedMode( 675, 1500 ); SPDSettings.put( SPDSettings.KEY_FULLSCREEN, false ); SPDSettings.scale( 5 ); SPDSettings.interfaceSize( 0 ); }   //세로 휴대폰 화면 (135x300칸)
 		else cfg.setWindowedMode( 900, 720 );
 		cfg.disableAudio( true );
 		new Lwjgl3Application( new AutoPlay(), cfg );
@@ -115,6 +116,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 			leaving = true;
 			GamesInProgress.curSlot = 1; GamesInProgress.selectedClass = HeroClass.WARRIOR;
 			if (!list.isEmpty() && list.get( 0 ).kind.matches( "overlap|book|fairy" )){ GamesInProgress.selectedClass = HeroClass.TAMER; AnotherMode.unlock( HeroClass.TAMER ); AnotherMode.selected = true; }
+			if (!list.isEmpty() && list.get( 0 ).kind.equals( "coin" )) GamesInProgress.selectedClass = HeroClass.GAMBLER;
 			Dungeon.hero = null; Dungeon.daily = false; Dungeon.initSeed();
 			InterlevelScene.mode = InterlevelScene.Mode.DESCEND;
 			Game.switchScene( InterlevelScene.class );
@@ -518,6 +520,60 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		finishAll();
 	}
 
+	//도박사 '운명의 동전': 고르지 않고 닫기 → 던지기(맞힘·틀림 모두 볼 때까지) → 도는 중 뒤로 가기 → 확률·버프·손해 셈 → 예전 저장(룰렛) → 처치 시 연장 → 슬롯머신 단추 → 영어·가로 화면
+	int cs = 0, tries = 0; boolean sawWin, sawLose; com.shatteredpixel.shatteredpixeldungeon.items.armor.ClassArmor ca; com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.gambler.FateCoin fc;
+	String coinState( Hero h ){ String b = ""; for (Buff f : h.buffs()) if (f instanceof CoinFlip.Boon) b += " " + ((CoinFlip.Boon) f).name() + ((CoinFlip.Boon) f).cooldown(); Barrier ba = h.buff( Barrier.class ); return "충전 " + ca.charge + " 체력 " + h.HP + "/" + h.HT + " 금화 " + Dungeon.gold + " 보호막 " + (ba == null ? 0 : ba.shielding()) + " 버프" + b; }
+	void coinReset( Hero h ){ ca.charge = 100; h.HP = h.HT; Dungeon.gold = 1234; for (Buff f : h.buffs().toArray( new Buff[0] )) if (f instanceof CoinFlip.Boon || f instanceof Barrier) f.detach(); }
+	static Bundle again( Bundle b, String... swap ) throws Exception { String t = b.toString(); for (int i = 0; i < swap.length; i += 2) t = t.replace( swap[i], swap[i + 1] ); return Bundle.read( new java.io.ByteArrayInputStream( t.getBytes( "UTF-8" ) ) ); }
+	void coinFits( String when ) throws Exception { Window w = top(); Field fw = Window.class.getDeclaredField( "width" ), fh = Window.class.getDeclaredField( "height" ); fw.setAccessible( true ); fh.setAccessible( true ); int ww = fw.getInt( w ), hh = fh.getInt( w ); TreeMap<String, String> bad2 = new TreeMap<>(); fits( w, ww, hh, when, bad2 ); log( "COIN 창 " + when + " " + ww + "x" + hh + " 화면 " + PixelScene.uiCamera.width + "x" + PixelScene.uiCamera.height + " 넘침=" + bad2 ); }
+	void coinStep( Hero h ) throws Exception {
+		waitUntil = System.currentTimeMillis() + 900; cs++; int k = 0;
+		if (cs == ++k){ Gdx.graphics.setWindowedMode( 675, 1500 ); waitUntil += 4000; return; }
+		if (cs == ++k){
+			for (Mob m : Dungeon.level.mobs.toArray( new Mob[0] )){ m.destroy(); if (m.sprite != null) m.sprite.killAndErase(); }
+			ca = com.shatteredpixel.shatteredpixeldungeon.items.armor.ClassArmor.upgrade( h, new PlateArmor() ); h.belongings.armor = ca;
+			h.armorAbility = fc = new com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.gambler.FateCoin(); Talent.initArmorTalents( h ); h.updateHT( true ); coinReset( h );
+			GameScene.show( new com.shatteredpixel.shatteredpixeldungeon.windows.WndInfoArmorAbility( HeroClass.GAMBLER, fc ) ); return; }
+		if (cs == ++k){ shot( "info", 1 ); System.out.println( "   설명 " + fc.desc().replace( '\n', ' ' ) ); closeAll(); fc.use( ca, h ); return; }
+		if (cs == ++k){ shot( "choose", 1 ); coinFits( "고르기" ); film( "idle", 8 ); waitUntil += 2500; return; }
+		if (cs == ++k){ live = 0; top().onBackPressed(); log( "COIN 고르지 않고 닫음 → " + coinState( h ) ); return; }
+		if (cs == ++k){ fc.use( ca, h ); return; }
+		if (cs == ++k){ film( tries == 0 ? "fly" : "fly" + tries, 40 ); tap( tries % 2 == 0 ? "앞면" : "뒷면" ); waitUntil = System.currentTimeMillis() + 2600; return; }
+		if (cs == ++k){ live = 0; boolean won = text( top(), "앞면! 적중" ) != null || text( top(), "뒷면! 적중" ) != null; shot( won ? "win" : "lose", 2 ); coinFits( won ? "맞힘" : "틀림" ); log( "COIN 던짐 " + (tries % 2 == 0 ? "앞면" : "뒷면") + " " + (won ? "맞힘" : "틀림") + " → " + coinState( h ) ); if (won) sawWin = true; else sawLose = true; return; }
+		if (cs == ++k){ tap( "닫기" ); return; }
+		if (cs == ++k){ log( "COIN 닫은 뒤 창=" + (top() == null ? "없음" : top().getClass().getSimpleName()) + " 다음 행동 가능=" + h.ready ); coinReset( h ); if ((!sawWin || !sawLose) && ++tries < 14) cs = 5; else if (tries == 0) tries = 1; return; }
+		if (cs == ++k){ fc.use( ca, h ); return; }
+		if (cs == ++k){ tap( "앞면" ); waitUntil = System.currentTimeMillis() + 60; return; }
+		if (cs == ++k){ String b0 = coinState( h ); Field st = top().getClass().getDeclaredField( "state" ); st.setAccessible( true ); b0 = st.get( top() ) + " " + b0; top().onBackPressed(); log( "COIN 도는 중 뒤로 가기: " + b0 + " → 창=" + (top() == null ? "없음" : top().getClass().getSimpleName()) + " " + coinState( h ) ); return; }
+		if (cs == ++k){ if (top() != null) top().onBackPressed(); log( "COIN 결과 뒤 뒤로 가기 창=" + (top() == null ? "없음" : top().getClass().getSimpleName()) ); return; }
+		if (cs == ++k){
+			LinkedHashMap<Talent, Integer> t4 = h.talents.get( 3 );
+			for (int p = 0; p <= 4; p++){
+				for (Talent t : fc.talents()) t4.put( t, p );
+				int n = 40000, ok = 0, extra = 0, bad3 = 0; for (int i = 0; i < n; i++) if (CoinFlip.toss( h, CoinFlip.Face.HEADS ) == CoinFlip.Face.HEADS) ok++;
+				TreeMap<String, Integer> got = new TreeMap<>();
+				for (int i = 0; i < 300; i++){ coinReset( h ); CoinFlip.Face f = i % 2 == 0 ? CoinFlip.Face.HEADS : CoinFlip.Face.TAILS; ArrayList<String> w = CoinFlip.win( h, f ); if (w.size() == 3) extra++; if (new HashSet<String>( w ).size() != w.size()) bad3++; int side = 0; for (String x : w) for (CoinFlip.Kind q : CoinFlip.Kind.values()) if (x.startsWith( "_" + q.title() + "_" )){ got.merge( (f == CoinFlip.Face.HEADS ? "앞:" : "뒤:") + q.title(), 1, Integer::sum ); if (q.face == f) side++; } if (side < 2) bad3++; }
+				log( "COIN 특성 " + p + "점: 맞힐 확률 " + ok * 100f / n + "% 버프 셋 " + extra / 3f + "% 잘못 " + bad3 + " 충전 " + fc.chargeUse( h ) + " " + got );
+			}
+			String lo = ""; for (int hp : new int[]{ h.HT, 5, 2, 1 }) for (int g : new int[]{ 1234, 7, 0 }){ h.HP = hp; Dungeon.gold = g; CoinFlip.lose( h ); lo += " (" + hp + "," + g + ")→(" + h.HP + "," + Dungeon.gold + ")"; } log( "COIN 틀림 (체력,금화) 최대 " + h.HT + ":" + lo );
+			coinReset( h ); Mob rat = new Rat(); rat.pos = h.pos + 1; CoinFlip.win( h, CoinFlip.Face.HEADS ); String b0 = coinState( h ); CoinFlip.onEnemySlain( rat ); log( "COIN 렛 잇 라이드 4점: " + b0 + " → " + coinState( h ) );
+			int atk = 0, base = 0; coinReset( h ); for (int i = 0; i < 4000; i++) base += CoinFlip.onAttackProc( h, null, 10 ); Buff.prolong( h, CoinFlip.Power.class, 20f ); for (int i = 0; i < 4000; i++) atk += CoinFlip.onAttackProc( h, null, 10 ); log( "COIN 맹공 배율 " + atk / (float) base );
+			Bundle b = new Bundle(); b.put( "a", fc ); b.put( "p", Buff.affect( h, CoinFlip.Swift.class ) ); b.put( "o", new CoinFlip() ); Talent.storeTalentsInBundle( b, h );
+			Bundle old = again( b, "gambler.FateCoin", "gambler.FateRoulette", "buffs.CoinFlip", "buffs.RouletteSpins", "LOADED_COIN", "LOADED_WHEEL" ); String raw = old.toString();
+			for (Talent t : fc.talents()) t4.put( t, 0 ); Talent.restoreTalentsFromBundle( old, h );
+			log( "COIN 예전 저장: 룰렛 이름 들어 있음=" + (raw.contains( "FateRoulette" ) && raw.contains( "RouletteSpins$Swift" ) && raw.contains( "LOADED_WHEEL" )) + " → 기술 " + old.get( "a" ).getClass().getSimpleName() + " 버프 " + old.get( "p" ).getClass().getSimpleName() + " " + old.get( "o" ).getClass().getSimpleName() + " 특성 " + t4 );
+			coinReset( h ); return; }
+		if (cs == ++k){ GameScene.show( new com.shatteredpixel.shatteredpixeldungeon.windows.WndSlots( Buff.affect( h, HighRollerSlots.class ) ) ); return; }
+		if (cs == ++k){ shot( "slots", 1 ); closeAll(); GameScene.show( new com.shatteredpixel.shatteredpixeldungeon.windows.WndHeroInfo( HeroClass.GAMBLER ) ); return; }
+		if (cs == ++k){ closeAll(); SPDSettings.language( Languages.ENGLISH ); Messages.setup( Languages.ENGLISH ); fc.use( ca, h ); return; }
+		if (cs == ++k){ shot( "en", 1 ); coinFits( "영어 고르기" ); tap( "Tails" ); waitUntil += 2000; return; }
+		if (cs == ++k){ shot( "en", 2 ); coinFits( "영어 결과" ); closeAll(); Messages.setup( Languages.KOREAN ); SPDSettings.language( Languages.KOREAN ); Gdx.graphics.setWindowedMode( 2000, 900 ); waitUntil += 5000; return; }
+		if (cs == ++k){ h = Dungeon.hero; for (LinkedHashMap<Talent, Integer> tt : h.talents) for (Talent t : tt.keySet().toArray( new Talent[0] )) if (t == Talent.DOUBLE_DOWN) tt.put( t, 4 ); fc.use( (com.shatteredpixel.shatteredpixeldungeon.items.armor.ClassArmor) h.belongings.armor, h ); return; }
+		if (cs == ++k){ shot( "land", 1 ); coinFits( "가로" ); tap( "앞면" ); waitUntil += 2000; return; }
+		if (cs == ++k){ shot( "land", 2 ); coinFits( "가로 결과" ); closeAll(); return; }
+		next();
+	}
+
 	int ss = 0;
 	void startStep( Hero h ) throws Exception {
 		waitUntil = System.currentTimeMillis() + 900; ss++; int k = 0; Level l = Dungeon.level; int w = l.width();
@@ -665,6 +721,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		if (s.kind.equals( "book" )){ bookStep( h ); return; }
 		if (s.kind.equals( "start" )){ startStep( h ); return; }
 		if (s.kind.equals( "shop" )){ shopStep( h ); return; }
+		if (s.kind.equals( "coin" )){ coinStep( h ); return; }
 		if (s.kind.equals( "boss" ) && Dungeon.depth != s.p){ log( "UP " + s.name + " → 진행도 " + Dungeon.depth + " " + l.getClass().getSimpleName() + " 시도=" + upStage ); next(); return; }
 		if (s.kind.equals( "boss" ) && turns == 1){ room( l, h.pos, s.name ); com.watabou.noosa.Camera.main.snapTo( h.sprite.center() ); shot( "in", 1 ); }
 		if (s.kind.equals( "fairy" )){ fairyStep( h ); return; }

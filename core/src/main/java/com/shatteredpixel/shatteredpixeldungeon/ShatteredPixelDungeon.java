@@ -66,6 +66,18 @@ public class ShatteredPixelDungeon extends Game {
 				com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.vampire.Lifeline.Blade.class,
 				"com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.vampire.UndyingBlood$Tracker" );
 
+		//모드: 도박사 갑옷 기술 '운명의 룰렛'은 '운명의 동전'으로 바뀜 (예전 저장의 기술과 걸려 있던 버프)
+		com.watabou.utils.Bundle.addAlias(
+				com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.gambler.FateCoin.class,
+				"com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.gambler.FateRoulette" );
+		com.watabou.utils.Bundle.addAlias(
+				com.shatteredpixel.shatteredpixeldungeon.actors.buffs.CoinFlip.class,
+				"com.shatteredpixel.shatteredpixeldungeon.actors.buffs.RouletteSpins" );
+		for (Class<?> c : com.shatteredpixel.shatteredpixeldungeon.actors.buffs.CoinFlip.BOONS){
+			com.watabou.utils.Bundle.addAlias( c,
+					"com.shatteredpixel.shatteredpixeldungeon.actors.buffs.RouletteSpins$" + c.getSimpleName() );
+		}
+
 	}
 	
 	@Override

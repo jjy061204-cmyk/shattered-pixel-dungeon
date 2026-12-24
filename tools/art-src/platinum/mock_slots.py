@@ -2,7 +2,7 @@
 import math
 from PIL import Image, ImageDraw, ImageFont
 A = '/home/claude/shattered-pixel-dungeon/core/src/main/assets/'
-SM = Image.open(A + 'interfaces/slot_machine.png'); SL = Image.open(A + 'interfaces/slots.png'); PX = Image.open(A + 'interfaces/roulette_px.png')
+SM = Image.open(A + 'interfaces/slot_machine.png'); SL = Image.open(A + 'interfaces/slots.png'); PX = Image.open(A + 'interfaces/casino_ui.png')
 CH = Image.open(A + 'interfaces/chrome.png').convert('RGBA')
 FONT = '/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc'
 PF = A + 'fonts/pixel_font.ttf'
@@ -30,15 +30,15 @@ def window(ks, lever, lit, result, lcd):
     cv.alpha_composite(pl, (O + MX + WIN[0][0], O + WIN[0][1] + 21))
     cv.alpha_composite(SM.crop((108 + lever * 20, 0, 128 + lever * 20, 106)), (O + MX + 108, O))
     for i, (bx, by) in enumerate(BULBS):
-        if lit[i]: cv.alpha_composite(PX.crop((118, 0, 125, 7)), (O + MX + bx - 3, O + by - 3))
+        if lit[i]: cv.alpha_composite(PX.crop((0, 0, 7, 7)), (O + MX + bx - 3, O + by - 3))
         else: cv.alpha_composite(SM.crop((168, 0, 173, 5)), (O + MX + bx - 2, O + by - 2))
     y = 106 + 3 + 9 + 17
     bw = (W - 6) / 4
     for i in range(4):
-        cv.alpha_composite(nine(PX.crop((138, 32, 154, 44)), 4, round(bw), 13), (O + round(i * (bw + 2)), O + y))
-    cv.alpha_composite(nine(PX.crop((138, 32, 154, 44)), 4, W, 16), (O, O + y + 15))
-    cv.alpha_composite(nine(PX.crop((138, 32, 154, 44)), 4, W // 2 - 1, 13), (O, O + y + 33))
-    cv.alpha_composite(nine(PX.crop((138, 32, 154, 44)), 4, W // 2 - 1, 13), (O + W // 2 + 1, O + y + 33))
+        cv.alpha_composite(nine(PX.crop((8, 0, 24, 12)), 4, round(bw), 13), (O + round(i * (bw + 2)), O + y))
+    cv.alpha_composite(nine(PX.crop((8, 0, 24, 12)), 4, W, 16), (O, O + y + 15))
+    cv.alpha_composite(nine(PX.crop((8, 0, 24, 12)), 4, W // 2 - 1, 13), (O, O + y + 33))
+    cv.alpha_composite(nine(PX.crop((8, 0, 24, 12)), 4, W // 2 - 1, 13), (O + W // 2 + 1, O + y + 33))
     big = cv.resize((cv.width * Z, cv.height * Z), Image.NEAREST)
     d = ImageDraw.Draw(big)
     def text(s, x, y, size, col, center=None, font=FONT):
