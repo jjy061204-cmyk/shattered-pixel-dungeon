@@ -197,7 +197,7 @@ public class SurfaceScene extends PixelScene {
 		
 		MagesStaff staff = Dungeon.hero.belongings.getItem(MagesStaff.class);
 		if (staff != null){
-			if (staff.wandClass() == WandOfLivingEarth.class){
+			if (staff.wandClass() != null && WandOfLivingEarth.class.isAssignableFrom(staff.wandClass())){
 				earthLevel = Math.max(earthLevel, staff.level());
 			} else if (staff.wandClass() == WandOfWarding.class){
 				wardLevel = Math.max(wardLevel, staff.level());

@@ -1943,22 +1943,10 @@ public class RedDragon extends Mob {
 			((DragonBossLevel) Dungeon.level).onBossDefeated( where );
 		}
 		DimensionChapter.spawnAmulet( Dungeon.level, where );
-		dropHorn( where );
+		//모드: 합성 재료 '용의 뿔'
+		DimensionChapter.dropBeside( new com.shatteredpixel.shatteredpixeldungeon.items.quest.DragonHorn(), where );
 		yell( Messages.get( this, "defeated" ) );
 		DimensionChapter.ensureAmulet();
-	}
-
-	//합성 재료 '용의 뿔' 하나를 아뮬렛 곁의 빈칸에 떨어뜨림
-	private static void dropHorn( int where ){
-		int cell = where;
-		for (int i : PathFinder.NEIGHBOURS8){
-			int c = where + i;
-			if (Dungeon.level.insideMap( c ) && Dungeon.level.passable[c] && !Dungeon.level.avoid[c] && Dungeon.level.heaps.get( c ) == null){
-				cell = c;
-				break;
-			}
-		}
-		Dungeon.level.drop( new com.shatteredpixel.shatteredpixeldungeon.items.quest.DragonHorn(), cell ).sprite.drop( where );
 	}
 
 	@Override

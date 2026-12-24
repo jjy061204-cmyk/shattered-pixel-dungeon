@@ -113,7 +113,7 @@ public class WandOfLivingEarth extends DamageWand {
 		} else if ( guardian == null && buff != null && buff.armor >= buff.armorToGuardian()){
 
 			//create a new guardian
-			guardian = new EarthGuardian();
+			guardian = newGuardian();
 			guardian.setInfo(curUser, buffedLvl(), buff.armor);
 
 			if (buff.powerOfManyTurns > 0){
@@ -195,6 +195,11 @@ public class WandOfLivingEarth extends DamageWand {
 			}
 		}
 
+	}
+
+	//모드: 지핵의 마법 막대는 더 큰 수호자를 부름
+	protected EarthGuardian newGuardian() {
+		return new EarthGuardian();
 	}
 
 	@Override
@@ -389,10 +394,14 @@ public class WandOfLivingEarth extends DamageWand {
 
 		private int wandLevel = -1;
 
+		protected int maxHP(int lvl){
+			return 16 + 8 * lvl;
+		}
+
 		public void setInfo(Hero hero, int wandLevel, int healthToAdd){
 			if (wandLevel > this.wandLevel) {
 				this.wandLevel = wandLevel;
-				HT = 16 + 8 * wandLevel;
+				HT = maxHP(wandLevel);
 			}
 			if (HP != 0 && sprite != null){
 				sprite.showStatusWithIcon(CharSprite.POSITIVE, Integer.toString(healthToAdd), FloatingText.HEALING);

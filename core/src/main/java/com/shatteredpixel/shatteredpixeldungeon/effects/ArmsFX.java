@@ -12,6 +12,8 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.effects;
 
+import com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonTilemap;
+import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.SpiritBow;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
@@ -29,6 +31,8 @@ public class ArmsFX extends Image {
 	//몸 둘레 (줄 하나)
 	public static final int WIND_RING = 15, SPIN = 16, RUNE = 17;
 	private static final int STAR = 18;
+	//침식이 터짐·지진·빛과 어둠의 폭발 (줄 하나)
+	public static final int ROOTS = 19, QUAKE = 20, POLAR = 21;
 
 	private static final int SIZE = 48, FRAMES = 7;
 	private static final float FRAME_TIME = 0.045f;
@@ -81,6 +85,11 @@ public class ArmsFX extends Image {
 
 	public static void ring( int kind, CharSprite at ){
 		if (seen( at )) new ArmsFX( kind, at.center(), false, false );
+	}
+
+	//칸 위에 (그 자리의 적이 쓰러졌을 수 있을 때)
+	public static void cell( int kind, int cell ){
+		if (Dungeon.level.heroFOV[cell]) new ArmsFX( kind, DungeonTilemap.tileCenterToWorld( cell ), false, false );
 	}
 
 	public static void hit( CharSprite at ){

@@ -389,7 +389,7 @@ public class QuickRecipe extends Component {
 				//모드: 합성
 				Synthesis syn = new Synthesis();
 				for (ArrayList<Item> in : Synthesis.examples()){
-					result.add(new QuickRecipe(syn, in, syn.sampleOutput(in)));
+					result.add(in == null ? null : new QuickRecipe(syn, in, syn.sampleOutput(in)));
 				}
 				return result;
 		}

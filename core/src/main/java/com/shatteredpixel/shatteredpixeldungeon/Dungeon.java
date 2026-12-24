@@ -666,6 +666,8 @@ public class Dungeon {
 		int region = 1+depth/5;
 		if (region > LimitedDrops.LAB_ROOM.count){
 			int floorThisRegion = depth%5;
+			//모드: 25층 보스의 전리품을 바로 합성할 수 있게 이차원은 첫 층(26층)에
+			if (depth == com.shatteredpixel.shatteredpixeldungeon.levels.DimensionChapter.FIRST_DEPTH) return true;
 			if (floorThisRegion >= 4 || (floorThisRegion == 3 && Random.Int(2) == 0)){
 				return true;
 			}

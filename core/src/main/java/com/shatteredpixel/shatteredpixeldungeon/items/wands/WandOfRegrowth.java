@@ -125,8 +125,8 @@ public class WandOfRegrowth extends Wand {
 
 		Random.shuffle(cells);
 
-		if (chargesPerCast() >= 3){
-			Lotus l = new Lotus();
+		Lotus l = sprout();
+		if (l != null){
 			l.setLevel(buffedLvl());
 			if (cells.contains(target) && Actor.findChar(target) == null){
 				cells.remove((Integer)target);
@@ -200,11 +200,16 @@ public class WandOfRegrowth extends Wand {
 
 	}
 
+	//함께 돋는 연꽃 (세계수의 마법 막대는 새싹)
+	protected Lotus sprout(){
+		return chargesPerCast() >= 3 ? new Lotus() : null;
+	}
+
 	private int chargeLimit( int heroLvl ){
 		return chargeLimit(  heroLvl, level() );
 	}
 
-	private int chargeLimit( int heroLvl, int wndLvl ){
+	protected int chargeLimit( int heroLvl, int wndLvl ){
 		if (wndLvl >= 10){
 			return Integer.MAX_VALUE;
 		} else {
@@ -284,9 +289,13 @@ public class WandOfRegrowth extends Wand {
 		return (int) GameMath.gate(1, (int)Math.ceil(curCharges*0.3f), 3);
 	}
 
+	protected String mainStats() {
+		return Messages.get(this, "stats_desc", chargesPerCast());
+	}
+
 	@Override
 	public String statsDesc() {
-		String desc = Messages.get(this, "stats_desc", chargesPerCast());
+		String desc = mainStats();
 		if (isIdentified()){
 			int chargeLeft = chargeLimit(Dungeon.hero.lvl) - totChrgUsed;
 			if (chargeLeft < 10000) desc += " " + Messages.get(this, "degradation", Math.max(chargeLeft, 0));
@@ -426,7 +435,7 @@ public class WandOfRegrowth extends Wand {
 			viewDistance = 1;
 		}
 
-		private int wandLvl = 0;
+		protected int wandLvl = 0;
 
 		private void setLevel( int lvl ){
 			wandLvl = lvl;

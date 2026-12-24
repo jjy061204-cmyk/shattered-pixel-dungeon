@@ -524,6 +524,11 @@ public class YogDzewa extends Mob {
 
 		//모드: 쓰러진 자리에 옌더의 아뮬렛이 생김 (무엇보다 먼저)
 		com.shatteredpixel.shatteredpixeldungeon.levels.DimensionChapter.onYogDefeated( pos );
+		//모드: 합성 재료 둘 — 깊은 암흑의 뿌리는 반드시, 나머지 하나는 빛과 어둠의 파편이나 대지의 핵 (items/Synthesis)
+		com.shatteredpixel.shatteredpixeldungeon.levels.DimensionChapter.dropBeside( new com.shatteredpixel.shatteredpixeldungeon.items.quest.AbyssRoot(), pos );
+		com.shatteredpixel.shatteredpixeldungeon.levels.DimensionChapter.dropBeside( Random.Int( 2 ) == 0
+				? new com.shatteredpixel.shatteredpixeldungeon.items.quest.LightDarkShard()
+				: new com.shatteredpixel.shatteredpixeldungeon.items.quest.EarthCore(), pos );
 
 		Bestiary.skipCountingEncounters = true;
 		for (Mob mob : (Iterable<Mob>)Dungeon.level.mobs.clone()) {

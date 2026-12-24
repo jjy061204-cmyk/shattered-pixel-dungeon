@@ -437,6 +437,7 @@ public class Assets {
 		public static final String GUARD    = "sprites/guard.png";
 		public static final String WARDS    = "sprites/wards.png";
 		public static final String GUARDIAN = "sprites/guardian.png";
+		public static final String CORE_GUARDIAN = "sprites/core_guardian.png";   //지핵의 마법 막대
 		public static final String SLIME    = "sprites/slime.png";
 		public static final String SNAKE    = "sprites/snake.png";
 		public static final String NECRO    = "sprites/necromancer.png";
@@ -457,6 +458,7 @@ public class Assets {
 		public static final String PYLON    = "sprites/pylon.png";
 		public static final String DM200    = "sprites/dm200.png";
 		public static final String LOTUS    = "sprites/lotus.png";
+		public static final String WORLD_SAPLING = "sprites/world_sapling.png"; //세계수의 마법 막대
 		public static final String NINJA_LOG        = "sprites/ninja_log.png";
 		public static final String SPIRIT_HAWK      = "sprites/spirit_hawk.png";
 		public static final String GREATER_SPIRITS  = "sprites/greater_spirits.png"; //모드: 정령 계약자의 상급 정령

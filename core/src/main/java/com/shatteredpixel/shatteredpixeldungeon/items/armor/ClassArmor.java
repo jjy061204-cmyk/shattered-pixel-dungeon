@@ -63,6 +63,14 @@ abstract public class ClassArmor extends Armor {
 
 	private Charger charger;
 	public float charge = 0;
+
+	//모드: 침식된 갑옷을 바탕으로 했거나 옮겨 받았으면 그 효과가 이어짐
+	private boolean eroded = false;
+
+	@Override
+	public boolean eroded() {
+		return eroded;
+	}
 	
 	public ClassArmor() {
 		super( 5 );
@@ -131,6 +139,7 @@ abstract public class ClassArmor extends Armor {
 		
 		classArmor.level(armor.trueLevel());
 		classArmor.tier = armor.tier;
+		classArmor.eroded = armor.eroded();
 		classArmor.augment = armor.augment;
 		classArmor.inscribe(armor.glyph);
 		if (armor.seal != null) {
@@ -170,12 +179,14 @@ abstract public class ClassArmor extends Armor {
 
 	private static final String ARMOR_TIER	= "armortier";
 	private static final String CHARGE	    = "charge";
+	private static final String ERODED	    = "eroded";
 
 	@Override
 	public void storeInBundle( Bundle bundle ) {
 		super.storeInBundle( bundle );
 		bundle.put( ARMOR_TIER, tier );
 		bundle.put( CHARGE, charge );
+		bundle.put( ERODED, eroded );
 	}
 
 	@Override
@@ -183,6 +194,7 @@ abstract public class ClassArmor extends Armor {
 		super.restoreFromBundle( bundle );
 		tier = bundle.getInt( ARMOR_TIER );
 		charge = bundle.getFloat(CHARGE);
+		eroded = bundle.getBoolean(ERODED);
 	}
 	
 	@Override
@@ -264,6 +276,7 @@ abstract public class ClassArmor extends Armor {
 								}
 								level(armor.trueLevel());
 								tier = armor.tier;
+								eroded = armor.eroded();
 								augment = armor.augment;
 								cursed = armor.cursed;
 								curseInfusionBonus = armor.curseInfusionBonus;

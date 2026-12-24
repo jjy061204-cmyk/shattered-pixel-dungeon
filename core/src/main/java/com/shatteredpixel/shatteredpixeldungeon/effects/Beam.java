@@ -36,6 +36,8 @@ public class Beam extends Image {
 	
 	private float timeLeft;
 
+	protected float girth = 1f;
+
 	private Beam(PointF s, PointF e, Effects.Type asset, float duration) {
 		super( Effects.get( asset ) );
 		
@@ -55,6 +57,14 @@ public class Beam extends Image {
 	public static class DeathRay extends Beam{
 		public DeathRay(PointF s, PointF e){
 			super(s, e, Effects.Type.DEATH_RAY, 0.5f);
+		}
+	}
+
+	//모드: 파괴의 마법 막대의 굵은 광선
+	public static class RuinRay extends Beam{
+		public RuinRay(PointF s, PointF e){
+			super(s, e, Effects.Type.DEATH_RAY, 0.6f);
+			girth = 2.6f;
 		}
 	}
 
@@ -83,7 +93,7 @@ public class Beam extends Image {
 		
 		float p = timeLeft / duration;
 		alpha( p );
-		scale.set( scale.x, p );
+		scale.set( scale.x, p * girth );
 		
 		if ((timeLeft -= Game.elapsed) <= 0) {
 			killAndErase();
