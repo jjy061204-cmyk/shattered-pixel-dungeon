@@ -1,1 +1,1 @@
-p03_(thrower|bows)
+p03_bows

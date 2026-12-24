@@ -1,6 +1,6 @@
 /*
  * Mirror Pixel Dungeon (Shattered Pixel Dungeon 모드)
- * '영혼의 마법궁'의 이펙트 (12-25): 쏘는 순간의 마법진·화살 꼬리·꿰뚫는 빛줄기·명중(치명타는 금빛)
+ * '영혼의 마법궁'의 이펙트 (12-25): 쏘는 순간의 마법진·화살 꼬리·꿰뚫는 빛줄기·명중(치명타는 더 크고 밝게) — 모두 맑고 비치는 푸른빛
  *  effects/arcane_bow.png — 원작 도트와 같은 굵기 1배 (tools/art-src/thrower/arcane_fx.py)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -15,6 +15,7 @@ import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
 import com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonTilemap;
+import com.watabou.glwrap.Blending;
 import com.watabou.noosa.Game;
 import com.watabou.noosa.Image;
 import com.watabou.noosa.particles.Emitter;
@@ -53,6 +54,15 @@ public class ArcaneBowFX extends Image {
 		else set( f );
 	}
 
+	//옅게 한 번 덮고 그 위에 빛 섞기로 한 번 더: 뒤가 비치면서도 푸른빛이 탁해지지 않음
+	@Override
+	public void draw() {
+		super.draw();
+		Blending.setLightMode();
+		super.draw();
+		Blending.setNormalMode();
+	}
+
 	private static float angle( PointF a, PointF b ){
 		return (float) Math.toDegrees( Math.atan2( b.y - a.y, b.x - a.x ) );
 	}
@@ -70,7 +80,7 @@ public class ArcaneBowFX extends Image {
 		GameScene.effect( fx );
 	}
 
-	//명중: 수정처럼 터지는 빛 (치명타는 크고 금빛)
+	//명중: 수정처럼 터지는 빛 (치명타는 크고 밝게)
 	public static void burst( PointF at, boolean crit ){
 		ArcaneBowFX fx = new ArcaneBowFX( crit ? CELL * 2 : CELL, CELL, CELL, 10, crit ? 0.045f : 0.036f );
 		fx.x = at.x - CELL / 2f;
@@ -108,18 +118,26 @@ public class ArcaneBowFX extends Image {
 
 	public static class Mote extends PixelParticle {
 
-		private static final int[] COLORS = { 0x5AE4FF, 0x5A96FA, 0x8A7CF4, 0xC8F8FF };
+		private static final int[] COLORS = { 0x4CCCFF, 0x30B0FF, 0x88E8FF, 0xE4FBFF };
 
 		public static final Emitter.Factory TRAIL = new Emitter.Factory() {
 			@Override
 			public void emit( Emitter emitter, int index, float x, float y ) {
 				((Mote) emitter.recycle( Mote.class )).reset( x + Random.Float( -2, 2 ), y + Random.Float( -2, 2 ), Random.Float( 0.25f, 0.45f ), Random.Float( 14 ), 0 );
 			}
+			@Override
+			public boolean lightMode() {
+				return true;
+			}
 		};
 		public static final Emitter.Factory RISE = new Emitter.Factory() {
 			@Override
 			public void emit( Emitter emitter, int index, float x, float y ) {
 				((Mote) emitter.recycle( Mote.class )).reset( x, y, Random.Float( 0.6f, 1.1f ), 6, -22 );
+			}
+			@Override
+			public boolean lightMode() {
+				return true;
 			}
 		};
 
@@ -138,7 +156,7 @@ public class ArcaneBowFX extends Image {
 		public void update() {
 			super.update();
 			float p = left / lifespan;
-			am = 0.85f * p;
+			am = 0.65f * p;
 			size( p > 0.55f ? 2 : 1 );
 		}
 	}
