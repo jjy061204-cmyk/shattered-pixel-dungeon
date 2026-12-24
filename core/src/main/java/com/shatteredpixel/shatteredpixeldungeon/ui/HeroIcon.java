@@ -139,7 +139,7 @@ public class HeroIcon extends Image {
 	public static final int CLAY_THROW      = 112;   //모드: 비검 기사의 투척
 	public static final int CLAY_RECALL     = 113;   //모드: 비검 기사의 회수
 	public static final int GACHA           = 101;   //모드: 운명의 딜러의 뽑기 버튼
-	public static final int ROULETTE        = 103;   //모드: 도박사 갑옷 기술 운명의 룰렛
+	public static final int FATE_COIN       = 103;   //모드: 도박사 갑옷 기술 운명의 동전
 	public static final int SLOTS           = 114;   //모드: 하이 롤러의 슬롯머신 버튼
 
 	//모드: 정령사의 갑옷 능력

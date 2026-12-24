@@ -634,7 +634,7 @@ public class Hero extends Char {
 		}
 		//모드: 도박사의 아르카나 버프
 		accuracy *= com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ArcanaBuff.accuracyMult( this );
-		accuracy *= com.shatteredpixel.shatteredpixeldungeon.actors.buffs.RouletteSpins.accuracyMult( this );   //모드: 하이 롤러 정조준
+		accuracy *= com.shatteredpixel.shatteredpixeldungeon.actors.buffs.CoinFlip.accuracyMult( this );   //모드: 운명의 동전 정조준
 		
 		if (!RingOfForce.fightingUnarmed(this)) {
 			return Math.max(1, Math.round(attackSkill * accuracy * wep.accuracyFactor( this, target )));
@@ -684,7 +684,7 @@ public class Hero extends Char {
 		}
 		//모드: 도박사의 아르카나 버프
 		evasion *= com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ArcanaBuff.evasionMult( this );
-		evasion *= com.shatteredpixel.shatteredpixeldungeon.actors.buffs.RouletteSpins.evasionMult( this );   //모드: 하이 롤러 그림자 걸음
+		evasion *= com.shatteredpixel.shatteredpixeldungeon.actors.buffs.CoinFlip.evasionMult( this );   //모드: 운명의 동전 그림자 걸음
 		//모드: 공포 영화의 여운
 		evasion *= com.shatteredpixel.shatteredpixeldungeon.actors.buffs.MovieAfterglow.evasionMult( this );
 		
@@ -902,8 +902,8 @@ public class Hero extends Char {
 		if (BonsterRush.isActive(this)){
 			delay /= BonsterRush.SPEED_FACTOR;
 		}
-		//모드: 하이 롤러 질풍 (공격 속도 +50%)
-		delay /= com.shatteredpixel.shatteredpixeldungeon.actors.buffs.RouletteSpins.attackSpeed( this );
+		//모드: 운명의 동전 질풍 (공격 속도 +50%)
+		delay /= com.shatteredpixel.shatteredpixeldungeon.actors.buffs.CoinFlip.attackSpeed( this );
 
 		if (!RingOfForce.fightingUnarmed(this)) {
 			

@@ -1,5 +1,5 @@
 /*
- * Shattered Pixel Dungeon 모드: 도박사 갑옷 기술 '운명의 룰렛'
+ * Shattered Pixel Dungeon 모드: 도박사 갑옷 기술 '운명의 동전' (12-24, 예전 '운명의 룰렛' 자리 — 사용자 기획)
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -9,48 +9,50 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.gambler;
 
-import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.CoinFlip;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Invisibility;
-import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.RouletteSpins;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.ArmorAbility;
 import com.shatteredpixel.shatteredpixeldungeon.items.armor.ClassArmor;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.ui.HeroIcon;
-import com.shatteredpixel.shatteredpixeldungeon.windows.WndRoulette;
-import com.watabou.noosa.audio.Sample;
+import com.shatteredpixel.shatteredpixeldungeon.windows.WndCoinFlip;
 
-//룰렛판을 돌려 금화·연금술 에너지·칩·행운 버프를 얻거나 혼돈·속임수·기적 효과를 터뜨림 (좁은 잭팟 칸은 한꺼번에, RouletteSpins)
-//멈출 칸은 쓰는 순간 정해지고, 창에서는 판이 돌다가 그 칸에 멈추는 모습을 보여 줌
-public class FateRoulette extends ArmorAbility {
+import java.util.ArrayList;
+
+//앞면인지 뒷면인지 고르고 동전을 던짐. 맞히면 고른 면의 버프, 틀리면 체력과 금화를 잃음 (CoinFlip)
+//창에서 면을 고르기 전에 닫으면 아무것도 쓰지 않음. 충전·턴·보상·손해는 동전이 떨어지는 순간 한꺼번에
+public class FateCoin extends ArmorAbility {
 
 	{
-		baseChargeUse = 35f;
+		baseChargeUse = 25f;
 	}
 
 	@Override
 	protected void activate( ClassArmor armor, Hero hero, Integer target ) {
-		RouletteSpins.Sector s = RouletteSpins.roll( hero );
+		GameScene.show( new WndCoinFlip( this, armor, hero ) );
+	}
 
+	//동전이 떨어짐: 창에 보여 줄 줄 목록을 돌려줌
+	public ArrayList<String> settle( ClassArmor armor, Hero hero, CoinFlip.Face guess, CoinFlip.Face landed ){
 		armor.charge -= chargeUse( hero );
 		armor.updateQuickslot();
 		Invisibility.dispel();
 		hero.sprite.operate( hero.pos );
-		Sample.INSTANCE.play( Assets.Sounds.GOLD, 1f, 1.3f );
-
-		GameScene.show( new WndRoulette( hero, s ) );
+		ArrayList<String> lines = guess == landed ? CoinFlip.win( hero, guess ) : CoinFlip.lose( hero );
 		hero.spendAndNext( Actor.TICK );
+		return lines;
 	}
 
 	@Override
 	public int icon() {
-		return HeroIcon.ROULETTE;
+		return HeroIcon.FATE_COIN;
 	}
 
 	@Override
 	public Talent[] talents() {
-		return new Talent[]{ Talent.LOADED_WHEEL, Talent.DOUBLE_DOWN, Talent.LET_IT_RIDE, Talent.HEROIC_ENERGY };
+		return new Talent[]{ Talent.LOADED_COIN, Talent.DOUBLE_DOWN, Talent.LET_IT_RIDE, Talent.HEROIC_ENERGY };
 	}
 }

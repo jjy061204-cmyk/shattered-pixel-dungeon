@@ -16,9 +16,9 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.HighRollerSlots.Sym
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
+import com.shatteredpixel.shatteredpixeldungeon.ui.CasinoButton;
 import com.shatteredpixel.shatteredpixeldungeon.ui.RenderedTextBlock;
 import com.shatteredpixel.shatteredpixeldungeon.ui.Window;
-import com.shatteredpixel.shatteredpixeldungeon.windows.WndRoulette.CasinoButton;
 import com.watabou.input.PointerEvent;
 import com.watabou.noosa.BitmapText;
 import com.watabou.noosa.ColorBlock;
@@ -100,7 +100,7 @@ public class WndSlots extends Window {
 		lever.x = MX + BODY_W; lever.y = 0;
 		add( lever );
 		for (int i = 0; i < BULBS.length; i++){
-			bulbGlow[i] = new Image( Assets.Interfaces.ROULETTE_PX, 118, 0, 7, 7 );
+			bulbGlow[i] = new Image( Assets.Interfaces.CASINO_UI, 0, 0, 7, 7 );
 			bulbGlow[i].x = MX + BULBS[i][0] - 3; bulbGlow[i].y = BULBS[i][1] - 3;
 			add( bulbGlow[i] );
 			bulbOff[i] = new Image( Assets.Interfaces.SLOT_MACHINE, BODY_W + LEVER_W * 3, 0, 5, 5 );

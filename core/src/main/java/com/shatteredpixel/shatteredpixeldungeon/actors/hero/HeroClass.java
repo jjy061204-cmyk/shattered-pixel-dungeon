@@ -474,8 +474,8 @@ public enum HeroClass {
 				return new ArmorAbility[]{new HeroicLeap(), new Shockwave(), new Endure()};
 			case MAGE:
 				return new ArmorAbility[]{new ElementalBlast(), new WildMagic(), new WarpBeacon()};
-			case GAMBLER:   //모드: 운명의 룰렛 + 아직 도적의 것 둘을 빌림
-				return new ArmorAbility[]{new com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.gambler.FateRoulette(), new SmokeBomb(), new DeathMark()};
+			case GAMBLER:   //모드: 운명의 동전 + 아직 도적의 것 둘을 빌림
+				return new ArmorAbility[]{new com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.gambler.FateCoin(), new SmokeBomb(), new DeathMark()};
 			case ROGUE: case COLLECTOR:   //유물수집가 전용 갑옷 기술은 아직 없어 도적의 것을 빌림
 				return new ArmorAbility[]{new SmokeBomb(), new DeathMark(), new ShadowClone()};
 			case VAMPIRE:

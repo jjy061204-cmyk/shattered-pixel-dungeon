@@ -1,1 +1,1 @@
-p03_fairy
+p03_coin
