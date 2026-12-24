@@ -1,0 +1,78 @@
+Note: /home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/SPD-classes/src/main/java/com/watabou/noosa/TextInput.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+/home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/desktop/src/main/java/com/shatteredpixel/shatteredpixeldungeon/AutoPlay.java:943: error: variable ms is already defined in class AutoPlay
+	boolean labs; MagesStaff ms;
+	                         ^
+/home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/desktop/src/main/java/com/shatteredpixel/shatteredpixeldungeon/AutoPlay.java:1031: error: incompatible types: MagesStaff cannot be converted to int
+			h.pos = at( 0, 0 ); arena( h ); crowd( h, 3000 ); ms = new MagesStaff( (Wand) mk( WandOfLightAndDark.class, 3 ) ); ms.identify(); ms.collect(); ms.execute( h, "ZAP" ); GameScene.handleCell( am[0].pos ); waitUntil += 1200; return; }
+			                                                       ^
+/home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/desktop/src/main/java/com/shatteredpixel/shatteredpixeldungeon/AutoPlay.java:1031: error: int cannot be dereferenced
+			h.pos = at( 0, 0 ); arena( h ); crowd( h, 3000 ); ms = new MagesStaff( (Wand) mk( WandOfLightAndDark.class, 3 ) ); ms.identify(); ms.collect(); ms.execute( h, "ZAP" ); GameScene.handleCell( am[0].pos ); waitUntil += 1200; return; }
+			                                                                                                                     ^
+/home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/desktop/src/main/java/com/shatteredpixel/shatteredpixeldungeon/AutoPlay.java:1031: error: int cannot be dereferenced
+			h.pos = at( 0, 0 ); arena( h ); crowd( h, 3000 ); ms = new MagesStaff( (Wand) mk( WandOfLightAndDark.class, 3 ) ); ms.identify(); ms.collect(); ms.execute( h, "ZAP" ); GameScene.handleCell( am[0].pos ); waitUntil += 1200; return; }
+			                                                                                                                                    ^
+/home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/desktop/src/main/java/com/shatteredpixel/shatteredpixeldungeon/AutoPlay.java:1031: error: int cannot be dereferenced
+			h.pos = at( 0, 0 ); arena( h ); crowd( h, 3000 ); ms = new MagesStaff( (Wand) mk( WandOfLightAndDark.class, 3 ) ); ms.identify(); ms.collect(); ms.execute( h, "ZAP" ); GameScene.handleCell( am[0].pos ); waitUntil += 1200; return; }
+			                                                                                                                                                  ^
+/home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/desktop/src/main/java/com/shatteredpixel/shatteredpixeldungeon/AutoPlay.java:1032: error: int cannot be dereferenced
+		if (rs == ++k){ log( "REL 지팡이 빛 " + ms.status() + " " + astate( h ) ); ms.execute( h, "ZAP" ); GameScene.handleCell( am[0].pos ); waitUntil += 1200; return; }
+		                                      ^
+/home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/desktop/src/main/java/com/shatteredpixel/shatteredpixeldungeon/AutoPlay.java:1032: error: int cannot be dereferenced
+		if (rs == ++k){ log( "REL 지팡이 빛 " + ms.status() + " " + astate( h ) ); ms.execute( h, "ZAP" ); GameScene.handleCell( am[0].pos ); waitUntil += 1200; return; }
+		                                                                         ^
+/home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/desktop/src/main/java/com/shatteredpixel/shatteredpixeldungeon/AutoPlay.java:1033: error: int cannot be dereferenced
+		if (rs == ++k){ log( "REL 지팡이 어둠 " + ms.status() + " " + astate( h ) + " 다음=" + ms.info().contains( "다음 광선은 _빛_" ) ); labs = true; Game.switchScene( AlchemyScene.class ); }
+		                                       ^
+/home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/desktop/src/main/java/com/shatteredpixel/shatteredpixeldungeon/AutoPlay.java:1033: error: int cannot be dereferenced
+		if (rs == ++k){ log( "REL 지팡이 어둠 " + ms.status() + " " + astate( h ) + " 다음=" + ms.info().contains( "다음 광선은 _빛_" ) ); labs = true; Game.switchScene( AlchemyScene.class ); }
+		                                                                                  ^
+Note: /home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/desktop/src/main/java/com/shatteredpixel/shatteredpixeldungeon/AutoPlay.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+9 errors
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':desktop:compileJava' (registered by plugin class 'org.gradle.api.plugins.JavaBasePlugin').
+> Compilation failed; see the compiler output below.
+  /home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/desktop/src/main/java/com/shatteredpixel/shatteredpixeldungeon/AutoPlay.java:1031: error: incompatible types: MagesStaff cannot be converted to int
+  			h.pos = at( 0, 0 ); arena( h ); crowd( h, 3000 ); ms = new MagesStaff( (Wand) mk( WandOfLightAndDark.class, 3 ) ); ms.identify(); ms.collect(); ms.execute( h, "ZAP" ); GameScene.handleCell( am[0].pos ); waitUntil += 1200; return; }
+  			                                                       ^
+  Note: /home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/desktop/src/main/java/com/shatteredpixel/shatteredpixeldungeon/AutoPlay.java uses unchecked or unsafe operations.
+  /home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/desktop/src/main/java/com/shatteredpixel/shatteredpixeldungeon/AutoPlay.java:1031: error: int cannot be dereferenced
+  			h.pos = at( 0, 0 ); arena( h ); crowd( h, 3000 ); ms = new MagesStaff( (Wand) mk( WandOfLightAndDark.class, 3 ) ); ms.identify(); ms.collect(); ms.execute( h, "ZAP" ); GameScene.handleCell( am[0].pos ); waitUntil += 1200; return; }
+  			                                                                                                                     ^
+  /home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/desktop/src/main/java/com/shatteredpixel/shatteredpixeldungeon/AutoPlay.java:1031: error: int cannot be dereferenced
+  			h.pos = at( 0, 0 ); arena( h ); crowd( h, 3000 ); ms = new MagesStaff( (Wand) mk( WandOfLightAndDark.class, 3 ) ); ms.identify(); ms.collect(); ms.execute( h, "ZAP" ); GameScene.handleCell( am[0].pos ); waitUntil += 1200; return; }
+  			                                                                                                                                    ^
+  /home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/desktop/src/main/java/com/shatteredpixel/shatteredpixeldungeon/AutoPlay.java:1031: error: int cannot be dereferenced
+  			h.pos = at( 0, 0 ); arena( h ); crowd( h, 3000 ); ms = new MagesStaff( (Wand) mk( WandOfLightAndDark.class, 3 ) ); ms.identify(); ms.collect(); ms.execute( h, "ZAP" ); GameScene.handleCell( am[0].pos ); waitUntil += 1200; return; }
+  			                                                                                                                                                  ^
+  /home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/desktop/src/main/java/com/shatteredpixel/shatteredpixeldungeon/AutoPlay.java:1032: error: int cannot be dereferenced
+  		if (rs == ++k){ log( "REL 지팡이 빛 " + ms.status() + " " + astate( h ) ); ms.execute( h, "ZAP" ); GameScene.handleCell( am[0].pos ); waitUntil += 1200; return; }
+  		                                      ^
+  /home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/desktop/src/main/java/com/shatteredpixel/shatteredpixeldungeon/AutoPlay.java:1032: error: int cannot be dereferenced
+  		if (rs == ++k){ log( "REL 지팡이 빛 " + ms.status() + " " + astate( h ) ); ms.execute( h, "ZAP" ); GameScene.handleCell( am[0].pos ); waitUntil += 1200; return; }
+  		                                                                         ^
+  /home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/desktop/src/main/java/com/shatteredpixel/shatteredpixeldungeon/AutoPlay.java:1033: error: int cannot be dereferenced
+  		if (rs == ++k){ log( "REL 지팡이 어둠 " + ms.status() + " " + astate( h ) + " 다음=" + ms.info().contains( "다음 광선은 _빛_" ) ); labs = true; Game.switchScene( AlchemyScene.class ); }
+  		                                       ^
+  /home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/desktop/src/main/java/com/shatteredpixel/shatteredpixeldungeon/AutoPlay.java:1033: error: int cannot be dereferenced
+  		if (rs == ++k){ log( "REL 지팡이 어둠 " + ms.status() + " " + astate( h ) + " 다음=" + ms.info().contains( "다음 광선은 _빛_" ) ); labs = true; Game.switchScene( AlchemyScene.class ); }
+  		                                                                                  ^
+  Note: Recompile with -Xlint:unchecked for details.
+  /home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/desktop/src/main/java/com/shatteredpixel/shatteredpixeldungeon/AutoPlay.java:943: error: variable ms is already defined in class AutoPlay
+  	boolean labs; MagesStaff ms;
+  	                         ^
+  9 errors
+
+* Try:
+> Check your code and dependencies to fix the compilation error(s)
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+
+BUILD FAILED in 40s
