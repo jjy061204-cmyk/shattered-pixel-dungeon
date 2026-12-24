@@ -171,6 +171,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		if (live > 0){ Game.timeScale = slow; if (System.currentTimeMillis() >= live){ live = System.currentTimeMillis() + 90; shot( liveTag, liveMax ); } }
 		Hero h = Dungeon.hero;
 		if (h == null || Dungeon.level == null) return;
+		if (trace > 0 && trace-- % 4 == 0) log( "TR " + trace + " ready=" + h.ready + " cur=" + h.curAction + " cd=" + h.cooldown() + " proc=" + Actor.processing() + " hp=" + (am == null ? "" : "" + am[0].HP) );
 		if (leaving){
 			if (idx == -1 && h.ready){ leaving = false; next(); return; }
 			if (idx >= 0 && Dungeon.depth == list.get( idx ).p && h.ready){ leaving = false; arrive(); }
@@ -847,7 +848,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 	}
 
 	//동양풍 무기와 합성 장비: 무기마다 평타 셈(고유 효과) → 결투가 능력 → 이펙트 → 지팡이 숨결 → 기본 영혼의 활 이펙트 → 창
-	int as = 0, ai = 0; Mob[] am; MeleeWeapon aw; String a0;
+	int as = 0, ai = 0, trace = 0; Mob[] am; MeleeWeapon aw; String a0;
 	static final Class[] AW = { BambooSword.class, IronFan.class, Hwando.class, Nunchaku.class, ChainSickle.class, CrescentBlade.class, HorseCleaver.class, SkyHalberd.class, AncientRuneSword.class, HauntedKatana.class, DragonSlayer.class, GreatDragonBlade.class };
 	static final int[] AD = { 2, 1, 2, 1, 4, 1, 1, 2, 1, 2, 1, 1 };
 	void arena( Hero h ){
@@ -884,6 +885,8 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		if (as == ++k){ foes( h, AD[ai], AD[ai] == 1, 500 ); wield( h, AW[ai], 2 ); Buff.affect( h, MeleeWeapon.Charger.class ).charges = 6; if (AW[ai] == Nunchaku.class) for (int q = 0; q < 3; q++) Buff.affect( h, Sai.ComboStrikeTracker.class ).addHit( am[0] ); a0 = astate( h ); film( "ab" + (ai < 10 ? "0" : "") + ai, 7 ); if (aw.targetingPrompt() == null) aw.execute( h, "ABILITY" ); else useAbility( h, am[0].pos ); waitUntil += 1500; return; }
 		if (as == ++k){ live = 0; log( "ARMS 능력 " + aw.name() + " '" + Messages.get( aw, "ability_name" ) + "' 고르기=" + aw.targetingPrompt() + ": " + a0 + "  →  " + astate( h ) + " 충전 " + h.buff( MeleeWeapon.Charger.class ).charges + " 차례=" + h.ready + " 강화 창 " + aw.upgradeAbilityStat( 3 ) ); if (++ai < AW.length) as -= 2; else ai = 0; return; }
 		//고유 효과가 터진 평타 그림
+		if (as == ++k){ foes( h, 1, false, 3000 ); h.belongings.weapon = new Sword(); trace = 60; a0 = "ready " + h.ready + " cur " + h.curAction + " canAttack " + h.canAttack( am[0] ) + " 시야 " + h.fieldOfView[am[0].pos] + " " + Actor.findChar( am[0].pos ) + " para " + h.paralysed + " 막음 " + GameScene.interfaceBlockingHero(); boolean r = h.handle( am[0].pos ); a0 += " → " + r + " " + h.curAction; h.next(); log( "TRACE " + a0 ); waitUntil += 1500; return; }
+		if (as == ++k){ log( "TRACE 끝 " + astate( h ) ); return; }
 		if (as == ++k){ wield( h, AW[ai], 0 ); foes( h, Math.min( 2, aw.RCH ), aw.RCH == 1, 3000 ); if (h.buff( Hwando.Drawn.class ) != null) h.buff( Hwando.Drawn.class ).detach(); for (int q = 0; q < 2; q++) aw.proc( h, am[0], 1 ); if (AW[ai] == AncientRuneSword.class) aw.proc( h, am[0], 1 ); if (AW[ai] == GreatDragonBlade.class || AW[ai] == Hwando.class) { wield( h, AW[ai], 0 ); if (AW[ai] == GreatDragonBlade.class){ aw.proc( h, am[0], 0 ); aw.proc( h, am[0], 0 ); } if (h.buff( Hwando.Drawn.class ) != null) h.buff( Hwando.Drawn.class ).detach(); }
 			Random.pushGenerator( AW[ai] == HauntedKatana.class || AW[ai] == IronFan.class || AW[ai] == Nunchaku.class ? 4 : 1 ); film( "hit" + (ai < 10 ? "0" : "") + ai, 6 ); if (AW[ai] == DragonSlayer.class) Buff.affect( am[0], ChampionEnemy.Blessed.class ); waitUntil += 1500; am[0].sprite.visible = true; for (Mob m : am) m.defenseSkill = 0; a0 = astate( h ); GameScene.handleCell( am[0].pos ); return; }
 		if (as == ++k){ live = 0; try { Random.popGenerator(); } catch (Exception e){ } log( "ARMS 평타 " + aw.name() + ": " + a0 + " → " + astate( h ) ); if (++ai < AW.length) as -= 2; else ai = 0; return; }
