@@ -322,11 +322,13 @@ public class WndGacha extends Window {
 	private void refreshTexts(){
 		Gacha.Banner b = carousel == null ? display[0] : banner();
 
-		rates.text( Messages.get( this, Gacha.master() ? "rates_master" : "rates" ) );
+		boolean edge = Gacha.edge();
+		if (edge) rates.text( Messages.get( this, "rates_edge", Gacha.pct( Gacha.rate6() ), Gacha.pct( Gacha.rate5( chips ) ), Gacha.pct( Gacha.rate3( chips ) ) ) );
+		else rates.text( Messages.get( this, Gacha.master() ? "rates_master" : "rates" ) );
 
 		int to5 = Math.max( 1, LuckyChips.pity5Cap( Dungeon.hero ) - chips.pity5 );
 		int to4 = Math.max( 1, Gacha.PITY_4 - chips.pity4 );
-		String p = Messages.get( this, "pity", to5, to4 );
+		String p = edge ? Messages.get( this, "pity_edge", to5, chips.threes ) : Messages.get( this, "pity", to5, to4 );
 		//둘째 줄: 픽업 확정이면 그 알림, 아니면 이 배너의 5성 나뉨 (줄 수가 같아 창 높이가 흔들리지 않음)
 		if (b.pickup() && chips.guaranteed[ b.ordinal() ]){
 			p += "\n" + Messages.get( this, "guaranteed" );

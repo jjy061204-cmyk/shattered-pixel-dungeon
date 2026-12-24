@@ -153,6 +153,34 @@ public class CardFX {
 		if (strong) PixelScene.shake( 1.5f, 0.2f );
 	}
 
+	//칩 슈터: 쏜 칩이 맞은 자리 (번쩍임 + 칩 빛깔 반짝이 + 금화 조각)
+	public static void onChip( Group parent, PointF at, int color, boolean strong ){
+		if (parent == null) return;
+		new Flare( strong ? 8 : 5, strong ? 24 : 14 ).color( color, true ).show( parent, at, strong ? 0.55f : 0.35f );
+		Emitter e = new Emitter();
+		e.pos( at.x - 2, at.y - 2, 4, 4 );
+		e.autoKill = true;
+		parent.add( e );
+		e.burst( glints( color, strong ? 55f : 36f, 0.5f ), strong ? 18 : 10 );
+		if (strong) PixelScene.shake( 1.2f, 0.2f );
+	}
+
+	//칩 슈터: 자신에게 쓴 칩이 머리 위로 떠올라 빛으로 흩어짐
+	public static void onChipSelf( CharSprite user, int image, int color ){
+		if (user == null || user.parent == null) return;
+		PointF c = user.center();
+		new Flare( 6, 18 ).color( color, true ).show( user.parent, c, 0.5f );
+		Ghost g = new Ghost( new PointF( c.x, c.y - user.bodyHeight() * 0.6f ), color, 0.8f, 12f, 0.7f, 0f );
+		g.view( image, null );
+		g.originToCenter();
+		user.parent.add( g );
+		Emitter e = new Emitter();
+		e.pos( c.x - 6, c.y - 7, 12, 14 );
+		e.autoKill = true;
+		user.parent.add( e );
+		e.burst( glints( color, 16f, 0.8f ), 14 );
+	}
+
 	//자신에게 쓸 때
 	public static void onSelf( CharSprite user, int color ){
 		if (user == null || user.parent == null) return;

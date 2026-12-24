@@ -121,12 +121,14 @@ public abstract class ArcanaBuff extends Buff {
 		if (ch.buff( HighPriestess.class ) != null) m *= 1.25f;
 		if (ch.buff( Hierophant.class ) != null) m *= 1.3f;
 		if (ch.buff( Bust.class ) != null) m *= 0.7f;
+		if (ch.buff( ChipBoon.Black.class ) != null) m *= 1.5f;
 		return m;
 	}
 	public static float evasionMult( Char ch ){
 		float m = 1f;
 		if (ch.buff( Hierophant.class ) != null) m *= 1.3f;
 		if (ch.buff( Moon.class ) != null) m *= 2f;
+		if (ch.buff( ChipBoon.Black.class ) != null) m *= 1.5f;
 		return m;
 	}
 	public static float damageMult( Char ch ){
@@ -136,6 +138,7 @@ public abstract class ArcanaBuff extends Buff {
 		if (ch.buff( HangedMan.class ) != null) m *= 0.8f;
 		if (ch.buff( Devil.class ) != null) m *= 1.3f;
 		if (ch.buff( World.class ) != null) m *= 1.2f;
+		if (ch.buff( ChipBoon.Red.class ) != null) m *= 1.3f;
 		return m;
 	}
 	public static float takenMult( Char ch ){
@@ -144,6 +147,7 @@ public abstract class ArcanaBuff extends Buff {
 		if (ch.buff( HangedMan.class ) != null) m *= 0.6f;
 		if (ch.buff( Devil.class ) != null) m *= 1.15f;
 		if (ch.buff( World.class ) != null) m *= 0.8f;
+		if (ch.buff( ChipBoon.Blue.class ) != null) m *= 0.75f;
 		return m;
 	}
 	public static float stealthBonus( Char ch ){

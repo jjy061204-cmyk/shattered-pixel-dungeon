@@ -465,6 +465,10 @@ public enum HeroClass {
 		if (this == TAMER && com.shatteredpixel.shatteredpixeldungeon.AnotherMode.drawAnother( this )){
 			return new HeroSubClass[]{ HeroSubClass.PACKMASTER };
 		}
+		//모드: 마스터(어나더 도박사)는 전용 전직 둘 (12-25). 예전에 운명의 딜러·하이 롤러로 전직한 저장은 그대로 이어짐
+		if (this == GAMBLER && com.shatteredpixel.shatteredpixeldungeon.AnotherMode.drawAnother( this )){
+			return new HeroSubClass[]{ HeroSubClass.CHIP_SHOOTER, HeroSubClass.EDGE_GAMBLER };
+		}
 		return subClasses;
 	}
 

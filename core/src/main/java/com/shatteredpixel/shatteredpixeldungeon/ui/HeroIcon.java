@@ -69,6 +69,9 @@ public class HeroIcon extends Image {
 	public static final int FATE_DEALER       = 100;
 	//모드: 도박사의 두 번째 전직
 	public static final int HIGH_ROLLER       = 102;
+	//모드: 어나더 마스터의 전직 (tools/art-src/another/master_subs.py)
+	public static final int CHIP_SHOOTER      = 116;
+	public static final int EDGE_GAMBLER      = 117;
 
 	//abilities
 	public static final int HEROIC_LEAP     = 16;

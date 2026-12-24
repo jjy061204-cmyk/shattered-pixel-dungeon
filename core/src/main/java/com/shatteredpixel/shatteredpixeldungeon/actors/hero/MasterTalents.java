@@ -35,6 +35,7 @@ import java.util.ArrayList;
 // T1 황금 만찬 · 하우스의 눈 · 금 간 아르카나 · 냉정한 응수
 // T2 이계의 공명 · 칩 이자 · 다시 섞기 · 승자의 여유 · 돌파의 비결
 // T3 운명 거부 · 하우스 마스터
+// 전직(12-25): 칩 슈터 — 거스름돈 · 도탄 · 두둑한 밑천 / 극한의 승부사 — 벼랑 끝 승부 · 티끌 모아 태산 · 별의 위광
 public class MasterTalents {
 
 	private static int pts( Hero h, Talent t ){
@@ -63,9 +64,11 @@ public class MasterTalents {
 		int eye = pts( hero, Talent.HOUSE_EYE );
 		int grace = pts( hero, Talent.WINNERS_GRACE );
 		int refund = 0, heal = 0;
+		//극한의 승부사는 4성이 없으므로 5성부터, 대신 다섯 배
+		boolean edge = Gacha.edge();
 		for (Gacha.Result r : results){
 			if (r.stars == 3 && eye > 0 && Random.Float() < 0.125f * eye) refund++;
-			if (r.stars >= 4 && grace > 0) heal += Math.round( hero.HT * 0.05f * grace );
+			if (r.stars >= (edge ? 5 : 4) && grace > 0) heal += Math.round( hero.HT * (edge ? 0.25f : 0.05f) * grace );
 		}
 		if (refund > 0 && lc != null){
 			lc.gain( refund );
@@ -206,6 +209,48 @@ public class MasterTalents {
 
 	public static int pityBonus( Hero hero ){
 		return 10 * pts( hero, Talent.HOUSE_MASTER );
+	}
+
+	// ── 전직 '칩 슈터' (12-25, ChipCase) ──
+
+	//거스름돈: 칩으로 적을 쓰러뜨리면 33/67/100% 확률로 칩 1개를 돌려받음
+	public static float changeChance( Hero hero ){
+		return pts( hero, Talent.CHANGE_BACK ) / 3f;
+	}
+
+	//도탄: 맞은 적에게서 2칸 안의 다른 적에게 튕겨 피해의 30/50/70%
+	public static float ricochet( Hero hero ){
+		int p = pts( hero, Talent.RICOCHET );
+		return p <= 0 ? 0f : 0.1f + 0.2f * p;
+	}
+
+	//두둑한 밑천: 자신에게 쓴 칩의 지속 시간·보호막 +25/50/75%
+	public static float selfChipMult( Hero hero ){
+		return 1f + 0.25f * pts( hero, Talent.DEEP_POCKETS );
+	}
+
+	// ── 전직 '극한의 승부사' (12-25, Gacha.edge) ──
+
+	//벼랑 끝 승부: 3성이 10번 이어질 때마다 5성 확률 +0.3/0.6/0.9%p (4성 이상이 나오면 처음부터)
+	public static float cliffBonus( Hero hero, LuckyChips st ){
+		return st == null ? 0f : 0.003f * pts( hero, Talent.CLIFF_EDGE ) * (st.threes / 10);
+	}
+
+	//티끌 모아 태산: 3성이 15/30/45% 확률로 하나 더
+	public static float grainChance( Hero hero ){
+		return 0.15f * pts( hero, Talent.GRAINS_TO_MOUNTAIN );
+	}
+
+	//별의 위광: 장착한 5성 전용·6성 전설 장비 하나마다 공격 피해 +3/6/9%
+	public static float starMajesty( Hero hero ){
+		int p = pts( hero, Talent.STAR_MAJESTY );
+		if (p <= 0) return 1f;
+		int n = 0;
+		if (Gacha.topStar( hero.belongings.weapon() )) n++;
+		if (Gacha.topStar( hero.belongings.armor() )) n++;
+		if (Gacha.topStar( hero.belongings.artifact() )) n++;
+		if (Gacha.topStar( hero.belongings.misc() )) n++;
+		return 1f + 0.03f * p * n;
 	}
 
 	public static boolean active( Hero hero ){

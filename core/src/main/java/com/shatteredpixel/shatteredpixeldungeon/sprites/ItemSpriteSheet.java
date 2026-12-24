@@ -31,7 +31,7 @@ public class ItemSpriteSheet {
 
 	private static final int TX_WIDTH = 256;
 	//모드: 아래쪽에 모드 전용 줄(33줄~)을 붙여서 높이를 늘림
-	private static final int TX_HEIGHT = 848;   //53줄: 어나더 테이머 '소환사'(소환 주문서·계약 반지, tools/art-src/summoner/icons.py)   //51~52줄: 도박사 전용 상점(플래티넘) 물건   //47~48줄: 어나더 마스터의 4·5성 변형 장비 30종.   //39~41줄: 에테르 점토 무기 모양, 42~43줄: 정령 탄, 44줄: 모드 무기 둘째 줄(포커 카드), 45~46줄: 뽑기 테마 장비(폭풍의 성·스팀펑크)·카지노 음식
+	private static final int TX_HEIGHT = 864;   //54줄: 칩 슈터의 칩 케이스·칩 (tools/art-src/another/master_subs.py)   //53줄: 어나더 테이머 '소환사'(소환 주문서·계약 반지, tools/art-src/summoner/icons.py)   //51~52줄: 도박사 전용 상점(플래티넘) 물건   //47~48줄: 어나더 마스터의 4·5성 변형 장비 30종.   //39~41줄: 에테르 점토 무기 모양, 42~43줄: 정령 탄, 44줄: 모드 무기 둘째 줄(포커 카드), 45~46줄: 뽑기 테마 장비(폭풍의 성·스팀펑크)·카지노 음식
 	//items.png 높이와 반드시 같아야 함 (다르면 모든 아이템 그림이 어긋남)
 
 	private static final int WIDTH = TX_WIDTH / SIZE;
@@ -1206,6 +1206,8 @@ public class ItemSpriteSheet {
 	public static final int CONTRACT_SEAL     =                     xy(11, 53); //계약의 인장
 	public static final int ADVENTURE_RECORD  =                     xy(12, 53); //모험의 기록 (장미의 유령 전용, tools/art-src/rose_spirit/gear_icons.py)
 	public static final int JOURNEY_STEPS     =                     xy(13, 53); //여정의 발걸음
+	public static final int CHIP_CASE         =                     xy(1, 54);  //칩 케이스 여섯 (맨 위 칩 색: 흰·빨강·파랑·초록·검정·금)
+	public static final int SHOT_CHIP         =                     xy(7, 54);  //날아가는 칩 여섯
 	static{
 		assignItemRect( SUMMON_SCROLL, 15, 14 );
 		assignItemRect( CONTRACT_RING, 8, 10 );
@@ -1214,6 +1216,10 @@ public class ItemSpriteSheet {
 		assignItemRect( CONTRACT_SEAL, 15, 15 );
 		assignItemRect( ADVENTURE_RECORD, 15, 15 );
 		assignItemRect( JOURNEY_STEPS, 14, 11 );
+		for (int i = 0; i < 6; i++){
+			assignItemRect( CHIP_CASE + i, 15, 14 );
+			assignItemRect( SHOT_CHIP + i, 10, 10 );
+		}
 		for (int k = 0; k < 4; k++) assignItemRect( TIME_CRYSTAL + k, 12, 14 );
 	}
 	static{

@@ -65,6 +65,7 @@ public class LuckyChips extends Buff implements ActionIndicator.Action {
 	public int champs = 0;
 	public int pity5 = 0;
 	public int pity4 = 0;
+	public int threes = 0;          //3성이 이어진 횟수 (극한의 승부사 벼랑 끝 승부)
 	public int pulls = 0;
 	public boolean[] guaranteed = new boolean[ Gacha.Banner.values().length ];
 	public int lastBanner = 0;      //마지막에 본 배너 (Gacha.Banner 순서 번호)
@@ -202,6 +203,12 @@ public class LuckyChips extends Buff implements ActionIndicator.Action {
 		else refreshButton();
 	}
 
+	//칩 슈터가 칩 하나를 씀
+	public void spendChip(){
+		if (chips > 0) chips--;
+		refreshButton();
+	}
+
 	public void gain( int n ){
 		chips += n;
 		if (target != null && target.sprite != null){
@@ -321,6 +328,7 @@ public class LuckyChips extends Buff implements ActionIndicator.Action {
 	}
 
 	public void refreshButton(){
+		Item.updateQuickslot();   //칩 케이스의 칩 수
 		if (wantsButton()){
 			if (ActionIndicator.action != this) ActionIndicator.setAction( this );
 			else ActionIndicator.refresh();
@@ -411,6 +419,7 @@ public class LuckyChips extends Buff implements ActionIndicator.Action {
 		bundle.put( CHAMPS, champs );
 		bundle.put( PITY5, pity5 );
 		bundle.put( PITY4, pity4 );
+		bundle.put( "threes", threes );
 		bundle.put( PULLS, pulls );
 		bundle.put( GUARANTEED, guaranteed );
 		bundle.put( LAST_BANNER, lastBanner );
@@ -442,6 +451,7 @@ public class LuckyChips extends Buff implements ActionIndicator.Action {
 		champs = bundle.getInt( CHAMPS );
 		pity5 = bundle.getInt( PITY5 );
 		pity4 = bundle.getInt( PITY4 );
+		threes = bundle.getInt( "threes" );
 		pulls = bundle.getInt( PULLS );
 		if (bundle.contains( GUARANTEED )){
 			boolean[] g = bundle.getBooleanArray( GUARANTEED );
