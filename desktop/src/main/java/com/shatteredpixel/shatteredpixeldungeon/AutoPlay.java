@@ -69,7 +69,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		SPDSettings.intro( false );
 		SPDSettings.language( Languages.KOREAN );
 		SPDSettings.challenges( Challenges.INVERTED_DUNGEON );
-		if (!list.isEmpty() && list.get( 0 ).kind.equals( "book" )){ cfg.setWindowedMode( 675, 1500 ); SPDSettings.scale( 5 ); SPDSettings.interfaceSize( 0 ); }   //세로 휴대폰 화면 (135x300칸)
+		if (!list.isEmpty() && list.get( 0 ).kind.equals( "book" )){ cfg.setWindowedMode( 675, 1500 ); SPDSettings.fullscreen( false ); SPDSettings.scale( 5 ); SPDSettings.interfaceSize( 0 ); }   //세로 휴대폰 화면 (135x300칸)
 		else cfg.setWindowedMode( 900, 720 );
 		cfg.disableAudio( true );
 		new Lwjgl3Application( new AutoPlay(), cfg );
@@ -381,13 +381,15 @@ public class AutoPlay extends ShatteredPixelDungeon {
 	void bookStep( Hero h ) throws Exception {
 		waitUntil = System.currentTimeMillis() + 900; bs++; int k = 0; if (bs > 1) shot( (wideNow ? "land" : "port") + (bs < 10 ? "0" : "") + bs, 1 );
 		if (h.HP < h.HT) h.HP = h.HT;
-		if (bs == ++k){ open( vaultCap, bm[0] ); return; }
+		if (bs == ++k){ Gdx.graphics.setWindowedMode( 675, 1500 ); waitUntil = System.currentTimeMillis() + 5000; return; }
+		if (bs == ++k){ log( "세로 " + Gdx.graphics.getWidth() + "x" + Gdx.graphics.getHeight() + " " + PixelScene.uiCamera.width + "x" + PixelScene.uiCamera.height ); ArrayList<Mob> on = TamerPartner.activePartners(); for (Mob m : on) if (m.buff( TamerPartner.Bond.class ).stars == 5) bm[1] = m; else bm[0] = m; open( vaultCap, bm[0] ); return; }
 		if (bs == ++k){ tap( "배우기" ); return; }
 		if (bs == ++k){ log( "BOOK 배우기 → " + what() ); tap( "돌아가기" ); return; }
 		if (bs == ++k){ log( "BOOK 돌아가기 → " + what() ); tap( "+ 빈 칸" ); return; }
 		if (bs == ++k){ log( "BOOK 빈 칸 → " + what() ); open( vaultCap, bm[0] ); return; }
 		if (bs == ++k){ Field wf = Window.class.getDeclaredField( "width" ); wf.setAccessible( true ); tapAt( wf.getInt( top() ) - 9, 7 ); return; }
-		if (bs == ++k){ log( "BOOK 다음 → " + what() ); tap( bm[1].buff( TamerPartner.Bond.class ).skills.get( 2 ).title() ); return; }
+		if (bs == ++k){ log( "BOOK 다음 → " + what() ); open( vaultCap, bm[1] ); return; }
+		if (bs == ++k){ tap( bm[1].buff( TamerPartner.Bond.class ).skills.get( 2 ).title() ); return; }
 		if (bs == ++k){ log( "BOOK 기술 칸 → " + what() ); top().hide(); com.shatteredpixel.shatteredpixeldungeon.ui.RenderedTextBlock t = text( top(), "목록" ); tapAt( t.right() + 17, 7 ); return; }
 		if (bs == ++k){ log( "BOOK i → " + what() ); open( vaultCap, bm[2] ); return; }
 		if (bs == ++k){ tap( "진화" ); return; }

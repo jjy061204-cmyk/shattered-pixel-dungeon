@@ -312,6 +312,7 @@ public class DevChest extends Item {
 			//유물은 화면에 보이는 수치(0~10)로 맞춤. 단계가 적은 유물(샌들 3·사슬과 모래시계 5)은 가장 가까운 단계
 			if (item instanceof com.shatteredpixel.shatteredpixeldungeon.items.artifacts.Artifact){
 				((com.shatteredpixel.shatteredpixeldungeon.items.artifacts.Artifact) item).transferUpgrade( lvl );
+				if (item.level() == 0) item.upgrade();   //+1을 골랐는데 단계가 적어 0으로 반올림되면 첫 단계로
 			} else {
 				for (int i = 0; i < lvl; i++) item.upgrade();
 			}
