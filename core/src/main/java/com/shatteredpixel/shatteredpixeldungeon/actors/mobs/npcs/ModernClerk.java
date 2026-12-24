@@ -49,6 +49,10 @@ import java.util.Collection;
 //- 물건 팔기(금으로 매입)는 금은방에서만 함
 public class ModernClerk extends Shopkeeper {
 
+	//바닥에 물건을 늘어놓는 상점이 아님
+	@Override
+	protected boolean sellsOil(){ return false; }
+
 	public enum Shop {
 		CONVENIENCE, CAFE, PHARMACY, BOOKSTORE, HARDWARE, CLOTHING, JEWELRY,
 		//먹자골목 노점

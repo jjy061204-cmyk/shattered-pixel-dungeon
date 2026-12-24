@@ -134,6 +134,7 @@ public class ShopRoom extends SpecialRoom {
 			Shopkeeper imp = new com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.ImpShopkeeper();
 			imp.pos = m.pos;
 			imp.buybackItems.addAll( ((Shopkeeper) m).buybackItems );
+			imp.oilStocked = ((Shopkeeper) m).oilStocked;
 			level.mobs.remove( m );
 			level.mobs.add( imp );
 			for (Point p : getPoints()){

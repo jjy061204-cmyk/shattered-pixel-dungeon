@@ -12,6 +12,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.*;
 import com.shatteredpixel.shatteredpixeldungeon.desktop.DesktopPlatformSupport;
 import com.shatteredpixel.shatteredpixeldungeon.items.BladeOil;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
+import com.shatteredpixel.shatteredpixeldungeon.items.OilFlask;
 import com.shatteredpixel.shatteredpixeldungeon.items.OilKit;
 import com.shatteredpixel.shatteredpixeldungeon.items.TengusMask;
 import com.shatteredpixel.shatteredpixeldungeon.items.Synthesis;
@@ -80,6 +81,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		list.add( new Sc( "p03_relic", 3, null, false, "relic" ) );
 		list.add( new Sc( "p03_wands", 3, null, false, "wands" ) );
 		list.add( new Sc( "p03_oil", 3, null, false, "oil" ) );
+		list.add( new Sc( "p06_oilshop", 6, null, false, "oilshop" ) );
 		for (int p : new int[]{ 2, 3, 4, 5, 7, 8, 9, 10 }) list.add( new Sc( "p" + (p < 10 ? "0" : "") + p + "_early", p, null, false, "early" ) );
 		list.add( new Sc( "p25_ending", 25, null, false, "end" ) );
 		if (a.length > 0 && !a[0].isEmpty()) for (Iterator<Sc> it = list.iterator(); it.hasNext();) if (!it.next().name.matches( a[0] )) it.remove();
@@ -93,7 +95,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		SPDSettings.intro( false );
 		SPDSettings.language( Languages.KOREAN );
 		SPDSettings.challenges( Challenges.INVERTED_DUNGEON );
-		if (!list.isEmpty() && list.get( 0 ).kind.matches( "book|start|shop|coin|msub|thrower|bows|bowfx|devbow|arms|synth|relic|wands|oil" )){ cfg.setWindowedMode( 675, 1500 ); SPDSettings.put( SPDSettings.KEY_FULLSCREEN, false ); SPDSettings.scale( 5 ); SPDSettings.interfaceSize( 0 ); }   //세로 휴대폰 화면 (135x300칸)
+		if (!list.isEmpty() && list.get( 0 ).kind.matches( "book|start|shop|coin|msub|thrower|bows|bowfx|devbow|arms|synth|relic|wands|oil|oilshop" )){ cfg.setWindowedMode( 675, 1500 ); SPDSettings.put( SPDSettings.KEY_FULLSCREEN, false ); SPDSettings.scale( 5 ); SPDSettings.interfaceSize( 0 ); }   //세로 휴대폰 화면 (135x300칸)
 		else cfg.setWindowedMode( 900, 720 );
 		cfg.disableAudio( true );
 		new Lwjgl3Application( new AutoPlay(), cfg );
@@ -136,7 +138,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 			if (!list.isEmpty() && list.get( 0 ).kind.matches( "overlap|book|fairy" )){ GamesInProgress.selectedClass = HeroClass.TAMER; AnotherMode.unlock( HeroClass.TAMER ); AnotherMode.selected = true; }
 			if (!list.isEmpty() && list.get( 0 ).kind.equals( "coin" )) GamesInProgress.selectedClass = HeroClass.GAMBLER;
 			if (!list.isEmpty() && list.get( 0 ).kind.matches( "thrower|bows|bowfx" )) GamesInProgress.selectedClass = HeroClass.HUNTRESS;
-			if (!list.isEmpty() && list.get( 0 ).kind.equals( "oil" )) GamesInProgress.selectedClass = HeroClass.ROGUE;
+			if (!list.isEmpty() && list.get( 0 ).kind.matches( "oil|oilshop" )) GamesInProgress.selectedClass = HeroClass.ROGUE;
 			if (!list.isEmpty() && list.get( 0 ).kind.matches( "arms|synth|relic" )) GamesInProgress.selectedClass = HeroClass.DUELIST;
 			if (!list.isEmpty() && list.get( 0 ).kind.equals( "msub" )){ GamesInProgress.selectedClass = HeroClass.GAMBLER; AnotherMode.unlock( HeroClass.GAMBLER ); AnotherMode.selected = true; }
 			Dungeon.hero = null; Dungeon.daily = false; Dungeon.initSeed();
@@ -1131,6 +1133,65 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		if (os == ++k){ ok.chosen = BladeOil.Kind.VENOM; ok.execute( h, "COAT" ); return; }
 		if (os == ++k){ shot( "wnd", 9 ); coinFits( "가로 창" ); closeAll(); finishAll(); }
 	}
+	//자객의 상점 기름: 전직 전 → 전직하자 곧 놓임 → 사기(세트에 담김·넘친 것은 가방) → 나갔다 와도 다시 안 놓임 → 예전에 지나온 상점 → 임프로 바뀐 상점 → 상점마다 놓는 자리 → 몹마다 기름·고기
+	int zs = 0;
+	String flasks(){ int w = Dungeon.level.width(); String r = ""; for (com.shatteredpixel.shatteredpixeldungeon.items.Heap q : Dungeon.level.heaps.valueList()) for (Item i : q.items) if (i instanceof OilFlask) r += " " + i.name() + "x" + i.quantity() + "@" + q.pos % w + "," + q.pos / w + " " + q.type + " " + com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Shopkeeper.sellPrice( i ) + "금"; Mob m = keeper(); return "진행도 " + Dungeon.depth + " " + (m == null ? "상인 없음" : m.getClass().getSimpleName() + "@" + m.pos % w + "," + m.pos / w) + " 기름:" + (r.isEmpty() ? " 없음" : r); }
+	com.shatteredpixel.shatteredpixeldungeon.items.Heap flaskHeap( Class c ){ for (com.shatteredpixel.shatteredpixeldungeon.items.Heap q : Dungeon.level.heaps.valueList()) if (q.peek() != null && q.peek().getClass() == c) return q; return null; }
+	void firstButton() throws Exception { Field mf = Group.class.getDeclaredField( "members" ); mf.setAccessible( true ); for (Object o : ((ArrayList) mf.get( top() )).toArray()) if (o instanceof com.shatteredpixel.shatteredpixeldungeon.ui.RedButton){ Method m = o.getClass().getDeclaredMethod( "onClick" ); m.setAccessible( true ); m.invoke( o ); return; } log( "OSH 단추 없음" ); }
+	void pass( Hero h ){ h.rest( false ); h.next(); waitUntil += 1200; }
+	void oilShopStep( Hero h ) throws Exception {
+		waitUntil = System.currentTimeMillis() + 1000; zs++; int k = 0;
+		if (zs == ++k){ Gdx.graphics.setWindowedMode( 675, 1500 ); waitUntil += 4000; return; }
+		if (zs == ++k){ h.lvl = 20; h.updateHT( true ); h.HP = h.HT; Dungeon.gold = 5000; stand( h, keeper().pos, 3 ); pass( h ); return; }
+		if (zs == ++k){ pass( h ); return; }
+		if (zs == ++k){ log( "OSH 전직 전 " + flasks() ); shot( "before", 1 ); h.subClass = HeroSubClass.CUTTHROAT; Talent.initSubclassTalents( h ); OilKit.grant( h ); ok = h.belongings.getItem( OilKit.class ); pass( h ); return; }
+		if (zs == ++k){ log( "OSH 전직 뒤 한 턴 " + flasks() ); com.shatteredpixel.shatteredpixeldungeon.items.Heap q = flaskHeap( OilFlask.Animal.class ); if (q != null) com.watabou.noosa.Camera.main.snapTo( q.pos % Dungeon.level.width() * 16 + 8, q.pos / Dungeon.level.width() * 16 + 8 ); return; }
+		if (zs == ++k){ shot( "after", 1 ); pass( h ); return; }
+		if (zs == ++k){ pass( h ); return; }
+		if (zs == ++k){ log( "OSH 더 지나도 " + flasks() ); GameScene.show( new com.shatteredpixel.shatteredpixeldungeon.windows.WndTradeItem( flaskHeap( OilFlask.Animal.class ) ) ); return; }
+		if (zs == ++k){ shot( "buy", 1 ); coinFits( "기름 사기" ); log( "OSH 사기 전 금화 " + Dungeon.gold + " 짐승 " + ok.animal ); firstButton(); waitUntil += 1500; return; }
+		if (zs == ++k){ int bag = 0; for (Item i : h.belongings) if (i instanceof OilFlask) bag += i.quantity(); log( "OSH 산 뒤 금화 " + Dungeon.gold + " 짐승 " + ok.animal + " 가방에 남은 병 " + bag + " " + flasks() ); shot( "bought", 1 ); closeAll(); ok.plant = 11; GameScene.show( new com.shatteredpixel.shatteredpixeldungeon.windows.WndTradeItem( flaskHeap( OilFlask.Plant.class ) ) ); return; }
+		if (zs == ++k){ shot( "buy", 2 ); firstButton(); waitUntil += 1500; return; }
+		if (zs == ++k){ closeAll(); OilFlask f = h.belongings.getItem( OilFlask.Plant.class ); log( "OSH 11/12에서 사면 식물 " + ok.plant + " 가방의 병 " + (f == null ? 0 : f.quantity()) ); if (f != null) f.execute( h, "POUR" ); GameScene.show( new com.shatteredpixel.shatteredpixeldungeon.windows.WndUseItem( null, f ) ); return; }
+		if (zs == ++k){ shot( "flask", 1 ); coinFits( "남은 병" ); closeAll(); OilFlask f = h.belongings.getItem( OilFlask.Plant.class ); int a = ok.plant, b = f.quantity(); ok.plant = 11; f.execute( h, "POUR" ); waitUntil += 1200; log( "OSH 가득할 때 담기 " + a + " 병 " + b + " → 한 칸 비우고 담기 " + ok.plant + " 병 " + f.quantity() ); return; }
+		if (zs == ++k){ OilFlask f = h.belongings.getItem( OilFlask.Plant.class ); ok.plant = 0; f.execute( h, "POUR" ); log( "OSH 마저 담기 " + ok.plant + " 병이 가방에 있음=" + (h.belongings.getItem( OilFlask.Plant.class ) != null) ); waitUntil += 1200; return; }
+		if (zs == ++k){ to( 7, true ); return; }
+		if (zs == ++k){ to( 6, false ); return; }
+		if (zs == ++k){ stand( h, keeper().pos, 3 ); pass( h ); return; }
+		if (zs == ++k){ log( "OSH 다 산 상점에 다시 옴 " + flasks() ); h.subClass = HeroSubClass.NONE; quest( false ); to( 10, true ); return; }
+		if (zs == ++k){ stand( h, keeper().pos, 3 ); pass( h ); return; }
+		if (zs == ++k){ log( "OSH 전직 전에 지나감 " + flasks() ); to( 9, true ); return; }
+		if (zs == ++k){ h.subClass = HeroSubClass.CUTTHROAT; to( 10, false ); return; }
+		if (zs == ++k){ stand( h, keeper().pos, 3 ); pass( h ); return; }
+		if (zs == ++k){ log( "OSH 전직하고 다시 옴 " + flasks() ); shot( "old", 1 ); to( 9, false ); return; }
+		if (zs == ++k){ quest( true ); to( 10, false ); return; }
+		if (zs == ++k){ stand( h, keeper().pos, 3 ); pass( h ); return; }
+		if (zs == ++k){ log( "OSH 임프로 바뀐 뒤 " + flasks() ); shot( "imp", 1 ); com.watabou.noosa.Camera.main.zoom( 2 ); return; }
+		if (zs == ++k){ shot( "imp", 2 );
+			//몹마다 400마리: 기름과 고기
+			arena( h ); h.lvl = 1; int bad = 0; String yes = "", no = "";
+			Class[] mc = { Rat.class, Albino.class, FetidRat.class, Snake.class, Crab.class, HermitCrab.class, GreatCrab.class, Bat.class, CrystalVeinMobs.CrystalBat.class, Spinner.class, BloodSpider.class, CrystalVeinMobs.CrystalSpinner.class, FungalSpinner.class, Piranha.class, PhantomPiranha.class, DragonNestMobs.Wyvern.class, DragonNestMobs.Whelp.class,
+				Thief.class, Bandit.class, Guard.class, Ghoul.class, GhoulGnoll.class, Gnoll.class, GnollTrickster.class, GnollExile.class, GnollScout.class, GnollPhalanx.class, GnollCenturion.class, GnollJavelineer.class, GnollGatekeeper.class, GnollGuard.class, GnollSapper.class, Brute.class, ArmoredBrute.class, Shaman.RedShaman.class, Monk.class, Senior.class, Warlock.class, Necromancer.class, Skeleton.class, Succubus.class, DragonNestMobs.DragonPriestess.class, DragonNestMobs.DragonkinHunter.class, VampireBride.class, CastleKnight.class, RipperDemon.class, Scorpio.class, Eye.class, DemonSpawner.class, Swarm.class, Slime.class, CausticSlime.class, Golem.class, DM100.class, DM200.class, Wraith.class, YogDzewa.Larva.class, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.quest.vault.VaultRat.class, Bee.class, Elemental.FireElemental.class, RotLasher.class };
+			for (Class c : mc){ try { int oil = 0, meat = 0; Mob m0 = (Mob) Reflection.newInstance( c ); for (int i = 0; i < 400; i++){ Mob m = (Mob) Reflection.newInstance( c ); m.pos = at( 0, 0 ); ok.animal = 0; OilKit.onKill( m ); oil += ok.animal; com.shatteredpixel.shatteredpixeldungeon.items.Heap q = Dungeon.level.heaps.get( at( 0, 0 ) ); if (q != null){ for (Item it : q.items) if (it instanceof com.shatteredpixel.shatteredpixeldungeon.items.food.MysteryMeat) meat += it.quantity(); q.destroy(); } } String t = " " + m0.name() + " " + oil + "/" + meat; if (oil + meat > 0) yes += t; else no += " " + m0.name(); } catch (Throwable e){ bad++; log( "OSH 오류 " + c.getSimpleName() + " " + e ); } }
+			log( "OSH 400마리 기름/고기 나옴:" + yes ); log( "OSH 하나도 안 나옴:" + no + " | 오류 " + bad );
+			h.lvl = 30; int meat = 0, oil = 0; for (int i = 0; i < 400; i++){ Mob m = new Rat(); m.pos = at( 0, 0 ); ok.animal = 0; OilKit.onKill( m ); oil += ok.animal; com.shatteredpixel.shatteredpixeldungeon.items.Heap q = Dungeon.level.heaps.get( at( 0, 0 ) ); if (q != null){ meat += q.peek().quantity(); q.destroy(); } } log( "OSH 30레벨이 쥐 400마리: 기름 " + oil + " 고기 " + meat );
+			//진짜로 쓰러뜨리기: 놀 투척병과 박쥐가 떨어뜨리는 것
+			h.lvl = 15; for (Class c : new Class[]{ GnollJavelineer.class, Thief.class, Spinner.class, Rat.class }) for (int cut = 0; cut < 2; cut++){ h.subClass = cut == 1 ? HeroSubClass.CUTTHROAT : HeroSubClass.ASSASSIN; if (c == Rat.class) h.lvl = 5; else h.lvl = 15; TreeMap<String, Integer> got = new TreeMap<>(); int o2 = 0; for (int i = 0; i < 300; i++){ Mob m = (Mob) Reflection.newInstance( c ); m.pos = at( 0, 0 ); GameScene.add( m ); ok.animal = 0; m.die( h ); o2 += ok.animal; if (m.sprite != null) m.sprite.killAndErase(); com.shatteredpixel.shatteredpixeldungeon.items.Heap q = Dungeon.level.heaps.get( at( 0, 0 ) ); if (q != null){ for (Item it : q.items) { String z = it.getClass().getSimpleName(); got.put( z, (got.containsKey( z ) ? got.get( z ) : 0) + (it instanceof com.shatteredpixel.shatteredpixeldungeon.items.Gold ? 1 : it.quantity()) ); } q.destroy(); } } log( "OSH 진짜 처치 300 " + c.getSimpleName() + (cut == 1 ? " 자객" : " 암살자") + " 기름 " + o2 + " " + got ); }
+			h.subClass = HeroSubClass.CUTTHROAT; return; }
+		if (zs == ++k){ for (Languages lang : new Languages[]{ Languages.ENGLISH, Languages.KOREAN }){ Messages.setup( lang ); String t = ""; for (Item i : new Item[]{ new OilFlask.Animal(), new OilFlask.Plant() }){ i.quantity( 3 ); t += " [" + i.title() + "] " + i.info().replace( '\n', ' ' ) + " (" + i.actionName( "POUR", h ) + ")"; } log( "OSH 문구 " + lang + t + " || " + HeroSubClass.CUTTHROAT.desc().replace( '\n', ' ' ) ); }
+			GameScene.show( new com.shatteredpixel.shatteredpixeldungeon.windows.WndInfoSubclass( HeroClass.ROGUE, HeroSubClass.CUTTHROAT ) ); return; }
+		if (zs == ++k){ shot( "info", 1 ); coinFits( "자객 설명" ); closeAll(); GameScene.show( new com.shatteredpixel.shatteredpixeldungeon.windows.WndUseItem( null, ok ) ); return; }
+		if (zs == ++k){ shot( "kit", 1 ); coinFits( "기름 추출 세트" ); closeAll();
+			//상점 층을 여러 번 만들어 놓는 자리를 셈
+			int d0 = Dungeon.depth, c0 = Dungeon.challenges, hp = h.pos; Level keep = Dungeon.level; Object lv = Game.scene(); long s0 = Dungeon.seed; scene( null );
+			for (int inv = 0; inv < 2; inv++) for (int d : inv == 0 ? new int[]{ 6, 11, 16 } : new int[]{ 6, 10, 15, 20 }){ Dungeon.challenges = inv == 0 ? 0 : Challenges.INVERTED_DUNGEON; int good = 0, n = 0, far = 0, nearK = 0, door = 0, outside = 0; String err = "";
+				for (int i = 0; i < 25; i++){ try { Dungeon.seed = 700 + i * 37; Dungeon.depth = d; Dungeon.level = null; h.pos = 0; Level q = Dungeon.newLevel(); Dungeon.level = q; com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Shopkeeper sk = null; for (Mob m : q.mobs) if (m instanceof com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Shopkeeper) sk = (com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Shopkeeper) m; if (sk == null) continue; n++; HashSet<Integer> sale = new HashSet<>(); for (com.shatteredpixel.shatteredpixeldungeon.items.Heap z : q.heaps.valueList()) if (z.type == com.shatteredpixel.shatteredpixeldungeon.items.Heap.Type.FOR_SALE) sale.add( z.pos ); if (!OilFlask.stock( sk )) continue; good++;
+					for (com.shatteredpixel.shatteredpixeldungeon.items.Heap z : q.heaps.valueList()) if (z.peek() instanceof OilFlask){ int nr = 99; for (int x : sale) nr = Math.min( nr, q.distance( x, z.pos ) ); far = Math.max( far, nr ); if (q.adjacent( sk.pos, z.pos )) nearK++; for (int x : PathFinder.NEIGHBOURS4) if (q.map[z.pos + x] == Terrain.DOOR) door++; if (z.size() != 1 || !q.passable[z.pos]) outside++; if (i == 0) err += " " + (z.pos % q.width() - sk.pos % q.width()) + "," + (z.pos / q.width() - sk.pos / q.width()); } }
+					catch (Throwable e){ err += " !" + e + " " + e.getStackTrace()[0]; } }
+				log( "OSH 만들기 " + (inv == 0 ? "보통 " : "뒤집힌 ") + d + " 상점 " + n + " 놓음 " + good + " 물건에서 가장 먼 거리 " + far + " 상인 곁 " + nearK + " 문 앞 " + door + " 이상한 자리 " + outside + " 상인에서" + err ); }
+			Dungeon.seed = s0; Dungeon.depth = d0; Dungeon.challenges = c0; Dungeon.level = keep; h.pos = hp; PathFinder.setMapSize( keep.width(), keep.height() ); scene( lv ); finishAll(); return; }
+		finishAll();
+	}
 	int ss = 0;
 	void startStep( Hero h ) throws Exception {
 		waitUntil = System.currentTimeMillis() + 900; ss++; int k = 0; Level l = Dungeon.level; int w = l.width();
@@ -1289,6 +1350,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		if (s.kind.equals( "relic" )){ relicStep( h ); return; }
 		if (s.kind.equals( "wands" )){ wandsStep( h ); return; }
 		if (s.kind.equals( "oil" )){ oilStep( h ); return; }
+		if (s.kind.equals( "oilshop" )){ oilShopStep( h ); return; }
 		if (s.kind.equals( "boss" ) && Dungeon.depth != s.p){ log( "UP " + s.name + " → 진행도 " + Dungeon.depth + " " + l.getClass().getSimpleName() + " 시도=" + upStage ); next(); return; }
 		if (s.kind.equals( "boss" ) && turns == 1){ room( l, h.pos, s.name ); com.watabou.noosa.Camera.main.snapTo( h.sprite.center() ); shot( "in", 1 ); }
 		if (s.kind.equals( "fairy" )){ fairyStep( h ); return; }
