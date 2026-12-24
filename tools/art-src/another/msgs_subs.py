@@ -101,6 +101,7 @@ ko_w = {
  N+"five_master_edge": "마스터의 5성 장비는 모두 _마스터 전용 장비_입니다. 그림·이름이 다르고 _도박사의 것과 다른 효과_를 지니며, 피해(갑옷과 방패는 방어력)도 _20%_ 높습니다. 같은 장비가 또 나오면 가방에서 _돌파_로 합쳐 최대 5단계까지 강하게 만들 수 있습니다.",
  N+"row_seed_edge": "씨앗 50% (태양초·별꽃 씨앗은 나오지 않음)",
  N+"row_stone_edge": "룬석 50% (마법 부여·청명·증강의 돌은 나오지 않음)",
+ G+"note_library": "5성은 도서관 장비, 절반은 픽업", G+"note_alien": "5성은 외계 장비, 절반은 픽업",   # 12-13부터 빠져 있던 문구
  C+"title": "칩 목록", C+"next": "(다음)", C+"row": "_적에게_ %1$s\n_자신에게_ %2$s",
 }
 en_w = {
@@ -113,6 +114,7 @@ en_w = {
  N+"five_master_edge": "All of the Master's 5-star gear is _Master-exclusive_, with its own art, names and _effects different from the Gambler's_. It also deals _20%_ more damage (armor and shields block 20% more). Duplicates can be merged from your bag with _Limit Break_, up to 5 stages.",
  N+"row_seed_edge": "Seeds 50% (no sungrass or starflower)",
  N+"row_stone_edge": "Runestones 50% (no enchantment, clairvoyance or augmentation)",
+ G+"note_library": "5-stars are library gear, half are the pick-up", G+"note_alien": "5-stars are alien gear, half are the pick-up",
  C+"title": "chip list", C+"next": "(next)", C+"row": "_Enemy_ %1$s\n_Yourself_ %2$s",
 }
 for d, f in ((ko_a, 'actors/actors_ko'), (en_a, 'actors/actors'), (ko_i, 'items/items_ko'), (en_i, 'items/items'), (ko_w, 'windows/windows_ko'), (en_w, 'windows/windows')):
