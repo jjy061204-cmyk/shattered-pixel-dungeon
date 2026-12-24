@@ -10,29 +10,31 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.items.wands;
 
+import com.shatteredpixel.shatteredpixeldungeon.Assets;
+import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
-import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Blindness;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Corruption;
-import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Cripple;
-import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.FlavourBuff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Roots;
-import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Vulnerable;
-import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Weakness;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
 import com.shatteredpixel.shatteredpixeldungeon.effects.ArmsFX;
+import com.shatteredpixel.shatteredpixeldungeon.effects.CellEmitter;
 import com.shatteredpixel.shatteredpixeldungeon.effects.particles.ShadowParticle;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.EastArm;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.MagesStaff;
 import com.shatteredpixel.shatteredpixeldungeon.mechanics.Ballistica;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
+import com.watabou.noosa.Camera;
+import com.watabou.noosa.audio.Sample;
+import com.watabou.utils.PathFinder;
 import com.watabou.utils.Random;
 import java.util.ArrayList;
 
 /*
  * 모드: 나락의 마법 막대 — 타락의 마법 막대 + 깊은 암흑의 뿌리 (items/Synthesis)
- *  타락시키는 힘이 더 세고, 버텨 낸 적은 뿌리에 묶이며, 맞은 적 둘레로 약한 디버프가 번짐. 타락한 적은 절반의 빠르기로 스러짐
+ *  떨어진 자리에서 폭발해 그 칸과 둘레 여덟 칸의 적 모두에게 타락의 판정을 똑같이 함 (피해는 없음, 빈 칸에 쏴도 폭발).
+ *  타락시키는 힘이 더 세고, 버텨 낸 적은 뿌리에 묶이며, 타락한 적은 절반의 빠르기로 스러짐
  */
 public class WandOfAbyss extends WandOfCorruption {
 
@@ -56,30 +58,29 @@ public class WandOfAbyss extends WandOfCorruption {
 	@Override
 	public void onZap( Ballistica bolt ) {
 		int cell = bolt.collisionPos;
-		Char ch = Actor.findChar( cell );
-		boolean struck = EastArm.foe( curUser, ch );
-		super.onZap( bolt );
-		if (!struck) return;
 
-		ArmsFX.cell( ArmsFX.ROOTS, cell );
-		if (ch.isAlive() && ch.alignment == Char.Alignment.ENEMY) Buff.prolong( ch, Roots.class, ROOT );
-		for (Char c : EastArm.around( curUser, cell )) spread( c );
-	}
+		ArmsFX.cell( ArmsFX.ABYSS, cell );
+		for (int i : PathFinder.NEIGHBOURS9){
+			int c = cell + i;
+			if (c >= 0 && c < Dungeon.level.length() && !Dungeon.level.solid[c] && Dungeon.level.heroFOV[c]){
+				CellEmitter.get( c ).burst( ShadowParticle.UP, 4 );
+			}
+		}
+		Camera.main.shake( 1, 0.2f );
+		Sample.INSTANCE.play( Assets.Sounds.BLAST, 0.6f, 0.7f );
 
-	//둘레로 번지는 약한 디버프 하나 (이미 걸린 것과 면역인 것은 뺌)
-	private void spread( Char ch ){
-		ArrayList<Class<? extends FlavourBuff>> list = new ArrayList<>();
-		if (free( ch, Weakness.class )) list.add( Weakness.class );
-		if (free( ch, Vulnerable.class )) list.add( Vulnerable.class );
-		if (free( ch, Cripple.class )) list.add( Cripple.class );
-		if (free( ch, Blindness.class )) list.add( Blindness.class );
-		if (list.isEmpty()) return;
-		Buff.prolong( ch, Random.element( list ), 4 + 1.5f*buffedLvl() );
-		ch.sprite.emitter().burst( ShadowParticle.UP, 5 );
-	}
+		//맞은 칸에 있는 것은 타락의 마법 막대처럼 가리지 않고, 둘레는 적에게만
+		ArrayList<Char> hit = EastArm.around( curUser, cell );
+		Char main = Actor.findChar( cell );
+		if (main instanceof Mob) hit.add( 0, main );
+		else if (main == null) Dungeon.level.pressCell( cell );
 
-	private static boolean free( Char ch, Class<? extends Buff> buff ){
-		return ch.buff( buff ) == null && !ch.isImmune( buff );
+		for (Char ch : hit){
+			if (!(ch instanceof Mob) || !ch.isAlive()) continue;
+			corrupt( (Mob) ch );
+			if (ch.isAlive() && ch.alignment == Char.Alignment.ENEMY) Buff.prolong( ch, Roots.class, ROOT );
+			wandProc( ch, chargesPerCast() );
+		}
 	}
 
 	@Override

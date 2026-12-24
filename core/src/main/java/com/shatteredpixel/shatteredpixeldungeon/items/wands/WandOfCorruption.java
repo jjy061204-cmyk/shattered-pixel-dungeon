@@ -133,56 +133,7 @@ public class WandOfCorruption extends Wand {
 				return;
 			}
 
-			Mob enemy = (Mob) ch;
-
-			if (enemy instanceof DwarfKing){
-				Statistics.qualifiedForBossChallengeBadge = false;
-			}
-
-			float corruptingPower = power(buffedLvl());
-			
-			//base enemy resistance is usually based on their exp, but in special cases it is based on other criteria
-			float enemyResist;
-			if (ch instanceof Mimic || ch instanceof Statue){
-				enemyResist = 1 + Dungeon.depth;
-			} else if (ch instanceof Piranha || ch instanceof Bee) {
-				enemyResist = 1 + Dungeon.depth/2f;
-			} else if (ch instanceof Wraith) {
-				//divide by 5 as wraiths are always at full HP and are therefore ~5x harder to corrupt
-				enemyResist = (1f + Dungeon.scalingDepth()/4f) / 5f;
-			} else if (ch instanceof Swarm){
-				//child swarms don't give exp, so we force this here.
-				enemyResist = 1 + AscensionChallenge.AscensionCorruptResist(enemy);
-				if (enemyResist == 1) enemyResist = 1 + 3;
-			} else {
-				enemyResist = 1 + AscensionChallenge.AscensionCorruptResist(enemy);
-			}
-			
-			//100% health: 5x resist   75%: 3.25x resist   50%: 2x resist   25%: 1.25x resist
-			enemyResist *= 1 + 4*Math.pow(enemy.HP/(float)enemy.HT, 2);
-			
-			//debuffs placed on the enemy reduce their resistance
-			for (Buff buff : enemy.buffs()){
-				if (MAJOR_DEBUFFS.containsKey(buff.getClass()))         enemyResist *= (1f-MAJOR_DEBUFF_WEAKEN);
-				else if (MINOR_DEBUFFS.containsKey(buff.getClass()))    enemyResist *= (1f-MINOR_DEBUFF_WEAKEN);
-				else if (buff.type == Buff.buffType.NEGATIVE)           enemyResist *= (1f-MINOR_DEBUFF_WEAKEN);
-			}
-			
-			//cannot re-corrupt or doom an enemy, so give them a major debuff instead
-			if(enemy.buff(Corruption.class) != null || enemy.buff(Doom.class) != null){
-				corruptingPower = enemyResist - 0.001f;
-			}
-			
-			if (corruptingPower > enemyResist){
-				corruptEnemy( enemy );
-			} else {
-				float debuffChance = corruptingPower / enemyResist;
-				if (Random.Float() < debuffChance){
-					debuffEnemy( enemy, MAJOR_DEBUFFS);
-				} else {
-					debuffEnemy( enemy, MINOR_DEBUFFS);
-				}
-			}
+			corrupt( (Mob) ch );
 
 			wandProc(ch, chargesPerCast());
 			Sample.INSTANCE.play( Assets.Sounds.HIT_MAGIC, 1, 0.8f * Random.Float(0.87f, 1.15f) );
@@ -199,6 +150,58 @@ public class WandOfCorruption extends Wand {
 
 	//막 타락시킨 적에게 덧붙이는 효과
 	protected void onCorrupted( Mob enemy ){
+	}
+
+	//모드: 한 적을 타락시키거나 디버프를 거는 본래의 판정 (나락의 마법 막대가 둘레의 적에게도 씀)
+	protected void corrupt( Mob enemy ){
+		if (enemy instanceof DwarfKing){
+			Statistics.qualifiedForBossChallengeBadge = false;
+		}
+
+		float corruptingPower = power(buffedLvl());
+		
+		//base enemy resistance is usually based on their exp, but in special cases it is based on other criteria
+		float enemyResist;
+		if (enemy instanceof Mimic || enemy instanceof Statue){
+			enemyResist = 1 + Dungeon.depth;
+		} else if (enemy instanceof Piranha || enemy instanceof Bee) {
+			enemyResist = 1 + Dungeon.depth/2f;
+		} else if (enemy instanceof Wraith) {
+			//divide by 5 as wraiths are always at full HP and are therefore ~5x harder to corrupt
+			enemyResist = (1f + Dungeon.scalingDepth()/4f) / 5f;
+		} else if (enemy instanceof Swarm){
+			//child swarms don't give exp, so we force this here.
+			enemyResist = 1 + AscensionChallenge.AscensionCorruptResist(enemy);
+			if (enemyResist == 1) enemyResist = 1 + 3;
+		} else {
+			enemyResist = 1 + AscensionChallenge.AscensionCorruptResist(enemy);
+		}
+		
+		//100% health: 5x resist   75%: 3.25x resist   50%: 2x resist   25%: 1.25x resist
+		enemyResist *= 1 + 4*Math.pow(enemy.HP/(float)enemy.HT, 2);
+		
+		//debuffs placed on the enemy reduce their resistance
+		for (Buff buff : enemy.buffs()){
+			if (MAJOR_DEBUFFS.containsKey(buff.getClass()))         enemyResist *= (1f-MAJOR_DEBUFF_WEAKEN);
+			else if (MINOR_DEBUFFS.containsKey(buff.getClass()))    enemyResist *= (1f-MINOR_DEBUFF_WEAKEN);
+			else if (buff.type == Buff.buffType.NEGATIVE)           enemyResist *= (1f-MINOR_DEBUFF_WEAKEN);
+		}
+		
+		//cannot re-corrupt or doom an enemy, so give them a major debuff instead
+		if(enemy.buff(Corruption.class) != null || enemy.buff(Doom.class) != null){
+			corruptingPower = enemyResist - 0.001f;
+		}
+		
+		if (corruptingPower > enemyResist){
+			corruptEnemy( enemy );
+		} else {
+			float debuffChance = corruptingPower / enemyResist;
+			if (Random.Float() < debuffChance){
+				debuffEnemy( enemy, MAJOR_DEBUFFS);
+			} else {
+				debuffEnemy( enemy, MINOR_DEBUFFS);
+			}
+		}
 	}
 
 	private void debuffEnemy( Mob enemy, HashMap<Class<? extends Buff>, Float> category ){

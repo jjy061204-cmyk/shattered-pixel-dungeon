@@ -29,7 +29,12 @@ import com.watabou.noosa.PointerArea;
 public class WndJournalItem extends WndTitledMessage {
 
 	public WndJournalItem(Image icon, String title, String message ) {
-		super( icon, title, message);
+		this( icon, title, message, 0 );
+	}
+
+	//모드: 제목 빛깔 (0이면 원작대로)
+	public WndJournalItem(Image icon, String title, String message, int titleColor ) {
+		super( titlebar( icon, title, titleColor ), message);
 
 		PointerArea blocker = new PointerArea( 0, 0, PixelScene.uiCamera.width, PixelScene.uiCamera.height ) {
 			@Override
@@ -40,6 +45,12 @@ public class WndJournalItem extends WndTitledMessage {
 		blocker.camera = PixelScene.uiCamera;
 		add(blocker);
 
+	}
+
+	private static IconTitle titlebar( Image icon, String title, int color ){
+		IconTitle bar = new IconTitle( icon, title );
+		if (color != 0) bar.color( color );
+		return bar;
 	}
 
 }

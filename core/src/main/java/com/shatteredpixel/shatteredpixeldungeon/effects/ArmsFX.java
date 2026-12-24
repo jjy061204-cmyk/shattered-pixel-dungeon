@@ -31,8 +31,8 @@ public class ArmsFX extends Image {
 	//몸 둘레 (줄 하나)
 	public static final int WIND_RING = 15, SPIN = 16, RUNE = 17;
 	private static final int STAR = 18;
-	//침식이 터짐·지진·빛과 어둠의 폭발 (줄 하나)
-	public static final int ROOTS = 19, QUAKE = 20, POLAR = 21;
+	//침식이 터짐·지진·빛과 어둠의 폭발·나락의 폭발 (줄 하나)
+	public static final int ROOTS = 19, QUAKE = 20, POLAR = 21, ABYSS = 22;
 
 	private static final int SIZE = 48, FRAMES = 7;
 	private static final float FRAME_TIME = 0.045f;

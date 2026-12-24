@@ -107,7 +107,7 @@ public class WandOfLightAndDark extends WandOfDisintegration {
 		int cell = beam.path.get( Math.min( beam.dist, distance() ) );
 		curUser.sprite.parent.add( dark
 				? new Beam.RuinRay( curUser.sprite.center(), DungeonTilemap.raisedTileCenterToWorld( cell ) )
-				: new Beam.SunRay( curUser.sprite.center(), DungeonTilemap.raisedTileCenterToWorld( cell ) ) );
+				: new Beam.LightRay( curUser.sprite.center(), DungeonTilemap.raisedTileCenterToWorld( cell ) ) );
 		Sample.INSTANCE.play( Assets.Sounds.RAY, 1f, dark ? 0.7f : 1.2f );
 		callback.call();
 	}
@@ -120,7 +120,7 @@ public class WandOfLightAndDark extends WandOfDisintegration {
 	@Override
 	public void staffFx( MagesStaff.StaffParticle particle ) {
 		super.staffFx( particle );
-		particle.color( Random.Int( 2 ) == 0 ? 0xFFE070 : 0x7038C8 );
+		particle.color( Random.Int( 2 ) == 0 ? 0xFFFFFF : 0x5D478F );
 	}
 
 	private static final String DARK = "dark";
@@ -155,8 +155,8 @@ public class WandOfLightAndDark extends WandOfDisintegration {
 
 		@Override
 		public void tintIcon( Image icon ) {
-			if (dark) icon.hardlight( 0.6f, 0.3f, 1f );
-			else icon.hardlight( 1f, 0.9f, 0.4f );
+			if (dark) icon.hardlight( 0.55f, 0.4f, 0.85f );
+			else icon.hardlight( 1f, 1f, 1f );
 		}
 
 		@Override

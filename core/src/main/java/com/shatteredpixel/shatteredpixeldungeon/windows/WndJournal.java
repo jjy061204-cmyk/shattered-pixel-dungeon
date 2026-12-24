@@ -770,6 +770,7 @@ public class WndJournal extends WndTabbed {
 			ItemSprite sprite = null;
 			Image secondIcon = null;
 			String title = "";
+			int titleColor = 0;   //모드: 이름 빛깔이 따로 있는 아이템
 			String desc = "";
 
 			if (Item.class.isAssignableFrom(itemClass)) {
@@ -797,6 +798,7 @@ public class WndJournal extends WndTabbed {
 					desc += "\n\n" + Messages.get(item, "discover_hint");
 				} else {
 					title = Messages.titleCase( item.name() );
+					titleColor = item.nameColor();   //모드
 					//some items don't include direct stats, generally when they're not applicable
 					if (item instanceof ClassArmor || item instanceof SpiritBow){
 						desc += item.desc();
@@ -867,6 +869,7 @@ public class WndJournal extends WndTabbed {
 
 			String finalTitle = title;
 			String finalDesc = desc;
+			int finalColor = titleColor;
 			ScrollingGridPane.GridItem gridItem = new ScrollingGridPane.GridItem(sprite) {
 				@Override
 				public boolean onClick(float x, float y) {
@@ -874,9 +877,9 @@ public class WndJournal extends WndTabbed {
 						Image sprite = new ItemSprite();
 						sprite.copy(icon);
 						if (ShatteredPixelDungeon.scene() instanceof GameScene){
-							GameScene.show(new WndJournalItem(sprite, finalTitle, finalDesc));
+							GameScene.show(new WndJournalItem(sprite, finalTitle, finalDesc, finalColor));
 						} else {
-							ShatteredPixelDungeon.scene().addToFront(new WndJournalItem(sprite, finalTitle, finalDesc));
+							ShatteredPixelDungeon.scene().addToFront(new WndJournalItem(sprite, finalTitle, finalDesc, finalColor));
 						}
 						return true;
 					} else {
