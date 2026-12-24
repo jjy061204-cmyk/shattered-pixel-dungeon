@@ -21,6 +21,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.actors.mobs;
 
+import com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
@@ -128,7 +129,7 @@ public class Golem extends Mob {
 			((GolemSprite)sprite).teleParticles(false);
 			if (Actor.findChar(target) == null && Dungeon.level.openSpace[target]) {
 				ScrollOfTeleportation.appear(this, target);
-				selfTeleCooldown = 30;
+				selfTeleCooldown = InvertedDungeon.mild( this ) ? 60 : 30;   //모드: 뒤집힌 던전 초반
 			} else {
 				target = Dungeon.level.randomDestination(this);
 			}
@@ -169,7 +170,7 @@ public class Golem extends Mob {
 			}
 		}
 
-		enemyTeleCooldown = 20;
+		enemyTeleCooldown = InvertedDungeon.mild( this ) ? 45 : 20;   //모드: 뒤집힌 던전 초반
 	}
 
 	private boolean canTele(int target){
@@ -222,7 +223,7 @@ public class Golem extends Mob {
 
 				int oldPos = pos;
 
-				if (distance(enemy) >= 1 && Random.Int(100/distance(enemy)) == 0
+				if (distance(enemy) >= 1 && Random.Int((InvertedDungeon.mild( Golem.this ) ? 200 : 100)/distance(enemy)) == 0
 						&& !Char.hasProp(enemy, Property.IMMOVABLE) && canTele(target)){
 					if (sprite != null && (sprite.visible || enemy.sprite.visible)) {
 						sprite.zap( enemy.pos );

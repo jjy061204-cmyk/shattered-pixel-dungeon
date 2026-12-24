@@ -9,7 +9,7 @@ import native as N, tidy, cells
 N.W, N.H = 168, 112; N.FOOT = N.H - 5
 W, H, FOOT = N.W, N.H, N.FOOT
 from native import E, over, shift, extend, sway_rows, sway_cols, raster, rim, swoosh, star, dissolve, sn, cs
-SCALE = dict(harpy=.45, siren=.45, mermaid=.45)      # 게임 안 배율 (나머지는 0.5)
+SCALE = dict(harpy=.45, siren=.45, mermaid=.45, fairy_queen=.45)      # 게임 안 배율 (나머지는 0.5)
 lum = tidy.lum
 
 _up = {}
@@ -430,7 +430,70 @@ class Siren(Rig):
             S.append(dict(t=i / 5, str=i, blink=1 <= i <= 8, sing=i in (2, 3, 4, 6, 7), lean=2.4 * sn(i / 10), w=.6, fx=fx))
         return S
 
-ALL = dict(harpy=Harpy, griffin=Griffin, unicorn=Unicorn, dullahan=Dullahan, monolith_golem=Golem, mermaid=Mermaid, siren=Siren)
+# ═════════ 요정 여왕 (12-24, 나노바나나 그림 — gemini_guide/요정여왕_나노바나나_프롬프트.md)
+NAVY = (30, 38, 100)
+def flap(l, piv, ang, k):
+    """나비 날개: 뿌리를 축으로 접었다(k<1) 폈다 하며 살짝 돌림. 접혀도 짙은 테두리가 끊기지 않게 다시 두름"""
+    if k > .985 and abs(ang) < .5: return l
+    b = _scale2x(_scale2x(_scale2x(l))); a = math.radians(-ang); ca, sa = math.cos(a), math.sin(a); yy, xx = np.mgrid[0:H, 0:W].astype(float); dx, dy = xx - piv[0], yy - piv[1]
+    ux, uy = (dx * ca - dy * sa) / k, dx * sa + dy * ca; sx = np.floor((piv[0] + ux + .5) * 8).astype(int); sy = np.floor((piv[1] + uy + .5) * 8).astype(int)
+    ok = (sx >= 0) & (sx < W * 8) & (sy >= 0) & (sy < H * 8); out = E(); out[ok] = b[sy[ok], sx[ok]]
+    al = np.pad(out[..., 3] > 0, 1); edge = (out[..., 3] > 0) & ~(al[:-2, 1:-1] & al[2:, 1:-1] & al[1:-1, :-2] & al[1:-1, 2:]); edge[:, int(piv[0]) - 3:] = False
+    out[edge, :3] = NAVY; return out
+PETAL = (['.oo.', 'oWIo', 'oIio', '.oo.'], ['oo.', 'oWo', '.oo'], ['.oo', 'oIo', 'oo.'])
+class FairyQueen(Rig):
+    name = 'fairy_queen'; cx = 33; hover = 3; die = ((255, 176, 138), (255, 250, 226), (116, 194, 100)); fx = ((60, 145, 82), (184, 229, 140), (255, 250, 226))
+    fixes = {(27, 41): (112, 42, 62), (29, 40): (112, 42, 62), (28, 40): (112, 42, 62), (30, 39): (112, 42, 62)}
+    STAFF = lambda s, x, y, c: (x >= 49 and y <= 36) or (x >= 45 and 40 <= y <= 49 and c[0] > c[1] + 20 and not (x >= 49 and y <= 41) and not (x == 45 and y in (43, 44))) or (42 <= x <= 44 and y >= 55)
+    def setup(s):
+        blue = lambda c: c[2] > c[0] + 20 or min(c) > 200
+        s.wr = s.cut(lambda x, y, c: y <= 20 and blue(c) and ((x >= 23 and y <= 18) or (x == 22 and 13 <= y <= 16) or (x >= 24 and y >= 19)) and x <= 29)
+        s.wu = s.cut(lambda x, y, c: x <= 25 and y <= 29 and blue(c) and not (y >= 27 and x >= 20)); s.wl = s.cut(lambda x, y, c: x <= 23 and 30 <= y <= 48 and blue(c) and not (y >= 45 and x >= 12))
+        s.staff = s.cut(lambda x, y, c: s.STAFF(x, y, c)); s.arm = s.cut(lambda x, y, c: x >= 43 and 35 <= y <= 41 and not (x <= 44 and y >= 40)); s.legs2 = s.cut(lambda x, y, c: y >= 54 and c[0] > c[1] + 22 and x <= 36)
+        s.hair = s.cut(lambda x, y, c: c[0] > c[2] + 20 and ((x <= 24 and 26 <= y <= 39) or (25 <= x <= {29: 29, 30: 29, 31: 29, 32: 29, 33: 28, 34: 27, 35: 27, 36: 26, 37: 25}.get(y, 24) and 29 <= y <= 38)) and not (y >= 39 and x >= 22))
+        s.hem = s.cut(lambda x, y, c: y >= 45 and x <= 47)
+        rod = {}                                              # 손과 치마에 가려진 지팡이 자루
+        for y in range(36, 56):
+            if y <= 49 and y >= 42: continue
+            x = int(round(50.6 - (y - 34) * .345))
+            for k, c in ((-1, (124, 72, 26)), (0, (204, 140, 40)), (1, (124, 72, 26))): rod[(x + k, y)] = c
+        s.put(s.staff, {k: v for k, v in rod.items() if not s.staff[s.P(*k)[::-1]][3]})
+        s.wrF = extend(s.wr, s.full, ((0, 1), (1, 1)), 5); s.wuF = extend(s.wu, s.full, ((1, 0), (0, 1)), 5); s.wlF = extend(s.wl, s.full, ((1, 0), (1, -1)), 5)
+        s.hairF = extend(s.hair, s.full, ((1, 0),), 4); s.hemF = extend(s.hem, s.full, ((0, -1),), 2); s.armF = extend(s.arm, s.full, ((-1, 0),), 2); s.legF = extend(s.legs2, s.full, ((0, -1),), 4)
+    def pose(s, p):
+        g = p.get; t = g('t', 0); body = s.body.copy(); run = g('run', 0); k = g('k', 1); wa = g('wa', 0)
+        if g('blink'):
+            for x in (35, 36, 37, 42, 43): s.put(body, {(x, 23): (240, 180, 140), (x, 24): (252, 212, 172), (x, 25): (112, 42, 62)})
+        wr = flap(s.wrF, s.P(27, 21), wa * .6, .5 + .5 * k); wu = flap(s.wuF, s.P(26, 25), wa, k); wl = flap(s.wlF, s.P(24, 33), -wa * .5 + g('wd', 0), .4 + .6 * k)
+        hair = sway_cols(s.hairF, s.ox + 28, 10, 1.3 + run * .6, t, .05, g('hl', 0)); hem = sway_rows(s.hemF, s.oy + 45, 8, 1.1 + run * .5, t + .2, .08); legs = sway_rows(s.legF, s.oy + 53, 7, .8, t + .1, .02)
+        ra, hx, hy = g('ra', 0), g('hx', 0), g('hy', 0); piv = s.P(43, 37); A = lambda l: shift(rot(l, piv, ra), hx, hy); staff = s.staff
+        if g('gl'): staff = s.glow(staff, lambda R, G, B: (R > 200), (g('gl') // 3, g('gl'), g('gl') // 2))
+        staff = shift(rot(rot(staff, s.P(49, 38), g('sa', 0)), piv, ra), hx, hy); out = over(wr, wu, wl, hair, legs, staff, hem, body, A(s.armF))
+        lean = g('lean', 0)
+        if lean: out = rot(out, s.P(35, 40), lean)
+        return s.fx_draw(shift(out, g('dx', 0), g('dy', 0)), g('fx', ()))
+    PP = (dict(o=(150, 56, 52), W=(255, 214, 180), I=(244, 128, 96), i=(214, 92, 74)), dict(o=(40, 104, 66), W=(240, 252, 214), I=(168, 222, 124), i=(108, 184, 94)))
+    def pet(s, x, y, k): return ('art', s.ox + x, s.oy + y, PETAL[k % 3], s.PP[k % 2])
+    def idle(s): return [dict(t=i / 6, dy=(0, -1, -1, -1, 0, 0)[i], k=(1, .9, .72, .62, .78, .93)[i], wa=(0, 2, 4, 5, 3, 1)[i], blink=i == 5) for i in range(6)]
+    def run(s): return [dict(t=i / 8, run=1, dy=round(1.8 * sn(i / 8)), k=(1, .82, .56, .8)[i % 4], wa=(-4, 2, 8, 3)[i % 4], lean=7, hl=1.5, ra=-3) for i in range(8)]
+    def attack(s):
+        x, y = s.P(55, 19)                                    # 지팡이를 뒤로 젖혔다가 앞으로 내밀며 꽃별이 터짐
+        return [dict(t=.1, sa=-2, ra=-4, hy=-1, k=.85, wa=3), dict(t=.2, sa=-4, ra=-7, hx=1, hy=-4, dx=-2, dy=-1, lean=-4, k=.6, wa=9, gl=30, fx=[('st', x, y - 9, 2)]), dict(t=.35, sa=18, ra=4, dx=2, lean=3, k=.95, wa=-3, hl=1, gl=60, fx=[('st', x + 12, y + 5, 4)]),
+                dict(t=.5, sa=34, ra=10, hx=2, dx=4, lean=4, k=1, wa=-8, hl=2, gl=90, fx=[('st', x + 23, y + 13, 7), s.pet(80, 22, 0), s.pet(84, 38, 1), s.pet(72, 44, 2)]),
+                dict(t=.6, sa=32, ra=9, hx=2, dx=4, lean=3, k=.95, wa=-6, hl=2, gl=50, fx=[('st', x + 23, y + 13, 4), s.pet(86, 17, 0), s.pet(91, 40, 1), s.pet(76, 50, 2)]), dict(t=.8, sa=12, ra=3, dx=1, k=.85, wa=1)]
+    def special(s):
+        S = []
+        for i in range(10):                                   # 눈을 감고 지팡이를 들어 올리면 꽃잎이 둘레를 돌며 피어남
+            u = (0, .3, .7, 1, 1, 1, 1, .7, .3, 0)[i]; fx = []; back = []
+            if 1 <= i <= 8:
+                for q in range(6):
+                    a = 2 * math.pi * (q / 6 + i * .085); r = 20 + 11 * u
+                    fx.append(s.pet(33 + r * math.cos(a), 31 + r * .62 * math.sin(a) - 3 * u, q))
+            if 3 <= i <= 7: fx.append(('st', *s.P(55 - 2 * u, 19 - 4 * u), (3, 5, 6, 5, 3)[i - 3]))
+            S.append(dict(t=i / 5, dy=round(-3 * u), k=(1, .9, .75, .95, 1, .8, 1, .85, .9, 1)[i], wa=-5 * u, hy=-3 * u, ra=-6 * u, sa=-4 * u, blink=2 <= i <= 7, gl=int(80 * u), fx=fx))
+        return S
+
+ALL = dict(fairy_queen=FairyQueen, harpy=Harpy, griffin=Griffin, unicorn=Unicorn, dullahan=Dullahan, monolith_golem=Golem, mermaid=Mermaid, siren=Siren)
 def build(name):
     r = ALL[name](); fr = seq(r); st = np.stack(fr); al = st[..., 3] > 0; xs = np.where(al.any((0, 1)))[0]; ys = np.where(al.any((0, 2)))[0]
     half = min(W // 2, max(W // 2 - xs.min(), xs.max() + 1 - W // 2) + 1); top = max(0, ys.min() - 1); bot = H; st = st[:, top:bot, W // 2 - half:W // 2 + half]

@@ -61,6 +61,17 @@ public class ImpShopkeeper extends Shopkeeper {
 	//==== 모드: 이차원의 성소로 가는 게이트 (20층) ====
 	//임프가 드워프 금고에서 찾은 이차원 게이트 장치를, 원하면 상점 옆에 설치해 줌
 
+	//모드: 뒤집힌 던전 16층의 상점
+	@Override
+	public String chatText() {
+		return com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.on() ? txt( "talk_up" ) : super.chatText();
+	}
+
+	@Override
+	public String description() {
+		return com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.on() ? txt( "desc_up" ) : super.description();
+	}
+
 	private static String txt( String key, Object... args ){
 		return Messages.get( ImpShopkeeper.class, key, args );
 	}

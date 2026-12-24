@@ -178,7 +178,7 @@ ABYS = Slime('slime_abyss', 'black', 33, 21, {'T': ((84, 58, 138), 'shine')}, {'
 ALL = None
 def everything():
     import big1, big2, big3
-    return [KING, GLAC, VOLC, ABYS, big1.FENRIR, big1.MOON, big1.MOUNT, big1.BASIL, big2.GOB, big2.MUSH, big2.DRAG, big2.FROG, big3.QUEEN, big3.AURORA]
+    return [KING, GLAC, VOLC, ABYS, big1.FENRIR, big1.MOON, big1.MOUNT, big1.BASIL, big2.GOB, big2.MUSH, big2.DRAG, big2.FROG, big3.AURORA]      # 요정 여왕은 12-24부터 gem_epics/gem.py (나노바나나 그림)
 if __name__ == '__main__':
     # python3 big4.py write [이름…] : 게임 파일로 / 없으면 /home/claude/work/big 에 확인 그림
     a = sys.argv[1:]; L = [b for b in everything() if not [x for x in a if x != 'write'] or b.name in a]

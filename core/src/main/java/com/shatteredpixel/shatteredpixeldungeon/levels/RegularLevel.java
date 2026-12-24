@@ -219,7 +219,9 @@ public abstract class RegularLevel extends Level {
 	@Override
 	protected void createMobs() {
 		//on floor 1, 8 pre-set mobs are created so the player can get level 2.
-		int mobsToSpawn = Dungeon.depth == 1 ? 8 : mobLimit();
+		//모드: 뒤집힌 던전은 첫 층이 비어 있어 24층이 그 구실을 함
+		boolean first = Dungeon.depth == 1 || com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.firstFight();
+		int mobsToSpawn = first ? 8 : mobLimit();
 
 		ArrayList<Room> stdRooms = new ArrayList<>();
 		for (Room room : rooms) {
@@ -280,7 +282,7 @@ public abstract class RegularLevel extends Level {
 				mob = null;
 
 				//chance to add a second mob to this room, except on floor 1
-				if (Dungeon.depth > 1 && mobsToSpawn > 0 && Random.Int(4) == 0){
+				if (!first && mobsToSpawn > 0 && Random.Int(4) == 0){
 					mob = createMob();
 
 					tries = 30;
@@ -378,6 +380,7 @@ public abstract class RegularLevel extends Level {
 		
 		// drops 3/4/5 items 60%/30%/10% of the time
 		int nItems = 3 + Random.chances(new float[]{6, 3, 1});
+		if (com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.firstFight()) nItems += 4;   //모드: 빈 시작 층 몫
 
 		if (feeling == Feeling.LARGE){
 			nItems += 2;
@@ -904,7 +907,7 @@ public abstract class RegularLevel extends Level {
 				roomExit = r;
 			}
 		}
-		if (com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.on() && Dungeon.branch == 0 && !Dungeon.bossLevel()) flipRooms();
+		if (com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.on() && Dungeon.branch == 0 && (reversed || !Dungeon.bossLevel())) flipRooms();
 	}
 
 	@Override

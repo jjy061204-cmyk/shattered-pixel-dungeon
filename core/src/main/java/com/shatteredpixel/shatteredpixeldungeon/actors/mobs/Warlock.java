@@ -21,6 +21,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.actors.mobs;
 
+import com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Badges;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
@@ -109,8 +110,9 @@ public class Warlock extends Mob {
 		Char enemy = this.enemy;
 		if (hit( this, enemy, true )) {
 			//TODO would be nice for this to work on ghost/statues too
-			if (enemy == Dungeon.hero && Random.Int( 2 ) == 0) {
-				Buff.prolong( enemy, Degrade.class, Degrade.DURATION );
+			boolean mild = InvertedDungeon.mild( this );   //모드: 뒤집힌 던전 초반 — 장비 약화는 드물고 짧게
+			if (enemy == Dungeon.hero && Random.Int( mild ? 5 : 2 ) == 0) {
+				Buff.prolong( enemy, Degrade.class, mild ? 8f : Degrade.DURATION );
 				Sample.INSTANCE.play( Assets.Sounds.DEGRADE );
 			}
 			

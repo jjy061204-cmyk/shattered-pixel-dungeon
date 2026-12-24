@@ -405,6 +405,7 @@ public class Assets {
 		public static final String TENGU    = "sprites/tengu.png";
 		public static final String SHEEP    = "sprites/sheep.png";
 		public static final String KEEPER   = "sprites/shopkeeper.png";
+		public static final String SOMETHING = "sprites/something.png";   //모드: 수수께끼의 무언가 (검은 혼돈 정령)
 		public static final String CLERK    = "sprites/clerk.png";
 		public static final String CLERKS   = "sprites/clerks.png";
 		public static final String BAT      = "sprites/bat.png";

@@ -88,6 +88,11 @@ public class DemonSpawner extends Mob {
 
 	protected float spawnCooldown = 0;
 
+	//모드: 뒤집힌 던전의 지옥은 첫 구간이라 들어서자마자 덤비지 않게 (DemonSpawnerRoom)
+	public void delayFirst( float turns ){
+		spawnCooldown = Math.max( spawnCooldown, turns );
+	}
+
 	//pre-v3.3.0 , leftover from when these could record their spawn on act
 	public boolean spawnRecorded = false;
 
@@ -130,7 +135,7 @@ public class DemonSpawner extends Mob {
 					Actor.add(new Pushing(spawn, pos, spawn.pos));
 				}
 
-				spawnCooldown += 60;
+				spawnCooldown += com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.mild( this ) ? 100 : 60;   //모드: 뒤집힌 던전의 초반
 				if (Dungeon.depth > 21){
 					//60/53.33/46.67/40 turns to spawn on floor 21/22/23/24
 					spawnCooldown -= Math.min(20, (Dungeon.depth-21)*6.67);

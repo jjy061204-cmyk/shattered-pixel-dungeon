@@ -322,7 +322,9 @@ public class Dungeon {
 		
 		Level level;
 		if (branch == 0) {
-			switch (InvertedDungeon.eq( depth )) {
+			//모드: 뒤집힌 던전의 시작 층은 텅 빈 25층 보스방
+			if (InvertedDungeon.emptyStart()) level = new com.shatteredpixel.shatteredpixeldungeon.levels.InvertedStartLevel();
+			else switch (InvertedDungeon.eq( depth )) {
 				case 1:
 				case 2:
 				case 3:
@@ -459,7 +461,7 @@ public class Dungeon {
 		
 		level.create();
 		
-		if (branch == 0) Statistics.qualifiedForNoKilling = !bossLevel();
+		if (branch == 0) Statistics.qualifiedForNoKilling = !bossLevel() && !InvertedDungeon.emptyStart();   //모드: 빈 층은 '아무도 죽이지 않은 층'으로 치지 않음
 		Statistics.qualifiedForBossChallengeBadge = false;
 		
 		return level;

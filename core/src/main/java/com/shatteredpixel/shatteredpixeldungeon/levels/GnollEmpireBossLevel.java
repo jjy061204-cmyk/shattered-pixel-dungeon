@@ -182,6 +182,17 @@ public class GnollEmpireBossLevel extends Level {
 		return true;
 	}
 
+	//모드: 뒤집힌 던전 — 해골 계단(원래 출구)에서 무너진 왕좌 뒷문을 지나 들어옴. 아래쪽 통로는 대족장을 쓰러뜨려야 열림
+	@Override
+	protected void flipStairs() {
+		super.flipStairs();
+		if (!reversed) return;
+		for (int c : victoryPath) map[c] = Terrain.EMPTY_DECO;
+		map[sealCell] = Terrain.WALL;
+		buildFlagMaps();
+		cleanWalls();
+	}
+
 	public ArrayList<Integer> gateCells(){
 		return gateAlcoves;
 	}
@@ -196,7 +207,8 @@ public class GnollEmpireBossLevel extends Level {
 	@Override
 	protected void createMobs() {
 		GnollWarlord boss = new GnollWarlord();
-		boss.pos = throne;
+		//모드: 뒤집힌 던전에서는 왕좌를 등지고 투기장 한가운데에서 기다림
+		boss.pos = reversed ? 16 + 12 * width() : throne;
 		mobs.add( boss );
 	}
 
@@ -271,8 +283,27 @@ public class GnollEmpireBossLevel extends Level {
 		super.seal();
 		Statistics.qualifiedForBossChallengeBadge = true;
 
+		if (reversed){
+			//뒤따르던 동료를 안으로 들이고, 들어온 뒷문을 바위로 막음
+			int front = 16 + ARENA_T * width();
+			Mob.holdAllies( this, front );
+			Mob.restoreAllies( this, Dungeon.hero.pos, front );
+			for (int c : victoryPath){
+				if (c / width() != 5 || Actor.findChar( c ) != null) continue;
+				Heap heap = heaps.get( c );
+				if (heap != null){
+					drop( heap.pickUp(), c + width() ).seen = heap.seen;
+				}
+				set( c, Terrain.WALL );
+				GameScene.updateMap( c );
+				CellEmitter.get( c ).start( Speck.factory( Speck.ROCK ), 0.07f, 10 );
+			}
+			PixelScene.shake( 3, 0.7f );
+			Sample.INSTANCE.play( Assets.Sounds.ROCKS );
+			Dungeon.observe();
+
 		//입구 통로를 바위로 막음
-		if (Actor.findChar( sealCell ) == null){
+		} else if (Actor.findChar( sealCell ) == null){
 			Heap heap = heaps.get( sealCell );
 			if (heap != null){
 				drop( heap.pickUp(), sealCell - width() ).seen = heap.seen;
@@ -293,6 +324,13 @@ public class GnollEmpireBossLevel extends Level {
 		if (map[sealCell] == Terrain.WALL){
 			set( sealCell, Terrain.EMPTY );
 			GameScene.updateMap( sealCell );
+		}
+		if (reversed){
+			for (int c : victoryPath){
+				if (map[c] != Terrain.WALL) continue;
+				set( c, Terrain.EMPTY_DECO );
+				GameScene.updateMap( c );
+			}
 		}
 		Dungeon.observe();
 		Game.runOnRenderThread( new Callback() {
@@ -434,10 +472,15 @@ public class GnollEmpireBossLevel extends Level {
 		if (fire != null) fire.fullyClear();
 
 		unseal();
-		breakThrone();
+		if (!reversed) breakThrone();
 		PixelScene.shake( 3, 1.2f );
 		Sample.INSTANCE.play( Assets.Sounds.ROCKS );
 		GLog.h( Messages.get( this, "victory" ) );
+		if (reversed){
+			CellEmitter.get( sealCell ).start( Speck.factory( Speck.ROCK ), 0.06f, 8 );
+			com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.upOpened();
+			return;
+		}
 
 		//왕좌 뒤 큰 문이 한 줄씩 무너지며 아래층 계단 방이 드러남
 		Actor.add( new GateCollapse() );
@@ -492,6 +535,7 @@ public class GnollEmpireBossLevel extends Level {
 
 	@Override
 	public boolean invalidHeroPos( int tile ) {
+		if (reversed) return (!bossDefeated && tile / width() > ARENA_B + 1) || (locked && tile / width() <= 5) || super.invalidHeroPos( tile );
 		//승리 전에는 출구 쪽 방에 놓이지 않음
 		if (!bossDefeated && tile / width() <= 4) return true;
 		return super.invalidHeroPos( tile );
@@ -554,7 +598,7 @@ public class GnollEmpireBossLevel extends Level {
 		visuals.add( arenaImage( 64, 192, 16, 16, 18*S, 2*S ) );
 
 		//왕좌 단 (쓰러뜨린 뒤에는 부서진 왕좌)
-		throneLow = arenaImage( bossDefeated ? 112 : 0, 0, 112, 64, THRONE_X*S, THRONE_Y*S );
+		throneLow = arenaImage( bossDefeated || reversed ? 112 : 0, 0, 112, 64, THRONE_X*S, THRONE_Y*S );
 		visuals.add( throneLow );
 
 		//성문 해골 기둥: 그 자리 방책이 타 버렸으면 세우지 않음
@@ -576,7 +620,7 @@ public class GnollEmpireBossLevel extends Level {
 		super.addWallVisuals();
 		int S = com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonTilemap.SIZE;
 		//왕좌 위층: 해골 왕관·창끝·깃대 꼭대기가 뒤 바위벽 위로 솟음
-		throneUp = arenaImage( bossDefeated ? 112 : 0, 64, 112, 16, THRONE_X*S, (THRONE_Y-1)*S );
+		throneUp = arenaImage( bossDefeated || reversed ? 112 : 0, 64, 112, 16, THRONE_X*S, (THRONE_Y-1)*S );
 		wallVisuals.add( throneUp );
 		//입구 아치 (지나갈 때 머리 위로 지나가게 벽 위 층)
 		wallVisuals.add( arenaImage( 144, 80, 80, 60, 14*S, 19*S - 60 ) );

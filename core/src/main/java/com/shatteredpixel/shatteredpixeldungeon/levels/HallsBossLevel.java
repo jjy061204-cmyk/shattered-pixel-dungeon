@@ -344,7 +344,7 @@ public class HallsBossLevel extends Level {
 	@Override
 	public boolean activateTransition(Hero hero, LevelTransition transition) {
 		//모드: 아뮬렛 없이는 26층 이차원으로 내려갈 수 없음
-		if (transition.type == LevelTransition.Type.REGULAR_EXIT && !DimensionChapter.canEnterDimension()){
+		if (transition.type == LevelTransition.Type.REGULAR_EXIT && !com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.on() && !DimensionChapter.canEnterDimension()){
 			return false;
 		}
 		//모드: 역행 시련은 30층 분체를 쓰러뜨린 뒤 25층에서 올라갈 때 시작 (그 전에는 그냥 올라감)
@@ -451,15 +451,20 @@ public class HallsBossLevel extends Level {
 			return v;
 		}
 
-		private void updateState(){
+		protected void updateState(){
 			if (vis != null){
 				int[] data = map.clone();
-				if (Dungeon.level.map[Dungeon.level.exit()] == Terrain.EXIT) {
+				if (stairsShown()) {
 					data[4] = 19;
 					data[12] = data[14] = 31;
 				}
 				vis.map(data, tileW);
 			}
+		}
+
+		//모드: 뒤집힌 던전의 시작 방은 막힌 계단이 보임
+		private static boolean stairsShown(){
+			return Dungeon.level instanceof InvertedStartLevel || Dungeon.level.map[Dungeon.level.exit()] == Terrain.EXIT;
 		}
 	}
 
@@ -490,10 +495,10 @@ public class HallsBossLevel extends Level {
 			return v;
 		}
 
-		private void updateState(){
+		protected void updateState(){
 			if (vis != null){
 				int[] data = map.clone();
-				if (Dungeon.level.map[Dungeon.level.exit()] == Terrain.EXIT) {
+				if (CenterPieceVisuals.stairsShown()) {
 					data[3] = 1;
 					data[4] = 0;
 					data[5] = 2;

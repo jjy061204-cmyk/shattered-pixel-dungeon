@@ -81,7 +81,8 @@ public class Imp extends NPC {
 			Quest.reward = null;
 		}
 
-		if (Quest.isCompleted() && Quest.score > 2000
+		//모드: 뒤집힌 던전에서는 퀘스트를 마치기만 하면 도시 끝자락(16층)에 상점을 차리러 감
+		if (Quest.isCompleted() && (Quest.score > 2000 || com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.on())
 				&& fieldOfView != null && !fieldOfView[Dungeon.hero.pos]){
 			flee();
 		} else if (!Quest.given && Dungeon.level.visited[pos]) {
@@ -163,7 +164,7 @@ public class Imp extends NPC {
 								Quest.given = true;
 								Quest.completed = false;
 
-								tell(Messages.get(Imp.this, "quest_intro_2"));
+								tell(Messages.get(Imp.this, up("quest_intro_2")));
 							}
 						});
 					}
@@ -172,11 +173,11 @@ public class Imp extends NPC {
 				tell(Messages.get(Imp.this, "quest_in_progress"));
 			} else {
 				if (Quest.score <= 2000){
-					tell(Messages.get(Imp.this, "quest_completed_bad"));
+					tell(Messages.get(Imp.this, up("quest_completed_bad")));
 				} else if (Quest.score < 4000){
-					tell(Messages.get(Imp.this, "quest_completed_good"));
+					tell(Messages.get(Imp.this, up("quest_completed_good")));
 				} else {
-					tell(Messages.get(Imp.this, "quest_completed_great"));
+					tell(Messages.get(Imp.this, up("quest_completed_great")));
 				}
 			}
 		}
@@ -184,6 +185,11 @@ public class Imp extends NPC {
 		return true;
 	}
 	
+	//모드: 뒤집힌 던전에서는 아래가 아니라 위쪽 끝 층에서 만나자고 함
+	private static String up( String key ){
+		return com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.on() ? key + "_up" : key;
+	}
+
 	private void tell( String text ) {
 		Game.runOnRenderThread(new Callback() {
 			@Override
@@ -303,7 +309,9 @@ public class Imp extends NPC {
 		}
 
 		public static ArrayList<Room> spawn( ArrayList<Room> rooms ) {
-			if (!spawned && com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.eq() > 16 && Random.Int( 20 - com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.eq() ) == 0) {
+			//모드: 뒤집힌 던전에서는 상점이 있는 마지막 층(16층)보다 앞선 18·17층에서 만남
+			int last = com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.on() ? 19 : 20;
+			if (!spawned && com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.eq() > 16 && Random.Int( Math.max( 1, last - com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.eq() ) ) == 0) {
 
 				rooms.add(new AmbitiousImpRoom());
 				spawned = true;
@@ -395,7 +403,7 @@ public class Imp extends NPC {
 		}
 
 		public static boolean earnedShop() {
-			//모드: 뒤집힌 던전은 임프를 드워프 왕보다 나중에 만나므로 왕의 방 상점이 없음 (4층 상점이 대신)
+			//모드: 뒤집힌 던전은 임프를 드워프 왕보다 나중에 만나므로 왕의 방 상점이 없음 (대신 도시 끝자락 16층의 상인 자리에 나옴: InvertedDungeon.impShop)
 			if (com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.on()) return false;
 			return completed && (oldQuest || score > 2000);
 		}

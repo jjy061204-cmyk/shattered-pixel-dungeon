@@ -21,6 +21,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.actors.mobs;
 
+import com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
@@ -80,7 +81,7 @@ public class RipperDemon extends Mob {
 
 	@Override
 	public float attackDelay() {
-		return super.attackDelay()*0.5f;
+		return super.attackDelay()*(InvertedDungeon.mild( this ) ? 0.75f : 0.5f);   //모드: 뒤집힌 던전 초반
 	}
 
 	@Override
@@ -142,7 +143,7 @@ public class RipperDemon extends Mob {
 
 			if (leapPos != -1){
 
-				leapCooldown = Random.NormalIntRange(2, 4);
+				leapCooldown = InvertedDungeon.mild( RipperDemon.this ) ? Random.NormalIntRange(7, 10) : Random.NormalIntRange(2, 4);   //모드: 뒤집힌 던전 초반
 
 				if (rooted){
 					leapPos = -1;
@@ -193,7 +194,10 @@ public class RipperDemon extends Mob {
 
 						if (leapVictim != null && alignment != leapVictim.alignment){
 							if (hit(RipperDemon.this, leapVictim, Char.INFINITE_ACCURACY, false)) {
-								Buff.affect(leapVictim, Bleeding.class).set(0.75f * damageRoll());
+								//모드: 뒤집힌 던전에서는 출혈도 줄어든 공격력을 따름 (예전엔 원래 세기 그대로라 첫 층에서 치명적이었음)
+								float bleed = 0.75f * damageRoll();
+								if (InvertedDungeon.on()) bleed = Math.max( 1f, bleed * com.shatteredpixel.shatteredpixeldungeon.actors.buffs.AscensionChallenge.statModifier( RipperDemon.this ) );
+								Buff.affect(leapVictim, Bleeding.class).set( bleed );
 								leapVictim.sprite.flash();
 								Sample.INSTANCE.play(Assets.Sounds.HIT);
 							} else {

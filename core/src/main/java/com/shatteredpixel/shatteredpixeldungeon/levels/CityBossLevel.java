@@ -87,6 +87,20 @@ public class CityBossLevel extends Level {
 
 	private ImpShopRoom impShop;
 
+	//모드: 뒤집힌 던전은 위쪽 계단(원래 출구)에서 상점을 지나 왕의 방으로 들어오고, 아래쪽 문은 왕을 쓰러뜨려야 열림
+	private int farDoor(){  return reversed ? bottomDoor : topDoor; }
+	private int nearDoor(){ return reversed ? topDoor : bottomDoor; }
+
+	@Override
+	protected void flipStairs() {
+		super.flipStairs();
+		if (!reversed) return;
+		map[topDoor] = Terrain.DOOR;
+		map[bottomDoor] = Terrain.LOCKED_DOOR;
+		buildFlagMaps();
+		cleanWalls();
+	}
+
 	@Override
 	public void playLevelMusic() {
 		if (locked){
@@ -96,7 +110,7 @@ public class CityBossLevel extends Level {
 				Music.INSTANCE.play(Assets.Music.CITY_BOSS, true);
 			}
 		//if top door isn't unlocked
-		} else if (map[topDoor] == Terrain.LOCKED_DOOR){
+		} else if (map[farDoor()] == Terrain.LOCKED_DOOR){
 			Music.INSTANCE.end();
 		} else {
 			Music.INSTANCE.playTracks(CityLevel.CITY_TRACK_LIST, CityLevel.CITY_TRACK_CHANCES, false);
@@ -270,6 +284,8 @@ public class CityBossLevel extends Level {
 
 	@Override
 	protected void createItems() {
+		//모드: 뒤집힌 던전에서는 임프 대신 수수께끼의 무언가가 처음부터 상점을 열고 있음
+		if (reversed) spawnShop();
 		Random.pushGenerator(Random.Long());
 			ArrayList<Item> bonesItems = Bones.get();
 			if (bonesItems != null) {
@@ -305,6 +321,7 @@ public class CityBossLevel extends Level {
 
 	@Override
 	public boolean invalidHeroPos(int tile) {
+		if (reversed) return (map[bottomDoor] == Terrain.LOCKED_DOOR && tile >= bottomDoor) || super.invalidHeroPos(tile);
 		//hero cannot be above top door if it is locked
 		if (map[topDoor] == Terrain.LOCKED_DOOR && tile <= topDoor){
 			return true;
@@ -314,8 +331,8 @@ public class CityBossLevel extends Level {
 
 	@Override
 	public void occupyCell( Char ch ) {
-		if (map[bottomDoor] != Terrain.LOCKED_DOOR && map[topDoor] == Terrain.LOCKED_DOOR
-				&& ch.pos < bottomDoor && ch == Dungeon.hero) {
+		if (map[nearDoor()] != Terrain.LOCKED_DOOR && map[farDoor()] == Terrain.LOCKED_DOOR
+				&& (reversed ? ch.pos > topDoor : ch.pos < bottomDoor) && ch == Dungeon.hero) {
 			seal();
 		}
 
@@ -328,7 +345,7 @@ public class CityBossLevel extends Level {
 		Statistics.qualifiedForBossChallengeBadge = true;
 
 		//moves intelligent allies with the hero, preferring closer pos to entrance door
-		int doorPos = pointToCell(new Point(arena.left + arena.width()/2, arena.bottom));
+		int doorPos = reversed ? topDoor : pointToCell(new Point(arena.left + arena.width()/2, arena.bottom));
 		Mob.holdAllies(this, doorPos);
 		Mob.restoreAllies(this, Dungeon.hero.pos, doorPos);
 
@@ -344,14 +361,15 @@ public class CityBossLevel extends Level {
 			boss.sprite.parent.add( new AlphaTweener( boss.sprite, 1, 0.1f ) );
 		}
 
-		set( bottomDoor, Terrain.LOCKED_DOOR );
-		GameScene.updateMap( bottomDoor );
+		int door = nearDoor();
+		set( door, Terrain.LOCKED_DOOR );
+		GameScene.updateMap( door );
 		Dungeon.observe();
 
-		Heap h = heaps.get(bottomDoor);
+		Heap h = heaps.get(door);
 		if (h != null){
 			for (Item i : h.items){
-				drop(i, bottomDoor-width()).sprite.drop(bottomDoor);
+				drop(i, reversed ? door+width() : door-width()).sprite.drop(door);
 			}
 			h.destroy();
 		}
@@ -377,6 +395,7 @@ public class CityBossLevel extends Level {
 		if (Imp.Quest.earnedShop()) {
 			spawnShop();
 		}
+		if (reversed) com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.upOpened();
 		Dungeon.observe();
 
 		Game.runOnRenderThread(new Callback() {

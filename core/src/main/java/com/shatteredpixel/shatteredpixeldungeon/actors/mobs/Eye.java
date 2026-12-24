@@ -21,6 +21,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.actors.mobs;
 
+import com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon;
 import com.shatteredpixel.shatteredpixeldungeon.Badges;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
@@ -151,7 +152,7 @@ public class Eye extends Mob {
 
 	@Override
 	public void damage(int dmg, Object src) {
-		if (beamCharged) dmg /= 4;
+		if (beamCharged) dmg /= InvertedDungeon.mild( this ) ? 2 : 4;   //모드: 뒤집힌 던전 초반
 		super.damage(dmg, src);
 	}
 
@@ -169,7 +170,8 @@ public class Eye extends Mob {
 			return;
 
 		beamCharged = false;
-		beamCooldown = Random.IntRange(4, 6);
+		boolean mild = InvertedDungeon.mild( this );   //모드: 뒤집힌 던전 초반 — 죽음의 시선은 두 배 뜸하고 3/4 세기
+		beamCooldown = mild ? Random.IntRange(9, 12) : Random.IntRange(4, 6);
 
 		boolean terrainAffected = false;
 
@@ -191,7 +193,7 @@ public class Eye extends Mob {
 
 			if (hit( this, ch, true )) {
 				int dmg = Random.NormalIntRange( 30, 50 );
-				dmg = Math.round(dmg * AscensionChallenge.statModifier(this));
+				dmg = Math.round(dmg * AscensionChallenge.statModifier(this) * (mild ? 0.75f : 1f));
 
 				ch.damage( dmg, new DeathGaze() );
 

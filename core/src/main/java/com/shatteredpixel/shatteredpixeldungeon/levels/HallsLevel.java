@@ -89,8 +89,7 @@ public class HallsLevel extends RegularLevel {
 	protected ArrayList<Room> initRooms() {
 		ArrayList<Room> rooms = super.initRooms();
 
-		//모드: 뒤집힌 던전의 첫 층에는 없음
-		if (!com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.on() || Dungeon.depth > 1) rooms.add(new DemonSpawnerRoom());
+		rooms.add(new DemonSpawnerRoom());
 
 		return rooms;
 	}

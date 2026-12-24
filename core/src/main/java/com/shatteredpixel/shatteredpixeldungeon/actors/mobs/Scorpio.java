@@ -21,6 +21,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.actors.mobs;
 
+import com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
@@ -71,6 +72,8 @@ public class Scorpio extends Mob {
 	
 	@Override
 	protected boolean canAttack( Char enemy ) {
+		//모드: 뒤집힌 던전 초반 — 네 칸까지만 쏨
+		if (InvertedDungeon.mild( this ) && Dungeon.level.distance( pos, enemy.pos ) > 4) return false;
 		return !Dungeon.level.adjacent( pos, enemy.pos )
 				&& (super.canAttack(enemy) || new Ballistica( pos, enemy.pos, Ballistica.PROJECTILE).collisionPos == enemy.pos);
 	}
@@ -78,8 +81,9 @@ public class Scorpio extends Mob {
 	@Override
 	public int attackProc( Char enemy, int damage ) {
 		damage = super.attackProc( enemy, damage );
-		if (Random.Int( 2 ) == 0) {
-			Buff.prolong( enemy, Cripple.class, Cripple.DURATION );
+		boolean mild = InvertedDungeon.mild( this );
+		if (Random.Int( mild ? 4 : 2 ) == 0) {
+			Buff.prolong( enemy, Cripple.class, mild ? 3f : Cripple.DURATION );
 		}
 		
 		return damage;
@@ -87,7 +91,11 @@ public class Scorpio extends Mob {
 	
 	@Override
 	protected boolean getCloser( int target ) {
-		if (state == HUNTING) {
+		if (state == HUNTING && InvertedDungeon.mild( this )) {
+			//모드: 뒤집힌 던전 초반 — 멀면 다가오고, 붙으면 두 번에 한 번만 물러남 (근접 영웅도 따라잡을 수 있게)
+			if (enemySeen && Dungeon.level.distance( pos, target ) > 4) return super.getCloser( target );
+			return enemySeen && Random.Int( 2 ) == 0 && getFurther( target );
+		} else if (state == HUNTING) {
 			return enemySeen && getFurther( target );
 		} else {
 			return super.getCloser( target );

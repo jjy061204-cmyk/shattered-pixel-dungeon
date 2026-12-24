@@ -21,6 +21,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.levels.rooms.standard;
 
+import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Imp;
@@ -80,9 +81,11 @@ public class ImpShopRoom extends ShopRoom {
 			}
 		}
 
-		Mob shopkeeper = new ImpShopkeeper();
+		//모드: 뒤집힌 던전의 왕의 방에는 임프 대신 수수께끼의 무언가
+		Mob shopkeeper = com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.on() && Dungeon.depth <= 25
+				? new com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.SomethingShopkeeper() : new ImpShopkeeper();
 		shopkeeper.pos = pos;
-		if (ShatteredPixelDungeon.scene() instanceof GameScene) {
+		if (ShatteredPixelDungeon.scene() instanceof GameScene && Dungeon.level == level) {
 			GameScene.add(shopkeeper);
 		} else {
 			level.mobs.add(shopkeeper);

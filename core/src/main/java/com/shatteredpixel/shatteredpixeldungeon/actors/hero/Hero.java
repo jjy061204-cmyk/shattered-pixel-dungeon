@@ -1599,6 +1599,10 @@ public class Hero extends Char {
 	private boolean actTransition(HeroAction.LvlTransition action ) {
 		int stairs = action.dst;
 		LevelTransition transition = Dungeon.level.getTransition(stairs);
+		//모드: 뒤집힌 던전 시작 방의 막힌 계단은 그 앞 해골 더미까지 걸어가 살펴봄
+		if (Dungeon.level instanceof com.shatteredpixel.shatteredpixeldungeon.levels.InvertedStartLevel){
+			stairs = ((com.shatteredpixel.shatteredpixeldungeon.levels.InvertedStartLevel) Dungeon.level).sealedFront( stairs );
+		}
 
 		if (rooted) {
 			PixelScene.shake(1, 1f);
@@ -1620,6 +1624,10 @@ public class Hero extends Char {
 			return true;
 
 		} else {
+			if (Dungeon.level instanceof com.shatteredpixel.shatteredpixeldungeon.levels.InvertedStartLevel
+					&& ((com.shatteredpixel.shatteredpixeldungeon.levels.InvertedStartLevel) Dungeon.level).atSealedStairs( pos, stairs )){
+				com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.handleTransition( this, transition );
+			}
 			ready();
 			return false;
 		}

@@ -165,6 +165,46 @@ public class VampireCastleBossLevel extends Level {
 		return true;
 	}
 
+	//모드: 뒤집힌 던전 — 관 밑의 계단(원래 출구)으로 올라와 관 뚜껑을 열고 나옴. 아래쪽 통로는 군주를 쓰러뜨려야 열림
+	@Override
+	protected void flipStairs() {
+		if (reversed) transitions.add( new LevelTransition( this, coffin, LevelTransition.Type.REGULAR_EXIT ) );
+		super.flipStairs();
+		if (!reversed) return;
+		map[coffin] = Terrain.EXIT;
+		for (int x = SEAL_L; x <= SEAL_R; x++) map[x + SEAL_ROW * width()] = Terrain.WALL;
+		buildFlagMaps();
+		cleanWalls();
+	}
+
+	//관에서 막 나온 자리: 여기서는 군주가 아직 깨어나지 않음
+	private boolean onCoffin( int cell ){
+		return reversed && distance( cell, coffin ) <= 1;
+	}
+
+	//싸움이 시작되면 관 뚜껑이 닫혀 돌아갈 수 없음
+	private void closeCoffin(){
+		Mob.holdAllies( this, coffin );
+		Mob.restoreAllies( this, Dungeon.hero.pos, coffin );
+		Char ch = Actor.findChar( coffin );
+		if (ch != null){
+			for (int n : PathFinder.NEIGHBOURS8){
+				if (passable[coffin + n] && Actor.findChar( coffin + n ) == null){
+					ch.pos = coffin + n;
+					if (ch.sprite != null) ch.sprite.place( ch.pos );
+					break;
+				}
+			}
+		}
+		set( coffin, Terrain.EMPTY_SP );
+		GameScene.updateMap( coffin );
+		CellEmitter.get( coffin ).burst( ShadowParticle.UP, 14 );
+		CellEmitter.get( coffin ).burst( Speck.factory( Speck.DUST ), 6 );
+		PixelScene.shake( 2, 0.5f );
+		Sample.INSTANCE.play( Assets.Sounds.ROCKS );
+		Dungeon.observe();
+	}
+
 	//세워 둔 관은 시야와 공격을 막는 벽
 	@Override
 	public void buildFlagMaps() {
@@ -264,11 +304,11 @@ public class VampireCastleBossLevel extends Level {
 	public void occupyCell( Char ch ) {
 		super.occupyCell( ch );
 		if (ch instanceof Hero && !bossDefeated && inArena( ch.pos )){
-			if (!fightStarted){
+			if (!fightStarted && !onCoffin( ch.pos )){
 				VampireLord l = lord();
 				if (l != null) l.awaken();
 			}
-			if (fightStarted && !locked){
+			if (fightStarted && !locked && !(reversed && ch.pos == coffin)){
 				seal();
 			}
 		}
@@ -277,7 +317,7 @@ public class VampireCastleBossLevel extends Level {
 	public void onFightStart(){
 		if (fightStarted) return;
 		fightStarted = true;
-		if (inArena( Dungeon.hero.pos )){
+		if (inArena( Dungeon.hero.pos ) && !(reversed && Dungeon.hero.pos == coffin)){
 			seal();
 		}
 		playLevelMusicLater();
@@ -322,6 +362,12 @@ public class VampireCastleBossLevel extends Level {
 		if (locked) return;
 		super.seal();
 		Statistics.qualifiedForBossChallengeBadge = true;
+
+		if (reversed){
+			closeCoffin();
+			playLevelMusicLater();
+			return;
+		}
 
 		//입구 통로를 바위로 막음
 		for (int x = SEAL_L; x <= SEAL_R; x++){
@@ -384,12 +430,15 @@ public class VampireCastleBossLevel extends Level {
 		//관이 부서지며 아래로 내려가는 계단이 드러남
 		set( coffin, Terrain.EXIT );
 		GameScene.updateMap( coffin );
-		transitions.add( new LevelTransition( this, coffin, LevelTransition.Type.REGULAR_EXIT ) );
+		if (!reversed) transitions.add( new LevelTransition( this, coffin, LevelTransition.Type.REGULAR_EXIT ) );
 		CellEmitter.get( coffin ).burst( Speck.factory( Speck.WOOL ), 10 );
 		CellEmitter.get( coffin ).burst( ShadowParticle.UP, 14 );
 		PixelScene.shake( 2, 1f );
 		Sample.INSTANCE.play( Assets.Sounds.ROCKS );
-		GLog.h( Messages.get( this, "victory" ) );
+		if (reversed){
+			for (int x = SEAL_L; x <= SEAL_R; x++) CellEmitter.get( x + SEAL_ROW * width() ).start( Speck.factory( Speck.ROCK ), 0.06f, 8 );
+			com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.upOpened();
+		} else GLog.h( Messages.get( this, "victory" ) );
 
 		for (Mob m : mobs.toArray( new Mob[0] )){
 			if (m instanceof CastleLight) ((CastleLight) m).light();
@@ -433,7 +482,7 @@ public class VampireCastleBossLevel extends Level {
 			@Override
 			public void update() {
 				super.update();
-				visible = !bossDefeated;
+				visible = map[coffin] != Terrain.EXIT;
 			}
 		};
 		visuals.add( place( c, coffin ) );

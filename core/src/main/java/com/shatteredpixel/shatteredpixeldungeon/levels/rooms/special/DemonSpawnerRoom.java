@@ -51,6 +51,7 @@ public class DemonSpawnerRoom extends SpecialRoom {
 		spawner.pos = cx + cy * level.width();
 		Statistics.spawnersAlive++;
 		spawner.spawnRecorded = true;
+		if (com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.on()) spawner.delayFirst( 60 );   //모드
 		level.mobs.add( spawner );
 
 		CustomFloor vis = new CustomFloor();

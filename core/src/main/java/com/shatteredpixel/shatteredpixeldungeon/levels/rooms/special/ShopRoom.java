@@ -116,10 +116,35 @@ public class ShopRoom extends SpecialRoom {
 
 		int pos = level.pointToCell(center());
 
-		Mob shopkeeper = new Shopkeeper();
+		//모드: 뒤집힌 던전의 도시 끝자락(화면 16층)은 임프 퀘스트를 마쳤으면 임프가 상점을 차림
+		Mob shopkeeper = com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.impShop()
+				? new com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.ImpShopkeeper() : new Shopkeeper();
 		shopkeeper.pos = pos;
 		level.mobs.add( shopkeeper );
 
+	}
+
+	//모드: 상인이 있던 층을 지나온 뒤에 임프 퀘스트를 마쳤으면, 다시 왔을 때 상인 자리에 임프가 있고 마법 막대가 하나 늘어 있음
+	@Override
+	public void onLevelLoad( Level level ) {
+		super.onLevelLoad( level );
+		if (!com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.impShop()) return;
+		for (Mob m : level.mobs.toArray( new Mob[0] )){
+			if (m.getClass() != Shopkeeper.class || !inside( level.cellToPoint( m.pos ) )) continue;
+			Shopkeeper imp = new com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.ImpShopkeeper();
+			imp.pos = m.pos;
+			imp.buybackItems.addAll( ((Shopkeeper) m).buybackItems );
+			level.mobs.remove( m );
+			level.mobs.add( imp );
+			for (Point p : getPoints()){
+				int cell = level.pointToCell( p );
+				if (level.map[cell] == Terrain.EMPTY_SP && level.heaps.get( cell ) == null && level.findMob( cell ) == null){
+					level.drop( com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.impWand(), cell ).type = Heap.Type.FOR_SALE;
+					break;
+				}
+			}
+			return;
+		}
 	}
 
 	protected void placeItems( Level level ){
@@ -348,6 +373,8 @@ public class ShopRoom extends SpecialRoom {
 		rare.cursed = false;
 		rare.cursedKnown = true;
 		itemsToSpawn.add( rare );
+
+		if (com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.impShop()) itemsToSpawn.add( com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.impWand() );
 
 		//use a new generator here to prevent items in shop stock affecting levelgen RNG (e.g. sandbags)
 		//we can use a random long for the seed as it will be the same long every time
