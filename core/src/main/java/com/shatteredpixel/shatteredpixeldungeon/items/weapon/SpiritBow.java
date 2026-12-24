@@ -117,6 +117,13 @@ public class SpiritBow extends Weapon {
 		return form;
 	}
 
+	//개발자 상자에서 바로 꺼내는 활 (변형·진화를 마친 모습도)
+	public static SpiritBow of( Form f ){
+		SpiritBow b = new SpiritBow();
+		b.form = f;
+		return b;
+	}
+
 	public static Form ofSubclass( Hero h ){
 		if (h == null || h.subClass == null) return Form.SPIRIT;
 		switch (h.subClass){

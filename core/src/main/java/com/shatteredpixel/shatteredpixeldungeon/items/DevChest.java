@@ -17,6 +17,7 @@ import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.SpiritBow;
 import com.shatteredpixel.shatteredpixeldungeon.windows.WndOptions;
 import com.watabou.noosa.Image;
 import com.watabou.utils.Reflection;
@@ -76,6 +77,43 @@ public class DevChest extends Item {
 		return result;
 	}
 
+	//단추 하나로 꺼내는 것: 아이템 클래스, 영혼의 활은 어떤 모습인지까지
+	private static class Pick {
+		final Class<?> cls;
+		final SpiritBow.Form form;
+
+		Pick( Class<?> cls, SpiritBow.Form form ){
+			this.cls = cls;
+			this.form = form;
+		}
+
+		Item make(){
+			return form != null ? SpiritBow.of( form ) : (Item) Reflection.newInstance( cls );
+		}
+
+		String label( Item sample ){
+			if (sample == null) return cls.getSimpleName();
+			return Messages.titleCase( form != null ? SpiritBow.formName( form ) : sample.trueName() );
+		}
+	}
+
+	//도감에 없는 상자 전용 분류 '영혼의 활': 원래 활과 전직별 변형, 마법궁 (분류 목록에서는 null로 표시)
+	private static final Catalog BOWS = null;
+
+	private static ArrayList<Pick> picks( Catalog cat ){
+		ArrayList<Pick> result = new ArrayList<>();
+		if (cat == BOWS){
+			for (SpiritBow.Form f : SpiritBow.Form.values()) result.add( new Pick( SpiritBow.class, f ) );
+		} else {
+			for (Class<?> cls : itemClasses( cat )) result.add( new Pick( cls, null ) );
+		}
+		return result;
+	}
+
+	private static String title( Catalog cat ){
+		return cat == BOWS ? txt( "bows" ) : cat.title();
+	}
+
 	private static String txt( String key, Object... args ){
 		return Messages.get(DevChest.class, key, args);
 	}
@@ -121,6 +159,7 @@ public class DevChest extends Item {
 			super();
 			for (Catalog cat : Catalog.values()){
 				if (!itemClasses( cat ).isEmpty()) cats.add( cat );
+				if (cat == Catalog.THROWN_WEAPONS) cats.add( BOWS );
 			}
 			if (catIdx >= cats.size()) catIdx = 0;
 
@@ -214,7 +253,7 @@ public class DevChest extends Item {
 		private int perPage(){ return cols * rows; }
 
 		private int count(){
-			return pickingCategory ? cats.size() : itemClasses( cats.get( catIdx ) ).size();
+			return pickingCategory ? cats.size() : picks( cats.get( catIdx ) ).size();
 		}
 
 		private int pageCount(){ return Math.max( 1, (count() + perPage() - 1) / perPage() ); }
@@ -228,34 +267,38 @@ public class DevChest extends Item {
 			if (page >= pageCount()) page = pageCount() - 1;
 
 			setBars();
-			catBtn.text( pickingCategory ? txt( "pick_category" ) : Messages.titleCase( cats.get( catIdx ).title() ) );
+			catBtn.text( pickingCategory ? txt( "pick_category" ) : Messages.titleCase( title( cats.get( catIdx ) ) ) );
 
 			float cw = (width - (cols - 1)) / (float) cols;
 			int start = page * perPage();
 			int end = Math.min( start + perPage(), count() );
-			ArrayList<Class<?>> classes = pickingCategory ? null : itemClasses( cats.get( catIdx ) );
+			ArrayList<Pick> picks = pickingCategory ? null : picks( cats.get( catIdx ) );
 			for (int i = start; i < end; i++){
 				final int idx = i;
 				com.shatteredpixel.shatteredpixeldungeon.ui.RedButton b;
 				if (pickingCategory){
-					b = new com.shatteredpixel.shatteredpixeldungeon.ui.RedButton( Messages.titleCase( cats.get( i ).title() ), 6 ){
+					b = new com.shatteredpixel.shatteredpixeldungeon.ui.RedButton( Messages.titleCase( title( cats.get( i ) ) ), 6 ){
 						@Override
 						protected void onClick() {
 							catIdx = idx; page = 0; pickingCategory = false; refresh();
 						}
 					};
 				} else {
-					final Class<?> cls = classes.get( i );
-					Item sample = (Item) Reflection.newInstance( cls );
-					String label = sample == null ? cls.getSimpleName() : Messages.titleCase( sample.trueName() );
-					b = new com.shatteredpixel.shatteredpixeldungeon.ui.RedButton( label, 6 ){
+					final Pick pick = picks.get( i );
+					Item sample = pick.make();
+					b = new com.shatteredpixel.shatteredpixeldungeon.ui.RedButton( pick.label( sample ), 6 ){
 						@Override
 						protected void onClick() {
-							String name = give( cls, qtyUsed ? qty : 1, Math.min( lvl, maxLvl ) );
+							String name = give( pick, qtyUsed ? qty : 1, Math.min( lvl, maxLvl ) );
 							if (name != null) showGot( name );
 						}
 					};
-					if (sample != null) b.icon( new ItemSprite( sample ) );
+					if (sample != null){
+						ItemSprite icon = new ItemSprite( sample );
+						//단추보다 큰 그림(마법궁)은 단추 안에 들어오게
+						if (icon.height() > 16) icon.scale.set( 16f / icon.height() );
+						b.icon( icon );
+					}
 					b.leftJustify = true;
 				}
 				b.multiline = true;
@@ -281,8 +324,8 @@ public class DevChest extends Item {
 			barsFor = catIdx;
 			qtyUsed = false;
 			maxLvl = 0;
-			for (Class<?> cls : itemClasses( cats.get( catIdx ) )){
-				Item it = (Item) Reflection.newInstance( cls );
+			for (Pick p : picks( cats.get( catIdx ) )){
+				Item it = p.make();
 				if (it == null) continue;
 				if (it.stackable) qtyUsed = true;
 				maxLvl = Math.max( maxLvl, maxLevel( it ) );
@@ -300,8 +343,8 @@ public class DevChest extends Item {
 	}
 
 	//선택한 아이템을 감정된 상태로 가방에 넣음 (가방이 가득 차면 발밑에 떨어뜨림)
-	private static String give( Class<?> cls, int qty, int lvl ){
-		Item item = (Item) Reflection.newInstance(cls);
+	private static String give( Pick pick, int qty, int lvl ){
+		Item item = pick.make();
 		if (item == null) return null;
 
 		item.identify();
