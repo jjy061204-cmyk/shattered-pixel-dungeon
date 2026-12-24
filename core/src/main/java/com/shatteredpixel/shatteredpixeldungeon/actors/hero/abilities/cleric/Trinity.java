@@ -515,7 +515,7 @@ public class Trinity extends ArmorAbility {
 			return Messages.get(Trinity.class, "thrown_use", MindForm.itemLevel(), Messages.decimalFormat("#.##", chargeUse));
 		}
 		if (Wand.class.isAssignableFrom(cls)){
-			if (cls.equals(WandOfFireblast.class) || cls.equals(WandOfRegrowth.class)){
+			if (WandOfFireblast.class.isAssignableFrom(cls) || cls.equals(WandOfRegrowth.class)){
 				return Messages.get(Trinity.class, "wand_multi_use", MindForm.itemLevel(), Messages.decimalFormat("#.##", chargeUse));
 			}
 			return Messages.get(Trinity.class, "wand_use", MindForm.itemLevel(), Messages.decimalFormat("#.##", chargeUse));
@@ -544,7 +544,7 @@ public class Trinity extends ArmorAbility {
 				}
 			}
 		}
-		if (cls.equals(WandOfFireblast.class) || cls.equals(WandOfRegrowth.class)){
+		if (WandOfFireblast.class.isAssignableFrom(cls) || cls.equals(WandOfRegrowth.class)){
 			return 2*chargeUse;
 		}
 		if (Artifact.class.isAssignableFrom(cls)){

@@ -97,21 +97,17 @@ public class DevChest extends Item {
 		}
 	}
 
-	//도감에 없는 상자 전용 분류 '영혼의 활': 원래 활과 전직별 변형, 마법궁 (분류 목록에서는 null로 표시)
-	private static final Catalog BOWS = null;
-
+	//영혼의 활은 원래 활·전직별 변형·마법궁이 저마다 단추 하나 ('기타 장비' 분류)
 	private static ArrayList<Pick> picks( Catalog cat ){
 		ArrayList<Pick> result = new ArrayList<>();
-		if (cat == BOWS){
-			for (SpiritBow.Form f : SpiritBow.Form.values()) result.add( new Pick( SpiritBow.class, f ) );
-		} else {
-			for (Class<?> cls : itemClasses( cat )) result.add( new Pick( cls, null ) );
+		for (Class<?> cls : itemClasses( cat )){
+			if (cls == SpiritBow.class){
+				for (SpiritBow.Form f : SpiritBow.Form.values()) result.add( new Pick( cls, f ) );
+			} else {
+				result.add( new Pick( cls, null ) );
+			}
 		}
 		return result;
-	}
-
-	private static String title( Catalog cat ){
-		return cat == BOWS ? txt( "bows" ) : cat.title();
 	}
 
 	private static String txt( String key, Object... args ){
@@ -159,7 +155,6 @@ public class DevChest extends Item {
 			super();
 			for (Catalog cat : Catalog.values()){
 				if (!itemClasses( cat ).isEmpty()) cats.add( cat );
-				if (cat == Catalog.THROWN_WEAPONS) cats.add( BOWS );
 			}
 			if (catIdx >= cats.size()) catIdx = 0;
 
@@ -267,7 +262,7 @@ public class DevChest extends Item {
 			if (page >= pageCount()) page = pageCount() - 1;
 
 			setBars();
-			catBtn.text( pickingCategory ? txt( "pick_category" ) : Messages.titleCase( title( cats.get( catIdx ) ) ) );
+			catBtn.text( pickingCategory ? txt( "pick_category" ) : Messages.titleCase( cats.get( catIdx ).title() ) );
 
 			float cw = (width - (cols - 1)) / (float) cols;
 			int start = page * perPage();
@@ -277,7 +272,7 @@ public class DevChest extends Item {
 				final int idx = i;
 				com.shatteredpixel.shatteredpixeldungeon.ui.RedButton b;
 				if (pickingCategory){
-					b = new com.shatteredpixel.shatteredpixeldungeon.ui.RedButton( Messages.titleCase( title( cats.get( i ) ) ), 6 ){
+					b = new com.shatteredpixel.shatteredpixeldungeon.ui.RedButton( Messages.titleCase( cats.get( i ).title() ), 6 ){
 						@Override
 						protected void onClick() {
 							catIdx = idx; page = 0; pickingCategory = false; refresh();

@@ -255,7 +255,7 @@ public class SpiritBow extends Weapon {
 			if (defender.sprite != null) defender.sprite.showStatus( 0xFFD040, Messages.get( SpiritBow.class, "crit" ) );
 			Sample.INSTANCE.play( Assets.Sounds.HIT_STRONG, 0.8f, 1.2f );
 		}
-		if (form != Form.SPIRIT && form != Form.ARCANE && defender.sprite != null && defender.sprite.visible && attacker.sprite != null){
+		if (form != Form.ARCANE && defender.sprite != null && defender.sprite.visible && attacker.sprite != null){
 			ArcaneBowFX.formHit( form, attacker.sprite.center(), defender.sprite, crit );
 		}
 		switch (form){
@@ -694,10 +694,8 @@ public class SpiritBow extends Weapon {
 				e.fillTarget = false;
 				e.pour(LeafParticle.GENERAL, 0.01f);
 				return e;
-			} else if (form != Form.SPIRIT) {
-				return ArcaneBowFX.formTrail( form );
 			} else {
-				return super.emitter();
+				return ArcaneBowFX.formTrail( form );
 			}
 		}
 

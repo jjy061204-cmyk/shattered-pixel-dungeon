@@ -403,18 +403,9 @@ public abstract class Char extends Actor {
 					dr = 0;
 				}
 
-				//모드: 차원 균열 단검은 방어력 일부를 꿰뚫음
-				if (h.belongings.attackingWeapon() instanceof com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.RiftDagger){
-					float pierce = ((com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.RiftDagger) h.belongings.attackingWeapon()).armorPierce();
-					dr = Math.round(dr * (1f - pierce));
-				}
-				//모드: 차원 균열 단검 모양으로 빚은 에테르 점토도 같음
-				if (h.belongings.attackingWeapon() instanceof com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.EtherClay
-						&& ((com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.EtherClay) h.belongings.attackingWeapon()).currentForm()
-							instanceof com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.RiftDagger){
-					float pierce = ((com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.RiftDagger)
-							((com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.EtherClay) h.belongings.attackingWeapon()).currentForm()).armorPierce();
-					dr = Math.round(dr * (1f - pierce));
+				//모드: 방어력 일부를 꿰뚫는 근접 무기 (차원 균열 단검·방천화극·용살검, 그 모양으로 빚은 에테르 점토)
+				if (h.belongings.attackingWeapon() instanceof com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.MeleeWeapon){
+					dr = Math.round(dr * (1f - ((com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.MeleeWeapon) h.belongings.attackingWeapon()).armorPierce(h, enemy)));
 				}
 			}
 

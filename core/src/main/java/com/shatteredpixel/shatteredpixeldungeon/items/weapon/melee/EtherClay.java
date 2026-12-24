@@ -116,7 +116,8 @@ public class EtherClay extends MeleeWeapon {
 
 	//빚은 무기 모양마다 점토 빛깔을 입힌 그림 (ItemSpriteSheet.ETHER_FORMS 순서)
 	public static final int[] FORM_IMAGES = {
-			ItemSpriteSheet.WORN_SHORTSWORD, ItemSpriteSheet.DAGGER, ItemSpriteSheet.GLOVES, ItemSpriteSheet.RAPIER, ItemSpriteSheet.CUDGEL, ItemSpriteSheet.SHORTSWORD, ItemSpriteSheet.HAND_AXE, ItemSpriteSheet.SPEAR, ItemSpriteSheet.QUARTERSTAFF, ItemSpriteSheet.DIRK, ItemSpriteSheet.SICKLE, ItemSpriteSheet.SWORD, ItemSpriteSheet.MACE, ItemSpriteSheet.SCIMITAR, ItemSpriteSheet.ROUND_SHIELD, ItemSpriteSheet.SAI, ItemSpriteSheet.WHIP, ItemSpriteSheet.LONGSWORD, ItemSpriteSheet.BATTLE_AXE, ItemSpriteSheet.FLAIL, ItemSpriteSheet.RUNIC_BLADE, ItemSpriteSheet.ASSASSINS_BLADE, ItemSpriteSheet.CROSSBOW, ItemSpriteSheet.KATANA, ItemSpriteSheet.GREATSWORD, ItemSpriteSheet.WAR_HAMMER, ItemSpriteSheet.GLAIVE, ItemSpriteSheet.GREATAXE, ItemSpriteSheet.GREATSHIELD, ItemSpriteSheet.GAUNTLETS, ItemSpriteSheet.WAR_SCYTHE, ItemSpriteSheet.RIFT_DAGGER, ItemSpriteSheet.KNIGHT_LONGSWORD
+			ItemSpriteSheet.WORN_SHORTSWORD, ItemSpriteSheet.DAGGER, ItemSpriteSheet.GLOVES, ItemSpriteSheet.RAPIER, ItemSpriteSheet.CUDGEL, ItemSpriteSheet.SHORTSWORD, ItemSpriteSheet.HAND_AXE, ItemSpriteSheet.SPEAR, ItemSpriteSheet.QUARTERSTAFF, ItemSpriteSheet.DIRK, ItemSpriteSheet.SICKLE, ItemSpriteSheet.SWORD, ItemSpriteSheet.MACE, ItemSpriteSheet.SCIMITAR, ItemSpriteSheet.ROUND_SHIELD, ItemSpriteSheet.SAI, ItemSpriteSheet.WHIP, ItemSpriteSheet.LONGSWORD, ItemSpriteSheet.BATTLE_AXE, ItemSpriteSheet.FLAIL, ItemSpriteSheet.RUNIC_BLADE, ItemSpriteSheet.ASSASSINS_BLADE, ItemSpriteSheet.CROSSBOW, ItemSpriteSheet.KATANA, ItemSpriteSheet.GREATSWORD, ItemSpriteSheet.WAR_HAMMER, ItemSpriteSheet.GLAIVE, ItemSpriteSheet.GREATAXE, ItemSpriteSheet.GREATSHIELD, ItemSpriteSheet.GAUNTLETS, ItemSpriteSheet.WAR_SCYTHE, ItemSpriteSheet.RIFT_DAGGER, ItemSpriteSheet.KNIGHT_LONGSWORD,
+			ItemSpriteSheet.BAMBOO_SWORD, ItemSpriteSheet.IRON_FAN, ItemSpriteSheet.HWANDO, ItemSpriteSheet.NUNCHAKU, ItemSpriteSheet.CHAIN_SICKLE, ItemSpriteSheet.CRESCENT_BLADE, ItemSpriteSheet.HORSE_CLEAVER, ItemSpriteSheet.SKY_HALBERD
 	};
 
 	//무기 모양에 점토 빛깔을 입힌 그림 번호
@@ -237,11 +238,20 @@ public class EtherClay extends MeleeWeapon {
 		} else if (f instanceof RiftDagger && defender.sprite != null && defender.sprite.visible){
 			com.shatteredpixel.shatteredpixeldungeon.effects.RiftSlash.at( defender.sprite, 0.8f );
 			defender.sprite.emitter().burst( com.shatteredpixel.shatteredpixeldungeon.effects.particles.PurpleParticle.BURST, 4 );
+		} else if (f instanceof EastArm && defender.isAlive()){
+			//동양풍 무기 모양은 그 무기의 고유 효과도 냄
+			damage = ((EastArm) f).art( attacker, defender, damage );
 		}
 		//무기 흡수 +2: 에테르 잔향
 		EtherEcho echo = attacker.buff( EtherEcho.class );
 		if (echo != null) damage += echo.bonus;
 		return super.proc( attacker, defender, damage );
+	}
+
+	@Override
+	public float armorPierce( Char attacker, Char defender ) {
+		MeleeWeapon f = currentForm();
+		return f != null ? f.armorPierce( attacker, defender ) : 0f;
 	}
 
 	//지금 모양의 특징 (정확도·속도·사거리·기습·막기 등)
@@ -259,6 +269,7 @@ public class EtherClay extends MeleeWeapon {
 		int block = defenseFactor( Dungeon.hero );
 		if (block > 0) t.add( Messages.get( EtherClay.class, "tr_block", block ) );
 		if (f instanceof Crossbow) t.add( Messages.get( EtherClay.class, "tr_darts" ) );
+		if (f instanceof EastArm) t.add( Messages.get( f, "art_desc" ) );
 		if (f instanceof RiftDagger) t.add( Messages.get( EtherClay.class, "tr_pierce", Math.round( ((RiftDagger) f).armorPierce()*100 ) ) );
 		if (f instanceof KnightLongsword) t.add( Messages.get( EtherClay.class, "tr_combo" ) );
 		if (t.isEmpty()) return "";

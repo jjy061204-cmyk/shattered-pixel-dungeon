@@ -421,9 +421,10 @@ public class Generator {
 					Dagger.class,
 					Gloves.class,
 					Rapier.class,
-					Cudgel.class
+					Cudgel.class,
+					com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.BambooSword.class //모드: 동양풍 무기
 			};
-			WEP_T1.defaultProbs = new float[]{ 2, 0, 2, 2, 2, 2 };
+			WEP_T1.defaultProbs = new float[]{ 2, 0, 2, 2, 2, 2, 2 };
 			WEP_T1.probs = WEP_T1.defaultProbs.clone();
 			
 			WEP_T2.classes = new Class<?>[]{
@@ -433,9 +434,11 @@ public class Generator {
 					Quarterstaff.class,
 					Dirk.class,
 					Sickle.class,
-					Pickaxe.class
+					Pickaxe.class,
+					com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.IronFan.class,
+					com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Hwando.class //모드: 동양풍 무기
 			};
-			WEP_T2.defaultProbs = new float[]{ 2, 2, 2, 2, 2, 2, 0 };
+			WEP_T2.defaultProbs = new float[]{ 2, 2, 2, 2, 2, 2, 0, 2, 2 };
 			WEP_T2.probs = WEP_T2.defaultProbs.clone();
 			
 			WEP_T3.classes = new Class<?>[]{
@@ -444,9 +447,11 @@ public class Generator {
 					Scimitar.class,
 					RoundShield.class,
 					Sai.class,
-					Whip.class
+					Whip.class,
+					com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Nunchaku.class,
+					com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.ChainSickle.class //모드: 동양풍 무기
 			};
-			WEP_T3.defaultProbs = new float[]{ 2, 2, 2, 2, 2, 2 };
+			WEP_T3.defaultProbs = new float[]{ 2, 2, 2, 2, 2, 2, 2, 2 };
 			WEP_T3.probs = WEP_T3.defaultProbs.clone();
 			
 			WEP_T4.classes = new Class<?>[]{
@@ -456,9 +461,10 @@ public class Generator {
 					RunicBlade.class,
 					AssassinsBlade.class,
 					Crossbow.class,
-					Katana.class
+					Katana.class,
+					com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.CrescentBlade.class //모드: 동양풍 무기
 			};
-			WEP_T4.defaultProbs = new float[]{ 2, 2, 2, 2, 2, 2, 2 };
+			WEP_T4.defaultProbs = new float[]{ 2, 2, 2, 2, 2, 2, 2, 2 };
 			WEP_T4.probs = WEP_T4.defaultProbs.clone();
 			
 			WEP_T5.classes = new Class<?>[]{
@@ -470,9 +476,11 @@ public class Generator {
 					Gauntlet.class,
 					WarScythe.class,
 					com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.RiftDagger.class, //모드
-					com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.KnightLongsword.class //모드
+					com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.KnightLongsword.class, //모드
+					com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.HorseCleaver.class,
+					com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.SkyHalberd.class //모드: 동양풍 무기
 			};
-			WEP_T5.defaultProbs = new float[]{ 2, 2, 2, 2, 2, 2, 2, 2, 2 };
+			WEP_T5.defaultProbs = new float[]{ 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2 };
 			WEP_T5.probs = WEP_T5.defaultProbs.clone();
 			
 			//see Generator.randomArmor

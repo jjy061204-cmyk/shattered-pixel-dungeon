@@ -32,6 +32,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Belongings;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Speck;
 import com.shatteredpixel.shatteredpixeldungeon.effects.particles.SparkParticle;
 import com.shatteredpixel.shatteredpixeldungeon.items.EnergyCrystal;
+import com.shatteredpixel.shatteredpixeldungeon.items.Gold;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.items.LiquidMetal;
 import com.shatteredpixel.shatteredpixeldungeon.items.Recipe;
@@ -662,7 +663,8 @@ public class AlchemyScene extends PixelScene {
 
 			combines[i].visible = true;
 			combines[i].setRect(combines[0].left(), outputs[i].top()+5, 30, 20);
-			combines[i].enable(cost <= availableEnergy, cost);
+			int gold = recipe.goldCost(ingredients);
+			combines[i].enable(cost <= availableEnergy, cost, gold);
 
 			if (cost > availableEnergy && recipe instanceof TrinketCatalyst.Recipe){
 				promptToAddEnergy = true;
@@ -702,6 +704,15 @@ public class AlchemyScene extends PixelScene {
 			}
 			Catalog.countUses(EnergyCrystal.class, cost);
 			Dungeon.energy -= cost;
+
+			//모드: 합성에는 금화도 듦
+			int gold = recipe.goldCost(ingredients);
+			if (gold > 0){
+				if (gold > Dungeon.gold) return;
+				Dungeon.gold -= gold;
+				Catalog.countUses(Gold.class, gold);
+				Sample.INSTANCE.play( Assets.Sounds.GOLD );
+			}
 
 			String energyText = Messages.get(AlchemyScene.class, "energy") + " " + Dungeon.energy;
 			if (toolkit != null){
@@ -803,6 +814,8 @@ public class AlchemyScene extends PixelScene {
 		for (Item finding : toFind){
 			int needed = finding.quantity();
 			ArrayList<Item> found = inventory.getAllSimilar(finding);
+			//모드: 차고 있는 장비는 솥에 넣지 않음 (넣으면 장비가 둘로 늘어남)
+			for (java.util.Iterator<Item> it = found.iterator(); it.hasNext();) if (it.next().isEquipped(Dungeon.hero)) it.remove();
 			while (!found.isEmpty() && needed > 0){
 				Item detached;
 				if (finding instanceof LiquidMetal || finding instanceof MissileWeapon) {
@@ -1085,6 +1098,7 @@ public class AlchemyScene extends PixelScene {
 
 		protected RedButton button;
 		protected RenderedTextBlock costText;
+		protected RenderedTextBlock goldText;   //모드: 합성에 드는 금화와 가진 금화 (단추 아래)
 
 		private CombineButton(int slot){
 			super();
@@ -1121,6 +1135,11 @@ public class AlchemyScene extends PixelScene {
 
 			costText = PixelScene.renderTextBlock(6);
 			add(costText);
+
+			goldText = PixelScene.renderTextBlock(6);
+			goldText.align(RenderedTextBlock.CENTER_ALIGN);
+			goldText.visible = false;
+			add(goldText);
 		}
 
 		@Override
@@ -1133,6 +1152,11 @@ public class AlchemyScene extends PixelScene {
 					left() + (width() - costText.width())/2,
 					top() - costText.height()
 			);
+
+			goldText.setPos(
+					left() + (width() - goldText.width())/2,
+					bottom() + 2
+			);
 		}
 
 		public void enable( boolean enabled ){
@@ -1140,15 +1164,25 @@ public class AlchemyScene extends PixelScene {
 		}
 
 		public void enable( boolean enabled, int cost ){
+			enable(enabled, cost, 0);
+		}
+
+		public void enable( boolean enoughEnergy, int cost, int gold ){
+			boolean enabled = enoughEnergy && gold <= Dungeon.gold;
 			button.enable(enabled);
 			if (enabled) {
 				button.icon().tint(1, 1, 0, 1);
 				button.alpha(1f);
-				costText.hardlight(0x44CCFF);
 			} else {
 				button.icon().color(0, 0, 0);
 				button.alpha(0.6f);
-				costText.hardlight(0xFF0000);
+			}
+			costText.hardlight(enoughEnergy ? 0x44CCFF : 0xFF0000);
+
+			goldText.visible = gold > 0;
+			if (gold > 0){
+				goldText.text(Messages.get(AlchemyScene.class, "gold", gold, Dungeon.gold));
+				goldText.hardlight(gold <= Dungeon.gold ? Window.TITLE_COLOR : 0xFF0000);
 			}
 
 			if (cost == 0){

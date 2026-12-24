@@ -31,7 +31,7 @@ public class ItemSpriteSheet {
 
 	private static final int TX_WIDTH = 256;
 	//모드: 아래쪽에 모드 전용 줄(33줄~)을 붙여서 높이를 늘림
-	private static final int TX_HEIGHT = 864;   //54줄: 칩 슈터의 칩 케이스·칩 (tools/art-src/another/master_subs.py)   //53줄: 어나더 테이머 '소환사'(소환 주문서·계약 반지, tools/art-src/summoner/icons.py)   //51~52줄: 도박사 전용 상점(플래티넘) 물건   //47~48줄: 어나더 마스터의 4·5성 변형 장비 30종.   //39~41줄: 에테르 점토 무기 모양, 42~43줄: 정령 탄, 44줄: 모드 무기 둘째 줄(포커 카드), 45~46줄: 뽑기 테마 장비(폭풍의 성·스팀펑크)·카지노 음식
+	private static final int TX_HEIGHT = 880;   //54줄: 칩 슈터의 칩 케이스·칩 (tools/art-src/another/master_subs.py)   //53줄: 어나더 테이머 '소환사'(소환 주문서·계약 반지, tools/art-src/summoner/icons.py)   //51~52줄: 도박사 전용 상점(플래티넘) 물건   //47~48줄: 어나더 마스터의 4·5성 변형 장비 30종.   //39~41줄: 에테르 점토 무기 모양, 42~43줄: 정령 탄, 44줄: 모드 무기 둘째 줄(포커 카드), 45~46줄: 뽑기 테마 장비(폭풍의 성·스팀펑크)·카지노 음식
 	//items.png 높이와 반드시 같아야 함 (다르면 모든 아이템 그림이 어긋남)
 
 	private static final int WIDTH = TX_WIDTH / SIZE;
@@ -1009,6 +1009,14 @@ public class ItemSpriteSheet {
 		assignItemRect(ETHER_FORMS+30, 14, 15);   //WarScythe
 		assignItemRect(ETHER_FORMS+31, 16, 16);   //RiftDagger
 		assignItemRect(ETHER_FORMS+32, 16, 16);   //KnightLongsword
+		assignItemRect(ETHER_FORMS+33, 15, 15);   //BAMBOO_SWORD
+		assignItemRect(ETHER_FORMS+34, 16, 16);   //IRON_FAN
+		assignItemRect(ETHER_FORMS+35, 15, 16);   //HWANDO
+		assignItemRect(ETHER_FORMS+36, 16, 15);   //NUNCHAKU
+		assignItemRect(ETHER_FORMS+37, 16, 15);   //CHAIN_SICKLE
+		assignItemRect(ETHER_FORMS+38, 16, 16);   //CRESCENT_BLADE
+		assignItemRect(ETHER_FORMS+39, 15, 16);   //HORSE_CLEAVER
+		assignItemRect(ETHER_FORMS+40, 16, 16);   //SKY_HALBERD
 	}
 
 	//현대 물품 2 (가게 새 상품)
@@ -1215,6 +1223,37 @@ public class ItemSpriteSheet {
 	public static final int CHIP_CASE         =                     xy(1, 54);  //칩 케이스 여섯 (맨 위 칩 색: 흰·빨강·파랑·초록·검정·금)
 	public static final int SHOT_CHIP         =                     xy(7, 54);  //날아가는 칩 여섯
 	public static final int SUBCLASS_BOW      =                     xy(13, 54); //사냥꾼 전직별 활: 저격의 활·생명의 활·표적의 활 (tools/art-src/thrower/bows.py)
+	//동양풍 무기와 합성 장비 (55줄, tools/art-src/eastern/icons.py)
+	public static final int BAMBOO_SWORD        =                    xy(1, 55); //죽도
+	public static final int IRON_FAN            =                    xy(2, 55); //철선
+	public static final int HWANDO              =                    xy(3, 55); //환도
+	public static final int NUNCHAKU            =                    xy(4, 55); //쌍절곤
+	public static final int CHAIN_SICKLE        =                    xy(5, 55); //사슬낫
+	public static final int CRESCENT_BLADE      =                    xy(6, 55); //언월도
+	public static final int HORSE_CLEAVER       =                    xy(7, 55); //참마도
+	public static final int SKY_HALBERD         =                    xy(8, 55); //방천화극
+	public static final int ANCIENT_RUNE_SWORD  =                    xy(9, 55); //고대 룬 대검
+	public static final int HAUNTED_KATANA      =                    xy(10, 55); //귀신들린 장도
+	public static final int DRAGON_SLAYER       =                    xy(11, 55); //용살검
+	public static final int DRAGON_BREATH_STAFF =                    xy(12, 55); //용 숨결의 지팡이
+	public static final int DRAGON_HORN         =                    xy(13, 55); //용의 뿔
+	public static final int GREAT_DRAGON_BLADE  =                    xy(14, 55); //고룡대도 (큰 그림은 items_hd.png 첫 줄 넷째 칸)
+	static{
+		assignItemRect( BAMBOO_SWORD, 15, 15 );
+		assignItemRect( IRON_FAN, 16, 16 );
+		assignItemRect( HWANDO, 15, 16 );
+		assignItemRect( NUNCHAKU, 16, 15 );
+		assignItemRect( CHAIN_SICKLE, 16, 15 );
+		assignItemRect( CRESCENT_BLADE, 16, 16 );
+		assignItemRect( HORSE_CLEAVER, 15, 16 );
+		assignItemRect( SKY_HALBERD, 16, 16 );
+		assignItemRect( ANCIENT_RUNE_SWORD, 16, 16 );
+		assignItemRect( HAUNTED_KATANA, 16, 16 );
+		assignItemRect( DRAGON_SLAYER, 16, 16 );
+		assignItemRect( DRAGON_BREATH_STAFF, 16, 15 );
+		assignItemRect( DRAGON_HORN, 13, 16 );
+		assignItemRect( GREAT_DRAGON_BLADE, 16, 16 );
+	}
 	static{
 		assignItemRect( SUMMON_SCROLL, 15, 14 );
 		assignItemRect( CONTRACT_RING, 8, 10 );
@@ -1283,6 +1322,7 @@ public class ItemSpriteSheet {
 			//영혼의 마법궁과 그 화살: 줄이지 않고 원작과 같은 도트 굵기로 크게
 			SLOT.put( ARCANE_BOW, new int[]{ 16, 21, 8, 7, 21 } );
 			SLOT.put( ARCANE_ARROW, new int[]{ 24, 20, 4, 16, 20 } );
+			SLOT.put( GREAT_DRAGON_BLADE, new int[]{ 3, 22, 1, 0, 22 } );
 		}
 
 		public static boolean has( int image ){

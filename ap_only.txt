@@ -1,1 +1,1 @@
-p03_devbow
+p03_(arms|synth)

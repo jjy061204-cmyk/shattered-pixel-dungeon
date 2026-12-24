@@ -146,6 +146,8 @@ public class Sai extends MeleeWeapon {
 			if (Dungeon.hero.belongings.weapon() instanceof Gloves
 					|| Dungeon.hero.belongings.weapon() instanceof Sai
 					|| Dungeon.hero.belongings.weapon() instanceof Gauntlet
+					|| Dungeon.hero.belongings.weapon() instanceof Nunchaku
+					|| Dungeon.hero.belongings.secondWep() instanceof Nunchaku
 					|| Dungeon.hero.belongings.secondWep() instanceof Gloves
 					|| Dungeon.hero.belongings.secondWep() instanceof Sai
 					|| Dungeon.hero.belongings.secondWep() instanceof Gauntlet) {

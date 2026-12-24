@@ -3,7 +3,7 @@
  * '영혼의 마법궁'의 이펙트 3판 (12-25): 명중이 중심 — 몸을 꿰뚫은 빛의 창, 꿰인 자리의 마법진, 나간 쪽으로 튀는 수정 조각
  *  화살·꼬리·명중·맞는 순간이 모두 같은 줄(쏜 이 몸 가운데 → 마지막 적 몸 가운데) 위에 놓임
  *  그림은 방향마다 따로 찍혀 있고(0~90도 17줄) 나머지는 뒤집어 씀 — 돌리지 않으므로 도트가 깨지지 않음
- *  변형한 활 셋(저격·생명·표적)의 소소한 화살 꼬리와 명중도 여기서 (effects/bow_hits.png, bow_arrows.py)
+ *  원래 영혼의 활과 변형한 활 셋(저격·생명·표적)의 소소한 화살 꼬리와 명중도 여기서 (effects/bow_hits.png, bow_arrows.py)
  *  effects/arcane_hit·arcane_crit·arcane_shot.png — 원작 도트와 같은 굵기 1배 (tools/art-src/thrower/arcane_fx.py)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -44,7 +44,11 @@ public class ArcaneBowFX extends Image {
 	private boolean glow = true;
 
 	private ArcaneBowFX( String tex, int size, int count, float dur, PointF at, float dx, float dy ){
-		this( tex, Math.round( (float) Math.toDegrees( Math.atan2( Math.abs( dy ), Math.abs( dx ) ) ) / 90f * (ROWS - 1) ), size, count, dur, at, dx, dy );
+		this( tex, rowOf( dx, dy ), size, count, dur, at, dx, dy );
+	}
+
+	private static int rowOf( float dx, float dy ){
+		return Math.round( (float) Math.toDegrees( Math.atan2( Math.abs( dy ), Math.abs( dx ) ) ) / 90f * (ROWS - 1) );
 	}
 
 	private ArcaneBowFX( String tex, int row, int size, int count, float dur, PointF at, float dx, float dy ){
@@ -106,12 +110,17 @@ public class ArcaneBowFX extends Image {
 		hitAt( new PointF( from.x + dx * a, from.y + dy * a ), dx, dy, crit );
 	}
 
-	//변형한 활의 명중 (작게): 저격 = 화살 쪽으로 가는 은빛 창(치명타는 별빛을 더함), 생명 = 꽃잎과 잎이 톡, 표적 = 과녁이 조여듦
+	private static final int SPIRIT_ROW = 19;    //bow_hits.png에서 원래 활의 명중이 시작하는 줄
+
+	//활의 명중 (작게): 원래 활 = 화살이 스치며 흩어지는 옅은 영혼 빛 몇 조각, 저격 = 화살 쪽으로 가는 은빛 창(치명타는 별빛을 더함), 생명 = 꽃잎과 잎이 톡, 표적 = 과녁이 조여듦
 	public static void formHit( SpiritBow.Form form, PointF from, CharSprite target, boolean crit ){
 		PointF at = target.center();
+		float dx = at.x - from.x, dy = at.y - from.y;
 		switch (form){
+			case SPIRIT:
+				new ArcaneBowFX( Assets.Effects.BOW_HITS, SPIRIT_ROW + rowOf( dx, dy ), 32, 5, 0.045f, at, dx, dy );
+				break;
 			case SNIPER:
-				float dx = at.x - from.x, dy = at.y - from.y;
 				new ArcaneBowFX( Assets.Effects.BOW_HITS, 32, 6, 0.035f, at, dx, dy );
 				if (crit) new ArcaneBowFX( Assets.Effects.BOW_HITS, 17, 32, 6, 0.05f, at, 1, 1 );
 				break;
@@ -125,10 +134,11 @@ public class ArcaneBowFX extends Image {
 		}
 	}
 
-	//변형한 활의 화살 꼬리
+	//활의 화살 꼬리
 	public static Emitter formTrail( SpiritBow.Form form ){
 		Trail t = new Trail();
 		switch (form){
+			case SPIRIT:  t.step = 5f; t.pour( Mote.WISP, 1000f ); return t;
 			case SNIPER:  t.step = 2f; t.pour( Mote.STEEL, 1000f ); return t;
 			case WARDEN:  t.step = 6f; t.pour( Mote.PETAL, 1000f ); return t;
 			case THROWER: t.step = 4f; t.pour( Mote.MARK, 1000f );  return t;
@@ -265,6 +275,17 @@ public class ArcaneBowFX extends Image {
 			}
 		};
 
+		//원래 영혼의 활: 드문드문 남았다 사라지는 옅은 영혼 빛 한 점씩
+		public static final Emitter.Factory WISP = new Emitter.Factory() {
+			@Override
+			public void emit( Emitter emitter, int index, float x, float y ) {
+				Mote m = (Mote) emitter.recycle( Mote.class );
+				m.reset( x, y, Random.Float( 0.16f, 0.28f ), 3, 0 );
+				m.color( index % 3 == 0 ? 0xD8FFFF : 0x99FFFF );
+				m.big = 1;
+				m.opacity = 0.6f;
+			}
+		};
 		//저격의 활: 곧고 가는 은빛 줄
 		public static final Emitter.Factory STEEL = new Emitter.Factory() {
 			@Override

@@ -265,6 +265,11 @@ public class MeleeWeapon extends Weapon {
 		}
 	}
 
+	//모드: 때릴 때 무시하는 적 방어력의 비율 (Char.attack)
+	public float armorPierce( Char attacker, Char defender ){
+		return 0f;
+	}
+
 	protected int baseChargeUse(Hero hero, Char target){
 		return 1; //abilities use 1 charge by default
 	}
