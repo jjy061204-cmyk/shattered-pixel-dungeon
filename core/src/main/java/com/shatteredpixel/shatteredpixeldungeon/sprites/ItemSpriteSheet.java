@@ -1208,6 +1208,10 @@ public class ItemSpriteSheet {
 	public static final int JOURNEY_STEPS     =                     xy(13, 53); //여정의 발걸음
 	public static final int ARCANE_BOW        =                     xy(14, 53); //영혼의 마법궁 (큰 그림은 items_hd.png 셋째 줄, tools/art-src/thrower/arcane_bow.py)
 	public static final int ARCANE_ARROW      =                     xy(15, 53); //마법궁의 화살 (넷째 줄)
+	//변형한 활의 화살 (tools/art-src/thrower/bow_arrows.py)
+	public static final int SNIPER_ARROW      =                     xy(3, 53);
+	public static final int WARDEN_ARROW      =                     xy(5, 53);
+	public static final int THROWER_ARROW     =                     xy(16, 53);
 	public static final int CHIP_CASE         =                     xy(1, 54);  //칩 케이스 여섯 (맨 위 칩 색: 흰·빨강·파랑·초록·검정·금)
 	public static final int SHOT_CHIP         =                     xy(7, 54);  //날아가는 칩 여섯
 	public static final int SUBCLASS_BOW      =                     xy(13, 54); //사냥꾼 전직별 활: 저격의 활·생명의 활·표적의 활 (tools/art-src/thrower/bows.py)
@@ -1226,6 +1230,9 @@ public class ItemSpriteSheet {
 		for (int i = 0; i < 3; i++) assignItemRect( SUBCLASS_BOW + i, 16, 16 );
 		assignItemRect( ARCANE_BOW, 16, 16 );
 		assignItemRect( ARCANE_ARROW, 16, 16 );
+		assignItemRect( SNIPER_ARROW, 11, 11 );
+		assignItemRect( WARDEN_ARROW, 11, 11 );
+		assignItemRect( THROWER_ARROW, 11, 11 );
 		for (int k = 0; k < 4; k++) assignItemRect( TIME_CRYSTAL + k, 12, 14 );
 	}
 	static{

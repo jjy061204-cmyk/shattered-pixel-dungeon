@@ -3,6 +3,7 @@
  * '영혼의 마법궁'의 이펙트 3판 (12-25): 명중이 중심 — 몸을 꿰뚫은 빛의 창, 꿰인 자리의 마법진, 나간 쪽으로 튀는 수정 조각
  *  화살·꼬리·명중·맞는 순간이 모두 같은 줄(쏜 이 몸 가운데 → 마지막 적 몸 가운데) 위에 놓임
  *  그림은 방향마다 따로 찍혀 있고(0~90도 17줄) 나머지는 뒤집어 씀 — 돌리지 않으므로 도트가 깨지지 않음
+ *  변형한 활 셋(저격·생명·표적)의 소소한 화살 꼬리와 명중도 여기서 (effects/bow_hits.png, bow_arrows.py)
  *  effects/arcane_hit·arcane_crit·arcane_shot.png — 원작 도트와 같은 굵기 1배 (tools/art-src/thrower/arcane_fx.py)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -14,6 +15,7 @@
 package com.shatteredpixel.shatteredpixeldungeon.effects;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.SpiritBow;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
@@ -39,13 +41,18 @@ public class ArcaneBowFX extends Image {
 	private final int row, size, count;
 	private final float dur;
 	private float time = 0;
+	private boolean glow = true;
 
 	private ArcaneBowFX( String tex, int size, int count, float dur, PointF at, float dx, float dy ){
+		this( tex, Math.round( (float) Math.toDegrees( Math.atan2( Math.abs( dy ), Math.abs( dx ) ) ) / 90f * (ROWS - 1) ), size, count, dur, at, dx, dy );
+	}
+
+	private ArcaneBowFX( String tex, int row, int size, int count, float dur, PointF at, float dx, float dy ){
 		super( tex );
+		this.row = row;
 		this.size = size;
 		this.count = count;
 		this.dur = dur;
-		row = Math.round( (float) Math.toDegrees( Math.atan2( Math.abs( dy ), Math.abs( dx ) ) ) / 90f * (ROWS - 1) );
 		flipHorizontal = dx < 0;
 		flipVertical = dy < 0;
 		set( 0 );
@@ -71,6 +78,7 @@ public class ArcaneBowFX extends Image {
 	@Override
 	public void draw() {
 		super.draw();
+		if (!glow) return;
 		Blending.setLightMode();
 		super.draw();
 		Blending.setNormalMode();
@@ -96,6 +104,36 @@ public class ArcaneBowFX extends Image {
 		}
 		float dx = (to.x - from.x) / d, dy = (to.y - from.y) / d, a = along( from, to, body );
 		hitAt( new PointF( from.x + dx * a, from.y + dy * a ), dx, dy, crit );
+	}
+
+	//변형한 활의 명중 (작게): 저격 = 화살 쪽으로 가는 은빛 창(치명타는 별빛을 더함), 생명 = 꽃잎과 잎이 톡, 표적 = 과녁이 조여듦
+	public static void formHit( SpiritBow.Form form, PointF from, CharSprite target, boolean crit ){
+		PointF at = target.center();
+		switch (form){
+			case SNIPER:
+				float dx = at.x - from.x, dy = at.y - from.y;
+				new ArcaneBowFX( Assets.Effects.BOW_HITS, 32, 6, 0.035f, at, dx, dy );
+				if (crit) new ArcaneBowFX( Assets.Effects.BOW_HITS, 17, 32, 6, 0.05f, at, 1, 1 );
+				break;
+			case WARDEN:
+				Emitter e = target.centerEmitter();
+				if (e != null) e.burst( Mote.PETAL_BURST, 7 );
+				break;
+			case THROWER:
+				new ArcaneBowFX( Assets.Effects.BOW_HITS, 18, 32, 7, 0.045f, at, 1, 1 ).glow = false;
+				break;
+		}
+	}
+
+	//변형한 활의 화살 꼬리
+	public static Emitter formTrail( SpiritBow.Form form ){
+		Trail t = new Trail();
+		switch (form){
+			case SNIPER:  t.step = 2f; t.pour( Mote.STEEL, 1000f ); return t;
+			case WARDEN:  t.step = 6f; t.pour( Mote.PETAL, 1000f ); return t;
+			case THROWER: t.step = 4f; t.pour( Mote.MARK, 1000f );  return t;
+			default:      return null;
+		}
 	}
 
 	//쏘는 순간: 활 앞의 작은 섬광
@@ -164,9 +202,10 @@ public class ArcaneBowFX extends Image {
 
 	public static class Trail extends Emitter {
 
-		private static final float STEP = 2.5f;
+		private float step = 2.5f;
 		private float lx, ly;
 		private boolean begun = false;
+		private int n = 0;
 
 		@Override
 		protected void emit( int index ) {
@@ -183,12 +222,12 @@ public class ArcaneBowFX extends Image {
 					ly = c.y;
 				}
 				float d = (float) Math.sqrt( (c.x - lx) * (c.x - lx) + (c.y - ly) * (c.y - ly) );
-				if (d >= STEP){
-					float sx = (c.x - lx) / d * STEP, sy = (c.y - ly) / d * STEP;
-					for (int i = (int) (d / STEP); i > 0; i--){
+				if (d >= step){
+					float sx = (c.x - lx) / d * step, sy = (c.y - ly) / d * step;
+					for (int i = (int) (d / step); i > 0; i--){
 						lx += sx;
 						ly += sy;
-						factory.emit( this, 0, lx, ly );
+						factory.emit( this, n++, lx, ly );
 					}
 				}
 			}
@@ -226,8 +265,56 @@ public class ArcaneBowFX extends Image {
 			}
 		};
 
+		//저격의 활: 곧고 가는 은빛 줄
+		public static final Emitter.Factory STEEL = new Emitter.Factory() {
+			@Override
+			public void emit( Emitter emitter, int index, float x, float y ) {
+				Mote m = (Mote) emitter.recycle( Mote.class );
+				m.reset( x, y, 0.16f, 0, 0 );
+				m.color( index % 3 == 0 ? 0xFFFFFF : 0xB4C6D8 );
+				m.big = 1;
+				m.opacity = 0.7f;
+			}
+		};
+		//생명의 활: 화살을 따라 드문드문 떨어지는 잎과 꽃잎
+		private static final int[] PETALS = { 0x7CD860, 0xFF9CC8, 0x4CAC44, 0xFFFFFF, 0x7CD860, 0xC49CFF };
+		private static void petal( Emitter emitter, int color, float x, float y, float life, float spread, float rise ){
+			Mote m = (Mote) emitter.recycle( Mote.class );
+			m.reset( x, y, life, spread, rise );
+			m.color( color );
+			m.acc.set( 0, 34 );
+			m.opacity = 0.9f;
+		}
+		public static final Emitter.Factory PETAL = new Emitter.Factory() {
+			@Override
+			public void emit( Emitter emitter, int index, float x, float y ) {
+				petal( emitter, PETALS[index % PETALS.length], x, y, Random.Float( 0.45f, 0.75f ), 5, -5 );
+			}
+		};
+		public static final Emitter.Factory PETAL_BURST = new Emitter.Factory() {
+			@Override
+			public void emit( Emitter emitter, int index, float x, float y ) {
+				petal( emitter, PETALS[index % PETALS.length], x, y, Random.Float( 0.5f, 0.8f ), Random.Float( 14, 26 ), -14 );
+			}
+		};
+		//표적의 활: 붉고 흰 점선
+		public static final Emitter.Factory MARK = new Emitter.Factory() {
+			@Override
+			public void emit( Emitter emitter, int index, float x, float y ) {
+				Mote m = (Mote) emitter.recycle( Mote.class );
+				m.reset( x, y, 0.26f, 0, 0 );
+				m.color( index % 2 == 0 ? 0xF04C40 : 0xFFF4EC );
+				m.opacity = 0.8f;
+			}
+		};
+
+		private int big = 2;
+		private float opacity = 0.65f;
+
 		private void reset( float x, float y, float life, float spread, float rise ){
 			revive();
+			big = 2;
+			opacity = 0.65f;
 			this.x = x - 0.5f;
 			this.y = y - 0.5f;
 			color( COLORS[Random.Int( COLORS.length )] );
@@ -241,8 +328,8 @@ public class ArcaneBowFX extends Image {
 		public void update() {
 			super.update();
 			float p = left / lifespan;
-			am = 0.65f * p;
-			size( p > 0.5f ? 2 : 1 );
+			am = opacity * Math.min( 1f, p * 1.4f );
+			size( p > 0.5f ? big : 1 );
 		}
 	}
 }

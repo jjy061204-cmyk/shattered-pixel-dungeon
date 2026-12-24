@@ -29,6 +29,7 @@ public class Assets {
 		public static final String ARCANE_HIT = "effects/arcane_hit.png";
 		public static final String ARCANE_CRIT = "effects/arcane_crit.png";
 		public static final String ARCANE_SHOT = "effects/arcane_shot.png";
+		public static final String BOW_HITS = "effects/bow_hits.png";       //저격의 활·표적의 활 명중
 		public static final String DRAGON_FLAME = "effects/dragon_flame.png";   //모드: 고룡의 불길 혀
 		public static final String DRAGON_SWIPE = "effects/dragon_swipe.png";   //모드: 고룡의 할퀴기·꼬리 휩쓸기
 		public static final String EFFECTS      = "effects/effects.png";

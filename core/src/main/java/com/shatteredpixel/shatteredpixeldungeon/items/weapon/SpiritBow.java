@@ -248,6 +248,9 @@ public class SpiritBow extends Weapon {
 			if (defender.sprite != null) defender.sprite.showStatus( 0xFFD040, Messages.get( SpiritBow.class, "crit" ) );
 			Sample.INSTANCE.play( Assets.Sounds.HIT_STRONG, 0.8f, 1.2f );
 		}
+		if (form != Form.SPIRIT && form != Form.ARCANE && defender.sprite != null && defender.sprite.visible && attacker.sprite != null){
+			ArcaneBowFX.formHit( form, attacker.sprite.center(), defender.sprite, crit );
+		}
 		switch (form){
 			case WARDEN:
 				float r = Random.Float();
@@ -546,7 +549,13 @@ public class SpiritBow extends Weapon {
 
 		@Override
 		public int image() {
-			return arcane() ? ItemSpriteSheet.ARCANE_ARROW : super.image();
+			switch (form){
+				case SNIPER:  return ItemSpriteSheet.SNIPER_ARROW;
+				case WARDEN:  return ItemSpriteSheet.WARDEN_ARROW;
+				case THROWER: return ItemSpriteSheet.THROWER_ARROW;
+				case ARCANE:  return ItemSpriteSheet.ARCANE_ARROW;
+				default:      return super.image();
+			}
 		}
 
 		//모드: 영혼의 마법궁의 화살은 적을 꿰뚫음. 겨눈 칸을 지나는 줄에서 보이는 적 가운데 가장 먼 적까지 날아가며 모두 맞힘
@@ -678,6 +687,8 @@ public class SpiritBow extends Weapon {
 				e.fillTarget = false;
 				e.pour(LeafParticle.GENERAL, 0.01f);
 				return e;
+			} else if (form != Form.SPIRIT) {
+				return ArcaneBowFX.formTrail( form );
 			} else {
 				return super.emitter();
 			}
@@ -717,6 +728,15 @@ public class SpiritBow extends Weapon {
 			return SpiritBow.this.STRReq();
 		}
 
+		private int splashColor(){
+			switch (form){
+				case SNIPER:  return 0xCCC8D6E4;
+				case WARDEN:  return 0xCC7CD860;
+				case THROWER: return 0xCCF04C40;
+				default:      return 0xCC99FFFF;
+			}
+		}
+
 		@Override
 		protected void onThrow( int cell ) {
 			if (arcane()){
@@ -726,10 +746,10 @@ public class SpiritBow extends Weapon {
 			Char enemy = Actor.findChar( cell );
 			if (enemy == null || enemy == curUser) {
 				parent = null;
-				Splash.at( cell, 0xCC99FFFF, 1 );
+				Splash.at( cell, splashColor(), 1 );
 			} else {
 				if (!curUser.shoot( enemy, this )) {
-					Splash.at(cell, 0xCC99FFFF, 1);
+					Splash.at(cell, splashColor(), 1);
 				}
 				if (sniperSpecial && SpiritBow.this.augment != Augment.SPEED) sniperSpecial = false;
 			}

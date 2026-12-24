@@ -802,12 +802,18 @@ public class AutoPlay extends ShatteredPixelDungeon {
 	//마법궁 이펙트: 열두 방향으로 쏘아 화살·꼬리·명중이 한 줄에 놓이는지 느린 화면(0.15배)으로 찍음. 아홉째부터는 비스듬한 방향
 	int xs = 0; static final int[][] XD = { { 1, 0 }, { -1, 0 }, { 0, 1 }, { 0, -1 }, { 1, 1 }, { -1, 1 }, { 1, -1 }, { -1, -1 }, { 2, 1 }, { -2, 1 }, { 1, -2 }, { -1, 2 } };
 	void bowFxStep( Hero h ) throws Exception {
-		waitUntil = System.currentTimeMillis() + 900; xs++; int k = 0;
+		waitUntil = System.currentTimeMillis() + 900; xs++; int k = 0; if (row3 != null) h.HP = h.HT;
 		if (xs == ++k){ Gdx.graphics.setWindowedMode( 675, 1500 ); waitUntil += 4000; return; }
 		if (xs == ++k){ for (Mob m : Dungeon.level.mobs.toArray( new Mob[0] )){ m.destroy(); if (m.sprite != null) m.sprite.killAndErase(); } h.lvl = 30; h.STR = 20; h.subClass = HeroSubClass.SNIPER; h.updateHT( true ); h.HP = h.HT; bw = ThrowerBelt.bow(); setForm( com.shatteredpixel.shatteredpixeldungeon.items.weapon.SpiritBow.Form.ARCANE ); bc = 0; return; }
 		if (xs == ++k){ if (!line3( h, XD[bc] )) log( "FX 자리 없음 " + Arrays.toString( XD[bc] ) ); waitUntil += 700; return; }
 		if (xs == ++k){ if (row3 != null){ slow = 0.15f; b0 = hp3(); film( "d" + (bc < 10 ? "0" : "") + bc, 18 ); bw.knockArrow().cast( h, row3[0].pos ); waitUntil += 5000; } return; }
 		if (xs == ++k){ live = 0; slow = 1f; if (row3 != null) log( "FX " + Arrays.toString( XD[bc] ) + " " + b0 + "  →  " + hp3() + " 차례=" + h.ready ); if (++bc < XD.length) xs -= 3; return; }
+		//변형한 활 셋: 두 방향씩 (저격은 치명타가 나올 때까지 한 발 더)
+		if (xs == ++k){ if (row3 != null) for (Mob m : row3){ m.destroy(); if (m.sprite != null) m.sprite.killAndErase(); } row3 = null; bc = 0; return; }
+		com.shatteredpixel.shatteredpixeldungeon.items.weapon.SpiritBow.Form[] fs = { com.shatteredpixel.shatteredpixeldungeon.items.weapon.SpiritBow.Form.SNIPER, com.shatteredpixel.shatteredpixeldungeon.items.weapon.SpiritBow.Form.WARDEN, com.shatteredpixel.shatteredpixeldungeon.items.weapon.SpiritBow.Form.THROWER };
+		if (xs == ++k){ setForm( fs[bc / 3] ); line3( h, XD[bc % 3 == 0 ? 0 : bc % 3 == 1 ? 5 : 2] ); waitUntil += 700; return; }
+		if (xs == ++k){ if (row3 != null){ row3[1].destroy(); row3[1].sprite.killAndErase(); slow = 0.2f; b0 = "" + row3[0].HP; film( "f" + bc, 14 ); bw.knockArrow().cast( h, row3[0].pos ); waitUntil += 4500; } return; }
+		if (xs == ++k){ live = 0; slow = 1f; if (row3 != null) log( "FX " + bw.form() + " " + b0 + "  →  " + row3[0].HP + buffsOf( row3[0] ) + " 화살 " + bw.knockArrow().image() + " 차례=" + h.ready ); if (++bc < 9) xs -= 3; else setForm( com.shatteredpixel.shatteredpixeldungeon.items.weapon.SpiritBow.Form.ARCANE ); return; }
 		//빈 곳·진화
 		if (xs == ++k){ line3( h, XD[0] ); for (Mob m : row3){ m.destroy(); m.sprite.killAndErase(); } slow = 0.15f; film( "empty", 12 ); bw.knockArrow().cast( h, row3[2].pos ); waitUntil += 4000; return; }
 		if (xs == ++k){ live = 0; row3 = null; setForm( com.shatteredpixel.shatteredpixeldungeon.items.weapon.SpiritBow.Form.SPIRIT ); slow = 0.3f; film( "evolve", 14 ); bw.become( h, com.shatteredpixel.shatteredpixeldungeon.items.weapon.SpiritBow.Form.ARCANE ); waitUntil += 4000; return; }
