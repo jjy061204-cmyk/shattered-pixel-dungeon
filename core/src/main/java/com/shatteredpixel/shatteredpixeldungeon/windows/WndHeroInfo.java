@@ -234,14 +234,14 @@ public class WndHeroInfo extends WndTabbed {
 					break;
 				case TAMER:
 					if (another){
-						//소환사: 이차원 소환서 · 소환 주문서 · 계약 · 승급·시공의 결정 · 기술 · 시작 장비
+						//소환사: 이차원 소환서 · 소환수 · 승급(시공의 결정) · 주문서 바치기 · 약한 몸 · 시작 장비 · 감정
 						icons = new Image[]{ new ItemSprite(ItemSpriteSheet.SUMMON_TOME),
 								new ItemSprite(ItemSpriteSheet.SUMMON_SCROLL),
-								new ItemSprite(ItemSpriteSheet.SCROLL_ISAZ),
 								new ItemSprite(ItemSpriteSheet.TIME_CRYSTAL + 2),
-								Icons.TALENT.get(),
+								new ItemSprite(ItemSpriteSheet.SCROLL_GYFU),
+								new ItemSprite(ItemSpriteSheet.ARMOR_CLOTH),
 								new ItemSprite(ItemSpriteSheet.CONTRACT_SEAL),
-								new ItemSprite(ItemSpriteSheet.GLOVES)};
+								new ItemSprite(ItemSpriteSheet.SCROLL_ISAZ)};
 						break;
 					}
 					icons = new Image[]{ new ItemSprite(ItemSpriteSheet.TAMING_CAPSULE),
