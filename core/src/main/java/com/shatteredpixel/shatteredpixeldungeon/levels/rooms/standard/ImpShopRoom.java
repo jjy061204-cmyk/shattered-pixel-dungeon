@@ -85,7 +85,7 @@ public class ImpShopRoom extends ShopRoom {
 		Mob shopkeeper = com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.on() && Dungeon.depth <= 25
 				? new com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.SomethingShopkeeper() : new ImpShopkeeper();
 		shopkeeper.pos = pos;
-		if (ShatteredPixelDungeon.scene() instanceof GameScene) {
+		if (ShatteredPixelDungeon.scene() instanceof GameScene && Dungeon.level == level) {
 			GameScene.add(shopkeeper);
 		} else {
 			level.mobs.add(shopkeeper);
