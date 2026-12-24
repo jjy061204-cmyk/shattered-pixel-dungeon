@@ -109,6 +109,9 @@ public class InterlevelScene extends PixelScene {
 	
 	private static Thread thread;
 	private static Exception error = null;
+	//모드: 층 만들기가 끝났는지. 스레드가 할 일을 마치고 아직 꺼지기 직전일 때 화면이 확인하면
+	// 서로 상대를 기다리며 '내려가는 중'에서 멈춰 버리던 것을 막음 (원작에도 있는 드문 틈)
+	private static volatile boolean loaded = false;
 	private float waitingTime;
 
 	public static int lastRegion = -1;
@@ -418,6 +421,7 @@ public class InterlevelScene extends PixelScene {
 		timeLeft = fadeTime;
 		
 		if (thread == null) {
+			loaded = false;
 			thread = new Thread() {
 				@Override
 				public void run() {
@@ -457,6 +461,7 @@ public class InterlevelScene extends PixelScene {
 					}
 
 					synchronized (thread) {
+						loaded = true;
 						if (phase == Phase.STATIC && error == null) {
 							afterLoading();
 						}
@@ -513,7 +518,7 @@ public class InterlevelScene extends PixelScene {
 			loadingText.alpha( Math.max(0, fadeTime - (timeLeft-0.333f)));
 			if ((timeLeft -= Game.elapsed) <= 0) {
 				synchronized (thread) {
-					if (!thread.isAlive() && error == null) {
+					if ((loaded || !thread.isAlive()) && error == null) {
 						afterLoading();
 					} else {
 						phase = Phase.STATIC;
