@@ -28,7 +28,6 @@ import com.shatteredpixel.shatteredpixeldungeon.scenes.CellSelector;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
-import com.watabou.noosa.audio.Sample;
 import com.watabou.utils.Bundle;
 import com.watabou.utils.PathFinder;
 
@@ -160,7 +159,6 @@ public class ContractSeal extends Artifact {
 			CellEmitter.get( cell ).burst( Speck.factory( Speck.LIGHT ), 4 );
 			GLog.i( Messages.get( ContractSeal.class, "said_move" ) );
 		}
-		Sample.INSTANCE.play( Assets.Sounds.CHARMS, 0.7f, 1.4f );
 	}
 
 	private static ArrayList<Integer> spots( int cell, ArrayList<Mob> out ){
