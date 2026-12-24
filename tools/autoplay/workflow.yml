@@ -12,12 +12,13 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
+          cache: gradle
       - run: sudo apt-get update -q && sudo apt-get install -y -q xvfb libgl1-mesa-dri libgl1 libglx-mesa0
       - run: chmod +x gradlew
       - run: |
           export LIBGL_ALWAYS_SOFTWARE=1 AP_ONLY="$(cat ap_only.txt 2>/dev/null)"
           mkdir -p ap
-          timeout 1800 xvfb-run -a -s "-screen 0 2100x1600x24" ./gradlew -q desktop:autoPlay > ap/log.txt 2>&1 || true
+          for k in 1 2 3 4; do timeout 1800 xvfb-run -a -s "-screen 0 2100x1600x24" ./gradlew -q desktop:autoPlay > ap/log.txt 2>&1 || true; grep -q "status code 429" ap/log.txt || break; sleep 60; done
           tail -5 ap/log.txt
       - run: |
           rm -rf ap/save

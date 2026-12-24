@@ -33,7 +33,8 @@ DESC = dict(
     assassinsblade=('흑요석 물결마다 붉은 맥이 스며든 칼입니다. 어둠 속에서는 날보다 맥이 먼저 보입니다.', 'Red veins have seeped into every ripple of this obsidian blade. In the dark, the veins are seen before the edge.'),
     crossbow=('시위가 팽팽하게 당겨진 핏줄로 바뀌었습니다. 쏜 다트마다 어둠이 묻어 나갑니다.', 'The string has become a taut vein. A trace of the dark clings to every dart it looses.'),
     katana=('가느다란 뿌리가 칼등을 타고 올라 날끝에서 붉게 맺혔습니다.', 'A slender root climbs the spine of this blade and gathers, red, at its point.'),
-    crescentblade=('초승달 날의 안쪽이 뿌리에 파먹혀 붉게 드러났습니다. 크게 휘두르면 어둠이 자락처럼 따라옵니다.', 'Root has eaten into the inside of the crescent and left it red and bare. A wide swing drags darkness behind it like a hem.'))
+    crescentblade=('초승달 날의 안쪽이 뿌리에 파먹혀 붉게 드러났습니다. 크게 휘두르면 어둠이 자락처럼 따라옵니다.', 'Root has eaten into the inside of the crescent and left it red and bare. A wide swing drags darkness behind it like a hem.'),
+    pyeongon=('고리가 있던 자리를 뿌리가 대신 잇고 있습니다. 휘두르지 않아도 짧은 몽둥이가 저 혼자 까딱거립니다.', 'Root has taken the place of the ring that joined the two rods. The short one twitches by itself, even when no one swings it.'))
 for k, (a, b) in DESC.items():
     n, m = KO[W + k + '.name'], EN[W + k + '.name']; key = W + 'eroded' + k + '.'
     both(key + 'name', '침식된 ' + n, 'eroded ' + m); both(key + 'desc', a, b)

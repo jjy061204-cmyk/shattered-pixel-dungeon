@@ -2,6 +2,7 @@
 #  items.png 55줄 : 1 죽도 2 철선 3 환도 4 풍화륜 5 사슬낫 6 언월도 7 참마도 8 방천화극 9 고대 룬 대검 10 귀신들린 장도 11 용살검 12 용 숨결의 지팡이 13 용의 뿔
 #  items_hd.png 4번 칸(첫 줄 넷째) : 고룡대도 22x22 (원작과 같은 굵기 1배로 크게 — ItemSpriteSheet.HD)
 #  items.png 41줄 2~9칸 : 에테르 점토가 여덟 무기 모양으로 빚어졌을 때 그림 (mk/forms/recolor.py와 같은 빛깔 규칙)
+#  items.png 57줄 11~13칸 : 조선 무기 11 당파 12 편곤 13 사인검 (12-25), 점토 모양은 41줄 10~12칸
 #  python3 icons.py [write] [확인그림.png]
 import os, sys, colorsys
 import numpy as np
@@ -197,8 +198,47 @@ def greatblade():
          'gj...........'])
     return i
 
+def dangpa():
+    # 당파: 가운데 긴 창날과 양옆으로 벌어져 위로 굽은 두 가지(山 자), 뿌리에 놋쇠 용머리, 붉은 술, 옻칠한 자루
+    W, L, D = STEEL['W'], STEEL['L'], STEEL['D']; i = Icon(); i.diag(7, 8, [['a4481c', '6c2a10']] * 6); i.px(1, 14, 'e8c04c').px(2, 14, 'a87c1c')
+    for (x, y, c) in ((14, 0, W), (13, 1, W), (14, 1, L), (12, 2, W), (13, 2, D), (11, 3, W), (12, 3, D), (10, 4, W), (11, 4, D), (10, 5, D)): i.px(x, y, c)      # 가운데 날
+    for (x, y, c) in ((8, 0, W), (7, 1, W), (8, 1, L), (6, 2, W), (7, 2, D), (6, 3, W), (7, 3, L), (6, 4, L), (7, 4, D), (7, 5, L), (8, 5, D)): i.px(x, y, c)      # 왼쪽 가지
+    for (x, y, c) in ((15, 6, W), (14, 7, W), (13, 8, W), (14, 8, D), (12, 9, L), (13, 9, D), (11, 9, L), (11, 8, W), (12, 8, L), (10, 8, D), (10, 7, L)): i.px(x, y, c)      # 오른쪽 가지
+    for (x, y, c) in ((8, 6, 'f0cc50'), (9, 6, 'f0cc50'), (9, 5, 'f0cc50'), (9, 7, 'a87c1c'), (8, 7, 'a87c1c'), (6, 9, 'e8382c'), (8, 9, 'e8382c'), (8, 10, '9c1c1c'), (5, 9, '9c1c1c')): i.px(x, y, c)
+    return i
+
+def pyeongon():
+    # 편곤: 붉게 옻칠한 긴 모편 끝에 쇠고리로 이은 짧은 자편 — 도리깨처럼 꺾여 늘어지고, 쇠띠와 징이 박혀 있음
+    a, b, c = 'd84a2c', 'a02c1c', '641410'; W, L, D, K = (STEEL[k] for k in 'WLDK'); i = Icon()
+    i.diag(8, 3, [[a, b]] * 10); i.px(9, 3, L).px(8, 3, W).px(8, 4, D).px(7, 4, L)                                         # 모편과 끝의 쇠 물미
+    for (x, y) in ((3, 8), (1, 10)): i.px(x, y, 'e8c04c').px(x + 1, y, 'a87c1c')                                            # 손잡이의 놋쇠 띠
+    i.px(0, 11, 'e8c04c').px(0, 12, 'a87c1c').px(1, 11, 'a87c1c')
+    for (x, y, q) in ((10, 1, L), (11, 1, W), (12, 2, D), (10, 2, D), (11, 3, K)): i.px(x, y, q)                            # 고리
+    rows = [(11, 4, 'WLD'), (11, 5, 'abc'), (11, 6, 'aWc'), (12, 7, 'abc'), (12, 8, 'LDK'), (12, 9, 'abc'), (12, 10, 'aWc'), (13, 11, 'abc'), (13, 12, 'WLD'), (13, 13, 'LDK')]
+    pal = dict(W=W, L=L, D=D, K=K, a=a, b=b, c=c)
+    for (x, y, q) in rows:
+        for k, ch in enumerate(q): i.px(x + k, y, pal[ch])
+    return i
+
+def tigersword():
+    # 사인검: 곧은 양날 검 — 먹빛 검신에 금으로 박은 별자리, 구름 모양 금 코등이, 쪽빛 손잡이와 청록 술
+    W, L, D = STEEL['W'], STEEL['L'], STEEL['D']; n, m = '3c4a70', '2a3250'; y = 'ffdc60'; i = Icon()
+    i.diag(14, 0, [[W], [W, L], [W, n, L], [W, y, D], [W, n, D], [W, m, D], [W, y, D], [W, n, D], [W, y, D], [W, m, D]])
+    return i.grid(0, 7, dict(g='f8d860', h='c08c28', j='7c5414', q='24406c', w='6c94cc', t='38b0a0', u='1c6c64'),
+        ['...gg....',
+         '...hjg...',
+         '....hgg..',
+         '....qhgg.',
+         '...wq.jhg',
+         '..wq...gh',
+         '.hq......',
+         'gh.......',
+         '.tu......'])
+
 ROW = [('BAMBOO_SWORD', bamboo), ('IRON_FAN', fan), ('HWANDO', hwando), ('WIND_FIRE_WHEELS', wheels), ('CHAIN_SICKLE', sickle), ('CRESCENT_BLADE', crescent), ('HORSE_CLEAVER', cleaver), ('SKY_HALBERD', halberd),
        ('ANCIENT_RUNE_SWORD', runesword), ('HAUNTED_KATANA', haunted), ('DRAGON_SLAYER', slayer), ('DRAGON_BREATH_STAFF', staff), ('DRAGON_HORN', horn)]
+
+JOSEON = [('DANGPA', dangpa), ('PYEONGON', pyeongon), ('FOUR_TIGER_SWORD', tigersword)]      # 57줄 11~13칸
 
 # ── 에테르 점토 빛깔 (mk/forms/recolor.py) ──
 SW = [(255, 182, 232), (214, 150, 236), (196, 164, 255), (124, 170, 255), (96, 190, 236), (150, 120, 240)]; CO, DEEP, WHITE = (62, 40, 118), (96, 66, 176), (250, 244, 255)
@@ -220,11 +260,13 @@ def clay(im, seed):
 if __name__ == '__main__':
     args = sys.argv[1:]; ims = [f().image() for _, f in ROW]; big = greatblade().image()
     for (nm, _), im in zip(ROW, ims): print(nm, im.getbbox())
-    clays = [clay(im, 12.2 + k * .37) for k, im in enumerate(ims[:8])]
+    clays = [clay(im, 12.2 + k * .37) for k, im in enumerate(ims[:8])]; jo = [f().image() for _, f in JOSEON]; jclay = [clay(im, 15.2 + k * .37) for k, im in enumerate(jo)]
+    for (nm, _), im in zip(JOSEON, jo): print(nm, im.getbbox())
     if 'write' in args:
-        p = A + 'items.png'; it = Image.open(p).convert('RGBA'); new = Image.new('RGBA', (256, 880)); new.paste(it, (0, 0))
+        p = A + 'items.png'; it = Image.open(p).convert('RGBA'); new = it.copy()
         for k, im in enumerate(ims): new.paste(im, (k * 16, 54 * 16))
         for k, im in enumerate(clays): new.paste(im, ((k + 1) * 16, 40 * 16))
+        for k in range(3): new.paste(jo[k], ((10 + k) * 16, 56 * 16)); new.paste(jclay[k], ((9 + k) * 16, 40 * 16))
         new.save(p); p = A + 'items_hd.png'; hd = Image.open(p).convert('RGBA'); hd.paste(Image.new('RGBA', (32, 32)), (96, 0)); hd.paste(big, (96, 0)); hd.save(p)
     pv = [a for a in args if a.endswith('.png')]
     if pv:
@@ -233,4 +275,5 @@ if __name__ == '__main__':
         W.alpha_composite(big, (128, 1))
         for k, im in enumerate(clays): W.alpha_composite(im, (1 + k * 18 % 144, 40))
         for k, (cx, cy) in enumerate(((9, 8), (15, 8), (12, 8), (1, 9), (3, 9), (14, 8), (7, 9))): W.alpha_composite(it.crop(((cx - 1) * 16, (cy - 1) * 16, cx * 16, cy * 16)), (1 + k * 18, 62))
+        for k in range(3): W.paste((90, 86, 80, 255), (91 + k * 18, 20, 108 + k * 18, 37)); W.alpha_composite(jo[k], (91 + k * 18, 20)); W.alpha_composite(jclay[k], (91 + k * 18, 1))
         W.resize((W.width * S, W.height * S), 0).save(pv[0])

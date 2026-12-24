@@ -128,7 +128,7 @@ def overlay(im, pts):
     for ch, ps in pts.items():
         for (x, y) in ps: i.px(x, y, V[ch])
     return i.image()
-SRC = dict(LONGSWORD=(9, 8), BATTLE_AXE=(10, 8), FLAIL=(11, 8), RUNIC_BLADE=(12, 8), ASSASSINS_BLADE=(13, 8), CROSSBOW=(14, 8), KATANA=(15, 8), CRESCENT_BLADE=(6, 55), ARMOR_SCALE=(4, 12))
+SRC = dict(LONGSWORD=(9, 8), BATTLE_AXE=(10, 8), FLAIL=(11, 8), RUNIC_BLADE=(12, 8), ASSASSINS_BLADE=(13, 8), CROSSBOW=(14, 8), KATANA=(15, 8), CRESCENT_BLADE=(6, 55), ARMOR_SCALE=(4, 12), PYEONGON=(12, 57))
 PTS = {k: {} for k in SRC}
 exec(open(os.path.join(HERE, 'veins.py'), encoding='utf-8').read())
 def eroded(name): return overlay(erode(cell(*SRC[name]), (2, 2) if name == 'ARMOR_SCALE' else (.06, .19)), PTS[name])
@@ -178,7 +178,7 @@ ROW56 = [shard, core, root] + [(lambda im=im: im) for im in SCULPT] + [tree, aby
 if __name__ == '__main__':
     args = sys.argv[1:]; r56 = [q if isinstance(q, Image.Image) else q.image() for q in (f() for f in ROW56)]; r57 = [eroded(n) for n in SRC]; cg = core_guardian(); sp = sapling()
     if 'write' in args:
-        it = Image.new('RGBA', (256, 912)); it.paste(SHEET.crop((0, 0, 256, 880)), (0, 0))
+        it = SHEET.copy()
         for k, im in enumerate(r56): it.paste(im, (k * 16, 55 * 16)); print(56, k + 1, im.getbbox())
         for k, im in enumerate(r57): it.paste(im, (k * 16, 56 * 16)); print(57, k + 1, im.getbbox())
         it.save(A + 'items.png'); cg.save(A + 'core_guardian.png'); w = Image.new('RGBA', (32, 16)); w.paste(sp, (0, 0)); w.save(A + 'world_sapling.png')

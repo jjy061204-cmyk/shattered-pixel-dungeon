@@ -56,6 +56,24 @@ wep('skyhalberd', ('방천화극', 'sky halberd'),
     (('찌르기', '방천화극을 지닌 결투자는 공격 범위 안의 맞닿지 않은 적에게 _찌르기_를 사용할 수 있습니다. 이 공격은 {T}_%1$d-%2$d_의 피해를 주고, 적을 뒤로 밀쳐 내며, 반드시 명중합니다.'),
      ('spike', 'The Duelist can _spike_ an enemy that is in range but not adjacent with a sky halberd. This {T}deals _%1$d-%2$d damage_, knocks the enemy back, and is guaranteed to hit.')), FOUND)
 
+# 조선 무기 (3~5티어)
+wep('dangpa', ('당파', 'dangpa'),
+    ('흔히 삼지창이라 부르는 조선 군영의 창입니다. 가운데 날로 찌르고, 양옆으로 벌어진 가지로는 상대의 무기를 걸어 비틀거나 말 탄 이를 끌어내립니다.', 'The three-pronged spear of the Joseon garrisons. The long center blade thrusts, while the tines on either side catch and wrench away weapons, or drag riders from the saddle.'),
+    ('맞힐 때 _30% 확률로_ 가지로 적의 무기를 걸어 3턴 동안 약화시킵니다.', 'Hits have a _30% chance_ to catch the enemy\'s weapon between the tines, weakening it for 3 turns.'), None,
+    (('걸어 누르기', '당파를 지닌 결투자는 적을 가지 사이에 _걸어 누를_ 수 있습니다. 이 공격은 {T}_%1$d-%2$d_의 피해를 주고, 적을 3턴 동안 속박하고 6턴 동안 약화시키며, 반드시 명중합니다.'),
+     ('pin', 'The Duelist can _pin_ an enemy between the tines of a dangpa. This {T}deals _%1$d-%2$d damage_, roots the enemy for 3 turns, weakens it for 6 turns, and is guaranteed to hit.')), FOUND)
+wep('pyeongon', ('편곤', 'pyeongon'),
+    ('붉게 옻칠한 긴 자루 끝에 짧은 쇠몽둥이를 고리로 이은 무기입니다. 곡식을 떨던 도리깨를 닮았지만, 조선 기병은 칼보다 이것을 믿고 적진으로 달렸습니다.', 'A short iron-bound rod linked by a ring to a long shaft of red lacquer. It looks like a flail for threshing grain, yet the horsemen of Joseon trusted it over the sword when they charged.'),
+    ('맞힐 때 _25% 확률로_ 짧은 몽둥이가 투구를 넘어 머리를 때려, 3턴 동안 멍해짐 상태로 만듭니다.', 'Hits have a _25% chance_ for the short rod to whip over the enemy\'s guard and strike its head, dazing it for 3 turns.'),
+    ('이 무기는 적 방어력의 25%를 무시합니다.', 'This weapon ignores 25% of enemy armor.'),
+    (('도리깨질', '편곤을 지닌 결투자는 _도리깨질_을 사용할 수 있습니다. 이 공격은 방어력을 완전히 무시하고 {T}_%1$d-%2$d_의 피해를 주며, 적을 5턴 동안 멍해짐 상태로 만들어 정확성과 회피를 50%% 낮춥니다. 반드시 명중합니다.'),
+     ('thresh', 'The Duelist can _thresh_ an enemy with a pyeongon. This ignores armor completely, {T}deals _%1$d-%2$d damage_, dazes the enemy for 5 turns which reduces accuracy and evasion by 50%%, and is guaranteed to hit.')), FOUND)
+wep('fourtigersword', ('사인검', 'four tiger sword'),
+    ('범의 해, 범의 달, 범의 날, 범의 시가 겹치는 때에만 벼릴 수 있다는 조선 왕실의 검입니다. 검신에 금으로 새긴 별자리가 박혀 있어, 삿된 것은 그 빛을 똑바로 보지 못한다고 합니다.', 'A sword of the Joseon royal house, forged only when the year, month, day and hour of the tiger fall together. Constellations are inlaid in gold along its blade, and it is said that no evil thing can look straight at their light.'),
+    ('_네 번째로 맞히는 공격마다_ 네 범의 기운이 깨어나 50% 더 큰 피해를 주고, 사용자의 해로운 효과 하나를 없앱니다. _언데드와 악마_에게는 피해가 두 배가 됩니다.', '_Every fourth hit_ wakes the spirit of the four tigers, dealing 50% more damage and removing one harmful effect from the wielder. Against _undead and demons_ the damage is doubled instead.'), None,
+    (('범의 일격', '사인검을 지닌 결투자는 네 범의 기운을 한꺼번에 깨워 _범의 일격_을 날릴 수 있습니다. 이 공격은 {T}_%1$d-%2$d_의 피해를 주고 반드시 명중하며, 곧바로 _네 번째 공격_으로 칩니다.'),
+     ('tiger strike', 'The Duelist can wake all four tigers at once for a _tiger strike_ with a four tiger sword. This attack {T}deals _%1$d-%2$d damage_, is guaranteed to hit, and always counts as the _fourth hit_.')), FOUND)
+
 wep('ancientrunesword', ('고대 룬 대검', 'ancient rune greatsword'),
     ('룬 검에 골렘의 심장을 박아 넣자, 잠들어 있던 고대의 룬이 날을 따라 하나씩 깨어났습니다. 심장은 이제 칼자루 위에서 천천히 고동칩니다.', 'When the golem heart was set into the runic blade, ancient runes woke one by one along its edge. The heart now beats slowly above the grip.'),
     ('_네 번째로 맞히는 공격마다_ 룬 파동이 터져 50%% 더 큰 피해를 주고, 대상과 맞닿은 적에게도 그 절반의 피해를 주며, 사용자에게 _%d의 보호막_을 줍니다.', '_Every fourth hit_ releases a rune wave that deals 50%% more damage, half of that to enemies next to the target, and grants the wielder _%d shielding_.'),
