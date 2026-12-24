@@ -17,7 +17,7 @@ import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Cripple;
-import com.shatteredpixel.shatteredpixeldungeon.items.food.MysteryMeat;
+import com.shatteredpixel.shatteredpixeldungeon.items.Gold;
 import com.shatteredpixel.shatteredpixeldungeon.levels.GnollEmpireLevel;
 import com.shatteredpixel.shatteredpixeldungeon.mechanics.Ballistica;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.GnollEmpireSprites;
@@ -35,8 +35,8 @@ public class GnollJavelineer extends Mob {
 		EXP = 9;
 		maxLvl = 17;
 
-		loot = MysteryMeat.class;
-		lootChance = 0.125f;
+		loot = Gold.class;   //인간형 적은 고기를 떨어뜨리지 않음 (백인대장과 같음)
+		lootChance = 0.2f;
 	}
 
 	private int retreatCooldown = 0;

@@ -72,6 +72,11 @@ public class Shopkeeper extends NPC {
 
 	private int turnsSinceHarmed = -1;
 
+	//모드: 이 상점에 자객의 기름을 이미 내놓았는지
+	public boolean oilStocked = false;
+
+	public boolean sellsOil(){ return true; }
+
 	@Override
 	public Notes.Landmark landmark() {
 		return Notes.Landmark.SHOP;
@@ -83,6 +88,9 @@ public class Shopkeeper extends NPC {
 		if (turnsSinceHarmed >= 0){
 			turnsSinceHarmed ++;
 		}
+
+		//모드: 자객이 전직한 뒤로는 상점마다 기름을 한 세트씩 내놓음 (현대 도시의 점원은 뺌)
+		com.shatteredpixel.shatteredpixeldungeon.items.OilFlask.offer( this );
 
 		sprite.turnTo( pos, Dungeon.hero.pos );
 		spend( TICK );
@@ -336,6 +344,7 @@ public class Shopkeeper extends NPC {
 		super.storeInBundle(bundle);
 		bundle.put(BUYBACK_ITEMS, buybackItems);
 		bundle.put(TURNS_SINCE_HARMED, turnsSinceHarmed);
+		bundle.put("oil_stocked", oilStocked);
 	}
 
 	@Override
@@ -348,5 +357,6 @@ public class Shopkeeper extends NPC {
 			}
 		}
 		turnsSinceHarmed = bundle.contains(TURNS_SINCE_HARMED) ? bundle.getInt(TURNS_SINCE_HARMED) : -1;
+		oilStocked = bundle.getBoolean("oil_stocked");
 	}
 }

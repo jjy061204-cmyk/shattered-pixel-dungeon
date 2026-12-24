@@ -9,8 +9,8 @@ S, T, B = 'actors.hero.herosubclass.', 'actors.hero.talent.', 'actors.buffs.oils
 put('actors', S + 'cutthroat', '자객', 'cutthroat')
 put('actors', S + 'cutthroat_short_desc', '_자객_은 _기름_을 짜내 씨앗과 섞어 근접 무기에 바릅니다. 바른 무기는 정해진 횟수만큼 맞힐 때마다 효과를 내고, _기습_이면 효과가 두 배가 됩니다.',
     'The _Cutthroat_ presses _oil_, mixes it with seeds, and coats his melee weapon. A coated weapon applies its effect for a set number of hits, and _surprise attacks_ double it.')
-put('actors', S + 'cutthroat_desc', '자객은 싸움이 시작되기 전에 이미 칼날에 결과를 발라 둡니다. 전직하면 _기름 추출 세트_와 기름 조금, 씨앗 둘을 받습니다.\n\n- _짐승 기름_: 고기와 버터에서 짜냅니다. 쓰러뜨린 짐승에게서도 25% 확률로 거둡니다. 되직해서 _15회_ 갑니다.\n- _식물 기름_: 씨앗과 열매에서 짜냅니다. _10회_로 짧지만 잘 스며들어 효과가 _1.5배_입니다.\n- 기름 한 번 분량에 _씨앗 하나_를 섞어 바릅니다. 효과는 그 씨앗으로 만든 다트와 비슷하고, 맞힐 때마다 납니다.\n- _구의 점액_은 기름 없이 그대로 발라 _50회_ 동안 적을 산성 점액으로 뒤덮습니다.\n- _기습 공격_으로 맞히면 효과가 _두 배_가 됩니다.\n\n자객은 높은 풀에서 씨앗을 두 배로 잘 찾아냅니다.',
-    'The Cutthroat settles a fight on the edge of his blade before it begins. He is given an _oil extraction kit_, a little oil, and two seeds.\n\n- _Tallow_ is pressed from meat and butter, and is gathered from 25% of slain beasts. It is thick, and lasts for _15 hits_.\n- _Seed oil_ is pressed from seeds and berries. It lasts for only _10 hits_, but soaks in well and is _1.5x_ as strong.\n- Each measure of oil is mixed with _one seed_. The effect is similar to a dart tipped with that seed, and is applied on every hit.\n- _Blobs of goo_ need no oil, and cover enemies in caustic ooze for _50 hits_.\n- _Surprise attacks_ apply _double_ the effect.\n\nThe Cutthroat finds seeds in tall grass twice as often.')
+put('actors', S + 'cutthroat_desc', '자객은 싸움이 시작되기 전에 이미 칼날에 결과를 발라 둡니다. 전직하면 _기름 추출 세트_와 기름 조금, 씨앗 둘을 받습니다.\n\n- _짐승 기름_: 고기와 버터에서 짜냅니다. 되직해서 _15회_ 갑니다.\n- _식물 기름_: 씨앗과 열매에서 짜냅니다. _10회_로 짧지만 잘 스며들어 효과가 _1.5배_입니다.\n- 기름 한 번 분량에 _씨앗 하나_를 섞어 바릅니다. 효과는 그 씨앗으로 만든 다트와 비슷하고, 맞힐 때마다 납니다.\n- _구의 점액_은 기름 없이 그대로 발라 _50회_ 동안 적을 산성 점액으로 뒤덮습니다.\n- _기습 공격_으로 맞히면 효과가 _두 배_가 됩니다.\n\n쥐·게·박쥐·거미 같은 _짐승_을 쓰러뜨리면 25%로 기름을, 20%로 고기를 더 얻습니다. 높은 풀에서는 씨앗이 두 배로 잘 나오고, _상인_들이 기름을 세 번 분량씩 내놓습니다.',
+    'The Cutthroat settles a fight on the edge of his blade before it begins. He is given an _oil extraction kit_, a little oil, and two seeds.\n\n- _Tallow_ is pressed from meat and butter. It is thick, and lasts for _15 hits_.\n- _Seed oil_ is pressed from seeds and berries. It lasts for only _10 hits_, but soaks in well and is _1.5x_ as strong.\n- Each measure of oil is mixed with _one seed_. The effect is similar to a dart tipped with that seed, and is applied on every hit.\n- _Blobs of goo_ need no oil, and cover enemies in caustic ooze for _50 hits_.\n- _Surprise attacks_ apply _double_ the effect.\n\n_Beasts_ such as rats, crabs, bats and spiders have a 25% chance to give tallow and a 20% chance to drop extra meat. Seeds turn up twice as often in tall grass, and _shopkeepers_ stock oil in sets of three.')
 put('actors', T + 'clinging_blend.title', '끈끈한 배합', 'clinging blend')
 put('actors', T + 'clinging_blend.desc', '_+1:_ 기름을 발라 맞힐 수 있는 횟수가 _30%_ 늘어납니다. (짐승 기름 20회, 식물 기름 13회)\n\n_+2:_ _60%_. (24회, 16회)\n\n_+3:_ _90%_. (29회, 19회)\n\n구의 점액은 늘어나지 않습니다.',
     '_+1:_ Oil coatings last for _30%_ more hits. (20 with tallow, 13 with seed oil)\n\n_+2:_ _60%_ more. (24 and 16)\n\n_+3:_ _90%_ more. (29 and 19)\n\nThis does not apply to blobs of goo.')
@@ -43,6 +43,15 @@ put('items', K + 'no_weapon', '근접 무기를 들고 있어야 합니다.', 'Y
 put('items', K + 'no_animal', '짐승 기름이 없습니다.', 'You have no tallow.')
 put('items', K + 'no_plant', '식물 기름이 없습니다.', 'You have no seed oil.')
 put('items', K + 'no_source', '섞을 것이 없습니다.', 'You have nothing to mix in.')
+
+L = 'items.oilflask'
+put('items', L + '$animal.name', '짐승 기름', 'tallow')
+put('items', L + '$animal.desc', '상인이 단지에 담아 파는 짐승 기름입니다. 되직해서 칼날에 오래 붙어 있습니다.', 'Tallow sold by the pot. It is thick, and clings to a blade for a long time.')
+put('items', L + '$plant.name', '식물 기름', 'seed oil')
+put('items', L + '$plant.desc', '상인이 유리병에 담아 파는 식물 기름입니다. 맑고 묽어서 섞은 것의 힘이 날에 깊이 배어듭니다.', 'Seed oil sold by the bottle. It is clear and thin, and carries what is mixed into it deep into the edge.')
+put('items', L + '.how', '_%d번_ 바를 분량입니다. 사거나 주우면 _기름 추출 세트_에 바로 담깁니다.', 'Enough for _%d coatings_. It goes straight into your _oil extraction kit_ when bought or picked up.')
+put('items', L + '.ac_pour', '담기', 'POUR')
+put('items', L + '.poured', '%1$s을 기름 추출 세트에 담았습니다. (+%2$d)', 'You pour the %1$s into your oil extraction kit. (+%2$d)')
 
 O = 'items.bladeoil.'
 for k, a, b, c, d in (

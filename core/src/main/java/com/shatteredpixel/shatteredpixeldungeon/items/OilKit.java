@@ -1,7 +1,7 @@
 /*
  * Mirror Pixel Dungeon (Shattered Pixel Dungeon 모드)
  * 기름 추출 세트 — 자객이 전직할 때 받는 전용 아이템. 짜낸 기름 두 가지가 이 안에 담김 (가방 칸을 쓰지 않음)
- *  - 짐승 기름: 고기·버터에서 짜냄, 쓰러뜨린 짐승에게서도 가끔 / 식물 기름: 씨앗·열매에서 짜냄
+ *  - 짐승 기름: 고기·버터에서 짜냄, 쓰러뜨린 짐승(isBeast)에게서도 가끔 / 식물 기름: 씨앗·열매에서 짜냄 / 상인도 팖(OilFlask)
  */
 package com.shatteredpixel.shatteredpixeldungeon.items;
 
@@ -11,9 +11,15 @@ import com.shatteredpixel.shatteredpixeldungeon.QuickSlot;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroSubClass;
-import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Elemental;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Bat;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Crab;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.DragonNestMobs;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
-import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Slime;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Piranha;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Rat;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Snake;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Spinner;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.quest.vault.VaultRat;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Splash;
 import com.shatteredpixel.shatteredpixeldungeon.items.food.Berry;
 import com.shatteredpixel.shatteredpixeldungeon.items.food.Blandfruit;
@@ -41,7 +47,7 @@ public class OilKit extends Item {
 
 	public static final String AC_COAT = "COAT", AC_PRESS = "PRESS";
 	public static final int MAX = 12, WELCOME = 3;
-	public static final float KILL_CHANCE = 0.25f, SEED_LUCK = 2f;
+	public static final float KILL_CHANCE = 0.25f, MEAT_CHANCE = 0.2f, SEED_LUCK = 2f;
 
 	public int animal = 0, plant = 0;
 	//창에서 마지막으로 고른 것
@@ -170,19 +176,27 @@ public class OilKit extends Item {
 		hero.spend( 1f );
 	}
 
-	//쓰러뜨린 짐승에게서 기름을 거둠 (뼈·쇠·돌·정령·점액에는 기름이 없음)
+	//쓰러뜨린 짐승에게서 기름을 거두고, 고기도 더 잘 나옴 (원래 떨어뜨리는 것과 따로)
 	public static void onKill( Mob mob ){
-		if (!isCutthroat( Dungeon.hero ) || !fatty( mob ) || Random.Float() >= KILL_CHANCE) return;
+		if (!isCutthroat( Dungeon.hero ) || !isBeast( mob )) return;
+		//고기는 다른 전리품처럼 자기보다 훨씬 약한 적에게서는 나오지 않음
+		if (Dungeon.hero.lvl <= mob.maxLvl + 2 && Random.Float() < MEAT_CHANCE){
+			Dungeon.level.drop( new MysteryMeat(), mob.pos ).sprite.drop();
+		}
 		OilKit kit = Dungeon.hero.belongings.getItem( OilKit.class );
-		if (kit == null || kit.animal >= MAX) return;
+		if (kit == null || kit.animal >= MAX || Random.Float() >= KILL_CHANCE) return;
 		kit.animal++;
 		updateQuickslot();
 		if (Dungeon.hero.sprite != null) Dungeon.hero.sprite.showStatus( 0xF0E0B0, Messages.get( OilKit.class, "gained" ) );
 	}
 
-	private static boolean fatty( Mob mob ){
-		return !Char.hasProp( mob, Char.Property.INORGANIC ) && !Char.hasProp( mob, Char.Property.UNDEAD )
-				&& !Char.hasProp( mob, Char.Property.IMMOVABLE ) && !(mob instanceof Elemental) && !(mob instanceof Slime);
+	//짐승: 쥐·뱀·게·박쥐·거미·피라냐와 그 변종, 고룡의 둥지의 와이번과 새끼 비룡
+	//(도둑·간수·놀·구울·수도승 같은 인간형, 악마, 언데드, 기계, 정령, 점액은 아님)
+	public static boolean isBeast( Mob mob ){
+		if (mob instanceof VaultRat) return false;
+		return mob instanceof Rat || mob instanceof Snake || mob instanceof Crab || mob instanceof Bat
+				|| mob instanceof Spinner || mob instanceof Piranha
+				|| mob instanceof DragonNestMobs.Wyvern || mob instanceof DragonNestMobs.Whelp;
 	}
 
 	// ── 바르기 (WndOilKit) ──
