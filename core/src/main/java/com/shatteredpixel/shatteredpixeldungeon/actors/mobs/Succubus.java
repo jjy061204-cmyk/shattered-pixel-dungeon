@@ -21,6 +21,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.actors.mobs;
 
+import com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
@@ -77,8 +78,15 @@ public class Succubus extends Mob {
 	@Override
 	public int attackProc( Char enemy, int damage ) {
 		damage = super.attackProc( enemy, damage );
+		boolean mild = InvertedDungeon.mild( this );   //모드: 뒤집힌 던전 초반 — 매혹은 드물고 짧게, 흡혈은 준 피해만큼 (보호막 없음)
 		
-		if (enemy.buff(Charm.class) != null ){
+		if (enemy.buff(Charm.class) != null && mild){
+			int heal = Math.min( HT - HP, damage );
+			if (heal > 0){
+				HP += heal;
+				sprite.showStatusWithIcon(CharSprite.POSITIVE, Integer.toString(heal), FloatingText.HEALING);
+			}
+		} else if (enemy.buff(Charm.class) != null ){
 			//모드: 뒤집힌 던전에서는 체력에 맞춰 적게
 			int base = com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.on() ? Math.max( 1, Math.round( 5 * AscensionChallenge.statModifier( this ) ) ) : 5;
 			int shield = (HP - HT) + (base + damage);
@@ -97,8 +105,8 @@ public class Succubus extends Mob {
 			if (Dungeon.level.heroFOV[pos]) {
 				Sample.INSTANCE.play( Assets.Sounds.CHARMS );
 			}
-		} else if (Random.Int( 3 ) == 0) {
-			Charm c = Buff.affect( enemy, Charm.class, Charm.DURATION/2f );
+		} else if (Random.Int( mild ? 6 : 3 ) == 0) {
+			Charm c = Buff.affect( enemy, Charm.class, mild ? 2f : Charm.DURATION/2f );
 			c.object = id();
 			c.ignoreNextHit = true; //so that the -5 duration from succubus hit is ignored
 			if (Dungeon.level.heroFOV[enemy.pos]) {
@@ -115,7 +123,9 @@ public class Succubus extends Mob {
 		if (fieldOfView[target] && Dungeon.level.distance( pos, target ) > 2 && blinkCooldown <= 0 && !rooted) {
 			
 			if (blink( target )) {
-				spend(-1 / speed());
+				//모드: 뒤집힌 던전 초반 — 순간이동한 턴에는 이어서 때리지 못하고, 다시 쓰기까지 오래 걸림
+				if (InvertedDungeon.mild( this )) blinkCooldown = Random.IntRange( 9, 12 );
+				else spend(-1 / speed());
 				return true;
 			} else {
 				return false;

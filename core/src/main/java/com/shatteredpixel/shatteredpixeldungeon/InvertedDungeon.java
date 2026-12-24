@@ -4,7 +4,8 @@
  *  - Dungeon.depth 는 그대로 '진행도' 1→25 로 씀 (아이템 수급·상자·함정 피해·화상 등 성장 곡선이 원작 그대로)
  *  - 화면에 보이는 층은 floor() = 26 - 진행도
  *  - 지형·몹·퀘스트는 eq() = 그 지역에서 같은 차례인 원작 층
- *      진행도  1~5  → 지옥 21·22·23·24·24층  (25~21층, 요그제바 없음)
+ *      진행도  1    → 텅 빈 25층 보스방 (InvertedStartLevel: 내려가는 계단은 막혀 있고 몹·물건 없음)
+ *      진행도  2~5  → 지옥 21~24층            (24~21층, 층마다 악마 소환수 하나)
  *      진행도  6    → 20층 드워프 왕,   7~10 → 도시 16~19   (19~16층)
  *      진행도 11    → 15층 광산 보스,  12~15 → 광산 11~14   (14~11층)
  *      진행도 16    → 10층 텐구,       17~20 → 감옥 6~9     ( 9~ 6층)
@@ -80,7 +81,7 @@ public class InvertedDungeon {
 	}
 
 	private static final int[] EQ = { 0,
-			21, 22, 23, 24, 24,
+			25, 21, 22, 23, 24,
 			20, 16, 17, 18, 19,
 			15, 11, 12, 13, 14,
 			10, 6, 7, 8, 9,
@@ -88,6 +89,16 @@ public class InvertedDungeon {
 
 	public static int eq( int depth, int challenges ){
 		return on( challenges ) && depth >= 1 && depth <= FLOORS ? EQ[depth] : depth;
+	}
+
+	//시작 층: 요그제바가 떠난 텅 빈 보스방
+	public static boolean emptyStart(){
+		return on() && Dungeon.branch == 0 && Dungeon.depth == 1;
+	}
+
+	//처음 싸우는 층 (24층). 비어 있는 시작 층 몫의 몹·물건을 여기에 얹음
+	public static boolean firstFight(){
+		return on() && Dungeon.branch == 0 && Dungeon.depth == 2;
 	}
 
 	public static boolean bossLevel( int depth ){
@@ -148,6 +159,16 @@ public class InvertedDungeon {
 			{ Succubus.class, 21f }, { Eye.class, 22f }, { RipperDemon.class, 22f }, { DemonSpawner.class, 22f }, { Scorpio.class, 23f },
 	};
 
+	//지옥 네 층(진행도 2~5)의 몹: 첫 층이 비어 경험치·장비가 한 층 늦으므로 원작 1~4층 끝에 맞춰 한 걸음 약하게
+	private static float point( int p ){
+		return Dungeon.branch == 0 && p >= 2 && p <= 5 ? 1 + (p - 2) * 1.25f : p;
+	}
+
+	//초반(화면 24~16층)의 지옥·드워프 몹. 능력치만이 아니라 특수 능력도 그 구간에 맞게 약함 (각 몹 코드에서 물어봄)
+	public static boolean mild( Char ch ){
+		return on() && Dungeon.branch == 0 && Dungeon.depth <= 10 && nativeDepth( ch ) >= 16 && factor( ch, DMG ) > 0;
+	}
+
 	private static float nativeDepth( Char ch ){
 		for (Object[] row : NATIVE){
 			if (((Class<?>) row[0]).isInstance( ch )) return (Float) row[1];
@@ -205,7 +226,7 @@ public class InvertedDungeon {
 			}
 			return -1;
 		}
-		float r = curve( stat, p ) / curve( stat, n );
+		float r = curve( stat, point( p ) ) / curve( stat, n );
 		if (p == 6 && Dungeon.branch == 0){
 			//드워프 왕이 부르는 하수인은 더 약하게 (첫 보스라 여럿을 한꺼번에 상대하기 어려움)
 			if (stat == HP) r *= 0.6f;

@@ -381,7 +381,7 @@ public abstract class SummonSprite extends MobSprite {
 	public static class EarthLord extends Epic { public EarthLord(){ super( "sprites/summons/earth_lord.png", 74, 63, 49, 59, 0.5f ); } }
 	public static class FlowerFairy extends SummonSprite { public FlowerFairy(){ super( "sprites/summons/flower_fairy.png", 17, 18 ); } }
 	public static class FairyPrincess extends SummonSprite { public FairyPrincess(){ super( "sprites/summons/fairy_princess.png", 22, 19 ); } }
-	public static class FairyQueen extends Epic { public FairyQueen(){ super( "sprites/summons/fairy_queen.png", 61, 41, 39, 37, 0.75f ); } }
+	public static class FairyQueen extends Epic { public FairyQueen(){ super( "sprites/summons/fairy_queen.png", 124, 69, 59, 62, 0.45f ); } }
 	public static class ThunderRabbit extends SummonSprite { public ThunderRabbit(){ super( "sprites/summons/thunder_rabbit.png", 19, 17 ); } }
 	public static class WarRabbit extends SummonSprite { public WarRabbit(){ super( "sprites/summons/war_rabbit.png", 20, 20 ); } }
 	public static class MoonRabbit extends Epic { public MoonRabbit(){ super( "sprites/summons/moon_rabbit.png", 52, 43, 40, 39, 0.75f ); } }

@@ -21,6 +21,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.actors.mobs;
 
+import com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
@@ -28,6 +29,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Ooze;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.items.potions.PotionOfExperience;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.AcidicSprite;
+import com.watabou.utils.Random;
 
 public class Acidic extends Scorpio {
 
@@ -41,13 +43,15 @@ public class Acidic extends Scorpio {
 	}
 	@Override
 	public int attackProc(Char enemy, int damage) {
-		Buff.affect(enemy, Ooze.class).set( Ooze.DURATION );
+		//모드: 뒤집힌 던전 초반 — 산은 절반 확률로 짧게, 때린 쪽에는 튀지 않음
+		if (!InvertedDungeon.mild( this ))  Buff.affect(enemy, Ooze.class).set( Ooze.DURATION );
+		else if (Random.Int( 2 ) == 0)      Buff.affect(enemy, Ooze.class).set( Ooze.DURATION/4f );
 		return super.attackProc(enemy, damage);
 	}
 
 	@Override
 	public int defenseProc( Char enemy, int damage ) {
-		if (Dungeon.level.adjacent(pos, enemy.pos)){
+		if (Dungeon.level.adjacent(pos, enemy.pos) && !InvertedDungeon.mild( this )){
 			Buff.affect(enemy, Ooze.class).set( Ooze.DURATION );
 		}
 		return super.defenseProc( enemy, damage );

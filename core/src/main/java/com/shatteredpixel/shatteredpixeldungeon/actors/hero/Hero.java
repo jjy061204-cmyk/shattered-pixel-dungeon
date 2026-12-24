@@ -1620,6 +1620,11 @@ public class Hero extends Char {
 			return true;
 
 		} else {
+			//모드: 뒤집힌 던전 시작 방의 막힌 계단
+			if (Dungeon.level instanceof com.shatteredpixel.shatteredpixeldungeon.levels.InvertedStartLevel
+					&& ((com.shatteredpixel.shatteredpixeldungeon.levels.InvertedStartLevel) Dungeon.level).atSealedStairs( pos, stairs )){
+				com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.handleTransition( this, transition );
+			}
 			ready();
 			return false;
 		}

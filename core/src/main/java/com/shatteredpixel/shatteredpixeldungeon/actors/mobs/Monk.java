@@ -21,6 +21,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.actors.mobs;
 
+import com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
@@ -63,7 +64,7 @@ public class Monk extends Mob {
 	
 	@Override
 	public float attackDelay() {
-		return super.attackDelay()*0.5f;
+		return super.attackDelay()*(InvertedDungeon.mild( this ) ? 0.75f : 0.5f);   //모드: 뒤집힌 던전 초반
 	}
 	
 	@Override
@@ -121,7 +122,7 @@ public class Monk extends Mob {
 			if (sprite != null && sprite.visible) {
 				Sample.INSTANCE.play(Assets.Sounds.HIT_PARRY, 1, Random.Float(0.96f, 1.05f));
 			}
-			focusCooldown = Random.NormalFloat( 6, 7 );
+			focusCooldown = InvertedDungeon.mild( this ) ? Random.NormalFloat( 14, 16 ) : Random.NormalFloat( 6, 7 );   //모드: 뒤집힌 던전 초반
 			return Messages.get(this, "parried");
 		}
 	}

@@ -21,6 +21,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.actors.mobs;
 
+import com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
@@ -154,6 +155,9 @@ public class Ghoul extends Mob {
 		//모드: 테이머 동료·소환수가 쓰러뜨린 구울은 다시 일어나지 않음 (드워프 왕 2페이즈가 끝나지 않던 것)
 		boolean byPartner = (cause instanceof Char && ((Char) cause).buff( TamerPartner.Bond.class ) != null)
 				|| cause instanceof com.shatteredpixel.shatteredpixeldungeon.actors.mobs.summons.SummonMob.SummonBolt;
+		//모드: 뒤집힌 던전 초반 — 한 번만, 열 턴 뒤에 다시 일어남
+		boolean mild = InvertedDungeon.mild( this );
+		if (mild && timesDowned >= 1) byPartner = true;
 		if (!byPartner && cause != Chasm.class && cause != GhoulLifeLink.class && !Dungeon.level.pit[pos]){
 			Ghoul nearby = GhoulLifeLink.searchForHost(this);
 			if (nearby != null){
@@ -161,7 +165,7 @@ public class Ghoul extends Mob {
 				timesDowned++;
 				Actor.remove(this);
 				Dungeon.level.mobs.remove( this );
-				Buff.append(nearby, GhoulLifeLink.class).set(timesDowned*5, this);
+				Buff.append(nearby, GhoulLifeLink.class).set(mild ? 10 : timesDowned*5, this);
 				((GhoulSprite)sprite).crumple();
 				return;
 			}

@@ -221,9 +221,11 @@ public abstract class Level implements Bundlable {
 		Random.pushGenerator( Dungeon.seedCurDepth() );
 
 		//TODO maybe just make this part of RegularLevel?
-		if (!Dungeon.bossLevel() && Dungeon.branch == 0) {
+		if (!Dungeon.bossLevel() && Dungeon.branch == 0 && !com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.emptyStart()) {
 
 			addItemToSpawn(Generator.random(Generator.Category.FOOD));
+			//모드: 뒤집힌 던전의 빈 시작 층 몫
+			if (com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.firstFight()) addItemToSpawn(Generator.random(Generator.Category.FOOD));
 
 			if (Dungeon.posNeeded()) {
 				Dungeon.LimitedDrops.STRENGTH_POTIONS.count++;

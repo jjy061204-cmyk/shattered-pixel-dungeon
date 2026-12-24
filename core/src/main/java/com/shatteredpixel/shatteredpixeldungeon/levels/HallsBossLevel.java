@@ -344,7 +344,7 @@ public class HallsBossLevel extends Level {
 	@Override
 	public boolean activateTransition(Hero hero, LevelTransition transition) {
 		//모드: 아뮬렛 없이는 26층 이차원으로 내려갈 수 없음
-		if (transition.type == LevelTransition.Type.REGULAR_EXIT && !DimensionChapter.canEnterDimension()){
+		if (transition.type == LevelTransition.Type.REGULAR_EXIT && !com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.on() && !DimensionChapter.canEnterDimension()){
 			return false;
 		}
 		//모드: 역행 시련은 30층 분체를 쓰러뜨린 뒤 25층에서 올라갈 때 시작 (그 전에는 그냥 올라감)

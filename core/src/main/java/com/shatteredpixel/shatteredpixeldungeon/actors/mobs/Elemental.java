@@ -21,6 +21,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.actors.mobs;
 
+import com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Badges;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
@@ -114,6 +115,11 @@ public abstract class Elemental extends Mob {
 	}
 	
 	protected int rangedCooldown = Random.NormalIntRange( 3, 5 );
+
+	//모드: 뒤집힌 던전 초반 — 원거리 주문은 두 배 뜸하게
+	protected int nextRanged(){
+		return InvertedDungeon.mild( this ) ? Random.NormalIntRange( 7, 10 ) : Random.NormalIntRange( 3, 5 );
+	}
 	
 	@Override
 	protected boolean act() {
@@ -194,7 +200,7 @@ public abstract class Elemental extends Mob {
 			enemy.sprite.showStatus( CharSprite.NEUTRAL,  enemy.defenseVerb() );
 		}
 
-		rangedCooldown = Random.NormalIntRange( 3, 5 );
+		rangedCooldown = nextRanged();
 	}
 	
 	public void onZapComplete() {
@@ -255,8 +261,10 @@ public abstract class Elemental extends Mob {
 		
 		@Override
 		protected void meleeProc( Char enemy, int damage ) {
-			if (Random.Int( 2 ) == 0 && !Dungeon.level.water[enemy.pos]) {
-				Buff.affect( enemy, Burning.class ).reignite( enemy );
+			boolean mild = InvertedDungeon.mild( this );   //모드: 뒤집힌 던전 초반 — 불은 드물고 짧게
+			if (Random.Int( mild ? 4 : 2 ) == 0 && !Dungeon.level.water[enemy.pos]) {
+				if (mild) Buff.affect( enemy, Burning.class ).reignite( enemy, 3f );
+				else Buff.affect( enemy, Burning.class ).reignite( enemy );
 				if (enemy.sprite.visible) Splash.at( enemy.sprite.center(), sprite.blood(), 5);
 			}
 		}
@@ -264,7 +272,7 @@ public abstract class Elemental extends Mob {
 		@Override
 		protected void rangedProc( Char enemy ) {
 			if (!Dungeon.level.water[enemy.pos]) {
-				Buff.affect( enemy, Burning.class ).reignite( enemy, 4f );
+				Buff.affect( enemy, Burning.class ).reignite( enemy, InvertedDungeon.mild( this ) ? 2f : 4f );
 			}
 			if (enemy.sprite.visible) Splash.at( enemy.sprite.center(), sprite.blood(), 5);
 		}
@@ -507,7 +515,13 @@ public abstract class Elemental extends Mob {
 		
 		@Override
 		protected void meleeProc( Char enemy, int damage ) {
-			if (Random.Int( 3 ) == 0 || Dungeon.level.water[enemy.pos]) {
+			if (InvertedDungeon.mild( this )){
+				//모드: 뒤집힌 던전 초반 — 얼어붙지 않고 잠깐 둔해지기만 함
+				if (Random.Int( 5 ) == 0){
+					Buff.prolong( enemy, Chill.class, 2f );
+					if (enemy.sprite.visible) Splash.at( enemy.sprite.center(), sprite.blood(), 5);
+				}
+			} else if (Random.Int( 3 ) == 0 || Dungeon.level.water[enemy.pos]) {
 				Freezing.freeze( enemy.pos );
 				if (enemy.sprite.visible) Splash.at( enemy.sprite.center(), sprite.blood(), 5);
 			}
@@ -515,7 +529,8 @@ public abstract class Elemental extends Mob {
 		
 		@Override
 		protected void rangedProc( Char enemy ) {
-			Freezing.freeze( enemy.pos );
+			if (InvertedDungeon.mild( this )) Buff.prolong( enemy, Chill.class, 3f );
+			else Freezing.freeze( enemy.pos );
 			if (enemy.sprite.visible) Splash.at( enemy.sprite.center(), sprite.blood(), 5);
 		}
 	}
@@ -542,7 +557,7 @@ public abstract class Elemental extends Mob {
 			}
 			
 			for (Char ch : affected) {
-				ch.damage( Math.round( damage * 0.4f ), new Shocking() );
+				ch.damage( Math.round( damage * (InvertedDungeon.mild( this ) ? 0.25f : 0.4f) ), new Shocking() );
 				if (ch == Dungeon.hero && !ch.isAlive()){
 					Badges.validateDeathFromEnemyMagic();
 					Dungeon.fail(this);
@@ -563,7 +578,7 @@ public abstract class Elemental extends Mob {
 		
 		@Override
 		protected void rangedProc( Char enemy ) {
-			Buff.affect( enemy, Blindness.class, Blindness.DURATION/2f );
+			Buff.affect( enemy, Blindness.class, InvertedDungeon.mild( this ) ? 2f : Blindness.DURATION/2f );
 			if (enemy == Dungeon.hero) {
 				GameScene.flash(0x80FFFFFF);
 			}
@@ -582,6 +597,11 @@ public abstract class Elemental extends Mob {
 		@Override
 		protected void meleeProc( Char enemy, int damage ) {
 			Ballistica aim = new Ballistica(pos, enemy.pos, Ballistica.STOP_TARGET);
+			//모드: 뒤집힌 던전 초반 — 세 번에 한 번, 흔한 저주 효과만
+			if (InvertedDungeon.mild( this )){
+				if (Random.Int( 3 ) == 0) CursedWand.randomValidCommonEffect(null, this, aim, false).effect(null, this, aim, false);
+				return;
+			}
 			//TODO shortcutting the fx seems fine for now but may cause problems with new cursed effects
 			//of course, not shortcutting it means actor ordering issues =S
 			CursedWand.randomValidEffect(null, this, aim, false).effect(null, this, aim, false);
@@ -596,7 +616,7 @@ public abstract class Elemental extends Mob {
 			//skips accuracy check, always hits
 			rangedProc( enemy );
 
-			rangedCooldown = Random.NormalIntRange( 3, 5 );
+			rangedCooldown = nextRanged();
 		}
 
 		@Override
@@ -607,6 +627,19 @@ public abstract class Elemental extends Mob {
 
 		@Override
 		protected void rangedProc( Char enemy ) {
+			//모드: 뒤집힌 던전 초반 — 흔한 저주 효과만
+			if (InvertedDungeon.mild( this )){
+				final Ballistica aim = new Ballistica(pos, enemy.pos, Ballistica.STOP_TARGET);
+				final CursedWand.CursedEffect effect = CursedWand.randomValidCommonEffect(null, this, aim, false);
+				effect.FX(null, this, aim, new Callback() {
+					@Override
+					public void call() {
+						effect.effect(null, ChaosElemental.this, aim, false);
+						next();
+					}
+				});
+				return;
+			}
 			CursedWand.cursedZap(null, this, new Ballistica(pos, enemy.pos, Ballistica.STOP_TARGET), new Callback() {
 				@Override
 				public void call() {
