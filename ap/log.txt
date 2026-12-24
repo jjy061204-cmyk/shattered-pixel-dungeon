@@ -1,0 +1,29 @@
+Note: /home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/SPD-classes/src/main/java/com/watabou/noosa/TextInput.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+Note: /home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/desktop/src/main/java/com/shatteredpixel/shatteredpixeldungeon/AutoPlay.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+[Controllers] added manager for application, 1 managers active
+[GAME] @@ 던전의 25층으로 올라왔다.
+[GAME] @@ 던전의 23층으로 돌아왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 초보 탐험가 (6레벨 도달)
+AP START p03_robe 화면층=23 level=HallsLevel feel=NONE view=8/8 lvl=6 HT=45 +1
+AP ROBE sprites/summoner_robe_hd.png 배율 0.375 몸 12.0x17.625 방어구 com.shatteredpixel.shatteredpixeldungeon.items.armor.MailArmor@4a003cbe
+AP ROSE quest=true actions=[DROP, THROW, UNEQUIP, SUMMON, OUTFIT]
+[GAME] -- 슬픈 유령: "안녕하신가, 소환사(이)여." 
+[GAME] 당신은 현재 층의 구조를 알게 되었다.
+[GAME] ** 당신에게 불이 붙었다!
+AP DONE
