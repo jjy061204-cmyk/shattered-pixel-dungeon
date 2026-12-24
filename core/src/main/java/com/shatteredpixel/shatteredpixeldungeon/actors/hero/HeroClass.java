@@ -575,7 +575,7 @@ public enum HeroClass {
 			case MAGIC_KNIGHT:
 				return Assets.Splashes.MAGIC_KNIGHT;
 			case TAMER:
-				//어나더 소환사: 주황 톤을 남색·짙은 푸른색으로 다시 칠한 그림
+				//어나더 소환사: 이차원의 서고에 선 검은 후드 로브 (tools/art-src/splash3/library.py)
 				return com.shatteredpixel.shatteredpixeldungeon.AnotherMode.drawAnother( this )
 						? Assets.Splashes.TAMER_SUMMONER : Assets.Splashes.TAMER;
 			case GAMBLER:

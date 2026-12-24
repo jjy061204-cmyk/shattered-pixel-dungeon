@@ -322,7 +322,7 @@ public class Assets {
 		public static final String TAMER = "splashes/tamer.png";
 		public static final String GAMBLER = "splashes/gambler.png";
 		public static final String GAMBLER_MASTER = "splashes/gambler_master.png";
-		public static final String TAMER_SUMMONER = "splashes/tamer_summoner.png";
+		public static final String TAMER_SUMMONER = "splashes/summoner_robe.png";
 
 		public static final String SEWERS   = "splashes/sewers.jpg";
 		public static final String PRISON   = "splashes/prison.jpg";
