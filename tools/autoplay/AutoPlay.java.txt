@@ -75,6 +75,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		list.add( new Sc( "p03_arms", 3, null, false, "arms" ) );
 		list.add( new Sc( "p03_synth", 3, null, false, "synth" ) );
 		list.add( new Sc( "p03_relic", 3, null, false, "relic" ) );
+		list.add( new Sc( "p03_wands", 3, null, false, "wands" ) );
 		for (int p : new int[]{ 2, 3, 4, 5, 7, 8, 9, 10 }) list.add( new Sc( "p" + (p < 10 ? "0" : "") + p + "_early", p, null, false, "early" ) );
 		list.add( new Sc( "p25_ending", 25, null, false, "end" ) );
 		if (a.length > 0 && !a[0].isEmpty()) for (Iterator<Sc> it = list.iterator(); it.hasNext();) if (!it.next().name.matches( a[0] )) it.remove();
@@ -171,7 +172,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 			if (System.currentTimeMillis() > surfaceAt){ shot( "surface", 1 ); finishAll(); }
 			return;
 		}
-		if (Game.scene() instanceof AlchemyScene && idx >= 0 && list.get( idx ).kind.matches( "synth|relic" )){ if (System.currentTimeMillis() < waitUntil) return; lastReal = System.currentTimeMillis(); potStep(); return; }
+		if (Game.scene() instanceof AlchemyScene && idx >= 0 && list.get( idx ).kind.matches( "synth|relic|wands" )){ if (System.currentTimeMillis() < waitUntil) return; lastReal = System.currentTimeMillis(); potStep(); return; }
 		if (!(Game.scene() instanceof GameScene)) return;
 		if (live > 0){ Game.timeScale = slow; if (System.currentTimeMillis() >= live){ live = System.currentTimeMillis() + 90; shot( liveTag, liveMax ); } }
 		Hero h = Dungeon.hero;
@@ -943,6 +944,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 	boolean labs; MagesStaff stf;
 	HashSet<Class> madeSeen = new HashSet<>();
 	void potStep() throws Exception {
+		if (list.get( idx ).kind.equals( "wands" )){ tier4Step(); return; }
 		if (labs){ String r = ""; Dungeon.challenges = 0; for (int n = 0; n < 8; n++) for (int d = 26; d <= 29; d++){ if (d == 26) Dungeon.LimitedDrops.LAB_ROOM.count = 5; Dungeon.depth = d; Level l = Dungeon.newLevel(); int pots = 0; for (int t : l.map) if (t == Terrain.ALCHEMY) pots++; r += (d == 26 ? " |" : "") + " " + d + "층:" + pots; } log( "REL 연금술 솥" + r ); finishAll(); return; }
 		waitUntil = System.currentTimeMillis() + 900; yp++; int k = 0; Hero h = Dungeon.hero; Object[] comb = (Object[]) pf( "combines" );
 		if (yp == ++k){ waitUntil += 900; return; }
@@ -1031,6 +1033,37 @@ public class AutoPlay extends ShatteredPixelDungeon {
 			h.pos = at( 0, 0 ); arena( h ); crowd( h, 3000 ); stf = new MagesStaff( (Wand) mk( WandOfLightAndDark.class, 3 ) ); stf.identify(); stf.collect(); stf.execute( h, "ZAP" ); GameScene.handleCell( am[0].pos ); waitUntil += 1200; return; }
 		if (rs == ++k){ log( "REL 지팡이 빛 " + stf.status() + " " + astate( h ) ); stf.execute( h, "ZAP" ); GameScene.handleCell( am[0].pos ); waitUntil += 1200; return; }
 		if (rs == ++k){ log( "REL 지팡이 어둠 " + stf.status() + " " + astate( h ) + " 다음=" + stf.info().contains( "다음 광선은 _빛_" ) ); labs = true; Game.switchScene( AlchemyScene.class ); }
+	}
+	//새 막대의 겉모습·이름 빛깔, 나락의 폭발(적 한가운데·빈 칸·끝내는 타락), 안내서의 '4티어 장비' 한 줄과 솥 채우기
+	int wns = 0, wnj = 0;
+	void pack( Hero h, int hp, boolean mid ){ int[][] c = { { 1, 0 }, { 0, -1 }, { 1, -1 }, { 2, 0 }, { 0, 1 }, { 2, 1 }, { 1, 3 } }; am = null; foes( h, 1, false, 1 ); am[0].destroy(); am[0].sprite.killAndErase(); am = new Mob[mid ? 7 : 6]; int n = 0; for (int i = mid ? 0 : 1; i < 7; i++){ Mob m = new Rat(); m.pos = at( c[i][0], c[i][1] ); m.HT = 3000; m.HP = hp; m.state = m.PASSIVE; m.defenseSkill = 0; GameScene.add( m ); am[n++] = m; } }
+	void wandsStep( Hero h ) throws Exception {
+		waitUntil = System.currentTimeMillis() + 900; wns++; int k = 0;
+		if (wns == ++k){ Gdx.graphics.setWindowedMode( 675, 1500 ); waitUntil += 4000; return; }
+		if (wns == ++k){ h.lvl = 20; h.updateHT( true ); arena( h ); return; }
+		if (wns == ++k){ h.pos = at( 0, 0 ); for (Mob m : Dungeon.level.mobs.toArray( new Mob[0] )){ m.destroy(); m.sprite.killAndErase(); } pack( h, wnj == 2 ? 8 : 3000, wnj != 1 ); rw = (Wand) mk( wnj < 3 ? WandOfAbyss.class : wnj < 5 ? WandOfLightAndDark.class : WandOfPrism.class, 4 ); if (wnj == 4) rw = (Wand) h.belongings.getItem( WandOfLightAndDark.class ); else rw.collect(); a0 = astate( h ); film( "blast" + wnj, 9 ); rw.execute( h, "ZAP" ); GameScene.handleCell( at( 1, 0 ) ); waitUntil += 1800; return; }
+		if (wns == ++k){ live = 0; log( "WND 쏨 " + wnj + " " + rw.name() + ": " + a0 + "  →  " + astate( h ) + " 충전 " + rw.status() ); if (wnj != 3) rw.detachAll( h.belongings.backpack ); int al = 0; for (Mob m : am) if (m.alignment == Char.Alignment.ALLY) al++; log( "WND 편이 된 적 " + al ); if (++wnj < 5) wns -= 2; return; }
+		if (wns == ++k){ for (Class c : new Class[]{ WandOfLivingEarth.class, WandOfPrismaticLight.class, WandOfDisintegration.class, WandOfCorruption.class, WandOfPrism.class, WandOfDestruction.class, WandOfLightAndDark.class, WandOfEarthCore.class, WandOfWorldTree.class, WandOfAbyss.class }) mk( c, 0 ).collect(); WandOfLightAndDark d = new WandOfLightAndDark(); d.identify(); Field f = WandOfLightAndDark.class.getDeclaredField( "dark" ); f.setAccessible( true ); f.set( d, true ); Bundle b = new Bundle(); b.put( "w", d ); ((Item) again( b ).get( "w" )).collect(); stf = new MagesStaff( (Wand) mk( WandOfEarthCore.class, 3 ) ); stf.identify(); stf.collect(); GameScene.show( new com.shatteredpixel.shatteredpixeldungeon.windows.WndBag( h.belongings.backpack ) ); return; }
+		Item[] show = { h.belongings.getItem( WandOfLivingEarth.class ), h.belongings.getItem( WandOfEarthCore.class ), stf, h.belongings.getItem( WandOfPrism.class ), h.belongings.getItem( WandOfAbyss.class ), h.belongings.getItem( WandOfAbyss.class ) };
+		if (wns == ++k){ if (wnj < 100){ shot( "bag", 1 ); wnj = 100; } else { shot( "info", 9 ); coinFits( "정보 " + show[wnj-101].name() ); } closeAll(); if (wnj == 105) Messages.setup( Languages.ENGLISH ); if (wnj < 106){ GameScene.show( new com.shatteredpixel.shatteredpixeldungeon.windows.WndUseItem( null, show[wnj-100] ) ); wnj++; wns--; } else Messages.setup( Languages.KOREAN ); return; }
+		if (wns == ++k){ //도감에서 눌렀을 때
+			com.shatteredpixel.shatteredpixeldungeon.journal.Catalog.setSeen( WandOfEarthCore.class ); com.shatteredpixel.shatteredpixeldungeon.ui.ScrollingGridPane g = new com.shatteredpixel.shatteredpixeldungeon.ui.ScrollingGridPane(); Method am2 = null; Class cat = com.shatteredpixel.shatteredpixeldungeon.windows.WndJournal.class; for (Method q : cat.getDeclaredMethods()) if (q.getName().equals( "addGridItems" )) am2 = q; am2.setAccessible( true ); ArrayList<Class<?>> one = new ArrayList<>(); one.add( WandOfEarthCore.class ); am2.invoke( null, g, one ); com.shatteredpixel.shatteredpixeldungeon.ui.ScrollingGridPane.GridItem it = (com.shatteredpixel.shatteredpixeldungeon.ui.ScrollingGridPane.GridItem) ((ArrayList) cf( g, "items" )).get( 0 ); it.setRect( 0, 0, 17, 17 ); it.onClick( 5, 5 ); return; }
+		if (wns == ++k){ shot( "catalog", 1 ); closeAll(); for (Item i : h.belongings.backpack.items.toArray( new Item[0] )) if (!(i instanceof com.shatteredpixel.shatteredpixeldungeon.items.bags.Bag)) i.detachAll( h.belongings.backpack ); h.belongings.weapon = (Longsword) mk( Longsword.class, 1 ); Flail cu = new Flail(); cu.cursed = cu.cursedKnown = true; cu.collect(); new Katana().collect(); new Greatsword().identify().collect(); new AbyssRoot().collect(); Dungeon.gold = 5000; Dungeon.energy = 45; Game.switchScene( AlchemyScene.class ); return; }
+	}
+	String slots() throws Exception { String r = ""; for (Object o : (Object[]) pf( "inputs" )){ Item i = (Item) cf( o, "item" ); if (i != null) r += " [" + i.title() + (i.isEquipped( Dungeon.hero ) ? " 장착!" : "") + "]"; } return r + " 단추 " + ((com.watabou.noosa.Gizmo) ((Object[]) pf( "combines" ))[0]).active; }
+	void tier4Step() throws Exception {
+		waitUntil = System.currentTimeMillis() + 900; yp++; int k = 0; Hero h = Dungeon.hero; com.shatteredpixel.shatteredpixeldungeon.windows.WndJournal.AlchemyTab.currentPageIdx = 9;
+		ArrayList<Item> t4 = null; int rows = 0; for (ArrayList<Item> e : Synthesis.examples()) if (e != null){ rows++; if (e.get( 0 ) instanceof Synthesis.AnyTier4) t4 = e; }
+		if (yp == ++k){ waitUntil += 900; return; }
+		if (yp == ++k){ pot().populate( t4, h.belongings ); log( "T4 안내서 " + rows + "줄, 넣을 만한 것이 없을 때 솥:" + slots() ); pot().clearSlots(); guide(); return; }
+		if (yp == ++k){ shot( "guide", 1 ); coinFits( "합성 안내" ); Field lf = com.shatteredpixel.shatteredpixeldungeon.windows.WndJournal.AlchemyTab.class.getDeclaredField( "list" ); lf.setAccessible( true ); ((com.shatteredpixel.shatteredpixeldungeon.ui.ScrollPane) lf.get( tab )).scrollTo( 0, 1000 ); return; }
+		if (yp == ++k){ shot( "guide", 9 ); closeAll(); mk( CrescentBlade.class, 2 ).collect(); guide(); Field lf = com.shatteredpixel.shatteredpixeldungeon.windows.WndJournal.AlchemyTab.class.getDeclaredField( "list" ); lf.setAccessible( true ); ((com.shatteredpixel.shatteredpixeldungeon.ui.ScrollPane) lf.get( tab )).scrollTo( 0, 1000 ); return; }
+		if (yp == ++k){ shot( "guide", 9 ); closeAll(); Game.scene().addToFront( new com.shatteredpixel.shatteredpixeldungeon.windows.WndInfoItem( t4.get( 0 ) ) ); return; }
+		if (yp == ++k){ shot( "tier", 9 ); coinFits( "4티어 장비" ); closeAll(); Game.scene().addToFront( new com.shatteredpixel.shatteredpixeldungeon.windows.WndInfoItem( new Synthesis().sampleOutput( t4 ) ) ); return; }
+		if (yp == ++k){ shot( "tier", 9 ); coinFits( "침식된 장비" ); closeAll(); Messages.setup( Languages.ENGLISH ); Game.scene().addToFront( new com.shatteredpixel.shatteredpixeldungeon.windows.WndInfoItem( new Synthesis().sampleOutput( t4 ) ) ); return; }
+		if (yp == ++k){ shot( "tier", 9 ); log( "T4 영어 " + t4.get( 0 ).name() + ": " + t4.get( 0 ).info() ); closeAll(); Messages.setup( Languages.KOREAN ); pot().populate( t4, h.belongings ); return; }
+		if (yp == ++k){ shot( "pot", 9 ); log( "T4 언월도가 있을 때 솥:" + slots() ); call( pot(), AlchemyScene.class, "combine", new Class[]{ int.class }, 0 ); return; }
+		if (yp == ++k){ shot( "pot", 9 ); String r = ""; for (Item i : h.belongings) r += " " + i.title() + (i.isEquipped( h ) ? "(장착)" : ""); log( "T4 합성 뒤 가방:" + r ); finishAll(); }
 	}
 	int ss = 0;
 	void startStep( Hero h ) throws Exception {
@@ -1188,6 +1221,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		if (s.kind.equals( "arms" )){ armsStep( h ); return; }
 		if (s.kind.equals( "synth" )){ synthStep( h ); return; }
 		if (s.kind.equals( "relic" )){ relicStep( h ); return; }
+		if (s.kind.equals( "wands" )){ wandsStep( h ); return; }
 		if (s.kind.equals( "boss" ) && Dungeon.depth != s.p){ log( "UP " + s.name + " → 진행도 " + Dungeon.depth + " " + l.getClass().getSimpleName() + " 시도=" + upStage ); next(); return; }
 		if (s.kind.equals( "boss" ) && turns == 1){ room( l, h.pos, s.name ); com.watabou.noosa.Camera.main.snapTo( h.sprite.center() ); shot( "in", 1 ); }
 		if (s.kind.equals( "fairy" )){ fairyStep( h ); return; }

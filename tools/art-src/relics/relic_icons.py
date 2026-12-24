@@ -1,5 +1,5 @@
 # 요그제바 전리품 셋·새 마법 막대 여섯·침식된 장비 아홉 그림 (12-25) — 원작 아이콘과 같은 짜임(1배, 반투명 검은 외곽선)
-#  items.png 56줄 : 1 빛과 어둠의 파편 2 대지의 핵 3 깊은 암흑의 뿌리 4 프리즘 5 파괴 6 빛과 어둠(빛 차례) 7 빛과 어둠(어둠 차례) 8 지핵 9 세계수 10 나락의 마법 막대
+#  items.png 56줄 : 1 빛과 어둠의 파편 2 대지의 핵 3 깊은 암흑의 뿌리 4 프리즘 5 파괴 6 빛과 어둠(빛 차례) 7 빛과 어둠(어둠 차례) 8 대지(핵) 9 세계수 10 나락의 마법 막대 11 안내서의 '4티어 장비' 자리 (4~8은 sculpt.py)
 #  items.png 57줄 : 1 침식된 장검 2 전투 도끼 3 철퇴 4 룬 검 5 암살자의 칼 6 쇠뇌 7 도 8 언월도 9 미늘 갑옷 (원작·모드 4티어 도트를 바탕으로 검게 물들이고 뿌리와 붉은 맥을 얹음)
 #  sprites/core_guardian.png (원작 guardian.png에 달아오른 맥), sprites/world_sapling.png (원작 연꽃 자리 19x16)
 #  python3 relic_icons.py [write] [확인그림.png]
@@ -69,58 +69,6 @@ def root():
         'ba......qrbk..',
         '........kabk..',
         '.........kk...'])
-
-def rod(i, x, y, rows): return i.diag(x, y, rows)
-def prism():
-    # 프리즘: 은빛 막대 끝에 삼각 수정, 갈라진 무지갯빛
-    i = Icon(); L, M, D = 'f4f8fc', 'b8c4d0', '78849a'
-    i.diag(7, 7, [[L, M], [L, D], ['f0d060', 'b08828'], [L, M], [L, D], [L, M], [L, D], ['f0d060', 'b08828']])
-    i.grid(4, 0, dict(w='ffffff', a='e4f8ff', b='a8dcfc', c='68a8e8', d='3c70c0', e='284c90'), [
-        '.....w....', '....wab...', '....wab...', '...wa.bc..', '...wa.bc..', '..wa..bcd.', '..wa...bcd', '.wwaaabccd', '.dddddeee.'])
-    for (x, y) in ((9, 3), (9, 4), (8, 5), (9, 5), (8, 6), (9, 6), (10, 6)): i.px(x, y, 'c8ecff', 255)
-    for (x, y, c) in ((9, 4, 'ffffff'), (9, 5, 'ffffff'), (12, 2, 'ff6868'), (13, 1, 'ff6868'), (13, 3, 'ffd850'), (14, 3, 'ffd850'), (14, 5, '60e880'), (15, 5, '60e880'), (5, 3, 'ffffff'), (4, 2, 'ffffff')): i.px(x, y, c)
-    return i
-
-def destruction():
-    # 파괴: 흑요석 막대 끝의 갈라진 집게가 문 검은 구슬, 붉은보라 금
-    i = Icon(); a, b, c = '5c4884', '30234c', '1c1430'
-    i.diag(7, 7, [[a, b], ['c050f0', '7828b0'], [a, b], [a, c], ['c050f0', '7828b0'], [a, b], [a, c], [a, b]])
-    return i.grid(5, 0, dict(a='8c74bc', b='5c4884', c='30234c', k='0c0814', m='f068ff', n='a030e0', w='ffe0ff'), [
-        '......ab..',
-        '.a...bbc..',
-        'ab..kkkbc.',
-        'bc.kknkkbc',
-        'b.kknmnkkc',
-        'bckkmwmnk.',
-        'bbcknmnkk.',
-        '.bbckkkkb.',
-        '..cbb..bbc'])
-
-def lightdark(dark):
-    # 빛과 어둠: 반은 상아, 반은 흑단인 막대. 머리의 해와 달이 번갈아 켜짐
-    i = Icon(); w, v, k, g = 'f8ecc4', 'd0b478', '34264c', '1c1430'
-    i.diag(7, 7, [['f0c848', '7850b8'], [w, k], [v, g], [w, k], [v, g], [w, k], [v, g], ['f0c848', '7850b8']])
-    if dark: p = dict(a='b89c5c', b='8c7038', c='64501f', m='e8c8ff', n='b478f8', o='7038c8', p='3c1c78', q='ffffff', s='c890ff', y='00000000')
-    else: p = dict(a='fff8c0', b='ffdc58', c='f0a428', m='705c98', n='4c3c70', o='34264c', p='1c1430', q='ffffff', s='ffe070')
-    i.grid(5, 1, p, ['...abmn...', '..aabnoo..', '.aabbnoop.', '.abbqnoop.', '.abbcqoop.', '.bbccnopp.', '..bccopp..', '...ccpp...'])
-    side = [(5, 4), (6, 1), (9, 0)] if not dark else [(15, 4), (14, 8), (11, 10)]
-    for (x, y) in side: i.px(x, y, p['s'])
-    return i
-
-def earth():
-    # 지핵: 바위를 엮은 막대, 끝에 돌 발톱이 감싼 녹은 핵
-    i = Icon(); a, b, c = 'a07840', '6c4c22', '46300f'
-    i.diag(7, 7, [[a, b], [b, c], ['ffb040', 'c85818'], [a, b], [b, c], [a, b], ['ffb040', 'c85818'], [b, c]])
-    return i.grid(5, 0, dict(a='c09858', b='8a6636', c='5c4018', d='3c280c', w='fff8c0', y='ffd048', o='ff9028', r='d04c14'), [
-        '...ab.b...',
-        '..ab..bb..',
-        '.ab.oo.bc.',
-        '.a.oyyo.bc',
-        'ab.ywwyr.c',
-        'b.oywyor.c',
-        'bcroyorr.c',
-        '.bc.rrr.cd',
-        '..bbc.ccd.'])
 
 def tree():
     # 세계수: 살아 있는 가지가 말려 황금 씨앗을 품고, 잎이 돋음
@@ -213,9 +161,22 @@ def sapling():
             if im.getpixel((x, y))[3] == 0: im.putpixel((x, y), OUT)
     return im
 
-ROW56 = [shard, core, root, prism, destruction, lambda: lightdark(False), lambda: lightdark(True), earth, tree, abyss]
+import sculpt as SC
+SCULPT = SC.sheet()     # 프리즘·파괴·빛과 어둠 둘·대지 (sculpt.py)
+def gear4():
+    # 안내서의 '4티어 장비' 자리: 원작 무기 자리 그림(검은 윤곽)에 T4
+    im = SHEET.crop((16, 0, 32, 16))
+    for x0, g in ((8, ('###', '.#.', '.#.', '.#.', '.#.')), (12, ('#.#', '#.#', '###', '..#', '..#'))):
+        on = [(x0 + x, 10 + y) for y, r in enumerate(g) for x, c in enumerate(r) if c == '#']
+        for x, y in on:
+            for i in range(-1, 2):
+                for j in range(-1, 2):
+                    if 0 <= x + i < 16 and 0 <= y + j < 16 and im.getpixel((x + i, y + j)) != (255, 255, 255, 255): im.putpixel((x + i, y + j), (0, 0, 0, 255))
+        for q in on: im.putpixel(q, (255, 255, 255, 255))
+    return im
+ROW56 = [shard, core, root] + [(lambda im=im: im) for im in SCULPT] + [tree, abyss, gear4]
 if __name__ == '__main__':
-    args = sys.argv[1:]; r56 = [f().image() for f in ROW56]; r57 = [eroded(n) for n in SRC]; cg = core_guardian(); sp = sapling()
+    args = sys.argv[1:]; r56 = [q if isinstance(q, Image.Image) else q.image() for q in (f() for f in ROW56)]; r57 = [eroded(n) for n in SRC]; cg = core_guardian(); sp = sapling()
     if 'write' in args:
         it = Image.new('RGBA', (256, 912)); it.paste(SHEET.crop((0, 0, 256, 880)), (0, 0))
         for k, im in enumerate(r56): it.paste(im, (k * 16, 55 * 16)); print(56, k + 1, im.getbbox())
@@ -223,7 +184,7 @@ if __name__ == '__main__':
         it.save(A + 'items.png'); cg.save(A + 'core_guardian.png'); w = Image.new('RGBA', (32, 16)); w.paste(sp, (0, 0)); w.save(A + 'world_sapling.png')
     pv = [a for a in args if a.endswith('.png')]
     if pv:
-        S = 8; W = Image.new('RGBA', (10 * 18 + 2, 6 * 18 + 2), (90, 86, 80, 255))
+        S = 8; W = Image.new('RGBA', (11 * 18 + 2, 6 * 18 + 2), (90, 86, 80, 255))
         for k, im in enumerate(r56): W.alpha_composite(im, (1 + k * 18, 1))
         for k, n in enumerate(SRC): W.alpha_composite(cell(*SRC[n]), (1 + k * 18, 19)); W.alpha_composite(r57[k], (1 + k * 18, 37))
         for k, (a, b) in enumerate(((5, 14), (6, 14), (8, 14), (12, 14), (10, 14), (12, 55), (10, 55), (13, 38))): W.alpha_composite(cell(a, b), (1 + k * 18, 55))

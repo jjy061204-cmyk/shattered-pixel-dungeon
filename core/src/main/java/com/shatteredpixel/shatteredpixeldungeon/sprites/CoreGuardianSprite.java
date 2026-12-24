@@ -12,7 +12,7 @@ package com.shatteredpixel.shatteredpixeldungeon.sprites;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 
-//모드: 지핵의 수호자 — 원작 암석 수호자와 같은 칸, 틈마다 달아오른 맥 (tools/art-src/relics/relic_icons.py)
+//모드: 대지의 핵을 품은 막대의 수호자 — 원작 암석 수호자와 같은 칸, 틈마다 달아오른 맥 (tools/art-src/relics/relic_icons.py)
 public class CoreGuardianSprite extends EarthGuardianSprite {
 
 	public CoreGuardianSprite() {

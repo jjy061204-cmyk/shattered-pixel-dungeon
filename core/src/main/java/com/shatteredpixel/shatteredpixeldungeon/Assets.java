@@ -437,7 +437,7 @@ public class Assets {
 		public static final String GUARD    = "sprites/guard.png";
 		public static final String WARDS    = "sprites/wards.png";
 		public static final String GUARDIAN = "sprites/guardian.png";
-		public static final String CORE_GUARDIAN = "sprites/core_guardian.png";   //지핵의 마법 막대
+		public static final String CORE_GUARDIAN = "sprites/core_guardian.png";   //대지의 핵을 품은 막대
 		public static final String SLIME    = "sprites/slime.png";
 		public static final String SNAKE    = "sprites/snake.png";
 		public static final String NECRO    = "sprites/necromancer.png";

@@ -55,6 +55,9 @@ import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.HauntedKatana
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Katana;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Longsword;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.RunicBlade;
+import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
+import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
+import com.shatteredpixel.shatteredpixeldungeon.windows.WndBag;
 import com.watabou.utils.Reflection;
 
 import java.util.ArrayList;
@@ -167,6 +170,7 @@ public class Synthesis extends Recipe {
 	//강화 수치·마법 부여·증강·숙련 등은 바탕 장비의 것을 그대로 물려받음
 	@Override
 	public Item sampleOutput( ArrayList<Item> ingredients ) {
+		if (ingredients.get( 0 ) instanceof AnyTier4) return new AnyEroded();
 		Class<?>[] r = row( ingredients );
 		Item base = find( ingredients, r[2] ), other = r.length > 3 ? find( ingredients, r[3] ) : null;
 		Item made = (Item) Reflection.newInstance( r[0] );
@@ -200,15 +204,71 @@ public class Synthesis extends Recipe {
 		return made;
 	}
 
-	//연금술 안내서 '합성' 쪽에 늘어놓을 조합 (소재가 바뀌는 곳에는 null 둘 = 줄 띄움)
+	//안내서에서 침식된 장비 조합 아홉 줄을 대신하는 '4티어 장비' 자리
+	public static class AnyTier4 extends WndBag.Placeholder {
+
+		public AnyTier4() {
+			super( ItemSpriteSheet.TIER4_HOLDER );
+		}
+
+		@Override
+		public String name() {
+			return Messages.get( this, "name" );
+		}
+
+		@Override
+		public String info() {
+			return Messages.get( this, "desc" );
+		}
+
+		//합성할 수 있는 장비면 무엇이든 (솥 채우기·재료가 있는지 보기)
+		@Override
+		public boolean isSimilar( Item item ) {
+			if (item == null || !item.cursedKnown || item.cursed) return false;
+			for (Class<?>[] r : TABLE) if (isEroded( r ) && item.getClass() == r[2]) return true;
+			return false;
+		}
+	}
+
+	public static class AnyEroded extends WndBag.Placeholder {
+
+		public AnyEroded() {
+			super( ItemSpriteSheet.ERODED_LONGSWORD );
+		}
+
+		@Override
+		public String name() {
+			return Messages.get( this, "name" );
+		}
+
+		@Override
+		public String info() {
+			return Messages.get( this, "desc" );
+		}
+	}
+
+	private static boolean isEroded( Class<?>[] r ){
+		return r[1] == AbyssRoot.class && !Wand.class.isAssignableFrom( r[0] );
+	}
+
+	//연금술 안내서 '합성' 쪽에 늘어놓을 조합 (소재가 바뀌는 곳에는 null 둘 = 줄 띄움). 침식된 장비는 한 줄로 묶음
 	public static ArrayList<ArrayList<Item>> examples(){
 		ArrayList<ArrayList<Item>> list = new ArrayList<>();
 		Class<?> last = null;
+		boolean eroded = false;
 		for (Class<?>[] r : TABLE){
+			if (isEroded( r )){
+				if (eroded) continue;
+				eroded = true;
+			}
 			if (last != null && last != r[1]){ list.add( null ); list.add( null ); }
 			last = r[1];
 			ArrayList<Item> in = new ArrayList<>();
 			for (int i = 2; i < r.length; i++){
+				if (isEroded( r )){
+					in.add( new AnyTier4() );
+					continue;
+				}
 				Item base = (Item) Reflection.newInstance( r[i] );
 				base.levelKnown = base.cursedKnown = true;
 				if (base instanceof Wand) ((Wand) base).curChargeKnown = true;

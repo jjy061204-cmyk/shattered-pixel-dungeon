@@ -30,7 +30,8 @@ import com.watabou.utils.Random;
 import java.util.ArrayList;
 
 /*
- * 모드: 지핵의 마법 막대 — 대지의 마법 막대 + 대지의 핵 (items/Synthesis)
+ * 모드: 대지의 핵을 품은 대지의 마법 막대 — 대지의 마법 막대 + 대지의 핵 (items/Synthesis)
+ *  이름은 원래 막대와 같고, 겉모습과 이름 빛깔로 구별함
  *  적을 맞힌 자리에서 지진이 일어나 둘레 적에게 절반의 피해, 휘말린 적은 모두 불구. 수호자는 체력 1.5배에 더 세게 때림
  */
 public class WandOfEarthCore extends WandOfLivingEarth {
@@ -39,6 +40,11 @@ public class WandOfEarthCore extends WandOfLivingEarth {
 
 	{
 		image = ItemSpriteSheet.WAND_EARTH_CORE;
+	}
+
+	@Override
+	public int nameColor() {
+		return 0xFF9A3C;
 	}
 
 	@Override

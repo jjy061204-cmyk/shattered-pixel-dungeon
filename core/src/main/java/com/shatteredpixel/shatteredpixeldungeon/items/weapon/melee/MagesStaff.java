@@ -334,6 +334,12 @@ public class MagesStaff extends MeleeWeapon {
 		else return wand.status();
 	}
 
+	//모드: 붙인 막대의 이름 빛깔을 따름
+	@Override
+	public int nameColor() {
+		return wand == null ? 0 : wand.nameColor();
+	}
+
 	@Override
 	public String name() {
 		if (wand == null) {

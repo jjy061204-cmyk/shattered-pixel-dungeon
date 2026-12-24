@@ -1245,9 +1245,10 @@ public class ItemSpriteSheet {
 	public static final int WAND_PRISM          =                    xy(4, 56); //프리즘의 마법 막대
 	public static final int WAND_DESTRUCTION    =                    xy(5, 56); //파괴의 마법 막대
 	public static final int WAND_LIGHT_DARK     =                    xy(6, 56); //빛과 어둠의 마법 막대 (빛 차례, 다음 칸은 어둠 차례)
-	public static final int WAND_EARTH_CORE     =                    xy(8, 56); //지핵의 마법 막대
+	public static final int WAND_EARTH_CORE     =                    xy(8, 56); //대지의 마법 막대 (대지의 핵을 품은 것)
 	public static final int WAND_WORLD_TREE     =                    xy(9, 56); //세계수의 마법 막대
 	public static final int WAND_ABYSS          =                    xy(10, 56); //나락의 마법 막대
+	public static final int TIER4_HOLDER        =                    xy(11, 56); //안내서의 '4티어 장비' 자리
 	public static final int ERODED_LONGSWORD    =                    xy(1, 57); //침식된 장검
 	public static final int ERODED_BATTLE_AXE   =                    xy(2, 57); //침식된 전투 도끼
 	public static final int ERODED_FLAIL        =                    xy(3, 57); //침식된 철퇴
@@ -1261,9 +1262,10 @@ public class ItemSpriteSheet {
 		assignItemRect( LIGHT_DARK_SHARD, 14, 16 );
 		assignItemRect( EARTH_CORE, 15, 16 );
 		assignItemRect( ABYSS_ROOT, 15, 16 );
+		assignItemRect( TIER4_HOLDER, 16, 16 );
 		assignItemRect( WAND_PRISM, 16, 16 );
 		assignItemRect( WAND_DESTRUCTION, 16, 16 );
-		assignItemRect( WAND_LIGHT_DARK, 15, 16 );
+		assignItemRect( WAND_LIGHT_DARK, 16, 16 );
 		assignItemRect( WAND_LIGHT_DARK+1, 16, 16 );
 		assignItemRect( WAND_EARTH_CORE, 16, 16 );
 		assignItemRect( WAND_WORLD_TREE, 16, 16 );

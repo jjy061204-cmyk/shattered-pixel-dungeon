@@ -1,7 +1,7 @@
-# 동양풍 무기·합성 장비의 타격 이펙트 (12-25) → effects/arms_fx.png 48칸 7장 x 22줄, 원작 도트와 같은 굵기 1배 (코드 effects/ArmsFX.java)
+# 동양풍 무기·합성 장비의 타격 이펙트 (12-25) → effects/arms_fx.png 48칸 7장 x 23줄, 원작 도트와 같은 굵기 1배 (코드 effects/ArmsFX.java)
 #  평타마다 뜨지 않고 그 무기의 효과가 터졌을 때만 뜸(사용자 취향: 화려하고 난잡하지 않게). 그림을 돌리지 않고 0·45·90도를 따로 찍어 뒤집어 씀
 #  0~2 강철 참격(환도 발도·풍화륜·언월도 옆 베기) 3~5 호박빛 큰 참격(참마도) 6~8 귀신 참격(장도) 9~11 용의 참격(용살검·고룡대도) 12~14 부채 바람(철선)
-#  15 바람 고리(철선 능력) 16 회전 베기(언월도 능력) 17 룬 파동(룬 대검) 18 타격 별(죽도) 19 어둠의 뿌리(침식) 20 지진(지핵의 마법 막대) 21 빛·어둠 폭발(빛과 어둠의 마법 막대)      python3 fx.py [확인그림.png]
+#  15 바람 고리(철선 능력) 16 회전 베기(언월도 능력) 17 룬 파동(룬 대검) 18 타격 별(죽도) 19 어둠의 뿌리(침식) 20 지진(지핵의 마법 막대) 21 빛·어둠 폭발(빛과 어둠의 마법 막대) 22 나락의 폭발(나락의 마법 막대, 3x3칸을 채움)      python3 fx.py [확인그림.png]
 import os, sys
 import numpy as np
 from PIL import Image
@@ -12,7 +12,7 @@ LAD = dict(steel=['6c7484', '8c96a6', 'aeb8c4', 'ccd4dc', 'e6ecf0', 'ffffff'], a
            ghost=['3a1c70', '5a30a4', '7c4ad0', '9c6cec', 'c4a0ff', 'f0e4ff'], dragon=['701414', 'a01c18', 'd0341c', 'f06424', 'fcac40', 'fff0b8'],
            wind=['4c8078', '68a094', '88bcac', 'a8d4c4', 'c8ecdc', 'f0fff8'], rune=['125c5c', '1a8482', '26aeac', '40e0d4', '90f4ea', 'e4fffa'],
            root=['3a2450', '5c3a7a', '8a5ca8', 'b02860', 'f03c68', 'ffc0c8'], earth=['4c3416', '7a5426', 'a87838', 'e07820', 'ffb040', 'fff0b0'],
-           light=['b07818', 'd89c28', 'f0c048', 'ffdc70', 'fff0a8', 'fffff0'], dark=['20103c', '3c1c70', '5c30a4', '8850dc', 'b888ff', 'ecdcff'])
+           light=['8e8e8e', 'a8a8a8', 'c2c2c2', 'dadada', 'eeeeee', 'ffffff'], dark=['20103c', '3c1c70', '5c30a4', '8850dc', 'b888ff', 'ecdcff'])
 ALP = (.42, .52, .62, .72, .8, .88)
 def paint(v, lad, k=1.):
     o = F.paint(np.clip(v, 0, 1), N, 1.); a = np.zeros_like(o); lv = np.zeros(o.shape[:2], int)
@@ -97,14 +97,24 @@ def polar(t):
     p, q = (u + w) / 2 ** .5, (u - w) / 2 ** .5; L = 6 + 14 * ease(t / .4); v = put(v, np.abs(q) / (L * f ** .5 + .1) + np.abs(p) / (2.4 * f + .1) < 1, 1.)
     for i in range(10): a = i / 10 * 2 * np.pi + .3; d = 6 + 15 * ease(t); v = shard(v, u, w, np.cos(a) * d, np.sin(a) * d, a, 3. * f + .1, 1.1 * f + .1, .85 * f ** .3)
     A1, B1 = paint(v, 'light', .55 + .5 * f), paint(v, 'dark', .7 + .4 * f); y, x = np.mgrid[0:N, 0:N]; m = (x + y) < N - 1; return np.where(m[..., None], A1, B1).astype(np.uint8)
-ROWS = [(fn, d) for fn in (steel, amber, ghost, dragon, wind) for d in (0, 45, 90)] + [(lambda t: ring(t, 'wind', 9, 21, 2.2, 200, 4), None), (lambda t: ring(t, 'steel', 13, 18, 4.2, 330, 2), None), (rune, None), (star, None), (roots, None), (quake, None), (polar, None)]
+def abyss(t):
+    # 나락의 폭발: 맞은 칸에서 어둠이 뾰족하게 터져 3x3칸을 덮고, 안쪽부터 뜯겨 나가며 사그라짐. 붉은 심지와 튀는 조각
+    u, w = F.field(N, 0); v = np.zeros_like(u); r = np.hypot(u, w); a = (np.arctan2(w, u) / (2 * np.pi)) % 1; f = 1 - max(0, t - .25) / .75; G = ease(t / .45, 2.4); n = 13; k = (a * n + .3).astype(int) % n; q = np.abs((a * n + .3) % 1 - .5) * 2
+    R = G * (13.5 + 9.5 * F.RA[k] ** .7 * (1 - q) ** 1.2 + 2.5 * (1 - q)); hole = 19 * max(0, t - .3) / .7 * (1 + .25 * np.sin(a * 2 * np.pi * 7 + 2)) if t > .3 else 0 * r
+    v = put(v, (r < R) & (r > hole), np.clip(.2 + .34 * r / np.maximum(R, 1), 0, .6) * (.55 + .45 * f)); v = put(v, (r < R) & (r > R - 1.6 * f - .3) & (r > hole), .56 * (.5 + .5 * f))
+    for i in range(9):
+        z = i / 9 * 2 * np.pi + .35; L = R.max() * (.62 + .3 * F.RB[i]); p, h = u * np.cos(z) + w * np.sin(z), -u * np.sin(z) + w * np.cos(z); v = put(v, (p > 2 + hole.max() * .5) & (p < L) & (np.abs(h) < 1.5 * (1 - p / (L + 1)) * f ** .5 + .15), .7 * f ** .6)
+    c = max(0, 1 - t / .5); v = put(v, r < 8.5 * c ** .6, 1.04 - r * .055)
+    for i in range(12): z = i / 12 * 2 * np.pi + .1; d = 5 + (15 + 5 * F.RB[i]) * ease(t, 2.); v = shard(v, u, w, np.cos(z) * d, np.sin(z) * d, z, 3. * (1 - t) ** .6 + .1, 1.2 * (1 - t) ** .6 + .1, .8) if t > .1 else v
+    return paint(v, 'root', .85 + .55 * f)
+ROWS = [(fn, d) for fn in (steel, amber, ghost, dragon, wind) for d in (0, 45, 90)] + [(lambda t: ring(t, 'wind', 9, 21, 2.2, 200, 4), None), (lambda t: ring(t, 'steel', 13, 18, 4.2, 330, 2), None), (rune, None), (star, None), (roots, None), (quake, None), (polar, None), (abyss, None)]
 def main(pv=None):
     o = np.zeros((len(ROWS) * N, CNT * N, 4), np.uint8)
     for r, (fn, d) in enumerate(ROWS):
         for k in range(CNT): t = (k + .2) / CNT; o[r * N:r * N + N, k * N:k * N + N] = fn(t) if d is None else fn(t, d)
     im = Image.fromarray(o); im.save(A + 'effects/arms_fx.png'); print(im.size)
     if pv:
-        rows = [1, 4, 7, 10, 15, 16, 17, 19, 20, 21]; W = Image.new('RGBA', (2 * CNT * N + 8, 5 * N), (70, 62, 56, 255))
+        rows = [1, 4, 7, 10, 16, 17, 19, 20, 21, 22]; W = Image.new('RGBA', (2 * CNT * N + 8, 5 * N), (70, 62, 56, 255))
         for j, r in enumerate(rows): W.alpha_composite(im.crop((0, r * N, CNT * N, r * N + N)), (j % 2 * (CNT * N + 8), j // 2 * N))
         W.resize((W.width * 2, W.height * 2), 0).save(pv)
 if __name__ == '__main__': main(*sys.argv[1:2])

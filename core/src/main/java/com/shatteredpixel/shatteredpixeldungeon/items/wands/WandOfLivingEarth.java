@@ -197,7 +197,7 @@ public class WandOfLivingEarth extends DamageWand {
 
 	}
 
-	//모드: 지핵의 마법 막대는 더 큰 수호자를 부름
+	//모드: 대지의 핵을 품은 막대(WandOfEarthCore)는 더 큰 수호자를 부름
 	protected EarthGuardian newGuardian() {
 		return new EarthGuardian();
 	}

@@ -521,6 +521,11 @@ public class Item implements Bundlable {
 		hero.sprite.emitter().burst( Speck.factory( Speck.EVOKE ), 5 );
 	}
 
+	//모드: 정보 창 제목에 쓸 이름 빛깔 (0이면 원작대로 — 이름이 같은 다른 아이템과 구별할 때만 씀)
+	public int nameColor() {
+		return 0;
+	}
+
 	public String title() {
 
 		String name = name();

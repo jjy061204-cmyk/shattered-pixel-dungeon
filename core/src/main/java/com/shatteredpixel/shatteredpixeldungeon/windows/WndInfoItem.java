@@ -95,6 +95,7 @@ public class WndInfoItem extends Window {
 		} else if (item.levelKnown && item.level() < 0) {
 			color = ItemSlot.DEGRADED;
 		}
+		if (item.nameColor() != 0) color = item.nameColor();   //모드
 
 		IconTitle titlebar = new IconTitle( item );
 		titlebar.color( color );
