@@ -546,7 +546,9 @@ public enum HeroClass {
 	}
 
 	//모드: 세밀한 도트 영웅을 그릴 때 곱하는 크기. 지금은 모든 영웅이 뱀파이어 기준(키 57칸)으로 그려져 있어 1
+	// (소환사만 받은 그림의 칸을 그대로 써서 키가 47칸이라 그만큼 키움 — 게임에서 한 칸이 0.375배)
 	public float hdScale(){
+		if (this == TAMER && com.shatteredpixel.shatteredpixeldungeon.AnotherMode.drawAnother( this )) return 0.375f / 0.32f;
 		return 1f;
 	}
 

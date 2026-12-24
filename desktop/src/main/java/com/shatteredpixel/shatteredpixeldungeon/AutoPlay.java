@@ -83,6 +83,8 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		list.add( new Sc( "p03_oil", 3, null, false, "oil" ) );
 		list.add( new Sc( "p06_oilshop", 6, null, false, "oilshop" ) );
 		for (int i = 0; i < 4; i++) list.add( new Sc( "p11_vmonkey" + i, 11, Routes.Caves.GNOLL_EMPIRE, i % 2 == 1, "vmonkey" ) );
+		list.add( new Sc( "p11_vedge", 11, Routes.Caves.GNOLL_EMPIRE, false, "vedge" ) );
+		for (int p : new int[]{ 8, 12, 17, 22, 3 }) list.add( new Sc( "p" + (p < 10 ? "0" : "") + p + "_robe", p, null, false, "robe" ) );
 		list.add( new Sc( "p03_joseon", 3, null, false, "joseon" ) );
 		for (int i = 0; i < 4; i++) list.add( new Sc( "p11_vlance" + i, 11, Routes.Caves.GNOLL_EMPIRE, i % 2 == 1, "vlance" ) );
 		for (int p : new int[]{ 2, 3, 4, 5, 7, 8, 9, 10 }) list.add( new Sc( "p" + (p < 10 ? "0" : "") + p + "_early", p, null, false, "early" ) );
@@ -98,7 +100,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		SPDSettings.intro( false );
 		SPDSettings.language( Languages.KOREAN );
 		SPDSettings.challenges( Challenges.INVERTED_DUNGEON );
-		if (!list.isEmpty() && list.get( 0 ).kind.matches( "book|start|shop|coin|msub|thrower|bows|bowfx|devbow|arms|synth|relic|wands|oil|oilshop|joseon|vmonkey" )){ cfg.setWindowedMode( 675, 1500 ); SPDSettings.put( SPDSettings.KEY_FULLSCREEN, false ); SPDSettings.scale( 5 ); SPDSettings.interfaceSize( 0 ); }   //세로 휴대폰 화면 (135x300칸)
+		if (!list.isEmpty() && list.get( 0 ).kind.matches( "book|start|shop|coin|msub|thrower|bows|bowfx|devbow|arms|synth|relic|wands|oil|oilshop|joseon|vmonkey|robe" )){ cfg.setWindowedMode( 675, 1500 ); SPDSettings.put( SPDSettings.KEY_FULLSCREEN, false ); SPDSettings.scale( 5 ); SPDSettings.interfaceSize( 0 ); }   //세로 휴대폰 화면 (135x300칸)
 		else cfg.setWindowedMode( 900, 720 );
 		cfg.disableAudio( true );
 		new Lwjgl3Application( new AutoPlay(), cfg );
@@ -139,10 +141,10 @@ public class AutoPlay extends ShatteredPixelDungeon {
 			if (!(Game.scene() instanceof WelcomeScene || Game.scene() instanceof TitleScene)) return;
 			leaving = true;
 			GamesInProgress.curSlot = 1; GamesInProgress.selectedClass = HeroClass.WARRIOR;
-			if (!list.isEmpty() && list.get( 0 ).kind.matches( "overlap|book|fairy" )){ GamesInProgress.selectedClass = HeroClass.TAMER; AnotherMode.unlock( HeroClass.TAMER ); AnotherMode.selected = true; }
+			if (!list.isEmpty() && list.get( 0 ).kind.matches( "overlap|book|fairy|robe" )){ GamesInProgress.selectedClass = HeroClass.TAMER; AnotherMode.unlock( HeroClass.TAMER ); AnotherMode.selected = true; }
 			if (!list.isEmpty() && list.get( 0 ).kind.equals( "coin" )) GamesInProgress.selectedClass = HeroClass.GAMBLER;
 			if (!list.isEmpty() && list.get( 0 ).kind.matches( "thrower|bows|bowfx" )) GamesInProgress.selectedClass = HeroClass.HUNTRESS;
-			if (!list.isEmpty() && list.get( 0 ).kind.matches( "vlance|vmonkey" )) GamesInProgress.selectedClass = HeroClass.VAMPIRE;
+			if (!list.isEmpty() && list.get( 0 ).kind.matches( "vlance|vmonkey|vedge" )) GamesInProgress.selectedClass = HeroClass.VAMPIRE;
 			if (!list.isEmpty() && list.get( 0 ).kind.matches( "oil|oilshop" )) GamesInProgress.selectedClass = HeroClass.ROGUE;
 			if (!list.isEmpty() && list.get( 0 ).kind.matches( "arms|synth|relic|joseon" )) GamesInProgress.selectedClass = HeroClass.DUELIST;
 			if (!list.isEmpty() && list.get( 0 ).kind.equals( "msub" )){ GamesInProgress.selectedClass = HeroClass.GAMBLER; AnotherMode.unlock( HeroClass.GAMBLER ); AnotherMode.selected = true; }
@@ -151,6 +153,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 			Game.switchScene( InterlevelScene.class );
 			return;
 		}
+		if (menuAt > 0){ if (System.currentTimeMillis() < menuAt) return; shot( "menu", 9 ); if (++menuStage < 3){ menuAt = System.currentTimeMillis() + 4000; if (menuStage == 1) ShatteredPixelDungeon.switchNoFade( com.shatteredpixel.shatteredpixeldungeon.scenes.StartScene.class ); else { GamesInProgress.selectedClass = HeroClass.TAMER; AnotherMode.selected = true; ShatteredPixelDungeon.switchNoFade( com.shatteredpixel.shatteredpixeldungeon.scenes.HeroSelectScene.class ); } } else finishAll(); return; }
 		if (System.currentTimeMillis() - lastReal > 60000){
 			lastReal = System.currentTimeMillis();
 			log( "TIMEOUT 60s scene=" + Game.scene().getClass().getSimpleName() + " in " + cur() ); shot( "timeout", 1 );
@@ -1138,6 +1141,38 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		if (os == ++k){ ok.chosen = BladeOil.Kind.VENOM; ok.execute( h, "COAT" ); return; }
 		if (os == ++k){ shot( "wnd", 9 ); coinFits( "가로 창" ); closeAll(); finishAll(); }
 	}
+	//맵 맨 가장자리에 붙어 바깥쪽으로 피의 칼날·박쥐 떼·피의 창 던지기 (길이 영웅 칸 하나뿐이라 튕기던 자리)
+	int es = 0;
+	void edgeStep( Hero h ) throws Exception {
+		waitUntil = System.currentTimeMillis() + 1800; Level l = Dungeon.level; int w = l.width(), k = 0; es++;
+		if (es == ++k){ lanceGear( h ); for (Mob m : l.mobs.toArray( new Mob[0] )){ m.destroy(); if (m.sprite != null) m.sprite.killAndErase(); } return; }
+		com.shatteredpixel.shatteredpixeldungeon.items.artifacts.CrimsonGrail.Skill[] sk = { com.shatteredpixel.shatteredpixeldungeon.items.artifacts.CrimsonGrail.Skill.LANCE, com.shatteredpixel.shatteredpixeldungeon.items.artifacts.CrimsonGrail.Skill.SLASH, com.shatteredpixel.shatteredpixeldungeon.items.artifacts.CrimsonGrail.Skill.SWARM };
+		if (es <= 1 + 12){ int i = es - 2, side = i / 3; int[] from = { 1 + 10 * w, w - 2 + 10 * w, 10 + w, 10 + (l.height() - 2) * w }, to = { 10 * w, w - 1 + 10 * w, 10, 10 + (l.height() - 1) * w };
+			vg.fillLife(); Level.set( from[side], Terrain.EMPTY ); l.buildFlagMaps(); h.pos = from[side]; h.sprite.place( h.pos ); Dungeon.observe(); h.next();
+			log( "EDGE " + sk[i % 3] + " " + from[side] + "→" + to[side] + " 길 " + new com.shatteredpixel.shatteredpixeldungeon.mechanics.Ballistica( h.pos, to[side], com.shatteredpixel.shatteredpixeldungeon.mechanics.Ballistica.PROJECTILE ).path.size() + "칸 차례=" + h.ready + " 생명력 " + vg.status() ); vHow = "EDGE " + sk[i % 3]; vg.use( sk[i % 3] ); GameScene.handleCell( to[side] ); return; }
+		log( "EDGE 끝 차례=" + h.ready + " 생명력 " + vg.status() ); next();
+	}
+
+	//소환사 새 그림(검은 후드 로브): 지역마다 바닥 위에서 대기·고유 대기 셋·걷기·공격·읽기·조작·떠오르기·쓰러짐, 초상화, 저장 목록과 영웅 선택 화면
+	int rb = 0, menuStage = 0; long menuAt = 0;
+	void robeStep( Hero h ) throws Exception {
+		waitUntil = System.currentTimeMillis() + 2600; rb++; int k = 0; com.shatteredpixel.shatteredpixeldungeon.sprites.HeroSprite hs = (com.shatteredpixel.shatteredpixeldungeon.sprites.HeroSprite) h.sprite; boolean first = list.get( idx ).name.startsWith( "p03" );
+		if (rb == ++k){ h.HP = h.HT; waitUntil += 1500; log( "ROBE " + h.heroClass.hdSheet() + " 배율 " + hs.scale.x + " 몸 " + hs.bodyWidth() + "x" + hs.bodyHeight() + " 방어구 " + h.belongings.armor ); return; }
+		if (rb == ++k){ shot( "map", 1 ); rose( h ); return; }
+		if (rb == ++k){ film( "idle", 8 ); return; }
+		if (!first){ if (rb == ++k){ live = 0; rb = 0; next(); return; } }
+		for (int i = 0; i < 3; i++) if (rb == ++k){ film( "sp" + i, 20 ); hs.playSpecial( i ); return; }
+		if (rb == ++k){ film( "walk", 14 ); h.interrupt(); GameScene.handleCell( at( 4, 2 ) ); return; }
+		if (rb == ++k){ film( "back", 14 ); GameScene.handleCell( at( -4, 2 ) ); return; }
+		if (rb == ++k){ dummy = new Rat(); dummy.HT = dummy.HP = 4000; dummy.pos = at( -3, 2 ); dummy.state = dummy.PASSIVE; GameScene.add( dummy ); call( h, Hero.class, "checkVisibleMobs", new Class[0] ); film( "attack", 10 ); GameScene.handleCell( dummy.pos ); return; }
+		if (rb == ++k){ com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfMagicMapping sc = new com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfMagicMapping(); sc.identify(); sc.collect(); film( "read", 14 ); sc.execute( h, "READ" ); return; }
+		if (rb == ++k){ film( "operate", 10 ); h.sprite.operate( h.pos ); return; }
+		if (rb == ++k){ Buff.prolong( h, com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Levitation.class, 6 ); film( "fly", 10 ); GameScene.handleCell( at( 0, 2 ) ); return; }
+		if (rb == ++k){ live = 0; Buff.affect( h, com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Barrier.class ).setShield( 20 ); Buff.affect( h, com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Burning.class ).reignite( h ); film( "fx", 4 ); return; }
+		if (rb == ++k){ for (Buff b : h.buffs().toArray( new Buff[0] )) if (b instanceof com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Burning) b.detach(); film( "die", 18 ); h.sprite.die(); return; }
+		live = 0; h.sprite.idle(); rb = 0; if (idx == list.size() - 1 || true){ if (list.size() > 1 && idx < list.size() - 1){ next(); return; } menuAt = System.currentTimeMillis() + 3000; Dungeon.saveAll(); ShatteredPixelDungeon.switchNoFade( TitleScene.class ); }
+	}
+
 	//사람처럼 마구 누르기: 차례와 상관없이 빠른 사용 버튼·적·빈 칸·기술 창·퀵슬롯을 누름 (성배를 퀵슬롯에서 뺐다 넣었다, 황금 몹·챔피언·상태 이상·한꺼번에 많은 적)
 	boolean mk; long mkNext, mkEnd, wndAt; int mkTaps, mkLances, mkKills;
 	void tapWorld( int cell ){ PointF p = com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonTilemap.tileCenterToWorld( cell ); press( com.watabou.noosa.Camera.main, p.x, p.y, com.watabou.input.PointerEvent.Type.DOWN ); press( com.watabou.noosa.Camera.main, p.x, p.y, com.watabou.input.PointerEvent.Type.UP ); }
@@ -1179,13 +1214,13 @@ public class AutoPlay extends ShatteredPixelDungeon {
 	//조선 무기(당파·편곤·사인검)와 침식된 편곤: 셈(방어력 없는 적·단단한 적·언데드·악마) → 결투가 능력 → 눌러 때리기 → 석상 → 점토 → 합성·저장·씻기·나올 확률 → 창
 	int js = 0, ji = 0; static final Class[] JW = { Dangpa.class, Pyeongon.class, FourTigerSword.class, ErodedPyeongon.class }, JC = { Sword.class, ChainSickle.class, Longsword.class, CrescentBlade.class, Greatsword.class, HorseCleaver.class };
 	Mob target( final int dr, Class c ){ for (Mob m : Dungeon.level.mobs.toArray( new Mob[0] )){ m.destroy(); if (m.sprite != null) m.sprite.killAndErase(); } Mob m = c == null ? new Rat(){ @Override public int drRoll(){ return dr; } } : (Mob) Reflection.newInstance( c ); m.pos = at( -1, 0 ); m.state = m.PASSIVE; m.defenseSkill = 0; GameScene.add( m ); m.HT = m.HP = 1000000; return m; }
-	double mean( Hero h, Class c, int lvl, int dr, Class foe ){ wield( h, c, lvl ); Mob m = target( dr, foe ); int n = 4000; for (int i = 0; i < n; i++){ h.attack( m, 1, 0, Char.INFINITE_ACCURACY ); for (Buff b : m.buffs().toArray( new Buff[0] )) b.detach(); } double r = (1000000 - m.HP) / (double) n; m.destroy(); m.sprite.killAndErase(); return Math.round( r * 100 ) / 100.; }
+	double mean( Hero h, Class c, int lvl, int dr, Class foe ){ wield( h, c, lvl ); Mob m = target( dr, foe ); m.sprite.visible = false; int n = 400; for (int i = 0; i < n; i++){ h.attack( m, 1, 0, Char.INFINITE_ACCURACY ); for (Buff b : m.buffs().toArray( new Buff[0] )) b.detach(); } double r = (1000000 - m.HP) / (double) n; m.destroy(); m.sprite.killAndErase(); return Math.round( r * 100 ) / 100.; }
 	void joseonStep( Hero h ) throws Exception {
 		waitUntil = System.currentTimeMillis() + 900; js++; int k = 0;
 		if (js == ++k){ Gdx.graphics.setWindowedMode( 675, 1500 ); waitUntil += 4000; return; }
 		if (js == ++k){ h.lvl = 20; h.updateHT( true ); arena( h ); h.pos = at( -2, 0 ); h.sprite.place( h.pos ); return; }
-		if (js == ++k){ ArrayList<Class> all = new ArrayList<>( Arrays.asList( JW ) ); all.addAll( Arrays.asList( JC ) ); for (Class c : all) for (int lv = 0; lv <= 6; lv += 6){ wield( h, c, lv ); String r = "JOS 셈 " + aw.name() + "+" + lv + " " + aw.tier + "티어 " + aw.min() + "~" + aw.max() + " 힘 " + aw.STRReq(); r += " 맨몸 " + mean( h, c, lv, 0, null ) + " 방어10 " + mean( h, c, lv, 10, null ) + " 해골 " + mean( h, c, lv, 0, Skeleton.class ) + " 서큐버스 " + mean( h, c, lv, 0, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Succubus.class ); log( r ); lastReal = System.currentTimeMillis(); } return; }
-		if (js == ++k){ for (Class c : JW){ wield( h, c, 0 ); Mob m = target( 0, null ); int we = 0, da = 0, er = 0, ro = 0, n = 2000; for (int i = 0; i < n; i++){ h.attack( m, 1, 0, Char.INFINITE_ACCURACY ); if (m.buff( Weakness.class ) != null) we++; if (m.buff( Daze.class ) != null) da++; for (Buff b : m.buffs().toArray( new Buff[0] )) if (!(b instanceof Erosion)) b.detach(); } log( "JOS 확률 " + aw.name() + " 약화 " + we + " 멍해짐 " + da + " /" + n + " 침식=" + (m.buff( Erosion.class ) != null) ); m.destroy(); m.sprite.killAndErase(); }
+		if (js == ++k){ ArrayList<Class> all = new ArrayList<>( Arrays.asList( JW ) ); all.addAll( Arrays.asList( JC ) ); for (Class c : Arrays.asList( all.get( ji ) )) for (int lv = 0; lv <= 6; lv += 6){ wield( h, c, lv ); String r = "JOS 셈 " + aw.name() + "+" + lv + " " + aw.tier + "티어 " + aw.min() + "~" + aw.max() + " 힘 " + aw.STRReq(); r += " 맨몸 " + mean( h, c, lv, 0, null ) + " 방어10 " + mean( h, c, lv, 10, null ) + " 해골 " + mean( h, c, lv, 0, Skeleton.class ) + " 서큐버스 " + mean( h, c, lv, 0, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Succubus.class ); log( r ); lastReal = System.currentTimeMillis(); } if (++ji < all.size()) js--; else ji = 0; return; }
+		if (js == ++k){ for (Class c : JW){ wield( h, c, 0 ); Mob m = target( 0, null ); m.sprite.visible = false; int we = 0, da = 0, n = 600; for (int i = 0; i < n; i++){ h.attack( m, 1, 0, Char.INFINITE_ACCURACY ); if (m.buff( Weakness.class ) != null) we++; if (m.buff( Daze.class ) != null) da++; for (Buff b : m.buffs().toArray( new Buff[0] )) if (!(b instanceof Erosion)) b.detach(); } log( "JOS 확률 " + aw.name() + " 약화 " + we + " 멍해짐 " + da + " /" + n + " 침식=" + (m.buff( Erosion.class ) != null) ); m.destroy(); m.sprite.killAndErase(); }
 			//사인검이 해로운 효과를 하나만 씻는지, 저장
 			wield( h, FourTigerSword.class, 0 ); Mob m = target( 0, null ); Buff.prolong( h, Weakness.class, 50 ); Buff.prolong( h, Blindness.class, 50 ); Buff.prolong( h, Vulnerable.class, 50 ); String r = ""; for (int i = 1; i <= 8; i++){ int bad = 0; for (Buff b : h.buffs()) if (b.type == Buff.buffType.NEGATIVE) bad++; aw.proc( h, m, 100 ); int now = 0; for (Buff b : h.buffs()) if (b.type == Buff.buffType.NEGATIVE) now++; r += " " + i + ":" + bad + "→" + now; } for (Buff b : h.buffs().toArray( new Buff[0] )) if (b.type == Buff.buffType.NEGATIVE) b.detach(); aw.proc( h, m, 100 ); aw.proc( h, m, 100 ); Bundle b = new Bundle(); b.put( "w", aw ); MeleeWeapon w2 = (MeleeWeapon) again( b ).get( "w" ); r += " | 두 번 때리고 저장 → " + w2.proc( h, m, 100 ) + "," + w2.proc( h, m, 100 ) + "," + w2.proc( h, m, 100 ); log( "JOS 사인검 씻기" + r );
 			//나올 확률과 합성
@@ -1472,6 +1507,8 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		if (s.kind.equals( "oilshop" )){ oilShopStep( h ); return; }
 		if (s.kind.equals( "vlance" )){ lanceStep( h ); return; }
 		if (s.kind.equals( "vmonkey" )){ monkeyStep( h ); return; }
+		if (s.kind.equals( "vedge" )){ edgeStep( h ); return; }
+		if (s.kind.equals( "robe" )){ robeStep( h ); return; }
 		if (s.kind.equals( "joseon" )){ joseonStep( h ); return; }
 		if (s.kind.equals( "boss" ) && Dungeon.depth != s.p){ log( "UP " + s.name + " → 진행도 " + Dungeon.depth + " " + l.getClass().getSimpleName() + " 시도=" + upStage ); next(); return; }
 		if (s.kind.equals( "boss" ) && turns == 1){ room( l, h.pos, s.name ); com.watabou.noosa.Camera.main.snapTo( h.sprite.center() ); shot( "in", 1 ); }
