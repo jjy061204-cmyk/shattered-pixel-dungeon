@@ -46,6 +46,7 @@ import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.ErodedCrescen
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.ErodedCrossbow;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.ErodedFlail;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.ErodedKatana;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.ErodedPyeongon;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.ErodedLongsword;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.ErodedRunicBlade;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Flail;
@@ -54,6 +55,7 @@ import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Greatsword;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.HauntedKatana;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Katana;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Longsword;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Pyeongon;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.RunicBlade;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
@@ -91,6 +93,7 @@ public class Synthesis extends Recipe {
 			{ ErodedCrossbow.class, AbyssRoot.class, Crossbow.class },
 			{ ErodedKatana.class, AbyssRoot.class, Katana.class },
 			{ ErodedCrescentBlade.class, AbyssRoot.class, CrescentBlade.class },
+			{ ErodedPyeongon.class, AbyssRoot.class, Pyeongon.class },
 			{ ErodedScaleArmor.class, AbyssRoot.class, ScaleArmor.class },
 	};
 
@@ -204,7 +207,7 @@ public class Synthesis extends Recipe {
 		return made;
 	}
 
-	//안내서에서 침식된 장비 조합 아홉 줄을 대신하는 '4티어 장비' 자리
+	//안내서에서 침식된 장비 조합들을 대신하는 '4티어 장비' 자리
 	public static class AnyTier4 extends WndBag.Placeholder {
 
 		public AnyTier4() {

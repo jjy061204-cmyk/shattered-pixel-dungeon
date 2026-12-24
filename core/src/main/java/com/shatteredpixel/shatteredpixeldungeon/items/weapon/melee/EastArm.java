@@ -22,6 +22,7 @@ import com.shatteredpixel.shatteredpixeldungeon.effects.Pushing;
 import com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfBlastWave;
 import com.shatteredpixel.shatteredpixeldungeon.mechanics.Ballistica;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
+import com.shatteredpixel.shatteredpixeldungeon.ui.AttackIndicator;
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
 import com.watabou.noosa.audio.Sample;
 import com.watabou.utils.Callback;
@@ -102,6 +103,40 @@ public abstract class EastArm extends MeleeWeapon {
 		line = new Ballistica( line.collisionPos, line.path.get( line.path.size() - 1 ), Ballistica.PROJECTILE );
 		WandOfBlastWave.throwChar( ch, line, power, true, false, from );
 	}
+
+	//닿는 적 하나를 반드시 맞히는 능력 (당파·편곤·사인검). 살아남은 적에게는 onSureHit
+	protected void sureStrike( final Hero hero, Integer target ){
+		if (target == null) return;
+		final Char enemy = Actor.findChar( target );
+		if (enemy == null || enemy == hero || hero.isCharmedBy( enemy ) || !Dungeon.level.heroFOV[target]){
+			GLog.w( Messages.get( this, "ability_no_target" ) );
+			return;
+		}
+		hero.belongings.abilityWeapon = this;
+		boolean reach = hero.canAttack( enemy );
+		hero.belongings.abilityWeapon = null;
+		if (!reach){
+			GLog.w( Messages.get( this, "ability_target_range" ) );
+			return;
+		}
+		hero.sprite.attack( enemy.pos, new Callback() {
+			@Override
+			public void call() {
+				beforeAbilityUsed( hero, enemy );
+				AttackIndicator.target( enemy );
+				if (hero.attack( enemy, 1f, augment.damageFactor( boost( buffedLvl() ) ), Char.INFINITE_ACCURACY )){
+					Sample.INSTANCE.play( Assets.Sounds.HIT_STRONG );
+					if (enemy.isAlive()) onSureHit( hero, enemy );
+					else onAbilityKill( hero, enemy );
+				}
+				Invisibility.dispel();
+				hero.spendAndNext( hero.attackDelay() );
+				afterAbilityUsed( hero );
+			}
+		} );
+	}
+
+	protected void onSureHit( Hero hero, Char enemy ){}
 
 	//맞닿은 적 모두를 한 번에 때리는 능력 (철선·언월도)
 	protected void sweepAround( final Hero hero, final int dmgBoost, final int push, final int fx ){

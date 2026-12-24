@@ -275,7 +275,8 @@ public class BladeOil implements Bundlable {
 	}
 
 	//자객의 해로운 효과 하나를 씻음
-	private static void washOne( Hero hero ){
+	//해로운 효과 하나를 씻음 (사인검도 씀)
+	public static void washOne( Char hero ){
 		for (Buff b : hero.buffs()){
 			if (b.type == Buff.buffType.NEGATIVE && !(b instanceof AllyBuff) && !(b instanceof LostInventory)){
 				b.detach();
