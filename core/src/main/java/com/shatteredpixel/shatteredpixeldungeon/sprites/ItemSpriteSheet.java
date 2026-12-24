@@ -1012,7 +1012,7 @@ public class ItemSpriteSheet {
 		assignItemRect(ETHER_FORMS+33, 15, 15);   //BAMBOO_SWORD
 		assignItemRect(ETHER_FORMS+34, 16, 16);   //IRON_FAN
 		assignItemRect(ETHER_FORMS+35, 15, 16);   //HWANDO
-		assignItemRect(ETHER_FORMS+36, 16, 15);   //NUNCHAKU
+		assignItemRect(ETHER_FORMS+36, 16, 16);   //WIND_FIRE_WHEELS
 		assignItemRect(ETHER_FORMS+37, 16, 15);   //CHAIN_SICKLE
 		assignItemRect(ETHER_FORMS+38, 16, 16);   //CRESCENT_BLADE
 		assignItemRect(ETHER_FORMS+39, 15, 16);   //HORSE_CLEAVER
@@ -1227,7 +1227,7 @@ public class ItemSpriteSheet {
 	public static final int BAMBOO_SWORD        =                    xy(1, 55); //죽도
 	public static final int IRON_FAN            =                    xy(2, 55); //철선
 	public static final int HWANDO              =                    xy(3, 55); //환도
-	public static final int NUNCHAKU            =                    xy(4, 55); //쌍절곤
+	public static final int WIND_FIRE_WHEELS            =                    xy(4, 55); //풍화륜
 	public static final int CHAIN_SICKLE        =                    xy(5, 55); //사슬낫
 	public static final int CRESCENT_BLADE      =                    xy(6, 55); //언월도
 	public static final int HORSE_CLEAVER       =                    xy(7, 55); //참마도
@@ -1242,7 +1242,7 @@ public class ItemSpriteSheet {
 		assignItemRect( BAMBOO_SWORD, 15, 15 );
 		assignItemRect( IRON_FAN, 16, 16 );
 		assignItemRect( HWANDO, 15, 16 );
-		assignItemRect( NUNCHAKU, 16, 15 );
+		assignItemRect( WIND_FIRE_WHEELS, 16, 16 );
 		assignItemRect( CHAIN_SICKLE, 16, 15 );
 		assignItemRect( CRESCENT_BLADE, 16, 16 );
 		assignItemRect( HORSE_CLEAVER, 15, 16 );

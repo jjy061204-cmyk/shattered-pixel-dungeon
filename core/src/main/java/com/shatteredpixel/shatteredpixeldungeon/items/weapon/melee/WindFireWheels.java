@@ -1,6 +1,6 @@
 /*
  * Mirror Pixel Dungeon (Shattered Pixel Dungeon 모드)
- * 쌍절곤 (3티어): 둘에 한 번 되돌아온 봉이 한 번 더 때림
+ * 풍화륜 (3티어): 둘에 한 번 다른 손의 륜이 뒤따라 한 번 더 벰
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -19,14 +19,14 @@ import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 import com.watabou.noosa.audio.Sample;
 import com.watabou.utils.Random;
 
-public class Nunchaku extends EastArm {
+public class WindFireWheels extends EastArm {
 
 	public static final float CHANCE = 0.5f;
 
 	{
-		image = ItemSpriteSheet.NUNCHAKU;
-		hitSound = Assets.Sounds.HIT;
-		hitSoundPitch = 1.3f;
+		image = ItemSpriteSheet.WIND_FIRE_WHEELS;
+		hitSound = Assets.Sounds.HIT_SLASH;
+		hitSoundPitch = 1.4f;
 
 		tier = 3;
 	}
@@ -41,8 +41,8 @@ public class Nunchaku extends EastArm {
 	public int art( Char attacker, Char defender, int damage ) {
 		if (damage > 0 && Random.Float() < CHANCE){
 			damage += Math.max( 1, Math.round( damage * 0.5f ) );
-			ArmsFX.hit( defender.sprite );
-			Sample.INSTANCE.play( Assets.Sounds.HIT, 1f, 1.6f );
+			ArmsFX.slash( ArmsFX.STEEL, attacker.sprite, defender.sprite );
+			Sample.INSTANCE.play( Assets.Sounds.HIT_SLASH, 1f, 1.7f );
 		}
 		return damage;
 	}

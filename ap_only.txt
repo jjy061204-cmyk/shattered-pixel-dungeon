@@ -1,1 +1,1 @@
-p03_(arms)
+p03_(arms|synth)

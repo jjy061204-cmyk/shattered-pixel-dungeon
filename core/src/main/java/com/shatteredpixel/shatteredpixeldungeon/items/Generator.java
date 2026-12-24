@@ -448,7 +448,7 @@ public class Generator {
 					RoundShield.class,
 					Sai.class,
 					Whip.class,
-					com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Nunchaku.class,
+					com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.WindFireWheels.class,
 					com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.ChainSickle.class //모드: 동양풍 무기
 			};
 			WEP_T3.defaultProbs = new float[]{ 2, 2, 2, 2, 2, 2, 2, 2 };
