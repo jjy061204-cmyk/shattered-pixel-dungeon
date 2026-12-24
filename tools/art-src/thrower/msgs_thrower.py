@@ -73,6 +73,8 @@ en_i.update({
  Q+"thrower_effect": "Enemies hit by this bow are stamped with a _bullseye_, losing _%1$d%%_ evasion for %2$d turns. Its damage is increased by 10%% of your strength (now _+%3$s_).",
  Q+"crit": "Critical!",
 })
+# 개발자 상자의 활 분류
+ko_i["items.devchest.bows"] = "영혼의 활"; en_i["items.devchest.bows"] = "spirit bows"
 # 변형(선택)과 30레벨 진화
 ko_i.update({
  Q+"changed": "영혼의 활이 %s로 변했습니다!", Q+"evolved": "영혼의 활이 %s으로 진화했습니다!",
