@@ -1,0 +1,85 @@
+Note: /home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/SPD-classes/src/main/java/com/watabou/noosa/TextInput.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+Note: /home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/desktop/src/main/java/com/shatteredpixel/shatteredpixeldungeon/AutoPlay.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+[Controllers] added manager for application, 1 managers active
+[GAME] @@ 던전의 25층으로 올라왔다.
+[GAME] @@ 던전의 20층으로 돌아왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 초보 탐험가 (6레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+AP START p06_shop 화면층=20 level=CityBossLevel feel=NONE view=8/8 lvl=9 HT=60 +2
+AP SHOP 왕의 방 화면층=20 SomethingShopkeeper '수수께끼의 무언가' 7,16 막대=1 / 소형 비상식량 100 / 폭탄 2개 150 / 자주색 물약 300 / 가죽 갑옷 400 / 육척봉 400 / 증강의 돌 300 / 앙크 500 / 감정의 주문서 300 / 치유 물약 300 / 카우난 룬의 주문서 300 / 연금화 x2 50 / 황금색 물약 300 / 마법 보관집 600 / 치유 물약 300 / 수리검 x3 300 / 독 다트 x2 150 / 만나즈 룬의 주문서 300 / 소형 비상식량 100 / 감정의 주문서 300 / 서리의 마법 막대(+0 저주=false) 750
+   설명 검은 연기가 뭉쳐 얼굴 비슷한 것을 만들고 있습니다. 숨을 쉬는지, 살아 있는지조차 알 수 없습니다.  그런데도 물건들은 가지런히 놓여 있고, 하나하나 값이 매겨져 있습니다. 상점을 열고 있는 것만은 분명합니다.
+   말 ………………….  연기 한 가닥이 당신의 그림자를 가만히 더듬더니, 늘어놓은 물건들 쪽으로 천천히 흘러갑니다.
+   말 …후우…… 스…… 으…….  무언가를 말하려는 것 같지만, 연기는 꼬였다 풀리기만 합니다. 뜻은 알 수 없습니다.
+   말 …………으…… 으으…….  낮은 소리가 귀가 아니라 가슴속에서 울립니다. 알아들을 수 있는 말은 하나도 없습니다.
+   말 ……스으으…… 스…….  검은 연기가 입 모양 비슷한 것을 만들었다가 이내 흩어집니다.
+   말 …크…… 르…… 스으…….  연기가 금화 모양으로 뭉쳤다가 사라집니다. 값을 치르라는 뜻일지도 모릅니다.
+   말 …후우…… 스…… 으…….  무언가를 말하려는 것 같지만, 연기는 꼬였다 풀리기만 합니다. 뜻은 알 수 없습니다.
+   말 ……스으으…… 스…….  검은 연기가 입 모양 비슷한 것을 만들었다가 이내 흩어집니다.
+[GAME] -- 수수께끼의 무언가: "……스으으……." 
+[GAME] @@ 던전의 16층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 이 층의 지형은 매우 위험해보인다.
+AP SHOP 퀘스트 전 화면층=16 Shopkeeper '상점 주인' 5,20 막대=0 / 신비한 바늘 450 / 감정의 주문서 450 / 증강의 돌 450 / 소형 비상식량 150 / 소형 비상식량 150 / 카우난 룬의 주문서 450 / 앙크 750 / 쿠나이 x3 675 / 이사즈 룬의 주문서 450 / 연금화 x3 105 / 청록색 물약 450 / 폭탄 2개 225 / 물약 보관대 600 / 전격 다트 x2 225 / 은색 물약 450 / 감정의 주문서 450 / 사슬 갑옷 900 / 치유 물약 450 / 만나즈 룬의 주문서 450 / 시미타 900
+   설명 이 작은 남자는 거대한 도시보단 던전에 틀어박혀 장사를 하는 것에 더 소질이 있는 것 같습니다. 손님들에게 바가지를 씌우는 걸 보면 왜 그런지 알 수 있죠.
+   말 아래에서 올라온 손님은 처음이군요. 그 그림자는... 못 본 것으로 하겠습니다. 물건값만 제대로 치러 주시면 됩니다.
+[GAME] @@ 던전의 17층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 이 층엔 많은 비밀이 숨겨져 있는 것 같다...
+[GAME] @@ 던전의 16층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 이 층의 지형은 매우 위험해보인다.
+AP SHOP 퀘스트 뒤 다시 옴 화면층=16 ImpShopkeeper '야심만만한 임프' 5,20 막대=1 / 신비한 바늘 450 / 감정의 주문서 450 / 증강의 돌 450 / 소형 비상식량 150 / 소형 비상식량 150 / 카우난 룬의 주문서 450 / 앙크 750 / 쿠나이 x3 675 / 굴절광의 마법 막대 +1(+1 저주=false) 2250 / 이사즈 룬의 주문서 450 / 연금화 x3 105 / 청록색 물약 450 / 폭탄 2개 225 / 물약 보관대 600 / 전격 다트 x2 225 / 은색 물약 450 / 감정의 주문서 450 / 사슬 갑옷 900 / 치유 물약 450 / 만나즈 룬의 주문서 450 / 시미타 900
+   설명 임프는 드워프 도시 끝자락에 작은 가게를 세웠습니다. 친근한 얼굴을 보니 반갑지만 그의 가격은 확실히 친근하다고 하기엔 어려워 보입니다.
+   말 왔구나! 여기서부턴 도시가 끝나고 갱도야. 짐 챙기기엔 딱 좋은 자리지. ;)  약속대로 _마법 막대_도 하나 빼 놨어. 이미 강화까지 된 녀석이야. 물론 공짜는 아니고!  참, 아래 왕의 방에 있던 그 연기 같은 거... 나도 뭔지 몰라. 말을 걸어 봤는데 전혀 안 통하더라고.
+[GAME] -- 야심만만한 임프: "안녕, 전사!" 
+[GAME] @@ 던전의 17층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 이 층엔 많은 비밀이 숨겨져 있는 것 같다...
+[GAME] @@ 던전의 16층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+AP SHOP 퀘스트 뒤 처음 옴 화면층=16 ImpShopkeeper '야심만만한 임프' 31,4 막대=1 / 올가미 x3 675 / 치유 물약 450 / 만나즈 룬의 주문서 450 / 황금색 물약 450 / 청록색 물약 450 / 사슬 갑옷 900 / 치유 물약 450 / 주문서 보관함 600 / 소형 비상식량 150 / 아드레날린 다트 x2 225 / 신비한 바늘 450 / 소형 비상식량 150 / 증강의 돌 450 / 앙크 750 / 화염 폭발의 마법 막대 +2(+2 저주=false) 3375 / 폭탄 2개 225 / 카우난 룬의 주문서 450 / 채찍 900 / 은색 물약 450 / 감정의 주문서 450 / 연금화 x3 105
+   설명 임프는 드워프 도시 끝자락에 작은 가게를 세웠습니다. 친근한 얼굴을 보니 반갑지만 그의 가격은 확실히 친근하다고 하기엔 어려워 보입니다.
+   말 왔구나! 여기서부턴 도시가 끝나고 갱도야. 짐 챙기기엔 딱 좋은 자리지. ;)  약속대로 _마법 막대_도 하나 빼 놨어. 이미 강화까지 된 녀석이야. 물론 공짜는 아니고!  참, 아래 왕의 방에 있던 그 연기 같은 거... 나도 뭔지 몰라. 말을 걸어 봤는데 전혀 안 통하더라고.
+[GAME] @@ 던전의 11층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 이 층의 지형은 매우 위험해보인다.
+AP SHOP  화면층=11 Shopkeeper '상점 주인' 11,46 막대=0 / 카우난 룬의 주문서 600 / 미늘 갑옷 1600 / 호박색 물약 600 / 치유 물약 600 / 투척용 도끼 x3 1200 / 증강의 돌 600 / 독 다트 x2 300 / 암살자의 칼 1600 / 신비한 바늘 600 / 연금화 x3 140 / 치유 물약 600 / 감정의 주문서 600 / 소형 비상식량 200 / 옥색 물약 600 / 소형 비상식량 200 / 폭탄 300 / 감정의 주문서 600 / 앙크 1000 / 만나즈 룬의 주문서 600
+   설명 이 작은 남자는 거대한 도시보단 던전에 틀어박혀 장사를 하는 것에 더 소질이 있는 것 같습니다. 손님들에게 바가지를 씌우는 걸 보면 왜 그런지 알 수 있죠.
+   말 아래에서 올라온 손님은 처음이군요. 그 그림자는... 못 본 것으로 하겠습니다. 물건값만 제대로 치러 주시면 됩니다.
+[GAME] @@ 던전의 6층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 이 층엔 많은 비밀이 숨겨져 있는 것 같다...
+AP SHOP  화면층=6 Shopkeeper '상점 주인' 45,6 막대=0 / 만나즈 룬의 주문서 750 / 카우난 룬의 주문서 750 / 치유 다트 x2 375 / 하늘색 물약 750 / 소형 비상식량 250 / 꿀단지 750 / 횃불 200 / 증강의 돌 750 / 신비한 바늘 750 / 청록색 물약 750 / 횃불 200 / 전쟁 낫 2500 / 암회색 물약 750 / 감정의 주문서 750 / 판금 갑옷 2500 / 연금화 x3 175 / 앙크 1250 / 투척용 망치 x3 1875 / 치유 물약 750 / 감정의 주문서 750 / 횃불 200 / 소형 비상식량 250
+   설명 이 작은 남자는 거대한 도시보단 던전에 틀어박혀 장사를 하는 것에 더 소질이 있는 것 같습니다. 손님들에게 바가지를 씌우는 걸 보면 왜 그런지 알 수 있죠.
+   말 아래에서 올라온 손님은 처음이군요. 그 그림자는... 못 본 것으로 하겠습니다. 물건값만 제대로 치러 주시면 됩니다.
+AP QUEST 40번: 임프 퀘스트 화면 19/18/17/16층=0/25/15/0 상점 수가 틀린 층=0
+AP GEN 진행도 6 null 정상 0/30 java.lang.NullPointerException: Cannot read field "mobs" because "com.shatteredpixel.shatteredpixeldungeon.Dungeon.level" is null com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene.add(GameScene.java:1242)
+AP GEN 진행도 11 MINES 정상 0/30 java.lang.NullPointerException: Cannot invoke "com.shatteredpixel.shatteredpixeldungeon.levels.Level.cellToPoint(int)" because "com.shatteredpixel.shatteredpixeldungeon.Dungeon.level" is null com.shatteredpixel.shatteredpixeldungeon.levels.features.LevelTransition.inside(LevelTransition.java:113)
+AP GEN 진행도 11 GNOLL_EMPIRE 정상 0/30 java.lang.NullPointerException: Cannot invoke "com.shatteredpixel.shatteredpixeldungeon.levels.Level.cellToPoint(int)" because "com.shatteredpixel.shatteredpixeldungeon.Dungeon.level" is null com.shatteredpixel.shatteredpixeldungeon.levels.features.LevelTransition.inside(LevelTransition.java:113)
+AP GEN 진행도 11 VAMPIRE_CASTLE 정상 0/30 java.lang.NullPointerException: Cannot invoke "com.shatteredpixel.shatteredpixeldungeon.levels.Level.cellToPoint(int)" because "com.shatteredpixel.shatteredpixeldungeon.Dungeon.level" is null com.shatteredpixel.shatteredpixeldungeon.levels.features.LevelTransition.inside(LevelTransition.java:113)
+AP GEN 진행도 11 CRYSTAL_VEIN 정상 0/30 java.lang.NullPointerException: Cannot invoke "com.shatteredpixel.shatteredpixeldungeon.levels.Level.cellToPoint(int)" because "com.shatteredpixel.shatteredpixeldungeon.Dungeon.level" is null com.shatteredpixel.shatteredpixeldungeon.levels.features.LevelTransition.inside(LevelTransition.java:113)
+AP GEN 진행도 16 null 정상 0/30 java.lang.NullPointerException: Cannot invoke "com.shatteredpixel.shatteredpixeldungeon.levels.Level.cellToPoint(int)" because "com.shatteredpixel.shatteredpixeldungeon.Dungeon.level" is null com.shatteredpixel.shatteredpixeldungeon.levels.features.LevelTransition.inside(LevelTransition.java:113)
+AP GEN 진행도 21 null 정상 0/30 java.lang.NullPointerException: Cannot invoke "com.shatteredpixel.shatteredpixeldungeon.levels.Level.cellToPoint(int)" because "com.shatteredpixel.shatteredpixeldungeon.Dungeon.level" is null com.shatteredpixel.shatteredpixeldungeon.levels.features.LevelTransition.inside(LevelTransition.java:113)
+AP DONE
