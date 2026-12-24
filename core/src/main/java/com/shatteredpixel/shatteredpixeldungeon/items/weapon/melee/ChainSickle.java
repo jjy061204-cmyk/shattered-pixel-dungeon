@@ -65,8 +65,9 @@ public class ChainSickle extends EastArm {
 	}
 
 	@Override
-	protected void duelistAbility( final Hero hero, Integer target ) {
-		if (target == null) return;
+	protected void duelistAbility( final Hero hero, Integer cell ) {
+		if (cell == null) return;
+		final int target = cell;    //Ballistica의 칸 번호(Integer)와 값으로 견주려고 풀어 둠
 
 		final Char enemy = Actor.findChar( target );
 		if (enemy == null || enemy == hero || hero.isCharmedBy( enemy ) || !Dungeon.level.heroFOV[target]) {

@@ -860,7 +860,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		if (am != null) for (Mob m : am){ m.destroy(); if (m.sprite != null) m.sprite.killAndErase(); }
 		for (com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Blob b : Dungeon.level.blobs.values()) b.fullyClear();
 		h.pos = at( -2, 0 ); h.sprite.place( h.pos ); h.sprite.idle(); int[][] c = three ? new int[][]{ { dist, 0 }, { dist, -1 }, { dist, 1 } } : new int[][]{ { dist, 0 } }; am = new Mob[c.length];
-		for (int i = 0; i < c.length; i++){ Mob m = new Monk(); m.pos = at( -2 + c[i][0], c[i][1] ); m.HT = m.HP = hp; m.state = m.PASSIVE; m.defenseSkill = 0; GameScene.add( m ); am[i] = m; }
+		for (int i = 0; i < c.length; i++){ Mob m = new Rat(); m.pos = at( -2 + c[i][0], c[i][1] ); m.HT = m.HP = hp; m.state = m.PASSIVE; m.defenseSkill = 0; GameScene.add( m ); am[i] = m; }
 		Dungeon.observe(); GameScene.updateFog(); com.watabou.noosa.Camera.main.snapTo( at( 0, 0 ) % Dungeon.level.width() * 16 + 8, at( 0, 0 ) / Dungeon.level.width() * 16 + 8 );
 	}
 	String astate( Hero h ){ String r = "영웅 " + (h.pos % Dungeon.level.width() - ox) + "," + (h.pos / Dungeon.level.width() - oy) + " 보호막 " + h.shielding(); for (Mob m : am) r += " | " + (m.isAlive() ? m.HP + "@" + (m.pos % Dungeon.level.width() - ox) + "," + (m.pos / Dungeon.level.width() - oy) + buffsOf( m ) : "죽음"); return r; }
@@ -936,9 +936,9 @@ public class AutoPlay extends ShatteredPixelDungeon {
 	void potStep() throws Exception {
 		waitUntil = System.currentTimeMillis() + 900; yp++; int k = 0; Hero h = Dungeon.hero; Object[] comb = (Object[]) pf( "combines" );
 		if (yp == ++k){ waitUntil += 900; return; }
-		if (yp == ++k){ ArrayList<com.shatteredpixel.shatteredpixeldungeon.items.Item> in = new ArrayList<>( Arrays.asList( yr[0] ) ); pot().populate( in, h.belongings ); return; }
+		if (yp == ++k){ ArrayList<com.shatteredpixel.shatteredpixeldungeon.items.Item> in = fresh( yr[0] ); pot().populate( in, h.belongings ); return; }
 		if (yp == ++k){ shot( yLand ? "land" : "poor", 1 ); log( "POT 금화 300: 단추 " + ((com.watabou.noosa.Gizmo) comb[0]).active + " 글 " + ((com.shatteredpixel.shatteredpixeldungeon.ui.RenderedTextBlock) cf( comb[0], "goldText" )).text().replace( '\n', ' ' ) ); if (yLand){ Game.switchScene( GameScene.class ); return; } pot().clearSlots(); Dungeon.gold = 2600; Dungeon.energy = 45; return; }
-		if (yp == ++k){ ArrayList<com.shatteredpixel.shatteredpixeldungeon.items.Item> in = new ArrayList<>( Arrays.asList( yr[yc] ) ); pot().populate( in, h.belongings ); return; }
+		if (yp == ++k){ ArrayList<com.shatteredpixel.shatteredpixeldungeon.items.Item> in = fresh( yr[yc] ); pot().populate( in, h.belongings ); return; }
 		if (yp == ++k){ shot( "ready", 5 ); Object[] ins = (Object[]) pf( "inputs" ); String r = ""; for (Object o : ins){ com.shatteredpixel.shatteredpixeldungeon.items.Item i = (com.shatteredpixel.shatteredpixeldungeon.items.Item) cf( o, "item" ); if (i != null) r += " [" + i.title() + (i.isEquipped( h ) ? " 장착!" : "") + "]"; } boolean on = ((com.watabou.noosa.Gizmo) comb[0]).active; log( "POT 재료" + r + " 단추 " + on + " 금화 " + Dungeon.gold + " 에너지 " + Dungeon.energy ); if (on) call( pot(), AlchemyScene.class, "combine", new Class[]{ int.class }, 0 ); return; }
 		if (yp == ++k){ shot( "made", 5 ); String r = ""; for (com.shatteredpixel.shatteredpixeldungeon.items.Item i : h.belongings) if (com.shatteredpixel.shatteredpixeldungeon.items.Synthesis.isMade( i )) r = made( i ); log( "POT 합성 → " + r + " · 금화 " + Dungeon.gold + " 에너지 " + Dungeon.energy ); Dungeon.energy = 45; if (++yc < yr.length) yp -= 3; return; }
 		if (yp == ++k){ pot().clearSlots(); String r = ""; Bundle b = new Bundle(); int n = 0; ArrayList<com.shatteredpixel.shatteredpixeldungeon.items.Item> all = new ArrayList<>(); for (com.shatteredpixel.shatteredpixeldungeon.items.Item i : h.belongings) if (com.shatteredpixel.shatteredpixeldungeon.items.Synthesis.isMade( i )) all.add( i ); for (com.shatteredpixel.shatteredpixeldungeon.items.Item i : all) b.put( "i" + n++, i ); Bundle c = again( b ); for (int i = 0; i < n; i++) log( "POT 저장 " + made( (com.shatteredpixel.shatteredpixeldungeon.items.Item) c.get( "i" + i ) ) );
@@ -950,6 +950,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		if (yp == ++k){ shot( "guide", 2 ); coinFits( "영어 합성 안내" ); closeAll(); Messages.setup( Languages.KOREAN ); com.shatteredpixel.shatteredpixeldungeon.windows.WndJournal.AlchemyTab.currentPageIdx = 9; guide(); return; }
 		if (yp == ++k){ ArrayList<com.shatteredpixel.shatteredpixeldungeon.items.Item> q = null; closeAll(); yLand = true; yp = 0; RunicBlade rb = new RunicBlade(); rb.identify(); com.shatteredpixel.shatteredpixeldungeon.items.quest.GolemHeart gh = new com.shatteredpixel.shatteredpixeldungeon.items.quest.GolemHeart(); rb.collect(); gh.collect(); yr[0] = new com.shatteredpixel.shatteredpixeldungeon.items.Item[]{ rb, gh }; Dungeon.gold = 300; Gdx.graphics.setWindowedMode( 2000, 900 ); waitUntil += 5000; return; }
 	}
+	ArrayList<com.shatteredpixel.shatteredpixeldungeon.items.Item> fresh( com.shatteredpixel.shatteredpixeldungeon.items.Item[] a ){ ArrayList<com.shatteredpixel.shatteredpixeldungeon.items.Item> r = new ArrayList<>(); for (com.shatteredpixel.shatteredpixeldungeon.items.Item i : a) r.add( (com.shatteredpixel.shatteredpixeldungeon.items.Item) Reflection.newInstance( i.getClass() ) ); return r; }
 	void guide(){ final com.shatteredpixel.shatteredpixeldungeon.windows.WndJournal.AlchemyTab t = new com.shatteredpixel.shatteredpixeldungeon.windows.WndJournal.AlchemyTab(); Window w = new Window(); int ww = 126, hh = 190; w.resize( ww, hh ); w.add( t ); t.setRect( 0, 0, ww, hh ); Game.scene().addToFront( w ); }
 
 	int ss = 0;

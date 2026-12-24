@@ -377,7 +377,8 @@ public class WndJournal extends WndTabbed {
 		public void updateList() {
 
 			if (currentPageIdx != -1 && !Document.ALCHEMY_GUIDE.isPageFound(currentPageIdx)){
-				currentPageIdx = -1;
+				//모드: 아직 못 찾은 쪽이면 처음부터 알고 있는 합성 쪽을 보여 줌
+				currentPageIdx = Document.ALCHEMY_GUIDE.isPageFound(NUM_BUTTONS-1) ? NUM_BUTTONS-1 : -1;
 			}
 
 			for (int i = 0; i < NUM_BUTTONS; i++) {
