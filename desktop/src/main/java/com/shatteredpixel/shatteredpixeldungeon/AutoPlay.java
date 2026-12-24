@@ -543,9 +543,9 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		if (cs == ++k){ tap( "닫기" ); return; }
 		if (cs == ++k){ log( "COIN 닫은 뒤 창=" + (top() == null ? "없음" : top().getClass().getSimpleName()) + " 다음 행동 가능=" + h.ready ); coinReset( h ); if ((!sawWin || !sawLose) && ++tries < 14) cs = 5; else if (tries == 0) tries = 1; return; }
 		if (cs == ++k){ fc.use( ca, h ); return; }
-		if (cs == ++k){ tap( "앞면" ); waitUntil = System.currentTimeMillis() + 500; return; }
-		if (cs == ++k){ String b0 = coinState( h ); top().onBackPressed(); log( "COIN 도는 중 뒤로 가기: " + b0 + " → 창=" + (top() == null ? "없음" : top().getClass().getSimpleName()) + " " + coinState( h ) ); return; }
-		if (cs == ++k){ top().onBackPressed(); log( "COIN 결과 뒤 뒤로 가기 창=" + (top() == null ? "없음" : top().getClass().getSimpleName()) ); return; }
+		if (cs == ++k){ tap( "앞면" ); waitUntil = System.currentTimeMillis() + 60; return; }
+		if (cs == ++k){ String b0 = coinState( h ); Field st = top().getClass().getDeclaredField( "state" ); st.setAccessible( true ); b0 = st.get( top() ) + " " + b0; top().onBackPressed(); log( "COIN 도는 중 뒤로 가기: " + b0 + " → 창=" + (top() == null ? "없음" : top().getClass().getSimpleName()) + " " + coinState( h ) ); return; }
+		if (cs == ++k){ if (top() != null) top().onBackPressed(); log( "COIN 결과 뒤 뒤로 가기 창=" + (top() == null ? "없음" : top().getClass().getSimpleName()) ); return; }
 		if (cs == ++k){
 			LinkedHashMap<Talent, Integer> t4 = h.talents.get( 3 );
 			for (int p = 0; p <= 4; p++){
