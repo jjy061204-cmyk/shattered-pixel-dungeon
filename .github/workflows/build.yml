@@ -1,4 +1,4 @@
-name: Inverted check
+name: Second check
 on: [push]
 permissions:
   contents: write
@@ -22,4 +22,4 @@ jobs:
       - run: |
           rm -rf ap/save
           git config user.name check; git config user.email check@example.com
-          git add -f ap && git commit -qm "점검 결과 [skip ci]" && git push -q origin HEAD:check-inverted
+          git add -f ap && git commit -qm "점검 결과 [skip ci]" && git push -q origin HEAD:check-b

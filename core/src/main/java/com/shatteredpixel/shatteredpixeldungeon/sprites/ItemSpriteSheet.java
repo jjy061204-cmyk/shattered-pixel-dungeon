@@ -1017,6 +1017,9 @@ public class ItemSpriteSheet {
 		assignItemRect(ETHER_FORMS+38, 16, 16);   //CRESCENT_BLADE
 		assignItemRect(ETHER_FORMS+39, 15, 16);   //HORSE_CLEAVER
 		assignItemRect(ETHER_FORMS+40, 16, 16);   //SKY_HALBERD
+		assignItemRect(ETHER_FORMS+41, 16, 16);   //DANGPA
+		assignItemRect(ETHER_FORMS+42, 16, 15);   //PYEONGON
+		assignItemRect(ETHER_FORMS+43, 16, 16);   //FOUR_TIGER_SWORD
 	}
 
 	//현대 물품 2 (가게 새 상품)
@@ -1261,6 +1264,11 @@ public class ItemSpriteSheet {
 	public static final int ERODED_KATANA       =                    xy(7, 57); //침식된 도
 	public static final int ERODED_CRESCENT_BLADE=                    xy(8, 57); //침식된 언월도
 	public static final int ERODED_SCALE_ARMOR  =                    xy(9, 57); //침식된 미늘 갑옷
+	public static final int ERODED_PYEONGON     =                    xy(10, 57); //침식된 편곤
+	//조선 무기 (tools/art-src/eastern/icons.py)
+	public static final int DANGPA              =                    xy(11, 57); //당파
+	public static final int PYEONGON            =                    xy(12, 57); //편곤
+	public static final int FOUR_TIGER_SWORD    =                    xy(13, 57); //사인검
 	static{
 		assignItemRect( LIGHT_DARK_SHARD, 14, 16 );
 		assignItemRect( EARTH_CORE, 15, 16 );
@@ -1285,6 +1293,10 @@ public class ItemSpriteSheet {
 		assignItemRect( ERODED_KATANA, 15, 16 );
 		assignItemRect( ERODED_CRESCENT_BLADE, 16, 16 );
 		assignItemRect( ERODED_SCALE_ARMOR, 15, 12 );
+		assignItemRect( ERODED_PYEONGON, 16, 15 );
+		assignItemRect( DANGPA, 16, 16 );
+		assignItemRect( PYEONGON, 16, 15 );
+		assignItemRect( FOUR_TIGER_SWORD, 16, 16 );
 	}
 	static{
 		assignItemRect( BAMBOO_SWORD, 15, 15 );

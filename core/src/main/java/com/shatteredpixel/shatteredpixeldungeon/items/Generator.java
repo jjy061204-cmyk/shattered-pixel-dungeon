@@ -449,9 +449,10 @@ public class Generator {
 					Sai.class,
 					Whip.class,
 					com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.WindFireWheels.class,
-					com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.ChainSickle.class //모드: 동양풍 무기
+					com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.ChainSickle.class,
+					com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Dangpa.class //모드: 동양풍 무기
 			};
-			WEP_T3.defaultProbs = new float[]{ 2, 2, 2, 2, 2, 2, 2, 2 };
+			WEP_T3.defaultProbs = new float[]{ 2, 2, 2, 2, 2, 2, 2, 2, 2 };
 			WEP_T3.probs = WEP_T3.defaultProbs.clone();
 			
 			WEP_T4.classes = new Class<?>[]{
@@ -462,9 +463,10 @@ public class Generator {
 					AssassinsBlade.class,
 					Crossbow.class,
 					Katana.class,
-					com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.CrescentBlade.class //모드: 동양풍 무기
+					com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.CrescentBlade.class,
+					com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Pyeongon.class //모드: 동양풍 무기
 			};
-			WEP_T4.defaultProbs = new float[]{ 2, 2, 2, 2, 2, 2, 2, 2 };
+			WEP_T4.defaultProbs = new float[]{ 2, 2, 2, 2, 2, 2, 2, 2, 2 };
 			WEP_T4.probs = WEP_T4.defaultProbs.clone();
 			
 			WEP_T5.classes = new Class<?>[]{
@@ -478,9 +480,10 @@ public class Generator {
 					com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.RiftDagger.class, //모드
 					com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.KnightLongsword.class, //모드
 					com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.HorseCleaver.class,
-					com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.SkyHalberd.class //모드: 동양풍 무기
+					com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.SkyHalberd.class,
+					com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.FourTigerSword.class //모드: 동양풍 무기
 			};
-			WEP_T5.defaultProbs = new float[]{ 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2 };
+			WEP_T5.defaultProbs = new float[]{ 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2 };
 			WEP_T5.probs = WEP_T5.defaultProbs.clone();
 			
 			//see Generator.randomArmor

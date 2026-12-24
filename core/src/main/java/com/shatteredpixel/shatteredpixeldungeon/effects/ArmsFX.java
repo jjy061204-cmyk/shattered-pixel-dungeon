@@ -34,6 +34,9 @@ public class ArmsFX extends Image {
 	//침식이 터짐·지진·빛과 어둠의 폭발·나락의 폭발 (줄 하나)
 	public static final int ROOTS = 19, QUAKE = 20, POLAR = 21, ABYSS = 22;
 
+	//사인검: 범의 발톱 (참격처럼 줄 셋)
+	public static final int TIGER = 23;
+
 	private static final int SIZE = 48, FRAMES = 7;
 	private static final float FRAME_TIME = 0.045f;
 
