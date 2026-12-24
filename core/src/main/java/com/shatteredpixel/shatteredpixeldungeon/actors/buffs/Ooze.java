@@ -82,6 +82,11 @@ public class Ooze extends Buff implements Buff.DOTbuff {
 		if (target != null) target.needsIncomingDOTUpdate = true;
 	}
 
+	//모드: 더 길게 남아 있으면 그대로 둠 (자객이 바른 구의 점액)
+	public void atLeast( float left ){
+		if (this.left < left) set( left );
+	}
+
 	public void extend( float duration ) {
 		left += duration;
 		if (target != null) target.needsIncomingDOTUpdate = true;

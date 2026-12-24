@@ -131,6 +131,9 @@ public class HighGrass {
 				// absolute max drop rate is ~1/6.5 with footwear of nature, ~1/18 without
 				lootChance *= PetrifiedSeed.grassLootMultiplier();
 
+				//모드: 자객은 섞을 씨앗을 잘 찾아냄
+				if (com.shatteredpixel.shatteredpixeldungeon.items.OilKit.isCutthroat( ch )) lootChance *= com.shatteredpixel.shatteredpixeldungeon.items.OilKit.SEED_LUCK;
+
 				//vault level spawns significantly fewer seeds from grass
 				if (Dungeon.level instanceof VaultLevel){
 					lootChance /= 3;

@@ -1168,6 +1168,7 @@ public abstract class Mob extends Char {
 
 			//모드: 테이머가 잡을 수 있게 쓰러진 기운이 잠깐 남음
 			TamerPartner.onEnemyDeath( this, cause );
+			com.shatteredpixel.shatteredpixeldungeon.items.OilKit.onKill( this );   //모드: 자객이 짐승 기름을 거둠
 
 			if (cause == Dungeon.hero || cause instanceof Weapon || cause instanceof Weapon.Enchantment){
 				if (Dungeon.hero.hasTalent(Talent.LETHAL_MOMENTUM)

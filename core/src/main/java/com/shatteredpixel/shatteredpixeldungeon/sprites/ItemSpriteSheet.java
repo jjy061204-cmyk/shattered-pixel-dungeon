@@ -1248,6 +1248,9 @@ public class ItemSpriteSheet {
 	public static final int WAND_EARTH_CORE     =                    xy(8, 56); //대지의 마법 막대 (대지의 핵을 품은 것)
 	public static final int WAND_WORLD_TREE     =                    xy(9, 56); //세계수의 마법 막대
 	public static final int WAND_ABYSS          =                    xy(10, 56); //나락의 마법 막대
+	public static final int OIL_KIT             =                    xy(12, 56); //자객: 기름 추출 세트 (tools/art-src/cutthroat/art.py)
+	public static final int ANIMAL_OIL          =                    xy(13, 56);
+	public static final int PLANT_OIL           =                    xy(14, 56);
 	public static final int TIER4_HOLDER        =                    xy(11, 56); //안내서의 '4티어 장비' 자리
 	public static final int ERODED_LONGSWORD    =                    xy(1, 57); //침식된 장검
 	public static final int ERODED_BATTLE_AXE   =                    xy(2, 57); //침식된 전투 도끼
@@ -1263,6 +1266,9 @@ public class ItemSpriteSheet {
 		assignItemRect( EARTH_CORE, 15, 16 );
 		assignItemRect( ABYSS_ROOT, 15, 16 );
 		assignItemRect( TIER4_HOLDER, 16, 16 );
+		assignItemRect( OIL_KIT, 15, 16 );
+		assignItemRect( ANIMAL_OIL, 16, 16 );
+		assignItemRect( PLANT_OIL, 16, 16 );
 		assignItemRect( WAND_PRISM, 16, 16 );
 		assignItemRect( WAND_DESTRUCTION, 16, 16 );
 		assignItemRect( WAND_LIGHT_DARK, 16, 16 );

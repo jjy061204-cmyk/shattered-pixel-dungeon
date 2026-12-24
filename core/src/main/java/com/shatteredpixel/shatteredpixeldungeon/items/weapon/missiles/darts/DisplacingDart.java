@@ -48,6 +48,13 @@ public class DisplacingDart extends TippedDart {
 			return super.proc(attacker, defender, damage);
 		}
 
+		displace( attacker, defender );
+		
+		return super.proc(attacker, defender, damage);
+	}
+
+	//모드: 자객의 소실초 기름도 같은 방식으로 날려 보냄
+	public static void displace( Char attacker, Char defender ){
 		//attempts to teleport the enemy to a position 8-10 cells away from the hero
 		//prioritizes the closest visible cell to the defender, or closest non-visible if no visible are present
 		//grants vision on the defender if teleport goes to non-visible
@@ -104,7 +111,5 @@ public class DisplacingDart extends TippedDart {
 			}
 		
 		}
-		
-		return super.proc(attacker, defender, damage);
 	}
 }

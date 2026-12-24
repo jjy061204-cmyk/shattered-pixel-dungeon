@@ -274,6 +274,8 @@ public enum Talent {
 	CLIFF_EDGE(417, 3), GRAINS_TO_MOUNTAIN(418, 3), STAR_MAJESTY(419, 3),
 	//모드: 사냥꾼 투척수 T3 (되돌려 잡기 · 묵직한 투척 · 뭐든지 투척)
 	RETURNING_GRIP(420, 3), HEFTY_THROW(421, 3), ANYTHING_FLIES(422, 3),
+	//모드: 도적 자객 T3 (12-25, items/BladeOil)
+	CLINGING_BLEND(423, 3), LAYERED_COAT(424, 3), OPEN_WOUNDS(425, 3),
 	//모드: 어나더 테이머 '소환사' T1 (소환사의 간식 · 비전의 잉크 · 성좌의 연계 · 수호 문양)
 	SUMMONERS_SNACK(403), ARCANE_INK(404), ASTRAL_LINK(405), WARD_SIGIL(406),
 	//소환사 T2 (별빛 성장 · 소환 훈련 · 에테르 육체 · 공명하는 휴식 · 별의 배열)
@@ -1735,6 +1737,9 @@ public enum Talent {
 				break;
 			case THROWER:
 				Collections.addAll(tierTalents, RETURNING_GRIP, HEFTY_THROW, ANYTHING_FLIES);
+				break;
+			case CUTTHROAT:
+				Collections.addAll(tierTalents, CLINGING_BLEND, LAYERED_COAT, OPEN_WOUNDS);
 				break;
 			case EDGE_GAMBLER:
 				Collections.addAll(tierTalents, CLIFF_EDGE, GRAINS_TO_MOUNTAIN, STAR_MAJESTY);

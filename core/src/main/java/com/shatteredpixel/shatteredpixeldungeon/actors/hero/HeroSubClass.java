@@ -78,7 +78,9 @@ public enum HeroSubClass {
 	CHIP_SHOOTER(HeroIcon.CHIP_SHOOTER),
 	EDGE_GAMBLER(HeroIcon.EDGE_GAMBLER),
 	//모드: 사냥꾼의 세 번째 전직 (12-25) — 아무 물건이나 투척 슬롯에 등록해 투척 무기로 던짐
-	THROWER(HeroIcon.THROWER);
+	THROWER(HeroIcon.THROWER),
+	//모드: 도적의 세 번째 전직 (12-25) — 무기에 기름과 씨앗을 섞어 바름
+	CUTTHROAT(HeroIcon.CUTTHROAT);
 
 	int icon;
 
