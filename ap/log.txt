@@ -1,0 +1,148 @@
+Note: /home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/SPD-classes/src/main/java/com/watabou/noosa/TextInput.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+Note: /home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/desktop/src/main/java/com/shatteredpixel/shatteredpixeldungeon/AutoPlay.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+[Controllers] added manager for application, 1 managers active
+[GAME] @@ 던전의 25층으로 올라왔다.
+[GAME] @@ 던전의 10층으로 돌아왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 초보 탐험가 (6레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 능숙한 탐험가 (12레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 베테랑 탐험가 (18레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+AP START p16_tengu 화면층=10 level=PrisonBossLevel feel=NONE view=12/12 lvl=19 HT=110 +5
+AP ROOM p16_tengu 뒤집힘=true 들어온 자리=22,15 지형 8 올라갈 계단=10,4 지형 7 거리=막힘 둘레=막힘 누름=true 잠김=false 열쇠=IronKey@7,19 닿음
+AP   t1 boss=- enemies=0 taken=0 max=0
+[GAME] -- 텐구 암살자: "잡았다, 전사!" 
+1
+[GAME] 숨겨진 독 다트 함정이(가) 발동했다!
+[GAME] ** 당신은 중독되었다!
+[GAME] 숨겨진 독 다트 함정이(가) 발동했다!
+50
+[GAME] 숨겨진 독 다트 함정이(가) 발동했다!
+[GAME] 숨겨진 독 다트 함정이(가) 발동했다!
+67
+[GAME] 숨겨진 독 다트 함정이(가) 발동했다!
+[GAME] 숨겨진 독 다트 함정이(가) 발동했다!
+44
+[GAME] 숨겨진 독 다트 함정이(가) 발동했다!
+AP   t21 boss=Tengu 162+0/300 enemies=0 taken=65 max=15
+[GAME] 숨겨진 독 다트 함정이(가) 발동했다!
+[GAME] -- 텐구 암살자: "재미 좀 보겠군..." 
+AP PAUSE t25
+[GAME] -- 텐구 암살자: "넌 내 것이다, 전사!" 
+AP   t41 boss=Tengu 75+0/300 enemies=0 taken=154 max=19
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] @@ 배지 해금: 고철 땡처리 (동굴의 끝에 있는 보스를 처치)
+[GAME] -- 텐구 암살자: "마침내 자유로구나..." 
+[GAME] ++ 위로 올라가는 길이 열렸다!
+AP WIN p16_tengu
+AP ROOM 이긴 뒤 뒤집힘=true 들어온 자리=22,15 지형 8 올라갈 계단=10,4 지형 7 거리=21 둘레=20 누름=true 잠김=false 열쇠=IronKey@9,30 닿음
+   올라가는 중 10,25 켜진 효과=3
+   올라가는 중 10,25 켜진 효과=3
+   올라가는 중 10,25 켜진 효과=3
+   올라가는 중 10,25 켜진 효과=3
+AP   t61 boss=- enemies=0 taken=235 max=22
+   올라가는 중 10,25 켜진 효과=3
+   올라가는 중 10,25 켜진 효과=3
+   올라가는 중 10,25 켜진 효과=3
+   올라가는 중 10,25 켜진 효과=3
+   올라가는 중 10,25 켜진 효과=3
+   올라가는 중 10,25 켜진 효과=3
+   올라가는 중 10,25 켜진 효과=3
+   올라가는 중 10,25 켜진 효과=3
+   올라가는 중 10,25 켜진 효과=3
+   올라가는 중 10,25 켜진 효과=3
+   올라가는 중 10,25 켜진 효과=3
+   올라가는 중 10,25 켜진 효과=3
+   올라가는 중 10,25 켜진 효과=3
+   올라가는 중 10,25 켜진 효과=3
+   올라가는 중 10,25 켜진 효과=3
+   올라가는 중 10,25 켜진 효과=3
+   올라가는 중 10,25 켜진 효과=3
+   올라가는 중 10,25 켜진 효과=3
+   올라가는 중 10,25 켜진 효과=3
+   올라가는 중 10,25 켜진 효과=3
+AP   t81 boss=- enemies=0 taken=235 max=22
+   올라가는 중 10,25 켜진 효과=3
+   올라가는 중 10,25 켜진 효과=3
+   올라가는 중 10,25 켜진 효과=3
+   올라가는 중 10,25 켜진 효과=3
+   올라가는 중 10,25 켜진 효과=3
+   올라가는 중 10,25 켜진 효과=3
+   올라가는 중 10,25 켜진 효과=3
+   올라가는 중 10,25 켜진 효과=3
+   올라가는 중 10,25 켜진 효과=3
+   올라가는 중 10,25 켜진 효과=3
+   올라가는 중 10,25 켜진 효과=3
+   올라가는 중 10,25 켜진 효과=3
+   올라가는 중 10,25 켜진 효과=3
+   올라가는 중 10,25 켜진 효과=3
+   올라가는 중 10,25 켜진 효과=3
+   올라가는 중 10,25 켜진 효과=3
+   올라가는 중 10,25 켜진 효과=3
+   올라가는 중 10,25 켜진 효과=3
+   올라가는 중 10,25 켜진 효과=3
+   올라가는 중 10,25 켜진 효과=3
+AP   t101 boss=- enemies=0 taken=235 max=22
+   올라가는 중 10,25 켜진 효과=3
+   올라가는 중 10,25 켜진 효과=3
+   올라가는 중 10,25 켜진 효과=3
+   올라가는 중 10,25 켜진 효과=3
+   올라가는 중 10,25 켜진 효과=3
+   올라가는 중 10,25 켜진 효과=3
+   올라가는 중 10,25 켜진 효과=3
+   올라가는 중 10,25 켜진 효과=3
+   올라가는 중 10,25 켜진 효과=3
+   올라가는 중 10,25 켜진 효과=3
+   올라가는 중 10,25 켜진 효과=3
+   올라가는 중 10,25 켜진 효과=3
+   올라가는 중 10,25 켜진 효과=3
+   올라가는 중 10,25 켜진 효과=3
+   올라가는 중 10,25 켜진 효과=3
+   올라가는 중 10,25 켜진 효과=3
+   올라가는 중 10,25 켜진 효과=3
+   올라가는 중 10,25 켜진 효과=3
+AP NOT UP p16_tengu
+AP END p16_tengu turns=118 taken=235 maxHit=22 dodges=2 trapped=0 events={strike_SHURIKEN=2}
+AP DONE
