@@ -174,7 +174,7 @@ public class SpiritBow extends Weapon {
 			Sample.INSTANCE.play( Assets.Sounds.CHARGEUP, 0.7f, 1.1f );
 			new Flare( 8, 40 ).color( 0x58C8FF, true ).show( hero.sprite, 2.2f );
 			ArcaneBowFX.motes( hero.sprite, 30 );
-			ArcaneBowFX.burst( hero.sprite.center(), true );
+			ArcaneBowFX.burst( hero.sprite.center(), false );
 		} else {
 			Sample.INSTANCE.play( Assets.Sounds.EVOKE );
 			if (to == Form.WARDEN) hero.sprite.emitter().burst( LeafParticle.GENERAL, 16 );
@@ -369,7 +369,8 @@ public class SpiritBow extends Weapon {
 		}
 		
 		if (effectDesc( form ) != null) info += "\n\n" + effectDesc( form );
-		if (canTransform( Dungeon.hero )) info += "\n\n" + Messages.get( SpiritBow.class, "power_info", formName( ofSubclass( Dungeon.hero ) ) );
+		if (canTransform( Dungeon.hero )) info += "\n\n" + Messages.get( SpiritBow.class, "power_info", formName( ofSubclass( Dungeon.hero ) ) )
+				+ (canEvolve( Dungeon.hero ) ? "" : " " + Messages.get( SpiritBow.class, "power_later" ));
 		if (canEvolve( Dungeon.hero ))    info += "\n\n" + Messages.get( SpiritBow.class, "evolve_info", formName( Form.ARCANE ) );
 
 		switch (augment) {
