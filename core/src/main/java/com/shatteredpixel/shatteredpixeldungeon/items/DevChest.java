@@ -29,9 +29,6 @@ public class DevChest extends Item {
 
 	public static final String AC_OPEN = "OPEN";
 
-	//한 화면에 보여줄 항목 수
-	private static final int PER_PAGE = 6;
-
 	{
 		image = ItemSpriteSheet.CRYSTAL_CHEST;
 		defaultAction = AC_OPEN;
@@ -85,19 +82,19 @@ public class DevChest extends Item {
 
 	//개발자 상자 창: 모든 아이템을 분류별 제목 아래 아이콘 격자로 한 화면에 늘어놓고 위아래로 넘겨 봄.
 	// 아이콘을 누르면 바로 받고, 창은 열린 채로 남아 여러 개를 연달아 고를 수 있음.
-	// 아래 단추로 받을 개수(쌓이는 아이템)와 강화 수치(강화할 수 있는 아이템)를 정함. 마지막 위치와 설정은 기억함
+	// 아래 막대로 받을 개수(쌓이는 아이템)와 강화 수치(강화할 수 있는 아이템·유물·장신구)를 정함. 마지막 위치와 설정은 기억함
 	private static void showCategories( final int page ){
 		GameScene.show( new WndDevChest() );
 	}
 
 	//개발자 상자 창 (쪽 넘김 방식): 위에서 분류를 고르고, 가운데에 아이콘과 이름이 함께 적힌 단추가 쪽마다 늘어섬.
-	// 아이템 단추를 누르면 바로 받고 창은 그대로. 아래 단추로 쪽을 넘기고, 받을 개수와 강화 수치를 정함.
+	// 아이템 단추를 누르면 바로 받고 창은 그대로. 아래에서 쪽을 넘기고, 막대를 끌어 받을 개수와 강화 수치를 정함.
 	// 마지막으로 보던 분류·쪽과 설정은 기억함
 	public static class WndDevChest extends com.shatteredpixel.shatteredpixeldungeon.ui.Window {
 
-		private static final int[] QTY = { 1, 5, 20, 100 };
-		private static final int[] LVL = { 0, 1, 3, 6, 10 };
-		private static int qtyIdx = 0, lvlIdx = 0;
+		private static final int MAX_QTY = 100, MAX_LVL = 20;
+		//골라 둔 값 (분류를 옮겨도 남음. 유물처럼 끝값이 낮은 분류에서는 그 끝값까지만 씀)
+		private static int qty = 1, lvl = 0;
 		private static int catIdx = 0, page = 0;
 		private static boolean pickingCategory = false;
 
@@ -114,6 +111,11 @@ public class DevChest extends Item {
 		private final com.shatteredpixel.shatteredpixeldungeon.ui.RenderedTextBlock pageTxt;
 		private final com.shatteredpixel.shatteredpixeldungeon.ui.RenderedTextBlock got;
 		private final float gotY;
+		private final float pageTop;
+		private final com.shatteredpixel.shatteredpixeldungeon.ui.SliderBar qtyBar, lvlBar;
+		//지금 분류에서 개수를 쓰는지, 강화 수치의 끝값 (0이면 강화가 없는 분류)
+		private boolean qtyUsed = true;
+		private int maxLvl = MAX_LVL;
 
 		public WndDevChest(){
 			super();
@@ -123,7 +125,8 @@ public class DevChest extends Item {
 			if (catIdx >= cats.size()) catIdx = 0;
 
 			boolean wide = com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene.landscape();
-			int w = wide ? 240 : 140;
+			//창 틀까지 화면 안에 들어오게 (예전엔 양옆이 잘렸음)
+			int w = Math.min( wide ? 240 : 140, (int) com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene.uiCamera.width - chrome.marginHor() );
 			int h = Math.min( (int) com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene.uiCamera.height - 20, wide ? 210 : 260 );
 			resize( w, h );
 			cols = wide ? 3 : 2;
@@ -160,26 +163,27 @@ public class DevChest extends Item {
 			add( prevCat ); add( nextCat ); add( catBtn );
 			gridTop = cy + 18;
 
-			//아래: 개수·강화, 그 위에 쪽 넘김, 그 위에 받은 아이템 표시
-			com.shatteredpixel.shatteredpixeldungeon.ui.RedButton qtyBtn = new com.shatteredpixel.shatteredpixeldungeon.ui.RedButton( qtyLabel(), 7 ){
+			//아래: 개수·강화 막대, 그 위에 쪽 넘김, 그 위에 받은 아이템 표시
+			qtyBar = new com.shatteredpixel.shatteredpixeldungeon.ui.SliderBar( 1, MAX_QTY, qty ){
 				@Override
-				protected void onClick() {
-					qtyIdx = (qtyIdx + 1) % QTY.length;
-					text( qtyLabel() );
-				}
-			};
-			com.shatteredpixel.shatteredpixeldungeon.ui.RedButton lvlBtn = new com.shatteredpixel.shatteredpixeldungeon.ui.RedButton( lvlLabel(), 7 ){
+				protected String label( int v ){ return qtyUsed ? txt( "qty", v ) : txt( "qty_none" ); }
 				@Override
-				protected void onClick() {
-					lvlIdx = (lvlIdx + 1) % LVL.length;
-					text( lvlLabel() );
-				}
+				protected void onChange( int v ){ qty = v; }
 			};
-			qtyBtn.setRect( 0, h - 16, w / 2f - 1, 16 );
-			lvlBtn.setRect( w / 2f + 1, h - 16, w / 2f - 1, 16 );
-			add( qtyBtn ); add( lvlBtn );
+			lvlBar = new com.shatteredpixel.shatteredpixeldungeon.ui.SliderBar( 0, MAX_LVL, lvl ){
+				@Override
+				protected String label( int v ){ return maxLvl > 0 ? txt( "lvl", v ) : txt( "lvl_none" ); }
+				@Override
+				protected void onChange( int v ){ lvl = v; }
+			};
+			int barH = com.shatteredpixel.shatteredpixeldungeon.ui.SliderBar.HEIGHT;
+			float barTop = h - (wide ? barH : 2 * barH + 3);
+			qtyBar.setRect( 0, barTop, wide ? w / 2f - 3 : w, barH );
+			lvlBar.setRect( wide ? w / 2f + 3 : 0, h - barH, wide ? w / 2f - 3 : w, barH );
+			add( qtyBar ); add( lvlBar );
 
-			float py = h - 34;
+			pageTop = barTop - 19;
+			float py = pageTop;
 			com.shatteredpixel.shatteredpixeldungeon.ui.RedButton prevPage = new com.shatteredpixel.shatteredpixeldungeon.ui.RedButton( txt( "prev" ), 7 ){
 				@Override
 				protected void onClick() {
@@ -223,6 +227,7 @@ public class DevChest extends Item {
 			cells.clear();
 			if (page >= pageCount()) page = pageCount() - 1;
 
+			setBars();
 			catBtn.text( pickingCategory ? txt( "pick_category" ) : Messages.titleCase( cats.get( catIdx ).title() ) );
 
 			float cw = (width - (cols - 1)) / (float) cols;
@@ -246,7 +251,7 @@ public class DevChest extends Item {
 					b = new com.shatteredpixel.shatteredpixeldungeon.ui.RedButton( label, 6 ){
 						@Override
 						protected void onClick() {
-							String name = give( cls, QTY[qtyIdx], LVL[lvlIdx] );
+							String name = give( cls, qtyUsed ? qty : 1, Math.min( lvl, maxLvl ) );
 							if (name != null) showGot( name );
 						}
 					};
@@ -261,7 +266,7 @@ public class DevChest extends Item {
 			}
 
 			pageTxt.text( (page + 1) + "/" + pageCount() );
-			pageTxt.setPos( (width - pageTxt.width()) / 2f, height - 34 + (16 - pageTxt.height()) / 2f );
+			pageTxt.setPos( (width - pageTxt.width()) / 2f, pageTop + (16 - pageTxt.height()) / 2f );
 		}
 
 		private void showGot( String name ){
@@ -269,15 +274,32 @@ public class DevChest extends Item {
 			got.setPos( (width - got.width()) / 2f, gotY );
 		}
 
-		private static String qtyLabel(){ return txt( "qty", QTY[qtyIdx] ); }
-		private static String lvlLabel(){ return txt( "lvl", LVL[lvlIdx] ); }
+		//분류에 맞춰 막대의 끝값을 바꾸고, 쓸 데 없는 막대는 흐리게
+		private int barsFor = -1;
+		private void setBars(){
+			if (barsFor == catIdx) return;
+			barsFor = catIdx;
+			qtyUsed = false;
+			maxLvl = 0;
+			for (Class<?> cls : itemClasses( cats.get( catIdx ) )){
+				Item it = (Item) Reflection.newInstance( cls );
+				if (it == null) continue;
+				if (it.stackable) qtyUsed = true;
+				maxLvl = Math.max( maxLvl, maxLevel( it ) );
+			}
+			qtyBar.set( 1, MAX_QTY, qtyUsed ? qty : 1, qtyUsed );
+			lvlBar.set( 0, Math.max( 1, maxLvl ), maxLvl > 0 ? lvl : 0, maxLvl > 0 );
+		}
+
+		//꺼낼 때 붙일 수 있는 가장 높은 강화 수치
+		private static int maxLevel( Item it ){
+			if (it instanceof com.shatteredpixel.shatteredpixeldungeon.items.artifacts.Artifact) return 10;
+			if (it instanceof com.shatteredpixel.shatteredpixeldungeon.items.trinkets.Trinket) return 3;
+			return it.isUpgradable() ? MAX_LVL : 0;
+		}
 	}
 
 	//선택한 아이템을 감정된 상태로 가방에 넣음 (가방이 가득 차면 발밑에 떨어뜨림)
-	private static void give( Class<?> cls ){
-		give( cls, 1, 0 );
-	}
-
 	private static String give( Class<?> cls, int qty, int lvl ){
 		Item item = (Item) Reflection.newInstance(cls);
 		if (item == null) return null;
@@ -285,12 +307,18 @@ public class DevChest extends Item {
 		item.identify();
 		//쌓이는 아이템은 고른 개수만큼, 강화할 수 있는 아이템은 고른 수치까지 강화
 		if (item.stackable && qty > 1) item.quantity( qty );
-		if (lvl > 0 && item.isUpgradable()){
-			for (int i = 0; i < lvl; i++) item.upgrade();
+		lvl = Math.min( lvl, WndDevChest.maxLevel( item ) );
+		if (lvl > 0){
+			//유물은 화면에 보이는 수치(0~10)로 맞춤. 단계가 적은 유물(샌들 3·사슬과 모래시계 5)은 가장 가까운 단계
+			if (item instanceof com.shatteredpixel.shatteredpixeldungeon.items.artifacts.Artifact){
+				((com.shatteredpixel.shatteredpixeldungeon.items.artifacts.Artifact) item).transferUpgrade( lvl );
+			} else {
+				for (int i = 0; i < lvl; i++) item.upgrade();
+			}
 		}
 		//현대 세계 코인은 넉넉하게 1000개
 		if (item instanceof com.shatteredpixel.shatteredpixeldungeon.items.modern.ModernCoin) item.quantity(1000);
-		String name = Messages.titleCase(item.name());
+		String name = Messages.titleCase(item.title());
 		if (item.collect()){
 			GLog.p(txt("got", name));
 		} else {

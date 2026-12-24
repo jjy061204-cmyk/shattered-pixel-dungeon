@@ -69,6 +69,11 @@ public class WndSummonBook extends Window {
 
 	//나와 있는 소환수 먼저, 그다음 별이 높은 순·레벨이 높은 순
 	private ArrayList<Mob> sorted(){
+		return order( cap );
+	}
+
+	//지금 거르개에 맞는 소환수 (소환수 창에서 앞뒤로 넘길 때도 이 차례)
+	static ArrayList<Mob> order( TamingCapsule cap ){
 		ArrayList<Mob> active = TamerPartner.activePartners();
 		ArrayList<Mob> rest = new ArrayList<>( cap.stored );
 		Collections.sort( rest, new java.util.Comparator<Mob>(){
