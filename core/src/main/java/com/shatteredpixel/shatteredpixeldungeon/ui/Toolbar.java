@@ -165,7 +165,7 @@ public class Toolbar extends Component {
 
 									@Override
 									public boolean itemSelectable(Item item) {
-										return item.defaultAction() != null;
+										return item.quickAction() != null;
 									}
 
 									@Override
@@ -178,7 +178,7 @@ public class Toolbar extends Component {
 							} else {
 
 								item.execute(Dungeon.hero);
-								if (item.usesTargeting) {
+								if (item.quickTargets()) {
 									QuickSlotButton.useTargeting(idx);
 								}
 							}
@@ -461,7 +461,7 @@ public class Toolbar extends Component {
 								public void onSelect(int idx, boolean alt) {
 									super.onSelect(idx, alt);
 									Item item = items.get(idx);
-									if (alt && item.defaultAction() != null) {
+									if (alt && item.quickAction() != null) {
 										item.execute(Dungeon.hero);
 									} else {
 										InventoryPane.clearTargetingSlot();

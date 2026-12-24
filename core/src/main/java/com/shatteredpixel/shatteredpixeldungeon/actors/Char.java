@@ -1162,6 +1162,7 @@ public abstract class Char extends Actor {
 	private static HashSet<Class> NO_ARMOR_PHYSICAL_SOURCES = new HashSet<>();
 	{
 		NO_ARMOR_PHYSICAL_SOURCES.add(CrystalSpire.SpireSpike.class);
+		NO_ARMOR_PHYSICAL_SOURCES.add(com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ThrowerBelt.Thud.class);   //모드: 투척수의 추가 피해
 		NO_ARMOR_PHYSICAL_SOURCES.add(GnollGeomancer.Boulder.class);
 		NO_ARMOR_PHYSICAL_SOURCES.add(GnollGeomancer.GnollRockFall.class);
 		NO_ARMOR_PHYSICAL_SOURCES.add(GnollRockfallTrap.class);

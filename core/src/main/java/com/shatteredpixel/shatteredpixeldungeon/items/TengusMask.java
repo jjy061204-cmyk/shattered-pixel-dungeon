@@ -133,6 +133,10 @@ public class TengusMask extends Item {
 			Buff.affect(curUser, com.shatteredpixel.shatteredpixeldungeon.actors.buffs.LuckyChips.class)
 					.gain( com.shatteredpixel.shatteredpixeldungeon.items.gacha.Gacha.EDGE_CHIPS );
 		}
+		//모드: 사냥꾼 투척수는 투척 슬롯 버튼
+		if (way == HeroSubClass.THROWER){
+			Buff.affect(curUser, com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ThrowerBelt.class).refreshButton();
+		}
 		if (way == HeroSubClass.FLYING_BLADE){
 			Buff.affect(curUser, com.shatteredpixel.shatteredpixeldungeon.actors.buffs.FlyingClay.class).refreshButton();
 		}

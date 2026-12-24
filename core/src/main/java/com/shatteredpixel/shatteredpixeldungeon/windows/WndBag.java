@@ -338,7 +338,7 @@ public class WndBag extends WndTabbed {
 
 			@Override
 			protected boolean onLongClick() {
-				if (selector == null && item.defaultAction() != null) {
+				if (selector == null && item.quickAction() != null) {
 					hide();
 					QuickSlotButton.set( item );
 					return true;

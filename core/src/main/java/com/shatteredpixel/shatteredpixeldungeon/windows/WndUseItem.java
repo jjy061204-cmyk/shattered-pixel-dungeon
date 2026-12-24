@@ -62,7 +62,7 @@ public class WndUseItem extends WndInfoItem {
 							item.execute(Dungeon.hero, action);
 						}
 						Item.updateQuickslot();
-						if (action.equals(item.defaultAction()) && item.usesTargeting && owner == null) {
+						if (action.equals(item.quickAction()) && item.quickTargets() && owner == null) {
 							InventoryPane.useTargeting();
 						}
 					}
@@ -71,7 +71,7 @@ public class WndUseItem extends WndInfoItem {
 				buttons.add(btn);
 				add(btn);
 
-				if (action.equals(item.defaultAction())) {
+				if (action.equals(item.quickAction())) {
 					btn.textColor(TITLE_COLOR);
 				}
 

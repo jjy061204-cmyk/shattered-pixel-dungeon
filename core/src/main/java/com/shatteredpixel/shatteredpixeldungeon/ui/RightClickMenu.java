@@ -58,8 +58,8 @@ public class RightClickMenu extends Component {
 
 	public RightClickMenu(Item item){
 		ArrayList<String> actions = item.actions(Dungeon.hero);
-		if (actions.remove(item.defaultAction())) {
-			actions.add(0, item.defaultAction());
+		if (actions.remove(item.quickAction())) {
+			actions.add(0, item.quickAction());
 		}
 		String[] options = actions.toArray(new String[0]);
 		this.item = item;
@@ -128,7 +128,7 @@ public class RightClickMenu extends Component {
 					if (item != null){
 						item.execute(Dungeon.hero, options[finalI]);
 
-						if (options[finalI].equals(item.defaultAction()) && item.usesTargeting){
+						if (options[finalI].equals(item.quickAction()) && item.quickTargets()){
 							InventoryPane.useTargeting();
 						}
 					}
@@ -138,7 +138,7 @@ public class RightClickMenu extends Component {
 				}
 			};
 			if (item != null){
-				if (options[i].equals(item.defaultAction())) {
+				if (options[i].equals(item.quickAction())) {
 					buttons[i].textColor(Window.TITLE_COLOR);
 				}
 				buttons[i].text(item.actionName(options[i], Dungeon.hero));

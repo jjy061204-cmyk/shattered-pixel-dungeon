@@ -64,6 +64,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		list.add( new Sc( "p03_fairy", 3, null, false, "fairy" ) );
 		list.add( new Sc( "p03_coin", 3, null, false, "coin" ) );
 		list.add( new Sc( "p03_msub", 3, null, false, "msub" ) );
+		list.add( new Sc( "p03_thrower", 3, null, false, "thrower" ) );
 		for (int p : new int[]{ 2, 3, 4, 5, 7, 8, 9, 10 }) list.add( new Sc( "p" + (p < 10 ? "0" : "") + p + "_early", p, null, false, "early" ) );
 		list.add( new Sc( "p25_ending", 25, null, false, "end" ) );
 		if (a.length > 0 && !a[0].isEmpty()) for (Iterator<Sc> it = list.iterator(); it.hasNext();) if (!it.next().name.matches( a[0] )) it.remove();
@@ -77,7 +78,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		SPDSettings.intro( false );
 		SPDSettings.language( Languages.KOREAN );
 		SPDSettings.challenges( Challenges.INVERTED_DUNGEON );
-		if (!list.isEmpty() && list.get( 0 ).kind.matches( "book|start|shop|coin|msub" )){ cfg.setWindowedMode( 675, 1500 ); SPDSettings.put( SPDSettings.KEY_FULLSCREEN, false ); SPDSettings.scale( 5 ); SPDSettings.interfaceSize( 0 ); }   //세로 휴대폰 화면 (135x300칸)
+		if (!list.isEmpty() && list.get( 0 ).kind.matches( "book|start|shop|coin|msub|thrower" )){ cfg.setWindowedMode( 675, 1500 ); SPDSettings.put( SPDSettings.KEY_FULLSCREEN, false ); SPDSettings.scale( 5 ); SPDSettings.interfaceSize( 0 ); }   //세로 휴대폰 화면 (135x300칸)
 		else cfg.setWindowedMode( 900, 720 );
 		cfg.disableAudio( true );
 		new Lwjgl3Application( new AutoPlay(), cfg );
@@ -119,6 +120,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 			GamesInProgress.curSlot = 1; GamesInProgress.selectedClass = HeroClass.WARRIOR;
 			if (!list.isEmpty() && list.get( 0 ).kind.matches( "overlap|book|fairy" )){ GamesInProgress.selectedClass = HeroClass.TAMER; AnotherMode.unlock( HeroClass.TAMER ); AnotherMode.selected = true; }
 			if (!list.isEmpty() && list.get( 0 ).kind.equals( "coin" )) GamesInProgress.selectedClass = HeroClass.GAMBLER;
+			if (!list.isEmpty() && list.get( 0 ).kind.equals( "thrower" )) GamesInProgress.selectedClass = HeroClass.HUNTRESS;
 			if (!list.isEmpty() && list.get( 0 ).kind.equals( "msub" )){ GamesInProgress.selectedClass = HeroClass.GAMBLER; AnotherMode.unlock( HeroClass.GAMBLER ); AnotherMode.selected = true; }
 			Dungeon.hero = null; Dungeon.daily = false; Dungeon.initSeed();
 			InterlevelScene.mode = InterlevelScene.Mode.DESCEND;
@@ -664,6 +666,65 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		next();
 	}
 
+	//사냥꾼 투척수: 가면 창 → 등록할 수 있는 것·없는 것 → 배율 셈 → 슬롯 창 → 퀵슬롯으로 던지기·줍기 → 장착한 채 던지기 → 횃불 묶음 → 되돌려 잡기 → 그 밖의 물건·물약 속성 → 저장 → 영어·가로
+	int ts = 0, tc = 0; ThrowerBelt tb; String t0; com.shatteredpixel.shatteredpixeldungeon.items.Item tSword, tArmor, tTorch, tWand;
+	<T extends com.shatteredpixel.shatteredpixeldungeon.items.Item> T give( T it ){ it.identify( false ); it.collect(); return it; }
+	String tstate( Hero h ){ String fl = ""; for (com.shatteredpixel.shatteredpixeldungeon.items.Heap q : Dungeon.level.heaps.valueList()) for (com.shatteredpixel.shatteredpixeldungeon.items.Item i : q.items) if (Dungeon.level.distance( q.pos, h.pos ) <= 8 && !(i instanceof com.shatteredpixel.shatteredpixeldungeon.items.Gold)) fl += " " + i.name() + "@" + Dungeon.level.distance( q.pos, mt.pos ); String qs = ""; for (int i = 0; i < 6; i++){ com.shatteredpixel.shatteredpixeldungeon.items.Item q = Dungeon.quickslot.getItem( i ); qs += q == null ? " -" : " " + q.name() + "x" + q.quantity(); } return "표적 " + mt.HP + "/" + mt.HT + buffsOf( mt ) + " | 바닥" + fl + " | 퀵슬롯" + qs + " | 슬롯 " + tb.used(); }
+	void pickAll( Hero h ){ for (com.shatteredpixel.shatteredpixeldungeon.items.Heap q : Dungeon.level.heaps.valueList().toArray( new com.shatteredpixel.shatteredpixeldungeon.items.Heap[0] )) if (Dungeon.level.distance( q.pos, h.pos ) <= 8 && q.type == com.shatteredpixel.shatteredpixeldungeon.items.Heap.Type.HEAP) while (!q.isEmpty()){ com.shatteredpixel.shatteredpixeldungeon.items.Item i = q.pickUp(); i.collect(); } }
+	void toss( Hero h, com.shatteredpixel.shatteredpixeldungeon.items.Item i ){ i.setCurrent( h ); i.cast( h, mt.pos ); }
+	void treset( Hero h ){ mreset( h, 400 ); mt.defenseSkill = 0; mt2.destroy(); if (mt2.sprite != null) mt2.sprite.killAndErase(); for (com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Blob b : Dungeon.level.blobs.values()) b.fullyClear(); }
+	void throwStep( Hero h ) throws Exception {
+		waitUntil = System.currentTimeMillis() + 900; ts++; int k = 0;
+		if (ts == ++k){ Gdx.graphics.setWindowedMode( 675, 1500 ); waitUntil += 4000; return; }
+		if (ts == ++k){ for (Mob m : Dungeon.level.mobs.toArray( new Mob[0] )){ m.destroy(); if (m.sprite != null) m.sprite.killAndErase(); } h.lvl = 20; h.STR = 20; h.updateHT( true );
+			give( new com.shatteredpixel.shatteredpixeldungeon.items.bags.MagicalHolster() ); com.shatteredpixel.shatteredpixeldungeon.items.TengusMask tm = new com.shatteredpixel.shatteredpixeldungeon.items.TengusMask(); tm.collect(); tm.execute( h, "WEAR" ); return; }
+		if (ts == ++k){ shot( "mask", 1 ); coinFits( "전직 고르기" ); GameScene.show( new com.shatteredpixel.shatteredpixeldungeon.windows.WndInfoSubclass( HeroClass.HUNTRESS, HeroSubClass.THROWER ) ); return; }
+		if (ts == ++k){ shot( "info", 1 ); coinFits( "투척수 설명" ); closeAll(); h.belongings.getItem( com.shatteredpixel.shatteredpixeldungeon.items.TengusMask.class ).execute( h, "WEAR" ); return; }
+		if (ts == ++k){ tap( text( top(), "_투척수_" ) != null ? "_투척수_" : "투척수" ); return; }
+		if (ts == ++k){ tap( "예, 결정했습니다" ); waitUntil += 1500; return; }
+		if (ts == ++k){ closeAll(); tb = ThrowerBelt.of( h ); log( "THROW 전직=" + h.subClass + " 버튼=" + (com.shatteredpixel.shatteredpixeldungeon.ui.ActionIndicator.action == tb) + " 특성 " + h.talents.get( 2 ) );
+			tSword = give( new Sword().upgrade( 3 ) ); tArmor = give( new PlateArmor() ); tTorch = give( new com.shatteredpixel.shatteredpixeldungeon.items.Torch().quantity( 2 ) ); tWand = give( new com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfMagicMissile() );
+			com.shatteredpixel.shatteredpixeldungeon.items.Item[] test = { tSword, tArmor, new com.shatteredpixel.shatteredpixeldungeon.items.Ankh(), tWand, new com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfMight(), new com.shatteredpixel.shatteredpixeldungeon.items.artifacts.HornOfPlenty(), new com.shatteredpixel.shatteredpixeldungeon.items.Stylus(), tTorch, ThrowerBelt.bow(), new com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.ThrowingKnife(), new com.shatteredpixel.shatteredpixeldungeon.items.potions.PotionOfHealing(), new com.shatteredpixel.shatteredpixeldungeon.items.food.Food(), new com.shatteredpixel.shatteredpixeldungeon.plants.Firebloom.Seed() };
+			String e = ""; for (com.shatteredpixel.shatteredpixeldungeon.items.Item i : test) e += " " + i.name() + "=" + (ThrowerBelt.canRegister( h, i ) ? "가능" : "불가"); log( "THROW 등록" + e );
+			double a = 0, b = 0; com.shatteredpixel.shatteredpixeldungeon.items.weapon.SpiritBow bow = ThrowerBelt.bow(); for (int i = 0; i < 200000; i++){ a += bow.damageRoll( h ); b += new com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.HurledItem( tSword ).damageRoll( h ); } String hv = ""; for (int p1 = 1; p1 <= 3; p1++){ tal( h, Talent.HEFTY_THROW, p1 ); hv += " " + ThrowerBelt.mult( tSword ); } tal( h, Talent.HEFTY_THROW, 0 );
+			log( "THROW 활 평균 " + a / 200000 + " 등록 평균 " + b / 200000 + " 배율 " + b / a + " · 묵직한 투척 +3 검" + hv );
+			tb.doAction(); return; }
+		if (ts == ++k){ shot( "belt", 1 ); coinFits( "빈 슬롯 창" ); tap( "빈 슬롯" ); return; }
+		if (ts == ++k){ log( "THROW 빈 슬롯 누름 → " + what() ); shot( "pick", 1 ); closeAll(); GameScene.show( new com.shatteredpixel.shatteredpixeldungeon.windows.WndUseItem( null, tSword ) ); return; }
+		if (ts == ++k){ shot( "item", 1 ); coinFits( "아이템 창" ); tap( "투척 등록" ); return; }
+		if (ts == ++k){ closeAll(); tb.register( tArmor ); tb.register( tTorch ); boolean four = tb.register( tWand ); log( "THROW 등록 셋=" + tb.used() + " 넷째=" + four + " 검 바로 쓰기=" + tSword.quickAction() + " 막대=" + tWand.quickAction() ); QuickSlotButton.set( 3, tSword ); QuickSlotButton.set( 4, tTorch ); treset( h ); tb.doAction(); return; }
+		if (ts == ++k){ shot( "belt", 2 ); coinFits( "찬 슬롯 창" ); closeAll(); GameScene.show( new com.shatteredpixel.shatteredpixeldungeon.windows.WndBag( h.belongings.backpack ) ); return; }
+		if (ts == ++k){ shot( "bag", 1 ); closeAll(); t0 = tstate( h ); film( "sword", 8 ); QuickSlotButton.target( mt ); Field f = QuickSlotButton.class.getDeclaredField( "instance" ), g = QuickSlotButton.class.getDeclaredField( "slot" ); f.setAccessible( true ); g.setAccessible( true ); Object b = ((Object[]) f.get( null ))[3], o = g.get( b ); Method m = o.getClass().getDeclaredMethod( "onClick" ); m.setAccessible( true ); m.invoke( o ); m.invoke( o ); waitUntil += 1800; return; }
+		if (ts == ++k){ live = 0; log( "THROW 퀵슬롯으로 검: " + t0 + "  →  " + tstate( h ) ); tb.doAction(); return; }
+		if (ts == ++k){ shot( "belt", 3 ); coinFits( "던져 둔 슬롯 창" ); closeAll(); pickAll( h ); log( "THROW 주운 뒤: " + tstate( h ) + " 등록됨=" + ThrowerBelt.registered( Dungeon.quickslot.getItem( 3 ) ) + " 같은 검=" + (Dungeon.quickslot.getItem( 3 ) == tSword) ); treset( h ); ((com.shatteredpixel.shatteredpixeldungeon.items.EquipableItem) tSword).doEquip( h ); QuickSlotButton.set( 3, tSword ); waitUntil += 1500; return; }
+		if (ts == ++k){ t0 = "장착=" + tSword.isEquipped( h ) + " " + tstate( h ); toss( h, tSword ); waitUntil += 2500; return; }
+		if (ts == ++k){ log( "THROW 장착한 검: " + t0 + "  →  손=" + h.belongings.weapon() + " " + tstate( h ) ); pickAll( h ); log( "THROW 주운 뒤 퀵슬롯: " + tstate( h ) ); treset( h ); return; }
+		if (ts == ++k){ t0 = tstate( h ); film( "armor", 8 ); toss( h, tArmor ); waitUntil += 1800; return; }
+		if (ts == ++k){ live = 0; log( "THROW 갑옷: " + t0 + "  →  " + tstate( h ) ); pickAll( h ); treset( h ); toss( h, Dungeon.quickslot.getItem( 4 ) ); waitUntil += 1500; return; }
+		if (ts == ++k){ log( "THROW 횃불 한 개째: " + tstate( h ) ); toss( h, Dungeon.quickslot.getItem( 4 ) ); waitUntil += 1500; return; }
+		if (ts == ++k){ log( "THROW 횃불 두 개째: " + tstate( h ) ); for (com.shatteredpixel.shatteredpixeldungeon.items.Heap q : Dungeon.level.heaps.valueList().toArray( new com.shatteredpixel.shatteredpixeldungeon.items.Heap[0] )) if (q.peek() instanceof com.shatteredpixel.shatteredpixeldungeon.items.Torch && Dungeon.level.distance( q.pos, h.pos ) <= 8) q.destroy(); com.shatteredpixel.shatteredpixeldungeon.items.Item nt = give( new com.shatteredpixel.shatteredpixeldungeon.items.Torch() ); log( "THROW 새 횃불을 주우면 이어서 등록=" + ThrowerBelt.registered( nt ) + " " + tstate( h ) );
+			tal( h, Talent.RETURNING_GRIP, 3 ); int back = 0, hit = 0; for (int i = 0; i < 400; i++){ mt.HP = mt.HT; com.shatteredpixel.shatteredpixeldungeon.items.Item one = tArmor.detach( h.belongings.backpack ); int hp = mt.HP; if (ThrowerBelt.hurl( h, one, mt.pos )) back++; else one.collect(); if (mt.HP < hp) hit++; } log( "THROW 되돌려 잡기 3점: 400번 가운데 " + back + "번 돌아옴 (다친 " + hit + "번)" ); treset( h ); return; }
+		if (ts == ++k){ tal( h, Talent.RETURNING_GRIP, 3 ); film( "back", 10 ); toss( h, tArmor ); waitUntil += 2200; return; }
+		if (ts == ++k){ live = 0; log( "THROW 되돌려 잡기 한 번: " + tstate( h ) + " 갑옷 가방에=" + h.belongings.backpack.contains( tArmor ) ); tal( h, Talent.RETURNING_GRIP, 0 ); pickAll( h ); treset( h ); return; }
+		//투척 무기가 아닌 물건
+		com.shatteredpixel.shatteredpixeldungeon.items.Item[] junk = { new com.shatteredpixel.shatteredpixeldungeon.items.food.Food(), new com.shatteredpixel.shatteredpixeldungeon.items.potions.PotionOfHealing(), new com.shatteredpixel.shatteredpixeldungeon.items.potions.PotionOfFrost(), new com.shatteredpixel.shatteredpixeldungeon.plants.Swiftthistle.Seed(), new com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.ThrowingKnife() };
+		if (ts == ++k){ t0 = tstate( h ); film( "junk" + tc, 6 ); toss( h, give( junk[tc] ) ); waitUntil += 1500; return; }
+		if (ts == ++k){ live = 0; log( "THROW 그 밖의 물건 " + junk[tc].name() + ": " + t0 + "  →  " + tstate( h ) ); pickAll( h ); treset( h ); if (++tc < junk.length) ts -= 2; return; }
+		if (ts == ++k){
+			String el = ""; for (Class<?> c : new Class<?>[]{ com.shatteredpixel.shatteredpixeldungeon.items.potions.PotionOfStrength.class, com.shatteredpixel.shatteredpixeldungeon.items.potions.PotionOfHealing.class, com.shatteredpixel.shatteredpixeldungeon.items.potions.PotionOfMindVision.class, com.shatteredpixel.shatteredpixeldungeon.items.potions.PotionOfFrost.class, com.shatteredpixel.shatteredpixeldungeon.items.potions.PotionOfLiquidFlame.class, com.shatteredpixel.shatteredpixeldungeon.items.potions.PotionOfToxicGas.class, com.shatteredpixel.shatteredpixeldungeon.items.potions.PotionOfHaste.class, com.shatteredpixel.shatteredpixeldungeon.items.potions.PotionOfInvisibility.class, com.shatteredpixel.shatteredpixeldungeon.items.potions.PotionOfLevitation.class, com.shatteredpixel.shatteredpixeldungeon.items.potions.PotionOfParalyticGas.class, com.shatteredpixel.shatteredpixeldungeon.items.potions.PotionOfPurity.class, com.shatteredpixel.shatteredpixeldungeon.items.potions.PotionOfExperience.class, com.shatteredpixel.shatteredpixeldungeon.items.potions.brews.UnstableBrew.class }){ com.shatteredpixel.shatteredpixeldungeon.items.potions.Potion q = (com.shatteredpixel.shatteredpixeldungeon.items.potions.Potion) com.watabou.utils.Reflection.newInstance( c ); el += " " + q.trueName() + "=" + ThrowerBelt.elementOf( q ).title(); } log( "THROW 물약 속성:" + el );
+			double a = 0, b1 = 0; com.shatteredpixel.shatteredpixeldungeon.items.Item food = new com.shatteredpixel.shatteredpixeldungeon.items.food.Food(); com.shatteredpixel.shatteredpixeldungeon.items.weapon.SpiritBow bow = ThrowerBelt.bow(); mt.HT = mt.HP = 9000000; for (int i = 0; i < 60000; i++) a += bow.damageRoll( h ); String ex = ""; for (int p1 = 0; p1 <= 3; p1++){ tal( h, Talent.ANYTHING_FLIES, p1 ); int hp = mt.HP; for (int i = 0; i < 20000; i++) ThrowerBelt.extraHit( h, food, mt.pos ); ex += " " + (hp - mt.HP) / 20000.0 / (a / 60000); } tal( h, Talent.ANYTHING_FLIES, 0 ); log( "THROW 추가 피해 / 활 평균 (0~3점):" + ex );
+			Bundle b = new Bundle(); b.put( "t", tb ); b.put( "s", tSword ); Bundle b2 = again( b ); ThrowerBelt t2 = (ThrowerBelt) b2.get( "t" ); com.shatteredpixel.shatteredpixeldungeon.items.Item s2 = (com.shatteredpixel.shatteredpixeldungeon.items.Item) b2.get( "s" ); log( "THROW 저장: 칸 " + t2.used() + " 모습 " + t2.shown( 0 ) + " 검 번호 " + s2.throwId + "=" + tSword.throwId );
+			treset( h ); GameScene.show( new com.shatteredpixel.shatteredpixeldungeon.windows.WndUseItem( null, tSword ) ); return; }
+		if (ts == ++k){ shot( "item", 2 ); tap( "등록 해제" ); log( "THROW 등록 해제: 칸 " + tb.used() + " 퀵슬롯 비움=" + (Dungeon.quickslot.getItem( 3 ) == null) + " 바로 쓰기=" + tSword.quickAction() ); tb.register( tWand ); log( "THROW 막대 등록 뒤 바로 쓰기=" + tWand.quickAction() ); return; }
+		if (ts == ++k){ closeAll(); SPDSettings.language( Languages.ENGLISH ); Messages.setup( Languages.ENGLISH ); tb.doAction(); return; }
+		if (ts == ++k){ shot( "en", 1 ); coinFits( "영어 슬롯 창" ); closeAll(); GameScene.show( new com.shatteredpixel.shatteredpixeldungeon.windows.WndInfoSubclass( HeroClass.HUNTRESS, HeroSubClass.THROWER ) ); return; }
+		if (ts == ++k){ shot( "en", 2 ); coinFits( "영어 투척수" ); closeAll(); Messages.setup( Languages.KOREAN ); SPDSettings.language( Languages.KOREAN ); Gdx.graphics.setWindowedMode( 2000, 900 ); waitUntil += 5000; return; }
+		if (ts == ++k){ h = Dungeon.hero; ThrowerBelt.of( h ).doAction(); return; }
+		if (ts == ++k){ shot( "land", 1 ); coinFits( "가로 슬롯 창" ); closeAll(); GameScene.show( new com.shatteredpixel.shatteredpixeldungeon.windows.WndInfoSubclass( HeroClass.HUNTRESS, HeroSubClass.THROWER ) ); return; }
+		if (ts == ++k){ shot( "land", 2 ); coinFits( "가로 투척수" ); closeAll(); return; }
+		next();
+	}
+
 	int ss = 0;
 	void startStep( Hero h ) throws Exception {
 		waitUntil = System.currentTimeMillis() + 900; ss++; int k = 0; Level l = Dungeon.level; int w = l.width();
@@ -813,6 +874,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		if (s.kind.equals( "shop" )){ shopStep( h ); return; }
 		if (s.kind.equals( "coin" )){ coinStep( h ); return; }
 		if (s.kind.equals( "msub" )){ msubStep( h ); return; }
+		if (s.kind.equals( "thrower" )){ throwStep( h ); return; }
 		if (s.kind.equals( "boss" ) && Dungeon.depth != s.p){ log( "UP " + s.name + " → 진행도 " + Dungeon.depth + " " + l.getClass().getSimpleName() + " 시도=" + upStage ); next(); return; }
 		if (s.kind.equals( "boss" ) && turns == 1){ room( l, h.pos, s.name ); com.watabou.noosa.Camera.main.snapTo( h.sprite.center() ); shot( "in", 1 ); }
 		if (s.kind.equals( "fairy" )){ fairyStep( h ); return; }

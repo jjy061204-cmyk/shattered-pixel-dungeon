@@ -76,7 +76,9 @@ public enum HeroSubClass {
 	HIGH_ROLLER(HeroIcon.HIGH_ROLLER),
 	//모드: 어나더 마스터의 전직 (12-25) — 행운 칩을 적에게 쏘거나 자신에게 씀 / 뽑기에서 4성을 없앰
 	CHIP_SHOOTER(HeroIcon.CHIP_SHOOTER),
-	EDGE_GAMBLER(HeroIcon.EDGE_GAMBLER);
+	EDGE_GAMBLER(HeroIcon.EDGE_GAMBLER),
+	//모드: 사냥꾼의 세 번째 전직 (12-25) — 아무 물건이나 투척 슬롯에 등록해 투척 무기로 던짐
+	THROWER(HeroIcon.THROWER);
 
 	int icon;
 

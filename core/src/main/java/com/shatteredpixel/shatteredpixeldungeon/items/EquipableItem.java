@@ -102,9 +102,11 @@ public abstract class EquipableItem extends Item {
 	public void cast( final Hero user, int dst ) {
 
 		if (isEquipped( user )) {
+			int slot = Dungeon.quickslot.getSlot( this );
 			if (quantity == 1 && !this.doUnequip( user, false, false )) {
 				return;
 			}
+			quickMemo = slot;   //모드: 투척수 — 던진 뒤 그 자리를 비워 두지 않게
 		}
 
 		super.cast( user, dst );

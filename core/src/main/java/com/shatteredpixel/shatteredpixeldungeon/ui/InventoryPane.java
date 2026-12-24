@@ -553,7 +553,7 @@ public class InventoryPane extends Component {
 
 		@Override
 		protected boolean onLongClick() {
-			if (selector == null && item.defaultAction() != null) {
+			if (selector == null && item.quickAction() != null) {
 				QuickSlotButton.set( item );
 				return true;
 			} else if (selector != null) {
@@ -583,10 +583,10 @@ public class InventoryPane extends Component {
 				return;
 			}
 
-			if (selector == null && item.defaultAction() != null){
+			if (selector == null && item.quickAction() != null){
 				GameScene.centerNextWndOnInvPane();
 				item.execute(Dungeon.hero);
-				if (item != null && item.usesTargeting) {
+				if (item != null && item.quickTargets()) {
 					targetingSlot = this;
 					InventoryPane.useTargeting();
 				}

@@ -65,13 +65,14 @@ public class WndQuickBag extends Window {
 		ArrayList<Item> items = new ArrayList<>();
 
 		for (Item i : bag == null ? Dungeon.hero.belongings : bag){
-			if (i.defaultAction() == null){
+			if (i.quickAction() == null){
 				continue;
 			}
 			if (i instanceof Bag) {
 				continue;
 			}
 			if (i instanceof Artifact
+					&& !com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ThrowerBelt.registered(i)
 					&& !i.isEquipped(Dungeon.hero)
 					&& (!(i instanceof CloakOfShadows) || !Dungeon.hero.hasTalent(Talent.LIGHT_CLOAK))
 					&& (!(i instanceof HolyTome) || !Dungeon.hero.hasTalent(Talent.LIGHT_READING))){
@@ -105,7 +106,7 @@ public class WndQuickBag extends Window {
 
 					hide();
 					item.execute(Dungeon.hero);
-					if (item.usesTargeting && bag != null){
+					if (item.quickTargets() && bag != null){
 						int idx = Dungeon.quickslot.getSlot(WndQuickBag.bag);
 						if (idx != -1){
 							QuickSlotButton.useTargeting(idx);
