@@ -712,7 +712,8 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		boolean won = tengu ? ((PrisonBossLevel) l).state() == PrisonBossLevel.State.WON : seenBoss && noBoss > 12;
 		if (s.kind.equals( "boss" ) && won){
 			if (upStage == 0){ log( "WIN " + s.name ); shot( "win", 1 ); room( l, h.pos, "이긴 뒤" ); }
-			if (upStage++ > 20 || turns > 900){ log( "NOT UP " + s.name ); next(); return; }
+			System.out.println( "   올라가는 중 " + h.pos % l.width() + "," + h.pos / l.width() + " 켜진 효과=" + h.buffs().size() );
+			if (upStage++ > 60 || turns > 900){ log( "NOT UP " + s.name ); next(); return; }
 			if (l.distance( h.pos, l.exit() ) <= 3) shot( "up", 1 );
 			for (Mob m : l.mobs.toArray( new Mob[0] )) if (m.alignment == Char.Alignment.ENEMY) m.destroy();
 			waitUntil = System.currentTimeMillis() + 1500; h.handle( l.exit() ); h.next(); return; }

@@ -1,1 +1,1 @@
-p06_dwarfking|p11_mines|p11_gnoll_empire|p11_vampire_castle|p11_crystal_vein|p16_tengu|p21_goo
+p16_tengu
