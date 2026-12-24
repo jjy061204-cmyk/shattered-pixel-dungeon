@@ -1165,11 +1165,11 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		Mob best = null; int bn = 0; for (Mob m : l.mobs.toArray( new Mob[0] )){ if (!m.isAlive() || m.sprite == null || m.alignment == Char.Alignment.ALLY) continue; int[] c = vHit.get( m.getClass().getSimpleName() ); int n = (c == null ? 0 : c[0]) * 4 + Random.Int( 6 ); if (best == null || n < bn){ best = m; bn = n; } }
 		if (best == null){ if (l instanceof GnollEmpireLevel) for (int i = 0; i < 4; i++) GameScene.add( l.createMob() ); h.rest( false ); h.next(); vSince += 5; return; }
 		boolean[] pass = l.passable; ArrayList<Integer> spots = new ArrayList<>(); int range = 1 + Random.Int( 8 );
-		for (int i = 0; i < l.length(); i++) if (pass[i] && !l.avoid[i] && Actor.findChar( i ) == null && l.distance( i, best.pos ) <= range && !l.invalidHeroPos( i ) && l.getTransition( i ) == null && new Ballistica( i, best.pos, Ballistica.PROJECTILE ).collisionPos == best.pos) spots.add( i );
+		for (int i = 0; i < l.length(); i++) if (pass[i] && !l.avoid[i] && Actor.findChar( i ) == null && l.distance( i, best.pos ) <= range && !l.invalidHeroPos( i ) && l.getTransition( i ) == null && new com.shatteredpixel.shatteredpixeldungeon.mechanics.Ballistica( i, best.pos, com.shatteredpixel.shatteredpixeldungeon.mechanics.Ballistica.PROJECTILE ).collisionPos == best.pos) spots.add( i );
 		if (!spots.isEmpty() && Random.Int( 6 ) != 0){ h.pos = Random.element( spots ); h.sprite.place( h.pos ); }
 		Dungeon.observe(); GameScene.updateFog(); h.checkVisibleMobs(); com.watabou.noosa.Camera.main.snapTo( h.sprite.center() );
 		vt = best; vtHp = best.HP; String key = best.getClass().getSimpleName(); if (!vHit.containsKey( key )) vHit.put( key, new int[3] ); vHit.get( key )[0]++; vn++; vSince = 0;
-		ActionIndicatorTap: {
+		{
 			int how = Random.Int( 5 ); com.shatteredpixel.shatteredpixeldungeon.items.artifacts.CrimsonGrail.Vessel ves = h.buff( com.shatteredpixel.shatteredpixeldungeon.items.artifacts.CrimsonGrail.Vessel.class );
 			vHow = how + " " + key + "@" + best.pos + " 영웅@" + h.pos + " 상태=" + best.state.getClass().getSimpleName(); if (vn <= 3 || vn % 30 == 0) shot( "L" + vl, 3 );
 			QuickSlotButton.lastTarget = Random.Int( 3 ) == 0 ? QuickSlotButton.lastTarget : best;
