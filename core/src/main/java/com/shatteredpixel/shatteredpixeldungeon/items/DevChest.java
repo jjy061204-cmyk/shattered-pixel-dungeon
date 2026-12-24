@@ -182,7 +182,7 @@ public class DevChest extends Item {
 			lvlBar.setRect( wide ? w / 2f + 3 : 0, h - barH, wide ? w / 2f - 3 : w, barH );
 			add( qtyBar ); add( lvlBar );
 
-			pageTop = barTop - 19;
+			pageTop = barTop - 20;
 			float py = pageTop;
 			com.shatteredpixel.shatteredpixeldungeon.ui.RedButton prevPage = new com.shatteredpixel.shatteredpixeldungeon.ui.RedButton( txt( "prev" ), 7 ){
 				@Override

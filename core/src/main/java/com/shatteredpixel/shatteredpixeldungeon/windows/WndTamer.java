@@ -779,6 +779,8 @@ public class WndTamer extends Window {
 			float sum = 0;
 			for (float f : share) sum += f;
 			float unit = (W - 2 * (row.size() - 1)) / sum, x = 0;
+			//놓아주기만 남으면 크게 두지 않고 오른쪽 끝에 작게
+			if (!vault && row.size() == 1){ unit = Math.min( W, 44 ); x = W - unit; }
 			for (int i = 0; i < row.size(); i++){
 				float bw = unit * share.get( i );
 				row.get( i ).setRect( x, y, bw, 17 );
