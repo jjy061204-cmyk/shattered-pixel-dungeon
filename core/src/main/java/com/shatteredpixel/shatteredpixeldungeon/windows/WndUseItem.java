@@ -73,6 +73,9 @@ public class WndUseItem extends WndInfoItem {
 
 				if (action.equals(item.quickAction())) {
 					btn.textColor(TITLE_COLOR);
+				} else if (action.equals( com.shatteredpixel.shatteredpixeldungeon.items.weapon.SpiritBow.AC_TRANSFORM )
+						|| action.equals( com.shatteredpixel.shatteredpixeldungeon.items.weapon.SpiritBow.AC_EVOLVE )) {
+					btn.textColor( 0x9CECFF );   //모드: 활에 깃든 새 힘
 				}
 
 			}

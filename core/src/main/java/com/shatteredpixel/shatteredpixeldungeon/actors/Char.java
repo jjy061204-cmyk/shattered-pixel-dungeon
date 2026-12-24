@@ -724,6 +724,8 @@ public abstract class Char extends Actor {
 		float defRoll = Random.Float( defStat );
 		if (defender.buff(Bless.class) != null) defRoll *= 1.25f;
 		if (defender.buff(  Hex.class) != null) defRoll *= 0.8f;
+		//모드: 투척수의 표적의 활에 맞은 표식
+		if (defender.buff( com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Bullseye.class ) != null) defRoll *= com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Bullseye.EVASION;
 		if (defender.buff( Daze.class) != null) defRoll *= 0.5f;
 		for (ChampionEnemy buff : defender.buffs(ChampionEnemy.class)){
 			defRoll *= buff.evasionAndAccuracyFactor();

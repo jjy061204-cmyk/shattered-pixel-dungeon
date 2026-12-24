@@ -1206,8 +1206,11 @@ public class ItemSpriteSheet {
 	public static final int CONTRACT_SEAL     =                     xy(11, 53); //계약의 인장
 	public static final int ADVENTURE_RECORD  =                     xy(12, 53); //모험의 기록 (장미의 유령 전용, tools/art-src/rose_spirit/gear_icons.py)
 	public static final int JOURNEY_STEPS     =                     xy(13, 53); //여정의 발걸음
+	public static final int ARCANE_BOW        =                     xy(14, 53); //영혼의 마법궁 (큰 그림은 items_hd.png 셋째 줄, tools/art-src/thrower/arcane_bow.py)
+	public static final int ARCANE_ARROW      =                     xy(15, 53); //마법궁의 화살 (넷째 줄)
 	public static final int CHIP_CASE         =                     xy(1, 54);  //칩 케이스 여섯 (맨 위 칩 색: 흰·빨강·파랑·초록·검정·금)
 	public static final int SHOT_CHIP         =                     xy(7, 54);  //날아가는 칩 여섯
+	public static final int SUBCLASS_BOW      =                     xy(13, 54); //사냥꾼 전직별 활: 저격의 활·생명의 활·표적의 활 (tools/art-src/thrower/bows.py)
 	static{
 		assignItemRect( SUMMON_SCROLL, 15, 14 );
 		assignItemRect( CONTRACT_RING, 8, 10 );
@@ -1220,6 +1223,9 @@ public class ItemSpriteSheet {
 			assignItemRect( CHIP_CASE + i, 15, 14 );
 			assignItemRect( SHOT_CHIP + i, 10, 10 );
 		}
+		for (int i = 0; i < 3; i++) assignItemRect( SUBCLASS_BOW + i, 16, 16 );
+		assignItemRect( ARCANE_BOW, 16, 16 );
+		assignItemRect( ARCANE_ARROW, 16, 16 );
 		for (int k = 0; k < 4; k++) assignItemRect( TIME_CRYSTAL + k, 12, 14 );
 	}
 	static{
@@ -1258,15 +1264,18 @@ public class ItemSpriteSheet {
 	public static class HD {
 		private static final int CELL = 32;
 		private static final int COLS = 8;
-		private static final float TX_W = 256f, TX_H = 64f;
+		private static final float TX_W = 256f, TX_H = 128f;
 		private static final java.util.HashMap<Integer, int[]> SLOT = new java.util.HashMap<>();
 		static {
-			//그림 번호 -> { 칸 번호, 그림 크기, 프레임 수(움직이는 그림), 초당 프레임 }
+			//그림 번호 -> { 칸 번호, 그림 크기, 프레임 수(움직이는 그림), 초당 프레임, (화면에 보이는 크기 — 없으면 16) }
 			SLOT.put( PARFAIT, new int[]{ 0, 24, 1, 0 } );
 			SLOT.put( EXCALIBUR, new int[]{ 1, 20, 1, 0 } );
 			SLOT.put( SEALED_EXCALIBUR, new int[]{ 2, 20, 1, 0 } );
 			//대 정령사의 완드: 무지갯빛 꽃잎 (둘째 줄 첫 칸)
 			SLOT.put( FOREST_WAND_GRAND, new int[]{ 8, 24, 1, 0 } );
+			//영혼의 마법궁과 그 화살: 줄이지 않고 원작과 같은 도트 굵기로 크게
+			SLOT.put( ARCANE_BOW, new int[]{ 16, 21, 8, 7, 21 } );
+			SLOT.put( ARCANE_ARROW, new int[]{ 24, 20, 4, 16, 20 } );
 		}
 
 		public static boolean has( int image ){
@@ -1274,6 +1283,10 @@ public class ItemSpriteSheet {
 		}
 		public static int size( int image ){
 			return SLOT.get( image )[1];
+		}
+		public static float shown( int image ){
+			int[] s = SLOT.get( image );
+			return s.length > 4 ? s[4] : 16f;
 		}
 		public static int frames( int image ){
 			return SLOT.get( image )[2];

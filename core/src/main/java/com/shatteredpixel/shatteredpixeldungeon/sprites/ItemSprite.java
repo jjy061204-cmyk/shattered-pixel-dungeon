@@ -256,7 +256,7 @@ public class ItemSprite extends MovieClip {
 
 	private void hdFrame( int image, int f ){
 		frame( ItemSpriteSheet.HD.rect( image, f ) );
-		float k = 16f / ItemSpriteSheet.HD.size( image );
+		float k = ItemSpriteSheet.HD.shown( image ) / ItemSpriteSheet.HD.size( image );
 		width = width * k;
 		height = height * k;
 		updateVertices();

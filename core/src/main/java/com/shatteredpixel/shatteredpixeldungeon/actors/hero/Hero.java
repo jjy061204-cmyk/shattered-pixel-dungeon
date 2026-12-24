@@ -2385,6 +2385,8 @@ public class Hero extends Char {
 			
 			//모드: 테이머 레벨이 오르면 테이밍 캡슐이 강해짐 (칸이 늘면 알림)
 			com.shatteredpixel.shatteredpixeldungeon.items.TamingCapsule.onHeroLevelUp( this );
+			//모드: 변형하지 않은 영혼의 활이 진화할 수 있게 되면 알림
+			SpiritBow.hint( this );
 
 			Item.updateQuickslot();
 			

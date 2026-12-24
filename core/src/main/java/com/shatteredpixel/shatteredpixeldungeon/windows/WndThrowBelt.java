@@ -58,7 +58,8 @@ public class WndThrowBelt extends Window {
 		}
 
 		SpiritBow bow = ThrowerBelt.bow();
-		int lo = bow.augment.damageFactor( bow.min() ), hi = bow.augment.damageFactor( bow.max() );
+		float sb = bow.strBonus( hero );
+		float lo = bow.augment.damageFactor( bow.min() ) + sb, hi = bow.augment.damageFactor( bow.max() ) + sb;
 		float ex = ThrowerBelt.extraMult( hero );
 		RenderedTextBlock info = PixelScene.renderTextBlock( Messages.get( this, "info",
 				Math.round( lo * ThrowerBelt.MULT ), Math.round( hi * ThrowerBelt.MULT ),

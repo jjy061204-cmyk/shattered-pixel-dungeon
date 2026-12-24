@@ -148,6 +148,8 @@ public class TengusMask extends Item {
 		e.pos(e.x-2, e.y-6, 4, 4);
 		e.start(Speck.factory(Speck.MASK), 0.05f, 20);
 		GLog.p( Messages.get(this, "used"));
+		//모드: 사냥꾼의 영혼의 활에 새로운 힘이 깃듦 (변형은 활 아이템 창에서 고름)
+		com.shatteredpixel.shatteredpixeldungeon.items.weapon.SpiritBow.hint( curUser );
 		
 	}
 }
