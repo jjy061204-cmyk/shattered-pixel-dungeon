@@ -51,7 +51,7 @@ public class ModernClerk extends Shopkeeper {
 
 	//바닥에 물건을 늘어놓는 상점이 아님
 	@Override
-	protected boolean sellsOil(){ return false; }
+	public boolean sellsOil(){ return false; }
 
 	public enum Shop {
 		CONVENIENCE, CAFE, PHARMACY, BOOKSTORE, HARDWARE, CLOTHING, JEWELRY,

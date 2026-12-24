@@ -583,6 +583,9 @@ public class Dungeon {
 		//모드: 25층에 아뮬렛이 반드시 있도록 (요그제바가 쓰러졌는데 없으면 다시 놓음)
 		com.shatteredpixel.shatteredpixeldungeon.levels.DimensionChapter.ensureAmulet();
 
+		//모드: 자객이면 이 층의 상인이 기름을 미리 내놓음
+		com.shatteredpixel.shatteredpixeldungeon.items.OilFlask.stockLevel( level );
+
 		try {
 			saveAll();
 		} catch (IOException e) {

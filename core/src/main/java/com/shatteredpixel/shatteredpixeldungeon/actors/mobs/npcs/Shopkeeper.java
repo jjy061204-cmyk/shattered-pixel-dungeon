@@ -75,7 +75,7 @@ public class Shopkeeper extends NPC {
 	//모드: 이 상점에 자객의 기름을 이미 내놓았는지
 	public boolean oilStocked = false;
 
-	protected boolean sellsOil(){ return true; }
+	public boolean sellsOil(){ return true; }
 
 	@Override
 	public Notes.Landmark landmark() {
@@ -90,9 +90,7 @@ public class Shopkeeper extends NPC {
 		}
 
 		//모드: 자객이 전직한 뒤로는 상점마다 기름을 한 세트씩 내놓음 (현대 도시의 점원은 뺌)
-		if (!oilStocked && sellsOil() && com.shatteredpixel.shatteredpixeldungeon.items.OilKit.isCutthroat( Dungeon.hero )){
-			oilStocked = com.shatteredpixel.shatteredpixeldungeon.items.OilFlask.stock( this );
-		}
+		com.shatteredpixel.shatteredpixeldungeon.items.OilFlask.offer( this );
 
 		sprite.turnTo( pos, Dungeon.hero.pos );
 		spend( TICK );

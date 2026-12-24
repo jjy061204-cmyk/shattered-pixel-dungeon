@@ -1,14 +1,17 @@
 /*
  * Mirror Pixel Dungeon (Shattered Pixel Dungeon 모드)
  * 상인이 자객에게 파는 기름 (짐승·식물, 세 번 분량씩). 사면 바로 기름 추출 세트에 담기고, 자리가 모자라 남은 것만 가방에 듦
- *  - 상점에 놓는 일은 Shopkeeper.act가 자객을 처음 본 턴에 한 번 (이미 지나온 상점·임프·수수께끼의 무언가도 같음)
+ *  - 상점마다 한 번만 놓음: 층에 들어설 때(Dungeon.switchLevel), 그 층에서 전직하거나 상점이 나중에 열리면 상인의 턴(Shopkeeper.act)에
+ *    (전직하기 전에 지나온 상점·임프·수수께끼의 무언가도 같음)
  */
 package com.shatteredpixel.shatteredpixeldungeon.items;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
+import com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Shopkeeper;
 import com.shatteredpixel.shatteredpixeldungeon.effects.CellEmitter;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Speck;
@@ -118,6 +121,15 @@ public abstract class OilFlask extends Item {
 
 	// ── 상점 ──
 
+	public static void stockLevel( Level level ){
+		if (!OilKit.isCutthroat( Dungeon.hero )) return;
+		for (Mob m : level.mobs.toArray( new Mob[0] )) if (m instanceof Shopkeeper) offer( (Shopkeeper) m );
+	}
+
+	public static void offer( Shopkeeper keeper ){
+		if (!keeper.oilStocked && keeper.sellsOil() && OilKit.isCutthroat( Dungeon.hero )) keeper.oilStocked = stock( keeper );
+	}
+
 	//파는 물건 곁의 빈자리에 두 가지를 한 세트씩 놓음. 자리가 없으면 false (다음 턴에 다시 봄)
 	public static boolean stock( Shopkeeper keeper ){
 		Level level = Dungeon.level;
@@ -129,7 +141,7 @@ public abstract class OilFlask extends Item {
 		}
 		for (int i = 0; i < cells.length; i++){
 			level.drop( flasks[i].quantity( SET ), cells[i] ).type = Heap.Type.FOR_SALE;
-			if (level.heroFOV[cells[i]]) CellEmitter.get( cells[i] ).burst( Speck.factory( Speck.LIGHT ), 3 );
+			if (ShatteredPixelDungeon.scene() instanceof GameScene && level.heroFOV[cells[i]]) CellEmitter.get( cells[i] ).burst( Speck.factory( Speck.LIGHT ), 3 );
 		}
 		return true;
 	}
