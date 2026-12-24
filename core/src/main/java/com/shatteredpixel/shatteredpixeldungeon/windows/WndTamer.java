@@ -1043,7 +1043,7 @@ public class WndTamer extends Window {
 		//배울 수 있는 기술은 눌러서 여러 개 고른 뒤 한 번에 배움 (고른 것은 쪽을 바꿔도 남음). 길게 누르면 설명
 		private WndTeach( final TamingCapsule cap, final Mob m, final boolean general, final java.util.LinkedHashSet<TamerPartner.Skill> picked ){
 			super( 0, 0, chromeFor( cap ) );
-			int W = width();
+			int W = Math.min( width(), (int) PixelScene.uiCamera.width - chrome.marginHor() );   //창 틀까지 화면 안에
 			final TamerPartner.Bond b = m.buff( TamerPartner.Bond.class );
 			final TamerPartner.Kind kind = TamerPartner.kindOf( m );
 			final int slots = TamerPartner.skillSlots( b.level );
