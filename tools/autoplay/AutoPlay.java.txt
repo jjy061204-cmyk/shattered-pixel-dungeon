@@ -16,6 +16,7 @@ import com.shatteredpixel.shatteredpixeldungeon.levels.*;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Languages;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.*;
+import com.shatteredpixel.shatteredpixeldungeon.ui.QuickSlotButton;
 import com.shatteredpixel.shatteredpixeldungeon.ui.Window;
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
 import com.watabou.noosa.*;
@@ -62,6 +63,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		list.add( new Sc( "p06_shop", 6, null, false, "shop" ) );
 		list.add( new Sc( "p03_fairy", 3, null, false, "fairy" ) );
 		list.add( new Sc( "p03_coin", 3, null, false, "coin" ) );
+		list.add( new Sc( "p03_msub", 3, null, false, "msub" ) );
 		for (int p : new int[]{ 2, 3, 4, 5, 7, 8, 9, 10 }) list.add( new Sc( "p" + (p < 10 ? "0" : "") + p + "_early", p, null, false, "early" ) );
 		list.add( new Sc( "p25_ending", 25, null, false, "end" ) );
 		if (a.length > 0 && !a[0].isEmpty()) for (Iterator<Sc> it = list.iterator(); it.hasNext();) if (!it.next().name.matches( a[0] )) it.remove();
@@ -75,7 +77,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		SPDSettings.intro( false );
 		SPDSettings.language( Languages.KOREAN );
 		SPDSettings.challenges( Challenges.INVERTED_DUNGEON );
-		if (!list.isEmpty() && list.get( 0 ).kind.matches( "book|start|shop|coin" )){ cfg.setWindowedMode( 675, 1500 ); SPDSettings.put( SPDSettings.KEY_FULLSCREEN, false ); SPDSettings.scale( 5 ); SPDSettings.interfaceSize( 0 ); }   //세로 휴대폰 화면 (135x300칸)
+		if (!list.isEmpty() && list.get( 0 ).kind.matches( "book|start|shop|coin|msub" )){ cfg.setWindowedMode( 675, 1500 ); SPDSettings.put( SPDSettings.KEY_FULLSCREEN, false ); SPDSettings.scale( 5 ); SPDSettings.interfaceSize( 0 ); }   //세로 휴대폰 화면 (135x300칸)
 		else cfg.setWindowedMode( 900, 720 );
 		cfg.disableAudio( true );
 		new Lwjgl3Application( new AutoPlay(), cfg );
@@ -117,6 +119,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 			GamesInProgress.curSlot = 1; GamesInProgress.selectedClass = HeroClass.WARRIOR;
 			if (!list.isEmpty() && list.get( 0 ).kind.matches( "overlap|book|fairy" )){ GamesInProgress.selectedClass = HeroClass.TAMER; AnotherMode.unlock( HeroClass.TAMER ); AnotherMode.selected = true; }
 			if (!list.isEmpty() && list.get( 0 ).kind.equals( "coin" )) GamesInProgress.selectedClass = HeroClass.GAMBLER;
+			if (!list.isEmpty() && list.get( 0 ).kind.equals( "msub" )){ GamesInProgress.selectedClass = HeroClass.GAMBLER; AnotherMode.unlock( HeroClass.GAMBLER ); AnotherMode.selected = true; }
 			Dungeon.hero = null; Dungeon.daily = false; Dungeon.initSeed();
 			InterlevelScene.mode = InterlevelScene.Mode.DESCEND;
 			Game.switchScene( InterlevelScene.class );
@@ -574,6 +577,92 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		next();
 	}
 
+	//마스터의 전직: 가면 창 → 칩 슈터(칩 여섯 색 쏘기·자신에게, 도탄·거스름돈, 퀵슬롯 두 번 눌러 겨누기, 칩 없음, 저장) → 극한의 승부사(확률·특성·창) → 예전 전직 저장 → 영어·가로
+	int ms = 0, mc = 0; Mob mt, mt2; com.shatteredpixel.shatteredpixeldungeon.items.ChipCase cc; String mb;
+	LuckyChips lc( Hero h ){ return h.buff( LuckyChips.class ); }
+	void nextChip( com.shatteredpixel.shatteredpixeldungeon.items.ChipCase.Chip c ) throws Exception { Method m = cc.getClass().getDeclaredMethod( "load", com.shatteredpixel.shatteredpixeldungeon.items.ChipCase.Chip.class ); m.setAccessible( true ); m.invoke( cc, c ); }
+	String buffsOf( Char c ){ String b = ""; for (Buff f : c.buffs()) if (!(f instanceof LuckyChips) && f.icon() != 127) b += " " + f.name() + (f instanceof com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ChipBoon ? ":" + ((com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ChipBoon) f).left() : ""); return b; }
+	String mstate( Hero h ){ int gold = 0; for (com.shatteredpixel.shatteredpixeldungeon.items.Heap q : Dungeon.level.heaps.valueList()) for (com.shatteredpixel.shatteredpixeldungeon.items.Item i : q.items) if (i instanceof com.shatteredpixel.shatteredpixeldungeon.items.Gold) gold += i.quantity(); return "칩 " + lc( h ).chips + " 표적 " + mt.HP + "/" + mt.HT + " 거리 " + Dungeon.level.distance( h.pos, mt.pos ) + buffsOf( mt ) + " | 둘째 " + mt2.HP + "/" + mt2.HT + " | 영웅 " + h.HP + "/" + h.HT + " 보호막 " + h.shielding() + buffsOf( h ) + " | 바닥 금화 " + gold; }
+	void mreset( Hero h, int hp ){
+		for (Mob q : new Mob[]{ mt, mt2 }) if (q != null){ q.destroy(); if (q.sprite != null) q.sprite.killAndErase(); }
+		for (Buff f : h.buffs().toArray( new Buff[0] )) if (f instanceof com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ChipBoon || f instanceof Barrier) f.detach();
+		int w = Dungeon.level.width(); int[] at = null;
+		for (int c = 0; c < Dungeon.level.length() && at == null; c++) for (int d : new int[]{ 1, -1, w, -w }){ boolean ok = true; for (int i = 0; i <= 7 && ok; i++){ int q = c + d * i; ok = q > 0 && q < Dungeon.level.length() && Dungeon.level.passable[q] && Dungeon.level.map[q] != Terrain.DOOR && Dungeon.level.insideMap( q ); } int side = c + d * 3 + (Math.abs( d ) == 1 ? w : 1); if (ok && Dungeon.level.passable[side]){ at = new int[]{ c, c + d * 3, side }; break; } }
+		h.pos = at[0]; h.sprite.place( h.pos ); h.HP = h.HT;
+		mt = new com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Monk(); mt2 = new com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Monk();
+		mt.pos = at[1]; mt2.pos = at[2]; for (Mob q : new Mob[]{ mt, mt2 }){ q.HT = q.HP = hp; q.state = q.PASSIVE; GameScene.add( q ); }
+		Dungeon.observe(); GameScene.updateFog(); com.watabou.noosa.Camera.main.snapTo( mt.sprite.center() );
+	}
+	void tal( Hero h, Talent t, int p ){ h.talents.get( 2 ).put( t, p ); }
+	void rolls( Hero h, String tag ){
+		LuckyChips st = lc( h ); int n = 200000; int[] c = new int[7]; int extra = 0, bad4 = 0; st.pity5 = st.pity4 = st.threes = 0;
+		HashSet<String> four = new HashSet<>(); for (Class<?> x : com.shatteredpixel.shatteredpixeldungeon.items.gacha.Gacha.FOUR_GEAR) four.add( x.getSimpleName() ); for (Class<?> x : com.shatteredpixel.shatteredpixeldungeon.items.gacha.Gacha.MASTER_FOUR) four.add( x.getSimpleName() );
+		for (int i = 0; i < n; i++){ com.shatteredpixel.shatteredpixeldungeon.items.gacha.Gacha.Result q = com.shatteredpixel.shatteredpixeldungeon.items.gacha.Gacha.roll( st, com.shatteredpixel.shatteredpixeldungeon.items.gacha.Gacha.Banner.TABLE ); c[q.stars]++; if (q.stars == 3 && q.item.quantity() > 1) extra++; if (four.contains( q.item.getClass().getSimpleName() )) bad4++; }
+		log( "MSUB 뽑기 " + tag + " " + n + "회: 6성 " + c[6] * 100f / n + "% 5성 " + c[5] * 100f / n + "% 4성 " + c[4] * 100f / n + "% 3성 " + c[3] * 100f / n + "% · 3성 둘 묶음 " + extra * 100f / Math.max( 1, c[3] ) + "% · 섞인 4성 장비 " + bad4 );
+		st.pity5 = st.pity4 = st.threes = 0;
+	}
+	void msubStep( Hero h ) throws Exception {
+		waitUntil = System.currentTimeMillis() + 900; ms++; int k = 0; com.shatteredpixel.shatteredpixeldungeon.items.ChipCase.Chip[] all = com.shatteredpixel.shatteredpixeldungeon.items.ChipCase.Chip.values();
+		if (ms == ++k){ Gdx.graphics.setWindowedMode( 675, 1500 ); waitUntil += 4000; return; }
+		if (ms == ++k){ for (Mob m : Dungeon.level.mobs.toArray( new Mob[0] )){ m.destroy(); if (m.sprite != null) m.sprite.killAndErase(); } h.lvl = 20; h.updateHT( true ); log( "MSUB 마스터=" + AnotherMode.isMaster( h ) + " 칩 " + lc( h ).chips ); com.shatteredpixel.shatteredpixeldungeon.items.TengusMask tm = new com.shatteredpixel.shatteredpixeldungeon.items.TengusMask(); tm.collect(); tm.execute( h, "WEAR" ); return; }
+		if (ms == ++k){ shot( "mask", 1 ); coinFits( "전직 고르기" ); GameScene.show( new com.shatteredpixel.shatteredpixeldungeon.windows.WndInfoSubclass( HeroClass.GAMBLER, HeroSubClass.CHIP_SHOOTER ) ); return; }
+		if (ms == ++k){ shot( "info", 1 ); coinFits( "칩 슈터 설명" ); closeAll(); GameScene.show( new com.shatteredpixel.shatteredpixeldungeon.windows.WndInfoSubclass( HeroClass.GAMBLER, HeroSubClass.EDGE_GAMBLER ) ); return; }
+		if (ms == ++k){ shot( "info", 2 ); coinFits( "극한의 승부사 설명" ); closeAll(); com.shatteredpixel.shatteredpixeldungeon.items.TengusMask tm = h.belongings.getItem( com.shatteredpixel.shatteredpixeldungeon.items.TengusMask.class ); tm.execute( h, "WEAR" ); return; }
+		if (ms == ++k){ tap( text( top(), "_칩 슈터_" ) != null ? "_칩 슈터_" : "칩 슈터" ); return; }
+		if (ms == ++k){ shot( "sure", 1 ); tap( "예, 결정했습니다" ); waitUntil += 1500; return; }
+		if (ms == ++k){ if (h.subClass == HeroSubClass.NONE){ log( "MSUB 창으로 못 고름 → 직접" ); closeAll(); h.belongings.getItem( com.shatteredpixel.shatteredpixeldungeon.items.TengusMask.class ).choose( HeroSubClass.CHIP_SHOOTER ); waitUntil += 1500; } return; }
+		if (ms == ++k){ closeAll(); cc = h.belongings.getItem( com.shatteredpixel.shatteredpixeldungeon.items.ChipCase.class ); log( "MSUB 전직=" + h.subClass + " 케이스=" + (cc != null) + " 퀵슬롯=" + Dungeon.quickslot.getSlot( cc ) + " 칩 " + lc( h ).chips + " 행동 " + cc.actions( h ) + " 특성 " + h.talents.get( 2 ) ); GameScene.show( new com.shatteredpixel.shatteredpixeldungeon.windows.WndUseItem( null, cc ) ); return; }
+		if (ms == ++k){ shot( "item", 1 ); coinFits( "칩 케이스" ); closeAll(); GameScene.show( new com.shatteredpixel.shatteredpixeldungeon.windows.WndChips( cc ) ); return; }
+		if (ms == ++k){ shot( "chips", 1 ); coinFits( "칩 목록" ); closeAll(); return; }
+		if (ms == ++k){ mreset( h, 400 ); lc( h ).chips = 50; nextChip( all[mc] ); return; }
+		if (ms == ++k){ mb = mstate( h ); film( "shoot" + mc, 6 ); cc.execute( h, "SHOOT" ); GameScene.handleCell( mt.pos ); waitUntil += 1300; return; }
+		if (ms == ++k){ live = 0; log( "MSUB 쏘기 " + all[mc].title() + ": " + mb + "  →  " + mstate( h ) + " 다음=" + cc.next() ); if (++mc < all.length) ms -= 3; else mc = 0; return; }
+		if (ms == ++k){ mreset( h, 400 ); lc( h ).chips = 50; h.HP = h.HT / 2; nextChip( all[mc] ); return; }
+		if (ms == ++k){ mb = mstate( h ); film( "self" + mc, 5 ); cc.execute( h, "SHOOT" ); GameScene.handleCell( h.pos ); waitUntil += 700; return; }
+		if (ms == ++k){ live = 0; log( "MSUB 자신 " + all[mc].title() + ": " + mb + "  →  " + mstate( h ) ); if (mc == all.length - 1){ log( "MSUB 금 칩 배율: 피해 " + com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ArcanaBuff.damageMult( h ) + " 받는 피해 " + com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ArcanaBuff.takenMult( h ) + " 명중 " + com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ArcanaBuff.accuracyMult( h ) + " 회피 " + com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ArcanaBuff.evasionMult( h ) ); shot( "buffs", 1 ); } if (++mc < all.length) ms -= 3; else mc = 0; return; }
+		//쉬면 버프가 줄고 초록 칩이 회복하는지
+		if (ms == ++k){ h.HP = h.HT / 2; mb = mstate( h ); for (int i = 0; i < 5; i++){ } h.rest( false ); return; }
+		if (ms == ++k){ if (++mc < 6){ ms--; h.rest( false ); return; } mc = 0; log( "MSUB 여섯 턴 쉼: " + mb + "  →  " + mstate( h ) ); return; }
+		//특성 3점: 도탄·거스름돈·두둑한 밑천
+		if (ms == ++k){ tal( h, Talent.CHANGE_BACK, 3 ); tal( h, Talent.RICOCHET, 3 ); tal( h, Talent.DEEP_POCKETS, 3 ); mreset( h, 400 ); lc( h ).chips = 50; nextChip( all[1] ); return; }
+		if (ms == ++k){ mb = mstate( h ); film( "rico", 10 ); cc.execute( h, "SHOOT" ); GameScene.handleCell( mt.pos ); waitUntil += 2200; return; }
+		if (ms == ++k){ live = 0; log( "MSUB 도탄 3점: " + mb + "  →  " + mstate( h ) ); mreset( h, 1 ); lc( h ).chips = 50; nextChip( all[1] ); return; }
+		if (ms == ++k){ cc.execute( h, "SHOOT" ); GameScene.handleCell( mt.pos ); waitUntil += 2200; return; }
+		if (ms == ++k){ log( "MSUB 거스름돈 3점: 칩 50 → " + lc( h ).chips + " (둘 다 쓰러짐 " + !mt.isAlive() + " " + !mt2.isAlive() + ", 처치 칩 포함) 기다림=" + h.ready ); mreset( h, 400 ); nextChip( all[0] ); return; }
+		if (ms == ++k){ cc.execute( h, "SHOOT" ); GameScene.handleCell( h.pos ); waitUntil += 900; return; }
+		if (ms == ++k){ log( "MSUB 두둑한 밑천 3점 흰 칩: " + mstate( h ) ); mreset( h, 400 ); nextChip( all[2] ); QuickSlotButton.target( mt ); return; }
+		if (ms == ++k){ Field f = QuickSlotButton.class.getDeclaredField( "instance" ), g = QuickSlotButton.class.getDeclaredField( "slot" ); f.setAccessible( true ); g.setAccessible( true ); Object b = ((Object[]) f.get( null ))[Dungeon.quickslot.getSlot( cc )], o = g.get( b ); Method m = o.getClass().getDeclaredMethod( "onClick" ); m.setAccessible( true ); mb = mstate( h ); m.invoke( o ); shot( "aim", 1 ); m.invoke( o ); waitUntil += 2000; return; }
+		if (ms == ++k){ log( "MSUB 퀵슬롯 두 번: " + mb + "  →  " + mstate( h ) ); lc( h ).chips = 0; int hp = mt.HP; cc.execute( h, "SHOOT" ); log( "MSUB 칩 없음: 겨누는 중=" + GameScene.cancel() + " 표적 그대로=" + (mt.HP == hp) );
+			lc( h ).chips = 7; nextChip( all[4] ); Bundle b = new Bundle(); b.put( "c", cc ); b.put( "l", lc( h ) ); b.put( "r", Buff.affect( h, com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ChipBoon.Red.class ) ); Bundle b2 = again( b ); com.shatteredpixel.shatteredpixeldungeon.items.ChipCase c2 = (com.shatteredpixel.shatteredpixeldungeon.items.ChipCase) b2.get( "c" ); log( "MSUB 저장: 다음 칩 " + c2.next() + " 그림 " + (c2.image() == cc.image()) + " 칩 " + ((LuckyChips) b2.get( "l" )).chips + " 버프 " + b2.get( "r" ).getClass().getSimpleName() ); return; }
+		if (ms == ++k){ int[] n = new int[all.length]; for (int i = 0; i < 100000; i++) n[com.shatteredpixel.shatteredpixeldungeon.items.ChipCase.Chip.roll().ordinal()]++; log( "MSUB 칩 색 비율 " + Arrays.toString( n ) );
+			String d = ""; for (int l : new int[]{ 6, 12, 20, 30 }){ int o = h.lvl; h.lvl = l; d += " " + l + "레벨 " + com.shatteredpixel.shatteredpixeldungeon.items.ChipCase.minDamage( h ) + "~" + com.shatteredpixel.shatteredpixeldungeon.items.ChipCase.maxDamage( h ); h.lvl = o; } log( "MSUB 칩 피해" + d );
+			rolls( h, "칩 슈터(원래 확률)" );
+			//극한의 승부사
+			for (Talent t : new Talent[]{ Talent.CHANGE_BACK, Talent.RICOCHET, Talent.DEEP_POCKETS }) h.talents.get( 2 ).remove( t );
+			h.subClass = HeroSubClass.NONE; int before = lc( h ).chips; new com.shatteredpixel.shatteredpixeldungeon.items.TengusMask().collect(); com.shatteredpixel.shatteredpixeldungeon.items.TengusMask tm = h.belongings.getItem( com.shatteredpixel.shatteredpixeldungeon.items.TengusMask.class ); tm.execute( h, "WEAR" ); closeAll(); tm.choose( HeroSubClass.EDGE_GAMBLER ); log( "MSUB 전직=" + h.subClass + " 칩 " + before + " → " + lc( h ).chips + " 특성 " + h.talents.get( 2 ) ); waitUntil += 1200; return; }
+		if (ms == ++k){
+			rolls( h, "극한 0점" ); tal( h, Talent.GRAINS_TO_MOUNTAIN, 3 ); for (int p = 1; p <= 3; p++){ tal( h, Talent.CLIFF_EDGE, p ); rolls( h, "극한 벼랑 끝 " + p + "점" ); } tal( h, Talent.HOUSE_MASTER, 3 ); rolls( h, "극한 + 하우스 마스터 3점" ); tal( h, Talent.HOUSE_MASTER, 0 );
+			tal( h, Talent.STAR_MAJESTY, 3 ); com.shatteredpixel.shatteredpixeldungeon.items.Item w0 = h.belongings.weapon, a0 = h.belongings.armor; String d = "MSUB 별의 위광 3점: 없음 " + MasterTalents.starMajesty( h );
+			h.belongings.weapon = (com.shatteredpixel.shatteredpixeldungeon.items.KindOfWeapon) com.shatteredpixel.shatteredpixeldungeon.items.gacha.Gacha.legend( com.shatteredpixel.shatteredpixeldungeon.items.gacha.Gacha.LEGENDS[0] ); d += " 6성 무기 " + MasterTalents.starMajesty( h ); h.belongings.armor = (com.shatteredpixel.shatteredpixeldungeon.items.armor.Armor) com.shatteredpixel.shatteredpixeldungeon.items.gacha.Gacha.gear5( com.shatteredpixel.shatteredpixeldungeon.items.armor.PokerFace.class ); d += " +5성 갑옷 " + MasterTalents.starMajesty( h ); h.belongings.weapon = (com.shatteredpixel.shatteredpixeldungeon.items.KindOfWeapon) w0; h.belongings.armor = (com.shatteredpixel.shatteredpixeldungeon.items.armor.Armor) a0; log( d );
+			h.talents.get( 1 ).put( Talent.WINNERS_GRACE, 2 ); h.HP = 1; com.shatteredpixel.shatteredpixeldungeon.items.gacha.Gacha.Result q = new com.shatteredpixel.shatteredpixeldungeon.items.gacha.Gacha.Result(); q.stars = 5; MasterTalents.onPulled( h, new ArrayList<>( Arrays.asList( q ) ) ); log( "MSUB 승자의 여유 2점 5성: 체력 1 → " + h.HP + "/" + h.HT );
+			lc( h ).chips = 60; lc( h ).threes = 23; GameScene.show( new com.shatteredpixel.shatteredpixeldungeon.windows.WndGacha( lc( h ) ) ); return; }
+		if (ms == ++k){ shot( "gacha", 1 ); coinFits( "뽑기" ); closeAll(); GameScene.show( new com.shatteredpixel.shatteredpixeldungeon.windows.WndGachaInfo( lc( h ).themeSlots()[0] ) ); return; }
+		if (ms == ++k){ shot( "rates", 1 ); closeAll(); h.HP = h.HT; ArrayList<com.shatteredpixel.shatteredpixeldungeon.items.gacha.Gacha.Result> res = lc( h ).pull( com.shatteredpixel.shatteredpixeldungeon.items.gacha.Gacha.Banner.TABLE, 10 ); String st = ""; for (com.shatteredpixel.shatteredpixeldungeon.items.gacha.Gacha.Result q : res) st += " " + q.stars + ":" + q.item.title(); log( "MSUB 10회 뽑기" + st + " 이어진 3성 " + lc( h ).threes ); waitUntil += 1500; return; }
+		if (ms == ++k){ Bundle b = new Bundle(); h.storeInBundle( b ); Hero o = new Hero(); Bundle b2 = again( b, "EDGE_GAMBLER", "FATE_DEALER", "CLIFF_EDGE", "CARD_COUNTING", "GRAINS_TO_MOUNTAIN", "BONUS_CARD", "STAR_MAJESTY", "REGULAR_CUSTOMER" ); log( "MSUB 예전 저장(마스터 + 운명의 딜러): 전직 이름 " + b2.toString().contains( "FATE_DEALER" ) );
+			HeroSubClass was = h.subClass; h.subClass = HeroSubClass.FATE_DEALER; rolls( h, "예전 전직 운명의 딜러(원래 확률)" ); h.subClass = was;
+			SPDSettings.language( Languages.ENGLISH ); Messages.setup( Languages.ENGLISH ); GameScene.show( new com.shatteredpixel.shatteredpixeldungeon.windows.WndInfoSubclass( HeroClass.GAMBLER, HeroSubClass.CHIP_SHOOTER ) ); return; }
+		if (ms == ++k){ shot( "en", 1 ); coinFits( "영어 칩 슈터" ); closeAll(); GameScene.show( new com.shatteredpixel.shatteredpixeldungeon.windows.WndChips( cc ) ); return; }
+		if (ms == ++k){ shot( "en", 2 ); coinFits( "영어 칩 목록" ); closeAll(); GameScene.show( new com.shatteredpixel.shatteredpixeldungeon.windows.WndInfoSubclass( HeroClass.GAMBLER, HeroSubClass.EDGE_GAMBLER ) ); return; }
+		if (ms == ++k){ shot( "en", 3 ); coinFits( "영어 극한" ); closeAll(); GameScene.show( new com.shatteredpixel.shatteredpixeldungeon.windows.WndGacha( lc( h ) ) ); return; }
+		if (ms == ++k){ shot( "en", 4 ); coinFits( "영어 뽑기" ); closeAll(); Messages.setup( Languages.KOREAN ); SPDSettings.language( Languages.KOREAN ); Gdx.graphics.setWindowedMode( 2000, 900 ); waitUntil += 5000; return; }
+		if (ms == ++k){ h = Dungeon.hero; cc = h.belongings.getItem( com.shatteredpixel.shatteredpixeldungeon.items.ChipCase.class ); GameScene.show( new com.shatteredpixel.shatteredpixeldungeon.windows.WndChips( cc ) ); return; }
+		if (ms == ++k){ shot( "land", 1 ); coinFits( "가로 칩 목록" ); closeAll(); GameScene.show( new com.shatteredpixel.shatteredpixeldungeon.windows.WndInfoSubclass( HeroClass.GAMBLER, HeroSubClass.CHIP_SHOOTER ) ); return; }
+		if (ms == ++k){ shot( "land", 2 ); coinFits( "가로 칩 슈터" ); closeAll(); GameScene.show( new com.shatteredpixel.shatteredpixeldungeon.windows.WndGacha( lc( h ) ) ); return; }
+		if (ms == ++k){ shot( "land", 3 ); coinFits( "가로 뽑기" ); closeAll(); GameScene.show( new com.shatteredpixel.shatteredpixeldungeon.windows.WndHeroInfo( HeroClass.GAMBLER ) ); return; }
+		if (ms == ++k){ closeAll(); return; }
+		next();
+	}
+
 	int ss = 0;
 	void startStep( Hero h ) throws Exception {
 		waitUntil = System.currentTimeMillis() + 900; ss++; int k = 0; Level l = Dungeon.level; int w = l.width();
@@ -722,6 +811,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		if (s.kind.equals( "start" )){ startStep( h ); return; }
 		if (s.kind.equals( "shop" )){ shopStep( h ); return; }
 		if (s.kind.equals( "coin" )){ coinStep( h ); return; }
+		if (s.kind.equals( "msub" )){ msubStep( h ); return; }
 		if (s.kind.equals( "boss" ) && Dungeon.depth != s.p){ log( "UP " + s.name + " → 진행도 " + Dungeon.depth + " " + l.getClass().getSimpleName() + " 시도=" + upStage ); next(); return; }
 		if (s.kind.equals( "boss" ) && turns == 1){ room( l, h.pos, s.name ); com.watabou.noosa.Camera.main.snapTo( h.sprite.center() ); shot( "in", 1 ); }
 		if (s.kind.equals( "fairy" )){ fairyStep( h ); return; }

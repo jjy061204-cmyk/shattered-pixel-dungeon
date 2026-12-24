@@ -83,14 +83,19 @@ public class WndGachaInfo extends Window {
 
 		//확률과 천장
 		y = header( c, Messages.get( this, "h_rates" ), 0xFFFFFF, y );
-		y = text( c, Messages.get( this, Gacha.master() ? "rates_master" : "rates", LuckyChips.pity5Cap( Dungeon.hero ) ), y );
+		//마스터의 전직 '극한의 승부사': 4성 칸이 통째로 없음
+		boolean edge = Gacha.edge();
+		LuckyChips lc = Dungeon.hero.buff( LuckyChips.class );
+		String p6 = Gacha.pct( Gacha.rate6() ), p5 = Gacha.pct( Gacha.rate5( lc ) ), p3 = Gacha.pct( Gacha.rate3( lc ) );
+		if (edge) y = text( c, Messages.get( this, "rates_edge", p6, p5, p3, LuckyChips.pity5Cap( Dungeon.hero ) ), y );
+		else y = text( c, Messages.get( this, Gacha.master() ? "rates_master" : "rates", LuckyChips.pity5Cap( Dungeon.hero ) ), y );
 
 		//배너 규칙
 		y = header( c, Messages.get( this, "h_banner" ), 0xFFFFFF, y );
 		switch (banner){
 			case CASINO: case STORM: case STEAM: case LIBRARY: case ALIEN: {
 				Item feat = preview( Gacha.featuredGear( banner ), 1 );
-				y = text( c, Messages.get( this, "rule_theme", banner.theme.title(), feat.name() ), y );
+				y = text( c, Messages.get( this, edge ? "rule_theme_edge" : "rule_theme", banner.theme.title(), feat.name() ), y );
 				break;
 			}
 			case AUCTION: {
@@ -103,7 +108,7 @@ public class WndGachaInfo extends Window {
 				break;
 			}
 			case TABLE: default:
-				y = text( c, Messages.get( this, "rule_table" ), y );
+				y = text( c, Messages.get( this, edge ? "rule_table_edge" : "rule_table" ), y );
 				break;
 		}
 
@@ -120,10 +125,10 @@ public class WndGachaInfo extends Window {
 		}
 
 		//5성
-		y = header( c, Messages.get( this, m ? "h_five_m" : "h_five" ), Gacha.starColor( 5 ), y, 5 );
+		y = header( c, edge ? Messages.get( this, "h_five_e", p5 ) : Messages.get( this, m ? "h_five_m" : "h_five" ), Gacha.starColor( 5 ), y, 5 );
 		//유물 배너는 유물이 남아 있는 동안 5성이 모두 유물 (유물은 이 배너에서만 나옴)
 		boolean relicOnly = banner == Gacha.Banner.AUCTION && Gacha.featuredArtifact() != null;
-		if (m) y = text( c, Messages.get( this, relicOnly ? "five_master_relic" : "five_master" ), y );
+		if (m) y = text( c, Messages.get( this, relicOnly ? "five_master_relic" : edge ? "five_master_edge" : "five_master" ), y );
 		if (!relicOnly){
 			Class<?>[] five = banner.theme != null ? banner.theme.five : Gacha.FIVE_GEAR;
 			for (Class<?> g : five){
@@ -140,6 +145,37 @@ public class WndGachaInfo extends Window {
 		}
 
 		//4성
+		if (!edge) y = fourRows( c, banner, m, y );
+
+		//3성
+		y = header( c, edge ? Messages.get( this, "h_three_e", p3 ) : Messages.get( this, m ? "h_three_m" : "h_three" ), Gacha.starColor( 3 ), y, 3 );
+		if (m){
+			y = iconRow( c, ItemSpriteSheet.SEED_HOLDER, Messages.get( this, edge ? "row_seed_edge" : "row_seed" ), y );
+			y = iconRow( c, ItemSpriteSheet.STONE_HOLDER, Messages.get( this, edge ? "row_stone_edge" : "row_stone" ), y );
+		} else {
+			y = iconRow( c, ItemSpriteSheet.POTION_HOLDER, Messages.get( this, "row_potion" ), y );
+			y = iconRow( c, ItemSpriteSheet.SCROLL_HOLDER, Messages.get( this, "row_scroll" ), y );
+			y = iconRow( c, ItemSpriteSheet.FOOD_HOLDER, Messages.get( this, "row_food" ), y );
+			if (banner == Gacha.Banner.CASINO){
+				//로열 카지노 고유 음식: 음식 칸의 60%
+				for (Class<?> f : Gacha.CASINO_FOODS){
+					Item it = preview( f, 0 );
+					y = itemRow( c, it, Messages.get( this, "row_casino_food", it.name() ), y );
+				}
+			}
+			y = iconRow( c, ItemSpriteSheet.STRAWBERRY_MILK, Messages.get( this, "row_buff" ), y );
+		}
+
+		//칩 얻는 법
+		y = header( c, Messages.get( this, "h_chips" ), LuckyChips.CHIP_COLOR, y );
+		y = text( c, Messages.get( this, "chips", LuckyChips.killsPerChip( Dungeon.hero ),
+				LuckyChips.CHAMPS_PER_CHIP, LuckyChips.BOSS_CHIPS ), y );
+
+		c.setSize( width, y + 2 );
+		pane.scrollTo( 0, 0 );
+	}
+
+	private float fourRows( Component c, Gacha.Banner banner, boolean m, float y ){
 		y = header( c, Messages.get( this, m ? "h_four_m" : "h_four" ), Gacha.starColor( 4 ), y, 4 );
 		for (Class<?> g : (banner.theme != null ? banner.theme.four : Gacha.FOUR_GEAR)){
 			Item it = preview( g, 0 );
@@ -165,33 +201,7 @@ public class WndGachaInfo extends Window {
 				y = itemRow( c, it, Messages.get( this, "row_rare_supply", it.name() ), y );
 			}
 		}
-
-		//3성
-		y = header( c, Messages.get( this, m ? "h_three_m" : "h_three" ), Gacha.starColor( 3 ), y, 3 );
-		if (m){
-			y = iconRow( c, ItemSpriteSheet.SEED_HOLDER, Messages.get( this, "row_seed" ), y );
-			y = iconRow( c, ItemSpriteSheet.STONE_HOLDER, Messages.get( this, "row_stone" ), y );
-		} else {
-			y = iconRow( c, ItemSpriteSheet.POTION_HOLDER, Messages.get( this, "row_potion" ), y );
-			y = iconRow( c, ItemSpriteSheet.SCROLL_HOLDER, Messages.get( this, "row_scroll" ), y );
-			y = iconRow( c, ItemSpriteSheet.FOOD_HOLDER, Messages.get( this, "row_food" ), y );
-			if (banner == Gacha.Banner.CASINO){
-				//로열 카지노 고유 음식: 음식 칸의 60%
-				for (Class<?> f : Gacha.CASINO_FOODS){
-					Item it = preview( f, 0 );
-					y = itemRow( c, it, Messages.get( this, "row_casino_food", it.name() ), y );
-				}
-			}
-			y = iconRow( c, ItemSpriteSheet.STRAWBERRY_MILK, Messages.get( this, "row_buff" ), y );
-		}
-
-		//칩 얻는 법
-		y = header( c, Messages.get( this, "h_chips" ), LuckyChips.CHIP_COLOR, y );
-		y = text( c, Messages.get( this, "chips", LuckyChips.killsPerChip( Dungeon.hero ),
-				LuckyChips.CHAMPS_PER_CHIP, LuckyChips.BOSS_CHIPS ), y );
-
-		c.setSize( width, y + 2 );
-		pane.scrollTo( 0, 0 );
+		return y;
 	}
 
 	private Item preview( Class<?> cls, int lvl ){

@@ -73,7 +73,10 @@ public enum HeroSubClass {
 	//모드: 도박사의 전직 (행운 칩으로 뽑기를 돌림)
 	FATE_DEALER(HeroIcon.FATE_DEALER),
 	//모드: 도박사의 두 번째 전직 (적 10마리마다 룰렛을 돌려 전투 버프)
-	HIGH_ROLLER(HeroIcon.HIGH_ROLLER);
+	HIGH_ROLLER(HeroIcon.HIGH_ROLLER),
+	//모드: 어나더 마스터의 전직 (12-25) — 행운 칩을 적에게 쏘거나 자신에게 씀 / 뽑기에서 4성을 없앰
+	CHIP_SHOOTER(HeroIcon.CHIP_SHOOTER),
+	EDGE_GAMBLER(HeroIcon.EDGE_GAMBLER);
 
 	int icon;
 

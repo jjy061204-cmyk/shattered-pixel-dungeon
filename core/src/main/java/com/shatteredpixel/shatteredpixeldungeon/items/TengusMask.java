@@ -125,6 +125,14 @@ public class TengusMask extends Item {
 		if (way == HeroSubClass.HIGH_ROLLER){
 			Buff.affect(curUser, com.shatteredpixel.shatteredpixeldungeon.actors.buffs.HighRollerSlots.class).welcome();
 		}
+		//모드: 마스터의 전직 — 칩 슈터는 칩 케이스와 칩 10개, 극한의 승부사는 밑천 칩 20개
+		if (way == HeroSubClass.CHIP_SHOOTER){
+			ChipCase.grant( curUser );
+		}
+		if (way == HeroSubClass.EDGE_GAMBLER){
+			Buff.affect(curUser, com.shatteredpixel.shatteredpixeldungeon.actors.buffs.LuckyChips.class)
+					.gain( com.shatteredpixel.shatteredpixeldungeon.items.gacha.Gacha.EDGE_CHIPS );
+		}
 		if (way == HeroSubClass.FLYING_BLADE){
 			Buff.affect(curUser, com.shatteredpixel.shatteredpixeldungeon.actors.buffs.FlyingClay.class).refreshButton();
 		}

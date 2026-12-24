@@ -104,10 +104,52 @@ public class Gacha {
 
 	//어나더 캐릭터 마스터: 적 한 마리마다 칩 1개 대신 확률이 낮음
 	// 6성 0.1% · 5성 0.5% · 4성 14.3% · 3성 85.1%, 5성 천장 160회 (6성은 천장 없음)
+	// (전직 '극한의 승부사'는 아래 EDGE_* — 4성이 없음)
 	public static final float MASTER_RATE_6 = 0.001f;
 	public static final float MASTER_RATE_5 = 0.005f;
 	public static final float MASTER_RATE_4 = 0.143f;
 	public static final int PITY_5_MASTER = 160;
+
+	//마스터의 전직 '극한의 승부사' (12-25): 4성이 없음. 6성 0.3% · 5성 2.5% · 3성 97.2%, 4성 이상 보장도 없음 (5성 천장은 그대로)
+	public static final float EDGE_RATE_6 = 0.003f;
+	public static final float EDGE_RATE_5 = 0.025f;
+	public static final int EDGE_CHIPS = 20;       //전직할 때 받는 밑천
+
+	public static boolean edge(){
+		return master() && Dungeon.hero.subClass == com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroSubClass.EDGE_GAMBLER;
+	}
+
+	//지금 확률 (특성까지 셈한 값). 뽑기와 창에 쓰는 숫자가 같은 곳에서 나옴
+	public static float rate6(){
+		if (!master()) return 0f;
+		return (edge() ? EDGE_RATE_6 : MASTER_RATE_6) + com.shatteredpixel.shatteredpixeldungeon.actors.hero.MasterTalents.sixBonus( Dungeon.hero );
+	}
+
+	public static float rate5( LuckyChips st ){
+		if (edge()) return EDGE_RATE_5 + com.shatteredpixel.shatteredpixeldungeon.actors.hero.MasterTalents.cliffBonus( Dungeon.hero, st );
+		return master() ? MASTER_RATE_5 : RATE_5;
+	}
+
+	public static float rate4(){
+		return edge() ? 0f : master() ? MASTER_RATE_4 : RATE_4;
+	}
+
+	public static float rate3( LuckyChips st ){
+		return 1f - rate6() - rate5( st ) - rate4();
+	}
+
+	//창에 쓰는 확률 글자: 0.3 / 2.5 / 97.2
+	public static String pct( float rate ){
+		return Messages.decimalFormat( "#.##", 100 * rate );
+	}
+
+	//별의 위광이 세는 장비: 5성 전용 장비와 6성 전설 장비
+	public static boolean topStar( Item it ){
+		if (it == null) return false;
+		for (Class<?> c : LEGENDS) if (c == it.getClass()) return true;
+		for (Class<?> c : FIVE_GEAR) if (c == it.getClass()) return true;
+		return false;
+	}
 
 	//마스터의 변형 장비: 피해·방어 배율, 특수 효과 확률 배율, 빛깔
 	public static final float MASTER_MULT = 1.2f;
@@ -449,10 +491,8 @@ public class Gacha {
 	//한 번 뽑기 (천장·반반 상태는 칩 버프에 남음)
 	public static Result roll( LuckyChips st, Banner b ){
 		int stars;
-		boolean m = master();
-		float r6 = m ? MASTER_RATE_6 + com.shatteredpixel.shatteredpixeldungeon.actors.hero.MasterTalents.sixBonus( Dungeon.hero ) : 0f;
-		float r5 = m ? MASTER_RATE_5 : RATE_5;
-		float r4 = m ? MASTER_RATE_4 : RATE_4;
+		boolean edge = edge();
+		float r6 = rate6(), r5 = rate5( st ), r4 = rate4();
 		float r = Random.Float();
 		if (r < r6) {
 			stars = 6;
@@ -460,13 +500,14 @@ public class Gacha {
 			stars = 5;
 		} else {
 			if (r < r6 + r5)                                         stars = 5;
-			else if (r < r6 + r5 + r4 || st.pity4 + 1 >= PITY_4)    stars = 4;
+			else if (!edge && (r < r6 + r5 + r4 || st.pity4 + 1 >= PITY_4)) stars = 4;
 			else                                                     stars = 3;
 		}
 
 		Result res = new Result();
 		res.stars = stars;
 		res.banner = b;
+		st.threes = stars == 3 ? st.threes + 1 : 0;
 		if (stars == 6){
 			//6성은 5성 천장과 따로 셈 (4성 보장만 채움)
 			st.pity5++;
@@ -485,6 +526,10 @@ public class Gacha {
 			st.pity5++;
 			st.pity4++;
 			res.item = threeStar( b );
+			//극한의 승부사 티끌 모아 태산: 3성이 하나 더
+			if (edge && Random.Float() < com.shatteredpixel.shatteredpixeldungeon.actors.hero.MasterTalents.grainChance( Dungeon.hero )){
+				res.item.quantity( res.item.quantity() + 1 );
+			}
 		}
 		return res;
 	}

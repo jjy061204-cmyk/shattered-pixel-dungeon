@@ -797,6 +797,8 @@ public class Hero extends Char {
 
 		//모드: 도박사의 아르카나 버프
 		dmg = Math.round( dmg * com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ArcanaBuff.damageMult( this ) );
+		//모드: 마스터 극한의 승부사 별의 위광
+		dmg = Math.round( dmg * MasterTalents.starMajesty( this ) );
 		//모드: 액션 영화의 여운
 		dmg = Math.round( dmg * com.shatteredpixel.shatteredpixeldungeon.actors.buffs.MovieAfterglow.damageMult( this ) );
 
