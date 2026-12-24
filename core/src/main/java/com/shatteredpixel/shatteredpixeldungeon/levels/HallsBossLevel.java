@@ -451,15 +451,20 @@ public class HallsBossLevel extends Level {
 			return v;
 		}
 
-		private void updateState(){
+		protected void updateState(){
 			if (vis != null){
 				int[] data = map.clone();
-				if (Dungeon.level.map[Dungeon.level.exit()] == Terrain.EXIT) {
+				if (stairsShown()) {
 					data[4] = 19;
 					data[12] = data[14] = 31;
 				}
 				vis.map(data, tileW);
 			}
+		}
+
+		//모드: 뒤집힌 던전의 시작 방은 막힌 계단이 보임
+		private static boolean stairsShown(){
+			return Dungeon.level instanceof InvertedStartLevel || Dungeon.level.map[Dungeon.level.exit()] == Terrain.EXIT;
 		}
 	}
 
@@ -490,10 +495,10 @@ public class HallsBossLevel extends Level {
 			return v;
 		}
 
-		private void updateState(){
+		protected void updateState(){
 			if (vis != null){
 				int[] data = map.clone();
-				if (Dungeon.level.map[Dungeon.level.exit()] == Terrain.EXIT) {
+				if (CenterPieceVisuals.stairsShown()) {
 					data[3] = 1;
 					data[4] = 0;
 					data[5] = 2;

@@ -457,21 +457,20 @@ public class AutoPlay extends ShatteredPixelDungeon {
 			log( "START 층=" + l.getClass().getSimpleName() + " 화면층=" + InvertedDungeon.floor() + " 몹=" + l.mobs.size() + " 물건=" + l.heaps.valueList().size() + " 시야=" + l.viewDistance + " 영웅=" + h.pos % w + "," + h.pos / w + " 들어온 자리=" + l.entrance() % w + "," + l.entrance() / w + " 나갈 계단=" + l.exit() % w + "," + l.exit() / w + " 지형=" + l.map[l.exit()] + " 잠김=" + l.locked + " 다시 나타남=" + (l.addRespawner() != null) );
 			for (com.shatteredpixel.shatteredpixeldungeon.levels.features.LevelTransition t : l.transitions) log( "   계단 " + t.type + " → " + t.destDepth + " 칸 " + t.left + "~" + t.right + "," + t.top + "~" + t.bottom );
 			com.watabou.noosa.Camera.main.snapTo( h.sprite.center() ); return; }
-		if (ss == ++k){ h.handle( 16 + 9 * w ); h.next(); waitUntil += 1500; return; }
+		if (ss == ++k){ h.pos = 16 + 15 * w; h.sprite.place( h.pos ); Dungeon.observe(); h.handle( 16 + 9 * w ); h.next(); waitUntil += 3000; return; }
 		if (ss == ++k){ log( "START 막힌 계단 → " + what() + " 영웅=" + h.pos % w + "," + h.pos / w ); closeAll(); h.handle( 16 + 14 * w ); h.next(); waitUntil += 2500; return; }
 		if (ss == ++k){ log( "START 이동 뒤 영웅=" + h.pos % w + "," + h.pos / w + " 잠김=" + l.locked + " 몹=" + l.mobs.size() ); com.watabou.noosa.Camera.main.zoom( 2 ); return; }
 		if (ss == ++k){ for (int i = 0; i < 30; i++) ; h.handle( l.exit() ); h.next(); waitUntil += 6000; return; }
 		if (ss == ++k && Dungeon.depth == 1){ ss--; h.handle( l.exit() ); h.next(); waitUntil += 3000; if (stuck++ > 6){ log( "START 못 올라감" ); ss++; } return; }
 		if (ss == k){ int sp = 0; String m = ""; for (Mob q : l.mobs){ if (q instanceof DemonSpawner) sp++; m += " " + q.name() + ":" + q.HT; } log( "START 올라옴 depth=" + Dungeon.depth + " 화면층=" + InvertedDungeon.floor() + " " + l.getClass().getSimpleName() + " 악마소환수=" + sp + " 물건=" + l.heaps.valueList().size() + m ); com.watabou.noosa.Camera.main.zoom( 5 );
 			for (Mob q : l.mobs) if (q instanceof DemonSpawner){ for (int c : PathFinder.NEIGHBOURS8) if (l.passable[q.pos + 2 * c] && Actor.findChar( q.pos + 2 * c ) == null){ h.pos = q.pos + 2 * c; h.sprite.place( h.pos ); Dungeon.observe(); GameScene.updateFog(); com.watabou.noosa.Camera.main.snapTo( h.sprite.center() ); break; } } return; }
-		if (ss == ++k){ h.HP = h.HT; mildStats( h ); return; }
 		if (ss == ++k){
 			int d0 = Dungeon.depth; Level keep = Dungeon.level;
 			for (int d = 1; d <= 5; d++){ int[] cnt = new int[4]; float items = 0, mobs = 0, food = 0; int n = 40, bad = 0; String err = "";
 				for (int i = 0; i < n; i++){ Dungeon.seed = 1000 + i * 77; Dungeon.depth = d; try { Level q = d == 1 ? new com.shatteredpixel.shatteredpixeldungeon.levels.InvertedStartLevel() : new com.shatteredpixel.shatteredpixeldungeon.levels.HallsLevel(); q.create(); int sp = 0; for (Mob m : q.mobs) if (m instanceof DemonSpawner) sp++; cnt[Math.min( 3, sp )]++; mobs += q.mobs.size() - sp; for (com.shatteredpixel.shatteredpixeldungeon.items.Heap hp : q.heaps.valueList()) for (com.shatteredpixel.shatteredpixeldungeon.items.Item it : hp.items){ items++; if (it instanceof com.shatteredpixel.shatteredpixeldungeon.items.food.Food) food++; } }
 					catch (Throwable e){ bad++; if (err.isEmpty()) err = e.toString(); } }
 				log( "LEVELS 진행도 " + d + " (화면 " + (26 - d) + "층) " + n + "번: 악마 소환수 없음/1/2/3=" + Arrays.toString( cnt ) + " 몹 " + mobs / n + " 물건 " + items / n + " 음식 " + food / n + " 실패 " + bad + " " + err ); }
-			Dungeon.depth = d0; Dungeon.level = keep; finishAll(); return; }
+			Dungeon.depth = d0; Dungeon.level = keep; mildStats( h ); finishAll(); return; }
 	}
 	void mildStats( Hero h ) throws Exception {
 		int d0 = Dungeon.depth; Class[] cs = { Succubus.class, Eye.class, Scorpio.class, Acidic.class, RipperDemon.class, DemonSpawner.class, Ghoul.class, Elemental.FireElemental.class, Elemental.FrostElemental.class, Elemental.ShockElemental.class, Elemental.ChaosElemental.class, Warlock.class, Monk.class, Senior.class, Golem.class, DwarfKing.DKGhoul.class, DwarfKing.DKMonk.class };
