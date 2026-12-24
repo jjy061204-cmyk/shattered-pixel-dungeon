@@ -21,8 +21,7 @@ public abstract class ChipBoon extends Buff {
 	public static final int ICON_BASE = 111;
 
 	{
-		type = buffType.POSITIVE;
-		announced = true;
+		type = buffType.POSITIVE;   //이름은 칩을 쓸 때 한 번만 띄움 (ChipCase.useOnSelf)
 	}
 
 	protected float left = 0, total = 1;
