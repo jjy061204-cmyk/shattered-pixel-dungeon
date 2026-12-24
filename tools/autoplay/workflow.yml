@@ -17,7 +17,7 @@ jobs:
       - run: |
           export LIBGL_ALWAYS_SOFTWARE=1 AP_ONLY="$(cat ap_only.txt 2>/dev/null)"
           mkdir -p ap
-          timeout 1800 xvfb-run -a -s "-screen 0 1280x1024x24" ./gradlew -q desktop:autoPlay > ap/log.txt 2>&1 || true
+          timeout 1800 xvfb-run -a -s "-screen 0 2100x1600x24" ./gradlew -q desktop:autoPlay > ap/log.txt 2>&1 || true
           tail -5 ap/log.txt
       - run: |
           rm -rf ap/save

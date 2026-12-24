@@ -56,6 +56,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		list.add( new Sc( "p03_overlap", 3, null, false, "overlap" ) );
 		list.add( new Sc( "p03_rose", 3, null, false, "rose" ) );
 		list.add( new Sc( "p03_gear", 3, null, false, "rosegear" ) );
+		list.add( new Sc( "p03_book", 3, null, false, "book" ) );
 		list.add( new Sc( "p25_ending", 25, null, false, "end" ) );
 		if (a.length > 0 && !a[0].isEmpty()) for (Iterator<Sc> it = list.iterator(); it.hasNext();) if (!it.next().name.matches( a[0] )) it.remove();
 		Game.version = "4.0.2"; Game.versionCode = 922;
@@ -68,7 +69,8 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		SPDSettings.intro( false );
 		SPDSettings.language( Languages.KOREAN );
 		SPDSettings.challenges( Challenges.INVERTED_DUNGEON );
-		cfg.setWindowedMode( 900, 720 );
+		if (!list.isEmpty() && list.get( 0 ).kind.equals( "book" )){ cfg.setWindowedMode( 675, 1500 ); SPDSettings.put( SPDSettings.KEY_FULLSCREEN, false ); SPDSettings.scale( 5 ); SPDSettings.interfaceSize( 0 ); }   //세로 휴대폰 화면 (135x300칸)
+		else cfg.setWindowedMode( 900, 720 );
 		cfg.disableAudio( true );
 		new Lwjgl3Application( new AutoPlay(), cfg );
 	}
@@ -107,7 +109,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 			if (!(Game.scene() instanceof WelcomeScene || Game.scene() instanceof TitleScene)) return;
 			leaving = true;
 			GamesInProgress.curSlot = 1; GamesInProgress.selectedClass = HeroClass.WARRIOR;
-			if (!list.isEmpty() && list.get( 0 ).kind.equals( "overlap" )){ GamesInProgress.selectedClass = HeroClass.TAMER; AnotherMode.unlock( HeroClass.TAMER ); AnotherMode.selected = true; }
+			if (!list.isEmpty() && list.get( 0 ).kind.matches( "overlap|book" )){ GamesInProgress.selectedClass = HeroClass.TAMER; AnotherMode.unlock( HeroClass.TAMER ); AnotherMode.selected = true; }
 			Dungeon.hero = null; Dungeon.daily = false; Dungeon.initSeed();
 			InterlevelScene.mode = InterlevelScene.Mode.DESCEND;
 			Game.switchScene( InterlevelScene.class );
@@ -229,6 +231,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		if (s.kind.equals( "overlap" )) overlap( h );
 		if (s.kind.equals( "rose" )) rose( h );
 		if (s.kind.equals( "rosegear" )) gear( h );
+		if (s.kind.equals( "book" )) book( h );
 		if (s.kind.equals( "end" )) for (Mob m : Dungeon.level.mobs.toArray( new Mob[0] )) if (m.alignment == Char.Alignment.ENEMY) m.destroy();
 	}
 
@@ -308,6 +311,135 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		if (turns == 9){ GameScene.show( new com.shatteredpixel.shatteredpixeldungeon.windows.WndUseItem( null, rose.ghostWeapon() ) ); return; }
 		if (turns == 10){ Dungeon.level.drop( new com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.AdventureRecord(), at( -1, 1 ) ); Dungeon.level.drop( new com.shatteredpixel.shatteredpixeldungeon.items.armor.JourneySteps(), at( 1, -1 ) ); return; }
 		if (turns == 11){ shot( "floor", 1 ); return; }
+		next();
+	}
+
+	//소환수 창·개발자 상자: 진짜 손가락처럼 화면을 눌러 보고, 글자가 칸을 넘는지 모든 종으로 검사, 유물 강화, 세로·가로 화면
+	com.shatteredpixel.shatteredpixeldungeon.items.TamingCapsule vaultCap, tamerCap; Mob[] bm; boolean wideNow; int bs = 0;
+	static final Class CHEST = com.shatteredpixel.shatteredpixeldungeon.items.DevChest.class;
+	Mob summonOf( Class c, int lv, int stars, int skills, int uid ){
+		Mob m = TamerPartner.create( c, lv, uid, null, false, null ); TamerPartner.Bond b = m.buff( TamerPartner.Bond.class ); b.stars = stars;
+		for (TamerPartner.Skill k : TamerPartner.speciesOf( m ).uniques) if (b.skills.size() < skills) b.skills.add( k );
+		b.refreshHT(); m.HP = m.HT; return m;
+	}
+	void book( Hero h ){
+		for (Mob m : Dungeon.level.mobs.toArray( new Mob[0] )){ m.destroy(); if (m.sprite != null) m.sprite.killAndErase(); }
+		h.lvl = 28; h.belongings.weapon = new com.shatteredpixel.shatteredpixeldungeon.items.summoner.SummonTome(); vaultCap = com.shatteredpixel.shatteredpixeldungeon.items.TamingCapsule.get();
+		bm = new Mob[]{ summonOf( SummonMob.EarthLord.class, 2, 4, 0, 1 ), summonOf( SummonMob.Lunaris.class, 24, 5, 5, 2 ), summonOf( SummonMob.Goblin.class, 9, 2, 3, 3 ), summonOf( SummonMob.Minotaur.class, 16, 4, 4, 4 ), summonOf( SummonMob.Harpy.class, 5, 4, 1, 5 ) };
+		int n = 0; for (int c : PathFinder.NEIGHBOURS8) if (n < 2 && Dungeon.level.passable[h.pos + c] && Actor.findChar( h.pos + c ) == null){ bm[n].pos = h.pos + c; bm[n].state = bm[n].PASSIVE; GameScene.add( bm[n] ); n++; }
+		for (int i = 2; i < bm.length; i++) vaultCap.stored.add( bm[i] );
+		bm[4].HP = 1; bm[1].HP = bm[1].HT / 3; TamerPartner.Bond b = bm[1].buff( TamerPartner.Bond.class ); b.activeCd = 12; b.exp = 40;
+		tamerCap = new com.shatteredpixel.shatteredpixeldungeon.items.TamingCapsule();
+		com.shatteredpixel.shatteredpixeldungeon.items.weapon.Weapon gw2 = new Longsword(); gw2.enchant( new com.shatteredpixel.shatteredpixeldungeon.items.weapon.enchantments.Blazing() ); gw2.level( 2 ); Armor ga2 = new ScaleArmor(); ga2.inscribe( new com.shatteredpixel.shatteredpixeldungeon.items.armor.glyphs.Obfuscation() ); ga2.level( 1 );
+		Bundle g = new Bundle(); g.put( "weapon", gw2 ); g.put( "armor", ga2 ); Mob stm = TamerPartner.create( ArmoredStatue.class, 16, 11, null, false, g );
+		Mob rat = TamerPartner.create( Rat.class, 3, 12, null, false, null ), gn = TamerPartner.create( Gnoll.class, 12, 13, null, true, null );
+		tamerCap.stored.add( stm ); tamerCap.stored.add( rat ); tamerCap.stored.add( gn );
+	}
+	void open( com.shatteredpixel.shatteredpixeldungeon.items.TamingCapsule c, Mob m ) throws Exception { closeAll(); GameScene.show( new com.shatteredpixel.shatteredpixeldungeon.windows.WndTamer.WndPartner( c, m ) ); }
+	com.shatteredpixel.shatteredpixeldungeon.ui.RenderedTextBlock text( Group g, String t ) throws Exception {
+		Field f = Group.class.getDeclaredField( "members" ); f.setAccessible( true );
+		for (Object o : new ArrayList<Object>( (ArrayList) f.get( g ) )){
+			if (o instanceof com.shatteredpixel.shatteredpixeldungeon.ui.RenderedTextBlock){ String v = ((com.shatteredpixel.shatteredpixeldungeon.ui.RenderedTextBlock) o).text(); if (v != null && v.startsWith( t )) return (com.shatteredpixel.shatteredpixeldungeon.ui.RenderedTextBlock) o; }
+			else if (o instanceof Group){ com.shatteredpixel.shatteredpixeldungeon.ui.RenderedTextBlock r = text( (Group) o, t ); if (r != null) return r; }
+		}
+		return null;
+	}
+	void press( com.watabou.noosa.Camera c, float x, float y, com.watabou.input.PointerEvent.Type t ){ com.watabou.utils.Point p = c.cameraToScreen( x, y ); com.watabou.input.PointerEvent.addPointerEvent( new com.watabou.input.PointerEvent( p.x, p.y, 0, t, com.watabou.input.PointerEvent.LEFT ) ); }
+	void tapAt( float x, float y ) throws Exception { com.watabou.noosa.Camera c = top().camera; press( c, x, y, com.watabou.input.PointerEvent.Type.DOWN ); press( c, x, y, com.watabou.input.PointerEvent.Type.UP ); }
+	void tap( String t ) throws Exception { com.shatteredpixel.shatteredpixeldungeon.ui.RenderedTextBlock b = text( top(), t ); if (b == null){ log( "BOOK 못 찾음: " + t ); return; } tapAt( b.left() + b.width() / 2f, b.top() + b.height() / 2f ); }
+	void slide( int which, float to ) throws Exception {
+		ArrayList<com.shatteredpixel.shatteredpixeldungeon.ui.SliderBar> bars = new ArrayList<>(); Field f = Group.class.getDeclaredField( "members" ); f.setAccessible( true ); for (Object o : (ArrayList) f.get( top() )) if (o instanceof com.shatteredpixel.shatteredpixeldungeon.ui.SliderBar) bars.add( (com.shatteredpixel.shatteredpixeldungeon.ui.SliderBar) o );
+		com.shatteredpixel.shatteredpixeldungeon.ui.SliderBar s = bars.get( which ); com.watabou.noosa.Camera c = top().camera; float a = s.left() + 22, w = s.width() - 45, y = s.top() + 15; String log = "";
+		press( c, a, y, com.watabou.input.PointerEvent.Type.DOWN ); for (int i = 1; i <= 5; i++) press( c, a + w * to * i / 5f, y + (i == 4 ? 60 : 0), com.watabou.input.PointerEvent.Type.DOWN ); press( c, a + w * to, y, com.watabou.input.PointerEvent.Type.UP );
+	}
+	String what() throws Exception { Window w = top(); if (w == null) return "창 없음"; String r = w.getClass().getSimpleName(); try { Field f = w.getClass().getDeclaredField( "m" ); f.setAccessible( true ); r += " " + ((Mob) f.get( w )).name(); } catch (NoSuchFieldException e){ } return r; }
+	//창 안의 글자가 창·단추·칸을 넘는지
+	void fits( Group g, float W, float H, String who, TreeMap<String, String> bad2 ) throws Exception {
+		Field f = Group.class.getDeclaredField( "members" ); f.setAccessible( true );
+		for (Object o : (ArrayList) f.get( g )){
+			if (o instanceof com.shatteredpixel.shatteredpixeldungeon.ui.RenderedTextBlock){
+				com.shatteredpixel.shatteredpixeldungeon.ui.RenderedTextBlock t = (com.shatteredpixel.shatteredpixeldungeon.ui.RenderedTextBlock) o; if (t.text() == null || t.text().isEmpty()) continue;
+				float x0 = 0, x1 = W, y0 = 0, y1 = H; if (g instanceof com.watabou.noosa.ui.Component){ com.watabou.noosa.ui.Component c = (com.watabou.noosa.ui.Component) g; x0 = c.left(); x1 = c.right(); y0 = c.top(); y1 = c.bottom(); }
+				if (t.left() < x0 - 0.6f || t.right() > x1 + 0.6f || t.top() < y0 - 1f || t.bottom() > y1 + 1f) bad2.put( t.text().replace( '\n', ' ' ), who + " " + t.left() + "~" + t.right() + " / " + x0 + "~" + x1 + " 세로 " + t.top() + "~" + t.bottom() + " / " + y0 + "~" + y1 );
+			} else if (o instanceof Group) fits( (Group) o, W, H, who, bad2 );
+		}
+	}
+	void fitAll() throws Exception {
+		TreeMap<String, String> bad2 = new TreeMap<>(); int n = 0, tall = 0; String tallest = ""; Field wf = Window.class.getDeclaredField( "width" ), hf = Window.class.getDeclaredField( "height" ); wf.setAccessible( true ); hf.setAccessible( true );
+		for (int t = 0; t < SummonMob.TIERS.length; t++) for (Class c : SummonMob.TIERS[t]) for (int k = 0; k < 2; k++){
+			Mob m = summonOf( c, k == 0 ? 1 : 28, Math.min( 5, t + 1 ), k == 0 ? 0 : 5, 500 + n ); vaultCap.stored.add( m ); if (k == 1){ m.buff( TamerPartner.Bond.class ).activeCd = 88; m.buff( TamerPartner.Bond.class ).stars = Math.min( 5, t + 2 ); if (n % 3 == 0) m.HP = 1; }
+			Window w = new com.shatteredpixel.shatteredpixeldungeon.windows.WndTamer.WndPartner( vaultCap, m ); int hh = hf.getInt( w ); fits( w, wf.getInt( w ), hh, m.name(), bad2 ); if (hh > tall){ tall = hh; tallest = m.name(); } w.destroy();
+			for (int e = 0; e < 2; e++){ Window q = new com.shatteredpixel.shatteredpixeldungeon.windows.WndTamer.WndTeach( vaultCap, m, e == 1 ); fits( q, wf.getInt( q ), hf.getInt( q ), m.name() + " 배우기", bad2 ); q.destroy(); }
+			vaultCap.stored.remove( m ); n++;
+		}
+		log( "FIT " + (wideNow ? "가로" : "세로") + " 창 " + n + "개, 가장 높은 창 " + tall + " (" + tallest + ") / 화면 " + PixelScene.uiCamera.width + "x" + PixelScene.uiCamera.height + ", 넘친 글자 " + bad2.size() );
+		for (Map.Entry<String, String> e : bad2.entrySet()) System.out.println( "   넘침 [" + e.getKey() + "] " + e.getValue() );
+	}
+	void chestAt( String cat ) throws Exception { closeAll(); Class w = Class.forName( CHEST.getName() + "$WndDevChest" ); int i = 0, at = 0; for (com.shatteredpixel.shatteredpixeldungeon.journal.Catalog c : com.shatteredpixel.shatteredpixeldungeon.journal.Catalog.values()){ if (((ArrayList) call( null, CHEST, "itemClasses", new Class[]{ com.shatteredpixel.shatteredpixeldungeon.journal.Catalog.class }, c )).isEmpty()) continue; if (c.name().equals( cat )) at = i; i++; }
+		Field f = w.getDeclaredField( "catIdx" ); f.setAccessible( true ); f.setInt( null, at ); f = w.getDeclaredField( "page" ); f.setAccessible( true ); f.setInt( null, 0 ); GameScene.show( (Window) w.getDeclaredConstructor().newInstance() ); }
+	void bag( String t ){ String r = ""; for (com.shatteredpixel.shatteredpixeldungeon.items.Item i : Dungeon.hero.belongings) if (!(i instanceof com.shatteredpixel.shatteredpixeldungeon.items.bags.Bag) && !i.isEquipped( Dungeon.hero )) r += " [" + i.title() + " 단계" + i.level() + "]"; for (com.shatteredpixel.shatteredpixeldungeon.items.Heap hp : Dungeon.level.heaps.valueList()) for (com.shatteredpixel.shatteredpixeldungeon.items.Item i : hp.items) r += " 바닥[" + i.title() + "]"; log( "CHEST " + t + r ); }
+	void bookStep( Hero h ) throws Exception {
+		waitUntil = System.currentTimeMillis() + 900; bs++; int k = 0; if (bs > 1) shot( (wideNow ? "land" : "port") + (bs < 10 ? "0" : "") + bs, 1 );
+		if (h.HP < h.HT) h.HP = h.HT;
+		if (bs == ++k){ Gdx.graphics.setWindowedMode( 675, 1500 ); waitUntil = System.currentTimeMillis() + 5000; return; }
+		if (bs == ++k){ log( "세로 " + Gdx.graphics.getWidth() + "x" + Gdx.graphics.getHeight() + " " + PixelScene.uiCamera.width + "x" + PixelScene.uiCamera.height ); ArrayList<Mob> on = TamerPartner.activePartners(); for (Mob m : on) if (m.buff( TamerPartner.Bond.class ).stars == 5) bm[1] = m; else bm[0] = m; open( vaultCap, bm[0] ); return; }
+		if (bs == ++k){ tap( "배우기" ); return; }
+		if (bs == ++k){ log( "BOOK 배우기 → " + what() ); tap( "돌아가기" ); return; }
+		if (bs == ++k){ log( "BOOK 돌아가기 → " + what() ); tap( "+ 빈 칸" ); return; }
+		if (bs == ++k){ log( "BOOK 빈 칸 → " + what() ); open( vaultCap, bm[0] ); return; }
+		if (bs == ++k){ Field wf = Window.class.getDeclaredField( "width" ); wf.setAccessible( true ); tapAt( wf.getInt( top() ) - 9, 7 ); return; }
+		if (bs == ++k){ log( "BOOK 다음 → " + what() ); open( vaultCap, bm[1] ); return; }
+		if (bs == ++k){ tap( bm[1].buff( TamerPartner.Bond.class ).skills.get( 2 ).title() ); return; }
+		if (bs == ++k){ log( "BOOK 기술 칸 → " + what() ); top().hide(); com.shatteredpixel.shatteredpixeldungeon.ui.RenderedTextBlock t = text( top(), "목록" ); tapAt( t.right() + 17, 7 ); return; }
+		if (bs == ++k){ log( "BOOK i → " + what() ); open( vaultCap, bm[2] ); return; }
+		if (bs == ++k){ tap( "진화" ); return; }
+		if (bs == ++k){ log( "BOOK 진화 → " + what() ); open( vaultCap, bm[2] ); return; }
+		if (bs == ++k){ tap( "3성 승급" ); return; }
+		if (bs == ++k){ log( "BOOK 승급 → " + what() ); open( vaultCap, bm[3] ); return; }
+		if (bs == ++k){ tap( "역소환" ); return; }
+		if (bs == ++k){ log( "BOOK 역소환 → " + what() ); open( vaultCap, bm[4] ); return; }
+		if (bs == ++k){ tap( "목록" ); return; }
+		if (bs == ++k){ log( "BOOK 목록 → " + what() ); open( tamerCap, tamerCap.stored.get( 0 ) ); return; }
+		if (bs == ++k){ TamerPartner.Bond b = tamerCap.stored.get( 0 ).buff( TamerPartner.Bond.class ); tap( com.shatteredpixel.shatteredpixeldungeon.messages.Messages.titleCase( b.gearWeapon().title() ) ); return; }
+		if (bs == ++k){ log( "BOOK 장비 → " + what() ); open( tamerCap, tamerCap.stored.get( 1 ) ); return; }
+		if (bs == ++k){ open( tamerCap, tamerCap.stored.get( 2 ) ); return; }
+		if (bs == ++k){ tap( "놓아주기" ); return; }
+		if (bs == ++k){ log( "BOOK 놓아주기 → " + what() ); closeAll(); fitAll();
+			com.shatteredpixel.shatteredpixeldungeon.messages.Messages.setup( Languages.ENGLISH ); log( "영어" ); fitAll(); open( vaultCap, bm[1] ); com.shatteredpixel.shatteredpixeldungeon.messages.Messages.setup( Languages.KOREAN ); return; }
+		if (bs == ++k){ open( vaultCap, bm[0] ); return; }
+		if (bs == ++k){ tap( "들여보내기" ); return; }
+		if (bs == ++k){ log( "BOOK 들여보내기 → 책 속=" + vaultCap.stored.contains( bm[0] ) + " 창=" + what() ); open( vaultCap, bm[0] ); return; }
+		if (bs == ++k){ tap( "꺼내기" ); return; }
+		if (bs == ++k){ ArrayList<Mob> on = TamerPartner.activePartners(); log( "BOOK 꺼내기 → 책 속=" + vaultCap.stored.contains( bm[0] ) + " 나와 있는 수=" + on.size() + " " + on.contains( bm[0] ) );
+			Mob foe = new Rat(); foe.HT = foe.HP = 500; for (int c : PathFinder.NEIGHBOURS8) if (Dungeon.level.passable[bm[0].pos + c] && Actor.findChar( bm[0].pos + c ) == null){ foe.pos = bm[0].pos + c; break; } GameScene.add( foe ); dummy = foe; open( vaultCap, bm[0] ); return; }
+		if (bs == ++k){ tap( "고유기" ); waitUntil += 1500; return; }
+		if (bs == ++k){ log( "BOOK 고유기 → 대기 " + bm[0].buff( TamerPartner.Bond.class ).activeCd + "턴, 적 체력 " + dummy.HP + "/500" ); dummy.die( null ); return; }
+		if (bs == ++k){ for (com.shatteredpixel.shatteredpixeldungeon.items.Item i : h.belongings.backpack.items.toArray( new com.shatteredpixel.shatteredpixeldungeon.items.Item[0] )) if (!(i instanceof com.shatteredpixel.shatteredpixeldungeon.items.bags.Bag)) i.detachAll( h.belongings.backpack ); chestAt( "ARTIFACTS" ); return; }
+		if (bs == ++k){ slide( 1, 0.7f ); return; }
+		if (bs == ++k){ tap( "메마른 장미" ); return; }
+		if (bs == ++k){ tap( "자연의 샌들" ); return; }
+		if (bs == ++k){ tap( "불안정한 마법책" ); return; }
+		if (bs == ++k){ bag( "유물 +7:" ); chestAt( "TRINKETS" ); return; }
+		if (bs == ++k){ chestAt( "POTIONS" ); return; }
+		if (bs == ++k){ slide( 0, 0.36f ); return; }
+		if (bs == ++k){ tap( "+" ); return; }
+		if (bs == ++k){ tap( "치유 물약" ); return; }
+		if (bs == ++k){ bag( "물약:" ); chestAt( "MELEE_WEAPONS" ); return; }
+		if (bs == ++k){ slide( 1, 1f ); return; }
+		if (bs == ++k){ tap( "단검" ); return; }
+		if (bs == ++k){ bag( "무기 +20:" );
+			for (Object c : (ArrayList) call( null, CHEST, "itemClasses", new Class[]{ com.shatteredpixel.shatteredpixeldungeon.journal.Catalog.class }, com.shatteredpixel.shatteredpixeldungeon.journal.Catalog.ARTIFACTS )){
+				String r = ""; for (int lv = 0; lv <= 20; lv += lv < 10 ? 1 : 10){ h.belongings.backpack.items.clear(); call( null, CHEST, "give", new Class[]{ Class.class, int.class, int.class }, c, 1, lv ); com.shatteredpixel.shatteredpixeldungeon.items.artifacts.Artifact a = null; for (com.shatteredpixel.shatteredpixeldungeon.items.Item i : h.belongings.backpack.items) if (i.getClass() == c) a = (com.shatteredpixel.shatteredpixeldungeon.items.artifacts.Artifact) i;
+					if (a != null){ Bundle b = new Bundle(); b.put( "a", a ); com.shatteredpixel.shatteredpixeldungeon.items.artifacts.Artifact a2 = (com.shatteredpixel.shatteredpixeldungeon.items.artifacts.Artifact) b.get( "a" ); r += " " + lv + "→+" + a.visiblyUpgraded() + (a2.visiblyUpgraded() == a.visiblyUpgraded() && a2.image() == a.image() ? "" : "(저장 뒤 다름)"); a.info(); } }
+				System.out.println( "   유물 " + ((Class) c).getSimpleName() + r ); }
+			return; }
+		if (bs == ++k){ if (wideNow){ next(); return; } closeAll(); wideNow = true; Gdx.graphics.setWindowedMode( 2000, 900 ); waitUntil = System.currentTimeMillis() + 5000; return; }
+		if (bs == ++k){ h = Dungeon.hero; log( "가로 " + Gdx.graphics.getWidth() + "x" + Gdx.graphics.getHeight() + " " + PixelScene.landscape() ); for (Mob m : TamerPartner.activePartners()) if (m.buff( TamerPartner.Bond.class ).stars == 5) bm[1] = m; else bm[0] = m; open( vaultCap, bm[0] ); return; }
+		if (bs == ++k){ open( vaultCap, bm[1] ); return; }
+		if (bs == ++k){ open( vaultCap, bm[2] ); return; }
+		if (bs == ++k){ open( tamerCap, tamerCap.stored.get( 0 ) ); return; }
+		if (bs == ++k){ chestAt( "ARTIFACTS" ); return; }
+		if (bs == ++k){ closeAll(); fitAll(); return; }
 		next();
 	}
 
@@ -394,6 +526,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 	void step( Hero h ) throws Exception {
 		Sc s = list.get( idx ); Level l = Dungeon.level;
 		lastReal = System.currentTimeMillis(); turns++;
+		if (s.kind.equals( "book" )){ bookStep( h ); return; }
 		if (h.HT != GOD){ h.HT = GOD; h.HP = Math.min( GOD, Math.max( h.HP, 1 ) ); if (lastHP < 0) lastHP = h.HP; }
 		if (lastHP > 0 && h.HP < lastHP){ taken += lastHP - h.HP; maxHit = Math.max( maxHit, lastHP - h.HP ); }
 		h.HP = GOD; lastHP = GOD;

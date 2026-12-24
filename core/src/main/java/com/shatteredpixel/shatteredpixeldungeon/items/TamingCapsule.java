@@ -349,6 +349,10 @@ public class TamingCapsule extends Item {
 		return summonThreshold();
 	}
 
+	public int restPercent(){
+		return Math.round( restThreshold() * 100 );
+	}
+
 	//동료를 꺼냄 (꺼내 둘 수 있는 수가 차 있으면 먼저 나온 동료를 캡슐로 들여보내고 바꿈). 1턴
 	public void summon( Mob m ){
 		Hero hero = Dungeon.hero;

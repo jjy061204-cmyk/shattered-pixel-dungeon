@@ -2,7 +2,7 @@
  * Mirror Pixel Dungeon (Shattered Pixel Dungeon 모드)
  * 테이머 전용 창
  *  - 캡슐 창(WndTamer): 동료마다 한 줄 — 몬스터 그림 · 이름 · 레벨 · 체력/경험치 막대 · 기술 아이콘 · 상태(동행/쉬는 중)
- *  - 동료 창(WndPartner): 큰 그림 · 체력/경험치 막대 · 능력치 · 기술 칸(아이콘, 누르면 설명) · 꺼내기/들이기 · 가르치기 · 놓아주기
+ *  - 동료 창(WndPartner): 그림·상태 · 체력/경험치 막대 · 능력치 네 칸 · 기술 칸(그림+이름) · 꺼내기 · 고유기 · 승급/진화/역소환 (놓아주기는 테이머만)
  *  - 기술 창(WndTeach): 가르칠 수 있는 기술 목록(아이콘 · 배울 레벨 · 훈련 점수)
  */
 
@@ -274,247 +274,474 @@ public class WndTamer extends Window {
 		return com.shatteredpixel.shatteredpixeldungeon.Chrome.get( com.shatteredpixel.shatteredpixeldungeon.Chrome.Type.WINDOW );
 	}
 
+	//소환수(동료) 창
+	//  위: 목록 · 설명 · 앞뒤 소환수로 넘기기
+	//  머리: 그림과 상태, 이름·별·레벨·유형, 체력·경험치 막대(숫자는 막대 안)
+	//  능력치 네 칸 → 기술 칸(그림 + 이름, 누르면 설명·빈 칸은 배우기) → 단추(꺼내기 · 고유기 · 승급/진화/역소환)
+	//  가로 화면에서는 능력치와 기술을 나란히 놓음
 	public static class WndPartner extends Window {
+
+		private static final int CELL_H = 18, CELL_STEP = 20;
+
+		private final TamingCapsule cap;
+		private final Mob m;
+		private final TamerPartner.Bond b;
+		private final boolean vault, out;
+		//칸 바탕 (소환사는 남빛, 테이머는 가죽빛)
+		private final int cellBg, cellOff;
 
 		public WndPartner( final TamingCapsule cap, final Mob m ){
 			super( 0, 0, chromeFor( cap ) );
-			int W = width();
-			final TamerPartner.Bond b = m.buff( TamerPartner.Bond.class );
-			final boolean out = TamerPartner.activePartners().contains( m );
+			this.cap = cap;
+			this.m = m;
+			b = m.buff( TamerPartner.Bond.class );
+			vault = cap instanceof com.shatteredpixel.shatteredpixeldungeon.items.summoner.SummonVault;
+			out = TamerPartner.activePartners().contains( m );
+			cellBg = vault ? 0xFF2C2A50 : 0xFF3A3038;
+			cellOff = vault ? 0xFF1A1834 : 0xFF261F26;
 
-			//머리: 큰 그림 + 이름·레벨·상태
-			ColorBlock frame = new ColorBlock( 36, 36, 0xFF1A1418 ); frame.x = 0; frame.y = 0; add( frame );
-			ColorBlock edge = new ColorBlock( 36, 1, out ? 0xFF60D040 : 0xFF8A7A90 ); edge.x = 0; edge.y = 35; add( edge );
-			CharSprite s = portrait( m, 32 );
-			s.x = (36 - s.width * s.scale.x) / 2f; s.y = 34 - s.height * s.scale.y;
-			PixelScene.align( s );
-			add( s );
-			RenderedTextBlock name = PixelScene.renderTextBlock( Messages.titleCase( m.name() ), 9 );
-			name.hardlight( b != null && b.exclusive != null ? 0xFFD84A : TITLE_COLOR );
-			name.setPos( 40, 0 );
-			add( name );
-			RenderedTextBlock lv = PixelScene.renderTextBlock( (b != null && b.stars > 0 ? Messages.get( WndTamer.class, "stars", b.stars ) + "  " : "")
-					+ Messages.get( WndTamer.class, "lv", b == null ? 1 : b.level )
-					+ (b != null && b.level < TamerPartner.MAX_LEVEL && b.level >= TamerPartner.levelCap() ? " " + Messages.get( WndTamer.class, "capped" ) : "")
-					+ "  " + (out ? Messages.get( WndTamer.class, "out" ) : (cap.canSummon( m ) ? Messages.get( WndTamer.class, cap instanceof com.shatteredpixel.shatteredpixeldungeon.items.summoner.SummonVault ? "vault_in" : "in" ) : Messages.get( WndTamer.class, "resting" ))), 6 );
-			lv.hardlight( 0x9FE0FF );
-			lv.setPos( 40, name.bottom() + 1 );
-			add( lv );
-			//체력·경험치 막대 (숫자는 오른쪽)
-			float bw = W - 40;
-			RenderedTextBlock ht = PixelScene.renderTextBlock( Messages.get( WndTamer.class, "hp", m.HP, m.HT ), 6 );
-			//상태 글과 체력 숫자가 겹치면 체력 숫자를 한 줄 아래로
-			boolean htBelow = lv.right() + 4 > W - ht.width();
-			ht.setPos( W - ht.width(), htBelow ? lv.bottom() + 1 : lv.top() );
-			add( ht );
-			float by = (htBelow ? ht.bottom() : lv.bottom()) + 2;
-			float hr = m.HT <= 0 ? 0 : m.HP / (float) m.HT;
-			bar( this, 40, by, bw, 4, hr, hpColor( hr ), 0x3A1010 );
-			float er = b == null || b.level >= TamerPartner.MAX_LEVEL ? 1f : b.exp / (float) TamerPartner.expToLevel( b.level );
-			bar( this, 40, by + 6, bw, 3, er, 0x60B8FF, 0x101A30 );
-			RenderedTextBlock et = PixelScene.renderTextBlock( b == null || b.level >= TamerPartner.MAX_LEVEL ? Messages.get( WndTamer.class, "exp_max" )
-					: Messages.get( WndTamer.class, "exp", b.exp, TamerPartner.expToLevel( b.level ) ), 6 );
-			et.hardlight( 0x9FC8FF );
-			et.setPos( W - et.width(), by + 11 );
-			add( et );
+			//창 틀까지 화면 안에 들어오는 너비
+			boolean land = PixelScene.landscape();
+			int W = Math.min( land ? 246 : 126, (int) PixelScene.uiCamera.width - chrome.marginHor() );
+			float col = land ? (W - 8) / 2f : W;
 
-			float y = Math.max( 38, et.bottom() ) + 4;
-			TamerPartner.Kind kind = TamerPartner.kindOf( m );
-			RenderedTextBlock kt = PixelScene.renderTextBlock( Messages.get( WndTamer.class, "kind_" + kind.name().toLowerCase() )
-					+ "  " + Messages.get( WndTamer.class, "growth_" + kind.name().toLowerCase() ), 6 );
-			kt.maxWidth( W );
-			kt.hardlight( kindColor( kind ) );
-			kt.setPos( 0, y );
-			add( kt );
-			y = kt.bottom() + 3;
-			RenderedTextBlock st = PixelScene.renderTextBlock( stats( m ), 6 );
-			st.maxWidth( W );
-			st.setPos( 0, y );
-			add( st );
-			y = st.bottom() + 5;
+			topBar( W );
+			float top = 17;
+			float left = statRow( 0, head( 0, top, col ) + 3, col );
+			float right = skills( land ? col + 8 : 0, land ? top : left + 5, col );
+			float y = actions( Math.max( left, right ) + 5, W, land );
+			resize( W, (int) Math.ceil( y ) );
+		}
 
-			//석상이 들고 있던 무기·갑옷과 그 장비 보너스 (아이콘을 누르면 장비 정보)
-			if (b != null && (b.gearWeapon() != null || b.gearArmor() != null)){
-				y = st.bottom() + 3;
-				RenderedTextBlock gh = PixelScene.renderTextBlock( Messages.get( WndTamer.class, "gear_head" ), 6 );
-				gh.hardlight( TITLE_COLOR );
-				gh.setPos( 0, y );
-				add( gh );
-				y = gh.bottom() + 2;
-				String ench = "", glyph = "";
-				if (b.gearWeapon() != null && b.gearWeapon().enchantment != null){
-					ench = "\n" + Messages.get( WndTamer.class, "gear_ench", Messages.titleCase( b.gearWeapon().enchantment.name() ), b.gearWeapon().enchantment.desc() );
-				}
-				if (b.gearArmor() != null && b.gearArmor().glyph != null){
-					glyph = "\n" + Messages.get( WndTamer.class, "gear_glyph", Messages.titleCase( b.gearArmor().glyph.name() ), b.gearArmor().glyph.desc() );
-				}
-				y = gearRow( this, b.gearWeapon(), Messages.get( WndTamer.class, "gear_weapon", b.gearDmgPct(), b.gearAcc() ) + ench, W, y );
-				y = gearRow( this, b.gearArmor(), Messages.get( WndTamer.class, "gear_armor", b.gearDR(), b.gearEva() ) + glyph, W, y );
-				if (!ench.isEmpty() || !glyph.isEmpty()){
-					RenderedTextBlock gp = PixelScene.renderTextBlock( Messages.get( WndTamer.class, "gear_proc", Math.round( TamerPartner.gearProcBonus( m ) * 100 ) ), 6 );
-					gp.maxWidth( W );
-					gp.setPos( 0, y );
-					add( gp );
-					y = gp.bottom() + 2;
-				}
-				y += 3;
-			}
+		private void reopen( Mob other ){
+			hide();
+			GameScene.show( new WndPartner( cap, other ) );
+		}
 
-			//기술 칸
-			int slots = b == null ? 1 : TamerPartner.skillSlots( b.level );
-			RenderedTextBlock sh = PixelScene.renderTextBlock( Messages.get( WndTamer.class, "skills_head", b == null ? 0 : b.skills.size(), slots, b == null ? 0 : b.tp ), 6 );
-			sh.hardlight( TITLE_COLOR );
-			sh.setPos( 0, y );
-			add( sh );
-			y = sh.bottom() + 3;
-			ArrayList<TamerPartner.Skill> all = new ArrayList<>();
-			if (b != null && b.exclusive != null) all.add( b.exclusive );
-			if (b != null) all.addAll( b.skills );
-			//칸: 18x18, 한 줄에 다 안 들어가면 다음 줄로
-			final int BOX = 18, STEP = 20;
-			float x = 0;
-			for (final TamerPartner.Skill k : all){
-				if (x + BOX > W){ x = 0; y += STEP; }
-				ColorBlock under = new ColorBlock( BOX, BOX, k.exclusive ? 0x44FFD84A : (k.unique ? 0x44FFB0FF : 0x33FFFFFF) );
-				under.x = x; under.y = y; add( under );
-				Image icon = skillIcon( k, true );
-				if (b.cooldown( k ) > 0) icon.alpha( 0.4f );
-				IconButton ib = new IconButton( icon ){
-					@Override
-					protected void onClick(){ showSkill( k, b, m ); }
-				};
-				ib.setRect( x, y, BOX, BOX );
-				add( ib );
-				x += STEP;
-			}
-			//빈 기술 칸·잠긴 칸 (최대 5칸: 처음 2칸, 레벨 8·15·22)
-			for (int i = b == null ? 0 : b.skills.size(); i < 5; i++){
-				if (x + BOX > W){ x = 0; y += STEP; }
-				boolean open = i < slots;
-				ColorBlock box = new ColorBlock( BOX, BOX, open ? 0x22FFFFFF : 0x11000000 ); box.x = x; box.y = y; add( box );
-				int unlock = i < 2 ? 1 : (i == 2 ? 8 : (i == 3 ? 15 : 22));
-				RenderedTextBlock t = PixelScene.renderTextBlock( open ? "+" : Messages.get( WndTamer.class, "locked", unlock ), 6 );
-				t.hardlight( open ? 0x80FF80 : 0x666666 );
-				t.setPos( x + (BOX - t.width()) / 2f, y + (BOX - t.height()) / 2f );
-				add( t );
-				x += STEP;
-			}
-			//기술 이름
-			y += STEP + 2;
-			if (!all.isEmpty()){
-				ArrayList<String> names = new ArrayList<>();
-				for (TamerPartner.Skill k : all) names.add( (k.exclusive ? "★" : "") + k.title() );
-				RenderedTextBlock nt = PixelScene.renderTextBlock( String.join( ", ", names ), 6 );
-				nt.maxWidth( W );
-				nt.hardlight( 0xCCCCCC );
-				nt.setPos( 0, y );
-				add( nt );
-				y = nt.bottom() + 1;
-			}
-			RenderedTextBlock tip = PixelScene.renderTextBlock( Messages.get( WndTamer.class, "skill_tip" ), 6 );
-			tip.maxWidth( W ); tip.hardlight( 0x888888 ); tip.setPos( 0, y ); add( tip );
-			y = tip.bottom() + 5;
+		private String txt( String key, Object... args ){
+			return Messages.get( WndTamer.class, key, args );
+		}
 
-			//단추
-			RedButton b1 = new RedButton( out ? Messages.get( WndTamer.class, cap instanceof com.shatteredpixel.shatteredpixeldungeon.items.summoner.SummonVault ? "vault_recall" : "recall" ) : Messages.get( WndTamer.class, "summon" ) ){
-				@Override
-				protected void onClick(){
-					hide();
-					if (out) cap.recall( m ); else cap.summon( m );
-				}
-			};
-			b1.enable( out || cap.canSummon( m ) );
-			final boolean legend = com.shatteredpixel.shatteredpixeldungeon.actors.mobs.summons.LegendVoice.isLegend( m );
-			b1.setRect( 0, y, legend ? (W - 2) / 2f : W, 18 );
-			add( b1 );
-			//5성 전설: 전용 창 (배경 이야기·말 걸기)
-			if (legend){
-				RedButton story = new RedButton( Messages.get( com.shatteredpixel.shatteredpixeldungeon.actors.mobs.summons.LegendVoice.class, "story" ) ){
-					@Override
-					protected void onClick(){
-						GameScene.show( new WndLegend( m ) );
-					}
-				};
-				story.textColor( 0xFFD84A );
-				story.setRect( (W + 2) / 2f, y, (W - 2) / 2f, 18 );
-				add( story );
+		//너비에 맞는 가장 큰 글자로 (max부터 한 단계씩 줄임)
+		private static RenderedTextBlock fitText( String s, float w, int max, int min ){
+			for (int sz = max; sz > min; sz--){
+				RenderedTextBlock t = PixelScene.renderTextBlock( s, sz );
+				if (t.width() <= w) return t;
+				t.destroy();
 			}
-			y = b1.bottom() + 2;
-			//고유 액티브 기술: 나와 있을 때 테이머가 직접 씀 (영웅 1턴)
-			if (b != null){
-				final TamerPartner.Active act = TamerPartner.activeOf( m );
-				final boolean ready = out && b.activeReady() && Dungeon.hero.ready;
-				String label = Messages.get( WndTamer.class, "active", act.title() )
-						+ (b.activeCd > 0 ? " " + Messages.get( WndTamer.class, "active_cd", b.activeCd ) : "");
-				RedButton ab = new RedButton( label ){
-					@Override
-					protected void onClick(){
-						hide();
-						if (b.useActive( m )){
-							Dungeon.hero.sprite.zap( m.pos );
-							Dungeon.hero.spendAndNext( 1f );
-						} else {
-							GLog.w( Messages.get( WndTamer.class, "active_fail", act.title() ) );
-						}
-					}
-				};
-				ab.enable( ready );
-				if (ready) ab.textColor( act.color );
-				ab.setRect( 0, y, W - 18, 18 );
-				add( ab );
-				IconButton info = new IconButton( Icons.get( Icons.INFO ) ){
-					@Override
-					protected void onClick(){
-						GameScene.show( new WndMessage( "_" + act.title() + "_\n\n" + act.desc() ) );
-					}
-				};
-				info.setRect( W - 16, y + 1, 16, 16 );
-				add( info );
-				y = ab.bottom() + 2;
-			}
-			RedButton b2 = new RedButton( Messages.get( WndTamer.class, "teach" ) + (b != null && b.tp > 0 ? " (" + b.tp + ")" : "") ){
-				@Override
-				protected void onClick(){
-					hide();
-					GameScene.show( new WndTeach( cap, m ) );
-				}
-			};
-			b2.setRect( 0, y, (W - 2) / 2f, 18 );
-			if (b != null && b.tp > 0) b2.textColor( 0x80FF80 );
-			add( b2 );
-			RedButton b3 = new RedButton( Messages.get( WndTamer.class, "release" ) ){
-				@Override
-				protected void onClick(){
-					GameScene.show( new WndOptions( Messages.titleCase( m.name() ),
-							Messages.get( WndTamer.class, "release_confirm", m.name() ),
-							Messages.get( WndTamer.class, "release_yes" ), Messages.get( WndTamer.class, "release_no" ) ){
-						@Override
-						protected void onSelect( int i ){
-							if (i == 0){
-								WndPartner.this.hide();
-								cap.release( m );
-							}
-						}
-					} );
-				}
-			};
-			b3.setRect( b2.right() + 2, y, (W - 2) / 2f, 18 );
-			add( b3 );
-			RedButton back = new RedButton( Messages.get( WndTamer.class, "back" ) ){
+			return PixelScene.renderTextBlock( s, min );
+		}
+
+		private static int fitSize( String s, float w, int max, int min ){
+			for (int sz = max; sz > min; sz--) if (textWidth( s, sz ) <= w) return sz;
+			return min;
+		}
+
+		private static float textWidth( String s, int size ){
+			RenderedTextBlock t = PixelScene.renderTextBlock( s, size );
+			float w = t.width();
+			t.destroy();
+			return w;
+		}
+
+		private void block( float x, float y, float w, float h, int argb ){
+			ColorBlock c = new ColorBlock( w, h, argb );
+			c.x = x; c.y = y;
+			add( c );
+		}
+
+		private void center( RenderedTextBlock t, float x, float y, float w, float h ){
+			t.setPos( x + (w - t.width()) / 2f, y + (h - t.height()) / 2f );
+			PixelScene.align( t );
+			add( t );
+		}
+
+		// ── 맨 위 줄
+		private void topBar( int W ){
+			RedButton list = new RedButton( txt( "to_list" ), 7 ){
 				@Override
 				protected void onClick(){
 					hide();
 					GameScene.show( WndTamer.open( cap ) );
 				}
 			};
-			float evoY = b3.bottom() + 2;
-			//진화: 정해진 레벨에 닿은 몬스터만
+			list.setRect( 0, 0, Math.max( 28, list.reqWidth() + 6 ), 14 );
+			add( list );
+			IconButton info = new IconButton( Icons.get( Icons.INFO ) ){
+				@Override
+				protected void onClick(){
+					showInfo();
+				}
+			};
+			info.setRect( list.right() + 2, 0, 16, 14 );
+			add( info );
+
+			//앞뒤 소환수로 바로 넘기기 (목록과 같은 차례)
+			ArrayList<Mob> shown = vault ? WndSummonBook.order( cap ) : cap.partners();
+			final ArrayList<Mob> all = shown.contains( m ) ? shown : cap.partners();   //목록의 별 거르개에 걸러진 소환수면 모두를 넘김
+			final int at = all.indexOf( m );
+			if (all.size() < 2 || at < 0) return;
+			IconButton next = new IconButton( Icons.RIGHTARROW.get() ){
+				@Override
+				protected void onClick(){
+					reopen( all.get( (at + 1) % all.size() ) );
+				}
+			};
+			next.setRect( W - 18, 0, 18, 14 );
+			add( next );
+			RenderedTextBlock n = PixelScene.renderTextBlock( (at + 1) + "/" + all.size(), 6 );
+			float nw = Math.max( 18, n.width() + 2 );
+			center( n, W - 18 - nw, 0, nw, 14 );
+			IconButton prev = new IconButton( Icons.LEFTARROW.get() ){
+				@Override
+				protected void onClick(){
+					reopen( all.get( (at + all.size() - 1) % all.size() ) );
+				}
+			};
+			prev.setRect( W - 36 - nw, 0, 18, 14 );
+			add( prev );
+		}
+
+		//유형과 레벨당 성장, 종 설명
+		private void showInfo(){
+			TamerPartner.Kind k = TamerPartner.kindOf( m );
+			String t = "_" + txt( "kind_" + k.name().toLowerCase() ) + "_\n" + txt( "growth_" + k.name().toLowerCase() ) + "\n\n" + m.description();
+			GameScene.show( new WndTitledMessage( portrait( m, 24 ), Messages.titleCase( m.name() ), t ) );
+		}
+
+		// ── 머리
+		private float head( float x, float y, float w ){
+			final int BOX = 40, STRIP = 10;
+			boolean ready = out || cap.canSummon( m );
+			block( x, y, BOX, BOX + 6, vault ? 0xFF0A0818 : 0xFF1A1418 );
+			CharSprite s = portrait( m, 32 );
+			s.x = x + (BOX - s.width * s.scale.x) / 2f;
+			s.y = y + BOX + 6 - STRIP - 1 - s.height * s.scale.y;
+			PixelScene.align( s );
+			add( s );
+			//그림 아래: 지금 어디 있는지
+			block( x, y + BOX + 6 - STRIP, BOX, STRIP, out ? 0xFF2A6A38 : ready ? cellBg : 0xFF7A3E1E );
+			center( fitText( out ? txt( "out" ) : ready ? txt( vault ? "vault_in" : "in" ) : txt( "resting" ), BOX - 2, 6, 5 ),
+					x, y + BOX + 6 - STRIP, BOX, STRIP );
+
+			float tx = x + BOX + 4, tw = w - BOX - 4;
+			RenderedTextBlock name = fitText( Messages.titleCase( m.name() ), tw, 9, 6 );
+			name.maxWidth( (int) tw );
+			name.hardlight( b != null && b.exclusive != null ? 0xFFD84A : TITLE_COLOR );
+			name.setPos( tx, y + Math.max( 0, (11 - name.height()) / 2f ) );
+			PixelScene.align( name );
+			add( name );
+			float ly = Math.max( y + 12, name.bottom() + 1 );
+			RenderedTextBlock lv = PixelScene.renderTextBlock( (b != null && b.stars > 0 ? txt( "stars", b.stars ) + "  " : "") + txt( "lv", b == null ? 1 : b.level ), 6 );
+			lv.hardlight( b != null && b.stars > 0 ? WndSummonBook.STAR_COL[Math.min( 5, b.stars )] & 0xFFFFFF : 0x9FE0FF );
+			lv.setPos( tx, ly );
+			PixelScene.align( lv );
+			add( lv );
+			TamerPartner.Kind k = TamerPartner.kindOf( m );
+			RenderedTextBlock kt = PixelScene.renderTextBlock( txt( "kind_" + k.name().toLowerCase() ), 6 );
+			kt.hardlight( kindColor( k ) );
+			kt.setPos( tx + tw - kt.width(), ly );
+			PixelScene.align( kt );
+			add( kt );
+
+			//막대 둘 (숫자는 막대 안에)
+			float by = y + BOX + 6 - 22;
+			float hr = m.HT <= 0 ? 0 : m.HP / (float) m.HT;
+			gauge( tx, by, tw, hr, hr > 0.5f ? 0x3E9A34 : hr > 0.25f ? 0xB08020 : 0xB83428, 0x3A1010, txt( "hp", m.HP, m.HT ) );
+			boolean max = b == null || b.level >= TamerPartner.MAX_LEVEL;
+			boolean capped = !max && b.level >= TamerPartner.levelCap();
+			gauge( tx, by + 12, tw, max ? 1f : b.exp / (float) TamerPartner.expToLevel( b.level ), 0x3C78C0, 0x101A30,
+					max ? txt( "exp_max" ) : txt( "exp", b.exp, TamerPartner.expToLevel( b.level ) ) + (capped ? " " + txt( "capped" ) : "") );
+			return y + BOX + 6;
+		}
+
+		private void gauge( float x, float y, float w, float ratio, int fg, int bg, String s ){
+			bar( this, x, y, w, 10, ratio, fg, bg );
+			center( fitText( s, w - 2, 6, 5 ), x, y, w, 10 );
+		}
+
+		// ── 능력치 네 칸 (공격력·방어는 두 숫자라 넓게)
+		private float statRow( float x, float y, float w ){
+			int[] n = statNums( m );
+			if (n == null) return y;
+			String[] name = { "stat_atk", "stat_def", "stat_acc", "stat_eva" };
+			String[] val = { n[0] + "~" + n[1], "0~" + n[4], Integer.toString( n[2] ), Integer.toString( n[3] ) };
+			float unit = (w - 3) / 10f;
+			float[] bw = { unit * 3, unit * 3, unit * 2, unit * 2 };
+			for (int i = 0; i < 4; i++){
+				block( x, y, bw[i], 19, cellOff );
+				RenderedTextBlock t = fitText( txt( name[i] ), bw[i] - 2, 6, 5 );
+				t.hardlight( 0xA8A8C0 );
+				center( t, x, y + 1, bw[i], 8 );
+				RenderedTextBlock v = fitText( val[i], bw[i] - 2, 7, 5 );
+				v.hardlight( 0xFFF08A );
+				center( v, x, y + 9, bw[i], 9 );
+				x += bw[i] + 1;
+			}
+			return y + 19;
+		}
+
+		// ── 기술 칸
+		private float skills( float x, float y, float w ){
+			int slots = b == null ? 1 : TamerPartner.skillSlots( b.level );
+			int known = b == null ? 0 : b.skills.size();
+			RenderedTextBlock head = PixelScene.renderTextBlock( txt( "skills_count", known, slots ), 7 );
+			head.hardlight( TITLE_COLOR );
+			head.setPos( x, y + (14 - head.height()) / 2f );
+			PixelScene.align( head );
+			add( head );
+			boolean can = com.shatteredpixel.shatteredpixeldungeon.ui.SummonPane.canLearn( m );
+			RedButton teach = new RedButton( txt( "teach_points", b == null ? 0 : b.tp ), 7 ){
+				@Override
+				protected void onClick(){
+					openTeach();
+				}
+			};
+			if (can) teach.textColor( 0x80FF80 );
+			float tw = Math.min( w - head.width() - 4, teach.reqWidth() + 8 );
+			teach.setRect( x + w - tw, y, tw, 14 );
+			add( teach );
+			y += 16;
+
+			ArrayList<Cell> cells = new ArrayList<>();
+			if (b != null){
+				if (b.exclusive != null) cells.add( new Cell( b.exclusive ) );
+				for (TamerPartner.Skill k : b.skills) cells.add( new Cell( k ) );
+			}
+			//빈 칸 (누르면 배우기), 그다음에 열릴 칸 하나
+			for (int i = known; i < slots; i++) cells.add( new Cell( true, txt( "slot_open" ) ) );
+			if (slots < 5) cells.add( new Cell( false, txt( "slot_lock", slots <= 2 ? 8 : slots == 3 ? 15 : 22 ) ) );
+			//석상이 들고 있던 장비 (누르면 보너스와 마법부여 설명)
+			if (b != null && b.gearWeapon() != null) cells.add( new Cell( b.gearWeapon(), gearText( true ) ) );
+			if (b != null && b.gearArmor() != null) cells.add( new Cell( b.gearArmor(), gearText( false ) ) );
+
+			float cw = (w - 2) / 2f;
+			for (int i = 0; i < cells.size(); i++){
+				Cell c = cells.get( i );
+				c.setRect( x + (i % 2) * (cw + 2), y + (i / 2) * CELL_STEP, cw, CELL_H );
+				add( c );
+			}
+			return y + (cells.size() + 1) / 2 * CELL_STEP - (CELL_STEP - CELL_H);
+		}
+
+		private void openTeach(){
+			hide();
+			GameScene.show( new WndTeach( cap, m ) );
+		}
+
+		private String gearText( boolean weapon ){
+			String t = weapon ? txt( "gear_weapon", b.gearDmgPct(), b.gearAcc() ) : txt( "gear_armor", b.gearDR(), b.gearEva() );
+			String e = "";
+			if (weapon && b.gearWeapon().enchantment != null) e = txt( "gear_ench", Messages.titleCase( b.gearWeapon().enchantment.name() ), b.gearWeapon().enchantment.desc() );
+			if (!weapon && b.gearArmor().glyph != null) e = txt( "gear_glyph", Messages.titleCase( b.gearArmor().glyph.name() ), b.gearArmor().glyph.desc() );
+			if (!e.isEmpty()) t += "\n\n" + e + "\n\n" + txt( "gear_proc", Math.round( TamerPartner.gearProcBonus( m ) * 100 ) );
+			return t;
+		}
+
+		//칸 하나: 그림 + 이름. 기술·빈 칸·잠긴 칸·장비가 같은 모양
+		private class Cell extends Button {
+			private final ColorBlock bg, edge;
+			private final Image icon;
+			private final RenderedTextBlock label;
+			private com.watabou.noosa.BitmapText cd;
+			private final TamerPartner.Skill skill;
+			private final com.shatteredpixel.shatteredpixeldungeon.items.Item gear;
+			private final String gearDesc;
+			private final boolean open;
+
+			Cell( TamerPartner.Skill k ){
+				this( k, null, null, false, k.title(), cellBg, k.exclusive ? 0xFFFFD84A : k.unique ? 0xFFD890E8 : 0xFF9AA8D8 );
+			}
+			Cell( boolean open, String s ){
+				this( null, null, null, open, s, cellOff, open ? 0xFF4E9A5A : 0 );
+			}
+			Cell( com.shatteredpixel.shatteredpixeldungeon.items.Item gear, String desc ){
+				this( null, gear, desc, false, Messages.titleCase( gear.title() ), cellBg, 0xFFC0A060 );
+			}
+
+			private Cell( TamerPartner.Skill skill, com.shatteredpixel.shatteredpixeldungeon.items.Item gear, String gearDesc, boolean open, String s, int back, int line ){
+				super();
+				this.skill = skill; this.gear = gear; this.gearDesc = gearDesc; this.open = open;
+				add( bg = new ColorBlock( 1, 1, back ) );
+				edge = line == 0 ? null : new ColorBlock( 1, 1, line );
+				if (edge != null) add( edge );
+				icon = skill != null ? skillIcon( skill, true ) : gear != null ? new ItemSprite( gear ) : null;
+				if (icon != null) add( icon );
+				//칸보다 긴 낱말이 있으면 한 단계 작게
+				int size = 6;
+				if (icon != null) for (String word : s.split( " " )) size = Math.min( size, fitSize( word, 36, 6, 5 ) );
+				label = PixelScene.renderTextBlock( s, size );
+				label.hardlight( open ? 0x80FF80 : icon == null ? 0x7A7A90 : 0xFFFFFF );
+				add( label );
+				int left = skill == null ? 0 : b.cooldown( skill );
+				if (left > 0){
+					icon.alpha( 0.35f );
+					cd = new com.watabou.noosa.BitmapText( Integer.toString( left ), PixelScene.pixelFont );
+					cd.measure();
+					add( cd );
+				}
+			}
+
+			@Override
+			protected void layout(){
+				super.layout();
+				if (label == null) return;
+				bg.x = x; bg.y = y; bg.size( width, height );
+				if (edge != null){ edge.x = x; edge.y = y; edge.size( 1, height ); }
+				if (icon == null){
+					label.setPos( x + (width - label.width()) / 2f, y + (height - label.height()) / 2f );
+					PixelScene.align( label );
+					return;
+				}
+				icon.x = x + 2 + (16 - icon.width()) / 2f;
+				icon.y = y + (height - icon.height()) / 2f;
+				PixelScene.align( icon );
+				if (cd != null){
+					cd.x = x + 2 + (16 - cd.width()) / 2f;
+					cd.y = y + (height - cd.baseLine()) / 2f;
+					PixelScene.align( cd );
+				}
+				label.maxWidth( (int) (width - 20) );
+				label.setPos( x + 19, y + (height - label.height()) / 2f );
+				PixelScene.align( label );
+			}
+
+			@Override
+			protected void onPointerDown(){
+				if (skill != null || gear != null || open) bg.brightness( 1.5f );
+			}
+			@Override
+			protected void onPointerUp(){
+				bg.resetColor();
+			}
+			@Override
+			protected void onClick(){
+				if (skill != null) showSkill( skill, b, m );
+				else if (gear != null) GameScene.show( new WndTitledMessage( new ItemSprite( gear ), Messages.titleCase( gear.title() ), gearDesc ) );
+				else if (open) openTeach();
+			}
+		}
+
+		// ── 단추
+		private float actions( float y, float W, boolean land ){
+			//꺼내기·들여보내기 (5성 전설은 옆에 전용 창 단추)
+			float aw = land ? (W - 8) / 2f : W;
+			final boolean legend = com.shatteredpixel.shatteredpixeldungeon.actors.mobs.summons.LegendVoice.isLegend( m );
+			float bw = legend ? (aw - 2) * 0.62f : aw;
+			boolean ready = out || cap.canSummon( m );
+			String label = out ? txt( vault ? "vault_recall" : "recall" ) : ready ? txt( "summon" ) : txt( "rest_until", cap.restPercent() );
+			RedButton b1 = new RedButton( label, fitSize( label, bw - 6, 9, 6 ) ){
+				@Override
+				protected void onClick(){
+					hide();
+					if (out) cap.recall( m ); else cap.summon( m );
+				}
+			};
+			b1.enable( ready );
+			b1.setRect( 0, y, bw, 20 );
+			add( b1 );
+			if (legend){
+				String st = Messages.get( com.shatteredpixel.shatteredpixeldungeon.actors.mobs.summons.LegendVoice.class, "story" );
+				RedButton story = new RedButton( st, fitSize( st, aw - bw - 8, 9, 6 ) ){
+					@Override
+					protected void onClick(){
+						GameScene.show( new WndLegend( m ) );
+					}
+				};
+				story.textColor( 0xFFD84A );
+				story.setRect( bw + 2, y, aw - bw - 2, 20 );
+				add( story );
+			}
+			//고유기: 나와 있을 때 영웅이 직접 씀 (영웅 1턴)
+			if (b != null){
+				float ax = land ? aw + 8 : 0;
+				float ay = land ? y : y + 22;
+				active( ax, ay, aw );
+				y = ay + 20;
+			} else y += 20;
+			y = grow( y + 3, W );
+			return y;
+		}
+
+		private void active( float x, float y, float w ){
+			final TamerPartner.Active act = TamerPartner.activeOf( m );
+			final boolean ready = out && b.activeReady() && Dungeon.hero.ready;
+			String wait = b.activeCd > 0 ? " " + txt( "active_cd", b.activeCd ) : "";
+			String label = txt( "active", act.title() ) + wait;
+			if (textWidth( label, 6 ) > w - 26) label = act.title() + wait;   //길면 앞의 '고유기:'를 뺌 (영어)
+			RedButton ab = new RedButton( label, fitSize( label, w - 26, 9, 6 ) ){
+				@Override
+				protected void onClick(){
+					hide();
+					if (b.useActive( m )){
+						Dungeon.hero.sprite.zap( m.pos );
+						Dungeon.hero.spendAndNext( 1f );
+					} else {
+						GLog.w( Messages.get( WndTamer.class, "active_fail", act.title() ) );
+					}
+				}
+			};
+			ab.enable( ready );
+			if (ready) ab.textColor( act.color );
+			ab.setRect( x, y, w - 20, 20 );
+			add( ab );
+			IconButton info = new IconButton( Icons.get( Icons.INFO ) ){
+				@Override
+				protected void onClick(){
+					GameScene.show( new WndTitledMessage( portrait( m, 24 ), act.title(),
+							act.desc() + (out ? "" : "\n\n" + txt( "active_out" )) ) );
+				}
+			};
+			info.setRect( x + w - 18, y, 18, 20 );
+			add( info );
+		}
+
+		// ── 키우기 줄: 승급 · 진화 · 역소환 (쓸 수 있는 것만 같은 너비로), 테이머는 진화 · 놓아주기
+		private float grow( float y, float W ){
+			ArrayList<RedButton> row = new ArrayList<>();
+			ArrayList<Float> share = new ArrayList<>();
+			final int stars = b == null ? 0 : b.stars;
+			if (com.shatteredpixel.shatteredpixeldungeon.items.summoner.Summoning.canAscend( m )){
+				RedButton asc = new RedButton( txt( "ascend_to", stars + 1 ), 7 ){
+					@Override
+					protected void onClick(){
+						ascendMenu( cap, m, WndPartner.this );
+					}
+				};
+				//재료가 모였으면 금빛
+				int have = com.shatteredpixel.shatteredpixeldungeon.items.summoner.Summoning.materials( cap, m ).size()
+						+ com.shatteredpixel.shatteredpixeldungeon.items.summoner.TimeCrystal.count( Dungeon.hero, stars );
+				boolean enough = have >= com.shatteredpixel.shatteredpixeldungeon.items.summoner.Summoning.copiesNeeded( stars ) - 1;
+				asc.textColor( enough ? 0xFFE070 : 0xB0A890 );
+				row.add( asc ); share.add( 1f );
+			}
+			if (!com.shatteredpixel.shatteredpixeldungeon.items.summoner.Summoning.evolutions( m, stars ).isEmpty()){
+				RedButton evo = new RedButton( txt( "sm_evolve" ), 7 ){
+					@Override
+					protected void onClick(){
+						evolveMenu( cap, m, WndPartner.this );
+					}
+				};
+				evo.textColor( 0x90F0C0 );
+				row.add( evo ); share.add( 1f );
+			}
+			if (com.shatteredpixel.shatteredpixeldungeon.items.summoner.Summoning.canUnsummon( m )){
+				RedButton un = new RedButton( txt( "unsummon_yes" ), 7 ){
+					@Override
+					protected void onClick(){
+						unsummonOne( cap, m, WndPartner.this );
+					}
+				};
+				un.textColor( 0xA0C8FF );
+				row.add( un ); share.add( 1f );
+			}
+			//테이머: 정해진 레벨에 닿으면 진화
 			TamerPartner.Evolution ev = TamerPartner.evolutionOf( m );
 			if (ev != null){
 				final boolean ready = TamerPartner.canEvolve( m );
 				final String toName = Messages.get( ev.to, "name" );
-				RedButton evo = new RedButton( ready ? Messages.get( WndTamer.class, "evolve", toName )
-						: Messages.get( WndTamer.class, "evolve_lv", toName, ev.level ) ){
+				String label = ready ? txt( "evolve", toName ) : txt( "evolve_lv", toName, ev.level );
+				RedButton evo = new RedButton( label, fitSize( label, W * 0.68f - 8, 7, 5 ) ){
 					@Override
 					protected void onClick(){
 						GameScene.show( new WndOptions( Messages.titleCase( m.name() ),
@@ -532,55 +759,42 @@ public class WndTamer extends Window {
 				};
 				evo.enable( ready );
 				if (ready) evo.textColor( 0xFFE070 );
-				evo.setRect( 0, evoY, W, 18 );
-				add( evo );
-				evoY = evo.bottom() + 2;
+				row.add( evo ); share.add( 2.2f );
 			}
-			final boolean canEvo = !com.shatteredpixel.shatteredpixeldungeon.items.summoner.Summoning.evolutions( m, b.stars ).isEmpty();
-			//모드: 소환사의 소환수 승급 (같은 별끼리 합침)
-			if (com.shatteredpixel.shatteredpixeldungeon.items.summoner.Summoning.canAscend( m )){
-				final int curStars = b.stars;
-				RedButton asc = new RedButton( Messages.get( WndTamer.class, "ascend", curStars, curStars + 1 ) ){
+			//놓아주기는 칸 수가 정해진 테이머의 캡슐에만 (소환서는 담는 수 제한이 없고 역소환이 있음)
+			if (!vault){
+				RedButton free = new RedButton( txt( "release" ), 7 ){
 					@Override
 					protected void onClick(){
-						ascendMenu( cap, m, WndPartner.this );
+						GameScene.show( new WndOptions( Messages.titleCase( m.name() ),
+								Messages.get( WndTamer.class, "release_confirm", m.name() ),
+								Messages.get( WndTamer.class, "release_yes" ), Messages.get( WndTamer.class, "release_no" ) ){
+							@Override
+							protected void onSelect( int i ){
+								if (i == 0){
+									WndPartner.this.hide();
+									cap.release( m );
+								}
+							}
+						} );
 					}
 				};
-				asc.textColor( 0xFFE070 );
-				asc.setRect( 0, evoY, canEvo ? (W - 2) / 2f : W, 18 );
-				add( asc );
-				if (!canEvo) evoY = asc.bottom() + 2;
+				free.textColor( 0xB0B0B0 );
+				row.add( free ); share.add( 1f );
 			}
-			//모드: 별이 오른 소환수는 같은 계통의 상위 종으로 진화
-			if (canEvo){
-				boolean half = com.shatteredpixel.shatteredpixeldungeon.items.summoner.Summoning.canAscend( m );
-				RedButton evo = new RedButton( Messages.get( WndTamer.class, "sm_evolve" ) ){
-					@Override
-					protected void onClick(){
-						evolveMenu( cap, m, WndPartner.this );
-					}
-				};
-				evo.textColor( 0x90F0C0 );
-				evo.setRect( half ? (W - 2) / 2f + 2 : 0, evoY, half ? (W - 2) / 2f : W, 18 );
-				add( evo );
-				evoY = evo.bottom() + 2;
+			if (row.isEmpty()) return y - 3;
+			float sum = 0;
+			for (float f : share) sum += f;
+			float unit = (W - 2 * (row.size() - 1)) / sum, x = 0;
+			//놓아주기만 남으면 크게 두지 않고 오른쪽 끝에 작게
+			if (!vault && row.size() == 1){ unit = Math.min( W, 44 ); x = W - unit; }
+			for (int i = 0; i < row.size(); i++){
+				float bw = unit * share.get( i );
+				row.get( i ).setRect( x, y, bw, 17 );
+				add( row.get( i ) );
+				x += bw + 2;
 			}
-			//모드: 소환수 역소환 (4성 이하 → 시공의 결정)
-			if (com.shatteredpixel.shatteredpixeldungeon.items.summoner.Summoning.canUnsummon( m )){
-				RedButton un = new RedButton( Messages.get( WndTamer.class, "unsummon", b.stars ) ){
-					@Override
-					protected void onClick(){
-						unsummonOne( cap, m, WndPartner.this );
-					}
-				};
-				un.textColor( 0xA0C8FF );
-				un.setRect( 0, evoY, W, 18 );
-				add( un );
-				evoY = un.bottom() + 2;
-			}
-			back.setRect( 0, evoY, W, 16 );
-			add( back );
-			resize( W, (int) back.bottom() );
+			return y + 17;
 		}
 	}
 
@@ -767,26 +981,10 @@ public class WndTamer extends Window {
 		} );
 	}
 
-	static float gearRow( Window w, final com.shatteredpixel.shatteredpixeldungeon.items.Item it, String bonus, int W, float y ){
-			if (it == null) return y;
-			IconButton ib = new IconButton( new com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite( it ) ){
-				@Override
-				protected void onClick(){
-					GameScene.show( new com.shatteredpixel.shatteredpixeldungeon.windows.WndInfoItem( it ) );
-				}
-			};
-			ib.setRect( 0, y, 16, 16 );
-			w.add( ib );
-			RenderedTextBlock t = PixelScene.renderTextBlock( "_" + it.title() + "_\n" + bonus, 6 );
-			t.maxWidth( W - 19 );
-			t.setPos( 19, y + 1 );
-			w.add( t );
-			return Math.max( y + 16, t.bottom() ) + 2;
-		}
-
-	public static String stats( Mob m ){
+	//{ 공격력 최소, 최대, 명중, 회피, 방어 최대 }
+	static int[] statNums( Mob m ){
 		TamerPartner.Bond b = m.buff( TamerPartner.Bond.class );
-		if (b == null) return "";
+		if (b == null) return null;
 		//피해·방어 범위는 굴려 보아 어림 (게임의 난수에 영향을 주지 않게 따로 굴림)
 		int dmin = Integer.MAX_VALUE, dmax = 0, drmax = 0, acc;
 		Random.pushGenerator( 12345 );
@@ -806,11 +1004,11 @@ public class WndTamer extends Window {
 		int eva;
 		try { eva = Math.round( TamerPartner.evasion( m, m.defenseSkill( null ) ) ); } catch (Exception e){ eva = Math.max( 0, m.defenseSkill + b.evaBonus() ); }
 		float mul = b.dmgMul();
-		return Messages.get( WndTamer.class, "stats",
+		return new int[]{
 				Math.round( Math.max( 0, dmin ) * mul ), Math.round( dmax * mul ),
 				Math.max( 1, acc + b.accBonus() ),
 				Math.max( 0, eva ),
-				drmax + b.drBonus() );
+				drmax + b.drBonus() };
 	}
 
 	// ───────────────────────── 기술 가르치기 ─────────────────────────
@@ -852,7 +1050,7 @@ public class WndTamer extends Window {
 		//배울 수 있는 기술은 눌러서 여러 개 고른 뒤 한 번에 배움 (고른 것은 쪽을 바꿔도 남음). 길게 누르면 설명
 		private WndTeach( final TamingCapsule cap, final Mob m, final boolean general, final java.util.LinkedHashSet<TamerPartner.Skill> picked ){
 			super( 0, 0, chromeFor( cap ) );
-			int W = width();
+			int W = Math.min( width(), (int) PixelScene.uiCamera.width - chrome.marginHor() );   //창 틀까지 화면 안에
 			final TamerPartner.Bond b = m.buff( TamerPartner.Bond.class );
 			final TamerPartner.Kind kind = TamerPartner.kindOf( m );
 			final int slots = TamerPartner.skillSlots( b.level );
@@ -872,11 +1070,13 @@ public class WndTamer extends Window {
 			add( d );
 			float y = d.bottom() + 4;
 			//쪽 바꾸기: 고유 기술 / 유형 기술 (배울 수 있는 것이 있으면 초록 점)
-			RedButton tabU = new RedButton( Messages.get( WndTamer.class, "tab_unique" ) + (canLearnIn( m, false ) ? " +" : "") ){
+			String nameU = Messages.get( WndTamer.class, "tab_unique" ) + (canLearnIn( m, false ) ? " +" : "");
+			String nameG = Messages.get( WndTamer.class, "tab_" + kind.name().toLowerCase() ) + (canLearnIn( m, true ) ? " +" : "");
+			RedButton tabU = new RedButton( nameU, WndPartner.fitSize( nameU, (W - 2) / 2f - 4, 9, 6 ) ){
 				@Override
 				protected void onClick(){ hide(); GameScene.show( new WndTeach( cap, m, false, picked ) ); }
 			};
-			RedButton tabG = new RedButton( Messages.get( WndTamer.class, "tab_" + kind.name().toLowerCase() ) + (canLearnIn( m, true ) ? " +" : "") ){
+			RedButton tabG = new RedButton( nameG, WndPartner.fitSize( nameG, (W - 2) / 2f - 4, 9, 6 ) ){
 				@Override
 				protected void onClick(){ hide(); GameScene.show( new WndTeach( cap, m, true, picked ) ); }
 			};
