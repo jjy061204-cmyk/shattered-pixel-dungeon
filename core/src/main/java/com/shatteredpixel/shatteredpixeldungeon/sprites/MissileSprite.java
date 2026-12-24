@@ -126,6 +126,10 @@ public class MissileSprite extends ItemSprite implements Tweener.Listener {
 
 		originToCenter();
 
+		//모드: 마법궁의 화살은 활 앞에서 출발함
+		boolean arcane = item instanceof SpiritBow.SpiritArrow && ((SpiritBow.SpiritArrow) item).arcane();
+		if (arcane) com.shatteredpixel.shatteredpixeldungeon.effects.ArcaneBowFX.nock( from, to );
+
 		//adjust points so they work with the center of the missile sprite, not the corner
 		from.x -= width()/2;
 		to.x -= width()/2;
@@ -188,7 +192,7 @@ public class MissileSprite extends ItemSprite implements Tweener.Listener {
 		} else if (item instanceof SpiritBow.SpiritArrow
 				|| item instanceof ScorpioSprite.ScorpioShot
 				|| item instanceof TenguSprite.TenguShuriken){
-			speed *= item instanceof SpiritBow.SpiritArrow && ((SpiritBow.SpiritArrow) item).arcane() ? 2.2f : 1.5f;   //모드: 마법궁의 화살은 더 빠름
+			speed = arcane ? com.shatteredpixel.shatteredpixeldungeon.effects.ArcaneBowFX.SPEED : speed * 1.5f;   //모드: 마법궁의 화살은 더 빠름
 		} else if (item instanceof com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.PokerCard){
 			//모드: 포커 카드는 다른 투척 무기의 두 배 빠르기로 날아감
 			speed *= 2f;

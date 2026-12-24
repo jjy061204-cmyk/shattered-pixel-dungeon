@@ -50,19 +50,21 @@ def bow(f, n=8):
             if 0 <= q[0] <= N and 0 <= q[1] <= N and im.getpixel(q)[3] == 0 and im.getpixel((x, y))[3] == 255: im.putpixel(q, (8, 6, 24, 130))
     return im
 
+# 화살은 이펙트와 같은 맑고 비치는 푸른빛 (글자마다 빛깔과 불투명도 — 촉의 심지만 또렷하게)
+LIGHT = {'W': ('ecfcff', 245), 'c': ('4cd0ff', 215), 'C': ('1c90ff', 185), 'w': ('9cecff', 200), 'v': ('3cbcff', 150)}
 def arrow(f, n=4):
-    # 대각선(오른쪽 위로 날아감). a = 촉 끝에서 뒤로 간 거리, p = 축에서 벗어난 거리(양수는 오른쪽 아래)
+    # 대각선(오른쪽 위로 날아감). a = 그림 끝에서 뒤로 간 거리, p = 축에서 벗어난 거리. 3판: 눈에 띄는 건 명중 쪽이므로 화살은 짧고 날렵한 빛살 하나로 (그림 한가운데가 화살 한가운데)
     im = Image.new('RGBA', (N, N))
     for y in range(N):
         for x in range(N):
-            a = ((N - 1 - x) + y) / 2; p = (x + y - (N - 1)) / 2; q = abs(p); k = None
-            if a <= 6 and q <= (a * .62 if a < 3.6 else (6.2 - a) * .85): k = 'W' if q <= (.6 if a < 4.6 else 0) and a > .4 else ('c' if p <= 0 else 'C')      # 수정 촉
-            elif 3.5 <= a <= 6.6 and abs(q - (2.3 + (a - 3.5) * .22)) <= .3: k = 'v'                                                                       # 뒤로 젖힌 미늘
-            elif 5 < a < 18.6 and q <= .5: k = 'w' if p < 0 else 'c' if p == 0 else 'C'                                                                    # 빛줄기 대
-            elif 13.4 <= a <= 18.8 and .5 < q <= min((a - 12.9) * .62, 2.6) and (a * 2 + f) % 3 < 2: k = 'v' if q > 1.4 else 'w'                          # 빛 깃털
+            a = ((N - 1 - x) + y) / 2 - 2; p = (x + y - (N - 1)) / 2; q = abs(p); k = None
+            if a < 0: continue
+            if a <= 5 and q <= (a * .6 if a < 2.6 else (5.2 - a) * .6): k = 'W' if q <= .5 and a < 4 else ('c' if p <= 0 else 'C')      # 촉
+            elif 3 < a < 15.5 and q <= .5: k = 'w' if p <= 0 else 'c'                                                                     # 대
+            elif 11.5 <= a <= 15 and .5 < q <= (a - 11) * .5: k = 'v'                                                                     # 깃
             if not k: continue
-            t = 1 - a / (N - 1); d = abs((t - f / n + .5) % 1 - .5); c = mix(hx(PAL[k]), hx('ffffff'), max(0, .5 - d * 2.2))
-            im.putpixel((x, y), c[:3] + (255 if a < 9 else max(90, int(255 - (a - 9) * 17)),))
+            t = 1 - a / 15.5; d = abs((t - f / n + .5) % 1 - .5); col, al = LIGHT[k]; c = mix(hx(col), hx('ffffff'), max(0, .45 - d * 2.2))
+            im.putpixel((x, y), c[:3] + (int(al * (1 if a < 7 else max(.3, 1 - (a - 7) * .085))),))
     return im
 
 def main(pv=None):

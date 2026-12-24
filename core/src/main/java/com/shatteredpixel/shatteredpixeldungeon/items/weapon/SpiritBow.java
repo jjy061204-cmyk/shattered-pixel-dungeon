@@ -62,10 +62,12 @@ import com.shatteredpixel.shatteredpixeldungeon.ui.QuickSlotButton;
 import com.watabou.noosa.audio.Sample;
 import com.watabou.noosa.particles.Emitter;
 import com.watabou.utils.Callback;
+import com.watabou.utils.PointF;
 import com.watabou.utils.Random;
 import com.watabou.utils.Reflection;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 
 public class SpiritBow extends Weapon {
 	
@@ -174,7 +176,7 @@ public class SpiritBow extends Weapon {
 			Sample.INSTANCE.play( Assets.Sounds.CHARGEUP, 0.7f, 1.1f );
 			new Flare( 8, 40 ).color( 0x58C8FF, true ).show( hero.sprite, 2.2f );
 			ArcaneBowFX.motes( hero.sprite, 30 );
-			ArcaneBowFX.burst( hero.sprite.center(), false );
+			ArcaneBowFX.ascend( hero.sprite.center() );
 		} else {
 			Sample.INSTANCE.play( Assets.Sounds.EVOKE );
 			if (to == Form.WARDEN) hero.sprite.emitter().burst( LeafParticle.GENERAL, 16 );
@@ -235,6 +237,8 @@ public class SpiritBow extends Weapon {
 		}
 	}
 
+	private PointF shotFrom, shotTo;      //지금 때리는 마법궁 화살이 나는 줄 (이펙트용)
+
 	//화살이 맞은 순간 활의 힘
 	private int formProc( Char attacker, Char defender, int damage ){
 		if (!(attacker instanceof Hero)) return damage;
@@ -243,6 +247,9 @@ public class SpiritBow extends Weapon {
 			damage *= 2;
 			if (defender.sprite != null) defender.sprite.showStatus( 0xFFD040, Messages.get( SpiritBow.class, "crit" ) );
 			Sample.INSTANCE.play( Assets.Sounds.HIT_STRONG, 0.8f, 1.2f );
+		}
+		if (form != Form.SPIRIT && form != Form.ARCANE && defender.sprite != null && defender.sprite.visible && attacker.sprite != null){
+			ArcaneBowFX.formHit( form, attacker.sprite.center(), defender.sprite, crit );
 		}
 		switch (form){
 			case WARDEN:
@@ -258,7 +265,10 @@ public class SpiritBow extends Weapon {
 				Buff.prolong( defender, Bullseye.class, Bullseye.DURATION );
 				break;
 			case ARCANE:
-				if (defender.sprite != null && defender.sprite.visible) ArcaneBowFX.burst( defender.sprite.center(), crit );
+				if (defender.sprite != null && defender.sprite.visible && attacker.sprite != null){
+					PointF body = defender.sprite.center();
+					ArcaneBowFX.hit( shotFrom != null ? shotFrom : attacker.sprite.center(), shotTo != null ? shotTo : body, body, crit );
+				}
 				break;
 		}
 		return damage;
@@ -539,7 +549,13 @@ public class SpiritBow extends Weapon {
 
 		@Override
 		public int image() {
-			return arcane() ? ItemSpriteSheet.ARCANE_ARROW : super.image();
+			switch (form){
+				case SNIPER:  return ItemSpriteSheet.SNIPER_ARROW;
+				case WARDEN:  return ItemSpriteSheet.WARDEN_ARROW;
+				case THROWER: return ItemSpriteSheet.THROWER_ARROW;
+				case ARCANE:  return ItemSpriteSheet.ARCANE_ARROW;
+				default:      return super.image();
+			}
 		}
 
 		//모드: 영혼의 마법궁의 화살은 적을 꿰뚫음. 겨눈 칸을 지나는 줄에서 보이는 적 가운데 가장 먼 적까지 날아가며 모두 맞힘
@@ -579,22 +595,70 @@ public class SpiritBow extends Weapon {
 			return l.isEmpty() ? reach( user, dst ) : l.get( l.size() - 1 );
 		}
 
-		private void pierce( int cell ){
-			ArrayList<Integer> l = aimed == -1 || curUser.pos == aimed || overWall( curUser, aimed ) ? new ArrayList<Integer>() : line( curUser, aimed );
-			if (!l.contains( cell )) l.add( cell );
-			ArcaneBowFX.streak( curUser.sprite.center(), cell );
-			boolean any = false;
-			for (int c : l){
-				Char ch = Actor.findChar( c );
-				if (ch != null && ch != curUser && ch.isAlive() && (c == cell || c == aimed || ch.alignment == Char.Alignment.ENEMY)){
-					any = true;
-					if (!curUser.shoot( ch, this )) Splash.at( c, 0xCC99FFFF, 1 );
-				}
-				if (c == cell) break;
+		//이번 화살이 나는 줄 (쏜 이 몸 가운데 → 마지막 적 몸 가운데). 화살·이펙트·맞는 순간이 모두 이 줄을 따름
+		private PointF from, to;
+		private final HashSet<Char> struck = new HashSet<>();
+		private ArcaneBowFX.Pass pass;
+
+		private void loose( final Hero user, int cell ){
+			struck.clear();
+			if (pass != null) pass.cancel();
+			pass = null;
+			Char last = Actor.findChar( cell );
+			from = user.sprite.center();
+			to = last != null && last != user && last.sprite != null ? last.sprite.center() : DungeonTilemap.raisedTileCenterToWorld( cell );
+			ArcaneBowFX.shot( from, to );
+
+			//앞의 적들은 화살이 지나가는 바로 그 순간에 맞음
+			final ArrayList<Char> foes = passed( user, cell );
+			if (foes.isEmpty() || user.sprite.parent == null) return;
+			float[] at = new float[foes.size()];
+			Callback[] calls = new Callback[foes.size()];
+			for (int i = 0; i < at.length; i++){
+				final Char foe = foes.get( i );
+				at[i] = foe.sprite == null ? 0 : ArcaneBowFX.reachTime( from, to, foe.sprite.center() );
+				if (i > 0) at[i] = Math.max( at[i], at[i-1] );
+				calls[i] = new Callback() {
+					@Override
+					public void call() {
+						strike( user, foe );
+					}
+				};
 			}
-			if (!any){
+			pass = new ArcaneBowFX.Pass( at, calls );
+			user.sprite.parent.add( pass );
+		}
+
+		//cell에 닿기 전에 화살이 꿰뚫고 지나가는 적
+		private ArrayList<Char> passed( Hero user, int cell ){
+			ArrayList<Char> foes = new ArrayList<>();
+			if (aimed == -1 || user.pos == aimed || overWall( user, aimed )) return foes;
+			for (int c : line( user, aimed )){
+				if (c == cell) break;
+				Char ch = Actor.findChar( c );
+				if (ch != null && ch != user && ch.isAlive() && (c == aimed || ch.alignment == Char.Alignment.ENEMY)) foes.add( ch );
+			}
+			return foes;
+		}
+
+		private void strike( Hero user, Char ch ){
+			if (ch == null || ch == user || !ch.isAlive() || !struck.add( ch )) return;
+			curUser = user;
+			shotFrom = from;
+			shotTo = to;
+			if (!user.shoot( ch, this )) Splash.at( ch.pos, 0xCC99FFFF, 1 );
+			shotFrom = shotTo = null;
+		}
+
+		private void pierce( int cell ){
+			if (pass != null) pass.cancel();
+			pass = null;
+			Hero user = curUser;
+			for (Char ch : passed( user, cell )) strike( user, ch );      //혹시 아직 맞지 않은 적이 있으면
+			strike( user, Actor.findChar( cell ) );
+			if (struck.isEmpty()){
 				parent = null;
-				ArcaneBowFX.burst( DungeonTilemap.tileCenterToWorld( cell ), false );
+				ArcaneBowFX.fizzle( from, to );
 			}
 			if (sniperSpecial && SpiritBow.this.augment != Augment.SPEED) sniperSpecial = false;
 		}
@@ -623,6 +687,8 @@ public class SpiritBow extends Weapon {
 				e.fillTarget = false;
 				e.pour(LeafParticle.GENERAL, 0.01f);
 				return e;
+			} else if (form != Form.SPIRIT) {
+				return ArcaneBowFX.formTrail( form );
 			} else {
 				return super.emitter();
 			}
@@ -662,6 +728,15 @@ public class SpiritBow extends Weapon {
 			return SpiritBow.this.STRReq();
 		}
 
+		private int splashColor(){
+			switch (form){
+				case SNIPER:  return 0xCCC8D6E4;
+				case WARDEN:  return 0xCC7CD860;
+				case THROWER: return 0xCCF04C40;
+				default:      return 0xCC99FFFF;
+			}
+		}
+
 		@Override
 		protected void onThrow( int cell ) {
 			if (arcane()){
@@ -671,10 +746,10 @@ public class SpiritBow extends Weapon {
 			Char enemy = Actor.findChar( cell );
 			if (enemy == null || enemy == curUser) {
 				parent = null;
-				Splash.at( cell, 0xCC99FFFF, 1 );
+				Splash.at( cell, splashColor(), 1 );
 			} else {
 				if (!curUser.shoot( enemy, this )) {
-					Splash.at(cell, 0xCC99FFFF, 1);
+					Splash.at(cell, splashColor(), 1);
 				}
 				if (sniperSpecial && SpiritBow.this.augment != Augment.SPEED) sniperSpecial = false;
 			}
@@ -703,7 +778,7 @@ public class SpiritBow extends Weapon {
 			aimed = dst;
 			final int cell = throwPos( user, dst );
 			SpiritBow.this.targetPos = cell;
-			if (arcane()) ArcaneBowFX.cast( user.sprite.center(), cell );
+			if (arcane()) loose( user, cell );
 			if (sniperSpecial && SpiritBow.this.augment == Augment.SPEED){
 				if (flurryCount == -1) flurryCount = 3;
 				
@@ -734,8 +809,9 @@ public class SpiritBow extends Weapon {
 
 				user.sprite.zap(cell);
 				((MissileSprite) user.sprite.parent.recycle(MissileSprite.class)).
-						reset(user.sprite,
-								cell,
+						reset(user.sprite.center(),
+								//모드: 마법궁은 이펙트와 같은 줄로
+								arcane() ? new PointF( to.x, to.y ) : DungeonTilemap.raisedTileCenterToWorld( cell ),
 								this,
 								new Callback() {
 									@Override
