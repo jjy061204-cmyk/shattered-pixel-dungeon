@@ -86,7 +86,7 @@ public class CavesBossLevel extends Level {
 				Music.INSTANCE.play(Assets.Music.CAVES_BOSS, true);
 			}
 		//if wall isn't broken
-		} else if (map[14 + 13*width()] == Terrain.CUSTOM_DECO){
+		} else if (reversed ? !upOpen() : map[14 + 13*width()] == Terrain.CUSTOM_DECO){
 			Music.INSTANCE.end();
 		} else {
 			Music.INSTANCE.playTracks(CavesLevel.CAVES_TRACK_LIST, CavesLevel.CAVES_TRACK_CHANCES, false);
@@ -280,12 +280,63 @@ public class CavesBossLevel extends Level {
 		return super.invalidHeroPos(tile);
 	}
 
+	//모드: 뒤집힌 던전 — 드워프 도시 쪽 문으로 들어옴. 문은 열려 있고, 가운데 올라가는 계단은 돌더미에 묻혀 있음
+	@Override
+	protected void flipStairs() {
+		super.flipStairs();
+		if (!reversed) return;
+		for (int j = gate.left; j < gate.right; j++) map[j + gate.top*width()] = Terrain.EMPTY;
+		map[exit()] = Terrain.WALL;
+		buildFlagMaps();
+		cleanWalls();
+	}
+
+	//싸움이 시작되기 전, 문이 아직 열려 있는 동안
+	private boolean gateRaised(){
+		return reversed && !locked && !upOpen();
+	}
+
+	//영웅이 들어온 문을 내려 닫음
+	private void closeGate(){
+		int front = 16 + (gate.top+1)*width();
+		Mob.holdAllies(this, front);
+		Mob.restoreAllies(this, Dungeon.hero.pos, front);
+
+		for (int j = gate.left; j < gate.right; j++){
+			int c = j + gate.top*width();
+			Char ch = Actor.findChar(c);
+			if (ch != null){
+				for (int below : new int[]{ c + width(), c + width() - 1, c + width() + 1, c + 2*width() }){
+					if (passable[below] && Actor.findChar(below) == null){
+						ch.pos = below;
+						if (ch.sprite != null) ch.sprite.place(below);
+						break;
+					}
+				}
+			}
+			Heap h = heaps.get(c);
+			if (h != null){
+				for (Item i : h.items) drop(i, c + width()).sprite.drop(c);
+				h.destroy();
+			}
+			set(c, Terrain.CUSTOM_DECO);
+			CellEmitter.get(c).burst(Speck.factory(Speck.DUST), 4);
+		}
+		GameScene.updateMap();
+		if (customArenaVisuals != null) customArenaVisuals.updateState();
+		Dungeon.observe();
+		PixelScene.shake(3, 0.7f);
+		Sample.INSTANCE.play(Assets.Sounds.ROCKS);
+	}
+
 	@Override
 	public void occupyCell(Char ch) {
 		//seal the level when the hero moves near to a pylon, the level isn't already sealed, and the gate hasn't been destroyed
 		int gatePos = pointToCell(new Point(gate.left, gate.top));
-		if (ch == Dungeon.hero && !locked && solid[gatePos]){
-			for (int pos : pylonPositions){
+		if (ch == Dungeon.hero && !locked && (reversed ? !upOpen() : solid[gatePos])){
+			//모드: 뒤집힌 던전은 문에서 몇 걸음 들어서도 시작
+			if (reversed && ch.pos/width() >= mainArena.top + 4) seal();
+			else for (int pos : pylonPositions){
 				if (Dungeon.level.distance(ch.pos, pos) <= 3){
 					seal();
 					break;
@@ -301,6 +352,9 @@ public class CavesBossLevel extends Level {
 		super.seal();
 		Statistics.qualifiedForBossChallengeBadge = true;
 
+		if (reversed){
+			closeGate();
+		} else {
 		int entrance = entrance();
 		set( entrance, Terrain.WALL );
 
@@ -330,6 +384,7 @@ public class CavesBossLevel extends Level {
 		CellEmitter.get( entrance ).start( Speck.factory( Speck.ROCK ), 0.07f, 10 );
 		PixelScene.shake( 3, 0.7f );
 		Sample.INSTANCE.play( Assets.Sounds.ROCKS );
+		}
 
 		//모드: 수정 광맥 루트에서는 수정 DM-300
 		DM300 boss = com.shatteredpixel.shatteredpixeldungeon.actors.mobs.CrystalVeinMobs.active()
@@ -355,7 +410,13 @@ public class CavesBossLevel extends Level {
 
 		blobs.get(PylonEnergy.class).fullyClear();
 
-		set( entrance(), Terrain.ENTRANCE );
+		if (reversed){
+			set( exit(), Terrain.ENTRANCE );
+			CellEmitter.get( exit() ).burst( Speck.factory( Speck.ROCK ), 10 );
+			com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.upOpened();
+		} else {
+			set( entrance(), Terrain.ENTRANCE );
+		}
 		int i = gate.top*width();
 		for (int j = gate.left; j < gate.right; j++){
 			set( i+j, Terrain.EMPTY );
@@ -819,6 +880,10 @@ public class CavesBossLevel extends Level {
 			return v;
 		}
 
+		private static boolean raised(){
+			return Dungeon.level instanceof CavesBossLevel && ((CavesBossLevel) Dungeon.level).gateRaised();
+		}
+
 		public void updateState( ){
 			if (vis != null){
 				int[] data = new int[tileW*tileH];
@@ -842,6 +907,12 @@ public class CavesBossLevel extends Level {
 					} else if (Dungeon.level.map[j] == Terrain.INACTIVE_TRAP){
 						data[i] = 37;
 					} else if (gate.inside(Dungeon.level.cellToPoint(j))){
+						if (raised()){
+							for (int g = 0; g < 4; g++) data[i++] = -1;
+							data[i] = -1;
+							j += 5;
+							continue;
+						}
 						int idx = Dungeon.level.solid[j] ? 40 : 32;
 						data[i++] = idx++;
 						data[i++] = idx++;
@@ -864,7 +935,7 @@ public class CavesBossLevel extends Level {
 			int i = tileX + tileW*(tileY + this.tileY);
 			if (Dungeon.level.map[i] == Terrain.INACTIVE_TRAP){
 				return Messages.get(CavesBossLevel.class, "wires_name");
-			} else if (gate.inside(Dungeon.level.cellToPoint(i))){
+			} else if (!raised() && gate.inside(Dungeon.level.cellToPoint(i))){
 				return Messages.get(CavesBossLevel.class, "gate_name");
 			}
 
@@ -876,7 +947,7 @@ public class CavesBossLevel extends Level {
 			int i = tileX + tileW*(tileY + this.tileY);
 			if (Dungeon.level.map[i] == Terrain.INACTIVE_TRAP){
 				return Messages.get(CavesBossLevel.class, "wires_desc");
-			} else if (gate.inside(Dungeon.level.cellToPoint(i))){
+			} else if (!raised() && gate.inside(Dungeon.level.cellToPoint(i))){
 				if (Dungeon.level.solid[i]){
 					return Messages.get(CavesBossLevel.class, "gate_desc");
 				} else {

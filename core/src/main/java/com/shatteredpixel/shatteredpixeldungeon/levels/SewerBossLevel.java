@@ -181,9 +181,15 @@ public class SewerBossLevel extends SewerLevel {
 
 			Statistics.qualifiedForBossChallengeBadge = true;
 
-			set( entrance(), Terrain.WATER );
-			GameScene.updateMap( entrance() );
-			GameScene.ripple( entrance() );
+			if (reversed){
+				//모드: 뒤집힌 던전 — 들어온 하수도 문이 닫힘
+				if (Actor.findChar( entrance() ) == null) set( entrance(), Terrain.LOCKED_EXIT );
+				GameScene.updateMap( entrance() );
+			} else {
+				set( entrance(), Terrain.WATER );
+				GameScene.updateMap( entrance() );
+				GameScene.ripple( entrance() );
+			}
 
 			Game.runOnRenderThread(new Callback() {
 				@Override
@@ -199,8 +205,18 @@ public class SewerBossLevel extends SewerLevel {
 
 			super.unseal();
 
-			set( entrance(), Terrain.ENTRANCE );
-			GameScene.updateMap( entrance() );
+			if (reversed){
+				set( entrance(), Terrain.UNLOCKED_EXIT );
+				GameScene.updateMap( entrance() );
+				//물에 잠겨 있던 올라가는 계단이 드러남
+				set( exit(), Terrain.ENTRANCE );
+				GameScene.updateMap( exit() );
+				GameScene.ripple( exit() );
+				com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.upOpened();
+			} else {
+				set( entrance(), Terrain.ENTRANCE );
+				GameScene.updateMap( entrance() );
+			}
 
 			Game.runOnRenderThread(new Callback() {
 				@Override
@@ -216,11 +232,23 @@ public class SewerBossLevel extends SewerLevel {
 		}
 	}
 	
+	//모드: 뒤집힌 던전 — 하수도 문(원래 출구)으로 들어오고, 올라가는 계단은 구를 쓰러뜨릴 때까지 물에 잠겨 있음
+	@Override
+	protected void flipStairs() {
+		super.flipStairs();
+		if (!reversed) return;
+		map[entrance()] = Terrain.UNLOCKED_EXIT;
+		map[exit()] = Terrain.WATER;
+		buildFlagMaps();
+		cleanWalls();
+	}
+
 	@Override
 	public Group addVisuals() {
 		super.addVisuals();
-		if (map[exit()-1] != Terrain.WALL_DECO) visuals.add(new PrisonLevel.Torch(exit()-1));
-		if (map[exit()+1] != Terrain.WALL_DECO) visuals.add(new PrisonLevel.Torch(exit()+1));
+		int gate = reversed ? entrance() : exit();
+		if (map[gate-1] != Terrain.WALL_DECO) visuals.add(new PrisonLevel.Torch(gate-1));
+		if (map[gate+1] != Terrain.WALL_DECO) visuals.add(new PrisonLevel.Torch(gate+1));
 		return visuals;
 	}
 	

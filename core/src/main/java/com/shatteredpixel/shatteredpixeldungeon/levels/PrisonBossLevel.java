@@ -217,6 +217,25 @@ public class PrisonBossLevel extends Level {
 		exit.right+=2;
 		exit.bottom+=3;
 		transitions.add(exit);
+
+		//모드: 뒤집힌 던전 — 처음부터 아래층 계단 쪽 길이 뚫려 있고, 올라가는 계단으로 가는 문은 벽으로 막혀 있음
+		if (reversed && state == State.START){
+			Painter.set(this, startHallway.left+1, startHallway.top, Terrain.WALL);
+			carveExitHall();
+			addCagesToCells();
+
+			CustomTilemap vis = new ExitVisual();
+			vis.pos(11, 10);
+			customTiles.add(vis);
+			vis = new ExitVisualWalls();
+			vis.pos(11, 10);
+			customWalls.add(vis);
+		}
+	}
+
+	//모드: 영웅이 처음 도착하는 칸
+	private int arrival(){
+		return reversed ? pointToCell(levelExit) : ENTRANCE_POS;
 	}
 
 	//area where items/chars are preserved when moving to the arena
@@ -309,6 +328,14 @@ public class PrisonBossLevel extends Level {
 		
 		Painter.set(this, tenguCell.left+4, tenguCell.top, Terrain.DOOR);
 		
+		carveExitHall();
+
+		addCagesToCells();
+
+		if (reversed) flipStairs();
+	}
+
+	private void carveExitHall(){
 		int cell = pointToCell(endStart);
 		int i = 0;
 		while (cell < length()){
@@ -316,8 +343,6 @@ public class PrisonBossLevel extends Level {
 			i += 14;
 			cell += width();
 		}
-
-		addCagesToCells();
 	}
 	
 	//keep track of removed items as the level is changed. Dump them back into the level at the end.
@@ -608,6 +633,7 @@ public class PrisonBossLevel extends Level {
 			case FIGHT_START:
 				
 				clearEntities( tenguCell ); //clear anything not in tengu's cell
+				if (reversed) removeExitVisuals();
 				
 				setMapPause();
 				cleanMapState();
@@ -697,6 +723,7 @@ public class PrisonBossLevel extends Level {
 
 				//모드: 빈 감방에 차원의 균열이 열림
 				openRift();
+				if (reversed) com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.upOpened();
 				
 				state = State.WON;
 				Game.runOnRenderThread(new Callback() {
@@ -714,6 +741,15 @@ public class PrisonBossLevel extends Level {
 		}
 	}
 	
+	private void removeExitVisuals(){
+		for (CustomTilemap t : customTiles.toArray(new CustomTilemap[0])){
+			if (t instanceof ExitVisual) ((ExitVisual) t).remove();
+		}
+		for (CustomTilemap t : customWalls.toArray(new CustomTilemap[0])){
+			if (t instanceof ExitVisualWalls) ((ExitVisualWalls) t).remove();
+		}
+	}
+
 	private boolean[] triggered = new boolean[]{false, false, false, false};
 	
 	@Override
@@ -769,7 +805,7 @@ public class PrisonBossLevel extends Level {
 		int pos;
 		do {
 			pos = randomPrisonCellPos();
-		} while (solid[pos]);
+		} while (solid[pos] || pit[pos]);
 		drop(new IronKey(10), pos);
 	}
 
@@ -882,7 +918,7 @@ public class PrisonBossLevel extends Level {
 	public int randomRespawnCell( Char ch ) {
 		ArrayList<Integer> candidates = new ArrayList<>();
 		for (int i : PathFinder.NEIGHBOURS8){
-			int cell = ENTRANCE_POS + i;
+			int cell = arrival() + i;
 			if (passable[cell]
 					&& Actor.findChar(cell) == null
 					&& (!Char.hasProp(ch, Char.Property.LARGE) || openSpace[cell])){
@@ -1034,6 +1070,11 @@ public class PrisonBossLevel extends Level {
 	}
 	
 	public static class ExitVisual extends CustomTilemap {
+
+		private void remove(){
+			if (vis != null) vis.killAndErase();
+			Dungeon.level.customTiles.remove(this);
+		}
 		
 		{
 			texture = Assets.Environment.PRISON_EXIT;
@@ -1080,6 +1121,11 @@ public class PrisonBossLevel extends Level {
 	}
 	
 	public static class ExitVisualWalls extends CustomTilemap {
+
+		private void remove(){
+			if (vis != null) vis.killAndErase();
+			Dungeon.level.customWalls.remove(this);
+		}
 		
 		{
 			texture = Assets.Environment.PRISON_EXIT;

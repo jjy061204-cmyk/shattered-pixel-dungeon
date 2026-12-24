@@ -215,9 +215,14 @@ public abstract class Level implements Bundlable {
 	private static final String BLOBS		= "blobs";
 	private static final String FEELING		= "feeling";
 
+	//모드: 뒤집힌 던전의 보스 층은 원래 출구 쪽에서 들어와, 보스를 쓰러뜨리면 드러나는 원래 입구로 올라감 (예전 저장의 보스 층은 false)
+	public boolean reversed = false;
+	private static final String REVERSED    = "reversed";
+
 	public void create() {
 
 		TargetedCell.cells.clear();
+		reversed = com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.on() && Dungeon.branch == 0 && Dungeon.bossLevel();
 		Random.pushGenerator( Dungeon.seedCurDepth() );
 
 		//TODO maybe just make this part of RegularLevel?
@@ -323,7 +328,7 @@ public abstract class Level implements Bundlable {
 		cleanWalls();
 		
 		//모드: 뒤집힌 던전은 내려가는 계단으로 올라와 올라가는 계단으로 나감
-		if (com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.on() && Dungeon.branch == 0 && !Dungeon.bossLevel()) flipStairs();
+		if (com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.on() && Dungeon.branch == 0) flipStairs();
 
 		createMobs();
 		createItems();
@@ -420,6 +425,7 @@ public abstract class Level implements Bundlable {
 		}
 
 		locked      = bundle.getBoolean( LOCKED );
+		reversed    = bundle.getBoolean( REVERSED );
 		
 		Collection<Bundlable> collection = bundle.getCollection( HEAPS );
 		for (Bundlable h : collection) {
@@ -513,6 +519,7 @@ public abstract class Level implements Bundlable {
 		bundle.put( MAPPED, mapped );
 		bundle.put( TRANSITIONS, transitions );
 		bundle.put( LOCKED, locked );
+		bundle.put( REVERSED, reversed );
 		bundle.put( HEAPS, heaps.valueList() );
 		bundle.put( PLANTS, plants.valueList() );
 		bundle.put( TRAPS, traps.valueList() );
@@ -610,9 +617,16 @@ public abstract class Level implements Bundlable {
 		return type != null ? getTransition(null) : transitions.get(0);
 	}
 
+	//모드: 뒤집힌 던전의 보스 층에서 올라가는 계단이 드러났는지
+	public boolean upOpen(){
+		return map[exit()] == Terrain.ENTRANCE;
+	}
+
 	public LevelTransition getTransition(int cell){
 		for (LevelTransition transition : transitions){
 			if (transition.inside(cell)){
+				//모드: 보스를 쓰러뜨리기 전에는 올라가는 계단이 물·돌더미 밑에 있음
+				if (reversed && transition.type == LevelTransition.Type.REGULAR_EXIT && !upOpen()) continue;
 				return transition;
 			}
 		}

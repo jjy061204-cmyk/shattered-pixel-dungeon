@@ -243,6 +243,12 @@ public class Notes {
 				case SECRETS_FLOOR: return Messages.get(Level.Feeling.class, "secrets_desc");
 
 				case SHOP:
+					//모드: 뒤집힌 던전의 상점 주인
+					if (com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.on()){
+						if (depth == 6) return Messages.get(com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.SomethingShopkeeper.class, "desc");
+						if (depth == 10 && com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Imp.Quest.isCompleted()) return Messages.get(ImpShopkeeper.class, "desc_up");
+						return Messages.get(Shopkeeper.class, "desc");
+					}
 					if (depth == 20)    return Messages.get(ImpShopkeeper.class, "desc");
 					else                return Messages.get(Shopkeeper.class, "desc");
 				case ALCHEMY:           return Messages.get(Level.class, "alchemy_desc");

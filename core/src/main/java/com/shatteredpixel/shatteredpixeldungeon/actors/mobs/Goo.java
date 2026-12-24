@@ -393,7 +393,8 @@ public class Goo extends Mob {
 		Dungeon.level.unseal();
 		
 		GameScene.bossSlain();
-		Dungeon.level.drop( new WornKey( Dungeon.depth ), pos ).sprite.drop();
+		//모드: 뒤집힌 던전에서는 이미 열린 문으로 들어왔으므로 열쇠가 필요 없음
+		if (!Dungeon.level.reversed) Dungeon.level.drop( new WornKey( Dungeon.depth ), pos ).sprite.drop();
 		
 		//60% chance of 2 blobs, 30% chance of 3, 10% chance for 4. Average of 2.5
 		int blobs = Random.chances(new float[]{0, 0, 6, 3, 1});

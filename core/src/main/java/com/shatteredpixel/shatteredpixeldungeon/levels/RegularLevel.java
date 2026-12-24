@@ -907,7 +907,7 @@ public abstract class RegularLevel extends Level {
 				roomExit = r;
 			}
 		}
-		if (com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.on() && Dungeon.branch == 0 && !Dungeon.bossLevel()) flipRooms();
+		if (com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.on() && Dungeon.branch == 0 && (reversed || !Dungeon.bossLevel())) flipRooms();
 	}
 
 	@Override
