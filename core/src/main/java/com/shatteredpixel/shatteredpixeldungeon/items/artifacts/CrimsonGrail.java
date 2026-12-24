@@ -401,7 +401,8 @@ public class CrimsonGrail extends Artifact {
 			int d = Dungeon.level.distance( hero.pos, cell );
 			reach = Math.min( reach, Math.max( 1, d ) );
 		}
-		return Math.max( 1, Math.min( reach, b.path.size() - 1 ) );
+		//맵 맨 가장자리에 붙어 바깥쪽으로 던지면 길에 영웅의 칸 하나뿐이라 0이 됨 (1칸째를 읽다 튕기지 않게)
+		return Math.min( Math.max( 1, reach ), b.path.size() - 1 );
 	}
 
 	//기본 공격 한 번의 피해 (대상의 방어를 뺀 값)에 배율을 곱함
