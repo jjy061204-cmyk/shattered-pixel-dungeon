@@ -333,13 +333,15 @@ public class WndTamer extends Window {
 		}
 
 		private static int fitSize( String s, float w, int max, int min ){
-			for (int sz = max; sz > min; sz--){
-				RenderedTextBlock t = PixelScene.renderTextBlock( s, sz );
-				float tw = t.width();
-				t.destroy();
-				if (tw <= w) return sz;
-			}
+			for (int sz = max; sz > min; sz--) if (textWidth( s, sz ) <= w) return sz;
 			return min;
+		}
+
+		private static float textWidth( String s, int size ){
+			RenderedTextBlock t = PixelScene.renderTextBlock( s, size );
+			float w = t.width();
+			t.destroy();
+			return w;
 		}
 
 		private void block( float x, float y, float w, float h, int argb ){
@@ -565,7 +567,10 @@ public class WndTamer extends Window {
 				if (edge != null) add( edge );
 				icon = skill != null ? skillIcon( skill, true ) : gear != null ? new ItemSprite( gear ) : null;
 				if (icon != null) add( icon );
-				label = PixelScene.renderTextBlock( s, 6 );
+				//칸보다 긴 낱말이 있으면 한 단계 작게
+				int size = 6;
+				if (icon != null) for (String word : s.split( " " )) size = Math.min( size, fitSize( word, 36, 6, 5 ) );
+				label = PixelScene.renderTextBlock( s, size );
 				label.hardlight( open ? 0x80FF80 : icon == null ? 0x7A7A90 : 0xFFFFFF );
 				add( label );
 				int left = skill == null ? 0 : b.cooldown( skill );
@@ -661,7 +666,9 @@ public class WndTamer extends Window {
 		private void active( float x, float y, float w ){
 			final TamerPartner.Active act = TamerPartner.activeOf( m );
 			final boolean ready = out && b.activeReady() && Dungeon.hero.ready;
-			String label = txt( "active", act.title() ) + (b.activeCd > 0 ? " " + txt( "active_cd", b.activeCd ) : "");
+			String wait = b.activeCd > 0 ? " " + txt( "active_cd", b.activeCd ) : "";
+			String label = txt( "active", act.title() ) + wait;
+			if (textWidth( label, 6 ) > w - 26) label = act.title() + wait;   //길면 앞의 '고유기:'를 뺌 (영어)
 			RedButton ab = new RedButton( label, fitSize( label, w - 26, 9, 6 ) ){
 				@Override
 				protected void onClick(){
@@ -1063,11 +1070,13 @@ public class WndTamer extends Window {
 			add( d );
 			float y = d.bottom() + 4;
 			//쪽 바꾸기: 고유 기술 / 유형 기술 (배울 수 있는 것이 있으면 초록 점)
-			RedButton tabU = new RedButton( Messages.get( WndTamer.class, "tab_unique" ) + (canLearnIn( m, false ) ? " +" : "") ){
+			String nameU = Messages.get( WndTamer.class, "tab_unique" ) + (canLearnIn( m, false ) ? " +" : "");
+			String nameG = Messages.get( WndTamer.class, "tab_" + kind.name().toLowerCase() ) + (canLearnIn( m, true ) ? " +" : "");
+			RedButton tabU = new RedButton( nameU, WndPartner.fitSize( nameU, (W - 2) / 2f - 4, 9, 6 ) ){
 				@Override
 				protected void onClick(){ hide(); GameScene.show( new WndTeach( cap, m, false, picked ) ); }
 			};
-			RedButton tabG = new RedButton( Messages.get( WndTamer.class, "tab_" + kind.name().toLowerCase() ) + (canLearnIn( m, true ) ? " +" : "") ){
+			RedButton tabG = new RedButton( nameG, WndPartner.fitSize( nameG, (W - 2) / 2f - 4, 9, 6 ) ){
 				@Override
 				protected void onClick(){ hide(); GameScene.show( new WndTeach( cap, m, true, picked ) ); }
 			};
