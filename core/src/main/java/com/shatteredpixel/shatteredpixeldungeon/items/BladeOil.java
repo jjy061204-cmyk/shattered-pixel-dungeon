@@ -81,7 +81,7 @@ public class BladeOil implements Bundlable {
 		HOLY( Starflower.Seed.class, 0xFFF0A0 ),
 		MEND( Sungrass.Seed.class, 0x70F070 ),
 		ROT( Rotberry.Seed.class, 0xE04050 ),
-		GOO( GooBlob.class, 0x9080B0 );
+		GOO( GooBlob.class, 0xB8A4DC );
 
 		public final Class<? extends Item> source;
 		public final int color;

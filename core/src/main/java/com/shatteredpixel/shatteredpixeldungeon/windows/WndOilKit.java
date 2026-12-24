@@ -28,7 +28,7 @@ import com.watabou.utils.Reflection;
 
 public class WndOilKit extends Window {
 
-	private static final int WIDTH = 124, WIDTH_L = 160, GAP = 2, CELL = 19, ON = 0xCC6A6030, OFF = 0x66303030;
+	private static final int WIDTH = 124, WIDTH_L = 160, GAP = 2, CELL = 18, ON = 0xCC6A6030, OFF = 0x66303030;
 
 	private final OilKit kit;
 	private final int width;
@@ -75,7 +75,7 @@ public class WndOilKit extends Window {
 			t.setPos( 22, y );
 			y = t.bottom();
 		} else for (BladeOil c : w.coats){
-			RenderedTextBlock t = text( Messages.get( this, "coat", c.title(), c.left ), 6, c.kind.color, width - 24 );
+			RenderedTextBlock t = text( Messages.get( this, "coat", Messages.titleCase( c.title() ), c.left ), 6, c.kind.color, width - 24 );
 			t.setPos( 22, y );
 			y = t.bottom() + 1;
 		}
@@ -109,7 +109,7 @@ public class WndOilKit extends Window {
 		y += ((n - 1) / cols + 1) * (CELL + 2) + GAP - 1;
 
 		//효과
-		RenderedTextBlock t = text( kit.chosen.title() + "  " + Messages.get( this, "hits", BladeOil.hits( hero, kit.chosen, kit.usePlant ) ), 7, kit.chosen.color, width );
+		RenderedTextBlock t = text( Messages.titleCase( kit.chosen.title() ) + "  " + Messages.get( this, "hits", BladeOil.hits( hero, kit.chosen, kit.usePlant ) ), 7, kit.chosen.color, width );
 		t.setPos( 0, y );
 		PixelScene.align( t );
 		y = t.bottom() + 2;

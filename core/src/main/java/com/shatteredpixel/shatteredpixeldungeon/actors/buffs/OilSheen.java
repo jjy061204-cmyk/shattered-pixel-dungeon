@@ -57,7 +57,7 @@ public class OilSheen extends Buff {
 	@Override
 	public String name() {
 		BladeOil o = oil();
-		return o == null ? Messages.get( OilSheen.class, "name" ) : o.title();
+		return o == null ? Messages.get( OilSheen.class, "name" ) : Messages.capitalize( o.title() );
 	}
 
 	@Override
