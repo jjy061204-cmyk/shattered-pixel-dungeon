@@ -1,0 +1,119 @@
+Note: /home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/SPD-classes/src/main/java/com/watabou/noosa/TextInput.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+Note: /home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/desktop/src/main/java/com/shatteredpixel/shatteredpixeldungeon/AutoPlay.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+[Controllers] added manager for application, 1 managers active
+[GAME] @@ 던전의 25층으로 올라왔다.
+[GAME] @@ 던전의 23층으로 돌아왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 초보 탐험가 (6레벨 도달)
+AP START p03_bows 화면층=23 level=HallsLevel feel=NONE view=8/8 lvl=6 HT=45 +1
+AP BOW 처음 SPIRIT '영혼의 활' +2 피해 3~10 힘 보너스 0.0 치명타 0.0 행동 [DROP, THROW, SHOOT] 그림 144
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 영혼의 활에 새로운 힘이 깃든 것 같습니다. (활 아이템 창의 변형 단추)
+AP BOW 전직 SNIPER: SPIRIT '영혼의 활' +2 피해 3~10 힘 보너스 0.0 치명타 0.0 행동 [DROP, THROW, SHOOT, TRANSFORM] 그림 144
+AP COIN 창 활 창 SNIPER 120x185 화면 135x300 넘침={}
+AP COIN 창 변형 묻는 창 SNIPER 120x106 화면 135x300 넘침={}
+AP BOW 그대로 둔다 → SPIRIT
+[GAME] ++ 영혼의 활이 저격의 활로 변했습니다!
+AP BOW 변형한다 → SNIPER '저격의 활' +2 피해 3~10 힘 보너스 0.0 치명타 0.12 행동 [DROP, THROW, SHOOT] 그림 860 되풀이 막힘=true
+AP COIN 창 변형한 활 창 SNIPER 120x161 화면 135x300 넘침={}
+AP BOW 셈 SNIPER: 치명타 459/4000 속박 0 생장 0 (/1500) · 쏘는 시간 맨땅 1.0 풀 1.0 · 명중 84.69% → 표적지 89.4375% · 평균 피해 8.99934
+AP BOW 한 발 SNIPER: 표적 390/400
+[GAME] ++ 영혼의 활에 새로운 힘이 깃든 것 같습니다. (활 아이템 창의 변형 단추)
+AP BOW 전직 WARDEN: SPIRIT '영혼의 활' +2 피해 3~10 힘 보너스 0.0 치명타 0.0 행동 [DROP, THROW, SHOOT, TRANSFORM] 그림 144
+AP COIN 창 활 창 WARDEN 120x185 화면 135x300 넘침={}
+AP COIN 창 변형 묻는 창 WARDEN 120x112 화면 135x300 넘침={}
+AP BOW 그대로 둔다 → SPIRIT
+[GAME] ++ 영혼의 활이 생명의 활로 변했습니다!
+AP BOW 변형한다 → WARDEN '생명의 활' +2 피해 3~10 힘 보너스 0.0 치명타 0.0 행동 [DROP, THROW, SHOOT] 그림 861 되풀이 막힘=true
+AP COIN 창 변형한 활 창 WARDEN 120x168 화면 135x300 넘침={}
+[GAME] @@ 배지 해금: 초보 몬스터 사냥꾼 (한 판에 적 10마리 처치)
+AP BOW 셈 WARDEN: 치명타 0/4000 속박 159 생장 162 (/1500) · 쏘는 시간 맨땅 1.0 풀 0.8333333 · 명중 84.7175% → 표적지 89.5375% · 평균 피해 8.98988
+AP BOW 한 발 WARDEN: 표적 392/400
+[GAME] ++ 영혼의 활에 새로운 힘이 깃든 것 같습니다. (활 아이템 창의 변형 단추)
+AP BOW 전직 THROWER: SPIRIT '영혼의 활' +2 피해 3~10 힘 보너스 0.0 치명타 0.0 행동 [DROP, THROW, SHOOT, TRANSFORM] 그림 144
+AP COIN 창 활 창 THROWER 120x185 화면 135x300 넘침={}
+AP COIN 창 변형 묻는 창 THROWER 120x106 화면 135x300 넘침={}
+AP BOW 그대로 둔다 → SPIRIT
+[GAME] ++ 영혼의 활이 표적의 활로 변했습니다!
+AP BOW 변형한다 → THROWER '표적의 활' +2 피해 3~10 힘 보너스 1.4 치명타 0.0 행동 [DROP, THROW, SHOOT] 그림 862 되풀이 막힘=true
+AP COIN 창 변형한 활 창 THROWER 120x161 화면 135x300 넘침={}
+AP BOW 셈 THROWER: 치명타 0/4000 속박 0 생장 0 (/1500) · 쏘는 시간 맨땅 1.0 풀 1.0 · 명중 84.91% → 표적지 89.7725% · 평균 피해 10.40004
+AP BOW 한 발 THROWER: 표적 392/400 표적지
+AP BOW 29레벨 SPIRIT '영혼의 활' +5 피해 6~17 힘 보너스 0.0 치명타 0.0 행동 [DROP, THROW, SHOOT, TRANSFORM] 그림 144 진화=false
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 영혼의 활에 새로운 힘이 깃든 것 같습니다. (활 아이템 창의 변형 단추)
+[GAME] ++ 오래 함께한 영혼의 활이 눈부시게 빛납니다. 이제 진화할 수 있을 것 같습니다! (활 아이템 창의 진화 단추)
+[GAME] @@ 배지 해금: 최고의 탐험가 (30레벨 도달)
+AP BOW 30레벨 SPIRIT '영혼의 활' +6 피해 7~18 힘 보너스 0.0 치명타 0.0 행동 [DROP, THROW, SHOOT, TRANSFORM, EVOLVE] 그림 144 진화=true
+AP COIN 창 진화할 수 있는 활 창 120x191 화면 135x300 넘침={}
+AP COIN 창 진화 묻는 창 120x111 화면 135x300 넘침={}
+[GAME] ++ 영혼의 활이 영혼의 마법궁으로 진화했습니다!
+AP BOW 진화 → ARCANE '영혼의 마법궁' +7 피해 8~20 힘 보너스 3.0 치명타 0.2 행동 [DROP, THROW, SHOOT] 그림 845
+AP COIN 창 마법궁 창 120x179 화면 135x300 넘침={}
+AP BOW 줄 [1, 0] 세움=true
+AP BOW 관통 77 77 77 · 셋째 겨눔=true 날아갈 칸=셋째 true  →  25 60 46 계속 겨눔=첫째 true 차례=true
+AP BOW 줄 [-1, 0] 세움=true
+AP BOW 관통 77 77 77 · 셋째 겨눔=true 날아갈 칸=셋째 true  →  54 61 49 계속 겨눔=첫째 true 차례=true
+AP BOW 줄 [0, 1] 세움=false
+AP BOW 줄 [1, 1] 세움=false
+[GAME] @@ 배지 해금: 사냥꾼 해금! (한 판에 투척 무기로 적을 10번 공격해서 사냥꾼 해금)
+[GAME] 당신은 드워프 수도승을(를) 쓰러뜨렸다.
+[GAME] 당신은 드워프 수도승을(를) 쓰러뜨렸다.
+AP BOW 둘째를 겨눠 뒤의 둘 처치: 48 0 0 살아 있음 false false 차례=true
+AP BOW 빈 칸: 77 77 77 → 77 77 77 차례=true
+[GAME] @@ 배지 해금: 도적 해금! (한 판에 10번 기습 공격을 해서 도적 해금)
+AP BOW 가운데가 아군이면 건너뜀: 77 77 77 → 49 77 57
+AP BOW 저격수 표식 SPEED: 77 77 77 → 42 52 43 특수 끝남=true 차례=true
+AP BOW 저격수 표식 DAMAGE: 77 77 77 → 10 6 6 특수 끝남=true 차례=true
+AP BOW 저격수 표식 NONE: 77 77 77 → 55 49 61 특수 끝남=true 차례=true
+AP BOW 마법궁 셈: 치명타 827/4000 평균 피해 23.47907 (진화 전 19.00446 +6 · 35레벨 마법궁 +8)
+AP BOW 저장: ARCANE · 예전 저장 SPIRIT
+[GAME] @@ 배지 해금: 능숙한 인챈터 (강화 수치 6레벨 이상 도달)
+AP BOW 바닥에서 주움: ARCANE '영혼의 마법궁' +7 피해 8~20 힘 보너스 3.0 치명타 0.2 행동 [DROP, THROW, SHOOT] 그림 845
+AP COIN 창 영어 마법궁 120x199 화면 135x300 넘침={}
+AP COIN 창 영어 활 (변형·진화 둘 다) 120x204 화면 135x300 넘침={}
+AP COIN 창 영어 변형 묻는 창 120x106 화면 135x300 넘침={}
+AP COIN 창 영어 저격수 설명 120x212 화면 135x300 넘침={}
+AP COIN 창 저격수 설명 120x193 화면 135x300 넘침={}
+AP COIN 창 숲지기 설명 120x166 화면 135x300 넘침={}
+AP COIN 창 가로 활 창 220x145 화면 400x180 넘침={}
+AP COIN 창 가로 진화 묻는 창 144x111 화면 400x180 넘침={}
+AP END p03_bows turns=77 taken=0 maxHit=0 dodges=0 trapped=0 events={}
+[GAME] @@ 던전의 23층으로 돌아왔다.
+[GAME] ++ 영혼의 활에 새로운 힘이 깃든 것 같습니다. (활 아이템 창의 변형 단추)
+[GAME] ++ 오래 함께한 영혼의 활이 눈부시게 빛납니다. 이제 진화할 수 있을 것 같습니다! (활 아이템 창의 진화 단추)
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+AP START p03_bowfx 화면층=23 level=HallsLevel feel=NONE view=8/8 lvl=30 HT=165 +1
+AP FX [1, 0] 77 77 77  →  57 50 29 차례=true
+[GAME] @@ 배지 해금: 능숙한 몬스터 사냥꾼 (한 판에 적 50마리 처치)
+AP FX [-1, 0] 77 77 77  →  29 60 39 차례=true
+AP FX [0, 1] 77 77 77  →  51 54 54 차례=true
+AP FX [0, -1] 77 77 77  →  31 77 77 차례=true
+AP FX [1, 1] 77 77 77  →  56 52 48 차례=true
+AP FX [-1, 1] 77 77 77  →  61 46 55 차례=true
+AP FX [1, -1] 77 77 77  →  52 77 77 차례=true
+AP FX [-1, -1] 77 77 77  →  57 21 56 차례=true
+AP FX [2, 1] 77 77 77  →  23 56 53 차례=true
+AP FX [-2, 1] 77 77 77  →  54 51 52 차례=true
+AP FX [1, -2] 77 77 77  →  33 50 19 차례=true
+AP FX [-1, 2] 77 77 77  →  77 77 77 차례=true
+[GAME] ++ 영혼의 활이 영혼의 마법궁으로 진화했습니다!
+AP FX 끝 차례=true
+AP END p03_bowfx turns=42 taken=0 maxHit=0 dodges=0 trapped=0 events={}
+AP DONE
