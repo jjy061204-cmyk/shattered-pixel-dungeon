@@ -158,8 +158,8 @@ public class ElementalBlast extends ArmorAbility {
 			GLog.w(Messages.get(this, "no_staff"));
 			return;
 		}
-		//모드: 용 숨결의 지팡이는 화염 폭발과 같은 원소 폭발
-		if (WandOfFireblast.class.isAssignableFrom(wandCls)) wandCls = WandOfFireblast.class;
+		//모드: 합성한 막대는 바탕이 된 막대와 같은 원소 폭발
+		wandCls = com.shatteredpixel.shatteredpixeldungeon.items.Synthesis.<Wand>rootOf(wandCls);
 
 		int aoeSize = 4 + hero.pointsInTalent(Talent.BLAST_RADIUS);
 

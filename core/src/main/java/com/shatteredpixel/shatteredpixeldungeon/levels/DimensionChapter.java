@@ -169,6 +169,19 @@ public class DimensionChapter {
 				&& (Dungeon.level instanceof HallsBossLevel || Dungeon.level instanceof DragonBossLevel);
 	}
 
+	//보스의 전리품 하나를 쓰러진 자리(아뮬렛) 곁의 빈칸에 떨어뜨림
+	public static void dropBeside( com.shatteredpixel.shatteredpixeldungeon.items.Item item, int where ){
+		int cell = where;
+		for (int i : com.watabou.utils.PathFinder.NEIGHBOURS8){
+			int c = where + i;
+			if (Dungeon.level.insideMap( c ) && Dungeon.level.passable[c] && !Dungeon.level.avoid[c] && Dungeon.level.heaps.get( c ) == null){
+				cell = c;
+				break;
+			}
+		}
+		Dungeon.level.drop( item, cell ).sprite.drop( where );
+	}
+
 	//요그제바가 쓰러지는 순간 (YogDzewa.die 맨 앞)
 	public static void onYogDefeated( int pos ){
 		try {

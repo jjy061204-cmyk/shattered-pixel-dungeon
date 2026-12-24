@@ -221,8 +221,10 @@ public enum Catalog {
 		//합성 장비 (연금술 솥, items/Synthesis)
 		MELEE_WEAPONS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.AncientRuneSword.class, com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.HauntedKatana.class,
 				com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.DragonSlayer.class, com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.GreatDragonBlade.class);
+		MELEE_WEAPONS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.ErodedLongsword.class, com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.ErodedBattleAxe.class, com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.ErodedFlail.class, com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.ErodedRunicBlade.class, com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.ErodedAssassinsBlade.class, com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.ErodedCrossbow.class, com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.ErodedKatana.class, com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.ErodedCrescentBlade.class);
 
 		ARMOR.addItems(Generator.Category.ARMOR.classes);
+		ARMOR.addItems(com.shatteredpixel.shatteredpixeldungeon.items.armor.ErodedScaleArmor.class);   //합성
 		ARMOR.addItems(Hoodie.class, PaddedJacket.class, LeatherJacket.class, Tracksuit.class, TrenchCoat.class);
 
 		THROWN_WEAPONS.addItems(Generator.Category.MIS_T1.classes);
@@ -242,7 +244,7 @@ public enum Catalog {
 		GLYPHS.addItems(Armor.Glyph.curses);
 
 		WANDS.addItems(Generator.Category.WAND.classes);
-		WANDS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.wands.DragonBreathStaff.class);   //합성
+		WANDS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.wands.DragonBreathStaff.class, com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfPrism.class, com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfDestruction.class, com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfLightAndDark.class, com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfEarthCore.class, com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfWorldTree.class, com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfAbyss.class);   //합성
 
 		RINGS.addItems(Generator.Category.RING.classes);
 
@@ -298,6 +300,7 @@ public enum Catalog {
 				TrinketCatalyst.class, Stylus.class, Torch.class, Honeypot.class, Ankh.class,
 				CorpseDust.class, Embers.class, CeremonialCandle.class, DarkGold.class, EscapeCrystal.class, VaultBeacon.class, DwarfToken.class, ImpStatue.class,
 				GooBlob.class, TengusMask.class, MetalShard.class, com.shatteredpixel.shatteredpixeldungeon.items.quest.GolemHeart.class, KingsCrown.class, com.shatteredpixel.shatteredpixeldungeon.items.quest.DragonHorn.class,
+				com.shatteredpixel.shatteredpixeldungeon.items.quest.AbyssRoot.class, com.shatteredpixel.shatteredpixeldungeon.items.quest.LightDarkShard.class, com.shatteredpixel.shatteredpixeldungeon.items.quest.EarthCore.class,
 				LiquidMetal.class, ArcaneResin.class,
 				SealShard.class, BrokenStaff.class, CloakScrap.class, BowFragment.class, BrokenHilt.class, TornPage.class,
 				DimensionTicket.class,

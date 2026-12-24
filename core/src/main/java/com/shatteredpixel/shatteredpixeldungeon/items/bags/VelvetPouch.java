@@ -38,7 +38,8 @@ public class VelvetPouch extends Bag {
 	public boolean canHold( Item item ) {
 		if (item instanceof Plant.Seed || item instanceof Runestone
 				|| item instanceof GooBlob || item instanceof MetalShard
-				|| item instanceof com.shatteredpixel.shatteredpixeldungeon.items.quest.DragonHorn){
+				|| item instanceof com.shatteredpixel.shatteredpixeldungeon.items.quest.DragonHorn
+				|| item instanceof com.shatteredpixel.shatteredpixeldungeon.items.quest.YogRelic){
 			return super.canHold(item);
 		} else {
 			return false;

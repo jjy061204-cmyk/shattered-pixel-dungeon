@@ -68,25 +68,30 @@ public class WandOfPrismaticLight extends DamageWand {
 
 	@Override
 	public void onZap(Ballistica beam) {
-		affectMap(beam);
-		
-		if (Dungeon.level.viewDistance < 6 ){
-			if (Dungeon.isChallenged(Challenges.DARKNESS)){
-				Buff.prolong( curUser, Light.class, 2f + buffedLvl());
-			} else {
-				Buff.prolong( curUser, Light.class, 10f+buffedLvl()*5);
-			}
-		}
+		affectMap(beam, beam.dist);
+		lightUp(curUser, buffedLvl());
 		
 		Char ch = Actor.findChar(beam.collisionPos);
 		if (ch != null){
 			wandProc(ch, chargesPerCast());
-			affectTarget(ch);
+			affectTarget(ch, 1f);
 		}
 	}
 
-	private void affectTarget(Char ch){
-		int dmg = damageRoll();
+	//어두운 층에서 몸을 밝힘 (빛과 어둠의 마법 막대도 씀)
+	static void lightUp(Char user, int lvl){
+		if (Dungeon.level.viewDistance < 6 ){
+			if (Dungeon.isChallenged(Challenges.DARKNESS)){
+				Buff.prolong( user, Light.class, 2f + lvl);
+			} else {
+				Buff.prolong( user, Light.class, 10f+lvl*5);
+			}
+		}
+	}
+
+	//power: 갈라진 빛은 절반 (프리즘의 마법 막대)
+	protected void affectTarget(Char ch, float power){
+		int dmg = Math.round(damageRoll()*power);
 
 		//three in (5+lvl) chance of failing
 		if (Random.Int(5+buffedLvl()) >= 3) {
@@ -107,9 +112,9 @@ public class WandOfPrismaticLight extends DamageWand {
 
 	}
 
-	private void affectMap(Ballistica beam){
+	static void affectMap(Ballistica beam, int dist){
 		boolean noticed = false;
-		for (int c : beam.subPath(0, beam.dist)){
+		for (int c : beam.subPath(0, dist)){
 			if (!Dungeon.level.insideMap(c)){
 				continue;
 			}
@@ -156,7 +161,7 @@ public class WandOfPrismaticLight extends DamageWand {
 	//모드: 수정맥 벽에서 꺾이는 빛줄기 — 첫 줄기도 지나는 곳을 비추고, 벽 면에서 꺾여 둘째 줄기가 이어짐
 	@Override
 	public void fxToWall(Ballistica beam, Callback callback) {
-		affectMap(beam);
+		affectMap(beam, beam.dist);
 		curUser.sprite.parent.add(
 				new Beam.LightRay(curUser.sprite.center(), CrystalBounce.facePoint(beam)));
 		Sample.INSTANCE.play( Assets.Sounds.RAY );

@@ -500,6 +500,8 @@ public abstract class Char extends Actor {
 			if ( buff(Weakness.class) != null ){
 				dmg *= 0.67f;
 			}
+			//모드: 침식된 장비가 쌓은 침식
+			dmg *= com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Erosion.weaken( this );
 
 			int effectiveDamage = enemy.defenseProc( this, Math.round(dmg) );
 			//모드: 깨어진 이차원 DM-100의 정전기

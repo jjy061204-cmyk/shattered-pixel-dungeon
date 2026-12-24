@@ -31,7 +31,7 @@ public class ItemSpriteSheet {
 
 	private static final int TX_WIDTH = 256;
 	//모드: 아래쪽에 모드 전용 줄(33줄~)을 붙여서 높이를 늘림
-	private static final int TX_HEIGHT = 880;   //54줄: 칩 슈터의 칩 케이스·칩 (tools/art-src/another/master_subs.py)   //53줄: 어나더 테이머 '소환사'(소환 주문서·계약 반지, tools/art-src/summoner/icons.py)   //51~52줄: 도박사 전용 상점(플래티넘) 물건   //47~48줄: 어나더 마스터의 4·5성 변형 장비 30종.   //39~41줄: 에테르 점토 무기 모양, 42~43줄: 정령 탄, 44줄: 모드 무기 둘째 줄(포커 카드), 45~46줄: 뽑기 테마 장비(폭풍의 성·스팀펑크)·카지노 음식
+	private static final int TX_HEIGHT = 912;   //54줄: 칩 슈터의 칩 케이스·칩 (tools/art-src/another/master_subs.py)   //53줄: 어나더 테이머 '소환사'(소환 주문서·계약 반지, tools/art-src/summoner/icons.py)   //51~52줄: 도박사 전용 상점(플래티넘) 물건   //47~48줄: 어나더 마스터의 4·5성 변형 장비 30종.   //39~41줄: 에테르 점토 무기 모양, 42~43줄: 정령 탄, 44줄: 모드 무기 둘째 줄(포커 카드), 45~46줄: 뽑기 테마 장비(폭풍의 성·스팀펑크)·카지노 음식
 	//items.png 높이와 반드시 같아야 함 (다르면 모든 아이템 그림이 어긋남)
 
 	private static final int WIDTH = TX_WIDTH / SIZE;
@@ -1238,6 +1238,46 @@ public class ItemSpriteSheet {
 	public static final int DRAGON_BREATH_STAFF =                    xy(12, 55); //용 숨결의 지팡이
 	public static final int DRAGON_HORN         =                    xy(13, 55); //용의 뿔
 	public static final int GREAT_DRAGON_BLADE  =                    xy(14, 55); //고룡대도 (큰 그림은 items_hd.png 첫 줄 넷째 칸)
+	//요그제바 전리품과 그것으로 합성한 막대·침식된 장비 (56~57줄, tools/art-src/relics/relic_icons.py)
+	public static final int LIGHT_DARK_SHARD    =                    xy(1, 56); //빛과 어둠의 파편
+	public static final int EARTH_CORE          =                    xy(2, 56); //대지의 핵
+	public static final int ABYSS_ROOT          =                    xy(3, 56); //깊은 암흑의 뿌리
+	public static final int WAND_PRISM          =                    xy(4, 56); //프리즘의 마법 막대
+	public static final int WAND_DESTRUCTION    =                    xy(5, 56); //파괴의 마법 막대
+	public static final int WAND_LIGHT_DARK     =                    xy(6, 56); //빛과 어둠의 마법 막대 (빛 차례, 다음 칸은 어둠 차례)
+	public static final int WAND_EARTH_CORE     =                    xy(8, 56); //지핵의 마법 막대
+	public static final int WAND_WORLD_TREE     =                    xy(9, 56); //세계수의 마법 막대
+	public static final int WAND_ABYSS          =                    xy(10, 56); //나락의 마법 막대
+	public static final int ERODED_LONGSWORD    =                    xy(1, 57); //침식된 장검
+	public static final int ERODED_BATTLE_AXE   =                    xy(2, 57); //침식된 전투 도끼
+	public static final int ERODED_FLAIL        =                    xy(3, 57); //침식된 철퇴
+	public static final int ERODED_RUNIC_BLADE  =                    xy(4, 57); //침식된 룬 검
+	public static final int ERODED_ASSASSINS_BLADE=                    xy(5, 57); //침식된 암살자의 칼
+	public static final int ERODED_CROSSBOW     =                    xy(6, 57); //침식된 쇠뇌
+	public static final int ERODED_KATANA       =                    xy(7, 57); //침식된 도
+	public static final int ERODED_CRESCENT_BLADE=                    xy(8, 57); //침식된 언월도
+	public static final int ERODED_SCALE_ARMOR  =                    xy(9, 57); //침식된 미늘 갑옷
+	static{
+		assignItemRect( LIGHT_DARK_SHARD, 14, 16 );
+		assignItemRect( EARTH_CORE, 15, 16 );
+		assignItemRect( ABYSS_ROOT, 15, 16 );
+		assignItemRect( WAND_PRISM, 16, 16 );
+		assignItemRect( WAND_DESTRUCTION, 16, 16 );
+		assignItemRect( WAND_LIGHT_DARK, 15, 16 );
+		assignItemRect( WAND_LIGHT_DARK+1, 16, 16 );
+		assignItemRect( WAND_EARTH_CORE, 16, 16 );
+		assignItemRect( WAND_WORLD_TREE, 16, 16 );
+		assignItemRect( WAND_ABYSS, 16, 16 );
+		assignItemRect( ERODED_LONGSWORD, 15, 15 );
+		assignItemRect( ERODED_BATTLE_AXE, 16, 16 );
+		assignItemRect( ERODED_FLAIL, 15, 15 );
+		assignItemRect( ERODED_RUNIC_BLADE, 14, 14 );
+		assignItemRect( ERODED_ASSASSINS_BLADE, 14, 15 );
+		assignItemRect( ERODED_CROSSBOW, 16, 15 );
+		assignItemRect( ERODED_KATANA, 15, 16 );
+		assignItemRect( ERODED_CRESCENT_BLADE, 16, 16 );
+		assignItemRect( ERODED_SCALE_ARMOR, 15, 12 );
+	}
 	static{
 		assignItemRect( BAMBOO_SWORD, 15, 15 );
 		assignItemRect( IRON_FAN, 16, 16 );

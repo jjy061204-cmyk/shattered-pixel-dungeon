@@ -130,6 +130,11 @@ public class Armor extends EquipableItem {
 	private float availableUsesToID = USES_TO_ID/2f;
 	
 	//캐릭터 도트에서 몇 번째 줄 그림을 쓸지 (기본은 방어구 티어와 같음, 모드 옷은 7~9번 줄)
+	//모드: 깊은 암흑의 뿌리에 침식된 갑옷인지 (actors/buffs/Erosion)
+	public boolean eroded(){
+		return false;
+	}
+
 	public int visualTier(){
 		return tier;
 	}
@@ -556,6 +561,13 @@ public class Armor extends EquipableItem {
 			}
 			damage = Math.max(damage, 0);
 		}
+
+		//모드: 침식된 갑옷 — 맞닿아 때린 적에게 침식이 옮음
+		if (eroded() && attacker != null && attacker.isAlive() && attacker.alignment != defender.alignment
+				&& Dungeon.level.adjacent( attacker.pos, defender.pos )){
+			int burst = com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Erosion.stack( attacker, damage );
+			if (burst > 0) attacker.damage( burst, this );
+		}
 		
 		if (!levelKnown && defender == Dungeon.hero) {
 			float uses = Math.min( availableUsesToID, Talent.itemIDSpeedFactor(Dungeon.hero, this) );
@@ -617,6 +629,7 @@ public class Armor extends EquipableItem {
 			}
 		}
 
+		if (eroded()) info += "\n\n" + Messages.get(com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Erosion.class, "armor");
 		if (ghostGift) info += "\n\n" + Messages.get(com.shatteredpixel.shatteredpixeldungeon.items.artifacts.DriedRose.class, "gift");
 
 		switch (augment) {

@@ -272,6 +272,9 @@ public enum Bestiary {
 	//some mobs and traps have different internal classes in some cases, so need to convert here
 	private static final HashMap<Class<?>, Class<?>> classConversions = new HashMap<>();
 	static {
+		//모드: 합성한 막대의 수호자와 새싹
+		classConversions.put(com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfEarthCore.CoreGuardian.class, WandOfLivingEarth.EarthGuardian.class);
+		classConversions.put(com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfWorldTree.Sapling.class, WandOfRegrowth.Lotus.class);
 		classConversions.put(CorpseDust.DustWraith.class,       Wraith.class);
 
 		classConversions.put(Necromancer.NecroSkeleton.class,   Skeleton.class);

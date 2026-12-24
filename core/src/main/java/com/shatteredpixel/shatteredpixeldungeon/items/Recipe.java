@@ -223,7 +223,8 @@ public abstract class Recipe {
 	private static Recipe[] threeIngredientRecipes = new Recipe[]{
 		new Potion.SeedToPotion(),
 		new StewedMeat.threeMeat(),
-		new MeatPie.Recipe()
+		new MeatPie.Recipe(),
+		new Synthesis() //모드: 보스 소재 + 막대 둘
 	};
 	
 	public static ArrayList<Recipe> findRecipes(ArrayList<Item> ingredients){
@@ -264,7 +265,7 @@ public abstract class Recipe {
 	public static boolean usableInRecipe(Item item){
 		//only upgradeable thrown weapons and wands allowed among equipment items
 		if (item instanceof EquipableItem){
-			//모드: 합성의 바탕이 되는 무기는 벗어 둔 것만
+			//모드: 합성의 바탕이 되는 무기·갑옷은 벗어 둔 것만
 			if (Synthesis.isBase(item)) return item.cursedKnown && !item.cursed && !item.isEquipped(Dungeon.hero);
 			return item.cursedKnown && !item.cursed &&
 					item instanceof MissileWeapon && item.isUpgradable();

@@ -68,7 +68,7 @@ wep('hauntedkatana', ('귀신들린 장도', 'haunted longblade'),
     ('이 무기는 0-5의 피해를 막을 수 있습니다.', 'This weapon blocks 0-5 damage.'), lunge('귀신들린 장도를', 'a haunted longblade'), made('도와 저주받은 쇳조각', 'a katana and a shard of cursed metal'))
 wep('dragonslayer', ('용살검', 'dragon slayer'),
     ('고룡의 뿔을 갈아 날에 먹인 검입니다. 용을 벨 수 있는 것은 용의 것뿐이라는 옛말이 맞았습니다.', 'A sword with the horn of the great dragon worked into its edge. The old saying was right: only what belongs to a dragon can cut one.'),
-    ('_보스와 강화 개체_에게 40%, _용_에게 80% 더 큰 피해를 주며, 적 방어력의 30%를 무시합니다.', 'Deals 40% more damage to _bosses and champions_ and 80% more to _dragons_, and ignores 30% of enemy armor.'), None,
+    ('_보스와 강화 개체_에게 20%, _용_에게 40% 더 큰 피해를 주며, 적 방어력의 15%를 무시합니다.', 'Deals 20% more damage to _bosses and champions_ and 40% more to _dragons_, and ignores 15% of enemy armor.'), None,
     (('가르기', '용살검을 가진 결투자는 _가르기_를 사용할 수 있습니다. 이 공격은 {T}_%1$d-%2$d_의 피해를 입히며 반드시 명중합니다. 가르기로 적을 처치할 경우 턴을 소모하지 않고, 다음 5턴 이내에 충전량 소모 없이 가르기를 한 번 더 사용할 수 있게 됩니다.'),
      ('cleave', 'The Duelist can _cleave_ with a dragon slayer. This attack {T}deals _%1$d-%2$d damage_ and is guaranteed to hit. If cleave kills an enemy it takes no time, and can be used again for free within 5 turns.')), made('장검과 용의 뿔', 'a longsword and a dragon horn'))
 wep('greatdragonblade', ('고룡대도', 'great dragon blade'),
@@ -104,7 +104,7 @@ en.update({Q + 'dragonhorn.name': 'dragon horn',
 if __name__ == '__main__':
     set_keys(M + 'items/items_ko.properties', ko); set_keys(M + 'items/items.properties', en)
     set_keys(M + 'scenes/scenes_ko.properties', {'scenes.alchemyscene.gold': '금화 %1$d\n(보유 %2$d)'}); set_keys(M + 'scenes/scenes.properties', {'scenes.alchemyscene.gold': '%1$d gold\n(have %2$d)'})
-    G = 'journal.document.alchemy_guide.synthesis.'
-    set_keys(M + 'journal/journal_ko.properties', {G + 'title': '합성', G + 'body': '_보스가 남긴 소재_와 장비 하나를 합쳐 새로운 장비를 만듭니다. 한 번에 _연금술 에너지 10_과 _금화 500_이 듭니다.\n\n바탕이 되는 장비는 저주받지 않은 것이어야 하고, 무기는 벗어서 가방에 넣어 두어야 합니다. 강화 수치와 부여된 마법, 증강은 새 장비로 그대로 이어집니다. 합성한 장비는 변환의 주문서로 바꿀 수 없습니다.'})
-    set_keys(M + 'journal/journal.properties', {G + 'title': 'Synthesis', G + 'body': '_Materials left behind by bosses_ can be combined with a piece of equipment to make something new. Each synthesis costs _10 alchemical energy_ and _500 gold_.\n\nThe equipment must not be cursed, and weapons must be unequipped and in your bag. Upgrades, enchantments and augments all carry over to the new item. Synthesized equipment cannot be transmuted.'})
+    G = 'journal.document.alchemy_guide.synthesis.'     # 본문은 ../relics/msgs.py
+    set_keys(M + 'journal/journal_ko.properties', {G + 'title': '합성'})
+    set_keys(M + 'journal/journal.properties', {G + 'title': 'Synthesis'})
     print(len(ko), len(en), set(ko) ^ set(en))

@@ -21,8 +21,8 @@ import com.watabou.noosa.audio.Sample;
 
 public class DragonSlayer extends Longsword {
 
-	public static final float STRONG = 1.4f, DRAGON = 1.8f;
-	public static final float PIERCE = 0.3f;
+	public static final float STRONG = 1.2f, DRAGON = 1.4f;   //12-25: 부가효과가 너무 세다고 하여 모두 절반으로 (1.4·1.8·0.3에서)
+	public static final float PIERCE = 0.15f;
 
 	{
 		image = ItemSpriteSheet.DRAGON_SLAYER;

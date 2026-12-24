@@ -139,7 +139,7 @@ public class WandOfCorruption extends Wand {
 				Statistics.qualifiedForBossChallengeBadge = false;
 			}
 
-			float corruptingPower = 3 + buffedLvl()/3f;
+			float corruptingPower = power(buffedLvl());
 			
 			//base enemy resistance is usually based on their exp, but in special cases it is based on other criteria
 			float enemyResist;
@@ -192,6 +192,15 @@ public class WandOfCorruption extends Wand {
 		}
 	}
 	
+	//타락시키는 힘 (나락의 마법 막대는 더 셈)
+	protected float power( int lvl ){
+		return 3 + lvl/3f;
+	}
+
+	//막 타락시킨 적에게 덧붙이는 효과
+	protected void onCorrupted( Mob enemy ){
+	}
+
 	private void debuffEnemy( Mob enemy, HashMap<Class<? extends Buff>, Float> category ){
 		
 		//do not consider buffs which are already assigned, or that the enemy is immune to.
@@ -230,6 +239,7 @@ public class WandOfCorruption extends Wand {
 			Corruption.corruptionHeal(enemy);
 
 			AllyBuff.affectAndLoot(enemy, curUser, Corruption.class);
+			onCorrupted(enemy);
 		} else {
 			Buff.affect(enemy, Doom.class);
 		}
@@ -253,7 +263,7 @@ public class WandOfCorruption extends Wand {
 
 	@Override
 	public String upgradeStat1(int level) {
-		return Messages.decimalFormat("#.##", 3f + level/3f);
+		return Messages.decimalFormat("#.##", power(level));
 	}
 
 	@Override

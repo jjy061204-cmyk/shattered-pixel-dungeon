@@ -134,7 +134,7 @@ public class WandOfDisintegration extends DamageWand {
 		//no direct effect, see magesStaff.reachfactor
 	}
 
-	private int distance() {
+	protected int distance() {
 		return buffedLvl()*2 + 6;
 	}
 

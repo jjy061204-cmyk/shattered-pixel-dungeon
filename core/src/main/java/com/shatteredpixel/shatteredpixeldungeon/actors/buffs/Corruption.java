@@ -36,6 +36,9 @@ public class Corruption extends AllyBuff implements Buff.DOTbuff {
 
 	private float partialDamage = 0f;
 
+	//모드: 나락의 마법 막대로 타락한 적은 절반의 빠르기로 스러짐
+	public boolean deep = false;
+
 	//corrupted enemies are usually fully healed and cleansed of most debuffs
 	public static void corruptionHeal(Char target){
 		target.HP = target.HT;
@@ -59,7 +62,7 @@ public class Corruption extends AllyBuff implements Buff.DOTbuff {
 
 	@Override
 	public boolean act() {
-		partialDamage += target.HT/100f;
+		partialDamage += target.HT/(deep ? 200f : 100f);
 
 		int damage = (int)partialDamage;
 		partialDamage -= damage;
@@ -90,16 +93,19 @@ public class Corruption extends AllyBuff implements Buff.DOTbuff {
 	}
 
 	public static final String PARTIAL_DAMAGE = "partial_damage";
+	private static final String DEEP = "deep";
 
 	@Override
 	public void storeInBundle(Bundle bundle) {
 		super.storeInBundle(bundle);
 		bundle.put(PARTIAL_DAMAGE, partialDamage);
+		bundle.put(DEEP, deep);
 	}
 
 	@Override
 	public void restoreFromBundle(Bundle bundle) {
 		super.restoreFromBundle(bundle);
 		partialDamage = bundle.getInt(PARTIAL_DAMAGE);
+		deep = bundle.getBoolean(DEEP);
 	}
 }
