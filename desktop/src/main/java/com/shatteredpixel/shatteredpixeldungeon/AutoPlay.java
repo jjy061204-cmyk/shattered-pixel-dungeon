@@ -77,7 +77,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		SPDSettings.intro( false );
 		SPDSettings.language( Languages.KOREAN );
 		SPDSettings.challenges( Challenges.INVERTED_DUNGEON );
-		if (!list.isEmpty() && list.get( 0 ).kind.matches( "book|start|shop|coin" )){ cfg.setWindowedMode( 675, 1500 ); SPDSettings.put( SPDSettings.KEY_FULLSCREEN, false ); SPDSettings.scale( 5 ); SPDSettings.interfaceSize( 0 ); }   //세로 휴대폰 화면 (135x300칸)
+		if (!list.isEmpty() && list.get( 0 ).kind.matches( "book|start|shop|coin|msub" )){ cfg.setWindowedMode( 675, 1500 ); SPDSettings.put( SPDSettings.KEY_FULLSCREEN, false ); SPDSettings.scale( 5 ); SPDSettings.interfaceSize( 0 ); }   //세로 휴대폰 화면 (135x300칸)
 		else cfg.setWindowedMode( 900, 720 );
 		cfg.disableAudio( true );
 		new Lwjgl3Application( new AutoPlay(), cfg );
@@ -589,7 +589,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		int w = Dungeon.level.width(); int[] at = null;
 		for (int c = 0; c < Dungeon.level.length() && at == null; c++) for (int d : new int[]{ 1, -1, w, -w }){ boolean ok = true; for (int i = 0; i <= 7 && ok; i++){ int q = c + d * i; ok = q > 0 && q < Dungeon.level.length() && Dungeon.level.passable[q] && Dungeon.level.map[q] != Terrain.DOOR && Dungeon.level.insideMap( q ); } int side = c + d * 3 + (Math.abs( d ) == 1 ? w : 1); if (ok && Dungeon.level.passable[side]){ at = new int[]{ c, c + d * 3, side }; break; } }
 		h.pos = at[0]; h.sprite.place( h.pos ); h.HP = h.HT;
-		mt = new com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Golem(); mt2 = new com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Golem();
+		mt = new com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Monk(); mt2 = new com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Monk();
 		mt.pos = at[1]; mt2.pos = at[2]; for (Mob q : new Mob[]{ mt, mt2 }){ q.HT = q.HP = hp; q.state = q.PASSIVE; GameScene.add( q ); }
 		Dungeon.observe(); GameScene.updateFog(); com.watabou.noosa.Camera.main.snapTo( mt.sprite.center() );
 	}
@@ -608,7 +608,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		if (ms == ++k){ shot( "mask", 1 ); coinFits( "전직 고르기" ); GameScene.show( new com.shatteredpixel.shatteredpixeldungeon.windows.WndInfoSubclass( HeroClass.GAMBLER, HeroSubClass.CHIP_SHOOTER ) ); return; }
 		if (ms == ++k){ shot( "info", 1 ); coinFits( "칩 슈터 설명" ); closeAll(); GameScene.show( new com.shatteredpixel.shatteredpixeldungeon.windows.WndInfoSubclass( HeroClass.GAMBLER, HeroSubClass.EDGE_GAMBLER ) ); return; }
 		if (ms == ++k){ shot( "info", 2 ); coinFits( "극한의 승부사 설명" ); closeAll(); com.shatteredpixel.shatteredpixeldungeon.items.TengusMask tm = h.belongings.getItem( com.shatteredpixel.shatteredpixeldungeon.items.TengusMask.class ); tm.execute( h, "WEAR" ); return; }
-		if (ms == ++k){ tap( "칩 슈터" ); return; }
+		if (ms == ++k){ tap( text( top(), "_칩 슈터_" ) != null ? "_칩 슈터_" : "칩 슈터" ); return; }
 		if (ms == ++k){ shot( "sure", 1 ); tap( "예, 결정했습니다" ); waitUntil += 1500; return; }
 		if (ms == ++k){ if (h.subClass == HeroSubClass.NONE){ log( "MSUB 창으로 못 고름 → 직접" ); closeAll(); h.belongings.getItem( com.shatteredpixel.shatteredpixeldungeon.items.TengusMask.class ).choose( HeroSubClass.CHIP_SHOOTER ); waitUntil += 1500; } return; }
 		if (ms == ++k){ closeAll(); cc = h.belongings.getItem( com.shatteredpixel.shatteredpixeldungeon.items.ChipCase.class ); log( "MSUB 전직=" + h.subClass + " 케이스=" + (cc != null) + " 퀵슬롯=" + Dungeon.quickslot.getSlot( cc ) + " 칩 " + lc( h ).chips + " 행동 " + cc.actions( h ) + " 특성 " + h.talents.get( 2 ) ); GameScene.show( new com.shatteredpixel.shatteredpixeldungeon.windows.WndUseItem( null, cc ) ); return; }
