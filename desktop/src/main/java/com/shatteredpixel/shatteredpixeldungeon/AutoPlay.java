@@ -1186,8 +1186,9 @@ public class AutoPlay extends ShatteredPixelDungeon {
 	}
 
 	//기사단장·마도사 새 도트: 갑옷 단계 일곱을 차례로 입혀 서기·걷기·공격, 읽기·조작·날기·쓰러짐, 저장 목록·영웅 선택 화면(세로·가로)
-	int kp = 0;
+	int kp = 0, kpName = 0;
 	void knightPxStep( Hero h ) throws Exception {
+		if (kpName > 0){ knightPxName( h ); return; }
 		waitUntil = System.currentTimeMillis() + 2400; int k = 0; com.shatteredpixel.shatteredpixeldungeon.sprites.HeroSprite hs = (com.shatteredpixel.shatteredpixeldungeon.sprites.HeroSprite) h.sprite; boolean first = list.get( idx ).name.startsWith( "n03" ); kp++;
 		Class[] ar = { null, com.shatteredpixel.shatteredpixeldungeon.items.armor.ClothArmor.class, com.shatteredpixel.shatteredpixeldungeon.items.armor.LeatherArmor.class, com.shatteredpixel.shatteredpixeldungeon.items.armor.MailArmor.class, com.shatteredpixel.shatteredpixeldungeon.items.armor.ScaleArmor.class, com.shatteredpixel.shatteredpixeldungeon.items.armor.PlateArmor.class, com.shatteredpixel.shatteredpixeldungeon.items.armor.WarriorArmor.class };
 		if (kp == ++k){ h.HP = h.HT; rose( h ); waitUntil += 1200; log( "KPX " + h.heroClass.spritesheet() + " 층 " + Dungeon.depth ); return; }
@@ -1204,6 +1205,16 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		if (kp == ++k){ Buff.prolong( h, com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Levitation.class, 6 ); film( "fly", 6 ); GameScene.handleCell( at( -2, 0 ) ); return; }
 		if (kp == ++k){ film( "die", 8 ); h.sprite.die(); return; }
 		live = 0; h.sprite.idle(); kp = 0; com.shatteredpixel.shatteredpixeldungeon.items.armor.ClothArmor c = new com.shatteredpixel.shatteredpixeldungeon.items.armor.ClothArmor(); c.identify(); h.belongings.armor = c; hs.updateArmor(); if (idx < list.size() - 1){ next(); return; }
+		knightPxName( h );
+	}
+	void knightPxName( Hero h ) throws Exception {
+		waitUntil = System.currentTimeMillis() + 2400; kpName++;
+		if (kpName == 1){                                                       //전직한 뒤의 이름: 기사단장·마도사는 그대로, 나머지는 전직 이름
+			waitUntil += 1500; h.subClass = h.heroClass.subClasses()[0]; log( "NAME 전직 " + h.subClass.title() + " / 이름 " + h.className() + " / 기록 " + com.shatteredpixel.shatteredpixeldungeon.AnotherMode.className( h.heroClass, h.subClass, true ) + (h.className().equals( com.shatteredpixel.shatteredpixeldungeon.AnotherMode.title( h.heroClass ) ) ? " OK" : " 틀림") );
+			for (HeroClass c : HeroClass.values()) for (int a = 0; a < 2; a++){ if (a == 1 && !com.shatteredpixel.shatteredpixeldungeon.AnotherMode.supported( c )) continue; com.shatteredpixel.shatteredpixeldungeon.AnotherMode.lookOverride = a == 1; com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroSubClass sb = c.subClasses()[0]; com.shatteredpixel.shatteredpixeldungeon.AnotherMode.lookOverride = null; log( "NAME " + c + (a == 1 ? " 어나더" : "") + " → " + com.shatteredpixel.shatteredpixeldungeon.AnotherMode.className( c, sb, a == 1 ) ); }
+			GameScene.show( new com.shatteredpixel.shatteredpixeldungeon.windows.WndHero() ); return;
+		}
+		if (kpName == 2){ shot( "wndhero", 1 ); return; }
 		menuCls = h.heroClass; menuAt = System.currentTimeMillis() + 3000; Dungeon.saveAll(); ShatteredPixelDungeon.switchNoFade( TitleScene.class );
 	}
 
