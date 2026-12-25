@@ -1,7 +1,7 @@
 # 기사단장(어나더 전사) 게임 안 도트 (12-25, 지금 쓰는 것) — 사용자 요청: '원본 전사를 수정해서 녹픽던 원작식으로'
 #  원작 sprites/warrior.png(12x15칸 21장 x 갑옷 7단계)의 몸·팔·다리·동작은 그대로 두고 1배 굵기로만 고침:
 #   머리(뒤로 넘긴 주황 머리·짧게 다듬은 수염), 흰 털깃과 금 브로치, 등 뒤 청록 망토, 갑옷 단계마다 빛깔
-#  닮은 까닭: 사용자가 GPT로 뽑은 그림(knight_archmage_guide/knight_src.png). 그 그림 자체는 선택 화면(knight_splash.py)에만 씀
+#  닮은 까닭: 사용자가 GPT로 뽑은 그림(knight_archmage_guide/knight_src.png). 그 그림은 이제 이 도트의 참고로만 남음(선택 화면은 splash_paint/paint.py)
 # 실행: python3 knight_px.py [확인.png] [write]
 import os, sys
 from PIL import Image
