@@ -1,0 +1,110 @@
+Note: /home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/SPD-classes/src/main/java/com/watabou/noosa/TextInput.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+Note: /home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/desktop/src/main/java/com/shatteredpixel/shatteredpixeldungeon/AutoPlay.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+[Controllers] added manager for application, 1 managers active
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] @@ 던전의 3층으로 돌아왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 초보 탐험가 (6레벨 도달)
+AP START n03_magus SewerLevel 도전=0
+AP MAGUS 어나더=true 무기=com.shatteredpixel.shatteredpixeldungeon.items.ArcaneTome@7bd7d6d6 막대버프=0 퀵슬롯= 마도서 가죽 물통 마나 20/40 레벨 6 특성 [MANA_FEAST, TERSE_FORMULA, MANA_RECLAIM, THICK_FILM][WIDE_VESSEL, BLINK_KNACK, DEEP_GASH, STILL_MIND, TWIN_MISSILE][MANA_OVERLOAD, MANA_SHUNT][] 그림 sprites/magus.png
+AP MAGUS 0 매직 미사일 마나 4(5) 범위 5~14 피해 9 0 0 → 영웅 0,3 보호막 0 | 391@0,-1 | 400@1,-1 | 400@-1,0 영웅
+[GAME] @@ 배지 해금: 초보 몬스터 사냥꾼 (한 판에 적 10마리 처치)
+AP MAGUS 1 매직 슬래시 마나 7(8) 범위 7~17 피해 16 11 0 → 영웅 0,3 보호막 0 | 384@0,-1 | 389@1,-1 | 400@-1,0 영웅
+AP MAGUS 2 마나 아머 마나 9(10) 범위 - 피해 0 0 0 → 영웅 0,3 보호막 0 | 400@0,-1 | 400@1,-1 | 400@-1,0 영웅 마나 아머
+AP MAGUS 3 블링크 마나 9(10) 범위 - 피해 0 0 0 → 영웅 2,0 보호막 0 | 400@0,-1 | 400@1,-1 | 400@-1,0 영웅
+AP MAGUS 4 화염구 마나 9(10) 범위 7~19 피해 13 12 12 → 영웅 0,3 보호막 0 | 387@0,-1 연소 | 388@1,-1 연소 | 388@-1,0 연소 영웅
+AP MAGUS 5 화염 숨결 마나 8(9) 범위 5~15 피해 10 8 13 → 영웅 0,3 보호막 0 | 390@0,-1 연소 | 392@1,-1 연소 | 387@-1,0 연소 영웅
+AP MAGUS 6 화염 장벽 마나 13(14) 범위 3~7 피해 6 4 0 → 영웅 0,3 보호막 0 | 394@0,-1 연소 | 396@1,-1 연소 | 400@-1,0 영웅
+AP MAGUS 6 화염 장벽 마나 12(14) 범위 3~7 피해 16 12 0 → 영웅 0,3 보호막 0 | 384@0,-1 연소 | 388@1,-1 연소 | 400@-1,0 영웅
+AP MAGUS 6 화염 장벽 마나 11(14) 범위 3~7 피해 24 21 0 → 영웅 0,3 보호막 0 | 376@0,-1 연소 | 379@1,-1 연소 | 400@-1,0 영웅
+AP MAGUS 6 화염 장벽 마나 10(14) 범위 3~7 피해 33 27 0 → 영웅 0,3 보호막 0 | 367@0,-1 연소 | 373@1,-1 연소 | 400@-1,0 영웅
+AP MAGUS 7 유성 낙하 마나 29(30) 범위 17~35 피해 0 0 0 → 영웅 0,3 보호막 0 | 400@0,-1 | 400@1,-1 | 400@-1,0 영웅
+AP MAGUS 7 유성 낙하 마나 28(30) 범위 17~35 피해 0 0 0 → 영웅 0,3 보호막 0 | 400@0,-1 | 400@1,-1 | 400@-1,0 영웅
+AP MAGUS 7 유성 낙하 마나 27(30) 범위 17~35 피해 33 32 32 → 영웅 0,3 보호막 0 | 367@0,-1 연소 | 368@1,-1 연소 | 368@-1,0 연소 영웅
+AP MAGUS 7 유성 낙하 마나 26(30) 범위 17~35 피해 35 34 34 → 영웅 0,3 보호막 0 | 365@0,-1 연소 | 366@1,-1 연소 | 366@-1,0 연소 영웅
+AP MAGUS 8 얼음 창 마나 8(9) 범위 8~20 피해 12 0 0 → 영웅 0,3 보호막 0 | 388@0,-1 한기 | 400@1,-1 | 400@-1,0 영웅
+AP MAGUS 9 서리 파동 마나 11(12) 범위 5~13 피해 8 8 9 → 영웅 0,3 보호막 0 | 392@0,2 한기 속박 | 392@1,2 한기 속박 | 391@-1,3 한기 속박 영웅
+AP MAGUS 10 빙결 마나 15(16) 범위 3~8 피해 6 0 0 → 영웅 0,3 보호막 0 | 394@0,-1 빙결 | 400@1,-1 | 400@-1,0 영웅
+AP MAGUS 11 눈보라 마나 29(30) 범위 4~11 피해 9 7 9 → 영웅 0,3 보호막 0 | 391@0,-1 한기 | 393@1,-1 한기 | 391@-1,0 한기 영웅
+AP MAGUS 11 눈보라 마나 28(30) 범위 4~11 피해 17 15 16 → 영웅 0,3 보호막 0 | 383@0,-1 한기 | 385@1,-1 한기 | 384@-1,0 한기 영웅
+AP MAGUS 11 눈보라 마나 27(30) 범위 4~11 피해 22 20 22 → 영웅 0,3 보호막 0 | 378@0,-1 한기 | 380@1,-1 한기 | 378@-1,0 한기 영웅
+AP MAGUS 11 눈보라 마나 26(30) 범위 4~11 피해 29 25 31 → 영웅 0,3 보호막 0 | 371@0,-1 한기 | 375@1,-1 한기 | 369@-1,0 한기 영웅
+AP MAGUS 12 연쇄 번개 마나 9(10) 범위 7~18 피해 13 8 7 → 영웅 0,3 보호막 0 | 387@0,-1 | 392@1,-1 마비 | 393@-1,0 영웅
+AP MAGUS 13 뇌격 이동 마나 11(12) 범위 5~15 피해 9 9 0 → 영웅 0,-2 보호막 0 | 391@0,-1 | 391@1,-1 | 400@-1,0 영웅
+AP MAGUS 14 정전기 장막 마나 13(14) 범위 4~11 피해 0 0 0 → 영웅 0,3 보호막 0 | 400@0,2 | 400@1,2 | 400@-1,3 영웅 정전기 장막
+[GAME] @@ 배지 해금: 능숙한 몬스터 사냥꾼 (한 판에 적 50마리 처치)
+AP MAGUS 15 천벌 마나 29(30) 범위 11~28 피해 20 18 15 → 영웅 0,3 보호막 0 | 380@0,-1 마비 | 382@1,-1 마비 | 385@-1,0 마비 영웅
+AP MAGUS 16 바위 던지기 마나 8(9) 범위 9~20 피해 19 0 0 → 영웅 0,3 보호막 5 | 381@0,-2 불구 | 400@1,-1 | 400@-1,0 영웅 방어막
+AP MAGUS 17 대지의 손아귀 마나 10(11) 범위 4~11 피해 8 8 9 → 영웅 0,3 보호막 5 | 392@0,-1 속박 | 392@1,-1 속박 | 391@-1,0 속박 영웅 방어막
+AP MAGUS 18 돌 갑옷 마나 14(15) 범위 - 피해 0 0 0 → 영웅 0,3 보호막 23 | 400@0,-1 | 400@1,-1 | 400@-1,0 영웅 방어막
+AP MAGUS 19 지진 마나 29(30) 범위 11~26 피해 18 21 15 → 영웅 0,3 보호막 5 | 382@0,2 불구 | 379@1,2 불구 | 385@-1,3 불구 영웅 방어막
+AP MAGUS 20 칼날 사격 마나 9(10) 범위 4~10 피해 22 0 0 → 영웅 0,3 보호막 0 | 378@0,-1 | 400@1,-1 | 400@-1,0 영웅
+AP MAGUS 21 강철 피부 마나 11(12) 범위 - 피해 0 0 0 → 영웅 0,3 보호막 0 | 400@0,-1 | 400@1,-1 | 400@-1,0 영웅 강철 피부
+AP MAGUS 22 칼날 회전 마나 15(16) 범위 6~13 피해 0 0 0 → 영웅 0,3 보호막 0 | 400@0,2 | 400@1,2 | 400@-1,3 영웅 칼날 회전
+AP MAGUS 22 칼날 회전 마나 14(16) 범위 6~13 피해 11 9 10 → 영웅 0,3 보호막 0 | 389@0,2 | 391@1,2 | 390@-1,3 영웅 칼날 회전
+AP MAGUS 22 칼날 회전 마나 13(16) 범위 6~13 피해 23 20 18 → 영웅 0,3 보호막 0 | 377@0,2 | 380@1,2 | 382@-1,3 영웅 칼날 회전
+AP MAGUS 22 칼날 회전 마나 12(16) 범위 6~13 피해 30 28 26 → 영웅 0,3 보호막 0 | 370@0,2 | 372@1,2 | 374@-1,3 영웅 칼날 회전
+AP MAGUS 23 만검 마나 29(30) 범위 16~36 피해 21 31 26 → 영웅 0,3 보호막 0 | 379@0,-1 출혈 | 369@1,-1 출혈 | 374@-1,0 출혈 영웅
+AP MAGUS 24 바람 칼날 마나 7(8) 범위 5~16 피해 11 0 0 → 영웅 0,3 보호막 0 | 389@0,-1 | 400@1,-1 | 400@-1,0 영웅 신속
+AP MAGUS 25 돌풍 마나 8(9) 범위 3~8 피해 4 5 6 → 영웅 0,3 보호막 0 | 396@0,-4 | 395@1,-4 | 394@-1,-3 영웅 신속
+AP MAGUS 26 바람 걸음 마나 11(12) 범위 - 피해 0 0 0 → 영웅 0,3 보호막 0 | 400@0,-1 | 400@1,-1 | 400@-1,0 영웅 신속 부유
+AP MAGUS 27 태풍 마나 29(30) 범위 11~26 피해 20 20 18 → 영웅 0,3 보호막 0 | 380@0,-1 현기증 | 380@1,-1 현기증 | 382@-1,0 현기증 영웅 신속
+AP MAGUS 두 번 누르기 피해 6 마나 132/136
+AP MAGUS 마나 아머: 마법 20 → 0 남음=false 다시 20 → 20
+AP MAGUS 방어력 평균 1.0125 → 마나 아머 4.9905
+AP MAGUS 최대 마나 1레벨 20/아머 1 5레벨 36/아머 1 10레벨 56/아머 2 20레벨 96/아머 3 30레벨 136/아머 4
+AP MAGUS 텅 빈 마나가 차는 데 110턴
+AP MAGUS 매직 미사일/슬래시 +0:2~8/3~10 +3:5~14/7~17 +6:8~20/10~24 +10:12~28/15~33
+AP MAGUS 특성 2점: 최대 마나 156 미사일 값 3 화염구 값 8 블링크 6타일
+AP MAGUS 갑옷 MageArmor 동작 [DROP, THROW, UNEQUIP, ABILITY, TRANSFER] 해방=true 화염구 값 10→5 충전 65.0
+AP COIN 창 spells 120x129 화면 135x300 넘침={}
+AP COIN 창 spellsinfo 120x102 화면 135x300 넘침={}
+AP COIN 창 tome 120x163 화면 135x300 넘침={}
+AP COIN 창 grimoire 120x101 화면 135x300 넘침={}
+AP COIN 창 학파 고르기 123x99 화면 135x300 넘침={}
+AP COIN 창 뇌전학파 묻는 창 120x158 화면 135x300 넘침={}
+[GAME] ++ 당신은 뇌전학파의 마법을 익혔다! 지식을 모두 전수한 책은 재가 되어 흩어졌다.
+AP MAGUS 고른 뒤 STORM_SCHOOL 책 남음=false 특성 [MANA_FEAST, TERSE_FORMULA, MANA_RECLAIM, THICK_FILM][WIDE_VESSEL, BLINK_KNACK, DEEP_GASH, STILL_MIND, TWIN_MISSILE][MANA_OVERLOAD, MANA_SHUNT, SCHOOL_MASTERY, DEFT_CASTING, SCHOOL_ESSENCE][OUTPOURING, THIN_WALLS, ENDLESS_TIDE, HEROIC_ENERGY]
+AP COIN 창 spells2 120x129 화면 135x300 넘침={}
+AP COIN 창 desc 120x53 화면 135x300 넘침={}
+AP COIN 창 hero 120x120 화면 135x300 넘침={}
+AP COIN 창 talents 120x120 화면 135x300 넘침={}
+AP COIN 창 마도사 소개 120x215 화면 135x300 넘침={}
+AP COIN 창 about_tal 120x215 화면 135x300 넘침={}
+AP COIN 창 about_sub 120x215 화면 135x300 넘침={}
+AP COIN 창 about_abil 120x215 화면 135x300 넘침={}
+AP COIN 창 화염학파 120x126 화면 135x300 넘침={}
+AP COIN 창 냉기학파 120x133 화면 135x300 넘침={}
+AP COIN 창 뇌전학파 120x140 화면 135x300 넘침={}
+AP COIN 창 대지학파 120x133 화면 135x300 넘침={}
+AP COIN 창 강철학파 120x159 화면 135x300 넘침={}
+AP COIN 창 바람학파 120x126 화면 135x300 넘침={}
+AP COIN 창 subinfo 120x126 화면 135x300 넘침={}
+AP COIN 창 bag 129x158 화면 135x300 넘침={}
+AP MAGUS 저장 전 마나 47/80 STORM_SCHOOL 빠른 CHAIN
+[GAME] @@ 던전의 3층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+AP MAGUS 저장 뒤 마나 47/80 STORM_SCHOOL 빠른 CHAIN 무기=com.shatteredpixel.shatteredpixeldungeon.items.ArcaneTome@2b76ff4e 어나더=true 특성 [MANA_FEAST, TERSE_FORMULA, MANA_RECLAIM, THICK_FILM][WIDE_VESSEL, BLINK_KNACK, DEEP_GASH, STILL_MIND, TWIN_MISSILE][MANA_OVERLOAD, MANA_SHUNT, SCHOOL_MASTERY, DEFT_CASTING, SCHOOL_ESSENCE][OUTPOURING, THIN_WALLS, ENDLESS_TIDE, HEROIC_ENERGY]
+AP COIN 창 en_spells 120x129 화면 135x300 넘침={}
+AP COIN 창 en_schools 123x99 화면 135x300 넘침={}
+AP COIN 창 land_spells 120x129 화면 400x180 넘침={}
+AP COIN 창 land_schools 124x99 화면 400x180 넘침={}
+AP COIN 창 land_sub 120x125 화면 400x180 넘침={}
+AP COIN 창 land_about 120x125 화면 400x180 넘침={}
+AP INFO 스크롤 없음
+AP DONE
