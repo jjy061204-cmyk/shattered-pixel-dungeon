@@ -280,7 +280,7 @@ public class Armor extends EquipableItem {
 
 					GameScene.show(new WndOptions(new ItemSprite(seal.image()),
 							Messages.titleCase(seal.trueName()),
-							Messages.get(Armor.class, "seal_transfer"),
+							seal instanceof com.shatteredpixel.shatteredpixeldungeon.items.CompleteSeal ? Messages.get(com.shatteredpixel.shatteredpixeldungeon.items.CompleteSeal.class, "transfer") : Messages.get(Armor.class, "seal_transfer"),
 							Messages.get(Armor.class, "seal_transfer_yes"),
 							Messages.get(Armor.class, "seal_transfer_no")){
 						@Override
@@ -671,7 +671,7 @@ public class Armor extends EquipableItem {
 		}
 
 		if (seal != null) {
-			info += "\n\n" + Messages.get(Armor.class, "seal_attached", seal.maxShield(tier, level()));
+			info += "\n\n" + (seal instanceof com.shatteredpixel.shatteredpixeldungeon.items.CompleteSeal ? Messages.get(com.shatteredpixel.shatteredpixeldungeon.items.CompleteSeal.class, "attached", seal.maxShield(tier, level())) : Messages.get(Armor.class, "seal_attached", seal.maxShield(tier, level())));
 		}
 		
 		return info;

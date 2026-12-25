@@ -152,8 +152,8 @@ public class AnotherMode {
 	}
 
 	//기사단장·마도사: 원래 직업의 갑옷 능력을 함께 쓰는 자리에서만 이름을 바꿔 보여 줌
-	private static final String[] ARMOR_KEYS = { "actors.hero.abilities.warrior.", "actors.hero.abilities.mage.", "actors.hero.talent.", "items.armor.warriorarmor.", "items.armor.magearmor." };
-	private static final String[][] KNIGHT_WORDS = { {"전사는", "기사단장은"}, {"전사가", "기사단장이"}, {"전사를", "기사단장을"}, {"전사와", "기사단장과"}, {"전사로", "기사단장으로"}, {"전사", "기사단장"}, {"Warrior", "Knight Commander"} };
+	private static final String[] ARMOR_KEYS = { "actors.hero.abilities.warrior.", "actors.hero.abilities.mage.", "actors.hero.talent.", "items.armor.warriorarmor.", "items.armor.magearmor.", "items.quest.escapecrystal.leaving_seal" };
+	private static final String[][] KNIGHT_WORDS = { {"전사는", "기사단장은"}, {"전사가", "기사단장이"}, {"전사를", "기사단장을"}, {"전사와", "기사단장과"}, {"전사로", "기사단장으로"}, {"전사", "기사단장"}, {"부러진 인장", "완전한 인장"}, {"Warrior", "Knight Commander"}, {"broken seal", "complete seal"} };
 	private static final String[][] MAGUS_WORDS = { {"마법사", "마도사"}, {"Mage", "Magus"} };
 
 	private static boolean view( HeroClass cls ){
