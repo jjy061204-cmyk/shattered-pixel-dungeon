@@ -312,8 +312,8 @@ public class Assets {
 	public static class Splashes {
 		public static final String WARRIOR  = "splashes/warrior.jpg";
 		public static final String MAGE     = "splashes/mage.jpg";
-		//모드: 기사단장 (tools/art-src/another/knight_splash.py) · 마도사는 GPT 그림을 받기 전의 임시 그림 (temp_splash.py)
-		public static final String WARRIOR_KNIGHT = "splashes/knight_commander.png";
+		//모드: 기사단장·마도사 — 사용자가 뽑은 그림을 원작 느낌으로 손봄 (tools/art-src/another/splash_paint/paint.py)
+		public static final String WARRIOR_KNIGHT = "splashes/knight_commander.jpg";
 		public static final String MAGE_MAGUS     = "splashes/magus.jpg";
 		public static final String ROGUE    = "splashes/rogue.jpg";
 		public static final String HUNTRESS = "splashes/huntress.jpg";
