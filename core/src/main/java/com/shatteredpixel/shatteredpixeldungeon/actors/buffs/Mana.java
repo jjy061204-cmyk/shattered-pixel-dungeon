@@ -163,6 +163,11 @@ public class Mana extends Buff implements ActionIndicator.Action {
 		else ActionIndicator.clearAction( this );
 	}
 
+	//테스터의 전직 변경: 다른 학파의 마법이 버튼에 남지 않게
+	public void dropOther(){
+		if (quick != null && !quick.owned( (Hero) target )) setQuick( MageSpell.MISSILE );
+	}
+
 	public void setQuick( MageSpell s ){
 		if (quick == s){
 			quick = null;

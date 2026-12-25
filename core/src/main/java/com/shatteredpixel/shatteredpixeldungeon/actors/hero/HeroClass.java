@@ -412,8 +412,11 @@ public enum HeroClass {
 	}
 
 	//실험 모드: 직업의 시작 아이템에 더해, 예전 테스터가 쓰던 개발용 아이템을 받음
+	public static final int TESTER_STR = 20;
+
 	private static void giveExperimentKit( Hero hero ) {
-		//넉넉한 돈과 감정 주문서
+		//넉넉한 힘과 돈, 감정 주문서
+		hero.STR = Math.max( hero.STR, TESTER_STR );
 		Dungeon.gold += 10000;
 		new ScrollOfIdentify().quantity(20).identify().collect();
 

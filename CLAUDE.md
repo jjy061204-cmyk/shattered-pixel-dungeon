@@ -35,6 +35,7 @@ Shattered Pixel Dungeon(녹픽던) 포크로 만드는 모드. 사용자와는 �
 - 새 몹·보스를 넣으면 `NATIVE`(원래 층)나 `bossRow`에 더하고, 보스가 `ch.damage(...)`로 직접 주는 피해는 `InvertedDungeon.bossDmg(...)`로 감쌀 것.
 
 - 후반(진행도 16~25) 몬스터 특수 능력은 `actors/buffs/InvertedGift`(종마다 하나, 26~29층 RiftEmpowered와 겹치지 않게), 예고 공격은 `actors/buffs/InvertedStrike.aim(...)`(피할 칸을 하나 남김), 광산 보스 기술 간격은 `InvertedDungeon.pace(...)`.
+- **테스터 도구(실험 모드)**: 보스를 더하면 `DevSummoner.BOSSES`와 `bossDepth()` 둘 다 고칠 것. 전직을 더하면 전직하며 주는 버프·아이템은 `TengusMask.grant`에, 떠날 때 거둘 것은 `actors/hero/DevSubclass.leave`에 넣을 것(리모컨 '전직 변경'이 둘을 씀).
 - **실제 게임으로 확인하기**: `tools/autoplay/README.md` — GitHub Actions 가상 화면에서 봇이 보스와 싸우고 기록·화면을 남김.
 
 ## 그림 만드는 도구

@@ -257,7 +257,8 @@ public class Archmage extends Tengu {
 
 	@Override
 	protected void dropReward(){
-		if (Dungeon.hero.subClass == HeroSubClass.NONE) Dungeon.level.drop( new SchoolGrimoire(), pos ).sprite.drop();
+		if (!com.shatteredpixel.shatteredpixeldungeon.AnotherMode.isMagus( Dungeon.hero )) super.dropReward();   //테스터가 다른 영웅으로 불러낸 경우
+		else if (Dungeon.hero.subClass == HeroSubClass.NONE) Dungeon.level.drop( new SchoolGrimoire(), pos ).sprite.drop();
 	}
 
 	private static final String BACKLASH = "backlash", BIG = "to_big", RING = "ring_step";

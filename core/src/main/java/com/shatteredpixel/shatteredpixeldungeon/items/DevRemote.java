@@ -38,6 +38,7 @@ public class DevRemote extends Item {
 	public static final String AC_TRAVEL = "TRAVEL";
 	public static final String AC_SUMMONER = "SUMMONER";   //예전 저장: 소환 기기가 없으면 받기
 	public static final String AC_LEVEL = "LEVEL";
+	public static final String AC_SUBCLASS = "SUBCLASS";   //전직 변경
 	public static final String AC_ANOTHER = "ANOTHER";   //어나더 캐릭터 해금 (클리어한 것으로 침)
 
 	{
@@ -52,6 +53,7 @@ public class DevRemote extends Item {
 		ArrayList<String> actions = super.actions( hero );
 		actions.add( AC_TRAVEL );
 		actions.add( AC_LEVEL );
+		if (Dungeon.experiment) actions.add( AC_SUBCLASS );
 		if (com.shatteredpixel.shatteredpixeldungeon.AnotherMode.supported( hero.heroClass )
 				&& !com.shatteredpixel.shatteredpixeldungeon.AnotherMode.unlocked( hero.heroClass )) actions.add( AC_ANOTHER );
 		if (hero.belongings.getItem( DevSummoner.class ) == null) actions.add( AC_SUMMONER );
@@ -72,6 +74,10 @@ public class DevRemote extends Item {
 			}
 		} else if (action.equals( AC_LEVEL )){
 			chooseLevel();
+		} else if (action.equals( AC_SUBCLASS ) && Dungeon.experiment){
+			//금고 안에서는 소지품을 맡겨 둔 상태라 전직 아이템이 꼬임
+			if (vaultHere()) GLog.w( txt( "sub_vault" ) );
+			else GameScene.show( new com.shatteredpixel.shatteredpixeldungeon.windows.WndDevSubclass( this, hero ) );
 		} else if (action.equals( AC_ANOTHER )){
 			com.shatteredpixel.shatteredpixeldungeon.AnotherMode.unlock( hero.heroClass );
 			GLog.p( com.shatteredpixel.shatteredpixeldungeon.AnotherMode.unlockedText( hero.heroClass ) );
@@ -97,11 +103,13 @@ public class DevRemote extends Item {
 
 	//금고 안에서 나가 버리면 맡겨 둔 소지품이 꼬이므로 층 이동은 막음
 	public static boolean inVault(){
-		if (Dungeon.branch == 1 && com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.eq() >= 16 && com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.eq() <= 19){
-			GLog.w( txt( "vault_locked" ) );
-			return true;
-		}
-		return false;
+		if (!vaultHere()) return false;
+		GLog.w( txt( "vault_locked" ) );
+		return true;
+	}
+
+	private static boolean vaultHere(){
+		return Dungeon.branch == 1 && com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.eq() >= 16 && com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.eq() <= 19;
 	}
 
 	public static String txt( String key, Object... args ){

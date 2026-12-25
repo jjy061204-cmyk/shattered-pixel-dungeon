@@ -778,10 +778,16 @@ public class PrisonBossLevel extends Level {
 		super.occupyCell(ch);
 	}
 	
+	//모드: 테스터 소환 기기에서 고른 10층 보스 (층을 한 번 만들면 비움)
+	public static Class<?> devBoss = null;
+
 	@Override
 	protected void createMobs() {
 		//모드: 마도사의 10층 보스는 갇힌 대마법사
-		tengu = com.shatteredpixel.shatteredpixeldungeon.AnotherMode.isMagus( Dungeon.hero ) ? new com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Archmage() : new Tengu(); //We want to keep track of tengu independently of other mobs, he's not always in the level.
+		boolean archmage = devBoss != null ? devBoss == com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Archmage.class
+				: com.shatteredpixel.shatteredpixeldungeon.AnotherMode.isMagus( Dungeon.hero );
+		devBoss = null;
+		tengu = archmage ? new com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Archmage() : new Tengu(); //We want to keep track of tengu independently of other mobs, he's not always in the level.
 	}
 	
 	public Actor addRespawner() {

@@ -46,7 +46,7 @@ public class WndDevSummon extends Window {
 	public WndDevSummon( DevSummoner summoner ){
 		super();
 
-		WIDTH = PixelScene.landscape() ? 200 : 135;
+		WIDTH = (int) Math.min( PixelScene.landscape() ? 200 : 135, PixelScene.uiCamera.width - chrome.marginHor() );
 		HEIGHT = Math.max( 140, Math.min( 230, (int)(PixelScene.uiCamera.height * 0.85f) ) );
 
 		IconTitle title = new IconTitle( new ItemSprite( summoner ), Messages.titleCase( summoner.name() ) );
@@ -131,13 +131,20 @@ public class WndDevSummon extends Window {
 				final int idx = i;
 				Mob m = (Mob) Reflection.newInstance( DevSummoner.BOSSES[i] );
 				if (m == null) continue;
-				list.addItem( new Row( icon( m ), DevSummoner.bossLabel( i ) ){
+				final boolean absent = DevSummoner.bossAbsent( DevSummoner.BOSSES[i] );
+				Row row = new Row( icon( m ), DevSummoner.bossLabel( i ) ){
 					@Override
 					protected void onPick() {
+						if (absent) return;
 						hide();
 						DevSummoner.boss( idx );
 					}
-				} );
+				};
+				if (absent){
+					row.hardlight( 0x888888 );
+					row.hardlightIcon( 0x888888 );
+				}
+				list.addItem( row );
 			}
 		}
 		list.scrollTo( 0, 0 );
