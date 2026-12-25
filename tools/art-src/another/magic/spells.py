@@ -12,10 +12,7 @@ def frames(name, row=0):
     for i in range(d['n']):
         c = C(d['w'], d['h'], d['ss']); c.rot(deg, m, *((d['ox'], d['oy']) if d['dirs'] > 1 else (None, None))); r = d['f'](c, (i + .5) / d['n'], i); a = r if isinstance(r, np.ndarray) else c.out(d['lad'], d['k']); o.append(a)
     return o
-def like(c): e = C(c.w, c.h, c.ss); e.deg, e.mir, e.o = c.deg, c.mir, c.o; return e
-SOLID = ('rock', 'hilt', 'iron', 'frost')
-def two(c, lad1, k1, draw2, lad2, k2=1.): e = like(c); draw2(e); return over(c.out(lad1, k1), e.out(lad2, k2, lad2 in SOLID))
-S9 = ('arcane', 'fire', 'ice', 'storm', 'earth', 'steel', 'wind', 'star', 'time')
+S9 = ('arcane', 'fire', 'ice', 'storm', 'earth', 'steel', 'wind', 'star', 'eclipse')
 for s_ in S9:
     fx('circle_' + s_, 104, 104, 18, .034, s_, k=.85, light=.8)(lambda c, t, i, s=s_: circle(c, s, 46, t))
     def hand(c, t, i, s=s_): c.at(0, 0, 0, .36, 1.); standing(c, s, 26, t); c.at(); burst(c, clamp(t * 1.2 - .2), 6, 5, 27, 5, 1.2, .9 if t > .2 else 0, 5)
@@ -103,27 +100,11 @@ def _(c, t, i):
 def _(c, t, i):
     c.glow(6, 0, 15, .34, 1.1); c.poly([(28, 0), (12, 4.6), (-12, 3), (-17, 0), (-12, -3), (12, -4.6)], .56); c.poly([(28, 0), (12, -4.6), (-12, -3), (-17, 0)], .8); c.line([(26, 0), (-14, 0)], .8, 1); c.poly([(5, 4), (-3, 9.5), (-3, 3)], .68); c.poly([(5, -4), (-3, -9.5), (-3, -3)], .9)
     for j in range(5): x = -16 - 4 * j - i; c.spark(x, 4.5 * math.sin(j * 2.2 + i * 1.5), 2.6 - .3 * j, .9 - .1 * j)
-def crystal(c, x, y, a, L, w, b):
-    """면이 나뉜 얼음 결정"""
-    if L < 1: return
-    p, q = math.cos(a), math.sin(a); T = lambda u, v: (x + u * p - v * q, y + u * q + v * p); c.poly([T(L, 0), T(L * .68, w), T(0, w * .7), T(0, 0)], b * .40); c.poly([T(L, 0), T(L * .68, -w), T(0, -w * .7), T(0, 0)], b * .70); c.line([T(0, 0), T(L, 0)], .6, b); c.line([T(L * .68, w), T(L, 0), T(L * .68, -w)], .6, b * .95)
 @fx('i_hit', 80, 80, 12, .036, 'ice')
 def _(c, t, i):
     f = 1 - clamp((t - .35) / .65); g = ease(t / .25)
     for j in range(7): a = j * TAU / 7 + .3; crystal(c, *pol(3 + 15 * max(0, t - .3), a), a, (23 if j % 2 else 16) * g * f ** .3, 4.2 * f ** .4, f ** .5)
     c.ring(12 + 22 * ease(t), .9, .7 * (1 - t)); burst(c, t, 11, 9, 36, 3, 1.1, 1, 14, kind='spark'); (t < .3) and c.spark(0, 0, 18 * (1 - t / .3), 1)
-@fx('i_nova', 184, 184, 15, .036, 'ice', ss=3)
-def _(c, t, i):
-    f = 1 - clamp((t - .45) / .55); g = ease(t / .5, 1.7); R = 84                         # 발밑에서 퍼지는 큰 눈꽃과 가장자리의 얼음 가시
-    pass
-    for j in range(12):
-        a = j * TAU / 12 - math.pi / 2; L = R * (.96 if j % 2 == 0 else .66) * g; c.line([pol(9, a), pol(L, a)], 1.3 if j % 2 == 0 else .9, .9 * f ** .6)
-        for q in (.36, .58, .8):
-            if L > R * q:
-                for d in (-1, 1): l = R * (.2 - .1 * abs(q - .55)) * clamp((L / R - q) * 6); x, y = pol(R * q, a); (j % 2 == 0) and c.line([(x, y), (x + l * math.cos(a + d), y + l * math.sin(a + d))], .9, .78 * f ** .6)
-    c.ring(R * g, 1.5, .85 * f ** .6); c.ring(R * g * .93, .6, .5 * f)
-    for j in range(16): a = (j + .5 * RA(j)) * TAU / 16; z = clamp(g * 3 - 2) * f ** .5; crystal(c, *pol(R * .86, a), a, 13 * z * (.6 + .5 * RA(j, 1)), 2.8, .95 * f ** .4)
-    burst(c, t, 18, 20, 90, 3.4, 1, 1, 41, kind='spark')
 @fx('i_freeze', 80, 104, 18, .04, 'ice', oy=66)
 def _(c, t, i):
     c.at(0, 14); g = ease(t / .3, 1.6); f = 1 - clamp((t - .74) / .26); m = 8 * clamp((t - .74) / .26)                       # 발밑에서 자란 결정이 적을 가둠
@@ -158,11 +139,13 @@ def _(c, t, i):
 @fx('s_aura', 64, 72, 8, .09, 'storm')
 def _(c, t, i):
     for j in range(2): a = RA(i, 40 + j) * TAU; P = [(21 * math.cos(a + u * .16) + 3 * (RA(u, i + j * 9) - .5), 27 * math.sin(a + u * .16) + 3 * (RA(u, i + 5 + j * 9) - .5)) for u in range(7)]; (j == 0 or i % 3 == 0) and (c.line(P, 1.7, .36), c.line(P, .7, .9))
+@fx('s_orb', 88, 88, 10, .055, 'storm', .85)
+def _(c, t, i):                                                       # 전격 구체: 이글거리는 핵과 둘레를 훑는 번개 줄기
+    u, w = c.grid(); r = np.hypot(u, w); a = np.arctan2(w, u) / TAU; k = math.cos(t * TAU); n = nz(a * 3 + t, r / 50 - t) * .5 + nz(a * 5 - t, r / 34 + .3) * .5; c.glow(0, 0, 40, .5, 1.1); c.field(np.where(r < 19, .18 + .62 * sm(.34, .72, n) + .34 * (r / 19) ** 6, 0)); c.disc(0, 0, 8.4 + .8 * k, .9); c.disc(0, 0, 5.6, 1.1)
+    for j in range(4):                                                # 구체 겉을 타고 도는 줄기
+        b = RA(j, i) * TAU; P = [(lambda R, v: pol(R, v))(19.5 + 2.6 * (RA(q, i * 7 + j) - .5), b + q * .22) for q in range(7)]; c.line(P, 1.8, .5); c.line(P, .8, 1)
+    for j in range(3): b = RA(j, i + 30) * TAU; P = bolt(pol(17, b), pol(32 + 9 * RA(j, i + 40), b + (RA(j, i + 50) - .5)), i * 11 + j, .24, 3); c.line(P, 1.5, .5); c.line(P, .5, 1.1)
 # ── 대지
-def stone(c, x, y, r, rot, b=1., n=8, seed=0):
-    V = [(r * (.82 + .3 * RA(j, seed)) * math.cos(rot + j * TAU / n), r * (.82 + .3 * RA(j, seed)) * math.sin(rot + j * TAU / n)) for j in range(n)]; c.poly([(x + u, y + v) for u, v in V], .3 * b)
-    for j in range(n):                                                                    # 모서리마다 면을 나눠 왼쪽 위에서 빛을 받음
-        p, q = V[j], V[(j + 1) % n]; m = (p[0] + q[0] - p[1] * 0, p[1] + q[1]); l = -(m[0] + m[1]) / (math.hypot(*m) or 1) * .7; c.poly([(x + p[0], y + p[1]), (x + q[0], y + q[1]), (x + q[0] * .45, y + q[1] * .45), (x + p[0] * .45, y + p[1] * .45)], b * (.44 + .34 * l))
 @fx('e_bolt', 60, 60, 8, .045, 'earth', .4, k=1.7, dirs=17)
 def _(c, t, i):
     for j in range(4): c.trail([(4 - 26 * u, (j - 1.5) * 5 + 2.5 * math.sin(u * 5 + i + j)) for u in np.linspace(0, 1, 8)], 2.2, .4, .5, .12)
@@ -235,97 +218,7 @@ def _(c, t, i):
 def _(c, t, i): c.at(0, 0); c.trail([(0, 8 - 50 * u) for u in np.linspace(0, 1, 8)], 5, .6, .4, .1); sword(c, 38, 3.8, 1., 0, 4, math.pi / 2); (i == 1) and c.spark(-1, 26, 5, 1); return two(c, 'iron', 1., lambda e: hilt(e, 3.4, 1, 0, 3, math.pi / 2), 'hilt')
 @fx('t_land', 56, 40, 9, .036, 'steel', oy=26)
 def _(c, t, i): f = 1 - t; c.at(0, 6, 0, 1, .4); c.ring(6 + 19 * ease(t), 1.2 * f + .3, .85 * f ** .6); c.at(0, 6); burst(c, t, 8, 3, 25, 4, .8, 1, i // 9 + 3); (t < .35) and c.spark(0, 0, 13 * (1 - t / .35), 1)
-# ── 폭풍
-@fx('w_bolt', 104, 104, 6, .04, 'wind', dirs=17)
-def _(c, t, i):
-    for R, wd, x, b in ((40, 10, -20, 1.), (33, 3, -31, .56)): c.moon(R, wd, -1.02, 1.02, b, cx=x, tail=.8, skew=.5)
-    for j in range(3): y = (j - 1) * 17 + 3 * math.sin(i + j); c.trail([(-6 - abs(j - 1) * 5 - 26 * u, y) for u in np.linspace(0, 1, 6)], 1.3, .3, .6, .1)
-@fx('w_hit', 80, 80, 10, .034, 'wind')
-def _(c, t, i):
-    f = 1 - t
-    for j in range(4): a = j * TAU / 4 + t * 3; c.trail([pol((8 + 24 * ease(t)) * (1 - .55 * u), a - u * 2.) for u in np.linspace(0, 1, 14)], 3. * f + .4, .4, f ** .4, .25)
-    c.moon(26, 6 * f, -1.1 + t, .7 + t, f ** .4, cx=-14, tail=.6); burst(c, t, 8, 8, 36, 4, .9, .95, 6)
-def gust(c, t, i, z):
-    c.at(0, 0, 0, z); f = 1 - clamp((t - .5) / .5)
-    for w in range(3):
-        q = clamp(t * 1.45 - w * .2)
-        if 0 < q < 1: R = 10 + 104 * ease(q, 1.5); s_ = .72 * (1 if w % 2 else .86); c.moon(R, (5 + 7 * q) * (1 - q) ** .5 + .5, -s_, s_, (.95 - .13 * w) * (1 - q) ** .35, tail=.75, skew=.5)
-    for j in range(5): a = (j - 2) * .3; q = clamp(t * 1.3 - .25 * RA(j, 2)); L = 104 * ease(q, 1.4); c.trail([pol(max(4, L - 34 * u), a + .03 * math.sin(u * 4 + i + j)) for u in np.linspace(0, 1, 8)], 1.7, .3, .85 * f ** .5 * (q < 1), .1)
-fx('w_gust', 204, 204, 13, .036, 'wind', ox=82, oy=82, ss=2, dirs=17)(lambda c, t, i: gust(c, t, i, 1.))
-fx('w_gusts', 132, 132, 13, .036, 'wind', ox=54, oy=54, dirs=17)(lambda c, t, i: gust(c, t, i, .6))
-@fx('w_walk', 88, 96, 18, .036, 'wind', oy=66)
-def _(c, t, i):
-    f = 1 - clamp((t - .6) / .4); g = ease(t / .4)                                          # 발밑에서 몸을 감고 오르는 바람 두 가닥
-    for j in range(2):
-        for w, b in ((2.6, .55), (1.1, 1.)): c.trail([((27 - 9 * u) * math.cos(u * 8 - t * 9 + j * math.pi), 24 - 58 * u * g + (27 - 9 * u) * .32 * math.sin(u * 8 - t * 9 + j * math.pi)) for u in np.linspace(0, 1, 34)], w, w * .3, b * f, b * .35 * f)
-    c.at(0, 26, 0, 1, .38); c.ring(33 * g, 1.1, .8 * f, -t * 5, -t * 5 + 4.8); c.at(0, 8); motes(c, t, 9, 28, 38, .9 * f, 31); [c.trail([(x + 6 * math.sin(u * 3), y - 9 * u) for u in np.linspace(0, 1, 6)], 1.4, .3, .8 * f, .2) for x, y in ((-24 + 20 * t, 10 - 40 * t), (22 - 14 * t, 2 - 44 * t))]
-@fx('w_typhoon', 240, 240, 20, .038, 'wind', ss=2)
-def _(c, t, i):
-    g = ease(t / .3); f = 1 - clamp((t - .62) / .38); sp = t * 11                             # 안으로 빨려드는 큰 소용돌이와 눈
-    pass
-    for j in range(5):
-        for w, b in ((7, .4), (3.2, .68), (1.2, 1.)): c.trail([pol(110 * g * (1 - u) ** 1.15 + 9, j * TAU / 5 - sp + u * 4.4) for u in np.linspace(0, .96, 34)], w * .3, w, b * .4 * f, b * f)
-    c.ring(9, 1.2, f); c.ring(110 * g, 1., .55 * f, -sp, -sp + 5.5)
-    for j in range(24): q = (t * 1.6 + RA(j, 3)) % 1; x, y = pol(108 * (1 - q) + 8, RA(j, 4) * TAU - sp * .8 + q * 5); c.spark(x, y, 4. * (1 - q) + 1, .95 * f ** .5) if j % 3 == 0 else c.disc(x, y, 1.3, .85 * f)
-# ── 성좌
-@fx('c_star', 44, 112, 5, .045, 'star', oy=92)
-def _(c, t, i):
-    c.at(0, 36); [c.trail([((j - 1) * 3 * (1 - u) + 2 * math.sin(u * 7 + i + j), -84 * u * (1 if j == 1 else .7)) for u in np.linspace(0, 1, 12)], 5 if j == 1 else 2.6, .4, .8, .1) for j in range(3)]
-    c.glow(0, 0, 17, .5, 1.); c.star(0, 0, 10.5, .8, i * .5); c.star(0, 0, 6, 1, i * .5); [c.spark(7 * math.sin(i * 2 + j * 2.5), -20 - 16 * j, 3, .95) for j in range(3)]
-@fx('c_hit', 104, 104, 14, .036, 'star')
-def _(c, t, i):
-    f = 1 - clamp((t - .4) / .6); g = ease(t / .35); V = [pol(36 * g * (.7 + .3 * RA(j, 2)), j * TAU / 7 + .5 * RA(j, 1)) for j in range(7)]; c.glow(0, 0, 40 * g, .42 * f, 1.)      # 별이 터지며 별자리가 이어짐
-    [c.line([V[j], V[(j + 3) % 7]], .7, .56 * f) for j in range(7)]; [c.spark(x, y, (6 if j % 2 else 4.4) * f ** .5, f ** .3, t * 2) for j, (x, y) in enumerate(V)]
-    c.spark(0, 0, 26 * (1 - t) ** .6, 1, 0, .13); c.spark(0, 0, 14 * (1 - t), .9, math.pi / 4); c.ring(14 + 32 * ease(t), .9, .7 * (1 - t))
-@fx('c_flow', 48, 48, 10, .036, 'star')
-def _(c, t, i):                                                       # 은하수 한 굽이: 길을 따라 차례로 피어나는 별안개와 별
-    f = 1 - t; z = math.sin(math.pi * clamp(t * 1.15 + .12)) ** .7; c.glow(0, 0, 17 * z, .9, .6)
-    for j in range(3): a = j * TAU / 3 + t * 2.6; c.trail([pol(13 * z * (1 - .75 * u), a - u * 2.2) for u in np.linspace(0, 1, 9)], 2.6 * f + .8, .6, .72 * z, .3 * z)
-    c.spark(0, 0, 11 * z, z, 0, .2); [c.spark(*pol(9 + 11 * t, j * TAU / 4 + .6), 5 * f ** .5 * (1 if (i + j) % 3 else .4), f ** .3) for j in range(4)]
-@fx('c_guide', 96, 104, 18, .036, 'star')
-def _(c, t, i):
-    f = 1 - clamp((t - .7) / .3); g = ease(t / .5); V = [(-26, 20), (-31, -8), (-13, -30), (12, -34), (30, -12), (26, 18), (2, 36)]; c.glow(0, 0, 42, .24 * f * g, .7)
-    drawn(c, V, .8, .7 * f, g); [((j / 7) <= g) and c.spark(x, y, (7 if (j + i // 2) % 3 else 4.6) * f ** .4, f ** .3, t) for j, (x, y) in enumerate(V)]; motes(c, t, 10, 34, 26, .9 * f, 37)
-@fx('c_orb', 20, 20, 6, .08, 'star')
-def _(c, t, i): c.glow(0, 0, 9.5, .42, 1.); c.star(0, 0, 6.4, .8, t * 1.25); c.star(0, 0, 3.4, 1, t * 1.25)
-@fx('c_shot', 52, 52, 4, .045, 'star', dirs=17)
-def _(c, t, i): [c.trail([(12 - 32 * u, (j - 1) * 2.6 * (1 - u) + 2 * math.sin(u * 7 + i * 1.6 + j)) for u in np.linspace(0, 1, 9)], 3.4 if j == 1 else 1.8, .3, .75, .1) for j in range(3)]; c.glow(12, 0, 10, .45, 1.); c.star(12, 0, 7, .85, i * .6); c.star(12, 0, 3.6, 1, i * .6)
-@fx('c_nova', 232, 232, 20, .038, 'star', ss=2)
-def _(c, t, i):
-    if t < .3:                                                                             # 별빛이 한 점으로 모였다가
-        q = t / .3; [c.trail([pol(104 * (1 - q) ** 1.4 * (.6 + .4 * RA(j, 1)) + 5 + 26 * u * (1 - q), j * TAU / 20 + q * 2 - u * .3) for u in np.linspace(0, 1, 6)], 2.2, .3, .95, .1) for j in range(20)]; c.spark(0, 0, 9 + 20 * q, 1, q * 2)
-    else:                                                                                  # 여덟 갈래로 터짐
-        q = (t - .3) / .7; f = 1 - q; g = ease(q / .5, 2.4); [c.spark(0, 0, (110 if j == 0 else 74) * g * f ** .4, .98 * f ** .3, j * math.pi / 4, .085 * f ** .5 + .02) for j in (0, 1)]
-        c.ring(98 * ease(q, 2.4), 2.6 * f + .4, .9 * f ** .6); c.ring(74 * ease(q, 2.4), .9, .6 * f); (q < .3) and c.disc(0, 0, 17 * (1 - q / .3) ** .6, 1); V = [pol(78 * g * (.7 + .4 * RA(j, 12)), j * TAU / 11 + .4 * RA(j, 13)) for j in range(11)]
-        [c.line([V[j], V[(j + 1) % 11]], .8, .5 * f) for j in range(11)]; [c.spark(x, y, 8 * f ** .5, f ** .3, q) for x, y in V]; burst(c, q, 20, 30, 110, 4.4, 1, 1, 3, kind='spark')
-# ── 시간
-@fx('h_bolt', 72, 72, 6, .045, 'time', dirs=17)
-def _(c, t, i):
-    c.glow(12, 0, 15, .36, 1.); c.poly([(32, 0), (18, 6), (21, 0), (18, -6)], 1.); c.line([(20, 0), (-14, 0)], 1.5, .92); c.ring(4.4, 1.1, .9, cx=4); c.disc(4, 0, 1.4, 1)              # 시곗바늘 화살과 뒤로 남는 눈금
-    for j in range(4): x = -12 - 6 * j + (i % 3) * 2; c.line([(x, -5 + j), (x, 5 - j)], .9, .8 - .17 * j)
-    [c.disc(-8 - 5 * j, 5 * math.sin(i * 1.4 + j * 2), .9, .7) for j in range(5)]
-@fx('h_hit', 88, 88, 14, .04, 'time')
-def _(c, t, i):
-    f = 1 - clamp((t - .45) / .55); R = 30 * ease(t / .25); c.glow(0, 0, R + 4, .28 * f, .6); c.ring(R, 1.1, .92 * f); c.ring(R - 3, .5, .5 * f); [c.line([pol(R - (8 if j % 3 == 0 else 5), j * TAU / 12), pol(R - 3.5, j * TAU / 12)], 1.4 if j % 3 == 0 else .7, .9 * f) for j in range(12)]
-    a = -math.pi / 2 + 7 * ease(t / .55, 2.6); c.poly([pol(R * .78, a), pol(1.4, a + 1.57), pol(5, a + math.pi), pol(1.4, a - 1.57)], f ** .5); b = -math.pi / 2 + 1.7 * ease(t / .55, 2.6); c.poly([pol(R * .5, b), pol(1.9, b + 1.57), pol(3, b + math.pi), pol(1.9, b - 1.57)], .9 * f ** .5); c.disc(0, 0, 2, f); burst(c, t, 12, 26, 42, 2.6, .9, .95, 8, kind='disc')
-@fx('h_rift', 104, 104, 16, .09, 'time', .8)
-def _(c, t, i):
-    R = 46; c.glow(0, 0, R, .17, .5); c.ring(R, 1., .74); c.ring(R - 8, .7, .5)                                    # 자리에 남는 시계판 (되풀이)
-    for j in range(12): a = j * TAU / 12; glyph(c, j * 3 + 1, *pol(R - 4.2, a), 1.9, a + 1.57, .72, .7); c.line([pol(R - (15 if j % 3 == 0 else 11), a), pol(R - 9, a)], 1.3 if j % 3 == 0 else .7, .62)
-    a = -math.pi / 2 - t * TAU; c.poly([pol(33, a), pol(1.5, a + 1.57), pol(7, a + math.pi), pol(1.5, a - 1.57)], .84); b = -math.pi / 2 - TAU / 12 * t * 0 + 2.1; c.poly([pol(20, b), pol(2, b + 1.57), pol(4, b + math.pi), pol(2, b - 1.57)], .74); c.disc(0, 0, 2.2, .95); motes(c, t, 6, 38, 14, .8, 51, .8)
-@fx('h_rewind', 104, 112, 20, .036, 'time')
-def _(c, t, i):
-    f = 1 - clamp((t - .72) / .28); g = ease(t / .3); c.at(0, 0, 0, 1, 1.12); c.ring(38 * g, 1.1, .85 * f); c.ring(33 * g, .6, .5 * f); [c.line([pol(38 * g - 8, j * TAU / 12), pol(38 * g - 2, j * TAU / 12)], .9, .75 * f) for j in range(12)]      # 거꾸로 도는 바늘과 되감기는 모래
-    a = -math.pi / 2 - 15 * ease(t / .75, 1.6)
-    for u in range(7): c.line([(0, 0), pol(31 * g, a + u * .13)], 1.6 if u == 0 else 1.1, (1 - u * .13) * f * (1 if u == 0 else .52))
-    [c.trail([pol(44 * (1 - .5 * u) * (1 - .25 * t), j * TAU / 3 - t * 9 + u * 1.9) for u in np.linspace(0, 1, 16)], 2.4, .3, .85 * f, .1) for j in range(3)]; c.disc(0, 0, 2.4, f); c.at(); motes(c, 1 - t, 12, 34, 30, .9 * f, 61)
-@fx('h_stop', 296, 296, 18, .04, 'time', ss=2)
-def _(c, t, i):
-    f = 1 - clamp((t - .55) / .45); R = 138 * ease(t / .4, 2.2); c.ring(R, 2., .92 * f); c.ring(R - 5, .8, .6 * f); c.ring(R - 27, 1., .62 * f)                              # 화면을 덮는 큰 시계판이 멈춤
-    for j in range(24): a = j * TAU / 24; (R > 40) and glyph(c, j * 3 + 2, *pol(R - 16, a), 4.6, a + 1.57, .8 * f, 1.)
-    for j in range(60): a = j * TAU / 60; c.line([pol(max(4, R - (40 if j % 5 == 0 else 33)), a), pol(max(4, R - 29), a)], 2. if j % 5 == 0 else .8, (.92 if j % 5 == 0 else .55) * f)
-    q = ease(t / .5, 3.); a = -math.pi / 2 + 13 * q; b = -math.pi / 2 + 3.3 * q; c.poly([pol(R * .68, a), pol(3, a + 1.57), pol(16, a + math.pi), pol(3, a - 1.57)], .95 * f ** .6); c.poly([pol(R * .42, b), pol(4.4, b + 1.57), pol(9, b + math.pi), pol(4.4, b - 1.57)], .85 * f ** .6); c.disc(0, 0, 5, f); (.46 < t < .75) and c.ring(R * (1 + .06), 1.4, .8 * f)
-    burst(c, t, 26, 60, 146, 4, 1.3, .95 * f, 71, kind='disc')
+import frost, gale, astral, umbra; [m.install(fx) for m in (frost, gale, astral, umbra)]
 import swords; SW0 = len(FX); swords.install(fx); SWORD = set(list(FX)[SW0:])
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), *['..'] * 4, 'core', 'src', 'main')
 def main():

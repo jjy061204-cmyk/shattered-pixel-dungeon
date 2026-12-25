@@ -39,7 +39,7 @@ public enum MageSpell {
 
 	//뇌전학파
 	CHAIN       ( School.STORM, 0, 10, Aim.ENEMY, 7, new float[]{ 3, 1.3f, 10, 2.5f } ),
-	FLASH_STEP  ( School.STORM, 1, 12, Aim.EMPTY, 5, new float[]{ 2, 1f, 8, 2.2f } ),
+	STORM_ORB   ( School.STORM, 1, 12, Aim.AREA, 6,  new float[]{ 1, 0.6f, 5, 1.4f } ),
 	STATIC_VEIL ( School.STORM, 2, 14, Aim.SELF, 0,  new float[]{ 2, 0.7f, 6, 1.5f } ),
 	JUDGMENT    ( School.STORM, 3, 30, Aim.SELF, 0,  new float[]{ 5, 2f, 15, 4.2f } ),
 
@@ -61,17 +61,17 @@ public enum MageSpell {
 	WIND_WALK   ( School.WIND, 2, 12, Aim.SELF, 0,  null ),
 	TYPHOON     ( School.WIND, 3, 30, Aim.AREA, 8,  new float[]{ 5, 2.1f, 14, 4f } ),
 
-	//성좌의 탑: 맞은 적에게 별을 새기고, 셋이 모이면 터짐 (MageCast.StarMark)
-	STARFALL    ( School.STAR, 0, 9,  Aim.ENEMY, 8, new float[]{ 3, 1.2f, 10, 2.4f } ),
-	STAR_RIVER  ( School.STAR, 1, 12, Aim.BOLT, 8,  new float[]{ 2, 1f, 8, 2.1f } ),
-	STAR_GUIDE  ( School.STAR, 2, 16, Aim.SELF, 5,  new float[]{ 1, 0.4f, 4, 1f } ),
-	SUPERNOVA   ( School.STAR, 3, 30, Aim.AREA, 8,  new float[]{ 6, 2.4f, 17, 4.4f } ),
+	//성좌의 탑: 바닥에 별을 띄우고, 이어서 치거나 거두거나 터뜨림 (MageCast.Constellation)
+	STARFALL    ( School.STAR, 0, 9,  Aim.AREA, 8,  new float[]{ 3, 1.2f, 9, 2.3f } ),
+	STAR_LINK   ( School.STAR, 1, 12, Aim.SELF, 0,  new float[]{ 2, 1f, 8, 2.1f } ),
+	STAR_VEIL   ( School.STAR, 2, 10, Aim.SELF, 0,  null ),
+	SUPERNOVA   ( School.STAR, 3, 28, Aim.SELF, 0,  new float[]{ 6, 2.5f, 17, 4.5f } ),
 
-	//모래시계 결사: 시간 마법은 턴을 쓰지 않을 때가 있음 (MageCast.instant)
-	CLOCK_HAND  ( School.TIME, 0, 9,  Aim.BOLT, 99, new float[]{ 3, 1.2f, 11, 2.5f } ),
-	TIME_RIFT   ( School.TIME, 1, 12, Aim.AREA, 6,  new float[]{ 1, 0.5f, 3, 1f } ),
-	REWIND      ( School.TIME, 2, 15, Aim.SELF, 0,  null ),
-	TIME_STOP   ( School.TIME, 3, 32, Aim.SELF, 0,  null );
+	//월식 결사: 해로운 효과를 겹쳐 걸수록 강해짐 (MageCast.curses)
+	SHADE_HAND  ( School.ECLIPSE, 0, 9,  Aim.ENEMY, 7, new float[]{ 3, 1.2f, 10, 2.4f } ),
+	LIFE_DRAIN  ( School.ECLIPSE, 1, 12, Aim.ENEMY, 6, new float[]{ 3, 1.1f, 9, 2.2f } ),
+	DREAD_WHISPER( School.ECLIPSE, 2, 15, Aim.SELF, 3, null ),
+	ECLIPSE     ( School.ECLIPSE, 3, 30, Aim.AREA, 8,  new float[]{ 6, 2.4f, 17, 4.4f } );
 
 	//조준: 날아가는 것 · 보이는 적 하나 · 빈 자리 · 부채꼴 · 자리(그 둘레) · 자신
 	public enum Aim { BOLT, ENEMY, EMPTY, CONE, AREA, SELF }
@@ -79,7 +79,7 @@ public enum MageSpell {
 	//학파 마법을 배우는 레벨 (0·1번은 전직하자마자)
 	public static final int[] LEARN = { 0, 0, 15, 20 };
 
-	//192~219는 앞의 스물여덟, 245~252는 별과 시간
+	//192~219는 앞의 스물여덟, 245~252는 별과 월식
 	public static final int ICON_BASE = 192, ICON_MORE = 245;
 
 	public final School school;
@@ -126,6 +126,21 @@ public enum MageSpell {
 	public int min( int lvl ){ return Math.max( 1, Math.round( dmg[0] + dmg[1] * lvl ) ); }
 	public int max( int lvl ){ return Math.max( min( lvl ), Math.round( dmg[2] + dmg[3] * lvl ) ); }
 
+	//예전 저장의 마법 이름 (12-26에 바뀐 마법은 그 자리를 이은 마법으로)
+	public static MageSpell load( String name ){
+		switch (name){
+			case "FLASH_STEP": return STORM_ORB;
+			case "STAR_RIVER": return STAR_LINK;
+			case "STAR_GUIDE": return STAR_VEIL;
+			case "CLOCK_HAND": return SHADE_HAND;
+			case "TIME_RIFT":  return LIFE_DRAIN;
+			case "REWIND":     return DREAD_WHISPER;
+			case "TIME_STOP":  return ECLIPSE;
+		}
+		for (MageSpell s : values()) if (s.name().equals( name )) return s;
+		return MISSILE;
+	}
+
 	public String desc( Hero hero, int lvl ){
 		String k = name().toLowerCase() + "_desc";
 		if (this == ARMOR)            return Messages.get( MageSpell.class, k, com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ManaArmor.power( hero ) );
@@ -133,8 +148,10 @@ public enum MageSpell {
 		if (this == STONE_ARMOR)      return Messages.get( MageSpell.class, k, MageCast.stoneArmor( lvl ) );
 		if (this == STEEL_SKIN)       return Messages.get( MageSpell.class, k, Math.round( 100 * MageCast.SteelSkin.REDUCTION ), (int) MageCast.SteelSkin.DURATION );
 		if (this == WIND_WALK)        return Messages.get( MageSpell.class, k, (int) MageCast.WIND_WALK_TURNS );
-		if (this == REWIND)           return Messages.get( MageSpell.class, k );
-		if (this == TIME_STOP)        return Messages.get( MageSpell.class, k, MageCast.TIME_STOP_TURNS );
+		if (this == STORM_ORB)        return Messages.get( MageSpell.class, k, min( lvl ), max( lvl ), MageCast.StormOrb.TURNS );
+		if (this == STARFALL)         return Messages.get( MageSpell.class, k, min( lvl ), max( lvl ), MageCast.Constellation.LIFE );
+		if (this == STAR_VEIL)        return Messages.get( MageSpell.class, k, MageCast.starVeil( lvl ) );
+		if (this == DREAD_WHISPER)    return Messages.get( MageSpell.class, k );
 		return Messages.get( MageSpell.class, k, min( lvl ), max( lvl ) );
 	}
 

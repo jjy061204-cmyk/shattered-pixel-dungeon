@@ -8,8 +8,8 @@ LAD = dict(
  arcane=['1a78ff', '1f94ff', '30b0ff', '4cccff', '88e8ff', 'e4fbff'], fire=['c81c08', 'e83c0c', 'ff6414', 'ff9428', 'ffcc50', 'fff4c0'],
  ice=['3c94e0', '54b0f0', '74c8fc', '9cdcff', 'c8f0ff', 'f8ffff'], storm=['e09010', 'f4ac14', 'ffc828', 'ffe04c', 'fff290', 'fffde4'],
  earth=['a86420', 'c47c28', 'dc9838', 'f0b450', 'ffd484', 'fff4d0'], steel=['7488ac', '8ca0c0', 'a8b8d4', 'c4d2e8', 'e2ecf8', 'ffffff'],
- wind=['28a884', '3cc09a', '58d4ae', '80e6c4', 'b4f8dc', 'f2fff8'], star=['6440e8', '7c5cf4', '9880ff', 'b8a8ff', 'ffe48c', 'fffce0'],
- time=['d04878', 'e06490', 'f084a4', 'fca8b8', 'ffd0c8', 'fff6ec'], rock=['2c221c', '4a3c32', '6c5a4a', '8e7862', 'b29a7c', 'd8c8a8'],
+ wind=['2f5f5c', '47807a', '66a59a', '92c8bc', 'c8eae0', 'f8fffc'], star=['3048d8', '4464f0', '6a8cff', '9cb8ff', 'ffe08c', 'fffdea'],
+ eclipse=['4a1488', '6c20b4', '943ce0', 'bc6cf8', 'e0b0ff', 'fdf4ff'], void=['06030a', '100818', '1e0e30', '341a50', '6c34a0', 'd8a0ff'], dust=['37322b', '554d41', '776d5e', '9a8f7c', 'bcb29c', 'e2dac8'], rock=['2c221c', '4a3c32', '6c5a4a', '8e7862', 'b29a7c', 'd8c8a8'],
  gold=['c88410', 'dc9c18', 'f0b828', 'ffd048', 'ffe88c', 'fffce0'], amber=['e06810', 'f08018', 'fc9c28', 'ffb848', 'ffdc88', 'fff8dc'],
  moon=['6838d8', '8050ec', '9c70fc', 'b896ff', 'd8c4ff', 'fcf8ff'], blade=['5890cc', '70a8dc', '90c0ec', 'b0d6f8', 'd8eefc', 'ffffff'],
  iron=['2a3448', '4c5c78', '7888a4', 'a4b2c8', 'd0dae8', 'ffffff'], hilt=['4a2c08', '7c500f', 'b07c1c', 'e0ac34', 'fcd868', 'fff8d0'], frost=['285c98', '4484c0', '6cb0e4', '9cd6fa', 'd0f2ff', 'ffffff'])
@@ -79,7 +79,7 @@ class C:
         q = s.ss * 2; v = s.v.reshape(s.h // 2, q, s.w // 2, q); m = v.mean((1, 3)) * .52 + v.max((1, 3)) * .48; return np.where((v > .08).mean((1, 3)) < .26, 0, m)
     def out(s, lad, k=1., solid=False):
         v = s.level(); o = np.zeros((s.h // 2, s.w // 2, 4), np.uint8); L = LAD[lad] if isinstance(lad, str) else lad
-        for i in range(6): o[v >= CUT[i]] = hx(L[i]) + (int(255 * (.94 if solid else min(1, ALP[i] * k))),)
+        for i in range(6): o[v >= CUT[i]] = hx(L[i]) + (int(255 * (.94 * min(1, k) if solid else min(1, ALP[i] * k))),)
         if s.g.max() > .02: g = np.ceil(np.clip(s.g - .1, 0, 1) * 3) / 3; m = np.zeros_like(o); m[..., :3] = hx(L[1]); m[..., 3] = g * 44 * k; o = np.where(o[..., 3:] > 0, o, m)
         return o
 def over(a, b):
@@ -141,3 +141,16 @@ def nz(x, y):
     """이어지는 구름결 (한 바퀴 = 1)"""
     n = 256; x, y = (x % 1) * n, (y % 1) * n; i, j = x.astype(int) % n, y.astype(int) % n; u, v = x - np.floor(x), y - np.floor(y); a, b = (i + 1) % n, (j + 1) % n; return (NZ[j, i] * (1 - u) + NZ[j, a] * u) * (1 - v) + (NZ[b, i] * (1 - u) + NZ[b, a] * u) * v
 sm = lambda a, b, x: (lambda q: q * q * (3 - 2 * q))(np.clip((x - a) / (b - a), 0, 1))
+# ── 그림마다 함께 쓰는 것
+TAU = 2 * math.pi
+def like(c): e = C(c.w, c.h, c.ss); e.deg, e.mir, e.o = c.deg, c.mir, c.o; return e
+SOLID = ('rock', 'hilt', 'iron', 'frost', 'dust', 'void')
+def two(c, lad1, k1, draw2, lad2, k2=1.): e = like(c); draw2(e); return over(c.out(lad1, k1), e.out(lad2, k2, lad2 in SOLID))
+def crystal(c, x, y, a, L, w, b):
+    """면이 나뉜 얼음 결정"""
+    if L < 1: return
+    p, q = math.cos(a), math.sin(a); T = lambda u, v: (x + u * p - v * q, y + u * q + v * p); c.poly([T(L, 0), T(L * .68, w), T(0, w * .7), T(0, 0)], b * .40); c.poly([T(L, 0), T(L * .68, -w), T(0, -w * .7), T(0, 0)], b * .70); c.line([T(0, 0), T(L, 0)], .6, b); c.line([T(L * .68, w), T(L, 0), T(L * .68, -w)], .6, b * .95)
+def stone(c, x, y, r, rot, b=1., n=8, seed=0):
+    V = [(r * (.82 + .3 * RA(j, seed)) * math.cos(rot + j * TAU / n), r * (.82 + .3 * RA(j, seed)) * math.sin(rot + j * TAU / n)) for j in range(n)]; c.poly([(x + u, y + v) for u, v in V], .3 * b)
+    for j in range(n):                                                                    # 모서리마다 면을 나눠 왼쪽 위에서 빛을 받음
+        p, q = V[j], V[(j + 1) % n]; m = (p[0] + q[0] - p[1] * 0, p[1] + q[1]); l = -(m[0] + m[1]) / (math.hypot(*m) or 1) * .7; c.poly([(x + p[0], y + p[1]), (x + q[0], y + q[1]), (x + q[0] * .45, y + q[1] * .45), (x + p[0] * .45, y + p[1] * .45)], b * (.44 + .34 * l))
