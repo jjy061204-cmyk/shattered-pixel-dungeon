@@ -379,7 +379,7 @@ public class Assets {
 
 		public static final String WARRIOR  = "sprites/warrior.png";
 		public static final String MAGE     = "sprites/mage.png";
-		//모드: 기사단장 = 원작 전사 도트를 고쳐 찍음 (tools/art-src/another/knight_px.py) · 마도사·갇힌 대마법사는 임시 그림 (temp_heroes.py)
+		//모드: 기사단장·마도사 = 원작 전사·마법사 도트를 고쳐 찍음 (tools/art-src/another/knight_px.py·magus_px.py) · 갇힌 대마법사는 임시 그림 (temp_heroes.py)
 		public static final String WARRIOR_KNIGHT = "sprites/knight_commander.png";
 		public static final String MAGE_MAGUS     = "sprites/magus.png";
 		public static final String ARCHMAGE       = "sprites/archmage.png";

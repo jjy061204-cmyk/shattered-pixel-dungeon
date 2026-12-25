@@ -86,6 +86,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		list.add( new Sc( "p11_vedge", 11, Routes.Caves.GNOLL_EMPIRE, false, "vedge" ) );
 		for (int p : new int[]{ 8, 12, 17, 22, 3 }) list.add( new Sc( "p" + (p < 10 ? "0" : "") + p + "_robe", p, null, false, "robe" ) );
 		for (int p : new int[]{ 8, 18, 22, 3 }) list.add( new Sc( "n" + (p < 10 ? "0" : "") + p + "_knightpx", p, null, false, "knightpx" ) );
+		for (int p : new int[]{ 8, 18, 22, 3 }) list.add( new Sc( "n" + (p < 10 ? "0" : "") + p + "_maguspx", p, null, false, "knightpx" ) );
 		list.add( new Sc( "p03_joseon", 3, null, false, "joseon" ) );
 		list.add( new Sc( "p03_text", 3, null, false, "text" ) );
 		list.add( new Sc( "n03_magus", 3, null, false, "magus" ) ); list.add( new Sc( "n03_knight", 3, null, false, "knight" ) );
@@ -1184,7 +1185,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		live = 0; h.sprite.idle(); rb = 0; if (idx == list.size() - 1 || true){ if (list.size() > 1 && idx < list.size() - 1){ next(); return; } menuAt = System.currentTimeMillis() + 3000; Dungeon.saveAll(); ShatteredPixelDungeon.switchNoFade( TitleScene.class ); }
 	}
 
-	//기사단장 새 도트: 갑옷 단계 일곱을 차례로 입혀 서기·걷기·공격, 읽기·조작·날기·쓰러짐, 저장 목록·영웅 선택 화면(세로·가로)
+	//기사단장·마도사 새 도트: 갑옷 단계 일곱을 차례로 입혀 서기·걷기·공격, 읽기·조작·날기·쓰러짐, 저장 목록·영웅 선택 화면(세로·가로)
 	int kp = 0;
 	void knightPxStep( Hero h ) throws Exception {
 		waitUntil = System.currentTimeMillis() + 2400; int k = 0; com.shatteredpixel.shatteredpixeldungeon.sprites.HeroSprite hs = (com.shatteredpixel.shatteredpixeldungeon.sprites.HeroSprite) h.sprite; boolean first = list.get( idx ).name.startsWith( "n03" ); kp++;
@@ -1203,7 +1204,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		if (kp == ++k){ Buff.prolong( h, com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Levitation.class, 6 ); film( "fly", 6 ); GameScene.handleCell( at( -2, 0 ) ); return; }
 		if (kp == ++k){ film( "die", 8 ); h.sprite.die(); return; }
 		live = 0; h.sprite.idle(); kp = 0; com.shatteredpixel.shatteredpixeldungeon.items.armor.ClothArmor c = new com.shatteredpixel.shatteredpixeldungeon.items.armor.ClothArmor(); c.identify(); h.belongings.armor = c; hs.updateArmor(); if (idx < list.size() - 1){ next(); return; }
-		menuCls = HeroClass.WARRIOR; menuAt = System.currentTimeMillis() + 3000; Dungeon.saveAll(); ShatteredPixelDungeon.switchNoFade( TitleScene.class );
+		menuCls = h.heroClass; menuAt = System.currentTimeMillis() + 3000; Dungeon.saveAll(); ShatteredPixelDungeon.switchNoFade( TitleScene.class );
 	}
 
 	//사람처럼 마구 누르기: 차례와 상관없이 빠른 사용 버튼·적·빈 칸·기술 창·퀵슬롯을 누름 (성배를 퀵슬롯에서 뺐다 넣었다, 황금 몹·챔피언·상태 이상·한꺼번에 많은 적)
