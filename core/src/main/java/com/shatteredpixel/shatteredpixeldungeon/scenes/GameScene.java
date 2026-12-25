@@ -486,6 +486,7 @@ public class GameScene extends PixelScene {
 			add(blocker);
 		}
 
+		FloatingText.warmUp();
 		if (com.shatteredpixel.shatteredpixeldungeon.AnotherMode.isMagus( Dungeon.hero ))
 			com.shatteredpixel.shatteredpixeldungeon.effects.MageFX.preload( com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.School.of( Dungeon.hero ) );
 

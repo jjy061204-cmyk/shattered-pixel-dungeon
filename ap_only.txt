@@ -1,1 +1,1 @@
-n03_magus|n10_archmage
+n03_knight|p03_text

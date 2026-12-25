@@ -261,6 +261,24 @@ public class FloatingText extends RenderedTextBlock {
 	
 	/* STATIC METHODS */
 
+	//모드: 상태 효과 이름은 전투 중에 처음 뜰 때 글자를 만들어 글꼴 그림을 통째로 다시 올리느라 화면이 멈칫함 → 층에 들어설 때 미리 만들어 둠
+	private static final Class<?>[] COMMON = { com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Burning.class,
+			com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Chill.class, com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Frost.class,
+			com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Roots.class, com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Paralysis.class,
+			com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Blindness.class, com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Vulnerable.class,
+			com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Weakness.class, com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Cripple.class,
+			com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Terror.class, com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Slow.class,
+			com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Poison.class, com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Bleeding.class,
+			com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Haste.class, com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Levitation.class,
+			com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Amok.class, com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Hex.class,
+			com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Daze.class, com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Vertigo.class };
+
+	public static void warmUp(){
+		StringBuilder all = new StringBuilder( "0123456789+-%" );
+		for (Class<?> c : COMMON) all.append( com.shatteredpixel.shatteredpixeldungeon.messages.Messages.get( c, "name" ) );
+		new RenderedText( all.toString().replace( " ", "" ), 9 * PixelScene.defaultZoom );
+	}
+
 	public static void show( float x, float y, String text, int color) {
 		show(x, y, -1, text, color, -1, false);
 	}
