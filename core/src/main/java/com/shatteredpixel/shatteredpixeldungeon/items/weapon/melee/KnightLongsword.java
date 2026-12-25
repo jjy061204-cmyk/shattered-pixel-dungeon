@@ -12,6 +12,7 @@ package com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Swordsmanship;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.effects.SwordSwing;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
@@ -84,6 +85,8 @@ public class KnightLongsword extends Longsword {
 		}
 
 		//실험 기능: 검을 휘두르는 모습
+		//기사단장은 검술마다 다른 동작을 따로 보임 (effects/SwordStyleFX)
+		if (attacker instanceof Hero && Swordsmanship.of( (Hero) attacker ) != null) swing = false;
 		if (swing && attacker.sprite != null && defender.sprite != null){
 			SwordSwing.play( attacker.sprite, defender.sprite, image, 2.5f, 12.5f, -45f, swingStep );
 		}

@@ -46,7 +46,7 @@ public class ManaArmor extends Buff {
 			a.detach();
 			if (hero.sprite != null){
 				hero.sprite.showStatus( CharSprite.POSITIVE, Messages.get( ManaArmor.class, "blocked" ) );
-				MageFX.burst( hero.sprite.center(), 0x6CC8FF, false );
+				MageFX.burst( hero.sprite.center() );
 			}
 			Sample.INSTANCE.play( Assets.Sounds.HIT_MAGIC, 1f, 0.7f );
 			return 0;

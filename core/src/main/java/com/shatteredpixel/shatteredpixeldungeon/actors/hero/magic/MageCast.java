@@ -17,6 +17,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Blob;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Barrier;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Bleeding;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Blindness;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Burning;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Chill;
@@ -31,20 +32,19 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Mana;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ManaArmor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Paralysis;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Roots;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Slow;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Vertigo;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.MagusTalents;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.vampire.Lifeline;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
-import com.shatteredpixel.shatteredpixeldungeon.effects.ArmsFX;
 import com.shatteredpixel.shatteredpixeldungeon.effects.BlobEmitter;
 import com.shatteredpixel.shatteredpixeldungeon.effects.CellEmitter;
 import com.shatteredpixel.shatteredpixeldungeon.effects.FloatingText;
-import com.shatteredpixel.shatteredpixeldungeon.effects.Lightning;
+import com.shatteredpixel.shatteredpixeldungeon.effects.FxSheet;
 import com.shatteredpixel.shatteredpixeldungeon.effects.MageFX;
-import com.shatteredpixel.shatteredpixeldungeon.effects.MagicMissile;
+import com.shatteredpixel.shatteredpixeldungeon.effects.SheetFX;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Speck;
-import com.shatteredpixel.shatteredpixeldungeon.effects.particles.BlastParticle;
 import com.shatteredpixel.shatteredpixeldungeon.effects.particles.EarthParticle;
 import com.shatteredpixel.shatteredpixeldungeon.effects.particles.FlameParticle;
 import com.shatteredpixel.shatteredpixeldungeon.effects.particles.SnowParticle;
@@ -55,11 +55,11 @@ import com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfBlastWave;
 import com.shatteredpixel.shatteredpixeldungeon.mechanics.Ballistica;
 import com.shatteredpixel.shatteredpixeldungeon.mechanics.ConeAOE;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
+import com.shatteredpixel.shatteredpixeldungeon.plants.Swiftthistle;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.CellSelector;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
-import com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonTilemap;
 import com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator;
 import com.shatteredpixel.shatteredpixeldungeon.ui.QuickSlotButton;
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
@@ -83,6 +83,7 @@ public class MageCast {
 	private static final SteelDamage STEEL = new SteelDamage();
 
 	public static final float WIND_WALK_TURNS = 6f;
+	public static final int TIME_STOP_TURNS = 3;
 
 	public static int blinkCooldown( Hero hero ){ return 6 - MagusTalents.blinkHaste( hero ); }
 	public static int stoneArmor( int lvl ){ return 10 + 3 * lvl; }
@@ -100,6 +101,7 @@ public class MageCast {
 		if (s == MageSpell.BLINK && m.blinkCd > 0) return "blink_wait";
 		if (s == MageSpell.BLINK && hero.rooted) return "rooted";
 		if (s == MageSpell.FLASH_STEP && hero.rooted) return "rooted";
+		if (s == MageSpell.REWIND && rewound( hero ) <= 0) return "no_wound";
 		return null;
 	}
 
@@ -117,12 +119,23 @@ public class MageCast {
 		MageFX.unmark();
 	}
 
+	//조준 중이면 겨눈 적에게 바로 씀 (행동 버튼). 돌려줌: 썼는지
+	public static boolean fireAimed(){
+		if (aiming == null || aimTarget == null || !aimTarget.isAlive() || !Dungeon.level.heroFOV[aimTarget.pos]) return false;
+		int cell = QuickSlotButton.autoAim( aimTarget, ArcaneTome.held( Dungeon.hero ) );
+		GameScene.handleCell( cell != -1 ? cell : aimTarget.pos );
+		return true;
+	}
+
+	//마도서 칸의 자동 조준이 노릴 자리: 날아가는 마법은 길이 막히는지 보고, 나머지는 고른 칸에 그대로 닿음
+	public static int aimPos( Hero user, int dst ){
+		if (aiming != null && aiming.aim == MageSpell.Aim.BOLT && aiming != MageSpell.WIND_BLADE && aiming != MageSpell.STAR_RIVER) return new Ballistica( user.pos, dst, Ballistica.MAGIC_BOLT ).collisionPos;
+		return dst;
+	}
+
 	public static void use( final Hero hero, final MageSpell s ){
 		if (hero == null || !hero.ready) return;
-		if (aiming == s && aimTarget != null && aimTarget.isAlive() && Dungeon.level.heroFOV[aimTarget.pos]){
-			GameScene.handleCell( aimTarget.pos );
-			return;
-		}
+		if (aiming == s && fireAimed()) return;
 		String why = blocked( hero, s );
 		if (why != null){
 			Mana m = Mana.of( hero );
@@ -153,7 +166,10 @@ public class MageCast {
 			aiming = s;
 			aimTarget = suggest;
 			QuickSlotButton.target( suggest );
-			MageFX.mark( suggest.sprite );
+			//마도서가 퀵슬롯에 있으면 성서·성배처럼 그 칸에 조준 표시가 뜨고, 그 칸을 한 번 더 누르면 바로 발사 (12-26, 사용자 요청)
+			ArcaneTome tome = ArcaneTome.held( hero );
+			if (tome != null && Dungeon.quickslot.contains( tome )) QuickSlotButton.useTargeting( Dungeon.quickslot.getSlot( tome ) );
+			else MageFX.mark( suggest.sprite );
 		}
 	}
 
@@ -219,7 +235,7 @@ public class MageCast {
 		hero.busy();
 		MagusTalents.onCast( hero, s );
 		if (s.school == School.WIND && s != MageSpell.WIND_WALK){
-			//바람학파의 고유 효과: 순풍
+			//폭풍학파의 고유 효과: 순풍
 			Buff.prolong( hero, Haste.class, 2f * MagusTalents.schoolMult( hero ) );
 		}
 		if (s.school == School.EARTH){
@@ -228,10 +244,14 @@ public class MageCast {
 		}
 		if (cell != hero.pos){
 			hero.sprite.zap( cell );
-			MageFX.cast( hero.sprite.center(), cell, s.color() );
+			MageFX.cast( hero.sprite, cell, s.school );
 		} else {
 			hero.sprite.operate( hero.pos );
+			MageFX.circle( hero.sprite, s.school );
 		}
+		//모래시계 결사의 고유 효과: 찰나 — 시간 마법이 턴을 쓰지 않을 때가 있음
+		instant = s.school == School.TIME && s != MageSpell.TIME_STOP && Random.Float() < 0.25f * MagusTalents.schoolMult( hero );
+		if (instant) hero.sprite.showStatus( School.TIME.color, Messages.get( MageCast.class, "instant" ) );
 		Sample.INSTANCE.play( Assets.Sounds.ZAP, 0.9f, s.school == null ? 1.1f : 0.95f );
 		switch (s){
 			case MISSILE:      missile( hero, cell, false ); break;
@@ -248,25 +268,43 @@ public class MageCast {
 			case BLIZZARD:     blizzard( hero, cell ); break;
 			case CHAIN:        chain( hero, cell ); break;
 			case FLASH_STEP:   flashStep( hero, cell ); break;
-			case STATIC_VEIL:  Buff.affect( hero, StaticVeil.class, StaticVeil.DURATION ); sparks( hero.pos, 8 ); done( hero ); break;
+			case STATIC_VEIL:  Buff.affect( hero, StaticVeil.class, StaticVeil.DURATION ); body( hero, FxSheet.S_VEIL ); Sample.INSTANCE.play( Assets.Sounds.LIGHTNING, 0.5f, 1.6f ); done( hero ); break;
 			case JUDGMENT:     judgment( hero ); break;
 			case BOULDER:      boulder( hero, cell ); break;
 			case EARTH_GRASP:  grasp( hero, cell ); break;
-			case STONE_ARMOR:  shield( hero, stoneArmor( lvl( hero ) ) ); hero.sprite.emitter().burst( EarthParticle.FACTORY, 12 ); Sample.INSTANCE.play( Assets.Sounds.ROCKS, 0.7f, 1.2f ); done( hero ); break;
+			case STONE_ARMOR:  shield( hero, stoneArmor( lvl( hero ) ) ); body( hero, FxSheet.E_ARMOR ); Sample.INSTANCE.play( Assets.Sounds.ROCKS, 0.7f, 1.2f ); done( hero ); break;
 			case EARTHQUAKE:   quake( hero ); break;
 			case BLADE_VOLLEY: volley( hero, cell, 0 ); break;
-			case STEEL_SKIN:   Buff.affect( hero, SteelSkin.class, SteelSkin.DURATION ); Sample.INSTANCE.play( Assets.Sounds.HIT_PARRY, 1f, 0.7f ); done( hero ); break;
+			case STEEL_SKIN:   Buff.affect( hero, SteelSkin.class, SteelSkin.DURATION ); body( hero, FxSheet.T_SKIN ); Sample.INSTANCE.play( Assets.Sounds.HIT_PARRY, 1f, 0.7f ); done( hero ); break;
 			case BLADE_RING:   Buff.affect( hero, BladeRing.class ).set( BladeRing.TURNS ); Sample.INSTANCE.play( Assets.Sounds.HIT_SLASH, 0.8f, 1.2f ); done( hero ); break;
 			case SWORD_RAIN:   swordRain( hero, cell ); break;
 			case WIND_BLADE:   windBlade( hero, cell ); break;
 			case GUST:         gust( hero, cell ); break;
 			case WIND_WALK:    windWalk( hero ); break;
 			case TYPHOON:      typhoon( hero, cell ); break;
+			case STARFALL:     starfall( hero, cell ); break;
+			case STAR_RIVER:   starRiver( hero, cell ); break;
+			case STAR_GUIDE:   Buff.affect( hero, StarGuide.class ).set( StarGuide.TURNS ); body( hero, FxSheet.C_GUIDE ); Sample.INSTANCE.play( Assets.Sounds.CHARGEUP, 0.8f, 1.6f ); done( hero ); break;
+			case SUPERNOVA:    supernova( hero, cell ); break;
+			case CLOCK_HAND:   clockHand( hero, cell ); break;
+			case TIME_RIFT:    timeRift( hero, cell ); break;
+			case REWIND:       rewind( hero ); break;
+			case TIME_STOP:    timeStop( hero ); break;
 		}
 	}
 
+	private static boolean instant = false;
+
 	private static void done( Hero hero ){
-		hero.spendAndNext( 1f );
+		if (instant){
+			instant = false;
+			hero.next();
+		} else hero.spendAndNext( 1f );
+	}
+
+	//몸을 감싸는 그림 (시전자를 따라다님)
+	private static void body( Hero hero, FxSheet fx ){
+		new SheetFX( fx ).on( hero.sprite, 0, 0 ).show();
 	}
 
 	public static int lvl( Hero hero ){
@@ -296,6 +334,8 @@ public class MageCast {
 		if (ch.sprite != null) ch.sprite.flash();
 		if (sc == School.STORM && ch.isAlive() && Random.Float() < 0.15f * MagusTalents.schoolMult( hero ) && !Char.hasProp( ch, Char.Property.BOSS )) Buff.prolong( ch, Paralysis.class, 1f );
 		if (was && !ch.isAlive()) MagusTalents.onSpellKill( hero, ch );
+		//성좌의 탑의 고유 효과: 맞은 적에게 별을 새김
+		if (sc == School.STAR && s != MageSpell.SUPERNOVA && ch.isAlive()) StarMark.engrave( hero, ch );
 		return ch.isAlive();
 	}
 
@@ -309,7 +349,7 @@ public class MageCast {
 		if (ch.isAlive()) Buff.affect( ch, Burning.class ).reignite( ch );
 	}
 
-	//냉기학파의 고유 효과: 냉기 마법에 맞으면 한기
+	//빙결학파의 고유 효과: 냉기 마법에 맞으면 한기
 	private static void chill( Char ch, float turns ){
 		if (ch.isAlive() && ch.buff( Frost.class ) == null) Buff.prolong( ch, Chill.class, turns );
 	}
@@ -348,20 +388,17 @@ public class MageCast {
 		WandOfBlastWave.throwChar( ch, t, power, false, false, MAGIC );
 	}
 
-	private static void sparks( int cell, int n ){
-		CellEmitter.center( cell ).burst( SparkParticle.FACTORY, n );
-	}
 
 	// ─────────────────────────────── 무색 마법
 
 	private static void missile( final Hero hero, int cell, final boolean echo ){
 		final Ballistica b = new Ballistica( hero.pos, cell, Ballistica.MAGIC_BOLT );
-		MagicMissile.boltFromChar( hero.sprite.parent, MagicMissile.MAGIC_MISSILE, hero.sprite, b.collisionPos, new Callback() {
+		MageFX.fly( FxSheet.A_BOLT, hero.sprite, b.collisionPos, 300f, MageFX.ARCANE, new Callback() {
 			@Override
 			public void call(){
 				Char ch = Actor.findChar( b.collisionPos );
 				if (foe( ch )){
-					MageFX.burst( ch.sprite.center(), MageSpell.MISSILE.color(), false );
+					MageFX.play( FxSheet.A_HIT, ch.sprite.center() );
 					Sample.INSTANCE.play( Assets.Sounds.HIT_MAGIC, 1, Random.Float( 0.87f, 1.15f ) );
 					boolean alive = hurt( hero, ch, MageSpell.MISSILE, echo ? 0.5f : 1f );
 					//겹친 마탄
@@ -370,6 +407,7 @@ public class MageCast {
 						return;
 					}
 				} else {
+					new SheetFX( FxSheet.A_HIT ).at( MageFX.middle( b.collisionPos ) ).show();
 					Dungeon.level.pressCell( b.collisionPos );
 				}
 				done( hero );
@@ -379,7 +417,8 @@ public class MageCast {
 
 	private static void slash( final Hero hero, final int cell ){
 		final Char main = Actor.findChar( cell );
-		MageFX.slash( hero.sprite.center(), cell, new Callback() {
+		PointF at = MageFX.middle( cell );
+		new SheetFX( FxSheet.A_SLASH ).at( at ).turn( SheetFX.angle( hero.sprite.center(), at ) ).then( 0.12f, new Callback() {
 			@Override
 			public void call(){
 				ArrayList<Char> hit = new ArrayList<>();
@@ -392,22 +431,23 @@ public class MageCast {
 				for (Char ch : hit) if (hurt( hero, ch, MageSpell.SLASH, 1f )) MagusTalents.onSlash( hero, ch );
 				done( hero );
 			}
-		} );
+		} ).show();
 	}
 
 	private static void armor( Hero hero ){
 		Buff.affect( hero, ManaArmor.class );
 		BuffIndicator.refreshHero();
 		shield( hero, MagusTalents.armorShield( hero ) );
-		MageFX.ring( hero.sprite.center(), MageSpell.ARMOR.color() );
+		body( hero, FxSheet.A_ARMOR );
 		Sample.INSTANCE.play( Assets.Sounds.CHARGEUP, 0.8f, 1.3f );
 		done( hero );
 	}
 
 	private static void blink( Hero hero, int cell ){
 		Mana.of( hero ).blinkCd = blinkCooldown( hero );
-		MageFX.burst( hero.sprite.center(), MageSpell.BLINK.color(), false );
+		MageFX.play( FxSheet.A_BLINK, hero.sprite.center() );
 		ScrollOfTeleportation.appear( hero, cell );
+		new SheetFX( FxSheet.A_BLINK ).at( MageFX.middle( cell ) ).delay( 0.06f ).show();
 		Dungeon.level.occupyCell( hero );
 		Dungeon.observe();
 		GameScene.updateFog();
@@ -418,16 +458,14 @@ public class MageCast {
 
 	private static void fireball( final Hero hero, int cell ){
 		final Ballistica b = new Ballistica( hero.pos, cell, Ballistica.MAGIC_BOLT );
-		MagicMissile.boltFromChar( hero.sprite.parent, MagicMissile.FIRE, hero.sprite, b.collisionPos, new Callback() {
+		MageFX.fly( FxSheet.F_BOLT, hero.sprite, b.collisionPos, 240f, 0xFF9A3C, new Callback() {
 			@Override
 			public void call(){
 				int at = b.collisionPos;
-				CellEmitter.center( at ).burst( BlastParticle.FACTORY, 14 );
+				MageFX.play( FxSheet.F_BURST, at );
+				for (int c : area( at, 1 )) CellEmitter.get( c ).burst( FlameParticle.FACTORY, 3 );
 				Sample.INSTANCE.play( Assets.Sounds.BLAST, 0.8f, 1.2f );
-				for (int c : area( at, 1 )){
-					CellEmitter.get( c ).burst( FlameParticle.FACTORY, 4 );
-					if (Dungeon.level.flamable[c]) GameScene.add( Blob.seed( c, 2, com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Fire.class ) );
-				}
+				for (int c : area( at, 1 )) if (Dungeon.level.flamable[c]) GameScene.add( Blob.seed( c, 2, com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Fire.class ) );
 				for (Char ch : foesIn( area( at, 1 ) )) if (hurt( hero, ch, MageSpell.FIREBALL, ch.pos == at ? 1f : 0.6f )) burn( ch );
 				done( hero );
 			}
@@ -435,8 +473,8 @@ public class MageCast {
 	}
 
 	private static void breath( final Hero hero, int cell ){
-		final ConeAOE cone = cone( hero, cell, 4, 60, MagicMissile.FIRE_CONE );
-		later( hero, cone, new Callback() {
+		final ConeAOE cone = cone( hero, cell, 4, 60, FxSheet.F_BREATH, FxSheet.F_BREATHS );
+		MageFX.after( hero.sprite, 0.2f, new Callback() {
 			@Override
 			public void call(){
 				Sample.INSTANCE.play( Assets.Sounds.BURNING, 1f, 1f );
@@ -447,20 +485,15 @@ public class MageCast {
 		} );
 	}
 
-	//부채꼴로 퍼지는 빛
-	private static ConeAOE cone( Hero hero, int cell, int dist, int degrees, int type ){
+	//부채꼴로 퍼지는 마법: 가까이서 벽에 막히면 짧은 그림
+	private static ConeAOE cone( Hero hero, int cell, int dist, int degrees, FxSheet far, FxSheet near ){
 		Ballistica b = new Ballistica( hero.pos, cell, Ballistica.WONT_STOP );
 		ConeAOE cone = new ConeAOE( b, dist, degrees, Ballistica.STOP_SOLID );
-		for (Ballistica ray : cone.outerRays){
-			((MagicMissile) hero.sprite.parent.recycle( MagicMissile.class )).reset( type, hero.sprite, ray.path.get( ray.dist ), null );
-		}
 		cone.cells.remove( hero.pos );
+		int reach = 1;
+		for (int c : cone.cells) reach = Math.max( reach, Dungeon.level.distance( hero.pos, c ) );
+		new SheetFX( reach * 2 > dist ? far : near ).at( hero.sprite.center() ).turn( SheetFX.angle( hero.sprite.center(), MageFX.middle( cell ) ) ).show();
 		return cone;
-	}
-
-	private static void later( Hero hero, ConeAOE cone, Callback then ){
-		int end = cone.coreRay.path.get( Math.max( 0, Math.min( cone.coreRay.path.size() - 1, Math.max( 1, cone.coreRay.dist / 2 ) ) ) );
-		MagicMissile.boltFromChar( hero.sprite.parent, MagicMissile.MAGIC_MISS_CONE, hero.sprite, end, then );
 	}
 
 	//고른 칸을 가운데로, 바라보는 방향을 가로지르는 다섯 칸
@@ -481,21 +514,25 @@ public class MageCast {
 				c = n;
 			}
 		}
-		for (int c : cells) GameScene.add( Blob.seed( c, 8, FlameWall.class ) );
+		for (int c : cells){
+			GameScene.add( Blob.seed( c, 8, FlameWall.class ) );
+			new SheetFX( FxSheet.F_WALL ).at( MageFX.floor( c ) ).delay( 0.06f * Dungeon.level.distance( cell, c ) ).show();
+		}
 		((FlameWall) Dungeon.level.blobs.get( FlameWall.class )).power = lvl( hero );
 		Sample.INSTANCE.play( Assets.Sounds.BURNING );
 		done( hero );
 	}
 
-	// ─────────────────────────────── 냉기학파
+	// ─────────────────────────────── 빙결학파
 
 	private static void iceLance( final Hero hero, int cell ){
 		final Ballistica b = new Ballistica( hero.pos, cell, Ballistica.MAGIC_BOLT );
-		MageFX.bolt( MageFX.ICE, hero.sprite.center(), b.collisionPos, SnowParticle.FACTORY, new Callback() {
+		MageFX.fly( FxSheet.I_BOLT, hero.sprite, b.collisionPos, 330f, 0xB8E8FF, new Callback() {
 			@Override
 			public void call(){
 				Char ch = Actor.findChar( b.collisionPos );
-				CellEmitter.center( b.collisionPos ).burst( MagicMissile.WhiteParticle.FACTORY, 8 );
+				MageFX.play( FxSheet.I_HIT, b.collisionPos );
+				CellEmitter.center( b.collisionPos ).burst( SnowParticle.FACTORY, 4 );
 				if (foe( ch )){
 					Sample.INSTANCE.play( Assets.Sounds.SHATTER, 0.7f, 1.3f );
 					if (hurt( hero, ch, MageSpell.ICE_LANCE, 1f )) chill( ch, 4f );
@@ -505,33 +542,48 @@ public class MageCast {
 		} );
 	}
 
-	private static void frostNova( Hero hero ){
-		ArrayList<Integer> cells = area( hero.pos, 2 );
-		for (int c : cells) CellEmitter.get( c ).burst( MagicMissile.WhiteParticle.FACTORY, 3 );
-		MageFX.ring( hero.sprite.center(), School.ICE.color );
+	private static void frostNova( final Hero hero ){
+		final ArrayList<Integer> cells = area( hero.pos, 2 );
+		new SheetFX( FxSheet.I_NOVA ).at( hero.sprite.center() ).lay();
+		for (int c : cells) CellEmitter.get( c ).burst( SnowParticle.FACTORY, 1 );
 		Sample.INSTANCE.play( Assets.Sounds.SHATTER, 0.9f, 0.9f );
-		for (Char ch : foesIn( cells )) if (hurt( hero, ch, MageSpell.FROST_NOVA, 1f )){
-			chill( ch, 5f );
-			if (Dungeon.level.adjacent( hero.pos, ch.pos )) Buff.prolong( ch, Roots.class, 2f );
-		}
-		done( hero );
+		MageFX.after( hero.sprite, 0.16f, new Callback() {
+			@Override
+			public void call(){
+				for (Char ch : foesIn( cells )){
+					new SheetFX( FxSheet.I_HIT ).at( ch.sprite.center() ).show();
+					if (hurt( hero, ch, MageSpell.FROST_NOVA, 1f )){
+						chill( ch, 5f );
+						if (Dungeon.level.adjacent( hero.pos, ch.pos )) Buff.prolong( ch, Roots.class, 2f );
+					}
+				}
+				done( hero );
+			}
+		} );
 	}
 
-	private static void freeze( Hero hero, int cell ){
-		Char ch = Actor.findChar( cell );
-		CellEmitter.center( cell ).burst( SnowParticle.FACTORY, 12 );
+	private static void freeze( final Hero hero, final int cell ){
+		final Char ch = Actor.findChar( cell );
+		MageFX.play( FxSheet.I_FREEZE, MageFX.floor( cell ) );
 		Sample.INSTANCE.play( Assets.Sounds.SHATTER, 1f, 0.7f );
-		if (foe( ch ) && hurt( hero, ch, MageSpell.FREEZE, 1f )){
-			//얼지 않는 적(보스 등)은 긴 한기
-			if (Char.hasProp( ch, Char.Property.BOSS ) || Char.hasProp( ch, Char.Property.MINIBOSS ) || ch.isImmune( Frost.class )) chill( ch, 10f );
-			else Buff.affect( ch, Frost.class, 5f );
-		}
-		done( hero );
+		MageFX.after( hero.sprite, 0.2f, new Callback() {
+			@Override
+			public void call(){
+				if (foe( ch ) && hurt( hero, ch, MageSpell.FREEZE, 1f )){
+					//얼지 않는 적(보스 등)은 긴 한기
+					if (Char.hasProp( ch, Char.Property.BOSS ) || Char.hasProp( ch, Char.Property.MINIBOSS ) || ch.isImmune( Frost.class )) chill( ch, 10f );
+					else Buff.affect( ch, Frost.class, 5f );
+				}
+				done( hero );
+			}
+		} );
 	}
 
 	private static void blizzard( Hero hero, int cell ){
 		for (int c : area( cell, 2 )) GameScene.add( Blob.seed( c, 6, SnowStorm.class ) );
 		((SnowStorm) Dungeon.level.blobs.get( SnowStorm.class )).power = lvl( hero );
+		new SheetFX( FxSheet.CIRCLEL_ICE ).at( MageFX.floor( cell ) ).lay();
+		new SheetFX( FxSheet.I_STORM ).at( MageFX.floor( cell ) ).show();
 		Sample.INSTANCE.play( Assets.Sounds.GAS, 1f, 1.4f );
 		done( hero );
 	}
@@ -541,11 +593,10 @@ public class MageCast {
 	private static void chain( final Hero hero, int cell ){
 		Char at = Actor.findChar( cell );
 		final ArrayList<Char> hit = new ArrayList<>();
-		ArrayList<Lightning.Arc> arcs = new ArrayList<>();
 		PointF from = hero.sprite.center();
 		while (at != null && hit.size() < 3){
 			hit.add( at );
-			arcs.add( new Lightning.Arc( from, at.sprite.center() ) );
+			MageFX.zap( from, at.sprite.center() );
 			from = at.sprite.center();
 			Char next = null;
 			for (Char o : visibleFoes( hero )){
@@ -555,11 +606,10 @@ public class MageCast {
 			}
 			at = next;
 		}
-		hero.sprite.parent.add( new Lightning( arcs, null ) );
 		Sample.INSTANCE.play( Assets.Sounds.LIGHTNING );
 		float m = 1f;
 		for (Char ch : hit){
-			sparks( ch.pos, 4 );
+			shock( ch );
 			hurt( hero, ch, MageSpell.CHAIN, m );
 			m -= 0.25f;
 		}
@@ -571,29 +621,41 @@ public class MageCast {
 		HashSet<Integer> cells = new HashSet<>( b.subPath( 1, b.dist ) );
 		for (int n : PathFinder.NEIGHBOURS8) cells.add( cell + n );
 		PointF from = hero.sprite.center();
-		hero.sprite.parent.add( new Lightning( from, DungeonTilemap.raisedTileCenterToWorld( cell ), null ) );
+		MageFX.zap( from, MageFX.middle( cell ) );
+		MageFX.play( FxSheet.S_HIT, from );
 		hero.sprite.place( cell );
 		hero.move( cell, false );
-		sparks( cell, 10 );
+		MageFX.play( FxSheet.S_HIT, cell );
 		Sample.INSTANCE.play( Assets.Sounds.LIGHTNING, 1f, 1.2f );
-		for (Char ch : foesIn( cells )) hurt( hero, ch, MageSpell.FLASH_STEP, 1f );
+		for (Char ch : foesIn( cells )){
+			shock( ch );
+			hurt( hero, ch, MageSpell.FLASH_STEP, 1f );
+		}
 		Dungeon.observe();
 		GameScene.updateFog();
 		done( hero );
 	}
 
-	private static void judgment( Hero hero ){
-		ArrayList<Char> foes = visibleFoes( hero );
-		GameScene.flash( 0x40FFFFC0 );
-		Sample.INSTANCE.play( Assets.Sounds.LIGHTNING, 1f, 0.8f );
-		PixelScene.shake( 2, 0.4f );
-		for (Char ch : foes){
-			PointF at = ch.sprite.center();
-			hero.sprite.parent.add( new Lightning( new PointF( at.x + Random.Float( -8, 8 ), at.y - 70 ), at, null ) );
-			sparks( ch.pos, 6 );
-			if (hurt( hero, ch, MageSpell.JUDGMENT, 1f ) && !Char.hasProp( ch, Char.Property.BOSS )) Buff.prolong( ch, Paralysis.class, 1f );
-		}
-		done( hero );
+	private static void judgment( final Hero hero ){
+		final ArrayList<Char> foes = visibleFoes( hero );
+		int n = 0;
+		for (Char ch : foes) new SheetFX( FxSheet.S_STRIKE ).at( MageFX.floor( ch.pos ) ).delay( 0.12f + 0.05f * (n++ % 5) ).show();
+		MageFX.after( hero.sprite, 0.16f, new Callback() {
+			@Override
+			public void call(){
+				GameScene.flash( 0x28FFFFC0 );
+				Sample.INSTANCE.play( Assets.Sounds.LIGHTNING, 1f, 0.8f );
+				PixelScene.shake( 2, 0.4f );
+				for (Char ch : foes) if (hurt( hero, ch, MageSpell.JUDGMENT, 1f ) && !Char.hasProp( ch, Char.Property.BOSS )) Buff.prolong( ch, Paralysis.class, 1f );
+				done( hero );
+			}
+		} );
+	}
+
+	private static void shock( Char ch ){
+		if (ch.sprite == null) return;
+		MageFX.play( FxSheet.S_HIT, ch.sprite.center() );
+		CellEmitter.center( ch.pos ).burst( SparkParticle.FACTORY, 4 );
 	}
 
 	//정전기 장막: 근접해서 때린 적이 감전됨
@@ -604,6 +666,11 @@ public class MageCast {
 		@Override public int icon(){ return BuffIndicator.IMBUE; }
 		@Override public void tintIcon( Image icon ){ icon.hardlight( 1f, 0.95f, 0.35f ); }
 		@Override public float iconFadePercent(){ return Math.max( 0, (DURATION - visualcooldown()) / DURATION ); }
+		private SheetFX aura;
+		@Override public void fx( boolean on ){
+			if (on && aura == null) aura = new SheetFX( FxSheet.S_AURA ).on( target.sprite, 0, 0 ).loop().fade( 0.75f ).show();
+			else if (!on && aura != null){ aura.killAndErase(); aura = null; }
+		}
 		@Override public String desc(){
 			int l = lvl( (Hero) target );
 			return Messages.get( this, "desc", MageSpell.STATIC_VEIL.min( l ), MageSpell.STATIC_VEIL.max( l ), dispTurns() );
@@ -612,8 +679,8 @@ public class MageCast {
 
 	public static void onHeroDefended( Hero hero, Char enemy ){
 		if (hero.buff( StaticVeil.class ) == null || !foe( enemy ) || !Dungeon.level.adjacent( hero.pos, enemy.pos )) return;
-		if (hero.sprite != null && enemy.sprite != null && hero.sprite.parent != null) hero.sprite.parent.add( new Lightning( hero.sprite.center(), enemy.sprite.center(), null ) );
-		sparks( enemy.pos, 4 );
+		if (hero.sprite != null && enemy.sprite != null && hero.sprite.parent != null) MageFX.zap( hero.sprite.center(), enemy.sprite.center() );
+		if (enemy.sprite != null) shock( enemy );
 		Sample.INSTANCE.play( Assets.Sounds.LIGHTNING, 0.6f, 1.4f );
 		if (hurt( hero, enemy, MageSpell.STATIC_VEIL, 1f ) && Random.Int( 4 ) == 0 && !Char.hasProp( enemy, Char.Property.BOSS )) Buff.prolong( enemy, Paralysis.class, 1f );
 	}
@@ -622,11 +689,12 @@ public class MageCast {
 
 	private static void boulder( final Hero hero, int cell ){
 		final Ballistica b = new Ballistica( hero.pos, cell, Ballistica.MAGIC_BOLT );
-		MageFX.bolt( MageFX.ROCK, hero.sprite.center(), b.collisionPos, EarthParticle.FACTORY, new Callback() {
+		MageFX.fly( FxSheet.E_BOLT, hero.sprite, b.collisionPos, 230f, 0xC09A60, new Callback() {
 			@Override
 			public void call(){
 				Char ch = Actor.findChar( b.collisionPos );
-				CellEmitter.center( b.collisionPos ).burst( Speck.factory( Speck.ROCK ), 5 );
+				MageFX.play( FxSheet.E_HIT, b.collisionPos );
+				CellEmitter.center( b.collisionPos ).burst( Speck.factory( Speck.ROCK ), 3 );
 				Sample.INSTANCE.play( Assets.Sounds.ROCKS, 0.8f, 1.2f );
 				PixelScene.shake( 1, 0.2f );
 				if (foe( ch )){
@@ -640,22 +708,40 @@ public class MageCast {
 		} );
 	}
 
-	private static void grasp( Hero hero, int cell ){
-		ArrayList<Integer> cells = area( cell, 1 );
-		for (int c : cells) CellEmitter.bottom( c ).burst( EarthParticle.FACTORY, 5 );
+	private static void grasp( final Hero hero, int cell ){
+		final ArrayList<Integer> cells = area( cell, 1 );
+		MageFX.circle( cell, School.EARTH );
 		Sample.INSTANCE.play( Assets.Sounds.ROCKS, 0.8f, 1f );
-		for (Char ch : foesIn( cells )) if (hurt( hero, ch, MageSpell.EARTH_GRASP, 1f )) Buff.prolong( ch, Roots.class, 4f );
-		done( hero );
+		final ArrayList<Char> hit = foesIn( cells );
+		for (int c : cells){
+			Char ch = Actor.findChar( c );
+			if (hit.contains( ch )) new SheetFX( FxSheet.E_GRASP ).at( MageFX.floor( c ) ).delay( 0.1f ).show();
+			else if (Dungeon.level.heroFOV[c]) CellEmitter.bottom( c ).burst( EarthParticle.FACTORY, 3 );
+		}
+		MageFX.after( hero.sprite, 0.22f, new Callback() {
+			@Override
+			public void call(){
+				for (Char ch : hit) if (hurt( hero, ch, MageSpell.EARTH_GRASP, 1f )) Buff.prolong( ch, Roots.class, 4f );
+				done( hero );
+			}
+		} );
 	}
 
-	private static void quake( Hero hero ){
-		ArrayList<Integer> cells = area( hero.pos, MageSpell.EARTHQUAKE.range );
-		ArmsFX.ring( ArmsFX.QUAKE, hero.sprite );
+	private static void quake( final Hero hero ){
+		final ArrayList<Integer> cells = area( hero.pos, MageSpell.EARTHQUAKE.range );
+		new SheetFX( FxSheet.E_QUAKE ).at( MageFX.floor( hero.pos ) ).lay();
 		PixelScene.shake( 4, 0.7f );
 		Sample.INSTANCE.play( Assets.Sounds.ROCKS );
-		for (int c : cells) if (Random.Int( 3 ) == 0 && Dungeon.level.heroFOV[c]) CellEmitter.get( c ).start( Speck.factory( Speck.ROCK ), 0.07f, 3 );
-		for (Char ch : foesIn( cells )) if (hurt( hero, ch, MageSpell.EARTHQUAKE, 1f )) Buff.prolong( ch, Cripple.class, 6f );
-		done( hero );
+		MageFX.after( hero.sprite, 0.18f, new Callback() {
+			@Override
+			public void call(){
+				for (Char ch : foesIn( cells )){
+					new SheetFX( FxSheet.E_HIT ).at( MageFX.floor( ch.pos ) ).show();
+					if (hurt( hero, ch, MageSpell.EARTHQUAKE, 1f )) Buff.prolong( ch, Cripple.class, 6f );
+				}
+				done( hero );
+			}
+		} );
 	}
 
 	// ─────────────────────────────── 강철학파
@@ -672,9 +758,10 @@ public class MageCast {
 			return;
 		}
 		final Char to = t;
-		MageFX.bolt( MageFX.BLADE, hero.sprite.center(), to.pos, null, new Callback() {
+		MageFX.fly( FxSheet.T_BOLT, hero.sprite, to.pos, 340f, 0xD0DCEC, new Callback() {
 			@Override
 			public void call(){
+				MageFX.play( FxSheet.T_HIT, to.pos );
 				Sample.INSTANCE.play( Assets.Sounds.HIT_SLASH, 0.8f, 1.2f + 0.1f * n );
 				if (to.isAlive()) hurt( hero, to, MageSpell.BLADE_VOLLEY, 1f );
 				volley( hero, cell, n + 1 );
@@ -728,7 +815,10 @@ public class MageCast {
 				any = true;
 				hurt( hero, ch, MageSpell.BLADE_RING, 1f );
 			}
-			if (any) Sample.INSTANCE.play( Assets.Sounds.HIT_SLASH, 0.7f, 1.3f );
+			if (any){
+				new SheetFX( FxSheet.T_RINGCUT ).on( hero.sprite, 0, 0 ).show();
+				Sample.INSTANCE.play( Assets.Sounds.HIT_SLASH, 0.7f, 1.3f );
+			}
 			if (--left <= 0) detach();
 			spend( TICK );
 			return true;
@@ -743,7 +833,7 @@ public class MageCast {
 			return Messages.get( this, "desc", MageSpell.BLADE_RING.min( l ), MageSpell.BLADE_RING.max( l ), left );
 		}
 		@Override public void fx( boolean on ){
-			if (on) orbit = MageFX.Orbit.on( target.sprite );
+			if (on) orbit = MageFX.Orbit.on( target.sprite, FxSheet.T_ORBIT, 3, 15, 9, 0, 5f, true );
 			else if (orbit != null){ orbit.killAndErase(); orbit = null; }
 		}
 		@Override public void storeInBundle( Bundle bundle ){ super.storeInBundle( bundle ); bundle.put( "left", left ); }
@@ -752,8 +842,16 @@ public class MageCast {
 
 	private static void swordRain( final Hero hero, final int cell ){
 		final ArrayList<Integer> cells = area( cell, 2 );
+		new SheetFX( FxSheet.CIRCLEL_STEEL ).at( MageFX.floor( cell ) ).lay();
 		int n = 0;
-		for (int c : cells) MageFX.fallingBlade( c, 0.03f * (n++ % 9) );
+		for (int c : cells){
+			final PointF at = MageFX.floor( c );
+			at.offset( Random.Float( -3, 3 ), Random.Float( -2, 3 ) );
+			MageFX.fall( FxSheet.T_FALL, at, 0.12f + 0.03f * (n++ * 7 % 11), 0.13f, 70, 0, 0.28f, new Callback() {
+				@Override
+				public void call(){ MageFX.play( FxSheet.T_LAND, at ); }
+			} );
+		}
 		Sample.INSTANCE.playDelayed( Assets.Sounds.HIT_SLASH, 0.3f, 1f, 0.8f );
 		MageFX.after( hero.sprite, 0.45f, new Callback() {
 			@Override
@@ -765,26 +863,29 @@ public class MageCast {
 		} );
 	}
 
-	// ─────────────────────────────── 바람학파
+	// ─────────────────────────────── 폭풍학파 (코드 이름은 WIND)
 
 	private static void windBlade( final Hero hero, int cell ){
 		final Ballistica b = new Ballistica( hero.pos, cell, Ballistica.STOP_SOLID );
 		final int dist = Math.max( 1, Math.min( b.dist, MageSpell.WIND_BLADE.range ) );
 		final int end = b.path.get( Math.min( dist, b.path.size() - 1 ) );
-		MageFX.bolt( MageFX.WIND, hero.sprite.center(), end, null, new Callback() {
+		MageFX.fly( FxSheet.W_BOLT, hero.sprite, end, 290f, 0xB8F4D8, new Callback() {
 			@Override
 			public void call(){
 				ArrayList<Integer> cells = new ArrayList<>( b.subPath( 1, Math.min( dist, b.path.size() - 1 ) ) );
 				Sample.INSTANCE.play( Assets.Sounds.HIT_SLASH, 0.9f, 1.4f );
-				for (Char ch : foesIn( cells )) hurt( hero, ch, MageSpell.WIND_BLADE, 1f );
+				for (Char ch : foesIn( cells )){
+					MageFX.play( FxSheet.W_HIT, ch.sprite.center() );
+					hurt( hero, ch, MageSpell.WIND_BLADE, 1f );
+				}
 				done( hero );
 			}
 		} );
 	}
 
 	private static void gust( final Hero hero, int cell ){
-		final ConeAOE cone = cone( hero, cell, 3, 90, MagicMissile.FORCE_CONE );
-		later( hero, cone, new Callback() {
+		final ConeAOE cone = cone( hero, cell, 3, 90, FxSheet.W_GUST, FxSheet.W_GUSTS );
+		MageFX.after( hero.sprite, 0.18f, new Callback() {
 			@Override
 			public void call(){
 				Sample.INSTANCE.play( Assets.Sounds.MISS, 1f, 0.6f );
@@ -805,25 +906,235 @@ public class MageCast {
 	private static void windWalk( Hero hero ){
 		Buff.prolong( hero, Haste.class, WIND_WALK_TURNS );
 		Buff.prolong( hero, Levitation.class, WIND_WALK_TURNS );
-		ArmsFX.ring( ArmsFX.WIND_RING, hero.sprite );
+		body( hero, FxSheet.W_WALK );
 		Sample.INSTANCE.play( Assets.Sounds.MISS, 1f, 1.3f );
 		done( hero );
 	}
 
-	private static void typhoon( Hero hero, int cell ){
-		ArrayList<Integer> cells = area( cell, 3 );
-		ArrayList<Char> hit = foesIn( cells );
-		MageFX.ring( DungeonTilemap.raisedTileCenterToWorld( cell ), School.WIND.color );
-		WandOfBlastWave.BlastWave.blast( cell, 5f, School.WIND.color );
-		for (int c : cells) if (Dungeon.level.heroFOV[c]) CellEmitter.get( c ).burst( Speck.factory( Speck.WOOL ), 1 );
+	private static void typhoon( final Hero hero, final int cell ){
+		final ArrayList<Integer> cells = area( cell, 3 );
+		new SheetFX( FxSheet.W_TYPHOON ).at( MageFX.floor( cell ) ).lay();
 		Sample.INSTANCE.play( Assets.Sounds.MISS, 1f, 0.5f );
 		Sample.INSTANCE.play( Assets.Sounds.BLAST, 0.6f, 1.3f );
-		//가까운 적부터 가운데로 끌려옴
-		for (Char ch : hit){
-			if (!hurt( hero, ch, MageSpell.TYPHOON, 1f )) continue;
-			Buff.prolong( ch, Vertigo.class, 3f );
-			if (ch.pos != cell && !Char.hasProp( ch, Char.Property.IMMOVABLE )) WandOfBlastWave.throwChar( ch, new Ballistica( ch.pos, cell, Ballistica.STOP_TARGET | Ballistica.STOP_SOLID ), Math.min( 2, Dungeon.level.distance( ch.pos, cell ) ), false, false, MAGIC );
+		MageFX.after( hero.sprite, 0.24f, new Callback() {
+			@Override
+			public void call(){
+				//가까운 적부터 가운데로 끌려옴
+				ArrayList<Char> hit = foesIn( cells );
+				for (Char ch : hit){
+					if (!hurt( hero, ch, MageSpell.TYPHOON, 1f )) continue;
+					Buff.prolong( ch, Vertigo.class, 3f );
+					if (ch.pos != cell && !Char.hasProp( ch, Char.Property.IMMOVABLE )) WandOfBlastWave.throwChar( ch, new Ballistica( ch.pos, cell, Ballistica.STOP_TARGET | Ballistica.STOP_SOLID ), Math.min( 2, Dungeon.level.distance( ch.pos, cell ) ), false, false, MAGIC );
+				}
+				done( hero );
+			}
+		} );
+	}
+
+	// ─────────────────────────────── 성좌의 탑 (12-26)
+
+	//적에게 새겨진 별. 셋이 모이면 터짐
+	public static class StarMark extends FlavourBuff {
+		public static final float DURATION = 10f;
+		{ type = buffType.NEGATIVE; announced = false; }
+
+		private int stars = 0;
+		private MageFX.Orbit orbit;
+
+		public static int on( Char ch ){
+			StarMark m = ch.buff( StarMark.class );
+			return m == null ? 0 : m.stars;
 		}
+
+		public static int minBurst( int lvl ){ return Math.round( 4 + 1.2f * lvl ); }
+		public static int maxBurst( int lvl ){ return Math.round( 8 + 2.2f * lvl ); }
+
+		static void engrave( Hero hero, Char ch ){
+			StarMark m = Buff.affect( ch, StarMark.class );
+			m.postpone( DURATION );
+			if (++m.stars < 3){
+				m.fx( false );
+				m.fx( true );
+				return;
+			}
+			m.detach();
+			int l = lvl( hero );
+			MageFX.play( FxSheet.C_HIT, ch.sprite.center() );
+			Sample.INSTANCE.play( Assets.Sounds.HIT_MAGIC, 1f, 1.5f );
+			ch.damage( Math.round( Random.NormalIntRange( minBurst( l ), maxBurst( l ) ) * MagusTalents.schoolMult( hero ) ), MAGIC );
+			if (!ch.isAlive()) MagusTalents.onSpellKill( hero, ch );
+		}
+
+		@Override public int icon(){ return BuffIndicator.MARK; }
+		@Override public void tintIcon( Image icon ){ icon.hardlight( 0.8f, 0.72f, 1.2f ); }
+		@Override public String iconTextDisplay(){ return Integer.toString( stars ); }
+		@Override public float iconFadePercent(){ return Math.max( 0, (DURATION - visualcooldown()) / DURATION ); }
+		@Override public String desc(){ return Messages.get( this, "desc", stars, dispTurns() ); }
+		@Override public void fx( boolean on ){
+			if (on && stars > 0 && orbit == null) orbit = MageFX.Orbit.on( target.sprite, FxSheet.C_ORB, stars, 8, 3, 9, 2.4f, false );
+			else if (!on && orbit != null){ orbit.killAndErase(); orbit = null; }
+		}
+		@Override public void storeInBundle( Bundle bundle ){ super.storeInBundle( bundle ); bundle.put( "stars", stars ); }
+		@Override public void restoreFromBundle( Bundle bundle ){ super.restoreFromBundle( bundle ); stars = bundle.getInt( "stars" ); }
+	}
+
+	//별똥별: 하늘에서 떨어지므로 사이에 무엇이 있어도 노린 적에게 닿음
+	private static void starfall( final Hero hero, final int cell ){
+		final PointF at = MageFX.middle( cell );
+		Sample.INSTANCE.play( Assets.Sounds.CHARGEUP, 0.6f, 1.8f );
+		MageFX.fall( FxSheet.C_STAR, at, 0.08f, 0.2f, 96, 30, 0, new Callback() {
+			@Override
+			public void call(){
+				MageFX.play( FxSheet.C_HIT, at );
+				Sample.INSTANCE.play( Assets.Sounds.HIT_MAGIC, 1f, 1.3f );
+				Char ch = Actor.findChar( cell );
+				if (foe( ch )) hurt( hero, ch, MageSpell.STARFALL, 1f );
+				done( hero );
+			}
+		} );
+	}
+
+	//은하수: 곧은 길의 적을 모두 꿰뚫고 눈을 멀게 함
+	private static void starRiver( final Hero hero, int cell ){
+		Ballistica b = new Ballistica( hero.pos, cell, Ballistica.STOP_SOLID );
+		int dist = Math.max( 1, Math.min( Math.min( b.dist, MageSpell.STAR_RIVER.range ), b.path.size() - 1 ) );
+		final ArrayList<Integer> cells = new ArrayList<>( b.subPath( 1, dist ) );
+		PointF from = hero.sprite.center(), to = MageFX.middle( b.path.get( dist ) );
+		float far = PointF.distance( from, to );
+		int n = Math.max( 2, Math.round( far / 7 ) );
+		for (int k = 1; k <= n; k++){
+			float p = k / (float) n, wave = 2.5f * (float) Math.sin( k * 0.9f );
+			new SheetFX( FxSheet.C_FLOW ).at( from.x + (to.x - from.x) * p - (to.y - from.y) / far * wave, from.y + (to.y - from.y) * p + (to.x - from.x) / far * wave ).delay( 0.012f * k ).show();
+		}
+		Sample.INSTANCE.play( Assets.Sounds.RAY, 1f, 1.3f );
+		MageFX.after( hero.sprite, 0.16f, new Callback() {
+			@Override
+			public void call(){
+				for (Char ch : foesIn( cells )) if (hurt( hero, ch, MageSpell.STAR_RIVER, 1f )) Buff.prolong( ch, Blindness.class, 3f );
+				done( hero );
+			}
+		} );
+	}
+
+	//별무리: 몸을 도는 별이 매 턴 가까운 적에게 날아감
+	public static class StarGuide extends Buff {
+		public static final int TURNS = 8, RANGE = 5;
+		{ type = buffType.POSITIVE; announced = true; }
+
+		private int left = 0;
+		private MageFX.Orbit orbit;
+
+		public void set( int turns ){
+			left = turns;
+			postpone( 1f );
+		}
+
+		@Override
+		public boolean act(){
+			Hero hero = (Hero) target;
+			Char near = null;
+			for (Char ch : visibleFoes( hero )){
+				int d = Dungeon.level.distance( hero.pos, ch.pos );
+				if (d <= RANGE && (near == null || d < Dungeon.level.distance( hero.pos, near.pos ))) near = ch;
+			}
+			if (near != null){
+				MageFX.fly( FxSheet.C_SHOT, hero.sprite, near.pos, 300f, School.STAR.color, null );
+				Sample.INSTANCE.play( Assets.Sounds.HIT_MAGIC, 0.5f, 1.7f );
+				hurt( hero, near, MageSpell.STAR_GUIDE, 1f );
+			}
+			if (--left <= 0) detach();
+			spend( TICK );
+			return true;
+		}
+
+		@Override public int icon(){ return BuffIndicator.IMBUE; }
+		@Override public void tintIcon( Image icon ){ icon.hardlight( 0.75f, 0.68f, 1.2f ); }
+		@Override public String iconTextDisplay(){ return Integer.toString( left ); }
+		@Override public float iconFadePercent(){ return Math.max( 0, (TURNS - left) / (float) TURNS ); }
+		@Override public String desc(){
+			int l = lvl( (Hero) target );
+			return Messages.get( this, "desc", MageSpell.STAR_GUIDE.min( l ), MageSpell.STAR_GUIDE.max( l ), left );
+		}
+		@Override public void fx( boolean on ){
+			if (on && orbit == null) orbit = MageFX.Orbit.on( target.sprite, FxSheet.C_ORB, 4, 14, 8, 0, 2.6f, false );
+			else if (!on && orbit != null){ orbit.killAndErase(); orbit = null; }
+		}
+		@Override public void storeInBundle( Bundle bundle ){ super.storeInBundle( bundle ); bundle.put( "left", left ); }
+		@Override public void restoreFromBundle( Bundle bundle ){ super.restoreFromBundle( bundle ); left = bundle.getInt( "left" ); }
+	}
+
+	//초신성: 새겨진 별 하나마다 더 아프고, 별은 함께 타 버림
+	private static void supernova( final Hero hero, int cell ){
+		final ArrayList<Integer> cells = area( cell, 2 );
+		new SheetFX( FxSheet.C_NOVA ).at( MageFX.floor( cell ) ).show();
+		Sample.INSTANCE.play( Assets.Sounds.CHARGEUP, 1f, 1.4f );
+		MageFX.after( hero.sprite, 0.27f, new Callback() {
+			@Override
+			public void call(){
+				PixelScene.shake( 3, 0.4f );
+				Sample.INSTANCE.play( Assets.Sounds.BLAST, 1f, 1.4f );
+				for (Char ch : foesIn( cells )){
+					int n = StarMark.on( ch );
+					Buff.detach( ch, StarMark.class );
+					if (hurt( hero, ch, MageSpell.SUPERNOVA, 1f + 0.25f * n )) Buff.prolong( ch, Blindness.class, 3f );
+				}
+				done( hero );
+			}
+		} );
+	}
+
+	// ─────────────────────────────── 모래시계 결사 (12-26)
+
+	private static void clockHand( final Hero hero, int cell ){
+		final Ballistica b = new Ballistica( hero.pos, cell, Ballistica.MAGIC_BOLT );
+		MageFX.fly( FxSheet.H_BOLT, hero.sprite, b.collisionPos, 290f, School.TIME.color, new Callback() {
+			@Override
+			public void call(){
+				Char ch = Actor.findChar( b.collisionPos );
+				MageFX.play( FxSheet.H_HIT, b.collisionPos );
+				if (foe( ch )){
+					Sample.INSTANCE.play( Assets.Sounds.HIT_MAGIC, 1f, 0.8f );
+					if (hurt( hero, ch, MageSpell.CLOCK_HAND, 1f )) Buff.prolong( ch, Slow.class, 3f );
+				} else Dungeon.level.pressCell( b.collisionPos );
+				done( hero );
+			}
+		} );
+	}
+
+	private static void timeRift( Hero hero, int cell ){
+		for (int c : area( cell, 1 )) GameScene.add( Blob.seed( c, 6, TimeWarp.class ) );
+		TimeWarp w = (TimeWarp) Dungeon.level.blobs.get( TimeWarp.class );
+		w.power = lvl( hero );
+		w.open( cell );
+		MageFX.circle( cell, School.TIME );
+		Sample.INSTANCE.play( Assets.Sounds.TELEPORT, 0.8f, 0.7f );
+		done( hero );
+	}
+
+	//되감기: 지난 다섯 턴 가운데 체력이 가장 높았던 때와 지금의 차이 절반을 되돌림
+	public static int rewound( Hero hero ){
+		Mana m = Mana.of( hero );
+		return m == null ? 0 : Math.max( 0, (int) Math.ceil( (Math.min( hero.HT, m.recentPeak() ) - hero.HP) / 2f ) );
+	}
+
+	private static void rewind( Hero hero ){
+		int heal = rewound( hero );
+		body( hero, FxSheet.H_REWIND );
+		Sample.INSTANCE.play( Assets.Sounds.TELEPORT, 1f, 1.4f );
+		if (heal > 0){
+			hero.HP = Math.min( hero.HT, hero.HP + heal );
+			hero.sprite.showStatusWithIcon( CharSprite.POSITIVE, Integer.toString( heal ), FloatingText.HEALING );
+		}
+		Buff.detach( hero, Bleeding.class );
+		Buff.detach( hero, Cripple.class );
+		done( hero );
+	}
+
+	private static void timeStop( Hero hero ){
+		new SheetFX( FxSheet.H_STOP ).at( hero.sprite.center() ).lay();
+		GameScene.flash( 0x30FFD8D8 );
+		Sample.INSTANCE.play( Assets.Sounds.TELEPORT, 1f, 0.5f );
+		Buff.affect( hero, Swiftthistle.TimeBubble.class ).reset( TIME_STOP_TURNS );
 		done( hero );
 	}
 
@@ -883,6 +1194,58 @@ public class MageCast {
 		}
 	}
 
+	//시간의 틈: 안의 적은 느려지고 늙어 감. 자리마다 도는 시계판을 그림
+	public static class TimeWarp extends Field {
+		private ArrayList<Integer> centers = new ArrayList<>();
+
+		@Override protected MageSpell spell(){ return MageSpell.TIME_RIFT; }
+		@Override protected void touch( Char ch ){ Buff.prolong( ch, Slow.class, 2f ); }
+
+		void open( int cell ){
+			if (centers.contains( cell )) return;
+			centers.add( cell );
+			face( cell );
+		}
+
+		private void face( final int cell ){
+			new SheetFX( FxSheet.H_RIFT ){
+				private float shown = 0;
+				@Override
+				public void update(){
+					super.update();
+					boolean live = volume > 0 && cur != null && cur[cell] > 0 && centers.contains( cell );
+					shown = Math.max( 0, Math.min( 1f, shown + (live ? 3f : -3f) * com.watabou.noosa.Game.elapsed ) );
+					alpha( shown );
+					visible = Dungeon.level != null && cell < Dungeon.level.heroFOV.length && Dungeon.level.heroFOV[cell];
+					if (!live && shown <= 0) killAndErase();
+				}
+			}.at( MageFX.floor( cell ) ).loop().lay();
+		}
+
+		@Override
+		protected void evolve(){
+			super.evolve();
+			for (Integer c : centers.toArray( new Integer[0] )) if (off[c] <= 0) centers.remove( c );
+		}
+
+		//불러온 뒤 다시 그림
+		@Override public void use( BlobEmitter emitter ){
+			super.use( emitter );
+			for (int c : centers) face( c );
+		}
+
+		@Override public void storeInBundle( Bundle bundle ){
+			super.storeInBundle( bundle );
+			int[] a = new int[centers.size()];
+			for (int i = 0; i < a.length; i++) a[i] = centers.get( i );
+			bundle.put( "centers", a );
+		}
+		@Override public void restoreFromBundle( Bundle bundle ){
+			super.restoreFromBundle( bundle );
+			if (bundle.contains( "centers" )) for (int c : bundle.getIntArray( "centers" )) centers.add( c );
+		}
+	}
+
 	//조금 뒤에 떨어지는 마법 (유성 낙하): 떨어질 자리를 표시해 둠
 	public static class Delayed extends FlavourBuff {
 		{ revivePersists = false; }
@@ -897,7 +1260,7 @@ public class MageCast {
 				com.shatteredpixel.shatteredpixeldungeon.effects.TargetedCell tc = GameScene.targetedCell( c, s.color(), turns );
 				if (tc != null) tc.pure();
 			}
-			CellEmitter.center( cell ).burst( FlameParticle.FACTORY, 6 );
+			new SheetFX( FxSheet.CIRCLEL_FIRE ).at( MageFX.floor( cell ) ).lay();
 			Sample.INSTANCE.play( Assets.Sounds.CHARGEUP, 1f, 0.7f );
 		}
 
@@ -905,17 +1268,30 @@ public class MageCast {
 		public boolean act(){
 			detach();
 			if (depth != Dungeon.depth || branch != Dungeon.branch || !(target instanceof Hero)) return true;
-			Hero hero = (Hero) target;
+			final Hero hero = (Hero) target;
+			//보이지 않는 곳이면 그림 없이 바로
+			if (!Dungeon.level.heroFOV[cell]){
+				impact( hero );
+				return true;
+			}
+			MageFX.fall( FxSheet.F_METEOR, MageFX.floor( cell ), 0, 0.24f, 110, 110, 0, new Callback() {
+				@Override
+				public void call(){
+					MageFX.play( FxSheet.F_METEOR_HIT, MageFX.floor( cell ) );
+					for (int c : area( cell, 2 )) CellEmitter.get( c ).burst( FlameParticle.FACTORY, 3 );
+					impact( hero );
+					next();
+				}
+			} );
+			return false;
+		}
+
+		private void impact( Hero hero ){
 			ArrayList<Integer> cells = area( cell, 2 );
-			MageFX.meteor( cell );
 			PixelScene.shake( 4, 0.6f );
 			Sample.INSTANCE.play( Assets.Sounds.BLAST );
-			for (int c : cells){
-				if (Dungeon.level.heroFOV[c]) CellEmitter.get( c ).burst( FlameParticle.FACTORY, 6 );
-				if (Dungeon.level.flamable[c]) GameScene.add( Blob.seed( c, 2, com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Fire.class ) );
-			}
+			for (int c : cells) if (Dungeon.level.flamable[c]) GameScene.add( Blob.seed( c, 2, com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Fire.class ) );
 			for (Char ch : foesIn( cells )) if (hurt( hero, ch, MageSpell.METEOR, Dungeon.level.distance( cell, ch.pos ) <= 1 ? 1f : 0.7f )) burn( ch );
-			return true;
 		}
 
 		@Override public void storeInBundle( Bundle b ){ super.storeInBundle( b ); b.put( "cell", cell ); b.put( "depth", depth ); b.put( "branch", branch ); }

@@ -64,7 +64,8 @@ public class ManaRelease extends ArmorAbility {
 		Invisibility.dispel();
 		Buff.prolong( hero, Released.class, DURATION );
 		hero.sprite.operate( hero.pos );
-		MageFX.ring( hero.sprite.center(), 0x6CC8FF );
+		MageFX.circle( hero.sprite, null );
+		MageFX.play( com.shatteredpixel.shatteredpixeldungeon.effects.FxSheet.A_BLINK, hero.sprite.center() );
 		Sample.INSTANCE.play( Assets.Sounds.CHARGEUP );
 		ActionIndicator.refresh();
 		hero.spendAndNext( Actor.TICK );
