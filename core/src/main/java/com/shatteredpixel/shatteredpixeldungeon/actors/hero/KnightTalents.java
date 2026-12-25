@@ -1,0 +1,131 @@
+/*
+ * Mirror Pixel Dungeon (Shattered Pixel Dungeon 모드)
+ * 어나더 전사 '기사단장'의 특성 (12-25)
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ */
+
+package com.shatteredpixel.shatteredpixeldungeon.actors.hero;
+
+import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Barrier;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.KnightGuard;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Swordsmanship;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Weakness;
+import com.shatteredpixel.shatteredpixeldungeon.effects.FloatingText;
+import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
+import com.watabou.utils.Random;
+
+// T1 야전 식사 · 인장의 맹세 · 기선 제압 · 굳건한 자세
+// T2 응수 · 빠른 전환 · 전장의 호흡 · 중갑 숙련 · 집중 유지
+// T3 불굴 · 지휘관의 위압 / 남부 연격의 극치·파고들기·바람 가르기 / 동방 깊은 납도·잔심·칼끝의 고요 / 근위 철벽의 서약·근위의 방패·엄중한 응징
+public class KnightTalents {
+
+	private static int pts( Hero h, Talent t ){
+		return h == null ? 0 : h.pointsInTalent( t );
+	}
+
+	private static void refill( Hero hero, int amount ){
+		KnightGuard g = hero.buff( KnightGuard.class );
+		int n = g == null || amount <= 0 ? 0 : g.refill( amount );
+		if (n > 0 && hero.sprite != null) hero.sprite.showStatusWithIcon( CharSprite.POSITIVE, Integer.toString( n ), FloatingText.SHIELDING );
+	}
+
+	//야전 식사: 음식을 먹으면 인장의 방어막이 최대치의 절반/전부만큼 참
+	public static void onFoodEaten( Hero hero ){
+		int p = pts( hero, Talent.FIELD_MEAL );
+		KnightGuard g = hero.buff( KnightGuard.class );
+		if (p > 0 && g != null) refill( hero, (int) Math.ceil( g.maxShield() * 0.5f * p ) );
+	}
+
+	//인장의 맹세: 인장의 방어막 최대치 +2/3
+	public static int sealBonus( Hero hero ){
+		int p = pts( hero, Talent.SEAL_OATH );
+		return p <= 0 ? 0 : 1 + p;
+	}
+
+	//기선 제압: 체력이 가득 찬 적을 맞히면 기세 +1/2
+	public static int openingBlow( Hero hero, Char enemy ){
+		int p = pts( hero, Talent.OPENING_BLOW );
+		return p > 0 && enemy.HP >= enemy.HT ? p : 0;
+	}
+
+	//굳건한 자세: 방어 자세의 피해 감소 +5/10%p
+	public static float firmStance( Hero hero ){ return 0.05f * pts( hero, Talent.FIRM_STANCE ); }
+
+	//응수: 튕겨 낸 뒤의 다음 근접 공격 피해 +20/40%
+	public static float riposte( Hero hero ){ return 0.2f * pts( hero, Talent.ANSWERING_BLADE ); }
+
+	//빠른 전환: 방어 자세로 바꾸는 즉시 집중 (다시 되기까지 20/12턴). 0이면 특성 없음
+	public static int quickStance( Hero hero ){
+		int p = pts( hero, Talent.QUICK_STANCE );
+		return p <= 0 ? 0 : 28 - 8 * p;
+	}
+
+	//전장의 호흡: 적을 처치하면 인장의 방어막 2/4
+	public static void onKill( Hero hero ){ refill( hero, 2 * pts( hero, Talent.BATTLE_BREATH ) ); }
+
+	//중갑 숙련: 방어 자세에서 방어력이 0~(갑옷 티어 x1/x2)
+	public static int armorBonus( Hero hero ){
+		int p = pts( hero, Talent.HEAVY_TRAINING );
+		Swordsmanship s = p <= 0 ? null : Swordsmanship.of( hero );
+		if (s == null || !s.guarding() || hero.belongings.armor() == null) return 0;
+		return Random.NormalIntRange( 0, hero.belongings.armor().tier * p );
+	}
+
+	//집중 유지: 집중이 차는 데 걸리는 턴 -1/2
+	public static int focusHaste( Hero hero ){ return pts( hero, Talent.KEEN_FOCUS ); }
+
+	//불굴: 쓰러질 순간을 버티면 최대 체력의 15/25/35% 방어막
+	public static void onHeld( Hero hero ){
+		int p = pts( hero, Talent.INDOMITABLE );
+		if (p <= 0) return;
+		int n = Math.round( hero.HT * (0.05f + 0.1f * p) );
+		Buff.affect( hero, Barrier.class ).incShield( n );
+		if (hero.sprite != null) hero.sprite.showStatusWithIcon( CharSprite.POSITIVE, Integer.toString( n ), FloatingText.SHIELDING );
+	}
+
+	//지휘관의 위압: 검술 기술에 맞은 적 약화 2/4/6턴
+	public static void onArtHit( Hero hero, Char enemy ){
+		int p = pts( hero, Talent.COMMANDING_PRESENCE );
+		if (p > 0 && enemy.isAlive()) Buff.prolong( enemy, Weakness.class, 2f * p );
+	}
+
+	// ── 남부 쾌검술
+	//연격의 극치: 연격 최대 +1/2/3
+	public static int flurryBonus( Hero hero ){ return pts( hero, Talent.FLURRY_PEAK ); }
+	//파고들기: 질풍 보법 거리 +1/2/3
+	public static int stepBonus( Hero hero ){ return pts( hero, Talent.DIVE_IN ); }
+	//바람 가르기: 연격이 최대로 쌓인 동안 근접 공격이 방어력의 20/35/50%를 무시
+	public static float windCut( Hero hero ){
+		int p = pts( hero, Talent.WIND_CUT );
+		Swordsmanship s = p <= 0 ? null : Swordsmanship.of( hero );
+		return s != null && s.flurry() >= s.flurryCap() ? 0.05f + 0.15f * p : 0f;
+	}
+
+	// ── 동방 발도술
+	//깊은 납도: 거합 최대 +1/2/3
+	public static int iaiBonus( Hero hero ){ return pts( hero, Talent.DEEP_SHEATH ); }
+	//잔심: 적을 처치하면 거합 1/2/3이 남음
+	public static int lingering( Hero hero ){ return pts( hero, Talent.LINGERING_MIND ); }
+	//칼끝의 고요: 거합이 최대일 때 회피 +20/35/50%
+	public static float stillBlade( Hero hero ){
+		int p = pts( hero, Talent.STILL_BLADE );
+		return p <= 0 ? 0f : 0.05f + 0.15f * p;
+	}
+
+	// ── 왕실 근위 검술
+	//철벽의 서약: 철벽 지속 +1/2/3턴
+	public static int bulwarkTurns( Hero hero ){ return 3 + pts( hero, Talent.BULWARK_OATH ); }
+	//근위의 방패: 튕겨 낼 때마다 방어막 (레벨/10)씩 늘어 1레벨 2/4/6, 20레벨 4/8/12
+	public static int kingsShield( Hero hero ){
+		int p = pts( hero, Talent.ROYAL_SHIELD );
+		return p * (2 + hero.lvl / 10);
+	}
+	//엄중한 응징: 되받아치기의 위력 +10/20/30%p
+	public static float ironOath( Hero hero ){ return 0.1f * pts( hero, Talent.STERN_JUDGMENT ); }
+}

@@ -282,6 +282,25 @@ public enum Talent {
 	ASTRAL_GROWTH(407), SUMMON_DRILL(408), ETHER_BODY(409), RESONANT_REST(410), STAR_ALIGNMENT(411),
 	//소환사 T3 (각성한 유대 · 결정의 메아리)
 	AWAKENED_BOND(412, 3), CRYSTAL_ECHO(413, 3),
+	//모드: 어나더 마법사 '마도사' (12-25, MagusTalents) T1 마력의 만찬 · 간결한 술식 · 마력 회수 · 두꺼운 막
+	MANA_FEAST(426), TERSE_FORMULA(427), MANA_RECLAIM(428), THICK_FILM(429),
+	//마도사 T2 넓은 그릇 · 도약의 요령 · 깊은 상처 · 명상 · 겹친 마탄
+	WIDE_VESSEL(430), BLINK_KNACK(431), DEEP_GASH(432), STILL_MIND(433), TWIN_MISSILE(434),
+	//마도사 T3 과부하 · 마력 치환 / 학파 공통 학파 심화 · 능숙한 시전 · 학파의 극의
+	MANA_OVERLOAD(435, 3), MANA_SHUNT(436, 3),
+	SCHOOL_MASTERY(437, 3), DEFT_CASTING(438, 3), SCHOOL_ESSENCE(439, 3),
+	//마도사 T4 마력 해방: 쏟아지는 힘 · 얇아진 벽 · 이어지는 물결
+	OUTPOURING(440, 4), THIN_WALLS(441, 4), ENDLESS_TIDE(442, 4),
+	//모드: 어나더 전사 '기사단장' (12-25, KnightTalents) T1 야전 식사 · 인장의 맹세 · 기선 제압 · 굳건한 자세
+	FIELD_MEAL(443), SEAL_OATH(444), OPENING_BLOW(445), FIRM_STANCE(446),
+	//기사단장 T2 응수 · 빠른 전환 · 전장의 호흡 · 중갑 숙련 · 집중 유지
+	ANSWERING_BLADE(447), QUICK_STANCE(448), BATTLE_BREATH(449), HEAVY_TRAINING(450), KEEN_FOCUS(451),
+	//기사단장 T3 불굴 · 지휘관의 위압
+	INDOMITABLE(452, 3), COMMANDING_PRESENCE(453, 3),
+	//남부 쾌검술 (연격의 극치 · 파고들기 · 바람 가르기) / 동방 발도술 (깊은 납도 · 잔심 · 칼끝의 고요) / 왕실 근위 검술 (철벽의 서약 · 근위의 방패 · 엄중한 응징)
+	FLURRY_PEAK(454, 3), DIVE_IN(455, 3), WIND_CUT(456, 3),
+	DEEP_SHEATH(457, 3), LINGERING_MIND(458, 3), STILL_BLADE(459, 3),
+	BULWARK_OATH(460, 3), ROYAL_SHIELD(461, 3), STERN_JUDGMENT(462, 3),
 
 	//모드: 마법 기사 T1
 	ETHER_MEAL(305), WEAPON_SENSE(306), DEFT_HANDS(307), ETHER_VEIL(308),
@@ -717,6 +736,8 @@ public enum Talent {
 		com.shatteredpixel.shatteredpixeldungeon.actors.hero.GamblerTalents.onFoodEaten( hero );
 		com.shatteredpixel.shatteredpixeldungeon.actors.hero.GamblerTalents.onFoodEatenToast( hero );
 		com.shatteredpixel.shatteredpixeldungeon.actors.hero.MasterTalents.onFoodEaten( hero );   //모드: 마스터 황금 만찬
+		MagusTalents.onFoodEaten( hero );    //모드: 마도사 마력의 만찬
+		KnightTalents.onFoodEaten( hero );   //모드: 기사단장 야전 식사
 		//모드: 테이머의 나눠 먹는 도시락
 		com.shatteredpixel.shatteredpixeldungeon.actors.mobs.TamerPartner.onFoodEaten( hero );
 		if (hero.hasTalent(ETHER_MEAL)){
@@ -1521,10 +1542,12 @@ public enum Talent {
 		//tier 1
 		switch (cls){
 			case WARRIOR: default:
-				Collections.addAll(tierTalents, HEARTY_MEAL, VETERANS_INTUITION, PROVOKED_ANGER, IRON_WILL);
+				if (cls == HeroClass.WARRIOR && another( cls )) Collections.addAll(tierTalents, FIELD_MEAL, SEAL_OATH, OPENING_BLOW, FIRM_STANCE);
+				else Collections.addAll(tierTalents, HEARTY_MEAL, VETERANS_INTUITION, PROVOKED_ANGER, IRON_WILL);
 				break;
 			case MAGE:
-				Collections.addAll(tierTalents, EMPOWERING_MEAL, SCHOLARS_INTUITION, LINGERING_MAGIC, BACKUP_BARRIER);
+				if (another( cls )) Collections.addAll(tierTalents, MANA_FEAST, TERSE_FORMULA, MANA_RECLAIM, THICK_FILM);
+				else Collections.addAll(tierTalents, EMPOWERING_MEAL, SCHOLARS_INTUITION, LINGERING_MAGIC, BACKUP_BARRIER);
 				break;
 			case ROGUE:
 				Collections.addAll(tierTalents, CACHED_RATIONS, THIEFS_INTUITION, SUCKER_PUNCH, PROTECTIVE_SHADOWS);
@@ -1570,10 +1593,12 @@ public enum Talent {
 		//tier 2
 		switch (cls){
 			case WARRIOR: default:
-				Collections.addAll(tierTalents, IRON_STOMACH, LIQUID_WILLPOWER, RUNIC_TRANSFERENCE, LETHAL_MOMENTUM, IMPROVISED_PROJECTILES);
+				if (cls == HeroClass.WARRIOR && another( cls )) Collections.addAll(tierTalents, ANSWERING_BLADE, QUICK_STANCE, BATTLE_BREATH, HEAVY_TRAINING, KEEN_FOCUS);
+				else Collections.addAll(tierTalents, IRON_STOMACH, LIQUID_WILLPOWER, RUNIC_TRANSFERENCE, LETHAL_MOMENTUM, IMPROVISED_PROJECTILES);
 				break;
 			case MAGE:
-				Collections.addAll(tierTalents, ENERGIZING_MEAL, INSCRIBED_POWER, WAND_PRESERVATION, ARCANE_VISION, SHIELD_BATTERY);
+				if (another( cls )) Collections.addAll(tierTalents, WIDE_VESSEL, BLINK_KNACK, DEEP_GASH, STILL_MIND, TWIN_MISSILE);
+				else Collections.addAll(tierTalents, ENERGIZING_MEAL, INSCRIBED_POWER, WAND_PRESERVATION, ARCANE_VISION, SHIELD_BATTERY);
 				break;
 			case ROGUE:
 				Collections.addAll(tierTalents, MYSTICAL_MEAL, INSCRIBED_STEALTH, WIDE_SEARCH, SILENT_STEPS, ROGUES_FORESIGHT);
@@ -1619,10 +1644,12 @@ public enum Talent {
 		//tier 3
 		switch (cls){
 			case WARRIOR: default:
-				Collections.addAll(tierTalents, HOLD_FAST, STRONGMAN);
+				if (cls == HeroClass.WARRIOR && another( cls )) Collections.addAll(tierTalents, INDOMITABLE, COMMANDING_PRESENCE);
+				else Collections.addAll(tierTalents, HOLD_FAST, STRONGMAN);
 				break;
 			case MAGE:
-				Collections.addAll(tierTalents, DESPERATE_POWER, ALLY_WARP);
+				if (another( cls )) Collections.addAll(tierTalents, MANA_OVERLOAD, MANA_SHUNT);
+				else Collections.addAll(tierTalents, DESPERATE_POWER, ALLY_WARP);
 				break;
 			case ROGUE:
 				Collections.addAll(tierTalents, ENHANCED_RINGS, LIGHT_CLOAK);
@@ -1740,6 +1767,19 @@ public enum Talent {
 				break;
 			case CUTTHROAT:
 				Collections.addAll(tierTalents, CLINGING_BLEND, LAYERED_COAT, OPEN_WOUNDS);
+				break;
+			//모드: 마도사의 학파는 특성을 함께 씀 / 기사단장의 검술 셋
+			case FIRE_SCHOOL: case ICE_SCHOOL: case STORM_SCHOOL: case EARTH_SCHOOL: case STEEL_SCHOOL: case WIND_SCHOOL:
+				Collections.addAll(tierTalents, SCHOOL_MASTERY, DEFT_CASTING, SCHOOL_ESSENCE);
+				break;
+			case SOUTH_SWIFT:
+				Collections.addAll(tierTalents, FLURRY_PEAK, DIVE_IN, WIND_CUT);
+				break;
+			case EAST_IAI:
+				Collections.addAll(tierTalents, DEEP_SHEATH, LINGERING_MIND, STILL_BLADE);
+				break;
+			case ROYAL_GUARD:
+				Collections.addAll(tierTalents, BULWARK_OATH, ROYAL_SHIELD, STERN_JUDGMENT);
 				break;
 			case EDGE_GAMBLER:
 				Collections.addAll(tierTalents, CLIFF_EDGE, GRAINS_TO_MOUNTAIN, STAR_MAJESTY);

@@ -469,6 +469,13 @@ public enum HeroClass {
 		if (this == GAMBLER && com.shatteredpixel.shatteredpixeldungeon.AnotherMode.drawAnother( this )){
 			return new HeroSubClass[]{ HeroSubClass.CHIP_SHOOTER, HeroSubClass.EDGE_GAMBLER };
 		}
+		//모드: 마도사(어나더 마법사)는 학파, 기사단장(어나더 전사)은 검술 (12-25)
+		if (this == MAGE && com.shatteredpixel.shatteredpixeldungeon.AnotherMode.drawAnother( this )){
+			return com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.School.subClasses();
+		}
+		if (this == WARRIOR && com.shatteredpixel.shatteredpixeldungeon.AnotherMode.drawAnother( this )){
+			return new HeroSubClass[]{ HeroSubClass.SOUTH_SWIFT, HeroSubClass.EAST_IAI, HeroSubClass.ROYAL_GUARD };
+		}
 		return subClasses;
 	}
 
@@ -477,6 +484,10 @@ public enum HeroClass {
 			case WARRIOR: default:
 				return new ArmorAbility[]{new HeroicLeap(), new Shockwave(), new Endure()};
 			case MAGE:
+				//모드: 마도사는 지팡이와 막대 대신 마나를 씀
+				if (com.shatteredpixel.shatteredpixeldungeon.AnotherMode.drawAnother( this )){
+					return new ArmorAbility[]{new com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.magus.ManaRelease(), new WarpBeacon()};
+				}
 				return new ArmorAbility[]{new ElementalBlast(), new WildMagic(), new WarpBeacon()};
 			case GAMBLER:   //모드: 운명의 동전 + 아직 도적의 것 둘을 빌림
 				return new ArmorAbility[]{new com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.gambler.FateCoin(), new SmokeBomb(), new DeathMark()};
@@ -505,9 +516,9 @@ public enum HeroClass {
 	public String spritesheet() {
 		switch (this) {
 			case WARRIOR: default:
-				return Assets.Sprites.WARRIOR;
+				return com.shatteredpixel.shatteredpixeldungeon.AnotherMode.drawAnother( WARRIOR ) && this == WARRIOR ? Assets.Sprites.WARRIOR_KNIGHT : Assets.Sprites.WARRIOR;
 			case MAGE:
-				return Assets.Sprites.MAGE;
+				return com.shatteredpixel.shatteredpixeldungeon.AnotherMode.drawAnother( this ) ? Assets.Sprites.MAGE_MAGUS : Assets.Sprites.MAGE;
 			case ROGUE:
 				return Assets.Sprites.ROGUE;
 			case HUNTRESS:

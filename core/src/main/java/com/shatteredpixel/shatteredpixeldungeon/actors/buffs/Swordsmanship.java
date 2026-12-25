@@ -1,0 +1,361 @@
+/*
+ * Mirror Pixel Dungeon (Shattered Pixel Dungeon 모드)
+ * 기사단장의 검술 (12-25): 공격 자세와 방어 자세, 기세, 집중(드워프 수도승처럼 공격 하나를 튕김)과 갈래마다의 고유 효과
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ */
+
+package com.shatteredpixel.shatteredpixeldungeon.actors.buffs;
+
+import com.shatteredpixel.shatteredpixeldungeon.Assets;
+import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
+import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
+import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
+import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
+import com.shatteredpixel.shatteredpixeldungeon.actors.hero.KnightTalents;
+import com.shatteredpixel.shatteredpixeldungeon.actors.hero.sword.SwordStyle;
+import com.shatteredpixel.shatteredpixeldungeon.effects.ArmsFX;
+import com.shatteredpixel.shatteredpixeldungeon.effects.FloatingText;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.MissileWeapon;
+import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
+import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
+import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
+import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
+import com.shatteredpixel.shatteredpixeldungeon.ui.ActionIndicator;
+import com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator;
+import com.shatteredpixel.shatteredpixeldungeon.ui.HeroIcon;
+import com.shatteredpixel.shatteredpixeldungeon.windows.WndSwordArts;
+import com.watabou.noosa.BitmapText;
+import com.watabou.noosa.Image;
+import com.watabou.noosa.Visual;
+import com.watabou.noosa.audio.Sample;
+import com.watabou.utils.Bundle;
+
+public class Swordsmanship extends Buff implements ActionIndicator.Action {
+
+	{
+		type = buffType.POSITIVE;
+		revivePersists = true;
+	}
+
+	public static final int MAX_MOMENTUM = 6;
+	public static final float ATTACK_BONUS = 0.1f, GUARD_WEAK = 0.25f, GUARD_WEAK_ROYAL = 0.1f, GUARD_BLOCK = 0.15f;
+	public static final float FLURRY = 0.07f, IAI = 0.2f, RIPOSTE_SOUTH = 0.5f, RIPOSTE_ROYAL = 0.6f;
+	private static final int FLURRY_CAP = 5, IAI_CAP = 4, GRUDGE_CAP = 4;
+
+	private boolean guard = false;
+	private int momentum = 0;
+	private float calm = 0;            //적이 보이지 않은 턴
+	private boolean focus = false;     //다음 공격 하나를 튕길 준비
+	private float focusIn = 0;
+	private int quickWait = 0;         //유연한 전환을 다시 쓸 때까지
+	private int flurry = 0, flurryLeft = 0;   //남부: 이어서 맞힌 횟수
+	private int iai = 0;               //동방: 거합
+	private boolean struck = false;    //이번 턴에 공격했는지
+	private int grudge = 0;            //왕실: 튕겨 낸 횟수
+	private boolean riposteReady = false;     //응수
+	public boolean art = false;        //검술 기술로 때리는 중 (기세가 오르지 않음)
+	private boolean countering = false;
+	private Char attacker = null;     //방금 공격해 온 적 (defenseSkill → defenseVerb)
+
+	public static Swordsmanship of( Hero hero ){
+		return hero == null ? null : hero.buff( Swordsmanship.class );
+	}
+
+	private Hero hero(){ return (Hero) target; }
+	public SwordStyle style(){ return SwordStyle.of( hero() ); }
+	public boolean guarding(){ return guard; }
+	public int momentum(){ return momentum; }
+	public boolean focused(){ return focus || (target != null && target.buff( Bulwark.class ) != null); }
+	public int focusLeft(){ return (int) Math.ceil( focusIn ); }
+	public int flurry(){ return flurry; }
+	public int flurryCap(){ return FLURRY_CAP + KnightTalents.flurryBonus( hero() ); }
+	public int peekIai(){ return iai; }
+	public int iaiCap(){ return IAI_CAP + KnightTalents.iaiBonus( hero() ); }
+	public int grudge(){ return grudge; }
+
+	private int focusTurns(){ return Math.max( 2, style().focusTurns - KnightTalents.focusHaste( hero() ) ); }
+
+	@Override
+	public boolean attachTo( Char target ){
+		if (!super.attachTo( target )) return false;
+		ActionIndicator.setAction( this );
+		return true;
+	}
+
+	@Override
+	public void detach(){
+		super.detach();
+		ActionIndicator.clearAction( this );
+	}
+
+	private void refresh(){
+		ActionIndicator.refresh();
+		BuffIndicator.refreshHero();
+	}
+
+	@Override
+	public boolean act(){
+		Hero h = hero();
+		SwordStyle st = style();
+		if (quickWait > 0) quickWait--;
+		//적이 보이지 않으면 기세가 천천히 가라앉음
+		if (h.visibleEnemies() == 0){
+			calm++;
+			if (calm >= 5 && momentum > 0){
+				calm = 2;
+				momentum--;
+			}
+		} else calm = 0;
+		//방어 자세: 집중이 차오름
+		if (guard && !focus){
+			focusIn--;
+			if (focusIn <= 0) fillFocus();
+		}
+		//남부: 세 턴 동안 맞히지 못하면 연격이 끊김
+		if (flurry > 0 && --flurryLeft <= 0) flurry = 0;
+		//동방: 검을 휘두르지 않은 턴마다 거합이 쌓임
+		if (st == SwordStyle.EAST && !struck && iai < iaiCap()) iai++;
+		struck = false;
+		refresh();
+		spend( TICK );
+		return true;
+	}
+
+	// ── 자세 (턴을 쓰지 않음)
+	public void swap(){
+		guard = !guard;
+		focus = false;
+		focusIn = focusTurns();
+		if (guard && KnightTalents.quickStance( hero() ) > 0 && quickWait <= 0){
+			quickWait = KnightTalents.quickStance( hero() );
+			fillFocus();
+		}
+		Sample.INSTANCE.play( guard ? Assets.Sounds.HIT_PARRY : Assets.Sounds.MISS, 0.7f, guard ? 0.8f : 1.2f );
+		if (target.sprite != null) target.sprite.showStatus( CharSprite.NEUTRAL, Messages.get( this, guard ? "to_guard" : "to_attack" ) );
+		refresh();
+	}
+
+	public void fillFocus(){
+		focus = true;
+		focusIn = 0;
+		refresh();
+	}
+
+	// ── 기세
+	public void gainMomentum( int n ){
+		momentum = Math.min( MAX_MOMENTUM, momentum + n );
+		calm = 0;
+		refresh();
+	}
+
+	public void spendMomentum( int n ){
+		momentum = Math.max( 0, momentum - n );
+		refresh();
+	}
+
+	public int takeGrudge(){
+		int g = grudge;
+		grudge = 0;
+		return g;
+	}
+
+	public void setIai( int n ){ iai = Math.max( 0, Math.min( iaiCap(), n ) ); }
+
+	//일섬을 마친 뒤: 거합을 비우되, 처치했으면 잔심만큼 남김
+	public void settleIai( Hero hero ){
+		iai = Math.min( iaiCap(), lingering );
+		lingering = 0;
+		refresh();
+	}
+	private int lingering = 0;
+
+	// ── 공격 (Hero.damageRoll · Hero.attackProc · Hero.attackDelay)
+	public static float damageMult( Hero hero ){
+		Swordsmanship s = of( hero );
+		if (s == null || hero.belongings.attackingWeapon() instanceof MissileWeapon) return 1f;
+		SwordStyle st = s.style();
+		float m = s.guard ? 1f - (st == SwordStyle.ROYAL ? GUARD_WEAK_ROYAL : GUARD_WEAK) : 1f + ATTACK_BONUS;
+		if (s.countering) m = 1f;
+		if (st == SwordStyle.EAST) m *= 1f + IAI * s.iai;
+		if (s.riposteReady) m *= 1f + KnightTalents.riposte( hero );
+		return m;
+	}
+
+	public static float attackSpeed( Hero hero ){
+		Swordsmanship s = of( hero );
+		return s == null || s.style() != SwordStyle.SOUTH ? 1f : 1f + FLURRY * s.flurry;
+	}
+
+	public static void onHeroHit( Hero hero, Char enemy ){
+		Swordsmanship s = of( hero );
+		if (s == null || enemy == null || hero.belongings.attackingWeapon() instanceof MissileWeapon) return;
+		s.struck = true;
+		s.riposteReady = false;
+		if (!s.art && !s.countering) s.gainMomentum( 1 + KnightTalents.openingBlow( hero, enemy ) );
+		if (s.style() == SwordStyle.SOUTH){
+			s.flurry = Math.min( s.flurryCap(), s.flurry + 1 );
+			s.flurryLeft = 4;
+		}
+		if (s.style() == SwordStyle.EAST) s.iai = 0;
+		s.refresh();
+	}
+
+	//빗나가도 검을 휘두른 것으로 침
+	public static void onHeroSwing( Hero hero ){
+		Swordsmanship s = of( hero );
+		if (s != null) s.struck = true;
+	}
+
+	public static void onKill( Hero hero ){
+		KnightTalents.onKill( hero );
+		Swordsmanship s = of( hero );
+		if (s != null && s.style() == SwordStyle.EAST) {
+			int back = KnightTalents.lingering( hero );
+			s.lingering = back;
+			s.setIai( Math.max( s.iai, back ) );
+			s.refresh();
+		}
+	}
+
+	// ── 방어 (Hero.defenseSkill · Hero.defenseVerb · Hero.damage)
+	public static boolean parries( Hero hero ){
+		Swordsmanship s = of( hero );
+		return s != null && hero.paralysed == 0 && (s.guard && s.focus || hero.buff( Bulwark.class ) != null);
+	}
+
+	public static float evasionMult( Hero hero ){
+		Swordsmanship s = of( hero );
+		return s != null && s.style() == SwordStyle.EAST && s.iai >= s.iaiCap() ? 1f + KnightTalents.stillBlade( hero ) : 1f;
+	}
+
+	public static void incoming( Hero hero, Char enemy ){
+		Swordsmanship s = of( hero );
+		if (s != null) s.attacker = enemy;
+	}
+
+	public static void parried( Hero hero ){
+		Swordsmanship s = of( hero );
+		s.parried( s.attacker );
+		s.attacker = null;
+	}
+
+	//튕겨 냄: 집중을 쓰고 기세 +2, 갈래마다 반격
+	private void parried( final Char enemy ){
+		final Hero h = hero();
+		boolean wall = h.buff( Bulwark.class ) != null;
+		if (!wall){
+			focus = false;
+			focusIn = focusTurns();
+		}
+		gainMomentum( wall ? 1 : 2 );
+		if (KnightTalents.riposte( h ) > 0) riposteReady = true;
+		SwordStyle st = style();
+		if (st == SwordStyle.EAST) setIai( iai + 2 );
+		if (st == SwordStyle.ROYAL){
+			grudge = Math.min( GRUDGE_CAP, grudge + 1 );
+			int sh = KnightTalents.kingsShield( h );
+			if (sh > 0){
+				Buff.affect( h, Barrier.class ).incShield( sh );
+				h.sprite.showStatusWithIcon( CharSprite.POSITIVE, Integer.toString( sh ), FloatingText.SHIELDING );
+			}
+		}
+		final float back = st == SwordStyle.SOUTH ? RIPOSTE_SOUTH : st == SwordStyle.ROYAL ? RIPOSTE_ROYAL + KnightTalents.ironOath( h ) : 0;
+		if (back > 0 && enemy != null && Dungeon.level.adjacent( h.pos, enemy.pos )){
+			//적의 공격이 끝난 다음 순간에 되받아침
+			Actor.add( new Actor() {
+				{ actPriority = VFX_PRIO; }
+				@Override
+				protected boolean act(){
+					Actor.remove( this );
+					if (enemy.isAlive() && h.isAlive() && Char.foeTarget( enemy )){
+						ArmsFX.slash( ArmsFX.AMBER, h.sprite, enemy.sprite );
+						countering = true;
+						h.attack( enemy, back, 0, Char.INFINITE_ACCURACY );
+						countering = false;
+					}
+					return true;
+				}
+			} );
+		}
+		refresh();
+	}
+
+	public static int reduceDamage( Hero hero, int dmg, Object src ){
+		Swordsmanship s = of( hero );
+		if (s == null || !s.guard || dmg <= 0 || src instanceof Hunger) return dmg;
+		return Math.max( 1, Math.round( dmg * (1f - GUARD_BLOCK - KnightTalents.firmStance( hero )) ) );
+	}
+
+	//철벽: 받는 물리 공격을 모두 튕김
+	public static class Bulwark extends FlavourBuff {
+		{ type = buffType.POSITIVE; announced = true; }
+		@Override public int icon(){ return BuffIndicator.PARRY; }
+		@Override public void tintIcon( Image icon ){ icon.hardlight( 1.2f, 1f, 0.4f ); }
+		@Override public String desc(){ return Messages.get( this, "desc", dispTurns() ); }
+	}
+
+	// ── 보이는 것
+	@Override public int icon(){ return guard ? BuffIndicator.PARRY : BuffIndicator.WEAPON; }
+
+	//방어 자세에서 집중이 차면 금빛
+	@Override public void tintIcon( Image icon ){
+		if (!guard) icon.hardlight( 1f, 0.55f, 0.45f );
+		else if (focus) icon.hardlight( 1.4f, 1.15f, 0.4f );
+		else icon.hardlight( 0.5f, 0.7f, 1.1f );
+	}
+
+	@Override public float iconFadePercent(){ return guard && !focus ? Math.max( 0, Math.min( 1f, focusIn / focusTurns() ) ) : 0; }
+
+	@Override public String iconTextDisplay(){ return Integer.toString( momentum ); }
+
+	@Override public String name(){ return style().title(); }
+
+	@Override
+	public String desc(){
+		SwordStyle st = style();
+		String d = Messages.get( this, guard ? "guard_desc" : "attack_desc", Math.round( 100 * ATTACK_BONUS ),
+				Math.round( 100 * (st == SwordStyle.ROYAL ? GUARD_WEAK_ROYAL : GUARD_WEAK) ), Math.round( 100 * (GUARD_BLOCK + KnightTalents.firmStance( hero() )) ), focusTurns() );
+		d += "\n\n" + (guard ? st.guardDesc() : st.attackDesc());
+		d += "\n\n" + Messages.get( this, "momentum", momentum, MAX_MOMENTUM );
+		if (guard) d += "\n" + (focus ? Messages.get( this, "focus_ready" ) : Messages.get( this, "focus_in", focusLeft() ));
+		if (st == SwordStyle.SOUTH) d += "\n" + Messages.get( this, "flurry", flurry, flurryCap() );
+		if (st == SwordStyle.EAST)  d += "\n" + Messages.get( this, "iai", iai, iaiCap() );
+		if (st == SwordStyle.ROYAL) d += "\n" + Messages.get( this, "grudge", grudge, GRUDGE_CAP );
+		return d;
+	}
+
+	// ── 행동 버튼: 누르면 검술 창, 길게 누르면 자세 바꾸기
+	@Override public String actionName(){ return style().title(); }
+	@Override public int actionIcon(){ return guard ? HeroIcon.STANCE_GUARD : HeroIcon.STANCE_ATTACK; }
+
+	@Override
+	public Visual secondaryVisual(){
+		BitmapText txt = new BitmapText( PixelScene.pixelFont );
+		txt.text( Integer.toString( momentum ) );
+		txt.hardlight( focus ? 0xFFE060 : 0xFFFFFF );
+		txt.measure();
+		return txt;
+	}
+
+	@Override public int indicatorColor(){ return guard ? 0x2C4470 : 0x7A2C22; }
+	@Override public void doAction(){ GameScene.show( new WndSwordArts( this, hero() ) ); }
+	@Override public boolean doLongAction(){ swap(); return true; }
+
+	@Override
+	public void storeInBundle( Bundle b ){
+		super.storeInBundle( b );
+		b.put( "guard", guard ); b.put( "momentum", momentum ); b.put( "focus", focus ); b.put( "focus_in", focusIn ); b.put( "quick", quickWait );
+		b.put( "flurry", flurry ); b.put( "flurry_left", flurryLeft ); b.put( "iai", iai ); b.put( "grudge", grudge ); b.put( "riposte", riposteReady );
+	}
+
+	@Override
+	public void restoreFromBundle( Bundle b ){
+		super.restoreFromBundle( b );
+		guard = b.getBoolean( "guard" ); momentum = b.getInt( "momentum" ); focus = b.getBoolean( "focus" ); focusIn = b.getFloat( "focus_in" ); quickWait = b.getInt( "quick" );
+		flurry = b.getInt( "flurry" ); flurryLeft = b.getInt( "flurry_left" ); iai = b.getInt( "iai" ); grudge = b.getInt( "grudge" ); riposteReady = b.getBoolean( "riposte" );
+	}
+}
