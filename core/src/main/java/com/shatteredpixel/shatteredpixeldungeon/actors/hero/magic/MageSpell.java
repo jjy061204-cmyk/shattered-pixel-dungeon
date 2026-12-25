@@ -118,7 +118,7 @@ public enum MageSpell {
 	}
 
 	public int range( Hero hero ){
-		return this == BLINK ? range + MagusTalents.blinkRange( hero ) : range;
+		return range;
 	}
 
 	public boolean damaging(){ return dmg != null; }
