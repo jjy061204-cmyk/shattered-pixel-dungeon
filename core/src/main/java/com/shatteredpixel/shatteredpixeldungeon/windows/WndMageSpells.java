@@ -70,7 +70,7 @@ public class WndMageSpells extends Window {
 		float gy = msg.bottom() + 4;
 		block( 0, gy, WIDTH, 11, 0xFF060A18 );
 		block( 1, gy + 1, WIDTH - 2, 9, 0xFF101C40 );
-		int fill = Math.round( (WIDTH - 2) * mana.current() / (float) Math.max( 1, mana.max() ) );
+		int fill = Math.round( (WIDTH - 2) * Math.min( 1f, mana.current() / (float) Math.max( 1, mana.max() ) ) );
 		if (fill > 0){
 			block( 1, gy + 1, fill, 9, 0xFF2C62B8 );
 			block( 1, gy + 1, fill, 2, 0xFF62AEEC );

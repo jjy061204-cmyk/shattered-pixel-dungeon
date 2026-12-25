@@ -1,1 +1,1 @@
-n03_magus
+(n10|p16)_archmageS?
