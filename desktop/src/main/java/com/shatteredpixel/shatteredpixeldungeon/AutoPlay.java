@@ -1760,7 +1760,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 	}
 	static String field( Object o, String n ) throws Exception { Field f = o.getClass().getDeclaredField( n ); f.setAccessible( true ); return f.get( o ).toString(); }
 	//어나더 마도사(magus)·기사단장(knight): 시작 장비, 마법 스물여덟, 학파 고르기, 마나 바, 창 / 완전한 인장, 자세·튕기기, 검술 열둘, 버티기, 창. 이름이 n으로 시작하면 뒤집힌 던전이 아닌 보통 던전
-	static final int GI0 = 41;                 //마법 확인을 몇 번째부터 할지 (0이면 처음부터)
+	static final int GI0 = 51;                 //마법 확인을 몇 번째부터 할지 (0이면 처음부터)
 	void bosses( Mana m, int n ) throws Exception { Field f = Mana.class.getDeclaredField( "bosses" ); f.setAccessible( true ); f.set( m, n ); }
 	int gs = 0, gi = 0; static final HeroSubClass[] SCH = { HeroSubClass.FIRE_SCHOOL, HeroSubClass.ICE_SCHOOL, HeroSubClass.STORM_SCHOOL, HeroSubClass.EARTH_SCHOOL, HeroSubClass.STEEL_SCHOOL, HeroSubClass.WIND_SCHOOL, HeroSubClass.STAR_SCHOOL, HeroSubClass.ECLIPSE_SCHOOL };
 	static final HeroSubClass[] STY = { HeroSubClass.NONE, HeroSubClass.SOUTH_SWIFT, HeroSubClass.EAST_IAI, HeroSubClass.ROYAL_GUARD };

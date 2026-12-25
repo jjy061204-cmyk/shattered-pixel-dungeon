@@ -427,6 +427,7 @@ public class Assets {
 		public static final String MONK     = "sprites/monk.png";
 		public static final String WARLOCK  = "sprites/warlock.png";
 		public static final String GOLEM    = "sprites/golem.png";
+		public static final String STONE_GIANT = "sprites/stone_giant.png";   //모드: 대지학파의 바위 거인
 		public static final String STATUE   = "sprites/statue.png";
 		public static final String SUCCUBUS = "sprites/succubus.png";
 		public static final String SCORPIO  = "sprites/scorpio.png";
