@@ -1,0 +1,137 @@
+/*
+ * Mirror Pixel Dungeon (Shattered Pixel Dungeon 모드)
+ * 마도사의 마법 목록 (12-25): 무색 마법 넷은 처음부터, 학파 마법 넷은 전직한 뒤 레벨에 따라
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ */
+
+package com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic;
+
+import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
+import com.shatteredpixel.shatteredpixeldungeon.actors.hero.MagusTalents;
+import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
+
+import java.util.ArrayList;
+
+//피해는 { 최소 기본, 최소 강화당, 최대 기본, 최대 강화당 } — 마도서의 강화 수치를 따름. 피해가 없는 마법은 null
+public enum MageSpell {
+
+	//무색 마법
+	MISSILE ( null, 0, 5,  Aim.BOLT,  99, new float[]{ 2, 1f, 8, 2f } ),
+	SLASH   ( null, 0, 8,  Aim.ENEMY, 4,  new float[]{ 3, 1.2f, 10, 2.3f } ),
+	ARMOR   ( null, 0, 10, Aim.SELF,  0,  null ),
+	BLINK   ( null, 0, 10, Aim.EMPTY, 4,  null ),
+
+	//화염학파
+	FIREBALL    ( School.FIRE, 0, 10, Aim.BOLT, 99, new float[]{ 3, 1.3f, 11, 2.7f } ),
+	FLAME_BREATH( School.FIRE, 1, 9,  Aim.CONE, 4,  new float[]{ 2, 1f, 8, 2.2f } ),
+	FIRE_WALL   ( School.FIRE, 2, 14, Aim.AREA, 6,  new float[]{ 1, 0.5f, 4, 1f } ),
+	METEOR      ( School.FIRE, 3, 30, Aim.AREA, 8,  new float[]{ 8, 3f, 20, 5f } ),
+
+	//냉기학파
+	ICE_LANCE   ( School.ICE, 0, 9,  Aim.BOLT, 99, new float[]{ 4, 1.4f, 12, 2.7f } ),
+	FROST_NOVA  ( School.ICE, 1, 12, Aim.SELF, 2,  new float[]{ 2, 1f, 7, 2f } ),
+	FREEZE      ( School.ICE, 2, 16, Aim.ENEMY, 6, new float[]{ 1, 0.5f, 5, 1f } ),
+	BLIZZARD    ( School.ICE, 3, 30, Aim.AREA, 8,  new float[]{ 2, 0.8f, 6, 1.5f } ),
+
+	//뇌전학파
+	CHAIN       ( School.STORM, 0, 10, Aim.ENEMY, 7, new float[]{ 3, 1.3f, 10, 2.5f } ),
+	FLASH_STEP  ( School.STORM, 1, 12, Aim.EMPTY, 5, new float[]{ 2, 1f, 8, 2.2f } ),
+	STATIC_VEIL ( School.STORM, 2, 14, Aim.SELF, 0,  new float[]{ 2, 0.7f, 6, 1.5f } ),
+	JUDGMENT    ( School.STORM, 3, 30, Aim.SELF, 0,  new float[]{ 5, 2f, 15, 4.2f } ),
+
+	//대지학파
+	BOULDER     ( School.EARTH, 0, 9,  Aim.BOLT, 99, new float[]{ 4, 1.5f, 12, 2.7f } ),
+	EARTH_GRASP ( School.EARTH, 1, 11, Aim.AREA, 6,  new float[]{ 1, 1f, 6, 1.8f } ),
+	STONE_ARMOR ( School.EARTH, 2, 15, Aim.SELF, 0,  null ),
+	EARTHQUAKE  ( School.EARTH, 3, 30, Aim.SELF, 4,  new float[]{ 5, 2f, 14, 4f } ),
+
+	//강철학파: 방어력의 영향을 받는 대신 마법 저항을 받지 않음
+	BLADE_VOLLEY( School.STEEL, 0, 10, Aim.ENEMY, 7, new float[]{ 2, 0.7f, 6, 1.3f } ),
+	STEEL_SKIN  ( School.STEEL, 1, 12, Aim.SELF, 0,  null ),
+	BLADE_RING  ( School.STEEL, 2, 16, Aim.SELF, 1,  new float[]{ 3, 0.9f, 8, 1.8f } ),
+	SWORD_RAIN  ( School.STEEL, 3, 30, Aim.AREA, 8,  new float[]{ 8, 2.7f, 21, 5f } ),
+
+	//바람학파
+	WIND_BLADE  ( School.WIND, 0, 8,  Aim.BOLT, 7,  new float[]{ 2, 1.1f, 9, 2.3f } ),
+	GUST        ( School.WIND, 1, 9,  Aim.CONE, 3,  new float[]{ 1, 0.5f, 4, 1.2f } ),
+	WIND_WALK   ( School.WIND, 2, 12, Aim.SELF, 0,  null ),
+	TYPHOON     ( School.WIND, 3, 30, Aim.AREA, 8,  new float[]{ 5, 2.1f, 14, 4f } );
+
+	//조준: 날아가는 것 · 보이는 적 하나 · 빈 자리 · 부채꼴 · 자리(그 둘레) · 자신
+	public enum Aim { BOLT, ENEMY, EMPTY, CONE, AREA, SELF }
+
+	//학파 마법을 배우는 레벨 (0·1번은 전직하자마자)
+	public static final int[] LEARN = { 0, 0, 15, 20 };
+
+	public static final int ICON_BASE = 192;
+
+	public final School school;
+	public final int order, baseCost, range;
+	public final Aim aim;
+	private final float[] dmg;
+
+	MageSpell( School school, int order, int cost, Aim aim, int range, float[] dmg ){
+		this.school = school;
+		this.order = order;
+		this.baseCost = cost;
+		this.aim = aim;
+		this.range = range;
+		this.dmg = dmg;
+	}
+
+	public int icon(){ return ICON_BASE + ordinal(); }
+
+	public int color(){ return school == null ? 0x6CC8FF : school.color; }
+
+	public String title(){ return Messages.get( MageSpell.class, name().toLowerCase() ); }
+
+	//배울 수 있는 마법인지 (학파가 맞는지)
+	public boolean owned( Hero hero ){
+		return school == null || school == School.of( hero );
+	}
+
+	public int learnLevel(){ return school == null ? 0 : LEARN[order]; }
+
+	public boolean learned( Hero hero ){
+		return owned( hero ) && hero.lvl >= learnLevel();
+	}
+
+	public int cost( Hero hero ){
+		return MagusTalents.cost( hero, this );
+	}
+
+	public int range( Hero hero ){
+		return this == BLINK ? range + MagusTalents.blinkRange( hero ) : range;
+	}
+
+	public boolean damaging(){ return dmg != null; }
+
+	public int min( int lvl ){ return Math.max( 1, Math.round( dmg[0] + dmg[1] * lvl ) ); }
+	public int max( int lvl ){ return Math.max( min( lvl ), Math.round( dmg[2] + dmg[3] * lvl ) ); }
+
+	public String desc( Hero hero, int lvl ){
+		String k = name().toLowerCase() + "_desc";
+		if (this == ARMOR)            return Messages.get( MageSpell.class, k, com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ManaArmor.power( hero ) );
+		if (this == BLINK)            return Messages.get( MageSpell.class, k, range( hero ), MageCast.blinkCooldown( hero ) );
+		if (this == STONE_ARMOR)      return Messages.get( MageSpell.class, k, MageCast.stoneArmor( lvl ) );
+		if (this == STEEL_SKIN)       return Messages.get( MageSpell.class, k, Math.round( 100 * MageCast.SteelSkin.REDUCTION ), (int) MageCast.SteelSkin.DURATION );
+		if (this == WIND_WALK)        return Messages.get( MageSpell.class, k, (int) MageCast.WIND_WALK_TURNS );
+		return Messages.get( MageSpell.class, k, min( lvl ), max( lvl ) );
+	}
+
+	public static ArrayList<MageSpell> colorless(){
+		ArrayList<MageSpell> l = new ArrayList<>();
+		for (MageSpell s : values()) if (s.school == null) l.add( s );
+		return l;
+	}
+
+	public static ArrayList<MageSpell> ofSchool( School school ){
+		ArrayList<MageSpell> l = new ArrayList<>();
+		if (school != null) for (MageSpell s : values()) if (s.school == school) l.add( s );
+		return l;
+	}
+}

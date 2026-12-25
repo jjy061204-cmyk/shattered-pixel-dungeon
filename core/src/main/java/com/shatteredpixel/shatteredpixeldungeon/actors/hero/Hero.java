@@ -659,6 +659,12 @@ public class Hero extends Char {
 		if (buff(RoundShield.GuardTracker.class) != null){
 			return INFINITE_EVASION;
 		}
+
+		//모드: 기사단장 — 방어 자세의 집중으로 공격을 튕김
+		if (com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Swordsmanship.parries( this )){
+			com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Swordsmanship.incoming( this, enemy );
+			return INFINITE_EVASION;
+		}
 		
 		float evasion = defenseSkill;
 		
@@ -687,6 +693,8 @@ public class Hero extends Char {
 		evasion *= com.shatteredpixel.shatteredpixeldungeon.actors.buffs.CoinFlip.evasionMult( this );   //모드: 운명의 동전 그림자 걸음
 		//모드: 공포 영화의 여운
 		evasion *= com.shatteredpixel.shatteredpixeldungeon.actors.buffs.MovieAfterglow.evasionMult( this );
+		//모드: 동방 발도술 칼끝의 고요
+		evasion *= com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Swordsmanship.evasionMult( this );
 		
 		if (paralysed > 0) {
 			evasion /= 2;
@@ -720,6 +728,13 @@ public class Hero extends Char {
 			BuffIndicator.refreshHero();
 			Sample.INSTANCE.play(Assets.Sounds.HIT_PARRY, 1, Random.Float(0.96f, 1.05f));
 			return Messages.get(RoundShield.GuardTracker.class, "guarded");
+		}
+
+		//모드: 기사단장의 튕기기
+		if (com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Swordsmanship.parries( this )){
+			com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Swordsmanship.parried( this );
+			if (sprite != null && sprite.visible) Sample.INSTANCE.play(Assets.Sounds.HIT_PARRY, 1, Random.Float(0.96f, 1.05f));
+			return Messages.get(com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Swordsmanship.class, "parried");
 		}
 
 		if (buff(MonkEnergy.MonkAbility.Focus.FocusBuff.class) != null){
@@ -759,6 +774,10 @@ public class Hero extends Char {
 
 		//모드: 에테르 갑주
 		dr += com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.magicknight.EtherArmor.drBonus( this );
+		//모드: 마도사 마나 아머·강철학파, 기사단장 중갑 숙련
+		dr += com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ManaArmor.drBonus( this );
+		dr += com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageCast.drBonus( this );
+		dr += KnightTalents.armorBonus( this );
 		
 		return dr;
 	}
@@ -801,6 +820,8 @@ public class Hero extends Char {
 		dmg = Math.round( dmg * MasterTalents.starMajesty( this ) );
 		//모드: 액션 영화의 여운
 		dmg = Math.round( dmg * com.shatteredpixel.shatteredpixeldungeon.actors.buffs.MovieAfterglow.damageMult( this ) );
+		//모드: 기사단장의 자세와 검술
+		dmg = Math.round( dmg * com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Swordsmanship.damageMult( this ) );
 
 		if (dmg < 0) dmg = 0;
 		return dmg;
@@ -906,6 +927,8 @@ public class Hero extends Char {
 		}
 		//모드: 운명의 동전 질풍 (공격 속도 +50%)
 		delay /= com.shatteredpixel.shatteredpixeldungeon.actors.buffs.CoinFlip.attackSpeed( this );
+		//모드: 남부 쾌검술의 연격
+		delay /= com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Swordsmanship.attackSpeed( this );
 
 		if (!RingOfForce.fightingUnarmed(this)) {
 			
@@ -1745,6 +1768,8 @@ public class Hero extends Char {
 		
 		//모드: 자객이 무기에 바른 기름
 		damage = com.shatteredpixel.shatteredpixeldungeon.items.BladeOil.onAttack( this, enemy, damage, wep );
+		//모드: 기사단장의 기세
+		com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Swordsmanship.onHeroHit( this, enemy );
 
 		switch (subClass) {
 		case SNIPER:
@@ -1785,6 +1810,8 @@ public class Hero extends Char {
 
 		//모드: 에테르 갑주의 에테르 가시
 		com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.magicknight.EtherArmor.onHeroDefended( this, enemy );
+		//모드: 마도사 정전기 장막·칼날 고리
+		com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageCast.onHeroDefended( this, enemy );
 
 
 		if (damage > 0 && subClass == HeroSubClass.BERSERKER){
@@ -1864,6 +1891,12 @@ public class Hero extends Char {
 		}
 		//모드: 역전의 영약 · 배수진의 영약
 		dmg = com.shatteredpixel.shatteredpixeldungeon.items.platinum.PlatinumTonic.onHeroDamaged( this, dmg );
+		//모드: 마도사 — 마나 아머(마법 한 번을 지움)·강철 살결·마력 치환
+		dmg = com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ManaArmor.onHeroDamaged( this, dmg, src );
+		dmg = com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageCast.reduceDamage( this, dmg );
+		//모드: 기사단장 — 방어 자세
+		dmg = com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Swordsmanship.reduceDamage( this, dmg, src );
+		dmg = MagusTalents.onHeroDamaged( this, dmg, src );
 
 		//regular damage interrupt, triggers on any damage except specific mild DOT effects
 		// unless the player recently hit 'continue moving', in which case this is ignored

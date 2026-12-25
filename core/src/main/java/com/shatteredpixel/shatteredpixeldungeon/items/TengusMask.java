@@ -70,6 +70,11 @@ public class TengusMask extends Item {
 			
 			curUser = hero;
 
+			//모드: 마도사는 가면으로도 학파를 고름 (개발자 상자·뒤집힌 던전)
+			if (com.shatteredpixel.shatteredpixeldungeon.AnotherMode.isMagus( hero )){
+				if (hero.subClass == HeroSubClass.NONE) GameScene.show( new com.shatteredpixel.shatteredpixeldungeon.windows.WndSchools( this, hero ) );
+				return;
+			}
 			GameScene.show( new WndChooseSubclass( this, hero ) );
 			
 		}

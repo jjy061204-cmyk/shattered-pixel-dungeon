@@ -38,6 +38,19 @@ public class TargetedCell extends Image implements Bundlable {
 	public int color = DEFAULT_COLOR;
 	public static final int DEFAULT_COLOR = 0xFF0000;
 
+	//모드: 원작 그림이 노랑이라 곱하기만으로는 푸른빛이 나지 않음 → 푸른 예고(대마법사·마도사)는 푸른빛을 더해 제 색으로
+	public boolean pure = false;
+
+	public TargetedCell pure(){
+		pure = true;
+		rm = ((color >> 16) & 0xFF) / 255f;
+		gm = ((color >> 8) & 0xFF) / 212f;
+		bm = 0;
+		ra = ga = 0;
+		ba = (color & 0xFF) / 255f;
+		return this;
+	}
+
 	private float alpha;
 
 	public static SparseArray<TargetedCell> cells = new SparseArray<>();
@@ -48,6 +61,7 @@ public class TargetedCell extends Image implements Bundlable {
 
 	public void reset( int pos, float time, int color ){
 		this.color = color;
+		pure = false;
 		copy(Icons.get(Icons.TARGET));
 		origin.set( width/2f );
 		camera = null;

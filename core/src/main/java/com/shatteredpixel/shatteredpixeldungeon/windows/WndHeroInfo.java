@@ -60,10 +60,12 @@ public class WndHeroInfo extends WndTabbed {
 		Image tabIcon;
 		switch (cl){
 			case WARRIOR: default:
-				tabIcon = new ItemSprite(ItemSpriteSheet.SEAL, null);
+				tabIcon = new ItemSprite(cl == HeroClass.WARRIOR && com.shatteredpixel.shatteredpixeldungeon.AnotherMode.drawAnother(cl)
+						? ItemSpriteSheet.COMPLETE_SEAL : ItemSpriteSheet.SEAL, null);
 				break;
 			case MAGE:
-				tabIcon = new ItemSprite(ItemSpriteSheet.MAGES_STAFF, null);
+				tabIcon = new ItemSprite(com.shatteredpixel.shatteredpixeldungeon.AnotherMode.drawAnother(cl)
+						? ItemSpriteSheet.ARCANE_TOME : ItemSpriteSheet.MAGES_STAFF, null);
 				break;
 			case ROGUE:
 				tabIcon = new ItemSprite(ItemSpriteSheet.ARTIFACT_CLOAK, null);
@@ -142,15 +144,29 @@ public class WndHeroInfo extends WndTabbed {
 
 		if (Badges.isUnlocked(Badges.Badge.BOSS_SLAIN_2) || DeviceCompat.isDebug()) {
 			subclassInfo = new SubclassInfoTab(cl);
-			add(subclassInfo);
 			subclassInfo.setSize(WIDTH, MIN_HEIGHT);
-			finalHeight = (int)Math.max(finalHeight, subclassInfo.height());
+			//모드: 전직이 여섯인 마도사는 길어서 넘치면 스크롤
+			final Component subView;
+			if (subclassInfo.height() > maxH){
+				subclassInfo.setSize( WIDTH - 4, MIN_HEIGHT );
+				subScroll = new ScrollPane( subclassInfo );
+				add( subScroll );
+				subScroll.setRect( 0, 0, WIDTH, maxH );
+				subView = subScroll;
+				finalHeight = (int)Math.max(finalHeight, maxH);
+			} else {
+				add(subclassInfo);
+				subView = subclassInfo;
+				finalHeight = (int)Math.max(finalHeight, subclassInfo.height());
+			}
 
-			add(new IconTab(new ItemSprite(ItemSpriteSheet.MASK, null)) {
+			//모드: 마도사의 세부 직업은 가면이 아니라 마법서로 정해짐
+			add(new IconTab(new ItemSprite(cl == HeroClass.MAGE && com.shatteredpixel.shatteredpixeldungeon.AnotherMode.drawAnother(cl)
+					? ItemSpriteSheet.SCHOOL_GRIMOIRE : ItemSpriteSheet.MASK, null)) {
 				@Override
 				protected void select(boolean value) {
 					super.select(value);
-					subclassInfo.visible = subclassInfo.active = value;
+					subView.visible = subView.active = value;
 				}
 			});
 		}
@@ -181,10 +197,11 @@ public class WndHeroInfo extends WndTabbed {
 
 	}
 
-	private ScrollPane heroScroll;
+	private ScrollPane heroScroll, subScroll;
 
 	private void placeHeroScroll(){
 		if (heroScroll != null) heroScroll.setRect( heroScroll.left(), heroScroll.top(), heroScroll.width(), heroScroll.height() );
+		if (subScroll != null) subScroll.setRect( subScroll.left(), subScroll.top(), subScroll.width(), subScroll.height() );
 	}
 
 	@Override
@@ -276,11 +293,30 @@ public class WndHeroInfo extends WndTabbed {
 							new ItemSprite(ItemSpriteSheet.SCROLL_ISAZ)};
 					break;
 				case WARRIOR: default:
+					if (another){
+						//기사단장: 완전한 인장 · 자세 · 튕기기와 기세 · 검술 · 시작 장비 · 감정
+						icons = new Image[]{ new ItemSprite(ItemSpriteSheet.COMPLETE_SEAL),
+								new com.shatteredpixel.shatteredpixeldungeon.ui.HeroIcon(com.shatteredpixel.shatteredpixeldungeon.ui.HeroIcon.STANCE_ATTACK),
+								new com.shatteredpixel.shatteredpixeldungeon.ui.HeroIcon(com.shatteredpixel.shatteredpixeldungeon.ui.HeroIcon.STANCE_GUARD),
+								new com.shatteredpixel.shatteredpixeldungeon.ui.HeroIcon(com.shatteredpixel.shatteredpixeldungeon.ui.HeroIcon.SOUTH_SWIFT),
+								new ItemSprite(ItemSpriteSheet.WORN_SHORTSWORD),
+								new ItemSprite(ItemSpriteSheet.SCROLL_ISAZ)};
+						break;
+					}
 					icons = new Image[]{ new ItemSprite(ItemSpriteSheet.SEAL),
 							new ItemSprite(ItemSpriteSheet.WORN_SHORTSWORD),
 							new ItemSprite(ItemSpriteSheet.SCROLL_ISAZ)};
 					break;
 				case MAGE:
+					if (another){
+						//마도사: 마도서 · 무색 마법 · 마나 · 학파 · 막대 · 감정
+						icons = new Image[]{ new ItemSprite(ItemSpriteSheet.ARCANE_TOME),
+								new com.shatteredpixel.shatteredpixeldungeon.ui.HeroIcon(com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageSpell.MISSILE.icon()),
+								new com.shatteredpixel.shatteredpixeldungeon.ui.HeroIcon(com.shatteredpixel.shatteredpixeldungeon.ui.HeroIcon.MANA_RELEASE),
+								new ItemSprite(ItemSpriteSheet.SCHOOL_GRIMOIRE),
+								new ItemSprite(ItemSpriteSheet.SCROLL_ISAZ)};
+						break;
+					}
 					icons = new Image[]{ new ItemSprite(ItemSpriteSheet.MAGES_STAFF),
 							new ItemSprite(ItemSpriteSheet.WAND_MAGIC_MISSILE),
 							new ItemSprite(ItemSpriteSheet.SCROLL_ISAZ)};

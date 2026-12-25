@@ -71,6 +71,13 @@ public class StatusPane extends Component {
 	private BitmapText level;
 
 	private BuffIndicator buffs;
+
+	//모드: 마도사의 마나 바 (interfaces/mana_bar.png) — 체력바 바로 밑의 파란 막대. 큰 화면 틀에서는 경험치 막대 밑
+	private NinePatch manaFrame;
+	private Image manaBar;
+	private BitmapText manaText;
+	private int manaWidth = 44, oldMana = -1, oldMaxMana = -1;
+	public static final int MANA_STRIP = 9;   //큰 틀에서 아래로 더 차지하는 높이
 	private Compass compass;
 
 	private BusyIndicator busy;
@@ -174,6 +181,18 @@ public class StatusPane extends Component {
 		level.hardlight( 0xFFFFAA );
 		add( level );
 
+		if (com.shatteredpixel.shatteredpixeldungeon.AnotherMode.isMagus( Dungeon.hero )){
+			String ma = Assets.Interfaces.MANA_BAR;
+			manaFrame = large ? new NinePatch( ma, 0, 16, 132, 9, 2 ) : new NinePatch( ma, 0, 0, 48, 6, 2, 0, 8, 0 );
+			add( manaFrame );
+			manaBar = large ? new Image( ma, 0, 25, 128, 7 ) : new Image( ma, 0, 8, 44, 4 );
+			add( manaBar );
+			manaText = new BitmapText( PixelScene.pixelFont );
+			manaText.hardlight( 0xD8F0FF );
+			manaText.alpha( 0.7f );
+			add( manaText );
+		}
+
 		buffs = new BuffIndicator( Dungeon.hero, large );
 		add( buffs );
 
@@ -227,6 +246,14 @@ public class StatusPane extends Component {
 			//little extra for 14th buff
 			buffs.setRect(x + 31, y, 142, 16);
 
+			if (manaFrame != null){
+				manaFrame.x = x + 28;
+				manaFrame.y = y + 39;
+				manaBar.x = x + 30;
+				manaBar.y = y + 39;
+				layoutManaText();
+			}
+
 			busy.x = x + bg.width + 1;
 			busy.y = y + bg.height - 9;
 		} else {
@@ -278,13 +305,48 @@ public class StatusPane extends Component {
 			if (buffBarRowAdjusts != null){
 				buffs.rowHeightAdjusts = buffBarRowAdjusts;
 			}
-			buffs.setRect( x + heroPaneWidth + 1, y + 8, 55, 16 );
+			if (manaFrame != null){
+				manaWidth = Math.max( 20, Math.min( 44, hpBarMaxWidth - 6 ) );
+				manaFrame.x = x + heroPaneWidth - 1;
+				manaFrame.y = y + 8;
+				manaFrame.size( manaWidth + 4, 6 );
+				manaBar.frame( 44 - manaWidth, 8, manaWidth, 4 );
+				manaBar.x = x + heroPaneWidth;
+				manaBar.y = y + 8;
+				manaText.scale.set( PixelScene.align( 0.5f ) );
+				layoutManaText();
+			}
+			//마나 바가 있으면 그만큼 아래로
+			buffs.setRect( x + heroPaneWidth + 1, y + (manaFrame != null ? 14 : 8), 55, 16 );
 
 			busy.x = x + 1;
 			busy.y = y + 37;
 		}
 
 		counter.point(busy.center());
+	}
+
+	private void layoutManaText(){
+		if (large){
+			manaText.x = manaBar.x + (128 - manaText.width()) / 2f;
+			manaText.y = manaBar.y;
+		} else {
+			manaText.x = manaBar.x + 1;
+			manaText.y = manaBar.y + (4 - (manaText.baseLine() + manaText.scale.y)) / 2f - 0.001f;
+		}
+		PixelScene.align( manaText );
+	}
+
+	private void updateMana(){
+		com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Mana m = com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Mana.of( Dungeon.hero );
+		int now = m == null ? 0 : m.current(), max = m == null ? 1 : Math.max( 1, m.max() );
+		manaBar.scale.x = Math.min( 1f, now / (float) max );
+		if (now == oldMana && max == oldMaxMana) return;
+		oldMana = now;
+		oldMaxMana = max;
+		manaText.text( now + "/" + max );
+		manaText.measure();
+		layoutManaText();
 	}
 	
 	private static final int[] warningColors = new int[]{0x660000, 0xCC0000, 0x660000};
@@ -341,6 +403,8 @@ public class StatusPane extends Component {
 			oldShield = shield;
 			oldMax = max;
 		}
+
+		if (manaFrame != null) updateMana();
 
 		if (large) {
 			exp.scale.x = (128 / exp.width) * Dungeon.hero.exp / Dungeon.hero.maxExp();
@@ -403,6 +467,11 @@ public class StatusPane extends Component {
 		hpText.alpha(0.6f*value);
 		exp.alpha(value);
 		if (expText != null) expText.alpha(0.6f*value);
+		if (manaFrame != null){
+			manaFrame.alpha(value);
+			manaBar.alpha(value);
+			manaText.alpha(0.7f*value);
+		}
 		level.alpha(value);
 		compass.alpha(value);
 		busy.alpha(value);

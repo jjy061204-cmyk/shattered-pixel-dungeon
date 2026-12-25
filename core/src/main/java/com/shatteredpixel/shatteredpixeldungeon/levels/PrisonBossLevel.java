@@ -548,7 +548,7 @@ public class PrisonBossLevel extends Level {
 		}
 		@Override
 		public String desc(int tileX, int tileY) {
-			return Messages.get(PrisonBossLevel.class, "rift_desc");
+			return Messages.get(PrisonBossLevel.class, com.shatteredpixel.shatteredpixeldungeon.AnotherMode.isMagus( Dungeon.hero ) ? "rift_desc_magus" : "rift_desc");
 		}
 	}
 
@@ -780,7 +780,8 @@ public class PrisonBossLevel extends Level {
 	
 	@Override
 	protected void createMobs() {
-		tengu = new Tengu(); //We want to keep track of tengu independently of other mobs, he's not always in the level.
+		//모드: 마도사의 10층 보스는 갇힌 대마법사
+		tengu = com.shatteredpixel.shatteredpixeldungeon.AnotherMode.isMagus( Dungeon.hero ) ? new com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Archmage() : new Tengu(); //We want to keep track of tengu independently of other mobs, he's not always in the level.
 	}
 	
 	public Actor addRespawner() {

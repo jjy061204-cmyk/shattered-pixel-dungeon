@@ -1171,6 +1171,7 @@ public abstract class Mob extends Char {
 			com.shatteredpixel.shatteredpixeldungeon.items.OilKit.onKill( this );   //모드: 자객이 짐승 기름을 거둠
 
 			if (cause == Dungeon.hero || cause instanceof Weapon || cause instanceof Weapon.Enchantment){
+				com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Swordsmanship.onKill( Dungeon.hero );   //모드: 기사단장
 				if (Dungeon.hero.hasTalent(Talent.LETHAL_MOMENTUM)
 						&& Random.Float() < 0.34f + 0.33f* Dungeon.hero.pointsInTalent(Talent.LETHAL_MOMENTUM)){
 					Buff.affect(Dungeon.hero, Talent.LethalMomentumTracker.class, 0f);

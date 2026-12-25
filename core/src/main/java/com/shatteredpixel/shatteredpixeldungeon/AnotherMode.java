@@ -17,7 +17,7 @@ import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
 
 //어나더 캐릭터: 기본 캐릭터로 한 번 클리어하면(옌더의 부적을 들고 끝내면) 열리는 또 다른 모습.
-//영웅 선택 화면에서 기본 캐릭터와 바꿔 고를 수 있음. 지금 있는 것: 도박사 ↔ 마스터, 테이머 ↔ 소환사(12-21)
+//영웅 선택 화면에서 기본 캐릭터와 바꿔 고를 수 있음. 지금 있는 것: 도박사 ↔ 마스터, 테이머 ↔ 소환사(12-21), 전사 ↔ 기사단장·마법사 ↔ 마도사(12-25)
 // - 해금은 기기 설정에 저장 (영웅별 "another_<영웅>")
 // - 고른 판은 영웅에 another로 저장
 public class AnotherMode {
@@ -27,7 +27,7 @@ public class AnotherMode {
 
 	//어나더 모습이 만들어져 있는 영웅
 	public static boolean supported( HeroClass cls ){
-		return cls == HeroClass.GAMBLER || cls == HeroClass.TAMER;
+		return cls == HeroClass.GAMBLER || cls == HeroClass.TAMER || cls == HeroClass.WARRIOR || cls == HeroClass.MAGE;
 	}
 
 	private static String key( HeroClass cls ){
@@ -110,6 +110,16 @@ public class AnotherMode {
 		return hero != null && hero.another && hero.heroClass == HeroClass.GAMBLER;
 	}
 
+	//어나더 전사 '기사단장' (12-25): 완전한 인장과 검술 (actors/buffs/KnightGuard·Swordsmanship, actors/hero/sword)
+	public static boolean isKnight( Hero hero ){
+		return hero != null && hero.another && hero.heroClass == HeroClass.WARRIOR;
+	}
+
+	//어나더 마법사 '마도사' (12-25): 마나와 마도서, 학파 (actors/buffs/Mana, actors/hero/magic)
+	public static boolean isMagus( Hero hero ){
+		return hero != null && hero.another && hero.heroClass == HeroClass.MAGE;
+	}
+
 	//어나더 테이머 '소환사'
 	//소환사: 받는 모든 피해 +15% (Hero.damage)
 	public static final float SUMMONER_FRAIL = 0.15f;
@@ -141,8 +151,24 @@ public class AnotherMode {
 		return isSummoner( Dungeon.hero );
 	}
 
+	//기사단장·마도사: 원래 직업의 갑옷 능력을 함께 쓰는 자리에서만 이름을 바꿔 보여 줌
+	private static final String[] ARMOR_KEYS = { "actors.hero.abilities.warrior.", "actors.hero.abilities.mage.", "actors.hero.talent.", "items.armor.warriorarmor.", "items.armor.magearmor.", "items.quest.escapecrystal.leaving_seal" };
+	private static final String[][] KNIGHT_WORDS = { {"전사는", "기사단장은"}, {"전사가", "기사단장이"}, {"전사를", "기사단장을"}, {"전사와", "기사단장과"}, {"전사로", "기사단장으로"}, {"전사", "기사단장"}, {"부러진 인장", "완전한 인장"}, {"Warrior", "Knight Commander"}, {"broken seal", "complete seal"} };
+	private static final String[][] MAGUS_WORDS = { {"마법사", "마도사"}, {"Mage", "Magus"} };
+
+	private static boolean view( HeroClass cls ){
+		if (lookOverride != null) return lookOverride && GamesInProgress.selectedClass == cls;
+		return Dungeon.hero != null && Dungeon.hero.another && Dungeon.hero.heroClass == cls;
+	}
+
 	public static String reword( String key, String value ){
-		if (value == null || !summonerView()) return value;
+		if (value == null) return value;
+		for (String k : ARMOR_KEYS) if (key.startsWith( k )){
+			if (view( HeroClass.WARRIOR )) for (String[] r : KNIGHT_WORDS) value = value.replace( r[0], r[1] );
+			else if (view( HeroClass.MAGE )) for (String[] r : MAGUS_WORDS) value = value.replace( r[0], r[1] );
+			break;
+		}
+		if (!summonerView()) return value;
 		//5성 소환수의 대사와 이야기는 그대로 (옛 '동료'가 '소환수'로 바뀌지 않게)
 		if (key.startsWith( "actors.mobs.summons.legendvoice." )) return value;
 		boolean hit = false;
@@ -189,6 +215,31 @@ public class AnotherMode {
 			//뽑기 장비를 담을 장비 가방
 			com.shatteredpixel.shatteredpixeldungeon.items.bags.GearCase.grant( hero );
 		}
+		if (isKnight( hero )){
+			resetTalents( hero );
+			//부러진 인장 대신 완전한 인장 (게임을 시작하기 전이라 갑옷에 바로 붙임)
+			if (hero.belongings.armor != null){
+				hero.belongings.armor.affixSeal( new com.shatteredpixel.shatteredpixeldungeon.items.CompleteSeal() );
+				com.shatteredpixel.shatteredpixeldungeon.journal.Catalog.setSeen( com.shatteredpixel.shatteredpixeldungeon.items.CompleteSeal.class );
+			}
+			com.shatteredpixel.shatteredpixeldungeon.items.BrokenSeal.WarriorShield old = hero.buff( com.shatteredpixel.shatteredpixeldungeon.items.BrokenSeal.WarriorShield.class );
+			if (old != null) old.detach();
+			Buff.affect( hero, com.shatteredpixel.shatteredpixeldungeon.actors.buffs.KnightGuard.class ).refill( 99 );
+			Buff.affect( hero, com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Swordsmanship.class );
+		}
+		if (isMagus( hero )){
+			resetTalents( hero );
+			//마법사의 지팡이 대신 마도서 (무기 칸)
+			for (Buff b : hero.buffs()){
+				if (b instanceof com.shatteredpixel.shatteredpixeldungeon.items.wands.Wand.Charger) b.detach();
+			}
+			if (hero.belongings.weapon != null) Dungeon.quickslot.clearItem( hero.belongings.weapon );
+			com.shatteredpixel.shatteredpixeldungeon.items.ArcaneTome tome = new com.shatteredpixel.shatteredpixeldungeon.items.ArcaneTome();
+			tome.identify();
+			hero.belongings.weapon = tome;
+			Dungeon.quickslot.setSlot( 0, tome );
+			Buff.affect( hero, com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Mana.class ).fill();
+		}
 		if (isSummoner( hero )){
 			//소환사: 테이밍 캡슐·탐험가의 도구가방 대신 전용 유물 『이차원 소환서』(소환수 저장 — 담는 수 제한 없음)와 소환 주문서 한 장
 			stripTamerKit( hero );
@@ -204,6 +255,12 @@ public class AnotherMode {
 			com.shatteredpixel.shatteredpixeldungeon.items.summoner.ContractSeal.grant( hero );
 			Buff.affect( hero, com.shatteredpixel.shatteredpixeldungeon.items.summoner.SummonVault.VaultRest.class );
 		}
+	}
+
+	//특성을 어나더 것으로 다시 채움
+	private static void resetTalents( Hero hero ){
+		for (java.util.LinkedHashMap<com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent, Integer> tier : hero.talents) tier.clear();
+		com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent.initClassTalents( hero );
 	}
 
 	//소환사에게서 테이머의 도구(테이밍 캡슐·탐험가의 도구가방·쓰러진 기운)를 치움. 돌려줌: 치운 캡슐(없으면 null)
@@ -312,6 +369,8 @@ public class AnotherMode {
 	//기록·이어하기 칸의 영웅 아이콘 빛깔 (어나더)
 	public static void tintIcon( com.watabou.noosa.Image icon, HeroClass cls ){
 		if (cls == HeroClass.TAMER) icon.hardlight( 0.55f, 0.75f, 1.6f );   //소환사: 남색
+		else if (cls == HeroClass.WARRIOR) icon.hardlight( 0.6f, 1.3f, 1.2f );   //기사단장: 청록
+		else if (cls == HeroClass.MAGE) icon.hardlight( 0.8f, 1f, 1.6f );        //마도사: 감청
 		else icon.hardlight( 1.6f, 1.3f, 0.5f );                            //마스터: 금빛
 	}
 

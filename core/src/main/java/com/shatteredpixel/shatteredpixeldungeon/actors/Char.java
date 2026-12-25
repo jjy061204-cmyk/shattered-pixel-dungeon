@@ -407,6 +407,8 @@ public abstract class Char extends Actor {
 				if (h.belongings.attackingWeapon() instanceof com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.MeleeWeapon){
 					dr = Math.round(dr * (1f - ((com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.MeleeWeapon) h.belongings.attackingWeapon()).armorPierce(h, enemy)));
 				}
+				//모드: 남부 쾌검술 바람 가르기
+				if (!(h.belongings.attackingWeapon() instanceof MissileWeapon)) dr = Math.round(dr * (1f - com.shatteredpixel.shatteredpixeldungeon.actors.hero.KnightTalents.windCut(h)));
 			}
 
 			//we use a float here briefly so that we don't have to constantly round while
@@ -620,6 +622,8 @@ public abstract class Char extends Actor {
 
 			//모드: 테이머 동료가 공격을 피함 (노련한 수도승의 역습)
 			com.shatteredpixel.shatteredpixeldungeon.actors.mobs.TamerPartner.onDodge( this, enemy );
+			//모드: 기사단장이 검을 헛휘두름 (동방 발도술의 거합이 그 턴에는 쌓이지 않음)
+			if (this instanceof Hero) com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Swordsmanship.onHeroSwing( (Hero) this );
 
 			//모드: 마법 기사 '반격의 점토'
 			if (enemy instanceof com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero){
@@ -1145,6 +1149,8 @@ public abstract class Char extends Actor {
 		}
 
 		if (HP < 0) HP = 0;
+		//모드: 기사단장의 완전한 인장 — 쓰러질 순간을 한 번 체력 1로 버팀
+		if (HP == 0 && this instanceof Hero && com.shatteredpixel.shatteredpixeldungeon.actors.buffs.KnightGuard.hold( (Hero) this )) HP = 1;
 
 		if (!isAlive()) {
 			die( src );

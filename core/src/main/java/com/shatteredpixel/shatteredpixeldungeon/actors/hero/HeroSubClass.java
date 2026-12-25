@@ -80,7 +80,18 @@ public enum HeroSubClass {
 	//모드: 사냥꾼의 세 번째 전직 (12-25) — 아무 물건이나 투척 슬롯에 등록해 투척 무기로 던짐
 	THROWER(HeroIcon.THROWER),
 	//모드: 도적의 세 번째 전직 (12-25) — 무기에 기름과 씨앗을 섞어 바름
-	CUTTHROAT(HeroIcon.CUTTHROAT);
+	CUTTHROAT(HeroIcon.CUTTHROAT),
+	//모드: 어나더 마도사의 학파 (12-25) — 대마법사의 마법서로 하나만 익힘 (actors/hero/magic/School)
+	FIRE_SCHOOL(HeroIcon.FIRE_SCHOOL),
+	ICE_SCHOOL(HeroIcon.ICE_SCHOOL),
+	STORM_SCHOOL(HeroIcon.STORM_SCHOOL),
+	EARTH_SCHOOL(HeroIcon.EARTH_SCHOOL),
+	STEEL_SCHOOL(HeroIcon.STEEL_SCHOOL),
+	WIND_SCHOOL(HeroIcon.WIND_SCHOOL),
+	//모드: 어나더 기사단장의 검술 (12-25, actors/hero/sword/SwordStyle)
+	SOUTH_SWIFT(HeroIcon.SOUTH_SWIFT),
+	EAST_IAI(HeroIcon.EAST_IAI),
+	ROYAL_GUARD(HeroIcon.ROYAL_GUARD);
 
 	int icon;
 

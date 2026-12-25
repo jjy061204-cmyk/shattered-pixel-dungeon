@@ -374,7 +374,9 @@ public class GameScene extends PixelScene {
 		targetedCells = new Group();
 		add(targetedCells);
 		for (TargetedCell cell : TargetedCell.cells.valueList()){
+			boolean pure = cell.pure;
 			cell.reset(cell.pos, cell.time, cell.color);
+			if (pure) cell.pure();
 			targetedCells.add(cell);
 		}
 
@@ -490,7 +492,7 @@ public class GameScene extends PixelScene {
 		StatusPane.hpBarMaxWidth = hpBarMaxWidth;
 		StatusPane.buffBarRowMaxWidths = buffBarRowLimits;
 		StatusPane.buffBarRowAdjusts = buffBarRowAdjusts;
-		status.setRect(insets.left, uiSize > 0 ? uiCamera.height-39-insets.bottom : screentop, uiCamera.width - insets.left - insets.right, 0 );
+		status.setRect(insets.left, uiSize > 0 ? uiCamera.height-39-insets.bottom - (com.shatteredpixel.shatteredpixeldungeon.AnotherMode.isMagus(Dungeon.hero) ? StatusPane.MANA_STRIP : 0) : screentop, uiCamera.width - insets.left - insets.right, 0 );
 		add(status);
 
 		if (uiSize < 2 && largeInsetTop != 0) {
@@ -1690,6 +1692,8 @@ public class GameScene extends PixelScene {
 			com.shatteredpixel.shatteredpixeldungeon.actors.buffs.LuckyChips.onBossSlain();
 			//모드: 차원 이동 카드는 보스를 쓰러뜨릴 때마다 1칸 참
 			com.shatteredpixel.shatteredpixeldungeon.items.DimensionTicket.onBossSlain();
+			//모드: 완전한 인장의 버티기는 보스를 처치하면 다시 참
+			com.shatteredpixel.shatteredpixeldungeon.actors.buffs.KnightGuard.onBossSlain();
 			Banner bossSlain = new Banner( BannerSprites.get( BannerSprites.Type.BOSS_SLAIN ) );
 			bossSlain.show( 0xFFFFFF, 0.3f, 5f );
 			scene.showBanner( bossSlain );

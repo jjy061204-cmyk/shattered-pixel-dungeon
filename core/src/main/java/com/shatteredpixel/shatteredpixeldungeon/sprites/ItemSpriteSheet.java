@@ -1269,6 +1269,10 @@ public class ItemSpriteSheet {
 	public static final int DANGPA              =                    xy(11, 57); //당파
 	public static final int PYEONGON            =                    xy(12, 57); //편곤
 	public static final int FOUR_TIGER_SWORD    =                    xy(13, 57); //사인검
+	//모드: 어나더 마도사·기사단장 (tools/art-src/another/magus_items.py)
+	public static final int ARCANE_TOME         =                    xy(14, 57); //마도서
+	public static final int SCHOOL_GRIMOIRE     =                    xy(15, 57); //대마법사의 마법서
+	public static final int COMPLETE_SEAL       =                    xy(16, 57); //완전한 인장
 	static{
 		assignItemRect( LIGHT_DARK_SHARD, 14, 16 );
 		assignItemRect( EARTH_CORE, 15, 16 );
@@ -1297,6 +1301,9 @@ public class ItemSpriteSheet {
 		assignItemRect( DANGPA, 16, 16 );
 		assignItemRect( PYEONGON, 16, 15 );
 		assignItemRect( FOUR_TIGER_SWORD, 16, 16 );
+		assignItemRect( ARCANE_TOME, 15, 15 );
+		assignItemRect( SCHOOL_GRIMOIRE, 16, 16 );
+		assignItemRect( COMPLETE_SEAL, 13, 13 );
 	}
 	static{
 		assignItemRect( BAMBOO_SWORD, 15, 15 );

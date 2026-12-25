@@ -1,0 +1,336 @@
+/*
+ * Mirror Pixel Dungeon (Shattered Pixel Dungeon 모드)
+ * 기사단장의 검술 기술 (12-25): 기세를 써서 펼침. 갈래마다 셋
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ */
+
+package com.shatteredpixel.shatteredpixeldungeon.actors.hero.sword;
+
+import com.shatteredpixel.shatteredpixeldungeon.Assets;
+import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
+import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
+import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Barrier;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Daze;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Invisibility;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Swordsmanship;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Vulnerable;
+import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
+import com.shatteredpixel.shatteredpixeldungeon.actors.hero.KnightTalents;
+import com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.vampire.Lifeline;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
+import com.shatteredpixel.shatteredpixeldungeon.effects.ArmsFX;
+import com.shatteredpixel.shatteredpixeldungeon.effects.FloatingText;
+import com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfBlastWave;
+import com.shatteredpixel.shatteredpixeldungeon.mechanics.Ballistica;
+import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
+import com.shatteredpixel.shatteredpixeldungeon.scenes.CellSelector;
+import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
+import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
+import com.shatteredpixel.shatteredpixeldungeon.ui.AttackIndicator;
+import com.shatteredpixel.shatteredpixeldungeon.ui.QuickSlotButton;
+import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
+import com.watabou.noosa.audio.Sample;
+import com.watabou.utils.Callback;
+import com.watabou.utils.PathFinder;
+import com.watabou.utils.Random;
+
+import java.util.ArrayList;
+
+public enum SwordArt {
+
+	//북부 제식 검술
+	FRONT_CUT   ( SwordStyle.NORTH, 2, Aim.FOE ),
+	SHOULDER    ( SwordStyle.NORTH, 2, Aim.FOE ),
+	DRILL_COMBO ( SwordStyle.NORTH, 4, Aim.FOE ),
+	//남부 쾌검술
+	STEP_IN     ( SwordStyle.SOUTH, 2, Aim.LEAP ),
+	TRIPLE_CUT  ( SwordStyle.SOUTH, 3, Aim.FOE ),
+	WILD_DANCE  ( SwordStyle.SOUTH, 5, Aim.NONE ),
+	//동방 발도술
+	CRESCENT    ( SwordStyle.EAST, 2, Aim.FOE ),
+	FLASH_CUT   ( SwordStyle.EAST, 3, Aim.DASH ),
+	VOID_CUT    ( SwordStyle.EAST, 5, Aim.FOE ),
+	//왕실 근위 검술
+	GUARD_OATH  ( SwordStyle.ROYAL, 2, Aim.NONE ),
+	RETRIBUTION ( SwordStyle.ROYAL, 3, Aim.FOE ),
+	BULWARK     ( SwordStyle.ROYAL, 5, Aim.NONE );
+
+	//FOE 닿는 적 하나 · LEAP 몇 타일 안의 적에게 파고듦 · DASH 곧은 길의 빈 자리 · NONE 고르지 않음
+	public enum Aim { FOE, LEAP, DASH, NONE }
+
+	public static final int ICON_BASE = 224;
+
+	public final SwordStyle style;
+	public final int cost;
+	public final Aim aim;
+
+	SwordArt( SwordStyle style, int cost, Aim aim ){
+		this.style = style;
+		this.cost = cost;
+		this.aim = aim;
+	}
+
+	public int icon(){ return ICON_BASE + ordinal(); }
+
+	public String title(){ return Messages.get( SwordArt.class, name().toLowerCase() ); }
+
+	public String desc( Hero hero ){
+		String k = name().toLowerCase() + "_desc";
+		if (this == STEP_IN || this == FLASH_CUT) return Messages.get( SwordArt.class, k, range( hero ) );
+		if (this == GUARD_OATH) return Messages.get( SwordArt.class, k, oath( hero ) );
+		if (this == BULWARK) return Messages.get( SwordArt.class, k, KnightTalents.bulwarkTurns( hero ) );
+		return Messages.get( SwordArt.class, k );
+	}
+
+	public int range( Hero hero ){ return this == STEP_IN ? 3 + KnightTalents.stepBonus( hero ) : 4; }
+
+	private static int oath( Hero hero ){ return 6 + hero.lvl / 2; }
+
+	public static ArrayList<SwordArt> of( SwordStyle style ){
+		ArrayList<SwordArt> l = new ArrayList<>();
+		for (SwordArt a : values()) if (a.style == style) l.add( a );
+		return l;
+	}
+
+	public boolean canUse( Hero hero ){
+		Swordsmanship s = Swordsmanship.of( hero );
+		return s != null && s.momentum() >= cost && hero.ready;
+	}
+
+	private static boolean foe( Char ch ){ return ch != null && Char.foeTarget( ch ) && ch != Dungeon.hero; }
+
+	private boolean valid( Hero hero, Char ch ){
+		if (!foe( ch ) || !Dungeon.level.heroFOV[ch.pos] || hero.isCharmedBy( ch )) return false;
+		return aim == Aim.LEAP ? Dungeon.level.distance( hero.pos, ch.pos ) <= range( hero ) + 1 : hero.canAttack( ch );
+	}
+
+	public void use( final Hero hero ){
+		final Swordsmanship s = Swordsmanship.of( hero );
+		if (s == null || !hero.ready) return;
+		if (s.momentum() < cost){
+			GLog.w( Messages.get( SwordArt.class, "no_momentum", cost ) );
+			return;
+		}
+		if (aim == Aim.NONE){
+			perform( hero, s, null, hero.pos );
+			return;
+		}
+		//고를 적이 하나뿐이면 바로
+		if (aim == Aim.FOE){
+			ArrayList<Char> near = new ArrayList<>();
+			for (Mob m : Dungeon.level.mobs) if (valid( hero, m )) near.add( m );
+			if (near.isEmpty()){
+				GLog.w( Messages.get( SwordArt.class, "no_foe" ) );
+				return;
+			}
+			Char last = QuickSlotButton.lastTarget;
+			if (near.size() == 1 || near.contains( last )){
+				Char t = near.size() == 1 ? near.get( 0 ) : last;
+				perform( hero, s, t, t.pos );
+				return;
+			}
+		}
+		GameScene.selectCell( new CellSelector.Listener() {
+			@Override
+			public void onSelect( Integer picked ){
+				if (picked == null || picked == hero.pos || s.momentum() < cost) return;
+				final int cell = picked;
+				if (aim == Aim.DASH){
+					boolean ok = Dungeon.level.heroFOV[cell] && Dungeon.level.passable[cell] && !Dungeon.level.avoid[cell] && Actor.findChar( cell ) == null
+							&& Dungeon.level.distance( hero.pos, cell ) <= range( hero ) && !hero.rooted
+							&& new Ballistica( hero.pos, cell, Ballistica.STOP_SOLID | Ballistica.STOP_TARGET ).collisionPos == cell;
+					if (!ok) GLog.w( Messages.get( SwordArt.class, "bad_dash", range( hero ) ) );
+					else perform( hero, s, null, cell );
+					return;
+				}
+				Char ch = Actor.findChar( cell );
+				if (!valid( hero, ch )) GLog.w( Messages.get( SwordArt.class, "bad_foe" ) );
+				else perform( hero, s, ch, cell );
+			}
+			@Override
+			public String prompt(){ return Messages.get( SwordArt.class, "prompt", title() ); }
+		} );
+	}
+
+	// ─────────────────────────────── 펼치기
+
+	private void perform( final Hero hero, final Swordsmanship s, final Char foe, final int cell ){
+		int land = -1;
+		if (this == STEP_IN){
+			land = landing( hero, foe );
+			if (land < 0){
+				GLog.w( Messages.get( SwordArt.class, "no_room" ) );
+				return;
+			}
+		}
+		s.spendMomentum( cost );
+		Invisibility.dispel();
+		switch (this){
+			case FRONT_CUT:   swing( hero, s, foe, 1.3f, true, 1, new Hit(){ public void on( Char e ){ if (e.isAlive()) Buff.prolong( e, Vulnerable.class, 3f ); } } ); break;
+			case SHOULDER:    swing( hero, s, foe, 0.6f, true, 1, new Hit(){ public void on( Char e ){ shove( hero, e ); } } ); break;
+			case DRILL_COMBO: swing( hero, s, foe, 0.7f, false, 3, null ); break;
+			case STEP_IN: {
+				final int to = land;
+				hero.busy();
+				hero.sprite.jump( hero.pos, to, 0, 0.12f, new Callback() {
+					@Override
+					public void call(){
+						hero.move( to, false );
+						Dungeon.level.occupyCell( hero );
+						Dungeon.observe();
+						GameScene.updateFog();
+						swing( hero, s, foe, 1f, true, 1, null );
+					}
+				} );
+				break;
+			}
+			case TRIPLE_CUT:  swing( hero, s, foe, 0.6f, false, 3, null ); break;
+			case WILD_DANCE:  dance( hero, s, 7 ); break;
+			case CRESCENT: {
+				final ArrayList<Char> side = new ArrayList<>();
+				for (int c : Lifeline.slashSides( hero.pos, foe.pos, Dungeon.level.width(), Dungeon.level.length() )){
+					Char o = Actor.findChar( c );
+					if (foe( o ) && o != foe) side.add( o );
+				}
+				swing( hero, s, foe, 1f, true, 1, new Hit(){ public void on( Char e ){
+					for (Char o : side) if (o.isAlive()) hero.attack( o, 1f, 0, Char.INFINITE_ACCURACY );
+				} } );
+				break;
+			}
+			case FLASH_CUT:   flash( hero, s, cell ); break;
+			case VOID_CUT:    swing( hero, s, foe, 2.5f, true, 1, new Hit(){ public void on( Char e ){ if (!e.isAlive()) s.gainMomentum( 3 ); } } ); break;
+			case GUARD_OATH: {
+				int n = oath( hero );
+				Buff.affect( hero, Barrier.class ).incShield( n );
+				hero.sprite.showStatusWithIcon( CharSprite.POSITIVE, Integer.toString( n ), FloatingText.SHIELDING );
+				s.fillFocus();
+				hero.sprite.operate( hero.pos );
+				Sample.INSTANCE.play( Assets.Sounds.HIT_PARRY, 1f, 0.8f );
+				hero.spendAndNext( 1f );
+				break;
+			}
+			case RETRIBUTION: swing( hero, s, foe, 1f + 0.3f * s.takeGrudge(), true, 1, null ); break;
+			case BULWARK:
+				Buff.affect( hero, Swordsmanship.Bulwark.class, KnightTalents.bulwarkTurns( hero ) );
+				hero.sprite.operate( hero.pos );
+				ArmsFX.ring( ArmsFX.SPIN, hero.sprite );
+				Sample.INSTANCE.play( Assets.Sounds.HIT_PARRY, 1f, 0.6f );
+				hero.spendAndNext( 1f );
+				break;
+		}
+	}
+
+	private interface Hit { void on( Char enemy ); }
+
+	//times번 이어 벰. 걸리는 시간은 공격 한 번
+	private void swing( final Hero hero, final Swordsmanship s, final Char foe, final float mult, final boolean sure, final int times, final Hit then ){
+		final float delay = hero.attackDelay();
+		hero.busy();
+		AttackIndicator.target( foe );
+		one( hero, s, foe, mult, sure, times, then, delay );
+	}
+
+	private void one( final Hero hero, final Swordsmanship s, final Char foe, final float mult, final boolean sure, final int left, final Hit then, final float delay ){
+		hero.sprite.attack( foe.pos, new Callback() {
+			@Override
+			public void call(){
+				ArmsFX.slash( style == SwordStyle.EAST ? ArmsFX.GHOST : style == SwordStyle.SOUTH || style == SwordStyle.ROYAL ? ArmsFX.AMBER : ArmsFX.STEEL, hero.sprite, foe.sprite );
+				s.art = true;
+				boolean hit = hero.attack( foe, mult, 0, sure ? Char.INFINITE_ACCURACY : 1.5f );
+				if (hit) KnightTalents.onArtHit( hero, foe );
+				if (hit && then != null) then.on( foe );
+				s.art = false;
+				if (left > 1 && foe.isAlive() && hero.isAlive()) one( hero, s, foe, mult, sure, left - 1, then, delay );
+				else hero.spendAndNext( delay );
+			}
+		} );
+	}
+
+	//어깨치기: 2타일 밀쳐 내고 멍하게 만듦
+	private static void shove( Hero hero, Char e ){
+		if (!e.isAlive()) return;
+		Buff.prolong( e, Daze.class, 3f );
+		if (Char.hasProp( e, Char.Property.IMMOVABLE )) return;
+		Ballistica line = new Ballistica( hero.pos, e.pos, Ballistica.STOP_TARGET );
+		Ballistica t = new Ballistica( e.pos, line.path.get( Math.min( line.dist + 1, line.path.size() - 1 ) ), Ballistica.MAGIC_BOLT );
+		WandOfBlastWave.throwChar( e, t, 2, false, false, hero );
+	}
+
+	//파고들 자리: 적과 맞닿은 빈 칸 중 가장 가까운 곳. 이미 붙어 있으면 제자리
+	private int landing( Hero hero, Char foe ){
+		if (Dungeon.level.adjacent( hero.pos, foe.pos )) return hero.pos;
+		if (hero.rooted) return -1;
+		int best = -1;
+		for (int n : PathFinder.NEIGHBOURS8){
+			int c = foe.pos + n;
+			if (!Dungeon.level.insideMap( c ) || !Dungeon.level.passable[c] || Dungeon.level.avoid[c] || Actor.findChar( c ) != null) continue;
+			if (Dungeon.level.distance( hero.pos, c ) > range( hero )) continue;
+			if (new Ballistica( hero.pos, c, Ballistica.PROJECTILE ).collisionPos != c) continue;
+			if (best < 0 || Dungeon.level.trueDistance( hero.pos, c ) < Dungeon.level.trueDistance( hero.pos, best )) best = c;
+		}
+		return best;
+	}
+
+	//난무: 닿는 적들에게 무작위로 일곱 번
+	private void dance( final Hero hero, final Swordsmanship s, final int left ){
+		ArrayList<Char> near = new ArrayList<>();
+		for (Mob m : Dungeon.level.mobs) if (foe( m ) && hero.canAttack( m ) && !hero.isCharmedBy( m )) near.add( m );
+		if (left <= 0 || near.isEmpty()){
+			if (left == 7){
+				s.gainMomentum( cost );
+				GLog.w( Messages.get( SwordArt.class, "no_foe" ) );
+				hero.next();
+			} else hero.spendAndNext( hero.attackDelay() );
+			return;
+		}
+		if (left == 7) hero.busy();
+		final Char e = Random.element( near );
+		hero.sprite.attack( e.pos, new Callback() {
+			@Override
+			public void call(){
+				ArmsFX.slash( ArmsFX.AMBER, hero.sprite, e.sprite );
+				s.art = true;
+				if (hero.attack( e, 0.4f, 0, 2f )) KnightTalents.onArtHit( hero, e );
+				s.art = false;
+				if (hero.isAlive()) dance( hero, s, left - 1 );
+			}
+		} );
+	}
+
+	//일섬: 곧은 길을 가르며 지나감
+	private void flash( final Hero hero, final Swordsmanship s, final int cell ){
+		final Ballistica b = new Ballistica( hero.pos, cell, Ballistica.STOP_SOLID | Ballistica.STOP_TARGET );
+		final ArrayList<Char> cut = new ArrayList<>();
+		for (int c : b.subPath( 1, b.dist )){
+			Char e = Actor.findChar( c );
+			if (foe( e )) cut.add( e );
+		}
+		hero.busy();
+		Sample.INSTANCE.play( Assets.Sounds.MISS, 1f, 1.4f );
+		hero.sprite.jump( hero.pos, cell, 0, 0.14f, new Callback() {
+			@Override
+			public void call(){
+				hero.move( cell, false );
+				Dungeon.level.occupyCell( hero );
+				int charge = s.peekIai();
+				s.art = true;
+				for (Char e : cut){
+					ArmsFX.slash( ArmsFX.GHOST, hero.sprite, e.sprite );
+					s.setIai( charge );        //지나온 적 모두에게 거합이 실림
+					if (hero.attack( e, 1.2f, 0, Char.INFINITE_ACCURACY )) KnightTalents.onArtHit( hero, e );
+				}
+				s.art = false;
+				if (!cut.isEmpty()) s.settleIai( hero );
+				Dungeon.observe();
+				GameScene.updateFog();
+				hero.spendAndNext( hero.attackDelay() );
+			}
+		} );
+	}
+}
