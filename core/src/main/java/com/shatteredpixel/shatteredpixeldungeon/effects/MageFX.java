@@ -65,6 +65,8 @@ public class MageFX {
 	public static void fly( final FxSheet fx, PointF from, final PointF to, final float speed, final int color, final Callback then ){
 		final PointF start = new PointF( from.x, from.y );
 		final float dist = Math.max( 1f, PointF.distance( start, to ) );
+		//머리가 그림 가운데보다 앞에 있으므로 그만큼 뒤로
+		final float bx = -(to.x - start.x) / dist * 5, by = -(to.y - start.y) / dist * 5;
 		final Emitter dust = new Emitter();
 		final SheetFX bolt = new SheetFX( fx ).at( start ).turn( SheetFX.angle( start, to ) ).loop();
 		Group g = new Group(){
@@ -79,7 +81,7 @@ public class MageFX {
 				}
 				t += Game.elapsed * speed / dist;
 				float p = Math.min( 1f, t );
-				bolt.at( start.x + (to.x - start.x) * p, start.y + (to.y - start.y) * p );
+				bolt.at( start.x + (to.x - start.x) * p + bx, start.y + (to.y - start.y) * p + by );
 				dust.pos( start.x + (to.x - start.x) * p - 2, start.y + (to.y - start.y) * p - 2, 4, 4 );
 				Mote.tint = color;
 				if (p >= 1f){

@@ -184,7 +184,7 @@ public class SwordStyleFX {
 		float dir = SheetFX.angle( a, b ), s = side( dir ) * (step % 2 == 0 ? 1f : -1f);
 		draw( hero, a, dir, s );
 		new SheetFX( size > 1.1f ? FxSheet.E_ARCB : FxSheet.E_ARC ).at( a ).turn( dir, s < 0 ).delay( 0.045f ).show();
-		if (hit) new SheetFX( FxSheet.E_LINE ).at( b ).turn( dir + 74 * s ).delay( 0.055f ).show();
+		if (hit) new SheetFX( size > 1.1f ? FxSheet.E_LINE : FxSheet.E_LINES ).at( b ).turn( dir + 74 * s ).delay( 0.055f ).show();
 	}
 
 	private static void draw( Hero hero, PointF a, float dir, float s ){
@@ -206,7 +206,7 @@ public class SwordStyleFX {
 	}
 
 	public static void opened( CharSprite foe, float turn, float delay ){
-		if (foe != null && foe.parent != null) new SheetFX( FxSheet.E_LINE ).at( foe.center() ).turn( turn ).delay( delay ).show();
+		if (foe != null && foe.parent != null) new SheetFX( FxSheet.E_LINES ).at( foe.center() ).turn( turn ).delay( delay ).show();
 	}
 
 	//허공 가르기: 허공째 갈라져 어둠이 벌어짐
