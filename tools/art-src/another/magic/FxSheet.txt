@@ -1,0 +1,40 @@
+/*
+ * Mirror Pixel Dungeon (Shattered Pixel Dungeon 모드)
+ * 마도사 마법과 기사단장 검격 이펙트의 그림 표 (12-26) — tools/art-src/another/magic/spells.py가 만드는 파일이니 직접 고치지 말 것
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ */
+
+package com.shatteredpixel.shatteredpixeldungeon.effects;
+
+//파일 이름, 칸 크기, 장 수, 한 줄의 장 수, 한 장의 시간, 빛 섞기, 붙잡는 점, 방향 줄 수(1 = 방향 없음), 휘두르는 쪽이 따로인지
+public enum FxSheet {
+
+@LIST@;
+
+	public final String file;
+	public final int w, h, count, cols, dirs;
+	public final float dur, light, ox, oy;
+	public final boolean mirror;
+
+	FxSheet( String name, int w, int h, int count, int cols, float dur, float light, float ox, float oy, int dirs, boolean mirror ){
+		file = "effects/" + name + ".png";
+		this.w = w;
+		this.h = h;
+		this.count = count;
+		this.cols = cols;
+		this.dur = dur;
+		this.light = light;
+		this.ox = ox;
+		this.oy = oy;
+		this.dirs = dirs;
+		this.mirror = mirror;
+	}
+
+	//학파의 마법진 (0 = 무색)
+	public static FxSheet circle( int school ){ return values()[CIRCLE_ARCANE.ordinal() + school * 2]; }
+	public static FxSheet hand( int school ){ return values()[HAND_ARCANE.ordinal() + school * 2]; }
+}

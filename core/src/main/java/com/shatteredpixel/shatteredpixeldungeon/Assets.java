@@ -24,7 +24,6 @@ package com.shatteredpixel.shatteredpixeldungeon;
 public class Assets {
 
 	public static class Effects {
-		public static final String MAGE_FX       = "effects/mage_fx.png";   //모드: 마도사 마법 (tools/art-src/another/mage_fx.py)
 		public static final String DRAGON_FX = "effects/dragon_fx.png";
 		//영혼의 마법궁
 		public static final String ARCANE_HIT = "effects/arcane_hit.png";

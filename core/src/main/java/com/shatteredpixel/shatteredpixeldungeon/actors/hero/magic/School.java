@@ -13,6 +13,7 @@ package com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroSubClass;
 
+//이름(12-26): 화염학파·빙결학파·뇌전학파(STORM)·대지학파·강철학파·폭풍학파(WIND)·성좌의 탑(STAR)·모래시계 결사(TIME). 차례는 이펙트 그림(FxSheet.circle)과 같음
 //학파를 더할 때: HeroSubClass에 전직 하나, 여기 한 줄, MageSpell에 마법 넷, MageCast에 효과, 문구(herosubclass·magespell)와 아이콘
 public enum School {
 
@@ -21,7 +22,9 @@ public enum School {
 	STORM( HeroSubClass.STORM_SCHOOL, 0xFFE95A ),
 	EARTH( HeroSubClass.EARTH_SCHOOL, 0xD0A060 ),
 	STEEL( HeroSubClass.STEEL_SCHOOL, 0xC4CEDC ),
-	WIND ( HeroSubClass.WIND_SCHOOL,  0x9CF0C0 );
+	WIND ( HeroSubClass.WIND_SCHOOL,  0x9CF0C0 ),
+	STAR ( HeroSubClass.STAR_SCHOOL,  0xB8AEFF ),
+	TIME ( HeroSubClass.TIME_SCHOOL,  0xF0A8B0 );
 
 	public final HeroSubClass sub;
 	public final int color;

@@ -71,7 +71,7 @@ public class SchoolGrimoire extends Item {
 		if (m != null) m.gain( m.max() );
 		hero.sprite.operate( hero.pos );
 		Sample.INSTANCE.play( Assets.Sounds.MASTERY );
-		MageFX.ring( hero.sprite.center(), school.color );
+		MageFX.circle( hero.sprite, school );
 		MageFX.motes( hero.sprite, 14, school.color );
 		GLog.p( Messages.get( SchoolGrimoire.class, "learned", school.sub.title() ) );
 	}

@@ -623,7 +623,7 @@ public abstract class Char extends Actor {
 			//모드: 테이머 동료가 공격을 피함 (노련한 수도승의 역습)
 			com.shatteredpixel.shatteredpixeldungeon.actors.mobs.TamerPartner.onDodge( this, enemy );
 			//모드: 기사단장이 검을 헛휘두름 (동방 발도술의 거합이 그 턴에는 쌓이지 않음)
-			if (this instanceof Hero) com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Swordsmanship.onHeroSwing( (Hero) this );
+			if (this instanceof Hero) com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Swordsmanship.onHeroSwing( (Hero) this, enemy );
 
 			//모드: 마법 기사 '반격의 점토'
 			if (enemy instanceof com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero){

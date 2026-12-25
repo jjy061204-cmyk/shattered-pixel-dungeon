@@ -17,7 +17,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.KnightTalents;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.sword.SwordStyle;
-import com.shatteredpixel.shatteredpixeldungeon.effects.ArmsFX;
+import com.shatteredpixel.shatteredpixeldungeon.effects.SwordStyleFX;
 import com.shatteredpixel.shatteredpixeldungeon.effects.FloatingText;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.MissileWeapon;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
@@ -195,6 +195,7 @@ public class Swordsmanship extends Buff implements ActionIndicator.Action {
 		if (s == null || enemy == null || hero.belongings.attackingWeapon() instanceof MissileWeapon) return;
 		s.struck = true;
 		s.riposteReady = false;
+		s.show( enemy, true );
 		if (!s.art && !s.countering) s.gainMomentum( 1 + KnightTalents.openingBlow( hero, enemy ) );
 		if (s.style() == SwordStyle.SOUTH){
 			s.flurry = Math.min( s.flurryCap(), s.flurry + 1 );
@@ -205,9 +206,23 @@ public class Swordsmanship extends Buff implements ActionIndicator.Action {
 	}
 
 	//빗나가도 검을 휘두른 것으로 침
-	public static void onHeroSwing( Hero hero ){
+	public static void onHeroSwing( Hero hero, Char enemy ){
 		Swordsmanship s = of( hero );
-		if (s != null) s.struck = true;
+		if (s == null) return;
+		s.struck = true;
+		if (!(hero.belongings.attackingWeapon() instanceof MissileWeapon)) s.show( enemy, false );
+	}
+
+	//평타마다 유파에 맞게 검을 휘두르는 모습. 세 턴 안에 이어 때리면 다음 동작으로 (기술과 반격은 저마다 따로 그림)
+	private int step = -1;
+	private float lastSwing = -100;
+
+	private void show( Char enemy, boolean hit ){
+		if (art || countering || enemy == null) return;
+		step = Actor.now() - lastSwing <= 3f ? step + 1 : 0;
+		lastSwing = Actor.now();
+		SwordStyle st = style();
+		SwordStyleFX.attack( hero(), enemy.sprite, st, step, st == SwordStyle.EAST ? iai : flurry, hit );
 	}
 
 	public static void onKill( Hero hero ){
@@ -272,7 +287,7 @@ public class Swordsmanship extends Buff implements ActionIndicator.Action {
 				protected boolean act(){
 					Actor.remove( this );
 					if (enemy.isAlive() && h.isAlive() && Char.foeTarget( enemy )){
-						ArmsFX.slash( ArmsFX.AMBER, h.sprite, enemy.sprite );
+						SwordStyleFX.riposte( h, enemy.sprite, style() );
 						countering = true;
 						h.attack( enemy, back, 0, Char.INFINITE_ACCURACY );
 						countering = false;

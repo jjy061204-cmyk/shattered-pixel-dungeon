@@ -1,0 +1,132 @@
+/*
+ * Mirror Pixel Dungeon (Shattered Pixel Dungeon 모드)
+ * 마도사 마법과 기사단장 검격 이펙트의 그림 표 (12-26) — tools/art-src/another/magic/spells.py가 만드는 파일이니 직접 고치지 말 것
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ */
+
+package com.shatteredpixel.shatteredpixeldungeon.effects;
+
+//파일 이름, 칸 크기, 장 수, 한 줄의 장 수, 한 장의 시간, 빛 섞기, 붙잡는 점, 방향 줄 수(1 = 방향 없음), 휘두르는 쪽이 따로인지
+public enum FxSheet {
+
+	CIRCLE_ARCANE( "magic/circle_arcane", 52, 52, 18, 18, 0.034f, 0.8f, 26.0f, 26.0f, 1, false ),
+	HAND_ARCANE( "magic/hand_arcane", 36, 36, 11, 11, 0.032f, 1.0f, 18.0f, 18.0f, 17, false ),
+	CIRCLE_FIRE( "magic/circle_fire", 52, 52, 18, 18, 0.034f, 0.8f, 26.0f, 26.0f, 1, false ),
+	HAND_FIRE( "magic/hand_fire", 36, 36, 11, 11, 0.032f, 1.0f, 18.0f, 18.0f, 17, false ),
+	CIRCLE_ICE( "magic/circle_ice", 52, 52, 18, 18, 0.034f, 0.8f, 26.0f, 26.0f, 1, false ),
+	HAND_ICE( "magic/hand_ice", 36, 36, 11, 11, 0.032f, 1.0f, 18.0f, 18.0f, 17, false ),
+	CIRCLE_STORM( "magic/circle_storm", 52, 52, 18, 18, 0.034f, 0.8f, 26.0f, 26.0f, 1, false ),
+	HAND_STORM( "magic/hand_storm", 36, 36, 11, 11, 0.032f, 1.0f, 18.0f, 18.0f, 17, false ),
+	CIRCLE_EARTH( "magic/circle_earth", 52, 52, 18, 18, 0.034f, 0.8f, 26.0f, 26.0f, 1, false ),
+	HAND_EARTH( "magic/hand_earth", 36, 36, 11, 11, 0.032f, 1.0f, 18.0f, 18.0f, 17, false ),
+	CIRCLE_STEEL( "magic/circle_steel", 52, 52, 18, 18, 0.034f, 0.8f, 26.0f, 26.0f, 1, false ),
+	HAND_STEEL( "magic/hand_steel", 36, 36, 11, 11, 0.032f, 1.0f, 18.0f, 18.0f, 17, false ),
+	CIRCLE_WIND( "magic/circle_wind", 52, 52, 18, 18, 0.034f, 0.8f, 26.0f, 26.0f, 1, false ),
+	HAND_WIND( "magic/hand_wind", 36, 36, 11, 11, 0.032f, 1.0f, 18.0f, 18.0f, 17, false ),
+	CIRCLE_STAR( "magic/circle_star", 52, 52, 18, 18, 0.034f, 0.8f, 26.0f, 26.0f, 1, false ),
+	HAND_STAR( "magic/hand_star", 36, 36, 11, 11, 0.032f, 1.0f, 18.0f, 18.0f, 17, false ),
+	CIRCLE_TIME( "magic/circle_time", 52, 52, 18, 18, 0.034f, 0.8f, 26.0f, 26.0f, 1, false ),
+	HAND_TIME( "magic/hand_time", 36, 36, 11, 11, 0.032f, 1.0f, 18.0f, 18.0f, 17, false ),
+	CIRCLEL_FIRE( "magic/circlel_fire", 88, 88, 20, 20, 0.036f, 0.8f, 44.0f, 44.0f, 1, false ),
+	CIRCLEL_ICE( "magic/circlel_ice", 88, 88, 20, 20, 0.036f, 0.8f, 44.0f, 44.0f, 1, false ),
+	CIRCLEL_STEEL( "magic/circlel_steel", 88, 88, 20, 20, 0.036f, 0.8f, 44.0f, 44.0f, 1, false ),
+	A_MARK( "magic/a_mark", 20, 20, 12, 12, 0.07f, 1.0f, 10.0f, 10.0f, 1, false ),
+	A_BOLT( "magic/a_bolt", 30, 30, 6, 6, 0.04f, 1.0f, 15.0f, 15.0f, 17, false ),
+	A_HIT( "magic/a_hit", 40, 40, 11, 11, 0.034f, 1.0f, 20.0f, 20.0f, 1, false ),
+	A_SLASH( "magic/a_slash", 72, 72, 11, 11, 0.032f, 1.0f, 36.0f, 36.0f, 17, false ),
+	A_ARMOR( "magic/a_armor", 44, 48, 16, 16, 0.036f, 1.0f, 22.0f, 24.0f, 1, false ),
+	A_BLINK( "magic/a_blink", 40, 56, 12, 12, 0.03f, 1.0f, 20.0f, 40.0f, 1, false ),
+	F_BOLT( "magic/f_bolt", 34, 34, 6, 6, 0.04f, 1.0f, 17.0f, 17.0f, 17, false ),
+	F_BURST( "magic/f_burst", 64, 64, 14, 14, 0.035f, 0.8f, 32.0f, 32.0f, 1, false ),
+	F_BREATH( "magic/f_breath", 116, 116, 14, 14, 0.034f, 0.8f, 40.0f, 40.0f, 17, false ),
+	F_BREATHS( "magic/f_breaths", 72, 72, 14, 14, 0.034f, 0.8f, 26.0f, 26.0f, 17, false ),
+	F_WALL( "magic/f_wall", 18, 38, 16, 16, 0.05f, 1.0f, 9.0f, 30.0f, 1, false ),
+	F_METEOR( "magic/f_meteor", 44, 44, 4, 4, 0.045f, 0.5f, 22.0f, 22.0f, 1, false ),
+	F_METEOR_HIT( "magic/f_meteor_hit", 116, 116, 18, 17, 0.036f, 0.8f, 58.0f, 58.0f, 1, false ),
+	I_BOLT( "magic/i_bolt", 32, 32, 4, 4, 0.05f, 1.0f, 16.0f, 16.0f, 17, false ),
+	I_HIT( "magic/i_hit", 40, 40, 12, 12, 0.036f, 1.0f, 20.0f, 20.0f, 1, false ),
+	I_NOVA( "magic/i_nova", 92, 92, 15, 15, 0.036f, 1.0f, 46.0f, 46.0f, 1, false ),
+	I_FREEZE( "magic/i_freeze", 40, 52, 18, 18, 0.04f, 1.0f, 20.0f, 33.0f, 1, false ),
+	I_STORM( "magic/i_storm", 92, 92, 18, 18, 0.045f, 1.0f, 46.0f, 46.0f, 1, false ),
+	S_HIT( "magic/s_hit", 44, 44, 9, 9, 0.036f, 1.0f, 22.0f, 22.0f, 1, false ),
+	S_STRIKE( "magic/s_strike", 48, 130, 11, 11, 0.034f, 1.0f, 24.0f, 115.0f, 1, false ),
+	S_VEIL( "magic/s_veil", 44, 48, 16, 16, 0.04f, 1.0f, 22.0f, 24.0f, 1, false ),
+	S_AURA( "magic/s_aura", 32, 36, 8, 8, 0.09f, 1.0f, 16.0f, 18.0f, 1, false ),
+	E_BOLT( "magic/e_bolt", 30, 30, 8, 8, 0.045f, 0.4f, 15.0f, 15.0f, 17, false ),
+	E_HIT( "magic/e_hit", 48, 44, 12, 12, 0.038f, 0.4f, 24.0f, 22.0f, 1, false ),
+	E_GRASP( "magic/e_grasp", 36, 44, 18, 18, 0.042f, 0.15f, 18.0f, 31.0f, 1, false ),
+	E_ARMOR( "magic/e_armor", 48, 52, 16, 16, 0.042f, 0.4f, 24.0f, 26.0f, 1, false ),
+	E_QUAKE( "magic/e_quake", 148, 148, 14, 13, 0.042f, 0.4f, 74.0f, 74.0f, 1, false ),
+	T_BOLT( "magic/t_bolt", 36, 36, 4, 4, 0.045f, 0.55f, 18.0f, 18.0f, 17, false ),
+	T_HIT( "magic/t_hit", 36, 36, 9, 9, 0.034f, 1.0f, 18.0f, 18.0f, 1, false ),
+	T_SKIN( "magic/t_skin", 40, 48, 16, 16, 0.038f, 0.55f, 20.0f, 24.0f, 1, false ),
+	T_ORBIT( "magic/t_orbit", 24, 24, 4, 4, 0.06f, 0.55f, 12.0f, 12.0f, 17, false ),
+	T_RINGCUT( "magic/t_ringcut", 56, 44, 9, 9, 0.034f, 1.0f, 28.0f, 22.0f, 1, false ),
+	T_FALL( "magic/t_fall", 16, 48, 3, 3, 0.05f, 0.55f, 8.0f, 45.0f, 1, false ),
+	T_LAND( "magic/t_land", 28, 20, 9, 9, 0.036f, 1.0f, 14.0f, 13.0f, 1, false ),
+	W_BOLT( "magic/w_bolt", 52, 52, 6, 6, 0.04f, 1.0f, 26.0f, 26.0f, 17, false ),
+	W_HIT( "magic/w_hit", 40, 40, 10, 10, 0.034f, 1.0f, 20.0f, 20.0f, 1, false ),
+	W_GUST( "magic/w_gust", 102, 102, 13, 13, 0.036f, 1.0f, 41.0f, 41.0f, 17, false ),
+	W_GUSTS( "magic/w_gusts", 66, 66, 13, 13, 0.036f, 1.0f, 27.0f, 27.0f, 17, false ),
+	W_WALK( "magic/w_walk", 44, 48, 18, 18, 0.036f, 1.0f, 22.0f, 33.0f, 1, false ),
+	W_TYPHOON( "magic/w_typhoon", 120, 120, 20, 17, 0.038f, 1.0f, 60.0f, 60.0f, 1, false ),
+	C_STAR( "magic/c_star", 22, 56, 5, 5, 0.045f, 1.0f, 11.0f, 46.0f, 1, false ),
+	C_HIT( "magic/c_hit", 52, 52, 14, 14, 0.036f, 1.0f, 26.0f, 26.0f, 1, false ),
+	C_FLOW( "magic/c_flow", 24, 24, 10, 10, 0.036f, 1.0f, 12.0f, 12.0f, 1, false ),
+	C_GUIDE( "magic/c_guide", 48, 52, 18, 18, 0.036f, 1.0f, 24.0f, 26.0f, 1, false ),
+	C_ORB( "magic/c_orb", 10, 10, 6, 6, 0.08f, 1.0f, 5.0f, 5.0f, 1, false ),
+	C_SHOT( "magic/c_shot", 26, 26, 4, 4, 0.045f, 1.0f, 13.0f, 13.0f, 17, false ),
+	C_NOVA( "magic/c_nova", 116, 116, 20, 17, 0.038f, 1.0f, 58.0f, 58.0f, 1, false ),
+	H_BOLT( "magic/h_bolt", 36, 36, 6, 6, 0.045f, 1.0f, 18.0f, 18.0f, 17, false ),
+	H_HIT( "magic/h_hit", 44, 44, 14, 14, 0.04f, 1.0f, 22.0f, 22.0f, 1, false ),
+	H_RIFT( "magic/h_rift", 52, 52, 16, 16, 0.09f, 0.8f, 26.0f, 26.0f, 1, false ),
+	H_REWIND( "magic/h_rewind", 52, 56, 20, 20, 0.036f, 1.0f, 26.0f, 28.0f, 1, false ),
+	H_STOP( "magic/h_stop", 148, 148, 18, 13, 0.04f, 1.0f, 74.0f, 74.0f, 1, false ),
+	N_ARC( "sword/n_arc", 62, 62, 9, 9, 0.03f, 1.0f, 31.0f, 31.0f, 9, true ),
+	N_ARCB( "sword/n_arcb", 78, 78, 9, 9, 0.03f, 1.0f, 39.0f, 39.0f, 9, true ),
+	N_THRUST( "sword/n_thrust", 58, 58, 9, 9, 0.03f, 1.0f, 11.0f, 11.0f, 9, false ),
+	N_CUT( "sword/n_cut", 46, 46, 9, 9, 0.032f, 1.0f, 23.0f, 23.0f, 17, false ),
+	N_BASH( "sword/n_bash", 46, 46, 11, 11, 0.032f, 1.0f, 23.0f, 23.0f, 9, false ),
+	S_ARC( "sword/s_arc", 64, 64, 8, 8, 0.024f, 1.0f, 32.0f, 32.0f, 9, true ),
+	S_CUT( "sword/s_cut", 52, 52, 8, 8, 0.026f, 1.0f, 26.0f, 26.0f, 17, false ),
+	S_THRUST( "sword/s_thrust", 66, 66, 8, 8, 0.028f, 1.0f, 11.0f, 11.0f, 9, false ),
+	E_ARC( "sword/e_arc", 68, 68, 12, 12, 0.028f, 1.0f, 34.0f, 34.0f, 9, true ),
+	E_ARCB( "sword/e_arcb", 112, 112, 12, 12, 0.028f, 1.0f, 56.0f, 56.0f, 9, true ),
+	E_LINE( "sword/e_line", 84, 84, 14, 14, 0.03f, 1.0f, 42.0f, 42.0f, 17, false ),
+	E_LINES( "sword/e_lines", 52, 52, 14, 14, 0.03f, 1.0f, 26.0f, 26.0f, 17, false ),
+	E_DRAW( "sword/e_draw", 20, 20, 7, 7, 0.03f, 1.0f, 10.0f, 10.0f, 1, false ),
+	E_VOID( "sword/e_void", 108, 108, 16, 16, 0.034f, 0.5f, 54.0f, 54.0f, 17, false ),
+	R_ARC( "sword/r_arc", 74, 74, 11, 11, 0.032f, 1.0f, 37.0f, 37.0f, 9, true ),
+	R_ARCB( "sword/r_arcb", 94, 94, 11, 11, 0.032f, 1.0f, 47.0f, 47.0f, 9, true ),
+	R_HIT( "sword/r_hit", 52, 52, 13, 13, 0.034f, 1.0f, 26.0f, 26.0f, 1, false ),
+	R_CUT( "sword/r_cut", 46, 46, 9, 9, 0.032f, 1.0f, 23.0f, 23.0f, 17, false ),
+	R_OATH( "sword/r_oath", 52, 56, 18, 18, 0.038f, 1.0f, 26.0f, 28.0f, 1, false ),
+	R_WALL( "sword/r_wall", 68, 68, 20, 20, 0.038f, 1.0f, 34.0f, 34.0f, 1, false );
+
+	public final String file;
+	public final int w, h, count, cols, dirs;
+	public final float dur, light, ox, oy;
+	public final boolean mirror;
+
+	FxSheet( String name, int w, int h, int count, int cols, float dur, float light, float ox, float oy, int dirs, boolean mirror ){
+		file = "effects/" + name + ".png";
+		this.w = w;
+		this.h = h;
+		this.count = count;
+		this.cols = cols;
+		this.dur = dur;
+		this.light = light;
+		this.ox = ox;
+		this.oy = oy;
+		this.dirs = dirs;
+		this.mirror = mirror;
+	}
+
+	//학파의 마법진 (0 = 무색)
+	public static FxSheet circle( int school ){ return values()[CIRCLE_ARCANE.ordinal() + school * 2]; }
+	public static FxSheet hand( int school ){ return values()[HAND_ARCANE.ordinal() + school * 2]; }
+}
