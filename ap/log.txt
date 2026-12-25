@@ -1,0 +1,160 @@
+Note: /home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/SPD-classes/src/main/java/com/watabou/noosa/TextInput.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+Note: /home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/desktop/src/main/java/com/shatteredpixel/shatteredpixeldungeon/AutoPlay.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+[Controllers] added manager for application, 1 managers active
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] @@ 던전의 3층으로 돌아왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 초보 탐험가 (6레벨 도달)
+AP START n03_magus SewerLevel 도전=0
+AP MAGUS 어나더=true 무기=com.shatteredpixel.shatteredpixeldungeon.items.ArcaneTome@5965d37 막대버프=0 퀵슬롯= 마도서 가죽 물통 마나 20/40 레벨 6 특성 [MANA_FEAST, TERSE_FORMULA, MANA_RECLAIM, THICK_FILM][WIDE_VESSEL, BLINK_KNACK, DEEP_GASH, STILL_MIND, TWIN_MISSILE][MANA_OVERLOAD, MANA_SHUNT][] 그림 sprites/magus.png
+AP MAGUS 0 매직 미사일 마나 4(5) 범위 5~14 피해 11 0 0 → 영웅 0,3 보호막 0 | 389@0,-1 | 400@1,-1 | 400@-1,0 영웅
+[GAME] @@ 배지 해금: 초보 몬스터 사냥꾼 (한 판에 적 10마리 처치)
+AP MAGUS 1 매직 슬래시 마나 7(8) 범위 7~17 피해 14 11 0 → 영웅 0,3 보호막 0 | 386@0,-1 | 389@1,-1 | 400@-1,0 영웅
+AP MAGUS 2 마나 아머 마나 9(10) 범위 - 피해 0 0 0 → 영웅 0,3 보호막 0 | 400@0,-1 | 400@1,-1 | 400@-1,0 영웅 마나 아머
+AP MAGUS 3 블링크 마나 9(10) 범위 - 피해 0 0 0 → 영웅 2,0 보호막 0 | 400@0,-1 | 400@1,-1 | 400@-1,0 영웅
+AP MAGUS 4 화염구 마나 9(10) 범위 7~19 피해 19 13 10 → 영웅 0,3 보호막 0 | 381@0,-1 연소 | 387@1,-1 연소 | 390@-1,0 연소 영웅
+AP MAGUS 5 화염 숨결 마나 8(9) 범위 5~15 피해 11 8 10 → 영웅 0,3 보호막 0 | 389@0,-1 연소 | 392@1,-1 연소 | 390@-1,0 연소 영웅
+AP MAGUS 6 화염 장벽 마나 13(14) 범위 3~7 피해 7 9 0 → 영웅 0,3 보호막 0 | 393@0,-1 연소 | 391@1,-1 연소 | 400@-1,0 영웅
+AP MAGUS 6 화염 장벽 마나 12(14) 범위 3~7 피해 15 14 0 → 영웅 0,3 보호막 0 | 385@0,-1 연소 | 386@1,-1 연소 | 400@-1,0 영웅
+AP MAGUS 6 화염 장벽 마나 11(14) 범위 3~7 피해 22 24 0 → 영웅 0,3 보호막 0 | 378@0,-1 연소 | 376@1,-1 연소 | 400@-1,0 영웅
+AP MAGUS 6 화염 장벽 마나 10(14) 범위 3~7 피해 26 30 0 → 영웅 0,3 보호막 0 | 374@0,-1 연소 | 370@1,-1 연소 | 400@-1,0 영웅
+AP MAGUS 7 유성 낙하 마나 29(30) 범위 17~35 피해 0 0 0 → 영웅 0,3 보호막 0 | 400@0,-1 | 400@1,-1 | 400@-1,0 영웅
+AP MAGUS 7 유성 낙하 마나 28(30) 범위 17~35 피해 0 0 0 → 영웅 0,3 보호막 0 | 400@0,-1 | 400@1,-1 | 400@-1,0 영웅
+AP MAGUS 7 유성 낙하 마나 27(30) 범위 17~35 피해 28 29 26 → 영웅 0,3 보호막 0 | 372@0,-1 연소 | 371@1,-1 연소 | 374@-1,0 연소 영웅
+AP MAGUS 7 유성 낙하 마나 26(30) 범위 17~35 피해 31 30 29 → 영웅 0,3 보호막 0 | 369@0,-1 연소 | 370@1,-1 연소 | 371@-1,0 연소 영웅
+AP MAGUS 8 얼음 창 마나 8(9) 범위 8~20 피해 12 0 0 → 영웅 0,3 보호막 0 | 388@0,-1 한기 | 400@1,-1 | 400@-1,0 영웅
+AP MAGUS 9 서리 파동 마나 11(12) 범위 5~13 피해 6 7 9 → 영웅 0,3 보호막 0 | 394@0,2 한기 속박 | 393@1,2 한기 속박 | 391@-1,3 한기 속박 영웅
+AP MAGUS 10 빙결 마나 15(16) 범위 3~8 피해 6 0 0 → 영웅 0,3 보호막 0 | 394@0,-1 빙결 | 400@1,-1 | 400@-1,0 영웅
+AP MAGUS 11 눈보라 마나 29(30) 범위 4~11 피해 6 6 7 → 영웅 0,3 보호막 0 | 394@0,-1 한기 | 394@1,-1 한기 | 393@-1,0 한기 영웅
+AP MAGUS 11 눈보라 마나 28(30) 범위 4~11 피해 14 13 14 → 영웅 0,3 보호막 0 | 386@0,-1 한기 | 387@1,-1 한기 | 386@-1,0 한기 영웅
+AP MAGUS 11 눈보라 마나 27(30) 범위 4~11 피해 22 18 19 → 영웅 0,3 보호막 0 | 378@0,-1 한기 | 382@1,-1 한기 | 381@-1,0 한기 영웅
+AP MAGUS 11 눈보라 마나 26(30) 범위 4~11 피해 31 29 25 → 영웅 0,3 보호막 0 | 369@0,-1 한기 | 371@1,-1 한기 | 375@-1,0 한기 영웅
+AP MAGUS 12 연쇄 번개 마나 9(10) 범위 7~18 피해 16 13 6 → 영웅 0,3 보호막 0 | 384@0,-1 | 387@1,-1 | 394@-1,0 영웅
+AP MAGUS 13 뇌격 이동 마나 11(12) 범위 5~15 피해 12 10 0 → 영웅 0,-2 보호막 0 | 388@0,-1 | 390@1,-1 | 400@-1,0 영웅
+[GAME] @@ 배지 해금: 능숙한 몬스터 사냥꾼 (한 판에 적 50마리 처치)
+AP MAGUS 14 정전기 장막 마나 13(14) 범위 4~11 피해 0 0 0 → 영웅 0,3 보호막 0 | 400@0,2 | 400@1,2 | 400@-1,3 영웅 정전기 장막
+AP MAGUS 15 천벌 마나 29(30) 범위 11~28 피해 22 22 22 → 영웅 0,3 보호막 0 | 378@0,-1 마비 | 378@1,-1 마비 | 378@-1,0 마비 영웅
+AP MAGUS 16 바위 던지기 마나 8(9) 범위 9~20 피해 18 0 0 → 영웅 0,3 보호막 5 | 382@0,-2 불구 | 400@1,-1 | 400@-1,0 영웅 방어막
+AP MAGUS 17 대지의 손아귀 마나 10(11) 범위 4~11 피해 11 7 9 → 영웅 0,3 보호막 5 | 389@0,-1 속박 | 393@1,-1 속박 | 391@-1,0 속박 영웅 방어막
+AP MAGUS 18 돌 갑옷 마나 14(15) 범위 - 피해 0 0 0 → 영웅 0,3 보호막 23 | 400@0,-1 | 400@1,-1 | 400@-1,0 영웅 방어막
+AP MAGUS 19 지진 마나 29(30) 범위 11~26 피해 19 20 19 → 영웅 0,3 보호막 5 | 381@0,2 불구 | 380@1,2 불구 | 381@-1,3 불구 영웅 방어막
+AP MAGUS 20 칼날 사격 마나 9(10) 범위 4~10 피해 24 0 0 → 영웅 0,3 보호막 0 | 376@0,-1 | 400@1,-1 | 400@-1,0 영웅
+AP MAGUS 21 강철 피부 마나 11(12) 범위 - 피해 0 0 0 → 영웅 0,3 보호막 0 | 400@0,-1 | 400@1,-1 | 400@-1,0 영웅 강철 피부
+AP MAGUS 22 칼날 회전 마나 15(16) 범위 6~13 피해 0 0 0 → 영웅 0,3 보호막 0 | 400@0,2 | 400@1,2 | 400@-1,3 영웅 칼날 회전
+AP MAGUS 22 칼날 회전 마나 14(16) 범위 6~13 피해 8 8 7 → 영웅 0,3 보호막 0 | 392@0,2 | 392@1,2 | 393@-1,3 영웅 칼날 회전
+AP MAGUS 22 칼날 회전 마나 13(16) 범위 6~13 피해 14 16 16 → 영웅 0,3 보호막 0 | 386@0,2 | 384@1,2 | 384@-1,3 영웅 칼날 회전
+AP MAGUS 22 칼날 회전 마나 12(16) 범위 6~13 피해 27 26 27 → 영웅 0,3 보호막 0 | 373@0,2 | 374@1,2 | 373@-1,3 영웅 칼날 회전
+AP MAGUS 23 만검 마나 29(30) 범위 16~36 피해 26 26 31 → 영웅 0,3 보호막 0 | 374@0,-1 출혈 | 374@1,-1 출혈 | 369@-1,0 출혈 영웅
+AP MAGUS 24 바람 칼날 마나 7(8) 범위 5~16 피해 11 0 0 → 영웅 0,3 보호막 0 | 389@0,-1 | 400@1,-1 | 400@-1,0 영웅 신속
+AP MAGUS 25 돌풍 마나 8(9) 범위 3~8 피해 7 4 8 → 영웅 0,3 보호막 0 | 393@0,-4 | 396@1,-4 | 392@-1,-3 영웅 신속
+AP MAGUS 26 바람 걸음 마나 11(12) 범위 - 피해 0 0 0 → 영웅 0,3 보호막 0 | 400@0,-1 | 400@1,-1 | 400@-1,0 영웅 신속 부유
+AP MAGUS 27 태풍 마나 29(30) 범위 11~26 피해 16 15 22 → 영웅 0,3 보호막 0 | 384@0,-1 현기증 | 385@1,-1 현기증 | 378@-1,0 현기증 영웅 신속
+AP MAGUS 두 번 누르기 피해 13 마나 132/136
+AP MAGUS 마나 아머: 마법 20 → 0 남음=false 다시 20 → 20
+AP MAGUS 방어력 평균 1.0175 → 마나 아머 5.003
+AP MAGUS 최대 마나 1레벨 20/아머 1 5레벨 36/아머 1 10레벨 56/아머 2 20레벨 96/아머 3 30레벨 136/아머 4
+AP MAGUS 텅 빈 마나가 차는 데 110턴
+AP MAGUS 매직 미사일/슬래시 +0:2~8/3~10 +3:5~14/7~17 +6:8~20/10~24 +10:12~28/15~33
+AP MAGUS 특성 2점: 최대 마나 156 미사일 값 3 화염구 값 8 블링크 6타일
+AP MAGUS 갑옷 MageArmor 동작 [DROP, THROW, UNEQUIP, ABILITY, TRANSFER] 해방=true 화염구 값 10→5 충전 65.0
+AP COIN 창 spells 120x129 화면 135x300 넘침={}
+AP COIN 창 spellsinfo 120x102 화면 135x300 넘침={}
+AP COIN 창 tome 120x163 화면 135x300 넘침={}
+AP COIN 창 grimoire 120x101 화면 135x300 넘침={}
+AP COIN 창 학파 고르기 123x99 화면 135x300 넘침={}
+AP COIN 창 뇌전학파 묻는 창 120x158 화면 135x300 넘침={}
+[GAME] ++ 당신은 뇌전학파의 마법을 익혔다! 지식을 모두 전수한 책은 재가 되어 흩어졌다.
+AP MAGUS 고른 뒤 STORM_SCHOOL 책 남음=false 특성 [MANA_FEAST, TERSE_FORMULA, MANA_RECLAIM, THICK_FILM][WIDE_VESSEL, BLINK_KNACK, DEEP_GASH, STILL_MIND, TWIN_MISSILE][MANA_OVERLOAD, MANA_SHUNT, SCHOOL_MASTERY, DEFT_CASTING, SCHOOL_ESSENCE][OUTPOURING, THIN_WALLS, ENDLESS_TIDE, HEROIC_ENERGY]
+AP COIN 창 spells2 120x129 화면 135x300 넘침={}
+AP COIN 창 desc 120x53 화면 135x300 넘침={}
+AP COIN 창 hero 120x120 화면 135x300 넘침={}
+AP COIN 창 talents 120x120 화면 135x300 넘침={}
+AP COIN 창 마도사 소개 120x203 화면 135x300 넘침={}
+AP COIN 창 about_tal 120x203 화면 135x300 넘침={}
+AP TICKEX java.lang.IndexOutOfBoundsException: Index 2 out of bounds for length 2 마지막 창 
+java.lang.IndexOutOfBoundsException: Index 2 out of bounds for length 2
+	at java.base/jdk.internal.util.Preconditions.outOfBounds(Preconditions.java:64)
+	at java.base/jdk.internal.util.Preconditions.outOfBoundsCheckIndex(Preconditions.java:70)
+	at java.base/jdk.internal.util.Preconditions.checkIndex(Preconditions.java:266)
+	at java.base/java.util.Objects.checkIndex(Objects.java:361)
+	at java.base/java.util.ArrayList.get(ArrayList.java:427)
+	at com.shatteredpixel.shatteredpixeldungeon.windows.WndTabbed.select(WndTabbed.java:90)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.pages(AutoPlay.java:1731)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.magusStep(AutoPlay.java:1774)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.step(AutoPlay.java:1607)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.tick(AutoPlay.java:213)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:138)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.main(AutoPlay.java:109)
+AP COIN 창 about_sub 120x203 화면 135x300 넘침={}
+AP TICKEX java.lang.IndexOutOfBoundsException: Index 3 out of bounds for length 2 마지막 창 
+java.lang.IndexOutOfBoundsException: Index 3 out of bounds for length 2
+	at java.base/jdk.internal.util.Preconditions.outOfBounds(Preconditions.java:64)
+	at java.base/jdk.internal.util.Preconditions.outOfBoundsCheckIndex(Preconditions.java:70)
+	at java.base/jdk.internal.util.Preconditions.checkIndex(Preconditions.java:266)
+	at java.base/java.util.Objects.checkIndex(Objects.java:361)
+	at java.base/java.util.ArrayList.get(ArrayList.java:427)
+	at com.shatteredpixel.shatteredpixeldungeon.windows.WndTabbed.select(WndTabbed.java:90)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.pages(AutoPlay.java:1731)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.magusStep(AutoPlay.java:1775)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.step(AutoPlay.java:1607)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.tick(AutoPlay.java:213)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:138)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.main(AutoPlay.java:109)
+AP COIN 창 about_abil 120x203 화면 135x300 넘침={}
+AP COIN 창 화염학파 120x126 화면 135x300 넘침={}
+AP COIN 창 냉기학파 120x133 화면 135x300 넘침={}
+AP COIN 창 뇌전학파 120x140 화면 135x300 넘침={}
+AP COIN 창 대지학파 120x133 화면 135x300 넘침={}
+AP COIN 창 강철학파 120x159 화면 135x300 넘침={}
+AP COIN 창 바람학파 120x126 화면 135x300 넘침={}
+AP COIN 창 subinfo 120x126 화면 135x300 넘침={}
+AP COIN 창 bag 129x158 화면 135x300 넘침={}
+AP MAGUS 저장 전 마나 47/80 STORM_SCHOOL 빠른 CHAIN
+[GAME] @@ 던전의 3층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+AP MAGUS 저장 뒤 마나 47/80 STORM_SCHOOL 빠른 CHAIN 무기=com.shatteredpixel.shatteredpixeldungeon.items.ArcaneTome@42b02722 어나더=true 특성 [MANA_FEAST, TERSE_FORMULA, MANA_RECLAIM, THICK_FILM][WIDE_VESSEL, BLINK_KNACK, DEEP_GASH, STILL_MIND, TWIN_MISSILE][MANA_OVERLOAD, MANA_SHUNT, SCHOOL_MASTERY, DEFT_CASTING, SCHOOL_ESSENCE][OUTPOURING, THIN_WALLS, ENDLESS_TIDE, HEROIC_ENERGY]
+AP COIN 창 en_spells 120x129 화면 135x300 넘침={}
+AP COIN 창 en_schools 123x99 화면 135x300 넘침={School of Earth=en_schools 76.8~126.8 / 62.5~123.0 세로 64.6~69.799995 / 57.2~77.2, School of Flame=en_schools 12.8~65.6 / 0.0~60.5 세로 42.6~47.8 / 35.2~55.2, School of Frost=en_schools 77.0~126.600006 / 62.5~123.0 세로 42.6~47.8 / 35.2~55.2, School of Lightning=en_schools 7.6~71.0 / 0.0~60.5 세로 64.6~69.799995 / 57.2~77.2, School of Steel=en_schools 15.0~63.600002 / 0.0~60.5 세로 86.6~91.799995 / 79.2~99.2, School of Wind=en_schools 77.0~126.4 / 62.5~123.0 세로 86.6~91.799995 / 79.2~99.2}
+AP COIN 창 land_spells 120x129 화면 400x180 넘침={}
+AP COIN 창 land_schools 124x99 화면 400x180 넘침={}
+AP TICKEX java.lang.IndexOutOfBoundsException: Index 2 out of bounds for length 2 마지막 창 
+java.lang.IndexOutOfBoundsException: Index 2 out of bounds for length 2
+	at java.base/jdk.internal.util.Preconditions.outOfBounds(Preconditions.java:64)
+	at java.base/jdk.internal.util.Preconditions.outOfBoundsCheckIndex(Preconditions.java:70)
+	at java.base/jdk.internal.util.Preconditions.checkIndex(Preconditions.java:266)
+	at java.base/java.util.Objects.checkIndex(Objects.java:361)
+	at java.base/java.util.ArrayList.get(ArrayList.java:427)
+	at com.shatteredpixel.shatteredpixeldungeon.windows.WndTabbed.select(WndTabbed.java:90)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.pages(AutoPlay.java:1731)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.magusStep(AutoPlay.java:1785)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.step(AutoPlay.java:1607)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.tick(AutoPlay.java:213)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:138)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.main(AutoPlay.java:109)
+AP COIN 창 land_sub 120x125 화면 400x180 넘침={}
+AP COIN 창 land_about 120x125 화면 400x180 넘침={}
+AP DONE
