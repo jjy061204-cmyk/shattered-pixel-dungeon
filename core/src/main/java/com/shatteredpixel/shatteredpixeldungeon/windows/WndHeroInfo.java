@@ -160,7 +160,9 @@ public class WndHeroInfo extends WndTabbed {
 				finalHeight = (int)Math.max(finalHeight, subclassInfo.height());
 			}
 
-			add(new IconTab(new ItemSprite(ItemSpriteSheet.MASK, null)) {
+			//모드: 마도사의 세부 직업은 가면이 아니라 마법서로 정해짐
+			add(new IconTab(new ItemSprite(cl == HeroClass.MAGE && com.shatteredpixel.shatteredpixeldungeon.AnotherMode.drawAnother(cl)
+					? ItemSpriteSheet.SCHOOL_GRIMOIRE : ItemSpriteSheet.MASK, null)) {
 				@Override
 				protected void select(boolean value) {
 					super.select(value);

@@ -566,9 +566,9 @@ public enum HeroClass {
 	public String splashArt(){
 		switch (this) {
 			case WARRIOR: default:
-				return Assets.Splashes.WARRIOR;
+				return this == WARRIOR && com.shatteredpixel.shatteredpixeldungeon.AnotherMode.drawAnother( this ) ? Assets.Splashes.WARRIOR_KNIGHT : Assets.Splashes.WARRIOR;
 			case MAGE:
-				return Assets.Splashes.MAGE;
+				return com.shatteredpixel.shatteredpixeldungeon.AnotherMode.drawAnother( this ) ? Assets.Splashes.MAGE_MAGUS : Assets.Splashes.MAGE;
 			case ROGUE:
 				return Assets.Splashes.ROGUE;
 			case HUNTRESS:
