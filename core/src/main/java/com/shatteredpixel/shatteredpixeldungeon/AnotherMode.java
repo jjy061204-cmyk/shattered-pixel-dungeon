@@ -122,7 +122,7 @@ public class AnotherMode {
 	private static final String[] REWORD_KEYS = { "actors.mobs.tamerpartner.", "windows.wndtamer.", "ui.partnerpane.",
 			"actors.mobs.summons.", "items.potions.potionofexperience.partner", "items.tamingcapsule.", "windows.wndcommand." };
 	private static final String[][] REWORD_KO = {
-			{"테이밍 캡슐로 잡아", "이차원 소환서로 불러내"},
+			{"테이밍 캡슐로 포획한", "이차원 소환서로 소환한"}, {"포획", "소환"},
 			{"캡슐에서", "소환서에서"}, {"캡슐로", "소환서로"}, {"캡슐을", "소환서를"}, {"캡슐이", "소환서가"},
 			{"캡슐은", "소환서는"}, {"캡슐과", "소환서와"}, {"캡슐", "소환서"}, {"테이밍 소환서", "이차원 소환서"},
 			{"테이머", "소환사"}, {"동료", "소환수"} };
@@ -143,6 +143,8 @@ public class AnotherMode {
 
 	public static String reword( String key, String value ){
 		if (value == null || !summonerView()) return value;
+		//5성 소환수의 대사와 이야기는 그대로 (옛 '동료'가 '소환수'로 바뀌지 않게)
+		if (key.startsWith( "actors.mobs.summons.legendvoice." )) return value;
 		boolean hit = false;
 		for (String k : REWORD_KEYS) if (key.startsWith( k )) { hit = true; break; }
 		if (!hit && key.startsWith( "actors.hero.talent." )
