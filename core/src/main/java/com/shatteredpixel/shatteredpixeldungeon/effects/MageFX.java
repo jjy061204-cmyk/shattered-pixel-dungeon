@@ -43,14 +43,16 @@ public class MageFX {
 	}
 
 	//발밑에 그어지는 마법진
-	public static void circle( CharSprite sprite, School school ){
+	public static void circle( CharSprite sprite, School school ){ circle( sprite, school, 1f ); }
+
+	public static void circle( CharSprite sprite, School school, float alpha ){
 		PointF c = sprite.center();
-		new SheetFX( FxSheet.circle( row( school ) ) ).at( c.x, c.y + 4 ).lay();
+		if (alpha > 0) new SheetFX( FxSheet.circle( row( school ) ) ).at( c.x, c.y + 4 ).fade( alpha ).lay();
 		motes( sprite, 5, school == null ? ARCANE : school.color );
 	}
 
 	public static void circle( int cell, School school ){
-		new SheetFX( FxSheet.circle( row( school ) ) ).at( floor( cell ) ).lay();
+		new SheetFX( FxSheet.circle( row( school ) ) ).at( floor( cell ) ).fade( 0.75f ).lay();
 	}
 
 	// ── 한자리에서 터지는 그림

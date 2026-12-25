@@ -46,7 +46,11 @@ public class WndSchools extends Window {
 		School[] all = School.values();
 		for (int i = 0; i < all.length; i++){
 			final School s = all[i];
-			RedButton b = new RedButton( Messages.titleCase( s.sub.title() ).replace( "School of ", "" ), 7 ){
+			String name = Messages.titleCase( s.sub.title() ).replace( "School of ", "" ).replace( "Tower of ", "" ).replace( " Society", "" );
+			//긴 이름은 글자를 줄여 단추 안에 맞춤 (아이콘 16 + 여백)
+			int size = 7;
+			while (size > 4 && PixelScene.renderTextBlock( name, size ).width() > w - 24) size--;
+			RedButton b = new RedButton( name, size ){
 				@Override
 				protected void onClick(){
 					ask( source, hero, s );

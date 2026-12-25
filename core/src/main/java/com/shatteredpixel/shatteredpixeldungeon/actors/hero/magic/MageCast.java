@@ -247,7 +247,11 @@ public class MageCast {
 			MageFX.cast( hero.sprite, cell, s.school );
 		} else {
 			hero.sprite.operate( hero.pos );
-			MageFX.circle( hero.sprite, s.school );
+			//제 그림이 바닥이나 몸을 채우는 마법은 마법진을 빼거나 옅게 (겹쳐서 난잡하지 않게)
+			float circle = 0.4f;
+			if (s == MageSpell.JUDGMENT || s == MageSpell.BLADE_RING) circle = 0.9f;
+			if (s == MageSpell.FROST_NOVA || s == MageSpell.EARTHQUAKE || s == MageSpell.STAR_GUIDE || s == MageSpell.REWIND || s == MageSpell.TIME_STOP) circle = 0;
+			MageFX.circle( hero.sprite, s.school, circle );
 		}
 		//모래시계 결사의 고유 효과: 찰나 — 시간 마법이 턴을 쓰지 않을 때가 있음
 		instant = s.school == School.TIME && s != MageSpell.TIME_STOP && Random.Float() < 0.25f * MagusTalents.schoolMult( hero );
@@ -582,7 +586,7 @@ public class MageCast {
 	private static void blizzard( Hero hero, int cell ){
 		for (int c : area( cell, 2 )) GameScene.add( Blob.seed( c, 6, SnowStorm.class ) );
 		((SnowStorm) Dungeon.level.blobs.get( SnowStorm.class )).power = lvl( hero );
-		new SheetFX( FxSheet.CIRCLEL_ICE ).at( MageFX.floor( cell ) ).lay();
+		new SheetFX( FxSheet.CIRCLEL_ICE ).at( MageFX.floor( cell ) ).fade( 0.4f ).lay();
 		new SheetFX( FxSheet.I_STORM ).at( MageFX.floor( cell ) ).show();
 		Sample.INSTANCE.play( Assets.Sounds.GAS, 1f, 1.4f );
 		done( hero );
@@ -842,7 +846,7 @@ public class MageCast {
 
 	private static void swordRain( final Hero hero, final int cell ){
 		final ArrayList<Integer> cells = area( cell, 2 );
-		new SheetFX( FxSheet.CIRCLEL_STEEL ).at( MageFX.floor( cell ) ).lay();
+		new SheetFX( FxSheet.CIRCLEL_STEEL ).at( MageFX.floor( cell ) ).fade( 0.5f ).lay();
 		int n = 0;
 		for (int c : cells){
 			final PointF at = MageFX.floor( c );
@@ -1106,7 +1110,6 @@ public class MageCast {
 		TimeWarp w = (TimeWarp) Dungeon.level.blobs.get( TimeWarp.class );
 		w.power = lvl( hero );
 		w.open( cell );
-		MageFX.circle( cell, School.TIME );
 		Sample.INSTANCE.play( Assets.Sounds.TELEPORT, 0.8f, 0.7f );
 		done( hero );
 	}
@@ -1260,7 +1263,7 @@ public class MageCast {
 				com.shatteredpixel.shatteredpixeldungeon.effects.TargetedCell tc = GameScene.targetedCell( c, s.color(), turns );
 				if (tc != null) tc.pure();
 			}
-			new SheetFX( FxSheet.CIRCLEL_FIRE ).at( MageFX.floor( cell ) ).lay();
+			new SheetFX( FxSheet.CIRCLEL_FIRE ).at( MageFX.floor( cell ) ).fade( 0.65f ).lay();
 			Sample.INSTANCE.play( Assets.Sounds.CHARGEUP, 1f, 0.7f );
 		}
 
