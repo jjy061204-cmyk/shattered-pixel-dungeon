@@ -472,8 +472,8 @@ public class Hero extends Char {
 	public boolean another = false;
 
 	public String className() {
-		if ((subClass == null || subClass == HeroSubClass.NONE) && another
-				&& com.shatteredpixel.shatteredpixeldungeon.AnotherMode.supported( heroClass )){
+		if (another && com.shatteredpixel.shatteredpixeldungeon.AnotherMode.supported( heroClass )
+				&& (subClass == null || subClass == HeroSubClass.NONE || com.shatteredpixel.shatteredpixeldungeon.AnotherMode.keepsTitle( heroClass, true ))){
 			return com.shatteredpixel.shatteredpixeldungeon.AnotherMode.title( heroClass );
 		}
 		return subClass == null || subClass == HeroSubClass.NONE ? heroClass.title() : subClass.title();
