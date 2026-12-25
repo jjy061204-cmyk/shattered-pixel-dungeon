@@ -1407,7 +1407,7 @@ public class MageCast {
 		@Override protected void touch( Char ch ){ burn( ch ); }
 		@Override public void use( BlobEmitter emitter ){
 			super.use( emitter );
-			emitter.pour( FlameParticle.FACTORY, 0.03f );
+			emitter.pour( FlameParticle.FACTORY, 0.05f );   //칸마다 뿌려지므로 넓은 불바다에서 느려지지 않게
 		}
 	}
 
@@ -1416,7 +1416,7 @@ public class MageCast {
 		@Override protected void touch( Char ch ){ chill( ch, 3f ); }
 		@Override public void use( BlobEmitter emitter ){
 			super.use( emitter );
-			emitter.pour( Speck.factory( Speck.BLIZZARD, true ), 0.4f );
+			emitter.pour( Speck.factory( Speck.BLIZZARD, true ), 0.7f );   //칸마다 뿌려지고 3초까지 남음
 		}
 	}
 

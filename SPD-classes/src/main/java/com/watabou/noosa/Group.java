@@ -203,6 +203,21 @@ public class Group extends Gizmo {
 	}
 	
 	// Fast removal - replacing with null
+	//Mirror Pixel Dungeon: erased groups (particle trails and such) also give back the buffers of what is inside
+	@Override
+	public void killAndErase() {
+		super.killAndErase();
+		releaseBuffers();
+	}
+
+	public synchronized void releaseBuffers() {
+		for (int i=0; i < length; i++) {
+			Gizmo g = members.get( i );
+			if (g instanceof Image)      ((Image) g).releaseBuffer();
+			else if (g instanceof Group) ((Group) g).releaseBuffers();
+		}
+	}
+
 	public synchronized Gizmo erase( Gizmo g ) {
 		int index = members.indexOf( g );
 

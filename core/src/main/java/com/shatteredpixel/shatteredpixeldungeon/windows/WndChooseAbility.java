@@ -42,7 +42,8 @@ import com.watabou.utils.Random;
 
 public class WndChooseAbility extends Window {
 
-	private static final int WIDTH		= 130;
+	//모드: 좁은 휴대폰(135칸)에서 창틀 양옆이 잘리지 않게
+	private final int WIDTH		= (int) Math.min( 130, PixelScene.uiCamera.width - chrome.marginHor() );
 	private static final float GAP		= 2;
 
 	public WndChooseAbility(final KingsCrown crown, final Armor armor, final Hero hero){
@@ -92,10 +93,14 @@ public class WndChooseAbility extends Window {
 			}
 		};
 		random.setRect(WIDTH-16, 0, 16, 16);
-		if (crown != null) add(random);
+		//모드: 고를 능력이 하나뿐이면 무작위 단추가 필요 없음
+		if (crown != null && hero.heroClass.armorAbilities().length > 1) add(random);
+		else random.destroy();
 
 		RenderedTextBlock body = PixelScene.renderTextBlock( 6 );
-		if (crown != null) {
+		if (com.shatteredpixel.shatteredpixeldungeon.AnotherMode.isMagus(hero)) {
+			body.text(Messages.get(this, crown != null ? "message_magus" : "message_no_crown_magus"), WIDTH);
+		} else if (crown != null) {
 			body.text(Messages.get(this, "message"), WIDTH);
 		} else {
 			body.text(Messages.get(this, "message_no_crown"), WIDTH);

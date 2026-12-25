@@ -15,6 +15,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.FlavourBuff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Invisibility;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Mana;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.ArmorAbility;
@@ -35,6 +36,7 @@ public class ManaRelease extends ArmorAbility {
 	}
 
 	public static final float DURATION = 12f;
+	public static final float RESTORE = 0.5f;   //쓰는 순간 되찾는 마나 (최대치에 대한 비율)
 
 	public static boolean active( Hero hero ){
 		return hero != null && hero.buff( Released.class ) != null;
@@ -63,6 +65,12 @@ public class ManaRelease extends ArmorAbility {
 		armor.updateQuickslot();
 		Invisibility.dispel();
 		Buff.prolong( hero, Released.class, DURATION );
+		Mana m = Mana.of( hero );
+		if (m != null){
+			int before = m.current();
+			m.gain( m.max() * RESTORE );
+			if (m.current() > before) hero.sprite.showStatus( MageFX.ARCANE, Messages.get( com.shatteredpixel.shatteredpixeldungeon.actors.hero.MagusTalents.class, "mana", m.current() - before ) );
+		}
 		hero.sprite.operate( hero.pos );
 		MageFX.circle( hero.sprite, null );
 		MageFX.play( com.shatteredpixel.shatteredpixeldungeon.effects.FxSheet.A_BLINK, hero.sprite.center() );
@@ -73,7 +81,7 @@ public class ManaRelease extends ArmorAbility {
 
 	@Override
 	public String desc(){
-		return Messages.get( this, "desc", (int) DURATION ) + "\n\n" + Messages.get( ArmorAbility.class, "cost", (int) baseChargeUse );
+		return Messages.get( this, "desc", (int) (100 * RESTORE), (int) DURATION ) + "\n\n" + Messages.get( ArmorAbility.class, "cost", (int) baseChargeUse );
 	}
 
 	@Override
