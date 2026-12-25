@@ -144,9 +144,9 @@ public class AutoPlay extends ShatteredPixelDungeon {
 	}
 
 	@Override public void render(){
-		long t0 = System.nanoTime(); if (lagOn && lagPrev > 0){ lagWhole.add( (t0 - lagPrev) / 1e6f ); } lagPrev = lagOn ? t0 : 0;
+		long t0 = System.nanoTime(); if (lagOn && lagPrev > 0){ lagWhole.add( (t0 - lagPrev) / 1e6f ); } if (lagGl != null) lagGl.reset(); lagPrev = lagOn ? t0 : 0;
 		super.render();
-		if (lagOn) lagCpu.add( (System.nanoTime() - t0) / 1e6f );
+		if (lagOn){ lagCpu.add( (System.nanoTime() - t0) / 1e6f ); lagDraw.add( (float) lagGl.getDrawCalls() ); lagCall.add( (float) lagGl.getCalls() ); }
 		try { monkey(); } catch (Exception e){ log( "TICKEX monkey " + e + " 마지막 " + vHow ); e.printStackTrace( System.out ); }
 		try { tick(); } catch (Exception e){ log( "TICKEX " + e + " 마지막 창 " + vHow ); e.printStackTrace( System.out ); stuck += 1000; if (stuck > 20000) next(); }
 	}
@@ -1775,7 +1775,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 	}
 	static String field( Object o, String n ) throws Exception { Field f = o.getClass().getDeclaredField( n ); f.setAccessible( true ); return f.get( o ).toString(); }
 	//렉 재기(lag): 마도사의 모든 마법을 두 번씩 쓰며 프레임마다 걸린 시간·그림 수·그래픽 버퍼 수를 잼. 25층은 요그제바를 깨워 놓고. 끝에 전직 정보 창의 i 단추도 눌러 봄
-	boolean lagOn = false; long lagPrev = 0, lagGc = 0; ArrayList<Float> lagCpu = new ArrayList<>(), lagWhole = new ArrayList<>(); int ls = 0, li = 0, lj = 0, lb = 0;
+	com.badlogic.gdx.graphics.profiling.GLProfiler lagGl; ArrayList<Float> lagDraw = new ArrayList<>(), lagCall = new ArrayList<>(); boolean lagOn = false; long lagPrev = 0, lagGc = 0; ArrayList<Float> lagCpu = new ArrayList<>(), lagWhole = new ArrayList<>(); int ls = 0, li = 0, lj = 0, lb = 0;
 	static float top( ArrayList<Float> a, float q ){ if (a.isEmpty()) return 0; ArrayList<Float> b = new ArrayList<>( a ); Collections.sort( b ); return b.get( Math.min( b.size() - 1, (int) (b.size() * q) ) ); }
 	static float mean( ArrayList<Float> a ){ float s = 0; for (float x : a) s += x; return a.isEmpty() ? 0 : s / a.size(); }
 	int buffers() throws Exception { Field f = com.watabou.glwrap.Vertexbuffer.class.getDeclaredField( "buffers" ); f.setAccessible( true ); return ((ArrayList) f.get( null )).size(); }
@@ -1785,27 +1785,32 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		waitUntil = System.currentTimeMillis() + 300; lastReal = System.currentTimeMillis(); ls++; int k = 0; h.HT = h.HP = 340; Mana m = Mana.of( h ); com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageSpell[] sp = com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageSpell.values();
 		for (Buff b : h.buffs().toArray( new Buff[0] )) if (b.type == Buff.buffType.NEGATIVE) b.detach();
 		if (h.buff( Hunger.class ) != null) h.buff( Hunger.class ).satisfy( 100 );
-		if (ls == ++k){ Gdx.graphics.setVSync( false ); Gdx.graphics.setForegroundFPS( 0 ); Gdx.graphics.setWindowedMode( 675, 1500 ); waitUntil += 4000; return; }
+		if (ls == ++k){ lagGl = new com.badlogic.gdx.graphics.profiling.GLProfiler( Gdx.graphics ); lagGl.enable(); Gdx.graphics.setVSync( false ); Gdx.graphics.setForegroundFPS( 0 ); Gdx.graphics.setWindowedMode( 675, 1500 ); waitUntil += 4000; return; }
 		if (ls == ++k){ h.lvl = 30; h.updateHT( true ); tome( h, 10 ); bosses( m, 5 ); if (Dungeon.depth == 25){ Dungeon.level.occupyCell( h ); h.pos = Dungeon.level.exit() + Dungeon.level.width() * 7; h.sprite.place( h.pos ); Dungeon.level.occupyCell( h ); Dungeon.observe(); GameScene.updateFog(); com.watabou.noosa.Camera.main.snapTo( h.sprite.center() ); } else arena( h ); waitUntil += 2500; return; }
 		if (ls == ++k){ log( "LAG 층 " + Dungeon.depth + " 몹 " + Dungeon.level.mobs.size() + " " + Dungeon.level.mobs ); shot( "lag", 1 ); return; }
 		if (li < sp.length){ ls = k; com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageSpell s = sp[li];
 			if (lj % 2 == 0){ closeAll(); sch( h, s.school == null ? HeroSubClass.NONE : s.school.sub ); m.fill(); m.blinkCd = 0; int goal;
 				if (Dungeon.depth == 25){ Mob t = null; for (Mob q : Dungeon.level.mobs) if (q.isAlive() && q.alignment == Char.Alignment.ENEMY && (t == null || Dungeon.level.distance( q.pos, h.pos ) < Dungeon.level.distance( t.pos, h.pos ))) t = q; for (Mob q : Dungeon.level.mobs) q.HP = q.HT; goal = t == null ? h.pos - Dungeon.level.width() * 2 : t.pos; }
 				else { foes( h, 1, true, 4000 ); h.pos = at( 0, 3 ); h.sprite.place( h.pos ); int[][] P = { { 0, 1 }, { 1, 1 }, { -1, 2 } }; for (int i = 0; i < 3; i++){ am[i].pos = at( P[i][0], P[i][1] ); am[i].sprite.place( am[i].pos ); } Dungeon.observe(); goal = am[0].pos; }
-				lb = buffers(); lagCpu.clear(); lagWhole.clear(); lagGc = gc(); lagOn = true; lagPrev = 0;
+				lb = buffers(); lagCpu.clear(); lagWhole.clear(); lagDraw.clear(); lagCall.clear(); lagGc = gc(); lagOn = true; lagPrev = 0;
 				com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageCast.use( h, s );
 				if (s.aim != com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageSpell.Aim.SELF){ if (s.aim == com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageSpell.Aim.EMPTY){ for (int n : PathFinder.NEIGHBOURS8) if (Dungeon.level.passable[h.pos + n] && Actor.findChar( h.pos + n ) == null){ goal = h.pos + n; break; } } GameScene.handleCell( goal ); }
 				lj++; waitUntil += 1700; return; }
-			lagOn = false; log( String.format( "LAG %-14s %d번째 화면 평균 %.1f 95%% %.1f 최대 %.1f | 계산 평균 %.1f 95%% %.1f 최대 %.1f | %d장 버퍼 +%d (모두 %d) 텍스처 %d GC %dms", s.name(), lj / 2 + 1, mean( lagWhole ), top( lagWhole, 0.95f ), top( lagWhole, 1f ), mean( lagCpu ), top( lagCpu, 0.95f ), top( lagCpu, 1f ), lagWhole.size(), buffers() - lb, buffers(), textures(), gc() - lagGc ) );
+			lagOn = false; log( String.format( "LAG %-14s %d번째 화면 평균 %.1f 95%% %.1f 최대 %.1f | 계산 평균 %.1f 95%% %.1f 최대 %.1f | 그리기 평균 %.0f 최대 %.0f 호출 %.0f | %d장 버퍼 +%d (모두 %d) 텍스처 %d GC %dms", s.name(), lj / 2 + 1, mean( lagWhole ), top( lagWhole, 0.95f ), top( lagWhole, 1f ), mean( lagCpu ), top( lagCpu, 0.95f ), top( lagCpu, 1f ), mean( lagDraw ), top( lagDraw, 1f ), mean( lagCall ), lagWhole.size(), buffers() - lb, buffers(), textures(), gc() - lagGc ) );
 			if (++lj == 4){ lj = 0; li++; } return; }
 		//전직 정보 창
 		if (ls == ++k){ di = 0; h.subClass = HeroSubClass.NONE; return; }
-		if (di < 9){ ls = k; if (di > 0){ log( "INFO " + di + "번째 i → 맨 위 창 " + top().getClass().getSimpleName() ); snap( "info" + di ); } if (di == 8){ di++; closeAll(); return; }
+		if (di < 9){ ls = k; if (di > 0){ log( "INFO " + di + "번째 i → 맨 위 창 " + top().getClass().getSimpleName() ); snap( "info" + di ); } if (di == 8){ di++; pages( h, HeroClass.MAGE, "ability", 3 ); waitUntil += 700; return; }
 			pages( h, HeroClass.MAGE, "info", 2 ); Field f = com.shatteredpixel.shatteredpixeldungeon.windows.WndHeroInfo.class.getDeclaredField( "subScroll" ); f.setAccessible( true ); com.shatteredpixel.shatteredpixeldungeon.ui.ScrollPane p = (com.shatteredpixel.shatteredpixeldungeon.ui.ScrollPane) f.get( top() ); f = p.content().getClass().getDeclaredField( "subClsInfos" ); f.setAccessible( true ); com.watabou.noosa.ui.Component b = ((com.watabou.noosa.ui.Component[]) f.get( p.content() ))[di];
 			//진짜 손가락처럼: 화면 좌표로 눌렀다 뗌
 			p.scrollTo( 0, Math.max( 0, b.centerY() - p.height() / 2 ) ); com.watabou.utils.Point q = p.content().camera().cameraToScreen( b.centerX(), b.centerY() );
 			com.watabou.input.PointerEvent.addPointerEvent( new com.watabou.input.PointerEvent( q.x, q.y, 0, com.watabou.input.PointerEvent.Type.DOWN ) ); com.watabou.input.PointerEvent.addPointerEvent( new com.watabou.input.PointerEvent( q.x, q.y, 0, com.watabou.input.PointerEvent.Type.UP ) );
 			di++; waitUntil += 700; return; }
+		if (ls == ++k){ snap( "ability_tab" ); show( new com.shatteredpixel.shatteredpixeldungeon.windows.WndChooseAbility( new com.shatteredpixel.shatteredpixeldungeon.items.KingsCrown(), h.belongings.armor, h ) ); waitUntil += 700; return; }
+		if (ls == ++k){ snap( "ability_crown" ); show( new com.shatteredpixel.shatteredpixeldungeon.windows.WndInfoArmorAbility( HeroClass.MAGE, HeroClass.MAGE.armorAbilities()[0] ) ); waitUntil += 700; return; }
+		if (ls == ++k){ snap( "ability_info" ); h.armorAbility = HeroClass.MAGE.armorAbilities()[0]; Talent.initArmorTalents( h ); com.shatteredpixel.shatteredpixeldungeon.items.armor.ClassArmor ca = com.shatteredpixel.shatteredpixeldungeon.items.armor.ClassArmor.upgrade( h, h.belongings.armor ); h.belongings.armor = ca; ca.activate( h ); ca.charge = 100; m.fill(); m.drain( m.current() ); float c0 = ca.charge; h.armorAbility.use( ca, h ); log( "LAG 마력 해방: 마나 0 → " + m.current() + "/" + m.max() + " 충전 " + c0 + " → " + ca.charge + " 버프 " + (h.buff( com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.magus.ManaRelease.Released.class ) != null) );
+			h.armorAbility = new com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.mage.WarpBeacon(); Bundle b = new Bundle(); h.storeInBundle( b ); Hero o = new Hero(); o.restoreFromBundle( b ); log( "LAG 예전 저장의 차원문 → " + o.armorAbility.getClass().getSimpleName() + " 4단계 특성 " + o.talents.get( 3 ).keySet() ); h.armorAbility = HeroClass.MAGE.armorAbilities()[0]; waitUntil += 500; return; }
+		if (ls == ++k){ shot( "ability_use", 1 ); return; }
 		next();
 	}
 	//10층 보스 방 열쇠(key): 바닥의 열쇠를 줍고 실제로 잠긴 문을 열어 봄. 그 전에 예전 저장(열쇠 층 번호 10)을 흉내 내 불러오면 고쳐지는지도 봄
