@@ -106,7 +106,7 @@ public class MeleeWeapon extends Weapon {
 	@Override
 	public ArrayList<String> actions(Hero hero) {
 		ArrayList<String> actions = super.actions(hero);
-		if (isEquipped(hero) && hero.heroClass == HeroClass.DUELIST){
+		if (isEquipped(hero) && hero.heroClass == HeroClass.DUELIST && hasAbility()){
 			actions.add(AC_ABILITY);
 		}
 		//모드: 부착물 떼기
@@ -427,7 +427,7 @@ public class MeleeWeapon extends Weapon {
 		}
 
 		//the mage's staff has no ability as it can only be gained by the mage
-		if (Dungeon.hero != null && Dungeon.hero.heroClass == HeroClass.DUELIST && !(this instanceof MagesStaff) && !(this instanceof EtherClay)){
+		if (Dungeon.hero != null && Dungeon.hero.heroClass == HeroClass.DUELIST && !(this instanceof MagesStaff) && !(this instanceof EtherClay) && hasAbility()){
 			info += "\n\n" + abilityInfo();
 		}
 
@@ -446,6 +446,11 @@ public class MeleeWeapon extends Weapon {
 			if (!m.contains(Messages.NO_TEXT_FOUND)) return m;
 		}
 		return Messages.get(this, "stats_desc");
+	}
+
+	//모드: 결투가 능력이 없는 무기(현대 상점·뽑기 장비)는 능력 설명과 단추를 보이지 않음
+	public boolean hasAbility(){
+		return !Messages.get(this, "ability_name").contains(Messages.NO_TEXT_FOUND);
 	}
 
 	public String abilityInfo() {
