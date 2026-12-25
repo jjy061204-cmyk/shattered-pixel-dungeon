@@ -127,6 +127,18 @@ public class TextureCache {
 		
 	}
 	
+	//Mirror Pixel Dungeon: reads the image outside of the lock, so it can run on another thread without holding up drawing.
+	// The upload to the GPU still happens on the first bind.
+	public static void preload( String src ){
+		if (contains( src )) return;
+		Pixmap p = getBitmap( src );
+		if (p == null) return;
+		synchronized (TextureCache.class) {
+			if (all.containsKey( src )) p.dispose();
+			else all.put( src, new SmartTexture( p ) );
+		}
+	}
+
 	public synchronized static void clear() {
 		
 		for (Texture txt : all.values()) {

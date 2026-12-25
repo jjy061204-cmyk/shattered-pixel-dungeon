@@ -375,6 +375,10 @@ public class Hero extends Char {
 		another = bundle.getBoolean( ANOTHER );
 		subClass = HeroSubClass.load( bundle, SUBCLASS );
 		armorAbility = (ArmorAbility)bundle.get( ABILITY );
+		//모드: 마도사의 갑옷 능력은 마력 해방 하나 (예전 저장의 차원문 능력을 바꾸고 특성 점수는 돌려줌)
+		if (another && heroClass == HeroClass.MAGE && armorAbility instanceof com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.mage.WarpBeacon){
+			armorAbility = new com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.magus.ManaRelease();
+		}
 		Talent.restoreTalentsFromBundle( bundle, this );
 		
 		attackSkill = bundle.getInt( ATTACK );

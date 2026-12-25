@@ -194,4 +194,20 @@ public class Image extends Visual {
 		if (buffer != null)
 			buffer.delete();
 	}
+
+	//Mirror Pixel Dungeon: an erased image is not drawn again, so its vertex buffer can go to another one.
+	// (if it is added back after all, a new buffer is made on the next draw)
+	@Override
+	public void killAndErase() {
+		super.killAndErase();
+		releaseBuffer();
+	}
+
+	public void releaseBuffer() {
+		if (buffer != null) {
+			buffer.discard();
+			buffer = null;
+			dirty = true;
+		}
+	}
 }

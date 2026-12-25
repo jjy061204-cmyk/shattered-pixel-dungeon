@@ -486,6 +486,9 @@ public class GameScene extends PixelScene {
 			add(blocker);
 		}
 
+		if (com.shatteredpixel.shatteredpixeldungeon.AnotherMode.isMagus( Dungeon.hero ))
+			com.shatteredpixel.shatteredpixeldungeon.effects.MageFX.preload( com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.School.of( Dungeon.hero ) );
+
 		status = new StatusPane( SPDSettings.interfaceSize() > 0 );
 		status.camera = uiCamera;
 		StatusPane.heroPaneExtraWidth = heroPaneExtraWidth;

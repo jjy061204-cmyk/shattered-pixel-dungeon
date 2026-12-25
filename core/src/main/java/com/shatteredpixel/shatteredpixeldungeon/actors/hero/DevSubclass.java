@@ -82,6 +82,7 @@ public class DevSubclass {
 		if (AnotherMode.isMagus( hero ) && Mana.of( hero ) != null){
 			Mana.of( hero ).dropOther();
 			Mana.of( hero ).fill();
+			com.shatteredpixel.shatteredpixeldungeon.effects.MageFX.preload( com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.School.of( hero ) );
 		}
 		HolyTome tome = hero.belongings.getItem( HolyTome.class );
 		if (tome != null) tome.dropOther( hero );

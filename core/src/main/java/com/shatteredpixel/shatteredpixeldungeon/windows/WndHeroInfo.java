@@ -503,6 +503,7 @@ public class WndHeroInfo extends WndTabbed {
 
 		private RenderedTextBlock title;
 		private RenderedTextBlock message;
+		private RenderedTextBlock extra;   //능력 아래에 덧붙이는 글
 		private RenderedTextBlock[] abilityDescs;
 		private IconButton[] abilityInfos;
 
@@ -512,8 +513,14 @@ public class WndHeroInfo extends WndTabbed {
 			title.hardlight(TITLE_COLOR);
 			add(title);
 
-			message = PixelScene.renderTextBlock(Messages.get(WndHeroInfo.class, "abilities_msg"), 6);
+			//모드: 마도사는 갑옷 능력이 하나로 정해져 있고, 대신 마법 둘을 더 익힘
+			boolean magus = cls == HeroClass.MAGE && com.shatteredpixel.shatteredpixeldungeon.AnotherMode.drawAnother(cls);
+			message = PixelScene.renderTextBlock(Messages.get(WndHeroInfo.class, magus ? "abilities_msg_magus" : "abilities_msg"), 6);
 			add(message);
+			if (magus){
+				extra = PixelScene.renderTextBlock(Messages.get(WndHeroInfo.class, "abilities_spells"), 6);
+				add(extra);
+			}
 
 			ArmorAbility[] abilities = cls.armorAbilities();
 
@@ -552,6 +559,12 @@ public class WndHeroInfo extends WndTabbed {
 				abilityInfos[i].setRect(width-20, abilityDescs[i].top() + (abilityDescs[i].height()-20)/2, 20, 20);
 
 				pos = abilityDescs[i].bottom() + 4*MARGIN;
+			}
+
+			if (extra != null){
+				extra.maxWidth((int)width);
+				extra.setPos(0, pos);
+				pos = extra.bottom() + 4*MARGIN;
 			}
 
 			height = Math.max(height, pos - 4*MARGIN);

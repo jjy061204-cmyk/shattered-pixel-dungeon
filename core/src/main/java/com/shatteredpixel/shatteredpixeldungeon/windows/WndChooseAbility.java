@@ -92,10 +92,14 @@ public class WndChooseAbility extends Window {
 			}
 		};
 		random.setRect(WIDTH-16, 0, 16, 16);
-		if (crown != null) add(random);
+		//모드: 고를 능력이 하나뿐이면 무작위 단추가 필요 없음
+		if (crown != null && hero.heroClass.armorAbilities().length > 1) add(random);
+		else random.destroy();
 
 		RenderedTextBlock body = PixelScene.renderTextBlock( 6 );
-		if (crown != null) {
+		if (com.shatteredpixel.shatteredpixeldungeon.AnotherMode.isMagus(hero)) {
+			body.text(Messages.get(this, crown != null ? "message_magus" : "message_no_crown_magus"), WIDTH);
+		} else if (crown != null) {
 			body.text(Messages.get(this, "message"), WIDTH);
 		} else {
 			body.text(Messages.get(this, "message_no_crown"), WIDTH);

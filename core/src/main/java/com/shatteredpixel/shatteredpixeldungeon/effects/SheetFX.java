@@ -38,8 +38,13 @@ public class SheetFX extends Image {
 		set( 0 );
 	}
 
+	private int now = -1;
+
+	//장이 바뀔 때만 (매 프레임 다시 올리면 그림이 많을 때 느려짐)
 	private void set( int f ){
-		int i = row * sheet.count + f;
+		int i = row * sheet.count + f, key = i * 4 + (flipHorizontal ? 2 : 0) + (flipVertical ? 1 : 0);
+		if (key == now) return;
+		now = key;
 		frame( i % sheet.cols * sheet.w, i / sheet.cols * sheet.h, sheet.w, sheet.h );
 	}
 
