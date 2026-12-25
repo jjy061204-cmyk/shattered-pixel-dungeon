@@ -243,6 +243,11 @@ public class HolyTome extends Artifact {
 		}
 	}
 
+	//모드: 테스터의 전직 변경 뒤 쓸 수 없게 된 주문은 버튼에서 뺌
+	public void dropOther( Hero hero ){
+		if (quickSpell != null && !quickSpell.canCast( hero )) setQuickSpell( quickSpell );
+	}
+
 	private static final String QUICK_CLS = "quick_cls";
 
 	@Override
