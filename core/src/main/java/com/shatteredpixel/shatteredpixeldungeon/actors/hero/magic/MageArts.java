@@ -77,8 +77,8 @@ public class MageArts {
 	//자신에게 쓰는 마법의 발밑 마법진 짙기 (제 그림이 바닥을 채우면 0)
 	static float circle( MageSpell s ){
 		switch (s){
-			case LONG_NIGHT: case BLADE_STORM: return 0.9f;
-			case FLAME_CLOAK: case WIND_GUARD: case STAR_VOLLEY: return 0.5f;
+			case LONG_NIGHT: return 0.8f;
+			case BLADE_STORM: case WIND_GUARD: case STAR_VOLLEY: return 0.5f;
 			default: return 0;
 		}
 	}
@@ -192,24 +192,31 @@ public class MageArts {
 		final ArrayList<Integer> mid = lane( hero, cell, MageSpell.PHOENIX.range, false ), cells = lane( hero, cell, MageSpell.PHOENIX.range, true );
 		final int end = mid.get( mid.size() - 1 );
 		Sample.INSTANCE.play( Assets.Sounds.BURNING, 1f, 0.8f );
-		MageFX.fly( FxSheet.F_PHOENIX, hero.sprite, end, 230f, 0xFFB040, new Callback() {
+		final PointF from = hero.sprite.center();
+		float all = PointF.distance( from, MageFX.middle( end ) ) / PHOENIX_SPEED;
+		//새가 지나가는 순간마다 하나씩 불탐
+		final ArrayList<Char> foes = foesIn( cells );
+		for (final Char ch : foes) MageFX.after( hero.sprite, Math.min( 0.95f * all, PointF.distance( from, ch.sprite.center() ) / PHOENIX_SPEED ), new Callback() {
+			@Override
+			public void call(){
+				Sample.INSTANCE.play( Assets.Sounds.BLAST, 0.7f, 1.2f );
+				if (seen( ch.pos )) CellEmitter.get( ch.pos ).burst( FlameParticle.FACTORY, 8 );
+				if (hurt( hero, ch, MageSpell.PHOENIX, 1f )) burn( ch );
+			}
+		} );
+		MageFX.fly( FxSheet.F_PHOENIX, hero.sprite, end, PHOENIX_SPEED, 0xFFB040, new Callback() {
 			@Override
 			public void call(){
 				MageFX.play( FxSheet.F_BURST, end );
-				Sample.INSTANCE.play( Assets.Sounds.BLAST, 1f, 0.9f );
 				PixelScene.shake( 3, 0.4f );
 				ignite( cells );
-				for (int c : cells) if (seen( c )) CellEmitter.get( c ).burst( FlameParticle.FACTORY, 4 );
-				int hit = 0;
-				for (Char ch : foesIn( cells )){
-					hit++;
-					if (hurt( hero, ch, MageSpell.PHOENIX, 1f )) burn( ch );
-				}
-				heal( hero, Math.round( hero.HT * Math.min( 0.15f, 0.05f * hit ) ) );
+				heal( hero, Math.round( hero.HT * Math.min( 0.15f, 0.05f * foes.size() ) ) );
 				done( hero );
 			}
 		} );
 	}
+
+	private static final float PHOENIX_SPEED = 230f;
 
 	private static void heal( Hero hero, int amount ){
 		amount = Math.min( hero.HT - hero.HP, amount );
@@ -498,7 +505,7 @@ public class MageArts {
 		final Char ch = Actor.findChar( cell );
 		if (ch == null){ done( hero ); return; }
 		final PointF from = hero.sprite.center(), to = ch.sprite.center();
-		MageFX.streak( FxSheet.T_CHAIN, from, to, 6, 0, 0.007f );
+		MageFX.streak( FxSheet.T_CHAIN, from, to, 8, 0, 0.009f );
 		Sample.INSTANCE.play( Assets.Sounds.CHAINS );
 		MageFX.after( hero.sprite, 0.22f, new Callback() {
 			@Override

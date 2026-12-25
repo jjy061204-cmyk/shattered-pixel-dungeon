@@ -104,7 +104,7 @@ public enum FxSheet {
 	I_GUARD( "magic/i_guard", 40, 44, 18, 18, 0.04f, 0.35f, 20.0f, 22.0f, 1, false ),
 	I_ORB( "magic/i_orb", 18, 18, 6, 6, 0.08f, 0.3f, 9.0f, 9.0f, 1, false ),
 	I_TUSK( "magic/i_tusk", 44, 60, 20, 20, 0.042f, 0.12f, 22.0f, 50.0f, 1, false ),
-	I_ZERO( "magic/i_zero", 148, 148, 24, 13, 0.042f, 0.5f, 74.0f, 74.0f, 1, false ),
+	I_ZERO( "magic/i_zero", 148, 148, 24, 13, 0.042f, 0.22f, 74.0f, 74.0f, 1, false ),
 	S_BRAND( "magic/s_brand", 32, 24, 10, 10, 0.07f, 0.8f, 16.0f, 12.0f, 1, false ),
 	S_SURGE( "magic/s_surge", 40, 52, 18, 18, 0.038f, 0.85f, 20.0f, 30.5f, 1, false ),
 	S_SPEAR( "magic/s_spear", 72, 72, 5, 5, 0.04f, 0.85f, 36.0f, 36.0f, 17, false ),
