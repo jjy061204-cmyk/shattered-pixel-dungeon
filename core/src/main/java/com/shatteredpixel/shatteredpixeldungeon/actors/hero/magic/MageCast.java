@@ -80,12 +80,12 @@ public class MageCast {
 	//피해의 근원: 마법 피해 (AntiMagic.RESISTS에 들어 있음) / 강철학파는 물리 피해
 	public static class SpellDamage {}
 	public static class SteelDamage {}
-	private static final SpellDamage MAGIC = new SpellDamage();
+	static final SpellDamage MAGIC = new SpellDamage();
 	private static final SteelDamage STEEL = new SteelDamage();
 
 	public static final float WIND_WALK_TURNS = 6f;
 
-	public static int blinkCooldown( Hero hero ){ return 6 - MagusTalents.blinkHaste( hero ); }
+	public static int blinkCooldown( Hero hero ){ return 6; }
 	public static int stoneArmor( int lvl ){ return 10 + 3 * lvl; }
 	//별빛 장막: 별 하나마다
 	public static int starVeil( int lvl ){ return 4 + lvl; }
@@ -97,7 +97,7 @@ public class MageCast {
 	//쓸 수 없으면 까닭을 알려 줌
 	private static String blocked( Hero hero, MageSpell s ){
 		ArcaneTome tome = ArcaneTome.equipped( hero );
-		if (tome == null) return "need_tome";
+		if (tome == null && !bare( s )) return "need_tome";
 		if (hero.buff( MagicImmune.class ) != null) return "no_magic";
 		if (!s.owned( hero ) || !s.learned( hero )) return "not_learned";
 		Mana m = Mana.of( hero );
@@ -106,9 +106,16 @@ public class MageCast {
 		if (s == MageSpell.BLINK && hero.rooted) return "rooted";
 		//별자리를 쓰는 마법: 떠 있는 별이 있어야 함
 		if (s == MageSpell.STAR_LINK && Constellation.of( hero ).size() < 2) return "few_stars";
-		if ((s == MageSpell.STAR_VEIL || s == MageSpell.SUPERNOVA) && Constellation.of( hero ).isEmpty()) return "no_star";
+		if ((s == MageSpell.STAR_VEIL || s == MageSpell.SUPERNOVA || s == MageSpell.STAR_VOLLEY) && Constellation.of( hero ).isEmpty()) return "no_star";
 		return null;
 	}
+
+	//마도서 없이도 스스로의 힘으로 쓸 수 있는 마법 (12-26, 사용자 요청): 무색 마법과, 학파를 익히자마자 얻는 둘
+	public static boolean bare( MageSpell s ){ return s.school == null || s.order < 2; }
+
+	//마도서를 장착하지 않으면 강화 수치는 절반만, 피해는 -20%
+	public static final float BARE_MULT = 0.8f;
+	public static float bareMult( Hero hero ){ return ArcaneTome.equipped( hero ) == null ? BARE_MULT : 1f; }
 
 	public static boolean canUse( Hero hero, MageSpell s ){
 		return blocked( hero, s ) == null;
@@ -134,7 +141,7 @@ public class MageCast {
 
 	//마도서 칸의 자동 조준이 노릴 자리: 날아가는 마법은 길이 막히는지 보고, 나머지는 고른 칸에 그대로 닿음
 	public static int aimPos( Hero user, int dst ){
-		if (aiming != null && aiming.aim == MageSpell.Aim.BOLT && aiming != MageSpell.WIND_BLADE) return new Ballistica( user.pos, dst, Ballistica.MAGIC_BOLT ).collisionPos;
+		if (aiming != null && aiming.aim == MageSpell.Aim.BOLT && !aiming.piercing()) return new Ballistica( user.pos, dst, Ballistica.MAGIC_BOLT ).collisionPos;
 		return dst;
 	}
 
@@ -237,6 +244,7 @@ public class MageCast {
 		Invisibility.dispel();
 		hero.busy();
 		MagusTalents.onCast( hero, s );
+		MageArts.onCast( hero, s );
 		if (s.school == School.WIND && s != MageSpell.WIND_WALK){
 			//폭풍학파의 고유 효과: 순풍
 			Buff.prolong( hero, Haste.class, 2f * MagusTalents.schoolMult( hero ) );
@@ -254,6 +262,7 @@ public class MageCast {
 			float circle = 0.4f;
 			if (s == MageSpell.JUDGMENT || s == MageSpell.BLADE_RING) circle = 0.9f;
 			if (s == MageSpell.FROST_NOVA || s == MageSpell.EARTHQUAKE || s == MageSpell.WIND_WALK || s == MageSpell.STAR_VEIL || s == MageSpell.DREAD_WHISPER) circle = 0;
+			if (s.advanced()) circle = MageArts.circle( s );
 			MageFX.circle( hero.sprite, s.school, circle );
 		}
 		Sample.INSTANCE.play( Assets.Sounds.ZAP, 0.9f, s.school == null ? 1.1f : 0.95f );
@@ -294,30 +303,33 @@ public class MageCast {
 			case LIFE_DRAIN:   lifeDrain( hero, cell ); break;
 			case DREAD_WHISPER: whisper( hero ); break;
 			case ECLIPSE:      eclipse( hero, cell ); break;
+			default:           MageArts.cast( hero, s, cell ); break;
 		}
 	}
 
-	private static void done( Hero hero ){
+	static void done( Hero hero ){
 		hero.spendAndNext( 1f );
 	}
 
 	//몸을 감싸는 그림 (시전자를 따라다님)
-	private static void body( Hero hero, FxSheet fx ){
+	static void body( Hero hero, FxSheet fx ){
 		new SheetFX( fx ).on( hero.sprite, 0, 0 ).show();
 	}
 
 	public static int lvl( Hero hero ){
 		ArcaneTome t = ArcaneTome.equipped( hero );
-		return t == null ? 0 : t.buffedLvl();
+		if (t != null) return t.buffedLvl();
+		t = ArcaneTome.held( hero );
+		return t == null ? 0 : Math.max( 0, t.buffedLvl() / 2 );
 	}
 
-	private static int roll( Hero hero, MageSpell s ){
+	static int roll( Hero hero, MageSpell s ){
 		int l = lvl( hero );
 		return Hero.heroDamageIntRange( s.min( l ), s.max( l ) );
 	}
 
 	//피해를 줌. 돌려줌: 맞고도 살아 있는지
-	private static boolean hurt( Hero hero, Char ch, MageSpell s, float mult ){
+	static boolean hurt( Hero hero, Char ch, MageSpell s, float mult ){
 		if (!foe( ch )) return false;
 		float dmg = roll( hero, s ) * mult * MagusTalents.damageMult( hero, s );
 		School sc = s.school;
@@ -330,7 +342,7 @@ public class MageCast {
 		if (sc == School.STAR) dmg *= 1f + STAR_BONUS * Constellation.of( hero ).size() * MagusTalents.schoolMult( hero );
 		if (sc == School.ECLIPSE) dmg *= 1f + CURSE_BONUS * curses( ch ) * MagusTalents.schoolMult( hero ) * (s == MageSpell.ECLIPSE ? 2f : 1f);
 		int d = Math.max( 1, Math.round( dmg ) );
-		if (sc == School.STEEL) d = Math.max( 0, d - ch.drRoll() / (s == MageSpell.BLADE_VOLLEY ? 2 : 1) );
+		if (sc == School.STEEL) d = Math.max( 0, d - ch.drRoll() / (s == MageSpell.BLADE_VOLLEY || s == MageSpell.GREATSWORD ? 2 : 1) );
 		boolean was = ch.isAlive();
 		ch.damage( d, sc == School.STEEL ? STEEL : MAGIC );
 		if (ch.sprite != null) ch.sprite.flash();
@@ -339,18 +351,18 @@ public class MageCast {
 		return ch.isAlive();
 	}
 
-	private static void shield( Hero hero, int amount ){
+	static void shield( Hero hero, int amount ){
 		if (amount <= 0) return;
 		Buff.affect( hero, Barrier.class ).incShield( amount );
 		hero.sprite.showStatusWithIcon( CharSprite.POSITIVE, Integer.toString( amount ), FloatingText.SHIELDING );
 	}
 
-	private static void burn( Char ch ){
+	static void burn( Char ch ){
 		if (ch.isAlive()) Buff.affect( ch, Burning.class ).reignite( ch );
 	}
 
 	//빙결학파의 고유 효과: 냉기 마법에 맞으면 한기
-	private static void chill( Char ch, float turns ){
+	static void chill( Char ch, float turns ){
 		if (ch.isAlive() && ch.buff( Frost.class ) == null) Buff.prolong( ch, Chill.class, turns );
 	}
 
@@ -365,7 +377,7 @@ public class MageCast {
 		return list;
 	}
 
-	private static ArrayList<Char> foesIn( Iterable<Integer> cells ){
+	static ArrayList<Char> foesIn( Iterable<Integer> cells ){
 		ArrayList<Char> list = new ArrayList<>();
 		for (int c : cells){
 			Char ch = Actor.findChar( c );
@@ -374,14 +386,14 @@ public class MageCast {
 		return list;
 	}
 
-	private static ArrayList<Char> visibleFoes( Hero hero ){
+	static ArrayList<Char> visibleFoes( Hero hero ){
 		ArrayList<Char> list = new ArrayList<>();
 		for (Mob m : Dungeon.level.mobs.toArray( new Mob[0] )) if (foe( m ) && !Char.hasProp( m, Char.Property.OBJECT ) && Dungeon.level.heroFOV[m.pos]) list.add( m );
 		return list;
 	}
 
 	//밀쳐 냄 (밀리지 않는 적은 그대로)
-	private static void push( Char ch, int from, int power ){
+	static void push( Char ch, int from, int power ){
 		if (!ch.isAlive() || Char.hasProp( ch, Char.Property.IMMOVABLE ) || ch.pos == from) return;
 		Ballistica line = new Ballistica( from, ch.pos, Ballistica.STOP_TARGET );
 		Ballistica t = new Ballistica( ch.pos, line.path.get( Math.min( line.dist + 1, line.path.size() - 1 ) ), Ballistica.MAGIC_BOLT );
@@ -447,12 +459,20 @@ public class MageCast {
 
 	private static void blink( Hero hero, int cell ){
 		Mana.of( hero ).blinkCd = blinkCooldown( hero );
+		final int left = hero.pos;
 		MageFX.play( FxSheet.A_BLINK, hero.sprite.center() );
 		ScrollOfTeleportation.appear( hero, cell );
 		new SheetFX( FxSheet.A_BLINK ).at( MageFX.middle( cell ) ).delay( 0.06f ).show();
 		Dungeon.level.occupyCell( hero );
 		Dungeon.observe();
 		GameScene.updateFog();
+		//도약의 여파: 떠난 자리에 남은 마력이 터짐
+		int wake = MagusTalents.blinkWake( hero );
+		if (wake > 0){
+			new SheetFX( FxSheet.A_WAKE ).at( MageFX.floor( left ) ).show();
+			Sample.INSTANCE.play( Assets.Sounds.BLAST, 0.5f, 1.6f );
+			for (Char ch : foesIn( area( left, 1 ) )) if (hurt( hero, ch, MageSpell.MISSILE, 0.5f * wake )) push( ch, left, wake );
+		}
 		done( hero );
 	}
 
@@ -488,7 +508,7 @@ public class MageCast {
 	}
 
 	//부채꼴로 퍼지는 마법: 가까이서 벽에 막히면 짧은 그림
-	private static ConeAOE cone( Hero hero, int cell, int dist, int degrees, FxSheet far, FxSheet near ){
+	static ConeAOE cone( Hero hero, int cell, int dist, int degrees, FxSheet far, FxSheet near ){
 		Ballistica b = new Ballistica( hero.pos, cell, Ballistica.WONT_STOP );
 		ConeAOE cone = new ConeAOE( b, dist, degrees, Ballistica.STOP_SOLID );
 		cone.cells.remove( hero.pos );
@@ -731,7 +751,7 @@ public class MageCast {
 		} );
 	}
 
-	private static void shock( Char ch ){
+	static void shock( Char ch ){
 		if (ch.sprite == null) return;
 		MageFX.play( FxSheet.S_HIT, ch.sprite.center() );
 		CellEmitter.center( ch.pos ).burst( SparkParticle.FACTORY, 4 );
@@ -757,6 +777,7 @@ public class MageCast {
 	}
 
 	public static void onHeroDefended( Hero hero, Char enemy ){
+		MageArts.onHeroDefended( hero, enemy );
 		if (hero.buff( StaticVeil.class ) == null || !foe( enemy ) || !Dungeon.level.adjacent( hero.pos, enemy.pos )) return;
 		if (hero.sprite != null && enemy.sprite != null && hero.sprite.parent != null) MageFX.zap( hero.sprite.center(), enemy.sprite.center() );
 		if (enemy.sprite != null) shock( enemy );
@@ -948,7 +969,6 @@ public class MageCast {
 		final Ballistica b = new Ballistica( hero.pos, cell, Ballistica.STOP_SOLID );
 		final int dist = Math.max( 1, Math.min( b.dist, MageSpell.WIND_BLADE.range ) );
 		final int end = b.path.get( Math.min( dist, b.path.size() - 1 ) );
-		MageFX.streak( FxSheet.W_TEAR, hero.sprite.center(), MageFX.middle( end ), 8, 0.05f, 8 / 290f );
 		MageFX.fly( FxSheet.W_BOLT, hero.sprite, end, 290f, 0xC8E4DC, new Callback() {
 			@Override
 			public void call(){

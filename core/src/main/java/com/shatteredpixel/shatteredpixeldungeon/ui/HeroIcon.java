@@ -164,7 +164,7 @@ public class HeroIcon extends Image {
 	public static final int ART_NOVA        = 146;
 	public static final int ART_AURORA      = 147;
 
-	//모드: 어나더 마법사 '마도사' (12-25) — 192~219 마법 28개(MageSpell.ICON_BASE), 갑옷 능력
+	//모드: 어나더 마법사 '마도사' (12-25) — 192~219는 비어 있음(마법 아이콘은 12-26에 interfaces/mage_spells.png로 옮김), 갑옷 능력
 	public static final int MANA_RELEASE    = 220;
 	//모드: 어나더 전사 '기사단장' — 자세 둘, 224~235 검술 기술 12개(SwordArt.ICON_BASE)
 	public static final int STANCE_ATTACK   = 221;
@@ -179,7 +179,7 @@ public class HeroIcon extends Image {
 	public static final int SOUTH_SWIFT     = 242;
 	public static final int EAST_IAI        = 243;
 	public static final int ROYAL_GUARD     = 244;
-	//245~252 성좌의 탑과 모래시계 결사의 마법 (MageSpell.ICON_MORE)
+	//245~252도 비어 있음 (위와 같음)
 	public static final int STAR_SCHOOL     = 253;
 	public static final int ECLIPSE_SCHOOL  = 254;
 

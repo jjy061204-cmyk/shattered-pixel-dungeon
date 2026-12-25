@@ -22,7 +22,6 @@ import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite;
-import com.shatteredpixel.shatteredpixeldungeon.ui.HeroIcon;
 import com.shatteredpixel.shatteredpixeldungeon.ui.IconButton;
 import com.shatteredpixel.shatteredpixeldungeon.ui.Icons;
 import com.shatteredpixel.shatteredpixeldungeon.ui.RenderedTextBlock;
@@ -35,7 +34,11 @@ import java.util.ArrayList;
 
 public class WndMageSpells extends Window {
 
-	private static final int WIDTH = 120, BTN = 20;
+	private static final int BTN = 20;
+
+	//가로 화면에서는 넓게 펴서 학파 마법 여덟을 한 줄에 (세로는 네 개씩 두 줄)
+	private final boolean wide = PixelScene.landscape();
+	private final int WIDTH = wide ? 208 : 120;
 
 	private final Mana mana;
 
@@ -46,12 +49,12 @@ public class WndMageSpells extends Window {
 
 		IconTitle title = info
 				? new IconTitle( Icons.INFO.get(), Messages.titleCase( Messages.get( this, "info_title" ) ) )
-				: new IconTitle( new ItemSprite( tome ), Messages.titleCase( Messages.get( this, "use_title" ) ) );
+				: new IconTitle( book( tome ), Messages.titleCase( Messages.get( this, "use_title" ) ) );
 		title.setRect( 0, 0, WIDTH, 0 );
 		title.color( 0x9CD8FF );
 		add( title );
 
-		IconButton btnInfo = new IconButton( info ? new ItemSprite( tome ) : Icons.INFO.get() ){
+		IconButton btnInfo = new IconButton( info ? book( tome ) : Icons.INFO.get() ){
 			@Override
 			protected void onClick(){
 				GameScene.show( new WndMageSpells( tome, hero, !info ) );
@@ -61,8 +64,10 @@ public class WndMageSpells extends Window {
 		btnInfo.setRect( WIDTH - 16, 0, 16, 16 );
 		add( btnInfo );
 
-		RenderedTextBlock msg = PixelScene.renderTextBlock( Messages.get( this, info ? "info_desc" : DeviceCompat.isDesktop() ? "use_desc_desktop" : "use_desc_mobile" ), 6 );
+		boolean bare = ArcaneTome.equipped( hero ) == null;
+		RenderedTextBlock msg = PixelScene.renderTextBlock( bare ? Messages.get( this, "bare", Math.round( 100 * (1f - MageCast.BARE_MULT) ) ) : Messages.get( this, info ? "info_desc" : DeviceCompat.isDesktop() ? "use_desc_desktop" : "use_desc_mobile" ), 6 );
 		msg.maxWidth( WIDTH );
+		if (bare) msg.hardlight( 0xFFC070 );
 		msg.setPos( 0, title.bottom() + 4 );
 		add( msg );
 
@@ -84,8 +89,16 @@ public class WndMageSpells extends Window {
 
 		float y = row( MageSpell.colorless(), Messages.get( this, "colorless" ), 0x9CD8FF, gy + 15, hero, info );
 		School school = School.of( hero );
-		if (school != null) y = row( MageSpell.ofSchool( school ), school.sub.title(), school.color, y + 5, hero, info );
-		else {
+		if (school != null){
+			ArrayList<MageSpell> low = MageSpell.ofSchool( school, false ), high = MageSpell.ofSchool( school, true );
+			if (wide){
+				low.addAll( high );
+				y = row( low, school.sub.title(), school.color, y + 5, hero, info );
+			} else {
+				y = row( low, school.sub.title(), school.color, y + 5, hero, info );
+				y = row( high, null, 0, y + 3, hero, info );
+			}
+		} else {
 			RenderedTextBlock none = PixelScene.renderTextBlock( Messages.get( this, "no_school" ), 6 );
 			none.maxWidth( WIDTH );
 			none.hardlight( 0x8898B0 );
@@ -98,18 +111,25 @@ public class WndMageSpells extends Window {
 		if (SPDSettings.interfaceSize() != 2) offset( 0, (int) (GameScene.uiCamera.height / 2 - 30 - height / 2) );
 	}
 
+	private static ItemSprite book( ArcaneTome tome ){
+		return tome == null ? new ItemSprite( com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet.ARCANE_TOME ) : new ItemSprite( tome );
+	}
+
 	private float row( ArrayList<MageSpell> spells, String name, int color, float y, Hero hero, boolean info ){
-		RenderedTextBlock head = PixelScene.renderTextBlock( name, 6 );
-		head.hardlight( color );
-		head.setPos( (WIDTH - head.width()) / 2f, y );
-		PixelScene.align( head );
-		add( head );
-		float side = (WIDTH - head.width()) / 2f - 4, ly = y + head.height() / 2f;
-		if (side > 2){
-			block( 0, ly, side, 1, 0xFF34507C );
-			block( WIDTH - side, ly, side, 1, 0xFF34507C );
+		float top = y + 1;
+		if (name != null){
+			RenderedTextBlock head = PixelScene.renderTextBlock( name, 6 );
+			head.hardlight( color );
+			head.setPos( (WIDTH - head.width()) / 2f, y );
+			PixelScene.align( head );
+			add( head );
+			float side = (WIDTH - head.width()) / 2f - 4, ly = y + head.height() / 2f;
+			if (side > 2){
+				block( 0, ly, side, 1, 0xFF34507C );
+				block( WIDTH - side, ly, side, 1, 0xFF34507C );
+			}
+			top = head.bottom() + 3;
 		}
-		float top = head.bottom() + 3;
 		float x = (WIDTH - spells.size() * (BTN + 6) + 6) / 2f;
 		for (MageSpell s : spells){
 			SpellButton b = new SpellButton( s, hero, info );
@@ -136,7 +156,7 @@ public class WndMageSpells extends Window {
 		private BitmapText cost;
 
 		SpellButton( MageSpell spell, Hero hero, boolean info ){
-			super( new HeroIcon( spell.icon() ) );
+			super( spell.icon( true ) );
 			this.spell = spell;
 			this.hero = hero;
 			this.info = info;
@@ -148,7 +168,7 @@ public class WndMageSpells extends Window {
 			addToBack( inner );
 			addToBack( frame );
 			cost = new BitmapText( PixelScene.pixelFont );
-			if (!known) cost.text( "lv" + spell.learnLevel() );
+			if (!known) cost.text( spell.advanced() ? "boss" : "lv" + spell.learnLevel() );
 			else if (spell == MageSpell.BLINK && mana.blinkCd > 0) cost.text( mana.blinkCd + "t" );
 			else cost.text( Integer.toString( spell.cost( hero ) ) );
 			cost.measure();
@@ -180,10 +200,9 @@ public class WndMageSpells extends Window {
 		}
 
 		private void showInfo(){
-			ArcaneTome t = ArcaneTome.held( hero );
-			String d = spell.desc( hero, t == null ? 0 : t.buffedLvl() ) + "\n\n" + Messages.get( WndMageSpells.class, "cost", spell.cost( hero ) );
-			if (!spell.learned( hero )) d += "\n\n" + Messages.get( WndMageSpells.class, "learn_at", spell.learnLevel() );
-			GameScene.show( new WndTitledMessage( new HeroIcon( spell.icon() ), Messages.titleCase( spell.title() ), d ) );
+			String d = spell.desc( hero, MageCast.lvl( hero ) ) + "\n\n" + Messages.get( WndMageSpells.class, "cost", spell.cost( hero ) );
+			if (!spell.learned( hero )) d += "\n\n" + (spell.advanced() ? Messages.get( WndMageSpells.class, "learn_boss", spell.needBosses(), Mana.bosses( hero ) ) : Messages.get( WndMageSpells.class, "learn_at", spell.learnLevel() ));
+			GameScene.show( new WndTitledMessage( spell.icon( true ), Messages.titleCase( spell.title() ), d ) );
 		}
 
 		@Override

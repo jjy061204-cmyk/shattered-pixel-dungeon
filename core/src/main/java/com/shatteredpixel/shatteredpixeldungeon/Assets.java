@@ -163,6 +163,7 @@ public class Assets {
 		public static final String TALENT_BUTTON    = "interfaces/talent_button.png";
 
 		public static final String HERO_ICONS       = "interfaces/hero_icons.png";
+		public static final String MAGE_SPELLS      = "interfaces/mage_spells.png";   //모드: 마도사의 마법 아이콘
 
 		public static final String RADIAL_MENU      = "interfaces/radial_menu.png";
 

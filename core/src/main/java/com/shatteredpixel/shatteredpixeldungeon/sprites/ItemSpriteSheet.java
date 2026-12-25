@@ -1390,6 +1390,8 @@ public class ItemSpriteSheet {
 			SLOT.put( ARCANE_BOW, new int[]{ 16, 21, 8, 7, 21 } );
 			SLOT.put( ARCANE_ARROW, new int[]{ 24, 20, 4, 16, 20 } );
 			SLOT.put( GREAT_DRAGON_BLADE, new int[]{ 3, 22, 1, 0, 22 } );
+			//나락의 마법 막대: 턱을 벌린 해골 (첫 줄 5~8번 칸)
+			SLOT.put( WAND_ABYSS, new int[]{ 4, 20, 4, 5, 20 } );
 		}
 
 		public static boolean has( int image ){

@@ -18,16 +18,13 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Corruption;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Roots;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
-import com.shatteredpixel.shatteredpixeldungeon.effects.ArmsFX;
-import com.shatteredpixel.shatteredpixeldungeon.effects.CellEmitter;
-import com.shatteredpixel.shatteredpixeldungeon.effects.particles.ShadowParticle;
+import com.shatteredpixel.shatteredpixeldungeon.effects.AbyssFlood;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.EastArm;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.MagesStaff;
 import com.shatteredpixel.shatteredpixeldungeon.mechanics.Ballistica;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 import com.watabou.noosa.Camera;
 import com.watabou.noosa.audio.Sample;
-import com.watabou.utils.PathFinder;
 import com.watabou.utils.Random;
 import java.util.ArrayList;
 
@@ -62,15 +59,11 @@ public class WandOfAbyss extends WandOfCorruption {
 	public void onZap( Ballistica bolt ) {
 		int cell = bolt.collisionPos;
 
-		ArmsFX.cell( ArmsFX.ABYSS, cell );
-		for (int i : PathFinder.NEIGHBOURS9){
-			int c = cell + i;
-			if (c >= 0 && c < Dungeon.level.length() && !Dungeon.level.solid[c] && Dungeon.level.heroFOV[c]){
-				CellEmitter.get( c ).burst( ShadowParticle.UP, 4 );
-			}
-		}
+		//아홉 칸을 칸 모양 그대로 채우며 넘쳐흐르는 타락의 입자
+		AbyssFlood.burst( cell );
 		Camera.main.shake( 1, 0.2f );
 		Sample.INSTANCE.play( Assets.Sounds.BLAST, 0.6f, 0.7f );
+		Sample.INSTANCE.play( Assets.Sounds.CURSED, 0.7f, 0.7f );
 
 		//맞은 칸에 있는 것은 타락의 마법 막대처럼 가리지 않고, 둘레는 적에게만
 		ArrayList<Char> hit = EastArm.around( curUser, cell );

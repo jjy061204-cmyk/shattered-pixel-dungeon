@@ -17,11 +17,12 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Mana;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Vulnerable;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.magus.ManaRelease;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageSpell;
+import com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageCast;
 import com.shatteredpixel.shatteredpixeldungeon.effects.MageFX;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 
 // T1 마력의 만찬 · 간결한 술식 · 마력 회수 · 두꺼운 막
-// T2 넓은 그릇 · 도약의 요령 · 깊은 상처 · 명상 · 겹친 마탄
+// T2 넓은 그릇 · 도약의 여파 · 깊은 상처 · 명상 · 겹친 마탄
 // T3 과부하 · 마력 치환 / 전직 학파 심화 · 능숙한 시전 · 학파의 극의
 public class MagusTalents {
 
@@ -64,9 +65,8 @@ public class MagusTalents {
 	//넓은 그릇: 최대 마나 +10/20
 	public static int extraMana( Hero hero ){ return 10 * pts( hero, Talent.WIDE_VESSEL ); }
 
-	//도약의 요령: 블링크 거리 +1/2, 다시 쓰기까지 -1/-2턴
-	public static int blinkRange( Hero hero ){ return pts( hero, Talent.BLINK_KNACK ); }
-	public static int blinkHaste( Hero hero ){ return pts( hero, Talent.BLINK_KNACK ); }
+	//도약의 여파: 블링크로 떠난 자리가 터져 인접한 적에게 매직 미사일의 50/100% 피해, 1/2타일 밀쳐 냄
+	public static int blinkWake( Hero hero ){ return pts( hero, Talent.BLINK_KNACK ); }
 
 	//깊은 상처: 매직 슬래시에 맞은 적 취약 2/4턴
 	public static void onSlash( Hero hero, Char enemy ){
@@ -91,7 +91,7 @@ public class MagusTalents {
 		int o = pts( hero, Talent.MANA_OVERLOAD );
 		if (o > 0 && mana != null && mana.current() + s.cost( hero ) >= 0.7f * mana.max()) m += 0.06f * o;
 		if (s.school != null) m += 0.05f * pts( hero, Talent.SCHOOL_MASTERY );
-		return m + ManaRelease.damageBonus( hero );
+		return (m + ManaRelease.damageBonus( hero )) * MageCast.bareMult( hero );
 	}
 
 	//학파의 극의: 학파의 고유 효과 +25/50/75%

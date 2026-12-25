@@ -284,7 +284,7 @@ public enum Talent {
 	AWAKENED_BOND(412, 3), CRYSTAL_ECHO(413, 3),
 	//모드: 어나더 마법사 '마도사' (12-25, MagusTalents) T1 마력의 만찬 · 간결한 술식 · 마력 회수 · 두꺼운 막
 	MANA_FEAST(426), TERSE_FORMULA(427), MANA_RECLAIM(428), THICK_FILM(429),
-	//마도사 T2 넓은 그릇 · 도약의 요령 · 깊은 상처 · 명상 · 겹친 마탄
+	//마도사 T2 넓은 그릇 · 도약의 여파 · 깊은 상처 · 명상 · 겹친 마탄
 	WIDE_VESSEL(430), BLINK_KNACK(431), DEEP_GASH(432), STILL_MIND(433), TWIN_MISSILE(434),
 	//마도사 T3 과부하 · 마력 치환 / 학파 공통 학파 심화 · 능숙한 시전 · 학파의 극의
 	MANA_OVERLOAD(435, 3), MANA_SHUNT(436, 3),
