@@ -46,7 +46,7 @@ public class WndSchools extends Window {
 		School[] all = School.values();
 		for (int i = 0; i < all.length; i++){
 			final School s = all[i];
-			RedButton b = new RedButton( Messages.titleCase( s.sub.title() ), 7 ){
+			RedButton b = new RedButton( Messages.titleCase( s.sub.title() ).replace( "School of ", "" ), 7 ){
 				@Override
 				protected void onClick(){
 					ask( source, hero, s );
