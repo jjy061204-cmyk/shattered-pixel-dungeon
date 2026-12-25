@@ -1285,6 +1285,11 @@ public class GameScene extends PixelScene {
 		if (scene != null) scene.ripples.add( effect );
 	}
 
+	//모드: 바닥 타일 위, 물건과 캐릭터 아래에 까는 이펙트 (groundEffect는 물 위에서만 보임)
+	public static void floorEffect( Visual effect ) {
+		if (scene != null) scene.floorEmitters.add( effect );
+	}
+
 	public static void effectOverFog( Visual effect ) {
 		if (scene != null) scene.overFogEffects.add( effect );
 	}

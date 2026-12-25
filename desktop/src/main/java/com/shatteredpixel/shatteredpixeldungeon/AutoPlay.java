@@ -1773,6 +1773,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 	void menus( HeroClass c ){ menuCls = c; menuAt = System.currentTimeMillis() + 3000; try { Dungeon.saveAll(); } catch (Exception e){ log( "SAVE " + e ); } ShatteredPixelDungeon.switchNoFade( TitleScene.class ); }
 	void now( Actor a ) throws Exception { call( a, Actor.class, "timeToNow", new Class[0] ); }
 	void magusStep( Hero h ) throws Exception {
+		slow = 0.6f;
 		waitUntil = System.currentTimeMillis() + 900; gs++; int k = 0; lastReal = System.currentTimeMillis(); Mana m = Mana.of( h ); com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageSpell[] sp = com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageSpell.values();
 		if (h.buff( Hunger.class ) != null) h.buff( Hunger.class ).satisfy( 100 );
 		if (gs == ++k){ Gdx.graphics.setWindowedMode( 675, 1500 ); waitUntil += 4000; return; }
@@ -1834,6 +1835,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 	}
 
 	void knightStep( Hero h ) throws Exception {
+		slow = 0.6f;
 		waitUntil = System.currentTimeMillis() + 900; gs++; int k = 0; lastReal = System.currentTimeMillis(); Swordsmanship s = Swordsmanship.of( h ); KnightGuard g = h.buff( KnightGuard.class ); com.shatteredpixel.shatteredpixeldungeon.actors.hero.sword.SwordArt[] art = com.shatteredpixel.shatteredpixeldungeon.actors.hero.sword.SwordArt.values();
 		if (h.buff( Hunger.class ) != null) h.buff( Hunger.class ).satisfy( 100 );
 		if (gs == ++k){ Gdx.graphics.setWindowedMode( 675, 1500 ); waitUntil += 4000; return; }

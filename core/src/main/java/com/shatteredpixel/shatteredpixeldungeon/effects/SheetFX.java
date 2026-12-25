@@ -106,7 +106,7 @@ public class SheetFX extends Image {
 	//캐릭터 아래, 바닥에
 	public SheetFX lay(){
 		visible = wait <= 0;
-		GameScene.groundEffect( this );
+		GameScene.floorEffect( this );
 		return this;
 	}
 
