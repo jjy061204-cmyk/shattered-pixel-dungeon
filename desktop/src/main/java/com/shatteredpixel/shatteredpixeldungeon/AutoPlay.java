@@ -144,9 +144,9 @@ public class AutoPlay extends ShatteredPixelDungeon {
 	}
 
 	@Override public void render(){
-		long t0 = System.nanoTime(); if (lagOn && lagPrev > 0){ lagWhole.add( (t0 - lagPrev) / 1e6f ); } if (lagGl != null) lagGl.reset(); lagPrev = lagOn ? t0 : 0;
+		long t0 = System.nanoTime(); lagFrom = t0; if (lagOn && lagPrev > 0){ lagWhole.add( (t0 - lagPrev) / 1e6f ); } if (lagGl != null) lagGl.reset(); lagPrev = lagOn ? t0 : 0;
 		super.render();
-		if (lagOn){ lagCpu.add( (System.nanoTime() - t0) / 1e6f ); lagDraw.add( (float) lagGl.getDrawCalls() ); lagCall.add( (float) lagGl.getCalls() ); }
+		lagFrom = 0; if (lagOn){ lagCpu.add( (System.nanoTime() - t0) / 1e6f ); lagDraw.add( (float) lagGl.getDrawCalls() ); lagCall.add( (float) lagGl.getCalls() ); }
 		try { monkey(); } catch (Exception e){ log( "TICKEX monkey " + e + " 마지막 " + vHow ); e.printStackTrace( System.out ); }
 		try { tick(); } catch (Exception e){ log( "TICKEX " + e + " 마지막 창 " + vHow ); e.printStackTrace( System.out ); stuck += 1000; if (stuck > 20000) next(); }
 	}
@@ -1775,6 +1775,9 @@ public class AutoPlay extends ShatteredPixelDungeon {
 	}
 	static String field( Object o, String n ) throws Exception { Field f = o.getClass().getDeclaredField( n ); f.setAccessible( true ); return f.get( o ).toString(); }
 	//렉 재기(lag): 마도사의 모든 마법을 두 번씩 쓰며 프레임마다 걸린 시간·그림 수·그래픽 버퍼 수를 잼. 25층은 요그제바를 깨워 놓고. 끝에 전직 정보 창의 i 단추도 눌러 봄
+	//한 프레임이 9ms를 넘기면 그때 무엇을 하고 있었는지 2ms마다 적음
+	volatile long lagFrom = 0; volatile String lagName = "";
+	void lagWatch(){ final Thread main = Thread.currentThread(); Thread w = new Thread(){ @Override public void run(){ while (true){ try { Thread.sleep( 2 ); } catch (InterruptedException e){ return; } long f = lagFrom; if (!lagOn || f == 0 || System.nanoTime() - f < 9e6) continue; StringBuilder b = new StringBuilder(); int n = 0; for (StackTraceElement e : main.getStackTrace()){ if (n++ > 16) break; b.append( " < " ).append( e.getClassName().substring( e.getClassName().lastIndexOf( '.' ) + 1 ) ).append( '.' ).append( e.getMethodName() ).append( ':' ).append( e.getLineNumber() ); } log( "STALL " + lagName + " " + (System.nanoTime() - f) / 1000000 + "ms" + b ); } } }; w.setDaemon( true ); w.start(); }
 	com.badlogic.gdx.graphics.profiling.GLProfiler lagGl; ArrayList<Float> lagDraw = new ArrayList<>(), lagCall = new ArrayList<>(); boolean lagOn = false; long lagPrev = 0, lagGc = 0; ArrayList<Float> lagCpu = new ArrayList<>(), lagWhole = new ArrayList<>(); int ls = 0, li = 0, lj = 0, lb = 0;
 	static float top( ArrayList<Float> a, float q ){ if (a.isEmpty()) return 0; ArrayList<Float> b = new ArrayList<>( a ); Collections.sort( b ); return b.get( Math.min( b.size() - 1, (int) (b.size() * q) ) ); }
 	static float mean( ArrayList<Float> a ){ float s = 0; for (float x : a) s += x; return a.isEmpty() ? 0 : s / a.size(); }
@@ -1785,14 +1788,14 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		waitUntil = System.currentTimeMillis() + 300; lastReal = System.currentTimeMillis(); ls++; int k = 0; h.HT = h.HP = 340; Mana m = Mana.of( h ); com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageSpell[] sp = com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageSpell.values();
 		for (Buff b : h.buffs().toArray( new Buff[0] )) if (b.type == Buff.buffType.NEGATIVE) b.detach();
 		if (h.buff( Hunger.class ) != null) h.buff( Hunger.class ).satisfy( 100 );
-		if (ls == ++k){ lagGl = new com.badlogic.gdx.graphics.profiling.GLProfiler( Gdx.graphics ); lagGl.enable(); Gdx.graphics.setVSync( false ); Gdx.graphics.setForegroundFPS( 0 ); Gdx.graphics.setWindowedMode( 675, 1500 ); waitUntil += 4000; return; }
+		if (ls == ++k){ lagGl = new com.badlogic.gdx.graphics.profiling.GLProfiler( Gdx.graphics ); lagGl.enable(); lagWatch(); Gdx.graphics.setVSync( false ); Gdx.graphics.setForegroundFPS( 0 ); Gdx.graphics.setWindowedMode( 675, 1500 ); waitUntil += 4000; return; }
 		if (ls == ++k){ h.lvl = 30; h.updateHT( true ); tome( h, 10 ); bosses( m, 5 ); if (Dungeon.depth == 25){ Dungeon.level.occupyCell( h ); h.pos = Dungeon.level.exit() + Dungeon.level.width() * 7; h.sprite.place( h.pos ); Dungeon.level.occupyCell( h ); Dungeon.observe(); GameScene.updateFog(); com.watabou.noosa.Camera.main.snapTo( h.sprite.center() ); } else arena( h ); waitUntil += 2500; return; }
 		if (ls == ++k){ log( "LAG 층 " + Dungeon.depth + " 몹 " + Dungeon.level.mobs.size() + " " + Dungeon.level.mobs ); shot( "lag", 1 ); return; }
 		if (li < sp.length){ ls = k; com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageSpell s = sp[li];
 			if (lj % 2 == 0){ closeAll(); HeroSubClass want = s.school == null ? HeroSubClass.NONE : s.school.sub; if (h.subClass != want){ sch( h, want ); com.shatteredpixel.shatteredpixeldungeon.effects.MageFX.preload( s.school ); waitUntil += 1500; return; } m.fill(); m.blinkCd = 0; int goal;
 				if (Dungeon.depth == 25){ Mob t = null; for (Mob q : Dungeon.level.mobs) if (q.isAlive() && q.alignment == Char.Alignment.ENEMY && (t == null || Dungeon.level.distance( q.pos, h.pos ) < Dungeon.level.distance( t.pos, h.pos ))) t = q; for (Mob q : Dungeon.level.mobs) q.HP = q.HT; goal = t == null ? h.pos - Dungeon.level.width() * 2 : t.pos; }
 				else { foes( h, 1, true, 4000 ); h.pos = at( 0, 3 ); h.sprite.place( h.pos ); int[][] P = { { 0, 1 }, { 1, 1 }, { -1, 2 } }; for (int i = 0; i < 3; i++){ am[i].pos = at( P[i][0], P[i][1] ); am[i].sprite.place( am[i].pos ); } Dungeon.observe(); goal = am[0].pos; }
-				lb = buffers(); lagCpu.clear(); lagWhole.clear(); lagDraw.clear(); lagCall.clear(); lagGc = gc(); lagOn = true; lagPrev = 0;
+				lb = buffers(); lagCpu.clear(); lagWhole.clear(); lagDraw.clear(); lagCall.clear(); lagGc = gc(); lagName = s.name() + (lj / 2 + 1); lagOn = true; lagPrev = 0;
 				com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageCast.use( h, s );
 				if (s.aim != com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageSpell.Aim.SELF){ if (s.aim == com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageSpell.Aim.EMPTY){ for (int n : PathFinder.NEIGHBOURS8) if (Dungeon.level.passable[h.pos + n] && Actor.findChar( h.pos + n ) == null){ goal = h.pos + n; break; } } GameScene.handleCell( goal ); }
 				lj++; waitUntil += 1700; return; }
