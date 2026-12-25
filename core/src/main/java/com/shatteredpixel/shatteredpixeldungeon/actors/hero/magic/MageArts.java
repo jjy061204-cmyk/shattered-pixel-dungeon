@@ -54,7 +54,7 @@ import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
-import com.shatteredpixel.shatteredpixeldungeon.sprites.EarthGuardianSprite;
+import com.shatteredpixel.shatteredpixeldungeon.sprites.StoneGiantSprite;
 import com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator;
 import com.watabou.noosa.Image;
 import com.watabou.noosa.audio.Sample;
@@ -438,7 +438,7 @@ public class MageArts {
 	public static class StoneGiant extends NPC {
 		public static final int TURNS = 25;
 		{
-			spriteClass = EarthGuardianSprite.class;
+			spriteClass = StoneGiantSprite.class;
 			alignment = Alignment.ALLY;
 			state = HUNTING;
 			intelligentAlly = true;

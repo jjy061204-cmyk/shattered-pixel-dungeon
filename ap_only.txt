@@ -1,1 +1,1 @@
-p03_text|n10_archmage$
+n10_archmage
