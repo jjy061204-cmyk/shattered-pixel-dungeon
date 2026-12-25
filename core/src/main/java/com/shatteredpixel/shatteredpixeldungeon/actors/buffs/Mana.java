@@ -97,8 +97,6 @@ public class Mana extends Buff implements ActionIndicator.Action {
 	public boolean act(){
 		Hero hero = (Hero) target;
 		int max = max();
-		for (int i = past.length - 1; i > 0; i--) past[i] = past[i - 1];
-		past[0] = hero.HP;
 		//레벨이 오르거나 특성을 찍으면 늘어난 만큼 바로 참
 		if (lastMax > 0 && max > lastMax) mana += max - lastMax;
 		lastMax = max;
@@ -111,15 +109,6 @@ public class Mana extends Buff implements ActionIndicator.Action {
 		mana = Math.min( mana, max );
 		spend( TICK );
 		return true;
-	}
-
-	//지난 다섯 턴의 체력 (되감기)
-	private final int[] past = new int[5];
-
-	public int recentPeak(){
-		int peak = 0;
-		for (int hp : past) peak = Math.max( peak, hp );
-		return peak;
 	}
 
 	public MageSpell quick(){ return quick; }
@@ -189,6 +178,6 @@ public class Mana extends Buff implements ActionIndicator.Action {
 		mana = bundle.getFloat( MANA );
 		lastMax = bundle.getInt( LAST );
 		blinkCd = bundle.getInt( BLINK );
-		quick = bundle.contains( QUICK ) ? bundle.getEnum( QUICK, MageSpell.class ) : null;
+		quick = bundle.contains( QUICK ) ? MageSpell.load( bundle.getString( QUICK ) ) : null;
 	}
 }

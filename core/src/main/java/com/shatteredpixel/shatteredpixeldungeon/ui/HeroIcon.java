@@ -181,7 +181,7 @@ public class HeroIcon extends Image {
 	public static final int ROYAL_GUARD     = 244;
 	//245~252 성좌의 탑과 모래시계 결사의 마법 (MageSpell.ICON_MORE)
 	public static final int STAR_SCHOOL     = 253;
-	public static final int TIME_SCHOOL     = 254;
+	public static final int ECLIPSE_SCHOOL  = 254;
 
 	//모드: 번호로 바로 고르는 아이콘
 	public HeroIcon(int icon){

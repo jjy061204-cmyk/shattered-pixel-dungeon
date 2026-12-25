@@ -139,6 +139,8 @@ public class BuffIndicator extends Component {
 	public static final int RADIANT_BRAND = 86;   //모드: 성광의 낙인
 	public static final int EXCALIBUR   = 87;     //모드: 엑스칼리버의 가호
 	public static final int PARRY       = 117;    //모드: 기사단장의 방어 자세
+	public static final int STARS       = 119;    //모드: 성좌의 탑의 별자리
+	public static final int STORM_ORB   = 120;    //모드: 전격 구체
 	public static final int MANA_ARMOR  = 118;    //모드: 마도사의 마나 아머
 
 	public static final int SIZE_SMALL  = 7;

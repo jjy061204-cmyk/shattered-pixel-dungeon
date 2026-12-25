@@ -22,9 +22,9 @@ public enum School {
 	STORM( HeroSubClass.STORM_SCHOOL, 0xFFE95A ),
 	EARTH( HeroSubClass.EARTH_SCHOOL, 0xD0A060 ),
 	STEEL( HeroSubClass.STEEL_SCHOOL, 0xC4CEDC ),
-	WIND ( HeroSubClass.WIND_SCHOOL,  0x9CF0C0 ),
-	STAR ( HeroSubClass.STAR_SCHOOL,  0xB8AEFF ),
-	TIME ( HeroSubClass.TIME_SCHOOL,  0xF0A8B0 );
+	WIND ( HeroSubClass.WIND_SCHOOL,  0x9CDCCE ),
+	STAR ( HeroSubClass.STAR_SCHOOL,  0x8CA6FF ),
+	ECLIPSE( HeroSubClass.ECLIPSE_SCHOOL, 0xBC6CF8 );
 
 	public final HeroSubClass sub;
 	public final int color;

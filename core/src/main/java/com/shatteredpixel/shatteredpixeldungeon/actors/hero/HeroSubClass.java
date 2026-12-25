@@ -89,7 +89,7 @@ public enum HeroSubClass {
 	STEEL_SCHOOL(HeroIcon.STEEL_SCHOOL),
 	WIND_SCHOOL(HeroIcon.WIND_SCHOOL),
 	STAR_SCHOOL(HeroIcon.STAR_SCHOOL),
-	TIME_SCHOOL(HeroIcon.TIME_SCHOOL),
+	ECLIPSE_SCHOOL(HeroIcon.ECLIPSE_SCHOOL),
 	//모드: 어나더 기사단장의 검술 (12-25, actors/hero/sword/SwordStyle)
 	SOUTH_SWIFT(HeroIcon.SOUTH_SWIFT),
 	EAST_IAI(HeroIcon.EAST_IAI),
@@ -136,4 +136,10 @@ public enum HeroSubClass {
 		return icon;
 	}
 
+
+	//모드: 이름이 바뀐 전직 (12-26 모래시계 결사 → 월식 결사)
+	public static HeroSubClass load( com.watabou.utils.Bundle bundle, String key ){
+		if ("TIME_SCHOOL".equals( bundle.getString( key ) )) return ECLIPSE_SCHOOL;
+		return bundle.getEnum( key, HeroSubClass.class );
+	}
 }

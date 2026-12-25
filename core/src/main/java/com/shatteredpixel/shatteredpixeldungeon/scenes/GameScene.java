@@ -1290,6 +1290,11 @@ public class GameScene extends PixelScene {
 		if (scene != null) scene.floorEmitters.add( effect );
 	}
 
+	//모드: 여러 그림을 묶은 것을 바닥에 (별자리 등)
+	public static void floorGizmo( com.watabou.noosa.Gizmo effect ) {
+		if (scene != null) scene.floorEmitters.add( effect );
+	}
+
 	public static void effectOverFog( Visual effect ) {
 		if (scene != null) scene.overFogEffects.add( effect );
 	}
