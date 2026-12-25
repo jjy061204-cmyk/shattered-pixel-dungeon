@@ -1,5 +1,5 @@
-# 임시 그림 (12-25): 사용자가 GPT로 뽑은 마도사·갇힌 대마법사 그림이 오기 전까지 씀 — 원작 마법사 도트의 빛깔만 바꾸고 작은 것만 덧그림
-#  sprites/magus.png (원작 시트와 같은 256x192) · archmage.png (16x17 칸 20장 x 2줄: 갇힘 / 풀려남)
+# 임시 그림 (12-25): 사용자가 갇힌 대마법사 그림을 정하기 전까지 씀 — 원작 마법사 도트의 빛깔만 바꾸고 작은 것만 덧그림
+#  sprites/archmage.png (16x17 칸 20장 x 2줄: 갇힘 / 풀려남). 기사단장은 knight_px.py, 마도사는 magus_px.py
 import os, sys, colorsys
 from PIL import Image
 D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'core', 'src', 'main', 'assets', 'sprites')
@@ -23,29 +23,6 @@ def head_bottom(im, fx, fy):
         xs = [x for x in range(12) if im.getpixel((fx + x, fy + y))[3] and max(im.getpixel((fx + x, fy + y))[:3]) < 24]
         if 1 <= len(xs) <= 3: return y, xs
     return None
-
-def recolor(name, accent, cloth, hair=None, shave=False):
-    im = op(name); o = im.copy()
-    for r in range(im.height // 15):
-        for f in range(im.width // 12):
-            fx, fy = f * 12, r * 15; e = head_bottom(im, fx, fy)
-            for y in range(15):
-                for x in range(12):
-                    if fx + x >= im.width or fy + y >= im.height: continue
-                    c = im.getpixel((fx + x, fy + y))
-                    if not c[3]: continue
-                    h, s, v = hsv(c); body = e and y > e[0] + 3 or not e and y > 8
-                    if f in range(8, 13): body = False
-                    if hair and s > .55 and .02 < h < .10 and v > .3 and not body:
-                        o.putpixel((fx + x, fy + y), rgb(h - .012, s * 1.02, v * .74)); continue
-                    if shave and e and not 8 <= f <= 12 and e[0] + 1 <= y <= e[0] + 3 and s < .16 and v > .5 and x > 4 and x < 10:
-                        o.putpixel((fx + x, fy + y), (218, 160, 124, 255) if y < e[0] + 3 else (176, 116, 86, 255)); continue
-                    if not body: continue
-                    if shave and r == 6 and s > .5 and (h > .93 or h < .065): o.putpixel((fx + x, fy + y), lerp(accent, v * 1.05)); continue
-                    if s > .6 and (h > .93 or h < .02): o.putpixel((fx + x, fy + y), lerp(accent, v * .9))
-                    elif s > .45 and .5 < h < .72: o.putpixel((fx + x, fy + y), lerp(accent, v))
-                    elif s < .22 and r in (0, 1): o.putpixel((fx + x, fy + y), lerp(cloth, v * 1.02))
-    return o
 
 def archmage():
     src = op('mage.png'); o = Image.new('RGBA', (320, 34))
@@ -89,10 +66,6 @@ def archmage():
     return o
 
 def main():
-    m = recolor('mage.png', NAVY, IVORY, shave=True); a = archmage()
-    m.save(os.path.join(D, 'magus.png')); a.save(os.path.join(D, 'archmage.png'))
-    if len(sys.argv) > 1:
-        pv = Image.new('RGBA', (320 * 5, 6 * 95), (80, 80, 90, 255))
-        for i, (im, r) in enumerate(((m, 0), (m, 5))): pv.alpha_composite(im.crop((0, r * 15, 252, r * 15 + 15)).resize((1260, 75), 0), (0, i * 85))
-        pv.alpha_composite(a.resize((1600, 170), 0), (0, 350)); pv.save(sys.argv[1])
+    a = archmage(); a.save(os.path.join(D, 'archmage.png'))
+    if len(sys.argv) > 1: a.resize((1600, 170), 0).save(sys.argv[1])
 main()
