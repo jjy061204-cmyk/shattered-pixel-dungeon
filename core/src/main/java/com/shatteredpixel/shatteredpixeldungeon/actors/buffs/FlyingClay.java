@@ -100,6 +100,12 @@ public class FlyingClay extends Buff implements ActionIndicator.Action {
 		return true;
 	}
 
+	//테스터의 전직 변경: 던져 둔 점토를 돌려받고 물러남
+	public void leave(){
+		if (clay != null && hero() != null) returnClay( hero() );
+		detach();
+	}
+
 	//점토를 다시 손에 쥠 (손에 다른 무기가 있으면 가방으로)
 	private void returnClay( Hero hero ){
 		EtherClay c = clay;

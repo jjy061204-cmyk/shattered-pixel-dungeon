@@ -77,7 +77,23 @@ public class DevSummoner extends Item {
 	public static final Class<?>[] BOSSES = { Goo.class, Tengu.class, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Archmage.class, DM300.class, DwarfKing.class, YogDzewa.class, RedDragon.class, SanctuaryColossus.class, GnollWarlord.class,
 			com.shatteredpixel.shatteredpixeldungeon.actors.mobs.VampireLord.class, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.CrystalDM300.class,
 			com.shatteredpixel.shatteredpixeldungeon.actors.mobs.YogFragment.class };
-	public static final int[] BOSS_DEPTH = { 5, 10, 15, 20, 25, 25, -1, 15, 15, 15, 30 };   //-1: 이차원의 성소 2층
+	public static final int HERE = 0, SANCTUARY = -1;
+
+	//그 보스가 나오는 층 (화면에 보이는 층). 예전에는 BOSSES와 나란한 숫자 표였는데, 보스를 더하며 한 칸 어긋나 창이 튕겨서 보스마다 직접 물어보게 함
+	public static int bossDepth( Class<?> boss ){
+		if (boss == SanctuaryColossus.class) return SANCTUARY;
+		if (boss == Tengu.class || boss == com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Archmage.class) return 10;
+		if (bossRoute( boss ) != null) return 15;
+		if (boss == DwarfKing.class) return 20;
+		if (hallsRoute( boss ) != null) return 25;
+		if (boss == com.shatteredpixel.shatteredpixeldungeon.actors.mobs.YogFragment.class) return 30;
+		return HERE;
+	}
+
+	//뒤집힌 던전에는 25층이 빈 시작 층이고 26층 아래가 없어서 요그제바·붉은 고룡·분체의 무대가 없음
+	public static boolean bossAbsent( Class<?> boss ){
+		return com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.on() && bossDepth( boss ) >= 25;
+	}
 
 	//25층 보스는 고른 지옥 테마에 따라 다름 (요그제바 = 원작 지옥, 붉은 고룡 = 고룡의 둥지)
 	public static com.shatteredpixel.shatteredpixeldungeon.levels.Routes.Halls hallsRoute( Class<?> boss ){
@@ -190,9 +206,11 @@ public class DevSummoner extends Item {
 
 	//보스: 구는 이 자리에, 나머지는 전용 무대(새로 만든 보스 층)로 이동
 	public static void boss( int index ){
-		if (index == 0){ summon( BOSSES[0] ); return; }
-		if (DevRemote.inVault()) return;
-		if (BOSS_DEPTH[index] < 0){
+		Class<?> boss = BOSSES[index];
+		int depth = bossDepth( boss );
+		if (depth == HERE){ summon( boss ); return; }
+		if (bossAbsent( boss ) || DevRemote.inVault()) return;
+		if (depth == SANCTUARY){
 			//이미 성소 2층이면 그 자리에서 왕좌에 다시 불러냄
 			if (Dungeon.level instanceof com.shatteredpixel.shatteredpixeldungeon.levels.SanctuaryBossLevel){
 				boolean ok = ((com.shatteredpixel.shatteredpixeldungeon.levels.SanctuaryBossLevel) Dungeon.level).devRespawnBoss();
@@ -201,34 +219,42 @@ public class DevSummoner extends Item {
 				com.shatteredpixel.shatteredpixeldungeon.levels.SanctuaryQuest.travel(
 						com.shatteredpixel.shatteredpixeldungeon.levels.SanctuaryBossLevel.BRANCH );
 			}
-		} else if (hallsRoute( BOSSES[index] ) != null){
+		} else if (hallsRoute( boss ) != null){
 			//25층 보스: 그 보스의 지옥 테마로 바꾸고(테스트용, 21~25층을 새로 만듦) 보스 층을 새로 만들어 이동
 			if (Dungeon.level != null && Dungeon.level.locked){
 				GLog.w( DevRemote.txt( "locked" ) );
 				return;
 			}
-			DevRemote.setHallsRoute( hallsRoute( BOSSES[index] ) );
-			DevRemote.travelFresh( 25 );
-		} else if (bossRoute( BOSSES[index] ) != null){
+			DevRemote.setHallsRoute( hallsRoute( boss ) );
+			DevRemote.travelFresh( depth );
+		} else if (bossRoute( boss ) != null){
 			//광산 보스: 그 루트가 아니면 못 감, 루트를 아직 안 골랐으면 그 루트로 정함
-			com.shatteredpixel.shatteredpixeldungeon.levels.Routes.Caves need = bossRoute( BOSSES[index] );
+			com.shatteredpixel.shatteredpixeldungeon.levels.Routes.Caves need = bossRoute( boss );
 			com.shatteredpixel.shatteredpixeldungeon.levels.Routes.Caves r = com.shatteredpixel.shatteredpixeldungeon.levels.Routes.caves;
 			if (r != null && r != need){
 				GLog.w( DevRemote.txt( "other_route" ) );
 			} else {
 				com.shatteredpixel.shatteredpixeldungeon.levels.Routes.caves = need;
-				DevRemote.travelFresh( 15 );
+				DevRemote.travelFresh( depth );
 			}
 		} else {
-			DevRemote.travelFresh( BOSS_DEPTH[index] );   //텐구·드워프 왕·요그는 전용 무대가 있어야 싸움이 됨
+			if (Dungeon.level != null && Dungeon.level.locked){
+				GLog.w( DevRemote.txt( "locked" ) );
+				return;
+			}
+			//10층 보스는 영웅에 따라 다르지만, 여기서는 고른 보스가 나오게 함
+			if (depth == 10) com.shatteredpixel.shatteredpixeldungeon.levels.PrisonBossLevel.devBoss = boss;
+			DevRemote.travelFresh( depth );   //텐구·드워프 왕은 전용 무대가 있어야 싸움이 됨
 		}
 	}
 
 	public static String bossLabel( int index ){
 		String n = Messages.titleCase( ((Mob) Reflection.newInstance( BOSSES[index] )).name() );
-		if (index == 0) return DevRemote.txt( "boss_here", n );
-		if (BOSS_DEPTH[index] < 0) return DevRemote.txt( "boss_sanctuary", n );
-		return DevRemote.txt( "boss_floor", n, BOSS_DEPTH[index] );
+		int depth = bossDepth( BOSSES[index] );
+		if (bossAbsent( BOSSES[index] )) return DevRemote.txt( "boss_absent", n );
+		if (depth == HERE) return DevRemote.txt( "boss_here", n );
+		if (depth == SANCTUARY) return DevRemote.txt( "boss_sanctuary", n );
+		return DevRemote.txt( "boss_floor", n, depth );
 	}
 
 	// ── 허수아비 ──

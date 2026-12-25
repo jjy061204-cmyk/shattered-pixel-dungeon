@@ -88,6 +88,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		for (int p : new int[]{ 8, 18, 22, 3 }) list.add( new Sc( "n" + (p < 10 ? "0" : "") + p + "_knightpx", p, null, false, "knightpx" ) );
 		for (int p : new int[]{ 8, 18, 22, 3 }) list.add( new Sc( "n" + (p < 10 ? "0" : "") + p + "_maguspx", p, null, false, "knightpx" ) );
 		list.add( new Sc( "p03_joseon", 3, null, false, "joseon" ) );
+		list.add( new Sc( "p08_dev", 8, null, false, "dev" ) ); list.add( new Sc( "n08_dev", 8, null, false, "dev" ) );
 		list.add( new Sc( "p03_text", 3, null, false, "text" ) );
 		list.add( new Sc( "n03_magus", 3, null, false, "magus" ) ); list.add( new Sc( "n03_knight", 3, null, false, "knight" ) );
 		list.add( new Sc( "n10_archmage", 10, null, false, "boss" ) ); list.add( new Sc( "n10_archmageS", 10, null, true, "boss" ) ); list.add( new Sc( "p16_archmage", 16, null, false, "boss" ) ); list.add( new Sc( "n10_knight", 10, null, false, "boss" ) );
@@ -105,7 +106,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		SPDSettings.intro( false );
 		SPDSettings.language( Languages.KOREAN );
 		SPDSettings.challenges( Challenges.INVERTED_DUNGEON );
-		if (!list.isEmpty() && list.get( 0 ).kind.matches( "book|start|shop|coin|msub|thrower|bows|bowfx|devbow|arms|synth|relic|wands|oil|oilshop|joseon|vmonkey|robe|text|magus|knight|knightpx" )){ cfg.setWindowedMode( 675, 1500 ); SPDSettings.put( SPDSettings.KEY_FULLSCREEN, false ); SPDSettings.scale( 5 ); SPDSettings.interfaceSize( 0 ); }   //세로 휴대폰 화면 (135x300칸)
+		if (!list.isEmpty() && list.get( 0 ).kind.matches( "book|start|shop|coin|msub|thrower|bows|bowfx|devbow|arms|synth|relic|wands|oil|oilshop|joseon|vmonkey|robe|text|magus|knight|knightpx|dev" )){ cfg.setWindowedMode( 675, 1500 ); SPDSettings.put( SPDSettings.KEY_FULLSCREEN, false ); SPDSettings.scale( 5 ); SPDSettings.interfaceSize( 0 ); }   //세로 휴대폰 화면 (135x300칸)
 		else cfg.setWindowedMode( 900, 720 );
 		cfg.disableAudio( true );
 		new Lwjgl3Application( new AutoPlay(), cfg );
@@ -150,6 +151,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 			if (!list.isEmpty() && list.get( 0 ).name.matches( ".*(archmage|magus).*" )){ GamesInProgress.selectedClass = HeroClass.MAGE; AnotherMode.unlock( HeroClass.MAGE ); AnotherMode.selected = true; }
 			if (!list.isEmpty() && list.get( 0 ).name.matches( ".*knight.*" )){ GamesInProgress.selectedClass = HeroClass.WARRIOR; AnotherMode.unlock( HeroClass.WARRIOR ); AnotherMode.selected = true; }
 			if (!list.isEmpty() && list.get( 0 ).name.startsWith( "n" )) SPDSettings.challenges( 0 );
+			SPDSettings.experiment( !list.isEmpty() && list.get( 0 ).kind.equals( "dev" ) );
 			if (!list.isEmpty() && list.get( 0 ).kind.equals( "coin" )) GamesInProgress.selectedClass = HeroClass.GAMBLER;
 			if (!list.isEmpty() && list.get( 0 ).kind.matches( "thrower|bows|bowfx" )) GamesInProgress.selectedClass = HeroClass.HUNTRESS;
 			if (!list.isEmpty() && list.get( 0 ).kind.matches( "vlance|vmonkey|vedge" )) GamesInProgress.selectedClass = HeroClass.VAMPIRE;
@@ -203,7 +205,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		Hero h = Dungeon.hero;
 		if (h == null || Dungeon.level == null) return;
 		if (leaving){
-			if (idx == -1 && h.ready){ leaving = false; next(); return; }
+			if (idx == -1 && h.ready){ leaving = false; if (Dungeon.experiment) log( "DEV 시작 힘=" + h.STR + " 리모컨=" + h.belongings.getItem( DevRemote.class ) + " 소환 기기=" + h.belongings.getItem( DevSummoner.class ) ); next(); return; }
 			if (idx >= 0 && Dungeon.depth == list.get( idx ).p && h.ready){ leaving = false; arrive(); }
 			return;
 		}
@@ -244,7 +246,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		Sc s = list.get( idx ); Hero h = Dungeon.hero;
 		while (h.lvl < s.p + 3) h.earnExp( h.maxExp(), AutoPlay.class );
 		h.STR = 20;
-		if (s.kind.matches( "magus|knight" )){ log( "START " + s.name + " " + Dungeon.level.getClass().getSimpleName() + " 도전=" + Dungeon.challenges ); return; }
+		if (s.kind.matches( "magus|knight|dev" )){ log( "START " + s.name + " " + Dungeon.level.getClass().getSimpleName() + " 도전=" + Dungeon.challenges ); return; }
 		int up = s.p / 3;
 		MeleeWeapon w = s.p <= 6 ? new Sword() : s.p <= 11 ? new Longsword() : new Greatsword();
 		Armor ar = s.p <= 6 ? new MailArmor() : s.p <= 11 ? new ScaleArmor() : new PlateArmor();
@@ -1645,6 +1647,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		if (s.kind.equals( "text" )){ textStep( h ); return; }
 		if (s.kind.equals( "joseon" )){ joseonStep( h ); return; }
 		if (s.kind.equals( "magus" )){ magusStep( h ); return; }
+		if (s.kind.equals( "dev" )){ devStep( h ); return; }
 		if (s.kind.equals( "knight" )){ knightStep( h ); return; }
 		if (s.kind.equals( "boss" ) && Dungeon.depth != s.p){ log( "UP " + s.name + " → 진행도 " + Dungeon.depth + " " + l.getClass().getSimpleName() + " 시도=" + upStage ); next(); return; }
 		if (s.kind.equals( "boss" ) && turns == 1){ room( l, h.pos, s.name ); com.watabou.noosa.Camera.main.snapTo( h.sprite.center() ); shot( "in", 1 ); }
@@ -1759,8 +1762,50 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		h.rest( false );
 	}
 	static String field( Object o, String n ) throws Exception { Field f = o.getClass().getDeclaredField( n ); f.setAccessible( true ); return f.get( o ).toString(); }
+	//테스터 도구(dev): 소환 창의 모든 분류, 전직 변경 창으로 모든 영웅의 전직을 차례로 바꿔 보기, 보스 목록의 보스마다 실제로 이동
+	int ds = 0, di = 0, dj = 0, db = 0, dbad = 0; boolean dan = false, dwait = false;
+	String tier3( Hero h ){ int n = 0; for (int v : h.talents.get( 2 ).values()) n += v; return h.talents.get( 2 ).size() + "개/" + n + "점"; }
+	void click( Window w, int i ) throws Exception { Field lf = null; for (Field f : com.watabou.noosa.Group.class.getDeclaredFields()) if (f.getName().equals( "members" )) lf = f; lf.setAccessible( true );
+		for (Object o : new ArrayList( (ArrayList) lf.get( w ) )) if (o instanceof com.shatteredpixel.shatteredpixeldungeon.ui.ScrollingListPane){ Field f = com.shatteredpixel.shatteredpixeldungeon.ui.ScrollingListPane.class.getDeclaredField( "items" ); f.setAccessible( true ); com.watabou.noosa.ui.Component c = (com.watabou.noosa.ui.Component) ((ArrayList) f.get( o )).get( i ); ((com.shatteredpixel.shatteredpixeldungeon.ui.ScrollingListPane) o).onClick( c.left() + 25, c.top() + 8 ); return; } }
+	void devStep( Hero h ) throws Exception {
+		waitUntil = System.currentTimeMillis() + 250; lastReal = System.currentTimeMillis(); ds++; int k = 0;
+		h.HT = h.HP = GOD; if (h.buff( Hunger.class ) != null) h.buff( Hunger.class ).satisfy( 100 );
+		DevRemote rem = h.belongings.getItem( DevRemote.class ); int G = DevSummoner.groupCount();
+		if (ds == ++k){ for (Mob m : Dungeon.level.mobs.toArray( new Mob[0] )){ m.destroy(); if (m.sprite != null) m.sprite.killAndErase(); } waitUntil += 1500; return; }
+		if (ds <= k + G){ Field f = com.shatteredpixel.shatteredpixeldungeon.windows.WndDevSummon.class.getDeclaredField( "lastGroup" ); f.setAccessible( true ); f.setInt( null, ds - k - 1 ); show( new com.shatteredpixel.shatteredpixeldungeon.windows.WndDevSummon( h.belongings.getItem( DevSummoner.class ) ) ); if (ds == k + G) waitUntil += 1500; return; } k += G;
+		if (ds == ++k){ shot( "boss", 1 ); for (int i = 0; i < DevSummoner.BOSSES.length; i++) log( "DEV 보스 " + DevSummoner.bossLabel( i ) + " 표시 층=" + DevSummoner.bossDepth( DevSummoner.BOSSES[i] ) ); show( new WndUseItem( null, rem ) ); waitUntil += 1200; return; }
+		if (ds == ++k){ shot( "remote", 1 ); di = dj = 0; dan = false; return; }
+		//전직 변경
+		if (di < HeroClass.values().length){
+			ds = k; HeroClass c = HeroClass.values()[di];
+			if (dj == 0){ closeAll(); if (h.subClass != HeroSubClass.NONE) log( "DEV 문제: 전직이 남음 " + h.subClass ); h.heroClass = c; h.another = dan; h.talents.clear(); h.metamorphedTalents.clear(); Talent.initClassTalents( h );
+				if (AnotherMode.isMagus( h )) Buff.affect( h, Mana.class ); if (AnotherMode.isKnight( h )) Buff.affect( h, com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Swordsmanship.class ); if (AnotherMode.isMaster( h )) Buff.affect( h, com.shatteredpixel.shatteredpixeldungeon.actors.buffs.LuckyChips.class );
+				show( new com.shatteredpixel.shatteredpixeldungeon.windows.WndDevSubclass( rem, h ) ); dj = 1; waitUntil += 700; return; }
+			ArrayList<HeroSubClass> cs = com.shatteredpixel.shatteredpixeldungeon.actors.hero.DevSubclass.choices( h );
+			if (dj == 1){ shot( "sub_" + c + (dan ? "_another" : ""), 1 ); }
+			if (dj <= cs.size()){
+				HeroSubClass from = h.subClass, to = cs.get( dj - 1 ); all( h, 1 );
+				if (from == HeroSubClass.CHAMPION) h.belongings.secondWep = (KindOfWeapon) new Dagger().identify();
+				com.shatteredpixel.shatteredpixeldungeon.actors.buffs.FlyingClay fc = h.buff( com.shatteredpixel.shatteredpixeldungeon.actors.buffs.FlyingClay.class ); if (fc != null){ Field f = fc.getClass().getDeclaredField( "clay" ); f.setAccessible( true ); f.set( fc, new com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.EtherClay() ); f = fc.getClass().getDeclaredField( "depth" ); f.setAccessible( true ); f.setInt( fc, Dungeon.depth ); }
+				if (AnotherMode.isMagus( h ) && from != HeroSubClass.NONE) for (com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageSpell x : com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageSpell.values()) if (x.school != null && x.owned( h ) && Mana.of( h ).quick() != x){ Mana.of( h ).setQuick( x ); break; }
+				Window w = new com.shatteredpixel.shatteredpixeldungeon.windows.WndDevSubclass( rem, h ); show( w ); click( w, dj - 1 );
+				ArrayList<LinkedHashMap<Talent, Integer>> want = new ArrayList<>(); if (to != HeroSubClass.NONE) Talent.initSubclassTalents( to, want ); int subPts = 0, miss = 0; if (want.size() > 2) for (Talent t : want.get( 2 ).keySet()){ Integer v = h.talents.get( 2 ).get( t ); if (v == null) miss++; else subPts += v; }
+				String bf = ""; for (Buff b : h.buffs()) bf += " " + b.getClass().getSimpleName(); boolean ok = h.subClass == to && miss == 0 && subPts == 0 && h.belongings.secondWep == null; if (!ok) dbad++;
+				log( "DEV " + c + (dan ? "(어나더)" : "") + " " + from + " → " + h.subClass + (ok ? "" : " 문제!") + " 3단계 " + tier3( h ) + " 버튼=" + (ActionIndicator.action == null ? "없음" : ActionIndicator.action.getClass().getSimpleName()) + (AnotherMode.isMagus( h ) ? " 빠른 마법=" + Mana.of( h ).quick() : "") + " 단검=" + (h.belongings.getItem( Dagger.class ) != null) + " 점토=" + h.belongings.getAllItems( com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.EtherClay.class ).size() + " 칩 케이스=" + (h.belongings.getItem( com.shatteredpixel.shatteredpixeldungeon.items.ChipCase.class ) != null) + " 기름=" + (h.belongings.getItem( com.shatteredpixel.shatteredpixeldungeon.items.OilKit.class ) != null) + " 버프" + bf );
+				h.spendAndNext( 1f ); dj++; return; }
+			//다음 영웅 (어나더가 있으면 어나더도)
+			for (Buff b : h.buffs().toArray( new Buff[0] )) if (b instanceof ActionIndicator.Action) b.detach();
+			dj = 0; if (!dan && AnotherMode.supported( c )) dan = true; else { dan = false; di++; } return;
+		}
+		if (ds == ++k){ log( "DEV 전직 변경 끝, 문제 " + dbad ); h.heroClass = HeroClass.WARRIOR; h.another = false; h.talents.clear(); Talent.initClassTalents( h ); h.sprite.showStatus( CharSprite.POSITIVE, " " ); closeAll(); db = 0; dwait = false; return; }
+		//보스마다 실제로 이동
+		if (dwait){ dwait = false; String who = ""; for (Mob m : Dungeon.level.mobs) if (Char.hasProp( m, Char.Property.BOSS )) who += " " + m.getClass().getSimpleName(); if (Dungeon.level instanceof PrisonBossLevel){ Field f = PrisonBossLevel.class.getDeclaredField( "tengu" ); f.setAccessible( true ); who += " (숨음)" + f.get( Dungeon.level ).getClass().getSimpleName(); }
+			log( "DEV 보스 이동 " + DevSummoner.BOSSES[db - 1].getSimpleName() + " → 진행도 " + Dungeon.depth + " 화면 " + InvertedDungeon.floor() + "층 가지 " + Dungeon.branch + " " + Dungeon.level.getClass().getSimpleName() + " 보스:" + who ); if (db == 2 || db == 3) shot( "travel", 3 ); }
+		ds = k; if (db >= DevSummoner.BOSSES.length){ next(); return; }
+		if (Dungeon.level != null) Dungeon.level.locked = false; Routes.caves = null; dwait = true; if (DevSummoner.bossAbsent( DevSummoner.BOSSES[db] )) dwait = false; DevSummoner.boss( db ); if (!dwait) log( "DEV 보스 없음 표시 " + DevSummoner.bossLabel( db ) + " 층 그대로=" + Dungeon.depth ); db++; waitUntil += 2500;
+	}
 	//어나더 마도사(magus)·기사단장(knight): 시작 장비, 마법 스물여덟, 학파 고르기, 마나 바, 창 / 완전한 인장, 자세·튕기기, 검술 열둘, 버티기, 창. 이름이 n으로 시작하면 뒤집힌 던전이 아닌 보통 던전
-	static final int GI0 = 51;                 //마법 확인을 몇 번째부터 할지 (0이면 처음부터)
+	static final int GI0 = 0;                  //마법 확인을 몇 번째부터 할지 (0이면 처음부터)
 	void bosses( Mana m, int n ) throws Exception { Field f = Mana.class.getDeclaredField( "bosses" ); f.setAccessible( true ); f.set( m, n ); }
 	int gs = 0, gi = 0; static final HeroSubClass[] SCH = { HeroSubClass.FIRE_SCHOOL, HeroSubClass.ICE_SCHOOL, HeroSubClass.STORM_SCHOOL, HeroSubClass.EARTH_SCHOOL, HeroSubClass.STEEL_SCHOOL, HeroSubClass.WIND_SCHOOL, HeroSubClass.STAR_SCHOOL, HeroSubClass.ECLIPSE_SCHOOL };
 	static final HeroSubClass[] STY = { HeroSubClass.NONE, HeroSubClass.SOUTH_SWIFT, HeroSubClass.EAST_IAI, HeroSubClass.ROYAL_GUARD };
