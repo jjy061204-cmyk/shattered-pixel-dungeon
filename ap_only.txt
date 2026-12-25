@@ -1,1 +1,1 @@
-n10_knight
+n03_knight
