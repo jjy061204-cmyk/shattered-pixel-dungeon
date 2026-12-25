@@ -20,6 +20,7 @@ Shattered Pixel Dungeon(녹픽던) 포크로 만드는 모드. 사용자와는 �
   https://github.com/jjy061204-cmyk/shattered-pixel-dungeon/releases/download/latest/MirrorPixelDungeon.apk
 - CI 확인: `gh run list -L 5`, `gh run view <id>`
 - PC에서 바로 실행해 확인: `./gradlew desktop:debug` (JDK 17 필요). 가능하면 고친 뒤 실행해서 확인한다.
+- **한국어 문구는 원작 녹픽던 말투로(12-25, 사용자 요청)**: 새 문구를 쓰기 전에 `tools/art-src/text_style.md`(문장 끝·표기·용어 규칙)를 읽을 것. 문구는 `*_ko.properties`가 원본이고, 예전 문구 스크립트(`msgs*.py`·`gen_*.py`의 한국어)는 옛 말투라 **다시 돌리면 되돌아감** — 고칠 때는 properties를 바로 고칠 것. 상인·5성 소환수 등의 대사와 고유 이름은 그대로 둠. 소환사 화면은 AnotherMode의 REWORD 표가 테이머 문구를 실행 중에 바꿔 보여 주니 테이머 문구를 고치면 함께 볼 것
 - 번역 문구: `core/src/main/assets/messages/*/*_ko.properties`(한국어)와 기본(영어) 파일 둘 다. `tools/art-src/tools/setprops.py`의 `set_keys(path, dict)`로 넣으면 줄바꿈이 `\n`으로 바뀌어 들어감.
 
 ## 보고 방식

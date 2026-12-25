@@ -465,7 +465,7 @@ public class WndTamer extends Window {
 			int[] n = statNums( m );
 			if (n == null) return y;
 			String[] name = { "stat_atk", "stat_def", "stat_acc", "stat_eva" };
-			String[] val = { n[0] + "~" + n[1], "0~" + n[4], Integer.toString( n[2] ), Integer.toString( n[3] ) };
+			String[] val = { n[0] + "-" + n[1], "0-" + n[4], Integer.toString( n[2] ), Integer.toString( n[3] ) };
 			float unit = (w - 3) / 10f;
 			float[] bw = { unit * 3, unit * 3, unit * 2, unit * 2 };
 			for (int i = 0; i < 4; i++){
