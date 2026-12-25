@@ -1,16 +1,16 @@
 # 마도사 마법 이펙트 전부와 기사단장 검격(swords.py) (12-26, 사용자 요청: 더 섬세하고 마법 느낌이 나게). 마법마다 그림 하나 → effects/magic/<이름>.png + FxSheet.java
-#  python3 spells.py [write] [확인폴더] [이름…]
+#  python3 spells.py [write] [table] [확인폴더] [이름…]   (table: FxSheet.java 표만 다시)
 import os, sys
 from eng import *; from circles import *; import look
 FX = {}
-def fx(name, w, h, n, dur, lad, light=1., ox=None, oy=None, ss=4, k=1., dirs=1, mirror=False):
-    """light: 빛 섞기로 한 번 더 그리는 세기(0이면 안 함). ox, oy: 붙잡는 점(기본은 가운데). dirs: 0~90도를 몇 줄로 나눠 찍을지(1이면 방향 없음). mirror: 휘두르는 쪽이 있어 뒤집은 줄도 따로 찍음"""
-    def deco(f): FX[name] = dict(f=f, w=w, h=h, n=n, dur=dur, lad=lad, light=light, ox=w / 2 if ox is None else ox, oy=h / 2 if oy is None else oy, ss=ss, k=k, dirs=dirs, mirror=mirror); return f
+def fx(name, w, h, n, dur, lad, light=1., ox=None, oy=None, ss=4, k=1., dirs=1, mirror=False, z=1.):
+    """light: 빛 섞기로 한 번 더 그리는 세기(0이면 안 함). ox, oy: 붙잡는 점(기본은 가운데). dirs: 0~90도를 몇 줄로 나눠 찍을지(1이면 방향 없음). mirror: 휘두르는 쪽이 있어 뒤집은 줄도 따로 찍음. z: 그림 전체를 줄이거나 키움(선 굵기는 그대로)"""
+    def deco(f): FX[name] = dict(f=f, w=w, h=h, n=n, dur=dur, lad=lad, light=light, ox=w / 2 if ox is None else ox, oy=h / 2 if oy is None else oy, ss=ss, k=k, dirs=dirs, mirror=mirror, z=z); return f
     return deco
 def frames(name, row=0):
     d = FX[name]; o = []; m = row >= d['dirs']; deg = (row % d['dirs']) * 90. / max(1, d['dirs'] - 1) if d['dirs'] > 1 else 0
     for i in range(d['n']):
-        c = C(d['w'], d['h'], d['ss']); c.rot(deg, m, *((d['ox'], d['oy']) if d['dirs'] > 1 else (None, None))); r = d['f'](c, (i + .5) / d['n'], i); a = r if isinstance(r, np.ndarray) else c.out(d['lad'], d['k']); o.append(a)
+        c = C(d['w'], d['h'], d['ss']); c.z = d['z']; c.rot(deg, m, *((d['ox'], d['oy']) if d['dirs'] > 1 else (None, None))); r = d['f'](c, (i + .5) / d['n'], i); a = r if isinstance(r, np.ndarray) else c.out(d['lad'], d['k']); o.append(a)
     return o
 S9 = ('arcane', 'fire', 'ice', 'storm', 'earth', 'steel', 'wind', 'star', 'eclipse')
 for s_ in S9:
@@ -227,7 +227,7 @@ import swords; SW0 = len(FX); swords.install(fx); SWORD = set(list(FX)[SW0:])
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), *['..'] * 4, 'core', 'src', 'main')
 def main():
     from PIL import Image
-    a = sys.argv[1:]; wr = 'write' in a; a = [x for x in a if x != 'write']; prev = a.pop(0) if a and a[0].startswith('/') else None; names = [n for n in FX if not a or any(n.startswith(x) for x in a)]; its = []; E_ = os.path.join(OUT, 'assets', 'effects'); [os.makedirs(os.path.join(E_, k), exist_ok=True) for k in ('magic', 'sword')]
+    a = sys.argv[1:]; wr = 'write' in a; tb = 'table' in a; a = [x for x in a if x not in ('write', 'table')]; prev = a.pop(0) if a and a[0].startswith('/') else None; names = [n for n in FX if (not a and not tb) or any(n.startswith(x) for x in a)]; its = []; E_ = os.path.join(OUT, 'assets', 'effects'); [os.makedirs(os.path.join(E_, k), exist_ok=True) for k in ('magic', 'sword')]
     for n in names:
         q = FX[n]; W, H = q['w'] // 2, q['h'] // 2; rows = q['dirs'] * (2 if q['mirror'] else 1); cols = columns(q)
         if wr:
@@ -240,7 +240,7 @@ def main():
         os.makedirs(prev, exist_ok=True); [os.remove(os.path.join(prev, f)) for f in os.listdir(prev)]
         for k in range(0, len(its), 7): look.sheet(its[k:k + 7], os.path.join(prev, 'p%02d.png' % (k // 7)), 4, 1900)
         print([[x[0] for x in its[k:k + 7]] for k in range(0, len(its), 7)])
-    if wr and not a:
+    if tb or (wr and not a):                                                 # table: 그림은 그대로 두고 표만
         L = ['\t%s( "%s", %d, %d, %d, %d, %sf, %sf, %sf, %sf, %d, %s )' % (n.upper(), ('sword/' if n in SWORD else 'magic/') + n, q['w'] // 2, q['h'] // 2, q['n'], columns(q), q['dur'], q['light'], q['ox'] / 2, q['oy'] / 2, q['dirs'], str(q['mirror']).lower()) for n, q in FX.items()]; p = os.path.join(OUT, 'java', 'com', 'shatteredpixel', 'shatteredpixeldungeon', 'effects', 'FxSheet.java')
         open(p, 'w', encoding='utf-8').write(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'FxSheet.txt'), encoding='utf-8').read().replace('@LIST@', ',\n'.join(L)))
 def columns(q):

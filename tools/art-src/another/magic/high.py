@@ -13,7 +13,7 @@ def install(fx, blast, sword, hilt):
         if t < .26:
             q = t / .26; [c.trail([pol(62 * (1 - q * .86) * (1 + .4 * v), j * TAU / 11 + q * 2.6 - v * .7) for v in np.linspace(0, 1, 8)], 3.4, .4, .5 + .5 * q, .1) for j in range(11)]; c.ring(58 * (1 - q * .8), 1.2, .8); [glyph(c, j * 3, *pol(48 * (1 - q * .7), j * TAU / 8 - q), 3.2, j * TAU / 8 + 1.57 - q, .8, 1.) for j in range(8)]; c.glow(0, 0, 34, .8 * q, 1.); c.disc(0, 0, 4 + 9 * q, 1); return
         q = (t - .26) / .74; f = 1 - q; blast(c, q, 60, 37, 7); [c.poly([pol(68 * ease(q / .35) * (1 if j % 2 == 0 else .72), j * TAU / 8 + .2), pol(6 * f, j * TAU / 8 + 1.7), pol(6 * f, j * TAU / 8 - 1.3)], .95 * f ** .6) for j in range(8)]; burst(c, q, 20, 14, 70, 4, 1.3, 1, 26, kind='spark'); motes(c, q, 12, 40, 30, .95 * f ** .3, 9, 1.2)
-    @fx('f_cloak', 80, 96, 10, .07, 'fire', .55, oy=54, k=.95)
+    @fx('f_cloak', 80, 96, 10, .07, 'fire', .55, oy=64, k=.95, z=.86)
     def _(c, t, i):                                                       # 몸 둘레를 감싸고 타오르는 불길 (이어짐)
         c.at(0, 34); c.glow(0, 0, 30, .5, 1., .5); P = [(-24, 0, 34, 6.4), (24, 0, 34, 6.4), (-17, 5, 26, 6), (17, 5, 26, 6), (-6, 8, 18, 5.4), (7, 8, 18, 5.4), (-27, -9, 22, 4.6), (27, -9, 22, 4.6)]
         for j, (x, y, h, w) in enumerate(P): flame(c, x, y, h * (1 + .24 * math.sin(t * TAU * (1 + j % 2) + j * 2.1)), w, 4.4 * math.sin(t * TAU + j * 1.7) - x * .12, .92)
@@ -30,7 +30,8 @@ def install(fx, blast, sword, hilt):
             for sg in (1, -1):
                 for j in range(11): q = (j + .5) / 11; bx, by = 14 - 20 * q * q - fold * .3 * q, sg * (6 + 54 * q * sp); L = (30 + 20 * math.sin(math.pi * q ** .8)) * v_; c.trail([(bx - L * s, by - sg * (6 + 10 * (1 - sp)) * s * s + 2.4 * math.sin(s * 5 + i * .8 + j)) for s in np.linspace(0, 1, 7)], W * (1 - .35 * q), .4, b, b * .22)
         for sg in (1, -1): c.trail([(16 - 20 * q * q - fold * .3 * q, sg * (4 + 56 * q * sp)) for q in np.linspace(0, 1, 9)], 5.4, 1.4, 1, .85)
-        for j in range(3): P = [(-8 - 56 * s, (j - 1) * 9 * s + (4 + 6 * s) * math.sin(s * 4.5 - t * TAU + j * 1.3)) for s in np.linspace(0, 1, 14)]; c.trail(P, 5 - abs(j - 1), 1., .95, .5); c.spark(*P[-1], 6.5, .95, i * .4); c.disc(*P[-1], 2.2, 1)
+        for j in range(5):                                                   # 꼬리: 갈라져 흩날리는 불길 다섯 가닥
+            k = j - 2; L = 58 - 8 * abs(k); c.trail([(-10 - L * s, k * (3 + 9 * s) + (2 + 5 * s) * math.sin(s * 5 - t * TAU + j * 1.1)) for s in np.linspace(0, 1, 13)], 5.4 - .9 * abs(k), .5, .98 - .12 * abs(k), .22)
         c.poly([(40, 0), (30, 5.6), (14, 8), (-8, 6.6), (-16, 0), (-8, -6.6), (14, -8), (30, -5.6)], .82); c.poly([(34, 0), (24, 3.6), (4, 4.4), (-8, 0), (4, -4.4), (24, -3.6)], 1.02); c.poly([(52, 0), (39, 3.), (39, -3.)], .7); [c.trail([(30 - 9 * s, sg * (5 + 7 * s)) for s in (0, .5, 1)], 2., .4, .95, .5) for sg in (1, -1)]
     # ── 빙결: 고드름 · 서리 갑옷 · 빙하 · 절대 영도
     @fx('i_fall', 48, 136, 3, .05, 'ice', .2, oy=126)
@@ -38,14 +39,16 @@ def install(fx, blast, sword, hilt):
         c.at(0, 58); [c.trail([((j - 1) * 5 + 1.2 * math.sin(v * 6 + i + j), -46 - 74 * v) for v in np.linspace(0, 1, 7)], 3.2, .4, .6, .1) for j in range(3)]
         def body(e): e.at(0, 58); crystal(e, 0, -56, math.pi / 2, 56, 9, .98); crystal(e, -7, -56, math.pi / 2 + .05, 32, 5.6, .86); crystal(e, 7.5, -56, math.pi / 2 - .05, 26, 5.4, .8)
         return two(c, 'ice', 1.2, body, 'frost')
-    @fx('i_guard', 104, 112, 18, .04, 'ice', .35)
-    def _(c, t, i):                                                       # 얼음 조각이 모여 갑옷이 됨
-        g = ease(t / .42, 1.7); f = 1 - clamp((t - .78) / .22); w_ = clamp(1 - abs(t - .5) * 6); c.at(0, 42, 0, 1, .4); c.ring(36 * g, 1.2, .8 * f, -t * 3, -t * 3 + 5.6); c.at(0, 0, 0, 1, 1.26); c.glow(0, 0, 34, (.25 + .5 * w_) * f, .9); c.ring(33, 1. + w_, (.35 + .6 * w_) * f * g); c.at()
-        def body(e):
-            for j in range(11): a = j * TAU / 11 + (1 - g) * 3.; R = 1 + .7 * (1 - g); crystal(e, 26 * R * math.cos(a), 35 * R * math.sin(a), a, 15 * clamp(t * 7) * f ** .4, 5., .95 * f ** .2)
-        o = two(c, 'ice', 1.2, body, 'frost'); s = like(c); (t > .4) and burst(s, (t - .4) / .6, 10, 28, 46, 4, 1, .95 * f, 6, kind='spark'); return over(o, s.out('ice', 1.3))
+    @fx('i_guard', 80, 88, 18, .04, 'ice', .35, z=.70)
+    def _(c, t, i):                                                       # 발밑에서 얼어 올라 몸을 감싸는 각진 얼음 갑옷
+        g = ease(t / .4, 1.5); f = 1 - clamp((t - .62) / .38); c.at(0, 42, 0, 1, .4); c.ring(38 * g, 1.3, .85 * f); [crystal(c, *pol(30, j * TAU / 7 + .3), -1.57 + .5 * math.cos(j * TAU / 7 + .3), 15 * clamp(t * 6 - j * .2) * f ** .4, 4.4, .95 * f ** .3) for j in range(7)]; c.at()
+        V = [(0, -48), (17, -38), (28, -20), (29, 8), (21, 32), (0, 43), (-21, 32), (-29, 8), (-28, -20), (-17, -38)]; I = [(0, -34), (13, -21), (15, 6), (0, 26), (-15, 6), (-13, -21)]; lvl = 48 - 100 * g; u, w = c.grid(); e = like(c)
+        for j, (k, b) in enumerate((((0, 1), .55), ((1, 2), .46), ((2, 3), .30), ((3, 4), .20), ((4, 5), .26), ((5, 6), .36), ((6, 7), .44), ((7, 8), .62), ((8, 9), .78), ((9, 0), .70))): a, z = V[k[0]], V[k[1]]; n = lambda p: min(I, key=lambda q: math.hypot(q[0] - p[0] * .5, q[1] - p[1] * .6)); e.poly([a, z, n(z), n(a)], b * .62 * f)
+        for p in V: q = min(I, key=lambda q: math.hypot(q[0] - p[0] * .5, q[1] - p[1] * .6)); e.line([p, q], .6, .62 * f)
+        e.line(V + V[:1], 1.3, .98 * f ** .6, False); e.line(I + I[:1], .7, .66 * f); e.v = np.where(w > lvl, e.v, 0) if hasattr(e, 'v') else e.v
+        k = (t - .4) / .22; e.field(np.where((np.abs(u * .5 + w - (52 - 110 * k)) < 5) & (np.hypot(u / 29, (w + 2) / 45) < 1), .95, 0) * (0 < k < 1)); return over(c.out('ice', 1.2), e.out('ice', 1.1))
     @fx('i_orb', 36, 36, 6, .08, 'ice', .3)
-    def _(c, t, i): return two(c, 'ice', 1., lambda e: (crystal(e, 0, 2, -math.pi / 2, 11, 5.4, .96), crystal(e, 0, 2, math.pi / 2, 9, 5., .84), (i == 2) and e.spark(-2, -4, 5, 1.05)), 'frost')
+    def _(c, t, i): return two(c, 'ice', 1., lambda e: (e.poly([(0, -13), (6, -1), (0, 12), (-6, -1)], .50), e.poly([(0, -13), (0, 12), (-6, -1)], .82), e.line([(0, -13), (-6, -1), (0, 12)], .6, 1.02), (i in (2, 3)) and e.spark(-2, -4, 6 if i == 2 else 3, 1.05)), 'frost')
     @fx('i_tusk', 88, 120, 20, .042, 'ice', .12, oy=100)
     def _(c, t, i):                                                       # 빙하: 크게 솟는 얼음 봉우리
         f = 1 - clamp((t - .7) / .16); c.at(0, 42, 0, 1, .42); c.ring(26 + 14 * ease(t / .3), 1.6, .85 * (1 - clamp(t / .35))); c.glow(0, 0, 36, .5 * f, 1.); c.at(0, 40)
@@ -56,7 +59,7 @@ def install(fx, blast, sword, hilt):
             for j, (x, h, w, a) in enumerate(((-13, 50, 8.4, -.24), (14, 46, 8.4, .26), (-24, 27, 6, -.55), (25, 24, 6, .6), (0, 74, 11.5, .03), (-7, 34, 6.4, -.1), (9, 30, 6.4, .14))): z = ease(clamp(t * 1.2 - .035 * j) / .2, 2.6); (f > 0) and crystal(e, x, 2, -math.pi / 2 + a, h * z, w * (1 if f > .5 else .6), .96 * (1 if f > .4 else .7))
         return two(c, 'ice', 1., body, 'frost')
     BF = ferns(142, 23)
-    @fx('i_zero', 296, 296, 24, .042, 'ice', .5, ss=2)
+    @fx('i_zero', 296, 296, 24, .042, 'ice', .22, ss=2)
     def _(c, t, i):                                                       # 빛이 모였다가 모든 것이 얼어붙음
         u, w, r, a = polar(c)
         if t < .22:
@@ -69,7 +72,7 @@ def install(fx, blast, sword, hilt):
     @fx('s_brand', 64, 48, 10, .07, 'storm', .8)
     def _(c, t, i):                                                       # 머리 위에 떠 있는 번개 문양
         k = .85 + .15 * math.sin(t * TAU * 2); c.at(0, 0, 0, 1, .46); c.ring(25, 1.3, .9 * k, t * TAU / 5, t * TAU / 5 + TAU); c.ring(17, .9, .6); [c.line([pol(18, t * TAU / 6 + j * TAU / 6), pol(24, t * TAU / 6 + j * TAU / 6)], 1.2, .85) for j in range(6)]; c.at(0, -2); c.poly([(3, -11), (-6, 1), (0, 1), (-3, 11), (7, -2), (1, -2)], 1 if i % 4 else .75); (i % 3 == 0) and c.line(bolt((-4 + RA(i) * 8, 6), (-8 + RA(i, 2) * 16, 22), i, .3, 3), .9, .9)
-    @fx('s_surge', 104, 128, 18, .038, 'storm', .85, oy=78)
+    @fx('s_surge', 80, 104, 18, .038, 'storm', .85, oy=61, z=.72)
     def _(c, t, i):                                                       # 발밑에서 몸을 타고 오르는 전류
         g = ease(t / .3); f = 1 - clamp((t - .66) / .34); c.at(0, 32, 0, 1, .4); c.ring(38 * g, 1.6, .9 * f); c.ring(26 * g, .9, .6 * f, t * 5, t * 5 + 5); [c.line([pol(27 * g, j * TAU / 9 + t * 2), pol(37 * g, j * TAU / 9 + t * 2)], 1.2, .8 * f) for j in range(9)]; c.at()
         for j in range(5): b = j * TAU / 5 + (i // 2) * 1.3; x = 28 * math.cos(b); zap(c, (x, 30 + 8 * math.sin(b)), (x * .55 + 8 * (RA(j, i) - .5), 30 - 92 * g * (.6 + .4 * RA(j, i // 2 + 3))), i * 7 + j, 1.1 * f + .2, .95 * f ** .5, .16, 1)
@@ -86,7 +89,7 @@ def install(fx, blast, sword, hilt):
             u, w = e.grid(); v = np.zeros_like(u)
             for j, (x, y, r) in enumerate(BL): x += 3 * math.sin(t * TAU + j * 1.9); d = np.hypot((u - x) / 1.15, (w - y) / .82) / r; n = nz(u / 90 + .1 * j + t, w / 60 + .3); v = np.maximum(v, np.where(d < .86 + .24 * n, .34 + .36 * np.clip(-(w - y) / r, -1, 1) - .10 * np.clip((u - x) / r, -1, 1) + .26 * (n - .5), 0))
             e.field(np.clip(v, 0, .86))
-        fl = (i in (2, 3, 8)); b = like(c); cloud(b); o = b.out('cloud', .86, True); x0 = (-30, 24, 0)[(i // 3) % 3]
+        fl = (i in (2, 3, 8)); b = like(c); cloud(b); o = b.out('cloud', .74, True); x0 = (-30, 24, 0)[(i // 3) % 3]
         if fl: c.glow(x0, 0, 46, .9, 1.); zap(c, (x0 - 18, -6), (x0 + 22, 10), i, 1., 1, .24, 2)
         [c.trail([(x + 2, 26 + 14 * ((t * 2 + RA(j, 3)) % 1) - 7 * v) for v in (0, .5, 1)], 1., .3, .5, .1) for j, x in enumerate((-46, -22, 6, 30, 52))]; return over(o, c.out('storm'))
     # ── 대지: 돌가시 · 모래 늪 · 산사태
@@ -106,7 +109,7 @@ def install(fx, blast, sword, hilt):
     def _(c, t, i):                                                       # 천천히 휘돌며 가라앉는 모래 (이어짐)
         u, w, r, a = polar(c); s_ = a - .22 * np.log(r / 12); n1, n2 = nz(s_ * 3 + t, r / 256 + .2), nz(s_ * 7 + t * 2 + .4, r / 190 + .5); ed = 82 + 9 * nz(a * 4 + .3, r * 0 + .6); body = sm(0, 16, ed - r); g_ = nz(u / 11, w / 11); v = body * (.22 + .46 * sm(.3, .75, n1 * .6 + n2 * .4) + .16 * (g_ - .5) - .30 * np.exp(-(r / 17) ** 2)); e = like(c); e.field(np.clip(v, 0, .84)); o = e.out('sand', .80, True)
         d = like(c); d.field(np.where(r < ed, np.exp(-(r / 13) ** 2) * .3, 0)); return over(o, d.out('rock', .7, True))
-    @fx('e_slide', 244, 244, 18, .04, 'earth', .2, ox=80, oy=80, ss=2, dirs=17)
+    @fx('e_slide', 240, 240, 13, .055, 'earth', .2, ox=78, oy=78, ss=2, dirs=17)
     def _(c, t, i):                                                       # 부채꼴로 굴러 내리는 바위와 흙먼지
         u, w, r, a_ = polar(c); a = a_ * TAU; L = 158 * ease(t / .7, 1.35); tail = 150 * clamp((t - .4) / .6) ** 1.3; n1, n2 = nz(a * .7 + .2, r / 120 - t * .9), nz(a * 2 + .5, r / 60 - t * 1.6); rim = L * (.80 + .28 * n1); v = sm(0, .3, 1 - np.abs(a) / (.62 * (.8 + .4 * n1))) * sm(0, 14, rim - r) * sm(0, 40, r - tail * .9) * (r > 6) * (.16 + .74 * sm(.32, .72, n2)); d = like(c); d.field(np.clip(v, 0, .8) * (1 - .3 * t)); o = d.out('dust', .74, True)
         e = like(c)
@@ -144,10 +147,10 @@ def install(fx, blast, sword, hilt):
         u, w = c.grid(); w2 = w / .4; r = np.hypot(u, w2); a = np.arctan2(w2, u) / TAU; c.field(np.clip(1 - np.abs(r - (18 + 26 * ease(t / .5))) / (15 * (1 - t) + 1), 0, 1) * sm(.34, .7, nz(a * 3 - t, r / 60 - t)) * (1 - t) ** .5)
         def bits(e): e.at(0, 62); [(lambda y, b: chip(e, 22 * math.cos(b), -128 * y + 6 * math.sin(b), 2.8 - 1.2 * RA(j, 3), t * 20 + j, .85 * f ** .3))((RA(j, 1) + t * 1.4) % 1, RA(j, 2) * TAU + t * 13) for j in range(12)]
         return two(c, 'wind', 1.4, bits, 'dust')
-    @fx('w_ward', 88, 104, 12, .06, 'wind', .35, oy=76, k=1.05)
+    @fx('w_ward', 72, 84, 12, .06, 'wind', .35, oy=43, k=1.05, z=.70)
     def _(c, t, i):                                                       # 몸을 감도는 엷은 바람 막 (이어짐)
-        c.at(0, 22); u, w = c.grid(); H = 70; h = np.clip(-w / H, 0, 1); R = 25 + 5 * np.sin(h * math.pi); s_ = u / R; ins = (np.abs(s_) < 1) & (-w / H > -.02) & (-w / H < 1.02); th = np.arcsin(np.clip(s_, -1, 1)) / TAU; n = nz(th + h * .5 - t, h * 2.4) * .5 + nz(th * 2 + h - t * 2 + .3, h * 5) * .5; c.field(np.where(ins, (.58 * sm(.50, .80, n) + .34 * np.abs(s_) ** 6) * sm(0, .22, 1 - np.abs(2 * h - 1)) , 0))
-        for j in range(2): y = (j / 2 + t) % 1; band(c, y, H, lambda v: 25 + 5 * np.sin(v * math.pi), lambda v: 0. * v, .8 * math.sin(math.pi * y), 1.6)
+        c.at(0, 22); u, w = c.grid(); H = 70; h = np.clip(-w / H, 0, 1); R = 13 + 17 * np.sin(h * math.pi) ** .7; s_ = u / R; ins = (np.abs(s_) < 1) & (-w / H > -.02) & (-w / H < 1.02); th = np.arcsin(np.clip(s_, -1, 1)) / TAU; n = nz(th + h * .5 - t, h * 2.4) * .5 + nz(th * 2 + h - t * 2 + .3, h * 5) * .5; c.field(np.where(ins, (.66 * sm(.50, .80, n) + .16 * np.abs(s_) ** 6) * sm(0, .22, 1 - np.abs(2 * h - 1)) , 0))
+        for j in range(2): y = (j / 2 + t) % 1; band(c, y, H, lambda v: 13 + 17 * np.sin(v * math.pi) ** .7, lambda v: 0. * v, .8 * math.sin(math.pi * y), 1.6)
     @fx('w_cut', 144, 144, 10, .03, 'wind', .55, dirs=17, ss=3, k=1.3)
     def _(c, t, i):                                                       # 곧게 가르고 지나가는 칼바람 한 줄
         x1 = -62 + 128 * ease(t / .45, 1.5); x0 = -62 + 120 * clamp((t - .3) / .7) ** 1.2; f = 1 - clamp((t - .4) / .6); u, w = c.grid(); q = np.clip((u - x0) / max(1, x1 - x0), 0, 1); W = 9 * np.sin(math.pi * np.clip(q, 0, 1) ** 1.6) * f ** .7 + .01; n = nz(u / 120 - t * 1.4, w / 22 + .3); ins = (u > x0) & (u < x1); c.field(np.where(ins, np.clip(1 - np.abs(w) / W, 0, 1) ** .7 * (.5 + .6 * n), 0)); c.field(np.where(ins & (np.abs(w) < W * 2.6), sm(.55, .8, n) * .5 * f, 0)); c.trail([(x1 - (x1 - x0) * v, 0) for v in (0, .5, 1)], 2.4 * f + .3, .4, 1.05 * f ** .4, .3); (t < .5) and c.spark(x1, 0, 9, 1)
@@ -173,7 +176,7 @@ def install(fx, blast, sword, hilt):
         if q > 0: f = 1 - q; c.ring(30 + 112 * ease(q, 2.2), 2.6 * f + .3, .95 * f ** .7); c.ring(20 + 80 * ease(q, 2.2), 1., .6 * f); gem(c, 0, 0, 64 * f ** .7, f ** .3); burst(c, q, 22, 20, 142, 7, 1.4, 1, 33, kind='spark')
         d = like(c); (q < 1) and d.disc(0, 0, R0, .20); return over(c.out('star', 1.1), d.out('void', 1, True))
     # ── 월식: 그림자 은신 · 영혼 수확 · 긴 밤
-    @fx('d_veil', 104, 120, 20, .042, 'eclipse', .4, oy=68)
+    @fx('d_veil', 72, 88, 20, .042, 'eclipse', .4, oy=48, z=.64)
     def _(c, t, i):                                                       # 그림자가 발밑에서 올라와 몸을 삼킴
         g = ease(t / .34); f = 1 - clamp((t - .5) / .5); u, w = c.grid(); h = np.clip((40 - w) / 92, 0, 1); n = nz(u / 60 + .2, w / 60 + t * 1.6) * .6 + nz(u / 26 + .5, w / 26 + t * 2.4) * .4; sh = np.clip(1.15 - np.hypot(u / 36, (w + 4) / 50), 0, 1) ** .5 * (h < g * 1.15); c.field(sh * sm(.50, .78, n) * f ** .6); c.at(0, 38, 0, 1, .4); c.ring(36 * g, 1.4, .85 * f, -t * 5, -t * 5 + 5.4); c.at(); motes(c, t, 10, 34, 64, .95 * f, 7)
         def body(e): e.field(sh * (.18 + .22 * sm(.3, .6, n)) * sm(0, .3, n + .35 - 1.2 * (1 - f)))

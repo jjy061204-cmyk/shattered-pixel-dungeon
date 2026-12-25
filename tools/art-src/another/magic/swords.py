@@ -1,7 +1,7 @@
 # 기사단장의 검술 넷이 저마다 다르게 휘두르는 검격 (12-26, 사용자 요청) → effects/sword/<이름>.png. 실제 무기 그림은 코드(effects/SwordStyleFX)가 돌리고, 여기는 칼바람과 베인 자국만
 #  +x가 적 쪽, 휘두르기(arc)는 영웅 몸이 가운데 · 자국(cut)은 적이 가운데. 북부 강철빛 · 남부 호박빛 · 동방 달빛 · 왕실 금빛
 from eng import *
-def like(c): e = C(c.w, c.h, c.ss); e.deg, e.mir, e.o = c.deg, c.mir, c.o; return e
+def like(c): e = C(c.w, c.h, c.ss); e.deg, e.mir, e.z, e.o = c.deg, c.mir, c.z, c.o; return e
 def install(fx):
     TAU = 2 * math.pi; D = math.radians
     def sweep(c, t, a0, a1, R, wd, h0=.42, tail=.75):

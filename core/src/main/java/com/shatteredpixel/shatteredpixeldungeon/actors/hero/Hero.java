@@ -695,6 +695,8 @@ public class Hero extends Char {
 		evasion *= com.shatteredpixel.shatteredpixeldungeon.actors.buffs.MovieAfterglow.evasionMult( this );
 		//모드: 동방 발도술 칼끝의 고요
 		evasion *= com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Swordsmanship.evasionMult( this );
+		//모드: 폭풍학파 바람 장막
+		evasion *= com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageArts.evasionMult( this );
 		
 		if (paralysed > 0) {
 			evasion /= 2;

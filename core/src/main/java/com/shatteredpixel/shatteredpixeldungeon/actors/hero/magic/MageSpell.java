@@ -1,6 +1,6 @@
 /*
  * Mirror Pixel Dungeon (Shattered Pixel Dungeon 모드)
- * 마도사의 마법 목록 (12-25): 무색 마법 넷은 처음부터, 학파 마법 넷은 전직한 뒤 레벨에 따라
+ * 마도사의 마법 목록 (12-25): 무색 마법 넷은 처음부터, 학파 마법 넷은 전직한 뒤 레벨에 따라, 그 위 넷은 보스를 처치할 때마다 둘씩 (12-26, 사용자 요청)
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -10,9 +10,12 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic;
 
+import com.shatteredpixel.shatteredpixeldungeon.Assets;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Mana;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.MagusTalents;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
+import com.watabou.noosa.Image;
 
 import java.util.ArrayList;
 
@@ -71,7 +74,48 @@ public enum MageSpell {
 	SHADE_HAND  ( School.ECLIPSE, 0, 9,  Aim.ENEMY, 7, new float[]{ 3, 1.2f, 10, 2.4f } ),
 	LIFE_DRAIN  ( School.ECLIPSE, 1, 12, Aim.ENEMY, 6, new float[]{ 3, 1.1f, 9, 2.2f } ),
 	DREAD_WHISPER( School.ECLIPSE, 2, 15, Aim.SELF, 3, null ),
-	ECLIPSE     ( School.ECLIPSE, 3, 30, Aim.AREA, 8,  new float[]{ 6, 2.4f, 17, 4.4f } );
+	ECLIPSE     ( School.ECLIPSE, 3, 30, Aim.AREA, 8,  new float[]{ 6, 2.4f, 17, 4.4f } ),
+
+	//상급 마법 (학파마다 4~7번, 쓰는 곳은 MageArts): 보스를 셋째 처치하면 4·5번, 넷째 처치하면 6·7번
+	DETONATE    ( School.FIRE, 4, 14, Aim.ENEMY, 8, new float[]{ 6, 2.1f, 15, 3.7f } ),
+	FLAME_CLOAK ( School.FIRE, 5, 16, Aim.SELF, 1,  new float[]{ 2, 0.7f, 6, 1.5f } ),
+	INFERNO     ( School.FIRE, 6, 28, Aim.SELF, 3,  new float[]{ 7, 2.7f, 19, 4.6f } ),
+	PHOENIX     ( School.FIRE, 7, 34, Aim.BOLT, 10, new float[]{ 10, 3.5f, 25, 6f } ),
+
+	ICICLE      ( School.ICE, 4, 14, Aim.AREA, 8,   new float[]{ 6, 2.2f, 16, 3.8f } ),
+	FROST_ARMOR ( School.ICE, 5, 15, Aim.SELF, 0,   null ),
+	GLACIER     ( School.ICE, 6, 28, Aim.BOLT, 8,   new float[]{ 7, 2.7f, 19, 4.6f } ),
+	ABSOLUTE_ZERO( School.ICE, 7, 34, Aim.SELF, 3,  new float[]{ 8, 3f, 22, 5.3f } ),
+
+	THUNDER_MARK( School.STORM, 4, 12, Aim.ENEMY, 8, new float[]{ 3, 1.1f, 9, 2.1f } ),
+	OVERCHARGE  ( School.STORM, 5, 14, Aim.SELF, 0,  new float[]{ 2, 0.9f, 7, 1.8f } ),
+	THUNDER_SPEAR( School.STORM, 6, 26, Aim.BOLT, 10, new float[]{ 9, 3.1f, 23, 5.4f } ),
+	THUNDERCLOUD( School.STORM, 7, 32, Aim.AREA, 8,  new float[]{ 4, 1.5f, 12, 2.8f } ),
+
+	STONE_SPIKES( School.EARTH, 4, 13, Aim.BOLT, 6,  new float[]{ 6, 2.1f, 15, 3.7f } ),
+	QUICKSAND   ( School.EARTH, 5, 14, Aim.AREA, 7,  new float[]{ 1, 0.5f, 4, 1f } ),
+	LANDSLIDE   ( School.EARTH, 6, 28, Aim.CONE, 5,  new float[]{ 8, 3f, 21, 4.9f } ),
+	STONE_GIANT ( School.EARTH, 7, 34, Aim.EMPTY, 4, new float[]{ 4, 1.4f, 12, 2.8f } ),
+
+	IRON_CHAIN  ( School.STEEL, 4, 12, Aim.ENEMY, 7, new float[]{ 5, 1.7f, 13, 3.2f } ),
+	BLADE_FAN   ( School.STEEL, 5, 13, Aim.CONE, 4,  new float[]{ 5, 1.6f, 13, 3f } ),
+	GREATSWORD  ( School.STEEL, 6, 28, Aim.AREA, 8,  new float[]{ 11, 3.6f, 26, 6.1f } ),
+	BLADE_STORM ( School.STEEL, 7, 34, Aim.SELF, 2,  new float[]{ 4, 1.3f, 12, 2.6f } ),
+
+	UPDRAFT     ( School.WIND, 4, 13, Aim.ENEMY, 7,  new float[]{ 6, 2.1f, 15, 3.7f } ),
+	WIND_GUARD  ( School.WIND, 5, 14, Aim.SELF, 0,   null ),
+	THOUSAND_CUTS( School.WIND, 6, 28, Aim.AREA, 8,  new float[]{ 2, 0.9f, 7, 1.8f } ),
+	STORM_EYE   ( School.WIND, 7, 34, Aim.SELF, 3,   new float[]{ 3, 1.2f, 9, 2.4f } ),
+
+	STAR_VOLLEY ( School.STAR, 4, 13, Aim.SELF, 6,   new float[]{ 3, 1f, 8, 1.9f } ),
+	NEBULA      ( School.STAR, 5, 15, Aim.AREA, 8,   new float[]{ 1, 0.6f, 5, 1.2f } ),
+	PENTAGRAM   ( School.STAR, 6, 26, Aim.AREA, 8,   new float[]{ 6, 2.3f, 16, 3.9f } ),
+	BLACK_HOLE  ( School.STAR, 7, 32, Aim.AREA, 8,   new float[]{ 8, 3f, 22, 5.2f } ),
+
+	CONTAGION   ( School.ECLIPSE, 4, 12, Aim.ENEMY, 7, new float[]{ 4, 1.5f, 12, 2.8f } ),
+	SHADE_VEIL  ( School.ECLIPSE, 5, 16, Aim.SELF, 0, null ),
+	SOUL_REAP   ( School.ECLIPSE, 6, 26, Aim.CONE, 3, new float[]{ 8, 3f, 22, 5.2f } ),
+	LONG_NIGHT  ( School.ECLIPSE, 7, 34, Aim.SELF, 0, new float[]{ 5, 1.9f, 14, 3.6f } );
 
 	//조준: 날아가는 것 · 보이는 적 하나 · 빈 자리 · 부채꼴 · 자리(그 둘레) · 자신
 	public enum Aim { BOLT, ENEMY, EMPTY, CONE, AREA, SELF }
@@ -79,8 +123,11 @@ public enum MageSpell {
 	//학파 마법을 배우는 레벨 (0·1번은 전직하자마자)
 	public static final int[] LEARN = { 0, 0, 15, 20 };
 
-	//192~219는 앞의 스물여덟, 245~252는 별과 월식
-	public static final int ICON_BASE = 192, ICON_MORE = 245;
+	//상급 마법에 필요한 처치한 보스의 수 (4·5번, 6·7번)
+	public static final int[] BOSSES = { 3, 4 };
+
+	//아이콘 그림 (interfaces/mage_spells.png): 한 칸 20x20, 한 줄에 열 칸, 아래 일곱 줄은 바탕 없는 것
+	private static final int ICON = 20, ICON_COLS = 10, ICON_PLAIN = 140;
 
 	public final School school;
 	public final int order, baseCost, range;
@@ -96,7 +143,12 @@ public enum MageSpell {
 		this.dmg = dmg;
 	}
 
-	public int icon(){ return ordinal() < 28 ? ICON_BASE + ordinal() : ICON_MORE + ordinal() - 28; }
+	//tile: 학파 빛깔 바탕이 깔린 것 (마법 창). 거짓이면 그림만 (행동 버튼)
+	public Image icon( boolean tile ){
+		Image im = new Image( Assets.Interfaces.MAGE_SPELLS );
+		im.frame( ordinal() % ICON_COLS * ICON, ordinal() / ICON_COLS * ICON + (tile ? 0 : ICON_PLAIN), ICON, ICON );
+		return im;
+	}
 
 	public int color(){ return school == null ? 0x6CC8FF : school.color; }
 
@@ -107,10 +159,12 @@ public enum MageSpell {
 		return school == null || school == School.of( hero );
 	}
 
-	public int learnLevel(){ return school == null ? 0 : LEARN[order]; }
+	public boolean advanced(){ return school != null && order >= 4; }
+	public int learnLevel(){ return school == null || advanced() ? 0 : LEARN[order]; }
+	public int needBosses(){ return advanced() ? BOSSES[(order - 4) / 2] : 0; }
 
 	public boolean learned( Hero hero ){
-		return owned( hero ) && hero.lvl >= learnLevel();
+		return owned( hero ) && hero.lvl >= learnLevel() && (!advanced() || Mana.bosses( hero ) >= needBosses());
 	}
 
 	public int cost( Hero hero ){
@@ -120,6 +174,9 @@ public enum MageSpell {
 	public int range( Hero hero ){
 		return range;
 	}
+
+	//벽까지 곧게 뻗어 줄 위의 적을 모두 꿰뚫는 마법
+	public boolean piercing(){ return this == WIND_BLADE || aim == Aim.BOLT && advanced(); }
 
 	public boolean damaging(){ return dmg != null; }
 
@@ -151,7 +208,9 @@ public enum MageSpell {
 		if (this == STORM_ORB)        return Messages.get( MageSpell.class, k, min( lvl ), max( lvl ), MageCast.StormOrb.TURNS );
 		if (this == STARFALL)         return Messages.get( MageSpell.class, k, min( lvl ), max( lvl ), MageCast.Constellation.LIFE );
 		if (this == STAR_VEIL)        return Messages.get( MageSpell.class, k, MageCast.starVeil( lvl ) );
-		if (this == DREAD_WHISPER)    return Messages.get( MageSpell.class, k );
+		if (this == FROST_ARMOR)      return Messages.get( MageSpell.class, k, MageArts.frostArmor( lvl ) );
+		if (this == STONE_GIANT)      return Messages.get( MageSpell.class, k, min( lvl ), max( lvl ), MageArts.StoneGiant.health( lvl ) );
+		if (dmg == null)              return Messages.get( MageSpell.class, k );
 		return Messages.get( MageSpell.class, k, min( lvl ), max( lvl ) );
 	}
 
@@ -161,9 +220,10 @@ public enum MageSpell {
 		return l;
 	}
 
-	public static ArrayList<MageSpell> ofSchool( School school ){
+	//advanced: 상급 마법 넷인지
+	public static ArrayList<MageSpell> ofSchool( School school, boolean advanced ){
 		ArrayList<MageSpell> l = new ArrayList<>();
-		if (school != null) for (MageSpell s : values()) if (s.school == school) l.add( s );
+		if (school != null) for (MageSpell s : values()) if (s.school == school && s.advanced() == advanced) l.add( s );
 		return l;
 	}
 }

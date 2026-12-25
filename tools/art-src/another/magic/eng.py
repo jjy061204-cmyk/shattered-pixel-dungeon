@@ -21,7 +21,7 @@ clamp = lambda t: min(1., max(0., t))
 R_ = np.random.RandomState(7).rand(4096); RA = lambda i, s=0: float(R_[(i * 31 + s * 977) % 4096])     # 언제나 같은 '아무 값'
 pol = lambda r, a: (r * math.cos(a), r * math.sin(a))
 class C:
-    def __init__(s, w, h=None, ss=4): s.w, s.h, s.ss = w, h or w, ss; s.v = np.zeros((s.h * ss, s.w * ss), np.float32); s.g = np.zeros((s.h // 2, s.w // 2), np.float32); s.deg = 0.; s.mir = 1.; s.o = (s.w / 2, s.h / 2); s.at()
+    def __init__(s, w, h=None, ss=4): s.w, s.h, s.ss = w, h or w, ss; s.v = np.zeros((s.h * ss, s.w * ss), np.float32); s.g = np.zeros((s.h // 2, s.w // 2), np.float32); s.deg = 0.; s.mir = 1.; s.z = 1.; s.o = (s.w / 2, s.h / 2); s.at()
     def at(s, x=0, y=0, rot=0, sx=1., sy=None): s.T = (x, y, rot, sx, sx if sy is None else sy); return s
     def P(s, pts):
         a = np.asarray(pts, float).reshape(-1, 2); x, y, r, sx, sy = s.T; c, d = math.cos(r), math.sin(r); u, v = a[:, 0] * c - a[:, 1] * d, a[:, 0] * d + a[:, 1] * c
@@ -29,7 +29,7 @@ class C:
     def rot(s, deg, mirror=False, ox=None, oy=None): s.deg = math.radians(deg); s.mir = -1. if mirror else 1.; s.o = (s.w / 2 if ox is None else ox, s.h / 2 if oy is None else oy); return s
     def _base(s, u, v):
         """붙잡는 점(o)이 (0,0)인 그림 좌표 → 뒤집고 돌려 칸 좌표로"""
-        c, d = math.cos(s.deg), math.sin(s.deg); v = v * s.mir; return np.stack([u * c - v * d + s.o[0], u * d + v * c + s.o[1]], 1)
+        c, d = math.cos(s.deg), math.sin(s.deg); u, v = u * s.z, v * s.mir * s.z; return np.stack([u * c - v * d + s.o[0], u * d + v * c + s.o[1]], 1)
     def _roi(s, p, m):
         H, W = s.v.shape; x0, y0 = np.floor(p.min(0) - m).astype(int); x1, y1 = np.ceil(p.max(0) + m).astype(int); x0, y0, x1, y1 = max(0, x0), max(0, y0), min(W, x1), min(H, y1)
         return None if x1 <= x0 or y1 <= y0 else (x0, y0, x1, y1)
@@ -58,7 +58,7 @@ class C:
         return s
     def field(s, v): np.maximum(s.v, v.astype(np.float32), out=s.v); return s
     def grid(s):
-        x, y, r, sx, sy = s.T; Y, X = np.mgrid[0:s.h * s.ss, 0:s.w * s.ss]; u, v = (X + .5) / s.ss - s.o[0], (Y + .5) / s.ss - s.o[1]; c, d = math.cos(s.deg), math.sin(s.deg); u, v = u * c + v * d, (-u * d + v * c) * s.mir
+        x, y, r, sx, sy = s.T; Y, X = np.mgrid[0:s.h * s.ss, 0:s.w * s.ss]; u, v = (X + .5) / s.ss - s.o[0], (Y + .5) / s.ss - s.o[1]; c, d = math.cos(s.deg), math.sin(s.deg); u, v = (u * c + v * d) / s.z, (-u * d + v * c) * s.mir / s.z
         u, v = (u - x) / sx, (v - y) / sy; c, d = math.cos(-r), math.sin(-r); return u * c - v * d, u * d + v * c
     def spark(s, x, y, R, b, rot=0., w=.16):                         # 네 갈래 별빛
         if R < .3: return s
@@ -144,7 +144,7 @@ def nz(x, y):
 sm = lambda a, b, x: (lambda q: q * q * (3 - 2 * q))(np.clip((x - a) / (b - a), 0, 1))
 # ── 그림마다 함께 쓰는 것
 TAU = 2 * math.pi
-def like(c): e = C(c.w, c.h, c.ss); e.deg, e.mir, e.o = c.deg, c.mir, c.o; return e
+def like(c): e = C(c.w, c.h, c.ss); e.deg, e.mir, e.z, e.o = c.deg, c.mir, c.z, c.o; return e
 SOLID = ('rock', 'hilt', 'iron', 'frost', 'dust', 'void', 'cloud', 'sand')
 def two(c, lad1, k1, draw2, lad2, k2=1.): e = like(c); draw2(e); return over(c.out(lad1, k1), e.out(lad2, k2, lad2 in SOLID))
 def crystal(c, x, y, a, L, w, b):

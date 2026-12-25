@@ -211,6 +211,50 @@ public class MageFX {
 		public boolean isVisible(){ return visible; }
 	}
 
+	// ── 한자리에 머무는 것 (모래 늪·성운은 바닥에, 뇌운은 머리 위에): 스며들듯 나타났다 사라짐
+	public static class Patch extends Group {
+		private final SheetFX im;
+		private final int cell;
+		private final float full;
+		private float shown = 0;
+		private boolean over = false;
+
+		private Patch( FxSheet fx, int cell, float up, float full ){
+			this.cell = cell;
+			this.full = full;
+			PointF p = floor( cell );
+			im = new SheetFX( fx ).at( p.x, p.y - up ).loop();
+			im.alpha( 0 );
+			add( im );
+		}
+
+		public static Patch lay( FxSheet fx, int cell, float full ){
+			Patch p = new Patch( fx, cell, 0, full );
+			GameScene.floorGizmo( p );
+			return p;
+		}
+
+		public static Patch over( FxSheet fx, int cell, float up, float full ){
+			Patch p = new Patch( fx, cell, up, full );
+			GameScene.effectGizmo( p );
+			return p;
+		}
+
+		public void end(){ over = true; }
+
+		@Override
+		public void update(){
+			super.update();
+			shown = Math.max( 0, Math.min( 1f, shown + (over ? -2.5f : 3f) * Game.elapsed ) );
+			im.alpha( shown * full );
+			im.visible = Dungeon.level != null && cell < Dungeon.level.length() && Dungeon.level.heroFOV[cell];
+			if (over && shown <= 0) killAndErase();
+		}
+
+		@Override
+		public boolean isVisible(){ return visible; }
+	}
+
 	// ── 바닥에 떠 있는 별자리: 별마다 그림 하나, 별 사이에는 옅은 점선
 	public static class Sky extends Group {
 		private final java.util.HashMap<Integer, SheetFX> stars = new java.util.HashMap<>();
