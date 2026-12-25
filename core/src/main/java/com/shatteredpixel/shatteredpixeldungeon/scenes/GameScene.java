@@ -374,7 +374,9 @@ public class GameScene extends PixelScene {
 		targetedCells = new Group();
 		add(targetedCells);
 		for (TargetedCell cell : TargetedCell.cells.valueList()){
+			boolean pure = cell.pure;
 			cell.reset(cell.pos, cell.time, cell.color);
+			if (pure) cell.pure();
 			targetedCells.add(cell);
 		}
 

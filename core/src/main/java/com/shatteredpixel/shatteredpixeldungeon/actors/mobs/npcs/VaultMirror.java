@@ -148,10 +148,10 @@ public class VaultMirror extends NPC {
 								sceneText += Messages.get(VaultMirror.class, "scene_vampire");
 								break;
 							case WARRIOR: case TAMER:
-								sceneText += Messages.get(VaultMirror.class, "scene_warrior");
+								sceneText += Messages.get(VaultMirror.class, com.shatteredpixel.shatteredpixeldungeon.AnotherMode.isKnight((Hero) c) ? "scene_knight" : "scene_warrior");
 								break;
 							case MAGE:
-								sceneText += Messages.get(VaultMirror.class, "scene_mage");
+								sceneText += Messages.get(VaultMirror.class, com.shatteredpixel.shatteredpixeldungeon.AnotherMode.isMagus((Hero) c) ? "scene_magus" : "scene_mage");
 								break;
 							case ROGUE: case COLLECTOR: case GAMBLER:
 								sceneText += Messages.get(VaultMirror.class, "scene_rogue");
