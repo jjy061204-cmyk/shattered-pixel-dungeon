@@ -9,7 +9,8 @@ LAD = dict(
  ice=['3c94e0', '54b0f0', '74c8fc', '9cdcff', 'c8f0ff', 'f8ffff'], storm=['e09010', 'f4ac14', 'ffc828', 'ffe04c', 'fff290', 'fffde4'],
  earth=['a86420', 'c47c28', 'dc9838', 'f0b450', 'ffd484', 'fff4d0'], steel=['7488ac', '8ca0c0', 'a8b8d4', 'c4d2e8', 'e2ecf8', 'ffffff'],
  wind=['2f5f5c', '47807a', '66a59a', '92c8bc', 'c8eae0', 'f8fffc'], star=['3048d8', '4464f0', '6a8cff', '9cb8ff', 'ffe08c', 'fffdea'],
- eclipse=['4a1488', '6c20b4', '943ce0', 'bc6cf8', 'e0b0ff', 'fdf4ff'], void=['06030a', '100818', '1e0e30', '341a50', '6c34a0', 'd8a0ff'], dust=['37322b', '554d41', '776d5e', '9a8f7c', 'bcb29c', 'e2dac8'], rock=['2c221c', '4a3c32', '6c5a4a', '8e7862', 'b29a7c', 'd8c8a8'],
+ eclipse=['4a1488', '6c20b4', '943ce0', 'bc6cf8', 'e0b0ff', 'fdf4ff'], void=['06030a', '100818', '1e0e30', '341a50', '6c34a0', 'd8a0ff'], dust=['37322b', '554d41', '776d5e', '9a8f7c', 'bcb29c', 'e2dac8'], cloud=['1c202a', '2e3442', '464e62', '667086', '8e98ae', 'c0c8da'], sand=['5c4424', '7e6032', 'a27e44', 'c49e58', 'debe7a', 'f4dea6'],
+ rock=['2c221c', '4a3c32', '6c5a4a', '8e7862', 'b29a7c', 'd8c8a8'],
  gold=['c88410', 'dc9c18', 'f0b828', 'ffd048', 'ffe88c', 'fffce0'], amber=['e06810', 'f08018', 'fc9c28', 'ffb848', 'ffdc88', 'fff8dc'],
  moon=['6838d8', '8050ec', '9c70fc', 'b896ff', 'd8c4ff', 'fcf8ff'], blade=['5890cc', '70a8dc', '90c0ec', 'b0d6f8', 'd8eefc', 'ffffff'],
  iron=['2a3448', '4c5c78', '7888a4', 'a4b2c8', 'd0dae8', 'ffffff'], hilt=['4a2c08', '7c500f', 'b07c1c', 'e0ac34', 'fcd868', 'fff8d0'], frost=['285c98', '4484c0', '6cb0e4', '9cd6fa', 'd0f2ff', 'ffffff'])
@@ -144,7 +145,7 @@ sm = lambda a, b, x: (lambda q: q * q * (3 - 2 * q))(np.clip((x - a) / (b - a), 
 # ── 그림마다 함께 쓰는 것
 TAU = 2 * math.pi
 def like(c): e = C(c.w, c.h, c.ss); e.deg, e.mir, e.o = c.deg, c.mir, c.o; return e
-SOLID = ('rock', 'hilt', 'iron', 'frost', 'dust', 'void')
+SOLID = ('rock', 'hilt', 'iron', 'frost', 'dust', 'void', 'cloud', 'sand')
 def two(c, lad1, k1, draw2, lad2, k2=1.): e = like(c); draw2(e); return over(c.out(lad1, k1), e.out(lad2, k2, lad2 in SOLID))
 def crystal(c, x, y, a, L, w, b):
     """면이 나뉜 얼음 결정"""

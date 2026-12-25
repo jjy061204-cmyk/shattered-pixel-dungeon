@@ -40,6 +40,7 @@ public enum FxSheet {
 	A_SLASH( "magic/a_slash", 72, 72, 11, 11, 0.032f, 1.0f, 36.0f, 36.0f, 17, false ),
 	A_ARMOR( "magic/a_armor", 44, 48, 16, 16, 0.036f, 1.0f, 22.0f, 24.0f, 1, false ),
 	A_BLINK( "magic/a_blink", 40, 56, 12, 12, 0.03f, 1.0f, 20.0f, 40.0f, 1, false ),
+	A_WAKE( "magic/a_wake", 56, 56, 13, 13, 0.034f, 0.8f, 28.0f, 28.0f, 1, false ),
 	F_BOLT( "magic/f_bolt", 34, 34, 6, 6, 0.04f, 1.0f, 17.0f, 17.0f, 17, false ),
 	F_BURST( "magic/f_burst", 64, 64, 14, 14, 0.035f, 0.8f, 32.0f, 32.0f, 1, false ),
 	F_BREATH( "magic/f_breath", 116, 116, 14, 14, 0.034f, 0.8f, 40.0f, 40.0f, 17, false ),

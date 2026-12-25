@@ -58,6 +58,10 @@ def _(c, t, i):
     c.poly([(-w * 1.6, 6), (w * 1.6, 6), (w * .8, -74), (-w * .8, -74)], .2 * f ** .4); c.poly([(-w, 4), (w, 4), (w * .4, -76), (-w * .4, -76)], .42 * f ** .4); c.line([(0, 4), (0, -78 * ease(t / .3))], 2.2 * f + .4, f ** .3)
     for j in range(3): y = 6 - 24 * j - 22 * t; c.at(0, 24 + y, 0, 1, .36); c.ring(17 - 3 * j + 14 * ease(t), 1.2, (.85 - .15 * j) * f ** .6, t * 4 + j, t * 4 + j + TAU * .72)
     c.at(0, 24); motes(c, t * .8, 12, 17, 62, f ** .3, 8)
+@fx('a_wake', 112, 112, 13, .034, 'arcane', .8)
+def _(c, t, i):                                                       # 블링크로 떠난 자리에서 터지는 마력의 물결 (3x3)
+    f = 1 - t; u, w = c.grid(); r = np.hypot(u, w); a = np.arctan2(w, u) / TAU; n = nz(a * 5 + .2, r / 90 - t * .8); R = 10 + 42 * ease(t); c.field(np.clip(1 - np.abs(r - R) / (15 * f + 1.5), 0, 1) * sm(.28, .66, n) * f ** .6); c.ring(R + 2, 1.4 * f + .3, .85 * f ** .6); c.glow(0, 0, 34, .4 * f, 1.)
+    c.spark(0, 0, 22 * f ** .8, f ** .3, .78 * t); burst(c, t, 12, 10, 54, 5, 1.2, 1, 19)
 # ── 화염
 @fx('f_bolt', 68, 68, 6, .04, 'fire', dirs=17)
 def _(c, t, i):
@@ -218,7 +222,7 @@ def _(c, t, i):
 def _(c, t, i): c.at(0, 0); c.trail([(0, 8 - 50 * u) for u in np.linspace(0, 1, 8)], 5, .6, .4, .1); sword(c, 38, 3.8, 1., 0, 4, math.pi / 2); (i == 1) and c.spark(-1, 26, 5, 1); return two(c, 'iron', 1., lambda e: hilt(e, 3.4, 1, 0, 3, math.pi / 2), 'hilt')
 @fx('t_land', 56, 40, 9, .036, 'steel', oy=26)
 def _(c, t, i): f = 1 - t; c.at(0, 6, 0, 1, .4); c.ring(6 + 19 * ease(t), 1.2 * f + .3, .85 * f ** .6); c.at(0, 6); burst(c, t, 8, 3, 25, 4, .8, 1, i // 9 + 3); (t < .35) and c.spark(0, 0, 13 * (1 - t / .35), 1)
-import frost, gale, astral, umbra; [m.install(fx) for m in (frost, gale, astral, umbra)]
+import frost, gale, astral, umbra, high; [m.install(fx) for m in (frost, gale, astral, umbra)]; high.install(fx, blast, sword, hilt)
 import swords; SW0 = len(FX); swords.install(fx); SWORD = set(list(FX)[SW0:])
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), *['..'] * 4, 'core', 'src', 'main')
 def main():

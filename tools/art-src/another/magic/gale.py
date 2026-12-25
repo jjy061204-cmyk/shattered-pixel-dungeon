@@ -1,6 +1,15 @@
 # 폭풍학파 (12-26 2판, 사용자 요청: 지금 것은 느낌이 없음): 가는 선 대신 구름결로 휘몰아치는 덩어리 바람 — 흙먼지·돌조각이 함께 날리고, 태풍은 솟아오르는 회오리 기둥
 from eng import *
 def chip(e, x, y, r, a, b=1.): e.poly([(x + r * q * math.cos(a + p), y + r * q * math.sin(a + p)) for p, q in ((0, 1.2), (1.3, .7), (2.7, 1.), (4.2, .75))], b)
+def funnel(c, t, H, rad, ax, top, f, spin=1., k=1., thin=0.):
+    """옆에서 본 회오리: 높이 h(0~1)마다 반지름 rad(h)와 흔들림 ax(h). 결이 옆으로 빠르게 돌고, 속은 비치고 가장자리가 짙음"""
+    u, w = c.grid(); h0 = -w / H; h = np.clip(h0, 0, 1.2); R = rad(h); s_ = (u - ax(h)) / R; ins = np.abs(s_) < 1; th = np.arcsin(np.clip(s_, -1, 1)) / TAU
+    n1, n2 = nz(th * 1. + h * .5 - t * 2.6 * spin, h * 2.2 - t * .5), nz(th * 1.4 + h * .9 - t * 4.2 * spin + .4, h * 6.5 - t * .8); tone = n1 * .45 + n2 * .55; edge = nz(h * 4 - t * 2.5, h * 0 + .3) * .34
+    body = np.where(ins, .15 - thin + .62 * sm(.40, .76, tone) + .24 * np.abs(s_) ** 5, 0) * sm(0, .30, 1 - np.abs(s_) + .14 - edge * (.4 + h)); cut = sm(0, .16, top - h) * (h0 > -.015) * sm(0, .28, 1.02 - h + .1 * n1)
+    c.field(np.clip(body * cut * sm(0, .3, tone + .34 - 1.25 * (1 - f)) * k, 0, 1))
+def band(c, y, H, rad, ax, b, w=2.):                                   # 앞쪽을 가로지르는 바람 띠
+    P = [(float(ax(y) + rad(y) * math.cos(q)), float(-H * y + (2 + rad(y) * .17) * math.sin(q))) for q in np.arange(.1, 3.05, .14)]
+    for n, (p, q) in enumerate(zip(P, P[1:])): z = math.sin(math.pi * (n + .5) / len(P)); c.line([p, q], w * z + .3, b * z ** .6)
 def install(fx):
     def crescent(c, R, th, cx, i, b=1., A=1.12, seed=0.):
         """뒤가 찢겨 흩날리는 초승달: 바깥 날은 또렷하고 안쪽은 바람결로 풀림"""
@@ -31,15 +40,6 @@ def install(fx):
         return two(c, 'wind', 1.45, bits, 'dust')
     fx('w_gust', 220, 220, 15, .036, 'wind', .45, ox=82, oy=82, ss=2, dirs=17)(lambda c, t, i: gust(c, t, i, 1.))
     fx('w_gusts', 144, 144, 15, .036, 'wind', .45, ox=54, oy=54, ss=2, dirs=17)(lambda c, t, i: gust(c, t, i, .6))
-    def funnel(c, t, H, rad, ax, top, f, spin=1., k=1., thin=0.):
-        """옆에서 본 회오리: 높이 h(0~1)마다 반지름 rad(h)와 흔들림 ax(h). 결이 옆으로 빠르게 돌고, 속은 비치고 가장자리가 짙음"""
-        u, w = c.grid(); h0 = -w / H; h = np.clip(h0, 0, 1.2); R = rad(h); s_ = (u - ax(h)) / R; ins = np.abs(s_) < 1; th = np.arcsin(np.clip(s_, -1, 1)) / TAU
-        n1, n2 = nz(th * 1. + h * .5 - t * 2.6 * spin, h * 2.2 - t * .5), nz(th * 1.4 + h * .9 - t * 4.2 * spin + .4, h * 6.5 - t * .8); tone = n1 * .45 + n2 * .55; edge = nz(h * 4 - t * 2.5, h * 0 + .3) * .34
-        body = np.where(ins, .15 - thin + .62 * sm(.40, .76, tone) + .24 * np.abs(s_) ** 5, 0) * sm(0, .30, 1 - np.abs(s_) + .14 - edge * (.4 + h)); cut = sm(0, .16, top - h) * (h0 > -.015) * sm(0, .28, 1.02 - h + .1 * n1)
-        c.field(np.clip(body * cut * sm(0, .3, tone + .34 - 1.25 * (1 - f)) * k, 0, 1))
-    def band(c, y, H, rad, ax, b, w=2.):                                   # 앞쪽을 가로지르는 바람 띠
-        P = [(float(ax(y) + rad(y) * math.cos(q)), float(-H * y + (2 + rad(y) * .17) * math.sin(q))) for q in np.arange(.1, 3.05, .14)]
-        for n, (p, q) in enumerate(zip(P, P[1:])): z = math.sin(math.pi * (n + .5) / len(P)); c.line([p, q], w * z + .3, b * z ** .6)
     @fx('w_walk', 96, 112, 20, .036, 'wind', .45, oy=82, k=1.35)
     def _(c, t, i):                                                       # 발밑에서 터져 나가는 먼지 고리, 몸을 감고 오르는 엷은 회오리와 깃털
         f = 1 - clamp((t - .6) / .4); u, w = c.grid(); w2 = (w - 24) / .42; r = np.hypot(u, w2); a = np.arctan2(w2, u) / TAU; n = nz(a * 3 - t * .8, r / 70 - t); R = 14 + 32 * ease(t / .7); c.field(np.clip(1 - np.abs(r - R) / (13 * (1 - t) + 1), 0, 1) * sm(.36, .74, n) * (1 - t) ** .6 * .95)

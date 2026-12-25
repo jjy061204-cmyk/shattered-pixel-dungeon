@@ -46,12 +46,12 @@ public class WndMageSpells extends Window {
 
 		IconTitle title = info
 				? new IconTitle( Icons.INFO.get(), Messages.titleCase( Messages.get( this, "info_title" ) ) )
-				: new IconTitle( new ItemSprite( tome ), Messages.titleCase( Messages.get( this, "use_title" ) ) );
+				: new IconTitle( book( tome ), Messages.titleCase( Messages.get( this, "use_title" ) ) );
 		title.setRect( 0, 0, WIDTH, 0 );
 		title.color( 0x9CD8FF );
 		add( title );
 
-		IconButton btnInfo = new IconButton( info ? new ItemSprite( tome ) : Icons.INFO.get() ){
+		IconButton btnInfo = new IconButton( info ? book( tome ) : Icons.INFO.get() ){
 			@Override
 			protected void onClick(){
 				GameScene.show( new WndMageSpells( tome, hero, !info ) );
@@ -61,8 +61,10 @@ public class WndMageSpells extends Window {
 		btnInfo.setRect( WIDTH - 16, 0, 16, 16 );
 		add( btnInfo );
 
-		RenderedTextBlock msg = PixelScene.renderTextBlock( Messages.get( this, info ? "info_desc" : DeviceCompat.isDesktop() ? "use_desc_desktop" : "use_desc_mobile" ), 6 );
+		boolean bare = ArcaneTome.equipped( hero ) == null;
+		RenderedTextBlock msg = PixelScene.renderTextBlock( bare ? Messages.get( this, "bare", Math.round( 100 * (1f - MageCast.BARE_MULT) ) ) : Messages.get( this, info ? "info_desc" : DeviceCompat.isDesktop() ? "use_desc_desktop" : "use_desc_mobile" ), 6 );
 		msg.maxWidth( WIDTH );
+		if (bare) msg.hardlight( 0xFFC070 );
 		msg.setPos( 0, title.bottom() + 4 );
 		add( msg );
 
@@ -96,6 +98,10 @@ public class WndMageSpells extends Window {
 		resize( WIDTH, (int) Math.ceil( y ) );
 
 		if (SPDSettings.interfaceSize() != 2) offset( 0, (int) (GameScene.uiCamera.height / 2 - 30 - height / 2) );
+	}
+
+	private static ItemSprite book( ArcaneTome tome ){
+		return tome == null ? new ItemSprite( com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet.ARCANE_TOME ) : new ItemSprite( tome );
 	}
 
 	private float row( ArrayList<MageSpell> spells, String name, int color, float y, Hero hero, boolean info ){
@@ -180,8 +186,7 @@ public class WndMageSpells extends Window {
 		}
 
 		private void showInfo(){
-			ArcaneTome t = ArcaneTome.held( hero );
-			String d = spell.desc( hero, t == null ? 0 : t.buffedLvl() ) + "\n\n" + Messages.get( WndMageSpells.class, "cost", spell.cost( hero ) );
+			String d = spell.desc( hero, MageCast.lvl( hero ) ) + "\n\n" + Messages.get( WndMageSpells.class, "cost", spell.cost( hero ) );
 			if (!spell.learned( hero )) d += "\n\n" + Messages.get( WndMageSpells.class, "learn_at", spell.learnLevel() );
 			GameScene.show( new WndTitledMessage( new HeroIcon( spell.icon() ), Messages.titleCase( spell.title() ), d ) );
 		}

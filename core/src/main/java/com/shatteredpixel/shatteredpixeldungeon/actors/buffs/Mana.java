@@ -83,7 +83,8 @@ public class Mana extends Buff implements ActionIndicator.Action {
 	@Override
 	public boolean attachTo( Char target ){
 		if (!super.attachTo( target )) return false;
-		if (quick != null) ActionIndicator.setAction( this );
+		bare = ArcaneTome.equipped( (Hero) target ) == null;
+		if (ready() != null) ActionIndicator.setAction( this );
 		return true;
 	}
 
@@ -107,16 +108,33 @@ public class Mana extends Buff implements ActionIndicator.Action {
 			if (current() != before) ActionIndicator.refresh();
 		}
 		mana = Math.min( mana, max );
+		checkButton();
 		spend( TICK );
 		return true;
 	}
 
 	public MageSpell quick(){ return quick; }
 
+	//버튼이 지금 쏠 마법: 마도서를 장착하지 않았으면 스스로 쓸 수 있는 마법만 (등록한 것이 그렇지 않으면 매직 미사일)
+	private MageSpell ready(){
+		if (ArcaneTome.equipped( (Hero) target ) != null) return quick;
+		return quick != null && MageCast.bare( quick ) ? quick : MageSpell.MISSILE;
+	}
+
+	//마도서를 장착하거나 벗으면 버튼을 다시 그림
+	private boolean bare = false;
+	private void checkButton(){
+		boolean now = ArcaneTome.equipped( (Hero) target ) == null;
+		if (now == bare) return;
+		bare = now;
+		if (ready() != null) ActionIndicator.setAction( this );
+		else ActionIndicator.clearAction( this );
+	}
+
 	public void setQuick( MageSpell s ){
 		if (quick == s){
 			quick = null;
-			ActionIndicator.clearAction( this );
+			if (ready() == null) ActionIndicator.clearAction( this );
 		} else {
 			quick = s;
 			ActionIndicator.setAction( this );
@@ -126,16 +144,17 @@ public class Mana extends Buff implements ActionIndicator.Action {
 
 	// ── 행동 버튼
 	@Override
-	public String actionName(){ return quick == null ? null : quick.title(); }
+	public String actionName(){ return ready() == null ? null : ready().title(); }
 
 	@Override
-	public int actionIcon(){ return quick == null ? super.icon() : quick.icon(); }
+	public int actionIcon(){ return ready() == null ? super.icon() : ready().icon(); }
 
 	@Override
 	public Visual secondaryVisual(){
 		BitmapText txt = new BitmapText( PixelScene.pixelFont );
-		int cost = quick == null ? 0 : quick.cost( (Hero) target );
-		boolean wait = quick == MageSpell.BLINK && blinkCd > 0;
+		MageSpell s = ready();
+		int cost = s == null ? 0 : s.cost( (Hero) target );
+		boolean wait = s == MageSpell.BLINK && blinkCd > 0;
 		txt.text( Integer.toString( wait ? blinkCd : cost ) );
 		txt.hardlight( wait ? 0xAAAAAA : current() >= cost ? 0x9CE0FF : 0xFF6060 );
 		txt.measure();
@@ -149,15 +168,13 @@ public class Mana extends Buff implements ActionIndicator.Action {
 	public void doAction(){
 		//어떤 마법이든 겨누는 중이면 이 버튼으로 바로 발사
 		if (MageCast.fireAimed()) return;
-		if (quick != null) MageCast.use( (Hero) target, quick );
+		if (ready() != null) MageCast.use( (Hero) target, ready() );
 	}
 
 	//길게 누르면 마법 창
 	@Override
 	public boolean doLongAction(){
-		ArcaneTome tome = ArcaneTome.held( (Hero) target );
-		if (tome == null) return false;
-		GameScene.show( new WndMageSpells( tome, (Hero) target, false ) );
+		GameScene.show( new WndMageSpells( ArcaneTome.held( (Hero) target ), (Hero) target, false ) );
 		return true;
 	}
 
