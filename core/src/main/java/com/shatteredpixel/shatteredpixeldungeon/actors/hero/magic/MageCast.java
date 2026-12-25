@@ -550,17 +550,20 @@ public class MageCast {
 		final FxSheet[] spikes = { FxSheet.I_SPIKE_A, FxSheet.I_SPIKE_B, FxSheet.I_SPIKE_C };
 		new SheetFX( FxSheet.I_NOVA ).at( MageFX.floor( hero.pos ) ).lay();
 		for (int c : cells){
-			if (c == hero.pos || !Dungeon.level.heroFOV[c]) continue;
+			int w = Dungeon.level.width(), dx = c % w - hero.pos % w, dy = c / w - hero.pos / w, ring = Math.max( Math.abs( dx ), Math.abs( dy ) );
+			//네 귀퉁이는 비우고, 적이 없는 자리는 드문드문
+			if (c == hero.pos || !Dungeon.level.heroFOV[c] || dx * dx + dy * dy > 6) continue;
+			CellEmitter.get( c ).burst( SnowParticle.FACTORY, 1 );
+			if (!foe( Actor.findChar( c ) ) && Random.Int( 10 ) < 4) continue;
 			PointF at = MageFX.floor( c );
 			at.offset( Random.Float( -2, 2 ), Random.Float( 3, 6 ) );
 			SheetFX s = new SheetFX( spikes[Random.Int( 3 )] );
 			s.flipHorizontal = Random.Int( 2 ) == 0;
-			s.at( at ).delay( 0.02f + 0.11f * (Dungeon.level.distance( hero.pos, c ) - 1) + Random.Float( 0.03f ) ).show();
-			CellEmitter.get( c ).burst( SnowParticle.FACTORY, 1 );
+			s.at( at ).pace( ring == 1 ? 1.7f : 1.15f ).delay( 0.02f + 0.2f * (ring - 1) + Random.Float( 0.05f ) ).show();
 		}
 		Sample.INSTANCE.play( Assets.Sounds.SHATTER, 0.8f, 0.7f );
-		Sample.INSTANCE.playDelayed( Assets.Sounds.SHATTER, 0.14f, 0.8f, 1.1f );
-		MageFX.after( hero.sprite, 0.2f, new Callback() {
+		Sample.INSTANCE.playDelayed( Assets.Sounds.SHATTER, 0.2f, 0.8f, 1.1f );
+		MageFX.after( hero.sprite, 0.22f, new Callback() {
 			@Override
 			public void call(){
 				for (Char ch : foesIn( cells )) if (hurt( hero, ch, MageSpell.FROST_NOVA, 1f )){
@@ -688,15 +691,15 @@ public class MageCast {
 			for (Char ch : hit){
 				if (seen && ch.sprite != null){
 					MageFX.zap( MageFX.middle( cell ), ch.sprite.center() );
-					shock( ch );
+					CellEmitter.center( ch.pos ).burst( SparkParticle.FACTORY, 3 );
 				}
 				hurt( hero, ch, MageSpell.STORM_ORB, 1f );
 			}
 			if (seen && !hit.isEmpty()) Sample.INSTANCE.play( Assets.Sounds.LIGHTNING, 0.6f, 1.4f );
 		}
 
-		@Override public int icon(){ return BuffIndicator.IMBUE; }
-		@Override public void tintIcon( Image icon ){ icon.hardlight( 1f, 0.8f, 0.2f ); }
+		@Override public int icon(){ return BuffIndicator.STORM_ORB; }
+		@Override public void tintIcon( Image icon ){ icon.hardlight( 1f, 0.86f, 0.3f ); }
 		@Override public String iconTextDisplay(){ return Integer.toString( left ); }
 		@Override public float iconFadePercent(){ return Math.max( 0, (TURNS - left) / (float) TURNS ); }
 		@Override public String desc(){
@@ -945,13 +948,12 @@ public class MageCast {
 		final Ballistica b = new Ballistica( hero.pos, cell, Ballistica.STOP_SOLID );
 		final int dist = Math.max( 1, Math.min( b.dist, MageSpell.WIND_BLADE.range ) );
 		final int end = b.path.get( Math.min( dist, b.path.size() - 1 ) );
+		MageFX.streak( FxSheet.W_TEAR, hero.sprite.center(), MageFX.middle( end ), 8, 0.05f, 8 / 290f );
 		MageFX.fly( FxSheet.W_BOLT, hero.sprite, end, 290f, 0xC8E4DC, new Callback() {
 			@Override
 			public void call(){
 				ArrayList<Integer> cells = new ArrayList<>( b.subPath( 1, Math.min( dist, b.path.size() - 1 ) ) );
 				Sample.INSTANCE.play( Assets.Sounds.HIT_SLASH, 0.9f, 1.4f );
-				MageFX.streak( FxSheet.W_TEAR, hero.sprite.center(), MageFX.middle( end ), 8, 0, 0.006f );
-				for (int c : cells) if (Random.Int( 2 ) == 0) CellEmitter.bottom( c ).burst( Speck.factory( Speck.DUST ), 1 );
 				for (Char ch : foesIn( cells )){
 					MageFX.play( FxSheet.W_HIT, ch.sprite.center() );
 					hurt( hero, ch, MageSpell.WIND_BLADE, 1f );
@@ -975,7 +977,6 @@ public class MageCast {
 						return Dungeon.level.distance( hero.pos, o.pos ) - Dungeon.level.distance( hero.pos, a.pos );
 					}
 				} );
-				for (int c : cone.cells) if (Random.Int( 3 ) == 0) CellEmitter.bottom( c ).burst( Speck.factory( Speck.DUST ), 1 );
 				for (Char ch : hit) if (hurt( hero, ch, MageSpell.GUST, 1f )) push( ch, hero.pos, 3 );
 				done( hero );
 			}
@@ -1117,7 +1118,7 @@ public class MageCast {
 			return in;
 		}
 
-		@Override public int icon(){ return cells.isEmpty() ? BuffIndicator.NONE : BuffIndicator.MARK; }
+		@Override public int icon(){ return cells.isEmpty() ? BuffIndicator.NONE : BuffIndicator.STARS; }
 		@Override public void tintIcon( Image icon ){ icon.hardlight( 1f, 0.88f, 0.5f ); }
 		@Override public String iconTextDisplay(){ return Integer.toString( cells.size() ); }
 		@Override public String desc(){
@@ -1187,7 +1188,7 @@ public class MageCast {
 		}
 		for (int c = 0; c < Dungeon.level.length(); c++) if (!on.contains( c ) && !Dungeon.level.solid[c] && Constellation.inside( stars, c )){
 			in.add( c );
-			if (Dungeon.level.heroFOV[c]) new SheetFX( FxSheet.C_GLINT ).at( MageFX.floor( c ) ).delay( 0.12f + Random.Float( 0.2f ) ).lay();
+			if (Dungeon.level.heroFOV[c] && Random.Int( 5 ) < 3) new SheetFX( FxSheet.C_GLINT ).at( MageFX.floor( c ) ).delay( 0.12f + Random.Float( 0.2f ) ).lay();
 		}
 		Sample.INSTANCE.play( Assets.Sounds.RAY, 1f, 1.4f );
 		MageFX.after( hero.sprite, 0.26f, new Callback() {
