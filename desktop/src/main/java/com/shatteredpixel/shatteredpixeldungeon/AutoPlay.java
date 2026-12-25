@@ -1778,10 +1778,10 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		//저장하고 다시 불러오기
 		if (gs == ++k){ snap( "bag" ); m.drain( 33 ); m.setQuick( sp[12] ); log( "MAGUS 저장 전 마나 " + m.current() + "/" + m.max() + " " + h.subClass + " 빠른 " + m.quick() ); Dungeon.saveAll(); InterlevelScene.mode = InterlevelScene.Mode.CONTINUE; Game.switchScene( InterlevelScene.class ); waitUntil += 4000; return; }
 		if (gs == ++k){ log( "MAGUS 저장 뒤 마나 " + m.current() + "/" + m.max() + " " + h.subClass + " 빠른 " + m.quick() + " 무기=" + h.belongings.weapon + " 어나더=" + h.another + " 특성 " + talents( h ) ); arena( h ); shot( "reload", 1 ); Messages.setup( Languages.ENGLISH ); show( new com.shatteredpixel.shatteredpixeldungeon.windows.WndMageSpells( tome( h, 3 ), h, false ) ); return; }
-		if (gs == ++k){ snap( "en_spells" ); show( new com.shatteredpixel.shatteredpixeldungeon.windows.WndSchools( new com.shatteredpixel.shatteredpixeldungeon.items.SchoolGrimoire() ) ); return; }
+		if (gs == ++k){ snap( "en_spells" ); show( new com.shatteredpixel.shatteredpixeldungeon.windows.WndSchools( new com.shatteredpixel.shatteredpixeldungeon.items.SchoolGrimoire(), h ) ); return; }
 		if (gs == ++k){ snap( "en_schools" ); Messages.setup( Languages.KOREAN ); Gdx.graphics.setWindowedMode( 2000, 900 ); waitUntil += 5000; return; }
 		if (gs == ++k){ shot( "land_hud", 1 ); show( new com.shatteredpixel.shatteredpixeldungeon.windows.WndMageSpells( tome( h, 3 ), h, false ) ); return; }
-		if (gs == ++k){ snap( "land_spells" ); show( new com.shatteredpixel.shatteredpixeldungeon.windows.WndSchools( new com.shatteredpixel.shatteredpixeldungeon.items.SchoolGrimoire() ) ); return; }
+		if (gs == ++k){ snap( "land_spells" ); show( new com.shatteredpixel.shatteredpixeldungeon.windows.WndSchools( new com.shatteredpixel.shatteredpixeldungeon.items.SchoolGrimoire(), h ) ); return; }
 		if (gs == ++k){ snap( "land_schools" ); pages( h, HeroClass.MAGE, "", 2 ); return; }
 		if (gs == ++k){ snap( "land_sub" ); pages( h, HeroClass.MAGE, "", 0 ); return; }
 		if (gs == ++k){ snap( "land_about" ); SPDSettings.interfaceSize( 1 ); ShatteredPixelDungeon.seamlessResetScene(); waitUntil += 4000; return; }
