@@ -94,6 +94,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		for (int p : new int[]{ 8, 18, 22, 3 }) list.add( new Sc( "n" + (p < 10 ? "0" : "") + p + "_knightpx", p, null, false, "knightpx" ) );
 		for (int p : new int[]{ 8, 18, 22, 3 }) list.add( new Sc( "n" + (p < 10 ? "0" : "") + p + "_maguspx", p, null, false, "knightpx" ) );
 		list.add( new Sc( "p03_joseon", 3, null, false, "joseon" ) );
+		list.add( new Sc( "p16_key", 16, null, false, "key" ) ); list.add( new Sc( "n10_key", 10, null, false, "key" ) );
 		list.add( new Sc( "p08_dev", 8, null, false, "dev" ) ); list.add( new Sc( "n08_dev", 8, null, false, "dev" ) );
 		list.add( new Sc( "p03_text", 3, null, false, "text" ) );
 		list.add( new Sc( "n03_magus", 3, null, false, "magus" ) ); list.add( new Sc( "n03_knight", 3, null, false, "knight" ) );
@@ -252,7 +253,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		Sc s = list.get( idx ); Hero h = Dungeon.hero;
 		while (h.lvl < s.p + 3) h.earnExp( h.maxExp(), AutoPlay.class );
 		h.STR = 20;
-		if (s.kind.matches( "magus|knight|dev" )){ log( "START " + s.name + " " + Dungeon.level.getClass().getSimpleName() + " 도전=" + Dungeon.challenges ); return; }
+		if (s.kind.matches( "magus|knight|dev|key" )){ log( "START " + s.name + " " + Dungeon.level.getClass().getSimpleName() + " 도전=" + Dungeon.challenges ); return; }
 		int up = s.p / 3;
 		MeleeWeapon w = s.p <= 6 ? new Sword() : s.p <= 11 ? new Longsword() : new Greatsword();
 		Armor ar = s.p <= 6 ? new MailArmor() : s.p <= 11 ? new ScaleArmor() : new PlateArmor();
@@ -1654,6 +1655,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		if (s.kind.equals( "joseon" )){ joseonStep( h ); return; }
 		if (s.kind.equals( "magus" )){ magusStep( h ); return; }
 		if (s.kind.equals( "dev" )){ devStep( h ); return; }
+		if (s.kind.equals( "key" )){ keyStep( h ); return; }
 		if (s.kind.equals( "knight" )){ knightStep( h ); return; }
 		if (s.kind.equals( "boss" ) && Dungeon.depth != s.p){ log( "UP " + s.name + " → 진행도 " + Dungeon.depth + " " + l.getClass().getSimpleName() + " 시도=" + upStage ); next(); return; }
 		if (s.kind.equals( "boss" ) && turns == 1){ room( l, h.pos, s.name ); com.watabou.noosa.Camera.main.snapTo( h.sprite.center() ); shot( "in", 1 ); }
@@ -1768,6 +1770,29 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		h.rest( false );
 	}
 	static String field( Object o, String n ) throws Exception { Field f = o.getClass().getDeclaredField( n ); f.setAccessible( true ); return f.get( o ).toString(); }
+	//10층 보스 방 열쇠(key): 바닥의 열쇠를 줍고 실제로 잠긴 문을 열어 봄. 그 전에 예전 저장(열쇠 층 번호 10)을 흉내 내 불러오면 고쳐지는지도 봄
+	int ks = 0; int kDoor = -1, kCell = -1;
+	int keys( int d ){ return com.shatteredpixel.shatteredpixeldungeon.journal.Notes.keyCount( new com.shatteredpixel.shatteredpixeldungeon.items.keys.IronKey( d ) ); }
+	String heapKeys( Level l ){ String q = ""; for (com.shatteredpixel.shatteredpixeldungeon.items.Heap hp : l.heaps.valueList()) for (Item i : hp.items) if (i instanceof com.shatteredpixel.shatteredpixeldungeon.items.keys.IronKey) q += " " + ((com.shatteredpixel.shatteredpixeldungeon.items.keys.IronKey) i).depth; return q; }
+	void keyStep( Hero h ) throws Exception {
+		waitUntil = System.currentTimeMillis() + 600; lastReal = System.currentTimeMillis(); ks++; h.HP = h.HT; Level l = Dungeon.level;
+		if (ks == 1){
+			for (com.shatteredpixel.shatteredpixeldungeon.items.Heap hp : l.heaps.valueList()) if (hp.peek() instanceof com.shatteredpixel.shatteredpixeldungeon.items.keys.IronKey) kCell = hp.pos;
+			for (int i = 0; i < l.length(); i++) if (l.map[i] == Terrain.LOCKED_DOOR) kDoor = i;
+			log( "KEY 진행도 " + Dungeon.depth + " 화면 " + InvertedDungeon.floor() + "층 뒤집힘=" + l.reversed + " 바닥 열쇠의 층:" + heapKeys( l ) + " 문 " + kDoor );
+			//예전 저장: 바닥에 있을 때
+			com.shatteredpixel.shatteredpixeldungeon.items.keys.IronKey k = (com.shatteredpixel.shatteredpixeldungeon.items.keys.IronKey) l.heaps.get( kCell ).peek(); k.depth = 10;
+			Bundle b = new Bundle(); b.put( "l", l ); Level o = (Level) b.get( "l" ); log( "KEY 예전 저장(바닥) 불러온 뒤:" + heapKeys( o ) );
+			//예전 저장: 이미 주웠을 때
+			com.shatteredpixel.shatteredpixeldungeon.items.Heap hp = l.heaps.get( kCell ); l.heaps.remove( kCell ); com.shatteredpixel.shatteredpixeldungeon.journal.Notes.add( new com.shatteredpixel.shatteredpixeldungeon.items.keys.IronKey( 10 ) );
+			b = new Bundle(); b.put( "l", l ); o = (Level) b.get( "l" ); log( "KEY 예전 저장(주움) 불러온 뒤: 10층 열쇠 " + keys( 10 ) + "개, 이 층 열쇠 " + keys( Dungeon.depth ) + "개" );
+			com.shatteredpixel.shatteredpixeldungeon.journal.Notes.remove( new com.shatteredpixel.shatteredpixeldungeon.items.keys.IronKey( Dungeon.depth ) ); k.depth = Dungeon.depth; l.heaps.put( kCell, hp );
+			h.pos = kCell; h.sprite.place( kCell ); Dungeon.observe(); GameScene.updateFog(); return; }
+		if (ks == 2){ h.handle( kCell ); h.next(); return; }
+		if (ks == 3){ log( "KEY 주운 뒤 이 층 열쇠 " + keys( Dungeon.depth ) + "개" ); h.pos = kDoor - l.width(); if (!l.passable[h.pos]) h.pos = kDoor + l.width(); h.sprite.place( h.pos ); Dungeon.observe(); GameScene.updateFog(); com.watabou.noosa.Camera.main.snapTo( h.sprite.center() ); shot( "door", 1 ); return; }
+		if (ks == 4){ h.handle( kDoor ); h.next(); waitUntil += 1500; return; }
+		log( "KEY 문을 연 뒤 칸=" + l.map[kDoor] + " 잠김=" + (l.map[kDoor] == Terrain.LOCKED_DOOR) + " 남은 열쇠 " + keys( Dungeon.depth ) + "개" ); shot( "door", 2 ); next();
+	}
 	//테스터 도구(dev): 소환 창의 모든 분류, 전직 변경 창으로 모든 영웅의 전직을 차례로 바꿔 보기, 보스 목록의 보스마다 실제로 이동
 	int ds = 0, di = 0, dj = 0, db = 0, dbad = 0; boolean dan = false, dwait = false;
 	String tier3( Hero h ){ int n = 0; for (int v : h.talents.get( 2 ).values()) n += v; return h.talents.get( 2 ).size() + "개/" + n + "점"; }
