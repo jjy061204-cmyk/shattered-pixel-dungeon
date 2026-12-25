@@ -10,6 +10,8 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.effects;
 
+import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
+
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.School;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
@@ -17,6 +19,7 @@ import com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonTilemap;
 import com.watabou.noosa.Game;
 import com.watabou.noosa.Group;
 import com.watabou.noosa.particles.Emitter;
+import com.watabou.noosa.ColorBlock;
 import com.watabou.noosa.particles.PixelParticle;
 import com.watabou.noosa.tweeners.Tweener;
 import com.watabou.utils.Callback;
@@ -155,7 +158,139 @@ public class MageFX {
 		} );
 	}
 
-	// ── 몸 둘레를 도는 것 (칼날 회전·별무리·새겨진 별)
+	//곧은 길을 토막 그림으로 이음 (빛줄기·바람 자국): step 도트마다 하나, 끝으로 갈수록 each초씩 늦게
+	public static void streak( FxSheet fx, PointF from, PointF to, float step, float delay, float each ){
+		float d = PointF.distance( from, to ), a = SheetFX.angle( from, to );
+		if (d < 1f) return;
+		int n = Math.max( 1, Math.round( d / step ) );
+		for (int i = 0; i < n; i++){
+			float p = (i + 0.5f) / n;
+			new SheetFX( fx ).at( from.x + (to.x - from.x) * p, from.y + (to.y - from.y) * p ).turn( a ).delay( delay + each * i ).show();
+		}
+	}
+
+	// ── 떠다니는 것 (전격 구체): 새 자리로 미끄러져 감
+	public static class Drift extends Group {
+		private final SheetFX im;
+		private PointF now, goal;
+		private float t = 0, shown = 0;
+		private boolean over = false;
+
+		private Drift( FxSheet fx, PointF at ){
+			now = at;
+			goal = at;
+			im = new SheetFX( fx ).at( at ).loop();
+			im.alpha( 0 );
+			add( im );
+		}
+
+		public static Drift at( FxSheet fx, int cell ){
+			Drift d = new Drift( fx, middle( cell ) );
+			GameScene.effectGizmo( d );
+			return d;
+		}
+
+		public void to( PointF p ){ goal = p; }
+		public void end(){ over = true; }
+
+		@Override
+		public void update(){
+			super.update();
+			t += Game.elapsed;
+			float k = Math.min( 1f, Game.elapsed * 6f );
+			now = new PointF( now.x + (goal.x - now.x) * k, now.y + (goal.y - now.y) * k );
+			shown = Math.max( 0, Math.min( 1f, shown + (over ? -3.5f : 5f) * Game.elapsed ) );
+			im.at( now.x, now.y + 1.2f * (float) Math.sin( t * 4 ) );
+			im.alpha( shown );
+			int c = Dungeon.level == null ? -1 : (int) (now.x / DungeonTilemap.SIZE) + (int) (now.y / DungeonTilemap.SIZE) * Dungeon.level.width();
+			im.visible = c >= 0 && c < Dungeon.level.length() && Dungeon.level.heroFOV[c];
+			if (over && shown <= 0) killAndErase();
+		}
+
+		@Override
+		public boolean isVisible(){ return visible; }
+	}
+
+	// ── 바닥에 떠 있는 별자리: 별마다 그림 하나, 별 사이에는 옅은 점선
+	public static class Sky extends Group {
+		private final java.util.HashMap<Integer, SheetFX> stars = new java.util.HashMap<>();
+		private final java.util.HashMap<SheetFX, Float> shown = new java.util.HashMap<>();
+		private final java.util.ArrayList<ColorBlock> dots = new java.util.ArrayList<>();
+		private final java.util.ArrayList<Integer> dotCells = new java.util.ArrayList<>();
+		private java.util.ArrayList<Integer> cells = new java.util.ArrayList<>();
+		private float t = 0, line = 0;
+		private boolean over = false;
+
+		public static Sky open(){
+			Sky s = new Sky();
+			GameScene.floorGizmo( s );
+			return s;
+		}
+
+		public void set( java.util.ArrayList<Integer> now, java.util.ArrayList<int[]> edges ){
+			cells = new java.util.ArrayList<>( now );
+			for (int c : cells) if (!stars.containsKey( c )){
+				SheetFX s = new SheetFX( FxSheet.C_SKY ).at( floor( c ) ).loop();
+				s.alpha( 0 );
+				stars.put( c, s );
+				shown.put( s, 0f );
+				add( s );
+			}
+			for (ColorBlock d : dots) d.killAndErase();
+			dots.clear();
+			dotCells.clear();
+			line = 0;
+			for (int[] e : edges){
+				PointF a = floor( e[0] ), b = floor( e[1] );
+				float d = PointF.distance( a, b );
+				for (float p = 9; p < d - 8; p += 4){
+					ColorBlock dot = new ColorBlock( 1, 1, 0xFF9CB8FF );
+					dot.x = Math.round( a.x + (b.x - a.x) * p / d );
+					dot.y = Math.round( a.y + 3 + (b.y - a.y) * p / d );
+					dot.am = 0;
+					dots.add( dot );
+					dotCells.add( (int) (dot.x / DungeonTilemap.SIZE) + (int) (dot.y / DungeonTilemap.SIZE) * Dungeon.level.width() );
+					addToBack( dot );
+				}
+			}
+		}
+
+		public void close(){
+			over = true;
+			cells.clear();
+		}
+
+		private static boolean seen( int c ){ return Dungeon.level != null && c >= 0 && c < Dungeon.level.length() && Dungeon.level.heroFOV[c]; }
+
+		@Override
+		public void update(){
+			super.update();
+			t += Game.elapsed;
+			line = Math.max( 0, Math.min( 1f, line + (over ? -3f : 1.6f) * Game.elapsed ) );
+			for (int i = 0; i < dots.size(); i++){
+				dots.get( i ).am = line * (0.42f + 0.22f * (float) Math.sin( t * 3 - i * 0.55f ));
+				dots.get( i ).visible = seen( dotCells.get( i ) );
+			}
+			for (Integer c : stars.keySet().toArray( new Integer[0] )){
+				SheetFX s = stars.get( c );
+				float a = Math.max( 0, Math.min( 1f, shown.get( s ) + (cells.contains( c ) ? 4f : -4f) * Game.elapsed ) );
+				shown.put( s, a );
+				s.alpha( a );
+				s.visible = seen( c );
+				if (a <= 0 && !cells.contains( c )){
+					stars.remove( c );
+					shown.remove( s );
+					s.killAndErase();
+				}
+			}
+			if (over && line <= 0 && stars.isEmpty()) killAndErase();
+		}
+
+		@Override
+		public boolean isVisible(){ return visible; }
+	}
+
+	// ── 몸 둘레를 도는 것 (칼날 회전)
 	public static class Orbit extends Group {
 		private final CharSprite on;
 		private final SheetFX[] all;

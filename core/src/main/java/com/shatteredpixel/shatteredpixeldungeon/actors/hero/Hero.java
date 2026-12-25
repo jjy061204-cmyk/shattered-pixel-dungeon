@@ -373,7 +373,7 @@ public class Hero extends Char {
 
 		heroClass = bundle.getEnum( CLASS, HeroClass.class );
 		another = bundle.getBoolean( ANOTHER );
-		subClass = bundle.getEnum( SUBCLASS, HeroSubClass.class );
+		subClass = HeroSubClass.load( bundle, SUBCLASS );
 		armorAbility = (ArmorAbility)bundle.get( ABILITY );
 		Talent.restoreTalentsFromBundle( bundle, this );
 		
@@ -404,7 +404,7 @@ public class Hero extends Char {
 		info.ht = bundle.getInt( Char.TAG_HT );
 		info.shld = bundle.getInt( Char.TAG_SHLD );
 		info.heroClass = bundle.getEnum( CLASS, HeroClass.class );
-		info.subClass = bundle.getEnum( SUBCLASS, HeroSubClass.class );
+		info.subClass = HeroSubClass.load( bundle, SUBCLASS );
 		info.another = bundle.getBoolean( ANOTHER );
 		Belongings.preview( info, bundle );
 	}

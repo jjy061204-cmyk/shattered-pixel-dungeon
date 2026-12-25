@@ -1769,7 +1769,7 @@ public enum Talent {
 				Collections.addAll(tierTalents, CLINGING_BLEND, LAYERED_COAT, OPEN_WOUNDS);
 				break;
 			//모드: 마도사의 학파는 특성을 함께 씀 / 기사단장의 검술 셋
-			case FIRE_SCHOOL: case ICE_SCHOOL: case STORM_SCHOOL: case EARTH_SCHOOL: case STEEL_SCHOOL: case WIND_SCHOOL: case STAR_SCHOOL: case TIME_SCHOOL:
+			case FIRE_SCHOOL: case ICE_SCHOOL: case STORM_SCHOOL: case EARTH_SCHOOL: case STEEL_SCHOOL: case WIND_SCHOOL: case STAR_SCHOOL: case ECLIPSE_SCHOOL:
 				Collections.addAll(tierTalents, SCHOOL_MASTERY, DEFT_CASTING, SCHOOL_ESSENCE);
 				break;
 			case SOUTH_SWIFT:
