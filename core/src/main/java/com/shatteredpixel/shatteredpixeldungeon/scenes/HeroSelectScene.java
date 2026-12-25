@@ -486,6 +486,8 @@ public class HeroSelectScene extends PixelScene {
 			background.texture(TextureCache.createSolid(0xFF2d2f31));
 			background.frame(0, 0, 800, 450);
 		}
+		//모드: 도트판 그림은 800x450보다 크게 저장돼 있어 그림마다 화면 높이에 맞춤
+		background.scale.set(Camera.main.height/background.height);
 		background.visible = true;
 		background.hardlight(1.5f,1.5f,1.5f);
 		//전용 그림이 없는 어나더는 보랏빛으로

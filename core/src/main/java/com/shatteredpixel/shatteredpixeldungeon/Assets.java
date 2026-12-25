@@ -314,7 +314,7 @@ public class Assets {
 		public static final String MAGE     = "splashes/mage.jpg";
 		//모드: 기사단장 = 도트판 (tools/art-src/another/knight_splash.py) · 마도사 = 사용자가 뽑은 그림을 원작 느낌으로 손봄 (tools/art-src/another/splash_paint/paint.py)
 		public static final String WARRIOR_KNIGHT = "splashes/knight_commander.png";
-		public static final String MAGE_MAGUS     = "splashes/magus.jpg";
+		public static final String MAGE_MAGUS     = "splashes/magus.png";
 		public static final String ROGUE    = "splashes/rogue.jpg";
 		public static final String HUNTRESS = "splashes/huntress.jpg";
 		public static final String DUELIST  = "splashes/duelist.jpg";
