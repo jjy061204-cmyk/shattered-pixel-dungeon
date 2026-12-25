@@ -45,7 +45,7 @@ public class AbyssFlood extends Group {
 				float d = Math.max( Math.abs( x - cx ), Math.abs( y - cy ) ) / far;
 				low.add( new Dot( x, y, d * SPREAD + Random.Float( 0.05f ), 0.72f + 0.34f * (1f - d) + Random.Float( 0.16f ), DOT + 0.6f, 0 ) );
 				//겉에서 부글거리며 솟는 것
-				if (Random.Int( 3 ) == 0) low.add( new Dot( x + Random.Float( -1.5f, 1.5f ), y + Random.Float( -1.5f, 1.5f ), d * SPREAD + 0.1f + Random.Float( 0.5f ), 0.3f + Random.Float( 0.2f ), Random.Float( 2f, 4f ), 1 ) );
+				if (Random.Int( 2 ) == 0) low.add( new Dot( x + Random.Float( -1.5f, 1.5f ), y + Random.Float( -1.5f, 1.5f ), d * SPREAD + 0.1f + Random.Float( 0.6f ), 0.3f + Random.Float( 0.25f ), Random.Float( 1.5f, 4.5f ), 1 ) );
 			}
 			//칸 위로 넘쳐 오르는 원작의 타락 입자
 			for (int n = 0; n < 5; n++) high.add( new Dot( left + Random.Float( 1, DungeonTilemap.SIZE - 1 ), top + Random.Float( 5, DungeonTilemap.SIZE ), (i == 0 ? 0 : 0.14f) + Random.Float( 0.45f ), 0.55f + Random.Float( 0.3f ), Random.Float( 3f, 5.5f ), 2 ) );
@@ -69,6 +69,8 @@ public class AbyssFlood extends Group {
 	private static class Dot extends PixelParticle {
 		private final float delay, life, big;
 		private final int kind;
+		//바탕이 한 빛깔로 평평해지지 않게 도트마다 다른 농담과 일렁임
+		private final float shade = Random.Float( -0.34f, 0.34f ), wave = Random.Float( 6.28f );
 		private float t = 0;
 
 		Dot( float x, float y, float delay, float life, float big, int kind ){
@@ -99,7 +101,7 @@ public class AbyssFlood extends Group {
 			if (kind == 0){
 				//밀려올 때 보랏빛으로 밝았다가 짙은 어둠으로 가라앉고, 끝에 오그라듦
 				size( big * Math.min( 1f, p * 9f ) * (p > 0.72f ? (1f - p) / 0.28f : 1f) );
-				color( p < 0.16f ? ColorMath.interpolate( 0xC878F0, 0x5A1678, p / 0.16f ) : ColorMath.interpolate( 0x5A1678, 0x12001C, Math.min( 1f, (p - 0.16f) / 0.5f ) ) );
+				color( p < 0.16f ? ColorMath.interpolate( 0xC878F0, 0x5A1678, Math.min( 1f, p / 0.16f ) ) : ColorMath.interpolate( 0x6E1E92, 0x12001C, Math.max( 0f, Math.min( 1f, (p - 0.16f) / 0.62f + 0.22f + shade + 0.16f * (float) Math.sin( t * 11f + wave ) ) ) ) );
 				am = 0.92f;
 			} else if (kind == 1){
 				size( big * (float) Math.sin( Math.PI * p ) );
