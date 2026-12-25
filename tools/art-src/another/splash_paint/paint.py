@@ -3,7 +3,8 @@
 #  원작 여섯 장과 견준 차이(받은 그림은 회색빛이 돌고 배경이 인물만큼 자잘함)를 메움:
 #   배경 = 자잘한 무늬를 큰 붓질로 뭉치고, 한 가지 빛깔로 묶고, 인물 뒤를 밝히고 가장자리를 어둡게
 #   인물 = 명암과 옷 빛깔을 또렷하게, 뒤에서 드는 빛의 테두리
-# 실행: python3 paint.py [write]  → splashes/knight_commander.jpg · magus.jpg (write 없으면 확인용만)
+# 실행: python3 paint.py [write]  → splashes/magus.jpg (write 없으면 확인용만)
+# 기사단장은 사용자가 도트판(../knight_splash.py)으로 되돌려 달라고 해서 확인용 그림만 만들고 게임에는 쓰지 않음
 import os, sys, cv2, numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); SP = os.path.join(HERE, '..', '..', '..', '..', 'core', 'src', 'main', 'assets', 'splashes'); CHK = '/home/claude/work/sp'
 W, H = 1600, 900; K = W / 1344.
@@ -121,4 +122,4 @@ if __name__ == '__main__':
     out = [small(knight()), small(magus())]
     for n, i in zip(('knight_commander', 'magus'), out):
         cv2.imwrite(os.path.join(CHK, n + '.png'), i)
-        if 'write' in sys.argv: cv2.imwrite(os.path.join(SP, n + '.jpg'), i, [cv2.IMWRITE_JPEG_QUALITY, 95]); print('write', n)
+        if 'write' in sys.argv and n == 'magus': cv2.imwrite(os.path.join(SP, n + '.jpg'), i, [cv2.IMWRITE_JPEG_QUALITY, 95]); print('write', n)

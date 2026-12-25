@@ -85,9 +85,14 @@ public class AnotherMode {
 		return s;
 	}
 
+	//전직해도 이름이 그대로인 어나더 (12-25, 사용자 요청): 기사단장·마도사 — 유파와 학파는 이름이 아니라 익힌 기술로만 봄
+	public static boolean keepsTitle( HeroClass cls, boolean another ){
+		return another && (cls == HeroClass.WARRIOR || cls == HeroClass.MAGE);
+	}
+
 	//기록·저장 칸에 쓰는 이름: 전직 전이면 어나더 이름
 	public static String className( HeroClass cls, com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroSubClass sub, boolean another ){
-		if (sub != null && sub != com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroSubClass.NONE){
+		if (sub != null && sub != com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroSubClass.NONE && !keepsTitle( cls, another )){
 			Boolean was = lookOverride;
 			lookOverride = another;
 			String t = sub.title();
