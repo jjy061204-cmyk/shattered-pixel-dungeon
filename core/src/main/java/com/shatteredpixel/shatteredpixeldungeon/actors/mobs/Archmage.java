@@ -220,7 +220,7 @@ public class Archmage extends Tengu {
 		}
 		backlash = 0;
 		if (to < 0) return;
-		if (Dungeon.level.heroFOV[from]) MageFX.burst( sprite.center(), 0x6CC8FF, false );
+		if (Dungeon.level.heroFOV[from]) MageFX.play( com.shatteredpixel.shatteredpixeldungeon.effects.FxSheet.A_BLINK, sprite.center() );
 		sprite.move( from, to );
 		move( to );
 		if (Dungeon.level.heroFOV[to]) CellEmitter.get( to ).burst( Speck.factory( Speck.LIGHT ), 6 );

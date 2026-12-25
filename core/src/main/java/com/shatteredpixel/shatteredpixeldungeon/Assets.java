@@ -24,7 +24,6 @@ package com.shatteredpixel.shatteredpixeldungeon;
 public class Assets {
 
 	public static class Effects {
-		public static final String MAGE_FX       = "effects/mage_fx.png";   //모드: 마도사 마법 (tools/art-src/another/mage_fx.py)
 		public static final String DRAGON_FX = "effects/dragon_fx.png";
 		//영혼의 마법궁
 		public static final String ARCANE_HIT = "effects/arcane_hit.png";
@@ -312,8 +311,8 @@ public class Assets {
 	public static class Splashes {
 		public static final String WARRIOR  = "splashes/warrior.jpg";
 		public static final String MAGE     = "splashes/mage.jpg";
-		//모드: 기사단장·마도사 — 사용자가 뽑은 그림을 원작 느낌으로 손봄 (tools/art-src/another/splash_paint/paint.py)
-		public static final String WARRIOR_KNIGHT = "splashes/knight_commander.jpg";
+		//모드: 기사단장 = 도트판 (tools/art-src/another/knight_splash.py) · 마도사 = 사용자가 뽑은 그림을 원작 느낌으로 손봄 (tools/art-src/another/splash_paint/paint.py)
+		public static final String WARRIOR_KNIGHT = "splashes/knight_commander.png";
 		public static final String MAGE_MAGUS     = "splashes/magus.jpg";
 		public static final String ROGUE    = "splashes/rogue.jpg";
 		public static final String HUNTRESS = "splashes/huntress.jpg";

@@ -31,7 +31,7 @@ public enum MageSpell {
 	FIRE_WALL   ( School.FIRE, 2, 14, Aim.AREA, 6,  new float[]{ 1, 0.5f, 4, 1f } ),
 	METEOR      ( School.FIRE, 3, 30, Aim.AREA, 8,  new float[]{ 8, 3f, 20, 5f } ),
 
-	//냉기학파
+	//빙결학파
 	ICE_LANCE   ( School.ICE, 0, 9,  Aim.BOLT, 99, new float[]{ 4, 1.4f, 12, 2.7f } ),
 	FROST_NOVA  ( School.ICE, 1, 12, Aim.SELF, 2,  new float[]{ 2, 1f, 7, 2f } ),
 	FREEZE      ( School.ICE, 2, 16, Aim.ENEMY, 6, new float[]{ 1, 0.5f, 5, 1f } ),
@@ -55,11 +55,23 @@ public enum MageSpell {
 	BLADE_RING  ( School.STEEL, 2, 16, Aim.SELF, 1,  new float[]{ 3, 0.9f, 8, 1.8f } ),
 	SWORD_RAIN  ( School.STEEL, 3, 30, Aim.AREA, 8,  new float[]{ 8, 2.7f, 21, 5f } ),
 
-	//바람학파
+	//폭풍학파
 	WIND_BLADE  ( School.WIND, 0, 8,  Aim.BOLT, 7,  new float[]{ 2, 1.1f, 9, 2.3f } ),
 	GUST        ( School.WIND, 1, 9,  Aim.CONE, 3,  new float[]{ 1, 0.5f, 4, 1.2f } ),
 	WIND_WALK   ( School.WIND, 2, 12, Aim.SELF, 0,  null ),
-	TYPHOON     ( School.WIND, 3, 30, Aim.AREA, 8,  new float[]{ 5, 2.1f, 14, 4f } );
+	TYPHOON     ( School.WIND, 3, 30, Aim.AREA, 8,  new float[]{ 5, 2.1f, 14, 4f } ),
+
+	//성좌의 탑: 맞은 적에게 별을 새기고, 셋이 모이면 터짐 (MageCast.StarMark)
+	STARFALL    ( School.STAR, 0, 9,  Aim.ENEMY, 8, new float[]{ 3, 1.2f, 10, 2.4f } ),
+	STAR_RIVER  ( School.STAR, 1, 12, Aim.BOLT, 8,  new float[]{ 2, 1f, 8, 2.1f } ),
+	STAR_GUIDE  ( School.STAR, 2, 16, Aim.SELF, 5,  new float[]{ 1, 0.4f, 4, 1f } ),
+	SUPERNOVA   ( School.STAR, 3, 30, Aim.AREA, 8,  new float[]{ 6, 2.4f, 17, 4.4f } ),
+
+	//모래시계 결사: 시간 마법은 턴을 쓰지 않을 때가 있음 (MageCast.instant)
+	CLOCK_HAND  ( School.TIME, 0, 9,  Aim.BOLT, 99, new float[]{ 3, 1.2f, 11, 2.5f } ),
+	TIME_RIFT   ( School.TIME, 1, 12, Aim.AREA, 6,  new float[]{ 1, 0.5f, 3, 1f } ),
+	REWIND      ( School.TIME, 2, 15, Aim.SELF, 0,  null ),
+	TIME_STOP   ( School.TIME, 3, 32, Aim.SELF, 0,  null );
 
 	//조준: 날아가는 것 · 보이는 적 하나 · 빈 자리 · 부채꼴 · 자리(그 둘레) · 자신
 	public enum Aim { BOLT, ENEMY, EMPTY, CONE, AREA, SELF }
@@ -67,7 +79,8 @@ public enum MageSpell {
 	//학파 마법을 배우는 레벨 (0·1번은 전직하자마자)
 	public static final int[] LEARN = { 0, 0, 15, 20 };
 
-	public static final int ICON_BASE = 192;
+	//192~219는 앞의 스물여덟, 245~252는 별과 시간
+	public static final int ICON_BASE = 192, ICON_MORE = 245;
 
 	public final School school;
 	public final int order, baseCost, range;
@@ -83,7 +96,7 @@ public enum MageSpell {
 		this.dmg = dmg;
 	}
 
-	public int icon(){ return ICON_BASE + ordinal(); }
+	public int icon(){ return ordinal() < 28 ? ICON_BASE + ordinal() : ICON_MORE + ordinal() - 28; }
 
 	public int color(){ return school == null ? 0x6CC8FF : school.color; }
 
@@ -120,6 +133,8 @@ public enum MageSpell {
 		if (this == STONE_ARMOR)      return Messages.get( MageSpell.class, k, MageCast.stoneArmor( lvl ) );
 		if (this == STEEL_SKIN)       return Messages.get( MageSpell.class, k, Math.round( 100 * MageCast.SteelSkin.REDUCTION ), (int) MageCast.SteelSkin.DURATION );
 		if (this == WIND_WALK)        return Messages.get( MageSpell.class, k, (int) MageCast.WIND_WALK_TURNS );
+		if (this == REWIND)           return Messages.get( MageSpell.class, k );
+		if (this == TIME_STOP)        return Messages.get( MageSpell.class, k, MageCast.TIME_STOP_TURNS );
 		return Messages.get( MageSpell.class, k, min( lvl ), max( lvl ) );
 	}
 

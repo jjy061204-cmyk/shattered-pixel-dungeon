@@ -14,6 +14,7 @@ import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Mana;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
+import com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageCast;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageSpell;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.School;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.MeleeWeapon;
@@ -75,6 +76,12 @@ public class ArcaneTome extends MeleeWeapon {
 			if (Mana.of( hero ) == null) GLog.i( Messages.get( this, "not_magus" ) );
 			else GameScene.show( new WndMageSpells( this, hero, false ) );
 		}
+	}
+
+	//겨누는 중에 마도서 칸을 누르면 그 적에게 바로 발사 (QuickSlotButton이 조준 칸을 물어봄)
+	@Override
+	public int targetingPos( Hero user, int dst ){
+		return MageCast.aimPos( user, dst );
 	}
 
 	@Override

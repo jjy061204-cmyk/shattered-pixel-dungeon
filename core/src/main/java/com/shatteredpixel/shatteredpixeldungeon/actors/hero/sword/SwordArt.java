@@ -24,8 +24,9 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.KnightTalents;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.vampire.Lifeline;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
-import com.shatteredpixel.shatteredpixeldungeon.effects.ArmsFX;
 import com.shatteredpixel.shatteredpixeldungeon.effects.FloatingText;
+import com.shatteredpixel.shatteredpixeldungeon.effects.SheetFX;
+import com.shatteredpixel.shatteredpixeldungeon.effects.SwordStyleFX;
 import com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfBlastWave;
 import com.shatteredpixel.shatteredpixeldungeon.mechanics.Ballistica;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
@@ -38,6 +39,7 @@ import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
 import com.watabou.noosa.audio.Sample;
 import com.watabou.utils.Callback;
 import com.watabou.utils.PathFinder;
+import com.watabou.utils.PointF;
 import com.watabou.utils.Random;
 
 import java.util.ArrayList;
@@ -210,6 +212,7 @@ public enum SwordArt {
 				Buff.affect( hero, Barrier.class ).incShield( n );
 				hero.sprite.showStatusWithIcon( CharSprite.POSITIVE, Integer.toString( n ), FloatingText.SHIELDING );
 				s.fillFocus();
+				SwordStyleFX.oath( hero.sprite );
 				hero.sprite.operate( hero.pos );
 				Sample.INSTANCE.play( Assets.Sounds.HIT_PARRY, 1f, 0.8f );
 				hero.spendAndNext( 1f );
@@ -219,7 +222,7 @@ public enum SwordArt {
 			case BULWARK:
 				Buff.affect( hero, Swordsmanship.Bulwark.class, KnightTalents.bulwarkTurns( hero ) );
 				hero.sprite.operate( hero.pos );
-				ArmsFX.ring( ArmsFX.SPIN, hero.sprite );
+				SwordStyleFX.wall( hero.sprite );
 				Sample.INSTANCE.play( Assets.Sounds.HIT_PARRY, 1f, 0.6f );
 				hero.spendAndNext( 1f );
 				break;
@@ -233,23 +236,40 @@ public enum SwordArt {
 		final float delay = hero.attackDelay();
 		hero.busy();
 		AttackIndicator.target( foe );
-		one( hero, s, foe, mult, sure, times, then, delay );
+		one( hero, s, foe, mult, sure, times, times, then, delay );
 	}
 
-	private void one( final Hero hero, final Swordsmanship s, final Char foe, final float mult, final boolean sure, final int left, final Hit then, final float delay ){
+	private void one( final Hero hero, final Swordsmanship s, final Char foe, final float mult, final boolean sure, final int times, final int left, final Hit then, final float delay ){
 		hero.sprite.attack( foe.pos, new Callback() {
 			@Override
 			public void call(){
-				ArmsFX.slash( style == SwordStyle.EAST ? ArmsFX.GHOST : style == SwordStyle.SOUTH || style == SwordStyle.ROYAL ? ArmsFX.AMBER : ArmsFX.STEEL, hero.sprite, foe.sprite );
+				show( hero, foe, times - left );
 				s.art = true;
 				boolean hit = hero.attack( foe, mult, 0, sure ? Char.INFINITE_ACCURACY : 1.5f );
 				if (hit) KnightTalents.onArtHit( hero, foe );
 				if (hit && then != null) then.on( foe );
 				s.art = false;
-				if (left > 1 && foe.isAlive() && hero.isAlive()) one( hero, s, foe, mult, sure, left - 1, then, delay );
+				if (left > 1 && foe.isAlive() && hero.isAlive()) one( hero, s, foe, mult, sure, times, left - 1, then, delay );
 				else hero.spendAndNext( delay );
 			}
 		} );
+	}
+
+	//기술마다 휘두르는 모습 (effects/SwordStyleFX)
+	private void show( Hero hero, Char foe, int n ){
+		CharSprite e = foe.sprite;
+		switch (this){
+			case FRONT_CUT:   SwordStyleFX.north( hero, e, 0, 1.3f, true ); break;
+			case SHOULDER:    SwordStyleFX.bash( hero, e ); break;
+			case DRILL_COMBO: SwordStyleFX.north( hero, e, n % 3, 1.1f, true ); break;
+			case STEP_IN:     SwordStyleFX.lunge( hero, e ); break;
+			case TRIPLE_CUT:  if (n % 3 == 2) SwordStyleFX.lunge( hero, e ); else SwordStyleFX.flick( hero, e, n, false ); break;
+			case WILD_DANCE:  SwordStyleFX.flick( hero, e, n, true ); break;
+			case CRESCENT:    SwordStyleFX.east( hero, e, 0, 1.35f, true ); break;
+			case VOID_CUT:    SwordStyleFX.voidCut( hero, e ); break;
+			case RETRIBUTION: SwordStyleFX.royal( hero, e, 0, 1.3f, true, true ); break;
+			default: break;
+		}
 	}
 
 	//어깨치기: 2타일 밀쳐 내고 멍하게 만듦
@@ -294,7 +314,7 @@ public enum SwordArt {
 		hero.sprite.attack( e.pos, new Callback() {
 			@Override
 			public void call(){
-				ArmsFX.slash( ArmsFX.AMBER, hero.sprite, e.sprite );
+				show( hero, e, 7 - left );
 				s.art = true;
 				if (hero.attack( e, 0.4f, 0, 2f )) KnightTalents.onArtHit( hero, e );
 				s.art = false;
@@ -312,6 +332,7 @@ public enum SwordArt {
 			if (foe( e )) cut.add( e );
 		}
 		hero.busy();
+		final PointF from = hero.sprite.center();
 		Sample.INSTANCE.play( Assets.Sounds.MISS, 1f, 1.4f );
 		hero.sprite.jump( hero.pos, cell, 0, 0.14f, new Callback() {
 			@Override
@@ -319,9 +340,11 @@ public enum SwordArt {
 				hero.move( cell, false );
 				Dungeon.level.occupyCell( hero );
 				int charge = s.peekIai();
+				SwordStyleFX.dash( hero, from, hero.sprite.center() );
+				int n = 0;
 				s.art = true;
 				for (Char e : cut){
-					ArmsFX.slash( ArmsFX.GHOST, hero.sprite, e.sprite );
+					SwordStyleFX.opened( e.sprite, SheetFX.angle( from, hero.sprite.center() ) + (n % 2 == 0 ? 38 : -38), 0.1f + 0.05f * n++ );
 					s.setIai( charge );        //지나온 적 모두에게 거합이 실림
 					if (hero.attack( e, 1.2f, 0, Char.INFINITE_ACCURACY )) KnightTalents.onArtHit( hero, e );
 				}
