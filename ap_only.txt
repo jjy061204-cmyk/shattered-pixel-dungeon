@@ -1,1 +1,1 @@
-n03_knight
+n(03|10)_knight

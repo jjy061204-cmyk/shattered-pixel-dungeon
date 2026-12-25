@@ -138,8 +138,9 @@ public enum SwordArt {
 		}
 		GameScene.selectCell( new CellSelector.Listener() {
 			@Override
-			public void onSelect( Integer cell ){
-				if (cell == null || cell == hero.pos || s.momentum() < cost) return;
+			public void onSelect( Integer picked ){
+				if (picked == null || picked == hero.pos || s.momentum() < cost) return;
+				final int cell = picked;
 				if (aim == Aim.DASH){
 					boolean ok = Dungeon.level.heroFOV[cell] && Dungeon.level.passable[cell] && !Dungeon.level.avoid[cell] && Actor.findChar( cell ) == null
 							&& Dungeon.level.distance( hero.pos, cell ) <= range( hero ) && !hero.rooted
@@ -242,9 +243,9 @@ public enum SwordArt {
 				ArmsFX.slash( style == SwordStyle.EAST ? ArmsFX.GHOST : style == SwordStyle.SOUTH || style == SwordStyle.ROYAL ? ArmsFX.AMBER : ArmsFX.STEEL, hero.sprite, foe.sprite );
 				s.art = true;
 				boolean hit = hero.attack( foe, mult, 0, sure ? Char.INFINITE_ACCURACY : 1.5f );
-				s.art = false;
 				if (hit) KnightTalents.onArtHit( hero, foe );
 				if (hit && then != null) then.on( foe );
+				s.art = false;
 				if (left > 1 && foe.isAlive() && hero.isAlive()) one( hero, s, foe, mult, sure, left - 1, then, delay );
 				else hero.spendAndNext( delay );
 			}
