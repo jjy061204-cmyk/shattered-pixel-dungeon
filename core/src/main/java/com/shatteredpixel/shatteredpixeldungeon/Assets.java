@@ -312,8 +312,8 @@ public class Assets {
 	public static class Splashes {
 		public static final String WARRIOR  = "splashes/warrior.jpg";
 		public static final String MAGE     = "splashes/mage.jpg";
-		//모드: 기사단장·마도사 — GPT 그림을 받기 전의 임시 그림 (tools/art-src/another/temp_splash.py)
-		public static final String WARRIOR_KNIGHT = "splashes/knight_commander.jpg";
+		//모드: 기사단장 (tools/art-src/another/knight_splash.py) · 마도사는 GPT 그림을 받기 전의 임시 그림 (temp_splash.py)
+		public static final String WARRIOR_KNIGHT = "splashes/knight_commander.png";
 		public static final String MAGE_MAGUS     = "splashes/magus.jpg";
 		public static final String ROGUE    = "splashes/rogue.jpg";
 		public static final String HUNTRESS = "splashes/huntress.jpg";
@@ -379,7 +379,7 @@ public class Assets {
 
 		public static final String WARRIOR  = "sprites/warrior.png";
 		public static final String MAGE     = "sprites/mage.png";
-		//모드: 어나더 기사단장·마도사·갇힌 대마법사 — GPT 그림을 받기 전의 임시 그림 (tools/art-src/another/temp_heroes.py)
+		//모드: 기사단장 = 원작 전사 도트를 고쳐 찍음 (tools/art-src/another/knight_px.py) · 마도사·갇힌 대마법사는 임시 그림 (temp_heroes.py)
 		public static final String WARRIOR_KNIGHT = "sprites/knight_commander.png";
 		public static final String MAGE_MAGUS     = "sprites/magus.png";
 		public static final String ARCHMAGE       = "sprites/archmage.png";

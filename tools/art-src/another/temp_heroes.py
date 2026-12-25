@@ -1,5 +1,5 @@
-# 임시 그림 (12-25): 사용자가 GPT로 뽑은 기사단장·마도사·갇힌 대마법사 그림이 오기 전까지 씀 — 원작 전사·마법사 도트의 빛깔만 바꾸고 작은 것만 덧그림
-#  sprites/knight_commander.png · magus.png (원작 시트와 같은 256x192) · archmage.png (16x17 칸 20장 x 2줄: 갇힘 / 풀려남)
+# 임시 그림 (12-25): 사용자가 GPT로 뽑은 마도사·갇힌 대마법사 그림이 오기 전까지 씀 — 원작 마법사 도트의 빛깔만 바꾸고 작은 것만 덧그림
+#  sprites/magus.png (원작 시트와 같은 256x192) · archmage.png (16x17 칸 20장 x 2줄: 갇힘 / 풀려남)
 import os, sys, colorsys
 from PIL import Image
 D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'core', 'src', 'main', 'assets', 'sprites')
@@ -89,10 +89,10 @@ def archmage():
     return o
 
 def main():
-    k = recolor('warrior.png', TEAL, IRON, hair=True); m = recolor('mage.png', NAVY, IVORY, shave=True); a = archmage()
-    k.save(os.path.join(D, 'knight_commander.png')); m.save(os.path.join(D, 'magus.png')); a.save(os.path.join(D, 'archmage.png'))
+    m = recolor('mage.png', NAVY, IVORY, shave=True); a = archmage()
+    m.save(os.path.join(D, 'magus.png')); a.save(os.path.join(D, 'archmage.png'))
     if len(sys.argv) > 1:
         pv = Image.new('RGBA', (320 * 5, 6 * 95), (80, 80, 90, 255))
-        for i, (im, r) in enumerate(((k, 0), (k, 5), (m, 0), (m, 5))): pv.alpha_composite(im.crop((0, r * 15, 252, r * 15 + 15)).resize((1260, 75), 0), (0, i * 85))
+        for i, (im, r) in enumerate(((m, 0), (m, 5))): pv.alpha_composite(im.crop((0, r * 15, 252, r * 15 + 15)).resize((1260, 75), 0), (0, i * 85))
         pv.alpha_composite(a.resize((1600, 170), 0), (0, 350)); pv.save(sys.argv[1])
 main()

@@ -1,4 +1,4 @@
-# 임시 시작 화면 (12-25): 기사단장·마도사의 GPT 그림이 오기 전까지 — 원작 전사·마법사 그림의 빛깔만 바꿈 → splashes/knight_commander.jpg · magus.jpg
+# 임시 시작 화면 (12-25): 마도사의 GPT 그림이 오기 전까지 — 원작 마법사 그림의 빛깔만 바꿈 → splashes/magus.jpg (기사단장은 knight_splash.py)
 import os
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
@@ -26,23 +26,4 @@ def magus():
     o = a * (1 - w[..., None]) + sw * w[..., None]
     Image.fromarray(np.clip(o, 0, 255).astype(np.uint8)).save(os.path.join(D, 'magus.jpg'), quality=90)
 
-def knight():
-    a = np.asarray(Image.open(os.path.join(D, 'warrior.jpg')).convert('RGB')).astype(float)
-    r, g, b = a[..., 0], a[..., 1], a[..., 2]; s, v = sat(a); lum = a @ np.array([.3, .59, .11])
-    body = mask([[(316, 160), (326, 70), (372, 60), (374, 14), (424, 14), (426, 66), (478, 84), (496, 180), (484, 420), (338, 446), (316, 330)]], 2)
-    face = mask([[(376, 34), (424, 34), (424, 92), (376, 92)], [(362, 120), (426, 120), (426, 176), (362, 176)], [(468, 118), (486, 118), (486, 164), (468, 164)]], 3)
-    o = a.copy()
-    def put(col, w): 
-        nonlocal o; o = o * (1 - w[..., None]) + col * w[..., None]
-    # 풀빛 털·치마 → 청록
-    flask = mask([[(314, 190), (396, 190), (396, 258), (314, 258)]], 3)
-    green = body * (1 - face) * (1 - flask) * step(g - b, 4, 16) * step(g - r, -14, -2)
-    put(np.stack([lum * .46, lum * .92 + 2, lum * .92 + 6], -1), green * .8)
-    # 붉은 띠와 가슴의 인장 → 금빛 (수염은 뺌)
-    red = body * (1 - face) * step(r - g, 40, 80) * step(r - b, 40, 80) * np.where(np.arange(450)[:, None] > 96, 1, 0)
-    put(np.stack([lum * 2.5 + 20, lum * 1.9 + 8, lum * .7], -1), red)
-    # 머리와 수염은 짙게
-    hair = mask([[(372, 12), (428, 12), (428, 92), (372, 92)]], 2) * step(r - b, 60, 110) * step(s, .55, .72)
-    put(a * np.array([.70, .60, .58]), hair)
-    Image.fromarray(np.clip(o, 0, 255).astype(np.uint8)).save(os.path.join(D, 'knight_commander.jpg'), quality=90)
-magus(); knight()
+magus()

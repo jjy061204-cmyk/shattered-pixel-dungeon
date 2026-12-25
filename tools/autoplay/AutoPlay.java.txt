@@ -85,6 +85,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		for (int i = 0; i < 4; i++) list.add( new Sc( "p11_vmonkey" + i, 11, Routes.Caves.GNOLL_EMPIRE, i % 2 == 1, "vmonkey" ) );
 		list.add( new Sc( "p11_vedge", 11, Routes.Caves.GNOLL_EMPIRE, false, "vedge" ) );
 		for (int p : new int[]{ 8, 12, 17, 22, 3 }) list.add( new Sc( "p" + (p < 10 ? "0" : "") + p + "_robe", p, null, false, "robe" ) );
+		for (int p : new int[]{ 8, 18, 22, 3 }) list.add( new Sc( "n" + (p < 10 ? "0" : "") + p + "_knightpx", p, null, false, "knightpx" ) );
 		list.add( new Sc( "p03_joseon", 3, null, false, "joseon" ) );
 		list.add( new Sc( "p03_text", 3, null, false, "text" ) );
 		list.add( new Sc( "n03_magus", 3, null, false, "magus" ) ); list.add( new Sc( "n03_knight", 3, null, false, "knight" ) );
@@ -103,7 +104,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		SPDSettings.intro( false );
 		SPDSettings.language( Languages.KOREAN );
 		SPDSettings.challenges( Challenges.INVERTED_DUNGEON );
-		if (!list.isEmpty() && list.get( 0 ).kind.matches( "book|start|shop|coin|msub|thrower|bows|bowfx|devbow|arms|synth|relic|wands|oil|oilshop|joseon|vmonkey|robe|text|magus|knight" )){ cfg.setWindowedMode( 675, 1500 ); SPDSettings.put( SPDSettings.KEY_FULLSCREEN, false ); SPDSettings.scale( 5 ); SPDSettings.interfaceSize( 0 ); }   //세로 휴대폰 화면 (135x300칸)
+		if (!list.isEmpty() && list.get( 0 ).kind.matches( "book|start|shop|coin|msub|thrower|bows|bowfx|devbow|arms|synth|relic|wands|oil|oilshop|joseon|vmonkey|robe|text|magus|knight|knightpx" )){ cfg.setWindowedMode( 675, 1500 ); SPDSettings.put( SPDSettings.KEY_FULLSCREEN, false ); SPDSettings.scale( 5 ); SPDSettings.interfaceSize( 0 ); }   //세로 휴대폰 화면 (135x300칸)
 		else cfg.setWindowedMode( 900, 720 );
 		cfg.disableAudio( true );
 		new Lwjgl3Application( new AutoPlay(), cfg );
@@ -1183,6 +1184,28 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		live = 0; h.sprite.idle(); rb = 0; if (idx == list.size() - 1 || true){ if (list.size() > 1 && idx < list.size() - 1){ next(); return; } menuAt = System.currentTimeMillis() + 3000; Dungeon.saveAll(); ShatteredPixelDungeon.switchNoFade( TitleScene.class ); }
 	}
 
+	//기사단장 새 도트: 갑옷 단계 일곱을 차례로 입혀 서기·걷기·공격, 읽기·조작·날기·쓰러짐, 저장 목록·영웅 선택 화면(세로·가로)
+	int kp = 0;
+	void knightPxStep( Hero h ) throws Exception {
+		waitUntil = System.currentTimeMillis() + 2400; int k = 0; com.shatteredpixel.shatteredpixeldungeon.sprites.HeroSprite hs = (com.shatteredpixel.shatteredpixeldungeon.sprites.HeroSprite) h.sprite; boolean first = list.get( idx ).name.startsWith( "n03" ); kp++;
+		Class[] ar = { null, com.shatteredpixel.shatteredpixeldungeon.items.armor.ClothArmor.class, com.shatteredpixel.shatteredpixeldungeon.items.armor.LeatherArmor.class, com.shatteredpixel.shatteredpixeldungeon.items.armor.MailArmor.class, com.shatteredpixel.shatteredpixeldungeon.items.armor.ScaleArmor.class, com.shatteredpixel.shatteredpixeldungeon.items.armor.PlateArmor.class, com.shatteredpixel.shatteredpixeldungeon.items.armor.WarriorArmor.class };
+		if (kp == ++k){ h.HP = h.HT; rose( h ); waitUntil += 1200; log( "KPX " + h.heroClass.spritesheet() + " 층 " + Dungeon.depth ); return; }
+		if (kp == ++k){ shot( "map", 1 ); return; }
+		for (int i = 0; i < 7; i++){
+			if (!first && i != 1 && i != 5) continue;
+			if (kp == ++k){ if (ar[i] == null) h.belongings.armor = null; else { com.shatteredpixel.shatteredpixeldungeon.items.armor.Armor a = (com.shatteredpixel.shatteredpixeldungeon.items.armor.Armor) Reflection.newInstance( ar[i] ); a.identify(); h.belongings.armor = a; } hs.updateArmor(); hs.idle(); film( "t" + i + "idle", 4 ); return; }
+			if (kp == ++k){ film( "t" + i + "walk", 8 ); h.interrupt(); GameScene.handleCell( at( i % 2 == 0 ? 3 : -3, 0 ) ); return; }
+		}
+		if (!first){ live = 0; kp = 0; next(); return; }
+		if (kp == ++k){ dummy = new Rat(); dummy.HT = dummy.HP = 4000; dummy.pos = at( 1, 0 ); dummy.state = dummy.PASSIVE; GameScene.add( dummy ); call( h, Hero.class, "checkVisibleMobs", new Class[0] ); film( "attack", 10 ); GameScene.handleCell( dummy.pos ); return; }
+		if (kp == ++k){ com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfMagicMapping sc = new com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfMagicMapping(); sc.identify(); sc.collect(); film( "read", 10 ); sc.execute( h, "READ" ); return; }
+		if (kp == ++k){ film( "operate", 6 ); h.sprite.operate( h.pos ); return; }
+		if (kp == ++k){ Buff.prolong( h, com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Levitation.class, 6 ); film( "fly", 6 ); GameScene.handleCell( at( -2, 0 ) ); return; }
+		if (kp == ++k){ film( "die", 8 ); h.sprite.die(); return; }
+		live = 0; h.sprite.idle(); kp = 0; com.shatteredpixel.shatteredpixeldungeon.items.armor.ClothArmor c = new com.shatteredpixel.shatteredpixeldungeon.items.armor.ClothArmor(); c.identify(); h.belongings.armor = c; hs.updateArmor(); if (idx < list.size() - 1){ next(); return; }
+		menuCls = HeroClass.WARRIOR; menuAt = System.currentTimeMillis() + 3000; Dungeon.saveAll(); ShatteredPixelDungeon.switchNoFade( TitleScene.class );
+	}
+
 	//사람처럼 마구 누르기: 차례와 상관없이 빠른 사용 버튼·적·빈 칸·기술 창·퀵슬롯을 누름 (성배를 퀵슬롯에서 뺐다 넣었다, 황금 몹·챔피언·상태 이상·한꺼번에 많은 적)
 	boolean mk; long mkNext, mkEnd, wndAt; int mkTaps, mkLances, mkKills;
 	void tapWorld( int cell ){ PointF p = com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonTilemap.tileCenterToWorld( cell ); press( com.watabou.noosa.Camera.main, p.x, p.y, com.watabou.input.PointerEvent.Type.DOWN ); press( com.watabou.noosa.Camera.main, p.x, p.y, com.watabou.input.PointerEvent.Type.UP ); }
@@ -1606,6 +1629,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		if (s.kind.equals( "vmonkey" )){ monkeyStep( h ); return; }
 		if (s.kind.equals( "vedge" )){ edgeStep( h ); return; }
 		if (s.kind.equals( "robe" )){ robeStep( h ); return; }
+		if (s.kind.equals( "knightpx" )){ knightPxStep( h ); return; }
 		if (s.kind.equals( "text" )){ textStep( h ); return; }
 		if (s.kind.equals( "joseon" )){ joseonStep( h ); return; }
 		if (s.kind.equals( "magus" )){ magusStep( h ); return; }
