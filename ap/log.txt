@@ -1,0 +1,81 @@
+Note: /home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/SPD-classes/src/main/java/com/watabou/noosa/TextInput.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+Note: /home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/desktop/src/main/java/com/shatteredpixel/shatteredpixeldungeon/AutoPlay.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+[Controllers] added manager for application, 1 managers active
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] @@ 던전의 10층으로 돌아왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 초보 탐험가 (6레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 능숙한 탐험가 (12레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+AP START n10_archmage 화면층=10 level=PrisonBossLevel feel=NONE view=12/12 lvl=13 HT=80 +3
+AP ROOM n10_archmage 뒤집힘=false 들어온 자리=10,4 지형 7 올라갈 계단=22,15 지형 4 거리=막힘 둘레=막힘 누름=true 잠김=false 열쇠=IronKey@13,13 닿음
+AP   t1 boss=- enemies=0 taken=0 max=0
+[GAME] -- 감옥에 갇힌 대마법사: "거기 있었군... 마도사!" 
+AP   t21 boss=Archmage 151+0/200 enemies=0 taken=0 max=0
+AP   t41 boss=Archmage 136+0/200 enemies=0 taken=0 max=0
+[GAME] -- 감옥에 갇힌 대마법사: "쇠사슬이... 끊어졌구나..." 
+AP PAUSE t57
+[GAME] -- 감옥에 갇힌 대마법사: "내 마력을... 돌려다오, 마도사!" 
+AP   t61 boss=Archmage 100+0/200 enemies=0 taken=0 max=0
+AP   t81 boss=Archmage 83+0/200 enemies=0 taken=15 max=15
+AP   t101 boss=Archmage 34+0/200 enemies=0 taken=15 max=15
+AP   t121 boss=Archmage 8+0/200 enemies=0 taken=32 max=17
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] @@ 배지 해금: 감옥지기 (감옥 끝의 보스를 처치)
+[GAME] -- 감옥에 갇힌 대마법사: "이제야... 조용해지는군..." 
+AP WIN n10_archmage
+AP ROOM 이긴 뒤 뒤집힘=false 들어온 자리=10,4 지형 7 올라갈 계단=22,15 지형 8 거리=22 둘레=21 누름=true 잠김=false 열쇠=IronKey@8,27 닿음
+   올라가는 중 10,25 켜진 효과=3
+   올라가는 중 10,25 켜진 효과=3
+   올라가는 중 22,15 켜진 효과=3
+   올라가는 중 22,15 켜진 효과=3
+   올라가는 중 22,15 켜진 효과=3
+   올라가는 중 22,15 켜진 효과=3
+   올라가는 중 22,15 켜진 효과=3
+   올라가는 중 22,15 켜진 효과=3
+   올라가는 중 22,15 켜진 효과=3
+   올라가는 중 22,15 켜진 효과=3
+   올라가는 중 22,15 켜진 효과=3
+   올라가는 중 22,15 켜진 효과=3
+   올라가는 중 22,15 켜진 효과=3
+   올라가는 중 22,15 켜진 효과=3
+   올라가는 중 22,15 켜진 효과=3
+   올라가는 중 22,15 켜진 효과=3
+   올라가는 중 22,15 켜진 효과=3
+   올라가는 중 22,15 켜진 효과=3
+AP   t141 boss=- enemies=0 taken=32 max=17
+   올라가는 중 22,15 켜진 효과=3
+   올라가는 중 22,15 켜진 효과=3
+   올라가는 중 22,15 켜진 효과=3
+   올라가는 중 22,15 켜진 효과=3
+AP NOT UP n10_archmage
+AP END n10_archmage turns=144 taken=32 maxHit=17 dodges=53 trapped=0 events={strike_ARCANE=44, strike_CIRCLE=4, strike_FIRE=2, strike_ICE=3, strike_STORM=4}
+AP DONE
