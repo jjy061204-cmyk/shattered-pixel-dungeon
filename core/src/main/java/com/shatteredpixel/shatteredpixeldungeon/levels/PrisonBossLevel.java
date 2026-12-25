@@ -40,6 +40,7 @@ import com.shatteredpixel.shatteredpixeldungeon.items.Heap;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.items.bombs.Bomb;
 import com.shatteredpixel.shatteredpixeldungeon.items.keys.IronKey;
+import com.shatteredpixel.shatteredpixeldungeon.journal.Notes;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.HeavyBoomerang;
 import com.shatteredpixel.shatteredpixeldungeon.levels.features.LevelTransition;
 import com.shatteredpixel.shatteredpixeldungeon.levels.painters.Painter;
@@ -150,7 +151,27 @@ public class PrisonBossLevel extends Level {
 		}
 		
 		triggered = bundle.getBooleanArray(TRIGGERED);
-		
+
+		mendKey();
+	}
+
+	//모드: 예전 저장의 뒤집힌 던전에서는 이 층의 열쇠가 다른 층(진행도 10)의 열쇠로 만들어졌음 → 이 층의 열쇠로 바로잡음
+	private void mendKey(){
+		if (state != State.START || Dungeon.depth == 10) return;
+		boolean here = false;
+		for (Heap h : heaps.valueList()){
+			for (Item i : h.items){
+				if (i instanceof IronKey){
+					((IronKey) i).depth = Dungeon.depth;
+					here = true;
+				}
+			}
+		}
+		//이미 주웠으면 일지에 들어 있음
+		if (!here && map[pointToCell(tenguCellDoor)] == Terrain.LOCKED_DOOR
+				&& Notes.keyCount(new IronKey(Dungeon.depth)) == 0 && Notes.remove(new IronKey(10))){
+			Notes.add(new IronKey(Dungeon.depth));
+		}
 	}
 	
 	@Override
@@ -813,7 +834,7 @@ public class PrisonBossLevel extends Level {
 		do {
 			pos = randomPrisonCellPos();
 		} while (solid[pos] || pit[pos]);
-		drop(new IronKey(10), pos);
+		drop(new IronKey(Dungeon.depth), pos);   //모드: 원작은 10으로 박혀 있어 뒤집힌 던전(진행도 16)에서 문이 열리지 않았음
 	}
 
 	@Override
