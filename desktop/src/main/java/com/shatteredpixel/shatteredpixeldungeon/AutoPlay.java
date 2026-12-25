@@ -85,7 +85,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		for (int i = 0; i < 4; i++) list.add( new Sc( "p11_vmonkey" + i, 11, Routes.Caves.GNOLL_EMPIRE, i % 2 == 1, "vmonkey" ) );
 		list.add( new Sc( "p11_vedge", 11, Routes.Caves.GNOLL_EMPIRE, false, "vedge" ) );
 		for (int p : new int[]{ 8, 12, 17, 22, 3 }) list.add( new Sc( "p" + (p < 10 ? "0" : "") + p + "_robe", p, null, false, "robe" ) );
-		for (int p : new int[]{ 3, 8, 18, 22 }) list.add( new Sc( "n" + (p < 10 ? "0" : "") + p + "_knightpx", p, null, false, "knightpx" ) );
+		for (int p : new int[]{ 8, 18, 22, 3 }) list.add( new Sc( "n" + (p < 10 ? "0" : "") + p + "_knightpx", p, null, false, "knightpx" ) );
 		list.add( new Sc( "p03_joseon", 3, null, false, "joseon" ) );
 		list.add( new Sc( "p03_text", 3, null, false, "text" ) );
 		list.add( new Sc( "n03_magus", 3, null, false, "magus" ) ); list.add( new Sc( "n03_knight", 3, null, false, "knight" ) );
