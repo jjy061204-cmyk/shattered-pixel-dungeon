@@ -1704,6 +1704,8 @@ public class GameScene extends PixelScene {
 			com.shatteredpixel.shatteredpixeldungeon.items.DimensionTicket.onBossSlain();
 			//모드: 완전한 인장의 버티기는 보스를 처치하면 다시 참
 			com.shatteredpixel.shatteredpixeldungeon.actors.buffs.KnightGuard.onBossSlain();
+			//모드: 마도사의 상급 마법은 보스를 처치할 때마다 둘씩 열림
+			com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Mana.onBossSlain();
 			Banner bossSlain = new Banner( BannerSprites.get( BannerSprites.Type.BOSS_SLAIN ) );
 			bossSlain.show( 0xFFFFFF, 0.3f, 5f );
 			scene.showBanner( bossSlain );

@@ -10,20 +10,28 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.actors.buffs;
 
+import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
+import com.shatteredpixel.shatteredpixeldungeon.Statistics;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.MagusTalents;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageCast;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageSpell;
+import com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.School;
+import com.shatteredpixel.shatteredpixeldungeon.effects.MageFX;
 import com.shatteredpixel.shatteredpixeldungeon.items.ArcaneTome;
 import com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfEnergy;
+import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
 import com.shatteredpixel.shatteredpixeldungeon.ui.ActionIndicator;
+import com.shatteredpixel.shatteredpixeldungeon.ui.HeroIcon;
+import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
 import com.shatteredpixel.shatteredpixeldungeon.windows.WndMageSpells;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.watabou.noosa.BitmapText;
 import com.watabou.noosa.Visual;
+import com.watabou.noosa.audio.Sample;
 import com.watabou.utils.Bundle;
 
 public class Mana extends Buff implements ActionIndicator.Action {
@@ -43,6 +51,29 @@ public class Mana extends Buff implements ActionIndicator.Action {
 
 	//블링크를 다시 쓸 때까지 남은 턴
 	public int blinkCd = 0;
+
+	//처치한 보스의 수: 상급 마법을 여는 열쇠 (12-26). 지나온 층으로도 셈 — 예전 저장이거나 다른 길로 내려온 판
+	private int bosses = 0;
+
+	public static int bosses( Hero hero ){
+		Mana m = of( hero );
+		return m == null ? 0 : m.bosses;
+	}
+
+	//GameScene.bossSlain에서 부름
+	public static void onBossSlain(){
+		Hero hero = Dungeon.hero;
+		Mana m = of( hero );
+		if (m == null || Dungeon.depth % 5 != 0 || Dungeon.depth / 5 <= m.bosses) return;
+		int before = m.bosses;
+		m.bosses = Dungeon.depth / 5;
+		String names = "";
+		for (MageSpell s : MageSpell.ofSchool( School.of( hero ), true )) if (s.needBosses() > before && s.needBosses() <= m.bosses) names += (names.isEmpty() ? "" : ", ") + s.title();
+		if (names.isEmpty()) return;
+		GLog.p( Messages.get( Mana.class, "learned", names ) );
+		if (hero.sprite != null) MageFX.circle( hero.sprite, School.of( hero ) );
+		Sample.INSTANCE.play( Assets.Sounds.MASTERY );
+	}
 
 	public static Mana of( Hero hero ){
 		return hero == null ? null : hero.buff( Mana.class );
@@ -102,6 +133,7 @@ public class Mana extends Buff implements ActionIndicator.Action {
 		if (lastMax > 0 && max > lastMax) mana += max - lastMax;
 		lastMax = max;
 		if (blinkCd > 0 && --blinkCd == 0) ActionIndicator.refresh();
+		bosses = Math.max( bosses, (Statistics.deepestFloor - 1) / 5 );
 		if (mana < max && Regeneration.regenOn()){
 			int before = current();
 			mana = Math.min( max, mana + max / FULL_TURNS * RingOfEnergy.wandChargeMultiplier( hero ) * MagusTalents.regenMult( hero ) );
@@ -147,7 +179,7 @@ public class Mana extends Buff implements ActionIndicator.Action {
 	public String actionName(){ return ready() == null ? null : ready().title(); }
 
 	@Override
-	public int actionIcon(){ return ready() == null ? super.icon() : ready().icon(); }
+	public Visual primaryVisual(){ return ready() == null ? new HeroIcon( HeroIcon.NONE ) : ready().icon( false ); }
 
 	@Override
 	public Visual secondaryVisual(){
@@ -178,7 +210,7 @@ public class Mana extends Buff implements ActionIndicator.Action {
 		return true;
 	}
 
-	private static final String MANA = "mana", LAST = "last_max", QUICK = "quick", BLINK = "blink_cd";
+	private static final String MANA = "mana", LAST = "last_max", QUICK = "quick", BLINK = "blink_cd", BOSSES = "bosses";
 
 	@Override
 	public void storeInBundle( Bundle bundle ){
@@ -186,6 +218,7 @@ public class Mana extends Buff implements ActionIndicator.Action {
 		bundle.put( MANA, mana );
 		bundle.put( LAST, lastMax );
 		bundle.put( BLINK, blinkCd );
+		bundle.put( BOSSES, bosses );
 		if (quick != null) bundle.put( QUICK, quick );
 	}
 
@@ -195,6 +228,7 @@ public class Mana extends Buff implements ActionIndicator.Action {
 		mana = bundle.getFloat( MANA );
 		lastMax = bundle.getInt( LAST );
 		blinkCd = bundle.getInt( BLINK );
+		bosses = bundle.getInt( BOSSES );
 		quick = bundle.contains( QUICK ) ? MageSpell.load( bundle.getString( QUICK ) ) : null;
 	}
 }

@@ -311,7 +311,7 @@ public class WndHeroInfo extends WndTabbed {
 					if (another){
 						//마도사: 마도서 · 무색 마법 · 마나 · 학파 · 막대 · 감정
 						icons = new Image[]{ new ItemSprite(ItemSpriteSheet.ARCANE_TOME),
-								new com.shatteredpixel.shatteredpixeldungeon.ui.HeroIcon(com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageSpell.MISSILE.icon()),
+								com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageSpell.MISSILE.icon( false ),
 								new com.shatteredpixel.shatteredpixeldungeon.ui.HeroIcon(com.shatteredpixel.shatteredpixeldungeon.ui.HeroIcon.MANA_RELEASE),
 								new ItemSprite(ItemSpriteSheet.SCHOOL_GRIMOIRE),
 								new ItemSprite(ItemSpriteSheet.SCROLL_ISAZ)};
