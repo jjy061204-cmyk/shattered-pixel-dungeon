@@ -35,6 +35,34 @@ public class MageFX {
 	public static PointF middle( int cell ){ return DungeonTilemap.raisedTileCenterToWorld( cell ); }
 	public static PointF floor( int cell ){ return DungeonTilemap.tileCenterToWorld( cell ); }
 
+	// ── 미리 읽기: 처음 쓰는 마법마다 그림 파일을 읽느라 화면이 멈칫하던 것을 막음 (층에 들어설 때·학파가 바뀔 때, 뒤에서 하나씩)
+	private static final String[] LETTER = { "a_", "f_", "i_", "s_", "e_", "t_", "w_", "c_", "d_" };   //차례 = row()
+
+	public static void preload( final School school ){
+		final java.util.ArrayList<String> files = new java.util.ArrayList<>();
+		for (int r : school == null ? new int[]{ 0 } : new int[]{ row( school ), 0 }){
+			files.add( FxSheet.circle( r ).file );
+			files.add( FxSheet.hand( r ).file );
+			for (FxSheet s : FxSheet.values()) if (s.file.contains( "/magic/" + LETTER[r] )) files.add( s.file );
+		}
+		if (school == School.FIRE) files.add( FxSheet.CIRCLEL_FIRE.file );
+		if (school == School.ICE) files.add( FxSheet.CIRCLEL_ICE.file );
+		if (school == School.STEEL) files.add( FxSheet.CIRCLEL_STEEL.file );
+		Thread t = new Thread( "마법 그림 미리 읽기" ){
+			@Override
+			public void run(){
+				try {
+					for (String f : files) com.watabou.gltextures.TextureCache.preload( f );
+				} catch (Throwable e){
+					//미리 읽지 못하면 쓸 때 읽음
+				}
+			}
+		};
+		t.setDaemon( true );
+		t.setPriority( Thread.MIN_PRIORITY );
+		t.start();
+	}
+
 	// ── 마법진
 
 	//손 앞에 비스듬히 서는 마법진

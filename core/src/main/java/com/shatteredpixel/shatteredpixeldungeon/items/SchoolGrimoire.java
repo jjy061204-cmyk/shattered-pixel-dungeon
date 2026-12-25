@@ -69,6 +69,7 @@ public class SchoolGrimoire extends Item {
 		Talent.initSubclassTalents( hero );
 		Mana m = Mana.of( hero );
 		if (m != null) m.gain( m.max() );
+		MageFX.preload( school );
 		hero.sprite.operate( hero.pos );
 		Sample.INSTANCE.play( Assets.Sounds.MASTERY );
 		MageFX.circle( hero.sprite, school );

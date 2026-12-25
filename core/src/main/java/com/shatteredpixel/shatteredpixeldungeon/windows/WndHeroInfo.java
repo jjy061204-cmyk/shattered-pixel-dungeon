@@ -21,6 +21,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.windows;
 
+import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Badges;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroClass;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroSubClass;
@@ -38,6 +39,7 @@ import com.shatteredpixel.shatteredpixeldungeon.ui.TalentButton;
 import com.shatteredpixel.shatteredpixeldungeon.ui.TalentsPane;
 import com.watabou.noosa.Game;
 import com.watabou.noosa.Image;
+import com.watabou.noosa.audio.Sample;
 import com.watabou.noosa.ui.Component;
 import com.watabou.utils.DeviceCompat;
 
@@ -149,7 +151,13 @@ public class WndHeroInfo extends WndTabbed {
 			final Component subView;
 			if (subclassInfo.height() > maxH){
 				subclassInfo.setSize( WIDTH - 4, MIN_HEIGHT );
-				subScroll = new ScrollPane( subclassInfo );
+				//스크롤 칸이 누름을 먼저 가져가므로, 누른 자리의 정보 단추를 찾아 대신 누름 (안 그러면 i가 눌리지 않음)
+				subScroll = new ScrollPane( subclassInfo ){
+					@Override
+					public void onClick( float x, float y ){
+						subclassInfo.press( x, y );
+					}
+				};
 				add( subScroll );
 				subScroll.setRect( 0, 0, WIDTH, maxH );
 				subView = subScroll;
@@ -424,9 +432,22 @@ public class WndHeroInfo extends WndTabbed {
 		private RenderedTextBlock message;
 		private RenderedTextBlock[] subClsDescs;
 		private IconButton[] subClsInfos;
+		private final HeroClass cls;
+		private final HeroSubClass[] subs;
+
+		//스크롤 칸 안에서 누른 자리
+		public void press( float x, float y ){
+			for (int i = 0; i < subClsInfos.length; i++){
+				if (!subClsInfos[i].inside( x, y )) continue;
+				Sample.INSTANCE.play( Assets.Sounds.CLICK );
+				Game.scene().addToFront( new WndInfoSubclass( cls, subs[i] ) );
+				return;
+			}
+		}
 
 		public SubclassInfoTab( HeroClass cls ){
 			super();
+			this.cls = cls;
 			title = PixelScene.renderTextBlock(Messages.titleCase(Messages.get(WndHeroInfo.class, "subclasses")), 9);
 			title.hardlight(TITLE_COLOR);
 			add(title);
@@ -434,7 +455,7 @@ public class WndHeroInfo extends WndTabbed {
 			message = PixelScene.renderTextBlock(Messages.get(WndHeroInfo.class, "subclasses_msg"), 6);
 			add(message);
 
-			HeroSubClass[] subClasses = cls.subClasses();
+			HeroSubClass[] subClasses = subs = cls.subClasses();
 
 			subClsDescs = new RenderedTextBlock[subClasses.length];
 			subClsInfos = new IconButton[subClasses.length];
@@ -482,6 +503,7 @@ public class WndHeroInfo extends WndTabbed {
 
 		private RenderedTextBlock title;
 		private RenderedTextBlock message;
+		private RenderedTextBlock extra;   //능력 아래에 덧붙이는 글
 		private RenderedTextBlock[] abilityDescs;
 		private IconButton[] abilityInfos;
 
@@ -491,8 +513,14 @@ public class WndHeroInfo extends WndTabbed {
 			title.hardlight(TITLE_COLOR);
 			add(title);
 
-			message = PixelScene.renderTextBlock(Messages.get(WndHeroInfo.class, "abilities_msg"), 6);
+			//모드: 마도사는 갑옷 능력이 하나로 정해져 있고, 대신 마법 둘을 더 익힘
+			boolean magus = cls == HeroClass.MAGE && com.shatteredpixel.shatteredpixeldungeon.AnotherMode.drawAnother(cls);
+			message = PixelScene.renderTextBlock(Messages.get(WndHeroInfo.class, magus ? "abilities_msg_magus" : "abilities_msg"), 6);
 			add(message);
+			if (magus){
+				extra = PixelScene.renderTextBlock(Messages.get(WndHeroInfo.class, "abilities_spells"), 6);
+				add(extra);
+			}
 
 			ArmorAbility[] abilities = cls.armorAbilities();
 
@@ -531,6 +559,12 @@ public class WndHeroInfo extends WndTabbed {
 				abilityInfos[i].setRect(width-20, abilityDescs[i].top() + (abilityDescs[i].height()-20)/2, 20, 20);
 
 				pos = abilityDescs[i].bottom() + 4*MARGIN;
+			}
+
+			if (extra != null){
+				extra.maxWidth((int)width);
+				extra.setPos(0, pos);
+				pos = extra.bottom() + 4*MARGIN;
 			}
 
 			height = Math.max(height, pos - 4*MARGIN);

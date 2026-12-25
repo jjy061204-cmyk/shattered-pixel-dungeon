@@ -487,9 +487,9 @@ public enum HeroClass {
 			case WARRIOR: default:
 				return new ArmorAbility[]{new HeroicLeap(), new Shockwave(), new Endure()};
 			case MAGE:
-				//모드: 마도사는 지팡이와 막대 대신 마나를 씀
+				//모드: 마도사는 지팡이와 막대 대신 마나를 씀. 갑옷 능력은 마력 해방 하나로 정해져 있고, 대신 넷째 보스 뒤 상급 마법 둘을 익힘 (12-26, 사용자 요청)
 				if (com.shatteredpixel.shatteredpixeldungeon.AnotherMode.drawAnother( this )){
-					return new ArmorAbility[]{new com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.magus.ManaRelease(), new WarpBeacon()};
+					return new ArmorAbility[]{new com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.magus.ManaRelease()};
 				}
 				return new ArmorAbility[]{new ElementalBlast(), new WildMagic(), new WarpBeacon()};
 			case GAMBLER:   //모드: 운명의 동전 + 아직 도적의 것 둘을 빌림

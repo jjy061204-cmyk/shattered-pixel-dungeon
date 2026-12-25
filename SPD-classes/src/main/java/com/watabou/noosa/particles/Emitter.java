@@ -136,6 +136,14 @@ public class Emitter extends Group {
 		super.update();
 	}
 
+	//Mirror Pixel Dungeon: a finished emitter waits in its pool with all of its old particles.
+	// They give their vertex buffers back, and get new ones if they are used again
+	@Override
+	public synchronized void kill() {
+		super.kill();
+		releaseBuffers();
+	}
+
 	@Override
 	public void revive() {
 		//ensure certain emitter variables default to true

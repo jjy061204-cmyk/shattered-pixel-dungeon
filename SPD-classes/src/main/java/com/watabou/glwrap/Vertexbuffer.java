@@ -35,9 +35,19 @@ public class Vertexbuffer {
 
 	private static final ArrayList<Vertexbuffer> buffers = new ArrayList<>();
 
+	//Mirror Pixel Dungeon: ids of discarded buffers, handed to the next new buffer.
+	// Unlike delete() this makes no GL call, so it's safe from any thread
+	private static final ArrayList<Integer> spare = new ArrayList<>();
+
+	public void discard(){
+		synchronized (buffers) {
+			if (buffers.remove(this)) spare.add(id);
+		}
+	}
+
 	public Vertexbuffer( FloatBuffer vertices ) {
 		synchronized (buffers) {
-			id = Gdx.gl.glGenBuffer();
+			id = spare.isEmpty() ? Gdx.gl.glGenBuffer() : spare.remove(spare.size() - 1);
 
 			this.vertices = vertices;
 			buffers.add(this);
@@ -108,11 +118,15 @@ public class Vertexbuffer {
 			for (Vertexbuffer buf : buffers.toArray(new Vertexbuffer[0])) {
 				buf.delete();
 			}
+			for (int id : spare) Gdx.gl.glDeleteBuffer( id );
+			spare.clear();
 		}
 	}
 
 	public static void reload(){
 		synchronized (buffers) {
+			//the GL context may be a new one, where these ids mean nothing
+			spare.clear();
 			for (Vertexbuffer buf : buffers) {
 				buf.updateVertices();
 				buf.updateGLData();
