@@ -188,7 +188,7 @@ public class Archmage extends Tengu {
 			int d = Math.max( Math.abs( i % w - pos % w ), Math.abs( i / w - pos / w ) );
 			if (d <= 7 && d % 2 == (outer ? 1 : 0)) cells.add( i );
 		}
-		strike( InvertedStrike.Kind.ARCANE, cells, 1.2f );
+		strike( outer ? InvertedStrike.Kind.ARCANE : InvertedStrike.Kind.CIRCLE, cells, 1.2f );
 		if (!outer){
 			ringStep = 0;
 			backlash = 2;

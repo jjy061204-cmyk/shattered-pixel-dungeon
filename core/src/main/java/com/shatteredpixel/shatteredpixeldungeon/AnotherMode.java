@@ -151,8 +151,24 @@ public class AnotherMode {
 		return isSummoner( Dungeon.hero );
 	}
 
+	//기사단장·마도사: 원래 직업의 갑옷 능력을 함께 쓰는 자리에서만 이름을 바꿔 보여 줌
+	private static final String[] ARMOR_KEYS = { "actors.hero.abilities.warrior.", "actors.hero.abilities.mage.", "actors.hero.talent.", "items.armor.warriorarmor.", "items.armor.magearmor." };
+	private static final String[][] KNIGHT_WORDS = { {"전사는", "기사단장은"}, {"전사가", "기사단장이"}, {"전사를", "기사단장을"}, {"전사와", "기사단장과"}, {"전사로", "기사단장으로"}, {"전사", "기사단장"}, {"Warrior", "Knight Commander"} };
+	private static final String[][] MAGUS_WORDS = { {"마법사", "마도사"}, {"Mage", "Magus"} };
+
+	private static boolean view( HeroClass cls ){
+		if (lookOverride != null) return lookOverride && GamesInProgress.selectedClass == cls;
+		return Dungeon.hero != null && Dungeon.hero.another && Dungeon.hero.heroClass == cls;
+	}
+
 	public static String reword( String key, String value ){
-		if (value == null || !summonerView()) return value;
+		if (value == null) return value;
+		for (String k : ARMOR_KEYS) if (key.startsWith( k )){
+			if (view( HeroClass.WARRIOR )) for (String[] r : KNIGHT_WORDS) value = value.replace( r[0], r[1] );
+			else if (view( HeroClass.MAGE )) for (String[] r : MAGUS_WORDS) value = value.replace( r[0], r[1] );
+			break;
+		}
+		if (!summonerView()) return value;
 		//5성 소환수의 대사와 이야기는 그대로 (옛 '동료'가 '소환수'로 바뀌지 않게)
 		if (key.startsWith( "actors.mobs.summons.legendvoice." )) return value;
 		boolean hit = false;

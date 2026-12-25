@@ -893,7 +893,10 @@ public class MageCast {
 			d.cell = cell;
 			d.depth = Dungeon.depth;
 			d.branch = Dungeon.branch;
-			for (int c : area( cell, 2 )) GameScene.targetedCell( c, s.color(), turns );
+			for (int c : area( cell, 2 )){
+				com.shatteredpixel.shatteredpixeldungeon.effects.TargetedCell tc = GameScene.targetedCell( c, s.color(), turns );
+				if (tc != null) tc.pure();
+			}
 			CellEmitter.center( cell ).burst( FlameParticle.FACTORY, 6 );
 			Sample.INSTANCE.play( Assets.Sounds.CHARGEUP, 1f, 0.7f );
 		}

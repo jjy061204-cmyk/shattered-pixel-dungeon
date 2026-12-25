@@ -1300,7 +1300,11 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		if (tx == ++k){ shot( "heroinfo", 9 ); coinFits( "영웅 정보" ); com.shatteredpixel.shatteredpixeldungeon.ui.ScrollPane sp = scroll( top() ); if (sp != null) sp.scrollTo( 0, sp.content().height() - sp.height() ); return; }
 		if (tx == ++k){ shot( "heroinfo", 9 ); closeAll(); GameScene.show( new com.shatteredpixel.shatteredpixeldungeon.windows.WndHeroInfo( HeroClass.VAMPIRE ) ); return; }
 		if (tx == ++k){ shot( "heroinfo", 9 ); closeAll(); GameScene.show( new com.shatteredpixel.shatteredpixeldungeon.windows.WndInfoSubclass( HeroClass.MAGIC_KNIGHT, HeroSubClass.FORM_KNIGHT ) ); return; }
-		if (tx == ++k){ snap( "subclass" ); finishAll(); }
+		if (tx == ++k){ snap( "subclass" ); int before = tbad; for (HeroClass c : new HeroClass[]{ HeroClass.WARRIOR, HeroClass.MAGE }){ as( h, c, HeroSubClass.NONE, true ); see( "어나더 " + c, AnotherMode.title( c ) + AnotherMode.shortDesc( c ) + AnotherMode.desc( c ) );
+			for (HeroSubClass s : c.subClasses()){ see( "전직 " + s, s.title() + s.shortDesc() + s.desc() ); tall( "전직 " + s.title(), new com.shatteredpixel.shatteredpixeldungeon.windows.WndInfoSubclass( c, s ) ); }
+			for (com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.ArmorAbility q : c.armorAbilities()){ see( "갑옷 " + q.name(), q.name() + q.shortDesc() + q.desc() ); System.out.println( "   갑옷 " + q.name() + " · " + q.shortDesc().replace( '\n', ' ' ) ); for (Talent t : q.talents()) see( "특성 " + t, t.title() + t.desc() ); } }
+			for (com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageSpell q : com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageSpell.values()) see( "마법 " + q, q.title() + q.desc( h, 3 ) ); for (com.shatteredpixel.shatteredpixeldungeon.actors.hero.sword.SwordArt q : com.shatteredpixel.shatteredpixeldungeon.actors.hero.sword.SwordArt.values()) see( "검술 " + q, q.title() + q.desc( h ) );
+			log( "TEXT 어나더 둘 문제 " + (tbad - before) ); finishAll(); }
 	}
 	static class ItemSpriteOf extends com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite { ItemSpriteOf( Item i ){ super( i ); } }
 

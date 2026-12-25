@@ -43,10 +43,11 @@ public class InvertedStrike extends FlavourBuff {
 		SPARK,      //DM-100 과부하
 		SPAWN,      //구의 조각이 솟아남
 		//갇힌 대마법사의 마법 (마법 피해): 마력·불·얼음·번개
-		ARCANE, FIRE, ICE, STORM;
+		ARCANE, FIRE, ICE, STORM,
+		CIRCLE;     //무너지는 서클의 두 번째 고리 (첫 고리와 빛깔을 다르게)
 
-		public boolean magic(){ return this == ARCANE || this == FIRE || this == ICE || this == STORM; }
-		public int color(){ return this == FIRE ? 0xFF7A20 : this == ICE ? 0x7CD0FF : this == STORM ? 0xFFE040 : 0x4C7CFF; }
+		public boolean magic(){ return this == ARCANE || this == CIRCLE || this == FIRE || this == ICE || this == STORM; }
+		public int color(){ return this == FIRE ? 0xFF7A20 : this == ICE ? 0x7CD0FF : this == STORM ? 0xFFE040 : this == CIRCLE ? 0xC080FF : 0x4C90FF; }
 	}
 
 	{
@@ -81,7 +82,10 @@ public class InvertedStrike extends FlavourBuff {
 		for (int c : cells){
 			s.cells[i++] = c;
 			if (kind == Kind.SPAWN) GameScene.targetedCell( c, 0x30A050, delay );
-			else if (kind.magic()) GameScene.targetedCell( c, kind.color(), delay );
+			else if (kind.magic()){
+				com.shatteredpixel.shatteredpixeldungeon.effects.TargetedCell tc = GameScene.targetedCell( c, kind.color(), delay );
+				if (tc != null) tc.pure();
+			}
 			else GameScene.targetedCell( c, delay );
 		}
 		Dungeon.hero.interrupt();
@@ -126,7 +130,7 @@ public class InvertedStrike extends FlavourBuff {
 					case STORM:    CellEmitter.get( c ).burst( SparkParticle.FACTORY, 5 ); break;
 					case FIRE:     CellEmitter.get( c ).burst( com.shatteredpixel.shatteredpixeldungeon.effects.particles.FlameParticle.FACTORY, 5 ); break;
 					case ICE:      CellEmitter.get( c ).burst( com.shatteredpixel.shatteredpixeldungeon.effects.MagicMissile.WhiteParticle.FACTORY, 5 ); break;
-					case ARCANE:   CellEmitter.get( c ).burst( com.shatteredpixel.shatteredpixeldungeon.effects.MageFX.Mote.RISE, 4 ); break;
+					case ARCANE: case CIRCLE: CellEmitter.get( c ).burst( com.shatteredpixel.shatteredpixeldungeon.effects.MageFX.Mote.RISE, 4 ); break;
 					default: break;
 				}
 			}
@@ -154,7 +158,7 @@ public class InvertedStrike extends FlavourBuff {
 				case WAVE:     Sample.INSTANCE.play( Assets.Sounds.BLAST, 0.8f, 0.8f ); PixelScene.shake( 2, 0.3f ); break;
 				case SHURIKEN: Sample.INSTANCE.play( Assets.Sounds.HIT_SLASH, 1f, 1.2f ); break;
 				case SPARK: case STORM: Sample.INSTANCE.play( Assets.Sounds.LIGHTNING ); break;
-				case ARCANE:   Sample.INSTANCE.play( Assets.Sounds.HIT_MAGIC, 1f, 0.8f ); break;
+				case ARCANE: case CIRCLE: Sample.INSTANCE.play( Assets.Sounds.HIT_MAGIC, 1f, 0.8f ); break;
 				case FIRE:     Sample.INSTANCE.play( Assets.Sounds.BURNING ); break;
 				case ICE:      Sample.INSTANCE.play( Assets.Sounds.SHATTER, 0.8f, 1f ); break;
 				default: break;
