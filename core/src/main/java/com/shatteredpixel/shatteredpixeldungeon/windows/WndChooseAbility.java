@@ -42,7 +42,8 @@ import com.watabou.utils.Random;
 
 public class WndChooseAbility extends Window {
 
-	private static final int WIDTH		= 130;
+	//모드: 좁은 휴대폰(135칸)에서 창틀 양옆이 잘리지 않게
+	private final int WIDTH		= (int) Math.min( 130, PixelScene.uiCamera.width - chrome.marginHor() );
 	private static final float GAP		= 2;
 
 	public WndChooseAbility(final KingsCrown crown, final Armor armor, final Hero hero){
