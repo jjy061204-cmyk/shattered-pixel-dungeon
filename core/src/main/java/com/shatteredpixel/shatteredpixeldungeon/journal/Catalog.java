@@ -252,7 +252,7 @@ public enum Catalog {
 
 		TRINKETS.addItems(Generator.Category.TRINKET.classes);
 
-		MISC_EQUIPMENT.addItems(BrokenSeal.class, SpiritBow.class, Waterskin.class, VelvetPouch.class, com.shatteredpixel.shatteredpixeldungeon.items.bags.FoodBag.class, com.shatteredpixel.shatteredpixeldungeon.items.bags.GearCase.class,
+		MISC_EQUIPMENT.addItems(BrokenSeal.class, com.shatteredpixel.shatteredpixeldungeon.items.CompleteSeal.class, com.shatteredpixel.shatteredpixeldungeon.items.ArcaneTome.class, SpiritBow.class, Waterskin.class, VelvetPouch.class, com.shatteredpixel.shatteredpixeldungeon.items.bags.FoodBag.class, com.shatteredpixel.shatteredpixeldungeon.items.bags.GearCase.class,
 				PotionBandolier.class, ScrollHolder.class, MagicalHolster.class, Amulet.class,
 				com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.AdventureRecord.class, com.shatteredpixel.shatteredpixeldungeon.items.armor.JourneySteps.class);
 
@@ -299,7 +299,7 @@ public enum Catalog {
 				IronKey.class, GoldenKey.class, CrystalKey.class, WornKey.class,
 				TrinketCatalyst.class, Stylus.class, Torch.class, Honeypot.class, Ankh.class,
 				CorpseDust.class, Embers.class, CeremonialCandle.class, DarkGold.class, EscapeCrystal.class, VaultBeacon.class, DwarfToken.class, ImpStatue.class,
-				GooBlob.class, TengusMask.class, MetalShard.class, com.shatteredpixel.shatteredpixeldungeon.items.quest.GolemHeart.class, KingsCrown.class, com.shatteredpixel.shatteredpixeldungeon.items.quest.DragonHorn.class,
+				GooBlob.class, TengusMask.class, com.shatteredpixel.shatteredpixeldungeon.items.SchoolGrimoire.class, MetalShard.class, com.shatteredpixel.shatteredpixeldungeon.items.quest.GolemHeart.class, KingsCrown.class, com.shatteredpixel.shatteredpixeldungeon.items.quest.DragonHorn.class,
 				com.shatteredpixel.shatteredpixeldungeon.items.quest.AbyssRoot.class, com.shatteredpixel.shatteredpixeldungeon.items.quest.LightDarkShard.class, com.shatteredpixel.shatteredpixeldungeon.items.quest.EarthCore.class,
 				LiquidMetal.class, ArcaneResin.class,
 				SealShard.class, BrokenStaff.class, CloakScrap.class, BowFragment.class, BrokenHilt.class, TornPage.class,

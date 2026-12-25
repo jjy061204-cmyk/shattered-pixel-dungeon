@@ -208,13 +208,17 @@ public class Tengu extends Mob {
 		return super.isAlive() || Dungeon.level.mobs.contains(this); //Tengu has special death rules, see prisonbosslevel.progress()
 	}
 
-	@Override
-	public void die( Object cause ) {
-		
-		//모드: 뒤집힌 던전에서는 두 번째 보스(광산)가 가면을 지님
+	//모드: 대마법사는 가면 대신 마법서 (Archmage)
+	protected void dropReward(){
 		if (Dungeon.hero.subClass == HeroSubClass.NONE) {
 			Dungeon.level.drop( new TengusMask(), pos ).sprite.drop();
 		}
+	}
+
+	@Override
+	public void die( Object cause ) {
+		
+		dropReward();
 		
 		GameScene.bossSlain();
 		super.die( cause );
@@ -238,7 +242,7 @@ public class Tengu extends Mob {
 		return new Ballistica( pos, enemy.pos, Ballistica.PROJECTILE).collisionPos == enemy.pos;
 	}
 	
-	private void jump() {
+	protected void jump() {
 		
 		//in case tengu hasn't had a chance to act yet
 		if (fieldOfView == null || fieldOfView.length != Dungeon.level.length()){

@@ -24,6 +24,7 @@ package com.shatteredpixel.shatteredpixeldungeon;
 public class Assets {
 
 	public static class Effects {
+		public static final String MAGE_FX       = "effects/mage_fx.png";   //모드: 마도사 마법 (tools/art-src/another/mage_fx.py)
 		public static final String DRAGON_FX = "effects/dragon_fx.png";
 		//영혼의 마법궁
 		public static final String ARCANE_HIT = "effects/arcane_hit.png";
@@ -147,6 +148,7 @@ public class Assets {
 		public static final String CHROME   = "interfaces/chrome.png";
 		public static final String ICONS    = "interfaces/icons.png";
 		public static final String STATUS   = "interfaces/status_pane.png";
+		public static final String MANA_BAR = "interfaces/mana_bar.png";   //모드: 마도사의 마나 바 (tools/art-src/another/mana_bar.py)
 		public static final String MENU     = "interfaces/menu_pane.png";
 		public static final String MENU_BTN = "interfaces/menu_button.png";
 		public static final String TOOLBAR  = "interfaces/toolbar.png";
@@ -322,7 +324,7 @@ public class Assets {
 		public static final String TAMER = "splashes/tamer.png";
 		public static final String GAMBLER = "splashes/gambler.png";
 		public static final String GAMBLER_MASTER = "splashes/gambler_master.png";
-		public static final String TAMER_SUMMONER = "splashes/tamer_summoner.png";
+		public static final String TAMER_SUMMONER = "splashes/summoner_robe.png";
 
 		public static final String SEWERS   = "splashes/sewers.jpg";
 		public static final String PRISON   = "splashes/prison.jpg";
@@ -374,6 +376,10 @@ public class Assets {
 
 		public static final String WARRIOR  = "sprites/warrior.png";
 		public static final String MAGE     = "sprites/mage.png";
+		//모드: 어나더 기사단장·마도사·갇힌 대마법사 — GPT 그림을 받기 전의 임시 그림 (tools/art-src/another/temp_heroes.py)
+		public static final String WARRIOR_KNIGHT = "sprites/knight_commander.png";
+		public static final String MAGE_MAGUS     = "sprites/magus.png";
+		public static final String ARCHMAGE       = "sprites/archmage.png";
 		public static final String ROGUE    = "sprites/rogue.png";
 		public static final String HUNTRESS = "sprites/huntress.png";
 		public static final String DUELIST  = "sprites/duelist.png";

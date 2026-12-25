@@ -1,4 +1,4 @@
-name: Second check
+name: Inverted check
 on: [push]
 permissions:
   contents: write

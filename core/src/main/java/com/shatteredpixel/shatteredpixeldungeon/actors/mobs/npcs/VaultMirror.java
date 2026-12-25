@@ -87,10 +87,15 @@ public class VaultMirror extends NPC {
 					((com.shatteredpixel.shatteredpixeldungeon.items.artifacts.CrimsonGrail) reward).fillLife();
 					break;
 				case WARRIOR: case TAMER:
-					reward = new BrokenSeal().upgrade().identify(false);
+					reward = (com.shatteredpixel.shatteredpixeldungeon.AnotherMode.isKnight(Dungeon.hero) ? new com.shatteredpixel.shatteredpixeldungeon.items.CompleteSeal() : new BrokenSeal()).upgrade().identify(false);
 					((BrokenSeal)reward).setGlyph(Armor.Glyph.random());
 					break;
 				case MAGE:
+					//모드: 마도사는 +3 마도서
+					if (com.shatteredpixel.shatteredpixeldungeon.AnotherMode.isMagus(Dungeon.hero)){
+						reward = new com.shatteredpixel.shatteredpixeldungeon.items.ArcaneTome().upgrade(3).identify(false);
+						break;
+					}
 					reward = new MagesStaff().upgrade(3).identify(false);
 					((MagesStaff)reward).enchant();
 					break;

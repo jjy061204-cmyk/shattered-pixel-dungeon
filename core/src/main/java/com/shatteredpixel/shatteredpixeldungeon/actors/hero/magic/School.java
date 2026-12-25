@@ -1,0 +1,48 @@
+/*
+ * Mirror Pixel Dungeon (Shattered Pixel Dungeon 모드)
+ * 어나더 마법사 '마도사'의 학파 (12-25): 대마법사의 마법서로 하나만 골라 익힘. 학파 하나 = 전직 하나(HeroSubClass)
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ */
+
+package com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic;
+
+import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
+import com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroSubClass;
+
+//학파를 더할 때: HeroSubClass에 전직 하나, 여기 한 줄, MageSpell에 마법 넷, MageCast에 효과, 문구(herosubclass·magespell)와 아이콘
+public enum School {
+
+	FIRE ( HeroSubClass.FIRE_SCHOOL,  0xFF8A3C ),
+	ICE  ( HeroSubClass.ICE_SCHOOL,   0x8ED8FF ),
+	STORM( HeroSubClass.STORM_SCHOOL, 0xFFE95A ),
+	EARTH( HeroSubClass.EARTH_SCHOOL, 0xD0A060 ),
+	STEEL( HeroSubClass.STEEL_SCHOOL, 0xC4CEDC ),
+	WIND ( HeroSubClass.WIND_SCHOOL,  0x9CF0C0 );
+
+	public final HeroSubClass sub;
+	public final int color;
+
+	School( HeroSubClass sub, int color ){
+		this.sub = sub;
+		this.color = color;
+	}
+
+	public static School of( Hero hero ){
+		return hero == null ? null : of( hero.subClass );
+	}
+
+	public static School of( HeroSubClass sub ){
+		for (School s : values()) if (s.sub == sub) return s;
+		return null;
+	}
+
+	public static HeroSubClass[] subClasses(){
+		HeroSubClass[] all = new HeroSubClass[values().length];
+		for (int i = 0; i < all.length; i++) all[i] = values()[i].sub;
+		return all;
+	}
+}

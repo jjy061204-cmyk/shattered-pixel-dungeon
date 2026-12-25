@@ -511,6 +511,13 @@ public class HeroSelectScene extends PixelScene {
 				align(heroDesc);
 			}
 
+			//모드: '어나더' 단추가 시작 단추를 덮지 않게, 자리가 모자라면 설명을 넓게 펴서 줄 수를 줄임
+			while (anotherShown && startBtn.top() < heroDesc.bottom() + anotherBtn.height() + 4 && heroDesc.maxWidth() + 10 <= leftPortion){
+				heroDesc.maxWidth(heroDesc.maxWidth()+10);
+				heroDesc.setPos(insets.left + (leftPortion - heroDesc.width())/2f, heroName.bottom() + 5);
+				align(heroDesc);
+			}
+
 			btnFade.visible = btnFade.active = true;
 
 			startBtn.visible = startBtn.active = true;
@@ -521,6 +528,8 @@ public class HeroSelectScene extends PixelScene {
 
 			anotherBtn.visible = anotherBtn.active = anotherShown;
 			anotherBtn.setPos(insets.left + (leftPortion - anotherBtn.width())/2f, heroDesc.bottom() + 3);
+			//그래도 모자라면 시작 단추 줄 오른쪽 끝에
+			if (anotherBtn.bottom() > startBtn.top()) anotherBtn.setPos(startBtn.right() + 21, startBtn.top());
 			align(anotherBtn);
 
 			btnOptions.visible = btnOptions.active = !SPDSettings.intro();

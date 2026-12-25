@@ -228,6 +228,7 @@ public enum Bestiary {
 
 		BOSSES.addEntities(Goo.class,
 				Tengu.class,
+				com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Archmage.class,
 				Pylon.class, DM300.class,
 				DwarfKing.class,
 				YogDzewa.Larva.class, YogFist.BurningFist.class, YogFist.SoiledFist.class, YogFist.RottingFist.class, YogFist.RustedFist.class,YogFist.BrightFist.class, YogFist.DarkFist.class, YogDzewa.class);

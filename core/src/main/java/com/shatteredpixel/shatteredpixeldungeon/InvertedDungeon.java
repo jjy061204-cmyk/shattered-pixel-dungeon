@@ -328,7 +328,7 @@ public class InvertedDungeon {
 		if (!on()) return;
 		int cell = boss.pos;
 		if (Dungeon.depth == 11 && Dungeon.hero.subClass == HeroSubClass.NONE){
-			Dungeon.level.drop( new TengusMask(), cell ).sprite.drop();
+			Dungeon.level.drop( AnotherMode.isMagus( Dungeon.hero ) ? new com.shatteredpixel.shatteredpixeldungeon.items.SchoolGrimoire() : new TengusMask(), cell ).sprite.drop();
 		} else if (Dungeon.depth == 21){
 			Dungeon.level.drop( new KingsCrown(), cell ).sprite.drop();
 		}

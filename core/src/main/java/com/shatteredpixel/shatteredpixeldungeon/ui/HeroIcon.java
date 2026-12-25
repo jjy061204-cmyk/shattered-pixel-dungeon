@@ -164,6 +164,22 @@ public class HeroIcon extends Image {
 	public static final int ART_NOVA        = 146;
 	public static final int ART_AURORA      = 147;
 
+	//모드: 어나더 마법사 '마도사' (12-25) — 192~219 마법 28개(MageSpell.ICON_BASE), 갑옷 능력
+	public static final int MANA_RELEASE    = 220;
+	//모드: 어나더 전사 '기사단장' — 자세 둘, 224~235 검술 기술 12개(SwordArt.ICON_BASE)
+	public static final int STANCE_ATTACK   = 221;
+	public static final int STANCE_GUARD    = 222;
+	//마도사의 학파 여섯과 기사단장의 검술 셋 (배경 있는 전직 아이콘)
+	public static final int FIRE_SCHOOL     = 236;
+	public static final int ICE_SCHOOL      = 237;
+	public static final int STORM_SCHOOL    = 238;
+	public static final int EARTH_SCHOOL    = 239;
+	public static final int STEEL_SCHOOL    = 240;
+	public static final int WIND_SCHOOL     = 241;
+	public static final int SOUTH_SWIFT     = 242;
+	public static final int EAST_IAI        = 243;
+	public static final int ROYAL_GUARD     = 244;
+
 	//모드: 번호로 바로 고르는 아이콘
 	public HeroIcon(int icon){
 		super( Assets.Interfaces.HERO_ICONS );

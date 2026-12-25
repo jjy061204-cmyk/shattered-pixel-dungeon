@@ -278,7 +278,7 @@ public class Armor extends EquipableItem {
 				BrokenSeal seal = oldArmor != null ? oldArmor.checkSeal() : null;
 				if (seal != null && (!cursed || (seal.getGlyph() != null && seal.getGlyph().curse()))){
 
-					GameScene.show(new WndOptions(new ItemSprite(ItemSpriteSheet.SEAL),
+					GameScene.show(new WndOptions(new ItemSprite(seal.image()),
 							Messages.titleCase(seal.trueName()),
 							Messages.get(Armor.class, "seal_transfer"),
 							Messages.get(Armor.class, "seal_transfer_yes"),
@@ -316,7 +316,8 @@ public class Armor extends EquipableItem {
 
 	@Override
 	public void activate(Char ch) {
-		if (seal != null) Buff.affect(ch, BrokenSeal.WarriorShield.class).setArmor(this);
+		//모드: 완전한 인장의 방어막은 KnightGuard가 맡음
+		if (seal != null && !(seal instanceof com.shatteredpixel.shatteredpixeldungeon.items.CompleteSeal)) Buff.affect(ch, BrokenSeal.WarriorShield.class).setArmor(this);
 	}
 
 	public void affixSeal(BrokenSeal seal){
@@ -330,7 +331,7 @@ public class Armor extends EquipableItem {
 		if (seal.getGlyph() != null){
 			inscribe(seal.getGlyph());
 		}
-		if (isEquipped(Dungeon.hero)){
+		if (isEquipped(Dungeon.hero) && !(seal instanceof com.shatteredpixel.shatteredpixeldungeon.items.CompleteSeal)){
 			Buff.affect(Dungeon.hero, BrokenSeal.WarriorShield.class).setArmor(this);
 		}
 	}
