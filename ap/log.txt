@@ -1,0 +1,292 @@
+Note: /home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/SPD-classes/src/main/java/com/watabou/noosa/TextInput.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+Note: /home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/desktop/src/main/java/com/shatteredpixel/shatteredpixeldungeon/AutoPlay.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+[Controllers] added manager for application, 1 managers active
+[GAME] @@ 당신은 던전의 25층으로 올라왔다.
+[GAME] @@ 던전의 23층으로 돌아왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 초보 탐험가 (6레벨 도달)
+AP START p03_text 화면층=23 level=HallsLevel feel=NONE view=8/8 lvl=6 HT=45 +1
+AP TEXT 클래스 1302
+AP TEXT 문제 actors.buffs.Fury → 당신은 화가 났습니다. 그리고 적들은 당신에게서 도망치는게 좋을 겁니다.  거대한 분노가 당신 속에서 타오르며, 당신이 가하는 물리 공격력을 50%% 만큼 증가시킵니다.  분노 효과는 당신의 체력이 50%% 이하로 떨어지면 항상 발동합니다.
+AP TEXT 문제 actors.hero.Belongings$Backpack → !!!NO TEXT FOUND!!!
+   못 만듦 actors.hero.abilities.Ratmogrify$TransmogRat java.lang.NullPointerException: Cannot invoke "com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob.name()" because "this.original" is null com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.Ratmogrify$TransmogRat.name(Ratmogrify.java:312)
+AP EXCEPTION in p03_text 마지막 창 
+java.lang.Exception: formatting error for the string: 현재 삼위일체의 성체 형상이 무기의 마법 또는 상형문자의 효과를 해당 장비를 착용하고 있는 것처럼 제공하고 있습니다.
+
+성체 형상은 현재 장착 중인 장비의 효과를 제공하지 않음에 주의하십시오.
+
+현재 효과: %1$s.
+
+남은 턴: %2$s.
+	at com.shatteredpixel.shatteredpixeldungeon.messages.Messages.format(Messages.java:186)
+	at com.shatteredpixel.shatteredpixeldungeon.messages.Messages.get(Messages.java:136)
+	at com.shatteredpixel.shatteredpixeldungeon.messages.Messages.get(Messages.java:122)
+	at com.shatteredpixel.shatteredpixeldungeon.actors.buffs.FlavourBuff.desc(FlavourBuff.java:37)
+	at com.shatteredpixel.shatteredpixeldungeon.actors.hero.spells.BodyForm$BodyFormBuff.desc(BodyForm.java:123)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.textOne(AutoPlay.java:1289)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.textStep(AutoPlay.java:1301)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.step(AutoPlay.java:1657)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.tick(AutoPlay.java:227)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:151)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.main(AutoPlay.java:120)
+Caused by: java.util.MissingFormatArgumentException: Format specifier '%2$s'
+	at java.base/java.util.Formatter.format(Formatter.java:2694)
+	at java.base/java.util.Formatter.format(Formatter.java:2625)
+	at java.base/java.lang.String.format(String.java:4186)
+	at com.shatteredpixel.shatteredpixeldungeon.messages.Messages.format(Messages.java:184)
+	... 13 more
+AP TEXT 문제 actors.hero.spells.BodyForm$BodyFormBuff → 현재 삼위일체의 성체 형상이 무기의 마법 또는 상형문자의 효과를 해당 장비를 착용하고 있는 것처럼 제공하고 있습니다.  성체 형상은 현재 장착 중인 장비의 효과를 제공하지 않음에 주의하십시오.  현재 효과: %1$s.  남은 턴: %2$s.
+AP EXCEPTION in p03_text 마지막 창 
+java.lang.Exception: formatting error for the string: 현재 삼위일체의 성체 형상이 무기의 마법 또는 상형문자의 효과를 해당 장비를 착용하고 있는 것처럼 제공하고 있습니다.
+
+성체 형상은 현재 장착 중인 장비의 효과를 제공하지 않음에 주의하십시오.
+
+현재 효과: %1$s.
+
+남은 턴: %2$s.
+	at com.shatteredpixel.shatteredpixeldungeon.messages.Messages.format(Messages.java:186)
+	at com.shatteredpixel.shatteredpixeldungeon.messages.Messages.get(Messages.java:136)
+	at com.shatteredpixel.shatteredpixeldungeon.messages.Messages.get(Messages.java:122)
+	at com.shatteredpixel.shatteredpixeldungeon.actors.buffs.FlavourBuff.desc(FlavourBuff.java:37)
+	at com.shatteredpixel.shatteredpixeldungeon.actors.hero.spells.BodyForm$BodyFormBuff.desc(BodyForm.java:123)
+	at com.shatteredpixel.shatteredpixeldungeon.windows.WndInfoBuff.<init>(WndInfoBuff.java:50)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.textOne(AutoPlay.java:1289)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.textStep(AutoPlay.java:1301)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.step(AutoPlay.java:1657)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.tick(AutoPlay.java:227)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:151)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.main(AutoPlay.java:120)
+Caused by: java.util.MissingFormatArgumentException: Format specifier '%2$s'
+	at java.base/java.util.Formatter.format(Formatter.java:2694)
+	at java.base/java.util.Formatter.format(Formatter.java:2625)
+	at java.base/java.lang.String.format(String.java:4186)
+	at com.shatteredpixel.shatteredpixeldungeon.messages.Messages.format(Messages.java:184)
+	... 14 more
+AP TEXT 문제 actors.hero.spells.HolyLance$HolyLanceVFX 이름 → !!!NO TEXT FOUND!!!
+AP TEXT 문제 actors.hero.spells.HolyLance$HolyLanceVFX → !!!NO TEXT FOUND!!!
+AP TEXT 문제 actors.hero.spells.HolyLance$HolyLanceVFX 이름 → !!!NO TEXT FOUND!!!
+AP TEXT 문제 actors.hero.spells.HolyLance$HolyLanceVFX → !!!NO TEXT FOUND!!!
+AP EXCEPTION in p03_text 마지막 창 
+java.lang.NullPointerException: Cannot invoke "java.lang.Class.newInstance()" because "c" is null
+	at com.badlogic.gdx.utils.reflect.ClassReflection.newInstance(ClassReflection.java:93)
+	at com.watabou.utils.Reflection.newInstance(Reflection.java:40)
+	at com.shatteredpixel.shatteredpixeldungeon.actors.hero.spells.RecallInscription$UsedItemTracker.desc(RecallInscription.java:158)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.textOne(AutoPlay.java:1289)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.textStep(AutoPlay.java:1301)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.step(AutoPlay.java:1657)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.tick(AutoPlay.java:227)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:151)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.main(AutoPlay.java:120)
+   못 만듦 actors.hero.spells.RecallInscription$UsedItemTracker java.lang.NullPointerException: Cannot invoke "com.shatteredpixel.shatteredpixeldungeon.items.Item.name()" because the return value of "com.watabou.utils.Reflection.newInstance(java.lang.Class)" is null com.shatteredpixel.shatteredpixeldungeon.actors.hero.spells.RecallInscription$UsedItemTracker.desc(RecallInscription.java:158)
+AP EXCEPTION in p03_text 마지막 창 
+java.lang.Exception: formatting error for the string: 현재 삼위일체의 성령 형상이 아이템의 효과를 해당 장비를 착용하고 있는 것처럼 제공하고 있습니다.
+
+성령 형상은 현재 착용 중인 장비의 효과를 제공하지 않음에 주의하십시오.
+
+현재 효과: %1$s.
+
+남은 턴: %2$s.
+	at com.shatteredpixel.shatteredpixeldungeon.messages.Messages.format(Messages.java:186)
+	at com.shatteredpixel.shatteredpixeldungeon.messages.Messages.get(Messages.java:136)
+	at com.shatteredpixel.shatteredpixeldungeon.messages.Messages.get(Messages.java:122)
+	at com.shatteredpixel.shatteredpixeldungeon.actors.buffs.FlavourBuff.desc(FlavourBuff.java:37)
+	at com.shatteredpixel.shatteredpixeldungeon.actors.hero.spells.SpiritForm$SpiritFormBuff.desc(SpiritForm.java:175)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.textOne(AutoPlay.java:1289)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.textStep(AutoPlay.java:1301)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.step(AutoPlay.java:1657)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.tick(AutoPlay.java:227)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:151)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.main(AutoPlay.java:120)
+Caused by: java.util.MissingFormatArgumentException: Format specifier '%2$s'
+	at java.base/java.util.Formatter.format(Formatter.java:2694)
+	at java.base/java.util.Formatter.format(Formatter.java:2625)
+	at java.base/java.lang.String.format(String.java:4186)
+	at com.shatteredpixel.shatteredpixeldungeon.messages.Messages.format(Messages.java:184)
+	... 13 more
+AP TEXT 문제 actors.hero.spells.SpiritForm$SpiritFormBuff → 현재 삼위일체의 성령 형상이 아이템의 효과를 해당 장비를 착용하고 있는 것처럼 제공하고 있습니다.  성령 형상은 현재 착용 중인 장비의 효과를 제공하지 않음에 주의하십시오.  현재 효과: %1$s.  남은 턴: %2$s.
+AP EXCEPTION in p03_text 마지막 창 
+java.lang.Exception: formatting error for the string: 현재 삼위일체의 성령 형상이 아이템의 효과를 해당 장비를 착용하고 있는 것처럼 제공하고 있습니다.
+
+성령 형상은 현재 착용 중인 장비의 효과를 제공하지 않음에 주의하십시오.
+
+현재 효과: %1$s.
+
+남은 턴: %2$s.
+	at com.shatteredpixel.shatteredpixeldungeon.messages.Messages.format(Messages.java:186)
+	at com.shatteredpixel.shatteredpixeldungeon.messages.Messages.get(Messages.java:136)
+	at com.shatteredpixel.shatteredpixeldungeon.messages.Messages.get(Messages.java:122)
+	at com.shatteredpixel.shatteredpixeldungeon.actors.buffs.FlavourBuff.desc(FlavourBuff.java:37)
+	at com.shatteredpixel.shatteredpixeldungeon.actors.hero.spells.SpiritForm$SpiritFormBuff.desc(SpiritForm.java:175)
+	at com.shatteredpixel.shatteredpixeldungeon.windows.WndInfoBuff.<init>(WndInfoBuff.java:50)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.textOne(AutoPlay.java:1289)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.textStep(AutoPlay.java:1301)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.step(AutoPlay.java:1657)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.tick(AutoPlay.java:227)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:151)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.main(AutoPlay.java:120)
+Caused by: java.util.MissingFormatArgumentException: Format specifier '%2$s'
+	at java.base/java.util.Formatter.format(Formatter.java:2694)
+	at java.base/java.util.Formatter.format(Formatter.java:2625)
+	at java.base/java.lang.String.format(String.java:4186)
+	at com.shatteredpixel.shatteredpixeldungeon.messages.Messages.format(Messages.java:184)
+	... 14 more
+   못 만듦 actors.hero.spells.Stasis$StasisBuff java.lang.NullPointerException: Cannot invoke "com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob.name()" because "this.stasisAlly" is null com.shatteredpixel.shatteredpixeldungeon.actors.hero.spells.Stasis$StasisBuff.desc(Stasis.java:147)
+   못 만듦 actors.mobs.CrystalCore java.lang.ArrayIndexOutOfBoundsException: Index -48 out of bounds for length 2021 com.shatteredpixel.shatteredpixeldungeon.actors.mobs.CrystalCore.armored(CrystalCore.java:495)
+   못 만듦 actors.mobs.CrystalMimic java.lang.NullPointerException: Cannot invoke "java.util.ArrayList.iterator()" because "this.items" is null com.shatteredpixel.shatteredpixeldungeon.actors.mobs.CrystalMimic.description(CrystalMimic.java:71)
+AP TEXT 문제 actors.mobs.GnollGeomancer$Boulder 이름 → !!!NO TEXT FOUND!!!
+AP TEXT 문제 actors.mobs.GnollGeomancer$Boulder → !!!NO TEXT FOUND!!!
+AP TEXT 문제 actors.mobs.GnollGeomancer$Boulder 이름 → !!!NO TEXT FOUND!!!
+AP TEXT 문제 actors.mobs.GnollGeomancer$Boulder → !!!NO TEXT FOUND!!!
+AP TEXT 문제 actors.mobs.npcs.DirectableAlly 이름 → !!!NO TEXT FOUND!!!
+AP TEXT 문제 actors.mobs.npcs.DirectableAlly → !!!NO TEXT FOUND!!!
+AP TEXT 문제 items.ChipCase$ShotChip → !!!NO TEXT FOUND!!!
+AP TEXT 문제 items.ChipCase$ShotChip → !!!NO TEXT FOUND!!!
+AP TEXT 문제 items.ExplorerToolbag$Parcel → !!!NO TEXT FOUND!!!
+AP TEXT 문제 items.ExplorerToolbag$Parcel → !!!NO TEXT FOUND!!!
+AP TEXT 문제 items.Item 이름 → !!!NO TEXT FOUND!!!
+AP TEXT 문제 items.Item → !!!NO TEXT FOUND!!!
+AP TEXT 문제 items.Item 이름 → !!!NO TEXT FOUND!!!
+AP TEXT 문제 items.Item → !!!NO TEXT FOUND!!!
+AP TEXT 문제 items.artifacts.Artifact 이름 → !!!NO TEXT FOUND!!!
+AP TEXT 문제 items.artifacts.Artifact → !!!NO TEXT FOUND!!!
+AP TEXT 문제 items.artifacts.Artifact 이름 → !!!NO TEXT FOUND!!!
+AP TEXT 문제 items.artifacts.Artifact → !!!NO TEXT FOUND!!!
+AP TEXT 문제 items.artifacts.GamblerDeck$ThrownCard → !!!NO TEXT FOUND!!!
+AP TEXT 문제 items.artifacts.GamblerDeck$ThrownCard → !!!NO TEXT FOUND!!!
+AP TEXT 문제 items.bags.Bag → !!!NO TEXT FOUND!!!
+AP TEXT 문제 items.journal.AlchemyPage → 연금술과 관련된 도서에서 찢겨 나온 페이지입니다.  글자가 거리를 두고서는 도저히 읽을 수 없을 정도로 작게 쓰여져 있으며, 제목만 겨우 읽을 수 있을 정도입니다.  제목은 _"!!!NO TEXT FOUND!!!"_ 라고 쓰여 있습니다.
+AP TEXT 문제 items.journal.GuidePage → 모험가의 가이드에서 뜯겨져 나온 페이지입니다.  대부분의 글자는 멀리서 알아볼 순 없지만, 해당 페이지의 제목은 겨우 읽을 수 있을 정도입니다.  _"!!!NO TEXT FOUND!!!"_ 라고 쓰여 있습니다.
+AP TEXT 문제 items.potions.Potion 이름 → !!!NO TEXT FOUND!!!
+AP TEXT 문제 items.potions.Potion → !!!NO TEXT FOUND!!!
+AP TEXT 문제 items.rings.Ring 이름 → !!!NO TEXT FOUND!!!
+AP TEXT 문제 items.rings.Ring → !!!NO TEXT FOUND!!!  
+[GAME] @@ 배지 해금: 초급 연구자 (일지에 40개의 항목 작성)
+AP TEXT 문제 items.wands.WandOfRegrowth$Dewcatcher$Seed 이름 → !!!NO TEXT FOUND!!!
+AP TEXT 문제 items.wands.WandOfRegrowth$Seedpod$Seed 이름 → !!!NO TEXT FOUND!!!
+AP TEXT 문제 items.weapon.melee.MeleeWeapon 이름 → !!!NO TEXT FOUND!!!
+AP TEXT 문제 items.weapon.melee.MeleeWeapon → !!!NO TEXT FOUND!!!  보통 이 _0티어_ 무기는 _0-5의 피해_를 입히며 _힘이 8이상_이어야 제대로 다룰 수 있습니다.
+AP TEXT 문제 items.weapon.melee.MeleeWeapon 이름 → !!!NO TEXT FOUND!!!
+AP TEXT 문제 items.weapon.melee.MeleeWeapon → !!!NO TEXT FOUND!!!  이 _0티어_ 무기는 _0-5의 피해_를 입히며 _힘이 8이상_이어야 제대로 다룰 수 있습니다. 힘이 더 강한 덕분에, 이 무기로 공격할 때 _0-12의 추가 피해_ 를 얻습니다.
+AP TEXT 문제 items.weapon.missiles.HurledItem 이름 → !!!NO TEXT FOUND!!!
+AP TEXT 문제 items.weapon.missiles.HurledItem → !!!NO TEXT FOUND!!!  이 _0티어_ 투척 무기 세트는 _10-28의 피해_를 입히며 _힘이 8이상_이어야 제대로 다룰 수 있습니다. 힘이 더 강한 덕분에, 이 무기로 공격할 때 _0-12의 추가 피해_ 를 얻습니다.  투척 무기는 원거리에서 더욱 정확하지만, 근접한 거리에서는 부정확합니다.  이 투척 무기 세트는 하나가 부서지기까지 _8/8_ 번 사용할 수 있습니다.
+AP TEXT 문제 plants.Plant$Seed 이름 → !!!NO TEXT FOUND!!!
+AP TEXT 문제 plants.Plant$Seed → 이 씨앗을 원하는 곳에다 던져 식물을 자라게 할 수 있습니다.  !!!NO TEXT FOUND!!!
+AP TEXT 모두 5503 문제 45 못 만듦 5 화면 높이 300
+   높이 몹 붉은 고룡 120x279
+   높이 아이템 이차원 소환서 120x249
+   높이 갑옷 기술 정령왕 소환 120x239
+   높이 갑옷 기술 생명선 120x226
+   높이 전직 운명의 딜러 120x219
+   높이 전직 형상 기사 120x219
+   높이 전직 투척수 120x212
+   높이 특성 성령 형상 120x211
+   높이 아이템 탐험가의 도구가방 120x209
+   높이 전직 비검 기사 120x206
+   높이 전직 에테르 기사 120x206
+   높이 갑옷 기술 진조의 왕관 120x206
+   높이 갑옷 기술 운명의 동전 120x199
+   높이 특성 신성한 개입 120x198
+   높이 아이템 테이밍 캡슐 120x196
+   높이 전직 하이 롤러 120x193
+   높이 전직 저격수 120x193
+   높이 전직 자객 120x193
+   높이 전직 지휘관 120x186
+   높이 전직 검투사 120x186
+   높이 아이템 침식된 편곤 120x183
+   높이 아이템 침식된 철퇴 120x183
+   높이 아이템 침식된 쇠뇌 120x183
+   높이 아이템 숲의 완드 120x183
+   높이 몹 요그제바 120x181
+   높이 전직 정령 계약자 120x179
+   높이 몹 거대한 원소 정령 120x179
+   높이 전직 진조 흡혈귀 120x173
+   높이 몹 성소의 수호 거상 120x173
+   높이 특성 피의 옥좌 120x171
+   높이 특성 정지 120x171
+   높이 특성 재배치 광선 120x171
+   높이 특성 성심 형상 120x171
+   높이 아이템 에테르 점토 120x169
+   높이 아이템 침식된 언월도 120x169
+   높이 아이템 침식된 전투 도끼 120x169
+   높이 아이템 아카식 레코드 120x169
+   높이 갑옷 기술 에테르 갑주 120x166
+   높이 갑옷 기술 심장 꿰뚫기 120x166
+   높이 전직 피의 지배자 120x166
+[GAME] @@ 배지 해금: 초보 인챈터 (강화 수치 3레벨 이상 도달)
+AP COIN 창 forest 128x166 화면 135x300 넘침={}
+AP COIN 창 foresthelp 120x218 화면 135x300 넘침={}
+AP COIN 창 wand 120x209 화면 135x300 넘침={}
+AP COIN 창 ether 124x136 화면 135x300 넘침={}
+AP COIN 창 formquick 124x120 화면 135x300 넘침={}
+AP COIN 창 clay 120x169 화면 135x300 넘침={}
+AP COIN 창 slots 130x181 화면 135x300 넘침={}
+AP COIN 창 platinum 128x257 화면 135x300 넘침={}
+AP COIN 창 deck 125x170 화면 135x300 넘침={}
+AP COIN 창 deckinfo 120x97 화면 135x300 넘침={}
+[GAME] ++ 딜러의 장비 가방을(를) 획득했다!
+AP COIN 창 gacha 125x162 화면 135x300 넘침={}
+AP COIN 창 뽑기 정보 125x230 화면 135x300 넘침={}
+AP COIN 창 auction 125x230 화면 135x300 넘침={}
+AP COIN 창 master 125x230 화면 135x300 넘침={}
+AP COIN 창 tamer 124x186 화면 135x300 넘침={Lv.24 원거리 5성=tamer 81.600006~126.600006 / 0.0~124.0 세로 36.2~40.8 / 34.2~60.2, 비어 있음=tamer 49.1~74.9 / 0.0~124.0 세로 175.2~179.8 / 0.0~150.0}
+AP COIN 창 partner 123x211 화면 135x300 넘침={}
+AP COIN 창 teach 123x182 화면 135x300 넘침={}
+AP COIN 창 teachgen 123x282 화면 135x300 넘침={}
+AP COIN 창 command 124x167 화면 135x300 넘침={}
+AP COIN 창 capsule 120x242 화면 135x300 넘침={}
+AP COIN 창 sbook 120x238 화면 135x300 넘침={}
+AP COIN 창 summon 117x211 화면 135x300 넘침={}
+AP COIN 창 summonteach 117x230 화면 135x300 넘침={}
+AP FIT 세로 창 168개, 가장 높은 창 231 (슬라임) / 화면 135x300, 넘친 글자 0
+AP TAMER 창 가장 높이 282 넘침 {}
+AP COIN 창 tome 120x262 화면 135x300 넘침={}
+AP COIN 창 contract 130x85 화면 135x300 넘침={}
+AP COIN 창 seal 120x103 화면 135x300 넘침={}
+AP COIN 창 talent 120x72 화면 135x300 넘침={}
+AP COIN 창 grail 120x98 화면 135x300 넘침={}
+AP COIN 창 grailinfo 120x110 화면 135x300 넘침={}
+AP COIN 창 excalibur 132x156 화면 135x300 넘침={}
+AP COIN 창 excaliburinfo 120x123 화면 135x300 넘침={}
+AP COIN 창 stormaegis 120x130 화면 135x300 넘침={}
+AP COIN 창 saingeom 120x150 화면 135x300 넘침={}
+AP COIN 창 abyss 120x114 화면 135x300 넘침={}
+AP COIN 창 routes 120x126 화면 135x300 넘침={}
+AP COIN 창 challenge 120x185 화면 135x300 넘침={}
+AP COIN 창 영웅 정보 120x184 화면 135x300 넘침={}
+AP COIN 창 subclass 120x219 화면 135x300 넘침={}
+   갑옷 영웅의 도약 · 기사단장은 지정한 장소에 _영웅의 도약_을 사용하여 적들과 위험 요소를 뛰어넘을 수 있습니다.
+   갑옷 충격파 · 기사단장은 땅을 내리쳐 부채꼴 모양의 범위에 _충격파_ 를 발산할 수 있습니다. 충격파에 휘말린 적들은 피해를 입고 불구가 됩니다.
+   갑옷 인내 · 기사단장은 _인내_하여 몇 턴을 보내는 대신 높은 피해 저항력을 얻습니다. 그리고 나서 그가 견뎌낸 피해에 비례한 추가 피해를 입힙니다.
+   갑옷 마력 해방 · 마도사가 마력의 흐름을 해방하여 _마나를 회복_합니다. 또한 잠시 동안 마법의 마나 소모량이 크게 감소하고 피해가 증가합니다.
+AP TEXT 어나더 둘 문제 0
+AP DONE
