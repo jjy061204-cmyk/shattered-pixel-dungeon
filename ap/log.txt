@@ -1,0 +1,57 @@
+Note: /home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/SPD-classes/src/main/java/com/watabou/noosa/TextInput.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+Note: /home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/desktop/src/main/java/com/shatteredpixel/shatteredpixeldungeon/AutoPlay.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+[Controllers] added manager for application, 1 managers active
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] @@ 던전의 3층으로 돌아왔다.
+[GAME] ** 당신은 진한 풀 냄새를 맡았다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 초보 탐험가 (6레벨 도달)
+AP START n03_tamerarts SewerLevel 도전=0
+AP TARTS 능력 맹수 기승 짐승 떼의 질주 사냥 개시 동료 6/6
+[GAME] 가라, 놀 정찰병!
+[GAME] ++ 당신은 놀 정찰병의 등에 올라탔다!
+AP CHECK 좋음 기승: 탈것 com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Gnoll@4d15107f 속도 1.0→1.5 충전 65.2 | 주머니쥐(E) 400/400@-1,2 쫓음
+AP CHECK 좋음 기승: 대신 맞음 영웅 135→135 탈것 155→130
+AP TARTS 달린 뒤 영웅 4,-1 맹수 기승 | 주머니쥐(E) 400/400@0,0 쫓음
+AP COIN 창 armor 120x97 화면 135x300 넘침={}
+[GAME] @@ 던전의 3층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 당신은 진한 풀 냄새를 맡았다.
+AP CHECK 좋음 기승: 저장 뒤 com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Gnoll@2b72cb8a 맹수 기승
+AP CHECK 좋음 기승: 내리기는 공짜 100.0
+AP CHECK 좋음 기승: 내린 뒤 나와 있는 동료 1 | 주머니쥐(E) 400/400@1,0 쫓음 | 놀 정찰병(A) 130/155@2,-1 쫓음 테이머의 동료
+[GAME] @@ 배지 해금: 초보 몬스터 사냥꾼 (한 판에 적 10마리 처치)
+[GAME] ++ 당신은 흡혈 박쥐의 등에 올라탔다!
+AP CHECK 좋음 기승: 박쥐는 날아다님 true
+[GAME] ** 흡혈 박쥐이(가) 당신을 감싸다 쓰러졌다!
+AP CHECK 좋음 기승: 탈것이 쓰러지면 내림 영웅 128/135 탈것 0 날기 false
+AP CHECK 좋음 질주: 맞은 적 3 영웅 -4,0→0,0 충전 65.2 | 주머니쥐(E) 1950/2000@4,1 불구 | 주머니쥐(E) 1950/2000@2,-1 불구 | 주머니쥐(E) 1951/2000@3,0 불구
+AP TARTS 위로 질주 | 주머니쥐(E) 1969/2000@0,-2
+[GAME] 가라, 슬라임!
+[GAME] 가라, 하수구 게!
+AP CHECK 좋음 사냥: 사냥감 2956 사냥감 속박 곁의 동료 2 | 슬라임(A) 6/9@2,-1 쫓음 테이머의 동료 | 하수구 게(A) 149/149@2,0 쫓음 테이머의 동료 | 놀 정찰병(E) 2956/3000@3,0 쫓음 사냥감 속박
+[GAME] ++ 놀 정찰병을(를) 포획했다! (Lv.2)
+[GAME] ++ 슬라임의 레벨이 2로 올랐다!
+[GAME] 능력치 변화: 체력 +4, 공격력 +19%, 정확성 +1, 회피 +1, 방어력 +0
+AP CHECK 좋음 사냥: 포획 5→6 충전 65.2→75.7
+AP COIN 창 ability0 120x159 화면 135x300 넘침={}
+AP COIN 창 ability1 120x140 화면 135x300 넘침={}
+AP COIN 창 ability2 120x153 화면 135x300 넘침={}
+AP COIN 창 choose 123x145 화면 135x300 넘침={}
+AP TARTS 끝 문제 0
+AP DONE
