@@ -1915,6 +1915,9 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		if (!ab.visible || ab.left() < 0 || ab.right() > cm.width || ab.bottom() > cm.height) bad++;
 		if (st.visible && ab.left() < st.right() && ab.right() > st.left() && ab.top() < st.bottom() && ab.bottom() > st.top()) bad++;
 		if (st.visible != (want != null)) bad++;
+		com.shatteredpixel.shatteredpixeldungeon.ui.RenderedTextBlock hn = (com.shatteredpixel.shatteredpixeldungeon.ui.RenderedTextBlock) hsField( "heroName" ), hd = (com.shatteredpixel.shatteredpixeldungeon.ui.RenderedTextBlock) hsField( "heroDesc" );
+		if (hn != null && want == null && !hn.text().isEmpty() && (hn.visible || hd.visible)) bad++;
+		if (hn != null && want != null && (!hn.visible || !hd.visible || (ab.top() < hd.bottom() && ab.left() < hd.right() && ab.right() > hd.left()))) bad++;
 		log( "AUI " + (auiWide ? "가로 " : "세로 ") + what + " 고른 영웅 " + GamesInProgress.selectedClass + " 어나더 " + AnotherMode.selected + " 단추 " + ab.left() + "," + ab.top() + (bad > 0 ? " 문제 " + bad : " 좋음") + r );
 	}
 	void auiStep() throws Exception {

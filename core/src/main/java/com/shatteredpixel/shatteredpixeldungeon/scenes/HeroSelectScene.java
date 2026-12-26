@@ -493,6 +493,7 @@ public class HeroSelectScene extends PixelScene {
 
 		if (landscape()) {
 
+			heroName.visible = heroDesc.visible = true;
 			heroName.text(Messages.titleCase(clTitle));
 			heroName.hardlight(Window.TITLE_COLOR);
 			heroName.setPos(insets.left + (leftPortion - heroName.width() - 20)/2f, heroName.top());
@@ -615,8 +616,7 @@ public class HeroSelectScene extends PixelScene {
 		btnOptions.visible = btnOptions.active = false;
 		optionsPane.visible = optionsPane.active = false;
 		if (landscape()){
-			heroName.text("");
-			heroDesc.text("");
+			heroName.visible = heroDesc.visible = false;
 			btnFade.visible = btnFade.active = false;
 		}
 		placeAnotherBtn();
