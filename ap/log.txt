@@ -1,0 +1,252 @@
+Note: /home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/SPD-classes/src/main/java/com/watabou/noosa/TextInput.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+Note: /home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/desktop/src/main/java/com/shatteredpixel/shatteredpixeldungeon/AutoPlay.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+[Controllers] added manager for application, 1 managers active
+[GAME] @@ 당신은 던전의 25층으로 올라왔다.
+[GAME] @@ 던전의 1층으로 돌아왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 초보 탐험가 (6레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 능숙한 탐험가 (12레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 베테랑 탐험가 (18레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 마스터 탐험가 (24레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+AP START p25_champ1 화면층=1 level=SewerLevel feel=NONE view=8/8 lvl=28 HT=155 +8
+[GAME] @@ 던전의 1층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 성문을 지나자 텅 빈 광장이 나타났다. 한가운데에서 누군가가 당신을 기다리고 있다.
+AP CHAMP TowerArchmage 마탑 대마법사 체력 700
+[GAME] -- 마탑 대마법사: "놀랍군. 그만한 어둠을 담고도 그릇이 깨지지 않다니. 연구는 자네가 쓰러진 뒤에 하도록 하지." 
+[GAME] ** 뒤따라온 병사들이 궤짝을 쌓아 돌아갈 길을 막았다!
+AP   t21 boss=TowerArchmage 700+0/700 enemies=0 taken=0 max=0
+AP   t41 boss=TowerArchmage 643+0/700 enemies=0 taken=4 max=4
+AP   t61 boss=TowerArchmage 575+0/700 enemies=0 taken=4 max=4
+AP   t81 boss=TowerArchmage 545+0/700 enemies=0 taken=4 max=4
+AP   t101 boss=TowerArchmage 412+0/700 enemies=0 taken=10 max=6
+AP   t121 boss=TowerArchmage 412+0/700 enemies=0 taken=10 max=6
+[GAME] -- 마탑 대마법사: "마탑이여, 내 부름에 답하라!" 
+AP   t141 boss=TowerArchmage 350+69/700 enemies=0 taken=10 max=6
+AP   t161 boss=TowerArchmage 350+49/700 enemies=0 taken=10 max=6
+AP   t181 boss=TowerArchmage 350+29/700 enemies=0 taken=10 max=6
+AP   t201 boss=TowerArchmage 350+9/700 enemies=0 taken=10 max=6
+AP   t221 boss=TowerArchmage 350+4/700 enemies=0 taken=10 max=6
+AP   t241 boss=TowerArchmage 350+1/700 enemies=0 taken=10 max=6
+AP   t261 boss=TowerArchmage 322+0/700 enemies=0 taken=10 max=6
+AP   t281 boss=TowerArchmage 251+0/700 enemies=0 taken=10 max=6
+AP   t301 boss=TowerArchmage 251+0/700 enemies=0 taken=10 max=6
+AP   t321 boss=TowerArchmage 251+0/700 enemies=0 taken=10 max=6
+AP   t341 boss=TowerArchmage 251+0/700 enemies=0 taken=10 max=6
+AP   t361 boss=TowerArchmage 251+0/700 enemies=0 taken=10 max=6
+AP   t381 boss=TowerArchmage 251+0/700 enemies=0 taken=10 max=6
+AP   t401 boss=TowerArchmage 251+0/700 enemies=0 taken=10 max=6
+AP   t421 boss=TowerArchmage 251+0/700 enemies=0 taken=10 max=6
+AP   t441 boss=TowerArchmage 251+0/700 enemies=0 taken=10 max=6
+AP   t461 boss=TowerArchmage 197+0/700 enemies=0 taken=10 max=6
+AP   t481 boss=TowerArchmage 197+0/700 enemies=0 taken=10 max=6
+AP   t501 boss=TowerArchmage 157+0/700 enemies=0 taken=10 max=6
+AP   t521 boss=TowerArchmage 95+0/700 enemies=0 taken=10 max=6
+AP   t541 boss=TowerArchmage 95+0/700 enemies=0 taken=10 max=6
+AP   t561 boss=TowerArchmage 63+0/700 enemies=0 taken=10 max=6
+AP   t581 boss=TowerArchmage 63+0/700 enemies=0 taken=10 max=6
+AP CHAMP 못 끝냄 591 받은 피해 10 기술 {0=88, 1=94, 2=40, 3=99, 4=48, 5=105}
+[GAME] -- 마탑 대마법사: "이 마력은... 계산과... 다르군..." 
+[GAME] ++ 광장 너머의 쇠창살이 올라가고 성문이 열렸다!
+[GAME] 당신은 마탑 대마법사을(를) 쓰러뜨렸다.
+AP CHAMP 이김 592턴 받은 피해 10 가장 큰 6 갇힘 0 피함 428 기술 {0=88, 1=94, 2=40, 3=99, 4=48, 5=105} 문 열림=true 잠김=false 남은 몹 0
+AP CHAMP 결말 창 
+AP COIN 창 end 144x126 화면 400x180 넘침={}
+AP END p25_champ1 turns=595 taken=10 maxHit=6 dodges=428 trapped=0 events={}
+[GAME] @@ 던전의 1층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+AP START p25_champ3 화면층=1 level=SewerLevel feel=NONE view=8/8 lvl=28 HT=155 +8
+[GAME] @@ 던전의 1층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 성문을 지나자 텅 빈 광장이 나타났다. 한가운데에서 누군가가 당신을 기다리고 있다.
+AP CHAMP ElfArcher 엘프 궁수 체력 650
+[GAME] -- 엘프 궁수: "숲이 떨고 있어. 네가 걸어온 자리마다 풀이 시들었단다." 
+[GAME] ** 뒤따라온 병사들이 궤짝을 쌓아 돌아갈 길을 막았다!
+AP   t21 boss=ElfArcher 571+0/650 enemies=0 taken=5 max=5
+AP   t41 boss=ElfArcher 531+0/650 enemies=0 taken=5 max=5
+AP   t61 boss=ElfArcher 397+0/650 enemies=0 taken=5 max=5
+AP   t81 boss=ElfArcher 397+0/650 enemies=0 taken=5 max=5
+[GAME] -- 엘프 궁수: "바람이여, 내 화살을 인도해 다오!" 
+AP   t101 boss=ElfArcher 325+0/650 enemies=0 taken=5 max=5
+AP   t121 boss=ElfArcher 281+0/650 enemies=0 taken=5 max=5
+AP   t141 boss=ElfArcher 257+0/650 enemies=0 taken=5 max=5
+AP   t161 boss=ElfArcher 257+0/650 enemies=0 taken=5 max=5
+AP   t181 boss=ElfArcher 257+0/650 enemies=0 taken=5 max=5
+AP   t201 boss=ElfArcher 257+0/650 enemies=0 taken=5 max=5
+AP   t221 boss=ElfArcher 257+0/650 enemies=0 taken=5 max=5
+AP   t241 boss=ElfArcher 257+0/650 enemies=0 taken=5 max=5
+AP   t261 boss=ElfArcher 257+0/650 enemies=0 taken=5 max=5
+AP   t281 boss=ElfArcher 221+0/650 enemies=0 taken=5 max=5
+AP   t301 boss=ElfArcher 221+0/650 enemies=0 taken=5 max=5
+AP   t321 boss=ElfArcher 221+0/650 enemies=0 taken=5 max=5
+AP   t341 boss=ElfArcher 221+0/650 enemies=0 taken=5 max=5
+AP   t361 boss=ElfArcher 221+0/650 enemies=0 taken=5 max=5
+AP   t381 boss=ElfArcher 221+0/650 enemies=0 taken=5 max=5
+AP   t401 boss=ElfArcher 221+0/650 enemies=0 taken=5 max=5
+AP   t421 boss=ElfArcher 221+0/650 enemies=0 taken=5 max=5
+AP   t441 boss=ElfArcher 221+0/650 enemies=0 taken=5 max=5
+AP   t461 boss=ElfArcher 221+0/650 enemies=0 taken=5 max=5
+AP   t481 boss=ElfArcher 221+0/650 enemies=0 taken=5 max=5
+AP   t501 boss=ElfArcher 221+0/650 enemies=0 taken=5 max=5
+AP   t521 boss=ElfArcher 173+0/650 enemies=0 taken=5 max=5
+AP   t541 boss=ElfArcher 173+0/650 enemies=0 taken=5 max=5
+AP   t561 boss=ElfArcher 173+0/650 enemies=0 taken=5 max=5
+AP   t581 boss=ElfArcher 173+0/650 enemies=0 taken=5 max=5
+AP CHAMP 못 끝냄 591 받은 피해 5 기술 {0=252, 1=137, 2=50}
+AP CHAMP 못 끝냄 592 받은 피해 5 기술 {0=253, 1=137, 2=50}
+AP CHAMP 못 끝냄 593 받은 피해 5 기술 {0=253, 1=137, 2=50}
+AP CHAMP 못 끝냄 594 받은 피해 5 기술 {0=253, 1=138, 2=50}
+AP CHAMP 못 끝냄 595 받은 피해 5 기술 {0=253, 1=139, 2=50}
+AP CHAMP 못 끝냄 596 받은 피해 5 기술 {0=254, 1=139, 2=50}
+AP CHAMP 못 끝냄 597 받은 피해 5 기술 {0=255, 1=139, 2=50}
+AP CHAMP 못 끝냄 598 받은 피해 5 기술 {0=256, 1=139, 2=50}
+AP CHAMP 못 끝냄 599 받은 피해 5 기술 {0=256, 1=139, 2=51}
+AP CHAMP 못 끝냄 600 받은 피해 5 기술 {0=256, 1=139, 2=51}
+AP CHAMP 못 끝냄 601 받은 피해 5 기술 {0=256, 1=139, 2=51}
+AP   t601 boss=ElfArcher 173+0/650 enemies=0 taken=5 max=5
+AP NOT FINISHED p25_champ3
+AP END p25_champ3 turns=601 taken=5 maxHit=5 dodges=446 trapped=0 events={}
+[GAME] @@ 던전의 1층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+AP START p25_champ5 화면층=1 level=SewerLevel feel=NONE view=8/8 lvl=28 HT=155 +8
+[GAME] @@ 던전의 1층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 성문을 지나자 텅 빈 광장이 나타났다. 한가운데에서 누군가가 당신을 기다리고 있다.
+AP CHAMP Saint 성녀 체력 750
+[GAME] -- 성녀: "가엾은 이여. 그 안에 있는 것이 정말로 당신입니까? 빛으로 확인해 보겠습니다." 
+[GAME] ** 뒤따라온 병사들이 궤짝을 쌓아 돌아갈 길을 막았다!
+AP   t21 boss=Saint 646+0/750 enemies=0 taken=3 max=3
+[GAME] -- 성녀: "빛의 아이들아, 곁에 있어 다오." 
+AP   t41 boss=Saint 484+0/750 enemies=2 taken=3 max=3
+AP   t61 boss=Saint 483+0/750 enemies=2 taken=3 max=3
+AP   t81 boss=Saint 582+0/750 enemies=2 taken=8 max=5
+AP   t101 boss=Saint 583+0/750 enemies=2 taken=8 max=5
+[GAME] 당신은 빛의 구슬을(를) 쓰러뜨렸다.
+AP   t121 boss=Saint 566+0/750 enemies=1 taken=11 max=5
+AP   t141 boss=Saint 440+0/750 enemies=1 taken=11 max=5
+[GAME] -- 성녀: "빛이여, 이 광장을 심판하소서!" 
+AP   t161 boss=Saint 375+0/750 enemies=1 taken=11 max=5
+AP   t181 boss=Saint 298+20/750 enemies=1 taken=11 max=5
+AP   t201 boss=Saint 299+0/750 enemies=1 taken=11 max=5
+[GAME] -- 성녀: "빛의 아이들아, 곁에 있어 다오." 
+AP   t221 boss=Saint 375+0/750 enemies=3 taken=11 max=5
+AP   t241 boss=Saint 374+17/750 enemies=3 taken=11 max=5
+AP   t261 boss=Saint 297+0/750 enemies=3 taken=11 max=5
+AP   t281 boss=Saint 349+0/750 enemies=3 taken=11 max=5
+AP   t301 boss=Saint 375+0/750 enemies=3 taken=11 max=5
+AP   t321 boss=Saint 358+0/750 enemies=3 taken=11 max=5
+AP   t341 boss=Saint 375+23/750 enemies=3 taken=11 max=5
+AP   t361 boss=Saint 375+0/750 enemies=3 taken=11 max=5
+AP   t381 boss=Saint 375+0/750 enemies=3 taken=11 max=5
+AP   t401 boss=Saint 375+0/750 enemies=3 taken=11 max=5
+AP   t421 boss=Saint 375+0/750 enemies=3 taken=15 max=5
+AP   t441 boss=Saint 351+0/750 enemies=3 taken=15 max=5
+AP   t461 boss=Saint 370+0/750 enemies=3 taken=20 max=5
+AP   t481 boss=Saint 375+0/750 enemies=3 taken=20 max=5
+AP   t501 boss=Saint 375+49/750 enemies=3 taken=26 max=6
+AP   t521 boss=Saint 338+0/750 enemies=3 taken=26 max=6
+AP   t541 boss=Saint 375+0/750 enemies=3 taken=26 max=6
+AP   t561 boss=Saint 346+0/750 enemies=3 taken=26 max=6
+AP   t581 boss=Saint 375+0/750 enemies=3 taken=31 max=6
+AP CHAMP 못 끝냄 591 받은 피해 31 기술 {0=245, 1=148, 3=114}
+AP CHAMP 못 끝냄 592 받은 피해 31 기술 {0=246, 1=148, 3=114}
+AP CHAMP 못 끝냄 593 받은 피해 31 기술 {0=247, 1=148, 3=114}
+AP CHAMP 못 끝냄 594 받은 피해 31 기술 {0=248, 1=148, 3=114}
+AP CHAMP 못 끝냄 595 받은 피해 31 기술 {0=248, 1=149, 3=114}
+AP CHAMP 못 끝냄 596 받은 피해 31 기술 {0=248, 1=150, 3=114}
+AP CHAMP 못 끝냄 597 받은 피해 31 기술 {0=248, 1=151, 3=114}
+AP CHAMP 못 끝냄 598 받은 피해 31 기술 {0=248, 1=152, 3=114}
+AP CHAMP 못 끝냄 599 받은 피해 31 기술 {0=249, 1=152, 3=114}
+AP CHAMP 못 끝냄 600 받은 피해 31 기술 {0=250, 1=152, 3=114}
+AP CHAMP 못 끝냄 601 받은 피해 31 기술 {0=251, 1=152, 3=114}
+AP   t601 boss=Saint 368+0/750 enemies=3 taken=31 max=6
+AP NOT FINISHED p25_champ5
+AP END p25_champ5 turns=601 taken=31 maxHit=6 dodges=411 trapped=0 events={}
+[GAME] @@ 던전의 1층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+AP START p25_champ7 화면층=1 level=SewerLevel feel=NONE view=8/8 lvl=28 HT=155 +8
+[GAME] @@ 던전의 1층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 성문을 지나자 텅 빈 광장이 나타났다. 한가운데에서 누군가가 당신을 기다리고 있다.
+AP CHAMP Astrologer 황실 점성술사 체력 700
+[GAME] -- 황실 점성술사: "기다리고 있었습니다. 점패가 말하더군요. 오늘, 밑바닥에서 올라온 패가 뒤집힌다고." 
+[GAME] ** 뒤따라온 병사들이 궤짝을 쌓아 돌아갈 길을 막았다!
+AP   t21 boss=Astrologer 700+0/700 enemies=0 taken=0 max=0
+AP   t41 boss=Astrologer 484+0/700 enemies=0 taken=1 max=1
+[GAME] -- 황실 점성술사: "한 장으로는 부족하겠군요. 두 장을 뽑겠습니다." 
+AP   t61 boss=Astrologer 335+0/700 enemies=0 taken=1 max=1
+AP   t81 boss=Astrologer 300+0/700 enemies=0 taken=1 max=1
+AP   t101 boss=Astrologer 300+0/700 enemies=0 taken=1 max=1
+AP   t121 boss=Astrologer 216+0/700 enemies=0 taken=1 max=1
+AP   t141 boss=Astrologer 41+0/700 enemies=0 taken=1 max=1
+[GAME] -- 황실 점성술사: "이 패는... 처음부터... 없던 패인데..." 
+[GAME] ++ 광장 너머의 쇠창살이 올라가고 성문이 열렸다!
+[GAME] 당신은 황실 점성술사을(를) 쓰러뜨렸다.
+AP CHAMP 이김 157턴 받은 피해 1 가장 큰 1 갇힘 0 피함 44 기술 {0=20, 1=14, 2=9, 3=5, 4=21, 5=14} 문 열림=true 잠김=false 남은 몹 0
+AP CHAMP 결말 창 
+AP COIN 창 end 144x126 화면 400x180 넘침={}
+[GAME] @@ 배지 해금: 승리! (옌더의 부적 획득)
+[GAME] @@ 배지 해금: 브론즈 챔피언 (1개 이상의 도전을 활성화하고 클리어)
+[GAME] @@ 배지 해금: 점수 경쟁 전문가 (100,000점 이상 획득한 채로 한 판을 끝냄)
+[GAME] @@ 배지 해금: 초보 모험가 (10판 플레이 혹은 1판 승리)
+AP CHAMP 지상 화면까지 감
+AP DONE
