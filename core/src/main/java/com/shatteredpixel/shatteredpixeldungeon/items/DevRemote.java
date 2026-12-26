@@ -112,12 +112,13 @@ public class DevRemote extends Item {
 
 	//1단계: 지역 고르기
 	private void chooseRegion( final boolean travel ){
-		String[] regions = new String[]{ txt( "region_0" ), txt( "region_1" ), txt( "region_2" ), txt( "region_3" ), txt( "region_4" ), txt( "region_5" ), txt( "sanctuary" ) };
+		String[] regions = new String[]{ txt( "region_0" ), txt( "region_1" ), txt( "region_2" ), txt( "region_3" ), txt( "region_4" ), txt( "region_5" ), txt( "sanctuary" ), txt( "citadel" ) };
 		GameScene.show( new WndOptions( new ItemSprite( this ), txt( "travel_title" ),
 				txt( "travel_msg", com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.floor() ), regions ){
 			@Override
 			protected void onSelect( int index ) {
 				if (index == 6) chooseSanctuary();
+				else if (index == 7) chooseCitadel();
 				else if (index == 2 && com.shatteredpixel.shatteredpixeldungeon.levels.Routes.caves == null) chooseCavesRoute( index );
 				else if (index == 4 && !com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.on()) chooseHallsRoute( index );
 				else chooseDepth( index );
@@ -196,6 +197,23 @@ public class DevRemote extends Item {
 			for (int d = 21; d <= 25; d++) Dungeon.generatedLevels.remove( (Integer) d );
 			GLog.i( txt( "halls_switched", r.title() ) );
 		}
+	}
+
+	//왕도의 거리·광장으로 바로 이동 (테스트용, 갈 때마다 새로 만듦)
+	private void chooseCitadel(){
+		GameScene.show( new WndOptions( new ItemSprite( this ), txt( "citadel" ), txt( "pick_depth" ),
+				txt( "citadel_1" ), txt( "citadel_2" ) ){
+			@Override
+			protected void onSelect( int index ) {
+				if (Dungeon.level != null && Dungeon.level.locked){
+					GLog.w( txt( "locked" ) );
+					return;
+				}
+				com.shatteredpixel.shatteredpixeldungeon.levels.CitadelLevel.travelFresh( index == 0
+						? com.shatteredpixel.shatteredpixeldungeon.levels.CitadelStreetLevel.BRANCH
+						: com.shatteredpixel.shatteredpixeldungeon.levels.CitadelSquareLevel.BRANCH );
+			}
+		});
 	}
 
 	//이차원의 성소 1·2층으로 바로 이동 (테스트용)

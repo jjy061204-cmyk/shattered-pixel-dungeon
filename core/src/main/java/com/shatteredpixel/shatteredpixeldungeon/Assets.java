@@ -59,6 +59,12 @@ public class Assets {
 		public static final String TILES_CAVES  = "environment/tiles_caves.png";
 		public static final String TILES_CITY   = "environment/tiles_city.png";
 		public static final String TILES_SANCTUARY = "environment/tiles_sanctuary.png";
+		//모드: 왕도 (뒤집힌 던전의 지상)
+		public static final String TILES_CITADEL       = "environment/tiles_citadel.png";
+		public static final String CITADEL_STREET_LOW  = "environment/custom_tiles/citadel_street_low.png";
+		public static final String CITADEL_STREET_HIGH = "environment/custom_tiles/citadel_street_high.png";
+		public static final String CITADEL_SQUARE_LOW  = "environment/custom_tiles/citadel_square_low.png";
+		public static final String CITADEL_SQUARE_HIGH = "environment/custom_tiles/citadel_square_high.png";
 		public static final String WATER_SANCTUARY = "environment/water_sanctuary.png";
 		public static final String SANCTUARY_RUNE  = "environment/custom_tiles/sanctuary_rune.png";
 		public static final String SANCTUARY_GATE  = "environment/custom_tiles/sanctuary_gate.png";
@@ -371,6 +377,13 @@ public class Assets {
 		public static final String CV_DM200      = "sprites/cv_dm200.png";
 		public static final String CV_DM300      = "sprites/cv_dm300boss.png";
 		public static final String VC_CASTLE_KNIGHT   = "sprites/vc_castle_knight.png";
+		//모드: 왕도의 기사단과 직업별 보스
+		public static final String CITADEL_KNIGHTS    = "sprites/citadel_knights.png";
+		public static final String CITADEL_SWORDSMAN  = "sprites/citadel_swordsman.png";
+		public static final String CITADEL_COMMANDER  = "sprites/citadel_commander.png";
+		public static final String CITADEL_CHAMPIONS  = "sprites/citadel_champions.png";
+		public static final String CITADEL_WYVERN     = "sprites/citadel_wyvern.png";
+		public static final String CITADEL_ORB        = "sprites/citadel_orb.png";
 		public static final String VC_VAMPIRE_BRIDE   = "sprites/vc_vampire_bride.png";
 		public static final String VC_BLOOD_THRALL    = "sprites/vc_blood_thrall.png";
 		public static final String VC_VAMPIRE_LORD    = "sprites/vc_vampire_lord.png";

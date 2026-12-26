@@ -70,18 +70,23 @@ public class DevSummoner extends Item {
 		  com.shatteredpixel.shatteredpixeldungeon.actors.mobs.CrystalVeinMobs.CrystalDM201.class },
 		//갈림길: 고룡의 둥지 (21~24층)
 		{ DragonNestMobs.DragonPriestess.class, DragonNestMobs.Wyvern.class, DragonNestMobs.DragonkinHunter.class,
-		  DragonNestMobs.Whelp.class, DragonNestMobs.EggNest.class, DragonNestMobs.BoneDragon.class }
+		  DragonNestMobs.Whelp.class, DragonNestMobs.EggNest.class, DragonNestMobs.BoneDragon.class },
+		//왕도의 기사단
+		{ com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel.RoyalKnight.class, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel.RoyalHalberdier.class, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel.RoyalCrossbow.class }
 	};
 
 	//보스: 그 자리 소환이 되는 보스(구)와, 전용 무대가 있어야 하는 보스(그 층으로 이동)
 	public static final Class<?>[] BOSSES = { Goo.class, Tengu.class, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Archmage.class, DM300.class, DwarfKing.class, YogDzewa.class, RedDragon.class, SanctuaryColossus.class, GnollWarlord.class,
 			com.shatteredpixel.shatteredpixeldungeon.actors.mobs.VampireLord.class, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.CrystalDM300.class,
-			com.shatteredpixel.shatteredpixeldungeon.actors.mobs.YogFragment.class };
-	public static final int HERE = 0, SANCTUARY = -1;
+			com.shatteredpixel.shatteredpixeldungeon.actors.mobs.YogFragment.class,
+			//왕도의 직업별 보스
+			com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel.RoyalCommander.class, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel.TowerArchmage.class, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel.GuildMaster.class, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel.ElfArcher.class, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel.ChosenHero.class, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel.Saint.class, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel.Dragoon.class, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel.Astrologer.class };
+	public static final int HERE = 0, SANCTUARY = -1, CITADEL = -2;
 
 	//그 보스가 나오는 층 (화면에 보이는 층). 예전에는 BOSSES와 나란한 숫자 표였는데, 보스를 더하며 한 칸 어긋나 창이 튕겨서 보스마다 직접 물어보게 함
 	public static int bossDepth( Class<?> boss ){
 		if (boss == SanctuaryColossus.class) return SANCTUARY;
+		if (com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel.Champion.class.isAssignableFrom( boss )) return CITADEL;
 		if (boss == Tengu.class || boss == com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Archmage.class) return 10;
 		if (bossRoute( boss ) != null) return 15;
 		if (boss == DwarfKing.class) return 20;
@@ -121,6 +126,7 @@ public class DevSummoner extends Item {
 			case 8:  return DevRemote.txt( "vampire_castle" );
 			case 9:  return DevRemote.txt( "crystal_vein" );
 			case 10: return DevRemote.txt( "dragon_nest" );
+			case 11: return DevRemote.txt( "citadel" );
 			default: return DevRemote.txt( "bosses" );
 		}
 	}
@@ -210,7 +216,14 @@ public class DevSummoner extends Item {
 		int depth = bossDepth( boss );
 		if (depth == HERE){ summon( boss ); return; }
 		if (bossAbsent( boss ) || DevRemote.inVault()) return;
-		if (depth == SANCTUARY){
+		if (depth == CITADEL){
+			if (Dungeon.level != null && Dungeon.level.locked){
+				GLog.w( DevRemote.txt( "locked" ) );
+				return;
+			}
+			com.shatteredpixel.shatteredpixeldungeon.levels.CitadelSquareLevel.devBoss = boss.asSubclass( com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel.Champion.class );
+			com.shatteredpixel.shatteredpixeldungeon.levels.CitadelLevel.travelFresh( com.shatteredpixel.shatteredpixeldungeon.levels.CitadelSquareLevel.BRANCH );
+		} else if (depth == SANCTUARY){
 			//이미 성소 2층이면 그 자리에서 왕좌에 다시 불러냄
 			if (Dungeon.level instanceof com.shatteredpixel.shatteredpixeldungeon.levels.SanctuaryBossLevel){
 				boolean ok = ((com.shatteredpixel.shatteredpixeldungeon.levels.SanctuaryBossLevel) Dungeon.level).devRespawnBoss();
@@ -254,6 +267,7 @@ public class DevSummoner extends Item {
 		if (bossAbsent( BOSSES[index] )) return DevRemote.txt( "boss_absent", n );
 		if (depth == HERE) return DevRemote.txt( "boss_here", n );
 		if (depth == SANCTUARY) return DevRemote.txt( "boss_sanctuary", n );
+		if (depth == CITADEL) return DevRemote.txt( "boss_citadel", n );
 		return DevRemote.txt( "boss_floor", n, depth );
 	}
 

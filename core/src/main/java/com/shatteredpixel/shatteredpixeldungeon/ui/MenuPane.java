@@ -88,7 +88,7 @@ public class MenuPane extends Component {
 		depthIcon = Icons.get(Dungeon.level.feeling);
 		add(depthIcon);
 
-		depthText = new BitmapText( Integer.toString( com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.floor() ), PixelScene.pixelFont);
+		depthText = new BitmapText( com.shatteredpixel.shatteredpixeldungeon.levels.CitadelLevel.here() ? "0" : Integer.toString( com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.floor() ), PixelScene.pixelFont);
 		depthText.hardlight( 0xCACFC2 );
 		depthText.measure();
 		add( depthText );

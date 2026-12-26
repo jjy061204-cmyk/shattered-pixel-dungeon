@@ -1,0 +1,370 @@
+/*
+ * Mirror Pixel Dungeon (Shattered Pixel Dungeon 모드)
+ * 왕의 광장에서 기다리는 직업별 보스의 바탕. 모든 기술은 ChampionStrike 로 미리 바닥에 보이고, 터진 다음에야 다음 기술을 겨눔. 체력 절반에서 두 번째 국면
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ */
+
+package com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel;
+
+import com.shatteredpixel.shatteredpixeldungeon.Assets;
+import com.shatteredpixel.shatteredpixeldungeon.Challenges;
+import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
+import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
+import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ChampionStrike;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.LockedFloor;
+import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
+import com.shatteredpixel.shatteredpixeldungeon.effects.FxSheet;
+import com.shatteredpixel.shatteredpixeldungeon.effects.MageFX;
+import com.shatteredpixel.shatteredpixeldungeon.items.artifacts.DriedRose;
+import com.shatteredpixel.shatteredpixeldungeon.levels.CitadelSquareLevel;
+import com.shatteredpixel.shatteredpixeldungeon.mechanics.Ballistica;
+import com.shatteredpixel.shatteredpixeldungeon.mechanics.ConeAOE;
+import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
+import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
+import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
+import com.shatteredpixel.shatteredpixeldungeon.ui.BossHealthBar;
+
+import com.watabou.noosa.audio.Sample;
+import com.watabou.utils.Bundle;
+import com.watabou.utils.PathFinder;
+import com.watabou.utils.Random;
+
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.List;
+
+public abstract class Champion extends Mob implements ChampionStrike.Struck {
+
+	{
+		EXP = 50;
+		maxLvl = 99;
+		defenseSkill = 25;
+		viewDistance = 12;
+		state = PASSIVE;
+		HUNTING = new Duel();
+
+		properties.add( Property.BOSS );
+	}
+
+	//영웅 직업(어나더 포함)에 맞는 보스
+	public static Class<? extends Champion> forHero( Hero hero ){
+		switch (hero.heroClass){
+			case WARRIOR: default:               return RoyalCommander.class;
+			case MAGE:                           return TowerArchmage.class;
+			case ROGUE: case COLLECTOR:          return GuildMaster.class;
+			case HUNTRESS: case ELEMENTALIST:    return ElfArcher.class;
+			case DUELIST: case MAGIC_KNIGHT:     return ChosenHero.class;
+			case CLERIC: case VAMPIRE:           return Saint.class;
+			case TAMER:                          return Dragoon.class;
+			case GAMBLER:                        return Astrologer.class;
+		}
+	}
+
+	protected static boolean strong(){ return Dungeon.isChallenged( Challenges.STRONGER_BOSSES ); }
+
+	protected void hp( int base ){ HP = HT = strong() ? base * 5 / 4 : base; }
+
+	protected boolean awake = false, second = false;
+	protected int wait = 1;       //다음 기술까지 남은 턴
+	protected int combo = 0;      //이어지는 박자
+	protected int move = -1, last = -1;
+	protected int anchor = -1;    //박자가 이어지는 동안 기준이 되는 칸
+	private boolean stepped = false;
+
+	public boolean second(){ return second; }
+
+	// ───── 보스마다 정하는 것 ─────
+
+	protected abstract float[] weights();              //기술마다 고를 비중 (0이면 지금은 안 씀)
+	protected abstract boolean use( int m );           //겨눔에 성공하면 참 (시간도 여기서 씀)
+	protected boolean beat( int m, int left ){ return false; }   //이어지는 박자
+	protected int pace(){ return second ? 2 : 3; }     //기술 사이에 두는 턴
+	protected boolean ranged(){ return false; }        //멀리서 싸움
+	protected void onSecond(){}
+	protected int guard( int dmg, Object src ){ return dmg; }
+
+	@Override
+	public int attackSkill( Char target ) { return 40; }
+
+	@Override
+	public int drRoll() { return super.drRoll() + Random.NormalIntRange( 0, 14 ); }
+
+	// ───── 싸움 ─────
+
+	public void awaken(){
+		if (awake) return;
+		awake = true;
+		state = HUNTING;
+		if (sprite != null) sprite.showAlert();
+		BossHealthBar.assignBoss( this );
+		yell( Messages.get( this, "notice" ) );
+		if (Dungeon.level instanceof CitadelSquareLevel) ((CitadelSquareLevel) Dungeon.level).onFightStart();
+		for (Char ch : Actor.chars()) if (ch instanceof DriedRose.GhostHero) ((DriedRose.GhostHero) ch).sayBoss();
+	}
+
+	@Override
+	protected boolean act() {
+		if (!awake){
+			spend( TICK );
+			return true;
+		}
+		if (paralysed > 0) combo = 0;
+		else if (ChampionStrike.pending( this )){
+			spend( TICK );
+			return true;
+		}
+		if (wait > 0) wait--;
+		return super.act();
+	}
+
+	@Override
+	public void onStrike( boolean hit, int from ){}
+
+	private class Duel extends Mob.Hunting {
+		@Override
+		public boolean act( boolean enemyInFOV, boolean justAlerted ) {
+			if (!enemyInFOV || enemy == null || isCharmedBy( enemy )){
+				combo = 0;
+				return super.act( enemyInFOV, justAlerted );
+			}
+			enemySeen = true;
+			target = enemy.pos;
+			if (combo > 0){
+				combo--;
+				if (beat( move, combo )) return true;
+				combo = 0;
+			}
+			if (wait <= 0){
+				float[] w = weights();
+				for (int tries = 0; tries < 4; tries++){
+					if (last >= 0 && last < w.length && w[last] > 0 && tries < 2) w[last] *= 0.15f;
+					float sum = 0;
+					for (float f : w) sum += f;
+					if (sum <= 0) break;
+					int m = Random.chances( w );
+					if (m < 0) break;
+					combo = 0;
+					move = m;
+					wait = Math.max( 1, pace() - (strong() ? 1 : 0) );
+					if (use( m )){
+						last = m;
+						return true;
+					}
+					w[m] = 0;
+				}
+			}
+			if (ranged()){
+				int d = Dungeon.level.distance( pos, enemy.pos );
+				if (d <= 2 && !stepped && !rooted && retreat()){
+					stepped = true;
+					return true;
+				}
+				stepped = false;
+				if (!canAttack( enemy ) && d <= 8){
+					sprite.turnTo( pos, enemy.pos );
+					spend( TICK );
+					return true;
+				}
+			}
+			return super.act( true, justAlerted );
+		}
+	}
+
+	private boolean retreat(){
+		int best = -1, far = Dungeon.level.distance( pos, enemy.pos ), w = Dungeon.level.width();
+		float score = 0;
+		for (int n : PathFinder.NEIGHBOURS8){
+			int c = pos + n;
+			if (!free( c ) || Dungeon.level.distance( c, enemy.pos ) < far) continue;
+			//구석으로 몰리지 않게 광장 가운데에서 덜 먼 쪽을 고름
+			float s = 10 + Dungeon.level.trueDistance( c, enemy.pos ) * 2 - Dungeon.level.trueDistance( c, middle() ) * 0.7f;
+			if (best == -1 || s > score){ best = c; score = s; }
+		}
+		if (best == -1) return false;
+		int old = pos;
+		move( best );
+		spend( 1 / speed() );
+		return moveSprite( old, pos );
+	}
+
+	// ───── 겨눔 ─────
+
+	protected ChampionStrike aim( ChampionStrike.Style style, Collection<Integer> cells, int min, int max, float extra ){
+		ChampionStrike s = ChampionStrike.aim( this, style, cells, min, max, extra );
+		spend( ChampionStrike.fairDelay() + extra );
+		if (enemy != null && sprite != null) sprite.turnTo( pos, enemy.pos );
+		return s;
+	}
+
+	//기술 이름을 머리 위에
+	protected void call( String key ){
+		if (sprite != null && (sprite.visible || Dungeon.level.heroFOV[pos])) sprite.showStatus( CharSprite.WARNING, Messages.get( this, key ) );
+	}
+
+	protected void cast(){ if (sprite != null && enemy != null) sprite.zap( enemy.pos ); }
+
+	// ───── 칸 모양 ─────
+
+	protected int middle(){ return Dungeon.level instanceof CitadelSquareLevel ? ((CitadelSquareLevel) Dungeon.level).center() : pos; }
+
+	public static boolean floor( int c ){
+		return c >= 0 && c < Dungeon.level.length() && Dungeon.level.insideMap( c ) && !Dungeon.level.solid[c]
+				&& (!(Dungeon.level instanceof CitadelSquareLevel) || ((CitadelSquareLevel) Dungeon.level).inArena( c ));
+	}
+
+	public static boolean free( int c ){ return floor( c ) && Dungeon.level.passable[c] && Actor.findChar( c ) == null; }
+
+	//가로세로 거리가 a~b칸인 네모 고리 (a = 0이면 꽉 찬 네모)
+	public static ArrayList<Integer> ring( int center, int a, int b ){
+		ArrayList<Integer> out = new ArrayList<>();
+		int w = Dungeon.level.width(), cx = center % w, cy = center / w;
+		for (int dy = -b; dy <= b; dy++) for (int dx = -b; dx <= b; dx++){
+			int d = Math.max( Math.abs( dx ), Math.abs( dy ) ), x = cx + dx, y = cy + dy;
+			if (d < a || x < 0 || x >= w || y < 0 || y >= Dungeon.level.height()) continue;
+			if (floor( x + y * w )) out.add( x + y * w );
+		}
+		return out;
+	}
+
+	//center에서 뻗는 곧은 줄들. straight: 가로세로, slant: 빗금. 벽·석상에 막힘
+	public static ArrayList<Integer> rays( int center, int len, boolean straight, boolean slant ){
+		ArrayList<Integer> out = new ArrayList<>();
+		if (floor( center )) out.add( center );
+		int w = Dungeon.level.width();
+		for (int n : PathFinder.NEIGHBOURS8){
+			boolean st = n == 1 || n == -1 || n == w || n == -w;
+			if (st ? !straight : !slant) continue;
+			for (int i = 1, c = center + n; i <= len && floor( c ); i++, c += n) out.add( c );
+		}
+		return out;
+	}
+
+	//나에게서 to를 지나 len칸까지의 길
+	protected ArrayList<Integer> line( int to, int len ){
+		ArrayList<Integer> out = new ArrayList<>();
+		if (to == pos) return out;
+		Ballistica b = new Ballistica( pos, to, Ballistica.STOP_SOLID | Ballistica.IGNORE_SOFT_SOLID );
+		for (int c : b.subPath( 1, Math.min( b.dist, len ) )){
+			if (!floor( c )) break;
+			out.add( c );
+		}
+		return out;
+	}
+
+	protected ArrayList<Integer> cone( int to, int range, float degrees ){
+		ArrayList<Integer> out = new ArrayList<>();
+		ConeAOE cone = new ConeAOE( new Ballistica( pos, to, Ballistica.WONT_STOP ), range, degrees, Ballistica.STOP_SOLID | Ballistica.IGNORE_SOFT_SOLID );
+		for (int c : cone.cells) if (c != pos && floor( c )) out.add( c );
+		return out;
+	}
+
+	protected static int end( List<Integer> path ){ return path.get( path.size() - 1 ); }
+
+	//영웅 쪽으로 한 걸음 (기술을 겨누기 직전에)
+	protected void step(){
+		if (rooted || Dungeon.level.adjacent( pos, enemy.pos )) return;
+		int old = pos;
+		if (getCloser( enemy.pos )) moveSprite( old, pos );
+	}
+
+	//적에게서 lo~hi칸 떨어진 빈칸
+	protected int away( int lo, int hi ){
+		ArrayList<Integer> out = new ArrayList<>();
+		for (int c : ring( enemy.pos, lo, hi )) if (free( c ) && fieldOfView != null && c < fieldOfView.length && fieldOfView[c]) out.add( c );
+		return out.isEmpty() ? -1 : Random.element( out );
+	}
+
+	//자리를 바로 옮김 (공격이 아님)
+	protected void hop( int to, boolean blink ){
+		int old = pos;
+		pos = to;
+		if (blink){
+			if (Dungeon.level.heroFOV[old]) MageFX.play( FxSheet.A_BLINK, MageFX.floor( old ) );
+			sprite.place( to );
+			if (Dungeon.level.heroFOV[to]) MageFX.play( FxSheet.A_BLINK, MageFX.floor( to ) );
+			Sample.INSTANCE.play( Assets.Sounds.PUFF );
+		} else if (sprite.parent != null && (Dungeon.level.heroFOV[old] || Dungeon.level.heroFOV[to])) sprite.jump( old, to, 16, 0.25f, null );
+		else sprite.place( to );
+		Dungeon.level.occupyCell( this );
+	}
+
+	// ───── 피해와 국면 ─────
+
+	@Override
+	public void damage( int dmg, Object src ) {
+		if (!awake) awaken();
+		if (dmg > 0) dmg = guard( dmg, src );
+		int half = HT / 2, before = HP;
+		if (!second && HP > half) dmg = Math.min( dmg, HP - half + shielding() );
+		super.damage( dmg, src );
+		int lost = before - HP;
+		LockedFloor lock = Dungeon.hero.buff( LockedFloor.class );
+		if (lock != null && lost > 0 && !isImmune( src.getClass() )) lock.addTime( strong() ? lost / 2f : lost );
+		if (!second && HP <= half){
+			second = true;
+			HP = Math.max( HP, half );
+			combo = 0;
+			wait = 1;
+			BossHealthBar.bleed( true );
+			yell( Messages.get( this, "second" ) );
+			onSecond();
+			if (Dungeon.level instanceof CitadelSquareLevel) ((CitadelSquareLevel) Dungeon.level).musicLater();
+		}
+	}
+
+	@Override
+	public boolean isAlive() { return super.isAlive() || !second; }
+
+	@Override
+	public void die( Object cause ) {
+		super.die( cause );
+		GameScene.bossSlain();
+		for (Mob m : Dungeon.level.mobs.toArray( new Mob[0] )) if (m instanceof Follower && m.isAlive()) ((Follower) m).scatter();
+		yell( Messages.get( this, "defeated" ) );
+		if (Dungeon.level instanceof CitadelSquareLevel) ((CitadelSquareLevel) Dungeon.level).onVictory();
+	}
+
+	//보스가 쓰러지면 함께 물러나는 이
+	public interface Follower { void scatter(); }
+
+	@Override
+	public String description() {
+		String d = super.description();
+		if (second) d += "\n\n" + Messages.get( this, "desc_second" );
+		return d;
+	}
+
+	// ───── 저장 ─────
+
+	@Override
+	public void storeInBundle( Bundle b ) {
+		super.storeInBundle( b );
+		b.put( "awake", awake );
+		b.put( "second", second );
+		b.put( "wait", wait );
+		b.put( "combo", combo );
+		b.put( "move", move );
+		b.put( "last", last );
+		b.put( "anchor", anchor );
+	}
+
+	@Override
+	public void restoreFromBundle( Bundle b ) {
+		super.restoreFromBundle( b );
+		awake = b.getBoolean( "awake" );
+		second = b.getBoolean( "second" );
+		wait = b.getInt( "wait" );
+		combo = b.getInt( "combo" );
+		move = b.getInt( "move" );
+		last = b.getInt( "last" );
+		anchor = b.getInt( "anchor" );
+		if (awake) BossHealthBar.assignBoss( this );
+		if (second) BossHealthBar.bleed( true );
+	}
+}

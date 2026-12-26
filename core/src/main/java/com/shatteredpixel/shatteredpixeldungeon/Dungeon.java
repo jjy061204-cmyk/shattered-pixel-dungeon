@@ -296,6 +296,7 @@ public class Dungeon {
 		Blacksmith.Quest.reset();
 		Imp.Quest.reset();
 		com.shatteredpixel.shatteredpixeldungeon.levels.SanctuaryQuest.reset();
+		com.shatteredpixel.shatteredpixeldungeon.levels.CitadelLevel.clearRecord();
 		com.shatteredpixel.shatteredpixeldungeon.levels.Routes.reset();
 		com.shatteredpixel.shatteredpixeldungeon.levels.DimensionChapter.reset();
 
@@ -432,6 +433,12 @@ public class Dungeon {
 		} else if (branch == SanctuaryBossLevel.BRANCH) {
 			//모드: 이차원의 성소 2층 (수호자의 방)
 			level = new SanctuaryBossLevel();
+		} else if (branch == com.shatteredpixel.shatteredpixeldungeon.levels.CitadelStreetLevel.BRANCH) {
+			//모드: 왕도 (뒤집힌 던전의 지상) — 성 아래 거리
+			level = new com.shatteredpixel.shatteredpixeldungeon.levels.CitadelStreetLevel();
+		} else if (branch == com.shatteredpixel.shatteredpixeldungeon.levels.CitadelSquareLevel.BRANCH) {
+			//모드: 왕도 — 왕의 광장 (직업별 보스)
+			level = new com.shatteredpixel.shatteredpixeldungeon.levels.CitadelSquareLevel();
 		} else {
 			level = new DeadEndLevel();
 		}
@@ -523,7 +530,7 @@ public class Dungeon {
 	public static boolean interfloorTeleportAllowed(){
 		if (Dungeon.level.locked
 				|| Dungeon.level instanceof MiningLevel || Dungeon.level instanceof VaultLevel
-				|| Dungeon.level instanceof ModernLevel
+				|| Dungeon.level instanceof ModernLevel || Dungeon.level instanceof com.shatteredpixel.shatteredpixeldungeon.levels.CitadelLevel
 				|| ((Dungeon.level instanceof com.shatteredpixel.shatteredpixeldungeon.levels.SanctuaryLevel
 					|| Dungeon.level instanceof com.shatteredpixel.shatteredpixeldungeon.levels.SanctuaryBossLevel)
 					&& !com.shatteredpixel.shatteredpixeldungeon.levels.SanctuaryQuest.completed)
@@ -754,6 +761,7 @@ public class Dungeon {
 			Blacksmith	.Quest.storeInBundle( quests );
 			Imp			.Quest.storeInBundle( quests );
 			com.shatteredpixel.shatteredpixeldungeon.levels.SanctuaryQuest.storeInBundle( quests );
+			com.shatteredpixel.shatteredpixeldungeon.levels.CitadelLevel.store( quests );
 			com.shatteredpixel.shatteredpixeldungeon.levels.Routes.storeInBundle( quests );
 			com.shatteredpixel.shatteredpixeldungeon.levels.DimensionChapter.storeInBundle( quests );
 			bundle.put( QUESTS, quests );
@@ -864,6 +872,7 @@ public class Dungeon {
 				Blacksmith.Quest.restoreFromBundle( quests );
 				Imp.Quest.restoreFromBundle( quests );
 				com.shatteredpixel.shatteredpixeldungeon.levels.SanctuaryQuest.restoreFromBundle( quests );
+				com.shatteredpixel.shatteredpixeldungeon.levels.CitadelLevel.restore( quests );
 				com.shatteredpixel.shatteredpixeldungeon.levels.Routes.restoreFromBundle( quests );
 			} else {
 				Ghost.Quest.reset();
@@ -871,6 +880,7 @@ public class Dungeon {
 				Blacksmith.Quest.reset();
 				Imp.Quest.reset();
 				com.shatteredpixel.shatteredpixeldungeon.levels.SanctuaryQuest.reset();
+				com.shatteredpixel.shatteredpixeldungeon.levels.CitadelLevel.clearRecord();
 				com.shatteredpixel.shatteredpixeldungeon.levels.Routes.reset();
 			}
 			
