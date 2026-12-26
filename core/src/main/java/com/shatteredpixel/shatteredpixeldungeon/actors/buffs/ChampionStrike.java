@@ -77,7 +77,9 @@ public class ChampionStrike extends FlavourBuff {
 	//한 번만 그리는 큰 그림
 	public enum Art { NONE, ROYAL_ARC, ROYAL_DASH, BASH, METEOR, SHADOW_DASH, KNIVES, ARROW, SLASH, CROSS, SPIN, BREATH, LANCE, LAND, PENTA,
 		//영웅이 쓰는 이펙트 그대로 (어두운 그림자)
-		BLOOD_LANCE, BLOOD_STAKE, BLOOD_DOWN, BLOOD_UP, BLOOD_THRUST, BLOOD_SLAM, AURORA, ETHER_BOLT }
+		BLOOD_LANCE, BLOOD_STAKE, BLOOD_DOWN, BLOOD_UP, BLOOD_THRUST, BLOOD_SLAM, AURORA, ETHER_BOLT,
+		//부채꼴로 날아가는 화살들
+		ARROWS }
 
 	{
 		revivePersists = false;
@@ -95,11 +97,13 @@ public class ChampionStrike extends FlavourBuff {
 	private int[] path = null;              //주인이 지나갈 길 (마지막 칸에 섬)
 	private boolean hop = false, halt = false;   //뛰어내림 / 맞은 이 앞에서 멈춤
 	private int bleed = 0;
+	private float burn = 4;                 //불·폭탄에 맞은 이가 불타는 턴
 	private float drain = 0;                //입힌 피해에서 주인이 회복하는 몫
 	private Class<? extends FlavourBuff> hex = null;
 	private float hexTurns = 0;
 	private FxSheet fx = null;              //한 번 그리는 그림 (Art 대신 직접 고름)
 	private Way way = Way.MIDDLE;
+	private boolean sparse = false;         //여러 줄이 한꺼번에 터질 때: 칸마다 터지는 그림을 셋에 하나만
 	private boolean herd = false;           //주인의 동료들이 길을 따라 달려 지나감 (PhantomHost)
 
 	//그림을 놓는 법: 몸 높이 / 바닥 / 바닥에 깖 / 겨눈 쪽으로 돌림 / 휘두름 / 길을 따라 이음
@@ -148,6 +152,8 @@ public class ChampionStrike extends FlavourBuff {
 	//주인 쪽으로 끌어당김 (곁까지만)
 	public ChampionStrike pull( int power ){ push = power; pull = true; return this; }
 	public ChampionStrike bleed( int n ){ bleed = n; return this; }
+	public ChampionStrike sparse(){ sparse = true; return this; }
+	public ChampionStrike burn( float turns ){ burn = turns; return this; }
 	public ChampionStrike drain( float k ){ drain = k; return this; }
 	//주인의 동료 그림이 from에서 to로 달려 지나감
 	public ChampionStrike herd( int from, int to ){ herd = true; origin = from; center = to; return this; }
@@ -175,6 +181,16 @@ public class ChampionStrike extends FlavourBuff {
 		path = new int[]{ cell };
 		hop = true;
 		return this;
+	}
+
+	private volatile boolean armed = true;
+	//아직 터지지 않았는지 (겨누는 동안만 보이는 그림이 물어봄)
+	public boolean armed(){ return armed; }
+
+	@Override
+	public void detach(){
+		armed = false;
+		super.detach();
 	}
 
 	public static boolean pending( Char host ){ return host.buff( ChampionStrike.class ) != null; }
@@ -235,7 +251,7 @@ public class ChampionStrike extends FlavourBuff {
 				ch.sprite.flash();
 			}
 			if (ch.isAlive()){
-				if (style == Style.FIRE || style == Style.BOMB) Buff.affect( ch, Burning.class ).reignite( ch, 4f );
+				if (style == Style.FIRE || style == Style.BOMB) Buff.affect( ch, Burning.class ).reignite( ch, burn );
 				if (style == Style.ICE) Buff.prolong( ch, Chill.class, 4f );
 				if (style == Style.STORM) Buff.prolong( ch, Vulnerable.class, 4f );
 				if (style == Style.LIGHT && !ours( host )) Buff.prolong( ch, Blindness.class, 2f );
@@ -314,6 +330,10 @@ public class ChampionStrike extends FlavourBuff {
 			if (!Dungeon.level.heroFOV[c]) continue;
 			seen = true;
 			if (ours( target ) && !nearFoe( c )) continue;   //거드는 이의 이펙트는 적 둘레에만 (피해야 할 표시를 가리지 않게)
+			if (sparse && n % 3 != 0){
+				n++;
+				continue;
+			}
 			boolean few = cells.length <= 9 || n % 3 == 0;   //넓은 공격은 셋에 하나만 큰 그림 (난잡하지 않게)
 			n++;
 			switch (style){
@@ -449,6 +469,11 @@ public class ChampionStrike extends FlavourBuff {
 				MageFX.streak( FxSheet.W_CUT, a, b, 44, 0, 0.02f );
 				((MissileSprite) target.sprite.parent.recycle( MissileSprite.class )).reset( a, b, new Dart(), null );
 				break;
+			case ARROWS: {
+				int gap = Math.max( 4, cells.length / 7 );
+				for (int i = 0; i < cells.length; i += gap) ((MissileSprite) target.sprite.parent.recycle( MissileSprite.class )).reset( a, MageFX.middle( cells[i] ), new Dart(), null );
+				break;
+			}
 			case KNIVES:
 				for (int i = 0; i < cells.length; i++) if (i % 3 == 0) ((MissileSprite) target.sprite.parent.recycle( MissileSprite.class )).reset( a, MageFX.middle( cells[i] ), new ThrowingKnife(), null );
 				break;
@@ -476,6 +501,8 @@ public class ChampionStrike extends FlavourBuff {
 		b.put( "halt", halt );
 		b.put( "bleed", bleed );
 		b.put( "drain", drain );
+		b.put( "burn", burn );
+		b.put( "sparse", sparse );
 		b.put( "herd", herd );
 		if (hex != null) b.put( "hex", hex );
 		b.put( "hex_turns", hexTurns );
@@ -502,6 +529,8 @@ public class ChampionStrike extends FlavourBuff {
 		halt = b.getBoolean( "halt" );
 		bleed = b.getInt( "bleed" );
 		drain = b.getFloat( "drain" );
+		sparse = b.getBoolean( "sparse" );
+		if (b.contains( "burn" )) burn = b.getFloat( "burn" );
 		herd = b.getBoolean( "herd" );
 		if (b.contains( "hex" )) hex = b.getClass( "hex" );
 		hexTurns = b.getFloat( "hex_turns" );

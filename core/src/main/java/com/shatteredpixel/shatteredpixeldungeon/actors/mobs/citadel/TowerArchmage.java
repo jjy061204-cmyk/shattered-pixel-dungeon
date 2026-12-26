@@ -23,6 +23,7 @@ import com.watabou.utils.Random;
 
 import java.util.ArrayList;
 
+//피해는 다른 보스의 약 65% (12-27, 사용자 요청): 마법은 방어력으로 줄지 않아 같은 수치면 두 배 가까이 아픔
 public class TowerArchmage extends Champion {
 
 	{
@@ -31,6 +32,7 @@ public class TowerArchmage extends Champion {
 		defenseSkill = 22;
 	}
 
+	private static final float BURN = 2;
 	private static final int RING = 0, FROST = 1, THUNDER = 2, COMETS = 3, BLINK = 4, BEAMS = 5;
 
 	@Override
@@ -57,7 +59,7 @@ public class TowerArchmage extends Champion {
 				call( "ring" );
 				anchor = enemy.pos;
 				combo = 1;
-				aim( ChampionStrike.Style.FIRE, ring( anchor, 1, 2 ), 22, 32, 0 );
+				aim( ChampionStrike.Style.FIRE, ring( anchor, 1, 2 ), 14, 21, 0 ).burn( BURN );
 				return true;
 			case FROST:
 				call( "frost" );
@@ -71,7 +73,7 @@ public class TowerArchmage extends Champion {
 				int w = Dungeon.level.width(), n = Random.Int( 2 ) == 0 ? w + 1 : w - 1;
 				for (int i = 1, c = enemy.pos + n; i <= 8 && floor( c ); i++, c += n) cells.add( c );
 				for (int i = 1, c = enemy.pos - n; i <= 8 && floor( c ); i++, c -= n) cells.add( c );
-				aim( ChampionStrike.Style.STORM, cells, 24, 36, 0 );
+				aim( ChampionStrike.Style.STORM, cells, 16, 23, 0 );
 				return true;
 			}
 			case COMETS:
@@ -86,7 +88,7 @@ public class TowerArchmage extends Champion {
 				int old = pos;
 				hop( to, true );
 				call( "blink" );
-				aim( ChampionStrike.Style.ARCANE, ring( old, 0, 1 ), 24, 34, 0 );
+				aim( ChampionStrike.Style.ARCANE, ring( old, 0, 1 ), 15, 22, 0 );
 				return true;
 			}
 			case BEAMS:
@@ -101,7 +103,7 @@ public class TowerArchmage extends Champion {
 	@Override
 	protected boolean beat( int m, int left ) {
 		cast();
-		if (m == RING) aim( ChampionStrike.Style.FIRE, ring( anchor, 0, 1 ), 26, 38, 0 );
+		if (m == RING) aim( ChampionStrike.Style.FIRE, ring( anchor, 0, 1 ), 17, 25, 0 ).burn( BURN );
 		else if (m == FROST) grid( false );
 		else if (m == COMETS) comet();
 		else if (m == BEAMS) beams( left % 2 == 1 );
@@ -113,16 +115,16 @@ public class TowerArchmage extends Champion {
 		ArrayList<Integer> cells = new ArrayList<>();
 		int w = Dungeon.level.width(), odd = (anchor % w + anchor / w) % 2;
 		for (int c : ring( anchor, 0, 3 )) if (((c % w + c / w) % 2 == odd) == on) cells.add( c );
-		aim( ChampionStrike.Style.ICE, cells, 20, 30, 0 );
+		aim( ChampionStrike.Style.ICE, cells, 13, 20, 0 );
 	}
 
 	private void comet(){
-		aim( ChampionStrike.Style.FIRE, ring( enemy.pos, 0, 1 ), 28, 40, 0 ).art( ChampionStrike.Art.METEOR, pos, enemy.pos );
+		aim( ChampionStrike.Style.FIRE, ring( enemy.pos, 0, 1 ), 18, 26, 0 ).burn( BURN ).art( ChampionStrike.Art.METEOR, pos, enemy.pos );
 		if (Dungeon.level.heroFOV[enemy.pos]) MageFX.fall( FxSheet.F_METEOR, MageFX.floor( enemy.pos ), 0.1f, 0.6f, 90, 30, 0.1f, null );
 	}
 
 	private void beams( boolean straight ){
-		aim( ChampionStrike.Style.ARCANE, rays( pos, 24, straight, !straight ), 26, 38, 0 );
+		aim( ChampionStrike.Style.ARCANE, rays( pos, 24, straight, !straight ), 17, 25, 0 );
 	}
 
 	@Override

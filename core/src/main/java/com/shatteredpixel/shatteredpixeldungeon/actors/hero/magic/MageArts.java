@@ -1194,7 +1194,11 @@ public class MageArts {
 
 	// ─────────────────────────────── 바닥에 펼치는 마법 (모래 늪·성운·뇌운·소용돌이)
 
-	private static void zone( Hero hero, MageSpell s, int cell ){ Buff.append( hero, Zone.class ).set( s, cell ); }
+	private static void zone( Hero hero, MageSpell s, int cell ){
+		//뇌운은 겹쳐 부를 수 없음: 새로 부르면 먼저 있던 것이 걷힘 (12-27 — 겹치면 매 턴 피해가 끝없이 쌓였음)
+		if (s == MageSpell.THUNDERCLOUD) for (Zone z : hero.buffs( Zone.class )) if (z.spell == s) z.detach();
+		Buff.append( hero, Zone.class ).set( s, cell );
+	}
 
 	public static class Zone extends Buff {
 		public static final int RADIUS = 2;
@@ -1227,14 +1231,14 @@ public class MageArts {
 			Hero hero = (Hero) target;
 			ArrayList<Char> in = foesIn( area( cell, RADIUS ) );
 			if (spell == MageSpell.THUNDERCLOUD){
-				//뇌운: 매 턴 벼락 두 줄기가 아무 적에게나
+				//뇌운: 매 턴 벼락 두 줄기가 서로 다른 적에게
 				for (int i = 0; i < 2 && !in.isEmpty(); i++){
-					Char ch = Random.element( in );
+					Char ch = in.remove( Random.Int( in.size() ) );
 					if (seen( ch.pos )){
 						new SheetFX( FxSheet.S_STRIKE ).at( MageFX.floor( ch.pos ) ).delay( 0.1f * i ).show();
 						Sample.INSTANCE.play( Assets.Sounds.LIGHTNING, 0.7f, 1.1f + 0.2f * i );
 					}
-					if (!hurt( hero, ch, spell, 1f )) in.remove( ch );
+					hurt( hero, ch, spell, 1f );
 				}
 			} else if (spell == MageSpell.MAELSTROM){
 				//소용돌이: 가운데에 가까운 적부터 한 타일씩 끌려 들어감
