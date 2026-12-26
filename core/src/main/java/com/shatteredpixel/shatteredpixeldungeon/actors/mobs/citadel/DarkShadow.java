@@ -397,7 +397,8 @@ public class DarkShadow extends Champion implements ChampionStrike.PhantomHost {
 
 	//영웅에게서 멀어지는 기술: 붙은 영웅이 때릴 틈이 있어야 하므로 잇달아 쓰지 않음
 	private static boolean slips( Trick t ){
-		return t == Trick.BLINK || t == Trick.SMOKE_BOMB || t == Trick.WARP_BEACON || t == Trick.FEINT || t == Trick.ASSASSINATE;
+		return t == Trick.BLINK || t == Trick.SMOKE_BOMB || t == Trick.WARP_BEACON || t == Trick.FEINT || t == Trick.ASSASSINATE
+				|| t == Trick.FREERUN || t == Trick.BEAST_RIDE;
 	}
 
 	private int beats( Trick t ){
