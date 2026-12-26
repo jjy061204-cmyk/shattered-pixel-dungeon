@@ -1,1 +1,1 @@
-p25_(volt.*|champ1S?)
+p25_volt.*
