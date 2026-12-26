@@ -3,6 +3,7 @@
  *
  * 영웅이 지금 자리에서 한 턴을 보냈을 때 보이는 적들이 할 일을 미리 셈.
  *  - 내디딜 칸: 몹의 길 찾기(Mob.nextStep)를 그대로 쓰되 자리·길·시야를 잠깐 바꿨다가 모두 되돌림
+ *  - 돌아다니던 적이 이번 턴에 영웅을 알아챌지도 그 운을 미리 정해 두고 셈함 (Mob.omen)
  *  - 영웅을 때릴 적: 그 공격의 운을 미리 정해 두고(Char.fate) 맞을지 빗나갈지 재어 봄. 그 적이 실제로 때릴 때 같은 운을 씀
  * 몬스터의 특별한 기술과 보스의 움직임은 내다보지 않음.
  */
@@ -17,6 +18,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.watabou.noosa.Game;
 import com.watabou.utils.BArray;
 import com.watabou.utils.PathFinder;
+import com.watabou.utils.Random;
 
 import java.util.ArrayList;
 
@@ -32,6 +34,7 @@ public class Foretold {
 	private final int homePos;
 	private final PathFinder.Path homePath;
 	private final boolean[] homeView;
+	private final Mob.AiState homeState;
 	private float at;
 
 	private Foretold( Mob m ){
@@ -39,6 +42,7 @@ public class Foretold {
 		homePos = m.pos;
 		homePath = m.route();
 		homeView = m.fieldOfView;
+		homeState = m.state;
 		at = Math.max( 0, m.cooldown() );
 	}
 
@@ -46,6 +50,7 @@ public class Foretold {
 		mob.pos = homePos;
 		mob.route( homePath );
 		mob.fieldOfView = homeView;
+		mob.state = homeState;
 	}
 
 	public static ArrayList<Foretold> look( Hero hero ){
@@ -90,8 +95,14 @@ public class Foretold {
 		Dungeon.level.updateFieldOfView( mob, mob.fieldOfView );
 
 		Char foe = mob.enemy;
-		if (foe == null || !foe.isAlive()) foe = mob.state == mob.HUNTING ? hero : null;
+		if (foe == null || !foe.isAlive()) foe = mob.state == mob.FLEEING ? null : hero;
 		boolean inView = foe != null && mob.fieldOfView[foe.pos] && foe.invisible <= 0;
+
+		//이번 턴에 영웅을 알아챌지 (알아채면 같은 턴에 곧바로 쫓기 시작함)
+		if (mob.state instanceof Mob.Wandering && inView && Dungeon.level.heroFOV[homePos] && cell == -1){
+			if (mob.omen < 0) mob.omen = Random.Float();
+			if (mob.omen < ((Mob.Wandering) mob.state).detectionChance( foe )) mob.state = mob.HUNTING;
+		}
 
 		if (mob.state == mob.HUNTING && inView && !mob.isCharmedBy( foe ) && mob.canAttack( foe )){
 			if (foe == hero && Dungeon.level.heroFOV[homePos] && !telegraphs()) blow = Char.foreseeHit( mob, hero, accuracy( hero ) ) ? HIT : MISS;
