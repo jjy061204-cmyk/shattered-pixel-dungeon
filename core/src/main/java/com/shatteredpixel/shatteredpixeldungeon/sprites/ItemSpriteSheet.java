@@ -607,6 +607,7 @@ public class ItemSpriteSheet {
 	public static final int POTION_SILVER   = POTIONS+10;
 	public static final int POTION_IVORY    = POTIONS+11;
 
+	public static final int MANA_POTION     = POTIONS+12; //모드: 마도사의 마나 물약 (tools/art-src/another/mana_potion.py)
 	public static final int LIQUID_METAL    = POTIONS+13;
 	static {
 		for (int i = POTIONS; i < POTIONS+16; i++)
