@@ -124,14 +124,14 @@ public class CollectorBonus {
 
 	// ───────────────────────── 에테르 사슬: 영혼의 족쇄 ─────────────────────────
 
-	//끌려온 적을 가장 가까운 다른 적과 이음. 이을 적이 없으면 그 자리에 묶음
-	public static void onChainPull( Hero hero, Char enemy ){
+	//끌려온 적을 원래 있던 곳에서 가장 가까운 다른 적과 이음 (동료 곁에서 떼어 내 온 것). 이을 적이 없으면 그 자리에 묶음
+	public static void onChainPull( Hero hero, Char enemy, int from ){
 		if (!active( hero, EtherealChains.class ) || enemy == null || !enemy.isAlive() || enemy.alignment != Char.Alignment.ENEMY) return;
 		Mob near = null;
 		for (Mob m : Dungeon.level.mobs){
 			if (m == enemy || m.alignment != Char.Alignment.ENEMY || !m.isAlive() || !Dungeon.level.heroFOV[m.pos]) continue;
-			if (Dungeon.level.distance( m.pos, enemy.pos ) > SoulShackle.REACH) continue;
-			if (near == null || Dungeon.level.distance( m.pos, enemy.pos ) < Dungeon.level.distance( near.pos, enemy.pos )) near = m;
+			if (Dungeon.level.distance( m.pos, from ) > SoulShackle.REACH) continue;
+			if (near == null || Dungeon.level.distance( m.pos, from ) < Dungeon.level.distance( near.pos, from )) near = m;
 		}
 		if (near == null){
 			Buff.prolong( enemy, Roots.class, SoulShackle.ALONE );

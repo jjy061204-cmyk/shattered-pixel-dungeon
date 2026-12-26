@@ -138,7 +138,7 @@ public class Stampede extends ArmorAbility {
 			run.show();
 		}
 		int k = 0;
-		for (int c : ground) if (k++ % 2 == 0) CellEmitter.get( c ).start( Speck.factory( Speck.DUST ), 0.12f, 5 );
+		for (int c : ground) if (k++ % 3 == 0) CellEmitter.get( c ).start( Speck.factory( Speck.DUST ), 0.2f, 3 );
 	}
 
 	private static PointF feet( int cell ){

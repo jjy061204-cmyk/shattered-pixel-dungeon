@@ -176,6 +176,7 @@ public class EtherealChains extends Artifact {
 		}
 		
 		final int pulledPos = bestPos;
+		final int pulledFrom = enemy.pos;
 		
 		int chargeUse = Dungeon.level.distance(enemy.pos, pulledPos);
 		if (chargeUse > charge) {
@@ -206,7 +207,7 @@ public class EtherealChains extends Artifact {
 						hero.spendAndNext(1f);
 
 						artifactProc(enemy, visiblyUpgraded(), chargeUse);
-						com.shatteredpixel.shatteredpixeldungeon.actors.hero.CollectorBonus.onChainPull(Dungeon.hero, enemy);
+						com.shatteredpixel.shatteredpixeldungeon.actors.hero.CollectorBonus.onChainPull(Dungeon.hero, enemy, pulledFrom);
 					}
 				}));
 				hero.next();
