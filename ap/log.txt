@@ -1,0 +1,52 @@
+Note: /home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/SPD-classes/src/main/java/com/watabou/noosa/TextInput.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+Note: /home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/desktop/src/main/java/com/shatteredpixel/shatteredpixeldungeon/AutoPlay.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+[Controllers] added manager for application, 1 managers active
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] @@ 던전의 3층으로 돌아왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 초보 탐험가 (6레벨 도달)
+AP START n03_summonarts SewerLevel 도전=0
+AP SARTS 능력 이차원의 문 강제 계약 전설 현현 소환수 5
+AP CHECK 좋음 문: 열림 이차원의 문 | 주머니쥐(E) 4993/5000@1,0 | 주머니쥐(E) 5000/5000@1,-1
+[GAME] @@ 던전의 3층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+AP CHECK 좋음 문: 저장 뒤 유지 이차원의 문
+FATAL ERROR in native method: Thread[SHPD Actor Thread,5,main]: No context is current or a function that is not available in the current context was called. The JVM will abort execution.
+	at org.lwjgl.opengl.GL11C.glBindTexture(Native Method)
+	at org.lwjgl.opengl.GL11.glBindTexture(GL11.java:854)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3GL20.glBindTexture(Lwjgl3GL20.java:92)
+	at com.watabou.glwrap.Texture.bind(Texture.java:59)
+	at com.watabou.glwrap.Texture.filter(Texture.java:69)
+	at com.watabou.gltextures.SmartTexture.filter(SmartTexture.java:71)
+	at com.shatteredpixel.shatteredpixeldungeon.sprites.HeroSprite.smooth(HeroSprite.java:60)
+	at com.shatteredpixel.shatteredpixeldungeon.sprites.SummonSprite$Legend.<init>(SummonSprite.java:120)
+	at com.shatteredpixel.shatteredpixeldungeon.sprites.SummonSprite$Elysia.<init>(SummonSprite.java:344)
+	at jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance0(java.base@17.0.21.1/Native Method)
+	at jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance(java.base@17.0.21.1/NativeConstructorAccessorImpl.java:77)
+	at jdk.internal.reflect.DelegatingConstructorAccessorImpl.newInstance(java.base@17.0.21.1/DelegatingConstructorAccessorImpl.java:45)
+	at java.lang.reflect.Constructor.newInstanceWithCaller(java.base@17.0.21.1/Constructor.java:500)
+	at java.lang.reflect.ReflectAccess.newInstance(java.base@17.0.21.1/ReflectAccess.java:128)
+	at jdk.internal.reflect.ReflectionFactory.newInstance(java.base@17.0.21.1/ReflectionFactory.java:347)
+	at java.lang.Class.newInstance(java.base@17.0.21.1/Class.java:647)
+	at com.badlogic.gdx.utils.reflect.ClassReflection.newInstance(ClassReflection.java:93)
+	at com.watabou.utils.Reflection.newInstance(Reflection.java:40)
+	at com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob.sprite(Mob.java:359)
+	at com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.summoner.DimensionGate$OpenGate.leap(DimensionGate.java:196)
+	at com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.summoner.DimensionGate$OpenGate.act(DimensionGate.java:172)
+	at com.shatteredpixel.shatteredpixeldungeon.actors.Actor.process(Actor.java:305)
+	at com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene$3.run(GameScene.java:939)
