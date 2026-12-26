@@ -2122,6 +2122,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 	String xy( int c ){ return (c % Dungeon.level.width() - ox) + "," + (c / Dungeon.level.width() - oy); }
 	void check( boolean ok, String what ){ if (!ok) pBad++; log( "CHECK " + (ok ? "좋음 " : "문제 ") + what ); }
 	void opt( int i ) throws Exception { Window w = top(); if (w == null){ check( false, "고르는 창이 없음" ); return; } w.hide(); for (Class c = w.getClass(); c != null; c = c.getSuperclass()) try { Method m = c.getDeclaredMethod( "onSelect", int.class ); m.setAccessible( true ); m.invoke( w, i ); return; } catch (NoSuchMethodException e){} }
+	Mob near;
 	Mob put( Mob m, int x, int y, int hp, boolean hunt ){ m.pos = at( x, y ); m.HT = m.HP = hp; m.defenseSkill = 0; m.state = hunt ? m.HUNTING : m.PASSIVE; GameScene.add( m ); if (hunt) m.aggro( Dungeon.hero ); return m; }
 	void clear( Hero h, int x, int y ){
 		for (Mob m : Dungeon.level.mobs.toArray( new Mob[0] )){ m.destroy(); if (m.sprite != null) m.sprite.killAndErase(); } am = new Mob[0];
@@ -2169,8 +2170,8 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		if (pw == ++k){ rose = (com.shatteredpixel.shatteredpixeldungeon.items.artifacts.DriedRose) h.belongings.artifact; worn = rose; Mob g = find( Gnoll.class ); check( g != null && g.alignment == Char.Alignment.ALLY && RosePossession.heldGhost() != null, "장미: 저장 뒤 빙의 유지" + all() + " 장미 " + rose.status() ); arenaZoom(); if (g != null){ g.HP = 1; g.damage( 99, h ); } return; }
 		if (pw == ++k){ Mob g = find( com.shatteredpixel.shatteredpixeldungeon.items.artifacts.DriedRose.GhostHero.class ); shot( "possess_end", 1 ); check( g != null && rose.status().endsWith( "%" ), "장미: 몸이 쓰러지면 유령이 나옴" + all() + " 경험치 " + h.exp + " 장미 " + rose.status() ); if (g != null) rose.execute( h, "DIRECT" ); GameScene.cancel(); return; }
 		//에테르 사슬
-		if (pw == ++k){ clear( h, -4, 0 ); wear( h, RELICS[5], 3, 11 ); put( new Rat(), 2, 0, 200, false ); put( new Gnoll(), 3, 1, 200, false ); film( "shackle", 9 ); worn.execute( h, "CAST" ); GameScene.handleCell( at( 2, 0 ) ); return; }
-		if (pw == ++k){ live = 0; Mob r = find( Rat.class ), g = find( Gnoll.class ); int g0 = g.HP; r.damage( 40, h ); check( r.buff( SoulShackle.class ) != null && g.HP == g0 - 20, "사슬: 이어짐" + all() ); Mob b = put( new Bat(), 5, 4, 40, false ); shot( "shackled", 1 ); g.destroy(); if (g.sprite != null) g.sprite.killAndErase(); b.destroy(); if (b.sprite != null) b.sprite.killAndErase(); r.damage( 10, h ); check( r.buff( SoulShackle.class ) == null, "사슬: 짝이 없으면 풀림" + all() ); return; }
+		if (pw == ++k){ clear( h, -4, 0 ); wear( h, RELICS[5], 3, 11 ); put( new Rat(), 2, 0, 200, false ); near = put( new Gnoll(), 3, 1, 200, false ); film( "shackle", 9 ); worn.execute( h, "CAST" ); GameScene.handleCell( at( 2, 0 ) ); return; }
+		if (pw == ++k){ live = 0; Mob r = find( Rat.class ), g = near; int g0 = g.HP; r.damage( 40, h ); check( r.buff( SoulShackle.class ) != null && g.HP == g0 - 20, "사슬: 이어짐" + all() ); Mob b = put( new Bat(), 5, 4, 40, false ); shot( "shackled", 1 ); g.destroy(); if (g.sprite != null) g.sprite.killAndErase(); b.destroy(); if (b.sprite != null) b.sprite.killAndErase(); r.damage( 10, h ); check( r.buff( SoulShackle.class ) == null, "사슬: 짝이 없으면 풀림" + all() ); return; }
 		//자연의 신발
 		if (pw == ++k){ clear( h, -4, 0 ); wear( h, RELICS[6], 3, 100 ); tile( -4, 0, Terrain.GRASS ); tile( 4, -3, Terrain.HIGH_GRASS ); tile( 4, -2, Terrain.HIGH_GRASS ); Arrays.fill( Dungeon.level.visited, true ); ((com.shatteredpixel.shatteredpixeldungeon.items.artifacts.SandalsOfNature) worn).curSeedEffect = com.shatteredpixel.shatteredpixeldungeon.plants.Icecap.Seed.class; film( "root", 7 ); worn.execute( h, "PATH" ); GameScene.handleCell( at( 4, -3 ) ); return; }
 		if (pw == ++k){ live = 0; check( h.pos == at( 4, -3 ) && charge() <= 83, "신발: 뿌리길 영웅 " + xy( h.pos ) + " 충전 " + charge() ); worn.execute( h, "ROOT" ); GameScene.handleCell( at( 2, -2 ) ); return; }
@@ -2178,7 +2179,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		//예지의 부적
 		if (pw == ++k){ for (int x = -5; x < 6; x++) for (int y = -4; y < 5; y++) tile( x, y, Terrain.EMPTY ); clear( h, 0, 0 ); wear( h, RELICS[7], 5, 100 ); Mob g = put( new Gnoll(), 1, 0, 100, false ); film( "foresee", 5 ); h.HP = 7; h.damage( 500, g ); check( h.isAlive() && h.HP == 7 && charge() == 0, "부적: 체력 " + h.HP + " 충전 " + charge() + buffsOf( h ) ); h.damage( 500, g ); check( h.HP == 7, "부적: 같은 턴은 무적 " + h.HP ); return; }
 		//모래시계
-		if (pw == ++k){ live = 0; clear( h, -4, 0 ); wear( h, RELICS[8], 3, 8 ); h.HP = h.HT; restLeft = 1; return; }
+		if (pw == ++k){ live = 0; Dungeon.level.transitions.clear(); clear( h, -4, 0 ); wear( h, RELICS[8], 3, 8 ); h.HP = h.HT; restLeft = 1; return; }
 		if (pw >= k + 1 && pw <= k + 5){ int q = pw - k; h.handle( at( -4 + q, 0 ) ); h.next(); if (q == 3) h.HP -= 30; waitUntil -= 400; return; } k += 5;
 		if (pw == ++k){ pw0 = xy( h.pos ) + " " + h.HP; worn.execute( h, "ACTIVATE" ); return; }
 		if (pw == ++k){ shot( "rewind_ask", 1 ); coinFits( "모래시계 창" ); film( "rewind", 5 ); opt( 2 ); return; }
