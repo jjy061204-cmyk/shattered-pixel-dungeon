@@ -333,8 +333,8 @@ public class ChampionStrike extends FlavourBuff {
 					CellEmitter.get( c ).burst( Speck.factory( Speck.LIGHT ), 2 );
 					break;
 				case DEATH:
-					//셋에 하나만 손이 솟음
-					if (n % 3 == 1) MageFX.play( FxSheet.D_HAND, MageFX.floor( c ) );
+					//손은 몇 개만 솟음 (난잡하지 않게)
+					if (n % (cells.length > 12 ? 5 : 3) == 1) MageFX.play( FxSheet.D_HAND, MageFX.floor( c ) );
 					else CellEmitter.get( c ).burst( ShadowParticle.UP, 2 );
 					break;
 				case VIOLET: CellEmitter.get( c ).burst( ShadowParticle.CURSE, 3 ); break;
