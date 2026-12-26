@@ -40,6 +40,10 @@ public class ChosenHero extends Champion {
 	private static final int CROSS = 0, RUSH = 1, FLASK = 2, DRINK = 3;
 	private boolean drunk = false, ankh = false;
 
+	//앙크는 영웅에게 건네줌
+	@Override
+	protected void onFriend() { drunk = ankh = true; }
+
 	@Override
 	public int damageRoll() { return Random.NormalIntRange( 26, 40 ); }
 
@@ -109,7 +113,7 @@ public class ChosenHero extends Champion {
 
 	@Override
 	public void onStrike( boolean hit, int from ) {
-		if (sprite != null && enemy != null && move != FLASK) sprite.attack( enemy.pos, null );
+		if (sprite != null && enemy != null && move != FLASK) sprite.swing( enemy.pos );
 	}
 
 	@Override

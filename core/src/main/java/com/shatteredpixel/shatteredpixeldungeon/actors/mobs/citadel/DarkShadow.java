@@ -14,6 +14,7 @@ package com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
+import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Barrier;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Berserk;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Blindness;
@@ -24,6 +25,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ChampionStrike.Styl
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ChampionStrike.Way;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Combo;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.MonkEnergy;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.SparedGrace;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.StarEther;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroClass;
@@ -117,6 +119,7 @@ import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.EtherClay;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.MagesStaff;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.MeleeWeapon;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.ThrowingKnife;
+import com.shatteredpixel.shatteredpixeldungeon.levels.CitadelSquareLevel;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.DarkShadowSprite;
@@ -452,11 +455,23 @@ public class DarkShadow extends Champion implements ChampionStrike.PhantomHost {
 			else spend( TICK );
 			return true;
 		}
+		//살려 보낸 보스가 함께 싸우는 동안에는 셋에 한 번쯤 그쪽을 노림 (새 기술을 고를 때마다)
+		if (combo == 0 && wait <= 1 && !ChampionStrike.pending( this ) && Dungeon.level instanceof CitadelSquareLevel){
+			Champion f = ((CitadelSquareLevel) Dungeon.level).helper();
+			if (f != null && fieldOfView != null && fieldOfView.length == Dungeon.level.length()){
+				if (fieldOfView[f.pos] && Random.Int( 3 ) == 0) enemy = f;
+				else if (fieldOfView[Dungeon.hero.pos] && Dungeon.hero.invisible <= 0) enemy = Dungeon.hero;
+			}
+		}
 		return super.act();
 	}
 
 	@Override
+	public int defenseSkill( Char enemy ) { return SparedGrace.sure( enemy ) ? 0 : super.defenseSkill( enemy ); }
+
+	@Override
 	protected int guard( int dmg, Object src ) {
+		dmg = SparedGrace.dealt( this, dmg, src );
 		if (stance <= 0) return dmg;
 		soaked += dmg;
 		if (sprite != null && Dungeon.level.heroFOV[pos]){
@@ -490,7 +505,7 @@ public class DarkShadow extends Champion implements ChampionStrike.PhantomHost {
 	@Override
 	public void onStrike( boolean hit, int from ) {
 		if (sprite == null || enemy == null) return;
-		if (pos != from || Dungeon.level.distance( pos, enemy.pos ) <= 3) sprite.attack( enemy.pos, null );
+		if (pos != from || Dungeon.level.distance( pos, enemy.pos ) <= 3) sprite.swing( enemy.pos );
 	}
 
 	// ───── 자주 쓰는 모양 ─────

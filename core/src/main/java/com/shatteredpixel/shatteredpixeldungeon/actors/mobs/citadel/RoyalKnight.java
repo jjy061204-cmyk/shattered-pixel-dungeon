@@ -131,6 +131,7 @@ public class RoyalKnight extends Mob implements CitadelSprites.Fallen {
 			sprite.showStatus( CharSprite.NEUTRAL, Messages.get( RoyalKnight.class, "downed" ) );
 		}
 		if (Dungeon.level.heroFOV[pos]) GLog.i( Messages.get( RoyalKnight.class, "kneel", Messages.titleCase( name() ) ) );
+		next();   //제 공격 동작이 끊겼으면 그 끝을 기다리던 차례를 넘김
 	}
 
 	//쓰러뜨린 몫은 무릎을 꿇을 때 받음 (Mob.destroy 와 같은 셈)
@@ -178,9 +179,14 @@ public class RoyalKnight extends Mob implements CitadelSprites.Fallen {
 	private void recall(){ recall( this ); }
 
 	static void recall( Mob mob ){
+		CitadelLevel.spared++;
+		vanish( mob );
+	}
+
+	//빛과 함께 사라짐
+	static void vanish( Mob mob ){
 		final CharSprite s = mob.sprite;
 		boolean seen = Dungeon.level.heroFOV[mob.pos];
-		CitadelLevel.spared++;
 		if (seen){
 			GLog.i( Messages.get( RoyalKnight.class, "recall", Messages.titleCase( mob.name() ) ) );
 			Sample.INSTANCE.play( Assets.Sounds.READ );

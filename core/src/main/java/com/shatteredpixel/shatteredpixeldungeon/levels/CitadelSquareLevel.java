@@ -16,6 +16,8 @@ import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.Statistics;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.SparedGrace;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel.Champion;
@@ -62,6 +64,13 @@ public class CitadelSquareLevel extends CitadelLevel {
 	private int shadow = NONE;   //어두운 그림자
 
 	public boolean freed(){ return shadow == SLAIN; }
+	public boolean darkFight(){ return shadow == RISEN; }
+
+	//도우러 와서 아직 싸우고 있는 보스
+	public Champion helper(){
+		for (Mob m : mobs) if (m instanceof Champion && ((Champion) m).friend() && !((Champion) m).downed()) return (Champion) m;
+		return null;
+	}
 
 	@Override
 	protected String[] plan() { return CitadelMaps.SQUARE; }
@@ -223,6 +232,10 @@ public class CitadelSquareLevel extends CitadelLevel {
 		won = true;
 		openGate();
 		GLog.p( Messages.get( this, freed() ? "gate_free" : "gate_open" ) );
+		if (freed()){
+			Buff.detach( Dungeon.hero, SparedGrace.class );
+			if (helper() != null) helper().rest();
+		}
 		musicLater();
 	}
 
@@ -284,9 +297,26 @@ public class CitadelSquareLevel extends CitadelLevel {
 		GameScene.add( s, 1f );
 		s.emerge();
 		seal();
+		summonFriend( hero );
 		Dungeon.observe();
 		GameScene.updateFog();
 		hero.spendAndNext( Actor.TICK );
+	}
+
+	//살려 보낸 보스가 다친 몸으로 돌아와 영웅 곁에 섬 (12-27, 사용자 요청)
+	private void summonFriend( Hero hero ){
+		Class<? extends Champion> cls = CitadelLevel.friend();
+		if (cls == null || helper() != null) return;
+		int at = -1;
+		for (int d : new int[]{ 2, -2, 1, -1, width() + 2, width() - 2, width() + 1, width() - 1 }){
+			int c = hero.pos + d;
+			if (inArena( c ) && passable[c] && !solid[c] && Actor.findChar( c ) == null){ at = c; break; }
+		}
+		if (at == -1) return;
+		Champion f = Champion.comeBack( cls );
+		f.pos = at;
+		GameScene.add( f, 1f );
+		f.arrive( hero );
 	}
 
 	private static final int[][] HOUSES = { { 0, 4, 4, 6 }, { 0, 10, 4, 6 }, { 0, 16, 4, 6 }, { 27, 4, 4, 6 }, { 27, 10, 4, 6 }, { 27, 16, 4, 6 },
