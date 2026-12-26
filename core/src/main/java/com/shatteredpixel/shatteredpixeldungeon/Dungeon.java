@@ -120,6 +120,7 @@ public class Dungeon {
 		ENCH_STONE,
 		INT_STONE,
 		TRINKET_CATA,
+		MANA_POTIONS, //모드: 마도사의 마나 물약
 		LAB_ROOM, //actually a room, but logic is the same
 
 		//Health potion sources
@@ -619,6 +620,13 @@ public class Dungeon {
 
 	}
 	
+	//모드: 마도사의 던전에는 다섯 층마다 마나 물약이 하나 (남은 층이 줄수록 확률이 올라 넷째 층에서는 반드시)
+	public static boolean manaNeeded() {
+		if (!AnotherMode.isMagus( hero )) return false;
+		int left = 1 - (LimitedDrops.MANA_POTIONS.count - depth / 5);
+		return left > 0 && Random.Int( 5 - depth % 5 ) < left;
+	}
+
 	public static boolean souNeeded() {
 		int souLeftThisSet;
 		//3 SOU each floor set
