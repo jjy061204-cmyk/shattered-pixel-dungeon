@@ -250,7 +250,7 @@ public class ChampionStrike extends FlavourBuff {
 		for (int c : cells){
 			if (!Dungeon.level.heroFOV[c]) continue;
 			seen = true;
-			boolean few = cells.length <= 16 || n % 3 == 0;   //넓은 공격은 셋에 하나만 큰 그림
+			boolean few = cells.length <= 9 || n % 3 == 0;   //넓은 공격은 셋에 하나만 큰 그림 (난잡하지 않게)
 			n++;
 			switch (style){
 				case STEEL: case ROYAL: CellEmitter.get( c ).burst( Speck.factory( Speck.DUST ), 1 ); break;

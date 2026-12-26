@@ -120,7 +120,7 @@ public abstract class Champion extends Mob implements ChampionStrike.Struck {
 			spend( TICK );
 			return true;
 		}
-		if (wait > 0) wait--;
+		if (wait > 0 && combo == 0) wait--;   //기술이 다 끝난 다음부터 셈 = 영웅이 다가가 때릴 틈
 		if (slip > 0) slip--;
 		return super.act();
 	}
