@@ -616,7 +616,10 @@ public enum HeroClass {
 				return Badges.isUnlocked(Badges.Badge.UNLOCK_DUELIST);
 			case CLERIC:
 				return Badges.isUnlocked(Badges.Badge.UNLOCK_CLERIC);
-			case COLLECTOR: case VAMPIRE: case ELEMENTALIST: case MAGIC_KNIGHT: case TAMER: case GAMBLER:
+			//모드: 어나더 자리의 영웅은 기본 캐릭터와 함께 열림 (뱀파이어 = 성직자, 마법 기사 = 결투자)
+			case VAMPIRE: case MAGIC_KNIGHT:
+				return com.shatteredpixel.shatteredpixeldungeon.AnotherMode.base( this ).isUnlocked();
+			case COLLECTOR: case ELEMENTALIST: case TAMER: case GAMBLER:
 				return true;
 		}
 	}
