@@ -536,7 +536,8 @@ public abstract class Champion extends Mob implements ChampionStrike.Struck, Cit
 	public void rest(){
 		if (!friend || downed) return;
 		combo = 0;
-		for (ChampionStrike s : buffs( ChampionStrike.class )) s.detach();
+		//겨누던 것과 해로운 효과를 거둠 (이긴 뒤에 독이나 출혈로 쓰러지지 않게)
+		for (Buff b : buffs()) if (b instanceof ChampionStrike || b.type == Buff.buffType.NEGATIVE) b.detach();
 		state = PASSIVE;
 		enemy = null;
 		if (sprite != null) sprite.turnTo( pos, Dungeon.hero.pos );

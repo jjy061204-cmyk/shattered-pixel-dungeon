@@ -1752,7 +1752,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 			waitUntil = System.currentTimeMillis() + 1500; h.handle( l.exit() ); h.next(); return; }
 		if (turns > (s.kind.matches( "gift|early" ) ? 160 : s.kind.equals( "trick" ) ? 6000 : s.kind.matches( "champ|friend" ) ? 1200 : 600)){ log( s.kind.matches( "gift|early" ) ? "done" : "NOT FINISHED " + s.name ); shot( "end", 1 ); next(); return; }
 
-		if (s.kind.matches( "city|champ|dark|trick|friend" )){ int to = flee( h ); if (to == -2){ trapped++; log( "TRAPPED 왕도 t" + turns ); shot( "trapped", 3 ); } else if (to == -3){ h.rest( false ); return; } else if (to != -1){ if (Actor.findChar( to ) == null) dodges++; go( h, to ); return; } }
+		if (s.kind.matches( "city|champ|dark|trick|friend" )){ int to = flee( h ); if (to == -2){ trapped++; log( "TRAPPED 왕도 t" + turns + " 속박=" + (h.buff( Roots.class ) != null) + " 마비=" + h.paralysed + " 체력 " + h.HP + strikesOf( h ) ); shot( "trapped", 3 ); } else if (to == -3){ h.rest( false ); return; } else if (to != -1){ if (Actor.findChar( to ) == null) dodges++; go( h, to ); return; } }
 		HashSet<Integer> bad = danger();
 		if (bad.contains( h.pos ) && h.buff( Roots.class ) == null){
 			int to = -1;
@@ -2141,6 +2141,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 	int wetCells(){ int n = 0; for (int x = -5; x <= 5; x++) for (int y = -4; y <= 4; y++) if (Dungeon.level.water[at( x, y )]) n++; return n; }
 	void dry(){ for (int x = -5; x <= 5; x++) for (int y = -4; y <= 4; y++) Level.set( at( x, y ), Terrain.EMPTY ); Dungeon.level.buildFlagMaps(); GameScene.updateMap(); }
 	//왕도의 예고(ChampionStrike): 몇 걸음 안에 안전한 칸으로 가는 길의 첫 걸음. -1 가만히 있어도 됨, -2 길이 없음
+	String strikesOf( Hero h ) throws Exception { String r = ""; Field f = com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ChampionStrike.class.getDeclaredField( "cells" ); f.setAccessible( true ); int w = Dungeon.level.width(); for (Char ch : Actor.chars()) for (com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ChampionStrike q : ch.buffs( com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ChampionStrike.class )){ HashSet<Integer> in = new HashSet<>(); for (int c : (int[]) f.get( q )) in.add( c ); r += " [" + ch.getClass().getSimpleName() + " " + ch.alignment + " 남은 " + q.cooldown() + " 둘레 "; for (int dy = -1; dy <= 1; dy++) for (int dx = -1; dx <= 1; dx++){ int c = h.pos + dx + dy * w; r += in.contains( c ) ? "X" : Actor.findChar( c ) != null ? "o" : Dungeon.level.passable[c] ? "." : "#"; } r += "]"; } return r; }
 	int flee( Hero h ) throws Exception {
 		Level l = Dungeon.level; ArrayList<int[]> cs = new ArrayList<>(); ArrayList<Integer> when = new ArrayList<>(); int last = 0;
 		Field f = com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ChampionStrike.class.getDeclaredField( "cells" ); f.setAccessible( true );
