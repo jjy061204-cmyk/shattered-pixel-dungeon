@@ -2183,6 +2183,10 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		//설명 창
 		if (pw == ++k){ int[] z = { 2, 7, 8 }; wear( h, RELICS[z[pi]], 3, -1 ); info( worn ); return; }
 		if (pw == ++k){ snap( "info" + pi ); if (++pi < 3) pw -= 2; return; }
+		if (pw == ++k){ Gdx.graphics.setWindowedMode( 2000, 900 ); waitUntil += 5000; return; }
+		if (pw == ++k){ wear( h, RELICS[8], 3, 8 ); worn.execute( h, "ACTIVATE" ); return; }
+		if (pw == ++k){ shot( "land_ask", 1 ); coinFits( "모래시계 창 가로" ); Messages.setup( Languages.ENGLISH ); closeAll(); worn.execute( h, "ACTIVATE" ); return; }
+		if (pw == ++k){ shot( "land_ask_en", 1 ); coinFits( "모래시계 창 가로 영어" ); Messages.setup( Languages.KOREAN ); return; }
 		if (pw == ++k){ log( "OMEN 끝 문제 " + pBad ); finishAll(); }
 	}
 	void powersStep( Hero h ) throws Exception {
