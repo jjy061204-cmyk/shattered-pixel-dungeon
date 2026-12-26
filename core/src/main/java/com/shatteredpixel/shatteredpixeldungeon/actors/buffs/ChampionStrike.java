@@ -1,0 +1,379 @@
+/*
+ * Mirror Pixel Dungeon (Shattered Pixel Dungeon 모드)
+ * 왕도 사람들의 예고 공격: 바닥에 빛깔 있는 표시가 뜨고, 영웅이 한 번 움직일 틈을 준 뒤 터짐. 영웅이 선 칸이 겨눠지면 한 걸음에 닿는 빈칸을 반드시 하나 남김 (같은 때에 터지는 다른 예고까지 함께 봄)
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ */
+
+package com.shatteredpixel.shatteredpixeldungeon.actors.buffs;
+
+import com.shatteredpixel.shatteredpixeldungeon.Assets;
+import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
+import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
+import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Archmage;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel.Champion;
+import com.shatteredpixel.shatteredpixeldungeon.effects.Beam;
+import com.shatteredpixel.shatteredpixeldungeon.effects.CellEmitter;
+import com.shatteredpixel.shatteredpixeldungeon.effects.FxSheet;
+import com.shatteredpixel.shatteredpixeldungeon.effects.MageFX;
+import com.shatteredpixel.shatteredpixeldungeon.effects.Pushing;
+import com.shatteredpixel.shatteredpixeldungeon.effects.SheetFX;
+import com.shatteredpixel.shatteredpixeldungeon.effects.Speck;
+import com.shatteredpixel.shatteredpixeldungeon.effects.TargetedCell;
+import com.shatteredpixel.shatteredpixeldungeon.effects.particles.BlastParticle;
+import com.shatteredpixel.shatteredpixeldungeon.effects.particles.FlameParticle;
+import com.shatteredpixel.shatteredpixeldungeon.effects.particles.LeafParticle;
+import com.shatteredpixel.shatteredpixeldungeon.effects.particles.SmokeParticle;
+import com.shatteredpixel.shatteredpixeldungeon.effects.particles.SparkParticle;
+import com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfBlastWave;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.ThrowingKnife;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.darts.Dart;
+import com.shatteredpixel.shatteredpixeldungeon.mechanics.Ballistica;
+import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
+import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
+import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
+import com.shatteredpixel.shatteredpixeldungeon.sprites.MissileSprite;
+import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
+import com.watabou.noosa.audio.Sample;
+import com.watabou.utils.Bundle;
+import com.watabou.utils.GameMath;
+import com.watabou.utils.PathFinder;
+import com.watabou.utils.PointF;
+import com.watabou.utils.Random;
+
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.HashSet;
+
+public class ChampionStrike extends FlavourBuff {
+
+	//바닥에 터지는 모습과 덧붙는 효과
+	public enum Style {
+		STEEL( 0xFF4028 ), ROYAL( 0xFFD040 ), SHADOW( 0xA070E0 ), ARROW( 0x90F070 ), VINE( 0x40C060 ), BOMB( 0xFF8030 ),
+		FIRE( 0xFF7A20 ), ICE( 0x7CD0FF ), STORM( 0xFFF060 ), ARCANE( 0x50D0F0 ), LIGHT( 0xFFF0A0 ), DEATH( 0xB050FF ), STAR( 0xA0B0FF );
+
+		public final int color;
+		Style( int color ){ this.color = color; }
+		public boolean magic(){ return ordinal() >= FIRE.ordinal(); }
+	}
+
+	//한 번만 그리는 큰 그림
+	public enum Art { NONE, ROYAL_ARC, ROYAL_DASH, BASH, METEOR, SHADOW_DASH, KNIVES, ARROW, SLASH, CROSS, SPIN, BREATH, LANCE, LAND, PENTA }
+
+	{
+		revivePersists = false;
+		//영웅이 움직인 다음, 몬스터들보다 먼저 터짐
+		actPriority = MOB_PRIO + 1;
+	}
+
+	private Style style = Style.STEEL;
+	private Art art = Art.NONE;
+	private int[] cells = new int[0];
+	private int min, max, depth, branch;
+	private int origin = -1, center = -1;   //그림과 밀려나는 방향의 기준
+	private int push = 0;                   //밀려나는 칸
+	private int[] path = null;              //주인이 지나갈 길 (마지막 칸에 섬)
+	private boolean hop = false, halt = false;   //뛰어내림 / 맞은 이 앞에서 멈춤
+	private int bleed = 0;
+
+	//영웅이 한 번 움직일 수 있을 때까지의 시간
+	public static float fairDelay(){
+		return GameMath.gate( TICK, (int) Math.ceil( Dungeon.hero.cooldown() ), 3 * TICK );
+	}
+
+	public static ChampionStrike aim( Char host, Style style, Collection<Integer> area, int min, int max, float extra ){
+		float delay = fairDelay() + extra;
+		HashSet<Integer> cells = new HashSet<>();
+		for (int c : area) if (c >= 0 && c < Dungeon.level.length() && Dungeon.level.insideMap( c ) && !Dungeon.level.solid[c]) cells.add( c );
+		leaveEscape( cells, delay );
+		ChampionStrike s = Buff.append( host, ChampionStrike.class, delay );
+		s.style = style;
+		float k = host instanceof Champion && Champion.strong() ? 1.15f : 1f;
+		s.min = Math.round( min * k );
+		s.max = Math.round( max * k );
+		s.origin = s.center = host.pos;
+		s.depth = Dungeon.depth;
+		s.branch = Dungeon.branch;
+		s.cells = new int[cells.size()];
+		int i = 0;
+		for (int c : cells){
+			s.cells[i++] = c;
+			TargetedCell tc = GameScene.targetedCell( c, style.color, delay );
+			if (tc != null && (style.color & 0xFF) >= 0xC0) tc.tint();   //푸른 기운이 있는 빛깔 (나머지는 원작처럼 곱하기만)
+		}
+		Dungeon.hero.interrupt();
+		return s;
+	}
+
+	public ChampionStrike art( Art a, int origin, int center ){ art = a; this.origin = origin; this.center = center; return this; }
+	public ChampionStrike push( int origin, int power ){ this.origin = origin; push = power; return this; }
+	public ChampionStrike bleed( int n ){ bleed = n; return this; }
+
+	//주인이 길을 따라 미끄러져 감. halt: 맞은 이가 있으면 그 앞에서 멈춤
+	public ChampionStrike dash( Collection<Integer> path, boolean halt ){
+		this.path = new int[path.size()];
+		int i = 0;
+		for (int c : path) this.path[i++] = c;
+		this.halt = halt;
+		return this;
+	}
+
+	//주인이 그 칸(또는 옆)으로 뛰어내림
+	public ChampionStrike leap( int cell ){
+		path = new int[]{ cell };
+		hop = true;
+		return this;
+	}
+
+	public static boolean pending( Char host ){ return host.buff( ChampionStrike.class ) != null; }
+
+	//영웅이 선 칸이 겨눠졌다면, 한 걸음에 닿는 칸 중 하나는 반드시 비움
+	private static void leaveEscape( HashSet<Integer> cells, float delay ){
+		int h = Dungeon.hero.pos;
+		if (Dungeon.hero.rooted || Dungeon.hero.paralysed > 0) cells.remove( h );
+		HashSet<Integer> others = new HashSet<>();
+		for (Char ch : Actor.chars()) for (ChampionStrike s : ch.buffs( ChampionStrike.class )){
+			if (Math.abs( s.cooldown() - delay ) < 1f) for (int c : s.cells) others.add( c );
+		}
+		if (!cells.contains( h ) && !others.contains( h )) return;
+		ArrayList<Integer> open = new ArrayList<>();
+		for (int n : PathFinder.NEIGHBOURS8){
+			int c = h + n;
+			if (!Dungeon.level.insideMap( c ) || !Dungeon.level.passable[c] || Dungeon.level.avoid[c] || Actor.findChar( c ) != null || others.contains( c )) continue;
+			if (!cells.contains( c )) return;
+			open.add( c );
+		}
+		if (!open.isEmpty()) cells.remove( Random.element( open ) );
+		else cells.remove( h );
+	}
+
+	private boolean foe( Char ch ){
+		return ch != null && ch != target && ch.isAlive() && ch.alignment != target.alignment && ch.alignment != Char.Alignment.NEUTRAL;
+	}
+
+	@Override
+	public boolean act(){
+		Char host = target;
+		detach();
+		if (depth != Dungeon.depth || branch != Dungeon.branch || host == null || !host.isAlive()) return true;
+		//주인이 기절하면 몸으로 하는 공격은 끊김
+		if (host.paralysed > 0 && !style.magic()) return true;
+		target = host;
+
+		show();
+
+		HashSet<Integer> struck = new HashSet<>();
+		for (int c : cells) struck.add( c );
+		boolean met = false;
+		int stop = -1;
+		if (path != null && halt){
+			for (int i = 0; i < path.length; i++) if (foe( Actor.findChar( path[i] ) )){ stop = i; break; }
+		}
+		int before = host.pos;
+		for (int c : cells){
+			Char ch = Actor.findChar( c );
+			if (!foe( ch )) continue;
+			met = true;
+			int dmg = Random.NormalIntRange( min, max ) - (style.magic() ? 0 : ch.drRoll());
+			if (dmg > 0) ch.damage( dmg, style.magic() ? new Archmage.RawMagic() : host );
+			if (ch.sprite != null && ch.sprite.visible){
+				if (style == Style.STEEL || style == Style.ROYAL || style == Style.SHADOW) new SheetFX( FxSheet.T_HIT ).at( ch.sprite.center() ).show();
+				ch.sprite.flash();
+			}
+			if (ch.isAlive()){
+				if (style == Style.FIRE || style == Style.BOMB) Buff.affect( ch, Burning.class ).reignite( ch, 4f );
+				if (style == Style.ICE) Buff.prolong( ch, Chill.class, 4f );
+				if (style == Style.STORM) Buff.prolong( ch, Vulnerable.class, 4f );
+				if (style == Style.LIGHT) Buff.prolong( ch, Blindness.class, 2f );
+				if (style == Style.VINE) Buff.prolong( ch, Roots.class, 3f );
+				if (style == Style.DEATH) Buff.prolong( ch, Weakness.class, 8f );
+				if (bleed > 0 && dmg > 0) Buff.affect( ch, Bleeding.class ).set( bleed );
+				if (push > 0){
+					int d = away( origin, ch.pos );
+					if (d != 0) WandOfBlastWave.throwChar( ch, new Ballistica( ch.pos, ch.pos + d, Ballistica.MAGIC_BOLT ), push, false, false, host );
+				}
+			}
+			if (ch == Dungeon.hero && !ch.isAlive()){
+				Dungeon.fail( host );
+				GLog.n( Messages.capitalize( Messages.get( Char.class, "kill", host.name() ) ) );
+			}
+		}
+		if (path != null && !host.rooted) go( host, stop );
+		if (host instanceof Struck) ((Struck) host).onStrike( met, before );
+		return true;
+	}
+
+	//겨눈 공격이 터진 뒤 주인에게 알림
+	public interface Struck { void onStrike( boolean hit, int from ); }
+
+	private void go( Char host, int stop ){
+		int to = -1;
+		if (hop){
+			if (free( path[0] ) || path[0] == host.pos) to = path[0];
+			else {
+				ArrayList<Integer> near = new ArrayList<>();
+				for (int n : PathFinder.NEIGHBOURS8) if (free( path[0] + n ) || path[0] + n == host.pos) near.add( path[0] + n );
+				if (!near.isEmpty()) to = Random.element( near );
+			}
+		} else {
+			for (int i = (stop >= 0 ? stop : path.length) - 1; i >= 0; i--) if (free( path[i] )){ to = path[i]; break; }
+		}
+		if (to == -1 || to == host.pos) return;
+		int old = host.pos;
+		host.pos = to;
+		if (host.sprite != null){
+			if (hop && host.sprite.parent != null && (Dungeon.level.heroFOV[old] || Dungeon.level.heroFOV[to])) host.sprite.jump( old, to, 20, 0.25f, null );
+			else Actor.add( new Pushing( host, old, to ) );
+		}
+		Dungeon.level.occupyCell( host );
+	}
+
+	private static boolean free( int c ){
+		return Dungeon.level.insideMap( c ) && Dungeon.level.passable[c] && !Dungeon.level.solid[c] && Actor.findChar( c ) == null;
+	}
+
+	//from에서 멀어지는 이웃 칸 방향
+	public static int away( int from, int at ){
+		int w = Dungeon.level.width(), dx = at % w - from % w, dy = at / w - from / w;
+		if (dx == 0 && dy == 0) return 0;
+		double a = Math.atan2( dy, dx );
+		return (int) Math.round( Math.cos( a ) ) + (int) Math.round( Math.sin( a ) ) * w;
+	}
+
+	// ───── 보이는 것 ─────
+
+	private void show(){
+		boolean seen = false;
+		int n = 0;
+		for (int c : cells){
+			if (!Dungeon.level.heroFOV[c]) continue;
+			seen = true;
+			boolean few = cells.length <= 9 || n % 3 == 0;   //넓은 공격은 셋에 하나만 큰 그림 (난잡하지 않게)
+			n++;
+			switch (style){
+				case STEEL: case ROYAL: CellEmitter.get( c ).burst( Speck.factory( Speck.DUST ), 1 ); break;
+				case SHADOW: CellEmitter.get( c ).burst( SmokeParticle.FACTORY, 3 ); break;
+				case ARROW:
+					CellEmitter.get( c ).burst( LeafParticle.GENERAL, 2 );
+					if (art == Art.NONE) drop( c );
+					break;
+				case VINE: MageFX.play( FxSheet.E_GRASP, MageFX.floor( c ) ); CellEmitter.get( c ).burst( LeafParticle.GENERAL, 2 ); break;
+				case BOMB:
+					CellEmitter.get( c ).burst( BlastParticle.FACTORY, 4 );
+					CellEmitter.get( c ).burst( SmokeParticle.FACTORY, 2 );
+					break;
+				case FIRE: CellEmitter.get( c ).burst( FlameParticle.FACTORY, 4 ); break;
+				case ICE: MageFX.play( n % 3 == 0 ? FxSheet.I_SPIKE_A : n % 3 == 1 ? FxSheet.I_SPIKE_B : FxSheet.I_SPIKE_C, MageFX.floor( c ) ); break;
+				case STORM:
+					if (few) MageFX.play( FxSheet.S_STRIKE, MageFX.floor( c ) );
+					CellEmitter.get( c ).burst( SparkParticle.FACTORY, 3 );
+					break;
+				case ARCANE: if (few) MageFX.play( FxSheet.A_HIT, c ); CellEmitter.get( c ).burst( MageFX.Mote.RISE, 2 ); break;
+				case LIGHT:
+					if (few){
+						PointF p = MageFX.floor( c );
+						GameScene.effect( new Beam.SunRay( new PointF( p.x, p.y - 60 ), p ) );
+					}
+					CellEmitter.get( c ).burst( Speck.factory( Speck.LIGHT ), 2 );
+					break;
+				case DEATH: if (few) MageFX.play( FxSheet.D_HAND, MageFX.floor( c ) ); break;
+				case STAR: if (few) MageFX.play( FxSheet.C_HIT, c ); else MageFX.play( FxSheet.C_GLINT, c ); break;
+			}
+		}
+		if (target.sprite != null && (seen || Dungeon.level.heroFOV[target.pos])) paint();
+		if (!seen) return;
+		switch (style){
+			case STEEL:  Sample.INSTANCE.play( Assets.Sounds.HIT_SLASH, 1f, Random.Float( 0.8f, 0.95f ) ); break;
+			case ROYAL:  Sample.INSTANCE.play( Assets.Sounds.HIT_STRONG, 1f, Random.Float( 0.9f, 1.05f ) ); PixelScene.shake( 1, 0.2f ); break;
+			case SHADOW: Sample.INSTANCE.play( Assets.Sounds.HIT_STAB, 1f, 1.1f ); break;
+			case ARROW:  Sample.INSTANCE.play( Assets.Sounds.HIT_ARROW, 1f, Random.Float( 0.9f, 1.1f ) ); break;
+			case VINE:   Sample.INSTANCE.play( Assets.Sounds.PLANT, 1f, 0.8f ); break;
+			case BOMB:   Sample.INSTANCE.play( Assets.Sounds.BLAST, 0.8f ); PixelScene.shake( 2, 0.3f ); break;
+			case FIRE:   Sample.INSTANCE.play( Assets.Sounds.BURNING ); break;
+			case ICE:    Sample.INSTANCE.play( Assets.Sounds.SHATTER, 0.8f, 1f ); break;
+			case STORM:  Sample.INSTANCE.play( Assets.Sounds.LIGHTNING ); break;
+			case ARCANE: Sample.INSTANCE.play( Assets.Sounds.ZAP, 1f, 0.8f ); break;
+			case LIGHT:  Sample.INSTANCE.play( Assets.Sounds.RAY, 1f, 1.2f ); break;
+			case DEATH:  Sample.INSTANCE.play( Assets.Sounds.CURSED, 1f, 0.8f ); break;
+			case STAR:   Sample.INSTANCE.play( Assets.Sounds.HIT_MAGIC, 1f, 1.1f ); break;
+		}
+	}
+
+	private static void drop( int c ){
+		PointF p = MageFX.floor( c );
+		MissileSprite m = (MissileSprite) Dungeon.hero.sprite.parent.recycle( MissileSprite.class );
+		m.reset( new PointF( p.x - 14 + Random.Float( -3, 3 ), p.y - 60 ), new PointF( p.x + Random.Float( -3, 3 ), p.y ), new Dart(), null );
+	}
+
+	private void paint(){
+		PointF a = MageFX.middle( origin ), b = MageFX.middle( center );
+		float dir = SheetFX.angle( a, b );
+		boolean left = center % Dungeon.level.width() < origin % Dungeon.level.width();
+		switch (art){
+			case ROYAL_ARC:   new SheetFX( FxSheet.R_ARCB ).at( a ).turn( dir, left ).show(); break;
+			case ROYAL_DASH:  MageFX.streak( FxSheet.R_CUT, a, b, 26, 0, 0.02f ); break;
+			case BASH:        new SheetFX( FxSheet.N_BASH ).at( b ).turn( dir ).show(); break;
+			case METEOR:      MageFX.play( FxSheet.F_METEOR_HIT, MageFX.floor( center ) ); PixelScene.shake( 2, 0.3f ); break;
+			case SHADOW_DASH: MageFX.streak( FxSheet.E_LINE, a, b, 60, 0, 0.02f ); break;
+			case SLASH:       new SheetFX( FxSheet.N_ARCB ).at( a ).turn( dir, left ).show(); break;
+			case CROSS:       new SheetFX( FxSheet.R_CUT ).at( b ).turn( 45 ).show(); new SheetFX( FxSheet.R_CUT ).at( b ).turn( 135 ).delay( 0.06f ).show(); break;
+			case SPIN:        MageFX.play( FxSheet.T_SPIN, a ); break;
+			case BREATH:      new SheetFX( FxSheet.F_BREATH ).at( a ).turn( dir ).show(); break;
+			case LANCE:       MageFX.streak( FxSheet.N_CUT, a, b, 24, 0, 0.02f ); break;
+			case LAND:        MageFX.play( FxSheet.E_SPIKE_A, MageFX.floor( center ) ); CellEmitter.get( center ).burst( Speck.factory( Speck.ROCK ), 5 ); PixelScene.shake( 2, 0.3f ); break;
+			case PENTA:       new SheetFX( FxSheet.C_PENTA ).at( MageFX.floor( center ) ).lay(); break;
+			case ARROW:
+				MageFX.streak( FxSheet.W_CUT, a, b, 44, 0, 0.02f );
+				((MissileSprite) target.sprite.parent.recycle( MissileSprite.class )).reset( a, b, new Dart(), null );
+				break;
+			case KNIVES:
+				for (int i = 0; i < cells.length; i++) if (i % 3 == 0) ((MissileSprite) target.sprite.parent.recycle( MissileSprite.class )).reset( a, MageFX.middle( cells[i] ), new ThrowingKnife(), null );
+				break;
+			default: break;
+		}
+	}
+
+	// ───── 저장 ─────
+
+	@Override
+	public void storeInBundle( Bundle b ){
+		super.storeInBundle( b );
+		b.put( "style", style );
+		b.put( "art", art );
+		b.put( "cells", cells );
+		b.put( "min", min );
+		b.put( "max", max );
+		b.put( "depth", depth );
+		b.put( "branch", branch );
+		b.put( "origin", origin );
+		b.put( "center", center );
+		b.put( "push", push );
+		b.put( "hop", hop );
+		b.put( "halt", halt );
+		b.put( "bleed", bleed );
+		if (path != null) b.put( "path", path );
+	}
+
+	@Override
+	public void restoreFromBundle( Bundle b ){
+		super.restoreFromBundle( b );
+		style = b.getEnum( "style", Style.class );
+		art = b.getEnum( "art", Art.class );
+		cells = b.getIntArray( "cells" );
+		min = b.getInt( "min" );
+		max = b.getInt( "max" );
+		depth = b.getInt( "depth" );
+		branch = b.getInt( "branch" );
+		origin = b.getInt( "origin" );
+		center = b.getInt( "center" );
+		push = b.getInt( "push" );
+		hop = b.getBoolean( "hop" );
+		halt = b.getBoolean( "halt" );
+		bleed = b.getInt( "bleed" );
+		if (b.contains( "path" )) path = b.getIntArray( "path" );
+	}
+}

@@ -71,6 +71,12 @@ public class DungeonWallsTilemap extends DungeonTilemap {
 		return map == null || pos < 0 || pos >= size ? -1 : visual( pos, map[pos], false );
 	}
 
+	//모드: 왕도 — 붉은 지붕 집의 창문 벽은 안에서 보면 붉은 벽 그대로 (푸른 기와는 지붕 덩어리일 때만)
+	private boolean roofless( int cell ){
+		return map[cell] == Terrain.WALL_DECO && Dungeon.level instanceof com.shatteredpixel.shatteredpixeldungeon.levels.CitadelLevel
+				&& cell + mapWidth < size && !DungeonTileSheet.wallStitcheable( map[cell + mapWidth] );
+	}
+
 	private int visual(int pos, int tile, boolean flat){
 
 		if (flat) return -1;
@@ -118,13 +124,14 @@ public class DungeonWallsTilemap extends DungeonTilemap {
 		}
 
 		if (map[pos] == Terrain.LOCKED_EXIT || map[pos] == Terrain.UNLOCKED_EXIT){
-			return DungeonTileSheet.EXIT_UNDERHANG;
+			//모드: 왕도의 성문은 덧그림이 통째로 그려져 있음
+			return Dungeon.level instanceof com.shatteredpixel.shatteredpixeldungeon.levels.CitadelLevel ? -1 : DungeonTileSheet.EXIT_UNDERHANG;
 		} else if (pos + mapWidth < size && DungeonTileSheet.wallStitcheable(map[pos+mapWidth])) {
 
 			return DungeonTileSheet.stitchWallOverhangTile(
 					tile,
 					(pos+1) % mapWidth != 0 ?   map[pos + 1 + mapWidth] : -1,
-												map[pos + mapWidth],
+												roofless( pos + mapWidth ) ? Terrain.WALL : map[pos + mapWidth],
 					pos % mapWidth != 0 ?       map[pos - 1 + mapWidth] : -1
 			);
 

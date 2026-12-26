@@ -39,6 +39,9 @@ import com.shatteredpixel.shatteredpixeldungeon.items.TengusMask;
 import com.shatteredpixel.shatteredpixeldungeon.items.wands.Wand;
 import com.shatteredpixel.shatteredpixeldungeon.levels.Terrain;
 import com.shatteredpixel.shatteredpixeldungeon.levels.VaultLevel;
+import com.shatteredpixel.shatteredpixeldungeon.levels.CitadelLevel;
+import com.shatteredpixel.shatteredpixeldungeon.levels.CitadelSquareLevel;
+import com.shatteredpixel.shatteredpixeldungeon.levels.CitadelStreetLevel;
 import com.shatteredpixel.shatteredpixeldungeon.levels.features.LevelTransition;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
@@ -357,18 +360,9 @@ public class InvertedDungeon {
 
 	//맨 아래 계단과 지상 계단을 가로챔. true 면 여기서 처리함
 	public static boolean handleTransition( final Hero hero, LevelTransition t ){
-		if (!on() || Dungeon.branch != 0) return false;
-		if (Dungeon.depth == 1 && t.type == LevelTransition.Type.REGULAR_ENTRANCE){
-			Game.runOnRenderThread( new Callback() {
-				@Override
-				public void call() {
-					GameScene.show( new WndTitledMessage( Icons.get( Icons.STAIRS ),
-							Messages.get( InvertedDungeon.class, "abyss_title" ), Messages.get( InvertedDungeon.class, "abyss" ) ) );
-				}
-			} );
-			return true;
-		}
-		if (Dungeon.depth == FLOORS && t.type == LevelTransition.Type.REGULAR_EXIT){
+		if (!on()) return false;
+		//왕의 광장의 성문: 기사단도, 왕국의 최강자도 막지 못했음 → 결말
+		if (Dungeon.level instanceof CitadelSquareLevel && t.type == LevelTransition.Type.REGULAR_EXIT){
 			Game.runOnRenderThread( new Callback() {
 				@Override
 				public void call() {
@@ -385,6 +379,39 @@ public class InvertedDungeon {
 			} );
 			return true;
 		}
+		if (Dungeon.branch != 0) return false;
+		if (Dungeon.depth == 1 && t.type == LevelTransition.Type.REGULAR_ENTRANCE){
+			Game.runOnRenderThread( new Callback() {
+				@Override
+				public void call() {
+					GameScene.show( new WndTitledMessage( Icons.get( Icons.STAIRS ),
+							Messages.get( InvertedDungeon.class, "abyss_title" ), Messages.get( InvertedDungeon.class, "abyss" ) ) );
+				}
+			} );
+			return true;
+		}
+		//1층의 계단: 지상, 던전 위에 선 왕도로 (12-26, 사용자 요청)
+		if (Dungeon.depth == FLOORS && t.type == LevelTransition.Type.REGULAR_EXIT){
+			final int stairs = t.cell();
+			if (Dungeon.levelHasBeenGenerated( FLOORS, CitadelStreetLevel.BRANCH )){
+				CitadelLevel.enter( stairs );
+				return true;
+			}
+			Game.runOnRenderThread( new Callback() {
+				@Override
+				public void call() {
+					GameScene.show( new WndOptions( Icons.get( Icons.STAIRS ),
+							Messages.get( InvertedDungeon.class, "out_title" ), Messages.get( InvertedDungeon.class, "out_text" ),
+							Messages.get( InvertedDungeon.class, "out_go" ), Messages.get( InvertedDungeon.class, "end_wait" ) ){
+						@Override
+						protected void onSelect( int index ){
+							if (index == 0) CitadelLevel.enter( stairs );
+						}
+					} );
+				}
+			} );
+			return true;
+		}
 		return false;
 	}
 
@@ -392,7 +419,8 @@ public class InvertedDungeon {
 	private static void ending( boolean his ){
 		GameScene.show( new WndTitledMessage( Icons.get( Icons.STAIRS ),
 				Messages.get( InvertedDungeon.class, his ? "end_his" : "end_mine" ),
-				Messages.get( InvertedDungeon.class, his ? "his_text" : "mine_text" ) ){
+				Messages.get( InvertedDungeon.class, his ? "his_text" : "mine_text" )
+						+ (CitadelLevel.slain > 0 ? "\n\n" + Messages.get( InvertedDungeon.class, his ? "his_blood" : "mine_blood" ) : "") ){
 			private boolean left = false;
 			@Override
 			public void hide(){

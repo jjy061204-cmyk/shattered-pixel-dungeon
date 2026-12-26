@@ -51,6 +51,18 @@ public class TargetedCell extends Image implements Bundlable {
 		return this;
 	}
 
+	//모드: 보랏빛처럼 붉은빛과 푸른빛이 함께 있는 빛깔 (검은 테두리까지 같은 빛깔로)
+	public TargetedCell tint(){
+		pure = true;
+		rm = 0.4f * ((color >> 16) & 0xFF) / 255f;
+		ra = 0.6f * ((color >> 16) & 0xFF) / 255f;
+		gm = 0.5f * ((color >> 8) & 0xFF) / 212f;
+		ga = 0.4f * ((color >> 8) & 0xFF) / 255f;
+		bm = 0;
+		ba = (color & 0xFF) / 255f;
+		return this;
+	}
+
 	private float alpha;
 
 	public static SparseArray<TargetedCell> cells = new SparseArray<>();

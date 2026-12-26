@@ -69,7 +69,8 @@ public class WallBlockingTilemap extends Tilemap {
 
 		//FIXME this is to address the wall blocking looking odd on the new yog floor.
 		// The true solution is to improve the fog of war so the blockers aren't necessary.
-		if (Dungeon.level instanceof HallsBossLevel){
+		//모드: 왕도는 지붕(벽 안쪽)이 보이므로 가리지 않음
+		if (Dungeon.level instanceof HallsBossLevel || Dungeon.level instanceof com.shatteredpixel.shatteredpixeldungeon.levels.CitadelLevel){
 			data[cell] = CLEARED;
 			super.updateMapCell(cell);
 			return;
