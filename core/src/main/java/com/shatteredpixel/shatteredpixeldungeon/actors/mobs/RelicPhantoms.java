@@ -1,6 +1,6 @@
 /*
  * Mirror Pixel Dungeon (Shattered Pixel Dungeon 모드)
- * 유물수집가의 유물이 불러내는 허상 둘 (12-26): 그림자 망토의 '남겨 둔 그림자'와 풍요의 뿔의 '만찬'
+ * 유물수집가의 유물이 불러내는 허상 (12-26): 그림자 망토의 '남겨 둔 그림자'
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -12,19 +12,15 @@ package com.shatteredpixel.shatteredpixeldungeon.actors.mobs;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
-import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
-import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.MagicalSleep;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroClass;
 import com.shatteredpixel.shatteredpixeldungeon.effects.CellEmitter;
-import com.shatteredpixel.shatteredpixeldungeon.effects.Speck;
 import com.shatteredpixel.shatteredpixeldungeon.effects.particles.SmokeParticle;
 import com.shatteredpixel.shatteredpixeldungeon.levels.CityLevel;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
-import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.MobSprite;
 import com.watabou.utils.BArray;
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
@@ -34,7 +30,6 @@ import com.watabou.noosa.particles.Emitter;
 import com.watabou.utils.Bundle;
 import com.watabou.utils.PathFinder;
 
-import java.util.HashSet;
 
 public class RelicPhantoms {
 
@@ -229,136 +224,5 @@ public class RelicPhantoms {
 
 		@Override
 		public int blood(){ return 0xFF000000; }
-	}
-
-	// ───────────────────────── 풍요의 뿔: 만찬 ─────────────────────────
-
-	public static class Feast extends Lure {
-
-		public static final int TURNS = 30;
-		public static final int REACH = 8;       //냄새가 퍼지는 거리
-
-		{
-			spriteClass = FeastSprite.class;
-			HP = HT = 8;
-		}
-
-		private final HashSet<Integer> eaters = new HashSet<>();
-
-		//먹을 줄 아는 적: 언데드·무기물이 아니고 우두머리가 아닌 것
-		public static boolean hungry( Mob m ){
-			return m.alignment == Alignment.ENEMY && m.isAlive() && m.state != m.PASSIVE
-					&& !hasProp( m, Property.UNDEAD ) && !hasProp( m, Property.INORGANIC )
-					&& !hasProp( m, Property.BOSS ) && !hasProp( m, Property.MINIBOSS ) && !hasProp( m, Property.IMMOVABLE );
-		}
-
-		public static Feast serve( int cell, int bites ){
-			Feast f = new Feast();
-			f.left = TURNS;
-			f.HP = f.HT = bites;
-			f.pos = cell;
-			GameScene.add( f );
-			CellEmitter.get( cell ).burst( Speck.factory( Speck.STEAM ), 5 );
-			PathFinder.buildDistanceMap( cell, BArray.or( Dungeon.level.passable, Dungeon.level.avoid, null ), REACH );
-			for (Mob m : Dungeon.level.mobs){
-				if (hungry( m ) && PathFinder.distance[m.pos] < Integer.MAX_VALUE){
-					m.aggro( f );
-					if (m.sprite != null && Dungeon.level.heroFOV[m.pos]) m.sprite.emitter().burst( Speck.factory( Speck.HEART ), 2 );
-				}
-			}
-			return f;
-		}
-
-		@Override
-		public void damage( int dmg, Object src ){
-			if (!isAlive()) return;
-			//적이 '때린' 만큼이 아니라 한 입씩 줄어듦
-			if (src instanceof Mob && hungry( (Mob) src )){
-				eaters.add( ((Mob) src).id() );
-				if (sprite != null && sprite.visible) Sample.INSTANCE.play( Assets.Sounds.EAT, 0.6f, 1.2f );
-			}
-			HP--;
-			if (sprite instanceof FeastSprite) ((FeastSprite) sprite).left( HP / (float) HT );
-			if (HP <= 0) die( src );
-		}
-
-		@Override
-		public void die( Object cause ){
-			//상을 비운 적들은 배가 불러 그 자리에서 잠듦
-			boolean slept = false;
-			for (int id : eaters){
-				Actor a = Actor.findById( id );
-				if (!(a instanceof Mob) || !hungry( (Mob) a )) continue;
-				Mob m = (Mob) a;
-				m.enemy = null;
-				Buff.affect( m, MagicalSleep.class );
-				if (m.sprite != null && Dungeon.level.heroFOV[m.pos]) m.sprite.centerEmitter().start( Speck.factory( Speck.NOTE ), 0.3f, 3 );
-				slept = true;
-			}
-			if (slept){
-				Sample.INSTANCE.play( Assets.Sounds.LULLABY, 0.7f );
-				GLog.p( Messages.get( this, "asleep" ) );
-			}
-			super.die( cause );
-		}
-
-		private static final String EATERS = "eaters";
-
-		@Override
-		public void storeInBundle( Bundle bundle ){
-			super.storeInBundle( bundle );
-			int[] ids = new int[eaters.size()];
-			int i = 0;
-			for (int id : eaters) ids[i++] = id;
-			bundle.put( EATERS, ids );
-		}
-
-		@Override
-		public void restoreFromBundle( Bundle bundle ){
-			super.restoreFromBundle( bundle );
-			eaters.clear();
-			for (int id : bundle.getIntArray( EATERS )) eaters.add( id );
-		}
-	}
-
-	//tools/art-src/collector/feast.py — 원작 음식 도트를 모아 차린 상 (가득 · 절반 · 부스러기)
-	public static class FeastSprite extends MobSprite {
-
-		private final Animation[] looks = new Animation[3];
-
-		public FeastSprite(){
-			super();
-			texture( Assets.Sprites.FEAST );
-			TextureFilm film = new TextureFilm( texture, 24, 16 );
-			for (int i = 0; i < 3; i++){
-				looks[i] = new Animation( 1, true );
-				looks[i].frames( film, i );
-			}
-			idle = looks[0];
-			run = attack = idle;
-			die = new Animation( 1, false );
-			die.frames( film, 2 );
-			perspectiveRaise = 3 / 16f;
-			play( idle );
-		}
-
-		public void left( float part ){
-			idle = looks[part > 0.6f ? 0 : part > 0.25f ? 1 : 2];
-			run = attack = idle;
-			play( idle );
-		}
-
-		@Override
-		public void link( Char ch ){
-			super.link( ch );
-			renderShadow = false;
-			left( ch.HP / (float) Math.max( 1, ch.HT ) );
-		}
-
-		@Override
-		public void turnTo( int from, int to ){}
-
-		@Override
-		public int blood(){ return 0xFFC89050; }
 	}
 }

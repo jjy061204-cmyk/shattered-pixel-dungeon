@@ -667,6 +667,26 @@ public abstract class Char extends Actor {
 	}
 
 	public static boolean hit( Char attacker, Char defender, float accMulti, boolean magic ) {
+		return rollHit( attacker, defender, accMulti, false );
+	}
+
+	//모드: 유물수집가의 예지의 부적 — 다음 공격의 운(명중·회피 주사위)을 미리 정해 둠. 그 공격을 하고 나면 사라짐
+	public float[] fate = null;
+
+	public static boolean foreseeHit( Char attacker, Char defender, float accMulti ) {
+		int icon = hitMissIcon;
+		if (attacker.fate == null) attacker.fate = new float[]{ Random.Float(), Random.Float() };
+		try {
+			return rollHit( attacker, defender, accMulti, true );
+		} finally {
+			hitMissIcon = icon;
+		}
+	}
+
+	private static boolean rollHit( Char attacker, Char defender, float accMulti, boolean foresee ) {
+		float[] fate = defender == Dungeon.hero ? attacker.fate : null;
+		if (fate != null && !foresee) attacker.fate = null;
+
 		float acuStat = attacker.attackSkill( defender );
 		float defStat = defender.defenseSkill( attacker );
 		//모드: 테이머 동료의 레벨·기술에 따른 명중·회피
@@ -676,7 +696,7 @@ public abstract class Char extends Actor {
 		acuStat *= com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ExplorerTools.accFactor( attacker );
 		defStat *= com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ExplorerTools.evaFactor( defender );
 
-		if (defender instanceof Hero && ((Hero) defender).damageInterrupt){
+		if (!foresee && defender instanceof Hero && ((Hero) defender).damageInterrupt){
 			((Hero) defender).interrupt();
 		}
 
@@ -699,7 +719,7 @@ public abstract class Char extends Actor {
 			return true;
 		}
 
-		float acuRoll = Random.Float( acuStat );
+		float acuRoll = fate != null ? fate[0] * acuStat : Random.Float( acuStat );
 		if (attacker.buff(Bless.class) != null) acuRoll *= 1.25f;
 		if (attacker.buff(  Hex.class) != null) acuRoll *= 0.8f;
 		if (attacker.buff( Daze.class) != null) acuRoll *= 0.5f;
@@ -718,7 +738,7 @@ public abstract class Char extends Actor {
 		}
 		acuRoll *= accMulti;
 
-		float defRoll = Random.Float( defStat );
+		float defRoll = fate != null ? fate[1] * defStat : Random.Float( defStat );
 		if (defender.buff(Bless.class) != null) defRoll *= 1.25f;
 		if (defender.buff(  Hex.class) != null) defRoll *= 0.8f;
 		//모드: 투척수의 표적의 활에 맞은 표식
@@ -1066,8 +1086,9 @@ public abstract class Char extends Actor {
 		int shielded = dmg;
 		dmg = ShieldBuff.processDamage(this, dmg, src);
 		shielded -= dmg;
-		//모드: 유물수집가의 예지의 부적 — 쓰러질 만한 피해가 예지였던 것이 됨
-		if (dmg >= HP && com.shatteredpixel.shatteredpixeldungeon.actors.hero.CollectorBonus.foreseeDeath( this, src )) dmg = 0;
+		//모드: 유물수집가의 모래시계 — 멈춘 시간 속의 적이 받은 피해는 시간이 다시 흐를 때 한꺼번에 들어감
+		int held = com.shatteredpixel.shatteredpixeldungeon.actors.buffs.StoppedPlace.hold( this, dmg );
+		dmg -= held;
 		HP -= dmg;
 
 		if (HP > 0 && src instanceof Char && ((Char) src).buff(Grim.GrimTracker.class) != null){
@@ -1150,7 +1171,8 @@ public abstract class Char extends Actor {
 			}
 			hitMissIcon = -1;
 
-			sprite.showStatusWithIcon(CharSprite.NEGATIVE, Integer.toString(dmg + shielded), icon);
+			if (held > 0) sprite.showStatusWithIcon(com.shatteredpixel.shatteredpixeldungeon.actors.buffs.StoppedPlace.SAND, Integer.toString(held + shielded), icon);
+			else sprite.showStatusWithIcon(CharSprite.NEGATIVE, Integer.toString(dmg + shielded), icon);
 		}
 
 		if (HP < 0) HP = 0;

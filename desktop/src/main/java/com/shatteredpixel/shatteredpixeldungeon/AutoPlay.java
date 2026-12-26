@@ -97,7 +97,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		list.add( new Sc( "n03_maguslag", 3, null, false, "lag" ) ); list.add( new Sc( "n25_maguslag", 25, null, false, "lag" ) );
 		list.add( new Sc( "p16_key", 16, null, false, "key" ) ); list.add( new Sc( "n10_key", 10, null, false, "key" ) );
 		list.add( new Sc( "p08_dev", 8, null, false, "dev" ) ); list.add( new Sc( "n08_dev", 8, null, false, "dev" ) );
-		list.add( new Sc( "n03_powers", 3, null, false, "powers" ) ); list.add( new Sc( "n03_tamerarts", 3, null, false, "arts4" ) ); list.add( new Sc( "n03_summonarts", 3, null, false, "arts4" ) );
+		list.add( new Sc( "n03_powers", 3, null, false, "powers" ) ); list.add( new Sc( "n03_omens", 3, null, false, "omens" ) ); list.add( new Sc( "n03_tamerarts", 3, null, false, "arts4" ) ); list.add( new Sc( "n03_summonarts", 3, null, false, "arts4" ) );
 		list.add( new Sc( "n03_splash", 3, null, false, "splash" ) ); list.add( new Sc( "n03_anotherui", 3, null, false, "anotherui" ) );
 		list.add( new Sc( "p03_text", 3, null, false, "text" ) );
 		list.add( new Sc( "n03_magus", 3, null, false, "magus" ) ); list.add( new Sc( "n03_knight", 3, null, false, "knight" ) );
@@ -116,7 +116,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		SPDSettings.intro( false );
 		SPDSettings.language( Languages.KOREAN );
 		SPDSettings.challenges( Challenges.INVERTED_DUNGEON );
-		if (!list.isEmpty() && list.get( 0 ).kind.matches( "book|start|shop|coin|msub|thrower|bows|bowfx|devbow|arms|synth|relic|wands|oil|oilshop|joseon|vmonkey|robe|text|magus|knight|knightpx|dev|lag|splash|anotherui|powers|arts4" )){ cfg.setWindowedMode( 675, 1500 ); SPDSettings.put( SPDSettings.KEY_FULLSCREEN, false ); SPDSettings.scale( 5 ); SPDSettings.interfaceSize( 0 ); }   //세로 휴대폰 화면 (135x300칸)
+		if (!list.isEmpty() && list.get( 0 ).kind.matches( "book|start|shop|coin|msub|thrower|bows|bowfx|devbow|arms|synth|relic|wands|oil|oilshop|joseon|vmonkey|robe|text|magus|knight|knightpx|dev|lag|splash|anotherui|powers|omens|arts4" )){ cfg.setWindowedMode( 675, 1500 ); SPDSettings.put( SPDSettings.KEY_FULLSCREEN, false ); SPDSettings.scale( 5 ); SPDSettings.interfaceSize( 0 ); }   //세로 휴대폰 화면 (135x300칸)
 		else cfg.setWindowedMode( 900, 720 );
 		cfg.disableAudio( true );
 		new Lwjgl3Application( new AutoPlay(), cfg );
@@ -163,7 +163,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 			if (!list.isEmpty() && list.get( 0 ).name.matches( ".*(archmage|magus).*" )){ GamesInProgress.selectedClass = HeroClass.MAGE; openHero( HeroClass.MAGE ); AnotherMode.selected = true; }
 			if (!list.isEmpty() && list.get( 0 ).name.matches( ".*knight.*" )){ GamesInProgress.selectedClass = HeroClass.WARRIOR; openHero( HeroClass.WARRIOR ); AnotherMode.selected = true; }
 			if (!list.isEmpty() && list.get( 0 ).name.startsWith( "n" )) SPDSettings.challenges( 0 );
-			if (!list.isEmpty() && list.get( 0 ).kind.equals( "powers" )){ GamesInProgress.selectedClass = HeroClass.COLLECTOR; openHero( HeroClass.COLLECTOR ); AnotherMode.selected = true; }
+			if (!list.isEmpty() && list.get( 0 ).kind.matches( "powers|omens" )){ GamesInProgress.selectedClass = HeroClass.COLLECTOR; openHero( HeroClass.COLLECTOR ); AnotherMode.selected = true; }
 			if (!list.isEmpty() && list.get( 0 ).kind.equals( "arts4" )){ GamesInProgress.selectedClass = HeroClass.TAMER; openHero( HeroClass.TAMER ); AnotherMode.selected = list.get( 0 ).name.contains( "summon" ); }
 			SPDSettings.experiment( !list.isEmpty() && list.get( 0 ).kind.equals( "dev" ) );
 			if (!list.isEmpty() && list.get( 0 ).kind.equals( "coin" )) GamesInProgress.selectedClass = HeroClass.GAMBLER;
@@ -261,7 +261,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		Sc s = list.get( idx ); Hero h = Dungeon.hero;
 		while (h.lvl < s.p + 3) h.earnExp( h.maxExp(), AutoPlay.class );
 		h.STR = 20;
-		if (s.kind.matches( "magus|knight|dev|key|lag|powers|arts4" )){ log( "START " + s.name + " " + Dungeon.level.getClass().getSimpleName() + " 도전=" + Dungeon.challenges ); return; }
+		if (s.kind.matches( "magus|knight|dev|key|lag|powers|omens|arts4" )){ log( "START " + s.name + " " + Dungeon.level.getClass().getSimpleName() + " 도전=" + Dungeon.challenges ); return; }
 		int up = s.p / 3;
 		MeleeWeapon w = s.p <= 6 ? new Sword() : s.p <= 11 ? new Longsword() : new Greatsword();
 		Armor ar = s.p <= 6 ? new MailArmor() : s.p <= 11 ? new ScaleArmor() : new PlateArmor();
@@ -1668,6 +1668,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		if (s.kind.equals( "splash" )){ Dungeon.saveAll(); spAt = System.currentTimeMillis() + 3000; GamesInProgress.selectedClass = HeroClass.WARRIOR; ShatteredPixelDungeon.switchNoFade( com.shatteredpixel.shatteredpixeldungeon.scenes.HeroSelectScene.class ); return; }
 		if (s.kind.equals( "lag" )){ lagStep( h ); return; }
 		if (s.kind.equals( "powers" )){ powersStep( h ); return; }
+		if (s.kind.equals( "omens" )){ omensStep( h ); return; }
 		if (s.kind.equals( "arts4" )){ if (AnotherMode.isSummoner( h )) summonArtsStep( h ); else tamerArtsStep( h ); return; }
 		if (s.kind.equals( "knight" )){ knightStep( h ); return; }
 		if (s.kind.equals( "boss" ) && Dungeon.depth != s.p){ log( "UP " + s.name + " → 진행도 " + Dungeon.depth + " " + l.getClass().getSimpleName() + " 시도=" + upStage ); next(); return; }
@@ -2134,6 +2135,56 @@ public class AutoPlay extends ShatteredPixelDungeon {
 	Mob find( Class c ){ for (Mob m : Dungeon.level.mobs) if (c.isInstance( m )) return m; return null; }
 	boolean resting( Hero h ){ if (restLeft <= 0) return false; restLeft--; waitUntil = System.currentTimeMillis() + 120; h.rest( false ); h.next(); return true; }
 	void reload(){ Dungeon.level.locked = false; try { Dungeon.saveAll(); } catch (Exception e){ check( false, "저장 " + e ); } InterlevelScene.mode = InterlevelScene.Mode.CONTINUE; Game.switchScene( InterlevelScene.class ); waitUntil += 4500; }
+	//한 수 앞·멈춘 자리·삼키는 뿔 (12-26 오후에 바꾼 셋)
+	ArrayList<Foretold> omen = new ArrayList<>(); int omHP, omOK, omNo, omHit, omMiss, omMove; String omBad = "";
+	void omenRead( Hero h ){ omen = Foretold.look( h ); omHP = h.HP; }
+	//지난 턴에 본 것이 그대로 일어났는지
+	void omenCheck( Hero h, boolean alone ){
+		for (Foretold f : omen){
+			if (!f.mob.isAlive()) continue;
+			boolean ok = true;
+			if (f.cell != -1){ omMove++; ok = f.mob.pos == f.cell; }
+			if (alone && f.blow != Foretold.NONE){ boolean hit = h.HP < omHP; if (f.blow == Foretold.HIT) omHit++; else omMiss++; ok = ok && hit == (f.blow == Foretold.HIT); }
+			if (ok) omOK++; else { omNo++; if (omBad.length() < 500) omBad += " " + f.mob.name() + "@" + xy( f.mob.pos ) + " 본 칸 " + (f.cell == -1 ? "-" : xy( f.cell )) + " 결과 " + f.blow + " 체력 " + omHP + "→" + h.HP; }
+		}
+	}
+	String omenSay(){ String r = ""; for (Foretold f : omen) r += " | " + f.mob.name() + "@" + xy( f.mob.pos ) + (f.cell == -1 ? "" : "→" + xy( f.cell )) + (f.blow == Foretold.HIT ? " 맞음" : f.blow == Foretold.MISS ? " 빗나감" : ""); return r; }
+	void omensStep( Hero h ) throws Exception {
+		lastReal = System.currentTimeMillis(); if (h.buff( Hunger.class ) != null) h.buff( Hunger.class ).satisfy( 100 );
+		if (resting( h )) return;
+		waitUntil = System.currentTimeMillis() + 900; pw++; int k = 0; slow = 0.6f;
+		if (pw == ++k){ Gdx.graphics.setWindowedMode( 675, 1500 ); waitUntil += 4000; return; }
+		if (pw == ++k){ h.lvl = 8; h.updateHT( true ); h.HP = h.HT = 5000; h.belongings.armor = null; arena( h ); Dungeon.level.transitions.clear(); clear( h, 0, 0 ); wear( h, RELICS[7], 3, 60 ); near = put( new Gnoll(), 1, 0, 5000, true ); h.defenseSkill = 12; h.rest( false ); h.next(); return; }
+		//혼자 붙은 적의 공격 결과 서른 번
+		if (pw >= k + 1 && pw <= k + 30){ int q = pw - k; if (q > 1) omenCheck( h, true ); omenRead( h ); if (q == 2 || q == 5 || q == 9) shot( "blow", 3 ); if (q < 30){ waitUntil = System.currentTimeMillis() + 260; h.rest( false ); h.next(); } return; } k += 30;
+		if (pw == ++k){ check( omNo == 0 && omHit > 2 && omMiss > 2, "부적: 공격 예지 맞은 것 " + omOK + " 틀린 것 " + omNo + " (맞음 " + omHit + "·빗나감 " + omMiss + ")" + omBad ); omOK = omNo = omMove = 0; omBad = "";
+			clear( h, -5, 0 ); h.HP = h.HT; put( new Rat(), 5, 3, 500, true ); put( new Crab(), 5, -4, 500, true ); put( new Gnoll(), 4, 0, 500, true ); put( new Snake(), 5, 1, 500, true ); put( new Monk(), 2, 4, 500, true ); put( new Skeleton(), 5, -1, 500, true ); h.rest( false ); h.next(); return; }
+		//여럿이 다가옴
+		if (pw >= k + 1 && pw <= k + 12){ int q = pw - k; if (q > 1) omenCheck( h, false ); omenRead( h ); log( "OMEN" + omenSay() ); if (q <= 6) shot( "crowd", 6 ); if (q < 12){ waitUntil = System.currentTimeMillis() + 420; h.rest( false ); h.next(); } return; } k += 12;
+		if (pw == ++k){ check( omNo == 0 && omMove > 8, "부적: 걸음 예지 맞은 것 " + omOK + " 틀린 것 " + omNo + " 걸음 " + omMove + omBad ); omOK = omNo = omMove = 0; omBad = "";
+			clear( h, 0, 0 ); put( new Bat(), 4, 3, 500, true ); put( new DM100(), -4, -3, 500, true ); put( new Scorpio(), 4, -3, 500, true ); Mob w = put( new Rat(), -5, 4, 500, false ); w.state = w.WANDERING; w.beckon( at( 5, 4 ) ); h.rest( false ); h.next(); return; }
+		if (pw >= k + 1 && pw <= k + 10){ int q = pw - k; if (q > 1) omenCheck( h, false ); omenRead( h ); log( "OMEN" + omenSay() ); if (q <= 4) shot( "odd", 4 ); if (q < 10){ waitUntil = System.currentTimeMillis() + 420; h.rest( false ); h.next(); } return; } k += 10;
+		if (pw == ++k){ log( "OMEN 특이한 적 맞은 것 " + omOK + " 틀린 것 " + omNo + omBad ); check( omOK > 2 * omNo, "부적: 특이한 적도 대체로 맞음" );
+			//모래시계
+			clear( h, 0, 0 ); h.HP = h.HT; wear( h, RELICS[8], 3, 8 ); near = put( new Rat(), 1, 0, 200, true ); put( new Gnoll(), 2, 1, 40, true ); put( new Crab(), 5, 0, 200, true ); worn.execute( h, "ACTIVATE" ); return; }
+		if (pw == ++k){ shot( "place_ask", 1 ); coinFits( "모래시계 창" ); film( "place", 8 ); omHP = h.HP; opt( 2 ); GameScene.handleCell( at( 2, 0 ) ); return; }
+		if (pw == ++k){ live = 0; near.damage( 30, h ); find( Gnoll.class ).damage( 60, h ); shot( "place_hit", 1 ); check( charge() == 6 && near.HP == 200 && find( Gnoll.class ).HP == 40 && near.paralysed > 0, "모래시계: 충전 " + charge() + " 피해가 멈춤" + all() ); h.rest( false ); h.next(); return; }
+		if (pw == ++k){ shot( "place_on", 1 ); check( h.HP == omHP && near.pos == at( 1, 0 ) && find( Crab.class ).buff( StoppedPlace.Held.class ) != null, "모래시계: 들어온 게도 멈춤, 영웅 " + omHP + "→" + h.HP + all() ); show( new com.shatteredpixel.shatteredpixeldungeon.windows.WndInfoMob( near ) ); coinFits( "멈춘 적 정보" ); return; }
+		if (pw == ++k){ closeAll(); reload(); return; }
+		if (pw == ++k){ arenaZoom(); worn = h.belongings.artifact; near = find( Rat.class ); shot( "place_reload", 1 ); check( near != null && near.HP == 200 && near.paralysed > 0 && h.buff( StoppedPlace.class ) != null, "모래시계: 저장 뒤 유지" + all() ); film( "flow", 9 ); restLeft = 3; return; }
+		if (pw == ++k){ live = 0; near = find( Rat.class ); check( near.HP < 200 - 25 && near.paralysed == 0 && find( Gnoll.class ) == null && h.buff( StoppedPlace.class ) == null, "모래시계: 한꺼번에 들어감" + all() ); 
+			//풍요의 뿔
+			clear( h, 0, 0 ); wear( h, RELICS[2], 6, 8 ); near = put( new Snake(), 2, 1, 100, true ); near.HP = 60; worn.execute( h, "SWALLOW" ); GameScene.handleCell( at( 2, 1 ) ); return; }
+		if (pw == ++k){ check( near.isAlive() && charge() == 8, "뿔: 팔팔한 적은 안 삼킴 충전 " + charge() ); near.HP = 25; film( "swallow", 9 ); worn.execute( h, "SWALLOW" ); GameScene.handleCell( near.pos ); return; }
+		if (pw == ++k){ live = 0; check( !near.isAlive() && !Dungeon.level.mobs.contains( near ) && charge() == 6 && h.belongings.getItem( com.shatteredpixel.shatteredpixeldungeon.items.food.ChargrilledMeat.class ) != null, "뿔: 삼킴 충전 " + charge() + all() ); near = put( new Ghoul(), 2, 0, 100, true ); put( new Ghoul(), 4, 0, 100, true ); near.HP = 20; worn.execute( h, "SWALLOW" ); GameScene.handleCell( near.pos ); return; }
+		if (pw == ++k){ check( !Dungeon.level.mobs.contains( near ) && h.belongings.getItem( com.shatteredpixel.shatteredpixeldungeon.items.food.BananaMilk.class ) != null, "뿔: 구울은 다시 일어나지 않음" + all() ); near = put( new Goo(), 0, 2, 100, false ); near.HP = 5; worn.execute( h, "SWALLOW" ); GameScene.handleCell( near.pos ); return; }
+		if (pw == ++k){ check( near.isAlive() && charge() == 4, "뿔: 보스는 못 삼킴 충전 " + charge() ); String r = ""; for (Class c : new Class[]{ Rat.class, Gnoll.class, Slime.class, Swarm.class, Skeleton.class, Thief.class, DM100.class, Guard.class, Necromancer.class, Bat.class, Brute.class, Shaman.RedShaman.class, Spinner.class, DM200.class, Ghoul.class, Elemental.FireElemental.class, Elemental.FrostElemental.class, Elemental.ShockElemental.class, Elemental.ChaosElemental.class, Warlock.class, Monk.class, Golem.class, Succubus.class, Eye.class, Scorpio.class, RipperDemon.class, Wraith.class, Mimic.class, Piranha.class }){ Mob m = (Mob) Reflection.newInstance( c ); r += " " + m.name() + "=" + com.shatteredpixel.shatteredpixeldungeon.items.artifacts.HornMenu.dish( m ).name(); } log( "OMEN 차림표" + r );
+			clear( h, 0, 0 ); pi = 0; return; }
+		//설명 창
+		if (pw == ++k){ int[] z = { 2, 7, 8 }; wear( h, RELICS[z[pi]], 3, -1 ); info( worn ); return; }
+		if (pw == ++k){ snap( "info" + pi ); if (++pi < 3) pw -= 2; return; }
+		if (pw == ++k){ log( "OMEN 끝 문제 " + pBad ); finishAll(); }
+	}
 	void powersStep( Hero h ) throws Exception {
 		lastReal = System.currentTimeMillis(); if (h.buff( Hunger.class ) != null) h.buff( Hunger.class ).satisfy( 100 );
 		if (resting( h )) return;
@@ -2152,11 +2203,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		if (pw == ++k){ h.handle( at( -3, 3 ) ); h.next(); return; }
 		if (pw == ++k){ live = 0; Mob s = find( RelicPhantoms.LeftShadow.class ); shot( "shadow_on", 1 ); check( s != null && h.invisible > 0, "망토: 그림자 " + (s == null ? "없음" : "@" + xy( s.pos )) + " 영웅 " + xy( h.pos ) + " 은신 " + h.invisible + all() ); if (s != null){ pw0 = xy( s.pos ) + " " + xy( h.pos ); h.handle( s.pos ); h.next(); } return; }
 		if (pw == ++k){ Mob s = find( RelicPhantoms.LeftShadow.class ); shot( "shadow_swap", 1 ); check( s == null || (xy( h.pos ) + " " + xy( s.pos )).equals( pw0 ), "망토: 자리 바꿈 전 " + pw0 + " 뒤 영웅 " + xy( h.pos ) + " 그림자 " + (s == null ? "맞아서 흩어짐" : xy( s.pos )) + " 은신 " + h.invisible + all() ); restLeft = 18; return; }
-		if (pw == ++k){ check( find( RelicPhantoms.LeftShadow.class ) == null, "망토: 그림자가 사라짐" + all() ); clear( h, -3, 0 ); wear( h, RELICS[2], 4, 7 ); put( new Rat(), 1, 0, 60, true ); put( new Gnoll(), 2, 1, 60, true ); put( new Crab(), 2, -1, 60, true ); put( new Skeleton(), 3, 0, 60, true ); worn.execute( h, "FEAST" ); GameScene.handleCell( at( -1, -3 ) ); return; }
-		//풍요의 뿔: 산 적은 먹으러 가고 해골은 안 감
-		if (pw == ++k){ Mob f = find( RelicPhantoms.Feast.class ); check( f != null && charge() == 4, "뿔: 만찬 " + (f == null ? "없음" : f.HP + "/" + f.HT) + " 충전 " + charge() + all() ); shot( "feast0", 1 ); film( "feast", 12 ); restLeft = 3; return; }
-		if (pw == ++k){ shot( "feast1", 1 ); log( "POWER 먹는 중" + all() ); restLeft = 9; return; }
-		if (pw == ++k){ live = 0; shot( "feast2", 1 ); int zz = 0; for (Mob m : Dungeon.level.mobs) if (m.buff( MagicalSleep.class ) != null) zz++; check( zz >= 2 && find( RelicPhantoms.Feast.class ) == null, "뿔: 잠든 적 " + zz + all() ); info( new com.shatteredpixel.shatteredpixeldungeon.items.food.Food() ); return; }
+		if (pw == ++k){ check( find( RelicPhantoms.LeftShadow.class ) == null, "망토: 그림자가 사라짐" + all() ); clear( h, -3, 0 ); return; }
 		//피의 성배
 		if (pw == ++k){ closeAll(); clear( h, -2, 0 ); wear( h, RELICS[3], 3, -1 ); Mob g = put( new Gnoll(), 0, 0, 100, false ); g.HP = 90; h.HP = h.HT; h.damage( h.HT - 10, new Rat() ); h.HP = 10; h.damage( 5, new Rat() ); h.HP = 40; h.damage( 30, new Rat() ); log( "POWER 성배 상태 " + worn.status() + " 기본 동작 " + worn.defaultAction() + " 체력 " + h.HP + "/" + h.HT ); worn.execute( h, "SCALES" ); GameScene.handleCell( g.pos ); film( "scales", 7 ); return; }
 		if (pw == ++k){ live = 0; Mob g = find( Gnoll.class ); check( h.HP > h.HT * 0.4f && g.HP < 30 && worn.status().equals( "0%" ), "성배: 체력 " + h.HP + "/" + h.HT + " 놀 " + g.HP + "/" + g.HT + " 상태 " + worn.status() ); return; }
@@ -2176,14 +2223,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		if (pw == ++k){ clear( h, -4, 0 ); wear( h, RELICS[6], 3, 100 ); tile( -4, 0, Terrain.GRASS ); tile( 4, -3, Terrain.HIGH_GRASS ); tile( 4, -2, Terrain.HIGH_GRASS ); Arrays.fill( Dungeon.level.visited, true ); ((com.shatteredpixel.shatteredpixeldungeon.items.artifacts.SandalsOfNature) worn).curSeedEffect = com.shatteredpixel.shatteredpixeldungeon.plants.Icecap.Seed.class; film( "root", 7 ); worn.execute( h, "PATH" ); GameScene.handleCell( at( 4, -3 ) ); return; }
 		if (pw == ++k){ live = 0; check( h.pos == at( 4, -3 ) && charge() <= 83, "신발: 뿌리길 영웅 " + xy( h.pos ) + " 충전 " + charge() ); worn.execute( h, "ROOT" ); GameScene.handleCell( at( 2, -2 ) ); return; }
 		if (pw == ++k){ int gr = 0; for (int n : PathFinder.NEIGHBOURS9) if (Dungeon.level.map[at( 2, -2 ) + n] == Terrain.HIGH_GRASS) gr++; shot( "sprout", 1 ); check( gr > 0, "신발: 자란 키 큰 풀 " + gr + " 충전 " + charge() ); return; }
-		//예지의 부적
-		if (pw == ++k){ for (int x = -5; x < 6; x++) for (int y = -4; y < 5; y++) tile( x, y, Terrain.EMPTY ); clear( h, 0, 0 ); wear( h, RELICS[7], 5, 100 ); Mob g = put( new Gnoll(), 1, 0, 100, false ); film( "foresee", 5 ); h.HP = 7; h.damage( 500, g ); check( h.isAlive() && h.HP == 7 && charge() == 0, "부적: 체력 " + h.HP + " 충전 " + charge() + buffsOf( h ) ); h.damage( 500, g ); check( h.HP == 7, "부적: 같은 턴은 무적 " + h.HP ); return; }
-		//모래시계
-		if (pw == ++k){ live = 0; Dungeon.level.transitions.clear(); clear( h, -4, 0 ); wear( h, RELICS[8], 3, 8 ); h.HP = h.HT; restLeft = 1; return; }
-		if (pw >= k + 1 && pw <= k + 5){ int q = pw - k; h.handle( at( -4 + q, 0 ) ); h.next(); if (q == 3) h.HP -= 30; waitUntil -= 400; return; } k += 5;
-		if (pw == ++k){ pw0 = xy( h.pos ) + " " + h.HP; worn.execute( h, "ACTIVATE" ); return; }
-		if (pw == ++k){ shot( "rewind_ask", 1 ); coinFits( "모래시계 창" ); film( "rewind", 5 ); opt( 2 ); return; }
-		if (pw == ++k){ live = 0; check( !xy( h.pos ).equals( pw0.split( " " )[0] ) && h.HP == h.HT && charge() == 6, "모래시계: 전 " + pw0 + " 뒤 " + xy( h.pos ) + " 체력 " + h.HP + "/" + h.HT + " 충전 " + charge() ); return; }
+		if (pw == ++k){ for (int x = -5; x < 6; x++) for (int y = -4; y < 5; y++) tile( x, y, Terrain.EMPTY ); return; }
 		//불안정한 마법서
 		if (pw == ++k){ clear( h, 0, 0 ); wear( h, RELICS[9], 5, 5 ); for (Item i : h.belongings.backpack.items.toArray( new Item[0] )) if (i instanceof com.shatteredpixel.shatteredpixeldungeon.items.scrolls.Scroll) i.detachAll( h.belongings.backpack ); Item sc = new com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfRage(); sc.identify(); sc.collect(); sc.execute( h, "READ" ); waitUntil += 1200; return; }
 		if (pw == ++k){ worn.execute( h, "READ" ); return; }

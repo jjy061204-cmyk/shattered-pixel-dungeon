@@ -158,6 +158,11 @@ public abstract class Actor implements Bundlable {
 		return current;
 	}
 
+	//모드: 게임이 훑는 차례 그대로의 행위자들 (같은 때에 움직이는 몹 가운데 누가 먼저인지 — 예지의 부적)
+	public static synchronized java.util.ArrayList<Actor> inOrder(){
+		return new java.util.ArrayList<>( all );
+	}
+
 	private static SparseArray<Actor> ids = new SparseArray<>();
 	private static int nextID = 1;
 
