@@ -10,6 +10,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic;
 
+import com.shatteredpixel.shatteredpixeldungeon.sprites.WaterCloneSprite;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
@@ -117,6 +118,10 @@ public class MageArts {
 			case SHADE_VEIL:    body( hero, FxSheet.D_VEIL ); Buff.prolong( hero, Invisibility.class, VEIL_TURNS ); Sample.INSTANCE.play( Assets.Sounds.MELD ); done( hero ); break;
 			case SOUL_REAP:     soulReap( hero, cell ); break;
 			case LONG_NIGHT:    longNight( hero ); break;
+			case BUBBLE:        bubble( hero, cell ); break;
+			case WATER_CLONE:   WaterClone.raise( hero, cell ); done( hero ); break;
+			case MAELSTROM:     wet( area( cell, Zone.RADIUS ) ); zone( hero, s, cell ); Sample.INSTANCE.play( Assets.Sounds.WATER, 1f, 0.5f ); done( hero ); break;
+			case WATER_DRAGON:  waterDragon( hero, cell ); break;
 			default:            done( hero );
 		}
 	}
@@ -126,13 +131,20 @@ public class MageArts {
 	private static boolean boss( Char ch ){ return Char.hasProp( ch, Char.Property.BOSS ) || Char.hasProp( ch, Char.Property.MINIBOSS ); }
 
 	//곧게 뻗는 길: 벽을 만날 때까지 range타일. wide면 양옆 한 타일까지
-	private static ArrayList<Integer> lane( Hero hero, int cell, int range, boolean wide ){
+	static ArrayList<Integer> lane( Hero hero, int cell, int range, boolean wide ){ return lane( hero, cell, range, wide ? 1 : 0 ); }
+
+	//half: 양옆으로 몇 타일까지
+	static ArrayList<Integer> lane( Hero hero, int cell, int range, int half ){
 		Ballistica b = new Ballistica( hero.pos, cell, Ballistica.STOP_SOLID );
 		ArrayList<Integer> mid = new ArrayList<>( b.subPath( 1, Math.max( 1, Math.min( range, b.dist ) ) ) );
-		if (!wide) return mid;
+		if (half <= 0) return mid;
 		int w = Dungeon.level.width(), dx = Math.abs( cell % w - hero.pos % w ), dy = Math.abs( cell / w - hero.pos / w ), side = dx >= dy ? w : 1;
 		LinkedHashSet<Integer> all = new LinkedHashSet<>( mid );
-		for (int c : mid) for (int n : new int[]{ c - side, c + side }) if (n > 0 && n < Dungeon.level.length() && !Dungeon.level.solid[n] && n != hero.pos) all.add( n );
+		for (int c : mid) for (int sg = -1; sg <= 1; sg += 2) for (int k = 1; k <= half; k++){
+			int n = c + sg * k * side;
+			if (n <= 0 || n >= Dungeon.level.length() || Dungeon.level.solid[n]) break;
+			if (n != hero.pos) all.add( n );
+		}
 		return new ArrayList<>( all );
 	}
 
@@ -426,7 +438,7 @@ public class MageArts {
 	}
 
 	//먼 적부터 밀어야 서로 막지 않음
-	private static ArrayList<Char> farFirst( final Hero hero, ArrayList<Char> list ){
+	static ArrayList<Char> farFirst( final Hero hero, ArrayList<Char> list ){
 		java.util.Collections.sort( list, new java.util.Comparator<Char>() {
 			@Override
 			public int compare( Char a, Char o ){ return Dungeon.level.distance( hero.pos, o.pos ) - Dungeon.level.distance( hero.pos, a.pos ); }
@@ -812,6 +824,240 @@ public class MageArts {
 		} );
 	}
 
+	// ─────────────────────────────── 수류학파
+
+	private static void bubble( final Hero hero, final int cell ){
+		final Char ch = Actor.findChar( cell );
+		Sample.INSTANCE.play( Assets.Sounds.WATER, 1f, 1.5f );
+		if (foe( ch )){
+			Buff.detach( ch, Bubble.class );
+			Buff.affect( ch, Bubble.class ).set( boss( ch ) ? 1 : Bubble.TURNS );
+		}
+		done( hero );
+	}
+
+	//물방울 감옥: 갇힌 동안 움직이지 못하고, 다치거나 때가 되면 터져 둘레까지 휩쓺
+	public static class Bubble extends Buff {
+		public static final int TURNS = 3;
+		{ type = buffType.NEGATIVE; announced = true; }
+		private int left = TURNS;
+		private boolean popped = false;
+		private SheetFX look;
+
+		void set( int turns ){
+			left = turns;
+			postpone( 1f );
+		}
+
+		@Override
+		public boolean attachTo( Char target ){
+			if (!super.attachTo( target )) return false;
+			target.paralysed++;
+			return true;
+		}
+
+		@Override
+		public void detach(){
+			super.detach();
+			if (target.paralysed > 0) target.paralysed--;
+		}
+
+		@Override
+		public boolean act(){
+			if (--left <= 0) pop();
+			spend( TICK );
+			return true;
+		}
+
+		//피해를 입은 순간 (Char.damage)
+		public static void onDamaged( Char ch, int dmg ){
+			if (dmg <= 0 || !(ch instanceof Mob)) return;
+			Bubble b = ch.buff( Bubble.class );
+			if (b != null) b.pop();
+		}
+
+		//그 피해가 다 들어간 다음 순간에 터짐
+		private void pop(){
+			if (popped) return;
+			popped = true;
+			final Char ch = target;
+			Actor.add( new Actor() {
+				{ actPriority = VFX_PRIO; }
+				@Override
+				protected boolean act(){
+					Actor.remove( this );
+					int at = ch.pos;
+					detach( ch );
+					Hero hero = Dungeon.hero;
+					if (hero == null || !hero.isAlive()) return true;
+					if (seen( at )){
+						MageFX.play( FxSheet.Q_POP, MageFX.middle( at ) );
+						Sample.INSTANCE.play( Assets.Sounds.WATER, 1f, 0.9f );
+						Sample.INSTANCE.play( Assets.Sounds.BLAST, 0.5f, 1.8f );
+					}
+					ArrayList<Integer> cells = area( at, 1 );
+					ArrayList<Char> hit = foesIn( cells );
+					wet( cells );
+					for (Char o : hit) hurt( hero, o, MageSpell.BUBBLE, o == ch ? 1f : 0.7f );
+					return true;
+				}
+			} );
+		}
+
+		private static void detach( Char ch ){ Buff.detach( ch, Bubble.class ); }
+
+		@Override public int icon(){ return BuffIndicator.PARALYSIS; }
+		@Override public void tintIcon( Image icon ){ icon.hardlight( 0.35f, 0.85f, 1f ); }
+		@Override public String name(){ return MageSpell.BUBBLE.title(); }
+		@Override public String iconTextDisplay(){ return Integer.toString( left ); }
+		@Override public float iconFadePercent(){ return Math.max( 0, (TURNS - left) / (float) TURNS ); }
+		@Override public String desc(){
+			int l = lvl( Dungeon.hero );
+			return Messages.get( this, "desc", MageSpell.BUBBLE.min( l ), MageSpell.BUBBLE.max( l ), left );
+		}
+		@Override public void fx( boolean on ){
+			if (on){
+				target.sprite.add( CharSprite.State.PARALYSED );
+				if (look == null) look = new SheetFX( FxSheet.Q_BUBBLE ).on( target.sprite, 0, 0 ).loop().show();
+			} else {
+				if (target.paralysed <= 1) target.sprite.remove( CharSprite.State.PARALYSED );
+				if (look != null){ look.killAndErase(); look = null; }
+			}
+		}
+		@Override public void storeInBundle( Bundle b ){ super.storeInBundle( b ); b.put( "left", left ); }
+		@Override public void restoreFromBundle( Bundle b ){ super.restoreFromBundle( b ); left = b.getInt( "left" ); }
+	}
+
+	//물의 분신: 제자리에 서서 적의 눈길을 끌다, 쓰러지거나 때가 되면 터짐. 한 번에 하나
+	public static class WaterClone extends NPC {
+		public static final int TURNS = 10, LURE = 8;
+		{
+			spriteClass = WaterCloneSprite.class;
+			alignment = Alignment.ALLY;
+			state = PASSIVE;
+			properties.add( Property.INORGANIC );
+			immunities.add( AllyBuff.class );
+			actPriority = MOB_PRIO + 1;
+		}
+		private int left = TURNS;
+		private boolean burst = false;
+
+		public static int health( int lvl ){ return 15 + 5 * lvl; }
+
+		static void raise( Hero hero, int cell ){
+			for (Mob m : Dungeon.level.mobs.toArray( new Mob[0] )) if (m instanceof WaterClone) ((WaterClone) m).burst();
+			WaterClone c = new WaterClone();
+			c.HP = c.HT = health( lvl( hero ) );
+			c.pos = cell;
+			GameScene.add( c, 1f );
+			wet( spot( cell ) );
+			Dungeon.level.occupyCell( c );
+			new SheetFX( FxSheet.Q_CLEANSE ).at( MageFX.middle( cell ) ).show();
+			Sample.INSTANCE.play( Assets.Sounds.WATER, 1f, 1.1f );
+			c.lure();
+		}
+
+		//둘레의 적이 이쪽을 노림 (보스는 속지 않음)
+		private void lure(){
+			for (Mob m : Dungeon.level.mobs.toArray( new Mob[0] )){
+				if (!foe( m ) || boss( m ) || m.state == m.PASSIVE || Dungeon.level.distance( pos, m.pos ) > LURE) continue;
+				if (m.pos != pos && new Ballistica( m.pos, pos, Ballistica.STOP_TARGET | Ballistica.STOP_SOLID ).collisionPos != pos) continue;
+				if (m.state == m.SLEEPING) continue;
+				m.aggro( this );
+			}
+		}
+
+		@Override
+		protected boolean act(){
+			if (left-- <= 0){
+				burst();
+				return true;
+			}
+			lure();
+			return super.act();
+		}
+
+		//터지며 인접한 적을 밀어냄. 때리던 적의 차례가 끝난 다음 순간에
+		private void burst(){
+			if (burst) return;
+			burst = true;
+			final int at = pos;
+			destroy();
+			if (sprite != null) sprite.die();
+			Actor.add( new Actor() {
+				{ actPriority = VFX_PRIO; }
+				@Override
+				protected boolean act(){
+					Actor.remove( this );
+					Hero hero = Dungeon.hero;
+					if (hero == null || !hero.isAlive()) return true;
+					if (seen( at )){
+						MageFX.play( FxSheet.Q_POP, MageFX.middle( at ) );
+						MageFX.play( FxSheet.Q_HIT, MageFX.middle( at ) );
+						Sample.INSTANCE.play( Assets.Sounds.WATER, 1f, 0.7f );
+					}
+					ArrayList<Integer> cells = area( at, 1 );
+					ArrayList<Char> hit = foesIn( cells );
+					wet( cells );
+					for (Char o : hit) if (hurt( hero, o, MageSpell.WATER_CLONE, 1f )) push( o, at, 1 );
+					return true;
+				}
+			} );
+		}
+
+		@Override public void die( Object cause ){ burst(); }
+		@Override public int defenseSkill( Char enemy ){ return 0; }
+		@Override public String description(){ return Messages.get( this, "desc", Math.max( 0, left ) ); }
+		@Override public void storeInBundle( Bundle b ){ super.storeInBundle( b ); b.put( "left", left ); }
+		@Override public void restoreFromBundle( Bundle b ){ super.restoreFromBundle( b ); left = b.getInt( "left" ); state = PASSIVE; }
+	}
+
+	//수룡: 고른 적부터 가까운 적으로 옮겨 가며 다섯까지 꿰뚫고 시전자에게 돌아옴
+	private static final int DRAGON_FOES = 5, DRAGON_LEAP = 6;
+	public static int dragonShield( int lvl ){ return 3 + lvl / 2; }
+
+	private static void waterDragon( final Hero hero, int cell ){
+		final ArrayList<Char> foes = new ArrayList<>();
+		Char now = Actor.findChar( cell );
+		while (now != null && foes.size() < DRAGON_FOES){
+			foes.add( now );
+			Char best = null;
+			for (Char o : visibleFoes( hero )){
+				int d = Dungeon.level.distance( now.pos, o.pos );
+				if (foes.contains( o ) || d > DRAGON_LEAP || new Ballistica( now.pos, o.pos, Ballistica.STOP_TARGET | Ballistica.STOP_SOLID ).collisionPos != o.pos) continue;
+				if (best == null || d < Dungeon.level.distance( now.pos, best.pos )) best = o;
+			}
+			now = best;
+		}
+		if (foes.isEmpty()){ done( hero ); return; }
+		ArrayList<PointF> way = new ArrayList<>();
+		way.add( hero.sprite.center() );
+		for (Char ch : foes) way.add( ch.sprite.center() );
+		way.add( hero.sprite.center() );
+		Sample.INSTANCE.play( Assets.Sounds.WATER, 1f, 0.5f );
+		Sample.INSTANCE.play( Assets.Sounds.CHALLENGE, 0.5f, 1.4f );
+		MageFX.Serpent.go( way, new MageFX.Serpent.Pass() {
+			@Override
+			public void at( int n ){
+				Char ch = foes.get( n );
+				if (!foe( ch )) return;
+				MageFX.play( FxSheet.Q_HIT, ch.sprite.center() );
+				Sample.INSTANCE.play( Assets.Sounds.HIT_SLASH, 0.8f, 0.8f );
+				Sample.INSTANCE.play( Assets.Sounds.WATER, 1f, 0.9f );
+				PixelScene.shake( 1, 0.2f );
+				wet( spot( ch.pos ) );
+				hurt( hero, ch, MageSpell.WATER_DRAGON, n == 0 ? 1f : 0.8f );
+			}
+		}, new Callback() {
+			@Override
+			public void call(){
+				MageFX.play( FxSheet.Q_HIT, hero.sprite.center() );
+				shield( hero, foes.size() * dragonShield( lvl( hero ) ) );
+				done( hero );
+			}
+		} );
+	}
+
 	// ─────────────────────────────── 몸에 두르는 마법
 
 	private static <T extends Aura> void aura( Hero hero, Class<T> c ){ Buff.affect( hero, c ).set(); }
@@ -946,7 +1192,7 @@ public class MageArts {
 		@Override public void tintIcon( Image icon ){ icon.hardlight( 0.5f, 1f, 0.85f ); }
 	}
 
-	// ─────────────────────────────── 바닥에 펼치는 마법 (모래 늪·성운·뇌운)
+	// ─────────────────────────────── 바닥에 펼치는 마법 (모래 늪·성운·뇌운·소용돌이)
 
 	private static void zone( Hero hero, MageSpell s, int cell ){ Buff.append( hero, Zone.class ).set( s, cell ); }
 
@@ -990,6 +1236,18 @@ public class MageArts {
 					}
 					if (!hurt( hero, ch, spell, 1f )) in.remove( ch );
 				}
+			} else if (spell == MageSpell.MAELSTROM){
+				//소용돌이: 가운데에 가까운 적부터 한 타일씩 끌려 들어감
+				if (seen( cell )) Sample.INSTANCE.play( Assets.Sounds.WATER, 0.7f, 0.6f );
+				ArrayList<Char> near = foesIn( area( cell, RADIUS + 1 ) );
+				java.util.Collections.sort( near, new java.util.Comparator<Char>() {
+					@Override
+					public int compare( Char a, Char o ){ return Dungeon.level.distance( cell, a.pos ) - Dungeon.level.distance( cell, o.pos ); }
+				} );
+				for (Char ch : near){
+					if (in.contains( ch ) && !hurt( hero, ch, spell, 1f )) continue;
+					if (ch.pos != cell && !Char.hasProp( ch, Char.Property.IMMOVABLE )) WandOfBlastWave.throwChar( ch, new Ballistica( ch.pos, cell, Ballistica.STOP_TARGET | Ballistica.STOP_SOLID ), 1, false, false, MAGIC );
+				}
 			} else for (Char ch : in){
 				if (spell == MageSpell.QUICKSAND && ch.flying) continue;
 				if (!hurt( hero, ch, spell, 1f )) continue;
@@ -1002,10 +1260,11 @@ public class MageArts {
 		}
 
 		@Override public String name(){ return spell.title(); }
-		@Override public int icon(){ return spell == MageSpell.THUNDERCLOUD ? BuffIndicator.STORM_ORB : spell == MageSpell.NEBULA ? BuffIndicator.STARS : BuffIndicator.ROOTS; }
+		@Override public int icon(){ return spell == MageSpell.THUNDERCLOUD ? BuffIndicator.STORM_ORB : spell == MageSpell.NEBULA ? BuffIndicator.STARS : spell == MageSpell.MAELSTROM ? BuffIndicator.VERTIGO : BuffIndicator.ROOTS; }
 		@Override public void tintIcon( Image icon ){
 			if (spell == MageSpell.THUNDERCLOUD) icon.hardlight( 0.65f, 0.7f, 0.9f );
 			else if (spell == MageSpell.NEBULA) icon.hardlight( 0.55f, 0.6f, 1f );
+			else if (spell == MageSpell.MAELSTROM) icon.hardlight( 0.35f, 0.85f, 1f );
 			else icon.hardlight( 0.95f, 0.8f, 0.45f );
 		}
 		@Override public String iconTextDisplay(){ return Integer.toString( left ); }
@@ -1017,6 +1276,7 @@ public class MageArts {
 		@Override public void fx( boolean on ){
 			if (on && look == null && here()){
 				if (spell == MageSpell.THUNDERCLOUD) look = MageFX.Patch.over( FxSheet.S_CLOUD, cell, 22, 0.86f );
+				else if (spell == MageSpell.MAELSTROM) look = MageFX.Patch.lay( FxSheet.Q_POOL, cell, 0.9f );
 				else look = MageFX.Patch.lay( spell == MageSpell.NEBULA ? FxSheet.C_NEBULA : FxSheet.E_SAND, cell, spell == MageSpell.NEBULA ? 1f : 0.88f );
 			} else if (!on && look != null){ look.end(); look = null; }
 		}

@@ -36,7 +36,7 @@ public class MageFX {
 	public static PointF floor( int cell ){ return DungeonTilemap.tileCenterToWorld( cell ); }
 
 	// ── 미리 읽기: 처음 쓰는 마법마다 그림 파일을 읽느라 화면이 멈칫하던 것을 막음 (층에 들어설 때·학파가 바뀔 때, 뒤에서 하나씩)
-	private static final String[] LETTER = { "a_", "f_", "i_", "s_", "e_", "t_", "w_", "c_", "d_" };   //차례 = row()
+	private static final String[] LETTER = { "a_", "f_", "i_", "s_", "e_", "t_", "w_", "c_", "d_", "q_" };   //차례 = row()
 
 	public static void preload( final School school ){
 		final java.util.ArrayList<String> files = new java.util.ArrayList<>();
@@ -233,6 +233,98 @@ public class MageFX {
 			int c = Dungeon.level == null ? -1 : (int) (now.x / DungeonTilemap.SIZE) + (int) (now.y / DungeonTilemap.SIZE) * Dungeon.level.width();
 			im.visible = c >= 0 && c < Dungeon.level.length() && Dungeon.level.heroFOV[c];
 			if (over && shown <= 0) killAndErase();
+		}
+
+		@Override
+		public boolean isVisible(){ return visible; }
+	}
+
+	// ── 물의 용 (수류학파 수룡): 머리가 길을 따라 나아가고, 몸 마디가 지나온 자리를 그대로 따라감
+	public static class Serpent extends Group {
+		public interface Pass { void at( int n ); }
+		private static final int JOINTS = 17;
+		private static final float SPEED = 235f, GAP = 5.2f, STEP = 2f;
+
+		private final java.util.ArrayList<PointF> path = new java.util.ArrayList<>();
+		private final float[] marks;                  //길에서 적마다의 거리
+		private final SheetFX[] body = new SheetFX[JOINTS + 1];
+		private final Pass pass;
+		private Callback home;
+		private float gone = 0;
+		private int next = 0;
+
+		//points: 시전자 → 적들 → 돌아올 자리. 그 사이를 매끈하게 구불거리며 이음
+		private Serpent( java.util.ArrayList<PointF> points, Pass pass, Callback home ){
+			this.pass = pass;
+			this.home = home;
+			marks = new float[points.size() - 2];
+			PointF last = null;
+			float left = 0;
+			for (int i = 0; i < points.size() - 1; i++){
+				PointF a = points.get( Math.max( 0, i - 1 ) ), b = points.get( i ), c = points.get( i + 1 ), d = points.get( Math.min( points.size() - 1, i + 2 ) );
+				float len = Math.max( 1f, PointF.distance( b, c ) ), nx = -(c.y - b.y) / len, ny = (c.x - b.x) / len, sway = Math.min( 7f, len * 0.16f ) * (i % 2 == 0 ? 1 : -1);
+				int n = Math.max( 4, Math.round( len / 1.5f ) );
+				for (int j = 0; j < n; j++){
+					float t = j / (float) n, s = sway * (float) Math.sin( t * PointF.PI2 ) * (float) Math.sin( t * PointF.PI );
+					PointF p = new PointF( curve( a.x, b.x, c.x, d.x, t ) + nx * s, curve( a.y, b.y, c.y, d.y, t ) + ny * s );
+					if (last != null) left += PointF.distance( last, p );
+					if (last == null || left >= STEP){
+						path.add( p );
+						left = 0;
+					}
+					last = p;
+				}
+				if (i < marks.length) marks[i] = path.size() * STEP;
+			}
+			for (int i = JOINTS; i >= 0; i--){
+				body[i] = new SheetFX( i == 0 ? FxSheet.Q_HEAD : i < 8 ? FxSheet.Q_BODY : i < 13 ? FxSheet.Q_BODYM : FxSheet.Q_BODYS ).loop();
+				add( body[i] );
+			}
+			place();
+		}
+
+		private static float curve( float a, float b, float c, float d, float t ){
+			return 0.5f * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t * t * t);
+		}
+
+		public static void go( java.util.ArrayList<PointF> points, Pass pass, Callback home ){
+			GameScene.effectGizmo( new Serpent( points, pass, home ) );
+		}
+
+		private void place(){
+			float end = (path.size() - 1) * STEP;
+			for (int i = 0; i < body.length; i++){
+				float s = gone - (i == 0 ? 0 : 6 + GAP * (i - 1));
+				boolean on = s >= 0 && s <= end;
+				if (on){
+					int k = Math.min( path.size() - 1, Math.round( s / STEP ) );
+					PointF p = path.get( k ), a = path.get( Math.max( 0, k - 2 ) ), b = path.get( Math.min( path.size() - 1, k + 2 ) );
+					body[i].at( p ).turn( SheetFX.angle( a, b ) );
+					//손에서 나오고 손으로 돌아오며 스밈
+					body[i].alpha( Math.min( 1f, Math.min( s, end - s ) / 14f ) );
+					int c = (int) (p.x / DungeonTilemap.SIZE) + (int) (p.y / DungeonTilemap.SIZE) * Dungeon.level.width();
+					on = c >= 0 && c < Dungeon.level.length() && Dungeon.level.heroFOV[c];
+				}
+				body[i].visible = on;
+			}
+		}
+
+		@Override
+		public void update(){
+			super.update();
+			gone += SPEED * Game.elapsed;
+			while (next < marks.length && gone >= marks[next]) pass.at( next++ );
+			float end = (path.size() - 1) * STEP;
+			if (gone >= end && home != null){
+				Callback c = home;
+				home = null;
+				c.call();
+			}
+			if (gone >= end + 6 + GAP * JOINTS){
+				killAndErase();
+				return;
+			}
+			place();
 		}
 
 		@Override

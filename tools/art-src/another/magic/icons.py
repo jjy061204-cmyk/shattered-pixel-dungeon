@@ -1,13 +1,13 @@
-# 마도사 마법 아이콘 68개 (12-26, 사용자 요청: 더 디테일하게) → interfaces/mage_spells.png
-#  한 칸 20x20 도트(좌표 두 단위 = 도트 하나, 가운데가 0,0). 위 일곱 줄은 학파 빛깔 바탕이 깔린 마법 창용, 아래 일곱 줄은 바탕 없는 것(행동 버튼·설명 창)
+# 마도사 마법 아이콘 76개 (12-26, 사용자 요청: 더 디테일하게) → interfaces/mage_spells.png
+#  한 칸 20x20 도트(좌표 두 단위 = 도트 하나, 가운데가 0,0). 위 여덟 줄은 학파 빛깔 바탕이 깔린 마법 창용, 아래 여덟 줄은 바탕 없는 것(행동 버튼·설명 창)
 #  이펙트와 같은 엔진(eng.py)으로 그리되 solid 여섯 단 + 짙은 외곽선. 차례는 MageSpell 차례와 같음(열 칸씩)
 #  python3 icons.py [write] [확인.png]
 import sys, os
 from PIL import Image
 from eng import *; from circles import ngon, drawn
 from gale import chip; from astral import gem; from umbra import moon as phase
-BG = dict(arcane=('1c3f86', '081026'), fire=('7a2410', '1a0606'), ice=('1f5a8c', '06142a'), storm=('6a4a10', '160e04'), earth=('5a3e22', '140c06'), steel=('46536e', '0c1018'), wind=('1e5a54', '04140f'), star=('2a358a', '06081e'), eclipse=('43206e', '0a0414'))
-OUT = dict(arcane='040a1c', fire='1c0402', ice='04122a', storm='1c1002', earth='120a04', steel='080c16', wind='02120e', star='04061c', eclipse='08020e')
+BG = dict(arcane=('1c3f86', '081026'), fire=('7a2410', '1a0606'), ice=('1f5a8c', '06142a'), storm=('6a4a10', '160e04'), earth=('5a3e22', '140c06'), steel=('46536e', '0c1018'), wind=('1e5a54', '04140f'), star=('2a358a', '06081e'), eclipse=('43206e', '0a0414'), water=('0e5478', '03121e'))
+OUT = dict(arcane='040a1c', fire='1c0402', ice='04122a', storm='1c1002', earth='120a04', steel='080c16', wind='02120e', star='04061c', eclipse='08020e', water='021018')
 U = -math.pi / 2; ICON = []
 def ico(name, sch, *L): ICON.append((name, sch, L))
 def S(lad, f, k=1.): return ('s', lad, f, k)                 # 또렷한 겹 (외곽선이 붙음)
@@ -185,19 +185,50 @@ ico('SHADE_VEIL', 'eclipse', G('eclipse', lambda c: (c.glow(0, 0, 29, 1, .8), c.
 ico('SOUL_REAP', 'eclipse', G('eclipse', lambda c: (c.moon(20, 13, -3.0, -.3, .8, cx=1, cy=5), c.glow(0, 0, 27, 1, .8)), 1.6), S('hilt', lambda c: (c.line([(-12, 18), (11, -13)], 2., .42), c.line([(-12.6, 17), (10, -13)], .5, .82)), .9), S('eclipse', lambda c: (c.poly([(13, -16), (4, -17), (-6, -14), (-13, -7), (-17, 3), (-11, -3), (-4, -7), (3, -8), (9, -8)], .62), c.line([(13, -16), (4, -17), (-6, -14), (-13, -7), (-17, 3)], .7, 1.08), c.poly([(9, -8), (13, -16), (15, -10)], .84))), T_('eclipse', lambda c: (c.spark(-16, 2, 6, 1.1), c.trail([(9, 14), (12, 8), (9, 4), (12, -1)], 2.6, .8, 1., .5), c.disc(9, 14.4, 1.7, 1.05), c.disc(2, 12, .9, .8))))
 def _nm(c): c.disc(0, -5, 12, .92); u, w = c.grid(); c.v[:] = np.where(np.hypot(u - 5.4, w + 7.4) < 9.8, 0, c.v)
 ico('LONG_NIGHT', 'eclipse', G('eclipse', lambda c: c.glow(0, -5, 29, 1, .8), 1.7), S('void', lambda c: (c.disc(2.4, -5.4, 11, .30), [c.poly([(x - 2, 0), (x + 2, 0), (x + .4, y), (x - .4, y)], .34) for x, y in ((-9, 15), (-4.6, 19), (0, 13), (4.6, 18), (9, 12))])), S('eclipse', _nm), T_('eclipse', lambda c: (c.spark(5, -8, 5.4, 1.12), c.spark(15, -15, 4, 1.05), c.disc(-15, -13, 1., .95), c.disc(14, 6, 1., .95), c.disc(-14, 8, 1., .9))))
+# ── 수류학파 (12-26 낮)
+FOAM = ['58c4dc', '7cd6e6', 'a4e6f0', 'c8f2f6', 'e8fcfc', 'ffffff']
+def tear(e, x, y, k, b=.6):
+    """물방울: 위가 뾰족하고 왼쪽이 밝음"""
+    P = [(x + k * u, y + k * v) for u, v in ((0, -8), (2.2, -3.4), (4.6, .4), (4.8, 3.6), (2.8, 6.4), (0, 7.2), (-2.8, 6.4), (-4.8, 3.6), (-4.6, .4), (-2.2, -3.4))]; e.poly(P, b * .74); e.poly(P[:1] + P[5:] , b * 1.3)
+def drops_(e, L): [e.disc(x, y, r, 1.) for x, y, r in L]
+def _jet(c): c.trail([(-17 + 25 * u, 12 - 17 * u) for u in np.linspace(0, 1, 9)], 5, 10.5, .40, .62); c.trail([(-15 + 22 * u, 9.4 - 16 * u) for u in np.linspace(0, 1, 9)], 1.6, 4., .70, .90); [c.poly([(8, -5), pol_(8, -5, 14 - 3 * (j % 2), a + .13), pol_(8, -5, 15.5 - 3 * (j % 2), a), pol_(8, -5, 14 - 3 * (j % 2), a - .13)], .72) for j, a in enumerate(np.linspace(-2.3, 1.1, 6))]
+ico('WATER_JET', 'water', G('water', lambda c: (c.glow(7, -5, 26, 1, .8),), 1.6), S('water', _jet), T_(FOAM, lambda c: (c.disc(8, -5, 4.2, 1.), drops_(c, ((16, -15, 1.2), (3, -17, 1.1), (18, 2, 1.), (-14, 3, .9), (-6, 15, 1.))))))
+def _curl(c, k=1.):
+    P = [(-18, 14), (-17, 5), (-12, -4), (-4, -11), (5, -13), (12, -10), (15, -4), (13, 1), (8, 2.4), (5, -1), (7, -4.4), (10, -3.6)]; c.poly([(-18, 16), (-17, 5), (-12, -4), (-4, -11), (5, -13), (12, -10), (15, -4), (12.6, -1.4), (8, -6.4), (2, -4), (0, 3), (4, 10), (12, 13), (18, 14), (18, 17)], .46); c.poly([(-18, 16), (-14, 5), (-7, -3), (1, -7), (-3, 0), (-3, 8), (2, 13), (18, 17)], .64); c.trail([(-14 + 15 * u, 11 - 15 * u ** .8) for u in np.linspace(0, 1, 7)], 1.3, .8, .9, .7)
+def _lip(c): c.trail([(-17, 6), (-12, -3.4), (-4, -10.6), (5, -13), (12, -10.4), (15.4, -4.6), (13, .4), (8.6, 1.2)], 1.5, 3.2, .8, 1.05); drops_(c, ((17.6, -9, 1.1), (18, 1, 1.2), (12, 5, 1.1), (6, 5, .9), (15, -15, 1.)))
+ico('SURGE', 'water', G('water', lambda c: c.glow(2, 0, 27, 1, .8), 1.6), S('water', _curl), T_(FOAM, _lip))
+ico('CLEANSE', 'water', G('water', lambda c: (c.glow(0, 0, 29, 1, .7), c.at(0, 14, 0, 1, .36), c.ring(17, 1.7, .9), c.ring(10, 1.3, .7), c.at()), 1.7), S('water', lambda c: tear(c, 0, -2, 1.62, .62)), T_(FOAM, lambda c: (c.line([(-4.4, 5), (-3.4, 7), (-1.4, 8)], 1.4, 1.), c.spark(9, -11, 6, 1.1), c.spark(-11, -7, 4.6, 1.05), c.spark(11, 5, 3.6, 1.))))
+def _tide(c): c.poly([(-19, 17), (-18, 0), (-13, -9), (-7, -15), (0, -17), (6, -14), (2, -12), (-1, -7), (0, 0), (5, 8), (19, 14), (19, 18)], .40); c.poly([(-19, 17), (-18, 0), (-13, -9), (-7, -15), (-9, -6), (-8, 4), (-2, 13), (8, 17)], .62); [c.trail([(x0 + 9 * u, y0 - 13 * u ** .8) for u in np.linspace(0, 1, 6)], 1.2, .6, .9, .6) for x0, y0 in ((-15, 9), (-10, 12))]
+ico('TIDAL_WAVE', 'water', G('water', lambda c: (c.glow(0, -2, 31, 1, .7), [c.trail([(4 + 14 * u, 13 - j * 6 + 1.4 * math.sin(u * 7 + j)) for u in np.linspace(0, 1, 8)], 1.6, 1., .7, .5) for j in range(2)]), 1.7), S('water', _tide), S('rock', lambda c: (c.poly([(9, 9), (12, 3), (15, 2), (18, 8), (18, 12)], .6),)), T_(FOAM, lambda c: (c.trail([(-18, -1), (-13, -10), (-7, -16), (0, -17.6), (6.6, -14.4), (3, -11)], 1.6, 3.4, .8, 1.05), drops_(c, ((10, -15, 1.3), (8, -8, 1.2), (13, -9, 1.), (4, -5, 1.), (16, -14, .9), (5, 1, 1.))), c.trail([(6, 11), (12, 13.4), (19, 14.4)], 2., 1.2, 1., .9))))
+ico('BUBBLE', 'water', G('water', lambda c: (c.glow(0, 0, 30, 1, .7), c.disc(0, 0, 15.4, .36)), 1.8), S('void', lambda c: man(c, 0, 3, .86, .42)), T_('water', lambda c: (c.ring(15.6, 1.9, .74), c.ring(13, .8, .40, .2, 1.7))), T_(FOAM, lambda c: (c.ring(12., 2.3, 1.05, -2.75, -1.95), c.ring(12., 1.7, 1., -1.72, -1.5), c.disc(9, 9, 1.3, 1.), c.disc(-9, 11, 1.1, .9), c.disc(15.6, -14, 1.7, 1.), c.disc(-16, 15, 1.4, .9))))
+ico('WATER_CLONE', 'water', G('water', lambda c: (c.glow(4, 0, 28, 1, .7), c.at(5, 15, 0, 1, .36), c.ring(12, 1.5, .8), c.at()), 1.7), S('void', lambda c: man(c, -8, 2, 1.02, .34)), S('water', lambda c: (man(c, 6, 1, 1.22, .66), c.poly([(0, 12), (12, 12), (15, 16), (-3, 16)], .56))), T_(FOAM, lambda c: (c.line([(3.4, -13), (2.6, -9.6)], 1.5, 1.), c.line([(2.6, -4), (1, 9)], 1.3, .95), drops_(c, ((15, -10, 1.2), (16, 2, 1.), (-1, -17, 1.))))))
+def _mael(c): u, w = c.grid(); w = w / .86; r = np.hypot(u, w) + 1e-3; a = np.arctan2(w, u) / TAU; sp = .5 + .5 * np.cos((a * 3 + 1.25 * np.log(r / 5)) * TAU); c.field(np.where(r < 17.6, np.clip(.26 + .62 * sp - .5 * np.exp(-(r / 4.4) ** 2), .16, .96), 0))
+ico('MAELSTROM', 'water', G('water', lambda c: c.glow(0, 0, 31, 1, .6), 1.7), S('water', _mael), T_(FOAM, lambda c: ([swirl(c, 0, 0, 5, 17, j * TAU / 3 + .55, -2.3, 1.5, 1., .86, 16) for j in range(3)], drops_(c, ((17, -13, 1.2), (-17, 12, 1.2), (-15, -15, .9))))))
+def _curve(Q, n=30):
+    """점들을 매끈하게 잇는 길"""
+    Q = [Q[0]] + Q + [Q[-1]]; o = []
+    for k in range(1, len(Q) - 2):
+        for v in np.linspace(0, 1, n // (len(Q) - 3) + 1)[:-1]: p0, p1, p2, p3 = (np.array(q, float) for q in Q[k - 1:k + 3]); o.append(tuple(.5 * (2 * p1 + (p2 - p0) * v + (2 * p0 - 5 * p1 + 4 * p2 - p3) * v * v + (3 * p1 - p0 - 3 * p2 + p3) * v ** 3)))
+    return o + [tuple(Q[-1])]
+DRG = _curve([(-16, 11), (-9, 16), (3, 15.4), (10, 9), (4, 3), (-7, 2), (-13, -5), (-8, -12), (0, -12)])
+def _drg(c): c.trail(DRG, 1.2, 7.4, .42, .58); c.trail([(x - .8, y - 1.3) for x, y in DRG], .6, 2.8, .72, .90)
+def _dhd(c):
+    c.poly([(-3, -17), (4, -18), (9, -15), (18, -12.4), (18.6, -9), (10, -8), (6, -6.4), (-2, -6)], .62); c.poly([(-2, -16), (4, -17), (9, -14), (17, -12), (10, -10.6), (2, -11)], .86); c.poly([(5, -6.6), (10, -6.4), (15.4, -3.4), (13.6, -1.6), (6, -3)], .54)
+    c.poly([(1, -16.5), (-7, -20), (-3, -15)], .96); c.poly([(-2, -10), (-9, -6.5), (-2, -5.4)], .50)
+ico('WATER_DRAGON', 'water', G('water', lambda c: c.glow(0, 0, 31, 1, .7), 1.7), S('water', _drg), S('water', _dhd), T_(FOAM, lambda c: (c.trail([(17, -11), (15, -16.6), (9.6, -18.6)], 1.2, .8, 1., .85), drops_(c, ((17, 3, 1.1), (-1, 9, 1.), (-17, 3, 1.1), (15, 14, 1.))))), T_('void', lambda c: c.disc(6.6, -13.2, 1.5, .22)))
 # MageSpell 차례: 무색 넷 → 학파마다 처음 넷 → 학파마다 상급 넷 (위에는 학파마다 여덟씩 적어 둠)
-ICON = ICON[:4] + [ICON[4 + 8 * k + j] for k in range(8) for j in range(4)] + [ICON[4 + 8 * k + j] for k in range(8) for j in range(4, 8)]
+ICON = ICON[:4] + [ICON[4 + 8 * k + j] for k in range(8) for j in range(4)] + [ICON[4 + 8 * k + j] for k in range(8) for j in range(4, 8)] + ICON[68:]     # 수류학파는 표 끝에 여덟
 def sheet():
-    o = np.zeros((280, 200, 4), np.uint8)
+    o = np.zeros((320, 200, 4), np.uint8)
     for j, (n, s, L) in enumerate(ICON):
-        a = draw(s, L); y, x = j // 10 * 20, j % 10 * 20; o[y:y + 20, x:x + 20] = over(tile(s, j), a); o[140 + y:160 + y, x:x + 20] = a
+        a = draw(s, L); y, x = j // 10 * 20, j % 10 * 20; o[y:y + 20, x:x + 20] = over(tile(s, j), a); o[160 + y:180 + y, x:x + 20] = a
     return o
 if __name__ == '__main__':
     o = sheet(); im = Image.fromarray(o); print(len(ICON))
     if 'write' in sys.argv: im.save(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../../core/src/main/assets/interfaces/mage_spells.png'))
     for a in sys.argv[1:]:
         if a.endswith('.png'):
-            K = 9; W = Image.new('RGBA', (8 * 21 * K, 10 * 21 * K), (58, 60, 66, 255)); R_ = [list(range(4))] + [list(range(4 + 4 * k, 8 + 4 * k)) + list(range(36 + 4 * k, 40 + 4 * k)) for k in range(8)]
+            K = 9; W = Image.new('RGBA', (8 * 21 * K, 11 * 21 * K), (58, 60, 66, 255)); R_ = [list(range(4))] + [list(range(4 + 4 * k, 8 + 4 * k)) + list(range(36 + 4 * k, 40 + 4 * k)) for k in range(8)] + [list(range(68, 76))]
             for r, l in enumerate(R_):
                 for q, j in enumerate(l): t = im.crop((j % 10 * 20, j // 10 * 20, j % 10 * 20 + 20, j // 10 * 20 + 20)).resize((20 * K, 20 * K), 0); W.paste(t, (q * 21 * K, r * 21 * K))
             W.save(a)

@@ -12,7 +12,7 @@ def frames(name, row=0):
     for i in range(d['n']):
         c = C(d['w'], d['h'], d['ss']); c.z = d['z']; c.rot(deg, m, *((d['ox'], d['oy']) if d['dirs'] > 1 else (None, None))); r = d['f'](c, (i + .5) / d['n'], i); a = r if isinstance(r, np.ndarray) else c.out(d['lad'], d['k']); o.append(a)
     return o
-S9 = ('arcane', 'fire', 'ice', 'storm', 'earth', 'steel', 'wind', 'star', 'eclipse')
+S9 = ('arcane', 'fire', 'ice', 'storm', 'earth', 'steel', 'wind', 'star', 'eclipse', 'water')
 for s_ in S9:
     fx('circle_' + s_, 104, 104, 18, .034, s_, k=.85, light=.8)(lambda c, t, i, s=s_: circle(c, s, 46, t))
     def hand(c, t, i, s=s_): c.at(0, 0, 0, .36, 1.); standing(c, s, 26, t); c.at(); burst(c, clamp(t * 1.2 - .2), 6, 5, 27, 5, 1.2, .9 if t > .2 else 0, 5)
@@ -222,7 +222,7 @@ def _(c, t, i):
 def _(c, t, i): c.at(0, 0); c.trail([(0, 8 - 50 * u) for u in np.linspace(0, 1, 8)], 5, .6, .4, .1); sword(c, 38, 3.8, 1., 0, 4, math.pi / 2); (i == 1) and c.spark(-1, 26, 5, 1); return two(c, 'iron', 1., lambda e: hilt(e, 3.4, 1, 0, 3, math.pi / 2), 'hilt')
 @fx('t_land', 56, 40, 9, .036, 'steel', oy=26)
 def _(c, t, i): f = 1 - t; c.at(0, 6, 0, 1, .4); c.ring(6 + 19 * ease(t), 1.2 * f + .3, .85 * f ** .6); c.at(0, 6); burst(c, t, 8, 3, 25, 4, .8, 1, i // 9 + 3); (t < .35) and c.spark(0, 0, 13 * (1 - t / .35), 1)
-import frost, gale, astral, umbra, high; [m.install(fx) for m in (frost, gale, astral, umbra)]; high.install(fx, blast, sword, hilt)
+import frost, gale, astral, umbra, high, water; [m.install(fx) for m in (frost, gale, astral, umbra)]; high.install(fx, blast, sword, hilt); water.install(fx)
 import swords; SW0 = len(FX); swords.install(fx); SWORD = set(list(FX)[SW0:])
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), *['..'] * 4, 'core', 'src', 'main')
 def main():

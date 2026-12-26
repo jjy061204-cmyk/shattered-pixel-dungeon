@@ -56,7 +56,11 @@ def motif(c, s, r, g, b, t):
             if j / 8 <= g: x, y = pol(r * .8, j * TAU / 8 - math.pi / 2); k = j / 4 if j <= 4 else (8 - j) / 4; phase(c, x, y, r * .17 + 1.2, 1 - k, b * .62, j > 4); c.ring(r * .17 + 1.2, .5, b * .5, cx=x, cy=y)
         c.ring(r * .42 * g, 1.5, b * .95); c.ring(r * .5 * g, .7, b * .5)
         for j in range(12): a = j * TAU / 12 + t * 2; c.line([pol(r * .46 * g, a), pol(r * (.62 if j % 2 else .56) * g, a)], .9, b * .8)
-DIR = dict(arcane=1, fire=1, ice=.5, storm=-1.6, earth=.35, steel=.8, wind=-2., star=.6, eclipse=-.8); NUM = dict(arcane=16, fire=15, ice=18, storm=14, earth=16, steel=16, wind=12, star=16, eclipse=12)
+    elif s == 'water':                                                    # 겹겹이 번지는 물결과 물방울 셋
+        for j in range(3): q = (t * 1.3 + j / 3) % 1; c.ring(r * .92 * q * g, 1.1 * (1 - q) + .5, b * .8 * math.sin(math.pi * min(1, q + .15)))
+        for i in range(3):
+            a = -math.pi / 2 + i * TAU / 3; x, y = pol(r * .66, a); c.poly([(x, y - 6.4 * g), (x + 3.4 * g, y + .6), (x + 2.2 * g, y + 3.6 * g), (x - 2.2 * g, y + 3.6 * g), (x - 3.4 * g, y + .6)], b * .95); P = [pol(r * (.98 + .07 * math.sin(v * 9)), a + math.pi / 3 + (v - .5) * 1.5) for v in np.linspace(0, g, 16)]; len(P) > 1 and c.line(P, 1.2, b * .85)
+DIR = dict(arcane=1, fire=1, ice=.5, storm=-1.6, earth=.35, steel=.8, wind=-2., star=.6, eclipse=-.8, water=1.2); NUM = dict(arcane=16, fire=15, ice=18, storm=14, earth=16, steel=16, wind=12, star=16, eclipse=12, water=14)
 def circle(c, s, R, t, b=1., still=False, seed=0):
     """t 0~1: 그어짐 .38 → 머묾 → .62부터 흩어짐. still이면 흩어지지 않음(자리에 남는 마법)"""
     g = 1 if still else ease(t / .38, 1.6); f = 1 if still else 1 - clamp((t - .62) / .38); B = b * f ** .65; R = R * (1 + .07 * (1 - f)); w = DIR[s] * t * 1.1; band = 9. if R > 30 else 6.5; n = (NUM[s] - 4 if R < 60 else NUM[s] + 6) if R > 30 else 8; r1 = R - band
