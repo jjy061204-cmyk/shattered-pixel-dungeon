@@ -121,6 +121,7 @@ public class DarkShadowSprite extends MobSprite {
 			x = p.x;
 			y = p.y;
 			flipHorizontal = foe % Dungeon.level.width() < cell % Dungeon.level.width();
+			resetColor();   //맞아서 번쩍이던 빛이 옮아오지 않게
 			brightness( DARK );
 			alpha( 0 );
 		}

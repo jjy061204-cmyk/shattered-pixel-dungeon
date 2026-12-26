@@ -97,6 +97,7 @@ public class ChampionStrike extends FlavourBuff {
 	private int[] path = null;              //주인이 지나갈 길 (마지막 칸에 섬)
 	private boolean hop = false, halt = false;   //뛰어내림 / 맞은 이 앞에서 멈춤
 	private int bleed = 0;
+	private float burn = 4;                 //불·폭탄에 맞은 이가 불타는 턴
 	private float drain = 0;                //입힌 피해에서 주인이 회복하는 몫
 	private Class<? extends FlavourBuff> hex = null;
 	private float hexTurns = 0;
@@ -150,6 +151,7 @@ public class ChampionStrike extends FlavourBuff {
 	//주인 쪽으로 끌어당김 (곁까지만)
 	public ChampionStrike pull( int power ){ push = power; pull = true; return this; }
 	public ChampionStrike bleed( int n ){ bleed = n; return this; }
+	public ChampionStrike burn( float turns ){ burn = turns; return this; }
 	public ChampionStrike drain( float k ){ drain = k; return this; }
 	//주인의 동료 그림이 from에서 to로 달려 지나감
 	public ChampionStrike herd( int from, int to ){ herd = true; origin = from; center = to; return this; }
@@ -247,7 +249,7 @@ public class ChampionStrike extends FlavourBuff {
 				ch.sprite.flash();
 			}
 			if (ch.isAlive()){
-				if (style == Style.FIRE || style == Style.BOMB) Buff.affect( ch, Burning.class ).reignite( ch, 4f );
+				if (style == Style.FIRE || style == Style.BOMB) Buff.affect( ch, Burning.class ).reignite( ch, burn );
 				if (style == Style.ICE) Buff.prolong( ch, Chill.class, 4f );
 				if (style == Style.STORM) Buff.prolong( ch, Vulnerable.class, 4f );
 				if (style == Style.LIGHT && !ours( host )) Buff.prolong( ch, Blindness.class, 2f );
@@ -493,6 +495,7 @@ public class ChampionStrike extends FlavourBuff {
 		b.put( "halt", halt );
 		b.put( "bleed", bleed );
 		b.put( "drain", drain );
+		b.put( "burn", burn );
 		b.put( "herd", herd );
 		if (hex != null) b.put( "hex", hex );
 		b.put( "hex_turns", hexTurns );
@@ -519,6 +522,7 @@ public class ChampionStrike extends FlavourBuff {
 		halt = b.getBoolean( "halt" );
 		bleed = b.getInt( "bleed" );
 		drain = b.getFloat( "drain" );
+		if (b.contains( "burn" )) burn = b.getFloat( "burn" );
 		herd = b.getBoolean( "herd" );
 		if (b.contains( "hex" )) hex = b.getClass( "hex" );
 		hexTurns = b.getFloat( "hex_turns" );

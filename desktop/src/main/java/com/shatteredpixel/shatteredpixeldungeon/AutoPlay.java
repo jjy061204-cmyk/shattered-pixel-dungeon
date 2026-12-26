@@ -96,6 +96,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		list.add( new Sc( "p03_joseon", 3, null, false, "joseon" ) );
 		list.add( new Sc( "p25_city", 25, null, false, "city" ) );
 		for (int i = 0; i < 8; i++){ list.add( new Sc( "p25_champ" + i, 25, null, false, "champ" ) ); list.add( new Sc( "p25_champ" + i + "S", 25, null, true, "champ" ) ); }
+		for (int i = 0; i < 2; i++){ list.add( new Sc( "p25_volt" + i, 25, null, false, "volt" ) ); list.add( new Sc( "p25_volt" + i + "S", 25, null, true, "volt" ) ); }
 		for (int i = 0; i < 16; i++) for (String k : new String[]{ "A", "B", "AS", "BS" }) list.add( new Sc( "p25_aims" + (i < 10 ? "0" : "") + i + k, 25, null, k.endsWith( "S" ), "aims" ) );
 		for (int i = 0; i < 16; i++){ list.add( new Sc( "p25_dark" + (i < 10 ? "0" : "") + i, 25, null, false, "dark" ) ); list.add( new Sc( "p25_dark" + (i < 10 ? "0" : "") + i + "S", 25, null, true, "dark" ) ); }
 		for (int i = 0; i < 4; i++) list.add( new Sc( "p25_trick" + i, 25, null, false, "trick" ) );
@@ -1695,6 +1696,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		if (s.kind.equals( "dark" ) && darkStep( h, s )) return;
 		if (s.kind.equals( "friend" ) && friendStep( h, s )) return;
 		if (s.kind.equals( "aims" ) && aimsStep( h, s )) return;
+		if (s.kind.equals( "volt" ) && voltStep( h, s )) return;
 		if (s.kind.equals( "surf" )){ surfI = 0; surfaceAt = 0; h.belongings.backpack.items.clear(); com.shatteredpixel.shatteredpixeldungeon.levels.CitadelLevel.setFriend( PALS[0] ); Gdx.graphics.setWindowedMode( 675, 1500 ); waitUntil = System.currentTimeMillis() + 4000; Game.switchScene( com.shatteredpixel.shatteredpixeldungeon.scenes.SurfaceScene.class ); return; }
 		if (s.kind.equals( "trick" ) && trickStep( h, s )) return;
 		if (s.kind.equals( "water" )){ waterStep( h ); return; }
@@ -1755,6 +1757,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		if (turns > (s.kind.matches( "gift|early" ) ? 160 : s.kind.equals( "trick" ) ? 6000 : s.kind.matches( "champ|friend" ) ? 1200 : 600)){ log( s.kind.matches( "gift|early" ) ? "done" : "NOT FINISHED " + s.name ); shot( "end", 1 ); next(); return; }
 
 		if (s.kind.equals( "aims" )){ aimsShoot( h, s ); return; }
+		if (s.kind.equals( "volt" )){ voltCast( h, s ); return; }
 		if (s.kind.matches( "city|champ|dark|trick|friend" )){ int to = flee( h ); if (to == -2){ trapped++; log( "TRAPPED 왕도 t" + turns + " 속박=" + (h.buff( Roots.class ) != null) + " 마비=" + h.paralysed + " 체력 " + h.HP + strikesOf( h ) ); shot( "trapped", 3 ); } else if (to == -3){ h.rest( false ); return; } else if (to != -1){ if (Actor.findChar( to ) == null) dodges++; go( h, to ); return; } }
 		HashSet<Integer> bad = danger();
 		if (bad.contains( h.pos ) && h.buff( Roots.class ) == null){
@@ -2287,6 +2290,30 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel.DarkShadow b = dark(); if (b == null || !Dungeon.level.heroFOV[b.pos]){ h.rest( false ); return; }
 		com.shatteredpixel.shatteredpixeldungeon.items.weapon.SpiritBow bow = com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ThrowerBelt.bow(); if (h.belongings.getItem( com.shatteredpixel.shatteredpixeldungeon.items.weapon.SpiritBow.class ) == null){ bow.identify(); h.belongings.backpack.items.add( 0, bow ); }
 		amShots++; bow.setCurrent( h ); bow.knockArrow().cast( h, b.pos );
+	}
+	//30레벨 뇌전학파 마도사(마도서 +10, 갑옷 특성 3/3/0/4)가 그림자를 몇 턴에 잡는지 (12-27): 0 뇌운만 계속, 1 마법을 골고루. 갑옷 능력은 충전되는 대로 사용
+	int vtMana = 0, vtUse = 0, vtAt = 0; TreeMap<String, Integer> vtDid = new TreeMap<>(); com.shatteredpixel.shatteredpixeldungeon.items.armor.ClassArmor vtArmor;
+	boolean voltStep( Hero h, Sc s ) throws Exception {
+		slow = 0.7f; long now = System.currentTimeMillis(); lastReal = now; Level l = Dungeon.level; com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel.DarkShadow b = dark();
+		if (turns == 1){ live = 0; vtMana = vtUse = 0; vtDid.clear(); Gdx.graphics.setWindowedMode( 675, 1500 ); h.talents.clear(); as( h, HeroClass.MAGE, HeroSubClass.STORM_SCHOOL, true ); h.lvl = 30; h.armorAbility = new com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.magus.ManaRelease(); Talent.initArmorTalents( h ); all( h, 9 );
+			for (LinkedHashMap<Talent, Integer> t : h.talents) for (Talent k : t.keySet()) if (k == Talent.OUTPOURING || k == Talent.THIN_WALLS) t.put( k, 3 ); else if (k == Talent.ENDLESS_TIDE) t.put( k, 0 ); else if (k == Talent.HEROIC_ENERGY) t.put( k, 4 );
+			com.shatteredpixel.shatteredpixeldungeon.items.ArcaneTome t = new com.shatteredpixel.shatteredpixeldungeon.items.ArcaneTome(); t.level( 10 ); t.identify(); h.belongings.weapon = t; vtArmor = com.shatteredpixel.shatteredpixeldungeon.items.armor.ClassArmor.upgrade( h, new PlateArmor() ); h.belongings.armor = vtArmor; vtArmor.charge = 100; vtArmor.activate( h );
+			((com.shatteredpixel.shatteredpixeldungeon.sprites.HeroSprite) h.sprite).disguise( h.heroClass ); Mana m = Buff.affect( h, Mana.class ); bosses( m, 4 ); m.fill(); toSquare(); return true; }
+		if (turns == 2){ Mana m = Mana.of( h ); m.fill(); vtArmor.charge = 100; log( "VOLT " + h.subClass + " 마나 " + m.current() + "/" + m.max() + " 뇌운 " + com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageSpell.THUNDERCLOUD.min( 10 ) + "-" + com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageSpell.THUNDERCLOUD.max( 10 ) + " 소모 " + com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageSpell.THUNDERCLOUD.cost( h ) + " 능력 충전 " + h.armorAbility.chargeUse( h ) + " 그림자 체력 " + b.HT + " " + h.armorAbility.desc().replace( "\n", " " ) ); put( h, 15, 16 ); l.occupyCell( h ); b.awaken(); waitUntil = now + 900; return true; }
+		if (b == null || turns > 300){ log( "VOLT " + s.name + (b == null ? " 이김 " : " 못 끝냄 체력 " + b.HP + " ") + (turns - 2) + "턴 능력 " + vtUse + "번 쓴 마나 " + vtMana + " 받은 피해 " + taken + " 마법 " + vtDid ); next(); return true; }
+		if (turns % 5 == 0) log( "  volt t" + turns + " 그림자 " + b.HP + "/" + b.HT + " 마나 " + Mana.of( h ).current() + " 해방=" + (h.buff( com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.magus.ManaRelease.Released.class ) != null) + " 뇌운 " + clouds( h ) );
+		return false;
+	}
+	int clouds( Hero h ){ int n = 0; for (Buff q : h.buffs( com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageArts.Zone.class )) n++; return n; }
+	void voltCast( Hero h, Sc s ) throws Exception {
+		com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel.DarkShadow b = dark(); Mana m = Mana.of( h ); if (b == null || !Dungeon.level.heroFOV[b.pos]){ h.rest( false ); return; }
+		if (turns == 9 || turns == 15) shot( "volt", 1 );
+		if (h.buff( com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.magus.ManaRelease.Released.class ) == null && vtArmor.charge >= h.armorAbility.chargeUse( h )){ vtUse++; h.armorAbility.use( vtArmor, h ); return; }
+		ArrayList<com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageSpell> want = new ArrayList<>(); if (s.name.charAt( 8 ) == '0' || clouds( h ) == 0) want.add( com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageSpell.THUNDERCLOUD );
+		if (s.name.charAt( 8 ) == '1'){ if (h.buff( com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageArts.Overcharge.class ) == null) want.add( com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageSpell.OVERCHARGE ); if (b.buff( com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageArts.ThunderMark.class ) == null) want.add( com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageSpell.THUNDER_MARK ); want.add( com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageSpell.STORM_ORB ); }
+		want.add( com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageSpell.THUNDER_SPEAR ); want.add( com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageSpell.CHAIN ); want.add( com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageSpell.MISSILE );
+		for (com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageSpell p : want) if (p.cost( h ) <= m.current()){ vtMana += p.cost( h ); vtDid.merge( p.name(), 1, Integer::sum ); Method mb = com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageCast.class.getDeclaredMethod( "begin", Hero.class, com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageSpell.class, int.class ); mb.setAccessible( true ); mb.invoke( null, h, p, p.aim == com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageSpell.Aim.SELF ? h.pos : b.pos ); return; }
+		h.rest( false );
 	}
 	//살려 보낸 보스가 그림자와의 싸움을 거듦 (12-27): 보스 여덟마다 나타남·버프·싸움·퇴각·승리 뒤·결말 글. surf는 결말 화면 (0~7 보스마다, 8 유령과 함께, 9 다시 혼자, 10 아무도 없음, 11~12 가로)
 	static final Class[] PALS = { com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel.RoyalCommander.class, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel.TowerArchmage.class, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel.GuildMaster.class, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel.ElfArcher.class, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel.ChosenHero.class, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel.Saint.class, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel.Dragoon.class, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel.Astrologer.class };

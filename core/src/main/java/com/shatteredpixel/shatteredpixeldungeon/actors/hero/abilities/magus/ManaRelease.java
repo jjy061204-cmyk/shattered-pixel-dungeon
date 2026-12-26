@@ -42,14 +42,17 @@ public class ManaRelease extends ArmorAbility {
 		return hero != null && hero.buff( Released.class ) != null;
 	}
 
-	//얇아진 벽: 소모 감소 50% → +5%p씩
+	//12-27 사용자 요청으로 낮춤 (소모 -50% → -25%, 피해 +20% → +10%)
+	public static final float SAVE = 0.25f, POWER = 0.10f;
+
+	//얇아진 벽: 소모 감소 25% → +4%p씩
 	public static float costMult( Hero hero ){
-		return active( hero ) ? 0.5f - 0.05f * hero.pointsInTalent( Talent.THIN_WALLS ) : 1f;
+		return active( hero ) ? 1f - SAVE - 0.04f * hero.pointsInTalent( Talent.THIN_WALLS ) : 1f;
 	}
 
-	//쏟아지는 힘: 피해 +20% → +5%p씩
+	//쏟아지는 힘: 피해 +10% → +3%p씩
 	public static float damageBonus( Hero hero ){
-		return active( hero ) ? 0.2f + 0.05f * hero.pointsInTalent( Talent.OUTPOURING ) : 0f;
+		return active( hero ) ? POWER + 0.03f * hero.pointsInTalent( Talent.OUTPOURING ) : 0f;
 	}
 
 	//이어지는 물결: 마법으로 적을 처치하면 지속 +1/2/3/4턴
@@ -81,7 +84,7 @@ public class ManaRelease extends ArmorAbility {
 
 	@Override
 	public String desc(){
-		return Messages.get( this, "desc", (int) (100 * RESTORE), (int) DURATION ) + "\n\n" + Messages.get( ArmorAbility.class, "cost", (int) baseChargeUse );
+		return Messages.get( this, "desc", (int) (100 * RESTORE), (int) DURATION, Math.round( 100 * SAVE ), Math.round( 100 * POWER ) ) + "\n\n" + Messages.get( ArmorAbility.class, "cost", (int) baseChargeUse );
 	}
 
 	@Override
