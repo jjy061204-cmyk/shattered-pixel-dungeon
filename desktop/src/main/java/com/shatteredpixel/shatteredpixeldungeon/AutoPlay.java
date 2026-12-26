@@ -1736,6 +1736,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 			waitUntil = System.currentTimeMillis() + 1500; h.handle( l.exit() ); h.next(); return; }
 		if (turns > (s.kind.matches( "gift|early" ) ? 160 : 600)){ log( s.kind.matches( "gift|early" ) ? "done" : "NOT FINISHED " + s.name ); shot( "end", 1 ); next(); return; }
 
+		if (s.kind.matches( "city|champ" )){ int to = flee( h ); if (to == -2){ trapped++; log( "TRAPPED 왕도 t" + turns ); shot( "trapped", 3 ); } else if (to != -1){ dodges++; go( h, to ); return; } }
 		HashSet<Integer> bad = danger();
 		if (bad.contains( h.pos ) && h.buff( Roots.class ) == null){
 			int to = -1;
@@ -2123,6 +2124,17 @@ public class AutoPlay extends ShatteredPixelDungeon {
 	int waS = 0, waI = 0, waT = 0; Mob waM; String waP = "";
 	int wetCells(){ int n = 0; for (int x = -5; x <= 5; x++) for (int y = -4; y <= 4; y++) if (Dungeon.level.water[at( x, y )]) n++; return n; }
 	void dry(){ for (int x = -5; x <= 5; x++) for (int y = -4; y <= 4; y++) Level.set( at( x, y ), Terrain.EMPTY ); Dungeon.level.buildFlagMaps(); GameScene.updateMap(); }
+	//왕도의 예고(ChampionStrike): 몇 걸음 안에 안전한 칸으로 가는 길의 첫 걸음. -1 가만히 있어도 됨, -2 길이 없음
+	int flee( Hero h ) throws Exception {
+		Level l = Dungeon.level; ArrayList<int[]> cs = new ArrayList<>(); ArrayList<Integer> when = new ArrayList<>(); int last = 0;
+		Field f = com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ChampionStrike.class.getDeclaredField( "cells" ); f.setAccessible( true );
+		for (Char ch : Actor.chars()) for (com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ChampionStrike q : ch.buffs( com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ChampionStrike.class )){ int t = (int) Math.floor( q.cooldown() + 0.01f ) + 1; cs.add( (int[]) f.get( q ) ); when.add( t ); last = Math.max( last, t ); }
+		if (cs.isEmpty()) return -1; HashSet<Integer>[] hot = new HashSet[last + 1]; for (int t = 0; t <= last; t++){ hot[t] = new HashSet<>(); for (int i = 0; i < cs.size(); i++) if (when.get( i ) == t) for (int c : cs.get( i )) hot[t].add( c ); }
+		HashMap<Integer, Integer> now = new HashMap<>(); now.put( h.pos, h.pos ); boolean stuck = h.buff( Roots.class ) != null || h.paralysed > 0;
+		for (int t = 1; t <= last; t++){ HashMap<Integer, Integer> nx = new HashMap<>(); for (int c : now.keySet()){ int first = now.get( c ); if (!hot[t].contains( c )) nx.put( c, t == 1 ? c : first ); if (stuck) continue; for (int n : PathFinder.NEIGHBOURS8){ int d = c + n; if (l.passable[d] && !l.avoid[d] && Actor.findChar( d ) == null && !hot[t].contains( d ) && !nx.containsKey( d )) nx.put( d, t == 1 ? d : first ); } } now = nx; }
+		if (now.isEmpty()) return -2; if (now.containsKey( h.pos ) && now.get( h.pos ) == h.pos) return -1; for (int c : now.keySet()) if (now.get( c ) == h.pos) return -1; return now.values().iterator().next();
+	}
+
 	//왕도: 거리(기사단) → 광장. 참을 돌려주면 이 턴은 여기서 끝, 거짓이면 보통 싸움(예고 칸을 피하며 가까운 적을 침)
 	int ciS = 0, ciT = 0, ciN = 0; com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel.RoyalKnight kn; long filmAt = 0;
 	String knights(){ int up = 0, dn = 0; for (Mob q : Dungeon.level.mobs) if (q instanceof com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel.RoyalKnight){ if (((com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel.RoyalKnight) q).downed()) dn++; else up++; } return "선 기사 " + up + " 쓰러진 기사 " + dn + " 죽임 " + com.shatteredpixel.shatteredpixeldungeon.levels.CitadelLevel.slain + " 돌려보냄 " + com.shatteredpixel.shatteredpixeldungeon.levels.CitadelLevel.spared; }
