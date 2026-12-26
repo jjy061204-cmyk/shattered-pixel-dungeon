@@ -1,0 +1,91 @@
+Note: /home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/SPD-classes/src/main/java/com/watabou/noosa/TextInput.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+Note: /home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/desktop/src/main/java/com/shatteredpixel/shatteredpixeldungeon/AutoPlay.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+[Controllers] added manager for application, 1 managers active
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] @@ 던전의 3층으로 돌아왔다.
+[GAME] ** 당신의 발걸음이 던전에 울려 퍼졌다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 초보 탐험가 (6레벨 도달)
+AP START n03_maguswater SewerLevel 도전=0
+AP WATER 익힌 마법 물줄기=true/9 파도=true/12 정화의 물결=true/14 해일=true/30 물방울 감옥=true/14 물의 분신=true/15 소용돌이=true/28 수룡=true/34
+AP WATER 마나 소모: 마른 땅 9/34 → 물 위 7/26 특성 최대 15
+AP WATER 물줄기 마나 8 피해 16 0 0 물 5칸 영웅 0,3 보호막 0 | 2000@0,0 | 2000@1,1 | 2000@-1,1 → 영웅 0,3 보호막 0 | 1984@0,-1 | 2000@1,1 | 2000@-1,1 영웅 차례=true
+[GAME] @@ 배지 해금: 초보 몬스터 사냥꾼 (한 판에 적 10마리 처치)
+AP WATER 파도 마나 11 피해 13 8 13 물 12칸 영웅 0,3 보호막 0 | 2000@0,0 | 2000@1,1 | 2000@-1,1 → 영웅 0,3 보호막 0 | 1987@0,-2 | 1992@1,-1 | 1987@-1,-1 영웅 차례=true
+[GAME] ** 당신은 중독되었다!
+[GAME] ** 당신은 약해진 기분이 든다!
+[GAME] ** 당신은 불구가 되었다!
+AP WATER 정화 전 중독 약화 불구
+AP WATER 정화의 물결 마나 13 피해 0 0 0 물 9칸 영웅 0,3 보호막 0 | 2000@0,0 | 2000@1,1 | 2000@-1,1 → 영웅 0,3 보호막 12 | 2000@0,0 | 2000@1,1 | 2000@-1,1 영웅 방어막 차례=true
+AP WATER 해일 마나 29 피해 23 19 25 물 35칸 영웅 0,3 보호막 12 | 2000@0,0 | 2000@1,1 | 2000@-1,1 → 영웅 0,3 보호막 11 | 1977@0,-4 마비 | 1981@1,-3 | 1975@-1,-3 영웅 방어막 차례=true
+AP WATER 물방울 감옥 마나 13 피해 0 0 0 물 0칸 영웅 0,3 보호막 11 | 2000@0,0 | 2000@1,1 | 2000@-1,1 → 영웅 0,3 보호막 11 | 2000@0,0 물방울 감옥 | 2000@1,1 | 2000@-1,1 영웅 방어막 차례=true
+AP WATER 물방울 감옥 +1턴 마나 12 피해 0 0 0 물 0칸 영웅 0,3 보호막 10 | 2000@0,0 물방울 감옥 | 2000@1,1 | 2000@-1,1 영웅 방어막 차례=true
+AP WATER 물방울 감옥 +2턴 마나 11 피해 0 0 0 물 0칸 영웅 0,3 보호막 10 | 2000@0,0 물방울 감옥 | 2000@1,1 | 2000@-1,1 영웅 방어막 차례=true
+AP WATER 물방울 감옥 +3턴 마나 10 피해 24 14 13 물 9칸 영웅 0,3 보호막 9 | 1976@0,0 | 1986@1,1 | 1987@-1,1 영웅 방어막 차례=true
+AP WATER 물방울 감옥 +4턴 마나 8 피해 24 14 13 물 9칸 영웅 0,3 보호막 9 | 1976@0,0 | 1986@1,1 | 1987@-1,1 영웅 방어막 차례=true
+AP WATER 물의 분신 마나 14 피해 0 0 0 물 5칸 영웅 0,3 보호막 9 | 2000@3,0 | 2000@-3,0 | 2000@0,-3 → 영웅 0,3 보호막 9 | 2000@2,0 | 2000@-2,0 | 2000@0,-2 영웅 방어막 차례=true
+AP WATER 노리는 대상 WaterClone WaterClone WaterClone | 분신 30/30 물로 이루어진 시전자의 모습입니다. 발밑의 물결만 빼면 제법 그럴듯합니다.  남은 턴: 10.
+AP WATER 물의 분신 +1턴 마나 13 피해 0 0 0 물 5칸 영웅 0,3 보호막 8 | 2000@1,0 | 2000@-1,0 | 2000@0,-1 영웅 방어막 차례=true
+AP WATER 노리는 대상 WaterClone WaterClone WaterClone | 분신 30/30 물로 이루어진 시전자의 모습입니다. 발밑의 물결만 빼면 제법 그럴듯합니다.  남은 턴: 9.
+AP WATER 물의 분신 +2턴 마나 12 피해 0 0 0 물 5칸 영웅 0,3 보호막 8 | 2000@1,0 | 2000@-1,0 | 2000@0,0 영웅 방어막 차례=true
+AP WATER 노리는 대상 WaterClone WaterClone WaterClone | 분신 25/30 물로 이루어진 시전자의 모습입니다. 발밑의 물결만 빼면 제법 그럴듯합니다.  남은 턴: 8.
+AP WATER 물의 분신 +3턴 마나 11 피해 0 0 0 물 5칸 영웅 0,3 보호막 8 | 2000@1,0 | 2000@-1,0 | 2000@0,0 영웅 방어막 차례=true
+AP WATER 노리는 대상 WaterClone WaterClone WaterClone | 분신 19/30 물로 이루어진 시전자의 모습입니다. 발밑의 물결만 빼면 제법 그럴듯합니다.  남은 턴: 7.
+AP WATER 물의 분신 +4턴 마나 9 피해 0 0 0 물 5칸 영웅 0,3 보호막 7 | 2000@1,0 | 2000@-1,0 | 2000@0,0 영웅 방어막 차례=true
+AP WATER 노리는 대상 WaterClone WaterClone WaterClone | 분신 11/30 물로 이루어진 시전자의 모습입니다. 발밑의 물결만 빼면 제법 그럴듯합니다.  남은 턴: 6.
+AP WATER 물의 분신 +5턴 마나 8 피해 0 0 0 물 5칸 영웅 0,3 보호막 7 | 2000@1,0 | 2000@-1,0 | 2000@0,0 영웅 방어막 차례=true
+AP WATER 노리는 대상 WaterClone WaterClone WaterClone | 분신 3/30 물로 이루어진 시전자의 모습입니다. 발밑의 물결만 빼면 제법 그럴듯합니다.  남은 턴: 5.
+AP WATER 물의 분신 +6턴 마나 7 피해 8 9 12 물 9칸 영웅 0,3 보호막 7 | 1992@2,0 | 1991@-2,0 | 1988@0,-1 영웅 방어막 차례=true
+AP WATER 노리는 대상 Hero Hero WaterClone
+AP WATER 물의 분신 +7턴 마나 6 피해 8 9 12 물 9칸 영웅 0,3 보호막 6 | 1992@2,1 | 1991@-2,1 | 1988@0,0 영웅 방어막 차례=true
+AP WATER 노리는 대상 Hero Hero Hero
+AP WATER 물의 분신 +8턴 마나 4 피해 8 9 12 물 9칸 영웅 0,3 보호막 6 | 1992@1,2 | 1991@-1,2 | 1988@0,1 영웅 방어막 차례=true
+AP WATER 노리는 대상 Hero Hero Hero
+AP WATER 물의 분신 +9턴 마나 3 피해 8 9 12 물 9칸 영웅 0,3 보호막 4 | 1992@1,2 | 1991@-1,2 | 1988@0,2 영웅 방어막 차례=true
+AP WATER 노리는 대상 Hero Hero Hero
+AP WATER 물의 분신 +10턴 마나 2 피해 8 9 12 물 9칸 영웅 0,3 보호막 0 | 1992@1,2 | 1991@-1,2 | 1988@0,2 영웅 차례=true
+AP WATER 노리는 대상 Hero Hero Hero
+AP WATER 물의 분신 +11턴 마나 1 피해 8 9 12 물 9칸 영웅 0,3 보호막 0 | 1992@1,2 | 1991@-1,2 | 1988@0,2 영웅 차례=true
+AP WATER 노리는 대상 Hero Hero Hero
+AP WATER 소용돌이 마나 27 피해 6 11 11 물 25칸 영웅 0,3 보호막 0 | 2000@2,-1 | 2000@-2,0 | 2000@0,-2 → 영웅 0,3 보호막 0 | 1994@1,0 | 1989@-1,0 | 1989@0,-1 영웅 소용돌이 차례=true
+AP WATER 소용돌이 +1턴 마나 26 피해 15 17 17 물 25칸 영웅 0,3 보호막 0 | 1985@0,0 | 1983@-1,0 | 1983@0,-1 영웅 소용돌이 차례=true
+AP WATER 소용돌이 +2턴 마나 25 피해 25 26 27 물 25칸 영웅 0,3 보호막 0 | 1975@0,0 | 1974@-1,0 | 1973@0,-1 영웅 소용돌이 차례=true
+AP WATER 소용돌이 +3턴 마나 24 피해 34 36 35 물 25칸 영웅 0,3 보호막 0 | 1966@0,0 | 1964@-1,0 | 1965@0,-1 영웅 소용돌이 차례=true
+AP WATER 소용돌이 +4턴 마나 22 피해 43 43 46 물 25칸 영웅 0,3 보호막 0 | 1957@0,0 | 1957@-1,0 | 1954@0,-1 영웅 차례=true
+AP WATER 소용돌이 +5턴 마나 21 피해 43 43 46 물 25칸 영웅 0,3 보호막 0 | 1957@0,0 | 1957@-1,0 | 1954@0,-1 영웅 차례=true
+AP WATER 수룡 마나 33 피해 31 21 21 물 15칸 영웅 0,3 보호막 0 | 2000@-2,1 | 2000@1,-1 | 2000@3,1 → 영웅 0,3 보호막 12 | 1969@-2,1 | 1979@1,-1 | 1979@3,1 영웅 방어막 차례=true
+AP WATER 가둔 뒤 영웅 0,3 보호막 11 | 2000@0,0 물방울 감옥 | 2000@1,0 | 2000@3,0 마비=1
+AP WATER 매직 미사일로 터뜨린 뒤 영웅 0,3 보호막 11 | 1972@0,0 | 1989@1,0 | 2000@3,0 마비=0
+AP WATER 갇힌 채 쓰러짐 영웅 0,3 보호막 10 | 죽음 | 1974@1,0 | 2000@3,0
+AP WATER 저장 전 영웅 방어막 소용돌이 적 물방울 감옥 마비 1
+[GAME] @@ 던전의 3층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 당신의 발걸음이 던전에 울려 퍼졌다.
+AP WATER 저장 뒤 영웅 방어막 소용돌이 몹 WaterClone(마비 0) Rat(마비 0) Rat 물방울 감옥(마비 1) Rat(마비 0)
+AP COIN 창 spells 120x162 화면 135x300 넘침={}
+AP COIN 창 desc0 120x70 화면 135x300 넘침={}
+AP COIN 창 desc1 120x76 화면 135x300 넘침={}
+AP COIN 창 desc2 120x70 화면 135x300 넘침={}
+AP COIN 창 desc3 120x76 화면 135x300 넘침={}
+AP COIN 창 sub 120x166 화면 135x300 넘침={}
+AP COIN 창 schools 123x143 화면 135x300 넘침={}
+AP COIN 창 보조 직업 120x240 화면 135x300 넘침={}
+AP COIN 창 en_spells 120x162 화면 135x300 넘침={}
+AP COIN 창 en_schools 123x143 화면 135x300 넘침={}
+AP COIN 창 land_schools 124x143 화면 400x180 넘침={}
+AP DONE
