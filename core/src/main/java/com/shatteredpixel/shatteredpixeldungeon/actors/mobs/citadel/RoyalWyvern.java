@@ -73,7 +73,7 @@ public class RoyalWyvern extends Mob implements Champion.Follower {
 				breath = !breath;
 				if (breath){
 					ArrayList<Integer> cells = new ArrayList<>();
-					ConeAOE cone = new ConeAOE( new Ballistica( pos, enemy.pos, Ballistica.WONT_STOP ), 6, 45, Ballistica.STOP_SOLID | Ballistica.IGNORE_SOFT_SOLID );
+					ConeAOE cone = new ConeAOE( new Ballistica( pos, enemy.pos, Ballistica.WONT_STOP ), 6, 45, Ballistica.STOP_TARGET | Ballistica.STOP_SOLID | Ballistica.IGNORE_SOFT_SOLID );
 					for (int c : cone.cells) if (c != pos && Champion.floor( c )) cells.add( c );
 					ChampionStrike.aim( RoyalWyvern.this, ChampionStrike.Style.FIRE, cells, 20, 30, 0 ).art( ChampionStrike.Art.BREATH, pos, enemy.pos );
 				} else {

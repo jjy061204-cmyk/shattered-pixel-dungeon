@@ -189,6 +189,7 @@ public class FogOfWar extends Image {
 		fog.setBlending(Pixmap.Blending.None);
 
 		int cell;
+		boolean outdoors = Dungeon.level instanceof com.shatteredpixel.shatteredpixeldungeon.levels.CitadelLevel;
 		
 		for (Rect update : updating) {
 			for (int i = update.top; i < update.bottom; i++) {
@@ -214,6 +215,10 @@ public class FogOfWar extends Image {
 						if (cell + mapWidth >= mapLength) {
 							fillCell(fog, j, i, FOG_COLORS[INVISIBLE][brightness]);
 							
+						//모드: 왕도는 바깥이라 지붕(벽 안쪽)도 본 만큼 그대로 보임
+						} else if (outdoors && wall(cell + mapWidth)) {
+							fillCell(fog, j, i, FOG_COLORS[getCellFog(cell)][brightness]);
+
 						//internal wall tiles, need to check both the left and right side,
 						// to account for only one half of them being seen
 						} else if (wall(cell + mapWidth)) {

@@ -52,7 +52,7 @@ public class ChampionStrike extends FlavourBuff {
 
 	//바닥에 터지는 모습과 덧붙는 효과
 	public enum Style {
-		STEEL( 0xC8D8F0 ), ROYAL( 0xFFD040 ), SHADOW( 0xA070E0 ), ARROW( 0x90F070 ), VINE( 0x40C060 ), BOMB( 0xFF8030 ),
+		STEEL( 0xFF4028 ), ROYAL( 0xFFD040 ), SHADOW( 0xA070E0 ), ARROW( 0x90F070 ), VINE( 0x40C060 ), BOMB( 0xFF8030 ),
 		FIRE( 0xFF7A20 ), ICE( 0x7CD0FF ), STORM( 0xFFF060 ), ARCANE( 0x50D0F0 ), LIGHT( 0xFFF0A0 ), DEATH( 0xB050FF ), STAR( 0xA0B0FF );
 
 		public final int color;
@@ -101,7 +101,7 @@ public class ChampionStrike extends FlavourBuff {
 		for (int c : cells){
 			s.cells[i++] = c;
 			TargetedCell tc = GameScene.targetedCell( c, style.color, delay );
-			if (tc != null) tc.pure();
+			if (tc != null && (style.color & 0xFF) >= 0xC0) tc.tint();   //푸른 기운이 있는 빛깔 (나머지는 원작처럼 곱하기만)
 		}
 		Dungeon.hero.interrupt();
 		return s;
@@ -132,15 +132,12 @@ public class ChampionStrike extends FlavourBuff {
 	//영웅이 선 칸이 겨눠졌다면, 한 걸음에 닿는 칸 중 하나는 반드시 비움
 	private static void leaveEscape( HashSet<Integer> cells, float delay ){
 		int h = Dungeon.hero.pos;
-		if (!cells.contains( h )) return;
-		if (Dungeon.hero.rooted || Dungeon.hero.paralysed > 0){
-			cells.remove( h );
-			return;
-		}
+		if (Dungeon.hero.rooted || Dungeon.hero.paralysed > 0) cells.remove( h );
 		HashSet<Integer> others = new HashSet<>();
 		for (Char ch : Actor.chars()) for (ChampionStrike s : ch.buffs( ChampionStrike.class )){
 			if (Math.abs( s.cooldown() - delay ) < 1f) for (int c : s.cells) others.add( c );
 		}
+		if (!cells.contains( h ) && !others.contains( h )) return;
 		ArrayList<Integer> open = new ArrayList<>();
 		for (int n : PathFinder.NEIGHBOURS8){
 			int c = h + n;
@@ -148,8 +145,8 @@ public class ChampionStrike extends FlavourBuff {
 			if (!cells.contains( c )) return;
 			open.add( c );
 		}
-		if (open.isEmpty()) cells.remove( h );
-		else cells.remove( Random.element( open ) );
+		if (!open.isEmpty()) cells.remove( Random.element( open ) );
+		else cells.remove( h );
 	}
 
 	private boolean foe( Char ch ){
