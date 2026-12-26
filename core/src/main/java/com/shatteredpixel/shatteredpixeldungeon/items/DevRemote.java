@@ -114,7 +114,8 @@ public class DevRemote extends Item {
 	private void chooseRegion( final boolean travel ){
 		String[] regions = new String[]{ txt( "region_0" ), txt( "region_1" ), txt( "region_2" ), txt( "region_3" ), txt( "region_4" ), txt( "region_5" ), txt( "sanctuary" ), txt( "citadel" ) };
 		GameScene.show( new WndOptions( new ItemSprite( this ), txt( "travel_title" ),
-				txt( "travel_msg", com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.floor() ), regions ){
+				//가로 화면에서는 단추 여덟이 다 들어가도록 설명을 뺌
+				com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene.landscape() ? "" : txt( "travel_msg", com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.floor() ), regions ){
 			@Override
 			protected void onSelect( int index ) {
 				if (index == 6) chooseSanctuary();
