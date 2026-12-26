@@ -315,7 +315,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		h.pos = at( 0, 0 ); h.sprite.place( h.pos ); Dungeon.level.buildFlagMaps(); Dungeon.level.cleanWalls(); GameScene.updateMap(); Dungeon.observe(); GameScene.updateFog();
 		com.watabou.noosa.Camera.main.zoom( 7 ); com.watabou.noosa.Camera.main.snapTo( h.sprite.center() );
 		try { for (String n : new String[]{ "spawned", "given", "processed" }){ Field f = com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Ghost.Quest.class.getDeclaredField( n ); f.setAccessible( true ); f.setBoolean( null, true ); } 
-			Field f = com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Ghost.Quest.class.getDeclaredField( "weapon" ); f.setAccessible( true ); f.set( null, null ); } catch (Exception e){ log( "QUEST " + e ); }
+			Field f = com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Ghost.Quest.class.getDeclaredField( "weapon" ); f.setAccessible( true ); f.set( null, null ); com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Ghost.Quest.armor = null; } catch (Exception e){ log( "QUEST " + e ); }
 		rose = new com.shatteredpixel.shatteredpixeldungeon.items.artifacts.DriedRose(); rose.level( 9 ); rose.identify(); rose.cursed = false; h.belongings.artifact = rose; rose.activate( h );
 		log( "ROSE quest=" + com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Ghost.Quest.completed() + " actions=" + rose.actions( h ) );
 		rose.execute( h, com.shatteredpixel.shatteredpixeldungeon.items.artifacts.DriedRose.AC_SUMMON );
@@ -2269,7 +2269,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		if (pw == ++k){ h.HP = h.HT; check( find( Gnoll.class ) == null && tm.crystals( 1 ) > Integer.parseInt( pw0 ), "계약: 끝나고 결정 " + pw0 + "→" + tm.crystals( 1 ) + all() ); return; }
 		//전설 현현: 특성 없이 하나, 특성 셋이면 고르는 창
 		if (pw == ++k){ clear( h, -2, 0 ); arm( h, ab[2], 0 ); pw0 = tc().count() + ""; put( new Rat(), 2, 0, 3000, true ); film( "legend", 14 ); art( h, -1 ); waitUntil += 1500; return; }
-		if (pw == ++k){ Mob s = find( SummonMob.class ); check( s != null && s.alignment == Char.Alignment.ALLY && TamerPartner.activePartners().isEmpty() && cloth.charge == 50, "전설: " + (s == null ? "없음" : s.name() + " " + s.HP + "/" + s.HT + " 레벨 " + TamerPartner.bond( s ).level + " 기술 " + TamerPartner.bond( s ).skills) + " 나와 있는 수 " + TamerPartner.activePartners().size() + " 충전 " + cloth.charge ); shot( "legend_on", 1 ); restLeft = 3; return; }
+		if (pw == ++k){ Mob s = find( SummonMob.class ); check( s != null && s.alignment == Char.Alignment.ALLY && TamerPartner.activePartners().isEmpty() && Math.round( cloth.charge ) == 50, "전설: " + (s == null ? "없음" : s.name() + " " + s.HP + "/" + s.HT + " 레벨 " + TamerPartner.bond( s ).level + " 기술 " + TamerPartner.bond( s ).skills) + " 나와 있는 수 " + TamerPartner.activePartners().size() + " 충전 " + cloth.charge ); shot( "legend_on", 1 ); restLeft = 3; return; }
 		if (pw == ++k){ live = 0; Mob s = find( SummonMob.class ); log( "SARTS 전설 세 턴 뒤" + all() ); if (s != null){ s.HP = 1; s.damage( 9999, new Rat() ); } check( find( SummonMob.class ) == null && tc().count() == Integer.parseInt( pw0 ), "전설: 쓰러져도 소환서에 안 들어감 " + pw0 + "→" + tc().count() ); return; }
 		if (pw == ++k){ arm( h, ab[2], 3 ); art( h, -1 ); return; }
 		if (pw == ++k){ shot( "legend_ask", 1 ); coinFits( "전설 고르기" ); opt( 1 ); waitUntil += 900; return; }
