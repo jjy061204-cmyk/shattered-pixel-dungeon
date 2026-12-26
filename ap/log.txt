@@ -1,0 +1,544 @@
+Note: /home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/SPD-classes/src/main/java/com/watabou/noosa/TextInput.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+Note: /home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/desktop/src/main/java/com/shatteredpixel/shatteredpixeldungeon/AutoPlay.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+[Controllers] added manager for application, 1 managers active
+[GAME] @@ 당신은 던전의 25층으로 올라왔다.
+[GAME] @@ 던전의 1층으로 돌아왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 초보 탐험가 (6레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 능숙한 탐험가 (12레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 베테랑 탐험가 (18레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 마스터 탐험가 (24레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+AP START p25_champ0 화면층=1 level=SewerLevel feel=NONE view=8/8 lvl=28 HT=155 +8
+[GAME] @@ 던전의 1층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 성문을 지나자 텅 빈 광장이 나타났다. 한가운데에서 누군가가 당신을 기다리고 있다.
+AP CHAMP RoyalCommander 황실 기사단장 체력 900
+[GAME] -- 황실 기사단장: "어둠을 두르고도 사람의 얼굴을 하고 있군. 왕의 이름으로, 이 자리에서 너를 막겠다." 
+[GAME] ** 뒤따라온 병사들이 궤짝을 쌓아 돌아갈 길을 막았다!
+AP   t21 boss=RoyalCommander 855+0/900 enemies=0 taken=0 max=0
+AP   t41 boss=RoyalCommander 676+0/900 enemies=0 taken=5 max=5
+AP   t61 boss=RoyalCommander 590+0/900 enemies=0 taken=30 max=14
+AP   t81 boss=RoyalCommander 483+0/900 enemies=0 taken=30 max=14
+[GAME] -- 황실 기사단장: "기사단, 앞으로! 이 광장을 넘겨주지 마라!" 
+AP   t101 boss=RoyalCommander 396+0/900 enemies=2 taken=83 max=22
+[GAME] 왕국 기사은(는) 무릎을 꿇었다. 더 이상 싸울 수 없다.
+AP   t121 boss=RoyalCommander 396+0/900 enemies=1 taken=112 max=24
+[GAME] 왕국 기사은(는) 귀환의 주문서를 읽고 성으로 돌아갔다.
+AP   t141 boss=RoyalCommander 297+0/900 enemies=1 taken=113 max=24
+AP   t161 boss=RoyalCommander 161+0/900 enemies=1 taken=124 max=24
+AP   t181 boss=RoyalCommander 9+0/900 enemies=1 taken=131 max=24
+[GAME] -- 황실 기사단장: "폐하... 문을... 닫으셔야 합니다..." 
+[GAME] ++ 광장 너머의 쇠창살이 올라가고 성문이 열렸다!
+[GAME] 당신은 황실 기사단장을(를) 쓰러뜨렸다.
+AP CHAMP 이김 186턴 받은 피해 131 가장 큰 24 갇힘 0 피함 78 기술 {0=1, 1=52, 2=34} 문 열림=true 잠김=false 남은 몹 1
+AP CHAMP 결말 창 
+AP COIN 창 end 144x126 화면 667x300 넘침={}
+AP END p25_champ0 turns=189 taken=131 maxHit=24 dodges=78 trapped=0 events={}
+[GAME] @@ 던전의 1층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+AP START p25_champ1 화면층=1 level=SewerLevel feel=NONE view=8/8 lvl=28 HT=155 +8
+[GAME] @@ 던전의 1층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 성문을 지나자 텅 빈 광장이 나타났다. 한가운데에서 누군가가 당신을 기다리고 있다.
+AP CHAMP TowerArchmage 마탑 대마법사 체력 700
+[GAME] -- 마탑 대마법사: "놀랍군. 그만한 어둠을 담고도 그릇이 깨지지 않다니. 연구는 자네가 쓰러진 뒤에 하도록 하지." 
+[GAME] ** 뒤따라온 병사들이 궤짝을 쌓아 돌아갈 길을 막았다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신에게 불이 붙었다!
+AP   t21 boss=TowerArchmage 700+0/700 enemies=0 taken=97 max=39
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신에게 불이 붙었다!
+AP   t41 boss=TowerArchmage 700+0/700 enemies=0 taken=224 max=39
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신에게 불이 붙었다!
+AP   t61 boss=TowerArchmage 700+0/700 enemies=0 taken=318 max=39
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신에게 불이 붙었다!
+AP   t81 boss=TowerArchmage 700+0/700 enemies=0 taken=501 max=39
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신에게 불이 붙었다!
+AP   t101 boss=TowerArchmage 700+0/700 enemies=0 taken=650 max=39
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신에게 불이 붙었다!
+AP   t121 boss=TowerArchmage 700+0/700 enemies=0 taken=821 max=39
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신에게 불이 붙었다!
+AP   t141 boss=TowerArchmage 700+0/700 enemies=0 taken=963 max=39
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신에게 불이 붙었다!
+AP   t161 boss=TowerArchmage 700+0/700 enemies=0 taken=1090 max=39
+[GAME] ** 당신에게 불이 붙었다!
+AP   t181 boss=TowerArchmage 700+0/700 enemies=0 taken=1136 max=39
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신에게 불이 붙었다!
+AP   t201 boss=TowerArchmage 700+0/700 enemies=0 taken=1317 max=40
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신에게 불이 붙었다!
+AP   t221 boss=TowerArchmage 700+0/700 enemies=0 taken=1468 max=40
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신에게 불이 붙었다!
+AP   t241 boss=TowerArchmage 700+0/700 enemies=0 taken=1593 max=40
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신에게 불이 붙었다!
+AP   t261 boss=TowerArchmage 700+0/700 enemies=0 taken=1781 max=40
+[GAME] ** 당신에게 불이 붙었다!
+AP   t281 boss=TowerArchmage 700+0/700 enemies=0 taken=1825 max=40
+[GAME] ** 당신에게 불이 붙었다!
+AP   t301 boss=TowerArchmage 700+0/700 enemies=0 taken=1855 max=40
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신에게 불이 붙었다!
+AP   t321 boss=TowerArchmage 700+0/700 enemies=0 taken=1961 max=40
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신에게 불이 붙었다!
+AP   t341 boss=TowerArchmage 700+0/700 enemies=0 taken=2106 max=40
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신에게 불이 붙었다!
+AP   t361 boss=TowerArchmage 700+0/700 enemies=0 taken=2194 max=40
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신에게 불이 붙었다!
+AP   t381 boss=TowerArchmage 700+0/700 enemies=0 taken=2285 max=40
+[GAME] ** 당신에게 불이 붙었다!
+AP   t401 boss=TowerArchmage 700+0/700 enemies=0 taken=2330 max=40
+[GAME] ** 당신에게 불이 붙었다!
+AP   t421 boss=TowerArchmage 700+0/700 enemies=0 taken=2370 max=40
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신에게 불이 붙었다!
+AP   t441 boss=TowerArchmage 700+0/700 enemies=0 taken=2562 max=40
+[GAME] ** 당신에게 불이 붙었다!
+AP   t461 boss=TowerArchmage 700+0/700 enemies=0 taken=2613 max=40
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신에게 불이 붙었다!
+AP   t481 boss=TowerArchmage 700+0/700 enemies=0 taken=2770 max=40
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신에게 불이 붙었다!
+AP   t501 boss=TowerArchmage 700+0/700 enemies=0 taken=2860 max=40
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신에게 불이 붙었다!
+AP   t521 boss=TowerArchmage 700+0/700 enemies=0 taken=2950 max=40
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신에게 불이 붙었다!
+AP   t541 boss=TowerArchmage 700+0/700 enemies=0 taken=3057 max=40
+[GAME] ** 당신에게 불이 붙었다!
+AP   t561 boss=TowerArchmage 700+0/700 enemies=0 taken=3101 max=40
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신에게 불이 붙었다!
+AP   t581 boss=TowerArchmage 700+0/700 enemies=0 taken=3250 max=40
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신에게 불이 붙었다!
+AP CHAMP 못 끝냄 591 받은 피해 3291 기술 {0=146, 1=116, 2=63, 3=165, 4=16}
+AP CHAMP 못 끝냄 592 받은 피해 3327 기술 {0=146, 1=116, 2=63, 3=166, 4=16}
+AP CHAMP 못 끝냄 593 받은 피해 3333 기술 {0=146, 1=116, 2=63, 3=167, 4=16}
+AP CHAMP 못 끝냄 594 받은 피해 3338 기술 {0=146, 1=116, 2=63, 3=168, 4=16}
+AP CHAMP 못 끝냄 595 받은 피해 3344 기술 {0=146, 1=117, 2=63, 3=168, 4=16}
+AP CHAMP 못 끝냄 596 받은 피해 3344 기술 {0=146, 1=118, 2=63, 3=168, 4=16}
+AP CHAMP 못 끝냄 597 받은 피해 3344 기술 {0=147, 1=118, 2=63, 3=168, 4=16}
+[GAME] ** 당신에게 불이 붙었다!
+AP CHAMP 못 끝냄 598 받은 피해 3344 기술 {0=148, 1=118, 2=63, 3=168, 4=16}
+AP CHAMP 못 끝냄 599 받은 피해 3374 기술 {0=148, 1=118, 2=64, 3=168, 4=16}
+AP CHAMP 못 끝냄 600 받은 피해 3377 기술 {0=148, 1=118, 2=64, 3=168, 4=16}
+AP CHAMP 못 끝냄 601 받은 피해 3383 기술 {0=149, 1=118, 2=64, 3=168, 4=16}
+AP   t601 boss=TowerArchmage 700+0/700 enemies=0 taken=3389 max=40
+AP NOT FINISHED p25_champ1
+AP END p25_champ1 turns=601 taken=3389 maxHit=40 dodges=440 trapped=0 events={}
+[GAME] @@ 던전의 1층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+AP START p25_champ2 화면층=1 level=SewerLevel feel=NONE view=8/8 lvl=28 HT=155 +8
+[GAME] @@ 던전의 1층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 성문을 지나자 텅 빈 광장이 나타났다. 한가운데에서 누군가가 당신을 기다리고 있다.
+AP CHAMP GuildMaster 도적 길드마스터 체력 700
+[GAME] -- 도적 길드마스터: "내 구역에서 이렇게 요란한 손님은 처음이야. 입장료는 네 목숨으로 받지." 
+[GAME] ** 뒤따라온 병사들이 궤짝을 쌓아 돌아갈 길을 막았다!
+AP   t21 boss=GuildMaster 660+0/700 enemies=0 taken=2 max=1
+AP   t41 boss=GuildMaster 575+0/700 enemies=0 taken=3 max=1
+[GAME] ** 당신에게 불이 붙었다!
+AP   t61 boss=GuildMaster 467+0/700 enemies=0 taken=36 max=33
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] -- 도적 길드마스터: "좋아, 이제부터는 진짜로 하지. 그림자는 하나가 아니거든." 
+[GAME] ** 당신에게 불이 붙었다!
+AP   t81 boss=GuildMaster 350+0/700 enemies=0 taken=105 max=33
+AP   t101 boss=GuildMaster 231+0/700 enemies=0 taken=111 max=33
+[GAME] ** 당신에게 불이 붙었다!
+AP   t121 boss=GuildMaster 78+0/700 enemies=0 taken=131 max=33
+[GAME] ** 당신에게 불이 붙었다!
+AP   t141 boss=GuildMaster 13+0/700 enemies=0 taken=150 max=33
+[GAME] -- 도적 길드마스터: "하... 이번 건은... 손해로군..." 
+[GAME] ++ 광장 너머의 쇠창살이 올라가고 성문이 열렸다!
+[GAME] 당신은 도적 길드마스터을(를) 쓰러뜨렸다.
+AP CHAMP 이김 144턴 받은 피해 150 가장 큰 33 갇힘 0 피함 89 기술 {0=48, 1=15, 2=32} 문 열림=true 잠김=false 남은 몹 0
+AP CHAMP 결말 창 
+AP COIN 창 end 144x126 화면 667x300 넘침={}
+AP END p25_champ2 turns=147 taken=150 maxHit=33 dodges=89 trapped=0 events={}
+[GAME] @@ 던전의 1층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+AP START p25_champ3 화면층=1 level=SewerLevel feel=NONE view=8/8 lvl=28 HT=155 +8
+[GAME] @@ 던전의 1층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 성문을 지나자 텅 빈 광장이 나타났다. 한가운데에서 누군가가 당신을 기다리고 있다.
+AP CHAMP ElfArcher 엘프 궁수 체력 650
+[GAME] -- 엘프 궁수: "숲이 떨고 있어. 네가 걸어온 자리마다 풀이 시들었단다." 
+[GAME] ** 뒤따라온 병사들이 궤짝을 쌓아 돌아갈 길을 막았다!
+AP   t21 boss=ElfArcher 650+0/650 enemies=0 taken=0 max=0
+AP   t41 boss=ElfArcher 650+0/650 enemies=0 taken=0 max=0
+AP   t61 boss=ElfArcher 650+0/650 enemies=0 taken=0 max=0
+AP   t81 boss=ElfArcher 650+0/650 enemies=0 taken=0 max=0
+AP   t101 boss=ElfArcher 650+0/650 enemies=0 taken=0 max=0
+AP   t121 boss=ElfArcher 650+0/650 enemies=0 taken=0 max=0
+AP   t141 boss=ElfArcher 650+0/650 enemies=0 taken=0 max=0
+AP   t161 boss=ElfArcher 650+0/650 enemies=0 taken=0 max=0
+AP   t181 boss=ElfArcher 650+0/650 enemies=0 taken=0 max=0
+AP   t201 boss=ElfArcher 650+0/650 enemies=0 taken=0 max=0
+AP   t221 boss=ElfArcher 597+0/650 enemies=0 taken=0 max=0
+AP   t241 boss=ElfArcher 597+0/650 enemies=0 taken=0 max=0
+AP   t261 boss=ElfArcher 597+0/650 enemies=0 taken=0 max=0
+AP   t281 boss=ElfArcher 597+0/650 enemies=0 taken=0 max=0
+AP   t301 boss=ElfArcher 597+0/650 enemies=0 taken=0 max=0
+AP   t321 boss=ElfArcher 597+0/650 enemies=0 taken=0 max=0
+AP   t341 boss=ElfArcher 597+0/650 enemies=0 taken=0 max=0
+AP   t361 boss=ElfArcher 597+0/650 enemies=0 taken=0 max=0
+AP   t381 boss=ElfArcher 597+0/650 enemies=0 taken=0 max=0
+AP   t401 boss=ElfArcher 597+0/650 enemies=0 taken=0 max=0
+AP   t421 boss=ElfArcher 597+0/650 enemies=0 taken=0 max=0
+AP   t441 boss=ElfArcher 597+0/650 enemies=0 taken=0 max=0
+AP   t461 boss=ElfArcher 597+0/650 enemies=0 taken=0 max=0
+AP   t481 boss=ElfArcher 597+0/650 enemies=0 taken=0 max=0
+AP   t501 boss=ElfArcher 597+0/650 enemies=0 taken=0 max=0
+AP   t521 boss=ElfArcher 597+0/650 enemies=0 taken=0 max=0
+AP   t541 boss=ElfArcher 597+0/650 enemies=0 taken=0 max=0
+AP   t561 boss=ElfArcher 597+0/650 enemies=0 taken=0 max=0
+AP   t581 boss=ElfArcher 597+0/650 enemies=0 taken=0 max=0
+AP CHAMP 못 끝냄 591 받은 피해 0 기술 {0=117, 1=100, 2=64}
+AP CHAMP 못 끝냄 592 받은 피해 0 기술 {0=117, 1=100, 2=65}
+AP CHAMP 못 끝냄 593 받은 피해 0 기술 {0=117, 1=100, 2=65}
+AP CHAMP 못 끝냄 594 받은 피해 0 기술 {0=117, 1=100, 2=65}
+AP CHAMP 못 끝냄 595 받은 피해 0 기술 {0=117, 1=101, 2=65}
+AP CHAMP 못 끝냄 596 받은 피해 0 기술 {0=117, 1=101, 2=65}
+AP CHAMP 못 끝냄 597 받은 피해 0 기술 {0=118, 1=101, 2=65}
+AP CHAMP 못 끝냄 598 받은 피해 0 기술 {0=118, 1=101, 2=65}
+AP CHAMP 못 끝냄 599 받은 피해 0 기술 {0=118, 1=102, 2=65}
+AP CHAMP 못 끝냄 600 받은 피해 0 기술 {0=118, 1=102, 2=65}
+AP CHAMP 못 끝냄 601 받은 피해 0 기술 {0=119, 1=102, 2=65}
+AP   t601 boss=ElfArcher 511+0/650 enemies=0 taken=0 max=0
+AP NOT FINISHED p25_champ3
+AP END p25_champ3 turns=601 taken=0 maxHit=0 dodges=283 trapped=0 events={}
+[GAME] @@ 던전의 1층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+AP START p25_champ4 화면층=1 level=SewerLevel feel=NONE view=8/8 lvl=28 HT=155 +8
+[GAME] @@ 던전의 1층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 성문을 지나자 텅 빈 광장이 나타났다. 한가운데에서 누군가가 당신을 기다리고 있다.
+AP CHAMP ChosenHero 용사 체력 650
+[GAME] -- 용사: "네가 던전에서 올라온 어둠이구나! 내 모험은 여기서부터 시작이다!" 
+[GAME] ** 뒤따라온 병사들이 궤짝을 쌓아 돌아갈 길을 막았다!
+AP   t21 boss=ChosenHero 415+0/650 enemies=0 taken=23 max=23
+[GAME] -- 용사: "아직이야. 나를 믿는 사람들이 있어!" 
+AP   t41 boss=ChosenHero 232+0/650 enemies=0 taken=23 max=23
+[GAME] -- 용사: "잠깐, 한 모금만!" 
+[GAME] -- 용사: "앙크가 있어서 다행이야. 다시 간다!" 
+AP   t61 boss=ChosenHero 43+0/650 enemies=0 taken=27 max=23
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] -- 용사: "미안해요, 모두... 여기까지인가 봐요..." 
+[GAME] ++ 광장 너머의 쇠창살이 올라가고 성문이 열렸다!
+[GAME] 당신은 용사을(를) 쓰러뜨렸다.
+AP CHAMP 이김 67턴 받은 피해 27 가장 큰 23 갇힘 0 피함 23 기술 {0=35, 1=2} 문 열림=true 잠김=false 남은 몹 0
+AP CHAMP 결말 창 
+AP COIN 창 end 144x126 화면 667x300 넘침={}
+AP END p25_champ4 turns=70 taken=27 maxHit=23 dodges=23 trapped=0 events={}
+[GAME] @@ 던전의 1층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+AP START p25_champ5 화면층=1 level=SewerLevel feel=NONE view=8/8 lvl=29 HT=160 +8
+[GAME] @@ 던전의 1층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 성문을 지나자 텅 빈 광장이 나타났다. 한가운데에서 누군가가 당신을 기다리고 있다.
+AP CHAMP Saint 성녀 체력 750
+[GAME] -- 성녀: "가엾은 이여. 그 안에 있는 것이 정말로 당신입니까? 빛으로 확인해 보겠습니다." 
+[GAME] ** 뒤따라온 병사들이 궤짝을 쌓아 돌아갈 길을 막았다!
+[GAME] ** 당신의 눈이 멀었다!
+AP   t21 boss=Saint 750+31/750 enemies=0 taken=31 max=31
+[GAME] ** 당신의 눈이 멀었다!
+AP   t41 boss=Saint 708+2/750 enemies=0 taken=60 max=31
+[GAME] ** 당신의 눈이 멀었다!
+AP   t61 boss=Saint 708+19/750 enemies=0 taken=90 max=31
+[GAME] ** 당신의 눈이 멀었다!
+[GAME] ** 당신의 눈이 멀었다!
+AP   t81 boss=Saint 651+0/750 enemies=0 taken=150 max=31
+[GAME] ** 당신의 눈이 멀었다!
+AP   t101 boss=Saint 651+33/750 enemies=0 taken=180 max=31
+[GAME] ** 당신의 눈이 멀었다!
+[GAME] ** 당신의 눈이 멀었다!
+AP   t121 boss=Saint 651+16/750 enemies=0 taken=238 max=31
+[GAME] ** 당신의 눈이 멀었다!
+[GAME] ** 당신의 눈이 멀었다!
+AP   t141 boss=Saint 613+0/750 enemies=0 taken=301 max=32
+[GAME] ** 당신의 눈이 멀었다!
+AP   t161 boss=Saint 613+49/750 enemies=0 taken=331 max=32
+[GAME] ** 당신의 눈이 멀었다!
+AP   t181 boss=Saint 613+45/750 enemies=0 taken=365 max=34
+[GAME] ** 당신의 눈이 멀었다!
+[GAME] ** 당신의 눈이 멀었다!
+AP   t201 boss=Saint 613+45/750 enemies=0 taken=419 max=34
+[GAME] ** 당신의 눈이 멀었다!
+AP   t221 boss=Saint 586+45/750 enemies=0 taken=449 max=34
+[GAME] ** 당신의 눈이 멀었다!
+[GAME] ** 당신의 눈이 멀었다!
+AP   t241 boss=Saint 586+39/750 enemies=0 taken=505 max=34
+[GAME] ** 당신의 눈이 멀었다!
+AP   t261 boss=Saint 586+7/750 enemies=0 taken=537 max=34
+[GAME] ** 당신의 눈이 멀었다!
+AP   t281 boss=Saint 586+49/750 enemies=0 taken=564 max=34
+[GAME] ** 당신의 눈이 멀었다!
+AP   t301 boss=Saint 586+45/750 enemies=0 taken=594 max=34
+[GAME] ** 당신의 눈이 멀었다!
+AP   t321 boss=Saint 586+45/750 enemies=0 taken=622 max=34
+[GAME] ** 당신의 눈이 멀었다!
+[GAME] ** 당신의 눈이 멀었다!
+AP   t341 boss=Saint 586+45/750 enemies=0 taken=682 max=34
+[GAME] ** 당신의 눈이 멀었다!
+[GAME] -- 성녀: "빛의 아이들아, 곁에 있어 다오." 
+AP   t361 boss=Saint 653+42/750 enemies=2 taken=711 max=34
+[GAME] 당신은 빛의 구슬을(를) 쓰러뜨렸다.
+[GAME] 당신은 빛의 구슬을(를) 쓰러뜨렸다.
+[GAME] ** 당신의 눈이 멀었다!
+AP   t381 boss=Saint 693+36/750 enemies=0 taken=741 max=34
+[GAME] ** 당신의 눈이 멀었다!
+AP   t401 boss=Saint 639+0/750 enemies=0 taken=769 max=34
+[GAME] ** 당신의 눈이 멀었다!
+AP   t421 boss=Saint 639+47/750 enemies=0 taken=796 max=34
+[GAME] ** 당신의 눈이 멀었다!
+[GAME] ** 당신의 눈이 멀었다!
+AP   t441 boss=Saint 639+42/750 enemies=0 taken=853 max=34
+[GAME] ** 당신의 눈이 멀었다!
+AP   t461 boss=Saint 639+22/750 enemies=0 taken=886 max=34
+[GAME] ** 당신의 눈이 멀었다!
+AP   t481 boss=Saint 639+32/750 enemies=0 taken=911 max=34
+[GAME] ** 당신의 눈이 멀었다!
+[GAME] ** 당신의 눈이 멀었다!
+AP   t501 boss=Saint 639+30/750 enemies=0 taken=969 max=34
+[GAME] ** 당신의 눈이 멀었다!
+AP   t521 boss=Saint 639+42/750 enemies=0 taken=998 max=34
+[GAME] ** 당신의 눈이 멀었다!
+[GAME] ** 당신의 눈이 멀었다!
+AP   t541 boss=Saint 639+34/750 enemies=0 taken=1053 max=34
+[GAME] ** 당신의 눈이 멀었다!
+AP   t561 boss=Saint 639+45/750 enemies=0 taken=1083 max=34
+[GAME] ** 당신의 눈이 멀었다!
+AP   t581 boss=Saint 405+3/750 enemies=0 taken=1113 max=34
+[GAME] -- 성녀: "빛이여, 이 광장을 심판하소서!" 
+AP CHAMP 못 끝냄 591 받은 피해 1113 기술 {0=171, 1=378}
+AP CHAMP 못 끝냄 592 받은 피해 1113 기술 {0=172, 1=378}
+AP CHAMP 못 끝냄 593 받은 피해 1113 기술 {0=172, 1=379}
+AP CHAMP 못 끝냄 594 받은 피해 1113 기술 {0=172, 1=380}
+AP CHAMP 못 끝냄 595 받은 피해 1113 기술 {0=172, 1=381}
+AP CHAMP 못 끝냄 596 받은 피해 1113 기술 {0=172, 1=382}
+[GAME] -- 성녀: "빛의 아이들아, 곁에 있어 다오." 
+AP CHAMP 못 끝냄 597 받은 피해 1113 기술 {0=172, 1=383}
+AP CHAMP 못 끝냄 598 받은 피해 1113 기술 {0=173, 1=383}
+AP CHAMP 못 끝냄 599 받은 피해 1113 기술 {0=174, 1=383}
+AP CHAMP 못 끝냄 600 받은 피해 1113 기술 {0=175, 1=383}
+AP CHAMP 못 끝냄 601 받은 피해 1113 기술 {0=175, 1=383, 3=1}
+AP   t601 boss=Saint 282+0/750 enemies=2 taken=1113 max=34
+AP NOT FINISHED p25_champ5
+AP END p25_champ5 turns=601 taken=1113 maxHit=34 dodges=302 trapped=0 events={}
+[GAME] @@ 던전의 1층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+AP START p25_champ6 화면층=1 level=SewerLevel feel=NONE view=8/8 lvl=29 HT=160 +8
+[GAME] @@ 던전의 1층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 성문을 지나자 텅 빈 광장이 나타났다. 한가운데에서 누군가가 당신을 기다리고 있다.
+AP CHAMP Dragoon 용기사 체력 850
+[GAME] -- 용기사: "짐승도 너를 두려워하는구나. 괜찮다, 네 곁에는 내가 있다. 가자!" 
+[GAME] ** 뒤따라온 병사들이 궤짝을 쌓아 돌아갈 길을 막았다!
+AP   t21 boss=Dragoon 704+0/850 enemies=0 taken=20 max=9
+AP   t41 boss=Dragoon 474+0/850 enemies=0 taken=58 max=14
+[GAME] -- 용기사: "너는 위에서, 나는 아래에서! 흩어져!" 
+AP   t61 boss=Dragoon 322+0/850 enemies=1 taken=94 max=19
+AP   t81 boss=Dragoon 248+0/850 enemies=1 taken=142 max=25
+AP   t101 boss=Dragoon 248+0/850 enemies=1 taken=154 max=25
+[GAME] 당신은 왕국의 비룡을(를) 쓰러뜨렸다.
+AP   t121 boss=Dragoon 127+0/850 enemies=0 taken=201 max=25
+[GAME] -- 용기사: "너만이라도... 날아가거라..." 
+[GAME] ++ 광장 너머의 쇠창살이 올라가고 성문이 열렸다!
+[GAME] 당신은 용기사을(를) 쓰러뜨렸다.
+AP CHAMP 이김 133턴 받은 피해 203 가장 큰 25 갇힘 0 피함 66 기술 {0=23, 1=12, 2=27} 문 열림=true 잠김=false 남은 몹 0
+AP CHAMP 결말 창 
+AP COIN 창 end 144x126 화면 667x300 넘침={}
+AP END p25_champ6 turns=136 taken=203 maxHit=25 dodges=66 trapped=0 events={}
+[GAME] @@ 던전의 1층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+AP START p25_champ7 화면층=1 level=SewerLevel feel=NONE view=8/8 lvl=29 HT=160 +8
+[GAME] @@ 던전의 1층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 성문을 지나자 텅 빈 광장이 나타났다. 한가운데에서 누군가가 당신을 기다리고 있다.
+AP CHAMP Astrologer 황실 점성술사 체력 700
+[GAME] -- 황실 점성술사: "기다리고 있었습니다. 점패가 말하더군요. 오늘, 밑바닥에서 올라온 패가 뒤집힌다고." 
+[GAME] ** 뒤따라온 병사들이 궤짝을 쌓아 돌아갈 길을 막았다!
+AP   t21 boss=Astrologer 700+0/700 enemies=0 taken=67 max=34
+[GAME] ** 당신은 약해진 기분이 든다!
+AP   t41 boss=Astrologer 700+0/700 enemies=0 taken=260 max=56
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신에게 불이 붙었다!
+AP   t61 boss=Astrologer 700+0/700 enemies=0 taken=465 max=56
+[GAME] ** 당신에게 불이 붙었다!
+AP   t81 boss=Astrologer 666+0/700 enemies=0 taken=635 max=56
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신에게 불이 붙었다!
+AP   t101 boss=Astrologer 666+0/700 enemies=0 taken=850 max=56
+[GAME] ** 당신에게 불이 붙었다!
+AP   t121 boss=Astrologer 666+0/700 enemies=0 taken=1038 max=56
+[GAME] ** 당신은 약해진 기분이 든다!
+AP   t141 boss=Astrologer 666+0/700 enemies=0 taken=1238 max=57
+AP   t161 boss=Astrologer 666+0/700 enemies=0 taken=1397 max=57
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신은 약해진 기분이 든다!
+AP   t181 boss=Astrologer 647+0/700 enemies=0 taken=1539 max=57
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신은 약해진 기분이 든다!
+[GAME] ** 당신에게 불이 붙었다!
+AP   t201 boss=Astrologer 620+0/700 enemies=0 taken=1782 max=57
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신에게 불이 붙었다!
+AP   t221 boss=Astrologer 620+0/700 enemies=0 taken=1953 max=57
+AP   t241 boss=Astrologer 620+0/700 enemies=0 taken=2153 max=57
+AP   t261 boss=Astrologer 620+0/700 enemies=0 taken=2249 max=57
+[GAME] ** 당신에게 불이 붙었다!
+AP   t281 boss=Astrologer 575+0/700 enemies=0 taken=2394 max=57
+[GAME] ** 당신에게 불이 붙었다!
+AP   t301 boss=Astrologer 575+0/700 enemies=0 taken=2537 max=57
+[GAME] ** 당신은 약해진 기분이 든다!
+AP   t321 boss=Astrologer 575+0/700 enemies=0 taken=2692 max=57
+AP   t341 boss=Astrologer 575+0/700 enemies=0 taken=2848 max=57
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신에게 불이 붙었다!
+AP   t361 boss=Astrologer 532+0/700 enemies=0 taken=2990 max=57
+[GAME] ** 당신은 약해진 기분이 든다!
+AP   t381 boss=Astrologer 532+0/700 enemies=0 taken=3179 max=57
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신에게 불이 붙었다!
+AP   t401 boss=Astrologer 532+0/700 enemies=0 taken=3413 max=57
+[GAME] ** 당신에게 불이 붙었다!
+AP   t421 boss=Astrologer 468+0/700 enemies=0 taken=3619 max=57
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신에게 불이 붙었다!
+AP   t441 boss=Astrologer 427+0/700 enemies=0 taken=3772 max=57
+[GAME] ** 당신에게 불이 붙었다!
+AP   t461 boss=Astrologer 427+0/700 enemies=0 taken=3918 max=57
+AP   t481 boss=Astrologer 427+0/700 enemies=0 taken=4020 max=57
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신에게 불이 붙었다!
+AP   t501 boss=Astrologer 380+0/700 enemies=0 taken=4180 max=57
+[GAME] ** 당신은 약해진 기분이 든다!
+AP   t521 boss=Astrologer 380+0/700 enemies=0 taken=4336 max=57
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신은 약해진 기분이 든다!
+[GAME] ** 당신에게 불이 붙었다!
+AP   t541 boss=Astrologer 380+0/700 enemies=0 taken=4576 max=57
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] -- 황실 점성술사: "한 장으로는 부족하겠군요. 두 장을 뽑겠습니다." 
+[GAME] ** 당신은 약해진 기분이 든다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신에게 불이 붙었다!
+AP   t561 boss=Astrologer 350+48/700 enemies=0 taken=4891 max=83
+[GAME] ** 연약해진 느낌이 들었다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신에게 불이 붙었다!
+AP TRAPPED 왕도 t571
+[GAME] ** 연약해진 느낌이 들었다!
+[GAME] ** 당신에게 불이 붙었다!
+AP TRAPPED 왕도 t578
+AP TRAPPED 왕도 t579
+AP   t581 boss=Astrologer 350+24/700 enemies=0 taken=5526 max=96
+[GAME] ** 당신에게 불이 붙었다!
+AP CHAMP 못 끝냄 591 받은 피해 5752 기술 {0=70, 1=59, 2=45, 3=47, 4=84, 5=37}
+AP TRAPPED 왕도 t591
+AP CHAMP 못 끝냄 592 받은 피해 5752 기술 {0=71, 1=59, 2=45, 3=47, 4=84, 5=37}
+AP CHAMP 못 끝냄 593 받은 피해 5781 기술 {0=71, 1=60, 2=45, 3=47, 4=84, 5=37}
+AP CHAMP 못 끝냄 594 받은 피해 5781 기술 {0=72, 1=60, 2=45, 3=47, 4=84, 5=37}
+AP CHAMP 못 끝냄 595 받은 피해 5813 기술 {0=72, 1=60, 2=46, 3=47, 4=84, 5=37}
+AP CHAMP 못 끝냄 596 받은 피해 5813 기술 {0=73, 1=60, 2=46, 3=47, 4=84, 5=37}
+AP CHAMP 못 끝냄 597 받은 피해 5813 기술 {0=74, 1=60, 2=46, 3=47, 4=84, 5=37}
+[GAME] ** 당신에게 불이 붙었다!
+AP CHAMP 못 끝냄 598 받은 피해 5813 기술 {0=74, 1=61, 2=46, 3=47, 4=84, 5=37}
+AP CHAMP 못 끝냄 599 받은 피해 5853 기술 {0=74, 1=61, 2=46, 3=47, 4=84, 5=37}
+AP CHAMP 못 끝냄 600 받은 피해 5885 기술 {0=74, 1=61, 2=46, 3=47, 4=84, 5=37}
+AP CHAMP 못 끝냄 601 받은 피해 5885 기술 {0=74, 1=61, 2=47, 3=47, 4=84, 5=37}
+AP   t601 boss=Astrologer 350+11/700 enemies=0 taken=5885 max=100
+AP NOT FINISHED p25_champ7
+AP END p25_champ7 turns=601 taken=5885 maxHit=100 dodges=204 trapped=4 events={}
+AP DONE
