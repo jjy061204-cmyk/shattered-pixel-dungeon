@@ -1,1 +1,1 @@
-p25_(dark.*|trick[0-3])
+p25_(dark02|dark12|dark07S|aims06A|trick2)

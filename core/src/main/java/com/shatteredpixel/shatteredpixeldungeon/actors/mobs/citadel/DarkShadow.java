@@ -14,6 +14,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel;
 
+import com.shatteredpixel.shatteredpixeldungeon.AnotherMode;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
@@ -141,7 +142,8 @@ public class DarkShadow extends Champion implements ChampionStrike.PhantomHost {
 
 	{
 		spriteClass = DarkShadowSprite.class;
-		hp( far( Dungeon.hero ) ? 620 : 760 );
+		//멀리서 싸우는 직업은 낮게. 마도사는 마법이 강해서 낮추지 않음 (12-27, 사용자: 순식간에 잡힘)
+		hp( far( Dungeon.hero ) && !AnotherMode.isMagus( Dungeon.hero ) ? 620 : 760 );
 		defenseSkill = 26;
 	}
 
@@ -501,7 +503,7 @@ public class DarkShadow extends Champion implements ChampionStrike.PhantomHost {
 			if (d < 3 || d > 7 || !clear( c, e )) continue;
 			float bx = c % w - e % w, by = c / w - e / w;
 			float turn = (float) ((ax * by - ay * bx) / Math.sqrt( (ax * ax + ay * ay) * (bx * bx + by * by) ));
-			float s = turn * side * 10 - Math.abs( d - 5 ) * 0.5f + Random.Float( 0.8f );
+			float s = turn * side * 10 - Math.abs( d - 4.5f ) * 0.5f + Random.Float( 0.8f );
 			if (best == -1 || s > score){
 				best = c;
 				score = s;
@@ -523,7 +525,7 @@ public class DarkShadow extends Champion implements ChampionStrike.PhantomHost {
 
 	@Override
 	protected boolean roam() {
-		if (rooted) return false;
+		if (rooted || Dungeon.level.distance( pos, enemy.pos ) < 3) return false;   //다가온 영웅에게서 끝없이 달아나지는 않음
 		int to = flank(), old = pos;
 		if (to == -1) return false;
 		move( to );
@@ -545,11 +547,11 @@ public class DarkShadow extends Champion implements ChampionStrike.PhantomHost {
 		Dungeon.level.occupyCell( this );
 	}
 
-	//적 둘레에서 서로 다른 각도로 겨눌 자리들. 첫 자리는 지금 있는 쪽과 멀리
+	//적 둘레에서 서로 다른 각도로 겨눌 자리들 (세로 휴대폰에서도 보이는 거리). 첫 자리는 지금 있는 쪽과 멀리
 	private ArrayList<Integer> posts( int n ){
 		int e = enemy.pos;
 		ArrayList<Integer> all = new ArrayList<>(), out = new ArrayList<>();
-		for (int c : ring( e, 4, 6 )) if (free( c ) && !Dungeon.level.avoid[c] && clear( c, e )) all.add( c );
+		for (int c : ring( e, 3, 5 )) if (free( c ) && !Dungeon.level.avoid[c] && clear( c, e )) all.add( c );
 		Random.shuffle( all );
 		for (int i = 0; i < n; i++){
 			int best = -1;
