@@ -2451,12 +2451,17 @@ public class TamerPartner {
 		return c instanceof Mob ? c.buff( Bond.class ) : null;
 	}
 
+	//잠시 나타났다 사라지는 소환수 (소환사 갑옷 능력 '전설 현현'): 소환서에 들지 않고, 나와 있는 수에도 세지 않음
+	private static boolean passing( Mob m ){
+		return m.buff( com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.summoner.LegendCall.Manifest.class ) != null;
+	}
+
 	//나와 있는 동료 모두 (무리 지휘관은 여럿을 함께 꺼냄)
 	public static ArrayList<Mob> activePartners(){
 		ArrayList<Mob> out = new ArrayList<>();
 		if (Dungeon.level == null) return out;
 		for (Mob m : Dungeon.level.mobs){
-			if (m.buff( Bond.class ) != null && m.isAlive()) out.add( m );
+			if (m.buff( Bond.class ) != null && m.isAlive() && !passing( m )) out.add( m );
 		}
 		return out;
 	}
@@ -2477,7 +2482,7 @@ public class TamerPartner {
 	public static Mob activePartner(){
 		if (Dungeon.level == null) return null;
 		for (Mob m : Dungeon.level.mobs){
-			if (m.buff( Bond.class ) != null && m.isAlive()) return m;
+			if (m.buff( Bond.class ) != null && m.isAlive() && !passing( m )) return m;
 		}
 		return null;
 	}
@@ -2641,12 +2646,13 @@ public class TamerPartner {
 
 	//무리 사냥 (무리 지휘관): 다른 동료가 그 적의 2칸 안에 있으면 피해 +10%씩
 	static float packHunt( Mob partner, Char enemy ){
+		float prey = com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.tamer.HuntCall.bonus( enemy );   //사냥감 (목덜미 물기)
 		int pts = Bond.talent( com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent.PACK_HUNT );
-		if (pts <= 0 || enemy == null) return 1f;
+		if (pts <= 0 || enemy == null) return prey;
 		for (Mob o : activePartners()){
-			if (o != partner && Dungeon.level.distance( o.pos, enemy.pos ) <= 2) return 1f + 0.1f * pts;
+			if (o != partner && Dungeon.level.distance( o.pos, enemy.pos ) <= 2) return prey * (1f + 0.1f * pts);
 		}
-		return 1f;
+		return prey;
 	}
 
 	//떨어진 적을 칠 때의 배율 (명사수·집중 사격 등). 집중 사격은 여기서 소모됨
@@ -2886,7 +2892,7 @@ public class TamerPartner {
 	public static boolean rescue( Mob m ){
 		if (m == null || m.alignment != Char.Alignment.ALLY) return false;
 		Bond b = m.buff( Bond.class );
-		if (b == null) return false;
+		if (b == null || passing( m )) return false;
 		TamingCapsule cap = TamingCapsule.get();
 		if (cap == null || cap.stored.contains( m )) return false;
 		if (m.HP <= 0) m.HP = 1;
@@ -2897,7 +2903,7 @@ public class TamerPartner {
 
 	public static boolean faint( Mob m, Object cause ){
 		Bond b = m.buff( Bond.class );
-		if (b == null) return false;
+		if (b == null || passing( m )) return false;
 		TamingCapsule cap = TamingCapsule.get();
 		if (cap == null) return false;
 		//불사의 뼈·결정 재구성: 층마다 한 번, 체력 1로 버팀
@@ -2988,6 +2994,7 @@ public class TamerPartner {
 				}
 			}
 		}
+		com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.tamer.HuntCall.refund( m );   //테이머 갑옷 능력 '사냥 개시'
 		if (SUPPRESS_REMNANT) return;
 		if (cause == Chasm.class || Dungeon.hero == null || !Dungeon.hero.isAlive()) return;
 		if (TamingCapsule.get() == null || !tamable( m )) return;
@@ -2996,6 +3003,7 @@ public class TamerPartner {
 		if (m.getClass() == null || Reflection.newInstance( m.getClass() ) == null) return;
 		Class<? extends ChampionEnemy> champ = null;
 		for (ChampionEnemy c : m.buffs( ChampionEnemy.class )){ champ = c.getClass(); break; }
+		if (com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.tamer.HuntCall.onPreyDown( m, champ )) return;
 		Remnants.add( m, champ );
 	}
 

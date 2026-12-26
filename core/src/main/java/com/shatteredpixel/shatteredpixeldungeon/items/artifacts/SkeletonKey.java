@@ -21,6 +21,11 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.items.artifacts;
 
+import com.shatteredpixel.shatteredpixeldungeon.windows.WndOptions;
+import com.watabou.utils.BArray;
+import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite;
+import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfTeleportation;
+import com.shatteredpixel.shatteredpixeldungeon.actors.hero.CollectorBonus;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
@@ -127,6 +132,79 @@ public class SkeletonKey extends Artifact {
 
 	}
 
+	//모드: 유물수집가의 '문에서 문으로' — 눈앞의 문을 지나온 다른 문과 이음
+	private boolean justLock = false;
+
+	private boolean linkDoor( final int door ){
+		if (justLock || !CollectorBonus.active(curUser, SkeletonKey.class) || Dungeon.level.locked) return false;
+		GameScene.show(new WndOptions(new ItemSprite(this),
+				Messages.titleCase(name()),
+				Messages.get(this, "door_prompt"),
+				Messages.get(this, "door_lock"),
+				Messages.get(this, "door_link")){
+			@Override
+			protected void onSelect(int index) {
+				if (index == 0){
+					justLock = true;
+					try { targeter.onSelect(door); } finally { justLock = false; }
+				} else if (index == 1){
+					if (charge < 2) GLog.i( Messages.get(SkeletonKey.class, "lock_charges") );
+					else GameScene.selectCell(linker);
+				}
+			}
+		});
+		return true;
+	}
+
+	private static boolean isDoor( int cell ){
+		return Dungeon.level.map[cell] == Terrain.DOOR || Dungeon.level.map[cell] == Terrain.OPEN_DOOR;
+	}
+
+	private final CellSelector.Listener linker = new CellSelector.Listener() {
+		@Override
+		public void onSelect(final Integer cell) {
+			if (cell == null) return;
+			final Hero hero = curUser;
+			if (!isDoor(cell) || !Dungeon.level.visited[cell] || Dungeon.level.adjacent(hero.pos, cell)){
+				GLog.w( Messages.get(SkeletonKey.class, "link_target") );
+				return;
+			}
+			if (Actor.findChar(cell) != null){
+				GLog.w( Messages.get(SkeletonKey.class, "link_taken") );
+				return;
+			}
+			PathFinder.buildDistanceMap(cell, BArray.or(Dungeon.level.passable, Dungeon.level.avoid, null));
+			if (PathFinder.distance[hero.pos] == Integer.MAX_VALUE){
+				GLog.w( Messages.get(SkeletonKey.class, "link_blocked") );
+				return;
+			}
+			hero.busy();
+			Sample.INSTANCE.play(Assets.Sounds.UNLOCK);
+			hero.sprite.operate(hero.pos, new Callback() {
+				@Override
+				public void call() {
+					charge -= 2;
+					gainExp(2);
+					{ Talent.onArtifactUsed(hero); CollectorBonus.onUse(hero, SkeletonKey.class); }
+					CellEmitter.get(hero.pos).start(Speck.factory(Speck.DISCOVER), 0.025f, 12);
+					ScrollOfTeleportation.appear(hero, cell);
+					Dungeon.level.occupyCell(hero);
+					CellEmitter.get(cell).start(Speck.factory(Speck.DISCOVER), 0.025f, 12);
+					Dungeon.observe();
+					GameScene.updateFog();
+					hero.sprite.idle();
+					hero.spendAndNext(Actor.TICK);
+					updateQuickslot();
+				}
+			});
+		}
+
+		@Override
+		public String prompt() {
+			return Messages.get(SkeletonKey.class, "link_prompt");
+		}
+	};
+
 	public CellSelector.Listener targeter = new CellSelector.Listener(){
 
 		@Override
@@ -187,7 +265,7 @@ public class SkeletonKey extends Artifact {
 						return;
 					} else if (Dungeon.level.map[target] == Terrain.CRYSTAL_DOOR) {
 
-						if (charge < com.shatteredpixel.shatteredpixeldungeon.actors.hero.CollectorBonus.crystalLockCost(Dungeon.hero)) {
+						if (charge < 5) {
 							GLog.i(Messages.get(SkeletonKey.class, "crystal_charges"));
 							return;
 						}
@@ -198,7 +276,7 @@ public class SkeletonKey extends Artifact {
 								Buff.affect(curUser, KeyReplacementTracker.class).processCrystalLockOpened();
 								Level.set(target, Terrain.EMPTY);
 								GameScene.updateMap(target);
-								charge -= com.shatteredpixel.shatteredpixeldungeon.actors.hero.CollectorBonus.crystalLockCost(Dungeon.hero);
+								charge -= 5;
 								gainExp(2 + 5);
 								{ Talent.onArtifactUsed(Dungeon.hero); com.shatteredpixel.shatteredpixeldungeon.actors.hero.CollectorBonus.onUse(Dungeon.hero, SkeletonKey.class); }
 								Sample.INSTANCE.play(Assets.Sounds.TELEPORT);
@@ -213,6 +291,8 @@ public class SkeletonKey extends Artifact {
 						curUser.busy();
 						return;
 					} else if (Dungeon.level.map[target] == Terrain.DOOR || Dungeon.level.map[target] == Terrain.OPEN_DOOR){
+
+						if (linkDoor(target)) return;
 
 						if (charge < 2) {
 							GLog.i(Messages.get(SkeletonKey.class, "lock_charges"));
@@ -308,7 +388,7 @@ public class SkeletonKey extends Artifact {
 						return;
 
 					} else if (Dungeon.level.heaps.get(target) != null && Dungeon.level.heaps.get(target).type == Heap.Type.CRYSTAL_CHEST){
-						if (charge < com.shatteredpixel.shatteredpixeldungeon.actors.hero.CollectorBonus.crystalLockCost(Dungeon.hero)) {
+						if (charge < 5) {
 							GLog.i(Messages.get(SkeletonKey.class, "crystal_charges"));
 							return;
 						}
@@ -318,7 +398,7 @@ public class SkeletonKey extends Artifact {
 							public void call() {
 								Buff.affect(curUser, KeyReplacementTracker.class).processCrystalLockOpened();
 								Dungeon.level.heaps.get(target).open(curUser);
-								charge -= com.shatteredpixel.shatteredpixeldungeon.actors.hero.CollectorBonus.crystalLockCost(Dungeon.hero);
+								charge -= 5;
 								gainExp(2 + 5);
 								{ Talent.onArtifactUsed(Dungeon.hero); com.shatteredpixel.shatteredpixeldungeon.actors.hero.CollectorBonus.onUse(Dungeon.hero, SkeletonKey.class); }
 								curUser.spendAndNext(Actor.TICK);
@@ -467,7 +547,7 @@ public class SkeletonKey extends Artifact {
 	private void placeWall(int pos, int knockbackDIR ){
 		Blob wall = Dungeon.level.blobs.get(KeyWall.class);
 		if (!Dungeon.level.solid[pos] || (wall != null && wall.cur[pos] > 0)) {
-			GameScene.add(Blob.seed(pos, com.shatteredpixel.shatteredpixeldungeon.actors.hero.CollectorBonus.keyWallDuration(Dungeon.hero), KeyWall.class));
+			GameScene.add(Blob.seed(pos, 10, KeyWall.class));
 
 			Char ch = Actor.findChar(pos);
 			if (ch != null && ch.alignment == Char.Alignment.ENEMY){

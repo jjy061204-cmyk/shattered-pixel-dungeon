@@ -341,7 +341,37 @@ public class TamingCapsule extends Item {
 	}
 
 	public boolean canSummon( Mob m ){
-		return m.HP >= m.HT * restThreshold();
+		return m.HP >= m.HT * restThreshold() && !ridden( m );
+	}
+
+	//모드: 테이머가 지금 등에 타고 있는 동료인지 (캡슐에 든 것으로 치지만 꺼낼 수는 없음)
+	private static boolean ridden( Mob m ){
+		return com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.tamer.BeastRide.mount( Dungeon.hero ) == m;
+	}
+
+	//캡슐 속 동료를 그 칸에 바로 내려놓음 (턴을 쓰지 않음)
+	public void setDown( Mob m, int cell ){
+		if (!stored.remove( m )) return;
+		m.pos = cell;
+		m.state = m.WANDERING;
+		m.timeToNow();
+		for (Buff b : m.buffs()) b.timeToNow();
+		m.clearTime();
+		GameScene.add( m );
+		Dungeon.level.occupyCell( m );
+		CellEmitter.get( cell ).burst( Speck.factory( Speck.LIGHT ), 6 );
+		updateQuickslot();
+	}
+
+	//모드: 사냥 개시로 쓰러뜨린 사냥감을 그대로 담음. 담았으면 true
+	@SuppressWarnings("unchecked")
+	public boolean claim( Mob prey, Class<? extends ChampionEnemy> champ ){
+		if (count() >= slots()) return false;
+		boolean rare = TamerPartner.isRare( prey.getClass() ) || champ != null;
+		Mob m = TamerPartner.create( prey.getClass(), TamerPartner.wildLevel( Dungeon.depth ), nextUid++, champ, false, TamerPartner.gearOf( prey ) );
+		if (m == null) return false;
+		caught( prey.pos, m, rare );
+		return true;
 	}
 
 	//다시 꺼낼 수 있는 체력 비율 (소환서는 더 낮음)
@@ -527,7 +557,7 @@ public class TamingCapsule extends Item {
 		for (Mob m : stored){
 			TamerPartner.Bond b = m.buff( TamerPartner.Bond.class );
 			if (b != null && b.activeCd > 0) b.activeCd--;
-			if (m.HP < m.HT) m.HP = Math.min( m.HT, m.HP + Math.max( 1, Math.round( m.HT / 60f * rate ) ) );
+			if (m.HP < m.HT && !ridden( m )) m.HP = Math.min( m.HT, m.HP + Math.max( 1, Math.round( m.HT / 60f * rate ) ) );
 		}
 	}
 

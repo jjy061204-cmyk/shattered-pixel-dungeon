@@ -26,6 +26,8 @@ public class Assets {
 	public static class Effects {
 		public static final String DRAGON_FX = "effects/dragon_fx.png";
 		//영혼의 마법궁
+		public static final String VIOLET_RING    = "effects/violet_ring.png";       //모드: 소환사 갑옷 능력 (tools/art-src/saved_fx/arcane_big_ring 1판)
+		public static final String DIMENSION_GATE = "effects/dimension_gate.png";    //모드: 이차원의 문 (tools/art-src/summoner/gate.py)
 		public static final String ARCANE_HIT = "effects/arcane_hit.png";
 		public static final String ARCANE_CRIT = "effects/arcane_crit.png";
 		public static final String ARCANE_SHOT = "effects/arcane_shot.png";
@@ -436,6 +438,7 @@ public class Assets {
 		public static final String LARVA    = "sprites/larva.png";
 		public static final String GHOST    = "sprites/ghost.png";
 		public static final String ROSE_SPIRIT = "sprites/rose_spirit.png";
+		public static final String FEAST    = "sprites/feast.png";   //모드: 유물수집가의 만찬 (tools/art-src/collector/feast.py)
 		public static final String MAKER    = "sprites/wandmaker.png";
 		public static final String TROLL    = "sprites/blacksmith.png";
 		public static final String IMP      = "sprites/imp.png";

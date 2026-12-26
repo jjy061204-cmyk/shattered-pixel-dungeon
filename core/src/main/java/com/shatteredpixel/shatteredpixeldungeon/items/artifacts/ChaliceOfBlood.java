@@ -21,6 +21,13 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.items.artifacts;
 
+import com.shatteredpixel.shatteredpixeldungeon.scenes.CellSelector;
+import com.shatteredpixel.shatteredpixeldungeon.effects.particles.BloodParticle;
+import com.shatteredpixel.shatteredpixeldungeon.effects.Beam;
+import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
+import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
+import com.shatteredpixel.shatteredpixeldungeon.actors.hero.CollectorBonus;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Badges;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
@@ -61,6 +68,11 @@ public class ChaliceOfBlood extends Artifact {
 	public static final String AC_PRICK = "PRICK";
 	//모드: 뱀파이어는 몸을 찌르는 대신 핏빛 성배의 생명력을 바쳐 강화할 수 있음
 	public static final String AC_OFFER = "OFFER";
+	//모드: 유물수집가의 '생명의 저울' — 가득 고인 피로 적과 체력 비율을 맞바꿈
+	public static final String AC_SCALES = "SCALES";
+	private int blood = 0;                          //영웅이 잃은 피 (최대 체력만큼 고이면 가득)
+	public static final float SCALES_MAX = 0.5f;    //한 번에 되찾을 수 있는 체력 (최대 체력에 대한 비율)
+	public static final int SCALES_REACH = 4;
 
 	@Override
 	public ArrayList<String> actions( Hero hero ) {
@@ -73,12 +85,92 @@ public class ChaliceOfBlood extends Artifact {
 			actions.add(AC_PRICK);
 		if (isEquipped( hero ) && level() < levelCap && !cursed && CrimsonGrail.of( hero ) != null)
 			actions.add(AC_OFFER);
+		if (CollectorBonus.active( hero, ChaliceOfBlood.class ))
+			actions.add(AC_SCALES);
 		return actions;
 	}
 
 	@Override
+	public String defaultAction() {
+		return CollectorBonus.active( Dungeon.hero, ChaliceOfBlood.class ) ? AC_SCALES : super.defaultAction();
+	}
+
+	@Override
+	public String status() {
+		if (CollectorBonus.active( Dungeon.hero, ChaliceOfBlood.class ))
+			return Messages.format( "%d%%", Math.min( 100, 100 * blood / Math.max( 1, Dungeon.hero.HT ) ) );
+		return super.status();
+	}
+
+	private boolean brimming( Hero hero ){
+		return blood >= hero.HT;
+	}
+
+	//영웅이 잃은 피를 받음 (Hero.damage)
+	public void catchBlood( Hero hero, int amount ){
+		if (brimming( hero )) return;
+		blood = Math.min( hero.HT, blood + amount );
+		if (brimming( hero )) GLog.p( Messages.get(this, "brimming") );
+		updateQuickslot();
+	}
+
+	private final CellSelector.Listener weigher = new CellSelector.Listener() {
+		@Override
+		public void onSelect( Integer cell ) {
+			if (cell == null) return;
+			Hero hero = Dungeon.hero;
+			Char ch = Actor.findChar( cell );
+			if (!(ch instanceof Mob) || ch.alignment != Char.Alignment.ENEMY || !Dungeon.level.heroFOV[cell]
+					|| Dungeon.level.distance( hero.pos, cell ) > SCALES_REACH){
+				GLog.w( Messages.get(ChaliceOfBlood.class, "scales_target", SCALES_REACH) );
+				return;
+			}
+			if (Char.hasProp( ch, Char.Property.UNDEAD ) || Char.hasProp( ch, Char.Property.INORGANIC )
+					|| Char.hasProp( ch, Char.Property.BOSS ) || Char.hasProp( ch, Char.Property.MINIBOSS )){
+				GLog.w( Messages.get(ChaliceOfBlood.class, "scales_immune") );
+				return;
+			}
+			float mine = hero.HP / (float) hero.HT, theirs = ch.HP / (float) ch.HT;
+			if (theirs <= mine){
+				GLog.w( Messages.get(ChaliceOfBlood.class, "scales_loss") );
+				return;
+			}
+			int gain = Math.min( Math.round( theirs * hero.HT ) - hero.HP, Math.round( hero.HT * SCALES_MAX ) );
+			hero.HP = Math.min( hero.HT, hero.HP + Math.max( 0, gain ) );
+			ch.HP = Math.max( 1, Math.round( mine * ch.HT ) );
+			blood = 0;
+			{ Talent.onArtifactUsed( hero ); CollectorBonus.onUse( hero, ChaliceOfBlood.class ); }
+			((Mob) ch).aggro( hero );
+
+			hero.sprite.parent.add( new Beam.HealthRay( ch.sprite.center(), hero.sprite.center() ) );
+			ch.sprite.emitter().burst( BloodParticle.BURST, 14 );
+			hero.sprite.emitter().burst( BloodParticle.BURST, 8 );
+			hero.sprite.showStatusWithIcon( CharSprite.POSITIVE, Integer.toString( Math.max( 0, gain ) ), FloatingText.HEALING );
+			ch.sprite.flash();
+			Sample.INSTANCE.play( Assets.Sounds.DRINK, 1f, 0.7f );
+			Sample.INSTANCE.play( Assets.Sounds.CURSED, 0.6f, 1.2f );
+			GLog.p( Messages.get(ChaliceOfBlood.class, "scales_done", ch.name()) );
+			hero.sprite.operate( cell );
+			hero.spendAndNext( Actor.TICK );
+			updateQuickslot();
+		}
+
+		@Override
+		public String prompt() {
+			return Messages.get(ChaliceOfBlood.class, "scales_prompt");
+		}
+	};
+
+	@Override
 	public void execute(Hero hero, String action ) {
 		super.execute(hero, action);
+
+		if (action.equals(AC_SCALES)){
+			if (!CollectorBonus.active( hero, ChaliceOfBlood.class )) return;
+			if (!brimming( hero )) GLog.i( Messages.get(this, "scales_empty", Math.min( 100, 100 * blood / Math.max( 1, hero.HT ) )) );
+			else GameScene.selectCell( weigher );
+			return;
+		}
 
 		if (action.equals(AC_OFFER)){
 			final CrimsonGrail grail = CrimsonGrail.of( hero );
@@ -222,9 +314,18 @@ public class ChaliceOfBlood extends Artifact {
 		return super.upgrade();
 	}
 
+	private static final String BLOOD = "blood";
+
+	@Override
+	public void storeInBundle(Bundle bundle) {
+		super.storeInBundle(bundle);
+		bundle.put( BLOOD, blood );
+	}
+
 	@Override
 	public void restoreFromBundle(Bundle bundle) {
 		super.restoreFromBundle(bundle);
+		blood = bundle.getInt( BLOOD );
 		if (level() >= 7) image = ItemSpriteSheet.ARTIFACT_CHALICE3;
 		else if (level() >= 3) image = ItemSpriteSheet.ARTIFACT_CHALICE2;
 	}

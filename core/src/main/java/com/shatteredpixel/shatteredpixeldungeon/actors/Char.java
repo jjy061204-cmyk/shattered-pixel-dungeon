@@ -1066,6 +1066,8 @@ public abstract class Char extends Actor {
 		int shielded = dmg;
 		dmg = ShieldBuff.processDamage(this, dmg, src);
 		shielded -= dmg;
+		//모드: 유물수집가의 예지의 부적 — 쓰러질 만한 피해가 예지였던 것이 됨
+		if (dmg >= HP && com.shatteredpixel.shatteredpixeldungeon.actors.hero.CollectorBonus.foreseeDeath( this, src )) dmg = 0;
 		HP -= dmg;
 
 		if (HP > 0 && src instanceof Char && ((Char) src).buff(Grim.GrimTracker.class) != null){
@@ -1100,6 +1102,9 @@ public abstract class Char extends Actor {
 			}
 			((Char) src).buff(Kinetic.KineticTracker.class).detach();
 		}
+
+		//모드: 유물수집가의 에테르 사슬 — 이어진 적과 피해를 나눔
+		com.shatteredpixel.shatteredpixeldungeon.actors.buffs.SoulShackle.onDamaged( this, dmg );
 		
 		if (sprite != null) {
 			//defaults to normal damage icon if no other ones apply

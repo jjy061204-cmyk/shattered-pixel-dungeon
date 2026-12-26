@@ -301,6 +301,14 @@ public enum Talent {
 	FLURRY_PEAK(454, 3), DIVE_IN(455, 3), WIND_CUT(456, 3),
 	DEEP_SHEATH(457, 3), LINGERING_MIND(458, 3), STILL_BLADE(459, 3),
 	BULWARK_OATH(460, 3), ROYAL_SHIELD(461, 3), STERN_JUDGMENT(462, 3),
+	//모드: 테이머 갑옷 능력 T4 (12-26) 맹수 기승 / 짐승 떼의 질주 / 사냥 개시
+	TRAMPLE(463, 4), JOINT_FANG(464, 4), LONG_RIDE(465, 4),
+	WIDE_HERD(466, 4), THUNDER_HOOVES(467, 4), LEAD_THE_HERD(468, 4),
+	SURROUND(469, 4), THROAT_BITE(470, 4), THRILL_OF_HUNT(471, 4),
+	//모드: 소환사 갑옷 능력 T4 (12-26) 이차원의 문 / 강제 계약 / 전설 현현
+	WIDER_GATE(472, 4), POURING_LEGION(473, 4), RIFT_PULL(474, 4),
+	HARSH_TERMS(475, 4), EXTENDED_TERMS(476, 4), FINE_PRINT(477, 4),
+	LINGERING_LEGEND(478, 4), ENTRANCE(479, 4), NAMED_LEGEND(480, 4),
 
 	//모드: 마법 기사 T1
 	ETHER_MEAL(305), WEAPON_SENSE(306), DEFT_HANDS(307), ETHER_VEIL(308),
@@ -901,7 +909,6 @@ public enum Talent {
 
 	public static void onPotionUsed( Hero hero, int cell, float factor ){
 		com.shatteredpixel.shatteredpixeldungeon.actors.hero.GamblerTalents.onConsumableUsed( hero );   //모드: 도박사 판돈 올리기
-		CollectorBonus.onPotionUsed( hero );
 		if (hero.hasTalent(LIQUID_WILLPOWER)){
 			// 6.5/10% of max HP
 			int shieldToGive = Math.round( factor * hero.HT * (0.030f + 0.035f*hero.pointsInTalent(LIQUID_WILLPOWER)));

@@ -21,6 +21,9 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.items.artifacts;
 
+import com.shatteredpixel.shatteredpixeldungeon.effects.Speck;
+import com.shatteredpixel.shatteredpixeldungeon.effects.FloatingText;
+import com.shatteredpixel.shatteredpixeldungeon.actors.hero.CollectorBonus;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.Statistics;
@@ -52,6 +55,7 @@ import com.watabou.noosa.Image;
 import com.watabou.noosa.audio.Sample;
 import com.watabou.noosa.particles.Emitter;
 import com.watabou.utils.Bundle;
+import com.watabou.utils.PathFinder;
 import com.watabou.utils.Random;
 
 import java.util.ArrayList;
@@ -115,11 +119,18 @@ public class TimekeepersHourglass extends Artifact {
 						new WndOptions(new ItemSprite(this),
 								Messages.titleCase(name()),
 								Messages.get(this, "prompt"),
-								Messages.get(this, "stasis"),
-								Messages.get(this, "freeze")) {
+								CollectorBonus.active(hero, TimekeepersHourglass.class)
+										? new String[]{ Messages.get(this, "stasis"), Messages.get(this, "freeze"), Messages.get(this, "rewind", REWIND_TURNS, REWIND_COST) }
+										: new String[]{ Messages.get(this, "stasis"), Messages.get(this, "freeze") }) {
+							@Override
+							protected boolean enabled(int index) {
+								return index != 2 || (charge >= REWIND_COST && !trail.isEmpty());
+							}
 							@Override
 							protected void onSelect(int index) {
-								if (index == 0) {
+								if (index == 2) {
+									rewind(Dungeon.hero);
+								} else if (index == 0) {
 									GLog.i( Messages.get(TimekeepersHourglass.class, "onstasis") );
 									GameScene.flash(0x80FFFFFF);
 									Sample.INSTANCE.play(Assets.Sounds.TELEPORT);
@@ -151,6 +162,72 @@ public class TimekeepersHourglass extends Artifact {
 						}
 				);
 		}
+	}
+
+	//모드: 유물수집가의 '되감기' — 몇 턴 전의 자리와 체력으로 돌아감 (저장하지 않음, 층이 바뀌면 지워짐)
+	public static final int REWIND_TURNS = 5, REWIND_COST = 2;
+	private final ArrayList<int[]> trail = new ArrayList<>();   //{자리, 체력, 층, 갈래}
+
+	private void remember(Hero hero){
+		if (!CollectorBonus.active(hero, TimekeepersHourglass.class)) {
+			trail.clear();
+			return;
+		}
+		if (!trail.isEmpty()){
+			int[] last = trail.get(trail.size()-1);
+			if (last[2] != Dungeon.depth || last[3] != Dungeon.branch) trail.clear();
+		}
+		trail.add(new int[]{hero.pos, hero.HP, Dungeon.depth, Dungeon.branch});
+		while (trail.size() > REWIND_TURNS + 1) trail.remove(0);
+	}
+
+	private void rewind(Hero hero){
+		if (charge < REWIND_COST || trail.isEmpty()) return;
+		int[] then = trail.get(0);
+		if (then[2] != Dungeon.depth || then[3] != Dungeon.branch){
+			trail.clear();
+			GLog.w( Messages.get(this, "rewind_lost") );
+			return;
+		}
+		int cell = then[0];
+		if (cell != hero.pos && (Actor.findChar(cell) != null || !Dungeon.level.passable[cell])){
+			//그 자리에 누가 있으면 곁의 빈자리로
+			int near = -1;
+			for (int n : PathFinder.NEIGHBOURS8){
+				int c = cell + n;
+				if (Dungeon.level.passable[c] && !Dungeon.level.avoid[c] && (Actor.findChar(c) == null || c == hero.pos)){
+					near = c;
+					break;
+				}
+			}
+			cell = near;
+		}
+		if (cell == -1){
+			GLog.w( Messages.get(this, "rewind_blocked") );
+			return;
+		}
+		charge -= REWIND_COST;
+		{ Talent.onArtifactUsed(hero); CollectorBonus.onUse(hero, TimekeepersHourglass.class); }
+		GameScene.flash(0x80FFE0A0);
+		Sample.INSTANCE.play(Assets.Sounds.TELEPORT, 1f, 1.4f);
+		hero.sprite.emitter().burst(Speck.factory(Speck.LIGHT), 6);
+		if (cell != hero.pos){
+			hero.sprite.interruptMotion();
+			hero.pos = cell;
+			hero.sprite.place(cell);
+			Dungeon.level.occupyCell(hero);
+		}
+		int back = Math.min(hero.HT, then[1]) - hero.HP;
+		if (back > 0){
+			hero.HP += back;
+			hero.sprite.showStatusWithIcon(CharSprite.POSITIVE, Integer.toString(back), FloatingText.HEALING);
+		}
+		trail.clear();
+		GLog.p( Messages.get(this, "rewound") );
+		Dungeon.observe();
+		GameScene.updateFog();
+		hero.checkVisibleMobs();
+		updateQuickslot();
 	}
 
 	@Override
@@ -253,6 +330,8 @@ public class TimekeepersHourglass extends Artifact {
 		@Override
 		public boolean act() {
 
+			if (target instanceof Hero) remember((Hero) target);
+
 			if (charge < chargeCap
 					&& !cursed
 					&& target.buff(MagicImmune.class) == null
@@ -297,7 +376,7 @@ public class TimekeepersHourglass extends Artifact {
 
 				int usedCharge = Math.min(charge, 2);
 				//buffs always act last, so the stasis buff should end a turn early.
-				spend(com.shatteredpixel.shatteredpixeldungeon.actors.hero.CollectorBonus.hourglassStasisTurns(Dungeon.hero)*usedCharge);
+				spend(5*usedCharge);
 
 				//shouldn't punish the player for going into stasis frequently
 				Hunger hunger = Buff.affect(target, Hunger.class);
@@ -363,7 +442,7 @@ public class TimekeepersHourglass extends Artifact {
 
 			//use 1/1,000 to account for rounding errors
 			while (turnsToCost < -0.001f){
-				turnsToCost += com.shatteredpixel.shatteredpixeldungeon.actors.hero.CollectorBonus.hourglassTurnsPerCharge(Dungeon.hero);
+				turnsToCost += 2f;
 				charge --;
 			}
 

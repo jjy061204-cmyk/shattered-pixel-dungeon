@@ -650,9 +650,6 @@ public class Hero extends Char {
 	@Override
 	public int defenseSkill( Char enemy ) {
 
-		//모드: 유물수집가의 예지의 부적
-		if (CollectorBonus.foreseenDodge( this )) return INFINITE_EVASION;
-
 		if (buff(Combo.ParryTracker.class) != null){
 			if (canAttack(enemy) && !isCharmedBy(enemy)){
 				Buff.affect(this, Combo.RiposteTracker.class).enemy = enemy;
@@ -757,7 +754,6 @@ public class Hero extends Char {
 	@Override
 	public int drRoll() {
 		int dr = super.drRoll();
-		dr += CollectorBonus.drBonus(this);
 
 		if (belongings.armor() != null) {
 			int armDr = Random.NormalIntRange( belongings.armor().DRMin(), belongings.armor().DRMax());
@@ -848,7 +844,7 @@ public class Hero extends Char {
 		float speed = super.speed();
 
 		speed *= RingOfHaste.speedMultiplier(this);
-		speed *= CollectorBonus.speedMultiplier(this);
+		speed *= com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.tamer.BeastRide.speedMultiplier(this);
 		speed *= com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.vampire.CrimsonCrown.speedMultiplier(this);
 		speed *= com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ArcanaBuff.speedMult(this);
 		
@@ -1745,7 +1741,6 @@ public class Hero extends Char {
 
 		damage = Talent.onAttackProc( this, enemy, damage );
 		damage = com.shatteredpixel.shatteredpixeldungeon.actors.buffs.StarEther.onAttackProc( this, enemy, damage );
-		damage = CollectorBonus.onAttack( this, enemy, damage );
 		//모드: 포커 페이스 갑옷 — 피한 뒤의 공격 1.5배
 		damage = com.shatteredpixel.shatteredpixeldungeon.items.armor.PokerFace.onHeroAttack( this, enemy, damage );
 		//모드: 포르투나의 금화 — 앞면이면 피해 2배
@@ -1950,10 +1945,16 @@ public class Hero extends Char {
 		//we ceil this one to avoid letting the player easily take 0 dmg from tenacity early
 		dmg = (int)Math.ceil(dmg * RingOfTenacity.damageMultiplier( this ));
 
+		//모드: 테이머 '맹수 기승' — 탈것이 된 동료가 먼저 맞음
+		dmg = com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.tamer.BeastRide.absorb( this, dmg, src );
+
 		int preHP = HP + shielding();
 		if (src instanceof Hunger) preHP -= shielding();
 		int preShield = shielding();
+		int preBlood = HP;
 		super.damage( dmg, src );
+		//모드: 유물수집가의 피의 성배 — 잃은 피가 성배에 고임
+		if (!(src instanceof Hunger)) CollectorBonus.onBloodLost( this, preBlood - Math.max( 0, HP ) );
 		//보호막이 막아 낸 양은 '피해를 받은 뒤' 특성(에테르 막·정령의 보호막)이 새 보호막을 씌우기 전에 셈
 		int absorbed = preShield - shielding();
 		Talent.onHeroDamaged( this );

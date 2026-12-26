@@ -278,6 +278,31 @@ public class CharSprite extends MovieClip implements Tweener.Listener, MovieClip
 	public void place( int cell ) {
 		point( worldToCamera( cell ) );
 	}
+
+	//모드: 그림만 빌려 쓸 때 (PhantomRun)
+	public Animation gait(){ return run != null ? run : idle; }
+	public Animation strike(){ return attack != null ? attack : gait(); }
+
+	//모드: 동료의 등에 탄 만큼 몸을 띄움 (테이머 '맹수 기승'). 픽셀, 0이면 원래대로
+	private float lifted = 0;
+	public void lift( float pixels ){
+		perspectiveRaise += (pixels - lifted) / DungeonTilemap.SIZE;
+		lifted = pixels;
+		if (ch != null){
+			interruptMotion();
+			place( ch.pos );
+		}
+	}
+
+	//모드: 탈것이 된 동료의 그림이 탄 이의 발밑을 따라다님
+	public void carry( CharSprite rider ){
+		x = rider.x + (rider.width() - width()) / 2f;
+		y = rider.y + rider.height() + rider.lifted - height();
+		flipHorizontal = rider.flipHorizontal;
+		visible = rider.visible;
+		Animation want = rider.isMoving ? run : idle;
+		if (curAnim != want && !(curAnim == attack && !finished)) play( want );
+	}
 	
 	public void showStatus( int color, String text, Object... args ) {
 		showStatusWithIcon(color, text, FloatingText.NO_ICON, args);
