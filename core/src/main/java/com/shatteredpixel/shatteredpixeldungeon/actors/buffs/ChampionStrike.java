@@ -77,7 +77,9 @@ public class ChampionStrike extends FlavourBuff {
 	//한 번만 그리는 큰 그림
 	public enum Art { NONE, ROYAL_ARC, ROYAL_DASH, BASH, METEOR, SHADOW_DASH, KNIVES, ARROW, SLASH, CROSS, SPIN, BREATH, LANCE, LAND, PENTA,
 		//영웅이 쓰는 이펙트 그대로 (어두운 그림자)
-		BLOOD_LANCE, BLOOD_STAKE, BLOOD_DOWN, BLOOD_UP, BLOOD_THRUST, BLOOD_SLAM, AURORA, ETHER_BOLT }
+		BLOOD_LANCE, BLOOD_STAKE, BLOOD_DOWN, BLOOD_UP, BLOOD_THRUST, BLOOD_SLAM, AURORA, ETHER_BOLT,
+		//부채꼴로 날아가는 화살들
+		ARROWS }
 
 	{
 		revivePersists = false;
@@ -175,6 +177,16 @@ public class ChampionStrike extends FlavourBuff {
 		path = new int[]{ cell };
 		hop = true;
 		return this;
+	}
+
+	private volatile boolean armed = true;
+	//아직 터지지 않았는지 (겨누는 동안만 보이는 그림이 물어봄)
+	public boolean armed(){ return armed; }
+
+	@Override
+	public void detach(){
+		armed = false;
+		super.detach();
 	}
 
 	public static boolean pending( Char host ){ return host.buff( ChampionStrike.class ) != null; }
@@ -449,6 +461,11 @@ public class ChampionStrike extends FlavourBuff {
 				MageFX.streak( FxSheet.W_CUT, a, b, 44, 0, 0.02f );
 				((MissileSprite) target.sprite.parent.recycle( MissileSprite.class )).reset( a, b, new Dart(), null );
 				break;
+			case ARROWS: {
+				int gap = Math.max( 4, cells.length / 7 );
+				for (int i = 0; i < cells.length; i += gap) ((MissileSprite) target.sprite.parent.recycle( MissileSprite.class )).reset( a, MageFX.middle( cells[i] ), new Dart(), null );
+				break;
+			}
 			case KNIVES:
 				for (int i = 0; i < cells.length; i++) if (i % 3 == 0) ((MissileSprite) target.sprite.parent.recycle( MissileSprite.class )).reset( a, MageFX.middle( cells[i] ), new ThrowingKnife(), null );
 				break;

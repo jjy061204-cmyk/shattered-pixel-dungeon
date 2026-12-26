@@ -2,6 +2,8 @@
  * Mirror Pixel Dungeon (Shattered Pixel Dungeon 모드)
  * 어두운 그림자 (12-26, 사용자 요청): 성문에서 '나를 위해'를 고르면 영웅의 발밑에서 떨어져 나오는 마지막 적. 영웅과 똑같이 생겼고(파멸처럼 검음),
  *  영웅의 고유 기술(직업·장비) + 전직 기술 + 갑옷 능력을 예고 공격으로 바꾸어 씀. 무릎을 꿇지 않고 그대로 스러짐
+ *  서로 가만히 서서 주고받기만 하지 않도록(12-27, 사용자 요청): 멀리서 싸우는 그림자는 쏘는 사이에도 둘레를 맴돌고(roam), 영웅이 떨어진 곳 한자리에 머무르면
+ *  등 뒤로 스며 나오며(UNDERFOOT), 멀리서 계속 맞으면 갈라져 사방에서 쏨(SPLIT). 이 둘은 배운 기술이 아니라서 known()에는 없음
  *  새 직업·전직·갑옷 능력을 만들면: Trick 한 줄 + of~ 셋 중 하나 + title + beats(이어지는 박자가 있으면) + play
  *
  * This program is free software: you can redistribute it and/or modify
@@ -14,6 +16,7 @@ package com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
+import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Barrier;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Berserk;
@@ -183,7 +186,9 @@ public class DarkShadow extends Champion implements ChampionStrike.PhantomHost {
 		ETHER_ARMOR( 0, 2 ), ETHER_DEEPEN( 0, 3 ), BEAST_RIDE( 0, 99 ), STAMPEDE( 0, 99 ), HUNT_CALL( 0, 99 ), DIMENSION_GATE( 0, 99 ), FORCED_PACT( 0, 99 ), LEGEND_CALL( 0, 99 ),
 		FATE_COIN( 0, 99 ), RATS( 0, 99 ),
 		//아직 전직·갑옷 능력이 없을 때
-		DARK_CUT( 0, 4 );
+		DARK_CUT( 0, 4 ),
+		//그림자 스스로의 기술: 서서 버티는 영웅을 움직이게 함
+		UNDERFOOT( 3, 99 ), SPLIT( 3, 99 );
 
 		final int near, far;
 		Trick( int near, int far ){ this.near = near; this.far = far; }
@@ -374,7 +379,7 @@ public class DarkShadow extends Champion implements ChampionStrike.PhantomHost {
 	public String description() {
 		String list = "";
 		for (Trick t : known()) list += (list.isEmpty() ? "" : ", ") + "_" + title( t ) + "_";
-		return list.isEmpty() ? super.description() : super.description() + "\n\n" + Messages.get( this, "knows", list );
+		return list.isEmpty() ? super.description() : super.description() + "\n\n" + Messages.get( this, "knows", list ) + "\n\n" + Messages.get( this, ranged() ? "habit_far" : "habit" );
 	}
 
 	// ───── 기술을 쓰는 차례 ─────
@@ -386,9 +391,14 @@ public class DarkShadow extends Champion implements ChampionStrike.PhantomHost {
 	@Override
 	protected float[] weights() {
 		ArrayList<Trick> k = known();
-		float[] w = new float[k.size()];
+		float[] w = new float[k.size() + 2];
 		int d = Dungeon.level.distance( pos, enemy.pos );
-		for (int i = 0; i < w.length; i++){
+		if (d >= 3 && !rooted){
+			boolean hurt = pelted >= HT / 6;
+			if (enemy == Dungeon.hero && still >= LINGER || hurt && !ranged()) w[k.size()] = 60;
+			if (hurt && ranged()) w[k.size() + 1] = 60;
+		}
+		for (int i = 0; i < k.size(); i++){
 			Trick t = k.get( i );
 			if (d < t.near || d > t.far) continue;
 			w[i] = 3;
@@ -416,6 +426,7 @@ public class DarkShadow extends Champion implements ChampionStrike.PhantomHost {
 			case FOREST_WAND: case GUIDING_LIGHT: case METEOR: case JUDGMENT: case DARK_CUT: case CHIPS: case SPIRIT_HAWK: return 2 + more;
 			case WEAPON: case EAST: case SNIPE: case WARDEN: case WARP_BEACON: case GUST: case PENTAGRAM: case SHADE_HAND: case SOUL_MARK:
 			case TWO_WEAPONS: case CHALLENGE: case ASCENDED: case RESONANCE: case SPIRIT_VOLLEY: case FLYING: case GRAIL: return 2 + (t == Trick.TWO_WEAPONS || t == Trick.ASCENDED ? more : 0);
+			case UNDERFOOT:                                                                      return 2 + more;
 			case SEAL: case CLOAK: case HEROIC_LEAP: case BLOOD_DIVE: case CAPSULE: case RELIC: case SURGE: case THROW: return 1 + more;
 			default: return 1;
 		}
@@ -423,7 +434,7 @@ public class DarkShadow extends Champion implements ChampionStrike.PhantomHost {
 
 	@Override
 	protected boolean use( int m ) {
-		Trick t = known().get( m );
+		Trick t = at( m );
 		total = beats( t );
 		combo = total - 1;
 		relic = t == Trick.RELIC ? pickRelic() : null;
@@ -435,17 +446,148 @@ public class DarkShadow extends Champion implements ChampionStrike.PhantomHost {
 
 	@Override
 	protected boolean beat( int m, int left ) {
-		return m >= 0 && m < known().size() && play( known().get( m ), total - 1 - left );
+		Trick t = at( m );
+		if (t == null) return false;
+		int i = total - 1 - left;
+		//멀리서 쏘는 기술은 박자마다 다른 자리에서
+		if (ranged() && i > 0 && t.far >= 99 && t != Trick.UNDERFOOT && !slips( t )) shift();
+		return play( t, i );
 	}
 
-	private Trick doing(){ return move >= 0 && move < known().size() ? known().get( move ) : Trick.DARK_CUT; }
+	//배운 기술 뒤에 그림자 스스로의 기술 둘
+	private Trick at( int m ){
+		int n = known().size();
+		return m < 0 || m > n + 1 ? null : m < n ? known().get( m ) : m == n ? Trick.UNDERFOOT : Trick.SPLIT;
+	}
+
+	private Trick doing(){ return at( move ) != null ? at( move ) : Trick.DARK_CUT; }
 
 	private void shout( String s ){
 		if (sprite != null && (sprite.visible || Dungeon.level.heroFOV[pos])) sprite.showStatus( CharSprite.WARNING, s + "!" );
 	}
 
+	// ───── 가만히 서서 주고받지 않게 (12-27, 사용자 요청) ─────
+
+	private static final int LINGER = 4;      //한자리에서 이만큼 버티면 등 뒤로 스며 나옴
+	private int spot = -1;                    //영웅이 머무는 칸
+	private float still = 0, seenAt = -1;     //그 칸에 머문 턴
+	private int pelted = 0;                   //떨어져서 맞은 피해 (갈라지면 0부터)
+	private int side = 1;                     //맴도는 쪽
+
+	private void watch(){
+		float now = Actor.now(), gap = now - seenAt;
+		seenAt = now;
+		if (Dungeon.hero.pos != spot){
+			spot = Dungeon.hero.pos;
+			still = 0;
+		} else if (gap > 0 && gap < 10) still += gap;
+	}
+
+	//적을 곧게 겨눌 수 있는 자리인지
+	private static boolean clear( int from, int to ){
+		ArrayList<Integer> path = between( from, to, 0 );
+		return !path.isEmpty() && end( path ) == to;
+	}
+
+	//적의 둘레를 도는 한 걸음 (없으면 -1)
+	private int flank(){
+		int w = Dungeon.level.width(), e = enemy.pos, best = -1, way = 0;
+		float ax = pos % w - e % w, ay = pos / w - e / w, score = 0;
+		if (Random.Int( 6 ) == 0) side = -side;
+		for (int n : PathFinder.NEIGHBOURS8){
+			int c = pos + n;
+			if (!free( c ) || Dungeon.level.avoid[c]) continue;
+			int d = Dungeon.level.distance( c, e );
+			if (d < 3 || d > 7 || !clear( c, e )) continue;
+			float bx = c % w - e % w, by = c / w - e / w;
+			float turn = (float) ((ax * by - ay * bx) / Math.sqrt( (ax * ax + ay * ay) * (bx * bx + by * by) ));
+			float s = turn * side * 10 - Math.abs( d - 5 ) * 0.5f + Random.Float( 0.8f );
+			if (best == -1 || s > score){
+				best = c;
+				score = s;
+				way = turn * side < 0 ? -1 : 1;
+			}
+		}
+		if (way < 0) side = -side;   //벽에 막히면 되돌아 돎
+		return best;
+	}
+
+	//쏘기 직전에 한 걸음 비켜 다른 각도에서 겨눔 (시간은 쓰지 않음)
+	private void shift(){
+		if (rooted || Dungeon.level.distance( pos, enemy.pos ) < 3) return;
+		int to = flank(), old = pos;
+		if (to == -1) return;
+		move( to );
+		moveSprite( old, pos );
+	}
+
+	@Override
+	protected boolean roam() {
+		if (rooted) return false;
+		int to = flank(), old = pos;
+		if (to == -1) return false;
+		move( to );
+		spend( 1 / speed() );
+		return moveSprite( old, pos );
+	}
+
+	//바닥으로 스며들었다가 다른 자리에서 일어남
+	private void sink( int to ){
+		int old = pos;
+		if (Dungeon.level.heroFOV[old]) CellEmitter.get( old ).burst( ShadowParticle.UP, 6 );
+		pos = to;
+		sprite.place( to );
+		sprite.alpha( 0 );
+		if (sprite.parent != null) sprite.parent.add( new AlphaTweener( sprite, 1, 0.35f ) );
+		else sprite.alpha( 1 );
+		if (Dungeon.level.heroFOV[to]) CellEmitter.get( to ).burst( ShadowParticle.UP, 8 );
+		if (Dungeon.level.heroFOV[old] || Dungeon.level.heroFOV[to]) Sample.INSTANCE.play( Assets.Sounds.CURSED, 0.7f, 1.3f );
+		Dungeon.level.occupyCell( this );
+	}
+
+	//적 둘레에서 서로 다른 각도로 겨눌 자리들. 첫 자리는 지금 있는 쪽과 멀리
+	private ArrayList<Integer> posts( int n ){
+		int e = enemy.pos;
+		ArrayList<Integer> all = new ArrayList<>(), out = new ArrayList<>();
+		for (int c : ring( e, 4, 6 )) if (free( c ) && !Dungeon.level.avoid[c] && clear( c, e )) all.add( c );
+		Random.shuffle( all );
+		for (int i = 0; i < n; i++){
+			int best = -1;
+			double far = i == 0 ? -1 : 0.45;
+			for (int c : all){
+				double d = i == 0 ? Math.min( 1.2, turned( c, pos ) ) : 9;
+				//맞은편에 서면 같은 줄이 되므로 줄끼리의 각도로 봄
+				for (int o : out){ double t = turned( c, o ); d = Math.min( d, Math.min( t, Math.PI - t ) ); }
+				if (d > far){ far = d; best = c; }
+			}
+			if (best == -1) break;
+			out.add( best );
+		}
+		return out;
+	}
+
+	//적에게서 본 두 자리 사이의 각도 (0~π)
+	private double turned( int a, int b ){
+		int w = Dungeon.level.width(), e = enemy.pos;
+		double t = Math.abs( Math.atan2( a / w - e / w, a % w - e % w ) - Math.atan2( b / w - e / w, b % w - e % w ) );
+		return t > Math.PI ? 2 * Math.PI - t : t;
+	}
+
+	//갈라진 그림자들이 쏘는 것
+	private static Style bolt(){
+		Hero h = Dungeon.hero;
+		switch (h.heroClass){
+			case HUNTRESS:     return Style.ARROW;
+			case MAGE:         return h.another ? Style.ARCANE : staffStyle();
+			case ELEMENTALIST: return Random.element( SPIRITS );
+			case GAMBLER:      return Style.GOLD;
+			default:           return h.another ? Style.VIOLET : Style.SHADOW;
+		}
+	}
+
 	@Override
 	protected boolean act() {
+		watch();
 		if (stance > 0 && paralysed == 0 && !ChampionStrike.pending( this )){
 			if (--stance > 0){
 				spend( TICK );
@@ -459,7 +601,7 @@ public class DarkShadow extends Champion implements ChampionStrike.PhantomHost {
 		if (combo == 0 && wait <= 1 && !ChampionStrike.pending( this ) && Dungeon.level instanceof CitadelSquareLevel){
 			Champion f = ((CitadelSquareLevel) Dungeon.level).helper();
 			if (f != null && fieldOfView != null && fieldOfView.length == Dungeon.level.length()){
-				if (fieldOfView[f.pos] && Random.Int( 3 ) == 0) enemy = f;
+				if (fieldOfView[f.pos] && still < LINGER && Random.Int( 3 ) == 0) enemy = f;
 				else if (fieldOfView[Dungeon.hero.pos] && Dungeon.hero.invisible <= 0) enemy = Dungeon.hero;
 			}
 		}
@@ -472,6 +614,7 @@ public class DarkShadow extends Champion implements ChampionStrike.PhantomHost {
 	@Override
 	protected int guard( int dmg, Object src ) {
 		dmg = SparedGrace.dealt( this, dmg, src );
+		if (Dungeon.level.distance( pos, Dungeon.hero.pos ) >= 3) pelted += dmg;
 		if (stance <= 0) return dmg;
 		soaked += dmg;
 		if (sprite != null && Dungeon.level.heroFOV[pos]){
@@ -947,9 +1090,23 @@ public class DarkShadow extends Champion implements ChampionStrike.PhantomHost {
 
 			// ── 사냥꾼 ──
 			case BOW: case NATURES_POWER: {
+				boolean quick = t == Trick.NATURES_POWER;
+				//곧은 화살 → 부채꼴 → 화살비 (자연의 힘은 곧은 화살 사이에 부채꼴)
+				if (i % 3 == (quick ? 2 : 1)){
+					cast();
+					aim( Style.ARROW, fan( second ? 5 : 3, 20, 14 ), quick ? 18 : 24, quick ? 28 : 36, 0 ).art( Art.ARROWS, pos, e );
+					return true;
+				}
+				if (!quick && i % 3 == 2){
+					ArrayList<Integer> near = ring( e, 1, 2 ), cells = new ArrayList<>();
+					cells.add( e );
+					for (int n = Math.round( near.size() * 0.45f ); n > 0 && !near.isEmpty(); n--) cells.add( near.remove( Random.Int( near.size() ) ) );
+					cast();
+					aim( Style.ARROW, cells, 24, 36, 0 );
+					return true;
+				}
 				ArrayList<Integer> path = line( e, 24 );
 				if (path.isEmpty()) return false;
-				boolean quick = t == Trick.NATURES_POWER;
 				cast();
 				aim( Style.ARROW, path, quick ? 18 : 26, quick ? 28 : 38, 0 ).art( Art.ARROW, pos, end( path ) );
 				return true;
@@ -960,7 +1117,7 @@ public class DarkShadow extends Champion implements ChampionStrike.PhantomHost {
 					ArrayList<Integer> path = line( e, 24 );
 					if (path.isEmpty()) return false;
 					aim( Style.ARROW, path, 32, 46, 0 ).art( Art.ARROW, pos, end( path ) );
-				} else aim( Style.ARROW, fan( second ? 5 : 3, 24, 12 ), 26, 38, 0 );
+				} else aim( Style.ARROW, fan( second ? 5 : 3, 24, 12 ), 26, 38, 0 ).art( Art.ARROWS, pos, e );
 				return true;
 			case WARDEN:
 				cast();
@@ -1286,6 +1443,41 @@ public class DarkShadow extends Champion implements ChampionStrike.PhantomHost {
 			case DARK_CUT:
 				cut( Style.SHADOW, 3, 100, 26, 38, FxSheet.E_ARC, Way.ARC );
 				return true;
+
+			// ── 그림자 스스로의 기술 ──
+			case UNDERFOOT: {
+				if (i > 0){
+					//달아나면 뒤쫓고, 곁에 있으면 이어서 벰
+					if (Dungeon.level.distance( pos, e ) >= 3 && rush( Style.SHADOW, 1, true, 26, 38, FxSheet.E_LINES ) != null) return true;
+					cut( Style.SHADOW, 2, 130, 26, 38, FxSheet.E_ARC, Way.ARC );
+					return true;
+				}
+				int to = behind();
+				if (to == -1 || rooted) return false;
+				still = 0;
+				pelted = 0;
+				sink( to );
+				aim( Style.SHADOW, cone( e, 2, 130 ), 30, 44, 0 ).fx( FxSheet.E_ARC, Way.ARC, pos, e );
+				return true;
+			}
+			case SPLIT: {
+				ArrayList<Integer> at = rooted ? new ArrayList<Integer>() : posts( second ? 3 : 2 );
+				if (at.isEmpty()) return false;
+				pelted = 0;
+				sink( at.get( 0 ) );
+				cast();
+				Style s = bolt();
+				float k = at.size() == 1 ? 1f : 0.7f;
+				for (int from : at){
+					ArrayList<Integer> path = between( from, e, 3 );
+					int lo = Math.round( 28 * k ), hi = Math.round( 42 * k );
+					ChampionStrike c = from == pos ? aim( s, path, lo, hi, 0 ) : ChampionStrike.aim( this, s, path, lo, hi, 0 );
+					if (s == Style.ARROW) c.art( Art.ARROW, from, end( path ) );
+					else c.fx( streak( s ) != null ? streak( s ) : FxSheet.E_LINES, Way.STREAK, from, end( path ) );
+					if (from != pos && sprite instanceof DarkShadowSprite && Dungeon.level.heroFOV[from]) ((DarkShadowSprite) sprite).echo( from, e, c );
+				}
+				return true;
+			}
 		}
 		return false;
 	}
@@ -1370,6 +1562,9 @@ public class DarkShadow extends Champion implements ChampionStrike.PhantomHost {
 		b.put( "total", total );
 		b.put( "stance", stance );
 		b.put( "soaked", soaked );
+		b.put( "spot", spot );
+		b.put( "still", still );
+		b.put( "pelted", pelted );
 	}
 
 	@Override
@@ -1379,5 +1574,8 @@ public class DarkShadow extends Champion implements ChampionStrike.PhantomHost {
 		total = Math.max( 1, b.getInt( "total" ) );
 		stance = b.getInt( "stance" );
 		soaked = b.getInt( "soaked" );
+		spot = b.getInt( "spot" );
+		still = b.getFloat( "still" );
+		pelted = b.getInt( "pelted" );
 	}
 }
