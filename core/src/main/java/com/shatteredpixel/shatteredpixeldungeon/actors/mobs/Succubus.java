@@ -53,6 +53,11 @@ import java.util.ArrayList;
 public class Succubus extends Mob {
 
 	private int blinkCooldown = 0;
+
+	//모드: 이번에 걷지 않고 순간이동할지 (예지의 부적)
+	boolean aboutToBlink( int target ){
+		return fieldOfView[target] && Dungeon.level.distance( pos, target ) > 2 && blinkCooldown <= 0;
+	}
 	
 	{
 		spriteClass = SuccubusSprite.class;

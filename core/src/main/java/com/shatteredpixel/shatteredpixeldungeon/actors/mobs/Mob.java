@@ -696,9 +696,32 @@ public abstract class Mob extends Char {
 	}
 
 	protected boolean getCloser( int target ) {
+		int step = nextStep( target );
+		if (step != -1) {
+			move( step );
+			return true;
+		} else {
+			return false;
+		}
+	}
+
+	//모드: 돌아다니다 영웅을 알아챌지의 운. 예지의 부적이 미리 정해 두면 그대로 씀 (Foretold)
+	float omen = -1;
+	private float noticeRoll(){
+		float roll = omen >= 0 ? omen : Random.Float();
+		omen = -1;
+		return roll;
+	}
+
+	//모드: 외워 둔 길 (Foretold가 잠깐 베껴 썼다가 되돌림)
+	PathFinder.Path route(){ return path; }
+	void route( PathFinder.Path p ){ path = p; }
+
+	//모드: 다음에 내디딜 칸만 셈 (-1이면 못 감). 예지의 부적이 미리 볼 때도 씀 (Foretold)
+	protected int nextStep( int target ) {
 		
 		if (rooted || target == pos || !Dungeon.level.insideMap(target)) {
-			return false;
+			return -1;
 		}
 
 		int step = -1;
@@ -797,7 +820,7 @@ public abstract class Mob extends Char {
 						//check if first cell of shorter path is valid. If it is, use new shorter path. Otherwise do nothing and wait.
 						path = ignoreChars;
 						if (!cellIsPathable(ignoreChars.getFirst())) {
-							return false;
+							return -1;
 						}
 					} else {
 						path = full;
@@ -808,15 +831,10 @@ public abstract class Mob extends Char {
 			if (path != null) {
 				step = path.removeFirst();
 			} else {
-				return false;
+				return -1;
 			}
 		}
-		if (step != -1) {
-			move( step );
-			return true;
-		} else {
-			return false;
-		}
+		return step;
 	}
 	
 	protected boolean getFurther( int target ) {
@@ -1454,7 +1472,7 @@ public abstract class Mob extends Char {
 
 		@Override
 		public boolean act( boolean enemyInFOV, boolean justAlerted ) {
-			if (enemyInFOV && (justAlerted || Random.Float() < detectionChance(enemy))) {
+			if (enemyInFOV && (justAlerted || noticeRoll() < detectionChance(enemy))) {
 
 				return noticeEnemy();
 

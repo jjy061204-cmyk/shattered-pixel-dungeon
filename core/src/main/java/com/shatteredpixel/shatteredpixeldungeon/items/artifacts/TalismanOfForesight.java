@@ -132,16 +132,6 @@ public class TalismanOfForesight extends Artifact {
 		return desc;
 	}
 
-	//모드: 유물수집가의 '뒤집힌 죽음' — 가득 찬 충전을 모두 써서 죽음을 예지로 되돌림
-	public boolean spendVision(){
-		if (charge < chargeCap) return false;
-		charge = 0;
-		partialCharge = 0;
-		{ Talent.onArtifactUsed(Dungeon.hero); com.shatteredpixel.shatteredpixeldungeon.actors.hero.CollectorBonus.onUse(Dungeon.hero, TalismanOfForesight.class); }
-		updateQuickslot();
-		return true;
-	}
-
 	private float maxDist(){
 		return Math.min(5 + 2*level(), (charge-3)/1.08f);
 	}

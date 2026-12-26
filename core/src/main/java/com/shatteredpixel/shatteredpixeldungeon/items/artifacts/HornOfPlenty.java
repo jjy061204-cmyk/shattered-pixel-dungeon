@@ -23,7 +23,12 @@ package com.shatteredpixel.shatteredpixeldungeon.items.artifacts;
 
 import com.shatteredpixel.shatteredpixeldungeon.scenes.CellSelector;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
-import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.RelicPhantoms;
+import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Invisibility;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Ghoul;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
+import com.shatteredpixel.shatteredpixeldungeon.effects.SwallowFX;
+import com.shatteredpixel.shatteredpixeldungeon.mechanics.Ballistica;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.CollectorBonus;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Badges;
@@ -53,6 +58,7 @@ import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
 import com.shatteredpixel.shatteredpixeldungeon.windows.WndBag;
 import com.watabou.noosa.audio.Sample;
 import com.watabou.utils.Bundle;
+import com.watabou.utils.Callback;
 
 import java.util.ArrayList;
 
@@ -76,9 +82,10 @@ public class HornOfPlenty extends Artifact {
 	public static final String AC_SNACK = "SNACK";
 	public static final String AC_EAT = "EAT";
 	public static final String AC_STORE = "STORE";
-	//모드: 유물수집가의 '만찬' — 상을 차려 적을 꾐
-	public static final String AC_FEAST = "FEAST";
-	public static final int FEAST_COST = 3;
+	//모드: 유물수집가의 '삼키는 뿔' — 약해진 적을 삼켜 음식으로 바꿈
+	public static final String AC_SWALLOW = "SWALLOW";
+	public static final int SWALLOW_COST = 2, SWALLOW_REACH = 3;
+	public static final float SWALLOW_LIMIT = 0.25f;
 
 	@Override
 	public ArrayList<String> actions( Hero hero ) {
@@ -89,7 +96,7 @@ public class HornOfPlenty extends Artifact {
 			actions.add(AC_EAT);
 		}
 		if (CollectorBonus.active(hero, HornOfPlenty.class)) {
-			actions.add(AC_FEAST);
+			actions.add(AC_SWALLOW);
 		}
 		if (isEquipped( hero ) && level() < levelCap && !cursed) {
 			actions.add(AC_STORE);
@@ -131,11 +138,11 @@ public class HornOfPlenty extends Artifact {
 
 			GameScene.selectItem(itemSelector);
 
-		} else if (action.equals(AC_FEAST)){
+		} else if (action.equals(AC_SWALLOW)){
 
 			if (!CollectorBonus.active(hero, HornOfPlenty.class)) return;
-			if (charge < FEAST_COST)  GLog.i( Messages.get(this, "feast_charge", FEAST_COST) );
-			else                      GameScene.selectCell(table);
+			if (charge < SWALLOW_COST) GLog.i( Messages.get(this, "swallow_charge", SWALLOW_COST) );
+			else                       GameScene.selectCell(prey);
 
 		}
 	}
@@ -147,33 +154,64 @@ public class HornOfPlenty extends Artifact {
 		else                    image = ItemSpriteSheet.ARTIFACT_HORN1;
 	}
 
-	//상을 차릴 자리
-	private final CellSelector.Listener table = new CellSelector.Listener() {
+	//삼킬 적 고르기
+	private final CellSelector.Listener prey = new CellSelector.Listener() {
 		@Override
 		public void onSelect(Integer cell) {
-			if (cell == null) return;
+			if (cell == null || charge < SWALLOW_COST) return;
 			Hero hero = Dungeon.hero;
-			if (!Dungeon.level.heroFOV[cell] || Dungeon.level.distance(hero.pos, cell) > 5
-					|| !Dungeon.level.passable[cell] || Actor.findChar(cell) != null){
-				GLog.w( Messages.get(HornOfPlenty.class, "feast_cell") );
-				return;
+			int at = cell;
+			Char ch = Actor.findChar(cell);
+			if (!(ch instanceof Mob) || ch.alignment != Char.Alignment.ENEMY || !Dungeon.level.heroFOV[cell]){
+				GLog.w( Messages.get(HornOfPlenty.class, "swallow_none") );
+			} else if (Dungeon.level.distance(hero.pos, cell) > SWALLOW_REACH
+					|| new Ballistica(hero.pos, cell, Ballistica.STOP_TARGET | Ballistica.STOP_SOLID).collisionPos != at){
+				GLog.w( Messages.get(HornOfPlenty.class, "swallow_far", SWALLOW_REACH) );
+			} else if (Char.hasProp(ch, Char.Property.BOSS) || Char.hasProp(ch, Char.Property.MINIBOSS) || Char.hasProp(ch, Char.Property.IMMOVABLE)){
+				GLog.w( Messages.get(HornOfPlenty.class, "swallow_big") );
+			} else if (ch.HP > ch.HT * SWALLOW_LIMIT){
+				GLog.w( Messages.get(HornOfPlenty.class, "swallow_strong", Math.round(100*SWALLOW_LIMIT)) );
+			} else {
+				swallow(hero, (Mob) ch);
 			}
-			charge -= FEAST_COST;
-			refreshImage();
-			{ Talent.onArtifactUsed(hero); CollectorBonus.onUse(hero, HornOfPlenty.class); }
-			RelicPhantoms.Feast.serve(cell, 6 + level()/2);
-			hero.sprite.operate(cell);
-			hero.busy();
-			hero.spendAndNext(1f);
-			Sample.INSTANCE.play(Assets.Sounds.PLANT, 1f, 0.8f);
-			updateQuickslot();
 		}
 
 		@Override
 		public String prompt() {
-			return Messages.get(HornOfPlenty.class, "feast_prompt");
+			return Messages.get(HornOfPlenty.class, "swallow_prompt");
 		}
 	};
+
+	private void swallow( final Hero hero, Mob mob ){
+		charge -= SWALLOW_COST;
+		refreshImage();
+		{ Talent.onArtifactUsed(hero); CollectorBonus.onUse(hero, HornOfPlenty.class); }
+		Invisibility.dispel(hero);
+		final Food dish = HornMenu.dish(mob);
+		final boolean room = dish.collect();
+
+		hero.sprite.zap(mob.pos);
+		SwallowFX.show(mob.sprite, hero.sprite, new Callback() {
+			@Override
+			public void call() {
+				//삼키고 나서 음식이 나옴
+				if (room) GameScene.pickUp(dish, hero.pos);
+			}
+		});
+		Sample.INSTANCE.play(Assets.Sounds.DRINK, 1f, 0.55f);
+		Sample.INSTANCE.playDelayed(Assets.Sounds.EAT, 0.35f, 1f, 0.8f);
+
+		//처치한 것으로 침 (경험치·전리품). 구울은 삼켜지면 다시 일어나지 못함
+		GLog.p( Messages.get(this, "swallowed", mob.name(), dish.name()) );
+		mob.HP = 0;
+		mob.die(mob instanceof Ghoul ? Ghoul.GhoulLifeLink.class : hero);
+		if (mob.sprite != null) mob.sprite.killAndErase();
+
+		if (!room) Dungeon.level.drop(dish, hero.pos).sprite.drop();
+		hero.busy();
+		hero.spendAndNext(1f);
+		updateQuickslot();
+	}
 
 	public void doEatEffect(Hero hero, int chargesToUse){
 		int satietyPerCharge = (int) (Hunger.STARVING/5f);

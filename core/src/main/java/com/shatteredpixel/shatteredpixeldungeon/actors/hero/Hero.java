@@ -1088,6 +1088,8 @@ public class Hero extends Char {
 	}
 	
 	private void ready() {
+		//모드: 유물수집가의 예지의 부적 — 조작을 받기 전에 적들의 다음 턴을 미리 셈
+		java.util.ArrayList<com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Foretold> omens = CollectorBonus.foresee( this );
 		if (sprite.looping()) sprite.idle();
 		curAction = null;
 		damageInterrupt = true;
@@ -1098,6 +1100,7 @@ public class Hero extends Char {
 		AttackIndicator.updateState();
 		
 		GameScene.ready();
+		if (omens != null) com.shatteredpixel.shatteredpixeldungeon.effects.ForesightFX.show( omens );
 		//check statistics to see if vault warned?
 		//or just used shared prefs?
 		if (Dungeon.level instanceof VaultLevel

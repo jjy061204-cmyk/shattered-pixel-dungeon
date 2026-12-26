@@ -1213,6 +1213,8 @@ public abstract class Level implements Bundlable {
 	}
 	
 	public void occupyCell( Char ch ){
+		com.shatteredpixel.shatteredpixeldungeon.actors.buffs.StoppedPlace.step( ch );   //모드: 유물수집가의 모래시계 '멈춘 자리'
+
 		if (!ch.isImmune(Web.class) && Blob.volumeAt(ch.pos, Web.class) > 0){
 			blobs.get(Web.class).clear(ch.pos);
 			Web.affectChar( ch );

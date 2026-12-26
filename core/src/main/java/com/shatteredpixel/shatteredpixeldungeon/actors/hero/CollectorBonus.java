@@ -17,17 +17,15 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.FlavourBuff;
-import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Hunger;
-import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Invulnerability;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.MagicImmune;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Roots;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.SoulShackle;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Foretold;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.RelicPhantoms;
 import com.shatteredpixel.shatteredpixeldungeon.effects.CellEmitter;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Chains;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Effects;
-import com.shatteredpixel.shatteredpixeldungeon.effects.Speck;
 import com.shatteredpixel.shatteredpixeldungeon.effects.particles.LeafParticle;
 import com.shatteredpixel.shatteredpixeldungeon.effects.particles.ShadowParticle;
 import com.shatteredpixel.shatteredpixeldungeon.items.Heap;
@@ -49,7 +47,6 @@ import com.shatteredpixel.shatteredpixeldungeon.levels.Terrain;
 import com.shatteredpixel.shatteredpixeldungeon.levels.VaultLevel;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
-import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
 import com.watabou.noosa.audio.Sample;
 import com.watabou.utils.PathFinder;
@@ -59,13 +56,13 @@ import java.util.ArrayList;
 
 // - 대도의 팔찌 '그림자 손': 보이는 곳에 떨어진 아이템을 충전 1로 그 자리에서 손에 넣음 (grab)
 // - 그림자 망토 '남겨 둔 그림자': 은신한 자리에 그림자가 남아 적의 눈을 끎. 그림자를 누르면 자리를 바꿈 (CloakOfShadows, RelicPhantoms.LeftShadow)
-// - 풍요의 뿔 '만찬': 충전 3으로 상을 차림. 산 적들이 싸움을 잊고 몰려와 먹다가 배가 불러 잠듦 (HornOfPlenty, RelicPhantoms.Feast)
+// - 풍요의 뿔 '삼키는 뿔': 충전 2로 체력이 얼마 남지 않은 적을 통째로 삼키고 그 적에게 어울리는 음식을 내놓음 (HornOfPlenty)
 // - 피의 성배 '생명의 저울': 잃은 피가 성배에 고여 가득 차면 적과 체력 비율을 맞바꿈 (ChaliceOfBlood)
 // - 말린 장미 '빙의': 유령이 적의 몸에 깃들어 잠시 그 몸으로 싸움 (DriedRose, RosePossession)
 // - 에테르 사슬 '영혼의 족쇄': 끌려온 적이 곁의 다른 적과 이어져 피해를 나눔 (SoulShackle)
 // - 자연의 신발 '뿌리길': 풀 위에서 다른 풀로 옮겨 감, 신발의 힘이 닿은 자리에 키 큰 풀이 자람 (SandalsOfNature)
-// - 예지의 부적 '뒤집힌 죽음': 충전이 가득하면 죽을 만한 피해가 예지였던 것이 됨 (foreseeDeath, Char.damage)
-// - 시간의 모래시계 '되감기': 몇 턴 전의 자리와 체력으로 되돌아감 (TimekeepersHourglass)
+// - 예지의 부적 '한 수 앞': 보이는 적이 다음 턴에 내디딜 자리와 다음 공격의 명중 여부가 미리 보임 (foresee, Foretold, ForesightFX, Char.fate)
+// - 시간의 모래시계 '멈춘 자리': 3x3 타일의 시간만 멈춤. 멈춘 동안 적이 받은 피해는 풀릴 때 한꺼번에 (TimekeepersHourglass, StoppedPlace)
 // - 불안정한 마법서 '옮겨 적기': 직접 읽은 주문서가 여백에 적혀, 책을 읽을 때 골라 읽을 수 있음 (UnstableSpellbook)
 // - 연금술 도구 상자 '만물 분해': 함정·바리케이드·책장·석상·식물을 분해해 에너지로 (AlchemistsToolkit)
 // - 해골 열쇠 '문에서 문으로': 눈앞의 문을 지나온 다른 문과 이음 (SkeletonKey)
@@ -174,26 +171,12 @@ public class CollectorBonus {
 		if (!cells.isEmpty()) Dungeon.observe();
 	}
 
-	// ───────────────────────── 예지의 부적: 뒤집힌 죽음 ─────────────────────────
+	// ───────────────────────── 예지의 부적: 한 수 앞 ─────────────────────────
 
-	//영웅이 쓰러질 만한 피해를 입기 직전 (Char.damage). 그 장면을 예지로 되돌렸으면 true
-	public static boolean foreseeDeath( Char ch, Object src ){
-		if (!(ch instanceof Hero) || src instanceof Hunger) return false;
-		Hero hero = (Hero) ch;
-		if (!active( hero, TalismanOfForesight.class )) return false;
-		TalismanOfForesight t = hero.belongings.getItem( TalismanOfForesight.class );
-		if (!t.spendVision()) return false;
-		Buff.affect( hero, Invulnerability.class, 1f );
-		GameScene.flash( 0x80FFFFFF );
-		Sample.INSTANCE.play( Assets.Sounds.SCAN, 1f, 0.7f );
-		Sample.INSTANCE.play( Assets.Sounds.TELEPORT, 0.8f, 0.6f );
-		if (hero.sprite != null){
-			hero.sprite.showStatus( CharSprite.POSITIVE, text( "foreseen" ) );
-			hero.sprite.emitter().burst( Speck.factory( Speck.LIGHT ), 8 );
-		}
-		GLog.p( text( "foreseen_log" ) );
-		hero.interrupt();
-		return true;
+	//영웅의 차례가 시작될 때마다 (Hero.ready). 부적이 없으면 null
+	public static ArrayList<Foretold> foresee( Hero hero ){
+		if (!active( hero, TalismanOfForesight.class ) || !hero.isAlive()) return null;
+		return Foretold.look( hero );
 	}
 
 	// ───────────────────────── 피의 성배: 생명의 저울 ─────────────────────────
