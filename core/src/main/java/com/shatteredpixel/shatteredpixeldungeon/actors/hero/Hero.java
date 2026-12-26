@@ -717,6 +717,10 @@ public class Hero extends Char {
 
 	@Override
 	public String defenseVerb() {
+		//모드: 인도자의 랜턴이 마법을 막음
+		String warded = com.shatteredpixel.shatteredpixeldungeon.items.artifacts.GuidingLantern.blockVerb( this );
+		if (warded != null) return warded;
+
 		Combo.ParryTracker parry = buff(Combo.ParryTracker.class);
 		if (parry != null){
 			parry.parried = true;
@@ -1816,6 +1820,8 @@ public class Hero extends Char {
 	public int defenseProc( Char enemy, int damage ) {
 		Talent.onHeroDefended( this, enemy );
 
+		//모드: 인도자의 랜턴 — 인접한 적의 공격을 무디게 하고 눈을 멀게 함
+		damage = com.shatteredpixel.shatteredpixeldungeon.items.artifacts.GuidingLantern.onStruck( this, enemy, damage );
 		//모드: 에테르 갑주의 에테르 가시
 		com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.magicknight.EtherArmor.onHeroDefended( this, enemy );
 		//모드: 마도사 정전기 장막·칼날 고리

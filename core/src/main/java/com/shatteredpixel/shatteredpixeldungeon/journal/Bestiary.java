@@ -224,13 +224,17 @@ public enum Bestiary {
 				Skeleton.class, Thief.class, DM100.class, Guard.class, Necromancer.class,
 				Bat.class, Brute.class, Shaman.RedShaman.class, Shaman.BlueShaman.class, Shaman.PurpleShaman.class, Spinner.class, DM200.class,
 				Ghoul.class, Elemental.FireElemental.class, Elemental.FrostElemental.class, Elemental.ShockElemental.class, Warlock.class, Monk.class, Golem.class,
-				RipperDemon.class, DemonSpawner.class, Succubus.class, Eye.class, Scorpio.class);
+				RipperDemon.class, DemonSpawner.class, Succubus.class, Eye.class, Scorpio.class,
+				com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel.RoyalKnight.class, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel.RoyalHalberdier.class, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel.RoyalCrossbow.class);
 
 		BOSSES.addEntities(Goo.class,
 				Tengu.class,
 				com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Archmage.class,
 				Pylon.class, DM300.class,
 				DwarfKing.class,
+				//모드: 왕도 (뒤집힌 던전의 지상)
+				com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel.RoyalCommander.class, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel.TowerArchmage.class, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel.GuildMaster.class, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel.ElfArcher.class,
+				com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel.ChosenHero.class, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel.Saint.class, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel.Dragoon.class, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel.Astrologer.class,
 				YogDzewa.Larva.class, YogFist.BurningFist.class, YogFist.SoiledFist.class, YogFist.RottingFist.class, YogFist.RustedFist.class,YogFist.BrightFist.class, YogFist.DarkFist.class, YogDzewa.class);
 
 		UNIVERSAL.addEntities(Wraith.class, Piranha.class, Mimic.class, GoldenMimic.class, EbonyMimic.class, Statue.class, GuardianTrap.Guardian.class, SentryRoom.Sentry.class);

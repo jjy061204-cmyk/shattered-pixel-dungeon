@@ -48,9 +48,14 @@ public class Light extends FlavourBuff {
 		}
 	}
 	
+	//모드: 횃불이든 인도자의 랜턴이든 빛을 두르고 있는지
+	public static boolean lit( Char ch ){
+		return ch.buff( Light.class ) != null || ch.buff( com.shatteredpixel.shatteredpixeldungeon.items.artifacts.GuidingLantern.Glow.class ) != null;
+	}
+
 	@Override
 	public void detach() {
-		target.viewDistance = Dungeon.level.viewDistance;
+		if (target.buff( com.shatteredpixel.shatteredpixeldungeon.items.artifacts.GuidingLantern.Glow.class ) == null) target.viewDistance = Dungeon.level.viewDistance;
 		Dungeon.observe();
 		super.detach();
 	}
@@ -72,6 +77,6 @@ public class Light extends FlavourBuff {
 	@Override
 	public void fx(boolean on) {
 		if (on) target.sprite.add(CharSprite.State.ILLUMINATED);
-		else target.sprite.remove(CharSprite.State.ILLUMINATED);
+		else if (!lit( target )) target.sprite.remove(CharSprite.State.ILLUMINATED);
 	}
 }

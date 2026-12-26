@@ -120,6 +120,7 @@ public class Dungeon {
 		ENCH_STONE,
 		INT_STONE,
 		TRINKET_CATA,
+		MANA_POTIONS, //모드: 마도사의 마나 물약
 		LAB_ROOM, //actually a room, but logic is the same
 
 		//Health potion sources
@@ -295,6 +296,7 @@ public class Dungeon {
 		Blacksmith.Quest.reset();
 		Imp.Quest.reset();
 		com.shatteredpixel.shatteredpixeldungeon.levels.SanctuaryQuest.reset();
+		com.shatteredpixel.shatteredpixeldungeon.levels.CitadelLevel.clearRecord();
 		com.shatteredpixel.shatteredpixeldungeon.levels.Routes.reset();
 		com.shatteredpixel.shatteredpixeldungeon.levels.DimensionChapter.reset();
 
@@ -431,6 +433,12 @@ public class Dungeon {
 		} else if (branch == SanctuaryBossLevel.BRANCH) {
 			//모드: 이차원의 성소 2층 (수호자의 방)
 			level = new SanctuaryBossLevel();
+		} else if (branch == com.shatteredpixel.shatteredpixeldungeon.levels.CitadelStreetLevel.BRANCH) {
+			//모드: 왕도 (뒤집힌 던전의 지상) — 성 아래 거리
+			level = new com.shatteredpixel.shatteredpixeldungeon.levels.CitadelStreetLevel();
+		} else if (branch == com.shatteredpixel.shatteredpixeldungeon.levels.CitadelSquareLevel.BRANCH) {
+			//모드: 왕도 — 왕의 광장 (직업별 보스)
+			level = new com.shatteredpixel.shatteredpixeldungeon.levels.CitadelSquareLevel();
 		} else {
 			level = new DeadEndLevel();
 		}
@@ -522,7 +530,7 @@ public class Dungeon {
 	public static boolean interfloorTeleportAllowed(){
 		if (Dungeon.level.locked
 				|| Dungeon.level instanceof MiningLevel || Dungeon.level instanceof VaultLevel
-				|| Dungeon.level instanceof ModernLevel
+				|| Dungeon.level instanceof ModernLevel || Dungeon.level instanceof com.shatteredpixel.shatteredpixeldungeon.levels.CitadelLevel
 				|| ((Dungeon.level instanceof com.shatteredpixel.shatteredpixeldungeon.levels.SanctuaryLevel
 					|| Dungeon.level instanceof com.shatteredpixel.shatteredpixeldungeon.levels.SanctuaryBossLevel)
 					&& !com.shatteredpixel.shatteredpixeldungeon.levels.SanctuaryQuest.completed)
@@ -573,8 +581,7 @@ public class Dungeon {
 			}
 		}
 		
-		Light light = hero.buff( Light.class );
-		hero.viewDistance = light == null ? level.viewDistance : Math.max( Light.DISTANCE, level.viewDistance );
+		hero.viewDistance = !Light.lit( hero ) ? level.viewDistance : Math.max( Light.DISTANCE, level.viewDistance );
 		
 		hero.curAction = hero.lastAction = null;
 
@@ -620,6 +627,13 @@ public class Dungeon {
 
 	}
 	
+	//모드: 마도사의 던전에는 다섯 층마다 마나 물약이 하나 (남은 층이 줄수록 확률이 올라 넷째 층에서는 반드시)
+	public static boolean manaNeeded() {
+		if (!AnotherMode.isMagus( hero )) return false;
+		int left = 1 - (LimitedDrops.MANA_POTIONS.count - depth / 5);
+		return left > 0 && Random.Int( 5 - depth % 5 ) < left;
+	}
+
 	public static boolean souNeeded() {
 		int souLeftThisSet;
 		//3 SOU each floor set
@@ -747,6 +761,7 @@ public class Dungeon {
 			Blacksmith	.Quest.storeInBundle( quests );
 			Imp			.Quest.storeInBundle( quests );
 			com.shatteredpixel.shatteredpixeldungeon.levels.SanctuaryQuest.storeInBundle( quests );
+			com.shatteredpixel.shatteredpixeldungeon.levels.CitadelLevel.store( quests );
 			com.shatteredpixel.shatteredpixeldungeon.levels.Routes.storeInBundle( quests );
 			com.shatteredpixel.shatteredpixeldungeon.levels.DimensionChapter.storeInBundle( quests );
 			bundle.put( QUESTS, quests );
@@ -857,6 +872,7 @@ public class Dungeon {
 				Blacksmith.Quest.restoreFromBundle( quests );
 				Imp.Quest.restoreFromBundle( quests );
 				com.shatteredpixel.shatteredpixeldungeon.levels.SanctuaryQuest.restoreFromBundle( quests );
+				com.shatteredpixel.shatteredpixeldungeon.levels.CitadelLevel.restore( quests );
 				com.shatteredpixel.shatteredpixeldungeon.levels.Routes.restoreFromBundle( quests );
 			} else {
 				Ghost.Quest.reset();
@@ -864,6 +880,7 @@ public class Dungeon {
 				Blacksmith.Quest.reset();
 				Imp.Quest.reset();
 				com.shatteredpixel.shatteredpixeldungeon.levels.SanctuaryQuest.reset();
+				com.shatteredpixel.shatteredpixeldungeon.levels.CitadelLevel.clearRecord();
 				com.shatteredpixel.shatteredpixeldungeon.levels.Routes.reset();
 			}
 			

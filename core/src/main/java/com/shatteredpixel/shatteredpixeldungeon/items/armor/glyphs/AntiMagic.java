@@ -115,8 +115,7 @@ public class AntiMagic extends Armor.Glyph {
 		RESISTS.add( WandOfPrismaticLight.class );
 		RESISTS.add( WandOfTransfusion.class );
 		RESISTS.add( WandOfWarding.Ward.class );
-		//모드: 마도사의 마법과 갇힌 대마법사의 마법
-		RESISTS.add( com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageCast.SpellDamage.class );
+		//모드: 갇힌 대마법사의 마법 (마도사의 마법은 속성 피해라 여기에 없음)
 		RESISTS.add( com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Archmage.RawMagic.class );
 
 		RESISTS.add( ChaliceOfBlood.class );

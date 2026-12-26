@@ -105,7 +105,7 @@ public class Foretold {
 		}
 
 		if (mob.state == mob.HUNTING && inView && !mob.isCharmedBy( foe ) && mob.canAttack( foe )){
-			if (foe == hero && Dungeon.level.heroFOV[homePos] && !telegraphs()) blow = Char.foreseeHit( mob, hero, accuracy( hero ) ) ? HIT : MISS;
+			if (foe == hero && Dungeon.level.heroFOV[homePos] && !telegraphs()) blow = !warded( hero ) && Char.foreseeHit( mob, hero, accuracy( hero ) ) ? HIT : MISS;
 			at = Float.MAX_VALUE;
 			return;
 		}
@@ -118,6 +118,11 @@ public class Foretold {
 		}
 		mob.pos = cell = step;
 		at += 1f / mob.speed();
+	}
+
+	//인도자의 랜턴에 막힐 마법인지 (떨어져서 쏠 때만)
+	private boolean warded( Hero hero ){
+		return !Dungeon.level.adjacent( mob.pos, hero.pos ) && com.shatteredpixel.shatteredpixeldungeon.items.artifacts.GuidingLantern.wards( mob, hero );
 	}
 
 	//때리기 전에 스스로 예고하는 적은 표식을 붙이지 않음

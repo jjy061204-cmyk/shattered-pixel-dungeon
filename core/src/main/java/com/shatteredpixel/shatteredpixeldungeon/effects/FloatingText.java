@@ -117,6 +117,10 @@ public class FloatingText extends RenderedTextBlock {
 	//모드: 지역 정령의 생명·수정 피해
 	public static int LIFE_DMG   = 34;
 	public static int CRYSTAL_DMG= 35;
+	//모드: 마도사의 마력(무색)·강철·별 피해 (여섯째 줄)
+	public static int MANA_DMG   = 90;
+	public static int STEEL_DMG  = 91;
+	public static int STAR_DMG   = 92;
 
 	//currency icons
 	public static int GOLD      = 23;

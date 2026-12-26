@@ -653,7 +653,8 @@ public class GameScene extends PixelScene {
 		if (InterlevelScene.mode != InterlevelScene.Mode.NONE) {
 			if (Dungeon.depth == Statistics.deepestFloor
 					&& (InterlevelScene.mode == InterlevelScene.Mode.DESCEND || InterlevelScene.mode == InterlevelScene.Mode.FALL)) {
-				if (com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.on()) GLog.h(Messages.get(com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.class, "climb"), com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.floor());
+				if (com.shatteredpixel.shatteredpixeldungeon.levels.CitadelLevel.here()) GLog.h(Messages.get(com.shatteredpixel.shatteredpixeldungeon.levels.CitadelLevel.class, "surface"));
+				else if (com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.on()) GLog.h(Messages.get(com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.class, "climb"), com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.floor());
 				else GLog.h(Messages.get(this, "descend"), Dungeon.depth);
 				Sample.INSTANCE.play(Assets.Sounds.DESCEND);
 				

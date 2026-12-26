@@ -527,7 +527,7 @@ public class MageArts {
 				if (hurt( hero, ch, MageSpell.IRON_CHAIN, 1f )){
 					int d = Dungeon.level.distance( hero.pos, ch.pos );
 					//보스는 절반만 끌려오므로 두 배로
-					if (d > 1) WandOfBlastWave.throwChar( ch, new Ballistica( ch.pos, hero.pos, Ballistica.STOP_TARGET | Ballistica.STOP_SOLID ), Char.hasProp( ch, Char.Property.BOSS ) ? 2 * (d - 1) - 1 : d - 1, false, false, MAGIC );
+					if (d > 1) WandOfBlastWave.throwChar( ch, new Ballistica( ch.pos, hero.pos, Ballistica.STOP_TARGET | Ballistica.STOP_SOLID ), Char.hasProp( ch, Char.Property.BOSS ) ? 2 * (d - 1) - 1 : d - 1, false, false, PUSH );
 					Buff.prolong( ch, Roots.class, 3f );
 				}
 				done( hero );
@@ -716,7 +716,7 @@ public class MageArts {
 					@Override
 					public int compare( Char a, Char o ){ return Dungeon.level.distance( cell, a.pos ) - Dungeon.level.distance( cell, o.pos ); }
 				} );
-				for (Char ch : near) if (ch.pos != cell && !Char.hasProp( ch, Char.Property.IMMOVABLE )) WandOfBlastWave.throwChar( ch, new Ballistica( ch.pos, cell, Ballistica.STOP_TARGET | Ballistica.STOP_SOLID ), 3, false, false, MAGIC );
+				for (Char ch : near) if (ch.pos != cell && !Char.hasProp( ch, Char.Property.IMMOVABLE )) WandOfBlastWave.throwChar( ch, new Ballistica( ch.pos, cell, Ballistica.STOP_TARGET | Ballistica.STOP_SOLID ), 3, false, false, PUSH );
 				MageFX.after( hero.sprite, 0.46f, new Callback() {
 					@Override
 					public void call(){
@@ -785,7 +785,7 @@ public class MageArts {
 					boolean alive = hurt( hero, ch, MageSpell.SOUL_REAP, 1f );
 					if (alive && !boss( ch ) && ch.HP <= ch.HT * REAP){
 						ch.sprite.showStatus( 0xBC6CF8, Messages.get( MageArts.class, "reaped" ) );
-						ch.damage( ch.HP + ch.shielding(), MAGIC );
+						MageCast.strike( ch, ch.HP + ch.shielding(), School.ECLIPSE );
 						if (!ch.isAlive()){
 							alive = false;
 							MagusTalents.onSpellKill( hero, ch );
@@ -1246,7 +1246,7 @@ public class MageArts {
 				} );
 				for (Char ch : near){
 					if (in.contains( ch ) && !hurt( hero, ch, spell, 1f )) continue;
-					if (ch.pos != cell && !Char.hasProp( ch, Char.Property.IMMOVABLE )) WandOfBlastWave.throwChar( ch, new Ballistica( ch.pos, cell, Ballistica.STOP_TARGET | Ballistica.STOP_SOLID ), 1, false, false, MAGIC );
+					if (ch.pos != cell && !Char.hasProp( ch, Char.Property.IMMOVABLE )) WandOfBlastWave.throwChar( ch, new Ballistica( ch.pos, cell, Ballistica.STOP_TARGET | Ballistica.STOP_SOLID ), 1, false, false, PUSH );
 				}
 			} else for (Char ch : in){
 				if (spell == MageSpell.QUICKSAND && ch.flying) continue;

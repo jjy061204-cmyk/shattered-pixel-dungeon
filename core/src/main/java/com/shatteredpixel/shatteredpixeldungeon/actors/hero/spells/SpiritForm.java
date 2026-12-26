@@ -247,6 +247,11 @@ public class SpiritForm extends ClericSpell {
 			Buff.affect(Dungeon.hero, Swiftthistle.TimeBubble.class).reset(artifactLevel());
 			Dungeon.hero.spendAndNext(1f);
 
+		} else if (effect instanceof com.shatteredpixel.shatteredpixeldungeon.items.artifacts.GuidingLantern){
+			Buff.affect(Dungeon.hero, com.shatteredpixel.shatteredpixeldungeon.items.artifacts.GuidingLantern.Glow.class).borrow(artifactLevel());
+			Talent.onArtifactUsed(Dungeon.hero);
+			Dungeon.hero.spendAndNext(1f);
+
 		} else if (effect instanceof UnstableSpellbook){
 			((UnstableSpellbook) effect).doReadEffect(Dungeon.hero);
 

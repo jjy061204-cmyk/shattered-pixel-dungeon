@@ -1,1 +1,1 @@
-n03_maguswater
+p25_champ[0-7]

@@ -262,6 +262,10 @@ public abstract class Level implements Bundlable {
 				Dungeon.LimitedDrops.TRINKET_CATA.drop();
 				addItemToSpawn( new TrinketCatalyst());
 			}
+			if ( Dungeon.manaNeeded() ){   //모드
+				Dungeon.LimitedDrops.MANA_POTIONS.count++;
+				addItemToSpawn( new com.shatteredpixel.shatteredpixeldungeon.items.potions.ManaPotion() );
+			}
 			
 			if (Dungeon.depth > 1) {
 				//50% chance of getting a level feeling
