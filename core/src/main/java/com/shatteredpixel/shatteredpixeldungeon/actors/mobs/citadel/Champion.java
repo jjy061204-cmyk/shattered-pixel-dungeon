@@ -66,7 +66,8 @@ public abstract class Champion extends Mob implements ChampionStrike.Struck {
 		}
 	}
 
-	protected static boolean strong(){ return Dungeon.isChallenged( Challenges.STRONGER_BOSSES ); }
+	//강한 보스 도전: 체력 1.25배, 예고 공격 피해 1.15배, 첫 국면의 틈이 한 턴 짧음
+	public static boolean strong(){ return Dungeon.isChallenged( Challenges.STRONGER_BOSSES ); }
 
 	protected void hp( int base ){ HP = HT = strong() ? base * 5 / 4 : base; }
 
@@ -153,7 +154,7 @@ public abstract class Champion extends Mob implements ChampionStrike.Struck {
 					if (m < 0) break;
 					combo = 0;
 					move = m;
-					wait = Math.max( 1, pace() - (strong() ? 1 : 0) );
+					wait = pace() > 2 && strong() ? 2 : pace();
 					if (use( m )){
 						last = m;
 						return true;
