@@ -159,11 +159,12 @@ public class HornOfPlenty extends Artifact {
 		public void onSelect(Integer cell) {
 			if (cell == null || charge < SWALLOW_COST) return;
 			Hero hero = Dungeon.hero;
+			int at = cell;
 			Char ch = Actor.findChar(cell);
 			if (!(ch instanceof Mob) || ch.alignment != Char.Alignment.ENEMY || !Dungeon.level.heroFOV[cell]){
 				GLog.w( Messages.get(HornOfPlenty.class, "swallow_none") );
 			} else if (Dungeon.level.distance(hero.pos, cell) > SWALLOW_REACH
-					|| new Ballistica(hero.pos, cell, Ballistica.STOP_TARGET | Ballistica.STOP_SOLID).collisionPos != cell){
+					|| new Ballistica(hero.pos, cell, Ballistica.STOP_TARGET | Ballistica.STOP_SOLID).collisionPos != at){
 				GLog.w( Messages.get(HornOfPlenty.class, "swallow_far", SWALLOW_REACH) );
 			} else if (Char.hasProp(ch, Char.Property.BOSS) || Char.hasProp(ch, Char.Property.MINIBOSS) || Char.hasProp(ch, Char.Property.IMMOVABLE)){
 				GLog.w( Messages.get(HornOfPlenty.class, "swallow_big") );

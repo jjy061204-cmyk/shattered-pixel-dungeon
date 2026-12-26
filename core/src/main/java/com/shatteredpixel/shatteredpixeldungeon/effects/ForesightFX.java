@@ -34,7 +34,7 @@ public class ForesightFX {
 				for (Foretold o : omens){
 					CharSprite look = o.mob.sprite;
 					if (look == null || look.parent == null || !o.mob.isAlive()) continue;
-					if (o.cell != -1) GameScene.groundEffect( new Shade( look, o.mob.pos, o.cell, turn ) );
+					if (o.cell != -1) GameScene.floorEffect( new Shade( look, o.mob.pos, o.cell, turn ) );
 					if (o.blow != Foretold.NONE) GameScene.effect( new Mark( look, o.blow == Foretold.HIT, turn ) );
 				}
 			}

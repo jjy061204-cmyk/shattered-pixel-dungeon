@@ -27,7 +27,7 @@ public class StillSand extends Image {
 		PointF p = DungeonTilemap.tileCenterToWorld( cell );
 		x = p.x - SIZE / 2f;
 		y = p.y - SIZE / 2f;
-		GameScene.groundEffect( this );
+		GameScene.floorEffect( this );
 		for (int i = 0; i < GRAINS; i++) GameScene.effect( new Grain( p, i / (float) GRAINS ) );
 	}
 

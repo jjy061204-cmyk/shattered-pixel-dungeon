@@ -117,9 +117,9 @@ public class TimekeepersHourglass extends Artifact {
 			else GameScene.show(
 						new WndOptions(new ItemSprite(this),
 								Messages.titleCase(name()),
-								Messages.get(this, "prompt"),
+								Messages.get(this, "prompt") + (CollectorBonus.active(hero, TimekeepersHourglass.class) ? "\n\n" + Messages.get(this, "prompt_place", StoppedPlace.TURNS, PLACE_COST) : ""),
 								CollectorBonus.active(hero, TimekeepersHourglass.class)
-										? new String[]{ Messages.get(this, "stasis"), Messages.get(this, "freeze"), Messages.get(this, "place", PLACE_COST) }
+										? new String[]{ Messages.get(this, "stasis"), Messages.get(this, "freeze"), Messages.get(this, "place") }
 										: new String[]{ Messages.get(this, "stasis"), Messages.get(this, "freeze") }) {
 							@Override
 							protected boolean enabled(int index) {
