@@ -409,6 +409,7 @@ public abstract class Champion extends Mob implements ChampionStrike.Struck, Cit
 		beaten();
 		yell( Messages.get( this, "fallen" ) );
 		GLog.w( Messages.get( Champion.class, "kneel", Messages.titleCase( name() ) ) );
+		next();   //제 공격 동작이 끊겼으면 그 끝을 기다리던 차례를 넘김
 	}
 
 	@Override
@@ -530,6 +531,7 @@ public abstract class Champion extends Mob implements ChampionStrike.Struck, Cit
 			sprite.showStatus( CharSprite.NEUTRAL, Messages.get( Champion.class, "withdraw" ) );
 		}
 		yell( Messages.get( this, "retreat" ) );
+		next();   //제 공격 동작이 끊겼으면 그 끝을 기다리던 차례를 넘김
 	}
 
 	//그림자가 스러짐: 영웅 곁에 남아 있음

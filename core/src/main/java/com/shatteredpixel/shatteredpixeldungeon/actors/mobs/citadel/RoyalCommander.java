@@ -117,7 +117,7 @@ public class RoyalCommander extends Champion {
 
 	@Override
 	public void onStrike( boolean hit, int from ) {
-		if (sprite != null && enemy != null && (move == SLASHES || stance == 0)) sprite.attack( enemy.pos, null );
+		if (sprite != null && enemy != null && (move == SLASHES || stance == 0)) sprite.swing( enemy.pos );
 	}
 
 	@Override

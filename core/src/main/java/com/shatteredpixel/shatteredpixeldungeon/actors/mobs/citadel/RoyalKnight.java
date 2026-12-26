@@ -131,6 +131,7 @@ public class RoyalKnight extends Mob implements CitadelSprites.Fallen {
 			sprite.showStatus( CharSprite.NEUTRAL, Messages.get( RoyalKnight.class, "downed" ) );
 		}
 		if (Dungeon.level.heroFOV[pos]) GLog.i( Messages.get( RoyalKnight.class, "kneel", Messages.titleCase( name() ) ) );
+		next();   //제 공격 동작이 끊겼으면 그 끝을 기다리던 차례를 넘김
 	}
 
 	//쓰러뜨린 몫은 무릎을 꿇을 때 받음 (Mob.destroy 와 같은 셈)
