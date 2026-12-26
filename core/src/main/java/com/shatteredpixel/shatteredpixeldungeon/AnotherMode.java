@@ -189,8 +189,18 @@ public class AnotherMode {
 		return Dungeon.hero != null && Dungeon.hero.another && Dungeon.hero.heroClass == cls;
 	}
 
+	//영웅 갑옷을 다른 직업에게서 빌려 입는 영웅 (테이머·소환사 ← 전사, 유물수집가·도박사·마스터 ← 도적): 설명의 직업 이름을 자기 것으로
+	private static String borrowedArmor( String key, String value ){
+		Hero h = Dungeon.hero;
+		if (h == null || h.heroClass == null || !(key.equals( "items.armor.warriorarmor.desc" ) || key.equals( "items.armor.roguearmor.desc" ))) return value;
+		if (h.heroClass != HeroClass.TAMER && h.heroClass != HeroClass.COLLECTOR && h.heroClass != HeroClass.GAMBLER) return value;
+		String t = h.another && supported( h.heroClass ) ? title( h.heroClass ) : h.heroClass.title();
+		return value.replace( "전사는", t + "는" ).replace( "도적은", t + "는" ).replace( "the Warrior", "the " + Messages.titleCase( t ) ).replace( "the Rogue", "the " + Messages.titleCase( t ) );
+	}
+
 	public static String reword( String key, String value ){
 		if (value == null) return value;
+		value = borrowedArmor( key, value );
 		for (String k : ARMOR_KEYS) if (key.startsWith( k )){
 			if (view( HeroClass.WARRIOR )) for (String[] r : KNIGHT_WORDS) value = value.replace( r[0], r[1] );
 			else if (view( HeroClass.MAGE )) for (String[] r : MAGUS_WORDS) value = value.replace( r[0], r[1] );

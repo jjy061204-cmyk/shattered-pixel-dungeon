@@ -21,6 +21,18 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.items.artifacts;
 
+import com.shatteredpixel.shatteredpixeldungeon.tiles.CustomTilemap;
+import com.shatteredpixel.shatteredpixeldungeon.scenes.CellSelector;
+import com.shatteredpixel.shatteredpixeldungeon.plants.Rotberry;
+import com.shatteredpixel.shatteredpixeldungeon.plants.Plant;
+import com.shatteredpixel.shatteredpixeldungeon.levels.traps.Trap;
+import com.shatteredpixel.shatteredpixeldungeon.levels.Terrain;
+import com.shatteredpixel.shatteredpixeldungeon.levels.Level;
+import com.shatteredpixel.shatteredpixeldungeon.effects.Speck;
+import com.shatteredpixel.shatteredpixeldungeon.effects.FloatingText;
+import com.shatteredpixel.shatteredpixeldungeon.effects.CellEmitter;
+import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
+import com.shatteredpixel.shatteredpixeldungeon.actors.hero.CollectorBonus;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.MagicImmune;
@@ -56,6 +68,79 @@ public class AlchemistsToolkit extends Artifact {
 
 	public static final String AC_BREW = "BREW";
 	public static final String AC_ENERGIZE = "ENERGIZE";
+	//모드: 유물수집가의 '만물 분해' — 곁의 지형지물을 에너지로 (한 층에 정해진 횟수만)
+	public static final String AC_DISMANTLE = "DISMANTLE";
+	public static final int DISMANTLE_MAX = 4;
+	private int brokenFloor = -1, brokenCount = 0;
+
+	private int dismantlesLeft(){
+		int floor = Dungeon.depth * 10 + Dungeon.branch;
+		return brokenFloor == floor ? Math.max(0, DISMANTLE_MAX - brokenCount) : DISMANTLE_MAX;
+	}
+
+	//그 칸을 분해하면 나오는 에너지 (0 = 분해할 수 없음)
+	private static int energyIn( int cell ){
+		Level l = Dungeon.level;
+		Trap t = l.traps.get(cell);
+		if (t != null && t.visible && t.active && t.disarmedByActivation) return 2;
+		Plant p = l.plants.get(cell);
+		if (p != null) return p instanceof Rotberry ? 0 : 2;
+		//층에 따로 그려 넣은 그림이 덮인 칸은 지형만 바꾸면 어긋나 보임
+		for (CustomTilemap c : l.customTiles) if (covers(c, cell)) return 0;
+		for (CustomTilemap c : l.customWalls) if (covers(c, cell)) return 0;
+		switch (l.map[cell]){
+			case Terrain.BARRICADE: case Terrain.STATUE: case Terrain.STATUE_SP: return 2;
+			case Terrain.BOOKSHELF: return 1;
+			default: return 0;
+		}
+	}
+
+	private static boolean covers( CustomTilemap c, int cell ){
+		int x = cell % Dungeon.level.width(), y = cell / Dungeon.level.width();
+		return x >= c.tileX && y >= c.tileY && x < c.tileX + c.tileW && y < c.tileY + c.tileH;
+	}
+
+	private final CellSelector.Listener breaker = new CellSelector.Listener() {
+		@Override
+		public void onSelect(Integer cell) {
+			if (cell == null) return;
+			Hero hero = Dungeon.hero;
+			int energy = Dungeon.level.adjacent(hero.pos, cell) && Actor.findChar(cell) == null ? energyIn(cell) : 0;
+			if (energy <= 0){
+				GLog.w( Messages.get(AlchemistsToolkit.class, "dismantle_target") );
+				return;
+			}
+			Level l = Dungeon.level;
+			if (l.traps.get(cell) != null && l.traps.get(cell).active){
+				l.traps.get(cell).disarm();
+			} else if (l.plants.get(cell) != null){
+				l.uproot(cell);
+			} else {
+				Level.set(cell, l.map[cell] == Terrain.STATUE_SP ? Terrain.EMPTY_SP : Terrain.EMPTY);
+			}
+			GameScene.updateMap(cell);
+			int left = dismantlesLeft();
+			brokenFloor = Dungeon.depth * 10 + Dungeon.branch;
+			brokenCount = DISMANTLE_MAX - left + 1;
+			charge += energy;
+			{ Talent.onArtifactUsed(hero); CollectorBonus.onUse(hero, AlchemistsToolkit.class); }
+			CellEmitter.get(cell).burst(Speck.factory(Speck.WOOL), 6);
+			CellEmitter.center(cell).burst(Speck.factory(Speck.STAR), 4);
+			Sample.INSTANCE.play(Assets.Sounds.EVOKE, 0.8f, 1.2f);
+			Sample.INSTANCE.play(Assets.Sounds.SHATTER, 0.6f, 0.8f);
+			hero.sprite.showStatusWithIcon(0x44CCFF, Integer.toString(energy), FloatingText.ENERGY);
+			hero.sprite.operate(cell);
+			Dungeon.observe();
+			GameScene.updateFog();
+			hero.spendAndNext(1f);
+			updateQuickslot();
+		}
+
+		@Override
+		public String prompt() {
+			return Messages.get(AlchemistsToolkit.class, "dismantle_prompt", dismantlesLeft());
+		}
+	};
 
 	private float warmUpDelay;
 
@@ -67,6 +152,9 @@ public class AlchemistsToolkit extends Artifact {
 			if (level() < levelCap) {
 				actions.add(AC_ENERGIZE);
 			}
+		}
+		if (CollectorBonus.active(hero, AlchemistsToolkit.class)) {
+			actions.add(AC_DISMANTLE);
 		}
 		return actions;
 	}
@@ -87,6 +175,12 @@ public class AlchemistsToolkit extends Artifact {
 				Game.switchScene(AlchemyScene.class);
 			}
 			
+		} else if (action.equals(AC_DISMANTLE)){
+			if (!CollectorBonus.active(hero, AlchemistsToolkit.class)) return;
+			if (warmUpDelay > 0)                GLog.w( Messages.get(this, "not_ready") );
+			else if (dismantlesLeft() <= 0)     GLog.w( Messages.get(this, "dismantle_spent", DISMANTLE_MAX) );
+			else                                GameScene.selectCell(breaker);
+
 		} else if (action.equals(AC_ENERGIZE)){
 			if (!isEquipped(hero))              GLog.i( Messages.get(this, "need_to_equip") );
 			else if (cursed)                    GLog.w( Messages.get(this, "cursed") );
@@ -204,17 +298,25 @@ public class AlchemistsToolkit extends Artifact {
 	}
 	
 	private static final String WARM_UP = "warm_up";
+	private static final String BROKEN_FLOOR = "broken_floor";
+	private static final String BROKEN_COUNT = "broken_count";
 	
 	@Override
 	public void storeInBundle(Bundle bundle) {
 		super.storeInBundle(bundle);
 		bundle.put(WARM_UP, warmUpDelay);
+		bundle.put(BROKEN_FLOOR, brokenFloor);
+		bundle.put(BROKEN_COUNT, brokenCount);
 	}
 	
 	@Override
 	public void restoreFromBundle(Bundle bundle) {
 		super.restoreFromBundle(bundle);
 		warmUpDelay = bundle.getFloat(WARM_UP);
+		if (bundle.contains(BROKEN_FLOOR)){
+			brokenFloor = bundle.getInt(BROKEN_FLOOR);
+			brokenCount = bundle.getInt(BROKEN_COUNT);
+		}
 	}
 	
 	public class kitEnergy extends ArtifactBuff {
@@ -233,9 +335,6 @@ public class AlchemistsToolkit extends Artifact {
 				}
 				updateQuickslot();
 			}
-
-			//모드: 유물수집가는 일정 턴마다 연금술 에너지를 얻음
-			if (!cursed && target instanceof Hero) com.shatteredpixel.shatteredpixeldungeon.actors.hero.CollectorBonus.toolkitTick((Hero) target);
 
 			spend(TICK);
 			return true;

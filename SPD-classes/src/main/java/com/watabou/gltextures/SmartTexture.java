@@ -67,8 +67,20 @@ public class SmartTexture extends Texture {
 	public void filter(int minMode, int maxMode) {
 		fModeMin = minMode;
 		fModeMax = maxMode;
-		if (id != -1)
+		stale = true;
+	}
+
+	//모드: 게임 진행 스레드에서 그림을 만들면(전설 소환수 등) 그 자리에서 GL을 부를 수 없으므로,
+	// 거르는 방식은 적어 두기만 하고 다음에 이 그림을 묶을 때(그리는 스레드) 넣음
+	private boolean stale = false;
+
+	@Override
+	public void bind() {
+		super.bind();
+		if (stale) {
+			stale = false;
 			super.filter( fModeMin, fModeMax );
+		}
 	}
 
 	@Override

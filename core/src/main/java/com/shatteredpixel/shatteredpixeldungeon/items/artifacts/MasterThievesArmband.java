@@ -21,6 +21,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.items.artifacts;
 
+import com.shatteredpixel.shatteredpixeldungeon.actors.hero.CollectorBonus;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Challenges;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
@@ -117,6 +118,16 @@ public class MasterThievesArmband extends Artifact {
 
 			if (target == null) {
 				return;
+			//모드: 유물수집가의 '그림자 손' — 멀리 떨어진 아이템도 집음 (곁의 적은 그대로 훔침)
+			} else if (CollectorBonus.active(curUser, MasterThievesArmband.class) && CollectorBonus.canGrab(curUser, target)
+					&& !(Dungeon.level.adjacent(curUser.pos, target) && Actor.findChar(target) != null)){
+				if (CollectorBonus.grab(curUser, target)) {
+					charge--;
+					exp += 2;
+					{ Talent.onArtifactUsed(curUser); CollectorBonus.onUse(curUser, MasterThievesArmband.class); }
+					checkLevelUp();
+					Item.updateQuickslot();
+				}
 			} else if (!Dungeon.level.adjacent(curUser.pos, target) || Actor.findChar(target) == null){
 				GLog.w( Messages.get(MasterThievesArmband.class, "no_target") );
 			} else {
@@ -185,12 +196,7 @@ public class MasterThievesArmband extends Artifact {
 							charge--;
 							exp += 3;
 							{ Talent.onArtifactUsed(Dungeon.hero); com.shatteredpixel.shatteredpixeldungeon.actors.hero.CollectorBonus.onUse(Dungeon.hero, MasterThievesArmband.class); }
-							while (exp >= (10 + Math.round(3.33f * level())) && level() < levelCap) {
-								exp -= 10 + Math.round(3.33f * level());
-								Catalog.countUse(MasterThievesArmband.class);
-								GLog.p(Messages.get(MasterThievesArmband.class, "level_up"));
-								upgrade();
-							}
+							checkLevelUp();
 							Item.updateQuickslot();
 							curUser.next();
 						}
@@ -203,9 +209,18 @@ public class MasterThievesArmband extends Artifact {
 
 		@Override
 		public String prompt() {
-			return Messages.get(MasterThievesArmband.class, "prompt");
+			return Messages.get(MasterThievesArmband.class, CollectorBonus.active(curUser, MasterThievesArmband.class) ? "prompt_hand" : "prompt");
 		}
 	};
+
+	private void checkLevelUp(){
+		while (exp >= (10 + Math.round(3.33f * level())) && level() < levelCap) {
+			exp -= 10 + Math.round(3.33f * level());
+			Catalog.countUse(MasterThievesArmband.class);
+			GLog.p(Messages.get(MasterThievesArmband.class, "level_up"));
+			upgrade();
+		}
+	}
 
 	//counter of 0 for attempt but no success, 1 for success
 	public static class StolenTracker extends CounterBuff {
@@ -307,12 +322,7 @@ public class MasterThievesArmband extends Artifact {
 				GLog.i(Messages.get(MasterThievesArmband.class, "stole_item", item.name()));
 
 				{ Talent.onArtifactUsed(Dungeon.hero); com.shatteredpixel.shatteredpixeldungeon.actors.hero.CollectorBonus.onUse(Dungeon.hero, MasterThievesArmband.class); }
-				while (exp >= (10 + Math.round(3.33f * level())) && level() < levelCap) {
-					exp -= 10 + Math.round(3.33f * level());
-					Catalog.countUse(MasterThievesArmband.class);
-					GLog.p(Messages.get(MasterThievesArmband.class, "level_up"));
-					upgrade();
-				}
+				checkLevelUp();
 				updateQuickslot();
 				return true;
 			}

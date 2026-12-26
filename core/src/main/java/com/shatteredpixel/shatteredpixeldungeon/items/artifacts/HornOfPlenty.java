@@ -21,6 +21,10 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.items.artifacts;
 
+import com.shatteredpixel.shatteredpixeldungeon.scenes.CellSelector;
+import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.RelicPhantoms;
+import com.shatteredpixel.shatteredpixeldungeon.actors.hero.CollectorBonus;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Badges;
 import com.shatteredpixel.shatteredpixeldungeon.Challenges;
@@ -72,6 +76,9 @@ public class HornOfPlenty extends Artifact {
 	public static final String AC_SNACK = "SNACK";
 	public static final String AC_EAT = "EAT";
 	public static final String AC_STORE = "STORE";
+	//모드: 유물수집가의 '만찬' — 상을 차려 적을 꾐
+	public static final String AC_FEAST = "FEAST";
+	public static final int FEAST_COST = 3;
 
 	@Override
 	public ArrayList<String> actions( Hero hero ) {
@@ -80,6 +87,9 @@ public class HornOfPlenty extends Artifact {
 		if (isEquipped( hero ) && charge > 0) {
 			actions.add(AC_SNACK);
 			actions.add(AC_EAT);
+		}
+		if (CollectorBonus.active(hero, HornOfPlenty.class)) {
+			actions.add(AC_FEAST);
 		}
 		if (isEquipped( hero ) && level() < levelCap && !cursed) {
 			actions.add(AC_STORE);
@@ -121,8 +131,49 @@ public class HornOfPlenty extends Artifact {
 
 			GameScene.selectItem(itemSelector);
 
+		} else if (action.equals(AC_FEAST)){
+
+			if (!CollectorBonus.active(hero, HornOfPlenty.class)) return;
+			if (charge < FEAST_COST)  GLog.i( Messages.get(this, "feast_charge", FEAST_COST) );
+			else                      GameScene.selectCell(table);
+
 		}
 	}
+
+	private void refreshImage(){
+		if (charge >= 8)        image = ItemSpriteSheet.ARTIFACT_HORN4;
+		else if (charge >= 5)   image = ItemSpriteSheet.ARTIFACT_HORN3;
+		else if (charge >= 2)   image = ItemSpriteSheet.ARTIFACT_HORN2;
+		else                    image = ItemSpriteSheet.ARTIFACT_HORN1;
+	}
+
+	//상을 차릴 자리
+	private final CellSelector.Listener table = new CellSelector.Listener() {
+		@Override
+		public void onSelect(Integer cell) {
+			if (cell == null) return;
+			Hero hero = Dungeon.hero;
+			if (!Dungeon.level.heroFOV[cell] || Dungeon.level.distance(hero.pos, cell) > 5
+					|| !Dungeon.level.passable[cell] || Actor.findChar(cell) != null){
+				GLog.w( Messages.get(HornOfPlenty.class, "feast_cell") );
+				return;
+			}
+			charge -= FEAST_COST;
+			refreshImage();
+			{ Talent.onArtifactUsed(hero); CollectorBonus.onUse(hero, HornOfPlenty.class); }
+			RelicPhantoms.Feast.serve(cell, 6 + level()/2);
+			hero.sprite.operate(cell);
+			hero.busy();
+			hero.spendAndNext(1f);
+			Sample.INSTANCE.play(Assets.Sounds.PLANT, 1f, 0.8f);
+			updateQuickslot();
+		}
+
+		@Override
+		public String prompt() {
+			return Messages.get(HornOfPlenty.class, "feast_prompt");
+		}
+	};
 
 	public void doEatEffect(Hero hero, int chargesToUse){
 		int satietyPerCharge = (int) (Hunger.STARVING/5f);
@@ -158,10 +209,7 @@ public class HornOfPlenty extends Artifact {
 
 		Badges.validateFoodEaten();
 
-		if (charge >= 8)        image = ItemSpriteSheet.ARTIFACT_HORN4;
-		else if (charge >= 5)   image = ItemSpriteSheet.ARTIFACT_HORN3;
-		else if (charge >= 2)   image = ItemSpriteSheet.ARTIFACT_HORN2;
-		else                    image = ItemSpriteSheet.ARTIFACT_HORN1;
+		refreshImage();
 
 		updateQuickslot();
 	}
@@ -184,10 +232,7 @@ public class HornOfPlenty extends Artifact {
 					partialCharge = 0;
 				}
 
-				if (charge >= 8)        image = ItemSpriteSheet.ARTIFACT_HORN4;
-				else if (charge >= 5)   image = ItemSpriteSheet.ARTIFACT_HORN3;
-				else if (charge >= 2)   image = ItemSpriteSheet.ARTIFACT_HORN2;
-				else                    image = ItemSpriteSheet.ARTIFACT_HORN1;
+				refreshImage();
 
 				updateQuickslot();
 			}

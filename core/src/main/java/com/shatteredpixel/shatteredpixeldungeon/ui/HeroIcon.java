@@ -166,6 +166,13 @@ public class HeroIcon extends Image {
 
 	//모드: 어나더 마법사 '마도사' (12-25) — 192~219는 비어 있음(마법 아이콘은 12-26에 interfaces/mage_spells.png로 옮김), 갑옷 능력
 	public static final int MANA_RELEASE    = 220;
+	//모드: 테이머·소환사 갑옷 능력 (tools/art-src/tamer_arts/icons.py)
+	public static final int BEAST_RIDE      = 121;
+	public static final int STAMPEDE        = 122;
+	public static final int HUNT_CALL       = 123;
+	public static final int DIMENSION_GATE  = 124;
+	public static final int FORCED_PACT     = 125;
+	public static final int LEGEND_CALL     = 126;
 	//모드: 어나더 전사 '기사단장' — 자세 둘, 224~235 검술 기술 12개(SwordArt.ICON_BASE)
 	public static final int STANCE_ATTACK   = 221;
 	public static final int STANCE_GUARD    = 222;

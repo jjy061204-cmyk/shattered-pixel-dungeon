@@ -21,6 +21,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.items.artifacts;
 
+import com.shatteredpixel.shatteredpixeldungeon.actors.hero.CollectorBonus;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Blindness;
@@ -81,6 +82,14 @@ public class UnstableSpellbook extends Artifact {
 	public static final String AC_ADD = "ADD";
 
 	private final ArrayList<Class> scrolls = new ArrayList<>();
+	//모드: 유물수집가의 '옮겨 적기' — 마지막으로 직접 읽은 주문서 (책을 읽을 때 골라 읽고 나면 지워짐)
+	private Class<? extends Scroll> margin = null;
+
+	public void copyDown( Class<? extends Scroll> cls ){
+		margin = cls;
+		GLog.i( Messages.get(this, "copied", Messages.get(cls, "name")) );
+		updateQuickslot();
+	}
 
 	public UnstableSpellbook() {
 		super();
@@ -142,7 +151,40 @@ public class UnstableSpellbook extends Artifact {
 		}
 	}
 
-	public void doReadEffect(Hero hero){
+	public void doReadEffect(final Hero hero){
+		if (margin != null && CollectorBonus.active(hero, UnstableSpellbook.class)){
+			GameScene.show(new WndOptions(new ItemSprite(this),
+					Messages.titleCase(name()),
+					Messages.get(this, "margin_prompt"),
+					Messages.get(margin, "name"),
+					Messages.get(this, "margin_random")){
+				@Override
+				protected void onSelect(int index) {
+					if (index == 0) readMargin(hero);
+					else if (index == 1) readRandom(hero);
+				}
+			});
+			return;
+		}
+		readRandom(hero);
+	}
+
+	private void readMargin(Hero hero){
+		Scroll scroll = margin == null ? null : Reflection.newInstance(margin);
+		margin = null;
+		if (scroll == null || charge <= 0) return;
+		charge--;
+		scroll.anonymize();
+		scroll.talentChance = 0;
+		curItem = scroll;
+		curUser = hero;
+		checkForArtifactProc(hero, scroll);
+		scroll.doRead();
+		{ Talent.onArtifactUsed(hero); CollectorBonus.onUse(hero, UnstableSpellbook.class); }
+		updateQuickslot();
+	}
+
+	private void readRandom(Hero hero){
 		charge--;
 
 		Scroll scroll;
@@ -326,20 +368,27 @@ public class UnstableSpellbook extends Artifact {
 			desc += "\n\n" + Messages.get(this, "desc_empowered");
 		}
 
+		if (margin != null && CollectorBonus.active(Dungeon.hero, UnstableSpellbook.class)) {
+			desc += "\n\n" + Messages.get(this, "desc_margin", Messages.get(margin, "name"));
+		}
+
 		return desc;
 	}
 
 	private static final String SCROLLS =   "scrolls";
+	private static final String MARGIN =    "margin";
 
 	@Override
 	public void storeInBundle( Bundle bundle ) {
 		super.storeInBundle(bundle);
 		bundle.put( SCROLLS, scrolls.toArray(new Class[scrolls.size()]) );
+		if (margin != null) bundle.put( MARGIN, margin );
 	}
 
 	@Override
 	public void restoreFromBundle( Bundle bundle ) {
 		super.restoreFromBundle(bundle);
+		margin = bundle.contains(MARGIN) ? bundle.getClass(MARGIN) : null;
 		scrolls.clear();
 		if (bundle.contains(SCROLLS) && bundle.getClassArray(SCROLLS) != null) {
 			for (Class<?> scroll : bundle.getClassArray(SCROLLS)) {

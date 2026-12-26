@@ -21,6 +21,11 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.items.artifacts;
 
+import com.watabou.utils.BArray;
+import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfTeleportation;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Roots;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
+import com.shatteredpixel.shatteredpixeldungeon.actors.hero.CollectorBonus;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
@@ -60,6 +65,7 @@ import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
 import com.shatteredpixel.shatteredpixeldungeon.windows.WndBag;
 import com.watabou.noosa.audio.Sample;
 import com.watabou.utils.Bundle;
+import com.watabou.utils.PathFinder;
 import com.watabou.utils.PointF;
 import com.watabou.utils.Random;
 import com.watabou.utils.Reflection;
@@ -82,6 +88,9 @@ public class SandalsOfNature extends Artifact {
 
 	public static final String AC_FEED = "FEED";
 	public static final String AC_ROOT = "ROOT";
+	//모드: 유물수집가의 '뿌리길' — 풀에서 풀로 옮겨 감
+	public static final String AC_PATH = "PATH";
+	public static final int PATH_COST = 20;
 
 	public ArrayList<Class> seeds = new ArrayList<>();
 	public Class curSeedEffect = null;
@@ -133,6 +142,9 @@ public class SandalsOfNature extends Artifact {
 				&& charge >= seedChargeReqs.get(curSeedEffect)) {
 			actions.add(AC_ROOT);
 		}
+		if (CollectorBonus.active(hero, SandalsOfNature.class)) {
+			actions.add(AC_PATH);
+		}
 		return actions;
 	}
 
@@ -154,8 +166,48 @@ public class SandalsOfNature extends Artifact {
 			else {
 				GameScene.selectCell(cellSelector);
 			}
+		} else if (action.equals(AC_PATH) && CollectorBonus.active(hero, SandalsOfNature.class)){
+
+			if (!CollectorBonus.isGrass(hero.pos))  GLog.i( Messages.get(this, "path_stand") );
+			else if (charge < PATH_COST)            GLog.i( Messages.get(this, "path_charge", PATH_COST) );
+			else                                    GameScene.selectCell(pathfinder);
 		}
 	}
+
+	private final CellSelector.Listener pathfinder = new CellSelector.Listener() {
+		@Override
+		public void onSelect(Integer cell) {
+			if (cell == null) return;
+			Hero hero = Dungeon.hero;
+			if (cell == hero.pos || !CollectorBonus.isGrass(cell) || !(Dungeon.level.visited[cell] || Dungeon.level.mapped[cell])
+					|| !Dungeon.level.passable[cell] || Actor.findChar(cell) != null){
+				GLog.w( Messages.get(SandalsOfNature.class, "path_grass") );
+				return;
+			}
+			PathFinder.buildDistanceMap(cell, BArray.or(Dungeon.level.passable, Dungeon.level.avoid, null));
+			if (PathFinder.distance[hero.pos] == Integer.MAX_VALUE){
+				GLog.w( Messages.get(SandalsOfNature.class, "path_blocked") );
+				return;
+			}
+			charge -= PATH_COST;
+			{ Talent.onArtifactUsed(hero); CollectorBonus.onUse(hero, SandalsOfNature.class); }
+			Buff.detach(hero, Roots.class);
+			CellEmitter.get(hero.pos).burst(LeafParticle.GENERAL, 12);
+			ScrollOfTeleportation.appear(hero, cell);
+			CellEmitter.get(cell).burst(LeafParticle.GENERAL, 12);
+			Sample.INSTANCE.play(Assets.Sounds.PLANT);
+			Dungeon.level.occupyCell(hero);
+			Dungeon.observe();
+			GameScene.updateFog();
+			updateQuickslot();
+			hero.spendAndNext(1f);
+		}
+
+		@Override
+		public String prompt() {
+			return Messages.get(SandalsOfNature.class, "path_prompt");
+		}
+	};
 
 	@Override
 	protected ArtifactBuff passiveBuff() {
@@ -356,6 +408,8 @@ public class SandalsOfNature extends Artifact {
 					if (Actor.findChar(cell) != null){
 						artifactProc(Actor.findChar(cell), visiblyUpgraded(), seedChargeReqs.get(curSeedEffect));
 					}
+
+					CollectorBonus.sprout(curUser, cell);   //모드: 유물수집가 — 힘이 닿은 자리에 풀이 자람
 
 					charge -= seedChargeReqs.get(curSeedEffect);
 					{ Talent.onArtifactUsed(Dungeon.hero); com.shatteredpixel.shatteredpixeldungeon.actors.hero.CollectorBonus.onUse(Dungeon.hero, SandalsOfNature.class); }

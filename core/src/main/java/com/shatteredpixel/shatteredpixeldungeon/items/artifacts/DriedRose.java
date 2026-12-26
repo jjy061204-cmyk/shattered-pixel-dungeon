@@ -21,6 +21,9 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.items.artifacts;
 
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.RosePossession;
+import com.shatteredpixel.shatteredpixeldungeon.actors.hero.CollectorBonus;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon;
@@ -111,6 +114,15 @@ public class DriedRose extends Artifact {
 	private Armor armor = null;
 
 	public int droppedPetals = 0;
+
+	//모드: 유물수집가의 '빙의' — 유령이 몸에서 나온 뒤 다시 깃들 수 있을 때까지
+	private int possessCd = 0;
+	public static final int POSSESS_CD = 50;
+
+	public void onPossessionEnd(){
+		possessCd = POSSESS_CD;
+		updateQuickslot();
+	}
 
 	public static final String AC_SUMMON = "SUMMON";
 	public static final String AC_DIRECT = "DIRECT";
@@ -214,7 +226,11 @@ public class DriedRose extends Artifact {
 			if (ghost == null && ghostID != 0){
 				findGhost();
 			}
-			if (ghost != null && ghost != Stasis.getStasisAlly()){
+			RosePossession held = RosePossession.current();
+			if (held != null){
+				//모드: 몸을 빌리고 있을 때는 유령을 불러냄
+				held.detach();
+			} else if (ghost != null && ghost != Stasis.getStasisAlly()){
 				GameScene.selectCell(ghostDirector);
 			}
 			
@@ -230,6 +246,9 @@ public class DriedRose extends Artifact {
 		} else {
 			if (Stasis.getStasisAlly() instanceof GhostHero){
 				ghost = (GhostHero) Stasis.getStasisAlly();
+				ghostID = ghost.id();
+			} else if (RosePossession.heldGhost() != null){
+				ghost = RosePossession.heldGhost();
 				ghostID = ghost.id();
 			} else {
 				ghostID = 0;
@@ -418,6 +437,7 @@ public class DriedRose extends Artifact {
 	private static final String FIRSTSUMMON =   "firstsummon";
 	private static final String GHOSTID =       "ghostID";
 	private static final String PETALS =        "petals";
+	private static final String POSSESS =       "possess";
 	
 	private static final String WEAPON =        "weapon";
 	private static final String ARMOR =         "armor";
@@ -430,6 +450,7 @@ public class DriedRose extends Artifact {
 		bundle.put( FIRSTSUMMON, firstSummon );
 		bundle.put( GHOSTID, ghostID );
 		bundle.put( PETALS, droppedPetals );
+		bundle.put( POSSESS, possessCd );
 		
 		if (weapon != null) bundle.put( WEAPON, weapon );
 		if (armor != null)  bundle.put( ARMOR, armor );
@@ -443,6 +464,7 @@ public class DriedRose extends Artifact {
 		firstSummon = bundle.getBoolean( FIRSTSUMMON );
 		ghostID = bundle.getInt( GHOSTID );
 		droppedPetals = bundle.getInt( PETALS );
+		possessCd = bundle.getInt( POSSESS );
 		
 		if (bundle.contains(WEAPON)) weapon = (MeleeWeapon)bundle.get( WEAPON );
 		if (bundle.contains(ARMOR))  armor = (Armor)bundle.get( ARMOR );
@@ -454,6 +476,8 @@ public class DriedRose extends Artifact {
 		public boolean act() {
 			
 			spend( TICK );
+
+			if (possessCd > 0) possessCd--;
 			
 			if (ghost == null && ghostID != 0){
 				findGhost();
@@ -528,6 +552,36 @@ public class DriedRose extends Artifact {
 		@Override
 		public void onSelect(Integer cell) {
 			if (cell == null) return;
+
+			//모드: 유물수집가 — 적을 고르면 공격할지 깃들지 물음
+			final int at = cell;
+			final Char ch = Actor.findChar(cell);
+			if (CollectorBonus.active(Dungeon.hero, DriedRose.class) && RosePossession.can(ghost, ch)){
+				GameScene.show(new WndOptions(new ItemSprite(DriedRose.this),
+						Messages.titleCase(ch.name()),
+						Messages.get(DriedRose.class, "possess_prompt", RosePossession.duration(level())),
+						Messages.get(DriedRose.class, "possess_attack"),
+						possessCd > 0 ? Messages.get(DriedRose.class, "possess_wait", possessCd) : Messages.get(DriedRose.class, "possess_enter")){
+					@Override
+					protected boolean enabled(int index) {
+						return index != 1 || possessCd <= 0;
+					}
+					@Override
+					protected void onSelect(int index) {
+						if (ghost == null) return;
+						if (index == 0 || !RosePossession.can(ghost, ch)){
+							Sample.INSTANCE.play( Assets.Sounds.GHOST );
+							ghost.directTocell(at);
+						} else if (index == 1){
+							ghost.yell(Messages.get(GhostHero.class, "possess_" + Random.IntRange(1, 3)));
+							RosePossession.enter(ghost, (Mob) ch, RosePossession.duration(level()));
+							{ Talent.onArtifactUsed(Dungeon.hero); CollectorBonus.onUse(Dungeon.hero, DriedRose.class); }
+							updateQuickslot();
+						}
+					}
+				});
+				return;
+			}
 			
 			Sample.INSTANCE.play( Assets.Sounds.GHOST );
 
@@ -684,11 +738,6 @@ public class DriedRose extends Artifact {
 			defenseSkill = (Dungeon.hero.lvl+4);
 			if (rose == null) return;
 			HT = 40 + 10*rose.level();
-			//모드: 유물수집가의 유령은 기본 능력치가 더 높음
-			if (com.shatteredpixel.shatteredpixeldungeon.actors.hero.CollectorBonus.active(Dungeon.hero, DriedRose.class)){
-				HT = Math.round(HT * 1.2f);
-				defenseSkill = Math.round(defenseSkill * 1.15f);
-			}
 		}
 
 		public Weapon weapon(){
