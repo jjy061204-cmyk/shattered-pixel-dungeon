@@ -1,0 +1,375 @@
+Note: /home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/SPD-classes/src/main/java/com/watabou/noosa/TextInput.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+Note: /home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/desktop/src/main/java/com/shatteredpixel/shatteredpixeldungeon/AutoPlay.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+[Controllers] added manager for application, 1 managers active
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] @@ 던전의 3층으로 돌아왔다.
+[GAME] ** 당신은 적들이 어둠 속에서 움직이는 것을 들었다...
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 초보 탐험가 (6레벨 도달)
+AP START n03_anotherui 화면층=3 level=SewerLevel feel=DARK view=5/5 lvl=6 HT=45 +1
+AP AUI 세로 처음(고르지 않음) 고른 영웅 null 어나더 false 단추 113.2,209.0 좋음 WARRIOR:60 MAGE:10 ROGUE:10 HUNTRESS:10 DUELIST:10 CLERIC:10 COLLECTOR:60 ELEMENTALIST:60 TAMER:60 GAMBLER:60
+AP AUI 세로 고르지 않고 어나더 고른 영웅 null 어나더 true 단추 113.2,209.0 좋음 WARRIOR:60 MAGE:10 ROGUE:검정 HUNTRESS:검정 DUELIST:10 CLERIC:10 COLLECTOR:검정 ELEMENTALIST:검정 TAMER:60 GAMBLER:60
+AP AUI 잠긴 뱀파이어 창 뜸
+AP AUI 세로 잠긴 칸을 눌러도 고른 영웅 null 어나더 true 단추 113.2,209.0 좋음 WARRIOR:60 MAGE:10 ROGUE:검정 HUNTRESS:검정 DUELIST:10 CLERIC:10 COLLECTOR:검정 ELEMENTALIST:검정 TAMER:60 GAMBLER:60
+AP AUI 세로 성직자 칸 = 뱀파이어 고른 영웅 VAMPIRE 어나더 true 단추 113.2,209.0 좋음 WARRIOR:60 MAGE:60 ROGUE:검정 HUNTRESS:검정 DUELIST:60 CLERIC:100 COLLECTOR:검정 ELEMENTALIST:검정 TAMER:60 GAMBLER:60
+AP AUI 세로 뱀파이어에서 기본 고른 영웅 CLERIC 어나더 false 단추 113.2,209.0 좋음 WARRIOR:60 MAGE:60 ROGUE:10 HUNTRESS:10 DUELIST:60 CLERIC:100 COLLECTOR:60 ELEMENTALIST:60 TAMER:60 GAMBLER:60
+AP AUI 세로 성직자에서 어나더 고른 영웅 VAMPIRE 어나더 true 단추 113.2,209.0 좋음 WARRIOR:60 MAGE:60 ROGUE:검정 HUNTRESS:검정 DUELIST:60 CLERIC:100 COLLECTOR:검정 ELEMENTALIST:검정 TAMER:60 GAMBLER:60
+AP AUI 세로 결투자 칸 = 마법 기사 고른 영웅 MAGIC_KNIGHT 어나더 true 단추 113.2,209.0 좋음 WARRIOR:60 MAGE:60 ROGUE:검정 HUNTRESS:검정 DUELIST:100 CLERIC:60 COLLECTOR:검정 ELEMENTALIST:검정 TAMER:60 GAMBLER:60
+AP AUI 정보 창 뜸
+AP AUI 검은 버튼 창 뜸
+AP AUI 세로 검은 버튼을 눌러도 고른 영웅 MAGIC_KNIGHT 어나더 true 단추 113.2,209.0 좋음 WARRIOR:60 MAGE:60 ROGUE:검정 HUNTRESS:검정 DUELIST:100 CLERIC:60 COLLECTOR:검정 ELEMENTALIST:검정 TAMER:60 GAMBLER:60
+AP AUI 세로 마법 기사에서 기본 고른 영웅 DUELIST 어나더 false 단추 113.2,209.0 좋음 WARRIOR:60 MAGE:60 ROGUE:10 HUNTRESS:10 DUELIST:100 CLERIC:60 COLLECTOR:60 ELEMENTALIST:60 TAMER:60 GAMBLER:60
+AP AUI 세로 마법사에서 어나더(클리어 없이) 고른 영웅 MAGE 어나더 true 단추 113.2,209.0 좋음 WARRIOR:60 MAGE:100 ROGUE:검정 HUNTRESS:검정 DUELIST:60 CLERIC:60 COLLECTOR:검정 ELEMENTALIST:검정 TAMER:60 GAMBLER:60
+AP AUI 세로 유물수집가에서 어나더 고른 영웅 WARRIOR 어나더 true 단추 113.2,209.0 좋음 WARRIOR:100 MAGE:60 ROGUE:검정 HUNTRESS:검정 DUELIST:60 CLERIC:60 COLLECTOR:검정 ELEMENTALIST:검정 TAMER:60 GAMBLER:60
+AP AUI 무작위 어나더 [GAMBLER, TAMER, WARRIOR, VAMPIRE, MAGIC_KNIGHT, MAGE] 좋음
+AP AUI 세로 다시 기본 고른 영웅 COLLECTOR 어나더 false 단추 113.2,209.0 좋음 WARRIOR:60 MAGE:60 ROGUE:10 HUNTRESS:10 DUELIST:60 CLERIC:60 COLLECTOR:100 ELEMENTALIST:60 TAMER:60 GAMBLER:60
+AP AUI 무작위 기본 [GAMBLER, TAMER, WARRIOR, CLERIC, COLLECTOR, DUELIST, MAGE, ELEMENTALIST] 좋음
+AP AUI 가로 처음(고르지 않음) 고른 영웅 null 어나더 false 단추 52.2,88.0 좋음 WARRIOR:60 MAGE:60 ROGUE:10 HUNTRESS:10 DUELIST:60 CLERIC:60 COLLECTOR:60 ELEMENTALIST:60 TAMER:60 GAMBLER:60
+AP AUI 가로 고르지 않고 어나더 고른 영웅 null 어나더 true 단추 52.2,88.0 좋음 WARRIOR:60 MAGE:60 ROGUE:검정 HUNTRESS:검정 DUELIST:60 CLERIC:60 COLLECTOR:검정 ELEMENTALIST:검정 TAMER:60 GAMBLER:60
+AP AUI 가로 잠긴 칸을 눌러도 고른 영웅 null 어나더 true 단추 52.2,88.0 좋음 WARRIOR:60 MAGE:60 ROGUE:검정 HUNTRESS:검정 DUELIST:60 CLERIC:60 COLLECTOR:검정 ELEMENTALIST:검정 TAMER:60 GAMBLER:60
+AP AUI 가로 성직자 칸 = 뱀파이어 고른 영웅 VAMPIRE 어나더 true 단추 52.2,127.2 좋음 WARRIOR:60 MAGE:60 ROGUE:검정 HUNTRESS:검정 DUELIST:60 CLERIC:100 COLLECTOR:검정 ELEMENTALIST:검정 TAMER:60 GAMBLER:60
+AP AUI 가로 뱀파이어에서 기본 고른 영웅 CLERIC 어나더 false 단추 52.2,120.6 좋음 WARRIOR:60 MAGE:60 ROGUE:10 HUNTRESS:10 DUELIST:60 CLERIC:100 COLLECTOR:60 ELEMENTALIST:60 TAMER:60 GAMBLER:60
+AP AUI 가로 성직자에서 어나더 고른 영웅 VAMPIRE 어나더 true 단추 52.2,127.2 좋음 WARRIOR:60 MAGE:60 ROGUE:검정 HUNTRESS:검정 DUELIST:60 CLERIC:100 COLLECTOR:검정 ELEMENTALIST:검정 TAMER:60 GAMBLER:60
+AP AUI 가로 결투자 칸 = 마법 기사 고른 영웅 MAGIC_KNIGHT 어나더 true 단추 52.2,127.2 좋음 WARRIOR:60 MAGE:60 ROGUE:검정 HUNTRESS:검정 DUELIST:100 CLERIC:60 COLLECTOR:검정 ELEMENTALIST:검정 TAMER:60 GAMBLER:60
+AP AUI 정보 창 뜸
+AP AUI 검은 버튼 창 뜸
+AP AUI 가로 검은 버튼을 눌러도 고른 영웅 MAGIC_KNIGHT 어나더 true 단추 52.2,127.2 좋음 WARRIOR:60 MAGE:60 ROGUE:검정 HUNTRESS:검정 DUELIST:100 CLERIC:60 COLLECTOR:검정 ELEMENTALIST:검정 TAMER:60 GAMBLER:60
+AP AUI 가로 마법 기사에서 기본 고른 영웅 DUELIST 어나더 false 단추 52.2,120.6 좋음 WARRIOR:60 MAGE:60 ROGUE:10 HUNTRESS:10 DUELIST:100 CLERIC:60 COLLECTOR:60 ELEMENTALIST:60 TAMER:60 GAMBLER:60
+AP AUI 가로 마법사에서 어나더(클리어 없이) 고른 영웅 MAGE 어나더 true 단추 52.2,127.2 좋음 WARRIOR:60 MAGE:100 ROGUE:검정 HUNTRESS:검정 DUELIST:60 CLERIC:60 COLLECTOR:검정 ELEMENTALIST:검정 TAMER:60 GAMBLER:60
+AP AUI 가로 유물수집가에서 어나더 고른 영웅 WARRIOR 어나더 true 단추 52.2,127.2 좋음 WARRIOR:100 MAGE:60 ROGUE:검정 HUNTRESS:검정 DUELIST:60 CLERIC:60 COLLECTOR:검정 ELEMENTALIST:검정 TAMER:60 GAMBLER:60
+AP AUI 무작위 어나더 [GAMBLER, TAMER, WARRIOR, VAMPIRE, MAGIC_KNIGHT, MAGE] 좋음
+AP AUI 가로 다시 기본 고른 영웅 COLLECTOR 어나더 false 단추 52.2,127.2 좋음 WARRIOR:60 MAGE:60 ROGUE:10 HUNTRESS:10 DUELIST:60 CLERIC:60 COLLECTOR:100 ELEMENTALIST:60 TAMER:60 GAMBLER:60
+AP AUI 무작위 기본 [GAMBLER, TAMER, WARRIOR, CLERIC, COLLECTOR, DUELIST, MAGE, ELEMENTALIST] 좋음
+[GAME] @@ 던전의 1층으로 내려왔다.
+AP TICKEX java.lang.IllegalArgumentException: Can not set com.shatteredpixel.shatteredpixeldungeon.ui.StyledButton field com.shatteredpixel.shatteredpixeldungeon.scenes.HeroSelectScene.anotherBtn to com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene 마지막 창 
+java.lang.IllegalArgumentException: Can not set com.shatteredpixel.shatteredpixeldungeon.ui.StyledButton field com.shatteredpixel.shatteredpixeldungeon.scenes.HeroSelectScene.anotherBtn to com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene
+	at java.base/jdk.internal.reflect.UnsafeFieldAccessorImpl.throwSetIllegalArgumentException(UnsafeFieldAccessorImpl.java:167)
+	at java.base/jdk.internal.reflect.UnsafeFieldAccessorImpl.throwSetIllegalArgumentException(UnsafeFieldAccessorImpl.java:171)
+	at java.base/jdk.internal.reflect.UnsafeFieldAccessorImpl.ensureObj(UnsafeFieldAccessorImpl.java:58)
+	at java.base/jdk.internal.reflect.UnsafeObjectFieldAccessorImpl.get(UnsafeObjectFieldAccessorImpl.java:36)
+	at java.base/java.lang.reflect.Field.get(Field.java:425)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.hsField(AutoPlay.java:1902)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.auiStep(AutoPlay.java:1925)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.tick(AutoPlay.java:177)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:152)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.main(AutoPlay.java:121)
+AP TICKEX java.lang.IllegalArgumentException: Can not set com.shatteredpixel.shatteredpixeldungeon.ui.StyledButton field com.shatteredpixel.shatteredpixeldungeon.scenes.HeroSelectScene.anotherBtn to com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene 마지막 창 
+java.lang.IllegalArgumentException: Can not set com.shatteredpixel.shatteredpixeldungeon.ui.StyledButton field com.shatteredpixel.shatteredpixeldungeon.scenes.HeroSelectScene.anotherBtn to com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene
+	at java.base/jdk.internal.reflect.UnsafeFieldAccessorImpl.throwSetIllegalArgumentException(UnsafeFieldAccessorImpl.java:167)
+	at java.base/jdk.internal.reflect.UnsafeFieldAccessorImpl.throwSetIllegalArgumentException(UnsafeFieldAccessorImpl.java:171)
+	at java.base/jdk.internal.reflect.UnsafeFieldAccessorImpl.ensureObj(UnsafeFieldAccessorImpl.java:58)
+	at java.base/jdk.internal.reflect.UnsafeObjectFieldAccessorImpl.get(UnsafeObjectFieldAccessorImpl.java:36)
+	at java.base/java.lang.reflect.Field.get(Field.java:425)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.hsField(AutoPlay.java:1902)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.auiStep(AutoPlay.java:1925)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.tick(AutoPlay.java:177)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:152)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.main(AutoPlay.java:121)
+AP TICKEX java.lang.IllegalArgumentException: Can not set com.shatteredpixel.shatteredpixeldungeon.ui.StyledButton field com.shatteredpixel.shatteredpixeldungeon.scenes.HeroSelectScene.anotherBtn to com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene 마지막 창 
+java.lang.IllegalArgumentException: Can not set com.shatteredpixel.shatteredpixeldungeon.ui.StyledButton field com.shatteredpixel.shatteredpixeldungeon.scenes.HeroSelectScene.anotherBtn to com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene
+	at java.base/jdk.internal.reflect.UnsafeFieldAccessorImpl.throwSetIllegalArgumentException(UnsafeFieldAccessorImpl.java:167)
+	at java.base/jdk.internal.reflect.UnsafeFieldAccessorImpl.throwSetIllegalArgumentException(UnsafeFieldAccessorImpl.java:171)
+	at java.base/jdk.internal.reflect.UnsafeFieldAccessorImpl.ensureObj(UnsafeFieldAccessorImpl.java:58)
+	at java.base/jdk.internal.reflect.UnsafeObjectFieldAccessorImpl.get(UnsafeObjectFieldAccessorImpl.java:36)
+	at java.base/java.lang.reflect.Field.get(Field.java:425)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.hsField(AutoPlay.java:1902)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.auiStep(AutoPlay.java:1925)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.tick(AutoPlay.java:177)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:152)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.main(AutoPlay.java:121)
+AP TICKEX java.lang.IllegalArgumentException: Can not set com.shatteredpixel.shatteredpixeldungeon.ui.StyledButton field com.shatteredpixel.shatteredpixeldungeon.scenes.HeroSelectScene.anotherBtn to com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene 마지막 창 
+java.lang.IllegalArgumentException: Can not set com.shatteredpixel.shatteredpixeldungeon.ui.StyledButton field com.shatteredpixel.shatteredpixeldungeon.scenes.HeroSelectScene.anotherBtn to com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene
+	at java.base/jdk.internal.reflect.UnsafeFieldAccessorImpl.throwSetIllegalArgumentException(UnsafeFieldAccessorImpl.java:167)
+	at java.base/jdk.internal.reflect.UnsafeFieldAccessorImpl.throwSetIllegalArgumentException(UnsafeFieldAccessorImpl.java:171)
+	at java.base/jdk.internal.reflect.UnsafeFieldAccessorImpl.ensureObj(UnsafeFieldAccessorImpl.java:58)
+	at java.base/jdk.internal.reflect.UnsafeObjectFieldAccessorImpl.get(UnsafeObjectFieldAccessorImpl.java:36)
+	at java.base/java.lang.reflect.Field.get(Field.java:425)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.hsField(AutoPlay.java:1902)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.auiStep(AutoPlay.java:1925)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.tick(AutoPlay.java:177)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:152)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.main(AutoPlay.java:121)
+AP TICKEX java.lang.IllegalArgumentException: Can not set com.shatteredpixel.shatteredpixeldungeon.ui.StyledButton field com.shatteredpixel.shatteredpixeldungeon.scenes.HeroSelectScene.anotherBtn to com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene 마지막 창 
+java.lang.IllegalArgumentException: Can not set com.shatteredpixel.shatteredpixeldungeon.ui.StyledButton field com.shatteredpixel.shatteredpixeldungeon.scenes.HeroSelectScene.anotherBtn to com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene
+	at java.base/jdk.internal.reflect.UnsafeFieldAccessorImpl.throwSetIllegalArgumentException(UnsafeFieldAccessorImpl.java:167)
+	at java.base/jdk.internal.reflect.UnsafeFieldAccessorImpl.throwSetIllegalArgumentException(UnsafeFieldAccessorImpl.java:171)
+	at java.base/jdk.internal.reflect.UnsafeFieldAccessorImpl.ensureObj(UnsafeFieldAccessorImpl.java:58)
+	at java.base/jdk.internal.reflect.UnsafeObjectFieldAccessorImpl.get(UnsafeObjectFieldAccessorImpl.java:36)
+	at java.base/java.lang.reflect.Field.get(Field.java:425)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.hsField(AutoPlay.java:1902)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.auiStep(AutoPlay.java:1925)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.tick(AutoPlay.java:177)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:152)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.main(AutoPlay.java:121)
+AP TICKEX java.lang.IllegalArgumentException: Can not set com.shatteredpixel.shatteredpixeldungeon.ui.StyledButton field com.shatteredpixel.shatteredpixeldungeon.scenes.HeroSelectScene.anotherBtn to com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene 마지막 창 
+java.lang.IllegalArgumentException: Can not set com.shatteredpixel.shatteredpixeldungeon.ui.StyledButton field com.shatteredpixel.shatteredpixeldungeon.scenes.HeroSelectScene.anotherBtn to com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene
+	at java.base/jdk.internal.reflect.UnsafeFieldAccessorImpl.throwSetIllegalArgumentException(UnsafeFieldAccessorImpl.java:167)
+	at java.base/jdk.internal.reflect.UnsafeFieldAccessorImpl.throwSetIllegalArgumentException(UnsafeFieldAccessorImpl.java:171)
+	at java.base/jdk.internal.reflect.UnsafeFieldAccessorImpl.ensureObj(UnsafeFieldAccessorImpl.java:58)
+	at java.base/jdk.internal.reflect.UnsafeObjectFieldAccessorImpl.get(UnsafeObjectFieldAccessorImpl.java:36)
+	at java.base/java.lang.reflect.Field.get(Field.java:425)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.hsField(AutoPlay.java:1902)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.auiStep(AutoPlay.java:1925)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.tick(AutoPlay.java:177)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:152)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.main(AutoPlay.java:121)
+AP TICKEX java.lang.IllegalArgumentException: Can not set com.shatteredpixel.shatteredpixeldungeon.ui.StyledButton field com.shatteredpixel.shatteredpixeldungeon.scenes.HeroSelectScene.anotherBtn to com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene 마지막 창 
+java.lang.IllegalArgumentException: Can not set com.shatteredpixel.shatteredpixeldungeon.ui.StyledButton field com.shatteredpixel.shatteredpixeldungeon.scenes.HeroSelectScene.anotherBtn to com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene
+	at java.base/jdk.internal.reflect.UnsafeFieldAccessorImpl.throwSetIllegalArgumentException(UnsafeFieldAccessorImpl.java:167)
+	at java.base/jdk.internal.reflect.UnsafeFieldAccessorImpl.throwSetIllegalArgumentException(UnsafeFieldAccessorImpl.java:171)
+	at java.base/jdk.internal.reflect.UnsafeFieldAccessorImpl.ensureObj(UnsafeFieldAccessorImpl.java:58)
+	at java.base/jdk.internal.reflect.UnsafeObjectFieldAccessorImpl.get(UnsafeObjectFieldAccessorImpl.java:36)
+	at java.base/java.lang.reflect.Field.get(Field.java:425)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.hsField(AutoPlay.java:1902)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.auiStep(AutoPlay.java:1925)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.tick(AutoPlay.java:177)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:152)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.main(AutoPlay.java:121)
+AP TICKEX java.lang.IllegalArgumentException: Can not set com.shatteredpixel.shatteredpixeldungeon.ui.StyledButton field com.shatteredpixel.shatteredpixeldungeon.scenes.HeroSelectScene.anotherBtn to com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene 마지막 창 
+java.lang.IllegalArgumentException: Can not set com.shatteredpixel.shatteredpixeldungeon.ui.StyledButton field com.shatteredpixel.shatteredpixeldungeon.scenes.HeroSelectScene.anotherBtn to com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene
+	at java.base/jdk.internal.reflect.UnsafeFieldAccessorImpl.throwSetIllegalArgumentException(UnsafeFieldAccessorImpl.java:167)
+	at java.base/jdk.internal.reflect.UnsafeFieldAccessorImpl.throwSetIllegalArgumentException(UnsafeFieldAccessorImpl.java:171)
+	at java.base/jdk.internal.reflect.UnsafeFieldAccessorImpl.ensureObj(UnsafeFieldAccessorImpl.java:58)
+	at java.base/jdk.internal.reflect.UnsafeObjectFieldAccessorImpl.get(UnsafeObjectFieldAccessorImpl.java:36)
+	at java.base/java.lang.reflect.Field.get(Field.java:425)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.hsField(AutoPlay.java:1902)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.auiStep(AutoPlay.java:1925)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.tick(AutoPlay.java:177)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:152)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.main(AutoPlay.java:121)
+AP TICKEX java.lang.IllegalArgumentException: Can not set com.shatteredpixel.shatteredpixeldungeon.ui.StyledButton field com.shatteredpixel.shatteredpixeldungeon.scenes.HeroSelectScene.anotherBtn to com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene 마지막 창 
+java.lang.IllegalArgumentException: Can not set com.shatteredpixel.shatteredpixeldungeon.ui.StyledButton field com.shatteredpixel.shatteredpixeldungeon.scenes.HeroSelectScene.anotherBtn to com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene
+	at java.base/jdk.internal.reflect.UnsafeFieldAccessorImpl.throwSetIllegalArgumentException(UnsafeFieldAccessorImpl.java:167)
+	at java.base/jdk.internal.reflect.UnsafeFieldAccessorImpl.throwSetIllegalArgumentException(UnsafeFieldAccessorImpl.java:171)
+	at java.base/jdk.internal.reflect.UnsafeFieldAccessorImpl.ensureObj(UnsafeFieldAccessorImpl.java:58)
+	at java.base/jdk.internal.reflect.UnsafeObjectFieldAccessorImpl.get(UnsafeObjectFieldAccessorImpl.java:36)
+	at java.base/java.lang.reflect.Field.get(Field.java:425)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.hsField(AutoPlay.java:1902)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.auiStep(AutoPlay.java:1925)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.tick(AutoPlay.java:177)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:152)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.main(AutoPlay.java:121)
+AP TICKEX java.lang.IllegalArgumentException: Can not set com.shatteredpixel.shatteredpixeldungeon.ui.StyledButton field com.shatteredpixel.shatteredpixeldungeon.scenes.HeroSelectScene.anotherBtn to com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene 마지막 창 
+java.lang.IllegalArgumentException: Can not set com.shatteredpixel.shatteredpixeldungeon.ui.StyledButton field com.shatteredpixel.shatteredpixeldungeon.scenes.HeroSelectScene.anotherBtn to com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene
+	at java.base/jdk.internal.reflect.UnsafeFieldAccessorImpl.throwSetIllegalArgumentException(UnsafeFieldAccessorImpl.java:167)
+	at java.base/jdk.internal.reflect.UnsafeFieldAccessorImpl.throwSetIllegalArgumentException(UnsafeFieldAccessorImpl.java:171)
+	at java.base/jdk.internal.reflect.UnsafeFieldAccessorImpl.ensureObj(UnsafeFieldAccessorImpl.java:58)
+	at java.base/jdk.internal.reflect.UnsafeObjectFieldAccessorImpl.get(UnsafeObjectFieldAccessorImpl.java:36)
+	at java.base/java.lang.reflect.Field.get(Field.java:425)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.hsField(AutoPlay.java:1902)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.auiStep(AutoPlay.java:1925)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.tick(AutoPlay.java:177)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:152)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.main(AutoPlay.java:121)
+AP TICKEX java.lang.IllegalArgumentException: Can not set com.shatteredpixel.shatteredpixeldungeon.ui.StyledButton field com.shatteredpixel.shatteredpixeldungeon.scenes.HeroSelectScene.anotherBtn to com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene 마지막 창 
+java.lang.IllegalArgumentException: Can not set com.shatteredpixel.shatteredpixeldungeon.ui.StyledButton field com.shatteredpixel.shatteredpixeldungeon.scenes.HeroSelectScene.anotherBtn to com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene
+	at java.base/jdk.internal.reflect.UnsafeFieldAccessorImpl.throwSetIllegalArgumentException(UnsafeFieldAccessorImpl.java:167)
+	at java.base/jdk.internal.reflect.UnsafeFieldAccessorImpl.throwSetIllegalArgumentException(UnsafeFieldAccessorImpl.java:171)
+	at java.base/jdk.internal.reflect.UnsafeFieldAccessorImpl.ensureObj(UnsafeFieldAccessorImpl.java:58)
+	at java.base/jdk.internal.reflect.UnsafeObjectFieldAccessorImpl.get(UnsafeObjectFieldAccessorImpl.java:36)
+	at java.base/java.lang.reflect.Field.get(Field.java:425)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.hsField(AutoPlay.java:1902)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.auiStep(AutoPlay.java:1925)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.tick(AutoPlay.java:177)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:152)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.main(AutoPlay.java:121)
+AP TICKEX java.lang.IllegalArgumentException: Can not set com.shatteredpixel.shatteredpixeldungeon.ui.StyledButton field com.shatteredpixel.shatteredpixeldungeon.scenes.HeroSelectScene.anotherBtn to com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene 마지막 창 
+java.lang.IllegalArgumentException: Can not set com.shatteredpixel.shatteredpixeldungeon.ui.StyledButton field com.shatteredpixel.shatteredpixeldungeon.scenes.HeroSelectScene.anotherBtn to com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene
+	at java.base/jdk.internal.reflect.UnsafeFieldAccessorImpl.throwSetIllegalArgumentException(UnsafeFieldAccessorImpl.java:167)
+	at java.base/jdk.internal.reflect.UnsafeFieldAccessorImpl.throwSetIllegalArgumentException(UnsafeFieldAccessorImpl.java:171)
+	at java.base/jdk.internal.reflect.UnsafeFieldAccessorImpl.ensureObj(UnsafeFieldAccessorImpl.java:58)
+	at java.base/jdk.internal.reflect.UnsafeObjectFieldAccessorImpl.get(UnsafeObjectFieldAccessorImpl.java:36)
+	at java.base/java.lang.reflect.Field.get(Field.java:425)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.hsField(AutoPlay.java:1902)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.auiStep(AutoPlay.java:1925)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.tick(AutoPlay.java:177)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:152)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.main(AutoPlay.java:121)
+AP TICKEX java.lang.IllegalArgumentException: Can not set com.shatteredpixel.shatteredpixeldungeon.ui.StyledButton field com.shatteredpixel.shatteredpixeldungeon.scenes.HeroSelectScene.anotherBtn to com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene 마지막 창 
+java.lang.IllegalArgumentException: Can not set com.shatteredpixel.shatteredpixeldungeon.ui.StyledButton field com.shatteredpixel.shatteredpixeldungeon.scenes.HeroSelectScene.anotherBtn to com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene
+	at java.base/jdk.internal.reflect.UnsafeFieldAccessorImpl.throwSetIllegalArgumentException(UnsafeFieldAccessorImpl.java:167)
+	at java.base/jdk.internal.reflect.UnsafeFieldAccessorImpl.throwSetIllegalArgumentException(UnsafeFieldAccessorImpl.java:171)
+	at java.base/jdk.internal.reflect.UnsafeFieldAccessorImpl.ensureObj(UnsafeFieldAccessorImpl.java:58)
+	at java.base/jdk.internal.reflect.UnsafeObjectFieldAccessorImpl.get(UnsafeObjectFieldAccessorImpl.java:36)
+	at java.base/java.lang.reflect.Field.get(Field.java:425)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.hsField(AutoPlay.java:1902)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.auiStep(AutoPlay.java:1925)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.tick(AutoPlay.java:177)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:152)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.main(AutoPlay.java:121)
+AP TICKEX java.lang.IllegalArgumentException: Can not set com.shatteredpixel.shatteredpixeldungeon.ui.StyledButton field com.shatteredpixel.shatteredpixeldungeon.scenes.HeroSelectScene.anotherBtn to com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene 마지막 창 
+java.lang.IllegalArgumentException: Can not set com.shatteredpixel.shatteredpixeldungeon.ui.StyledButton field com.shatteredpixel.shatteredpixeldungeon.scenes.HeroSelectScene.anotherBtn to com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene
+	at java.base/jdk.internal.reflect.UnsafeFieldAccessorImpl.throwSetIllegalArgumentException(UnsafeFieldAccessorImpl.java:167)
+	at java.base/jdk.internal.reflect.UnsafeFieldAccessorImpl.throwSetIllegalArgumentException(UnsafeFieldAccessorImpl.java:171)
+	at java.base/jdk.internal.reflect.UnsafeFieldAccessorImpl.ensureObj(UnsafeFieldAccessorImpl.java:58)
+	at java.base/jdk.internal.reflect.UnsafeObjectFieldAccessorImpl.get(UnsafeObjectFieldAccessorImpl.java:36)
+	at java.base/java.lang.reflect.Field.get(Field.java:425)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.hsField(AutoPlay.java:1902)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.auiStep(AutoPlay.java:1925)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.tick(AutoPlay.java:177)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:152)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.main(AutoPlay.java:121)
+AP TICKEX java.lang.IllegalArgumentException: Can not set com.shatteredpixel.shatteredpixeldungeon.ui.StyledButton field com.shatteredpixel.shatteredpixeldungeon.scenes.HeroSelectScene.anotherBtn to com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene 마지막 창 
+java.lang.IllegalArgumentException: Can not set com.shatteredpixel.shatteredpixeldungeon.ui.StyledButton field com.shatteredpixel.shatteredpixeldungeon.scenes.HeroSelectScene.anotherBtn to com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene
+	at java.base/jdk.internal.reflect.UnsafeFieldAccessorImpl.throwSetIllegalArgumentException(UnsafeFieldAccessorImpl.java:167)
+	at java.base/jdk.internal.reflect.UnsafeFieldAccessorImpl.throwSetIllegalArgumentException(UnsafeFieldAccessorImpl.java:171)
+	at java.base/jdk.internal.reflect.UnsafeFieldAccessorImpl.ensureObj(UnsafeFieldAccessorImpl.java:58)
+	at java.base/jdk.internal.reflect.UnsafeObjectFieldAccessorImpl.get(UnsafeObjectFieldAccessorImpl.java:36)
+	at java.base/java.lang.reflect.Field.get(Field.java:425)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.hsField(AutoPlay.java:1902)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.auiStep(AutoPlay.java:1925)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.tick(AutoPlay.java:177)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:152)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.main(AutoPlay.java:121)
+AP TICKEX java.lang.IllegalArgumentException: Can not set com.shatteredpixel.shatteredpixeldungeon.ui.StyledButton field com.shatteredpixel.shatteredpixeldungeon.scenes.HeroSelectScene.anotherBtn to com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene 마지막 창 
+java.lang.IllegalArgumentException: Can not set com.shatteredpixel.shatteredpixeldungeon.ui.StyledButton field com.shatteredpixel.shatteredpixeldungeon.scenes.HeroSelectScene.anotherBtn to com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene
+	at java.base/jdk.internal.reflect.UnsafeFieldAccessorImpl.throwSetIllegalArgumentException(UnsafeFieldAccessorImpl.java:167)
+	at java.base/jdk.internal.reflect.UnsafeFieldAccessorImpl.throwSetIllegalArgumentException(UnsafeFieldAccessorImpl.java:171)
+	at java.base/jdk.internal.reflect.UnsafeFieldAccessorImpl.ensureObj(UnsafeFieldAccessorImpl.java:58)
+	at java.base/jdk.internal.reflect.UnsafeObjectFieldAccessorImpl.get(UnsafeObjectFieldAccessorImpl.java:36)
+	at java.base/java.lang.reflect.Field.get(Field.java:425)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.hsField(AutoPlay.java:1902)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.auiStep(AutoPlay.java:1925)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.tick(AutoPlay.java:177)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:152)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.main(AutoPlay.java:121)
+AP TICKEX java.lang.IllegalArgumentException: Can not set com.shatteredpixel.shatteredpixeldungeon.ui.StyledButton field com.shatteredpixel.shatteredpixeldungeon.scenes.HeroSelectScene.anotherBtn to com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene 마지막 창 
+java.lang.IllegalArgumentException: Can not set com.shatteredpixel.shatteredpixeldungeon.ui.StyledButton field com.shatteredpixel.shatteredpixeldungeon.scenes.HeroSelectScene.anotherBtn to com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene
+	at java.base/jdk.internal.reflect.UnsafeFieldAccessorImpl.throwSetIllegalArgumentException(UnsafeFieldAccessorImpl.java:167)
+	at java.base/jdk.internal.reflect.UnsafeFieldAccessorImpl.throwSetIllegalArgumentException(UnsafeFieldAccessorImpl.java:171)
+	at java.base/jdk.internal.reflect.UnsafeFieldAccessorImpl.ensureObj(UnsafeFieldAccessorImpl.java:58)
+	at java.base/jdk.internal.reflect.UnsafeObjectFieldAccessorImpl.get(UnsafeObjectFieldAccessorImpl.java:36)
+	at java.base/java.lang.reflect.Field.get(Field.java:425)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.hsField(AutoPlay.java:1902)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.auiStep(AutoPlay.java:1925)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.tick(AutoPlay.java:177)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:152)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.main(AutoPlay.java:121)
+AP TICKEX java.lang.IllegalArgumentException: Can not set com.shatteredpixel.shatteredpixeldungeon.ui.StyledButton field com.shatteredpixel.shatteredpixeldungeon.scenes.HeroSelectScene.anotherBtn to com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene 마지막 창 
+java.lang.IllegalArgumentException: Can not set com.shatteredpixel.shatteredpixeldungeon.ui.StyledButton field com.shatteredpixel.shatteredpixeldungeon.scenes.HeroSelectScene.anotherBtn to com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene
+	at java.base/jdk.internal.reflect.UnsafeFieldAccessorImpl.throwSetIllegalArgumentException(UnsafeFieldAccessorImpl.java:167)
+	at java.base/jdk.internal.reflect.UnsafeFieldAccessorImpl.throwSetIllegalArgumentException(UnsafeFieldAccessorImpl.java:171)
+	at java.base/jdk.internal.reflect.UnsafeFieldAccessorImpl.ensureObj(UnsafeFieldAccessorImpl.java:58)
+	at java.base/jdk.internal.reflect.UnsafeObjectFieldAccessorImpl.get(UnsafeObjectFieldAccessorImpl.java:36)
+	at java.base/java.lang.reflect.Field.get(Field.java:425)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.hsField(AutoPlay.java:1902)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.auiStep(AutoPlay.java:1925)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.tick(AutoPlay.java:177)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:152)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.main(AutoPlay.java:121)
+AP TICKEX java.lang.IllegalArgumentException: Can not set com.shatteredpixel.shatteredpixeldungeon.ui.StyledButton field com.shatteredpixel.shatteredpixeldungeon.scenes.HeroSelectScene.anotherBtn to com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene 마지막 창 
+java.lang.IllegalArgumentException: Can not set com.shatteredpixel.shatteredpixeldungeon.ui.StyledButton field com.shatteredpixel.shatteredpixeldungeon.scenes.HeroSelectScene.anotherBtn to com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene
+	at java.base/jdk.internal.reflect.UnsafeFieldAccessorImpl.throwSetIllegalArgumentException(UnsafeFieldAccessorImpl.java:167)
+	at java.base/jdk.internal.reflect.UnsafeFieldAccessorImpl.throwSetIllegalArgumentException(UnsafeFieldAccessorImpl.java:171)
+	at java.base/jdk.internal.reflect.UnsafeFieldAccessorImpl.ensureObj(UnsafeFieldAccessorImpl.java:58)
+	at java.base/jdk.internal.reflect.UnsafeObjectFieldAccessorImpl.get(UnsafeObjectFieldAccessorImpl.java:36)
+	at java.base/java.lang.reflect.Field.get(Field.java:425)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.hsField(AutoPlay.java:1902)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.auiStep(AutoPlay.java:1925)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.tick(AutoPlay.java:177)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:152)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.main(AutoPlay.java:121)
+AP TICKEX java.lang.IllegalArgumentException: Can not set com.shatteredpixel.shatteredpixeldungeon.ui.StyledButton field com.shatteredpixel.shatteredpixeldungeon.scenes.HeroSelectScene.anotherBtn to com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene 마지막 창 
+java.lang.IllegalArgumentException: Can not set com.shatteredpixel.shatteredpixeldungeon.ui.StyledButton field com.shatteredpixel.shatteredpixeldungeon.scenes.HeroSelectScene.anotherBtn to com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene
+	at java.base/jdk.internal.reflect.UnsafeFieldAccessorImpl.throwSetIllegalArgumentException(UnsafeFieldAccessorImpl.java:167)
+	at java.base/jdk.internal.reflect.UnsafeFieldAccessorImpl.throwSetIllegalArgumentException(UnsafeFieldAccessorImpl.java:171)
+	at java.base/jdk.internal.reflect.UnsafeFieldAccessorImpl.ensureObj(UnsafeFieldAccessorImpl.java:58)
+	at java.base/jdk.internal.reflect.UnsafeObjectFieldAccessorImpl.get(UnsafeObjectFieldAccessorImpl.java:36)
+	at java.base/java.lang.reflect.Field.get(Field.java:425)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.hsField(AutoPlay.java:1902)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.auiStep(AutoPlay.java:1925)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.tick(AutoPlay.java:177)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:152)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.main(AutoPlay.java:121)
+AP TICKEX java.lang.IllegalArgumentException: Can not set com.shatteredpixel.shatteredpixeldungeon.ui.StyledButton field com.shatteredpixel.shatteredpixeldungeon.scenes.HeroSelectScene.anotherBtn to com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene 마지막 창 
+java.lang.IllegalArgumentException: Can not set com.shatteredpixel.shatteredpixeldungeon.ui.StyledButton field com.shatteredpixel.shatteredpixeldungeon.scenes.HeroSelectScene.anotherBtn to com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene
+	at java.base/jdk.internal.reflect.UnsafeFieldAccessorImpl.throwSetIllegalArgumentException(UnsafeFieldAccessorImpl.java:167)
+	at java.base/jdk.internal.reflect.UnsafeFieldAccessorImpl.throwSetIllegalArgumentException(UnsafeFieldAccessorImpl.java:171)
+	at java.base/jdk.internal.reflect.UnsafeFieldAccessorImpl.ensureObj(UnsafeFieldAccessorImpl.java:58)
+	at java.base/jdk.internal.reflect.UnsafeObjectFieldAccessorImpl.get(UnsafeObjectFieldAccessorImpl.java:36)
+	at java.base/java.lang.reflect.Field.get(Field.java:425)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.hsField(AutoPlay.java:1902)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.auiStep(AutoPlay.java:1925)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.tick(AutoPlay.java:177)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:152)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.main(AutoPlay.java:121)
+AP END n03_anotherui turns=1 taken=0 maxHit=0 dodges=0 trapped=0 events={}
+AP DONE
