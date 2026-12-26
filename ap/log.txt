@@ -1,0 +1,36 @@
+Note: /home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/SPD-classes/src/main/java/com/watabou/noosa/TextInput.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+Note: /home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/desktop/src/main/java/com/shatteredpixel/shatteredpixeldungeon/AutoPlay.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+[Controllers] added manager for application, 1 managers active
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] @@ 던전의 3층으로 돌아왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 초보 탐험가 (6레벨 도달)
+AP START n03_splash 화면층=3 level=SewerLevel feel=NONE view=8/8 lvl=6 HT=45 +1
+AP SPLASH tall1 WARRIOR 그림 800.0x450.0 배율 0.6666667 화면 144x300 놓인 곳 -194.6,0.0 크기 533.3334x300.0
+AP SPLASH tall2 MAGE 그림 1600.0x900.0 배율 0.33333334 화면 144x300 놓인 곳 -194.6,0.0 크기 533.3334x300.0
+AP SPLASH tall3 TAMER 그림 1600.0x900.0 배율 0.33333334 화면 144x300 놓인 곳 -194.6,0.0 크기 533.3334x300.0
+AP SPLASH tall4 GAMBLER 그림 1600.0x900.0 배율 0.33333334 화면 144x300 놓인 곳 -194.6,0.0 크기 533.3334x300.0
+AP SPLASH tall5 MAGE 그림 800.0x450.0 배율 0.6666667 화면 144x300 놓인 곳 -194.6,0.0 크기 533.3334x300.0
+AP SPLASH tall6 ROGUE 그림 800.0x450.0 배율 0.6666667 화면 144x300 놓인 곳 -194.6,0.0 크기 533.3334x300.0
+AP SPLASH wide1 WARRIOR 그림 800.0x450.0 배율 0.4 화면 400x180 놓인 곳 106.666664,0.0 크기 320.0x180.0
+AP SPLASH wide2 MAGE 그림 1600.0x900.0 배율 0.2 화면 400x180 놓인 곳 106.666664,0.0 크기 320.0x180.0
+AP SPLASH wide3 TAMER 그림 1600.0x900.0 배율 0.2 화면 400x180 놓인 곳 106.666664,0.0 크기 320.0x180.0
+AP SPLASH wide4 GAMBLER 그림 1600.0x900.0 배율 0.2 화면 400x180 놓인 곳 106.666664,0.0 크기 320.0x180.0
+AP SPLASH wide5 MAGE 그림 800.0x450.0 배율 0.4 화면 400x180 놓인 곳 106.666664,0.0 크기 320.0x180.0
+AP SPLASH wide6 ROGUE 그림 800.0x450.0 배율 0.4 화면 400x180 놓인 곳 106.666664,0.0 크기 320.0x180.0
+AP DONE
