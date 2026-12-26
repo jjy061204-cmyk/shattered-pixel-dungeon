@@ -131,6 +131,9 @@ public class RoyalCommander extends Champion {
 	}
 
 	@Override
+	protected void onFall() { stance = 0; }
+
+	@Override
 	protected void onSecond() {
 		stance = 0;
 		Mob[] aides = { new RoyalKnight(), new RoyalHalberdier() };

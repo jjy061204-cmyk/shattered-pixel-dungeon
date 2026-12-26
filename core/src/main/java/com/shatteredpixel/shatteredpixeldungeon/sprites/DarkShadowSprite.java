@@ -22,8 +22,8 @@ import com.watabou.utils.PointF;
 
 public class DarkShadowSprite extends MobSprite {
 
-	//파멸(DarkBlock)과 같은 어둡기
-	private static final float DARK = 0.4f;
+	//파멸(DarkBlock, 0.4)처럼 검게. 밝은 옷을 입은 영웅도 그림자로 보이도록 조금 더 어두움
+	private static final float DARK = 0.3f;
 
 	private final HeroClass look;
 

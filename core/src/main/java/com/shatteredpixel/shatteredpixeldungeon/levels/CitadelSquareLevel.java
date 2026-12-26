@@ -277,7 +277,7 @@ public class CitadelSquareLevel extends CitadelLevel {
 			Actor.add( new Pushing( hero, from, to ) );
 			occupyCell( hero );
 		}
-		int at = -1, goal = center() - width();
+		int at = -1, goal = gate + 6 * width();   //영웅에게서 네 칸: 가로 화면에서도 바로 보임
 		for (int c = 0; c < length(); c++) if (inArena( c ) && passable[c] && !solid[c] && Actor.findChar( c ) == null && (at == -1 || trueDistance( c, goal ) < trueDistance( at, goal ))) at = c;
 		DarkShadow s = new DarkShadow();
 		s.pos = at;

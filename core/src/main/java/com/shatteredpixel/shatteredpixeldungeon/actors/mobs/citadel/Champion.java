@@ -367,10 +367,14 @@ public abstract class Champion extends Mob implements ChampionStrike.Struck, Cit
 
 	// ───── 무릎을 꿇은 뒤: 죽일지 보내 줄지 (12-26, 사용자 요청 — 정해야 성문이 열림) ─────
 
+	//하던 것을 멈춤
+	protected void onFall(){}
+
 	private void fall(){
 		downed = true;
 		HP = 1;
 		combo = 0;
+		onFall();
 		for (Buff b : buffs()) b.detach();
 		alignment = Alignment.NEUTRAL;
 		state = PASSIVE;

@@ -16,8 +16,11 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Archmage;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel.Champion;
+import com.shatteredpixel.shatteredpixeldungeon.effects.AuroraSlash;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Beam;
+import com.shatteredpixel.shatteredpixeldungeon.effects.BloodSwordFX;
 import com.shatteredpixel.shatteredpixeldungeon.effects.CellEmitter;
+import com.shatteredpixel.shatteredpixeldungeon.effects.EtherBolt;
 import com.shatteredpixel.shatteredpixeldungeon.effects.FloatingText;
 import com.shatteredpixel.shatteredpixeldungeon.effects.FxSheet;
 import com.shatteredpixel.shatteredpixeldungeon.effects.MageFX;
@@ -26,11 +29,13 @@ import com.shatteredpixel.shatteredpixeldungeon.effects.Pushing;
 import com.shatteredpixel.shatteredpixeldungeon.effects.SheetFX;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Speck;
 import com.shatteredpixel.shatteredpixeldungeon.effects.TargetedCell;
+import com.shatteredpixel.shatteredpixeldungeon.effects.VampireFX;
 import com.shatteredpixel.shatteredpixeldungeon.effects.particles.BlastParticle;
 import com.shatteredpixel.shatteredpixeldungeon.effects.particles.BloodParticle;
 import com.shatteredpixel.shatteredpixeldungeon.effects.particles.FlameParticle;
 import com.shatteredpixel.shatteredpixeldungeon.effects.particles.GoldSparkle;
 import com.shatteredpixel.shatteredpixeldungeon.effects.particles.LeafParticle;
+import com.shatteredpixel.shatteredpixeldungeon.effects.particles.ShadowParticle;
 import com.shatteredpixel.shatteredpixeldungeon.effects.particles.SmokeParticle;
 import com.shatteredpixel.shatteredpixeldungeon.effects.particles.SparkParticle;
 import com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfBlastWave;
@@ -62,7 +67,7 @@ public class ChampionStrike extends FlavourBuff {
 		STEEL( 0xFF4028 ), ROYAL( 0xFFD040 ), SHADOW( 0xA070E0 ), ARROW( 0x90F070 ), VINE( 0x40C060 ), BOMB( 0xFF8030 ),
 		FIRE( 0xFF7A20 ), ICE( 0x7CD0FF ), STORM( 0xFFF060 ), ARCANE( 0x50D0F0 ), LIGHT( 0xFFF0A0 ), DEATH( 0xB050FF ), STAR( 0xA0B0FF ),
 		//어두운 그림자가 쓰는 것
-		BLOOD( 0xE82048 ), WIND( 0x70E0B0 ), EARTH( 0xD09850 ), WATER( 0x4090FF ), ETHER( 0x90C8FF ), GOLD( 0xFFC830 );
+		BLOOD( 0xE82048 ), WIND( 0x70E0B0 ), EARTH( 0xD09850 ), WATER( 0x4090FF ), ETHER( 0x90C8FF ), GOLD( 0xFFC830 ), VIOLET( 0xA878FF );
 
 		public final int color;
 		Style( int color ){ this.color = color; }
@@ -70,7 +75,9 @@ public class ChampionStrike extends FlavourBuff {
 	}
 
 	//한 번만 그리는 큰 그림
-	public enum Art { NONE, ROYAL_ARC, ROYAL_DASH, BASH, METEOR, SHADOW_DASH, KNIVES, ARROW, SLASH, CROSS, SPIN, BREATH, LANCE, LAND, PENTA }
+	public enum Art { NONE, ROYAL_ARC, ROYAL_DASH, BASH, METEOR, SHADOW_DASH, KNIVES, ARROW, SLASH, CROSS, SPIN, BREATH, LANCE, LAND, PENTA,
+		//영웅이 쓰는 이펙트 그대로 (어두운 그림자)
+		BLOOD_LANCE, BLOOD_STAKE, BLOOD_DOWN, BLOOD_UP, BLOOD_THRUST, BLOOD_SLAM, AURORA, ETHER_BOLT }
 
 	{
 		revivePersists = false;
@@ -133,7 +140,8 @@ public class ChampionStrike extends FlavourBuff {
 	public ChampionStrike pull( int power ){ push = power; pull = true; return this; }
 	public ChampionStrike bleed( int n ){ bleed = n; return this; }
 	public ChampionStrike drain( float k ){ drain = k; return this; }
-	public ChampionStrike herd(){ herd = true; return this; }
+	//주인의 동료 그림이 from에서 to로 달려 지나감
+	public ChampionStrike herd( int from, int to ){ herd = true; origin = from; center = to; return this; }
 	//맞은 이에게 덧붙는 해로운 효과
 	public ChampionStrike hex( Class<? extends FlavourBuff> buff, float turns ){ hex = buff; hexTurns = turns; return this; }
 	public ChampionStrike fx( FxSheet sheet, Way way, int origin, int center ){
@@ -311,7 +319,7 @@ public class ChampionStrike extends FlavourBuff {
 					CellEmitter.get( c ).burst( SmokeParticle.FACTORY, 2 );
 					break;
 				case FIRE: CellEmitter.get( c ).burst( FlameParticle.FACTORY, 4 ); break;
-				case ICE: MageFX.play( n % 3 == 0 ? FxSheet.I_SPIKE_A : n % 3 == 1 ? FxSheet.I_SPIKE_B : FxSheet.I_SPIKE_C, MageFX.floor( c ) ); break;
+				case ICE: if (cells.length <= 25 || n % 2 == 0) MageFX.play( n % 3 == 0 ? FxSheet.I_SPIKE_A : n % 3 == 1 ? FxSheet.I_SPIKE_B : FxSheet.I_SPIKE_C, MageFX.floor( c ) ); break;
 				case STORM:
 					if (few) MageFX.play( FxSheet.S_STRIKE, MageFX.floor( c ) );
 					CellEmitter.get( c ).burst( SparkParticle.FACTORY, 3 );
@@ -324,7 +332,12 @@ public class ChampionStrike extends FlavourBuff {
 					}
 					CellEmitter.get( c ).burst( Speck.factory( Speck.LIGHT ), 2 );
 					break;
-				case DEATH: if (few) MageFX.play( FxSheet.D_HAND, MageFX.floor( c ) ); break;
+				case DEATH:
+					//셋에 하나만 손이 솟음
+					if (n % 3 == 1) MageFX.play( FxSheet.D_HAND, MageFX.floor( c ) );
+					else CellEmitter.get( c ).burst( ShadowParticle.UP, 2 );
+					break;
+				case VIOLET: CellEmitter.get( c ).burst( ShadowParticle.CURSE, 3 ); break;
 				case STAR: if (few) MageFX.play( FxSheet.C_HIT, c ); else MageFX.play( FxSheet.C_GLINT, c ); break;
 				case BLOOD: CellEmitter.get( c ).burst( BloodParticle.BURST, 4 ); break;
 				case WIND:
@@ -332,11 +345,14 @@ public class ChampionStrike extends FlavourBuff {
 					CellEmitter.get( c ).burst( Speck.factory( Speck.DUST ), 1 );
 					break;
 				case EARTH:
-					if (few && fx == null) MageFX.play( n % 2 == 0 ? FxSheet.E_SPIKE_A : FxSheet.E_SPIKE_B, MageFX.floor( c ) );
+					if (few && fx == null && !herd && n % 2 == 1) MageFX.play( n % 4 == 1 ? FxSheet.E_SPIKE_A : FxSheet.E_SPIKE_B, MageFX.floor( c ) );
 					CellEmitter.get( c ).burst( Speck.factory( Speck.ROCK ), 1 );
 					break;
 				case WATER: if (few && fx == null) MageFX.play( FxSheet.Q_HIT, MageFX.floor( c ) ); break;
-				case ETHER: if (few && fx == null) MageFX.play( FxSheet.A_HIT, c ); break;
+				case ETHER:
+					if (few && fx == null && n % 2 == 1) MageFX.play( FxSheet.A_HIT, c );
+					else CellEmitter.get( c ).burst( MageFX.Mote.RISE, 1 );
+					break;
 				case GOLD: CellEmitter.get( c ).burst( GoldSparkle.BURST, 3 ); break;
 			}
 		}
@@ -362,6 +378,7 @@ public class ChampionStrike extends FlavourBuff {
 			case WATER:  Sample.INSTANCE.play( Assets.Sounds.WATER, 1f, 0.8f ); break;
 			case ETHER:  Sample.INSTANCE.play( Assets.Sounds.HIT_MAGIC, 1f, 0.8f ); break;
 			case GOLD:   Sample.INSTANCE.play( Assets.Sounds.GOLD, 1f, 0.9f ); break;
+			case VIOLET: Sample.INSTANCE.play( Assets.Sounds.HIT_MAGIC, 1f, 0.7f ); break;
 		}
 	}
 
@@ -390,7 +407,7 @@ public class ChampionStrike extends FlavourBuff {
 				from.y += DungeonTilemap.SIZE * 0.35f;
 				to.y += DungeonTilemap.SIZE * 0.35f;
 				run.path( from, to, 0.16f + PointF.distance( from, to ) / 320f, 0 ).show();
-			}
+			} else MageFX.streak( FxSheet.E_LINES, a, b, 24, 0, 0.02f );
 		}
 		switch (art){
 			case ROYAL_ARC:   new SheetFX( FxSheet.R_ARCB ).at( a ).turn( dir, left ).show(); break;
@@ -404,6 +421,14 @@ public class ChampionStrike extends FlavourBuff {
 			case BREATH:      new SheetFX( FxSheet.F_BREATH ).at( a ).turn( dir ).show(); break;
 			case LANCE:       MageFX.streak( FxSheet.N_CUT, a, b, 24, 0, 0.02f ); break;
 			case LAND:        MageFX.play( FxSheet.E_SPIKE_A, MageFX.floor( center ) ); CellEmitter.get( center ).burst( Speck.factory( Speck.ROCK ), 5 ); PixelScene.shake( 2, 0.3f ); break;
+			case BLOOD_LANCE:  VampireFX.shoot( VampireFX.Projectile.LANCE, a, b, 0, null ); break;
+			case BLOOD_STAKE:  VampireFX.shoot( VampireFX.Projectile.STAKE, a, b, 0, null ); break;
+			case BLOOD_DOWN:   BloodSwordFX.slash( target.sprite, center, 0 ); break;
+			case BLOOD_UP:     BloodSwordFX.slash( target.sprite, center, 1 ); break;
+			case BLOOD_THRUST: BloodSwordFX.slash( target.sprite, center, 2 ); break;
+			case BLOOD_SLAM:   VampireFX.atBig( center, VampireFX.B_IMPACT, 0.62f, 0.6f ); PixelScene.shake( 1, 0.2f ); break;
+			case AURORA:       AuroraSlash.play( target.sprite, center, 6, 70 ); break;
+			case ETHER_BOLT:   EtherBolt.shoot( target.sprite, center, null ); break;
 			case PENTA:       new SheetFX( FxSheet.C_PENTA ).at( MageFX.floor( center ) ).lay(); break;
 			case ARROW:
 				MageFX.streak( FxSheet.W_CUT, a, b, 44, 0, 0.02f );
