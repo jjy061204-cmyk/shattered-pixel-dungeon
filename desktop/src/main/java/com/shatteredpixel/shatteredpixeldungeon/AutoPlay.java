@@ -2154,7 +2154,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		if (resting( h )) return;
 		waitUntil = System.currentTimeMillis() + 900; pw++; int k = 0; slow = 0.6f;
 		if (pw == ++k){ Gdx.graphics.setWindowedMode( 675, 1500 ); waitUntil += 4000; return; }
-		if (pw == ++k){ h.lvl = 8; h.updateHT( true ); h.HP = h.HT = 5000; h.belongings.armor = null; arena( h ); Dungeon.level.transitions.clear(); clear( h, 0, 0 ); wear( h, RELICS[7], 3, 60 ); near = put( new Gnoll(), 1, 0, 5000, true ); h.defenseSkill = 12; h.rest( false ); h.next(); return; }
+		if (pw == ++k){ h.lvl = 8; h.updateHT( true ); h.HP = h.HT = 5000; h.belongings.armor = null; arena( h ); Dungeon.level.transitions.clear(); clear( h, 0, 0 ); wear( h, RELICS[7], 3, 60 ); near = put( new Gnoll(), 1, 0, 5000, true ); h.rest( false ); h.next(); return; }
 		//혼자 붙은 적의 공격 결과 서른 번
 		if (pw >= k + 1 && pw <= k + 30){ int q = pw - k; if (q > 1) omenCheck( h, true ); omenRead( h ); if (q == 2 || q == 5 || q == 9) shot( "blow", 3 ); if (q < 30){ waitUntil = System.currentTimeMillis() + 260; h.rest( false ); h.next(); } return; } k += 30;
 		if (pw == ++k){ check( omNo == 0 && omHit > 2 && omMiss > 2, "부적: 공격 예지 맞은 것 " + omOK + " 틀린 것 " + omNo + " (맞음 " + omHit + "·빗나감 " + omMiss + ")" + omBad ); omOK = omNo = omMove = 0; omBad = "";
