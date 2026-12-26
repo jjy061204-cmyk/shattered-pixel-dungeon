@@ -32,7 +32,7 @@ public class Saint extends Champion {
 
 	{
 		spriteClass = CitadelSprites.Saint.class;
-		hp( 560 );
+		hp( 680 );
 		defenseSkill = 22;
 	}
 

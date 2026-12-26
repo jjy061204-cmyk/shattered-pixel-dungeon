@@ -148,6 +148,8 @@ public class Foretold {
 			if (mob instanceof Scorpio && InvertedDungeon.mild( mob )){
 				return inView && Dungeon.level.distance( mob.pos, goal ) > 4 ? closer( goal ) : -1;
 			}
+			//왕도의 쇠뇌 기사는 사거리 안이면 그 자리에서 겨눔
+			if (mob instanceof com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel.RoyalCrossbow && inView && Dungeon.level.distance( mob.pos, goal ) <= 7) return -1;
 			if (mob instanceof GnollTrickster || mob instanceof Scorpio || mob instanceof DragonNestMobs.DragonkinHunter) return inView ? away( goal ) : -1;
 			//순간이동할 자리는 아직 정해지지 않음
 			if (mob instanceof Succubus && ((Succubus) mob).aboutToBlink( goal )) return -1;
