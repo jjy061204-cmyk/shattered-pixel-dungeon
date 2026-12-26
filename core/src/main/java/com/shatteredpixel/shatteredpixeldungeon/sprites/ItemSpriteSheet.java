@@ -1254,6 +1254,8 @@ public class ItemSpriteSheet {
 	public static final int OIL_KIT             =                    xy(12, 56); //자객: 기름 추출 세트 (tools/art-src/cutthroat/art.py)
 	public static final int ANIMAL_OIL          =                    xy(13, 56);
 	public static final int PLANT_OIL           =                    xy(14, 56);
+	public static final int ARTIFACT_LANTERN    =                    xy(15, 56); //인도자의 랜턴 (tools/art-src/collector/lantern.py)
+	public static final int ARTIFACT_LANTERN_LIT=                    xy(16, 56); //밝힌 모습
 	public static final int TIER4_HOLDER        =                    xy(11, 56); //안내서의 '4티어 장비' 자리
 	public static final int ERODED_LONGSWORD    =                    xy(1, 57); //침식된 장검
 	public static final int ERODED_BATTLE_AXE   =                    xy(2, 57); //침식된 전투 도끼
@@ -1278,6 +1280,8 @@ public class ItemSpriteSheet {
 		assignItemRect( EARTH_CORE, 15, 16 );
 		assignItemRect( ABYSS_ROOT, 15, 16 );
 		assignItemRect( TIER4_HOLDER, 16, 16 );
+		assignItemRect( ARTIFACT_LANTERN, 13, 16 );
+		assignItemRect( ARTIFACT_LANTERN_LIT, 13, 16 );
 		assignItemRect( OIL_KIT, 15, 16 );
 		assignItemRect( ANIMAL_OIL, 16, 16 );
 		assignItemRect( PLANT_OIL, 16, 16 );
