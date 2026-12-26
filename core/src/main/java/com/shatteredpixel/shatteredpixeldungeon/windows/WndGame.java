@@ -80,6 +80,8 @@ public class WndGame extends Window {
 				@Override
 				protected void onClick() {
 					GamesInProgress.selectedClass = Dungeon.hero.heroClass;
+					//모드: 어나더로 하던 판이면 어나더 쪽을 보여 줌
+					com.shatteredpixel.shatteredpixeldungeon.AnotherMode.selected = Dungeon.hero.another;
 					GamesInProgress.curSlot = GamesInProgress.firstEmpty();
 					ShatteredPixelDungeon.switchScene(HeroSelectScene.class);
 				}

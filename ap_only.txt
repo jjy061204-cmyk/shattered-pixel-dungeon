@@ -1,1 +1,1 @@
-n03_knight|p03_text
+n03_splash

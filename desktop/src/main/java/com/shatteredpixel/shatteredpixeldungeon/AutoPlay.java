@@ -97,6 +97,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		list.add( new Sc( "n03_maguslag", 3, null, false, "lag" ) ); list.add( new Sc( "n25_maguslag", 25, null, false, "lag" ) );
 		list.add( new Sc( "p16_key", 16, null, false, "key" ) ); list.add( new Sc( "n10_key", 10, null, false, "key" ) );
 		list.add( new Sc( "p08_dev", 8, null, false, "dev" ) ); list.add( new Sc( "n08_dev", 8, null, false, "dev" ) );
+		list.add( new Sc( "n03_splash", 3, null, false, "splash" ) ); list.add( new Sc( "n03_anotherui", 3, null, false, "anotherui" ) );
 		list.add( new Sc( "p03_text", 3, null, false, "text" ) );
 		list.add( new Sc( "n03_magus", 3, null, false, "magus" ) ); list.add( new Sc( "n03_knight", 3, null, false, "knight" ) );
 		list.add( new Sc( "n10_archmage", 10, null, false, "boss" ) ); list.add( new Sc( "n10_archmageS", 10, null, true, "boss" ) ); list.add( new Sc( "p16_archmage", 16, null, false, "boss" ) ); list.add( new Sc( "n10_knight", 10, null, false, "boss" ) );
@@ -114,7 +115,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		SPDSettings.intro( false );
 		SPDSettings.language( Languages.KOREAN );
 		SPDSettings.challenges( Challenges.INVERTED_DUNGEON );
-		if (!list.isEmpty() && list.get( 0 ).kind.matches( "book|start|shop|coin|msub|thrower|bows|bowfx|devbow|arms|synth|relic|wands|oil|oilshop|joseon|vmonkey|robe|text|magus|knight|knightpx|dev|lag" )){ cfg.setWindowedMode( 675, 1500 ); SPDSettings.put( SPDSettings.KEY_FULLSCREEN, false ); SPDSettings.scale( 5 ); SPDSettings.interfaceSize( 0 ); }   //세로 휴대폰 화면 (135x300칸)
+		if (!list.isEmpty() && list.get( 0 ).kind.matches( "book|start|shop|coin|msub|thrower|bows|bowfx|devbow|arms|synth|relic|wands|oil|oilshop|joseon|vmonkey|robe|text|magus|knight|knightpx|dev|lag|splash|anotherui" )){ cfg.setWindowedMode( 675, 1500 ); SPDSettings.put( SPDSettings.KEY_FULLSCREEN, false ); SPDSettings.scale( 5 ); SPDSettings.interfaceSize( 0 ); }   //세로 휴대폰 화면 (135x300칸)
 		else cfg.setWindowedMode( 900, 720 );
 		cfg.disableAudio( true );
 		new Lwjgl3Application( new AutoPlay(), cfg );
@@ -144,9 +145,9 @@ public class AutoPlay extends ShatteredPixelDungeon {
 	}
 
 	@Override public void render(){
-		long t0 = System.nanoTime(); if (lagOn && lagPrev > 0){ lagWhole.add( (t0 - lagPrev) / 1e6f ); } if (lagGl != null) lagGl.reset(); lagPrev = lagOn ? t0 : 0;
+		long t0 = System.nanoTime(); lagFrom = t0; if (lagOn && lagPrev > 0){ lagWhole.add( (t0 - lagPrev) / 1e6f ); } if (lagGl != null) lagGl.reset(); lagPrev = lagOn ? t0 : 0;
 		super.render();
-		if (lagOn){ lagCpu.add( (System.nanoTime() - t0) / 1e6f ); lagDraw.add( (float) lagGl.getDrawCalls() ); lagCall.add( (float) lagGl.getCalls() ); }
+		lagFrom = 0; if (lagOn){ lagCpu.add( (System.nanoTime() - t0) / 1e6f ); lagDraw.add( (float) lagGl.getDrawCalls() ); lagCall.add( (float) lagGl.getCalls() ); }
 		try { monkey(); } catch (Exception e){ log( "TICKEX monkey " + e + " 마지막 " + vHow ); e.printStackTrace( System.out ); }
 		try { tick(); } catch (Exception e){ log( "TICKEX " + e + " 마지막 창 " + vHow ); e.printStackTrace( System.out ); stuck += 1000; if (stuck > 20000) next(); }
 	}
@@ -173,6 +174,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 			Game.switchScene( InterlevelScene.class );
 			return;
 		}
+		if (spAt > 0){ if (System.currentTimeMillis() < spAt) return; if (auiOn) auiStep(); else splashStep(); return; }
 		if (menuAt > 0){ if (System.currentTimeMillis() < menuAt) return; shot( "menu", 9 ); if (++menuStage < 7){ menuAt = System.currentTimeMillis() + 4000;
 			if (menuStage == 3) Game.scene().addToFront( new com.shatteredpixel.shatteredpixeldungeon.windows.WndHeroInfo( menuCls ) ); else if (menuStage == 4){ Field f = com.shatteredpixel.shatteredpixeldungeon.windows.WndHeroInfo.class.getDeclaredField( "heroScroll" ); f.setAccessible( true ); com.shatteredpixel.shatteredpixeldungeon.ui.ScrollPane sp = (com.shatteredpixel.shatteredpixeldungeon.ui.ScrollPane) f.get( anyWindow() ); log( "INFO 스크롤 " + (sp == null ? "없음" : sp.content().height() + "/" + sp.height()) ); if (sp != null) sp.scrollTo( 0, sp.content().height() - sp.height() ); }
 			else if (menuStage == 5){ anyWindow().hide(); Gdx.graphics.setWindowedMode( 2000, 900 ); } else if (menuStage == 6){ AnotherMode.selected = false; ShatteredPixelDungeon.switchNoFade( com.shatteredpixel.shatteredpixeldungeon.scenes.HeroSelectScene.class ); } else if (menuStage == 1) ShatteredPixelDungeon.switchNoFade( com.shatteredpixel.shatteredpixeldungeon.scenes.StartScene.class ); else { GamesInProgress.selectedClass = menuCls; AnotherMode.unlock( menuCls ); AnotherMode.selected = true; ShatteredPixelDungeon.switchNoFade( com.shatteredpixel.shatteredpixeldungeon.scenes.HeroSelectScene.class ); } } else finishAll(); return; }
@@ -1659,6 +1661,8 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		if (s.kind.equals( "magus" )){ magusStep( h ); return; }
 		if (s.kind.equals( "dev" )){ devStep( h ); return; }
 		if (s.kind.equals( "key" )){ keyStep( h ); return; }
+		if (s.kind.equals( "anotherui" )){ auiOn = true; Dungeon.saveAll(); spAt = System.currentTimeMillis() + 3000; GamesInProgress.selectedClass = null; AnotherMode.selected = true; ShatteredPixelDungeon.switchNoFade( com.shatteredpixel.shatteredpixeldungeon.scenes.HeroSelectScene.class ); return; }
+		if (s.kind.equals( "splash" )){ Dungeon.saveAll(); spAt = System.currentTimeMillis() + 3000; GamesInProgress.selectedClass = HeroClass.WARRIOR; ShatteredPixelDungeon.switchNoFade( com.shatteredpixel.shatteredpixeldungeon.scenes.HeroSelectScene.class ); return; }
 		if (s.kind.equals( "lag" )){ lagStep( h ); return; }
 		if (s.kind.equals( "knight" )){ knightStep( h ); return; }
 		if (s.kind.equals( "boss" ) && Dungeon.depth != s.p){ log( "UP " + s.name + " → 진행도 " + Dungeon.depth + " " + l.getClass().getSimpleName() + " 시도=" + upStage ); next(); return; }
@@ -1775,6 +1779,9 @@ public class AutoPlay extends ShatteredPixelDungeon {
 	}
 	static String field( Object o, String n ) throws Exception { Field f = o.getClass().getDeclaredField( n ); f.setAccessible( true ); return f.get( o ).toString(); }
 	//렉 재기(lag): 마도사의 모든 마법을 두 번씩 쓰며 프레임마다 걸린 시간·그림 수·그래픽 버퍼 수를 잼. 25층은 요그제바를 깨워 놓고. 끝에 전직 정보 창의 i 단추도 눌러 봄
+	//한 프레임이 9ms를 넘기면 그때 무엇을 하고 있었는지 2ms마다 적음
+	volatile long lagFrom = 0; volatile String lagName = "";
+	void lagWatch(){ final Thread main = Thread.currentThread(); Thread w = new Thread(){ @Override public void run(){ while (true){ try { Thread.sleep( 2 ); } catch (InterruptedException e){ return; } long f = lagFrom; if (!lagOn || f == 0 || System.nanoTime() - f < 9e6) continue; StringBuilder b = new StringBuilder(); int n = 0; for (StackTraceElement e : main.getStackTrace()){ if (n++ > 16) break; b.append( " < " ).append( e.getClassName().substring( e.getClassName().lastIndexOf( '.' ) + 1 ) ).append( '.' ).append( e.getMethodName() ).append( ':' ).append( e.getLineNumber() ); } log( "STALL " + lagName + " " + (System.nanoTime() - f) / 1000000 + "ms" + b ); } } }; w.setDaemon( true ); w.start(); }
 	com.badlogic.gdx.graphics.profiling.GLProfiler lagGl; ArrayList<Float> lagDraw = new ArrayList<>(), lagCall = new ArrayList<>(); boolean lagOn = false; long lagPrev = 0, lagGc = 0; ArrayList<Float> lagCpu = new ArrayList<>(), lagWhole = new ArrayList<>(); int ls = 0, li = 0, lj = 0, lb = 0;
 	static float top( ArrayList<Float> a, float q ){ if (a.isEmpty()) return 0; ArrayList<Float> b = new ArrayList<>( a ); Collections.sort( b ); return b.get( Math.min( b.size() - 1, (int) (b.size() * q) ) ); }
 	static float mean( ArrayList<Float> a ){ float s = 0; for (float x : a) s += x; return a.isEmpty() ? 0 : s / a.size(); }
@@ -1785,14 +1792,14 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		waitUntil = System.currentTimeMillis() + 300; lastReal = System.currentTimeMillis(); ls++; int k = 0; h.HT = h.HP = 340; Mana m = Mana.of( h ); com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageSpell[] sp = com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageSpell.values();
 		for (Buff b : h.buffs().toArray( new Buff[0] )) if (b.type == Buff.buffType.NEGATIVE) b.detach();
 		if (h.buff( Hunger.class ) != null) h.buff( Hunger.class ).satisfy( 100 );
-		if (ls == ++k){ lagGl = new com.badlogic.gdx.graphics.profiling.GLProfiler( Gdx.graphics ); lagGl.enable(); Gdx.graphics.setVSync( false ); Gdx.graphics.setForegroundFPS( 0 ); Gdx.graphics.setWindowedMode( 675, 1500 ); waitUntil += 4000; return; }
+		if (ls == ++k){ lagGl = new com.badlogic.gdx.graphics.profiling.GLProfiler( Gdx.graphics ); lagGl.enable(); lagWatch(); Gdx.graphics.setVSync( false ); Gdx.graphics.setForegroundFPS( 0 ); Gdx.graphics.setWindowedMode( 675, 1500 ); waitUntil += 4000; return; }
 		if (ls == ++k){ h.lvl = 30; h.updateHT( true ); tome( h, 10 ); bosses( m, 5 ); if (Dungeon.depth == 25){ Dungeon.level.occupyCell( h ); h.pos = Dungeon.level.exit() + Dungeon.level.width() * 7; h.sprite.place( h.pos ); Dungeon.level.occupyCell( h ); Dungeon.observe(); GameScene.updateFog(); com.watabou.noosa.Camera.main.snapTo( h.sprite.center() ); } else arena( h ); waitUntil += 2500; return; }
 		if (ls == ++k){ log( "LAG 층 " + Dungeon.depth + " 몹 " + Dungeon.level.mobs.size() + " " + Dungeon.level.mobs ); shot( "lag", 1 ); return; }
 		if (li < sp.length){ ls = k; com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageSpell s = sp[li];
 			if (lj % 2 == 0){ closeAll(); HeroSubClass want = s.school == null ? HeroSubClass.NONE : s.school.sub; if (h.subClass != want){ sch( h, want ); com.shatteredpixel.shatteredpixeldungeon.effects.MageFX.preload( s.school ); waitUntil += 1500; return; } m.fill(); m.blinkCd = 0; int goal;
 				if (Dungeon.depth == 25){ Mob t = null; for (Mob q : Dungeon.level.mobs) if (q.isAlive() && q.alignment == Char.Alignment.ENEMY && (t == null || Dungeon.level.distance( q.pos, h.pos ) < Dungeon.level.distance( t.pos, h.pos ))) t = q; for (Mob q : Dungeon.level.mobs) q.HP = q.HT; goal = t == null ? h.pos - Dungeon.level.width() * 2 : t.pos; }
 				else { foes( h, 1, true, 4000 ); h.pos = at( 0, 3 ); h.sprite.place( h.pos ); int[][] P = { { 0, 1 }, { 1, 1 }, { -1, 2 } }; for (int i = 0; i < 3; i++){ am[i].pos = at( P[i][0], P[i][1] ); am[i].sprite.place( am[i].pos ); } Dungeon.observe(); goal = am[0].pos; }
-				lb = buffers(); lagCpu.clear(); lagWhole.clear(); lagDraw.clear(); lagCall.clear(); lagGc = gc(); lagOn = true; lagPrev = 0;
+				lb = buffers(); lagCpu.clear(); lagWhole.clear(); lagDraw.clear(); lagCall.clear(); lagGc = gc(); lagName = s.name() + (lj / 2 + 1); lagOn = true; lagPrev = 0;
 				com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageCast.use( h, s );
 				if (s.aim != com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageSpell.Aim.SELF){ if (s.aim == com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageSpell.Aim.EMPTY){ for (int n : PathFinder.NEIGHBOURS8) if (Dungeon.level.passable[h.pos + n] && Actor.findChar( h.pos + n ) == null){ goal = h.pos + n; break; } } GameScene.handleCell( goal ); }
 				lj++; waitUntil += 1700; return; }
@@ -1890,6 +1897,65 @@ public class AutoPlay extends ShatteredPixelDungeon {
 	com.shatteredpixel.shatteredpixeldungeon.items.ArcaneTome tome( Hero h, int lvl ){ com.shatteredpixel.shatteredpixeldungeon.items.ArcaneTome t = com.shatteredpixel.shatteredpixeldungeon.items.ArcaneTome.held( h ); t.level( lvl ); return t; }
 	void show( Window w ) throws Exception { closeAll(); GameScene.show( w ); }
 	void pages( Hero h, HeroClass c, String tag, int tab ) throws Exception { Field gf = Badges.class.getDeclaredField( "global" ); gf.setAccessible( true ); Collections.addAll( (HashSet<Badges.Badge>) gf.get( null ), Badges.Badge.BOSS_SLAIN_2, Badges.Badge.BOSS_SLAIN_4 ); Window w = new com.shatteredpixel.shatteredpixeldungeon.windows.WndHeroInfo( c ); show( w ); ((com.shatteredpixel.shatteredpixeldungeon.windows.WndTabbed) w).select( tab ); }
+	//영웅 선택 화면의 어나더 단추: 영웅 버튼이 모두 함께 바뀌는지 (세로 → 가로)
+	boolean auiOn = false, auiWide = false; int aui = 0;
+	Object hsField( String n ) throws Exception { Field f = com.shatteredpixel.shatteredpixeldungeon.scenes.HeroSelectScene.class.getDeclaredField( n ); f.setAccessible( true ); return f.get( Game.scene() ); }
+	Object hsCall( String n, Class<?>[] t, Object... a ) throws Exception { Method m = com.shatteredpixel.shatteredpixeldungeon.scenes.HeroSelectScene.class.getDeclaredMethod( n, t ); m.setAccessible( true ); return m.invoke( Game.scene(), a ); }
+	void press( Object b ) throws Exception { Class<?> c = b.getClass(); while (true) try { Method m = c.getDeclaredMethod( "onClick" ); m.setAccessible( true ); m.invoke( b ); return; } catch (NoSuchMethodException e){ c = c.getSuperclass(); } }
+	void pressHero( HeroClass c ) throws Exception { press( ((ArrayList<?>) hsField( "heroBtns" )).get( c.ordinal() ) ); }
+	void lockAnother( HeroClass c, boolean open ){ SPDSettings.put( "another_" + c.name().toLowerCase(), open ); }
+	void auiCheck( String what, HeroClass want, boolean another ) throws Exception {
+		String r = ""; int bad = 0;
+		if (GamesInProgress.selectedClass != want || AnotherMode.selected != another) bad++;
+		for (Object o : (ArrayList<?>) hsField( "heroBtns" )){ com.shatteredpixel.shatteredpixeldungeon.ui.StyledButton b = (com.shatteredpixel.shatteredpixeldungeon.ui.StyledButton) o;
+			Field f = o.getClass().getDeclaredField( "cl" ); f.setAccessible( true ); HeroClass c = (HeroClass) f.get( o ); boolean black = b.icon() == null;
+			if (black != (another && !AnotherMode.supported( c ))) bad++;
+			r += " " + c + (black ? ":검정" : ":" + Math.round( b.icon().rm * 100 )); }
+		com.shatteredpixel.shatteredpixeldungeon.ui.StyledButton ab = (com.shatteredpixel.shatteredpixeldungeon.ui.StyledButton) hsField( "anotherBtn" ), st = (com.shatteredpixel.shatteredpixeldungeon.ui.StyledButton) hsField( "startBtn" ); com.watabou.noosa.Camera cm = com.watabou.noosa.Camera.main;
+		if (!ab.visible || ab.left() < 0 || ab.right() > cm.width || ab.bottom() > cm.height) bad++;
+		if (st.visible && ab.left() < st.right() && ab.right() > st.left() && ab.top() < st.bottom() && ab.bottom() > st.top()) bad++;
+		if (st.visible != (want != null)) bad++;
+		com.shatteredpixel.shatteredpixeldungeon.ui.RenderedTextBlock hn = (com.shatteredpixel.shatteredpixeldungeon.ui.RenderedTextBlock) hsField( "heroName" ), hd = (com.shatteredpixel.shatteredpixeldungeon.ui.RenderedTextBlock) hsField( "heroDesc" );
+		if (hn != null && want == null && !hn.text().isEmpty() && (hn.visible || hd.visible)) bad++;
+		if (hn != null && want != null && (!hn.visible || !hd.visible || (ab.top() < hd.bottom() && ab.left() < hd.right() && ab.right() > hd.left()))) bad++;
+		log( "AUI " + (auiWide ? "가로 " : "세로 ") + what + " 고른 영웅 " + GamesInProgress.selectedClass + " 어나더 " + AnotherMode.selected + " 단추 " + ab.left() + "," + ab.top() + (bad > 0 ? " 문제 " + bad : " 좋음") + r );
+	}
+	void auiStep() throws Exception {
+		String tag = (auiWide ? "wide" : "tall") + aui; Object btn = hsField( "anotherBtn" ); spAt = System.currentTimeMillis() + 1500; int k = 0;
+		if (aui == k++){ for (HeroClass c : HeroClass.values()) lockAnother( c, c == HeroClass.WARRIOR || c == HeroClass.TAMER || c == HeroClass.GAMBLER ); auiCheck( "처음(고르지 않음)", null, false ); shot( tag, 1 ); press( btn ); }
+		else if (aui == k++){ auiCheck( "고르지 않고 어나더", null, true ); shot( tag, 1 ); press( btn ); pressHero( HeroClass.VAMPIRE ); }
+		else if (aui == k++){ auiCheck( "뱀파이어", HeroClass.VAMPIRE, false ); shot( tag, 1 ); press( btn ); }
+		else if (aui == k++){ auiCheck( "뱀파이어에서 어나더", HeroClass.WARRIOR, true ); shot( tag, 1 ); press( btn ); }
+		else if (aui == k++){ auiCheck( "다시 기본", HeroClass.VAMPIRE, false ); pressHero( HeroClass.GAMBLER ); press( btn ); }
+		else if (aui == k++){ auiCheck( "도박사에서 어나더", HeroClass.GAMBLER, true ); shot( tag, 1 ); pressHero( HeroClass.TAMER ); }
+		else if (aui == k++){ auiCheck( "소환사 고름", HeroClass.TAMER, true ); shot( tag, 1 ); pressHero( HeroClass.ELEMENTALIST ); }
+		else if (aui == k++){ log( "AUI 검은 버튼 창 " + (anyWindow() == null ? "없음 문제" : "뜸") ); auiCheck( "검은 버튼을 눌러도", HeroClass.TAMER, true ); shot( tag, 1 ); if (anyWindow() != null) anyWindow().hide(); pressHero( HeroClass.MAGE ); }
+		else if (aui == k++){ log( "AUI 잠긴 어나더 창 " + (anyWindow() == null ? "없음 문제" : "뜸") ); auiCheck( "잠긴 어나더를 눌러도", HeroClass.TAMER, true ); shot( tag, 1 ); if (anyWindow() != null) anyWindow().hide(); pressHero( HeroClass.TAMER ); }
+		else if (aui == k++){ log( "AUI 정보 창 " + (anyWindow() == null ? "없음 문제" : "뜸") ); shot( tag, 1 ); if (anyWindow() != null) anyWindow().hide();
+			String r = ""; for (int i = 0; i < 30; i++){ HeroClass c = (HeroClass) hsCall( "randomHero", new Class<?>[0] ); if (!AnotherMode.available( c )) r += " " + c; } log( "AUI 무작위" + (r.isEmpty() ? " 좋음" : " 문제" + r) ); press( btn ); }
+		else if (aui == k++){ auiCheck( "소환사에서 기본", HeroClass.TAMER, false ); shot( tag, 1 ); for (HeroClass c : HeroClass.values()) lockAnother( c, false ); press( btn ); }
+		else if (aui == k++){ auiCheck( "열린 어나더가 없음", null, true ); shot( tag, 1 ); press( btn ); }
+		else if (aui == k++){ auiCheck( "되돌아옴", HeroClass.TAMER, false ); }
+		else if (!auiWide){ auiWide = true; aui = 0; GamesInProgress.selectedClass = null; AnotherMode.selected = true; Gdx.graphics.setWindowedMode( 2000, 900 ); spAt = System.currentTimeMillis() + 5000; return; }
+		else { finishAll(); return; }
+		aui++;
+	}
+	//영웅 선택 화면: 같은 화면 안에서 영웅을 바꿔 가며 (세로 → 가로) 버튼이 있는 화면과 사라진 화면을 찍음
+	long spAt = 0; int spN = 0; boolean spWide = false, spBare = false;
+	void splashStep() throws Exception {
+		HeroClass[] cs = { HeroClass.WARRIOR, HeroClass.MAGE, HeroClass.TAMER, HeroClass.GAMBLER, HeroClass.MAGE, HeroClass.ROGUE };
+		String tag = (spWide ? "wide" : "tall") + spN;
+		if (spN > 0 && !spBare){ shot( tag + "_ui", 1 ); Field f = com.shatteredpixel.shatteredpixeldungeon.scenes.HeroSelectScene.class.getDeclaredField( "background" ); f.setAccessible( true ); com.watabou.noosa.Image b = (com.watabou.noosa.Image) f.get( Game.scene() ); com.watabou.noosa.Camera c = com.watabou.noosa.Camera.main;
+			log( "SPLASH " + tag + " " + cs[spN - 1] + " 그림 " + b.width + "x" + b.height + " 배율 " + b.scale.x + " 화면 " + c.width + "x" + c.height + " 놓인 곳 " + b.x + "," + b.y + " 크기 " + b.width() + "x" + b.height() + (Math.abs( b.height() - c.height ) > 1 ? " 문제: 높이 안 맞음" : "") );
+			spBare = true; spAt = System.currentTimeMillis() + 9000; return; }
+		if (spN > 0) shot( tag + "_bare", 1 );
+		spBare = false;
+		if (spN == cs.length){ if (spWide){ finishAll(); return; } spWide = true; spN = 0; Gdx.graphics.setWindowedMode( 2000, 900 ); spAt = System.currentTimeMillis() + 5000; return; }
+		HeroClass cl = cs[spN++]; AnotherMode.unlock( cl ); AnotherMode.selected = spN <= 4; GamesInProgress.selectedClass = cl;
+		Method m = com.shatteredpixel.shatteredpixeldungeon.scenes.HeroSelectScene.class.getDeclaredMethod( "setSelectedHero", HeroClass.class ); m.setAccessible( true ); m.invoke( Game.scene(), cl );
+		m = com.shatteredpixel.shatteredpixeldungeon.scenes.HeroSelectScene.class.getDeclaredMethod( "resetFade" ); m.setAccessible( true ); m.invoke( Game.scene() );
+		spAt = System.currentTimeMillis() + 2500;
+	}
 	int gfix = 0; HeroClass menuCls = HeroClass.TAMER;
 	void menus( HeroClass c ){ menuCls = c; menuAt = System.currentTimeMillis() + 3000; try { Dungeon.saveAll(); } catch (Exception e){ log( "SAVE " + e ); } ShatteredPixelDungeon.switchNoFade( TitleScene.class ); }
 	void now( Actor a ) throws Exception { call( a, Actor.class, "timeToNow", new Class[0] ); }
