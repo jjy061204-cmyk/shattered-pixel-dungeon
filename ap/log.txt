@@ -1,0 +1,182 @@
+Note: /home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/SPD-classes/src/main/java/com/watabou/noosa/TextInput.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+Note: /home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/desktop/src/main/java/com/shatteredpixel/shatteredpixeldungeon/AutoPlay.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+[Controllers] added manager for application, 1 managers active
+[GAME] @@ 당신은 던전의 25층으로 올라왔다.
+[GAME] @@ 던전의 1층으로 돌아왔다.
+[GAME] ** 이 층의 지형은 매우 위험해보인다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 초보 탐험가 (6레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 능숙한 탐험가 (12레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 베테랑 탐험가 (18레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 마스터 탐험가 (24레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+AP START p25_champ0 화면층=1 level=SewerLevel feel=TRAPS view=8/8 lvl=28 HT=155 +8
+[GAME] @@ 당신은 왕도로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 성문을 지나자 텅 빈 광장이 나타났다. 한가운데에서 누군가가 당신을 기다리고 있다.
+AP CHAMP RoyalCommander 황실 기사단장 체력 900
+[GAME] -- 황실 기사단장: "어둠을 두르고도 사람의 얼굴을 하고 있군. 왕의 이름으로, 이 자리에서 너를 막겠다." 
+[GAME] ** 뒤따라온 병사들이 궤짝을 쌓아 돌아갈 길을 막았다!
+AP   t21 boss=RoyalCommander 733+0/900 enemies=0 taken=0 max=0
+AP   t41 boss=RoyalCommander 548+0/900 enemies=0 taken=0 max=0
+[GAME] -- 황실 기사단장: "기사단, 앞으로! 이 광장을 넘겨주지 마라!" 
+[GAME] -- 왕국 기사: "기사단은 들어라! 근원을 찾았다!" 
+AP   t61 boss=RoyalCommander 430+0/900 enemies=2 taken=30 max=19
+[GAME] 미늘창 기사은(는) 무릎을 꿇었다. 더 이상 싸울 수 없다.
+AP   t81 boss=RoyalCommander 336+0/900 enemies=1 taken=136 max=33
+[GAME] 미늘창 기사은(는) 귀환의 주문서를 읽고 성으로 돌아갔다.
+AP   t101 boss=RoyalCommander 259+0/900 enemies=1 taken=196 max=33
+AP   t121 boss=RoyalCommander 103+0/900 enemies=1 taken=233 max=33
+[GAME] 왕국 기사은(는) 무릎을 꿇었다. 더 이상 싸울 수 없다.
+[GAME] -- 황실 기사단장: "폐하... 문을... 닫으셔야 합니다..." 
+[GAME] ++ 광장 너머의 쇠창살이 올라가고 성문이 열렸다!
+[GAME] 당신은 황실 기사단장을(를) 쓰러뜨렸다.
+AP CHAMP 이김 140턴 받은 피해 264 가장 큰 33 갇힘 0 피함 58 기술 {0=5, 1=39, 2=18} 문 열림=true 잠김=false 남은 몹 1
+AP CHAMP 결말 창 
+AP COIN 창 end 144x126 화면 400x180 넘침={}
+AP END p25_champ0 turns=143 taken=264 maxHit=33 dodges=58 trapped=0 events={}
+[GAME] @@ 던전의 1층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 이 층의 지형은 매우 위험해보인다.
+AP START p25_champ1 화면층=1 level=SewerLevel feel=TRAPS view=8/8 lvl=28 HT=155 +8
+[GAME] @@ 당신은 왕도로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 성문을 지나자 텅 빈 광장이 나타났다. 한가운데에서 누군가가 당신을 기다리고 있다.
+AP CHAMP TowerArchmage 마탑 대마법사 체력 560
+[GAME] -- 마탑 대마법사: "놀랍군. 그만한 어둠을 담고도 그릇이 깨지지 않다니. 연구는 자네가 쓰러진 뒤에 하도록 하지." 
+[GAME] ** 뒤따라온 병사들이 궤짝을 쌓아 돌아갈 길을 막았다!
+AP   t21 boss=TowerArchmage 458+0/560 enemies=0 taken=0 max=0
+AP   t41 boss=TowerArchmage 458+0/560 enemies=0 taken=0 max=0
+AP   t61 boss=TowerArchmage 458+0/560 enemies=0 taken=0 max=0
+AP   t81 boss=TowerArchmage 362+0/560 enemies=0 taken=0 max=0
+[GAME] -- 마탑 대마법사: "마탑이여, 내 부름에 답하라!" 
+AP   t101 boss=TowerArchmage 280+75/560 enemies=0 taken=6 max=6
+AP   t121 boss=TowerArchmage 280+10/560 enemies=0 taken=6 max=6
+AP   t141 boss=TowerArchmage 207+0/560 enemies=0 taken=6 max=6
+AP   t161 boss=TowerArchmage 207+0/560 enemies=0 taken=6 max=6
+AP   t181 boss=TowerArchmage 151+0/560 enemies=0 taken=6 max=6
+AP   t201 boss=TowerArchmage 111+0/560 enemies=0 taken=6 max=6
+AP   t221 boss=TowerArchmage 68+0/560 enemies=0 taken=6 max=6
+AP   t241 boss=TowerArchmage 46+0/560 enemies=0 taken=6 max=6
+[GAME] -- 마탑 대마법사: "이 마력은... 계산과... 다르군..." 
+[GAME] ++ 광장 너머의 쇠창살이 올라가고 성문이 열렸다!
+[GAME] 당신은 마탑 대마법사을(를) 쓰러뜨렸다.
+AP CHAMP 이김 260턴 받은 피해 13 가장 큰 7 갇힘 0 피함 143 기술 {0=31, 1=28, 2=20, 3=28, 4=24, 5=28} 문 열림=true 잠김=false 남은 몹 0
+AP CHAMP 결말 창 
+AP COIN 창 end 144x126 화면 400x180 넘침={}
+AP END p25_champ1 turns=263 taken=13 maxHit=7 dodges=143 trapped=0 events={}
+[GAME] @@ 던전의 1층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 이 층의 지형은 매우 위험해보인다.
+AP START p25_champ3 화면층=1 level=SewerLevel feel=TRAPS view=8/8 lvl=28 HT=155 +8
+[GAME] @@ 당신은 왕도로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 성문을 지나자 텅 빈 광장이 나타났다. 한가운데에서 누군가가 당신을 기다리고 있다.
+AP CHAMP ElfArcher 엘프 궁수 체력 520
+[GAME] -- 엘프 궁수: "숲이 떨고 있어. 네가 걸어온 자리마다 풀이 시들었단다." 
+[GAME] ** 뒤따라온 병사들이 궤짝을 쌓아 돌아갈 길을 막았다!
+AP   t21 boss=ElfArcher 460+0/520 enemies=0 taken=0 max=0
+AP   t41 boss=ElfArcher 322+0/520 enemies=0 taken=3 max=3
+AP   t61 boss=ElfArcher 262+0/520 enemies=0 taken=6 max=3
+[GAME] -- 엘프 궁수: "바람이여, 내 화살을 인도해 다오!" 
+AP   t81 boss=ElfArcher 134+0/520 enemies=0 taken=6 max=3
+AP   t101 boss=ElfArcher 32+0/520 enemies=0 taken=6 max=3
+AP   t121 boss=ElfArcher 4+0/520 enemies=0 taken=6 max=3
+AP   t141 boss=ElfArcher 4+0/520 enemies=0 taken=6 max=3
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] -- 엘프 궁수: "숲으로... 돌아가고 싶어..." 
+[GAME] ++ 광장 너머의 쇠창살이 올라가고 성문이 열렸다!
+[GAME] 당신은 엘프 궁수을(를) 쓰러뜨렸다.
+AP CHAMP 이김 159턴 받은 피해 6 가장 큰 3 갇힘 0 피함 79 기술 {0=40, 1=26, 2=13} 문 열림=true 잠김=false 남은 몹 0
+AP CHAMP 결말 창 
+AP COIN 창 end 144x126 화면 400x180 넘침={}
+AP END p25_champ3 turns=162 taken=6 maxHit=3 dodges=79 trapped=0 events={}
+[GAME] @@ 던전의 1층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 이 층의 지형은 매우 위험해보인다.
+AP START p25_champ5 화면층=1 level=SewerLevel feel=TRAPS view=8/8 lvl=29 HT=160 +8
+[GAME] @@ 당신은 왕도로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 성문을 지나자 텅 빈 광장이 나타났다. 한가운데에서 누군가가 당신을 기다리고 있다.
+AP CHAMP Saint 성녀 체력 560
+[GAME] -- 성녀: "가엾은 이여. 그 안에 있는 것이 정말로 당신입니까? 빛으로 확인해 보겠습니다." 
+[GAME] ** 뒤따라온 병사들이 궤짝을 쌓아 돌아갈 길을 막았다!
+AP   t21 boss=Saint 467+0/560 enemies=0 taken=0 max=0
+[GAME] -- 성녀: "빛의 아이들아, 곁에 있어 다오." 
+AP   t41 boss=Saint 329+0/560 enemies=0 taken=0 max=0
+[GAME] -- 성녀: "빛이여, 이 광장을 심판하소서!" 
+[GAME] -- 성녀: "빛의 아이들아, 곁에 있어 다오." 
+[GAME] 당신은 빛의 구슬을(를) 쓰러뜨렸다.
+AP   t61 boss=Saint 77+0/560 enemies=1 taken=9 max=7
+AP   t81 boss=Saint 31+0/560 enemies=0 taken=9 max=7
+[GAME] -- 성녀: "부디... 당신의 영혼에도... 안식이..." 
+[GAME] ++ 광장 너머의 쇠창살이 올라가고 성문이 열렸다!
+[GAME] 당신은 성녀을(를) 쓰러뜨렸다.
+AP CHAMP 이김 90턴 받은 피해 9 가장 큰 7 갇힘 0 피함 40 기술 {0=22, 1=24, 3=8} 문 열림=true 잠김=false 남은 몹 0
+AP CHAMP 결말 창 
+AP COIN 창 end 144x126 화면 400x180 넘침={}
+[GAME] @@ 배지 해금: 승리! (옌더의 부적 획득)
+[GAME] @@ 배지 해금: 브론즈 챔피언 (1개 이상의 도전을 활성화하고 클리어)
+[GAME] @@ 배지 해금: 점수 경쟁 전문가 (100,000점 이상 획득한 채로 한 판을 끝냄)
+[GAME] @@ 배지 해금: 초보 모험가 (10판 플레이 혹은 1판 승리)
+AP CHAMP 지상 화면까지 감
+AP DONE
