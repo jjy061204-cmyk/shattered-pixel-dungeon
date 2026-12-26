@@ -124,6 +124,12 @@ public abstract class CustomTilemap implements Bundlable {
 		return vis;
 	}
 
+	//모드: 그림을 거둠 (닫힌 성문처럼 덧그림이 필요 없어질 때)
+	public void wipe(){
+		if (vis != null) vis.killAndErase();
+		vis = null;
+	}
+
 	//모드: 매 프레임 (캐릭터 위 층 장식이 큰 그림 영웅을 가릴 때 숨기는 용도 등)
 	protected void onVisUpdate( Tilemap v ){
 	}

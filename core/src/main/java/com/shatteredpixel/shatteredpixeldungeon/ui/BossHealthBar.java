@@ -220,7 +220,9 @@ public class BossHealthBar extends Component {
 	public void update() {
 		super.update();
 		if (boss != null){
-			if (!boss.isAlive() || !Dungeon.level.mobs.contains(boss)){
+			//모드: 무릎을 꿇은 왕도의 보스는 싸움이 끝난 것
+			if (!boss.isAlive() || !Dungeon.level.mobs.contains(boss)
+					|| (boss instanceof com.shatteredpixel.shatteredpixeldungeon.sprites.CitadelSprites.Fallen && ((com.shatteredpixel.shatteredpixeldungeon.sprites.CitadelSprites.Fallen) boss).downed())){
 				boss = null;
 				visible = active = false;
 				if (buffs != null) {

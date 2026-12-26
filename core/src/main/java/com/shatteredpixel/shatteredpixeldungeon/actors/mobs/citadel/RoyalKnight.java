@@ -39,7 +39,7 @@ import com.watabou.utils.Bundle;
 import com.watabou.utils.Callback;
 import com.watabou.utils.Random;
 
-public class RoyalKnight extends Mob {
+public class RoyalKnight extends Mob implements CitadelSprites.Fallen {
 
 	public static final int KNEEL = 10;
 
@@ -124,7 +124,7 @@ public class RoyalKnight extends Mob {
 		alignment = Alignment.NEUTRAL;
 		state = PASSIVE;
 		enemy = null;
-		reward();
+		reward( this );
 		if (sprite != null){
 			sprite.hideEmo();
 			if (sprite instanceof CitadelSprites.Kneeling) ((CitadelSprites.Kneeling) sprite).kneel();
@@ -134,17 +134,17 @@ public class RoyalKnight extends Mob {
 	}
 
 	//쓰러뜨린 몫은 무릎을 꿇을 때 받음 (Mob.destroy 와 같은 셈)
-	private void reward(){
+	static void reward( Mob mob ){
 		Hero hero = Dungeon.hero;
 		if (hero == null || !hero.isAlive()) return;
-		Bestiary.setSeen( getClass() );
-		Bestiary.countEncounter( getClass() );
-		int cap = Dungeon.depth >= Hero.DEEP_BONUS_DEPTH ? maxLvl + Hero.maxLevel() - Hero.MAX_LEVEL : maxLvl;
-		int exp = hero.lvl <= cap && hero.lvl < Hero.maxLevel() + 1 ? EXP : 0;
+		Bestiary.setSeen( mob.getClass() );
+		Bestiary.countEncounter( mob.getClass() );
+		int cap = Dungeon.depth >= Hero.DEEP_BONUS_DEPTH ? mob.maxLvl + Hero.maxLevel() - Hero.MAX_LEVEL : mob.maxLvl;
+		int exp = hero.lvl <= cap && hero.lvl < Hero.maxLevel() + 1 ? mob.EXP : 0;
 		if (exp > 0) hero.sprite.showStatusWithIcon( CharSprite.POSITIVE, Integer.toString( exp ), FloatingText.EXPERIENCE );
-		LuckyChips.onEnemySlain( this );
-		hero.earnExp( exp, getClass() );
-		TamerPartner.shareExp( this );
+		LuckyChips.onEnemySlain( mob );
+		hero.earnExp( exp, mob.getClass() );
+		TamerPartner.shareExp( mob );
 	}
 
 	@Override
@@ -175,17 +175,19 @@ public class RoyalKnight extends Mob {
 	public boolean reset() { return true; }
 
 	//10턴이 지남: 주문서를 찢어 성으로 돌아감
-	private void recall(){
-		final CharSprite s = sprite;
-		boolean seen = Dungeon.level.heroFOV[pos];
+	private void recall(){ recall( this ); }
+
+	static void recall( Mob mob ){
+		final CharSprite s = mob.sprite;
+		boolean seen = Dungeon.level.heroFOV[mob.pos];
 		CitadelLevel.spared++;
 		if (seen){
-			GLog.i( Messages.get( RoyalKnight.class, "recall", Messages.titleCase( name() ) ) );
+			GLog.i( Messages.get( RoyalKnight.class, "recall", Messages.titleCase( mob.name() ) ) );
 			Sample.INSTANCE.play( Assets.Sounds.READ );
 			Sample.INSTANCE.play( Assets.Sounds.TELEPORT, 0.7f );
-			CellEmitter.get( pos ).start( Speck.factory( Speck.LIGHT ), 0.1f, 6 );
+			CellEmitter.get( mob.pos ).start( Speck.factory( Speck.LIGHT ), 0.1f, 6 );
 		}
-		destroy();
+		mob.destroy();
 		if (s == null) return;
 		if (!seen || s.parent == null) s.killAndErase();
 		else s.parent.add( new AlphaTweener( s, 0, 0.6f ){

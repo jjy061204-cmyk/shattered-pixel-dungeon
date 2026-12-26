@@ -18,14 +18,18 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Archmage;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel.Champion;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Beam;
 import com.shatteredpixel.shatteredpixeldungeon.effects.CellEmitter;
+import com.shatteredpixel.shatteredpixeldungeon.effects.FloatingText;
 import com.shatteredpixel.shatteredpixeldungeon.effects.FxSheet;
 import com.shatteredpixel.shatteredpixeldungeon.effects.MageFX;
+import com.shatteredpixel.shatteredpixeldungeon.effects.PhantomRun;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Pushing;
 import com.shatteredpixel.shatteredpixeldungeon.effects.SheetFX;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Speck;
 import com.shatteredpixel.shatteredpixeldungeon.effects.TargetedCell;
 import com.shatteredpixel.shatteredpixeldungeon.effects.particles.BlastParticle;
+import com.shatteredpixel.shatteredpixeldungeon.effects.particles.BloodParticle;
 import com.shatteredpixel.shatteredpixeldungeon.effects.particles.FlameParticle;
+import com.shatteredpixel.shatteredpixeldungeon.effects.particles.GoldSparkle;
 import com.shatteredpixel.shatteredpixeldungeon.effects.particles.LeafParticle;
 import com.shatteredpixel.shatteredpixeldungeon.effects.particles.SmokeParticle;
 import com.shatteredpixel.shatteredpixeldungeon.effects.particles.SparkParticle;
@@ -36,7 +40,9 @@ import com.shatteredpixel.shatteredpixeldungeon.mechanics.Ballistica;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
+import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.MissileSprite;
+import com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonTilemap;
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
 import com.watabou.noosa.audio.Sample;
 import com.watabou.utils.Bundle;
@@ -54,7 +60,9 @@ public class ChampionStrike extends FlavourBuff {
 	//바닥에 터지는 모습과 덧붙는 효과
 	public enum Style {
 		STEEL( 0xFF4028 ), ROYAL( 0xFFD040 ), SHADOW( 0xA070E0 ), ARROW( 0x90F070 ), VINE( 0x40C060 ), BOMB( 0xFF8030 ),
-		FIRE( 0xFF7A20 ), ICE( 0x7CD0FF ), STORM( 0xFFF060 ), ARCANE( 0x50D0F0 ), LIGHT( 0xFFF0A0 ), DEATH( 0xB050FF ), STAR( 0xA0B0FF );
+		FIRE( 0xFF7A20 ), ICE( 0x7CD0FF ), STORM( 0xFFF060 ), ARCANE( 0x50D0F0 ), LIGHT( 0xFFF0A0 ), DEATH( 0xB050FF ), STAR( 0xA0B0FF ),
+		//어두운 그림자가 쓰는 것
+		BLOOD( 0xE82048 ), WIND( 0x70E0B0 ), EARTH( 0xD09850 ), WATER( 0x4090FF ), ETHER( 0x90C8FF ), GOLD( 0xFFC830 );
 
 		public final int color;
 		Style( int color ){ this.color = color; }
@@ -76,9 +84,19 @@ public class ChampionStrike extends FlavourBuff {
 	private int min, max, depth, branch;
 	private int origin = -1, center = -1;   //그림과 밀려나는 방향의 기준
 	private int push = 0;                   //밀려나는 칸
+	private boolean pull = false;           //밀어내는 대신 끌어당김
 	private int[] path = null;              //주인이 지나갈 길 (마지막 칸에 섬)
 	private boolean hop = false, halt = false;   //뛰어내림 / 맞은 이 앞에서 멈춤
 	private int bleed = 0;
+	private float drain = 0;                //입힌 피해에서 주인이 회복하는 몫
+	private Class<? extends FlavourBuff> hex = null;
+	private float hexTurns = 0;
+	private FxSheet fx = null;              //한 번 그리는 그림 (Art 대신 직접 고름)
+	private Way way = Way.MIDDLE;
+	private boolean herd = false;           //주인의 동료들이 길을 따라 달려 지나감 (PhantomHost)
+
+	//그림을 놓는 법: 몸 높이 / 바닥 / 바닥에 깖 / 겨눈 쪽으로 돌림 / 휘두름 / 길을 따라 이음
+	public enum Way { MIDDLE, FLOOR, LAY, TURN, ARC, STREAK }
 
 	//영웅이 한 번 움직일 수 있을 때까지의 시간
 	public static float fairDelay(){
@@ -111,7 +129,20 @@ public class ChampionStrike extends FlavourBuff {
 
 	public ChampionStrike art( Art a, int origin, int center ){ art = a; this.origin = origin; this.center = center; return this; }
 	public ChampionStrike push( int origin, int power ){ this.origin = origin; push = power; return this; }
+	//주인 쪽으로 끌어당김 (곁까지만)
+	public ChampionStrike pull( int power ){ push = power; pull = true; return this; }
 	public ChampionStrike bleed( int n ){ bleed = n; return this; }
+	public ChampionStrike drain( float k ){ drain = k; return this; }
+	public ChampionStrike herd(){ herd = true; return this; }
+	//맞은 이에게 덧붙는 해로운 효과
+	public ChampionStrike hex( Class<? extends FlavourBuff> buff, float turns ){ hex = buff; hexTurns = turns; return this; }
+	public ChampionStrike fx( FxSheet sheet, Way way, int origin, int center ){
+		fx = sheet;
+		this.way = way;
+		this.origin = origin;
+		this.center = center;
+		return this;
+	}
 
 	//주인이 길을 따라 미끄러져 감. halt: 맞은 이가 있으면 그 앞에서 멈춤
 	public ChampionStrike dash( Collection<Integer> path, boolean halt ){
@@ -169,6 +200,7 @@ public class ChampionStrike extends FlavourBuff {
 		HashSet<Integer> struck = new HashSet<>();
 		for (int c : cells) struck.add( c );
 		boolean met = false;
+		int drained = 0;
 		int stop = -1;
 		if (path != null && halt){
 			for (int i = 0; i < path.length; i++) if (foe( Actor.findChar( path[i] ) )){ stop = i; break; }
@@ -180,6 +212,7 @@ public class ChampionStrike extends FlavourBuff {
 			met = true;
 			int dmg = Random.NormalIntRange( min, max ) - (style.magic() ? 0 : ch.drRoll());
 			if (dmg > 0) ch.damage( dmg, style.magic() ? new Archmage.RawMagic() : host );
+			if (dmg > 0) drained += Math.round( dmg * drain );
 			if (ch.sprite != null && ch.sprite.visible){
 				if (style == Style.STEEL || style == Style.ROYAL || style == Style.SHADOW) new SheetFX( FxSheet.T_HIT ).at( ch.sprite.center() ).show();
 				ch.sprite.flash();
@@ -191,10 +224,13 @@ public class ChampionStrike extends FlavourBuff {
 				if (style == Style.LIGHT) Buff.prolong( ch, Blindness.class, 2f );
 				if (style == Style.VINE) Buff.prolong( ch, Roots.class, 3f );
 				if (style == Style.DEATH) Buff.prolong( ch, Weakness.class, 8f );
+				if (style == Style.EARTH) Buff.prolong( ch, Cripple.class, 3f );
+				if (hex != null) Buff.prolong( ch, hex, hexTurns );
 				if (bleed > 0 && dmg > 0) Buff.affect( ch, Bleeding.class ).set( bleed );
 				if (push > 0){
-					int d = away( origin, ch.pos );
-					if (d != 0) WandOfBlastWave.throwChar( ch, new Ballistica( ch.pos, ch.pos + d, Ballistica.MAGIC_BOLT ), push, false, false, host );
+					int d = pull ? away( ch.pos, host.pos ) : away( origin, ch.pos );
+					int far = pull ? Math.min( push, Dungeon.level.distance( ch.pos, host.pos ) - 1 ) : push;
+					if (d != 0 && far > 0) WandOfBlastWave.throwChar( ch, new Ballistica( ch.pos, ch.pos + d, Ballistica.MAGIC_BOLT ), far, false, false, host );
 				}
 			}
 			if (ch == Dungeon.hero && !ch.isAlive()){
@@ -203,12 +239,20 @@ public class ChampionStrike extends FlavourBuff {
 			}
 		}
 		if (path != null && !host.rooted) go( host, stop );
+		if (drained > 0 && host.HP < host.HT){
+			drained = Math.min( drained, host.HT - host.HP );
+			host.HP += drained;
+			if (host.sprite != null) host.sprite.showStatusWithIcon( CharSprite.POSITIVE, Integer.toString( drained ), FloatingText.HEALING );
+		}
 		if (host instanceof Struck) ((Struck) host).onStrike( met, before );
 		return true;
 	}
 
 	//겨눈 공격이 터진 뒤 주인에게 알림
 	public interface Struck { void onStrike( boolean hit, int from ); }
+
+	//길을 따라 달려 지나가는 동료 그림을 내어 주는 이
+	public interface PhantomHost { PhantomRun phantom(); }
 
 	private void go( Char host, int stop ){
 		int to = -1;
@@ -282,6 +326,18 @@ public class ChampionStrike extends FlavourBuff {
 					break;
 				case DEATH: if (few) MageFX.play( FxSheet.D_HAND, MageFX.floor( c ) ); break;
 				case STAR: if (few) MageFX.play( FxSheet.C_HIT, c ); else MageFX.play( FxSheet.C_GLINT, c ); break;
+				case BLOOD: CellEmitter.get( c ).burst( BloodParticle.BURST, 4 ); break;
+				case WIND:
+					if (few && fx == null) MageFX.play( FxSheet.W_HIT, c );
+					CellEmitter.get( c ).burst( Speck.factory( Speck.DUST ), 1 );
+					break;
+				case EARTH:
+					if (few && fx == null) MageFX.play( n % 2 == 0 ? FxSheet.E_SPIKE_A : FxSheet.E_SPIKE_B, MageFX.floor( c ) );
+					CellEmitter.get( c ).burst( Speck.factory( Speck.ROCK ), 1 );
+					break;
+				case WATER: if (few && fx == null) MageFX.play( FxSheet.Q_HIT, MageFX.floor( c ) ); break;
+				case ETHER: if (few && fx == null) MageFX.play( FxSheet.A_HIT, c ); break;
+				case GOLD: CellEmitter.get( c ).burst( GoldSparkle.BURST, 3 ); break;
 			}
 		}
 		if (target.sprite != null && (seen || Dungeon.level.heroFOV[target.pos])) paint();
@@ -300,6 +356,12 @@ public class ChampionStrike extends FlavourBuff {
 			case LIGHT:  Sample.INSTANCE.play( Assets.Sounds.RAY, 1f, 1.2f ); break;
 			case DEATH:  Sample.INSTANCE.play( Assets.Sounds.CURSED, 1f, 0.8f ); break;
 			case STAR:   Sample.INSTANCE.play( Assets.Sounds.HIT_MAGIC, 1f, 1.1f ); break;
+			case BLOOD:  Sample.INSTANCE.play( Assets.Sounds.HIT_SLASH, 1f, 0.7f ); break;
+			case WIND:   Sample.INSTANCE.play( Assets.Sounds.MISS, 1f, 0.6f ); break;
+			case EARTH:  Sample.INSTANCE.play( Assets.Sounds.ROCKS, 1f, 1.1f ); PixelScene.shake( 1, 0.3f ); break;
+			case WATER:  Sample.INSTANCE.play( Assets.Sounds.WATER, 1f, 0.8f ); break;
+			case ETHER:  Sample.INSTANCE.play( Assets.Sounds.HIT_MAGIC, 1f, 0.8f ); break;
+			case GOLD:   Sample.INSTANCE.play( Assets.Sounds.GOLD, 1f, 0.9f ); break;
 		}
 	}
 
@@ -313,6 +375,23 @@ public class ChampionStrike extends FlavourBuff {
 		PointF a = MageFX.middle( origin ), b = MageFX.middle( center );
 		float dir = SheetFX.angle( a, b );
 		boolean left = center % Dungeon.level.width() < origin % Dungeon.level.width();
+		if (fx != null) switch (way){
+			case MIDDLE: MageFX.play( fx, b ); break;
+			case FLOOR:  MageFX.play( fx, MageFX.floor( center ) ); break;
+			case LAY:    new SheetFX( fx ).at( MageFX.floor( center ) ).lay(); break;
+			case TURN:   new SheetFX( fx ).at( a ).turn( dir ).show(); break;
+			case ARC:    new SheetFX( fx ).at( a ).turn( dir, left ).show(); break;
+			case STREAK: MageFX.streak( fx, a, b, Math.max( 14, fx.w * 0.45f ), 0, 0.02f ); break;
+		}
+		if (herd && target instanceof PhantomHost){
+			PhantomRun run = ((PhantomHost) target).phantom();
+			if (run != null){
+				PointF from = DungeonTilemap.tileCenterToWorld( origin ), to = DungeonTilemap.tileCenterToWorld( center );
+				from.y += DungeonTilemap.SIZE * 0.35f;
+				to.y += DungeonTilemap.SIZE * 0.35f;
+				run.path( from, to, 0.16f + PointF.distance( from, to ) / 320f, 0 ).show();
+			}
+		}
 		switch (art){
 			case ROYAL_ARC:   new SheetFX( FxSheet.R_ARCB ).at( a ).turn( dir, left ).show(); break;
 			case ROYAL_DASH:  MageFX.streak( FxSheet.R_CUT, a, b, 26, 0, 0.02f ); break;
@@ -352,9 +431,16 @@ public class ChampionStrike extends FlavourBuff {
 		b.put( "origin", origin );
 		b.put( "center", center );
 		b.put( "push", push );
+		b.put( "pull", pull );
 		b.put( "hop", hop );
 		b.put( "halt", halt );
 		b.put( "bleed", bleed );
+		b.put( "drain", drain );
+		b.put( "herd", herd );
+		if (hex != null) b.put( "hex", hex );
+		b.put( "hex_turns", hexTurns );
+		b.put( "way", way );
+		if (fx != null) b.put( "fx", fx );
 		if (path != null) b.put( "path", path );
 	}
 
@@ -371,9 +457,16 @@ public class ChampionStrike extends FlavourBuff {
 		origin = b.getInt( "origin" );
 		center = b.getInt( "center" );
 		push = b.getInt( "push" );
+		pull = b.getBoolean( "pull" );
 		hop = b.getBoolean( "hop" );
 		halt = b.getBoolean( "halt" );
 		bleed = b.getInt( "bleed" );
+		drain = b.getFloat( "drain" );
+		herd = b.getBoolean( "herd" );
+		if (b.contains( "hex" )) hex = b.getClass( "hex" );
+		hexTurns = b.getFloat( "hex_turns" );
+		if (b.contains( "way" )) way = b.getEnum( "way", Way.class );
+		if (b.contains( "fx" )) fx = b.getEnum( "fx", FxSheet.class );
 		if (b.contains( "path" )) path = b.getIntArray( "path" );
 	}
 }

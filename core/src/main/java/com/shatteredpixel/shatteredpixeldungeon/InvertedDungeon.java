@@ -363,16 +363,30 @@ public class InvertedDungeon {
 		if (!on()) return false;
 		//왕의 광장의 성문: 기사단도, 왕국의 최강자도 막지 못했음 → 결말
 		if (Dungeon.level instanceof CitadelSquareLevel && t.type == LevelTransition.Type.REGULAR_EXIT){
+			final CitadelSquareLevel square = (CitadelSquareLevel) Dungeon.level;
 			Game.runOnRenderThread( new Callback() {
 				@Override
 				public void call() {
+					//그림자를 쓰러뜨린 뒤: 이제 누구를 위해 나가는지는 정해져 있음
+					if (square.freed()){
+						GameScene.show( new WndOptions( Icons.get( Icons.STAIRS ),
+								Messages.get( InvertedDungeon.class, "end_title" ), Messages.get( InvertedDungeon.class, "free_text" ),
+								Messages.get( InvertedDungeon.class, "free_go" ), Messages.get( InvertedDungeon.class, "end_wait" ) ){
+							@Override
+							protected void onSelect( int index ){
+								if (index == 0) ending( false );
+							}
+						} );
+						return;
+					}
 					GameScene.show( new WndOptions( Icons.get( Icons.STAIRS ),
 							Messages.get( InvertedDungeon.class, "end_title" ), Messages.get( InvertedDungeon.class, "end_text" ),
 							Messages.get( InvertedDungeon.class, "end_his" ), Messages.get( InvertedDungeon.class, "end_mine" ),
 							Messages.get( InvertedDungeon.class, "end_wait" ) ){
 						@Override
 						protected void onSelect( int index ){
-							if (index == 0 || index == 1) ending( index == 0 );
+							if (index == 0) ending( true );
+							else if (index == 1) mine( square );
 						}
 					} );
 				}
@@ -415,7 +429,22 @@ public class InvertedDungeon {
 		return false;
 	}
 
-	//두 갈래 결말: 그의 목적을 위해 / 당신을 위해 (글만 다르고 둘 다 승리)
+	//'나를 위해': 발밑의 그림자가 떨어져 나와 앞을 막음 (12-26, 사용자 요청). 쓰러뜨려야 결말로 감
+	private static void mine( final CitadelSquareLevel square ){
+		GameScene.show( new WndTitledMessage( Icons.get( Icons.STAIRS ),
+				Messages.get( InvertedDungeon.class, "end_mine" ), Messages.get( InvertedDungeon.class, "shadow_text" ) ){
+			private boolean left = false;
+			@Override
+			public void hide(){
+				super.hide();
+				if (left) return;
+				left = true;
+				square.raiseShadow();
+			}
+		} );
+	}
+
+	//두 갈래 결말: 그의 목적을 위해 / 당신을 위해 (둘 다 승리)
 	private static void ending( boolean his ){
 		GameScene.show( new WndTitledMessage( Icons.get( Icons.STAIRS ),
 				Messages.get( InvertedDungeon.class, his ? "end_his" : "end_mine" ),
