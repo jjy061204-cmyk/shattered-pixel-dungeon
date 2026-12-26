@@ -225,7 +225,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 			lastReal = System.currentTimeMillis(); if (surfaceAt == 0) surfaceAt = lastReal + (surfI == 0 || surfI == 11 ? 6000 : 1800); if (lastReal < surfaceAt) return; shot( "s" + surfI, 1 ); surfaceAt = 0; surfI++;
 			if (surfI == 11) Gdx.graphics.setWindowedMode( 2000, 900 ); if (surfI > 12){ finishAll(); return; }
 			com.shatteredpixel.shatteredpixeldungeon.levels.CitadelLevel.setFriend( surfI == 10 ? null : PALS[surfI % 8] );
-			if (surfI == 8){ DriedRose r = new DriedRose(); r.upgrade( 10 ); Dungeon.hero.belongings.backpack.items.add( r ); }
+			if (surfI == 8){ com.shatteredpixel.shatteredpixeldungeon.items.artifacts.DriedRose r = new com.shatteredpixel.shatteredpixeldungeon.items.artifacts.DriedRose(); r.upgrade( 10 ); Dungeon.hero.belongings.backpack.items.add( r ); }
 			if (surfI == 9) Dungeon.hero.belongings.backpack.items.clear();
 			Game.switchScene( com.shatteredpixel.shatteredpixeldungeon.scenes.SurfaceScene.class ); return;
 		}
