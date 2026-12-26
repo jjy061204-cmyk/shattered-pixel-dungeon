@@ -604,7 +604,7 @@ public class DarkShadow extends Champion implements ChampionStrike.PhantomHost {
 	}
 
 	private void shield( int n ){
-		Buff.affect( this, Barrier.class ).setShield( n );
+		Buff.affect( this, Barrier.class ).setShield( Math.round( n * 0.7f ) );   //여러 기술이 방어막을 두르므로 조금 얇게
 		if (sprite != null && Dungeon.level.heroFOV[pos]) new SheetFX( FxSheet.A_ARMOR ).on( sprite, 0, 0 ).fade( 0.6f ).show();
 	}
 
