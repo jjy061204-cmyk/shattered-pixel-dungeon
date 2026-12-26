@@ -14,6 +14,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel;
 
+import com.shatteredpixel.shatteredpixeldungeon.AnotherMode;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
@@ -141,7 +142,8 @@ public class DarkShadow extends Champion implements ChampionStrike.PhantomHost {
 
 	{
 		spriteClass = DarkShadowSprite.class;
-		hp( far( Dungeon.hero ) ? 620 : 760 );
+		//멀리서 싸우는 직업은 낮게. 마도사는 마법이 강해서 낮추지 않음 (12-27, 사용자: 순식간에 잡힘)
+		hp( far( Dungeon.hero ) && !AnotherMode.isMagus( Dungeon.hero ) ? 620 : 760 );
 		defenseSkill = 26;
 	}
 
