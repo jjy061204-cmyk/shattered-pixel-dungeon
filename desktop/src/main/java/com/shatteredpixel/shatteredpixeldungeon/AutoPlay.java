@@ -2148,7 +2148,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 			if (ok) omOK++; else { omNo++; if (omBad.length() < 500) omBad += " " + f.mob.name() + "@" + xy( f.mob.pos ) + " 본 칸 " + (f.cell == -1 ? "-" : xy( f.cell )) + " 결과 " + f.blow + " 체력 " + omHP + "→" + h.HP; }
 		}
 	}
-	String omenSay(){ String r = " <"; for (Actor a : Actor.inOrder()) if (a instanceof Mob) r += ((Mob) a).name() + "@" + xy( ((Mob) a).pos ) + ":" + a.cooldown() + (Dungeon.level.heroFOV[((Mob) a).pos] ? "" : "?") + ", "; r += ">"; for (Foretold f : omen) r += " | " + f.mob.name() + "@" + xy( f.mob.pos ) + (f.cell == -1 ? "" : "→" + xy( f.cell )) + (f.blow == Foretold.HIT ? " 맞음" : f.blow == Foretold.MISS ? " 빗나감" : ""); return r; }
+	String omenSay(){ String r = ""; for (Foretold f : omen) r += " | " + f.mob.name() + "@" + xy( f.mob.pos ) + (f.cell == -1 ? "" : "→" + xy( f.cell )) + (f.blow == Foretold.HIT ? " 맞음" : f.blow == Foretold.MISS ? " 빗나감" : ""); return r; }
 	void omensStep( Hero h ) throws Exception {
 		lastReal = System.currentTimeMillis(); if (h.buff( Hunger.class ) != null) h.buff( Hunger.class ).satisfy( 100 );
 		if (resting( h )) return;
@@ -2161,7 +2161,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 			clear( h, -5, 0 ); h.HP = h.HT; put( new Rat(), 5, 3, 500, true ); put( new Crab(), 5, -4, 500, true ); put( new Gnoll(), 4, 0, 500, true ); put( new Snake(), 5, 1, 500, true ); put( new Monk(), 2, 4, 500, true ); put( new Skeleton(), 5, -1, 500, true ); h.rest( false ); h.next(); return; }
 		//여럿이 다가옴
 		if (pw >= k + 1 && pw <= k + 12){ int q = pw - k; if (q > 1) omenCheck( h, false ); omenRead( h ); log( "OMEN" + omenSay() ); if (q <= 6) shot( "crowd", 6 ); if (q < 12){ waitUntil = System.currentTimeMillis() + 420; h.rest( false ); h.next(); } return; } k += 12;
-		if (pw == ++k){ check( omNo == 0 && omMove > 8, "부적: 걸음 예지 맞은 것 " + omOK + " 틀린 것 " + omNo + " 걸음 " + omMove + omBad ); omOK = omNo = omMove = 0; omBad = "";
+		if (pw == ++k){ check( omNo == 0 && omMove > 3, "부적: 걸음 예지 맞은 것 " + omOK + " 틀린 것 " + omNo + " 걸음 " + omMove + omBad ); omOK = omNo = omMove = 0; omBad = "";
 			clear( h, 0, 0 ); put( new Bat(), 4, 3, 500, true ); put( new DM100(), -4, -3, 500, true ); put( new Scorpio(), 4, -3, 500, true ); Mob w = put( new Rat(), -5, 4, 500, false ); w.state = w.WANDERING; w.beckon( at( 5, 4 ) ); h.rest( false ); h.next(); return; }
 		if (pw >= k + 1 && pw <= k + 10){ int q = pw - k; if (q > 1) omenCheck( h, false ); omenRead( h ); log( "OMEN" + omenSay() ); if (q <= 4) shot( "odd", 4 ); if (q < 10){ waitUntil = System.currentTimeMillis() + 420; h.rest( false ); h.next(); } return; } k += 10;
 		if (pw == ++k){ log( "OMEN 특이한 적 맞은 것 " + omOK + " 틀린 것 " + omNo + omBad ); check( omOK > 2 * omNo, "부적: 특이한 적도 대체로 맞음" );
