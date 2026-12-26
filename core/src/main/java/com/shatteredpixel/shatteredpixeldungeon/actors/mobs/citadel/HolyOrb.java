@@ -17,12 +17,13 @@ import com.shatteredpixel.shatteredpixeldungeon.effects.FloatingText;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.CitadelSprites;
+import com.watabou.utils.Bundle;
 
 public class HolyOrb extends Mob implements Champion.Follower {
 
 	{
 		spriteClass = CitadelSprites.Orb.class;
-		HP = HT = 50;
+		HP = HT = 40;
 		defenseSkill = 0;
 		EXP = 0;
 		maxLvl = -2;
@@ -34,14 +35,17 @@ public class HolyOrb extends Mob implements Champion.Follower {
 		properties.add( Property.INORGANIC );
 	}
 
+	private int light = 40;   //남은 빛 (이만큼 치유하면 스스로 꺼짐)
+
 	@Override
 	protected boolean act() {
 		for (Mob m : Dungeon.level.mobs){
 			if (!(m instanceof Saint) || !m.isAlive()) continue;
 			int limit = ((Saint) m).second() ? m.HT / 2 : m.HT;
-			int heal = Math.min( 8, limit - m.HP );
+			int heal = Math.min( Math.min( 5, light ), limit - m.HP );
 			if (heal <= 0) break;
 			m.HP += heal;
+			light -= heal;
 			if (m.sprite != null && (Dungeon.level.heroFOV[pos] || Dungeon.level.heroFOV[m.pos])){
 				m.sprite.showStatusWithIcon( CharSprite.POSITIVE, Integer.toString( heal ), FloatingText.HEALING );
 				if (sprite != null) GameScene.effect( new Beam.HealthRay( sprite.center(), m.sprite.center() ) );
@@ -49,7 +53,20 @@ public class HolyOrb extends Mob implements Champion.Follower {
 			break;
 		}
 		spend( 2 * TICK );
+		if (light <= 0) die( null );
 		return true;
+	}
+
+	@Override
+	public void storeInBundle( Bundle b ) {
+		super.storeInBundle( b );
+		b.put( "light", light );
+	}
+
+	@Override
+	public void restoreFromBundle( Bundle b ) {
+		super.restoreFromBundle( b );
+		light = b.getInt( "light" );
 	}
 
 	@Override

@@ -653,7 +653,10 @@ public class GameScene extends PixelScene {
 		if (InterlevelScene.mode != InterlevelScene.Mode.NONE) {
 			if (Dungeon.depth == Statistics.deepestFloor
 					&& (InterlevelScene.mode == InterlevelScene.Mode.DESCEND || InterlevelScene.mode == InterlevelScene.Mode.FALL)) {
-				if (com.shatteredpixel.shatteredpixeldungeon.levels.CitadelLevel.here()) GLog.h(Messages.get(com.shatteredpixel.shatteredpixeldungeon.levels.CitadelLevel.class, "surface"));
+				if (Dungeon.level instanceof com.shatteredpixel.shatteredpixeldungeon.levels.CitadelLevel){
+					//모드: 왕도 (광장은 들어설 때의 문구가 따로 있음)
+					if (Dungeon.level instanceof com.shatteredpixel.shatteredpixeldungeon.levels.CitadelStreetLevel) GLog.h(Messages.get(com.shatteredpixel.shatteredpixeldungeon.levels.CitadelLevel.class, "surface"));
+				}
 				else if (com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.on()) GLog.h(Messages.get(com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.class, "climb"), com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.floor());
 				else GLog.h(Messages.get(this, "descend"), Dungeon.depth);
 				Sample.INSTANCE.play(Assets.Sounds.DESCEND);
@@ -684,6 +687,8 @@ public class GameScene extends PixelScene {
 				
 			} else if (InterlevelScene.mode == InterlevelScene.Mode.RESET) {
 				GLog.h(Messages.get(this, "warp"));
+			} else if (Dungeon.level instanceof com.shatteredpixel.shatteredpixeldungeon.levels.CitadelLevel) {
+				GLog.h(Messages.get(com.shatteredpixel.shatteredpixeldungeon.levels.CitadelLevel.class, InterlevelScene.mode == InterlevelScene.Mode.RESURRECT ? "revive" : "back"));
 			} else if (InterlevelScene.mode == InterlevelScene.Mode.RESURRECT) {
 				GLog.h(Messages.get(this, "resurrect"), com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.floor());
 			} else {

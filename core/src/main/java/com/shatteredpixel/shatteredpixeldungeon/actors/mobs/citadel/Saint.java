@@ -47,11 +47,16 @@ public class Saint extends Champion {
 	protected boolean ranged() { return true; }
 
 	@Override
+	protected boolean act() {
+		if (blessCD > 0) blessCD--;
+		return super.act();
+	}
+
+	@Override
 	protected int pace() { return second ? 2 : 3; }
 
 	@Override
 	protected float[] weights() {
-		if (blessCD > 0) blessCD--;
 		return new float[]{ 4, 1.5f, blessCD <= 0 ? 2 : 0, second ? 3 : 0 };
 	}
 
@@ -71,9 +76,9 @@ public class Saint extends Champion {
 				aim( ChampionStrike.Style.LIGHT, ring( anchor, 1, 1 ), 24, 34, 0 );
 				return true;
 			case BLESS:
-				blessCD = 5;
+				blessCD = 14;
 				call( "bless" );
-				Buff.affect( this, Barrier.class ).setShield( 50 );
+				Buff.affect( this, Barrier.class ).setShield( 30 );
 				if (sprite != null) new Flare( 6, 24 ).color( 0xFFE890, true ).show( sprite, 2f );
 				Sample.INSTANCE.play( Assets.Sounds.CHARMS );
 				spend( TICK );
