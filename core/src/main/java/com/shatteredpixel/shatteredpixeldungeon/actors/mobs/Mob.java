@@ -705,6 +705,14 @@ public abstract class Mob extends Char {
 		}
 	}
 
+	//모드: 돌아다니다 영웅을 알아챌지의 운. 예지의 부적이 미리 정해 두면 그대로 씀 (Foretold)
+	float omen = -1;
+	private float noticeRoll(){
+		float roll = omen >= 0 ? omen : Random.Float();
+		omen = -1;
+		return roll;
+	}
+
 	//모드: 외워 둔 길 (Foretold가 잠깐 베껴 썼다가 되돌림)
 	PathFinder.Path route(){ return path; }
 	void route( PathFinder.Path p ){ path = p; }
@@ -1464,7 +1472,7 @@ public abstract class Mob extends Char {
 
 		@Override
 		public boolean act( boolean enemyInFOV, boolean justAlerted ) {
-			if (enemyInFOV && (justAlerted || Random.Float() < detectionChance(enemy))) {
+			if (enemyInFOV && (justAlerted || noticeRoll() < detectionChance(enemy))) {
 
 				return noticeEnemy();
 
