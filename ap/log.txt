@@ -1,0 +1,136 @@
+Note: /home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/SPD-classes/src/main/java/com/watabou/noosa/TextInput.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+Note: /home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/desktop/src/main/java/com/shatteredpixel/shatteredpixeldungeon/AutoPlay.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+[Controllers] added manager for application, 1 managers active
+[GAME] @@ 당신은 던전의 25층으로 올라왔다.
+[GAME] @@ 던전의 10층으로 돌아왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 초보 탐험가 (6레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 능숙한 탐험가 (12레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 베테랑 탐험가 (18레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+AP START p16_tengu 화면층=10 level=PrisonBossLevel feel=NONE view=12/12 lvl=19 HT=110 +5
+AP ROOM p16_tengu 뒤집힘=true 들어온 자리=22,15 지형 8 올라갈 계단=10,4 지형 7 거리=막힘 둘레=막힘 누름=true 잠김=false 열쇠=IronKey@14,18 닿음
+AP   t1 boss=- enemies=0 taken=0 max=0
+[GAME] -- 텐구 암살자: "잡았다, 전사!" 
+66
+[GAME] 숨겨진 독 다트 함정이(가) 발동했다!
+[GAME] ** 당신은 중독되었다!
+[GAME] 숨겨진 독 다트 함정이(가) 발동했다!
+64
+[GAME] 숨겨진 독 다트 함정이(가) 발동했다!
+[GAME] 숨겨진 독 다트 함정이(가) 발동했다!
+92
+[GAME] 숨겨진 독 다트 함정이(가) 발동했다!
+5
+[GAME] 숨겨진 독 다트 함정이(가) 발동했다!
+[GAME] 숨겨진 독 다트 함정이(가) 발동했다!
+AP   t21 boss=Tengu 180+0/300 enemies=0 taken=51 max=13
+[GAME] 숨겨진 독 다트 함정이(가) 발동했다!
+[GAME] -- 텐구 암살자: "재미 좀 보겠군..." 
+AP PAUSE t23
+[GAME] -- 텐구 암살자: "넌 내 것이다, 전사!" 
+AP   t41 boss=Tengu 99+0/300 enemies=0 taken=159 max=30
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] @@ 배지 해금: 고철 땡처리 (동굴의 끝에 있는 보스를 처치)
+[GAME] -- 텐구 암살자: "마침내 자유로구나..." 
+[GAME] ++ 위층으로 올라가는 길이 열렸다!
+AP WIN p16_tengu
+AP ROOM 이긴 뒤 뒤집힘=true 들어온 자리=22,15 지형 8 올라갈 계단=10,4 지형 7 거리=21 둘레=20 누름=true 잠김=false 열쇠=IronKey@11,26 닿음
+   올라가는 중 10,25 켜진 효과=3
+   올라가는 중 10,25 켜진 효과=3
+AP   t61 boss=- enemies=0 taken=262 max=30
+   올라가는 중 10,24 켜진 효과=3
+   올라가는 중 10,23 켜진 효과=3
+   올라가는 중 10,22 켜진 효과=3
+   올라가는 중 10,21 켜진 효과=2
+[GAME] @@ 당신은 던전의 9층으로 올라왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+AP UP p16_tengu → 진행도 17 PrisonLevel 시도=6
+AP END p16_tengu turns=65 taken=275 maxHit=30 dodges=3 trapped=0 events={strike_SHURIKEN=3}
+[GAME] @@ 던전의 5층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 마스터 탐험가 (24레벨 도달)
+AP START p21_goo 화면층=5 level=SewerBossLevel feel=NONE view=8/8 lvl=24 HT=135 +7
+AP ROOM p21_goo 뒤집힘=true 들어온 자리=7,8 지형 22 올라갈 계단=29,18 지형 29 거리=29 둘레=28 누름=false 잠김=false
+AP   t1 boss=Goo 550+0/550 enemies=0 taken=0 max=0
+[GAME] -- 구: "꾸륵-꾸륵!" 
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] -- 구가 스스로의 몸집을 불리기 시작했다!
+[GAME] -- 구가 스스로의 몸집을 불리기 시작했다!
+[GAME] -- 구: "구루루룩... 쩌억!" 
+[GAME] -- 구가 스스로의 몸집을 불리기 시작했다!
+[GAME] -- 구: "꾸르르륵!" 
+[GAME] 당신은 구의 조각을(를) 쓰러뜨렸다.
+AP   t21 boss=Goo 246+0/550 enemies=1 taken=140 max=25
+[GAME] -- 구가 스스로의 몸집을 불리기 시작했다!
+[GAME] -- 구: "구루루룩... 쩌억!" 
+[GAME] -- 구가 스스로의 몸집을 불리기 시작했다!
+[GAME] ++ 위층으로 올라가는 길이 열렸다!
+[GAME] @@ 배지 해금: 정복자 왕 (도시의 끝에 있는 보스를 처치)
+[GAME] -- 구: "꾸륵...꾸륵..." 
+[GAME] 당신은 구을(를) 쓰러뜨렸다.
+[GAME] 당신은 구의 조각을(를) 쓰러뜨렸다.
+AP   t41 boss=- enemies=2 taken=264 max=26
+[GAME] 당신은 구의 조각을(를) 쓰러뜨렸다.
+[GAME] 당신은 구의 조각을(를) 쓰러뜨렸다.
+AP WIN p21_goo
+AP ROOM 이긴 뒤 뒤집힘=true 들어온 자리=7,8 지형 22 올라갈 계단=29,18 지형 7 거리=10 둘레=9 누름=true 잠김=false
+   올라가는 중 20,12 켜진 효과=3
+   올라가는 중 21,13 켜진 효과=3
+   올라가는 중 22,14 켜진 효과=3
+[GAME] @@ 당신은 던전의 4층으로 올라왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+AP UP p21_goo → 진행도 22 SewerLevel 시도=3
+AP END p21_goo turns=54 taken=326 maxHit=26 dodges=5 trapped=0 events={strike_GOO=3, strike_SPAWN=2, strike_WAVE=2}
+AP DONE
