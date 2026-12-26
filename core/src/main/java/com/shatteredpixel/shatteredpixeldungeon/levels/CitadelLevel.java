@@ -37,6 +37,8 @@ public abstract class CitadelLevel extends Level {
 	{
 		color1 = 0x4a6a3a;
 		color2 = 0xb9c4a0;
+		//바깥이라 더 멀리 보임 (어둠 도전은 그대로)
+		if (viewDistance >= 8) viewDistance = 10;
 	}
 
 	public static final int DEPTH = InvertedDungeon.FLOORS;

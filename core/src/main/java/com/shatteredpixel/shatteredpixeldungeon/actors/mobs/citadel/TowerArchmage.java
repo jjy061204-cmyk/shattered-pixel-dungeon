@@ -40,12 +40,12 @@ public class TowerArchmage extends Champion {
 	protected boolean ranged() { return true; }
 
 	@Override
-	protected int pace() { return second ? 1 : 2; }
+	protected int pace() { return second ? 2 : 3; }
 
 	@Override
 	protected float[] weights() {
 		int d = Dungeon.level.distance( pos, enemy.pos );
-		if (d <= 1) return new float[]{ 0.5f, 0.5f, 0, 0, 5, 0 };
+		if (d <= 1 && slip <= 0) return new float[]{ 0.5f, 0.5f, 0, 0, 5, 0 };
 		return new float[]{ 3, 3, 3, 2.5f, 0, second ? 3 : 0 };
 	}
 
@@ -82,6 +82,7 @@ public class TowerArchmage extends Champion {
 			case BLINK: {
 				int to = away( 4, 7 );
 				if (to == -1) return false;
+				slip = second ? 7 : 9;
 				int old = pos;
 				hop( to, true );
 				call( "blink" );

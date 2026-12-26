@@ -35,13 +35,13 @@ public class ElfArcher extends Champion {
 	protected boolean ranged() { return true; }
 
 	@Override
-	protected int pace() { return second ? 1 : 2; }
+	protected int pace() { return second ? 2 : 3; }
 
 	@Override
 	protected float[] weights() {
 		int d = Dungeon.level.distance( pos, enemy.pos );
-		if (d <= 1) return new float[]{ 1, 0, 1, 4 };
-		return new float[]{ 4, 3, enemy.rooted ? 0 : 1.6f, d <= 3 ? 1 : 0 };
+		if (d <= 1 && slip <= 0) return new float[]{ 1, 0, 1, 4 };
+		return new float[]{ 4, 3, enemy.rooted ? 0 : 1.6f, d <= 3 && slip <= 0 ? 1 : 0 };
 	}
 
 	@Override
@@ -65,6 +65,7 @@ public class ElfArcher extends Champion {
 			case LEAP: {
 				int to = away( 5, 8 );
 				if (to == -1 || rooted) return false;
+				slip = second ? 7 : 9;
 				call( "leap" );
 				hop( to, false );
 				wait = 0;      //내려서자마자 다음 화살

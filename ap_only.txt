@@ -1,1 +1,1 @@
-p25_city
+p25_city|p25_champ[0246]

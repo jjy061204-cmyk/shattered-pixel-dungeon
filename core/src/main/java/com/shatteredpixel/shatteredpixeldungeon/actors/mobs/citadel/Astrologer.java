@@ -44,11 +44,11 @@ public class Astrologer extends Champion {
 	protected boolean ranged() { return true; }
 
 	@Override
-	protected int pace() { return second ? 1 : 2; }
+	protected int pace() { return second ? 2 : 3; }
 
 	@Override
 	protected float[] weights() {
-		if (Dungeon.level.distance( pos, enemy.pos ) <= 1) return new float[]{ 0, 1, 0, 0, 0, 0, 4 };
+		if (Dungeon.level.distance( pos, enemy.pos ) <= 1 && slip <= 0) return new float[]{ 0, 1, 0, 0, 0, 0, 4 };
 		return new float[]{ 3, 3, 3, 3, 2, 2, 0 };
 	}
 
@@ -57,6 +57,7 @@ public class Astrologer extends Champion {
 		if (m == BLINK){
 			int to = away( 4, 7 );
 			if (to == -1) return false;
+			slip = second ? 7 : 9;
 			hop( to, true );
 			call( "blink" );
 			wait = 0;
@@ -109,11 +110,11 @@ public class Astrologer extends Champion {
 			case WHEEL: { //표시되지 않은 칸을 찾아가야 함
 				ArrayList<Integer> cells = ring( e, 0, 4 ), near = ring( e, 1, 2 );
 				for (int i = 0; i < 4 && !near.isEmpty(); i++) cells.remove( near.remove( Random.Int( near.size() ) ) );
-				ChampionStrike.aim( this, ChampionStrike.Style.STAR, cells, 40, 56, extra );
+				ChampionStrike.aim( this, ChampionStrike.Style.STAR, cells, 34, 48, extra );
 				break;
 			}
 			case DEATH:  //광장을 가르는 십자
-				ChampionStrike.aim( this, ChampionStrike.Style.DEATH, rays( e, 24, true, false ), 42, 58, extra );
+				ChampionStrike.aim( this, ChampionStrike.Style.DEATH, rays( e, 24, true, false ), 36, 50, extra );
 				break;
 		}
 	}

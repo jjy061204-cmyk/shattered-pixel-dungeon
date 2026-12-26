@@ -47,12 +47,12 @@ public class Saint extends Champion {
 	protected boolean ranged() { return true; }
 
 	@Override
-	protected int pace() { return second ? 1 : 2; }
+	protected int pace() { return second ? 2 : 3; }
 
 	@Override
 	protected float[] weights() {
 		if (blessCD > 0) blessCD--;
-		return new float[]{ 4, 2.5f, blessCD <= 0 ? 2 : 0, second ? 3 : 0 };
+		return new float[]{ 4, 1.5f, blessCD <= 0 ? 2 : 0, second ? 3 : 0 };
 	}
 
 	@Override
@@ -67,7 +67,7 @@ public class Saint extends Champion {
 			case WAVE:
 				call( "wave" );
 				anchor = pos;
-				combo = 4;
+				combo = 3;
 				aim( ChampionStrike.Style.LIGHT, ring( anchor, 1, 1 ), 24, 34, 0 );
 				return true;
 			case BLESS:
@@ -93,7 +93,7 @@ public class Saint extends Champion {
 	protected boolean beat( int m, int left ) {
 		cast();
 		if (m == PILLARS) pillars();
-		else if (m == WAVE) aim( ChampionStrike.Style.LIGHT, ring( anchor, 5 - left, 5 - left ), 24, 34, 0 );
+		else if (m == WAVE) aim( ChampionStrike.Style.LIGHT, ring( anchor, 4 - left, 4 - left ), 24, 34, 0 );
 		else if (m == JUDGE) rows( 1 );
 		else return false;
 		return true;

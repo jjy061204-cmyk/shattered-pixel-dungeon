@@ -74,6 +74,7 @@ public abstract class Champion extends Mob implements ChampionStrike.Struck {
 	protected int wait = 1;       //다음 기술까지 남은 턴
 	protected int combo = 0;      //이어지는 박자
 	protected int move = -1, last = -1;
+	protected int slip = 0;       //자리를 옮기는 기술을 다시 쓰기까지 (붙은 영웅이 때릴 틈)
 	protected int anchor = -1;    //박자가 이어지는 동안 기준이 되는 칸
 	private boolean stepped = false;
 
@@ -120,6 +121,7 @@ public abstract class Champion extends Mob implements ChampionStrike.Struck {
 			return true;
 		}
 		if (wait > 0) wait--;
+		if (slip > 0) slip--;
 		return super.act();
 	}
 
@@ -161,7 +163,7 @@ public abstract class Champion extends Mob implements ChampionStrike.Struck {
 			}
 			if (ranged()){
 				int d = Dungeon.level.distance( pos, enemy.pos );
-				if (d <= 2 && !stepped && !rooted && retreat()){
+				if (d <= 2 && !stepped && !rooted && Random.Int( 2 ) == 0 && retreat()){
 					stepped = true;
 					return true;
 				}
@@ -259,7 +261,7 @@ public abstract class Champion extends Mob implements ChampionStrike.Struck {
 
 	protected ArrayList<Integer> cone( int to, int range, float degrees ){
 		ArrayList<Integer> out = new ArrayList<>();
-		ConeAOE cone = new ConeAOE( new Ballistica( pos, to, Ballistica.WONT_STOP ), range, degrees, Ballistica.STOP_SOLID | Ballistica.IGNORE_SOFT_SOLID );
+		ConeAOE cone = new ConeAOE( new Ballistica( pos, to, Ballistica.WONT_STOP ), range, degrees, Ballistica.STOP_TARGET | Ballistica.STOP_SOLID | Ballistica.IGNORE_SOFT_SOLID );
 		for (int c : cone.cells) if (c != pos && floor( c )) out.add( c );
 		return out;
 	}
@@ -348,6 +350,7 @@ public abstract class Champion extends Mob implements ChampionStrike.Struck {
 		b.put( "awake", awake );
 		b.put( "second", second );
 		b.put( "wait", wait );
+		b.put( "slip", slip );
 		b.put( "combo", combo );
 		b.put( "move", move );
 		b.put( "last", last );
@@ -360,6 +363,7 @@ public abstract class Champion extends Mob implements ChampionStrike.Struck {
 		awake = b.getBoolean( "awake" );
 		second = b.getBoolean( "second" );
 		wait = b.getInt( "wait" );
+		slip = b.getInt( "slip" );
 		combo = b.getInt( "combo" );
 		move = b.getInt( "move" );
 		last = b.getInt( "last" );

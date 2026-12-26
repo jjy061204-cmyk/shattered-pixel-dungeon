@@ -42,6 +42,10 @@ public class CitadelSquareLevel extends CitadelLevel {
 
 	public static final int BRANCH = 11;
 
+	{
+		if (viewDistance >= 8) viewDistance = 14;   //광장 전체가 보이게
+	}
+
 	//테스터 도구가 고른 보스 (없으면 직업에 맞춤)
 	public static Class<? extends Champion> devBoss = null;
 
