@@ -415,13 +415,14 @@ public class MageCast {
 	// ─────────────────────────────── 수류학파
 
 	//바닥을 물로 적심 (원작의 물 정령 양조액처럼 — 풀과 잿더미도 물이 되고 불은 꺼짐)
-	static void wet( Iterable<Integer> cells ){
+	static void wet( java.util.Collection<Integer> cells ){
+		int drops = cells.size() > 12 ? 1 : 3;
 		Blob fire = Dungeon.level.blobs.get( com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Fire.class ), wall = Dungeon.level.blobs.get( FlameWall.class );
 		for (int c : cells){
 			if (!Dungeon.level.insideMap( c )) continue;
 			if (fire != null) fire.clear( c );
 			if (wall != null) wall.clear( c );
-			if (Dungeon.level.setCellToWater( false, c ) && Dungeon.level.heroFOV[c]) Splash.at( MageFX.floor( c ), 0x5BC1E3, 3 );
+			if (Dungeon.level.setCellToWater( false, c ) && Dungeon.level.heroFOV[c]) Splash.at( MageFX.floor( c ), 0x5BC1E3, drops );
 		}
 		Dungeon.observe();
 		GameScene.updateFog();
@@ -469,7 +470,11 @@ public class MageCast {
 	private static void wave( final Hero hero, final int cell, final MageSpell s, int half, final int power, FxSheet fx, float speed ){
 		final ArrayList<Integer> mid = MageArts.lane( hero, cell, s.range, 0 ), cells = MageArts.lane( hero, cell, s.range, half );
 		final int end = mid.get( mid.size() - 1 );
-		float time = PointF.distance( hero.sprite.center(), MageFX.middle( end ) ) / speed;
+		//물마루가 시전자의 바로 앞에서 일어남
+		PointF from = hero.sprite.center(), to = MageFX.middle( end );
+		float far = PointF.distance( from, to ), ahead = Math.min( far * 0.5f, half > 1 ? 26 : 14 );
+		from = new PointF( from.x + (to.x - from.x) / far * ahead, from.y + (to.y - from.y) / far * ahead );
+		float time = (far - ahead) / speed;
 		Sample.INSTANCE.play( Assets.Sounds.WATER, 1f, half > 1 ? 0.5f : 0.7f );
 		if (half > 1) PixelScene.shake( 3, time + 0.2f );
 		MageFX.after( hero.sprite, 0.55f * time, new Callback() {
@@ -481,7 +486,7 @@ public class MageCast {
 			}
 			private boolean half( MageSpell m ){ return m == MageSpell.SURGE; }
 		} );
-		MageFX.fly( fx, hero.sprite, end, speed, School.WATER.color, new Callback() {
+		MageFX.fly( fx, from, to, speed, School.WATER.color, new Callback() {
 			@Override
 			public void call(){
 				MageFX.play( FxSheet.Q_HIT, end );
