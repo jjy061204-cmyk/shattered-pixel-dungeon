@@ -1,0 +1,294 @@
+Note: /home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/SPD-classes/src/main/java/com/watabou/noosa/TextInput.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+Note: /home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/desktop/src/main/java/com/shatteredpixel/shatteredpixeldungeon/AutoPlay.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+[Controllers] added manager for application, 1 managers active
+[GAME] @@ 당신은 던전의 25층으로 올라왔다.
+[GAME] @@ 던전의 1층으로 돌아왔다.
+[GAME] ** 당신의 발걸음이 던전에 울려 퍼졌다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 초보 탐험가 (6레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 능숙한 탐험가 (12레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 베테랑 탐험가 (18레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 마스터 탐험가 (24레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+AP START p25_dark00S 화면층=1 level=SewerLevel feel=CHASM view=8/8 lvl=28 HT=155 +8
+[GAME] @@ 당신은 왕도로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 성문을 지나자 텅 빈 광장이 나타났다. 한가운데에서 누군가가 당신을 기다리고 있다.
+AP DARK WARRIOR GLADIATOR 충격파 [SEAL, GLADIATE, SHOCKWAVE] 체력 950 당신의 발밑에서 떨어져 나온 그림자입니다. 얼굴도, 옷차림도, 무기를 쥔 손의 버릇까지도 당신과 똑같습니다. 다만 빛이 닿아도 밝아지지 않습니다.  던전 밑바닥에서부터 당신을 따라온 그의 손길이 마침내 스스로의 모습을 갖춘 것입니다. 당신이 할 수 있는 것은 그림자도 할 수 있습니다.  이 그림자는 당신에게서 배운 기술을 사용합니다: _부러진 인장_, _연속 타격_, _충격파_
+[GAME] -- 어두운 그림자: "나를 두고 가겠다고? 여기까지 너를 업고 온 것은 나였는데." 
+[GAME] ** 뒤따라온 병사들이 궤짝을 쌓아 돌아갈 길을 막았다!
+AP   t21 boss=DarkShadow 934+0/950 enemies=0 taken=0 max=0
+[GAME] ++ 2 연속 명중!
+[GAME] ++ 2 연속 명중!
+[GAME] ++ 3 연속 명중!
+[GAME] ++ 4 연속 명중!
+AP   t41 boss=DarkShadow 719+18/950 enemies=0 taken=13 max=11
+[GAME] ++ 2 연속 명중!
+[GAME] ++ 3 연속 명중!
+AP   t61 boss=DarkShadow 649+0/950 enemies=0 taken=15 max=11
+[GAME] ++ 2 연속 명중!
+[GAME] ++ 2 연속 명중!
+[GAME] ++ 3 연속 명중!
+[GAME] -- 어두운 그림자: "그 손도, 그 기술도, 전부 내 것이었다! 돌려받겠다!" 
+AP   t81 boss=DarkShadow 475+0/950 enemies=0 taken=15 max=11
+AP   t101 boss=DarkShadow 433+48/950 enemies=0 taken=15 max=11
+[GAME] ++ 2 연속 명중!
+[GAME] ++ 3 연속 명중!
+[GAME] ++ 4 연속 명중!
+[GAME] ++ 2 연속 명중!
+AP   t121 boss=DarkShadow 324+1/950 enemies=0 taken=32 max=15
+[GAME] ++ 3 연속 명중!
+[GAME] ++ 4 연속 명중!
+[GAME] ++ 5 연속 명중!
+[GAME] ++ 6 연속 명중!
+[GAME] ++ 7 연속 명중!
+[GAME] ++ 2 연속 명중!
+[GAME] -- 어두운 그림자: "...그래. 이제... 네 발로... 걸어라..." 
+[GAME] ++ 광장 너머의 쇠창살이 올라가고 성문이 열렸다!
+[GAME] 당신은 어두운 그림자을(를) 쓰러뜨렸다.
+[GAME] ++ 3 연속 명중!
+AP DARK 이김 WARRIOR 141턴 받은 피해 49 가장 큰 15 갇힘 0 피함 83 기술 {0=29, 1=43, 2=26}
+AP END p25_dark00S turns=141 taken=49 maxHit=15 dodges=83 trapped=0 events={}
+[GAME] @@ 던전의 1층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 당신의 발걸음이 던전에 울려 퍼졌다.
+AP START p25_dark01S 화면층=1 level=SewerLevel feel=CHASM view=8/8 lvl=28 HT=155 +8
+[GAME] @@ 당신은 왕도로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 성문을 지나자 텅 빈 광장이 나타났다. 한가운데에서 누군가가 당신을 기다리고 있다.
+AP DARK WARRIOR 어나더 EAST_IAI 충격파 [KNIGHT_GUARD, DRILL, EAST, SHOCKWAVE] 체력 950 당신의 발밑에서 떨어져 나온 그림자입니다. 얼굴도, 옷차림도, 무기를 쥔 손의 버릇까지도 당신과 똑같습니다. 다만 빛이 닿아도 밝아지지 않습니다.  던전 밑바닥에서부터 당신을 따라온 그의 손길이 마침내 스스로의 모습을 갖춘 것입니다. 당신이 할 수 있는 것은 그림자도 할 수 있습니다.  이 그림자는 당신에게서 배운 기술을 사용합니다: _방어 자세_, _제식 연격_, _일섬_, _충격파_
+[GAME] -- 어두운 그림자: "나를 두고 가겠다고? 여기까지 너를 업고 온 것은 나였는데." 
+[GAME] ** 뒤따라온 병사들이 궤짝을 쌓아 돌아갈 길을 막았다!
+AP   t21 boss=DarkShadow 804+0/950 enemies=0 taken=2 max=2
+AP   t41 boss=DarkShadow 553+0/950 enemies=0 taken=27 max=16
+[GAME] -- 어두운 그림자: "그 손도, 그 기술도, 전부 내 것이었다! 돌려받겠다!" 
+AP   t61 boss=DarkShadow 401+0/950 enemies=0 taken=47 max=17
+AP   t81 boss=DarkShadow 296+0/950 enemies=0 taken=63 max=17
+AP   t101 boss=DarkShadow 153+0/950 enemies=0 taken=76 max=17
+[GAME] -- 어두운 그림자: "...그래. 이제... 네 발로... 걸어라..." 
+[GAME] ++ 광장 너머의 쇠창살이 올라가고 성문이 열렸다!
+[GAME] 당신은 어두운 그림자을(를) 쓰러뜨렸다.
+AP DARK 이김 WARRIOR 어나더 121턴 받은 피해 87 가장 큰 17 갇힘 0 피함 50 기술 {0=5, 1=20, 2=22, 3=12}
+AP END p25_dark01S turns=121 taken=87 maxHit=17 dodges=50 trapped=0 events={}
+[GAME] @@ 던전의 1층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 당신의 발걸음이 던전에 울려 퍼졌다.
+AP START p25_dark02S 화면층=1 level=SewerLevel feel=CHASM view=8/8 lvl=28 HT=155 +8
+[GAME] @@ 당신은 왕도로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 성문을 지나자 텅 빈 광장이 나타났다. 한가운데에서 누군가가 당신을 기다리고 있다.
+AP DARK MAGE WARLOCK 격렬한 마법 [STAFF, SOUL_MARK, WILD_MAGIC] 체력 775 당신의 발밑에서 떨어져 나온 그림자입니다. 얼굴도, 옷차림도, 무기를 쥔 손의 버릇까지도 당신과 똑같습니다. 다만 빛이 닿아도 밝아지지 않습니다.  던전 밑바닥에서부터 당신을 따라온 그의 손길이 마침내 스스로의 모습을 갖춘 것입니다. 당신이 할 수 있는 것은 그림자도 할 수 있습니다.  이 그림자는 당신에게서 배운 기술을 사용합니다: _마법사의 지팡이_, _영혼 표식_, _격렬한 마법_
+[GAME] -- 어두운 그림자: "나를 두고 가겠다고? 여기까지 너를 업고 온 것은 나였는데." 
+[GAME] ** 뒤따라온 병사들이 궤짝을 쌓아 돌아갈 길을 막았다!
+AP   t21 boss=DarkShadow 695+0/775 enemies=0 taken=5 max=5
+AP   t41 boss=DarkShadow 577+0/775 enemies=0 taken=5 max=5
+AP   t61 boss=DarkShadow 577+0/775 enemies=0 taken=14 max=9
+AP   t81 boss=DarkShadow 418+0/775 enemies=0 taken=16 max=9
+AP   t101 boss=DarkShadow 418+0/775 enemies=0 taken=16 max=9
+[GAME] -- 어두운 그림자: "그 손도, 그 기술도, 전부 내 것이었다! 돌려받겠다!" 
+AP   t121 boss=DarkShadow 387+0/775 enemies=0 taken=22 max=9
+AP   t141 boss=DarkShadow 310+0/775 enemies=0 taken=22 max=9
+AP   t161 boss=DarkShadow 310+0/775 enemies=0 taken=22 max=9
+AP   t181 boss=DarkShadow 204+0/775 enemies=0 taken=29 max=9
+AP   t201 boss=DarkShadow 154+0/775 enemies=0 taken=32 max=9
+AP   t221 boss=DarkShadow 109+0/775 enemies=0 taken=32 max=9
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] -- 어두운 그림자: "...그래. 이제... 네 발로... 걸어라..." 
+[GAME] ++ 광장 너머의 쇠창살이 올라가고 성문이 열렸다!
+[GAME] 당신은 어두운 그림자을(를) 쓰러뜨렸다.
+AP DARK 이김 MAGE 236턴 받은 피해 32 가장 큰 9 갇힘 0 피함 169 기술 {0=41, 1=46, 2=82}
+AP END p25_dark02S turns=236 taken=32 maxHit=9 dodges=169 trapped=0 events={}
+[GAME] @@ 던전의 1층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 당신의 발걸음이 던전에 울려 퍼졌다.
+AP START p25_dark03S 화면층=1 level=SewerLevel feel=CHASM view=8/8 lvl=29 HT=160 +8
+[GAME] @@ 당신은 왕도로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 성문을 지나자 텅 빈 광장이 나타났다. 한가운데에서 누군가가 당신을 기다리고 있다.
+AP DARK MAGE 어나더 ICE_SCHOOL 마력 해방 [MAGIC_SLASH, BLINK, FROST_NOVA, MANA_RELEASE] 체력 775 당신의 발밑에서 떨어져 나온 그림자입니다. 얼굴도, 옷차림도, 무기를 쥔 손의 버릇까지도 당신과 똑같습니다. 다만 빛이 닿아도 밝아지지 않습니다.  던전 밑바닥에서부터 당신을 따라온 그의 손길이 마침내 스스로의 모습을 갖춘 것입니다. 당신이 할 수 있는 것은 그림자도 할 수 있습니다.  이 그림자는 당신에게서 배운 기술을 사용합니다: _매직 슬래시_, _블링크_, _서리 파동_, _마력 해방_
+[GAME] -- 어두운 그림자: "나를 두고 가겠다고? 여기까지 너를 업고 온 것은 나였는데." 
+[GAME] ** 뒤따라온 병사들이 궤짝을 쌓아 돌아갈 길을 막았다!
+AP   t21 boss=DarkShadow 680+0/775 enemies=0 taken=14 max=14
+AP   t41 boss=DarkShadow 483+0/775 enemies=0 taken=46 max=17
+[GAME] -- 어두운 그림자: "그 손도, 그 기술도, 전부 내 것이었다! 돌려받겠다!" 
+AP   t61 boss=DarkShadow 271+0/775 enemies=0 taken=64 max=17
+AP   t81 boss=DarkShadow 198+0/775 enemies=0 taken=87 max=23
+AP   t101 boss=DarkShadow 69+0/775 enemies=0 taken=88 max=23
+[GAME] -- 어두운 그림자: "...그래. 이제... 네 발로... 걸어라..." 
+[GAME] ++ 광장 너머의 쇠창살이 올라가고 성문이 열렸다!
+[GAME] 당신은 어두운 그림자을(를) 쓰러뜨렸다.
+AP DARK 이김 MAGE 어나더 104턴 받은 피해 88 가장 큰 23 갇힘 0 피함 52 기술 {0=13, 1=4, 2=19, 3=24}
+AP END p25_dark03S turns=104 taken=88 maxHit=23 dodges=52 trapped=0 events={}
+[GAME] @@ 던전의 1층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 당신의 발걸음이 던전에 울려 퍼졌다.
+AP START p25_dark04S 화면층=1 level=SewerLevel feel=CHASM view=8/8 lvl=29 HT=160 +8
+[GAME] @@ 당신은 왕도로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 성문을 지나자 텅 빈 광장이 나타났다. 한가운데에서 누군가가 당신을 기다리고 있다.
+AP DARK ROGUE FREERUNNER 죽음의 표식 [CLOAK, FREERUN, DEATH_MARK] 체력 950 당신의 발밑에서 떨어져 나온 그림자입니다. 얼굴도, 옷차림도, 무기를 쥔 손의 버릇까지도 당신과 똑같습니다. 다만 빛이 닿아도 밝아지지 않습니다.  던전 밑바닥에서부터 당신을 따라온 그의 손길이 마침내 스스로의 모습을 갖춘 것입니다. 당신이 할 수 있는 것은 그림자도 할 수 있습니다.  이 그림자는 당신에게서 배운 기술을 사용합니다: _그림자의 망토_, _프리러닝_, _죽음의 표식_
+[GAME] -- 어두운 그림자: "나를 두고 가겠다고? 여기까지 너를 업고 온 것은 나였는데." 
+[GAME] ** 뒤따라온 병사들이 궤짝을 쌓아 돌아갈 길을 막았다!
+AP   t21 boss=DarkShadow 864+0/950 enemies=0 taken=0 max=0
+AP   t41 boss=DarkShadow 778+0/950 enemies=0 taken=5 max=5
+AP   t61 boss=DarkShadow 724+0/950 enemies=0 taken=19 max=14
+AP   t81 boss=DarkShadow 663+0/950 enemies=0 taken=51 max=14
+AP   t101 boss=DarkShadow 531+0/950 enemies=0 taken=51 max=14
+[GAME] -- 어두운 그림자: "그 손도, 그 기술도, 전부 내 것이었다! 돌려받겠다!" 
+AP   t121 boss=DarkShadow 423+0/950 enemies=0 taken=65 max=14
+AP   t141 boss=DarkShadow 389+0/950 enemies=0 taken=74 max=14
+AP   t161 boss=DarkShadow 264+0/950 enemies=0 taken=76 max=14
+AP   t181 boss=DarkShadow 150+0/950 enemies=0 taken=76 max=14
+[GAME] -- 어두운 그림자: "...그래. 이제... 네 발로... 걸어라..." 
+[GAME] ++ 광장 너머의 쇠창살이 올라가고 성문이 열렸다!
+[GAME] 당신은 어두운 그림자을(를) 쓰러뜨렸다.
+AP DARK 이김 ROGUE 200턴 받은 피해 100 가장 큰 14 갇힘 0 피함 122 기술 {0=31, 1=42, 2=49}
+AP END p25_dark04S turns=200 taken=100 maxHit=14 dodges=122 trapped=0 events={}
+[GAME] @@ 던전의 1층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 당신의 발걸음이 던전에 울려 퍼졌다.
+AP START p25_dark05S 화면층=1 level=SewerLevel feel=CHASM view=8/8 lvl=29 HT=160 +8
+[GAME] @@ 당신은 왕도로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 성문을 지나자 텅 빈 광장이 나타났다. 한가운데에서 누군가가 당신을 기다리고 있다.
+AP DARK COLLECTOR CURATOR 죽음의 표식 [RELIC, CURATE, DEATH_MARK] 체력 950 당신의 발밑에서 떨어져 나온 그림자입니다. 얼굴도, 옷차림도, 무기를 쥔 손의 버릇까지도 당신과 똑같습니다. 다만 빛이 닿아도 밝아지지 않습니다.  던전 밑바닥에서부터 당신을 따라온 그의 손길이 마침내 스스로의 모습을 갖춘 것입니다. 당신이 할 수 있는 것은 그림자도 할 수 있습니다.  이 그림자는 당신에게서 배운 기술을 사용합니다: _대도의 팔찌_, _유물의 방어막_, _죽음의 표식_
+[GAME] -- 어두운 그림자: "나를 두고 가겠다고? 여기까지 너를 업고 온 것은 나였는데." 
+[GAME] ** 뒤따라온 병사들이 궤짝을 쌓아 돌아갈 길을 막았다!
+AP   t21 boss=DarkShadow 895+44/950 enemies=0 taken=0 max=0
+AP   t41 boss=DarkShadow 748+77/950 enemies=0 taken=4 max=4
+AP   t61 boss=DarkShadow 748+5/950 enemies=0 taken=23 max=19
+AP   t81 boss=DarkShadow 725+47/950 enemies=0 taken=23 max=19
+AP   t101 boss=DarkShadow 682+0/950 enemies=0 taken=36 max=19
+AP   t121 boss=DarkShadow 548+0/950 enemies=0 taken=36 max=19
+AP   t141 boss=DarkShadow 490+29/950 enemies=0 taken=45 max=19
+AP   t161 boss=DarkShadow 490+79/950 enemies=0 taken=45 max=19
+[GAME] -- 어두운 그림자: "그 손도, 그 기술도, 전부 내 것이었다! 돌려받겠다!" 
+AP   t181 boss=DarkShadow 475+24/950 enemies=0 taken=49 max=19
+AP   t201 boss=DarkShadow 475+69/950 enemies=0 taken=53 max=19
+AP   t221 boss=DarkShadow 403+0/950 enemies=0 taken=61 max=19
+AP   t241 boss=DarkShadow 250+0/950 enemies=0 taken=61 max=19
+AP   t261 boss=DarkShadow 37+0/950 enemies=0 taken=61 max=19
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 최고의 탐험가 (30레벨 도달)
+[GAME] -- 어두운 그림자: "...그래. 이제... 네 발로... 걸어라..." 
+[GAME] ++ 광장 너머의 쇠창살이 올라가고 성문이 열렸다!
+[GAME] 당신은 어두운 그림자을(를) 쓰러뜨렸다.
+AP DARK 이김 COLLECTOR 274턴 받은 피해 81 가장 큰 20 갇힘 0 피함 167 기술 {0=48, 1=31, 2=91}
+AP END p25_dark05S turns=274 taken=81 maxHit=20 dodges=167 trapped=0 events={}
+[GAME] @@ 던전의 1층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 당신의 발걸음이 던전에 울려 퍼졌다.
+AP START p25_dark06S 화면층=1 level=SewerLevel feel=CHASM view=8/8 lvl=30 HT=165 +8
+[GAME] @@ 당신은 왕도로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 성문을 지나자 텅 빈 광장이 나타났다. 한가운데에서 누군가가 당신을 기다리고 있다.
+AP DARK HUNTRESS WARDEN 자연의 힘 [BOW, WARDEN, NATURES_POWER] 체력 775 당신의 발밑에서 떨어져 나온 그림자입니다. 얼굴도, 옷차림도, 무기를 쥔 손의 버릇까지도 당신과 똑같습니다. 다만 빛이 닿아도 밝아지지 않습니다.  던전 밑바닥에서부터 당신을 따라온 그의 손길이 마침내 스스로의 모습을 갖춘 것입니다. 당신이 할 수 있는 것은 그림자도 할 수 있습니다.  이 그림자는 당신에게서 배운 기술을 사용합니다: _영혼의 활_, _가시덩굴_, _자연의 힘_
+[GAME] -- 어두운 그림자: "나를 두고 가겠다고? 여기까지 너를 업고 온 것은 나였는데." 
+[GAME] ** 뒤따라온 병사들이 궤짝을 쌓아 돌아갈 길을 막았다!
+AP   t21 boss=DarkShadow 731+0/775 enemies=0 taken=0 max=0
+AP   t41 boss=DarkShadow 523+0/775 enemies=0 taken=0 max=0
+AP   t61 boss=DarkShadow 465+0/775 enemies=0 taken=7 max=7
+AP   t81 boss=DarkShadow 449+0/775 enemies=0 taken=19 max=9
+[GAME] -- 어두운 그림자: "그 손도, 그 기술도, 전부 내 것이었다! 돌려받겠다!" 
+AP   t101 boss=DarkShadow 387+0/775 enemies=0 taken=19 max=9
+AP   t121 boss=DarkShadow 327+0/775 enemies=0 taken=20 max=9
+AP   t141 boss=DarkShadow 244+0/775 enemies=0 taken=20 max=9
+AP   t161 boss=DarkShadow 161+0/775 enemies=0 taken=20 max=9
+AP   t181 boss=DarkShadow 102+0/775 enemies=0 taken=48 max=17
+AP   t201 boss=DarkShadow 91+0/775 enemies=0 taken=48 max=17
+AP   t221 boss=DarkShadow 59+0/775 enemies=0 taken=68 max=17
+[GAME] -- 어두운 그림자: "...그래. 이제... 네 발로... 걸어라..." 
+[GAME] ++ 광장 너머의 쇠창살이 올라가고 성문이 열렸다!
+[GAME] 당신은 어두운 그림자을(를) 쓰러뜨렸다.
+AP DARK 이김 HUNTRESS 222턴 받은 피해 68 가장 큰 17 갇힘 0 피함 164 기술 {0=48, 1=30, 2=86}
+AP END p25_dark06S turns=222 taken=68 maxHit=17 dodges=164 trapped=0 events={}
+[GAME] @@ 던전의 1층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 당신의 발걸음이 던전에 울려 퍼졌다.
+AP START p25_dark07S 화면층=1 level=SewerLevel feel=CHASM view=8/8 lvl=30 HT=165 +8
+[GAME] @@ 당신은 왕도로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 성문을 지나자 텅 빈 광장이 나타났다. 한가운데에서 누군가가 당신을 기다리고 있다.
+AP DARK ELEMENTALIST SPIRIT_CONTRACTOR 정령 에너지 활성화 [FOREST_WAND, CONTRACT, SPIRIT_SURGE] 체력 775 당신의 발밑에서 떨어져 나온 그림자입니다. 얼굴도, 옷차림도, 무기를 쥔 손의 버릇까지도 당신과 똑같습니다. 다만 빛이 닿아도 밝아지지 않습니다.  던전 밑바닥에서부터 당신을 따라온 그의 손길이 마침내 스스로의 모습을 갖춘 것입니다. 당신이 할 수 있는 것은 그림자도 할 수 있습니다.  이 그림자는 당신에게서 배운 기술을 사용합니다: _숲의 완드_, _정령 계약_, _정령 에너지 활성화_
+[GAME] -- 어두운 그림자: "나를 두고 가겠다고? 여기까지 너를 업고 온 것은 나였는데." 
+[GAME] ** 뒤따라온 병사들이 궤짝을 쌓아 돌아갈 길을 막았다!
+AP   t21 boss=DarkShadow 746+0/775 enemies=0 taken=8 max=8
+AP   t41 boss=DarkShadow 685+0/775 enemies=0 taken=14 max=8
+AP   t61 boss=DarkShadow 658+0/775 enemies=0 taken=14 max=8
+AP   t81 boss=DarkShadow 615+0/775 enemies=0 taken=14 max=8
+AP   t101 boss=DarkShadow 503+0/775 enemies=0 taken=14 max=8
+AP   t121 boss=DarkShadow 425+0/775 enemies=0 taken=25 max=11
+AP   t141 boss=DarkShadow 425+0/775 enemies=0 taken=25 max=11
+[GAME] -- 어두운 그림자: "그 손도, 그 기술도, 전부 내 것이었다! 돌려받겠다!" 
+AP   t161 boss=DarkShadow 344+0/775 enemies=0 taken=38 max=13
+AP   t181 boss=DarkShadow 260+0/775 enemies=0 taken=38 max=13
+AP   t201 boss=DarkShadow 225+0/775 enemies=0 taken=38 max=13
+AP   t221 boss=DarkShadow 158+0/775 enemies=0 taken=43 max=13
+AP   t241 boss=DarkShadow 139+0/775 enemies=0 taken=59 max=16
+AP   t261 boss=DarkShadow 103+0/775 enemies=0 taken=74 max=16
+[GAME] -- 어두운 그림자: "...그래. 이제... 네 발로... 걸어라..." 
+[GAME] ++ 광장 너머의 쇠창살이 올라가고 성문이 열렸다!
+[GAME] 당신은 어두운 그림자을(를) 쓰러뜨렸다.
+AP DARK 이김 ELEMENTALIST 267턴 받은 피해 74 가장 큰 16 갇힘 0 피함 206 기술 {0=41, 1=84, 2=81}
+AP END p25_dark07S turns=267 taken=74 maxHit=16 dodges=206 trapped=0 events={}
+AP DONE
