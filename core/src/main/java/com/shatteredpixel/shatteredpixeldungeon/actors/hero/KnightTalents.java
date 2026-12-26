@@ -22,7 +22,7 @@ import com.watabou.utils.Random;
 
 // T1 야전 식사 · 인장의 맹세 · 기선 제압 · 굳건한 자세
 // T2 응수 · 빠른 전환 · 전장의 호흡 · 중갑 숙련 · 집중 유지
-// T3 불굴 · 지휘관의 위압 / 남부 연격의 극치·파고들기·바람 가르기 / 동방 깊은 납도·잔심·칼끝의 고요 / 근위 철벽의 서약·근위의 방패·엄중한 응징
+// T3 불굴 · 지휘관의 위압 / 남부 연격의 극치·파고들기·바람 가르기 / 동방 깊은 납도·잔심·칼끝의 고요 / 근위 철벽의 서약·근위의 방패·엄중한 응징 / 서부 양손의 조율·공명하는 칼날·되돌아오는 칼날
 public class KnightTalents {
 
 	private static int pts( Hero h, Talent t ){
@@ -128,4 +128,24 @@ public class KnightTalents {
 	}
 	//엄중한 응징: 되받아치기의 위력 +10/20/30%p
 	public static float ironOath( Hero hero ){ return 0.1f * pts( hero, Talent.STERN_JUDGMENT ); }
+
+	// ── 서부 쌍검술
+	//양손의 조율: 강화가 낮은 무기가 높은 쪽을 따라가는 정도 50% → 65/80/100%
+	public static float twinTuning( Hero hero ){
+		int p = pts( hero, Talent.TWIN_TUNING );
+		return p >= 3 ? 1f : 0.5f + 0.15f * p;
+	}
+	//공명하는 칼날: 양손에 무기를 든 동안 마법 부여의 발동 확률 +20/35/50%
+	public static float resonance( Hero hero ){
+		if (hero.subClass != HeroSubClass.TWIN_BLADES) return 0f;
+		int p = pts( hero, Talent.RESONANT_BLADES );
+		Swordsmanship s = p <= 0 ? null : Swordsmanship.of( hero );
+		return s != null && s.twin() ? 0.05f + 0.15f * p : 0f;
+	}
+	//되돌아오는 칼날: 칼날 던지기의 거리 +1/2/3, 돌아오며 한 번 더 벨 때의 피해 30/50/70%
+	public static int throwBonus( Hero hero ){ return pts( hero, Talent.RETURNING_BLADE ); }
+	public static float returning( Hero hero ){
+		int p = pts( hero, Talent.RETURNING_BLADE );
+		return p <= 0 ? 0f : 0.1f + 0.2f * p;
+	}
 }

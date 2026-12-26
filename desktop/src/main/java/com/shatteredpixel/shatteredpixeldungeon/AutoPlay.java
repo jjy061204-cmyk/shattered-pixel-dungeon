@@ -100,7 +100,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		list.add( new Sc( "n03_powers", 3, null, false, "powers" ) ); list.add( new Sc( "n03_omens", 3, null, false, "omens" ) ); list.add( new Sc( "n03_tamerarts", 3, null, false, "arts4" ) ); list.add( new Sc( "n03_summonarts", 3, null, false, "arts4" ) );
 		list.add( new Sc( "n03_splash", 3, null, false, "splash" ) ); list.add( new Sc( "n03_anotherui", 3, null, false, "anotherui" ) );
 		list.add( new Sc( "p03_text", 3, null, false, "text" ) );
-		list.add( new Sc( "n03_magus", 3, null, false, "magus" ) ); list.add( new Sc( "n03_knight", 3, null, false, "knight" ) );
+		list.add( new Sc( "n03_magus", 3, null, false, "magus" ) ); list.add( new Sc( "n03_knight", 3, null, false, "knight" ) ); list.add( new Sc( "n03_knighttwin", 3, null, false, "twin" ) );
 		list.add( new Sc( "n10_archmage", 10, null, false, "boss" ) ); list.add( new Sc( "n10_archmageS", 10, null, true, "boss" ) ); list.add( new Sc( "p16_archmage", 16, null, false, "boss" ) ); list.add( new Sc( "n10_knight", 10, null, false, "boss" ) );
 		for (int i = 0; i < 4; i++) list.add( new Sc( "p11_vlance" + i, 11, Routes.Caves.GNOLL_EMPIRE, i % 2 == 1, "vlance" ) );
 		for (int p : new int[]{ 2, 3, 4, 5, 7, 8, 9, 10 }) list.add( new Sc( "p" + (p < 10 ? "0" : "") + p + "_early", p, null, false, "early" ) );
@@ -116,7 +116,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		SPDSettings.intro( false );
 		SPDSettings.language( Languages.KOREAN );
 		SPDSettings.challenges( Challenges.INVERTED_DUNGEON );
-		if (!list.isEmpty() && list.get( 0 ).kind.matches( "book|start|shop|coin|msub|thrower|bows|bowfx|devbow|arms|synth|relic|wands|oil|oilshop|joseon|vmonkey|robe|text|magus|knight|knightpx|dev|lag|splash|anotherui|powers|omens|arts4" )){ cfg.setWindowedMode( 675, 1500 ); SPDSettings.put( SPDSettings.KEY_FULLSCREEN, false ); SPDSettings.scale( 5 ); SPDSettings.interfaceSize( 0 ); }   //세로 휴대폰 화면 (135x300칸)
+		if (!list.isEmpty() && list.get( 0 ).kind.matches( "book|start|shop|coin|msub|thrower|bows|bowfx|devbow|arms|synth|relic|wands|oil|oilshop|joseon|vmonkey|robe|text|magus|knight|twin|knightpx|dev|lag|splash|anotherui|powers|omens|arts4" )){ cfg.setWindowedMode( 675, 1500 ); SPDSettings.put( SPDSettings.KEY_FULLSCREEN, false ); SPDSettings.scale( 5 ); SPDSettings.interfaceSize( 0 ); }   //세로 휴대폰 화면 (135x300칸)
 		else cfg.setWindowedMode( 900, 720 );
 		cfg.disableAudio( true );
 		new Lwjgl3Application( new AutoPlay(), cfg );
@@ -261,7 +261,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		Sc s = list.get( idx ); Hero h = Dungeon.hero;
 		while (h.lvl < s.p + 3) h.earnExp( h.maxExp(), AutoPlay.class );
 		h.STR = 20;
-		if (s.kind.matches( "magus|knight|dev|key|lag|powers|omens|arts4" )){ log( "START " + s.name + " " + Dungeon.level.getClass().getSimpleName() + " 도전=" + Dungeon.challenges ); return; }
+		if (s.kind.matches( "magus|knight|twin|dev|key|lag|powers|omens|arts4" )){ log( "START " + s.name + " " + Dungeon.level.getClass().getSimpleName() + " 도전=" + Dungeon.challenges ); return; }
 		int up = s.p / 3;
 		MeleeWeapon w = s.p <= 6 ? new Sword() : s.p <= 11 ? new Longsword() : new Greatsword();
 		Armor ar = s.p <= 6 ? new MailArmor() : s.p <= 11 ? new ScaleArmor() : new PlateArmor();
@@ -1671,6 +1671,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		if (s.kind.equals( "omens" )){ omensStep( h ); return; }
 		if (s.kind.equals( "arts4" )){ if (AnotherMode.isSummoner( h )) summonArtsStep( h ); else tamerArtsStep( h ); return; }
 		if (s.kind.equals( "knight" )){ knightStep( h ); return; }
+		if (s.kind.equals( "twin" )){ twinStep( h ); return; }
 		if (s.kind.equals( "boss" ) && Dungeon.depth != s.p){ log( "UP " + s.name + " → 진행도 " + Dungeon.depth + " " + l.getClass().getSimpleName() + " 시도=" + upStage ); next(); return; }
 		if (s.kind.equals( "boss" ) && turns == 1){ room( l, h.pos, s.name ); com.watabou.noosa.Camera.main.snapTo( h.sprite.center() ); shot( "in", 1 ); }
 		if (s.kind.equals( "fairy" )){ fairyStep( h ); return; }
@@ -1895,7 +1896,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 	static final int GI0 = 0;                  //마법 확인을 몇 번째부터 할지 (0이면 처음부터)
 	void bosses( Mana m, int n ) throws Exception { Field f = Mana.class.getDeclaredField( "bosses" ); f.setAccessible( true ); f.set( m, n ); }
 	int gs = 0, gi = 0; static final HeroSubClass[] SCH = { HeroSubClass.FIRE_SCHOOL, HeroSubClass.ICE_SCHOOL, HeroSubClass.STORM_SCHOOL, HeroSubClass.EARTH_SCHOOL, HeroSubClass.STEEL_SCHOOL, HeroSubClass.WIND_SCHOOL, HeroSubClass.STAR_SCHOOL, HeroSubClass.ECLIPSE_SCHOOL };
-	static final HeroSubClass[] STY = { HeroSubClass.NONE, HeroSubClass.SOUTH_SWIFT, HeroSubClass.EAST_IAI, HeroSubClass.ROYAL_GUARD };
+	static final HeroSubClass[] STY = { HeroSubClass.NONE, HeroSubClass.SOUTH_SWIFT, HeroSubClass.EAST_IAI, HeroSubClass.ROYAL_GUARD, HeroSubClass.TWIN_BLADES };
 	int[] hp0; int mana0;
 	void sch( Hero h, HeroSubClass s ){ h.subClass = s; if (h.talents.size() > 2) for (Talent t : h.talents.get( 2 ).keySet().toArray( new Talent[0] )) h.talents.get( 2 ).remove( t ); Talent.initClassTalents( h ); if (s != HeroSubClass.NONE) Talent.initSubclassTalents( h ); }
 	void all( Hero h, int p ){ for (LinkedHashMap<Talent, Integer> t : h.talents) for (Talent k : t.keySet()) t.put( k, Math.min( p, k.maxPoints() ) ); }
@@ -2078,8 +2079,8 @@ public class AutoPlay extends ShatteredPixelDungeon {
 			film( "art" + (gi < 10 ? "0" : "") + gi, 9 ); a.use( h ); if (h.ready) if (a.aim == com.shatteredpixel.shatteredpixeldungeon.actors.hero.sword.SwordArt.Aim.FOE || a.aim == com.shatteredpixel.shatteredpixeldungeon.actors.hero.sword.SwordArt.Aim.LEAP) GameScene.handleCell( am[0].pos ); else if (a.aim == com.shatteredpixel.shatteredpixeldungeon.actors.hero.sword.SwordArt.Aim.DASH) GameScene.handleCell( at( 0, -1 ) ); waitUntil += 1800; return; }
 		if (gs == ++k){ live = 0; com.shatteredpixel.shatteredpixeldungeon.actors.hero.sword.SwordArt a = art[gi]; String r = ""; for (int i = 0; i < am.length; i++) r += " " + (hp0[i] - am[i].HP); log( "KNIGHT " + gi + " " + a.style.title() + " · " + a.title() + " 기세 " + mana0 + "→" + s.momentum() + " 피해" + r + " → " + astate( h ) + " 영웅" + buffsOf( h ) + " 차례=" + h.ready ); for (Buff b : h.buffs().toArray( new Buff[0] )) if (b instanceof Swordsmanship.Bulwark || b instanceof Barrier) b.detach(); if (++gi < art.length) gs -= 2; else gi = 0; return; }
 		//유파마다 평타 네 번: 휘두르는 모습
-		if (gs == ++k){ int st = gi / 4, nn = gi % 4; if (nn == 0){ sch( h, STY[st] ); foes( h, 1, true, 100000 ); h.pos = at( 0, 1 ); h.sprite.place( h.pos ); int[][] P = { { 1, 1 }, { 1, 0 }, { -1, 1 } }; for (int i = 0; i < 3; i++){ am[i].pos = at( P[i][0], P[i][1] ); am[i].sprite.place( am[i].pos ); } com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.MeleeWeapon w = st % 2 == 0 ? new com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.KnightLongsword() : new com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Greatsword(); w.identify(); h.belongings.weapon = w; Dungeon.observe(); } if (st == 2) s.setIai( nn ); film( "sty" + st + nn, 9 ); Mob e = am[nn == 3 ? 2 : nn == 1 ? 1 : 0]; h.handle( e.pos ); h.next(); waitUntil += 700; return; }
-		if (gs == ++k){ live = 0; log( "KNIGHT 평타 " + STY[gi / 4] + " " + gi % 4 + " " + astate( h ) ); if (++gi < 16) gs -= 2; else gi = 0; return; }
+		if (gs == ++k){ int st = gi / 4, nn = gi % 4; if (nn == 0){ sch( h, STY[st] ); foes( h, 1, true, 100000 ); h.pos = at( 0, 1 ); h.sprite.place( h.pos ); int[][] P = { { 1, 1 }, { 1, 0 }, { -1, 1 } }; for (int i = 0; i < 3; i++){ am[i].pos = at( P[i][0], P[i][1] ); am[i].sprite.place( am[i].pos ); } com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.MeleeWeapon w = st % 2 == 0 ? new com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.KnightLongsword() : new com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Greatsword(); w.identify(); h.belongings.weapon = w; h.belongings.secondWep = null; if (st == 4){ h.belongings.secondWep = new Hwando(); h.belongings.secondWep.identify(); } Dungeon.observe(); } if (st == 2) s.setIai( nn ); film( "sty" + st + nn, 9 ); Mob e = am[nn == 3 ? 2 : nn == 1 ? 1 : 0]; h.handle( e.pos ); h.next(); waitUntil += 700; return; }
+		if (gs == ++k){ live = 0; log( "KNIGHT 평타 " + STY[gi / 4] + " " + gi % 4 + " " + astate( h ) ); if (++gi < 20) gs -= 2; else gi = 0; return; }
 		//유파마다: 연격·거합·되받아치기
 		if (gs == ++k){ String r = ""; sch( h, STY[1] ); foes( h, 1, true, 100000 ); for (int i = 0; i < 7; i++){ h.attack( am[0], 1, 0, Char.INFINITE_ACCURACY ); r += " " + s.flurry() + "(" + Math.round( 100 * h.attackDelay() ) + ")"; } for (int i = 0; i < 4; i++) s.act(); now( s ); log( "KNIGHT 연격" + r + " 4턴 뒤 " + s.flurry() );
 			sch( h, STY[2] ); r = ""; for (int i = 0; i < 6; i++){ s.act(); r += " " + s.peekIai(); } now( s ); double x = 0, y = 0; for (int i = 0; i < 200; i++){ s.setIai( 4 ); long b = am[0].HP; h.attack( am[0], 1, 0, Char.INFINITE_ACCURACY ); x += b - am[0].HP; b = am[0].HP; h.attack( am[0], 1, 0, Char.INFINITE_ACCURACY ); y += b - am[0].HP; } log( "KNIGHT 거합" + r + " 4 실은 피해 " + x / 200 + " 없는 피해 " + y / 200 );
@@ -2092,7 +2093,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		if (gs == ++k){ shot( "slain", 1 ); h.belongings.armor.level( 0 ); h.belongings.armor.upgrade(); com.shatteredpixel.shatteredpixeldungeon.items.BrokenSeal bs2 = h.belongings.armor.detachSeal(); log( "KNIGHT 떼어 낸 인장 " + bs2 + " 최대 " + g.maxShield() ); MailArmor ma = new MailArmor(); ma.identify(); h.belongings.armor = ma; ma.affixSeal( bs2 ); g.act(); now( g ); log( "KNIGHT 옮겨 붙임 " + ma + " 최대 " + g.maxShield() + " 전사방어막=" + h.buff( com.shatteredpixel.shatteredpixeldungeon.items.BrokenSeal.WarriorShield.class ) ); info( ma ); return; }
 		if (gs == ++k){ snap( "armor" ); info( new com.shatteredpixel.shatteredpixeldungeon.items.CompleteSeal() ); return; }
 		if (gs == ++k){ snap( "seal" ); sch( h, STY[gi] ); s.gainMomentum( 9 ); if (gi % 2 == 1) s.swap(); show( new com.shatteredpixel.shatteredpixeldungeon.windows.WndSwordArts( s, h ) ); return; }
-		if (gs == ++k){ snap( "arts" + gi ); if (++gi < 4) gs -= 2; else gi = 0; return; }
+		if (gs == ++k){ snap( "arts" + gi ); if (++gi < 5) gs -= 2; else gi = 0; return; }
 		if (gs == ++k){ sch( h, HeroSubClass.NONE ); TengusMask tm = new TengusMask(); tm.collect(); tm.execute( h, "WEAR" ); return; }
 		if (gs == ++k){ snap( "mask" ); h.belongings.getItem( TengusMask.class ).choose( HeroSubClass.EAST_IAI ); waitUntil += 1500; return; }
 		if (gs == ++k){ log( "KNIGHT 전직 " + h.subClass + " 특성 " + talents( h ) ); shot( "chosen", 1 ); Window w = new com.shatteredpixel.shatteredpixeldungeon.windows.WndHero(); show( w ); ((com.shatteredpixel.shatteredpixeldungeon.windows.WndTabbed) w).select( 1 ); return; }
@@ -2100,7 +2101,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		if (gs == ++k){ shot( "about", 1 ); coinFits( "기사단장 소개" ); com.shatteredpixel.shatteredpixeldungeon.ui.ScrollPane q = scroll( top() ); if (q != null) q.scrollTo( 0, q.content().height() - q.height() ); return; }
 		if (gs == ++k){ shot( "about", 2 ); pages( h, HeroClass.WARRIOR, "", 1 ); return; }
 		if (gs == ++k){ snap( "about_tal" ); pages( h, HeroClass.WARRIOR, "", 2 ); return; }
-		if (gs == ++k){ snap( "about_sub" ); for (int z = 1; z < 4; z++){ show( new com.shatteredpixel.shatteredpixeldungeon.windows.WndInfoSubclass( HeroClass.WARRIOR, STY[z] ) ); coinFits( STY[z].title() ); } return; }
+		if (gs == ++k){ snap( "about_sub" ); for (int z = 1; z < 5; z++){ show( new com.shatteredpixel.shatteredpixeldungeon.windows.WndInfoSubclass( HeroClass.WARRIOR, STY[z] ) ); coinFits( STY[z].title() ); } return; }
 		if (gs == ++k){ snap( "subinfo" ); s.gainMomentum( 3 ); if (!s.guarding()) s.swap(); s.fillFocus(); log( "KNIGHT 저장 전 기세 " + s.momentum() + " 자세 " + s.guarding() + " 집중 " + s.focused() + " 방어막 " + g.shielding() + " 힘 " + g.standReady() ); Dungeon.saveAll(); InterlevelScene.mode = InterlevelScene.Mode.CONTINUE; Game.switchScene( InterlevelScene.class ); waitUntil += 4000; return; }
 		if (gs == ++k){ log( "KNIGHT 저장 뒤 기세 " + s.momentum() + " 자세 " + s.guarding() + " 집중 " + s.focused() + " 방어막 " + g.shielding() + " 힘 " + g.standReady() + " " + h.subClass + " 인장 " + h.belongings.armor.checkSeal() + " 특성 " + talents( h ) ); arena( h ); shot( "reload", 1 ); Messages.setup( Languages.ENGLISH ); show( new com.shatteredpixel.shatteredpixeldungeon.windows.WndSwordArts( s, h ) ); return; }
 		if (gs == ++k){ snap( "en_arts" ); Messages.setup( Languages.KOREAN ); Gdx.graphics.setWindowedMode( 2000, 900 ); waitUntil += 5000; return; }
@@ -2108,6 +2109,60 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		if (gs == ++k){ snap( "land_arts" ); pages( h, HeroClass.WARRIOR, "", 0 ); return; }
 		if (gs == ++k){ snap( "land_about" ); Gdx.graphics.setWindowedMode( 675, 1500 ); waitUntil += 4000; return; }
 		menus( HeroClass.WARRIOR );
+	}
+	//기사단장 (12-26): 무기마다 날이 휘두르는 쪽을 보는지, 서부 쌍검술(손 고르기·번갈아 때리기·쌍격·기술 셋·특성·저장), 에너지 음료
+	int tw = 0, ti = 0; long th0 = 0; float tt0 = 0;
+	static final Class[] TWW = { Hwando.class, Scimitar.class, Greataxe.class, WarScythe.class, HorseCleaver.class, Pyeongon.class };
+	static final int[][] TWD = { { 1, 0 }, { -1, 0 }, { 0, 1 }, { 0, -1 } };
+	float clock( Hero h ) throws Exception { return Actor.now() + h.cooldown(); }
+	void twinStep( Hero h ) throws Exception {
+		waitUntil = System.currentTimeMillis() + 900; tw++; int k = 0; lastReal = System.currentTimeMillis(); Swordsmanship s = Swordsmanship.of( h ); com.shatteredpixel.shatteredpixeldungeon.items.KindOfWeapon rw = h.belongings.weapon, lw = h.belongings.secondWep;
+		if (h.buff( Hunger.class ) != null) h.buff( Hunger.class ).satisfy( 100 );
+		if (tw == ++k){ Gdx.graphics.setWindowedMode( 675, 1500 ); waitUntil += 4000; return; }
+		if (tw == ++k){ arena( h ); h.lvl = 20; h.updateHT( true ); h.HP = h.HT; foes( h, 1, false, 100000 ); h.pos = at( 0, 0 ); h.sprite.place( h.pos ); return; }
+		//환도는 네 방향으로 내려베기·올려베기, 나머지 무기는 좌우로
+		if (tw == ++k){ slow = 0.22f; int wi = ti < 8 ? 0 : 1 + (ti - 8) / 2, d = ti < 8 ? ti / 2 : (ti - 8) % 2, st = ti < 8 ? ti % 2 : 0; MeleeWeapon w = (MeleeWeapon) Reflection.newInstance( TWW[wi] ); w.identify(); h.belongings.weapon = w; am[0].pos = at( TWD[d][0], TWD[d][1] ); am[0].sprite.place( am[0].pos ); h.sprite.turnTo( h.pos, am[0].pos ); film( "dir" + (ti < 10 ? "0" : "") + ti, 6 ); com.shatteredpixel.shatteredpixeldungeon.effects.SwordStyleFX.north( h, am[0].sprite, st, 1f, false ); waitUntil += 1200; return; }
+		if (tw == ++k){ live = 0; if (++ti < 18) tw -= 2; else ti = 0; return; }
+		//유파마다 환도로 (왼쪽 적)
+		if (tw == ++k){ h.belongings.weapon = new Hwando(); h.belongings.weapon.identify(); am[0].pos = at( -1, 0 ); am[0].sprite.place( am[0].pos ); film( "sty" + ti, 7 ); com.shatteredpixel.shatteredpixeldungeon.effects.SwordStyleFX.attack( h, am[0].sprite, new com.shatteredpixel.shatteredpixeldungeon.actors.hero.sword.SwordStyle[]{ com.shatteredpixel.shatteredpixeldungeon.actors.hero.sword.SwordStyle.SOUTH, com.shatteredpixel.shatteredpixeldungeon.actors.hero.sword.SwordStyle.EAST, com.shatteredpixel.shatteredpixeldungeon.actors.hero.sword.SwordStyle.ROYAL }[ti], 0, 3, true ); waitUntil += 1500; return; }
+		if (tw == ++k){ live = 0; slow = 0.5f; if (++ti < 3) tw -= 2; else ti = 0; return; }
+		//서부 쌍검술: 손 고르기 창
+		if (tw == ++k){ sch( h, HeroSubClass.TWIN_BLADES ); Longsword w = new Longsword(); w.level( 4 ); w.identify(); h.belongings.weapon = w; Hwando v = new Hwando(); v.identify(); v.collect(); show( new com.shatteredpixel.shatteredpixeldungeon.windows.WndSwordArts( s, h ) ); return; }
+		if (tw == ++k){ snap( "onehand" ); h.belongings.getItem( Hwando.class ).execute( h, "EQUIP" ); return; }
+		if (tw == ++k){ shot( "which", 1 ); coinFits( "손 고르기" ); tap( "왼손" ); waitUntil += 1500; return; }
+		if (tw == ++k){ log( "TWIN 오른손 " + rw + " 왼손 " + lw + " 양손=" + s.twin() + (lw instanceof Hwando ? "" : " 문제: 왼손에 안 들림") ); int a = ((MeleeWeapon) lw).buffedLvl(), b = ((MeleeWeapon) rw).buffedLvl(); String q = ""; for (int p = 1; p <= 3; p++){ all( h, p ); q += " " + ((MeleeWeapon) lw).buffedLvl(); } log( "TWIN 강화 따라가기: 오른손 " + b + " 왼손 " + a + " 특성 1~3" + q + " 배율 " + com.shatteredpixel.shatteredpixeldungeon.items.weapon.Weapon.Enchantment.genericProcChanceMultiplier( h ) ); all( h, 0 ); log( "TWIN 특성 " + talents( h ) + " 배율 " + com.shatteredpixel.shatteredpixeldungeon.items.weapon.Weapon.Enchantment.genericProcChanceMultiplier( h ) + " 던지기 거리 " + com.shatteredpixel.shatteredpixeldungeon.actors.hero.sword.SwordArt.BLADE_THROW.range( h ) );
+			foes( h, 1, false, 100000 ); h.pos = at( 0, 0 ); h.sprite.place( h.pos ); am[0].pos = at( 1, 0 ); am[0].sprite.place( am[0].pos ); Dungeon.observe(); s.setBeat( 0 ); s.spendMomentum( 9 ); return; }
+		//평타 여섯 번: 오른손 → 왼손 → 쌍격
+		if (tw == ++k){ if (ti == 3){ am[0].pos = at( -1, 0 ); am[0].sprite.place( am[0].pos ); } th0 = am[0].HP; tt0 = clock( h ); log( "TWIN 때리기 전 " + ti + " 박자 " + s.beat() + " 휘두를 무기 " + h.belongings.attackingWeapon() ); film( "beat" + ti, 8 ); h.handle( am[0].pos ); h.next(); waitUntil += 1500; return; }
+		if (tw == ++k){ live = 0; log( "TWIN 때린 뒤 " + ti + " 피해 " + (th0 - am[0].HP) + " 걸린 시간 " + (clock( h ) - tt0) + " 박자 " + s.beat() + " 기세 " + s.momentum() + (s.beat() == (ti + 1) % 3 ? "" : " 문제: 박자") ); if (++ti < 6) tw -= 2; else ti = 0; return; }
+		//느린 왼손: 쌍격은 느린 쪽에 맞춤. 쉬면 오른손부터. 튕기면 쌍격
+		if (tw == ++k){ Gloves g = new Gloves(); g.identify(); h.belongings.weapon = g; s.setBeat( 2 ); tt0 = clock( h ); h.handle( am[0].pos ); h.next(); waitUntil += 1200; return; }
+		if (tw == ++k){ log( "TWIN 빠른 오른손+보통 왼손 쌍격 시간 " + (clock( h ) - tt0) + " (장갑 " + rw.delayFactor( h ) + " 환도 " + lw.delayFactor( h ) + ")" ); Longsword w = new Longsword(); w.level( 4 ); w.identify(); h.belongings.weapon = w; s.setBeat( 1 ); int t = 0; while (s.beat() != 0 && t < 20){ s.act(); t++; } now( s ); log( "TWIN 쉬면 " + t + "턴 뒤 오른손부터" ); if (!s.guarding()) s.swap(); s.fillFocus(); am[0].attack( h, 1, 0, 1 ); log( "TWIN 튕긴 뒤 박자 " + s.beat() + (s.beat() == 2 ? "" : " 문제") ); s.swap();
+			double x = 0, y = 0; for (int i = 0; i < 400; i++){ h.belongings.offhand = false; long b = am[0].HP; h.attack( am[0], 1, 0, Char.INFINITE_ACCURACY ); x += b - am[0].HP; h.belongings.offhand = true; b = am[0].HP; h.attack( am[0], 1, 0, Char.INFINITE_ACCURACY ); y += b - am[0].HP; } s.setBeat( 0 ); s.syncHand(); log( "TWIN 평균 피해 오른손 " + x / 400 + " 왼손 " + y / 400 ); return; }
+		//기술 셋: 특성 없이 → 최대
+		if (tw == ++k){ all( h, ti >= 3 ? 3 : 0 ); com.shatteredpixel.shatteredpixeldungeon.actors.hero.sword.SwordArt a = com.shatteredpixel.shatteredpixeldungeon.actors.hero.sword.SwordArt.values()[12 + ti % 3]; foes( h, 1, true, 3000 ); h.pos = at( ti >= 3 ? 3 : -3, 0 ); h.sprite.place( h.pos ); int g = ti >= 3 ? -1 : 1; int[][] P = ti % 3 == 1 ? new int[][]{ { 5, 0 }, { 2, 0 }, { 3, 1 } } : new int[][]{ { 1, 0 }, { 1, 1 }, { -1, 1 } }; for (int i = 0; i < 3; i++){ am[i].pos = at( (ti >= 3 ? 3 : -3) + g * P[i][0], P[i][1] ); am[i].sprite.place( am[i].pos ); } Dungeon.observe(); s.gainMomentum( 9 ); s.setBeat( ti % 2 ); hp0 = new int[]{ am[0].HP, am[1].HP, am[2].HP }; mana0 = s.momentum(); tt0 = clock( h ); film( "art" + ti, ti % 3 == 1 ? 12 : 9 ); a.use( h ); if (h.ready) GameScene.handleCell( am[0].pos ); waitUntil += 2600; return; }
+		if (tw == ++k){ live = 0; log( "TWIN 기술 " + com.shatteredpixel.shatteredpixeldungeon.actors.hero.sword.SwordArt.values()[12 + ti % 3].title() + (ti >= 3 ? " 특성 최대" : "") + " 기세 " + mana0 + "→" + s.momentum() + " 피해 " + (hp0[0] - am[0].HP) + " " + (hp0[1] - am[1].HP) + " " + (hp0[2] - am[2].HP) + " 시간 " + (clock( h ) - tt0) + " → " + astate( h ) + " 차례=" + h.ready + " 왼손 차례=" + h.belongings.offhand + "/" + s.beat() + (h.belongings.offhand == (s.beat() == 1) ? "" : " 문제") ); if (++ti < 6) tw -= 2; else ti = 0; return; }
+		//창: 손 칸, 바꿔 들기, 설명, 가방, 무기 설명
+		if (tw == ++k){ all( h, 0 ); s.gainMomentum( 9 ); s.setBeat( 1 ); show( new com.shatteredpixel.shatteredpixeldungeon.windows.WndSwordArts( s, h ) ); return; }
+		if (tw == ++k){ shot( "arts", 1 ); coinFits( "쌍검술 창" ); tap( "왼손" ); return; }
+		if (tw == ++k){ log( "TWIN 바꿔 든 뒤 오른손 " + rw + " 왼손 " + lw + (rw instanceof Hwando ? "" : " 문제") ); snap( "swapped" ); GameScene.show( new com.shatteredpixel.shatteredpixeldungeon.windows.WndTitledMessage( new com.shatteredpixel.shatteredpixeldungeon.ui.HeroIcon( s.actionIcon() ), s.name(), s.desc() ) ); return; }
+		if (tw == ++k){ snap( "desc" ); show( new com.shatteredpixel.shatteredpixeldungeon.windows.WndBag( h.belongings.backpack ) ); return; }
+		if (tw == ++k){ snap( "bag" ); shot( "hud", 1 ); Window w = new com.shatteredpixel.shatteredpixeldungeon.windows.WndHero(); show( w ); ((com.shatteredpixel.shatteredpixeldungeon.windows.WndTabbed) w).select( 1 ); return; }
+		if (tw == ++k){ snap( "talents" ); show( new com.shatteredpixel.shatteredpixeldungeon.windows.WndInfoSubclass( HeroClass.WARRIOR, HeroSubClass.TWIN_BLADES ) ); return; }
+		if (tw == ++k){ snap( "sub" ); pages( h, HeroClass.WARRIOR, "", 2 ); return; }
+		//저장하고 다시 불러오기 → 다른 전직으로 바꾸면 왼손 무기는 가방으로
+		if (tw == ++k){ snap( "about_sub" ); s.setBeat( 1 ); log( "TWIN 저장 전 " + h.belongings.weapon + " / " + h.belongings.secondWep + " 박자 " + s.beat() ); Dungeon.saveAll(); InterlevelScene.mode = InterlevelScene.Mode.CONTINUE; Game.switchScene( InterlevelScene.class ); waitUntil += 4000; return; }
+		if (tw == ++k){ log( "TWIN 저장 뒤 " + rw + " / " + lw + " 박자 " + s.beat() + " 휘두를 무기 " + h.belongings.attackingWeapon() + (h.belongings.attackingWeapon() == lw && lw != null ? "" : " 문제") ); com.shatteredpixel.shatteredpixeldungeon.actors.hero.DevSubclass.change( h, HeroSubClass.EAST_IAI ); log( "TWIN 전직 바꾼 뒤 왼손 " + h.belongings.secondWep + " 가방에 " + h.belongings.backpack.items + " 왼손 차례=" + h.belongings.offhand + (h.belongings.secondWep == null && !h.belongings.offhand ? "" : " 문제") );
+			com.shatteredpixel.shatteredpixeldungeon.items.food.EnergyDrink e = new com.shatteredpixel.shatteredpixeldungeon.items.food.EnergyDrink(); Bundle b = new Bundle(); b.put( "x", e ); b.put( "y", new com.shatteredpixel.shatteredpixeldungeon.actors.buffs.EnergyRush() ); String j = b.toString().replace( "food.EnergyDrink", "food.Bonster" ).replace( "buffs.EnergyRush", "buffs.BonsterRush" ); Bundle b2 = Bundle.read( new java.io.ByteArrayInputStream( j.getBytes( "UTF-8" ) ) ); log( "DRINK 예전 저장: " + b2.get( "x" ) + " " + b2.get( "y" ) + (b2.get( "x" ) == null || b2.get( "y" ) == null ? " 문제 " + j : "") ); e.collect(); info( e ); return; }
+		if (tw == ++k){ snap( "drink" ); Item e = h.belongings.getItem( com.shatteredpixel.shatteredpixeldungeon.items.food.EnergyDrink.class ); e.execute( h, "EAT" ); waitUntil += 2500; return; }
+		if (tw == ++k){ h.rest( false ); waitUntil += 600; return; }
+		if (tw == ++k){ String r = ""; for (Buff b : h.buffs()) if (b instanceof com.shatteredpixel.shatteredpixeldungeon.actors.buffs.EnergyRush) r = b.name() + " / " + b.desc().replace( "\n", " " ); log( "DRINK 마신 뒤: " + r + (r.isEmpty() ? " 문제" : "") ); shot( "drank", 1 ); return; }
+		//탈 고르기 창 (넷)
+		if (tw == ++k){ sch( h, HeroSubClass.NONE ); TengusMask tm = new TengusMask(); tm.collect(); tm.execute( h, "WEAR" ); return; }
+		if (tw == ++k){ snap( "mask" ); Messages.setup( Languages.ENGLISH ); sch( h, HeroSubClass.TWIN_BLADES ); show( new com.shatteredpixel.shatteredpixeldungeon.windows.WndSwordArts( s, h ) ); return; }
+		if (tw == ++k){ snap( "en_arts" ); Messages.setup( Languages.KOREAN ); Gdx.graphics.setWindowedMode( 2000, 900 ); waitUntil += 5000; return; }
+		if (tw == ++k){ show( new com.shatteredpixel.shatteredpixeldungeon.windows.WndSwordArts( s, h ) ); return; }
+		if (tw == ++k){ snap( "land_arts" ); finishAll(); return; }
 	}
 	//유물수집가의 유물 고유 능력(powers), 테이머·소환사 갑옷 능력(arts4)
 	int pw = 0, pi = 0, restLeft = 0, pBad = 0; String pw0 = "";

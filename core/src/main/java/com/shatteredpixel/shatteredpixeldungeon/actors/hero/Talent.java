@@ -301,6 +301,7 @@ public enum Talent {
 	FLURRY_PEAK(454, 3), DIVE_IN(455, 3), WIND_CUT(456, 3),
 	DEEP_SHEATH(457, 3), LINGERING_MIND(458, 3), STILL_BLADE(459, 3),
 	BULWARK_OATH(460, 3), ROYAL_SHIELD(461, 3), STERN_JUDGMENT(462, 3),
+	TWIN_TUNING(481, 3), RESONANT_BLADES(482, 3), RETURNING_BLADE(483, 3),
 	//모드: 테이머 갑옷 능력 T4 (12-26) 맹수 기승 / 짐승 떼의 질주 / 사냥 개시
 	TRAMPLE(463, 4), JOINT_FANG(464, 4), LONG_RIDE(465, 4),
 	WIDE_HERD(466, 4), THUNDER_HOOVES(467, 4), LEAD_THE_HERD(468, 4),
@@ -1787,6 +1788,9 @@ public enum Talent {
 				break;
 			case ROYAL_GUARD:
 				Collections.addAll(tierTalents, BULWARK_OATH, ROYAL_SHIELD, STERN_JUDGMENT);
+				break;
+			case TWIN_BLADES:
+				Collections.addAll(tierTalents, TWIN_TUNING, RESONANT_BLADES, RETURNING_BLADE);
 				break;
 			case EDGE_GAMBLER:
 				Collections.addAll(tierTalents, CLIFF_EDGE, GRAINS_TO_MOUNTAIN, STAR_MAJESTY);

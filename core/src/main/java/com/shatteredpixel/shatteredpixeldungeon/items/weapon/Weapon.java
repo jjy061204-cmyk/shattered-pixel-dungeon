@@ -600,6 +600,8 @@ abstract public class Weapon extends KindOfWeapon {
 			float multi = RingOfArcana.enchantPowerMultiplier(attacker);
 			//모드: 테이머의 동료(석상)는 레벨에 따라 장비의 마법부여가 더 잘 발동
 			multi += com.shatteredpixel.shatteredpixeldungeon.actors.mobs.TamerPartner.gearProcBonus( attacker );
+			//모드: 서부 쌍검술의 공명하는 칼날
+			if (attacker instanceof Hero) multi += com.shatteredpixel.shatteredpixeldungeon.actors.hero.KnightTalents.resonance( (Hero) attacker );
 			Berserk rage = attacker.buff(Berserk.class);
 			if (rage != null) {
 				multi = rage.enchantFactor(multi);
