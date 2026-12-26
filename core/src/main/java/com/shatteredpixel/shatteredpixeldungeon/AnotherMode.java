@@ -18,7 +18,7 @@ import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 //어나더 캐릭터: 영웅마다 하나씩 있는 또 다른 모습. 기본 캐릭터가 해금되면 함께 열림 (12-26, 사용자 요청 — 예전에는 한 번 클리어해야 했음).
 //영웅 선택 화면에서 기본 캐릭터와 바꿔 고름. 두 갈래가 있음:
 // - 같은 영웅의 다른 모습: 전사 ↔ 기사단장, 마법사 ↔ 마도사, 테이머 ↔ 소환사, 도박사 ↔ 마스터. 고른 판은 영웅에 another로 저장
-// - 따로 만든 영웅이 어나더 자리에 서는 것(guest): 결투자 ↔ 마법 기사, 성직자 ↔ 뱀파이어. 영웅 자체가 다르므로 another는 쓰지 않음
+// - 따로 만든 영웅이 어나더 자리에 서는 것(guest): 도적 ↔ 유물수집가, 사냥꾼 ↔ 정령사, 결투자 ↔ 마법 기사, 성직자 ↔ 뱀파이어. 영웅 자체가 다르므로 another는 쓰지 않음
 public class AnotherMode {
 
 	//영웅 선택 화면에서 어나더를 골랐는지
@@ -31,13 +31,17 @@ public class AnotherMode {
 
 	//어나더 자리에 서는 다른 영웅 (없으면 null)
 	public static HeroClass guest( HeroClass base ){
-		if (base == HeroClass.DUELIST) return HeroClass.MAGIC_KNIGHT;
-		if (base == HeroClass.CLERIC)  return HeroClass.VAMPIRE;
+		if (base == HeroClass.ROGUE)    return HeroClass.COLLECTOR;
+		if (base == HeroClass.HUNTRESS) return HeroClass.ELEMENTALIST;
+		if (base == HeroClass.DUELIST)  return HeroClass.MAGIC_KNIGHT;
+		if (base == HeroClass.CLERIC)   return HeroClass.VAMPIRE;
 		return null;
 	}
 
-	//그 영웅의 기본 캐릭터 (마법 기사 → 결투자, 뱀파이어 → 성직자, 나머지는 자신)
+	//그 영웅의 기본 캐릭터 (유물수집가 → 도적, 정령사 → 사냥꾼, 마법 기사 → 결투자, 뱀파이어 → 성직자, 나머지는 자신)
 	public static HeroClass base( HeroClass cls ){
+		if (cls == HeroClass.COLLECTOR)    return HeroClass.ROGUE;
+		if (cls == HeroClass.ELEMENTALIST) return HeroClass.HUNTRESS;
 		if (cls == HeroClass.MAGIC_KNIGHT) return HeroClass.DUELIST;
 		if (cls == HeroClass.VAMPIRE)      return HeroClass.CLERIC;
 		return cls;

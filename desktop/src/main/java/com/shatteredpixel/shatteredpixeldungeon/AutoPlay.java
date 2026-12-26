@@ -1922,7 +1922,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		log( "AUI " + (auiWide ? "가로 " : "세로 ") + what + " 고른 영웅 " + GamesInProgress.selectedClass + " 어나더 " + AnotherMode.selected + " 단추 " + ab.left() + "," + ab.top() + (bad > 0 ? " 문제 " + bad : " 좋음") + r );
 	}
 	void auiStep() throws Exception {
-		String tag = (auiWide ? "wide" : "tall") + aui; Object btn = hsField( "anotherBtn" ); spAt = System.currentTimeMillis() + 1500; int k = 0;
+		String tag = (auiWide ? "wide" : "tall") + aui; Object btn = Game.scene() instanceof com.shatteredpixel.shatteredpixeldungeon.scenes.HeroSelectScene ? hsField( "anotherBtn" ) : null; spAt = System.currentTimeMillis() + 1500; int k = 0;
 		HeroClass W = HeroClass.WARRIOR, C = HeroClass.CLERIC, D = HeroClass.DUELIST, V = HeroClass.VAMPIRE, K = HeroClass.MAGIC_KNIGHT;
 		if (aui == k++){ auiCheck( "처음(고르지 않음)", null, false ); shot( tag, 1 ); press( btn ); }
 		else if (aui == k++){ auiCheck( "고르지 않고 어나더", null, true ); shot( tag, 1 ); if (!C.isUnlocked()) pressHero( C ); }
@@ -1931,18 +1931,18 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		else if (aui == k++){ auiCheck( "뱀파이어에서 기본", C, false ); shot( tag, 1 ); press( btn ); }
 		else if (aui == k++){ auiCheck( "성직자에서 어나더", V, true ); pressHero( D ); }
 		else if (aui == k++){ auiCheck( "결투자 칸 = 마법 기사", K, true ); shot( tag, 1 ); pressHero( D ); }
-		else if (aui == k++){ log( "AUI 정보 창 " + (anyWindow() == null ? "없음 문제" : "뜸") ); shot( tag, 1 ); if (anyWindow() != null) anyWindow().hide(); pressHero( HeroClass.ROGUE ); }
-		else if (aui == k++){ log( "AUI 검은 버튼 창 " + (anyWindow() == null ? "없음 문제" : "뜸") ); auiCheck( "검은 버튼을 눌러도", K, true ); shot( tag, 1 ); if (anyWindow() != null) anyWindow().hide(); press( btn ); }
-		else if (aui == k++){ auiCheck( "마법 기사에서 기본", D, false ); shot( tag, 1 ); pressHero( HeroClass.MAGE ); press( btn ); }
-		else if (aui == k++){ auiCheck( "마법사에서 어나더(클리어 없이)", HeroClass.MAGE, true ); shot( tag, 1 ); press( btn ); pressHero( HeroClass.COLLECTOR ); press( btn ); }
-		else if (aui == k++){ auiCheck( "유물수집가에서 어나더", W, true ); String r = ""; java.util.HashSet<HeroClass> seen = new java.util.HashSet<>(); for (int i = 0; i < 200; i++){ HeroClass c = (HeroClass) hsCall( "randomHero", new Class<?>[0] ); seen.add( c ); if (AnotherMode.pick( AnotherMode.base( c ), true ) != c || !AnotherMode.available( c )) r += " " + c; } log( "AUI 무작위 어나더 " + seen + (r.isEmpty() && seen.size() == 6 ? " 좋음" : " 문제" + r) ); press( btn ); }
-		else if (aui == k++){ auiCheck( "다시 기본", HeroClass.COLLECTOR, false ); String r = ""; java.util.HashSet<HeroClass> seen = new java.util.HashSet<>(); for (int i = 0; i < 300; i++){ HeroClass c = (HeroClass) hsCall( "randomHero", new Class<?>[0] ); seen.add( c ); if (AnotherMode.isGuest( c ) || !c.isUnlocked()) r += " " + c; } log( "AUI 무작위 기본 " + seen + (r.isEmpty() ? " 좋음" : " 문제" + r) ); }
+		else if (aui == k++){ log( "AUI 정보 창 " + (anyWindow() == null ? "없음 문제" : "뜸") ); shot( tag, 1 ); if (anyWindow() != null) anyWindow().hide(); openHero( HeroClass.ROGUE ); openHero( HeroClass.HUNTRESS ); pressHero( HeroClass.ROGUE ); }
+		else if (aui == k++){ auiCheck( "도적 칸 = 유물수집가", HeroClass.COLLECTOR, true ); shot( tag, 1 ); pressHero( HeroClass.HUNTRESS ); }
+		else if (aui == k++){ auiCheck( "사냥꾼 칸 = 정령사", HeroClass.ELEMENTALIST, true ); shot( tag, 1 ); press( btn ); }
+		else if (aui == k++){ auiCheck( "정령사에서 기본", HeroClass.HUNTRESS, false ); shot( tag, 1 ); pressHero( HeroClass.MAGE ); press( btn ); }
+		else if (aui == k++){ auiCheck( "마법사에서 어나더(클리어 없이)", HeroClass.MAGE, true ); shot( tag, 1 ); String r = ""; java.util.HashSet<HeroClass> seen = new java.util.HashSet<>(); for (int i = 0; i < 300; i++){ HeroClass c = (HeroClass) hsCall( "randomHero", new Class<?>[0] ); seen.add( c ); if (AnotherMode.pick( AnotherMode.base( c ), true ) != c || !AnotherMode.available( c )) r += " " + c; } log( "AUI 무작위 어나더 " + seen + (r.isEmpty() && seen.size() == 8 ? " 좋음" : " 문제" + r) ); press( btn ); }
+		else if (aui == k++){ auiCheck( "다시 기본", HeroClass.MAGE, false ); String r = ""; java.util.HashSet<HeroClass> seen = new java.util.HashSet<>(); for (int i = 0; i < 300; i++){ HeroClass c = (HeroClass) hsCall( "randomHero", new Class<?>[0] ); seen.add( c ); if (AnotherMode.isGuest( c ) || !c.isUnlocked()) r += " " + c; } log( "AUI 무작위 기본 " + seen + (r.isEmpty() && seen.size() == 8 ? " 좋음" : " 문제" + r) ); }
 		else if (!auiWide){ auiWide = true; aui = 0; GamesInProgress.selectedClass = null; AnotherMode.selected = true; Gdx.graphics.setWindowedMode( 2000, 900 ); spAt = System.currentTimeMillis() + 5000; return; }
-		//뱀파이어·마법 기사로 실제로 시작 → 다시 시작할 때 어나더 쪽이 열리는지
-		else if (aui == k++){ press( btn ); pressHero( auiGo == 0 ? C : D ); GamesInProgress.curSlot = GamesInProgress.firstEmpty(); auiPlay = true; press( hsField( "startBtn" ) ); spAt += 4000; }
-		else if (aui == k++){ Hero h = Dungeon.hero; HeroClass want = auiGo == 0 ? V : K; auiPlay = false; log( "AUI 시작한 판 " + h.heroClass + " another " + h.another + " 이름 " + h.className() + " 그림 " + (h.heroClass.hdSheet()) + (h.heroClass != want || h.another ? " 문제" : " 좋음") ); shot( "play" + auiGo, 1 );
+		//짝지은 영웅 넷으로 실제로 시작 → 다시 시작할 때 어나더 쪽이 열리는지
+		else if (aui == k++){ press( btn ); pressHero( new HeroClass[]{ C, D, HeroClass.ROGUE, HeroClass.HUNTRESS }[auiGo] ); GamesInProgress.curSlot = GamesInProgress.firstEmpty(); auiPlay = true; press( hsField( "startBtn" ) ); spAt += 4000; }
+		else if (aui == k++){ Hero h = Dungeon.hero; HeroClass want = new HeroClass[]{ V, K, HeroClass.COLLECTOR, HeroClass.ELEMENTALIST }[auiGo]; auiPlay = false; log( "AUI 시작한 판 " + h.heroClass + " another " + h.another + " 이름 " + h.className() + " 그림 " + (h.heroClass.hdSheet()) + (h.heroClass != want || h.another ? " 문제" : " 좋음") ); shot( "play" + auiGo, 1 );
 			GamesInProgress.selectedClass = h.heroClass; AnotherMode.selected = false; AnotherMode.follow( h ); ShatteredPixelDungeon.switchNoFade( com.shatteredpixel.shatteredpixeldungeon.scenes.HeroSelectScene.class ); spAt += 2000; }
-		else if (aui == k++){ auiCheck( "다시 시작 화면", auiGo == 0 ? V : K, true ); shot( tag + "_" + auiGo, 1 ); if (auiGo++ == 0){ press( btn ); pressHero( HeroClass.COLLECTOR ); aui -= 2; return; } }
+		else if (aui == k++){ auiCheck( "다시 시작 화면", new HeroClass[]{ V, K, HeroClass.COLLECTOR, HeroClass.ELEMENTALIST }[auiGo], true ); shot( tag + "_" + auiGo, 1 ); if (auiGo++ < 3){ press( btn ); pressHero( HeroClass.TAMER ); aui -= 2; return; } }
 		else { finishAll(); return; }
 		aui++;
 	}
