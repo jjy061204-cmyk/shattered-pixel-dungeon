@@ -270,8 +270,8 @@ APK: https://github.com/jjy061204-cmyk/shattered-pixel-dungeon/releases/download
   - 코드 items/BladeOil.java(효과·바르기)·items/OilKit.java(짐승 목록 isBeast)·items/OilFlask.java(상점 기름)·actors/buffs/OilSheen.java·windows/WndOilKit.java·MeleeWeapon.coats, 그림·문구 tools/art-src/cutthroat/art.py·msgs.py. 봇 점검 `p03_oil`·`p06_oilshop`
 
 ### 유물수집가
-- 전직 공명술사 · 보관인, 특성 17개, 예전의 유물별 패시브(수치 증가)는 12-26에 모두 아래로 바꿈
-- **유물별 고유 능력**(12-26, 사용자 요청: 수치나 버프가 아니라 유물에 맞는 독창적인 효과). 저주받지 않은 유물을 장착하고 있을 때, 유물 설명에 적힘
+- 전직 공명술사 · 보관인, 특성 17개
+- **유물별 고유 능력**(12-26, 사용자 요청: 수치나 버프가 아니라 유물에 맞는 독창적인 효과). 수치만 올리던 예전 패시브 13종은 모두 없앰. 저주받지 않은 유물을 장착하고 있을 때, 유물 설명에 적힘
   - 대도의 팔찌 **그림자 손**: 보이는 곳에 떨어진 아이템을 충전 1로 가져옴
   - 그림자 망토 **남겨 둔 그림자**: 은신한 자리에 15턴 동안 그림자가 남아 적의 눈을 끌고, 누르면 멀리서도 서로 자리를 바꿈
   - 풍요의 뿔 **만찬**: 충전 3으로 상을 차리면 살아 있는 적들이 몰려와 먹고 잠듦
