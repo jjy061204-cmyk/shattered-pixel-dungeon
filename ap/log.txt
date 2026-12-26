@@ -1,0 +1,338 @@
+Note: /home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/SPD-classes/src/main/java/com/watabou/noosa/TextInput.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+Note: /home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/desktop/src/main/java/com/shatteredpixel/shatteredpixeldungeon/AutoPlay.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+[Controllers] added manager for application, 1 managers active
+[GAME] @@ 당신은 던전의 25층으로 올라왔다.
+[GAME] @@ 던전의 1층으로 돌아왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 초보 탐험가 (6레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 능숙한 탐험가 (12레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 베테랑 탐험가 (18레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 마스터 탐험가 (24레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+AP START p25_champ1 화면층=1 level=SewerLevel feel=NONE view=8/8 lvl=28 HT=155 +8
+[GAME] @@ 당신은 왕도로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 성문을 지나자 텅 빈 광장이 나타났다. 한가운데에서 누군가가 당신을 기다리고 있다.
+AP CHAMP TowerArchmage 마탑 대마법사 체력 560
+[GAME] -- 마탑 대마법사: "놀랍군. 그만한 어둠을 담고도 그릇이 깨지지 않다니. 연구는 자네가 쓰러진 뒤에 하도록 하지." 
+[GAME] ** 뒤따라온 병사들이 궤짝을 쌓아 돌아갈 길을 막았다!
+AP   t21 boss=TowerArchmage 506+0/560 enemies=0 taken=0 max=0
+AP   t41 boss=TowerArchmage 437+0/560 enemies=0 taken=9 max=9
+[GAME] -- 마탑 대마법사: "마탑이여, 내 부름에 답하라!" 
+AP   t61 boss=TowerArchmage 280+71/560 enemies=0 taken=13 max=9
+AP   t81 boss=TowerArchmage 280+31/560 enemies=0 taken=13 max=9
+AP   t101 boss=TowerArchmage 168+0/560 enemies=0 taken=13 max=9
+AP   t121 boss=TowerArchmage 107+0/560 enemies=0 taken=13 max=9
+AP   t141 boss=TowerArchmage 107+0/560 enemies=0 taken=13 max=9
+AP   t161 boss=TowerArchmage 107+0/560 enemies=0 taken=13 max=9
+AP   t181 boss=TowerArchmage 107+0/560 enemies=0 taken=13 max=9
+AP   t201 boss=TowerArchmage 59+0/560 enemies=0 taken=13 max=9
+AP   t221 boss=TowerArchmage 59+0/560 enemies=0 taken=13 max=9
+AP   t241 boss=TowerArchmage 59+0/560 enemies=0 taken=14 max=9
+[GAME] -- 마탑 대마법사: "마력이... 바닥났군. 자네 마음대로 하게." 
+[GAME] ** 마탑 대마법사은(는) 무릎을 꿇었다. 어떻게 할지 정하기 전에는 성문이 열리지 않을 것이다.
+AP CHAMP 이김 261턴 받은 피해 14 가장 큰 9 갇힘 0 피함 146 기술 {0=32, 1=26, 2=16, 3=24, 4=25, 5=40} 체력 1 NEUTRAL 문 잠김=true 층 잠김=false 체력바=false
+[GAME] ** 성문은 아직 열리지 않는다. 무릎을 꿇은 상대를 어떻게 할지 먼저 정해야 한다.
+AP CHAMP 정하기 전 성문: 창 없음 자리 5
+[GAME] @@ 당신은 왕도로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+AP CHAMP 저장 뒤 무릎=true NEUTRAL 왕국의 마탑을 다스리는 늙은 마법사입니다. 던전에서 치솟는 마력을 가장 먼저 알아차린 것도, 기사단을 보내야 한다고 주장한 것도 그입니다.  불과 얼음과 번개를 자유롭게 다루며, 근접하면 폭발하는 룬을 남기고 사라집니다.  이 상대는 _전투 불능_ 상태입니다. 다가가 공격하면 _죽일지 보내줄지_ 정할 수 있습니다. 정하기 전에는 성문이 열리지 않습니다. 잠김=false
+AP COIN 창 judge 144x96 화면 400x180 넘침={}
+[GAME] -- 마탑 대마법사: "흥미롭군. 내 계산에는 없던 결과일세. 이 일은 꼭 기록해 두겠네." 
+[GAME] 마탑 대마법사은(는) 귀환의 주문서를 읽고 성으로 돌아갔다.
+[GAME] ++ 광장 너머의 쇠창살이 올라가고 성문이 열렸다!
+AP CHAMP 보내줌 죽임 0 보냄 1 문 열림=true
+AP CHAMP 결말 창 
+AP COIN 창 end 144x126 화면 400x180 넘침={}
+AP COIN 창 tale 120x85 화면 400x180 넘침={}
+[GAME] ** 성문이 굉음과 함께 닫혔다! 광장 둘레의 궤짝들이 어둠에 이끌려 저절로 쌓이며 돌아갈 길을 막았다!
+[GAME] -- 어두운 그림자: "나를 두고 가겠다고? 여기까지 너를 업고 온 것은 나였는데." 
+[GAME] ++ 마탑 대마법사: "기록할 것이 하나 더 늘었군. 마탑의 마력을 빌려주겠네." 
+AP CHAMP 그림자 어두운 그림자 체력 760 당신의 발밑에서 떨어져 나온 그림자입니다. 얼굴도, 옷차림도, 무기를 쥔 손의 버릇까지도 당신과 똑같습니다. 다만 빛이 닿아도 밝아지지 않습니다.  던전 밑바닥에서부터 당신을 따라온 그의 손길이 마침내 스스로의 모습을 갖춘 것입니다. 당신이 할 수 있는 것은 그림자도 할 수 있습니다.  이 그림자는 당신에게서 배운 기술을 사용합니다: _부러진 인장_, _어둠 베기_  그림자는 한자리에 머무르는 적을 내버려 두지 않습니다. 당신이 떨어진 곳에 가만히 서 있거나 멀리서 계속 공격하면, 바닥으로 스며들었다가 당신의 등 뒤에서 일어섭니다. 잠김=true 문 닫힘=true 영웅 15,6
+AP   t281 boss=TowerArchmage 122+0/560 enemies=1 taken=16 max=14
+AP   t301 boss=TowerArchmage 68+0/560 enemies=1 taken=49 max=14
+[GAME] -- 어두운 그림자: "그 손도, 그 기술도, 전부 내 것이었다! 돌려받겠다!" 
+AP   t321 boss=TowerArchmage 68+0/560 enemies=1 taken=64 max=14
+[GAME] -- 어두운 그림자: "...그래. 이제... 네 발로... 걸어라..." 
+[GAME] ++ 그림자가 흩어지고, 닫혔던 성문이 천천히 열렸다. 등 뒤에서는 더 이상 아무 목소리도 들리지 않는다.
+[GAME] ++ 마탑 대마법사: "계산이 맞았군. 자네가 이기는 쪽에 걸었거든." 
+[GAME] 당신은 어두운 그림자을(를) 쓰러뜨렸다.
+AP CHAMP 그림자 이김 66턴 받은 피해 64 가장 큰 14 갇힘 0 피함 33 기술 {0=16, 1=22} 문 열림=true 잠김=false
+AP COIN 창 free 144x86 화면 400x180 넘침={}
+AP COIN 창 ending 120x92 화면 400x180 넘침={}
+AP END p25_champ1 turns=338 taken=64 maxHit=14 dodges=33 trapped=0 events={}
+[GAME] @@ 던전의 1층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+AP START p25_champ1S 화면층=1 level=SewerLevel feel=NONE view=8/8 lvl=28 HT=155 +8
+[GAME] @@ 당신은 왕도로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 성문을 지나자 텅 빈 광장이 나타났다. 한가운데에서 누군가가 당신을 기다리고 있다.
+AP CHAMP TowerArchmage 마탑 대마법사 체력 700
+[GAME] -- 마탑 대마법사: "놀랍군. 그만한 어둠을 담고도 그릇이 깨지지 않다니. 연구는 자네가 쓰러진 뒤에 하도록 하지." 
+[GAME] ** 뒤따라온 병사들이 궤짝을 쌓아 돌아갈 길을 막았다!
+AP   t21 boss=TowerArchmage 700+0/700 enemies=0 taken=0 max=0
+AP   t41 boss=TowerArchmage 637+0/700 enemies=0 taken=0 max=0
+AP   t61 boss=TowerArchmage 582+0/700 enemies=0 taken=0 max=0
+AP   t81 boss=TowerArchmage 384+0/700 enemies=0 taken=0 max=0
+[GAME] -- 마탑 대마법사: "마탑이여, 내 부름에 답하라!" 
+AP   t101 boss=TowerArchmage 249+0/700 enemies=0 taken=0 max=0
+AP   t121 boss=TowerArchmage 249+0/700 enemies=0 taken=0 max=0
+AP   t141 boss=TowerArchmage 138+0/700 enemies=0 taken=0 max=0
+AP   t161 boss=TowerArchmage 138+0/700 enemies=0 taken=0 max=0
+AP   t181 boss=TowerArchmage 138+0/700 enemies=0 taken=0 max=0
+AP   t201 boss=TowerArchmage 138+0/700 enemies=0 taken=0 max=0
+AP   t221 boss=TowerArchmage 46+0/700 enemies=0 taken=0 max=0
+AP   t241 boss=TowerArchmage 46+0/700 enemies=0 taken=0 max=0
+AP   t261 boss=TowerArchmage 46+0/700 enemies=0 taken=0 max=0
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] -- 마탑 대마법사: "마력이... 바닥났군. 자네 마음대로 하게." 
+[GAME] ** 마탑 대마법사은(는) 무릎을 꿇었다. 어떻게 할지 정하기 전에는 성문이 열리지 않을 것이다.
+AP CHAMP 이김 266턴 받은 피해 0 가장 큰 0 갇힘 0 피함 149 기술 {0=37, 1=40, 2=19, 3=29, 4=23, 5=20} 체력 1 NEUTRAL 문 잠김=true 층 잠김=false 체력바=false
+[GAME] ** 성문은 아직 열리지 않는다. 무릎을 꿇은 상대를 어떻게 할지 먼저 정해야 한다.
+AP CHAMP 정하기 전 성문: 창 없음 자리 5
+[GAME] @@ 당신은 왕도로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+AP CHAMP 저장 뒤 무릎=true NEUTRAL 왕국의 마탑을 다스리는 늙은 마법사입니다. 던전에서 치솟는 마력을 가장 먼저 알아차린 것도, 기사단을 보내야 한다고 주장한 것도 그입니다.  불과 얼음과 번개를 자유롭게 다루며, 근접하면 폭발하는 룬을 남기고 사라집니다.  이 상대는 _전투 불능_ 상태입니다. 다가가 공격하면 _죽일지 보내줄지_ 정할 수 있습니다. 정하기 전에는 성문이 열리지 않습니다. 잠김=false
+AP COIN 창 judge 144x96 화면 400x180 넘침={}
+[GAME] -- 마탑 대마법사: "흥미롭군. 내 계산에는 없던 결과일세. 이 일은 꼭 기록해 두겠네." 
+[GAME] 마탑 대마법사은(는) 귀환의 주문서를 읽고 성으로 돌아갔다.
+[GAME] ++ 광장 너머의 쇠창살이 올라가고 성문이 열렸다!
+AP CHAMP 보내줌 죽임 0 보냄 2 문 열림=true 문제
+AP CHAMP 결말 창 
+AP COIN 창 end 144x126 화면 400x180 넘침={}
+AP COIN 창 tale 120x85 화면 400x180 넘침={}
+[GAME] ** 성문이 굉음과 함께 닫혔다! 광장 둘레의 궤짝들이 어둠에 이끌려 저절로 쌓이며 돌아갈 길을 막았다!
+[GAME] -- 어두운 그림자: "나를 두고 가겠다고? 여기까지 너를 업고 온 것은 나였는데." 
+[GAME] ++ 마탑 대마법사: "기록할 것이 하나 더 늘었군. 마탑의 마력을 빌려주겠네." 
+AP CHAMP 그림자 어두운 그림자 체력 950 당신의 발밑에서 떨어져 나온 그림자입니다. 얼굴도, 옷차림도, 무기를 쥔 손의 버릇까지도 당신과 똑같습니다. 다만 빛이 닿아도 밝아지지 않습니다.  던전 밑바닥에서부터 당신을 따라온 그의 손길이 마침내 스스로의 모습을 갖춘 것입니다. 당신이 할 수 있는 것은 그림자도 할 수 있습니다.  이 그림자는 당신에게서 배운 기술을 사용합니다: _부러진 인장_, _어둠 베기_  그림자는 한자리에 머무르는 적을 내버려 두지 않습니다. 당신이 떨어진 곳에 가만히 서 있거나 멀리서 계속 공격하면, 바닥으로 스며들었다가 당신의 등 뒤에서 일어섭니다. 잠김=true 문 닫힘=true 영웅 15,6
+AP   t281 boss=TowerArchmage 131+0/700 enemies=1 taken=0 max=0
+AP   t301 boss=TowerArchmage 104+0/700 enemies=1 taken=6 max=6
+[GAME] -- 어두운 그림자: "그 손도, 그 기술도, 전부 내 것이었다! 돌려받겠다!" 
+AP   t321 boss=TowerArchmage 104+0/700 enemies=1 taken=6 max=6
+AP   t341 boss=TowerArchmage 104+0/700 enemies=1 taken=6 max=6
+AP   t361 boss=TowerArchmage 104+0/700 enemies=1 taken=6 max=6
+[GAME] -- 어두운 그림자: "...그래. 이제... 네 발로... 걸어라..." 
+[GAME] ++ 그림자가 흩어지고, 닫혔던 성문이 천천히 열렸다. 등 뒤에서는 더 이상 아무 목소리도 들리지 않는다.
+[GAME] ++ 마탑 대마법사: "계산이 맞았군. 자네가 이기는 쪽에 걸었거든." 
+[GAME] 당신은 어두운 그림자을(를) 쓰러뜨렸다.
+AP CHAMP 그림자 이김 91턴 받은 피해 6 가장 큰 6 갇힘 0 피함 50 기술 {0=32, 1=25} 문 열림=true 잠김=false
+AP COIN 창 free 144x86 화면 400x180 넘침={}
+AP COIN 창 ending 120x92 화면 400x180 넘침={}
+AP END p25_champ1S turns=368 taken=6 maxHit=6 dodges=50 trapped=0 events={}
+[GAME] @@ 던전의 1층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+AP START p25_volt0 화면층=1 level=SewerLevel feel=NONE view=8/8 lvl=29 HT=160 +8
+[GAME] @@ 당신은 왕도로 돌아왔다.
+[GAME] ** 성문을 지나자 텅 빈 광장이 나타났다. 한가운데에서 누군가가 당신을 기다리고 있다.
+AP VOLT STORM_SCHOOL 마나 156/156 뇌운 19-40 소모 24 능력 충전 21.0 그림자 체력 620 마도사가 마나 회로를 끝까지 열어 마력의 흐름을 해방합니다.  즉시 최대 마나의 _50%_를 회복하고, _12턴_ 동안 모든 마법의 마나 소모량이 _25%_ 감소하며 마법으로 입히는 피해가 _10%_ 증가합니다.  충전 소모량: _35_
+[GAME] -- 어두운 그림자: "나를 두고 가겠다고? 여기까지 너를 업고 온 것은 나였는데." 
+[GAME] ** 뒤따라온 병사들이 궤짝을 쌓아 돌아갈 길을 막았다!
+[GAME] ** 연약해진 느낌이 들었다!
+AP   volt t5 그림자 587/620 마나 142 해방=true 뇌운 1
+AP   volt t10 그림자 404/620 마나 74 해방=true 뇌운 1
+[GAME] -- 어두운 그림자: "그 손도, 그 기술도, 전부 내 것이었다! 돌려받겠다!" 
+AP   volt t15 그림자 262/620 마나 6 해방=true 뇌운 1
+AP   volt t20 그림자 70/620 마나 41 해방=true 뇌운 1
+AP   t21 boss=DarkShadow 31+0/620 enemies=0 taken=327 max=58
+[GAME] -- 어두운 그림자: "...그래. 이제... 네 발로... 걸어라..." 
+[GAME] ++ 광장 너머의 쇠창살이 올라가고 성문이 열렸다!
+AP VOLT p25_volt0 이김 20턴 능력 2번 쓴 마나 245 받은 피해 327 마법 {CHAIN=1, THUNDERCLOUD=16}
+AP END p25_volt0 turns=22 taken=327 maxHit=58 dodges=0 trapped=0 events={}
+[GAME] @@ 던전의 1층으로 돌아왔다.
+[GAME] ** 이 층은 유난히 넓은 것 같다.
+AP START p25_volt0S 화면층=1 level=SewerLevel feel=LARGE view=8/8 lvl=30 HT=165 +8
+[GAME] @@ 당신은 왕도로 돌아왔다.
+[GAME] ** 성문을 지나자 텅 빈 광장이 나타났다. 한가운데에서 누군가가 당신을 기다리고 있다.
+AP VOLT STORM_SCHOOL 마나 156/156 뇌운 19-40 소모 15 능력 충전 21.0 그림자 체력 775 마도사가 마나 회로를 끝까지 열어 마력의 흐름을 해방합니다.  즉시 최대 마나의 _50%_를 회복하고, _12턴_ 동안 모든 마법의 마나 소모량이 _25%_ 감소하며 마법으로 입히는 피해가 _10%_ 증가합니다.  충전 소모량: _35_
+[GAME] -- 어두운 그림자: "나를 두고 가겠다고? 여기까지 너를 업고 온 것은 나였는데." 
+[GAME] ** 뒤따라온 병사들이 궤짝을 쌓아 돌아갈 길을 막았다!
+[GAME] ** 연약해진 느낌이 들었다!
+AP   volt t5 그림자 685/775 마나 129 해방=true 뇌운 1
+AP   volt t10 그림자 509/775 마나 61 해방=false 뇌운 1
+[GAME] -- 어두운 그림자: "그 손도, 그 기술도, 전부 내 것이었다! 돌려받겠다!" 
+AP   volt t15 그림자 387/775 마나 86 해방=true 뇌운 1
+AP   volt t20 그림자 212/775 마나 18 해방=true 뇌운 1
+[GAME] ** 연약해진 느낌이 들었다!
+AP   t21 boss=DarkShadow 170+0/775 enemies=0 taken=431 max=56
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] @@ 배지 해금: 최고의 탐험가 (30레벨 도달)
+[GAME] -- 어두운 그림자: "...그래. 이제... 네 발로... 걸어라..." 
+[GAME] ++ 광장 너머의 쇠창살이 올라가고 성문이 열렸다!
+AP VOLT p25_volt0S 이김 23턴 능력 2번 쓴 마나 275 받은 피해 500 마법 {CHAIN=1, THUNDERCLOUD=18}
+AP END p25_volt0S turns=25 taken=500 maxHit=56 dodges=0 trapped=0 events={}
+[GAME] @@ 던전의 1층으로 돌아왔다.
+[GAME] ** 이 층은 유난히 넓은 것 같다.
+AP START p25_volt1 화면층=1 level=SewerLevel feel=LARGE view=8/8 lvl=31 HT=170 +8
+[GAME] @@ 당신은 왕도로 돌아왔다.
+[GAME] ** 성문을 지나자 텅 빈 광장이 나타났다. 한가운데에서 누군가가 당신을 기다리고 있다.
+AP VOLT STORM_SCHOOL 마나 156/156 뇌운 19-40 소모 15 능력 충전 21.0 그림자 체력 620 마도사가 마나 회로를 끝까지 열어 마력의 흐름을 해방합니다.  즉시 최대 마나의 _50%_를 회복하고, _12턴_ 동안 모든 마법의 마나 소모량이 _25%_ 감소하며 마법으로 입히는 피해가 _10%_ 증가합니다.  충전 소모량: _35_
+[GAME] -- 어두운 그림자: "나를 두고 가겠다고? 여기까지 너를 업고 온 것은 나였는데." 
+[GAME] ** 뒤따라온 병사들이 궤짝을 쌓아 돌아갈 길을 막았다!
+[GAME] ** 연약해진 느낌이 들었다!
+AP   volt t5 그림자 532/620 마나 146 해방=true 뇌운 1
+[GAME] -- 어두운 그림자: "그 손도, 그 기술도, 전부 내 것이었다! 돌려받겠다!" 
+AP   volt t10 그림자 96/620 마나 114 해방=true 뇌운 1
+[GAME] -- 어두운 그림자: "...그래. 이제... 네 발로... 걸어라..." 
+[GAME] ++ 광장 너머의 쇠창살이 올라가고 성문이 열렸다!
+AP VOLT p25_volt1 이김 10턴 능력 0번 쓴 마나 64 받은 피해 163 마법 {OVERCHARGE=1, STORM_ORB=5, THUNDERCLOUD=1, THUNDER_MARK=2}
+AP END p25_volt1 turns=12 taken=163 maxHit=67 dodges=0 trapped=0 events={}
+[GAME] @@ 던전의 1층으로 돌아왔다.
+[GAME] ** 이 층은 유난히 넓은 것 같다.
+AP START p25_volt1S 화면층=1 level=SewerLevel feel=LARGE view=8/8 lvl=30 HT=165 +8
+[GAME] @@ 당신은 왕도로 돌아왔다.
+[GAME] ** 성문을 지나자 텅 빈 광장이 나타났다. 한가운데에서 누군가가 당신을 기다리고 있다.
+AP VOLT STORM_SCHOOL 마나 156/156 뇌운 19-40 소모 15 능력 충전 21.0 그림자 체력 775 마도사가 마나 회로를 끝까지 열어 마력의 흐름을 해방합니다.  즉시 최대 마나의 _50%_를 회복하고, _12턴_ 동안 모든 마법의 마나 소모량이 _25%_ 감소하며 마법으로 입히는 피해가 _10%_ 증가합니다.  충전 소모량: _35_
+[GAME] -- 어두운 그림자: "나를 두고 가겠다고? 여기까지 너를 업고 온 것은 나였는데." 
+[GAME] ** 뒤따라온 병사들이 궤짝을 쌓아 돌아갈 길을 막았다!
+[GAME] ** 연약해진 느낌이 들었다!
+AP   volt t5 그림자 671/775 마나 137 해방=false 뇌운 1
+AP   volt t10 그림자 399/775 마나 128 해방=true 뇌운 1
+[GAME] -- 어두운 그림자: "그 손도, 그 기술도, 전부 내 것이었다! 돌려받겠다!" 
+[GAME] -- 어두운 그림자: "...그래. 이제... 네 발로... 걸어라..." 
+[GAME] ++ 광장 너머의 쇠창살이 올라가고 성문이 열렸다!
+AP VOLT p25_volt1S 이김 13턴 능력 1번 쓴 마나 95 받은 피해 237 마법 {OVERCHARGE=2, STORM_ORB=4, THUNDERCLOUD=3, THUNDER_MARK=2}
+AP END p25_volt1S turns=15 taken=237 maxHit=55 dodges=0 trapped=0 events={}
+[GAME] @@ 던전의 1층으로 돌아왔다.
+[GAME] ** 이 층은 유난히 넓은 것 같다.
+AP START p25_aims06B 화면층=1 level=SewerLevel feel=LARGE view=8/8 lvl=30 HT=165 +8
+[GAME] @@ 당신은 왕도로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 성문을 지나자 텅 빈 광장이 나타났다. 한가운데에서 누군가가 당신을 기다리고 있다.
+AP AIMS HUNTRESS SNIPER 유령 칼날 [BOW, SNIPE, SPECTRAL_BLADES] 체력 620 당신의 발밑에서 떨어져 나온 그림자입니다. 얼굴도, 옷차림도, 무기를 쥔 손의 버릇까지도 당신과 똑같습니다. 다만 빛이 닿아도 밝아지지 않습니다.  던전 밑바닥에서부터 당신을 따라온 그의 손길이 마침내 스스로의 모습을 갖춘 것입니다. 당신이 할 수 있는 것은 그림자도 할 수 있습니다.  이 그림자는 당신에게서 배운 기술을 사용합니다: _영혼의 활_, _저격_, _유령 칼날_  그림자는 한자리에 머무르는 적을 내버려 두지 않습니다. 당신이 떨어진 곳에 가만히 서 있으면 바닥으로 스며들었다가 당신의 등 뒤에서 일어서며, 멀리서 계속 공격받으면 여럿으로 갈라져 사방에서 되갚습니다.
+[GAME] -- 어두운 그림자: "나를 두고 가겠다고? 여기까지 너를 업고 온 것은 나였는데." 
+[GAME] ** 뒤따라온 병사들이 궤짝을 쌓아 돌아갈 길을 막았다!
+AP   t21 boss=DarkShadow 445+0/620 enemies=0 taken=0 max=0
+[GAME] @@ 배지 해금: 사냥꾼 해금! (한 판에 투척 무기로 적을 10번 공격해서 사냥꾼 해금)
+[GAME] -- 어두운 그림자: "그 손도, 그 기술도, 전부 내 것이었다! 돌려받겠다!" 
+AP   t41 boss=DarkShadow 298+0/620 enemies=0 taken=0 max=0
+AP   t61 boss=DarkShadow 210+0/620 enemies=0 taken=0 max=0
+AP   t81 boss=DarkShadow 127+0/620 enemies=0 taken=0 max=0
+AP   t101 boss=DarkShadow 97+0/620 enemies=0 taken=0 max=0
+AP   t121 boss=DarkShadow 22+0/620 enemies=0 taken=0 max=0
+[GAME] -- 어두운 그림자: "...그래. 이제... 네 발로... 걸어라..." 
+[GAME] ++ 광장 너머의 쇠창살이 올라가고 성문이 열렸다!
+[GAME] 당신은 어두운 그림자을(를) 쓰러뜨렸다.
+AP AIMS p25_aims06B 이김 125턴 화살 54 받은 피해 0 가장 큰 0 갇힘 0 피함 68 | 그림자: 겨누지 않은 턴 49 가운데 떨어져 서 있기만 3 옮김 73 | 기술 {BOW=11, SNIPE=11, SPECTRAL_BLADES=12, SPLIT=5, UNDERFOOT=1}
+AP END p25_aims06B turns=125 taken=0 maxHit=0 dodges=68 trapped=0 events={}
+[GAME] @@ 던전의 1층으로 돌아왔다.
+[GAME] ++ 영혼의 활에 새로운 힘이 깃든 것 같다. 아이템 창에서 변형할 수 있다.
+[GAME] ++ 영혼의 활이 눈부시게 빛나고 있다! 아이템 창에서 진화시킬 수 있다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+AP START p25_aims13B 화면층=1 level=SewerLevel feel=NONE view=8/8 lvl=30 HT=165 +8
+[GAME] @@ 당신은 왕도로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 성문을 지나자 텅 빈 광장이 나타났다. 한가운데에서 누군가가 당신을 기다리고 있다.
+AP AIMS TAMER 어나더 PACKMASTER 이차원의 문 [TOME, ARMY, DIMENSION_GATE] 체력 620 당신의 발밑에서 떨어져 나온 그림자입니다. 얼굴도, 옷차림도, 무기를 쥔 손의 버릇까지도 당신과 똑같습니다. 다만 빛이 닿아도 밝아지지 않습니다.  던전 밑바닥에서부터 당신을 따라온 그의 손길이 마침내 스스로의 모습을 갖춘 것입니다. 당신이 할 수 있는 것은 그림자도 할 수 있습니다.  이 그림자는 당신에게서 배운 기술을 사용합니다: _이차원 소환서_, _군세 소환_, _이차원의 문_  그림자는 한자리에 머무르는 적을 내버려 두지 않습니다. 당신이 떨어진 곳에 가만히 서 있으면 바닥으로 스며들었다가 당신의 등 뒤에서 일어서며, 멀리서 계속 공격받으면 여럿으로 갈라져 사방에서 되갚습니다.
+[GAME] -- 어두운 그림자: "나를 두고 가겠다고? 여기까지 너를 업고 온 것은 나였는데." 
+[GAME] ** 뒤따라온 병사들이 궤짝을 쌓아 돌아갈 길을 막았다!
+AP   t21 boss=DarkShadow 486+0/620 enemies=0 taken=0 max=0
+AP   t41 boss=DarkShadow 385+0/620 enemies=0 taken=0 max=0
+[GAME] -- 어두운 그림자: "그 손도, 그 기술도, 전부 내 것이었다! 돌려받겠다!" 
+AP   t61 boss=DarkShadow 303+0/620 enemies=0 taken=0 max=0
+AP   t81 boss=DarkShadow 218+0/620 enemies=0 taken=0 max=0
+AP   t101 boss=DarkShadow 182+0/620 enemies=0 taken=0 max=0
+AP   t121 boss=DarkShadow 138+0/620 enemies=0 taken=0 max=0
+AP   t141 boss=DarkShadow 72+0/620 enemies=0 taken=0 max=0
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] -- 어두운 그림자: "...그래. 이제... 네 발로... 걸어라..." 
+[GAME] ++ 광장 너머의 쇠창살이 올라가고 성문이 열렸다!
+[GAME] 당신은 어두운 그림자을(를) 쓰러뜨렸다.
+AP AIMS p25_aims13B 이김 156턴 화살 73 받은 피해 0 가장 큰 0 갇힘 0 피함 80 | 그림자: 겨누지 않은 턴 66 가운데 떨어져 서 있기만 1 옮김 72 | 기술 {ARMY=17, DIMENSION_GATE=14, SPLIT=3, TOME=14, UNDERFOOT=1}
+AP END p25_aims13B turns=156 taken=0 maxHit=0 dodges=80 trapped=0 events={}
+[GAME] @@ 던전의 1층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+AP START p25_aims15A 화면층=1 level=SewerLevel feel=NONE view=8/8 lvl=31 HT=170 +8
+[GAME] @@ 당신은 왕도로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 성문을 지나자 텅 빈 광장이 나타났다. 한가운데에서 누군가가 당신을 기다리고 있다.
+AP AIMS GAMBLER 어나더 CHIP_SHOOTER 운명의 동전 [TRUMP, DECK, CHIPS, FATE_COIN] 체력 620 당신의 발밑에서 떨어져 나온 그림자입니다. 얼굴도, 옷차림도, 무기를 쥔 손의 버릇까지도 당신과 똑같습니다. 다만 빛이 닿아도 밝아지지 않습니다.  던전 밑바닥에서부터 당신을 따라온 그의 손길이 마침내 스스로의 모습을 갖춘 것입니다. 당신이 할 수 있는 것은 그림자도 할 수 있습니다.  이 그림자는 당신에게서 배운 기술을 사용합니다: _트럼프 덱_, _망가진 카드덱_, _행운 칩_, _운명의 동전_  그림자는 한자리에 머무르는 적을 내버려 두지 않습니다. 당신이 떨어진 곳에 가만히 서 있으면 바닥으로 스며들었다가 당신의 등 뒤에서 일어서며, 멀리서 계속 공격받으면 여럿으로 갈라져 사방에서 되갚습니다.
+[GAME] -- 어두운 그림자: "나를 두고 가겠다고? 여기까지 너를 업고 온 것은 나였는데." 
+[GAME] ** 뒤따라온 병사들이 궤짝을 쌓아 돌아갈 길을 막았다!
+[GAME] ** 당신은 약해진 기분이 든다!
+AP   t21 boss=DarkShadow 531+0/620 enemies=0 taken=129 max=43
+[GAME] ** 당신에게 불이 붙었다!
+AP   t41 boss=DarkShadow 352+0/620 enemies=0 taken=312 max=43
+[GAME] -- 어두운 그림자: "그 손도, 그 기술도, 전부 내 것이었다! 돌려받겠다!" 
+AP   t61 boss=DarkShadow 260+48/620 enemies=0 taken=420 max=43
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신은 약해진 기분이 든다!
+AP   t81 boss=DarkShadow 243+32/620 enemies=0 taken=681 max=43
+AP   t101 boss=DarkShadow 224+0/620 enemies=0 taken=903 max=43
+[GAME] ** 당신은 약해진 기분이 든다!
+[GAME] ** 당신에게 불이 붙었다!
+AP   t121 boss=DarkShadow 161+0/620 enemies=0 taken=1168 max=43
+[GAME] ** 당신은 약해진 기분이 든다!
+AP   t141 boss=DarkShadow 104+0/620 enemies=0 taken=1357 max=43
+AP   t161 boss=DarkShadow 67+55/620 enemies=0 taken=1548 max=43
+[GAME] ** 당신에게 불이 붙었다!
+AP   t181 boss=DarkShadow 44+26/620 enemies=0 taken=1762 max=43
+[GAME] ** 당신은 약해진 기분이 든다!
+[GAME] ** 당신에게 불이 붙었다!
+AP   t201 boss=DarkShadow 27+18/620 enemies=0 taken=1972 max=43
+[GAME] ++ 보스를 처치하여 행운 칩 10개를 얻었다!
+[GAME] @@ 뽑기 배너가 바뀌었다: 적뢰의 성 · 엔드리스 카지노 · 외계 함선
+[GAME] -- 어두운 그림자: "...그래. 이제... 네 발로... 걸어라..." 
+[GAME] ++ 광장 너머의 쇠창살이 올라가고 성문이 열렸다!
+[GAME] 당신은 어두운 그림자을(를) 쓰러뜨렸다.
+AP AIMS p25_aims15A 이김 212턴 화살 209 받은 피해 2047 가장 큰 43 갇힘 0 피함 0 | 그림자: 겨누지 않은 턴 74 가운데 떨어져 서 있기만 0 옮김 93 | 기술 {CHIPS=7, DECK=11, FATE_COIN=14, TRUMP=7, UNDERFOOT=25}
+AP END p25_aims15A turns=212 taken=2047 maxHit=43 dodges=0 trapped=0 events={}
+AP DONE
