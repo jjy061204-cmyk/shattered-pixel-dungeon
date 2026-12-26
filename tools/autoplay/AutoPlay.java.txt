@@ -1922,7 +1922,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		log( "AUI " + (auiWide ? "가로 " : "세로 ") + what + " 고른 영웅 " + GamesInProgress.selectedClass + " 어나더 " + AnotherMode.selected + " 단추 " + ab.left() + "," + ab.top() + (bad > 0 ? " 문제 " + bad : " 좋음") + r );
 	}
 	void auiStep() throws Exception {
-		String tag = (auiWide ? "wide" : "tall") + aui; Object btn = Game.scene() instanceof com.shatteredpixel.shatteredpixeldungeon.scenes.HeroSelectScene ? hsField( "anotherBtn" ) : null; spAt = System.currentTimeMillis() + 1500; int k = 0;
+		String tag = (auiWide ? "wide" : "tall") + aui; Object btn = Game.scene() instanceof com.shatteredpixel.shatteredpixeldungeon.scenes.HeroSelectScene ? hsField( "anotherBtn" ) : null; spAt = System.currentTimeMillis() + 1500; lastReal = System.currentTimeMillis(); int k = 0;
 		HeroClass W = HeroClass.WARRIOR, C = HeroClass.CLERIC, D = HeroClass.DUELIST, V = HeroClass.VAMPIRE, K = HeroClass.MAGIC_KNIGHT;
 		if (aui == k++){ auiCheck( "처음(고르지 않음)", null, false ); shot( tag, 1 ); press( btn ); }
 		else if (aui == k++){ auiCheck( "고르지 않고 어나더", null, true ); shot( tag, 1 ); if (!C.isUnlocked()) pressHero( C ); }
