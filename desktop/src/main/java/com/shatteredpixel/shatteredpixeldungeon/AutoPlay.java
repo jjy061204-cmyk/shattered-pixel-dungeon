@@ -2148,7 +2148,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 			if (ok) omOK++; else { omNo++; if (omBad.length() < 500) omBad += " " + f.mob.name() + "@" + xy( f.mob.pos ) + " 본 칸 " + (f.cell == -1 ? "-" : xy( f.cell )) + " 결과 " + f.blow + " 체력 " + omHP + "→" + h.HP; }
 		}
 	}
-	String omenSay(){ String r = ""; for (Foretold f : omen) r += " | " + f.mob.name() + "@" + xy( f.mob.pos ) + (f.cell == -1 ? "" : "→" + xy( f.cell )) + (f.blow == Foretold.HIT ? " 맞음" : f.blow == Foretold.MISS ? " 빗나감" : ""); return r; }
+	String omenSay(){ String r = " <"; for (Actor a : Actor.inOrder()) if (a instanceof Mob) r += ((Mob) a).name() + "@" + xy( ((Mob) a).pos ) + ":" + a.cooldown() + (Dungeon.level.heroFOV[((Mob) a).pos] ? "" : "?") + ", "; r += ">"; for (Foretold f : omen) r += " | " + f.mob.name() + "@" + xy( f.mob.pos ) + (f.cell == -1 ? "" : "→" + xy( f.cell )) + (f.blow == Foretold.HIT ? " 맞음" : f.blow == Foretold.MISS ? " 빗나감" : ""); return r; }
 	void omensStep( Hero h ) throws Exception {
 		lastReal = System.currentTimeMillis(); if (h.buff( Hunger.class ) != null) h.buff( Hunger.class ).satisfy( 100 );
 		if (resting( h )) return;
