@@ -855,6 +855,7 @@ public class Hero extends Char {
 		speed *= com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.tamer.BeastRide.speedMultiplier(this);
 		speed *= com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.vampire.CrimsonCrown.speedMultiplier(this);
 		speed *= com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ArcanaBuff.speedMult(this);
+		speed *= com.shatteredpixel.shatteredpixeldungeon.actors.buffs.SparedGrace.speed(this);
 		
 		if (belongings.armor() != null) {
 			speed = belongings.armor().speedFactor(this, speed);
@@ -1894,6 +1895,8 @@ public class Hero extends Char {
 			dmg = Math.round( dmg * com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ExcaliburBlessing.DAMAGE_TAKEN );
 		}
 
+		//모드: 살려 보낸 보스의 보은 (기사단장의 맹세 · 달의 점패)
+		if (!(src instanceof Hunger)) dmg = com.shatteredpixel.shatteredpixeldungeon.actors.buffs.SparedGrace.taken( this, dmg );
 		//모드: 진조의 왕관 - 받는 피해 25% 감소
 		dmg = com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.vampire.CrimsonCrown.reduceDamage( this, dmg );
 		//모드: 도박사의 아르카나 버프 (황제·매달린 남자·악마·세계)
@@ -2527,6 +2530,10 @@ public class Hero extends Char {
 		}
 		//모드: 불완전한 생명의 정령이 깃든 갑옷이 남은 힘을 모두 써서 되살림
 		if (com.shatteredpixel.shatteredpixeldungeon.items.wands.ForestWand.lifeRevive( this )){
+			return;
+		}
+		//모드: 살려 보낸 용사가 건네준 앙크
+		if (com.shatteredpixel.shatteredpixeldungeon.actors.buffs.SparedGrace.tryRevive( this )){
 			return;
 		}
 		//모드: 도박사 전용 상점의 미니 앙크 (원작 앙크보다 먼저)

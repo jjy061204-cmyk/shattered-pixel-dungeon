@@ -41,6 +41,9 @@ public class Saint extends Champion {
 	private int blessCD = 0;
 
 	@Override
+	protected void onFriend() { orbs = 2; }
+
+	@Override
 	public int damageRoll() { return Random.NormalIntRange( 16, 26 ); }
 
 	@Override

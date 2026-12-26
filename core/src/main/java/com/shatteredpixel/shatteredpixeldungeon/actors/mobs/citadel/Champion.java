@@ -2,6 +2,7 @@
  * Mirror Pixel Dungeon (Shattered Pixel Dungeon 모드)
  * 왕의 광장에서 기다리는 직업별 보스의 바탕. 모든 기술은 ChampionStrike 로 미리 바닥에 보이고, 터진 다음에야 다음 기술을 겨눔. 체력 절반에서 두 번째 국면.
  * 체력이 다하면 기사들처럼 무릎을 꿇고, 죽일지 보내 줄지 정해야 성문이 열림
+ * 보내 준 보스는 어두운 그림자와 싸울 때 다친 몸으로 돌아와 거들고(friend), 체력이 다하면 물러남
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -20,10 +21,13 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ChampionStrike;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.LockedFloor;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.SparedGrace;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
+import com.shatteredpixel.shatteredpixeldungeon.effects.CellEmitter;
 import com.shatteredpixel.shatteredpixeldungeon.effects.FxSheet;
 import com.shatteredpixel.shatteredpixeldungeon.effects.MageFX;
+import com.shatteredpixel.shatteredpixeldungeon.effects.Speck;
 import com.shatteredpixel.shatteredpixeldungeon.items.artifacts.DriedRose;
 import com.shatteredpixel.shatteredpixeldungeon.levels.CitadelLevel;
 import com.shatteredpixel.shatteredpixeldungeon.levels.CitadelSquareLevel;
@@ -39,10 +43,12 @@ import com.shatteredpixel.shatteredpixeldungeon.windows.WndOptions;
 
 import com.watabou.noosa.Game;
 import com.watabou.noosa.audio.Sample;
+import com.watabou.noosa.tweeners.AlphaTweener;
 import com.watabou.utils.Bundle;
 import com.watabou.utils.Callback;
 import com.watabou.utils.PathFinder;
 import com.watabou.utils.Random;
+import com.watabou.utils.Reflection;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -96,6 +102,11 @@ public abstract class Champion extends Mob implements ChampionStrike.Struck, Cit
 	@Override
 	public boolean downed(){ return downed; }
 
+	private boolean friend = false;     //살려 보냈더니 그림자와의 싸움을 도우러 옴
+	public static final float FRIEND_HP = 0.25f;
+
+	public boolean friend(){ return friend; }
+
 	//체력이 다하면 무릎을 꿇는지 (어두운 그림자는 그대로 스러짐)
 	protected boolean yields(){ return true; }
 
@@ -130,6 +141,10 @@ public abstract class Champion extends Mob implements ChampionStrike.Struck, Cit
 
 	@Override
 	protected boolean act() {
+		if (friend && downed){
+			RoyalKnight.vanish( this );
+			return true;
+		}
 		if (downed || !awake){
 			spend( TICK );
 			return true;
@@ -218,15 +233,18 @@ public abstract class Champion extends Mob implements ChampionStrike.Struck, Cit
 
 	protected ChampionStrike aim( ChampionStrike.Style style, Collection<Integer> cells, int min, int max, float extra ){
 		ChampionStrike s = ChampionStrike.aim( this, style, cells, min, max, extra );
-		spend( ChampionStrike.fairDelay() + extra );
+		spend( ChampionStrike.delay( this ) + extra );
 		if (enemy != null && sprite != null) sprite.turnTo( pos, enemy.pos );
 		return s;
 	}
 
 	//기술 이름을 머리 위에
 	protected void call( String key ){
-		if (sprite != null && (sprite.visible || Dungeon.level.heroFOV[pos])) sprite.showStatus( CharSprite.WARNING, Messages.get( this, key ) );
+		if (sprite != null && (sprite.visible || Dungeon.level.heroFOV[pos])) sprite.showStatus( shoutColor(), Messages.get( this, key ) );
 	}
+
+	//적의 기술 이름은 주황, 도우러 온 이의 것은 초록
+	protected int shoutColor(){ return friend ? CharSprite.POSITIVE : CharSprite.WARNING; }
 
 	protected void cast(){ if (sprite != null && enemy != null) sprite.zap( enemy.pos ); }
 
@@ -319,8 +337,8 @@ public abstract class Champion extends Mob implements ChampionStrike.Struck, Cit
 
 	@Override
 	public void damage( int dmg, Object src ) {
-		if (downed){
-			super.damage( dmg, src );
+		if (downed || friend){
+			super.damage( friend && !downed && dmg > 0 ? guard( dmg, src ) : dmg, src );
 			return;
 		}
 		if (!awake) awaken();
@@ -345,6 +363,7 @@ public abstract class Champion extends Mob implements ChampionStrike.Struck, Cit
 
 	@Override
 	public boolean isAlive() {
+		if (friend && HP <= 0 && !downed && buffs() != null) withdraw();
 		if (HP <= 0 && second && !downed && awake && yields()) fall();
 		if (downed && !finished) HP = Math.max( 1, HP );
 		return super.isAlive() || !second;
@@ -353,6 +372,7 @@ public abstract class Champion extends Mob implements ChampionStrike.Struck, Cit
 	@Override
 	public void die( Object cause ) {
 		super.die( cause );
+		if (friend) return;
 		if (!downed) beaten();
 		yell( Messages.get( this, "defeated" ) );
 		if (Dungeon.level instanceof CitadelSquareLevel) ((CitadelSquareLevel) Dungeon.level).onJudged();
@@ -411,6 +431,7 @@ public abstract class Champion extends Mob implements ChampionStrike.Struck, Cit
 
 	@Override
 	public boolean interact( Char c ) {
+		if (friend && downed) return true;
 		if (!downed || c != Dungeon.hero) return super.interact( c );
 		Game.runOnRenderThread( new Callback() {
 			@Override
@@ -429,7 +450,7 @@ public abstract class Champion extends Mob implements ChampionStrike.Struck, Cit
 	}
 
 	private boolean waiting(){
-		return downed && !finished && Actor.chars().contains( this ) && Dungeon.hero.isAlive() && Dungeon.level.adjacent( pos, Dungeon.hero.pos );
+		return downed && !friend && !finished && Actor.chars().contains( this ) && Dungeon.hero.isAlive() && Dungeon.level.adjacent( pos, Dungeon.hero.pos );
 	}
 
 	public void execute(){
@@ -444,6 +465,7 @@ public abstract class Champion extends Mob implements ChampionStrike.Struck, Cit
 				if (sprite != null) sprite.bloodBurstA( hero.sprite.center(), HT );
 				Sample.INSTANCE.play( Assets.Sounds.HIT_STAB );
 				CitadelLevel.slain++;
+				CitadelLevel.setFriend( null );
 				Statistics.enemiesSlain++;
 				Statistics.qualifiedForNoKilling = false;
 				die( hero );
@@ -456,9 +478,85 @@ public abstract class Champion extends Mob implements ChampionStrike.Struck, Cit
 	public void release(){
 		if (!waiting()) return;
 		yell( Messages.get( this, "spared" ) );
+		CitadelLevel.setFriend( getClass() );
 		RoyalKnight.recall( this );
 		if (Dungeon.level instanceof CitadelSquareLevel) ((CitadelSquareLevel) Dungeon.level).onJudged();
 		Dungeon.hero.spendAndNext( Actor.TICK );
+	}
+
+	// ───── 살려 보낸 보스가 도우러 옴 (12-27, 사용자 요청) ─────
+
+	public static Champion comeBack( Class<? extends Champion> cls ){
+		Champion c = Reflection.newInstance( cls );
+		c.friend = true;
+		c.alignment = Alignment.ALLY;
+		c.awake = true;
+		c.second = !(c instanceof Dragoon);   //비룡을 타고 옴
+		c.state = c.HUNTING;
+		c.EXP = 0;
+		c.HP = Math.round( c.HT * FRIEND_HP );
+		c.onFriend();
+		return c;
+	}
+
+	protected void onFriend(){}
+
+	//빛과 함께 나타나 영웅에게 힘을 건넴
+	public void arrive( Hero hero ){
+		if (sprite != null){
+			sprite.alpha( 0 );
+			if (sprite.parent != null) sprite.parent.add( new AlphaTweener( sprite, 1, 0.6f ) );
+			CellEmitter.get( pos ).start( Speck.factory( Speck.LIGHT ), 0.08f, 8 );
+		}
+		Sample.INSTANCE.play( Assets.Sounds.TELEPORT );
+		yell( Messages.get( this, "return" ) );
+		SparedGrace.give( hero, this );
+	}
+
+	//체력이 다함: 무릎을 꿇었다가 다음 턴에 주문서로 물러남
+	private void withdraw(){
+		downed = true;
+		HP = 1;
+		combo = 0;
+		onFall();
+		for (Buff b : buffs()) b.detach();
+		alignment = Alignment.NEUTRAL;
+		state = PASSIVE;
+		enemy = null;
+		for (Mob m : Dungeon.level.mobs) if (m instanceof Champion && ((Champion) m).enemy == this) ((Champion) m).enemy = Dungeon.hero;
+		if (sprite != null){
+			sprite.hideEmo();
+			if (sprite instanceof CitadelSprites.Kneeling) ((CitadelSprites.Kneeling) sprite).kneel();
+			sprite.showStatus( CharSprite.NEUTRAL, Messages.get( Champion.class, "withdraw" ) );
+		}
+		yell( Messages.get( this, "retreat" ) );
+	}
+
+	//그림자가 스러짐: 영웅 곁에 남아 있음
+	public void rest(){
+		if (!friend || downed) return;
+		combo = 0;
+		for (ChampionStrike s : buffs( ChampionStrike.class )) s.detach();
+		state = PASSIVE;
+		enemy = null;
+		if (sprite != null) sprite.turnTo( pos, Dungeon.hero.pos );
+		yell( Messages.get( this, "won" ) );
+	}
+
+	@Override
+	public boolean attack( Char enemy, float dmgMulti, float dmgBonus, float accMulti ) {
+		return super.attack( enemy, friend ? dmgMulti * 0.5f : dmgMulti, dmgBonus, accMulti );
+	}
+
+	//도우러 온 이의 말은 초록으로
+	@Override
+	public void yell( String str ) {
+		if (!friend){
+			super.yell( str );
+			return;
+		}
+		GLog.newLine();
+		GLog.p( "%s: \"%s\" ", Messages.titleCase( name() ), str );
 	}
 
 	//보스가 쓰러지면 함께 물러나는 이
@@ -467,6 +565,7 @@ public abstract class Champion extends Mob implements ChampionStrike.Struck, Cit
 	@Override
 	public String description() {
 		String d = super.description();
+		if (friend) return d + "\n\n" + Messages.get( Champion.class, "desc_friend" );
 		if (downed) d += "\n\n" + Messages.get( Champion.class, "desc_downed" );
 		else if (second) d += "\n\n" + Messages.get( this, "desc_second" );
 		return d;
@@ -486,6 +585,7 @@ public abstract class Champion extends Mob implements ChampionStrike.Struck, Cit
 		b.put( "last", last );
 		b.put( "anchor", anchor );
 		b.put( "downed", downed );
+		b.put( "friend", friend );
 	}
 
 	@Override
@@ -500,6 +600,12 @@ public abstract class Champion extends Mob implements ChampionStrike.Struck, Cit
 		last = b.getInt( "last" );
 		anchor = b.getInt( "anchor" );
 		downed = b.getBoolean( "downed" );
+		friend = b.getBoolean( "friend" );
+		if (friend){
+			EXP = 0;
+			alignment = downed ? Alignment.NEUTRAL : Alignment.ALLY;
+			return;
+		}
 		if (downed){
 			alignment = Alignment.NEUTRAL;
 			state = PASSIVE;

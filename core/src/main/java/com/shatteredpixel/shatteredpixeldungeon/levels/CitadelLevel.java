@@ -16,6 +16,7 @@ import com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Invisibility;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel.Champion;
 import com.shatteredpixel.shatteredpixeldungeon.effects.particles.SmokeParticle;
 import com.shatteredpixel.shatteredpixeldungeon.levels.features.LevelTransition;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
@@ -52,18 +53,33 @@ public abstract class CitadelLevel extends Level {
 	public static int slain = 0, spared = 0;
 	public static boolean judged = false;   //광장의 보스를 이미 처분함 (앙크로 광장이 새로 만들어져도 다시 나오지 않게)
 
-	public static void clearRecord(){ slain = spared = 0; judged = false; }
+	private static Class<? extends Champion> friend = null;   //살려 보낸 보스 (그림자와의 싸움을 돕고, 결말 화면에도 함께 섬)
+	private static boolean unsure = false;   //누구를 살렸는지 적지 않던 예전 저장
+
+	public static void setFriend( Class<? extends Champion> cls ){ friend = cls; unsure = false; }
+
+	public static Class<? extends Champion> friend(){
+		//예전 저장: 아무도 죽이지 않았으면 보스도 살려 보낸 것
+		if (friend == null && unsure && judged && slain == 0 && Dungeon.hero != null) return Champion.forHero( Dungeon.hero );
+		return friend;
+	}
+
+	public static void clearRecord(){ slain = spared = 0; judged = false; setFriend( null ); }
 
 	public static void store( Bundle b ){
 		b.put( "citadel_slain", slain );
 		b.put( "citadel_spared", spared );
 		b.put( "citadel_judged", judged );
+		if (friend() != null) b.put( "citadel_friend", friend() );
+		b.put( "citadel_sure", true );
 	}
 
 	public static void restore( Bundle b ){
 		slain = b.getInt( "citadel_slain" );
 		spared = b.getInt( "citadel_spared" );
 		judged = b.getBoolean( "citadel_judged" );
+		friend = b.contains( "citadel_friend" ) ? (Class<? extends Champion>) b.getClass( "citadel_friend" ) : null;
+		unsure = !b.getBoolean( "citadel_sure" );
 	}
 
 	// ───── 오가기 ─────
@@ -81,6 +97,7 @@ public abstract class CitadelLevel extends Level {
 	public static void travelFresh( int branch ){
 		Dungeon.generatedLevels.remove( (Integer) (DEPTH + 1000 * branch) );
 		judged = false;
+		setFriend( null );
 		Sample.INSTANCE.play( Assets.Sounds.TELEPORT );
 		Level.beforeTransition();
 		Invisibility.dispel();
