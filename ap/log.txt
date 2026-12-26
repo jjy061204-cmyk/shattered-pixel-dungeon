@@ -1,0 +1,51 @@
+Note: /home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/SPD-classes/src/main/java/com/watabou/noosa/TextInput.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+Note: /home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/desktop/src/main/java/com/shatteredpixel/shatteredpixeldungeon/AutoPlay.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+[Controllers] added manager for application, 1 managers active
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] @@ 던전의 3층으로 돌아왔다.
+[GAME] ** 이 층은 유난히 넓은 것 같다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 초보 탐험가 (6레벨 도달)
+AP START n03_maguselem SewerLevel 도전=0
+[GAME] @@ 배지 해금: 초보 몬스터 사냥꾼 (한 판에 적 10마리 처치)
+AP ELEM 무색 마력(학파 속성) 보통/항마/불/서리/번개 정령 100 50 100 100 100
+AP ELEM FIRE 불(정령 속성) 보통/항마/불/서리/번개 정령 100 50 50 100 100
+AP ELEM ICE 냉기(정령 속성) 보통/항마/불/서리/번개 정령 100 50 100 50 100
+AP ELEM STORM 번개(정령 속성) 보통/항마/불/서리/번개 정령 100 50 100 100 50
+AP ELEM EARTH 땅(정령 속성) 보통/항마/불/서리/번개 정령 100 50 100 100 100
+AP ELEM STEEL 강철(학파 속성) 보통/항마/불/서리/번개 정령 100 50 100 100 100
+AP ELEM WIND 바람(정령 속성) 보통/항마/불/서리/번개 정령 100 50 100 100 100
+AP ELEM STAR 별(학파 속성) 보통/항마/불/서리/번개 정령 100 50 100 100 100
+AP ELEM ECLIPSE 어둠(정령 속성) 보통/항마/불/서리/번개 정령 100 50 100 100 100
+AP ELEM WATER 물(정령 속성) 보통/항마/불/서리/번개 정령 100 50 100 100 100
+AP ELEM 항마에게 다른 마법(그대로 막혀야 함) 0 0
+AP ELEM 시전 무색 항마 4 옆 0 0
+AP ELEM 시전 FIRE 항마 8 옆 14 10
+AP ELEM 시전 ICE 항마 6 옆 0 0
+AP ELEM 시전 STORM 항마 6 옆 6 9
+AP ELEM 시전 EARTH 항마 8 옆 0 0
+AP ELEM 시전 STEEL 항마 9 옆 0 0
+AP ELEM 시전 WIND 항마 7 옆 0 0
+AP ELEM 시전 STAR 항마 6 옆 0 0
+AP ELEM 시전 ECLIPSE 항마 6 옆 0 0
+AP ELEM 시전 WATER 항마 7 옆 0 0
+AP COIN 창 spells 120x162 화면 135x300 넘침={}
+AP COIN 창 desc 120x70 화면 135x300 넘침={}
+AP COIN 창 tome 120x222 화면 135x300 넘침={}
+AP DONE
