@@ -1,1 +1,1 @@
-p25_(volt.*|champ1S?|aims06B|aims13B|aims15A)
+p25_(dark.*|trick[0-3])
