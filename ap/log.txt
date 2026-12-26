@@ -1,0 +1,57 @@
+Note: /home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/SPD-classes/src/main/java/com/watabou/noosa/TextInput.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+Note: /home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/desktop/src/main/java/com/shatteredpixel/shatteredpixeldungeon/AutoPlay.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+[Controllers] added manager for application, 1 managers active
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] @@ 던전의 3층으로 돌아왔다.
+[GAME] ** 당신의 발걸음이 던전에 울려 퍼졌다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 초보 탐험가 (6레벨 도달)
+AP START n03_anotherui 화면층=3 level=SewerLevel feel=CHASM view=8/8 lvl=6 HT=45 +1
+AP AUI 세로 처음(고르지 않음) 고른 영웅 null 어나더 false 단추 113.2,209.0 좋음 WARRIOR:60 MAGE:10 ROGUE:10 HUNTRESS:10 DUELIST:10 CLERIC:10 COLLECTOR:60 VAMPIRE:60 ELEMENTALIST:60 MAGIC_KNIGHT:60 TAMER:60 GAMBLER:60
+AP AUI 세로 고르지 않고 어나더 고른 영웅 null 어나더 true 단추 113.2,209.0 좋음 WARRIOR:60 MAGE:10 ROGUE:검정 HUNTRESS:검정 DUELIST:검정 CLERIC:검정 COLLECTOR:검정 VAMPIRE:검정 ELEMENTALIST:검정 MAGIC_KNIGHT:검정 TAMER:60 GAMBLER:60
+AP AUI 세로 뱀파이어 고른 영웅 VAMPIRE 어나더 false 단추 113.2,209.0 좋음 WARRIOR:60 MAGE:10 ROGUE:10 HUNTRESS:10 DUELIST:10 CLERIC:10 COLLECTOR:60 VAMPIRE:100 ELEMENTALIST:60 MAGIC_KNIGHT:60 TAMER:60 GAMBLER:60
+AP AUI 세로 뱀파이어에서 어나더 고른 영웅 WARRIOR 어나더 true 단추 113.2,209.0 좋음 WARRIOR:100 MAGE:10 ROGUE:검정 HUNTRESS:검정 DUELIST:검정 CLERIC:검정 COLLECTOR:검정 VAMPIRE:검정 ELEMENTALIST:검정 MAGIC_KNIGHT:검정 TAMER:60 GAMBLER:60
+AP AUI 세로 다시 기본 고른 영웅 VAMPIRE 어나더 false 단추 113.2,209.0 좋음 WARRIOR:60 MAGE:10 ROGUE:10 HUNTRESS:10 DUELIST:10 CLERIC:10 COLLECTOR:60 VAMPIRE:100 ELEMENTALIST:60 MAGIC_KNIGHT:60 TAMER:60 GAMBLER:60
+AP AUI 세로 도박사에서 어나더 고른 영웅 GAMBLER 어나더 true 단추 113.2,209.0 좋음 WARRIOR:60 MAGE:10 ROGUE:검정 HUNTRESS:검정 DUELIST:검정 CLERIC:검정 COLLECTOR:검정 VAMPIRE:검정 ELEMENTALIST:검정 MAGIC_KNIGHT:검정 TAMER:60 GAMBLER:100
+AP AUI 세로 소환사 고름 고른 영웅 TAMER 어나더 true 단추 113.2,209.0 좋음 WARRIOR:60 MAGE:10 ROGUE:검정 HUNTRESS:검정 DUELIST:검정 CLERIC:검정 COLLECTOR:검정 VAMPIRE:검정 ELEMENTALIST:검정 MAGIC_KNIGHT:검정 TAMER:100 GAMBLER:60
+AP AUI 검은 버튼 창 뜸
+AP AUI 세로 검은 버튼을 눌러도 고른 영웅 TAMER 어나더 true 단추 113.2,209.0 좋음 WARRIOR:60 MAGE:10 ROGUE:검정 HUNTRESS:검정 DUELIST:검정 CLERIC:검정 COLLECTOR:검정 VAMPIRE:검정 ELEMENTALIST:검정 MAGIC_KNIGHT:검정 TAMER:100 GAMBLER:60
+AP AUI 잠긴 어나더 창 뜸
+AP AUI 세로 잠긴 어나더를 눌러도 고른 영웅 TAMER 어나더 true 단추 113.2,209.0 좋음 WARRIOR:60 MAGE:10 ROGUE:검정 HUNTRESS:검정 DUELIST:검정 CLERIC:검정 COLLECTOR:검정 VAMPIRE:검정 ELEMENTALIST:검정 MAGIC_KNIGHT:검정 TAMER:100 GAMBLER:60
+AP AUI 정보 창 뜸
+AP AUI 무작위 좋음
+AP AUI 세로 소환사에서 기본 고른 영웅 TAMER 어나더 false 단추 113.2,209.0 좋음 WARRIOR:60 MAGE:10 ROGUE:10 HUNTRESS:10 DUELIST:10 CLERIC:10 COLLECTOR:60 VAMPIRE:60 ELEMENTALIST:60 MAGIC_KNIGHT:60 TAMER:100 GAMBLER:60
+AP AUI 세로 열린 어나더가 없음 고른 영웅 null 어나더 true 단추 113.2,209.0 좋음 WARRIOR:10 MAGE:10 ROGUE:검정 HUNTRESS:검정 DUELIST:검정 CLERIC:검정 COLLECTOR:검정 VAMPIRE:검정 ELEMENTALIST:검정 MAGIC_KNIGHT:검정 TAMER:10 GAMBLER:10
+AP AUI 세로 되돌아옴 고른 영웅 TAMER 어나더 false 단추 113.2,209.0 좋음 WARRIOR:60 MAGE:10 ROGUE:10 HUNTRESS:10 DUELIST:10 CLERIC:10 COLLECTOR:60 VAMPIRE:60 ELEMENTALIST:60 MAGIC_KNIGHT:60 TAMER:100 GAMBLER:60
+AP AUI 가로 처음(고르지 않음) 고른 영웅 null 어나더 false 단추 52.2,88.0 좋음 WARRIOR:60 MAGE:10 ROGUE:10 HUNTRESS:10 DUELIST:10 CLERIC:10 COLLECTOR:60 VAMPIRE:60 ELEMENTALIST:60 MAGIC_KNIGHT:60 TAMER:60 GAMBLER:60
+AP AUI 가로 고르지 않고 어나더 고른 영웅 null 어나더 true 단추 52.2,88.0 좋음 WARRIOR:60 MAGE:10 ROGUE:검정 HUNTRESS:검정 DUELIST:검정 CLERIC:검정 COLLECTOR:검정 VAMPIRE:검정 ELEMENTALIST:검정 MAGIC_KNIGHT:검정 TAMER:60 GAMBLER:60
+AP AUI 가로 뱀파이어 고른 영웅 VAMPIRE 어나더 false 단추 52.2,127.2 좋음 WARRIOR:60 MAGE:10 ROGUE:10 HUNTRESS:10 DUELIST:10 CLERIC:10 COLLECTOR:60 VAMPIRE:100 ELEMENTALIST:60 MAGIC_KNIGHT:60 TAMER:60 GAMBLER:60
+AP AUI 가로 뱀파이어에서 어나더 고른 영웅 WARRIOR 어나더 true 단추 52.2,127.2 좋음 WARRIOR:100 MAGE:10 ROGUE:검정 HUNTRESS:검정 DUELIST:검정 CLERIC:검정 COLLECTOR:검정 VAMPIRE:검정 ELEMENTALIST:검정 MAGIC_KNIGHT:검정 TAMER:60 GAMBLER:60
+AP AUI 가로 다시 기본 고른 영웅 VAMPIRE 어나더 false 단추 52.2,127.2 좋음 WARRIOR:60 MAGE:10 ROGUE:10 HUNTRESS:10 DUELIST:10 CLERIC:10 COLLECTOR:60 VAMPIRE:100 ELEMENTALIST:60 MAGIC_KNIGHT:60 TAMER:60 GAMBLER:60
+AP AUI 가로 도박사에서 어나더 고른 영웅 GAMBLER 어나더 true 단추 111.2,149.0 좋음 WARRIOR:60 MAGE:10 ROGUE:검정 HUNTRESS:검정 DUELIST:검정 CLERIC:검정 COLLECTOR:검정 VAMPIRE:검정 ELEMENTALIST:검정 MAGIC_KNIGHT:검정 TAMER:60 GAMBLER:100
+AP AUI 가로 소환사 고름 고른 영웅 TAMER 어나더 true 단추 52.2,127.2 좋음 WARRIOR:60 MAGE:10 ROGUE:검정 HUNTRESS:검정 DUELIST:검정 CLERIC:검정 COLLECTOR:검정 VAMPIRE:검정 ELEMENTALIST:검정 MAGIC_KNIGHT:검정 TAMER:100 GAMBLER:60
+AP AUI 검은 버튼 창 뜸
+AP AUI 가로 검은 버튼을 눌러도 고른 영웅 TAMER 어나더 true 단추 52.2,127.2 좋음 WARRIOR:60 MAGE:10 ROGUE:검정 HUNTRESS:검정 DUELIST:검정 CLERIC:검정 COLLECTOR:검정 VAMPIRE:검정 ELEMENTALIST:검정 MAGIC_KNIGHT:검정 TAMER:100 GAMBLER:60
+AP AUI 잠긴 어나더 창 뜸
+AP AUI 가로 잠긴 어나더를 눌러도 고른 영웅 TAMER 어나더 true 단추 52.2,127.2 좋음 WARRIOR:60 MAGE:10 ROGUE:검정 HUNTRESS:검정 DUELIST:검정 CLERIC:검정 COLLECTOR:검정 VAMPIRE:검정 ELEMENTALIST:검정 MAGIC_KNIGHT:검정 TAMER:100 GAMBLER:60
+AP AUI 정보 창 뜸
+AP AUI 무작위 좋음
+AP AUI 가로 소환사에서 기본 고른 영웅 TAMER 어나더 false 단추 52.2,120.6 좋음 WARRIOR:60 MAGE:10 ROGUE:10 HUNTRESS:10 DUELIST:10 CLERIC:10 COLLECTOR:60 VAMPIRE:60 ELEMENTALIST:60 MAGIC_KNIGHT:60 TAMER:100 GAMBLER:60
+AP AUI 가로 열린 어나더가 없음 고른 영웅 null 어나더 true 단추 52.2,88.0 좋음 WARRIOR:10 MAGE:10 ROGUE:검정 HUNTRESS:검정 DUELIST:검정 CLERIC:검정 COLLECTOR:검정 VAMPIRE:검정 ELEMENTALIST:검정 MAGIC_KNIGHT:검정 TAMER:10 GAMBLER:10
+AP AUI 가로 되돌아옴 고른 영웅 TAMER 어나더 false 단추 52.2,120.6 좋음 WARRIOR:60 MAGE:10 ROGUE:10 HUNTRESS:10 DUELIST:10 CLERIC:10 COLLECTOR:60 VAMPIRE:60 ELEMENTALIST:60 MAGIC_KNIGHT:60 TAMER:100 GAMBLER:60
+AP DONE
