@@ -33,7 +33,7 @@ public class ChosenHero extends Champion {
 
 	{
 		spriteClass = CitadelSprites.ChosenHero.class;
-		hp( 650 );
+		hp( 800 );
 		defenseSkill = 27;
 	}
 

@@ -27,7 +27,7 @@ public class TowerArchmage extends Champion {
 
 	{
 		spriteClass = CitadelSprites.TowerArchmage.class;
-		hp( 700 );
+		hp( 560 );
 		defenseSkill = 22;
 	}
 
