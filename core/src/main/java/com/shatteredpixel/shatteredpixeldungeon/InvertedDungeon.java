@@ -449,7 +449,7 @@ public class InvertedDungeon {
 		GameScene.show( new WndTitledMessage( Icons.get( Icons.STAIRS ),
 				Messages.get( InvertedDungeon.class, his ? "end_his" : "end_mine" ),
 				Messages.get( InvertedDungeon.class, his ? "his_text" : "mine_text" )
-						+ (CitadelLevel.slain > 0 ? "\n\n" + Messages.get( InvertedDungeon.class, his ? "his_blood" : "mine_blood" ) : "") ){
+						+ (CitadelLevel.slain > 0 ? "\n\n" + Messages.get( InvertedDungeon.class, his ? "his_blood" : "mine_blood" ) : "") + withFriend( his ) ){
 			private boolean left = false;
 			@Override
 			public void hide(){
@@ -470,6 +470,12 @@ public class InvertedDungeon {
 				} );
 			}
 		} );
+	}
+
+	//살려 보낸 보스는 결말에도 곁에 있음 (12-27, 사용자 요청)
+	private static String withFriend( boolean his ){
+		if (CitadelLevel.friend() == null) return "";
+		return "\n\n" + Messages.get( InvertedDungeon.class, his ? "his_friend" : "mine_friend", Messages.get( CitadelLevel.friend(), "name" ) );
 	}
 
 	//지역에 처음 들어설 때의 글 (region: 원작 지역 1~5)

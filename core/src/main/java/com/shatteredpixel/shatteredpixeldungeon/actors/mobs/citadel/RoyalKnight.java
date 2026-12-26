@@ -178,9 +178,14 @@ public class RoyalKnight extends Mob implements CitadelSprites.Fallen {
 	private void recall(){ recall( this ); }
 
 	static void recall( Mob mob ){
+		CitadelLevel.spared++;
+		vanish( mob );
+	}
+
+	//빛과 함께 사라짐
+	static void vanish( Mob mob ){
 		final CharSprite s = mob.sprite;
 		boolean seen = Dungeon.level.heroFOV[mob.pos];
-		CitadelLevel.spared++;
 		if (seen){
 			GLog.i( Messages.get( RoyalKnight.class, "recall", Messages.titleCase( mob.name() ) ) );
 			Sample.INSTANCE.play( Assets.Sounds.READ );

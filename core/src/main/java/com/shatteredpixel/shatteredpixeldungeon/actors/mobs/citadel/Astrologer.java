@@ -75,10 +75,10 @@ public class Astrologer extends Champion {
 		}
 		String name = Messages.get( this, CARDS[m] );
 		if (other != -1) name += " + " + Messages.get( this, CARDS[other] );
-		if (sprite != null) sprite.showStatus( CharSprite.WARNING, name );
+		if (sprite != null) sprite.showStatus( shoutColor(), name );
 		card( m );
 		if (other != -1) card( other );
-		spend( ChampionStrike.fairDelay() + extra( m ) );
+		spend( ChampionStrike.delay( this ) + extra( m ) );
 		return true;
 	}
 

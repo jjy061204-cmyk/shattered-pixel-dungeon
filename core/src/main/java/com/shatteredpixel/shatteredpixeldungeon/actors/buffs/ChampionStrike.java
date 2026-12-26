@@ -110,14 +110,22 @@ public class ChampionStrike extends FlavourBuff {
 		return GameMath.gate( TICK, (int) Math.ceil( Dungeon.hero.cooldown() ), 3 * TICK );
 	}
 
+	//겨눈 뒤 터질 때까지. 살려 보낸 보스가 도우러 왔을 때(아군)는 영웅을 기다릴 필요가 없음
+	public static float delay( Char host ){ return ours( host ) ? TICK : fairDelay(); }
+
+	private static boolean ours( Char host ){ return host.alignment == Char.Alignment.ALLY; }
+
+	private static final float ALLY_DAMAGE = 0.5f;   //다친 몸으로 거드는 것이라 피해가 절반
+
 	public static ChampionStrike aim( Char host, Style style, Collection<Integer> area, int min, int max, float extra ){
-		float delay = fairDelay() + extra;
+		boolean ours = ours( host );
+		float delay = delay( host ) + extra;
 		HashSet<Integer> cells = new HashSet<>();
 		for (int c : area) if (c >= 0 && c < Dungeon.level.length() && Dungeon.level.insideMap( c ) && !Dungeon.level.solid[c]) cells.add( c );
-		leaveEscape( cells, delay );
+		if (!ours) leaveEscape( cells, delay );
 		ChampionStrike s = Buff.append( host, ChampionStrike.class, delay );
 		s.style = style;
-		float k = host instanceof Champion && Champion.strong() ? 1.15f : 1f;
+		float k = ours ? ALLY_DAMAGE : host instanceof Champion && Champion.strong() ? 1.15f : 1f;
 		s.min = Math.round( min * k );
 		s.max = Math.round( max * k );
 		s.origin = s.center = host.pos;
@@ -127,10 +135,11 @@ public class ChampionStrike extends FlavourBuff {
 		int i = 0;
 		for (int c : cells){
 			s.cells[i++] = c;
+			if (ours) continue;   //바닥의 표시는 영웅이 피해야 할 것만
 			TargetedCell tc = GameScene.targetedCell( c, style.color, delay );
 			if (tc != null && (style.color & 0xFF) >= 0xC0) tc.tint();   //푸른 기운이 있는 빛깔 (나머지는 원작처럼 곱하기만)
 		}
-		Dungeon.hero.interrupt();
+		if (!ours) Dungeon.hero.interrupt();
 		return s;
 	}
 
@@ -175,7 +184,7 @@ public class ChampionStrike extends FlavourBuff {
 		int h = Dungeon.hero.pos;
 		if (Dungeon.hero.rooted || Dungeon.hero.paralysed > 0) cells.remove( h );
 		HashSet<Integer> others = new HashSet<>();
-		for (Char ch : Actor.chars()) for (ChampionStrike s : ch.buffs( ChampionStrike.class )){
+		for (Char ch : Actor.chars()) if (!ours( ch )) for (ChampionStrike s : ch.buffs( ChampionStrike.class )){
 			if (Math.abs( s.cooldown() - delay ) < 1f) for (int c : s.cells) others.add( c );
 		}
 		if (!cells.contains( h ) && !others.contains( h )) return;
@@ -229,13 +238,13 @@ public class ChampionStrike extends FlavourBuff {
 				if (style == Style.FIRE || style == Style.BOMB) Buff.affect( ch, Burning.class ).reignite( ch, 4f );
 				if (style == Style.ICE) Buff.prolong( ch, Chill.class, 4f );
 				if (style == Style.STORM) Buff.prolong( ch, Vulnerable.class, 4f );
-				if (style == Style.LIGHT) Buff.prolong( ch, Blindness.class, 2f );
-				if (style == Style.VINE) Buff.prolong( ch, Roots.class, 3f );
+				if (style == Style.LIGHT && !ours( host )) Buff.prolong( ch, Blindness.class, 2f );
+				if (style == Style.VINE) Buff.prolong( ch, Roots.class, ours( host ) ? 2f : 3f );
 				if (style == Style.DEATH) Buff.prolong( ch, Weakness.class, 8f );
 				if (style == Style.EARTH) Buff.prolong( ch, Cripple.class, 3f );
 				if (hex != null) Buff.prolong( ch, hex, hexTurns );
 				if (bleed > 0 && dmg > 0) Buff.affect( ch, Bleeding.class ).set( bleed );
-				if (push > 0){
+				if (push > 0 && !ours( host )){   //아군이 밀쳐 내면 영웅이 붙어 때리기 어려움
 					int d = pull ? away( ch.pos, host.pos ) : away( origin, ch.pos );
 					int far = pull ? Math.min( push, Dungeon.level.distance( ch.pos, host.pos ) - 1 ) : push;
 					if (d != 0 && far > 0) WandOfBlastWave.throwChar( ch, new Ballistica( ch.pos, ch.pos + d, Ballistica.MAGIC_BOLT ), far, false, false, host );

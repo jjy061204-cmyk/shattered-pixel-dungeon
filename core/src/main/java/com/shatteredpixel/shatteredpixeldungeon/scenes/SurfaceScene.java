@@ -32,6 +32,7 @@ import com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfWarding;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.MagesStaff;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
+import com.shatteredpixel.shatteredpixeldungeon.sprites.CitadelSprites;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.EarthGuardianSprite;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.GhostSprite;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.RoseSpiritSprite;
@@ -223,6 +224,21 @@ public class SurfaceScene extends PixelScene {
 			allySprite.y = SKY_HEIGHT - allySprite.height();
 			align(allySprite);
 			window.add(allySprite);
+		}
+
+		//모드: 뒤집힌 던전의 왕도에서 살려 보낸 보스가 곁에 함께 섬 (유령·수호자가 왼쪽에 있으면 오른쪽에)
+		if (com.shatteredpixel.shatteredpixeldungeon.levels.CitadelLevel.friend() != null){
+			CharSprite friend = com.watabou.utils.Reflection.newInstance( com.shatteredpixel.shatteredpixeldungeon.levels.CitadelLevel.friend() ).sprite();
+			if (friend instanceof CitadelSprites.Dragoon) ((CitadelSprites.Dragoon) friend).dismount();   //비룡은 액자에 다 들어가지 않음
+			boolean right = allySprite != null;
+			friend.scale = new PointF(2, 2);
+			friend.flipHorizontal = right;
+			friend.y = SKY_HEIGHT - (friend.bodyTop() + friend.bodyHeight() - friend.y);
+			float mid = right ? a.x + a.width + 8 : a.x - 9;
+			friend.x = mid - friend.width() / 2f;
+			align(friend);
+			if (dayTime) friend.brightness( 1.2f );
+			window.add(friend);
 		}
 
 		if (Dungeon.hero.belongings.getItem(RemainsItem.class) != null){
