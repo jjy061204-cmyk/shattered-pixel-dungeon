@@ -446,6 +446,7 @@ public class InvertedDungeon {
 
 	//두 갈래 결말: 그의 목적을 위해 / 당신을 위해 (둘 다 승리)
 	private static void ending( boolean his ){
+		CitadelLevel.served = his;
 		GameScene.show( new WndTitledMessage( Icons.get( Icons.STAIRS ),
 				Messages.get( InvertedDungeon.class, his ? "end_his" : "end_mine" ),
 				Messages.get( InvertedDungeon.class, his ? "his_text" : "mine_text" )
@@ -472,7 +473,7 @@ public class InvertedDungeon {
 		} );
 	}
 
-	//살려 보낸 보스는 결말에도 곁에 있음 (12-27, 사용자 요청)
+	//살려 보낸 보스는 결말에도 곁에 있음. 그의 목적을 위해 나갔으면 떠나고 없음 (12-27, 사용자 요청)
 	private static String withFriend( boolean his ){
 		if (CitadelLevel.friend() == null) return "";
 		return "\n\n" + Messages.get( InvertedDungeon.class, his ? "his_friend" : "mine_friend", Messages.get( CitadelLevel.friend(), "name" ) );
