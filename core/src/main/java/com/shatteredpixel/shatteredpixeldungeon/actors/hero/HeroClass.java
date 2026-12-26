@@ -494,6 +494,15 @@ public enum HeroClass {
 				return new ArmorAbility[]{new ElementalBlast(), new WildMagic(), new WarpBeacon()};
 			case GAMBLER:   //모드: 운명의 동전 + 아직 도적의 것 둘을 빌림
 				return new ArmorAbility[]{new com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.gambler.FateCoin(), new SmokeBomb(), new DeathMark()};
+			case TAMER:   //모드: 테이머 — 맹수 기승 · 짐승 떼의 질주 · 사냥 개시 / 소환사 — 이차원의 문 · 강제 계약 · 전설 현현 (12-26)
+				if (com.shatteredpixel.shatteredpixeldungeon.AnotherMode.drawAnother( this )){
+					return new ArmorAbility[]{new com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.summoner.DimensionGate(),
+							new com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.summoner.ForcedPact(),
+							new com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.summoner.LegendCall()};
+				}
+				return new ArmorAbility[]{new com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.tamer.BeastRide(),
+						new com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.tamer.Stampede(),
+						new com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.tamer.HuntCall()};
 			case ROGUE: case COLLECTOR:   //유물수집가 전용 갑옷 기술은 아직 없어 도적의 것을 빌림
 				return new ArmorAbility[]{new SmokeBomb(), new DeathMark(), new ShadowClone()};
 			case VAMPIRE:
@@ -616,10 +625,10 @@ public enum HeroClass {
 				return Badges.isUnlocked(Badges.Badge.UNLOCK_DUELIST);
 			case CLERIC:
 				return Badges.isUnlocked(Badges.Badge.UNLOCK_CLERIC);
-			//모드: 어나더 자리의 영웅은 기본 캐릭터와 함께 열림 (뱀파이어 = 성직자, 마법 기사 = 결투자)
-			case VAMPIRE: case MAGIC_KNIGHT:
+			//모드: 어나더 자리의 영웅은 기본 캐릭터와 함께 열림 (유물수집가 = 도적, 정령사 = 사냥꾼, 마법 기사 = 결투자, 뱀파이어 = 성직자)
+			case COLLECTOR: case ELEMENTALIST: case MAGIC_KNIGHT: case VAMPIRE:
 				return com.shatteredpixel.shatteredpixeldungeon.AnotherMode.base( this ).isUnlocked();
-			case COLLECTOR: case ELEMENTALIST: case TAMER: case GAMBLER:
+			case TAMER: case GAMBLER:
 				return true;
 		}
 	}

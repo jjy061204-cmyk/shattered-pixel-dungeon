@@ -242,7 +242,7 @@ public class HeroSelectScene extends PixelScene {
 		add(anotherBtn);
 
 		for (HeroClass cl : HeroClass.values()){
-			//모드: 뱀파이어·마법 기사는 성직자·결투자 칸의 어나더로만 나옴
+			//모드: 유물수집가·정령사·마법 기사·뱀파이어는 도적·사냥꾼·결투자·성직자 칸의 어나더로만 나옴
 			if (AnotherMode.isGuest(cl)) continue;
 			HeroBtn button = new HeroBtn(cl);
 			add(button);
@@ -761,7 +761,7 @@ public class HeroSelectScene extends PixelScene {
 		//어나더를 보는데 이 영웅에게는 어나더가 없음 → 검은 버튼
 		private boolean empty = false;
 
-		//지금 이 칸이 보여 주는 영웅 (어나더 쪽이면 성직자 칸은 뱀파이어, 결투자 칸은 마법 기사)
+		//지금 이 칸이 보여 주는 영웅 (어나더 쪽이면 성직자 칸은 뱀파이어처럼 짝지은 영웅)
 		private HeroClass shownClass(){
 			return AnotherMode.pick(cl, AnotherMode.selected);
 		}

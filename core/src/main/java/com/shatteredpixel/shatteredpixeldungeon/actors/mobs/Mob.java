@@ -129,6 +129,12 @@ public abstract class Mob extends Char {
 		return new PartnerFollowing();
 	}
 
+	//모드: 잠시 아군이 된 적 (빙의·강제 계약)이 영웅 곁을 따라다니게 함
+	public void tame(){
+		WANDERING = partnerFollowing();
+		intelligentAlly = true;
+	}
+
 	protected class PartnerFollowing extends Wandering {
 		@Override
 		public boolean act( boolean enemyInFOV, boolean justAlerted ) {
@@ -1086,7 +1092,6 @@ public abstract class Mob extends Char {
 				Talent.onEnemySlain( Dungeon.hero );
 				//모드: 황금 몹의 금화·경험치·물건
 				com.shatteredpixel.shatteredpixeldungeon.actors.buffs.GoldenEnemy.onDeath( this );
-				com.shatteredpixel.shatteredpixeldungeon.actors.hero.CollectorBonus.onEnemySlain( Dungeon.hero );
 				com.shatteredpixel.shatteredpixeldungeon.items.artifacts.CrimsonGrail.onKill( this );
 				Badges.validateMonstersSlain();
 				Statistics.qualifiedForNoKilling = false;
@@ -1143,6 +1148,9 @@ public abstract class Mob extends Char {
 
 		//모드: 테이머의 동료는 쓰러지면 캡슐로 돌아가 쉼
 		if (TamerPartner.faint( this, cause )) return;
+
+		//모드: 유물수집가의 유령이 깃든 몸이 쓰러짐
+		com.shatteredpixel.shatteredpixeldungeon.actors.buffs.RosePossession.onBodyFallen( this );
 
 		//모드: 깨어진 이차원 원소 정령의 원소 폭주
 		com.shatteredpixel.shatteredpixeldungeon.actors.buffs.RiftEmpowered.onDie( this );
@@ -1225,9 +1233,6 @@ public abstract class Mob extends Char {
 		}
 
 		dropBonus += ShardOfOblivion.lootChanceMultiplier()-1f;
-
-		//모드: 유물수집가의 대도의 팔찌
-		dropBonus *= com.shatteredpixel.shatteredpixeldungeon.actors.hero.CollectorBonus.lootMultiplier( Dungeon.hero );
 
 		return lootChance * dropBonus;
 	}
@@ -1867,6 +1872,7 @@ public abstract class Mob extends Char {
 
 	public static void holdAllies( Level level, int holdFromPos ){
 		heldAllies.clear();
+		com.shatteredpixel.shatteredpixeldungeon.actors.buffs.RosePossession.leaveFloor( level );   //모드: 깃든 유령을 먼저 꺼냄
 		for (Mob mob : level.mobs.toArray( new Mob[0] )) {
 			//preserve directable allies or empowered intelligent allies no matter where they are
 			if (mob instanceof DirectableAlly

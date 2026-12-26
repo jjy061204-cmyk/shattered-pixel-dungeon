@@ -201,6 +201,8 @@ public abstract class Scroll extends Item {
 
 		if (!anonymous) {
 			Catalog.countUse(getClass());
+			//모드: 유물수집가의 불안정한 마법서 — 직접 읽은 주문이 여백에 적힘
+			com.shatteredpixel.shatteredpixeldungeon.actors.hero.CollectorBonus.onScrollRead(curUser, getClass());
 		}
 		if (Random.Float() < talentChance) {
 			Talent.onScrollUsed(curUser, curUser.pos, talentFactor, getClass());
