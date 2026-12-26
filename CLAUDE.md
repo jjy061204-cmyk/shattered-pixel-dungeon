@@ -36,7 +36,7 @@ Shattered Pixel Dungeon(녹픽던) 포크로 만드는 모드. 사용자와는 �
 
 - 후반(진행도 16~25) 몬스터 특수 능력은 `actors/buffs/InvertedGift`(종마다 하나, 26~29층 RiftEmpowered와 겹치지 않게), 예고 공격은 `actors/buffs/InvertedStrike.aim(...)`(피할 칸을 하나 남김), 광산 보스 기술 간격은 `InvertedDungeon.pace(...)`.
 - **지상 = 왕도(12-26 저녁, 사용자 요청)**: 1층 계단(`InvertedDungeon.handleTransition`) → `levels/CitadelStreetLevel`(가지 10, 성 아래 거리·기사단) → `CitadelSquareLevel`(가지 11, 왕의 광장·직업별 보스) → 성문에서 결말. 지도는 `tools/art-src/citadel/layout.py`(→ `CitadelMaps.java`, 자동으로 만드는 파일), 타일 `tiles.py`, 지붕·성벽 덧그림 `decor.py`, 사람들 `people.py` — 원작 감옥 타일과 원작 전사·마도사·간수 도트를 바탕으로 한 1배 도트(사용자의 GPT 그림이 아니라 우리가 원작을 다시 칠한 것 — 사용자가 새 그림을 주면 그것으로 바꿀 것). 지붕이 보이게 `CitadelLevel.updateFieldOfView`·`FogOfWar`·`WallBlockingTilemap`·`DungeonWallsTilemap`에 예외가 있음
-  - 기사단 `actors/mobs/citadel/RoyalKnight`(검)·`RoyalHalberdier`(두 칸)·`RoyalCrossbow`(겨눈 뒤 발사): 체력이 다하면 `isAlive()`에서 무릎을 꿇음(중립, 경험치는 이때 받음) → 붙어서 누르면 죽일지 묻는 창 → 10턴 뒤 귀환. 죽인 수는 `CitadelLevel.slain`(결말 문구가 바뀜)
+  - 기사단 `actors/mobs/citadel/RoyalKnight`(검)·`RoyalHalberdier`(두 칸)·`RoyalCrossbow`(겨눈 뒤 발사) — 간수 몸을 쓰는 뒤의 둘은 **얼굴을 가리는 투구**(12-26, 사용자 요청, `people.py`의 HELMS. 맨얼굴로 되돌리지 말 것): 체력이 다하면 `isAlive()`에서 무릎을 꿇음(중립, 경험치는 이때 받음) → 붙어서 누르면 죽일지 묻는 창 → 10턴 뒤 귀환. 죽인 수는 `CitadelLevel.slain`(결말 문구가 바뀜)
   - 보스 바탕은 `Champion`(기술 고르기 weights·겨눔 use·이어지는 박자 beat, 틈은 pace), 예고는 모두 `actors/buffs/ChampionStrike`(aim → art·push·dash·leap, 피할 칸을 반드시 하나 남김 — 같은 때에 터지는 다른 예고까지 함께 봄). 직업과 보스 짝은 `Champion.forHero` 한곳. 새 영웅을 만들면 여기도 더할 것
 - **테스터 도구(실험 모드)**: 보스를 더하면 `DevSummoner.BOSSES`와 `bossDepth()` 둘 다 고칠 것. 전직을 더하면 전직하며 주는 버프·아이템은 `TengusMask.grant`에, 떠날 때 거둘 것은 `actors/hero/DevSubclass.leave`에 넣을 것(리모컨 '전직 변경'이 둘을 씀).
 - **실제 게임으로 확인하기**: `tools/autoplay/README.md` — GitHub Actions 가상 화면에서 봇이 보스와 싸우고 기록·화면을 남김.

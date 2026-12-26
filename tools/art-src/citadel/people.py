@@ -187,7 +187,60 @@ def champions():
         bare = dict(w, arm=None); wp = dict(holy=('6e4a2c', 'f4f8ff'), staff=('8a5e34', '8a5e34'), lance=('5c4028', '7a5634'), bow=('b98a4a', 'b98a4a'), daggers=('8a6a3a', 'eef2f8')).get(w['arm'])
         out.paste(lying(person(bare, 0), wp), (13 * CW, r * CH))
     return out
-def guards():                                                               # 미늘창 기사·석궁 기사 (원작 간수)
+# 얼굴을 가리는 투구 (12-26, 사용자 요청) — 원작 간수의 머리 자리(8칸)에 맞춘 것. 줄 0 = 정수리, '#'는 눈구멍, '-'는 숨구멍
+STEEL5 = R('272d3f', '545d77', '8691ac', 'b8c2d7', 'e6edf8')
+HELMS = [(dict(), [                                                         # 미늘창 기사: 위가 평평하고 앞에 금 십자를 두른 통투구
+ '.kddddk.',
+ 'kdslllwk',
+ 'kdslgllk',
+ 'kdslgllk',
+ 'kdGgfgGk',
+ 'kd##g##k',
+ 'kdslgslk',
+ 'kds-g-sk',
+ '.kdsssk.'], [                                                              # 고개를 돌린 장 (간수의 1번 장)
+ '.kddddk.',
+ 'kdsllwlk',
+ 'kdsgllsk',
+ 'kdsgllsk',
+ 'kGgfgGsk',
+ 'k##g##dk',
+ 'kdsglssk',
+ 'ks-g-sdk',
+ '.kdsssk.']),
+         (dict(b='7a4298', c='b684d0'), [                                    # 석궁 기사: 보랏빛 줄이 있는 둥근 투구, 뒤로 늘어진 목가리개와 턱가리개
+ '..kbck..',
+ '.kdbcsk.',
+ 'kdslbllk',
+ 'kdslblwk',
+ 'kkdssllk',
+ 'kd######',
+ 'kdkdsslk',
+ 'k.kds-k.',
+ '...kkk..'], [
+ '..bckk..',
+ '.kbclsk.',
+ 'kdblllsk',
+ 'kdblwlsk',
+ 'kdssllkk',
+ '######dk',
+ 'kdsslkdk',
+ '.k-sdkdk',
+ '..kkk.k.'])]
+def helmet(o, r, f):
+    cloth, front, turned = HELMS[r]; pal = dict(zip('kdslw', STEEL5)); pal.update({k: h(v) for k, v in cloth.items()})
+    pal.update({'#': h('0c0e16'), '-': h('272d3f'), 'G': h('b87a28'), 'g': h('ebac42'), 'f': h('fee08f')})
+    face = [p for p, c in o.items() if c in SKIN]; fx, fy = min(x for x, y in face), min(y for x, y in face)
+    x0, y0 = fx - (1 if f == 1 else 2), fy - 5                              # 고개를 돌린 1번 장만 얼굴이 한 칸 왼쪽
+    for y, row in enumerate(turned if f == 1 else front):
+        for x, c in enumerate(row):
+            p = (x0 + x, y0 + y); was = o.get(p)
+            if was and was[0] > was[2] + 60 and was not in SKIN: continue    # 머리 앞으로 든 팔(금빛 장갑)은 그대로
+            if c == '.':
+                if y < 8: o.pop(p, None)
+            else: o[p] = pal[c]
+SKIN = (h('b1987f'), h('d5b69f'))
+def guards():                                                               # 미늘창 기사·석궁 기사 (원작 간수의 몸 + 얼굴을 가리는 투구)
     out = Image.new('RGBA', (CW * 14, CH * 2)); src = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 0, 1]
     HD = {0: (9, 10), 1: (9, 10), 2: (9, 10), 3: (9, 10), 4: (9, 11), 5: (9, 10), 6: (10, 10), 7: (10, 11), 8: (10, 11), 9: (10, 10), 10: (10, 10)}
     def body(f, r):
@@ -198,6 +251,7 @@ def guards():                                                               # �
             elif c in (h('b1987f'), h('d5b69f'), (0, 0, 0)): o[x, y - 1] = c
             elif y - dy >= 9 and 4 <= x <= 8 and y - dy <= 13 and .28 < v: o[x, y - 1] = lerp(BLUE if r == 0 else R('3a1c4a', '5e3078', '8a50a8', 'c090d8'), (v - .2) / .5)
             else: o[x, y - 1] = lerp(R('10121c', '39415a', '75809c', 'aeb9d0', 'e6edf8'), v / .75)
+        helmet(o, r, f)
         return o
     for r in range(2):
         for i, f in enumerate(src):
