@@ -342,6 +342,16 @@ public class MeleeWeapon extends Weapon {
 
 			}
 		}
+		//모드: 서부 쌍검술 — 두 무기 중 강화 수치가 낮은 쪽이 높은 쪽을 따라감
+		if (!evaluatingTwinUpgrades && Dungeon.hero != null && Dungeon.hero.subClass == HeroSubClass.TWIN_BLADES && isEquipped(Dungeon.hero)){
+			KindOfWeapon other = Dungeon.hero.belongings.weapon() == this ? Dungeon.hero.belongings.secondWep() : Dungeon.hero.belongings.weapon();
+			if (other instanceof MeleeWeapon){
+				evaluatingTwinUpgrades = true;
+				int gap = other.buffedLvl() - super.buffedLvl();
+				evaluatingTwinUpgrades = false;
+				if (gap > 0) return super.buffedLvl() + Math.round( gap * com.shatteredpixel.shatteredpixeldungeon.actors.hero.KnightTalents.twinTuning( Dungeon.hero ) );
+			}
+		}
 		return super.buffedLvl();
 	}
 

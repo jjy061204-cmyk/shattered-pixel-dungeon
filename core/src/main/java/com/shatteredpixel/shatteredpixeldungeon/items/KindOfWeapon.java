@@ -46,9 +46,16 @@ abstract public class KindOfWeapon extends EquipableItem {
 	protected String hitSound = Assets.Sounds.HIT;
 	protected float hitSoundPitch = 1f;
 	
+	//무기를 둘 드는 전직: 챔피언과 기사단장의 서부 쌍검술
+	public static boolean dualWields( Hero hero ){
+		return hero.subClass == HeroSubClass.CHAMPION || hero.subClass == HeroSubClass.TWIN_BLADES;
+	}
+
 	@Override
 	public void execute(Hero hero, String action) {
-		if (hero.subClass == HeroSubClass.CHAMPION && action.equals(AC_EQUIP)){
+		if (dualWields( hero ) && action.equals(AC_EQUIP)){
+			//모드: 서부 쌍검술은 오른손과 왼손
+			final boolean twin = hero.subClass == HeroSubClass.TWIN_BLADES;
 			usesTargeting = false;
 			String primaryName = Messages.titleCase(hero.belongings.weapon != null ? hero.belongings.weapon.trueName() : Messages.get(KindOfWeapon.class, "empty"));
 			String secondaryName = Messages.titleCase(hero.belongings.secondWep != null ? hero.belongings.secondWep.trueName() : Messages.get(KindOfWeapon.class, "empty"));
@@ -57,9 +64,9 @@ abstract public class KindOfWeapon extends EquipableItem {
 			GameScene.show(new WndOptions(
 					new ItemSprite(this),
 					Messages.titleCase(name()),
-					Messages.get(KindOfWeapon.class, "which_equip_msg"),
-					Messages.get(KindOfWeapon.class, "which_equip_primary", primaryName),
-					Messages.get(KindOfWeapon.class, "which_equip_secondary", secondaryName)
+					Messages.get(KindOfWeapon.class, twin ? "which_hand_msg" : "which_equip_msg"),
+					Messages.get(KindOfWeapon.class, twin ? "which_hand_right" : "which_equip_primary", primaryName),
+					Messages.get(KindOfWeapon.class, twin ? "which_hand_left" : "which_equip_secondary", secondaryName)
 			){
 				@Override
 				protected void onSelect(int index) {

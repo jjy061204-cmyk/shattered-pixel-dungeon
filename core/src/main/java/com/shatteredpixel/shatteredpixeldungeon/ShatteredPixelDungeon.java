@@ -66,6 +66,14 @@ public class ShatteredPixelDungeon extends Game {
 				com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.vampire.Lifeline.Blade.class,
 				"com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.vampire.UndyingBlood$Tracker" );
 
+		//모드: 본스터는 에너지 음료로 바뀜 (예전 저장의 음료와 걸려 있던 버프)
+		com.watabou.utils.Bundle.addAlias(
+				com.shatteredpixel.shatteredpixeldungeon.items.food.EnergyDrink.class,
+				"com.shatteredpixel.shatteredpixeldungeon.items.food.Bonster" );
+		com.watabou.utils.Bundle.addAlias(
+				com.shatteredpixel.shatteredpixeldungeon.actors.buffs.EnergyRush.class,
+				"com.shatteredpixel.shatteredpixeldungeon.actors.buffs.BonsterRush" );
+
 		//모드: 도박사 갑옷 기술 '운명의 룰렛'은 '운명의 동전'으로 바뀜 (예전 저장의 기술과 걸려 있던 버프)
 		com.watabou.utils.Bundle.addAlias(
 				com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.gambler.FateCoin.class,

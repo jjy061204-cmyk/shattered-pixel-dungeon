@@ -94,6 +94,9 @@ public class Belongings implements Iterable<Item> {
 	//used by the champion subclass
 	public KindOfWeapon secondWep = null;
 
+	//모드: 기사단장의 서부 쌍검술 — 지금 휘두를 손이 왼손인지 (왼손의 무기는 secondWep, 정하는 곳은 Swordsmanship)
+	public boolean offhand = false;
+
 	//*** these accessor methods are so that worn items can be affected by various effects/debuffs
 	// we still want to access the raw equipped items in cases where effects should be ignored though,
 	// such as when equipping something, showing an interface, or dealing with items from a dead hero
@@ -102,6 +105,7 @@ public class Belongings implements Iterable<Item> {
 	public KindOfWeapon attackingWeapon(){
 		if (thrownWeapon != null) return thrownWeapon;
 		if (abilityWeapon != null) return abilityWeapon;
+		if (offhand && secondWep() != null) return secondWep();
 		return weapon();
 	}
 

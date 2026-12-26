@@ -19,12 +19,16 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.hero.KnightTalents;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.sword.SwordStyle;
 import com.shatteredpixel.shatteredpixeldungeon.effects.SwordStyleFX;
 import com.shatteredpixel.shatteredpixeldungeon.effects.FloatingText;
+import com.shatteredpixel.shatteredpixeldungeon.items.KindOfWeapon;
+import com.shatteredpixel.shatteredpixeldungeon.items.Item;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.MeleeWeapon;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.MissileWeapon;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
 import com.shatteredpixel.shatteredpixeldungeon.ui.ActionIndicator;
+import com.shatteredpixel.shatteredpixeldungeon.ui.AttackIndicator;
 import com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator;
 import com.shatteredpixel.shatteredpixeldungeon.ui.HeroIcon;
 import com.shatteredpixel.shatteredpixeldungeon.windows.WndSwordArts;
@@ -59,6 +63,8 @@ public class Swordsmanship extends Buff implements ActionIndicator.Action {
 	private boolean riposteReady = false;     //응수
 	public boolean art = false;        //검술 기술로 때리는 중 (기세가 오르지 않음)
 	private boolean countering = false;
+	private int beat = 0, beatLeft = 0;       //서부: 다음에 휘두를 손 (0 오른손 · 1 왼손 · 2 쌍격)
+	private boolean pair = false;      //쌍격의 왼손을 휘두르는 중
 	private Char attacker = null;     //방금 공격해 온 적 (defenseSkill → defenseVerb)
 
 	public static Swordsmanship of( Hero hero ){
@@ -82,6 +88,7 @@ public class Swordsmanship extends Buff implements ActionIndicator.Action {
 	@Override
 	public boolean attachTo( Char target ){
 		if (!super.attachTo( target )) return false;
+		syncHand();
 		ActionIndicator.setAction( this );
 		return true;
 	}
@@ -117,6 +124,8 @@ public class Swordsmanship extends Buff implements ActionIndicator.Action {
 		}
 		//남부: 세 턴 동안 맞히지 못하면 연격이 끊김
 		if (flurry > 0 && --flurryLeft <= 0) flurry = 0;
+		//서부: 세 턴 동안 휘두르지 않으면 다시 오른손부터
+		if (beat > 0 && (--beatLeft <= 0 || !twin())) setBeat( 0 );
 		//동방: 검을 휘두르지 않은 턴마다 거합이 쌓임
 		if (st == SwordStyle.EAST && !struck && iai < iaiCap()) iai++;
 		struck = false;
@@ -173,6 +182,70 @@ public class Swordsmanship extends Buff implements ActionIndicator.Action {
 	}
 	private int lingering = 0;
 
+	// ── 서부 쌍검술: 오른손 → 왼손 → 쌍격(양손으로 한 번씩)을 되풀이
+	//양손에 근접 무기를 들고 있는지
+	public boolean twin(){
+		Hero h = hero();
+		return h != null && style() == SwordStyle.TWIN && h.belongings.weapon() instanceof MeleeWeapon && h.belongings.secondWep() instanceof MeleeWeapon;
+	}
+
+	public int beat(){ return beat; }
+
+	public void setBeat( int n ){
+		boolean moved = beat != n;
+		beat = n;
+		beatLeft = 4;
+		syncHand();
+		if (moved && Dungeon.hero == target){
+			refresh();
+			if (target.sprite != null) AttackIndicator.updateState();   //손마다 닿는 거리가 다를 수 있음
+		}
+	}
+
+	//지금 휘두를 손을 가방에 알림 (Belongings.attackingWeapon)
+	public void syncHand(){
+		if (target instanceof Hero && ((Hero) target).belongings != null) ((Hero) target).belongings.offhand = beat == 1;
+	}
+
+	//두 손의 무기를 바꿔 듦 (턴을 쓰지 않음)
+	public boolean swapHands(){
+		if (!twin()) return false;
+		Hero h = hero();
+		KindOfWeapon w = h.belongings.weapon;
+		h.belongings.weapon = h.belongings.secondWep;
+		h.belongings.secondWep = w;
+		if (h.sprite != null) h.sprite.operate( h.pos );
+		Sample.INSTANCE.play( Assets.Sounds.UNLOCK );
+		Item.updateQuickslot();
+		AttackIndicator.updateState();
+		refresh();
+		return true;
+	}
+
+	//평타 한 번을 마친 뒤 (Hero.onAttackComplete): 쌍격이면 왼손도 이어서 휘두름. 더 걸리는 시간을 돌려줌 (두 무기 중 느린 쪽에 맞춤)
+	public static float afterAttack( Hero hero, Char enemy, float delay ){
+		Swordsmanship s = of( hero );
+		if (s == null || s.style() != SwordStyle.TWIN) return 0f;
+		if (!s.twin()){
+			s.setBeat( 0 );
+			return 0f;
+		}
+		float more = 0f;
+		if (s.beat == 2){
+			KindOfWeapon right = hero.belongings.weapon(), left = hero.belongings.secondWep();
+			float r = right.delayFactor( hero ), l = left.delayFactor( hero );
+			if (l > r && r > 0) more = delay * (l / r - 1f);
+			if (enemy != null && enemy.isAlive() && hero.isAlive()){
+				hero.belongings.offhand = true;
+				s.pair = true;
+				hero.attack( enemy );
+				s.pair = false;
+			}
+		}
+		s.setBeat( (s.beat + 1) % 3 );
+		return more;
+	}
+
 	// ── 공격 (Hero.damageRoll · Hero.attackProc · Hero.attackDelay)
 	public static float damageMult( Hero hero ){
 		Swordsmanship s = of( hero );
@@ -218,11 +291,12 @@ public class Swordsmanship extends Buff implements ActionIndicator.Action {
 	private float lastSwing = -100;
 
 	private void show( Char enemy, boolean hit ){
-		if (art || countering || enemy == null) return;
+		if (art || countering || pair || enemy == null) return;
 		step = Actor.now() - lastSwing <= 3f ? step + 1 : 0;
 		lastSwing = Actor.now();
 		SwordStyle st = style();
-		SwordStyleFX.attack( hero(), enemy.sprite, st, step, st == SwordStyle.EAST ? iai : flurry, hit );
+		if (st == SwordStyle.TWIN) SwordStyleFX.twin( hero(), enemy.sprite, twin() ? beat : 0, hit );
+		else SwordStyleFX.attack( hero(), enemy.sprite, st, step, st == SwordStyle.EAST ? iai : flurry, hit );
 	}
 
 	public static void onKill( Hero hero ){
@@ -270,6 +344,7 @@ public class Swordsmanship extends Buff implements ActionIndicator.Action {
 		if (KnightTalents.riposte( h ) > 0) riposteReady = true;
 		SwordStyle st = style();
 		if (st == SwordStyle.EAST) setIai( iai + 2 );
+		if (st == SwordStyle.TWIN && twin()) setBeat( 2 );
 		if (st == SwordStyle.ROYAL){
 			grudge = Math.min( GRUDGE_CAP, grudge + 1 );
 			int sh = KnightTalents.kingsShield( h );
@@ -340,6 +415,7 @@ public class Swordsmanship extends Buff implements ActionIndicator.Action {
 		if (st == SwordStyle.SOUTH) d += "\n" + Messages.get( this, "flurry", flurry, flurryCap() );
 		if (st == SwordStyle.EAST)  d += "\n" + Messages.get( this, "iai", iai, iaiCap() );
 		if (st == SwordStyle.ROYAL) d += "\n" + Messages.get( this, "grudge", grudge, GRUDGE_CAP );
+		if (st == SwordStyle.TWIN)  d += "\n" + Messages.get( this, twin() ? "beat_" + beat : "one_hand" );
 		return d;
 	}
 
@@ -351,7 +427,7 @@ public class Swordsmanship extends Buff implements ActionIndicator.Action {
 	public Visual secondaryVisual(){
 		BitmapText txt = new BitmapText( PixelScene.pixelFont );
 		txt.text( Integer.toString( momentum ) );
-		txt.hardlight( focus ? 0xFFE060 : 0xFFFFFF );
+		txt.hardlight( focus ? 0xFFE060 : beat == 2 && twin() ? SwordStyle.TWIN.color : 0xFFFFFF );   //서부는 쌍격이 준비되면 푸르게
 		txt.measure();
 		return txt;
 	}
@@ -365,6 +441,7 @@ public class Swordsmanship extends Buff implements ActionIndicator.Action {
 		super.storeInBundle( b );
 		b.put( "guard", guard ); b.put( "momentum", momentum ); b.put( "focus", focus ); b.put( "focus_in", focusIn ); b.put( "quick", quickWait );
 		b.put( "flurry", flurry ); b.put( "flurry_left", flurryLeft ); b.put( "iai", iai ); b.put( "grudge", grudge ); b.put( "riposte", riposteReady );
+		b.put( "beat", beat ); b.put( "beat_left", beatLeft );
 	}
 
 	@Override
@@ -372,5 +449,6 @@ public class Swordsmanship extends Buff implements ActionIndicator.Action {
 		super.restoreFromBundle( b );
 		guard = b.getBoolean( "guard" ); momentum = b.getInt( "momentum" ); focus = b.getBoolean( "focus" ); focusIn = b.getFloat( "focus_in" ); quickWait = b.getInt( "quick" );
 		flurry = b.getInt( "flurry" ); flurryLeft = b.getInt( "flurry_left" ); iai = b.getInt( "iai" ); grudge = b.getInt( "grudge" ); riposteReady = b.getBoolean( "riposte" );
+		beat = b.getInt( "beat" ); beatLeft = b.getInt( "beat_left" );
 	}
 }

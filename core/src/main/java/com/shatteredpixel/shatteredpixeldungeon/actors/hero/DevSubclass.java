@@ -27,6 +27,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.MonkEnergy;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Preparation;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.SnipersMark;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.StarEther;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Swordsmanship;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ThrowerBelt;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageArts;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageCast;
@@ -122,14 +123,15 @@ public class DevSubclass {
 			for (Buff b : new ArrayList<>( hero.buffs() )) if (c.isInstance( b )) b.detach();
 		}
 
-		//챔피언의 두 번째 무기는 가방으로
-		if (from == HeroSubClass.CHAMPION){
+		//챔피언의 두 번째 무기와 서부 쌍검술의 왼손 무기는 가방으로
+		if (from == HeroSubClass.CHAMPION || from == HeroSubClass.TWIN_BLADES){
 			KindOfWeapon second = hero.belongings.secondWep;
 			if (second != null){
 				hero.belongings.secondWep = null;
 				if (!second.collect( hero.belongings.backpack )) Dungeon.level.drop( second, hero.pos ).sprite.drop();
 			}
-			ActionIndicator.clearAction();
+			if (from == HeroSubClass.CHAMPION) ActionIndicator.clearAction();
+			else if (Swordsmanship.of( hero ) != null) Swordsmanship.of( hero ).setBeat( 0 );
 		}
 		if (from == HeroSubClass.CHIP_SHOOTER) take( hero, ChipCase.class );
 		if (from == HeroSubClass.CUTTHROAT) take( hero, OilKit.class );

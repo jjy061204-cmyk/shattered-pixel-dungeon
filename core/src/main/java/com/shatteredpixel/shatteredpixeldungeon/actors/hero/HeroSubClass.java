@@ -93,7 +93,8 @@ public enum HeroSubClass {
 	//모드: 어나더 기사단장의 검술 (12-25, actors/hero/sword/SwordStyle)
 	SOUTH_SWIFT(HeroIcon.SOUTH_SWIFT),
 	EAST_IAI(HeroIcon.EAST_IAI),
-	ROYAL_GUARD(HeroIcon.ROYAL_GUARD);
+	ROYAL_GUARD(HeroIcon.ROYAL_GUARD),
+	TWIN_BLADES(HeroIcon.TWIN_BLADES);
 
 	int icon;
 

@@ -1,5 +1,5 @@
 /*
- * Shattered Pixel Dungeon 모드: 본스터 각성 버프
+ * Shattered Pixel Dungeon 모드: 에너지 음료 각성 버프
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -17,9 +17,9 @@ import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
 import com.watabou.noosa.Image;
 import com.watabou.utils.Bundle;
 
-//본스터를 다 마신 뒤 10턴 동안 공격 속도와 이동 속도 2배.
+//에너지 음료를 다 마신 뒤 10턴 동안 공격 속도와 이동 속도 2배.
 //끝나면 약화 5턴, 취약 5턴, 지연된 피해 5.
-public class BonsterRush extends Buff {
+public class EnergyRush extends Buff {
 
 	public static final float DURATION       = 10f;
 	public static final float SPEED_FACTOR   = 2f;
@@ -49,7 +49,7 @@ public class BonsterRush extends Buff {
 
 	//영웅의 이동/공격 계산에서 사용
 	public static boolean isActive( Hero hero ){
-		BonsterRush rush = hero.buff(BonsterRush.class);
+		EnergyRush rush = hero.buff(EnergyRush.class);
 		return rush != null && rush.active();
 	}
 
@@ -91,9 +91,9 @@ public class BonsterRush extends Buff {
 	@Override
 	public void tintIcon( Image icon ) {
 		if (active()) {
-			icon.hardlight(0.45f, 1f, 0f);
+			icon.hardlight(1f, 0.85f, 0.2f);
 		} else {
-			icon.hardlight(0.3f, 0.45f, 0.3f);
+			icon.hardlight(0.45f, 0.4f, 0.25f);
 		}
 	}
 

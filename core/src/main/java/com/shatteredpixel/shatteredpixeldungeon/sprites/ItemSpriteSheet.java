@@ -840,7 +840,7 @@ public class ItemSpriteSheet {
 	private static final int MOD_FOOD   =                                   xy(1, 33);  //16 slots
 	public static final int STRAWBERRY_MILK = MOD_FOOD+0;
 	public static final int CUP_COFFEE      = MOD_FOOD+1;
-	public static final int BONSTER         = MOD_FOOD+2;
+	public static final int ENERGY_DRINK         = MOD_FOOD+2;
 	public static final int STRAWBERRY_CAKE = MOD_FOOD+3;
 	public static final int BUNGEOPPANG     = MOD_FOOD+4;
 	public static final int PUDDING         = MOD_FOOD+5;
@@ -849,7 +849,7 @@ public class ItemSpriteSheet {
 	static{
 		assignItemRect(STRAWBERRY_MILK, 13, 15);
 		assignItemRect(CUP_COFFEE,      12, 14);
-		assignItemRect(BONSTER,         10, 15);
+		assignItemRect(ENERGY_DRINK,         10, 15);
 		assignItemRect(STRAWBERRY_CAKE, 14, 13);
 		assignItemRect(BUNGEOPPANG,     15, 10);
 		assignItemRect(PUDDING, 14, 13);

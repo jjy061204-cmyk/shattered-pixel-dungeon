@@ -27,7 +27,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Wraith;
 import com.shatteredpixel.shatteredpixeldungeon.items.OilKit;
 import com.shatteredpixel.shatteredpixeldungeon.items.food.BananaMilk;
 import com.shatteredpixel.shatteredpixeldungeon.items.food.Berry;
-import com.shatteredpixel.shatteredpixeldungeon.items.food.Bonster;
+import com.shatteredpixel.shatteredpixeldungeon.items.food.EnergyDrink;
 import com.shatteredpixel.shatteredpixeldungeon.items.food.Bungeoppang;
 import com.shatteredpixel.shatteredpixeldungeon.items.food.ChargrilledMeat;
 import com.shatteredpixel.shatteredpixeldungeon.items.food.ChocoCoin;
@@ -51,7 +51,7 @@ public class HornMenu {
 		//피와 매혹
 		if (m instanceof Succubus || m instanceof VampireBride || m instanceof VampireShade) return new StrawberryMilk();
 		//전기로 움직이는 것
-		if (m instanceof DM100 || m instanceof DM200 || m instanceof Elemental.ShockElemental) return new Bonster();
+		if (m instanceof DM100 || m instanceof DM200 || m instanceof Elemental.ShockElemental) return new EnergyDrink();
 		if (Char.hasProp( m, Char.Property.ICY ))                                       return new FrozenCarpaccio();
 		if (Char.hasProp( m, Char.Property.FIERY ))                                     return new ChargrilledMeat();
 		//앞날을 점치고 주문을 외는 것

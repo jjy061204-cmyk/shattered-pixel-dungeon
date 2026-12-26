@@ -1,5 +1,5 @@
-# 기사단장의 검술 넷이 저마다 다르게 휘두르는 검격 (12-26, 사용자 요청) → effects/sword/<이름>.png. 실제 무기 그림은 코드(effects/SwordStyleFX)가 돌리고, 여기는 칼바람과 베인 자국만
-#  +x가 적 쪽, 휘두르기(arc)는 영웅 몸이 가운데 · 자국(cut)은 적이 가운데. 북부 강철빛 · 남부 호박빛 · 동방 달빛 · 왕실 금빛
+# 기사단장의 검술 다섯이 저마다 다르게 휘두르는 검격 (12-26, 사용자 요청) → effects/sword/<이름>.png. 실제 무기 그림은 코드(effects/SwordStyleFX)가 돌리고, 여기는 칼바람과 베인 자국만
+#  +x가 적 쪽, 휘두르기(arc)는 영웅 몸이 가운데 · 자국(cut)은 적이 가운데. 북부 강철빛 · 남부 호박빛 · 동방 달빛 · 왕실 금빛 · 서부 바닷빛
 from eng import *
 def like(c): e = C(c.w, c.h, c.ss); e.deg, e.mir, e.z, e.o = c.deg, c.mir, c.z, c.o; return e
 def install(fx):
@@ -72,3 +72,23 @@ def install(fx):
         f = 1 - clamp((t - .7) / .3); g = ease(t / .4)                                       # 둘레에 늘어서는 방패 여덟
         for j in range(8): on = clamp(g * 10 - j * 1.1); a = -math.pi / 2 + j * TAU / 8; x, y = pol(50 + 16 * (1 - on), a); c.at(x, y, 0, .42 + .2 * (1 - on)); (on > .05) and crest(c, 27, on * f * (.8 + .2 * math.sin(t * 14 - j)))
         c.at(); c.ring(50 * g, .8, .6 * f); c.ring(64 * ease(t), 1.4 * (1 - t), .7 * (1 - t)); c.glow(0, 0, 60, .3 * f * g)
+    # ── 서부 쌍검: 짧고 두툼한 물결 같은 획, 날 끝에서 튀는 물방울 (12-26)
+    def drops(c, t, n, R, a0, a1, seed):
+        for j in range(n): u = (j + RA(j, seed)) / n; z = clamp(t * 1.7 - u * .5); a = a0 + (a1 - a0) * u; r = R + 15 * ease(z) * (.5 + RA(j, seed + 1)); (0 < z < 1) and c.disc(r * math.cos(a), r * math.sin(a) + 9 * z * z, (1.7 - .8 * RA(j, seed + 2)) * (1 - z) ** .5 + .3, .95 * (1 - z) ** .4)
+    @fx('t_arc', 124, 124, 9, .028, 'sea', dirs=9, mirror=True)
+    def _(c, t, i):
+        h, q, s = sweep(c, t, D(-108), D(44), 44, 14, .36, .82); c.moon(52, 2.4 * (1 - q), D(-92) + .7 * q, s - .22, .8 * (1 - q) ** .5); c.moon(35, 4.6 * (1 - q), D(-88) + .8 * q, s - .3, .5 * (1 - q) ** .5, tail=.1); (t < .45) and c.spark(45 * math.cos(s), 45 * math.sin(s), 9, 1, s); drops(c, t, 7, 46, D(-90), D(36), 3)
+    @fx('t_cut', 92, 92, 9, .03, 'sea', dirs=17)
+    def _(c, t, i): f = 1 - clamp((t - .25) / .75); L = 42 * ease(t / .25); w = 5.4 * f; P = [(L * u, 3.2 * math.sin(math.pi * u) * f - w * (1 - abs(u)) ** .8) for u in np.linspace(-1, 1, 15)]; Q = [(L * u, 3.2 * math.sin(math.pi * u) * f + w * (1 - abs(u)) ** .8) for u in np.linspace(-1, 1, 15)]; c.poly(P + Q[::-1], .56); c.line([(L * .92 * u, 3.2 * math.sin(math.pi * u * .92) * f) for u in np.linspace(-1, 1, 15)], 1.6 * f + .3, f ** .3); burst(c, t, 6, 5, 25, 4, 1.2, .95, 23, kind='disc')
+    @fx('t_cross', 116, 116, 12, .03, 'sea', dirs=17)
+    def _(c, t, i):
+        f = 1 - clamp((t - .34) / .66); o = 1 + .22 * ease(t)
+        for sg in (1, -1): c.at(0, 0, sg * D(47)); L = 50 * ease((t - (.0 if sg > 0 else .05)) / .2); w = 6.4 * f; c.poly([(-L, 0), (0, w), (L, 0), (0, -w)], .5); c.poly([(-L, 0), (0, w * .45), (L, 0), (0, -w * .45)], .94); c.line([(-L * .8, sg * 6.5 * o), (L * .7, sg * 6.5 * o)], .8, .55 * f)
+        c.at(); (t < .55) and c.spark(0, 0, 24 * (1 - t / .55), 1, D(45)); c.ring(8 + 24 * ease(t), 1.3 * (1 - t) + .3, .7 * (1 - t) ** .7, D(-60), D(60)); c.ring(8 + 24 * ease(t), 1.3 * (1 - t) + .3, .7 * (1 - t) ** .7, D(120), D(240)); burst(c, t, 11, 7, 44, 5, 1.5, .95, 31, kind='disc')
+    @fx('t_spin', 148, 148, 13, .032, 'sea', ss=3)
+    def _(c, t, i):
+        h = ease(t / .7, 1.4); q = clamp((t - .42) / .58)                                # 두 갈래 칼바람이 마주 보고 한 바퀴
+        for k in (0, 1): a0 = D(-90) + k * math.pi; s = a0 + D(400) * h; e = max(a0, s - D(165) * (1 - q * .85)); c.moon(56, 15 * (1 - q) ** .6 + .3, e, s, 1 - .35 * q); c.moon(64, 2.6 * (1 - q), e + .3, s - .2, .75 * (1 - q) ** .5); c.moon(39, 3.4 * (1 - q), e + .4, s - .3, .5 * (1 - q) ** .5); (t < .7) and c.spark(56 * math.cos(s), 56 * math.sin(s), 9, 1, s); drops(c, clamp(t * 1.1), 6, 58, a0, a0 + math.pi, 41 + k)
+    @fx('t_wheel', 44, 44, 6, .028, 'sea')
+    def _(c, t, i): f = 1 - t; [c.moon(17, 5.5 * f + .3, D(a) + t * 2, D(a + 130) + t * 2, .62 * f ** .6) for a in (0, 180)]
+

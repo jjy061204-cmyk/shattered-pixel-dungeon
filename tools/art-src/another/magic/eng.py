@@ -12,7 +12,7 @@ LAD = dict(
  eclipse=['4a1488', '6c20b4', '943ce0', 'bc6cf8', 'e0b0ff', 'fdf4ff'], void=['06030a', '100818', '1e0e30', '341a50', '6c34a0', 'd8a0ff'], dust=['37322b', '554d41', '776d5e', '9a8f7c', 'bcb29c', 'e2dac8'], cloud=['1c202a', '2e3442', '464e62', '667086', '8e98ae', 'c0c8da'], sand=['5c4424', '7e6032', 'a27e44', 'c49e58', 'debe7a', 'f4dea6'],
  rock=['2c221c', '4a3c32', '6c5a4a', '8e7862', 'b29a7c', 'd8c8a8'],
  gold=['c88410', 'dc9c18', 'f0b828', 'ffd048', 'ffe88c', 'fffce0'], amber=['e06810', 'f08018', 'fc9c28', 'ffb848', 'ffdc88', 'fff8dc'],
- moon=['6838d8', '8050ec', '9c70fc', 'b896ff', 'd8c4ff', 'fcf8ff'], blade=['5890cc', '70a8dc', '90c0ec', 'b0d6f8', 'd8eefc', 'ffffff'],
+ sea=['0c7c90', '159ca8', '28bcba', '58d8cc', 'a4f2e4', 'f0fffb'], moon=['6838d8', '8050ec', '9c70fc', 'b896ff', 'd8c4ff', 'fcf8ff'], blade=['5890cc', '70a8dc', '90c0ec', 'b0d6f8', 'd8eefc', 'ffffff'],
  iron=['2a3448', '4c5c78', '7888a4', 'a4b2c8', 'd0dae8', 'ffffff'], hilt=['4a2c08', '7c500f', 'b07c1c', 'e0ac34', 'fcd868', 'fff8d0'], frost=['285c98', '4484c0', '6cb0e4', '9cd6fa', 'd0f2ff', 'ffffff'])
 ALP = (.20, .26, .33, .42, .54, .70); CUT = (.13, .27, .42, .57, .72, .87); LW = 1.45; LMIN = 1.75
 hx = lambda s: tuple(int(s[i:i + 2], 16) for i in (0, 2, 4))

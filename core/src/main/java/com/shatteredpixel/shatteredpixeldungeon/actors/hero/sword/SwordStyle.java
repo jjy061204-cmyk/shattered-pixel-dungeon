@@ -20,7 +20,8 @@ public enum SwordStyle {
 	NORTH( HeroSubClass.NONE,         0xC8D4E4, 6 ),   //북부 제식 검술
 	SOUTH( HeroSubClass.SOUTH_SWIFT,  0xFFB45A, 7 ),   //남부 쾌검술
 	EAST ( HeroSubClass.EAST_IAI,     0xB8A0F0, 7 ),   //동방 발도술
-	ROYAL( HeroSubClass.ROYAL_GUARD,  0xF0D060, 4 );   //왕실 근위 검술
+	ROYAL( HeroSubClass.ROYAL_GUARD,  0xF0D060, 4 ),   //왕실 근위 검술
+	TWIN ( HeroSubClass.TWIN_BLADES,  0x62DCCC, 7 );   //서부 쌍검술 (12-26, 사용자가 고름)
 
 	public final HeroSubClass sub;
 	public final int color, focusTurns;
