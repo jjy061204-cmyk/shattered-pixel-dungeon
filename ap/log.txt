@@ -1,0 +1,113 @@
+Note: /home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/SPD-classes/src/main/java/com/watabou/noosa/TextInput.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+Note: /home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/desktop/src/main/java/com/shatteredpixel/shatteredpixeldungeon/AutoPlay.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+[Controllers] added manager for application, 1 managers active
+[GAME] @@ 당신은 던전의 25층으로 올라왔다.
+[GAME] @@ 던전의 1층으로 돌아왔다.
+[GAME] ** 이 층의 지형은 매우 위험해보인다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 초보 탐험가 (6레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 능숙한 탐험가 (12레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 베테랑 탐험가 (18레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 마스터 탐험가 (24레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+AP START p25_champ3 화면층=1 level=SewerLevel feel=TRAPS view=8/8 lvl=28 HT=155 +8
+[GAME] @@ 당신은 왕도로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 성문을 지나자 텅 빈 광장이 나타났다. 한가운데에서 누군가가 당신을 기다리고 있다.
+AP CHAMP ElfArcher 엘프 궁수 체력 520
+[GAME] -- 엘프 궁수: "숲이 떨고 있어. 네가 걸어온 자리마다 풀이 시들었단다." 
+[GAME] ** 뒤따라온 병사들이 궤짝을 쌓아 돌아갈 길을 막았다!
+AP   t21 boss=ElfArcher 520+0/520 enemies=0 taken=0 max=0
+AP   t41 boss=ElfArcher 411+0/520 enemies=0 taken=0 max=0
+AP   t61 boss=ElfArcher 273+0/520 enemies=0 taken=0 max=0
+[GAME] -- 엘프 궁수: "바람이여, 내 화살을 인도해 다오!" 
+AP   t81 boss=ElfArcher 249+0/520 enemies=0 taken=0 max=0
+AP   t101 boss=ElfArcher 220+0/520 enemies=0 taken=6 max=6
+AP   t121 boss=ElfArcher 192+0/520 enemies=0 taken=6 max=6
+AP   t141 boss=ElfArcher 156+0/520 enemies=0 taken=11 max=6
+AP   t161 boss=ElfArcher 103+0/520 enemies=0 taken=11 max=6
+AP   t181 boss=ElfArcher 86+0/520 enemies=0 taken=11 max=6
+AP   t201 boss=ElfArcher 86+0/520 enemies=0 taken=11 max=6
+AP   t221 boss=ElfArcher 86+0/520 enemies=0 taken=11 max=6
+AP   t241 boss=ElfArcher 57+0/520 enemies=0 taken=11 max=6
+AP   t261 boss=ElfArcher 21+0/520 enemies=0 taken=11 max=6
+[GAME] -- 엘프 궁수: "활시위가 끊어졌구나... 바람도 멎었어." 
+[GAME] ** 엘프 궁수은(는) 무릎을 꿇었다. 어떻게 할지 정하기 전에는 성문이 열리지 않을 것이다.
+AP CHAMP 이김 266턴 받은 피해 11 가장 큰 6 갇힘 0 피함 143 기술 {0=71, 1=53, 2=19} 체력 1 NEUTRAL 문 잠김=true 층 잠김=false 체력바=false
+[GAME] ** 성문은 아직 열리지 않는다. 무릎을 꿇은 상대를 어떻게 할지 먼저 정해야 한다.
+AP CHAMP 정하기 전 성문: 창 없음 자리 5
+[GAME] @@ 당신은 왕도로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+AP CHAMP 저장 뒤 무릎=true NEUTRAL 숲의 맹약에 따라 왕국을 돕고 있는 엘프입니다. 백 년 전 던전의 입구가 봉인되는 것을 직접 보았다고 합니다.  벽에 닿을 때까지 멈추지 않는 화살을 쏘고, 하늘에서 화살비를 내리며, 덩굴로 발을 묶습니다. 근접하면 멀리 뛰어 물러납니다.  이 상대는 _전투 불능_ 상태입니다. 다가가 공격하면 _죽일지 보내줄지_ 정할 수 있습니다. 정하기 전에는 성문이 열리지 않습니다. 잠김=false
+AP COIN 창 judge 144x96 화면 400x180 넘침={}
+[GAME] -- 엘프 궁수: "네가 걸어온 자리에도 언젠가 풀이 돋겠지. 숲에 그렇게 전할게." 
+[GAME] 엘프 궁수은(는) 귀환의 주문서를 읽고 성으로 돌아갔다.
+[GAME] ++ 광장 너머의 쇠창살이 올라가고 성문이 열렸다!
+AP CHAMP 보내줌 죽임 0 보냄 1 문 열림=true
+AP CHAMP 결말 창 
+AP COIN 창 end 144x126 화면 400x180 넘침={}
+AP COIN 창 ending 120x99 화면 400x180 넘침={}
+[GAME] @@ 배지 해금: 승리! (옌더의 부적 획득)
+[GAME] @@ 배지 해금: 브론즈 챔피언 (1개 이상의 도전을 활성화하고 클리어)
+[GAME] @@ 배지 해금: 점수 경쟁 전문가 (100,000점 이상 획득한 채로 한 판을 끝냄)
+[GAME] @@ 배지 해금: 초보 모험가 (10판 플레이 혹은 1판 승리)
+AP CHAMP 지상 화면까지 감
+AP DONE
