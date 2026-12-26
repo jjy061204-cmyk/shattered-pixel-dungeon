@@ -191,6 +191,7 @@ public class HeroIcon extends Image {
 	//245~252도 비어 있음 (위와 같음)
 	public static final int STAR_SCHOOL     = 253;
 	public static final int ECLIPSE_SCHOOL  = 254;
+	public static final int WATER_SCHOOL    = 255;
 
 	//모드: 번호로 바로 고르는 아이콘
 	public HeroIcon(int icon){

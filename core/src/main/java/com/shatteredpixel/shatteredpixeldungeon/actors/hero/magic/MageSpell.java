@@ -115,7 +115,17 @@ public enum MageSpell {
 	CONTAGION   ( School.ECLIPSE, 4, 12, Aim.ENEMY, 7, new float[]{ 4, 1.5f, 12, 2.8f } ),
 	SHADE_VEIL  ( School.ECLIPSE, 5, 16, Aim.SELF, 0, null ),
 	SOUL_REAP   ( School.ECLIPSE, 6, 26, Aim.CONE, 3, new float[]{ 8, 3f, 22, 5.2f } ),
-	LONG_NIGHT  ( School.ECLIPSE, 7, 34, Aim.SELF, 0, new float[]{ 5, 1.9f, 14, 3.6f } );
+	LONG_NIGHT  ( School.ECLIPSE, 7, 34, Aim.SELF, 0, new float[]{ 5, 1.9f, 14, 3.6f } ),
+
+	//수류학파 (12-26): 적을 휩쓸어 옮기고 바닥을 물로 적심. 물 위에 서 있으면 마나를 덜 씀. 나중에 더한 학파라 여덟을 표 끝에 둠
+	WATER_JET   ( School.WATER, 0, 9,  Aim.BOLT, 99, new float[]{ 3, 1.3f, 11, 2.6f } ),
+	SURGE       ( School.WATER, 1, 12, Aim.CONE, 4,  new float[]{ 3, 1.1f, 9, 2.2f } ),
+	CLEANSE     ( School.WATER, 2, 14, Aim.SELF, 0,  null ),
+	TIDAL_WAVE  ( School.WATER, 3, 30, Aim.CONE, 7,  new float[]{ 6, 2.4f, 17, 4.3f } ),
+	BUBBLE      ( School.WATER, 4, 14, Aim.ENEMY, 7, new float[]{ 6, 2.2f, 16, 3.8f } ),
+	WATER_CLONE ( School.WATER, 5, 15, Aim.EMPTY, 5, new float[]{ 4, 1.4f, 12, 2.8f } ),
+	MAELSTROM   ( School.WATER, 6, 28, Aim.AREA, 8,  new float[]{ 2, 0.9f, 7, 1.9f } ),
+	WATER_DRAGON( School.WATER, 7, 34, Aim.ENEMY, 8, new float[]{ 9, 3.2f, 23, 5.5f } );
 
 	//조준: 날아가는 것 · 보이는 적 하나 · 빈 자리 · 부채꼴 · 자리(그 둘레) · 자신
 	public enum Aim { BOLT, ENEMY, EMPTY, CONE, AREA, SELF }
@@ -126,8 +136,8 @@ public enum MageSpell {
 	//상급 마법에 필요한 처치한 보스의 수 (4·5번, 6·7번)
 	public static final int[] BOSSES = { 3, 4 };
 
-	//아이콘 그림 (interfaces/mage_spells.png): 한 칸 20x20, 한 줄에 열 칸, 아래 일곱 줄은 바탕 없는 것
-	private static final int ICON = 20, ICON_COLS = 10, ICON_PLAIN = 140;
+	//아이콘 그림 (interfaces/mage_spells.png): 한 칸 20x20, 한 줄에 열 칸, 아래 여덟 줄은 바탕 없는 것
+	private static final int ICON = 20, ICON_COLS = 10, ICON_PLAIN = 160;
 
 	public final School school;
 	public final int order, baseCost, range;
@@ -210,6 +220,9 @@ public enum MageSpell {
 		if (this == STAR_VEIL)        return Messages.get( MageSpell.class, k, MageCast.starVeil( lvl ) );
 		if (this == FROST_ARMOR)      return Messages.get( MageSpell.class, k, MageArts.frostArmor( lvl ) );
 		if (this == STONE_GIANT)      return Messages.get( MageSpell.class, k, min( lvl ), max( lvl ), MageArts.StoneGiant.health( lvl ) );
+		if (this == CLEANSE)          return Messages.get( MageSpell.class, k, MageCast.cleanseShield( lvl ) );
+		if (this == WATER_CLONE)      return Messages.get( MageSpell.class, k, min( lvl ), max( lvl ), MageArts.WaterClone.health( lvl ) );
+		if (this == WATER_DRAGON)     return Messages.get( MageSpell.class, k, min( lvl ), max( lvl ), MageArts.dragonShield( lvl ) );
 		if (dmg == null)              return Messages.get( MageSpell.class, k );
 		return Messages.get( MageSpell.class, k, min( lvl ), max( lvl ) );
 	}

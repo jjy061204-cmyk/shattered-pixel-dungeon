@@ -10,6 +10,9 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic;
 
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.AllyBuff;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.LostInventory;
+import com.shatteredpixel.shatteredpixeldungeon.effects.Splash;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
@@ -91,6 +94,10 @@ public class MageCast {
 	public static int starVeil( int lvl ){ return 4 + lvl; }
 	//학파의 고유 효과: 별 하나마다 +5% · 해로운 효과 하나마다 +10%(셋까지)
 	public static final float STAR_BONUS = 0.05f, CURSE_BONUS = 0.10f;
+	//수류학파: 물 위에 서 있으면 마나 소모 -25%
+	public static final float WATER_SAVE = 0.25f;
+	public static boolean onWater( Hero hero ){ return hero != null && Dungeon.level != null && !hero.flying && hero.pos < Dungeon.level.length() && Dungeon.level.water[hero.pos]; }
+	public static int cleanseShield( int lvl ){ return 6 + 2 * lvl; }
 
 	// ─────────────────────────────── 쓰기 전에
 
@@ -261,7 +268,7 @@ public class MageCast {
 			//제 그림이 바닥이나 몸을 채우는 마법은 마법진을 빼거나 옅게 (겹쳐서 난잡하지 않게)
 			float circle = 0.4f;
 			if (s == MageSpell.JUDGMENT || s == MageSpell.BLADE_RING) circle = 0.9f;
-			if (s == MageSpell.FROST_NOVA || s == MageSpell.EARTHQUAKE || s == MageSpell.WIND_WALK || s == MageSpell.STAR_VEIL || s == MageSpell.DREAD_WHISPER) circle = 0;
+			if (s == MageSpell.FROST_NOVA || s == MageSpell.EARTHQUAKE || s == MageSpell.WIND_WALK || s == MageSpell.STAR_VEIL || s == MageSpell.DREAD_WHISPER || s == MageSpell.CLEANSE) circle = 0;
 			if (s.advanced()) circle = MageArts.circle( s );
 			MageFX.circle( hero.sprite, s.school, circle );
 		}
@@ -303,6 +310,10 @@ public class MageCast {
 			case LIFE_DRAIN:   lifeDrain( hero, cell ); break;
 			case DREAD_WHISPER: whisper( hero ); break;
 			case ECLIPSE:      eclipse( hero, cell ); break;
+			case WATER_JET:    waterJet( hero, cell ); break;
+			case SURGE:        wave( hero, cell, s, 1, 2, FxSheet.Q_WAVE, 170f ); break;
+			case CLEANSE:      cleanse( hero ); break;
+			case TIDAL_WAVE:   wave( hero, cell, s, 2, 4, FxSheet.Q_TIDAL, 200f ); break;
 			default:           MageArts.cast( hero, s, cell ); break;
 		}
 	}
@@ -400,6 +411,97 @@ public class MageCast {
 		WandOfBlastWave.throwChar( ch, t, power, false, false, MAGIC );
 	}
 
+
+	// ─────────────────────────────── 수류학파
+
+	//바닥을 물로 적심 (원작의 물 정령 양조액처럼 — 풀과 잿더미도 물이 되고 불은 꺼짐)
+	static void wet( Iterable<Integer> cells ){
+		Blob fire = Dungeon.level.blobs.get( com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Fire.class ), wall = Dungeon.level.blobs.get( FlameWall.class );
+		for (int c : cells){
+			if (!Dungeon.level.insideMap( c )) continue;
+			if (fire != null) fire.clear( c );
+			if (wall != null) wall.clear( c );
+			if (Dungeon.level.setCellToWater( false, c ) && Dungeon.level.heroFOV[c]) Splash.at( MageFX.floor( c ), 0x5BC1E3, 3 );
+		}
+		Dungeon.observe();
+		GameScene.updateFog();
+	}
+
+	//한 칸과 그 네 이웃
+	static ArrayList<Integer> spot( int cell ){
+		ArrayList<Integer> l = new ArrayList<>();
+		l.add( cell );
+		for (int n : PathFinder.NEIGHBOURS4) l.add( cell + n );
+		return l;
+	}
+
+	private static void waterJet( final Hero hero, int cell ){
+		final int at = new Ballistica( hero.pos, cell, Ballistica.MAGIC_BOLT ).collisionPos;
+		final PointF from = hero.sprite.center(), to = MageFX.middle( at );
+		MageFX.streak( FxSheet.Q_STREAM, from, to, 6, 0.04f, 0.011f );
+		Sample.INSTANCE.play( Assets.Sounds.WATER, 1f, 0.8f );
+		MageFX.after( hero.sprite, 0.08f + 0.011f * PointF.distance( from, to ) / 6, new Callback() {
+			@Override
+			public void call(){
+				MageFX.play( FxSheet.Q_HIT, to );
+				Sample.INSTANCE.play( Assets.Sounds.WATER, 1f, 1.2f );
+				Char ch = Actor.findChar( at );
+				wet( spot( at ) );
+				if (foe( ch )){
+					if (hurt( hero, ch, MageSpell.WATER_JET, 1f )) sweep( ch, hero.pos, ch.pos, 1, false );
+				} else Dungeon.level.pressCell( at );
+				done( hero );
+			}
+		} );
+	}
+
+	//from에서 to로 가는 쪽으로 나란히 떠밀림. slam: 벽이나 다른 적에게 부딪히면 피해와 기절
+	static void sweep( Char ch, int from, int to, int power, boolean slam ){
+		if (!ch.isAlive() || Char.hasProp( ch, Char.Property.IMMOVABLE )) return;
+		int w = Dungeon.level.width(), h = Dungeon.level.height(), dx = to % w - from % w, dy = to / w - from / w, far = Math.max( Math.abs( dx ), Math.abs( dy ) );
+		if (far == 0) return;
+		int x = Math.max( 0, Math.min( w - 1, ch.pos % w + Math.round( dx * 9f / far ) ) ), y = Math.max( 0, Math.min( h - 1, ch.pos / w + Math.round( dy * 9f / far ) ) );
+		if (x + y * w == ch.pos) return;
+		WandOfBlastWave.throwChar( ch, new Ballistica( ch.pos, x + y * w, Ballistica.MAGIC_BOLT ), power, false, slam, MAGIC );
+	}
+
+	//파도와 해일: half만큼 양옆으로 넓은 길을 휩쓸며 적을 한 방향으로 떠밂
+	private static void wave( final Hero hero, final int cell, final MageSpell s, int half, final int power, FxSheet fx, float speed ){
+		final ArrayList<Integer> mid = MageArts.lane( hero, cell, s.range, 0 ), cells = MageArts.lane( hero, cell, s.range, half );
+		final int end = mid.get( mid.size() - 1 );
+		float time = PointF.distance( hero.sprite.center(), MageFX.middle( end ) ) / speed;
+		Sample.INSTANCE.play( Assets.Sounds.WATER, 1f, half > 1 ? 0.5f : 0.7f );
+		if (half > 1) PixelScene.shake( 3, time + 0.2f );
+		MageFX.after( hero.sprite, 0.55f * time, new Callback() {
+			@Override
+			public void call(){
+				Sample.INSTANCE.play( Assets.Sounds.BLAST, half( s ) ? 0.5f : 0.9f, half( s ) ? 1.6f : 0.9f );
+				wet( cells );
+				for (Char ch : MageArts.farFirst( hero, foesIn( cells ) )) if (hurt( hero, ch, s, 1f )) sweep( ch, hero.pos, cell, power, s == MageSpell.TIDAL_WAVE );
+			}
+			private boolean half( MageSpell m ){ return m == MageSpell.SURGE; }
+		} );
+		MageFX.fly( fx, hero.sprite, end, speed, School.WATER.color, new Callback() {
+			@Override
+			public void call(){
+				MageFX.play( FxSheet.Q_HIT, end );
+				done( hero );
+			}
+		} );
+	}
+
+	//정화의 물결: 몸에 걸린 해로운 효과를 씻어 냄
+	private static void cleanse( Hero hero ){
+		for (Buff b : hero.buffs().toArray( new Buff[0] )){
+			if (b.type == Buff.buffType.NEGATIVE && !(b instanceof AllyBuff) && !(b instanceof LostInventory)) b.detach();
+		}
+		shield( hero, cleanseShield( lvl( hero ) ) );
+		body( hero, FxSheet.Q_CLEANSE );
+		wet( area( hero.pos, 1 ) );
+		Sample.INSTANCE.play( Assets.Sounds.WATER, 1f, 1.3f );
+		BuffIndicator.refreshHero();
+		done( hero );
+	}
 
 	// ─────────────────────────────── 무색 마법
 

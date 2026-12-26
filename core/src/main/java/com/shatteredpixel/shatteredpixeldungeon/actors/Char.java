@@ -1053,6 +1053,8 @@ public abstract class Char extends Actor {
 		if (buff( Paralysis.class ) != null) {
 			buff( Paralysis.class ).processDamage(dmg);
 		}
+		//모드: 마도사 수류학파의 물방울 감옥
+		com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageArts.Bubble.onDamaged( this, dmg );
 
 		BrokenSeal.WarriorShield shield = buff(BrokenSeal.WarriorShield.class);
 		if (!(src instanceof Hunger)
