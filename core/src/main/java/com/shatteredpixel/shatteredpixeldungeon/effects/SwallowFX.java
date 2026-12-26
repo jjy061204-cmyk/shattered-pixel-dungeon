@@ -8,6 +8,7 @@ import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
 import com.watabou.noosa.Game;
 import com.watabou.noosa.Image;
+import com.watabou.utils.Callback;
 import com.watabou.utils.PointF;
 
 public class SwallowFX extends Image {
@@ -18,9 +19,17 @@ public class SwallowFX extends Image {
 	private final CharSprite eater;
 	private float time = 0;
 
-	public static void show( CharSprite prey, CharSprite eater ){
-		if (prey == null || !prey.visible || prey.parent == null) return;
-		GameScene.effect( new SwallowFX( prey, eater ) );
+	private Callback gulped;
+
+	//gulped: 다 삼킨 순간 (그림을 보여 줄 수 없으면 곧바로)
+	public static void show( CharSprite prey, CharSprite eater, Callback gulped ){
+		if (prey == null || !prey.visible || prey.parent == null){
+			gulped.call();
+			return;
+		}
+		SwallowFX fx = new SwallowFX( prey, eater );
+		fx.gulped = gulped;
+		GameScene.effect( fx );
 	}
 
 	private SwallowFX( CharSprite prey, CharSprite eater ){
@@ -54,6 +63,7 @@ public class SwallowFX extends Image {
 		if (time >= PULL){
 			if (eater.parent != null) eater.emitter().burst( Speck.factory( Speck.STEAM ), 3 );
 			killAndErase();
+			gulped.call();
 			return;
 		}
 		put( time / PULL );

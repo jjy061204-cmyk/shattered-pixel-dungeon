@@ -58,6 +58,7 @@ import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
 import com.shatteredpixel.shatteredpixeldungeon.windows.WndBag;
 import com.watabou.noosa.audio.Sample;
 import com.watabou.utils.Bundle;
+import com.watabou.utils.Callback;
 
 import java.util.ArrayList;
 
@@ -181,15 +182,22 @@ public class HornOfPlenty extends Artifact {
 		}
 	};
 
-	private void swallow( Hero hero, Mob mob ){
+	private void swallow( final Hero hero, Mob mob ){
 		charge -= SWALLOW_COST;
 		refreshImage();
 		{ Talent.onArtifactUsed(hero); CollectorBonus.onUse(hero, HornOfPlenty.class); }
 		Invisibility.dispel(hero);
-		Food dish = HornMenu.dish(mob);
+		final Food dish = HornMenu.dish(mob);
+		final boolean room = dish.collect();
 
 		hero.sprite.zap(mob.pos);
-		SwallowFX.show(mob.sprite, hero.sprite);
+		SwallowFX.show(mob.sprite, hero.sprite, new Callback() {
+			@Override
+			public void call() {
+				//삼키고 나서 음식이 나옴
+				if (room) GameScene.pickUp(dish, hero.pos);
+			}
+		});
 		Sample.INSTANCE.play(Assets.Sounds.DRINK, 1f, 0.55f);
 		Sample.INSTANCE.playDelayed(Assets.Sounds.EAT, 0.35f, 1f, 0.8f);
 
@@ -199,8 +207,7 @@ public class HornOfPlenty extends Artifact {
 		mob.die(mob instanceof Ghoul ? Ghoul.GhoulLifeLink.class : hero);
 		if (mob.sprite != null) mob.sprite.killAndErase();
 
-		if (dish.collect()) GameScene.pickUp(dish, hero.pos);
-		else                Dungeon.level.drop(dish, hero.pos).sprite.drop();
+		if (!room) Dungeon.level.drop(dish, hero.pos).sprite.drop();
 		hero.busy();
 		hero.spendAndNext(1f);
 		updateQuickslot();
