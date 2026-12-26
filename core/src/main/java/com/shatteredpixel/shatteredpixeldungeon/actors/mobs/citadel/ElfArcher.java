@@ -22,7 +22,7 @@ public class ElfArcher extends Champion {
 
 	{
 		spriteClass = CitadelSprites.ElfArcher.class;
-		hp( 650 );
+		hp( 520 );
 		defenseSkill = 30;
 	}
 

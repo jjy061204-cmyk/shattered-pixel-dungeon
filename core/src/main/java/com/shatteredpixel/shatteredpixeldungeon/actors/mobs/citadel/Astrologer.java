@@ -29,7 +29,7 @@ public class Astrologer extends Champion {
 
 	{
 		spriteClass = CitadelSprites.Astrologer.class;
-		hp( 700 );
+		hp( 580 );
 		defenseSkill = 23;
 	}
 

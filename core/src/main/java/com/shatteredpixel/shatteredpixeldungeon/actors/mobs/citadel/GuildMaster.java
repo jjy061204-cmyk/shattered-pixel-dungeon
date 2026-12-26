@@ -29,7 +29,7 @@ public class GuildMaster extends Champion {
 
 	{
 		spriteClass = CitadelSprites.GuildMaster.class;
-		hp( 700 );
+		hp( 800 );
 		defenseSkill = 30;
 	}
 
