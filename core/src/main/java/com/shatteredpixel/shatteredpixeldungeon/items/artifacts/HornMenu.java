@@ -10,6 +10,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.DM100;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.DM200;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Elemental;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.GooSpawn;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Guard;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mimic;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Monk;
@@ -57,15 +58,16 @@ public class HornMenu {
 		if (m instanceof Shaman || m instanceof Warlock || m instanceof Elemental)      return new FortuneCookie();
 		//금화에 눈이 먼 것
 		if (m instanceof Thief || m instanceof Mimic)                                   return new ChocoCoin();
+		if (m instanceof Monk)                                                          return new CupCoffee();
+		if (m instanceof Guard)                                                         return new SmallRation();
+		if (Char.hasProp( m, Char.Property.DEMONIC ))                                   return new MysteryMeat();
 		//뼈를 고아 낸 우유
 		if (Char.hasProp( m, Char.Property.UNDEAD ))                                    return new BananaMilk();
 		//돌과 흙을 틀 삼아 구움
 		if (Char.hasProp( m, Char.Property.INORGANIC ))                                 return new Bungeoppang();
-		if (m instanceof Monk)                                                          return new CupCoffee();
 		if (m instanceof Swarm || m instanceof Bee)                                     return new Berry();
 		if (OilKit.isBeast( m ))                                                        return new ChargrilledMeat();
-		if (Char.hasProp( m, Char.Property.DEMONIC ))                                   return new MysteryMeat();
-		//놀과 간수처럼 도시락을 지니고 다니는 것
+		//놀처럼 도시락을 지니고 다니는 것
 		return new SmallRation();
 	}
 }

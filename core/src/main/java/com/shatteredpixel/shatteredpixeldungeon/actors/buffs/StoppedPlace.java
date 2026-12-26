@@ -164,7 +164,6 @@ public class StoppedPlace extends Buff {
 
 		{
 			type = buffType.NEGATIVE;
-			announced = true;
 		}
 
 		private int stored = 0;

@@ -54,7 +54,7 @@ public class Foretold {
 			if (!(a instanceof Mob)) continue;
 			Mob m = (Mob) a;
 			if (m.alignment != Char.Alignment.ENEMY || !m.isAlive() || m.sprite == null || m.paralysed > 0
-					|| m.state == m.PASSIVE || m.state == m.SLEEPING || !Dungeon.level.heroFOV[m.pos]) continue;
+					|| m.state == m.PASSIVE || m.state == m.SLEEPING || Dungeon.level.distance( m.pos, hero.pos ) > 12) continue;
 			all.add( new Foretold( m ) );
 		}
 		if (all.isEmpty()) return all;
@@ -77,6 +77,8 @@ public class Foretold {
 
 		ArrayList<Foretold> seen = new ArrayList<>();
 		for (Foretold f : all){
+			//보이지 않는 적은 다른 적의 길을 막는지만 셈하고 보여 주지 않음
+			if (!Dungeon.level.heroFOV[f.homePos]) continue;
 			if (f.cell == f.homePos) f.cell = -1;
 			if (f.cell != -1 || f.blow != NONE) seen.add( f );
 		}
@@ -92,7 +94,7 @@ public class Foretold {
 		boolean inView = foe != null && mob.fieldOfView[foe.pos] && foe.invisible <= 0;
 
 		if (mob.state == mob.HUNTING && inView && !mob.isCharmedBy( foe ) && mob.canAttack( foe )){
-			if (foe == hero && !telegraphs()) blow = Char.foreseeHit( mob, hero, accuracy( hero ) ) ? HIT : MISS;
+			if (foe == hero && Dungeon.level.heroFOV[homePos] && !telegraphs()) blow = Char.foreseeHit( mob, hero, accuracy( hero ) ) ? HIT : MISS;
 			at = Float.MAX_VALUE;
 			return;
 		}
