@@ -1,0 +1,54 @@
+Note: /home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/SPD-classes/src/main/java/com/watabou/noosa/TextInput.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+Note: /home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/desktop/src/main/java/com/shatteredpixel/shatteredpixeldungeon/AutoPlay.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+[Controllers] added manager for application, 1 managers active
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] @@ 던전의 3층으로 돌아왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 초보 탐험가 (6레벨 도달)
+AP START n03_summonarts SewerLevel 도전=0
+AP SARTS 능력 이차원의 문 강제 계약 전설 현현 소환수 5
+AP CHECK 좋음 문: 열림 이차원의 문 | 주머니쥐(E) 4992/5000@1,-1 | 주머니쥐(E) 5000/5000@1,0
+[GAME] @@ 던전의 3층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+AP CHECK 좋음 문: 저장 뒤 유지 이차원의 문
+AP CHECK 좋음 문: 닫힘, 맞은 적 1 | 주머니쥐(E) 4894/5000@1,-1 | 주머니쥐(E) 5000/5000@1,0
+[GAME] @@ 배지 해금: 초보 몬스터 사냥꾼 (한 판에 적 10마리 처치)
+[GAME] ** 아직 저항이 너무 강하다. 체력이 70% 이하여야 한다.
+AP CHECK 좋음 계약: 팔팔한 적은 안 됨 100.0
+[GAME] ++ 놀 정찰병이(가) 23턴 동안 당신의 소환수가 되었다!
+AP CHECK 좋음 계약: 맺음 | 하수구 게(E) 298/300@2,1 쫓음 | 놀 정찰병(A) 96/100@1,0 쫓음 강제 계약
+AP SARTS 계약 세 턴 뒤 | 하수구 게(E) 296/300@2,1 쫓음 | 놀 정찰병(A) 87/100@1,0 쫓음 강제 계약
+[GAME] ++ 계약이 끝나 놀 정찰병이(가) 1성 시공의 결정 1개로 변했다.
+AP CHECK 좋음 계약: 끝나고 결정 0→1 | 하수구 게(E) 265/300@-2,1 쫓음
+[GAME] @@ 별빛 마녀 루나리스이(가) 12턴 동안 이 세계에 나타났다!
+[GAME] 별빛 마녀 루나리스: "반짝~ 별들이 오늘은 네 편이래!"
+AP CHECK 문제 전설: 별빛 마녀 루나리스 147/147 레벨 26 기술 [SMS_LUN_VEIL, SMS_LUN_CURSE, SMK_R_VIGOR] 나와 있는 수 0 충전 50.2
+AP SARTS 전설 세 턴 뒤 | 주머니쥐(E) 2859/3000@0,0 쫓음 주술에 걸림 | 별빛 마녀 루나리스(A) 147/147@-1,0 쫓음 테이머의 동료 현현 방어막
+AP CHECK 좋음 전설: 쓰러져도 소환서에 안 들어감 5→5
+AP COIN 창 전설 고르기 120x113 화면 135x300 넘침={}
+[GAME] @@ 별빛 마녀 루나리스이(가) 18턴 동안 이 세계에 나타났다!
+[GAME] 별빛 마녀 루나리스: "반짝~ 별들이 오늘은 네 편이래!"
+AP CHECK 좋음 전설: 골라 부름 | 별빛 마녀 루나리스(A) 141/141@-1,0 쫓음 테이머의 동료 현현 | 주머니쥐(E) 2791/3000@0,0 쫓음 주술에 걸림 실명
+[GAME] 별빛 마녀 루나리스이(가) 이차원으로 돌아갔다.
+AP CHECK 좋음 전설: 시간이 지나 돌아감 | 주머니쥐(E) 2261/3000@-1,-1 쫓음 | 놀 정찰병(E) 12/12@-18,-18
+AP COIN 창 ability0 120x140 화면 135x300 넘침={}
+AP COIN 창 ability1 120x146 화면 135x300 넘침={}
+AP COIN 창 ability2 120x133 화면 135x300 넘침={}
+AP COIN 창 choose 123x139 화면 135x300 넘침={}
+AP SARTS 끝 문제 1
+AP DONE
