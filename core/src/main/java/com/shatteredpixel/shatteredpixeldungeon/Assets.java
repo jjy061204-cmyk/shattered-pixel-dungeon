@@ -26,6 +26,7 @@ public class Assets {
 	public static class Effects {
 		public static final String DRAGON_FX = "effects/dragon_fx.png";
 		//영혼의 마법궁
+		public static final String STILL_SAND     = "effects/still_sand.png";        //모드: 모래시계 '멈춘 자리' 48x48 여섯 장 (tools/art-src/collector/omens.py)
 		public static final String VIOLET_RING    = "effects/violet_ring.png";       //모드: 소환사 갑옷 능력 (tools/art-src/saved_fx/arcane_big_ring 1판)
 		public static final String DIMENSION_GATE = "effects/dimension_gate.png";    //모드: 이차원의 문 (tools/art-src/summoner/gate.py)
 		public static final String ARCANE_HIT = "effects/arcane_hit.png";
@@ -128,6 +129,7 @@ public class Assets {
 	public static class Interfaces {
 		public static final String EXCALIBUR_SEAL = "interfaces/excalibur_seal.png";
 		public static final String GACHA = "interfaces/gacha.png";
+		public static final String FORESIGHT = "interfaces/foresight.png"; //모드: 예지의 부적 표식 9x9 두 장 — 맞음·빗나감 (tools/art-src/collector/omens.py)
 		public static final String COIN = "interfaces/coin.png";           //모드: 운명의 동전 44x44 16장 (앞면 태양 → 뒷면 달 → 앞면, tools/art-src/coin/coin_px.py)
 		public static final String CASINO_UI = "interfaces/casino_ui.png"; //전구 빛무리·카지노 단추·결과 띠·펠트 판·그림자·작은 동전 (슬롯머신 창도 씀)
 		public static final String SLOTS = "interfaces/slots.png";
@@ -438,7 +440,6 @@ public class Assets {
 		public static final String LARVA    = "sprites/larva.png";
 		public static final String GHOST    = "sprites/ghost.png";
 		public static final String ROSE_SPIRIT = "sprites/rose_spirit.png";
-		public static final String FEAST    = "sprites/feast.png";   //모드: 유물수집가의 만찬 (tools/art-src/collector/feast.py)
 		public static final String MAKER    = "sprites/wandmaker.png";
 		public static final String TROLL    = "sprites/blacksmith.png";
 		public static final String IMP      = "sprites/imp.png";

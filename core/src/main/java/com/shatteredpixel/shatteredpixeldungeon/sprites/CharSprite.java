@@ -282,6 +282,7 @@ public class CharSprite extends MovieClip implements Tweener.Listener, MovieClip
 	//모드: 그림만 빌려 쓸 때 (PhantomRun)
 	public Animation gait(){ return run != null ? run : idle; }
 	public Animation strike(){ return attack != null ? attack : gait(); }
+	public Animation rest(){ return idle; }
 
 	//모드: 동료의 등에 탄 만큼 몸을 띄움 (테이머 '맹수 기승'). 픽셀, 0이면 원래대로
 	private float lifted = 0;

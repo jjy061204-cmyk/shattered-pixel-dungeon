@@ -59,6 +59,9 @@ public class GreatCrab extends Crab {
 
 	private int moving = 0;
 
+	//모드: 다음 걸음은 쉬는 차례인지 (예지의 부적)
+	boolean resting(){ return moving >= 2; }
+
 	@Override
 	protected boolean getCloser( int target ) {
 		//this is used so that the crab remains slower, but still detects the player at the expected rate.
