@@ -122,7 +122,7 @@ public class Saint extends Champion {
 	@Override
 	public void damage( int dmg, Object src ) {
 		super.damage( dmg, src );
-		if (isAlive() && (orbs == 0 && HP <= HT * 0.7f || orbs == 1 && HP <= HT * 0.35f)){
+		if (isAlive() && !downed() && (orbs == 0 && HP <= HT * 0.7f || orbs == 1 && HP <= HT * 0.35f)){
 			orbs++;
 			yell( Messages.get( this, "orbs" ) );
 			int n = 0;

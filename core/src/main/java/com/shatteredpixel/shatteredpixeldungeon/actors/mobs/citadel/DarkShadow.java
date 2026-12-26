@@ -75,6 +75,8 @@ import com.shatteredpixel.shatteredpixeldungeon.effects.FloatingText;
 import com.shatteredpixel.shatteredpixeldungeon.effects.FxSheet;
 import com.shatteredpixel.shatteredpixeldungeon.effects.MageFX;
 import com.shatteredpixel.shatteredpixeldungeon.effects.PhantomRun;
+import com.shatteredpixel.shatteredpixeldungeon.effects.SheetFX;
+import com.shatteredpixel.shatteredpixeldungeon.effects.VampireFX;
 import com.shatteredpixel.shatteredpixeldungeon.effects.VioletRingFX;
 import com.shatteredpixel.shatteredpixeldungeon.effects.particles.ShadowParticle;
 import com.shatteredpixel.shatteredpixeldungeon.effects.particles.SmokeParticle;
@@ -124,7 +126,6 @@ import com.watabou.noosa.audio.Sample;
 import com.watabou.noosa.tweeners.AlphaTweener;
 import com.watabou.utils.Bundle;
 import com.watabou.utils.PathFinder;
-import com.watabou.utils.PointF;
 import com.watabou.utils.Random;
 
 import java.util.ArrayList;
@@ -303,6 +304,7 @@ public class DarkShadow extends Champion implements ChampionStrike.PhantomHost {
 		if (known == null){
 			known = new ArrayList<>();
 			Hero h = Dungeon.hero;
+			if (h == null) return known;   //게임 밖의 도감
 			ofClass( h, known );
 			Trick sub = ofSub( h ), armor = ofArmor( h.armorAbility );
 			if (sub != null) known.add( sub );
@@ -369,7 +371,7 @@ public class DarkShadow extends Champion implements ChampionStrike.PhantomHost {
 	public String description() {
 		String list = "";
 		for (Trick t : known()) list += (list.isEmpty() ? "" : ", ") + "_" + title( t ) + "_";
-		return super.description() + "\n\n" + Messages.get( this, "knows", list );
+		return list.isEmpty() ? super.description() : super.description() + "\n\n" + Messages.get( this, "knows", list );
 	}
 
 	// ───── 기술을 쓰는 차례 ─────
@@ -467,7 +469,7 @@ public class DarkShadow extends Champion implements ChampionStrike.PhantomHost {
 		stance = turns + 1;
 		soaked = 0;
 		combo = 0;
-		if (sprite != null && Dungeon.level.heroFOV[pos]) MageFX.play( FxSheet.N_BASH, sprite.center() );
+		if (sprite != null && Dungeon.level.heroFOV[pos]) MageFX.play( FxSheet.R_OATH, sprite.center() );
 		Sample.INSTANCE.play( Assets.Sounds.HIT_PARRY, 1f, 0.7f );
 		spend( TICK );
 		return true;
@@ -496,6 +498,12 @@ public class DarkShadow extends Champion implements ChampionStrike.PhantomHost {
 	private ChampionStrike cut( Style s, int range, float degrees, int min, int max, FxSheet fx, Way way ){
 		step();
 		return aim( s, cone( enemy.pos, range, degrees ), min, max, 0 ).fx( fx, way, pos, enemy.pos );
+	}
+
+	//피의 검: 내려베기와 올려베기를 번갈아
+	private void sweep( int i, int range, float degrees ){
+		step();
+		aim( Style.BLOOD, cone( enemy.pos, range, degrees ), 26, 38, 0 ).art( i % 2 == 0 ? Art.BLOOD_DOWN : Art.BLOOD_UP, pos, enemy.pos ).drain( 0.3f );
 	}
 
 	//곧은 줄
@@ -588,7 +596,7 @@ public class DarkShadow extends Champion implements ChampionStrike.PhantomHost {
 			}
 			ChampionStrike c = first ? aim( s, path, Math.round( min * k ), Math.round( max * k ), extra )
 					: ChampionStrike.aim( this, s, path, Math.round( min * k ), Math.round( max * k ), extra );
-			c.fx( FxSheet.E_LINES, Way.STREAK, a, b ).herd();
+			c.herd( a, b );
 			first = false;
 		}
 		return true;
@@ -596,7 +604,7 @@ public class DarkShadow extends Champion implements ChampionStrike.PhantomHost {
 
 	private void shield( int n ){
 		Buff.affect( this, Barrier.class ).setShield( n );
-		if (sprite != null && Dungeon.level.heroFOV[pos]) MageFX.play( FxSheet.A_ARMOR, sprite.center() );
+		if (sprite != null && Dungeon.level.heroFOV[pos]) new SheetFX( FxSheet.A_ARMOR ).on( sprite, 0, 0 ).fade( 0.6f ).show();
 	}
 
 	private void mend( int n ){
@@ -1043,36 +1051,37 @@ public class DarkShadow extends Champion implements ChampionStrike.PhantomHost {
 				ArrayList<Integer> path = line( e, 14 );
 				if (path.isEmpty()) return false;
 				cast();
-				aim( Style.BLOOD, path, 28, 40, 0 ).fx( FxSheet.S_CUT, Way.STREAK, pos, end( path ) ).drain( 0.4f ).bleed( 6 );
+				aim( Style.BLOOD, path, 28, 40, 0 ).art( Art.BLOOD_LANCE, pos, end( path ) ).drain( 0.4f ).bleed( 6 );
 				return true;
 			}
 			case BLOOD_DIVE: {
 				if (rooted) return false;
-				aim( Style.BLOOD, ring( e, 0, 1 ), 32, 46, 0 ).art( Art.LAND, pos, e ).leap( e ).drain( 0.4f );
+				aim( Style.BLOOD, ring( e, 0, 1 ), 32, 46, 0 ).art( Art.BLOOD_SLAM, pos, e ).leap( e ).drain( 0.4f );
 				return true;
 			}
 			case BLOOD_BLADE:
-				cut( Style.BLOOD, 3, 110, 26, 38, FxSheet.S_ARC, Way.ARC ).drain( 0.3f );
+				sweep( i, 3, 110 );
 				return true;
 			case HEART_PIERCE: {
 				ArrayList<Integer> path = line( e, 24 );
 				if (path.isEmpty()) return false;
 				cast();
-				aim( Style.BLOOD, second ? wide( path ) : path, 44, 62, 1 ).fx( FxSheet.S_CUT, Way.STREAK, pos, end( path ) ).drain( 0.4f );
+				aim( Style.BLOOD, second ? wide( path ) : path, 44, 62, 1 ).art( Art.BLOOD_STAKE, pos, end( path ) ).drain( 0.4f );
 				return true;
 			}
 			case CRIMSON_CROWN:
 				mend( HT / 20 );
+				if (sprite != null && Dungeon.level.heroFOV[pos]) VampireFX.onBig( sprite, VampireFX.B_AURA, 0.62f, 0.8f );
 				cast();
 				aim( Style.BLOOD, spots( second ? 6 : 4, 3, 1 ), 28, 42, 1 ).drain( 0.3f );
 				return true;
 			case LIFELINE:
-				if (i < end) cut( Style.BLOOD, 2, 140, 26, 38, FxSheet.S_ARC, Way.ARC ).drain( 0.3f );
+				if (i < end) sweep( i, 2, 140 );
 				else {
 					step();
 					ArrayList<Integer> path = line( enemy.pos, 4 );
 					if (path.isEmpty()) return false;
-					aim( Style.BLOOD, path, 36, 52, 0 ).fx( FxSheet.S_THRUST, Way.TURN, pos, end( path ) ).drain( 0.3f );
+					aim( Style.BLOOD, path, 36, 52, 0 ).art( Art.BLOOD_THRUST, pos, enemy.pos ).drain( 0.3f );
 				}
 				return true;
 
@@ -1112,7 +1121,7 @@ public class DarkShadow extends Champion implements ChampionStrike.PhantomHost {
 				cut( Style.ETHER, 3, 90, 26, 38, FxSheet.A_SLASH, Way.TURN );
 				return true;
 			case AURORA:
-				aim( Style.ETHER, cone( e, 6, 70 ), 34, 50, 1 ).fx( FxSheet.E_VOID, Way.TURN, pos, e );
+				aim( Style.ETHER, cone( e, 6, 70 ), 34, 50, 1 ).art( Art.AURORA, pos, e );
 				return true;
 			case FORMS:
 				step();
@@ -1129,7 +1138,7 @@ public class DarkShadow extends Champion implements ChampionStrike.PhantomHost {
 					if (path.isEmpty()) return false;
 					anchor = end( path );
 					cast();
-					aim( Style.ETHER, path, 28, 42, 0 ).fx( FxSheet.S_CUT, Way.STREAK, pos, anchor );
+					aim( Style.ETHER, path, 28, 42, 0 ).art( Art.ETHER_BOLT, pos, anchor );
 					return true;
 				}
 				//점토가 꽂힌 자리로 옮겨 가 둘레를 벰
@@ -1151,23 +1160,23 @@ public class DarkShadow extends Champion implements ChampionStrike.PhantomHost {
 
 			// ── 테이머·소환사 ──
 			case CAPSULE: return charge( Style.STEEL, second ? 2 : 1, 28, 42, 0 );
-			case TOME: return charge( Style.DEATH, second ? 3 : 2, 32, 46, 0 );
+			case TOME: return charge( Style.VIOLET, second ? 3 : 2, 32, 46, 0 );
 			case PACK: return charge( Style.STEEL, second ? 4 : 3, 34, 50, 0 );
-			case ARMY: return charge( Style.DEATH, second ? 4 : 3, 34, 50, 0 );
+			case ARMY: return charge( Style.VIOLET, second ? 4 : 3, 34, 50, 0 );
 			case HUNT_CALL: return charge( Style.STEEL, 4, 38, 54, second ? 0 : 1 );
 			case ORDER: case STAMPEDE: {
 				boolean all = t == Trick.STAMPEDE;
 				ArrayList<Integer> path = line( e, all ? 24 : 9 );
 				if (path.isEmpty()) return false;
 				cast();
-				aim( Style.EARTH, all ? wide( path ) : path, all ? 30 : 38, all ? 44 : 56, 1 ).fx( FxSheet.E_LINES, Way.STREAK, pos, end( path ) ).push( pos, 2 ).herd();
+				aim( Style.EARTH, all ? wide( path ) : path, all ? 30 : 38, all ? 44 : 56, 1 ).push( pos, 2 ).herd( pos, end( path ) );
 				return true;
 			}
 			case BEAST_RIDE: {
 				if (rooted) return false;
 				ArrayList<Integer> path = line( e, Dungeon.level.distance( pos, e ) + 3 );
 				if (path.isEmpty()) return false;
-				aim( Style.EARTH, path, 28, 42, 0 ).fx( FxSheet.E_LINES, Way.STREAK, pos, end( path ) ).push( pos, 1 ).dash( path, false ).herd();
+				aim( Style.EARTH, path, 28, 42, 0 ).push( pos, 1 ).dash( path, false ).herd( pos, end( path ) );
 				return true;
 			}
 			case DIMENSION_GATE: {
@@ -1179,13 +1188,13 @@ public class DarkShadow extends Champion implements ChampionStrike.PhantomHost {
 				ArrayList<Integer> path = between( anchor, e, 3 );
 				if (path.isEmpty()) return false;
 				cast();
-				aim( Style.DEATH, path, 28, 42, 0 ).fx( FxSheet.E_LINES, Way.STREAK, anchor, end( path ) ).herd();
+				aim( Style.VIOLET, path, 28, 42, 0 ).herd( anchor, end( path ) );
 				return true;
 			}
 			case FORCED_PACT:
 				cast();
 				if (Dungeon.level.heroFOV[e]) VioletRingFX.circle( e );
-				aim( Style.DEATH, ring( e, 0, second ? 2 : 1 ), 34, 50, 1 ).drain( 0.3f );
+				aim( Style.VIOLET, ring( e, 0, second ? 2 : 1 ), 34, 50, 1 ).drain( 0.3f );
 				return true;
 			case LEGEND_CALL: {
 				cast();
@@ -1324,8 +1333,7 @@ public class DarkShadow extends Champion implements ChampionStrike.PhantomHost {
 			if (sprite.parent != null) sprite.parent.add( new AlphaTweener( sprite, 1, 0.9f ) );
 			sprite.emitter().burst( ShadowParticle.CURSE, 12 );
 			CellEmitter.get( pos ).start( ShadowParticle.UP, 0.05f, 16 );
-			PointF a = MageFX.floor( Dungeon.hero.pos ), b = MageFX.floor( pos );
-			MageFX.streak( FxSheet.E_LINES, a, b, 24, 0, 0.03f );
+			for (int c : between( Dungeon.hero.pos, pos, 0 )) CellEmitter.get( c ).burst( ShadowParticle.UP, 3 );   //영웅의 발밑에서 이어진 어둠
 		}
 		Sample.INSTANCE.play( Assets.Sounds.CURSED, 1f, 0.7f );
 		awaken();

@@ -227,7 +227,10 @@ public class CitadelSprites {
 		@Override
 		public void link( Char ch ) {
 			super.link( ch );
-			if (ch instanceof Champion && ((Champion) ch).second()) dismount();
+			if (ch instanceof Champion && ((Champion) ch).second()){
+				dismount();
+				if (((Champion) ch).downed()) kneel();
+			}
 		}
 	}
 
