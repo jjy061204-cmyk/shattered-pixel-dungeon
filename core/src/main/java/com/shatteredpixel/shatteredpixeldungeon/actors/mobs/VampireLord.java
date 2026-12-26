@@ -305,7 +305,7 @@ public class VampireLord extends Mob {
 		slashCD = com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.pace( moonPhase ? 2 : 3 );
 		spend( attackDelay() );
 		if (sprite != null && cells.length > 0){
-			sprite.attack( cells[0] );
+			sprite.swing( cells[0] );
 		}
 		Sample.INSTANCE.play( Assets.Sounds.HIT_SLASH );
 		int drained = 0;

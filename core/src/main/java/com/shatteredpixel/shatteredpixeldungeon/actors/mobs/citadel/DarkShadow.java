@@ -505,7 +505,7 @@ public class DarkShadow extends Champion implements ChampionStrike.PhantomHost {
 	@Override
 	public void onStrike( boolean hit, int from ) {
 		if (sprite == null || enemy == null) return;
-		if (pos != from || Dungeon.level.distance( pos, enemy.pos ) <= 3) sprite.attack( enemy.pos, null );
+		if (pos != from || Dungeon.level.distance( pos, enemy.pos ) <= 3) sprite.swing( enemy.pos );
 	}
 
 	// ───── 자주 쓰는 모양 ─────

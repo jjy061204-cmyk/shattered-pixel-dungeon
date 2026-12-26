@@ -1,1 +1,1 @@
-p25_(friend[467]S|dark09S|champ[37])
+p25_(dark(0[0-9]|1[0-5])|champ[046]S)

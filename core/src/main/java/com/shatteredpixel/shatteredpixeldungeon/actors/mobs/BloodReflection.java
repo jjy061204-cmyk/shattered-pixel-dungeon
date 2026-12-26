@@ -80,7 +80,7 @@ public class BloodReflection extends Mob {
 			int[] cells = slash;
 			slash = null;
 			spend( attackDelay() );
-			if (sprite != null && cells.length > 0) sprite.attack( cells[0] );
+			if (sprite != null && cells.length > 0) sprite.swing( cells[0] );
 			for (int c : cells){
 				if (Dungeon.level.heroFOV[c]) CellEmitter.get( c ).burst( BloodParticle.BURST, 2 );
 				Char ch = Actor.findChar( c );

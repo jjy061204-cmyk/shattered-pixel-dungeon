@@ -81,7 +81,7 @@ public class Dragoon extends Champion {
 
 	@Override
 	public void onStrike( boolean hit, int from ) {
-		if (sprite != null && enemy != null && move == LANCE) sprite.attack( enemy.pos, null );
+		if (sprite != null && enemy != null && move == LANCE) sprite.swing( enemy.pos );
 	}
 
 	@Override

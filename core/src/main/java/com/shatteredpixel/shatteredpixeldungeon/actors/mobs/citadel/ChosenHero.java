@@ -113,7 +113,7 @@ public class ChosenHero extends Champion {
 
 	@Override
 	public void onStrike( boolean hit, int from ) {
-		if (sprite != null && enemy != null && move != FLASK) sprite.attack( enemy.pos, null );
+		if (sprite != null && enemy != null && move != FLASK) sprite.swing( enemy.pos );
 	}
 
 	@Override

@@ -379,6 +379,14 @@ public class CharSprite extends MovieClip implements Tweener.Listener, MovieClip
 		play( attack );
 	}
 	
+	//모드: 휘두르는 동작만 보여 줌. attack( cell )은 동작이 끝나면 진짜 평타(Mob.onAttackComplete)까지 하므로, 이미 피해를 준 기술에는 이것을 씀
+	public void swing( int cell ) {
+		attack( cell, new Callback() {
+			@Override
+			public void call() { idle(); }
+		} );
+	}
+
 	public void operate( int cell ) {
 		operate( cell, null );
 	}
