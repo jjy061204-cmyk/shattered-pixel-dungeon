@@ -1,1 +1,1 @@
-p25_surf
+p25_friend[0-7]S

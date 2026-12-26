@@ -42,8 +42,7 @@ import com.watabou.utils.Random;
 public class SparedGrace extends Buff {
 
 	{
-		type = buffType.POSITIVE;
-		announced = true;
+		type = buffType.POSITIVE;   //이름은 give 에서 띄움 (누구의 힘인지 정해진 다음에)
 		revivePersists = true;
 	}
 
