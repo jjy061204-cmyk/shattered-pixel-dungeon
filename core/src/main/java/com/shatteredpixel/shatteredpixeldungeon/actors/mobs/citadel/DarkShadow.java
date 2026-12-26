@@ -525,7 +525,7 @@ public class DarkShadow extends Champion implements ChampionStrike.PhantomHost {
 
 	@Override
 	protected boolean roam() {
-		if (rooted) return false;
+		if (rooted || Dungeon.level.distance( pos, enemy.pos ) < 3) return false;   //다가온 영웅에게서 끝없이 달아나지는 않음
 		int to = flank(), old = pos;
 		if (to == -1) return false;
 		move( to );
@@ -1474,6 +1474,7 @@ public class DarkShadow extends Champion implements ChampionStrike.PhantomHost {
 					ArrayList<Integer> path = between( from, e, 3 );
 					int lo = Math.round( 28 * k ), hi = Math.round( 42 * k );
 					ChampionStrike c = from == pos ? aim( s, path, lo, hi, 0 ) : ChampionStrike.aim( this, s, path, lo, hi, 0 );
+					c.sparse();
 					if (s == Style.ARROW) c.art( Art.ARROW, from, end( path ) );
 					else c.fx( streak( s ) != null ? streak( s ) : FxSheet.E_LINES, Way.STREAK, from, end( path ) );
 					if (from != pos && sprite instanceof DarkShadowSprite && Dungeon.level.heroFOV[from]) ((DarkShadowSprite) sprite).echo( from, e, c );

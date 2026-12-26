@@ -1,1 +1,1 @@
-p25_(volt1S?|volt0S|aims03B|champ1|aims06A)
+p25_aims(03B|02B|07B|14B|06BS|11B)
