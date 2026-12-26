@@ -1,1 +1,1 @@
-p25_(champ[0-7]|friend[0-7])
+p25_champ[15]
