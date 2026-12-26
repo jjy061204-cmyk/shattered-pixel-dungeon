@@ -1,0 +1,69 @@
+Note: /home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/SPD-classes/src/main/java/com/watabou/noosa/TextInput.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+Note: /home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/desktop/src/main/java/com/shatteredpixel/shatteredpixeldungeon/AutoPlay.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+[Controllers] added manager for application, 1 managers active
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] @@ 던전의 3층으로 돌아왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 초보 탐험가 (6레벨 도달)
+AP START n03_maguselem 화면층=3 level=SewerLevel feel=NONE view=8/8 lvl=6 HT=45 +1
+AP TICKEX java.lang.NullPointerException: Cannot invoke "com.shatteredpixel.shatteredpixeldungeon.items.ArcaneTome.level(int)" because "t" is null 마지막 창 
+java.lang.NullPointerException: Cannot invoke "com.shatteredpixel.shatteredpixeldungeon.items.ArcaneTome.level(int)" because "t" is null
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.tome(AutoPlay.java:1908)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.elemStep(AutoPlay.java:2128)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.step(AutoPlay.java:1676)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.tick(AutoPlay.java:232)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:153)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.main(AutoPlay.java:122)
+AP ELEM 시전 무색 항마 2 옆 0 0
+AP ELEM 시전 FIRE 항마 4 옆 6 4
+[GAME] @@ 배지 해금: 초보 몬스터 사냥꾼 (한 판에 적 10마리 처치)
+AP ELEM 시전 ICE 항마 4 옆 0 0
+AP ELEM 시전 STORM 항마 3 옆 2 3
+AP ELEM 시전 EARTH 항마 4 옆 0 0
+AP ELEM 시전 STEEL 항마 6 옆 0 0
+AP ELEM 시전 WIND 항마 3 옆 0 0
+AP ELEM 시전 STAR 항마 3 옆 0 0
+AP ELEM 시전 ECLIPSE 항마 3 옆 0 0
+AP ELEM 시전 WATER 항마 2 옆 0 0
+AP TICKEX java.lang.NullPointerException: Cannot invoke "com.shatteredpixel.shatteredpixeldungeon.items.ArcaneTome.level(int)" because "t" is null 마지막 창 
+java.lang.NullPointerException: Cannot invoke "com.shatteredpixel.shatteredpixeldungeon.items.ArcaneTome.level(int)" because "t" is null
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.tome(AutoPlay.java:1908)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.elemStep(AutoPlay.java:2144)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.step(AutoPlay.java:1676)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.tick(AutoPlay.java:232)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:153)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.main(AutoPlay.java:122)
+AP COIN 창 desc 120x69 화면 338x750 넘침={}
+AP TICKEX java.lang.NullPointerException: Cannot invoke "com.shatteredpixel.shatteredpixeldungeon.items.ArcaneTome.level(int)" because "t" is null 마지막 창 
+java.lang.NullPointerException: Cannot invoke "com.shatteredpixel.shatteredpixeldungeon.items.ArcaneTome.level(int)" because "t" is null
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.tome(AutoPlay.java:1908)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.elemStep(AutoPlay.java:2146)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.step(AutoPlay.java:1676)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.tick(AutoPlay.java:232)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:153)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.main(AutoPlay.java:122)
+AP DONE
