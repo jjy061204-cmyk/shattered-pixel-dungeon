@@ -89,21 +89,31 @@ def tree():
     return i
 
 def abyss():
-    # 나락: 타락의 해골이 검은 뿌리에 삼켜져, 눈구멍에 붉은 빛이 맺힘
-    i = Icon(); a, b, c = '4a3458', '2e2038', '1a1220'
-    i.diag(7, 7, [[a, b], [b, c], [a, b], ['f03c68', '981c48'], [a, b], [b, c], [a, b], [b, c]])
-    return i.grid(4, 0, dict(w='e8e0e4', l='b4a4b4', d='7c6c84', k='140c1a', a='5c4068', b='3c2848', c='221630', r='ff3c60', q='981c48'), [
-        '...a...a...',
-        'a..ab.ab.a.',
-        '.a.wwwlb.b.',
-        '.bwwwlllab.',
-        '..wwwlllda.',
-        '.awrklrkdb.',
-        '.bwkqlkqdb.',
-        '.abwlkldb..',
-        '..bbwldlbca',
-        '..cabldbc..',
-        '...cbbc....'])
+    # 나락 (3판, 12-27 사용자 요청: 막대 원형을 그대로 — 머리만 큰 뿔 해골판(20x20)은 버림. 되돌리지 말 것)
+    #  원작 타락의 마법 막대의 자루와 해골을 그대로 두고, 자루를 감고 올라온 뿌리 두 가닥이 갈라져 해골을 초승달처럼 감쌈. 자루 축에 좌우 대칭
+    g = ['................',
+        '.........V......',
+        '........V..WWw..',
+        '........v.Wcww..',
+        '........v.dwcl..',
+        '........ufgdl...',
+        '........did...V.',
+        '.......jiduvvv..',
+        '......fgk.......',
+        '.....Vud........',
+        '....jic.........',
+        '...Vuk..........',
+        '..jgc...........',
+        '..gd............',
+        '................',
+        '................']
+    P = dict(W='ffffff', w='d9d9d9', l='bfbfbf', c='000000', f='464646', j='444444', g='2d2d2d', k='222222', d='1e1e1e', i='0e0e0e', u='2e2038', v='4a3458', V='70507c')
+    on = {(x, y): hx(P[ch]) for y, r in enumerate(g) for x, ch in enumerate(r) if ch != '.'}; o = Image.new('RGBA', (16, 16))
+    for x, y in on:
+        for q in ((x + a, y + b) for a in (-1, 0, 1) for b in (-1, 0, 1)):
+            if 0 <= q[0] < 16 and 0 <= q[1] < 16 and q not in on: o.putpixel(q, (0, 0, 0, 102))
+    for q, c in on.items(): o.putpixel(q, tuple(c[:3]) + (255,))
+    return o
 
 # ── 침식된 장비: 4티어 도트를 검게 물들이고 뿌리·맥을 얹음 ──
 METAL = [hx(c) for c in ('120c1a', '241a30', '3c2e4e', '5c4a74', '887aa4', 'c4b8d8')]
