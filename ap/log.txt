@@ -1,0 +1,287 @@
+Note: /home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/SPD-classes/src/main/java/com/watabou/noosa/TextInput.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+Note: /home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/desktop/src/main/java/com/shatteredpixel/shatteredpixeldungeon/AutoPlay.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+[Controllers] added manager for application, 1 managers active
+[GAME] @@ 당신은 던전의 25층으로 올라왔다.
+[GAME] @@ 던전의 1층으로 돌아왔다.
+[GAME] ** 당신은 적들이 어둠 속에서 움직이는 것을 들었다...
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 초보 탐험가 (6레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 능숙한 탐험가 (12레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 베테랑 탐험가 (18레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 마스터 탐험가 (24레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+AP START p25_city 화면층=1 level=SewerLevel feel=DARK view=5/5 lvl=28 HT=155 +8
+AP CITY 1층 계단 SewerLevel
+AP CITY 창 없음 문제
+AP CITY 도착 SewerLevel 가지 0 29x38 선 기사 0 쓰러진 기사 0 죽임 0 돌려보냄 0 이동 막힘=false 문제
+   물건 HEAP [com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfUpgrade@461ad730]
+   물건 HEAP [com.shatteredpixel.shatteredpixeldungeon.items.food.Food@4ee203eb]
+   물건 CHEST [com.shatteredpixel.shatteredpixeldungeon.items.potions.PotionOfInvisibility@1a5a4e19]
+   물건 HEAP [com.shatteredpixel.shatteredpixeldungeon.items.journal.GuidePage@7068e664]
+   물건 HEAP [com.shatteredpixel.shatteredpixeldungeon.items.keys.IronKey@60db1c0e]
+   물건 HEAP [com.shatteredpixel.shatteredpixeldungeon.items.Gold@3e78b6a5]
+   물건 HEAP [com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Gauntlet@769a1df5]
+   물건 HEAP [com.shatteredpixel.shatteredpixeldungeon.items.stones.StoneOfEnchantment@41f69e84]
+   물건 HEAP [com.shatteredpixel.shatteredpixeldungeon.items.Stylus@7975d1d8]
+   물건 HEAP [com.shatteredpixel.shatteredpixeldungeon.items.potions.PotionOfStrength@2438dcd]
+   물건 HEAP [com.shatteredpixel.shatteredpixeldungeon.items.bombs.Bomb@24105dc5]
+   물건 HEAP [com.shatteredpixel.shatteredpixeldungeon.items.armor.PlateArmor@5167f57d]
+AP CITY 길 성문까지 1 못 가는 물건 못 가는 물건 문제
+AP TICKEX java.lang.ArrayIndexOutOfBoundsException: Index 1181 out of bounds for length 1102 마지막 창 
+java.lang.ArrayIndexOutOfBoundsException: Index 1181 out of bounds for length 1102
+	at com.shatteredpixel.shatteredpixeldungeon.mechanics.ShadowCaster.castShadow(ShadowCaster.java:57)
+	at com.shatteredpixel.shatteredpixeldungeon.levels.Level.updateFieldOfView(Level.java:1434)
+	at com.shatteredpixel.shatteredpixeldungeon.Dungeon.observe(Dungeon.java:1036)
+	at com.shatteredpixel.shatteredpixeldungeon.Dungeon.observe(Dungeon.java:1027)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.put(AutoPlay.java:2144)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.cityStep(AutoPlay.java:2159)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.step(AutoPlay.java:1680)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.tick(AutoPlay.java:235)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:155)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.main(AutoPlay.java:124)
+AP CITY 벽 속 1
+AP CITY 벽 속 2
+AP CITY 벽 속 3
+AP CITY 벽 속 6
+AP CITY 벽 속 8
+AP CITY 벽 속 9
+AP TICKEX java.lang.ArrayIndexOutOfBoundsException: Index 1123 out of bounds for length 1102 마지막 창 
+java.lang.ArrayIndexOutOfBoundsException: Index 1123 out of bounds for length 1102
+	at com.shatteredpixel.shatteredpixeldungeon.mechanics.ShadowCaster.castShadow(ShadowCaster.java:57)
+	at com.shatteredpixel.shatteredpixeldungeon.levels.Level.updateFieldOfView(Level.java:1434)
+	at com.shatteredpixel.shatteredpixeldungeon.Dungeon.observe(Dungeon.java:1036)
+	at com.shatteredpixel.shatteredpixeldungeon.Dungeon.observe(Dungeon.java:1027)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.put(AutoPlay.java:2144)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.cityStep(AutoPlay.java:2162)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.step(AutoPlay.java:1680)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.tick(AutoPlay.java:235)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:155)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.main(AutoPlay.java:124)
+AP TICKEX java.lang.NullPointerException: Cannot read field "pos" because "m" is null 마지막 창 
+java.lang.NullPointerException: Cannot read field "pos" because "m" is null
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.beside(AutoPlay.java:2147)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.cityStep(AutoPlay.java:2165)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.step(AutoPlay.java:1680)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.tick(AutoPlay.java:235)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:155)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.main(AutoPlay.java:124)
+[GAME] @@ 던전의 1층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 당신은 적들이 어둠 속에서 움직이는 것을 들었다...
+AP CITY 저장 뒤 선 기사 0 쓰러진 기사 0 죽임 0 돌려보냄 0 문제
+AP CITY 묻는 창 없음 문제
+AP CITY 죽인 뒤 선 기사 0 쓰러진 기사 0 죽임 0 돌려보냄 0 문제
+AP TICKEX java.lang.NullPointerException: Cannot read field "pos" because "m" is null 마지막 창 
+java.lang.NullPointerException: Cannot read field "pos" because "m" is null
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.beside(AutoPlay.java:2147)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.cityStep(AutoPlay.java:2171)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.step(AutoPlay.java:1680)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.tick(AutoPlay.java:235)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:155)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.main(AutoPlay.java:124)
+AP CITY 돌아가기까지 0턴 선 기사 0 쓰러진 기사 0 죽임 0 돌려보냄 0 문제
+AP TICKEX java.lang.ArrayIndexOutOfBoundsException: Index 1210 out of bounds for length 1102 마지막 창 
+java.lang.ArrayIndexOutOfBoundsException: Index 1210 out of bounds for length 1102
+	at com.shatteredpixel.shatteredpixeldungeon.mechanics.ShadowCaster.castShadow(ShadowCaster.java:57)
+	at com.shatteredpixel.shatteredpixeldungeon.levels.Level.updateFieldOfView(Level.java:1434)
+	at com.shatteredpixel.shatteredpixeldungeon.Dungeon.observe(Dungeon.java:1036)
+	at com.shatteredpixel.shatteredpixeldungeon.Dungeon.observe(Dungeon.java:1027)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.put(AutoPlay.java:2144)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.cityStep(AutoPlay.java:2174)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.step(AutoPlay.java:1680)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.tick(AutoPlay.java:235)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:155)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.main(AutoPlay.java:124)
+[GAME] ** 당신은 무언가를 눈치챘다.
+AP CITY 광장 SewerLevel Crab@9,15 Ghost@25,13 Swarm@5,16 문제
+AP CITY 잠김=false 뒷길 false
+[GAME] @@ 던전의 1층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 당신은 적들이 어둠 속에서 움직이는 것을 들었다...
+AP CITY 보스전 저장 뒤 잠김=false
+AP CITY 직업별 보스 WARRIOR=RoyalCommander MAGE=TowerArchmage ROGUE=GuildMaster HUNTRESS=ElfArcher DUELIST=ChosenHero CLERIC=Saint COLLECTOR=GuildMaster VAMPIRE=Saint ELEMENTALIST=ElfArcher MAGIC_KNIGHT=ChosenHero TAMER=Dragoon GAMBLER=Astrologer
+AP END p25_city turns=45 taken=0 maxHit=0 dodges=0 trapped=0 events={}
+[GAME] @@ 던전의 1층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 당신은 적들이 어둠 속에서 움직이는 것을 들었다...
+AP START p25_champ0 화면층=1 level=SewerLevel feel=DARK view=5/5 lvl=28 HT=155 +8
+[GAME] @@ 던전의 1층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 성문을 지나자 텅 빈 광장이 나타났다. 한가운데에서 누군가가 당신을 기다리고 있다.
+AP CHAMP RoyalCommander 황실 기사단장 체력 900
+[GAME] -- 황실 기사단장: "어둠을 두르고도 사람의 얼굴을 하고 있군. 왕의 이름으로, 이 자리에서 너를 막겠다." 
+[GAME] ** 뒤따라온 병사들이 궤짝을 쌓아 돌아갈 길을 막았다!
+AP   t21 boss=RoyalCommander 900+0/900 enemies=0 taken=0 max=0
+AP   t41 boss=RoyalCommander 871+0/900 enemies=0 taken=20 max=17
+AP   t61 boss=RoyalCommander 745+0/900 enemies=0 taken=44 max=19
+AP   t81 boss=RoyalCommander 745+0/900 enemies=0 taken=51 max=19
+AP   t101 boss=RoyalCommander 629+0/900 enemies=0 taken=68 max=19
+AP   t121 boss=RoyalCommander 511+0/900 enemies=0 taken=84 max=19
+[GAME] -- 황실 기사단장: "기사단, 앞으로! 이 광장을 넘겨주지 마라!" 
+[GAME] -- 왕국 기사: "멈춰라! 더 이상은 한 걸음도 내줄 수 없다!" 
+[GAME] 왕국 기사은(는) 무릎을 꿇었다. 더 이상 싸울 수 없다.
+AP   t141 boss=RoyalCommander 450+0/900 enemies=1 taken=158 max=19
+[GAME] 왕국 기사은(는) 귀환의 주문서를 읽고 성으로 돌아갔다.
+AP   t161 boss=RoyalCommander 305+0/900 enemies=1 taken=211 max=21
+AP   t181 boss=RoyalCommander 75+0/900 enemies=1 taken=334 max=27
+[GAME] -- 황실 기사단장: "폐하... 문을... 닫으셔야 합니다..." 
+[GAME] ++ 광장 너머의 쇠창살이 올라가고 성문이 열렸다!
+[GAME] 당신은 황실 기사단장을(를) 쓰러뜨렸다.
+AP CHAMP 이김 190턴 받은 피해 358 가장 큰 27 갇힘 0 피함 94 기술 {0=16, 1=73, 2=16} 문 열림=true 잠김=false 남은 몹 1
+AP CHAMP 결말 창 없음 문제
+AP END p25_champ0 turns=193 taken=358 maxHit=27 dodges=94 trapped=0 events={}
+[GAME] @@ 던전의 1층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 당신은 적들이 어둠 속에서 움직이는 것을 들었다...
+AP START p25_champ2 화면층=1 level=SewerLevel feel=DARK view=5/5 lvl=28 HT=155 +8
+[GAME] @@ 던전의 1층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 성문을 지나자 텅 빈 광장이 나타났다. 한가운데에서 누군가가 당신을 기다리고 있다.
+AP CHAMP GuildMaster 도적 길드마스터 체력 700
+[GAME] -- 도적 길드마스터: "내 구역에서 이렇게 요란한 손님은 처음이야. 입장료는 네 목숨으로 받지." 
+[GAME] ** 뒤따라온 병사들이 궤짝을 쌓아 돌아갈 길을 막았다!
+AP   t21 boss=GuildMaster 633+0/700 enemies=0 taken=12 max=7
+AP   t41 boss=GuildMaster 375+0/700 enemies=0 taken=24 max=11
+[GAME] -- 도적 길드마스터: "좋아, 이제부터는 진짜로 하지. 그림자는 하나가 아니거든." 
+AP   t61 boss=GuildMaster 326+0/700 enemies=0 taken=24 max=11
+[GAME] ** 당신은 피를 흘린다!
+AP   t81 boss=GuildMaster 33+0/700 enemies=0 taken=80 max=16
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] -- 도적 길드마스터: "하... 이번 건은... 손해로군..." 
+[GAME] ++ 광장 너머의 쇠창살이 올라가고 성문이 열렸다!
+[GAME] 당신은 도적 길드마스터을(를) 쓰러뜨렸다.
+AP CHAMP 이김 84턴 받은 피해 81 가장 큰 16 갇힘 0 피함 44 기술 {0=19, 1=10, 2=18} 문 열림=true 잠김=false 남은 몹 0
+AP CHAMP 결말 창 
+AP COIN 창 end 144x126 화면 400x180 넘침={}
+AP END p25_champ2 turns=87 taken=81 maxHit=16 dodges=44 trapped=0 events={}
+[GAME] @@ 던전의 1층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 당신은 적들이 어둠 속에서 움직이는 것을 들었다...
+AP START p25_champ4 화면층=1 level=SewerLevel feel=DARK view=5/5 lvl=29 HT=160 +8
+[GAME] @@ 던전의 1층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 성문을 지나자 텅 빈 광장이 나타났다. 한가운데에서 누군가가 당신을 기다리고 있다.
+AP CHAMP ChosenHero 용사 체력 650
+[GAME] -- 용사: "네가 던전에서 올라온 어둠이구나! 내 모험은 여기서부터 시작이다!" 
+[GAME] ** 뒤따라온 병사들이 궤짝을 쌓아 돌아갈 길을 막았다!
+AP   t21 boss=ChosenHero 612+0/650 enemies=0 taken=4 max=3
+AP   t41 boss=ChosenHero 417+0/650 enemies=0 taken=74 max=24
+[GAME] -- 용사: "아직이야. 나를 믿는 사람들이 있어!" 
+[GAME] -- 용사: "잠깐, 한 모금만!" 
+AP   t61 boss=ChosenHero 238+0/650 enemies=0 taken=89 max=24
+AP   t81 boss=ChosenHero 37+0/650 enemies=0 taken=104 max=24
+[GAME] -- 용사: "앙크가 있어서 다행이야. 다시 간다!" 
+AP   t101 boss=ChosenHero 4+0/650 enemies=0 taken=156 max=27
+[GAME] -- 용사: "미안해요, 모두... 여기까지인가 봐요..." 
+[GAME] ++ 광장 너머의 쇠창살이 올라가고 성문이 열렸다!
+[GAME] 당신은 용사을(를) 쓰러뜨렸다.
+AP CHAMP 이김 103턴 받은 피해 168 가장 큰 27 갇힘 0 피함 43 기술 {0=50, 1=2, 2=1} 문 열림=true 잠김=false 남은 몹 0
+AP CHAMP 결말 창 
+AP COIN 창 end 144x126 화면 400x180 넘침={}
+AP END p25_champ4 turns=106 taken=168 maxHit=27 dodges=43 trapped=0 events={}
+[GAME] @@ 던전의 1층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 당신은 적들이 어둠 속에서 움직이는 것을 들었다...
+AP START p25_champ6 화면층=1 level=SewerLevel feel=DARK view=5/5 lvl=29 HT=160 +8
+[GAME] @@ 던전의 1층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 성문을 지나자 텅 빈 광장이 나타났다. 한가운데에서 누군가가 당신을 기다리고 있다.
+AP CHAMP Dragoon 용기사 체력 850
+[GAME] -- 용기사: "짐승도 너를 두려워하는구나. 괜찮다, 네 곁에는 내가 있다. 가자!" 
+[GAME] ** 뒤따라온 병사들이 궤짝을 쌓아 돌아갈 길을 막았다!
+AP   t21 boss=Dragoon 700+0/850 enemies=0 taken=38 max=20
+[GAME] ** 당신에게 불이 붙었다!
+AP   t41 boss=Dragoon 599+0/850 enemies=0 taken=123 max=38
+AP   t61 boss=Dragoon 574+0/850 enemies=0 taken=145 max=38
+[GAME] -- 용기사: "너는 위에서, 나는 아래에서! 흩어져!" 
+AP   t81 boss=Dragoon 404+0/850 enemies=1 taken=151 max=38
+AP   t101 boss=Dragoon 330+0/850 enemies=1 taken=175 max=38
+AP   t121 boss=Dragoon 142+0/850 enemies=1 taken=212 max=38
+AP   t141 boss=Dragoon 22+0/850 enemies=1 taken=245 max=38
+[GAME] 당신은 왕국의 비룡을(를) 쓰러뜨렸다.
+[GAME] -- 용기사: "너만이라도... 날아가거라..." 
+[GAME] ++ 광장 너머의 쇠창살이 올라가고 성문이 열렸다!
+[GAME] 당신은 용기사을(를) 쓰러뜨렸다.
+AP CHAMP 이김 149턴 받은 피해 252 가장 큰 38 갇힘 0 피함 82 기술 {0=20, 1=31, 2=25} 문 열림=true 잠김=false 남은 몹 0
+AP CHAMP 결말 창 
+AP COIN 창 end 144x126 화면 400x180 넘침={}
+[GAME] @@ 배지 해금: 승리! (옌더의 부적 획득)
+[GAME] @@ 배지 해금: 브론즈 챔피언 (1개 이상의 도전을 활성화하고 클리어)
+[GAME] @@ 배지 해금: 점수 경쟁 전문가 (100,000점 이상 획득한 채로 한 판을 끝냄)
+[GAME] @@ 배지 해금: 초보 모험가 (10판 플레이 혹은 1판 승리)
+AP CHAMP 지상 화면까지 감
+AP DONE
