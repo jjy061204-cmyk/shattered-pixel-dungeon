@@ -7,6 +7,8 @@
  *   │   ├ 원래 있던 속성: Water 물 · Fire 불 · Ice 냉기 · Shock 번개
  *   │   ├ 정령사의 속성: Wind 바람 · Nature 자연 · Earth 땅 · Rock 바위 · Gold 황금 · Dark 어둠 · Rune 룬 · Chaos 혼돈
  *   │   └ 지역 속성: Life 생명(흡혈귀의 성) · Crystal 수정(수정 광맥)
+ *   ├ SchoolElement                ← 학파 속성 (마도사의 학파에만 있는 것: Mana 마력(무색) · Steel 강철 · Star 별)
+ *   │   화염·빙결·뇌전·대지·폭풍·수류학파와 월식 결사는 위의 불·냉기·번개·땅·바람·물·어둠을 그대로 씀 (MageCast.element)
  *   └ Ether 에테르                  ← 마법 기사 전용 속성
  *
  * 카테고리를 클래스 상속으로 묶어 두었으므로 몹·버프의 저항/면역을 한 줄로 줄 수 있음
@@ -41,6 +43,7 @@ public abstract class ElementalDamage {
 	// ───── 카테고리 ─────
 	public enum Category {
 		SPIRIT,     //정령 속성
+		SCHOOL,     //마도사의 학파 속성
 		ETHER;      //마법 기사 전용 속성
 
 		public String title(){
@@ -118,6 +121,20 @@ public abstract class ElementalDamage {
 		@Override public int icon(){ return FloatingText.CRYSTAL_DMG; }
 	}
 
+	// ───── 학파 속성 (마도사) ─────
+	public static abstract class SchoolElement extends ElementalDamage {
+		@Override public Category category(){ return Category.SCHOOL; }
+	}
+	public static class Mana extends SchoolElement {      //학파가 없는 순수한 마력
+		@Override public int icon(){ return FloatingText.MANA_DMG; }
+	}
+	public static class Steel extends SchoolElement {     //강철학파
+		@Override public int icon(){ return FloatingText.STEEL_DMG; }
+	}
+	public static class Star extends SchoolElement {      //성좌의 탑
+		@Override public int icon(){ return FloatingText.STAR_DMG; }
+	}
+
 	// ───── 마법 기사 전용 속성 ─────
 	//에테르: 마법 기사의 에테르 점토와 갑옷 능력이 입히는 피해
 	public static class Ether extends ElementalDamage {
@@ -134,6 +151,9 @@ public abstract class ElementalDamage {
 	public static final List<Class<? extends ElementalDamage>> ALL;
 	static {
 		ArrayList<Class<? extends ElementalDamage>> all = new ArrayList<>( SPIRIT_ELEMENTS );
+		all.add( Mana.class );
+		all.add( Steel.class );
+		all.add( Star.class );
 		all.add( Ether.class );
 		ALL = Collections.unmodifiableList( all );
 	}
