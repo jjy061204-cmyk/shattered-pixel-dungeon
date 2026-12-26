@@ -1,0 +1,95 @@
+Note: /home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/SPD-classes/src/main/java/com/watabou/noosa/TextInput.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+Note: /home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/desktop/src/main/java/com/shatteredpixel/shatteredpixeldungeon/AutoPlay.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+[Controllers] added manager for application, 1 managers active
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] @@ 던전의 3층으로 돌아왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신의 팔찌가 완전히 충전되었다!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 초보 탐험가 (6레벨 도달)
+AP START n03_powers SewerLevel 도전=0
+AP POWER 영웅 COLLECTOR 유물 com.shatteredpixel.shatteredpixeldungeon.items.artifacts.MasterThievesArmband@79207381
+[GAME] 그림자로 된 손이 사탕 막대을(를) 가져왔다.
+AP CHECK 좋음 팔찌 그림자 손: 가방 com.shatteredpixel.shatteredpixeldungeon.items.food.Pasty@147e2ae7 충전 4
+[GAME] ** 근접해 있는 대상을 지정해야 한다.
+AP CHECK 좋음 팔찌: 상자는 못 가져옴
+AP CHECK 좋음 망토: 그림자 @0,0 영웅 -3,3 은신 1 | 남겨진 그림자(A) 1/1@0,0 | 주머니쥐(E) 60/60@2,1 쫓음 | 주머니쥐(E) 60/60@2,0
+AP CHECK 좋음 망토: 자리 바꿈 전 0,0 -3,3 뒤 영웅 0,0 그림자 -3,3 은신 1 | 남겨진 그림자(A) 1/1@-3,3 | 주머니쥐(E) 60/60@1,1 쫓음 | 주머니쥐(E) 60/60@1,0
+AP CHECK 좋음 망토: 그림자가 사라짐 | 주머니쥐(E) 60/60@-2,-1 | 주머니쥐(E) 60/60@3,1
+AP CHECK 좋음 뿔: 만찬 7/8 충전 4 | 주머니쥐(E) 60/60@0,-1 쫓음 | 해골(E) 60/60@1,-1 쫓음 | 만찬(A) 7/8@-1,-3 | 하수구 게(E) 60/60@0,-2 쫓음 | 놀 정찰병(E) 60/60@0,0 쫓음
+AP POWER 먹는 중 | 주머니쥐(E) 60/60@-1,-2 쫓음 | 해골(E) 60/60@-2,0 쫓음 | 만찬(A) 1/8@-1,-3 | 하수구 게(E) 60/60@0,-2 쫓음 | 놀 정찰병(E) 60/60@-2,-2 쫓음
+[GAME] ++ 상을 비운 적들이 배를 두드리며 잠들었다.
+AP CHECK 좋음 뿔: 잠든 적 3 | 주머니쥐(E) 60/60@-1,-2 잠 마법의 수면 | 해골(E) 60/60@-2,0 쫓음 | 하수구 게(E) 60/60@0,-2 잠 마법의 수면 | 놀 정찰병(E) 60/60@-2,-2 잠 마법의 수면
+[GAME] @@ 배지 해금: 초보 몬스터 사냥꾼 (한 판에 적 10마리 처치)
+[GAME] ++ 성배에 당신의 피가 가득 고였다!
+AP POWER 성배 상태 100% 기본 동작 SCALES 체력 10/115
+[GAME] ++ 성배가 기울며 당신과 놀 정찰병의 생명이 뒤바뀌었다!
+AP CHECK 좋음 성배: 체력 68/115 놀 9/100 상태 0%
+AP ROSE quest=true actions=[DROP, THROW, UNEQUIP, SUMMON, OUTFIT]
+[GAME] -- 슬픈 유령: "안녕하신가, 유물수집가(이)여." 
+[GAME] -- 슬픈 유령: "무엇이 이 쥐들과 게들을 이렇게 크게 자라나도록 한 것이지?" 
+AP POWER 장미 전 | 슬픈 유령(A) 130/130@-3,-1 쫓음 | 놀 정찰병(E) 120/120@3,0 쫓음 | 하수구 게(E) 60/60@3,2 쫓음
+[GAME] -- 슬픈 유령: "미안해, 잠시면 돼." 
+AP CHECK 좋음 장미: 빙의 | 놀 정찰병(A) 120/120@3,0 쫓음 빙의 | 하수구 게(E) 60/60@3,2 쫓음 장미 100%
+AP POWER 빙의 네 턴 뒤 | 놀 정찰병(A) 120/120@0,1 쫓음 빙의 | 하수구 게(E) 60/60@-1,1 쫓음
+[GAME] @@ 던전의 3층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+AP CHECK 좋음 장미: 저장 뒤 빙의 유지 | 하수구 게(E) 60/60@-1,1 쫓음 | 놀 정찰병(A) 120/120@0,1 쫓음 빙의 장미 100%
+AP CHECK 좋음 장미: 몸이 쓰러지면 유령이 나옴 | 하수구 게(E) 60/60@-1,1 쫓음 | 슬픈 유령(A) 130/130@-1,0 쫓음 경험치 0 장미 100%
+AP CHECK 문제 사슬: 이어짐 | 주머니쥐(E) 160/200@-3,0 영혼의 족쇄 | 놀 정찰병(E) 12/12@12,18 | 놀 정찰병(E) 180/200@3,1 영혼의 족쇄
+AP CHECK 문제 사슬: 짝이 없으면 풀림 | 주머니쥐(E) 150/200@-3,0 영혼의 족쇄 | 놀 정찰병(E) 175/200@3,1 영혼의 족쇄
+AP CHECK 좋음 신발: 뿌리길 영웅 4,-3 충전 81
+AP CHECK 좋음 신발: 자란 키 큰 풀 3 충전 61
+[GAME] ++ 당신은 자신의 죽음을 보았다. 그것은 부적이 보여 준 예지였다!
+AP CHECK 좋음 부적: 체력 7 충전 0 무적
+AP CHECK 좋음 부적: 같은 턴은 무적 7
+[GAME] @@ 던전의 2층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+AP COIN 창 모래시계 창 120x159 화면 135x300 넘침={}
+[GAME] ** 이곳에서는 되감을 시간이 없다.
+AP CHECK 문제 모래시계: 전 20,17 85 뒤 20,17 체력 85/115 충전 8
+[GAME] ** 주문서가 내뱉은 분노에 찬 함성이 던전 전체에 울려퍼졌다!
+[GAME] 분노의 주문서의 글귀가 마법책의 여백에 옮겨 적혔다.
+AP CHECK 좋음 마법서: 옮겨 적은 주문 고르는 창 이 마법책은 오래된 것임에도 불구하고 놀랍도록 새 것같이 느껴집니다. 페이지를 넘길 때마다 불안정한 에너지로 종이가 떨리고 있습니다. 당신이 이 책을 읽을 때, 어떤 주문이 시전될 것인지는 아무도 모릅니다.  이 책의 몇몇 부분은 미완성입니다. 그리고 책에 없는 빈 부분은 다음과 같습니다: _충전의 주문서_ _공간이동의 주문서_  책에 추가된 주문서가 강력한 힘을 발산하고 있습니다. 당신은 이 주문서의 신비로운 힘을 일깨워 사용할 수 있지만, 충전량이 추가로 소모됩니다.  여백에 옮겨 적힌 주문: _분노의 주문서_
+[GAME] ** 주문서가 내뱉은 분노에 찬 함성이 던전 전체에 울려퍼졌다!
+AP CHECK 좋음 마법서: 충전 4
+AP POWER 분해 에너지 1
+AP POWER 분해 에너지 3
+AP POWER 분해 에너지 5
+AP POWER 분해 에너지 7
+[GAME] ** 이 층에서는 더 이상 분해할 수 없다. (한 층에 4번)
+AP CHECK 좋음 도구 상자: 에너지 7
+AP COIN 창 열쇠 창 120x93 화면 135x300 넘침={}
+AP CHECK 좋음 열쇠: 영웅 4,2 충전 4
+AP CHECK 좋음 열쇠: 잠그기도 됨 충전 2
+AP COIN 창 info00 120x183 화면 135x300 넘침={}
+AP COIN 창 info01 120x110 화면 135x300 넘침={}
+AP COIN 창 info02 120x123 화면 135x300 넘침={}
+AP COIN 창 info03 120x116 화면 135x300 넘침={}
+AP COIN 창 info04 120x130 화면 135x300 넘침={}
+AP COIN 창 info05 120x136 화면 135x300 넘침={}
+AP COIN 창 info06 120x103 화면 135x300 넘침={}
+AP COIN 창 info07 120x150 화면 135x300 넘침={}
+AP COIN 창 info08 120x116 화면 135x300 넘침={}
+AP COIN 창 info09 120x176 화면 135x300 넘침={}
+AP COIN 창 info10 120x130 화면 135x300 넘침={}
+AP COIN 창 info11 120x150 화면 135x300 넘침={}
+AP COIN 창 about 120x145 화면 135x300 넘침={}
+[GAME] @@ 던전의 2층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+AP POWER 끝 문제 3
+AP DONE
