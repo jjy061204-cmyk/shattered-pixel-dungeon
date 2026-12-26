@@ -16,9 +16,12 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Swordsmanship;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.sword.SwordArt;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.sword.SwordStyle;
+import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
+import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite;
+import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 import com.shatteredpixel.shatteredpixeldungeon.ui.Button;
 import com.shatteredpixel.shatteredpixeldungeon.ui.HeroIcon;
 import com.shatteredpixel.shatteredpixeldungeon.ui.IconButton;
@@ -26,6 +29,7 @@ import com.shatteredpixel.shatteredpixeldungeon.ui.Icons;
 import com.shatteredpixel.shatteredpixeldungeon.ui.RenderedTextBlock;
 import com.shatteredpixel.shatteredpixeldungeon.ui.Window;
 import com.watabou.noosa.ColorBlock;
+import com.watabou.noosa.Image;
 import com.watabou.noosa.audio.Sample;
 
 
@@ -83,6 +87,14 @@ public class WndSwordArts extends Window {
 		}
 		y += Math.max( mt.height(), 8 ) + GAP;
 
+		//서부 쌍검술: 두 손의 무기. 다음에 휘두를 손이 밝고, 누르면 서로 바꿔 듦
+		if (style == SwordStyle.TWIN){
+			HandsButton h = new HandsButton();
+			h.setRect( 0, y, WIDTH, 20 );
+			add( h );
+			y += 20 + GAP;
+		}
+
 		for (SwordArt a : SwordArt.of( style )){
 			ArtButton b = new ArtButton( a );
 			b.setRect( 0, y, WIDTH, 0 );
@@ -136,6 +148,57 @@ public class WndSwordArts extends Window {
 		protected void onClick(){
 			hide();
 			if (sword.guarding() != guard) sword.swap();
+		}
+	}
+
+	private class HandsButton extends Button {
+		private final ColorBlock[] edge = new ColorBlock[2], body = new ColorBlock[2];
+		private final ItemSprite[] icon = new ItemSprite[2];
+		private final RenderedTextBlock[] name = new RenderedTextBlock[2];
+		private Image swap;
+
+		HandsButton(){
+			for (int i = 0; i < 2; i++){
+				Item w = i == 0 ? hero.belongings.weapon() : hero.belongings.secondWep();
+				boolean next = sword.twin() && (sword.beat() == 2 || sword.beat() == i);
+				edge[i] = new ColorBlock( 1, 1, next ? 0xFF000000 | SwordStyle.TWIN.color : EDGE );
+				body[i] = new ColorBlock( 1, 1, w == null ? DARK : PANEL );
+				icon[i] = w == null ? new ItemSprite( ItemSpriteSheet.WEAPON_HOLDER ) : new ItemSprite( w );
+				if (w == null) icon[i].alpha( 0.5f );
+				name[i] = PixelScene.renderTextBlock( Messages.get( WndSwordArts.class, i == 0 ? "right" : "left" ), 6 );
+				name[i].hardlight( next ? SwordStyle.TWIN.color : 0xC0C6D2 );
+				add( edge[i] ); add( body[i] ); add( icon[i] ); add( name[i] );
+			}
+			swap = Icons.REPEAT.get();
+			add( swap );
+		}
+
+		@Override
+		protected void layout(){
+			super.layout();
+			if (swap == null) return;
+			float g = 12, w = (width - g) / 2f;
+			for (int i = 0; i < 2; i++){
+				float l = x + i * (w + g);
+				edge[i].size( w, height ); edge[i].x = l; edge[i].y = y;
+				body[i].size( w - 2, height - 2 ); body[i].x = l + 1; body[i].y = y + 1;
+				icon[i].x = l + 3 + (16 - icon[i].width()) / 2f;
+				icon[i].y = y + (height - icon[i].height()) / 2f;
+				PixelScene.align( icon[i] );
+				name[i].setPos( l + 20 + (w - 22 - name[i].width()) / 2f, y + (height - name[i].height()) / 2f );
+				PixelScene.align( name[i] );
+			}
+			swap.x = x + (width - swap.width()) / 2f;
+			swap.y = y + (height - swap.height()) / 2f;
+			PixelScene.align( swap );
+		}
+
+		@Override
+		protected void onClick(){
+			if (sword.swapHands()){
+				hide();
+				GameScene.show( new WndSwordArts( sword, hero ) );
+			} else GameScene.show( new WndTitledMessage( new HeroIcon( HeroIcon.TWIN_BLADES ), SwordStyle.TWIN.title(), Messages.get( WndSwordArts.class, "one_hand" ) ) );
 		}
 	}
 

@@ -15,6 +15,7 @@ import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Barrier;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Bleeding;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Daze;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Invisibility;
@@ -61,12 +62,16 @@ public enum SwordArt {
 	//왕실 근위 검술
 	GUARD_OATH  ( SwordStyle.ROYAL, 2, Aim.NONE ),
 	RETRIBUTION ( SwordStyle.ROYAL, 3, Aim.FOE ),
-	BULWARK     ( SwordStyle.ROYAL, 5, Aim.NONE );
+	BULWARK     ( SwordStyle.ROYAL, 5, Aim.NONE ),
+	//서부 쌍검술
+	SCISSOR_CUT ( SwordStyle.TWIN, 2, Aim.FOE ),
+	BLADE_THROW ( SwordStyle.TWIN, 3, Aim.THROW ),
+	WHIRL_CUT   ( SwordStyle.TWIN, 5, Aim.NONE );
 
-	//FOE 닿는 적 하나 · LEAP 몇 타일 안의 적에게 파고듦 · DASH 곧은 길의 빈 자리 · NONE 고르지 않음
-	public enum Aim { FOE, LEAP, DASH, NONE }
+	//FOE 닿는 적 하나 · LEAP 몇 타일 안의 적에게 파고듦 · DASH 곧은 길의 빈 자리 · THROW 곧은 길로 던져 닿는 적 · NONE 고르지 않음
+	public enum Aim { FOE, LEAP, DASH, THROW, NONE }
 
-	public static final int ICON_BASE = 224;
+	public static final int ICON_BASE = 224, TWIN_ICONS = 188;
 
 	public final SwordStyle style;
 	public final int cost;
@@ -78,19 +83,19 @@ public enum SwordArt {
 		this.aim = aim;
 	}
 
-	public int icon(){ return ICON_BASE + ordinal(); }
+	public int icon(){ return style == SwordStyle.TWIN ? TWIN_ICONS + ordinal() - SCISSOR_CUT.ordinal() : ICON_BASE + ordinal(); }
 
 	public String title(){ return Messages.get( SwordArt.class, name().toLowerCase() ); }
 
 	public String desc( Hero hero ){
 		String k = name().toLowerCase() + "_desc";
-		if (this == STEP_IN || this == FLASH_CUT) return Messages.get( SwordArt.class, k, range( hero ) );
+		if (this == STEP_IN || this == FLASH_CUT || this == BLADE_THROW) return Messages.get( SwordArt.class, k, range( hero ) );
 		if (this == GUARD_OATH) return Messages.get( SwordArt.class, k, oath( hero ) );
 		if (this == BULWARK) return Messages.get( SwordArt.class, k, KnightTalents.bulwarkTurns( hero ) );
 		return Messages.get( SwordArt.class, k );
 	}
 
-	public int range( Hero hero ){ return this == STEP_IN ? 3 + KnightTalents.stepBonus( hero ) : 4; }
+	public int range( Hero hero ){ return this == STEP_IN ? 3 + KnightTalents.stepBonus( hero ) : this == BLADE_THROW ? 5 + KnightTalents.throwBonus( hero ) : 4; }
 
 	private static int oath( Hero hero ){ return 6 + hero.lvl / 2; }
 
@@ -109,6 +114,7 @@ public enum SwordArt {
 
 	private boolean valid( Hero hero, Char ch ){
 		if (!foe( ch ) || !Dungeon.level.heroFOV[ch.pos] || hero.isCharmedBy( ch )) return false;
+		if (aim == Aim.THROW) return Dungeon.level.distance( hero.pos, ch.pos ) <= range( hero ) && flight( hero, ch ).collisionPos == ch.pos;
 		return aim == Aim.LEAP ? Dungeon.level.distance( hero.pos, ch.pos ) <= range( hero ) + 1 : hero.canAttack( ch );
 	}
 
@@ -171,6 +177,10 @@ public enum SwordArt {
 				return;
 			}
 		}
+		if (this == WHIRL_CUT && around( hero ).isEmpty()){
+			GLog.w( Messages.get( SwordArt.class, "no_foe" ) );
+			return;
+		}
 		s.spendMomentum( cost );
 		Invisibility.dispel();
 		switch (this){
@@ -218,6 +228,11 @@ public enum SwordArt {
 				hero.spendAndNext( 1f );
 				break;
 			}
+			case SCISSOR_CUT: swing( hero, s, foe, 0.75f, true, 1, new Hit(){ public void on( Char e ){
+				if (e.isAlive() && other( hero, s, e, 0.75f ) && e.isAlive()) Buff.affect( e, Bleeding.class ).set( 2 + hero.lvl / 4f );
+			} } ); break;
+			case BLADE_THROW: hurl( hero, s, foe ); break;
+			case WHIRL_CUT:   whirl( hero, s ); break;
 			case RETRIBUTION: swing( hero, s, foe, 1f + 0.3f * s.takeGrudge(), true, 1, null ); break;
 			case BULWARK:
 				Buff.affect( hero, Swordsmanship.Bulwark.class, KnightTalents.bulwarkTurns( hero ) );
@@ -268,6 +283,7 @@ public enum SwordArt {
 			case CRESCENT:    SwordStyleFX.east( hero, e, 0, 1.35f, true ); break;
 			case VOID_CUT:    SwordStyleFX.voidCut( hero, e ); break;
 			case RETRIBUTION: SwordStyleFX.royal( hero, e, 0, 1.3f, true, true ); break;
+			case SCISSOR_CUT: SwordStyleFX.scissor( hero, e ); break;
 			default: break;
 		}
 	}
@@ -319,6 +335,84 @@ public enum SwordArt {
 				if (hero.attack( e, 0.4f, 0, 2f )) KnightTalents.onArtHit( hero, e );
 				s.art = false;
 				if (hero.isAlive()) dance( hero, s, left - 1 );
+			}
+		} );
+	}
+
+	// ── 서부 쌍검술
+	//반대쪽 손으로 이어서 한 번 (한 손만 들었으면 같은 무기로)
+	private static boolean other( Hero hero, Swordsmanship s, Char e, float mult ){
+		hero.belongings.offhand = !hero.belongings.offhand;
+		boolean hit = hero.attack( e, mult, 0, Char.INFINITE_ACCURACY );
+		if (hit) KnightTalents.onArtHit( hero, e );
+		s.syncHand();
+		return hit;
+	}
+
+	private static ArrayList<Char> around( Hero hero ){
+		ArrayList<Char> near = new ArrayList<>();
+		for (Mob m : Dungeon.level.mobs) if (foe( m ) && hero.canAttack( m ) && !hero.isCharmedBy( m )) near.add( m );
+		return near;
+	}
+
+	private static Ballistica flight( Hero hero, Char foe ){
+		return new Ballistica( hero.pos, foe.pos, Ballistica.STOP_TARGET | Ballistica.STOP_SOLID );
+	}
+
+	//칼날 던지기: 왼손의 무기를 던져 길 위의 적을 모두 벰. 무기는 손으로 돌아오고, 특성이 있으면 돌아오며 한 번 더 벰
+	private void hurl( final Hero hero, final Swordsmanship s, final Char foe ){
+		final boolean left = s.twin();
+		final Ballistica b = flight( hero, foe );
+		final ArrayList<Char> cut = new ArrayList<>();
+		final ArrayList<PointF> at = new ArrayList<>();
+		for (int c : b.subPath( 1, b.dist )){
+			Char e = Actor.findChar( c );
+			if (!foe( e )) continue;
+			cut.add( e );
+			at.add( e.sprite.center() );
+		}
+		hero.belongings.offhand = left;
+		final float delay = hero.attackDelay();
+		hero.busy();
+		AttackIndicator.target( foe );
+		hero.sprite.zap( foe.pos );
+		Sample.INSTANCE.play( Assets.Sounds.MISS, 1f, 0.8f );
+		SwordStyleFX.hurl( hero, left, foe.sprite.center(), at, new SwordStyleFX.Flight(){
+			@Override
+			public void pass( int n, boolean back ){
+				Char e = cut.get( n );
+				float mult = back ? KnightTalents.returning( hero ) : 1f;
+				if (mult <= 0 || !e.isAlive() || !hero.isAlive()) return;
+				hero.belongings.offhand = left;
+				s.art = true;
+				if (hero.attack( e, mult, 0, Char.INFINITE_ACCURACY )) KnightTalents.onArtHit( hero, e );
+				s.art = false;
+			}
+			@Override
+			public void caught(){
+				s.syncHand();
+				hero.sprite.idle();
+				if (hero.isAlive()) hero.spendAndNext( delay );
+			}
+		} );
+	}
+
+	//회오리 베기: 몸을 돌리며 닿는 적 모두를 양손으로 한 번씩
+	private void whirl( final Hero hero, final Swordsmanship s ){
+		final ArrayList<Char> near = around( hero );
+		final float delay = hero.attackDelay();
+		hero.busy();
+		hero.sprite.attack( near.get( 0 ).pos, new Callback() {
+			@Override
+			public void call(){
+				SwordStyleFX.whirl( hero, near );
+				s.art = true;
+				for (Char e : near){
+					if (e.isAlive() && hero.attack( e, 1.2f, 0, 1.5f )) KnightTalents.onArtHit( hero, e );
+					if (e.isAlive() && hero.isAlive()) other( hero, s, e, 1.2f );
+				}
+				s.art = false;
+				hero.spendAndNext( delay );
 			}
 		} );
 	}

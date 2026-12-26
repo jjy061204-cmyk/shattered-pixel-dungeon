@@ -65,7 +65,7 @@ import com.shatteredpixel.shatteredpixeldungeon.items.armor.PaddedJacket;
 import com.shatteredpixel.shatteredpixeldungeon.items.armor.LeatherJacket;
 import com.shatteredpixel.shatteredpixeldungeon.items.armor.Tracksuit;
 import com.shatteredpixel.shatteredpixeldungeon.items.armor.TrenchCoat;
-import com.shatteredpixel.shatteredpixeldungeon.items.food.Bonster;
+import com.shatteredpixel.shatteredpixeldungeon.items.food.EnergyDrink;
 import com.shatteredpixel.shatteredpixeldungeon.items.food.Bungeoppang;
 import com.shatteredpixel.shatteredpixeldungeon.items.food.Butter;
 import com.shatteredpixel.shatteredpixeldungeon.items.food.Blandfruit;
@@ -269,7 +269,7 @@ public enum Catalog {
 		FOOD.addItems( Food.class, Pasty.class, MysteryMeat.class, ChargrilledMeat.class,
 				StewedMeat.class, FrozenCarpaccio.class, SmallRation.class, Berry.class,
 				SupplyRation.class, Blandfruit.class, PhantomMeat.class, MeatPie.class,
-				StrawberryMilk.class, CupCoffee.class, Bonster.class, StrawberryCake.class,
+				StrawberryMilk.class, CupCoffee.class, EnergyDrink.class, StrawberryCake.class,
 				Bungeoppang.class, Pudding.class, BananaMilk.class, Butter.class,
 				TriangleKimbap.class, CupRamen.class, ChocoBar.class, BottledWater.class, IonDrink.class,
 				CafeLatte.class, Croissant.class, Macaron.class, BubbleTea.class, Parfait.class, BarleyTea.class, Cider.class, Cola.class, CanCoffee.class, Sikhye.class, GrapeJuice.class,

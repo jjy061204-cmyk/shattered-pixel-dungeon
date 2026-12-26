@@ -477,7 +477,7 @@ public enum HeroClass {
 			return com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.School.subClasses();
 		}
 		if (this == WARRIOR && com.shatteredpixel.shatteredpixeldungeon.AnotherMode.drawAnother( this )){
-			return new HeroSubClass[]{ HeroSubClass.SOUTH_SWIFT, HeroSubClass.EAST_IAI, HeroSubClass.ROYAL_GUARD };
+			return new HeroSubClass[]{ HeroSubClass.SOUTH_SWIFT, HeroSubClass.EAST_IAI, HeroSubClass.ROYAL_GUARD, HeroSubClass.TWIN_BLADES };
 		}
 		return subClasses;
 	}

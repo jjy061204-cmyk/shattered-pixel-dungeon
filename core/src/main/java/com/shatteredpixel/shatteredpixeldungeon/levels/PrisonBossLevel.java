@@ -494,7 +494,7 @@ public class PrisonBossLevel extends Level {
 		switch (Random.Int(10)){
 			case 0: default: return new com.shatteredpixel.shatteredpixeldungeon.items.food.StrawberryMilk();
 			case 1: return new com.shatteredpixel.shatteredpixeldungeon.items.food.BananaMilk();
-			case 2: return new com.shatteredpixel.shatteredpixeldungeon.items.food.Bonster();
+			case 2: return new com.shatteredpixel.shatteredpixeldungeon.items.food.EnergyDrink();
 			case 3: return new com.shatteredpixel.shatteredpixeldungeon.items.food.CupCoffee();
 			case 4: return new com.shatteredpixel.shatteredpixeldungeon.items.modern.TriangleKimbap();
 			case 5: return new com.shatteredpixel.shatteredpixeldungeon.items.modern.CupRamen();

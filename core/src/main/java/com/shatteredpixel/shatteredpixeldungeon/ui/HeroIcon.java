@@ -186,6 +186,8 @@ public class HeroIcon extends Image {
 	public static final int SOUTH_SWIFT     = 242;
 	public static final int EAST_IAI        = 243;
 	public static final int ROYAL_GUARD     = 244;
+	//서부 쌍검술 (12-26): 전직 아이콘과 그 뒤 188~190 기술 셋(SwordArt.TWIN_ICONS)
+	public static final int TWIN_BLADES     = 187;
 	//245~252도 비어 있음 (위와 같음)
 	public static final int STAR_SCHOOL     = 253;
 	public static final int ECLIPSE_SCHOOL  = 254;

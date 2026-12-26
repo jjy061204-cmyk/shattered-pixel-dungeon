@@ -40,7 +40,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Awareness;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Barrier;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Berserk;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Bless;
-import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.BonsterRush;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.EnergyRush;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Charm;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Combo;
@@ -763,9 +763,13 @@ public class Hero extends Char {
 			if (armDr > 0) dr += armDr;
 		}
 		if (belongings.weapon() != null && !RingOfForce.fightingUnarmed(this))  {
-			int wepDr = Random.NormalIntRange( 0 , belongings.weapon().defenseFactor( this ) );
-			if (STR() < ((Weapon)belongings.weapon()).STRReq()){
-				wepDr -= 2*(((Weapon)belongings.weapon()).STRReq() - STR());
+			KindOfWeapon guard = belongings.weapon();
+			//모드: 서부 쌍검술은 두 손의 무기 중 더 잘 막는 쪽으로 (왼손에 방패를 들 수도 있음)
+			if (subClass == HeroSubClass.TWIN_BLADES && belongings.secondWep() != null
+					&& belongings.secondWep().defenseFactor( this ) > guard.defenseFactor( this )) guard = belongings.secondWep();
+			int wepDr = Random.NormalIntRange( 0 , guard.defenseFactor( this ) );
+			if (STR() < ((Weapon)guard).STRReq()){
+				wepDr -= 2*(((Weapon)guard).STRReq() - STR());
 			}
 			if (wepDr > 0) dr += wepDr;
 		}
@@ -865,9 +869,9 @@ public class Hero extends Char {
 			speed *= (2f + 0.25f*pointsInTalent(Talent.GROWING_POWER));
 		}
 
-		//본스터 각성: 이동 속도 2배
-		if (BonsterRush.isActive(this)){
-			speed *= BonsterRush.SPEED_FACTOR;
+		//에너지 음료 각성: 이동 속도 2배
+		if (EnergyRush.isActive(this)){
+			speed *= EnergyRush.SPEED_FACTOR;
 		}
 
 		speed = AscensionChallenge.modifyHeroSpeed(speed);
@@ -923,9 +927,9 @@ public class Hero extends Char {
 
 		float delay = 1f;
 
-		//본스터 각성: 공격 속도 2배 (공격에 걸리는 시간 절반)
-		if (BonsterRush.isActive(this)){
-			delay /= BonsterRush.SPEED_FACTOR;
+		//에너지 음료 각성: 공격 속도 2배 (공격에 걸리는 시간 절반)
+		if (EnergyRush.isActive(this)){
+			delay /= EnergyRush.SPEED_FACTOR;
 		}
 		//모드: 운명의 동전 질풍 (공격 속도 +50%)
 		delay /= com.shatteredpixel.shatteredpixeldungeon.actors.buffs.CoinFlip.attackSpeed( this );
@@ -2716,7 +2720,10 @@ public class Hero extends Char {
 		boolean hit = attack(attackTarget);
 		
 		Invisibility.dispel();
-		spend( attackDelay() );
+		float delay = attackDelay();
+		spend( delay );
+		//모드: 서부 쌍검술 — 쌍격이면 왼손도 이어서 휘두르고, 다음에 휘두를 손을 정함
+		spend( com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Swordsmanship.afterAttack( this, attackTarget, delay ) );
 
 		if (hit && subClass == HeroSubClass.GLADIATOR && wasEnemy){
 			Buff.affect( this, Combo.class ).hit(attackTarget);

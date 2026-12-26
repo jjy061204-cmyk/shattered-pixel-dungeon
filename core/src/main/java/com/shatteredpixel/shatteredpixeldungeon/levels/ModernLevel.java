@@ -27,7 +27,7 @@ import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.ClawHammer;
 import com.shatteredpixel.shatteredpixeldungeon.items.modern.*;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Crowbar;
 import com.shatteredpixel.shatteredpixeldungeon.items.food.BananaMilk;
-import com.shatteredpixel.shatteredpixeldungeon.items.food.Bonster;
+import com.shatteredpixel.shatteredpixeldungeon.items.food.EnergyDrink;
 import com.shatteredpixel.shatteredpixeldungeon.items.food.Bungeoppang;
 import com.shatteredpixel.shatteredpixeldungeon.items.food.Butter;
 import com.shatteredpixel.shatteredpixeldungeon.items.food.CupCoffee;
@@ -567,7 +567,7 @@ public class ModernLevel extends Level {
 		//편의점: 음료 하나는 1+1 행사, 차원 이동 카드도 판매
 		ModernClerk conv = clerk( ModernClerk.Shop.CONVENIENCE );
 		if (conv != null) {
-			Item[] drinks = { new BananaMilk(), new StrawberryMilk(), new CupCoffee(), new Bonster(), new IonDrink(), new BottledWater() };
+			Item[] drinks = { new BananaMilk(), new StrawberryMilk(), new CupCoffee(), new EnergyDrink(), new IonDrink(), new BottledWater() };
 			int onePlusOne = Random.Int( drinks.length );
 			for (int i = 0; i < drinks.length; i++) {
 				conv.addStock( drinks[i], n( 3, 6 ), i == onePlusOne ? ModernClerk.DEAL_ONE_PLUS_ONE : ModernClerk.DEAL_NONE, "drink" );
@@ -686,18 +686,18 @@ public class ModernLevel extends Level {
 
 	//==== 자판기 ====
 
-	//음료 순서: 생수, 보리차, 사이다, 콜라, 캔커피, 식혜, 포도알 주스, 본스터
+	//음료 순서: 생수, 보리차, 사이다, 콜라, 캔커피, 식혜, 포도알 주스, 에너지 음료
 	//자판기 종류별 진열 상품 8칸과 기본 가격 (도시 그림의 자판기 위치 순서)
 	public static final int VENDING_SLOTS = 8;
 	private static final int[][] VENDING_POS = { {10, 9}, {32, 9}, {53, 9}, {24, 26}, {11, 38}, {54, 38} };
 	@SuppressWarnings("unchecked")
 	private static final Class<? extends Item>[][] VENDING_GOODS = new Class[][]{
 		//0 음료 자판기 (빨강, 편의점 옆)
-		{ BottledWater.class, BarleyTea.class, Cider.class, Cola.class, CanCoffee.class, Sikhye.class, GrapeJuice.class, Bonster.class },
+		{ BottledWater.class, BarleyTea.class, Cider.class, Cola.class, CanCoffee.class, Sikhye.class, GrapeJuice.class, EnergyDrink.class },
 		//1 커피·우유 자판기 (파랑, 카페 옆)
-		{ CupCoffee.class, CanCoffee.class, CafeLatte.class, IcedAmericano.class, BananaMilk.class, StrawberryMilk.class, BottledWater.class, Bonster.class },
+		{ CupCoffee.class, CanCoffee.class, CafeLatte.class, IcedAmericano.class, BananaMilk.class, StrawberryMilk.class, BottledWater.class, EnergyDrink.class },
 		//2 탄산·에너지 자판기 (빨강, 옷가게 옆)
-		{ IonDrink.class, Cola.class, Cider.class, GrapeJuice.class, BottledWater.class, BarleyTea.class, ChocoBar.class, Bonster.class },
+		{ IonDrink.class, Cola.class, Cider.class, GrapeJuice.class, BottledWater.class, BarleyTea.class, ChocoBar.class, EnergyDrink.class },
 		//3 간식 자판기 (초록, 광장)
 		{ PotatoChips.class, ChocoBar.class, Macaron.class, Croissant.class, Pudding.class, Waffle.class, HotBar.class, BubbleTea.class },
 		//4 건강 자판기 (초록, 공원)

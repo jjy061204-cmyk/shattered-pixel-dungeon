@@ -32,7 +32,7 @@ import com.shatteredpixel.shatteredpixeldungeon.items.armor.HighRollerSuit;
 import com.shatteredpixel.shatteredpixeldungeon.items.armor.PokerFace;
 import com.shatteredpixel.shatteredpixeldungeon.items.artifacts.Artifact;
 import com.shatteredpixel.shatteredpixeldungeon.items.food.BananaMilk;
-import com.shatteredpixel.shatteredpixeldungeon.items.food.Bonster;
+import com.shatteredpixel.shatteredpixeldungeon.items.food.EnergyDrink;
 import com.shatteredpixel.shatteredpixeldungeon.items.food.Bungeoppang;
 import com.shatteredpixel.shatteredpixeldungeon.items.food.Butter;
 import com.shatteredpixel.shatteredpixeldungeon.items.food.CupCoffee;
@@ -420,7 +420,7 @@ public class Gacha {
 	public static final float CASINO_FOOD_CHANCE = 0.6f;
 
 	public static final Class<?>[] BUFFS = { CupCoffee.class, BananaMilk.class, StrawberryMilk.class,
-			Bonster.class, IcedAmericano.class, CanCoffee.class };
+			EnergyDrink.class, IcedAmericano.class, CanCoffee.class };
 
 	//한 번 뽑은 결과
 	public static class Result {
