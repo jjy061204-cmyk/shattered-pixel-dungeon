@@ -103,7 +103,7 @@ public abstract class Champion extends Mob implements ChampionStrike.Struck, Cit
 	public boolean downed(){ return downed; }
 
 	private boolean friend = false;     //살려 보냈더니 그림자와의 싸움을 도우러 옴
-	public static final float FRIEND_HP = 0.25f;
+	public static final float FRIEND_HP = 0.3f;
 
 	public boolean friend(){ return friend; }
 
@@ -545,7 +545,7 @@ public abstract class Champion extends Mob implements ChampionStrike.Struck, Cit
 
 	@Override
 	public boolean attack( Char enemy, float dmgMulti, float dmgBonus, float accMulti ) {
-		return super.attack( enemy, friend ? dmgMulti * 0.5f : dmgMulti, dmgBonus, accMulti );
+		return super.attack( enemy, friend ? dmgMulti * ChampionStrike.ALLY_DAMAGE : dmgMulti, dmgBonus, accMulti );
 	}
 
 	//도우러 온 이의 말은 초록으로

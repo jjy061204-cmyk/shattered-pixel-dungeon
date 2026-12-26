@@ -115,7 +115,7 @@ public class ChampionStrike extends FlavourBuff {
 
 	private static boolean ours( Char host ){ return host.alignment == Char.Alignment.ALLY; }
 
-	private static final float ALLY_DAMAGE = 0.5f;   //다친 몸으로 거드는 것이라 피해가 절반
+	public static final float ALLY_DAMAGE = 0.35f;   //다친 몸으로 거드는 것이라 약함
 
 	public static ChampionStrike aim( Char host, Style style, Collection<Integer> area, int min, int max, float extra ){
 		boolean ours = ours( host );
@@ -313,6 +313,7 @@ public class ChampionStrike extends FlavourBuff {
 		for (int c : cells){
 			if (!Dungeon.level.heroFOV[c]) continue;
 			seen = true;
+			if (ours( target ) && !nearFoe( c )) continue;   //거드는 이의 이펙트는 적 둘레에만 (피해야 할 표시를 가리지 않게)
 			boolean few = cells.length <= 9 || n % 3 == 0;   //넓은 공격은 셋에 하나만 큰 그림 (난잡하지 않게)
 			n++;
 			switch (style){
@@ -389,6 +390,11 @@ public class ChampionStrike extends FlavourBuff {
 			case GOLD:   Sample.INSTANCE.play( Assets.Sounds.GOLD, 1f, 0.9f ); break;
 			case VIOLET: Sample.INSTANCE.play( Assets.Sounds.HIT_MAGIC, 1f, 0.7f ); break;
 		}
+	}
+
+	private static boolean nearFoe( int c ){
+		for (Char ch : Actor.chars()) if (ch.alignment == Char.Alignment.ENEMY && ch.isAlive() && Dungeon.level.distance( c, ch.pos ) <= 1) return true;
+		return false;
 	}
 
 	private static void drop( int c ){
