@@ -39,6 +39,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Terror;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Vertigo;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Vulnerable;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Weakness;
+import com.shatteredpixel.shatteredpixeldungeon.actors.elemental.ElementalDamage;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.MagusTalents;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.vampire.Lifeline;
@@ -80,11 +81,36 @@ import java.util.HashSet;
 
 public class MageCast {
 
-	//피해의 근원: 마법 피해 (AntiMagic.RESISTS에 들어 있음) / 강철학파는 물리 피해
-	public static class SpellDamage {}
-	public static class SteelDamage {}
-	static final SpellDamage MAGIC = new SpellDamage();
-	private static final SteelDamage STEEL = new SteelDamage();
+	//밀쳐냄·끌어당김의 근원 (피해 갈래와는 상관없음)
+	static class Push {}
+	static final Push PUSH = new Push();
+
+	//마도사의 마법은 모두 속성 피해 (12-26, 사용자 요청): 마법 면역에 막히지 않아 항마의 강화 개체에게도 절반은 들어감
+	public static ElementalDamage element( School s ){
+		if (s == null) return new ElementalDamage.Mana();
+		switch (s){
+			case FIRE:    return new ElementalDamage.Fire();
+			case ICE:     return new ElementalDamage.Ice();
+			case STORM:   return new ElementalDamage.Shock();
+			case EARTH:   return new ElementalDamage.Earth();
+			case STEEL:   return new ElementalDamage.Steel();
+			case WIND:    return new ElementalDamage.Wind();
+			case STAR:    return new ElementalDamage.Star();
+			case ECLIPSE: return new ElementalDamage.Dark();
+			case WATER:   return new ElementalDamage.Water();
+			default:      return new ElementalDamage.Mana();
+		}
+	}
+
+	//학파 하나로 싸우는 영웅이라, 같은 속성에 면역인 적(불·얼음·번개 정령 등)에게도 절반은 들어감
+	public static final float SAME_ELEMENT = 0.5f;
+
+	static void strike( Char ch, int dmg, School s ){
+		ElementalDamage type = element( s );
+		Class<?> rc = type.legacyResist();
+		float f = rc == null ? 1f : ch.isImmune( rc ) ? SAME_ELEMENT : Math.max( SAME_ELEMENT, ch.resist( rc ) );
+		ch.damage( dmg <= 0 ? 0 : Math.max( 1, Math.round( dmg * f ) ), type );
+	}
 
 	public static final float WIND_WALK_TURNS = 6f;
 
@@ -355,7 +381,7 @@ public class MageCast {
 		int d = Math.max( 1, Math.round( dmg ) );
 		if (sc == School.STEEL) d = Math.max( 0, d - ch.drRoll() / (s == MageSpell.BLADE_VOLLEY || s == MageSpell.GREATSWORD ? 2 : 1) );
 		boolean was = ch.isAlive();
-		ch.damage( d, sc == School.STEEL ? STEEL : MAGIC );
+		strike( ch, d, sc );
 		if (ch.sprite != null) ch.sprite.flash();
 		if (sc == School.STORM && ch.isAlive() && Random.Float() < 0.15f * MagusTalents.schoolMult( hero ) && !Char.hasProp( ch, Char.Property.BOSS )) Buff.prolong( ch, Paralysis.class, 1f );
 		if (was && !ch.isAlive()) MagusTalents.onSpellKill( hero, ch );
@@ -408,7 +434,7 @@ public class MageCast {
 		if (!ch.isAlive() || Char.hasProp( ch, Char.Property.IMMOVABLE ) || ch.pos == from) return;
 		Ballistica line = new Ballistica( from, ch.pos, Ballistica.STOP_TARGET );
 		Ballistica t = new Ballistica( ch.pos, line.path.get( Math.min( line.dist + 1, line.path.size() - 1 ) ), Ballistica.MAGIC_BOLT );
-		WandOfBlastWave.throwChar( ch, t, power, false, false, MAGIC );
+		WandOfBlastWave.throwChar( ch, t, power, false, false, PUSH );
 	}
 
 
@@ -463,7 +489,7 @@ public class MageCast {
 		if (far == 0) return;
 		int x = Math.max( 0, Math.min( w - 1, ch.pos % w + Math.round( dx * 9f / far ) ) ), y = Math.max( 0, Math.min( h - 1, ch.pos / w + Math.round( dy * 9f / far ) ) );
 		if (x + y * w == ch.pos) return;
-		WandOfBlastWave.throwChar( ch, new Ballistica( ch.pos, x + y * w, Ballistica.MAGIC_BOLT ), power, false, slam, MAGIC );
+		WandOfBlastWave.throwChar( ch, new Ballistica( ch.pos, x + y * w, Ballistica.MAGIC_BOLT ), power, false, slam, PUSH );
 	}
 
 	//파도와 해일: half만큼 양옆으로 넓은 길을 휩쓸며 적을 한 방향으로 떠밂
@@ -1134,7 +1160,7 @@ public class MageCast {
 				for (Char ch : hit){
 					if (!hurt( hero, ch, MageSpell.TYPHOON, 1f )) continue;
 					Buff.prolong( ch, Vertigo.class, 3f );
-					if (ch.pos != cell && !Char.hasProp( ch, Char.Property.IMMOVABLE )) WandOfBlastWave.throwChar( ch, new Ballistica( ch.pos, cell, Ballistica.STOP_TARGET | Ballistica.STOP_SOLID ), Math.min( 2, Dungeon.level.distance( ch.pos, cell ) ), false, false, MAGIC );
+					if (ch.pos != cell && !Char.hasProp( ch, Char.Property.IMMOVABLE )) WandOfBlastWave.throwChar( ch, new Ballistica( ch.pos, cell, Ballistica.STOP_TARGET | Ballistica.STOP_SOLID ), Math.min( 2, Dungeon.level.distance( ch.pos, cell ) ), false, false, PUSH );
 				}
 				done( hero );
 			}
@@ -1494,7 +1520,7 @@ public class MageCast {
 						float mult = MagusTalents.damageMult( h, spell() );
 						int d = Math.max( 1, Math.round( Random.NormalIntRange( spell().min( power ), spell().max( power ) ) * mult ) );
 						boolean was = ch.isAlive();
-						ch.damage( d, MAGIC );
+						strike( ch, d, spell().school );
 						if (was && !ch.isAlive()) MagusTalents.onSpellKill( h, ch );
 						else touch( ch );
 					}

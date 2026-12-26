@@ -100,7 +100,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		list.add( new Sc( "n03_powers", 3, null, false, "powers" ) ); list.add( new Sc( "n03_omens", 3, null, false, "omens" ) ); list.add( new Sc( "n03_lantern", 3, null, false, "lantern" ) ); list.add( new Sc( "n03_tamerarts", 3, null, false, "arts4" ) ); list.add( new Sc( "n03_summonarts", 3, null, false, "arts4" ) );
 		list.add( new Sc( "n03_splash", 3, null, false, "splash" ) ); list.add( new Sc( "n03_anotherui", 3, null, false, "anotherui" ) );
 		list.add( new Sc( "p03_text", 3, null, false, "text" ) );
-		list.add( new Sc( "n03_magus", 3, null, false, "magus" ) ); list.add( new Sc( "n03_maguswater", 3, null, false, "water" ) ); list.add( new Sc( "n03_magusmana", 3, null, false, "manapot" ) ); list.add( new Sc( "n03_knight", 3, null, false, "knight" ) ); list.add( new Sc( "n03_knighttwin", 3, null, false, "twin" ) );
+		list.add( new Sc( "n03_magus", 3, null, false, "magus" ) ); list.add( new Sc( "n03_maguswater", 3, null, false, "water" ) ); list.add( new Sc( "n03_magusmana", 3, null, false, "manapot" ) ); list.add( new Sc( "n03_maguselem", 3, null, false, "mageelem" ) ); list.add( new Sc( "n03_knight", 3, null, false, "knight" ) ); list.add( new Sc( "n03_knighttwin", 3, null, false, "twin" ) );
 		list.add( new Sc( "n10_archmage", 10, null, false, "boss" ) ); list.add( new Sc( "n10_archmageS", 10, null, true, "boss" ) ); list.add( new Sc( "p16_archmage", 16, null, false, "boss" ) ); list.add( new Sc( "n10_knight", 10, null, false, "boss" ) );
 		for (int i = 0; i < 4; i++) list.add( new Sc( "p11_vlance" + i, 11, Routes.Caves.GNOLL_EMPIRE, i % 2 == 1, "vlance" ) );
 		for (int p : new int[]{ 2, 3, 4, 5, 7, 8, 9, 10 }) list.add( new Sc( "p" + (p < 10 ? "0" : "") + p + "_early", p, null, false, "early" ) );
@@ -1673,6 +1673,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		if (s.kind.equals( "arts4" )){ if (AnotherMode.isSummoner( h )) summonArtsStep( h ); else tamerArtsStep( h ); return; }
 		if (s.kind.equals( "knight" )){ knightStep( h ); return; }
 		if (s.kind.equals( "twin" )){ twinStep( h ); return; }
+		if (s.kind.equals( "mageelem" )){ elemStep( h ); return; }
 		if (s.kind.equals( "water" )){ waterStep( h ); return; }
 		if (s.kind.equals( "manapot" )){ manaPotStep( h ); return; }
 		if (s.kind.equals( "boss" ) && Dungeon.depth != s.p){ log( "UP " + s.name + " → 진행도 " + Dungeon.depth + " " + l.getClass().getSimpleName() + " 시도=" + upStage ); next(); return; }
@@ -2117,6 +2118,35 @@ public class AutoPlay extends ShatteredPixelDungeon {
 	int waS = 0, waI = 0, waT = 0; Mob waM; String waP = "";
 	int wetCells(){ int n = 0; for (int x = -5; x <= 5; x++) for (int y = -4; y <= 4; y++) if (Dungeon.level.water[at( x, y )]) n++; return n; }
 	void dry(){ for (int x = -5; x <= 5; x++) for (int y = -4; y <= 4; y++) Level.set( at( x, y ), Terrain.EMPTY ); Dungeon.level.buildFlagMaps(); GameScene.updateMap(); }
+	//마도사 마법의 속성 피해: 보통 적 / 항마의 강화 개체 / 같은 속성에 면역인 적
+	int elS = 0, elI = 0; int[] elHp;
+	void elemStep( Hero h ) throws Exception {
+		slow = 0.5f; waitUntil = System.currentTimeMillis() + 900; elS++; int k = 0; lastReal = System.currentTimeMillis(); Mana m = Mana.of( h );
+		com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.School[] sc = com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.School.values(); com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageSpell[] sp = com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageSpell.values();
+		if (h.buff( Hunger.class ) != null) h.buff( Hunger.class ).satisfy( 100 );
+		if (elS == ++k){ Gdx.graphics.setWindowedMode( 675, 1500 ); waitUntil += 4000; return; }
+		if (elS == ++k){ arena( h ); h.lvl = 30; h.updateHT( true ); h.HP = h.HT; bosses( m, 4 ); tome( h, 3 );
+			Method st = com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageCast.class.getDeclaredMethod( "strike", Char.class, int.class, com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.School.class ); st.setAccessible( true );
+			Mob plain = put( new com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Rat(), 0, -2, 90000, false ), anti = put( new com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Rat(), 2, -2, 90000, false );
+			Buff.affect( anti, com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ChampionEnemy.AntiMagic.class );
+			Mob[] el = { put( new com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Elemental.FireElemental(), -2, -2, 90000, false ), put( new com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Elemental.FrostElemental(), -3, 0, 90000, false ), put( new com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Elemental.ShockElemental(), -2, 2, 90000, false ) };
+			for (int i = -1; i < sc.length; i++){ com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.School q = i < 0 ? null : sc[i]; String r = ""; int[] d = new int[5]; Mob[] all = { plain, anti, el[0], el[1], el[2] };
+				for (int j = 0; j < 5; j++){ int b = all[j].HP; st.invoke( null, all[j], 100, q ); d[j] = b - all[j].HP; r += " " + d[j]; }
+				com.shatteredpixel.shatteredpixeldungeon.actors.elemental.ElementalDamage e = com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageCast.element( q );
+				boolean ok = d[0] == 100 && d[1] == 50 && d[2] == (i == 0 ? 50 : 100) && d[3] == (i == 1 ? 50 : 100) && d[4] == (i == 2 ? 50 : 100);
+				log( "ELEM " + (q == null ? "무색" : q.name()) + " " + e.title() + "(" + e.category().title() + ") 보통/항마/불/서리/번개 정령" + r + (ok ? "" : " 문제") ); }
+			int b = anti.HP; anti.damage( 100, new com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Archmage.RawMagic() ); int c = anti.HP; anti.damage( 100, new com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfMagicMissile() ); log( "ELEM 항마에게 다른 마법(그대로 막혀야 함) " + (b - c) + " " + (c - anti.HP) ); return; }
+		//진짜로 시전: 학파마다 첫 마법을 항마 개체에게
+		if (elS == ++k){ if (elI > 0) sch( h, sc[elI - 1].sub ); clear( h, 0, 0 ); foes( h, 1, true, 5000 ); h.pos = at( 0, 3 ); h.sprite.place( h.pos ); am[0].pos = at( 0, 0 ); am[1].pos = at( 1, 0 ); am[2].pos = at( -1, 0 ); for (Mob q : am) q.sprite.place( q.pos ); Buff.affect( am[0], com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ChampionEnemy.AntiMagic.class ); Dungeon.observe(); m.fill();
+			com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageSpell s = sp[0]; if (elI > 0) for (com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageSpell q : sp) if (q.school == sc[elI - 1] && q.order == 0) s = q;
+			film( "e" + elI, 9 ); com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageCast.use( h, s ); if (s.aim != com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageSpell.Aim.SELF) GameScene.handleCell( am[0].pos ); waitUntil += 1800; return; }
+		if (elS == ++k){ live = 0; log( "ELEM 시전 " + (elI == 0 ? "무색" : sc[elI - 1].name()) + " 항마 " + (5000 - am[0].HP) + " 옆 " + (5000 - am[1].HP) + " " + (5000 - am[2].HP) + (am[0].HP < 5000 ? "" : " 문제") ); if (++elI <= sc.length){ elS -= 2; } else elI = 0; return; }
+		if (elS == ++k){ show( new com.shatteredpixel.shatteredpixeldungeon.windows.WndMageSpells( tome( h, 3 ), h, false ) ); return; }
+		if (elS == ++k){ snap( "spells" ); show( new com.shatteredpixel.shatteredpixeldungeon.windows.WndTitledMessage( sp[2].icon( true ), sp[2].title(), sp[2].desc( h, 3 ) ) ); return; }
+		if (elS == ++k){ snap( "desc" ); info( tome( h, 3 ) ); return; }
+		if (elS == ++k){ snap( "tome" ); finishAll(); return; }
+	}
+
 	void waterStep( Hero h ) throws Exception {
 		slow = 0.5f; waitUntil = System.currentTimeMillis() + 900; waS++; int k = 0; lastReal = System.currentTimeMillis(); Mana m = Mana.of( h ); com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageSpell[] sp = com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageSpell.values(); int W0 = com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageSpell.WATER_JET.ordinal();
 		if (h.buff( Hunger.class ) != null) h.buff( Hunger.class ).satisfy( 100 );
