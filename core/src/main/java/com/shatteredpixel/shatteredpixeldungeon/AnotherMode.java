@@ -14,41 +14,66 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.LuckyChips;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroClass;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
-import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
 
-//어나더 캐릭터: 기본 캐릭터로 한 번 클리어하면(옌더의 부적을 들고 끝내면) 열리는 또 다른 모습.
-//영웅 선택 화면에서 기본 캐릭터와 바꿔 고를 수 있음. 지금 있는 것: 도박사 ↔ 마스터, 테이머 ↔ 소환사(12-21), 전사 ↔ 기사단장·마법사 ↔ 마도사(12-25)
-// - 해금은 기기 설정에 저장 (영웅별 "another_<영웅>")
-// - 고른 판은 영웅에 another로 저장
+//어나더 캐릭터: 영웅마다 하나씩 있는 또 다른 모습. 기본 캐릭터가 해금되면 함께 열림 (12-26, 사용자 요청 — 예전에는 한 번 클리어해야 했음).
+//영웅 선택 화면에서 기본 캐릭터와 바꿔 고름. 두 갈래가 있음:
+// - 같은 영웅의 다른 모습: 전사 ↔ 기사단장, 마법사 ↔ 마도사, 테이머 ↔ 소환사, 도박사 ↔ 마스터. 고른 판은 영웅에 another로 저장
+// - 따로 만든 영웅이 어나더 자리에 서는 것(guest): 도적 ↔ 유물수집가, 사냥꾼 ↔ 정령사, 결투자 ↔ 마법 기사, 성직자 ↔ 뱀파이어. 영웅 자체가 다르므로 another는 쓰지 않음
 public class AnotherMode {
 
 	//영웅 선택 화면에서 어나더를 골랐는지
 	public static boolean selected = false;
 
-	//어나더 모습이 만들어져 있는 영웅
+	//같은 영웅의 다른 모습(another)이 만들어져 있는 영웅
 	public static boolean supported( HeroClass cls ){
 		return cls == HeroClass.GAMBLER || cls == HeroClass.TAMER || cls == HeroClass.WARRIOR || cls == HeroClass.MAGE;
 	}
 
-	private static String key( HeroClass cls ){
-		return "another_" + cls.name().toLowerCase();
+	//어나더 자리에 서는 다른 영웅 (없으면 null)
+	public static HeroClass guest( HeroClass base ){
+		if (base == HeroClass.ROGUE)    return HeroClass.COLLECTOR;
+		if (base == HeroClass.HUNTRESS) return HeroClass.ELEMENTALIST;
+		if (base == HeroClass.DUELIST)  return HeroClass.MAGIC_KNIGHT;
+		if (base == HeroClass.CLERIC)   return HeroClass.VAMPIRE;
+		return null;
 	}
 
-	public static boolean unlocked( HeroClass cls ){
-		return cls != null && SPDSettings.getBoolean( key( cls ), false );
+	//그 영웅의 기본 캐릭터 (유물수집가 → 도적, 정령사 → 사냥꾼, 마법 기사 → 결투자, 뱀파이어 → 성직자, 나머지는 자신)
+	public static HeroClass base( HeroClass cls ){
+		if (cls == HeroClass.COLLECTOR)    return HeroClass.ROGUE;
+		if (cls == HeroClass.ELEMENTALIST) return HeroClass.HUNTRESS;
+		if (cls == HeroClass.MAGIC_KNIGHT) return HeroClass.DUELIST;
+		if (cls == HeroClass.VAMPIRE)      return HeroClass.CLERIC;
+		return cls;
 	}
 
-	public static void unlock( HeroClass cls ){
-		if (cls == null || unlocked( cls )) return;
-		SPDSettings.put( key( cls ), true );
+	public static boolean isGuest( HeroClass cls ){
+		return base( cls ) != cls;
 	}
 
-	//영웅 선택 화면에서 고를 수 있는지
+	//영웅 선택 화면의 한 칸에서 실제로 고르게 되는 영웅
+	public static HeroClass pick( HeroClass base, boolean another ){
+		return another && guest( base ) != null ? guest( base ) : base;
+	}
+
+	//어나더가 있는 영웅인지
+	public static boolean exists( HeroClass cls ){
+		return supported( base( cls ) ) || guest( base( cls ) ) != null;
+	}
+
+	//영웅 선택 화면에서 고를 수 있는지: 기본 캐릭터가 해금되어 있으면 어나더도 열림
 	public static boolean available( HeroClass cls ){
-		return supported( cls ) && unlocked( cls );
+		return exists( cls ) && base( cls ).isUnlocked();
+	}
+
+	//지금 영웅으로 다시 시작할 때 영웅 선택 화면이 어느 쪽을 보여 줄지
+	public static void follow( Hero hero ){
+		selected = hero.another || isGuest( hero.heroClass );
 	}
 
 	public static String title( HeroClass cls ){
+		HeroClass g = pick( cls, true );
+		if (isGuest( g )) return g.title();
 		return Messages.get( AnotherMode.class, cls.name().toLowerCase() + "_title" );
 	}
 
@@ -58,11 +83,9 @@ public class AnotherMode {
 	}
 
 	public static String shortDesc( HeroClass cls ){
+		HeroClass g = pick( cls, true );
+		if (isGuest( g )) return g.shortDesc();
 		return Messages.get( AnotherMode.class, cls.name().toLowerCase() + "_short" );
-	}
-
-	public static String unlockedText( HeroClass cls ){
-		return Messages.get( AnotherMode.class, "unlocked", cls.title(), title( cls ) );
 	}
 
 	//어나더 모습(그림)으로 그릴지. 화면마다 정함: 영웅 선택 화면은 고른 것, 기록 화면은 그 기록,
@@ -192,7 +215,7 @@ public class AnotherMode {
 
 	//새 판을 시작할 때 (Dungeon.init, 영웅이 만들어진 뒤)
 	public static void onGameStart( Hero hero ){
-		hero.another = selected && available( hero.heroClass );
+		hero.another = selected && supported( hero.heroClass );
 		if (isMaster( hero )){
 			//마스터: 뽑기를 처음부터 가지고 시작
 			Buff.affect( hero, LuckyChips.class ).welcomeMaster();
@@ -377,15 +400,5 @@ public class AnotherMode {
 		else if (cls == HeroClass.WARRIOR) icon.hardlight( 0.6f, 1.3f, 1.2f );   //기사단장: 청록
 		else if (cls == HeroClass.MAGE) icon.hardlight( 0.8f, 1f, 1.6f );        //마도사: 감청
 		else icon.hardlight( 1.6f, 1.3f, 0.5f );                            //마스터: 금빛
-	}
-
-	//클리어 (Dungeon.win): 기본 캐릭터로 클리어하면 그 영웅의 어나더가 열림
-	public static void onWin( Hero hero ){
-		if (hero == null || hero.another) return;
-		boolean was = unlocked( hero.heroClass );
-		unlock( hero.heroClass );
-		if (!was && supported( hero.heroClass )){
-			GLog.p( unlockedText( hero.heroClass ) );
-		}
 	}
 }

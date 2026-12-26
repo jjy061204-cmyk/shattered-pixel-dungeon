@@ -242,6 +242,8 @@ public class HeroSelectScene extends PixelScene {
 		add(anotherBtn);
 
 		for (HeroClass cl : HeroClass.values()){
+			//모드: 유물수집가·정령사·마법 기사·뱀파이어는 도적·사냥꾼·결투자·성직자 칸의 어나더로만 나옴
+			if (AnotherMode.isGuest(cl)) continue;
 			HeroBtn button = new HeroBtn(cl);
 			add(button);
 			heroBtns.add(button);
@@ -465,8 +467,9 @@ public class HeroSelectScene extends PixelScene {
 	private void setSelectedHero(HeroClass cl){
 		GamesInProgress.selectedClass = cl;
 		GamesInProgress.randomizedClass = false;
-		//모드: 어나더 캐릭터 (열려 있지 않은 영웅이면 기본으로)
-		if (!AnotherMode.available(cl)) AnotherMode.selected = false;
+		//모드: 어나더 자리의 영웅이면 어나더 쪽, 어나더가 없거나 잠겨 있으면 기본 쪽
+		if (AnotherMode.isGuest(cl)) AnotherMode.selected = true;
+		else if (!AnotherMode.supported(cl) || !AnotherMode.available(cl)) AnotherMode.selected = false;
 		boolean another = AnotherMode.selected;
 		refreshHeroBtns();
 		String clTitle = another ? AnotherMode.title(cl) : cl.title();
@@ -487,7 +490,7 @@ public class HeroSelectScene extends PixelScene {
 		background.visible = true;
 		background.hardlight(1.5f,1.5f,1.5f);
 		//전용 그림이 없는 어나더는 보랏빛으로
-		if (another && cl.splashArt().equals(AnotherMode.baseSplash(cl))) background.hardlight(1.6f,1.25f,1.75f);
+		if (another && !AnotherMode.isGuest(cl) && cl.splashArt().equals(AnotherMode.baseSplash(cl))) background.hardlight(1.6f,1.25f,1.75f);
 
 		float leftPortion = Math.max(100, (Camera.main.width - insets.left - insets.right)/3f);
 
@@ -576,19 +579,22 @@ public class HeroSelectScene extends PixelScene {
 		HeroClass cl = GamesInProgress.selectedClass;
 		if (AnotherMode.selected){
 			beforeAnother = null;
-			if (cl != null && !AnotherMode.available(cl)){
+			if (cl != null && AnotherMode.available(cl)){
+				cl = AnotherMode.pick(cl, true);
+			} else if (cl != null){
 				//고르고 있던 영웅에게 (열린) 어나더가 없으면 열려 있는 첫 어나더로
 				beforeAnother = cl;
 				cl = null;
 				for (HeroClass c : HeroClass.values()){
 					if (AnotherMode.available(c)){
-						cl = c;
+						cl = AnotherMode.pick(c, true);
 						break;
 					}
 				}
 			}
 		} else {
 			if (beforeAnother != null) cl = beforeAnother;
+			else if (cl != null) cl = AnotherMode.base(cl);
 			beforeAnother = null;
 			if (cl != null && !cl.isUnlocked()) cl = null;
 		}
@@ -636,7 +642,7 @@ public class HeroSelectScene extends PixelScene {
 	private static HeroClass randomHero(){
 		ArrayList<HeroClass> list = new ArrayList<>();
 		for (HeroClass cl : HeroClass.values()){
-			if (pickable(cl)) list.add(cl);
+			if (!AnotherMode.isGuest(cl) && pickable(cl)) list.add(AnotherMode.pick(cl, AnotherMode.selected));
 		}
 		return list.isEmpty() ? HeroClass.WARRIOR : Random.element(list);
 	}
@@ -755,18 +761,24 @@ public class HeroSelectScene extends PixelScene {
 		//어나더를 보는데 이 영웅에게는 어나더가 없음 → 검은 버튼
 		private boolean empty = false;
 
+		//지금 이 칸이 보여 주는 영웅 (어나더 쪽이면 성직자 칸은 뱀파이어처럼 짝지은 영웅)
+		private HeroClass shownClass(){
+			return AnotherMode.pick(cl, AnotherMode.selected);
+		}
+
 		private void refresh(){
 			int look = AnotherMode.selected ? 1 : 0;
 			if (shown == look) return;
 			shown = look;
-			empty = look == 1 && !AnotherMode.supported(cl);
+			empty = look == 1 && !AnotherMode.exists(cl);
 			if (empty){
 				icon(null);
 			} else {
 				if (looks[look] == null){
 					Boolean was = AnotherMode.lookOverride;
 					AnotherMode.lookOverride = look == 1;
-					looks[look] = cl.hdSheet() != null ? HeroSprite.hdPortrait(cl, 18f) : new Image(cl.spritesheet(), 0, 90, 12, 15);
+					HeroClass c = shownClass();
+					looks[look] = c.hdSheet() != null ? HeroSprite.hdPortrait(c, 18f) : new Image(c.spritesheet(), 0, 90, 12, 15);
 					AnotherMode.lookOverride = was;
 				}
 				icon(looks[look]);
@@ -789,7 +801,7 @@ public class HeroSelectScene extends PixelScene {
 				bg.am = GameMath.gate(0f, uiAlpha, 1f) * 1.8f;
 				return;
 			}
-			if (cl != GamesInProgress.selectedClass){
+			if (shownClass() != GamesInProgress.selectedClass){
 				if (!pickable(cl)){
 					icon.brightness(0.1f);
 				} else {
@@ -807,19 +819,20 @@ public class HeroSelectScene extends PixelScene {
 			if (empty){
 				ShatteredPixelDungeon.scene().addToFront( new WndMessage(Messages.get(AnotherMode.class, "none", cl.title())));
 			} else if (AnotherMode.selected && !AnotherMode.available(cl)){
-				//아직 열리지 않은 어나더: 여는 방법을 알려 줌
-				ShatteredPixelDungeon.scene().addToFront( new WndMessage(Messages.get(AnotherMode.class, "locked", cl.title(), AnotherMode.title(cl))));
+				//아직 열리지 않은 어나더: 기본 캐릭터를 여는 방법을 알려 줌
+				ShatteredPixelDungeon.scene().addToFront( new WndMessage(Messages.get(AnotherMode.class, "locked", cl.title(), AnotherMode.title(cl))
+						+ "\n\n" + Messages.get(HeroClass.class, cl.name()+"_unlock")));
 			} else if( !AnotherMode.selected && !cl.isUnlocked() ){
 				ShatteredPixelDungeon.scene().addToFront( new WndMessage(cl.unlockMsg()));
-			} else if (GamesInProgress.selectedClass == cl) {
-				Window w = new WndHeroInfo(cl);
+			} else if (GamesInProgress.selectedClass == shownClass()) {
+				Window w = new WndHeroInfo(shownClass());
 				if (landscape()){
 					w.offset(Camera.main.width/6, 0);
 				}
 				ShatteredPixelDungeon.scene().addToFront(w);
 			} else {
 				beforeAnother = null;
-				setSelectedHero(cl);
+				setSelectedHero(shownClass());
 			}
 		}
 
@@ -1064,7 +1077,7 @@ public class HeroSelectScene extends PixelScene {
 
 			int unlockedCount = 0;
 			for (HeroClass cls : HeroClass.values()){
-				if (cls.isUnlocked()) unlockedCount++;
+				if (!AnotherMode.isGuest(cls) && cls.isUnlocked()) unlockedCount++;
 			}
 
 			if (unlockedCount >= 2) {

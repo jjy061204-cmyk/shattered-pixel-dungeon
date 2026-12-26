@@ -989,8 +989,6 @@ public class Dungeon {
 
 		hero.belongings.identify();
 
-		AnotherMode.onWin( hero );   //모드: 기본 캐릭터로 클리어하면 어나더 해금
-
 		Rankings.INSTANCE.submit( true, cause );
 	}
 
