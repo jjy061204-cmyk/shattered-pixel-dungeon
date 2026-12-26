@@ -12,10 +12,14 @@ package com.shatteredpixel.shatteredpixeldungeon.sprites;
 
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ChampionStrike;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroClass;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel.DarkShadow;
 import com.shatteredpixel.shatteredpixeldungeon.effects.HeroAttackFX;
 import com.shatteredpixel.shatteredpixeldungeon.effects.particles.ShadowParticle;
+import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
+import com.watabou.noosa.Game;
+import com.watabou.noosa.MovieClip;
 import com.watabou.noosa.TextureFilm;
 import com.watabou.utils.Callback;
 import com.watabou.utils.PointF;
@@ -94,6 +98,48 @@ public class DarkShadowSprite extends MobSprite {
 	public void die() {
 		super.die();
 		if (parent != null) emitter().start( ShadowParticle.UP, 0.04f, 24 );
+	}
+
+	//갈라진 그림자의 잔상: 겨눈 것이 터질 때 함께 쏘고 스러짐
+	public void echo( int cell, int foe, ChampionStrike strike ){ GameScene.effect( new Echo( this, cell, foe, strike ) ); }
+
+	private static class Echo extends MovieClip {
+		private static final float FAINT = 0.55f, FADE = 0.4f;
+		private final ChampionStrike strike;
+		private final Animation shoot;
+		private float time = 0;
+		private boolean loosed = false;
+
+		Echo( DarkShadowSprite look, int cell, int foe, ChampionStrike strike ){
+			super();
+			copy( look );
+			scale.set( look.scale.x, look.scale.y );
+			this.strike = strike;
+			shoot = look.zap;
+			play( look.idle );
+			PointF p = look.worldToCamera( cell );
+			x = p.x;
+			y = p.y;
+			flipHorizontal = foe % Dungeon.level.width() < cell % Dungeon.level.width();
+			resetColor();   //맞아서 번쩍이던 빛이 옮아오지 않게
+			brightness( DARK );
+			alpha( 0 );
+		}
+
+		@Override
+		public void update(){
+			super.update();
+			time += Game.elapsed;
+			if (!loosed){
+				alpha( FAINT * Math.min( 1f, time / FADE ) );
+				if (strike.armed()) return;
+				loosed = true;
+				time = 0;
+				play( shoot );
+			}
+			if (time >= FADE) killAndErase();
+			else alpha( FAINT * (1f - time / FADE) );
+		}
 	}
 
 	//영웅과 똑같은 모습이므로 영웅처럼 피를 흘리지 않음

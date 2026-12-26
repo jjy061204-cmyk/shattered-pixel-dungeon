@@ -117,6 +117,7 @@ public abstract class Champion extends Mob implements ChampionStrike.Struck, Cit
 	protected boolean beat( int m, int left ){ return false; }   //이어지는 박자
 	protected int pace(){ return second ? 2 : 3; }     //기술 사이에 두는 턴
 	protected boolean ranged(){ return false; }        //멀리서 싸움
+	protected boolean roam(){ return false; }          //멀리서 다음 기술을 기다리는 동안 자리를 옮김 (옮겼으면 참, 시간도 여기서 씀)
 	protected void onSecond(){}
 	protected int guard( int dmg, Object src ){ return dmg; }
 
@@ -203,6 +204,7 @@ public abstract class Champion extends Mob implements ChampionStrike.Struck, Cit
 				}
 				stepped = false;
 				if (!canAttack( enemy ) && d <= 8){
+					if (roam()) return true;
 					sprite.turnTo( pos, enemy.pos );
 					spend( TICK );
 					return true;

@@ -1,1 +1,1 @@
-p25_volt.*
+p25_(volt1|aims06B|aims07B|aims13B|friend1|friend3S)
