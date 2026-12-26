@@ -1,1 +1,1 @@
-p11_vampire.*|p25_city
+p25_champ3

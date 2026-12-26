@@ -119,13 +119,15 @@ public class SurfaceScene extends PixelScene {
 		add( window );
 
 		Calendar cal = GregorianCalendar.getInstance();
-		boolean dayTime = cal.get(Calendar.HOUR_OF_DAY) >= 8 && cal.get(Calendar.HOUR_OF_DAY) <= 19;
+		//모드: '그의 목적을 위해' 나간 결말 — 검은 하늘 아래, 곁에는 아무도 없음 (쥐도 유령도)
+		final boolean alone = com.shatteredpixel.shatteredpixeldungeon.levels.CitadelLevel.served;
+		boolean dayTime = !alone && cal.get(Calendar.HOUR_OF_DAY) >= 8 && cal.get(Calendar.HOUR_OF_DAY) <= 19;
 		
-		Sky sky = new Sky( dayTime );
+		Sky sky = alone ? new Sky( Sky.black ) : new Sky( dayTime );
 		sky.scale.set( SKY_WIDTH, SKY_HEIGHT );
 		window.add( sky );
 		
-		if (!dayTime) {
+		if (!dayTime && !alone) {
 			for (int i=0; i < NSTARS; i++) {
 				float size = Random.Float();
 				ColorBlock star = new ColorBlock( size, size, 0xFFFFFFFF );
@@ -139,6 +141,7 @@ public class SurfaceScene extends PixelScene {
 		float range = SKY_HEIGHT * 2 / 3;
 		for (int i=0; i < NCLOUDS; i++) {
 			Cloud cloud = new Cloud( (NCLOUDS - 1 - i) * (range / NCLOUDS) + Random.Float( range / NCLOUDS ), dayTime );
+			if (alone) cloud.gloom();
 			window.add( cloud );
 		}
 		
@@ -146,7 +149,7 @@ public class SurfaceScene extends PixelScene {
 		
 		for (int i=0; i < nPatches * 4; i++) {
 			GrassPatch patch = new GrassPatch( (i - 0.75f) * GrassPatch.WIDTH / 4, SKY_HEIGHT + 1, dayTime );
-			patch.brightness( dayTime ? 0.7f : 0.4f );
+			patch.brightness( dayTime ? 0.7f : alone ? 0.18f : 0.4f );
 			window.add( patch );
 		}
 		
@@ -157,7 +160,7 @@ public class SurfaceScene extends PixelScene {
 		a.y = SKY_HEIGHT - a.height;
 		align(a);
 
-		if (Dungeon.hero.armorAbility instanceof Ratmogrify) {
+		if (Dungeon.hero.armorAbility instanceof Ratmogrify && !alone) {
 			rats = new Pet[30];
 			for (int i = 0; i < rats.length; i++){
 				Pet pet = new Pet();
@@ -215,6 +218,7 @@ public class SurfaceScene extends PixelScene {
 			((WardSprite) allySprite).updateTier(Math.min(wardLevel+2, 6));
 		}
 		
+		if (alone) allySprite = null;
 		if (allySprite != null){
 			allySprite.add(CharSprite.State.PARALYSED);
 			allySprite.scale = new PointF(2, 2);
@@ -227,7 +231,7 @@ public class SurfaceScene extends PixelScene {
 		}
 
 		//모드: 뒤집힌 던전의 왕도에서 살려 보낸 보스가 곁에 함께 섬 (유령·수호자가 왼쪽에 있으면 오른쪽에)
-		if (com.shatteredpixel.shatteredpixeldungeon.levels.CitadelLevel.friend() != null){
+		if (com.shatteredpixel.shatteredpixeldungeon.levels.CitadelLevel.friend() != null && !alone){
 			CharSprite friend = com.watabou.utils.Reflection.newInstance( com.shatteredpixel.shatteredpixeldungeon.levels.CitadelLevel.friend() ).sprite();
 			if (friend instanceof CitadelSprites.Dragoon) ((CitadelSprites.Dragoon) friend).dismount();   //비룡은 액자에 다 들어가지 않음
 			boolean right = allySprite != null;
@@ -241,7 +245,7 @@ public class SurfaceScene extends PixelScene {
 			window.add(friend);
 		}
 
-		if (Dungeon.hero.belongings.getItem(RemainsItem.class) != null){
+		if (Dungeon.hero.belongings.getItem(RemainsItem.class) != null && !alone){
 			Image grave = new Image(Assets.Interfaces.SURFACE, 88, 74, 16, 22);
 
 			grave.x = a.x + a.width() + 10;
@@ -250,17 +254,17 @@ public class SurfaceScene extends PixelScene {
 		}
 		
 		window.add( a );
-		window.add( pet );
+		if (!alone) window.add( pet );
 		
 		window.add( new PointerArea( sky ) {
 			protected void onClick( PointerEvent event ) {
-				pet.jump();
+				if (!alone) pet.jump();
 			}
 		} );
 		
 		for (int i=0; i < nPatches; i++) {
 			GrassPatch patch = new GrassPatch( (i - 0.5f) * GrassPatch.WIDTH, SKY_HEIGHT, dayTime );
-			patch.brightness( dayTime ? 1.0f : 0.8f );
+			patch.brightness( dayTime ? 1.0f : alone ? 0.35f : 0.8f );
 			window.add( patch );
 		}
 		
@@ -274,6 +278,9 @@ public class SurfaceScene extends PixelScene {
 		if (dayTime) {
 			a.brightness( 1.2f );
 			pet.brightness( 1.2f );
+		} else if (alone) {
+			a.brightness( 0.8f );
+			frame.hardlight( 0x8C8096 );
 		} else {
 			frame.hardlight( 0xDDEEFF );
 		}
@@ -319,14 +326,19 @@ public class SurfaceScene extends PixelScene {
 		
 		private static final int[] day		= {0xFF4488FF, 0xFFCCEEFF};
 		private static final int[] night	= {0xFF001155, 0xFF335980};
+		private static final int[] black	= {0xFF000000, 0xFF1C1024};
 		
 		private SmartTexture texture;
 		private FloatBuffer verticesBuffer;
 		
 		public Sky( boolean dayTime ) {
+			this( dayTime ? day : night );
+		}
+
+		public Sky( int[] colors ) {
 			super( 0, 0, 1, 1 );
 
-			texture = TextureCache.createGradient( dayTime ? day : night );
+			texture = TextureCache.createGradient( colors );
 			
 			float[] vertices = new float[16];
 			verticesBuffer = Quad.create();
@@ -418,6 +430,13 @@ public class SurfaceScene extends PixelScene {
 			}
 		}
 		
+		//검은 하늘에 겨우 보이는 먹구름
+		public void gloom() {
+			resetColor();
+			hardlight( 0x241A2E );
+			speed.x = -scale.x * 4;
+		}
+
 		@Override
 		public void update() {
 			super.update();

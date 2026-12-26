@@ -64,7 +64,9 @@ public abstract class CitadelLevel extends Level {
 		return friend;
 	}
 
-	public static void clearRecord(){ slain = spared = 0; judged = false; setFriend( null ); }
+	public static boolean served = false;   //'그의 목적을 위해' 나감: 결말 화면이 검은 하늘 아래 홀로 선 모습이 됨 (12-27, 사용자 요청)
+
+	public static void clearRecord(){ slain = spared = 0; judged = served = false; setFriend( null ); }
 
 	public static void store( Bundle b ){
 		b.put( "citadel_slain", slain );
@@ -75,6 +77,7 @@ public abstract class CitadelLevel extends Level {
 	}
 
 	public static void restore( Bundle b ){
+		served = false;
 		slain = b.getInt( "citadel_slain" );
 		spared = b.getInt( "citadel_spared" );
 		judged = b.getBoolean( "citadel_judged" );
