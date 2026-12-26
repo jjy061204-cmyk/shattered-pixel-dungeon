@@ -11,6 +11,8 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.actors.hero;
 
+import com.shatteredpixel.shatteredpixeldungeon.effects.GuideWisp;
+import com.shatteredpixel.shatteredpixeldungeon.items.artifacts.GuidingLantern;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
@@ -205,6 +207,65 @@ public class CollectorBonus {
 		if (!active( hero, CloakOfShadows.class ) || cell < 0 || Actor.findChar( cell ) != null) return false;
 		RelicPhantoms.LeftShadow.rise( hero, cell );
 		return true;
+	}
+
+	// ───────────────────────── 인도자의 랜턴: 길잡이 불씨 ─────────────────────────
+
+	private static final int GUIDE_TILES = 20;
+
+	//충전량이 탈 때마다: 불씨 하나가 아직 못 찾은 계단(찾았으면 아직 못 본 가장 가까운 아이템)까지 날아가며 안 가 본 길을 밝힘
+	public static void guide( Hero hero ){
+		if (!active( hero, GuidingLantern.class ) || Dungeon.level.locked || Dungeon.level instanceof VaultLevel) return;
+		Level lvl = Dungeon.level;
+		boolean[] way = lvl.passable.clone();
+		for (int i = 0; i < way.length; i++) if (lvl.map[i] == Terrain.SECRET_DOOR) way[i] = true;
+		int exit = lvl.exit();
+		PathFinder.buildDistanceMap( hero.pos, way );
+		int goal = -1;
+		if (exit > 0 && !known( exit )){
+			//계단은 지나갈 수 없는 칸일 수 있어 옆 칸까지 봄
+			if (PathFinder.distance[exit] != Integer.MAX_VALUE) goal = exit;
+			else for (int n : PathFinder.NEIGHBOURS8){
+				int c = exit + n;
+				if (c >= 0 && c < way.length && PathFinder.distance[c] != Integer.MAX_VALUE
+						&& (goal == -1 || PathFinder.distance[c] < PathFinder.distance[goal])) goal = c;
+			}
+		}
+		if (goal == -1){
+			for (Heap h : lvl.heaps.valueList()){
+				if (h.isEmpty() || known( h.pos ) || PathFinder.distance[h.pos] == Integer.MAX_VALUE) continue;
+				if (goal == -1 || PathFinder.distance[h.pos] < PathFinder.distance[goal]) goal = h.pos;
+			}
+		}
+		if (goal == -1 || goal == hero.pos){
+			GLog.i( text( "no_guide" ) );
+			return;
+		}
+		PathFinder.Path path = PathFinder.find( hero.pos, goal, way );
+		if (path == null) return;
+		ArrayList<Integer> seen = new ArrayList<>();
+		int fresh = 0;
+		for (int c : path){
+			if (fresh >= GUIDE_TILES) break;
+			if (!known( c )) fresh++;
+			seen.add( c );
+			for (int n : PathFinder.NEIGHBOURS9){
+				int k = c + n;
+				if (k < 0 || k >= lvl.length() || !lvl.discoverable[k]) continue;
+				lvl.mapped[k] = true;
+				if (lvl.secret[k]){
+					int old = lvl.map[k];
+					lvl.discover( k );
+					GameScene.discoverTile( k, old );
+				}
+			}
+		}
+		GuideWisp.fly( hero.pos, seen );
+		GLog.i( text( seen.contains( goal ) ? goal == exit || lvl.adjacent( goal, exit ) ? "guide_exit" : "guide_item" : "guide" ) );
+	}
+
+	private static boolean known( int cell ){
+		return Dungeon.level.visited[cell] || Dungeon.level.mapped[cell];
 	}
 
 	// ───────────────────────── 설명 ─────────────────────────

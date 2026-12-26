@@ -46,6 +46,7 @@ import com.shatteredpixel.shatteredpixeldungeon.effects.CellEmitter;
 import com.shatteredpixel.shatteredpixeldungeon.effects.FloatingText;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Speck;
 import com.shatteredpixel.shatteredpixeldungeon.effects.particles.LeafParticle;
+import com.shatteredpixel.shatteredpixeldungeon.items.artifacts.GuidingLantern;
 import com.shatteredpixel.shatteredpixeldungeon.items.armor.glyphs.Viscosity;
 import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfTeleportation;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Sickle;
@@ -620,6 +621,8 @@ public abstract class YogFist extends Mob {
 				if (l != null){
 					l.detach();
 				}
+				GuidingLantern.Glow glow = Dungeon.hero.buff(GuidingLantern.Glow.class);   //모드
+				if (glow != null) glow.snuff();
 				int i;
 				do {
 					i = Random.Int(Dungeon.level.length());
@@ -636,6 +639,8 @@ public abstract class YogFist extends Mob {
 				if (l != null){
 					l.detach();
 				}
+				GuidingLantern.Glow glow = Dungeon.hero.buff(GuidingLantern.Glow.class);   //모드
+				if (glow != null) glow.snuff();
 				GameScene.flash(0, false);
 			}
 		}

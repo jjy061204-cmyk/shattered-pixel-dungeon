@@ -477,7 +477,7 @@ public class MageCast {
 		float time = (far - ahead) / speed;
 		Sample.INSTANCE.play( Assets.Sounds.WATER, 1f, half > 1 ? 0.5f : 0.7f );
 		if (half > 1) PixelScene.shake( 3, time + 0.2f );
-		MageFX.after( hero.sprite, 0.55f * time, new Callback() {
+		MageFX.after( hero.sprite, 0.35f * time, new Callback() {
 			@Override
 			public void call(){
 				Sample.INSTANCE.play( Assets.Sounds.BLAST, half( s ) ? 0.5f : 0.9f, half( s ) ? 1.6f : 0.9f );

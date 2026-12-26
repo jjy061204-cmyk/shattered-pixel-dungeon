@@ -587,9 +587,10 @@ public class Generator {
 					SkeletonKey.class,
 					TalismanOfForesight.class,
 					TimekeepersHourglass.class,
-					UnstableSpellbook.class
+					UnstableSpellbook.class,
+					com.shatteredpixel.shatteredpixeldungeon.items.artifacts.GuidingLantern.class   //모드 (늘 마지막 칸 — 아래 restoreFromBundle)
 			};
-			ARTIFACT.defaultProbs = new float[]{ 1, 1, 0, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1 };
+			ARTIFACT.defaultProbs = new float[]{ 1, 1, 0, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1 };
 			ARTIFACT.probs = ARTIFACT.defaultProbs.clone();
 
 			//Trinkets are unique like artifacts, but unlike them you can only have one at once
@@ -960,9 +961,10 @@ public class Generator {
 				if (cat.defaultProbs != null && probs.length == cat.defaultProbs.length){
 					cat.probs = probs;
 				}
-				//모드: 수호의 반지(유물 마지막 칸)를 지운 뒤의 예전 저장 — 마지막 칸만 떼고 그대로 이어 씀
-				if (cat == Category.ARTIFACT && probs.length == cat.defaultProbs.length + 1){
+				//모드: 인도자의 랜턴(유물 마지막 칸)이 없던 예전 저장 — 앞 칸은 그대로 이어 쓰고 랜턴만 새로 넣음
+				if (cat == Category.ARTIFACT && probs.length == cat.defaultProbs.length - 1){
 					cat.probs = java.util.Arrays.copyOf( probs, cat.defaultProbs.length );
+					cat.probs[probs.length] = 1;
 				}
 				if (bundle.contains(cat.name().toLowerCase() + CATEGORY_USING_PROBS2)){
 					cat.using2ndProbs = bundle.getBoolean(cat.name().toLowerCase() + CATEGORY_USING_PROBS2);
@@ -975,7 +977,7 @@ public class Generator {
 				}
 
 				//pre-v3.3.0 conversion for artifacts (addition of tome and key)
-				if (cat == Category.ARTIFACT && probs.length < cat.defaultProbs.length){
+				if (cat == Category.ARTIFACT && probs.length < cat.defaultProbs.length - 1){
 					int keyIDX = 9;
 					int j = 0;
 					for (int i = 0; i < probs.length; i++){

@@ -667,6 +667,12 @@ public abstract class Char extends Actor {
 	}
 
 	public static boolean hit( Char attacker, Char defender, float accMulti, boolean magic ) {
+		//모드: 인도자의 랜턴 — 빛을 두른 동안 날아오는 마법을 막음
+		if (magic && com.shatteredpixel.shatteredpixeldungeon.items.artifacts.GuidingLantern.block( attacker, defender )){
+			attacker.fate = null;
+			hitMissIcon = -1;
+			return false;
+		}
 		return rollHit( attacker, defender, accMulti, false );
 	}
 
