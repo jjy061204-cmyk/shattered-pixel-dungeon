@@ -17,6 +17,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Mana;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Vulnerable;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.magus.ManaRelease;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageSpell;
+import com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.School;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageCast;
 import com.shatteredpixel.shatteredpixeldungeon.effects.MageFX;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
@@ -46,6 +47,8 @@ public class MagusTalents {
 	//간결한 술식: 무색 마법의 마나 소모 -1/-2 · 능숙한 시전: 학파 마법의 마나 소모 -8/16/24%
 	public static int cost( Hero hero, MageSpell s ){
 		float c = s.school == null ? s.baseCost - pts( hero, Talent.TERSE_FORMULA ) : s.baseCost * (1f - 0.08f * pts( hero, Talent.DEFT_CASTING ));
+		//수류학파의 고유 효과: 물 위에 서 있으면 마나를 덜 씀
+		if (s.school == School.WATER && MageCast.onWater( hero )) c *= 1f - Math.min( 0.5f, MageCast.WATER_SAVE * schoolMult( hero ) );
 		return Math.max( 1, Math.round( c * ManaRelease.costMult( hero ) ) );
 	}
 
