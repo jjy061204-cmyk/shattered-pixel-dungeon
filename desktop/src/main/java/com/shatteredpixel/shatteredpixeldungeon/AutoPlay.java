@@ -96,6 +96,8 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		list.add( new Sc( "p03_joseon", 3, null, false, "joseon" ) );
 		list.add( new Sc( "p25_city", 25, null, false, "city" ) );
 		for (int i = 0; i < 8; i++){ list.add( new Sc( "p25_champ" + i, 25, null, false, "champ" ) ); list.add( new Sc( "p25_champ" + i + "S", 25, null, true, "champ" ) ); }
+		for (int i = 0; i < 16; i++){ list.add( new Sc( "p25_dark" + (i < 10 ? "0" : "") + i, 25, null, false, "dark" ) ); list.add( new Sc( "p25_dark" + (i < 10 ? "0" : "") + i + "S", 25, null, true, "dark" ) ); }
+		for (int i = 0; i < 4; i++) list.add( new Sc( "p25_trick" + i, 25, null, false, "trick" ) );
 		list.add( new Sc( "n03_maguslag", 3, null, false, "lag" ) ); list.add( new Sc( "n25_maguslag", 25, null, false, "lag" ) );
 		list.add( new Sc( "p16_key", 16, null, false, "key" ) ); list.add( new Sc( "n10_key", 10, null, false, "key" ) );
 		list.add( new Sc( "p08_dev", 8, null, false, "dev" ) ); list.add( new Sc( "n08_dev", 8, null, false, "dev" ) );
@@ -118,7 +120,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		SPDSettings.intro( false );
 		SPDSettings.language( Languages.KOREAN );
 		SPDSettings.challenges( Challenges.INVERTED_DUNGEON );
-		if (!list.isEmpty() && list.get( 0 ).kind.matches( "city|champ|book|start|shop|coin|msub|thrower|bows|bowfx|devbow|arms|synth|relic|wands|oil|oilshop|joseon|vmonkey|robe|text|magus|water|manapot|mageelem|knight|twin|knightpx|dev|lag|splash|anotherui|powers|omens|arts4" )){ cfg.setWindowedMode( 675, 1500 ); SPDSettings.put( SPDSettings.KEY_FULLSCREEN, false ); SPDSettings.scale( 5 ); SPDSettings.interfaceSize( 0 ); }   //세로 휴대폰 화면 (135x300칸)
+		if (!list.isEmpty() && list.get( 0 ).kind.matches( "city|champ|dark|trick|book|start|shop|coin|msub|thrower|bows|bowfx|devbow|arms|synth|relic|wands|oil|oilshop|joseon|vmonkey|robe|text|magus|water|manapot|mageelem|knight|twin|knightpx|dev|lag|splash|anotherui|powers|omens|arts4" )){ cfg.setWindowedMode( 675, 1500 ); SPDSettings.put( SPDSettings.KEY_FULLSCREEN, false ); SPDSettings.scale( 5 ); SPDSettings.interfaceSize( 0 ); }   //세로 휴대폰 화면 (135x300칸)
 		else cfg.setWindowedMode( 900, 720 );
 		cfg.disableAudio( true );
 		new Lwjgl3Application( new AutoPlay(), cfg );
@@ -1679,6 +1681,8 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		if (s.kind.equals( "mageelem" )){ elemStep( h ); return; }
 		if (s.kind.equals( "city" ) && cityStep( h )) return;
 		if (s.kind.equals( "champ" ) && champStep( h, s )) return;
+		if (s.kind.equals( "dark" ) && darkStep( h, s )) return;
+		if (s.kind.equals( "trick" ) && trickStep( h, s )) return;
 		if (s.kind.equals( "water" )){ waterStep( h ); return; }
 		if (s.kind.equals( "manapot" )){ manaPotStep( h ); return; }
 		if (s.kind.equals( "boss" ) && Dungeon.depth != s.p){ log( "UP " + s.name + " → 진행도 " + Dungeon.depth + " " + l.getClass().getSimpleName() + " 시도=" + upStage ); next(); return; }
@@ -1734,9 +1738,9 @@ public class AutoPlay extends ShatteredPixelDungeon {
 			if (l.distance( h.pos, l.exit() ) <= 3) shot( "up", 1 );
 			for (Mob m : l.mobs.toArray( new Mob[0] )) if (m.alignment == Char.Alignment.ENEMY) m.destroy();
 			waitUntil = System.currentTimeMillis() + 1500; h.handle( l.exit() ); h.next(); return; }
-		if (turns > (s.kind.matches( "gift|early" ) ? 160 : 600)){ log( s.kind.matches( "gift|early" ) ? "done" : "NOT FINISHED " + s.name ); shot( "end", 1 ); next(); return; }
+		if (turns > (s.kind.matches( "gift|early" ) ? 160 : s.kind.equals( "trick" ) ? 6000 : s.kind.equals( "champ" ) ? 1200 : 600)){ log( s.kind.matches( "gift|early" ) ? "done" : "NOT FINISHED " + s.name ); shot( "end", 1 ); next(); return; }
 
-		if (s.kind.matches( "city|champ" )){ int to = flee( h ); if (to == -2){ trapped++; log( "TRAPPED 왕도 t" + turns ); shot( "trapped", 3 ); } else if (to == -3){ h.rest( false ); return; } else if (to != -1){ if (Actor.findChar( to ) == null) dodges++; go( h, to ); return; } }
+		if (s.kind.matches( "city|champ|dark|trick" )){ int to = flee( h ); if (to == -2){ trapped++; log( "TRAPPED 왕도 t" + turns ); shot( "trapped", 3 ); } else if (to == -3){ h.rest( false ); return; } else if (to != -1){ if (Actor.findChar( to ) == null) dodges++; go( h, to ); return; } }
 		HashSet<Integer> bad = danger();
 		if (bad.contains( h.pos ) && h.buff( Roots.class ) == null){
 			int to = -1;
@@ -2187,19 +2191,88 @@ public class AutoPlay extends ShatteredPixelDungeon {
 	}
 
 	//직업별 보스: 광장으로 바로 가서 봇이 예고를 피하며 싸움. 기술마다 겨눈 화면과 터지는 화면을 찍음
-	boolean champWon = false, champFilm = false; HashMap<Integer, Integer> champMoves = new HashMap<>(); int chS = 0;
+	boolean champWon = false, champFilm = false; HashMap<Integer, Integer> champMoves = new HashMap<>(); int chS = 0, champTry = 0, champAt = 0;
+	//결말로 넘어가지 않고 창만 지움
+	void closeQuiet() throws Exception { Window w = top(); if (w != null) w.killAndErase(); }
 	boolean champStep( Hero h, Sc s ) throws Exception {
 		slow = 0.7f; if (live > 0 && System.currentTimeMillis() - filmAt > 1300) live = 0; Level l = Dungeon.level; int which = s.name.charAt( 9 ) - '0'; Class[] all = { com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel.RoyalCommander.class, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel.TowerArchmage.class, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel.GuildMaster.class, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel.ElfArcher.class, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel.ChosenHero.class, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel.Saint.class, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel.Dragoon.class, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel.Astrologer.class };
-		if (turns == 1){ chS = 0; champWon = false; champMoves.clear(); live = 0; Gdx.graphics.setWindowedMode( 2000, 900 ); com.shatteredpixel.shatteredpixeldungeon.levels.CitadelSquareLevel.devBoss = all[which]; com.shatteredpixel.shatteredpixeldungeon.levels.CitadelLevel.travelFresh( 11 ); waitUntil = System.currentTimeMillis() + 5000; return true; }
+		if (turns == 1){ chS = 0; champTry = 0; champWon = false; champMoves.clear(); live = 0; Gdx.graphics.setWindowedMode( 2000, 900 ); com.shatteredpixel.shatteredpixeldungeon.levels.CitadelSquareLevel.devBoss = all[which]; com.shatteredpixel.shatteredpixeldungeon.levels.CitadelLevel.travelFresh( 11 ); waitUntil = System.currentTimeMillis() + 5000; return true; }
 		com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel.Champion b = null; for (Mob m : l.mobs) if (m instanceof com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel.Champion) b = (com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel.Champion) m;
 		if (turns == 2){ log( "CHAMP " + (b == null ? "없음 문제" : b.getClass().getSimpleName() + " " + b.name() + " 체력 " + b.HT) ); put( h, 15, 18 ); l.occupyCell( h ); waitUntil = System.currentTimeMillis() + 900; return true; }
 		if (turns == 3) shot( "face", 1 );
 		if (b != null){ Field f = com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel.Champion.class.getDeclaredField( "move" ); f.setAccessible( true ); int m = f.getInt( b ); if (com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ChampionStrike.pending( b )){ int n = champMoves.containsKey( m ) ? champMoves.get( m ) : 0; champMoves.put( m, n + 1 ); com.watabou.noosa.Camera.main.snapTo( h.sprite.center() ); if (n % 9 == 0) shot( "a" + m + (b.second() ? "x" : ""), 2 ); if (n % 9 == 0 || n == 1){ film( "f" + m + (b.second() ? "x" : ""), n == 0 ? 6 : 10 ); filmAt = System.currentTimeMillis(); } } }
-		if (b == null && seenBoss){ if (!champWon){ champWon = true; log( "CHAMP 이김 " + turns + "턴 받은 피해 " + taken + " 가장 큰 " + maxHit + " 갇힘 " + trapped + " 피함 " + dodges + " 기술 " + champMoves + " 문 열림=" + (l.map[l.exit()] == Terrain.UNLOCKED_EXIT) + " 잠김=" + l.locked + " 남은 몹 " + l.mobs.size() ); waitUntil = System.currentTimeMillis() + 1500; return true; }
-			chS++; if (chS == 1){ for (Mob q : l.mobs.toArray( new Mob[0] )) q.destroy(); put( h, 15, 6 ); waitUntil = System.currentTimeMillis() + 1200; return true; } if (chS == 2){ shot( "gate", 1 ); h.handle( l.exit() ); h.next(); waitUntil = System.currentTimeMillis() + 2500; return true; }
-			if (chS == 3){ log( "CHAMP 결말 창 " + (top() == null ? "없음 문제" : top().getClass().getSimpleName()) ); snap( "end" ); com.shatteredpixel.shatteredpixeldungeon.levels.CitadelLevel.slain = which % 2; if (idx < list.size() - 1){ next(); return true; } put( h, 15, 6 ); h.handle( l.exit() ); h.next(); waitUntil = System.currentTimeMillis() + 2500; return true; }
-			if (chS == 4){ if (top() != null) pick( which % 2 ); waitUntil = System.currentTimeMillis() + 1500; return true; } if (chS == 5){ shot( "ending", 1 ); if (top() != null) top().hide(); waitUntil = System.currentTimeMillis() + 4000; surfaceAt = 1; return true; } finishAll(); return true; }
+		com.shatteredpixel.shatteredpixeldungeon.levels.CitadelSquareLevel sq = l instanceof com.shatteredpixel.shatteredpixeldungeon.levels.CitadelSquareLevel ? (com.shatteredpixel.shatteredpixeldungeon.levels.CitadelSquareLevel) l : null; long now = System.currentTimeMillis(); lastReal = now;
+		//무릎을 꿇음 → 성문은 잠김 → 저장 → 죽이거나 보내 줌 → 성문 → (나를 위해면) 그림자 → 결말
+		if (chS == 0 && b != null && b.downed()){ chS = 1; champWon = true; log( "CHAMP 이김 " + turns + "턴 받은 피해 " + taken + " 가장 큰 " + maxHit + " 갇힘 " + trapped + " 피함 " + dodges + " 기술 " + champMoves + " 체력 " + b.HP + " " + b.alignment + " 문 잠김=" + (l.map[l.exit()] == Terrain.LOCKED_EXIT) + " 층 잠김=" + l.locked + " 체력바=" + com.shatteredpixel.shatteredpixeldungeon.ui.BossHealthBar.isAssigned() + (l.map[l.exit()] != Terrain.LOCKED_EXIT || l.locked ? " 문제" : "") ); shot( "down", 1 ); film( "down", 8 ); filmAt = now; for (Mob q : l.mobs.toArray( new Mob[0] )) if (q != b) q.destroy(); waitUntil = now + 1800; h.rest( false ); return true; }
+		if (chS == 1){ chS = 2; live = 0; put( h, 15, 6 ); h.handle( l.exit() ); h.next(); waitUntil = now + 1500; return true; }
+		if (chS == 2){ chS = 3; log( "CHAMP 정하기 전 성문: 창 " + (top() == null ? "없음" : "뜸 문제") + " 자리 " + h.pos / l.width() ); shot( "hint", 1 ); reload(); return true; }
+		if (chS == 3){ chS = 4; h.HT = h.HP = lastHP = GOD; log( "CHAMP 저장 뒤 무릎=" + (b == null ? "없음 문제" : b.downed() + " " + b.alignment + " " + b.description().replace( "\n", " " )) + " 잠김=" + l.locked ); if (b == null){ finishAll(); return true; } beside( h, b ); shot( "knelt", 1 ); h.handle( b.pos ); h.next(); waitUntil = now + 1300; return true; }
+		if (chS == 4){ chS = 5; if (top() == null){ log( "CHAMP 묻는 창 없음 문제" ); finishAll(); return true; } shot( "judge", 1 ); coinFits( "judge" ); film( "judged", 10 ); filmAt = now; pick( which % 2 ); waitUntil = now + 2500; return true; }
+		if (chS == 5){ chS = 6; live = 0; boolean ok = b == null && l.map[l.exit()] == Terrain.UNLOCKED_EXIT && com.shatteredpixel.shatteredpixeldungeon.levels.CitadelLevel.judged && (which % 2 == 0 ? com.shatteredpixel.shatteredpixeldungeon.levels.CitadelLevel.slain == 1 : com.shatteredpixel.shatteredpixeldungeon.levels.CitadelLevel.spared == 1); log( "CHAMP " + (which % 2 == 0 ? "죽임" : "보내줌") + " 죽임 " + com.shatteredpixel.shatteredpixeldungeon.levels.CitadelLevel.slain + " 보냄 " + com.shatteredpixel.shatteredpixeldungeon.levels.CitadelLevel.spared + " 문 열림=" + (l.map[l.exit()] == Terrain.UNLOCKED_EXIT) + (ok ? "" : " 문제") ); shot( "open", 1 ); put( h, 15, 6 ); h.handle( l.exit() ); h.next(); waitUntil = now + 2500; return true; }
+		if (chS == 6){ if (top() == null && champTry++ < 4){ h.handle( l.exit() ); h.next(); waitUntil = now + 1500; return true; } chS = 7; champTry = 0; log( "CHAMP 결말 창 " + (top() == null ? "없음 문제" : top().getClass().getSimpleName()) ); if (top() == null){ finishAll(); return true; } shot( "end", 1 ); coinFits( "end" ); pick( which / 2 % 2 == 0 ? 1 : 0 ); waitUntil = now + 1200; if (which / 2 % 2 == 1) chS = 20; return true; }
+		if (chS == 7){ chS = 8; if (top() == null){ log( "CHAMP 그림자 이야기 창 없음 문제" ); finishAll(); return true; } shot( "tale", 1 ); coinFits( "tale" ); film( "rise", 12 ); filmAt = now; top().hide(); taken = maxHit = trapped = dodges = 0; champMoves.clear(); waitUntil = now + 2200; return true; }
+		if (chS == 8){ chS = 9; live = 0; log( "CHAMP 그림자 " + (b == null ? "없음 문제" : b.name() + " 체력 " + b.HT + " " + b.description().replace( "\n", " " )) + " 잠김=" + l.locked + " 문 닫힘=" + (l.map[l.exit()] == Terrain.LOCKED_EXIT) + " 영웅 " + h.pos % l.width() + "," + h.pos / l.width() + (b == null || !l.locked || l.map[l.exit()] != Terrain.LOCKED_EXIT ? " 문제" : "") ); shot( "shadow", 1 ); champAt = turns; if (which == 0){ reload(); return true; } return false; }
+		if (chS == 9){ h.HT = GOD; if (b != null) return false; chS = 10; log( "CHAMP 그림자 이김 " + (turns - champAt) + "턴 받은 피해 " + taken + " 가장 큰 " + maxHit + " 갇힘 " + trapped + " 피함 " + dodges + " 기술 " + champMoves + " 문 열림=" + (l.map[l.exit()] == Terrain.UNLOCKED_EXIT) + " 잠김=" + l.locked + (sq == null || !sq.freed() ? " 문제" : "") ); shot( "freed", 1 ); waitUntil = now + 1500; h.rest( false ); return true; }
+		if (chS == 10){ chS = 11; put( h, 15, 6 ); h.handle( l.exit() ); h.next(); waitUntil = now + 2500; return true; }
+		if (chS == 11){ if (top() == null && champTry++ < 4){ h.handle( l.exit() ); h.next(); waitUntil = now + 1500; return true; } chS = 20; if (top() == null){ log( "CHAMP 나가는 창 없음 문제" ); finishAll(); return true; } shot( "free", 1 ); coinFits( "free" ); pick( 0 ); waitUntil = now + 1500; return true; }
+		if (chS == 20){ chS = 21; if (top() == null){ log( "CHAMP 결말 글 없음 문제" ); finishAll(); return true; } shot( "ending", 1 ); coinFits( "ending" ); if (idx < list.size() - 1){ closeQuiet(); next(); return true; } top().hide(); waitUntil = now + 4000; surfaceAt = 1; return true; }
+		if (chS >= 21) return true;
 		if (turns > 590) log( "CHAMP 못 끝냄 " + turns + " 받은 피해 " + taken + " 기술 " + champMoves );
+		return false;
+	}
+
+	//어두운 그림자 (12-26): 직업 열여섯(어나더 포함) 모두로 끝까지 싸움. S면 강한 보스 + 두 번째 전직·갑옷 능력
+	static final HeroClass[] WHO = { HeroClass.WARRIOR, HeroClass.WARRIOR, HeroClass.MAGE, HeroClass.MAGE, HeroClass.ROGUE, HeroClass.COLLECTOR, HeroClass.HUNTRESS, HeroClass.ELEMENTALIST, HeroClass.DUELIST, HeroClass.MAGIC_KNIGHT, HeroClass.CLERIC, HeroClass.VAMPIRE, HeroClass.TAMER, HeroClass.TAMER, HeroClass.GAMBLER, HeroClass.GAMBLER };
+	static boolean other( int i ){ return i == 1 || i == 3 || i == 13 || i == 15; }
+	void become( Hero h, int who, int k ){
+		h.another = other( who ); h.heroClass = WHO[who]; h.talents.clear(); HeroSubClass[] subs = h.heroClass.subClasses(); com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.ArmorAbility[] arms = h.heroClass.armorAbilities();
+		as( h, WHO[who], subs[k % subs.length], other( who ) ); h.armorAbility = arms[k % arms.length]; ((com.shatteredpixel.shatteredpixeldungeon.sprites.HeroSprite) h.sprite).disguise( h.heroClass );
+		if (WHO[who] == HeroClass.TAMER){
+			com.shatteredpixel.shatteredpixeldungeon.items.TamingCapsule cap = com.shatteredpixel.shatteredpixeldungeon.items.TamingCapsule.get(); if (cap == null){ cap = other( who ) ? new com.shatteredpixel.shatteredpixeldungeon.items.summoner.SummonVault() : new com.shatteredpixel.shatteredpixeldungeon.items.TamingCapsule(); if (!cap.collect()) h.belongings.backpack.items.add( cap ); }
+			cap = com.shatteredpixel.shatteredpixeldungeon.items.TamingCapsule.get(); if (cap == null) log( "DARK 캡슐 없음 문제" ); else { cap.stored.clear(); int n = 0; if (other( who )) for (int st : new int[]{ 1, 2, 3, 4, 5 }) cap.stored.add( TamerPartner.create( SummonMob.random( st ), 22, 700 + n++, null, false, null ) ); else for (Class c : new Class[]{ Gnoll.class, Crab.class, Bat.class, Brute.class }) cap.stored.add( TamerPartner.create( c, 22, 700 + n++, null, false, null ) ); }
+		}
+	}
+	com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel.DarkShadow dark(){ for (Mob m : Dungeon.level.mobs) if (m instanceof com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel.DarkShadow) return (com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel.DarkShadow) m; return null; }
+	void toSquare(){ com.shatteredpixel.shatteredpixeldungeon.levels.CitadelSquareLevel.devBoss = com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel.DarkShadow.class; com.shatteredpixel.shatteredpixeldungeon.levels.CitadelLevel.travelFresh( 11 ); waitUntil = System.currentTimeMillis() + 5000; }
+	void aimShots( String tag, int each ) throws Exception {
+		com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel.DarkShadow b = dark(); if (b == null || !com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ChampionStrike.pending( b )) return;
+		Field f = com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel.Champion.class.getDeclaredField( "move" ); f.setAccessible( true ); int m = f.getInt( b ); int n = champMoves.containsKey( m ) ? champMoves.get( m ) : 0; champMoves.put( m, n + 1 ); com.watabou.noosa.Camera.main.snapTo( Dungeon.hero.sprite.center() );
+		if (n % each == 0){ shot( tag + m + (b.second() ? "x" : ""), 2 ); film( tag + "f" + m + (b.second() ? "x" : ""), 8 ); filmAt = System.currentTimeMillis(); }
+	}
+	boolean darkStep( Hero h, Sc s ) throws Exception {
+		slow = 0.7f; if (live > 0 && System.currentTimeMillis() - filmAt > 1300) live = 0; long now = System.currentTimeMillis(); lastReal = now; Level l = Dungeon.level; int who = Integer.parseInt( s.name.substring( 8, 10 ) );
+		if (turns == 1){ champWon = false; champMoves.clear(); live = 0; Gdx.graphics.setWindowedMode( 2000, 900 ); become( h, who, s.name.endsWith( "S" ) ? 1 : 0 ); toSquare(); return true; }
+		com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel.DarkShadow b = dark();
+		if (turns == 2){ log( "DARK " + h.heroClass + (h.another ? " 어나더" : "") + " " + h.subClass + " " + h.armorAbility.name() + " " + (b == null ? "그림자 없음 문제" : b.known() + " 체력 " + b.HT + " " + b.description().replace( "\n", " " )) ); put( h, 15, 16 ); l.occupyCell( h ); if (b != null) b.awaken(); waitUntil = now + 900; return true; }
+		if (turns == 3) shot( "face", 1 );
+		aimShots( "a", 9 );
+		if (b == null){ log( "DARK 이김 " + h.heroClass + (h.another ? " 어나더" : "") + " " + turns + "턴 받은 피해 " + taken + " 가장 큰 " + maxHit + " 갇힘 " + trapped + " 피함 " + dodges + " 기술 " + champMoves + (l.map[l.exit()] == Terrain.UNLOCKED_EXIT && !l.locked ? "" : " 문제") ); live = 0; next(); return true; }
+		if (turns > 590) log( "DARK 못 끝냄 " + h.heroClass + " 체력 " + b.HP + " 받은 피해 " + taken + " 기술 " + champMoves );
+		return false;
+	}
+	//기술 하나하나: 모든 직업·전직·갑옷 능력을 돌며 새로 나오는 기술마다 두 국면에서 한 번씩 쓰게 함. 넷으로 나눠 맡음
+	ArrayList<int[]> trPlan = null; int trAt = 0, trWait = 0, trSeen = 0, trDmg = 0; HashSet<Object> trDone = new HashSet<>(); String trName = ""; boolean trBusy = false;
+	boolean trickStep( Hero h, Sc s ) throws Exception {
+		slow = 1f; if (live > 0 && System.currentTimeMillis() - filmAt > 900) live = 0; long now = System.currentTimeMillis(); lastReal = now; Level l = Dungeon.level; int part = s.name.charAt( 9 ) - '0';
+		Class C = com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel.Champion.class, D = com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel.DarkShadow.class;
+		if (turns == 1){ Gdx.graphics.setWindowedMode( 1200, 900 ); trPlan = new ArrayList<>(); trAt = 0; trBusy = false; int n = 0; HashSet<Object> all = new HashSet<>();
+			for (int w = 0; w < 16; w++){ become( h, w, 0 ); int most = Math.max( h.heroClass.subClasses().length, h.heroClass.armorAbilities().length );
+				for (int k = 0; k < most; k++){ become( h, w, k ); com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel.DarkShadow t = new com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel.DarkShadow(); String r = ""; for (Object o : t.known()) r += " " + o + "=" + t.title( (com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel.DarkShadow.Trick) o ); if (part == 0) log( "TRICK 표 " + h.heroClass + (h.another ? "+" : "") + " " + h.subClass + " / " + h.armorAbility.getClass().getSimpleName() + " :" + r + (r.contains( "DARK_CUT" ) || r.contains( "NO TEXT" ) || r.contains( "!!!" ) ? " 문제" : "") );
+					for (int j = 0; j < t.known().size(); j++) if (all.add( t.known().get( j ) )) if (n++ % 4 == part) trPlan.add( new int[]{ w, k, j } ); } }
+			log( "TRICK 모두 " + all.size() + " 이번 몫 " + trPlan.size() ); become( h, 0, 0 ); toSquare(); return true; }
+		com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel.DarkShadow b = dark(); if (b == null){ log( "TRICK 그림자 없음 문제" ); next(); return true; }
+		if (turns == 2){ put( h, 15, 14 ); l.occupyCell( h ); b.awaken(); waitUntil = now + 900; return true; }
+		Field fm = C.getDeclaredField( "move" ), fw = C.getDeclaredField( "wait" ), fc = C.getDeclaredField( "combo" ), fs = C.getDeclaredField( "slip" ), f2 = C.getDeclaredField( "second" ), fl = C.getDeclaredField( "last" ), fk = D.getDeclaredField( "known" ), ft = D.getDeclaredField( "stance" ); for (Field f : new Field[]{ fm, fw, fc, fs, f2, fl, fk, ft }) f.setAccessible( true );
+		boolean pend = com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ChampionStrike.pending( b ), idle = !pend && fc.getInt( b ) == 0 && ft.getInt( b ) == 0;
+		b.HP = f2.getBoolean( b ) ? b.HT / 2 - 5 : b.HT; if (b.buff( Barrier.class ) != null && idle) b.buff( Barrier.class ).detach(); if (h.buff( Roots.class ) != null) h.buff( Roots.class ).detach();
+		if (trBusy){ trWait++; if (pend) trSeen++; if (pend && trSeen % 3 == 1){ com.watabou.noosa.Camera.main.snapTo( h.sprite.center() ); shot( trName, 3 ); } if (pend && trSeen == 1){ film( trName + "_f", 7 ); filmAt = now; }
+			if (idle && trWait > 1 || trWait > 24){ log( "TRICK " + trName + " 예고 " + trSeen + "번 " + trWait + "턴 받은 피해 " + (taken - trDmg) + (trSeen == 0 ? " 안 씀 문제" : "") + (trWait > 24 ? " 안 끝남 문제" : "") ); trBusy = false; trAt++; } }
+		if (!trBusy){
+			if (trAt >= trPlan.size() * 2){ log( "TRICK 끝 " + trAt / 2 + "개 갇힘 " + trapped + " 피함 " + dodges + " 받은 피해 " + taken + " 가장 큰 " + maxHit ); live = 0; next(); return true; }
+			int[] q = trPlan.get( trAt / 2 ); boolean two = trAt % 2 == 1; if (!two){ become( h, q[0], q[1] ); int c = b.pos; b.sprite.killAndErase(); b.sprite = null; b.tier = h.tier(); GameScene.addSprite( b ); b.pos = c; b.sprite.place( c ); }
+			fk.set( b, null ); com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel.DarkShadow.Trick t = b.known().get( q[2] ); ArrayList one = new ArrayList(); one.add( t ); fk.set( b, one ); f2.setBoolean( b, two ); b.HP = two ? b.HT / 2 - 5 : b.HT; fw.setInt( b, 0 ); fs.setInt( b, 0 ); fl.setInt( b, -1 ); fm.setInt( b, -1 );
+			Field nr = t.getClass().getDeclaredField( "near" ), fr = t.getClass().getDeclaredField( "far" ); nr.setAccessible( true ); fr.setAccessible( true ); int want = Math.max( nr.getInt( t ), Math.min( fr.getInt( t ), 3 ) ); trName = String.format( "%02d", (trAt / 2) ) + t.name().toLowerCase() + (two ? "2" : ""); trBusy = true; trWait = trSeen = 0; trDmg = taken;
+			int mid = 15 + 13 * l.width(); b.pos = mid; b.sprite.place( mid ); int best = -1; for (int c = 0; c < l.length(); c++) if (((com.shatteredpixel.shatteredpixeldungeon.levels.CitadelSquareLevel) l).inArena( c ) && l.passable[c] && Actor.findChar( c ) == null && l.distance( c, mid ) == want && (best == -1 || Random.Int( 3 ) == 0)) best = c; put( h, best % l.width(), best / l.width() ); h.rest( false ); h.next(); return true; }
 		return false;
 	}
 

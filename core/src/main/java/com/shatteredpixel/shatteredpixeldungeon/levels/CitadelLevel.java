@@ -50,17 +50,20 @@ public abstract class CitadelLevel extends Level {
 	// ───── 기사단을 어떻게 했는지 (결말 문구에 씀) ─────
 
 	public static int slain = 0, spared = 0;
+	public static boolean judged = false;   //광장의 보스를 이미 처분함 (앙크로 광장이 새로 만들어져도 다시 나오지 않게)
 
-	public static void clearRecord(){ slain = spared = 0; }
+	public static void clearRecord(){ slain = spared = 0; judged = false; }
 
 	public static void store( Bundle b ){
 		b.put( "citadel_slain", slain );
 		b.put( "citadel_spared", spared );
+		b.put( "citadel_judged", judged );
 	}
 
 	public static void restore( Bundle b ){
 		slain = b.getInt( "citadel_slain" );
 		spared = b.getInt( "citadel_spared" );
+		judged = b.getBoolean( "citadel_judged" );
 	}
 
 	// ───── 오가기 ─────
@@ -77,6 +80,7 @@ public abstract class CitadelLevel extends Level {
 	//테스터 도구: 새로 만들어 이동
 	public static void travelFresh( int branch ){
 		Dungeon.generatedLevels.remove( (Integer) (DEPTH + 1000 * branch) );
+		judged = false;
 		Sample.INSTANCE.play( Assets.Sounds.TELEPORT );
 		Level.beforeTransition();
 		Invisibility.dispel();

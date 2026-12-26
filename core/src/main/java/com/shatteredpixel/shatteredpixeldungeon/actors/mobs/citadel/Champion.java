@@ -1,6 +1,7 @@
 /*
  * Mirror Pixel Dungeon (Shattered Pixel Dungeon 모드)
- * 왕의 광장에서 기다리는 직업별 보스의 바탕. 모든 기술은 ChampionStrike 로 미리 바닥에 보이고, 터진 다음에야 다음 기술을 겨눔. 체력 절반에서 두 번째 국면
+ * 왕의 광장에서 기다리는 직업별 보스의 바탕. 모든 기술은 ChampionStrike 로 미리 바닥에 보이고, 터진 다음에야 다음 기술을 겨눔. 체력 절반에서 두 번째 국면.
+ * 체력이 다하면 기사들처럼 무릎을 꿇고, 죽일지 보내 줄지 정해야 성문이 열림
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -13,8 +14,10 @@ package com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Challenges;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
+import com.shatteredpixel.shatteredpixeldungeon.Statistics;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ChampionStrike;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.LockedFloor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
@@ -22,16 +25,22 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
 import com.shatteredpixel.shatteredpixeldungeon.effects.FxSheet;
 import com.shatteredpixel.shatteredpixeldungeon.effects.MageFX;
 import com.shatteredpixel.shatteredpixeldungeon.items.artifacts.DriedRose;
+import com.shatteredpixel.shatteredpixeldungeon.levels.CitadelLevel;
 import com.shatteredpixel.shatteredpixeldungeon.levels.CitadelSquareLevel;
 import com.shatteredpixel.shatteredpixeldungeon.mechanics.Ballistica;
 import com.shatteredpixel.shatteredpixeldungeon.mechanics.ConeAOE;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
+import com.shatteredpixel.shatteredpixeldungeon.sprites.CitadelSprites;
 import com.shatteredpixel.shatteredpixeldungeon.ui.BossHealthBar;
+import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
+import com.shatteredpixel.shatteredpixeldungeon.windows.WndOptions;
 
+import com.watabou.noosa.Game;
 import com.watabou.noosa.audio.Sample;
 import com.watabou.utils.Bundle;
+import com.watabou.utils.Callback;
 import com.watabou.utils.PathFinder;
 import com.watabou.utils.Random;
 
@@ -39,7 +48,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 
-public abstract class Champion extends Mob implements ChampionStrike.Struck {
+public abstract class Champion extends Mob implements ChampionStrike.Struck, CitadelSprites.Fallen {
 
 	{
 		EXP = 50;
@@ -81,6 +90,15 @@ public abstract class Champion extends Mob implements ChampionStrike.Struck {
 
 	public boolean second(){ return second; }
 
+	private boolean downed = false;     //무릎을 꿇음: 처분을 기다림
+	private boolean finished = false;   //숨통이 끊김
+
+	@Override
+	public boolean downed(){ return downed; }
+
+	//체력이 다하면 무릎을 꿇는지 (어두운 그림자는 그대로 스러짐)
+	protected boolean yields(){ return true; }
+
 	// ───── 보스마다 정하는 것 ─────
 
 	protected abstract float[] weights();              //기술마다 고를 비중 (0이면 지금은 안 씀)
@@ -112,7 +130,7 @@ public abstract class Champion extends Mob implements ChampionStrike.Struck {
 
 	@Override
 	protected boolean act() {
-		if (!awake){
+		if (downed || !awake){
 			spend( TICK );
 			return true;
 		}
@@ -301,6 +319,10 @@ public abstract class Champion extends Mob implements ChampionStrike.Struck {
 
 	@Override
 	public void damage( int dmg, Object src ) {
+		if (downed){
+			super.damage( dmg, src );
+			return;
+		}
 		if (!awake) awaken();
 		if (dmg > 0) dmg = guard( dmg, src );
 		int half = HT / 2, before = HP;
@@ -322,15 +344,117 @@ public abstract class Champion extends Mob implements ChampionStrike.Struck {
 	}
 
 	@Override
-	public boolean isAlive() { return super.isAlive() || !second; }
+	public boolean isAlive() {
+		if (HP <= 0 && second && !downed && awake && yields()) fall();
+		if (downed && !finished) HP = Math.max( 1, HP );
+		return super.isAlive() || !second;
+	}
 
 	@Override
 	public void die( Object cause ) {
 		super.die( cause );
+		if (!downed) beaten();
+		yell( Messages.get( this, "defeated" ) );
+		if (Dungeon.level instanceof CitadelSquareLevel) ((CitadelSquareLevel) Dungeon.level).onJudged();
+	}
+
+	//싸움이 끝남
+	private void beaten(){
 		GameScene.bossSlain();
 		for (Mob m : Dungeon.level.mobs.toArray( new Mob[0] )) if (m instanceof Follower && m.isAlive()) ((Follower) m).scatter();
-		yell( Messages.get( this, "defeated" ) );
-		if (Dungeon.level instanceof CitadelSquareLevel) ((CitadelSquareLevel) Dungeon.level).onVictory();
+		if (Dungeon.level instanceof CitadelSquareLevel) ((CitadelSquareLevel) Dungeon.level).onBeaten();
+	}
+
+	// ───── 무릎을 꿇은 뒤: 죽일지 보내 줄지 (12-26, 사용자 요청 — 정해야 성문이 열림) ─────
+
+	private void fall(){
+		downed = true;
+		HP = 1;
+		combo = 0;
+		for (Buff b : buffs()) b.detach();
+		alignment = Alignment.NEUTRAL;
+		state = PASSIVE;
+		enemy = null;
+		RoyalKnight.reward( this );
+		if (sprite != null){
+			sprite.hideEmo();
+			if (sprite instanceof CitadelSprites.Kneeling) ((CitadelSprites.Kneeling) sprite).kneel();
+			sprite.showStatus( CharSprite.NEUTRAL, Messages.get( RoyalKnight.class, "downed" ) );
+		}
+		BossHealthBar.bleed( false );
+		beaten();
+		yell( Messages.get( this, "fallen" ) );
+		GLog.w( Messages.get( Champion.class, "kneel", Messages.titleCase( name() ) ) );
+	}
+
+	@Override
+	public synchronized boolean add( Buff buff ) { return !downed && super.add( buff ); }
+
+	@Override
+	public boolean isInvulnerable( Class effect ) { return downed && !finished || super.isInvulnerable( effect ); }
+
+	@Override
+	public int defenseSkill( Char enemy ) { return downed ? 0 : super.defenseSkill( enemy ); }
+
+	@Override
+	public boolean surprisedBy( Char enemy, boolean attacking ) { return !downed && super.surprisedBy( enemy, attacking ); }
+
+	@Override
+	public boolean reset() { return downed || super.reset(); }
+
+	@Override
+	public boolean canInteract( Char c ) { return downed ? Dungeon.level.adjacent( pos, c.pos ) : super.canInteract( c ); }
+
+	@Override
+	public boolean interact( Char c ) {
+		if (!downed || c != Dungeon.hero) return super.interact( c );
+		Game.runOnRenderThread( new Callback() {
+			@Override
+			public void call() {
+				GameScene.show( new WndOptions( sprite(), Messages.titleCase( name() ), Messages.get( Champion.class, "ask" ),
+						Messages.get( Champion.class, "kill" ), Messages.get( Champion.class, "spare" ) ){
+					@Override
+					protected void onSelect( int index ) {
+						if (index == 0) execute();
+						else if (index == 1) release();
+					}
+				} );
+			}
+		} );
+		return true;
+	}
+
+	private boolean waiting(){
+		return downed && !finished && Actor.chars().contains( this ) && Dungeon.hero.isAlive() && Dungeon.level.adjacent( pos, Dungeon.hero.pos );
+	}
+
+	public void execute(){
+		if (!waiting()) return;
+		final Hero hero = Dungeon.hero;
+		hero.busy();
+		hero.sprite.attack( pos, new Callback() {
+			@Override
+			public void call() {
+				finished = true;
+				HP = 0;
+				if (sprite != null) sprite.bloodBurstA( hero.sprite.center(), HT );
+				Sample.INSTANCE.play( Assets.Sounds.HIT_STAB );
+				CitadelLevel.slain++;
+				Statistics.enemiesSlain++;
+				Statistics.qualifiedForNoKilling = false;
+				die( hero );
+				GLog.n( Messages.get( RoyalKnight.class, "stirs" ) );
+				hero.spendAndNext( hero.attackDelay() );
+			}
+		} );
+	}
+
+	public void release(){
+		if (!waiting()) return;
+		yell( Messages.get( this, "spared" ) );
+		RoyalKnight.recall( this );
+		if (Dungeon.level instanceof CitadelSquareLevel) ((CitadelSquareLevel) Dungeon.level).onJudged();
+		Dungeon.hero.spendAndNext( Actor.TICK );
 	}
 
 	//보스가 쓰러지면 함께 물러나는 이
@@ -339,7 +463,8 @@ public abstract class Champion extends Mob implements ChampionStrike.Struck {
 	@Override
 	public String description() {
 		String d = super.description();
-		if (second) d += "\n\n" + Messages.get( this, "desc_second" );
+		if (downed) d += "\n\n" + Messages.get( Champion.class, "desc_downed" );
+		else if (second) d += "\n\n" + Messages.get( this, "desc_second" );
 		return d;
 	}
 
@@ -356,6 +481,7 @@ public abstract class Champion extends Mob implements ChampionStrike.Struck {
 		b.put( "move", move );
 		b.put( "last", last );
 		b.put( "anchor", anchor );
+		b.put( "downed", downed );
 	}
 
 	@Override
@@ -369,6 +495,12 @@ public abstract class Champion extends Mob implements ChampionStrike.Struck {
 		move = b.getInt( "move" );
 		last = b.getInt( "last" );
 		anchor = b.getInt( "anchor" );
+		downed = b.getBoolean( "downed" );
+		if (downed){
+			alignment = Alignment.NEUTRAL;
+			state = PASSIVE;
+			return;
+		}
 		if (awake) BossHealthBar.assignBoss( this );
 		if (second) BossHealthBar.bleed( true );
 	}

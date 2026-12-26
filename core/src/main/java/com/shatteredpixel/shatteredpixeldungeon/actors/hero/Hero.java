@@ -1474,7 +1474,9 @@ public class Hero extends Char {
 				Sample.INSTANCE.play( Assets.Sounds.UNLOCK );
 				
 			} else {
-				GLog.w( Messages.get(this, "locked_door") );
+				//모드: 왕의 광장의 성문은 열쇠가 아니라 쓰러진 보스를 처분해야 열림
+				GLog.w( door == Terrain.LOCKED_EXIT && Dungeon.level instanceof com.shatteredpixel.shatteredpixeldungeon.levels.CitadelSquareLevel
+						? ((com.shatteredpixel.shatteredpixeldungeon.levels.CitadelSquareLevel) Dungeon.level).gateHint() : Messages.get(this, "locked_door") );
 				ready();
 			}
 
