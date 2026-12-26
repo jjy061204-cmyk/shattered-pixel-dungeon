@@ -1,0 +1,41 @@
+Note: /home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/SPD-classes/src/main/java/com/watabou/noosa/TextInput.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+Note: /home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/desktop/src/main/java/com/shatteredpixel/shatteredpixeldungeon/AutoPlay.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+[Controllers] added manager for application, 1 managers active
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] @@ 던전의 3층으로 돌아왔다.
+[GAME] ** 당신은 물이 흐르는 소리를 들었다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 초보 탐험가 (6레벨 도달)
+AP START n03_magusmana SewerLevel 도전=0
+AP POT 이 층 0개, 지금까지 0
+AP CHECK 좋음 마나 물약: 보통 판 0 모두 6 / 0 0 1 0 | 0 0 1 0 | 1 0 0 0 | 0 0 1 0 | 0 1 0 0 | 1 0 0 0
+AP CHECK 좋음 마나 물약: 보통 판 1 모두 6 / 0 0 1 0 | 0 1 0 0 | 0 1 0 0 | 0 1 0 0 | 1 0 0 0 | 0 0 0 1
+AP CHECK 좋음 마나 물약: 보통 판 2 모두 6 / 0 0 1 0 | 0 0 0 1 | 0 0 1 0 | 0 0 0 1 | 1 0 0 0 | 0 0 1 0
+AP CHECK 좋음 마나 물약: 뒤집힌 던전 모두 6 / 0 0 0 1 | 0 0 0 1 | 0 0 1 0 | 0 1 0 0 | 0 0 1 0 | 0 0 1 0
+AP CHECK 좋음 마나 물약: 13층까지 온 예전 저장 모두 6 / 1 1 | 0 1 1 0 | 1 0 0 0 | 0 0 1 0
+AP CHECK 좋음 마나 물약: 마도사 아님 모두 0 / 0 0 0 0 | 0 0 0 0 | 0 0 0 0 | 0 0 0 0 | 0 0 0 0 | 0 0 0 0
+[GAME] ** 마나가 이미 가득 차 있다.
+AP CHECK 좋음 마나 물약: 가득 차 있으면 마시지 않음 64/64
+AP POT 마시기 전 0/64
+[GAME] ++ 마력이 온몸에 가득 차올랐다!
+AP TIMEOUT 60s scene=GameScene in n03_magusmana
+AP SHPD Render Thread [java.base@17.0.21.1/java.lang.Thread.dumpThreads(Native Method), java.base@17.0.21.1/java.lang.Thread.getAllStackTraces(Thread.java:1671), app//com.shatteredpixel.shatteredpixeldungeon.AutoPlay.tick(AutoPlay.java:187), app//com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:153), app//com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435), app//com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181), app//com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153), app//com.shatteredpixel.shatteredpixeldungeon.AutoPlay.main(AutoPlay.java:122)]
+AP Notification Thread []
+AP SHPD Actor Thread [java.base@17.0.21.1/java.lang.Object.wait(Native Method), java.base@17.0.21.1/java.lang.Object.wait(Object.java:338), app//com.shatteredpixel.shatteredpixeldungeon.actors.Actor.process(Actor.java:334), app//com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene$3.run(GameScene.java:939)]
+AP END n03_magusmana turns=4 taken=0 maxHit=0 dodges=0 trapped=0 events={}
+AP DONE
