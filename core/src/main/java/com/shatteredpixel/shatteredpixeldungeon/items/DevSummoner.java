@@ -80,7 +80,9 @@ public class DevSummoner extends Item {
 			com.shatteredpixel.shatteredpixeldungeon.actors.mobs.VampireLord.class, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.CrystalDM300.class,
 			com.shatteredpixel.shatteredpixeldungeon.actors.mobs.YogFragment.class,
 			//왕도의 직업별 보스
-			com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel.RoyalCommander.class, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel.TowerArchmage.class, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel.GuildMaster.class, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel.ElfArcher.class, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel.ChosenHero.class, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel.Saint.class, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel.Dragoon.class, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel.Astrologer.class };
+			com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel.RoyalCommander.class, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel.TowerArchmage.class, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel.GuildMaster.class, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel.ElfArcher.class, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel.ChosenHero.class, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel.Saint.class, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel.Dragoon.class, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel.Astrologer.class,
+			//'나를 위해'의 어두운 그림자 (지금 영웅의 직업·전직·갑옷 능력을 흉내 냄)
+			com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel.DarkShadow.class };
 	public static final int HERE = 0, SANCTUARY = -1, CITADEL = -2;
 
 	//그 보스가 나오는 층 (화면에 보이는 층). 예전에는 BOSSES와 나란한 숫자 표였는데, 보스를 더하며 한 칸 어긋나 창이 튕겨서 보스마다 직접 물어보게 함

@@ -14,12 +14,14 @@ import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel.Champion;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel.RoyalCommander;
-import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel.RoyalKnight;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Speck;
 import com.watabou.noosa.TextureFilm;
 import com.watabou.utils.RectF;
 
 public class CitadelSprites {
+
+	//체력이 다해도 쓰러진 채 남아 있는 이 (기사와 직업별 보스)
+	public interface Fallen { boolean downed(); }
 
 	//무릎을 꿇고 쓰러진 채 남아 있을 수 있는 그림
 	public static abstract class Kneeling extends MobSprite {
@@ -37,13 +39,13 @@ public class CitadelSprites {
 		@Override
 		public void link( Char ch ) {
 			super.link( ch );
-			if (ch instanceof RoyalKnight && ((RoyalKnight) ch).downed()) kneel();
+			if (ch instanceof Fallen && ((Fallen) ch).downed()) kneel();
 		}
 
 		//쓰러져 있는 동안에는 다른 동작을 하지 않음
 		@Override
 		public void idle() {
-			if (ch instanceof RoyalKnight && ((RoyalKnight) ch).downed() && ch.isAlive()) play( down );
+			if (ch instanceof Fallen && ((Fallen) ch).downed() && ch.isAlive()) play( down );
 			else super.idle();
 		}
 
@@ -225,7 +227,10 @@ public class CitadelSprites {
 		@Override
 		public void link( Char ch ) {
 			super.link( ch );
-			if (ch instanceof Champion && ((Champion) ch).second()) dismount();
+			if (ch instanceof Champion && ((Champion) ch).second()){
+				dismount();
+				if (((Champion) ch).downed()) kneel();
+			}
 		}
 	}
 

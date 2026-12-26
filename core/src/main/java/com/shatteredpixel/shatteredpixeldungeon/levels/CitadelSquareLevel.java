@@ -1,6 +1,7 @@
 /*
  * Mirror Pixel Dungeon (Shattered Pixel Dungeon 모드)
- * 왕도 둘째 구역 '왕의 광장': 직업에 맞춘 왕국의 최강자가 기다림. 광장에 들어서면 뒷길이 막히고, 쓰러뜨리면 성문이 열려 결말로 이어짐
+ * 왕도 둘째 구역 '왕의 광장': 직업에 맞춘 왕국의 최강자가 기다림. 광장에 들어서면 뒷길이 막히고, 쓰러뜨린 뒤 죽일지 보내 줄지 정하면 성문이 열려 결말로 이어짐.
+ * 성문에서 '나를 위해'를 고르면 문이 닫히고, 영웅과 똑같이 생긴 어두운 그림자(DarkShadow)가 나타남
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -16,13 +17,17 @@ import com.shatteredpixel.shatteredpixeldungeon.Statistics;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
+import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel.Champion;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel.DarkShadow;
 import com.shatteredpixel.shatteredpixeldungeon.effects.CellEmitter;
+import com.shatteredpixel.shatteredpixeldungeon.effects.Pushing;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Speck;
 import com.shatteredpixel.shatteredpixeldungeon.items.Heap;
 import com.shatteredpixel.shatteredpixeldungeon.levels.features.LevelTransition;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
+import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
 import com.shatteredpixel.shatteredpixeldungeon.tiles.CustomTilemap;
 import com.shatteredpixel.shatteredpixeldungeon.ui.BossHealthBar;
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
@@ -53,6 +58,11 @@ public class CitadelSquareLevel extends CitadelLevel {
 	private int gate = -1;
 	private boolean started = false, won = false, greeted = false;
 
+	public static final int NONE = 0, RISEN = 1, SLAIN = 2;
+	private int shadow = NONE;   //어두운 그림자
+
+	public boolean freed(){ return shadow == SLAIN; }
+
 	@Override
 	protected String[] plan() { return CitadelMaps.SQUARE; }
 
@@ -71,6 +81,12 @@ public class CitadelSquareLevel extends CitadelLevel {
 		back.set( 14, 26, 16, 26 );
 		transitions.add( back );
 		overlay( new Low(), new High() );
+		if (devBoss == null && judged){
+			//보스를 처분한 뒤에 광장이 새로 만들어짐 (앙크): 성문은 열려 있음
+			started = won = greeted = true;
+			map[gate] = Terrain.UNLOCKED_EXIT;
+			for (CustomTilemap t : gateArt()) if (t instanceof OpenLow) customTiles.add( t ); else customWalls.add( t );
+		}
 		return true;
 	}
 
@@ -112,6 +128,7 @@ public class CitadelSquareLevel extends CitadelLevel {
 
 	@Override
 	protected void createMobs() {
+		if (won) return;
 		Class<? extends Champion> cls = devBoss != null ? devBoss : Champion.forHero( Dungeon.hero );
 		devBoss = null;
 		Champion boss = Reflection.newInstance( cls );
@@ -175,7 +192,7 @@ public class CitadelSquareLevel extends CitadelLevel {
 			CellEmitter.get( c ).burst( Speck.factory( Speck.DUST ), 5 );
 		}
 		Sample.INSTANCE.play( Assets.Sounds.ROCKS, 0.7f, 1.2f );
-		GLog.w( Messages.get( this, "sealed" ) );
+		GLog.w( Messages.get( this, shadow == RISEN ? "sealed_dark" : "sealed" ) );
 		Dungeon.observe();
 		musicLater();
 	}
@@ -191,27 +208,85 @@ public class CitadelSquareLevel extends CitadelLevel {
 		Dungeon.observe();
 	}
 
-	public void onVictory(){
+	//싸움은 끝났지만, 쓰러진 보스를 어떻게 할지 정하기 전에는 성문이 열리지 않음
+	public void onBeaten(){
 		if (won) return;
 		won = true;
 		unseal();
-		set( gate, Terrain.UNLOCKED_EXIT );
-		GameScene.updateMap( gate );
-		openGate();
-		CellEmitter.get( gate ).burst( Speck.factory( Speck.DUST ), 8 );
-		Sample.INSTANCE.play( Assets.Sounds.UNLOCK );
-		GLog.p( Messages.get( this, "gate_open" ) );
 		musicLater();
 	}
 
-	private void openGate(){
+	//죽이거나 보내 줌 (어두운 그림자는 스러짐)
+	public void onJudged(){
+		if (shadow == RISEN) shadow = SLAIN;
+		else judged = true;
+		won = true;
+		openGate();
+		GLog.p( Messages.get( this, freed() ? "gate_free" : "gate_open" ) );
+		musicLater();
+	}
+
+	//성문 앞에 서 있는데 아직 열리지 않은 까닭
+	public String gateHint(){ return Messages.get( this, won ? "judge_first" : "gate_shut" ); }
+
+	private static CustomTilemap[] gateArt(){
 		CustomTilemap low = new OpenLow(), high = new OpenHigh();
 		low.pos( 14, 4 );
 		high.pos( 14, 3 );
-		customTiles.add( low );
-		customWalls.add( high );
-		GameScene.add( low, false );
-		GameScene.add( high, true );
+		return new CustomTilemap[]{ low, high };
+	}
+
+	private void openGate(){
+		if (map[gate] == Terrain.UNLOCKED_EXIT) return;
+		set( gate, Terrain.UNLOCKED_EXIT );
+		GameScene.updateMap( gate );
+		CustomTilemap[] art = gateArt();
+		customTiles.add( art[0] );
+		customWalls.add( art[1] );
+		GameScene.add( art[0], false );
+		GameScene.add( art[1], true );
+		CellEmitter.get( gate ).burst( Speck.factory( Speck.DUST ), 8 );
+		Sample.INSTANCE.play( Assets.Sounds.UNLOCK );
+	}
+
+	private void closeGate(){
+		if (map[gate] != Terrain.UNLOCKED_EXIT) return;
+		set( gate, Terrain.LOCKED_EXIT );
+		GameScene.updateMap( gate );
+		for (CustomTilemap t : customTiles.toArray( new CustomTilemap[0] )) if (t instanceof OpenLow){ t.wipe(); customTiles.remove( t ); }
+		for (CustomTilemap t : customWalls.toArray( new CustomTilemap[0] )) if (t instanceof OpenHigh){ t.wipe(); customWalls.remove( t ); }
+		CellEmitter.get( gate ).burst( Speck.factory( Speck.DUST ), 8 );
+		Sample.INSTANCE.play( Assets.Sounds.ROCKS, 0.8f, 0.8f );
+		PixelScene.shake( 2, 0.5f );
+	}
+
+	// ───── '나를 위해': 떨어져 나온 그림자 ─────
+
+	public void raiseShadow(){
+		if (shadow != NONE) return;
+		final Hero hero = Dungeon.hero;
+		shadow = RISEN;
+		won = false;
+		started = true;
+		//닫히는 문이 영웅을 광장 안으로 밀어냄
+		int from = hero.pos, to = -1;
+		for (int c : new int[]{ gate + 2 * width(), gate + 2 * width() - 1, gate + 2 * width() + 1, gate + 3 * width(), gate + width() }) if (to == -1 && (c == from || passable[c] && Actor.findChar( c ) == null)) to = c;
+		closeGate();
+		if (to != -1 && to != from){
+			hero.pos = to;
+			Actor.add( new Pushing( hero, from, to ) );
+			occupyCell( hero );
+		}
+		int at = -1, goal = gate + 5 * width();   //영웅에게서 세 칸: 가로 화면에서도 바로 보임
+		for (int c = 0; c < length(); c++) if (inArena( c ) && passable[c] && !solid[c] && Actor.findChar( c ) == null && (at == -1 || trueDistance( c, goal ) < trueDistance( at, goal ))) at = c;
+		DarkShadow s = new DarkShadow();
+		s.pos = at;
+		GameScene.add( s, 1f );
+		s.emerge();
+		seal();
+		Dungeon.observe();
+		GameScene.updateFog();
+		hero.spendAndNext( Actor.TICK );
 	}
 
 	private static final int[][] HOUSES = { { 0, 4, 4, 6 }, { 0, 10, 4, 6 }, { 0, 16, 4, 6 }, { 27, 4, 4, 6 }, { 27, 10, 4, 6 }, { 27, 16, 4, 6 },
@@ -231,6 +306,7 @@ public class CitadelSquareLevel extends CitadelLevel {
 		bundle.put( "started", started );
 		bundle.put( "won", won );
 		bundle.put( "greeted", greeted );
+		bundle.put( "shadow", shadow );
 	}
 
 	@Override
@@ -240,6 +316,7 @@ public class CitadelSquareLevel extends CitadelLevel {
 		started = bundle.getBoolean( "started" );
 		won = bundle.getBoolean( "won" );
 		greeted = bundle.getBoolean( "greeted" );
+		shadow = bundle.getInt( "shadow" );
 	}
 
 	public static class Low extends Overlay {
