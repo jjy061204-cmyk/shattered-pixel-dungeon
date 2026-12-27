@@ -15,6 +15,7 @@ import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Archmage;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel.Champion;
 import com.shatteredpixel.shatteredpixeldungeon.effects.AuroraSlash;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Beam;
@@ -135,10 +136,10 @@ public class ChampionStrike extends FlavourBuff {
 		float delay = delay( host ) + extra;
 		HashSet<Integer> cells = new HashSet<>();
 		for (int c : area) if (c >= 0 && c < Dungeon.level.length() && Dungeon.level.insideMap( c ) && !Dungeon.level.solid[c]) cells.add( c );
-		if (!ours){
-			if (!wide || Dungeon.hero.rooted || Dungeon.hero.paralysed > 0) leaveEscape( cells, delay );
-		}
+		int escape = -1;
+		if (!ours && (!wide || Dungeon.hero.rooted || Dungeon.hero.paralysed > 0)) escape = leaveEscape( cells, delay );
 		ChampionStrike s = Buff.append( host, ChampionStrike.class, delay );
+		s.escape = escape;
 		s.style = style;
 		float k = ours ? ALLY_DAMAGE : host instanceof Champion && Champion.strong() ? 1.15f : 1f;
 		s.min = Math.round( min * k );
@@ -208,24 +209,37 @@ public class ChampionStrike extends FlavourBuff {
 
 	public static boolean pending( Char host ){ return host.buff( ChampionStrike.class ) != null; }
 
-	//영웅이 선 칸이 겨눠졌다면, 한 걸음에 닿는 칸 중 하나는 반드시 비움
-	private static void leaveEscape( HashSet<Integer> cells, float delay ){
+	//비워 둔 칸 (없으면 -1). 벽을 등지고 있을 때 겨눈 뒤에 다른 기사가 그 칸으로 걸어 들어가면 피할 데가 없어져서, 터질 때까지 적이 들어서지 않게 함
+	private int escape = -1;
+	public static boolean keeps( Mob who, int cell ){
+		if (who.alignment == Char.Alignment.ALLY || Dungeon.hero == null || Dungeon.level.distance( cell, Dungeon.hero.pos ) > 1) return false;
+		for (Char ch : Actor.chars()) for (ChampionStrike s : ch.buffs( ChampionStrike.class )){
+			if (s.escape == cell && s.armed) return true;
+		}
+		return false;
+	}
+
+	//영웅이 선 칸이 겨눠졌다면, 한 걸음에 닿는 칸 중 하나는 반드시 비움. 돌려줌: 그 칸
+	private static int leaveEscape( HashSet<Integer> cells, float delay ){
 		int h = Dungeon.hero.pos;
 		if (Dungeon.hero.rooted || Dungeon.hero.paralysed > 0) cells.remove( h );
 		HashSet<Integer> others = new HashSet<>();
 		for (Char ch : Actor.chars()) if (!ours( ch )) for (ChampionStrike s : ch.buffs( ChampionStrike.class )){
 			if (Math.abs( s.cooldown() - delay ) < 1f) for (int c : s.cells) others.add( c );
 		}
-		if (!cells.contains( h ) && !others.contains( h )) return;
+		if (!cells.contains( h ) && !others.contains( h )) return -1;
 		ArrayList<Integer> open = new ArrayList<>();
+		int spare = -1;
 		for (int n : PathFinder.NEIGHBOURS8){
 			int c = h + n;
 			if (!Dungeon.level.insideMap( c ) || !Dungeon.level.passable[c] || Dungeon.level.avoid[c] || Actor.findChar( c ) != null || others.contains( c )) continue;
-			if (!cells.contains( c )) return;
-			open.add( c );
+			if (!cells.contains( c )) spare = c;
+			else open.add( c );
 		}
-		if (!open.isEmpty()) cells.remove( Random.element( open ) );
-		else cells.remove( h );
+		if (spare != -1) return spare;
+		int c = open.isEmpty() ? h : Random.element( open );
+		cells.remove( c );
+		return c;
 	}
 
 	private boolean foe( Char ch ){
@@ -514,6 +528,7 @@ public class ChampionStrike extends FlavourBuff {
 		b.put( "style", style );
 		b.put( "art", art );
 		b.put( "cells", cells );
+		b.put( "escape", escape );
 		b.put( "min", min );
 		b.put( "max", max );
 		b.put( "depth", depth );
@@ -543,6 +558,7 @@ public class ChampionStrike extends FlavourBuff {
 		style = b.getEnum( "style", Style.class );
 		art = b.getEnum( "art", Art.class );
 		cells = b.getIntArray( "cells" );
+		escape = b.contains( "escape" ) ? b.getInt( "escape" ) : -1;
 		min = b.getInt( "min" );
 		max = b.getInt( "max" );
 		depth = b.getInt( "depth" );

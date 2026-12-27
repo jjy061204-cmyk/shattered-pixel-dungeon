@@ -834,6 +834,11 @@ public abstract class Mob extends Char {
 				return -1;
 			}
 		}
+		//모드: 예고 공격이 영웅에게 비워 둔 칸에는 들어서지 않음
+		if (step != -1 && com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ChampionStrike.keeps( this, step )) {
+			path = null;
+			return -1;
+		}
 		return step;
 	}
 	
