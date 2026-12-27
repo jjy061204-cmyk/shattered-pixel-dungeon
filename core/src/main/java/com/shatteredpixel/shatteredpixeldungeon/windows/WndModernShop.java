@@ -221,10 +221,10 @@ public class WndModernShop extends Window {
 
 		Tab( String text, boolean selected, int theme ){
 			super();
-			bg = new ColorBlock( 1, 1, selected ? (0xFF000000 | theme) : 0xFFDDD6CA );
+			bg = new ColorBlock( 1, 1, selected ? (0xFF000000 | theme) : 0xFF5E564C );
 			add( bg );
 			label = PixelScene.renderTextBlock( text, 6 );
-			label.hardlight( selected ? 0xFFFFFF : 0x5A4A3A );
+			label.hardlight( selected ? 0xFFFFFF : 0xE6DCCB );
 			add( label );
 			setSize( label.width() + 8, 11 );
 		}
