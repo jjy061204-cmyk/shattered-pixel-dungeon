@@ -1087,7 +1087,16 @@ public class WndTamer extends Window {
 		//배울 수 있는 기술은 눌러서 여러 개 고른 뒤 한 번에 배움 (고른 것은 쪽을 바꿔도 남음). 길게 누르면 설명
 		private WndTeach( final TamingCapsule cap, final Mob m, final boolean general, final java.util.LinkedHashSet<TamerPartner.Skill> picked ){
 			super( 0, 0, chromeFor( cap ) );
-			int W = Math.min( width(), (int) PixelScene.uiCamera.width - chrome.marginHor() );   //창 틀까지 화면 안에
+			ArrayList<TamerPartner.Skill> list = new ArrayList<>();
+			if (general){
+				//유형(계통) 기술: 배울 수 있는 것 가운데 고유 기술이 아닌 것 (소환수는 계통 공용 기술)
+				for (TamerPartner.Skill k : TamerPartner.learnable( m )) if (!k.unique) list.add( k );
+			}
+			else java.util.Collections.addAll( list, TamerPartner.speciesOf( m ).uniques );
+			//가로 화면은 높이가 낮아서 기술을 두세 줄로 나란히 놓음
+			final int cols = PixelScene.landscape() ? Math.max( 1, Math.min( 3, (list.size() + 3) / 4 ) ) : 1;
+			int W = Math.min( cols > 1 ? cols * 122 + (cols - 1) * 4 : width(), (int) PixelScene.uiCamera.width - chrome.marginHor() );   //창 틀까지 화면 안에
+			final int cw = (W - (cols - 1) * 4) / cols;
 			final TamerPartner.Bond b = m.buff( TamerPartner.Bond.class );
 			final TamerPartner.Kind kind = TamerPartner.kindOf( m );
 			final int slots = TamerPartner.skillSlots( b.level );
@@ -1124,13 +1133,10 @@ public class WndTamer extends Window {
 			tabG.textColor( !general ? 0xFFFFFF : 0xFFE070 );
 			add( tabU ); add( tabG );
 			y = tabU.bottom() + 3;
-			ArrayList<TamerPartner.Skill> list = new ArrayList<>();
-			if (general){
-				//유형(계통) 기술: 배울 수 있는 것 가운데 고유 기술이 아닌 것 (소환수는 계통 공용 기술)
-				for (TamerPartner.Skill k : TamerPartner.learnable( m )) if (!k.unique) list.add( k );
-			}
-			else java.util.Collections.addAll( list, TamerPartner.speciesOf( m ).uniques );
+			int at = -1;
 			for (final TamerPartner.Skill s : list){
+				at++;
+				final float left = (at % cols) * (cw + 4);
 				final int lv = TamerPartner.learnLevel( m, s ), cost = TamerPartner.learnCost( m, s );
 				final boolean known = b.skills.contains( s );
 				final boolean sel = picked.contains( s );
@@ -1158,30 +1164,30 @@ public class WndTamer extends Window {
 					}
 				};
 				int rc = known ? 0xFF1E3226 : sel ? 0xFF24406A : (pickable || can ? 0xFF2C2430 : 0xFF1A161C);
-				ColorBlock rb = new ColorBlock( W, 18, rc ); rb.x = 0; rb.y = y; add( rb );
+				ColorBlock rb = new ColorBlock( cw, 18, rc ); rb.x = left; rb.y = y; add( rb );
 				if (sel){
-					ColorBlock edge = new ColorBlock( 2, 18, 0xFF80C0FF ); edge.x = 0; edge.y = y; add( edge );
+					ColorBlock edge = new ColorBlock( 2, 18, 0xFF80C0FF ); edge.x = left; edge.y = y; add( edge );
 				}
-				row.setRect( 0, y, W, 18 );
+				row.setRect( left, y, cw, 18 );
 				add( row );
 				Image ic = skillIcon( s, true );
-				ic.x = 1; ic.y = y + 1;
+				ic.x = left + 1; ic.y = y + 1;
 				if (!can && !known) ic.alpha( 0.4f );
 				add( ic );
 				RenderedTextBlock n = PixelScene.renderTextBlock( (sel ? "> " : "") + s.title(), 6 );
 				n.hardlight( known ? 0x80FF80 : sel ? 0xA8D8FF : (can ? (s.unique ? 0xFFC8FF : 0xFFFFFF) : 0x777777) );
-				n.setPos( 20, y + 2 );
+				n.setPos( left + 20, y + 2 );
 				add( n );
 				RenderedTextBlock r = PixelScene.renderTextBlock( known ? Messages.get( WndTamer.class, "known" )
 						: Messages.get( WndTamer.class, "req", lv, cost ), 6 );
 				r.hardlight( known ? 0x80FF80 : sel ? 0xA8D8FF : (b.level >= lv ? (pickable ? 0xFFE070 : 0xFF9060) : 0x777777) );
-				r.setPos( W - r.width() - 2, y + 2 );
+				r.setPos( left + cw - r.width() - 2, y + 2 );
 				add( r );
 				RenderedTextBlock sd = PixelScene.renderTextBlock( s.shortDesc(), 5 );
 				sd.hardlight( 0xAAAAAA );
-				sd.setPos( 20, y + 10 );
+				sd.setPos( left + 20, y + 10 );
 				add( sd );
-				y += 20;
+				if (at % cols == cols - 1 || at == list.size() - 1) y += 20;
 			}
 			RenderedTextBlock hint = PixelScene.renderTextBlock( Messages.get( WndTamer.class, slots - b.skills.size() <= 0 ? "pick_full" : "pick_hint" ), 5 );
 			hint.hardlight( 0x9A9AB0 );

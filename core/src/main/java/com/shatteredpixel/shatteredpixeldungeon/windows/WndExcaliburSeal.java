@@ -30,7 +30,7 @@ import com.watabou.noosa.particles.Emitter;
 //봉인된 엑스칼리버를 크게 띄우고, 주문서를 넣어 자물쇠 4개와 보옥을 차례로 부수는 창
 public class WndExcaliburSeal extends Window {
 
-	private static final int WIDTH = 132;
+	private final int WIDTH;      //세로 휴대폰(135칸)에서도 틀까지 화면 안에 들어오게
 	private static final float SCALE = 5f;            //칼 그림 확대 배율 (16 → 80)
 	private static final float GRID = 20f;             //칼 그림 원본 칸 수 (20x20)
 	private static final String TX = Assets.Interfaces.EXCALIBUR_SEAL;
@@ -59,6 +59,7 @@ public class WndExcaliburSeal extends Window {
 
 	public WndExcaliburSeal( Excalibur sword ){
 		super();
+		WIDTH = (int) Math.min( 132, PixelScene.uiCamera.width - chrome.marginHor() );
 		this.sword = sword;
 
 		RenderedTextBlock title = PixelScene.renderTextBlock( Messages.titleCase( sword.name() ), 9 );

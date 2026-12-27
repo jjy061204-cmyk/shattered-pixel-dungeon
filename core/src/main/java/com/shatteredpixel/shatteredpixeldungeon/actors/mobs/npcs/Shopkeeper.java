@@ -317,6 +317,15 @@ public class Shopkeeper extends NPC {
 		return true;
 	}
 
+	//모드: 어나더 캐릭터는 따로 하는 말이 있음
+	private static String prisonKey(){
+		if (com.shatteredpixel.shatteredpixeldungeon.AnotherMode.isKnight( Dungeon.hero )) return "knight";
+		if (com.shatteredpixel.shatteredpixeldungeon.AnotherMode.isMagus( Dungeon.hero )) return "magus";
+		if (com.shatteredpixel.shatteredpixeldungeon.AnotherMode.isSummoner( Dungeon.hero )) return "summoner";
+		if (com.shatteredpixel.shatteredpixeldungeon.AnotherMode.isMaster( Dungeon.hero )) return "master";
+		return Dungeon.hero.heroClass.name();
+	}
+
 	public String chatText(){
 		if (Dungeon.hero.buff(AscensionChallenge.class) != null){
 			return Messages.get(this, "talk_ascent");
@@ -325,7 +334,7 @@ public class Shopkeeper extends NPC {
 		if (com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.on()) return Messages.get(com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.class, "shop_talk");
 		switch (Dungeon.depth){
 			case 6: default:
-				return Messages.get(this, "talk_prison_intro") + "\n\n" + Messages.get(this, "talk_prison_" + Dungeon.hero.heroClass.name());
+				return Messages.get(this, "talk_prison_intro") + "\n\n" + Messages.get(Shopkeeper.class, "talk_prison_" + prisonKey());
 			case 11:
 				return Messages.get(this, "talk_caves");
 			case 16:

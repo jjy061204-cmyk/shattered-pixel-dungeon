@@ -213,8 +213,9 @@ public class ChampionStrike extends FlavourBuff {
 	private int escape = -1;
 	public static boolean keeps( Mob who, int cell ){
 		if (who.alignment == Char.Alignment.ALLY || Dungeon.hero == null || Dungeon.level.distance( cell, Dungeon.hero.pos ) > 1) return false;
-		for (Char ch : Actor.chars()) for (ChampionStrike s : ch.buffs( ChampionStrike.class )){
-			if (s.escape == cell && s.armed) return true;
+		for (Char ch : Actor.chars()){
+			for (ChampionStrike s : ch.buffs( ChampionStrike.class )) if (s.escape == cell && s.armed) return true;
+			for (InvertedStrike s : ch.buffs( InvertedStrike.class )) if (s.keeps( cell )) return true;
 		}
 		return false;
 	}

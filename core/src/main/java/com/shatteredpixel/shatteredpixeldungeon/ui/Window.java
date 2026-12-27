@@ -130,11 +130,12 @@ public class Window extends Group implements Signal.Listener<KeyEvent> {
 			height + chrome.marginVer() );
 		layoutSilk();
 		
-		camera.resize( (int)chrome.width, (int)chrome.height );
-
 		RectF insets = Game.platform.getSafeInsets(PlatformSupport.INSET_BLK);
 		int screenW = (int)(Game.width - insets.left - insets.right);
 		int screenH = (int)(Game.height - insets.top - insets.bottom);
+
+		camera.zoom = fitZoom( chrome.width, chrome.height, screenW, screenH );
+		camera.resize( (int)chrome.width, (int)chrome.height );
 
 		camera.x = (int)(screenW - camera.screenWidth()) / 2;
 		camera.x += insets.left;
@@ -144,11 +145,25 @@ public class Window extends Group implements Signal.Listener<KeyEvent> {
 		camera.y += insets.top;
 		camera.y += yOffset * camera.zoom;
 
-		shadow.boxRect( camera.x / camera.zoom, camera.y / camera.zoom, chrome.width(), chrome.height );
+		layoutShadow();
 	}
 
 	public Point getOffset(){
 		return new Point(xOffset, yOffset);
+	}
+
+	private void layoutShadow(){
+		float z = PixelScene.defaultZoom, k = camera.zoom / z;
+		shadow.boxRect( camera.x / z, camera.y / z, chrome.width() * k, chrome.height * k );
+	}
+
+	//모드: 글이 길거나 단추가 많아 화면 밖으로 나가는 창은 화면에 들어올 만큼만 조금 작게 보여 줌 (평소에는 원작과 같은 크기)
+	protected float fitZoom( float w, float h, int screenW, int screenH ){
+		float z = PixelScene.defaultZoom;
+		if (chrome.marginHor() <= 0 || w <= 0 || h <= 0) return z;   //테두리 없는 전체 화면 창
+		float max = Math.min( screenW / w, screenH / h );
+		if (max >= z) return z;
+		return Math.max( 1f, z >= 5 ? (float) Math.floor( max ) : (float) Math.floor( max * 4 ) / 4f );
 	}
 
 	public final void offset( Point offset ){
@@ -165,7 +180,7 @@ public class Window extends Group implements Signal.Listener<KeyEvent> {
 		this.yOffset = yOffset;
 		camera.y += yOffset * camera.zoom;
 
-		shadow.boxRect( camera.x / camera.zoom, camera.y / camera.zoom, chrome.width(), chrome.height );
+		layoutShadow();
 	}
 
 	//ensures the window, with offset, does not go beyond a given margin

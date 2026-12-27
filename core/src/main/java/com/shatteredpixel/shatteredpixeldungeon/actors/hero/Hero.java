@@ -3054,8 +3054,12 @@ public class Hero extends Char {
 
 	@Override
 	public void next() {
-		if (isAlive())
+		if (isAlive()) {
+			//모드: 차례를 넘기면 언제나 조작을 멈춤. 갑옷을 입을 때처럼 busy() 없이 넘기는 곳에서는 적이 움직이는 동안에도
+			// 조작이 먹혀서, 공격하던 적을 그사이에 쓰러뜨리면 그 적의 차례가 끝나지 않아 게임이 멈췄음
+			busy();
 			super.next();
+		}
 	}
 
 	public static interface Doom {

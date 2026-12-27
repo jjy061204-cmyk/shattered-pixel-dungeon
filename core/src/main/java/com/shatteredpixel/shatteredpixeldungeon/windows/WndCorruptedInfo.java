@@ -65,7 +65,7 @@ public class WndCorruptedInfo extends Window {
 	public WndCorruptedInfo( Mob mob, String descKey, String[] whispers, String[] flickering ) {
 		super();
 
-		WIDTH = (int) Math.min( PixelScene.landscape() ? 200 : WIDTH_MAX, PixelScene.uiCamera.width - chrome.marginHor() - 2 );
+		WIDTH = (int) Math.min( PixelScene.landscape() ? 260 : WIDTH_MAX, PixelScene.uiCamera.width - chrome.marginHor() - 2 );
 		baseName = Messages.titleCase( mob.name() );
 		Random.pushGenerator( Random.Long() );
 

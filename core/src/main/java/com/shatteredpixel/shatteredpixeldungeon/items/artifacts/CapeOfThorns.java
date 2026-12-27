@@ -49,6 +49,21 @@ public class CapeOfThorns extends Artifact {
 	protected ArtifactBuff passiveBuff() {
 		return new Thorns();
 	}
+
+	//모드: 가시가 돋은 채로 저장하고 불러와도 남은 턴이 이어짐
+	private static final String COOLDOWN = "thorns_left";
+
+	@Override
+	public void storeInBundle( com.watabou.utils.Bundle bundle ) {
+		super.storeInBundle( bundle );
+		bundle.put( COOLDOWN, cooldown );
+	}
+
+	@Override
+	public void restoreFromBundle( com.watabou.utils.Bundle bundle ) {
+		super.restoreFromBundle( bundle );
+		cooldown = bundle.getInt( COOLDOWN );
+	}
 	
 	@Override
 	public void charge(Hero target, float amount) {

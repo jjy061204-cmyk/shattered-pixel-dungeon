@@ -41,7 +41,7 @@ public class WndModernBuy extends Window {
 
 	public WndModernBuy( ModernClerk clerk, int index, WndModernShop owner ){
 		super();
-		WIDTH = (int) Math.min( WIDTH_MAX, PixelScene.uiCamera.width - chrome.marginHor() );
+		WIDTH = (int) Math.min( PixelScene.landscape() ? 200 : WIDTH_MAX, PixelScene.uiCamera.width - chrome.marginHor() );
 		this.clerk = clerk;
 		this.index = index;
 		this.owner = owner;
