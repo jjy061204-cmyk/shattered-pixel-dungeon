@@ -62,6 +62,12 @@ public class Excalibur extends Greatsword {
 		return 1f;
 	}
 
+	//성검에는 어둠의 마법이 스며들지 못함: 장비 약화를 받지 않음 (12-28, 사용자 요청)
+	@Override
+	protected boolean resistsDegrade() {
+		return true;
+	}
+
 	//적을 맞히면 적의 몸만 태우는 노란 불꽃이 붙음 (바닥·아이템으로 번지지 않음)
 	@Override
 	public int proc( Char attacker, Char defender, int damage ) {

@@ -105,7 +105,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		list.add( new Sc( "n03_maguslag", 3, null, false, "lag" ) ); list.add( new Sc( "n25_maguslag", 25, null, false, "lag" ) );
 		list.add( new Sc( "p16_key", 16, null, false, "key" ) ); list.add( new Sc( "n10_key", 10, null, false, "key" ) );
 		list.add( new Sc( "p08_dev", 8, null, false, "dev" ) ); list.add( new Sc( "n08_dev", 8, null, false, "dev" ) );
-		list.add( new Sc( "n03_powers", 3, null, false, "powers" ) ); list.add( new Sc( "n03_omens", 3, null, false, "omens" ) ); list.add( new Sc( "n03_lantern", 3, null, false, "lantern" ) ); list.add( new Sc( "n03_tamerarts", 3, null, false, "arts4" ) ); list.add( new Sc( "n03_tamerevo", 3, null, false, "evo" ) ); list.add( new Sc( "n03_market", 3, null, false, "market" ) ); list.add( new Sc( "n03_summonarts", 3, null, false, "arts4" ) );
+		list.add( new Sc( "n03_powers", 3, null, false, "powers" ) ); list.add( new Sc( "n03_omens", 3, null, false, "omens" ) ); list.add( new Sc( "n03_lantern", 3, null, false, "lantern" ) ); list.add( new Sc( "n03_tamerarts", 3, null, false, "arts4" ) ); list.add( new Sc( "n03_tamerevo", 3, null, false, "evo" ) ); list.add( new Sc( "n03_market", 3, null, false, "market" ) ); list.add( new Sc( "n03_rift", 3, null, false, "rift" ) ); list.add( new Sc( "n03_summonarts", 3, null, false, "arts4" ) );
 		list.add( new Sc( "n03_splash", 3, null, false, "splash" ) ); list.add( new Sc( "n03_anotherui", 3, null, false, "anotherui" ) );
 		list.add( new Sc( "p03_text", 3, null, false, "text" ) );
 		list.add( new Sc( "n03_magus", 3, null, false, "magus" ) ); list.add( new Sc( "n03_maguswater", 3, null, false, "water" ) ); list.add( new Sc( "n03_magusstars", 3, null, false, "stars" ) ); list.add( new Sc( "n03_magusmana", 3, null, false, "manapot" ) ); list.add( new Sc( "n03_maguselem", 3, null, false, "mageelem" ) ); list.add( new Sc( "n03_knight", 3, null, false, "knight" ) ); list.add( new Sc( "n03_knighttwin", 3, null, false, "twin" ) );
@@ -124,7 +124,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		SPDSettings.intro( false );
 		SPDSettings.language( Languages.KOREAN );
 		SPDSettings.challenges( Challenges.INVERTED_DUNGEON );
-		if (!list.isEmpty() && list.get( 0 ).kind.matches( "city|champ|dark|trick|book|start|shop|coin|msub|thrower|bows|bowfx|devbow|arms|synth|relic|wands|oil|oilshop|joseon|vmonkey|robe|text|magus|water|manapot|mageelem|knight|twin|knightpx|dev|lag|splash|anotherui|powers|omens|arts4|evo|market" )){ cfg.setWindowedMode( 675, 1500 ); SPDSettings.put( SPDSettings.KEY_FULLSCREEN, false ); SPDSettings.scale( 5 ); SPDSettings.interfaceSize( 0 ); }   //세로 휴대폰 화면 (135x300칸)
+		if (!list.isEmpty() && list.get( 0 ).kind.matches( "city|champ|dark|trick|book|start|shop|coin|msub|thrower|bows|bowfx|devbow|arms|synth|relic|wands|oil|oilshop|joseon|vmonkey|robe|text|magus|water|manapot|mageelem|knight|twin|knightpx|dev|lag|splash|anotherui|powers|omens|arts4|evo|market|rift" )){ cfg.setWindowedMode( 675, 1500 ); SPDSettings.put( SPDSettings.KEY_FULLSCREEN, false ); SPDSettings.scale( 5 ); SPDSettings.interfaceSize( 0 ); }   //세로 휴대폰 화면 (135x300칸)
 		else cfg.setWindowedMode( 900, 720 );
 		cfg.disableAudio( true );
 		new Lwjgl3Application( new AutoPlay(), cfg );
@@ -278,7 +278,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		Sc s = list.get( idx ); Hero h = Dungeon.hero;
 		while (h.lvl < s.p + 3) h.earnExp( h.maxExp(), AutoPlay.class );
 		h.STR = 20;
-		if (s.kind.matches( "magus|water|stars|manapot|mageelem|knight|twin|dev|key|lag|powers|omens|arts4|evo|market|lantern" )){ log( "START " + s.name + " " + Dungeon.level.getClass().getSimpleName() + " 도전=" + Dungeon.challenges ); return; }
+		if (s.kind.matches( "magus|water|stars|manapot|mageelem|knight|twin|dev|key|lag|powers|omens|arts4|evo|market|rift|lantern" )){ log( "START " + s.name + " " + Dungeon.level.getClass().getSimpleName() + " 도전=" + Dungeon.challenges ); return; }
 		int up = s.p / 3;
 		MeleeWeapon w = s.p <= 6 ? new Sword() : s.p <= 11 ? new Longsword() : new Greatsword();
 		Armor ar = s.p <= 6 ? new MailArmor() : s.p <= 11 ? new ScaleArmor() : new PlateArmor();
@@ -1689,6 +1689,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		if (s.kind.equals( "lantern" )){ lanternStep( h ); return; }
 		if (s.kind.equals( "evo" )){ evoStep( h ); return; }
 		if (s.kind.equals( "market" )){ marketStep( h ); return; }
+		if (s.kind.equals( "rift" )){ riftStep( h ); return; }
 		if (s.kind.equals( "arts4" )){ if (AnotherMode.isSummoner( h )) summonArtsStep( h ); else tamerArtsStep( h ); return; }
 		if (s.kind.equals( "knight" )){ knightStep( h ); return; }
 		if (s.kind.equals( "twin" )){ twinStep( h ); return; }
@@ -2761,6 +2762,57 @@ public class AutoPlay extends ShatteredPixelDungeon {
 	static float avgDmg( Mob m ){ float t = 0; for (int i = 0; i < 400; i++) t += m.damageRoll(); return t / 400 * TamerPartner.bond( m ).dmgMul(); }
 	static float avgDR( Mob m ){ float t = 0; for (int i = 0; i < 300; i++) t += m.drRoll() + TamerPartner.bonusDR( m ); return t / 300; }
 	static String evStat( Mob m ){ return "체력 " + m.HT + " 공 " + Math.round( avgDmg( m ) * 10 ) / 10f + " 명중 " + Math.round( TamerPartner.accuracy( m, m.attackSkill( null ) ) ) + " 회피 " + Math.round( TamerPartner.evasion( m, m.defenseSkill ) ) + " 방어 " + Math.round( avgDR( m ) * 10 ) / 10f; }
+	//깨어진 이차원 26~29층의 그림 (빈 칸·엉뚱한 융단 조각이 없는지), 나락의 마법 막대, 엑스칼리버의 장비 약화 (12-28)
+	int riS = 0, riD = 26, riI = 0, riT = 0; HashMap<String, Pixmap> riTex = new HashMap<>(); TreeMap<String, Integer> riBad = new TreeMap<>(), riSeen = new TreeMap<>(); long riCarpet = -1, riWell = -1; int riWellD = 0, riCell = 0;
+	boolean riBlank( String tex, int idx ){
+		Pixmap p = riTex.get( tex ); if (p == null) riTex.put( tex, p = new Pixmap( Gdx.files.internal( tex ) ) ); int cols = p.getWidth() / 16, x = idx % cols * 16, y = idx / cols * 16; if (y + 16 > p.getHeight()) return true;
+		for (int i = 0; i < 16; i++) for (int j = 0; j < 16; j++) if ((p.getPixel( x + i, y + j ) & 0xFF) > 8) return false; return true;
+	}
+	void riTiles( com.watabou.noosa.Tilemap t, String tex, String who, Level q, int w, int ox0, int oy0 ) throws Exception {
+		Field f = com.watabou.noosa.Tilemap.class.getDeclaredField( "data" ); f.setAccessible( true ); int[] d = (int[]) f.get( t ); if (d == null) return;
+		for (int i = 0; i < d.length; i++) if (d[i] >= 0 && riBlank( tex, d[i] )){ int c = (ox0 + i % w) + (oy0 + i / w) * q.width(); String k = riD + "층 " + who + " 그림 " + d[i] + " 지형 " + q.map[c]; riBad.put( k, (riBad.containsKey( k ) ? riBad.get( k ) : 0) + 1 ); }
+	}
+	void riScan( long seed ) throws Exception {
+		Dungeon.seed = seed; Dungeon.depth = riD; Dungeon.level = null; Dungeon.hero.pos = 0; Level q = Dungeon.newLevel(); Dungeon.level = q; int w = q.width();
+		riTiles( new com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonTerrainTilemap(), q.tilesTex(), "바닥", q, w, 0, 0 ); riTiles( new com.shatteredpixel.shatteredpixeldungeon.tiles.RaisedTerrainTilemap(), Assets.Environment.RAISED_TERRAIN, "풀", q, w, 0, 0 );
+		riTiles( new com.shatteredpixel.shatteredpixeldungeon.tiles.TerrainFeaturesTilemap( q.plants, q.traps ), Assets.Environment.TERRAIN_FEATURES, "장식", q, w, 0, 0 ); riTiles( new com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonWallsTilemap(), q.tilesTex(), "벽", q, w, 0, 0 );
+		ArrayList<Object> cs = new ArrayList<>(); cs.addAll( q.customTerrain ); cs.addAll( q.customTiles ); cs.addAll( q.customWalls );
+		for (Object o : cs){
+			com.shatteredpixel.shatteredpixeldungeon.tiles.CustomTilemap c = (com.shatteredpixel.shatteredpixeldungeon.tiles.CustomTilemap) o; String n = c.getClass().getSimpleName(); riSeen.put( riD + "층 " + n, (riSeen.containsKey( riD + "층 " + n ) ? riSeen.get( riD + "층 " + n ) : 0) + 1 ); com.watabou.noosa.Tilemap t = c.create(); riTiles( t, (String) fld( c, "texture" ), n, q, c.tileW, c.tileX, c.tileY );
+			if (c instanceof com.shatteredpixel.shatteredpixeldungeon.tiles.custom.Carpet){ com.watabou.utils.SparseArray<Integer> ov = (com.watabou.utils.SparseArray<Integer>) fld( c, "tileOverrides" ); int[] d = (int[]) fld( t, "data" ); for (int i = 0; i < d.length; i++) if (ov.get( i ) == null && d[i] / 16 != 3){ String k = riD + "층 융단 조각 " + d[i]; riBad.put( k, (riBad.containsKey( k ) ? riBad.get( k ) : 0) + 1 ); } if (riCarpet < 0 && c.tileW >= 4 && c.tileH >= 4 && ov.get( 0 ) != null && ov.get( 0 ) == 85){ riCarpet = seed; } }
+			if (n.equals( "HiddenWell" ) && riWell < 0){ riWell = seed; riWellD = riD; }
+		}
+	}
+	void riGo( int d, long seed ){ Dungeon.seed = seed; Level.beforeTransition(); InterlevelScene.mode = InterlevelScene.Mode.RETURN; InterlevelScene.returnDepth = d; InterlevelScene.returnBranch = 0; InterlevelScene.returnPos = -1; Game.switchScene( InterlevelScene.class ); waitUntil += 6000; }
+	String riHits( Hero h, Class wand, int lvl, float hp, int n ) throws Exception {
+		int sum = 0, most = 0; for (int r = 0; r < 12; r++){
+			for (Mob m : Dungeon.level.mobs.toArray( new Mob[0] )){ m.destroy(); if (m.sprite != null) m.sprite.killAndErase(); } int[][] at = { { 2, 0 }, { 3, 0 }, { 1, 1 }, { 3, 1 }, { 2, -1 } }; Class[] ks = { Golem.class, Monk.class, Warlock.class, Golem.class, Monk.class }; ArrayList<Mob> ms = new ArrayList<>();
+			for (int i = 0; i < n; i++){ Mob m = (Mob) Reflection.newInstance( ks[i] ); m.pos = at( at[i][0], at[i][1] ); m.state = m.PASSIVE; GameScene.add( m ); m.HP = Math.round( m.HT * hp ); ms.add( m ); }
+			Wand q = (Wand) mk( wand, lvl ); q.collect(); Field cu = Item.class.getDeclaredField( "curUser" ); cu.setAccessible( true ); cu.set( null, h ); int z = 0; while (z < 40){ boolean left = false; for (Mob m : ms) if (m.alignment == Char.Alignment.ENEMY && m.isAlive() && m.buff( Doom.class ) == null) left = true; if (!left) break; z++; q.onZap( new com.shatteredpixel.shatteredpixeldungeon.mechanics.Ballistica( h.pos, at( 2, 0 ), com.shatteredpixel.shatteredpixeldungeon.mechanics.Ballistica.STOP_TARGET ) ); }
+			q.detachAll( h.belongings.backpack ); sum += z; most = Math.max( most, z ); }
+		return Math.round( sum / 1.2f ) / 10f + "번(최대 " + most + ")";
+	}
+	void riftStep( Hero h ) throws Exception {
+		waitUntil = System.currentTimeMillis() + 900; lastReal = System.currentTimeMillis(); slow = 0.6f; riS++; int k = 0; if (h.buff( Hunger.class ) != null) h.buff( Hunger.class ).satisfy( 100 );
+		if (riS == ++k){ Gdx.graphics.setWindowedMode( 675, 1500 ); waitUntil += 4000; h.lvl = 26; h.updateHT( true ); h.HP = h.HT; return; }
+		if (riS == ++k){ Level keep = Dungeon.level; int kd = Dungeon.depth, kp = h.pos; long ks = Dungeon.seed, t0 = System.currentTimeMillis(); while (riD <= 29 && System.currentTimeMillis() - t0 < 3000){ try { riScan( 4100 + riI * 53 ); } catch (Throwable e){ String m = riD + "층 오류 " + e + " " + e.getStackTrace()[0]; riBad.put( m, 1 ); } if (++riI >= 30){ riI = 0; riD++; } } Dungeon.level = keep; Dungeon.depth = kd; h.pos = kp; Dungeon.seed = ks; waitUntil = 0; if (riD <= 29) riS--; return; }
+		if (riS == ++k){ log( "RIFT 덧그림 " + riSeen ); check( riBad.isEmpty(), "26~29층 30판씩: 빈 그림·엉뚱한 조각 " + riBad ); log( "RIFT 융단 판 " + riCarpet + " 우물 판 " + riWell + "@" + riWellD ); if (riCarpet >= 0) riGo( 29, riCarpet ); return; }
+		if (riS == ++k){ Level l = Dungeon.level; log( "RIFT 도착 " + Dungeon.depth + " " + l.getClass().getSimpleName() ); for (Mob m : l.mobs.toArray( new Mob[0] )){ m.destroy(); if (m.sprite != null) m.sprite.killAndErase(); } Arrays.fill( l.mapped, true ); Arrays.fill( l.visited, true ); int n = 0; for (Object o : l.customTiles) if (o instanceof com.shatteredpixel.shatteredpixeldungeon.tiles.custom.Carpet){ com.shatteredpixel.shatteredpixeldungeon.tiles.custom.Carpet c = (com.shatteredpixel.shatteredpixeldungeon.tiles.custom.Carpet) o; if (c.tileW >= 4 && c.tileH >= 4){ for (int y = 1; y < c.tileH - 1 && n == 0; y++) for (int x = 1; x < c.tileW - 1 && n == 0; x++){ int e = c.tileX + x + (c.tileY + y) * l.width(); if (l.passable[e] && l.map[e] != Terrain.EXIT && l.map[e] != Terrain.ENTRANCE){ put( h, c.tileX + x, c.tileY + y ); n++; } } } } check( n > 0, "29층 석상방 융단 위" ); return; }
+		if (riS == ++k){ shot( "carpet", 1 ); if (riWell >= 0) riGo( riWellD, riWell ); return; }
+		if (riS == ++k){ if (riWell >= 0){ Level l = Dungeon.level; for (Object o : l.customTiles) if (o.getClass().getSimpleName().equals( "HiddenWell" )){ com.shatteredpixel.shatteredpixeldungeon.tiles.CustomTilemap c = (com.shatteredpixel.shatteredpixeldungeon.tiles.CustomTilemap) o; Arrays.fill( l.mapped, true ); Arrays.fill( l.visited, true ); for (int n : PathFinder.NEIGHBOURS8) { int e = c.tileX + c.tileY * l.width() + n; if (l.insideMap( e ) && l.passable[e] && l.map[e] != Terrain.CHASM){ put( h, e % l.width(), e / l.width() ); break; } } com.watabou.noosa.Camera.main.snapTo( c.tileX * 16 + 8, c.tileY * 16 + 8 ); } } return; }
+		if (riS == ++k){ shot( "well", 1 ); return; }
+		//나락의 마법 막대: 몇 번이면 다섯을 모두 타락시키는지
+		if (riS == ++k){ arena( h ); h.lvl = 26; h.updateHT( true ); h.HP = h.HT; for (int lv : new int[]{ 0, 5, 10 }) log( "RIFT 막대 +" + lv + " 나락 다섯: 가득 " + riHits( h, WandOfAbyss.class, lv, 1f, 5 ) + " 절반 " + riHits( h, WandOfAbyss.class, lv, 0.5f, 5 ) + " | 나락 하나: 가득 " + riHits( h, WandOfAbyss.class, lv, 1f, 1 ) + " 절반 " + riHits( h, WandOfAbyss.class, lv, 0.5f, 1 ) + " | 타락 하나: 가득 " + riHits( h, WandOfCorruption.class, lv, 1f, 1 ) + " 절반 " + riHits( h, WandOfCorruption.class, lv, 0.5f, 1 ) ); return; }
+		if (riS == ++k){ arena( h ); com.watabou.noosa.Camera.main.zoom( 5 ); near = null; int[][] at = { { 2, 0 }, { 3, 0 }, { 3, 1 } }; Class[] ks = { Golem.class, Monk.class, Warlock.class }; for (int i = 0; i < 3; i++){ Mob m = (Mob) Reflection.newInstance( ks[i] ); m.pos = at( at[i][0], at[i][1] ); m.state = m.PASSIVE; GameScene.add( m ); if (near == null) near = m; } rw = (Wand) mk( WandOfAbyss.class, 3 ); rw.collect(); film( "abyss", 8 ); rw.execute( h, "ZAP" ); GameScene.handleCell( near.pos ); waitUntil += 1800; return; }
+		if (riS == ++k){ live = 0; AbyssTouch t = near.buff( AbyssTouch.class ); check( t != null && near.buff( Roots.class ) != null && Math.abs( AbyssTouch.power( near ) - 1.5f ) < 0.01f, "한 번 버팀: 나락의 손길 배율 " + AbyssTouch.power( near ) + " 상태" + buffsOf( near ) ); Bundle b = new Bundle(); b.put( "m", near ); Mob c = (Mob) b.get( "m" ); check( AbyssTouch.power( c ) == AbyssTouch.power( near ), "저장: 배율 " + AbyssTouch.power( c ) ); show( new com.shatteredpixel.shatteredpixeldungeon.windows.WndInfoMob( near ) ); return; }
+		if (riS == ++k){ snap( "mob" ); if (near.buff( AbyssTouch.class ) != null) show( new com.shatteredpixel.shatteredpixeldungeon.windows.WndInfoBuff( near.buff( AbyssTouch.class ) ) ); return; }
+		if (riS == ++k){ snap( "touch" ); near.HP = 1; for (int i = 0; i < 6 && near.alignment == Char.Alignment.ENEMY; i++) rw.onZap( new com.shatteredpixel.shatteredpixeldungeon.mechanics.Ballistica( h.pos, near.pos, com.shatteredpixel.shatteredpixeldungeon.mechanics.Ballistica.STOP_TARGET ) ); Corruption c = near.buff( Corruption.class ); check( c != null && c.deep && near.buff( AbyssTouch.class ) == null && Corruption.strengthen( near ) == 1.25f, "타락: 피해 배율 " + Corruption.strengthen( near ) + " 체력 " + near.HP + "/" + near.HT + buffsOf( near ) );
+			if (c != null){ int hp = near.HP; for (int i = 0; i < 60; i++) c.act(); int lost = hp - near.HP; near.HP = near.HT / 2; int a = near.HP; rw.onZap( new com.shatteredpixel.shatteredpixeldungeon.mechanics.Ballistica( h.pos, near.pos, com.shatteredpixel.shatteredpixeldungeon.mechanics.Ballistica.STOP_TARGET ) ); check( near.HP - a == Math.round( near.HT * 0.25f ), "60턴에 잃은 체력 " + lost + "/" + near.HT + " (보통의 타락 " + near.HT * 60 / 100 + ") 폭발에 휘말려 회복 " + a + "→" + near.HP + " 상태" + buffsOf( near ) ); show( new com.shatteredpixel.shatteredpixeldungeon.windows.WndInfoBuff( c ) ); } return; }
+		if (riS == ++k){ snap( "corrupt" ); info( rw ); return; }
+		//엑스칼리버: 장비 약화를 받지 않음
+		if (riS == ++k){ snap( "wand" ); com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Excalibur x = new com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Excalibur(); x.sealed = false; x.level( 10 ); x.identify(); Greatsword g = new Greatsword(); g.level( 10 ); g.identify(); g.collect(); h.belongings.weapon = x; String a = x.buffedLvl() + " " + x.min() + "~" + x.max(), b = g.buffedLvl() + " " + g.min() + "~" + g.max(); Buff.affect( h, Degrade.class, 30f ); String a2 = x.buffedLvl() + " " + x.min() + "~" + x.max(), b2 = g.buffedLvl() + " " + g.min() + "~" + g.max(); check( a.equals( a2 ) && !b.equals( b2 ), "장비 약화: 엑스칼리버 " + a + " → " + a2 + " | 특대검 " + b + " → " + b2 ); info( x ); return; }
+		if (riS == ++k){ snap( "excalibur" ); log( "RIFT 문제 " + pBad ); finishAll(); }
+	}
 	//현대 세계 상점가 (12-27): 길이 모두 이어지는지, 새 가게 다섯의 집기·메뉴판, 음식 29종 사 먹기, 저장과 예전 판 도시 바꾸기
 	int maS = 0, maI = 0, maJ = 0; HashSet<String> maSeen = new HashSet<>(); HashMap<Class, Float> maHp = new HashMap<>();
 	static final com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.ModernClerk.Shop[] MALL = { com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.ModernClerk.Shop.FRUIT, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.ModernClerk.Shop.CANDY, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.ModernClerk.Shop.CHICKEN, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.ModernClerk.Shop.BURGER, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.ModernClerk.Shop.MEALKIT };

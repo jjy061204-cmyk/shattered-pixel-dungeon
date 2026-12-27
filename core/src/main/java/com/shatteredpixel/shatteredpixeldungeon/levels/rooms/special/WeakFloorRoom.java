@@ -86,7 +86,8 @@ public class WeakFloorRoom extends SpecialRoom {
 		@Override
 		public Tilemap create() {
 			Tilemap v = super.create();
-			v.map( new int[]{Dungeon.depth/5}, 1);
+			//모드: 뒤집힌 던전·26~29층에서도 그 지역의 우물 그림
+			v.map( new int[]{Math.min( 4, com.shatteredpixel.shatteredpixeldungeon.levels.ShatteredDimensionLevel.visualDepth()/5 )}, 1);
 			return v;
 		}
 

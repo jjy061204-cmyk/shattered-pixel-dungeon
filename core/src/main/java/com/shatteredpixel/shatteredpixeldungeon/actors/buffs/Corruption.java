@@ -25,6 +25,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.effects.FloatingText;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
 import com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator;
+import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.watabou.utils.Bundle;
 
 public class Corruption extends AllyBuff implements Buff.DOTbuff {
@@ -36,8 +37,20 @@ public class Corruption extends AllyBuff implements Buff.DOTbuff {
 
 	private float partialDamage = 0f;
 
-	//모드: 나락의 마법 막대로 타락한 적은 절반의 빠르기로 스러짐
+	//모드: 나락의 마법 막대로 타락한 적은 3분의 1의 빠르기로 스러지고 공격이 세짐
 	public boolean deep = false;
+	public static final float DEEP_DAMAGE = 1.25f;
+
+	//나락에 타락한 몹이 주는 피해의 배율
+	public static float strengthen( Char ch ){
+		Corruption c = ch.buff( Corruption.class );
+		return c != null && c.deep ? DEEP_DAMAGE : 1f;
+	}
+
+	@Override
+	public String desc() {
+		return super.desc() + (deep ? "\n\n" + Messages.get( this, "deep" ) : "");
+	}
 
 	//corrupted enemies are usually fully healed and cleansed of most debuffs
 	public static void corruptionHeal(Char target){
@@ -62,7 +75,7 @@ public class Corruption extends AllyBuff implements Buff.DOTbuff {
 
 	@Override
 	public boolean act() {
-		partialDamage += target.HT/(deep ? 200f : 100f);
+		partialDamage += target.HT/(deep ? 300f : 100f);
 
 		int damage = (int)partialDamage;
 		partialDamage -= damage;
