@@ -227,6 +227,12 @@ public class BowFX extends Image {
 		if (time >= end) killAndErase();
 	}
 
+	//도트마다 자리를 옮겨 그리므로 화면 밖인지 따지지 않음
+	@Override
+	public boolean isVisible(){
+		return visible;
+	}
+
 	private void dot( int px, int py, int color, float a ){
 		x = px;
 		y = py;
