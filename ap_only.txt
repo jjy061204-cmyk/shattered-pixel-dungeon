@@ -1,1 +1,1 @@
-p03_craft|n03_foods
+p25_trick[0-3]|p03_bow3
