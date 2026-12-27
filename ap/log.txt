@@ -1,0 +1,58 @@
+Note: /home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/SPD-classes/src/main/java/com/watabou/noosa/TextInput.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+Note: /home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/desktop/src/main/java/com/shatteredpixel/shatteredpixeldungeon/AutoPlay.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+[Controllers] added manager for application, 1 managers active
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] @@ 던전의 3층으로 돌아왔다.
+[GAME] ** 이 층의 지형은 매우 위험해보인다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 초보 탐험가 (6레벨 도달)
+AP START n03_frag0 SewerLevel 도전=0
+[GAME] @@ 던전의 30층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 드워프 제왕의 방과 똑같이 생긴 방이다. 하지만 왕좌가 있어야 할 자리는 텅 비어 있고, 천장에서는 가느다란 줄들이 늘어져 있다.
+AP CHECK 좋음 30층 35x37 바닥 474 허공 477 난간 102
+AP CHECK 좋음 입구에서 가운데까지 10
+[GAME] -- 요그제바의 분체: "...부적... 너였구나... 이 가지는... 끊을 수 없다..." 
+AP CHECK 좋음 투구 인간 나타남, 보이는 칸 184 체력 1000
+[GAME] ** 바닥이 _붉게_ 물든다. 분체의 칼이 지나갈 자리이다!
+AP FRAG 맞음 24 (h2)
+AP FRAG 맞음 23 (h2)
+[GAME] ** 바닥이 _주황색_으로 달아오른다. 분체가 내리꽂힐 자리이다!
+AP FRAG 맞음 19 (h3)
+AP FRAG 맞음 26 (h3)
+AP FRAG 맞음 23 (h2)
+[GAME] ** 분체가 바닥에 시간의 원을 그렸다! 보라색 원 안에서는 느려지고, 하늘색 원 안에서는 빨라진다.
+AP FRAG 맞음 21 (h6)
+AP FRAG 맞음 20 (h6)
+[GAME] @@ 배지 해금: 도적 해금! (한 판에 10번 기습 공격을 해서 도적 해금)
+AP FRAG 맞음 22 (h3)
+AP FRAG 맞음 22 (h3)
+[GAME] ** 바닥이 _보라색_으로 일렁인다. 시공의 빛이 쏟아질 자리이다!
+AP FRAG 맞음 20 (h1)
+AP FRAG 맞음 25 (h1)
+AP FRAG 맞음 23 (h6)
+AP FRAG 맞음 26 (h6)
+AP FRAG t25 사람 체력 738 받은 피해 294 피함 6 갇힘 0 쓴 기술 {h1=1, h2=3, h3=2}
+AP FRAG 맞음 19 (h2)
+AP FRAG 맞음 25 (h2)
+AP FRAG 맞음 19 (h2)
+[GAME] @@ 던전의 30층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 드워프 제왕의 방과 똑같이 생긴 방이다. 하지만 왕좌가 있어야 할 자리는 텅 비어 있고, 천장에서는 가느다란 줄들이 늘어져 있다.
+AP CHECK 좋음 이어 하기: 체력 588→588 사람=true 잠김=false
+AP FRAG 맞음 23 (h2)
