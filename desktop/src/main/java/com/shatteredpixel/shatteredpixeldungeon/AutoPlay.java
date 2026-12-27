@@ -2770,14 +2770,14 @@ public class AutoPlay extends ShatteredPixelDungeon {
 	}
 	void riTiles( com.watabou.noosa.Tilemap t, String tex, String who, Level q, int w, int ox0, int oy0 ) throws Exception {
 		Field f = com.watabou.noosa.Tilemap.class.getDeclaredField( "data" ); f.setAccessible( true ); int[] d = (int[]) f.get( t ); if (d == null) return;
-		for (int i = 0; i < d.length; i++) if (d[i] >= 0 && riBlank( tex, d[i] )){ int c = (ox0 + i % w) + (oy0 + i / w) * q.width(); String k = riD + "층 " + who + " 그림 " + d[i] + " 지형 " + q.map[c]; riBad.put( k, (riBad.containsKey( k ) ? riBad.get( k ) : 0) + 1 ); }
+		for (int i = 0; i < d.length; i++) if (d[i] >= 0 && riBlank( tex, d[i] )){ int c = (ox0 + i % w) + (oy0 + i / w) * q.width(); if (who.equals( "바닥" ) && q.map[c] == Terrain.WATER) continue; String k = riD + "층 " + who + " 그림 " + d[i] + " 지형 " + q.map[c]; riBad.put( k, (riBad.containsKey( k ) ? riBad.get( k ) : 0) + 1 ); }
 	}
 	void riScan( long seed ) throws Exception {
 		Field gs = com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene.class.getDeclaredField( "scene" ), ti = com.shatteredpixel.shatteredpixeldungeon.tiles.TerrainFeaturesTilemap.class.getDeclaredField( "instance" ); gs.setAccessible( true ); ti.setAccessible( true ); Object g0 = gs.get( null ), i0 = ti.get( null ); gs.set( null, null ); ti.set( null, null );
-		try { riScan2( seed ); } finally { gs.set( null, g0 ); ti.set( null, i0 ); }
+		Level k0 = Dungeon.level; int d0 = Dungeon.depth; long s0 = Dungeon.seed; try { riScan2( seed ); } finally { Dungeon.level = k0; Dungeon.depth = d0; Dungeon.seed = s0; PathFinder.setMapSize( k0.width(), k0.height() ); com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonTileSheet.setupVariance( k0.map.length, Dungeon.seedCurDepth() ); gs.set( null, g0 ); ti.set( null, i0 ); }
 	}
 	void riScan2( long seed ) throws Exception {
-		Dungeon.seed = seed; Dungeon.depth = riD; Dungeon.level = null; Dungeon.hero.pos = 0; Level q = Dungeon.newLevel(); Dungeon.level = q; int w = q.width();
+		Dungeon.seed = seed; Dungeon.depth = riD; Dungeon.level = null; Dungeon.hero.pos = 0; Level q = Dungeon.newLevel(); Dungeon.level = q; int w = q.width(); com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonTileSheet.setupVariance( q.map.length, Dungeon.seedCurDepth() );
 		riTiles( new com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonTerrainTilemap(), q.tilesTex(), "바닥", q, w, 0, 0 ); riTiles( new com.shatteredpixel.shatteredpixeldungeon.tiles.RaisedTerrainTilemap(), Assets.Environment.RAISED_TERRAIN, "풀", q, w, 0, 0 );
 		riTiles( new com.shatteredpixel.shatteredpixeldungeon.tiles.TerrainFeaturesTilemap( q.plants, q.traps ), Assets.Environment.TERRAIN_FEATURES, "장식", q, w, 0, 0 ); riTiles( new com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonWallsTilemap(), q.tilesTex(), "벽", q, w, 0, 0 );
 		ArrayList<Object> cs = new ArrayList<>(); cs.addAll( q.customTerrain ); cs.addAll( q.customTiles ); cs.addAll( q.customWalls );
