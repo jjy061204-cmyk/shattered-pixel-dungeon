@@ -1,0 +1,4207 @@
+AP FUZZ play:10:0 씨앗 -474191694 6.0분
+[Controllers] added manager for application, 1 managers active
+AP 이름 없는 아이템(건너뜀) HolyLance$HolyLanceVFX
+AP 이름 없는 아이템(건너뜀) GnollGeomancer$Boulder
+AP 그림 없는 몹(건너뜀) DirectableAlly
+AP 이름 없는 아이템(건너뜀) WandOfRegrowth$Dewcatcher$Seed
+AP 이름 없는 아이템(건너뜀) WandOfRegrowth$Seedpod$Seed
+AP 종류 아이템 690 몹 320 버프 424
+AP 판 1 TAMER 어나더 도전 768
+[GAME] @@ 당신은 던전의 25층으로 올라왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 초보 탐험가 (6레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 이제 4마리까지 담을 수 있다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 능숙한 탐험가 (12레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 이제 5마리까지 담을 수 있다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 베테랑 탐험가 (18레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 이제 6마리까지 담을 수 있다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 마스터 탐험가 (24레벨 도달)
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 당신의 방어구가 변화함에 따라, 왕관은 밝게 빛나다가 산산조각나 버렸다!
+[GAME] @@ 배지 해금: 초보 인챈터 (강화 수치 3레벨 이상 도달)
+[GAME] 영웅의 흉갑을(를) 얻었다.
+[GAME] @@ 배지 해금: 결투자 해금! (2티어 이상의 무기를 힘 패널티 없이 착용해 결투자 해금)
+[GAME] -- 손가락이 제멋대로 무기를 움켜쥐었다.
+[GAME] @@ 던전의 17층으로 돌아왔다.
+[GAME] ** 소환된 소환수가 없다.
+[GAME] 변위의 삼지창을(를) 얻었다.
+[GAME] 당신은 슬라임을(를) 쓰러뜨렸다.
+[GAME] 지옥불 혼합물을(를) 얻었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 중독되었다!
+[GAME] 당신은 드워프 수도승을(를) 쓰러뜨렸다.
+[GAME] 이 주문서에서 매우 부드러운 소리가 흘러나왔다. 당신은 매우 졸리다.
+[GAME] ** 고통으로 인해 당신은 수면 욕구에 저항했다.
+AP BUG 창 넘침 | WndContract 148.0x121.0 화면 135x300
+   뜻 WndContract 148.0x121.0 화면 135x300
+   층 9/0 CityLevel 도전 768 영웅 TAMER(어나더)/PACKMASTER/DimensionGate lv24 HP119/135 ready=true
+   앞 동작
+      누름 Monk@972
+      화면 단추 QuickslotTool
+      창 WndSummonBook [이차원 소환서 ¶ 소환됨: 0/4, 능력치 +0% ¶ 0마리 ¶ 전체 ¶ 5 ¶ 4 ¶ 3 ¶ 2 ¶ 1 ¶]
+      단추 WndSummonBook > Cell
+      단추 WndSummonBook > 1
+      뒤로 WndSummonBook
+      누름 Monk@972
+      바쁜 중에 칸 누름
+      누름 Golem@1056
+      누름 Monk@972
+      바쁜 중에 칸 누름
+      아이템 Trident +0 THROW
+      바쁜 중에 칸 누름
+      화면 단추 Tool
+      누름 Monk@972
+      쉼
+      바닥에 놓기
+      누름 Spinner@1186
+      아이템 ScrollOfLullaby +0 READ
+      바쁜 중에 칸 누름
+      누름 Golem@1056
+      쉼
+      아이템 SummonTome +0 CONTRACT
+      창 WndContract [계약 ¶ 바칠 주문서를 선택하세요. 주문서 5장마다 소환 주문서 한 장을 얻습니다. (+를 길게 누르면 해당]
+AP    그림 bug1 창 넘침 | WndContract 148.0x121.0 화면 135x300
+[GAME] 당신은 골렘을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 움직일 수 없다!
+[GAME] ** 소환된 소환수가 없다.
+[GAME] 방어의 촛대 지팡이을(를) 얻었다.
+[GAME] 당신은 얼음 공주 프레야을(를) 쓰러뜨렸다.
+[GAME] ** 미치광이 도둑이 당신에게서 감정의 주문서을(를) 훔쳤다!
+[GAME] ** 당신의 눈이 멀었다!
+[GAME] ** 당신은 중독되었다!
+[GAME] ** 당신은 불구가 되었다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 자장가의 주문서에 불이 붙었다!
+[GAME] ** 갑옷의 특별한 능력을 발동할 충전량이 부족하다!
+[GAME] -- 정령이 힘을 모으고 있다!
+[GAME] ** 자장가의 주문서에 불이 붙었다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신은 중독되었다!
+[GAME] 숨겨진 소환 함정이(가) 발동했다!
+[GAME] ** 자장가의 주문서에 불이 붙었다!
+[GAME] -- 미치광이 도둑이 당신의 감정의 주문서을(를) 들고 탈출했다!
+[GAME] ** 당신의 몸이 녹고 있다!
+[GAME] ++ 2성 서리 슬라임(Lv.8)이(가) 소환되었다!
+[GAME] 후우, 후우... 당신은 호빵을 갈라 김을 식혀 가며 먹었다.
+[GAME] @@ 배지 해금: 초보 몬스터 사냥꾼 (한 판에 적 10마리 처치)
+[GAME] 당신은 골렘을(를) 쓰러뜨렸다.
+[GAME] -- 이 투척 무기는 저주받았다!
+[GAME] 당신은 드워프 구울을(를) 쓰러뜨렸다.
+AP BUG 창 넘침 | WndContract 148.0x93.0 화면 135x300
+   뜻 WndContract 148.0x93.0 화면 135x300
+   층 9/0 CityLevel 도전 768 영웅 TAMER(어나더)/PACKMASTER/DimensionGate lv24 HP118/135 ready=true
+   앞 동작
+      바쁜 중에 칸 누름
+      누름 Golem@1336
+      바쁜 중에 칸 누름
+      얻음 ThunderJavelin +0 x2
+      얻음 SummonTome +0 x1
+      얻음 DimensionTicket +0 x1
+      얻음 TamingCapsule +3 x1
+      얻음 Rotberry$Seed +0 x5
+      얻음 PotatoChips +0 x2
+      아이템 SummonVault +0 PARTNERS
+      창 WndSummonBook [이차원 소환서 ¶ 소환됨: 0/4, 능력치 +0% ¶ 0마리 ¶ 전체 ¶ 5 ¶ 4 ¶ 3 ¶ 2 ¶ 1 ¶]
+      단추 WndSummonBook > Cell
+      단추 WndSummonBook > Cell
+      단추 WndSummonBook > 5
+      단추 WndSummonBook > Cell
+      단추 WndSummonBook > Cell
+      단추 WndSummonBook > Cell
+      단추 WndSummonBook > 2
+      뒤로 WndSummonBook
+      아이템 ThunderJavelin +0 THROW
+      누름 Ghoul@1378
+      바쁜 중에 칸 누름
+      아이템 SummonTome +0 CONTRACT
+      창 WndContract [계약 ¶ 바칠 주문서를 선택하세요. 주문서 5장마다 소환 주문서 한 장을 얻습니다. (+를 길게 누르면 해당]
+AP    그림 bug2 창 넘침 | WndContract 148.0x93.0 화면 135x300
+AP BUG 창 넘침 | WndContract 148.0x93.0 화면 135x300
+   뜻 WndContract 148.0x93.0 화면 135x300
+   층 9/0 CityLevel 도전 768 영웅 TAMER(어나더)/PACKMASTER/DimensionGate lv24 HP118/135 ready=true
+   앞 동작
+      바쁜 중에 칸 누름
+      얻음 ThunderJavelin +0 x2
+      얻음 SummonTome +0 x1
+      얻음 DimensionTicket +0 x1
+      얻음 TamingCapsule +3 x1
+      얻음 Rotberry$Seed +0 x5
+      얻음 PotatoChips +0 x2
+      아이템 SummonVault +0 PARTNERS
+      창 WndSummonBook [이차원 소환서 ¶ 소환됨: 0/4, 능력치 +0% ¶ 0마리 ¶ 전체 ¶ 5 ¶ 4 ¶ 3 ¶ 2 ¶ 1 ¶]
+      단추 WndSummonBook > Cell
+      단추 WndSummonBook > Cell
+      단추 WndSummonBook > 5
+      단추 WndSummonBook > Cell
+      단추 WndSummonBook > Cell
+      단추 WndSummonBook > Cell
+      단추 WndSummonBook > 2
+      뒤로 WndSummonBook
+      아이템 ThunderJavelin +0 THROW
+      누름 Ghoul@1378
+      바쁜 중에 칸 누름
+      아이템 SummonTome +0 CONTRACT
+      창 WndContract [계약 ¶ 바칠 주문서를 선택하세요. 주문서 5장마다 소환 주문서 한 장을 얻습니다. (+를 길게 누르면 해당]
+      단추 WndContract > 모두 선택
+      창 WndContract [계약 ¶ 바칠 주문서를 선택하세요. 주문서 5장마다 소환 주문서 한 장을 얻습니다. (+를 길게 누르면 해당]
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 지옥불 혼합물을(를) 얻었다.
+[GAME] @@ 당신은 유리와 돌로 이루어진 밝고 시끄러운 도시 한가운데에서 정신을 차렸다. 아무래도 이곳이 현대 세계인 것 같다. 길 건너편에 있는 _금은방_에서 금화를 이 세계의 돈으로 교환할 수 있을 것 같다.
+[GAME] @@ 던전의 17층으로 돌아왔다.
+[GAME] 이 과자는 바삭했다! 손가락에 소금이 묻었다.
+[GAME] 이 과자는 바삭했다! 손가락에 소금이 묻었다.
+[GAME] @@ 던전의 17층으로 돌아왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] ** 당신은 피를 흘린다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 붉은 슬라임을(를) 쓰러뜨렸다.
+[GAME] 벨벳 주머니을(를) 얻었다.
+[GAME] 당신은 드워프 흑마법사을(를) 쓰러뜨렸다.
+[GAME] -- 야심만만한 임프: "야, 군세의 소환사!" 
+[GAME] @@ 배지 해금: 초급 연구자 (일지에 40개의 항목 작성)
+[LWJGL] GLFW_FORMAT_UNAVAILABLE error
+	Description : X11: Failed to convert selection to string
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwGetClipboardString(GLFW.java:4763)
+		org.lwjgl.glfw.GLFW.glfwGetClipboardString(GLFW.java:4790)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.getContents(Lwjgl3Clipboard.java:35)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.hasContents(Lwjgl3Clipboard.java:29)
+		com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput.<init>(WndTextInput.java:165)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton$1.<init>(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.addNote(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.customNote(ItemJournalButton.java:76)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.onClick(ItemJournalButton.java:49)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+		java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+		java.base/java.lang.reflect.Method.invoke(Method.java:569)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.press(AutoPlay.java:2055)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.window(Fuzz.java:227)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.fuzz(Fuzz.java:178)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.tick(Fuzz.java:156)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:174)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.main(Fuzz.java:63)
+AP BUG 창 넘침 | ItemJournalButton$1 147.0x64.0 화면 135x300
+   뜻 ItemJournalButton$1 147.0x64.0 화면 135x300
+   층 9/0 CityLevel 도전 768 영웅 TAMER(어나더)/PACKMASTER/DimensionGate lv24 HP107/135 ready=true
+   앞 동작
+      누름 SummonMob$RedSlime@1377
+      바쁜 중에 칸 누름
+      아이템 SummonVault +0 PARTNERS
+      창 WndSummonBook [이차원 소환서 ¶ 소환됨: 0/4, 능력치 +0% ¶ 0마리 ¶ 전체 ¶ 5 ¶ 4 ¶ 3 ¶ 2 ¶ 1 ¶]
+      단추 WndSummonBook > Cell
+      뒤로 WndSummonBook
+      누름 Warlock@1379
+      쉼
+      발밑 HEAP
+      누름 Warlock@1379
+      바쁜 중에 칸 누름
+      누름 Warlock@1379
+      옮겨 섬 1369 지형 32
+      걸음 1326
+      창 Imp$2$1 [오, 안녕. 너 모험가니? 난 모험가가 좋아! 도움이 필요할 때 언제든지 도움을 청할 수 있거든. 물론 그만]
+      뒤로 Imp$2$1
+      창 WndQuest [금고는 지금 마법으로 봉인되어 있어. 내가 준비해 둔 주문으로 널 안으로 순간이동시켜줄 순 있지만, _네 장]
+      뒤로 WndQuest
+      화면 단추 Tool
+      창 WndBag [배낭 ¶ ]
+      단추 WndBag > InventorySlot CafeLatte
+      창 WndUseItem [카페라떼 ¶ 머그잔에 담긴 따뜻한 커피입니다. 우유 거품 위에 바리스타가 그린 나뭇잎이 떠 있습니다. 마시기]
+      단추 WndUseItem > ItemJournalButton
+      창 ItemJournalButton$1 [가방 아이템에 대한 메모 생성 ¶ _카페라떼_에 작성할 메모 제목: ¶  ¶  ¶ 확인 ¶ 취소 ¶ ]
+AP    그림 bug3 창 넘침 | ItemJournalButton$1 147.0x64.0 화면 135x300
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 동료의 최대 체력과 공격력이 0% 증가한다.
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 동료의 최대 체력과 공격력이 0% 증가한다.
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 동료의 최대 체력과 공격력이 0% 증가한다.
+[GAME] @@ 던전의 17층으로 돌아왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+AP BUG 저장 어긋남 | 이어 하기 가방 SummonTome
+   뜻 앞 [SummonTome x1 +0 감정 차원 너머의 존재들과 맺은 계약이 기록된 마도서입니다. 소환사는 이 책을 _무기로 장착_할 수 있습니다. 소환한 소환수는 책에 담기며, _담을 수 있는 수에는 제한이 없습니다_. 현재 1마리의 소환수가 담겨] 뒤 [SummonTome x1 +3 감정 차원 너머의 존재들과 맺은 계약이 기록된 마도서입니다. 소환사는 이 책을 _무기로 장착_할 수 있습니다. 소환한 소환수는 책에 담기며, _담을 수 있는 수에는 제한이 없습니다_. 현재 1마리의 소환수가 담겨]
+   층 9/0 CityLevel 도전 768 영웅 TAMER(어나더)/PACKMASTER/DimensionGate lv24 HP95/135 ready=true
+   앞 동작
+      창 WndQuest [준비됐으면 그냥 거기 있는 금고 입구 중앙에 서 있어. 내가 안으로 순간이동시켜 줄게. ¶ 야심만만한 임프 ]
+      뒤로 WndQuest
+      누름 Imp@1326
+      창 WndQuest [준비됐으면 그냥 거기 있는 금고 입구 중앙에 서 있어. 내가 안으로 순간이동시켜 줄게. ¶ 야심만만한 임프 ]
+      뒤로 WndQuest
+      아이템 VelvetPouch +0 DROP
+      누름 Imp@1326
+      창 WndQuest [준비됐으면 그냥 거기 있는 금고 입구 중앙에 서 있어. 내가 안으로 순간이동시켜 줄게. ¶ 야심만만한 임프 ]
+      뒤로 WndQuest
+      옮겨 섬 1377 지형 19
+      쉼
+      바쁜 중에 칸 누름
+      나타남 SummonMob$Fenrir@1379
+      나타남 SummonMob$StoneGolem@1337
+      나타남 SummonMob$Minotaur@1338
+      바닥에 놓기
+      누름 BloodPriest@1378
+      누름 BloodPriest@1378
+      바쁜 중에 칸 누름
+      아이템 InfernalBrew +0 THROW
+      칸 고름 1334
+      누름 BloodPriest@1378
+      바쁜 중에 칸 누름
+      저장하고 이어 하기
+AP    그림 bug4 저장 어긋남 | 이어 하기 가방 SummonTome
+AP BUG 저장 어긋남 | 이어 하기 가방 SummonTome
+   뜻 앞 [  소환서를 강화할 때마다 소환수의 능력치가 1.5%씩 증가하며(현재 +0%), 특정 강화 수치에 도달하면 새로운 기술을 사용할 수 있게 됩니다.  이 책을 장착하면 _방어력_이 0-2, _마법 방어력_이 1-3만큼 증가합니다. 이 수치는 강화할 때마다 1씩 증가합니다.  _차원 결속 ] 뒤 [  소환서를 강화할 때마다 소환수의 능력치가 1.5%씩 증가하며(현재 +4%), 특정 강화 수치에 도달하면 새로운 기술을 사용할 수 있게 됩니다.  이 책을 장착하면 _방어력_이 0-2, _마법 방어력_이 1-3만큼 증가합니다. 이 수치는 강화할 때마다 1씩 증가합니다.  _차원 결속 ]
+   층 9/0 CityLevel 도전 768 영웅 TAMER(어나더)/PACKMASTER/DimensionGate lv24 HP95/135 ready=true
+   앞 동작
+      창 WndQuest [준비됐으면 그냥 거기 있는 금고 입구 중앙에 서 있어. 내가 안으로 순간이동시켜 줄게. ¶ 야심만만한 임프 ]
+      뒤로 WndQuest
+      누름 Imp@1326
+      창 WndQuest [준비됐으면 그냥 거기 있는 금고 입구 중앙에 서 있어. 내가 안으로 순간이동시켜 줄게. ¶ 야심만만한 임프 ]
+      뒤로 WndQuest
+      아이템 VelvetPouch +0 DROP
+      누름 Imp@1326
+      창 WndQuest [준비됐으면 그냥 거기 있는 금고 입구 중앙에 서 있어. 내가 안으로 순간이동시켜 줄게. ¶ 야심만만한 임프 ]
+      뒤로 WndQuest
+      옮겨 섬 1377 지형 19
+      쉼
+      바쁜 중에 칸 누름
+      나타남 SummonMob$Fenrir@1379
+      나타남 SummonMob$StoneGolem@1337
+      나타남 SummonMob$Minotaur@1338
+      바닥에 놓기
+      누름 BloodPriest@1378
+      누름 BloodPriest@1378
+      바쁜 중에 칸 누름
+      아이템 InfernalBrew +0 THROW
+      칸 고름 1334
+      누름 BloodPriest@1378
+      바쁜 중에 칸 누름
+      저장하고 이어 하기
+AP BUG 저장 어긋남 | 이어 하기 가방 SummonVault 사라짐
+   뜻 앞 [SummonVault x1 +0 감정 소환사가 소환한 소환수들이 담겨 있는 마도서입니다. _담을 수 있는 수에는 제한이 없으며_, 한 번에 _4마리_까지 꺼내어 함께 싸울 수 있습니다.  쓰러진 소환수는 책 속에서 ] 뒤 []
+   층 9/0 CityLevel 도전 768 영웅 TAMER(어나더)/PACKMASTER/DimensionGate lv24 HP95/135 ready=true
+   앞 동작
+      창 WndQuest [준비됐으면 그냥 거기 있는 금고 입구 중앙에 서 있어. 내가 안으로 순간이동시켜 줄게. ¶ 야심만만한 임프 ]
+      뒤로 WndQuest
+      누름 Imp@1326
+      창 WndQuest [준비됐으면 그냥 거기 있는 금고 입구 중앙에 서 있어. 내가 안으로 순간이동시켜 줄게. ¶ 야심만만한 임프 ]
+      뒤로 WndQuest
+      아이템 VelvetPouch +0 DROP
+      누름 Imp@1326
+      창 WndQuest [준비됐으면 그냥 거기 있는 금고 입구 중앙에 서 있어. 내가 안으로 순간이동시켜 줄게. ¶ 야심만만한 임프 ]
+      뒤로 WndQuest
+      옮겨 섬 1377 지형 19
+      쉼
+      바쁜 중에 칸 누름
+      나타남 SummonMob$Fenrir@1379
+      나타남 SummonMob$StoneGolem@1337
+      나타남 SummonMob$Minotaur@1338
+      바닥에 놓기
+      누름 BloodPriest@1378
+      누름 BloodPriest@1378
+      바쁜 중에 칸 누름
+      아이템 InfernalBrew +0 THROW
+      칸 고름 1334
+      누름 BloodPriest@1378
+      바쁜 중에 칸 누름
+      저장하고 이어 하기
+AP    그림 bug5 저장 어긋남 | 이어 하기 가방 SummonVault 사라짐
+AP BUG 저장 어긋남 | 이어 하기 가방 TamingCapsule 사라짐
+   뜻 앞 [TamingCapsule x1 +3 감정 테이머가 몬스터를 포획할 때 사용하는 마도구입니다. 처치한 적이 남긴 _쓰러진 기운_에 캡슐을 던지면 해당 몬스터를 포획합니다. 쓰러진 기운은 몇 턴 뒤에 사라지며, 희귀한 ] 뒤 []
+   층 9/0 CityLevel 도전 768 영웅 TAMER(어나더)/PACKMASTER/DimensionGate lv24 HP95/135 ready=true
+   앞 동작
+      창 WndQuest [준비됐으면 그냥 거기 있는 금고 입구 중앙에 서 있어. 내가 안으로 순간이동시켜 줄게. ¶ 야심만만한 임프 ]
+      뒤로 WndQuest
+      누름 Imp@1326
+      창 WndQuest [준비됐으면 그냥 거기 있는 금고 입구 중앙에 서 있어. 내가 안으로 순간이동시켜 줄게. ¶ 야심만만한 임프 ]
+      뒤로 WndQuest
+      아이템 VelvetPouch +0 DROP
+      누름 Imp@1326
+      창 WndQuest [준비됐으면 그냥 거기 있는 금고 입구 중앙에 서 있어. 내가 안으로 순간이동시켜 줄게. ¶ 야심만만한 임프 ]
+      뒤로 WndQuest
+      옮겨 섬 1377 지형 19
+      쉼
+      바쁜 중에 칸 누름
+      나타남 SummonMob$Fenrir@1379
+      나타남 SummonMob$StoneGolem@1337
+      나타남 SummonMob$Minotaur@1338
+      바닥에 놓기
+      누름 BloodPriest@1378
+      누름 BloodPriest@1378
+      바쁜 중에 칸 누름
+      아이템 InfernalBrew +0 THROW
+      칸 고름 1334
+      누름 BloodPriest@1378
+      바쁜 중에 칸 누름
+      저장하고 이어 하기
+AP    그림 bug6 저장 어긋남 | 이어 하기 가방 TamingCapsule 사라짐
+[GAME] ** 갑옷의 특별한 능력을 발동할 충전량이 부족하다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신의 몸이 녹고 있다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] @@ 당신은 유리와 돌로 이루어진 밝고 시끄러운 도시 한가운데에서 정신을 차렸다. 아무래도 이곳이 현대 세계인 것 같다. 길 건너편에 있는 _금은방_에서 금화를 이 세계의 돈으로 교환할 수 있을 것 같다.
+[GAME] @@ 던전의 17층으로 돌아왔다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 물병이 깨지며 안에 든 액체가 무해하게 쏟아졌다.
+[GAME] 톡! 앗 뜨거워! 뜨거운 토마토즙이 짭짤한 베이컨과 섞인다.
+[GAME] ** 당신의 몸이 녹고 있다!
+[GAME] @@ 던전의 17층으로 돌아왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 빨대를 포기하고 컵째 마셨다. 머리가 띵하다!
+[GAME] 황금 향로을(를) 얻었다.
+[GAME] ** 당신은 마비되었다!
+[GAME] 당신은 용사냥꾼 가론을(를) 쓰러뜨렸다.
+[GAME] 당신은 치즈 소스를 듬뿍 찍어 먹었다!
+[GAME] ++ 소환수 1마리를 역소환했다: 2성 결정 2개
+[GAME] ++ 2성 결정 2개를 합쳐 3성 결정 1개를 만들었다!
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] 투척용 대못을(를) 얻었다.
+[GAME] 당신은 달빛 뿔토끼을(를) 쓰러뜨렸다.
+[GAME] 당신은 드워프 흑마법사을(를) 쓰러뜨렸다.
+[GAME] -- 감옥 경비원: "이쪽으로 와라!" 
+[GAME] ** 당신은 불구가 되었다!
+[GAME] ** 당신의 눈이 멀었다!
+[GAME] ** 당신은 피를 흘린다!
+[GAME] 톡! 앗 뜨거워! 뜨거운 토마토즙이 짭짤한 베이컨과 섞인다.
+[GAME] ** 이 상자는 미믹이다!
+[GAME] 신속의 반지을(를) 얻었다.
+[GAME] 당신은 놀 암살자을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 피를 흘린다!
+[GAME] 금화 56개가 장치 속으로 사라졌다.
+[GAME] @@ 던전의 1층으로 돌아왔다.
+[GAME] ** 카드의 충전량이 부족하다. 보스를 처치하면 충전될 것이다.
+[GAME] ** 카드의 충전량이 부족하다. 보스를 처치하면 충전될 것이다.
+[GAME] ** 이 장치를 다시 사용하려면 99턴이 더 필요하다.
+[GAME] ++ 당신의 상처가 낫기 시작했다.
+[GAME] 당신은 깊은 마법의 잠에 빠졌다.
+[GAME] ** 당신의 눈이 멀었다!
+[GAME] @@ 배지 해금: 능숙한 인챈터 (강화 수치 6레벨 이상 도달)
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 피를 흘린다!
+[GAME] ** 당신은 중독되었다!
+[GAME] ** 당신은 마비되었다!
+[GAME] ** 당신은 마비되었다!
+[GAME] ** 당신의 눈이 멀었다!
+[GAME] ** 당신은 마비되었다!
+[GAME] 뽀득! 껍질이 터지며 육즙이 흘러나온다!
+[GAME] ++ 당신은 피의 매듭을(를) 이차원 소환서에 부착했다.
+[GAME] ** 리퍼 악마가 도약하려고 한다!
+[GAME] 유령 피라냐는 다른 곳으로 순간이동했다...
+[GAME] ** 이 상자는 미믹이다!
+[GAME] ** 카드의 충전량이 부족하다. 보스를 처치하면 충전될 것이다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 새끼 비룡을(를) 쓰러뜨렸다.
+[GAME] ** 당신의 눈이 멀었다!
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] ** 당신은 약해진 기분이 든다!
+[GAME] ** 이 장치를 다시 사용하려면 43턴이 더 필요하다.
+[GAME] ** 당신은 움직일 수 없다!
+[GAME] ** 같은 유물 아이템 두 개를 동시에 착용할 수 없습니다.
+[GAME] ++ 당신의 상처가 낫기 시작했다.
+[GAME] ** 당신의 눈이 멀었다!
+[GAME] 보글보글... 당신은 부대찌개를 국물까지 비웠다!
+[GAME] @@ 배지 해금: 점수 경쟁 숙련자 (25,000점 이상 획득한 채로 한 판을 끝냄)
+[GAME] -- 수정 대주술사에 의해 죽었습니다...
+AP 판 2 TAMER 어나더 도전 640
+[GAME] @@ 당신은 던전의 25층으로 올라왔다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] @@ 배지 해금: 베테랑 인챈터 (강화 수치 9레벨 이상 도달)
+[GAME] ** 여기 미믹이 있었다!
+[GAME] 찰칵! 눈부신 빛이 터졌다. 사진은 아마 흔들렸을 것이다.
+[GAME] -- 쇠뇌 기사: "찾았다! 횃불을 올려라! 놈이 성문에 닿기 전에 막는다!" 
+[GAME] -- 흑단 미믹에 의해 죽었습니다...
+AP 판 3 TAMER 어나더 도전 640
+[GAME] @@ 당신은 던전의 25층으로 올라왔다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] @@ 배지 해금: 숙련된 연구자 (일지에 80개의 항목 작성)
+[GAME] -- 미늘창 기사에 의해 죽었습니다...
+AP 판 4 TAMER 어나더 도전 0
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 이제 4마리까지 담을 수 있다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ** 소환된 소환수가 없다.
+[GAME] ** 당신은 마비되었다!
+[GAME] @@ 던전의 25층으로 돌아왔다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] 당신은 대지 정령을(를) 쓰러뜨렸다.
+[GAME] -- 요그제바: "숨을. 곳은. 없다." 
+[GAME] 신속함의 후드티을(를) 얻었다.
+[GAME] 당신은 얼굴과 손을 깨끗이 닦았다. 물티슈가 새까매졌다.
+[GAME] 당신은 신의 애벌레을(를) 쓰러뜨렸다.
+[GAME] 당신은 얼굴과 손을 깨끗이 닦았다. 물티슈가 새까매졌다.
+[GAME] 당신은 신의 애벌레을(를) 쓰러뜨렸다.
+[GAME] 당신은 신의 애벌레을(를) 쓰러뜨렸다.
+[GAME] ** 소환된 소환수가 없다.
+[GAME] 당신은 신의 애벌레을(를) 쓰러뜨렸다.
+[GAME] 당신은 신의 애벌레을(를) 쓰러뜨렸다.
+[GAME] 당신은 신의 애벌레을(를) 쓰러뜨렸다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] 압력 랜스을(를) 얻었다.
+[GAME] 당신은 신의 애벌레을(를) 쓰러뜨렸다.
+[GAME] @@ 배지 해금: 마법에 의한 사망 (적의 마법 공격에 사망)
+[GAME] @@ 배지 획득: 점수 경쟁 풋내기
+[GAME] -- 요그제바에 의해 죽었습니다...
+AP 판 5 TAMER 어나더 도전 264
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] ** 당신은 에너지로 가득 찼다!
+[GAME] ** 당신은 에너지로 가득 찼다!
+[GAME] 이 고구마는 뜨겁고 달콤했다!
+[GAME] ++ 2성 겹친 슬라임(Lv.1)이(가) 소환되었다!
+[GAME] ** 당신은 에너지로 가득 찼다!
+[GAME] @@ 던전의 6층으로 돌아왔다.
+[GAME] ** 당신은 진한 풀 냄새를 맡았다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] 아삭아삭하고 새콤하다. 입안이 개운해진다.
+[GAME] 물병이 깨지며 안에 든 액체가 무해하게 쏟아졌다.
+[GAME] ** 미치광이 도둑이 당신에게서 부러진 지팡이을(를) 훔쳤다!
+[GAME] ** 당신의 눈이 멀었다!
+[GAME] ** 당신은 중독되었다!
+[GAME] ** 당신은 불구가 되었다!
+[GAME] ** 소환된 소환수가 없다.
+[GAME] ** 눈이 먼 상태에선 주문서를 읽을 수 없다.
+[GAME] 미믹 이빨을(를) 얻었다.
+[GAME] ** 당신은 중독되었다!
+[GAME] ** 근처의 생물체가 내는 정신적인 오라 때문에 일시적으로 로이드의 신호기를 사용할 수가 없다.
+[GAME] ** 당신은 마비되었다!
+[GAME] ** 당신은 주술에 걸렸다!
+[GAME] 숨겨진 발화 함정이(가) 발동했다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] -- 미치광이 도둑이 당신의 부러진 지팡이을(를) 들고 탈출했다!
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] 당신은 어떻게든 다른 존재들의 생각을 느낄 수 있게 되었다!
+[GAME] 당신은 소라게을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 마비되었다!
+[GAME] @@ 배지 획득: 마법에 의한 사망
+[GAME] -- 당신은 마법 화살에 의해 사망했다...
+AP 판 6 TAMER 어나더 도전 128
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 이제 4마리까지 담을 수 있다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] @@ 던전의 14층으로 돌아왔다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] ++ 2성 바위 정령(Lv.14)이(가) 소환되었다!
+[GAME] ** 소환된 소환수가 없다.
+[LWJGL] GLFW_FORMAT_UNAVAILABLE error
+	Description : X11: Failed to convert selection to string
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwGetClipboardString(GLFW.java:4763)
+		org.lwjgl.glfw.GLFW.glfwGetClipboardString(GLFW.java:4790)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.getContents(Lwjgl3Clipboard.java:35)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.hasContents(Lwjgl3Clipboard.java:29)
+		com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput.<init>(WndTextInput.java:165)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton$1.<init>(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.addNote(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.customNote(ItemJournalButton.java:76)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.onClick(ItemJournalButton.java:49)
+		com.shatteredpixel.shatteredpixeldungeon.ui.Button$1.onClick(Button.java:75)
+		com.watabou.noosa.PointerArea.onSignal(PointerArea.java:82)
+		com.watabou.noosa.PointerArea.onSignal(PointerArea.java:27)
+		com.watabou.utils.Signal.dispatch(Signal.java:75)
+		com.watabou.input.PointerEvent.processPointerEvents(PointerEvent.java:173)
+		com.watabou.input.InputHandler.processAllEvents(InputHandler.java:66)
+		com.watabou.noosa.Game.update(Game.java:277)
+		com.watabou.noosa.Game.step(Game.java:242)
+		com.watabou.noosa.Game.render(Game.java:170)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:171)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.main(Fuzz.java:63)
+AP BUG 창 넘침 | ItemJournalButton$1 147.0x64.0 화면 135x300
+   뜻 ItemJournalButton$1 147.0x64.0 화면 135x300
+   층 14/1 MiningLevel 도전 128 영웅 TAMER(어나더)/PACKMASTER/null lv12 HP48/75 ready=true
+   앞 동작
+      창 WndSummonBook [이차원 소환서 ¶ 소환됨: 0/3, 능력치 +0% ¶ 1마리 ¶ 전체 ¶ 5 ¶ 4 ¶ 3 ¶ 2 ¶ 1 ¶]
+      뒤로 WndSummonBook
+      옮겨 섬 450 지형 1
+      옮겨 섬 1095 지형 1
+      쉼
+      아이템 MasterThievesArmband +0 THROW
+      칸 고름 1095 Hero
+      나타남 SummonMob$Fenrir@1101
+      나타남 Slime@1057
+      아이템 ContractSeal +0 DIRECT
+      쉼
+      누름 Slime@1058
+      걸음 1092
+      누름 Slime@1058
+      바쁜 중에 칸 누름
+      쉼
+      바쁜 중에 칸 누름
+      아이템 JackpotHammer +0 EQUIP
+      화면 단추 Tool
+      창 WndBag [배낭 ¶ ]
+      단추 WndBag > InventorySlot JackpotHammer
+      창 WndUseItem [타락의 잭팟 ¶ 머리 부분이 통째로 슬롯머신인 커다란 망치입니다. 휘두를 때마다 안에서 릴이 요란하게 돌아갑]
+      단추 WndUseItem > ItemJournalButton
+      창 ItemJournalButton$1 [가방 아이템에 대한 메모 생성 ¶ _타락의 잭팟_에 작성할 메모 제목: ¶  ¶  ¶ 확인 ¶ 취소 ¶ ]
+[LWJGL] GLFW_FORMAT_UNAVAILABLE error
+	Description : X11: Failed to convert selection to string
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwGetClipboardString(GLFW.java:4763)
+		org.lwjgl.glfw.GLFW.glfwGetClipboardString(GLFW.java:4790)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.getContents(Lwjgl3Clipboard.java:35)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.hasContents(Lwjgl3Clipboard.java:29)
+		com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput.<init>(WndTextInput.java:165)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton$1.<init>(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.addNote(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.customNote(ItemJournalButton.java:76)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.onClick(ItemJournalButton.java:49)
+		com.shatteredpixel.shatteredpixeldungeon.ui.Button$1.onClick(Button.java:75)
+		com.watabou.noosa.PointerArea.onSignal(PointerArea.java:82)
+		com.watabou.noosa.PointerArea.onSignal(PointerArea.java:27)
+		com.watabou.utils.Signal.dispatch(Signal.java:75)
+		com.watabou.input.PointerEvent.processPointerEvents(PointerEvent.java:173)
+		com.watabou.input.InputHandler.processAllEvents(InputHandler.java:66)
+		com.watabou.noosa.Game.update(Game.java:277)
+		com.watabou.noosa.Game.step(Game.java:242)
+		com.watabou.noosa.Game.render(Game.java:170)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:171)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.main(Fuzz.java:63)
+[GAME] @@ 배지 획득: 능숙한 인챈터
+[GAME] 당신은 슬라임을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 불구가 되었다!
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] ** 당신은 불구가 되었다!
+[GAME] 책 속의 술식은 당신이 알아볼 수 있는 것이 아니다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 마비되었다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] -- 놀 투척병에 의해 죽었습니다...
+AP 판 7 TAMER 어나더 도전 400
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] @@ 배지 획득: 능숙한 인챈터
+AP 판 8 TAMER 어나더 도전 4
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 이제 4마리까지 담을 수 있다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 이제 5마리까지 담을 수 있다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 베테랑 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 이제 6마리까지 담을 수 있다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 마스터 탐험가
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 당신의 방어구가 변화함에 따라, 왕관은 밝게 빛나다가 산산조각나 버렸다!
+[GAME] @@ 배지 해금: 전문 연구자 (일지에 160개의 항목 작성)
+[GAME] ** 당신은 약해진 기분이 든다!
+[GAME] ** 소환된 소환수가 없다.
+[GAME] @@ 던전의 10층으로 돌아왔다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] -- 텐구 암살자: "잡았다, 군세의 소환사!" 
+3
+[GAME] ** 방어막이 당신을 감싼다!
+1
+[GAME] @@ 배지 획득: 베테랑 인챈터
+[GAME] 숨겨진 독 다트 함정이(가) 발동했다!
+[GAME] ** 당신은 중독되었다!
+[GAME] 숨겨진 독 다트 함정이(가) 발동했다!
+21
+[GAME] 숨겨진 독 다트 함정이(가) 발동했다!
+[GAME] ** 너무 멀다. 시야 내 3타일 이내여야 한다.
+31
+[GAME] 숨겨진 독 다트 함정이(가) 발동했다!
+[GAME] 숨겨진 독 다트 함정이(가) 발동했다!
+76
+[GAME] 숨겨진 독 다트 함정이(가) 발동했다!
+[GAME] 숨겨진 독 다트 함정이(가) 발동했다!
+[GAME] -- 텐구 암살자: "재미 좀 보겠군..." 
+[GAME] 당신은 새콤달콤한 딸기를 한입에 넣었다!
+[GAME] ** 당신은 불구가 되었다!
+[GAME] ** 당신은 중독되었다!
+[GAME] ** 당신은 약해진 기분이 든다!
+[GAME] ** 당신은 마비되었다!
+[GAME] 흔드는 것을 잊었다. 마지막 한 모금이 아주 진하다!
+[GAME] ** 소환된 소환수가 없다.
+[GAME] 당신은 드워프 흑마법사을(를) 쓰러뜨렸다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] @@ 배지 해금: 잘 갖춰진 장비 (일지의 장비 도감 중 하나에 모든 종류의 장비 아이템을 작성)
+[GAME] 이 음식은 괜찮은 맛이 났다.
+[GAME] ** 소환된 소환수가 없다.
+[GAME] 끔찍하게 쓰다! 하지만 몸은 나아진 것 같다.
+[GAME] ** 소환된 소환수가 없다.
+[GAME] ** 소환된 소환수가 없다.
+[GAME] ** 너무 멀다. 시야 내 3타일 이내여야 한다.
+[GAME] 탱글! 진짜 포도가 조금 심심하게 느껴진다.
+[GAME] 당신은 번개뿔토끼을(를) 쓰러뜨렸다.
+[GAME] 당신은 버섯 기사을(를) 쓰러뜨렸다.
+[GAME] ++ 당신의 소환서가 더욱 강해졌다! 소환수의 최대 체력과 공격력이 0% 증가한다.
+[GAME] ++ 당신의 소환서가 더욱 강해졌다! 소환수의 최대 체력과 공격력이 0% 증가한다.
+[GAME] @@ 던전의 10층으로 돌아왔다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+AP BUG 저장 어긋남 | 이어 하기 가방 SummonVault 사라짐
+   뜻 앞 [SummonVault x1 +2 감정 소환사가 소환한 소환수들이 담겨 있는 마도서입니다. _담을 수 있는 수에는 제한이 없으며_, 한 번에 _5마리_까지 꺼내어 함께 싸울 수 있습니다.  쓰러진 소환수는 책 속에서 ] 뒤 []
+   층 10/0 PrisonBossLevel 도전 4 영웅 TAMER(어나더)/PACKMASTER/LegendCall lv24 HP91/135 ready=true
+   앞 동작
+      화면 단추 Button
+      창 Toolbar$1$1 [왼쪽 클릭: 퀵슬롯 선택 오른쪽 클릭: 퀵슬롯 할당 Escape: 취소 ¶ 퀵슬롯을 선택하세요 ¶ ]
+      단추 Toolbar$1$1 > Button
+      단추 Toolbar$1$1 > Button
+      뒤로 Toolbar$1$1
+      나타남 SummonMob$MushKnight@840
+      걸음 776
+      누름 SummonMob$MushKnight@840
+      바쁜 중에 칸 누름
+      누름 SummonMob$MushKnight@840
+      바쁜 중에 칸 누름
+      나타남 TamedFireElemental@971
+      누름 TamedFireElemental@971
+      버프 Poison → TamedFireElemental
+      아이템 Dirk +0 THROW
+      얻음 ScrollOfMetamorphosis +0 x1
+      얻음 ModernFoods$SoboroBread +0 x1
+      얻음 Popcorn +0 x1
+      얻음 UnstableSpell +0 x2
+      얻음 RiftDagger +0 x1
+      얻음 ModernFoods$SeedHotteok +0 x1
+      아이템 ClothArmor +0 THROW
+      칸 고름 971 TamedFireElemental
+      저장하고 이어 하기
+AP BUG 저장 어긋남 | 이어 하기 버프 SpiritSwitch 새로 생김
+   뜻 앞 [] 뒤 []
+   층 10/0 PrisonBossLevel 도전 4 영웅 TAMER(어나더)/PACKMASTER/LegendCall lv24 HP91/135 ready=true
+   앞 동작
+      화면 단추 Button
+      창 Toolbar$1$1 [왼쪽 클릭: 퀵슬롯 선택 오른쪽 클릭: 퀵슬롯 할당 Escape: 취소 ¶ 퀵슬롯을 선택하세요 ¶ ]
+      단추 Toolbar$1$1 > Button
+      단추 Toolbar$1$1 > Button
+      뒤로 Toolbar$1$1
+      나타남 SummonMob$MushKnight@840
+      걸음 776
+      누름 SummonMob$MushKnight@840
+      바쁜 중에 칸 누름
+      누름 SummonMob$MushKnight@840
+      바쁜 중에 칸 누름
+      나타남 TamedFireElemental@971
+      누름 TamedFireElemental@971
+      버프 Poison → TamedFireElemental
+      아이템 Dirk +0 THROW
+      얻음 ScrollOfMetamorphosis +0 x1
+      얻음 ModernFoods$SoboroBread +0 x1
+      얻음 Popcorn +0 x1
+      얻음 UnstableSpell +0 x2
+      얻음 RiftDagger +0 x1
+      얻음 ModernFoods$SeedHotteok +0 x1
+      아이템 ClothArmor +0 THROW
+      칸 고름 971 TamedFireElemental
+      저장하고 이어 하기
+AP    그림 bug7 저장 어긋남 | 이어 하기 버프 SpiritSwitch 새로 생김
+[GAME] -- 텐구 암살자: "넌 내 것이다, 군세의 소환사!" 
+[GAME] 당신은 눈 깜짝할 사이에 이 층의 다른 지역으로 이동했다.
+[GAME] ** 주문서가 내뱉은 분노에 찬 함성이 던전 전체에 울려퍼졌다!
+[GAME] 폭탄 2개을(를) 얻었다.
+[GAME] ++ 숲의 완드 가운데에 땅의 정령이 소환되었다. 이제 정령 탄에 이 정령의 힘이 실린다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 당신은 츄러스를 초콜릿에 푹 찍었다!
+[GAME] ** 신비로운 벨카난 룬의 주문서에 불이 붙었다!
+[GAME] ** 너무 멀다. 시야 내 3타일 이내여야 한다.
+[GAME] ++ 숲의 완드에 바위의 정령이 소환되었다.
+[GAME] 숲의 완드 가운데에서 바위의 정령이(가) 깨어났다.
+[GAME] ++ 바위의 정령이 육척봉에 깃들었다.
+[GAME] ++ 숲의 완드 가운데에 바위의 정령이 소환되었다. 이제 정령 탄에 이 정령의 힘이 실린다.
+[GAME] 부스러기가 갑옷 틈으로 들어갔다. 그래도 고소하다!
+[GAME] 숲의 완드 가운데에서 땅의 정령이(가) 깨어났다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ++ 피뢰 부적이(가) 불타 없어지며 당신을 보호했다!
+[GAME] 당신은 책을 읽으며 주변의 바닥을 유심히 살폈다.
+[GAME] 주변에 숨겨진 함정은 없는 것 같다.
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] @@ 배지 해금: 감옥지기 (감옥 끝의 보스를 처치)
+[GAME] -- 텐구 암살자: "마침내 자유로구나..." 
+[GAME] 세계수의 마법 막대을(를) 얻었다.
+[GAME] 마탄의 마법 막대을(를) 얻었다.
+[GAME] 당신은 기름을 다루는 법을 모른다.
+[GAME] 당신은 기름을 다루는 법을 모른다.
+[GAME] ** 당신은 불구가 되었다!
+[GAME] 숲의 완드 가운데에서 바위의 정령이(가) 깨어났다.
+[GAME] 숲의 완드 가운데에서 땅의 정령이(가) 깨어났다.
+[GAME] 입안에서 사르르 녹는다. 발이 바닥에서 떨어진다!
+[GAME] 숲의 완드 가운데에서 바위의 정령이(가) 깨어났다.
+[GAME] 다트을(를) 얻었다.
+[GAME] 숲의 완드 가운데에서 땅의 정령이(가) 깨어났다.
+[GAME] ** 당신은 중독되었다!
+[GAME] 입안에서 사르르 녹는다. 발이 바닥에서 떨어진다!
+[GAME] ++ 창을 든 놀이 당신을 노려보지만, 공격하려고 하지는 않습니다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 창을 든 놀이 당신을 공격하려고 합니다!
+[GAME] 당신은 놀 추방자을(를) 쓰러뜨렸다.
+[GAME] ** 소환된 소환수가 없다.
+[GAME] 물병이 깨지며 안에 든 액체가 무해하게 쏟아졌다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 당신은 핏빛 왕박쥐을(를) 쓰러뜨렸다.
+[GAME] 당신은 기름을 다루는 법을 모른다.
+[GAME] @@ 배지 획득: 초보 몬스터 사냥꾼
+[GAME] 당신은 흡혈 박쥐을(를) 쓰러뜨렸다.
+[GAME] 김밥을(를) 얻었다.
+[GAME] 당신은 김밥을 꼬투리부터 집어 먹었다.
+[GAME] 당신은 책을 읽으며 주변의 바닥을 유심히 살폈다.
+[GAME] 주변에 숨겨진 함정은 없는 것 같다.
+[GAME] ** 당신은 중독되었다!
+[GAME] ++ 당신의 소환서가 더욱 강해졌다! 소환수의 최대 체력과 공격력이 0% 증가한다.
+[GAME] ++ 당신의 소환서가 더욱 강해졌다! 소환수의 최대 체력과 공격력이 0% 증가한다.
+[GAME] @@ 던전의 10층으로 돌아왔다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] 당신은 책을 읽으며 주변의 바닥을 유심히 살폈다.
+[GAME] 주변에 숨겨진 함정은 없는 것 같다.
+[GAME] @@ 던전의 30층으로 돌아왔다.
+[GAME] ** 드워프 제왕의 방과 똑같이 생긴 방이다. 하지만 왕좌가 있어야 할 자리는 텅 비어 있고, 천장에서는 가느다란 줄들이 늘어져 있다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] -- 요그제바의 분체: "네. 발로. 왔다고. 믿는가. 부적이. 너를. 데려왔다." 
+[GAME] ** 바닥이 보라색으로 일렁인다. 시공의 빛이 쏟아질 자리이다!
+[GAME] 당신은 기름을 다루는 법을 모른다.
+[GAME] 당신은 기름을 다루는 법을 모른다.
+[GAME] ** 바닥이 붉게 물든다. 분체의 칼이 지나갈 자리이다!
+[GAME] ** 분체가 바닥에 시간의 원을 그렸다! 보라색 원 안에서는 느려지고, 하늘색 원 안에서는 빨라진다.
+[GAME] @@ 배지 해금: 도적 해금! (한 판에 10번 기습 공격을 해서 도적 해금)
+[GAME] ** 당신은 이걸 억지로도 먹을 수 없을 것 같다.
+[GAME] ** 바닥이 주황색으로 달아오른다. 분체가 내리꽂힐 자리이다!
+[GAME] ** 당신은 중독되었다!
+[GAME] 솜사탕을(를) 얻었다.
+[GAME] ** 소환된 소환수가 없다.
+[GAME] ** 소환된 소환수가 없다.
+[GAME] 당신은 기름을 다루는 법을 모른다.
+[GAME] ** 달달한 치유 영약이(가) 얼어붙었다!
+[GAME] ** 당신은 중독되었다!
+[GAME] ** 당신은 움직일 수 없다!
+[GAME] -- 요그제바의 분체: "이. 껍데기는. 너무. 작다. 이. 방도. 너무. 작다!" 
+[GAME] ** 벽이 무너지며 방 너머의 뒤틀린 공간이 드러났다!
+[GAME] -- 요그제바의 분체: "올려다보아라. 줄은. 아직. 끊어지지. 않았다." 
+[GAME] ** 분체가 검을 들고 날아올랐다! 표시된 바닥은 곧 낭떠러지로 무너질 것이다.
+[GAME] 당신은 눈 깜짝할 사이에 이 층의 다른 지역으로 이동했다.
+[GAME] 겉은 바삭하고 속은 뜨끈하다!
+[GAME] @@ 배지 해금: 초보 미식가 (한 판에 음식 10번 섭취)
+[GAME] 솜사탕을(를) 얻었다.
+[GAME] ** 당신의 눈이 멀었다!
+[GAME] @@ 배지 해금: 오발 사고 (당신이 가진 마법 아이템으로 인해 사망)
+[GAME] -- 당신은 폭발에 휘말려 죽었다...
+[GAME] @@ 배지 획득: 점수 경쟁 숙련자
+AP 판 9 TAMER 어나더 도전 304
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 이제 4마리까지 담을 수 있다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] @@ 배지 획득: 초보 인챈터
+[GAME] ++ 3성 별빛 반딧불(Lv.1)이(가) 소환되었다!
+[GAME] 책 속의 술식은 당신이 알아볼 수 있는 것이 아니다.
+[GAME] 정화 다트을(를) 얻었다.
+[GAME] -- 이 투척 무기는 저주받았다!
+[GAME] @@ 던전의 17층으로 돌아왔다.
+[GAME] ** 당신은 진한 풀 냄새를 맡았다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] 거울 단검을(를) 얻었다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 소환된 소환수가 없다.
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] ++ 별빛 반딧불의 레벨이 3로 올랐다!
+[GAME] 능력치 변화: 체력 +9, 공격력 +37%, 정확성 +3, 회피 +2, 방어력 +1
+[GAME] ++ 별빛 반딧불이(가) 이제 「별빛 겨누기」 기술을 배울 수 있다.
+[GAME] 악취의 영웅의 판금 갑옷을(를) 얻었다.
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] ++ 별빛 반딧불의 레벨이 4로 올랐다!
+[GAME] 능력치 변화: 체력 +5, 공격력 +20%, 정확성 +2, 회피 +1, 방어력 +1
+[GAME] ** 장비가 약해진 느낌을 받았다!
+[GAME] @@ 배지 해금: 불타오름 (불에 타 사망)
+[GAME] @@ 배지 획득: 점수 경쟁 숙련자
+[GAME] -- 당신은 불타 사망했다...
+AP 판 10 TAMER 어나더 도전 128
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] 당신은 막대사탕을 입에 물었다. 뭐든 할 수 있을 것 같다!
+[GAME] 당신은 감자튀김을 한 움큼씩 집어 먹었다!
+[GAME] @@ 던전의 4층으로 돌아왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] ** 당신은 중독되었다!
+[GAME] 당신은 놀 추방자을(를) 쓰러뜨렸다.
+[GAME] 금화을(를) 얻었다.
+[GAME] 반 엔트로피의 영웅의 판금 갑옷을(를) 얻었다.
+[GAME] 따뜻한 국물에 온몸이 녹는다.
+[GAME] ** 당신은 중독되었다!
+[GAME] ** 소환된 소환수가 없다.
+[GAME] ** 당신은 중독되었다!
+[GAME] -- 사령술사가 일으킨 해골에 의해 죽었습니다...
+AP 판 11 TAMER 어나더 도전 144
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 이제 4마리까지 담을 수 있다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 이제 5마리까지 담을 수 있다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 베테랑 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 이제 6마리까지 담을 수 있다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 마스터 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 최고의 탐험가 (30레벨 도달)
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 당신의 방어구가 변화함에 따라, 왕관은 밝게 빛나다가 산산조각나 버렸다!
+[GAME] @@ 배지 획득: 초보 인챈터
+[GAME] 당신은 황금 벌을(를) 쓰러뜨렸다.
+[GAME] @@ 당신은 유리와 돌로 이루어진 밝고 시끄러운 도시 한가운데에서 정신을 차렸다. 아무래도 이곳이 현대 세계인 것 같다. 길 건너편에 있는 _금은방_에서 금화를 이 세계의 돈으로 교환할 수 있을 것 같다.
+[GAME] @@ 던전의 8층으로 돌아왔다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] 너무 건강한 당신은 수면의 욕구에 저항했다.
+[GAME] 응급 붕대을(를) 얻었다.
+[GAME] @@ 검성 아스트레아이(가) 20턴 동안 이 세계에 나타났다!
+[GAME] 검성 아스트레아: "검은 아직 무디지 않았습니다. 명을 내려 주십시오."
+[GAME] ++ 2성 바위 정령(Lv.7)이(가) 소환되었다!
+[GAME] 신호기가 당신의 현재 위치에 설정되었다.
+[GAME] ** 소환된 소환수가 없다.
+[GAME] 검성 아스트레아이(가) 이차원으로 돌아갔다.
+[GAME] -- 바리스타: "조심하세요! 마지막 경고입니다." 
+[GAME] -- 상점 주인이 달아났다!
+[GAME] -- 패스트푸드점 직원: "조심하세요! 마지막 경고입니다." 
+[GAME] ** 합치려면 1성 결정 2개가 필요하다.
+[GAME] 쇠지렛대을(를) 얻었다.
+[GAME] ** 포획할 수 있는 쓰러진 기운이 없다.
+[GAME] @@ 던전의 8층으로 돌아왔다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+AP BUG 저장 어긋남 | 이어 하기 가방 TamingCapsule 사라짐
+   뜻 앞 [TamingCapsule x1 +0 감정 테이머가 몬스터를 포획할 때 사용하는 마도구입니다. 처치한 적이 남긴 _쓰러진 기운_에 캡슐을 던지면 해당 몬스터를 포획합니다. 쓰러진 기운은 몇 턴 뒤에 사라지며, 희귀한 ] 뒤 []
+   층 8/9 ModernLevel 도전 144 영웅 TAMER(어나더)/PACKMASTER/LegendCall lv30 HP165/165 ready=true
+   앞 동작
+      창 WndContract [계약 ¶ 바칠 주문서를 선택하세요. 주문서 5장마다 소환 주문서 한 장을 얻습니다. (+를 길게 누르면 해당]
+      뒤로 WndContract
+      누름 ModernClerk@395
+      창 ModernClerk$3 [편의점 점원 ¶ 어서 오세요! 봉투 필요하세요? …아, 가방이 있으시구나.  _오늘의 행사_: 1+1 두 종]
+      단추 ModernClerk$3 > 상품 보기
+      창 WndModernShop [편의점 ¶ 전체 ¶ 도시락 ¶ 라면 ¶ 즉석식품 ¶ 빵 ¶ 간식 ¶ 아이스크림 ¶ 유제품 ¶ 음료 ¶ 생활용]
+      단추 WndModernShop > Card
+      창 WndModernBuy [통조림 햄 ¶ 짭짤한 햄이 가득 찬 통조림입니다. 명절마다 상자째 오가는 귀한 물건입니다.  많은 배고픔을 ]
+      단추 WndModernBuy > 취소
+      창 WndModernShop [편의점 ¶ 전체 ¶ 도시락 ¶ 라면 ¶ 즉석식품 ¶ 빵 ¶ 간식 ¶ 아이스크림 ¶ 유제품 ¶ 음료 ¶ 생활용]
+      단추 WndModernShop > 간식
+      창 WndModernShop [편의점 ¶ 전체 ¶ 도시락 ¶ 라면 ¶ 즉석식품 ¶ 빵 ¶ 간식 ¶ 아이스크림 ¶ 유제품 ¶ 음료 ¶ 생활용]
+      단추 WndModernShop > Card
+      창 WndModernBuy [고깔 과자 ¶ 뾰족한 고깔 모양의 옥수수 과자입니다. 손가락마다 끼우면 발톱처럼 보입니다.  재빨리 먹을 수]
+      단추 WndModernBuy > +
+      단추 WndModernBuy > -
+      단추 WndModernBuy > 취소
+      창 WndModernShop [편의점 ¶ 전체 ¶ 도시락 ¶ 라면 ¶ 즉석식품 ¶ 빵 ¶ 간식 ¶ 아이스크림 ¶ 유제품 ¶ 음료 ¶ 생활용]
+      단추 WndModernShop > Card
+      창 WndModernBuy [새우 과자 ¶ 새우 맛이 나는 짭짤한 과자입니다. 봉지의 절반은 공기입니다.  재빨리 먹을 수 있습니다. 적]
+      단추 WndModernBuy > 취소
+      창 WndModernShop [편의점 ¶ 전체 ¶ 도시락 ¶ 라면 ¶ 즉석식품 ¶ 빵 ¶ 간식 ¶ 아이스크림 ¶ 유제품 ¶ 음료 ¶ 생활용]
+      뒤로 WndModernShop
+      저장하고 이어 하기
+[GAME] 책 속의 술식은 당신이 알아볼 수 있는 것이 아니다.
+[GAME] 영웅의 판금 갑옷을(를) 얻었다.
+[GAME] 떡꼬치을(를) 얻었다.
+[GAME] ** 지옥불 혼합물이(가) 얼어붙었다!
+[GAME] -- 편의점 점원: "조심하세요! 마지막 경고입니다." 
+[GAME] -- 상점 주인이 달아났다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 소환된 소환수가 없다.
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] ** 소환된 소환수가 없다.
+[GAME] 지옥불 혼합물을(를) 얻었다.
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] 살이 뼈에서 스르르 떨어진다! 온몸에 힘이 솟는다!
+[GAME] ** 소환된 소환수가 없다.
+[GAME] ** 책 속의 술식은 당신이 알아볼 수 있는 것이 아니다.
+[GAME] ** 날카로운 호루라기 소리가 층 전체에 울려 퍼진다!
+[GAME] ** 소환된 소환수가 없다.
+[GAME] 구운 쥐포을(를) 얻었다.
+[GAME] ** 책 속의 술식은 당신이 알아볼 수 있는 것이 아니다.
+[GAME] ** 연약해진 느낌이 들었다!
+[GAME] ** 당신은 약해진 기분이 든다!
+[GAME] ** 당신은 주술에 걸렸다!
+[GAME] ** 당신은 피를 흘린다!
+[GAME] 책 속의 술식은 당신이 알아볼 수 있는 것이 아니다.
+[GAME] 지옥불 혼합물을(를) 얻었다.
+[GAME] -- 철물점 사장: "조심하세요! 마지막 경고입니다." 
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] @@ 던전의 15층으로 돌아왔다.
+[GAME] ** 달빛이 비치는 왕좌의 방이다. 관 주변에는 피가 고여 있다.
+[GAME] -- 흡혈 군주: "이 성에 살아 있는 심장 소리가 울린 것은 백 년 만이구나. 조금 더 빨리 뛰게 해 주마." 
+[GAME] ** 군주가 피로 만들어진 검을 치켜들었다. 전방 부채꼴 두 타일에서 벗어나야 한다!
+[GAME] ** 소환된 소환수가 없다.
+[GAME] ** 군주가 박쥐 떼로 변하려 한다. 표시된 곳에서 벗어나야 한다! 빛 속에 들어온 박쥐는 불타 없어진다.
+[GAME] 당신은 국물까지 전부 마셨다.
+[GAME] ** 군주가 안개로 변해 흩어졌다. 표시된 곳에서 다시 나타날 것이다. 빛 속에서는 나타날 수 없다.
+[GAME] 이미 불이 타오르고 있다.
+[GAME] 이미 불이 타오르고 있다.
+[GAME] 이미 불이 타오르고 있다.
+[GAME] 벨카난 룬의 주문서을(를) 얻었다.
+[GAME] 이미 불이 타오르고 있다.
+[GAME] 새우버거을(를) 얻었다.
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 이미 불이 타오르고 있다.
+[GAME] 달걀 샌드위치을(를) 얻었다.
+[GAME] 바삭한 패티 사이로 새우가 통통 씹힌다!
+[GAME] 당신은 국물까지 전부 마셨다.
+[GAME] ** 군주가 그림자와 자리를 바꿨다. 어둠 속에서 그림자를 처치하면 군주가 체력을 회복한다.
+[GAME] -- 흡혈 군주: "어둠 속에서는 모두가 같은 얼굴이지. 어느 것이 나인지 맞혀 보아라." 
+[GAME] ** 모든 화로가 꺼지고, 군주가 여러 그림자로 나뉘었다. 가짜 그림자는 빛 속에서 불타 없어지고, 진짜 군주는 빛 속에서만 피해를 입는다. 화로에 불을 붙이고 그림자들을 빛으로 유인해야 한다!
+[GAME] 이미 불이 타오르고 있다.
+[GAME] 이미 불이 타오르고 있다.
+[GAME] 이미 불이 타오르고 있다.
+[GAME] 이미 불이 타오르고 있다.
+[GAME] 통증이 서서히 가라앉는다.
+[GAME] 이미 불이 타오르고 있다.
+[GAME] 역전의 영약을(를) 얻었다.
+[GAME] 폭탄 2개을(를) 얻었다.
+[GAME] @@ 던전의 15층으로 돌아왔다.
+[GAME] ** 달빛이 비치는 왕좌의 방이다. 관 주변에는 피가 고여 있다.
+[GAME] 이미 불이 타오르고 있다.
+[GAME] ** 소환된 소환수가 없다.
+[GAME] 물병이 깨지며 안에 든 액체가 무해하게 쏟아졌다.
+[GAME] -- 흡혈 군주: "크윽! 고작 불씨 따위가... 나를 붙드는가!" 
+[GAME] ** 군주가 피로 만들어진 검을 치켜들었다. 전방 부채꼴 두 타일에서 벗어나야 한다!
+[GAME] ** 피 웅덩이에서 군주의 분신이 나타났다. 분신은 군주가 검을 휘두를 때 함께 공격한다. 한 번만 공격해도 사라지며, 빛 속에서는 증발한다.
+[GAME] 이미 불이 타오르고 있다.
+[GAME] 책 속의 술식은 당신이 알아볼 수 있는 것이 아니다.
+[GAME] ** 군주가 박쥐 떼로 변하려 한다. 표시된 곳에서 벗어나야 한다! 빛 속에 들어온 박쥐는 불타 없어진다.
+[GAME] 이 음식은 괜찮은 맛이 났다.
+[GAME] 책 속의 술식은 당신이 알아볼 수 있는 것이 아니다.
+[GAME] 이미 불이 타오르고 있다.
+[GAME] 이미 불이 타오르고 있다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 이미 불이 타오르고 있다.
+[GAME] ** 벨카난 룬의 주문서에 불이 붙었다!
+[GAME] -- 흡혈 군주: "달이여, 피로 차올라라! 이 밤은 끝나지 않는다!" 
+[GAME] ** 군주가 안개로 변해 관 속으로 숨어들었고, 창문이 핏빛으로 물들었다. 화로 3개에 불을 붙여 군주를 끌어내야 한다. 창문에서 쏟아지는 핏빛 광선은 피해야 한다!
+[GAME] ** 창문에서 쏟아지는 핏빛 광선이 옆으로 쓸고 지나간다. 표시된 곳에서 벗어나야 한다!
+[GAME] ** 벨카난 룬의 주문서에 불이 붙었다!
+[GAME] 당신은 달걀을 이마에 톡 깨서 까먹었다.
+[GAME] 당신은 턱이 빠질 뻔했지만 결국 해냈다!
+[GAME] 재성장의 폭탄을(를) 얻었다.
+[GAME] 강력한 마법 에너지가 주문서를 찢고 나왔다!
+[GAME] ** 당신은 약해진 기분이 든다!
+[GAME] ** 당신의 눈이 멀었다!
+[GAME] ** 당신은 피를 흘린다!
+[GAME] ** 소환된 소환수가 없다.
+[GAME] 관에 빛이 비치고 있다... (화로 1/3)
+[GAME] 이미 불이 타오르고 있다.
+[GAME] 이미 불이 타오르고 있다.
+[GAME] 당신은 이 도구를 어떻게 사용하는지 알지 못한다.
+[GAME] 이미 불이 타오르고 있다.
+[GAME] 달걀 샌드위치을(를) 얻었다.
+[GAME] 당신은 달걀 샌드위치를 베어 물었다. 뒤쪽은 조금 허전하다.
+[GAME] @@ 배지 획득: 초보 미식가
+[GAME] ** 당신은 피를 흘린다!
+[GAME] 책 속의 술식은 당신이 알아볼 수 있는 것이 아니다.
+[GAME] 관에 빛이 비치고 있다... (화로 2/3)
+[GAME] ** 당신은 피를 흘린다!
+[GAME] 직화구이 고기을(를) 얻었다.
+[GAME] 이미 불이 타오르고 있다.
+[GAME] 이미 불이 타오르고 있다.
+[GAME] -- 흡혈 군주: "크윽... 감히 내 잠자리에 빛을 들이다니...!" 
+[GAME] -- 핏빛 달 아래에서 군주가 깨어났다! 핏빛 광선이 계속 쏟아지고, 화로가 하나씩 꺼질 것이다.
+[GAME] ++ 당신은 처형인의 리본을(를) 곤봉에 부착했다.
+[GAME] ++ "서두르는 자가 판을 가져갑니다." 몸이 가벼워졌다!
+[GAME] 당신은 쿠키를 쪼개 쪽지를 펼쳤다.
+[GAME] ** 군주가 안개로 변해 흩어졌다. 표시된 곳에서 다시 나타날 것이다. 빛 속에서는 나타날 수 없다.
+[GAME] ** 핏빛 달의 힘으로 화로 하나가 꺼졌다.
+[GAME] ** 당신은 피를 흘린다!
+[GAME] ** 핏빛 달의 힘으로 화로 하나가 꺼졌다.
+[GAME] 책 속의 술식은 당신이 알아볼 수 있는 것이 아니다.
+[GAME] ** 당신은 마비되었다!
+[GAME] ** 당신은 피를 흘린다!
+[GAME] ** 핏빛 달의 힘으로 화로 하나가 꺼졌다.
+[GAME] ** 당신은 피를 흘린다!
+[GAME] 당신은 피 분신을(를) 쓰러뜨렸다.
+[GAME] @@ 배지 획득: 초보 몬스터 사냥꾼
+[GAME] 당신은 피 분신을(를) 쓰러뜨렸다.
+[GAME] 코끝까지 화하다! 머릿속이 맑아진다.
+[GAME] 당신은 피 분신을(를) 쓰러뜨렸다.
+[GAME] 당신은 피 분신을(를) 쓰러뜨렸다.
+[GAME] 당신은 물을 세 숟가락 남기고 버렸다. 완벽하다!
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] 곤봉을(를) 얻었다.
+[GAME] 당신은 피 분신을(를) 쓰러뜨렸다.
+[GAME] ** 핏빛 달의 힘으로 화로 하나가 꺼졌다.
+[GAME] ** 핏빛 달의 힘으로 화로 하나가 꺼졌다.
+[GAME] ** 당신은 피를 흘린다!
+[GAME] 당신은 피 분신을(를) 쓰러뜨렸다.
+[GAME] 녹차 라떼을(를) 얻었다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] 기함 역장 갑주 '이벤트 호라이즌'을(를) 얻었다.
+[GAME] -- 갑옷이 당신을 고통스럽게 옥죄입니다.
+[GAME] 당신은 피 분신을(를) 쓰러뜨렸다.
+[GAME] 당신은 피 분신을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 피를 흘린다!
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] @@ 배지 해금: 마스터 연구자 (일지에 320개의 항목 작성)
+[GAME] 초콜릿 트러플을(를) 얻었다.
+[GAME] @@ 던전의 15층으로 돌아왔다.
+[GAME] ** 달빛이 비치는 왕좌의 방이다. 관 주변에는 피가 고여 있다.
+[GAME] 당신은 피 분신을(를) 쓰러뜨렸다.
+[GAME] ** 창문에서 쏟아지는 핏빛 광선이 옆으로 쓸고 지나간다. 표시된 곳에서 벗어나야 한다!
+[GAME] ** 군주가 피로 만들어진 검을 치켜들었다. 전방 부채꼴 두 타일에서 벗어나야 한다!
+[GAME] ** 피 웅덩이에서 군주의 분신이 나타났다. 분신은 군주가 검을 휘두를 때 함께 공격한다. 한 번만 공격해도 사라지며, 빛 속에서는 증발한다.
+[GAME] 책 속의 술식은 당신이 알아볼 수 있는 것이 아니다.
+[GAME] 쌉쌀하고 부드럽다. 머릿속이 맑아진다.
+[GAME] 당신은 피 분신을(를) 쓰러뜨렸다.
+[GAME] 당신은 피 분신을(를) 쓰러뜨렸다.
+[GAME] 책 속의 술식은 당신이 알아볼 수 있는 것이 아니다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 피 분신을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 피를 흘린다!
+[GAME] 가라, 바위 정령!
+[GAME] ** 군주가 안개로 변해 흩어졌다. 표시된 곳에서 다시 나타날 것이다. 빛 속에서는 나타날 수 없다.
+[GAME] 당신은 피 분신을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 피를 흘린다!
+[GAME] 당신은 피 분신을(를) 쓰러뜨렸다.
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] @@ 던전의 30층으로 돌아왔다.
+[GAME] ** 드워프 제왕의 방과 똑같이 생긴 방이다. 하지만 왕좌가 있어야 할 자리는 텅 비어 있고, 천장에서는 가느다란 줄들이 늘어져 있다.
+[GAME] 당신은 트러플을 입안에서 천천히 녹였다. 심장이 두근거린다!
+[GAME] 책 속의 술식은 당신이 알아볼 수 있는 것이 아니다.
+[GAME] -- 요그제바의 분체: "네. 발로. 왔다고. 믿는가. 부적이. 너를. 데려왔다." 
+[GAME] ** 바닥이 붉게 물든다. 분체의 칼이 지나갈 자리이다!
+[GAME] 당신은 트러플을 입안에서 천천히 녹였다. 심장이 두근거린다!
+[GAME] 당신은 이 도구를 어떻게 사용하는지 알지 못한다.
+[GAME] 책 속의 술식은 당신이 알아볼 수 있는 것이 아니다.
+[GAME] ** 바닥이 보라색으로 일렁인다. 시공의 빛이 쏟아질 자리이다!
+[GAME] 당신은 이 도구를 어떻게 사용하는지 알지 못한다.
+[GAME] ** 바닥이 주황색으로 달아오른다. 분체가 내리꽂힐 자리이다!
+AP BUG 창 넘침 | WndContract 148.0x103.0 화면 135x300
+   뜻 WndContract 148.0x103.0 화면 135x300
+   층 30/0 DimensionBossLevel 도전 144 영웅 TAMER(어나더)/PACKMASTER/LegendCall lv30 HP165/165 ready=true
+   앞 동작
+      아이템 PetrifiedSeed +0 DROP
+      누름 SummonMob$RockSpirit@997
+      누름 YogFragment@645
+      얻음 PlatinumSteak +0 x1
+      얻음 PokerCard +0 x3
+      얻음 QueenOfHearts +0 x1
+      얻음 ModernFoods$GrilledFilefish +0 x1
+      얻음 Excalibur +0 x1
+      얻음 ScrollOfPassage +0 x5
+      아이템 WandKit +0 CRAFT
+      누름 YogFragment@645
+      누름 SummonMob$RockSpirit@997
+      옮겨 섬 787 지형 32
+      쉼
+      아이템 ArcaneTome +0 EQUIP
+      누름 YogFragment@715
+      화면 단추 AttackIndicator
+      화면 단추 Button
+      창 WndChallenges [도전 ¶ 적대적인 강화 개체들 ¶ 더 악랄한 보스들 ¶ 다이어트 중 ¶ 믿음이 나의 방패라 ¶ 의약공포증 ¶]
+      창 닫기 WndChallenges
+      누름 YogFragment@787
+      바쁜 중에 칸 누름
+      아이템 SummonTome +0 CONTRACT
+      창 WndContract [계약 ¶ 바칠 주문서를 선택하세요. 주문서 5장마다 소환 주문서 한 장을 얻습니다. (+를 길게 누르면 해당]
+AP    그림 bug8 창 넘침 | WndContract 148.0x103.0 화면 135x300
+AP BUG 창 넘침 | WndContract 148.0x103.0 화면 135x300
+   뜻 WndContract 148.0x103.0 화면 135x300
+   층 30/0 DimensionBossLevel 도전 144 영웅 TAMER(어나더)/PACKMASTER/LegendCall lv30 HP165/165 ready=true
+   앞 동작
+      누름 YogFragment@645
+      얻음 PlatinumSteak +0 x1
+      얻음 PokerCard +0 x3
+      얻음 QueenOfHearts +0 x1
+      얻음 ModernFoods$GrilledFilefish +0 x1
+      얻음 Excalibur +0 x1
+      얻음 ScrollOfPassage +0 x5
+      아이템 WandKit +0 CRAFT
+      누름 YogFragment@645
+      누름 SummonMob$RockSpirit@997
+      옮겨 섬 787 지형 32
+      쉼
+      아이템 ArcaneTome +0 EQUIP
+      누름 YogFragment@715
+      화면 단추 AttackIndicator
+      화면 단추 Button
+      창 WndChallenges [도전 ¶ 적대적인 강화 개체들 ¶ 더 악랄한 보스들 ¶ 다이어트 중 ¶ 믿음이 나의 방패라 ¶ 의약공포증 ¶]
+      창 닫기 WndChallenges
+      누름 YogFragment@787
+      바쁜 중에 칸 누름
+      아이템 SummonTome +0 CONTRACT
+      창 WndContract [계약 ¶ 바칠 주문서를 선택하세요. 주문서 5장마다 소환 주문서 한 장을 얻습니다. (+를 길게 누르면 해당]
+      단추 WndContract > 모두 선택
+      창 WndContract [계약 ¶ 바칠 주문서를 선택하세요. 주문서 5장마다 소환 주문서 한 장을 얻습니다. (+를 길게 누르면 해당]
+[GAME] 주문서의 에너지가 소환서에 흡수되었다. (계약 4/5)
+[GAME] ** 분체가 바닥에 시간의 원을 그렸다! 보라색 원 안에서는 느려지고, 하늘색 원 안에서는 빨라진다.
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] 고기을(를) 얻었다.
+[GAME] 씨앗 화석을(를) 얻었다.
+[GAME] @@ 던전의 30층으로 돌아왔다.
+[GAME] ** 드워프 제왕의 방과 똑같이 생긴 방이다. 하지만 왕좌가 있어야 할 자리는 텅 비어 있고, 천장에서는 가느다란 줄들이 늘어져 있다.
+AP BUG 저장 어긋남 | 이어 하기 가방 PetrifiedSeed
+   뜻 앞 [으로 영향을 미치며, 때때로 씨앗을 룬석으로 바꾸는 것으로 보입니다.  일반적으로 이 장신구는 잔디를 밟을 때 떨어지는 씨앗을 _25%_ 확률로 룬석으로 변경하고, 동시에 길게 자란 풀이 아이템을 떨어뜨릴 확률을 _0%_만큼 늘립니다.] 뒤 [으로 영향을 미치며, 때때로 씨앗을 룬석으로 바꾸는 것으로 보입니다.  이 장신구는 현재 강화 수치에서 잔디를 밟을 때 떨어지는 씨앗을 _25%_ 확률로 룬석으로 변경하고, 동시에 길게 자란 풀이 아이템을 떨어뜨릴 확률을 _0%_만큼 늘립니다.]
+   층 30/0 DimensionBossLevel 도전 144 영웅 TAMER(어나더)/PACKMASTER/LegendCall lv30 HP125/165 ready=true
+   앞 동작
+      단추 Toolbar$1$1 > Button
+      단추 Toolbar$1$1 > Button
+      단추 Toolbar$1$1 > Button
+      단추 Toolbar$1$1 > Button
+      단추 Toolbar$1$1 > Button
+      단추 Toolbar$1$1 > Button
+      단추 Toolbar$1$1 > Button
+      단추 Toolbar$1$1 > Button
+      단추 Toolbar$1$1 > Button
+      단추 Toolbar$1$1 > Button
+      단추 Toolbar$1$1 > Button
+      뒤로 Toolbar$1$1
+      아이템 ScrollOfPassage +0 DROP
+      누름 YogFragment@716
+      누름 YogFragment@681
+      아이템 ArcaneTome +0 UNEQUIP
+      누름 SummonMob$RockSpirit@997
+      누름 YogFragment@681
+      아이템 FrozenCarpaccio +0 THROW
+      바쁜 중에 칸 누름
+      아이템 Cudgel +0 EQUIP
+      걸음 784
+      쉼
+      저장하고 이어 하기
+AP    그림 bug9 저장 어긋남 | 이어 하기 가방 PetrifiedSeed
+AP END 시간 판 11 동작 2264 저장 7 한 일 {갑옷 DimensionGate=1, 갑옷 LegendCall=2, 걸음=131, 공격·말 걸기=601, 빠른 기술 SpiritSwitch=10, 쉼=91, 아이템 동작=699, 옮겨 섬=105, 이동=12, 저장=7, 전직 PACKMASTER=6, 죽음=10, 줍기=44, 창 Alchemize$WndAlchemizeItem=3, 창 BeaconOfReturning$1=1, 창 ClassArmor$1=5, 창 FragmentShift=1, 창 GameScene$10=1, 창 Imp$2$1=1, 창 ItemJournalButton$1=3, 창 LegendCall$1=1, 창 MenuPane$JournalButton$1=1, 창 ModernClerk$3=21, 창 Potion$2=1, 창 Potion$3=1, 창 ScrollOfMetamorphosis$WndMetamorphChoose=1, 창 ScrollOfMetamorphosis$WndMetamorphReplace=1, 창 StoneOfAugmentation$WndAugment=5, 창 TippedDart$1=6, 창 Toolbar$1$1=4, 창 Toolbar$7$1=1, 창 WndBag=31, 창 WndBurgerSet=14, 창 WndChallenges=8, 창 WndContract=122, 창 WndCrystalMerge=1, 창 WndForestWand=27, 창 WndGame=4, 창 WndHero=173, 창 WndHeroInfo=26, 창 WndInfoBuff=59, 창 WndInfoCell=3, 창 WndInfoItem=1, 창 WndInfoMob=28, 창 WndInfoTalent=124, 창 WndJournal=6, 창 WndModernBuy=58, 창 WndModernShop=94, 창 WndQuest=5, 창 WndSummonBook=68, 창 WndSummonBook$6=2, 창 WndSummonBook$6$1=2, 창 WndTamer=1, 창 WndTamer$7=1, 창 WndTamer$WndPartner=4, 창 WndTitledMessage=44, 창 WndTradeItem=1, 창 WndUseItem=7, 칸 고름=172, 화면 단추=142}
+   합 3 창 넘침 | ItemJournalButton$1 147.0x64.0 화면 135x300
+   합 1 창 넘침 | WndContract 148.0x121.0 화면 135x300
+   합 3 저장 어긋남 | 이어 하기 가방 SummonTome
+   합 115 창 넘침 | WndContract 148.0x93.0 화면 135x300
+   합 2 저장 어긋남 | 이어 하기 가방 SummonVault 사라짐
+   합 2 저장 어긋남 | 이어 하기 가방 TamingCapsule 사라짐
+   합 6 창 넘침 | WndContract 148.0x103.0 화면 135x300
+   합 1 저장 어긋남 | 이어 하기 가방 PetrifiedSeed
+   합 1 저장 어긋남 | 이어 하기 버프 SpiritSwitch 새로 생김
+AP FUZZ play:10:0 씨앗 -474191663 6.0분
+[Controllers] added manager for application, 1 managers active
+AP 이름 없는 아이템(건너뜀) HolyLance$HolyLanceVFX
+AP 이름 없는 아이템(건너뜀) GnollGeomancer$Boulder
+AP 그림 없는 몹(건너뜀) DirectableAlly
+AP 이름 없는 아이템(건너뜀) WandOfRegrowth$Dewcatcher$Seed
+AP 이름 없는 아이템(건너뜀) WandOfRegrowth$Seedpod$Seed
+AP 종류 아이템 690 몹 320 버프 424
+[GAME] @@ 던전의 30층으로 돌아왔다.
+[GAME] ** 드워프 제왕의 방과 똑같이 생긴 방이다. 하지만 왕좌가 있어야 할 자리는 텅 비어 있고, 천장에서는 가느다란 줄들이 늘어져 있다.
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ++ 힘이 솟아난다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 얼린 생고기을(를) 얻었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 이 도구를 어떻게 사용하는지 알지 못한다.
+[GAME] 부드럽고 향긋하다. 생각이 차분해진다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] 생장의 포커 카드을(를) 얻었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 이 도구를 어떻게 사용하는지 알지 못한다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] 당신은 이 도구를 어떻게 사용하는지 알지 못한다.
+[GAME] 당신은 트러플을 입안에서 천천히 녹였다. 심장이 두근거린다!
+[GAME] 소환수들이 지정한 위치로 이동한다.
+[GAME] -- 요그제바의 분체: "이. 껍데기는. 너무. 작다. 이. 방도. 너무. 작다!" 
+[GAME] ** 벽이 무너지며 방 너머의 뒤틀린 공간이 드러났다!
+[GAME] -- 요그제바의 분체: "올려다보아라. 줄은. 아직. 끊어지지. 않았다." 
+AP BUG 창 넘침 | WndContract 148.0x93.0 화면 135x300
+   뜻 WndContract 148.0x93.0 화면 135x300
+   층 30/0 DimensionBossLevel 도전 144 영웅 TAMER(어나더)/PACKMASTER/LegendCall lv30 HP133/165 ready=true
+   앞 동작
+      화면 단추 QuickslotTool
+      창 WndSummonBook [이차원 소환서 ¶ 소환됨: 1/5, 능력치 +0% ¶ 1마리 ¶ 전체 ¶ 5 ¶ 4 ¶ 3 ¶ 2 ¶ 1 ¶]
+      단추 WndSummonBook > Cell
+      뒤로 WndSummonBook
+      누름 SummonMob$RockSpirit@997
+      아이템 ContractSeal +0 DIRECT
+      칸 고름 542
+      누름 SummonMob$RockSpirit@997
+      쉼
+      아이템 SummonTome +0 EQUIP
+      아이템 ThrowingSpear +1 THROW
+      누름 SummonMob$RockSpirit@997
+      누름 YogFragment@610
+      버프 Vulnerable → YogFragment
+      누름 YogFragment@610
+      바쁜 중에 칸 누름
+      창 FragmentShift []
+      뒤로 FragmentShift
+      뒤로 FragmentShift
+      뒤로 FragmentShift
+      뒤로 FragmentShift
+      누름 SummonMob$RockSpirit@997
+      아이템 SummonTome +0 CONTRACT
+      창 WndContract [계약 ¶ 바칠 주문서를 선택하세요. 주문서 5장마다 소환 주문서 한 장을 얻습니다. (+를 길게 누르면 해당]
+AP    그림 bug1 창 넘침 | WndContract 148.0x93.0 화면 135x300
+AP BUG 창 넘침 | WndContract 148.0x93.0 화면 135x300
+   뜻 WndContract 148.0x93.0 화면 135x300
+   층 30/0 DimensionBossLevel 도전 144 영웅 TAMER(어나더)/PACKMASTER/LegendCall lv30 HP133/165 ready=true
+   앞 동작
+      단추 WndSummonBook > Cell
+      뒤로 WndSummonBook
+      누름 SummonMob$RockSpirit@997
+      아이템 ContractSeal +0 DIRECT
+      칸 고름 542
+      누름 SummonMob$RockSpirit@997
+      쉼
+      아이템 SummonTome +0 EQUIP
+      아이템 ThrowingSpear +1 THROW
+      누름 SummonMob$RockSpirit@997
+      누름 YogFragment@610
+      버프 Vulnerable → YogFragment
+      누름 YogFragment@610
+      바쁜 중에 칸 누름
+      창 FragmentShift []
+      뒤로 FragmentShift
+      뒤로 FragmentShift
+      뒤로 FragmentShift
+      뒤로 FragmentShift
+      누름 SummonMob$RockSpirit@997
+      아이템 SummonTome +0 CONTRACT
+      창 WndContract [계약 ¶ 바칠 주문서를 선택하세요. 주문서 5장마다 소환 주문서 한 장을 얻습니다. (+를 길게 누르면 해당]
+      단추 WndContract > 모두 선택
+      창 WndContract [계약 ¶ 바칠 주문서를 선택하세요. 주문서 5장마다 소환 주문서 한 장을 얻습니다. (+를 길게 누르면 해당]
+[GAME] ** 분체가 검을 들고 날아올랐다! 표시된 바닥은 곧 낭떠러지로 무너질 것이다.
+[GAME] 당신은 이 도구를 어떻게 사용하는지 알지 못한다.
+[GAME] 당신은 트러플을 입안에서 천천히 녹였다. 심장이 두근거린다!
+[GAME] @@ 배지 해금: 능숙한 미식가 (한 판에 음식 20번 섭취)
+[GAME] 소환수들이 요그제바의 분체을(를) 공격한다!
+[GAME] ** 강타을(를) 사용할 수 없다. 사정거리 내에 대상이 없다.
+[GAME] 책 속의 술식은 당신이 알아볼 수 있는 것이 아니다.
+[GAME] ++ 당신은 에테르 점토를 룬 검의 형태로 빚었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ++ 당신은 에테르 점토를 쇠뇌의 형태로 빚었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 이 도구를 어떻게 사용하는지 알지 못한다.
+AP 판 2 TAMER 어나더 도전 640
+[GAME] @@ 당신은 던전의 25층으로 올라왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 이제 4마리까지 담을 수 있다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] 당신은 맹독 코카트리스을(를) 쓰러뜨렸다.
+[GAME] 쫀득한 알갱이가 빨대를 타고 올라온다!
+[GAME] 물병이 깨지며 안에 든 액체가 무해하게 쏟아졌다.
+[GAME] @@ 던전의 11층으로 돌아왔다.
+[GAME] ** 당신의 발걸음이 던전에 울려 퍼졌다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 몸이 아픈것 같다.
+[GAME] ** 당신은 중독되었다!
+[GAME] 이 음식은...수상한 맛이 났다.
+[GAME] @@ 배지 해금: 초보 보물 사냥꾼 (한 판에 250골드 획득)
+[GAME] 부드럽고 향긋하다. 생각이 차분해진다.
+[GAME] -- 슬픈 유령: "지쳤어..." 
+[GAME] ** 소환된 소환수가 없다.
+[GAME] 상점 주인은 마지못해 당신의 아이템을 돌려주었다.
+[GAME] 현재 5개의 어두운 금 원석을 가지고 있다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 그 적에게 매혹되어 있어 공격할 수 없다.
+[GAME] -- 상점 주인: "조심하세요! 마지막 경고입니다." 
+[GAME] ** 당신은 마비되었다!
+[GAME] ** 당신은 마비되었다!
+[GAME] 당신은 이 도구를 어떻게 사용하는지 알지 못한다.
+[GAME] 얼린 생고기을(를) 얻었다.
+[GAME] 금화을(를) 얻었다.
+[GAME] 당신은 이 도구를 어떻게 사용하는지 알지 못한다.
+[GAME] ** 당신은 약해진 기분이 든다!
+[GAME] 금화을(를) 얻었다.
+[GAME] 당신은 꽃의 요정을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 주술에 걸렸다!
+[GAME] ** 연약해진 느낌이 들었다!
+[GAME] @@ 배지 획득: 점수 경쟁 풋내기
+[GAME] @@ 배지 해금: 초보 모험가 (10판 플레이 혹은 1판 승리)
+[GAME] -- 사령술사가 일으킨 해골에 의해 죽었습니다...
+AP 판 3 TAMER 어나더 도전 256
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] 아삭! 과즙이 흘러내린다.
+[GAME] 당신은 주머니쥐을(를) 쓰러뜨렸다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] 당신은 프레첼의 매듭을 이로 풀었다.
+[GAME] @@ 던전의 3층으로 돌아왔다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] 마늘 향이 온몸을 감싼다. 웬만한 독기는 범접도 못 할 것 같다!
+[GAME] 당신은 하수구 게을(를) 쓰러뜨렸다.
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 당신은 달걀 샌드위치를 베어 물었다. 뒤쪽은 조금 허전하다.
+[GAME] ** 소환된 소환수가 없다.
+[GAME] 가죽 물통을(를) 얻었다.
+[GAME] ** 소환된 소환수가 없다.
+[GAME] 당신은 달걀 샌드위치를 베어 물었다. 뒤쪽은 조금 허전하다.
+[GAME] 당신은 파리떼을(를) 쓰러뜨렸다.
+[GAME] 당신은 파리떼을(를) 쓰러뜨렸다.
+[GAME] 당신은 파리떼을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 불구가 되었다!
+[GAME] 아삭! 입안이 개운해졌다.
+[GAME] ** 당신은 불구가 되었다!
+[GAME] ++ 이 아이템에서 긍정적인 마법이 확인되었다!
+[GAME] ** 당신은 불구가 되었다!
+[GAME] 당신은 주머니쥐을(를) 쓰러뜨렸다.
+[GAME] 찌릿! 손끝에서 장비로 기운이 흘러 들어간다.
+[GAME] ** 당신은 불구가 되었다!
+[GAME] 불안정한 주문을(를) 얻었다.
+[GAME] ** 당신은 불구가 되었다!
+[GAME] 당신은 눈 깜짝할 사이에 이 층의 다른 지역으로 이동했다.
+[GAME] 숨겨진 발화 함정이(가) 발동했다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 숨겨진 발화 함정이(가) 발동했다!
+[GAME] ** 소환된 소환수가 없다.
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] 숨겨진 혼란 가스 함정이(가) 발동했다!
+[GAME] 숨겨진 발화 함정이(가) 발동했다!
+[GAME] 숨겨진 발화 함정이(가) 발동했다!
+[GAME] 숨겨진 발화 함정이(가) 발동했다!
+[GAME] 숨겨진 발화 함정이(가) 발동했다!
+[GAME] ** 여기 미믹이 있었다!
+[GAME] ** 소환된 소환수가 없다.
+[GAME] 숨겨진 독가스 함정이(가) 발동했다!
+[GAME] 바삭한 패티 사이로 새우가 통통 씹힌다!
+[GAME] ** 고통으로 인해 당신은 수면 욕구에 저항했다.
+[GAME] -- 손가락이 제멋대로 무기를 움켜쥐었다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 주문서가 당신의 거울상을 만들었다.
+[GAME] 육중함의 영웅의 망토을(를) 얻었다.
+[GAME] 당신은 하수구 게을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] @@ 배지 획득: 초보 몬스터 사냥꾼
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 하하하! 웃다 보니 긴장이 풀렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 중독되었다!
+[GAME] 하하하! 웃다 보니 긴장이 풀렸다.
+[GAME] ** 당신은 중독되었다!
+[GAME] 당신은 흑단 미믹을(를) 쓰러뜨렸다.
+[GAME] ** 소환된 소환수가 없다.
+[GAME] ** 소환된 소환수가 없다.
+[GAME] 찢어진 연금술서 페이지을(를) 얻었다.
+[GAME] ** 당신은 불구가 되었다!
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 불구가 되었다!
+[GAME] @@ 던전의 3층으로 돌아왔다.
+AP BUG 저장 어긋남 | 이어 하기 가방 ContractRing 사라짐
+   뜻 앞 [ContractRing x1 +0 감정 차원 너머의 존재들과 맺은 계약이 기록된 마도서입니다. 소환한 소환수는 이 책에 담기며, _담을 수 있는 수에는 제한이 없습니다_. 현재 0마리의 소환수가 담겨 있으며, 한 번] 뒤 []
+   층 3/0 SewerLevel 도전 256 영웅 TAMER(어나더)/NONE/null lv6 HP45/45 ready=true
+   앞 동작
+      창 WndSummonBook [이차원 소환서 ¶ 소환됨: 0/2, 능력치 +0% ¶ 0마리 ¶ 전체 ¶ 5 ¶ 4 ¶ 3 ¶ 2 ¶ 1 ¶]
+      단추 WndSummonBook > Cell
+      단추 WndSummonBook > Cell
+      뒤로 WndSummonBook
+      화면 단추 Button
+      창 WndHero [12레벨에 도달하고 두 번째 보스에게서 얻을 수 있는 아이템을 사용하여 더 많은 특성을 해금하십시오. ¶ 2]
+      단추 WndHero > TalentButton
+      창 WndInfoTalent [은닉한 보존식 +1 ¶ _+1:_ 다음에 탐험하는 몇 개의 층 내에서 상자에 보관되어 있는 보급 식량을 최대]
+      뒤로 WndInfoTalent
+      창 WndHero [12레벨에 도달하고 두 번째 보스에게서 얻을 수 있는 아이템을 사용하여 더 많은 특성을 해금하십시오. ¶ 2]
+      단추 WndHero > TalentButton
+      창 WndInfoTalent [성좌의 연계 +1 ¶ _+1:_ 소환사가 근접 공격을 가한 적은 3턴 동안 별자리 표식이 새겨지며, 소환수가]
+      뒤로 WndInfoTalent
+      창 WndHero [12레벨에 도달하고 두 번째 보스에게서 얻을 수 있는 아이템을 사용하여 더 많은 특성을 해금하십시오. ¶ 2]
+      단추 WndHero > IconTab
+      단추 WndHero > IconButton
+      창 WndHeroInfo [소환사 ¶ 소환사는 소환수를 담을 수 있는 _특별한 이차원 소환서_와 한 장의 _소환 주문서_를 가지고 시작]
+      단추 WndHeroInfo > IconTab
+      단추 WndHeroInfo > IconTab
+      단추 WndHeroInfo > IconTab
+      뒤로 WndHeroInfo
+      창 WndHero [레벨 6 의 소환사 ¶ 힘 ¶ 25 ¶ 체력 ¶ 45/45 ¶ 경험치 ¶ 19/35 ¶ 획득한 골드 ¶ 0 ]
+      뒤로 WndHero
+      저장하고 이어 하기
+AP    그림 bug2 저장 어긋남 | 이어 하기 가방 ContractRing 사라짐
+AP BUG 저장 어긋남 | 이어 하기 가방 ParchmentScrap
+   뜻 앞 [며, 던전에서 등장하는 무기와 방어구에 영향을 주는 것으로 보입니다.  일반적으로 이 장신구는 마법과 상형문자를 _2배_ 더 자주 등장하게 만들며, 무기와 방어구에 부여되는 저주를 _1.5배_ 더 자주 등장하게 합니다. 마법 막대, 반지, 유물에 부여되는 저주는 해당하지 않습니다.  이] 뒤 [며, 던전에서 등장하는 무기와 방어구에 영향을 주는 것으로 보입니다.  이 장신구는 현재 강화 수치에서 마법과 상형문자를 _2배_ 더 자주 등장하게 만들며, 무기와 방어구에 부여되는 저주를 _1.5배_ 더 자주 등장하게 합니다. 마법 막대, 반지, 유물에 부여되는 저주는 해당하지 않습니]
+   층 3/0 SewerLevel 도전 256 영웅 TAMER(어나더)/NONE/null lv6 HP45/45 ready=true
+   앞 동작
+      창 WndSummonBook [이차원 소환서 ¶ 소환됨: 0/2, 능력치 +0% ¶ 0마리 ¶ 전체 ¶ 5 ¶ 4 ¶ 3 ¶ 2 ¶ 1 ¶]
+      단추 WndSummonBook > Cell
+      단추 WndSummonBook > Cell
+      뒤로 WndSummonBook
+      화면 단추 Button
+      창 WndHero [12레벨에 도달하고 두 번째 보스에게서 얻을 수 있는 아이템을 사용하여 더 많은 특성을 해금하십시오. ¶ 2]
+      단추 WndHero > TalentButton
+      창 WndInfoTalent [은닉한 보존식 +1 ¶ _+1:_ 다음에 탐험하는 몇 개의 층 내에서 상자에 보관되어 있는 보급 식량을 최대]
+      뒤로 WndInfoTalent
+      창 WndHero [12레벨에 도달하고 두 번째 보스에게서 얻을 수 있는 아이템을 사용하여 더 많은 특성을 해금하십시오. ¶ 2]
+      단추 WndHero > TalentButton
+      창 WndInfoTalent [성좌의 연계 +1 ¶ _+1:_ 소환사가 근접 공격을 가한 적은 3턴 동안 별자리 표식이 새겨지며, 소환수가]
+      뒤로 WndInfoTalent
+      창 WndHero [12레벨에 도달하고 두 번째 보스에게서 얻을 수 있는 아이템을 사용하여 더 많은 특성을 해금하십시오. ¶ 2]
+      단추 WndHero > IconTab
+      단추 WndHero > IconButton
+      창 WndHeroInfo [소환사 ¶ 소환사는 소환수를 담을 수 있는 _특별한 이차원 소환서_와 한 장의 _소환 주문서_를 가지고 시작]
+      단추 WndHeroInfo > IconTab
+      단추 WndHeroInfo > IconTab
+      단추 WndHeroInfo > IconTab
+      뒤로 WndHeroInfo
+      창 WndHero [레벨 6 의 소환사 ¶ 힘 ¶ 25 ¶ 체력 ¶ 45/45 ¶ 경험치 ¶ 19/35 ¶ 획득한 골드 ¶ 0 ]
+      뒤로 WndHero
+      저장하고 이어 하기
+AP    그림 bug3 저장 어긋남 | 이어 하기 가방 ParchmentScrap
+AP BUG 저장 어긋남 | 이어 하기 가방 SummonTome 새로 생김
+   뜻 앞 [] 뒤 [SummonTome x1 +0 감정 차원 너머의 존재들과 맺은 계약이 기록된 마도서입니다. 소환사는 이 책을 _무기로 장착_할 수 있습니다. 소환한 소환수는 책에 담기며, _담을 수 있는 수에는 제한이 없습니다_. ]
+   층 3/0 SewerLevel 도전 256 영웅 TAMER(어나더)/NONE/null lv6 HP45/45 ready=true
+   앞 동작
+      창 WndSummonBook [이차원 소환서 ¶ 소환됨: 0/2, 능력치 +0% ¶ 0마리 ¶ 전체 ¶ 5 ¶ 4 ¶ 3 ¶ 2 ¶ 1 ¶]
+      단추 WndSummonBook > Cell
+      단추 WndSummonBook > Cell
+      뒤로 WndSummonBook
+      화면 단추 Button
+      창 WndHero [12레벨에 도달하고 두 번째 보스에게서 얻을 수 있는 아이템을 사용하여 더 많은 특성을 해금하십시오. ¶ 2]
+      단추 WndHero > TalentButton
+      창 WndInfoTalent [은닉한 보존식 +1 ¶ _+1:_ 다음에 탐험하는 몇 개의 층 내에서 상자에 보관되어 있는 보급 식량을 최대]
+      뒤로 WndInfoTalent
+      창 WndHero [12레벨에 도달하고 두 번째 보스에게서 얻을 수 있는 아이템을 사용하여 더 많은 특성을 해금하십시오. ¶ 2]
+      단추 WndHero > TalentButton
+      창 WndInfoTalent [성좌의 연계 +1 ¶ _+1:_ 소환사가 근접 공격을 가한 적은 3턴 동안 별자리 표식이 새겨지며, 소환수가]
+      뒤로 WndInfoTalent
+      창 WndHero [12레벨에 도달하고 두 번째 보스에게서 얻을 수 있는 아이템을 사용하여 더 많은 특성을 해금하십시오. ¶ 2]
+      단추 WndHero > IconTab
+      단추 WndHero > IconButton
+      창 WndHeroInfo [소환사 ¶ 소환사는 소환수를 담을 수 있는 _특별한 이차원 소환서_와 한 장의 _소환 주문서_를 가지고 시작]
+      단추 WndHeroInfo > IconTab
+      단추 WndHeroInfo > IconTab
+      단추 WndHeroInfo > IconTab
+      뒤로 WndHeroInfo
+      창 WndHero [레벨 6 의 소환사 ¶ 힘 ¶ 25 ¶ 체력 ¶ 45/45 ¶ 경험치 ¶ 19/35 ¶ 획득한 골드 ¶ 0 ]
+      뒤로 WndHero
+      저장하고 이어 하기
+AP    그림 bug4 저장 어긋남 | 이어 하기 가방 SummonTome 새로 생김
+[GAME] ** 당신은 불구가 되었다!
+[GAME] -- 놀 투척병에 의해 죽었습니다...
+AP 판 4 TAMER 어나더 도전 544
+[GAME] @@ 당신은 던전의 25층으로 올라왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 이제 4마리까지 담을 수 있다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 이제 5마리까지 담을 수 있다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 베테랑 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 이제 6마리까지 담을 수 있다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 마스터 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 최고의 탐험가
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 당신의 방어구가 변화함에 따라, 왕관은 밝게 빛나다가 산산조각나 버렸다!
+[GAME] 껍질을 까는 재미가 있다.
+[GAME] 당신은 갓 소환된 화염 정령을(를) 쓰러뜨렸다.
+[GAME] 당신은 수정 흡혈 박쥐을(를) 쓰러뜨렸다.
+[GAME] @@ 던전의 14층으로 돌아왔다.
+[GAME] 이 음식은 매우 든든했다!
+[GAME] ** 반드시 대상을 선택해야 한다.
+[GAME] 껍질을 까는 재미가 있다.
+[GAME] ** 당신은 마비되었다!
+[GAME] ** 당신은 주술에 걸렸다!
+[GAME] 이 과자는 쫀득하고 달콤했다!
+[GAME] 당신은 바위 골렘을(를) 쓰러뜨렸다.
+[GAME] 당신은 인어을(를) 쓰러뜨렸다.
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] ** 당신의 눈이 멀었다!
+[GAME] ** 당신은 피를 흘린다!
+[GAME] 꿀꺽. 한 모금 만에 끝나 버렸다.
+[GAME] 흡혈의 힘의 큐브을(를) 얻었다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+AP BUG 창 넘침 | WndContract 148.0x121.0 화면 135x300
+   뜻 WndContract 148.0x121.0 화면 135x300
+   층 12/1 MiningLevel 도전 544 영웅 TAMER(어나더)/PACKMASTER/LegendCall lv30 HP103/165 ready=true
+   앞 동작
+      얻음 Berry +0 x1
+      얻음 ModernFoods$CannedHam +0 x1
+      얻음 ScrollOfMetamorphosis +0 x1
+      얻음 Antidote +0 x1
+      얻음 FrenchFries +0 x2
+      얻음 ShockingBrew +0 x1
+      아이템 ForceCube +0 DROP
+      바쁜 중에 칸 누름
+      누름 Bat@870
+      바쁜 중에 칸 누름
+      누름 EvolvedMobs$SkeletonWarrior@918
+      바쁜 중에 칸 누름
+      누름 EvolvedMobs$SkeletonWarrior@918
+      바쁜 중에 칸 누름
+      누름 EvolvedMobs$SkeletonWarrior@918
+      바쁜 중에 칸 누름
+      누름 EvolvedMobs$SkeletonWarrior@918
+      누름 EvolvedMobs$SkeletonWarrior@918
+      누름 EvolvedMobs$SkeletonWarrior@918
+      바쁜 중에 칸 누름
+      화면 단추 AttackIndicator
+      바쁜 중에 칸 누름
+      아이템 SummonTome +0 CONTRACT
+      창 WndContract [계약 ¶ 바칠 주문서를 선택하세요. 주문서 5장마다 소환 주문서 한 장을 얻습니다. (+를 길게 누르면 해당]
+AP    그림 bug5 창 넘침 | WndContract 148.0x121.0 화면 135x300
+AP BUG 창 넘침 | WndContract 148.0x121.0 화면 135x300
+   뜻 WndContract 148.0x121.0 화면 135x300
+   층 12/1 MiningLevel 도전 544 영웅 TAMER(어나더)/PACKMASTER/LegendCall lv30 HP103/165 ready=true
+   앞 동작
+      얻음 ScrollOfMetamorphosis +0 x1
+      얻음 Antidote +0 x1
+      얻음 FrenchFries +0 x2
+      얻음 ShockingBrew +0 x1
+      아이템 ForceCube +0 DROP
+      바쁜 중에 칸 누름
+      누름 Bat@870
+      바쁜 중에 칸 누름
+      누름 EvolvedMobs$SkeletonWarrior@918
+      바쁜 중에 칸 누름
+      누름 EvolvedMobs$SkeletonWarrior@918
+      바쁜 중에 칸 누름
+      누름 EvolvedMobs$SkeletonWarrior@918
+      바쁜 중에 칸 누름
+      누름 EvolvedMobs$SkeletonWarrior@918
+      누름 EvolvedMobs$SkeletonWarrior@918
+      누름 EvolvedMobs$SkeletonWarrior@918
+      바쁜 중에 칸 누름
+      화면 단추 AttackIndicator
+      바쁜 중에 칸 누름
+      아이템 SummonTome +0 CONTRACT
+      창 WndContract [계약 ¶ 바칠 주문서를 선택하세요. 주문서 5장마다 소환 주문서 한 장을 얻습니다. (+를 길게 누르면 해당]
+      단추 WndContract > +
+      창 WndContract [계약 ¶ 바칠 주문서를 선택하세요. 주문서 5장마다 소환 주문서 한 장을 얻습니다. (+를 길게 누르면 해당]
+[GAME] 주문서의 에너지가 소환서에 흡수되었다. (계약 4/5)
+[GAME] ** 당신의 눈이 멀었다!
+[GAME] 당신은 햄을 통째로 베어 물었다. 언젠가 꼭 해 보고 싶었던 일이다.
+[GAME] 흡혈의 힘의 큐브을(를) 얻었다.
+[GAME] -- 반지가 당신의 손가락을 고통스럽게 옥죄였다!
+[GAME] 끔찍하게 쓰다! 하지만 몸은 나아진 것 같다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신의 눈이 멀었다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] -- 손가락이 제멋대로 무기를 움켜쥐었다.
+[GAME] 흡혈의 힘의 큐브을(를) 얻었다.
+[GAME] 물약 보관대을(를) 얻었다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] 양자 창을(를) 얻었다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] 당신은 해골 전사을(를) 쓰러뜨렸다.
+[GAME] 당신은 용 숭배 무녀을(를) 쓰러뜨렸다.
+[GAME] 당신은 흡혈 박쥐을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 트렌트을(를) 쓰러뜨렸다.
+[GAME] 꽝. 손톱 밑에 은박 가루만 남았다.
+[GAME] ** 리퍼 악마가 도약하려고 한다!
+[GAME] ** 당신은 피를 흘린다!
+[GAME] @@ 배지 획득: 초보 몬스터 사냥꾼
+[GAME] 당신은 하수구 뱀을(를) 쓰러뜨렸다.
+[GAME] -- 수정 미믹이 탈출했다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] @@ 던전의 14층으로 돌아왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] 온몸에 수분이 퍼진다!
+[GAME] 경이로운 삼지창을(를) 얻었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 흡혈 박쥐을(를) 쓰러뜨렸다.
+[GAME] 당신은 투구 슬라임을(를) 쓰러뜨렸다.
+[GAME] 아삭! 알싸한 파가 치킨의 기름기를 싹 잡아 준다.
+[GAME] @@ 알 둥지가 부서졌다!
+[GAME] 당신은 알 둥지을(를) 쓰러뜨렸다.
+[GAME] 당신은 새끼 비룡을(를) 쓰러뜨렸다.
+[GAME] 당신은 흡혈 박쥐을(를) 쓰러뜨렸다.
+[GAME] 금화 68개가 장치 속으로 사라졌다.
+[GAME] 당신은 소라게을(를) 쓰러뜨렸다.
+[LWJGL] GLFW_FORMAT_UNAVAILABLE error
+	Description : X11: Failed to convert selection to string
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwGetClipboardString(GLFW.java:4763)
+		org.lwjgl.glfw.GLFW.glfwGetClipboardString(GLFW.java:4790)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.getContents(Lwjgl3Clipboard.java:35)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.hasContents(Lwjgl3Clipboard.java:29)
+		com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput.<init>(WndTextInput.java:165)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton$1.<init>(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.addNote(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.customNote(ItemJournalButton.java:76)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.onClick(ItemJournalButton.java:49)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+		java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+		java.base/java.lang.reflect.Method.invoke(Method.java:569)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.press(AutoPlay.java:2055)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.window(Fuzz.java:227)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.fuzz(Fuzz.java:178)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.tick(Fuzz.java:156)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:174)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.main(Fuzz.java:63)
+AP BUG 창 넘침 | ItemJournalButton$1 147.0x64.0 화면 135x300
+   뜻 ItemJournalButton$1 147.0x64.0 화면 135x300
+   층 12/1 MiningLevel 도전 544 영웅 TAMER(어나더)/PACKMASTER/LegendCall lv30 HP154/154 ready=true
+   앞 동작
+      누름 EvolvedMobs$SteelGnoll@954
+      바쁜 중에 칸 누름
+      누름 Bat@1050
+      바쁜 중에 칸 누름
+      아이템 GoldenCenser +0 USE
+      누름 HermitCrab@956
+      바쁜 중에 칸 누름
+      걸음 1098
+      바쁜 중에 칸 누름
+      옮겨 섬 1028 지형 29
+      아이템 StoneOfBlast +0 THROW
+      칸 고름 981
+      아이템 GoldenCenser +0 DROP
+      화면 단추 Button
+      창 WndJournal [ ¶  ¶  ¶  ¶  ¶  ¶  ¶  ¶  ¶  ¶ ]
+      창 닫기 WndJournal
+      아이템 Hwando +0 THROW
+      칸 고름 794
+      화면 단추 Tool
+      창 WndBag [배낭 ¶ ]
+      단추 WndBag > InventorySlot ParalyticDart
+      창 WndUseItem [행운의 마비 다트 x6 ¶ 이 다트의 끝부분은 뱀뿌리 추출물이 발려 있어 맞은 적을 잠시 동안 기절시킵니다.]
+      단추 WndUseItem > ItemJournalButton
+      창 ItemJournalButton$1 [가방 아이템에 대한 메모 생성 ¶ _행운의 마비 다트_에 작성할 메모 제목: ¶  ¶  ¶ 확인 ¶ 취소 ¶]
+AP    그림 bug6 창 넘침 | ItemJournalButton$1 147.0x64.0 화면 135x300
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] 양자 창을(를) 얻었다.
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] 당신은 이 도구를 어떻게 사용하는지 알지 못한다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 이 도구를 어떻게 사용하는지 알지 못한다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신의 눈이 멀었다!
+[GAME] @@ 던전의 12층으로 돌아왔다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 쫀득! 당신은 떡꼬치의 양념을 입가에 묻혔다.
+[GAME] 당신은 고대 트렌트을(를) 쓰러뜨렸다.
+[GAME] 당신은 번개뿔토끼을(를) 쓰러뜨렸다.
+[GAME] 행운의 마비 다트을(를) 얻었다.
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 숨겨진 소환 함정이(가) 발동했다!
+[GAME] 당신은 놀 주술사을(를) 쓰러뜨렸다.
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] ** 눈보라 혼합물이(가) 얼어붙었다!
+[GAME] ** 당신은 약해진 기분이 든다!
+[GAME] ** 당신 주변에 빈 공간이 없다.
+[GAME] 당신은 놀 주술사을(를) 쓰러뜨렸다.
+[GAME] 눈보라 혼합물을(를) 얻었다.
+[GAME] ** 당신은 불구가 되었다!
+[GAME] 당신은 놀 병정을(를) 쓰러뜨렸다.
+[GAME] @@ 던전의 12층으로 돌아왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 놀 척후병이 경보 북을 향해 달려가고 있다!
+[GAME] ** 어디선가 경보 북이 울리는 소리가 들린다.
+[GAME] 당신은 이 도구를 어떻게 사용하는지 알지 못한다.
+[GAME] 당신은 눈 깜짝할 사이에 이 층의 다른 지역으로 이동했다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 이 도구를 어떻게 사용하는지 알지 못한다.
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 샐러맨더을(를) 쓰러뜨렸다.
+[GAME] 당신은 눈 깜짝할 사이에 이 층의 다른 지역으로 이동했다.
+[GAME] 당신은 놀 척후병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 투척병을(를) 쓰러뜨렸다.
+[GAME] ** 물약이(가) 얼어붙었다!
+[GAME] 물병이 깨지며 안에 든 액체가 무해하게 쏟아졌다.
+[GAME] 당신은 화산 슬라임을(를) 쓰러뜨렸다.
+[GAME] 당신은 번개뿔토끼을(를) 쓰러뜨렸다.
+[GAME] 당신은 이 도구를 어떻게 사용하는지 알지 못한다.
+[GAME] 당신은 이 도구를 어떻게 사용하는지 알지 못한다.
+[GAME] ** 눈보라 혼합물이(가) 얼어붙었다!
+[GAME] 당신은 드워프 수도승을(를) 쓰러뜨렸다.
+[GAME] 당신은 서리 슬라임을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 중독되었다!
+[GAME] ** 당신은 중독되었다!
+[GAME] 당신은 펜리르을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 유니콘을(를) 쓰러뜨렸다.
+[GAME] 당신은 이 도구를 어떻게 사용하는지 알지 못한다.
+[GAME] 당신은 석상 병사을(를) 쓰러뜨렸다.
+[GAME] ** 연약해진 느낌이 들었다!
+[GAME] 가시 망토을(를) 얻었다.
+[GAME] 당신은 악마의 눈을(를) 쓰러뜨렸다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] 투척용 돌을(를) 얻었다.
+[GAME] ** 와이번이 숨을 깊이 들이마셨다!
+[GAME] ** 당신에게 불이 붙었다!
+AP BUG 창 넘침 | WndContract 148.0x103.0 화면 135x300
+   뜻 WndContract 148.0x103.0 화면 135x300
+   층 14/0 GnollEmpireLevel 도전 544 영웅 TAMER(어나더)/PACKMASTER/LegendCall lv30 HP137/154 ready=true
+   앞 동작
+      누름 Eye@1148
+      발밑 HEAP
+      화면 단추 Head
+      창 WndSummonBook [이차원 소환서 ¶ 소환됨: 0/5, 능력치 +0% ¶ 0마리 ¶ 전체 ¶ 5 ¶ 4 ¶ 3 ¶ 2 ¶ 1 ¶]
+      단추 WndSummonBook > 2
+      단추 WndSummonBook > 1
+      단추 WndSummonBook > Cell
+      단추 WndSummonBook > 0
+      창 WndTitledMessage [역소환된 소환수가 남긴, 시간과 공간이 뒤엉켜 굳은 결정입니다. 소환수를 승급시킬 때 _같은 별(2성)의 소]
+      뒤로 WndTitledMessage
+      창 WndSummonBook [이차원 소환서 ¶ 소환됨: 0/5, 능력치 +0% ¶ 0마리 ¶ 전체 ¶ 5 ¶ 4 ¶ 3 ¶ 2 ¶ 1 ¶]
+      뒤로 WndSummonBook
+      아이템 ScrollOfDread +0 READ
+      바쁜 중에 칸 누름
+      버프 Frost → Hero
+      나타남 DragonNestMobs$Wyvern@1150
+      나타남 Elemental$AllyNewBornElemental@1106
+      아이템 WornKey +0 THROW
+      칸 고름 -1
+      아이템 WornKey +0 THROW
+      바쁜 중에 칸 누름
+      누름 Elemental$AllyNewBornElemental@1149
+      아이템 SummonTome +0 CONTRACT
+      창 WndContract [계약 ¶ 바칠 주문서를 선택하세요. 주문서 5장마다 소환 주문서 한 장을 얻습니다. (+를 길게 누르면 해당]
+AP    그림 bug7 창 넘침 | WndContract 148.0x103.0 화면 135x300
+AP BUG 창 넘침 | WndContract 148.0x103.0 화면 135x300
+   뜻 WndContract 148.0x103.0 화면 135x300
+   층 14/0 GnollEmpireLevel 도전 544 영웅 TAMER(어나더)/PACKMASTER/LegendCall lv30 HP137/154 ready=true
+   앞 동작
+      화면 단추 Head
+      창 WndSummonBook [이차원 소환서 ¶ 소환됨: 0/5, 능력치 +0% ¶ 0마리 ¶ 전체 ¶ 5 ¶ 4 ¶ 3 ¶ 2 ¶ 1 ¶]
+      단추 WndSummonBook > 2
+      단추 WndSummonBook > 1
+      단추 WndSummonBook > Cell
+      단추 WndSummonBook > 0
+      창 WndTitledMessage [역소환된 소환수가 남긴, 시간과 공간이 뒤엉켜 굳은 결정입니다. 소환수를 승급시킬 때 _같은 별(2성)의 소]
+      뒤로 WndTitledMessage
+      창 WndSummonBook [이차원 소환서 ¶ 소환됨: 0/5, 능력치 +0% ¶ 0마리 ¶ 전체 ¶ 5 ¶ 4 ¶ 3 ¶ 2 ¶ 1 ¶]
+      뒤로 WndSummonBook
+      아이템 ScrollOfDread +0 READ
+      바쁜 중에 칸 누름
+      버프 Frost → Hero
+      나타남 DragonNestMobs$Wyvern@1150
+      나타남 Elemental$AllyNewBornElemental@1106
+      아이템 WornKey +0 THROW
+      칸 고름 -1
+      아이템 WornKey +0 THROW
+      바쁜 중에 칸 누름
+      누름 Elemental$AllyNewBornElemental@1149
+      아이템 SummonTome +0 CONTRACT
+      창 WndContract [계약 ¶ 바칠 주문서를 선택하세요. 주문서 5장마다 소환 주문서 한 장을 얻습니다. (+를 길게 누르면 해당]
+      단추 WndContract > +
+      창 WndContract [계약 ¶ 바칠 주문서를 선택하세요. 주문서 5장마다 소환 주문서 한 장을 얻습니다. (+를 길게 누르면 해당]
+[GAME] ++ 계약이 맺어져 소환 주문서 1장을 얻었다!
+[GAME] @@ 던전의 12층으로 돌아왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+AP BUG 저장 어긋남 | 이어 하기 가방 ParchmentScrap
+   뜻 앞 [며, 던전에서 등장하는 무기와 방어구에 영향을 주는 것으로 보입니다.  일반적으로 이 장신구는 마법과 상형문자를 _2배_ 더 자주 등장하게 만들며, 무기와 방어구에 부여되는 저주를 _1.5배_ 더 자주 등장하게 합니다. 마법 막대, 반지, 유물에 부여되는 저주는 해당하지 않습니다.  이] 뒤 [며, 던전에서 등장하는 무기와 방어구에 영향을 주는 것으로 보입니다.  이 장신구는 현재 강화 수치에서 마법과 상형문자를 _2배_ 더 자주 등장하게 만들며, 무기와 방어구에 부여되는 저주를 _1.5배_ 더 자주 등장하게 합니다. 마법 막대, 반지, 유물에 부여되는 저주는 해당하지 않습니]
+   층 14/0 GnollEmpireLevel 도전 544 영웅 TAMER(어나더)/PACKMASTER/LegendCall lv30 HP154/154 ready=true
+   앞 동작
+      단추 WndSummonBook > 2
+      단추 WndSummonBook > 1
+      단추 WndSummonBook > Cell
+      단추 WndSummonBook > 0
+      창 WndTitledMessage [역소환된 소환수가 남긴, 시간과 공간이 뒤엉켜 굳은 결정입니다. 소환수를 승급시킬 때 _같은 별(2성)의 소]
+      뒤로 WndTitledMessage
+      창 WndSummonBook [이차원 소환서 ¶ 소환됨: 0/5, 능력치 +0% ¶ 0마리 ¶ 전체 ¶ 5 ¶ 4 ¶ 3 ¶ 2 ¶ 1 ¶]
+      뒤로 WndSummonBook
+      아이템 ScrollOfDread +0 READ
+      바쁜 중에 칸 누름
+      버프 Frost → Hero
+      나타남 DragonNestMobs$Wyvern@1150
+      나타남 Elemental$AllyNewBornElemental@1106
+      아이템 WornKey +0 THROW
+      칸 고름 -1
+      아이템 WornKey +0 THROW
+      바쁜 중에 칸 누름
+      누름 Elemental$AllyNewBornElemental@1149
+      아이템 SummonTome +0 CONTRACT
+      창 WndContract [계약 ¶ 바칠 주문서를 선택하세요. 주문서 5장마다 소환 주문서 한 장을 얻습니다. (+를 길게 누르면 해당]
+      단추 WndContract > +
+      창 WndContract [계약 ¶ 바칠 주문서를 선택하세요. 주문서 5장마다 소환 주문서 한 장을 얻습니다. (+를 길게 누르면 해당]
+      단추 WndContract > 바치기
+      저장하고 이어 하기
+[GAME] 붕괴의 마법 막대을(를) 얻었다.
+[GAME] ** 와이번이 숨을 깊이 들이마셨다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 당신은 갓 소환된 화염 정령을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 새끼 거미을(를) 쓰러뜨렸다.
+[GAME] ** 와이번이 숨을 깊이 들이마셨다!
+[GAME] 당신은 머리부터 먹었다. 몸이 탱글탱글해진 기분이다.
+[GAME] @@ 배지 획득: 초보 미식가
+[GAME] ** 당신은 움직일 수 없다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 와이번이 숨을 깊이 들이마셨다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 당신은 균사 거미을(를) 쓰러뜨렸다.
+[GAME] 다트을(를) 얻었다.
+[GAME] ** 와이번이 숨을 깊이 들이마셨다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] @@ 배지 해금: 능숙한 몬스터 사냥꾼 (한 판에 적 50마리 처치)
+[GAME] 당신은 수정 놀 주술사을(를) 쓰러뜨렸다.
+[GAME] ** 와이번이 숨을 깊이 들이마셨다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 당신은 이 도구를 어떻게 사용하는지 알지 못한다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 미노타우로스을(를) 쓰러뜨렸다.
+[GAME] 당신은 버섯 투사을(를) 쓰러뜨렸다.
+[GAME] ** 와이번이 숨을 깊이 들이마셨다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] @@ 던전의 13층으로 돌아왔다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 당신은 달빛 뿔토끼을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 중독되었다!
+[GAME] ** 소환된 소환수가 없다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 깊은 마법의 잠에 빠졌다.
+[GAME] 당신은 놀 투척대장을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 펜리르을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 탱글! 진짜 포도가 조금 심심하게 느껴진다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 오래된 탐험 일지을(를) 얻었다.
+[GAME] 당신은 검은 슬라임을(를) 쓰러뜨렸다.
+[GAME] ** 빠직! 별이 두 동강 났다... 그래도 달콤하다.
+[GAME] 당신은 숨을 죽이고 별 모양을 떼어 내기 시작했다...
+[GAME] 당신은 서리 슬라임을(를) 쓰러뜨렸다.
+[GAME] 이 빵은 폭신하고 고소했다!
+[GAME] 숨겨진 수호자 함정이(가) 발동했다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] 기사의 장검을(를) 얻었다.
+[GAME] 간장치킨을(를) 얻었다.
+[GAME] @@ 던전의 13층으로 돌아왔다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 고블린을(를) 쓰러뜨렸다.
+[GAME] 당신은 철갑 가시거북을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 피를 흘린다!
+[GAME] 당신은 이 도구를 어떻게 사용하는지 알지 못한다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 석상 병사을(를) 쓰러뜨렸다.
+[GAME] 당신은 이 도구를 어떻게 사용하는지 알지 못한다.
+[GAME] 당신은 파리떼을(를) 쓰러뜨렸다.
+[GAME] 파삭! 설탕 옷이 깨지며 과즙이 터진다!
+[GAME] 당신은 순식간에 한 마리를 비웠다! 왠지 든든하다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 이 도구를 어떻게 사용하는지 알지 못한다.
+[GAME] 당신은 이 도구를 어떻게 사용하는지 알지 못한다.
+[GAME] 숨겨진 수호자 함정이(가) 발동했다!
+[GAME] 숨겨진 약화 함정이(가) 발동했다!
+[GAME] ** 당신은 약해진 기분이 든다!
+[GAME] 당신은 닭다리를 뼈만 남기고 깨끗이 발라 먹었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 파삭! 설탕 옷이 깨지며 과즙이 터진다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] @@ 던전의 13층으로 돌아왔다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] 딜러의 갈퀴을(를) 얻었다.
+[GAME] 당신은 약한 땅 정령을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 이 도구를 어떻게 사용하는지 알지 못한다.
+[GAME] ** 소환된 소환수가 없다.
+[GAME] 슬러시을(를) 얻었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 찌잉! 머리가 얼어붙는 것 같다!
+[GAME] 당신은 놀 경비병을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 이 도구를 어떻게 사용하는지 알지 못한다.
+[GAME] 당신은 이 도구를 어떻게 사용하는지 알지 못한다.
+[GAME] 다트을(를) 얻었다.
+[GAME] 찌잉! 머리가 얼어붙는 것 같다!
+[GAME] @@ 배지 획득: 능숙한 미식가
+[GAME] 주문서의 에너지가 소환서에 흡수되었다. (계약 2/5)
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] 수리검을(를) 얻었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] -- 이 투척 무기는 저주받았다!
+[GAME] 당신은 석상 수호병을(를) 쓰러뜨렸다.
+[GAME] 당신은 트렌트을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 이 도구를 어떻게 사용하는지 알지 못한다.
+[GAME] 당신은 펜리르을(를) 쓰러뜨렸다.
+[GAME] 당신은 유니콘을(를) 쓰러뜨렸다.
+[GAME] 당신은 뿔토끼을(를) 쓰러뜨렸다.
+[GAME] 당신은 고철 갑주 놀을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 중독되었다!
+[GAME] @@ 던전의 12층으로 돌아왔다.
+[GAME] ** 소환된 소환수가 없다.
+[GAME] ++ 숲의 완드 가운데에 바위의 정령이 소환되었다. 이제 정령 탄에 이 정령의 힘이 실린다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 마비되었다!
+[GAME] ** 당신은 피를 흘린다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 하피을(를) 쓰러뜨렸다.
+[GAME] 서리의 물약을(를) 얻었다.
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 프리즘 박쥐을(를) 쓰러뜨렸다.
+[GAME] ++ 숲의 완드에 바위의 정령이 소환되었다.
+[GAME] 당신은 고블린을(를) 쓰러뜨렸다.
+[GAME] 당신은 이 도구를 어떻게 사용하는지 알지 못한다.
+[GAME] 당신은 이 도구를 어떻게 사용하는지 알지 못한다.
+[GAME] ** 당신은 주술에 걸렸다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 개구리 왕을(를) 쓰러뜨렸다.
+[GAME] ** 소환된 소환수가 없다.
+[GAME] ** 당신은 피를 흘린다!
+[GAME] ** 연약해진 느낌이 들었다!
+[GAME] 컵쌀국수을(를) 얻었다.
+[GAME] ** 소환된 소환수가 없다.
+[GAME] ** 당신은 피를 흘린다!
+[GAME] 당신은 놀 궁수을(를) 쓰러뜨렸다.
+[GAME] 당신은 수정 놀 주술사을(를) 쓰러뜨렸다.
+[GAME] ** 서리의 물약이(가) 얼어붙었다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 피를 흘린다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 이 도구를 어떻게 사용하는지 알지 못한다.
+[GAME] 당신은 코카트리스을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 피를 흘린다!
+[GAME] 다트을(를) 얻었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 미노타우로스을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 피를 흘린다!
+[GAME] ** 소환된 소환수가 없다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 흡혈 박쥐을(를) 쓰러뜨렸다.
+[GAME] 당신은 깊은 마법의 잠에 빠졌다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] @@ 던전의 12층으로 돌아왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+AP BUG 저장 어긋남 | 이어 하기 버프 SpiritSwitch 새로 생김
+   뜻 앞 [] 뒤 []
+   층 14/1 MiningLevel 도전 544 영웅 TAMER(어나더)/PACKMASTER/LegendCall lv30 HP114/154 ready=true
+   앞 동작
+      뒤로 WndBag
+      바닥에 놓기
+      아이템 OrnamentalSword +9 UNEQUIP
+      화면 단추 Button
+      창 WndHero [4 티어 ¶ 3 티어 ¶ 2 티어 ¶ 1 티어 ¶ ]
+      단추 WndHero > TalentButton
+      창 WndInfoTalent [소환 훈련 +2 ¶ _+1:_ 새로운 소환수가 _1점_의 훈련 점수를 추가로 가진 채 소환됩니다.  _+2:]
+      뒤로 WndInfoTalent
+      창 WndHero [4 티어 ¶ 3 티어 ¶ 2 티어 ¶ 1 티어 ¶ ]
+      스크롤 칸 누름 WndHero
+      단추 WndHero > TalentButton
+      창 WndInfoTalent [비전의 잉크 +1 ¶ _+1:_ 이차원 소환서에 주문서를 바쳐 소환 주문서를 만들 때, 한 장마다 _10% ]
+      뒤로 WndInfoTalent
+      창 WndHero [4 티어 ¶ 3 티어 ¶ 2 티어 ¶ 1 티어 ¶ ]
+      단추 WndHero > TalentButton
+      창 WndInfoTalent [공명하는 휴식 +2 ¶ _+1:_ 이차원 소환서 안의 소환수가 _1.25배_ 빠르게 회복하며, 쓰러진 소환수]
+      뒤로 WndInfoTalent
+      창 WndHero [4 티어 ¶ 3 티어 ¶ 2 티어 ¶ 1 티어 ¶ ]
+      단추 WndHero > TalentButton
+      창 WndInfoTalent [공명하는 휴식 +2 ¶ _+1:_ 이차원 소환서 안의 소환수가 _1.25배_ 빠르게 회복하며, 쓰러진 소환수]
+      뒤로 WndInfoTalent
+      창 WndHero [4 티어 ¶ 3 티어 ¶ 2 티어 ¶ 1 티어 ¶ ]
+      단추 WndHero > TalentButton
+      저장하고 이어 하기
+AP    그림 bug8 저장 어긋남 | 이어 하기 버프 SpiritSwitch 새로 생김
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 숲의 완드 가운데에서 바위의 정령이(가) 깨어났다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 딸기 파르페을(를) 얻었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 숲의 완드 가운데에서 바위의 정령이(가) 깨어났다.
+[GAME] 당신은 이 도구를 어떻게 사용하는지 알지 못한다.
+[GAME] 숲의 완드 가운데에서 바위의 정령이(가) 깨어났다.
+[GAME] 당신은 이 도구를 어떻게 사용하는지 알지 못한다.
+[GAME] 숲의 완드 가운데에서 바위의 정령이(가) 깨어났다.
+[GAME] 숲의 완드 가운데에서 바위의 정령이(가) 깨어났다.
+[GAME] 숲의 완드 가운데에서 바위의 정령이(가) 깨어났다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 컵쌀국수을(를) 얻었다.
+[GAME] ** 연약해진 느낌이 들었다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 숲의 완드 가운데에서 바위의 정령이(가) 깨어났다.
+[GAME] 숲의 완드 가운데에서 바위의 정령이(가) 깨어났다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 숟가락을 넣을 때마다 새로운 맛이 난다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 소환된 소환수가 없다.
+[GAME] 당신은 숟가락을 펴다가 부러뜨릴 뻔했다. 밥은 든든하다!
+[GAME] @@ 배지 획득: 베테랑 인챈터
+[GAME] 맑은 국물이 속을 달래 준다. 어지러움도 가라앉는 것 같다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 스스로를 겨냥할 수 없다.
+[GAME] 크루아상을(를) 얻었다.
+[GAME] 푸딩이 혀 위에서 사르르 녹았다. 몸이 한결 개운해졌다!
+[GAME] 당신은 이 도구를 어떻게 사용하는지 알지 못한다.
+[GAME] 신비한 송진을(를) 얻었다.
+[GAME] 당신은 단팥빵을 먹으며 괜히 주위를 살폈다.
+AP 판 5 TAMER 어나더 도전 512
+[GAME] @@ 당신은 던전의 25층으로 올라왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 이제 4마리까지 담을 수 있다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 이제 5마리까지 담을 수 있다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 베테랑 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 이제 6마리까지 담을 수 있다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 마스터 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 최고의 탐험가
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 당신의 방어구가 변화함에 따라, 왕관은 밝게 빛나다가 산산조각나 버렸다!
+[GAME] @@ 5성 그림자 암살자 카엘(Lv.2)이(가) 소환되었다!
+[GAME] 당신은 놀 궁수을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 움직일 수 없다!
+[GAME] 당신은 성녀 엘리시아을(를) 쓰러뜨렸다.
+[GAME] @@ 던전의 24층으로 돌아왔다.
+AP BUG 창 넘침 | WndExcaliburSeal 144.0x168.0 화면 135x300
+   뜻 WndExcaliburSeal 144.0x168.0 화면 135x300
+   층 2/0 HallsLevel 도전 512 영웅 TAMER(어나더)/PACKMASTER/ForcedPact lv30 HP155/165 ready=true
+   앞 동작
+      바쁜 중에 칸 누름
+      버프 Blindness → EvolvedMobs$GnollArcher
+      아이템 OilFlask$Plant +0 THROW
+      바쁜 중에 칸 누름
+      나타남 FungalSpinner@592
+      나타남 SummonMob$Minotaur@374
+      아이템 SummonScroll +0 READ
+      아이템 ModernFoods$Pineapple +0 DROP
+      누름 EvolvedMobs$GnollArcher@433
+      누름 FungalSpinner@592
+      누름 FungalSpinner@592
+      아이템 ScrollOfMysticalEnergy +0 READ
+      바닥에 놓기
+      누름 SummonMob$Elysia@497
+      누름 SummonMob$Elysia@497
+      아이템 TrinketCatalyst$RandomTrinket +0 THROW
+      바쁜 중에 칸 누름
+      누름 SummonMob$Elysia@497
+      이동 2/0
+      걸음 639
+      아이템 ContractSeal +0 UNEQUIP
+      걸음 840
+      아이템 Excalibur +1 UNSEAL
+      창 WndExcaliburSeal [봉인된 엑스칼리버 ¶ 부서진 자물쇠: 0/4 강화의 주문서: 0개 보유 (자물쇠마다 2개 필요) 저주 해제의]
+AP    그림 bug9 창 넘침 | WndExcaliburSeal 144.0x168.0 화면 135x300
+[GAME] 당신은 서큐버스을(를) 쓰러뜨렸다.
+[GAME] 당신은 서큐버스을(를) 쓰러뜨렸다.
+[GAME] 당신은 서큐버스을(를) 쓰러뜨렸다.
+[GAME] 주문서의 에너지가 소환서에 흡수되었다. (계약 2/5)
+[GAME] ** 연약해진 느낌이 들었다!
+[GAME] ** 당신은 약해진 기분이 든다!
+AP BUG 창 넘침 | WndExcaliburSeal 144.0x168.0 화면 135x300
+   뜻 WndExcaliburSeal 144.0x168.0 화면 135x300
+   층 2/0 HallsLevel 도전 512 영웅 TAMER(어나더)/PACKMASTER/ForcedPact lv30 HP156/165 ready=true
+   앞 동작
+      창 WndChallenges [도전 ¶ 적대적인 강화 개체들 ¶ 더 악랄한 보스들 ¶ 다이어트 중 ¶ 믿음이 나의 방패라 ¶ 의약공포증 ¶]
+      창 닫기 WndChallenges
+      아이템 MirrorKnife +0 DROP
+      걸음 860
+      걸음 930
+      버프 Amok → Piranha
+      아이템 Waterskin +0 THROW
+      칸 고름 964 EvolvedMobs$CrystalHighShaman
+      누름 Piranha@1030
+      걸음 899
+      바쁜 중에 칸 누름
+      쉼
+      바쁜 중에 칸 누름
+      아이템 ShadeStiletto +0 DROP
+      바쁜 중에 칸 누름
+      누름 PhantomPiranha@1028
+      얻음 Crowbar +0 x1
+      얻음 ElixirOfFeatherFall +0 x1
+      얻음 ArmyStewKit +0 x1
+      얻음 NanoArmor +1 x1
+      얻음 WandOfCorruption +1 x1
+      얻음 SmokeCard +0 x1
+      아이템 Excalibur +1 UNSEAL
+      창 WndExcaliburSeal [봉인된 엑스칼리버 ¶ 부서진 자물쇠: 0/4 강화의 주문서: 0개 보유 (자물쇠마다 2개 필요) 저주 해제의]
+[GAME] 당신은 악마의 눈을(를) 쓰러뜨렸다.
+[GAME] ** 소환된 소환수가 없다.
+[GAME] 물병이 깨지며 안에 든 액체가 무해하게 쏟아졌다.
+[GAME] 당신은 유령 피라냐을(를) 쓰러뜨렸다.
+[GAME] 당신은 거대 피라냐을(를) 쓰러뜨렸다.
+[GAME] ++ 당신은 깃털과도 같이 가벼워짐을 느낀다!
+[GAME] ** 당신은 주술에 걸렸다!
+[GAME] 아삭! 알싸한 파가 치킨의 기름기를 싹 잡아 준다.
+[GAME] @@ 배지 획득: 초보 몬스터 사냥꾼
+[GAME] 당신은 수정 놀 주술사을(를) 쓰러뜨렸다.
+[GAME] 숨겨진 경보 함정이(가) 발동했다!
+[GAME] -- 갑옷이 당신을 고통스럽게 옥죄입니다.
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] ++ 당신은 처형인의 리본을(를) 이차원 소환서에 부착했다.
+[GAME] ++ 그림자 암살자 카엘의 레벨이 3로 올랐다!
+[GAME] 능력치 변화: 체력 +6, 공격력 +24%, 정확성 +2, 회피 +1, 방어력 +0
+[GAME] ++ 그림자 암살자 카엘이(가) 이제 「쌍단검」 기술을 배울 수 있다.
+[GAME] 당신은 서큐버스을(를) 쓰러뜨렸다.
+[GAME] 당신은 사령술사가 일으킨 해골을(를) 쓰러뜨렸다.
+[GAME] 쫀득한 알갱이가 빨대를 타고 올라온다!
+[GAME] ** 리퍼 악마가 도약하려고 한다!
+[GAME] 당신은 요정 여왕을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 피를 흘린다!
+[GAME] 당신은 리퍼 악마을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 중독되었다!
+[GAME] ** 이 무기에는 이미 같은 부착물이 있다.
+[GAME] 벨벳 주머니을(를) 얻었다.
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] 당신은 버섯 기사을(를) 쓰러뜨렸다.
+[GAME] -- 손가락이 제멋대로 무기를 움켜쥐었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 알비노 쥐을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 악마의 눈을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] ** 당신은 불구가 되었다!
+[GAME] ** 고통으로 인해 당신은 수면 욕구에 저항했다.
+[GAME] 당신은 산악 거북을(를) 쓰러뜨렸다.
+[GAME] ** 당신의 눈이 멀었다!
+[GAME] 열 세 잎 클로버을(를) 얻었다.
+[GAME] 당신은 투구 슬라임을(를) 쓰러뜨렸다.
+[GAME] ** 당신의 눈이 멀었다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 서큐버스을(를) 쓰러뜨렸다.
+[GAME] @@ 던전의 24층으로 돌아왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 트렌트을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ++ 그림자 암살자 카엘의 레벨이 4로 올랐다!
+[GAME] 능력치 변화: 체력 +5, 공격력 +24%, 정확성 +1, 회피 +1, 방어력 +1
+[GAME] 당신은 수정 DM-201을(를) 쓰러뜨렸다.
+[GAME] 당신은 파인애플을 손질했다. 껍질과 싸우는 것이 더 힘들었다.
+[GAME] ** 당신은 중독되었다!
+[GAME] 당신은 슬라임 대왕을(를) 쓰러뜨렸다.
+[GAME] 반짝이는 물약을(를) 얻었다.
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] ** 당신은 중독되었다!
+[GAME] ** 고통으로 인해 당신은 수면 욕구에 저항했다.
+[GAME] ** 당신은 약해진 기분이 든다!
+[GAME] @@ 배지 획득: 능숙한 인챈터
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 투척용 도끼을(를) 얻었다.
+[GAME] 당신은 망령을(를) 쓰러뜨렸다.
+[GAME] 당신은 성녀 엘리시아을(를) 쓰러뜨렸다.
+[GAME] ** 고통으로 인해 당신은 수면 욕구에 저항했다.
+[GAME] 당신은 망령을(를) 쓰러뜨렸다.
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] ** 소환된 소환수가 없다.
+[GAME] 당신은 치즈케이크의 뾰족한 끝부터 먹었다.
+[GAME] 물병이 깨지며 안에 든 액체가 무해하게 쏟아졌다.
+[GAME] ** 리퍼 악마가 도약하려고 한다!
+[GAME] ** 당신은 피를 흘린다!
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] 증기 피스톤 망치을(를) 얻었다.
+[GAME] 폭신! 몸까지 가벼워지는 기분이다.
+[GAME] ++ 그림자 암살자 카엘의 레벨이 5로 올랐다!
+[GAME] 능력치 변화: 체력 +6, 공격력 +24%, 정확성 +1, 회피 +1, 방어력 +0
+[GAME] 당신은 리퍼 악마을(를) 쓰러뜨렸다.
+[GAME] 당신은 심연의 슬라임을(를) 쓰러뜨렸다.
+[GAME] 당신은 망령을(를) 쓰러뜨렸다.
+[GAME] 당신은 망령을(를) 쓰러뜨렸다.
+[GAME] ++ 새로운 힘이 당신의 몸을 타고 흘러, 힘이 26로 올랐다!
+[GAME] @@ 배지 해금: 최고의 보디빌더 (기본 힘 수치 20 도달)
+[GAME] 당신은 새끼 거미을(를) 쓰러뜨렸다.
+[GAME] ** 창을 든 놀이 당신을 공격하려고 합니다!
+[GAME] @@ 던전의 22층으로 돌아왔다.
+[GAME] ** 이 층엔 많은 비밀이 숨겨져 있는 것 같다...
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ++ 새로운 힘이 당신의 몸을 타고 흘러, 힘이 27로 올랐다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 비단뱀을(를) 쓰러뜨렸다.
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] ** 당신의 눈이 멀었다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신의 눈이 멀었다!
+[GAME] -- 거대한 게가 거대한 집게발로 공격을 막았다.
+[GAME] ** 당신의 눈이 멀었다!
+[GAME] ** 당신의 눈이 멀었다!
+[GAME] -- 거대한 게가 거대한 집게발로 공격을 막았다.
+[GAME] 숨겨진 소환 함정이(가) 발동했다!
+[GAME] 당신은 파인애플을 손질했다. 껍질과 싸우는 것이 더 힘들었다.
+[GAME] 크아악! 입에서 불을 뿜을 수 있을 것 같다!
+[GAME] @@ 배지 획득: 초보 미식가
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 악마의 눈을(를) 쓰러뜨렸다.
+[GAME] 새우버거을(를) 얻었다.
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] @@ 던전의 22층으로 돌아왔다.
+[GAME] ** 이 층엔 많은 비밀이 숨겨져 있는 것 같다...
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 소환된 소환수가 없다.
+[GAME] ** 당신은 주술에 걸렸다!
+[GAME] 새우버거을(를) 얻었다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ++ 새로운 힘이 당신의 몸을 타고 흘러, 힘이 28로 올랐다!
+[GAME] 바삭한 패티 사이로 새우가 통통 씹힌다!
+[GAME] 바나나을(를) 얻었다.
+[GAME] 숨겨진 발화 함정이(가) 발동했다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 연약해진 느낌이 들었다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 달콤한 기운이 온몸에 퍼진다!
+[GAME] 짜릿한 원형 방패을(를) 얻었다.
+[GAME] 숨겨진 발화 함정이(가) 발동했다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 숨겨진 발화 함정이(가) 발동했다!
+[GAME] ** 당신은 무언가를 눈치챘다.
+[GAME] ** 소환된 소환수가 없다.
+[GAME] ** 소환된 소환수가 없다.
+[GAME] 당신은 파인애플을 손질했다. 껍질과 싸우는 것이 더 힘들었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 망가진 카드덱을(를) 얻었다.
+[GAME] 당신은 악마의 눈을(를) 쓰러뜨렸다.
+[GAME] 당신은 별빛 마녀 루나리스을(를) 쓰러뜨렸다.
+[GAME] 당신은 파인애플을 손질했다. 껍질과 싸우는 것이 더 힘들었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 치즈를 실처럼 가늘게 찢는 데에 온 정신을 쏟았다.
+[GAME] 사진과는 다르지만, 배고픈 새벽에는 이만한 것이 없다.
+[GAME] ** 소환된 소환수가 없다.
+[GAME] @@ 당신은 유리와 돌로 이루어진 밝고 시끄러운 도시 한가운데에서 정신을 차렸다. 아무래도 이곳이 현대 세계인 것 같다. 길 건너편에 있는 _금은방_에서 금화를 이 세계의 돈으로 교환할 수 있을 것 같다.
+[GAME] @@ 던전의 22층으로 돌아왔다.
+[GAME] ** 소환된 소환수가 없다.
+[GAME] 살이 뼈에서 스르르 떨어진다! 온몸에 힘이 솟는다!
+[GAME] 당신은 프레첼의 매듭을 이로 풀었다.
+[GAME] -- 치킨집 사장: "조심하세요! 마지막 경고입니다." 
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ++ +2 특성 포인트!
+[GAME] 사진과는 다르지만, 배고픈 새벽에는 이만한 것이 없다.
+[GAME] @@ 배지 획득: 능숙한 미식가
+[GAME] 원형 방패을(를) 얻었다.
+[GAME] 이 음식은 쫄깃하고 고소했다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] -- 상점 주인이 달아났다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] 원형 방패을(를) 얻었다.
+[GAME] 이 음식은 쫄깃하고 고소했다!
+[GAME] 정령의 잉걸불을(를) 얻었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 감바스 밀키트을(를) 얻었다.
+[GAME] ** 당신은 약해진 기분이 든다!
+[GAME] @@ 던전의 22층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 이 층엔 많은 비밀이 숨겨져 있는 것 같다...
+[GAME] 성서을(를) 얻었다.
+[GAME] ** 당신은 중독되었다!
+[GAME] @@ 배지 획득: 능숙한 몬스터 사냥꾼
+[GAME] 당신은 버섯 군주을(를) 쓰러뜨렸다.
+[GAME] 정령의 잉걸불을(를) 얻었다.
+[GAME] 이 음식은 쫄깃하고 고소했다!
+[GAME] 이 음식은 쫄깃하고 고소했다!
+[GAME] 당신은 악마의 눈을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 직감의 돌을(를) 얻었다.
+[GAME] 이 음식은 쫄깃하고 고소했다!
+[GAME] @@ 던전의 22층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 이 층엔 많은 비밀이 숨겨져 있는 것 같다...
+AP BUG 저장 어긋남 | 이어 하기 가방 SummonTome 새로 생김
+   뜻 앞 [] 뒤 [SummonTome x1 +0 감정 차원 너머의 존재들과 맺은 계약이 기록된 마도서입니다. 소환사는 이 책을 _무기로 장착_할 수 있습니다. 소환한 소환수는 책에 담기며, _담을 수 있는 수에는 제한이 없습니다_. ]
+   층 4/0 HallsLevel 도전 512 영웅 TAMER(어나더)/PACKMASTER/ForcedPact lv30 HP166/177 ready=true
+   앞 동작
+      단추 WndHero > TalentButton
+      창 WndInfoTalent [큰 무리 +2 ¶ _+1:_ 무리 지휘관이 한 번에 꺼낼 수 있는 동료의 수가 _1마리_ 증가합니다.  _+]
+      뒤로 WndInfoTalent
+      창 WndHero [4 티어 ¶ 3 티어 ¶ 2 티어 ¶ 1 티어 ¶ ]
+      단추 WndHero > TalentButton
+      창 WndInfoTalent [별빛 성장 +1 ¶ _+1:_ 이차원 소환서 안에서 쉬고 있는 소환수도 경험치의 _15%_를 얻습니다.  _]
+      뒤로 WndInfoTalent
+      창 WndHero [4 티어 ¶ 3 티어 ¶ 2 티어 ¶ 1 티어 ¶ ]
+      스크롤 칸 누름 WndHero
+      창 WndInfoBuff [배부름 ¶ 당신은 매우 배부르며, 만족감을 느끼고 있습니다.  배부른 상태에서, 당신은 허기가 지지 않으며,]
+      뒤로 WndInfoBuff
+      창 WndHero [4 티어 ¶ 3 티어 ¶ 2 티어 ¶ 1 티어 ¶ ]
+      단추 WndHero > TalentButton
+      창 WndInfoTalent [별빛 성장 +1 ¶ _+1:_ 이차원 소환서 안에서 쉬고 있는 소환수도 경험치의 _15%_를 얻습니다.  _]
+      뒤로 WndInfoTalent
+      창 WndHero [4 티어 ¶ 3 티어 ¶ 2 티어 ¶ 1 티어 ¶ ]
+      단추 WndHero > TalentButton
+      창 WndInfoTalent [무리 사냥 ¶ _+1:_ 대상의 2타일 이내에 다른 동료가 있으면, 동료의 공격이 _10%_의 추가 피해를 ]
+      뒤로 WndInfoTalent
+      창 WndHero [4 티어 ¶ 3 티어 ¶ 2 티어 ¶ 1 티어 ¶ ]
+      단추 WndHero > TalentButton
+      아이템 DragonBreathStaff +0 THROW
+      칸 고름 1672
+      저장하고 이어 하기
+[GAME] 당신은 리퍼 악마을(를) 쓰러뜨렸다.
+[GAME] 당신은 코볼트을(를) 쓰러뜨렸다.
+[GAME] 상큼하다! 과육이 톡톡 씹힌다.
+[GAME] ** 소환된 소환수가 없다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] @@ 당신은 유리와 돌로 이루어진 밝고 시끄러운 도시 한가운데에서 정신을 차렸다. 아무래도 이곳이 현대 세계인 것 같다. 길 건너편에 있는 _금은방_에서 금화를 이 세계의 돈으로 교환할 수 있을 것 같다.
+[GAME] @@ 던전의 22층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] 이번에는 김이 찢어지지 않았다! 작은 승리다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 이 도구를 어떻게 사용하는지 알지 못한다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] @@ 던전의 22층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 이 층엔 많은 비밀이 숨겨져 있는 것 같다...
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 참치마요 삼각김밥을(를) 얻었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] @@ 던전의 25층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 균사 거미을(를) 쓰러뜨렸다.
+[GAME] 당신은 고블린 대주술사을(를) 쓰러뜨렸다.
+[GAME] ** 카드의 충전량이 부족하다. 보스를 처치하면 충전될 것이다.
+[GAME] 당신은 이 도구를 어떻게 사용하는지 알지 못한다.
+[GAME] 파인애플을(를) 얻었다.
+[GAME] 영웅의 판금 갑옷을(를) 얻었다.
+[GAME] 전격 혼합물을(를) 얻었다.
+[GAME] @@ 던전의 13층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] -- 성소의 수호 거상: "...걸음을 멈춰라. 천 년 동안, 이 문을 넘은 자는 없었다." 
+[GAME] ** 거상의 갑주에 룬이 떠오르자, 네 곳의 룬 거울 수호상이 빛나기 시작했다.
+[GAME] ** 등 뒤의 문이 무너져 내린 돌에 막혔다!
+[GAME] ** 집을만한 것이 없다.
+[GAME] ++ 광선이 룬 거울을 향하고 있다! 피하면 거상에게 반사될 것이다.
+[GAME] ** 거상의 핵이 빛을 모으고 있다! 표시된 곳에서 벗어나야 한다.
+[GAME] 속박의 미늘 갑옷을(를) 얻었다.
+[GAME] -- 성소의 수호 거상: "룬이... 나를... 등지는가..." 
+[GAME] ++ 룬 거울이 광선을 반사하여 거상의 핵이 과부하되었다! 갑주가 해제되었으니 지금 공격해야 한다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 이곳에서는 카드를 사용할 수 없다.
+[GAME] 당신은 검은 슬라임을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 마비되었다!
+[GAME] ** 연약해진 느낌이 들었다!
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] 당신은 이 도구를 어떻게 사용하는지 알지 못한다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 이 도구를 어떻게 사용하는지 알지 못한다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 거상이 바위를 들어 올렸다! 두 턴 뒤 표시된 곳에 떨어질 것이다.
+[GAME] 당신은 이미 최대 체력입니다.
+[GAME] 숨겨진 수호자 함정이(가) 발동했다!
+[GAME] 당신은 석상 수호병을(를) 쓰러뜨렸다.
+[GAME] ** 거상의 핵이 빛을 모으고 있다! 표시된 곳에서 벗어나야 한다.
+[GAME] ** 거상이 바위를 들어 올렸다! 두 턴 뒤 표시된 곳에 떨어질 것이다.
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] 당신은 이 도구를 어떻게 사용하는지 알지 못한다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 저주받은 영혼을(를) 쓰러뜨렸다.
+[GAME] 이차원 소환서을(를) 얻었다.
+[GAME] ** 창을 든 놀이 당신을 공격하려고 합니다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 당신은 이 도구를 어떻게 사용하는지 알지 못한다.
+[GAME] 당신은 석상 수호병을(를) 쓰러뜨렸다.
+[GAME] ++ 당신 주변에서 풀이 마구 자라났다!
+[GAME] ** 뭔가 타는 냄새가 나는데...
+[GAME] ** 당신은 움직일 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 이곳에서는 카드를 사용할 수 없다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 놀 추방자을(를) 쓰러뜨렸다.
+[GAME] 당신은 이 도구를 어떻게 사용하는지 알지 못한다.
+[GAME] 당신은 이 도구를 어떻게 사용하는지 알지 못한다.
+[GAME] 당신은 치즈를 실처럼 가늘게 찢는 데에 온 정신을 쏟았다.
+[GAME] 당신은 국물까지 전부 마셨다.
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] ** 이곳에서는 카드를 사용할 수 없다.
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] @@ 던전의 13층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+AP BUG 저장 어긋남 | 이어 하기 가방 SummonVault 사라짐
+   뜻 앞 [SummonVault x1 +0 감정 소환사가 소환한 소환수들이 담겨 있는 마도서입니다. _담을 수 있는 수에는 제한이 없으며_, 한 번에 _5마리_까지 꺼내어 함께 싸울 수 있습니다.  쓰러진 소환수는 책 속에서 ] 뒤 []
+   층 13/8 SanctuaryBossLevel 도전 512 영웅 TAMER(어나더)/PACKMASTER/ForcedPact lv30 HP112/177 ready=true
+   앞 동작
+      아이템 WandKit +0 CRAFT
+      아이템 GreatDragonBlade +0 THROW
+      칸 고름 -1
+      아이템 WandKit +0 CRAFT
+      아이템 ModernFoods$StringCheese +0 EAT
+      바쁜 중에 칸 누름
+      화면 단추 BuffButton
+      창 WndInfoBuff [연소 ¶ 몸에 불이 붙는 것만큼 고통스러운 게 또 있을까요?  불이 붙으면 물에 들어가거나 꺼질 때까지 턴마]
+      뒤로 WndInfoBuff
+      나타남 FungalSentry@737
+      나타남 SummonMob$MountainTurtle@873
+      나타남 RuneSentinel@516
+      화면 단추 Tool
+      누름 EvolvedMobs$FiddlerCrab@784
+      아이템 CupRamen +0 EAT
+      바쁜 중에 칸 누름
+      아이템 CrimsonGrail +0 DROP
+      누름 RuneSentinel@604
+      누름 Brute@694
+      바쁜 중에 칸 누름
+      아이템 DimensionTicket +0 USE
+      누름 RuneSentinel@604
+      바쁜 중에 칸 누름
+      저장하고 이어 하기
+AP    그림 bug10 저장 어긋남 | 이어 하기 가방 SummonVault 사라짐
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] ** 이곳에서는 카드를 사용할 수 없다.
+[GAME] 당신은 놀 병정을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 이 도구를 어떻게 사용하는지 알지 못한다.
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] 당신은 이 도구를 어떻게 사용하는지 알지 못한다.
+[GAME] 당신은 골렘을(를) 쓰러뜨렸다.
+[GAME] @@ 배지 획득: 베테랑 인챈터
+[GAME] ** 이곳에서는 카드를 사용할 수 없다.
+[GAME] 당신은 용 숭배 무녀을(를) 쓰러뜨렸다.
+[GAME] ** 거상의 핵이 빛을 모으고 있다! 표시된 곳에서 벗어나야 한다.
+[GAME] ** 이곳에서는 카드를 사용할 수 없다.
+[GAME] ** 거상이 바위를 들어 올렸다! 두 턴 뒤 표시된 곳에 떨어질 것이다.
+[GAME] 당신은 빨대를 포기하고 컵째 마셨다. 머리가 띵하다!
+[GAME] @@ 배지 해금: 베테랑 미식가 (한 판에 음식 30번 섭취)
+[GAME] ** 소환된 소환수가 없다.
+[GAME] ** 거상의 핵이 빛을 모으고 있다! 표시된 곳에서 벗어나야 한다.
+[GAME] ** 거상이 바위를 들어 올렸다! 두 턴 뒤 표시된 곳에 떨어질 것이다.
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+AP END 시간 판 5 동작 2630 저장 12 한 일 {갑옷 ForcedPact=1, 갑옷 LegendCall=1, 걸음=109, 공격·말 걸기=600, 빠른 기술 SpiritSwitch=8, 쉼=102, 아이템 동작=807, 옮겨 섬=66, 이동=9, 저장=11, 전직 PACKMASTER=3, 죽음=2, 줍기=61, 창 Alchemize$WndAlchemizeItem=1, 창 ClassArmor$1=2, 창 EtherClay$4=2, 창 EtherClay$5=2, 창 FragmentShift=1, 창 GameScene$10=2, 창 Ghost$3$1=1, 창 ItemJournalButton$1=1, 창 MeleeWeapon$1=2, 창 MenuPane$JournalButton$1=2, 창 ModernClerk$3=15, 창 Potion$2=2, 창 Potion$3=2, 창 PotionOfDivineInspiration$1=1, 창 ScrollOfMetamorphosis$WndMetamorphChoose=1, 창 ScrollOfMetamorphosis$WndMetamorphReplace=1, 창 Shopkeeper$3$1=3, 창 TippedDart$1=6, 창 Toolbar$7$1=2, 창 WndBag=43, 창 WndChallenges=6, 창 WndChooseAbility=1, 창 WndContract=224, 창 WndCorruptedInfo=50, 창 WndCrystalMerge=1, 창 WndExcaliburSeal=4, 창 WndGame=6, 창 WndHero=160, 창 WndHeroInfo=20, 창 WndInfoBuff=75, 창 WndInfoCell=2, 창 WndInfoItem=2, 창 WndInfoMob=5, 창 WndInfoTalent=113, 창 WndJournal=14, 창 WndModernBuy=15, 창 WndModernShop=34, 창 WndQuest=3, 창 WndSummonBook=49, 창 WndSummonBook$6=3, 창 WndTamer$WndPartner=7, 창 WndTamer$WndTeach=11, 창 WndTitledMessage=38, 창 WndTradeItem=6, 창 WndUseItem=6, 칸 고름=193, 화면 단추=160}
+   합 1 창 넘침 | ItemJournalButton$1 147.0x64.0 화면 135x300
+   합 9 창 넘침 | WndContract 148.0x121.0 화면 135x300
+   합 193 창 넘침 | WndContract 148.0x93.0 화면 135x300
+   합 1 저장 어긋남 | 이어 하기 가방 ContractRing 사라짐
+   합 1 저장 어긋남 | 이어 하기 가방 SummonVault 사라짐
+   합 2 저장 어긋남 | 이어 하기 가방 ParchmentScrap
+   합 22 창 넘침 | WndContract 148.0x103.0 화면 135x300
+   합 4 창 넘침 | WndExcaliburSeal 144.0x168.0 화면 135x300
+   합 2 저장 어긋남 | 이어 하기 가방 SummonTome 새로 생김
+   합 1 저장 어긋남 | 이어 하기 버프 SpiritSwitch 새로 생김
+AP FUZZ play:10:0 씨앗 -474191632 6.0분
+[Controllers] added manager for application, 1 managers active
+AP 이름 없는 아이템(건너뜀) HolyLance$HolyLanceVFX
+AP 이름 없는 아이템(건너뜀) GnollGeomancer$Boulder
+AP 그림 없는 몹(건너뜀) DirectableAlly
+AP 이름 없는 아이템(건너뜀) WandOfRegrowth$Dewcatcher$Seed
+AP 이름 없는 아이템(건너뜀) WandOfRegrowth$Seedpod$Seed
+AP 종류 아이템 690 몹 320 버프 424
+[GAME] @@ 던전의 13층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 그림자 슬라임을(를) 쓰러뜨렸다.
+[GAME] ** 연약해진 느낌이 들었다!
+[GAME] 당신은 문제집을 끝까지 풀었다. 조금 똑똑해진 것 같다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 이번에는 김이 찢어지지 않았다! 작은 승리다.
+[GAME] 당신은 호두과자를 한 알씩 입에 던져 넣었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 이곳에서는 카드를 사용할 수 없다.
+[GAME] ** 당신은 약해진 기분이 든다!
+[GAME] 망고을(를) 얻었다.
+[GAME] ** 이곳에서는 카드를 사용할 수 없다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 이곳에서는 카드를 사용할 수 없다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 수정 놀 주술사을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 이곳에서는 카드를 사용할 수 없다.
+[GAME] 바삭! 앗 뜨거워! 당신은 군만두를 입안에서 굴렸다.
+[GAME] ** 거상의 핵이 빛을 모으고 있다! 표시된 곳에서 벗어나야 한다.
+[GAME] ** 이곳에서는 카드를 사용할 수 없다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 사령술사가 일으킨 해골을(를) 쓰러뜨렸다.
+[GAME] 당신은 석상 병사을(를) 쓰러뜨렸다.
+[GAME] 당신은 이 도구를 어떻게 사용하는지 알지 못한다.
+[GAME] 겉은 바삭하고 속은 뜨끈하다!
+[GAME] 찌잉! 머리가 얼어붙는 것 같다!
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 이곳에서는 카드를 사용할 수 없다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 서큐버스을(를) 쓰러뜨렸다.
+[GAME] ++ 당신은 피의 매듭을(를) 당파에 부착했다.
+[GAME] ** 이곳에서는 카드를 사용할 수 없다.
+[GAME] ** 당신은 에너지로 가득 찼다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 이곳에서는 카드를 사용할 수 없다.
+[GAME] 당신은 이 도구를 어떻게 사용하는지 알지 못한다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 팡! 당신은 우산을 펼쳐 들었다. 어디든 뛰어내릴 수 있을 것 같다.
+[GAME] 당신은 심연의 슬라임을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 하수구 게을(를) 쓰러뜨렸다.
+[GAME] ** 이곳에서는 카드를 사용할 수 없다.
+[GAME] 점이 찍힌 것이 고기였다. 이번에는 제대로 골랐다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 이곳에서는 카드를 사용할 수 없다.
+[GAME] ** 이곳에서는 카드를 사용할 수 없다.
+[GAME] ** 이곳에서는 카드를 사용할 수 없다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 소환된 소환수가 없다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 이 도구를 어떻게 사용하는지 알지 못한다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 양꼬치를 쯔란에 굴려 먹었다. 힘이 솟는다!
+[GAME] 당신은 이 도구를 어떻게 사용하는지 알지 못한다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 이 도구를 어떻게 사용하는지 알지 못한다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 거상이 바위를 들어 올렸다! 두 턴 뒤 표시된 곳에 떨어질 것이다.
+[GAME] ** 거상의 핵이 빛을 모으고 있다! 표시된 곳에서 벗어나야 한다.
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] ** 이곳에서는 카드를 사용할 수 없다.
+[GAME] ** 거상이 바위를 들어 올렸다! 두 턴 뒤 표시된 곳에 떨어질 것이다.
+[GAME] ** 거상의 핵이 빛을 모으고 있다! 표시된 곳에서 벗어나야 한다.
+[GAME] ** 당신은 피를 흘린다!
+[GAME] ** 거상이 바위를 들어 올렸다! 두 턴 뒤 표시된 곳에 떨어질 것이다.
+[GAME] 당신은 이 도구를 어떻게 사용하는지 알지 못한다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 이 도구를 어떻게 사용하는지 알지 못한다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 이곳에서는 카드를 사용할 수 없다.
+[GAME] ** 이곳에서는 카드를 사용할 수 없다.
+[GAME] 당신은 흡혈 박쥐을(를) 쓰러뜨렸다.
+[GAME] ** 이곳에서는 카드를 사용할 수 없다.
+AP 판 2 TAMER 어나더 도전 128
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 피를 흘린다!
+[GAME] -- 당신은 과다출혈로 죽었다...
+AP 판 3 TAMER 어나더 도전 128
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 이제 4마리까지 담을 수 있다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] @@ 배지 획득: 초보 인챈터
+[GAME] 벨벳 주머니을(를) 얻었다.
+[GAME] @@ 던전의 15층으로 돌아왔다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] 즉석 복권을(를) 얻었다.
+[GAME] -- DM-300: "무단 침입자 감지!" 
+[GAME] 천 갑옷을(를) 얻었다.
+[GAME] 꽝. 두 개까지는 맞았는데...
+[GAME] ** 당신은 마비되었다!
+[GAME] 꿀꺽. 한 모금 만에 끝나 버렸다.
+[GAME] ** DM-300이 노출된 전력관의 동력을 충전하여 방어막을 생성했다!
+[GAME] ** 당신은 마비되었다!
+[GAME] @@ 배지 획득: 점수 경쟁 풋내기
+[GAME] -- DM-300에 의해 죽었습니다...
+AP 판 4 TAMER 어나더 도전 256
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 이제 4마리까지 담을 수 있다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 이제 5마리까지 담을 수 있다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 베테랑 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 이제 6마리까지 담을 수 있다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 마스터 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 최고의 탐험가
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 쥐 대왕의 앞발이 밝게 빛나며 당신의 갑옷이 변화했다!
+[GAME] 벨벳 주머니을(를) 얻었다.
+[GAME] @@ 던전의 20층으로 돌아왔다.
+[GAME] -- 드워프 제왕: "무엄하도다! 네놈이 감히 누구한테 덤비는가!" 
+[GAME] 당신은 가장자리를 한 바퀴 핥은 뒤에 베어 물었다.
+[GAME] -- 드워프 제왕: "피를 바치거라, 노예들아!" 
+[GAME] -- 드워프 제왕: "놈을 방해해라, 노예들아!" 
+[GAME] -- 드워프 제왕: "피를 바치거라, 노예들아!" 
+[GAME] ** 장비가 약해진 느낌을 받았다!
+[GAME] 손끝까지 따뜻해진다.
+[GAME] -- 드워프 제왕: "피를 바치거라, 노예들아!" 
+[GAME] -- 드워프 제왕: "놈을 방해해라, 노예들아!" 
+[GAME] -- 이 투척 무기는 저주받았다!
+[GAME] -- 드워프 제왕: "피를 바치거라, 노예들아!" 
+[GAME] -- 드워프 제왕: "놈을 해치워라, 노예들아!" 
+[GAME] -- 드워프 제왕: "너희들의 정수가 필요하다, 노예들아!" 
+[GAME] ** 소환된 소환수가 없다.
+[GAME] ** 소환된 소환수가 없다.
+[GAME] 당신은 빵을 갈라 크림을 고르게 펴 발랐다.
+[GAME] -- 드워프 제왕: "놈을 해치워라, 노예들아!" 
+[GAME] ** 소환된 소환수가 없다.
+[GAME] 당신은 너겟을 소스에 푹 찍어 먹었다!
+[GAME] -- 드워프 제왕: "놈을 해치워라, 노예들아!" 
+[GAME] -- 드워프 제왕: "너희들의 정수가 필요하다, 노예들아!" 
+[GAME] @@ 던전의 20층으로 돌아왔다.
+[GAME] -- 드워프 제왕: "놈을 방해해라, 노예들아!" 
+[GAME] -- 드워프 제왕: "너희들의 정수가 필요하다, 노예들아!" 
+[GAME] ++ 당신의 무기는 어둠 속에서 빛났다!
+[GAME] -- 드워프 제왕: "놈을 해치워라, 노예들아!" 
+[GAME] -- 드워프 제왕: "놈을 방해해라, 노예들아!" 
+[GAME] ++ 당신의 무기는 어둠 속에서 빛났다!
+[GAME] 아삭! 입안이 개운해졌다.
+[GAME] -- 드워프 제왕: "피를 바치거라, 노예들아!" 
+[GAME] 당신은 붕어빵을 꼬리부터 먹었다. 슈크림이 주르륵 흘렀다!
+[GAME] -- 드워프 제왕: "놈을 해치워라, 노예들아!" 
+[GAME] @@ 배지 획득: 점수 경쟁 숙련자
+[GAME] -- 드워프 구울에 의해 죽었습니다...
+AP 판 5 TAMER 어나더 도전 256
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] 당신은 주머니쥐을(를) 쓰러뜨렸다.
+[GAME] -- 구울 놀에 의해 죽었습니다...
+AP 판 6 TAMER 어나더 도전 640
+[GAME] @@ 당신은 던전의 25층으로 올라왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 이제 4마리까지 담을 수 있다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 이제 5마리까지 담을 수 있다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] @@ 던전의 16층으로 돌아왔다.
+[GAME] ** 이 층엔 많은 비밀이 숨겨져 있는 것 같다...
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ++ 1성 요정(Lv.11)이(가) 소환되었다!
+[GAME] ++ 당신의 갑옷은 어둠 속에서 빛났다!
+[GAME] 당신은 코카트리스을(를) 쓰러뜨렸다.
+[GAME] 당신은 수정 흡혈 박쥐을(를) 쓰러뜨렸다.
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 영원의 눈을(를) 얻었다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] 당신은 약한 땅 정령을(를) 쓰러뜨렸다.
+[GAME] 숨겨진 소환 함정이(가) 발동했다!
+[GAME] ** 소환된 소환수가 없다.
+[GAME] -- 손가락이 제멋대로 무기를 움켜쥐었다.
+[GAME] 당신은 사령술사가 일으킨 해골을(를) 쓰러뜨렸다.
+[GAME] 언월도을(를) 얻었다.
+[GAME] 당신은 이 도구를 어떻게 사용하는지 알지 못한다.
+[GAME] ++ 당신은 서리 방울을(를) 언월도에 부착했다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 소환된 소환수가 없다.
+[GAME] 당신은 감자튀김을 한 움큼씩 집어 먹었다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 서리 부적을(를) 얻었다.
+[GAME] 당신은 이 도구를 어떻게 사용하는지 알지 못한다.
+[GAME] 당신은 골렘을(를) 쓰러뜨렸다.
+[GAME] 서리 방울을(를) 얻었다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 그 적에게 매혹되어 있어 공격할 수 없다.
+[GAME] ** 당신은 그 적에게 매혹되어 있어 공격할 수 없다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] 글레이브을(를) 얻었다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 그 적에게 매혹되어 있어 공격할 수 없다.
+[GAME] 당신은 불꽃 슬라임을(를) 쓰러뜨렸다.
+[GAME] @@ 배지 획득: 베테랑 인챈터
+[GAME] 이차원 소환서을(를) 얻었다.
+[GAME] ** 같은 유물 아이템 두 개를 동시에 착용할 수 없습니다.
+[GAME] ++ 요정의 레벨이 12로 올랐다!
+[GAME] 능력치 변화: 체력 +5, 공격력 +20%, 정확성 +1, 회피 +2, 방어력 +1
+[GAME] 당신은 골렘을(를) 쓰러뜨렸다.
+[GAME] ++ 당신의 소환서가 더욱 강해졌다! 소환수의 최대 체력과 공격력이 0% 증가한다.
+[GAME] ++ 당신의 소환서가 더욱 강해졌다! 소환수의 최대 체력과 공격력이 0% 증가한다.
+[GAME] ++ 당신의 소환서가 더욱 강해졌다! 소환수의 최대 체력과 공격력이 0% 증가한다.
+[GAME] ++ 당신의 소환서가 더욱 강해졌다! 소환수의 최대 체력과 공격력이 0% 증가한다.
+[GAME] ++ 당신의 소환서가 더욱 강해졌다! 소환수의 최대 체력과 공격력이 0% 증가한다.
+[GAME] ++ 당신의 소환서가 더욱 강해졌다! 소환수의 최대 체력과 공격력이 0% 증가한다.
+[GAME] ++ 당신의 소환서가 더욱 강해졌다! 소환수의 최대 체력과 공격력이 0% 증가한다.
+[GAME] ++ 당신의 소환서가 더욱 강해졌다! 소환수의 최대 체력과 공격력이 0% 증가한다.
+[GAME] ++ 당신의 소환서가 더욱 강해졌다! 소환수의 최대 체력과 공격력이 0% 증가한다.
+[GAME] ++ 당신의 소환서가 더욱 강해졌다! 이제 _차원 결속_을 사용할 수 있다.
+[GAME] ** 당신의 해시계에 그림자가 드리워져 있지 않으며, 불안함이 느껴집니다.
+[GAME] @@ 던전의 16층으로 돌아왔다.
+[GAME] ** 이 층엔 많은 비밀이 숨겨져 있는 것 같다...
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신의 해시계에 그림자가 드리워져 있지 않으며, 불안함이 느껴집니다.
+AP BUG 저장 어긋남 | 이어 하기 가방 SummonTome
+   뜻 앞 [SummonTome x1 +0 감정 차원 너머의 존재들과 맺은 계약이 기록된 마도서입니다. 소환사는 이 책을 _무기로 장착_할 수 있습니다. 소환한 소환수는 책에 담기며, _담을 수 있는 수에는 제한이 없습니다_. 현재 1마리의 소환수가 담겨] 뒤 [SummonTome x1 +9 감정 차원 너머의 존재들과 맺은 계약이 기록된 마도서입니다. 소환사는 이 책을 _무기로 장착_할 수 있습니다. 소환한 소환수는 책에 담기며, _담을 수 있는 수에는 제한이 없습니다_. 현재 1마리의 소환수가 담겨]
+   층 10/0 CityLevel 도전 640 영웅 TAMER(어나더)/PACKMASTER/null lv14 HP85/85 ready=true
+   앞 동작
+      옮겨 섬 801 지형 19
+      바쁜 중에 칸 누름
+      누름 Warlock@765
+      바쁜 중에 칸 누름
+      아이템 FrostTalisman +0 THROW
+      칸 고름 944
+      바쁜 중에 칸 누름
+      누름 Warlock@837
+      바쁜 중에 칸 누름
+      아이템 WandOfPrismaticLight +0 ZAP
+      칸 고름 800 Warlock
+      아이템 SummonTome +0 BOOK
+      창 WndSummonBook [이차원 소환서 ¶ 소환됨: 0/4, 능력치 +0% ¶ 1마리 ¶ 전체 ¶ 5 ¶ 4 ¶ 3 ¶ 2 ¶ 1 ¶]
+      단추 WndSummonBook > Cell
+      단추 WndSummonBook > Cell
+      단추 WndSummonBook > 0
+      창 WndTitledMessage [역소환된 소환수가 남긴, 시간과 공간이 뒤엉켜 굳은 결정입니다. 소환수를 승급시킬 때 _같은 별(3성)의 소]
+      뒤로 WndTitledMessage
+      창 WndSummonBook [이차원 소환서 ¶ 소환됨: 0/4, 능력치 +0% ¶ 1마리 ¶ 전체 ¶ 5 ¶ 4 ¶ 3 ¶ 2 ¶ 1 ¶]
+      단추 WndSummonBook > 전체
+      뒤로 WndSummonBook
+      누름 Warlock@765
+      바쁜 중에 칸 누름
+      저장하고 이어 하기
+AP    그림 bug1 저장 어긋남 | 이어 하기 가방 SummonTome
+AP BUG 저장 어긋남 | 이어 하기 가방 SummonVault 사라짐
+   뜻 앞 [SummonVault x1 +9 감정 소환사가 소환한 소환수들이 담겨 있는 마도서입니다. _담을 수 있는 수에는 제한이 없으며_, 한 번에 _4마리_까지 꺼내어 함께 싸울 수 있습니다.  쓰러진 소환수는 책 속에서 ] 뒤 []
+   층 10/0 CityLevel 도전 640 영웅 TAMER(어나더)/PACKMASTER/null lv14 HP85/85 ready=true
+   앞 동작
+      옮겨 섬 801 지형 19
+      바쁜 중에 칸 누름
+      누름 Warlock@765
+      바쁜 중에 칸 누름
+      아이템 FrostTalisman +0 THROW
+      칸 고름 944
+      바쁜 중에 칸 누름
+      누름 Warlock@837
+      바쁜 중에 칸 누름
+      아이템 WandOfPrismaticLight +0 ZAP
+      칸 고름 800 Warlock
+      아이템 SummonTome +0 BOOK
+      창 WndSummonBook [이차원 소환서 ¶ 소환됨: 0/4, 능력치 +0% ¶ 1마리 ¶ 전체 ¶ 5 ¶ 4 ¶ 3 ¶ 2 ¶ 1 ¶]
+      단추 WndSummonBook > Cell
+      단추 WndSummonBook > Cell
+      단추 WndSummonBook > 0
+      창 WndTitledMessage [역소환된 소환수가 남긴, 시간과 공간이 뒤엉켜 굳은 결정입니다. 소환수를 승급시킬 때 _같은 별(3성)의 소]
+      뒤로 WndTitledMessage
+      창 WndSummonBook [이차원 소환서 ¶ 소환됨: 0/4, 능력치 +0% ¶ 1마리 ¶ 전체 ¶ 5 ¶ 4 ¶ 3 ¶ 2 ¶ 1 ¶]
+      단추 WndSummonBook > 전체
+      뒤로 WndSummonBook
+      누름 Warlock@765
+      바쁜 중에 칸 누름
+      저장하고 이어 하기
+AP    그림 bug2 저장 어긋남 | 이어 하기 가방 SummonVault 사라짐
+[GAME] 당신은 국화빵을 꽃잎부터 하나씩 떼어 먹었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 드워프 수도승을(를) 쓰러뜨렸다.
+[GAME] @@ 배지 획득: 점수 경쟁 풋내기
+[GAME] -- 드워프 수도승에 의해 죽었습니다...
+AP 판 7 TAMER 어나더 도전 256
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 이제 4마리까지 담을 수 있다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 이제 5마리까지 담을 수 있다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 베테랑 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 이제 6마리까지 담을 수 있다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 당신의 방어구가 변화함에 따라, 왕관은 밝게 빛나다가 산산조각나 버렸다!
+[GAME] 당신은 마지막 한 조각의 돈가스를 위해 밥의 양을 조절했다.
+[GAME] 당신은 주머니쥐을(를) 쓰러뜨렸다.
+[GAME] ** 시야 안에 있는 적을 선택해야 한다.
+[GAME] @@ 던전의 14층으로 돌아왔다.
+[GAME] 제육 컵밥을(를) 얻었다.
+[GAME] ** 당신은 움직일 수 없다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신은 마비되었다!
+[GAME] ** 당신은 피를 흘린다!
+[GAME] ** 당신은 마비되었다!
+[GAME] ++ 당신은 소환 주문서 1장을 읽었다: 2성 1마리
+[GAME] -- 손가락이 제멋대로 무기를 움켜쥐었다.
+[GAME] ** 당신은 피를 흘린다!
+[GAME] 당신은 그리폰을(를) 쓰러뜨렸다.
+[GAME] 방어의 장도리을(를) 얻었다.
+AP BUG 창 넘침 | WndContract 148.0x93.0 화면 135x300
+   뜻 WndContract 148.0x93.0 화면 135x300
+   층 14/0 CavesLevel 도전 256 영웅 TAMER(어나더)/PACKMASTER/ForcedPact lv20 HP115/115 ready=true
+   앞 동작
+      단추 WndSummonBook > Cell
+      단추 WndSummonBook > Cell
+      단추 WndSummonBook > Cell
+      단추 WndSummonBook > 5
+      단추 WndSummonBook > Cell
+      창 WndTamer$WndPartner [목록 ¶ 소환서 안 ¶ 번개뿔토끼 ¶ 2성  Lv.13 ¶ 근접형 ¶ 체력 83/83 ¶ 경험치 0/42 ¶]
+      뒤로 WndTamer$WndPartner
+      버프 Terror → Hero
+      아이템 ClawHammer +0 EQUIP
+      바쁜 중에 칸 누름
+      버프 Barkskin → BloodSpider
+      누름 DragonNestMobs$BoneDragon@918
+      바쁜 중에 칸 누름
+      아이템 RegionLorePage$City +0 THROW
+      칸 고름 917 BloodSpider
+      바쁜 중에 칸 누름
+      아이템 ModernFoods$FishcakeCup +0 THROW
+      칸 고름 959 DragonNestMobs$BoneTail
+      누름 DragonNestMobs$BoneDragon@918
+      누름 SummonMob$Griffin@833
+      누름 DragonNestMobs$BoneDragon@918
+      발밑 HEAP
+      아이템 SummonTome +0 CONTRACT
+      창 WndContract [계약 ¶ 바칠 주문서를 선택하세요. 주문서 5장마다 소환 주문서 한 장을 얻습니다. (+를 길게 누르면 해당]
+AP    그림 bug3 창 넘침 | WndContract 148.0x93.0 화면 135x300
+AP BUG 창 넘침 | WndContract 148.0x93.0 화면 135x300
+   뜻 WndContract 148.0x93.0 화면 135x300
+   층 14/0 CavesLevel 도전 256 영웅 TAMER(어나더)/PACKMASTER/ForcedPact lv20 HP115/115 ready=true
+   앞 동작
+      단추 WndSummonBook > Cell
+      단추 WndSummonBook > 5
+      단추 WndSummonBook > Cell
+      창 WndTamer$WndPartner [목록 ¶ 소환서 안 ¶ 번개뿔토끼 ¶ 2성  Lv.13 ¶ 근접형 ¶ 체력 83/83 ¶ 경험치 0/42 ¶]
+      뒤로 WndTamer$WndPartner
+      버프 Terror → Hero
+      아이템 ClawHammer +0 EQUIP
+      바쁜 중에 칸 누름
+      버프 Barkskin → BloodSpider
+      누름 DragonNestMobs$BoneDragon@918
+      바쁜 중에 칸 누름
+      아이템 RegionLorePage$City +0 THROW
+      칸 고름 917 BloodSpider
+      바쁜 중에 칸 누름
+      아이템 ModernFoods$FishcakeCup +0 THROW
+      칸 고름 959 DragonNestMobs$BoneTail
+      누름 DragonNestMobs$BoneDragon@918
+      누름 SummonMob$Griffin@833
+      누름 DragonNestMobs$BoneDragon@918
+      발밑 HEAP
+      아이템 SummonTome +0 CONTRACT
+      창 WndContract [계약 ¶ 바칠 주문서를 선택하세요. 주문서 5장마다 소환 주문서 한 장을 얻습니다. (+를 길게 누르면 해당]
+      단추 WndContract > 모두 선택
+      창 WndContract [계약 ¶ 바칠 주문서를 선택하세요. 주문서 5장마다 소환 주문서 한 장을 얻습니다. (+를 길게 누르면 해당]
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 불구가 되었다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 움직일 수 없다!
+[GAME] ** 당신은 피를 흘린다!
+[GAME] @@ 배지 획득: 베테랑 인챈터
+[GAME] ** 당신은 피를 흘린다!
+[GAME] @@ 배지 획득: 점수 경쟁 풋내기
+[GAME] -- 용골 망령에 의해 죽었습니다...
+AP 판 8 TAMER 어나더 도전 0
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 이제 4마리까지 담을 수 있다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 이제 5마리까지 담을 수 있다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] 삼겹 대파꼬치을(를) 얻었다.
+[GAME] ** 서리의 물약이(가) 얼어붙었다!
+[GAME] 오달 룬의 주문서을(를) 얻었다.
+[GAME] @@ 던전의 29층으로 돌아왔다.
+[GAME] ** 당신은 물이 흐르는 소리를 들었다.
+[GAME] ** 드워프 대도시의 거리가 허공에 떠 있다. 균열 너머에서 무언가가 꿈틀거리고 있다.
+[GAME] -- 손가락이 제멋대로 무기를 움켜쥐었다.
+[GAME] ** 장비가 약해진 느낌을 받았다!
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] @@ 배지 획득: 점수 경쟁 숙련자
+[GAME] -- 성의 호위 기사에 의해 죽었습니다...
+AP 판 9 TAMER 어나더 도전 256
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 이제 4마리까지 담을 수 있다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 이제 5마리까지 담을 수 있다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] @@ 배지 획득: 초보 인챈터
+[GAME] ** 소환된 소환수가 없다.
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] -- 손가락이 제멋대로 무기를 움켜쥐었다.
+[GAME] @@ 던전의 18층으로 돌아왔다.
+[GAME] ** 당신의 해시계에 그림자가 드리워져 있지 않으며, 불안함이 느껴집니다.
+[GAME] 당신은 감자튀김을 한 움큼씩 집어 먹었다!
+[GAME] ** 당신은 피를 흘린다!
+AP BUG 창 넘침 | WndContract 148.0x121.0 화면 135x300
+   뜻 WndContract 148.0x121.0 화면 135x300
+   층 18/1 VaultLevel 도전 256 영웅 TAMER(어나더)/PACKMASTER/null lv14 HP67/85 ready=true
+   앞 동작
+      아이템 Food +0 EAT
+      바쁜 중에 칸 누름
+      아이템 SummonTome +0 EQUIP
+      바쁜 중에 칸 누름
+      화면 단추 Tool
+      창 WndBag [배낭 ¶ ]
+      단추 WndBag > InventorySlot Whip
+      창 WndUseItem [방어의 채찍 ¶ 이 무기의 끝에 달린 기다란 가시줄은 형편없는 피해를 입히지만, 사정거리만큼은 다른 무기와 ]
+      단추 WndUseItem > 던진다
+      칸 고름 316
+      바쁜 중에 칸 누름
+      이동 18/1
+      아이템 FrenchFries +0 THROW
+      칸 고름 2445
+      아이템 ContractSeal +0 UNEQUIP
+      아이템 BarleyTea +0 THROW
+      칸 고름 2392
+      아이템 FrenchFries +0 EAT
+      바쁜 중에 칸 누름
+      버프 Bleeding → Hero
+      아이템 BarleyTea +0 THROW
+      칸 고름 2496
+      아이템 SummonTome +0 CONTRACT
+      창 WndContract [계약 ¶ 바칠 주문서를 선택하세요. 주문서 5장마다 소환 주문서 한 장을 얻습니다. (+를 길게 누르면 해당]
+AP    그림 bug4 창 넘침 | WndContract 148.0x121.0 화면 135x300
+AP BUG 창 넘침 | WndContract 148.0x121.0 화면 135x300
+   뜻 WndContract 148.0x121.0 화면 135x300
+   층 18/1 VaultLevel 도전 256 영웅 TAMER(어나더)/PACKMASTER/null lv14 HP67/85 ready=true
+   앞 동작
+      아이템 SummonTome +0 EQUIP
+      바쁜 중에 칸 누름
+      화면 단추 Tool
+      창 WndBag [배낭 ¶ ]
+      단추 WndBag > InventorySlot Whip
+      창 WndUseItem [방어의 채찍 ¶ 이 무기의 끝에 달린 기다란 가시줄은 형편없는 피해를 입히지만, 사정거리만큼은 다른 무기와 ]
+      단추 WndUseItem > 던진다
+      칸 고름 316
+      바쁜 중에 칸 누름
+      이동 18/1
+      아이템 FrenchFries +0 THROW
+      칸 고름 2445
+      아이템 ContractSeal +0 UNEQUIP
+      아이템 BarleyTea +0 THROW
+      칸 고름 2392
+      아이템 FrenchFries +0 EAT
+      바쁜 중에 칸 누름
+      버프 Bleeding → Hero
+      아이템 BarleyTea +0 THROW
+      칸 고름 2496
+      아이템 SummonTome +0 CONTRACT
+      창 WndContract [계약 ¶ 바칠 주문서를 선택하세요. 주문서 5장마다 소환 주문서 한 장을 얻습니다. (+를 길게 누르면 해당]
+      단추 WndContract > +
+      창 WndContract [계약 ¶ 바칠 주문서를 선택하세요. 주문서 5장마다 소환 주문서 한 장을 얻습니다. (+를 길게 누르면 해당]
+[GAME] 주문서의 에너지가 소환서에 흡수되었다. (계약 2/5)
+[GAME] ++ 3성 별빛 반딧불(Lv.16)이(가) 소환되었다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+AP BUG 창 넘침 | WndContract 148.0x103.0 화면 135x300
+   뜻 WndContract 148.0x103.0 화면 135x300
+   층 18/1 VaultLevel 도전 256 영웅 TAMER(어나더)/PACKMASTER/null lv14 HP61/85 ready=true
+   앞 동작
+      아이템 FrenchFries +0 EAT
+      바쁜 중에 칸 누름
+      버프 Bleeding → Hero
+      아이템 BarleyTea +0 THROW
+      칸 고름 2496
+      아이템 SummonTome +0 CONTRACT
+      창 WndContract [계약 ¶ 바칠 주문서를 선택하세요. 주문서 5장마다 소환 주문서 한 장을 얻습니다. (+를 길게 누르면 해당]
+      단추 WndContract > +
+      창 WndContract [계약 ¶ 바칠 주문서를 선택하세요. 주문서 5장마다 소환 주문서 한 장을 얻습니다. (+를 길게 누르면 해당]
+      단추 WndContract > -
+      창 WndContract [계약 ¶ 바칠 주문서를 선택하세요. 주문서 5장마다 소환 주문서 한 장을 얻습니다. (+를 길게 누르면 해당]
+      단추 WndContract > +
+      창 WndContract [계약 ¶ 바칠 주문서를 선택하세요. 주문서 5장마다 소환 주문서 한 장을 얻습니다. (+를 길게 누르면 해당]
+      단추 WndContract > +
+      창 WndContract [계약 ¶ 바칠 주문서를 선택하세요. 주문서 5장마다 소환 주문서 한 장을 얻습니다. (+를 길게 누르면 해당]
+      단추 WndContract > 바치기
+      화면 단추 QuickslotTool
+      버프 Barkskin → Hero
+      아이템 PotionBandolier +0 THROW
+      칸 고름 2498
+      나타남 EvolvedMobs$DM150@2551
+      아이템 SummonTome +0 UNEQUIP
+      아이템 SummonTome +0 CONTRACT
+      창 WndContract [계약 ¶ 바칠 주문서를 선택하세요. 주문서 5장마다 소환 주문서 한 장을 얻습니다. (+를 길게 누르면 해당]
+AP    그림 bug5 창 넘침 | WndContract 148.0x103.0 화면 135x300
+AP BUG 창 넘침 | WndContract 148.0x103.0 화면 135x300
+   뜻 WndContract 148.0x103.0 화면 135x300
+   층 18/1 VaultLevel 도전 256 영웅 TAMER(어나더)/PACKMASTER/null lv14 HP61/85 ready=true
+   앞 동작
+      버프 Bleeding → Hero
+      아이템 BarleyTea +0 THROW
+      칸 고름 2496
+      아이템 SummonTome +0 CONTRACT
+      창 WndContract [계약 ¶ 바칠 주문서를 선택하세요. 주문서 5장마다 소환 주문서 한 장을 얻습니다. (+를 길게 누르면 해당]
+      단추 WndContract > +
+      창 WndContract [계약 ¶ 바칠 주문서를 선택하세요. 주문서 5장마다 소환 주문서 한 장을 얻습니다. (+를 길게 누르면 해당]
+      단추 WndContract > -
+      창 WndContract [계약 ¶ 바칠 주문서를 선택하세요. 주문서 5장마다 소환 주문서 한 장을 얻습니다. (+를 길게 누르면 해당]
+      단추 WndContract > +
+      창 WndContract [계약 ¶ 바칠 주문서를 선택하세요. 주문서 5장마다 소환 주문서 한 장을 얻습니다. (+를 길게 누르면 해당]
+      단추 WndContract > +
+      창 WndContract [계약 ¶ 바칠 주문서를 선택하세요. 주문서 5장마다 소환 주문서 한 장을 얻습니다. (+를 길게 누르면 해당]
+      단추 WndContract > 바치기
+      화면 단추 QuickslotTool
+      버프 Barkskin → Hero
+      아이템 PotionBandolier +0 THROW
+      칸 고름 2498
+      나타남 EvolvedMobs$DM150@2551
+      아이템 SummonTome +0 UNEQUIP
+      아이템 SummonTome +0 CONTRACT
+      창 WndContract [계약 ¶ 바칠 주문서를 선택하세요. 주문서 5장마다 소환 주문서 한 장을 얻습니다. (+를 길게 누르면 해당]
+      단추 WndContract > 모두 선택
+      창 WndContract [계약 ¶ 바칠 주문서를 선택하세요. 주문서 5장마다 소환 주문서 한 장을 얻습니다. (+를 길게 누르면 해당]
+[GAME] 주문서의 에너지가 소환서에 흡수되었다. (계약 1/5)
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 DM-150을(를) 쓰러뜨렸다.
+[GAME] 소금 큐브을(를) 얻었다.
+[GAME] ** 당신은 움직일 수 없다!
+[GAME] 당신은 손이 투명해지는 것을 보았다!
+[GAME] ** 당신은 중독되었다!
+[LWJGL] GLFW_FORMAT_UNAVAILABLE error
+	Description : X11: Failed to convert selection to string
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwGetClipboardString(GLFW.java:4763)
+		org.lwjgl.glfw.GLFW.glfwGetClipboardString(GLFW.java:4790)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.getContents(Lwjgl3Clipboard.java:35)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.hasContents(Lwjgl3Clipboard.java:29)
+		com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput.<init>(WndTextInput.java:165)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton$1.<init>(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.addNote(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.customNote(ItemJournalButton.java:76)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.onClick(ItemJournalButton.java:49)
+		com.shatteredpixel.shatteredpixeldungeon.ui.Button$1.onClick(Button.java:75)
+		com.watabou.noosa.PointerArea.onSignal(PointerArea.java:82)
+		com.watabou.noosa.PointerArea.onSignal(PointerArea.java:27)
+		com.watabou.utils.Signal.dispatch(Signal.java:75)
+		com.watabou.input.PointerEvent.processPointerEvents(PointerEvent.java:173)
+		com.watabou.input.InputHandler.processAllEvents(InputHandler.java:66)
+		com.watabou.noosa.Game.update(Game.java:277)
+		com.watabou.noosa.Game.step(Game.java:242)
+		com.watabou.noosa.Game.render(Game.java:170)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:171)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.main(Fuzz.java:63)
+AP BUG 창 넘침 | ItemJournalButton$1 147.0x64.0 화면 135x300
+   뜻 ItemJournalButton$1 147.0x64.0 화면 135x300
+   층 18/1 VaultLevel 도전 256 영웅 TAMER(어나더)/PACKMASTER/null lv14 HP85/85 ready=true
+   앞 동작
+      단추 WndSummonBook > Cell
+      단추 WndSummonBook > Cell
+      단추 WndSummonBook > 0
+      창 WndTitledMessage [역소환된 소환수가 남긴, 시간과 공간이 뒤엉켜 굳은 결정입니다. 소환수를 승급시킬 때 _같은 별(1성)의 소]
+      뒤로 WndTitledMessage
+      창 WndSummonBook [이차원 소환서 ¶ 소환됨: 0/3, 능력치 +0% ¶ 0마리 ¶ 전체 ¶ 5 ¶ 4 ¶ 3 ¶ 2 ¶ 1 ¶]
+      단추 WndSummonBook > Cell
+      단추 WndSummonBook > Cell
+      단추 WndSummonBook > Cell
+      뒤로 WndSummonBook
+      아이템 ContractSeal +0 EQUIP
+      아이템 FirstAidBandage +0 DROP
+      바쁜 중에 칸 누름
+      누름 EvolvedMobs$ThornSpider@2497
+      바쁜 중에 칸 누름
+      누름 EvolvedMobs$ThornSpider@2497
+      쉼
+      바쁜 중에 칸 누름
+      화면 단추 Tool
+      창 WndBag [배낭 ¶ ]
+      단추 WndBag > InventorySlot SaltCube
+      창 WndUseItem [소금 큐브 ¶ 이 커다란 소금 결정은 거의 완벽한 큐브 형태로 깎였으며, 연금술 솥에서 녹는 대신 오히려 그]
+      단추 WndUseItem > ItemJournalButton
+      창 ItemJournalButton$1 [가방 아이템에 대한 메모 생성 ¶ _소금 큐브_에 작성할 메모 제목: ¶  ¶  ¶ 확인 ¶ 취소 ¶ ]
+AP    그림 bug6 창 넘침 | ItemJournalButton$1 147.0x64.0 화면 135x300
+[LWJGL] GLFW_FORMAT_UNAVAILABLE error
+	Description : X11: Failed to convert selection to string
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwGetClipboardString(GLFW.java:4763)
+		org.lwjgl.glfw.GLFW.glfwGetClipboardString(GLFW.java:4790)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.getContents(Lwjgl3Clipboard.java:35)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.hasContents(Lwjgl3Clipboard.java:29)
+		com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput.<init>(WndTextInput.java:165)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton$1.<init>(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.addNote(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.customNote(ItemJournalButton.java:76)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.onClick(ItemJournalButton.java:49)
+		com.shatteredpixel.shatteredpixeldungeon.ui.Button$1.onClick(Button.java:75)
+		com.watabou.noosa.PointerArea.onSignal(PointerArea.java:82)
+		com.watabou.noosa.PointerArea.onSignal(PointerArea.java:27)
+		com.watabou.utils.Signal.dispatch(Signal.java:75)
+		com.watabou.input.PointerEvent.processPointerEvents(PointerEvent.java:173)
+		com.watabou.input.InputHandler.processAllEvents(InputHandler.java:66)
+		com.watabou.noosa.Game.update(Game.java:277)
+		com.watabou.noosa.Game.step(Game.java:242)
+		com.watabou.noosa.Game.render(Game.java:170)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:171)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.main(Fuzz.java:63)
+AP BUG 창 넘침 | ItemJournalButton$1 147.0x64.0 화면 135x300
+   뜻 ItemJournalButton$1 147.0x64.0 화면 135x300
+   층 18/1 VaultLevel 도전 256 영웅 TAMER(어나더)/PACKMASTER/null lv14 HP85/85 ready=true
+   앞 동작
+      뒤로 WndTitledMessage
+      창 WndSummonBook [이차원 소환서 ¶ 소환됨: 0/3, 능력치 +0% ¶ 0마리 ¶ 전체 ¶ 5 ¶ 4 ¶ 3 ¶ 2 ¶ 1 ¶]
+      단추 WndSummonBook > Cell
+      단추 WndSummonBook > Cell
+      단추 WndSummonBook > Cell
+      뒤로 WndSummonBook
+      아이템 ContractSeal +0 EQUIP
+      아이템 FirstAidBandage +0 DROP
+      바쁜 중에 칸 누름
+      누름 EvolvedMobs$ThornSpider@2497
+      바쁜 중에 칸 누름
+      누름 EvolvedMobs$ThornSpider@2497
+      쉼
+      바쁜 중에 칸 누름
+      화면 단추 Tool
+      창 WndBag [배낭 ¶ ]
+      단추 WndBag > InventorySlot SaltCube
+      창 WndUseItem [소금 큐브 ¶ 이 커다란 소금 결정은 거의 완벽한 큐브 형태로 깎였으며, 연금술 솥에서 녹는 대신 오히려 그]
+      단추 WndUseItem > ItemJournalButton
+      창 ItemJournalButton$1 [가방 아이템에 대한 메모 생성 ¶ _소금 큐브_에 작성할 메모 제목: ¶  ¶  ¶ 확인 ¶ 취소 ¶ ]
+      단추 ItemJournalButton$1 > 확인
+      창 WndUseItem [소금 큐브 ¶ 이 커다란 소금 결정은 거의 완벽한 큐브 형태로 깎였으며, 연금술 솥에서 녹는 대신 오히려 그]
+      단추 WndUseItem > ItemJournalButton
+      창 ItemJournalButton$1 [가방 아이템에 대한 메모 생성 ¶ _소금 큐브_에 작성할 메모 제목: ¶  ¶  ¶ 확인 ¶ 취소 ¶ ]
+[GAME] 주문서의 에너지가 소환서에 흡수되었다. (계약 2/5)
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 먼저 유물을 착용해야 합니다.
+[GAME] ** 당신은 마비되었다!
+[GAME] ** 당신은 마비되었다!
+[GAME] ** 당신은 마비되었다!
+[GAME] ** 반드시 대상을 선택해야 한다.
+[GAME] ** 반드시 대상을 선택해야 한다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 반드시 대상을 선택해야 한다.
+[GAME] ** 반드시 대상을 선택해야 한다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ++ 당신은 처형인의 리본을(를) 이차원 소환서에 부착했다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ++ 당신은 처형인의 리본을(를) 짜증나는 이차원 소환서에 부착했다.
+[GAME] 당신은 처형인의 리본을(를) 이차원 소환서에서 제거했다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] 손도끼을(를) 얻었다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신은 약해진 기분이 든다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 신비한 바늘을(를) 얻었다.
+[GAME] 파삭! 설탕 옷이 깨지며 과즙이 터진다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 완전한 인장을(를) 얻었다.
+[GAME] ** 당신은 중독되었다!
+[GAME] 황동 리벳 갑옷을(를) 얻었다.
+[GAME] ** 반드시 대상을 선택해야 한다.
+[GAME] 금박 초콜릿 코인을(를) 얻었다.
+[GAME] ** 소환된 소환수가 없다.
+[GAME] 보글보글... 당신은 겹겹이 쌓인 고기와 배추를 건져 먹었다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ++ 갑옷에 인장을 붙였다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 앙크을(를) 얻었다.
+[GAME] @@ 던전의 18층으로 돌아왔다.
+[GAME] 파삭! 설탕 옷이 깨지며 과즙이 터진다!
+[GAME] 폭신! 몸까지 가벼워지는 기분이다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 먼저 유물을 착용해야 합니다.
+[GAME] ** 당신은 방어구를 바늘로 새겼다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 먼저 유물을 착용해야 합니다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 깊은 마법의 잠에 빠졌다.
+[GAME] ++ 당신은 생기있고 건강한 기분으로 깨어났다.
+[GAME] 물병이 깨지며 안에 든 액체가 무해하게 쏟아졌다.
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 레이피어을(를) 얻었다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 소보로빵을(를) 얻었다.
+[GAME] 장검을(를) 얻었다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] @@ 던전의 24층으로 돌아왔다.
+[GAME] ** 이 층엔 많은 비밀이 숨겨져 있는 것 같다...
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 책을 읽으며 주변의 바닥을 유심히 살폈다.
+[GAME] 주변에 숨겨진 함정은 없는 것 같다.
+[GAME] ** 당신은 피를 흘린다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] ** 당신은 주술에 걸렸다!
+[GAME] 당신은 투구 슬라임을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 마비되었다!
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] ** 당신은 마비되었다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] @@ 던전의 24층으로 돌아왔다.
+[GAME] ** 이 층엔 많은 비밀이 숨겨져 있는 것 같다...
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] ** 이 아이템은 영화관의 상영관 안에서만 사용할 수 있다.
+[GAME] 당신은 처형인의 리본을(를) 짜증나는 이차원 소환서에서 제거했다.
+[GAME] 당신은 비단뱀을(를) 쓰러뜨렸다.
+[GAME] ++ 화염 부적이(가) 불타 없어지며 당신을 보호했다!
+[GAME] 친화적인 올가미을(를) 얻었다.
+[GAME] 이 음식은 쫄깃하고 고소했다!
+[GAME] 비상 탈출 칩을(를) 얻었다.
+[GAME] 당신은 인어을(를) 쓰러뜨렸다.
+[GAME] ** 별빛 반딧불의 레벨이 최대치에 도달했다(Lv.16, 테이머의 레벨 +2). 테이머의 레벨이 오르면 쌓인 경험치로 다시 성장한다.
+[GAME] 당신은 리자드맨을(를) 쓰러뜨렸다.
+[GAME] 당신은 얼음 공주 프레야을(를) 쓰러뜨렸다.
+[GAME] 후우... 부드러운 순두부가 속을 따뜻하게 데운다.
+[GAME] @@ 배지 획득: 초보 미식가
+[GAME] ** 당신의 눈이 멀었다!
+[GAME] 당신은 파리떼을(를) 쓰러뜨렸다.
+[GAME] 당신은 파리떼을(를) 쓰러뜨렸다.
+[GAME] 당신은 파리떼을(를) 쓰러뜨렸다.
+[GAME] 이 음식은 쫄깃하고 고소했다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 친화적인 올가미을(를) 얻었다.
+[GAME] ** 당신은 몸이 아픈것 같다.
+[GAME] ** 당신은 중독되었다!
+[GAME] 이 음식은...수상한 맛이 났다.
+[GAME] ** 소환된 소환수가 없다.
+[GAME] ** 당신은 몸이 아픈것 같다.
+[GAME] 이 음식은...수상한 맛이 났다.
+[GAME] @@ 배지 해금: 중독 (중독으로 사망)
+[GAME] @@ 배지 획득: 점수 경쟁 숙련자
+[GAME] -- 당신은 중독사하였다...
+AP 판 10 TAMER 어나더 도전 768
+[GAME] @@ 당신은 던전의 25층으로 올라왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 이제 4마리까지 담을 수 있다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 이제 5마리까지 담을 수 있다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 베테랑 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 이제 6마리까지 담을 수 있다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 당신의 방어구가 변화함에 따라, 왕관은 밝게 빛나다가 산산조각나 버렸다!
+[GAME] @@ 배지 획득: 베테랑 인챈터
+[GAME] @@ 당신은 왕도로 돌아왔다.
+[GAME] ** 성문을 지나자 텅 빈 광장이 나타났다. 한가운데에서 누군가가 당신을 기다리고 있다.
+[GAME] ++ 당신은 소환 주문서 1장을 읽었다: 2성 1마리
+[GAME] ++ 소환수 1마리를 역소환했다: 2성 결정 1개
+[GAME] ** 먼저 갑옷이 저주받았는지 확인해야 한다.
+[GAME] ++ 당신의 아이템이 다른 것으로 변했다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 주문서의 에너지가 소환서에 흡수되었다. (계약 4/5)
+[GAME] 당신은 드워프 구울을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 피를 흘린다!
+[GAME] ** 당신은 불구가 되었다!
+[GAME] 당신은 생기를 되찾았다.
+[GAME] -- 용기사: "짐승도 너를 두려워하는구나. 괜찮다, 네 곁에는 내가 있다. 가자!" 
+[GAME] ** 뒤따라온 병사들이 궤짝을 쌓아 돌아갈 길을 막았다!
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 사이렌의 노래의 주문서에 불이 붙었다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 금화 75개가 장치 속으로 사라졌다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] -- 용기사에 의해 죽었습니다...
+AP 판 11 TAMER 어나더 도전 16
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 이제 4마리까지 담을 수 있다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 이제 5마리까지 담을 수 있다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 베테랑 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 이제 6마리까지 담을 수 있다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 마스터 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 최고의 탐험가
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 당신의 방어구가 변화함에 따라, 왕관은 밝게 빛나다가 산산조각나 버렸다!
+[GAME] ** 용의 피 영약이(가) 얼어붙었다!
+[GAME] 물병이 깨지며 안에 든 액체가 무해하게 쏟아졌다.
+[GAME] ** 소환된 소환수가 없다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] 당신은 하수구 뱀을(를) 쓰러뜨렸다.
+[GAME] ** 소환된 소환수가 없다.
+[GAME] ** 당신은 주술에 걸렸다!
+[GAME] ** 당신은 약해진 기분이 든다!
+[GAME] @@ 던전의 10층으로 돌아왔다.
+[GAME] 주문서의 에너지가 소환서에 흡수되었다. (계약 1/5)
+[GAME] 이것은 빵인가, 피자인가. 당신은 고민하는 사이에 다 먹어 버렸다.
+[GAME] ** 소환된 소환수가 없다.
+[GAME] 당신은 스스로를 겨냥할 수 없다.
+[GAME] -- 텐구 암살자: "잡았다, 군세의 소환사!" 
+1
+[GAME] ** 당신은 불구가 되었다!
+[GAME] 당신은 스스로를 겨냥할 수 없다.
+[GAME] 숨겨진 독 다트 함정이(가) 발동했다!
+[GAME] ** 당신은 중독되었다!
+1
+[GAME] ** 소환된 소환수가 없다.
+[GAME] 숨겨진 독 다트 함정이(가) 발동했다!
+[GAME] ** 당신은 중독되었다!
+[GAME] -- 이 투척 무기는 저주받았다!
+[GAME] 숨겨진 독 다트 함정이(가) 발동했다!
+[GAME] 숨겨진 독 다트 함정이(가) 발동했다!
+[GAME] 숨겨진 독 다트 함정이(가) 발동했다!
+16
+[GAME] 숨겨진 독 다트 함정이(가) 발동했다!
+[GAME] -- 경비대장: "이쪽으로 와라!" 
+[GAME] ** 당신은 불구가 되었다!
+[GAME] 책 속의 술식은 당신이 알아볼 수 있는 것이 아니다.
+[GAME] ** 소환된 소환수가 없다.
+[GAME] 숨겨진 독 다트 함정이(가) 발동했다!
+[GAME] ** 당신은 중독되었다!
+[GAME] 숨겨진 독 다트 함정이(가) 발동했다!
+[GAME] 숨겨진 독 다트 함정이(가) 발동했다!
+[GAME] 당신은 달걀 샌드위치를 베어 물었다. 뒤쪽은 조금 허전하다.
+64
+[GAME] 숨겨진 독 다트 함정이(가) 발동했다!
+[GAME] ** 당신은 중독되었다!
+[GAME] 숨겨진 독 다트 함정이(가) 발동했다!
+[GAME] -- 텐구 암살자: "재미 좀 보겠군..." 
+[GAME] 당신은 귤을 까서 한 조각씩 먹었다. 눈이 번쩍 뜨인다!
+[GAME] ++ "서두르는 자가 판을 가져갑니다." 몸이 가벼워졌다!
+[GAME] 당신은 쿠키를 쪼개 쪽지를 펼쳤다.
+[GAME] @@ 던전의 10층으로 돌아왔다.
+[GAME] ++ "지키는 자에게 복이 옵니다." 방어막이 당신을 감쌌다!
+[GAME] 당신은 쿠키를 쪼개 쪽지를 펼쳤다.
+[GAME] 당신은 달걀을 이마에 톡 깨서 까먹었다.
+[GAME] 당신은 트러플을 입안에서 천천히 녹였다. 심장이 두근거린다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 책 속의 술식은 당신이 알아볼 수 있는 것이 아니다.
+[GAME] ** 당신은 속이 막혔다.
+[GAME] 이 음식은...수상한 맛이 났다.
+[GAME] 책 속의 술식은 당신이 알아볼 수 있는 것이 아니다.
+[GAME] ** 당신은 속이 막혔다.
+[GAME] 이 음식은...수상한 맛이 났다.
+[GAME] @@ 배지 획득: 초보 미식가
+[GAME] 당신은 귤을 까서 한 조각씩 먹었다. 눈이 번쩍 뜨인다!
+[GAME] ** 당신은 몸이 아픈것 같다.
+[GAME] ** 당신은 중독되었다!
+[GAME] 이 음식은...수상한 맛이 났다.
+[GAME] 당신은 성의 호위 기사을(를) 쓰러뜨렸다.
+[GAME] 당신은 별사탕을 털어 넣었다. 몸에서 별빛이 새어 나온다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 물병이 깨지며 안에 든 액체가 무해하게 쏟아졌다.
+[GAME] 당신은 귤을 까서 한 조각씩 먹었다. 눈이 번쩍 뜨인다!
+[GAME] 책 속의 술식은 당신이 알아볼 수 있는 것이 아니다.
+[GAME] 책 속의 술식은 당신이 알아볼 수 있는 것이 아니다.
+[GAME] 책 속의 술식은 당신이 알아볼 수 있는 것이 아니다.
+[GAME] -- 유물이 당신에게 고통스럽게 달라붙었다.
+[GAME] 당신은 DM-150을(를) 쓰러뜨렸다.
+[GAME] 책 속의 술식은 당신이 알아볼 수 있는 것이 아니다.
+[GAME] 당신은 귤을 까서 한 조각씩 먹었다. 눈이 번쩍 뜨인다!
+[GAME] ** 당신은 불구가 되었다!
+[GAME] ** 구울 놀이 쓰러졌지만, 아직 꿈틀거리고 있다...
+[GAME] ** 구울 놀이 다시 일어섰다!
+[GAME] ** 소환된 소환수가 없다.
+[GAME] 유령 고기을(를) 얻었다.
+[GAME] ** 소환된 소환수가 없다.
+[GAME] @@ 던전의 24층으로 돌아왔다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 귤을 까서 한 조각씩 먹었다. 눈이 번쩍 뜨인다!
+[GAME] ** 이 상자는 잠겨 있고 당신은 맞는 열쇠를 가지고 있지 않다.
+[GAME] 책 속의 술식은 당신이 알아볼 수 있는 것이 아니다.
+[GAME] ** 이 상자는 잠겨 있고 당신은 맞는 열쇠를 가지고 있지 않다.
+[GAME] -- 쇠뇌 기사: "저기다! 경종이 울린 것은 저자 때문이다!" 
+[GAME] -- 쇠뇌 기사: "저기다! 경종이 울린 것은 저자 때문이다!" 
+[GAME] ** 구울 놀이 쓰러졌지만, 아직 꿈틀거리고 있다...
+[GAME] ** 소환된 소환수가 없다.
+[GAME] 당신은 구울 놀을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] -- 손가락이 제멋대로 무기를 움켜쥐었다.
+[GAME] ** 연약해진 느낌이 들었다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 이 상자는 잠겨 있고 당신은 맞는 열쇠를 가지고 있지 않다.
+[GAME] 당신은 별사탕을 털어 넣었다. 몸에서 별빛이 새어 나온다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 이 상자는 잠겨 있고 당신은 맞는 열쇠를 가지고 있지 않다.
+[GAME] 쭈욱! 치즈가 끝도 없이 늘어난다.
+[GAME] 물병이 깨지며 안에 든 액체가 무해하게 쏟아졌다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 소환된 소환수가 없다.
+[GAME] ** 소환된 소환수가 없다.
+[GAME] ** 당신은 불구가 되었다!
+[GAME] ** 소환된 소환수가 없다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 소시지, 떡, 소시지, 떡... 끝까지 맛있었다.
+[GAME] @@ 배지 획득: 능숙한 미식가
+[GAME] 당신은 귤을 까서 한 조각씩 먹었다. 눈이 번쩍 뜨인다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 철갑 가시거북을(를) 쓰러뜨렸다.
+[GAME] 귤을(를) 얻었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 리퍼 악마을(를) 쓰러뜨렸다.
+[GAME] 책 속의 술식은 당신이 알아볼 수 있는 것이 아니다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] 세상이 똑바로 보이기 시작한다.
+[GAME] @@ 던전의 24층으로 돌아왔다.
+[GAME] ++ 새로운 힘이 당신의 몸을 타고 흘러, 힘이 26로 올랐다!
+[GAME] @@ 배지 획득: 최고의 보디빌더
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] 당신은 서큐버스을(를) 쓰러뜨렸다.
+[GAME] 책 속의 술식은 당신이 알아볼 수 있는 것이 아니다.
+[GAME] ** 소환된 소환수가 없다.
+[GAME] 당신은 새끼 비룡을(를) 쓰러뜨렸다.
+[GAME] 귤을(를) 얻었다.
+[GAME] @@ 배지 획득: 초보 몬스터 사냥꾼
+[GAME] 당신은 알비노 쥐을(를) 쓰러뜨렸다.
+[GAME] 숨겨진 약화 함정이(가) 발동했다!
+[GAME] ** 당신은 약해진 기분이 든다!
+[GAME] 이 음식은 괜찮은 맛이 났다.
+[GAME] 보리차을(를) 얻었다.
+[GAME] ** 당신은 중독되었다!
+[GAME] 책 속의 술식은 당신이 알아볼 수 있는 것이 아니다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 버섯 군주을(를) 쓰러뜨렸다.
+[GAME] 책 속의 술식은 당신이 알아볼 수 있는 것이 아니다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 룬석을(를) 얻었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 불구가 되었다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 구수한 맛이 속을 편안하게 한다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 리퍼 악마가 도약하려고 한다!
+[GAME] 당신은 별사탕을 털어 넣었다. 몸에서 별빛이 새어 나온다!
+[GAME] ** 리퍼 악마가 도약하려고 한다!
+[GAME] ** 당신은 피를 흘린다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 이 상자는 미믹이다!
+[GAME] @@ 배지 획득: 점수 경쟁 숙련자
+[GAME] -- 리퍼 악마에 의해 죽었습니다...
+AP END 시간 판 11 동작 2083 저장 7 한 일 {갑옷 DimensionGate=1, 갑옷 ForcedPact=2, 갑옷 Ratmogrify=1, 걸음=65, 공격·말 걸기=524, 쉼=77, 아이템 동작=651, 옮겨 섬=87, 이동=10, 저장=6, 전직 PACKMASTER=8, 죽음=10, 줍기=38, 창 ClassArmor$1=4, 창 GameScene$10=1, 창 Hero$1$1=1, 창 ItemJournalButton$1=2, 창 MeleeWeapon$1=3, 창 MenuPane$JournalButton$1=1, 창 Potion$3=2, 창 ScrollOfEnchantment$WndGlyphSelect=1, 창 TippedDart$1=12, 창 Toolbar$1$1=6, 창 Toolbar$7$1=2, 창 WndBag=35, 창 WndChallenges=4, 창 WndContract=101, 창 WndGame=3, 창 WndHero=129, 창 WndHeroInfo=13, 창 WndInfoBuff=30, 창 WndInfoCell=4, 창 WndInfoItem=1, 창 WndInfoMob=11, 창 WndInfoSubclass=14, 창 WndInfoTalent=106, 창 WndInfoTrap=1, 창 WndJournal=12, 창 WndSummonBook=60, 창 WndSummonBook$6=1, 창 WndSummonBook$6$1=1, 창 WndSummonCount=3, 창 WndTamer$WndPartner=6, 창 WndTamer$WndTeach=1, 창 WndTitledMessage=33, 창 WndUseItem=8, 칸 고름=167, 화면 단추=141}
+   합 2 창 넘침 | ItemJournalButton$1 147.0x64.0 화면 135x300
+   합 1 저장 어긋남 | 이어 하기 가방 SummonTome
+   합 8 창 넘침 | WndContract 148.0x121.0 화면 135x300
+   합 83 창 넘침 | WndContract 148.0x93.0 화면 135x300
+   합 1 저장 어긋남 | 이어 하기 가방 SummonVault 사라짐
+   합 10 창 넘침 | WndContract 148.0x103.0 화면 135x300
