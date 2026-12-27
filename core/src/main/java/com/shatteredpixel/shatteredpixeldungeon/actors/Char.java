@@ -709,7 +709,8 @@ public abstract class Char extends Actor {
 		}
 
 		//invisible chars always hit (for the hero this is surprise attacking)
-		if (attacker.invisible > 0 && attacker.canSurpriseAttack()){
+		if (attacker.invisible > 0 && attacker.canSurpriseAttack()
+				&& !com.shatteredpixel.shatteredpixeldungeon.actors.buffs.MistShroud.clouds( attacker )){
 			acuStat = INFINITE_ACCURACY;
 		}
 

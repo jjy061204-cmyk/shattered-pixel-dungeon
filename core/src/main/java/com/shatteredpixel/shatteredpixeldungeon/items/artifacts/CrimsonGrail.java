@@ -30,6 +30,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Charm;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Haste;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Hunger;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Invisibility;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.MistShroud;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Levitation;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.MagicImmune;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Recharging;
@@ -102,8 +103,8 @@ public class CrimsonGrail extends Artifact {
 		//처음부터
 		DRAIN( 0, 0, null, null ),
 		SLASH( 4, 0, null, null ),
-		MIST( 6, 0, null, null ),
-		MEND( 8, 0, null, null ),
+		MIST( 4, 0, null, null ),      //영웅 레벨 5마다 +1
+		MEND( 5, 0, null, null ),      //영웅 레벨 3마다 +1
 		//1단계 특성
 		CHARM( 3, 1, Talent.ENTHRALLING_GAZE, null ),
 		SWARM( 3, 1, Talent.BAT_SWARM, null ),
@@ -152,17 +153,41 @@ public class CrimsonGrail extends Artifact {
 			return true;
 		}
 
+		//레벨이 오를수록 더 드는 기술: 처음부터 있는 두 기술은 초반에는 싸고 후반에는 비쌈 (12-28, 사용자 요청 — 후반에 너무 강해서)
+		private int scaledCost( Hero hero ){
+			switch (this){
+				case MIST: return baseCost + hero.lvl / 5;      //1레벨 4 · 10레벨 6 · 20레벨 8 · 30레벨 10
+				case MEND: return baseCost + hero.lvl / 3;      //1레벨 5 · 10레벨 8 · 20레벨 11 · 30레벨 15
+				default:   return baseCost;
+			}
+		}
+
 		//피의 지배자의 '절제된 잔': 소모량 10/20/30% 감소 (최소 1)
 		public int cost( Hero hero ){
 			if (baseCost == 0) return 0;
 			int pts = hero.pointsInTalent( Talent.TEMPERED_CUP );
 			//진조의 왕관을 쓰는 동안 절반
 			float mult = (1f - 0.1f * pts) * com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.vampire.CrimsonCrown.costMultiplier( hero );
-			return Math.max( 1, Math.round( baseCost * mult ) );
+			return Math.max( 1, Math.round( scaledCost( hero ) * mult ) );
 		}
 
 		public String title(){ return Messages.get( CrimsonGrail.class, "skill_" + name().toLowerCase() ); }
-		public String desc(){ return Messages.get( CrimsonGrail.class, "skill_" + name().toLowerCase() + "_desc" ); }
+		public String desc(){
+			String key = "skill_" + name().toLowerCase() + "_desc";
+			if (this == MIST) return Messages.get( CrimsonGrail.class, key, mistRange( Dungeon.hero ) );
+			if (this == MEND) return Messages.get( CrimsonGrail.class, key, mending( Dungeon.hero ) );
+			return Messages.get( CrimsonGrail.class, key );
+		}
+	}
+
+	//피의 재생의 회복량: 4 + 최대 체력의 15% (예전에는 언제나 25%)
+	public static int mending( Hero hero ){
+		return hero == null ? 4 : 4 + Math.round( hero.HT * 0.15f );
+	}
+
+	//안개 걸음의 거리
+	public static int mistRange( Hero hero ){
+		return hero == null ? 4 : 4 + hero.pointsInTalent( Talent.MIST_BODY );
 	}
 
 	public static final int ICON_BASE = 128;
@@ -685,7 +710,7 @@ public class CrimsonGrail extends Artifact {
 					GLog.w( Messages.get( this, "rooted" ) );
 					break;
 				}
-				final int mistRange = 4 + hero.pointsInTalent( Talent.MIST_BODY );
+				final int mistRange = mistRange( hero );
 				GameScene.selectCell( new CellSelector.Listener() {
 					@Override
 					public void onSelect( Integer cell ) {
@@ -705,9 +730,9 @@ public class CrimsonGrail extends Artifact {
 						GameScene.updateFog();
 						VampireFX.on( hero.sprite, VampireFX.MIST, 0.75f, 0.4f ).reversed();
 						Sample.INSTANCE.play( Assets.Sounds.PUFF );
-						//안개의 몸: 옮겨 간 뒤 2/4턴 동안 투명
+						//안개의 몸: 옮겨 간 뒤 2/4턴 동안 투명 (기습은 되지 않음)
 						int pts = hero.pointsInTalent( Talent.MIST_BODY );
-						if (pts > 0) Buff.affect( hero, Invisibility.class, 2f * pts );
+						if (pts > 0) Buff.affect( hero, MistShroud.class, 2f * pts );
 						finish( hero, 1f );
 					}
 
@@ -720,7 +745,7 @@ public class CrimsonGrail extends Artifact {
 
 			case MEND:
 				spend( hero, skill );
-				heal( hero, Math.max( 1, Math.round( hero.HT * 0.25f ) ) );
+				heal( hero, mending( hero ) );
 				VampireFX.on( hero.sprite, VampireFX.MEND, 0.7f, 0.6f );
 				Sample.INSTANCE.play( Assets.Sounds.DRINK );
 				hero.sprite.operate( hero.pos );

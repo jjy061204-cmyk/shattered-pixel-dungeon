@@ -191,7 +191,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 			else if (menuStage == 5){ anyWindow().hide(); Gdx.graphics.setWindowedMode( 2000, 900 ); } else if (menuStage == 6){ AnotherMode.selected = false; ShatteredPixelDungeon.switchNoFade( com.shatteredpixel.shatteredpixeldungeon.scenes.HeroSelectScene.class ); } else if (menuStage == 1) ShatteredPixelDungeon.switchNoFade( com.shatteredpixel.shatteredpixeldungeon.scenes.StartScene.class ); else { GamesInProgress.selectedClass = menuCls; openHero( menuCls ); AnotherMode.selected = true; ShatteredPixelDungeon.switchNoFade( com.shatteredpixel.shatteredpixeldungeon.scenes.HeroSelectScene.class ); } } else finishAll(); return; }
 		if (System.currentTimeMillis() - lastReal > 60000){
 			lastReal = System.currentTimeMillis();
-			log( "TIMEOUT 60s scene=" + Game.scene().getClass().getSimpleName() + " in " + cur() ); shot( "timeout", 1 );
+			log( "TIMEOUT 60s scene=" + Game.scene().getClass().getSimpleName() + " in " + cur() ); shot( "timeout", 1 ); try { String ac = ""; for (Actor q : Actor.all().toArray( new Actor[0] )) if (!(q instanceof Buff)) ac += " " + q.getClass().getSimpleName() + ":" + q.cooldown() + (q instanceof Mob ? "/" + ((Mob) q).state.getClass().getSimpleName() + buffsOf( (Mob) q ) : ""); log( "ACTORS " + Actor.now() + " |" + ac ); } catch (Throwable t){ log( "ACTORS ?? " + t ); }
 			for (Map.Entry<Thread, StackTraceElement[]> e : Thread.getAllStackTraces().entrySet()) if (e.getKey().getName().contains( "Actor" ) || e.getKey().getName().contains( "Thread" )) log( e.getKey().getName() + " " + Arrays.toString( e.getValue() ) );
 			if (Game.scene() instanceof GameScene) next(); else { finishAll(); }
 			return;
@@ -2773,6 +2773,10 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		for (int i = 0; i < d.length; i++) if (d[i] >= 0 && riBlank( tex, d[i] )){ int c = (ox0 + i % w) + (oy0 + i / w) * q.width(); String k = riD + "층 " + who + " 그림 " + d[i] + " 지형 " + q.map[c]; riBad.put( k, (riBad.containsKey( k ) ? riBad.get( k ) : 0) + 1 ); }
 	}
 	void riScan( long seed ) throws Exception {
+		Field gs = com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene.class.getDeclaredField( "scene" ), ti = com.shatteredpixel.shatteredpixeldungeon.tiles.TerrainFeaturesTilemap.class.getDeclaredField( "instance" ); gs.setAccessible( true ); ti.setAccessible( true ); Object g0 = gs.get( null ), i0 = ti.get( null ); gs.set( null, null ); ti.set( null, null );
+		try { riScan2( seed ); } finally { gs.set( null, g0 ); ti.set( null, i0 ); }
+	}
+	void riScan2( long seed ) throws Exception {
 		Dungeon.seed = seed; Dungeon.depth = riD; Dungeon.level = null; Dungeon.hero.pos = 0; Level q = Dungeon.newLevel(); Dungeon.level = q; int w = q.width();
 		riTiles( new com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonTerrainTilemap(), q.tilesTex(), "바닥", q, w, 0, 0 ); riTiles( new com.shatteredpixel.shatteredpixeldungeon.tiles.RaisedTerrainTilemap(), Assets.Environment.RAISED_TERRAIN, "풀", q, w, 0, 0 );
 		riTiles( new com.shatteredpixel.shatteredpixeldungeon.tiles.TerrainFeaturesTilemap( q.plants, q.traps ), Assets.Environment.TERRAIN_FEATURES, "장식", q, w, 0, 0 ); riTiles( new com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonWallsTilemap(), q.tilesTex(), "벽", q, w, 0, 0 );
@@ -2789,9 +2793,12 @@ public class AutoPlay extends ShatteredPixelDungeon {
 			for (Mob m : Dungeon.level.mobs.toArray( new Mob[0] )){ m.destroy(); if (m.sprite != null) m.sprite.killAndErase(); } int[][] at = { { 2, 0 }, { 3, 0 }, { 1, 1 }, { 3, 1 }, { 2, -1 } }; Class[] ks = { Golem.class, Monk.class, Warlock.class, Golem.class, Monk.class }; ArrayList<Mob> ms = new ArrayList<>();
 			for (int i = 0; i < n; i++){ Mob m = (Mob) Reflection.newInstance( ks[i] ); m.pos = at( at[i][0], at[i][1] ); m.state = m.PASSIVE; GameScene.add( m ); m.HP = Math.round( m.HT * hp ); ms.add( m ); }
 			Wand q = (Wand) mk( wand, lvl ); q.collect(); Field cu = Item.class.getDeclaredField( "curUser" ); cu.setAccessible( true ); cu.set( null, h ); int z = 0; while (z < 40){ boolean left = false; for (Mob m : ms) if (m.alignment == Char.Alignment.ENEMY && m.isAlive() && m.buff( Doom.class ) == null) left = true; if (!left) break; z++; q.onZap( new com.shatteredpixel.shatteredpixeldungeon.mechanics.Ballistica( h.pos, at( 2, 0 ), com.shatteredpixel.shatteredpixeldungeon.mechanics.Ballistica.STOP_TARGET ) ); }
-			q.detachAll( h.belongings.backpack ); sum += z; most = Math.max( most, z ); }
+			q.detachAll( h.belongings.backpack ); sum += z; most = Math.max( most, z ); if (z >= 40 && r == 0) log( "RIFT 안 끝남 " + all() ); }
 		return Math.round( sum / 1.2f ) / 10f + "번(최대 " + most + ")";
 	}
+	com.shatteredpixel.shatteredpixeldungeon.items.artifacts.CrimsonGrail riG; Mob riM; int riV = 0;
+	void riSet( Mob m, boolean seen ) throws Exception { Field f = Mob.class.getDeclaredField( "enemySeen" ); f.setAccessible( true ); f.setBoolean( m, seen ); if (m.fieldOfView == null || m.fieldOfView.length != Dungeon.level.length()) m.fieldOfView = new boolean[Dungeon.level.length()]; Dungeon.level.updateFieldOfView( m, m.fieldOfView ); }
+	int riHit( Hero h ){ int n = 0; for (int i = 0; i < 200; i++) if (Char.hit( h, riM, false )) n++; return n; }
 	void riftStep( Hero h ) throws Exception {
 		waitUntil = System.currentTimeMillis() + 900; lastReal = System.currentTimeMillis(); slow = 0.6f; riS++; int k = 0; if (h.buff( Hunger.class ) != null) h.buff( Hunger.class ).satisfy( 100 );
 		if (riS == ++k){ Gdx.graphics.setWindowedMode( 675, 1500 ); waitUntil += 4000; h.lvl = 26; h.updateHT( true ); h.HP = h.HT; return; }
@@ -2811,7 +2818,16 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		if (riS == ++k){ snap( "corrupt" ); info( rw ); return; }
 		//엑스칼리버: 장비 약화를 받지 않음
 		if (riS == ++k){ snap( "wand" ); com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Excalibur x = new com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Excalibur(); x.sealed = false; x.level( 10 ); x.identify(); Greatsword g = new Greatsword(); g.level( 10 ); g.identify(); g.collect(); h.belongings.weapon = x; String a = x.buffedLvl() + " " + x.min() + "~" + x.max(), b = g.buffedLvl() + " " + g.min() + "~" + g.max(); Buff.affect( h, Degrade.class, 30f ); String a2 = x.buffedLvl() + " " + x.min() + "~" + x.max(), b2 = g.buffedLvl() + " " + g.min() + "~" + g.max(); check( a.equals( a2 ) && !b.equals( b2 ), "장비 약화: 엑스칼리버 " + a + " → " + a2 + " | 특대검 " + b + " → " + b2 ); info( x ); return; }
-		if (riS == ++k){ snap( "excalibur" ); log( "RIFT 문제 " + pBad ); finishAll(); }
+		//뱀파이어: 피의 재생·안개 걸음의 소모량과 회복량, 안개 걸음의 투명화로는 기습할 수 없음
+		if (riS == ++k){ snap( "excalibur" ); for (Buff b : h.buffs( Degrade.class )) b.detach(); arena( h ); as( h, HeroClass.VAMPIRE, HeroSubClass.NONE, false ); riG = new com.shatteredpixel.shatteredpixeldungeon.items.artifacts.CrimsonGrail(); riG.identify(); h.belongings.artifact = riG; riG.activate( h ); String r = ""; for (int lv : new int[]{ 1, 5, 10, 15, 20, 25, 30, 33 }){ h.lvl = lv; h.updateHT( true ); r += " | " + lv + "레벨 체력 " + h.HT + " 재생 " + com.shatteredpixel.shatteredpixeldungeon.items.artifacts.CrimsonGrail.Skill.MEND.cost( h ) + "→" + com.shatteredpixel.shatteredpixeldungeon.items.artifacts.CrimsonGrail.mending( h ) + " 걸음 " + com.shatteredpixel.shatteredpixeldungeon.items.artifacts.CrimsonGrail.Skill.MIST.cost( h ); } log( "RIFT 성배" + r ); for (int i = 0; i < 2; i++) h.upgradeTalent( Talent.MIST_BODY ); riG.fillLife(); h.HP = 40; show( new com.shatteredpixel.shatteredpixeldungeon.windows.WndGrailSkills( riG, h, true ) ); return; }
+		if (riS == ++k){ snap( "grail" ); int hp = h.HP, c = riG.vitality(); riG.use( com.shatteredpixel.shatteredpixeldungeon.items.artifacts.CrimsonGrail.Skill.MEND ); check( h.HP - hp == com.shatteredpixel.shatteredpixeldungeon.items.artifacts.CrimsonGrail.mending( h ) && c - riG.vitality() == com.shatteredpixel.shatteredpixeldungeon.items.artifacts.CrimsonGrail.Skill.MEND.cost( h ), "피의 재생: 체력 " + hp + "→" + h.HP + " 생명력 " + c + "→" + riG.vitality() ); waitUntil += 1200; return; }
+		if (riS == ++k){ riM = put( new Golem(), 4, 0, 500, true ); riM.defenseSkill = 4000; riM.state = riM.HUNTING; Dungeon.observe(); riG.fillLife(); riSet( riM, true ); riV = riG.vitality(); log( "RIFT 안개 전 기습 " + riM.surprisedBy( h ) ); riG.use( com.shatteredpixel.shatteredpixeldungeon.items.artifacts.CrimsonGrail.Skill.MIST ); GameScene.handleCell( at( 3, 1 ) ); waitUntil += 1500; return; }
+		if (riS == ++k){ MistShroud ms = h.buff( MistShroud.class ); String a = "투명 " + h.invisible + " 기습 " + riM.surprisedBy( h ) + " 명중 " + riHit( h ); check( ms != null && h.pos == at( 3, 1 ) && !riM.surprisedBy( h ) && riHit( h ) < 20, "안개 걸음 뒤: " + a + " 생명력 " + riV + "→" + riG.vitality() + buffsOf( h ) ); riSet( riM, false ); check( !riM.surprisedBy( h ), "적이 놓친 뒤에도 기습 아님" ); riM.state = riM.SLEEPING; check( riM.surprisedBy( h ), "잠든 적은 기습됨" ); riM.state = riM.HUNTING;
+			show( new com.shatteredpixel.shatteredpixeldungeon.windows.WndInfoBuff( ms ) ); Buff.affect( h, Invisibility.class, 5f ); check( riM.surprisedBy( h ) && riHit( h ) == 200, "투명화의 물약이 함께면 기습됨: 명중 " + riHit( h ) ); h.buff( Invisibility.class ).detach(); return; }
+		if (riS == ++k){ snap( "mist" ); check( h.buff( MistShroud.class ) != null, "안개 남음" ); h.sprite.attack( riM.pos ); h.attack( riM ); Invisibility.dispel(); riSet( riM, false ); check( h.invisible == 0 && h.buff( MistShroud.class ) == null && !riM.surprisedBy( h ), "치고 나면 안개가 걷히고 바로 다음도 기습 아님: 투명 " + h.invisible ); h.rest( false ); h.next(); return; }
+		if (riS == ++k){ h.rest( false ); h.next(); return; }
+		if (riS == ++k){ check( h.buff( MistShroud.Fading.class ) == null, "여운 사라짐" ); riSet( riM, false ); check( riM.surprisedBy( h ), "그 뒤에 적이 놓치면 다시 기습됨" ); Buff.affect( h, Invisibility.class, 5f ); check( riM.surprisedBy( h ) && riHit( h ) == 200, "보통의 투명화는 그대로 기습" ); info( riG ); return; }
+		if (riS == ++k){ snap( "grailinfo" ); log( "RIFT 문제 " + pBad ); finishAll(); }
 	}
 	//현대 세계 상점가 (12-27): 길이 모두 이어지는지, 새 가게 다섯의 집기·메뉴판, 음식 29종 사 먹기, 저장과 예전 판 도시 바꾸기
 	int maS = 0, maI = 0, maJ = 0; HashSet<String> maSeen = new HashSet<>(); HashMap<Class, Float> maHp = new HashMap<>();
