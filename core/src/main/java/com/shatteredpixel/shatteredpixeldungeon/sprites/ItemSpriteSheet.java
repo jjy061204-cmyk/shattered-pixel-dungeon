@@ -1377,6 +1377,32 @@ public class ItemSpriteSheet {
 		assignItemRect(RUNE_CRYSTAL, 16, 16);
 	}
 
+	//==== 막대 장인이 조립한 마법 막대 (tools/art-src/wandwright/craft.py → items_craft.png) ====
+	public static final int WAND_KIT = xy(15, 55);      //세공 도구 상자
+	static{
+		assignItemRect( WAND_KIT, 16, 16 );
+	}
+	public static class Craft {
+		private static final int FIRST = 100000, PARTS = 24*64;
+		private static final float TX_W = 1024f, TX_H = 432f;
+
+		public static boolean has( int image ){
+			return image >= FIRST;
+		}
+		public static int wand( com.shatteredpixel.shatteredpixeldungeon.items.wands.WandPart base, com.shatteredpixel.shatteredpixeldungeon.items.wands.WandPart magic,
+				com.shatteredpixel.shatteredpixeldungeon.items.wands.WandPart ornament ){
+			return FIRST + base.ordinal()*117 + magic.ordinal()*9 + (ornament == null ? 0 : ornament.ornament);
+		}
+		//부품만: 0 자루, 1 장식, 2 마법 (WandKit의 자리 번호)
+		public static int part( int slot, com.shatteredpixel.shatteredpixeldungeon.items.wands.WandPart p ){
+			return FIRST + PARTS + (slot == 0 ? p.ordinal() : slot == 2 ? 13 + p.ordinal() : 64 + p.ornament - 1);
+		}
+		public static RectF rect( int image ){
+			int i = image - FIRST, x = i%64*16, y = i/64*16;
+			return new RectF( x/TX_W, y/TX_H, (x + 14)/TX_W, (y + 14)/TX_H );
+		}
+	}
+
 	//==== 촘촘한(고해상도) 아이템 ====
 	//items_hd.png는 32x32 칸으로 나뉘고, 칸 안 왼쪽 위에 그림 크기(size x size)만큼 그려 둠
 	public static class HD {

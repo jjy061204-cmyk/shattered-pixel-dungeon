@@ -98,6 +98,15 @@ public class Beam extends Image {
 		}
 	}
 
+	//모드: 막대 장인의 광선 — 마법의 빛깔로 물든 빛줄기
+	public static class MagicRay extends Beam{
+		public MagicRay(PointF s, PointF e, int color, float wide){
+			super(s, e, Effects.Type.LIGHT_RAY, 0.7f);
+			girth = wide;
+			hardlight( color );
+		}
+	}
+
 	public static class LightRay extends Beam{
 		public LightRay(PointF s, PointF e){
 			super(s, e, Effects.Type.LIGHT_RAY, 1f);

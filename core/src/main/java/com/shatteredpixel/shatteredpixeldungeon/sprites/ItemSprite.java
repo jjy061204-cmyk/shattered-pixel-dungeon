@@ -263,6 +263,14 @@ public class ItemSprite extends MovieClip {
 	}
 
 	public void frame( int image ){
+		if (ItemSpriteSheet.Craft.has( image )){
+			//모드: 막대 장인이 조립한 마법 막대와 그 부품
+			texture = TextureCache.get( Assets.Sprites.ITEMS_CRAFT );
+			hdAnim = -1;
+			frame( ItemSpriteSheet.Craft.rect( image ) );
+			perspectiveRaise = 5 / 16f;
+			return;
+		}
 		if (ItemSpriteSheet.HD.has( image )){
 			//모드: 큰 그림(24x24 등)을 16x16 자리에 그려서 더 촘촘하게 보이게 함
 			texture = TextureCache.get( Assets.Sprites.ITEMS_HD );

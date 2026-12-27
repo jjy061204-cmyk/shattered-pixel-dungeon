@@ -84,6 +84,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		list.add( new Sc( "p03_devbow", 3, null, false, "devbow" ) );
 		list.add( new Sc( "p03_bow3", 3, null, false, "bow3" ) );
 		list.add( new Sc( "p03_glad", 3, null, false, "glad" ) );
+		list.add( new Sc( "p03_craft", 3, null, false, "craft" ) );
 		list.add( new Sc( "p03_arms", 3, null, false, "arms" ) );
 		list.add( new Sc( "p03_synth", 3, null, false, "synth" ) );
 		list.add( new Sc( "p03_relic", 3, null, false, "relic" ) );
@@ -126,7 +127,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		SPDSettings.intro( false );
 		SPDSettings.language( Languages.KOREAN );
 		SPDSettings.challenges( Challenges.INVERTED_DUNGEON );
-		if (!list.isEmpty() && list.get( 0 ).kind.matches( "city|champ|dark|trick|book|start|shop|coin|msub|thrower|bows|bowfx|bow3|glad|devbow|arms|synth|relic|wands|oil|oilshop|joseon|vmonkey|robe|text|magus|water|manapot|mageelem|knight|twin|knightpx|dev|lag|splash|anotherui|powers|omens|arts4|evo|market|rift" )){ cfg.setWindowedMode( 675, 1500 ); SPDSettings.put( SPDSettings.KEY_FULLSCREEN, false ); SPDSettings.scale( 5 ); SPDSettings.interfaceSize( 0 ); }   //세로 휴대폰 화면 (135x300칸)
+		if (!list.isEmpty() && list.get( 0 ).kind.matches( "city|champ|dark|trick|book|start|shop|coin|msub|thrower|bows|bowfx|bow3|glad|craft|devbow|arms|synth|relic|wands|oil|oilshop|joseon|vmonkey|robe|text|magus|water|manapot|mageelem|knight|twin|knightpx|dev|lag|splash|anotherui|powers|omens|arts4|evo|market|rift" )){ cfg.setWindowedMode( 675, 1500 ); SPDSettings.put( SPDSettings.KEY_FULLSCREEN, false ); SPDSettings.scale( 5 ); SPDSettings.interfaceSize( 0 ); }   //세로 휴대폰 화면 (135x300칸)
 		else cfg.setWindowedMode( 900, 720 );
 		cfg.disableAudio( true );
 		new Lwjgl3Application( new AutoPlay(), cfg );
@@ -178,6 +179,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 			SPDSettings.experiment( !list.isEmpty() && list.get( 0 ).kind.equals( "dev" ) );
 			if (!list.isEmpty() && list.get( 0 ).kind.equals( "coin" )) GamesInProgress.selectedClass = HeroClass.GAMBLER;
 			if (!list.isEmpty() && list.get( 0 ).kind.matches( "thrower|bows|bowfx|bow3" )) GamesInProgress.selectedClass = HeroClass.HUNTRESS;
+			if (!list.isEmpty() && list.get( 0 ).kind.equals( "craft" )) GamesInProgress.selectedClass = HeroClass.MAGE;
 			if (!list.isEmpty() && list.get( 0 ).kind.matches( "vlance|vmonkey|vedge" )) GamesInProgress.selectedClass = HeroClass.VAMPIRE;
 			if (!list.isEmpty() && list.get( 0 ).kind.matches( "oil|oilshop" )) GamesInProgress.selectedClass = HeroClass.ROGUE;
 			if (!list.isEmpty() && list.get( 0 ).kind.matches( "arms|synth|relic|joseon" )) GamesInProgress.selectedClass = HeroClass.DUELIST;
@@ -892,6 +894,56 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		if (xs == ++k){ live = 0; row3 = null; setForm( com.shatteredpixel.shatteredpixeldungeon.items.weapon.SpiritBow.Form.SPIRIT ); slow = 0.3f; film( "evolve", 14 ); bw.become( h, com.shatteredpixel.shatteredpixeldungeon.items.weapon.SpiritBow.Form.ARCANE ); waitUntil += 4000; return; }
 		if (xs == ++k){ live = 0; slow = 1f; log( "FX 끝 차례=" + h.ready ); return; }
 		next();
+	}
+
+	//막대 장인 (12-28): 조립·교체·분해 때 부품과 강화가 그대로인지, 모든 짝이 탈 없이 나가는지, 세기 표, 창, 저장, 실제로 쏘는 그림
+	com.shatteredpixel.shatteredpixeldungeon.items.wands.WandKit ck;
+	int[] tally( Hero h ) throws Exception { //{ 자루, 장식, 마법, 강화 합 }
+		int[] t = new int[4]; Class kc = com.shatteredpixel.shatteredpixeldungeon.items.wands.WandKit.class; Field f = kc.getDeclaredField( "bases" ); f.setAccessible( true ); for (int[] b : (ArrayList<int[]>) f.get( ck )){ t[0]++; t[3] += b[1]; }
+		f = kc.getDeclaredField( "ornaments" ); f.setAccessible( true ); for (int n : (int[]) f.get( ck )) t[1] += n; f = kc.getDeclaredField( "magics" ); f.setAccessible( true ); for (int n : (int[]) f.get( ck )) t[2] += n;
+		for (Item i : h.belongings){ Wand w = com.shatteredpixel.shatteredpixeldungeon.items.wands.WandKit.wandOf( i ); if (w == null) continue; WandPart[] p = com.shatteredpixel.shatteredpixeldungeon.items.wands.WandKit.parts( w ); if (p == null) continue; t[0]++; t[2]++; if (p[1] != null) t[1]++; if (p[2] != null) t[1]++; t[3] += i.trueLevel(); }
+		return t; }
+	void still(){ for (Actor a : new ArrayList<>( Actor.all() )) if (a instanceof com.shatteredpixel.shatteredpixeldungeon.effects.Pushing) Actor.remove( a ); }
+	Mob[] herd; void herd( Hero h, int n ){ int[][] c = { { 3, 0 }, { 4, 0 }, { 3, 1 }, { 4, -1 } }; for (Mob m : Dungeon.level.mobs.toArray( new Mob[0] )){ m.destroy(); if (m.sprite != null) m.sprite.killAndErase(); } still(); for (com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Blob b : Dungeon.level.blobs.values()) b.fullyClear(); h.pos = at( 0, 0 ); h.sprite.place( h.pos ); h.HP = h.HT; for (Buff b : new ArrayList<>( h.buffs() )) if (b instanceof Barrier || b instanceof WandMist || b instanceof com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfLivingEarth.RockArmor) b.detach();
+		herd = new Mob[n]; for (int i = 0; i < n; i++){ Mob m = new com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Monk(); m.pos = at( c[i][0], c[i][1] ); m.HT = m.HP = 100000; m.state = m.HUNTING; m.defenseSkill = 0; GameScene.add( m ); try { riSet( m, true ); } catch (Exception e){} herd[i] = m; } Dungeon.observe(); }
+	void craftStep( Hero h ) throws Exception {
+		waitUntil = System.currentTimeMillis() + 900; lastReal = System.currentTimeMillis(); xs++; int k = 0; if (h.buff( Hunger.class ) != null) h.buff( Hunger.class ).satisfy( 100 ); WandPart[] V = WandPart.values();
+		if (xs == ++k){ Gdx.graphics.setWindowedMode( 675, 1500 ); waitUntil += 4000; return; }
+		if (xs == ++k){ arena( h ); h.lvl = 20; h.updateHT( true ); h.HP = h.HT; WandOfFrost wf = new WandOfFrost(); wf.level( 2 ); wf.collect(); com.shatteredpixel.shatteredpixeldungeon.items.TengusMask tm = new com.shatteredpixel.shatteredpixeldungeon.items.TengusMask(); tm.collect(); tm.execute( h, "WEAR" ); return; }
+		if (xs == ++k){ snap( "mask" ); h.belongings.getItem( com.shatteredpixel.shatteredpixeldungeon.items.TengusMask.class ).choose( HeroSubClass.WANDWRIGHT ); waitUntil += 1500; return; }
+		if (xs == ++k){ ck = h.belongings.getItem( com.shatteredpixel.shatteredpixeldungeon.items.wands.WandKit.class ); check( ck != null && h.belongings.getItem( WandOfFrost.class ).isIdentified(), "전직: 세공 도구 " + (ck == null ? null : ck.desc().replace( '\n', ' ' )) ); WandOfFireblast q = new WandOfFireblast(); q.level( 1 ); q.collect(); check( q.isIdentified(), "주운 막대를 바로 감정" );
+			show( new com.shatteredpixel.shatteredpixeldungeon.windows.WndWandKit( ck ) ); return; }
+		if (xs == ++k){ snap( "wnd_new" ); ck.fill(); com.shatteredpixel.shatteredpixeldungeon.windows.WndWandKit w = new com.shatteredpixel.shatteredpixeldungeon.windows.WndWandKit( ck ); Method um = w.getClass().getDeclaredMethod( "use", Item.class ); um.setAccessible( true ); um.invoke( w, h.belongings.getItem( WandOfFrost.class ) ); show( w ); return; }
+		if (xs == ++k){ snap( "wnd_frost" ); LinkedHashMap<Talent, Integer> t3 = h.talents.get( 2 ); t3.put( Talent.LAYERED_ORNAMENT, 3 ); t3.put( Talent.ALTERNATING_CAST, 3 ); t3.put( Talent.PART_SCAVENGER, 3 ); com.shatteredpixel.shatteredpixeldungeon.windows.WndWandKit w = new com.shatteredpixel.shatteredpixeldungeon.windows.WndWandKit( ck ); Method um = w.getClass().getDeclaredMethod( "use", Item.class ); um.setAccessible( true ); um.invoke( w, h.belongings.getItem( MagesStaff.class ) ); Field sf = w.getClass().getDeclaredField( "slot" ); sf.setAccessible( true ); sf.setInt( w, 2 ); Method bm = w.getClass().getDeclaredMethod( "build" ); bm.setAccessible( true ); bm.invoke( w ); show( w ); return; }
+		if (xs == ++k){ snap( "wnd_staff" ); show( new com.shatteredpixel.shatteredpixeldungeon.windows.WndHeroInfo( HeroClass.MAGE ) ); return; }
+		//부품·강화 보존: 마구 조립·교체·분해
+		if (xs == ++k){ closeAll(); int[] a = tally( h ); int bad = 0, done = 0, orig = 0; Random.pushGenerator( 77 ); ArrayList<Item> mine = new ArrayList<>();
+			for (int n = 0; n < 3000; n++){ mine.clear(); for (Item i : h.belongings) if (com.shatteredpixel.shatteredpixeldungeon.items.wands.WandKit.wandOf( i ) != null) mine.add( i ); Item tg = mine.size() > 8 || Random.Int( 3 ) > 0 ? Random.element( mine ) : null;
+				if (tg instanceof Wand && Random.Int( 4 ) == 0){ ck.dismantle( h, (Wand) tg ); h.ready = true; done++; continue; }
+				WandPart[] own = tg == null ? new WandPart[4] : com.shatteredpixel.shatteredpixeldungeon.items.wands.WandKit.parts( com.shatteredpixel.shatteredpixeldungeon.items.wands.WandKit.wandOf( tg ) ), p = new WandPart[4];
+				for (int s = 0; s < 4; s++){ int kind = s == 0 ? 0 : s == 3 ? 2 : 1; ArrayList<WandPart> can = new ArrayList<>(); for (WandPart x : V){ int c = ck.count( kind, x ); if (kind == 1){ if (own[1] == x) c++; if (own[2] == x) c++; if (s == 2 && p[1] == x) c--; } else if (own[s] == x) c++; if (c > 0) can.add( x ); } if (kind == 1) can.add( null ); if (can.isEmpty()) break; p[s] = Random.element( can ); }
+				if (p[0] == null || p[3] == null) continue; Item made = ck.craft( h, tg, p[0], p[1], p[2], p[3] ); h.ready = true; done++; Wand mw = com.shatteredpixel.shatteredpixeldungeon.items.wands.WandKit.wandOf( made ); if (!(mw instanceof CraftedWand)) orig++; if (Random.Int( 25 ) == 0){ made.upgrade(); a[3]++; }
+				int[] b = tally( h ); if (!Arrays.equals( a, b ) && bad++ < 5) log( "CRAFT 어긋남 " + n + " " + Arrays.toString( a ) + " → " + Arrays.toString( b ) + " " + made ); }
+			Random.popGenerator(); check( bad == 0, "부품·강화 보존: " + done + "번 (원래 막대로 돌아온 것 " + orig + ") 합 " + Arrays.toString( tally( h ) ) + " 어긋남 " + bad ); return; }
+		//세기 표: 자루 x 마법, +3, 장식 없음 — 혼자인 적 / 넷
+		if (xs == ++k){ Field cu = Item.class.getDeclaredField( "curUser" ); cu.setAccessible( true ); cu.set( null, h ); for (Item i : new ArrayList<>( h.belongings.backpack.items )) if (i instanceof Wand) i.detachAll( h.belongings.backpack );
+			for (int n : new int[]{ 1, 4 }) for (WandPart b : V){ String r = ""; for (WandPart m : V){ long sum = 0; int z = 24; for (int i = 0; i < z; i++){ if (i % 6 == 0) herd( h, n ); for (Mob q : herd){ for (Buff bf : new ArrayList<>( q.buffs() )) if (bf.type == Buff.buffType.NEGATIVE) bf.detach(); q.HP = q.HT; } still(); h.HP = h.HT; CraftedWand w = CraftedWand.of( b, null, null, m ); w.level( 3 ); w.curCharges = b == WandPart.FIRE ? 5 : 3; long hp = 0; for (Mob q : herd) hp += q.HP; w.onZap( new com.shatteredpixel.shatteredpixeldungeon.mechanics.Ballistica( h.pos, herd[0].pos, w.collisionProperties( herd[0].pos ) ) ); WandMist mist = h.buff( WandMist.class ); if (mist != null){ for (int t = 0; t < 4 && h.buff( WandMist.class ) != null; t++) mist.act(); if (h.buff( WandMist.class ) != null) h.buff( WandMist.class ).detach(); } for (Mob q : herd) hp -= q.HP; sum += hp; } r += " " + m.name().substring( 0, 3 ) + "=" + Math.round( sum / (float) z ); }
+				log( "CRAFT 적" + n + " " + b + ":" + r ); } return; }
+		//모든 짝(자루 13 x 마법 13 x 장식 9, 둘째 장식은 돌아가며) 한 번씩: 빈 곳·아군·적
+		if (xs == ++k){ int n = 0; for (WandPart b : V) for (WandPart m : V) for (int o = -1; o < 13; o++){ if (o >= 0 && !V[o].hasOrnament()) continue; WandPart o2 = V[(o + 5) % 13].hasOrnament() ? V[(o + 5) % 13] : null; if (n % 40 == 0) herd( h, 4 ); for (Mob q : herd) q.HP = q.HT; CraftedWand w = CraftedWand.of( b, o < 0 ? null : V[o], o2, m ); w.level( n % 11 ); w.curCharges = n % 3; int cell = n % 5 == 0 ? at( 2, -3 ) : herd[n % 4].pos; try { w.onZap( new com.shatteredpixel.shatteredpixeldungeon.mechanics.Ballistica( h.pos, cell, w.collisionProperties( cell ) ) ); if (h.buff( WandMist.class ) != null){ h.buff( WandMist.class ).act(); if (h.buff( WandMist.class ) != null) h.buff( WandMist.class ).detach(); } w.info(); w.name(); w.staffName(); } catch (Throwable e){ check( false, "터짐 " + b + "/" + m + "/" + o + " " + e ); e.printStackTrace(); } still(); h.HP = h.HT; n++; } check( true, "모든 짝 " + n + "가지 쏨" ); herd( h, 0 ); bc = 0; return; }
+		//저장
+		if (xs == ++k){ CraftedWand w = CraftedWand.of( WandPart.MISSILE, WandPart.EARTH, WandPart.BLAST, WandPart.LIGHTNING ); w.level( 4 ); w.curCharges = 5; Bundle b = new Bundle(); b.put( "w", w ); b.put( "k", ck ); CraftedWand r = (CraftedWand) b.get( "w" ); com.shatteredpixel.shatteredpixeldungeon.items.wands.WandKit kr = (com.shatteredpixel.shatteredpixeldungeon.items.wands.WandKit) b.get( "k" ); check( r.base == w.base && r.ornament == w.ornament && r.ornament2 == w.ornament2 && r.magic == w.magic && r.level() == 4 && r.curCharges == 5 && r.maxCharges == w.maxCharges && r.image() == w.image(), "저장: " + r.name() + " " + r.status() ); check( kr.total() == ck.total(), "세공 도구 저장 " + kr.total() );
+			MagesStaff st = h.belongings.getItem( MagesStaff.class ); ck.craft( h, st, WandPart.values()[4], null, null, WandPart.values()[2] ); h.ready = true; b = new Bundle(); b.put( "s", st ); MagesStaff sr = (MagesStaff) b.get( "s" ); check( sr.name().equals( st.name() ) && sr.status().equals( st.status() ), "지팡이 저장: " + sr.name() + " " + sr.status() ); CraftedWand up = CraftedWand.of( WandPart.FIRE, null, null, WandPart.LIGHTNING ); up.identify(); up.collect(); info( up ); return; }
+		if (xs == ++k){ snap( "info" ); show( new com.shatteredpixel.shatteredpixeldungeon.windows.WndUpgrade( null, h.belongings.getItem( MagesStaff.class ), false ) ); return; }
+		if (xs == ++k){ snap( "upgrade" ); info( h.belongings.getItem( MagesStaff.class ) ); return; }
+		if (xs == ++k){ snap( "staff" ); for (Item i : new ArrayList<>( h.belongings.backpack.items )) if (i instanceof Wand) i.detachAll( h.belongings.backpack ); for (int i = 0; i < 12; i++){ CraftedWand w = CraftedWand.of( V[(i * 5) % 13], i % 4 == 0 ? null : V[new int[]{ 0, 1, 3, 7, 8, 9, 11, 12 }[i % 8]], null, V[(i * 3 + 1) % 13] ); w.identify(); w.collect(); } show( new com.shatteredpixel.shatteredpixeldungeon.windows.WndBag( h.belongings.backpack ) ); return; }
+		if (xs == ++k){ snap( "bag" ); for (Item i : new ArrayList<>( h.belongings.backpack.items )) if (i instanceof Wand) i.detachAll( h.belongings.backpack ); Gdx.graphics.setWindowedMode( 2000, 900 ); waitUntil += 5000; return; }
+		if (xs == ++k){ com.shatteredpixel.shatteredpixeldungeon.windows.WndWandKit w = new com.shatteredpixel.shatteredpixeldungeon.windows.WndWandKit( ck ); Method um = w.getClass().getDeclaredMethod( "use", Item.class ); um.setAccessible( true ); um.invoke( w, h.belongings.getItem( MagesStaff.class ) ); show( w ); return; }
+		if (xs == ++k){ snap( "land" ); Gdx.graphics.setWindowedMode( 1500, 1100 ); waitUntil += 4000; bc = 0; return; }
+		//실제로 쏘기: 자루마다 다른 마법으로
+		if (xs == ++k){ com.watabou.noosa.Camera.main.zoom( 6 ); herd( h, 4 ); com.watabou.noosa.Camera.main.snapTo( at( 2, 0 ) % Dungeon.level.width() * 16 + 8, at( 2, 0 ) / Dungeon.level.width() * 16 + 8 ); CraftedWand w = CraftedWand.of( V[bc], bc % 2 == 0 ? WandPart.LIGHTNING : null, null, V[new int[]{ 9, 3, 1, 2, 3, 1, 7, 12, 5, 0, 4, 10, 11 }[bc]] ); w.level( 3 ); w.identify(); w.curCharges = bc == 12 ? 0 : w.maxCharges; w.collect(); rw = w; b0 = w.name() + " " + w.status() + " 체력 " + h.HP; slow = 0.35f; film( "z" + (bc < 10 ? "0" : "") + bc, 10 ); w.execute( h, "ZAP" ); GameScene.handleCell( herd[0].pos ); waitUntil += 3500; return; }
+		if (xs == ++k){ live = 0; slow = 1f; String r = ""; for (Mob m : herd) r += " " + (100000 - m.HP) + buffsOf( m ); log( "CRAFT 쏨 " + b0 + " →" + r + " | 충전 " + rw.status() + " 영웅 " + h.HP + "+" + h.shielding() + " 차례=" + h.ready ); rw.detachAll( h.belongings.backpack ); if (++bc < 13) xs -= 2; return; }
+		log( "CRAFT 문제 " + pBad ); next();
 	}
 
 	//검투사 연계 기술의 이펙트와 광전사의 받는 피해 감소 (12-28)
@@ -1706,6 +1758,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		if (s.kind.equals( "bowfx" )){ bowFxStep( h ); return; }
 		if (s.kind.equals( "bow3" )){ bow3Step( h ); return; }
 		if (s.kind.equals( "glad" )){ gladStep( h ); return; }
+		if (s.kind.equals( "craft" )){ craftStep( h ); return; }
 		if (s.kind.equals( "devbow" )){ devBowStep( h ); return; }
 		if (s.kind.equals( "arms" )){ armsStep( h ); return; }
 		if (s.kind.equals( "synth" )){ synthStep( h ); return; }
