@@ -159,7 +159,13 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		px.dispose();
 	}
 
+	//화면이 25초 넘게 멈추면 모든 스레드가 무엇을 하고 있었는지 적고 끝냄
+	volatile long beatAt = 0;
+	void guard(){ final Thread main = Thread.currentThread(); Thread w = new Thread( "지킴이" ){ @Override public void run(){ while (true){ try { Thread.sleep( 2000 ); } catch (InterruptedException e){ return; } if (System.currentTimeMillis() - beatAt < 25000) continue;
+		for (int i = 0; i < 2; i++){ for (Map.Entry<Thread, StackTraceElement[]> e : Thread.getAllStackTraces().entrySet()) if (e.getKey() == main || e.getKey().getName().contains( "Actor" )){ StringBuilder b = new StringBuilder( "FROZEN " + e.getKey().getName() + " " + e.getKey().getState() ); int n = 0; for (StackTraceElement q : e.getValue()) if (n++ < 22) b.append( "\n   " ).append( q ); log( b.toString() ); } try { Thread.sleep( 700 ); } catch (InterruptedException e){ return; } }
+		System.out.flush(); Runtime.getRuntime().halt( 0 ); } } }; w.setDaemon( true ); w.start(); }
 	@Override public void render(){
+		if (beatAt == 0){ beatAt = System.currentTimeMillis(); guard(); } beatAt = System.currentTimeMillis();
 		long t0 = System.nanoTime(); lagFrom = t0; if (lagOn && lagPrev > 0){ lagWhole.add( (t0 - lagPrev) / 1e6f ); } if (lagGl != null) lagGl.reset(); lagPrev = lagOn ? t0 : 0;
 		super.render();
 		lagFrom = 0; if (lagOn){ lagCpu.add( (System.nanoTime() - t0) / 1e6f ); lagDraw.add( (float) lagGl.getDrawCalls() ); lagCall.add( (float) lagGl.getCalls() ); }
