@@ -76,7 +76,7 @@ public class WandOfLightAndDark extends WandOfDisintegration {
 		super.onZap( beam );
 
 		if (now) half = WandOfDestruction.beside( curUser, beam, dist, hit );
-		else if (!hit.isEmpty()) half = WandOfPrism.refract( curUser, hit.get( hit.size()-1 ).pos, hit, 2 );
+		else if (!hit.isEmpty()) half = WandOfPrism.refract( curUser, hit.get( hit.size()-1 ).pos, hit, 2, 0 );
 		for (Char ch : half){
 			ch.sprite.centerEmitter().burst( now ? PurpleParticle.BURST : Speck.factory( Speck.LIGHT ), 4 );
 			ch.damage( Math.round( damageRoll()*0.5f ), this );

@@ -11,13 +11,18 @@
 package com.shatteredpixel.shatteredpixeldungeon.items.wands;
 
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
+import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Beam;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.EastArm;
 import com.shatteredpixel.shatteredpixeldungeon.mechanics.Ballistica;
+import com.shatteredpixel.shatteredpixeldungeon.mechanics.CrystalBounce;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 import com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonTilemap;
+import com.watabou.noosa.audio.Sample;
+import com.watabou.utils.Callback;
+import com.watabou.utils.PointF;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
@@ -29,6 +34,7 @@ import java.util.Comparator;
 public class WandOfPrism extends WandOfPrismaticLight {
 
 	private static final int RANGE = 5;
+	private static final float WIDE = 2.4f, SPLIT_WIDE = 1.5f;      //굴절광보다 굵은 빛줄기 (12-28, 사용자 요청)
 
 	{
 		image = ItemSpriteSheet.WAND_PRISM;
@@ -56,11 +62,37 @@ public class WandOfPrism extends WandOfPrismaticLight {
 		if (first == null) return;
 		ArrayList<Char> skip = new ArrayList<>();
 		skip.add( first );
-		for (Char ch : refract( curUser, cell, skip, splits( buffedLvl() ) )) affectTarget( ch, 0.5f );
+		for (Char ch : refract( curUser, cell, skip, splits( buffedLvl() ), SPLIT_WIDE )) affectTarget( ch, 0.5f );
+	}
+
+	@Override
+	public void fx( Ballistica beam, Callback callback ) {
+		ray( curUser.sprite.center(), DungeonTilemap.raisedTileCenterToWorld( beam.collisionPos ) );
+		Sample.INSTANCE.play( Assets.Sounds.RAY );
+		callback.call();
+	}
+
+	@Override
+	public void fxToWall( Ballistica beam, Callback callback ) {
+		affectMap( beam, beam.dist );
+		ray( curUser.sprite.center(), CrystalBounce.facePoint( beam ) );
+		Sample.INSTANCE.play( Assets.Sounds.RAY );
+		callback.call();
+	}
+
+	@Override
+	public void fxBounce( PointF from, Ballistica beam, Callback callback ) {
+		ray( from, DungeonTilemap.raisedTileCenterToWorld( beam.collisionPos ) );
+		callback.call();
+	}
+
+	private static void ray( PointF from, PointF to ){
+		curUser.sprite.parent.add( new Beam.PrismRay( from, to, WIDE ) );
 	}
 
 	//빛이 맞은 칸에서 갈라져 닿는 적들 (가까운 차례, 보이는 적만). 빛줄기도 그림
-	static ArrayList<Char> refract( Char user, final int cell, ArrayList<Char> skip, int max ){
+	// wide: 갈라진 빛줄기의 굵기 (0이면 굴절광과 같은 가는 빛)
+	static ArrayList<Char> refract( Char user, final int cell, ArrayList<Char> skip, int max, float wide ){
 		ArrayList<Char> list = new ArrayList<>();
 		for (Char ch : Actor.chars()){
 			if (skip.contains( ch ) || !EastArm.foe( user, ch ) || !Dungeon.level.heroFOV[ch.pos]
@@ -76,7 +108,8 @@ public class WandOfPrism extends WandOfPrismaticLight {
 		} );
 		while (list.size() > max) list.remove( list.size()-1 );
 		for (Char ch : list){
-			user.sprite.parent.add( new Beam.LightRay( DungeonTilemap.raisedTileCenterToWorld( cell ), DungeonTilemap.raisedTileCenterToWorld( ch.pos ) ) );
+			PointF a = DungeonTilemap.raisedTileCenterToWorld( cell ), b = DungeonTilemap.raisedTileCenterToWorld( ch.pos );
+			user.sprite.parent.add( wide > 0 ? new Beam.PrismRay( a, b, wide ) : new Beam.LightRay( a, b ) );
 		}
 		return list;
 	}
