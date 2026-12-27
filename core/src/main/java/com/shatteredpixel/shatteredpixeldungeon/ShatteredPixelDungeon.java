@@ -74,6 +74,11 @@ public class ShatteredPixelDungeon extends Game {
 				com.shatteredpixel.shatteredpixeldungeon.actors.buffs.EnergyRush.class,
 				"com.shatteredpixel.shatteredpixeldungeon.actors.buffs.BonsterRush" );
 
+		//모드: 염통꼬치는 토마토 베이컨 꼬치로 바뀜
+		com.watabou.utils.Bundle.addAlias(
+				com.shatteredpixel.shatteredpixeldungeon.items.modern.ModernFoods.BaconTomatoSkewer.class,
+				"com.shatteredpixel.shatteredpixeldungeon.items.modern.ModernFoods$HeartSkewer" );
+
 		//모드: 도박사 갑옷 기술 '운명의 룰렛'은 '운명의 동전'으로 바뀜 (예전 저장의 기술과 걸려 있던 버프)
 		com.watabou.utils.Bundle.addAlias(
 				com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.gambler.FateCoin.class,

@@ -1387,7 +1387,7 @@ public class ItemSpriteSheet {
 		private static final float TX_W = 1024f, TX_H = 432f;
 
 		public static boolean has( int image ){
-			return image >= FIRST;
+			return image >= FIRST && image < FoodSheet.FIRST;
 		}
 		public static int wand( com.shatteredpixel.shatteredpixeldungeon.items.wands.WandPart base, com.shatteredpixel.shatteredpixeldungeon.items.wands.WandPart magic,
 				com.shatteredpixel.shatteredpixeldungeon.items.wands.WandPart ornament ){
@@ -1523,7 +1523,7 @@ public class ItemSpriteSheet {
 	public static final int SEED_HOTTEOK        = MOD_FOODS+19;
 	public static final int RICECAKE_SKEWER     = MOD_FOODS+20;
 	public static final int LAMB_SKEWER         = MOD_FOODS+21;
-	public static final int HEART_SKEWER        = MOD_FOODS+22;
+	public static final int BACON_TOMATO_SKEWER = MOD_FOODS+22;
 	public static final int SHRIMP_SKEWER       = MOD_FOODS+23;
 	public static final int PORK_SKEWER         = MOD_FOODS+24;
 	public static final int GRILLED_CORN        = MOD_FOODS+25;
@@ -1617,7 +1617,7 @@ public class ItemSpriteSheet {
 		assignItemRect(SEED_HOTTEOK, 15, 16);
 		assignItemRect(RICECAKE_SKEWER, 16, 16);
 		assignItemRect(LAMB_SKEWER, 16, 16);
-		assignItemRect(HEART_SKEWER, 16, 16);
+		assignItemRect(BACON_TOMATO_SKEWER, 16, 16);
 		assignItemRect(SHRIMP_SKEWER, 16, 16);
 		assignItemRect(PORK_SKEWER, 16, 16);
 		assignItemRect(GRILLED_CORN, 15, 15);

@@ -36,8 +36,8 @@ import java.util.ArrayList;
 //- 카드를 누르면 개수를 골라 결제하는 창(WndModernBuy)
 public class WndModernShop extends Window {
 
-	public static final int WIDTH  = 128;
-	private static final int COLS  = 4;
+	private final int WIDTH;       //휴대폰 너비에 맞춤 (가로 화면이면 한 줄에 더 많이)
+	private final int COLS;
 	private static final int CARD_W = 29;
 	private static final int CARD_H = 40;
 	private static final int GAP   = 4;
@@ -50,6 +50,11 @@ public class WndModernShop extends Window {
 		super();
 		this.clerk = clerk;
 		this.cat = cat;
+
+		float room = PixelScene.uiCamera.width - chrome.marginHor();
+		COLS = PixelScene.landscape() ? Math.max( 4, Math.min( 9, (int) ((room - 6 + GAP) / (CARD_W + GAP)) ) ) : 4;
+		WIDTH = (int) Math.min( COLS * (CARD_W + GAP) - GAP, room );
+		float stepX = (WIDTH - CARD_W) / (float) (COLS - 1);
 
 		int theme = clerk.themeColor();
 
@@ -73,10 +78,13 @@ public class WndModernShop extends Window {
 		add( coins );
 
 		//줄무늬 차양 (가게 색으로 물들임)
-		Image awning = new Image( Assets.Sprites.MODERN_UI, 0, 0, 128, 12 );
-		awning.hardlight( mixWhite( theme, 0.15f ) );
-		awning.y = 16;
-		add( awning );
+		for (int ax = 0; ax < WIDTH; ax += 128){
+			Image awning = new Image( Assets.Sprites.MODERN_UI, 0, 0, Math.min( 128, WIDTH - ax ), 12 );
+			awning.hardlight( mixWhite( theme, 0.15f ) );
+			awning.x = ax;
+			awning.y = 16;
+			add( awning );
+		}
 
 		float pos = 30;
 
@@ -109,7 +117,15 @@ public class WndModernShop extends Window {
 		for (int i = 0; i < clerk.size(); i++){
 			if (cat == null || cat.equals( clerk.cat( i ) )) shown.add( i );
 		}
-		int rows = (int)Math.max( 2, Math.min( 3, (PixelScene.uiCamera.height - 110) / (CARD_H + GAP) ) );
+		//행사 안내가 차지할 높이를 먼저 재고, 남는 만큼 줄을 놓음
+		String promo = clerk.promo();
+		RenderedTextBlock pt = null;
+		if (!promo.isEmpty()){
+			pt = PixelScene.renderTextBlock( promo, 6 );
+			pt.maxWidth( WIDTH );
+		}
+		float free = PixelScene.uiCamera.height - chrome.marginVer() - pos - 16 - (pt == null ? 0 : pt.height() + 3);
+		int rows = (int)Math.max( 1, Math.min( 3, free / (CARD_H + GAP) ) );
 		int perPage = rows * COLS;
 		int pages = Math.max( 1, (shown.size() + perPage - 1) / perPage );
 		this.page = Math.max( 0, Math.min( page, pages - 1 ) );
@@ -121,7 +137,7 @@ public class WndModernShop extends Window {
 			int c = n % COLS, r = n / COLS;
 			usedRows = r + 1;
 			Card card = new Card( shown.get( k ) );
-			card.setRect( c * (CARD_W + GAP), pos + r * (CARD_H + GAP), CARD_W, CARD_H );
+			card.setRect( Math.round( c * stepX ), pos + r * (CARD_H + GAP), CARD_W, CARD_H );
 			add( card );
 		}
 		if (shown.isEmpty()){
@@ -134,10 +150,7 @@ public class WndModernShop extends Window {
 		pos += Math.max( usedRows, 1 ) * (CARD_H + GAP);
 
 		//==== 행사 안내 ====
-		String promo = clerk.promo();
-		if (!promo.isEmpty()){
-			RenderedTextBlock pt = PixelScene.renderTextBlock( promo, 6 );
-			pt.maxWidth( WIDTH );
+		if (pt != null){
 			pt.setPos( 0, pos );
 			add( pt );
 			pos = pt.bottom() + 3;
@@ -312,7 +325,8 @@ public class WndModernShop extends Window {
 				clerk.say( clerk.txt( "sold_out_line" ) );
 				return;
 			}
-			GameScene.show( new WndModernBuy( clerk, index, WndModernShop.this ) );
+			if (clerk.isSet( index )) GameScene.show( new WndBurgerSet( clerk, clerk.setBurger( index ), WndModernShop.this ) );
+			else GameScene.show( new WndModernBuy( clerk, index, WndModernShop.this ) );
 		}
 	}
 }

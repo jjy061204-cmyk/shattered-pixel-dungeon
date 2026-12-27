@@ -25,7 +25,9 @@ import com.shatteredpixel.shatteredpixeldungeon.items.armor.PaddedJacket;
 import com.shatteredpixel.shatteredpixeldungeon.items.armor.Tracksuit;
 import com.shatteredpixel.shatteredpixeldungeon.items.armor.TrenchCoat;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.ClawHammer;
+import com.shatteredpixel.shatteredpixeldungeon.items.modern.BurgerSet;
 import com.shatteredpixel.shatteredpixeldungeon.items.modern.ModernFoods;
+import com.shatteredpixel.shatteredpixeldungeon.items.modern.StoreGoods;
 import com.shatteredpixel.shatteredpixeldungeon.items.modern.FriedChicken;
 import com.shatteredpixel.shatteredpixeldungeon.items.modern.SpicyChicken;
 import com.shatteredpixel.shatteredpixeldungeon.items.modern.SoyChicken;
@@ -319,7 +321,7 @@ public class ModernLevel extends Level {
 	private int[] cinemaClerkPos = { -1, -1 };
 
 	//도시 지도 판 (영화관이 생긴 판 = 2, 공원 자리에 상점가를 짓고 아래로 넓힌 판 = 3, 음식 60종을 더 들인 판 = 4). 예전 판으로 만들어진 층은 다시 만듦 (InterlevelScene 참고)
-	public static final int CITY_VERSION = 4;
+	public static final int CITY_VERSION = 5;
 	private int cityVersion = CITY_VERSION;
 
 	public boolean outdated(){
@@ -666,32 +668,57 @@ public class ModernLevel extends Level {
 		return Random.IntRange( lo, hi );
 	}
 
+	//진열대 한 갈래: 물건마다 lo~hi개
+	private static void shelf( ModernClerk c, String cat, int lo, int hi, Item... items ){
+		for (Item i : items) c.addStock( i, n( lo, hi ), ModernClerk.DEAL_NONE, cat );
+	}
+
 	@Override
 	protected void createItems() {
 
-		//편의점: 음료 하나는 1+1 행사, 차원 이동 카드도 판매
+		//편의점 (12-28): 갈래 아홉 — 도시락·라면·즉석식품·빵·과자·아이스크림·유제품·음료·생활용품.
+		//먹을 것 가운데 둘은 1+1, 넷은 2+1 행사 (올 때마다 다름)
 		ModernClerk conv = clerk( ModernClerk.Shop.CONVENIENCE );
 		if (conv != null) {
-			Item[] drinks = { new BananaMilk(), new StrawberryMilk(), new CupCoffee(), new EnergyDrink(), new IonDrink(), new BottledWater() };
-			int onePlusOne = Random.Int( drinks.length );
-			for (int i = 0; i < drinks.length; i++) {
-				conv.addStock( drinks[i], n( 3, 6 ), i == onePlusOne ? ModernClerk.DEAL_ONE_PLUS_ONE : ModernClerk.DEAL_NONE, "drink" );
+			shelf( conv, "rice", 1, 3,
+					new TriangleKimbap(), new ModernFoods.TunaTriangle(), new ModernFoods.BibimTriangle(), new ModernFoods.Gimbap(), new Dosirak(),
+					new ModernFoods.CutletBox(), new ModernFoods.PorkCupRice(), new ModernFoods.CannedHam() );
+			shelf( conv, "noodle", 2, 4,
+					new CupRamen(), new ModernFoods.JjajangCup(), new ModernFoods.UdonCup(), new ModernFoods.FireNoodles(), new ModernFoods.RiceNoodleCup(),
+					new ModernFoods.CupTteokbokki() );
+			shelf( conv, "hot", 1, 4,
+					new HotBar(), new ModernFoods.FriedDrumstick(), new ModernFoods.GrilledSausage(), new ModernFoods.CheeseCorndog(),
+					new ModernFoods.SmokedChicken(), new ModernFoods.SteamedBun(), new ModernFoods.MeatBun(), new ModernFoods.FishcakeCup(),
+					new ModernFoods.BakedEggs(), new SweetPotato() );
+			shelf( conv, "bread", 1, 4,
+					new ModernFoods.EggSandwich(), new ModernFoods.HamSandwich(), new ModernFoods.StoreBurger(), new ModernFoods.RedBeanBread(),
+					new ModernFoods.CreamBread(), new ModernFoods.SoboroBread(), new ModernFoods.PizzaBread(), new ModernFoods.Castella() );
+			shelf( conv, "snack", 2, 4,
+					new PotatoChips(), new ModernFoods.ShrimpChips(), new ModernFoods.ConeChips(), new ModernFoods.TwistChips(), new ModernFoods.ChocoSticks(),
+					new ChocoBar(), new ModernFoods.ChocoPie(), new ModernFoods.MixedNuts(), new ModernFoods.BeefJerky(), new ModernFoods.GrapeJelly(),
+					new ModernFoods.ChewingGum() );
+			shelf( conv, "ice", 2, 4,
+					new ModernFoods.IceBar(), new ModernFoods.IceSandwich(), new ModernFoods.NutCone(), new ModernFoods.TubeIce(), new ModernFoods.ChocoIceBar(),
+					new ModernFoods.BingsuCup() );
+			shelf( conv, "dairy", 2, 4,
+					new BananaMilk(), new StrawberryMilk(), new ModernFoods.ChocoMilk(), new ModernFoods.SoyMilk(), new ModernFoods.YogurtDrink(),
+					new ModernFoods.StringCheese(), new Pudding(), new Butter() );
+			shelf( conv, "drink", 2, 4,
+					new BottledWater(), new IonDrink(), new EnergyDrink(), new ModernFoods.VitaminDrink(), new Cola(), new Cider(), new ModernFoods.OrangeJuice(),
+					new GrapeJuice(), new ModernFoods.MilkTea(), new CanCoffee(), new CupCoffee(), new BarleyTea(), new Sikhye(), new ModernFoods.HangoverTonic() );
+			int foods = conv.size();
+			ArrayList<Integer> on = new ArrayList<>();
+			while (on.size() < 6){
+				int i = Random.Int( foods );
+				if (on.contains( i )) continue;
+				conv.deals.set( i, on.size() < 2 ? ModernClerk.DEAL_ONE_PLUS_ONE : ModernClerk.DEAL_TWO_PLUS_ONE );
+				//둘은 사야 덤이 붙으니 모자라지 않게
+				if (on.size() >= 2) conv.counts.set( i, Math.max( 2, conv.counts.get( i ) ) );
+				on.add( i );
 			}
-			conv.addStock( new TriangleKimbap(), n( 3, 6 ), ModernClerk.DEAL_NONE, "food" );
-			conv.addStock( new CupRamen(),       n( 2, 5 ), ModernClerk.DEAL_NONE, "food" );
-			conv.addStock( new Bungeoppang(),    n( 2, 4 ), ModernClerk.DEAL_NONE, "food" );
-			conv.addStock( new Dosirak(),        n( 1, 3 ), ModernClerk.DEAL_NONE, "food" );
-			conv.addStock( new HotBar(),         n( 3, 6 ), ModernClerk.DEAL_NONE, "food" );
-			conv.addStock( new Butter(),         n( 1, 3 ), ModernClerk.DEAL_NONE, "food" );
-			conv.addStock( new ChocoBar(),       n( 3, 6 ), ModernClerk.DEAL_NONE, "snack" );
-			conv.addStock( new Pudding(),        n( 2, 4 ), ModernClerk.DEAL_NONE, "snack" );
-			conv.addStock( new PotatoChips(),    n( 3, 6 ), ModernClerk.DEAL_NONE, "snack" );
-			conv.addStock( new ModernFoods.Gimbap(),            n( 2, 5 ), ModernClerk.DEAL_NONE, "food" );
-			conv.addStock( new ModernFoods.EggSandwich(),       n( 2, 5 ), ModernClerk.DEAL_NONE, "food" );
-			conv.addStock( new ModernFoods.SteamedBun(),        n( 3, 6 ), ModernClerk.DEAL_NONE, "food" );
-			conv.addStock( new ModernFoods.BakedEggs(),         n( 3, 6 ), ModernClerk.DEAL_NONE, "food" );
-			conv.addStock( new ModernFoods.IceBar(),            n( 3, 6 ), ModernClerk.DEAL_NONE, "snack" );
-			conv.addStock( new HandWarmer(),     n( 2, 4 ), ModernClerk.DEAL_NONE, "etc" );
+			shelf( conv, "goods", 1, 3, new HandWarmer(), new StoreGoods.WetTissue(), new StoreGoods.DustMask(), new StoreGoods.Battery(),
+					new StoreGoods.Lighter(), new StoreGoods.VinylUmbrella(), new StoreGoods.DisposableCamera() );
+			shelf( conv, "goods", 5, 5, new StoreGoods.ScratchTicket() );
 		}
 
 		//카페: 오늘의 메뉴 하나 30% 할인
@@ -775,7 +802,7 @@ public class ModernLevel extends Level {
 			st.addStock( new Sotteok(),  n( 3, 6 ), ModernClerk.DEAL_NONE, "food" );
 			st.addStock( new ModernFoods.RicecakeSkewer(),    n( 3, 6 ), ModernClerk.DEAL_NONE, "food" );
 			st.addStock( new ModernFoods.LambSkewer(),        n( 2, 5 ), ModernClerk.DEAL_NONE, "food" );
-			st.addStock( new ModernFoods.HeartSkewer(),       n( 3, 6 ), ModernClerk.DEAL_NONE, "food" );
+			st.addStock( new ModernFoods.BaconTomatoSkewer(), n( 3, 6 ), ModernClerk.DEAL_NONE, "food" );
 			st.addStock( new ModernFoods.ShrimpSkewer(),      n( 2, 5 ), ModernClerk.DEAL_NONE, "food" );
 			st.addStock( new ModernFoods.PorkSkewer(),        n( 2, 5 ), ModernClerk.DEAL_NONE, "food" );
 		}
@@ -844,19 +871,14 @@ public class ModernLevel extends Level {
 		}
 		ModernClerk bg = clerk( ModernClerk.Shop.BURGER );
 		if (bg != null) {
-			bg.addStock( new Hamburger(),         n( 3, 5 ), ModernClerk.DEAL_NONE, "burger" );
+			//세트: 재고는 아래 햄버거·사이드·음료의 것을 함께 씀 (맨 앞의 감자튀김과 콜라가 기본)
+			for (int i = 0; i < BurgerSet.KINDS; i++) bg.addStock( new BurgerSet( i ), 1, ModernClerk.DEAL_NONE, "set" );
+			bg.addStock( new Hamburger(),          n( 3, 5 ), ModernClerk.DEAL_NONE, "burger" );
 			bg.addStock( new DoubleCheeseburger(), n( 2, 4 ), ModernClerk.DEAL_30_OFF, "burger" );
-			bg.addStock( new ModernFoods.ShrimpBurger(),      n( 3, 5 ), ModernClerk.DEAL_NONE, "burger" );
-			bg.addStock( new ModernFoods.ChickenBurger(),     n( 3, 5 ), ModernClerk.DEAL_NONE, "burger" );
-			bg.addStock( new ModernFoods.CheeseSticks(),      n( 3, 5 ), ModernClerk.DEAL_NONE, "side" );
-			bg.addStock( new ModernFoods.ApplePie(),          n( 3, 5 ), ModernClerk.DEAL_NONE, "side" );
-			bg.addStock( new ModernFoods.SoftCone(),          n( 3, 6 ), ModernClerk.DEAL_NONE, "side" );
-			bg.addStock( new FrenchFries(),       n( 3, 6 ), ModernClerk.DEAL_NONE, "side" );
-			bg.addStock( new OnionRings(),        n( 3, 5 ), ModernClerk.DEAL_NONE, "side" );
-			bg.addStock( new ChickenNuggets(),    n( 3, 5 ), ModernClerk.DEAL_NONE, "side" );
-			bg.addStock( new Milkshake(),         n( 2, 4 ), ModernClerk.DEAL_NONE, "drink" );
-			bg.addStock( new Cola(),              n( 3, 6 ), ModernClerk.DEAL_NONE, "drink" );
-			bg.addStock( new Cider(),             n( 3, 6 ), ModernClerk.DEAL_NONE, "drink" );
+			shelf( bg, "burger", 3, 5, new ModernFoods.ShrimpBurger(), new ModernFoods.ChickenBurger() );
+			shelf( bg, "side", 3, 6, new FrenchFries(), new OnionRings(), new ChickenNuggets(), new ModernFoods.CheeseSticks(),
+					new ModernFoods.ApplePie(), new ModernFoods.SoftCone() );
+			shelf( bg, "drink", 3, 6, new Cola(), new Cider(), new ModernFoods.OrangeJuice(), new IcedAmericano(), new Milkshake() );
 		}
 		ModernClerk mk = clerk( ModernClerk.Shop.MEALKIT );
 		if (mk != null) {
@@ -1186,7 +1208,8 @@ public class ModernLevel extends Level {
 		String cat;
 		switch (act){
 			case "all": cat = null; break;
-			case "magazine": cat = type == ModernClerk.Shop.BOOKSTORE ? "comic" : "etc"; break;
+			case "magazine": cat = type == ModernClerk.Shop.BOOKSTORE ? "comic" : "goods"; break;
+			case "food": cat = type == ModernClerk.Shop.CONVENIENCE ? "rice" : "food"; break;
 			case "stand": cat = type == ModernClerk.Shop.HARDWARE ? "safety" : "clothes"; break;
 			default: cat = act;
 		}
