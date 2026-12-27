@@ -88,6 +88,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		list.add( new Sc( "n03_foods", 3, null, false, "foods" ) );
 		list.add( new Sc( "n03_frag0", 3, null, false, "frag" ) );
 		list.add( new Sc( "n03_frag1", 3, null, false, "frag" ) );
+		list.add( new Sc( "n03_fragS1", 3, null, false, "frag" ) );
 		list.add( new Sc( "p03_arms", 3, null, false, "arms" ) );
 		list.add( new Sc( "p03_synth", 3, null, false, "synth" ) );
 		list.add( new Sc( "p03_relic", 3, null, false, "relic" ) );
@@ -3033,7 +3034,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		Level l = Dungeon.level; lastReal = System.currentTimeMillis(); if (h.buff( Hunger.class ) != null) h.buff( Hunger.class ).satisfy( 100 );
 		com.shatteredpixel.shatteredpixeldungeon.levels.DimensionBossLevel lv = l instanceof com.shatteredpixel.shatteredpixeldungeon.levels.DimensionBossLevel ? (com.shatteredpixel.shatteredpixeldungeon.levels.DimensionBossLevel) l : null; com.shatteredpixel.shatteredpixeldungeon.actors.mobs.YogFragment b = lv == null ? null : frag(); boolean tall = s.name.endsWith( "0" );
 		if (fgS < 5){ waitUntil = System.currentTimeMillis() + 1200; slow = 1f; fgS++; int k = 0;
-			if (fgS == ++k){ if (tall) Gdx.graphics.setWindowedMode( 675, 1500 ); waitUntil += 4000; h.lvl = 28; h.updateHT( true ); h.HT = h.HP = GOD; Greatsword g = new Greatsword(); g.level( 6 ); g.identify(); h.belongings.weapon = g; h.STR = 20; return; }
+			if (fgS == ++k){ if (tall) Gdx.graphics.setWindowedMode( 675, 1500 ); waitUntil += 4000; h.lvl = 28; h.updateHT( true ); h.HT = h.HP = GOD; Greatsword g = new Greatsword(); g.level( 6 ); g.identify(); h.belongings.weapon = g; h.STR = 20; if (s.name.contains( "S" )) Dungeon.challenges |= Challenges.STRONGER_BOSSES; return; }
 			if (fgS == ++k){ riGo( 30, 771 + (tall ? 0 : 5) ); return; }
 			if (fgS == ++k){ if (lv == null){ check( false, "30층에 못 감 " + l.getClass().getSimpleName() ); finishAll(); return; } int f = 0, v = 0, r = 0; for (int c = 0; c < l.length(); c++){ if (l.map[c] == Terrain.CHASM) v++; if (l.map[c] == Terrain.CUSTOM_DECO) r++; if (l.passable[c]) f++; } check( l.width() == 35 && l.height() == 37 && r > 60, "30층 " + l.width() + "x" + l.height() + " 바닥 " + f + " 허공 " + v + " 난간 " + r ); shot( "arrive", 1 ); PathFinder.buildDistanceMap( h.pos, l.passable ); check( PathFinder.distance[lv.centerCell()] < 99, "입구에서 가운데까지 " + PathFinder.distance[lv.centerCell()] ); return; }
 			if (fgS == ++k){ warp( h, l, lv.centerCell() + l.width() * 5 ); h.next(); film( "appear", 14 ); waitUntil += 2500; return; }
@@ -3048,6 +3049,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		turns++; fgN++; slow = 0.5f; waitUntil = System.currentTimeMillis() + 60; int hp = b.HP;
 		String mv = b.human() ? "h" : "g"; int m = fgInt( b, "move" ); boolean pend = com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ChampionStrike.pending( b ); fgMove = mv + m;
 		if (pend){ String key = mv + m + (m == 4 ? (fgInt( b, "combo" ) > 0 ? "a" : "b") : ""); int n = fgSeen.containsKey( key ) ? fgSeen.get( key ) : 0; fgSeen.put( key, n + 1 ); if (n == 0) shot( "aim_" + key, 1 ); }
+		if (m == 7 && b.stance() == com.shatteredpixel.shatteredpixeldungeon.actors.mobs.YogFragment.Stance.RAISED){ Field cf = b.getClass().getDeclaredField( "collapseCells" ); cf.setAccessible( true ); int[] cc = (int[]) cf.get( b ); if (cc != null){ fgSeen.merge( "g7", 1, Integer::sum ); String r = ""; for (int c : cc) r += " " + c % l.width() + "," + c / l.width(); log( "FRAG 붕괴" + r ); if (fgSeen.get( "g7" ) == 1){ com.watabou.noosa.Camera.main.snapTo( new com.watabou.utils.PointF( cc[0] % l.width() * 16 + 8, cc[0] / l.width() * 16 + 8 ) ); film( "col", 16 ); } } }
 		else if (live > 0 && System.currentTimeMillis() - live > 2500) live = 0;
 		if (fgN % 25 == 0) log( "FRAG t" + fgN + " " + (b.human() ? "사람" : "기사") + " 체력 " + b.HP + " 받은 피해 " + taken + " 피함 " + dodges + " 갇힘 " + trapped + " 쓴 기술 " + fgSeen + (b.splitting() ? " 분열중" : "") );
 		//저장했다 이어 하기 (사람 모습일 때 한 번)
