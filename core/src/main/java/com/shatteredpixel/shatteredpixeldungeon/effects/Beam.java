@@ -68,6 +68,67 @@ public class Beam extends Image {
 		}
 	}
 
+	//모드: 프리즘의 마법 막대의 굵은 빛줄기 — 세 빛깔로 갈라진 넓은 띠 위에 흰 심지 (wide: 굴절광의 몇 배로 굵은지)
+	public static class PrismRay extends Beam{
+
+		private static final int[] SPECTRUM = { 0xFF3A4A, 0x4CFF6A, 0x4A6CFF };
+
+		public PrismRay(PointF s, PointF e, float wide){
+			super(s, e, Effects.Type.LIGHT_RAY, 1f);
+			girth = wide;
+		}
+
+		@Override
+		public void draw() {
+			float sy = scale.y, ox = x, oy = y;
+			double a = angle / A;
+			for (int i = 0; i < SPECTRUM.length; i++){
+				float off = (i - 1) * 2.2f * sy;
+				x = ox - (float) Math.sin( a ) * off;
+				y = oy + (float) Math.cos( a ) * off;
+				hardlight( SPECTRUM[i] );
+				super.draw();
+			}
+			x = ox;
+			y = oy;
+			scale.y = sy * 0.7f;
+			hardlight( 0xFFFFFF );
+			super.draw();
+			scale.y = sy;
+		}
+	}
+
+	//모드: 막대 장인의 광선 — 마법의 빛깔로 물든 빛줄기
+	public static class MagicRay extends Beam{
+		public MagicRay(PointF s, PointF e, int color, float wide){
+			super(s, e, Effects.Type.LIGHT_RAY, 0.7f);
+			girth = wide;
+			hardlight( color );
+		}
+	}
+
+	//모드: 요그제바 분체의 포격 — 보랏빛 띠 위에 흰 심지 (wide: 굵기)
+	public static class RiftRay extends Beam{
+		public RiftRay(PointF s, PointF e, float wide){
+			super(s, e, Effects.Type.LIGHT_RAY, 0.7f);
+			girth = wide;
+		}
+
+		@Override
+		public void draw() {
+			float sy = scale.y;
+			hardlight( 0x8A4DFF );
+			super.draw();
+			scale.y = sy * 0.62f;
+			hardlight( 0xD6A0FF );
+			super.draw();
+			scale.y = sy * 0.3f;
+			hardlight( 0xFFFFFF );
+			super.draw();
+			scale.y = sy;
+		}
+	}
+
 	public static class LightRay extends Beam{
 		public LightRay(PointF s, PointF e){
 			super(s, e, Effects.Type.LIGHT_RAY, 1f);

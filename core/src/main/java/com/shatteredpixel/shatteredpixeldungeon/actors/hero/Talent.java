@@ -276,6 +276,8 @@ public enum Talent {
 	RETURNING_GRIP(420, 3), HEFTY_THROW(421, 3), ANYTHING_FLIES(422, 3),
 	//모드: 도적 자객 T3 (12-25, items/BladeOil)
 	CLINGING_BLEND(423, 3), LAYERED_COAT(424, 3), OPEN_WOUNDS(425, 3),
+	//모드: 막대 장인 T3 — 겹장식 · 번갈아 쏘기 · 부품 발굴
+	LAYERED_ORNAMENT(484, 3), ALTERNATING_CAST(485, 3), PART_SCAVENGER(486, 3),
 	//모드: 어나더 테이머 '소환사' T1 (소환사의 간식 · 비전의 잉크 · 성좌의 연계 · 수호 문양)
 	SUMMONERS_SNACK(403), ARCANE_INK(404), ASTRAL_LINK(405), WARD_SIGIL(406),
 	//소환사 T2 (별빛 성장 · 소환 훈련 · 에테르 육체 · 공명하는 휴식 · 별의 배열)
@@ -1775,6 +1777,9 @@ public enum Talent {
 				break;
 			case CUTTHROAT:
 				Collections.addAll(tierTalents, CLINGING_BLEND, LAYERED_COAT, OPEN_WOUNDS);
+				break;
+			case WANDWRIGHT:
+				Collections.addAll(tierTalents, LAYERED_ORNAMENT, ALTERNATING_CAST, PART_SCAVENGER);
 				break;
 			//모드: 마도사의 학파는 특성을 함께 씀 / 기사단장의 검술 셋
 			case FIRE_SCHOOL: case ICE_SCHOOL: case STORM_SCHOOL: case EARTH_SCHOOL: case STEEL_SCHOOL: case WIND_SCHOOL: case STAR_SCHOOL: case ECLIPSE_SCHOOL: case WATER_SCHOOL:

@@ -15,7 +15,7 @@ public class GiantSlime extends Slime {
 	{
 		spriteClass = GiantSlimeSprite.class;
 
-		HP = HT = 70;
+		HP = HT = 90;
 		defenseSkill = 10;
 
 		EXP = 0;
@@ -25,7 +25,7 @@ public class GiantSlime extends Slime {
 
 	@Override
 	public int damageRoll() {
-		return Random.NormalIntRange( 6, 14 );
+		return Random.NormalIntRange( 7, 15 );
 	}
 
 	@Override

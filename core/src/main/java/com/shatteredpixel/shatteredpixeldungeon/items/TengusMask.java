@@ -161,6 +161,10 @@ public class TengusMask extends Item {
 		if (way == HeroSubClass.CUTTHROAT){
 			OilKit.grant( curUser );
 		}
+		//모드: 마법사 막대 장인은 세공 도구
+		if (way == HeroSubClass.WANDWRIGHT){
+			com.shatteredpixel.shatteredpixeldungeon.items.wands.WandKit.grant( curUser );
+		}
 		if (way == HeroSubClass.FLYING_BLADE){
 			Buff.affect(curUser, com.shatteredpixel.shatteredpixeldungeon.actors.buffs.FlyingClay.class).refreshButton();
 		}

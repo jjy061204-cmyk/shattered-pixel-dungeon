@@ -182,9 +182,21 @@ public abstract class Wand extends Item {
 		}
 	}
 
+	//모드: 지팡이에 깃들었을 때의 이름 (조립한 막대는 부품에 따라 다름)
+	public String staffName(){
+		return Messages.get( this, "staff_name" );
+	}
+
+	//모드: 충전 속도 배율 (막대 장인의 은고리 장식)
+	protected float chargeSpeed(){
+		return 1f;
+	}
+
 	@Override
 	public boolean collect( Bag container ) {
 		if (super.collect( container )) {
+			//모드: 막대 장인은 마법 막대를 보자마자 알아봄
+			if (WandKit.isWandwright( container.owner ) && !isIdentified()) identify();
 			if (container.owner != null) {
 				if (container instanceof MagicalHolster)
 					charge( container.owner, ((MagicalHolster) container).HOLSTER_SCALE_FACTOR );
@@ -916,7 +928,7 @@ public abstract class Wand extends Item {
 					+ (SCALING_CHARGE_ADDITION * Math.pow(scalingFactor, missingCharges)));
 
 			if (Regeneration.regenOn())
-				partialCharge += (1f/turnsToCharge) * RingOfEnergy.wandChargeMultiplier(target)
+				partialCharge += (1f/turnsToCharge) * RingOfEnergy.wandChargeMultiplier(target) * chargeSpeed()
 						* com.shatteredpixel.shatteredpixeldungeon.actors.buffs.MovieAfterglow.wandMult(target);   //모드: SF 영화의 여운
 
 			for (Recharging bonus : target.buffs(Recharging.class)){

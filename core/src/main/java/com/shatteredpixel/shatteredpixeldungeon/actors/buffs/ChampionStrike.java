@@ -46,6 +46,7 @@ import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
+import com.shatteredpixel.shatteredpixeldungeon.sprites.YogFragmentSprite;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.MissileSprite;
 import com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonTilemap;
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
@@ -67,11 +68,13 @@ public class ChampionStrike extends FlavourBuff {
 		STEEL( 0xFF4028 ), ROYAL( 0xFFD040 ), SHADOW( 0xA070E0 ), ARROW( 0x90F070 ), VINE( 0x40C060 ), BOMB( 0xFF8030 ),
 		FIRE( 0xFF7A20 ), ICE( 0x7CD0FF ), STORM( 0xFFF060 ), ARCANE( 0x50D0F0 ), LIGHT( 0xFFF0A0 ), DEATH( 0xB050FF ), STAR( 0xA0B0FF ),
 		//어두운 그림자가 쓰는 것
-		BLOOD( 0xE82048 ), WIND( 0x70E0B0 ), EARTH( 0xD09850 ), WATER( 0x4090FF ), ETHER( 0x90C8FF ), GOLD( 0xFFC830 ), VIOLET( 0xA878FF );
+		BLOOD( 0xE82048 ), WIND( 0x70E0B0 ), EARTH( 0xD09850 ), WATER( 0x4090FF ), ETHER( 0x90C8FF ), GOLD( 0xFFC830 ), VIOLET( 0xA878FF ),
+		//요그제바의 분체: 시공의 빛(포격)·내리꽂기
+		RIFT( 0xB464FF ), QUAKE( 0xFFA030 );
 
 		public final int color;
 		Style( int color ){ this.color = color; }
-		public boolean magic(){ return ordinal() >= FIRE.ordinal(); }
+		public boolean magic(){ return ordinal() >= FIRE.ordinal() && this != QUAKE; }
 	}
 
 	//한 번만 그리는 큰 그림
@@ -122,11 +125,18 @@ public class ChampionStrike extends FlavourBuff {
 	public static final float ALLY_DAMAGE = 0.35f;   //다친 몸으로 거드는 것이라 약함
 
 	public static ChampionStrike aim( Char host, Style style, Collection<Integer> area, int min, int max, float extra ){
+		return aim( host, style, area, min, max, extra, false );
+	}
+
+	//wide: 넓지만 두 걸음 움직일 틈을 주는 공격 — 빈칸을 뚫어 두지 않음 (모양이 또렷하게)
+	public static ChampionStrike aim( Char host, Style style, Collection<Integer> area, int min, int max, float extra, boolean wide ){
 		boolean ours = ours( host );
 		float delay = delay( host ) + extra;
 		HashSet<Integer> cells = new HashSet<>();
 		for (int c : area) if (c >= 0 && c < Dungeon.level.length() && Dungeon.level.insideMap( c ) && !Dungeon.level.solid[c]) cells.add( c );
-		if (!ours) leaveEscape( cells, delay );
+		if (!ours){
+			if (!wide || Dungeon.hero.rooted || Dungeon.hero.paralysed > 0) leaveEscape( cells, delay );
+		}
 		ChampionStrike s = Buff.append( host, ChampionStrike.class, delay );
 		s.style = style;
 		float k = ours ? ALLY_DAMAGE : host instanceof Champion && Champion.strong() ? 1.15f : 1f;
@@ -284,6 +294,9 @@ public class ChampionStrike extends FlavourBuff {
 	//겨눈 공격이 터진 뒤 주인에게 알림
 	public interface Struck { void onStrike( boolean hit, int from ); }
 
+	//길을 따라 나아가는 그림을 스스로 그리는 이 (요그제바의 분체)
+	public interface Lunging { void lunge( int from, int to, boolean hop ); }
+
 	//길을 따라 달려 지나가는 동료 그림을 내어 주는 이
 	public interface PhantomHost { PhantomRun phantom(); }
 
@@ -302,7 +315,8 @@ public class ChampionStrike extends FlavourBuff {
 		if (to == -1 || to == host.pos) return;
 		int old = host.pos;
 		host.pos = to;
-		if (host.sprite != null){
+		if (host.sprite instanceof Lunging) ((Lunging) host.sprite).lunge( old, to, hop );
+		else if (host.sprite != null){
 			if (hop && host.sprite.parent != null && (Dungeon.level.heroFOV[old] || Dungeon.level.heroFOV[to])) host.sprite.jump( old, to, 20, 0.25f, null );
 			else Actor.add( new Pushing( host, old, to ) );
 		}
@@ -384,6 +398,11 @@ public class ChampionStrike extends FlavourBuff {
 					else CellEmitter.get( c ).burst( MageFX.Mote.RISE, 1 );
 					break;
 				case GOLD: CellEmitter.get( c ).burst( GoldSparkle.BURST, 3 ); break;
+				case RIFT: CellEmitter.get( c ).burst( YogFragmentSprite.Mote.RIFT, few ? 4 : 2 ); break;
+				case QUAKE:
+					CellEmitter.get( c ).burst( Speck.factory( Speck.ROCK ), 1 );
+					CellEmitter.get( c ).burst( Speck.factory( Speck.DUST ), 1 );
+					break;
 			}
 		}
 		if (target.sprite != null && (seen || Dungeon.level.heroFOV[target.pos])) paint();
@@ -409,6 +428,8 @@ public class ChampionStrike extends FlavourBuff {
 			case ETHER:  Sample.INSTANCE.play( Assets.Sounds.HIT_MAGIC, 1f, 0.8f ); break;
 			case GOLD:   Sample.INSTANCE.play( Assets.Sounds.GOLD, 1f, 0.9f ); break;
 			case VIOLET: Sample.INSTANCE.play( Assets.Sounds.HIT_MAGIC, 1f, 0.7f ); break;
+			case RIFT:   Sample.INSTANCE.play( Assets.Sounds.ZAP, 1f, 0.7f ); Sample.INSTANCE.play( Assets.Sounds.HIT_MAGIC, 0.8f, 0.8f ); break;
+			case QUAKE:  Sample.INSTANCE.play( Assets.Sounds.ROCKS, 1f, 0.8f ); PixelScene.shake( 3, 0.4f ); break;
 		}
 	}
 

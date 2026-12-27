@@ -1033,6 +1033,10 @@ public abstract class Mob extends Char {
 	}
 
 	public boolean surprisedBy( Char enemy, boolean attacking ){
+		//모드: 안개 걸음의 투명화로는 기습할 수 없음 (잠든 적은 그대로)
+		if (enemy == Dungeon.hero && com.shatteredpixel.shatteredpixeldungeon.actors.buffs.MistShroud.clouds( enemy )){
+			return state == SLEEPING && (!attacking || enemy.canSurpriseAttack());
+		}
 		return enemy == Dungeon.hero
 				&& (enemy.invisible > 0 || !enemySeen || (fieldOfView != null && fieldOfView.length == Dungeon.level.length() && !fieldOfView[enemy.pos]))
 				&& (!attacking || enemy.canSurpriseAttack());

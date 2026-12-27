@@ -173,6 +173,22 @@ public class Berserk extends ShieldBuff implements ActionIndicator.Action {
 		return dmg * Math.min(1.5f, 1f + (power / 2f));
 	}
 
+	//모드: 분노가 쌓일수록 받는 피해도 줄어듦 (분노 100%에서 25%, 12-28 사용자 요청)
+	private static final float TOUGHNESS = 0.25f;
+
+	private float toughness(){
+		return TOUGHNESS * GameMath.gate( 0, power, 1f );
+	}
+
+	public static int reduceDamage( Hero hero, int dmg, Object src ){
+		if (dmg <= 0 || src instanceof Hunger) return dmg;
+		Berserk rage = hero.buff( Berserk.class );
+		if (rage == null || rage.power <= 0) return dmg;
+		//소수점은 확률로 — 작은 피해도 평균은 그대로
+		float left = dmg * (1f - rage.toughness());
+		return (int) left + (Random.Float() < left - (int) left ? 1 : 0);
+	}
+
 	public boolean berserking(){
 		if (target.HP == 0
 				&& state == State.NORMAL
@@ -364,7 +380,7 @@ public class Berserk extends ShieldBuff implements ActionIndicator.Action {
 		float dispDamage = ((int)damageFactor(10000) / 100f) - 100f;
 		switch (state){
 			case NORMAL: default:
-				return Messages.get(this, "angered_desc", Math.floor(power * 100f), dispDamage, currentShieldBoost());
+				return Messages.get(this, "angered_desc", Math.floor(power * 100f), dispDamage, currentShieldBoost(), 100f * toughness());
 			case BERSERK:
 				return Messages.get(this, "berserk_desc", shielding());
 			case RECOVERING:

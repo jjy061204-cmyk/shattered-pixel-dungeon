@@ -197,6 +197,12 @@ public class WandOfLivingEarth extends DamageWand {
 
 	}
 
+	//모드: 조립한 막대의 '대지' 마법 — 암석 장갑을 두름
+	static void shield( Char user, int lvl, int amount ){
+		Buff.affect( user, RockArmor.class ).addArmor( lvl, amount );
+		if (user.sprite != null) user.sprite.centerEmitter().burst( MagicMissile.EarthParticle.ATTRACT, 8 );
+	}
+
 	//모드: 대지의 핵을 품은 막대(WandOfEarthCore)는 더 큰 수호자를 부름
 	protected EarthGuardian newGuardian() {
 		return new EarthGuardian();

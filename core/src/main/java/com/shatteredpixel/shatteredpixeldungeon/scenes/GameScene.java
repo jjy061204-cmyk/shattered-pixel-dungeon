@@ -489,6 +489,8 @@ public class GameScene extends PixelScene {
 		FloatingText.warmUp();
 		if (com.shatteredpixel.shatteredpixeldungeon.AnotherMode.isMagus( Dungeon.hero ))
 			com.shatteredpixel.shatteredpixeldungeon.effects.MageFX.preload( com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.School.of( Dungeon.hero ) );
+		com.shatteredpixel.shatteredpixeldungeon.items.weapon.SpiritBow bow = Dungeon.hero.belongings.getItem( com.shatteredpixel.shatteredpixeldungeon.items.weapon.SpiritBow.class );
+		if (bow != null) com.shatteredpixel.shatteredpixeldungeon.effects.BowFX.preload( bow.form() );
 
 		status = new StatusPane( SPDSettings.interfaceSize() > 0 );
 		status.camera = uiCamera;

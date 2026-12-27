@@ -98,7 +98,8 @@ public class Piranha extends Mob {
 
 	@Override
 	public boolean surprisedBy(Char enemy, boolean attacking) {
-		if (enemy == Dungeon.hero && (!attacking || ((Hero)enemy).canSurpriseAttack())){
+		if (enemy == Dungeon.hero && (!attacking || ((Hero)enemy).canSurpriseAttack())
+				&& !com.shatteredpixel.shatteredpixeldungeon.actors.buffs.MistShroud.clouds( enemy )){
 			if (fieldOfView == null || fieldOfView.length != Dungeon.level.length()){
 				fieldOfView = new boolean[Dungeon.level.length()];
 				Dungeon.level.updateFieldOfView( this, fieldOfView );

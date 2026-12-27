@@ -58,7 +58,9 @@ public class ModernClerk extends Shopkeeper {
 		//먹자골목 노점
 		TTEOKBOKKI, FISHBREAD, SKEWER, POTATO,
 		//영화관 매표소·매점
-		CINEMA, CONCESSION
+		CINEMA, CONCESSION,
+		//상점가 (12-27) — 그림 자리는 ModernLevel.marketIdx 차례
+		CHICKEN, FRUIT, CANDY, BURGER, MEALKIT
 	}
 
 	//금은방 환전 단위
@@ -107,6 +109,11 @@ public class ModernClerk extends Shopkeeper {
 			case POTATO:    spriteClass = ClerkSprite.Potato.class; break;
 			case CINEMA:    spriteClass = ClerkSprite.Cinema.class; break;
 			case CONCESSION: spriteClass = ClerkSprite.Concession.class; break;
+			case CHICKEN:   spriteClass = ClerkSprite.Chicken.class; break;
+			case FRUIT:     spriteClass = ClerkSprite.Fruit.class; break;
+			case CANDY:     spriteClass = ClerkSprite.Candy.class; break;
+			case BURGER:    spriteClass = ClerkSprite.Burger.class; break;
+			case MEALKIT:   spriteClass = ClerkSprite.MealKit.class; break;
 		}
 	}
 
@@ -126,6 +133,11 @@ public class ModernClerk extends Shopkeeper {
 			case POTATO:    return 0x8C5A32;
 			case CINEMA:    return 0xB2222E;
 			case CONCESSION: return 0xC83C46;
+			case CHICKEN:   return 0xC43C22;
+			case FRUIT:     return 0x38964A;
+			case CANDY:     return 0xE070A8;
+			case BURGER:    return 0xCE262C;
+			case MEALKIT:   return 0x287880;
 		}
 	}
 

@@ -81,6 +81,42 @@ public class WandOfWarding extends Wand {
 		super.execute(hero, action);
 	}
 
+	//모드: 조립한 막대의 '수호' 마법 — 맞은 자리 곁에 수호석을 세우거나, 이미 있으면 강화·회복 (에너지는 막대마다 2 + 강화 수치)
+	static void conjure( Hero hero, int cell, int lvl, int energy ){
+		int used = 0;
+		Ward near = null;
+		for (Char ch : Actor.chars()){
+			if (!(ch instanceof Ward)) continue;
+			used += ((Ward) ch).tier;
+			if (Dungeon.level.distance( ch.pos, cell ) <= 1 && (near == null || ch.pos == cell)) near = (Ward) ch;
+		}
+		if (near != null){
+			if (used < energy) near.upgrade( lvl );
+			else near.wandHeal( lvl );
+			near.sprite.emitter().burst( MagicMissile.WardParticle.UP, near.tier );
+			return;
+		}
+		if (used >= energy) return;
+		int best = -1;
+		for (int i : com.watabou.utils.PathFinder.NEIGHBOURS9){
+			int c = cell + i;
+			if (c < 0 || c >= Dungeon.level.length() || !Dungeon.level.passable[c] || Actor.findChar( c ) != null) continue;
+			if (c == cell){
+				best = c;
+				break;
+			}
+			if (best == -1 || Dungeon.level.trueDistance( c, hero.pos ) < Dungeon.level.trueDistance( best, hero.pos )) best = c;
+		}
+		if (best == -1) return;
+		Ward ward = new Ward();
+		ward.pos = best;
+		ward.wandLevel = lvl;
+		GameScene.add( ward, 1f );
+		Dungeon.level.occupyCell( ward );
+		ward.sprite.emitter().burst( MagicMissile.WardParticle.UP, ward.tier );
+		Dungeon.level.pressCell( best );
+	}
+
 	private boolean wardAvailable = true;
 	
 	@Override

@@ -1249,13 +1249,13 @@ public class Hero extends Char {
 	//모드: 현대 세계 집기·자판기 앞까지 걸어가서 사용
 	private boolean actModernProp( HeroAction.ModernProp action ) {
 		int dst = action.dst;
-		if (Dungeon.level.distance( dst, pos ) <= 1) {
+		if (Dungeon.level.distance( action.front, pos ) <= 1) {
 			ready();
 			if (Dungeon.level instanceof ModernLevel) {
 				((ModernLevel) Dungeon.level).interact( dst );
 			}
 			return false;
-		} else if (getCloser( dst )) {
+		} else if (getCloser( action.front )) {
 			return true;
 		} else {
 			ready();
@@ -1916,6 +1916,8 @@ public class Hero extends Char {
 		//모드: 기사단장 — 방어 자세
 		dmg = com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Swordsmanship.reduceDamage( this, dmg, src );
 		dmg = MagusTalents.onHeroDamaged( this, dmg, src );
+		//모드: 광전사 — 분노에 따라 받는 피해 감소
+		dmg = Berserk.reduceDamage( this, dmg, src );
 
 		//regular damage interrupt, triggers on any damage except specific mild DOT effects
 		// unless the player recently hit 'continue moving', in which case this is ignored
@@ -2266,7 +2268,8 @@ public class Hero extends Char {
 				&& ((ModernLevel) Dungeon.level).isInteractive( ((ModernLevel) Dungeon.level).stallFront( cell ) )) {
 
 			//포장마차 안 주인을 눌러도 천막 앞까지 걸어가서 메뉴를 엶
-			curAction = new HeroAction.ModernProp( ((ModernLevel) Dungeon.level).stallFront( cell ) );
+			int prop = ((ModernLevel) Dungeon.level).stallFront( cell );
+			curAction = new HeroAction.ModernProp( prop, ((ModernLevel) Dungeon.level).frontOf( prop, pos ) );
 
 		} else if (Dungeon.level.map[cell] == Terrain.ALCHEMY && cell != pos) {
 			

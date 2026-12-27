@@ -231,6 +231,15 @@ public class CharSprite extends MovieClip implements Tweener.Listener, MovieClip
 		return res;
 	}
 
+	//가만히 선 첫 장에서 칠해진 칸 (여백이 적은 그림이라도 잼 — 창에 크게 보여 줄 때)
+	public RectF inkBox(){
+		try {
+			return idle == null || idle.frames == null || idle.frames.length == 0 || texture == null ? null : measure( texture, idle.frames[0] );
+		} catch (Exception e){
+			return null;
+		}
+	}
+
 	//칸에 여백이 많은 그림인지
 	public boolean looseFrame(){
 		return body() != null;

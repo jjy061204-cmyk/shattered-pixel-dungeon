@@ -78,8 +78,11 @@ public class HeroAction {
 	
 	//모드: 현대 세계 집기·자판기 누르기
 	public static class ModernProp extends HeroAction {
-		public ModernProp( int cell ) {
+		//걸어갈 자리: 집기 자신, 또는 계산대 뒤 집기면 그 앞의 계산대 (ModernLevel.frontOf)
+		public int front;
+		public ModernProp( int cell, int front ) {
 			this.dst = cell;
+			this.front = front;
 		}
 	}
 
