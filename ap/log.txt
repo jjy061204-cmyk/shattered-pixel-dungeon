@@ -1,0 +1,88 @@
+Note: /home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/SPD-classes/src/main/java/com/watabou/noosa/TextInput.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+Note: /home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/desktop/src/main/java/com/shatteredpixel/shatteredpixeldungeon/AutoPlay.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+[Controllers] added manager for application, 1 managers active
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] @@ 던전의 3층으로 돌아왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 초보 탐험가 (6레벨 도달)
+AP START n03_rift SewerLevel 도전=0
+AP RIFT 덧그림 {26층 HiddenWell=2, 27층 HiddenWell=3, 28층 HiddenWell=4, 29층 Carpet=202}
+AP CHECK 좋음 26~29층 30판씩: 빈 그림·엉뚱한 조각 {}
+AP RIFT 융단 판 4153 우물 판 4577@26
+[GAME] @@ 던전의 29층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 당신은 진한 풀 냄새를 맡았다.
+[GAME] ** 드워프 대도시의 거리가 허공에 떠 있다. 균열 너머에서 무언가가 꿈틀거리고 있다.
+AP RIFT 도착 29 ShatteredDimensionLevel
+AP CHECK 좋음 29층 석상방 융단 위
+[GAME] @@ 던전의 26층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 당신은 물이 흐르는 소리를 들었다.
+[GAME] ** 발밑의 바닥이 한순간 하수도의 바닥으로 바뀌었다가 돌아왔다. 곳곳에 보라색 균열이 나 있다.
+[GAME] @@ 배지 해금: 초보 몬스터 사냥꾼 (한 판에 적 10마리 처치)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 마스터 탐험가 (24레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 능숙한 몬스터 사냥꾼 (한 판에 적 50마리 처치)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 최고의 탐험가 (30레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] @@ 배지 해금: 베테랑 몬스터 사냥꾼 (한 판에 적 100마리 처치)
+AP RIFT 막대 +0 나락 다섯: 가득 4.5번(최대 5) 절반 3.0번(최대 3) | 나락 하나: 가득 4.3번(최대 5) 절반 2.5번(최대 3) | 타락 하나: 가득 8.8번(최대 9) 절반 6.6번(최대 8)
+[GAME] @@ 배지 해금: 초보 인챈터 (강화 수치 3레벨 이상 도달)
+[GAME] @@ 배지 해금: 마스터 몬스터 사냥꾼 (한 판에 적 250마리 처치)
+AP RIFT 막대 +5 나락 다섯: 가득 3.9번(최대 4) 절반 2.0번(최대 2) | 나락 하나: 가득 3.3번(최대 4) 절반 2.0번(최대 2) | 타락 하나: 가득 7.8번(최대 8) 절반 5.4번(최대 7)
+[GAME] @@ 배지 해금: 베테랑 인챈터 (강화 수치 9레벨 이상 도달)
+[GAME] @@ 배지 해금: 최고의 몬스터 사냥꾼 (한 판에 적 500마리 처치)
+AP RIFT 막대 +10 나락 다섯: 가득 3.0번(최대 3) 절반 2.0번(최대 2) | 나락 하나: 가득 3.0번(최대 3) 절반 2.0번(최대 2) | 타락 하나: 가득 7.4번(최대 8) 절반 4.4번(최대 6)
+AP CHECK 좋음 한 번 버팀: 나락의 손길 배율 1.5 상태 균열의 힘 주술에 걸림 속박 나락의 손길
+AP CHECK 좋음 저장: 배율 1.5
+AP COIN 창 mob 120x102 화면 135x300 넘침={}
+AP COIN 창 touch 120x72 화면 135x300 넘침={}
+AP CHECK 좋음 타락: 피해 배율 1.25 체력 160/160 균열의 힘 타락
+AP CHECK 좋음 60턴에 잃은 체력 32/160 (보통의 타락 96) 폭발에 휘말려 회복 80→120 상태 균열의 힘 타락
+AP COIN 창 corrupt 120x112 화면 135x300 넘침={}
+AP COIN 창 wand 120x143 화면 135x300 넘침={}
+[GAME] ** 장비가 약해진 느낌을 받았다!
+AP CHECK 좋음 장비 약화: 엑스칼리버 10 23~138 → 10 23~138 | 특대검 10 15~90 → 5 10~60
+AP COIN 창 excalibur 120x123 화면 135x300 넘침={}
+AP RIFT 성배 | 1레벨 체력 20 재생 5→7 걸음 4 | 5레벨 체력 48 재생 6→11 걸음 5 | 10레벨 체력 83 재생 8→16 걸음 6 | 15레벨 체력 118 재생 10→22 걸음 7 | 20레벨 체력 153 재생 11→27 걸음 8 | 25레벨 체력 188 재생 13→32 걸음 9 | 30레벨 체력 223 재생 15→37 걸음 10 | 33레벨 체력 244 재생 16→41 걸음 10
+AP COIN 창 grail 120x85 화면 135x300 넘침={}
+AP CHECK 좋음 피의 재생: 체력 40→81 생명력 30→14
+AP RIFT 안개 전 기습 false
+[GAME] ++ 핏빛 성배에 더 많은 생명력을 담을 수 있게 되었다!
+AP CHECK 좋음 안개 걸음 뒤: 투명 1 기습 false 명중 0 생명력 30→20 왕의 가호 안개의 몸
+AP CHECK 좋음 적이 놓친 뒤에도 기습 아님
+AP CHECK 좋음 잠든 적은 기습됨
+AP CHECK 좋음 투명화의 물약이 함께면 기습됨: 명중 200
+AP COIN 창 mist 120x85 화면 135x300 넘침={}
+AP CHECK 좋음 안개 남음
+AP CHECK 좋음 치고 나면 안개가 걷히고 바로 다음도 기습 아님: 투명 0
+AP CHECK 좋음 여운 사라짐
+AP CHECK 좋음 그 뒤에 적이 놓치면 다시 기습됨
+AP CHECK 좋음 보통의 투명화는 그대로 기습
+AP COIN 창 grailinfo 120x130 화면 135x300 넘침={}
+AP RIFT 문제 0
+AP DONE
