@@ -110,6 +110,7 @@ runtime {
 dependencies {
     implementation project(':core')
 
+    implementation "com.badlogicgames.gdx:gdx-backend-headless:$gdxVersion"
     implementation "com.badlogicgames.gdx:gdx-freetype:$gdxVersion"
     implementation "com.badlogicgames.gdx:gdx-backend-lwjgl3:$gdxVersion"
     implementation "com.badlogicgames.gdx:gdx-platform:$gdxVersion:natives-desktop"
@@ -126,4 +127,20 @@ dependencies {
 
     implementation project(':services:updates:githubUpdates')
     implementation project(':services:news:shatteredNews')
+}
+tasks.register('autoPlay', JavaExec) {
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = "com.shatteredpixel.shatteredpixeldungeon.AutoPlay"
+    workingDir = rootProject.projectDir
+    ignoreExitValue = true
+    args System.getenv('AP_ONLY') ?: ''
+    jvmArgs '-Dfile.encoding=UTF-8', '-Dstdout.encoding=UTF-8'
+}
+
+//버그 찾기 봇(Fuzz): 실행에 필요한 것을 한 폴더에 모아 여러 기계가 나눠 돌림
+tasks.register('fuzzDist', Copy) {
+    dependsOn jar
+    from sourceSets.main.runtimeClasspath.filter { it.isFile() }
+    from jar
+    into rootProject.file('fzlib')
 }
