@@ -2765,6 +2765,13 @@ public class AutoPlay extends ShatteredPixelDungeon {
 	int maS = 0, maI = 0, maJ = 0; HashSet<String> maSeen = new HashSet<>(); HashMap<Class, Float> maHp = new HashMap<>();
 	static final com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.ModernClerk.Shop[] MALL = { com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.ModernClerk.Shop.FRUIT, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.ModernClerk.Shop.CANDY, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.ModernClerk.Shop.CHICKEN, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.ModernClerk.Shop.BURGER, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.ModernClerk.Shop.MEALKIT };
 	static final int[][] MALL_IN = { { 5, 36 }, { 16, 36 }, { 6, 53 }, { 19, 53 }, { 30, 51 } };
+	String maDesc = "";
+	//기물 이름 (가게 집기 먼저, 없으면 도시 기물)
+	String maName( int c ) throws Exception {
+		Method m = com.shatteredpixel.shatteredpixeldungeon.levels.ModernLevel.class.getDeclaredMethod( "props" ); m.setAccessible( true ); com.shatteredpixel.shatteredpixeldungeon.levels.ModernLevel.ModernProps p = (com.shatteredpixel.shatteredpixeldungeon.levels.ModernLevel.ModernProps) m.invoke( Dungeon.level ); int w = Dungeon.level.width();
+		String r = p.name( c % w, c / w ); maDesc = p.desc( c % w, c / w ); if (r != null) return r;
+		String k = ((com.shatteredpixel.shatteredpixeldungeon.levels.ModernLevel) Dungeon.level).cityKey( c ); if (k == null) return null; maDesc = com.shatteredpixel.shatteredpixeldungeon.messages.Messages.get( com.shatteredpixel.shatteredpixeldungeon.levels.ModernLevel.class, "prop_" + k + "_desc" ); if (!k.startsWith( "stall_" ) && !k.equals( "fountain" ) && !k.equals( "vending" )) maDesc += com.shatteredpixel.shatteredpixeldungeon.messages.Messages.get( com.shatteredpixel.shatteredpixeldungeon.levels.ModernLevel.class, "use_" + k + "_0" ) + com.shatteredpixel.shatteredpixeldungeon.messages.Messages.get( com.shatteredpixel.shatteredpixeldungeon.levels.ModernLevel.class, "use_" + k + "_1" ); return com.shatteredpixel.shatteredpixeldungeon.messages.Messages.get( com.shatteredpixel.shatteredpixeldungeon.levels.ModernLevel.class, "prop_" + k + "_name" );
+	}
 	com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.ModernClerk keeper( com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.ModernClerk.Shop t ){ for (Mob m : Dungeon.level.mobs) if (m instanceof com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.ModernClerk && ((com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.ModernClerk) m).shop == t) return (com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.ModernClerk) m; return null; }
 	Object fld( Object o, String n ) throws Exception { for (Class c = o.getClass(); c != null; c = c.getSuperclass()) try { Field f = c.getDeclaredField( n ); f.setAccessible( true ); return f.get( o ); } catch (NoSuchFieldException e){} throw new NoSuchFieldException( n ); }
 	void marketStep( Hero h ) throws Exception {
@@ -2774,14 +2781,15 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		if (maS == ++k){
 			if (!(l instanceof com.shatteredpixel.shatteredpixeldungeon.levels.ModernLevel)){ check( false, "현대 도시에 못 감 " + l.getClass().getSimpleName() ); finishAll(); return; }
 			com.shatteredpixel.shatteredpixeldungeon.levels.ModernLevel q = (com.shatteredpixel.shatteredpixeldungeon.levels.ModernLevel) l; Arrays.fill( l.mapped, true ); Arrays.fill( l.visited, true ); GameScene.updateFog(); shot( "arrive", 1 );
-			PathFinder.buildDistanceMap( h.pos, l.passable ); int[] d = PathFinder.distance.clone(); int far = 0, open = 0, hid = 0, props = 0; String bad = "", bad2 = ""; TreeSet<String> names = new TreeSet<>(), miss = new TreeSet<>();
+			PathFinder.buildDistanceMap( h.pos, l.passable ); int[] d = PathFinder.distance.clone(); int far = 0, open = 0, hid = 0, props = 0; String bad = "", bad2 = "", bad3 = ""; int front = 0; TreeSet<String> names = new TreeSet<>(), miss = new TreeSet<>();
 			for (int c = 0; c < l.length(); c++){
 				if (l.passable[c]){ open++; if (d[c] == Integer.MAX_VALUE){ hid++; if (bad.length() < 200) bad += " " + c % w + "," + c / w; } else far = Math.max( far, d[c] ); }
 				if (q.isInteractive( c )){ props++; boolean ok = false; for (int n : PathFinder.NEIGHBOURS8) if (l.insideMap( c + n ) && l.passable[c + n] && d[c + n] != Integer.MAX_VALUE) ok = true; if (!ok) bad2 += " " + c % w + "," + c / w; }
-				for (Object o : l.customTiles) { com.shatteredpixel.shatteredpixeldungeon.tiles.CustomTilemap t = (com.shatteredpixel.shatteredpixeldungeon.tiles.CustomTilemap) o; int tx0 = c % w - t.tileX, ty0 = c / w - t.tileY; if (tx0 < 0 || ty0 < 0 || tx0 >= t.tileW || ty0 >= t.tileH) continue; String nm = t.name( tx0, ty0 ), de = t.desc( tx0, ty0 ); if (nm != null){ names.add( nm ); if (nm.contains( "!!!" ) || de == null || de.contains( "!!!" )) miss.add( nm + "@" + c % w + "," + c / w ); } }
+				String nm = maName( c ), de = maDesc; if (nm != null){ names.add( nm ); if (nm.contains( "!!!" ) || de == null || de.contains( "!!!" )) miss.add( nm + "@" + c % w + "," + c / w ); }
+				if (q.isInteractive( c ) && h.pos != c){ int f = q.frontOf( c, h.pos ); boolean ok = false; for (int n : PathFinder.NEIGHBOURS8) if (l.insideMap( f + n ) && l.passable[f + n] && d[f + n] != Integer.MAX_VALUE) ok = true; if (!ok) bad3 += " " + c % w + "," + c / w; else if (f != c) front++; }
 			}
 			check( w == 56 && l.height() == 62, "도시 크기 " + w + "x" + l.height() + " 지나갈 수 있는 칸 " + open + " 가장 먼 길 " + far );
-			check( hid == 0 || hid <= 4, "못 가는 칸 " + hid + bad ); check( bad2.length() == 0, "다가가 누를 수 있는 기물 " + props + " 못 다가가는 것" + bad2 );
+			check( hid == 0 || hid <= 4, "못 가는 칸 " + hid + bad ); check( bad3.length() == 0, "누를 수 있는 기물 " + props + " 앞 칸에서 쓰는 것 " + front + bad2 + " 못 쓰는 것" + bad3 );
 			check( miss.isEmpty(), "기물 이름 " + names.size() + "가지 글 없는 것 " + miss ); log( "MARKET 이름 " + names );
 			String r = ""; for (Mob m : l.mobs) if (m instanceof com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.ModernClerk){ com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.ModernClerk c = (com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.ModernClerk) m; boolean ok = false; for (int y = -2; y <= 2; y++) for (int x = -2; x <= 2; x++){ int e = c.pos + x + y * w; if (l.insideMap( e ) && l.passable[e] && d[e] != Integer.MAX_VALUE) ok = true; } r += " " + c.shop + "@" + c.pos % w + "," + c.pos / w + " " + c.stock.size() + "종" + (ok ? "" : " 못 감 문제"); }
 			check( !r.contains( "문제" ), "점원" + r ); for (com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.ModernClerk.Shop t : MALL) check( keeper( t ) != null, "가게 " + t );
@@ -2794,11 +2802,14 @@ public class AutoPlay extends ShatteredPixelDungeon {
 			com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.ModernClerk c = keeper( MALL[maI] ); String tag = MALL[maI].name().toLowerCase(); maPhase++;
 			if (maPhase == 1){ shot( "in_" + tag, 1 ); c.interact( h ); }
 			else if (maPhase == 2){ snap( "talk_" + tag ); c.openShop( null ); }
-			else if (maPhase == 3){ snap( "shop_" + tag ); maCells = new ArrayList<>(); maSeen.clear(); for (int y = -4; y <= 4; y++) for (int x = -6; x <= 6; x++){ int e = h.pos + x + y * w; if (l.insideMap( e ) && ((com.shatteredpixel.shatteredpixeldungeon.levels.ModernLevel) l).isInteractive( e )){ String nm = ""; for (Object o : l.customTiles){ com.shatteredpixel.shatteredpixeldungeon.tiles.CustomTilemap t = (com.shatteredpixel.shatteredpixeldungeon.tiles.CustomTilemap) o; int a = e % w - t.tileX, b = e / w - t.tileY; if (a >= 0 && b >= 0 && a < t.tileW && b < t.tileH && t.name( a, b ) != null) nm = t.name( a, b ); } if (nm.length() > 0 && maSeen.add( nm )) maCells.add( e ); } } maNames = new ArrayList<>( maSeen ); }
+			else if (maPhase == 3){ snap( "shop_" + tag ); maCells = new ArrayList<>(); maSeen.clear(); for (int y = -4; y <= 4; y++) for (int x = -6; x <= 6; x++){ int e = h.pos + x + y * w; if (l.insideMap( e ) && ((com.shatteredpixel.shatteredpixeldungeon.levels.ModernLevel) l).isInteractive( e )){ String nm = maName( e ); if (nm != null && maSeen.add( nm )) maCells.add( e ); } } maNames = new ArrayList<>( maSeen ); }
 			else if (maPhase % 2 == 0){ int i = maPhase / 2 - 2; if (i >= maCells.size()){ maI++; maPhase = 0; maS -= 2; return; } ((com.shatteredpixel.shatteredpixeldungeon.levels.ModernLevel) l).interact( maCells.get( i ) ); waitUntil += 200; }
 			else { int i = maPhase / 2 - 2; Window t = top(); check( t != null, "집기 " + maCells.get( i ) % w + "," + maCells.get( i ) / w + " → " + (t == null ? "창 없음" : t.getClass().getSimpleName()) ); if (t != null) coinFits( tag + i ); closeAll(); }
 			maS--; return;
 		}
+		//계산대 뒤 튀김기: 문 옆에서 눌러도 계산대 앞까지 걸어가 메뉴판이 열리는지
+		if (maS == ++k){ put( h, 5, 53 ); maI = 0; h.handle( 1 + 48 * w ); h.next(); return; }
+		if (maS == ++k){ if (top() == null && maI++ < 6){ maS--; return; } check( top() != null, "튀김기를 누르면 계산대까지 걸어가 메뉴판 " + h.pos % w + "," + h.pos / w ); closeAll(); maI = maJ = 0; return; }
 		//29가지를 하나씩 사 먹음
 		if (maS == ++k){
 			if (maI >= MALL.length){ maI = 0; check( maHp.size() == 29, "사 먹은 새 음식 " + maHp.size() + "가지" ); return; }

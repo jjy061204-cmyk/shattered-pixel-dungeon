@@ -71,6 +71,7 @@ import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
 import com.watabou.noosa.Tilemap;
 import com.watabou.noosa.audio.Music;
 import com.watabou.utils.Bundle;
+import com.watabou.utils.PathFinder;
 import com.watabou.utils.Random;
 
 import java.util.ArrayList;
@@ -969,6 +970,32 @@ public class ModernLevel extends Level {
 		String k = cityKey( cell + width() );
 		if (k != null && k.startsWith( "stall_" ) && map[cell] != Terrain.CUSTOM_DECO) return cell + width();
 		return cell;
+	}
+
+	//계산대 뒤에 있어 다가갈 수 없는 집기(튀김기·그릴·커피 기계 등)는 그 앞의 계산대 칸까지 걸어가서 사용함
+	public int frontOf( int cell, int from ){
+		if (cell < 0 || cell >= length()) return cell;
+		boolean[] open = passable.clone();
+		for (Mob m : mobs) if (m instanceof ModernClerk) open[m.pos] = false;
+		PathFinder.buildDistanceMap( from, open );
+		int[] dist = PathFinder.distance.clone();
+		if (nearest( cell, dist ) != Integer.MAX_VALUE) return cell;
+		int best = cell, bestDist = Integer.MAX_VALUE;
+		for (int n : PathFinder.NEIGHBOURS8){
+			int c = cell + n;
+			if (!insideMap( c ) || !isInteractive( c )) continue;
+			//바로 아래 계산대를 먼저 고름
+			int d = nearest( c, dist );
+			if (d != Integer.MAX_VALUE && n != width()) d += 2;
+			if (d < bestDist){ bestDist = d; best = c; }
+		}
+		return best;
+	}
+
+	private int nearest( int cell, int[] dist ){
+		int r = Integer.MAX_VALUE;
+		for (int n : PathFinder.NEIGHBOURS8) if (insideMap( cell + n )) r = Math.min( r, dist[cell + n] );
+		return r;
 	}
 
 	//영웅이 눌러서 다가갈 수 있는 집기인지
