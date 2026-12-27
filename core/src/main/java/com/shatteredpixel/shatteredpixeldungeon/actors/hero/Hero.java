@@ -1916,6 +1916,8 @@ public class Hero extends Char {
 		//모드: 기사단장 — 방어 자세
 		dmg = com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Swordsmanship.reduceDamage( this, dmg, src );
 		dmg = MagusTalents.onHeroDamaged( this, dmg, src );
+		//모드: 광전사 — 분노에 따라 받는 피해 감소
+		dmg = Berserk.reduceDamage( this, dmg, src );
 
 		//regular damage interrupt, triggers on any damage except specific mild DOT effects
 		// unless the player recently hit 'continue moving', in which case this is ignored

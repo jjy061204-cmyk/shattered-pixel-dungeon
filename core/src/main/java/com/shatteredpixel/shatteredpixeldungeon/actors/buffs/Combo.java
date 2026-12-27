@@ -29,6 +29,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.DwarfKing;
+import com.shatteredpixel.shatteredpixeldungeon.effects.GladiatorFX;
 import com.shatteredpixel.shatteredpixeldungeon.items.BrokenSeal;
 import com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfBlastWave;
 import com.shatteredpixel.shatteredpixeldungeon.mechanics.Ballistica;
@@ -321,6 +322,7 @@ public class Combo extends Buff implements ActionIndicator.Action {
 		public boolean act() {
 			if (target.buff(Combo.class) != null) {
 				moveBeingUsed = ComboMove.PARRY;
+				GladiatorFX.guard( target.sprite, enemy.sprite );
 				target.sprite.attack(enemy.pos, new Callback() {
 					@Override
 					public void call() {
@@ -365,6 +367,9 @@ public class Combo extends Buff implements ActionIndicator.Action {
 				dmgMulti = 0.6f;
 				break;
 		}
+
+		//모드: 기술마다 짧은 타격 이펙트
+		GladiatorFX.strike( moveBeingUsed, hero.sprite, enemy.sprite, furyHitsLeft );
 
 		int oldPos = enemy.pos;
 		if (hero.attack(enemy, dmgMulti, dmgBonus, Char.INFINITE_ACCURACY)){

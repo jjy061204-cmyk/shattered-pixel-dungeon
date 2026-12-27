@@ -34,7 +34,7 @@ import java.util.Comparator;
 public class WandOfPrism extends WandOfPrismaticLight {
 
 	private static final int RANGE = 5;
-	private static final float WIDE = 2.4f, SPLIT_WIDE = 1.5f;      //굴절광보다 굵은 빛줄기 (12-28, 사용자 요청)
+	private static final float WIDE = 1.9f, SPLIT_WIDE = 1.3f;      //굴절광보다 굵은 빛줄기 (12-28, 사용자 요청)
 
 	{
 		image = ItemSpriteSheet.WAND_PRISM;

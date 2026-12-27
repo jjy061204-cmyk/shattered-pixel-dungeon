@@ -83,6 +83,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		list.add( new Sc( "p03_bowfx", 3, null, false, "bowfx" ) );
 		list.add( new Sc( "p03_devbow", 3, null, false, "devbow" ) );
 		list.add( new Sc( "p03_bow3", 3, null, false, "bow3" ) );
+		list.add( new Sc( "p03_glad", 3, null, false, "glad" ) );
 		list.add( new Sc( "p03_arms", 3, null, false, "arms" ) );
 		list.add( new Sc( "p03_synth", 3, null, false, "synth" ) );
 		list.add( new Sc( "p03_relic", 3, null, false, "relic" ) );
@@ -125,7 +126,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		SPDSettings.intro( false );
 		SPDSettings.language( Languages.KOREAN );
 		SPDSettings.challenges( Challenges.INVERTED_DUNGEON );
-		if (!list.isEmpty() && list.get( 0 ).kind.matches( "city|champ|dark|trick|book|start|shop|coin|msub|thrower|bows|bowfx|bow3|devbow|arms|synth|relic|wands|oil|oilshop|joseon|vmonkey|robe|text|magus|water|manapot|mageelem|knight|twin|knightpx|dev|lag|splash|anotherui|powers|omens|arts4|evo|market|rift" )){ cfg.setWindowedMode( 675, 1500 ); SPDSettings.put( SPDSettings.KEY_FULLSCREEN, false ); SPDSettings.scale( 5 ); SPDSettings.interfaceSize( 0 ); }   //세로 휴대폰 화면 (135x300칸)
+		if (!list.isEmpty() && list.get( 0 ).kind.matches( "city|champ|dark|trick|book|start|shop|coin|msub|thrower|bows|bowfx|bow3|glad|devbow|arms|synth|relic|wands|oil|oilshop|joseon|vmonkey|robe|text|magus|water|manapot|mageelem|knight|twin|knightpx|dev|lag|splash|anotherui|powers|omens|arts4|evo|market|rift" )){ cfg.setWindowedMode( 675, 1500 ); SPDSettings.put( SPDSettings.KEY_FULLSCREEN, false ); SPDSettings.scale( 5 ); SPDSettings.interfaceSize( 0 ); }   //세로 휴대폰 화면 (135x300칸)
 		else cfg.setWindowedMode( 900, 720 );
 		cfg.disableAudio( true );
 		new Lwjgl3Application( new AutoPlay(), cfg );
@@ -890,6 +891,21 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		if (xs == ++k){ line3( h, XD[0] ); for (Mob m : row3){ m.destroy(); m.sprite.killAndErase(); } slow = 0.15f; film( "empty", 12 ); bw.knockArrow().cast( h, row3[2].pos ); waitUntil += 4000; return; }
 		if (xs == ++k){ live = 0; row3 = null; setForm( com.shatteredpixel.shatteredpixeldungeon.items.weapon.SpiritBow.Form.SPIRIT ); slow = 0.3f; film( "evolve", 14 ); bw.become( h, com.shatteredpixel.shatteredpixeldungeon.items.weapon.SpiritBow.Form.ARCANE ); waitUntil += 4000; return; }
 		if (xs == ++k){ live = 0; slow = 1f; log( "FX 끝 차례=" + h.ready ); return; }
+		next();
+	}
+
+	//검투사 연계 기술의 이펙트와 광전사의 받는 피해 감소 (12-28)
+	void gladStep( Hero h ) throws Exception {
+		waitUntil = System.currentTimeMillis() + 700; xs++; int k = 0; h.HP = h.HT; Combo.ComboMove[] mv = Combo.ComboMove.values();
+		if (xs == ++k){ Gdx.graphics.setWindowedMode( 1500, 1100 ); waitUntil += 4000; return; }
+		if (xs == ++k){ h.STR = 20; h.lvl = 20; h.updateHT( true ); arena( h ); com.watabou.noosa.Camera.main.zoom( 7 ); wield( h, Longsword.class, 2 ); h.subClass = HeroSubClass.GLADIATOR; bc = 0; return; }
+		if (xs == ++k){ foes( h, 1, false, 5000 ); if (bc % 2 == 1){ am[0].pos = at( -1, 1 ); am[0].sprite.place( am[0].pos ); } if (h.buff( Combo.class ) != null) h.buff( Combo.class ).detach(); Combo c = Buff.affect( h, Combo.class ); Field cf = Combo.class.getDeclaredField( "count" ); cf.setAccessible( true ); cf.setInt( c, 12 ); return; }
+		if (xs == ++k){ Combo c = h.buff( Combo.class ); slow = bc / 2 == 4 ? 0.3f : 0.15f; film( "g" + bc, 14 ); c.useMove( mv[bc / 2] ); if (mv[bc / 2] != Combo.ComboMove.PARRY) GameScene.handleCell( am[0].pos ); else am[0].attack( h ); waitUntil += 5000; return; }
+		if (xs == ++k){ live = 0; slow = 1f; log( "GLAD " + mv[bc / 2] + " " + bc + " 체력 " + am[0].HP + " 차례=" + h.ready ); if (++bc < 10) xs -= 3; return; }
+		if (xs == ++k){ h.subClass = HeroSubClass.BERSERKER; if (h.buff( Combo.class ) != null) h.buff( Combo.class ).detach(); Berserk b = Buff.affect( h, Berserk.class ); Field pf = Berserk.class.getDeclaredField( "power" ); pf.setAccessible( true );
+			for (float p : new float[]{ 0f, 0.4f, 1f, 1.5f }){ pf.setFloat( b, p ); int[] in = { 1, 7, 40 }; String r = ""; for (int d : in){ long sum = 0; for (int i = 0; i < 20000; i++) sum += Berserk.reduceDamage( h, d, am[0] ); r += " " + d + "→" + sum / 20000f; } log( "GLAD 분노 " + p + ":" + r + " | " + b.desc().replace( '\n', ' ' ).substring( Math.max( 0, b.desc().length() - 90 ) ) ); }
+			pf.setFloat( b, 0.6f ); show( new com.shatteredpixel.shatteredpixeldungeon.windows.WndInfoBuff( b ) ); return; }
+		if (xs == ++k){ shot( "rage", 1 ); closeAll(); return; }
 		next();
 	}
 
@@ -1689,6 +1705,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		if (s.kind.equals( "bows" )){ bowStep( h ); return; }
 		if (s.kind.equals( "bowfx" )){ bowFxStep( h ); return; }
 		if (s.kind.equals( "bow3" )){ bow3Step( h ); return; }
+		if (s.kind.equals( "glad" )){ gladStep( h ); return; }
 		if (s.kind.equals( "devbow" )){ devBowStep( h ); return; }
 		if (s.kind.equals( "arms" )){ armsStep( h ); return; }
 		if (s.kind.equals( "synth" )){ synthStep( h ); return; }
