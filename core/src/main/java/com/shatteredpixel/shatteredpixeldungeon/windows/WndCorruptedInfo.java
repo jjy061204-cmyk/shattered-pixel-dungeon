@@ -30,14 +30,15 @@ import java.util.ArrayList;
 
 public class WndCorruptedInfo extends Window {
 
-	private static final int WIDTH = 150;
+	private static final int WIDTH_MAX = 150;
+	private final int WIDTH;      //세로 휴대폰(135칸)에서도 틀까지 화면 안에 들어오게
 	private static final int GAP = 2;
 
 	private static final int NAME_COLOR = 0xD6A0FF;
 	private static final int WHISPER_COLOR = 0xB08CFF;
 
 	//지워진 글자 자리에 들어가는 것들
-	private static final String[] GLITCH = { "■", "#", "%", "?", "/", "·", "■", "▒" };
+	private static final String[] GLITCH = { "■", "#", "%", "?", "/", "·", "■" };
 
 	private final String baseName;
 	private final CharSprite image;
@@ -64,6 +65,7 @@ public class WndCorruptedInfo extends Window {
 	public WndCorruptedInfo( Mob mob, String descKey, String[] whispers, String[] flickering ) {
 		super();
 
+		WIDTH = (int) Math.min( PixelScene.landscape() ? 200 : WIDTH_MAX, PixelScene.uiCamera.width - chrome.marginHor() - 2 );
 		baseName = Messages.titleCase( mob.name() );
 		Random.pushGenerator( Random.Long() );
 
@@ -81,6 +83,7 @@ public class WndCorruptedInfo extends Window {
 		add( name );
 
 		float w = WIDTH - image.width() - GAP;
+		name.maxWidth( (int) w );
 		HealthBar health = new HealthBar();
 		health.level( mob );
 		health.setRect( nameX, name.bottom() + GAP + 1, w, health.height() );
@@ -95,7 +98,6 @@ public class WndCorruptedInfo extends Window {
 
 		// ── 지워진 설명 ──
 		RenderedTextBlock desc = PixelScene.renderTextBlock( 6 );
-		desc.setHightlighting( false );
 		desc.text( erode( Messages.get( mob, descKey ), 0.13f ), WIDTH );
 		desc.setPos( 0, y );
 		add( desc );
@@ -198,8 +200,15 @@ public class WndCorruptedInfo extends Window {
 	public static String erode( String text, float amount ){
 		StringBuilder sb = new StringBuilder();
 		int burst = 0;
+		boolean marked = false;      //_강조한 말_은 지우지 않음 (피하는 법이 읽히게)
 		for (int i = 0; i < text.length(); i++){
 			char c = text.charAt( i );
+			if (c == '_') marked = !marked;
+			if (c == '_' || marked){
+				sb.append( c );
+				burst = 0;
+				continue;
+			}
 			if (Character.isWhitespace( c ) || c == '.' || c == ','){
 				sb.append( c );
 				continue;

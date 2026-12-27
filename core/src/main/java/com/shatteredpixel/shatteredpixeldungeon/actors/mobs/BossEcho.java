@@ -1,7 +1,8 @@
 /*
  * Mirror Pixel Dungeon (Shattered Pixel Dungeon 모드)
  * 30층 요그제바 분체가 분열할 때 균열 발판의 가지 끝에 맺히는 '메아리'
- * 지나온 보스의 모습(보랏빛으로 물든)과 기술 하나를 씀. 모든 기술은 1턴 앞서 표시함
+ * 지나온 보스의 모습(보랏빛으로 물든)과 기술 하나를 씀. 모든 공격은 ChampionStrike로 겨눔 — 한 걸음이면 닿는 빈칸을 반드시 하나 남김
+ *   (12-28: 낙석이 영웅 둘레 3x3을 한 턴 만에 덮어 피할 수 없던 것, 구의 산성도 붙어 있으면 못 피하던 것을 고침)
  *
  *  - 구: 산성 뿜기 - 둘레 2칸에 산성 점액 (피해 + 점액)
  *  - 텐구: 순간이동 사격 - 떨어진 발판으로 순간이동한 뒤 영웅 자리를 쏨
@@ -25,16 +26,13 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Amok;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ChampionStrike;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Charm;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Corruption;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Cripple;
-import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Ooze;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Terror;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Beam;
 import com.shatteredpixel.shatteredpixeldungeon.effects.CellEmitter;
-import com.shatteredpixel.shatteredpixeldungeon.effects.MagicMissile;
-import com.shatteredpixel.shatteredpixeldungeon.effects.Speck;
-import com.shatteredpixel.shatteredpixeldungeon.effects.Splash;
 import com.shatteredpixel.shatteredpixeldungeon.effects.particles.ShadowParticle;
 import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfTeleportation;
 import com.shatteredpixel.shatteredpixeldungeon.levels.DimensionBossLevel;
@@ -52,16 +50,14 @@ import com.shatteredpixel.shatteredpixeldungeon.sprites.TenguSprite;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.VampireCastleSprites;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.YogSprite;
 import com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonTilemap;
-import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
 import com.watabou.noosa.audio.Sample;
 import com.watabou.utils.Bundle;
-import com.watabou.utils.Callback;
 import com.watabou.utils.PathFinder;
 import com.watabou.utils.Random;
 
 import java.util.ArrayList;
 
-public class BossEcho extends Mob {
+public class BossEcho extends Mob implements ChampionStrike.Struck {
 
 	public enum Kind { GOO, TENGU, CAVES, KING, HALLS }
 
@@ -89,13 +85,27 @@ public class BossEcho extends Mob {
 	private Kind kind = Kind.GOO;
 	private int anchor = -1;
 	private int skillCD = 2;
-	private int[] marked = null;
+	private int gaze = -1;              //죽음의 시선이 닿는 끝 칸 (터질 때 광선을 그림)
 	private boolean summoned = false;
 
 	public void setup( Kind kind, int anchor ){
 		this.kind = kind;
 		this.anchor = anchor;
 		this.skillCD = 2;
+	}
+
+	//맺히자마자 생전의 말을 더듬음
+	public void speak(){
+		yell( Messages.get( this, "voice_" + voice() ) );
+	}
+
+	private String voice(){
+		if (kind != Kind.CAVES) return kind.name().toLowerCase();
+		switch (Routes.caves()){
+			case GNOLL_EMPIRE:   return "caves_gnoll";
+			case VAMPIRE_CASTLE: return "caves_vampire";
+			default:             return "caves_dm300";
+		}
 	}
 
 	public Kind kind(){
@@ -108,7 +118,7 @@ public class BossEcho extends Mob {
 
 	@Override
 	public String name() {
-		return Messages.get( this, "name_" + kind.name().toLowerCase() );
+		return Messages.get( this, "name_" + voice() );
 	}
 
 	@Override
@@ -183,22 +193,8 @@ public class BossEcho extends Mob {
 		return super.drRoll() + Random.NormalIntRange( 0, 8 );
 	}
 
-	private boolean foe( Char ch ){
-		return ch != null && ch != this && ch.isAlive() && ch.alignment != alignment
-				&& !(ch instanceof YogFragment) && !(ch instanceof BossEcho);
-	}
-
 	private DimensionBossLevel level(){
 		return Dungeon.level instanceof DimensionBossLevel ? (DimensionBossLevel) Dungeon.level : null;
-	}
-
-	private void hurtHero( Char ch ){
-		if (ch != Dungeon.hero) return;
-		Statistics.qualifiedForBossChallengeBadge = false;
-		if (!ch.isAlive()){
-			Dungeon.fail( this );
-			GLog.n( Messages.get( this, "kill", name() ) );
-		}
 	}
 
 	// ── 행동 ──
@@ -210,8 +206,8 @@ public class BossEcho extends Mob {
 		}
 		Dungeon.level.updateFieldOfView( this, fieldOfView );
 
-		if (marked != null){
-			resolve();
+		//겨눈 공격이 터질 때까지 가만히
+		if (ChampionStrike.pending( this )){
 			spend( TICK );
 			return true;
 		}
@@ -222,24 +218,20 @@ public class BossEcho extends Mob {
 		if (skillCD <= 0 && h != null && h.isAlive() && fieldOfView[h.pos] && h.invisible <= 0
 				&& Dungeon.level.distance( pos, h.pos ) <= 7 && paralysed <= 0){
 			if (aim( h )){
-				spend( TICK );
+				spend( Math.max( TICK, ChampionStrike.pending( this ) ? ChampionStrike.delay( this ) : TICK ) );
 				return true;
 			}
 		}
 		return super.act();
 	}
 
-	private void mark( ArrayList<Integer> cells ){
-		marked = new int[cells.size()];
-		for (int i = 0; i < marked.length; i++){
-			marked[i] = cells.get( i );
-			GameScene.targetedCell( marked[i], 1f );
-		}
+	private ChampionStrike strike( ChampionStrike.Style style, ArrayList<Integer> cells, int min, int max ){
+		ChampionStrike st = ChampionStrike.aim( this, style, cells, min, max, 0 );
 		if (sprite != null && sprite.visible){
 			sprite.showStatus( CharSprite.WARNING, Messages.get( this, "skill_name_" + kind.name().toLowerCase() ) );
 		}
 		Sample.INSTANCE.play( Assets.Sounds.CHARGEUP, 0.7f, 1.1f );
-		Dungeon.hero.interrupt();
+		return st;
 	}
 
 	private boolean platform( int c ){
@@ -256,7 +248,7 @@ public class BossEcho extends Mob {
 				for (int i = 0; i < Dungeon.level.length(); i++){
 					if (i != pos && platform( i ) && Dungeon.level.distance( i, pos ) <= 2) cells.add( i );
 				}
-				mark( cells );
+				strike( ChampionStrike.Style.RIFT, cells, 12, 20 ).ooze();
 				skillCD = 5;
 				return true;
 
@@ -273,7 +265,7 @@ public class BossEcho extends Mob {
 					else move( to, false );
 				}
 				cells.add( h.pos );
-				mark( cells );
+				strike( ChampionStrike.Style.STEEL, cells, 18, 28 ).art( ChampionStrike.Art.KNIVES, pos, h.pos );
 				skillCD = 4;
 				return true;
 			}
@@ -282,7 +274,7 @@ public class BossEcho extends Mob {
 				for (int i = 0; i < Dungeon.level.length(); i++){
 					if (platform( i ) && Dungeon.level.distance( i, h.pos ) <= 1) cells.add( i );
 				}
-				mark( cells );
+				strike( ChampionStrike.Style.QUAKE, cells, 17, 26 ).hex( Cripple.class, 3f );
 				skillCD = 5;
 				return true;
 
@@ -314,78 +306,24 @@ public class BossEcho extends Mob {
 					cells.add( c );
 				}
 				if (cells.isEmpty()) return false;
-				mark( cells );
+				strike( ChampionStrike.Style.RIFT, cells, 18, 28 );
+				gaze = cells.get( cells.size() - 1 );
 				skillCD = 5;
 				return true;
 			}
 		}
 	}
 
-	private void resolve(){
-		int[] cells = marked;
-		marked = null;
-		if (cells == null || cells.length == 0) return;
-
-		switch (kind){
-			case GOO:
-				for (int c : cells){
-					if (Dungeon.level.heroFOV[c]) Splash.at( c, 0x5A2A9A, 4 );
-					Char ch = Actor.findChar( c );
-					if (!foe( ch )) continue;
-					ch.damage( Random.NormalIntRange( 12, 20 ), this );
-					if (ch.isAlive()) Buff.affect( ch, Ooze.class ).set( Ooze.DURATION );
-					hurtHero( ch );
-				}
-				Sample.INSTANCE.play( Assets.Sounds.GAS );
-				break;
-
-			case TENGU: {
-				int c = cells[0];
-				if (sprite != null && sprite.parent != null){
-					MagicMissile.boltFromChar( sprite.parent, MagicMissile.FORCE, sprite, c, new Callback() {
-						@Override
-						public void call() {
-						}
-					} );
-				}
-				Sample.INSTANCE.play( Assets.Sounds.HIT_SLASH );
-				Char ch = Actor.findChar( c );
-				if (foe( ch )){
-					ch.damage( Random.NormalIntRange( 16, 26 ), this );
-					hurtHero( ch );
-				}
-				break;
-			}
-
-			case CAVES:
-				for (int c : cells){
-					if (Dungeon.level.heroFOV[c]) CellEmitter.get( c ).burst( Speck.factory( Speck.ROCK ), 4 );
-					Char ch = Actor.findChar( c );
-					if (!foe( ch )) continue;
-					ch.damage( Random.NormalIntRange( 14, 22 ), this );
-					if (ch.isAlive()) Buff.prolong( ch, Cripple.class, 3f );
-					hurtHero( ch );
-				}
-				Sample.INSTANCE.play( Assets.Sounds.ROCKS );
-				PixelScene.shake( 2, 0.5f );
-				break;
-
-			case HALLS: default: {
-				int last = cells[cells.length - 1];
-				if (sprite != null && sprite.parent != null){
-					sprite.parent.add( new Beam.DeathRay( sprite.center(), DungeonTilemap.raisedTileCenterToWorld( last ) ) );
-				}
-				Sample.INSTANCE.play( Assets.Sounds.RAY );
-				for (int c : cells){
-					Char ch = Actor.findChar( c );
-					if (!foe( ch )) continue;
-					ch.damage( Random.NormalIntRange( 18, 28 ), this );
-					if (ch.sprite != null) ch.sprite.flash();
-					hurtHero( ch );
-				}
-				break;
-			}
+	//겨눈 공격이 터지는 순간
+	@Override
+	public void onStrike( boolean hit, int from ){
+		if (hit) Statistics.qualifiedForBossChallengeBadge = false;
+		if (kind == Kind.HALLS && gaze != -1 && sprite != null && sprite.parent != null){
+			sprite.parent.add( new Beam.DeathRay( sprite.center(), DungeonTilemap.raisedTileCenterToWorld( gaze ) ) );
+			Sample.INSTANCE.play( Assets.Sounds.RAY );
 		}
+		if (kind == Kind.CAVES) PixelScene.shake( 2, 0.4f );
+		gaze = -1;
 	}
 
 	@Override
@@ -416,7 +354,7 @@ public class BossEcho extends Mob {
 	private static final String KIND = "kind";
 	private static final String ANCHOR = "anchor";
 	private static final String CD = "skill_cd";
-	private static final String MARKED = "marked";
+	private static final String GAZE = "gaze";
 	private static final String SUMMONED = "summoned";
 
 	@Override
@@ -425,7 +363,7 @@ public class BossEcho extends Mob {
 		bundle.put( KIND, kind.name() );
 		bundle.put( ANCHOR, anchor );
 		bundle.put( CD, skillCD );
-		if (marked != null) bundle.put( MARKED, marked );
+		bundle.put( GAZE, gaze );
 		bundle.put( SUMMONED, summoned );
 	}
 
@@ -439,7 +377,7 @@ public class BossEcho extends Mob {
 		}
 		anchor = bundle.getInt( ANCHOR );
 		skillCD = bundle.getInt( CD );
-		marked = bundle.contains( MARKED ) ? bundle.getIntArray( MARKED ) : null;
+		gaze = bundle.contains( GAZE ) ? bundle.getInt( GAZE ) : -1;
 		summoned = bundle.getBoolean( SUMMONED );
 	}
 }

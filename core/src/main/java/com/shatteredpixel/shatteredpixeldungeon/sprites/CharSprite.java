@@ -197,7 +197,7 @@ public class CharSprite extends MovieClip implements Tweener.Listener, MovieClip
 			bodyOf = idle;
 			body = null;
 			try {
-				body = measure( texture, idle.frames[0] );
+				body = placed( measure( texture, idle.frames[0] ) );
 				//원작처럼 1배로 그린 그림은 작은 칸이거나 여백이 별로 없으면 칸 전체를 그대로 씀
 				if (body != null && !measured() && (width <= 18 && height <= 18 || body.width() * body.height() >= width * height * 0.55f)) body = null;
 			} catch (Exception e){
@@ -205,6 +205,16 @@ public class CharSprite extends MovieClip implements Tweener.Listener, MovieClip
 			}
 		}
 		return body;
+	}
+
+	//빈 둘레를 잘라 묶은 그림이면 그 장이 칸 안에서 놓이는 자리 (보통은 null)
+	protected PointF frameOrigin( RectF f ){
+		return null;
+	}
+
+	private RectF placed( RectF b ){
+		PointF o = b == null ? null : frameOrigin( idle.frames[0] );
+		return o == null ? b : new RectF( b.left + o.x, b.top + o.y, b.right + o.x, b.bottom + o.y );
 	}
 
 	private static synchronized RectF measure( com.watabou.gltextures.SmartTexture tx, RectF uv ){
@@ -234,7 +244,7 @@ public class CharSprite extends MovieClip implements Tweener.Listener, MovieClip
 	//가만히 선 첫 장에서 칠해진 칸 (여백이 적은 그림이라도 잼 — 창에 크게 보여 줄 때)
 	public RectF inkBox(){
 		try {
-			return idle == null || idle.frames == null || idle.frames.length == 0 || texture == null ? null : measure( texture, idle.frames[0] );
+			return idle == null || idle.frames == null || idle.frames.length == 0 || texture == null ? null : placed( measure( texture, idle.frames[0] ) );
 		} catch (Exception e){
 			return null;
 		}

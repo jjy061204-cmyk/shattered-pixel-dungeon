@@ -48,7 +48,8 @@ Shattered Pixel Dungeon(녹픽던) 포크로 만드는 모드. 사용자와는 �
 - `tools/art-src/` : 지금까지 도트를 찍은 파이썬 스크립트 모음 (Pillow 필요). 원본 참고 그림(GPT 이미지 등)은 들어 있지 않음.
   - `boss/eng.py` : 공용 도트 엔진 (모양·베벨 음영·외곽선·시트)
   - `boss/colossus.py` : 성소 수호 거상
-  - `fragment/knight5.py` + `fragment/frames5.py` : 30층 요그제바 분체 3판 (192x192, 173프레임 → `yog_fragment5.png`를 `core/src/main/assets/sprites/yog_fragment.png`로)
+  - `fragment/knight5.py` + `fragment/frames5.py` : 30층 요그제바 분체 3판 (192x192 자리에 173프레임). **`python3 frames5.py write`** (약 45초) — 192칸 밖으로 나가는 뿔·날개·검까지 모두 그린 뒤(`eng.OImg`) 장마다 여백을 잘라 한 장에 채워 넣음 → sprites/yog_fragment.png(2048x2857) + `sprites/YogFrames.java`(자동으로 만드는 표, 직접 고치지 말 것 — 조각마다 {x, y, 너비, 높이, 192칸에서의 자리}). 칸보다 큰 그림은 `YogFragmentSprite.Cell`이 자리를 맞춰 그리고, 몸 크기는 `CharSprite.frameOrigin`으로 잼(12-28, 사용자: 검을 든 자세에서 그림이 잘림)
+  - **30층 메아리 `BossEcho`(12-28)**: 기술은 모두 `ChampionStrike`로 — 한 걸음에 피할 칸이 언제나 하나 남음(예전에는 영웅 둘레 3x3에 예고 한 턴이라 못 피했음). 확인은 봇 `n03_frag1`(메아리마다 아무 자리에서 200번씩, 둘이 함께일 때도). 분체·메아리의 정보 창 `WndCorruptedInfo`는 `_강조한 말_`을 지우지 않음
   - `fragment/human.py [write] [확인.png]` : **분체 1페이즈 '투구를 쓴 사람'(12-28, 사용자 요청)** — 원작 전사 판금 줄의 몸·동작에 분체 빛깔·투구·에너지 검·반투명 날개(sprites/yog_human.png 44x32 56장, 1배). `fragment/arena.py [write]` : 30층 돌 난간(custom_tiles/rift_fence.png)과 시간의 원 시계판(effects/time_circle.png)
     - 코드: `YogFragment`(기술 고르기 weights·use, 예고는 모두 `ChampionStrike`, 터질 때 onStrike — **빛깔 규칙: STEEL 붉은 칸 = 칼, RIFT 보라 칸 = 시공의 빛, QUAKE 주황 칸 = 내리꽂기·붕괴**), `YogFragmentSprite`(한 클래스가 두 모습 — human()/great(), 자리는 spot(큰 기사, 사람)), `levels/FragmentShift`(변신 컷씬), `effects/TimeCircle`. 두 걸음 틈을 주는 넓은 공격은 `ChampionStrike.aim(…, wide=true)`(빈칸을 뚫어 두지 않음). 30층 새 배치의 자리는 방 좌표 + (sx, sy)
     - **update() 안에서 `parent.addToBack(...)`을 부르면 자기 자신이 한 칸 밀려 같은 프레임에 다시 불림** — 프레임마다 한 번만 하도록 막을 것(안 그러면 느린 기기에서 끝없이 돎)

@@ -49,13 +49,25 @@ def line(x0,y0,x1,y1):
     return s
 def shift(m,dx,dy): return {(x+dx,y+dy) for (x,y) in m}
 
+class OImg:
+    """칸(0,0)~(w,h) 바깥까지 그릴 수 있는 그림 (12-28: 높이 든 칼·날개 끝이 칸 가장자리에서 잘리던 것)
+       좌표는 칸 기준 그대로라 음수도 됨. 테두리는 X0·Y0·X1·Y1"""
+    X0,Y0,X1,Y1=0,0,192,192
+    def __init__(s,im=None): s.im=im or Image.new('RGBA',(s.X1-s.X0,s.Y1-s.Y0),(0,0,0,0)); s.p=s.im.load(); s.size=s.im.size
+    def load(s): return s
+    def __getitem__(s,q): return s.p[q[0]-s.X0,q[1]-s.Y0]
+    def __setitem__(s,q,c): s.p[q[0]-s.X0,q[1]-s.Y0]=c
+    def getpixel(s,q): return s[q]
+    def putpixel(s,q,c): s[q]=c
+    def copy(s): return OImg(s.im.copy())
+    def alpha_composite(s,o): s.im.alpha_composite(o.im); s.p=s.im.load()
 class Cv:
     def __init__(s,w,h):
         s.w=w;s.h=h;s.px={};s.mat={};s.glow=set();s.n=0;s.xf=None;s.nosp=set();s.off=(0,0)
     def fin(s,p):
         if s.xf: p=s.xf(p)
         return (int(p[0])+s.off[0],int(p[1])+s.off[1])
-    def inb(s,p): return 0<=p[0]<s.w and 0<=p[1]<s.h
+    def inb(s,p): return OImg.X0<=p[0]<OImg.X1 and OImg.Y0<=p[1]<OImg.Y1
     def part(s,mask,ram,base,grad=1.0,sep=True,rough=0.0,seed=0,rim=True,top=None,bot=None):
         """베벨 음영. top/bot: 부위의 세로 범위(그라데이션용)"""
         mask={s.fin(p) for p in mask}
@@ -118,13 +130,13 @@ class Cv:
                 new[p]=tuple(int(c[i]*(1-k)+col[i]*k) for i in range(3))
         s.px.update(new)
     def img(s,outline=True):
-        im=Image.new('RGBA',(s.w,s.h),(0,0,0,0))
+        im=OImg()
         for (x,y),c in s.px.items():
             im.putpixel((x,y),tuple(c[:3])+((c[3],) if len(c)>3 else (255,)))
         if outline:
             o=im.copy()
-            for y in range(s.h):
-                for x in range(s.w):
+            for y in range(OImg.Y0,OImg.Y1):
+                for x in range(OImg.X0,OImg.X1):
                     if (x,y) in s.px: continue
                     n=[(x+1,y),(x-1,y),(x,y+1),(x,y-1)]
                     if any(q in s.px and (len(s.px[q])<4 or s.px[q][3]==255) for q in n):

@@ -15,6 +15,7 @@ from PIL import Image
 S=3
 W=H=64
 WS,HS=W*S,H*S
+eng.OImg.X0,eng.OImg.Y0,eng.OImg.X1,eng.OImg.Y1=-8*S,-26*S,WS+14*S,HS+8*S
 
 R['vm']=[(10,6,20),(20,12,34),(30,20,50),(44,30,70),(60,42,94),(80,58,122),(104,80,152),(134,110,184),(170,150,214)]
 R['ar']=[(46,40,70),(70,64,102),(100,94,138),(136,130,176),(174,170,208),(206,204,232),(230,230,246),(248,248,255)]
@@ -151,7 +152,7 @@ def fracture(cv,finmap,m,origin,ang,seed,n=None,void=0.08,glowseam=0.5,tint=True
 STRINGS=('head','hand_f','hand_b','knee_f','knee_b')
 
 def blend(im,x,y,c,a,over=0.38):
-    if not (0<=x<WS and 0<=y<HS) or a<=0: return
+    if not (eng.OImg.X0<=x<eng.OImg.X1 and eng.OImg.Y0<=y<eng.OImg.Y1) or a<=0: return
     o=im.getpixel((x,y))
     if o[3]==0:
         im.putpixel((x,y),c+(int(min(255,a)),)); return
@@ -213,8 +214,8 @@ def _feather(layer,root,ang,L,w,curve,P,k,side):
         for s_ in (-1,1):
             xs.append(root[0]+ux*LS*t+vx*WS_*s_*1.5); ys.append(root[1]+uy*LS*t+vy*WS_*s_*1.5)
     x0,x1=int(min(xs))-3,int(max(xs))+3; y0,y1=int(min(ys))-3,int(max(ys))+3
-    for y in range(max(0,y0),min(HS,y1+1)):
-        for x in range(max(0,x0),min(WS,x1+1)):
+    for y in range(max(eng.OImg.Y0,y0),min(eng.OImg.Y1,y1+1)):
+        for x in range(max(eng.OImg.X0,x0),min(eng.OImg.X1,x1+1)):
             dx,dy=x+0.5-root[0],y+0.5-root[1]
             a_=dx*ux+dy*uy; b_=dx*vx+dy*vy
             t=a_/LS
@@ -258,13 +259,13 @@ FEATHERS=[(-200,19,2.6,0.12),(-184,25,3.1,0.16),(-166,27,3.3,0.18),(-147,24,3.1,
 def wing_aura(layer,P):
     """날개 둘레의 옅은 빛무리 (2px)"""
     src=layer.copy(); sp=src.load(); px=layer.load()
-    for y in range(HS):
-        for x in range(WS):
+    for y in range(eng.OImg.Y0,eng.OImg.Y1):
+        for x in range(eng.OImg.X0,eng.OImg.X1):
             if sp[x,y][3]!=0: continue
             best=0
             for (dx,dy,w) in ((1,0,1),(-1,0,1),(0,1,1),(0,-1,1),(2,0,0.5),(-2,0,0.5),(0,2,0.5),(0,-2,0.5)):
                 qx,qy=x+dx,y+dy
-                if 0<=qx<WS and 0<=qy<HS and sp[qx,qy][3]>60: best=max(best,w)
+                if eng.OImg.X0<=qx<eng.OImg.X1 and eng.OImg.Y0<=qy<eng.OImg.Y1 and sp[qx,qy][3]>60: best=max(best,w)
             if best>0: px[x,y]=EN[3]+(int(70*best*P.get('wing_a',1.0)),)
 
 def draw_wings(layer,roots,P):
@@ -287,7 +288,7 @@ def draw_wings(layer,roots,P):
                 d=dx*dx+dy*dy
                 if d>25: continue
                 x,y=int(root[0])+dx,int(root[1])+dy
-                if 0<=x<WS and 0<=y<HS:
+                if eng.OImg.X0<=x<eng.OImg.X1 and eng.OImg.Y0<=y<eng.OImg.Y1:
                     px[x,y]=(EN[5] if d<=3 else (EN[4] if d<=10 else EN[3]))+(255,)
 
 def draw_halo(layer,hc,P):
@@ -295,8 +296,8 @@ def draw_halo(layer,hc,P):
     px=layer.load()
     hr=P.get('halo_r',8.4); hpz=P.get('halo',0.0); hb=P.get('halo_b',1)
     cx,cy=hc[0]*S,hc[1]*S; RR=hr*S
-    for y in range(max(0,int(cy-RR-8)),min(HS,int(cy+RR+9))):
-        for x in range(max(0,int(cx-RR-8)),min(WS,int(cx+RR+9))):
+    for y in range(max(eng.OImg.Y0,int(cy-RR-8)),min(eng.OImg.Y1,int(cy+RR+9))):
+        for x in range(max(eng.OImg.X0,int(cx-RR-8)),min(eng.OImg.X1,int(cx+RR+9))):
             d=math.hypot(x+0.5-cx,y+0.5-cy)
             a=math.atan2(y+0.5-cy,x+0.5-cx)+hpz*2*math.pi
             col=None
@@ -309,12 +310,12 @@ def draw_halo(layer,hc,P):
         a=i/12*2*math.pi-math.pi/2+hpz*2*math.pi*0.25
         for rr_ in ((RR+2,RR+3.2,RR+4.4,RR+5.6) if i%3==0 else (RR+2,RR+3.2)):
             x,y=int(math.floor(cx+rr_*math.cos(a))),int(math.floor(cy+rr_*math.sin(a)))
-            if 0<=x<WS and 0<=y<HS: px[x,y]=(EN[4] if i%3==0 else EN[3])+(200,)
+            if eng.OImg.X0<=x<eng.OImg.X1 and eng.OImg.Y0<=y<eng.OImg.Y1: px[x,y]=(EN[4] if i%3==0 else EN[3])+(200,)
     for (ang_,ln) in ((hpz*2*math.pi-math.pi/2,0.86),(hpz*2*math.pi/12*3-math.pi/2+0.9,0.6)):
         t=RR*0.25
         while t<RR*ln:
             x,y=int(math.floor(cx+t*math.cos(ang_))),int(math.floor(cy+t*math.sin(ang_)))
-            if 0<=x<WS and 0<=y<HS: px[x,y]=EN[4]+(190,)
+            if eng.OImg.X0<=x<eng.OImg.X1 and eng.OImg.Y0<=y<eng.OImg.Y1: px[x,y]=EN[4]+(190,)
             t+=0.5
 
 def draw(P):
@@ -367,7 +368,7 @@ def draw(P):
     if not P.get('noshadow'):
         cv.xf=None
         for q in ell(33+bx*0.6,59.6,10.5+P.get('shadow_w',0)-max(0,-by)*0.5,1.6):
-            if 0<=q[0]<WS and 0<=q[1]<HS: cv.px[q]=SHADOW+(100,)
+            if eng.OImg.X0<=q[0]<eng.OImg.X1 and eng.OImg.Y0<=q[1]<eng.OImg.Y1: cv.px[q]=SHADOW+(100,)
         cv.xf=XF
 
     # ── 떠도는 차원 파편 ──
@@ -662,7 +663,7 @@ def draw(P):
     for (x,y,c,g) in P.get('fxh',[]): cv.put(x,y,c,glow=g)
     fast_spill(cv,1.6*S,0.2,EN[3])
     body=cv.img()
-    layer=Image.new('RGBA',(WS,HS),(0,0,0,0))
+    layer=eng.OImg()
     draw_halo(layer,hc,P)
     draw_wings(layer,roots,P)
     if not P.get('nofins'): wing_aura(layer,P)
@@ -670,7 +671,7 @@ def draw(P):
     im=layer
     draw_strings(im,anch_final,P)
     for (x,y,c,a) in P.get('afxh',[]):
-        if 0<=x<WS and 0<=y<HS and im.getpixel((x,y))[3]==0: im.putpixel((x,y),c+(a,))
+        if eng.OImg.X0<=x<eng.OImg.X1 and eng.OImg.Y0<=y<eng.OImg.Y1 and im.getpixel((x,y))[3]==0: im.putpixel((x,y),c+(a,))
     return im
 
 if __name__=='__main__':

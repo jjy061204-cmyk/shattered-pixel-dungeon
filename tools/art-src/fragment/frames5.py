@@ -1,11 +1,13 @@
 # 요그제바 분체 · 3판 동작 (192x192 정밀 도트, 173프레임)
+#  12-28: 칸(192) 밖으로 나가는 칼·날개도 그려 촘촘히 묶음 — python3 frames5.py [write] → sprites/yog_fragment.png + YogFrames.java
 #  - 평소 동작은 자연스러운 기체 움직임: 떠서 천천히 오르내리며 날개가 숨 쉬듯 펼쳐졌다 접힘
 #  - 목각인형 움직임(위에서 내려온 줄)은 등장(줄에 끌려 일어남)·몸부림(50%)·쓰러짐(줄이 끊어짐)에만
 #  - 돌진은 1판 그대로
 import knight5 as K
+import eng
 from knight5 import WHITE, EN, CY, EY, VM, AR, S, WS, HS
 from PIL import Image
-import math, random
+import math, random, os, sys
 STR=95
 SC=(41.5,21.5)
 
@@ -65,8 +67,8 @@ def up(lst):
     return out
 
 def glitch(im,p,seed):
-    rr=random.Random(seed); w,h=im.size
-    out=Image.new('RGBA',(w,h),(0,0,0,0))
+    rr=random.Random(seed); w,h=WS,HS
+    out=eng.OImg()
     cy=34*S
     sq=max(0.02,1-p**1.4)
     rows={}; y=0
@@ -75,12 +77,12 @@ def glitch(im,p,seed):
         for k in range(hgt): rows[y+k]=off
         y+=hgt
     src_=im.load(); dst=out.load()
-    for y in range(h):
-        for x in range(w):
+    for y in range(eng.OImg.Y0,eng.OImg.Y1):
+        for x in range(eng.OImg.X0,eng.OImg.X1):
             c=src_[x,y]
             if c[3]==0: continue
             ny=int(round(cy+(y-cy)*sq)); nx=x+rows.get(y,0)
-            if not (0<=nx<w and 0<=ny<h): continue
+            if not (eng.OImg.X0<=nx<eng.OImg.X1 and eng.OImg.Y0<=ny<eng.OImg.Y1): continue
             if rr.random()<p*0.35: continue
             a=int(c[3]*(1-p*0.45)); cc=c[:3]
             if p>0.3 and rr.random()<p*0.5: cc=EN[rr.randint(2,5)]
@@ -88,17 +90,17 @@ def glitch(im,p,seed):
     if p>0:
         base=out.copy(); bl=base.load()
         d=(1+int(p*3))*S
-        for y in range(h):
-            for x in range(w):
+        for y in range(eng.OImg.Y0,eng.OImg.Y1):
+            for x in range(eng.OImg.X0,eng.OImg.X1):
                 if bl[x,y][3]==0: continue
                 for (dx,col) in ((-d,(255,60,90)),(d,CY[3])):
                     qx=x+dx
-                    if 0<=qx<w and bl[qx,y][3]==0 and dst[qx,y][3]==0:
+                    if eng.OImg.X0<=qx<eng.OImg.X1 and bl[qx,y][3]==0 and dst[qx,y][3]==0:
                         dst[qx,y]=col+(int(90+p*80),)
     return out
 
 def rift_line(width,height,cx=33,cy=34,eye=True,bright=1.0,seed=0):
-    im=Image.new('RGBA',(WS,HS),(0,0,0,0)); px=im.load()
+    im=eng.OImg(); px=im.load()
     rr=random.Random(seed)
     CX,CY_=cx*S,cy*S; hw=width/2*S
     for x in range(int(CX-hw),int(CX+hw)+1):
@@ -107,7 +109,7 @@ def rift_line(width,height,cx=33,cy=34,eye=True,bright=1.0,seed=0):
         for y in range(int(CY_-hh),int(CY_+hh)+1):
             d=abs(y-CY_)/(hh+0.5)
             c=WHITE if d<0.3 and t>0.5 else (EN[5] if d<0.5 else (EN[3] if d<0.8 else EN[1]))
-            if 0<=x<WS and 0<=y<HS: px[x,y]=c+(int(255*min(1,bright*(0.7+0.3*t))),)
+            if eng.OImg.X0<=x<eng.OImg.X1 and eng.OImg.Y0<=y<eng.OImg.Y1: px[x,y]=c+(int(255*min(1,bright*(0.7+0.3*t))),)
     if eye and width>4:
         for dy in range(-2,3):
             for dx in range(-2,3):
@@ -117,11 +119,11 @@ def rift_line(width,height,cx=33,cy=34,eye=True,bright=1.0,seed=0):
         px[CX,CY_-1]=(20,2,6,255); px[CX,CY_]=(20,2,6,255); px[CX,CY_+1]=(20,2,6,255)
     for _ in range(int(width/3*S)):
         x=int(CX+(rr.random()-0.5)*width*1.4*S); y=int(CY_+(rr.random()-0.5)*8*S)
-        if 0<=x<WS and 0<=y<HS and px[x,y][3]==0: px[x,y]=rr.choice((EN[4],CY[4],WHITE))+(200,)
+        if eng.OImg.X0<=x<eng.OImg.X1 and eng.OImg.Y0<=y<eng.OImg.Y1 and px[x,y][3]==0: px[x,y]=rr.choice((EN[4],CY[4],WHITE))+(200,)
     return im
 
 def hidden_fr(i):
-    im=Image.new('RGBA',(WS,HS),(0,0,0,0)); px=im.load()
+    im=eng.OImg(); px=im.load()
     cx,cy=33*S,30*S
     open_=[2,3,3,2][i]*S
     for y in range(cy-9*S,cy+10*S):
@@ -146,15 +148,15 @@ def hidden_fr(i):
     return im
 
 def shatter(im,p,seed,cx=33,cy=30):
-    rr=random.Random(seed); w,h=im.size; src_=im.load()
+    rr=random.Random(seed); src_=im.load()
     chunks={}
     cs=4*S
-    for y in range(h):
-        for x in range(w):
+    for y in range(eng.OImg.Y0,eng.OImg.Y1):
+        for x in range(eng.OImg.X0,eng.OImg.X1):
             c=src_[x,y]
             if c[3]==0: continue
             chunks.setdefault((x//cs,y//cs),[]).append((x,y,c))
-    out=Image.new('RGBA',(w,h),(0,0,0,0)); dst=out.load()
+    out=eng.OImg(); dst=out.load()
     for (kx,ky),pts in chunks.items():
         r2=random.Random(seed*1000+kx*97+ky)
         dx=kx*cs+cs/2-cx*S; dy=ky*cs+cs/2-cy*S; d=math.hypot(dx,dy)+0.01
@@ -163,7 +165,7 @@ def shatter(im,p,seed,cx=33,cy=30):
         if r2.random()<p*0.7: continue
         for (x,y,c) in pts:
             nx,ny=int(round(x+ox)),int(round(y+oy))
-            if 0<=nx<w and 0<=ny<h:
+            if eng.OImg.X0<=nx<eng.OImg.X1 and eng.OImg.Y0<=ny<eng.OImg.Y1:
                 k=1-p*0.5
                 dst[nx,ny]=(int(c[0]*k),int(c[1]*k),int(c[2]*k+p*30),int(c[3]*(1-p*0.4)))
     return out
@@ -532,8 +534,7 @@ def warp(i):
     return im
 
 def tilt_image(im,deg,pivot=(33,58),dy=0,dx=-3):
-    r=im.rotate(-deg,resample=Image.NEAREST,center=(pivot[0]*S,pivot[1]*S),translate=(dx*S,dy*S))
-    return r
+    return eng.OImg(im.im.rotate(-deg,resample=Image.NEAREST,center=(pivot[0]*S-eng.OImg.X0,pivot[1]*S-eng.OImg.Y0),translate=(dx*S,dy*S)))
 
 def die_frames():
     fr=[]
@@ -586,8 +587,8 @@ def die_frames():
     fr.append(rift_line(40,3.6,cy=44,seed=540))
     fl=rift_line(44,5,cy=44,eye=False,bright=1,seed=541)
     fp_=fl.load()
-    for y in range(HS):
-        for x in range(WS):
+    for y in range(eng.OImg.Y0,eng.OImg.Y1):
+        for x in range(eng.OImg.X0,eng.OImg.X1):
             c=fp_[x,y]
             if c[3]>0: fp_[x,y]=WHITE+(c[3],)
     fr.append(fl)
@@ -595,13 +596,13 @@ def die_frames():
     fr.append(rift_line(10,1.4,cy=44,eye=False,seed=543))
     rr=random.Random(543)
     for n,(cnt,dmin,dmax,al) in enumerate(((26,4,14,220),(16,8,18,170),(9,10,24,120))):
-        im=Image.new('RGBA',(WS,HS),(0,0,0,0))
+        im=eng.OImg()
         for _ in range(cnt*2):
             a=rr.random()*2*math.pi; d=(dmin+rr.random()*(dmax-dmin))*S
             x=int(33*S+math.cos(a)*d); y=int(44*S+math.sin(a)*d*0.6-n*2*S)
             c=rr.choice((WHITE,EN[4],EN[3],CY[4]))
-            if 0<=x<WS and 0<=y<HS: im.putpixel((x,y),c+(al,))
-            if rr.random()<0.3 and 0<=x+1<WS and 0<=y<HS: im.putpixel((x+1,y),EN[3]+(al//2,))
+            if eng.OImg.X0<=x<eng.OImg.X1 and eng.OImg.Y0<=y<eng.OImg.Y1: im.putpixel((x,y),c+(al,))
+            if rr.random()<0.3 and eng.OImg.X0<=x+1<eng.OImg.X1 and eng.OImg.Y0<=y<eng.OImg.Y1: im.putpixel((x+1,y),EN[3]+(al//2,))
         fr.append(im)
     return fr
 
@@ -631,22 +632,51 @@ def sections():
     S_.append(('die',die_frames()))
     return S_
 
-def build():
-    S_=sections()
+ROOT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','..','core','src','main')
+def pack(frames,W_=2048):
+    """장마다 빈 둘레를 잘라 촘촘히 채움 → (한 장 그림, [(x,y,w,h,ox,oy)]) — ox·oy는 192칸 안에서의 자리(칸 밖이면 음수)"""
+    cut=[]
+    for i,o in enumerate(frames):
+        b=o.im.getbbox() or (0,0,1,1); cut.append((i,o.im.crop(b),b[0]+eng.OImg.X0,b[1]+eng.OImg.Y0))
+    pos={}; x=y=row=0
+    for i,im,ox,oy in sorted(cut,key=lambda q:-q[1].height):
+        if x+im.width>W_: x=0; y+=row+1; row=0
+        pos[i]=(x,y); x+=im.width+1; row=max(row,im.height)
+    out=Image.new('RGBA',(W_,y+row),(0,0,0,0)); T=[]
+    for i,im,ox,oy in cut: out.paste(im,pos[i]); T.append(pos[i]+im.size+(ox,oy))
+    return out,T
+JAVA='''/*
+ * Mirror Pixel Dungeon: 요그제바 분체(큰 기사) 그림 173장의 자리
+ *  tools/art-src/fragment/frames5.py write 가 만드는 파일 - 직접 고치지 말 것
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ */
+
+package com.shatteredpixel.shatteredpixeldungeon.sprites;
+
+//장마다 { 그림 속 x, y, 너비, 높이, 192칸 안에서의 x, y }. 높이 든 칼·날개 끝은 칸 밖(음수)까지 나감
+class YogFrames {
+	static final short[][] F = {
+%s
+	};
+}
+'''
+def build(write=False):
     frames=[]; index={}
-    for name,fr in S_:
-        index[name]=(len(frames),len(fr))
-        frames+=fr
-    K.eng.sheet(frames,WS,HS,16).save('yog_fragment5.png')
-    with open('index5.txt','w') as f:
-        for k,(a,n) in index.items(): f.write(f'{k} {a} {n}\n')
-    return frames,index
+    for name,fr in sections():
+        index[name]=(len(frames),len(fr)); frames+=fr
+    im,T=pack(frames)
+    if write:
+        im.save(os.path.join(ROOT,'assets','sprites','yog_fragment.png'))
+        open(os.path.join(ROOT,'java','com','shatteredpixel','shatteredpixeldungeon','sprites','YogFrames.java'),'w',encoding='utf8').write(JAVA%'\n'.join('\t\t{ '+', '.join(map(str,t))+' },' for t in T))
+    return frames,index,im,T
 
 if __name__=='__main__':
-    import sys
-    if len(sys.argv)>1:
-        fn=globals()[sys.argv[1]]; i=int(sys.argv[2])
-        im=fn(i); K.preview(im,3,(36,30,48,255)).save('one.png')
+    if len(sys.argv)>2:
+        fn=globals()[sys.argv[1]]; im=fn(int(sys.argv[2])); K.preview(im.im,3,(36,30,48,255)).save('one.png')
     else:
-        fr,idx=build()
-        print(len(fr)); print(idx)
+        fr,idx,im,T=build('write' in sys.argv); print(len(fr),im.size); print(idx)
+        m=[min(t[4] for t in T),min(t[5] for t in T),max(t[4]+t[2] for t in T),max(t[5]+t[3] for t in T)]; print('자리 범위',m,'도화지',eng.OImg.X0,eng.OImg.Y0,eng.OImg.X1,eng.OImg.Y1)

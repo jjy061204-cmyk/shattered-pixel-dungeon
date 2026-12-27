@@ -22,6 +22,7 @@ import com.shatteredpixel.shatteredpixeldungeon.levels.DimensionBossLevel;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
 import com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonTilemap;
+import com.watabou.gltextures.SmartTexture;
 import com.watabou.noosa.Game;
 import com.watabou.noosa.Image;
 import com.watabou.noosa.TextureFilm;
@@ -33,8 +34,10 @@ import com.watabou.noosa.tweeners.Tweener;
 import com.watabou.utils.Callback;
 import com.watabou.utils.PointF;
 import com.watabou.utils.Random;
+import com.watabou.utils.RectF;
 
 //yog_fragment.png: 192x192 칸(게임 안에서는 1/3배로 그려 64x64 크기, 영웅 정밀 도트와 같은 밀도), 173프레임, 오른쪽을 봄
+//  12-28: 장마다 빈 둘레를 잘라 묶어 두고 자리는 YogFrames에 - 높이 든 칼·날개 끝은 칸 밖까지 그려짐 (Cell)
 //  차원 조각으로 이루어진 모빌슈트풍 기사: 갈라진 장갑 사이로 허공의 빛이 새고, 등 뒤에 반투명 수정 날개
 //  평소 동작은 자연스러운 기체 움직임, 목각인형(위에서 내려온 줄)은 등장·몸부림·쓰러짐에만
 //    0-23  대기 (떠서 천천히 오르내림, 날개가 숨 쉬듯 펼쳐졌다 접힘, 파편이 몸 주위를 돎)
@@ -178,8 +181,8 @@ public class YogFragmentSprite extends MobSprite implements ChampionStrike.Lungi
 
 	private void great(){
 		texture( Assets.Sprites.YOG_FRAGMENT );
-		//128x128 정밀 도트를 0.5배로: 크기는 64x64 그대로, 도트 단위만 절반
-		TextureFilm frames = new TextureFilm( texture, FRAME, FRAME );
+		TextureFilm frames = new TextureFilm( texture );
+		for (int i = 0; i < YogFrames.F.length; i++) frames.add( i, new Cell( texture, YogFrames.F[i] ) );
 		HeroSprite.smooth( texture, SCALE );
 		scale.set( SCALE );
 
@@ -251,6 +254,42 @@ public class YogFragmentSprite extends MobSprite implements ChampionStrike.Lungi
 		Integer[] r = new Integer[v.length];
 		for (int i = 0; i < v.length; i++) r[i] = v[i];
 		return r;
+	}
+
+	//한 장의 그림: 칸(192x192) 안에서의 자리를 함께 지님. 칸 밖으로 나간 부분도 그대로 그려짐
+	private static class Cell extends RectF {
+		private final short[] at;
+		Cell( SmartTexture tx, short[] at ){
+			super( at[0] / (float) tx.width, at[1] / (float) tx.height, (at[0] + at[2]) / (float) tx.width, (at[1] + at[3]) / (float) tx.height );
+			this.at = at;
+		}
+	}
+
+	//크기는 언제나 칸 크기로 (서 있는 자리·눈·포구 계산이 그대로 맞게)
+	@Override
+	public void frame( RectF f ){
+		super.frame( f );
+		if (f instanceof Cell){
+			width = height = FRAME;
+			updateVertices();
+		}
+	}
+
+	@Override
+	protected void updateVertices(){
+		super.updateVertices();
+		if (!(frame instanceof Cell)) return;
+		short[] at = ((Cell) frame).at;
+		float l = flipHorizontal ? FRAME - at[4] - at[2] : at[4], t = at[5];
+		vertices[0] = vertices[12] = l;
+		vertices[4] = vertices[8] = l + at[2];
+		vertices[1] = vertices[5] = t;
+		vertices[9] = vertices[13] = t + at[3];
+	}
+
+	@Override
+	protected PointF frameOrigin( RectF f ){
+		return f instanceof Cell ? new PointF( ((Cell) f).at[4], ((Cell) f).at[5] ) : null;
 	}
 
 	private YogFragment frag(){
@@ -831,6 +870,7 @@ public class YogFragmentSprite extends MobSprite implements ChampionStrike.Lungi
 			x = s.x;
 			y = s.y;
 			flipHorizontal = s.flipHorizontal;
+			System.arraycopy( s.vertices, 0, vertices, 0, vertices.length );
 			hardlight( Random.Int( 3 ) == 0 ? 0x6AD4F0 : 0x8A4DFF );
 			alpha( 0.55f );
 		}
