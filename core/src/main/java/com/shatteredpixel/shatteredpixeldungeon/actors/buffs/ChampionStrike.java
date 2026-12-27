@@ -106,6 +106,7 @@ public class ChampionStrike extends FlavourBuff {
 	private float hexTurns = 0;
 	private FxSheet fx = null;              //한 번 그리는 그림 (Art 대신 직접 고름)
 	private Way way = Way.MIDDLE;
+	private boolean ooze = false;
 	private boolean sparse = false;         //여러 줄이 한꺼번에 터질 때: 칸마다 터지는 그림을 셋에 하나만
 	private boolean herd = false;           //주인의 동료들이 길을 따라 달려 지나감 (PhantomHost)
 
@@ -162,6 +163,8 @@ public class ChampionStrike extends FlavourBuff {
 	//주인 쪽으로 끌어당김 (곁까지만)
 	public ChampionStrike pull( int power ){ push = power; pull = true; return this; }
 	public ChampionStrike bleed( int n ){ bleed = n; return this; }
+	//맞은 이가 산성 점액을 뒤집어씀 (구의 메아리)
+	public ChampionStrike ooze(){ ooze = true; return this; }
 	public ChampionStrike sparse(){ sparse = true; return this; }
 	public ChampionStrike burn( float turns ){ burn = turns; return this; }
 	public ChampionStrike drain( float k ){ drain = k; return this; }
@@ -269,6 +272,7 @@ public class ChampionStrike extends FlavourBuff {
 				if (style == Style.DEATH) Buff.prolong( ch, Weakness.class, 8f );
 				if (style == Style.EARTH) Buff.prolong( ch, Cripple.class, 3f );
 				if (hex != null) Buff.prolong( ch, hex, hexTurns );
+				if (ooze) Buff.affect( ch, Ooze.class ).set( Ooze.DURATION );
 				if (bleed > 0 && dmg > 0) Buff.affect( ch, Bleeding.class ).set( bleed );
 				if (push > 0 && !ours( host )){   //아군이 밀쳐 내면 영웅이 붙어 때리기 어려움
 					int d = pull ? away( ch.pos, host.pos ) : away( origin, ch.pos );
@@ -527,6 +531,7 @@ public class ChampionStrike extends FlavourBuff {
 		b.put( "herd", herd );
 		if (hex != null) b.put( "hex", hex );
 		b.put( "hex_turns", hexTurns );
+		b.put( "ooze", ooze );
 		b.put( "way", way );
 		if (fx != null) b.put( "fx", fx );
 		if (path != null) b.put( "path", path );
@@ -555,6 +560,7 @@ public class ChampionStrike extends FlavourBuff {
 		herd = b.getBoolean( "herd" );
 		if (b.contains( "hex" )) hex = b.getClass( "hex" );
 		hexTurns = b.getFloat( "hex_turns" );
+		ooze = b.getBoolean( "ooze" );
 		if (b.contains( "way" )) way = b.getEnum( "way", Way.class );
 		if (b.contains( "fx" )) fx = b.getEnum( "fx", FxSheet.class );
 		if (b.contains( "path" )) path = b.getIntArray( "path" );
