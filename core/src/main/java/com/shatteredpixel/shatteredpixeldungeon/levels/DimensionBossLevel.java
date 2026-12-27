@@ -37,6 +37,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.YogFragment;
 import com.shatteredpixel.shatteredpixeldungeon.effects.CellEmitter;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Pushing;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Speck;
+import com.shatteredpixel.shatteredpixeldungeon.effects.TimeCircle;
 import com.shatteredpixel.shatteredpixeldungeon.effects.particles.ShadowParticle;
 import com.shatteredpixel.shatteredpixeldungeon.items.Heap;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
@@ -52,6 +53,7 @@ import com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonTileSheet;
 import com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonTilemap;
 import com.shatteredpixel.shatteredpixeldungeon.ui.BossHealthBar;
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
+import com.watabou.noosa.Camera;
 import com.watabou.noosa.Game;
 import com.watabou.noosa.Group;
 import com.watabou.noosa.Image;
@@ -83,9 +85,12 @@ public class DimensionBossLevel extends Level {
 		color2 = 0xB08CFF;
 	}
 
-	public static final int W = 29, H = 29;
+	//12-28 새 배치: 싸우는 바닥(25x24)을 돌 난간으로 두르고, 그 바깥은 허공을 넓게 두어 큰 기사의 몸이 벽에 잘리지 않게 함 (사용자 요청)
+	public static final int W = 35, H = 37;
+	//싸우는 바닥
+	private static final int FL_L = 5, FL_T = 8, FL_R = 29, FL_B = 31;
 
-	//드워프 제왕의 방(CityBossLevel의 arena, x 1~13 · y 25~37)을 옮겨 놓은 자리: 원작 좌표 + (OX, OY)
+	//드워프 제왕의 방(CityBossLevel의 arena, x 1~13 · y 25~37)을 옮겨 놓은 자리: 원작 좌표 + (OX, OY)에 이 층이 밀린 만큼(sx, sy)을 더함
 	private static final int OX = 7, OY = -18;
 	//방 (벽 포함)
 	private static final int AR_L = 8, AR_T = 7, AR_R = 20, AR_B = 19;
@@ -93,15 +98,20 @@ public class DimensionBossLevel extends Level {
 	private static final int COR_L = 13, COR_T = 20, COR_R = 15, COR_B = 24;
 	//방 가운데 (옥좌가 있던 자리)
 	private static final int CX = 14, CY = 13;
-	//벽을 부수고 나간 분체가 내려서는 곳
+	//벽을 부수고 나간 분체가 내려서는 곳 (예전 배치)
 	private static final int BREACH_X = 14, BREACH_Y = 3;
+
+	//방과 복도가 밀린 만큼. 예전 저장(29x29)은 0, 0
+	private int sx = 3, sy = 6;
+	//바깥이 허공과 난간인 새 배치인지
+	private boolean fenced = true;
 
 	//바깥 바닥 조각이 가져온 지역
 	public static final int Z_SEWERS = 0, Z_PRISON = 1, Z_CAVES = 2, Z_CITY = 3, Z_HALLS = 4;
 	private static final int ZONES = 5;
 
 	//무너뜨릴 수 있는 바닥 수 상한 (시간 제한처럼 되지 않게)
-	private static final int MAX_COLLAPSE = 110;
+	private static final int MAX_COLLAPSE = 120;
 
 	private int center = -1;
 	private final int[] rifts = new int[4];
@@ -147,6 +157,49 @@ public class DimensionBossLevel extends Level {
 		}
 	}
 
+	//싸우는 동안에는 방 전체가 (벽이 무너진 뒤로는 허공 너머까지) 보임 (12-28, 사용자 요청)
+	@Override
+	public void updateFieldOfView( Char c, boolean[] fieldOfView ) {
+		super.updateFieldOfView( c, fieldOfView );
+		if (legacy || c != Dungeon.hero || !c.isAlive() || (!locked && !opened)) return;
+		if (c.buff( com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Blindness.class ) != null) return;
+		for (int i = 0; i < length() && i < fieldOfView.length; i++){
+			if (opened || inInner( i )) fieldOfView[i] = true;
+		}
+		if (fieldOfView == heroFOV){
+			for (int i = 0; i < length() && i < visited.length; i++) if (fieldOfView[i]) visited[i] = true;
+			GameScene.updateFog();
+		}
+	}
+
+	//싸우는 동안 화면을 넓게: 짧은 쪽으로 tiles 타일이 들어오게 물러남 (그 뒤로 손으로 바꾸면 바꾼 대로). 싸움이 끝나면 되돌림
+	public static final float WIDE_ROOM = 10f, WIDE_OPEN = 12.5f;
+	private static float zoomWas = 0;
+
+	public void widen( final float tiles ){
+		if (!fenced) return;
+		Game.runOnRenderThread( new Callback() {
+			@Override
+			public void call() {
+				if (Camera.main == null || !(Game.scene() instanceof GameScene)) return;
+				float z = Math.max( Math.max( 2, PixelScene.minZoom ), (float) Math.floor( Math.min( Game.width, Game.height ) / (tiles * DungeonTilemap.SIZE) ) );
+				if (z >= Camera.main.zoom) return;
+				if (zoomWas <= 0) zoomWas = Camera.main.zoom;
+				Camera.main.zoom( z );
+			}
+		} );
+	}
+
+	private void narrow(){
+		Game.runOnRenderThread( new Callback() {
+			@Override
+			public void call() {
+				if (zoomWas > 0 && Camera.main != null && Camera.main.zoom < zoomWas) Camera.main.zoom( zoomWas );
+				zoomWas = 0;
+			}
+		} );
+	}
+
 	public void playLevelMusicLater(){
 		Game.runOnRenderThread( new Callback() {
 			@Override
@@ -160,68 +213,80 @@ public class DimensionBossLevel extends Level {
 		return x + y * width();
 	}
 
+	//방 좌표(원래 자리) → 칸
+	private int at( int x, int y ){
+		return cell( x + sx, y + sy );
+	}
+
 	@Override
 	protected boolean build() {
 		setSize( W, H );
-		Arrays.fill( map, Terrain.WALL );
+		Arrays.fill( map, Terrain.CHASM );
+		for (int x = 0; x < W; x++) map[cell( x, 0 )] = map[cell( x, H - 1 )] = Terrain.WALL;
+		for (int y = 0; y < H; y++) map[cell( 0, y )] = map[cell( W - 1, y )] = Terrain.WALL;
 
-		// ── 바깥: 깨진 차원 바닥 ──
-		Painter.fill( this, 1, 1, W - 2, H - 2, Terrain.EMPTY );
-		//모서리를 깎아 둥그스름하게
-		for (int y = 1; y < H - 1; y++){
-			for (int x = 1; x < W - 1; x++){
-				int dx = Math.min( x - 1, W - 2 - x ), dy = Math.min( y - 1, H - 2 - y );
-				if (dx + dy < 3) map[cell( x, y )] = Terrain.WALL;
+		// ── 바깥: 깨진 차원 바닥 (모서리를 깎아 둥그스름하게) ──
+		for (int y = FL_T; y <= FL_B; y++){
+			for (int x = FL_L; x <= FL_R; x++){
+				if (Math.min( x - FL_L, FL_R - x ) + Math.min( y - FL_T, FL_B - y ) >= 3) map[cell( x, y )] = Terrain.EMPTY;
 			}
 		}
-		//부서진 기둥 넷 (2x2)
-		Painter.fill( this, 3, 12, 2, 2, Terrain.WALL );
-		Painter.fill( this, 24, 12, 2, 2, Terrain.WALL );
-		Painter.fill( this, 8, 24, 2, 2, Terrain.WALL );
-		Painter.fill( this, 19, 24, 2, 2, Terrain.WALL );
+		// ── 바닥 끝을 두르는 돌 난간 (그 너머는 허공) ──
+		for (int y = 1; y < H - 1; y++){
+			for (int x = 1; x < W - 1; x++){
+				int c = cell( x, y );
+				if (map[c] != Terrain.CHASM) continue;
+				for (int n : new int[]{ -1, 1, -W, W, -W - 1, -W + 1, W - 1, W + 1 }){
+					if (map[c + n] == Terrain.EMPTY){
+						map[c] = Terrain.CUSTOM_DECO;
+						break;
+					}
+				}
+			}
+		}
 
 		// ── 드워프 제왕의 방 (옥좌 뺌) ──
-		Painter.fill( this, AR_L, AR_T, AR_R - AR_L + 1, AR_B - AR_T + 1, Terrain.WALL );
-		Painter.fillDiamond( this, AR_L + 1, AR_T + 1, 11, 11, Terrain.EMPTY );
+		Painter.fill( this, AR_L + sx, AR_T + sy, AR_R - AR_L + 1, AR_B - AR_T + 1, Terrain.WALL );
+		Painter.fillDiamond( this, AR_L + sx + 1, AR_T + sy + 1, 11, 11, Terrain.EMPTY );
 
-		map[cell( CX - 3, CY )] = Terrain.STATUE;
-		map[cell( CX - 4, CY )] = Terrain.STATUE;
-		map[cell( CX + 3, CY )] = Terrain.STATUE;
-		map[cell( CX + 4, CY )] = Terrain.STATUE;
+		map[at( CX - 3, CY )] = Terrain.STATUE;
+		map[at( CX - 4, CY )] = Terrain.STATUE;
+		map[at( CX + 3, CY )] = Terrain.STATUE;
+		map[at( CX + 4, CY )] = Terrain.STATUE;
 
-		pedestals[0] = cell( CX - 3, CY - 3 );
-		pedestals[1] = cell( CX + 3, CY - 3 );
-		pedestals[2] = cell( CX + 3, CY + 3 );
-		pedestals[3] = cell( CX - 3, CY + 3 );
+		pedestals[0] = at( CX - 3, CY - 3 );
+		pedestals[1] = at( CX + 3, CY - 3 );
+		pedestals[2] = at( CX + 3, CY + 3 );
+		pedestals[3] = at( CX - 3, CY + 3 );
 		for (int p : pedestals) map[p] = Terrain.PEDESTAL;
 
 		//입구에서 옥좌 자리까지 이어진 융단
-		Painter.fill( this, CX, CY + 1, 1, 5, Terrain.CUSTOM_DECO_EMPTY );
+		Painter.fill( this, CX + sx, CY + sy + 1, 1, 5, Terrain.CUSTOM_DECO_EMPTY );
 
 		//벽에 걸린 깃발
-		map[cell( CX - 1, AR_T )] = Terrain.WALL_DECO;
-		map[cell( CX + 1, AR_T )] = Terrain.WALL_DECO;
-		map[cell( CX - 4, AR_T + 3 )] = Terrain.WALL_DECO;
-		map[cell( CX + 4, AR_T + 3 )] = Terrain.WALL_DECO;
+		map[at( CX - 1, AR_T )] = Terrain.WALL_DECO;
+		map[at( CX + 1, AR_T )] = Terrain.WALL_DECO;
+		map[at( CX - 4, AR_T + 3 )] = Terrain.WALL_DECO;
+		map[at( CX + 4, AR_T + 3 )] = Terrain.WALL_DECO;
 
-		door = cell( CX, AR_B );
+		door = at( CX, AR_B );
 		map[door] = Terrain.DOOR;
 
 		// ── 입구 복도 ──
-		Painter.fill( this, COR_L, COR_T, COR_R - COR_L + 1, COR_B - COR_T + 1, Terrain.WALL );
-		Painter.fill( this, CX, COR_T, 1, 3, Terrain.EMPTY );
-		int entrance = cell( CX, COR_T + 3 );
+		Painter.fill( this, COR_L + sx, COR_T + sy, COR_R - COR_L + 1, COR_B - COR_T + 1, Terrain.WALL );
+		Painter.fill( this, CX + sx, COR_T + sy, 1, 3, Terrain.EMPTY );
+		int entrance = at( CX, COR_T + 3 );
 		map[entrance] = Terrain.ENTRANCE;
 		transitions.add( new LevelTransition( this, entrance, LevelTransition.Type.REGULAR_ENTRANCE ) );
 
 		// ── 균열 발판 넷 (힘의 가지가 뻗은 곳, 분열 때 메아리가 맺히는 곳) ──
-		rifts[0] = cell( 4, 4 );
-		rifts[1] = cell( W - 5, 4 );
-		rifts[2] = cell( 4, H - 5 );
-		rifts[3] = cell( W - 5, H - 5 );
+		rifts[0] = cell( FL_L + 3, FL_T + 3 );
+		rifts[1] = cell( FL_R - 3, FL_T + 3 );
+		rifts[2] = cell( FL_L + 3, FL_B - 3 );
+		rifts[3] = cell( FL_R - 3, FL_B - 3 );
 		for (int r : rifts) map[r] = Terrain.EMPTY_SP;
 
-		center = cell( CX, CY );
+		center = at( CX, CY );
 
 		// ── 바닥 조각 나누기: 씨앗 9개에서 가까운 칸끼리 같은 지역 ──
 		zone = new int[length()];
@@ -234,15 +299,15 @@ public class DimensionBossLevel extends Level {
 		for (int i = 0; i < seeds; i++){
 			int x, y, tries = 0;
 			do {
-				x = Random.IntRange( 2, W - 3 );
-				y = Random.IntRange( 2, H - 3 );
+				x = Random.IntRange( FL_L + 1, FL_R - 1 );
+				y = Random.IntRange( FL_T + 1, FL_B - 1 );
 				tries++;
-			} while (tries < 50 && (inInner( cell( x, y ) ) || map[cell( x, y )] == Terrain.WALL));
+			} while (tries < 50 && (inInner( cell( x, y ) ) || map[cell( x, y )] != Terrain.EMPTY));
 			sx[i] = x; sy[i] = y; sz[i] = order.get( i );
 		}
 		for (int i = 0; i < length(); i++){
 			if (inInner( i )) continue;
-			if (map[i] != Terrain.EMPTY && map[i] != Terrain.EMPTY_SP) continue;
+			if (map[i] != Terrain.EMPTY && map[i] != Terrain.EMPTY_SP && map[i] != Terrain.CUSTOM_DECO) continue;
 			int x = i % width(), y = i / width();
 			float best = Float.MAX_VALUE;
 			int z = Z_CITY;
@@ -262,14 +327,17 @@ public class DimensionBossLevel extends Level {
 	}
 
 	private void addCustomVisuals(){
-		customTiles.add( new ArenaGround() );
+		CustomTilemap ground = new ArenaGround(), upper = new ArenaTerrain(), top = new ArenaWalls();
+		for (CustomTilemap t : new CustomTilemap[]{ ground, upper, top }) t.pos( OX + sx, 24 + OY + sy );
+		customTiles.add( ground );
 		for (int z = 0; z < ZONES; z++){
 			ZoneFloor f = new ZoneFloor();
 			f.setRegion( z );
 			customTiles.add( f );
 		}
-		customTerrain.add( new ArenaTerrain() );
-		customWalls.add( new ArenaWalls() );
+		customTiles.add( new RiftFence() );
+		customTerrain.add( upper );
+		customWalls.add( top );
 	}
 
 	// ── 자리 ──
@@ -297,7 +365,7 @@ public class DimensionBossLevel extends Level {
 	//방과 입구 복도 (벽 포함)
 	public boolean inInner( int cell ){
 		if (legacy || cell < 0 || cell >= length()) return false;
-		int x = cell % width(), y = cell / width();
+		int x = cell % width() - sx, y = cell / width() - sy;
 		return (x >= AR_L && x <= AR_R && y >= AR_T && y <= AR_B)
 				|| (x >= COR_L && x <= COR_R && y >= COR_T && y <= COR_B);
 	}
@@ -305,7 +373,7 @@ public class DimensionBossLevel extends Level {
 	//방 안쪽 (벽 빼고)
 	public boolean inRoom( int cell ){
 		if (legacy || cell < 0 || cell >= length()) return false;
-		int x = cell % width(), y = cell / width();
+		int x = cell % width() - sx, y = cell / width() - sy;
 		return x > AR_L && x < AR_R && y > AR_T && y < AR_B;
 	}
 
@@ -367,7 +435,8 @@ public class DimensionBossLevel extends Level {
 		return seen;
 	}
 
-	//무너뜨릴 바닥 고르기: 가운데에서 먼 칸부터, 영웅이 가운데로 돌아올 길은 끊지 않음
+	//무너뜨릴 바닥 고르기: 가운데에서 먼 끝자락 한 곳에서부터 이어진 한 덩어리 (12-28: 흩어진 칸보다 알아보기 쉽게)
+	// 영웅이 가운데로 돌아올 길은 끊지 않고, 영웅이 선 칸을 노리면 한 걸음에 벗어날 칸을 남김
 	public int[] pickCollapse( int n ){
 		ArrayList<Integer> cells = collapsibleCells();
 		if (cells.isEmpty()) return new int[0];
@@ -378,28 +447,39 @@ public class DimensionBossLevel extends Level {
 				return Float.compare( trueDistance( b, mid ), trueDistance( a, mid ) );
 			}
 		} );
-		ArrayList<Integer> top = new ArrayList<>( cells.subList( 0, Math.min( cells.size(), 16 ) ) );
-		Collections.shuffle( top, new java.util.Random( Random.Long() ) );
+		final int seed = cells.get( Random.Int( Math.min( cells.size(), 14 ) ) );
+		Collections.sort( cells, new Comparator<Integer>() {
+			@Override
+			public int compare( Integer a, Integer b ) {
+				return Float.compare( trueDistance( a, seed ), trueDistance( b, seed ) );
+			}
+		} );
 
 		HashSet<Integer> removed = new HashSet<>();
-		ArrayList<Integer> out = new ArrayList<>();
 		int hero = Dungeon.hero != null ? Dungeon.hero.pos : -1;
-		for (int c : top){
-			if (out.size() >= n) break;
-			if (collapsed.size() + out.size() >= MAX_COLLAPSE) break;
+		for (int c : cells){
+			if (removed.size() >= n || collapsed.size() + removed.size() >= MAX_COLLAPSE) break;
+			if (trueDistance( c, seed ) > 4f) break;
+			//앞서 고른 칸과 이어진 것만
+			if (!removed.isEmpty()){
+				boolean joined = false;
+				for (int d : PathFinder.NEIGHBOURS4) if (removed.contains( c + d )) joined = true;
+				if (!joined) continue;
+			}
 			removed.add( c );
-			boolean ok = true;
-			if (hero >= 0 && !removed.contains( hero ) && isPlatform( hero )){
-				ok = reachableFromCenter( removed )[hero];
+			if (hero >= 0 && isPlatform( hero )){
+				boolean ok;
+				if (removed.contains( hero )){
+					int free = 0;
+					for (int d : PathFinder.NEIGHBOURS8) if (isPlatform( hero + d ) && !removed.contains( hero + d ) && Actor.findChar( hero + d ) == null) free++;
+					ok = free >= 2;
+				} else ok = reachableFromCenter( removed )[hero];
+				if (!ok) removed.remove( c );
 			}
-			if (!ok){
-				removed.remove( c );
-				continue;
-			}
-			out.add( c );
 		}
-		int[] r = new int[out.size()];
-		for (int i = 0; i < r.length; i++) r[i] = out.get( i );
+		int[] r = new int[removed.size()];
+		int i = 0;
+		for (int c : removed) r[i++] = c;
 		return r;
 	}
 
@@ -579,6 +659,8 @@ public class DimensionBossLevel extends Level {
 			GameScene.add( f );
 		}
 		f.awaken();
+		zoomWas = 0;
+		widen( WIDE_ROOM );
 
 		PixelScene.shake( 2, 0.7f );
 		Sample.INSTANCE.play( Assets.Sounds.CURSED );
@@ -613,8 +695,8 @@ public class DimensionBossLevel extends Level {
 			if (!inInner( i )) continue;
 			int t = map[i];
 			if (t != Terrain.WALL && t != Terrain.WALL_DECO && t != Terrain.DOOR
-					&& t != Terrain.LOCKED_DOOR && t != Terrain.OPEN_DOOR) continue;
-			int y = i / width();
+					&& t != Terrain.LOCKED_DOOR && t != Terrain.OPEN_DOOR && (!fenced || t != Terrain.STATUE)) continue;
+			int y = i / width() - sy;
 			int w = y <= AR_T + 3 ? 0 : (y <= AR_B - 3 ? 1 : 2);
 			if (w != wave) continue;
 			set( i, Terrain.EMPTY_DECO );
@@ -646,6 +728,7 @@ public class DimensionBossLevel extends Level {
 			for (int w = crumbled; w < 3; w++) crumbleWave( w );
 		}
 		restorePlatforms();
+		narrow();
 		for (Class<? extends Blob> c : new Class[]{ TimeField.Slow.class, TimeField.Fast.class }){
 			Blob b = blobs.get( c );
 			if (b != null) b.fullyClear();
@@ -743,6 +826,7 @@ public class DimensionBossLevel extends Level {
 			}
 		}
 		if (!any) return;
+		dropFence();
 		Sample.INSTANCE.play( Assets.Sounds.ROCKS, 0.8f, 0.8f );
 		PixelScene.shake( 1, 0.4f );
 		buildFlagMaps();
@@ -764,6 +848,24 @@ public class DimensionBossLevel extends Level {
 			} else {
 				catchFromVoid( ch );
 			}
+		}
+	}
+
+	//곁에 남은 바닥이 없는 난간은 함께 떨어짐
+	private void dropFence(){
+		if (!fenced) return;
+		ArrayList<Integer> gone = new ArrayList<>();
+		for (int i = width(); i < length() - width(); i++){
+			if (map[i] != Terrain.CUSTOM_DECO) continue;
+			boolean held = false;
+			for (int n : PathFinder.NEIGHBOURS8) if (isPlatform( i + n )) held = true;
+			if (!held) gone.add( i );
+		}
+		for (int c : gone){
+			collapsed.put( c, Terrain.CUSTOM_DECO );
+			set( c, Terrain.CHASM );
+			GameScene.updateMap( c );
+			if (heroFOV[c]) CellEmitter.get( c ).burst( Speck.factory( Speck.ROCK ), 2 );
 		}
 	}
 
@@ -817,7 +919,12 @@ public class DimensionBossLevel extends Level {
 			Random.popGenerator();
 		}
 		for (int i = 0; i < length(); i++){
-			if (map[i] == Terrain.CHASM && Random.Int( 3 ) == 0) addStars( i );
+			if (map[i] == Terrain.CHASM && Random.Int( fenced ? 11 : 3 ) == 0) addStars( i );
+		}
+		TimeCircle.restore();
+		if (locked && !bossDefeated){
+			zoomWas = 0;
+			widen( opened ? WIDE_OPEN : WIDE_ROOM );
 		}
 		return visuals;
 	}
@@ -847,6 +954,7 @@ public class DimensionBossLevel extends Level {
 			case Terrain.EMPTY_SP:   return Messages.get( this, "dais_name" );
 			case Terrain.EMPTY_DECO: return legacy ? super.tileName( tile ) : Messages.get( this, "rubble_name" );
 			case Terrain.PEDESTAL:   return Messages.get( this, "circle_name" );
+			case Terrain.CUSTOM_DECO: return fenced ? Messages.get( this, "fence_name" ) : super.tileName( tile );
 			case Terrain.EMPTY:      return legacy ? Messages.get( this, "platform_name" ) : super.tileName( tile );
 		}
 		return super.tileName( tile );
@@ -859,6 +967,7 @@ public class DimensionBossLevel extends Level {
 			case Terrain.EMPTY_SP:   return Messages.get( this, "dais_desc" );
 			case Terrain.EMPTY_DECO: return legacy ? super.tileDesc( tile ) : Messages.get( this, "rubble_desc" );
 			case Terrain.PEDESTAL:   return Messages.get( this, "circle_desc" );
+			case Terrain.CUSTOM_DECO: return fenced ? Messages.get( this, "fence_desc" ) : super.tileDesc( tile );
 			case Terrain.EMPTY:      return legacy ? Messages.get( this, "platform_desc" ) : super.tileDesc( tile );
 		}
 		return super.tileDesc( tile );
@@ -881,7 +990,7 @@ public class DimensionBossLevel extends Level {
 	@Override
 	public void storeInBundle( Bundle bundle ) {
 		super.storeInBundle( bundle );
-		if (!legacy) bundle.put( LAYOUT, 2 );
+		if (!legacy) bundle.put( LAYOUT, fenced ? 3 : 2 );
 		bundle.put( CENTER, center );
 		bundle.put( RIFTS, rifts );
 		bundle.put( PEDESTALS, pedestals );
@@ -905,6 +1014,9 @@ public class DimensionBossLevel extends Level {
 	public void restoreFromBundle( Bundle bundle ) {
 		super.restoreFromBundle( bundle );
 		legacy = !bundle.contains( LAYOUT );
+		fenced = !legacy && bundle.getInt( LAYOUT ) >= 3;
+		sx = fenced ? 3 : 0;
+		sy = fenced ? 6 : 0;
 		center = bundle.getInt( CENTER );
 		int[] r = bundle.getIntArray( RIFTS );
 		if (r != null) for (int i = 0; i < Math.min( 4, r.length ); i++) rifts[i] = r[i];
@@ -1078,6 +1190,71 @@ public class DimensionBossLevel extends Level {
 		}
 	}
 
+	// ══════════ 그림: 바닥 끝의 돌 난간 (tools/art-src/fragment/arena.py) ══════════
+
+	public static class RiftFence extends CustomTilemap {
+
+		{
+			texture = Assets.Environment.RIFT_FENCE;
+			tileW = W;
+			tileH = H;
+		}
+
+		private int[] data;
+
+		@Override
+		public Tilemap create() {
+			if (Dungeon.level != null){
+				tileW = Dungeon.level.width();
+				tileH = Dungeon.level.height();
+			}
+			Tilemap v = super.create();
+			data = new int[tileW * tileH];
+			updateAll( data );
+			v.map( data, tileW );
+			return v;
+		}
+
+		private boolean rail( int x, int y ){
+			return x >= 0 && y >= 0 && x < tileW && y < tileH && Dungeon.level.map[x + y * tileW] == Terrain.CUSTOM_DECO;
+		}
+
+		private int tileFor( int cell ){
+			if (!(Dungeon.level instanceof DimensionBossLevel) || !((DimensionBossLevel) Dungeon.level).fenced) return -1;
+			int x = cell % tileW, y = cell / tileW;
+			if (!rail( x, y )) return -1;
+			int mask = (rail( x, y - 1 ) ? 1 : 0) + (rail( x + 1, y ) ? 2 : 0) + (rail( x, y + 1 ) ? 4 : 0) + (rail( x - 1, y ) ? 8 : 0);
+			int h = Math.abs( cell * 7919 + 613 ) % 100, kind = (x + y) % 3 == 0 ? 1 : h < 14 ? 2 : 0;
+			return mask + kind * 16;
+		}
+
+		@Override
+		protected boolean updateCell( int cell, int[] data ) {
+			updateAll( data );
+			return true;
+		}
+
+		@Override
+		protected void updateAll( int[] data ) {
+			for (int i = 0; i < data.length; i++) data[i] = tileFor( i );
+		}
+
+		@Override
+		public String name( int tileX, int tileY ) {
+			return null;
+		}
+
+		@Override
+		public String desc( int tileX, int tileY ) {
+			return null;
+		}
+
+		@Override
+		public Image image( int tileX, int tileY ) {
+			return null;
+		}
+	}
+
 	// ══════════ 그림: 깨진 차원 바닥 (지역마다 그 지역 바닥 타일) ══════════
 
 	public static class ZoneFloor extends CustomTilemap {
@@ -1123,6 +1300,7 @@ public class DimensionBossLevel extends Level {
 			if (lv.zone == null || cell < 0 || cell >= lv.zone.length || lv.zone[cell] != region) return -1;
 			int t = lv.map[cell];
 			if (t == Terrain.EMPTY_SP) return DungeonTileSheet.FLOOR_SP;
+			if (t == Terrain.CUSTOM_DECO) return DungeonTileSheet.FLOOR;
 			if (t != Terrain.EMPTY && t != Terrain.EMPTY_DECO) return -1;
 			int h = (cell * 7349 + 1931) % 100;
 			if (t == Terrain.EMPTY_DECO || h < 12) return DungeonTileSheet.FLOOR_DECO;

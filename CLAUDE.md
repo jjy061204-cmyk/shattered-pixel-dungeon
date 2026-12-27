@@ -49,6 +49,9 @@ Shattered Pixel Dungeon(녹픽던) 포크로 만드는 모드. 사용자와는 �
   - `boss/eng.py` : 공용 도트 엔진 (모양·베벨 음영·외곽선·시트)
   - `boss/colossus.py` : 성소 수호 거상
   - `fragment/knight5.py` + `fragment/frames5.py` : 30층 요그제바 분체 3판 (192x192, 173프레임 → `yog_fragment5.png`를 `core/src/main/assets/sprites/yog_fragment.png`로)
+  - `fragment/human.py [write] [확인.png]` : **분체 1페이즈 '투구를 쓴 사람'(12-28, 사용자 요청)** — 원작 전사 판금 줄의 몸·동작에 분체 빛깔·투구·에너지 검·반투명 날개(sprites/yog_human.png 44x32 56장, 1배). `fragment/arena.py [write]` : 30층 돌 난간(custom_tiles/rift_fence.png)과 시간의 원 시계판(effects/time_circle.png)
+    - 코드: `YogFragment`(기술 고르기 weights·use, 예고는 모두 `ChampionStrike`, 터질 때 onStrike — **빛깔 규칙: STEEL 붉은 칸 = 칼, RIFT 보라 칸 = 시공의 빛, QUAKE 주황 칸 = 내리꽂기·붕괴**), `YogFragmentSprite`(한 클래스가 두 모습 — human()/great(), 자리는 spot(큰 기사, 사람)), `levels/FragmentShift`(변신 컷씬), `effects/TimeCircle`. 두 걸음 틈을 주는 넓은 공격은 `ChampionStrike.aim(…, wide=true)`(빈칸을 뚫어 두지 않음). 30층 새 배치의 자리는 방 좌표 + (sx, sy)
+    - **update() 안에서 `parent.addToBack(...)`을 부르면 자기 자신이 한 칸 밀려 같은 프레임에 다시 불림** — 프레임마다 한 번만 하도록 막을 것(안 그러면 느린 기기에서 끝없이 돎)
   - `dimtiles/` : 26~29층 차원 균열 타일
   - `city/` : 현대 도시 — `city.py`(도시 전체를 한 장으로 그려 타일로 자름, 실행 전 /home/claude/work/{city,art2} 링크와 work/tiles/tiles_modern.png 필요) → `gen_java.py`(ModernCityData.java), `trees.py` 나무 9종(은행·벚·단풍·느티·소나무·자작·버드·메타세쿼이아·화분), `render_now.py` 게임 자료 그대로 맵 전체 그림
   - `dragon/` : 지옥 갈림길 '고룡의 둥지'(흰 대리석·금) — `tiles.py` 타일 시트(원작 악마의 전당 시트를 다시 칠하고 바닥·잿더미·룬 창은 새로 찍음, `recolor.py` 공용), `overlay.py` 용암·타락·벽화 덧그림과 금빛 샘, `wyvern2.py`·`kin.py`(무녀·사냥꾼)·`whelp2.py`(새끼 비룡)·`bone2.py`(용골 망령 두 칸: 머리 dn_bone_dragon·꼬리 dn_bone_tail) 몹 손도트(글자 격자, `px2.py` 공용 — shade 명암·scales 비늘 무늬), `mobs.py` 알 둥지 + 위 넷 실행, `msgs.py` 문구, `mock.py` 확인용 장면

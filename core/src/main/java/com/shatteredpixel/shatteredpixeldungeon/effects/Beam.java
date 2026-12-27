@@ -107,6 +107,28 @@ public class Beam extends Image {
 		}
 	}
 
+	//모드: 요그제바 분체의 포격 — 보랏빛 띠 위에 흰 심지 (wide: 굵기)
+	public static class RiftRay extends Beam{
+		public RiftRay(PointF s, PointF e, float wide){
+			super(s, e, Effects.Type.LIGHT_RAY, 0.7f);
+			girth = wide;
+		}
+
+		@Override
+		public void draw() {
+			float sy = scale.y;
+			hardlight( 0x8A4DFF );
+			super.draw();
+			scale.y = sy * 0.62f;
+			hardlight( 0xD6A0FF );
+			super.draw();
+			scale.y = sy * 0.3f;
+			hardlight( 0xFFFFFF );
+			super.draw();
+			scale.y = sy;
+		}
+	}
+
 	public static class LightRay extends Beam{
 		public LightRay(PointF s, PointF e){
 			super(s, e, Effects.Type.LIGHT_RAY, 1f);

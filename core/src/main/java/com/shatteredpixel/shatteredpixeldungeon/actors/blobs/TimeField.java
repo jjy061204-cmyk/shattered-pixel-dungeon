@@ -53,7 +53,7 @@ public abstract class TimeField extends Blob {
 				p.reset( x, y, cs[Random.Int( cs.length )], Random.Float( 1.5f, 2.5f ), Random.Float( 0.5f, 1f ) );
 				p.speed.polar( Random.Float( 6.283f ), Random.Float( 2, 6 ) );
 			}
-		}, 0.12f );
+		}, 0.3f );   //테두리는 바닥의 시계판(TimeCircle)이 보여 줌
 	}
 
 	//이 캐릭터의 행동에 걸리는 시간 배율
