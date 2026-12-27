@@ -108,7 +108,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		list.add( new Sc( "n03_powers", 3, null, false, "powers" ) ); list.add( new Sc( "n03_omens", 3, null, false, "omens" ) ); list.add( new Sc( "n03_lantern", 3, null, false, "lantern" ) ); list.add( new Sc( "n03_tamerarts", 3, null, false, "arts4" ) ); list.add( new Sc( "n03_summonarts", 3, null, false, "arts4" ) );
 		list.add( new Sc( "n03_splash", 3, null, false, "splash" ) ); list.add( new Sc( "n03_anotherui", 3, null, false, "anotherui" ) );
 		list.add( new Sc( "p03_text", 3, null, false, "text" ) );
-		list.add( new Sc( "n03_magus", 3, null, false, "magus" ) ); list.add( new Sc( "n03_maguswater", 3, null, false, "water" ) ); list.add( new Sc( "n03_magusmana", 3, null, false, "manapot" ) ); list.add( new Sc( "n03_maguselem", 3, null, false, "mageelem" ) ); list.add( new Sc( "n03_knight", 3, null, false, "knight" ) ); list.add( new Sc( "n03_knighttwin", 3, null, false, "twin" ) );
+		list.add( new Sc( "n03_magus", 3, null, false, "magus" ) ); list.add( new Sc( "n03_maguswater", 3, null, false, "water" ) ); list.add( new Sc( "n03_magusstars", 3, null, false, "stars" ) ); list.add( new Sc( "n03_magusmana", 3, null, false, "manapot" ) ); list.add( new Sc( "n03_maguselem", 3, null, false, "mageelem" ) ); list.add( new Sc( "n03_knight", 3, null, false, "knight" ) ); list.add( new Sc( "n03_knighttwin", 3, null, false, "twin" ) );
 		list.add( new Sc( "n10_archmage", 10, null, false, "boss" ) ); list.add( new Sc( "n10_archmageS", 10, null, true, "boss" ) ); list.add( new Sc( "p16_archmage", 16, null, false, "boss" ) ); list.add( new Sc( "n10_knight", 10, null, false, "boss" ) );
 		for (int i = 0; i < 4; i++) list.add( new Sc( "p11_vlance" + i, 11, Routes.Caves.GNOLL_EMPIRE, i % 2 == 1, "vlance" ) );
 		for (int p : new int[]{ 2, 3, 4, 5, 7, 8, 9, 10 }) list.add( new Sc( "p" + (p < 10 ? "0" : "") + p + "_early", p, null, false, "early" ) );
@@ -278,7 +278,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		Sc s = list.get( idx ); Hero h = Dungeon.hero;
 		while (h.lvl < s.p + 3) h.earnExp( h.maxExp(), AutoPlay.class );
 		h.STR = 20;
-		if (s.kind.matches( "magus|water|manapot|mageelem|knight|twin|dev|key|lag|powers|omens|arts4|lantern" )){ log( "START " + s.name + " " + Dungeon.level.getClass().getSimpleName() + " 도전=" + Dungeon.challenges ); return; }
+		if (s.kind.matches( "magus|water|stars|manapot|mageelem|knight|twin|dev|key|lag|powers|omens|arts4|lantern" )){ log( "START " + s.name + " " + Dungeon.level.getClass().getSimpleName() + " 도전=" + Dungeon.challenges ); return; }
 		int up = s.p / 3;
 		MeleeWeapon w = s.p <= 6 ? new Sword() : s.p <= 11 ? new Longsword() : new Greatsword();
 		Armor ar = s.p <= 6 ? new MailArmor() : s.p <= 11 ? new ScaleArmor() : new PlateArmor();
@@ -1700,6 +1700,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		if (s.kind.equals( "surf" )){ surfI = 0; surfaceAt = 0; h.belongings.backpack.items.clear(); com.shatteredpixel.shatteredpixeldungeon.levels.CitadelLevel.setFriend( PALS[0] ); Gdx.graphics.setWindowedMode( 675, 1500 ); waitUntil = System.currentTimeMillis() + 4000; Game.switchScene( com.shatteredpixel.shatteredpixeldungeon.scenes.SurfaceScene.class ); return; }
 		if (s.kind.equals( "trick" ) && trickStep( h, s )) return;
 		if (s.kind.equals( "water" )){ waterStep( h ); return; }
+		if (s.kind.equals( "stars" )){ starsStep( h ); return; }
 		if (s.kind.equals( "manapot" )){ manaPotStep( h ); return; }
 		if (s.kind.equals( "boss" ) && Dungeon.depth != s.p){ log( "UP " + s.name + " → 진행도 " + Dungeon.depth + " " + l.getClass().getSimpleName() + " 시도=" + upStage ); next(); return; }
 		if (s.kind.equals( "boss" ) && turns == 1){ room( l, h.pos, s.name ); com.watabou.noosa.Camera.main.snapTo( h.sprite.center() ); shot( "in", 1 ); }
@@ -2414,6 +2415,29 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		if (elS == ++k){ snap( "tome" ); finishAll(); return; }
 	}
 
+	//별똥별을 이미 별이 뜬 자리에: 새 별이 가까운 빈 자리로 튕겨 나가 놓이는지 (12-27)
+	int stS = 0, stI = 0, stC = 0; static final String MC = "com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageCast";
+	String starsOf( Hero h, int from ) throws Exception {
+		com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageCast.Constellation c = h.buff( com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageCast.Constellation.class ); if (c == null) return "없음"; Field fc = c.getClass().getDeclaredField( "cells" ), fl = c.getClass().getDeclaredField( "life" ); fc.setAccessible( true ); fl.setAccessible( true ); ArrayList<?> cs = (ArrayList<?>) fc.get( c ), ls = (ArrayList<?>) fl.get( c ); String r = cs.size() + "개"; int w = Dungeon.level.width();
+		for (int i = 0; i < cs.size(); i++){ int q = (Integer) cs.get( i ); r += " (" + (q % w - from % w) + "," + (q / w - from / w) + ")" + ls.get( i ) + "턴"; if (Dungeon.level.solid[q] || cs.indexOf( cs.get( i ) ) != i) r += "문제"; } return r + (cs.contains( from ) ? "" : " 문제: 맞은 자리에 별 없음"); }
+	void starsStep( Hero h ) throws Exception {
+		slow = 0.5f; waitUntil = System.currentTimeMillis() + 900; stS++; int k = 0; lastReal = System.currentTimeMillis(); Mana m = Mana.of( h ); com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageSpell f = com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageSpell.STARFALL;
+		if (h.buff( Hunger.class ) != null) h.buff( Hunger.class ).satisfy( 100 );
+		if (stS == ++k){ Gdx.graphics.setWindowedMode( 675, 1500 ); waitUntil += 4000; return; }
+		if (stS == ++k){ arena( h ); h.lvl = 30; h.updateHT( true ); h.HP = h.HT; bosses( m, 4 ); sch( h, HeroSubClass.STAR_SCHOOL ); tome( h, 3 ); h.pos = at( 0, 3 ); h.sprite.place( h.pos ); Dungeon.observe(); stC = at( 0, 0 ); return; }
+		//빈 자리에 한 번, 같은 자리에 일곱 번 더 (다섯이 넘으면 가장 오래된 별이 사라짐)
+		if (stS == ++k){ m.fill(); if (stI == 1 || stI == 2 || stI == 5) film( "hop" + stI, 14 ); com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageCast.use( h, f ); GameScene.handleCell( stC ); waitUntil += 1900; return; }
+		if (stS == ++k){ live = 0; log( "STARS 같은 자리 " + (stI + 1) + "번째: " + starsOf( h, stC ) + " 차례=" + h.ready ); if (++stI < 8) stS -= 2; else stI = 0; return; }
+		//별 위에 적이 서 있을 때, 그다음 벽으로 둘러싸인 자리
+		if (stS == ++k){ foes( h, 1, true, 2000 ); am[0].pos = stC; am[0].sprite.place( stC ); am[1].pos = at( 2, 0 ); am[1].sprite.place( am[1].pos ); am[2].pos = at( -2, 0 ); am[2].sprite.place( am[2].pos ); Dungeon.observe(); hp0 = new int[]{ am[0].HP }; m.fill(); film( "foe", 14 ); com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageCast.use( h, f ); GameScene.handleCell( stC ); waitUntil += 1900; return; }
+		if (stS == ++k){ live = 0; log( "STARS 적이 선 자리: 피해 " + (hp0[0] - am[0].HP) + " " + starsOf( h, stC ) + " 차례=" + h.ready );
+			Method as = Class.forName( MC + "$Constellation" ).getDeclaredMethod( "aside", Hero.class, int.class ); as.setAccessible( true ); int bad = 0, none = 0, n = 0; int[] far = new int[4]; int w = Dungeon.level.width(); ArrayList<Integer> on = com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageCast.Constellation.of( h );
+			for (int c = 0; c < Dungeon.level.length(); c++) if (!Dungeon.level.solid[c] && Dungeon.level.insideMap( c )) for (int i = 0; i < 6; i++){ int to = (Integer) as.invoke( null, h, c ); n++; if (to == -1){ none++; continue; } int d = Dungeon.level.distance( c, to ); far[Math.min( 3, d )]++; if (d < 1 || d > 3 || Dungeon.level.solid[to] || Dungeon.level.pit[to] || on.contains( to ) || Actor.findChar( to ) != null) bad++; }
+			log( "STARS 층 전체 " + n + "번: 거리 1/2/3 = " + far[1] + "/" + far[2] + "/" + far[3] + " 자리 없음 " + none + " 잘못 놓인 것 " + bad + (bad > 0 ? " 문제" : "") );
+			for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) if (x != 0 || y != 0) if (Actor.findChar( at( x, y ) ) == null){ com.shatteredpixel.shatteredpixeldungeon.levels.Level.set( at( x, y ), Terrain.STATUE ); GameScene.updateMap( at( x, y ) ); } Dungeon.level.buildFlagMaps(); for (int i = 0; i < 6; i++) if ((Integer) as.invoke( null, h, stC ) != -1) log( "STARS 막힌 자리인데 튕김 문제" ); m.fill(); com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageCast.use( h, f ); GameScene.handleCell( stC ); waitUntil += 1900; return; }
+		if (stS == ++k){ log( "STARS 막힌 자리: " + starsOf( h, stC ) + " 차례=" + h.ready ); show( new com.shatteredpixel.shatteredpixeldungeon.windows.WndTitledMessage( f.icon( true ), f.title(), f.desc( h, 3 ) ) ); return; }
+		if (stS == ++k){ snap( "desc" ); log( "STARS 끝" ); finishAll(); }
+	}
 	void waterStep( Hero h ) throws Exception {
 		slow = 0.5f; waitUntil = System.currentTimeMillis() + 900; waS++; int k = 0; lastReal = System.currentTimeMillis(); Mana m = Mana.of( h ); com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageSpell[] sp = com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageSpell.values(); int W0 = com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageSpell.WATER_JET.ordinal();
 		if (h.buff( Hunger.class ) != null) h.buff( Hunger.class ).satisfy( 100 );
