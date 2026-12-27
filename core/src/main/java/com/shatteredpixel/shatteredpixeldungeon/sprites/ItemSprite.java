@@ -272,13 +272,10 @@ public class ItemSprite extends MovieClip {
 			return;
 		}
 		if (FoodSheet.has( image )){
-			//모드: 현대 도시 음식·편의점 상품. 32칸 도트를 0.5배로
+			//모드: 현대 도시 음식·편의점 상품 (원작 아이템과 같은 1배 도트)
 			texture = TextureCache.get( Assets.Sprites.ITEMS_FOOD );
 			hdAnim = -1;
 			frame( FoodSheet.rect( image ) );
-			width = width * FoodSheet.SCALE;
-			height = height * FoodSheet.SCALE;
-			updateVertices();
 			perspectiveRaise = (height < 8f ? 5 + 8 - height : 5) / 16f;
 			return;
 		}

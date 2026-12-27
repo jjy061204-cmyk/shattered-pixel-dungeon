@@ -375,7 +375,7 @@ public class Assets {
 		public static final String ITEMS        = "sprites/items.png";
 		//모드: 32x32로 그린 실험용 아이템 그림
 		public static final String ITEMS_HD     = "sprites/items_hd.png";
-		public static final String ITEMS_FOOD   = "sprites/items_food.png";    //모드: 현대 도시 음식·편의점 상품 (0.5배)
+		public static final String ITEMS_FOOD   = "sprites/items_food.png";    //모드: 현대 도시 음식·편의점 상품
 		public static final String ITEMS_CRAFT  = "sprites/items_craft.png";   //모드: 막대 장인이 조립한 마법 막대
 		public static final String SANCTUARY_GOLEMS   = "sprites/sanctuary_golems.png";
 		public static final String SANCTUARY_COLOSSUS = "sprites/sanctuary_colossus.png";
