@@ -566,9 +566,12 @@ public class YogFragmentSprite extends MobSprite implements ChampionStrike.Lungi
 		if (cell != ch.pos) turnTo( ch.pos, cell );
 		play( zap );
 		if (!visible) return;
-		PointF m = muzzle();
-		burst( m, Mote.SPARK, 16 );
-		parent.add( new Beam.RiftRay( m, DungeonTilemap.raisedTileCenterToWorld( end ), 7f ) );
+		burst( muzzle(), Mote.SPARK, 16 );
+		//빛줄기는 표시된 세 줄 위를 그대로 지나감 (포구에서 바닥으로 비스듬히 그으면 표시와 어긋나 보임)
+		PointF a = DungeonTilemap.tileCenterToWorld( ch.pos ), z = DungeonTilemap.tileCenterToWorld( end );
+		float d = Math.max( 1f, PointF.distance( a, z ) ), k = Math.min( 14f, d ) / d;
+		PointF s = new PointF( a.x + (z.x - a.x) * k, a.y + (z.y - a.y) * k );
+		parent.add( new Beam.RiftRay( s, new PointF( z.x + (z.x - a.x) / d * 8, z.y + (z.y - a.y) / d * 8 ), 9f ) );
 		Sample.INSTANCE.play( Assets.Sounds.RAY, 1f, 0.6f );
 		PixelScene.shake( 2, 0.4f );
 	}
@@ -578,8 +581,8 @@ public class YogFragmentSprite extends MobSprite implements ChampionStrike.Lungi
 		slashFx = true;
 		play( attackRecover );
 		if (!visible) return;
-		PointF c = DungeonTilemap.raisedTileCenterToWorld( ch.pos );
-		for (int end : ends) parent.add( new Beam.RiftRay( c, DungeonTilemap.raisedTileCenterToWorld( end ), 2.4f ) );
+		PointF c = DungeonTilemap.tileCenterToWorld( ch.pos );
+		for (int end : ends) parent.add( new Beam.RiftRay( c, DungeonTilemap.tileCenterToWorld( end ), 2.4f ) );
 		Sample.INSTANCE.play( Assets.Sounds.HIT_SLASH, 1f, 0.7f );
 	}
 
@@ -603,7 +606,7 @@ public class YogFragmentSprite extends MobSprite implements ChampionStrike.Lungi
 		}
 		play( slamHold );
 		plunging = true;
-		motion = new PlungeTweener( this, worldToCamera( to ), 0.22f );
+		motion = new PlungeTweener( this, worldToCamera( to ), 0.15f );
 		motion.listener = this;
 		parent.add( motion );
 		isMoving = true;
