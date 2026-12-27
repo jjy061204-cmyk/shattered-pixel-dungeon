@@ -78,6 +78,11 @@ public class DM100 extends Mob {
 				|| new Ballistica( pos, enemy.pos, Ballistica.MAGIC_BOLT).collisionPos == enemy.pos;
 	}
 	
+	//모드: 번개 피해 (테이머 진화형이 덮어씀)
+	protected int zapRoll() {
+		return Random.NormalIntRange(3, 10);
+	}
+
 	//used so resistances can differentiate between melee and magical attacks
 	public static class LightningBolt{}
 	
@@ -95,7 +100,7 @@ public class DM100 extends Mob {
 
 			Invisibility.dispel(this);
 			if (hit( this, enemy, true )) {
-				int dmg = Random.NormalIntRange(3, 10);
+				int dmg = zapRoll();
 				dmg = Math.round(dmg * AscensionChallenge.statModifier(this));
 				enemy.damage( dmg, new LightningBolt() );
 

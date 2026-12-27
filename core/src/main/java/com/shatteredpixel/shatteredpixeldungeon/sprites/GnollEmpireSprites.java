@@ -65,7 +65,7 @@ public class GnollEmpireSprites {
 	public static class Javelineer extends EmpireGnoll {
 		@Override protected int row() { return 1; }
 
-		private Animation cast;
+		protected Animation cast;
 
 		public Javelineer(){
 			super();

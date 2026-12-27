@@ -671,6 +671,14 @@ public class TamerPartner {
 		SMK_X_POWER( Tpl.STAT_DMG, 0.06f, 0, 10, 2, 558, 0xFF9A7A, true ),
 		SMK_X_FLOW( Tpl.STAT_EVA, 2, 3, 14, 3, 559, 0x9AE8C0, true ),
 
+		//진화한 모습이 타고나는 전용 능력 (EvolvedTraits, 아이콘은 tools/art-src/tamer_evo/icons.py)
+		EV_PLAGUE( 560, 0xB4E04A, 0 ), EV_SPIT( 561, 0xA070E0, 9 ), EV_CONSTRICT( 562, 0xC89A58, 0 ), EV_FIRST_SHOT( 563, 0x6AC05A, 0 ),
+		EV_BIG_CLAW( 564, 0xFF9040, 0 ), EV_SWALLOW( 565, 0xF2A83A, 0 ), EV_BONE_PATCH( 566, 0xE8E0C8, 0 ), EV_CAPACITOR( 567, 0x7AE8FF, 0 ),
+		EV_SUBDUE( 568, 0xE05040, 0 ), EV_OVERFLOW( 569, 0xE03848, 0 ), EV_CURSE_SPREAD( 570, 0x9A6AF0, 0 ), EV_BROOD( 571, 0xB070E0, 0 ),
+		EV_MOMENTUM( 572, 0xD84040, 0 ), EV_NEXT_THROW( 573, 0xF0B040, 0 ), EV_OVERDRIVE( 574, 0xFF9A3A, 40 ), EV_FORMATION( 575, 0xF0C850, 0 ),
+		EV_PRAYER( 576, 0xE0506A, 10 ), EV_BLOODLINE( 577, 0xD03048, 0 ), EV_SHIELD_COUNTER( 578, 0xF0D070, 0 ), EV_BAT_FORM( 579, 0xC03060, 60 ),
+		EV_DAZZLE( 580, 0xC0A0FF, 0 ), EV_CRYSTAL_PRISON( 581, 0x9AE4FF, 12 ), EV_THORN_BACK( 582, 0x8AC8FF, 0 ),
+
 		//희귀 몬스터 전용 기술 (잡을 때부터 지니고 있고 가르칠 수 없음)
 		BLOOD_FANG( BuffIndicator.BLEEDING ), IRON_HIDE( BuffIndicator.BARKSKIN ), ACID_BODY( BuffIndicator.OOZE ),
 		SHADOW_HAND( BuffIndicator.SHADOWS ), EXILE_WILL( BuffIndicator.HERB_HEALING ), FLURRY( BuffIndicator.COMBO ),
@@ -704,6 +712,12 @@ public class TamerPartner {
 		Skill( int icon ){
 			this.minLevel = 0; this.cost = 0; this.tpl = Tpl.SPECIAL; this.a = 0; this.b = 0; this.cd = 0; this.buff = null;
 			this.icon = icon; this.tint = G_; this.exclusive = true; this.unique = false; this.uicon = -1;
+		}
+
+		//진화한 모습의 전용 능력 (전용 아이콘과 빛깔)
+		Skill( int uicon, int color, int cd ){
+			this.minLevel = 0; this.cost = 0; this.tpl = Tpl.SPECIAL; this.a = 0; this.b = 0; this.cd = cd; this.buff = null;
+			this.icon = BuffIndicator.NONE; this.tint = color; this.exclusive = true; this.unique = false; this.uicon = uicon;
 		}
 
 		public String title(){
@@ -800,23 +814,65 @@ public class TamerPartner {
 			this.to = to; this.level = level; this.nativeLvl = nativeLvl;
 		}
 	}
-	private static final HashMap<Class<? extends Mob>, Evolution> EVOLUTIONS = new HashMap<>();
+	//한 몬스터가 여러 갈래로 진화할 수 있음 (하수구 몬스터는 둘 — 갈래의 레벨을 같게 두어 한쪽이 먼저 열리지 않게).
+	//nativeLvl 0 = 원래 몬스터의 기준 레벨을 그대로 이어받음 (EvolvedMobs의 능력치는 원래 몬스터와 같은 깊이 기준)
+	private static final HashMap<Class<? extends Mob>, ArrayList<Evolution>> EVOLUTIONS = new HashMap<>();
+	private static void evo( Class<? extends Mob> from, Class<? extends Mob> to, int level, int nativeLvl ){
+		if (!EVOLUTIONS.containsKey( from )) EVOLUTIONS.put( from, new ArrayList<Evolution>() );
+		EVOLUTIONS.get( from ).add( new Evolution( to, level, nativeLvl ) );
+	}
 	static {
-		//하수구의 슬라임 → 거대 슬라임 (Lv15)
-		EVOLUTIONS.put( Slime.class, new Evolution( GiantSlime.class, 15, 15 ) );
-		EVOLUTIONS.put( CausticSlime.class, new Evolution( GiantSlime.class, 15, 15 ) );
-		//원작의 희귀 변종·상위 몬스터로 진화 (희귀 변종이 되면 그 전용 기술도 얻음)
-		EVOLUTIONS.put( Rat.class, new Evolution( Albino.class, 6, 1 ) );
-		EVOLUTIONS.put( Crab.class, new Evolution( HermitCrab.class, 8, 3 ) );
-		EVOLUTIONS.put( Thief.class, new Evolution( Bandit.class, 10, 6 ) );
-		EVOLUTIONS.put( Gnoll.class, new Evolution( Brute.class, 11, 11 ) );
-		EVOLUTIONS.put( Brute.class, new Evolution( ArmoredBrute.class, 18, 11 ) );
-		EVOLUTIONS.put( DM200.class, new Evolution( DM201.class, 18, 13 ) );
-		EVOLUTIONS.put( Elemental.FireElemental.class, new Evolution( Elemental.ChaosElemental.class, 20, 16 ) );
-		EVOLUTIONS.put( Elemental.FrostElemental.class, new Evolution( Elemental.ChaosElemental.class, 20, 16 ) );
-		EVOLUTIONS.put( Elemental.ShockElemental.class, new Evolution( Elemental.ChaosElemental.class, 20, 16 ) );
-		EVOLUTIONS.put( Monk.class, new Evolution( Senior.class, 21, 16 ) );
-		EVOLUTIONS.put( Scorpio.class, new Evolution( Acidic.class, 26, 21 ) );
+		//하수구: 원작의 희귀 변종·상위 몬스터(희귀 변종이 되면 그 전용 기술도 얻음)와 새 모습, 두 갈래
+		//(던전에서 잡은 희귀 변종 — 알비노 쥐·소라게·놀 추방자 등 — 은 이미 진화한 셈이라 갈래가 없음)
+		evo( Rat.class, Albino.class, 6, 1 );
+		evo( Rat.class, EvolvedMobs.PlagueRat.class, 6, 0 );
+		evo( Snake.class, EvolvedMobs.Cobra.class, 7, 0 );
+		evo( Snake.class, EvolvedMobs.Python.class, 7, 0 );
+		evo( Crab.class, HermitCrab.class, 8, 3 );
+		evo( Crab.class, EvolvedMobs.FiddlerCrab.class, 8, 0 );
+		evo( Gnoll.class, Brute.class, 11, 11 );
+		evo( Gnoll.class, EvolvedMobs.GnollArcher.class, 11, 0 );
+		evo( Slime.class, GiantSlime.class, 15, 15 );
+		evo( Slime.class, EvolvedMobs.PredatorSlime.class, 15, 0 );
+		evo( CausticSlime.class, GiantSlime.class, 15, 15 );
+		evo( CausticSlime.class, EvolvedMobs.PredatorSlime.class, 15, 0 );
+		//감옥
+		evo( Skeleton.class, EvolvedMobs.SkeletonWarrior.class, 12, 0 );
+		evo( Thief.class, Bandit.class, 10, 6 );
+		evo( DM100.class, EvolvedMobs.DM150.class, 13, 0 );
+		evo( Guard.class, EvolvedMobs.GuardCaptain.class, 14, 0 );
+		//광산
+		evo( Bat.class, EvolvedMobs.GreatBat.class, 17, 0 );
+		evo( Brute.class, ArmoredBrute.class, 18, 11 );
+		evo( Shaman.RedShaman.class, EvolvedMobs.HighShaman.class, 18, 0 );
+		evo( Shaman.BlueShaman.class, EvolvedMobs.HighShaman.class, 18, 0 );
+		evo( Shaman.PurpleShaman.class, EvolvedMobs.HighShaman.class, 18, 0 );
+		evo( Spinner.class, EvolvedMobs.SpiderQueen.class, 19, 0 );
+		evo( DM200.class, DM201.class, 18, 13 );
+		//놀 제국
+		evo( GnollScout.class, EvolvedMobs.GnollAssassin.class, 17, 0 );
+		evo( GnollJavelineer.class, EvolvedMobs.JavelinCaptain.class, 18, 0 );
+		evo( ScrapGnoll.class, EvolvedMobs.SteelGnoll.class, 19, 0 );
+		evo( GnollCenturion.class, EvolvedMobs.GnollLegate.class, 20, 0 );
+		//흡혈귀의 성
+		evo( BloodPriest.class, EvolvedMobs.BloodBishop.class, 18, 0 );
+		evo( BloodSpider.class, EvolvedMobs.WidowSpider.class, 19, 0 );
+		evo( CastleKnight.class, EvolvedMobs.RoyalGuard.class, 19, 0 );
+		evo( VampireBride.class, EvolvedMobs.VampireCountess.class, 20, 0 );
+		//수정 광맥
+		evo( CrystalVeinMobs.CrystalBat.class, EvolvedMobs.PrismBat.class, 17, 0 );
+		evo( CrystalVeinMobs.CrystalBrute.class, CrystalVeinMobs.CrystalArmoredBrute.class, 18, 0 );
+		evo( CrystalVeinMobs.CrystalRedShaman.class, EvolvedMobs.CrystalHighShaman.class, 18, 0 );
+		evo( CrystalVeinMobs.CrystalBlueShaman.class, EvolvedMobs.CrystalHighShaman.class, 18, 0 );
+		evo( CrystalVeinMobs.CrystalPurpleShaman.class, EvolvedMobs.CrystalHighShaman.class, 18, 0 );
+		evo( CrystalVeinMobs.CrystalSpinner.class, EvolvedMobs.ThornSpider.class, 19, 0 );
+		evo( CrystalVeinMobs.CrystalDM200.class, CrystalVeinMobs.CrystalDM201.class, 18, 0 );
+		//도시·악마의 전당
+		evo( Elemental.FireElemental.class, Elemental.ChaosElemental.class, 20, 16 );
+		evo( Elemental.FrostElemental.class, Elemental.ChaosElemental.class, 20, 16 );
+		evo( Elemental.ShockElemental.class, Elemental.ChaosElemental.class, 20, 16 );
+		evo( Monk.class, Senior.class, 21, 16 );
+		evo( Scorpio.class, Acidic.class, 26, 21 );
 	}
 
 	//진화한 모습의 전용 기술 (희귀 변종이면)
@@ -824,12 +880,20 @@ public class TamerPartner {
 		return EXCLUSIVE.get( cls );
 	}
 
-	public static Evolution evolutionOf( Mob m ){
-		return m == null ? null : EVOLUTIONS.get( m.getClass() );
+	//그 모습이 되면 얻는 전용 능력 (진화한 모습이 타고나는 것, 없으면 희귀 변종의 전용 기술)
+	public static Skill traitOf( Class<? extends Mob> cls ){
+		Skill s = EvolvedTraits.of( cls );
+		return s != null ? s : exclusiveOf( cls );
 	}
 
-	public static boolean canEvolve( Mob m ){
-		Evolution e = evolutionOf( m );
+	//이 동료가 진화할 수 있는 모습들 (없으면 빈 목록)
+	public static ArrayList<Evolution> evolutionsOf( Mob m ){
+		ArrayList<Evolution> out = new ArrayList<>();
+		if (m != null && bond( m ) != null && EVOLUTIONS.containsKey( m.getClass() )) out.addAll( EVOLUTIONS.get( m.getClass() ) );
+		return out;
+	}
+
+	public static boolean canEvolve( Mob m, Evolution e ){
 		Bond b = bond( m );
 		return e != null && b != null && b.level >= e.level;
 	}
@@ -1155,7 +1219,7 @@ public class TamerPartner {
 		if (m instanceof CrystalWisp) return Species.CRYSTAL_WISP;
 		if (m instanceof GnollGuard) return Species.GNOLL_GUARD;
 		if (m instanceof GnollSapper) return Species.GNOLL_SAPPER;
-		if (m instanceof GnollTrickster) return Species.JAVELINEER;
+		if (m instanceof GnollTrickster || m instanceof EvolvedMobs.GnollArcher) return Species.JAVELINEER;
 		if (m instanceof Rat) return Species.RAT;
 		if (m instanceof Snake) return Species.SNAKE;
 		if (m instanceof GnollScout) return Species.GNOLL_SCOUT;
@@ -1450,8 +1514,26 @@ public class TamerPartner {
 		}
 
 		public boolean has( Skill s ){
-			return exclusive == s || skills.contains( s );
+			return exclusive == s || skills.contains( s ) || (s.exclusive && innate() == s);
 		}
+
+		//진화한 모습이 타고난 전용 능력 (없으면 null). 희귀 개체의 전용 기술(exclusive)과 따로 지님
+		public Skill innate(){
+			return target == null ? null : EvolvedTraits.of( target.getClass() );
+		}
+
+		//★이 붙는 기술들: 희귀 개체의 전용 기술 + 진화로 타고난 능력
+		public ArrayList<Skill> stars(){
+			ArrayList<Skill> out = new ArrayList<>();
+			if (exclusive != null) out.add( exclusive );
+			Skill in = innate();
+			if (in != null && in != exclusive) out.add( in );
+			return out;
+		}
+
+		//진화 능력이 쓰는 셈 (저장하지 않음): 몇 번째 공격·전하·이동 직후, 마지막 자리, 이번 턴에 공격했는지
+		int evCount, evPos = -1;
+		boolean evActed;
 
 		static int talent( com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent t ){
 			return Dungeon.hero == null ? 0 : Dungeon.hero.pointsInTalent( t );
@@ -1749,6 +1831,7 @@ public class TamerPartner {
 				if (fighting && has( Skill.CORRODE ) && ready( Skill.CORRODE ) && shoot( m, enemy )){
 					cds.put( Skill.CORRODE, 10 );
 				}
+				EvolvedTraits.tick( this, m, enemy, fighting );
 				for (Skill s : skills.toArray( new Skill[0] )){
 					if (!ready( s )) continue;
 					if (activate( m, s, enemy, fighting )){
@@ -1943,6 +2026,7 @@ public class TamerPartner {
 			} else if (m.sprite != null && m.sprite.parent != null){
 				com.shatteredpixel.shatteredpixeldungeon.effects.MagicMissile.boltFromChar( m.sprite.parent,
 						s == Skill.SAP_ROCK ? com.shatteredpixel.shatteredpixeldungeon.effects.MagicMissile.EARTH
+								: s == Skill.EV_SPIT ? com.shatteredpixel.shatteredpixeldungeon.effects.MagicMissile.POISON
 								: com.shatteredpixel.shatteredpixeldungeon.effects.MagicMissile.FORCE, m.sprite, enemy.pos, null );
 			}
 			hit( enemy, dmg, m );
@@ -2437,7 +2521,7 @@ public class TamerPartner {
 				b.level >= MAX_LEVEL ? "-" : (b.exp + "/" + expToLevel( b.level )),
 				Messages.get( TamerPartner.class, "kind_" + kindOf( m ).name().toLowerCase() ) );
 		ArrayList<String> names = new ArrayList<>();
-		if (b.exclusive != null) names.add( "★" + b.exclusive.title() );
+		for (Skill k : b.stars()) names.add( "★" + k.title() );
 		for (Skill k : b.skills) names.add( k.title() );
 		if (!names.isEmpty()) s += "\n" + Messages.get( TamerPartner.class, "info_skills", String.join( ", ", names ) );
 		//석상의 장비 보너스
@@ -2679,7 +2763,7 @@ public class TamerPartner {
 	//동료가 적을 맞혔을 때 걸리는 효과 (근접은 그대로, 원거리형은 원거리 공격에도). 늘어난 피해를 돌려줌
 	static int onPartnerHit( Bond b, Mob partner, Char enemy, int dmg, boolean melee ){
 		int out = onPartnerHitRaw( b, partner, enemy, dmg, melee );
-		return Math.min( out, Math.round( dmg * (1f + HIT_BONUS_CAP) ) );
+		return EvolvedTraits.finish( b, partner, enemy, Math.min( out, Math.round( dmg * (1f + HIT_BONUS_CAP) ) ), melee );
 	}
 
 	private static int onPartnerHitRaw( Bond b, Mob partner, Char enemy, int dmg, boolean melee ){
@@ -2802,7 +2886,7 @@ public class TamerPartner {
 		//산성 체액: 산성 점액이 묻은 적에게 더 세게
 		if (b.has( Skill.ACID_BODY ) && enemy.buff( Ooze.class ) != null) dmg += Math.round( dmg * 0.25f );
 		if (b.has( Skill.BLOOD_KISS ) && Dungeon.hero.isAlive()) heal( Dungeon.hero, Math.round( dmg * 0.1f ) );
-		return dmg;
+		return EvolvedTraits.onHit( b, partner, enemy, dmg, melee );
 	}
 
 	//근접 공격이 맞은 뒤 (공격자·방어자 어느 쪽이 동료든)
@@ -2822,6 +2906,7 @@ public class TamerPartner {
 				attacker.damage( Math.max( 1, Math.round( dmg * refl ) ), enemy );
 				for (Skill s : d.skills) if (s.tpl == Tpl.REFLECT && enemy instanceof Mob) com.shatteredpixel.shatteredpixeldungeon.actors.mobs.summons.SummonSignature.skillFx( (Mob) enemy, s, attacker );
 			}
+			if (enemy instanceof Mob) EvolvedTraits.onStruck( d, (Mob) enemy, attacker, dmg );
 			//반격: 근접 공격을 받으면 확률로 곧바로 받아침
 			for (Skill s : d.skills){
 				if (s.tpl == Tpl.COUNTER && enemy instanceof Mob && attacker.isAlive() && enemy.isAlive()
@@ -2980,6 +3065,7 @@ public class TamerPartner {
 				}
 			}
 		}
+		EvolvedTraits.onDeath( m, kb == null ? null : (Mob) cause );
 		if (kb != null && kb.has( Skill.SHADOW_HAND ) && Random.Int( 10 ) < 3 && Dungeon.level != null){
 			com.shatteredpixel.shatteredpixeldungeon.items.Heap h = Dungeon.level.drop( new com.shatteredpixel.shatteredpixeldungeon.items.Gold().random(), m.pos );
 			if (h != null && h.sprite != null) h.sprite.drop();
@@ -3190,6 +3276,7 @@ public class TamerPartner {
 			float red = tb.sum( Tpl.DMG_REDUCE, false );
 			if (red > 0) dmg = Math.max( 1, Math.round( dmg * (1f - Math.min( 0.5f, red )) ) );
 		}
+		dmg = EvolvedTraits.guard( target, tb, dmg );
 		//굳건한 방진(지휘관): 방어 지시 중인 동료 -10%/점, 그 동료가 곁에 있으면 테이머 -5%/점
 		int sg = Dungeon.hero.pointsInTalent( com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent.STEADY_GUARD );
 		if (sg > 0){

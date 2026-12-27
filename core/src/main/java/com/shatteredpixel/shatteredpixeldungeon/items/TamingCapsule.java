@@ -466,11 +466,24 @@ public class TamingCapsule extends Item {
 	}
 
 	//진화: 같은 동료(레벨·경험치·기술·훈련 점수 그대로)가 새 모습으로 바뀜. 체력 비율은 유지
-	public void evolve( Mob m ){
-		TamerPartner.Evolution ev = TamerPartner.evolutionOf( m );
+	//어느 갈래로 진화할지는 고르기 창(WndTamer.evolveMenu)에서 정함
+	public Mob evolve( Mob m, TamerPartner.Evolution ev ){
 		TamerPartner.Bond b = m.buff( TamerPartner.Bond.class );
-		if (ev == null || b == null || !TamerPartner.canEvolve( m )) return;
-		evolve( m, ev.to, ev.nativeLvl );
+		if (ev == null || b == null || !TamerPartner.evolutionsOf( m ).contains( ev ) || !TamerPartner.canEvolve( m, ev )) return null;
+		int hadHT = m.HT;
+		Mob n = evolve( m, ev.to, ev.nativeLvl > 0 ? ev.nativeLvl : b.nativeLvl );
+		if (n != null){
+			//진화해서 최대 체력이 줄지는 않게 (원래 나오는 깊이가 다르면 줄 수 있음)
+			if (n.HT < hadHT){
+				float ratio = n.HP / (float) n.HT;
+				b.baseHT = (int) Math.ceil( b.baseHT * (hadHT - b.devoured) / (float) Math.max( 1, n.HT - b.devoured ) );
+				b.refreshHT();
+				n.HP = Math.max( 1, Math.round( n.HT * ratio ) );
+			}
+			TamerPartner.Skill s = TamerPartner.traitOf( ev.to );
+			if (s != null && b.has( s )) GLog.p( Messages.get( this, "has_exclusive", n.name(), s.title() ) );
+		}
+		return n;
 	}
 
 	//바뀐 새 모습을 돌려줌 (소환수 승급 진화도 이것을 씀: Summoning.evolve)
