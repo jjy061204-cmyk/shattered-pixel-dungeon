@@ -76,6 +76,7 @@ public class HeroIcon extends Image {
 	public static final int THROWER           = 118;
 	public static final int THROW_BELT        = 119;
 	public static final int CUTTHROAT         = 120;   //자객 (tools/art-src/cutthroat/art.py)
+	public static final int WANDWRIGHT        = 127;   //막대 장인 (tools/art-src/wandwright/craft.py)
 
 	//abilities
 	public static final int HEROIC_LEAP     = 16;

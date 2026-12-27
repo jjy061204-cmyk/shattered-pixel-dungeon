@@ -39,6 +39,7 @@ import com.shatteredpixel.shatteredpixeldungeon.items.OilKit;
 import com.shatteredpixel.shatteredpixeldungeon.items.TengusMask;
 import com.shatteredpixel.shatteredpixeldungeon.items.artifacts.CrimsonGrail;
 import com.shatteredpixel.shatteredpixeldungeon.items.artifacts.HolyTome;
+import com.shatteredpixel.shatteredpixeldungeon.items.wands.WandKit;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.SpiritBow;
 import com.shatteredpixel.shatteredpixeldungeon.ui.ActionIndicator;
 import com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator;
@@ -77,6 +78,8 @@ public class DevSubclass {
 		} else {
 			Talent.initSubclassTalents( hero );
 			TengusMask.grant( hero, to );
+			//실험해 보기 쉽게 모든 부품을 담아 줌
+			if (to == HeroSubClass.WANDWRIGHT && hero.belongings.getItem( WandKit.class ) != null) hero.belongings.getItem( WandKit.class ).fill();
 		}
 
 		//전직에 따라 쓸 수 없게 된 빠른 기술과 버튼
@@ -135,6 +138,7 @@ public class DevSubclass {
 		}
 		if (from == HeroSubClass.CHIP_SHOOTER) take( hero, ChipCase.class );
 		if (from == HeroSubClass.CUTTHROAT) take( hero, OilKit.class );
+		if (from == HeroSubClass.WANDWRIGHT) take( hero, WandKit.class );
 	}
 
 	private static void take( Hero hero, Class<? extends Item> cls ){

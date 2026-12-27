@@ -25,6 +25,7 @@ import com.shatteredpixel.shatteredpixeldungeon.items.armor.PaddedJacket;
 import com.shatteredpixel.shatteredpixeldungeon.items.armor.Tracksuit;
 import com.shatteredpixel.shatteredpixeldungeon.items.armor.TrenchCoat;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.ClawHammer;
+import com.shatteredpixel.shatteredpixeldungeon.items.modern.ModernFoods;
 import com.shatteredpixel.shatteredpixeldungeon.items.modern.FriedChicken;
 import com.shatteredpixel.shatteredpixeldungeon.items.modern.SpicyChicken;
 import com.shatteredpixel.shatteredpixeldungeon.items.modern.SoyChicken;
@@ -317,8 +318,8 @@ public class ModernLevel extends Level {
 	private static final int[][] GOERS = { {26, 36, 2, 0}, {32, 36, 3, 0}, {24, 42, 1, 1}, {30, 41, 0, 1}, {31, 44, 3, 1} };
 	private int[] cinemaClerkPos = { -1, -1 };
 
-	//도시 지도 판 (영화관이 생긴 판 = 2, 공원 자리에 상점가를 짓고 아래로 넓힌 판 = 3). 예전 판으로 만들어진 층은 다시 만듦 (InterlevelScene 참고)
-	public static final int CITY_VERSION = 3;
+	//도시 지도 판 (영화관이 생긴 판 = 2, 공원 자리에 상점가를 짓고 아래로 넓힌 판 = 3, 음식 60종을 더 들인 판 = 4). 예전 판으로 만들어진 층은 다시 만듦 (InterlevelScene 참고)
+	public static final int CITY_VERSION = 4;
 	private int cityVersion = CITY_VERSION;
 
 	public boolean outdated(){
@@ -685,14 +686,20 @@ public class ModernLevel extends Level {
 			conv.addStock( new ChocoBar(),       n( 3, 6 ), ModernClerk.DEAL_NONE, "snack" );
 			conv.addStock( new Pudding(),        n( 2, 4 ), ModernClerk.DEAL_NONE, "snack" );
 			conv.addStock( new PotatoChips(),    n( 3, 6 ), ModernClerk.DEAL_NONE, "snack" );
+			conv.addStock( new ModernFoods.Gimbap(),            n( 2, 5 ), ModernClerk.DEAL_NONE, "food" );
+			conv.addStock( new ModernFoods.EggSandwich(),       n( 2, 5 ), ModernClerk.DEAL_NONE, "food" );
+			conv.addStock( new ModernFoods.SteamedBun(),        n( 3, 6 ), ModernClerk.DEAL_NONE, "food" );
+			conv.addStock( new ModernFoods.BakedEggs(),         n( 3, 6 ), ModernClerk.DEAL_NONE, "food" );
+			conv.addStock( new ModernFoods.IceBar(),            n( 3, 6 ), ModernClerk.DEAL_NONE, "snack" );
 			conv.addStock( new HandWarmer(),     n( 2, 4 ), ModernClerk.DEAL_NONE, "etc" );
 		}
 
 		//카페: 오늘의 메뉴 하나 30% 할인
 		ModernClerk cafe = clerk( ModernClerk.Shop.CAFE );
 		if (cafe != null) {
-			Item[] drinks = { new CupCoffee(), new IcedAmericano(), new CafeLatte(), new BubbleTea() };
-			Item[] desserts = { new StrawberryCake(), new Waffle(), new Croissant(), new Macaron(), new Pudding(), new Parfait() };
+			Item[] drinks = { new CupCoffee(), new IcedAmericano(), new CafeLatte(), new BubbleTea(), new ModernFoods.MatchaLatte(), new ModernFoods.Lemonade() };
+			Item[] desserts = { new StrawberryCake(), new Waffle(), new Croissant(), new Macaron(), new Pudding(), new Parfait(),
+					new ModernFoods.Cheesecake(), new ModernFoods.Scone(), new ModernFoods.Tiramisu() };
 			int today = Random.Int( drinks.length + desserts.length );
 			for (int i = 0; i < drinks.length; i++)
 				cafe.addStock( drinks[i], n( 3, 6 ), i == today ? ModernClerk.DEAL_30_OFF : ModernClerk.DEAL_NONE, "drink" );
@@ -745,22 +752,42 @@ public class ModernLevel extends Level {
 			st.addStock( new Tteokbokki(), n( 3, 6 ), ModernClerk.DEAL_NONE, "food" );
 			st.addStock( new Sundae(),     n( 2, 4 ), ModernClerk.DEAL_NONE, "food" );
 			st.addStock( new Odeng(),      n( 4, 8 ), ModernClerk.DEAL_ONE_PLUS_ONE, "food" );
+			st.addStock( new ModernFoods.FriedDumplings(),    n( 3, 6 ), ModernClerk.DEAL_NONE, "food" );
+			st.addStock( new ModernFoods.SeaweedRolls(),      n( 3, 6 ), ModernClerk.DEAL_NONE, "food" );
+			st.addStock( new ModernFoods.SquidFritters(),     n( 2, 5 ), ModernClerk.DEAL_NONE, "food" );
+			st.addStock( new ModernFoods.Rabokki(),           n( 2, 4 ), ModernClerk.DEAL_NONE, "food" );
+			st.addStock( new ModernFoods.MiniGimbap(),        n( 3, 6 ), ModernClerk.DEAL_NONE, "food" );
 		}
 		st = clerk( ModernClerk.Shop.FISHBREAD );
 		if (st != null) {
 			st.addStock( new Bungeoppang(),  n( 4, 8 ), ModernClerk.DEAL_NONE, "food" );
 			st.addStock( new Gyeranppang(),  n( 2, 5 ), ModernClerk.DEAL_NONE, "food" );
 			st.addStock( new Hotteok(),      n( 3, 6 ), ModernClerk.DEAL_NONE, "food" );
+			st.addStock( new ModernFoods.CustardFishbread(),  n( 3, 6 ), ModernClerk.DEAL_NONE, "food" );
+			st.addStock( new ModernFoods.WalnutCakes(),       n( 3, 6 ), ModernClerk.DEAL_NONE, "food" );
+			st.addStock( new ModernFoods.FlowerBread(),       n( 3, 6 ), ModernClerk.DEAL_NONE, "food" );
+			st.addStock( new ModernFoods.PeanutBread(),       n( 3, 6 ), ModernClerk.DEAL_NONE, "food" );
+			st.addStock( new ModernFoods.SeedHotteok(),       n( 2, 5 ), ModernClerk.DEAL_NONE, "food" );
 		}
 		st = clerk( ModernClerk.Shop.SKEWER );
 		if (st != null) {
 			st.addStock( new Dakkochi(), n( 3, 6 ), ModernClerk.DEAL_NONE, "food" );
 			st.addStock( new Sotteok(),  n( 3, 6 ), ModernClerk.DEAL_NONE, "food" );
+			st.addStock( new ModernFoods.RicecakeSkewer(),    n( 3, 6 ), ModernClerk.DEAL_NONE, "food" );
+			st.addStock( new ModernFoods.LambSkewer(),        n( 2, 5 ), ModernClerk.DEAL_NONE, "food" );
+			st.addStock( new ModernFoods.HeartSkewer(),       n( 3, 6 ), ModernClerk.DEAL_NONE, "food" );
+			st.addStock( new ModernFoods.ShrimpSkewer(),      n( 2, 5 ), ModernClerk.DEAL_NONE, "food" );
+			st.addStock( new ModernFoods.PorkSkewer(),        n( 2, 5 ), ModernClerk.DEAL_NONE, "food" );
 		}
 		st = clerk( ModernClerk.Shop.POTATO );
 		if (st != null) {
 			st.addStock( new SweetPotato(), n( 3, 6 ), ModernClerk.DEAL_NONE, "food" );
 			st.addStock( new Chestnuts(),   n( 2, 5 ), ModernClerk.DEAL_20_OFF, "food" );
+			st.addStock( new ModernFoods.GrilledCorn(),       n( 3, 6 ), ModernClerk.DEAL_NONE, "food" );
+			st.addStock( new ModernFoods.ButterPotatoes(),    n( 2, 5 ), ModernClerk.DEAL_NONE, "food" );
+			st.addStock( new ModernFoods.GrilledRicecake(),   n( 3, 6 ), ModernClerk.DEAL_NONE, "food" );
+			st.addStock( new ModernFoods.GrilledFilefish(),   n( 3, 6 ), ModernClerk.DEAL_NONE, "food" );
+			st.addStock( new ModernFoods.GinkgoSkewer(),      n( 3, 6 ), ModernClerk.DEAL_NONE, "food" );
 		}
 
 		//영화관 매표소: 관람권 / 매점: 팝콘 콤보 20% 할인
@@ -773,6 +800,11 @@ public class ModernLevel extends Level {
 			snack.addStock( new Popcorn(), n( 3, 6 ), ModernClerk.DEAL_20_OFF, "snack" );
 			snack.addStock( new Nachos(),  n( 2, 5 ), ModernClerk.DEAL_NONE, "snack" );
 			snack.addStock( new HotDog(),  n( 2, 4 ), ModernClerk.DEAL_NONE, "food" );
+			snack.addStock( new ModernFoods.CaramelPopcorn(),    n( 2, 5 ), ModernClerk.DEAL_NONE, "snack" );
+			snack.addStock( new ModernFoods.ButterSquid(),       n( 2, 5 ), ModernClerk.DEAL_NONE, "food" );
+			snack.addStock( new ModernFoods.Churros(),           n( 3, 6 ), ModernClerk.DEAL_NONE, "snack" );
+			snack.addStock( new ModernFoods.Pretzel(),           n( 2, 5 ), ModernClerk.DEAL_NONE, "snack" );
+			snack.addStock( new ModernFoods.Slush(),             n( 3, 6 ), ModernClerk.DEAL_NONE, "drink" );
 			snack.addStock( new Cola(),    n( 3, 6 ), ModernClerk.DEAL_NONE, "drink" );
 			snack.addStock( new Cider(),   n( 3, 6 ), ModernClerk.DEAL_NONE, "drink" );
 		}
@@ -784,6 +816,11 @@ public class ModernLevel extends Level {
 			ck.addStock( new SpicyChicken(),   n( 2, 4 ), ModernClerk.DEAL_NONE, "chicken" );
 			ck.addStock( new SoyChicken(),     n( 2, 4 ), ModernClerk.DEAL_NONE, "chicken" );
 			ck.addStock( new Dakgangjeong(),   n( 3, 5 ), ModernClerk.DEAL_20_OFF, "chicken" );
+			ck.addStock( new ModernFoods.ScallionChicken(),   n( 2, 4 ), ModernClerk.DEAL_NONE, "chicken" );
+			ck.addStock( new ModernFoods.GarlicChicken(),     n( 2, 4 ), ModernClerk.DEAL_NONE, "chicken" );
+			ck.addStock( new ModernFoods.CheeseChicken(),     n( 2, 4 ), ModernClerk.DEAL_NONE, "chicken" );
+			ck.addStock( new ModernFoods.CheeseBalls(),       n( 3, 6 ), ModernClerk.DEAL_NONE, "side" );
+			ck.addStock( new ModernFoods.Coleslaw(),          n( 3, 6 ), ModernClerk.DEAL_NONE, "side" );
 			ck.addStock( new PickledRadish(),  n( 3, 6 ), ModernClerk.DEAL_NONE, "side" );
 			ck.addStock( new Cola(),           n( 3, 6 ), ModernClerk.DEAL_NONE, "drink" );
 			ck.addStock( new Cider(),          n( 3, 6 ), ModernClerk.DEAL_NONE, "drink" );
@@ -791,14 +828,16 @@ public class ModernLevel extends Level {
 		ModernClerk fr = clerk( ModernClerk.Shop.FRUIT );
 		if (fr != null) {
 			//제철 과일 하나는 1+1
-			Item[] fruits = { new Apple(), new Banana(), new Strawberry(), new Grapes(), new Watermelon(), new Tangerine(), new Peach() };
+			Item[] fruits = { new Apple(), new Banana(), new Strawberry(), new Grapes(), new Watermelon(), new Tangerine(), new Peach(),
+					new ModernFoods.Kiwi(), new ModernFoods.Pineapple(), new ModernFoods.Mango(), new ModernFoods.Blueberries(), new ModernFoods.Cherries() };
 			int season = Random.Int( fruits.length );
 			for (int i = 0; i < fruits.length; i++)
 				fr.addStock( fruits[i], n( 2, 5 ), i == season ? ModernClerk.DEAL_ONE_PLUS_ONE : ModernClerk.DEAL_NONE, "fruit" );
 		}
 		ModernClerk cd = clerk( ModernClerk.Shop.CANDY );
 		if (cd != null) {
-			Item[] candies = { new Lollipop(), new CottonCandy(), new GummyBears(), new StarCandy(), new Dalgona(), new MintCandy() };
+			Item[] candies = { new Lollipop(), new CottonCandy(), new GummyBears(), new StarCandy(), new Dalgona(), new MintCandy(),
+					new ModernFoods.Tanghulu(), new ModernFoods.Marshmallows(), new ModernFoods.JellyBeans(), new ModernFoods.Caramels(), new ModernFoods.Truffles() };
 			for (Item c : candies) cd.addStock( c, n( 3, 6 ), ModernClerk.DEAL_NONE, "candy" );
 			cd.addStock( new ChocoBar(), n( 2, 5 ), ModernClerk.DEAL_NONE, "candy" );
 			cd.addStock( new Macaron(),  n( 1, 3 ), ModernClerk.DEAL_NONE, "candy" );
@@ -807,6 +846,11 @@ public class ModernLevel extends Level {
 		if (bg != null) {
 			bg.addStock( new Hamburger(),         n( 3, 5 ), ModernClerk.DEAL_NONE, "burger" );
 			bg.addStock( new DoubleCheeseburger(), n( 2, 4 ), ModernClerk.DEAL_30_OFF, "burger" );
+			bg.addStock( new ModernFoods.ShrimpBurger(),      n( 3, 5 ), ModernClerk.DEAL_NONE, "burger" );
+			bg.addStock( new ModernFoods.ChickenBurger(),     n( 3, 5 ), ModernClerk.DEAL_NONE, "burger" );
+			bg.addStock( new ModernFoods.CheeseSticks(),      n( 3, 5 ), ModernClerk.DEAL_NONE, "side" );
+			bg.addStock( new ModernFoods.ApplePie(),          n( 3, 5 ), ModernClerk.DEAL_NONE, "side" );
+			bg.addStock( new ModernFoods.SoftCone(),          n( 3, 6 ), ModernClerk.DEAL_NONE, "side" );
 			bg.addStock( new FrenchFries(),       n( 3, 6 ), ModernClerk.DEAL_NONE, "side" );
 			bg.addStock( new OnionRings(),        n( 3, 5 ), ModernClerk.DEAL_NONE, "side" );
 			bg.addStock( new ChickenNuggets(),    n( 3, 5 ), ModernClerk.DEAL_NONE, "side" );
@@ -821,6 +865,11 @@ public class ModernLevel extends Level {
 			mk.addStock( new CreamPastaKit(), n( 1, 3 ), ModernClerk.DEAL_NONE, "kit" );
 			mk.addStock( new MalatangKit(),   n( 1, 3 ), ModernClerk.DEAL_NONE, "kit" );
 			mk.addStock( new SteakKit(),      n( 1, 2 ), ModernClerk.DEAL_NONE, "kit" );
+			mk.addStock( new ModernFoods.NabeKit(),           n( 1, 3 ), ModernClerk.DEAL_NONE, "kit" );
+			mk.addStock( new ModernFoods.BibimbapKit(),       n( 1, 3 ), ModernClerk.DEAL_NONE, "kit" );
+			mk.addStock( new ModernFoods.SundubuKit(),        n( 1, 3 ), ModernClerk.DEAL_NONE, "kit" );
+			mk.addStock( new ModernFoods.PajeonKit(),         n( 1, 3 ), ModernClerk.DEAL_NONE, "kit" );
+			mk.addStock( new ModernFoods.GalbiKit(),          n( 1, 2 ), ModernClerk.DEAL_NONE, "kit" );
 		}
 
 		//옷가게: 시즌 오프, 전 품목 20% 할인

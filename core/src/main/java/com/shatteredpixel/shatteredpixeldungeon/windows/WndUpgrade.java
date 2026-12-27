@@ -280,7 +280,7 @@ public class WndUpgrade extends Window {
 		//we use a separate reference for wand properties so that mage's staff can include them
 		Item wand = toUpgrade;
 		if (toUpgrade instanceof MagesStaff && ((MagesStaff) toUpgrade).wandClass() != null){
-			wand = Reflection.newInstance(((MagesStaff) toUpgrade).wandClass());
+			wand = ((MagesStaff) toUpgrade).copyWand();
 		}
 
 		//Various wand stats (varies by wand)

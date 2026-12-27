@@ -42,6 +42,13 @@ public class Assets {
 		public static final String BOW_WARDEN      = "effects/bow/warden_hit.png";
 		public static final String BOW_THROWER     = "effects/bow/thrower_hit.png";
 		public static final String BOW_THROWER_AIM = "effects/bow/thrower_aim.png";
+		//모드: 검투사의 연계 기술 (tools/art-src/gladiator/fx.py)
+		public static final String GLAD_CLOBBER = "effects/gladiator/clobber.png";
+		public static final String GLAD_GUARD   = "effects/gladiator/guard.png";
+		public static final String GLAD_RIPOSTE = "effects/gladiator/riposte.png";
+		public static final String GLAD_FURY    = "effects/gladiator/fury.png";
+		public static final String GLAD_SLAM    = "effects/gladiator/slam.png";
+		public static final String GLAD_CRUSH   = "effects/gladiator/crush.png";
 		public static final String ARMS_FX      = "effects/arms_fx.png"; //모드: 동양풍 무기·합성 장비의 타격 이펙트 (tools/art-src/eastern/fx.py)
 		public static final String DRAGON_FLAME = "effects/dragon_flame.png";   //모드: 고룡의 불길 혀
 		public static final String DRAGON_SWIPE = "effects/dragon_swipe.png";   //모드: 고룡의 할퀴기·꼬리 휩쓸기
@@ -366,6 +373,7 @@ public class Assets {
 		public static final String ITEMS        = "sprites/items.png";
 		//모드: 32x32로 그린 실험용 아이템 그림
 		public static final String ITEMS_HD     = "sprites/items_hd.png";
+		public static final String ITEMS_CRAFT  = "sprites/items_craft.png";   //모드: 막대 장인이 조립한 마법 막대
 		public static final String SANCTUARY_GOLEMS   = "sprites/sanctuary_golems.png";
 		public static final String SANCTUARY_COLOSSUS = "sprites/sanctuary_colossus.png";
 		public static final String YOG_FRAGMENT = "sprites/yog_fragment.png";

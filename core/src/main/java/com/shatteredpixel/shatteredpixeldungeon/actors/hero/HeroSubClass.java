@@ -81,6 +81,8 @@ public enum HeroSubClass {
 	THROWER(HeroIcon.THROWER),
 	//모드: 도적의 세 번째 전직 (12-25) — 무기에 기름과 씨앗을 섞어 바름
 	CUTTHROAT(HeroIcon.CUTTHROAT),
+	//모드: 마법사의 세 번째 전직 (12-28) — 마법 막대를 부품으로 나눠 새로 조립함
+	WANDWRIGHT(HeroIcon.WANDWRIGHT),
 	//모드: 어나더 마도사의 학파 (12-25) — 대마법사의 마법서로 하나만 익힘 (actors/hero/magic/School)
 	FIRE_SCHOOL(HeroIcon.FIRE_SCHOOL),
 	ICE_SCHOOL(HeroIcon.ICE_SCHOOL),

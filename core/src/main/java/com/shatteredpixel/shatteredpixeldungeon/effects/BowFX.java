@@ -2,8 +2,8 @@
  * Mirror Pixel Dungeon (Shattered Pixel Dungeon 모드)
  * 사냥꾼의 전직 활 셋의 이펙트 (12-28): 활마다 화살이 나는 길과 맞는 모습이 다름
  *  저격의 활 — 한 줄로 곧게 뻗는 탄도와 그 위에서 벌어지는 공기의 고리, 몸을 꿰뚫고 나가는 은빛 창과 조여드는 조준 눈금 (치명타는 금빛 별빛)
- *  생명의 활 — 화살을 따라 두 가닥 덩굴이 꼬이며 자라 잎과 꽃을 피우고, 맞은 몸으로 감겨 들어 상처에서 꽃이 핌
- *  표적의 활 — 붉은 댕기를 끌며 휘어 날아가는 화살과 점선, 그동안 조여드는 과녁, 맞으면 과녁이 맞물리고 화살이 꽂혀 떪
+ *  생명의 활 — 화살이 짧은 덩굴 꼬리를 끌고, 지나간 자리에 저마다 다른 새순이 띄엄띄엄 돋았다가 잎을 떨구며 시듦. 맞은 상처에서는 꽃이 핌
+ *  표적의 활 — 붉은 댕기를 끌며 쏠 때마다 다르게 휘어 날아가는 화살과 점선, 그동안 조여드는 과녁, 맞으면 과녁이 맞물리고 화살이 꽂혀 떪
  *  그림은 원작 도트와 같은 굵기 1배이고 방향마다 따로 찍혀 있음 (effects/bow, tools/art-src/thrower/bow_fx.py)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -22,6 +22,9 @@ import com.watabou.gltextures.TextureCache;
 import com.watabou.noosa.Game;
 import com.watabou.noosa.Image;
 import com.watabou.utils.PointF;
+import com.watabou.utils.Random;
+
+import java.util.ArrayList;
 
 public class BowFX extends Image {
 
@@ -40,14 +43,31 @@ public class BowFX extends Image {
 		}
 	}
 
-	//휘어 나는 길의 가운데가 곧은 길에서 벗어나는 만큼. 표적의 활만 (늘 화면 위쪽으로, 곧게 위아래로 쏘면 오른쪽으로)
-	public static PointF bend( SpiritBow.Form form, float dx, float dy ){
-		float d = (float) Math.sqrt( dx * dx + dy * dy );
-		if (form != SpiritBow.Form.THROWER || d < 1f) return null;
-		float h = Math.min( 11f, d * 0.15f ), nx = -dy / d, ny = dx / d;
-		if (ny > 0.05f || (Math.abs( ny ) <= 0.05f && nx < 0)) h = -h;
-		return new PointF( nx * h, ny * h );
+	//표적의 활: 쏠 때마다 다르게 휘는 길 (12-28, 사용자 요청). 활처럼 한쪽으로 휘거나 한 번 더 꺾이는 S자, 곧은 길에서 한 칸(16) 안으로만 벗어남
+	public static class Curve {
+		private final float a, b, nx, ny;
+		private Curve( float dx, float dy, float d ){
+			nx = -dy / d;
+			ny = dx / d;
+			float room = Math.min( 14f, d * 0.24f ), side = Random.Int( 2 ) == 0 ? 1 : -1, twist = Random.Float( -0.55f, 0.55f );
+			a = side * room * (1 - Math.abs( twist )) * Random.Float( 0.55f, 1f );
+			b = room * twist;
+		}
+		//p(0~1)에서 곧은 길과 벌어진 자리
+		private float off( float p ){
+			return a * (float) Math.sin( Math.PI * p ) + b * (float) Math.sin( 2 * Math.PI * p );
+		}
+		public float x( float p ){ return nx * off( p ); }
+		public float y( float p ){ return ny * off( p ); }
+		//p에서 나아가는 쪽 (곧은 길 dx, dy에 더할 몫)
+		private float lean( float p ){
+			return (float) (Math.PI * (a * Math.cos( Math.PI * p ) + 2 * b * Math.cos( 2 * Math.PI * p )));
+		}
+		public float leanX( float p ){ return nx * lean( p ); }
+		public float leanY( float p ){ return ny * lean( p ); }
 	}
+
+	private static Curve last = null;        //마지막으로 쏜 화살의 길 (화살과 명중이 함께 따름)
 
 	//지금 활의 그림을 미리 읽음 (처음 쏠 때 멈칫하지 않게)
 	public static void preload( final SpiritBow.Form form ){
@@ -82,15 +102,17 @@ public class BowFX extends Image {
 	}
 
 	//화살을 쏘는 순간: 활 앞의 섬광과 화살을 따라 그려지는 길 (from·to는 두 몸의 한가운데)
-	public static void loose( SpiritBow.Form form, PointF from, PointF to ){
+	// 돌려주는 것은 화살이 따라갈 휜 길 (곧게 나는 활은 null)
+	public static Curve loose( SpiritBow.Form form, PointF from, PointF to ){
 		float dx = to.x - from.x, dy = to.y - from.y, d = (float) Math.sqrt( dx * dx + dy * dy );
-		if (d < 1f) return;
-		PointF b = bend( form, dx, dy );
-		float sx = dx + (b == null ? 0 : b.x * 4), sy = dy + (b == null ? 0 : b.y * 4);      //떠나는 쪽
+		last = form == SpiritBow.Form.THROWER && d >= 1f ? new Curve( dx, dy, d ) : null;
+		if (d < 1f) return null;
+		float sx = dx + (last == null ? 0 : last.leanX( 0 )), sy = dy + (last == null ? 0 : last.leanY( 0 ));      //떠나는 쪽
 		new ArcaneBowFX( Assets.Effects.BOW_SHOT, (form.ordinal() - SpiritBow.Form.SNIPER.ordinal()) * ArcaneBowFX.ROWS + ArcaneBowFX.rowOf( sx, sy ),
 				32, 5, 0.04f, new PointF( from.x + dx / d * NOCK, from.y + dy / d * NOCK ), sx, sy ).plain();
 		if (d > NOCK + 4) GameScene.effect( new BowFX( form, new PointF( from.x, from.y ), new PointF( to.x, to.y ), d ) );
 		if (form == SpiritBow.Form.THROWER) new ArcaneBowFX( Assets.Effects.BOW_THROWER_AIM, 0, 56, 7, Math.max( 0.1f, d / speed( form ) ) / 7f, to, 1, 1 ).plain();
+		return last;
 	}
 
 	//맞는 순간
@@ -107,10 +129,9 @@ public class BowFX extends Image {
 				break;
 			case THROWER:
 				//휘어 들어온 쪽으로 화살이 꽂힘
-				PointF b = bend( form, dx, dy );
-				if (b != null){
-					dx -= b.x * 4;
-					dy -= b.y * 4;
+				if (last != null){
+					dx += last.leanX( 1 );
+					dy += last.leanY( 1 );
 				}
 				new ArcaneBowFX( Assets.Effects.BOW_THROWER, 56, 11, 0.046f, at, dx, dy ).plain();
 				break;
@@ -120,7 +141,7 @@ public class BowFX extends Image {
 	// ── 화살이 지나간 길: 한 칸짜리 도트를 하나씩 찍음 (돌리거나 늘이지 않으므로 어느 쪽으로 쏘아도 굵기가 같음)
 
 	private final SpiritBow.Form form;
-	private final PointF from, to, bend;
+	private final PointF from, to;
 	private final float len, ux, uy, speed, end;
 	private float time = 0;
 	private final Path[] paths;
@@ -145,8 +166,9 @@ public class BowFX extends Image {
 		}
 	}
 
-	private static final float WAVE = 26f, AMP = 3.4f;           //덩굴이 한 번 꼬이는 길이와 폭
-	private static final float VINE_STAY = 0.16f, VINE_PULL = 0.3f;
+	private static final float TAIL = 26f;           //생명의 활: 화살이 끄는 덩굴 꼬리의 길이
+	private float sway1, sway2;
+	private ArrayList<Sprig> sprigs;
 
 	private BowFX( SpiritBow.Form form, PointF from, PointF to, float len ){
 		super( TextureCache.createSolid( 0xFFFFFFFF ) );
@@ -157,19 +179,18 @@ public class BowFX extends Image {
 		ux = (to.x - from.x) / len;
 		uy = (to.y - from.y) / len;
 		speed = speed( form );
-		bend = bend( form, to.x - from.x, to.y - from.y );
 
 		int cap = (int) (len * 3) + 8;
 		if (form == SpiritBow.Form.WARDEN){
-			paths = new Path[]{ new Path( cap ), new Path( cap ) };
-			for (int v = 0; v < 2; v++){
-				for (float s = NOCK; s <= len - 5; s += 0.4f){
-					float o = sway( s, v );
-					paths[v].add( from.x + ux * s - uy * o, from.y + uy * s + ux * o, s );
-				}
+			sway1 = Random.Float( 6.28f );
+			sway2 = Random.Float( 6.28f );
+			paths = new Path[]{ new Path( cap ) };
+			for (float s = NOCK; s <= len - 5; s += 0.4f){
+				float o = wander( s );
+				paths[0].add( from.x + ux * s - uy * o, from.y + uy * s + ux * o, s );
 			}
-			sprout();
-			end = len / speed + VINE_STAY + VINE_PULL + 0.2f;
+			sprigs = sprout();
+			end = Math.max( grow, (len + TAIL) / speed + 0.36f );
 		} else {
 			paths = new Path[]{ new Path( cap ) };
 			//곧은 줄은 긴 쪽 축을 한 칸씩 밟아 계단이 고름
@@ -177,8 +198,7 @@ public class BowFX extends Image {
 			for (int i = 0; i <= steps; i++){
 				float p = i / (float) steps;
 				if (p * len < NOCK) continue;
-				float k = bend == null ? 0 : 4 * p * (1 - p);
-				paths[0].add( from.x + (to.x - from.x) * p + (bend == null ? 0 : bend.x * k), from.y + (to.y - from.y) * p + (bend == null ? 0 : bend.y * k), p * len );
+				paths[0].add( from.x + (to.x - from.x) * p + (last == null ? 0 : last.x( p )), from.y + (to.y - from.y) * p + (last == null ? 0 : last.y( p )), p * len );
 			}
 			end = len / speed + 0.4f;
 			//탄도 위에서 화살이 지나는 순간 벌어지는 공기의 고리
@@ -190,34 +210,62 @@ public class BowFX extends Image {
 		}
 	}
 
-	//덩굴이 곧은 길에서 벗어난 만큼 (두 가닥이 서로 반대로, 활 앞과 적 앞에서는 가늘게 모임)
-	private float sway( float s, int v ){
-		float amp = AMP * Math.min( 1, Math.min( (s - NOCK) / 10f + 0.15f, (len - s) / 10f ) );
-		return (float) Math.sin( (s - NOCK) * 2 * Math.PI / WAVE ) * amp * (v == 0 ? 1 : -1);
+	//지나간 자리에 돋는 새순 하나: 비스듬히 자라 나와 끝이 말리는 짧은 줄기 (12-28 2판, 사용자 요청: 덩굴이 활에서 적까지 쭉 이어지지 않게)
+	private static class Sprig {
+		final int[] x = new int[36], y = new int[36];
+		int n = 0;
+		float born, dies;
 	}
 
-	//덩굴의 마루마다 잎, 두 가닥이 엇갈리는 자리에 띄엄띄엄 꽃
-	private void sprout(){
-		int i = 0;
-		for (float s = NOCK + WAVE / 4; s < len - 9; s += WAVE / 2, i++){
-			for (int v = 0; v < 2; v++){
-				if (len > 70 && (i + v) % 2 == 0) continue;                    //먼 길에서는 한쪽씩 번갈아
-				float o = sway( s, v ), side = o > 0 ? 1 : -1;
-				float dx = -uy * side + ux * 0.4f, dy = ux * side + uy * 0.4f;
-				int k = (dx < 0 ? 1 : 0) + (dy > 0 ? 2 : 0);
-				GameScene.effect( new Bit( k * 3, 0, 3, 0, from.x + ux * s - uy * o - ((k & 1) != 0 ? 4 : 3), from.y + uy * s + ux * o - ((k & 2) != 0 ? 3 : 4),
-						s / speed + 0.03f, pullTime( s ), 0.05f ) );
+	private float grow = 0;             //마지막 새순이 다 스러지는 때
+
+	//새순을 고르지 않은 간격으로, 길이·휘는 쪽·말리는 정도도 저마다 다르게
+	private ArrayList<Sprig> sprout(){
+		ArrayList<Sprig> out = new ArrayList<>();
+		int side = Random.Int( 2 ) == 0 ? 1 : -1, flower = Random.Int( 3 );
+		float s = NOCK + Random.Float( 3f, 12f );
+		while (s < len - 8){
+			Sprig g = new Sprig();
+			float off = wander( s ), px = from.x + ux * s - uy * off, py = from.y + uy * s + ux * off;
+			float a = (float) Math.atan2( uy, ux ) + side * Random.Float( 0.45f, 1.2f ), len = Random.Float( 6f, 11.5f );
+			float curl = (Random.Int( 3 ) == 0 ? 1 : -1) * side * Random.Float( 0.1f, 0.27f );
+			for (float t = 0; t < len && g.n < g.x.length; t += 0.5f){
+				int cx = (int) Math.floor( px ), cy = (int) Math.floor( py );
+				if (g.n == 0 || g.x[g.n - 1] != cx || g.y[g.n - 1] != cy){
+					g.x[g.n] = cx;
+					g.y[g.n++] = cy;
+				}
+				a += curl * 0.5f * (0.5f + t / len);           //끝으로 갈수록 더 말림
+				px += Math.cos( a ) * 0.5f;
+				py += Math.sin( a ) * 0.5f;
 			}
-			float c = s + WAVE / 4;
-			if (i % 2 == 0 && c < len - 12){
-				GameScene.effect( new Bit( 0, 1 + (i / 2) % 3, 3, 1, from.x + ux * c - 4, from.y + uy * c - 4, c / speed + 0.06f, pullTime( c ) + 0.05f, 0.06f ) );
+			g.born = s / speed + Random.Float( 0.01f, 0.05f );
+			g.dies = g.born + 0.26f + Random.Float( 0.2f );
+			grow = Math.max( grow, g.dies + 0.3f );
+			out.add( g );
+			//끝에는 잎이나 꽃, 긴 줄기는 가운데에도 잎 하나
+			int tip = g.n - 1, mid = g.n / 2;
+			if (flower-- == 0){
+				GameScene.effect( new Bit( 0, 1 + Random.Int( 3 ), 3, 1, g.x[tip] - 4, g.y[tip] - 4, g.born + 0.08f, g.dies + 0.1f, 0.06f ) );
+				flower = Random.IntRange( 1, 3 );
+			} else {
+				leaf( g, tip, (float) Math.cos( a ), (float) Math.sin( a ), g.born + 0.08f );
 			}
+			if (g.n > 8) leaf( g, mid, -(float) Math.sin( a ) * side, (float) Math.cos( a ) * side, g.born + 0.05f );
+			if (Random.Int( 4 ) != 0) side = -side;
+			s += Random.Float( 11f, 24f );
 		}
+		return out;
 	}
 
-	//덩굴이 스러지는 때: 활 쪽부터 차례로, 맞은 몸으로 빨려 들듯이
-	private float pullTime( float s ){
-		return len / speed + VINE_STAY + s / len * VINE_PULL;
+	private void leaf( Sprig g, int at, float dx, float dy, float born ){
+		int k = (dx < 0 ? 1 : 0) + (dy > 0 ? 2 : 0);
+		GameScene.effect( new Bit( k * 3, 0, Random.IntRange( 2, 3 ), 0, g.x[at] - ((k & 1) != 0 ? 4 : 3), g.y[at] - ((k & 2) != 0 ? 3 : 4), born, g.dies + Random.Float( 0.1f ), 0.05f ) );
+	}
+
+	//화살이 끄는 덩굴 꼬리가 곧은 길에서 벗어난 만큼 (폭이 고르지 않은 물결, 쏠 때마다 다름)
+	private float wander( float s ){
+		return (float) (Math.sin( s * 0.21f + sway1 ) * 1.5f + Math.sin( s * 0.115f + sway2 ) * 1.7f) * Math.min( 1, Math.min( (s - NOCK) / 8f + 0.2f, (len - s) / 8f ) );
 	}
 
 	@Override
@@ -275,19 +323,31 @@ public class BowFX extends Image {
 		}
 	}
 
-	//생명: 앞으로 나온 마디는 밝게, 뒤로 돌아간 마디는 어둡게 (뒤쪽부터 그림)
+	//생명: 화살은 짧은 덩굴 꼬리만 끌고, 꼬리 끝은 부스러지며 꽃가루로 흩어짐. 지나간 자리에는 새순이 띄엄띄엄 돋아남
 	private void drawVines( float head ){
-		for (int layer = 0; layer < 2; layer++){
-			for (int v = 0; v < 2; v++){
-				Path p = paths[v];
-				for (int i = 0; i < p.n && p.s[i] < head - 2; i++){
-					float turn = (float) Math.cos( (p.s[i] - NOCK) * 2 * Math.PI / WAVE ) * (v == 0 ? 1 : -1);
-					if ((turn > 0) != (layer == 1)) continue;
-					float gone = (time - pullTime( p.s[i] )) / 0.16f;
-					if (gone >= 1 || (gone > 0 && grain( i / 2 + v * 97 ) < gone)) continue;
-					int c = head - p.s[i] < 7 ? 0xC8F49C : gone > 0 ? 0x7C9C44 : turn > 0.55f ? 0x88D460 : turn > 0 ? 0x5CB04C : turn > -0.6f ? 0x3C8C3C : 0x2A6A34;
-					dot( p.x[i], p.y[i], c, 0.92f );
-				}
+		Path p = paths[0];
+		for (int i = 0; i < p.n && p.s[i] < head - 2; i++){
+			float back = head - p.s[i], g = grain( i );
+			if (back < TAIL){
+				if (g < (back - TAIL * 0.45f) / (TAIL * 0.55f)) continue;
+				dot( p.x[i], p.y[i], back < 7 ? 0xC8F49C : back < 13 ? 0x70C858 : back < 20 ? 0x3C8C3C : 0x2A6A34, 0.92f );
+			} else if (g > 0.86f){
+				//꽃가루: 천천히 가라앉는 점 하나
+				float t = (back - TAIL) / speed / 0.34f;
+				if (t >= 1) continue;
+				dot( p.x[i] + (int) (grain( i + 500 ) * 5) - 2, p.y[i] + (int) (grain( i + 900 ) * 5) - 2 + (int) (t * 4), g > 0.95f ? 0xFFE48C : 0xB8E890, 0.85f * (1 - t * t) );
+			}
+		}
+		for (int k = 0; k < sprigs.size(); k++){
+			Sprig g = sprigs.get( k );
+			if (time < g.born) continue;
+			int up = Math.min( g.n, 1 + (int) ((time - g.born) / 0.12f * g.n) );
+			float gone = (time - g.dies) / 0.22f;
+			if (gone >= 1) continue;
+			for (int i = 0; i < up; i++){
+				if (gone > 0 && grain( i + k * 61 ) < gone) continue;
+				boolean young = up < g.n && up - i < 3;
+				dot( g.x[i], g.y[i] + (gone > 0 ? (int) (gone * 3) : 0), young ? 0xC8F49C : gone > 0 ? 0x7C9C44 : i < g.n * 0.35f ? 0x2A6A34 : i < g.n * 0.7f ? 0x3C8C3C : 0x5CB04C, 0.92f );
 			}
 		}
 	}
@@ -355,13 +415,14 @@ public class BowFX extends Image {
 				return;
 			}
 			//꽃은 한 장 더 시들고, 잎은 도로 작아지며 떨어짐
-			float t = (time - dies) / 0.2f;
+			float t = (time - dies) / 0.32f;
 			if (t >= 1){
 				killAndErase();
 				return;
 			}
 			set( wither > 0 ? grow : Math.max( 0, grow - 1 - (int) (t * grow) ) );
 			y += Game.elapsed * 14f;
+			x += Game.elapsed * 11f * (float) Math.sin( time * 13f + born * 40f );
 			alpha( 1 - t * t );
 		}
 	}

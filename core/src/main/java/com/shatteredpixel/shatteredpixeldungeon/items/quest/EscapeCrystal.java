@@ -270,7 +270,7 @@ public class EscapeCrystal extends Item {
 				((Armor) preserve).inscribe(attached);
 			}
 		} else if (preserve instanceof MagesStaff){
-			Wand w = Reflection.newInstance(((MagesStaff) preserve).wandClass());
+			Wand w = ((MagesStaff) preserve).copyWand();
 			w.identify(false);
 			w.upgrade(preserve.level()-1);
 			preserve = w;

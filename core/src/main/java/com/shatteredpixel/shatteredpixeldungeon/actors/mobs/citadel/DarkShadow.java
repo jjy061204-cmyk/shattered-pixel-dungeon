@@ -174,7 +174,7 @@ public class DarkShadow extends Champion implements ChampionStrike.PhantomHost {
 		SEAL( 0, 2 ), KNIGHT_GUARD( 0, 3 ), DRILL( 0, 3 ), STAFF( 0, 99 ), MAGIC_SLASH( 0, 4 ), BLINK( 0, 2 ), CLOAK( 0, 99 ), BOW( 0, 99 ), WEAPON( 0, 6 ),
 		GUIDING_LIGHT( 0, 99 ), RELIC( 0, 99 ), GRAIL( 0, 99 ), FOREST_WAND( 0, 99 ), CLAY( 0, 4 ), CAPSULE( 0, 99 ), TOME( 0, 99 ), TRUMP( 0, 99 ), DECK( 0, 99 ),
 		//전직
-		BERSERK( 0, 3 ), GLADIATE( 0, 3 ), BATTLE_STAFF( 0, 3 ), SOUL_MARK( 0, 99 ), ASSASSINATE( 0, 99 ), FREERUN( 0, 99 ), OIL( 0, 3 ), SNIPE( 0, 99 ), WARDEN( 0, 99 ),
+		BERSERK( 0, 3 ), GLADIATE( 0, 3 ), BATTLE_STAFF( 0, 3 ), SOUL_MARK( 0, 99 ), ASSASSINATE( 0, 99 ), FREERUN( 0, 99 ), OIL( 0, 3 ), WAND_CRAFT( 0, 99 ), SNIPE( 0, 99 ), WARDEN( 0, 99 ),
 		THROW( 0, 99 ), TWO_WEAPONS( 0, 4 ), MONK( 0, 4 ), SUNRAY( 0, 99 ), SMITE( 0, 3 ), RESONANCE( 0, 99 ), CURATE( 0, 2 ), BLOOD_DIVE( 0, 99 ), BLOOD_BLADE( 0, 4 ),
 		ENCHANT( 0, 3 ), CONTRACT( 0, 99 ), AURORA( 0, 6 ), FORMS( 0, 3 ), FLYING( 0, 99 ), PACK( 0, 99 ), ORDER( 0, 99 ), TOOLS( 0, 99 ), ARMY( 0, 99 ), PULL( 0, 99 ),
 		SLOTS( 0, 99 ), CHIPS( 0, 99 ), ALL_IN( 0, 99 ),
@@ -229,6 +229,7 @@ public class DarkShadow extends Champion implements ChampionStrike.PhantomHost {
 			case ASSASSIN:          return Trick.ASSASSINATE;
 			case FREERUNNER:        return Trick.FREERUN;
 			case CUTTHROAT:         return Trick.OIL;
+			case WANDWRIGHT:        return Trick.WAND_CRAFT;
 			case SNIPER:            return Trick.SNIPE;
 			case WARDEN:            return Trick.WARDEN;
 			case THROWER:           return Trick.THROW;
@@ -424,7 +425,7 @@ public class DarkShadow extends Champion implements ChampionStrike.PhantomHost {
 			case BERSERK: case FREERUN: case FROST_NOVA: case BLOOD_BLADE: case TWIN:
 			case BEAST_RIDE: case DIMENSION_GATE: case DEATH_MARK: case MANA_RELEASE:            return 3 + more;
 			case DRILL: case MONK: case TRINITY: case LIFELINE: case FORMS:                      return 3;
-			case STAFF: case BOW: case MAGIC_SLASH: case BATTLE_STAFF: case OIL: case SMITE: case CLAY: case ENCHANT:
+			case STAFF: case BOW: case MAGIC_SLASH: case BATTLE_STAFF: case OIL: case WAND_CRAFT: case SMITE: case CLAY: case ENCHANT:
 			case FOREST_WAND: case GUIDING_LIGHT: case METEOR: case JUDGMENT: case DARK_CUT: case CHIPS: case SPIRIT_HAWK: return 2 + more;
 			case WEAPON: case EAST: case SNIPE: case WARDEN: case WARP_BEACON: case GUST: case PENTAGRAM: case SHADE_HAND: case SOUL_MARK:
 			case TWO_WEAPONS: case CHALLENGE: case ASCENDED: case RESONANCE: case SPIRIT_VOLLEY: case FLYING: case GRAIL: return 2 + (t == Trick.TWO_WEAPONS || t == Trick.ASCENDED ? more : 0);
@@ -1072,6 +1073,17 @@ public class DarkShadow extends Champion implements ChampionStrike.PhantomHost {
 			case OIL: {
 				Style s = Random.element( new Style[]{ Style.FIRE, Style.ICE, Style.STORM, Style.DEATH } );
 				cut( s, 2, 120, 26, 38, arc( s ), Way.ARC ).bleed( 6 );
+				return true;
+			}
+			//막대 장인: 쏠 때마다 다른 마법이 다른 모양(부채꼴·폭발·광선)으로 나감
+			case WAND_CRAFT: {
+				Style s = Random.element( new Style[]{ Style.FIRE, Style.ICE, Style.STORM, Style.EARTH, Style.LIGHT, Style.DEATH, Style.VINE } );
+				cast();
+				switch (i % 3){
+					case 0:  aim( s, cone( e, 4, 60 ), 24, 36, 0 ); break;
+					case 1:  aim( s, ring( e, 0, 1 ), 26, 38, 0 ); break;
+					default: return shot( s, 16, 26, 38, streak( s ) );
+				}
 				return true;
 			}
 			case SMOKE_BOMB: {

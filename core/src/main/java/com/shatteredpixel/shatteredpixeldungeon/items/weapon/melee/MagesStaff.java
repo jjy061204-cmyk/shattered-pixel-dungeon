@@ -36,6 +36,7 @@ import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.items.bags.Bag;
 import com.shatteredpixel.shatteredpixeldungeon.items.bags.MagicalHolster;
 import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfRecharging;
+import com.shatteredpixel.shatteredpixeldungeon.items.wands.CraftedWand;
 import com.shatteredpixel.shatteredpixeldungeon.items.wands.Wand;
 import com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfCorrosion;
 import com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfCorruption;
@@ -296,7 +297,44 @@ public class MagesStaff extends MeleeWeapon {
 	}
 
 	public Class<?extends Wand> wandClass(){
+		//모드: 조립한 막대는 마법 부품의 원래 막대로 셈 (원소 폭발·결말 화면 등)
+		if (wand instanceof CraftedWand) return ((CraftedWand) wand).magic.wand;
 		return wand != null ? wand.getClass() : null;
+	}
+
+	public Wand wand(){
+		return wand;
+	}
+
+	//모드: 깃든 막대와 같은 새 막대 (강화 창에서 견주거나 막대로 빼낼 때)
+	public Wand copyWand(){
+		if (wand instanceof CraftedWand){
+			CraftedWand c = (CraftedWand) wand;
+			return CraftedWand.of( c.base, c.ornament, c.ornament2, c.magic );
+		}
+		return wand == null ? null : com.watabou.utils.Reflection.newInstance( wand.getClass() );
+	}
+
+	//모드: 막대 장인이 지팡이에 깃든 막대의 부품을 바꿈
+	public void recraft( Wand w, int lvl, int charge ){
+		Char owner = Dungeon.hero;
+		if (wand != null) wand.stopCharging();
+		wand = null;
+		w.resinBonus = 0;
+		level( lvl );
+		wand = w;
+		wand.levelKnown = wand.curChargeKnown = true;
+		wand.curCharges = charge;
+		updateWand( false );
+		wand.curCharges = Math.min( charge, wand.maxCharges );
+		applyWandChargeBuff( owner );
+		int slot = Dungeon.quickslot.getSlot( this );
+		if (slot != -1){
+			Dungeon.quickslot.clearSlot( slot );
+			updateQuickslot();
+			Dungeon.quickslot.setSlot( slot, this );
+		}
+		updateQuickslot();
 	}
 
 	@Override
@@ -345,7 +383,7 @@ public class MagesStaff extends MeleeWeapon {
 		if (wand == null) {
 			return super.name();
 		} else {
-			String name = Messages.get(wand, "staff_name");
+			String name = wand.staffName();
 			return enchantment != null && (cursedKnown || !enchantment.curse()) ? enchantment.name( name ) : name;
 		}
 	}
@@ -355,7 +393,7 @@ public class MagesStaff extends MeleeWeapon {
 		String info = super.info();
 
 		if (wand != null){
-			info += "\n\n" + Messages.get(this, "has_wand", Messages.get(wand, "name"));
+			info += "\n\n" + Messages.get(this, "has_wand", wand instanceof CraftedWand ? wand.name() : Messages.get(wand, "name"));
 			if ((!cursed && !hasCurseEnchant()) || !cursedKnown)    info += " " + wand.statsDesc();
 			else                                                    info += " " + Messages.get(this, "cursed_wand");
 
@@ -506,6 +544,7 @@ public class MagesStaff extends MeleeWeapon {
 		@Override
 		//some particles need light mode, others don't
 		public boolean lightMode() {
+			Wand wand = MagesStaff.this.wand instanceof CraftedWand ? ((CraftedWand) MagesStaff.this.wand).magic.sample() : MagesStaff.this.wand;
 			return !((wand instanceof WandOfDisintegration)
 					|| (wand instanceof WandOfCorruption)
 					|| (wand instanceof WandOfCorrosion)
