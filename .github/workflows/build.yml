@@ -37,9 +37,9 @@ jobs:
           SEED: ${{ github.run_id }}
         run: |
           export LIBGL_ALWAYS_SOFTWARE=1; mkdir -p ap; end=$((SECONDS+MIN*60)); k=0; P=com.shatteredpixel.shatteredpixeldungeon
-          J="java -Xmx3g -Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -cp fzlib/*"
+          export CLASSPATH="$PWD/fzlib/*"; J="java -Xmx3g -Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8"
           if [ "${C:0:2}" = "A " ]; then timeout $((MIN*60)) xvfb-run -a -s "-screen 0 2100x1600x24" $J $P.AutoPlay "${C:2}" > ap/log.txt 2>&1 || true
-          else while [ $SECONDS -lt $end ]; do k=$((k+1)); timeout 600 xvfb-run -a -s "-screen 0 1000x1000x24" $J $P.Fuzz $C 6 $((SEED%1000000*100+k)) 2>&1 | grep -v --line-buffered "^   log " >> ap/log.txt || true; done; fi
+          else while [ $SECONDS -lt $end ]; do k=$((k+1)); timeout 600 xvfb-run -a -s "-screen 0 1000x1000x24" $J $P.Fuzz $C 6 $((SEED%1000000*100+k)) 2>&1 | grep -v --line-buffered "^   log " >> ap/log.txt || true; sleep 2; done; fi
           rm -rf ap/save; tail -3 ap/log.txt; if [ $(stat -c %s ap/log.txt) -gt 6000000 ]; then head -c 5000000 ap/log.txt > ap/l2; tail -c 900000 ap/log.txt >> ap/l2; mv ap/l2 ap/log.txt; fi
       - uses: actions/upload-artifact@v4
         if: always()
