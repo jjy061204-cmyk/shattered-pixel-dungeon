@@ -906,7 +906,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		if (xs == ++k){ live = 0; slow = 1f; log( "BOW3 " + bw.form() + (f == 1 ? "(치명타)" : "") + " " + d + " 체력 " + am[0].HP + buffsOf( am[0] ) + " 차례=" + h.ready ); if (++bc < 20) xs -= 3; else { bc = 10; h.lvl = 1; } return; }
 		//빈 곳과 연달아 쏘기: 남은 이펙트가 없는지
 		if (xs == ++k){ setForm( fs[bc / 5] ); foes( h, 1, false, 100000 ); slow = 0.15f; film( "e" + bc / 5, 8 ); bw.knockArrow().cast( h, at( 4, 3 ) ); waitUntil += 3500; return; }
-		if (xs == ++k){ live = 0; slow = 1f; am[0].pos = at( 3, 0 ); am[0].sprite.place( am[0].pos ); for (int i = 0; i < 3; i++) ((MissileSprite) h.sprite.parent.recycle( MissileSprite.class )).reset( h.sprite.center(), am[0].sprite.center(), bw.knockArrow(), null ); film( "r" + bc / 5, 4 ); waitUntil += 1500; return; }
+		if (xs == ++k){ live = 0; slow = 1f; am[0].pos = at( 3, 0 ); am[0].sprite.place( am[0].pos ); for (int i = 0; i < 3; i++) ((com.shatteredpixel.shatteredpixeldungeon.sprites.MissileSprite) h.sprite.parent.recycle( com.shatteredpixel.shatteredpixeldungeon.sprites.MissileSprite.class )).reset( h.sprite.center(), am[0].sprite.center(), bw.knockArrow(), null ); film( "r" + bc / 5, 4 ); waitUntil += 1500; return; }
 		if (xs == ++k){ live = 0; int left = 0; Field ef = GameScene.class.getDeclaredField( "effects" ); ef.setAccessible( true ); Field sf = GameScene.class.getDeclaredField( "scene" ); sf.setAccessible( true ); Field mf = Group.class.getDeclaredField( "members" ); mf.setAccessible( true ); for (Object o : (ArrayList) mf.get( ef.get( sf.get( null ) ) )) if (o != null && ((Gizmo) o).exists && o.getClass().getName().contains( "BowFX" )) left++; log( "BOW3 연달아 " + bw.form() + " 남은 이펙트 " + left ); bc += 5; if (bc < 20) xs -= 3; return; }
 		next();
 	}
