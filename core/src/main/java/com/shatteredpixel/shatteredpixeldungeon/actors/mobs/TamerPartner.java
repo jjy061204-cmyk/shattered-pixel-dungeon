@@ -3228,6 +3228,17 @@ public class TamerPartner {
 	public static class Minion extends Buff {
 		{ type = buffType.NEUTRAL; }
 		int left;
+		//편은 저장되지 않으므로, 이어 하기를 했을 때 불러낸 몬스터가 적으로 돌아서지 않게 여기서 다시 정함
+		@Override
+		public boolean attachTo( Char target ){
+			if (!super.attachTo( target )) return false;
+			if (target instanceof Mob){
+				target.alignment = Char.Alignment.ALLY;
+				((Mob) target).EXP = 0;
+				((Mob) target).lootChance = 0;
+			}
+			return true;
+		}
 		public void set( int turns ){ left = turns; }
 		@Override
 		public boolean act(){

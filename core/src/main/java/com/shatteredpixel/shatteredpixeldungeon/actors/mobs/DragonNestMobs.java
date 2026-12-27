@@ -657,12 +657,14 @@ public class DragonNestMobs {
 		public void storeInBundle( Bundle bundle ) {
 			super.storeInBundle( bundle );
 			bundle.put( HEAD_ID, headId );
+			bundle.put( "ally", alignment == Alignment.ALLY );
 		}
 
 		@Override
 		public void restoreFromBundle( Bundle bundle ) {
 			super.restoreFromBundle( bundle );
 			headId = bundle.contains( HEAD_ID ) ? bundle.getInt( HEAD_ID ) : -1;
+			if (bundle.getBoolean( "ally" )) alignment = Alignment.ALLY;
 		}
 	}
 

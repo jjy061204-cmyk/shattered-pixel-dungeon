@@ -91,6 +91,12 @@ public abstract class Actor implements Bundlable {
 		return time - now;
 	}
 
+	//모드: 끝나지 않는 차례를 밖에서 넘김 (GameScene.unstick)
+	public void skipTurn() {
+		if (time <= now) spendConstant( TICK );
+		next();
+	}
+
 	public void clearTime() {
 		spendConstant(-Actor.now());
 		if (this instanceof Char){

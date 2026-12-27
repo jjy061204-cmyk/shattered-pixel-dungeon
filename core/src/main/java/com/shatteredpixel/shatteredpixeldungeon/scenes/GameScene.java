@@ -894,6 +894,31 @@ public class GameScene extends PixelScene {
 	}
 
 	private static Thread actorThread;
+
+	//모드: 드문 멈춤을 막는 안전장치. 몹의 차례가 끝났다는 신호가 오지 않은 채(그림이 도중에 바뀌었거나 그사이 쓰러졌을 때)
+	// 15초가 지나면 그 차례를 넘김 — 예전에는 게임을 껐다 켜야 했음. 창이 떠 있거나 영웅의 차례이면 세지 않음
+	private static final float STUCK = 15f;
+	private Actor stuckActor = null;
+	private float stuckTurn, stuckFor;
+	public static String lastUnstuck = null;   //점검 봇이 봄
+
+	private void unstick(){
+		Actor cur = Actor.currentActor();
+		if (!(cur instanceof Mob) || actorThread == null || actorThread.getState() != Thread.State.WAITING || showingWindow()){
+			stuckActor = null;
+			return;
+		}
+		float turn = Actor.now() + cur.cooldown();
+		if (cur != stuckActor || turn != stuckTurn){
+			stuckActor = cur;
+			stuckTurn = turn;
+			stuckFor = 0;
+		} else if ((stuckFor += Game.elapsed) > STUCK){
+			stuckActor = null;
+			lastUnstuck = cur.getClass().getName() + " 남은 차례 " + cur.cooldown() + (((Mob) cur).isAlive() ? "" : " 쓰러짐");
+			cur.skipTurn();
+		}
+	}
 	
 	//sometimes UI changes can be prompted by the actor thread.
 	// We queue any removed element destruction, rather than destroying them in the actor thread.
@@ -937,6 +962,8 @@ public class GameScene extends PixelScene {
 			water.offsetTo( 0, waterOfs );
 			waterOfs = water.offsetY(); //re-assign to account for auto adjust
 		}
+
+		unstick();
 
 		if (!Actor.processing() && Dungeon.hero.isAlive()) {
 			if (actorThread == null || !actorThread.isAlive()) {
