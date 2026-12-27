@@ -83,7 +83,7 @@ public class CraftedWand extends DamageWand {
 	private static final int   STACK_MAX = 3;
 	private static final float PIERCE = 0.8f, PIERCE_MORE = 0.12f, PIERCE_MAX = 1.5f;
 	private static final float AMBUSH = 1.5f;                            //수정 자루
-	public  static final float MIST = 0.35f;                             //잿빛 자루: 매 턴
+	public  static final float MIST = 0.3f;                              //잿빛 자루: 매 턴
 	public  static final int   MIST_TURNS = 4;
 	private static final float REFUND = 0.3f;                            //암석 자루
 	private static final float BLAST = 0.6f;                             //대리석 자루

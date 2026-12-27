@@ -132,8 +132,8 @@ public class MissileSprite extends ItemSprite implements Tweener.Listener {
 		if (arcane) com.shatteredpixel.shatteredpixeldungeon.effects.ArcaneBowFX.nock( from, to );
 		//모드: 변형한 활 셋은 활마다 화살이 나는 길이 다름
 		SpiritBow.Form form = item instanceof SpiritBow.SpiritArrow ? ((SpiritBow.SpiritArrow) item).form() : null;
-		if (form != null && BowFX.has( form )) BowFX.loose( form, from, to );
-		else form = null;
+		if (form != null && !BowFX.has( form )) form = null;
+		final BowFX.Curve curve = form == null ? null : BowFX.loose( form, from, to );
 
 		//adjust points so they work with the center of the missile sprite, not the corner
 		from.x -= width()/2;
@@ -205,20 +205,18 @@ public class MissileSprite extends ItemSprite implements Tweener.Listener {
 		}
 		//모드: 트럼프 카드(도박사 전용 무기)는 일반 투척 무기와 같은 빠르기 (돌지 않고 일자로 날아가는 모양만 다름)
 		
-		//모드: 표적의 활은 활처럼 휘어 날고, 화살도 길을 따라 고개를 돌림
-		final PointF bend = form == null ? null : BowFX.bend( form, d.x, d.y );
+		//모드: 표적의 활은 쏠 때마다 다르게 휘어 날고, 화살도 길을 따라 고개를 돌림
 		PosTweener tweener;
-		if (bend == null) tweener = new PosTweener( this, to, d.length() / speed );
+		if (curve == null) tweener = new PosTweener( this, to, d.length() / speed );
 		else {
 			final float straight = angle, dx = d.x, dy = d.y;
 			tweener = new PosTweener( this, to, d.length() / speed ){
 				@Override
 				protected void updateValues( float progress ) {
 					super.updateValues( progress );
-					float k = 4 * progress * (1 - progress), t = 4 * (1 - 2 * progress);
-					visual.x += bend.x * k;
-					visual.y += bend.y * k;
-					visual.angle = straight + (float) Math.toDegrees( Math.atan2( dy + bend.y * t, dx + bend.x * t ) - Math.atan2( dy, dx ) );
+					visual.x += curve.x( progress );
+					visual.y += curve.y( progress );
+					visual.angle = straight + (float) Math.toDegrees( Math.atan2( dy + curve.leanY( progress ), dx + curve.leanX( progress ) ) - Math.atan2( dy, dx ) );
 				}
 			};
 		}

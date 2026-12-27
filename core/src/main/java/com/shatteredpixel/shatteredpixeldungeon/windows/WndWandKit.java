@@ -115,9 +115,10 @@ public class WndWandKit extends Window {
 		ColorBlock bg = new ColorBlock( half, 34, 0x44000000 );
 		body.add( bg );
 		Image icon = made == null ? new ItemSprite( ItemSpriteSheet.WAND_HOLDER ) : new ItemSprite( made.image() );
+		icon.origin.set( 0, 0 );
 		icon.scale.set( 2 );
-		icon.x = (34 - icon.width()*2) / 2f;
-		icon.y = (34 - icon.height()*2) / 2f;
+		icon.x = (34 - icon.width()) / 2f;
+		icon.y = (34 - icon.height()) / 2f;
 		PixelScene.align( icon );
 		body.add( icon );
 		String title = made == null ? Messages.get( this, "nothing" ) : Messages.titleCase( target instanceof MagesStaff ? made.staffName() : made.name() );
