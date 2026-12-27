@@ -56,6 +56,12 @@ public class ClerkSprite extends ShopkeeperSprite {
 	//영화관 매표원·매점 직원
 	public static class Cinema      extends ClerkSprite { @Override protected int row(){ return 11; } }
 	public static class Concession  extends ClerkSprite { @Override protected int row(){ return 12; } }
+	//상점가 가게 다섯 (tools/art-src/market/market_art.py)
+	public static class Chicken     extends ClerkSprite { @Override protected int row(){ return 17; } }
+	public static class Fruit       extends ClerkSprite { @Override protected int row(){ return 18; } }
+	public static class Candy       extends ClerkSprite { @Override protected int row(){ return 19; } }
+	public static class Burger      extends ClerkSprite { @Override protected int row(){ return 20; } }
+	public static class MealKit     extends ClerkSprite { @Override protected int row(){ return 21; } }
 	//영화관 관객 넷 (MovieGoer): 점원과 달리 동전을 튕기지 않음
 	public static class GoerSprite  extends ClerkSprite {
 		@Override

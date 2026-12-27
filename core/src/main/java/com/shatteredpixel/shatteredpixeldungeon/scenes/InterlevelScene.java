@@ -747,7 +747,7 @@ public class InterlevelScene extends PixelScene {
 		if (Dungeon.levelHasBeenGenerated(Dungeon.depth, Dungeon.branch)) {
 			level = Dungeon.loadLevel( GamesInProgress.curSlot );
 			//모드: 예전 판(주차장 시절) 현대 도시는 새로 만듦
-			if (level instanceof ModernLevel && ((ModernLevel) level).outdated()) level = Dungeon.newLevel();
+			if (level instanceof ModernLevel && ((ModernLevel) level).outdated()) level = ((ModernLevel) Dungeon.newLevel()).adopt( level );
 		} else {
 			level = Dungeon.newLevel();
 		}
@@ -769,7 +769,7 @@ public class InterlevelScene extends PixelScene {
 			Level level = Dungeon.loadLevel( GamesInProgress.curSlot );
 			//모드: 예전 판(주차장 시절) 현대 도시에서 이어 하면 새로 만든 도시의 도착 지점으로
 			if (level instanceof ModernLevel && ((ModernLevel) level).outdated()) {
-				level = Dungeon.newLevel();
+				level = ((ModernLevel) Dungeon.newLevel()).adopt( level );
 				Dungeon.switchLevel( level, -1 );
 			} else {
 				Dungeon.switchLevel( level, Dungeon.hero.pos );

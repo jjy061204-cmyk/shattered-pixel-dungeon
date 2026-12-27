@@ -57,6 +57,35 @@ import com.shatteredpixel.shatteredpixeldungeon.items.bombs.SmokeBomb;
 import com.shatteredpixel.shatteredpixeldungeon.items.bombs.WoollyBomb;
 import com.shatteredpixel.shatteredpixeldungeon.items.food.BananaMilk;
 import com.shatteredpixel.shatteredpixeldungeon.items.food.Berry;
+import com.shatteredpixel.shatteredpixeldungeon.items.modern.FriedChicken;
+import com.shatteredpixel.shatteredpixeldungeon.items.modern.SpicyChicken;
+import com.shatteredpixel.shatteredpixeldungeon.items.modern.SoyChicken;
+import com.shatteredpixel.shatteredpixeldungeon.items.modern.Dakgangjeong;
+import com.shatteredpixel.shatteredpixeldungeon.items.modern.PickledRadish;
+import com.shatteredpixel.shatteredpixeldungeon.items.modern.Apple;
+import com.shatteredpixel.shatteredpixeldungeon.items.modern.Banana;
+import com.shatteredpixel.shatteredpixeldungeon.items.modern.Strawberry;
+import com.shatteredpixel.shatteredpixeldungeon.items.modern.Grapes;
+import com.shatteredpixel.shatteredpixeldungeon.items.modern.Watermelon;
+import com.shatteredpixel.shatteredpixeldungeon.items.modern.Tangerine;
+import com.shatteredpixel.shatteredpixeldungeon.items.modern.Peach;
+import com.shatteredpixel.shatteredpixeldungeon.items.modern.Lollipop;
+import com.shatteredpixel.shatteredpixeldungeon.items.modern.CottonCandy;
+import com.shatteredpixel.shatteredpixeldungeon.items.modern.GummyBears;
+import com.shatteredpixel.shatteredpixeldungeon.items.modern.StarCandy;
+import com.shatteredpixel.shatteredpixeldungeon.items.modern.Dalgona;
+import com.shatteredpixel.shatteredpixeldungeon.items.modern.MintCandy;
+import com.shatteredpixel.shatteredpixeldungeon.items.modern.Hamburger;
+import com.shatteredpixel.shatteredpixeldungeon.items.modern.DoubleCheeseburger;
+import com.shatteredpixel.shatteredpixeldungeon.items.modern.FrenchFries;
+import com.shatteredpixel.shatteredpixeldungeon.items.modern.OnionRings;
+import com.shatteredpixel.shatteredpixeldungeon.items.modern.ChickenNuggets;
+import com.shatteredpixel.shatteredpixeldungeon.items.modern.Milkshake;
+import com.shatteredpixel.shatteredpixeldungeon.items.modern.ArmyStewKit;
+import com.shatteredpixel.shatteredpixeldungeon.items.modern.GambasKit;
+import com.shatteredpixel.shatteredpixeldungeon.items.modern.CreamPastaKit;
+import com.shatteredpixel.shatteredpixeldungeon.items.modern.MalatangKit;
+import com.shatteredpixel.shatteredpixeldungeon.items.modern.SteakKit;
 import com.shatteredpixel.shatteredpixeldungeon.items.modern.*;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Crowbar;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.ClawHammer;
@@ -275,7 +304,12 @@ public enum Catalog {
 				CafeLatte.class, Croissant.class, Macaron.class, BubbleTea.class, Parfait.class, BarleyTea.class, Cider.class, Cola.class, CanCoffee.class, Sikhye.class, GrapeJuice.class,
 				HotBar.class, PotatoChips.class, Dosirak.class, IcedAmericano.class, Waffle.class,
 				Tteokbokki.class, Sundae.class, Odeng.class, Gyeranppang.class, Hotteok.class, Dakkochi.class, Sotteok.class, SweetPotato.class, Chestnuts.class,
-				Popcorn.class, Nachos.class, HotDog.class );
+				Popcorn.class, Nachos.class, HotDog.class,
+				FriedChicken.class, SpicyChicken.class, SoyChicken.class, Dakgangjeong.class, PickledRadish.class, Apple.class,
+				Banana.class, Strawberry.class, Grapes.class, Watermelon.class, Tangerine.class, Peach.class,
+				Lollipop.class, CottonCandy.class, GummyBears.class, StarCandy.class, Dalgona.class, MintCandy.class,
+				Hamburger.class, DoubleCheeseburger.class, FrenchFries.class, OnionRings.class, ChickenNuggets.class, Milkshake.class,
+				ArmyStewKit.class, GambasKit.class, CreamPastaKit.class, MalatangKit.class, SteakKit.class );
 
 		EXOTIC_POTIONS.addItems(ExoticPotion.exoToReg.keySet().toArray(new Class[0]));
 
