@@ -259,7 +259,7 @@ public class EvolvedTraits {
 	// ── 근접 공격을 받았을 때 (afterAttack)
 	static void onStruck( Bond d, Mob m, Char attacker, int dmg ){
 		Skill s = d.innate();
-		if (s == null || dmg <= 0 || !foe( attacker ) || !Dungeon.level.adjacent( attacker.pos, m.pos )) return;
+		if (s == null || !foe( attacker ) || !Dungeon.level.adjacent( attacker.pos, m.pos )) return;
 		if (s == Skill.EV_DAZZLE && Random.Float() < 0.3f){
 			Buff.prolong( attacker, Blindness.class, 3f );
 			if (attacker.sprite != null) attacker.sprite.flash();
@@ -376,13 +376,24 @@ public class EvolvedTraits {
 		b.flair( queen, Skill.EV_BROOD, true );
 	}
 
+	//창이 날아갈 길에 다른 캐릭터나 벽이 없는지 (방금 쓰러진 적은 비켜 준 셈)
+	private static boolean clear( Mob from, Mob to, Mob dead ){
+		Ballistica b = new Ballistica( from.pos, to.pos, Ballistica.STOP_TARGET | Ballistica.STOP_SOLID );
+		if (b.collisionPos != to.pos) return false;
+		for (int i = 1; i < b.dist; i++){
+			Char ch = Actor.findChar( b.path.get( i ) );
+			if (ch != null && ch != dead) return false;
+		}
+		return true;
+	}
+
 	//이어 던지기: 보이는 가장 가까운 적에게 창을 한 자루 더 (이 창으로는 이어지지 않음)
 	private static void nextThrow( Bond b, Mob m, Mob dead ){
 		Mob best = null;
 		for (Mob o : Dungeon.level.mobs){
 			if (o == dead || !foe( o ) || m.fieldOfView == null || !m.fieldOfView[o.pos]) continue;
 			int d = Dungeon.level.distance( m.pos, o.pos );
-			if (d > 6 || new Ballistica( m.pos, o.pos, Ballistica.PROJECTILE ).collisionPos != o.pos) continue;
+			if (d > 6 || !clear( m, o, dead )) continue;
 			if (best == null || d < Dungeon.level.distance( m.pos, best.pos )) best = o;
 		}
 		if (best == null) return;

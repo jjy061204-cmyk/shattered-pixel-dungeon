@@ -67,6 +67,11 @@ public class WndTamer extends Window {
 		CharSprite s = m.sprite();
 		s.idle();
 		float k = com.shatteredpixel.shatteredpixeldungeon.sprites.SummonSprite.fit( s, box );
+		//진화형: 칸 둘레의 여백을 빼고 몸 크기에 맞춤
+		if (s.getClass().getEnclosingClass() == com.shatteredpixel.shatteredpixeldungeon.sprites.EvolvedSprites.class){
+			com.watabou.utils.RectF ink = s.inkBox();
+			if (ink != null) k = Math.min( (box + 2) / ink.width(), (box + 2) / ink.height() );
+		}
 		if (com.shatteredpixel.shatteredpixeldungeon.sprites.SummonSprite.legendScale( s ) == 0) k = k >= 1 ? (float) Math.floor( k ) : k;
 		s.scale.set( k );
 		return s;

@@ -23,33 +23,33 @@ public class EvolvedMobs {
 	public static class PlagueRat extends Rat {
 		{
 			spriteClass = EvolvedSprites.PlagueRat.class;
-			HP = HT = 13;
+			HP = HT = 11;
 			defenseSkill = 3;
 			EXP = 0; maxLvl = -1; lootChance = 0;
 		}
-		@Override public int damageRoll(){ return Random.NormalIntRange( 2, 5 ); }
+		@Override public int damageRoll(){ return Random.NormalIntRange( 2, 4 ); }
 		@Override public int attackSkill( Char target ){ return 10; }
 	}
 
 	public static class Cobra extends Snake {
 		{
 			spriteClass = EvolvedSprites.Cobra.class;
-			HP = HT = 7;
+			HP = HT = 6;
 			defenseSkill = 27;
 			EXP = 0; maxLvl = -1; lootChance = 0;
 		}
-		@Override public int damageRoll(){ return Random.NormalIntRange( 2, 6 ); }
+		@Override public int damageRoll(){ return Random.NormalIntRange( 2, 4 ); }
 		@Override public int attackSkill( Char target ){ return 13; }
 	}
 
 	public static class Python extends Snake {
 		{
 			spriteClass = EvolvedSprites.Python.class;
-			HP = HT = 14;
+			HP = HT = 12;
 			defenseSkill = 12;
 			EXP = 0; maxLvl = -1; lootChance = 0;
 		}
-		@Override public int damageRoll(){ return Random.NormalIntRange( 2, 5 ); }
+		@Override public int damageRoll(){ return Random.NormalIntRange( 1, 5 ); }
 		@Override public int attackSkill( Char target ){ return 12; }
 		@Override public int drRoll(){ return super.drRoll() + Random.NormalIntRange( 0, 2 ); }
 	}
@@ -63,7 +63,7 @@ public class EvolvedMobs {
 			defenseSkill = 6;
 			EXP = 0; maxLvl = -1; lootChance = 0;
 		}
-		@Override public int damageRoll(){ return Random.NormalIntRange( 2, 6 ); }
+		@Override public int damageRoll(){ return Random.NormalIntRange( 2, 5 ); }
 		@Override public int attackSkill( Char target ){ return 14; }
 		@Override
 		protected boolean canAttack( Char enemy ){
@@ -80,7 +80,7 @@ public class EvolvedMobs {
 			baseSpeed = 1.5f;
 			EXP = 0; maxLvl = -1; lootChance = 0;
 		}
-		@Override public int damageRoll(){ return Random.NormalIntRange( 2, 9 ); }
+		@Override public int damageRoll(){ return Random.NormalIntRange( 2, 8 ); }
 		@Override public int attackSkill( Char target ){ return 14; }
 	}
 

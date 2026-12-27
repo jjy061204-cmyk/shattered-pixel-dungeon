@@ -823,6 +823,7 @@ public class TamerPartner {
 	}
 	static {
 		//하수구: 원작의 희귀 변종·상위 몬스터(희귀 변종이 되면 그 전용 기술도 얻음)와 새 모습, 두 갈래
+		//(던전에서 잡은 희귀 변종 — 알비노 쥐·소라게·놀 추방자 등 — 은 이미 진화한 셈이라 갈래가 없음)
 		evo( Rat.class, Albino.class, 6, 1 );
 		evo( Rat.class, EvolvedMobs.PlagueRat.class, 6, 0 );
 		evo( Snake.class, EvolvedMobs.Cobra.class, 7, 0 );
@@ -831,8 +832,6 @@ public class TamerPartner {
 		evo( Crab.class, EvolvedMobs.FiddlerCrab.class, 8, 0 );
 		evo( Gnoll.class, Brute.class, 11, 11 );
 		evo( Gnoll.class, EvolvedMobs.GnollArcher.class, 11, 0 );
-		evo( GnollExile.class, Brute.class, 11, 11 );
-		evo( GnollExile.class, EvolvedMobs.GnollArcher.class, 11, 0 );
 		evo( Slime.class, GiantSlime.class, 15, 15 );
 		evo( Slime.class, EvolvedMobs.PredatorSlime.class, 15, 0 );
 		evo( CausticSlime.class, GiantSlime.class, 15, 15 );

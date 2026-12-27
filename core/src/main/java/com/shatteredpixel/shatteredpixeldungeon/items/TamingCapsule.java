@@ -470,8 +470,16 @@ public class TamingCapsule extends Item {
 	public Mob evolve( Mob m, TamerPartner.Evolution ev ){
 		TamerPartner.Bond b = m.buff( TamerPartner.Bond.class );
 		if (ev == null || b == null || !TamerPartner.evolutionsOf( m ).contains( ev ) || !TamerPartner.canEvolve( m, ev )) return null;
+		int hadHT = m.HT;
 		Mob n = evolve( m, ev.to, ev.nativeLvl > 0 ? ev.nativeLvl : b.nativeLvl );
 		if (n != null){
+			//진화해서 최대 체력이 줄지는 않게 (원래 나오는 깊이가 다르면 줄 수 있음)
+			if (n.HT < hadHT){
+				float ratio = n.HP / (float) n.HT;
+				b.baseHT = (int) Math.ceil( b.baseHT * (hadHT - b.devoured) / (float) Math.max( 1, n.HT - b.devoured ) );
+				b.refreshHT();
+				n.HP = Math.max( 1, Math.round( n.HT * ratio ) );
+			}
 			TamerPartner.Skill s = TamerPartner.traitOf( ev.to );
 			if (s != null && b.has( s )) GLog.p( Messages.get( this, "has_exclusive", n.name(), s.title() ) );
 		}
