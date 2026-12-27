@@ -596,6 +596,10 @@ public class InterlevelScene extends PixelScene {
 				} );
 				thread = null;
 				error = null;
+			} else if (thread != null && loaded && (btnContinue == null || !btnContinue.isActive())){
+				//모드: 층을 만드는 사이 화면이 새로 그려지면(휴대폰을 돌리거나 창 크기가 바뀔 때) 스레드는 예전 화면에만 끝났다고 알려서
+				// 새 화면이 '내려가는 중'에서 영영 멈추던 것을 막음 (원작에도 있는 틈)
+				afterLoading();
 			} else if (thread != null && (int)waitingTime == 10){
 				waitingTime = 11f;
 				String s = "";
