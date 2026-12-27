@@ -1,0 +1,75 @@
+Note: /home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/SPD-classes/src/main/java/com/watabou/noosa/TextInput.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+Note: /home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/desktop/src/main/java/com/shatteredpixel/shatteredpixeldungeon/AutoPlay.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+[Controllers] added manager for application, 1 managers active
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] @@ 던전의 3층으로 돌아왔다.
+[GAME] ** 이 층엔 많은 비밀이 숨겨져 있는 것 같다...
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 초보 탐험가 (6레벨 도달)
+AP START n03_frag1 SewerLevel 도전=0
+[GAME] @@ 던전의 30층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 드워프 제왕의 방과 똑같이 생긴 방이다. 하지만 왕좌가 있어야 할 자리는 텅 비어 있고, 천장에서는 가느다란 줄들이 늘어져 있다.
+AP CHECK 좋음 30층 35x37 바닥 474 허공 477 난간 102
+AP CHECK 좋음 입구에서 가운데까지 10
+[GAME] -- 요그제바의 분체: "...부적... 너였구나... 이 가지는... 끊을 수 없다..." 
+AP CHECK 좋음 투구 인간 나타남, 보이는 칸 184 체력 1000
+[GAME] ** 바닥이 붉게 물든다. 분체의 칼이 지나갈 자리이다!
+AP CHECK 좋음 기술 사람 0 자세 CROUCH [YogFragment ENEMY 남은 1.0 둘레 .X..X..X.]
+AP FRAG 맞음 19 ()
+[GAME] ** 바닥이 보라색으로 일렁인다. 시공의 빛이 쏟아질 자리이다!
+AP CHECK 좋음 기술 사람 1 자세 AIM [YogFragment ENEMY 남은 1.0 둘레 X##.X...X]
+AP FRAG 맞음 18 ()
+AP CHECK 좋음 기술 사람 2 자세 BLADE [YogFragment ENEMY 남은 1.0 둘레 oXXXXXXX.]
+AP FRAG 맞음 25 ()
+[GAME] ** 바닥이 주황색으로 달아오른다. 분체가 내리꽂힐 자리이다!
+AP CHECK 좋음 기술 사람 3 자세 RAISED [YogFragment ENEMY 남은 1.0 둘레 .X.XXX.##]
+AP FRAG 맞음 23 ()
+AP FRAG 맞음 24 ()
+AP FRAG 맞음 24 ()
+[GAME] ** 분체가 바닥에 시간의 원을 그렸다! 보라색 원 안에서는 느려지고, 하늘색 원 안에서는 빨라진다.
+AP CHECK 좋음 기술 사람 6 자세 NONE
+AP CHECK 좋음 기술 사람 0 자세 CROUCH [YogFragment ENEMY 남은 1.0 둘레 .##.X#X..]
+AP FRAG 맞음 19 ()
+AP FRAG 맞음 20 ()
+AP FRAG 맞음 25 ()
+[GAME] -- 요그제바의 분체: "...좁다... 이 껍데기도... 이 방도... 너무 좁아...!" 
+[GAME] ** 벽이 무너지며 방 너머의 뒤틀린 공간이 드러났다!
+[GAME] -- 요그제바의 분체: "...줄이... 더 길어졌다..." 
+AP CHECK 좋음 기술 기사 2 자세 BLADE [YogFragment ENEMY 남은 1.0 둘레 XXXXXXXX.]
+AP FRAG 맞음 26 ()
+AP CHECK 좋음 기술 기사 2 자세 BLADE [YogFragment ENEMY 남은 1.0 둘레 .XXXXXXXX]
+AP FRAG 맞음 27 ()
+AP CHECK 좋음 기술 기사 3 자세 RAISED [YogFragment ENEMY 남은 2.0 둘레 XXXXXXXXX]
+AP FRAG 맞음 25 ()
+AP FRAG 맞음 25 ()
+AP FRAG 맞음 23 ()
+AP CHECK 좋음 기술 기사 4 자세 BLADE [YogFragment ENEMY 남은 1.0 둘레 ....o.X..]
+AP CHECK 좋음 기술 기사 5 자세 AIM [YogFragment ENEMY 남은 2.0 둘레 XXXXXXXXX]
+AP FRAG 맞음 28 ()
+AP CHECK 좋음 기술 기사 5 자세 AIM [YogFragment ENEMY 남은 2.0 둘레 XXXXXXXXX]
+AP FRAG 맞음 28 ()
+AP CHECK 좋음 기술 기사 6 자세 NONE
+[GAME] ** 분체가 검을 들고 날아올랐다! 표시된 바닥은 곧 낭떠러지로 무너질 것이다.
+AP CHECK 좋음 기술 기사 7 자세 RAISED
+AP CHECK 좋음 기술 기사 3 자세 RAISED [YogFragment ENEMY 남은 2.0 둘레 XXXXXXXXX]
+AP FRAG 맞음 30 ()
+AP FRAG 맞음 21 ()
+AP FRAG 맞음 22 ()
+AP FRAG 보여 주기 끝 문제 0
+AP DONE
