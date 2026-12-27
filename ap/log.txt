@@ -1,0 +1,172 @@
+Note: /home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/SPD-classes/src/main/java/com/watabou/noosa/TextInput.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+Note: /home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/desktop/src/main/java/com/shatteredpixel/shatteredpixeldungeon/AutoPlay.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+[Controllers] added manager for application, 1 managers active
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] @@ 던전의 3층으로 돌아왔다.
+[GAME] ** 이 층엔 많은 비밀이 숨겨져 있는 것 같다...
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 초보 탐험가 (6레벨 도달)
+AP START n03_frag0 SewerLevel 도전=0
+[GAME] @@ 던전의 30층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 드워프 제왕의 방과 똑같이 생긴 방이다. 하지만 왕좌가 있어야 할 자리는 텅 비어 있고, 천장에서는 가느다란 줄들이 늘어져 있다.
+AP CHECK 좋음 30층 35x37 바닥 474 허공 477 난간 102
+AP CHECK 좋음 입구에서 가운데까지 10
+[GAME] -- 요그제바의 분체: "...부적... 너였구나... 이 가지는... 끊을 수 없다..." 
+AP CHECK 좋음 투구 인간 나타남, 보이는 칸 184 체력 1000
+[GAME] ** 바닥이 붉게 물든다. 분체의 칼이 지나갈 자리이다!
+AP FRAG 맞음 25 (h2)
+AP FRAG 맞음 23 (h2)
+[GAME] ** 분체가 바닥에 시간의 원을 그렸다! 보라색 원 안에서는 느려지고, 하늘색 원 안에서는 빨라진다.
+AP FRAG 맞음 18 (h6)
+AP FRAG 맞음 17 (h6)
+[GAME] @@ 배지 해금: 도적 해금! (한 판에 10번 기습 공격을 해서 도적 해금)
+AP FRAG 맞음 23 (h2)
+AP FRAG 맞음 26 (h0)
+AP FRAG 맞음 22 (h6)
+AP FRAG 맞음 24 (h6)
+AP FRAG t25 사람 체력 657 받은 피해 178 피함 5 갇힘 0 쓴 기술 {h0=1, h2=4}
+AP FRAG 맞음 22 (h2)
+[GAME] ** 바닥이 주황색으로 달아오른다. 분체가 내리꽂힐 자리이다!
+AP FRAG 맞음 22 (h3)
+[GAME] @@ 던전의 30층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 드워프 제왕의 방과 똑같이 생긴 방이다. 하지만 왕좌가 있어야 할 자리는 텅 비어 있고, 천장에서는 가느다란 줄들이 늘어져 있다.
+AP CHECK 좋음 이어 하기: 체력 577→577 사람=true 잠김=false
+AP FRAG 맞음 28 (h3)
+AP FRAG 맞음 18 (h6)
+AP FRAG 맞음 18 (h6)
+AP FRAG 맞음 23 (h2)
+AP FRAG 맞음 28 (h2)
+AP FRAG 맞음 21 (h6)
+AP FRAG 맞음 26 (h6)
+AP FRAG 맞음 45 (h2)
+[GAME] ** 바닥이 보라색으로 일렁인다. 시공의 빛이 쏟아질 자리이다!
+AP FRAG 맞음 22 (h1)
+AP FRAG t50 사람 체력 845 받은 피해 451 피함 10 갇힘 0 쓴 기술 {h0=2, h1=1, h2=6, h3=1}
+AP FRAG 맞음 23 (h1)
+AP FRAG 맞음 23 (h3)
+AP FRAG 맞음 45 (h6)
+AP FRAG 변신 t61
+[GAME] -- 요그제바의 분체: "...좁다... 이 껍데기도... 이 방도... 너무 좁아...!" 
+[GAME] ** 벽이 무너지며 방 너머의 뒤틀린 공간이 드러났다!
+[GAME] -- 요그제바의 분체: "...줄이... 더 길어졌다..." 
+AP CHECK 좋음 변신 끝: 큰 기사 true 벽 무너짐 true 자리 true
+AP FRAG 보이는 칸 1295/1295 배율 4.0
+AP FRAG 맞음 18 (g-1)
+AP FRAG 맞음 24 (g5)
+AP FRAG 맞음 23 (g5)
+AP FRAG 맞음 22 (g4)
+AP FRAG 맞음 24 (g4)
+AP FRAG 맞음 20 (g3)
+AP FRAG 맞음 22 (g3)
+AP FRAG 맞음 21 (g3)
+AP FRAG 맞음 17 (g6)
+AP FRAG t225 기사 체력 309 받은 피해 733 피함 19 갇힘 0 쓴 기술 {g4b=1, g4a=1, h0=2, h1=2, h2=7, h3=2, g3=4, g5=2}
+AP FRAG 맞음 17 (g6)
+AP FRAG 맞음 21 (g3)
+AP FRAG 맞음 27 (g3)
+AP FRAG 맞음 23 (g2)
+AP FRAG 맞음 21 (g2)
+[GAME] ** 분체가 검을 들고 날아올랐다! 표시된 바닥은 곧 낭떠러지로 무너질 것이다.
+AP FRAG 맞음 22 (g7)
+AP FRAG 맞음 21 (g7)
+AP FRAG 맞음 29 (g2)
+AP FRAG 맞음 19 (g2)
+AP FRAG 맞음 18 (g4)
+AP FRAG 맞음 20 (g4)
+AP FRAG t250 기사 체력 279 받은 피해 971 피함 25 갇힘 0 쓴 기술 {g4b=2, g4a=2, h0=2, h1=2, h2=7, h3=2, g2=3, g3=6, g5=2}
+AP FRAG 맞음 22 (g7)
+AP FRAG 맞음 24 (g7)
+AP FRAG 맞음 25 (g2)
+AP FRAG 맞음 21 (g2)
+AP FRAG 맞음 21 (g6)
+AP FRAG 맞음 26 (g6)
+AP FRAG 맞음 24 (g7)
+AP FRAG 맞음 20 (g3)
+AP FRAG 맞음 21 (g6)
+AP FRAG 맞음 20 (g4)
+AP FRAG 맞음 23 (g4)
+AP FRAG t275 기사 체력 399 받은 피해 1218 피함 29 갇힘 0 쓴 기술 {g4b=3, g4a=3, h0=2, h1=2, h2=7, h3=2, g2=4, g3=8, g5=2}
+AP FRAG 맞음 23 (g2)
+AP FRAG 맞음 26 (g2)
+AP FRAG 맞음 19 (g6)
+AP FRAG 맞음 23 (g6)
+AP FRAG 맞음 25 (g3)
+AP FRAG 맞음 21 (g2)
+AP FRAG 맞음 21 (g2)
+AP FRAG 맞음 24 (g3)
+AP FRAG 맞음 21 (g3)
+AP FRAG 맞음 39 (g6)
+AP FRAG t300 기사 체력 343 받은 피해 1460 피함 35 갇힘 0 쓴 기술 {g4b=3, g4a=4, h0=2, h1=2, h2=7, h3=2, g2=6, g3=12, g5=2}
+AP FRAG 맞음 21 (g4)
+AP FRAG 맞음 20 (g7)
+AP FRAG 맞음 24 (g7)
+AP FRAG 맞음 23 (g6)
+AP FRAG 맞음 20 (g4)
+AP FRAG 맞음 24 (g4)
+AP FRAG 맞음 24 (g4)
+AP FRAG 맞음 21 (g3)
+AP FRAG 맞음 22 (g3)
+AP FRAG 맞음 19 (g7)
+AP FRAG 맞음 19 (g7)
+AP FRAG t325 기사 체력 348 받은 피해 1697 피함 39 갇힘 0 쓴 기술 {g4b=5, g4a=5, h0=2, h1=2, h2=7, h3=2, g2=6, g3=14, g5=2}
+AP FRAG 맞음 22 (g5)
+AP FRAG 맞음 24 (g5)
+AP FRAG 분열 받은 피해 1743
+[GAME] -- 요그제바의 분체: "가지여... 기억을 불러내라..." 
+[GAME] ** 분체가 시공의 균열 속으로 숨었다! 균열 위에 있는 메아리를 처치해야 한다.
+[GAME] ++ 부적의 빛이 가지 하나를 끊었다!
+[GAME] ++ 부적의 빛이 가지 하나를 끊었다!
+[GAME] -- 요그제바의 분체: "무너져라... 모두..." 
+AP FRAG 맞음 25 (g-1)
+AP FRAG 맞음 22 (g-1)
+AP FRAG 맞음 23 (g7)
+AP FRAG 맞음 21 (g6)
+AP FRAG t350 기사 체력 93 받은 피해 1834 피함 40 갇힘 0 쓴 기술 {g4b=5, g4a=5, h0=2, h1=2, h2=7, h3=2, g2=6, g3=14, g5=4}
+AP FRAG 맞음 19 (g2)
+AP FRAG 맞음 20 (g7)
+AP FRAG 맞음 23 (g2)
+AP FRAG 맞음 21 (g3)
+AP FRAG t375 기사 체력 112 받은 피해 1917 피함 50 갇힘 0 쓴 기술 {g4b=7, g4a=7, h0=2, h1=2, h2=7, h3=2, g2=10, g3=16, g5=6}
+AP FRAG 맞음 21 (g4)
+AP FRAG 맞음 20 (g3)
+AP FRAG 맞음 27 (g7)
+AP FRAG 맞음 29 (g3)
+AP FRAG 맞음 27 (g3)
+AP FRAG 맞음 24 (g4)
+AP FRAG 맞음 21 (g7)
+AP FRAG t400 기사 체력 165 받은 피해 2086 피함 58 갇힘 0 쓴 기술 {g4b=8, g4a=8, h0=2, h1=2, h2=7, h3=2, g2=14, g3=19, g5=6}
+AP FRAG 맞음 21 (g2)
+AP FRAG 맞음 26 (g6)
+AP FRAG 맞음 21 (g7)
+AP FRAG 맞음 20 (g2)
+AP FRAG 맞음 21 (g6)
+AP FRAG 맞음 22 (g5)
+AP FRAG 맞음 21 (g4)
+AP FRAG t425 기사 체력 174 받은 피해 2238 피함 64 갇힘 0 쓴 기술 {g4b=9, g4a=9, h0=2, h1=2, h2=7, h3=2, g2=16, g3=21, g5=8}
+AP FRAG 맞음 24 (g7)
+AP FRAG 맞음 21 (g6)
+AP FRAG 마무리 받은 피해 2283 가장 큰 45 피함 64 갇힘 0
+[GAME] -- 요그제바의 분체: "...가지가... 타들어 간다..." 
+[GAME] @@ 분체가 흩어지자 무너졌던 바닥이 원래대로 돌아왔다.
+[GAME] ++ 요그제바의 힘이 완전히 사라졌다! 이차원의 봉인이 풀렸다.
+[GAME] @@ 배지 해금: 승리! (옌더의 부적 획득)
+AP CHECK 좋음 쓰러뜨림, 난간 되돌아옴 102
+AP FRAG 문제 0
+AP DONE
