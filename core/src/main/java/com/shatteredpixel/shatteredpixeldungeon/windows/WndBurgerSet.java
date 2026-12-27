@@ -108,14 +108,14 @@ public class WndBurgerSet extends Window {
 			}
 		};
 		pay.icon( new ItemSprite( ItemSpriteSheet.MODERN_COIN ) );
-		pay.setRect( 0, pos, WIDTH * 2 / 3 - 1, 18 );
+		pay.setRect( 0, pos, WIDTH - 34, 18 );
 		add( pay );
 
 		RedButton cancel = new RedButton( clerk.txt( "cancel" ) ){
 			@Override
 			protected void onClick() { hide(); }
 		};
-		cancel.setRect( WIDTH * 2 / 3 + 1, pos, WIDTH - WIDTH * 2 / 3 - 1, 18 );
+		cancel.setRect( WIDTH - 32, pos, 32, 18 );
 		add( cancel );
 
 		resize( WIDTH, (int) Math.ceil( pos + 18 ) );
