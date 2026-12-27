@@ -27,12 +27,19 @@ VT = re.findall(r'"(\w+)"', re.search(r'VENDOR_TYPE = \{([^}]*)\}', data).group(
 
 SHOP_POS = [tuple(map(int, p)) for p in re.findall(r'\{(\d+), (\d+)\}', re.search(r'SHOP_POS = \{(.*?)\};', lvl, re.S).group(1))]
 SHOP_ORDER = ['CONVENIENCE', 'CAFE', 'PHARMACY', 'BOOKSTORE', 'HARDWARE', 'CLOTHING', 'JEWELRY',
-              'TTEOKBOKKI', 'FISHBREAD', 'SKEWER', 'POTATO', 'CINEMA', 'CONCESSION']
+              'TTEOKBOKKI', 'FISHBREAD', 'SKEWER', 'POTATO', 'CINEMA', 'CONCESSION',
+              'CHICKEN', 'FRUIT', 'CANDY', 'BURGER', 'MEALKIT']
 SHOP_TYPES = [SHOP_ORDER.index(t) for t in re.findall(r'ModernClerk\.Shop\.(\w+)', re.search(r'SHOP_TYPES = \{(.*?)\};', lvl, re.S).group(1))]
 lb = lvl[lvl.index('String[][] SHOP_LAYOUTS'):lvl.index('//집기 그림 번호')]
 LAYOUTS = [re.findall(r'"([^"]*)"', blk) for blk in re.findall(r'\{ //[^\n]*\n(.*?)\n\t\t\}', lb, re.S)]
 PROP_IMG = {c: int(n) for c, n in re.findall(r"PROP_IMG\.put\('(.)', (\d+)\)", lvl)}
-SIGN_IMG = 32
+for i, c in enumerate(re.search(r'String m = "([^"]*)"', lvl).group(1).replace(' ', '')): PROP_IMG[c] = 261 + i   # 상점가 집기
+# 상점가 가게(CHICKEN부터)는 그림 자리가 따로 (ModernLevel.signImg·floorImg·matImg)
+MK = SHOP_ORDER.index('CHICKEN')
+def sign_img(o): return 256 + o - MK if o >= MK else 32 + o
+def floor_img(o, v): return 32 + (o - MK) * 2 + v if o >= MK else o * 2 + v
+def mat_img(o): return 48 + o - MK if o >= MK else 16 + o
+def clerk_row(o): return 17 + o - MK if o >= MK else o
 # 영화관 (ModernLevel.buildCinema 와 같은 규칙)
 def jarr(name): return re.findall(r'"([^"]*)"', re.search(name + r' = \{(.*?)\};', lvl, re.S).group(1))
 CIN_LOBBY, CIN_HALL = jarr('CINEMA_LOBBY'), jarr('CINEMA_HALL')
@@ -77,13 +84,16 @@ def render():
     for s, (left, top) in enumerate(SHOP_POS):                  # 가게 바닥 + 문 앞 깔개
         o = SHOP_TYPES[s]; lay = LAYOUTS[s]
         for y in range(len(lay)):
-            for x in range(10):
+            for x in range(len(lay[0])):
                 v = 1 if (x * 7 + y * 13) % 5 == 0 else 0
                 if SHOP_ORDER[o] == 'HARDWARE': v = 1 if y == 5 else 0
-                if SHOP_ORDER[o] in ('CONVENIENCE', 'PHARMACY'): v = 0
-                floors[(left + x, top + y)] = o * 2 + v
-        maty = top + len(lay) - 1 if top < H // 2 else top
-        floors[(left + 4, maty)] = 16 + o
+                if SHOP_ORDER[o] in ('CONVENIENCE', 'PHARMACY', 'CANDY', 'BURGER'): v = 0
+                if SHOP_ORDER[o] == 'FRUIT': v = (x + y) % 2
+                if SHOP_ORDER[o] == 'CHICKEN': v = x % 2
+                if SHOP_ORDER[o] == 'MEALKIT': v = 1 if y == 3 else 0
+                floors[(left + x, top + y)] = floor_img(o, v)
+        maty = top if at(left + 4, top - 1) == '+' else top + len(lay) - 1
+        floors[(left + 4, maty)] = mat_img(o)
     cfl, cpr, cpeople = cinema()
     floors.update(cfl)
     for (x, y), f in floors.items(): img.alpha_composite(cut(FL, f), (x * 16, y * 16))
@@ -105,12 +115,11 @@ def render():
     clerks = []
     for s, (left, top) in enumerate(SHOP_POS):                  # 간판·가게 집기·점원
         o = SHOP_TYPES[s]; lay = LAYOUTS[s]
-        sy = top + len(lay) if top < H // 2 else top - 1
-        img.alpha_composite(cut(PR, SIGN_IMG + o), ((left + 3) * 16, sy * 16))
+        img.alpha_composite(cut(PR, sign_img(o)), ((left + 3) * 16, (top + len(lay)) * 16))
         for y, row in enumerate(lay):
             for x, c in enumerate(row):
                 if c in PROP_IMG: img.alpha_composite(cut(PR, PROP_IMG[c]), ((left + x) * 16, (top + y) * 16))
-                if c == '@': clerks.append(((left + x) * 16 + 1, (top + y) * 16 + 1, o))
+                if c == '@': clerks.append(((left + x) * 16 + 1, (top + y) * 16 + 1, clerk_row(o)))
     for (x, y, i) in cpr: img.alpha_composite(cut(PR, i), (x * 16, y * 16))
     for (x, y, r) in cpeople: clerks.append((x * 16 + 1, y * 16 + 1, r))
     for X, Y, t in over:

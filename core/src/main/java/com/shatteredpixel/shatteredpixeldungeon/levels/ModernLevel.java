@@ -16,6 +16,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.ModernClerk;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.MovieGoer;
+import com.shatteredpixel.shatteredpixeldungeon.items.Heap;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.items.armor.Armor;
 import com.shatteredpixel.shatteredpixeldungeon.items.armor.Hoodie;
@@ -24,6 +25,35 @@ import com.shatteredpixel.shatteredpixeldungeon.items.armor.PaddedJacket;
 import com.shatteredpixel.shatteredpixeldungeon.items.armor.Tracksuit;
 import com.shatteredpixel.shatteredpixeldungeon.items.armor.TrenchCoat;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.ClawHammer;
+import com.shatteredpixel.shatteredpixeldungeon.items.modern.FriedChicken;
+import com.shatteredpixel.shatteredpixeldungeon.items.modern.SpicyChicken;
+import com.shatteredpixel.shatteredpixeldungeon.items.modern.SoyChicken;
+import com.shatteredpixel.shatteredpixeldungeon.items.modern.Dakgangjeong;
+import com.shatteredpixel.shatteredpixeldungeon.items.modern.PickledRadish;
+import com.shatteredpixel.shatteredpixeldungeon.items.modern.Apple;
+import com.shatteredpixel.shatteredpixeldungeon.items.modern.Banana;
+import com.shatteredpixel.shatteredpixeldungeon.items.modern.Strawberry;
+import com.shatteredpixel.shatteredpixeldungeon.items.modern.Grapes;
+import com.shatteredpixel.shatteredpixeldungeon.items.modern.Watermelon;
+import com.shatteredpixel.shatteredpixeldungeon.items.modern.Tangerine;
+import com.shatteredpixel.shatteredpixeldungeon.items.modern.Peach;
+import com.shatteredpixel.shatteredpixeldungeon.items.modern.Lollipop;
+import com.shatteredpixel.shatteredpixeldungeon.items.modern.CottonCandy;
+import com.shatteredpixel.shatteredpixeldungeon.items.modern.GummyBears;
+import com.shatteredpixel.shatteredpixeldungeon.items.modern.StarCandy;
+import com.shatteredpixel.shatteredpixeldungeon.items.modern.Dalgona;
+import com.shatteredpixel.shatteredpixeldungeon.items.modern.MintCandy;
+import com.shatteredpixel.shatteredpixeldungeon.items.modern.Hamburger;
+import com.shatteredpixel.shatteredpixeldungeon.items.modern.DoubleCheeseburger;
+import com.shatteredpixel.shatteredpixeldungeon.items.modern.FrenchFries;
+import com.shatteredpixel.shatteredpixeldungeon.items.modern.OnionRings;
+import com.shatteredpixel.shatteredpixeldungeon.items.modern.ChickenNuggets;
+import com.shatteredpixel.shatteredpixeldungeon.items.modern.Milkshake;
+import com.shatteredpixel.shatteredpixeldungeon.items.modern.ArmyStewKit;
+import com.shatteredpixel.shatteredpixeldungeon.items.modern.GambasKit;
+import com.shatteredpixel.shatteredpixeldungeon.items.modern.CreamPastaKit;
+import com.shatteredpixel.shatteredpixeldungeon.items.modern.MalatangKit;
+import com.shatteredpixel.shatteredpixeldungeon.items.modern.SteakKit;
 import com.shatteredpixel.shatteredpixeldungeon.items.modern.*;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Crowbar;
 import com.shatteredpixel.shatteredpixeldungeon.items.food.BananaMilk;
@@ -41,6 +71,7 @@ import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
 import com.watabou.noosa.Tilemap;
 import com.watabou.noosa.audio.Music;
 import com.watabou.utils.Bundle;
+import com.watabou.utils.PathFinder;
 import com.watabou.utils.Random;
 
 import java.util.ArrayList;
@@ -75,12 +106,16 @@ public class ModernLevel extends Level {
 	//가게 안쪽 왼쪽 위 좌표 (위쪽 5곳, 아래쪽 2곳)
 	private static final int[][] SHOP_POS = {
 			{1, 1}, {12, 1}, {23, 1}, {34, 1}, {45, 1},     //편의점, 카페, 금은방, 약국, 서점
-			{1, 18}, {45, 18}                              //철물점, 옷가게
+			{1, 18}, {45, 18},                             //철물점, 옷가게
+			{1, 33}, {12, 33},                             //상점가 광장: 과일가게, 사탕가게 (안쪽 7x7)
+			{1, 48}, {15, 48}, {26, 48}                    //상점가 거리: 치킨집, 패스트푸드점, 밀키트 가게
 	};
 	private static final ModernClerk.Shop[] SHOP_TYPES = {
 			ModernClerk.Shop.CONVENIENCE, ModernClerk.Shop.CAFE, ModernClerk.Shop.JEWELRY,
 			ModernClerk.Shop.PHARMACY, ModernClerk.Shop.BOOKSTORE,
-			ModernClerk.Shop.HARDWARE, ModernClerk.Shop.CLOTHING
+			ModernClerk.Shop.HARDWARE, ModernClerk.Shop.CLOTHING,
+			ModernClerk.Shop.FRUIT, ModernClerk.Shop.CANDY,
+			ModernClerk.Shop.CHICKEN, ModernClerk.Shop.BURGER, ModernClerk.Shop.MEALKIT
 	};
 
 	//==== 가게 안쪽 배치 (가로 10 x 세로 7) ====
@@ -153,6 +188,51 @@ public class ModernLevel extends Level {
 			"..........",
 			"YC@C....AY",
 		},
+		{ //과일가게: 과일 상자, 문 옆 저울 계산대
+			"aei.jn3",
+			".......",
+			".pp.ii.",
+			".......",
+			"3a...nj",
+			".......",
+			"C4@...P",
+		},
+		{ //사탕가게: 사탕 병 벽, 막대사탕, 사탕 통, 솜사탕 기계, 초콜릿 진열장, 풍선껌 기계
+			"565.656",
+			".......",
+			"8.&&.9.",
+			".......",
+			"7.00..!",
+			".......",
+			"$%@...P",
+		},
+		{ //치킨집: 튀김기와 보온 진열장, 계산대, 치킨이 놓인 탁자
+			"ffc.mm.sFF",
+			"CR@CCC....",
+			"..........",
+			"htd..htd..",
+			"..........",
+			"htd..htd.I",
+			"P........P",
+		},
+		{ //패스트푸드점: 그릴과 감자튀김, 메뉴판, 붉은 계산대, 붉은 의자, 식판 반납대
+			"ggyy.12.sF",
+			"bbq@bbb..r",
+			".........I",
+			"(u)..(u).I",
+			"..........",
+			"(u)..(u)..",
+			"P........P",
+		},
+		{ //밀키트 가게: 냉장 진열장 벽, 냉동고, 소스 선반, 시식 조리대
+			"klkl..lklk",
+			"..........",
+			".wx....wx.",
+			"..........",
+			".vv....o..",
+			"..........",
+			"CR@C.....I",
+		},
 	};
 
 	//집기 그림 번호 (modern_props.png 안의 칸 번호)
@@ -166,9 +246,18 @@ public class ModernLevel extends Level {
 		PROP_IMG.put('G', 19); PROP_IMG.put('J', 20); PROP_IMG.put('X', 21); PROP_IMG.put('B', 22);
 		PROP_IMG.put('D', 23);
 		PROP_IMG.put('h', 24); PROP_IMG.put('d', 25);      //카페 의자 (지나갈 수 있음)
+		//상점가 (MARKET_IMG 차례, tools/art-src/market/market_art.py)
+		String m = "fcmtsgy12u()rbqklwxvoaeijnp345678 90&$%!".replace( " ", "" );
+		for (int i = 0; i < m.length(); i++) PROP_IMG.put( m.charAt( i ), ModernLevel.MARKET_IMG + i );
 	}
 	//간판 그림 번호 (SIGN_IMG + 가게 종류 번호)
 	private static final int SIGN_IMG = 32;
+	//상점가 가게(ModernClerk.Shop.CHICKEN부터)는 그림 자리가 따로: 간판 256~260, 집기 261~299, 바닥 32~41, 깔개 48~52
+	private static final int MARKET_SIGN = 256, MARKET_IMG = 261, MARKET_FLOOR = 32, MARKET_MAT = 48;
+	private static int marketIdx( ModernClerk.Shop s ){ return s.ordinal() - ModernClerk.Shop.CHICKEN.ordinal(); }
+	private static int signImg( ModernClerk.Shop s ){ return marketIdx( s ) >= 0 ? MARKET_SIGN + marketIdx( s ) : SIGN_IMG + s.ordinal(); }
+	private static int floorImg( ModernClerk.Shop s, int v ){ return marketIdx( s ) >= 0 ? MARKET_FLOOR + marketIdx( s ) * 2 + v : s.ordinal() * 2 + v; }
+	private static int matImg( ModernClerk.Shop s ){ return marketIdx( s ) >= 0 ? MARKET_MAT + marketIdx( s ) : 16 + s.ordinal(); }
 	//나무, 버스 정류장, 분수(6x3칸) 그림 번호
 	private static final int TREE_IMG = 26;
 	private static final int BUS_IMG  = 27;
@@ -228,12 +317,19 @@ public class ModernLevel extends Level {
 	private static final int[][] GOERS = { {26, 36, 2, 0}, {32, 36, 3, 0}, {24, 42, 1, 1}, {30, 41, 0, 1}, {31, 44, 3, 1} };
 	private int[] cinemaClerkPos = { -1, -1 };
 
-	//도시 지도 판 (영화관이 생긴 판 = 2). 예전 판으로 만들어진 층은 다시 만듦 (InterlevelScene 참고)
-	public static final int CITY_VERSION = 2;
+	//도시 지도 판 (영화관이 생긴 판 = 2, 공원 자리에 상점가를 짓고 아래로 넓힌 판 = 3). 예전 판으로 만들어진 층은 다시 만듦 (InterlevelScene 참고)
+	public static final int CITY_VERSION = 3;
 	private int cityVersion = CITY_VERSION;
 
 	public boolean outdated(){
 		return cityVersion < CITY_VERSION;
+	}
+
+	//예전 판 도시 바닥에 두고 온 물건을 새로 만든 도시의 도착 지점으로 옮김
+	public ModernLevel adopt( Level old ){
+		for (Heap h : old.heaps.valueList())
+			for (Item i : h.items.toArray( new Item[0] )) drop( i, arrivalCell() );
+		return this;
 	}
 
 	//상영관 안인지 (관람권을 쓸 수 있는 곳)
@@ -317,9 +413,8 @@ public class ModernLevel extends Level {
 			int left = SHOP_POS[s][0], top = SHOP_POS[s][1];
 			String[] layout = SHOP_LAYOUTS[s];
 			clerkPos[s] = -1;
-			//간판: 위쪽 가게는 가게 아래 벽, 아래쪽 가게는 가게 위 벽의 왼쪽에서 네 번째 칸
-			int signY = top < height() / 2 ? top + layout.length : top - 1;
-			props.data[(left + 3) + signY * width()] = SIGN_IMG + SHOP_TYPES[s].ordinal();
+			//간판: 가게 앞면(아래 벽)의 왼쪽에서 네 번째 칸
+			props.data[(left + 3) + (top + layout.length) * width()] = signImg( SHOP_TYPES[s] );
 			for (int y = 0; y < layout.length; y++) {
 				for (int x = 0; x < layout[y].length(); x++) {
 					char c = layout[y].charAt(x);
@@ -329,7 +424,7 @@ public class ModernLevel extends Level {
 					} else if (PROP_IMG.containsKey(c)) {
 						int img = PROP_IMG.get(c);
 						//의자는 지나갈 수 있고, 나머지 집기는 막힘
-						map[cell] = (img == 24 || img == 25) ? Terrain.CUSTOM_DECO_EMPTY : Terrain.CUSTOM_DECO;
+						map[cell] = isChair( img ) ? Terrain.CUSTOM_DECO_EMPTY : Terrain.CUSTOM_DECO;
 						props.data[cell] = img;
 					}
 				}
@@ -341,19 +436,23 @@ public class ModernLevel extends Level {
 		floors.data = new int[width() * height()];
 		java.util.Arrays.fill( floors.data, -1 );
 		for (int s = 0; s < SHOP_POS.length; s++) {
-			int left = SHOP_POS[s][0], top = SHOP_POS[s][1], o = SHOP_TYPES[s].ordinal();
-			int rowsN = SHOP_LAYOUTS[s].length;
+			int left = SHOP_POS[s][0], top = SHOP_POS[s][1];
+			int rowsN = SHOP_LAYOUTS[s].length, colsN = SHOP_LAYOUTS[s][0].length();
 			for (int y = 0; y < rowsN; y++) {
-				for (int x = 0; x < 10; x++) {
+				for (int x = 0; x < colsN; x++) {
 					int v = ((x * 7 + y * 13) % 5 == 0) ? 1 : 0;
 					if (SHOP_TYPES[s] == ModernClerk.Shop.HARDWARE) v = (y == 5) ? 1 : 0;   //철물점: 노란 안전선 한 줄
 					if (SHOP_TYPES[s] == ModernClerk.Shop.CONVENIENCE || SHOP_TYPES[s] == ModernClerk.Shop.PHARMACY) v = 0;
-					floors.data[(left + x) + (top + y) * width()] = o * 2 + v;
+					if (SHOP_TYPES[s] == ModernClerk.Shop.FRUIT) v = (x + y) % 2;                           //과일가게: 초록·크림 바둑판
+					if (SHOP_TYPES[s] == ModernClerk.Shop.CANDY || SHOP_TYPES[s] == ModernClerk.Shop.BURGER) v = 0;   //바둑판 무늬가 이어지게
+					if (SHOP_TYPES[s] == ModernClerk.Shop.CHICKEN) v = x % 2;
+					if (SHOP_TYPES[s] == ModernClerk.Shop.MEALKIT) v = y == 3 ? 1 : 0;                      //밀키트 가게: 가운데 민트 줄
+					floors.data[(left + x) + (top + y) * width()] = floorImg( SHOP_TYPES[s], v );
 				}
 			}
-			//문 앞 깔개
-			int matY = top < height() / 2 ? top + rowsN - 1 : top;
-			floors.data[(left + 4) + matY * width()] = 16 + o;
+			//문 앞 깔개 (문이 위쪽이면 윗줄)
+			int matY = MAP[top - 1].charAt( left + 4 ) == '+' ? top : top + rowsN - 1;
+			floors.data[(left + 4) + matY * width()] = matImg( SHOP_TYPES[s] );
 		}
 		buildCinema( floors );
 
@@ -418,6 +517,11 @@ public class ModernLevel extends Level {
 				}
 			}
 		}
+	}
+
+	//지나갈 수 있는 의자 (카페 의자, 패스트푸드점 붉은 의자)
+	private static boolean isChair( int img ){
+		return img == 24 || img == 25 || img == MARKET_IMG + 10 || img == MARKET_IMG + 11;
 	}
 
 	private void setProp( int x, int y, int img, boolean solid ){
@@ -673,6 +777,52 @@ public class ModernLevel extends Level {
 			snack.addStock( new Cider(),   n( 3, 6 ), ModernClerk.DEAL_NONE, "drink" );
 		}
 
+		//상점가 (12-27): 치킨집·과일가게·사탕가게·패스트푸드점·밀키트 가게
+		ModernClerk ck = clerk( ModernClerk.Shop.CHICKEN );
+		if (ck != null) {
+			ck.addStock( new FriedChicken(),   n( 2, 4 ), ModernClerk.DEAL_NONE, "chicken" );
+			ck.addStock( new SpicyChicken(),   n( 2, 4 ), ModernClerk.DEAL_NONE, "chicken" );
+			ck.addStock( new SoyChicken(),     n( 2, 4 ), ModernClerk.DEAL_NONE, "chicken" );
+			ck.addStock( new Dakgangjeong(),   n( 3, 5 ), ModernClerk.DEAL_20_OFF, "chicken" );
+			ck.addStock( new PickledRadish(),  n( 3, 6 ), ModernClerk.DEAL_NONE, "side" );
+			ck.addStock( new Cola(),           n( 3, 6 ), ModernClerk.DEAL_NONE, "drink" );
+			ck.addStock( new Cider(),          n( 3, 6 ), ModernClerk.DEAL_NONE, "drink" );
+		}
+		ModernClerk fr = clerk( ModernClerk.Shop.FRUIT );
+		if (fr != null) {
+			//제철 과일 하나는 1+1
+			Item[] fruits = { new Apple(), new Banana(), new Strawberry(), new Grapes(), new Watermelon(), new Tangerine(), new Peach() };
+			int season = Random.Int( fruits.length );
+			for (int i = 0; i < fruits.length; i++)
+				fr.addStock( fruits[i], n( 2, 5 ), i == season ? ModernClerk.DEAL_ONE_PLUS_ONE : ModernClerk.DEAL_NONE, "fruit" );
+		}
+		ModernClerk cd = clerk( ModernClerk.Shop.CANDY );
+		if (cd != null) {
+			Item[] candies = { new Lollipop(), new CottonCandy(), new GummyBears(), new StarCandy(), new Dalgona(), new MintCandy() };
+			for (Item c : candies) cd.addStock( c, n( 3, 6 ), ModernClerk.DEAL_NONE, "candy" );
+			cd.addStock( new ChocoBar(), n( 2, 5 ), ModernClerk.DEAL_NONE, "candy" );
+			cd.addStock( new Macaron(),  n( 1, 3 ), ModernClerk.DEAL_NONE, "candy" );
+		}
+		ModernClerk bg = clerk( ModernClerk.Shop.BURGER );
+		if (bg != null) {
+			bg.addStock( new Hamburger(),         n( 3, 5 ), ModernClerk.DEAL_NONE, "burger" );
+			bg.addStock( new DoubleCheeseburger(), n( 2, 4 ), ModernClerk.DEAL_30_OFF, "burger" );
+			bg.addStock( new FrenchFries(),       n( 3, 6 ), ModernClerk.DEAL_NONE, "side" );
+			bg.addStock( new OnionRings(),        n( 3, 5 ), ModernClerk.DEAL_NONE, "side" );
+			bg.addStock( new ChickenNuggets(),    n( 3, 5 ), ModernClerk.DEAL_NONE, "side" );
+			bg.addStock( new Milkshake(),         n( 2, 4 ), ModernClerk.DEAL_NONE, "drink" );
+			bg.addStock( new Cola(),              n( 3, 6 ), ModernClerk.DEAL_NONE, "drink" );
+			bg.addStock( new Cider(),             n( 3, 6 ), ModernClerk.DEAL_NONE, "drink" );
+		}
+		ModernClerk mk = clerk( ModernClerk.Shop.MEALKIT );
+		if (mk != null) {
+			mk.addStock( new ArmyStewKit(),   n( 1, 3 ), ModernClerk.DEAL_NONE, "kit" );
+			mk.addStock( new GambasKit(),     n( 1, 3 ), ModernClerk.DEAL_NONE, "kit" );
+			mk.addStock( new CreamPastaKit(), n( 1, 3 ), ModernClerk.DEAL_NONE, "kit" );
+			mk.addStock( new MalatangKit(),   n( 1, 3 ), ModernClerk.DEAL_NONE, "kit" );
+			mk.addStock( new SteakKit(),      n( 1, 2 ), ModernClerk.DEAL_NONE, "kit" );
+		}
+
 		//옷가게: 시즌 오프, 전 품목 20% 할인
 		ModernClerk clothes = clerk( ModernClerk.Shop.CLOTHING );
 		if (clothes != null) {
@@ -689,7 +839,7 @@ public class ModernLevel extends Level {
 	//음료 순서: 생수, 보리차, 사이다, 콜라, 캔커피, 식혜, 포도알 주스, 에너지 음료
 	//자판기 종류별 진열 상품 8칸과 기본 가격 (도시 그림의 자판기 위치 순서)
 	public static final int VENDING_SLOTS = 8;
-	private static final int[][] VENDING_POS = { {10, 9}, {32, 9}, {53, 9}, {24, 26}, {11, 38}, {54, 38} };
+	private static final int[][] VENDING_POS = { {10, 9}, {32, 9}, {53, 9}, {24, 26}, {14, 56}, {54, 38} };
 	@SuppressWarnings("unchecked")
 	private static final Class<? extends Item>[][] VENDING_GOODS = new Class[][]{
 		//0 음료 자판기 (빨강, 편의점 옆)
@@ -783,7 +933,7 @@ public class ModernLevel extends Level {
 		ModernProps p = props();
 		if (p == null || p.data == null || cell < 0 || cell >= p.data.length) return -1;
 		int d = p.data[cell];
-		return d >= 0 && d < SIGN_IMG ? d : -1;
+		return d >= 0 && (d < SIGN_IMG || d >= MARKET_IMG) ? d : -1;
 	}
 
 	//칸이 속한 가게 (가게 밖이면 null)
@@ -792,7 +942,7 @@ public class ModernLevel extends Level {
 		int x = cell % width(), y = cell / width();
 		for (int s = 0; s < SHOP_POS.length; s++){
 			int l = SHOP_POS[s][0], t = SHOP_POS[s][1];
-			if (x >= l && x < l + 10 && y >= t && y < t + SHOP_LAYOUTS[s].length) return SHOP_TYPES[s];
+			if (x >= l && x < l + SHOP_LAYOUTS[s][0].length() && y >= t && y < t + SHOP_LAYOUTS[s].length) return SHOP_TYPES[s];
 		}
 		return null;
 	}
@@ -820,6 +970,32 @@ public class ModernLevel extends Level {
 		String k = cityKey( cell + width() );
 		if (k != null && k.startsWith( "stall_" ) && map[cell] != Terrain.CUSTOM_DECO) return cell + width();
 		return cell;
+	}
+
+	//계산대 뒤에 있어 다가갈 수 없는 집기(튀김기·그릴·커피 기계 등)는 그 앞의 계산대 칸까지 걸어가서 사용함
+	public int frontOf( int cell, int from ){
+		if (cell < 0 || cell >= length()) return cell;
+		boolean[] open = passable.clone();
+		for (Mob m : mobs) if (m instanceof ModernClerk) open[m.pos] = false;
+		PathFinder.buildDistanceMap( from, open );
+		int[] dist = PathFinder.distance.clone();
+		if (nearest( cell, dist ) != Integer.MAX_VALUE) return cell;
+		int best = cell, bestDist = Integer.MAX_VALUE;
+		for (int n : PathFinder.NEIGHBOURS8){
+			int c = cell + n;
+			if (!insideMap( c ) || !isInteractive( c )) continue;
+			//바로 아래 계산대를 먼저 고름
+			int d = nearest( c, dist );
+			if (d != Integer.MAX_VALUE && n != width()) d += 2;
+			if (d < bestDist){ bestDist = d; best = c; }
+		}
+		return best;
+	}
+
+	private int nearest( int cell, int[] dist ){
+		int r = Integer.MAX_VALUE;
+		for (int n : PathFinder.NEIGHBOURS8) if (insideMap( cell + n )) r = Math.min( r, dist[cell + n] );
+		return r;
 	}
 
 	//영웅이 눌러서 다가갈 수 있는 집기인지
@@ -864,6 +1040,14 @@ public class ModernLevel extends Level {
 			"stand", "drink", "firstaid",
 			"menu", "menu", "flavor", "menu", "flavor",
 			"flavor", "flavor", "flavor", "flavor"
+	};
+	//상점가 집기 (MARKET_IMG 차례)
+	private static final String[] MARKET_ACTION = {
+			"chicken", "chicken", "all", "flavor", "drink",
+			"burger", "side", "all", "all", "flavor", "flavor", "flavor", "flavor", "menu", "menu",
+			"kit", "kit", "kit", "kit", "flavor", "flavor",
+			"fruit", "fruit", "fruit", "fruit", "fruit", "fruit", "fruit", "menu",
+			"candy", "candy", "candy", "candy", "candy", "candy", "candy", "menu", "menu", "flavor"
 	};
 
 	public void interact( final int cell ){
@@ -933,8 +1117,8 @@ public class ModernLevel extends Level {
 		}
 		int prop = propAt( cell );
 		if (prop < 0) return;
-		String key = ModernProps.KEYS[prop];
-		String act = prop < PROP_ACTION.length ? PROP_ACTION[prop] : "flavor";
+		String key = ModernProps.propKey( prop );
+		String act = prop >= MARKET_IMG ? MARKET_ACTION[prop - MARKET_IMG] : prop < PROP_ACTION.length ? PROP_ACTION[prop] : "flavor";
 		ModernClerk.Shop type = shopAt( cell );
 		ModernClerk clerk = findClerk( type );
 
@@ -1032,7 +1216,7 @@ public class ModernLevel extends Level {
 	}
 
 	private void showFlavor( final int prop, final String key ){
-		showFlavor( prop, ModernProps.KEYS[prop], key );
+		showFlavor( prop, ModernProps.propKey( prop ), key );
 	}
 
 	//img: 그림 번호, nameKey: 이름 열쇠, useKey: 둘러보기 글 열쇠
@@ -1162,6 +1346,19 @@ public class ModernLevel extends Level {
 				"jewel_counter", "jewel_cabinet", "safe", "scale_counter", "price_board",
 				"cafe_chair", "cafe_chair", "tree", "bus_stop"
 		};
+		//상점가 집기 (MARKET_IMG 차례)
+		public static final String[] MARKET_KEYS = {
+				"fryer", "chicken_case", "shop_menu", "chicken_table", "soda_fountain",
+				"grill", "fry_station", "shop_menu", "shop_menu", "tray_table", "red_chair", "red_chair", "tray_return", "counter", "register",
+				"kit_fridge", "kit_fridge", "freezer", "freezer", "sauce_shelf", "stove",
+				"fruit_crate", "fruit_crate", "fruit_crate", "fruit_crate", "fruit_crate", "fruit_crate", "fruit_crate", "fruit_scale",
+				"candy_jars", "candy_jars", "gumball", "lolly_stand", "cotton_machine", "choco_case", "candy_bins", "counter", "register", "giant_lolly"
+		};
+		private static final String[] MARKET_SIGN_KEYS = { "sign_chicken", "sign_fruit", "sign_candy", "sign_burger", "sign_mealkit" };
+		public static String propKey( int img ){
+			if (img >= MARKET_IMG && img < MARKET_IMG + MARKET_KEYS.length) return MARKET_KEYS[img - MARKET_IMG];
+			return img >= 0 && img < KEYS.length ? KEYS[img] : null;
+		}
 		//주차된 차, 노점 수레, 공사장 기물 이름
 		public static String extraKey( int img ){
 			if (img >= CAR_IMG && img < CAR_IMG + 16) return "parked_car";
@@ -1212,7 +1409,8 @@ public class ModernLevel extends Level {
 			int i = tileX + tileY * tileW;
 			if (i < 0 || i >= data.length) return null;
 			int img = data[i];
-			if (img >= 0 && img < KEYS.length) return KEYS[img];
+			if (propKey( img ) != null) return propKey( img );
+			if (img >= MARKET_SIGN && img < MARKET_SIGN + MARKET_SIGN_KEYS.length) return MARKET_SIGN_KEYS[img - MARKET_SIGN];
 			if (img >= SIGN_IMG && img < SIGN_IMG + SIGN_KEYS.length) return SIGN_KEYS[img - SIGN_IMG];
 			String ek = extraKey( img );
 			if (ek != null) return ek;

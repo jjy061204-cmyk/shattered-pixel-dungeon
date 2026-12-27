@@ -31,7 +31,7 @@ public class ItemSpriteSheet {
 
 	private static final int TX_WIDTH = 256;
 	//모드: 아래쪽에 모드 전용 줄(33줄~)을 붙여서 높이를 늘림
-	private static final int TX_HEIGHT = 912;   //54줄: 칩 슈터의 칩 케이스·칩 (tools/art-src/another/master_subs.py)   //53줄: 어나더 테이머 '소환사'(소환 주문서·계약 반지, tools/art-src/summoner/icons.py)   //51~52줄: 도박사 전용 상점(플래티넘) 물건   //47~48줄: 어나더 마스터의 4·5성 변형 장비 30종.   //39~41줄: 에테르 점토 무기 모양, 42~43줄: 정령 탄, 44줄: 모드 무기 둘째 줄(포커 카드), 45~46줄: 뽑기 테마 장비(폭풍의 성·스팀펑크)·카지노 음식
+	private static final int TX_HEIGHT = 944;   //58·59줄: 현대 상점가 음식 29종 (tools/art-src/market/market_items.py)   //54줄: 칩 슈터의 칩 케이스·칩 (tools/art-src/another/master_subs.py)   //53줄: 어나더 테이머 '소환사'(소환 주문서·계약 반지, tools/art-src/summoner/icons.py)   //51~52줄: 도박사 전용 상점(플래티넘) 물건   //47~48줄: 어나더 마스터의 4·5성 변형 장비 30종.   //39~41줄: 에테르 점토 무기 모양, 42~43줄: 정령 탄, 44줄: 모드 무기 둘째 줄(포커 카드), 45~46줄: 뽑기 테마 장비(폭풍의 성·스팀펑크)·카지노 음식
 	//items.png 높이와 반드시 같아야 함 (다르면 모든 아이템 그림이 어긋남)
 
 	private static final int WIDTH = TX_WIDTH / SIZE;
@@ -1441,11 +1441,71 @@ public class ItemSpriteSheet {
 
 	//영화관 매점·매표소 (MOD_ARMOR 줄 남는 칸)
 	public static final int POPCORN           = MOD_ARMOR+8;
+	//상점가 (12-27)
+	private static final int MOD_MARKET       = xy(1, 58);  //32 slots
+	public static final int FRIED_CHICKEN       = MOD_MARKET+0;
+	public static final int SPICY_CHICKEN       = MOD_MARKET+1;
+	public static final int SOY_CHICKEN         = MOD_MARKET+2;
+	public static final int DAKGANGJEONG        = MOD_MARKET+3;
+	public static final int PICKLED_RADISH      = MOD_MARKET+4;
+	public static final int APPLE               = MOD_MARKET+5;
+	public static final int BANANA              = MOD_MARKET+6;
+	public static final int STRAWBERRY          = MOD_MARKET+7;
+	public static final int GRAPES              = MOD_MARKET+8;
+	public static final int WATERMELON          = MOD_MARKET+9;
+	public static final int TANGERINE           = MOD_MARKET+10;
+	public static final int PEACH               = MOD_MARKET+11;
+	public static final int LOLLIPOP            = MOD_MARKET+12;
+	public static final int COTTON_CANDY        = MOD_MARKET+13;
+	public static final int GUMMY_BEARS         = MOD_MARKET+14;
+	public static final int STAR_CANDY          = MOD_MARKET+15;
+	public static final int DALGONA             = MOD_MARKET+16;
+	public static final int MINT_CANDY          = MOD_MARKET+17;
+	public static final int HAMBURGER           = MOD_MARKET+18;
+	public static final int DOUBLE_CHEESEBURGER = MOD_MARKET+19;
+	public static final int FRENCH_FRIES        = MOD_MARKET+20;
+	public static final int ONION_RINGS         = MOD_MARKET+21;
+	public static final int CHICKEN_NUGGETS     = MOD_MARKET+22;
+	public static final int MILKSHAKE           = MOD_MARKET+23;
+	public static final int ARMY_STEW_KIT       = MOD_MARKET+24;
+	public static final int GAMBAS_KIT          = MOD_MARKET+25;
+	public static final int CREAM_PASTA_KIT     = MOD_MARKET+26;
+	public static final int MALATANG_KIT        = MOD_MARKET+27;
+	public static final int STEAK_KIT           = MOD_MARKET+28;
 	public static final int NACHOS            = MOD_ARMOR+9;
 	public static final int HOTDOG            = MOD_ARMOR+10;
 	public static final int MOVIE_TICKET      = MOD_ARMOR+11;
 	static{
 		assignItemRect(POPCORN, 13, 16);
+		assignItemRect(FRIED_CHICKEN, 16, 15);
+		assignItemRect(SPICY_CHICKEN, 16, 15);
+		assignItemRect(SOY_CHICKEN, 16, 15);
+		assignItemRect(DAKGANGJEONG, 12, 16);
+		assignItemRect(PICKLED_RADISH, 16, 13);
+		assignItemRect(APPLE, 15, 13);
+		assignItemRect(BANANA, 13, 13);
+		assignItemRect(STRAWBERRY, 14, 14);
+		assignItemRect(GRAPES, 13, 15);
+		assignItemRect(WATERMELON, 16, 15);
+		assignItemRect(TANGERINE, 15, 14);
+		assignItemRect(PEACH, 15, 14);
+		assignItemRect(LOLLIPOP, 15, 16);
+		assignItemRect(COTTON_CANDY, 14, 16);
+		assignItemRect(GUMMY_BEARS, 16, 16);
+		assignItemRect(STAR_CANDY, 16, 15);
+		assignItemRect(DALGONA, 14, 16);
+		assignItemRect(MINT_CANDY, 16, 11);
+		assignItemRect(HAMBURGER, 16, 14);
+		assignItemRect(DOUBLE_CHEESEBURGER, 16, 16);
+		assignItemRect(FRENCH_FRIES, 14, 16);
+		assignItemRect(ONION_RINGS, 16, 15);
+		assignItemRect(CHICKEN_NUGGETS, 16, 15);
+		assignItemRect(MILKSHAKE, 14, 16);
+		assignItemRect(ARMY_STEW_KIT, 16, 14);
+		assignItemRect(GAMBAS_KIT, 16, 14);
+		assignItemRect(CREAM_PASTA_KIT, 16, 14);
+		assignItemRect(MALATANG_KIT, 16, 14);
+		assignItemRect(STEAK_KIT, 16, 14);
 		assignItemRect(NACHOS, 16, 14);
 		assignItemRect(HOTDOG, 16, 9);
 		assignItemRect(MOVIE_TICKET, 16, 11);

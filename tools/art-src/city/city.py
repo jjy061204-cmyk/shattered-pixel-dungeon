@@ -8,12 +8,12 @@ import trees as TR
 sys.path.insert(0, '/home/claude/shattered-pixel-dungeon/tools/art-src/cinema')
 from px import mix
 
-W, H = 56, 48
+W, H = 56, 62      # 12-27: 공원 자리를 상점가로 바꾸고 아래로 14줄 넓힘 (상점 셋 + 상점가 거리)
 PW, PH = W * 16, H * 16
 rnd = random.Random(2026)
 
 # ======================= 1. 칸 종류 =======================
-# 바닥 종류: X 없음(벽·가게 안), S 인도, P 광장, R 큰길, r 아랫길, K 주차장, A 골목, G 잔디, D 흙, Q 연못
+# 바닥 종류: X 없음(벽·가게 안), S 인도, P 광장, B 상점가 벽돌길, R 큰길, r 아랫길, K 주차장, A 골목, G 잔디, D 흙
 GT = [['X'] * W for _ in range(H)]
 TER = [['#'] * W for _ in range(H)]          # 게임 지형: # 벽, . 가게 안, s 간판 벽, + 문, _ 바깥 바닥, o 막힌 기물, @ 도착
 def fillg(x0, y0, x1, y1, t, ter='_'):
@@ -32,7 +32,16 @@ for y in range(18, 25):
     for x in range(45, 55): TER[y][x] = '.'
 fillg(12, 17, 43, 25, 'P')
 fillg(1, 26, 54, 27, 'S'); fillg(1, 28, 54, 29, 'r'); fillg(1, 30, 54, 31, 'S')
-fillg(1, 32, 17, 46, 'G'); fillg(18, 32, 18, 46, 'G'); fillg(37, 32, 37, 46, 'G'); fillg(38, 32, 54, 46, 'A')
+fillg(37, 32, 37, 55, 'G'); fillg(38, 32, 54, 46, 'A')
+# 상점가 (예전 공원·공사장 자리와 그 아래, 12-27)
+#  과일가게(x1~7)·사탕가게(x12~18) y33~39, 앞면 y40 / 사이 골목 x9~10 / 작은 광장 y41~46
+#  치킨집(x1~10)·패스트푸드점(x15~24)·밀키트 가게(x26~35) y48~54, 앞면 y55 / 광장에서 내려오는 골목 x12~13 / 주차장 x38~54 / 상점가 거리 y56~60
+def shop(x0, x1, y0, y1):
+    for y in range(y0, y1 + 1):
+        for x in range(x0, x1 + 1): TER[y][x] = '.'
+    TER[y1 + 1][x0 + 3] = 's'; TER[y1 + 1][x0 + 4] = '+'
+fillg(9, 32, 10, 40, 'B'); fillg(1, 41, 18, 46, 'B'); fillg(12, 47, 13, 55, 'B'); fillg(1, 56, 54, 60, 'B'); fillg(38, 47, 54, 55, 'K')
+shop(1, 7, 33, 39); shop(12, 18, 33, 39); shop(1, 10, 48, 54); shop(15, 24, 48, 54); shop(26, 35, 48, 54)
 # 영화관 (예전 주차장 자리, x19~36 y32~46): 앞벽(간판·포스터·문 둘) / 로비 y33~37 / 가운데 벽(상영관 문 둘) / 상영관 y39~45 / 뒷벽
 for y in range(32, 47):
     for x in range(19, 37):
@@ -41,7 +50,6 @@ for x in range(22, 26): TER[32][x] = 's'
 for x in range(30, 34): TER[32][x] = 's'
 TER[32][27] = '+'; TER[32][28] = '+'
 TER[38][21] = '+'; TER[38][34] = '+'
-fillg(11, 33, 16, 36, 'D')                                  # 공사장 안
 TER[23][27] = '@'
 CROSS_MAIN = (5, 27, 49); CROSS_SIDE = (10, 27, 45)
 
@@ -106,7 +114,23 @@ def tex_alley(px, py, cx, cy):
     c = tex_asphalt(px, py, cx, cy, (88, 88, 92))
     if (h(cx, cy, 8) % 19 == 0) and (lx - 7) ** 2 + (ly - 7) ** 2 * 2 < 18 + h(cx, cy, 11) % 12: c = mix(c, (110, 106, 100), 0.6)   # 땜질 자국
     return c
-TEX = {'S': tex_sidewalk, 'P': tex_plaza, 'R': tex_asphalt, 'r': tex_asphalt, 'K': tex_asphalt, 'A': tex_alley,
+def tex_brick(px, py, cx, cy):
+    """상점가: 살구빛 벽돌을 엇갈려 깐 길, 가운데로 밝은 돌 띠"""
+    lx, ly = px % 16, py % 16
+    row = (py // 4); off = 4 if row % 2 else 0
+    bx = (px + off) // 8
+    v = h(bx, row, 21) % 6
+    c = [(214, 172, 138), (204, 160, 126), (222, 182, 148), (208, 166, 134), (196, 150, 118), (216, 176, 142)][v]
+    if cy in (43, 58):                                         # 가운데 띠: 네모 돌
+        c = [(224, 214, 198), (214, 204, 188)][h(px // 8, py // 8, 22) % 2]
+        if lx % 8 == 7 or ly % 8 == 7: c = (176, 160, 142)
+        if ly in (0, 15): c = (150, 120, 98)
+        return jitter(c, 2, lx // 2, ly // 2, cx)
+    c = jitter(c, 3, lx // 2, ly // 2, v)
+    if py % 4 == 3 or (px + off) % 8 == 7: c = mix(c, (128, 90, 70), 0.55)
+    elif py % 4 == 0: c = mix(c, (246, 220, 192), 0.3)
+    return c
+TEX = {'S': tex_sidewalk, 'P': tex_plaza, 'B': tex_brick, 'R': tex_asphalt, 'r': tex_asphalt, 'K': tex_asphalt, 'A': tex_alley,
        'G': tex_grass, 'D': tex_dirt}
 for cy in range(H):
     for cx in range(W):
@@ -236,35 +260,6 @@ def curve(pts, r):
             x = a[0] + (b[0] - a[0]) * t; y = a[1] + (b[1] - a[1]) * t
             disc(x, y, r, path_px)
 T = lambda cx, cy: (cx * 16 + 8, cy * 16 + 8)
-MAIN_PATH = [T(9.6, 31.2), T(9.4, 33.5), T(8.6, 36.0), T(8.8, 38.5), T(10.2, 41), T(10.5, 44), T(10.0, 46.6)]
-WEST_PATH = [T(8.8, 38.5), T(6.5, 39.2), T(3.5, 39.0), T(0.4, 39.6)]
-EAST_PATH = [T(10.2, 41), T(13.5, 40.6), T(16.0, 41.4), T(18.6, 41.2)]
-curve(MAIN_PATH, 11); curve(WEST_PATH, 9); curve(EAST_PATH, 9)
-# 연못
-POND = (4.4 * 16, 35.0 * 16, 3.4 * 16, 2.0 * 16)
-def pond_px(xx, yy, inner):
-    cx, cy, rx, ry = POND
-    v = ((xx - cx) / rx) ** 2 + ((yy - cy) / ry) ** 2
-    return v
-for yy in range(int(POND[1] - POND[3] - 6), int(POND[1] + POND[3] + 6)):
-    for xx in range(int(POND[0] - POND[2] - 6), int(POND[0] + POND[2] + 6)):
-        v = pond_px(xx, yy, 0)
-        if v <= 1.0:
-            dep = 1 - v
-            c = mix((92, 168, 210), (52, 110, 170), min(1, dep * 1.4))
-            if (xx + yy * 3) % 23 == 0 and dep > 0.3: c = (180, 226, 246)
-            gp[xx, yy] = c + (255,)
-        elif v <= 1.28:
-            k = h(xx // 3, yy // 3, 9) % 3
-            gp[xx, yy] = [(170, 166, 158), (150, 146, 140), (196, 190, 180)][k] + (255,)
-# 연잎과 갈대
-for (lx, ly) in ((3.2, 34.6), (5.6, 35.4), (4.0, 35.9)):
-    disc(lx * 16, ly * 16, 3, lambda xx, yy: gp.__setitem__((xx, yy), (80, 160, 80, 255)))
-for (rx, ry) in ((1.4, 34.2), (1.6, 35.6), (7.6, 34.0)):
-    for k in range(5):
-        x = int(rx * 16 + k * 2);
-        for yy in range(int(ry * 16) - 6 - (k % 2) * 2, int(ry * 16)):
-            gp[x, yy] = (70, 120, 60, 255) if yy % 3 else (120, 160, 80, 255)
 # 꽃밭 (공원·광장 가장자리)
 def flowerbed(x0, y0, x1, y1, seed):
     r = random.Random(seed)
@@ -281,7 +276,14 @@ def flowerbed(x0, y0, x1, y1, seed):
     d.rectangle([x0 * 16 + 1, y0 * 16 + 1, x0 * 16 + 2, y1 * 16 + 14], fill=(176, 172, 164, 255))
     d.rectangle([x1 * 16 + 13, y0 * 16 + 1, x1 * 16 + 14, y1 * 16 + 14], fill=(160, 156, 148, 255))
 flowerbed(12, 18, 13, 18, 1); flowerbed(42, 18, 43, 18, 2); flowerbed(12, 24, 13, 24, 3); flowerbed(42, 24, 43, 24, 4)
-flowerbed(14, 43, 16, 44, 5); flowerbed(2, 44, 4, 45, 6)
+# 상점가 주차장: 칸 줄과 가운데 화살표
+for y in range(48, 56):
+    for x0, x1 in ((39 * 16 - 4, 41 * 16 + 4), (52 * 16 - 4, 54 * 16 + 4)): d.rectangle([x0, y * 16 - 1, x1, y * 16], fill=(214, 214, 210, 255))
+for x in (39 * 16 - 5, 54 * 16 + 4): d.rectangle([x, 48 * 16 - 1, x, 55 * 16], fill=(214, 214, 210, 255))
+for ax, dn in ((44, True), (48, False)):
+    X, Y = ax * 16 + 8, 51 * 16
+    d.rectangle([X - 1, Y - 10, X + 1, Y + 10], fill=(214, 214, 210, 255))
+    for k in range(6): d.rectangle([X - k, (Y + 15 - k) if dn else (Y - 15 + k), X + k, (Y + 15 - k) if dn else (Y - 15 + k)], fill=(214, 214, 210, 255))
 
 # ======================= 3. 기물 =======================
 BASE = Image.new('RGBA', (PW, PH), (0, 0, 0, 0))
@@ -385,49 +387,45 @@ place(A.mailbox(), 2, 26, key='mailbox', shadow=(5, 2)); place(A.signpost(), 18,
 place(A.trash_bin(), 30, 26, key='trash_bin', shadow=(5, 2)); place(A.hydrant(), 44, 26, key='hydrant', shadow=(4, 2))
 vending(24, 26, (60, 150, 90))
 place(A.phonebooth(), 54, 31, key='phone_booth', shadow=(6, 2)); place(A.bikerack(), 1, 31, key='bike_rack', shadow=(7, 2))
-# ---- 공원 ----
-# 공원 나무: 연못가 버드나무, 소나무, 자작나무, 메타세쿼이아, 느티나무
-PARK_TREES = [(1, 32, 'birch'), (6, 32, 'willow'), (2, 37, 'willow'), (6, 41, 'pine'), (1, 43, 'metasequoia'), (13, 39, 'pine'),
-              (16, 46, 'metasequoia'), (5, 46, 'birch'), (13, 45, 'maple'), (16, 38, 'zelkova')]
-PARK_FN = {'birch': TR.birch, 'willow': TR.willow, 'pine': TR.pine, 'metasequoia': TR.metasequoia,
-           'maple': lambda s: TR.maple(s), 'zelkova': lambda s: TR.zelkova(s)}
-for i, (x, y, k) in enumerate(PARK_TREES):
-    if free(x, y):
-        key = TREE_KEY[k] if k in ('pine', 'birch', 'willow', 'metasequoia', 'maple') else 'tree'
-        place(PARK_FN[k](i * 5 + 1), x, y, key=key, shadow=(15, 5))
-for i, (x, y) in enumerate(((8, 33), (3, 41), (15, 43), (7, 44), (12, 46), (1, 45))):
-    if free(x, y): place(A.shrub(i, flowers=[None, (250, 120, 160), (250, 220, 60)][i % 3]), x, y, key='bush', shadow=(7, 3))
-place(A.bench(True), 6, 37, 2, 1, key='bench'); place(A.bench(False), 11, 42, 2, 1, key='bench')
-place(A.bench(True), 3, 38, 2, 1, key='bench') if False else None
-lamp(8, 40); lamp(13, 42)
-vending(7, 31) if False else None
-place(A.vending((60, 150, 90)), 11, 38, key='vending', shadow=(7, 3))
-place(A.trash_bin(), 8, 43, key='trash_bin', shadow=(5, 2))
-# 연못: 막힌 칸
-for yy in range(33, 37):
-    for xx in range(1, 8):
-        cx, cy, rx, ry = POND
-        if ((xx * 16 + 8 - cx) / rx) ** 2 + ((yy * 16 + 8 - cy) / ry) ** 2 <= 1.0:
-            OBJ_KEY[yy][xx] = 'pond'; SOLID[yy][xx] = True; TER[yy][xx] = 'o'
-# 공사장: 가림막 둘레, 안에 장비
-fence = A.fence_panel()
-for x in range(11, 18):
-    for y in range(32, 38):
-        if (y in (32, 37) or x in (11, 17)) and not (y == 37 and x == 14):
-            place(fence, x, y, key='site_fence', shadow=None)
-place(A.site('barrier'), 14, 37, key='barrier', shadow=(6, 2))
-place(A.excavator(), 12, 34, 2, 1, key='excavator', shadow=(14, 3))
-place(A.site('sandpile'), 15, 34, key='sand_pile', shadow=(7, 2)); place(A.site('pipes'), 16, 35, key='pipes', shadow=None) if False else None
-place(A.site('pipes'), 15, 36, key='pipes', shadow=(6, 2)); place(A.site('mixer'), 12, 36, key='mixer', shadow=(6, 2))
-place(A.site('toilet'), 16, 33, key='porta_toilet', shadow=(6, 2)); place(A.cone(), 13, 33, key='cone', shadow=(4, 2))
-place(A.site('csign'), 16, 38, key='site_sign', shadow=(5, 2)) if free(16, 38) else None
+# ---- 상점가 (12-27) ----
+sys.path.insert(0, '/home/claude/shattered-pixel-dungeon/tools/art-src/market')
+import market_art as MA
+def tree_at(x, y, k, seed):
+    G.alpha_composite(grate, (x * 16, y * 16))
+    fn = {'ginkgo': TR.ginkgo, 'ginkgo_gold': lambda q: TR.ginkgo(q, True), 'cherry': TR.cherry, 'maple': TR.maple, 'zelkova': TR.zelkova, 'pine': TR.pine, 'birch': TR.birch, 'metasequoia': TR.metasequoia, 'willow': TR.willow}[k]
+    place(fn(seed), x, y, key=TREE_KEY[k], shadow=(13, 4))
+def goods(fn, x, y, key): place(fn(), x, y, key=key, shadow=(7, 3))
+# 광장: 가게 앞 진열, 나무 둘레 벤치, 화단
+goods(lambda: MA.crate('orange'), 1, 41, 'fruit_stand'); goods(lambda: MA.crate('watermelon'), 2, 41, 'fruit_stand'); goods(lambda: MA.crate('apple'), 7, 41, 'fruit_stand')
+goods(MA.gumball, 12, 41, 'gumball'); goods(MA.giant_lolly, 18, 41, 'giant_lolly')
+tree_at(4, 45, 'cherry', 3); tree_at(15, 45, 'cherry', 8)
+place(A.bench(True), 1, 44, 2, 1, key='bench'); place(A.bench(True), 6, 44, 2, 1, key='bench'); place(A.bench(True), 17, 44, 2, 1, key='bench')
+place(A.planter_box(11), 1, 46, 2, 1, key='planter'); place(A.planter_box(12), 7, 46, 2, 1, key='planter'); place(A.planter_box(13), 17, 46, 2, 1, key='planter')
+place(TR.topiary(5), 10, 44, key='planter_tree', shadow=(12, 3))
+place(A.menu_board(), 9, 41, key='menu_board', shadow=(5, 2)) if False else None
+lamp(11, 46); place(A.trash_bin(), 10, 46, key='trash_bin', shadow=(5, 2)); place(A.signpost(), 11, 42, key='signpost', shadow=(4, 2))
+# 거리: 가로수·가로등·벤치 (아랫줄), 가게 앞 입간판과 야외 탁자
+for x, k, sd in ((3, 'zelkova', 5), (10, 'maple', 4), (17, 'ginkgo_gold', 6), (24, 'cherry', 12), (31, 'pine', 3), (38, 'metasequoia', 2), (45, 'birch', 7), (52, 'willow', 4)): tree_at(x, 60, k, sd)
+for x in (7, 21, 35, 49): lamp(x, 60)
+for x in (5, 12, 19, 26, 33, 41, 47): place(A.bench(False), x, 60, 2, 1, key='bench') if free(x, 60) and free(x + 1, 60) else None
+for i, (x, y) in enumerate(((1, 58), (7, 58))): place(A.plastic_table(i * 2), x, y, 2, 1, key='plastic_table', shadow=(14, 3))
+place(A.menu_board(), 7, 56, key='menu_board', shadow=(5, 2)); place(A.menu_board((255, 220, 120)), 21, 56, key='menu_board', shadow=(5, 2)); place(A.menu_board(), 32, 56, key='menu_board', shadow=(5, 2))
+place(A.planter_box(21), 1, 56, 2, 1, key='planter'); place(A.planter_box(22), 23, 56, 2, 1, key='planter'); place(A.planter_box(23), 26, 56, 2, 1, key='planter')
+vending(14, 56, (60, 150, 90)); place(A.trash_bin(), 15, 56, key='trash_bin', shadow=(5, 2)); place(A.scooter(), 35, 56, key='scooter', shadow=(7, 2)); place(A.boxes(), 34, 56, key='boxes', shadow=(7, 2))
+place(A.bikerack(), 37, 57, key='bike_rack', shadow=(7, 2)) if free(37, 57) else None
+place(A.recycle(), 54, 60, key='recycle_bins', shadow=(7, 2)); place(A.phonebooth(), 54, 57, key='phone_booth', shadow=(6, 2))
+# 주차장: 차 다섯, 정산기, 라바콘
+for (x, y, col, right) in ((39, 48, (206, 60, 56), True), (39, 50, (240, 240, 236), True), (39, 53, (70, 110, 200), True), (52, 49, (64, 68, 80), False), (52, 52, (236, 186, 70), False)):
+    place(A.car(col, right), x, y, 2, 1, key='parked_car', shadow=(14, 4))
+place(A.paymachine(), 38, 55, key='pay_machine', shadow=(5, 2)) if free(38, 55) else None
+place(A.cone(), 54, 55, key='cone', shadow=(4, 2)); place(A.cone(), 52, 55, key='cone', shadow=(4, 2)); place(A.lamp(), 46, 47, key='lamp', shadow=(4, 2), dx=-3)
 # 생울타리 (이어진 덤불)
 def hedge_col(x, y0, y1, gaps=()):
     for y in range(y0, y1 + 1):
         if y in gaps: continue
         img = A.shrub(x * 31 + y, base=(52, 124, 58))
         place(img, x, y, key='hedge', shadow=None, dy=1)
-hedge_col(18, 33, 46); hedge_col(37, 33, 46)
+hedge_col(37, 33, 55)
 # ---- 영화관 앞 ----
 import cinema_art as CA
 place(CA.lightbox(0), 24, 31, key='movie_poster', shadow=(7, 2)); place(CA.lightbox(1), 31, 31, key='movie_poster', shadow=(7, 2))
@@ -473,6 +471,20 @@ def lights(x0, y0, x1, y1, sag):
 for (yy) in (37, 42):
     lights(38 * 16 + 3, yy * 16 - 22, 54 * 16 + 3, yy * 16 - 22, 12)
 
+# 상점가: 골목 입구 간판 아치와 줄전구 (위층)
+def arch():
+    g = MA.G(64, 34)
+    g.rect(2, 8, 5, 33, 'P'); g.rect(58, 8, 61, 33, 'P'); g.rect(0, 5, 63, 17, 'Z'); g.rect(2, 7, 61, 15, 'z')
+    for x in range(1, 63, 3): g.put(x, 5, 'b'); g.put(x, 17, 'b')
+    CA.FONT.update({'K': ["101", "101", "110", "101", "101"], 'T': ["111", "010", "010", "010", "010"]})
+    CA.text(g, 19, 9, 'MARKET', 'w')
+    for x, c in ((6, 'r'), (10, 'y'), (51, 'g'), (55, 'r')): g.ell(x + 1, 11, 2, 2, c)
+    g.hl(24, 39, 3, 'Z'); g.hl(27, 36, 2, 'Z'); g.hl(29, 34, 1, 'Z'); g.put(31, 2, 'b'); g.put(32, 2, 'b'); g.outline()
+    return RR(g.art(), MM(P=MM2((92, 70, 54), 'cyl', gloss=True), Z=MM2((206, 92, 48), 'hcyl', gloss=True), z=MM2((66, 38, 34), 'flat', edge=False), b=MM2((255, 236, 150), 'even', lo=4, hi=5, edge=False),
+                           w=MM2((255, 248, 226), 'even', lo=4, hi=5, edge=False), r=MM2((230, 60, 60), 'sphere', gloss=True), y=MM2((250, 206, 80), 'sphere', gloss=True), g=MM2((110, 200, 100), 'sphere', gloss=True)))
+TOP.alpha_composite(arch(), (8 * 16, 31 * 16 - 2))
+lights(1 * 16 + 2, 41 * 16 + 2, 19 * 16 - 2, 41 * 16 + 2, 12); lights(1 * 16 + 2, 44 * 16 - 4, 19 * 16 - 2, 44 * 16 - 4, 14)
+for (a, b) in ((1, 12), (12, 14), (14, 25), (25, 37), (37, 55)): lights(a * 16, 56 * 16 + 4, b * 16, 56 * 16 + 4, 9 if b - a > 3 else 2)
 flush()
 # 그림자를 바닥에 합침 (바닥이 있는 곳만)
 SHm = Image.new('RGBA', (PW, PH), (0, 0, 0, 0))
