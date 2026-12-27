@@ -401,7 +401,7 @@ public class YogFragment extends Mob implements ChampionStrike.Struck {
 			w[LEAP] = 2;
 			w[BREAK] = collapseCD <= 0 ? 4 : 0;
 		}
-		w[FIELD] = fieldCD <= 0 ? 4 : 0;
+		w[FIELD] = fieldCD <= 0 && level() != null ? 4 : 0;
 		return w;
 	}
 
@@ -720,6 +720,7 @@ public class YogFragment extends Mob implements ChampionStrike.Struck {
 			if (Dungeon.level.heroFOV[cell]){
 				CellEmitter.get( cell ).burst( ShadowParticle.UP, 12 );
 			}
+			e.speak();
 		}
 		int[] us = new int[used.size()];
 		for (int i = 0; i < us.length; i++) us[i] = used.get( i );
