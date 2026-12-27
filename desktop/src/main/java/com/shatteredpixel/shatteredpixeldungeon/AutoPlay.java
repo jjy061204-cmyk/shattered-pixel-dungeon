@@ -85,6 +85,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		list.add( new Sc( "p03_bow3", 3, null, false, "bow3" ) );
 		list.add( new Sc( "p03_glad", 3, null, false, "glad" ) );
 		list.add( new Sc( "p03_craft", 3, null, false, "craft" ) );
+		list.add( new Sc( "n03_foods", 3, null, false, "foods" ) );
 		list.add( new Sc( "p03_arms", 3, null, false, "arms" ) );
 		list.add( new Sc( "p03_synth", 3, null, false, "synth" ) );
 		list.add( new Sc( "p03_relic", 3, null, false, "relic" ) );
@@ -127,7 +128,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		SPDSettings.intro( false );
 		SPDSettings.language( Languages.KOREAN );
 		SPDSettings.challenges( Challenges.INVERTED_DUNGEON );
-		if (!list.isEmpty() && list.get( 0 ).kind.matches( "city|champ|dark|trick|book|start|shop|coin|msub|thrower|bows|bowfx|bow3|glad|craft|devbow|arms|synth|relic|wands|oil|oilshop|joseon|vmonkey|robe|text|magus|water|manapot|mageelem|knight|twin|knightpx|dev|lag|splash|anotherui|powers|omens|arts4|evo|market|rift" )){ cfg.setWindowedMode( 675, 1500 ); SPDSettings.put( SPDSettings.KEY_FULLSCREEN, false ); SPDSettings.scale( 5 ); SPDSettings.interfaceSize( 0 ); }   //세로 휴대폰 화면 (135x300칸)
+		if (!list.isEmpty() && list.get( 0 ).kind.matches( "city|champ|dark|trick|book|start|shop|coin|msub|thrower|bows|bowfx|bow3|glad|craft|foods|devbow|arms|synth|relic|wands|oil|oilshop|joseon|vmonkey|robe|text|magus|water|manapot|mageelem|knight|twin|knightpx|dev|lag|splash|anotherui|powers|omens|arts4|evo|market|rift" )){ cfg.setWindowedMode( 675, 1500 ); SPDSettings.put( SPDSettings.KEY_FULLSCREEN, false ); SPDSettings.scale( 5 ); SPDSettings.interfaceSize( 0 ); }   //세로 휴대폰 화면 (135x300칸)
 		else cfg.setWindowedMode( 900, 720 );
 		cfg.disableAudio( true );
 		new Lwjgl3Application( new AutoPlay(), cfg );
@@ -282,7 +283,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		Sc s = list.get( idx ); Hero h = Dungeon.hero;
 		while (h.lvl < s.p + 3) h.earnExp( h.maxExp(), AutoPlay.class );
 		h.STR = 20;
-		if (s.kind.matches( "magus|water|stars|manapot|mageelem|knight|twin|dev|key|lag|powers|omens|arts4|evo|market|rift|lantern" )){ log( "START " + s.name + " " + Dungeon.level.getClass().getSimpleName() + " 도전=" + Dungeon.challenges ); return; }
+		if (s.kind.matches( "magus|water|stars|manapot|mageelem|knight|twin|dev|key|lag|powers|omens|arts4|evo|market|foods|rift|lantern" )){ log( "START " + s.name + " " + Dungeon.level.getClass().getSimpleName() + " 도전=" + Dungeon.challenges ); return; }
 		int up = s.p / 3;
 		MeleeWeapon w = s.p <= 6 ? new Sword() : s.p <= 11 ? new Longsword() : new Greatsword();
 		Armor ar = s.p <= 6 ? new MailArmor() : s.p <= 11 ? new ScaleArmor() : new PlateArmor();
@@ -935,7 +936,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		//저장
 		if (xs == ++k){ CraftedWand w = CraftedWand.of( WandPart.MISSILE, WandPart.EARTH, WandPart.BLAST, WandPart.LIGHTNING ); w.identify(); w.level( 4 ); w.curCharges = 5; Bundle b = new Bundle(); b.put( "w", w ); b.put( "k", ck ); CraftedWand r = (CraftedWand) b.get( "w" ); com.shatteredpixel.shatteredpixeldungeon.items.wands.WandKit kr = (com.shatteredpixel.shatteredpixeldungeon.items.wands.WandKit) b.get( "k" ); check( r.base == w.base && r.ornament == w.ornament && r.ornament2 == w.ornament2 && r.magic == w.magic && r.level() == 4 && r.curCharges == 5 && r.maxCharges == w.maxCharges && r.image() == w.image(), "저장: " + r.name() + " " + r.status() ); check( kr.total() == ck.total(), "세공 도구 저장 " + kr.total() );
 			MagesStaff st = h.belongings.getItem( MagesStaff.class ); ck.fill(); ck.craft( h, st, WandPart.values()[4], null, null, WandPart.values()[2] ); h.ready = true; b = new Bundle(); b.put( "s", st ); MagesStaff sr = (MagesStaff) b.get( "s" ); check( sr.name().equals( st.name() ) && sr.status().equals( st.status() ), "지팡이 저장: " + sr.name() + " " + sr.status() ); CraftedWand up = CraftedWand.of( WandPart.FIRE, null, null, WandPart.LIGHTNING ); up.identify(); up.collect(); info( up ); return; }
-		if (xs == ++k){ snap( "info" ); show( new com.shatteredpixel.shatteredpixeldungeon.windows.WndUpgrade( null, h.belongings.getItem( MagesStaff.class ), false ) ); return; }
+		if (xs == ++k){ snap( "info" ); show( new com.shatteredpixel.shatteredpixeldungeon.windows.WndUpgrade( new ScrollOfUpgrade(), h.belongings.getItem( MagesStaff.class ), false ) ); return; }
 		if (xs == ++k){ snap( "upgrade" ); info( h.belongings.getItem( MagesStaff.class ) ); return; }
 		if (xs == ++k){ snap( "staff" ); for (Item i : new ArrayList<>( h.belongings.backpack.items )) if (i instanceof Wand) i.detachAll( h.belongings.backpack ); for (int i = 0; i < 12; i++){ CraftedWand w = CraftedWand.of( V[(i * 5) % 13], i % 4 == 0 ? null : V[new int[]{ 0, 1, 3, 7, 8, 9, 11, 12 }[i % 8]], null, V[(i * 3 + 1) % 13] ); w.identify(); w.collect(); } show( new com.shatteredpixel.shatteredpixeldungeon.windows.WndBag( h.belongings.backpack ) ); return; }
 		if (xs == ++k){ snap( "bag" ); for (Item i : new ArrayList<>( h.belongings.backpack.items )) if (i instanceof Wand) i.detachAll( h.belongings.backpack ); Gdx.graphics.setWindowedMode( 2000, 900 ); waitUntil += 5000; return; }
@@ -1785,6 +1786,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		if (s.kind.equals( "lantern" )){ lanternStep( h ); return; }
 		if (s.kind.equals( "evo" )){ evoStep( h ); return; }
 		if (s.kind.equals( "market" )){ marketStep( h ); return; }
+		if (s.kind.equals( "foods" )){ foodsStep( h ); return; }
 		if (s.kind.equals( "rift" )){ riftStep( h ); return; }
 		if (s.kind.equals( "arts4" )){ if (AnotherMode.isSummoner( h )) summonArtsStep( h ); else tamerArtsStep( h ); return; }
 		if (s.kind.equals( "knight" )){ knightStep( h ); return; }
@@ -3002,6 +3004,30 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		if (maS == ++k){ check( l instanceof com.shatteredpixel.shatteredpixeldungeon.levels.ModernLevel && h.pos == 9 + 43 * w && keeper( com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.ModernClerk.Shop.CHICKEN ).counts.toString().equals( maLeft ), "이어 하기: 같은 자리 " + h.pos % w + "," + h.pos / w + " 치킨집 재고 " + maLeft + " = " + keeper( com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.ModernClerk.Shop.CHICKEN ).counts ); shot( "again", 1 ); Field f = com.shatteredpixel.shatteredpixeldungeon.levels.ModernLevel.class.getDeclaredField( "cityVersion" ); f.setAccessible( true ); f.setInt( l, 2 ); reload(); return; }
 		if (maS == ++k){ int n = 0; for (com.shatteredpixel.shatteredpixeldungeon.items.Heap z : l.heaps.valueList()) for (Item i : z.items) if (i instanceof com.shatteredpixel.shatteredpixeldungeon.items.modern.Apple) n += i.quantity(); check( l instanceof com.shatteredpixel.shatteredpixeldungeon.levels.ModernLevel && !((com.shatteredpixel.shatteredpixeldungeon.levels.ModernLevel) l).outdated() && l.passable[h.pos] && n == 7, "예전 판 도시 → 새 도시: 선 자리 " + h.pos % w + "," + h.pos / w + " 두고 온 사과 " + n ); shot( "renew", 1 ); return; }
 		log( "MARKET 문제 " + pBad ); finishAll();
+	}
+	//현대 도시 음식 60종 (12-28): 가게마다 몇 가지인지, 메뉴판, 하나씩 사 먹기, 도감 글
+	void foodsStep( Hero h ) throws Exception {
+		waitUntil = System.currentTimeMillis() + 700; lastReal = System.currentTimeMillis(); maS++; int k = 0; Level l = Dungeon.level; if (h.buff( Hunger.class ) != null) h.buff( Hunger.class ).satisfy( 100 );
+		com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.ModernClerk.Shop[] S = com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.ModernClerk.Shop.values();
+		if (maS == ++k){ Gdx.graphics.setWindowedMode( 675, 1500 ); waitUntil += 4000; h.lvl = 12; h.updateHT( true ); h.HP = h.HT; return; }
+		if (maS == ++k){ Level.beforeTransition(); InterlevelScene.mode = InterlevelScene.Mode.RETURN; InterlevelScene.returnDepth = Dungeon.depth; InterlevelScene.returnBranch = com.shatteredpixel.shatteredpixeldungeon.levels.ModernLevel.BRANCH; InterlevelScene.returnPos = -1; Game.switchScene( InterlevelScene.class ); waitUntil += 6000; return; }
+		if (maS == ++k){ int all = 0; for (com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.ModernClerk.Shop t : S){ com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.ModernClerk c = keeper( t ); if (c == null) continue; int n = 0, f = 0; String r = ""; for (Item i : c.stock){ if (i instanceof com.shatteredpixel.shatteredpixeldungeon.items.food.Food) f++; if (i.getClass().getName().contains( "ModernFoods" )){ n++; r += " " + i.name(); if (i.name().contains( "!!!" ) || i.desc().contains( "!!!" ) || Messages.get( i, "eat_msg" ).contains( "!!!" ) || Messages.get( i, "discover_hint" ).contains( "!!!" )) r += "(글 없음!)"; } } all += n; if (f > 0) check( n >= 5 && !r.contains( "!)" ), "가게 " + t + " 음식 " + f + "가지, 새 음식 " + n + ":" + r ); }
+			check( all == 60, "새 음식 모두 " + all ); com.shatteredpixel.shatteredpixeldungeon.items.modern.ModernCoin.give( 9000 ); maI = maJ = 0; return; }
+		if (maS == ++k){ if (maI >= S.length){ maI = 0; closeAll(); return; } com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.ModernClerk c = keeper( S[maI] ); boolean food = false; if (c != null) for (Item i : c.stock) if (i.getClass().getName().contains( "ModernFoods" )) food = true; if (!food){ maI++; maS--; waitUntil = 0; return; }
+			if (maPhase == 0){ closeAll(); c.openShop( null ); maPhase = 1; } else { snap( "shop_" + S[maI].name().toLowerCase() ); maPhase = 0; maI++; } maS--; return; }
+		if (maS == ++k){
+			if (maI >= S.length){ check( maHp.size() == 60, "사 먹은 새 음식 " + maHp.size() ); return; }
+			com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.ModernClerk c = keeper( S[maI] ); if (c == null || maJ >= c.stock.size()){ maI++; maJ = 0; maS--; waitUntil = 0; return; }
+			Item p = c.stock.get( maJ++ ); maS--; if (!p.getClass().getName().contains( "ModernFoods" )){ waitUntil = 0; return; }
+			boolean ok = c.buy( maJ - 1, 1 ); Item got = h.belongings.getItem( p.getClass() ); for (Buff b : h.buffs().toArray( new Buff[0] )) if (b.type != Buff.buffType.NEUTRAL && !(b instanceof Hunger)) b.detach(); Barkskin bk = h.buff( Barkskin.class ); if (bk != null) bk.detach();
+			h.HP = h.HT / 3; Hunger hu = Buff.affect( h, Hunger.class ); hu.affectHunger( -350 ); int hp = h.HP, hun = hu.hunger(); Buff.affect( h, Burning.class ).reignite( h ); Buff.affect( h, Weakness.class, 20f ); Buff.affect( h, Vertigo.class, 20f ); Buff.affect( h, Blindness.class, 20f ); Buff.affect( h, Chill.class, 5f ); Buff.affect( h, Slow.class, 9f ); Buff.affect( h, Ooze.class ).set( 9 ); Buff.affect( h, Poison.class ).set( 9 ); Buff.affect( h, Bleeding.class ).set( 5 );
+			String b0 = buffsOf( h ); Field cd = Actor.class.getDeclaredField( "time" ); cd.setAccessible( true ); float before = cd.getFloat( h ); if (got != null) got.execute( h, com.shatteredpixel.shatteredpixeldungeon.items.food.Food.AC_EAT ); float spent = cd.getFloat( h ) - before; maHp.put( p.getClass(), 1f ); String gone = ""; for (String z : b0.trim().split( " " )) if (!buffsOf( h ).contains( z )) gone += " " + z; String neu = ""; for (Buff b : h.buffs()) if (b.type == Buff.buffType.POSITIVE || b instanceof Barkskin) neu += " " + b.name();
+			check( ok && got != null && hu.hunger() < hun, p.name() + " " + p.value() + "코인 체력+" + (h.HP - hp) + " 배고픔-" + (hun - hu.hunger()) + " 턴 " + spent + " 얻음" + neu + " 방어막 " + h.shielding() + " 없앰" + gone ); if (got != null) got.detachAll( h.belongings.backpack ); for (Buff b : h.buffs().toArray( new Buff[0] )) if (b.type != Buff.buffType.NEUTRAL && !(b instanceof Hunger)) b.detach(); h.HP = h.HT; waitUntil = System.currentTimeMillis() + 900; return; }
+		if (maS == ++k){ int n = 0; for (Class c : maHp.keySet()){ if (n++ < 20) ((Item) Reflection.newInstance( c )).collect(); } show( new com.shatteredpixel.shatteredpixeldungeon.windows.WndBag( h.belongings.backpack ) ); return; }
+		if (maS == ++k){ snap( "bag" ); info( new com.shatteredpixel.shatteredpixeldungeon.items.modern.ModernFoods.JellyBeans() ); return; }
+		if (maS == ++k){ snap( "info" ); info( new com.shatteredpixel.shatteredpixeldungeon.items.modern.ModernFoods.PajeonKit() ); return; }
+		if (maS == ++k){ snap( "info2" ); return; }
+		log( "FOODS 문제 " + pBad ); finishAll();
 	}
 	int maPhase = 0; String maLeft = ""; ArrayList<Integer> maCells = new ArrayList<>(); ArrayList<String> maNames = new ArrayList<>();
 	static boolean ItemSpriteSheet_isMarket( int img ){ return img / 16 >= 57 && img / 16 <= 58; }
