@@ -14,6 +14,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.ModernClerk;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.items.modern.ModernCoin;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
+import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite;
 import com.shatteredpixel.shatteredpixeldungeon.ui.RedButton;
@@ -25,7 +26,8 @@ import com.watabou.noosa.audio.Sample;
 //상품 하나를 눌렀을 때: 설명, 개수 고르기(- / + / 최대), 합계, 결제
 public class WndModernBuy extends Window {
 
-	private static final int WIDTH = 120;
+	private static final int WIDTH_MAX = 120;
+	private final int WIDTH;
 
 	private final ModernClerk clerk;
 	private final int index;
@@ -39,6 +41,7 @@ public class WndModernBuy extends Window {
 
 	public WndModernBuy( ModernClerk clerk, int index, WndModernShop owner ){
 		super();
+		WIDTH = (int) Math.min( WIDTH_MAX, PixelScene.uiCamera.width - chrome.marginHor() );
 		this.clerk = clerk;
 		this.index = index;
 		this.owner = owner;
@@ -64,6 +67,22 @@ public class WndModernBuy extends Window {
 			d.setPos( 0, pos );
 			add( d );
 			pos = d.bottom() + 4;
+		}
+
+		//햄버거: 세트로 바꿔 사기
+		if (clerk.sellsSet( index )){
+			RedButton set = new RedButton( clerk.txt( "set_button" ), 7 ){
+				@Override
+				protected void onClick() {
+					hide();
+					GameScene.show( new WndBurgerSet( WndModernBuy.this.clerk, WndModernBuy.this.index, WndModernBuy.this.owner ) );
+				}
+			};
+			set.icon( new ItemSprite( com.shatteredpixel.shatteredpixeldungeon.items.modern.BurgerSet.imageOf(
+					com.shatteredpixel.shatteredpixeldungeon.items.modern.BurgerSet.kindOf( item ) ) ) );
+			set.setRect( 0, pos, WIDTH, 20 );
+			add( set );
+			pos += 24;
 		}
 
 		ColorBlock line = new ColorBlock( WIDTH, 1, 0xFF8A7A6A );
@@ -112,14 +131,14 @@ public class WndModernBuy extends Window {
 			}
 		};
 		pay.icon( new ItemSprite( com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet.MODERN_COIN ) );
-		pay.setRect( 0, pos, WIDTH * 2 / 3 - 1, 18 );
+		pay.setRect( 0, pos, WIDTH - 34, 18 );
 		add( pay );
 
 		RedButton cancel = new RedButton( clerk.txt( "cancel" ) ){
 			@Override
 			protected void onClick() { hide(); }
 		};
-		cancel.setRect( WIDTH * 2 / 3 + 1, pos, WIDTH - WIDTH * 2 / 3 - 1, 18 );
+		cancel.setRect( WIDTH - 32, pos, 32, 18 );
 		add( cancel );
 		pos += 18;
 
@@ -133,9 +152,9 @@ public class WndModernBuy extends Window {
 	private void setAmount( int n ){
 		int stock = clerk.count( index );
 		amount = Math.max( 1, Math.min( n, Math.max( 1, stock ) ) );
-		boolean oneplus = clerk.deal( index ) == ModernClerk.DEAL_ONE_PLUS_ONE;
+		int get = clerk.gets( index, amount );
 
-		amountText.text( clerk.txt( oneplus ? "amount_1p1" : "amount", amount, amount * 2 ) );
+		amountText.text( clerk.txt( get > amount ? "amount_1p1" : "amount", amount, get ) );
 		amountText.setPos( 21 + (44 - amountText.width()) / 2f, amountPos + (16 - amountText.height()) / 2f );
 		PixelScene.align( amountText );
 

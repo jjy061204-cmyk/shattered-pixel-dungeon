@@ -271,6 +271,17 @@ public class ItemSprite extends MovieClip {
 			perspectiveRaise = 5 / 16f;
 			return;
 		}
+		if (FoodSheet.has( image )){
+			//모드: 현대 도시 음식·편의점 상품. 32칸 도트를 0.5배로
+			texture = TextureCache.get( Assets.Sprites.ITEMS_FOOD );
+			hdAnim = -1;
+			frame( FoodSheet.rect( image ) );
+			width = width * FoodSheet.SCALE;
+			height = height * FoodSheet.SCALE;
+			updateVertices();
+			perspectiveRaise = (height < 8f ? 5 + 8 - height : 5) / 16f;
+			return;
+		}
 		if (ItemSpriteSheet.HD.has( image )){
 			//모드: 큰 그림(24x24 등)을 16x16 자리에 그려서 더 촘촘하게 보이게 함
 			texture = TextureCache.get( Assets.Sprites.ITEMS_HD );

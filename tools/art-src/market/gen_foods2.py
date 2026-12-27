@@ -1,10 +1,10 @@
-# 현대 도시 음식 60종 (12-28): 표 하나에서 코드(items/modern/ModernFoods.java)와 문구를 만듦. 그림은 market_items2.py
+# 현대 도시 음식 105종 (12-28, F 60종 + 편의점 상품 G 45종): 표 하나에서 코드(items/modern/ModernFoods.java)와 문구를 만듦. 그림은 food1~5.py → food_sheet.py (예전 1배 그림은 market_items2.py)
 #   python3 gen_foods2.py          → ModernFoods.java · 문구(이미 있는 문구는 건드리지 않음 — 문구를 고칠 땐 properties를 바로 고칠 것)
 #   python3 gen_foods2.py lines    → ItemSpriteSheet·Catalog·ModernLevel에 넣을 줄을 찍음
 import os, sys, re
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '..', '..', '..', 'core', 'src', 'main')
 JAVA = os.path.join(ROOT, 'java', 'com', 'shatteredpixel', 'shatteredpixeldungeon'); MSG = os.path.join(ROOT, 'assets', 'messages', 'items')
-SHOPS = [('CONVENIENCE', '가게', 'in the shops of the modern world'), ('CAFE', '카페', 'at the cafe in the modern world'), ('TTEOKBOKKI', '먹자골목 분식 노점', 'at the tteokbokki stall in the modern world'),
+SHOPS = [('CONVENIENCE', '편의점', 'at the convenience store in the modern world'), ('CAFE', '카페', 'at the cafe in the modern world'), ('TTEOKBOKKI', '먹자골목 분식 노점', 'at the tteokbokki stall in the modern world'),
          ('FISHBREAD', '먹자골목 붕어빵 노점', 'at the fish bread stall in the modern world'), ('SKEWER', '먹자골목 꼬치 노점', 'at the skewer stall in the modern world'), ('POTATO', '먹자골목 군고구마 노점', 'at the roast sweet potato stall in the modern world'),
          ('CONCESSION', '영화관 매점', 'at the cinema concession stand in the modern world'), ('CHICKEN', '치킨집', 'at the fried chicken shop in the modern world'), ('FRUIT', '과일가게', 'at the fruit shop in the modern world'),
          ('CANDY', '사탕가게', 'at the candy shop in the modern world'), ('BURGER', '패스트푸드점', 'at the burger joint in the modern world'), ('MEALKIT', '밀키트 가게', 'at the meal kit store in the modern world')]
@@ -32,7 +32,7 @@ F = [
  ('SeedHotteok', 170, 14, '', 'food', 2, 5, 'heal8 stamina10', '씨앗호떡', '기름에 튀기듯 구운 호떡의 배를 갈라 해바라기씨와 호박씨를 가득 채웠습니다.', '당신은 씨앗호떡을 씨앗 한 알까지 털어 먹었다!', 'seed hotteok', 'A pancake fried in plenty of oil, split open and stuffed with sunflower and pumpkin seeds.', 'You eat the hotteok down to the last seed!'),
  ('RicecakeSkewer', 120, 9, 'q', 'food', 3, 6, 'phys3,4', '떡꼬치', '튀긴 떡에 새콤달콤한 고추장 양념을 바른 꼬치입니다.', '쫀득! 당신은 떡꼬치의 양념을 입가에 묻혔다.', 'rice cake skewer', 'Fried rice cakes on a stick, brushed with a sweet and tangy chili glaze.', 'Chewy! You get sauce all over your mouth.'),
  ('LambSkewer', 160, 15, '', 'food', 2, 5, 'adren4', '양꼬치', '숯불에 구워 쯔란과 고춧가루를 뿌린 양고기 꼬치입니다. 멀리서도 냄새로 알 수 있습니다.', '당신은 양꼬치를 쯔란에 굴려 먹었다. 힘이 솟는다!', 'lamb skewer', 'Charcoal-grilled lamb dusted with cumin and chili. You can smell it from a block away.', 'You roll the lamb in cumin. Your strength surges!'),
- ('HeartSkewer', 100, 10, 'q', 'food', 3, 6, 'cureBleeding heal6', '염통꼬치', '닭 염통을 꿰어 매콤하게 구운 꼬치입니다. 하나에 다섯 개씩 꽂혀 있습니다.', '당신은 염통을 하나씩 빼 먹었다. 심장이 튼튼해지는 기분이다.', 'chicken heart skewer', 'Spicy grilled chicken hearts, five to a stick.', 'You pull the hearts off one by one. Your own feels stronger.'),
+ ('BaconTomatoSkewer', 120, 11, 'q', 'food', 3, 6, 'cureBleeding heal6', '토마토 베이컨 꼬치', '방울토마토를 베이컨으로 하나씩 감싸 구운 꼬치입니다. 토마토 속은 겉보기보다 훨씬 뜨겁습니다.', '톡! 앗 뜨거워! 뜨거운 토마토즙이 짭짤한 베이컨과 섞인다.', 'bacon tomato skewer', 'Cherry tomatoes wrapped in bacon and grilled on a stick. They are far hotter inside than they look.', 'Pop! Ouch, hot! The juice mixes with the salty bacon.'),
  ('ShrimpSkewer', 130, 14, '', 'food', 2, 5, 'shield10', '새우꼬치', '통통한 새우를 꿰어 소금을 뿌려 구운 꼬치입니다. 껍질째 먹어도 됩니다.', '톡! 새우 살이 탱글탱글하다.', 'shrimp skewer', 'Plump shrimp grilled with salt. You can eat them shell and all.', 'Pop! The shrimp is springy and sweet.'),
  ('PorkSkewer', 170, 14, '', 'food', 2, 5, 'heal10', '삼겹 대파꼬치', '대파와 삼겹살을 번갈아 꿰어 구운 꼬치입니다. 파에서 단맛이 배어 나옵니다.', '당신은 대파와 고기를 한입에 넣었다. 완벽한 짝이다.', 'pork and scallion skewer', 'Pork belly and scallion, threaded in turns and grilled. The scallions turn sweet.', 'You take the pork and scallion in one bite. A perfect pair.'),
  ('GrilledCorn', 160, 10, '', 'food', 3, 6, 'light80', '군옥수수', '버터를 발라 구운 옥수수입니다. 알갱이가 샛노랗게 빛납니다.', '당신은 옥수수를 하모니카처럼 물고 먹었다.', 'grilled corn', 'Corn grilled with butter. The kernels almost glow.', 'You play the corn like a harmonica.'),
@@ -72,6 +72,63 @@ F = [
  ('GalbiKit', 480, 48, 'k', 'kit', 1, 2, 'heal20 adren8', '갈비찜 밀키트', '간장 양념에 재운 갈비와 당근, 밤이 들어 있는 상자입니다. 명절에나 먹던 음식입니다.', '살이 뼈에서 스르르 떨어진다! 온몸에 힘이 솟는다!', 'braised ribs meal kit', 'A box of ribs marinated in soy sauce, with carrots and chestnuts. The kind of dish saved for holidays.', 'The meat slides right off the bone! Strength floods through you!'),
 ]
 assert len(F) == 60
+#편의점 상품 45종 더 (12-28 새벽, 사용자 요청: 실제 편의점처럼 다양하게). 그림은 food5.py → FoodSheet
+G = [
+ # 도시락·밥
+ ('TunaTriangle', 160, 12, 'q', 'rice', 2, 4, 'heal5', '참치마요 삼각김밥', '참치와 마요네즈를 넣은 삼각김밥입니다. 1번, 2번, 3번 차례대로 뜯지 않으면 김이 찢어집니다.', '이번에는 김이 찢어지지 않았다! 작은 승리다.', 'tuna mayo rice triangle', 'A rice triangle filled with tuna and mayonnaise. Unwrap it in the order 1, 2, 3, or the seaweed tears.', 'The seaweed did not tear this time! A small victory.'),
+ ('BibimTriangle', 160, 12, 'q', 'rice', 2, 4, 'fire5', '비빔 삼각김밥', '고추장에 비빈 밥으로 만든 삼각김밥입니다. 김에 붉은 기름이 조금 배어 있습니다.', '맵다! 당신은 물을 같이 사지 않은 것을 후회했다.', 'spicy rice triangle', 'A rice triangle mixed with chili paste. A little red oil has soaked into the seaweed.', 'Spicy! You regret not buying water with it.'),
+ ('CutletBox', 340, 30, '', 'rice', 1, 3, 'heal10 fed20', '돈가스 도시락', '두툼한 돈가스와 밥, 반찬이 칸칸이 담긴 도시락입니다. 단무지가 밥에 노란 물을 들여 놓았습니다.', '당신은 마지막 한 조각의 돈가스를 위해 밥의 양을 조절했다.', 'pork cutlet lunch box', 'A lunch box of thick pork cutlet, rice, and sides. The pickled radish has dyed the rice next to it yellow.', 'You ration the rice to match the very last slice of cutlet.'),
+ ('PorkCupRice', 280, 21, '', 'rice', 2, 4, 'phys3,5', '제육 컵밥', '매콤한 돼지고기 볶음을 밥 위에 얹은 컵밥입니다. 숟가락은 뚜껑 안에 접혀 있습니다.', '당신은 숟가락을 펴다가 부러뜨릴 뻔했다. 밥은 든든하다!', 'spicy pork cup rice', 'Rice in a cup topped with spicy stir-fried pork. A folding spoon hides under the lid.', 'You nearly snap the spoon while unfolding it. A hearty cup!'),
+ ('CannedHam', 200, 18, '', 'rice', 1, 3, 'shield10', '통조림 햄', '짭짤한 햄이 가득 찬 통조림입니다. 명절마다 상자째 오가는 귀한 물건입니다.', '당신은 햄을 통째로 베어 물었다. 언젠가 꼭 해 보고 싶었던 일이다.', 'canned ham', 'A can packed with salty ham. On holidays, people trade these by the box.', 'You bite straight into the whole block. You have always wanted to do that.'),
+ # 컵라면
+ ('JjajangCup', 240, 17, '', 'noodle', 2, 4, 'heal6 fed10', '짜장 컵라면', '물을 따라 버리고 검은 소스에 비벼 먹는 컵라면입니다. 물을 너무 많이 버리면 뻑뻑해집니다.', '당신은 물을 세 숟가락 남기고 버렸다. 완벽하다!', 'black bean cup noodles', 'Cup noodles drained and mixed with black bean sauce. Drain too much and they turn stiff.', 'You leave exactly three spoonfuls of water. Perfect!'),
+ ('UdonCup', 230, 17, '', 'noodle', 2, 4, 'warm heal8', '컵우동', '굵은 면과 유부가 든 컵우동입니다. 국물은 맑고 뜨겁습니다.', '후루룩... 유부가 머금은 국물이 입안에 퍼진다.', 'cup udon', 'Thick noodles and fried tofu in a cup. The broth is clear and scalding.', 'Slurp... The fried tofu releases all the broth it was holding.'),
+ ('FireNoodles', 250, 20, '', 'noodle', 2, 4, 'fire10 haste3', '매운 볶음면', '눈물이 날 만큼 매운 볶음면입니다. 포장지의 불꽃 그림은 과장이 아닙니다.', '크아악! 입에서 불을 뿜을 수 있을 것 같다!', 'fire noodles', 'Stir-fried noodles hot enough to make you cry. The flame on the lid is no exaggeration.', 'Aaargh! You feel like you could breathe fire!'),
+ ('RiceNoodleCup', 210, 16, '', 'noodle', 2, 4, 'curePoison cureVertigo', '컵쌀국수', '맑은 국물에 쌀로 만든 하얀 면을 담은 컵쌀국수입니다. 속이 불편할 때 찾는 사람이 많습니다.', '맑은 국물이 속을 달래 준다. 어지러움도 가라앉는 것 같다.', 'cup rice noodles', 'White rice noodles in a clear broth. A favourite of people with upset stomachs.', 'The clear broth settles your stomach, and the room stops spinning.'),
+ ('CupTteokbokki', 190, 15, '', 'noodle', 2, 4, 'warm phys3,4', '컵떡볶이', '물을 붓고 기다리면 되는 떡볶이입니다. 먹자골목 할머니께는 비밀로 하는 편이 좋습니다.', '쫀득하다! 하지만 노점의 맛에는 미치지 못한다.', 'cup tteokbokki', 'Instant rice cakes; just add hot water. Better not mention it to the old lady at the food alley.', 'Chewy! But it is no match for the food stall.'),
+ # 즉석식품
+ ('FriedDrumstick', 210, 17, '', 'hot', 2, 4, 'heal10', '닭다리 튀김', '계산대 옆 따뜻한 진열장에서 꺼낸 닭다리입니다. 기름종이 너머로 온기가 느껴집니다.', '당신은 닭다리를 뼈만 남기고 깨끗이 발라 먹었다.', 'fried drumstick', 'A drumstick from the heated case by the counter. You can feel its warmth through the paper.', 'You leave nothing but a clean bone.'),
+ ('GrilledSausage', 150, 13, 'q', 'hot', 2, 5, 'phys2,5', '소시지 꼬치', '빙글빙글 도는 기계 위에서 구운 굵은 소시지입니다. 하루 종일 돌고 있던 것은 아니라고 합니다.', '뽀득! 껍질이 터지며 육즙이 흘러나온다!', 'grilled sausage', 'A fat sausage grilled on rotating rollers. The clerk swears it has not been spinning all day.', 'Snap! The skin bursts and the juice runs out!'),
+ ('CheeseCorndog', 200, 16, '', 'hot', 2, 4, 'heal7 fed10', '치즈 핫도그', '소시지와 치즈를 반씩 꽂아 튀긴 핫도그입니다. 설탕을 뿌릴지 말지는 당신의 자유입니다.', '쭈욱! 당신은 치즈를 팔 길이만큼 늘였다.', 'cheese corn dog', 'Half sausage, half cheese, deep-fried on a stick. Whether to add sugar is up to you.', 'You stretch the cheese as far as your arm can reach!'),
+ ('SmokedChicken', 170, 19, '', 'hot', 1, 4, 'phys4,6', '훈제 닭가슴살', '진공 포장된 닭가슴살입니다. 뒷면에 적힌 단백질 함량이 앞면의 이름보다 큽니다.', '퍽퍽하다. 하지만 근육이 기뻐하는 것 같다!', 'smoked chicken breast', 'Vacuum-packed chicken breast. The protein count on the back is printed larger than the name.', 'Dry. But your muscles seem delighted!'),
+ ('MeatBun', 170, 13, '', 'hot', 2, 5, 'warm shield6', '고기 호빵', '돼지고기와 채소로 속을 채운 호빵입니다. 팥 호빵과 헷갈리지 않게 꼭대기에 점을 찍어 두었습니다.', '점이 찍힌 것이 고기였다. 이번에는 제대로 골랐다!', 'meat bun', 'A steamed bun filled with pork and vegetables. A dot on top tells it apart from the red bean ones.', 'The dotted one is meat. You picked right this time!'),
+ ('FishcakeCup', 140, 13, '', 'hot', 2, 4, 'warm cureSlow heal4', '컵어묵', '따끈한 국물에 어묵을 담은 컵입니다. 국물은 얼마든지 더 부어 줍니다.', '당신은 국물을 두 번 더 받아 마셨다. 언 손이 풀린다.', 'fish cake cup', 'Fish cakes in a cup of hot broth. The broth comes with free refills.', 'You go back for broth twice. Your frozen hands loosen up.'),
+ # 빵
+ ('HamSandwich', 190, 15, '', 'bread', 2, 4, 'heal8', '햄치즈 샌드위치', '햄과 치즈, 양상추를 겹겹이 쌓은 샌드위치입니다. 오늘 아침에 들어온 것이라고 합니다.', '아삭! 양상추가 아직 살아 있다.', 'ham and cheese sandwich', 'Layers of ham, cheese, and lettuce. They say it was delivered this morning.', 'Crunch! The lettuce is still alive.'),
+ ('StoreBurger', 230, 16, '', 'bread', 2, 4, 'fed15', '편의점 햄버거', '비닐에 싸인 납작한 햄버거입니다. 포장지의 사진과는 먼 친척쯤 되어 보입니다.', '사진과는 다르지만, 배고픈 새벽에는 이만한 것이 없다.', 'convenience store burger', 'A flat burger wrapped in plastic. It looks like a distant cousin of the one in the picture.', 'It is nothing like the picture, but nothing beats it at three in the morning.'),
+ ('RedBeanBread', 170, 11, '', 'bread', 2, 5, 'heal6', '단팥빵', '팥소가 가득 든 둥근 빵입니다. 잠복하는 형사들이 즐겨 먹는다고 합니다.', '당신은 단팥빵을 먹으며 괜히 주위를 살폈다.', 'red bean bread', 'A round bun full of sweet red bean. Said to be a favourite of detectives on stakeouts.', 'You find yourself scanning the area as you eat.'),
+ ('CreamBread', 170, 12, '', 'bread', 2, 5, 'shield6', '크림빵', '반으로 접은 빵 사이에 하얀 크림을 바른 빵입니다. 크림은 늘 가운데에만 몰려 있습니다.', '당신은 빵을 갈라 크림을 고르게 펴 발랐다.', 'cream bread', 'A folded bun with white cream inside. The cream always gathers in the middle.', 'You open it up and spread the cream evenly.'),
+ ('SoboroBread', 180, 12, '', 'bread', 2, 5, 'bark6', '소보로빵', '울퉁불퉁한 과자 껍질을 씌운 빵입니다. 겉모습은 바위 같지만 맛은 달콤합니다.', '부스러기가 갑옷 틈으로 들어갔다. 그래도 고소하다!', 'streusel bread', 'A bun under a bumpy cookie crust. It looks like a boulder but tastes sweet.', 'Crumbs slip into your armor. Nutty and delicious all the same!'),
+ ('PizzaBread', 200, 14, '', 'bread', 2, 4, 'heal5 adren3', '피자빵', '햄과 옥수수, 치즈를 얹어 구운 빵입니다. 피자를 시킬 돈이 없을 때 고릅니다.', '이것은 빵인가, 피자인가. 당신은 고민하는 사이에 다 먹어 버렸다.', 'pizza bread', 'Bread baked with ham, corn, and cheese on top. For when you cannot afford the real thing.', 'Is it bread or pizza? It is gone before you can decide.'),
+ ('Castella', 150, 13, 'q', 'bread', 2, 4, 'heal8', '카스텔라', '노랗고 폭신한 빵입니다. 우유와 함께 먹지 않으면 목이 멥니다.', '폭신하다! ...목이 멘다.', 'castella', 'A soft yellow sponge cake. Without milk, it will stick in your throat.', 'So fluffy! ...And stuck in your throat.'),
+ # 과자
+ ('ShrimpChips', 80, 10, 'q', 'snack', 3, 6, 'heal4', '새우 과자', '새우 맛이 나는 짭짤한 과자입니다. 봉지의 절반은 공기입니다.', '바삭! 손이 저절로 다시 봉지로 향한다.', 'shrimp chips', 'Salty chips that taste of shrimp. Half the bag is air.', 'Crunch! Your hand returns to the bag on its own.'),
+ ('ConeChips', 80, 10, 'q', 'snack', 3, 6, 'phys2,3', '고깔 과자', '뾰족한 고깔 모양의 옥수수 과자입니다. 손가락마다 끼우면 발톱처럼 보입니다.', '당신은 열 손가락에 과자를 끼우고 허공을 할퀴어 보았다. 크앙!', 'cone chips', 'Corn snacks shaped like pointy cones. Put one on each finger and you have claws.', 'You put one on every finger and claw at the air. Rawr!'),
+ ('TwistChips', 80, 10, 'q', 'snack', 3, 6, 'cureWeakness', '꽈배기 과자', '달콤한 시럽을 입힌 꼬인 과자입니다. 딱딱해서 이가 약한 사람에게는 권하지 않습니다.', '오독! 턱에 힘이 들어간다.', 'twist snack', 'Twisted snacks glazed in sweet syrup. Not recommended for those with weak teeth.', 'Crack! You feel the strength return to your jaw.'),
+ ('ChocoSticks', 70, 11, 'q', 'snack', 3, 6, 'haste4', '초코 막대 과자', '초콜릿을 입힌 길쭉한 과자입니다. 손잡이 쪽에는 초콜릿이 없습니다.', '당신은 막대 과자를 쉬지 않고 오도독 씹어 넣었다.', 'chocolate sticks', 'Long biscuit sticks dipped in chocolate. The handle end is left bare.', 'You feed them in one after another without stopping.'),
+ ('ChocoPie', 120, 11, 'q', 'snack', 3, 6, 'heal5', '초코 파이', '마시멜로를 끼운 빵에 초콜릿을 입힌 과자입니다. 말하지 않아도 정이 느껴집니다.', '말하지 않아도 알 것 같은 맛이다.', 'chocolate pie', 'Marshmallow between soft biscuits, covered in chocolate. It says more than words can.', 'It tastes like something nobody needs to explain.'),
+ ('MixedNuts', 110, 13, 'q', 'snack', 2, 5, 'bark7', '견과류 믹스', '아몬드와 호두, 땅콩을 섞은 봉지입니다. 맛있는 것부터 사라지고 땅콩만 남습니다.', '고소하다. 역시 땅콩만 남았다.', 'mixed nuts', 'A bag of almonds, walnuts, and peanuts. The good ones vanish first, leaving the peanuts.', 'Nutty. As always, only peanuts remain.'),
+ ('BeefJerky', 130, 17, 'q', 'snack', 1, 4, 'adren4', '소고기 육포', '양념해 말린 소고기입니다. 모험가의 비상식량과 비슷하지만 훨씬 부드럽습니다.', '질겅질겅... 익숙한 맛이다. 투지가 솟는다!', 'beef jerky', 'Seasoned dried beef. Much like an adventurer\'s rations, only far more tender.', 'Chew, chew... A familiar taste. Your fighting spirit rises!'),
+ ('ChewingGum', 10, 7, 'q', 'snack', 3, 6, 'cureCharm vision3', '민트 껌', '입안이 얼얼할 만큼 시원한 껌입니다. 졸음을 쫓는 데 좋다고 적혀 있습니다.', '화한 기운이 코끝까지 퍼진다. 정신이 번쩍 든다!', 'mint gum', 'Gum so minty it numbs your mouth. The packet says it keeps you awake.', 'The chill reaches your nose. You are wide awake!'),
+ ('GrapeJelly', 50, 9, 'q', 'snack', 3, 6, 'shield5', '포도 젤리', '포도알 모양의 탱글탱글한 젤리입니다. 포도보다 더 포도 맛이 납니다.', '탱글! 진짜 포도가 조금 심심하게 느껴진다.', 'grape jelly', 'Bouncy jellies shaped like grapes. They taste more like grapes than grapes do.', 'Bouncy! Real grapes seem a little dull now.'),
+ # 아이스크림
+ ('IceSandwich', 90, 12, 'q', 'ice', 2, 5, 'cool shield7', '샌드 아이스크림', '바삭한 과자 사이에 아이스크림을 끼웠습니다. 옆으로 삐져나온 것부터 먹어야 합니다.', '당신은 가장자리를 한 바퀴 핥은 뒤에 베어 물었다.', 'ice cream sandwich', 'Ice cream between two biscuits. Always start with whatever is squeezing out the sides.', 'You lick all the way around the edge before taking a bite.'),
+ ('NutCone', 110, 13, 'q', 'ice', 2, 5, 'cool heal7', '견과 아이스콘', '땅콩과 초콜릿을 뿌린 아이스크림콘입니다. 콘 끝에 숨은 초콜릿을 먹기 위해 삽니다.', '콘 끝에 뭉친 초콜릿! 당신은 이 순간을 기다렸다.', 'nut ice cone', 'An ice cream cone sprinkled with peanuts and chocolate. The real prize is at the very tip.', 'The lump of chocolate at the tip! This is what you were waiting for.'),
+ ('TubeIce', 40, 8, 'q', 'ice', 3, 6, 'cool frost6', '튜브 얼음과자', '꼭지를 비틀어 따는 소다 맛 얼음과자입니다. 꼭지에 든 얼음은 친구에게 주는 것이 예의입니다.', '당신은 꼭지까지 혼자 다 먹었다. 머리가 띵하다!', 'tube ice', 'Soda-flavoured ice in a twist-off tube. It is polite to offer the cap to a friend.', 'You eat it all yourself, cap included. Brain freeze!'),
+ ('ChocoIceBar', 80, 11, 'q', 'ice', 2, 5, 'cool heal5 haste3', '초코 아이스바', '초콜릿을 두껍게 입힌 아이스크림입니다. 한 입 베어 물 때마다 껍질이 떨어져 나갑니다.', '파삭! 당신은 떨어지는 초콜릿 조각을 손으로 받아 냈다.', 'chocolate ice bar', 'Ice cream in a thick chocolate shell. A piece breaks off with every bite.', 'Crack! You catch the falling chocolate in your hand.'),
+ ('BingsuCup', 100, 15, '', 'ice', 1, 4, 'cool regen10', '컵빙수', '얼음 위에 팥과 떡을 얹은 컵빙수입니다. 비빌지 떠먹을지를 두고 오랜 다툼이 있습니다.', '당신은 비비지 않고 조심스레 떠먹었다. 이것이 정답이다.', 'shaved ice cup', 'Shaved ice topped with red bean and rice cake. Whether to mix it is an ancient quarrel.', 'You scoop it carefully without mixing. This is the right way.'),
+ # 유제품
+ ('ChocoMilk', 80, 12, 'd', 'dairy', 3, 6, 'heal6 haste3', '초콜릿 우유', '진한 초콜릿 맛 우유입니다. 마시기 전에 흔들지 않으면 마지막 한 모금만 진합니다.', '흔드는 것을 잊었다. 마지막 한 모금이 아주 진하다!', 'chocolate milk', 'Rich chocolate milk. Forget to shake it, and only the last sip is chocolatey.', 'You forgot to shake it. The last sip is incredibly rich!'),
+ ('SoyMilk', 100, 11, 'd', 'dairy', 3, 6, 'warm bark5', '두유', '콩으로 만든 고소한 음료입니다. 온장고에서 꺼내 병이 따뜻합니다.', '구수하고 든든하다. 손까지 따뜻해진다.', 'soy milk', 'A nutty drink made from soybeans, warm from the heated cabinet.', 'Wholesome and filling. Even your hands feel warm.'),
+ ('YogurtDrink', 40, 9, 'd', 'dairy', 3, 6, 'cureWeakness heal4', '요구르트', '작은 병에 든 새콤달콤한 요구르트입니다. 다섯 개를 한꺼번에 마셔 보는 것이 모두의 꿈이었습니다.', '꿀꺽. 한 모금 만에 끝나 버렸다.', 'yogurt drink', 'Sweet and tangy yogurt in a tiny bottle. Every child dreams of drinking all five at once.', 'Gulp. It is gone in a single sip.'),
+ ('StringCheese', 90, 11, 'q', 'dairy', 2, 5, 'phys3,3', '스트링 치즈', '결대로 찢어 먹는 치즈입니다. 통째로 베어 무는 사람은 믿지 않는 것이 좋습니다.', '당신은 치즈를 실처럼 가늘게 찢는 데에 온 정신을 쏟았다.', 'string cheese', 'Cheese that peels into strands. Never trust anyone who bites straight into it.', 'You devote yourself to peeling the thinnest strand possible.'),
+ # 음료
+ ('VitaminDrink', 20, 13, 'd', 'drink', 3, 6, 'cureWeakness haste3', '비타민 음료', '작은 갈색 병에 든 노란 음료입니다. 마시면 하루가 조금 덜 피곤해집니다.', '새콤하다! 눈꺼풀이 가벼워졌다.', 'vitamin drink', 'A yellow drink in a small bottle. It makes the day a little less tiring.', 'Tangy! Your eyelids feel lighter.'),
+ ('OrangeJuice', 50, 12, 'd', 'drink', 3, 6, 'cool heal5 cureWeakness', '오렌지 주스', '오렌지 과즙을 담은 종이갑 주스입니다. 과육이 가라앉아 있으니 흔들어 마셔야 합니다.', '상큼하다! 과육이 톡톡 씹힌다.', 'orange juice', 'A carton of orange juice. The pulp settles, so shake it well.', 'Refreshing! Bits of pulp pop between your teeth.'),
+ ('MilkTea', 60, 14, 'd', 'drink', 3, 6, 'heal5 wand5', '밀크티', '홍차에 우유를 넣은 병 음료입니다. 향긋한 홍차 향이 뒤늦게 올라옵니다.', '부드럽고 향긋하다. 생각이 차분해진다.', 'milk tea', 'Bottled black tea with milk. The scent of tea arrives a moment late.', 'Soft and fragrant. Your thoughts grow calm.'),
+ ('HangoverTonic', 20, 18, 'd', 'drink', 1, 4, 'cureVertigo curePoison cureWeakness', '숙취 해소제', '회식이 있는 날이면 가장 먼저 동나는 작은 병입니다. 쓴맛이 강할수록 잘 듣는다고 합니다.', '쓰다! 흐릿하던 머릿속이 거짓말처럼 맑아졌다.', 'hangover tonic', 'The first thing to sell out when offices go drinking. They say the more bitter, the better it works.', 'Bitter! Your foggy head clears as if by magic.'),
+]
+ROWS = [(f, SHOPS[i // 5]) for i, f in enumerate(F)] + [(g, SHOPS[0]) for g in G]
 CURE = {'Poison': ('중독을 치료하', 'poison'), 'Weakness': ('약화를 치료하', 'weakness'), 'Slow': ('감속을 없애', 'slowness'), 'Bleeding': ('출혈을 멎게 하', 'bleeding'), 'Blindness': ('실명을 치료하', 'blindness'), 'Vertigo': ('현기증을 치료하', 'vertigo'), 'Charm': ('매혹을 풀', 'charm'), 'Ooze': ('산성 점액을 씻어내', 'ooze')}
 def fin(stem):                                   # 어간 → 문장을 맺는 말
     return stem[:-1] + '합니다' if stem.endswith('하') else stem + '습니다' if stem.endswith(('얻', '받')) else (stem[:-1] + chr(ord(stem[-1]) + 17) + '니다')
@@ -105,6 +162,11 @@ def und(s, end):                                 # 밑줄(강조) 안쪽 어간�
     return end(s)
 def effect(f):
     e, kind, toks = f[1], f[3], f[7].split(); parts = [eff(t) for t in toks]
+    heals = [t for t in toks if t.startswith('cure') and re.search('[을를] 치료하$', CURE.get(t[4:], ('',))[0])]
+    if len(heals) > 1:                                  # '중독을 치료하고 약화를 치료' → '중독과 약화를 치료'
+        nm = [CURE[t[4:]][0].split(' ')[0] for t in heals]; en = [CURE[t[4:]][1] for t in heals]
+        one = ('', ', '.join(q[:-1] for q in nm[:-1]) + (', ' if len(nm) > 2 else ('과 ' if (ord(nm[0][-2]) - 0xAC00) % 28 else '와 ')) + nm[-1] + ' 치료하', 'cures ' + (', '.join(en[:-1]) + ', and ' + en[-1] if len(en) > 2 else ' and '.join(en)))
+        k = toks.index(heals[0]); parts = [p for t, p in zip(toks, parts) if t not in heals]; parts.insert(k, one)
     ko = '약간의 배고픔을 해소해주' if e <= 60 else '적당량의 배고픔을 해소해주' if e <= 170 else '많은 배고픔을 해소해주' if e <= 300 else '아주 든든하'
     en = 'Satisfies a little hunger' if e <= 60 else 'Satisfies some hunger' if e <= 170 else 'Very filling' if e <= 300 else 'As filling as a full meal'
     pre, pe = {'q': ('재빨리 먹을 수 있습니다. ', 'Quick to eat. '), 'k': ('조리해서 먹는 데 _6턴_이 걸립니다. ', 'Takes _6 turns_ to cook and eat. ')}.get(kind, ('', ''))
@@ -116,19 +178,20 @@ CONST = lambda n: re.sub(r'(?<!^)(?=[A-Z])', '_', n).upper()
 IMPORTS = ['Adrenaline', 'ArtifactRecharge', 'Barkskin', 'Bleeding', 'Bless', 'Blindness', 'BlobImmunity', 'Buff', 'Burning', 'Charm', 'Chill', 'FireImbue', 'FrostImbue', 'Haste', 'Healing', 'Levitation', 'Light', 'MindVision', 'Ooze', 'PhysicalEmpower', 'Poison', 'Recharging', 'Slow', 'Stamina', 'Vertigo', 'Weakness', 'WellFed']
 def java():
     P = 'com.shatteredpixel.shatteredpixeldungeon.'
-    s = '/*\n * Shattered Pixel Dungeon 모드: 현대 도시 가게의 음식 60종 (12-28)\n *  tools/art-src/market/gen_foods2.py 가 만드는 파일 - 배부름·값·효과를 고치려면 그 표를 고쳐 다시 만들 것\n *\n * This program is free software: you can redistribute it and/or modify\n * it under the terms of the GNU General Public License as published by\n * the Free Software Foundation, either version 3 of the License, or\n * (at your option) any later version.\n */\n\npackage %sitems.modern;\n\nimport %sAssets;\n' % (P, P)
-    s += ''.join('import %sactors.buffs.%s;\n' % (P, b) for b in IMPORTS) + 'import %sactors.hero.Hero;\nimport %sitems.food.Food;\nimport %smessages.Messages;\nimport %ssprites.ItemSpriteSheet;\nimport %sutils.GLog;\nimport com.watabou.noosa.audio.Sample;\nimport com.watabou.utils.Random;\n\n' % ((P,) * 5)
+    s = '/*\n * Shattered Pixel Dungeon 모드: 현대 도시 가게의 음식 105종 (12-28)\n *  tools/art-src/market/gen_foods2.py 가 만드는 파일 - 배부름·값·효과를 고치려면 그 표를 고쳐 다시 만들 것\n *\n * This program is free software: you can redistribute it and/or modify\n * it under the terms of the GNU General Public License as published by\n * the Free Software Foundation, either version 3 of the License, or\n * (at your option) any later version.\n */\n\npackage %sitems.modern;\n\nimport %sAssets;\n' % (P, P)
+    s += ''.join('import %sactors.buffs.%s;\n' % (P, b) for b in IMPORTS) + 'import %sactors.hero.Hero;\nimport %sitems.food.Food;\nimport %smessages.Messages;\nimport %ssprites.FoodSheet;\nimport %ssprites.ItemSpriteSheet;\nimport %sutils.GLog;\nimport com.watabou.noosa.audio.Sample;\nimport com.watabou.utils.Random;\n\n' % ((P,) * 6)
     s += 'public class ModernFoods {\n\n\t//먹는 법: 0 보통, 1 재빨리, 2 마심, 3 조리해서 6턴\n\tprivate static abstract class Dish extends Food {\n\t\tprivate final int price, way;\n\t\tDish( int image, float energy, int price, int way ){\n\t\t\tthis.image = image;\n\t\t\tthis.energy = energy;\n\t\t\tthis.price = price;\n\t\t\tthis.way = way;\n\t\t\tbones = false;\n\t\t}\n\n\t\tprotected abstract void taste( Hero hero );\n\n\t\t@Override\n\t\tprotected void satisfy( Hero hero ){\n\t\t\tsuper.satisfy( hero );\n\t\t\ttaste( hero );\n\t\t}\n\n\t\t@Override\n\t\tprotected float eatingTime(){\n\t\t\treturn way == 1 ? 1f : way == 3 ? 6f : super.eatingTime();\n\t\t}\n\n\t\t@Override\n\t\tprotected void eatSFX(){\n\t\t\tif (way == 2) Sample.INSTANCE.play( Assets.Sounds.DRINK );\n\t\t\telse super.eatSFX();\n\t\t}\n\n\t\t@Override\n\t\tpublic int value(){\n\t\t\treturn price * quantity;\n\t\t}\n\t}\n'
-    for i, f in enumerate(F):
-        if i % 5 == 0: s += '\n\t// ── %s\n' % SHOPS[i // 5][1]
-        s += '\n\t//%s\n\tpublic static class %s extends Dish {\n\t\tpublic %s(){ super( ItemSpriteSheet.%s, %df, %d, %d ); }\n\t\t@Override\n\t\tprotected void taste( Hero hero ){\n%s\n\t\t}\n\t}\n' % (f[8], f[0], f[0], CONST(f[0]), f[1], f[2], {'': 0, 'q': 1, 'd': 2, 'k': 3}[f[3]], '\n'.join('\t\t\t' + eff(t)[0] for t in f[7].split()))
+    last = None
+    for i, (f, shop) in enumerate(ROWS):
+        if i % 5 == 0 and i < 60 or i == 60: s += '\n\t// ── %s\n' % (shop[1] if i < 60 else '편의점 상품 (12-28 더함)')
+        s += '\n\t//%s\n\tpublic static class %s extends Dish {\n\t\tpublic %s(){ super( %s, %df, %d, %d ); }\n\t\t@Override\n\t\tprotected void taste( Hero hero ){\n%s\n\t\t}\n\t}\n' % (f[8], f[0], f[0], ('ItemSpriteSheet.' if i < 60 else 'FoodSheet.') + CONST(f[0]), f[1], f[2], {'': 0, 'q': 1, 'd': 2, 'k': 3}[f[3]], '\n'.join('\t\t\t' + eff(t)[0] for t in f[7].split()))
     open(os.path.join(JAVA, 'items', 'modern', 'ModernFoods.java'), 'w', encoding='utf8').write(s + '}\n')
 def texts(force=False):
     sys.path.insert(0, os.path.join(HERE, '..', 'tools')); from setprops import set_keys
     for lang, path in ((0, 'items_ko.properties'), (1, 'items.properties')):
         p = os.path.join(MSG, path); have = {l.split('=', 1)[0] for l in open(p, encoding='utf8').read().split('\n') if '=' in l}; kv = {}
-        for i, f in enumerate(F):
-            b = 'items.modern.modernfoods$%s.' % f[0].lower(); t = f[8:11] if lang == 0 else f[11:14]; sh = SHOPS[i // 5]
+        for f, sh in ROWS:
+            b = 'items.modern.modernfoods$%s.' % f[0].lower(); t = f[8:11] if lang == 0 else f[11:14]
             kv[b + 'name'] = t[0]; kv[b + 'desc'] = t[1] + '\n\n' + effect(f)[lang]; kv[b + 'eat_msg'] = t[2]
             kv[b + 'discover_hint'] = ('이 아이템은 현대 세계의 %s에서 살 수 있습니다.' % sh[1]) if lang == 0 else 'This item can be bought %s.' % sh[2]
             if f[0] == 'JellyBeans':
@@ -141,5 +204,5 @@ if __name__ == '__main__':
         for i, (n, im) in enumerate(ims): assert n == CONST(F[i][0]), (n, F[i][0]); print('\tpublic static final int %-20s= MOD_FOODS+%d;' % (n, i))
         for n, im in ims: print('\t\tassignItemRect(%s, %d, %d);' % (n, *im.size))
     elif 'show' in sys.argv:
-        for f in F: print(f[8], '|', effect(f)[0], '|', effect(f)[1])
+        for f, _ in ROWS: print(f[8], '|', effect(f)[0], '|', effect(f)[1])
     else: java(); texts('force' in sys.argv)
