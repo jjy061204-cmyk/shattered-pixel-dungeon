@@ -2774,7 +2774,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 	}
 	void riScan( long seed ) throws Exception {
 		Field gs = com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene.class.getDeclaredField( "scene" ), ti = com.shatteredpixel.shatteredpixeldungeon.tiles.TerrainFeaturesTilemap.class.getDeclaredField( "instance" ); gs.setAccessible( true ); ti.setAccessible( true ); Object g0 = gs.get( null ), i0 = ti.get( null ); gs.set( null, null ); ti.set( null, null );
-		Level k0 = Dungeon.level; int d0 = Dungeon.depth; long s0 = Dungeon.seed; try { riScan2( seed ); } finally { Dungeon.level = k0; Dungeon.depth = d0; Dungeon.seed = s0; PathFinder.setMapSize( k0.width(), k0.height() ); com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonTileSheet.setupVariance( k0.map.length, Dungeon.seedCurDepth() ); gs.set( null, g0 ); ti.set( null, i0 ); }
+		Level k0 = Dungeon.level; int d0 = Dungeon.depth; long s0 = Dungeon.seed; ArrayList<Integer> g1 = new ArrayList<>( Dungeon.generatedLevels ); try { riScan2( seed ); } finally { Dungeon.generatedLevels.clear(); Dungeon.generatedLevels.addAll( g1 ); Dungeon.level = k0; Dungeon.depth = d0; Dungeon.seed = s0; PathFinder.setMapSize( k0.width(), k0.height() ); com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonTileSheet.setupVariance( k0.map.length, Dungeon.seedCurDepth() ); gs.set( null, g0 ); ti.set( null, i0 ); }
 	}
 	void riScan2( long seed ) throws Exception {
 		Dungeon.seed = seed; Dungeon.depth = riD; Dungeon.level = null; Dungeon.hero.pos = 0; Level q = Dungeon.newLevel(); Dungeon.level = q; int w = q.width(); com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonTileSheet.setupVariance( q.map.length, Dungeon.seedCurDepth() );
