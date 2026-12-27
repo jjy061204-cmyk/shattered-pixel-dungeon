@@ -1,0 +1,45 @@
+Note: /home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/SPD-classes/src/main/java/com/watabou/noosa/TextInput.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+Note: /home/runner/work/shattered-pixel-dungeon/shattered-pixel-dungeon/desktop/src/main/java/com/shatteredpixel/shatteredpixeldungeon/AutoPlay.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+[Controllers] added manager for application, 1 managers active
+[GAME] @@ 당신은 던전의 25층으로 올라왔다.
+[GAME] @@ 던전의 23층으로 돌아왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 초보 탐험가 (6레벨 도달)
+AP START p03_glad 화면층=23 level=HallsLevel feel=NONE view=8/8 lvl=6 HT=45 +1
+[GAME] ++ 13 연속 명중!
+AP GLAD CLOBBER 0 체력 5000 차례=true
+[GAME] ++ 13 연속 명중!
+AP GLAD CLOBBER 1 체력 5000 차례=true
+[GAME] @@ 배지 해금: 초보 몬스터 사냥꾼 (한 판에 적 10마리 처치)
+AP GLAD SLAM 2 체력 4960 차례=true
+AP GLAD SLAM 3 체력 4965 차례=true
+[GAME] ++ 13 연속 명중!
+AP GLAD PARRY 4 체력 4977 차례=true
+[GAME] ++ 13 연속 명중!
+AP GLAD PARRY 5 체력 4975 차례=true
+AP GLAD CRUSH 6 체력 4919 차례=true
+AP GLAD CRUSH 7 체력 4946 차례=true
+[GAME] @@ 배지 해금: 도적 해금! (한 판에 10번 기습 공격을 해서 도적 해금)
+AP GLAD FURY 8 체력 4846 차례=true
+AP GLAD FURY 9 체력 4883 차례=true
+AP GLAD 분노 0.0: 1→1.0 7→7.0 40→40.0 | 어막이 소진될 시 분노를 다시 쌓을 수 있기 전까지 휴식을 해야만 합니다.  현재 분노: _0%_ _+0%_ 피해 _-0%_ 받는 피해  광포화 방어막: _10_
+AP GLAD 분노 0.4: 1→0.8996 7→6.3029 40→36.0 |  소진될 시 분노를 다시 쌓을 수 있기 전까지 휴식을 해야만 합니다.  현재 분노: _40%_ _+20%_ 피해 _-10%_ 받는 피해  광포화 방어막: _10_
+AP GLAD 분노 1.0: 1→0.74675 7→5.2516 40→30.0 | 소진될 시 분노를 다시 쌓을 수 있기 전까지 휴식을 해야만 합니다.  현재 분노: _100%_ _+50%_ 피해 _-25%_ 받는 피해  광포화 방어막: _10_
+AP GLAD 분노 1.5: 1→0.7551 7→5.246 40→30.0 | 소진될 시 분노를 다시 쌓을 수 있기 전까지 휴식을 해야만 합니다.  현재 분노: _150%_ _+50%_ 피해 _-25%_ 받는 피해  광포화 방어막: _15_
+AP END p03_glad turns=35 taken=0 maxHit=0 dodges=0 trapped=0 events={}
+AP DONE
