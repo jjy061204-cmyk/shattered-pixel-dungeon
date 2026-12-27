@@ -15,6 +15,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.items.Gold;
 import com.shatteredpixel.shatteredpixeldungeon.items.Heap;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
+import com.shatteredpixel.shatteredpixeldungeon.items.modern.BurgerSet;
 import com.shatteredpixel.shatteredpixeldungeon.items.modern.ModernCoin;
 import com.shatteredpixel.shatteredpixeldungeon.items.potions.Potion;
 import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.Scroll;
@@ -71,6 +72,10 @@ public class ModernClerk extends Shopkeeper {
 	public static final int DEAL_ONE_PLUS_ONE = 1;   //하나 사면 하나 더
 	public static final int DEAL_20_OFF  = 2;
 	public static final int DEAL_30_OFF  = 3;
+	public static final int DEAL_TWO_PLUS_ONE = 4;   //둘 사면 하나 더
+
+	//햄버거 세트: 사이드와 음료를 깎아 주는 만큼
+	public static final float SET_OFF = 0.4f;
 
 	//예전 방식(바닥 진열) 가게용: 자기 가게로 보는 범위
 	private static final int SHOP_RADIUS = 4;
@@ -152,7 +157,7 @@ public class ModernClerk extends Shopkeeper {
 
 	public int size(){ return stock.size(); }
 	public Item item( int i ){ return stock.get( i ); }
-	public int count( int i ){ return counts.get( i ); }
+	public int count( int i ){ return isSet( i ) ? setCount( setBurger( i ) ) : counts.get( i ); }
 	public int deal( int i ){ return deals.get( i ); }
 	public String cat( int i ){ return cats.get( i ); }
 
@@ -206,8 +211,76 @@ public class ModernClerk extends Shopkeeper {
 
 	//==== 가격 ====
 
-	//한 개 값
+	//==== 햄버거 세트 (12-28) ====
+	//세트는 재고를 따로 두지 않고, 햄버거·사이드·음료의 재고를 하나씩 꺼내 씀
+
+	public boolean isSet( int index ){
+		return stock.get( index ) instanceof BurgerSet;
+	}
+
+	//세트에 들어가는 햄버거의 자리 (없으면 -1)
+	public int setBurger( int index ){
+		Class<?> c = ((BurgerSet) stock.get( index )).burger();
+		for (int i = 0; i < stock.size(); i++) if (stock.get( i ).getClass() == c) return i;
+		return -1;
+	}
+
+	//햄버거를 세트로 살 수 있는 가게인지
+	public boolean sellsSet( int burger ){
+		return shop == Shop.BURGER && BurgerSet.kindOf( stock.get( burger ) ) >= 0 && setCount( burger ) > 0;
+	}
+
+	public ArrayList<Integer> ofCat( String cat ){
+		ArrayList<Integer> out = new ArrayList<>();
+		for (int i = 0; i < cats.size(); i++) if (cats.get( i ).equals( cat )) out.add( i );
+		return out;
+	}
+
+	//그 갈래에서 가장 먼저 놓인, 남아 있는 것
+	public int firstOf( String cat ){
+		for (int i : ofCat( cat )) if (counts.get( i ) > 0) return i;
+		return -1;
+	}
+
+	private int setCount( int burger ){
+		if (burger < 0 || firstOf( "side" ) < 0 || firstOf( "drink" ) < 0) return 0;
+		return counts.get( burger );
+	}
+
+	public int setPrice( int burger, int side, int drink ){
+		return price( burger ) + Math.max( 1, Math.round( (price( side ) + price( drink )) * (1f - SET_OFF) ) );
+	}
+
+	public int maxSets( int burger, int side, int drink ){
+		return Math.min( counts.get( burger ), Math.min( counts.get( side ), counts.get( drink ) ) );
+	}
+
+	public boolean buySet( int burger, int side, int drink, int n ){
+		n = Math.min( n, maxSets( burger, side, drink ) );
+		if (n <= 0) return false;
+		int total = setPrice( burger, side, drink ) * n;
+		if (!ModernCoin.spend( total )) {
+			say( txt( "no_money" ) );
+			return false;
+		}
+		Sample.INSTANCE.play( Assets.Sounds.GOLD );
+		GLog.p( txt( "receipt_n", Messages.titleCase( new BurgerSet( BurgerSet.kindOf( stock.get( burger ) ) ).name() ), n, total ) );
+		say( line( "thanks" ) );
+		for (int i : new int[]{ burger, side, drink }){
+			counts.set( i, counts.get( i ) - n );
+			give( stock.get( i ).duplicate().quantity( n ) );
+		}
+		return true;
+	}
+
+	//한 개 값 (세트는 가장 앞의 사이드와 음료를 골랐을 때)
 	public int price( int index ){
+		if (isSet( index )){
+			int b = setBurger( index ), s = firstOf( "side" ), d = firstOf( "drink" );
+			if (s < 0 && !ofCat( "side" ).isEmpty())  s = ofCat( "side" ).get( 0 );
+			if (d < 0 && !ofCat( "drink" ).isEmpty()) d = ofCat( "drink" ).get( 0 );
+			return b < 0 || s < 0 || d < 0 ? 0 : setPrice( b, s, d );
+		}
 		int base = Shopkeeper.sellPrice( stock.get( index ) );
 		switch (deals.get( index )){
 			case DEAL_20_OFF: return Math.max(1, Math.round( base * 0.8f ));
@@ -220,6 +293,7 @@ public class ModernClerk extends Shopkeeper {
 	public String dealTag( int index ){
 		switch (deals.get( index )){
 			case DEAL_ONE_PLUS_ONE: return "1+1";
+			case DEAL_TWO_PLUS_ONE: return "2+1";
 			case DEAL_20_OFF: return "-20%";
 			case DEAL_30_OFF: return "-30%";
 			default: return "";
@@ -229,9 +303,19 @@ public class ModernClerk extends Shopkeeper {
 	public String dealInfo( int index ){
 		switch (deals.get( index )){
 			case DEAL_ONE_PLUS_ONE: return txt( "deal_1p1_info" );
+			case DEAL_TWO_PLUS_ONE: return txt( "deal_2p1_info" );
 			case DEAL_20_OFF: return txt( "deal_off_info", 20 );
 			case DEAL_30_OFF: return txt( "deal_off_info", 30 );
 			default: return "";
+		}
+	}
+
+	//n개 값을 내면 받는 개수
+	public int gets( int index, int n ){
+		switch (deals.get( index )){
+			case DEAL_ONE_PLUS_ONE: return n * 2;
+			case DEAL_TWO_PLUS_ONE: return n + n / 2;
+			default: return n;
 		}
 	}
 
@@ -401,7 +485,7 @@ public class ModernClerk extends Shopkeeper {
 
 	//index 상품을 n개 삼. 성공하면 true
 	public boolean buy( int index, int n ){
-		if (index < 0 || index >= stock.size() || n <= 0) return false;
+		if (index < 0 || index >= stock.size() || n <= 0 || isSet( index )) return false;
 		n = Math.min( n, counts.get( index ) );
 		if (n <= 0) return false;
 		int total = price( index ) * n;
@@ -412,8 +496,8 @@ public class ModernClerk extends Shopkeeper {
 		counts.set( index, counts.get( index ) - n );
 
 		Item proto = stock.get( index );
-		//1+1: 산 만큼 하나씩 더
-		int get = deals.get( index ) == DEAL_ONE_PLUS_ONE ? n * 2 : n;
+		//1+1: 산 만큼 하나씩 더, 2+1: 둘마다 하나 더
+		int get = gets( index, n );
 
 		Sample.INSTANCE.play( Assets.Sounds.GOLD );
 		GLog.p( txt( "receipt_n", Messages.titleCase( proto.title() ), get, total ) );

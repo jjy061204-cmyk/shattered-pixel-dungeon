@@ -59,6 +59,7 @@ import com.shatteredpixel.shatteredpixeldungeon.items.food.BananaMilk;
 import com.shatteredpixel.shatteredpixeldungeon.items.food.Berry;
 import com.shatteredpixel.shatteredpixeldungeon.items.modern.FriedChicken;
 import com.shatteredpixel.shatteredpixeldungeon.items.modern.ModernFoods;
+import com.shatteredpixel.shatteredpixeldungeon.items.modern.StoreGoods;
 import com.shatteredpixel.shatteredpixeldungeon.items.modern.SpicyChicken;
 import com.shatteredpixel.shatteredpixeldungeon.items.modern.SoyChicken;
 import com.shatteredpixel.shatteredpixeldungeon.items.modern.Dakgangjeong;
@@ -315,14 +316,23 @@ public enum Catalog {
 				ModernFoods.MatchaLatte.class, ModernFoods.Lemonade.class, ModernFoods.Cheesecake.class, ModernFoods.Scone.class, ModernFoods.Tiramisu.class,
 				ModernFoods.FriedDumplings.class, ModernFoods.SeaweedRolls.class, ModernFoods.SquidFritters.class, ModernFoods.Rabokki.class, ModernFoods.MiniGimbap.class,
 				ModernFoods.CustardFishbread.class, ModernFoods.WalnutCakes.class, ModernFoods.FlowerBread.class, ModernFoods.PeanutBread.class, ModernFoods.SeedHotteok.class,
-				ModernFoods.RicecakeSkewer.class, ModernFoods.LambSkewer.class, ModernFoods.HeartSkewer.class, ModernFoods.ShrimpSkewer.class, ModernFoods.PorkSkewer.class,
+				ModernFoods.RicecakeSkewer.class, ModernFoods.LambSkewer.class, ModernFoods.BaconTomatoSkewer.class, ModernFoods.ShrimpSkewer.class, ModernFoods.PorkSkewer.class,
 				ModernFoods.GrilledCorn.class, ModernFoods.ButterPotatoes.class, ModernFoods.GrilledRicecake.class, ModernFoods.GrilledFilefish.class, ModernFoods.GinkgoSkewer.class,
 				ModernFoods.CaramelPopcorn.class, ModernFoods.ButterSquid.class, ModernFoods.Churros.class, ModernFoods.Pretzel.class, ModernFoods.Slush.class,
 				ModernFoods.ScallionChicken.class, ModernFoods.GarlicChicken.class, ModernFoods.CheeseChicken.class, ModernFoods.CheeseBalls.class, ModernFoods.Coleslaw.class,
 				ModernFoods.Kiwi.class, ModernFoods.Pineapple.class, ModernFoods.Mango.class, ModernFoods.Blueberries.class, ModernFoods.Cherries.class,
 				ModernFoods.Tanghulu.class, ModernFoods.Marshmallows.class, ModernFoods.JellyBeans.class, ModernFoods.Caramels.class, ModernFoods.Truffles.class,
 				ModernFoods.ShrimpBurger.class, ModernFoods.ChickenBurger.class, ModernFoods.CheeseSticks.class, ModernFoods.ApplePie.class, ModernFoods.SoftCone.class,
-				ModernFoods.NabeKit.class, ModernFoods.BibimbapKit.class, ModernFoods.SundubuKit.class, ModernFoods.PajeonKit.class, ModernFoods.GalbiKit.class );
+				ModernFoods.NabeKit.class, ModernFoods.BibimbapKit.class, ModernFoods.SundubuKit.class, ModernFoods.PajeonKit.class, ModernFoods.GalbiKit.class,
+				ModernFoods.TunaTriangle.class, ModernFoods.BibimTriangle.class, ModernFoods.CutletBox.class, ModernFoods.PorkCupRice.class, ModernFoods.CannedHam.class,
+				ModernFoods.JjajangCup.class, ModernFoods.UdonCup.class, ModernFoods.FireNoodles.class, ModernFoods.RiceNoodleCup.class, ModernFoods.CupTteokbokki.class,
+				ModernFoods.FriedDrumstick.class, ModernFoods.GrilledSausage.class, ModernFoods.CheeseCorndog.class, ModernFoods.SmokedChicken.class, ModernFoods.MeatBun.class,
+				ModernFoods.FishcakeCup.class, ModernFoods.HamSandwich.class, ModernFoods.StoreBurger.class, ModernFoods.RedBeanBread.class, ModernFoods.CreamBread.class,
+				ModernFoods.SoboroBread.class, ModernFoods.PizzaBread.class, ModernFoods.Castella.class, ModernFoods.ShrimpChips.class, ModernFoods.ConeChips.class,
+				ModernFoods.TwistChips.class, ModernFoods.ChocoSticks.class, ModernFoods.ChocoPie.class, ModernFoods.MixedNuts.class, ModernFoods.BeefJerky.class,
+				ModernFoods.ChewingGum.class, ModernFoods.GrapeJelly.class, ModernFoods.IceSandwich.class, ModernFoods.NutCone.class, ModernFoods.TubeIce.class,
+				ModernFoods.ChocoIceBar.class, ModernFoods.BingsuCup.class, ModernFoods.ChocoMilk.class, ModernFoods.SoyMilk.class, ModernFoods.YogurtDrink.class,
+				ModernFoods.StringCheese.class, ModernFoods.VitaminDrink.class, ModernFoods.OrangeJuice.class, ModernFoods.MilkTea.class, ModernFoods.HangoverTonic.class );
 
 		EXOTIC_POTIONS.addItems(ExoticPotion.exoToReg.keySet().toArray(new Class[0]));
 
@@ -356,6 +366,8 @@ public enum Catalog {
 				CityMap.class, Encyclopedia.class, Workbook.class, ComicBook.class,
 				Flashlight.class, DuctTape.class, FireExtinguisher.class, Whistle.class, ModernCoin.class,
 				BurnOintment.class, MotionPill.class, SurvivalGuide.class, Crossword.class, HandWarmer.class,
+				StoreGoods.WetTissue.class, StoreGoods.DustMask.class, StoreGoods.Battery.class, StoreGoods.Lighter.class,
+				StoreGoods.VinylUmbrella.class, StoreGoods.DisposableCamera.class, StoreGoods.ScratchTicket.class,
 				MovieTicket.class);
 
 	}

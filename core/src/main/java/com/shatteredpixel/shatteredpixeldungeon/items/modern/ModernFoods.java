@@ -1,5 +1,5 @@
 /*
- * Shattered Pixel Dungeon 모드: 현대 도시 가게의 음식 60종 (12-28)
+ * Shattered Pixel Dungeon 모드: 현대 도시 가게의 음식 105종 (12-28)
  *  tools/art-src/market/gen_foods2.py 가 만드는 파일 - 배부름·값·효과를 고치려면 그 표를 고쳐 다시 만들 것
  *
  * This program is free software: you can redistribute it and/or modify
@@ -41,6 +41,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.WellFed;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.items.food.Food;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
+import com.shatteredpixel.shatteredpixeldungeon.sprites.FoodSheet;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
 import com.watabou.noosa.audio.Sample;
@@ -84,7 +85,7 @@ public class ModernFoods {
 		}
 	}
 
-	// ── 가게
+	// ── 편의점
 
 	//김밥
 	public static class Gimbap extends Dish {
@@ -303,9 +304,9 @@ public class ModernFoods {
 		}
 	}
 
-	//염통꼬치
-	public static class HeartSkewer extends Dish {
-		public HeartSkewer(){ super( ItemSpriteSheet.HEART_SKEWER, 100f, 10, 1 ); }
+	//토마토 베이컨 꼬치
+	public static class BaconTomatoSkewer extends Dish {
+		public BaconTomatoSkewer(){ super( ItemSpriteSheet.BACON_TOMATO_SKEWER, 120f, 11, 1 ); }
 		@Override
 		protected void taste( Hero hero ){
 			Buff.detach( hero, Bleeding.class );
@@ -691,6 +692,440 @@ public class ModernFoods {
 		protected void taste( Hero hero ){
 			ModernEffects.heal( hero, 0.20f );
 			Buff.prolong( hero, Adrenaline.class, 8f );
+		}
+	}
+
+	// ── 편의점 상품 (12-28 더함)
+
+	//참치마요 삼각김밥
+	public static class TunaTriangle extends Dish {
+		public TunaTriangle(){ super( FoodSheet.TUNA_TRIANGLE, 160f, 12, 1 ); }
+		@Override
+		protected void taste( Hero hero ){
+			ModernEffects.heal( hero, 0.05f );
+		}
+	}
+
+	//비빔 삼각김밥
+	public static class BibimTriangle extends Dish {
+		public BibimTriangle(){ super( FoodSheet.BIBIM_TRIANGLE, 160f, 12, 1 ); }
+		@Override
+		protected void taste( Hero hero ){
+			Buff.affect( hero, FireImbue.class ).set( 5f );
+		}
+	}
+
+	//돈가스 도시락
+	public static class CutletBox extends Dish {
+		public CutletBox(){ super( FoodSheet.CUTLET_BOX, 340f, 30, 0 ); }
+		@Override
+		protected void taste( Hero hero ){
+			ModernEffects.heal( hero, 0.10f );
+			Buff.affect( hero, WellFed.class ).setTurns( 20 );
+		}
+	}
+
+	//제육 컵밥
+	public static class PorkCupRice extends Dish {
+		public PorkCupRice(){ super( FoodSheet.PORK_CUP_RICE, 280f, 21, 0 ); }
+		@Override
+		protected void taste( Hero hero ){
+			Buff.affect( hero, PhysicalEmpower.class ).set( 3 + hero.lvl/6, 5 );
+		}
+	}
+
+	//통조림 햄
+	public static class CannedHam extends Dish {
+		public CannedHam(){ super( FoodSheet.CANNED_HAM, 200f, 18, 0 ); }
+		@Override
+		protected void taste( Hero hero ){
+			ModernEffects.shield( hero, 0.10f );
+		}
+	}
+
+	//짜장 컵라면
+	public static class JjajangCup extends Dish {
+		public JjajangCup(){ super( FoodSheet.JJAJANG_CUP, 240f, 17, 0 ); }
+		@Override
+		protected void taste( Hero hero ){
+			ModernEffects.heal( hero, 0.06f );
+			Buff.affect( hero, WellFed.class ).setTurns( 10 );
+		}
+	}
+
+	//컵우동
+	public static class UdonCup extends Dish {
+		public UdonCup(){ super( FoodSheet.UDON_CUP, 230f, 17, 0 ); }
+		@Override
+		protected void taste( Hero hero ){
+			Buff.detach( hero, Chill.class );
+			ModernEffects.heal( hero, 0.08f );
+		}
+	}
+
+	//매운 볶음면
+	public static class FireNoodles extends Dish {
+		public FireNoodles(){ super( FoodSheet.FIRE_NOODLES, 250f, 20, 0 ); }
+		@Override
+		protected void taste( Hero hero ){
+			Buff.affect( hero, FireImbue.class ).set( 10f );
+			Buff.affect( hero, Haste.class, 3f );
+		}
+	}
+
+	//컵쌀국수
+	public static class RiceNoodleCup extends Dish {
+		public RiceNoodleCup(){ super( FoodSheet.RICE_NOODLE_CUP, 210f, 16, 0 ); }
+		@Override
+		protected void taste( Hero hero ){
+			Buff.detach( hero, Poison.class );
+			Buff.detach( hero, Vertigo.class );
+		}
+	}
+
+	//컵떡볶이
+	public static class CupTteokbokki extends Dish {
+		public CupTteokbokki(){ super( FoodSheet.CUP_TTEOKBOKKI, 190f, 15, 0 ); }
+		@Override
+		protected void taste( Hero hero ){
+			Buff.detach( hero, Chill.class );
+			Buff.affect( hero, PhysicalEmpower.class ).set( 3 + hero.lvl/6, 4 );
+		}
+	}
+
+	//닭다리 튀김
+	public static class FriedDrumstick extends Dish {
+		public FriedDrumstick(){ super( FoodSheet.FRIED_DRUMSTICK, 210f, 17, 0 ); }
+		@Override
+		protected void taste( Hero hero ){
+			ModernEffects.heal( hero, 0.10f );
+		}
+	}
+
+	//소시지 꼬치
+	public static class GrilledSausage extends Dish {
+		public GrilledSausage(){ super( FoodSheet.GRILLED_SAUSAGE, 150f, 13, 1 ); }
+		@Override
+		protected void taste( Hero hero ){
+			Buff.affect( hero, PhysicalEmpower.class ).set( 2 + hero.lvl/6, 5 );
+		}
+	}
+
+	//치즈 핫도그
+	public static class CheeseCorndog extends Dish {
+		public CheeseCorndog(){ super( FoodSheet.CHEESE_CORNDOG, 200f, 16, 0 ); }
+		@Override
+		protected void taste( Hero hero ){
+			ModernEffects.heal( hero, 0.07f );
+			Buff.affect( hero, WellFed.class ).setTurns( 10 );
+		}
+	}
+
+	//훈제 닭가슴살
+	public static class SmokedChicken extends Dish {
+		public SmokedChicken(){ super( FoodSheet.SMOKED_CHICKEN, 170f, 19, 0 ); }
+		@Override
+		protected void taste( Hero hero ){
+			Buff.affect( hero, PhysicalEmpower.class ).set( 4 + hero.lvl/6, 6 );
+		}
+	}
+
+	//고기 호빵
+	public static class MeatBun extends Dish {
+		public MeatBun(){ super( FoodSheet.MEAT_BUN, 170f, 13, 0 ); }
+		@Override
+		protected void taste( Hero hero ){
+			Buff.detach( hero, Chill.class );
+			ModernEffects.shield( hero, 0.06f );
+		}
+	}
+
+	//컵어묵
+	public static class FishcakeCup extends Dish {
+		public FishcakeCup(){ super( FoodSheet.FISHCAKE_CUP, 140f, 13, 0 ); }
+		@Override
+		protected void taste( Hero hero ){
+			Buff.detach( hero, Chill.class );
+			Buff.detach( hero, Slow.class );
+			ModernEffects.heal( hero, 0.04f );
+		}
+	}
+
+	//햄치즈 샌드위치
+	public static class HamSandwich extends Dish {
+		public HamSandwich(){ super( FoodSheet.HAM_SANDWICH, 190f, 15, 0 ); }
+		@Override
+		protected void taste( Hero hero ){
+			ModernEffects.heal( hero, 0.08f );
+		}
+	}
+
+	//편의점 햄버거
+	public static class StoreBurger extends Dish {
+		public StoreBurger(){ super( FoodSheet.STORE_BURGER, 230f, 16, 0 ); }
+		@Override
+		protected void taste( Hero hero ){
+			Buff.affect( hero, WellFed.class ).setTurns( 15 );
+		}
+	}
+
+	//단팥빵
+	public static class RedBeanBread extends Dish {
+		public RedBeanBread(){ super( FoodSheet.RED_BEAN_BREAD, 170f, 11, 0 ); }
+		@Override
+		protected void taste( Hero hero ){
+			ModernEffects.heal( hero, 0.06f );
+		}
+	}
+
+	//크림빵
+	public static class CreamBread extends Dish {
+		public CreamBread(){ super( FoodSheet.CREAM_BREAD, 170f, 12, 0 ); }
+		@Override
+		protected void taste( Hero hero ){
+			ModernEffects.shield( hero, 0.06f );
+		}
+	}
+
+	//소보로빵
+	public static class SoboroBread extends Dish {
+		public SoboroBread(){ super( FoodSheet.SOBORO_BREAD, 180f, 12, 0 ); }
+		@Override
+		protected void taste( Hero hero ){
+			Barkskin.conditionallyAppend( hero, 6 + hero.lvl/5, 1 );
+		}
+	}
+
+	//피자빵
+	public static class PizzaBread extends Dish {
+		public PizzaBread(){ super( FoodSheet.PIZZA_BREAD, 200f, 14, 0 ); }
+		@Override
+		protected void taste( Hero hero ){
+			ModernEffects.heal( hero, 0.05f );
+			Buff.prolong( hero, Adrenaline.class, 3f );
+		}
+	}
+
+	//카스텔라
+	public static class Castella extends Dish {
+		public Castella(){ super( FoodSheet.CASTELLA, 150f, 13, 1 ); }
+		@Override
+		protected void taste( Hero hero ){
+			ModernEffects.heal( hero, 0.08f );
+		}
+	}
+
+	//새우 과자
+	public static class ShrimpChips extends Dish {
+		public ShrimpChips(){ super( FoodSheet.SHRIMP_CHIPS, 80f, 10, 1 ); }
+		@Override
+		protected void taste( Hero hero ){
+			ModernEffects.heal( hero, 0.04f );
+		}
+	}
+
+	//고깔 과자
+	public static class ConeChips extends Dish {
+		public ConeChips(){ super( FoodSheet.CONE_CHIPS, 80f, 10, 1 ); }
+		@Override
+		protected void taste( Hero hero ){
+			Buff.affect( hero, PhysicalEmpower.class ).set( 2 + hero.lvl/6, 3 );
+		}
+	}
+
+	//꽈배기 과자
+	public static class TwistChips extends Dish {
+		public TwistChips(){ super( FoodSheet.TWIST_CHIPS, 80f, 10, 1 ); }
+		@Override
+		protected void taste( Hero hero ){
+			Buff.detach( hero, Weakness.class );
+		}
+	}
+
+	//초코 막대 과자
+	public static class ChocoSticks extends Dish {
+		public ChocoSticks(){ super( FoodSheet.CHOCO_STICKS, 70f, 11, 1 ); }
+		@Override
+		protected void taste( Hero hero ){
+			Buff.affect( hero, Haste.class, 4f );
+		}
+	}
+
+	//초코 파이
+	public static class ChocoPie extends Dish {
+		public ChocoPie(){ super( FoodSheet.CHOCO_PIE, 120f, 11, 1 ); }
+		@Override
+		protected void taste( Hero hero ){
+			ModernEffects.heal( hero, 0.05f );
+		}
+	}
+
+	//견과류 믹스
+	public static class MixedNuts extends Dish {
+		public MixedNuts(){ super( FoodSheet.MIXED_NUTS, 110f, 13, 1 ); }
+		@Override
+		protected void taste( Hero hero ){
+			Barkskin.conditionallyAppend( hero, 7 + hero.lvl/5, 1 );
+		}
+	}
+
+	//소고기 육포
+	public static class BeefJerky extends Dish {
+		public BeefJerky(){ super( FoodSheet.BEEF_JERKY, 130f, 17, 1 ); }
+		@Override
+		protected void taste( Hero hero ){
+			Buff.prolong( hero, Adrenaline.class, 4f );
+		}
+	}
+
+	//민트 껌
+	public static class ChewingGum extends Dish {
+		public ChewingGum(){ super( FoodSheet.CHEWING_GUM, 10f, 7, 1 ); }
+		@Override
+		protected void taste( Hero hero ){
+			Buff.detach( hero, Charm.class );
+			Buff.affect( hero, MindVision.class, 3f );
+		}
+	}
+
+	//포도 젤리
+	public static class GrapeJelly extends Dish {
+		public GrapeJelly(){ super( FoodSheet.GRAPE_JELLY, 50f, 9, 1 ); }
+		@Override
+		protected void taste( Hero hero ){
+			ModernEffects.shield( hero, 0.05f );
+		}
+	}
+
+	//샌드 아이스크림
+	public static class IceSandwich extends Dish {
+		public IceSandwich(){ super( FoodSheet.ICE_SANDWICH, 90f, 12, 1 ); }
+		@Override
+		protected void taste( Hero hero ){
+			Buff.detach( hero, Burning.class );
+			ModernEffects.shield( hero, 0.07f );
+		}
+	}
+
+	//견과 아이스콘
+	public static class NutCone extends Dish {
+		public NutCone(){ super( FoodSheet.NUT_CONE, 110f, 13, 1 ); }
+		@Override
+		protected void taste( Hero hero ){
+			Buff.detach( hero, Burning.class );
+			ModernEffects.heal( hero, 0.07f );
+		}
+	}
+
+	//튜브 얼음과자
+	public static class TubeIce extends Dish {
+		public TubeIce(){ super( FoodSheet.TUBE_ICE, 40f, 8, 1 ); }
+		@Override
+		protected void taste( Hero hero ){
+			Buff.detach( hero, Burning.class );
+			Buff.affect( hero, FrostImbue.class, 6f );
+		}
+	}
+
+	//초코 아이스바
+	public static class ChocoIceBar extends Dish {
+		public ChocoIceBar(){ super( FoodSheet.CHOCO_ICE_BAR, 80f, 11, 1 ); }
+		@Override
+		protected void taste( Hero hero ){
+			Buff.detach( hero, Burning.class );
+			ModernEffects.heal( hero, 0.05f );
+			Buff.affect( hero, Haste.class, 3f );
+		}
+	}
+
+	//컵빙수
+	public static class BingsuCup extends Dish {
+		public BingsuCup(){ super( FoodSheet.BINGSU_CUP, 100f, 15, 0 ); }
+		@Override
+		protected void taste( Hero hero ){
+			Buff.detach( hero, Burning.class );
+			Buff.affect( hero, Healing.class ).setHeal( Math.max( 1, Math.round( hero.HT * 0.10f ) ), 0, 1 );
+		}
+	}
+
+	//초콜릿 우유
+	public static class ChocoMilk extends Dish {
+		public ChocoMilk(){ super( FoodSheet.CHOCO_MILK, 80f, 12, 2 ); }
+		@Override
+		protected void taste( Hero hero ){
+			ModernEffects.heal( hero, 0.06f );
+			Buff.affect( hero, Haste.class, 3f );
+		}
+	}
+
+	//두유
+	public static class SoyMilk extends Dish {
+		public SoyMilk(){ super( FoodSheet.SOY_MILK, 100f, 11, 2 ); }
+		@Override
+		protected void taste( Hero hero ){
+			Buff.detach( hero, Chill.class );
+			Barkskin.conditionallyAppend( hero, 5 + hero.lvl/5, 1 );
+		}
+	}
+
+	//요구르트
+	public static class YogurtDrink extends Dish {
+		public YogurtDrink(){ super( FoodSheet.YOGURT_DRINK, 40f, 9, 2 ); }
+		@Override
+		protected void taste( Hero hero ){
+			Buff.detach( hero, Weakness.class );
+			ModernEffects.heal( hero, 0.04f );
+		}
+	}
+
+	//스트링 치즈
+	public static class StringCheese extends Dish {
+		public StringCheese(){ super( FoodSheet.STRING_CHEESE, 90f, 11, 1 ); }
+		@Override
+		protected void taste( Hero hero ){
+			Buff.affect( hero, PhysicalEmpower.class ).set( 3 + hero.lvl/6, 3 );
+		}
+	}
+
+	//비타민 음료
+	public static class VitaminDrink extends Dish {
+		public VitaminDrink(){ super( FoodSheet.VITAMIN_DRINK, 20f, 13, 2 ); }
+		@Override
+		protected void taste( Hero hero ){
+			Buff.detach( hero, Weakness.class );
+			Buff.affect( hero, Haste.class, 3f );
+		}
+	}
+
+	//오렌지 주스
+	public static class OrangeJuice extends Dish {
+		public OrangeJuice(){ super( FoodSheet.ORANGE_JUICE, 50f, 12, 2 ); }
+		@Override
+		protected void taste( Hero hero ){
+			Buff.detach( hero, Burning.class );
+			ModernEffects.heal( hero, 0.05f );
+			Buff.detach( hero, Weakness.class );
+		}
+	}
+
+	//밀크티
+	public static class MilkTea extends Dish {
+		public MilkTea(){ super( FoodSheet.MILK_TEA, 60f, 14, 2 ); }
+		@Override
+		protected void taste( Hero hero ){
+			ModernEffects.heal( hero, 0.05f );
+			Buff.prolong( hero, Recharging.class, 5f );
+		}
+	}
+
+	//숙취 해소제
+	public static class HangoverTonic extends Dish {
+		public HangoverTonic(){ super( FoodSheet.HANGOVER_TONIC, 20f, 18, 2 ); }
+		@Override
+		protected void taste( Hero hero ){
+			Buff.detach( hero, Vertigo.class );
+			Buff.detach( hero, Poison.class );
+			Buff.detach( hero, Weakness.class );
 		}
 	}
 }
