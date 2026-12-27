@@ -227,8 +227,8 @@ public class BowFX extends Image {
 		while (s < len - 8){
 			Sprig g = new Sprig();
 			float off = wander( s ), px = from.x + ux * s - uy * off, py = from.y + uy * s + ux * off;
-			float a = (float) Math.atan2( uy, ux ) + side * Random.Float( 0.45f, 1.2f ), len = Random.Float( 6f, 12.5f );
-			float curl = (Random.Int( 3 ) == 0 ? 1 : -1) * side * Random.Float( 0.06f, 0.2f );
+			float a = (float) Math.atan2( uy, ux ) + side * Random.Float( 0.45f, 1.2f ), len = Random.Float( 6f, 11.5f );
+			float curl = (Random.Int( 3 ) == 0 ? 1 : -1) * side * Random.Float( 0.1f, 0.27f );
 			for (float t = 0; t < len && g.n < g.x.length; t += 0.5f){
 				int cx = (int) Math.floor( px ), cy = (int) Math.floor( py );
 				if (g.n == 0 || g.x[g.n - 1] != cx || g.y[g.n - 1] != cy){
