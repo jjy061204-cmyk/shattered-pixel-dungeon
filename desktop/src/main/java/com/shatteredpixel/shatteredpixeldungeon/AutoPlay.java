@@ -3063,7 +3063,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 			if (fgS == ++k){ warp( h, l, lv.centerCell() + l.width() * 5 ); h.next(); film( "appear", 14 ); waitUntil += 2500; return; }
 			if (fgS == ++k){ live = 0; int seen = 0; for (int c = 0; c < l.length(); c++) if (l.heroFOV[c]) seen++; check( b != null && b.human() && l.locked, "투구 인간 나타남, 보이는 칸 " + seen + " 체력 " + (b == null ? 0 : b.HP) ); taken = maxHit = trapped = dodges = 0; lastHP = h.HP; fgN = 0; fgHP = 0; return; }
 		}
-		if (top() != null && !(top() instanceof com.shatteredpixel.shatteredpixeldungeon.levels.FragmentShift)) closeAll();
+		if (top() != null && fgInfo % 2 == 0 && !(top() instanceof com.shatteredpixel.shatteredpixeldungeon.levels.FragmentShift)) closeAll();
 		if (lastHP > 0 && h.HP < lastHP){ int d = lastHP - h.HP; taken += d; maxHit = Math.max( maxHit, d ); log( "FRAG 맞음 " + d + " (" + fgMove + ")" ); } h.HP = lastHP = GOD; h.HT = GOD;
 		if (fgS >= 20){ //끝난 뒤
 			waitUntil = System.currentTimeMillis() + 2500; fgS++; if (fgS == 21){ int v = 0; for (int c = 0; c < l.length(); c++) if (l.map[c] == Terrain.CUSTOM_DECO) v++; check( b == null && !l.locked, "쓰러뜨림, 난간 되돌아옴 " + v ); shot( "won", 1 ); return; } log( "FRAG 문제 " + pBad ); finishAll(); return; }
