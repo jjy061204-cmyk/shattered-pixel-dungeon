@@ -769,6 +769,7 @@ public class YogFragment extends Mob implements ChampionStrike.Struck {
 		collapseCells = null;
 		combo = 0;
 		move = -1;
+		com.shatteredpixel.shatteredpixeldungeon.effects.TargetedCell.clear();
 	}
 
 	// ── 변신 (50%): 줄에 매달려 떠오르고, 방의 벽이 무너지며 큰 기사가 됨 ──

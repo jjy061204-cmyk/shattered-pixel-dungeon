@@ -3023,10 +3023,10 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		slow = 0.4f; int w = l.width(); fgN++;
 		if (fgP >= FGP.length){ log( "FRAG 보여 주기 끝 문제 " + pBad ); finishAll(); return; }
 		int[] p = FGP[fgP / 1]; if (p[0] == 1 && b.human()){ b.HP = b.HT / 2 + 5; film( "shift", 130 ); b.damage( 20, h ); h.rest( false ); waitUntil = System.currentTimeMillis() + 2000; return; }
-		if (fgSplit){ if (com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ChampionStrike.pending( b ) || fgHP-- > 0){ h.rest( false ); waitUntil = System.currentTimeMillis() + 900; return; } fgSplit = false; live = 0; fgP++; waitUntil = System.currentTimeMillis() + 1200; return; }
+		if (fgSplit){ if (com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ChampionStrike.pending( b ) || fgHP-- > 0){ if (fgHP == 2 && live == 0) film( "s" + (fgP < 10 ? "0" : "") + fgP, 24 ); h.rest( false ); waitUntil = System.currentTimeMillis() + 900; return; } fgSplit = false; live = 0; fgP++; waitUntil = System.currentTimeMillis() + 1200; return; }
 		int bp = l.centerCell() + (fgP % 2 == 0 ? 0 : -w), hp = bp + p[2] + p[3] * w; if (!l.passable[hp]) hp = l.centerCell() + w * 3; b.pos = bp; b.sprite.place( bp ); warp( h, l, hp ); com.watabou.noosa.Camera.main.snapTo( b.sprite.center() );
 		Field f = b.getClass().getDeclaredField( "move" ); f.setAccessible( true ); f.setInt( b, p[1] ); f = b.getClass().getDeclaredField( "rest" ); f.setAccessible( true ); f.setInt( b, 4 ); f = b.getClass().getDeclaredField( "combo" ); f.setAccessible( true ); f.setInt( b, 0 ); f = Mob.class.getDeclaredField( "enemy" ); f.setAccessible( true ); f.set( b, h );
-		Method u = b.getClass().getDeclaredMethod( "use", int.class, Char.class ); u.setAccessible( true ); boolean ok = (Boolean) u.invoke( b, p[1], h ); check( ok, "기술 " + (p[0] == 0 ? "사람 " : "기사 ") + p[1] + " 자세 " + b.stance() + strikesOf( h ) ); fgSplit = true; fgHP = 2; film( "s" + (fgP < 10 ? "0" : "") + fgP, 26 ); waitUntil = System.currentTimeMillis() + 900;
+		Method u = b.getClass().getDeclaredMethod( "use", int.class, Char.class ); u.setAccessible( true ); boolean ok = (Boolean) u.invoke( b, p[1], h ); check( ok, "기술 " + (p[0] == 0 ? "사람 " : "기사 ") + p[1] + " 자세 " + b.stance() + strikesOf( h ) ); fgSplit = true; fgHP = 2; live = 0; shot( "aim" + (fgP < 10 ? "0" : "") + fgP, 1 ); waitUntil = System.currentTimeMillis() + 900;
 	}
 	int fgInt( Object o, String n ) throws Exception { Field f = o.getClass().getDeclaredField( n ); f.setAccessible( true ); return f.getInt( o ); }
 	void fragStep( Hero h, Sc s ) throws Exception {
