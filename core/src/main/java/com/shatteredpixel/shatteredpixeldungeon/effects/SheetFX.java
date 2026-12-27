@@ -45,7 +45,16 @@ public class SheetFX extends Image {
 		int i = row * sheet.count + f, key = i * 4 + (flipHorizontal ? 2 : 0) + (flipVertical ? 1 : 0);
 		if (key == now) return;
 		now = key;
-		frame( i % sheet.cols * sheet.w, i / sheet.cols * sheet.h, sheet.w, sheet.h );
+		frame( i % sheet.cols * sheet.w, i / sheet.cols * sheet.h, sheet.w, keep > 0 ? keep : sheet.h );
+	}
+
+	//위에서부터 rows줄만 보임 (바닥에 붙는 아랫부분을 뺄 때)
+	private int keep = 0;
+	public SheetFX top( int rows ){
+		keep = rows;
+		now = -1;
+		set( 0 );
+		return this;
 	}
 
 	private float px = 0, py = 0;

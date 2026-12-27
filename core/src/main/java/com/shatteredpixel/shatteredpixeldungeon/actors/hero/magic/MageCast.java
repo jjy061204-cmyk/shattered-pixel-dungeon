@@ -1346,7 +1346,7 @@ public class MageCast {
 					done( hero );
 					return;
 				}
-				MageFX.hop( FxSheet.C_SKY, cell, aside, 18, 0.36f, School.STAR.color, new Callback() {
+				MageFX.hop( FxSheet.C_SKY, 13, cell, aside, 18, 0.36f, School.STAR.color, new Callback() {
 					@Override
 					public void call(){
 						MageFX.play( FxSheet.C_GLINT, MageFX.floor( aside ) );

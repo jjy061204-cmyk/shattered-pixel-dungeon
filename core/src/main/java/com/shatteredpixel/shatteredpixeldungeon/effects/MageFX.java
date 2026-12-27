@@ -168,10 +168,10 @@ public class MageFX {
 		GameScene.effectGizmo( g );
 	}
 
-	//바닥에서 튀어 올라 다른 칸에 내려앉음. up: 솟는 높이
-	public static void hop( final FxSheet fx, int from, int to, final float up, final float seconds, final int color, final Callback then ){
+	//바닥에서 튀어 올라 다른 칸에 내려앉음. rows: 그림의 위에서부터 보일 줄 수 (바닥의 고리는 함께 날지 않게), up: 솟는 높이
+	public static void hop( final FxSheet fx, int rows, int from, int to, final float up, final float seconds, final int color, final Callback then ){
 		final PointF a = floor( from ), b = floor( to );
-		final SheetFX im = new SheetFX( fx ).at( a ).loop();
+		final SheetFX im = new SheetFX( fx ).top( rows ).at( a ).loop();
 		final Emitter dust = new Emitter();
 		Group g = new Group(){
 			private float t = 0;
