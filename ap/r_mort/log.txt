@@ -1,0 +1,2933 @@
+AP FUZZ mortal:3 씨앗 -33902577 6.0분
+[Controllers] added manager for application, 1 managers active
+AP 이름 없는 아이템(건너뜀) HolyLance$HolyLanceVFX
+AP 이름 없는 아이템(건너뜀) GnollGeomancer$Boulder
+AP 그림 없는 몹(건너뜀) DirectableAlly
+AP 이름 없는 아이템(건너뜀) WandOfRegrowth$Dewcatcher$Seed
+AP 이름 없는 아이템(건너뜀) WandOfRegrowth$Seedpod$Seed
+AP 종류 아이템 692 몹 320 버프 424
+AP 판 1 HUNTRESS 도전 128
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 주술에 걸렸다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 당신은 겹친 슬라임을(를) 쓰러뜨렸다.
+[GAME] 당신은 주머니쥐을(를) 쓰러뜨렸다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] 소보로빵을(를) 얻었다.
+[GAME] @@ 던전의 18층으로 돌아왔다.
+[GAME] ** 당신의 발걸음이 던전에 울려 퍼졌다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] 끔찍하게 쓰다! 하지만 몸은 나아진 것 같다.
+[GAME] -- DM-200에 의해 죽었습니다...
+AP 판 2 HUNTRESS 도전 644
+[GAME] @@ 당신은 던전의 25층으로 올라왔다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 초보 탐험가 (6레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 능숙한 탐험가 (12레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 베테랑 탐험가 (18레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 마스터 탐험가 (24레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 영혼의 활이 눈부시게 빛나고 있다! 아이템 창에서 진화시킬 수 있다.
+[GAME] @@ 배지 해금: 최고의 탐험가 (30레벨 도달)
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 영혼의 활에 새로운 힘이 깃든 것 같다. 아이템 창에서 변형할 수 있다.
+[GAME] ++ 당신의 방어구가 변화함에 따라, 왕관은 밝게 빛나다가 산산조각나 버렸다!
+[GAME] @@ 배지 해금: 초급 연구자 (일지에 40개의 항목 작성)
+[GAME] 후우, 후우... 당신은 호빵을 갈라 김을 식혀 가며 먹었다.
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] 하하하! 웃다 보니 긴장이 풀렸다.
+[GAME] @@ 던전의 18층으로 돌아왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] 손전등의 밝은 빛이 어둠을 몰아낸다.
+[GAME] 음식 바구니을(를) 얻었다.
+[GAME] 당신은 코볼트을(를) 쓰러뜨렸다.
+[GAME] 하하하! 웃다 보니 긴장이 풀렸다.
+[GAME] 당신은 빵 밖으로 삐져나온 치킨부터 공략했다.
+[GAME] 여정의 발걸음을(를) 얻었다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] 물병이 깨지며 안에 든 액체가 무해하게 쏟아졌다.
+[GAME] 당신은 기름을 다루는 법을 모른다.
+[GAME] 아삭! 알싸한 파가 치킨의 기름기를 싹 잡아 준다.
+[GAME] 바삭! 손이 저절로 다시 봉지로 향한다.
+[GAME] 이사즈 룬의 주문서을(를) 얻었다.
+[GAME] @@ 배지 해금: 결투자 해금! (2티어 이상의 무기를 힘 패널티 없이 착용해 결투자 해금)
+[GAME] 숨겨진 산성 점액 함정이(가) 발동했다!
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] ** 당신은 불구가 되었다!
+[GAME] 당신은 양꼬치를 쯔란에 굴려 먹었다. 힘이 솟는다!
+[GAME] 당신은 기름을 다루는 법을 모른다.
+[GAME] @@ 당신은 유리와 돌로 이루어진 밝고 시끄러운 도시 한가운데에서 정신을 차렸다. 아무래도 이곳이 현대 세계인 것 같다. 길 건너편에 있는 _금은방_에서 금화를 이 세계의 돈으로 교환할 수 있을 것 같다.
+[GAME] @@ 던전의 18층으로 돌아왔다.
+[GAME] 당신은 기름을 다루는 법을 모른다.
+[GAME] 당신은 기름을 다루는 법을 모른다.
+[GAME] 이 커피는 부드럽고 고소했다!
+[GAME] 당신은 기름을 다루는 법을 모른다.
+[GAME] @@ 던전의 18층으로 돌아왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] @@ 당신은 유리와 돌로 이루어진 밝고 시끄러운 도시 한가운데에서 정신을 차렸다. 아무래도 이곳이 현대 세계인 것 같다. 길 건너편에 있는 _금은방_에서 금화를 이 세계의 돈으로 교환할 수 있을 것 같다.
+[GAME] @@ 던전의 18층으로 돌아왔다.
+AP BUG 규칙 | 한 칸에 둘 Hero + Sheep
+   뜻 한 칸에 둘 Hero + Sheep
+   층 8/9 ModernLevel 도전 644 영웅 HUNTRESS/WARDEN/NaturesPower lv30 HP84/165 ready=true
+   앞 동작
+      아이템 AdrenalineDart +0 CLEAN
+      창 TippedDart$1 [아드레날린 다트 ¶ 이 행동은 당신의 다트에 발라진 씨앗 효과를 제거하여, 원래의 일반적인 다트로 되돌립니다]
+      단추 TippedDart$1 > 모두 지우기
+      아이템 RivetArmor +0 THROW
+      칸 고름 1040
+      옮겨 섬 1314 지형 20
+      아이템 CafeLatte +0 EAT
+      아이템 Bolas +1 THROW
+      칸 고름 1258
+      아이템 WoollyBomb +0 LIGHTTHROW
+      칸 고름 1371
+      걸음 1482
+      아이템 ErodedFlail +0 UNEQUIP
+      아이템 OilKit +0 PRESS
+      아이템 PotatoChips +0 THROW
+      누름 Sheep@1427
+      누름 Sheep@1538
+      아이템 DimensionReturnTicket +0 USE
+      아이템 DimensionTicket +0 USE
+      누름 Sheep@1259
+      누름 Sheep@1372
+      누름 Sheep@1372
+      누름 Sheep@1370
+      아이템 ThrowingKnife +2 THROW
+AP    그림 bug1 규칙 | 한 칸에 둘 Hero + Sheep
+AP BUG 규칙 | 한 칸에 둘 Hero + Sheep
+   뜻 한 칸에 둘 Hero + Sheep
+   층 8/9 ModernLevel 도전 644 영웅 HUNTRESS/WARDEN/NaturesPower lv30 HP84/165 ready=true
+   앞 동작
+      단추 Toolbar$1$1 > Button
+      단추 Toolbar$1$1 > Button
+      단추 Toolbar$1$1 > Button
+      단추 Toolbar$1$1 > Button
+      단추 Toolbar$1$1 > Button
+      단추 Toolbar$1$1 > Button
+      단추 Toolbar$1$1 > Button
+      단추 Toolbar$1$1 > Button
+      단추 Toolbar$1$1 > Button
+      단추 Toolbar$1$1 > Button
+      단추 Toolbar$1$1 > Button
+      단추 Toolbar$1$1 > Button
+      단추 Toolbar$1$1 > Button
+      창 닫기 Toolbar$1$1
+      화면 단추 Button
+      창 WndHero [레벨 30 의 숲지기 ¶ 힘 ¶ 25 ¶ 체력 ¶ 84/165 ¶ 경험치 ¶ 0/155 ¶ 획득한 골드 ¶ ]
+      스크롤 칸 누름 WndHero
+      단추 WndHero > IconTab
+      단추 WndHero > TalentButton
+      창 WndInfoTalent [액체로 이루어진 자연 ¶ _+1:_ 사냥꾼이 물약, 혼합물, 영약을 마시거나 던진 이후 주변 지역에 최대 _]
+      뒤로 WndInfoTalent
+      창 WndHero [4 티어 ¶ 3 티어 ¶ 2 티어 ¶ 1 티어 ¶ ]
+      뒤로 WndHero
+      아이템 ErodedFlail +0 THROW
+[GAME] ++ 6! 금화가 쏟아지고, 플래티넘 칩 2개를 얻었다!
+[GAME] 당신은 기름을 다루는 법을 모른다.
+[LWJGL] GLFW_FORMAT_UNAVAILABLE error
+	Description : X11: Failed to convert selection to string
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwGetClipboardString(GLFW.java:4763)
+		org.lwjgl.glfw.GLFW.glfwGetClipboardString(GLFW.java:4790)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.getContents(Lwjgl3Clipboard.java:35)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.hasContents(Lwjgl3Clipboard.java:29)
+		com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput.<init>(WndTextInput.java:165)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton$1.<init>(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.addNote(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.customNote(ItemJournalButton.java:76)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.onClick(ItemJournalButton.java:49)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+		java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+		java.base/java.lang.reflect.Method.invoke(Method.java:569)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.press(AutoPlay.java:2055)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.window(Fuzz.java:225)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.fuzz(Fuzz.java:176)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.tick(Fuzz.java:155)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:174)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.main(Fuzz.java:63)
+[GAME] 사진과는 다르지만, 배고픈 새벽에는 이만한 것이 없다.
+[GAME] 이 커피는 부드럽고 고소했다!
+[GAME] @@ 던전의 18층으로 돌아왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] 이 커피는 부드럽고 고소했다!
+[GAME] 당신은 역병 쥐을(를) 쓰러뜨렸다.
+[GAME] 이 음식은 바삭하고 고소했다!
+[GAME] @@ 배지 해금: 초보 미식가 (한 판에 음식 10번 섭취)
+[GAME] ++ 화염 부적이(가) 불타 없어지며 당신을 보호했다!
+[GAME] ** 당신은 중독되었다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] 당신은 서큐버스을(를) 쓰러뜨렸다.
+[GAME] 청명의 돌을(를) 얻었다.
+[GAME] @@ 배지 해금: 중독 (중독으로 사망)
+[GAME] @@ 배지 해금: 점수 경쟁 숙련자 (25,000점 이상 획득한 채로 한 판을 끝냄)
+[GAME] -- 당신은 중독사하였다...
+AP 판 3 HUNTRESS 도전 416
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] @@ 배지 해금: 초보 인챈터 (강화 수치 3레벨 이상 도달)
+[GAME] @@ 배지 해금: 숙련된 연구자 (일지에 80개의 항목 작성)
+[GAME] 당신은 이슬을 가죽 물통 안에 넣었다.
+[GAME] 당신은 유니콘을(를) 쓰러뜨렸다.
+[GAME] 견과 아이스콘을(를) 얻었다.
+[GAME] -- 수정 갑옷 놀 병정에 의해 죽었습니다...
+AP 판 4 HUNTRESS 도전 768
+[GAME] @@ 당신은 던전의 25층으로 올라왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 베테랑 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 마스터 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 영혼의 활이 눈부시게 빛나고 있다! 아이템 창에서 진화시킬 수 있다.
+[GAME] @@ 배지 획득: 최고의 탐험가
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 영혼의 활에 새로운 힘이 깃든 것 같다. 아이템 창에서 변형할 수 있다.
+[GAME] ++ 쥐 대왕의 앞발이 밝게 빛나며 당신의 갑옷이 변화했다!
+[GAME] @@ 배지 해금: 능숙한 인챈터 (강화 수치 6레벨 이상 도달)
+[GAME] 사진과는 다르지만, 배고픈 새벽에는 이만한 것이 없다.
+[GAME] 특대 도끼을(를) 얻었다.
+[GAME] ** 당신은 마비되었다!
+[GAME] @@ 던전의 6층으로 돌아왔다.
+[GAME] ** 당신은 불구가 되었다!
+[GAME] 당신은 이슬을 가죽 물통 안에 넣었다.
+[GAME] ** 당신은 불구가 되었다!
+[GAME] -- 썩은 휘감개에 의해 죽었습니다...
+[GAME] @@ 당신은 6층 어딘가를 구체화했다.
+[GAME] -- 핫바를 주울 수 없다.
+[GAME] 파삭! 당신은 떨어지는 초콜릿 조각을 손으로 받아 냈다.
+[GAME] 상점 주인은 마지못해 당신의 아이템을 돌려주었다.
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] 앗 뜨거워! 사과 속은 용암 같다!
+[GAME] 쫀득하다! 하지만 노점의 맛에는 미치지 못한다.
+[GAME] @@ 던전의 6층으로 돌아왔다.
+AP BUG 저장 어긋남 | 이어 하기 퀵슬롯4
+   뜻 앞 [SpiritBow] 뒤 [null]
+   층 20/0 PrisonLevel 도전 768 영웅 HUNTRESS/SNIPER/Ratmogrify lv30 HP165/165 ready=true
+   앞 동작
+      뒤로 WndBag
+      얻음 Pudding +0 x2
+      얻음 Greatshield +3 x1
+      얻음 Javelin +7 x3
+      얻음 ShrapnelBomb +0 x2
+      얻음 EscapeChip +0 x1
+      얻음 DisplacingDart +0 x2
+      아이템 HuntressArmor +0 UNEQUIP
+      얻음 Popcorn +0 x5
+      얻음 TalismanOfForesight +0 x1
+      얻음 Glaive +10 x1
+      얻음 FireExtinguisher +0 x1
+      얻음 Gold +0 x410
+      얻음 Glaive +1 x1
+      아이템 HuntressArmor +0 EQUIP
+      화면 단추 BuffButton
+      창 WndInfoBuff [물리 공격 강화 ¶ 당신의 일격이 강화되어 물리 공격으로 적을 맞추었을 때 더 많은 피해를 줍니다.  추가 ]
+      뒤로 WndInfoBuff
+      누름 Shopkeeper@1128
+      창 Shopkeeper$3$1 [상점 주인 ¶ 이 작은 남자는 거대한 도시보단 던전에 틀어박혀 장사를 하는 것에 더 소질이 있는 것 같습니다]
+      단추 Shopkeeper$3$1 > 이야기한다
+      창 WndTitledMessage [아래에서 올라온 손님은 처음이군요. 그 그림자는... 못 본 것으로 하겠습니다. 물건값만 제대로 치러 주시면]
+      뒤로 WndTitledMessage
+      저장하고 이어 하기
+AP    그림 bug2 저장 어긋남 | 이어 하기 퀵슬롯4
+[GAME] @@ 배지 해금: 잘 갖춰진 장비 (일지의 장비 도감 중 하나에 모든 종류의 장비 아이템을 작성)
+[GAME] -- 다트를 주울 수 없다.
+[GAME] ** 지정할 대상이 없다!
+[GAME] -- 변위 다트를 주울 수 없다.
+[GAME] -- 변위 다트를 주울 수 없다.
+[GAME] 당신은 붉은 슬라임을(를) 쓰러뜨렸다.
+[GAME] ** 지정할 대상이 없다!
+[GAME] 숨겨진 불타는 함정이(가) 발동했다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] -- 룬 책갈피를 주울 수 없다.
+[GAME] 당신은 거석 골렘을(를) 쓰러뜨렸다.
+[GAME] -- 감옥 경비원: "이쪽으로 와라!" 
+[GAME] ** 당신은 불구가 되었다!
+[GAME] @@ 배지 획득: 점수 경쟁 숙련자
+[GAME] -- 미늘창 기사에 의해 죽었습니다...
+AP 판 5 HUNTRESS 도전 392
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 영혼의 활에 새로운 힘이 깃든 것 같다. 아이템 창에서 변형할 수 있다.
+[GAME] ** 당신은 피를 흘린다!
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] ** 당신은 불구가 되었다!
+[GAME] 당신은 하수구 뱀을(를) 쓰러뜨렸다.
+[GAME] -- 산성 전갈에 의해 죽었습니다...
+AP 판 6 HUNTRESS 도전 0
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 베테랑 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 영혼의 활에 새로운 힘이 깃든 것 같다. 아이템 창에서 변형할 수 있다.
+[GAME] ++ 당신의 방어구가 변화함에 따라, 왕관은 밝게 빛나다가 산산조각나 버렸다!
+[GAME] ** 당신은 피를 흘린다!
+[GAME] ++ 징 박힌 장갑: 투척 슬롯에 등록했다.
+[GAME] ** 지정할 대상이 없다!
+[GAME] ++ 영웅의 망토: 투척 슬롯에 등록했다.
+[GAME] ++ 저격의 반지: 투척 슬롯에 등록했다.
+[GAME] @@ 던전의 5층으로 돌아왔다.
+[GAME] ** 당신의 몸이 녹고 있다!
+[GAME] 금화을(를) 얻었다.
+[GAME] -- 쥐 대왕: "짐은 자고 있지 않았다!" 
+[GAME] 금화을(를) 얻었다.
+[GAME] 금화을(를) 얻었다.
+[GAME] -- 쥐 대왕: "뭐지? 짐은 이 황당한 일을 지켜볼 시간이 없다. 내 왕국은 그냥 돌아가지 않는단 말이다!" 
+[GAME] @@ 배지 획득: 초보 인챈터
+[GAME] 점이 찍힌 것이 고기였다. 이번에는 제대로 골랐다!
+[GAME] -- 쥐 대왕: "뭐지? 짐은 이 황당한 일을 지켜볼 시간이 없다. 내 왕국은 그냥 돌아가지 않는단 말이다!" 
+[GAME] -- 쥐 대왕: "뭐지? 짐은 이 황당한 일을 지켜볼 시간이 없다. 내 왕국은 그냥 돌아가지 않는단 말이다!" 
+[GAME] -- 쥐 대왕: "뭐지? 짐은 이 황당한 일을 지켜볼 시간이 없다. 내 왕국은 그냥 돌아가지 않는단 말이다!" 
+[GAME] -- 구: "꾸륵-꾸륵!" 
+[GAME] ** 투척 슬롯 3칸이 가득 찼다. 먼저 하나를 제거해야 한다.
+[GAME] ** 투척 슬롯 3칸이 가득 찼다. 먼저 하나를 제거해야 한다.
+[GAME] -- 구가 스스로의 몸집을 불리기 시작했다!
+[GAME] -- 구: "꾸르르륵!" 
+[GAME] -- 구가 스스로의 몸집을 불리기 시작했다!
+[GAME] -- 구가 스스로의 몸집을 불리기 시작했다!
+[GAME] -- 손가락이 제멋대로 무기를 움켜쥐었다.
+[GAME] @@ 배지 해금: 슬라임 수문장 (하수구 끝의 보스를 처치)
+[GAME] -- 구: "꾸륵...꾸륵..." 
+[GAME] 당신은 구을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 투척 슬롯 3칸이 가득 찼다. 먼저 하나를 제거해야 한다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 새우 과자을(를) 얻었다.
+[GAME] 당신은 턱이 빠질 뻔했지만 결국 해냈다!
+[GAME] @@ 배지 획득: 능숙한 인챈터
+[GAME] ** 투척 슬롯 3칸이 가득 찼다. 먼저 하나를 제거해야 한다.
+[GAME] 점이 찍힌 것이 고기였다. 이번에는 제대로 골랐다!
+[GAME] ** 투척 슬롯 3칸이 가득 찼다. 먼저 하나를 제거해야 한다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 트렌트을(를) 쓰러뜨렸다.
+[GAME] ** 당신의 도구 상자는 아직 준비되지 않았다.
+[GAME] ** 투척 슬롯 3칸이 가득 찼다. 먼저 하나를 제거해야 한다.
+[GAME] -- 쥐 대왕: "뭐지? 짐은 이 황당한 일을 지켜볼 시간이 없다. 내 왕국은 그냥 돌아가지 않는단 말이다!" 
+[GAME] 톡 쏘는 액체가 목구멍을 타고 넘어갔다!
+[GAME] ++ 당신은 심장이 거세게 뛰는 것을 느꼈다!
+[GAME] -- 쥐 대왕: "뭐지? 짐은 이 황당한 일을 지켜볼 시간이 없다. 내 왕국은 그냥 돌아가지 않는단 말이다!" 
+[GAME] -- 갑옷이 당신을 고통스럽게 옥죄입니다.
+[GAME] -- 쥐 대왕: "뭐지? 짐은 이 황당한 일을 지켜볼 시간이 없다. 내 왕국은 그냥 돌아가지 않는단 말이다!" 
+[GAME] 부스러기가 갑옷 틈으로 들어갔다. 그래도 고소하다!
+[GAME] -- 쥐 대왕: "뭐지? 짐은 이 황당한 일을 지켜볼 시간이 없다. 내 왕국은 그냥 돌아가지 않는단 말이다!" 
+[GAME] ** 투척 슬롯 3칸이 가득 찼다. 먼저 하나를 제거해야 한다.
+[GAME] -- 쥐 대왕: "뭐지? 짐은 이 황당한 일을 지켜볼 시간이 없다. 내 왕국은 그냥 돌아가지 않는단 말이다!" 
+[GAME] 불타는 그림자 송곳을(를) 얻었다.
+[GAME] ** 당신의 도구 상자는 아직 준비되지 않았다.
+[GAME] ** 연약해진 느낌이 들었다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 약해진 기분이 든다!
+[GAME] ** 기운이 빠져나가며 온몸이 무거워졌다...
+[GAME] -- 쥐 대왕: "뭐지? 짐은 이 황당한 일을 지켜볼 시간이 없다. 내 왕국은 그냥 돌아가지 않는단 말이다!" 
+[GAME] -- 쥐 대왕: "뭐지? 짐은 이 황당한 일을 지켜볼 시간이 없다. 내 왕국은 그냥 돌아가지 않는단 말이다!" 
+[GAME] 화한 기운이 근육을 풀어준다!
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] 관성의 올가미을(를) 얻었다.
+[GAME] -- 쥐 대왕: "뭐지? 짐은 이 황당한 일을 지켜볼 시간이 없다. 내 왕국은 그냥 돌아가지 않는단 말이다!" 
+[GAME] -- 쥐 대왕: "뭐지? 짐은 이 황당한 일을 지켜볼 시간이 없다. 내 왕국은 그냥 돌아가지 않는단 말이다!" 
+[GAME] -- 쥐 대왕: "뭐지? 짐은 이 황당한 일을 지켜볼 시간이 없다. 내 왕국은 그냥 돌아가지 않는단 말이다!" 
+[GAME] -- 쥐 대왕: "뭐지? 짐은 이 황당한 일을 지켜볼 시간이 없다. 내 왕국은 그냥 돌아가지 않는단 말이다!" 
+[GAME] -- 쥐 대왕: "뭐지? 짐은 이 황당한 일을 지켜볼 시간이 없다. 내 왕국은 그냥 돌아가지 않는단 말이다!" 
+[GAME] 말하지 않아도 알 것 같은 맛이다.
+[GAME] -- 쥐 대왕: "뭐지? 짐은 이 황당한 일을 지켜볼 시간이 없다. 내 왕국은 그냥 돌아가지 않는단 말이다!" 
+[GAME] -- 쥐 대왕: "뭐지? 짐은 이 황당한 일을 지켜볼 시간이 없다. 내 왕국은 그냥 돌아가지 않는단 말이다!" 
+[GAME] ** 투척 슬롯 3칸이 가득 찼다. 먼저 하나를 제거해야 한다.
+[GAME] ** 투척 슬롯 3칸이 가득 찼다. 먼저 하나를 제거해야 한다.
+[GAME] -- 쥐 대왕: "뭐지? 짐은 이 황당한 일을 지켜볼 시간이 없다. 내 왕국은 그냥 돌아가지 않는단 말이다!" 
+[GAME] -- 쥐 대왕: "뭐지? 짐은 이 황당한 일을 지켜볼 시간이 없다. 내 왕국은 그냥 돌아가지 않는단 말이다!" 
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] -- 쥐 대왕: "뭐지? 짐은 이 황당한 일을 지켜볼 시간이 없다. 내 왕국은 그냥 돌아가지 않는단 말이다!" 
+[GAME] ** 투척 슬롯 3칸이 가득 찼다. 먼저 하나를 제거해야 한다.
+[GAME] ** 투척 슬롯 3칸이 가득 찼다. 먼저 하나를 제거해야 한다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 겹친 슬라임을(를) 쓰러뜨렸다.
+[GAME] 말하지 않아도 알 것 같은 맛이다.
+[GAME] @@ 배지 해금: 전문 연구자 (일지에 160개의 항목 작성)
+[GAME] @@ 당신은 유리와 돌로 이루어진 밝고 시끄러운 도시 한가운데에서 정신을 차렸다. 아무래도 이곳이 현대 세계인 것 같다. 길 건너편에 있는 _금은방_에서 금화를 이 세계의 돈으로 교환할 수 있을 것 같다.
+[GAME] @@ 던전의 5층으로 돌아왔다.
+[GAME] ** 투척 슬롯 3칸이 가득 찼다. 먼저 하나를 제거해야 한다.
+[GAME] ++ 영웅의 방어구가 전승되었다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] -- 매표소 직원: "조심하세요! 마지막 경고입니다." 
+[GAME] ** 주문서가 내뱉은 분노에 찬 함성이 던전 전체에 울려퍼졌다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 스스로를 겨냥할 수 없다.
+[GAME] ** 투척 슬롯 3칸이 가득 찼다. 먼저 하나를 제거해야 한다.
+[GAME] 시원한 물이 목을 적신다.
+[GAME] 맑은 국물이 속을 달래 준다. 어지러움도 가라앉는 것 같다.
+[GAME] ** 투척 슬롯 3칸이 가득 찼다. 먼저 하나를 제거해야 한다.
+[GAME] @@ 던전의 5층으로 돌아왔다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] @@ 당신은 유리와 돌로 이루어진 밝고 시끄러운 도시 한가운데에서 정신을 차렸다. 아무래도 이곳이 현대 세계인 것 같다. 길 건너편에 있는 _금은방_에서 금화를 이 세계의 돈으로 교환할 수 있을 것 같다.
+[GAME] @@ 던전의 5층으로 돌아왔다.
+[GAME] 맵다! 정말 맵다! 당신은 입에서 불을 뿜을 것 같다!
+[GAME] @@ 배지 획득: 초보 미식가
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 투척 슬롯 3칸이 가득 찼다. 먼저 하나를 제거해야 한다.
+[GAME] -- 군고구마 노점 할아버지: "조심하세요! 마지막 경고입니다." 
+[GAME] 군고구마 노점 할아버지: "뭐 줄까? 속이 제일 노란 놈으로 골라 줄게."
+[GAME] ** 투척 슬롯 3칸이 가득 찼다. 먼저 하나를 제거해야 한다.
+[GAME] ** 투척 슬롯 3칸이 가득 찼다. 먼저 하나를 제거해야 한다.
+[GAME] -- 상점 주인이 달아났다!
+[GAME] ** 투척 슬롯 3칸이 가득 찼다. 먼저 하나를 제거해야 한다.
+[GAME] 시원한 물이 목을 적신다.
+[GAME] @@ 던전의 5층으로 돌아왔다.
+[GAME] @@ 배지 획득: 점수 경쟁 풋내기
+[GAME] -- 왕국 기사에 의해 죽었습니다...
+AP 판 7 HUNTRESS 도전 0
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 베테랑 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 마스터 탐험가
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 영혼의 활에 새로운 힘이 깃든 것 같다. 아이템 창에서 변형할 수 있다.
+[GAME] ++ 당신의 방어구가 변화함에 따라, 왕관은 밝게 빛나다가 산산조각나 버렸다!
+[GAME] 당신은 미치광이 도둑을(를) 쓰러뜨렸다.
+[GAME] @@ 던전의 19층으로 돌아왔다.
+[GAME] 당신은 고블린 대주술사을(를) 쓰러뜨렸다.
+[GAME] 창을(를) 얻었다.
+[GAME] 창을(를) 얻었다.
+[GAME] 당신은 번개뿔토끼을(를) 쓰러뜨렸다.
+[GAME] ** 당신에게는 이 물약이 채워 줄 마나가 없다.
+[GAME] @@ 배지 해금: 마법에 의한 사망 (적의 마법 공격에 사망)
+[GAME] @@ 배지 획득: 점수 경쟁 숙련자
+[GAME] -- 번개 화살로 인해 사망했다...
+AP 판 8 HUNTRESS 도전 48
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] 물병이 깨지며 안에 든 액체가 무해하게 쏟아졌다.
+[GAME] 차가운 커피에 정신이 번쩍 든다!
+[GAME] 이 과자는 쫀득하고 달콤했다!
+[GAME] 당신은 주머니쥐을(를) 쓰러뜨렸다.
+[GAME] @@ 던전의 25층으로 돌아왔다.
+[GAME] @@ 배지 획득: 능숙한 인챈터
+[GAME] 이 음식은 괜찮은 맛이 났다.
+[LWJGL] GLFW_FORMAT_UNAVAILABLE error
+	Description : X11: Failed to convert selection to string
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwGetClipboardString(GLFW.java:4763)
+		org.lwjgl.glfw.GLFW.glfwGetClipboardString(GLFW.java:4790)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.getContents(Lwjgl3Clipboard.java:35)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.hasContents(Lwjgl3Clipboard.java:29)
+		com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput.<init>(WndTextInput.java:165)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton$1.<init>(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.addNote(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.customNote(ItemJournalButton.java:76)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.onClick(ItemJournalButton.java:49)
+		com.shatteredpixel.shatteredpixeldungeon.ui.Button$1.onClick(Button.java:75)
+		com.watabou.noosa.PointerArea.onSignal(PointerArea.java:82)
+		com.watabou.noosa.PointerArea.onSignal(PointerArea.java:27)
+		com.watabou.utils.Signal.dispatch(Signal.java:75)
+		com.watabou.input.PointerEvent.processPointerEvents(PointerEvent.java:173)
+		com.watabou.input.InputHandler.processAllEvents(InputHandler.java:66)
+		com.watabou.noosa.Game.update(Game.java:277)
+		com.watabou.noosa.Game.step(Game.java:242)
+		com.watabou.noosa.Game.render(Game.java:170)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:171)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.main(Fuzz.java:63)
+[GAME] 처치한 성녀 엘리시아의 기운이 남았다. 테이밍 캡슐을 던져 포획할 수 있다.
+[GAME] -- 당신은 폭발에 휘말려 죽었다...
+[GAME] @@ 배지 획득: 점수 경쟁 풋내기
+AP 판 9 HUNTRESS 도전 384
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 베테랑 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 영혼의 활에 새로운 힘이 깃든 것 같다. 아이템 창에서 변형할 수 있다.
+[GAME] ++ 당신의 방어구가 변화함에 따라, 왕관은 밝게 빛나다가 산산조각나 버렸다!
+[GAME] @@ 배지 획득: 초보 인챈터
+[GAME] @@ 배지 획득: 능숙한 인챈터
+[GAME] 돌 갑옷의 물약을(를) 얻었다.
+[GAME] @@ 던전의 22층으로 돌아왔다.
+[GAME] ** 당신은 진한 풀 냄새를 맡았다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ++ 징 박힌 장갑: 투척 슬롯에 등록했다.
+[GAME] ++ 영웅의 망토: 투척 슬롯에 등록했다.
+[GAME] 삼각김밥을(를) 얻었다.
+[GAME] ** 당신은 무언가를 눈치챘다.
+[GAME] ** 운디네가 쓰러져 정령계로 돌아갔다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 그 적에게 매혹되어 있어 공격할 수 없다.
+[GAME] ++ 풍화륜: 투척 슬롯에 등록했다.
+[GAME] ** 투척 슬롯 3칸이 가득 찼다. 먼저 하나를 제거해야 한다.
+[GAME] ** 당신은 마비되었다!
+[GAME] 당신은 서리 슬라임을(를) 쓰러뜨렸다.
+[GAME] -- 유물이 당신에게 고통스럽게 달라붙었다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] @@ 배지 획득: 점수 경쟁 숙련자
+[GAME] -- 용 숭배 무녀에 의해 죽었습니다...
+AP 판 10 HUNTRESS 도전 0
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 베테랑 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 마스터 탐험가
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 영혼의 활에 새로운 힘이 깃든 것 같다. 아이템 창에서 변형할 수 있다.
+[GAME] ++ 당신의 방어구가 변화함에 따라, 왕관은 밝게 빛나다가 산산조각나 버렸다!
+[GAME] @@ 배지 획득: 초보 인챈터
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] -- 감옥 경비원: "이쪽으로 와라!" 
+[GAME] ** 당신은 불구가 되었다!
+[GAME] @@ 당신은 유리와 돌로 이루어진 밝고 시끄러운 도시 한가운데에서 정신을 차렸다. 아무래도 이곳이 현대 세계인 것 같다. 길 건너편에 있는 _금은방_에서 금화를 이 세계의 돈으로 교환할 수 있을 것 같다.
+[GAME] @@ 던전의 1층으로 돌아왔다.
+[GAME] ** 당신은 마비되었다!
+[GAME] 당신은 빵을 갈라 크림을 고르게 펴 발랐다.
+[GAME] 숟가락을 넣을 때마다 새로운 맛이 난다!
+[GAME] 음식 바구니을(를) 얻었다.
+[GAME] 당신은 눈 깜짝할 사이에 이 층의 다른 지역으로 이동했다.
+[GAME] 빛나는 흑판을(를) 얻었다.
+[GAME] ** 방어막의 물약이(가) 얼어붙었다!
+[GAME] 물병이 깨지며 안에 든 액체가 무해하게 쏟아졌다.
+[GAME] 너무 건강한 당신은 수면의 욕구에 저항했다.
+[GAME] -- 손가락이 제멋대로 무기를 움켜쥐었다.
+[GAME] -- 편의점 점원: "조심하세요! 마지막 경고입니다." 
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 끔찍하게 쓰다! 하지만 몸은 나아진 것 같다.
+[GAME] 붕괴의 마법 막대을(를) 얻었다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 물병이 깨지며 안에 든 액체가 무해하게 쏟아졌다.
+[GAME] ** 징벌의 주문서에 불이 붙었다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 이 음식은 매우 든든했다!
+[GAME] -- 갑옷이 당신을 고통스럽게 옥죄입니다.
+[GAME] 군고구마 노점 할아버지: "고구마 큰 걸로 골라 줄게."
+[GAME] -- 과일가게 주인: "조심하세요! 마지막 경고입니다." 
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 옥수수를 하모니카처럼 물고 먹었다.
+[GAME] 떡볶이 노점 아주머니: "어묵은 하나 사면 하나 더 줘요."
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] -- 떡볶이 노점 아주머니: "조심하세요! 마지막 경고입니다." 
+[GAME] -- 꼬치 노점 청년: "조심하세요! 마지막 경고입니다." 
+[GAME] -- 군고구마 노점 할아버지: "조심하세요! 마지막 경고입니다." 
+[GAME] -- 붕어빵 노점 아저씨: "조심하세요! 마지막 경고입니다." 
+[GAME] 붕어빵 노점 아저씨: "계란빵도 방금 구웠어요."
+[GAME] 떡볶이 노점 아주머니: "어묵은 하나 사면 하나 더 줘요."
+[GAME] 해골 열쇠을(를) 얻었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 군고구마 노점 할아버지: "뭐 줄까? 속이 제일 노란 놈으로 골라 줄게."
+[GAME] 붕어빵 노점 아저씨: "계란빵도 방금 구웠어요."
+[GAME] 물병이 깨지며 안에 든 액체가 무해하게 쏟아졌다.
+[GAME] 칩이 번쩍이며 당신을 계단 앞으로 순간이동시켰다.
+[GAME] 벨벳 주머니을(를) 얻었다.
+[GAME] ** 당신의 몸이 녹고 있다!
+[GAME] ++ 당신은 에테르 점토를 쌍차의 형태로 빚었다.
+[GAME] 피뢰 부적을(를) 얻었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 뽀득! 껍질이 터지며 육즙이 흘러나온다!
+[GAME] 관객: "시간표 보니까 10분 남았네요."
+[GAME] ++ 당첨! 40코인을 받았다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] @@ 던전의 1층으로 돌아왔다.
+[GAME] 관객: "시간표 보니까 10분 남았네요."
+[GAME] 관객: "어떤 영화를 볼지 못 고르겠어요."
+[GAME] ++ 당신의 상처가 낫기 시작했다.
+[GAME] 관객: "어떤 영화를 볼지 못 고르겠어요."
+[GAME] 관객: "로맨스 영화는 혼자 보기 좀 그래요."
+[GAME] 관객: "로맨스 영화는 혼자 보기 좀 그래요."
+[GAME] 관객: "포스터 속 주인공, 당신이랑 닮았네요?"
+[GAME] 관객: "포스터 속 주인공, 당신이랑 닮았네요?"
+[GAME] 사이렌의 노래의 주문서을(를) 얻었다.
+[GAME] ** 당신은 마비되었다!
+[GAME] 관객: "로맨스 영화는 혼자 보기 좀 그래요."
+[GAME] 관객: "어떤 영화를 볼지 못 고르겠어요."
+[GAME] 관객: "포스터 속 주인공, 당신이랑 닮았네요?"
+[GAME] 관객: "로맨스 영화는 혼자 보기 좀 그래요."
+[GAME] 희생의 침식된 언월도을(를) 얻었다.
+[GAME] 물병이 깨지며 안에 든 액체가 무해하게 쏟아졌다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 관객: "시간표 보니까 10분 남았네요."
+[GAME] ** 당신은 주술에 걸렸다!
+[GAME] 관객: "시간표 보니까 10분 남았네요."
+[GAME] 관객: "시간표 보니까 10분 남았네요."
+[GAME] 관객: "여기 영화관 의자가 진짜 편해요."
+[GAME] 관객: "매점 줄이 길어요."
+[GAME] 관객: "시간표 보니까 10분 남았네요."
+[GAME] 관객: "시간표 보니까 10분 남았네요."
+[GAME] 너무 건강한 당신은 수면의 욕구에 저항했다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 너무 건강한 당신은 수면의 욕구에 저항했다.
+[GAME] 후우... 부드러운 순두부가 속을 따뜻하게 데운다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 반드시 대상을 선택해야 한다.
+[GAME] 이 음식은 괜찮은 맛이 났다.
+[GAME] 두려움의 주문서을(를) 얻었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 옥수수를 하모니카처럼 물고 먹었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신의 눈이 멀었다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[LWJGL] GLFW_FORMAT_UNAVAILABLE error
+	Description : X11: Failed to convert selection to string
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwGetClipboardString(GLFW.java:4763)
+		org.lwjgl.glfw.GLFW.glfwGetClipboardString(GLFW.java:4790)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.getContents(Lwjgl3Clipboard.java:35)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.hasContents(Lwjgl3Clipboard.java:29)
+		com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput.<init>(WndTextInput.java:165)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton$1.<init>(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.addNote(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.customNote(ItemJournalButton.java:76)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.onClick(ItemJournalButton.java:49)
+		com.shatteredpixel.shatteredpixeldungeon.ui.Button$1.onClick(Button.java:75)
+		com.watabou.noosa.PointerArea.onSignal(PointerArea.java:82)
+		com.watabou.noosa.PointerArea.onSignal(PointerArea.java:27)
+		com.watabou.utils.Signal.dispatch(Signal.java:75)
+		com.watabou.input.PointerEvent.processPointerEvents(PointerEvent.java:173)
+		com.watabou.input.InputHandler.processAllEvents(InputHandler.java:66)
+		com.watabou.noosa.Game.update(Game.java:277)
+		com.watabou.noosa.Game.step(Game.java:242)
+		com.watabou.noosa.Game.render(Game.java:170)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:171)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.main(Fuzz.java:63)
+[GAME] 서점 주인: "앗, 코인이 조금 모자라시네요. 금은방에서 금화를 코인으로 바꿔 오세요."
+[GAME] -- 서점 주인: "조심하세요! 마지막 경고입니다." 
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] @@ 던전의 15층으로 돌아왔다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 쌉쌀한 맛이 온몸을 일깨운다!
+[GAME] @@ 배지 획득: 초보 미식가
+[GAME] 당신은 블루베리를 한 줌 털어 넣었다. 눈이 밝아진 것 같다!
+[GAME] @@ 던전의 15층으로 돌아왔다.
+[GAME] 희생의 침식된 언월도을(를) 얻었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] -- DM-300: "무단 침입자 감지!" 
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 파인애플을 손질했다. 껍질과 싸우는 것이 더 힘들었다.
+[GAME] ** 당신은 마비되었다!
+[GAME] 당신은 파인애플을 손질했다. 껍질과 싸우는 것이 더 힘들었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 마비되었다!
+[GAME] 당신은 블루베리를 한 줌 털어 넣었다. 눈이 밝아진 것 같다!
+[GAME] ** 당신은 마비되었다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] @@ 배지 해금: 베테랑 인챈터 (강화 수치 9레벨 이상 도달)
+[GAME] @@ 배지 획득: 점수 경쟁 풋내기
+[GAME] @@ 배지 해금: 초보 모험가 (10판 플레이 혹은 1판 승리)
+[GAME] -- DM-300에 의해 죽었습니다...
+AP 판 11 HUNTRESS 도전 0
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 베테랑 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 마스터 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 영혼의 활이 눈부시게 빛나고 있다! 아이템 창에서 진화시킬 수 있다.
+[GAME] @@ 배지 획득: 최고의 탐험가
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 영혼의 활에 새로운 힘이 깃든 것 같다. 아이템 창에서 변형할 수 있다.
+[GAME] ++ 당신의 방어구가 변화함에 따라, 왕관은 밝게 빛나다가 산산조각나 버렸다!
+[GAME] @@ 배지 획득: 초보 인챈터
+[GAME] 이 음식은 엄청난 맛이 났다!
+[GAME] 생선 조각을(를) 얻었다.
+[GAME] ** 당신의 눈이 멀었다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 거울 단검을(를) 얻었다.
+[GAME] @@ 던전의 13층으로 돌아왔다.
+[GAME] -- 성소의 수호 거상: "...걸음을 멈춰라. 천 년 동안, 이 문을 넘은 자는 없었다." 
+[GAME] ** 거상의 갑주에 룬이 떠오르자, 네 곳의 룬 거울 수호상이 빛나기 시작했다.
+[GAME] ** 등 뒤의 문이 무너져 내린 돌에 막혔다!
+[GAME] ** 거상이 바위를 들어 올렸다! 두 턴 뒤 표시된 곳에 떨어질 것이다.
+[GAME] ** 거상의 핵이 빛을 모으고 있다! 표시된 곳에서 벗어나야 한다.
+[GAME] ** 거상이 바위를 들어 올렸다! 두 턴 뒤 표시된 곳에 떨어질 것이다.
+[GAME] ** 당신은 약해진 기분이 든다!
+[GAME] ** 당신은 불구가 되었다!
+[GAME] ** 거상의 핵이 빛을 모으고 있다! 표시된 곳에서 벗어나야 한다.
+[GAME] 이 음식은 바삭하고 고소했다!
+[GAME] -- 그림자 슬라임에 의해 죽었습니다...
+AP 판 12 HUNTRESS 도전 0
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] @@ 배지 획득: 베테랑 인챈터
+[GAME] 던전 숙련 지침서을(를) 얻었다.
+[GAME] ++ 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 방금 주운 책을 읽으세요.
+[GAME] 당신은 꼭지까지 혼자 다 먹었다. 머리가 띵하다!
+[GAME] 비상식량을(를) 얻었다.
+[GAME] -- 갑옷이 당신을 고통스럽게 옥죄입니다.
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] -- 혼돈 정령에 의해 죽었습니다...
+AP 판 13 HUNTRESS 도전 512
+[GAME] @@ 당신은 던전의 25층으로 올라왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 베테랑 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 마스터 탐험가
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 영혼의 활에 새로운 힘이 깃든 것 같다. 아이템 창에서 변형할 수 있다.
+[GAME] ++ 당신의 방어구가 변화함에 따라, 왕관은 밝게 빛나다가 산산조각나 버렸다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 비상식량을(를) 얻었다.
+[GAME] @@ 당신은 유리와 돌로 이루어진 밝고 시끄러운 도시 한가운데에서 정신을 차렸다. 아무래도 이곳이 현대 세계인 것 같다. 길 건너편에 있는 _금은방_에서 금화를 이 세계의 돈으로 교환할 수 있을 것 같다.
+[GAME] @@ 던전의 23층으로 돌아왔다.
+[GAME] -- 갑옷이 당신을 고통스럽게 옥죄입니다.
+[GAME] 서점 주인: "앗, 코인이 조금 모자라시네요. 금은방에서 금화를 코인으로 바꿔 오세요."
+[GAME] 서점 주인: "앗, 코인이 조금 모자라시네요. 금은방에서 금화를 코인으로 바꿔 오세요."
+[GAME] 찰칵! 눈부신 빛이 터졌다. 사진은 아마 흔들렸을 것이다.
+[GAME] @@ 배지 획득: 능숙한 인챈터
+[GAME] 당신은 빵을 갈라 크림을 고르게 펴 발랐다.
+[GAME] 서점 주인: "앗, 코인이 조금 모자라시네요. 금은방에서 금화를 코인으로 바꿔 오세요."
+[GAME] 쫀득! 당신은 떡꼬치의 양념을 입가에 묻혔다.
+[GAME] 마법 보관집을(를) 얻었다.
+[GAME] -- 서점 주인: "조심하세요! 마지막 경고입니다." 
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] -- 상점 주인이 달아났다!
+[GAME] 당신은 빵을 갈라 크림을 고르게 펴 발랐다.
+[GAME] ** 당신은 주술에 걸렸다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 경험의 물약이(가) 얼어붙었다!
+[GAME] 물병이 깨지며 안에 든 액체가 무해하게 쏟아졌다.
+[GAME] ** 당신은 주술에 걸렸다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] -- 손가락이 제멋대로 무기를 움켜쥐었다.
+[GAME] -- 금은방 주인: "조심하세요! 마지막 경고입니다." 
+[GAME] 하하하! 웃다 보니 긴장이 풀렸다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ++ 영웅의 방어구가 전승되었다!
+[GAME] @@ 배지 해금: 능숙한 보물 사냥꾼 (한 판에 1000골드 획득)
+[GAME] 쫀득! 당신은 떡꼬치의 양념을 입가에 묻혔다.
+[GAME] 녹차 라떼을(를) 얻었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 빵을 갈라 크림을 고르게 펴 발랐다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 치즈를 실처럼 가늘게 찢는 데에 온 정신을 쏟았다.
+[GAME] 당신은 빵을 갈라 크림을 고르게 펴 발랐다.
+[GAME] 쫀득! 당신은 떡꼬치의 양념을 입가에 묻혔다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 쌉쌀하고 부드럽다. 머릿속이 맑아진다.
+[GAME] @@ 배지 획득: 초보 미식가
+[GAME] 쫀득! 당신은 떡꼬치의 양념을 입가에 묻혔다.
+[GAME] ++ [환전] 21748골드 → 21748코인
+[GAME] 금은방 주인: "거래 감사합니다. 또 찾아 주십시오."
+[GAME] 너무 건강한 당신은 수면의 욕구에 저항했다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 빵을 갈라 크림을 고르게 펴 발랐다.
+[GAME] 관성의 아드레날린 다트을(를) 얻었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 변환의 주문서을(를) 얻었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 관객: "어떤 영화를 볼지 못 고르겠어요."
+[GAME] 물병이 깨지며 안에 든 액체가 무해하게 쏟아졌다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 관객: "로맨스 영화는 혼자 보기 좀 그래요."
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 관객: "어떤 영화를 볼지 못 고르겠어요."
+[GAME] 관객: "로맨스 영화는 혼자 보기 좀 그래요."
+[GAME] 관객: "로맨스 영화는 혼자 보기 좀 그래요."
+[GAME] 관객: "로맨스 영화는 혼자 보기 좀 그래요."
+[GAME] 관객: "포스터 속 주인공, 당신이랑 닮았네요?"
+[GAME] 관객: "포스터 속 주인공, 당신이랑 닮았네요?"
+[GAME] 관객: "어떤 영화를 볼지 못 고르겠어요."
+[GAME] 관객: "포스터 속 주인공, 당신이랑 닮았네요?"
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] @@ 던전의 23층으로 돌아왔다.
+[GAME] @@ 배지 해금: 마스터 연구자 (일지에 320개의 항목 작성)
+[GAME] 쩐득! 캐러멜이 어금니에 달라붙었다.
+[GAME] 관객: "어떤 영화를 볼지 못 고르겠어요."
+[GAME] 관객: "로맨스 영화는 혼자 보기 좀 그래요."
+[GAME] 관객: "어떤 영화를 볼지 못 고르겠어요."
+[GAME] 관객: "포스터 속 주인공, 당신이랑 닮았네요?"
+[GAME] ** 책 속의 술식은 당신이 알아볼 수 있는 것이 아니다.
+[GAME] -- 매표소 직원: "조심하세요! 마지막 경고입니다." 
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 마지막 한 조각의 돈가스를 위해 밥의 양을 조절했다.
+[GAME] -- 철물점 사장: "조심하세요! 마지막 경고입니다." 
+[GAME] ** 다트의 끝에 붙인 추출물이 거의 사라졌다.
+[GAME] -- 상점 주인이 달아났다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] 쩐득! 캐러멜이 어금니에 달라붙었다.
+[GAME] 물병이 깨지며 안에 든 액체가 무해하게 쏟아졌다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] -- 옷가게 점원: "조심하세요! 마지막 경고입니다." 
+[GAME] @@ 던전의 16층으로 돌아왔다.
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 당신은 샐러맨더을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 무언가를 눈치챘다.
+[GAME] ** 수상한 고기에 불이 붙었다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+AP BUG 규칙 | 죽었는데 남은 몹 Mimic
+   뜻 죽었는데 남은 몹 Mimic
+   층 10/0 CityLevel 도전 512 영웅 HUNTRESS/SNIPER/NaturesPower lv24 HP79/135 ready=true
+   앞 동작
+      단추 WndHero > TalentButton
+      창 WndInfoTalent [활력의 발걸음 ¶ _+1:_ 사냥꾼이 짧은 풀 또는 타고 남은 재 위에 올라설 경우 길게 자란 풀로 자라나며]
+      뒤로 WndInfoTalent
+      창 WndHero [4 티어 ¶ 3 티어 ¶ 2 티어 ¶ 1 티어 ¶ ]
+      단추 WndHero > TalentButton
+      창 WndInfoTalent [활력의 발걸음 ¶ _+1:_ 사냥꾼이 짧은 풀 또는 타고 남은 재 위에 올라설 경우 길게 자란 풀로 자라나며]
+      뒤로 WndInfoTalent
+      창 WndHero [4 티어 ¶ 3 티어 ¶ 2 티어 ¶ 1 티어 ¶ ]
+      단추 WndHero > TalentButton
+      창 WndInfoTalent [근접 투척 ¶ _+1:_ 영혼의 활 또는 투척 무기의 근거리 명중률 보정이 기존 -50%에서 _-25%_로 ]
+      뒤로 WndInfoTalent
+      창 WndHero [4 티어 ¶ 3 티어 ¶ 2 티어 ¶ 1 티어 ¶ ]
+      단추 WndHero > TalentButton
+      창 WndInfoTalent [활력의 발걸음 ¶ _+1:_ 사냥꾼이 짧은 풀 또는 타고 남은 재 위에 올라설 경우 길게 자란 풀로 자라나며]
+      뒤로 WndInfoTalent
+      창 WndHero [4 티어 ¶ 3 티어 ¶ 2 티어 ¶ 1 티어 ¶ ]
+      스크롤 칸 누름 WndHero
+      창 WndInfoBuff [연소 ¶ 몸에 불이 붙는 것만큼 고통스러운 게 또 있을까요?  불이 붙으면 물에 들어가거나 꺼질 때까지 턴마]
+      뒤로 WndInfoBuff
+      창 WndHero [4 티어 ¶ 3 티어 ¶ 2 티어 ¶ 1 티어 ¶ ]
+      뒤로 WndHero
+      화면 단추 QuickslotTool
+      창 WndBag [퀵슬롯에 등록할 아이템 선택 ¶ ]
+      단추 WndBag > InventorySlot ExplorerToolbag
+AP    그림 bug3 규칙 | 죽었는데 남은 몹 Mimic
+[GAME] 이 주문서에서 매우 부드러운 소리가 흘러나왔다. 당신은 매우 졸리다.
+[GAME] ** 고통으로 인해 당신은 수면 욕구에 저항했다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 리퍼 악마을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] -- 거대한 게가 거대한 집게발로 공격을 막았다.
+[GAME] -- 거대한 게가 거대한 집게발로 공격을 막았다.
+[GAME] @@ 배지 획득: 마법에 의한 사망
+[GAME] @@ 배지 획득: 점수 경쟁 풋내기
+[GAME] -- 붉은 감시탑에 의해 죽었습니다...
+AP 판 14 HUNTRESS 도전 384
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] @@ 배지 획득: 능숙한 인챈터
+[GAME] -- 고철 갑주 놀에 의해 죽었습니다...
+AP 판 15 HUNTRESS 도전 128
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 영혼의 활에 새로운 힘이 깃든 것 같다. 아이템 창에서 변형할 수 있다.
+[GAME] 당신은 츄러스를 초콜릿에 푹 찍었다!
+[GAME] @@ 던전의 5층으로 돌아왔다.
+[GAME] ++ 혼잡한 쇠지렛대: 투척 슬롯에 등록했다.
+[GAME] ++ 위장의 영웅의 에테르 드레스: 투척 슬롯에 등록했다.
+[GAME] ** 당신은 피를 흘린다!
+[GAME] -- 구: "꾸륵-꾸륵!" 
+[GAME] -- 구가 스스로의 몸집을 불리기 시작했다!
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] ++ 침식된 편곤: 투척 슬롯에 등록했다.
+[GAME] -- 구: "꾸르르륵!" 
+[GAME] -- 구가 스스로의 몸집을 불리기 시작했다!
+[GAME] @@ 배지 획득: 슬라임 수문장
+[GAME] -- 구: "꾸륵...꾸륵..." 
+[GAME] ** 당신은 피를 흘린다!
+[GAME] ** 고통으로 인해 당신은 수면 욕구에 저항했다.
+[GAME] ++ 성공이다! 별이 깨끗하게 떨어져 나왔다!
+[GAME] 당신은 숨을 죽이고 별 모양을 떼어 내기 시작했다...
+[GAME] @@ 배지 획득: 능숙한 인챈터
+[GAME] 손끝까지 따뜻해진다.
+[GAME] 쿠나이을(를) 얻었다.
+[GAME] ++ 당신의 아이템은 신비한 에너지와 합쳐졌다!
+[GAME] 당신은 포식 슬라임을(를) 쓰러뜨렸다.
+[GAME] -- 쥐 대왕: "짐은 자고 있지 않았다!" 
+[GAME] -- 쥐 대왕: "뭐지? 짐은 이 황당한 일을 지켜볼 시간이 없다. 내 왕국은 그냥 돌아가지 않는단 말이다!" 
+[GAME] -- 쥐 대왕: "뭐지? 짐은 이 황당한 일을 지켜볼 시간이 없다. 내 왕국은 그냥 돌아가지 않는단 말이다!" 
+[GAME] ** 투척 슬롯 3칸이 가득 찼다. 먼저 하나를 제거해야 한다.
+[GAME] 당신은 다리부터 집어 들었다! 바삭하다!
+[GAME] -- 쥐 대왕: "뭐지? 짐은 이 황당한 일을 지켜볼 시간이 없다. 내 왕국은 그냥 돌아가지 않는단 말이다!" 
+[GAME] ** 투척 슬롯 3칸이 가득 찼다. 먼저 하나를 제거해야 한다.
+[GAME] 금화을(를) 얻었다.
+[GAME] -- 쥐 대왕: "뭐지? 짐은 이 황당한 일을 지켜볼 시간이 없다. 내 왕국은 그냥 돌아가지 않는단 말이다!" 
+[GAME] -- 쥐 대왕: "뭐지? 짐은 이 황당한 일을 지켜볼 시간이 없다. 내 왕국은 그냥 돌아가지 않는단 말이다!" 
+[GAME] -- 쥐 대왕: "뭐지? 짐은 이 황당한 일을 지켜볼 시간이 없다. 내 왕국은 그냥 돌아가지 않는단 말이다!" 
+[GAME] -- 쥐 대왕: "뭐지? 짐은 이 황당한 일을 지켜볼 시간이 없다. 내 왕국은 그냥 돌아가지 않는단 말이다!" 
+[GAME] ** 투척 슬롯 3칸이 가득 찼다. 먼저 하나를 제거해야 한다.
+[GAME] -- 쥐 대왕: "뭐지? 짐은 이 황당한 일을 지켜볼 시간이 없다. 내 왕국은 그냥 돌아가지 않는단 말이다!" 
+[GAME] ** 투척 슬롯 3칸이 가득 찼다. 먼저 하나를 제거해야 한다.
+[GAME] -- 쥐 대왕: "뭐지? 짐은 이 황당한 일을 지켜볼 시간이 없다. 내 왕국은 그냥 돌아가지 않는단 말이다!" 
+[GAME] -- 쥐 대왕: "뭐지? 짐은 이 황당한 일을 지켜볼 시간이 없다. 내 왕국은 그냥 돌아가지 않는단 말이다!" 
+[GAME] 금화을(를) 얻었다.
+[GAME] -- 쥐 대왕: "뭐지? 짐은 이 황당한 일을 지켜볼 시간이 없다. 내 왕국은 그냥 돌아가지 않는단 말이다!" 
+[GAME] -- 쥐 대왕: "뭐지? 짐은 이 황당한 일을 지켜볼 시간이 없다. 내 왕국은 그냥 돌아가지 않는단 말이다!" 
+[GAME] 당신은 어떻게든 다른 존재들의 생각을 느낄 수 있게 되었다!
+[GAME] 매콤달콤한 맛에 입안이 얼얼하다!
+[GAME] 흔드는 것을 잊었다. 마지막 한 모금이 아주 진하다!
+[GAME] @@ 배지 해금: 마법사 해금! (강화의 주문서를 사용해 마법사 해금)
+[GAME] ** 투척 슬롯 3칸이 가득 찼다. 먼저 하나를 제거해야 한다.
+[GAME] -- 쥐 대왕: "뭐지? 짐은 이 황당한 일을 지켜볼 시간이 없다. 내 왕국은 그냥 돌아가지 않는단 말이다!" 
+[GAME] 물병이 깨지며 안에 든 액체가 무해하게 쏟아졌다.
+[GAME] -- 쥐 대왕: "뭐지? 짐은 이 황당한 일을 지켜볼 시간이 없다. 내 왕국은 그냥 돌아가지 않는단 말이다!" 
+[GAME] 후루룩... 유부가 머금은 국물이 입안에 퍼진다.
+[GAME] ** 투척 슬롯 3칸이 가득 찼다. 먼저 하나를 제거해야 한다.
+[GAME] 물병이 깨지며 안에 든 액체가 무해하게 쏟아졌다.
+[GAME] @@ 배지 획득: 점수 경쟁 풋내기
+[GAME] -- 수정 갑옷 놀 병정에 의해 죽었습니다...
+AP 판 16 HUNTRESS 도전 640
+[GAME] @@ 당신은 던전의 25층으로 올라왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] @@ 배지 획득: 초보 인챈터
+[GAME] 당신은 움직이는 석상을(를) 쓰러뜨렸다.
+[GAME] -- 갑옷이 당신을 고통스럽게 옥죄입니다.
+[GAME] @@ 당신은 왕도로 돌아왔다.
+[GAME] ** 던전 위에 세워진 왕도의 거리이다. 성벽 위에서 경종이 울리고, 갑옷 부딪히는 소리가 가까워진다.
+[GAME] 물병이 깨지며 안에 든 액체가 무해하게 쏟아졌다.
+[GAME] -- 왕국 기사: "저기다! 경종이 울린 것은 저자 때문이다!" 
+[GAME] -- 미늘창 기사: "저기다! 경종이 울린 것은 저자 때문이다!" 
+[GAME] -- 미늘창 기사에 의해 죽었습니다...
+AP 판 17 HUNTRESS 도전 0
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 영혼의 활에 새로운 힘이 깃든 것 같다. 아이템 창에서 변형할 수 있다.
+[GAME] @@ 배지 획득: 베테랑 인챈터
+[GAME] -- 상급 수도승에 의해 죽었습니다...
+AP 판 18 HUNTRESS 도전 544
+[GAME] @@ 당신은 던전의 25층으로 올라왔다.
+[GAME] @@ 배지 획득: 베테랑 인챈터
+[GAME] -- 피의 하수인에 의해 죽었습니다...
+AP END 시간 판 18 동작 2226 저장 4 한 일 {갑옷 NaturesPower=4, 갑옷 Ratmogrify=1, 갑옷 SpectralBlades=2, 갑옷 SpiritHawk=1, 걸음=116, 공격·말 걸기=465, 빠른 기술 ThrowerBelt=55, 쉼=88, 아이템 동작=721, 옮겨 섬=79, 이동=14, 저장=4, 전직 SNIPER=4, 전직 THROWER=3, 전직 WARDEN=4, 죽음=18, 줍기=39, 창 ClassArmor$1=6, 창 EtherClay$4=1, 창 EtherClay$5=1, 창 ItemJournalButton$1=3, 창 MenuPane$JournalButton$1=2, 창 ModernClerk$3=72, 창 ModernClerk$4=22, 창 ModernClerk$5=6, 창 Potion$2=3, 창 Potion$3=6, 창 Shopkeeper$3$1=12, 창 SpiritBow$1=1, 창 TippedDart$1=10, 창 Toolbar$1$1=4, 창 Toolbar$7$1=1, 창 Wandmaker$3$1=1, 창 WndBag=97, 창 WndChallenges=8, 창 WndExcaliburSeal=2, 창 WndGame=5, 창 WndHero=104, 창 WndHeroInfo=7, 창 WndInfoBuff=35, 창 WndInfoCell=1, 창 WndInfoMob=14, 창 WndInfoTalent=63, 창 WndJournal=13, 창 WndModernBuy=60, 창 WndModernShop=131, 창 WndQuest=3, 창 WndResurrect=1, 창 WndSummonCount=1, 창 WndTamer=1, 창 WndThrowBelt=65, 창 WndTitledMessage=49, 창 WndTradeItem=14, 창 WndUpgrade=2, 창 WndUseItem=7, 칸 고름=219, 화면 단추=131}
+   합 1 규칙 | 죽었는데 남은 몹 Mimic
+   합 1 저장 어긋남 | 이어 하기 퀵슬롯4
+   합 2 규칙 | 한 칸에 둘 Hero + Sheep
+AP FUZZ mortal:3 씨앗 -33902546 6.0분
+[Controllers] added manager for application, 1 managers active
+AP 이름 없는 아이템(건너뜀) HolyLance$HolyLanceVFX
+AP 이름 없는 아이템(건너뜀) GnollGeomancer$Boulder
+AP 그림 없는 몹(건너뜀) DirectableAlly
+AP 이름 없는 아이템(건너뜀) WandOfRegrowth$Dewcatcher$Seed
+AP 이름 없는 아이템(건너뜀) WandOfRegrowth$Seedpod$Seed
+AP 종류 아이템 692 몹 320 버프 424
+AP 판 1 HUNTRESS 도전 128
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 베테랑 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 마스터 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 영혼의 활이 눈부시게 빛나고 있다! 아이템 창에서 진화시킬 수 있다.
+[GAME] @@ 배지 획득: 최고의 탐험가
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 영혼의 활에 새로운 힘이 깃든 것 같다. 아이템 창에서 변형할 수 있다.
+[GAME] ++ 당신의 방어구가 변화함에 따라, 왕관은 밝게 빛나다가 산산조각나 버렸다!
+[GAME] 너무 건강한 당신은 수면의 욕구에 저항했다.
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 칩 케이스는 칩 슈터만이 사용할 수 있다.
+[GAME] @@ 던전의 15층으로 돌아왔다.
+[GAME] ** 당신은 불구가 되었다!
+[GAME] 눈이 맑아지며 주변이 또렷하게 보인다.
+[GAME] 땅의 정령왕이 원래의 세계로 돌아갔다.
+[GAME] 찰칵! 작은 불꽃이 옮겨붙었다.
+[GAME] -- DM-300: "무단 침입자 감지!" 
+[GAME] 당신은 꼬마김밥을 겨자 간장에 찍어 먹었다. 코가 찡하다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] ** 당신은 방어구를 바늘로 새겼다.
+[GAME] 이 커피는 부드럽고 고소했다!
+[GAME] ** 당신은 마비되었다!
+[GAME] ** 당신은 마비되었다!
+[GAME] 이 커피는 부드럽고 고소했다!
+[GAME] ++ 각성 부적이(가) 불타 없어지며 당신을 보호했다!
+[GAME] 물병이 깨지며 안에 든 액체가 무해하게 쏟아졌다.
+[GAME] @@ 배지 획득: 점수 경쟁 숙련자
+[GAME] -- DM-300에 의해 죽었습니다...
+AP 판 2 HUNTRESS 도전 512
+[GAME] @@ 당신은 던전의 25층으로 올라왔다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 베테랑 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 마스터 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 영혼의 활이 눈부시게 빛나고 있다! 아이템 창에서 진화시킬 수 있다.
+[GAME] @@ 배지 획득: 최고의 탐험가
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 영혼의 활에 새로운 힘이 깃든 것 같다. 아이템 창에서 변형할 수 있다.
+[GAME] ++ 당신의 방어구가 변화함에 따라, 왕관은 밝게 빛나다가 산산조각나 버렸다!
+[GAME] 당신은 흡혈 박쥐을(를) 쓰러뜨렸다.
+[GAME] @@ 던전의 12층으로 돌아왔다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] 컵어묵을(를) 얻었다.
+[GAME] 신호기가 당신의 현재 위치에 설정되었다.
+[GAME] 벨벳 주머니을(를) 얻었다.
+[GAME] ++ 당신의 무기는 어둠 속에서 빛났다!
+[GAME] 당신은 문제집을 끝까지 풀었다. 조금 똑똑해진 것 같다!
+[GAME] ** 이 상자는 미믹이다!
+[GAME] 당신은 얼음 공주 프레야을(를) 쓰러뜨렸다.
+[GAME] 당신은 망령을(를) 쓰러뜨렸다.
+[GAME] 당신은 고블린을(를) 쓰러뜨렸다.
+[GAME] ** 이 상자는 미믹이다!
+[GAME] ** 당신은 주술에 걸렸다!
+[GAME] @@ 배지 획득: 마법에 의한 사망
+[GAME] -- 당신은 마법 화살에 의해 사망했다...
+AP 판 3 HUNTRESS 도전 0
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 베테랑 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 마스터 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 영혼의 활이 눈부시게 빛나고 있다! 아이템 창에서 진화시킬 수 있다.
+[GAME] @@ 배지 획득: 최고의 탐험가
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 영혼의 활에 새로운 힘이 깃든 것 같다. 아이템 창에서 변형할 수 있다.
+[GAME] ++ 당신의 방어구가 변화함에 따라, 왕관은 밝게 빛나다가 산산조각나 버렸다!
+[GAME] ** 당신의 눈이 멀었다!
+[GAME] ++ 영웅의 로브: 투척 슬롯에 등록했다.
+[GAME] ++ 빛과 어둠의 마법 막대: 투척 슬롯에 등록했다.
+[GAME] @@ 던전의 25층으로 돌아왔다.
+[GAME] ** 둥지 한가운데에서 거대한 무언가가 숨을 쉬고 있다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] -- 붉은 고룡: "...천 년의 잠을 깨운 것이, 고작 너인가." 
+[GAME] 이 음식은 엄청난 맛이 났다!
+[GAME] 족제비 터럭을(를) 얻었다.
+[GAME] ** 고룡이 노리는 곳이 붉게 빛나고 있다. 다음 턴에 그곳을 공격할 것이다.
+[GAME] ** 당신은 피를 흘린다!
+[GAME] ++ 고룡이 고개를 숙이고 숨을 고르고 있다. 지금이 공격할 기회다!
+[GAME] ++ 하트 퀸: 투척 슬롯에 등록했다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 고룡이 깊게 숨을 들이마셨다! 불길이 고개를 따라 방을 차례로 휩쓸 것이다. 밝게 빛나는 곳이 다음에 불탈 곳이다. 기둥 뒤나 금빛 샘, 불길이 이미 지나간 곳으로 피해야 한다!
+[GAME] @@ 배지 해금: 불타오름 (불에 타 사망)
+[GAME] @@ 배지 획득: 점수 경쟁 숙련자
+[GAME] -- 당신은 불타 사망했다...
+AP 판 4 HUNTRESS 도전 304
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 영혼의 활에 새로운 힘이 깃든 것 같다. 아이템 창에서 변형할 수 있다.
+[GAME] ** 당신은 주술에 걸렸다!
+[GAME] ** 당신은 피를 흘린다!
+[GAME] -- 혈사 거미에 의해 죽었습니다...
+AP 판 5 HUNTRESS 도전 0
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 영혼의 활에 새로운 힘이 깃든 것 같다. 아이템 창에서 변형할 수 있다.
+[GAME] @@ 던전의 15층으로 돌아왔다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] ** 당신은 이걸 억지로도 먹을 수 없을 것 같다.
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 손끝까지 따뜻해진다.
+[GAME] -- DM-300: "무단 침입자 감지!" 
+[GAME] @@ 배지 획득: 점수 경쟁 풋내기
+[GAME] -- DM-300에 의해 죽었습니다...
+AP 판 6 HUNTRESS 도전 256
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 베테랑 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 영혼의 활에 새로운 힘이 깃든 것 같다. 아이템 창에서 변형할 수 있다.
+[GAME] ++ 당신의 방어구가 변화함에 따라, 왕관은 밝게 빛나다가 산산조각나 버렸다!
+[GAME] @@ 배지 획득: 능숙한 인챈터
+[GAME] ++ 빛과 어둠의 마법 막대: 투척 슬롯에 등록했다.
+[GAME] ++ 레이피어: 투척 슬롯에 등록했다.
+[GAME] @@ 던전의 13층으로 돌아왔다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 마비되었다!
+[GAME] ** 당신은 주술에 걸렸다!
+[GAME] ** 당신은 마비되었다!
+[GAME] 새콤하다! 눈꺼풀이 가벼워졌다.
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] -- 혼돈 정령에 의해 죽었습니다...
+AP 판 7 HUNTRESS 도전 256
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] -- 손가락이 제멋대로 무기를 움켜쥐었다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] 핏빛 성배을(를) 얻었다.
+[GAME] ** 당신은 마비되었다!
+[GAME] -- 새끼 비룡에 의해 죽었습니다...
+[GAME] @@ 당신은 1층 어딘가를 구체화했다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] @@ 던전의 15층으로 돌아왔다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] ** 당신의 눈이 멀었다!
+[GAME] 파삭! 설탕 옷이 깨지며 과즙이 터진다!
+[GAME] -- 수정 DM-300: "무단 침입자 감지!" 
+[GAME] ** DM-300이 노출된 전력관의 동력을 충전하여 방어막을 생성했다!
+[GAME] @@ 배지 획득: 점수 경쟁 풋내기
+[GAME] @@ 배지 해금: 능숙한 모험가 (25판 플레이 혹은 3판 승리)
+[GAME] -- 수정 DM-300에 의해 죽었습니다...
+AP 판 8 HUNTRESS 도전 272
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] 달콤하고 부드럽다! 힘이 솟아난다.
+[GAME] @@ 배지 획득: 마법에 의한 사망
+[GAME] -- 죽음의 눈길에 의해 사망했다...
+AP 판 9 HUNTRESS 도전 0
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 영혼의 활에 새로운 힘이 깃든 것 같다. 아이템 창에서 변형할 수 있다.
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] ++ 몽환의 에테르 점토: 투척 슬롯에 등록했다.
+[GAME] 주문서가 당신의 거울상을 만들었다.
+[GAME] 당신은 주머니쥐을(를) 쓰러뜨렸다.
+[GAME] 금화을(를) 얻었다.
+[GAME] 당신은 거울상을(를) 쓰러뜨렸다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] ++ 성서: 투척 슬롯에 등록했다.
+[GAME] @@ 던전의 14층으로 돌아왔다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] ++ 징 박힌 장갑: 투척 슬롯에 등록했다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] -- 용인 사냥꾼에 의해 죽었습니다...
+AP 판 10 HUNTRESS 도전 640
+[GAME] @@ 당신은 던전의 25층으로 올라왔다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 영혼의 활에 새로운 힘이 깃든 것 같다. 아이템 창에서 변형할 수 있다.
+[GAME] 당신은 머리부터 먹었다. 몸이 탱글탱글해진 기분이다.
+AP BUG 멈춤(25초) | 차례 SmokeBomb$NinjaLog 층 InvertedStartLevel 영웅 동작 null
+   뜻 지금 2.0 차례들 GhoulGnoll:1.0 Hero:1.0 EvolvedMobs$GnollLegate:1.0 SmokeBomb$NinjaLog:0.0       java.base@17.0.21.1/java.lang.Object.wait(Native Method)       java.base@17.0.21.1/java.lang.Object.wait(Object.java:338)       app//com.shatteredpixel.shatteredpixeldungeon.actors.Actor.process(Actor.java:334)       app//com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene$3.run(GameScene.java:947)
+   층 1/0 InvertedStartLevel 도전 640 영웅 HUNTRESS/SNIPER/null lv12 HP75/75 ready=false
+   앞 동작
+      새 게임 HUNTRESS false 도전 640
+      전직 SNIPER
+      얻음 Javelin +0 x3
+      얻음 Flail +0 x1
+      얻음 WildEnergy +0 x1
+      얻음 ModernFoods$WalnutCakes +0 x1
+      얻음 GummyBears +0 x1
+      얻음 FishingSpear +0 x2
+      얻음 GoldenKey +0 x1
+      얻음 BambooSword +0 x1
+      얻음 StoneOfAugmentation +0 x1
+      얻음 PotionOfCorrosiveGas +0 x1
+      얻음 Tomahawk +0 x4
+      얻음 ScrollOfTransmutation +0 x3
+      얻음 BeaconOfReturning +0 x1
+      얻음 ClericArmor +0 x1
+      아이템 PotionOfCorrosiveGas +0 THROW
+      칸 고름 -1
+      나타남 SmokeBomb$NinjaLog@266
+      나타남 GhoulGnoll@363
+      나타남 EvolvedMobs$GnollLegate@332
+      아이템 GoldenKey +0 THROW
+      아이템 GummyBears +0 EAT
+      바쁜 중에 칸 누름
+AP    그림 bug1 멈춤(25초) | 차례 SmokeBomb$NinjaLog 층 InvertedStartLevel 영웅 동작 null
+AP 판 11 HUNTRESS 도전 288
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 베테랑 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 영혼의 활에 새로운 힘이 깃든 것 같다. 아이템 창에서 변형할 수 있다.
+[GAME] ++ 당신의 방어구가 변화함에 따라, 왕관은 밝게 빛나다가 산산조각나 버렸다!
+[GAME] @@ 배지 획득: 초보 인챈터
+[GAME] 물병이 깨지며 안에 든 액체가 무해하게 쏟아졌다.
+[GAME] @@ 던전의 30층으로 돌아왔다.
+[GAME] ** 드워프 제왕의 방과 똑같이 생긴 방이다. 하지만 왕좌가 있어야 할 자리는 텅 비어 있고, 천장에서는 가느다란 줄들이 늘어져 있다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] -- 요그제바의 분체: "네. 발로. 왔다고. 믿는가. 부적이. 너를. 데려왔다." 
+[GAME] ** 바닥이 붉게 물든다. 분체의 칼이 지나갈 자리이다!
+[GAME] ** 분체가 바닥에 시간의 원을 그렸다! 보라색 원 안에서는 느려지고, 하늘색 원 안에서는 빨라진다.
+[GAME] @@ 배지 획득: 점수 경쟁 숙련자
+[GAME] -- 요그제바의 분체에 의해 죽었습니다...
+AP 판 12 HUNTRESS 도전 256
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 영혼의 활에 새로운 힘이 깃든 것 같다. 아이템 창에서 변형할 수 있다.
+[GAME] @@ 배지 획득: 능숙한 인챈터
+[GAME] ++ 장도리: 투척 슬롯에 등록했다.
+[GAME] ++ 대지의 마법 막대: 투척 슬롯에 등록했다.
+[GAME] ** 연약해진 느낌이 들었다!
+[GAME] @@ 던전의 18층으로 돌아왔다.
+[GAME] ** 이 층엔 많은 비밀이 숨겨져 있는 것 같다...
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] 당신은 블루베리를 한 줌 털어 넣었다. 눈이 밝아진 것 같다!
+[GAME] 이 스테이크는 엄청난 맛이 났다!
+[GAME] ++ 당파: 투척 슬롯에 등록했다.
+[GAME] ** 투척 슬롯 3칸이 가득 찼다. 먼저 하나를 제거해야 한다.
+[GAME] 시다! 당신은 눈을 질끈 감았다 떴다.
+[GAME] ** 투척 슬롯 3칸이 가득 찼다. 먼저 하나를 제거해야 한다.
+[GAME] ** 투척 슬롯 3칸이 가득 찼다. 먼저 하나를 제거해야 한다.
+[GAME] 유령 피라냐는 다른 곳으로 순간이동했다...
+[GAME] @@ 배지 획득: 점수 경쟁 풋내기
+[GAME] -- 놀 군단장에 의해 죽었습니다...
+AP 판 13 HUNTRESS 도전 1
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 베테랑 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 마스터 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 영혼의 활이 눈부시게 빛나고 있다! 아이템 창에서 진화시킬 수 있다.
+[GAME] @@ 배지 획득: 최고의 탐험가
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 영혼의 활에 새로운 힘이 깃든 것 같다. 아이템 창에서 변형할 수 있다.
+[GAME] ++ 당신의 방어구가 변화함에 따라, 왕관은 밝게 빛나다가 산산조각나 버렸다!
+[GAME] @@ 배지 획득: 능숙한 인챈터
+[GAME] 당신은 주머니쥐을(를) 쓰러뜨렸다.
+[GAME] 물병이 깨지며 안에 든 액체가 무해하게 쏟아졌다.
+[GAME] 당신은 달걀 샌드위치를 베어 물었다. 뒤쪽은 조금 허전하다.
+[GAME] @@ 던전의 4층으로 돌아왔다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 당신은 눈 깜짝할 사이에 이 층의 다른 지역으로 이동했다.
+[GAME] ** 여기 미믹이 있었다!
+[GAME] ++ 새로운 힘이 당신의 몸을 타고 흘러, 힘이 26로 올랐다!
+[GAME] @@ 배지 해금: 최고의 보디빌더 (기본 힘 수치 20 도달)
+[GAME] @@ 배지 해금: 저승사자 (음침한 무기로 적을 일격사)
+[GAME] 당신은 흑단 미믹을(를) 쓰러뜨렸다.
+[GAME] 벨벳 주머니을(를) 얻었다.
+[GAME] ** 그 아이템은 아직 감정할 준비가 되지 않았다.
+[GAME] 숨겨진 통로 함정이(가) 발동했다!
+[GAME] 당신은 눈 깜짝할 사이에 이 층의 다른 지역으로 이동했다.
+[GAME] 통증이 서서히 가라앉는다.
+[GAME] ++ 새로운 힘이 당신의 몸을 타고 흘러, 힘이 27로 올랐다!
+[GAME] 당신은 슬라임을(를) 쓰러뜨렸다.
+[GAME] 행운의 영약을(를) 얻었다.
+[GAME] ** 그 아이템은 아직 감정할 준비가 되지 않았다.
+[GAME] 당신은 반딧불 정령을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 움직일 수 없다!
+[GAME] 당신은 흔치 않은 공기의 상쾌함을 느꼈다.
+[GAME] ++ 새로운 힘이 당신의 몸을 타고 흘러, 힘이 28로 올랐다!
+[GAME] 시원한 물이 목을 적신다.
+[GAME] 물병이 깨지며 안에 든 액체가 무해하게 쏟아졌다.
+[GAME] 물병이 깨지며 안에 든 액체가 무해하게 쏟아졌다.
+[GAME] 물병이 깨지며 안에 든 액체가 무해하게 쏟아졌다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] @@ 배지 획득: 점수 경쟁 풋내기
+[GAME] -- 리퍼 악마에 의해 죽었습니다...
+AP 판 14 HUNTRESS 도전 0
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 베테랑 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 마스터 탐험가
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 영혼의 활에 새로운 힘이 깃든 것 같다. 아이템 창에서 변형할 수 있다.
+[GAME] ++ 당신의 방어구가 변화함에 따라, 왕관은 밝게 빛나다가 산산조각나 버렸다!
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] 당신은 하수구 뱀을(를) 쓰러뜨렸다.
+[GAME] ++ 당신의 상처가 낫기 시작했다.
+[GAME] ** 당신은 움직일 수 없다!
+[GAME] 비상식량을(를) 얻었다.
+[GAME] 감자튀김을(를) 얻었다.
+[GAME] @@ 이 아이템에서 긍정적인 마법과 악의 담긴 마법이 동시에 확인되었다!
+[GAME] @@ 던전의 17층으로 돌아왔다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] 당신은 캐러멜이 가장 많이 묻은 것부터 골라 먹었다.
+[GAME] 가죽 물통을(를) 얻었다.
+[GAME] 당신은 기름을 다루는 법을 모른다.
+[GAME] 당신은 기름을 다루는 법을 모른다.
+[GAME] ++ 꼬리 끝까지 팥이 가득 차 있다! 몸이 한층 더 따뜻해진다.
+[GAME] 겉은 바삭하고 속은 뜨끈하다!
+[GAME] 깊은 암흑의 뿌리을(를) 얻었다.
+[GAME] 당신은 기름을 다루는 법을 모른다.
+[GAME] 당신은 감자튀김을 한 움큼씩 집어 먹었다!
+[GAME] 당신은 서리 정령을(를) 쓰러뜨렸다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 당신은 김말이를 떡볶이 국물에 푹 찍어 먹었다.
+[GAME] ++ 당신은 행운의 깃털을(를) 깃펜 단검에 부착했다.
+[GAME] ** 이곳에서는 카드를 사용할 수 없다.
+[GAME] -- 손가락이 제멋대로 무기를 움켜쥐었다.
+[GAME] ** 이곳에서는 카드를 사용할 수 없다.
+[GAME] 열 세 잎 클로버을(를) 얻었다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신은 피를 흘린다!
+[GAME] -- 유물이 당신에게 고통스럽게 달라붙었다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 연약해진 느낌이 들었다!
+[GAME] @@ 배지 획득: 불타오름
+[GAME] -- 당신은 불타 사망했다...
+AP 판 15 HUNTRESS 도전 128
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 베테랑 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 마스터 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 영혼의 활이 눈부시게 빛나고 있다! 아이템 창에서 진화시킬 수 있다.
+[GAME] @@ 배지 획득: 최고의 탐험가
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 영혼의 활에 새로운 힘이 깃든 것 같다. 아이템 창에서 변형할 수 있다.
+[GAME] ++ 쥐 대왕의 앞발이 밝게 빛나며 당신의 갑옷이 변화했다!
+[GAME] -- 유물이 당신에게 고통스럽게 달라붙었다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] 자수정 반지을(를) 얻었다.
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 당신은 숟가락을 펴다가 부러뜨릴 뻔했다. 밥은 든든하다!
+[GAME] ++ 태엽 갑옷: 투척 슬롯에 등록했다.
+[GAME] ++ 전위의 트렌치코트: 투척 슬롯에 등록했다.
+[GAME] @@ 던전의 13층으로 돌아왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] -- 이 투척 무기는 저주받았다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 불구가 되었다!
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] ++ 당신의 영혼의 활이 표적의 활로 변형되었다!
+[GAME] ++ 에테르 사슬: 투척 슬롯에 등록했다.
+[GAME] 당신은 놀 투척병을(를) 쓰러뜨렸다.
+[GAME] 에테르 사슬: 투척 슬롯에서 제거했다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] -- 야심만만한 임프: "안녕, 투척수!" 
+[GAME] 당신은 약한 땅 정령을(를) 쓰러뜨렸다.
+[GAME] ++ 영웅의 망토: 투척 슬롯에 등록했다.
+[GAME] 쭈욱! 치즈가 끝도 없이 늘어난다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 벨벳 주머니을(를) 얻었다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] 삼지창을(를) 얻었다.
+[GAME] 당신은 코볼트을(를) 쓰러뜨렸다.
+[GAME] 강력한 마법 에너지가 주문서를 찢고 나왔다!
+[GAME] ** 당신은 약해진 기분이 든다!
+[GAME] ** 당신의 눈이 멀었다!
+[GAME] 벨벳 주머니을(를) 얻었다.
+[GAME] ** 고통으로 인해 당신은 수면 욕구에 저항했다.
+[GAME] ** 당신은 불구가 되었다!
+[GAME] @@ 배지 획득: 점수 경쟁 숙련자
+[GAME] -- 놀 척후병에 의해 죽었습니다...
+AP 판 16 HUNTRESS 도전 32
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 베테랑 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 마스터 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 영혼의 활이 눈부시게 빛나고 있다! 아이템 창에서 진화시킬 수 있다.
+[GAME] @@ 배지 획득: 최고의 탐험가
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 영혼의 활에 새로운 힘이 깃든 것 같다. 아이템 창에서 변형할 수 있다.
+[GAME] ++ 당신의 방어구가 변화함에 따라, 왕관은 밝게 빛나다가 산산조각나 버렸다!
+[GAME] 당신은 머리부터 먹었다. 몸이 탱글탱글해진 기분이다.
+[GAME] ** 이 상자는 미믹이다!
+[GAME] 당신은 주머니쥐을(를) 쓰러뜨렸다.
+[GAME] @@ 던전의 10층으로 돌아왔다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] -- 텐구 암살자: "잡았다, 저격수!" 
+3
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 숨겨진 독 다트 함정이(가) 발동했다!
+[GAME] ** 당신은 중독되었다!
+[GAME] 숨겨진 독 다트 함정이(가) 발동했다!
+[GAME] 찰칵! 작은 불꽃이 옮겨붙었다.
+[GAME] ** 이 카드는 현대 세계에서만 사용할 수 있다.
+[GAME] 숨겨진 독 다트 함정이(가) 발동했다!
+[GAME] 숨겨진 독 다트 함정이(가) 발동했다!
+[GAME] 숨겨진 독 다트 함정이(가) 발동했다!
+[GAME] 당신은 화끈거리는 곳에 연고를 발랐다.
+12
+[GAME] 숨겨진 독 다트 함정이(가) 발동했다!
+[GAME] ** 당신은 중독되었다!
+[GAME] 숨겨진 독 다트 함정이(가) 발동했다!
+[GAME] 당신은 코코아 가루에 사레들릴 뻔했다. 그래도 맛있다!
+[GAME] 숨겨진 독 다트 함정이(가) 발동했다!
+85
+[GAME] 숨겨진 독 다트 함정이(가) 발동했다!
+[GAME] 숨겨진 독 다트 함정이(가) 발동했다!
+[GAME] 숨겨진 독 다트 함정이(가) 발동했다!
+73
+[GAME] 숨겨진 독 다트 함정이(가) 발동했다!
+[GAME] 숨겨진 독 다트 함정이(가) 발동했다!
+[GAME] -- 텐구 암살자: "재미 좀 보겠군..." 
+[GAME] ** 당신은 약해진 기분이 든다!
+[GAME] 물병이 깨지며 안에 든 액체가 무해하게 쏟아졌다.
+[GAME] 앗 뜨거워! 사과 속은 용암 같다!
+[GAME] ** 당신은 그곳으로 순간이동할 수 없다.
+[GAME] 당신은 경비대장을(를) 쓰러뜨렸다.
+[GAME] -- 손가락이 제멋대로 무기를 움켜쥐었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 와삭! 스콘 부스러기가 사방으로 흩어졌다.
+[GAME] ++ 당신은 서리 방울을(를) 짜증나는 더블 오어 낫싱에 부착했다.
+[GAME] ** 당신은 중독되었다!
+[GAME] 당신은 손이 투명해지는 것을 보았다!
+[GAME] 귀환 카드을(를) 얻었다.
+[GAME] ** 당신은 그곳으로 순간이동할 수 없다.
+[GAME] ++ 당신의 영혼의 활이 영혼의 마법궁으로 진화했다!
+[GAME] 당신은 새끼 거미을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 주술에 걸렸다!
+[GAME] 물병이 깨지며 안에 든 액체가 무해하게 쏟아졌다.
+[GAME] ** 이 무기에는 이미 같은 부착물이 있다.
+[GAME] 드워프 주화을(를) 얻었다.
+[GAME] 당신은 코코아 가루에 사레들릴 뻔했다. 그래도 맛있다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 끔찍하게 쓰다! 하지만 몸은 나아진 것 같다.
+[GAME] 쭈욱! 치즈가 끝도 없이 늘어난다.
+[GAME] ** 당신의 눈이 멀었다!
+[GAME] 당신은 반딧불 정령을(를) 쓰러뜨렸다.
+[GAME] 당신은 강철 갑주 놀을(를) 쓰러뜨렸다.
+[GAME] 당신은 손이 투명해지는 것을 보았다!
+[GAME] -- "빵! 하하하!"
+[GAME] 당신은 요정 여왕을(를) 쓰러뜨렸다.
+[GAME] 작은 던전 열매을(를) 얻었다.
+[GAME] ** 당신은 주술에 걸렸다!
+[GAME] ** 연약해진 느낌이 들었다!
+[GAME] @@ 배지 획득: 마법에 의한 사망
+[GAME] @@ 배지 획득: 점수 경쟁 숙련자
+[GAME] -- 당신은 마법 화살에 의해 사망했다...
+AP 판 17 HUNTRESS 도전 512
+[GAME] @@ 당신은 던전의 25층으로 올라왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] @@ 배지 획득: 능숙한 인챈터
+[GAME] @@ 던전의 17층으로 돌아왔다.
+[GAME] ** 이 층은 유난히 넓은 것 같다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] 당신은 푸른 슬라임을(를) 쓰러뜨렸다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ++ 각성 부적이(가) 불타 없어지며 당신을 보호했다!
+[GAME] @@ 배지 획득: 점수 경쟁 풋내기
+[GAME] -- 당신은 감전되어 죽었다...
+AP 판 18 HUNTRESS 도전 768
+[GAME] @@ 당신은 던전의 25층으로 올라왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 베테랑 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 마스터 탐험가
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 영혼의 활에 새로운 힘이 깃든 것 같다. 아이템 창에서 변형할 수 있다.
+[GAME] ++ 쥐 대왕의 앞발이 밝게 빛나며 당신의 갑옷이 변화했다!
+[GAME] @@ 배지 획득: 능숙한 인챈터
+[GAME] ++ 징 박힌 장갑: 투척 슬롯에 등록했다.
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] @@ 던전의 17층으로 돌아왔다.
+[GAME] 징 박힌 장갑을(를) 얻었다.
+[GAME] ++ 마탄의 마법 막대: 투척 슬롯에 등록했다.
+[GAME] 당신은 개구리 기사단장을(를) 쓰러뜨렸다.
+[GAME] ++ 당신의 영혼의 활이 표적의 활로 변형되었다!
+[GAME] ** 당신은 약해진 기분이 든다!
+[GAME] 당신은 심연의 슬라임을(를) 쓰러뜨렸다.
+[GAME] 금지된 마도서을(를) 얻었다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 활을 발사하려면 먼저 장착해야 한다.
+[GAME] ++ 1성 결정 2개를 합쳐 2성 결정 1개를 만들었다!
+[GAME] ** 당신의 몸이 녹고 있다!
+[GAME] 당신은 프리즘 박쥐을(를) 쓰러뜨렸다.
+[GAME] ** 다트의 끝에 붙인 추출물이 거의 사라졌다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 인화성 다트을(를) 얻었다.
+[GAME] ++ 같은 장비를 합쳐 음침한 폭풍 장궁 ·2돌(이)가 2단계로 돌파했다!
+[GAME] @@ 배지 획득: 불타오름
+[GAME] @@ 배지 획득: 점수 경쟁 숙련자
+[GAME] -- 당신은 불타 사망했다...
+AP 판 19 HUNTRESS 도전 256
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 영혼의 활에 새로운 힘이 깃든 것 같다. 아이템 창에서 변형할 수 있다.
+[GAME] 피의 유리병을(를) 얻었다.
+[GAME] @@ 던전의 30층으로 돌아왔다.
+[GAME] ** 드워프 제왕의 방과 똑같이 생긴 방이다. 하지만 왕좌가 있어야 할 자리는 텅 비어 있고, 천장에서는 가느다란 줄들이 늘어져 있다.
+[GAME] -- 요그제바의 분체: "네. 발로. 왔다고. 믿는가. 부적이. 너를. 데려왔다." 
+[GAME] ** 바닥이 붉게 물든다. 분체의 칼이 지나갈 자리이다!
+[GAME] ** 분체가 바닥에 시간의 원을 그렸다! 보라색 원 안에서는 느려지고, 하늘색 원 안에서는 빨라진다.
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] @@ 배지 획득: 점수 경쟁 숙련자
+[GAME] -- 요그제바의 분체에 의해 죽었습니다...
+AP 판 20 HUNTRESS 도전 512
+[GAME] @@ 당신은 던전의 25층으로 올라왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 베테랑 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 영혼의 활에 새로운 힘이 깃든 것 같다. 아이템 창에서 변형할 수 있다.
+[GAME] ++ 당신의 방어구가 변화함에 따라, 왕관은 밝게 빛나다가 산산조각나 버렸다!
+[GAME] ++ 화염 부적이(가) 불타 없어지며 당신을 보호했다!
+[GAME] @@ 당신은 왕도로 돌아왔다.
+[GAME] ** 성문을 지나자 텅 빈 광장이 나타났다. 한가운데에서 누군가가 당신을 기다리고 있다.
+[GAME] @@ 배지 획득: 초보 인챈터
+[GAME] 황금 저울을(를) 얻었다.
+[GAME] 이 빵은 바삭했다! 옷에 부스러기가 잔뜩 묻었다.
+[GAME] 카페라떼을(를) 얻었다.
+[GAME] -- 슬픈 유령: "행운을 빌어..." 
+[GAME] 마법 보관집을(를) 얻었다.
+[LWJGL] GLFW_FORMAT_UNAVAILABLE error
+	Description : X11: Failed to convert selection to string
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwGetClipboardString(GLFW.java:4763)
+		org.lwjgl.glfw.GLFW.glfwGetClipboardString(GLFW.java:4790)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.getContents(Lwjgl3Clipboard.java:35)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.hasContents(Lwjgl3Clipboard.java:29)
+		com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput.<init>(WndTextInput.java:165)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton$1.<init>(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.addNote(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.customNote(ItemJournalButton.java:76)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.onClick(ItemJournalButton.java:49)
+		com.shatteredpixel.shatteredpixeldungeon.ui.Button$1.onClick(Button.java:75)
+		com.watabou.noosa.PointerArea.onSignal(PointerArea.java:82)
+		com.watabou.noosa.PointerArea.onSignal(PointerArea.java:27)
+		com.watabou.utils.Signal.dispatch(Signal.java:75)
+		com.watabou.input.PointerEvent.processPointerEvents(PointerEvent.java:173)
+		com.watabou.input.InputHandler.processAllEvents(InputHandler.java:66)
+		com.watabou.noosa.Game.update(Game.java:277)
+		com.watabou.noosa.Game.step(Game.java:242)
+		com.watabou.noosa.Game.render(Game.java:170)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:171)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.main(Fuzz.java:63)
+[GAME] -- 엘프 궁수: "숲이 떨고 있어. 네가 걸어온 자리마다 풀이 시들었단다." 
+[GAME] ** 뒤따라온 병사들이 궤짝을 쌓아 돌아갈 길을 막았다!
+[GAME] ** 당신은 움직일 수 없다!
+[GAME] 차가운 커피에 정신이 번쩍 든다!
+[GAME] ** 당신은 피를 흘린다!
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] 당신은 피의 사제을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 중독되었다!
+[GAME] 당신은 놀 사기꾼을(를) 쓰러뜨렸다.
+[GAME] 이 빵은 바삭했다! 옷에 부스러기가 잔뜩 묻었다.
+[GAME] 당신은 서큐버스을(를) 쓰러뜨렸다.
+AP 판 21 HUNTRESS 도전 384
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ++ 당신은 서리 방울을(를) 징 박힌 장갑에 부착했다.
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 당신은 황금 벌을(를) 쓰러뜨렸다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] @@ 던전의 2층으로 돌아왔다.
+[GAME] ** 당신은 물이 흐르는 소리를 들었다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] 숨겨진 냉동 함정이(가) 발동했다!
+[GAME] ** 포획할 수 있는 쓰러진 기운이 없다.
+[GAME] -- 놀이 창끝으로 맹렬한 타격을 가했습니다!
+[GAME] -- 놀 경비병에 의해 죽었습니다...
+AP 판 22 HUNTRESS 도전 256
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 영혼의 활에 새로운 힘이 깃든 것 같다. 아이템 창에서 변형할 수 있다.
+[GAME] ** 당신의 눈이 멀었다!
+[GAME] 민트 껌을(를) 얻었다.
+[GAME] 이 우유는 달콤하고 시원했다!
+[GAME] 당신은 턱이 빠질 뻔했지만 결국 해냈다!
+[GAME] @@ 던전의 11층으로 돌아왔다.
+[GAME] ** 당신은 진한 풀 냄새를 맡았다.
+[GAME] 당신은 기름을 다루는 법을 모른다.
+[GAME] 징 박힌 장갑을(를) 얻었다.
+[GAME] @@ 배지 획득: 점수 경쟁 풋내기
+[GAME] -- 흡혈귀 백작부인에 의해 죽었습니다...
+AP 판 23 HUNTRESS 도전 0
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] 음식 바구니을(를) 얻었다.
+[GAME] ** 당신은 중독되었다!
+[GAME] ** 당신은 중독되었다!
+[GAME] 당신은 손가락에 묻은 치즈 가루까지 깨끗이 핥았다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] -- 서리 정령에 의해 죽었습니다...
+AP 판 24 HUNTRESS 도전 128
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 영혼의 활에 새로운 힘이 깃든 것 같다. 아이템 창에서 변형할 수 있다.
+[GAME] 당신은 캐러멜이 가장 많이 묻은 것부터 골라 먹었다.
+[GAME] ++ 천 갑옷: 투척 슬롯에 등록했다.
+[GAME] ++ 징 박힌 장갑: 투척 슬롯에 등록했다.
+[GAME] ** 그곳에는 함정이 없다.
+[GAME] 달콤한 기운이 온몸에 퍼진다!
+[GAME] ** 그곳에는 함정이 없다.
+[GAME] @@ 당신은 유리와 돌로 이루어진 밝고 시끄러운 도시 한가운데에서 정신을 차렸다. 아무래도 이곳이 현대 세계인 것 같다. 길 건너편에 있는 _금은방_에서 금화를 이 세계의 돈으로 교환할 수 있을 것 같다.
+[GAME] @@ 던전의 3층으로 돌아왔다.
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] ++ 당신은 에테르 점토를 레이피어의 형태로 빚었다.
+[GAME] 캔커피을(를) 얻었다.
+[GAME] ++ 횃불: 투척 슬롯에 등록했다.
+[GAME] 당신은 다리부터 집어 들었다! 바삭하다!
+[GAME] 당신은 양꼬치를 쯔란에 굴려 먹었다. 힘이 솟는다!
+[GAME] -- 갑옷이 당신을 고통스럽게 옥죄입니다.
+[GAME] 영원의 눈을(를) 얻었다.
+[GAME] ** 집을만한 것이 없다.
+[GAME] ** 투척 슬롯 3칸이 가득 찼다. 먼저 하나를 제거해야 한다.
+[GAME] -- 옷가게 점원: "조심하세요! 마지막 경고입니다." 
+[GAME] ** 투척 슬롯 3칸이 가득 찼다. 먼저 하나를 제거해야 한다.
+[GAME] 3D 안경 관객: "이거 3D 아니라고요? ...그래도 쓰고 볼래요."
+[GAME] ** 투척 슬롯 3칸이 가득 찼다. 먼저 하나를 제거해야 한다.
+[GAME] ** 당신은 마비되었다!
+[GAME] -- 약사: "조심하세요! 마지막 경고입니다." 
+[GAME] 약사: "앗, 코인이 조금 모자라시네요. 금은방에서 금화를 코인으로 바꿔 오세요."
+[GAME] 약사: "앗, 코인이 조금 모자라시네요. 금은방에서 금화를 코인으로 바꿔 오세요."
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 쌉싸름하고 쫀득하다. 속이 편안해진다.
+[GAME] 당신은 스스로를 겨냥할 수 없다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 약사: "앗, 코인이 조금 모자라시네요. 금은방에서 금화를 코인으로 바꿔 오세요."
+[GAME] -- 상점 주인이 달아났다!
+[GAME] -- 상점 주인이 달아났다!
+[GAME] 화한 기운이 코끝까지 퍼진다. 정신이 번쩍 든다!
+[GAME] ** 투척 슬롯 3칸이 가득 찼다. 먼저 하나를 제거해야 한다.
+[GAME] ** 투척 슬롯 3칸이 가득 찼다. 먼저 하나를 제거해야 한다.
+[GAME] -- 손가락이 제멋대로 무기를 움켜쥐었다.
+[GAME] 당신은 기름을 다루는 법을 모른다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 관객: "팝콘 반쯤 먹었는데 아직 광고 중이에요."
+[GAME] 관객: "쉿, 곧 시작해요."
+[GAME] 관객: "지난주 SF 영화 대박이었어요."
+[GAME] ++ 당신의 소환서가 더욱 강해졌다! 이제 _차원 결속_을 사용할 수 있다.
+[GAME] @@ 던전의 3층으로 돌아왔다.
+AP BUG 저장 어긋남 | 이어 하기 가방 SummonTome
+   뜻 앞 [  소환서를 강화할 때마다 소환수의 능력치가 1.5%씩 증가하며(현재 +0%), 특정 강화 수치에 도달하면 새로운 기술을 사용할 수 있게 됩니다.  이 책을 장착하면 _방어력_이 0-10, _마법 방어력_이 1-11만큼 증가합니다. 이 수치는 강화할 때마다 1씩 증가합니다.  _차원 결] 뒤 [  소환서를 강화할 때마다 소환수의 능력치가 1.5%씩 증가하며(현재 +12%), 특정 강화 수치에 도달하면 새로운 기술을 사용할 수 있게 됩니다.  이 책을 장착하면 _방어력_이 0-10, _마법 방어력_이 1-11만큼 증가합니다. 이 수치는 강화할 때마다 1씩 증가합니다.  _차원 ]
+   층 3/9 ModernLevel 도전 128 영웅 HUNTRESS/THROWER/null lv14 HP85/85 ready=true
+   앞 동작
+      옮겨 섬 3152 지형 20
+      아이템 Sword +0 THROW
+      칸 고름 3207
+      아이템 OilKit +0 COAT
+      아이템 VaultMirror$MirrorSword +0 THROW
+      칸 고름 2934
+      아이템 EnergySuit +0 UNEQUIP
+      아이템 WandOfLightAndDark +2 DROP
+      옮겨 섬 2383 지형 32
+      누름 MovieGoer@2326
+      누름 MovieGoer@2326
+      누름 MovieGoer@2495
+      쉼
+      바닥에 놓기
+      빠른 기술 ThrowerBelt
+      창 WndThrowBelt [투척 슬롯 ¶ 천 갑옷 ¶ 소지하고 있지 않음 ¶ 징 박힌 장갑 ¶ 소지하고 있지 않음 ¶ 횃불 ¶ 소지하고]
+      단추 WndThrowBelt > 징 박힌 장갑소지하고 있지 않음
+      단추 WndThrowBelt > 천 갑옷소지하고 있지 않음
+      단추 WndThrowBelt > 징 박힌 장갑소지하고 있지 않음
+      단추 WndThrowBelt > 천 갑옷소지하고 있지 않음
+      단추 WndThrowBelt > 횃불소지하고 있지 않음
+      단추 WndThrowBelt > 횃불소지하고 있지 않음
+      뒤로 WndThrowBelt
+      저장하고 이어 하기
+AP    그림 bug2 저장 어긋남 | 이어 하기 가방 SummonTome
+[GAME] 관객: "지난주 SF 영화 대박이었어요."
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 닭다리를 뼈만 남기고 깨끗이 발라 먹었다.
+[GAME] ** 투척 슬롯 3칸이 가득 찼다. 먼저 하나를 제거해야 한다.
+AP END 시간 판 24 동작 1799 저장 1 한 일 {갑옷 NaturesPower=4, 갑옷 Ratmogrify=2, 갑옷 SpectralBlades=2, 갑옷 SpiritHawk=3, 걸음=84, 공격·말 걸기=373, 빠른 기술 ThrowerBelt=52, 쉼=74, 아이템 동작=577, 옮겨 섬=81, 이동=20, 저장=1, 전직 SNIPER=7, 전직 THROWER=7, 전직 WARDEN=5, 죽음=22, 줍기=30, 창 ClassArmor$1=3, 창 DragonIntro=1, 창 EtherClay$4=1, 창 EtherClay$5=1, 창 Hero$1$1=1, 창 ItemJournalButton$1=1, 창 MeleeWeapon$1=1, 창 MenuPane$JournalButton$1=1, 창 ModernClerk$3=30, 창 Potion$2=1, 창 Potion$3=8, 창 ScrollOfDivination$WndDivination=1, 창 ScrollOfEnchantment$WndEnchantSelect=1, 창 ScrollOfMetamorphosis$WndMetamorphChoose=1, 창 ScrollOfMetamorphosis$WndMetamorphReplace=1, 창 SpiritBow$1=5, 창 TippedDart$1=1, 창 Toolbar$1$1=3, 창 Toolbar$7$1=1, 창 WndBag=57, 창 WndChallenges=10, 창 WndChips=7, 창 WndCrystalMerge=1, 창 WndGame=6, 창 WndHero=86, 창 WndHeroInfo=15, 창 WndInfoBuff=7, 창 WndInfoCell=1, 창 WndInfoMob=2, 창 WndInfoTalent=64, 창 WndJournal=4, 창 WndModernBuy=42, 창 WndModernShop=72, 창 WndResurrect=8, 창 WndSummonBook=10, 창 WndThrowBelt=71, 창 WndTitledMessage=14, 창 WndUseItem=5, 칸 고름=203, 화면 단추=103}
+   합 1 저장 어긋남 | 이어 하기 가방 SummonTome
+   합 1 멈춤(25초) | 차례 SmokeBomb$NinjaLog 층 InvertedStartLevel 영웅 동작 null

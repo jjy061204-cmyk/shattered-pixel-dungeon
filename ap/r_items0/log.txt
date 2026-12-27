@@ -1,0 +1,3947 @@
+AP FUZZ items:0/6 씨앗 -1953681052 6.0분
+[Controllers] added manager for application, 1 managers active
+AP 이름 없는 아이템(건너뜀) HolyLance$HolyLanceVFX
+AP 이름 없는 아이템(건너뜀) GnollGeomancer$Boulder
+AP 그림 없는 몹(건너뜀) DirectableAlly
+AP 이름 없는 아이템(건너뜀) WandOfRegrowth$Dewcatcher$Seed
+AP 이름 없는 아이템(건너뜀) WandOfRegrowth$Seedpod$Seed
+AP 종류 아이템 692 몹 320 버프 424
+AP 판 1 WARRIOR 도전 256
+[GAME] @@ You descend to floor 1 of the dungeon.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge unlocked: Novice Adventurer (Reach level 6).
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge unlocked: Adept Adventurer (Reach level 12).
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge unlocked: Expert Adventurer (Reach level 18).
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge unlocked: Master Adventurer (Reach level 24).
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge unlocked: Grandmaster Adventurer (Reach level 30).
+[GAME] ++ The mask disintegrates as its power flows into you!
+[GAME] ++ The crown glows brightly and then disintegrates as your armor transforms!
+[GAME] @@ Badge unlocked: Novice Enchanter (Acquire an item of level 3 or higher).
+[GAME] @@ You return to floor 3 of the dungeon.
+[GAME] ** Your steps echo across the dungeon.
+[GAME] You defeated flame slime.
+[GAME] You defeated devouring slime.
+[GAME] ** You catch fire!
+[GAME] You can make nothing of the formulae in this book.
+[GAME] You can make nothing of the formulae in this book.
+[GAME] You can make nothing of the formulae in this book.
+[GAME] @@ Badge unlocked: Novice Monster Hunter (Defeat 10 enemies in one game).
+[GAME] ** This card only works in the modern world.
+[GAME] ** This card only works in the modern world.
+[GAME] ** This card only works in the modern world.
+[GAME] ** This card only works in the modern world.
+[GAME] ** This card only works in the modern world.
+[GAME] ** This card only works in the modern world.
+[GAME] You hear something die in the distance.
+[GAME] @@ You return to floor 2 of the dungeon.
+[GAME] You defeated starlight firefly.
+[GAME] You defeated lesser earth spirit.
+AP BUG 규칙 | 죽었는데 남은 몹 GoldenMimic
+   뜻 죽었는데 남은 몹 GoldenMimic
+   층 2/0 SewerLevel 도전 256 영웅 WARRIOR/BERSERKER/HeroicLeap lv30 HP152/165 ready=true
+   앞 동작
+      누름 Rat@429
+      나타남 GoldenMimic@477
+      아이템 Honeypot$ShatteredPot +0 THROW
+      칸 고름 722
+      나타남 Skeleton@375
+      누름 Rat@429
+      아이템 Honeypot$ShatteredPot +0 THROW
+      아이템 Honeypot$ShatteredPot +0 THROW
+      칸 고름 430
+      누름 Rat@429
+      ── 아이템 Plant
+      나타남 SummonMob$EarthWisp@571
+      아이템 OilFlask$Plant THROW
+      칸 고름 429 Rat
+      던짐 OilFlask$Plant → Skeleton
+      누름 Skeleton@428
+      누름 Skeleton@428
+      아이템 OilFlask$Plant +0 DROP
+      바쁜 중에 칸 누름
+      누름 SummonMob$EarthWisp@526
+      누름 Skeleton@428
+      아이템 OilFlask$Plant +0 THROW
+      누름 Skeleton@428
+      아이템 OilFlask$Plant +0 THROW
+AP    그림 bug1 규칙 | 죽었는데 남은 몹 GoldenMimic
+[GAME] You defeated marsupial rat.
+[GAME] ++ The taming capsule grew stronger! Partners have 0% more health and damage.
+[GAME] ++ The taming capsule grew stronger! Partners have 0% more health and damage.
+[GAME] ++ The taming capsule grew stronger! Partners have 0% more health and damage.
+[GAME] ++ The taming capsule grew stronger! Partners have 0% more health and damage.
+[GAME] ++ The taming capsule grew stronger! Partners have 0% more health and damage.
+[GAME] ++ The taming capsule grew stronger! Partners have 0% more health and damage.
+[GAME] ++ The taming capsule grew stronger! Partners have 0% more health and damage.
+[GAME] ++ The taming capsule grew stronger! Partners have 0% more health and damage.
+[GAME] -- Guard Captain: "Get over here!" 
+[GAME] ** You are crippled!
+[GAME] ** No lingering aura is in sight.
+[GAME] The defeated frog commander left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated frog commander.
+[GAME] ** There is no lingering aura there.
+[GAME] ** There is no lingering aura there.
+[GAME] A rare skeleton left a lingering aura! Throw the taming capsule before it fades.
+[GAME] You defeated skeleton.
+[GAME] ** There is no lingering aura there.
+[GAME] ** There is no lingering aura there.
+[GAME] ** There is no lingering aura there.
+[GAME] -- The armor constricts around you painfully.
+[GAME] ** The armor does not have enough charge to use its special power!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** The armor does not have enough charge to use its special power!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** The armor does not have enough charge to use its special power!
+[GAME] The defeated tormented spirit left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated tormented spirit.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] The defeated fairy queen left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated fairy queen.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] The defeated thunderhorn rabbit left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated thunderhorn rabbit.
+[GAME] ** You can't remove a cursed item!
+[GAME] The defeated Fenrir left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated Fenrir.
+[GAME] The defeated Fenrir left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated Fenrir.
+[GAME] @@ Badge unlocked: Novice Researcher (Fill in 40 catalog entries in your journal).
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You are crippled!
+[GAME] You defeated guard captain.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] The defeated slime king left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated slime king.
+[GAME] ** You can't remove a cursed item!
+[GAME] The defeated starlight firefly left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated starlight firefly.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You are paralysed!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] The defeated earth elemental left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated earth elemental.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] The defeated basilisk left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated basilisk.
+[GAME] ** You can't remove a cursed item!
+[GAME] @@ Badge unlocked: Adept Enchanter (Acquire an item of level 6 or higher).
+[GAME] ** You can't remove a cursed item!
+[GAME] You defeated prism bat.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] @@ You return to floor 2 of the dungeon.
+[GAME] -- The artifact painfully binds itself to you.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] The defeated ironclad spike turtle left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated ironclad spike turtle.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+AP BUG 규칙 | 죽었는데 남은 몹 GoldenMimic
+   뜻 죽었는데 남은 몹 GoldenMimic
+   층 2/0 SewerLevel 도전 256 영웅 WARRIOR/BERSERKER/HeroicLeap lv30 HP161/165 ready=true
+   앞 동작
+      누름 SummonMob$IronTurtle@527
+      아이템 ClockworkExoskeleton UNEQUIP
+      바쁜 중에 칸 누름
+      장착 ClockworkExoskeleton
+      누름 SummonMob$IronTurtle@526
+      아이템 ClockworkExoskeleton THROW
+      칸 고름 526 SummonMob$IronTurtle
+      아이템 ClockworkExoskeleton EQUIP
+      아이템 ClockworkExoskeleton +0 THROW
+      아이템 ClockworkExoskeleton +0 THROW
+      아이템 ClockworkExoskeleton +0 THROW
+      칸 고름 575
+      누름 SummonMob$IronTurtle@526
+      바쁜 중에 칸 누름
+      아이템 ClockworkExoskeleton +0 UNEQUIP
+      누름 SummonMob$IronTurtle@526
+      나타남 CrystalVeinMobs$CrystalBat@528
+      나타남 DragonNestMobs$BoneDragon@471
+      아이템 ClockworkExoskeleton +0 THROW
+      아이템 ClockworkExoskeleton +0 DROP
+      아이템 ClockworkExoskeleton +0 UNEQUIP
+      아이템 ClockworkExoskeleton +0 UNEQUIP
+      아이템 ClockworkExoskeleton +0 THROW
+      칸 고름 475
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+AP BUG 문구 | 아이템 GamblerDeck$ThrownCard !!!NO TEXT FOUND!!!
+   뜻 아이템 GamblerDeck$ThrownCard !!!NO TEXT FOUND!!!
+   층 2/0 SewerLevel 도전 256 영웅 WARRIOR/BERSERKER/HeroicLeap lv30 HP165/165 ready=true
+   앞 동작
+      누름 SummonMob$IronTurtle@526
+      아이템 ClockworkExoskeleton THROW
+      칸 고름 526 SummonMob$IronTurtle
+      아이템 ClockworkExoskeleton EQUIP
+      아이템 ClockworkExoskeleton +0 THROW
+      아이템 ClockworkExoskeleton +0 THROW
+      아이템 ClockworkExoskeleton +0 THROW
+      칸 고름 575
+      누름 SummonMob$IronTurtle@526
+      바쁜 중에 칸 누름
+      아이템 ClockworkExoskeleton +0 UNEQUIP
+      누름 SummonMob$IronTurtle@526
+      나타남 CrystalVeinMobs$CrystalBat@528
+      나타남 DragonNestMobs$BoneDragon@471
+      아이템 ClockworkExoskeleton +0 THROW
+      아이템 ClockworkExoskeleton +0 DROP
+      아이템 ClockworkExoskeleton +0 UNEQUIP
+      아이템 ClockworkExoskeleton +0 UNEQUIP
+      아이템 ClockworkExoskeleton +0 THROW
+      칸 고름 475
+      아이템 ClockworkExoskeleton +0 THROW
+      아이템 ClockworkExoskeleton +0 UNEQUIP
+      누름 SummonMob$Mushling@574
+      ── 아이템 ThrownCard
+AP    그림 bug2 문구 | 아이템 GamblerDeck$ThrownCard !!!NO TEXT FOUND!!!
+AP BUG 문구 | 아이템 GamblerDeck$ThrownCard !!!NO TEXT FOUND!!!
+   뜻 아이템 GamblerDeck$ThrownCard !!!NO TEXT FOUND!!!
+   층 2/0 SewerLevel 도전 256 영웅 WARRIOR/BERSERKER/HeroicLeap lv30 HP165/165 ready=true
+   앞 동작
+      누름 SummonMob$IronTurtle@526
+      아이템 ClockworkExoskeleton THROW
+      칸 고름 526 SummonMob$IronTurtle
+      아이템 ClockworkExoskeleton EQUIP
+      아이템 ClockworkExoskeleton +0 THROW
+      아이템 ClockworkExoskeleton +0 THROW
+      아이템 ClockworkExoskeleton +0 THROW
+      칸 고름 575
+      누름 SummonMob$IronTurtle@526
+      바쁜 중에 칸 누름
+      아이템 ClockworkExoskeleton +0 UNEQUIP
+      누름 SummonMob$IronTurtle@526
+      나타남 CrystalVeinMobs$CrystalBat@528
+      나타남 DragonNestMobs$BoneDragon@471
+      아이템 ClockworkExoskeleton +0 THROW
+      아이템 ClockworkExoskeleton +0 DROP
+      아이템 ClockworkExoskeleton +0 UNEQUIP
+      아이템 ClockworkExoskeleton +0 UNEQUIP
+      아이템 ClockworkExoskeleton +0 THROW
+      칸 고름 475
+      아이템 ClockworkExoskeleton +0 THROW
+      아이템 ClockworkExoskeleton +0 UNEQUIP
+      누름 SummonMob$Mushling@574
+      ── 아이템 ThrownCard
+[GAME] The defeated wraith left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated wraith.
+[GAME] The defeated mushling left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated mushling.
+[GAME] ** You are paralysed!
+[GAME] ** You are paralysed!
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] The defeated crystal vampire bat left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated crystal vampire bat.
+[GAME] -- The artifact painfully binds itself to you.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] The defeated golem left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated golem.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You are paralysed!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] The defeated fetid rat left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated fetid rat.
+[GAME] ** You are paralysed!
+[GAME] The defeated gnoll scout left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated gnoll scout.
+[GAME] The defeated goblin shaman left a lingering aura. Throw the taming capsule to catch it.
+[GAME] A rare dark elf assassin left a lingering aura! Throw the taming capsule before it fades.
+[GAME] The defeated lizardman left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** That chest is a mimic!
+[GAME] ** Your censer is about to spew: Toxic Gas.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] @@ You return to floor 2 of the dungeon.
+[GAME] The defeated sewer snake left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated sewer snake.
+[GAME] The defeated gnoll scout left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated marsupial rat left a lingering aura. Throw the taming capsule to catch it.
+[GAME] @@ Badge unlocked: Adept Monster Hunter (Defeat 50 enemies in one game).
+[GAME] Rich... incredibly rich. You may never need to eat again.
+[GAME] Rich... incredibly rich. You may never need to eat again.
+[GAME] Rich... incredibly rich. You may never need to eat again.
+[GAME] Rich... incredibly rich. You may never need to eat again.
+[GAME] That food tasted delicious!
+[GAME] That food tasted delicious!
+[GAME] You feel better!
+[GAME] That food tasted delicious!
+[GAME] Refreshing!
+[GAME] That food tasted delicious!
+[GAME] That food tasted delicious!
+[GAME] That food tasted delicious!
+[GAME] @@ Badge unlocked: Novice Gourmet (Eat food 10 times in one game).
+[GAME] That food tasted delicious!
+[GAME] That food tasted delicious!
+[GAME] That food tasted delicious!
+[GAME] That food tasted delicious!
+[GAME] That food tasted delicious!
+[GAME] That food tasted delicious!
+[GAME] That food tasted delicious!
+[GAME] That food tasted delicious!
+[GAME] That food tasted delicious!
+[GAME] That food tasted delicious!
+[GAME] @@ Badge unlocked: Adept Gourmet (Eat food 20 times in one game).
+AP BUG 묶음 어긋남 | RegionLorePage$City
+   뜻 앞 :false,"kept_lost":false,"level":0,"levelKnown":false,"o":,"quantity":1 뒤 :false,"kept_lost":false,"level":0,"levelKnown":false,"o":,"page":"","quantity":1
+   층 2/0 SewerLevel 도전 256 영웅 WARRIOR/BERSERKER/HeroicLeap lv30 HP165/165 ready=true
+   앞 동작
+      아이템 SupplyRation EAT
+      아이템 SupplyRation THROW
+      칸 고름 571 Sheep
+      아이템 SupplyRation +0 DROP
+      던짐 SupplyRation → Sheep
+      아이템 SupplyRation +0 EAT
+      바쁜 중에 칸 누름
+      누름 Sheep@377
+      아이템 SupplyRation +0 EAT
+      던짐 SupplyRation → Sheep
+      누름 Sheep@620
+      아이템 SupplyRation +0 THROW
+      아이템 SupplyRation +0 EAT
+      누름 Sheep@571
+      아이템 SupplyRation +0 DROP
+      누름 Sheep@424
+      던짐 SupplyRation → Sheep
+      누름 Sheep@376
+      던짐 SupplyRation → Sheep
+      아이템 SupplyRation +0 EAT
+      아이템 SupplyRation +0 DROP
+      던짐 SupplyRation → Sheep
+      누름 Sheep@528
+      ── 아이템 City
+AP    그림 bug3 묶음 어긋남 | RegionLorePage$City
+AP BUG 묶음 어긋남 | RegionLorePage$City
+   뜻 앞 n":true,"kept_lost":false,"level":0,"levelKnown":true,"o":,"quantity":1 뒤 n":true,"kept_lost":false,"level":0,"levelKnown":true,"o":,"page":"","quantity":1
+   층 2/0 SewerLevel 도전 256 영웅 WARRIOR/BERSERKER/HeroicLeap lv30 HP165/165 ready=true
+   앞 동작
+      아이템 SupplyRation EAT
+      아이템 SupplyRation THROW
+      칸 고름 571 Sheep
+      아이템 SupplyRation +0 DROP
+      던짐 SupplyRation → Sheep
+      아이템 SupplyRation +0 EAT
+      바쁜 중에 칸 누름
+      누름 Sheep@377
+      아이템 SupplyRation +0 EAT
+      던짐 SupplyRation → Sheep
+      누름 Sheep@620
+      아이템 SupplyRation +0 THROW
+      아이템 SupplyRation +0 EAT
+      누름 Sheep@571
+      아이템 SupplyRation +0 DROP
+      누름 Sheep@424
+      던짐 SupplyRation → Sheep
+      누름 Sheep@376
+      던짐 SupplyRation → Sheep
+      아이템 SupplyRation +0 EAT
+      아이템 SupplyRation +0 DROP
+      던짐 SupplyRation → Sheep
+      누름 Sheep@528
+      ── 아이템 City
+[GAME] You stick the bandage over your wound.
+[GAME] You stick the bandage over your wound.
+[GAME] Sweet, strong coffee chases away drowsiness.
+[GAME] Sweet, strong coffee chases away drowsiness.
+[GAME] Sweet, strong coffee chases away drowsiness.
+[GAME] Sweet, strong coffee chases away drowsiness.
+[GAME] Sweet and fizzy, it snaps you awake!
+[GAME] ** Your censer is about to spew: Confusion Gas.
+[GAME] @@ Badge unlocked: Rogue Unlocked! (Unlock the Rogue by performing 10 surprise attacks in one game).
+[GAME] Sweet and fizzy, it snaps you awake!
+[GAME] Sweet and fizzy, it snaps you awake!
+[GAME] Sweet and fizzy, it snaps you awake!
+[GAME] The defeated dark elf assassin left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated dark elf assassin.
+AP BUG 규칙 | 죽었는데 남은 몹 CrystalMimic
+   뜻 죽었는데 남은 몹 CrystalMimic
+   층 2/0 SewerLevel 도전 256 영웅 WARRIOR/BERSERKER/HeroicLeap lv30 HP165/165 ready=true
+   앞 동작
+      ── 아이템 Cola
+      나타남 SummonMob$LanternFly@870
+      나타남 SummonMob$ElderTreant@623
+      나타남 SummonMob$HelmSlime@526
+      나타남 SummonMob$FrogKing@1066
+      나타남 TormentedSpirit@919
+      나타남 Senior@575
+      아이템 Cola EAT
+      나타남 Rat@675
+      나타남 EvolvedMobs$GuardCaptain@528
+      아이템 Cola THROW
+      칸 고름 872 SummonMob$DarkElf
+      누름 SummonMob$DarkElf@824
+      아이템 Cola +0 EAT
+      아이템 Cola +0 THROW
+      아이템 Cola +0 EAT
+      바쁜 중에 칸 누름
+      아이템 Cola +0 EAT
+      누름 SummonMob$DarkElf@824
+      누름 SummonMob$DarkElf@824
+      나타남 Guard@919
+      아이템 Cola +0 THROW
+      나타남 EbonyMimic@576
+      누름 TormentedSpirit@872
+AP    그림 bug4 규칙 | 죽었는데 남은 몹 CrystalMimic
+[GAME] The defeated tormented spirit left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated tormented spirit.
+[GAME] Sweet and fizzy, it snaps you awake!
+[GAME] Slurp! You drank every last drop of the broth.
+[GAME] @@ Badge unlocked: Expert Gourmet (Eat food 30 times in one game).
+[GAME] Slurp! You drank every last drop of the broth.
+[GAME] Slurp! You drank every last drop of the broth.
+[GAME] Slurp! You drank every last drop of the broth.
+[GAME] You wrap tape around the gaps in your armor. Somehow it feels reassuring.
+[GAME] The defeated helmed slime left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated helmed slime.
+[GAME] The defeated gnoll scout left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated gnoll scout.
+[GAME] You wrap tape around the gaps in your armor. Somehow it feels reassuring.
+[GAME] -- Prison Guard: "Get over here!" 
+[GAME] ** You are crippled!
+[GAME] You wrap tape around the gaps in your armor. Somehow it feels reassuring.
+[GAME] A rare prison guard left a lingering aura! Throw the taming capsule before it fades.
+[GAME] You defeated prison guard.
+[GAME] You wrap tape around the gaps in your armor. Somehow it feels reassuring.
+[GAME] You wrap tape around the gaps in your armor. Somehow it feels reassuring.
+[GAME] @@ Badge unlocked: Adept Researcher (Fill in 80 catalog entries in your journal).
+[GAME] You go for the drumstick first! So crispy!
+[GAME] The defeated moonlit rabbit left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated moonlit rabbit.
+[GAME] You go for the drumstick first! So crispy!
+[GAME] You go for the drumstick first! So crispy!
+[GAME] You go for the drumstick first! So crispy!
+[GAME] ** The thief stole duct tape from you!
+[GAME] You go for the drumstick first! So crispy!
+[GAME] You go for the drumstick first! So crispy!
+[GAME] -- The crab blocks with its massive claw.
+[GAME] The defeated slime king left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated slime king.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] You go for the drumstick first! So crispy!
+[GAME] @@ Badge unlocked: Master Gourmet (Eat food 40 times in one game).
+[GAME] You take a huge bite!
+[GAME] You take a huge bite!
+[GAME] -- The thief gets away with your duct tape!
+[GAME] You take a huge bite!
+[GAME] You take a huge bite!
+[GAME] You take a huge bite!
+[GAME] You take a huge bite!
+[GAME] -- The crab blocks with its massive claw.
+[GAME] You take a huge bite!
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] @@ You return to floor 2 of the dungeon.
+[GAME] ** You sense a deadly presence.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] You take a huge bite!
+[GAME] You take a huge bite!
+[GAME] You take a huge bite!
+[GAME] @@ Badge unlocked: Grandmaster Gourmet (Eat food 50 times in one game).
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] You feel refreshed all the way through!
+[GAME] You feel refreshed all the way through!
+[GAME] The defeated kobold left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated kobold.
+[GAME] You feel refreshed all the way through!
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] ** You are blinded!
+[GAME] You feel refreshed all the way through!
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] You feel refreshed all the way through!
+[GAME] -- The crab blocks with its massive claw.
+[GAME] ** You are blinded!
+[GAME] -- The crab blocks with its massive claw.
+[GAME] A rare lantern firefly left a lingering aura! Throw the taming capsule before it fades.
+[GAME] You defeated lantern firefly.
+[GAME] ** You are poisoned!
+[GAME] -- The crab blocks with its massive claw.
+[GAME] The defeated mushroom brawler left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated mushroom brawler.
+[GAME] Mix, mix! You finish every last grain!
+[GAME] Mix, mix! You finish every last grain!
+[GAME] The defeated mermaid left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated mermaid.
+[GAME] Mix, mix! You finish every last grain!
+[GAME] Mix, mix! You finish every last grain!
+[GAME] You pick out the pieces with the most caramel first.
+[GAME] You pick out the pieces with the most caramel first.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] @@ You return to floor 2 of the dungeon.
+[GAME] You pick out the pieces with the most caramel first.
+[GAME] You pick out the pieces with the most caramel first.
+[GAME] You picked up: caramel popcorn.
+[GAME] You defeated gnoll legate.
+[GAME] You pick out the pieces with the most caramel first.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] You pick out the pieces with the most caramel first.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] The cheese stretches as long as your arm!
+[GAME] -- The crab blocks with its massive claw.
+[GAME] The cheese stretches as long as your arm!
+[GAME] The cheese stretches as long as your arm!
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] You forgot to shake it. The last sip is incredibly rich!
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] You forgot to shake it. The last sip is incredibly rich!
+[GAME] You forgot to shake it. The last sip is incredibly rich!
+[GAME] You forgot to shake it. The last sip is incredibly rich!
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] ** Your censer is about to spew: Regrowth.
+[GAME] You forgot to shake it. The last sip is incredibly rich!
+[GAME] You forgot to shake it. The last sip is incredibly rich!
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] ** You can't move!
+[GAME] -- The crab blocks with its massive claw.
+[GAME] You open it up and spread the cream evenly.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] You open it up and spread the cream evenly.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] You open it up and spread the cream evenly.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] You go back for broth twice. Your frozen hands loosen up.
+[GAME] You go back for broth twice. Your frozen hands loosen up.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] You go back for broth twice. Your frozen hands loosen up.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] You go back for broth twice. Your frozen hands loosen up.
+[GAME] You go back for broth twice. Your frozen hands loosen up.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] You go back for broth twice. Your frozen hands loosen up.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] You start with the end piece.
+[GAME] You start with the end piece.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] You start with the end piece.
+[GAME] You start with the end piece.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] Snap! The skin bursts and the juice runs out!
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] Snap! The skin bursts and the juice runs out!
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] Snap! The skin bursts and the juice runs out!
+[GAME] You leave exactly three spoonfuls of water. Perfect!
+[GAME] You leave exactly three spoonfuls of water. Perfect!
+[GAME] You leave exactly three spoonfuls of water. Perfect!
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] You leave exactly three spoonfuls of water. Perfect!
+[GAME] You leave exactly three spoonfuls of water. Perfect!
+[GAME] You leave exactly three spoonfuls of water. Perfect!
+[GAME] Bitter and smooth. Your mind clears.
+[GAME] Bitter and smooth. Your mind clears.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] Bitter and smooth. Your mind clears.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] The lump of chocolate at the tip! This is what you were waiting for.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] The lump of chocolate at the tip! This is what you were waiting for.
+[GAME] The lump of chocolate at the tip! This is what you were waiting for.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] @@ You return to floor 2 of the dungeon.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You sense a deadly presence.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] The lump of chocolate at the tip! This is what you were waiting for.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] The lump of chocolate at the tip! This is what you were waiting for.
+[GAME] You nearly snap the spoon while unfolding it. A hearty cup!
+[GAME] -- The crab blocks with its massive claw.
+[GAME] You nearly snap the spoon while unfolding it. A hearty cup!
+[GAME] You nearly snap the spoon while unfolding it. A hearty cup!
+[GAME] -- The crab blocks with its massive claw.
+[GAME] The defeated stone golem left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated stone golem.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] You nearly snap the spoon while unfolding it. A hearty cup!
+[GAME] -- The crab blocks with its massive claw.
+[GAME] You nearly snap the spoon while unfolding it. A hearty cup!
+[GAME] Chewy! You get sauce all over your mouth.
+[GAME] Chewy! You get sauce all over your mouth.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] Chewy! You get sauce all over your mouth.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] Chewy! You get sauce all over your mouth.
+[GAME] Chewy! You get sauce all over your mouth.
+[GAME] Chewy! You get sauce all over your mouth.
+[GAME] A rare lava slime left a lingering aura! Throw the taming capsule before it fades.
+[GAME] You defeated lava slime.
+[GAME] ** You catch fire!
+[GAME] Crunch! Your hand returns to the bag on its own.
+[GAME] ** You catch fire!
+[GAME] -- The crab blocks with its massive claw.
+[GAME] Crunch! Your hand returns to the bag on its own.
+[GAME] Crunch! Your hand returns to the bag on its own.
+[GAME] Crunch! Your hand returns to the bag on its own.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] The defeated great crab left a lingering aura. Throw the taming capsule to catch it.
+[GAME] Crunch! Your hand returns to the bag on its own.
+[GAME] Crunch! Your hand returns to the bag on its own.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] ** You catch fire!
+[GAME] -- The crab blocks with its massive claw.
+[GAME] Crunch! Your hand returns to the bag on its own.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] Wholesome and filling. Even your hands feel warm.
+[GAME] Wholesome and filling. Even your hands feel warm.
+[GAME] ** You catch fire!
+[GAME] Wholesome and filling. Even your hands feel warm.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] The defeated dwarf monk left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated dwarf monk.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] Wholesome and filling. Even your hands feel warm.
+[GAME] @@ Badge unlocked: Expert Monster Hunter (Defeat 100 enemies in one game).
+[GAME] You defeated crimson great bat.
+[GAME] Wholesome and filling. Even your hands feel warm.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] Wholesome and filling. Even your hands feel warm.
+[GAME] Wholesome and filling. Even your hands feel warm.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] Crack! The sugar shell shatters and juice bursts out!
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] @@ You return to floor 2 of the dungeon.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You sense a deadly presence.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] ** You catch fire!
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] Crack! The sugar shell shatters and juice bursts out!
+[GAME] Crack! The sugar shell shatters and juice bursts out!
+[GAME] Crack! The sugar shell shatters and juice bursts out!
+[GAME] Crack! The sugar shell shatters and juice bursts out!
+[GAME] Crack! The sugar shell shatters and juice bursts out!
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] Slurp... The fried tofu releases all the broth it was holding.
+[GAME] Slurp... The fried tofu releases all the broth it was holding.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] ** You catch fire!
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] Slurp... The fried tofu releases all the broth it was holding.
+[GAME] Slurp... The fried tofu releases all the broth it was holding.
+[GAME] Slurp... The fried tofu releases all the broth it was holding.
+[GAME] ** You catch fire!
+[GAME] The defeated gnoll shaman left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated gnoll shaman.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] You dunk them deep in the cheese!
+[GAME] ** You catch fire!
+[GAME] You dunk them deep in the cheese!
+[GAME] You dunk them deep in the cheese!
+[GAME] You dunk them deep in the cheese!
+[GAME] -- The crab blocks with its massive claw.
+[GAME] You dunk them deep in the cheese!
+[GAME] You dunk them deep in the cheese!
+[GAME] -- The crab blocks with its massive claw.
+[GAME] You dunk them deep in the cheese!
+[GAME] ** You catch fire!
+[GAME] ** You are charmed!
+[GAME] It is a soft one! You lick the juice off your wrist.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] It is a soft one! You lick the juice off your wrist.
+[GAME] ** Your censer is about to spew: Toxic Gas.
+[GAME] It is a soft one! You lick the juice off your wrist.
+[GAME] ** You are charmed!
+[GAME] ** You catch fire!
+[GAME] It is a soft one! You lick the juice off your wrist.
+[GAME] It is a soft one! You lick the juice off your wrist.
+[GAME] It is a soft one! You lick the juice off your wrist.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] It is a soft one! You lick the juice off your wrist.
+[GAME] ** You are charmed!
+[GAME] ** You catch fire!
+[GAME] A rare volcano slime left a lingering aura! Throw the taming capsule before it fades.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] @@ You return to floor 2 of the dungeon.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You sense a deadly presence.
+[GAME] You finish the whole thing in no time! You feel sturdy.
+[GAME] You finish the whole thing in no time! You feel sturdy.
+[GAME] You finish the whole thing in no time! You feel sturdy.
+[GAME] The defeated succubus left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated succubus.
+[GAME] ** You catch fire!
+[GAME] You finish the whole thing in no time! You feel sturdy.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] You finish the whole thing in no time! You feel sturdy.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] You finish the whole thing in no time! You feel sturdy.
+[GAME] You press the mask on tight. Your own breathing sounds very loud.
+[GAME] You press the mask on tight. Your own breathing sounds very loud.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] You press the mask on tight. Your own breathing sounds very loud.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] You press the mask on tight. Your own breathing sounds very loud.
+[GAME] ** You are crippled!
+[GAME] ** You catch fire!
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] You press the mask on tight. Your own breathing sounds very loud.
+[GAME] The defeated mud golem left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated mud golem.
+[GAME] You press the mask on tight. Your own breathing sounds very loud.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] You press the mask on tight. Your own breathing sounds very loud.
+[GAME] You press the mask on tight. Your own breathing sounds very loud.
+[GAME] You press the mask on tight. Your own breathing sounds very loud.
+[GAME] Chewy and savory, dipped in salt.
+[GAME] The defeated Freya the Ice Princess left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated Freya the Ice Princess.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] Chewy and savory, dipped in salt.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] ** You catch fire!
+[GAME] Chewy and savory, dipped in salt.
+[GAME] Chewy and savory, dipped in salt.
+[GAME] Chewy and savory, dipped in salt.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] ** The freed vampire bat lunges at you!
+[GAME] ** You catch fire!
+AP BUG 규칙 | 죽었는데 남은 몹 Bee
+   뜻 죽었는데 남은 몹 Bee
+   층 2/0 SewerLevel 도전 256 영웅 WARRIOR/BERSERKER/HeroicLeap lv30 HP141/165 ready=true
+   앞 동작
+      아이템 Sundae +0 THROW
+      칸 고름 725
+      아이템 Sundae +0 THROW
+      누름 GnollCage@674
+      창 GnollProp$1$1 [Prisoner Cage ¶ A wooden cage holding a beast the gnolls cap]
+      단추 GnollProp$1$1 > Leave it
+      누름 GreatCrab@676
+      아이템 Sundae +0 EAT
+      던짐 Sundae → GreatCrab
+      바쁜 중에 칸 누름
+      아이템 Sundae +0 EAT
+      바쁜 중에 칸 누름
+      아이템 Sundae +0 THROW
+      칸 고름 674 GnollCage
+      아이템 Sundae +0 THROW
+      아이템 Sundae +0 EAT
+      던짐 Sundae → EvolvedMobs$GuardCaptain
+      누름 GreatCrab@676
+      누름 GnollCage@674
+      창 GnollProp$1$1 [Prisoner Cage ¶ A wooden cage holding a beast the gnolls cap]
+      단추 GnollProp$1$1 > Open the cage
+      던짐 Sundae → Bat
+      바쁜 중에 칸 누름
+      아이템 Sundae +0 DROP
+AP    그림 bug5 규칙 | 죽었는데 남은 몹 Bee
+[GAME] Chewy and savory, dipped in salt.
+[GAME] Crisp outside, soft inside!
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] ** You catch fire!
+[GAME] Crisp outside, soft inside!
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] Crisp outside, soft inside!
+[GAME] Crisp outside, soft inside!
+[GAME] -- The crab blocks with its massive claw.
+[GAME] Crisp outside, soft inside!
+[GAME] ** You catch fire!
+[GAME] That food tasted delicious!
+[GAME] That food tasted delicious!
+[GAME] -- The crab blocks with its massive claw.
+[GAME] That food tasted delicious!
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] That food tasted delicious!
+[GAME] That food tasted delicious!
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] ** You catch fire!
+[GAME] -- The crab blocks with its massive claw.
+[GAME] The defeated marsupial rat left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated marsupial rat.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] ** You catch fire!
+[GAME] -- The crab blocks with its massive claw.
+[GAME] 28 gold vanishes into the device.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] ** It is still cooling down. (96 turns left)
+[GAME] ** It is still cooling down. (96 turns left)
+[GAME] ** You are bleeding!
+[GAME] ** It is still cooling down. (89 turns left)
+[GAME] ** It is still cooling down. (89 turns left)
+[GAME] ** It is still cooling down. (86 turns left)
+[GAME] ++ 4! Your steps quicken.
+[GAME] ** You catch fire!
+[GAME] ++ 5! A golden shield surrounds you.
+[GAME] ++ 6! Jackpot! Gold pours out and you gain 2 platinum chips!
+[GAME] -- The crab blocks with its massive claw.
+[GAME] The defeated blood spider left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated blood spider.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] ++ 2! You feel a little better.
+[GAME] ++ 5! A golden shield surrounds you.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] ++ You attach the executioner's ribbon to the grim arcane tome.
+[GAME] ** This weapon already has that charm.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] ** You catch fire!
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] @@ You return to floor 2 of the dungeon.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You sense a deadly presence.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] The defeated vampire bat left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated vampire bat.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] ** This weapon already has that charm.
+AP BUG 규칙 | 죽었는데 남은 몹 Bee
+   뜻 죽었는데 남은 몹 Bee
+   층 2/0 SewerLevel 도전 256 영웅 WARRIOR/BERSERKER/HeroicLeap lv30 HP165/165 ready=true
+   앞 동작
+      단추 WndBag > BagTab
+      창 WndBag [Choose a Melee Weapon to Attach the Charm to ¶ ]
+      뒤로 WndBag
+      던짐 RibbonCharm → GreatCrab
+      아이템 RibbonCharm +0 ATTACH
+      창 WndBag [Choose a Melee Weapon to Attach the Charm to ¶ ]
+      뒤로 WndBag
+      아이템 RibbonCharm +0 THROW
+      바쁜 중에 칸 누름
+      아이템 RibbonCharm +0 DROP
+      누름 GreatCrab@675
+      아이템 RibbonCharm +0 ATTACH
+      창 WndBag [Choose a Melee Weapon to Attach the Charm to ¶ ]
+      뒤로 WndBag
+      던짐 RibbonCharm → EvolvedMobs$GuardCaptain
+      아이템 RibbonCharm +0 THROW
+      아이템 RibbonCharm +0 ATTACH
+      창 WndBag [Choose a Melee Weapon to Attach the Charm to ¶ ]
+      단추 WndBag > BagTab
+      창 WndBag [Choose a Melee Weapon to Attach the Charm to ¶ ]
+      단추 WndBag > InventorySlot ArcaneTome
+      아이템 RibbonCharm +0 THROW
+      칸 고름 726 EvolvedMobs$GuardCaptain
+      ── 아이템 PotionOfExperience
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] ++ You cannot grow stronger, but your experiences do give you a surge of power!
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] ** You catch fire!
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] ++ You cannot grow stronger, but your experiences do give you a surge of power!
+[GAME] ++ You cannot grow stronger, but your experiences do give you a surge of power!
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] ++ You cannot grow stronger, but your experiences do give you a surge of power!
+[GAME] ++ You cannot grow stronger, but your experiences do give you a surge of power!
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] ** You catch fire!
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] ** You catch fire!
+[GAME] -- The crab blocks with its massive claw.
+[GAME] ** You catch fire!
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] ** You catch fire!
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] The defeated gnoll scout left a lingering aura. Throw the taming capsule to catch it.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] ** You are paralysed!
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+AP BUG 규칙 | 죽었는데 남은 몹 EbonyMimic
+   뜻 죽었는데 남은 몹 EbonyMimic
+   층 2/0 SewerLevel 도전 256 영웅 WARRIOR/BERSERKER/HeroicLeap lv30 HP165/165 ready=true
+   앞 동작
+      단추 Potion$3 > No, I changed my mind
+      던짐 ElixirOfAquaticRejuvenation → EvolvedMobs$GuardCaptain
+      아이템 ElixirOfAquaticRejuvenation +0 THROW
+      창 Potion$3 [Beneficial potion ¶ Are you sure you want to throw it? In mo]
+      단추 Potion$3 > Yes, I know what I'm doing
+      칸 고름 678
+      던짐 ElixirOfAquaticRejuvenation → EvolvedMobs$GuardCaptain
+      아이템 ElixirOfAquaticRejuvenation +0 THROW
+      아이템 ElixirOfAquaticRejuvenation +0 DRINK
+      바쁜 중에 칸 누름
+      아이템 ElixirOfAquaticRejuvenation +0 DROP
+      누름 GreatCrab@676
+      누름 GreatCrab@676
+      바쁜 중에 칸 누름
+      아이템 ElixirOfAquaticRejuvenation +0 THROW
+      아이템 ElixirOfAquaticRejuvenation +0 DROP
+      누름 EvolvedMobs$GuardCaptain@726
+      누름 GreatCrab@676
+      바쁜 중에 칸 누름
+      아이템 ElixirOfAquaticRejuvenation +0 DRINK
+      누름 GreatCrab@676
+      아이템 ElixirOfAquaticRejuvenation +0 DROP
+      누름 GreatCrab@676
+      누름 EvolvedMobs$GuardCaptain@726
+AP    그림 bug6 규칙 | 죽었는데 남은 몹 EbonyMimic
+[GAME] ++ Newfound strength surges through your body, you now have 28 strength!
+[GAME] @@ Badge unlocked: Grandmaster Bodybuilder (Reach 20 base points of strength).
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] ** Your censer is about to spew: Stench Gas.
+[GAME] ++ Newfound strength surges through your body, you now have 29 strength!
+[GAME] ++ Newfound strength surges through your body, you now have 30 strength!
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] ** You are paralysed!
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] ++ Newfound strength surges through your body, you now have 31 strength!
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] ++ Newfound strength surges through your body, you now have 32 strength!
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] @@ You return to floor 2 of the dungeon.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You sense a deadly presence.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+AP BUG 규칙 | 죽었는데 남은 몹 EbonyMimic
+   뜻 죽었는데 남은 몹 EbonyMimic
+   층 2/0 SewerLevel 도전 256 영웅 WARRIOR/BERSERKER/HeroicLeap lv30 HP177/177 ready=true
+   앞 동작
+      칸 고름 876
+      아이템 DwarfToken +0 THROW
+      칸 고름 726 EvolvedMobs$GuardCaptain
+      아이템 DwarfToken +0 THROW
+      칸 고름 627
+      누름 EvolvedMobs$GuardCaptain@726
+      누름 GreatCrab@676
+      바쁜 중에 칸 누름
+      아이템 DwarfToken +0 DROP
+      누름 EvolvedMobs$GuardCaptain@726
+      아이템 DwarfToken +0 THROW
+      칸 고름 775 EbonyMimic
+      아이템 DwarfToken +0 THROW
+      칸 고름 868
+      아이템 DwarfToken +0 DROP
+      누름 GreatCrab@676
+      누름 GreatCrab@676
+      누름 EvolvedMobs$GuardCaptain@726
+      아이템 DwarfToken +0 DROP
+      ── 아이템 LightDarkShard
+      아이템 LightDarkShard THROW
+      칸 고름 676 GreatCrab
+      아이템 LightDarkShard +0 THROW
+      바쁜 중에 칸 누름
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] You picked up: shard of light and dark.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] You defeated guard captain.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The ring tightens around your finger painfully!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] -- The crab blocks with its massive claw.
+[GAME] ** You can't remove a cursed item!
+[GAME] -- The crab blocks with its massive claw.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] The defeated marsupial rat left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated marsupial rat.
+[GAME] ** You can't move!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You are poisoned!
+[GAME] The defeated crystal vampire bat left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated crystal vampire bat.
+[GAME] ** You can't move!
+[GAME] -- Your cursed spellbook prevents you from invoking this scroll's magic! A scroll of remove curse might be strong enough to still work though...
+[GAME] ** You catch fire!
+[GAME] ** You are poisoned!
+[GAME] -- Your cursed spellbook prevents you from invoking this scroll's magic! A scroll of remove curse might be strong enough to still work though...
+[GAME] ** Scroll of identify burns up!
+[GAME] The defeated goblin warlock left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated goblin warlock.
+[GAME] ** Scroll of identify burns up!
+[GAME] The defeated fairy princess left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated fairy princess.
+[GAME] ** You are poisoned!
+[GAME] A rare mushroom lord left a lingering aura! Throw the taming capsule before it fades.
+[GAME] @@ Badge unlocked: Cleric Unlocked! (Unlock the Cleric by fully cleansing the curse on any piece of cursed equipment).
+[GAME] ++ Your item glows with a cleansing light, and a malevolent energy disperses!
+[GAME] ++ Your item glows with a cleansing light, and a malevolent energy disperses!
+[GAME] ++ Your item glows with a cleansing light, and a malevolent energy disperses!
+[GAME] ++ Your item glows with a cleansing light, and a malevolent energy disperses!
+[GAME] The defeated frog commander left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated frog commander.
+[GAME] ** You can't read a scroll while magic immune.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] @@ You return to floor 2 of the dungeon.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You are poisoned!
+[GAME] ** You can't read a scroll while magic immune.
+[GAME] ** You can't read a scroll while magic immune.
+AP 판 2 CLERIC 도전 256
+[GAME] @@ You descend to floor 1 of the dungeon.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Novice Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Adept Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Expert Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Master Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Grandmaster Adventurer.
+[GAME] ++ The mask disintegrates as its power flows into you!
+[GAME] ++ The crown glows brightly and then disintegrates as your armor transforms!
+[GAME] @@ You return to floor 4 of the dungeon.
+[GAME] ** You hear water splashing around you.
+[GAME] A hidden toxic gas trap activates!
+[GAME] ** You feel fragile!
+[GAME] You defeated griffin.
+[GAME] In a blink of an eye you were teleported to another location of the level.
+[GAME] @@ You energized: scroll of metamorphosis
+[GAME] @@ Badge unlocked: Novice Treasure Hunter (Collect 250 gold in one game).
+[GAME] @@ You energized: potion of strength
+[GAME] @@ You energized: wondrous resin
+[GAME] ** You are bleeding!
+[GAME] @@ Badge endorsed: Novice Monster Hunter.
+[GAME] ++ Your item was recycled into: stone of flock.
+[GAME] You defeated war rabbit.
+[GAME] ** You feel fragile!
+[GAME] ** You feel fragile!
+[GAME] You hear something die in the distance.
+[GAME] You defeated treant sapling.
+[GAME] ** You are crippled!
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+AP BUG 묶음 어긋남 | ContractRing
+   뜻 앞 p":0,"kept_lost":false,"kept_lost":false,"legends":,"level":0,"level":2,"levelKnown":false,"levelKnown":true,"mastery":0,"mastery_exp":0,"next_uid":1,"o":,"part 뒤 p":0,"kept_lost":false,"kept_lost":false,"legends":,"level":2,"level":2,"levelKnown":false,"levelKnown":true,"mastery":0,"mastery_exp":0,"next_uid":1,"o":,"part
+   층 4/0 SewerLevel 도전 256 영웅 CLERIC/PALADIN/Trinity lv30 HP165/165 ready=true
+   앞 동작
+      아이템 StoneOfDetectMagic +0 USE
+      창 WndBag [Detect an Item ¶ ]
+      단추 WndBag > BagTab
+      창 WndBag [Detect an Item ¶ ]
+      단추 WndBag > BagTab
+      창 WndBag [Detect an Item ¶ ]
+      단추 WndBag > BagTab
+      단추 WndBag > BagTab
+      창 WndBag [Detect an Item ¶ ]
+      단추 WndBag > BagTab
+      창 WndBag [Detect an Item ¶ ]
+      단추 WndBag > BagTab
+      창 WndBag [Detect an Item ¶ ]
+      단추 WndBag > BagTab
+      창 WndBag [Detect an Item ¶ ]
+      단추 WndBag > BagTab
+      창 WndBag [Detect an Item ¶ ]
+      단추 WndBag > BagTab
+      창 WndBag [Detect an Item ¶ ]
+      뒤로 WndBag
+      아이템 StoneOfDetectMagic +0 DROP
+      누름 TamedFireElemental@1427
+      누름 TamedFireElemental@1479
+      ── 아이템 ContractRing
+AP    그림 bug7 묶음 어긋남 | ContractRing
+AP BUG 묶음 어긋남 | ChaoticCenser
+   뜻 앞 .items.trinkets.ChaoticCenser","cursed":false,"cursedKnown":false,"kept_lost":false,"level":0,"levelKnown":true,"o":,"quantity":1 뒤 .items.trinkets.ChaoticCenser","cursed":false,"cursedKnown":true,"kept_lost":false,"level":0,"levelKnown":true,"o":,"quantity":1
+   층 4/0 SewerLevel 도전 256 영웅 CLERIC/PALADIN/Trinity lv30 HP165/165 ready=true
+   앞 동작
+      단추 WndSummonBook > Cell
+      단추 WndSummonBook > Cell
+      단추 WndSummonBook > 1
+      단추 WndSummonBook > Cell
+      뒤로 WndSummonBook
+      아이템 ContractRing +9 CONTRACT
+      누름 TamedFireElemental@1480
+      바쁜 중에 칸 누름
+      누름 DM201@1379
+      아이템 ContractRing +9 BOOK
+      창 WndSummonBook [Grimoire ¶ Out 0/2 · stats +0% ¶ 0 summons ¶ All ¶ 5 ¶ 4 ¶ 3]
+      단추 WndSummonBook > Cell
+      뒤로 WndSummonBook
+      누름 DM201@1379
+      누름 TamedFireElemental@1378
+      아이템 ContractRing +9 UNEQUIP
+      아이템 ContractRing +9 EQUIP
+      바쁜 중에 칸 누름
+      아이템 ContractRing +9 UNEQUIP
+      아이템 ContractRing +9 EQUIP
+      누름 TamedFireElemental@1430
+      누름 TamedFireElemental@1378
+      누름 TamedFireElemental@1430
+      ── 아이템 ChaoticCenser
+AP    그림 bug8 묶음 어긋남 | ChaoticCenser
+AP BUG 묶음 설명 어긋남 | ChaoticCenser
+   뜻 앞 ChaoticCenser x1 +0 After some time in the alchemy pot this incense-burning censer appears to be producing smo 뒤 ChaoticCenser x1 +0 감정 After some time in the alchemy pot this incense-burning censer appears to be producing 
+   층 4/0 SewerLevel 도전 256 영웅 CLERIC/PALADIN/Trinity lv30 HP165/165 ready=true
+   앞 동작
+      단추 WndSummonBook > Cell
+      단추 WndSummonBook > Cell
+      단추 WndSummonBook > 1
+      단추 WndSummonBook > Cell
+      뒤로 WndSummonBook
+      아이템 ContractRing +9 CONTRACT
+      누름 TamedFireElemental@1480
+      바쁜 중에 칸 누름
+      누름 DM201@1379
+      아이템 ContractRing +9 BOOK
+      창 WndSummonBook [Grimoire ¶ Out 0/2 · stats +0% ¶ 0 summons ¶ All ¶ 5 ¶ 4 ¶ 3]
+      단추 WndSummonBook > Cell
+      뒤로 WndSummonBook
+      누름 DM201@1379
+      누름 TamedFireElemental@1378
+      아이템 ContractRing +9 UNEQUIP
+      아이템 ContractRing +9 EQUIP
+      바쁜 중에 칸 누름
+      아이템 ContractRing +9 UNEQUIP
+      아이템 ContractRing +9 EQUIP
+      누름 TamedFireElemental@1430
+      누름 TamedFireElemental@1378
+      누름 TamedFireElemental@1430
+      ── 아이템 ChaoticCenser
+AP    그림 bug9 묶음 설명 어긋남 | ChaoticCenser
+AP BUG 묶음 어긋남 | ChaoticCenser
+   뜻 앞 .items.trinkets.ChaoticCenser","cursed":false,"cursedKnown":false,"kept_lost":false,"level":0,"levelKnown":true,"o":,"quantity":1 뒤 .items.trinkets.ChaoticCenser","cursed":false,"cursedKnown":true,"kept_lost":false,"level":0,"levelKnown":true,"o":,"quantity":1
+   층 4/0 SewerLevel 도전 256 영웅 CLERIC/PALADIN/Trinity lv30 HP165/165 ready=true
+   앞 동작
+      단추 WndSummonBook > Cell
+      단추 WndSummonBook > Cell
+      단추 WndSummonBook > 1
+      단추 WndSummonBook > Cell
+      뒤로 WndSummonBook
+      아이템 ContractRing +9 CONTRACT
+      누름 TamedFireElemental@1480
+      바쁜 중에 칸 누름
+      누름 DM201@1379
+      아이템 ContractRing +9 BOOK
+      창 WndSummonBook [Grimoire ¶ Out 0/2 · stats +0% ¶ 0 summons ¶ All ¶ 5 ¶ 4 ¶ 3]
+      단추 WndSummonBook > Cell
+      뒤로 WndSummonBook
+      누름 DM201@1379
+      누름 TamedFireElemental@1378
+      아이템 ContractRing +9 UNEQUIP
+      아이템 ContractRing +9 EQUIP
+      바쁜 중에 칸 누름
+      아이템 ContractRing +9 UNEQUIP
+      아이템 ContractRing +9 EQUIP
+      누름 TamedFireElemental@1430
+      누름 TamedFireElemental@1378
+      누름 TamedFireElemental@1430
+      ── 아이템 ChaoticCenser
+AP BUG 묶음 설명 어긋남 | ChaoticCenser
+   뜻 앞 ChaoticCenser x1 +0 After some time in the alchemy pot this incense-burning censer appears to be producing smo 뒤 ChaoticCenser x1 +0 감정 After some time in the alchemy pot this incense-burning censer appears to be producing 
+   층 4/0 SewerLevel 도전 256 영웅 CLERIC/PALADIN/Trinity lv30 HP165/165 ready=true
+   앞 동작
+      단추 WndSummonBook > Cell
+      단추 WndSummonBook > Cell
+      단추 WndSummonBook > 1
+      단추 WndSummonBook > Cell
+      뒤로 WndSummonBook
+      아이템 ContractRing +9 CONTRACT
+      누름 TamedFireElemental@1480
+      바쁜 중에 칸 누름
+      누름 DM201@1379
+      아이템 ContractRing +9 BOOK
+      창 WndSummonBook [Grimoire ¶ Out 0/2 · stats +0% ¶ 0 summons ¶ All ¶ 5 ¶ 4 ¶ 3]
+      단추 WndSummonBook > Cell
+      뒤로 WndSummonBook
+      누름 DM201@1379
+      누름 TamedFireElemental@1378
+      아이템 ContractRing +9 UNEQUIP
+      아이템 ContractRing +9 EQUIP
+      바쁜 중에 칸 누름
+      아이템 ContractRing +9 UNEQUIP
+      아이템 ContractRing +9 EQUIP
+      누름 TamedFireElemental@1430
+      누름 TamedFireElemental@1378
+      누름 TamedFireElemental@1430
+      ── 아이템 ChaoticCenser
+[GAME] ** That chest is a mimic!
+[GAME] -- Mysterious Something: "...ssss..." 
+AP BUG 묶음 어긋남 | MimicTooth
+   뜻 앞 eon.items.trinkets.MimicTooth","cursed":false,"cursedKnown":false,"kept_lost":false,"level":0,"levelKnown":true,"o":,"quantity":1 뒤 eon.items.trinkets.MimicTooth","cursed":false,"cursedKnown":true,"kept_lost":false,"level":0,"levelKnown":true,"o":,"quantity":1
+   층 4/0 SewerLevel 도전 256 영웅 CLERIC/PALADIN/Trinity lv30 HP165/165 ready=true
+   앞 동작
+      아이템 ChaoticCenser +0 THROW
+      칸 고름 1378 Hero
+      누름 SummonMob$Kael@1274
+      나타남 SummonMob$RedSlime@1218
+      나타남 Senior@1430
+      아이템 ChaoticCenser +0 DROP
+      누름 Senior@1430
+      나타남 RoyalHalberdier@1373
+      나타남 SomethingShopkeeper@1115
+      누름 Senior@1430
+      나타남 GoldenMimic@1428
+      나타남 Elemental$NewbornFireElemental@1427
+      아이템 ChaoticCenser +0 THROW
+      아이템 ChaoticCenser +0 DROP
+      누름 Senior@1430
+      아이템 ChaoticCenser +0 DROP
+      누름 Senior@1430
+      아이템 ChaoticCenser +0 DROP
+      바쁜 중에 칸 누름
+      누름 Senior@1430
+      아이템 ChaoticCenser +0 DROP
+      바쁜 중에 칸 누름
+      누름 Senior@1430
+      ── 아이템 MimicTooth
+AP    그림 bug10 묶음 어긋남 | MimicTooth
+AP BUG 묶음 설명 어긋남 | MimicTooth
+   뜻 앞 MimicTooth x1 +0 This large sharp tooth must have been pulled from a very unhappy mimic. It seems to be inf 뒤 MimicTooth x1 +0 감정 This large sharp tooth must have been pulled from a very unhappy mimic. It seems to be 
+   층 4/0 SewerLevel 도전 256 영웅 CLERIC/PALADIN/Trinity lv30 HP165/165 ready=true
+   앞 동작
+      아이템 ChaoticCenser +0 THROW
+      칸 고름 1378 Hero
+      누름 SummonMob$Kael@1274
+      나타남 SummonMob$RedSlime@1218
+      나타남 Senior@1430
+      아이템 ChaoticCenser +0 DROP
+      누름 Senior@1430
+      나타남 RoyalHalberdier@1373
+      나타남 SomethingShopkeeper@1115
+      누름 Senior@1430
+      나타남 GoldenMimic@1428
+      나타남 Elemental$NewbornFireElemental@1427
+      아이템 ChaoticCenser +0 THROW
+      아이템 ChaoticCenser +0 DROP
+      누름 Senior@1430
+      아이템 ChaoticCenser +0 DROP
+      누름 Senior@1430
+      아이템 ChaoticCenser +0 DROP
+      바쁜 중에 칸 누름
+      누름 Senior@1430
+      아이템 ChaoticCenser +0 DROP
+      바쁜 중에 칸 누름
+      누름 Senior@1430
+      ── 아이템 MimicTooth
+AP    그림 bug11 묶음 설명 어긋남 | MimicTooth
+AP BUG 묶음 어긋남 | MimicTooth
+   뜻 앞 eon.items.trinkets.MimicTooth","cursed":false,"cursedKnown":false,"kept_lost":false,"level":0,"levelKnown":true,"o":,"quantity":1 뒤 eon.items.trinkets.MimicTooth","cursed":false,"cursedKnown":true,"kept_lost":false,"level":0,"levelKnown":true,"o":,"quantity":1
+   층 4/0 SewerLevel 도전 256 영웅 CLERIC/PALADIN/Trinity lv30 HP165/165 ready=true
+   앞 동작
+      아이템 ChaoticCenser +0 THROW
+      칸 고름 1378 Hero
+      누름 SummonMob$Kael@1274
+      나타남 SummonMob$RedSlime@1218
+      나타남 Senior@1430
+      아이템 ChaoticCenser +0 DROP
+      누름 Senior@1430
+      나타남 RoyalHalberdier@1373
+      나타남 SomethingShopkeeper@1115
+      누름 Senior@1430
+      나타남 GoldenMimic@1428
+      나타남 Elemental$NewbornFireElemental@1427
+      아이템 ChaoticCenser +0 THROW
+      아이템 ChaoticCenser +0 DROP
+      누름 Senior@1430
+      아이템 ChaoticCenser +0 DROP
+      누름 Senior@1430
+      아이템 ChaoticCenser +0 DROP
+      바쁜 중에 칸 누름
+      누름 Senior@1430
+      아이템 ChaoticCenser +0 DROP
+      바쁜 중에 칸 누름
+      누름 Senior@1430
+      ── 아이템 MimicTooth
+AP BUG 묶음 설명 어긋남 | MimicTooth
+   뜻 앞 MimicTooth x1 +0 This large sharp tooth must have been pulled from a very unhappy mimic. It seems to be inf 뒤 MimicTooth x1 +0 감정 This large sharp tooth must have been pulled from a very unhappy mimic. It seems to be 
+   층 4/0 SewerLevel 도전 256 영웅 CLERIC/PALADIN/Trinity lv30 HP165/165 ready=true
+   앞 동작
+      아이템 ChaoticCenser +0 THROW
+      칸 고름 1378 Hero
+      누름 SummonMob$Kael@1274
+      나타남 SummonMob$RedSlime@1218
+      나타남 Senior@1430
+      아이템 ChaoticCenser +0 DROP
+      누름 Senior@1430
+      나타남 RoyalHalberdier@1373
+      나타남 SomethingShopkeeper@1115
+      누름 Senior@1430
+      나타남 GoldenMimic@1428
+      나타남 Elemental$NewbornFireElemental@1427
+      아이템 ChaoticCenser +0 THROW
+      아이템 ChaoticCenser +0 DROP
+      누름 Senior@1430
+      아이템 ChaoticCenser +0 DROP
+      누름 Senior@1430
+      아이템 ChaoticCenser +0 DROP
+      바쁜 중에 칸 누름
+      누름 Senior@1430
+      아이템 ChaoticCenser +0 DROP
+      바쁜 중에 칸 누름
+      누름 Senior@1430
+      ── 아이템 MimicTooth
+[GAME] You defeated earth elemental.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] @@ You return to floor 4 of the dungeon.
+[GAME] ** You hear water splashing around you.
+[GAME] You defeated Lunaris the Starlight Witch.
+AP BUG 묶음 어긋남 | ShardOfOblivion
+   뜻 앞 tems.trinkets.ShardOfOblivion","cursed":false,"cursedKnown":false,"kept_lost":false,"level":0,"levelKnown":true,"o":,"quantity":1 뒤 tems.trinkets.ShardOfOblivion","cursed":false,"cursedKnown":true,"kept_lost":false,"level":0,"levelKnown":true,"o":,"quantity":1
+   층 4/0 SewerLevel 도전 256 영웅 CLERIC/PALADIN/Trinity lv30 HP165/165 ready=true
+   앞 동작
+      누름 SomethingShopkeeper@1274
+      아이템 MimicTooth THROW
+      칸 고름 1274 SomethingShopkeeper
+      누름 SummonMob$EarthSpirit@1169
+      아이템 MimicTooth +0 THROW
+      아이템 MimicTooth +0 THROW
+      누름 SummonMob$EarthSpirit@1169
+      누름 SummonMob$EarthSpirit@1222
+      아이템 MimicTooth +0 THROW
+      누름 SummonMob$EarthSpirit@1222
+      누름 SummonMob$Lunaris@1379
+      나타남 EvolvedMobs$SteelGnoll@1425
+      나타남 SpectralNecromancer@1478
+      나타남 GnollTrickster@1482
+      아이템 MimicTooth +0 DROP
+      아이템 MimicTooth +0 THROW
+      칸 고름 1379 SummonMob$Lunaris
+      바쁜 중에 칸 누름
+      누름 SummonMob$Lunaris@1379
+      저장하고 이어 하기
+      누름 SummonMob$Lunaris@1379
+      나타남 SummonMob$ElderTreant@1114
+      아이템 MimicTooth +0 THROW
+      ── 아이템 ShardOfOblivion
+AP    그림 bug12 묶음 어긋남 | ShardOfOblivion
+AP BUG 묶음 설명 어긋남 | ShardOfOblivion
+   뜻 앞 ShardOfOblivion x1 +0 After stewing in the alchemy pot, this small shard of cursed metal has changed to be made  뒤 ShardOfOblivion x1 +0 감정 After stewing in the alchemy pot, this small shard of cursed metal has changed to be ma
+   층 4/0 SewerLevel 도전 256 영웅 CLERIC/PALADIN/Trinity lv30 HP165/165 ready=true
+   앞 동작
+      누름 SomethingShopkeeper@1274
+      아이템 MimicTooth THROW
+      칸 고름 1274 SomethingShopkeeper
+      누름 SummonMob$EarthSpirit@1169
+      아이템 MimicTooth +0 THROW
+      아이템 MimicTooth +0 THROW
+      누름 SummonMob$EarthSpirit@1169
+      누름 SummonMob$EarthSpirit@1222
+      아이템 MimicTooth +0 THROW
+      누름 SummonMob$EarthSpirit@1222
+      누름 SummonMob$Lunaris@1379
+      나타남 EvolvedMobs$SteelGnoll@1425
+      나타남 SpectralNecromancer@1478
+      나타남 GnollTrickster@1482
+      아이템 MimicTooth +0 DROP
+      아이템 MimicTooth +0 THROW
+      칸 고름 1379 SummonMob$Lunaris
+      바쁜 중에 칸 누름
+      누름 SummonMob$Lunaris@1379
+      저장하고 이어 하기
+      누름 SummonMob$Lunaris@1379
+      나타남 SummonMob$ElderTreant@1114
+      아이템 MimicTooth +0 THROW
+      ── 아이템 ShardOfOblivion
+AP    그림 bug13 묶음 설명 어긋남 | ShardOfOblivion
+AP BUG 묶음 어긋남 | ShardOfOblivion
+   뜻 앞 tems.trinkets.ShardOfOblivion","cursed":false,"cursedKnown":false,"kept_lost":false,"level":0,"levelKnown":true,"o":,"quantity":1 뒤 tems.trinkets.ShardOfOblivion","cursed":false,"cursedKnown":true,"kept_lost":false,"level":0,"levelKnown":true,"o":,"quantity":1
+   층 4/0 SewerLevel 도전 256 영웅 CLERIC/PALADIN/Trinity lv30 HP165/165 ready=true
+   앞 동작
+      누름 SomethingShopkeeper@1274
+      아이템 MimicTooth THROW
+      칸 고름 1274 SomethingShopkeeper
+      누름 SummonMob$EarthSpirit@1169
+      아이템 MimicTooth +0 THROW
+      아이템 MimicTooth +0 THROW
+      누름 SummonMob$EarthSpirit@1169
+      누름 SummonMob$EarthSpirit@1222
+      아이템 MimicTooth +0 THROW
+      누름 SummonMob$EarthSpirit@1222
+      누름 SummonMob$Lunaris@1379
+      나타남 EvolvedMobs$SteelGnoll@1425
+      나타남 SpectralNecromancer@1478
+      나타남 GnollTrickster@1482
+      아이템 MimicTooth +0 DROP
+      아이템 MimicTooth +0 THROW
+      칸 고름 1379 SummonMob$Lunaris
+      바쁜 중에 칸 누름
+      누름 SummonMob$Lunaris@1379
+      저장하고 이어 하기
+      누름 SummonMob$Lunaris@1379
+      나타남 SummonMob$ElderTreant@1114
+      아이템 MimicTooth +0 THROW
+      ── 아이템 ShardOfOblivion
+AP BUG 묶음 설명 어긋남 | ShardOfOblivion
+   뜻 앞 ShardOfOblivion x1 +0 After stewing in the alchemy pot, this small shard of cursed metal has changed to be made  뒤 ShardOfOblivion x1 +0 감정 After stewing in the alchemy pot, this small shard of cursed metal has changed to be ma
+   층 4/0 SewerLevel 도전 256 영웅 CLERIC/PALADIN/Trinity lv30 HP165/165 ready=true
+   앞 동작
+      누름 SomethingShopkeeper@1274
+      아이템 MimicTooth THROW
+      칸 고름 1274 SomethingShopkeeper
+      누름 SummonMob$EarthSpirit@1169
+      아이템 MimicTooth +0 THROW
+      아이템 MimicTooth +0 THROW
+      누름 SummonMob$EarthSpirit@1169
+      누름 SummonMob$EarthSpirit@1222
+      아이템 MimicTooth +0 THROW
+      누름 SummonMob$EarthSpirit@1222
+      누름 SummonMob$Lunaris@1379
+      나타남 EvolvedMobs$SteelGnoll@1425
+      나타남 SpectralNecromancer@1478
+      나타남 GnollTrickster@1482
+      아이템 MimicTooth +0 DROP
+      아이템 MimicTooth +0 THROW
+      칸 고름 1379 SummonMob$Lunaris
+      바쁜 중에 칸 누름
+      누름 SummonMob$Lunaris@1379
+      저장하고 이어 하기
+      누름 SummonMob$Lunaris@1379
+      나타남 SummonMob$ElderTreant@1114
+      아이템 MimicTooth +0 THROW
+      ── 아이템 ShardOfOblivion
+[GAME] You defeated siren.
+[GAME] -- Royal Knight: "Shut your windows! Get the children inside! ...Come, then, monster!" 
+[GAME] ** That item isn't ready to be identified yet.
+AP BUG 묶음 어긋남 | VialOfBlood
+   뜻 앞 on.items.trinkets.VialOfBlood","cursed":false,"cursedKnown":false,"kept_lost":false,"level":0,"levelKnown":true,"o":,"quantity":1 뒤 on.items.trinkets.VialOfBlood","cursed":false,"cursedKnown":true,"kept_lost":false,"level":0,"levelKnown":true,"o":,"quantity":1
+   층 4/0 SewerLevel 도전 256 영웅 CLERIC/PALADIN/Trinity lv30 HP165/165 ready=true
+   앞 동작
+      칸 고름 1431 Wraith
+      누름 Wraith@1379
+      바쁜 중에 칸 누름
+      누름 Wraith@1379
+      누름 Wraith@1379
+      바쁜 중에 칸 누름
+      아이템 ShardOfOblivion +0 THROW
+      칸 고름 1327 SummonMob$StoneGolem
+      바쁜 중에 칸 누름
+      아이템 ShardOfOblivion +0 THROW
+      바쁜 중에 칸 누름
+      누름 Wraith@1379
+      바쁜 중에 칸 누름
+      아이템 ShardOfOblivion +0 IDENTIFY
+      창 WndBag [Identify an Item ¶ ]
+      단추 WndBag > BagTab
+      창 WndBag [Identify an Item ¶ ]
+      단추 WndBag > BagTab
+      창 WndBag [Identify an Item ¶ ]
+      단추 WndBag > BagTab
+      단추 WndBag > BagTab
+      단추 WndBag > InventorySlot EventHorizon
+      아이템 ShardOfOblivion +0 THROW
+      ── 아이템 VialOfBlood
+AP    그림 bug14 묶음 어긋남 | VialOfBlood
+AP BUG 묶음 설명 어긋남 | VialOfBlood
+   뜻 앞 VialOfBlood x1 +0 This thin vial contains the blood of some denizen of the dungeon, it moves slowly as you r 뒤 VialOfBlood x1 +0 감정 This thin vial contains the blood of some denizen of the dungeon, it moves slowly as yo
+   층 4/0 SewerLevel 도전 256 영웅 CLERIC/PALADIN/Trinity lv30 HP165/165 ready=true
+   앞 동작
+      칸 고름 1431 Wraith
+      누름 Wraith@1379
+      바쁜 중에 칸 누름
+      누름 Wraith@1379
+      누름 Wraith@1379
+      바쁜 중에 칸 누름
+      아이템 ShardOfOblivion +0 THROW
+      칸 고름 1327 SummonMob$StoneGolem
+      바쁜 중에 칸 누름
+      아이템 ShardOfOblivion +0 THROW
+      바쁜 중에 칸 누름
+      누름 Wraith@1379
+      바쁜 중에 칸 누름
+      아이템 ShardOfOblivion +0 IDENTIFY
+      창 WndBag [Identify an Item ¶ ]
+      단추 WndBag > BagTab
+      창 WndBag [Identify an Item ¶ ]
+      단추 WndBag > BagTab
+      창 WndBag [Identify an Item ¶ ]
+      단추 WndBag > BagTab
+      단추 WndBag > BagTab
+      단추 WndBag > InventorySlot EventHorizon
+      아이템 ShardOfOblivion +0 THROW
+      ── 아이템 VialOfBlood
+AP BUG 묶음 어긋남 | VialOfBlood
+   뜻 앞 on.items.trinkets.VialOfBlood","cursed":false,"cursedKnown":false,"kept_lost":false,"level":0,"levelKnown":true,"o":,"quantity":1 뒤 on.items.trinkets.VialOfBlood","cursed":false,"cursedKnown":true,"kept_lost":false,"level":0,"levelKnown":true,"o":,"quantity":1
+   층 4/0 SewerLevel 도전 256 영웅 CLERIC/PALADIN/Trinity lv30 HP165/165 ready=true
+   앞 동작
+      칸 고름 1431 Wraith
+      누름 Wraith@1379
+      바쁜 중에 칸 누름
+      누름 Wraith@1379
+      누름 Wraith@1379
+      바쁜 중에 칸 누름
+      아이템 ShardOfOblivion +0 THROW
+      칸 고름 1327 SummonMob$StoneGolem
+      바쁜 중에 칸 누름
+      아이템 ShardOfOblivion +0 THROW
+      바쁜 중에 칸 누름
+      누름 Wraith@1379
+      바쁜 중에 칸 누름
+      아이템 ShardOfOblivion +0 IDENTIFY
+      창 WndBag [Identify an Item ¶ ]
+      단추 WndBag > BagTab
+      창 WndBag [Identify an Item ¶ ]
+      단추 WndBag > BagTab
+      창 WndBag [Identify an Item ¶ ]
+      단추 WndBag > BagTab
+      단추 WndBag > BagTab
+      단추 WndBag > InventorySlot EventHorizon
+      아이템 ShardOfOblivion +0 THROW
+      ── 아이템 VialOfBlood
+AP BUG 묶음 설명 어긋남 | VialOfBlood
+   뜻 앞 VialOfBlood x1 +0 This thin vial contains the blood of some denizen of the dungeon, it moves slowly as you r 뒤 VialOfBlood x1 +0 감정 This thin vial contains the blood of some denizen of the dungeon, it moves slowly as yo
+   층 4/0 SewerLevel 도전 256 영웅 CLERIC/PALADIN/Trinity lv30 HP165/165 ready=true
+   앞 동작
+      칸 고름 1431 Wraith
+      누름 Wraith@1379
+      바쁜 중에 칸 누름
+      누름 Wraith@1379
+      누름 Wraith@1379
+      바쁜 중에 칸 누름
+      아이템 ShardOfOblivion +0 THROW
+      칸 고름 1327 SummonMob$StoneGolem
+      바쁜 중에 칸 누름
+      아이템 ShardOfOblivion +0 THROW
+      바쁜 중에 칸 누름
+      누름 Wraith@1379
+      바쁜 중에 칸 누름
+      아이템 ShardOfOblivion +0 IDENTIFY
+      창 WndBag [Identify an Item ¶ ]
+      단추 WndBag > BagTab
+      창 WndBag [Identify an Item ¶ ]
+      단추 WndBag > BagTab
+      창 WndBag [Identify an Item ¶ ]
+      단추 WndBag > BagTab
+      단추 WndBag > BagTab
+      단추 WndBag > InventorySlot EventHorizon
+      아이템 ShardOfOblivion +0 THROW
+      ── 아이템 VialOfBlood
+[GAME] @@ Badge unlocked: Expert Researcher (Fill in 160 catalog entries in your journal).
+[GAME] @@ Badge unlocked: Expert Enchanter (Acquire an item of level 9 or higher).
+[GAME] @@ Badge unlocked: Well Equipped (Fill in one catalog entry for every type of equipment item in your journal).
+[GAME] You can't target yourself!
+[GAME] You defeated sewer crab.
+[GAME] ** You can't move!
+[GAME] @@ Badge endorsed: Adept Monster Hunter.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] @@ You return to floor 4 of the dungeon.
+[GAME] ** You hear water splashing around you.
+[GAME] ** You sense a deadly presence.
+[GAME] ** Your wand fizzles; it must not have enough charge.
+[GAME] ** You can't place a ward there.
+AP BUG 규칙 | 죽었는데 남은 몹 CrystalMimic
+   뜻 죽었는데 남은 몹 CrystalMimic
+   층 4/0 SewerLevel 도전 256 영웅 CLERIC/PALADIN/Trinity lv30 HP136/165 ready=true
+   앞 동작
+      아이템 WandOfLivingEarth +1 ZAP
+      칸 고름 1274 ScrapBarricade
+      아이템 WandOfLivingEarth +1 ZAP
+      칸 고름 1430
+      아이템 WandOfLivingEarth +1 ZAP
+      칸 고름 1431 Eye
+      누름 Eye@1431
+      던짐 WandOfLivingEarth → SummonMob$SlimeKing
+      누름 Eye@1431
+      바쁜 중에 칸 누름
+      아이템 WandOfLivingEarth +8 ZAP
+      칸 고름 1378 SummonMob$SlimeKing
+      누름 Eye@1431
+      누름 RoyalHalberdier@1374
+      아이템 WandOfLivingEarth +8 ZAP
+      칸 고름 1426 RoyalHalberdier
+      ── 아이템 WandOfWarding
+      나타남 SummonMob$Goblin@1222
+      나타남 GnollScout@1374
+      나타남 GnollCenturion@1169
+      아이템 WandOfWarding ZAP
+      칸 고름 1374 GnollScout
+      아이템 WandOfWarding THROW
+      칸 고름 1426 RoyalHalberdier
+[GAME] ** You can't place a ward there.
+[GAME] -- The crystal mimic has escaped!
+[GAME] ** You can't place a ward there.
+[GAME] @@ Badge unlocked: Duelist Unlocked! (Unlock the Duelist by equipping a tier 2 or higher weapon with no strength penalty).
+[GAME] -- Your grip involuntarily tightens around the weapon.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You are bleeding!
+[GAME] Royal Halberdier falls to their knees and can fight no longer.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] You defeated evil eye.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] You defeated sewer crab.
+[GAME] -- You feel something stirring at the bottom of your soul.
+[GAME] You defeated gnoll centurion.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You are bleeding!
+[GAME] You defeated slime.
+[GAME] ** You can't remove a cursed item!
+[GAME] You defeated frog commander.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] You defeated goblin.
+[GAME] ** The freed vampire bat lunges at you!
+[GAME] You defeated vampire bat.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] You defeated thunderhorn rabbit.
+[GAME] You defeated wraith.
+[GAME] You defeated kobold captain.
+[GAME] You defeated skeleton.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] You defeated orc warrior.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You are bleeding!
+[GAME] You defeated crimson great bat.
+[GAME] ** You are poisoned!
+[GAME] You defeated crystal thorn spider.
+[GAME] You defeated albino rat.
+[GAME] ** You are crippled!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You are crippled!
+[GAME] You defeated crystal DM-201.
+[GAME] ** That chest is a mimic!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] You defeated helmed slime.
+[GAME] ** You are charmed!
+[GAME] ** You are charmed by that enemy and can't attack them.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] You defeated vampire bride.
+[GAME] ** You can't remove a cursed item!
+[GAME] You defeated slime.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] A hidden burning trap activates!
+[GAME] You defeated rock golem.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** That chest is a mimic!
+[GAME] You defeated monolith golem.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] You defeated war rabbit.
+[GAME] ** Your equipment feels weaker!
+[GAME] You defeated fiddler crab.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] You defeated dwarf warlock.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] You defeated firefly spirit.
+[GAME] You defeated treant sapling.
+[GAME] ** You can't remove a cursed item!
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] @@ You return to floor 4 of the dungeon.
+[GAME] ** You hear water splashing around you.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] You defeated DM-100.
+[GAME] ** You can't remove a cursed item!
+[GAME] You defeated albino rat.
+[GAME] You defeated dwarven ghoul.
+[GAME] ** The ripper demon prepares to leap!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] You defeated necromancer's skeleton.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] @@ Badge endorsed: Expert Monster Hunter.
+[GAME] You defeated drake whelp.
+[GAME] ** You can't remove a cursed item!
+[GAME] You defeated necromancer's skeleton.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] You defeated necromancer's skeleton.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You are bleeding!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** The ripper demon prepares to leap!
+[GAME] @@ The egg nest is destroyed!
+[GAME] You defeated egg nest.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] You defeated necromancer's skeleton.
+[GAME] ** You can't remove a cursed item!
+[GAME] You defeated drake whelp.
+[GAME] ** You are bleeding!
+[GAME] You defeated necromancer's skeleton.
+[GAME] You defeated drake whelp.
+[GAME] You defeated necromancer's skeleton.
+[GAME] You hear something die in the distance.
+[GAME] -- The crystal mimic has escaped!
+[GAME] ** You are charmed!
+[GAME] You defeated necromancer's skeleton.
+[GAME] You defeated newborn fire elemental.
+[GAME] ** You are charmed!
+[GAME] ** You are charmed!
+[GAME] You defeated earth elemental.
+[GAME] ** You are charmed!
+[GAME] You defeated necromancer's skeleton.
+[GAME] You defeated vampire countess.
+[GAME] You defeated necromancer's skeleton.
+[GAME] You defeated necromancer.
+[GAME] You defeated flower fairy.
+[GAME] You defeated gnoll shaman.
+[GAME] ** You are charmed!
+[GAME] @@ Badge unlocked: Huntress Unlocked! (Unlock the Huntress by hitting enemies with thrown weapons 10 times in one game).
+[GAME] -- The gnoll lands a vicious blow with the tip of its spear!
+[GAME] -- The gnoll lands a vicious blow with the tip of its spear!
+[GAME] -- The gnoll lands a vicious blow with the tip of its spear!
+[GAME] -- The gnoll lands a vicious blow with the tip of its spear!
+[GAME] -- The gnoll lands a vicious blow with the tip of its spear!
+[GAME] You defeated vampire countess.
+[GAME] ** You are poisoned!
+[GAME] You defeated gnoll guard.
+[GAME] ** You have been hexed!
+[GAME] You defeated kobold captain.
+[GAME] You defeated stone warden.
+[GAME] You defeated ironclad spike turtle.
+[GAME] You defeated gnoll shaman.
+[GAME] You defeated hermit crab.
+[GAME] ** You are poisoned!
+[GAME] ** You can't move!
+[GAME] You defeated firefly spirit.
+[GAME] ** You feel weakened!
+[GAME] ** That chest is a mimic!
+[GAME] -- This thrown weapon is cursed!
+[GAME] ** You have been hexed!
+AP BUG 규칙 | 죽었는데 남은 몹 Mimic
+   뜻 죽었는데 남은 몹 Mimic
+   층 4/0 SewerLevel 도전 256 영웅 CLERIC/PALADIN/Trinity lv30 HP151/165 ready=true
+   앞 동작
+      단추 TippedDart$1 > cancel
+      아이템 AdrenalineDart +0 THROW
+      아이템 AdrenalineDart +0 CLEAN
+      창 TippedDart$1 [Pressurized Adrenaline Dart ¶ This action will remove the se]
+      단추 TippedDart$1 > clean one
+      바쁜 중에 칸 누름
+      아이템 AdrenalineDart +0 DROP
+      누름 RoyalHalberdier@1166
+      바쁜 중에 칸 누름
+      아이템 AdrenalineDart +0 CLEAN
+      창 TippedDart$1 [Adrenaline Dart ¶ This action will remove the seed tipping o]
+      단추 TippedDart$1 > clean one
+      아이템 AdrenalineDart +0 DROP
+      바쁜 중에 칸 누름
+      누름 RoyalHalberdier@1166
+      바쁜 중에 칸 누름
+      누름 SummonMob$FrogKing@1167
+      아이템 AdrenalineDart +0 DROP
+      누름 RoyalHalberdier@1166
+      아이템 AdrenalineDart +0 THROW
+      칸 고름 1270 EvolvedMobs$HighShaman
+      아이템 AdrenalineDart +0 THROW
+      칸 고름 1270 EvolvedMobs$HighShaman
+      바쁜 중에 칸 누름
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The grimoire grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] @@ You return to floor 4 of the dungeon.
+[GAME] ** You hear water splashing around you.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You sense a deadly presence.
+[GAME] You defeated frog king.
+[GAME] ** You are crippled!
+[GAME] ** You are crippled!
+[GAME] ** You are bleeding!
+[GAME] You defeated fairy queen.
+AP BUG 규칙 | 죽었는데 남은 몹 Mimic
+   뜻 죽었는데 남은 몹 Mimic
+   층 4/0 SewerLevel 도전 256 영웅 CLERIC/PALADIN/Trinity lv30 HP165/165 ready=true
+   앞 동작
+      뒤로 TippedDart$1
+      아이템 HealingDart +0 CLEAN
+      창 TippedDart$1 [Healing Dart ¶ This action will remove the seed tipping on y]
+      단추 TippedDart$1 > clean all
+      바쁜 중에 칸 누름
+      누름 RotLasher@1168
+      아이템 HealingDart +0 DROP
+      누름 RotLasher@1168
+      아이템 HealingDart +0 CLEAN
+      창 TippedDart$1 [Healing Dart ¶ This action will remove the seed tipping on y]
+      단추 TippedDart$1 > clean one
+      아이템 HealingDart +0 THROW
+      칸 고름 1117 SummonMob$HornRabbit
+      누름 RoyalHalberdier@1166
+      바쁜 중에 칸 누름
+      아이템 HealingDart +0 THROW
+      칸 고름 1375
+      아이템 HealingDart +0 CLEAN
+      창 TippedDart$1 [Healing Dart ¶ This action will remove the seed tipping on y]
+      단추 TippedDart$1 > clean one
+      아이템 HealingDart +0 DROP
+      누름 RoyalHalberdier@1166
+      누름 SummonMob$FairyQueen@1114
+      바쁜 중에 칸 누름
+AP END 시간 판 2 동작 3190 저장 14 한 일 {갑옷 HeroicLeap=1, 갑옷 Trinity=1, 공격·말 걸기=905, 아이템 동작=986, 아이템 종류=114, 이동=2, 저장=14, 전직 BERSERKER=1, 전직 PALADIN=1, 창 Alchemize$WndAlchemizeItem=14, 창 Alchemize$WndAlchemizeItem$4$1=1, 창 ClassArmor$1=4, 창 ClockworkExoskeleton$1=1, 창 GnollProp$1$1=10, 창 KindofMisc$1=9, 창 Potion$2=4, 창 Potion$3=14, 창 RoyalKnight$2$1=1, 창 ScrollOfMetamorphosis$1=1, 창 ScrollOfMetamorphosis$WndMetamorphChoose=5, 창 ScrollOfMetamorphosis$WndMetamorphReplace=4, 창 TippedDart$1=13, 창 WndBag=84, 창 WndInfoTalent=8, 창 WndSummonBook=5, 창 WndTamer=5, 창 WndTitledMessage=2, 칸 고름=319}
+   합 3 묶음 어긋남 | RegionLorePage$City
+   합 2 규칙 | 죽었는데 남은 몹 EbonyMimic
+   합 2 규칙 | 죽었는데 남은 몹 Mimic
+   합 5 규칙 | 죽었는데 남은 몹 CrystalMimic
+   합 5 규칙 | 죽었는데 남은 몹 GoldenMimic
+   합 2 묶음 설명 어긋남 | ChaoticCenser
+   합 2 묶음 어긋남 | VialOfBlood
+   합 3 규칙 | 죽었는데 남은 몹 Bee
+   합 2 묶음 어긋남 | ShardOfOblivion
+   합 2 묶음 설명 어긋남 | MimicTooth
+   합 1 묶음 어긋남 | ContractRing
+   합 2 묶음 설명 어긋남 | VialOfBlood
+   합 3 문구 | 아이템 GamblerDeck$ThrownCard !!!NO TEXT FOUND!!!
+   합 2 묶음 설명 어긋남 | ShardOfOblivion
+   합 2 묶음 어긋남 | MimicTooth
+   합 2 묶음 어긋남 | ChaoticCenser
+AP FUZZ items:0/6 씨앗 -1953681021 6.0분
+[Controllers] added manager for application, 1 managers active
+AP 이름 없는 아이템(건너뜀) HolyLance$HolyLanceVFX
+AP 이름 없는 아이템(건너뜀) GnollGeomancer$Boulder
+AP 그림 없는 몹(건너뜀) DirectableAlly
+AP 이름 없는 아이템(건너뜀) WandOfRegrowth$Dewcatcher$Seed
+AP 이름 없는 아이템(건너뜀) WandOfRegrowth$Seedpod$Seed
+AP 종류 아이템 692 몹 320 버프 424
+[GAME] ++ 당신의 소환서가 더욱 강해졌다! 소환수의 최대 체력과 공격력이 0% 증가한다.
+[GAME] ++ 당신의 소환서가 더욱 강해졌다! 소환수의 최대 체력과 공격력이 0% 증가한다.
+[GAME] ++ 당신의 소환서가 더욱 강해졌다! 소환수의 최대 체력과 공격력이 0% 증가한다.
+[GAME] ++ 당신의 소환서가 더욱 강해졌다! 소환수의 최대 체력과 공격력이 0% 증가한다.
+[GAME] ++ 당신의 소환서가 더욱 강해졌다! 소환수의 최대 체력과 공격력이 0% 증가한다.
+[GAME] ++ 당신의 소환서가 더욱 강해졌다! 소환수의 최대 체력과 공격력이 0% 증가한다.
+[GAME] ++ 당신의 소환서가 더욱 강해졌다! 소환수의 최대 체력과 공격력이 0% 증가한다.
+[GAME] ++ 당신의 소환서가 더욱 강해졌다! 소환수의 최대 체력과 공격력이 0% 증가한다.
+[GAME] ++ 당신의 소환서가 더욱 강해졌다! 소환수의 최대 체력과 공격력이 0% 증가한다.
+[GAME] ++ 당신의 소환서가 더욱 강해졌다! 소환수의 최대 체력과 공격력이 0% 증가한다.
+[GAME] ++ 당신의 소환서가 더욱 강해졌다! 소환수의 최대 체력과 공격력이 0% 증가한다.
+[GAME] ++ 당신의 소환서가 더욱 강해졌다! 소환수의 최대 체력과 공격력이 0% 증가한다.
+[GAME] ++ 당신의 소환서가 더욱 강해졌다! 소환수의 최대 체력과 공격력이 0% 증가한다.
+[GAME] ++ 당신의 소환서가 더욱 강해졌다! 소환수의 최대 체력과 공격력이 0% 증가한다.
+[GAME] ++ 당신의 소환서가 더욱 강해졌다! 소환수의 최대 체력과 공격력이 0% 증가한다.
+[GAME] ++ 당신의 소환서가 더욱 강해졌다! 소환수의 최대 체력과 공격력이 0% 증가한다.
+[GAME] ++ 당신의 소환서가 더욱 강해졌다! 소환수의 최대 체력과 공격력이 0% 증가한다.
+[GAME] ++ 당신의 소환서가 더욱 강해졌다! 소환수의 최대 체력과 공격력이 0% 증가한다.
+[GAME] @@ 던전의 4층으로 돌아왔다.
+[GAME] ** 당신은 물이 흐르는 소리를 들었다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+AP BUG 저장 어긋남 | 껐다 켜기 가방 AdrenalineDart
+   뜻 앞 [AdrenalineDart x4 +0 감정 These darts are tipped with a swiftthistle-based compound which will boost the movement and attack speed of allies, or b] 뒤 [AdrenalineDart x4 +0 감정 이 다트는 신속엉겅퀴 추출물이 발려 있으며, 대상 아군의 이동과 공격 속도를 대폭 늘리거나, 대상 적의 속도를 잠시 늦춥니다. 다트 자체의 피해는 적에게만 적용됩니다.  이 _2티어_ 투척 무기 세트는 _1-2의 피]
+   층 4/0 SewerLevel 도전 256 영웅 CLERIC/PALADIN/Trinity lv30 HP130/165 ready=true
+   앞 동작
+      껐다 켜고 이어 하기
+AP    그림 bug1 저장 어긋남 | 껐다 켜기 가방 AdrenalineDart
+AP BUG 저장 어긋남 | 껐다 켜기 가방 Dart
+   뜻 앞 [Dart x28 +0 감정 These simple shafts of spike-tipped wood are weighted to fly true and sting their prey with a flick of the wrist. They c] 뒤 [Dart x28 +0 감정 끝부분에 금속 가시가 달린 나무 막대로써 손목의 튕김으로 쉽게 날려보내  적들에게 꽂을 수 있도록 만들어졌습니다. 여기에 씨앗 추출물을 발라 던질 때 추가 효과를 얻을 수 있습니다.  이 _1티어_ 투척 무기 세트는]
+   층 4/0 SewerLevel 도전 256 영웅 CLERIC/PALADIN/Trinity lv30 HP130/165 ready=true
+   앞 동작
+      껐다 켜고 이어 하기
+AP    그림 bug2 저장 어긋남 | 껐다 켜기 가방 Dart
+AP BUG 저장 어긋남 | 껐다 켜기 가방 ElementalistArmor
+   뜻 앞 [ElementalistArmor x1 +0 감정 While wearing this spirit robe girded with gems of water, fire, wind and earth, the Elementalist can perform a special a] 뒤 [ElementalistArmor x1 +0 감정 네 가지 속성의 보석으로 장식된 로브를 입은 정령사는 특별한 능력을 사용할 수 있습니다.  성직자가 _삼위일체_ 능력을 얻어, 지금까지 감정한 장비들의 효과를 발동할 수 있습니다. 또한 새로운 주문을 시전하여 복제할]
+   층 4/0 SewerLevel 도전 256 영웅 CLERIC/PALADIN/Trinity lv30 HP130/165 ready=true
+   앞 동작
+      껐다 켜고 이어 하기
+AP    그림 bug3 저장 어긋남 | 껐다 켜기 가방 ElementalistArmor
+AP BUG 저장 어긋남 | 껐다 켜기 가방 EventHorizon
+   뜻 앞 [EventHorizon x1 +5 White alloy plate once worn by the captain of an alien ship. A tiny black core in its chest bends the light around it in] 뒤 [EventHorizon x1 +5 외계 함선의 함장이 입던 하얀 합금 갑옷입니다. 가슴에 박힌 작은 검은 핵이 주변의 빛을 일그러뜨리며 역장을 만들어 냅니다.  이 갑옷은 _6티어_로 취급됩니다. 착용하고 있으면 _5턴_마다 역장을 하나씩 얻으며, ]
+   층 4/0 SewerLevel 도전 256 영웅 CLERIC/PALADIN/Trinity lv30 HP130/165 ready=true
+   앞 동작
+      껐다 켜고 이어 하기
+AP    그림 bug4 저장 어긋남 | 껐다 켜기 가방 EventHorizon
+AP BUG 저장 어긋남 | 껐다 켜기 가방 FoodBag
+   뜻 앞 [FoodBag x1 +0 감정 A wicker basket with a handle, covered with a red checkered cloth. It holds _only things to eat and drink_, from bread, ] 뒤 [FoodBag x1 +0 감정 빨간 체크무늬 천으로 덮인 버들 바구니입니다. 빵과 고기, 과일부터 다른 세계의 음료와 간식까지, _모든 음식_을 보관할 수 있습니다.]
+   층 4/0 SewerLevel 도전 256 영웅 CLERIC/PALADIN/Trinity lv30 HP130/165 ready=true
+   앞 동작
+      껐다 켜고 이어 하기
+AP    그림 bug5 저장 어긋남 | 껐다 켜기 가방 FoodBag
+AP BUG 저장 어긋남 | 껐다 켜기 가방 FoodBag>FoodBag>ModernFoods$BakedEggs
+   뜻 앞 [ModernFoods$BakedEggs x1 +0 감정 Eggs baked on hot stones until even the shells turned brown. They come in threes, and one is always cracked.  Quick to e] 뒤 [ModernFoods$BakedEggs x1 +0 감정 돌 위에서 오래 구워 껍질까지 갈색이 된 달걀입니다. 세 알이 한 묶음이지만 하나는 늘 깨져 있습니다.  재빨리 먹을 수 있습니다. 적당량의 배고픔을 해소해주며, 다음 물리 공격 5번의 피해를 조금 늘립니다.]
+   층 4/0 SewerLevel 도전 256 영웅 CLERIC/PALADIN/Trinity lv30 HP130/165 ready=true
+   앞 동작
+      껐다 켜고 이어 하기
+AP    그림 bug6 저장 어긋남 | 껐다 켜기 가방 FoodBag>FoodBag>ModernFoods$BakedEggs
+AP BUG 저장 어긋남 | 껐다 켜기 가방 FourTigerSword
+   뜻 앞 [FourTigerSword x1 +0 A sword of the Joseon royal house, forged only when the year, month, day and hour of the tiger fall together. Constellat] 뒤 [FourTigerSword x1 +0 호랑이의 해, 달, 날, 시가 모두 겹칠 때에만 만들 수 있다는 조선 왕실의 검입니다. 검신에는 별자리가 금으로 새겨져 있으며, 사악한 존재는 그 빛을 똑바로 보지 못한다고 합니다.  보통 이 _5티어_ 무기는 _5]
+   층 4/0 SewerLevel 도전 256 영웅 CLERIC/PALADIN/Trinity lv30 HP130/165 ready=true
+   앞 동작
+      껐다 켜고 이어 하기
+AP    그림 bug7 저장 어긋남 | 껐다 켜기 가방 FourTigerSword
+AP BUG 저장 어긋남 | 껐다 켜기 가방 GildedSeal
+   뜻 앞 [GildedSeal x1 +0 감정 A gold stamp with a ruby handle. Stamp gold with it to wrap yourself in a golden _shield_ worth _30% of max HP_.  A gold] 뒤 [GildedSeal x1 +0 감정 루비 손잡이가 달린 황금 도장입니다. 금화에 찍으면 _최대 체력의 30%_에 해당하는 _방어막_을 얻습니다.  이 장치는 여러 번 사용할 수 있습니다. 사용할 때마다 _54_개의 금화를 소모하며(30 + 층마다 6)]
+   층 4/0 SewerLevel 도전 256 영웅 CLERIC/PALADIN/Trinity lv30 HP130/165 ready=true
+   앞 동작
+      껐다 켜고 이어 하기
+AP    그림 bug8 저장 어긋남 | 껐다 켜기 가방 GildedSeal
+AP BUG 저장 어긋남 | 껐다 켜기 가방 HealingDart
+   뜻 앞 [HealingDart x4 +0 저주 감정 These darts are tipped with a sungrass-based compound which grants a burst of healing to their target. The dart itself i] 뒤 [HealingDart x4 +0 저주 감정 이 다트는 대상을 급속도로 치유할 수 있는 태양초 추출물이 발려 있습니다. 다트 그 자체는 여전히 적들을 해치지만, 동료들은 해치지 않습니다.  이 _2티어_ 투척 무기 세트는 _1-2의 피해_를 입히며 _힘이 11]
+   층 4/0 SewerLevel 도전 256 영웅 CLERIC/PALADIN/Trinity lv30 HP130/165 ready=true
+   앞 동작
+      껐다 켜고 이어 하기
+AP    그림 bug9 저장 어긋남 | 껐다 켜기 가방 HealingDart
+AP BUG 저장 어긋남 | 껐다 켜기 가방 Kunai
+   뜻 앞 [Kunai x6 +7 감정 These small knives are very powerful in the hands of a skilled user.  This set of _tier-3_ thrown weapons deals _13-33 d] 뒤 [Kunai x6 +7 감정 이 조그마한 칼들은 노련한 사용자의 손에 쥐어 주면 매우 강력한 성능을 자랑합니다.  이 _3티어_ 투척 무기 세트는 _13-33의 피해_를 입히며 _힘이 10이상_이어야 제대로 다룰 수 있습니다. 힘이 더 강한 덕]
+   층 4/0 SewerLevel 도전 256 영웅 CLERIC/PALADIN/Trinity lv30 HP130/165 ready=true
+   앞 동작
+      껐다 켜고 이어 하기
+AP    그림 bug10 저장 어긋남 | 껐다 켜기 가방 Kunai
+AP BUG 저장 어긋남 | 껐다 켜기 가방 OrnamentalSword
+   뜻 앞 [OrnamentalSword x1 +0 A slender silver blade with a golden hilt, made to be worn at ceremonies and banquets, yet its edge is real. The red blo] 뒤 [OrnamentalSword x1 +0 금으로 된 손잡이가 달린 가느다란 은빛 세검입니다. 의식이나 연회를 위해 만들어진 것 같지만 날은 제대로 서 있습니다. 가드에 박힌 붉은 보석이 피를 조금씩 머금습니다.  보통 이 _1티어_ 무기는 _1-8의 피해_]
+   층 4/0 SewerLevel 도전 256 영웅 CLERIC/PALADIN/Trinity lv30 HP130/165 ready=true
+   앞 동작
+      껐다 켜고 이어 하기
+AP    그림 bug11 저장 어긋남 | 껐다 켜기 가방 OrnamentalSword
+AP BUG 저장 어긋남 | 껐다 켜기 가방 PetrifiedSeed
+   뜻 앞 [PetrifiedSeed x1 +0 감정 This seed has been fossilised, either by slow geological processes or by magic. The seed seems to be magically influenci] 뒤 [PetrifiedSeed x1 +0 감정 이 씨앗은 느린 지질학적 과정이나 마법에 의해 화석화되었습니다. 이 씨앗은 던전의 식생에 마법으로 영향을 미치며, 때때로 씨앗을 룬석으로 바꾸는 것으로 보입니다.  이 장신구는 현재 강화 수치에서 잔디를 밟을 때 떨]
+   층 4/0 SewerLevel 도전 256 영웅 CLERIC/PALADIN/Trinity lv30 HP130/165 ready=true
+   앞 동작
+      껐다 켜고 이어 하기
+AP    그림 bug12 저장 어긋남 | 껐다 켜기 가방 PetrifiedSeed
+AP BUG 저장 어긋남 | 껐다 켜기 가방 ShockingDart
+   뜻 앞 [ShockingDart x6 +0 감정 These darts are tipped with a stormvine-based compound which will deliver a nasty shock to their target.  This set of _t] 뒤 [ShockingDart x6 +0 감정 이 다트의 끝부분은 폭풍덩굴 추출물이 발려 있어 맞은 적에게 전기 충격을 발생시킵니다.  이 _2티어_ 투척 무기 세트는 _1-2의 피해_를 입히며 _힘이 11이상_이어야 제대로 다룰 수 있습니다. 힘이 더 강한 덕]
+   층 4/0 SewerLevel 도전 256 영웅 CLERIC/PALADIN/Trinity lv30 HP130/165 ready=true
+   앞 동작
+      껐다 켜고 이어 하기
+AP    그림 bug13 저장 어긋남 | 껐다 켜기 가방 ShockingDart
+AP BUG 저장 어긋남 | 껐다 켜기 가방 VelvetPouch
+   뜻 앞 [VelvetPouch x1 +0 감정 This small velvet pouch can store many small items in it, such as seeds, runestones, and some alchemy ingredients.] 뒤 [VelvetPouch x1 +0 감정 이 작은 벨벳 주머니에는 씨앗, 룬석, 몇몇 연금술 재료와 같은 작은 물건들을 많이 담아둘 수 있습니다.]
+   층 4/0 SewerLevel 도전 256 영웅 CLERIC/PALADIN/Trinity lv30 HP130/165 ready=true
+   앞 동작
+      껐다 켜고 이어 하기
+AP    그림 bug14 저장 어긋남 | 껐다 켜기 가방 VelvetPouch
+AP BUG 저장 어긋남 | 껐다 켜기 가방 VelvetPouch>VelvetPouch>StoneOfFlock
+   뜻 앞 [StoneOfFlock x1 +0 감정 This runestone summons magical sheep for a short time around the location it is thrown to.] 뒤 [StoneOfFlock x1 +0 감정 이 돌은 던져진 지점 주변에 마법의 양을 소환합니다.]
+   층 4/0 SewerLevel 도전 256 영웅 CLERIC/PALADIN/Trinity lv30 HP130/165 ready=true
+   앞 동작
+      껐다 켜고 이어 하기
+AP BUG 저장 어긋남 | 껐다 켜기 가방 WandOfLivingEarth
+   뜻 앞 [WandOfLivingEarth x1 +8 감정 This wand is made from a curious rock, with bands of glowing yellow energy. The rocks seem to shift slightly as you grip] 뒤 [WandOfLivingEarth x1 +8 감정 이 마법 막대는 기이한 암석과 그를 감싸며 에너지를 내뿜는 노란 띠로 이루어져 있습니다. 당신이 이 마법 막대를 쥐자 암석이 약간 움직인 것처럼 보입니다. 마치 당신의 손을 느낄 수 있는 것처럼 말이죠.  이 마법 ]
+   층 4/0 SewerLevel 도전 256 영웅 CLERIC/PALADIN/Trinity lv30 HP130/165 ready=true
+   앞 동작
+      껐다 켜고 이어 하기
+AP BUG 저장 어긋남 | 껐다 켜기 가방 Waterskin
+   뜻 앞 [Waterskin x1 +0 감정 A container for liquid, made from leather and string, sealed with a cork stopper.  Right now the waterskin just contains] 뒤 [Waterskin x1 +0 감정 코르크로 입구를 봉한 가죽 물통입니다.  이 가죽 물통에는 약간의 식수밖에 남아 있지 않습니다. 던전을 뒤지다 보면 물병에 대신 담을 만한 무언가가 분명 있을 것입니다.]
+   층 4/0 SewerLevel 도전 256 영웅 CLERIC/PALADIN/Trinity lv30 HP130/165 ready=true
+   앞 동작
+      껐다 켜고 이어 하기
+AP BUG 저장 어긋남 | 껐다 켜기 갑옷
+   뜻 앞 [ClericArmor x1 +0 감정 While wearing this mixture of cloth and plate, the Cleric can perform a special ability.  The Cleric gains a _Trinity_ o] 뒤 [ClericArmor x1 +0 감정 이 천으로 덮인 판금 갑옷을 입은 성직자는 특별한 능력을 사용할 수 있습니다.  성직자가 _삼위일체_ 능력을 얻어, 지금까지 감정한 장비들의 효과를 발동할 수 있습니다. 또한 새로운 주문을 시전하여 복제할 장비의 효]
+   층 4/0 SewerLevel 도전 256 영웅 CLERIC/PALADIN/Trinity lv30 HP130/165 ready=true
+   앞 동작
+      껐다 켜고 이어 하기
+AP BUG 저장 어긋남 | 껐다 켜기 기타
+   뜻 앞 [ContractRing x1 +9 감정 The summoner's own grimoire, inscribed with contracts from beyond the dimensions. Summons are kept within its pages, and] 뒤 [ContractRing x1 +9 감정 차원 너머의 존재들과 맺은 계약이 기록된 마도서입니다. 소환한 소환수는 이 책에 담기며, _담을 수 있는 수에는 제한이 없습니다_. 현재 0마리의 소환수가 담겨 있으며, 한 번에 2마리까지 꺼낼 수 있습니다.  _계]
+   층 4/0 SewerLevel 도전 256 영웅 CLERIC/PALADIN/Trinity lv30 HP130/165 ready=true
+   앞 동작
+      껐다 켜고 이어 하기
+AP BUG 저장 어긋남 | 껐다 켜기 무기
+   뜻 앞 [BookmarkRapier x1 +2 저주 감정 A rapier with a red bookmark ribbon tied to its guard. It remembers where the last story ended.  _A 5-star exclusive fou] 뒤 [BookmarkRapier x1 +2 저주 감정 가드에 붉은 책갈피 끈이 달린 레이피어입니다. 지난 이야기가 끝난 곳을 기억합니다.  _이 아이템은 5성 뽑기에서만 등장합니다._  _돌파 1/5:_ 같은 장비를 합치면 더욱 강해집니다.  이 _5티어_ 무기는 _7]
+   층 4/0 SewerLevel 도전 256 영웅 CLERIC/PALADIN/Trinity lv30 HP130/165 ready=true
+   앞 동작
+      껐다 켜고 이어 하기
+AP BUG 저장 어긋남 | 껐다 켜기 유물
+   뜻 앞 [HolyTome x1 +0 감정 A holy tome that acts as a focus for the Cleric's divine magic. Using the tome lets the Cleric cast a variety of magical] 뒤 [HolyTome x1 +0 감정 성직자는 성서를 매개로 신성력을 발휘합니다. 성서를 사용하면 여러 가지 마법 주문을 시전할 수 있습니다.  성직자가 성서를 사용할수록 더욱 강력해집니다. 최대 충전 수가 증가하며 충전 속도가 약간 더 빨라집니다.]
+   층 4/0 SewerLevel 도전 256 영웅 CLERIC/PALADIN/Trinity lv30 HP130/165 ready=true
+   앞 동작
+      껐다 켜고 이어 하기
+[GAME] 미늘창 기사은(는) 무릎을 꿇었다. 더 이상 싸울 수 없다.
+[GAME] -- 영혼 밑바닥에서 꿈틀대는 무언가가 느껴진다.
+[GAME] ** 당신은 중독되었다!
+[GAME] ** 당신은 움직일 수 없다!
+AP BUG 규칙 | 죽었는데 남은 몹 Mimic
+   뜻 죽었는데 남은 몹 Mimic
+   층 4/0 SewerLevel 도전 256 영웅 CLERIC/PALADIN/Trinity lv30 HP157/165 ready=true
+   앞 동작
+      누름 RoyalHalberdier@1113
+      아이템 Icecap$Seed THROW
+      칸 고름 1113 RoyalHalberdier
+      아이템 Icecap$Seed +0 THROW
+      아이템 Icecap$Seed +0 DROP
+      누름 RoyalHalberdier@1113
+      누름 RoyalHalberdier@1113
+      창 RoyalKnight$2$1 [미늘창 기사 ¶ 더 이상 저항하지 못하는 상대입니다. 죽이시겠습니까? ¶ 죽인다 ¶ 내버려 둔다 ¶ ]
+      단추 RoyalKnight$2$1 > 죽인다
+      아이템 Icecap$Seed +0 DROP
+      누름 SomethingShopkeeper@1169
+      바쁜 중에 칸 누름
+      아이템 Icecap$Seed +0 THROW
+      누름 Spinner@1374
+      아이템 Icecap$Seed +0 THROW
+      누름 RotLasher@1168
+      아이템 Icecap$Seed +0 PLANT
+      바쁜 중에 칸 누름
+      누름 RotLasher@1168
+      누름 RotLasher@1168
+      누름 FungalSpinner@1108
+      던짐 Icecap$Seed → FungalSpinner
+      아이템 Icecap$Seed +0 THROW
+      칸 고름 1057
+[GAME] 당신은 균사 거미을(를) 쓰러뜨렸다.
+AP 아이템 한 바퀴 끝
+[GAME] 당신은 푸른 슬라임을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 책 속의 술식은 당신이 알아볼 수 있는 것이 아니다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 책 속의 술식은 당신이 알아볼 수 있는 것이 아니다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 책 속의 술식은 당신이 알아볼 수 있는 것이 아니다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 요정 여왕을(를) 쓰러뜨렸다.
+[GAME] 책 속의 술식은 당신이 알아볼 수 있는 것이 아니다.
+[GAME] 책 속의 술식은 당신이 알아볼 수 있는 것이 아니다.
+[GAME] ** 이 카드는 현대 세계에서만 사용할 수 있다.
+[GAME] -- 거대한 게가 거대한 집게발로 공격을 막았다.
+[GAME] -- 거대한 게가 거대한 집게발로 공격을 막았다.
+[GAME] ** 이 카드는 현대 세계에서만 사용할 수 있다.
+[GAME] ** 이 카드는 현대 세계에서만 사용할 수 있다.
+[GAME] -- 거대한 게가 거대한 집게발로 공격을 막았다.
+[GAME] ** 이 카드는 현대 세계에서만 사용할 수 있다.
+[GAME] ** 이 카드는 현대 세계에서만 사용할 수 있다.
+[GAME] -- 거대한 게가 거대한 집게발로 공격을 막았다.
+[GAME] -- 거대한 게가 거대한 집게발로 공격을 막았다.
+[GAME] -- 거대한 게가 거대한 집게발로 공격을 막았다.
+[GAME] -- 거대한 게가 거대한 집게발로 공격을 막았다.
+[GAME] -- 거대한 게가 거대한 집게발로 공격을 막았다.
+[GAME] -- 거대한 게가 거대한 집게발로 공격을 막았다.
+[GAME] -- 거대한 게가 거대한 집게발로 공격을 막았다.
+[GAME] 당신은 피의 하수인을(를) 쓰러뜨렸다.
+[GAME] -- 거대한 게가 거대한 집게발로 공격을 막았다.
+[GAME] -- 거대한 게가 거대한 집게발로 공격을 막았다.
+[GAME] -- 거대한 게가 거대한 집게발로 공격을 막았다.
+[GAME] -- 거대한 게가 거대한 집게발로 공격을 막았다.
+[GAME] -- 거대한 게가 거대한 집게발로 공격을 막았다.
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 동료의 최대 체력과 공격력이 0% 증가한다.
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 동료의 최대 체력과 공격력이 0% 증가한다.
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 동료의 최대 체력과 공격력이 0% 증가한다.
+[GAME] ** 포획할 수 있는 쓰러진 기운이 없다.
+[GAME] ** 포획할 수 있는 쓰러진 기운이 없다.
+[GAME] ** 포획할 수 있는 쓰러진 기운이 없다.
+[GAME] -- 거대한 게가 거대한 집게발로 공격을 막았다.
+[GAME] ** 포획할 수 있는 쓰러진 기운이 없다.
+[GAME] 처치한 거대한 게의 기운이 남았다. 테이밍 캡슐을 던져 포획할 수 있다.
+[GAME] 당신은 거대한 게을(를) 쓰러뜨렸다.
+[GAME] ** 그곳에는 쓰러진 기운이 없다.
+[GAME] ** 그곳에는 쓰러진 기운이 없다.
+[GAME] ** 그곳에는 쓰러진 기운이 없다.
+[GAME] ** 그곳에는 쓰러진 기운이 없다.
+[GAME] 처치한 놀 공병의 기운이 남았다. 테이밍 캡슐을 던져 포획할 수 있다.
+[GAME] 당신은 놀 공병을(를) 쓰러뜨렸다.
+[GAME] 처치한 투구 슬라임의 기운이 남았다. 테이밍 캡슐을 던져 포획할 수 있다.
+[GAME] 당신은 투구 슬라임을(를) 쓰러뜨렸다.
+[GAME] ++ 놀 공병을(를) 포획했다! (Lv.3)
+[GAME] 가라, 놀 공병!
+[GAME] ** 그곳에는 쓰러진 기운이 없다.
+[GAME] ++ 투구 슬라임을(를) 포획했다! (Lv.4)
+[GAME] ++ 놀 공병의 레벨이 4로 올랐다!
+[GAME] 능력치 변화: 체력 +3, 공격력 +8%, 정확성 +2, 회피 +2, 방어력 +0
+[GAME] ++ 놀 공병의 레벨이 5로 올랐다!
+[GAME] 능력치 변화: 체력 +3, 공격력 +8%, 정확성 +1, 회피 +1, 방어력 +0
+[GAME] ++ 놀 공병이(가) 이제 「땅 울림」 기술을 배울 수 있다.
+[GAME] ++ 놀 공병의 레벨이 6로 올랐다!
+[GAME] 능력치 변화: 체력 +4, 공격력 +8%, 정확성 +1, 회피 +1, 방어력 +0
+[GAME] ++ 놀 공병이(가) 이제 「숨 고르기」 기술을 배울 수 있다.
+[GAME] ++ 놀 공병이(가) 이제 「돌보기」 기술을 배울 수 있다.
+[GAME] 놀 공병이(가) 사라지기 전에 돌아와 쉰다.
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+AP 판 2 TAMER 어나더 도전 640
+[GAME] @@ 당신은 던전의 25층으로 올라왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 이제 4마리까지 담을 수 있다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 이제 5마리까지 담을 수 있다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 베테랑 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 이제 6마리까지 담을 수 있다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 마스터 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 최고의 탐험가
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 당신의 방어구가 변화함에 따라, 왕관은 밝게 빛나다가 산산조각나 버렸다!
+[GAME] @@ 던전의 23층으로 돌아왔다.
+[GAME] ** 이 층의 지형은 매우 위험해보인다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 이 상자는 미믹이다!
+[GAME] ** 갑옷의 특별한 능력을 발동할 충전량이 부족하다!
+[GAME] ** 리퍼 악마가 도약하려고 한다!
+[GAME] 당신은 알비노 쥐을(를) 쓰러뜨렸다.
+[GAME] 당신은 리퍼 악마을(를) 쓰러뜨렸다.
+AP BUG 규칙 | 죽었는데 남은 몹 GoldenMimic
+   뜻 죽었는데 남은 몹 GoldenMimic
+   층 3/0 HallsLevel 도전 640 영웅 TAMER(어나더)/PACKMASTER/ForcedPact lv30 HP161/165 ready=true
+   앞 동작
+      나타남 Necromancer@1121
+      나타남 DemonSpawner@1311
+      아이템 ClericArmor ABILITY
+      아이템 ClericArmor UNEQUIP
+      아이템 ClericArmor THROW
+      칸 고름 1235 Albino
+      누름 Albino@1235
+      바쁜 중에 칸 누름
+      누름 Albino@1235
+      누름 RipperDemon@1273
+      바쁜 중에 칸 누름
+      아이템 ClericArmor +0 EQUIP
+      ── 아이템 ErodedScaleArmor
+      나타남 Spinner@1305
+      장착 ErodedScaleArmor
+      아이템 ErodedScaleArmor UNEQUIP
+      바쁜 중에 칸 누름
+      장착 ErodedScaleArmor
+      누름 Necromancer$NecroSkeleton@1234
+      누름 Spinner@1308
+      바쁜 중에 칸 누름
+      아이템 ErodedScaleArmor THROW
+      칸 고름 1234 Necromancer$NecroSkeleton
+      바쁜 중에 칸 누름
+[GAME] 당신은 사령술사가 일으킨 해골을(를) 쓰러뜨렸다.
+[GAME] @@ 배지 획득: 능숙한 인챈터
+[GAME] ** 당신은 중독되었다!
+[GAME] 당신은 동굴 거미을(를) 쓰러뜨렸다.
+[GAME] 당신은 사령술사가 일으킨 해골을(를) 쓰러뜨렸다.
+[GAME] @@ 배지 획득: 초보 몬스터 사냥꾼
+[GAME] 당신은 사령술사가 일으킨 해골을(를) 쓰러뜨렸다.
+[GAME] -- 갑옷이 당신을 고통스럽게 옥죄입니다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 사령술사을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 주술사을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** DM-200이 유독성 배기 가스를 방출했다!
+[GAME] 당신은 혈사 거미을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 약해진 기분이 든다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 움직일 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 수정 흡혈 박쥐을(를) 쓰러뜨렸다.
+[GAME] -- 경비대장: "이쪽으로 와라!" 
+[GAME] ** 당신은 불구가 되었다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ++ 외골격이 가동되었다! 6턴 동안 시간이 흐르지 않는다.
+[GAME] ** 연약해진 느낌이 들었다!
+[GAME] ** 외골격이 과열되었다! 6턴 동안 취약 상태가 되고 40의 지연된 피해를 입는다.
+[GAME] 당신은 슬라임 대왕을(를) 쓰러뜨렸다.
+[GAME] ++ 외골격이 가동되었다! 3턴 동안 시간이 흐르지 않는다.
+[GAME] 당신은 새끼 거미을(를) 쓰러뜨렸다.
+AP BUG 문구 | 아이템 GamblerDeck$ThrownCard !!!NO TEXT FOUND!!!
+   뜻 아이템 GamblerDeck$ThrownCard !!!NO TEXT FOUND!!!
+   층 3/0 HallsLevel 도전 640 영웅 TAMER(어나더)/PACKMASTER/ForcedPact lv30 HP165/165 ready=true
+   앞 동작
+      누름 SummonMob$SlimeKing@1307
+      아이템 ClockworkExoskeleton THROW
+      칸 고름 1309
+      누름 SummonMob$SlimeKing@1307
+      누름 SummonMob$SlimeKing@1307
+      누름 CrystalGuardian@1236
+      아이템 ClockworkExoskeleton EQUIP
+      아이템 ClockworkExoskeleton +0 ACTIVATE
+      창 ClockworkExoskeleton$1 [태엽식 강화 외골격 ¶ 사용할 충전량을 선택하세요 (2 이상은 과열) ¶ 충전량 1 (3턴) ¶ 충전량 2 ]
+      단추 ClockworkExoskeleton$1 > 충전량 1 (3턴)
+      누름 CrystalGuardian@1236
+      누름 EvolvedMobs$Spiderling@1310
+      누름 CrystalGuardian@1236
+      누름 Shaman$RedShaman@1084
+      아이템 ClockworkExoskeleton +0 DROP
+      누름 CrystalGuardian@1236
+      누름 EvolvedMobs$GuardCaptain@1121
+      아이템 ClockworkExoskeleton +0 THROW
+      칸 고름 1236 CrystalGuardian
+      누름 CrystalGuardian@1236
+      아이템 ClockworkExoskeleton +0 EQUIP
+      아이템 ClockworkExoskeleton +0 DROP
+      바쁜 중에 칸 누름
+      ── 아이템 ThrownCard
+AP BUG 문구 | 아이템 GamblerDeck$ThrownCard !!!NO TEXT FOUND!!!
+   뜻 아이템 GamblerDeck$ThrownCard !!!NO TEXT FOUND!!!
+   층 3/0 HallsLevel 도전 640 영웅 TAMER(어나더)/PACKMASTER/ForcedPact lv30 HP165/165 ready=true
+   앞 동작
+      누름 SummonMob$SlimeKing@1307
+      아이템 ClockworkExoskeleton THROW
+      칸 고름 1309
+      누름 SummonMob$SlimeKing@1307
+      누름 SummonMob$SlimeKing@1307
+      누름 CrystalGuardian@1236
+      아이템 ClockworkExoskeleton EQUIP
+      아이템 ClockworkExoskeleton +0 ACTIVATE
+      창 ClockworkExoskeleton$1 [태엽식 강화 외골격 ¶ 사용할 충전량을 선택하세요 (2 이상은 과열) ¶ 충전량 1 (3턴) ¶ 충전량 2 ]
+      단추 ClockworkExoskeleton$1 > 충전량 1 (3턴)
+      누름 CrystalGuardian@1236
+      누름 EvolvedMobs$Spiderling@1310
+      누름 CrystalGuardian@1236
+      누름 Shaman$RedShaman@1084
+      아이템 ClockworkExoskeleton +0 DROP
+      누름 CrystalGuardian@1236
+      누름 EvolvedMobs$GuardCaptain@1121
+      아이템 ClockworkExoskeleton +0 THROW
+      칸 고름 1236 CrystalGuardian
+      누름 CrystalGuardian@1236
+      아이템 ClockworkExoskeleton +0 EQUIP
+      아이템 ClockworkExoskeleton +0 DROP
+      바쁜 중에 칸 누름
+      ── 아이템 ThrownCard
+[GAME] ** 당신은 약해진 기분이 든다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 당신은 경비대장을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 주술사을(를) 쓰러뜨렸다.
+[GAME] -- 유물이 당신에게 고통스럽게 달라붙었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 등불 반딧불을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 반딧불 정령을(를) 쓰러뜨렸다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] @@ 던전의 23층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 이 층의 지형은 매우 위험해보인다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+AP BUG 저장 어긋남 | 이어 하기 특성1
+   뜻 앞 [{TAMERS_MEAL=1, CAPTURE_SENSE=1, PACK_TACTICS=1, BOND_GUARD=2}] 뒤 [{SUMMONERS_SNACK=0, ARCANE_INK=0, ASTRAL_LINK=0, WARD_SIGIL=0}]
+   층 3/0 HallsLevel 도전 640 영웅 TAMER(어나더)/PACKMASTER/ForcedPact lv30 HP156/165 ready=true
+   앞 동작
+      아이템 VelvetPouch +0 THROW
+      칸 고름 1156
+      바쁜 중에 칸 누름
+      누름 SummonMob$Firefly@1272
+      아이템 VelvetPouch +0 THROW
+      칸 고름 1305
+      누름 SummonMob$Firefly@1272
+      누름 CrystalGuardian@1235
+      아이템 VelvetPouch +0 THROW
+      바쁜 중에 칸 누름
+      ── 아이템 FrostBomb
+      나타남 Ghoul@1237
+      나타남 EvolvedMobs$ThornSpider@1161
+      누름 CrystalGuardian@1235
+      아이템 FrostBomb LIGHTTHROW
+      칸 고름 1272
+      아이템 FrostBomb THROW
+      칸 고름 1197
+      누름 CrystalGuardian@1235
+      아이템 FrostBomb +0 THROW
+      아이템 FrostBomb +0 LIGHTTHROW
+      칸 고름 1198 Ghoul
+      아이템 FrostBomb +0 THROW
+      저장하고 이어 하기
+AP BUG 저장 어긋남 | 이어 하기 특성2
+   뜻 앞 [{SHARED_GROWTH=2, DRILL_MASTER=2, HARDY_PARTNERS=0, QUICK_REST=0, WEAKENED_CAPTURE=2}] 뒤 [{ASTRAL_GROWTH=0, SUMMON_DRILL=0, ETHER_BODY=0, RESONANT_REST=0, STAR_ALIGNMENT=0}]
+   층 3/0 HallsLevel 도전 640 영웅 TAMER(어나더)/PACKMASTER/ForcedPact lv30 HP156/165 ready=true
+   앞 동작
+      아이템 VelvetPouch +0 THROW
+      칸 고름 1156
+      바쁜 중에 칸 누름
+      누름 SummonMob$Firefly@1272
+      아이템 VelvetPouch +0 THROW
+      칸 고름 1305
+      누름 SummonMob$Firefly@1272
+      누름 CrystalGuardian@1235
+      아이템 VelvetPouch +0 THROW
+      바쁜 중에 칸 누름
+      ── 아이템 FrostBomb
+      나타남 Ghoul@1237
+      나타남 EvolvedMobs$ThornSpider@1161
+      누름 CrystalGuardian@1235
+      아이템 FrostBomb LIGHTTHROW
+      칸 고름 1272
+      아이템 FrostBomb THROW
+      칸 고름 1197
+      누름 CrystalGuardian@1235
+      아이템 FrostBomb +0 THROW
+      아이템 FrostBomb +0 LIGHTTHROW
+      칸 고름 1198 Ghoul
+      아이템 FrostBomb +0 THROW
+      저장하고 이어 하기
+AP BUG 저장 어긋남 | 이어 하기 특성3
+   뜻 앞 [{FERAL_POWER=0, RARE_HUNTER=3, LARGER_PACK=1, PACK_HUNT=3, PACK_MORALE=1}] 뒤 [{AWAKENED_BOND=0, CRYSTAL_ECHO=0, LARGER_PACK=1, PACK_HUNT=3, PACK_MORALE=1}]
+   층 3/0 HallsLevel 도전 640 영웅 TAMER(어나더)/PACKMASTER/ForcedPact lv30 HP156/165 ready=true
+   앞 동작
+      아이템 VelvetPouch +0 THROW
+      칸 고름 1156
+      바쁜 중에 칸 누름
+      누름 SummonMob$Firefly@1272
+      아이템 VelvetPouch +0 THROW
+      칸 고름 1305
+      누름 SummonMob$Firefly@1272
+      누름 CrystalGuardian@1235
+      아이템 VelvetPouch +0 THROW
+      바쁜 중에 칸 누름
+      ── 아이템 FrostBomb
+      나타남 Ghoul@1237
+      나타남 EvolvedMobs$ThornSpider@1161
+      누름 CrystalGuardian@1235
+      아이템 FrostBomb LIGHTTHROW
+      칸 고름 1272
+      아이템 FrostBomb THROW
+      칸 고름 1197
+      누름 CrystalGuardian@1235
+      아이템 FrostBomb +0 THROW
+      아이템 FrostBomb +0 LIGHTTHROW
+      칸 고름 1198 Ghoul
+      아이템 FrostBomb +0 THROW
+      저장하고 이어 하기
+[GAME] ** 차가운 숨결 영약이(가) 얼어붙었다!
+[GAME] 물병이 깨지며 안에 든 액체가 무해하게 쏟아졌다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 리퍼 악마가 도약하려고 한다!
+[GAME] ** 당신은 피를 흘린다!
+[GAME] 당신은 리퍼 악마을(를) 쓰러뜨렸다.
+AP BUG 규칙 | 죽었는데 남은 몹 GoldenMimic
+   뜻 죽었는데 남은 몹 GoldenMimic
+   층 3/0 HallsLevel 도전 640 영웅 TAMER(어나더)/PACKMASTER/ForcedPact lv30 HP165/165 ready=true
+   앞 동작
+      바쁜 중에 칸 누름
+      아이템 FrostBomb +0 THROW
+      나타남 VampireBride@1347
+      아이템 FrostBomb +0 LIGHTTHROW
+      칸 고름 1235 CrystalGuardian
+      아이템 FrostBomb +0 THROW
+      누름 VampireBride@1272
+      아이템 FrostBomb +0 LIGHTTHROW
+      칸 고름 1198 RipperDemon
+      아이템 FrostBomb +0 THROW
+      던짐 FrostBomb → VampireBride
+      누름 RipperDemon@1198
+      바쁜 중에 칸 누름
+      아이템 FrostBomb +0 LIGHTTHROW
+      칸 고름 1047 Succubus
+      바쁜 중에 칸 누름
+      던짐 FrostBomb → Succubus
+      아이템 FrostBomb +0 THROW
+      칸 고름 1416
+      아이템 FrostBomb +0 LIGHTTHROW
+      칸 고름 1158
+      바쁜 중에 칸 누름
+      누름 VampireBride@1272
+      ── 아이템 WoollyBomb
+[GAME] 당신은 눈 깜짝할 사이에 이 층의 다른 지역으로 이동했다.
+[GAME] 숨겨진 독가스 함정이(가) 발동했다!
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] 물병이 깨지며 안에 든 액체가 무해하게 쏟아졌다.
+[GAME] @@ 배지 획득: 능숙한 몬스터 사냥꾼
+[GAME] 느끼하다... 너무나도 느끼하다. 다시는 배고프지 않을 것 같다.
+[GAME] 느끼하다... 너무나도 느끼하다. 다시는 배고프지 않을 것 같다.
+[GAME] 느끼하다... 너무나도 느끼하다. 다시는 배고프지 않을 것 같다.
+[GAME] 느끼하다... 너무나도 느끼하다. 다시는 배고프지 않을 것 같다.
+[GAME] 당신의 기분이 나아졌다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 당신은 피부가 단단해지는 것을 느꼈다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 당신은 피부가 단단해지는 것을 느꼈다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] @@ 배지 획득: 초보 미식가
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 제단은 비어 있다.
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 이 음식은 매우 맛있었다!
+AP BUG 묶음 어긋남 | RegionLorePage$City
+   뜻 앞 :false,"kept_lost":false,"level":0,"levelKnown":false,"o":,"quantity":1 뒤 :false,"kept_lost":false,"level":0,"levelKnown":false,"o":,"page":"","quantity":1
+   층 3/0 HallsLevel 도전 640 영웅 TAMER(어나더)/PACKMASTER/ForcedPact lv30 HP165/165 ready=true
+   앞 동작
+      던짐 SupplyRation → Sheep
+      누름 Sheep@1394
+      아이템 SupplyRation +0 THROW
+      칸 고름 1576 Sheep
+      누름 Sheep@1429
+      누름 Sheep@1538
+      아이템 SupplyRation +0 THROW
+      바쁜 중에 칸 누름
+      누름 Sheep@1575
+      아이템 SupplyRation +0 EAT
+      누름 Sheep@1501
+      누름 GrailAltar@1501
+      아이템 SupplyRation +0 THROW
+      아이템 SupplyRation +0 EAT
+      아이템 SupplyRation +0 THROW
+      칸 고름 1538 Sheep
+      누름 Sheep@1538
+      누름 Sheep@1576
+      아이템 SupplyRation +0 EAT
+      바쁜 중에 칸 누름
+      아이템 SupplyRation +0 EAT
+      아이템 SupplyRation +0 EAT
+      누름 Sheep@1395
+      ── 아이템 City
+AP BUG 묶음 어긋남 | RegionLorePage$City
+   뜻 앞 n":true,"kept_lost":false,"level":0,"levelKnown":true,"o":,"quantity":1 뒤 n":true,"kept_lost":false,"level":0,"levelKnown":true,"o":,"page":"","quantity":1
+   층 3/0 HallsLevel 도전 640 영웅 TAMER(어나더)/PACKMASTER/ForcedPact lv30 HP165/165 ready=true
+   앞 동작
+      던짐 SupplyRation → Sheep
+      누름 Sheep@1394
+      아이템 SupplyRation +0 THROW
+      칸 고름 1576 Sheep
+      누름 Sheep@1429
+      누름 Sheep@1538
+      아이템 SupplyRation +0 THROW
+      바쁜 중에 칸 누름
+      누름 Sheep@1575
+      아이템 SupplyRation +0 EAT
+      누름 Sheep@1501
+      누름 GrailAltar@1501
+      아이템 SupplyRation +0 THROW
+      아이템 SupplyRation +0 EAT
+      아이템 SupplyRation +0 THROW
+      칸 고름 1538 Sheep
+      누름 Sheep@1538
+      누름 Sheep@1576
+      아이템 SupplyRation +0 EAT
+      바쁜 중에 칸 누름
+      아이템 SupplyRation +0 EAT
+      아이템 SupplyRation +0 EAT
+      누름 Sheep@1395
+      ── 아이템 City
+[GAME] 당신은 상처에 반창고를 붙였다.
+[GAME] 당신은 상처에 반창고를 붙였다.
+[GAME] 당신은 상처에 반창고를 붙였다.
+[GAME] 당신은 상처에 반창고를 붙였다.
+[GAME] 달고 진한 커피가 졸음을 쫓아낸다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] 당신은 망령을(를) 쓰러뜨렸다.
+[GAME] 달고 진한 커피가 졸음을 쫓아낸다.
+[GAME] @@ 배지 획득: 능숙한 미식가
+[GAME] 달고 진한 커피가 졸음을 쫓아낸다.
+[GAME] @@ 던전의 23층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 이 층의 지형은 매우 위험해보인다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] 달고 진한 커피가 졸음을 쫓아낸다.
+[GAME] 달고 진한 커피가 졸음을 쫓아낸다.
+[GAME] 달고 진한 커피가 졸음을 쫓아낸다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 달고 진한 커피가 졸음을 쫓아낸다.
+[GAME] 당신은 망령을(를) 쓰러뜨렸다.
+[GAME] 달고 진한 커피가 졸음을 쫓아낸다.
+[GAME] 당신은 망령을(를) 쓰러뜨렸다.
+[GAME] 당신은 망령을(를) 쓰러뜨렸다.
+[GAME] 달고 톡 쏘는 맛에 정신이 번쩍 든다!
+[GAME] -- 왕국 기사: "저기다! 경종이 울린 것은 저자 때문이다!" 
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 당신은 망령을(를) 쓰러뜨렸다.
+[GAME] 당신은 망령을(를) 쓰러뜨렸다.
+[GAME] ** 프리즈마 거울상의 주문서에 불이 붙었다!
+[GAME] 달고 톡 쏘는 맛에 정신이 번쩍 든다!
+[GAME] 당신은 망령을(를) 쓰러뜨렸다.
+[GAME] 달고 톡 쏘는 맛에 정신이 번쩍 든다!
+[GAME] 달고 톡 쏘는 맛에 정신이 번쩍 든다!
+[GAME] @@ 배지 획득: 베테랑 미식가
+[GAME] 당신은 망령을(를) 쓰러뜨렸다.
+[GAME] 달고 톡 쏘는 맛에 정신이 번쩍 든다!
+[GAME] 당신은 국물까지 전부 마셨다.
+[GAME] 당신은 망령을(를) 쓰러뜨렸다.
+[GAME] 당신은 망령을(를) 쓰러뜨렸다.
+[GAME] 당신은 국물까지 전부 마셨다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 당신은 망령을(를) 쓰러뜨렸다.
+[GAME] 당신은 국물까지 전부 마셨다.
+[GAME] 당신은 국물까지 전부 마셨다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 당신은 국물까지 전부 마셨다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 당신은 국물까지 전부 마셨다.
+[GAME] 당신은 갑옷의 틈새에 테이프를 감았다. 왠지 든든하다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 당신은 갑옷의 틈새에 테이프를 감았다. 왠지 든든하다.
+[GAME] 당신은 갑옷의 틈새에 테이프를 감았다. 왠지 든든하다.
+[GAME] 당신은 망령을(를) 쓰러뜨렸다.
+[GAME] 당신은 갑옷의 틈새에 테이프를 감았다. 왠지 든든하다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 당신은 망령을(를) 쓰러뜨렸다.
+[GAME] ** 프리즈마 거울상의 주문서에 불이 붙었다!
+[GAME] 당신은 갑옷의 틈새에 테이프를 감았다. 왠지 든든하다.
+[GAME] 당신은 갑옷의 틈새에 테이프를 감았다. 왠지 든든하다.
+[GAME] 당신은 다리부터 집어 들었다! 바삭하다!
+[GAME] @@ 던전의 23층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 이 층의 지형은 매우 위험해보인다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 당신은 망령을(를) 쓰러뜨렸다.
+[GAME] 당신은 다리부터 집어 들었다! 바삭하다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 당신은 악마의 눈을(를) 쓰러뜨렸다.
+[GAME] 당신은 다리부터 집어 들었다! 바삭하다!
+[GAME] @@ 배지 획득: 마스터 미식가
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 당신은 햄버거를 크게 베어 물었다!
+[GAME] 당신은 망령을(를) 쓰러뜨렸다.
+[GAME] 당신은 햄버거를 크게 베어 물었다!
+[GAME] 당신은 햄버거를 크게 베어 물었다!
+[GAME] 당신은 햄버거를 크게 베어 물었다!
+[GAME] 당신은 햄버거를 크게 베어 물었다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 당신은 망령을(를) 쓰러뜨렸다.
+[GAME] 온몸에 수분이 퍼진다!
+[GAME] 온몸에 수분이 퍼진다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 온몸에 수분이 퍼진다!
+[GAME] 당신은 망령을(를) 쓰러뜨렸다.
+[GAME] 온몸에 수분이 퍼진다!
+[GAME] 당신은 악마의 눈을(를) 쓰러뜨렸다.
+[GAME] 온몸에 수분이 퍼진다!
+[GAME] @@ 배지 획득: 최고의 미식가
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 당신은 망령을(를) 쓰러뜨렸다.
+[GAME] 온몸에 수분이 퍼진다!
+[GAME] 당신은 망령을(를) 쓰러뜨렸다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 당신은 망령을(를) 쓰러뜨렸다.
+[GAME] 당신은 망령을(를) 쓰러뜨렸다.
+[GAME] 당신은 망령을(를) 쓰러뜨렸다.
+[GAME] @@ 던전의 23층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 이 층의 지형은 매우 위험해보인다.
+[GAME] 쓱쓱 싹싹! 당신은 비빔밥을 남김없이 비벼 먹었다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 당신은 망령을(를) 쓰러뜨렸다.
+[GAME] 쓱쓱 싹싹! 당신은 비빔밥을 남김없이 비벼 먹었다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 당신은 망령을(를) 쓰러뜨렸다.
+[GAME] 쓱쓱 싹싹! 당신은 비빔밥을 남김없이 비벼 먹었다!
+[GAME] @@ 배지 해금: 점수 경쟁 풋내기 (5,000점 이상 획득한 채로 한 판을 끝냄)
+[GAME] -- 왕국 기사에 의해 죽었습니다...
+AP 판 3 VAMPIRE 어나더 도전 416
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] ++ 레벨 업! +정확성, +회피, +7 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +7 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +7 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +7 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +7 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +7 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +7 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +7 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +7 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +7 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +7 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +7 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +7 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +7 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +7 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +7 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +7 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 베테랑 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +7 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +7 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +7 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +7 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +7 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +7 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 마스터 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +7 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +7 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +7 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +7 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +7 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +7 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 최고의 탐험가
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 당신의 방어구가 변화함에 따라, 왕관은 밝게 빛나다가 산산조각나 버렸다!
+[GAME] @@ 던전의 4층으로 돌아왔다.
+[GAME] ** 이 층은 유난히 넓은 것 같다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] 쓱쓱 싹싹! 당신은 비빔밥을 남김없이 비벼 먹었다!
+[GAME] 당신은 오크 전사을(를) 쓰러뜨렸다.
+[GAME] @@ 배지 획득: 초보 몬스터 사냥꾼
+[GAME] 당신은 캐러멜이 가장 많이 묻은 것부터 골라 먹었다.
+[GAME] 당신은 망령을(를) 쓰러뜨렸다.
+[GAME] 당신은 캐러멜이 가장 많이 묻은 것부터 골라 먹었다.
+[GAME] 당신은 캐러멜이 가장 많이 묻은 것부터 골라 먹었다.
+[GAME] 당신은 캐러멜이 가장 많이 묻은 것부터 골라 먹었다.
+[GAME] 당신은 인어을(를) 쓰러뜨렸다.
+[GAME] 당신은 망령을(를) 쓰러뜨렸다.
+[GAME] 당신은 캐러멜이 가장 많이 묻은 것부터 골라 먹었다.
+[GAME] 당신은 캐러멜이 가장 많이 묻은 것부터 골라 먹었다.
+[GAME] 당신은 망령을(를) 쓰러뜨렸다.
+[GAME] 당신은 캐러멜이 가장 많이 묻은 것부터 골라 먹었다.
+[GAME] 당신은 망령을(를) 쓰러뜨렸다.
+[GAME] 쭉! 치즈가 팔 길이만큼 늘어났다!
+[GAME] 당신은 망령을(를) 쓰러뜨렸다.
+[GAME] 쭉! 치즈가 팔 길이만큼 늘어났다!
+[GAME] @@ 배지 획득: 초보 미식가
+[GAME] 쭉! 치즈가 팔 길이만큼 늘어났다!
+[GAME] 쭉! 치즈가 팔 길이만큼 늘어났다!
+[GAME] 쭉! 치즈가 팔 길이만큼 늘어났다!
+[GAME] 쭉! 치즈가 팔 길이만큼 늘어났다!
+[GAME] 쭉! 치즈가 팔 길이만큼 늘어났다!
+[GAME] 당신은 대지 정령을(를) 쓰러뜨렸다.
+[GAME] 쭉! 치즈가 팔 길이만큼 늘어났다!
+[GAME] 흔드는 것을 잊었다. 마지막 한 모금이 아주 진하다!
+[GAME] ** 당신은 중독되었다!
+[GAME] 흔드는 것을 잊었다. 마지막 한 모금이 아주 진하다!
+[GAME] 흔드는 것을 잊었다. 마지막 한 모금이 아주 진하다!
+[GAME] 당신은 사령술사가 일으킨 해골을(를) 쓰러뜨렸다.
+[GAME] 당신은 소라게을(를) 쓰러뜨렸다.
+[GAME] 흔드는 것을 잊었다. 마지막 한 모금이 아주 진하다!
+[GAME] @@ 배지 획득: 능숙한 미식가
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 흔드는 것을 잊었다. 마지막 한 모금이 아주 진하다!
+[GAME] 당신은 빵을 갈라 크림을 고르게 펴 발랐다.
+[GAME] -- 경비대장: "이쪽으로 와라!" 
+[GAME] ** 당신은 불구가 되었다!
+[GAME] @@ 던전의 4층으로 돌아왔다.
+[GAME] ** 이 층은 유난히 넓은 것 같다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] 당신은 빵을 갈라 크림을 고르게 펴 발랐다.
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] 당신은 빵을 갈라 크림을 고르게 펴 발랐다.
+[GAME] 당신은 빵을 갈라 크림을 고르게 펴 발랐다.
+[GAME] 당신은 빵을 갈라 크림을 고르게 펴 발랐다.
+[GAME] @@ 배지 획득: 능숙한 몬스터 사냥꾼
+[GAME] 당신은 빵을 갈라 크림을 고르게 펴 발랐다.
+[GAME] 당신은 국물을 두 번 더 받아 마셨다. 언 손이 풀린다.
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] 당신은 검은 슬라임을(를) 쓰러뜨렸다.
+[GAME] 당신은 국물을 두 번 더 받아 마셨다. 언 손이 풀린다.
+[GAME] 바람의 정령왕이 원래의 세계로 돌아갔다.
+[GAME] 당신은 국물을 두 번 더 받아 마셨다. 언 손이 풀린다.
+[GAME] @@ 배지 획득: 베테랑 미식가
+[GAME] 당신은 국물을 두 번 더 받아 마셨다. 언 손이 풀린다.
+[GAME] 당신은 국물을 두 번 더 받아 마셨다. 언 손이 풀린다.
+[GAME] 당신은 김밥을 꼬투리부터 집어 먹었다.
+[GAME] 당신은 하수구 게을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 중독되었다!
+[GAME] 당신은 김밥을 꼬투리부터 집어 먹었다.
+[GAME] 당신은 김밥을 꼬투리부터 집어 먹었다.
+[GAME] ** 당신은 중독되었다!
+[GAME] ** 당신은 중독되었다!
+[GAME] 당신은 김밥을 꼬투리부터 집어 먹었다.
+[GAME] ** 당신은 중독되었다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신은 중독되었다!
+[GAME] 뽀득! 껍질이 터지며 육즙이 흘러나온다!
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 뽀득! 껍질이 터지며 육즙이 흘러나온다!
+[GAME] 뽀득! 껍질이 터지며 육즙이 흘러나온다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 당신은 코브라을(를) 쓰러뜨렸다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 뽀득! 껍질이 터지며 육즙이 흘러나온다!
+[GAME] @@ 배지 획득: 마스터 미식가
+[GAME] 뽀득! 껍질이 터지며 육즙이 흘러나온다!
+[GAME] 뽀득! 껍질이 터지며 육즙이 흘러나온다!
+[GAME] 당신은 슬라임을(를) 쓰러뜨렸다.
+[GAME] 당신은 물을 세 숟가락 남기고 버렸다. 완벽하다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] @@ 던전의 4층으로 돌아왔다.
+[GAME] ** 이 층은 유난히 넓은 것 같다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] 당신은 물을 세 숟가락 남기고 버렸다. 완벽하다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 당신은 물을 세 숟가락 남기고 버렸다. 완벽하다!
+[GAME] 쌉쌀하고 부드럽다. 머릿속이 맑아진다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] 쌉쌀하고 부드럽다. 머릿속이 맑아진다.
+[GAME] 당신은 슬라임을(를) 쓰러뜨렸다.
+[GAME] 쌉쌀하고 부드럽다. 머릿속이 맑아진다.
+[GAME] 쌉쌀하고 부드럽다. 머릿속이 맑아진다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 콘 끝에 뭉친 초콜릿! 당신은 이 순간을 기다렸다.
+[GAME] @@ 배지 획득: 최고의 미식가
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 콘 끝에 뭉친 초콜릿! 당신은 이 순간을 기다렸다.
+[GAME] 당신은 코볼트 대장을(를) 쓰러뜨렸다.
+[GAME] 콘 끝에 뭉친 초콜릿! 당신은 이 순간을 기다렸다.
+[GAME] 콘 끝에 뭉친 초콜릿! 당신은 이 순간을 기다렸다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신의 눈이 멀었다!
+[GAME] 당신은 인어을(를) 쓰러뜨렸다.
+[GAME] 당신은 등불 반딧불을(를) 쓰러뜨렸다.
+[GAME] 콘 끝에 뭉친 초콜릿! 당신은 이 순간을 기다렸다.
+AP BUG 규칙 | 죽었는데 남은 몹 Bee
+   뜻 죽었는데 남은 몹 Bee
+   층 4/0 SewerLevel 도전 416 영웅 VAMPIRE/BLOOD_LORD/CrimsonCrown lv30 HP223/223 ready=true
+   앞 동작
+      던짐 ModernFoods$NutCone → SummonMob$GoblinKing
+      바쁜 중에 칸 누름
+      아이템 ModernFoods$NutCone +0 THROW
+      아이템 ModernFoods$NutCone +0 EAT
+      바쁜 중에 칸 누름
+      누름 SummonMob$GoblinKing@682
+      누름 SummonMob$KoboldCaptain@681
+      아이템 ModernFoods$NutCone +0 EAT
+      바쁜 중에 칸 누름
+      누름 EvolvedMobs$RoyalGuard@640
+      바쁜 중에 칸 누름
+      아이템 ModernFoods$NutCone +0 THROW
+      아이템 ModernFoods$NutCone +0 THROW
+      던짐 ModernFoods$NutCone → SummonMob$LanternFly
+      누름 EvolvedMobs$RoyalGuard@640
+      바쁜 중에 칸 누름
+      아이템 ModernFoods$NutCone +0 EAT
+      바쁜 중에 칸 누름
+      아이템 ModernFoods$NutCone +0 DROP
+      누름 SummonMob$Mermaid@681
+      누름 SummonMob$LanternFly@599
+      아이템 ModernFoods$NutCone +0 EAT
+      바쁜 중에 칸 누름
+      던짐 ModernFoods$NutCone → EvolvedMobs$RoyalGuard
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 콘 끝에 뭉친 초콜릿! 당신은 이 순간을 기다렸다.
+[GAME] 당신은 숟가락을 펴다가 부러뜨릴 뻔했다. 밥은 든든하다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 당신은 숟가락을 펴다가 부러뜨릴 뻔했다. 밥은 든든하다!
+[GAME] 당신은 숟가락을 펴다가 부러뜨릴 뻔했다. 밥은 든든하다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 당신은 숟가락을 펴다가 부러뜨릴 뻔했다. 밥은 든든하다!
+[GAME] 당신은 숟가락을 펴다가 부러뜨릴 뻔했다. 밥은 든든하다!
+[GAME] @@ 던전의 4층으로 돌아왔다.
+[GAME] ** 이 층은 유난히 넓은 것 같다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] 당신은 하수구 게을(를) 쓰러뜨렸다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 쫀득! 당신은 떡꼬치의 양념을 입가에 묻혔다.
+[GAME] 당신은 하수구 게을(를) 쓰러뜨렸다.
+AP BUG 규칙 | 죽었는데 남은 몹 Bee
+   뜻 죽었는데 남은 몹 Bee
+   층 4/0 SewerLevel 도전 416 영웅 VAMPIRE/BLOOD_LORD/CrimsonCrown lv30 HP223/223 ready=true
+   앞 동작
+      누름 EvolvedMobs$RoyalGuard@640
+      바쁜 중에 칸 누름
+      누름 Crab@641
+      바쁜 중에 칸 누름
+      ── 아이템 RicecakeSkewer
+      누름 EvolvedMobs$RoyalGuard@640
+      던짐 ModernFoods$RicecakeSkewer → EvolvedMobs$RoyalGuard
+      누름 SummonMob$GoblinKing@642
+      바쁜 중에 칸 누름
+      누름 EvolvedMobs$RoyalGuard@640
+      바쁜 중에 칸 누름
+      누름 EvolvedMobs$RoyalGuard@640
+      나타남 Crab@723
+      아이템 ModernFoods$RicecakeSkewer EAT
+      바쁜 중에 칸 누름
+      아이템 ModernFoods$RicecakeSkewer THROW
+      칸 고름 599 EvolvedMobs$RoyalGuard
+      아이템 ModernFoods$RicecakeSkewer +0 THROW
+      칸 고름 518
+      누름 EvolvedMobs$RoyalGuard@599
+      아이템 ModernFoods$RicecakeSkewer +0 THROW
+      아이템 ModernFoods$RicecakeSkewer +0 DROP
+      누름 EvolvedMobs$RoyalGuard@599
+      누름 Crab@600
+[GAME] 당신은 흡혈 군주의 근위 기사을(를) 쓰러뜨렸다.
+[GAME] 바삭! 손이 저절로 다시 봉지로 향한다.
+[GAME] 바삭! 손이 저절로 다시 봉지로 향한다.
+[GAME] 바삭! 손이 저절로 다시 봉지로 향한다.
+[GAME] 당신은 전기 정령을(를) 쓰러뜨렸다.
+[GAME] 구수하고 든든하다. 손까지 따뜻해진다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] 당신은 피의 하수인을(를) 쓰러뜨렸다.
+[GAME] 구수하고 든든하다. 손까지 따뜻해진다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] 구수하고 든든하다. 손까지 따뜻해진다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] 구수하고 든든하다. 손까지 따뜻해진다.
+[GAME] ** 당신은 움직일 수 없다!
+[GAME] 당신은 주머니쥐을(를) 쓰러뜨렸다.
+[GAME] 파삭! 설탕 옷이 깨지며 과즙이 터진다!
+[GAME] 파삭! 설탕 옷이 깨지며 과즙이 터진다!
+[GAME] 당신은 트렌트을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 움직일 수 없다!
+[GAME] 당신은 고대 트렌트을(를) 쓰러뜨렸다.
+[GAME] 파삭! 설탕 옷이 깨지며 과즙이 터진다!
+[GAME] 파삭! 설탕 옷이 깨지며 과즙이 터진다!
+[GAME] ** 당신은 중독되었다!
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 파삭! 설탕 옷이 깨지며 과즙이 터진다!
+[GAME] ** 당신은 중독되었다!
+[GAME] 파삭! 설탕 옷이 깨지며 과즙이 터진다!
+[GAME] 후루룩... 유부가 머금은 국물이 입안에 퍼진다.
+[GAME] 후루룩... 유부가 머금은 국물이 입안에 퍼진다.
+[GAME] ** 당신은 피를 흘린다!
+[GAME] 당신은 고대 트렌트을(를) 쓰러뜨렸다.
+[GAME] @@ 던전의 4층으로 돌아왔다.
+[GAME] ** 이 층은 유난히 넓은 것 같다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] 후루룩... 유부가 머금은 국물이 입안에 퍼진다.
+[GAME] 당신은 요정을(를) 쓰러뜨렸다.
+[GAME] 후루룩... 유부가 머금은 국물이 입안에 퍼진다.
+[GAME] 당신은 하피을(를) 쓰러뜨렸다.
+[GAME] 당신은 치즈 소스를 듬뿍 찍어 먹었다!
+[GAME] 당신은 치즈 소스를 듬뿍 찍어 먹었다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 당신은 회색 늑대을(를) 쓰러뜨렸다.
+[GAME] 당신은 치즈 소스를 듬뿍 찍어 먹었다!
+[GAME] -- 거대한 게가 거대한 집게발로 공격을 막았다.
+[GAME] -- 거대한 게가 거대한 집게발로 공격을 막았다.
+[GAME] 당신은 치즈 소스를 듬뿍 찍어 먹었다!
+[GAME] -- 거대한 게가 거대한 집게발로 공격을 막았다.
+[GAME] -- 거대한 게가 거대한 집게발로 공격을 막았다.
+[GAME] -- 거대한 게가 거대한 집게발로 공격을 막았다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] -- 거대한 게가 거대한 집게발로 공격을 막았다.
+[GAME] -- 거대한 게가 거대한 집게발로 공격을 막았다.
+[GAME] 말랑말랑하다! 당신은 손목까지 흐른 과즙을 핥았다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] -- 거대한 게가 거대한 집게발로 공격을 막았다.
+[GAME] -- 거대한 게가 거대한 집게발로 공격을 막았다.
+[GAME] 말랑말랑하다! 당신은 손목까지 흐른 과즙을 핥았다.
+[GAME] ** 당신은 중독되었다!
+[GAME] -- 거대한 게가 거대한 집게발로 공격을 막았다.
+[GAME] 말랑말랑하다! 당신은 손목까지 흐른 과즙을 핥았다.
+[GAME] ** 당신은 중독되었다!
+[GAME] ** 당신은 중독되었다!
+[GAME] -- 거대한 게가 거대한 집게발로 공격을 막았다.
+[GAME] ** 당신은 중독되었다!
+[GAME] 말랑말랑하다! 당신은 손목까지 흐른 과즙을 핥았다.
+[GAME] ** 당신은 중독되었다!
+[GAME] -- 거대한 게가 거대한 집게발로 공격을 막았다.
+[GAME] 당신은 순식간에 한 마리를 비웠다! 왠지 든든하다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 당신은 슬라임을(를) 쓰러뜨렸다.
+[GAME] 당신은 순식간에 한 마리를 비웠다! 왠지 든든하다.
+[GAME] -- 거대한 게가 거대한 집게발로 공격을 막았다.
+[GAME] 당신은 파리떼을(를) 쓰러뜨렸다.
+[GAME] 당신은 순식간에 한 마리를 비웠다! 왠지 든든하다.
+[GAME] 당신은 순식간에 한 마리를 비웠다! 왠지 든든하다.
+[GAME] 당신은 순식간에 한 마리를 비웠다! 왠지 든든하다.
+[GAME] -- 거대한 게가 거대한 집게발로 공격을 막았다.
+[GAME] -- 거대한 게가 거대한 집게발로 공격을 막았다.
+[GAME] @@ 던전의 4층으로 돌아왔다.
+[GAME] ** 이 층은 유난히 넓은 것 같다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] 당신은 마스크를 단단히 눌러 썼다. 자신의 숨소리가 크게 들린다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 당신은 마스크를 단단히 눌러 썼다. 자신의 숨소리가 크게 들린다.
+[GAME] 당신은 마스크를 단단히 눌러 썼다. 자신의 숨소리가 크게 들린다.
+[GAME] 당신은 마스크를 단단히 눌러 썼다. 자신의 숨소리가 크게 들린다.
+[GAME] -- 거대한 게가 거대한 집게발로 공격을 막았다.
+[GAME] 당신은 마스크를 단단히 눌러 썼다. 자신의 숨소리가 크게 들린다.
+[GAME] 당신은 파리떼을(를) 쓰러뜨렸다.
+[GAME] @@ 배지 획득: 베테랑 몬스터 사냥꾼
+[GAME] 당신은 파리떼을(를) 쓰러뜨렸다.
+[GAME] 당신은 마스크를 단단히 눌러 썼다. 자신의 숨소리가 크게 들린다.
+[GAME] 이 음식은 쫄깃하고 고소했다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 당신은 파리떼을(를) 쓰러뜨렸다.
+[GAME] -- 거대한 게가 거대한 집게발로 공격을 막았다.
+[GAME] -- 거대한 게가 거대한 집게발로 공격을 막았다.
+[GAME] -- 거대한 게가 거대한 집게발로 공격을 막았다.
+[GAME] 이 음식은 쫄깃하고 고소했다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 이 음식은 쫄깃하고 고소했다!
+[GAME] -- 거대한 게가 거대한 집게발로 공격을 막았다.
+[GAME] -- 거대한 게가 거대한 집게발로 공격을 막았다.
+[GAME] -- 거대한 게가 거대한 집게발로 공격을 막았다.
+[GAME] -- 거대한 게가 거대한 집게발로 공격을 막았다.
+[GAME] 이 음식은 쫄깃하고 고소했다!
+[GAME] -- 거대한 게가 거대한 집게발로 공격을 막았다.
+[GAME] 이 음식은 겉은 바삭하고 속은 촉촉했다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] -- 거대한 게가 거대한 집게발로 공격을 막았다.
+[GAME] 이 음식은 겉은 바삭하고 속은 촉촉했다!
+[GAME] -- 거대한 게가 거대한 집게발로 공격을 막았다.
+[GAME] 이 음식은 겉은 바삭하고 속은 촉촉했다!
+[GAME] 이 음식은 겉은 바삭하고 속은 촉촉했다!
+[GAME] -- 거대한 게가 거대한 집게발로 공격을 막았다.
+[GAME] 이 음식은 겉은 바삭하고 속은 촉촉했다!
+[GAME] -- 거대한 게가 거대한 집게발로 공격을 막았다.
+[GAME] 이 음식은 겉은 바삭하고 속은 촉촉했다!
+[GAME] 이 음식은 겉은 바삭하고 속은 촉촉했다!
+[GAME] -- 거대한 게가 거대한 집게발로 공격을 막았다.
+[GAME] -- 거대한 게가 거대한 집게발로 공격을 막았다.
+[GAME] 이 음식은 겉은 바삭하고 속은 촉촉했다!
+[GAME] 이 음식은 겉은 바삭하고 속은 촉촉했다!
+[GAME] -- 거대한 게가 거대한 집게발로 공격을 막았다.
+[GAME] 이 음식은 겉은 바삭하고 속은 촉촉했다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] -- 거대한 게가 거대한 집게발로 공격을 막았다.
+[GAME] -- 거대한 게가 거대한 집게발로 공격을 막았다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] @@ 던전의 4층으로 돌아왔다.
+[GAME] ** 이 층은 유난히 넓은 것 같다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] -- 거대한 게가 거대한 집게발로 공격을 막았다.
+[GAME] -- 거대한 게가 거대한 집게발로 공격을 막았다.
+[GAME] -- 거대한 게가 거대한 집게발로 공격을 막았다.
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] -- 거대한 게가 거대한 집게발로 공격을 막았다.
+[GAME] -- 거대한 게가 거대한 집게발로 공격을 막았다.
+[GAME] -- 거대한 게가 거대한 집게발로 공격을 막았다.
+[GAME] -- 거대한 게가 거대한 집게발로 공격을 막았다.
+[GAME] 당신은 하수구 게을(를) 쓰러뜨렸다.
+[GAME] -- 거대한 게가 거대한 집게발로 공격을 막았다.
+[GAME] -- 거대한 게가 거대한 집게발로 공격을 막았다.
+[GAME] 금화 36개가 장치 속으로 사라졌다.
+[GAME] -- 거대한 게가 거대한 집게발로 공격을 막았다.
+[GAME] -- 거대한 게가 거대한 집게발로 공격을 막았다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] -- 거대한 게가 거대한 집게발로 공격을 막았다.
+[GAME] -- 거대한 게가 거대한 집게발로 공격을 막았다.
+[GAME] -- 거대한 게가 거대한 집게발로 공격을 막았다.
+[GAME] ** 이 장치를 다시 사용하려면 93턴이 더 필요하다.
+[GAME] -- 거대한 게가 거대한 집게발로 공격을 막았다.
+[GAME] -- 거대한 게가 거대한 집게발로 공격을 막았다.
+[GAME] -- 거대한 게가 거대한 집게발로 공격을 막았다.
+[GAME] ** 이 장치를 다시 사용하려면 85턴이 더 필요하다.
+[GAME] -- 거대한 게가 거대한 집게발로 공격을 막았다.
+[GAME] -- 거대한 게가 거대한 집게발로 공격을 막았다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ++ 3! 당신은 축복받았다.
+[GAME] -- 거대한 게가 거대한 집게발로 공격을 막았다.
+[GAME] ++ 5! 황금빛 방어막이 당신을 감쌌다.
+[GAME] -- 거대한 게가 거대한 집게발로 공격을 막았다.
+[GAME] ++ 6! 금화가 쏟아지고, 플래티넘 칩 2개를 얻었다!
+[GAME] ++ 6! 금화가 쏟아지고, 플래티넘 칩 2개를 얻었다!
+[GAME] -- 거대한 게가 거대한 집게발로 공격을 막았다.
+[GAME] 당신은 화염 정령을(를) 쓰러뜨렸다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] -- 거대한 게가 거대한 집게발로 공격을 막았다.
+[GAME] -- 거대한 게가 거대한 집게발로 공격을 막았다.
+[GAME] ++ 2! 상처가 아물기 시작한다.
+[GAME] ++ 1! 금화 몇 개가 굴러 나왔다.
+[GAME] ++ 5! 황금빛 방어막이 당신을 감쌌다.
+[GAME] -- 거대한 게가 거대한 집게발로 공격을 막았다.
+[GAME] -- 거대한 게가 거대한 집게발로 공격을 막았다.
+[GAME] -- 거대한 게가 거대한 집게발로 공격을 막았다.
+[GAME] @@ 던전의 4층으로 돌아왔다.
+[GAME] ** 이 층은 유난히 넓은 것 같다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] ++ 당신은 처형인의 리본을(를) 곡괭이에 부착했다.
+[GAME] ** 이 무기에는 이미 같은 부착물이 있다.
+[GAME] ++ 당신은 처형인의 리본을(를) 장식용 검에 부착했다.
+[GAME] ** 이 무기에는 이미 같은 부착물이 있다.
+[GAME] ++ 당신은 더 이상 강해질 순 없지만, 당신의 경험들은 당신에게 새로운 힘을 주었다!
+[GAME] ++ 당신은 더 이상 강해질 순 없지만, 당신의 경험들은 당신에게 새로운 힘을 주었다!
+[GAME] ++ 당신은 더 이상 강해질 순 없지만, 당신의 경험들은 당신에게 새로운 힘을 주었다!
+[GAME] 물병이 깨지며 안에 든 액체가 무해하게 쏟아졌다.
+[GAME] 물병이 깨지며 안에 든 액체가 무해하게 쏟아졌다.
+[GAME] ++ 당신은 더 이상 강해질 순 없지만, 당신의 경험들은 당신에게 새로운 힘을 주었다!
+[GAME] ++ 당신은 더 이상 강해질 순 없지만, 당신의 경험들은 당신에게 새로운 힘을 주었다!
+[GAME] ++ 당신은 더 이상 강해질 순 없지만, 당신의 경험들은 당신에게 새로운 힘을 주었다!
+[GAME] 물병이 깨지며 안에 든 액체가 무해하게 쏟아졌다.
+[GAME] ++ 당신은 더 이상 강해질 순 없지만, 당신의 경험들은 당신에게 새로운 힘을 주었다!
+[GAME] ++ 당신은 더 이상 강해질 순 없지만, 당신의 경험들은 당신에게 새로운 힘을 주었다!
+[GAME] 물병이 깨지며 안에 든 액체가 무해하게 쏟아졌다.
+[GAME] 당신은 DM-150을(를) 쓰러뜨렸다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 당신은 슬라임을(를) 쓰러뜨렸다.
+[GAME] 당신은 하수구 게을(를) 쓰러뜨렸다.
+[GAME] -- 거대한 게가 거대한 집게발로 공격을 막았다.
+[GAME] -- 거대한 게가 거대한 집게발로 공격을 막았다.
+[GAME] ** 당신은 중독되었다!
+[GAME] -- 거대한 게가 거대한 집게발로 공격을 막았다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신은 중독되었다!
+[GAME] ** 당신은 마비되었다!
+AP BUG 규칙 | 죽었는데 남은 몹 EbonyMimic
+   뜻 죽었는데 남은 몹 EbonyMimic
+   층 4/0 SewerLevel 도전 416 영웅 VAMPIRE/BLOOD_LORD/CrimsonCrown lv30 HP184/223 ready=true
+   앞 동작
+      아이템 PotionOfLiquidFlame +0 DRINK
+      창 Potion$2 [위험한 물약입니다! ¶ 정말로 마시겠습니까? 대부분의 상황에서 당신의 적에게 이 물약을 던져야 합니다. ¶ ]
+      단추 Potion$2 > 아니오.  생각을 바꾸었습니다.
+      아이템 PotionOfLiquidFlame +0 THROW
+      누름 SummonMob$Firefly@598
+      바쁜 중에 칸 누름
+      아이템 PotionOfLiquidFlame +0 DROP
+      누름 SummonMob$VenomCockatrice@557
+      아이템 PotionOfLiquidFlame +0 THROW
+      아이템 PotionOfLiquidFlame +0 THROW
+      칸 고름 557 SummonMob$VenomCockatrice
+      ── 아이템 AquaBrew
+      나타남 GnollScout@513
+      나타남 SummonMob$EarthLord@679
+      나타남 SummonMob$StarFly@594
+      나타남 EvolvedMobs$RoyalGuard@727
+      나타남 CrystalVeinMobs$CrystalDM201@721
+      아이템 AquaBrew THROW
+      칸 고름 596
+      나타남 Chandelier@593
+      누름 FungalSentry@556
+      바쁜 중에 칸 누름
+      누름 SummonMob$StarFly@596
+      바쁜 중에 칸 누름
+[GAME] ** 당신은 마비되었다!
+[GAME] 당신은 유니콘을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 피를 흘린다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 피를 흘린다!
+[GAME] ** 당신은 중독되었다!
+[GAME] 물병이 깨지며 안에 든 액체가 무해하게 쏟아졌다.
+[GAME] ** 당신의 눈이 멀었다!
+[GAME] 물병이 깨지며 안에 든 액체가 무해하게 쏟아졌다.
+[GAME] ** 당신은 피를 흘린다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] 물병이 깨지며 안에 든 액체가 무해하게 쏟아졌다.
+[GAME] 물병이 깨지며 안에 든 액체가 무해하게 쏟아졌다.
+[GAME] 물병이 깨지며 안에 든 액체가 무해하게 쏟아졌다.
+[GAME] 물병이 깨지며 안에 든 액체가 무해하게 쏟아졌다.
+[GAME] ++ 새로운 힘이 당신의 몸을 타고 흘러, 힘이 26로 올랐다!
+[GAME] @@ 배지 획득: 최고의 보디빌더
+[GAME] ** 당신은 중독되었다!
+[GAME] 물병이 깨지며 안에 든 액체가 무해하게 쏟아졌다.
+[GAME] 물병이 깨지며 안에 든 액체가 무해하게 쏟아졌다.
+[GAME] ++ 새로운 힘이 당신의 몸을 타고 흘러, 힘이 27로 올랐다!
+[GAME] 물병이 깨지며 안에 든 액체가 무해하게 쏟아졌다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신은 피를 흘린다!
+[GAME] 물병이 깨지며 안에 든 액체가 무해하게 쏟아졌다.
+[GAME] ++ 새로운 힘이 당신의 몸을 타고 흘러, 힘이 28로 올랐다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ++ 새로운 힘이 당신의 몸을 타고 흘러, 힘이 29로 올랐다!
+[GAME] @@ 던전의 4층으로 돌아왔다.
+[GAME] ** 이 층은 유난히 넓은 것 같다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] ++ 새로운 힘이 당신의 몸을 타고 흘러, 힘이 30로 올랐다!
+[GAME] 당신은 파리떼을(를) 쓰러뜨렸다.
+[GAME] 당신은 화산 슬라임을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 피를 흘린다!
+[GAME] 물병이 깨지며 안에 든 액체가 무해하게 쏟아졌다.
+[GAME] 당신은 파리떼을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 중독되었다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] 물병이 깨지며 안에 든 액체가 무해하게 쏟아졌다.
+[GAME] 물병이 깨지며 안에 든 액체가 무해하게 쏟아졌다.
+[GAME] 물병이 깨지며 안에 든 액체가 무해하게 쏟아졌다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] 당신은 파리떼을(를) 쓰러뜨렸다.
+[GAME] 물병이 깨지며 안에 든 액체가 무해하게 쏟아졌다.
+[GAME] ** 당신은 중독되었다!
+[GAME] ** 당신은 피를 흘린다!
+[GAME] 물병이 깨지며 안에 든 액체가 무해하게 쏟아졌다.
+[GAME] 물병이 깨지며 안에 든 액체가 무해하게 쏟아졌다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] 물병이 깨지며 안에 든 액체가 무해하게 쏟아졌다.
+[GAME] 물병이 깨지며 안에 든 액체가 무해하게 쏟아졌다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] 물병이 깨지며 안에 든 액체가 무해하게 쏟아졌다.
+[GAME] 물병이 깨지며 안에 든 액체가 무해하게 쏟아졌다.
+[GAME] ** 당신은 중독되었다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] 당신은 피의 주교을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] 당신은 놀 궁수을(를) 쓰러뜨렸다.
+AP BUG 규칙 | 죽었는데 남은 몹 Mimic
+   뜻 죽었는데 남은 몹 Mimic
+   층 4/0 SewerLevel 도전 416 영웅 VAMPIRE/BLOOD_LORD/CrimsonCrown lv30 HP174/235 ready=true
+   앞 동작
+      나타남 Mimic@679
+      나타남 EvolvedMobs$GnollArcher@557
+      아이템 LightDarkShard THROW
+      칸 고름 557 EvolvedMobs$GnollArcher
+      아이템 LightDarkShard +0 DROP
+      아이템 LightDarkShard +0 THROW
+      칸 고름 676
+      아이템 LightDarkShard +0 THROW
+      누름 EvolvedMobs$GnollArcher@598
+      바쁜 중에 칸 누름
+      누름 EvolvedMobs$GnollArcher@598
+      아이템 LightDarkShard +0 THROW
+      칸 고름 557 EvolvedMobs$GnollArcher
+      아이템 LightDarkShard +0 THROW
+      바쁜 중에 칸 누름
+      아이템 LightDarkShard +0 DROP
+      누름 EvolvedMobs$VampireCountess@599
+      바쁜 중에 칸 누름
+      누름 EvolvedMobs$VampireCountess@599
+      바쁜 중에 칸 누름
+      누름 EvolvedMobs$VampireCountess@599
+      바쁜 중에 칸 누름
+      아이템 LightDarkShard +0 THROW
+      누름 EvolvedMobs$GnollArcher@557
+[GAME] 당신은 놀 궁수을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 중독되었다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 그 적에게 매혹되어 있어 공격할 수 없다.
+[GAME] ** 당신은 중독되었다!
+[GAME] ** DM-201이 부식성 수류탄을 던졌다!
+[GAME] ** 당신의 몸이 녹고 있다!
+[GAME] 당신은 전기 정령을(를) 쓰러뜨렸다.
+[GAME] ** 당신의 눈이 멀었다!
+[GAME] @@ 던전의 4층으로 돌아왔다.
+[GAME] ** 이 층은 유난히 넓은 것 같다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] -- 감옥 경비원: "이쪽으로 와라!" 
+[GAME] ** 당신은 불구가 되었다!
+[GAME] ** 당신은 중독되었다!
+[GAME] 당신은 흡혈귀 백작부인을(를) 쓰러뜨렸다.
+[GAME] -- 반지가 당신의 손가락을 고통스럽게 옥죄였다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] -- 반지가 당신의 손가락을 고통스럽게 옥죄였다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 감옥 경비원을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 아이템으로 신비의 반지 +2을(를) 감정했다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] 아이템으로 희생의 풍화륜 +2을(를) 감정했다.
+[GAME] 아이템으로 곡괭이 +1을(를) 감정했다.
+[GAME] 아이템으로 신속의 반지을(를) 감정했다.
+[GAME] 당신은 슬라임을(를) 쓰러뜨렸다.
+[GAME] 당신은 갑옷 입은 놀 병정을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 중독되었다!
+[GAME] ++ 아이템이 깨끗한 빛으로 빛나면서 사악한 에너지가 사라졌다!
+[GAME] ++ 아이템이 깨끗한 빛으로 빛나면서 사악한 에너지가 사라졌다!
+[GAME] 아이템이 깨끗한 빛으로 빛났지만, 아무런 일도 일어나지 않았다.
+[GAME] ** 당신의 눈이 멀었다!
+[GAME] ** 당신의 눈이 멀었다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 그 적에게 매혹되어 있어 공격할 수 없다.
+[GAME] ** 당신은 그 적에게 매혹되어 있어 공격할 수 없다.
+[GAME] ** 눈이 먼 상태에선 주문서를 읽을 수 없다.
+[GAME] ** 눈이 먼 상태에선 주문서를 읽을 수 없다.
+[GAME] ** 눈이 먼 상태에선 주문서를 읽을 수 없다.
+[GAME] ++ 아이템이 깨끗한 빛으로 빛나면서 사악한 에너지가 사라졌다!
+[GAME] ** 당신은 그 적에게 매혹되어 있어 공격할 수 없다.
+[GAME] ** 마법 면역 상태에선 주문서를 읽을 수 없습니다.
+[GAME] 당신은 오로라 반딧불을(를) 쓰러뜨렸다.
+AP END 시간 판 3 동작 2208 저장 14 한 일 {갑옷 CrimsonCrown=1, 갑옷 ForcedPact=1, 공격·말 걸기=644, 아이템 동작=740, 아이템 종류=79, 이동=2, 저장=13, 전직 BLOOD_LORD=1, 전직 PACKMASTER=1, 죽음=1, 창 ClassArmor$1=2, 창 ClockworkExoskeleton$1=2, 창 Potion$2=2, 창 Potion$3=13, 창 RoyalKnight$2$1=1, 창 Shopkeeper$3$1=1, 창 WndBag=38, 창 WndTamer=7, 창 WndTamer$WndPartner=3, 창 WndTradeItem=4, 칸 고름=229}
+   합 3 규칙 | 죽었는데 남은 몹 Mimic
+   합 3 묶음 어긋남 | RegionLorePage$City
+   합 1 규칙 | 죽었는데 남은 몹 EbonyMimic
+   합 1 저장 어긋남 | 껐다 켜기 기타
+   합 5 규칙 | 죽었는데 남은 몹 GoldenMimic
+   합 1 저장 어긋남 | 껐다 켜기 가방 GildedSeal
+   합 1 저장 어긋남 | 껐다 켜기 가방 ShockingDart
+   합 1 저장 어긋남 | 껐다 켜기 갑옷
+   합 1 저장 어긋남 | 껐다 켜기 가방 AdrenalineDart
+   합 1 저장 어긋남 | 껐다 켜기 가방 FoodBag
+   합 6 규칙 | 죽었는데 남은 몹 Bee
+   합 1 저장 어긋남 | 껐다 켜기 가방 PetrifiedSeed
+   합 1 저장 어긋남 | 껐다 켜기 무기
+   합 1 저장 어긋남 | 껐다 켜기 가방 FoodBag>FoodBag>ModernFoods$BakedEggs
+   합 1 저장 어긋남 | 껐다 켜기 가방 VelvetPouch
+   합 3 문구 | 아이템 GamblerDeck$ThrownCard !!!NO TEXT FOUND!!!
+   합 1 저장 어긋남 | 껐다 켜기 가방 HealingDart
+   합 1 저장 어긋남 | 껐다 켜기 가방 VelvetPouch>VelvetPouch>StoneOfFlock
+   합 1 저장 어긋남 | 껐다 켜기 가방 Kunai
+   합 1 저장 어긋남 | 껐다 켜기 가방 EventHorizon
+   합 1 저장 어긋남 | 껐다 켜기 가방 Dart
+   합 1 저장 어긋남 | 껐다 켜기 가방 OrnamentalSword
+   합 1 저장 어긋남 | 껐다 켜기 가방 WandOfLivingEarth
+   합 1 저장 어긋남 | 껐다 켜기 유물
+   합 1 저장 어긋남 | 이어 하기 특성2
+   합 1 저장 어긋남 | 이어 하기 특성3
+   합 1 저장 어긋남 | 껐다 켜기 가방 FourTigerSword
+   합 1 저장 어긋남 | 껐다 켜기 가방 Waterskin
+   합 1 저장 어긋남 | 이어 하기 특성1
+   합 1 저장 어긋남 | 껐다 켜기 가방 ElementalistArmor
