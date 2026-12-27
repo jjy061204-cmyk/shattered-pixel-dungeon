@@ -14,7 +14,9 @@ package com.shatteredpixel.shatteredpixeldungeon.sprites;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ChampionStrike;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.YogFragment;
+import com.shatteredpixel.shatteredpixeldungeon.effects.Beam;
 import com.shatteredpixel.shatteredpixeldungeon.effects.MagicMissile;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
@@ -47,7 +49,10 @@ import com.watabou.utils.Random;
 //  125-130 몸이 허공 조각으로 풀림 / 131-137 시공 왜곡 / 138-141 숨음
 //  142-146 줄에 끌려 일어남 (등장·귀환의 끝)  ← 목각인형
 //  147-172 쓰러짐 (줄이 드러남 → 머리 → 앞 손목 → 뒤 손목 → 두 무릎 차례로 끊어짐 → 고꾸라짐 → 조각나 틈으로)  ← 목각인형
-public class YogFragmentSprite extends MobSprite {
+//  1페이즈(12-28)는 yog_human.png: 44x32 칸 1배 도트, 56프레임 - 원작 전사의 몸에 분체의 투구·장갑·에너지 검·수정 날개 (fragment/human.py)
+//    0-7 대기 / 8-9 웅크림 / 10-11 나아감 / 12-13 멈춤 / 14-18 베기 / 19-21 겨눔 / 22-23 겨눈 채 / 24-27 쏨 / 28-33 시간의 원
+//    34-39 몸부림(줄에 매달림) / 40-41 떠오른 채 / 42-43 움찔 / 44-49 나타남 / 50-52 솟구침 / 53-55 내리꽂음
+public class YogFragmentSprite extends MobSprite implements ChampionStrike.Lunging {
 
 	private static final float DASH_TIME = 0.42f;
 	private static final float DASH_HOLD = 0.3f;	//처음 30%는 웅크렸다가 튀어 나감
@@ -59,6 +64,10 @@ public class YogFragmentSprite extends MobSprite {
 	private Animation slamUp, slamHold, slamDown;
 	private Animation rage, rageHold, flinch;
 	private Animation vanish, hidden, materialize;
+	private Animation windUp;                 //칼을 뒤로 젖힌 채 버팀
+	private Animation roar;                   //변신을 마치고 날개를 활짝
+
+	private boolean human = false;
 
 	private Emitter thrustBack, thrustFront;
 	private Emitter eyeGlow;
@@ -75,6 +84,7 @@ public class YogFragmentSprite extends MobSprite {
 	//그림 한 칸 크기와 그리는 배율 (좌표·효과 위치는 모두 64 기준)
 	private static final int FRAME = 192;
 	private static final float SCALE = 1f / 3f;
+	private static final int H_W = 44, H_H = 32;
 
 	private static int[] range( int from, int count ){
 		int[] r = new int[count];
@@ -97,7 +107,72 @@ public class YogFragmentSprite extends MobSprite {
 
 	public YogFragmentSprite() {
 		super();
+		great();
+		play( idle );
+	}
 
+	//투구를 쓴 사람 모습 (1페이즈)
+	private void human(){
+		human = true;
+		texture( Assets.Sprites.YOG_HUMAN );
+		TextureFilm frames = new TextureFilm( texture, H_W, H_H );
+		scale.set( 1f );
+
+		idle = anim( frames, 9, true, range( 0, 8 ) );
+		dashStart = anim( frames, 14, false, 8, 9 );
+		dashLoop = anim( frames, 16, true, 10, 11 );
+		dashEnd = anim( frames, 10, false, 12, 13 );
+		run = dashLoop;
+		attack = anim( frames, 12, false, 14, 15, 16 );
+		attackRecover = anim( frames, 12, false, 16, 17, 18 );
+		windUp = anim( frames, 6, true, 15, 14 );
+		aimUp = anim( frames, 12, false, 19, 20, 21 );
+		aimLoop = anim( frames, 8, true, 22, 23 );
+		zap = anim( frames, 12, false, 24, 25, 26, 27 );
+		cast = anim( frames, 10, false, 28, 29, 30, 31, 32, 33, 32, 33 );
+		slamUp = anim( frames, 12, false, 50, 51 );
+		slamHold = anim( frames, 6, true, 51, 52 );
+		slamDown = anim( frames, 10, false, 53, 53, 54, 54, 55 );
+		rage = anim( frames, 12, false, 34, 35, 36, 37, 34, 36, 38, 39 );
+		rageHold = anim( frames, 8, true, 40, 41 );
+		flinch = anim( frames, 12, false, 42, 43 );
+		materialize = anim( frames, 10, false, 44, 45, 46, 47, 48, 49 );
+		vanish = anim( frames, 12, false, 49, 48, 47, 46, 45, 44 );
+		hidden = anim( frames, 6, true, 44 );
+		roar = cast;
+		die = vanish;
+	}
+
+	private static Animation anim( TextureFilm film, int fps, boolean loop, int... f ){
+		Animation a = new Animation( fps, loop );
+		a.frames( film, (Object[]) box( f ) );
+		return a;
+	}
+
+	//사람 ↔ 큰 기사: 그림과 동작을 통째로 바꿈. 선 칸은 그대로
+	public void transform( boolean toHuman ){
+		if (human == toHuman) return;
+		if (motion != null){
+			motion.killAndErase();
+			motion = null;
+		}
+		dashing = plunging = false;
+		synchronized (this){
+			isMoving = false;
+			notifyAll();
+		}
+		boolean flip = flipHorizontal;
+		if (toHuman) human();
+		else {
+			human = false;
+			great();
+		}
+		play( idle );
+		flipHorizontal = flip;
+		if (ch != null) place( ch.pos );
+	}
+
+	private void great(){
 		texture( Assets.Sprites.YOG_FRAGMENT );
 		//128x128 정밀 도트를 0.5배로: 크기는 64x64 그대로, 도트 단위만 절반
 		TextureFilm frames = new TextureFilm( texture, FRAME, FRAME );
@@ -160,7 +235,8 @@ public class YogFragmentSprite extends MobSprite {
 		die = new Animation( 10, false );
 		die.frames( frames, (Object[]) box( DIE ) );
 
-		play( idle );
+		windUp = anim( frames, 6, true, 31, 32 );
+		roar = anim( frames, 10, false, cat( range( 69, 10 ), range( 72, 7 ), range( 79, 4 ) ) );
 	}
 
 	//쓰러짐 프레임 순서 (자리마다 덧붙는 효과는 update에서)
@@ -179,24 +255,31 @@ public class YogFragmentSprite extends MobSprite {
 
 	// ── 칸 안의 위치 (오른쪽을 볼 때 기준, 왼쪽을 보면 뒤집음) ──
 
+	//큰 기사 그림의 자리(64칸 기준) / 사람 그림의 자리(44x32칸 기준)
+	private PointF spot( float gx, float gy, float hx, float hy ){
+		return human ? local( hx, hy ) : local( gx, gy );
+	}
+
+	private PointF foot(){ return spot( 33f, 56f, 22f, 30f ); }
+
 	private PointF local( float lx, float ly ){
 		return new PointF( x + (flipHorizontal ? width() - lx : lx), y + ly );
 	}
 
 	//가슴의 요그제바 눈
 	public PointF eyePoint(){
-		return local( 33.4f, 20.6f );
+		return spot( 33.4f, 20.6f, 23f, 24f );
 	}
 
 	//움직이는 중이면 도착할 곳의 눈 위치
 	public PointF destinationEye(){
 		PointF c = destinationCenter();
-		return new PointF( c.x + (flipHorizontal ? -0.4f : 0.4f), c.y - height() / 2f + 20.6f );
+		return new PointF( c.x + (flipHorizontal ? -0.4f : 0.4f), c.y - height() / 2f + (human ? 24f : 20.6f) );
 	}
 
 	//주먹 포구 (조준 자세)
 	public PointF muzzle(){
-		return local( 56f, 21.5f );
+		return spot( 56f, 21.5f, 29.5f, 22.5f );
 	}
 
 	// ── 이어 붙는 효과 ──
@@ -204,6 +287,7 @@ public class YogFragmentSprite extends MobSprite {
 	@Override
 	public void link( Char ch ) {
 		super.link( ch );
+		if (ch instanceof YogFragment && ((YogFragment) ch).human()) transform( true );
 
 		thrustBack = makeEmitter( Mote.THRUST, 0.05f );
 		thrustFront = makeEmitter( Mote.THRUST, 0.05f );
@@ -214,9 +298,8 @@ public class YogFragmentSprite extends MobSprite {
 		YogFragment f = frag();
 		if (f != null){
 			if (f.splitting()) play( hidden );
-			else if (f.isAiming()) play( aimLoop );
-			else if (f.isSlamming()) play( slamHold );
 			else if (f.breaking()) play( rageHold );
+			else hold( f.stance() );
 		}
 	}
 
@@ -243,17 +326,17 @@ public class YogFragmentSprite extends MobSprite {
 		boolean strong = curAnim == dashLoop || curAnim == slamUp || curAnim == slamHold;
 		float bob = (curAnim == idle) ? (float)Math.sin( curFrame / 24f * Math.PI * 2 ) * 1.0f : 0;
 		if (thrustBack != null){
-			PointF p = local( 28.3f, 53.6f + bob + (curAnim == slamHold ? -6 : 0) );
+			PointF p = spot( 28.3f, 53.6f + bob + (curAnim == slamHold ? -6 : 0), 20f, 28f );
 			thrustBack.pos( p.x - 1, p.y, 2, 1 );
 			thrustBack.visible = visible;
 		}
 		if (thrustFront != null){
-			PointF p = local( 39f, 53f + bob + (curAnim == slamHold ? -6 : 0) );
+			PointF p = spot( 39f, 53f + bob + (curAnim == slamHold ? -6 : 0), 24f, 28f );
 			thrustFront.pos( p.x - 1, p.y, 2, 1 );
 			thrustFront.visible = visible;
 		}
 		//세기가 바뀔 때만 다시 뿜음
-		boolean wantOn = body && curAnim != dashStart;
+		boolean wantOn = body && curAnim != dashStart && (!human || curAnim == dashLoop);
 		if (strong != thrustStrong){
 			thrustStrong = strong;
 			if (thrustBack != null) thrustBack.pour( Mote.THRUST, strong ? 0.015f : 0.05f );
@@ -263,7 +346,8 @@ public class YogFragmentSprite extends MobSprite {
 		if (thrustFront != null) thrustFront.on = wantOn;
 		if (eyeGlow != null){
 			PointF p = curAnim == hidden ? local( 33f, 30f ) : eyePoint();
-			eyeGlow.pos( p.x - 1.5f, p.y - 1.5f + bob, 3, 3 );
+			if (human) eyeGlow.pos( p.x - 0.5f, p.y - 0.5f, 1, 1 );
+			else eyeGlow.pos( p.x - 1.5f, p.y - 1.5f + bob, 3, 3 );
 			eyeGlow.visible = visible;
 			eyeGlow.on = curAnim != vanish && curAnim != materialize && curAnim != die && (ch == null || ch.isAlive());
 		}
@@ -289,11 +373,11 @@ public class YogFragmentSprite extends MobSprite {
 
 		//베는 순간
 		if (curAnim == attack){
-			if (curFrame == 7 && !slashFx){
+			if (curFrame == (human ? 2 : 7) && !slashFx){
 				slashFx = true;
 				if (visible){
 					Sample.INSTANCE.play( Assets.Sounds.HIT_SLASH, 1f, 0.75f );
-					burst( local( 52f, 26f ), Mote.SPARK, 10 );
+					burst( spot( 52f, 26f, 34f, 20f ), Mote.SPARK, human ? 5 : 10 );
 				}
 			}
 		} else {
@@ -302,13 +386,13 @@ public class YogFragmentSprite extends MobSprite {
 
 		//내리꽂는 순간
 		if (curAnim == slamDown){
-			if (curFrame == 2 && !slamFx){
+			if (curFrame == (human ? 0 : 2) && !slamFx){
 				slamFx = true;
 				if (visible){
 					PixelScene.shake( 3, 0.4f );
 					Sample.INSTANCE.play( Assets.Sounds.ROCKS, 0.8f, 0.8f );
-					burst( local( 47f, 56f ), Mote.WAVE, 22 );
-					burst( local( 47f, 56f ), Mote.SPARK, 8 );
+					burst( spot( 47f, 56f, 26f, 30f ), Mote.WAVE, human ? 12 : 22 );
+					burst( spot( 47f, 56f, 26f, 30f ), Mote.SPARK, 8 );
 				}
 			}
 		} else {
@@ -316,7 +400,7 @@ public class YogFragmentSprite extends MobSprite {
 		}
 
 		//쓰러질 때 프레임마다 덧붙는 효과 (DIE 순서의 자리)
-		if (curAnim == die && visible && curFrame != dieFx){
+		if (curAnim == die && !human && visible && curFrame != dieFx){
 			dieFx = curFrame;
 			switch (curFrame){
 				case 0:
@@ -374,8 +458,8 @@ public class YogFragmentSprite extends MobSprite {
 		//몸부림: 머리가 홱홱 꺾일 때마다 줄이 튀고, 끝에 힘을 모음
 		if (curAnim == rage && visible && curFrame != rageFx){
 			rageFx = curFrame;
-			if (curFrame == 0 || curFrame == 4 || curFrame == 8 || curFrame == 12 || curFrame == 13){
-				burst( local( 33f, 8f ), Mote.SPARK, 5 );
+			if (human ? curFrame % 2 == 0 : curFrame == 0 || curFrame == 4 || curFrame == 8 || curFrame == 12 || curFrame == 13){
+				burst( spot( 33f, 8f, 22f, 15f ), Mote.SPARK, human ? 3 : 5 );
 				Sample.INSTANCE.play( Assets.Sounds.HIT_STRONG, 0.4f, 1.6f );
 			} else if (curFrame >= 19){
 				burst( local( 33f, 40f ), Mote.CHARGE_OUT, 6 );
@@ -400,18 +484,127 @@ public class YogFragmentSprite extends MobSprite {
 
 	// ── 동작 ──
 
-	//숨는 중·조준 중·내리꽂기 직전에는 대기 자세로 돌아가지 않음
+	//숨는 중·겨누는 중에는 대기 자세로 돌아가지 않음
 	@Override
 	public void idle() {
 		YogFragment f = frag();
 		if (f != null && f.isAlive()){
 			if (f.splitting()){ play( hidden ); return; }
-			if (f.isAiming()){ play( aimLoop ); return; }
-			if (f.isSlamming()){ play( slamHold ); return; }
 			if (f.breaking() && !dashing){ play( rageHold ); return; }
+			if (f.stance() != YogFragment.Stance.NONE){ hold( f.stance() ); return; }
 		}
 		super.idle();
 	}
+
+	//겨눈 채 버티는 자세
+	private void hold( YogFragment.Stance s ){
+		switch (s){
+			case CROUCH: play( dashStart ); break;
+			case AIM:    play( aimLoop ); break;
+			case BLADE:  play( windUp ); break;
+			case RAISED: play( slamHold ); break;
+			default:     break;
+		}
+	}
+
+	//겨누기 시작 (어떤 자세인지는 분체가 정함)
+	public void ready( int cell ){
+		YogFragment f = frag();
+		if (f == null) return;
+		if (cell != ch.pos) turnTo( ch.pos, cell );
+		switch (f.stance()){
+			case CROUCH: play( dashStart ); break;
+			case AIM:
+				play( aimUp );
+				if (visible) Sample.INSTANCE.play( Assets.Sounds.CHARGEUP, 0.7f, human ? 1.5f : 1.2f );
+				break;
+			case BLADE:
+				play( windUp );
+				if (visible) burst( spot( 40f, 20f, 18f, 20f ), Mote.CHARGE_OUT, 5 );
+				break;
+			case RAISED:
+				play( slamUp );
+				if (visible) burst( foot(), Mote.WAVE, 8 );
+				break;
+			default: break;
+		}
+	}
+
+	//베기만 보여 줌 (피해는 이미 들어감)
+	public void slash( int cell ){
+		if (cell != ch.pos) turnTo( ch.pos, cell );
+		slashFx = true;
+		play( attackRecover );
+		if (visible) burst( spot( 52f, 26f, 34f, 20f ), Mote.SPARK, human ? 6 : 12 );
+	}
+
+	//시공 화살: 포구에서 줄마다 하나씩
+	public void shoot( int cell, java.util.ArrayList<Integer> ends ){
+		if (cell != ch.pos) turnTo( ch.pos, cell );
+		play( zap );
+		PointF m = muzzle();
+		if (visible) burst( m, Mote.SPARK, 8 );
+		for (int end : ends){
+			MagicMissile mm = (MagicMissile) parent.recycle( MagicMissile.class );
+			mm.reset( MagicMissile.SHADOW, m, DungeonTilemap.raisedTileCenterToWorld( end ), new Callback() {
+				@Override
+				public void call() {
+				}
+			} );
+			mm.setSpeed( 420 );
+		}
+	}
+
+	//포격: 굵은 빛줄기
+	public void blast( int cell, int end ){
+		if (cell != ch.pos) turnTo( ch.pos, cell );
+		play( zap );
+		if (!visible) return;
+		PointF m = muzzle();
+		burst( m, Mote.SPARK, 16 );
+		parent.add( new Beam.RiftRay( m, DungeonTilemap.raisedTileCenterToWorld( end ), 7f ) );
+		Sample.INSTANCE.play( Assets.Sounds.RAY, 1f, 0.6f );
+		PixelScene.shake( 2, 0.4f );
+	}
+
+	//십자 참격: 칼을 휘두르자 네 줄로 빛이 뻗음
+	public void crossCut( java.util.ArrayList<Integer> ends ){
+		slashFx = true;
+		play( attackRecover );
+		if (!visible) return;
+		PointF c = DungeonTilemap.raisedTileCenterToWorld( ch.pos );
+		for (int end : ends) parent.add( new Beam.RiftRay( c, DungeonTilemap.raisedTileCenterToWorld( end ), 2.4f ) );
+		Sample.INSTANCE.play( Assets.Sounds.HIT_SLASH, 1f, 0.7f );
+	}
+
+	//예고한 길을 따라 돌진하거나(hop: 솟구쳐 내리꽂음) 옮겨 감
+	@Override
+	public void lunge( int from, int to, boolean hop ){
+		if (!hop){
+			strikeDash = true;
+			dash( from, to );
+			return;
+		}
+		turnTo( from, to );
+		if (parent == null || (!visible && !Dungeon.level.heroFOV[to])){
+			place( to );
+			idle();
+			return;
+		}
+		if (motion != null){
+			motion.killAndErase();
+			motion = null;
+		}
+		play( slamHold );
+		plunging = true;
+		motion = new PlungeTweener( this, worldToCamera( to ), 0.22f );
+		motion.listener = this;
+		parent.add( motion );
+		isMoving = true;
+	}
+
+	private boolean strikeDash = false;    //예고한 돌진: 웅크림 없이 바로 튀어 나감
+	private boolean plunging = false;      //솟구쳐 내려오는 중
 
 	//다른 곳으로 돌진 (몸은 이미 그 칸으로 옮겨져 있고, 그림만 따라감)
 	public void dash( int from, int to ){
@@ -425,71 +618,54 @@ public class YogFragmentSprite extends MobSprite {
 			motion.killAndErase();
 			motion = null;
 		}
-		play( dashStart );
+		play( strikeDash ? dashLoop : dashStart );
 		dashing = true;
 		ghostTimer = 0;
-		motion = new DashTweener( this, worldToCamera( to ), DASH_TIME );
+		motion = new DashTweener( this, worldToCamera( to ), strikeDash ? DASH_TIME * 0.7f : DASH_TIME, strikeDash ? 0f : DASH_HOLD );
+		if (strikeDash && visible) burst( spot( 40f, 30f, 30f, 22f ), Mote.SPARK, 8 );
+		strikeDash = false;
 		motion.listener = this;
 		parent.add( motion );
 		isMoving = true;
 		Sample.INSTANCE.play( Assets.Sounds.BURNING, 0.6f, 1.6f );
-		burst( local( 33f, 56f ), Mote.WAVE, 10 );
+		burst( foot(), Mote.WAVE, 10 );
 	}
 
 	@Override
 	public void onComplete( Tweener tweener ) {
+		if (plunging && tweener == motion){
+			super.onComplete( tweener );
+			plunging = false;
+			slamStrike();
+			return;
+		}
 		boolean wasDash = dashing && tweener == motion;
 		super.onComplete( tweener );
 		if (wasDash){
 			dashing = false;
 			play( dashEnd );
 			if (visible){
-				burst( local( 33f, 56f ), Mote.WAVE, 14 );
-				burst( local( 40f, 52f ), Mote.SPARK, 6 );
+				burst( foot(), Mote.WAVE, human ? 8 : 14 );
+				burst( spot( 40f, 52f, 26f, 28f ), Mote.SPARK, human ? 3 : 6 );
 				PixelScene.shake( 1, 0.2f );
 			}
 		}
-	}
-
-	//시공 화살 조준
-	public void aim( int cell ){
-		if (ch != null) turnTo( ch.pos, cell );
-		play( aimUp );
-		if (visible) Sample.INSTANCE.play( Assets.Sounds.CHARGEUP, 0.7f, 1.3f );
-	}
-
-	//발사: 포구 섬광, 화살은 포구에서 나감
-	public void fire( int cell, Callback onHit ){
-		if (ch != null) turnTo( ch.pos, cell );
-		play( zap );
-		if (parent == null) {
-			if (onHit != null) onHit.call();
-			return;
-		}
-		PointF m = muzzle();
-		if (visible) burst( m, Mote.SPARK, 8 );
-		MagicMissile mm = (MagicMissile) parent.recycle( MagicMissile.class );
-		mm.reset( MagicMissile.SHADOW, m, DungeonTilemap.raisedTileCenterToWorld( cell ), onHit != null ? onHit : new Callback() {
-			@Override
-			public void call() {
-			}
-		} );
-		mm.setSpeed( 260 );
 	}
 
 	//시간의 원: 칼을 하늘로
 	public void castFields(){
 		play( cast );
 		if (visible){
-			burst( local( 33f, 11f ), Mote.CHARGE_OUT, 16 );
-			burst( local( 33f, 57f ), Mote.WAVE, 16 );
+			burst( spot( 33f, 11f, 23f, 6f ), Mote.CHARGE_OUT, human ? 8 : 16 );
+			burst( foot(), Mote.WAVE, human ? 8 : 16 );
 		}
 	}
 
 	//발판 붕괴 예고: 솟구쳐 칼을 듦
-	public void slamRaise(){
+	public void slamRaise( int cell ){
+		if (cell != ch.pos) turnTo( ch.pos, cell );
 		play( slamUp );
-		if (visible) burst( local( 33f, 56f ), Mote.WAVE, 8 );
+		if (visible) burst( foot(), Mote.WAVE, 8 );
 	}
 
 	//발판 붕괴: 내리꽂음
@@ -505,6 +681,17 @@ public class YogFragmentSprite extends MobSprite {
 			Sample.INSTANCE.play( Assets.Sounds.TELEPORT, 0.6f, 0.5f );
 		}
 	}
+
+	//변신을 마치고: 날개를 활짝 펴고 칼을 하늘로
+	public void bellow(){
+		play( roar );
+		if (!visible) return;
+		burst( eyePoint(), Mote.SPARK, 20 );
+		burst( foot(), Mote.WAVE, 30 );
+	}
+
+	//변신: 몸이 빛에 삼켜진 자리 (컷씬이 물어봄)
+	public PointF heart(){ return eyePoint(); }
 
 	//맞으면 움찔 (가만히 있을 때만)
 	public void flinch(){
@@ -527,7 +714,7 @@ public class YogFragmentSprite extends MobSprite {
 		alpha( 1f );
 		play( materialize );
 		if (visible){
-			burst( local( 33f, 34f ), Mote.CHARGE_OUT, 18 );
+			burst( spot( 33f, 34f, 22f, 22f ), Mote.CHARGE_OUT, human ? 10 : 18 );
 			Sample.INSTANCE.play( Assets.Sounds.TELEPORT, 0.8f, 0.8f );
 		}
 	}
@@ -541,7 +728,7 @@ public class YogFragmentSprite extends MobSprite {
 			return;
 		}
 		if (anim == dashEnd || anim == zap || anim == cast || anim == slamDown || anim == materialize
-				|| anim == attackRecover || anim == flinch){
+				|| anim == attackRecover || anim == flinch || anim == roar){
 			idle();
 			return;
 		}
@@ -591,20 +778,36 @@ public class YogFragmentSprite extends MobSprite {
 	// ── 돌진 움직임: 잠깐 웅크렸다가 빠르게 튀어 나가 미끄러지듯 멈춤 ──
 
 	private static class DashTweener extends PosTweener {
-		DashTweener( YogFragmentSprite s, PointF to, float time ){
+		private final float hold;
+		DashTweener( YogFragmentSprite s, PointF to, float time, float hold ){
 			super( s, to, time );
+			this.hold = hold;
 		}
 		@Override
 		protected void updateValues( float progress ) {
 			float p;
-			if (progress < DASH_HOLD){
+			if (progress < hold){
 				p = 0;
 			} else {
-				float t = (progress - DASH_HOLD) / (1 - DASH_HOLD);
+				float t = (progress - hold) / (1 - hold);
 				//빠르게 나가서 천천히 멈춤
 				p = 1 - (1 - t) * (1 - t) * (1 - t);
 			}
 			visual.point( PointF.inter( start, end, p ) );
+		}
+	}
+
+	//솟구쳤던 자리에서 비스듬히 내리꽂힘
+	private static class PlungeTweener extends PosTweener {
+		private final float peak;
+		PlungeTweener( YogFragmentSprite s, PointF to, float time ){
+			super( s, to, time );
+			peak = Math.max( 14, PointF.distance( start, end ) * 0.35f );
+		}
+		@Override
+		protected void updateValues( float progress ) {
+			PointF p = PointF.inter( start, end, progress );
+			visual.point( new PointF( p.x, p.y - (float) Math.sin( Math.PI * Math.min( 1, progress * 0.9f + 0.1f ) ) * peak ) );
 		}
 	}
 
@@ -644,6 +847,7 @@ public class YogFragmentSprite extends MobSprite {
 		public static final Emitter.Factory WAVE = factory( 4 );
 		public static final Emitter.Factory SHARD = factory( 5 );
 		public static final Emitter.Factory CHARGE_OUT = factory( 6 );
+		public static final Emitter.Factory RIFT = factory( 7 );    //바닥 한 칸에서 솟는 시공의 빛 (예고 공격이 터질 때)
 
 		private static Emitter.Factory factory( final int kind ){
 			return new Emitter.Factory() {
@@ -711,6 +915,12 @@ public class YogFragmentSprite extends MobSprite {
 					color( Random.oneOf( 0xCCCAE6, 0x8482AA, 0x3C2A5E, 0xA868FF ) );
 					sz( Random.Float( 1.5f, 3f ) );
 					left = lifespan = Random.Float( 0.5f, 0.9f );
+					break;
+				case 7: //바닥에서 솟는 빛
+					color( Random.oneOf( 0xF6E2FF, 0xD6A0FF, 0xA868FF, 0x7838D4 ) );
+					sz( Random.Float( 1.5f, 3f ) );
+					left = lifespan = Random.Float( 0.25f, 0.5f );
+					speed.set( Random.Float( -4, 4 ), Random.Float( -34, -14 ) );
 					break;
 				case 6: //퍼지는 빛: 시계 고리·틈에서 바깥으로
 				default:

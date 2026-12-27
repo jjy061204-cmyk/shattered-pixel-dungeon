@@ -34,6 +34,7 @@ public class Assets {
 		public static final String ARCANE_SHOT = "effects/arcane_shot.png";
 		public static final String BOW_HITS = "effects/bow_hits.png";       //원래 영혼의 활의 명중과 동양풍 무기의 가는 찌르기
 		//모드: 사냥꾼의 전직 활 셋 (tools/art-src/thrower/bow_fx.py)
+		public static final String TIME_CIRCLE     = "effects/time_circle.png";
 		public static final String BOW_SHOT        = "effects/bow/shot.png";
 		public static final String BOW_BITS        = "effects/bow/bits.png";
 		public static final String BOW_SNIPER      = "effects/bow/sniper_hit.png";
@@ -100,6 +101,7 @@ public class Assets {
 		public static final String WATER_DRAGON_NEST = "environment/water_dragon_nest.png";
 		public static final String DRAGON_NEST_OVERLAY = "environment/custom_tiles/dragon_nest.png";
 		//모드: 25층 고룡 보스 방 횃불 (벽 횃불·용암 화로 기둥, 꺼짐/켜짐)
+		public static final String RIFT_FENCE   = "environment/custom_tiles/rift_fence.png";
 		public static final String DRAGON_TORCH = "environment/custom_tiles/dragon_torch.png";
 
 		public static final String TILES_CAVES_CRYSTAL  = "environment/tiles_caves_crystal.png";
@@ -377,6 +379,7 @@ public class Assets {
 		public static final String SANCTUARY_GOLEMS   = "sprites/sanctuary_golems.png";
 		public static final String SANCTUARY_COLOSSUS = "sprites/sanctuary_colossus.png";
 		public static final String YOG_FRAGMENT = "sprites/yog_fragment.png";
+		public static final String YOG_HUMAN    = "sprites/yog_human.png";
 		//모드: 놀 제국 몹과 장치(북·우리·바리케이드·깃발), 놀 대족장
 		public static final String GNOLL_EMPIRE       = "sprites/gnoll_empire.png";
 		public static final String GNOLL_EMPIRE_PROPS = "sprites/gnoll_empire_props.png";
