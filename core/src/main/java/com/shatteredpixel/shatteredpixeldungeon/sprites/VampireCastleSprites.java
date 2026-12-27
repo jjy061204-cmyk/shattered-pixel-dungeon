@@ -82,7 +82,7 @@ public class VampireCastleSprites {
 	//성의 호위 기사 16x16: 숨 고르기 2 · 걷기 4 · 내리치기 3 · 방패 막기 3 · 쓰러짐 5
 	public static class CastleKnight extends MobSprite {
 
-		private Animation guard;
+		protected Animation guard;
 
 		public CastleKnight(){
 			super();
@@ -121,7 +121,7 @@ public class VampireCastleSprites {
 	//흡혈귀 신부 12x16: 떠 있기 4 · 미끄러지기 4 · 덮치기 3 · 입맞춤(매혹) 4 · 박쥐로 흩어짐 5
 	public static class VampireBride extends MobSprite {
 
-		private Animation kiss;
+		protected Animation kiss;
 
 		public VampireBride(){
 			super();

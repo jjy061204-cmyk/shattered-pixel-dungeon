@@ -206,7 +206,7 @@ public class WndTamer extends Window {
 			CharSprite s = portrait( m, 20 );
 			add( s );
 			RenderedTextBlock name = PixelScene.renderTextBlock( Messages.titleCase( m.name() ), 6 );
-			name.hardlight( b != null && b.exclusive != null ? 0xFFD84A : 0xFFFFFF );
+			name.hardlight( b != null && !b.stars().isEmpty() ? 0xFFD84A : 0xFFFFFF );
 			add( name );
 			TamerPartner.Kind kd = TamerPartner.kindOf( m );
 			RenderedTextBlock lv = PixelScene.renderTextBlock( Messages.get( WndTamer.class, "lv", b == null ? 1 : b.level )
@@ -248,7 +248,7 @@ public class WndTamer extends Window {
 			if (b != null){
 				float ix = tx;
 				ArrayList<TamerPartner.Skill> all = new ArrayList<>();
-				if (b.exclusive != null) all.add( b.exclusive );
+				all.addAll( b.stars() );
 				all.addAll( b.skills );
 				for (TamerPartner.Skill k : all){
 					Image i = skillIcon( k, false );
@@ -427,7 +427,7 @@ public class WndTamer extends Window {
 			float tx = x + BOX + 4, tw = w - BOX - 4;
 			RenderedTextBlock name = fitText( Messages.titleCase( m.name() ), tw, 9, 6 );
 			name.maxWidth( (int) tw );
-			name.hardlight( b != null && b.exclusive != null ? 0xFFD84A : TITLE_COLOR );
+			name.hardlight( b != null && !b.stars().isEmpty() ? 0xFFD84A : TITLE_COLOR );
 			name.setPos( tx, y + Math.max( 0, (11 - name.height()) / 2f ) );
 			PixelScene.align( name );
 			add( name );
@@ -505,7 +505,7 @@ public class WndTamer extends Window {
 
 			ArrayList<Cell> cells = new ArrayList<>();
 			if (b != null){
-				if (b.exclusive != null) cells.add( new Cell( b.exclusive ) );
+				for (TamerPartner.Skill k : b.stars()) cells.add( new Cell( k ) );
 				for (TamerPartner.Skill k : b.skills) cells.add( new Cell( k ) );
 			}
 			//빈 칸 (누르면 배우기), 그다음에 열릴 칸 하나
@@ -735,30 +735,25 @@ public class WndTamer extends Window {
 				un.textColor( 0xA0C8FF );
 				row.add( un ); share.add( 1f );
 			}
-			//테이머: 정해진 레벨에 닿으면 진화
-			TamerPartner.Evolution ev = TamerPartner.evolutionOf( m );
-			if (ev != null){
-				final boolean ready = TamerPartner.canEvolve( m );
-				final String toName = Messages.get( ev.to, "name" );
-				String label = ready ? txt( "evolve", toName ) : txt( "evolve_lv", toName, ev.level );
+			//테이머: 정해진 레벨에 닿으면 진화 (갈래가 둘이면 창에서 고름. 레벨이 모자라도 어떤 모습이 되는지는 볼 수 있음)
+			final ArrayList<TamerPartner.Evolution> evs = TamerPartner.evolutionsOf( m );
+			if (!evs.isEmpty()){
+				boolean ready = false;
+				int need = 99;
+				for (TamerPartner.Evolution e : evs){
+					ready |= TamerPartner.canEvolve( m, e );
+					need = Math.min( need, e.level );
+				}
+				String toName = Messages.get( evs.get( 0 ).to, "name" );
+				String label = evs.size() > 1 ? (ready ? txt( "evolve_pick" ) : txt( "evolve_pick_lv", need ))
+						: ready ? txt( "evolve", toName ) : txt( "evolve_lv", toName, need );
 				RedButton evo = new RedButton( label, fitSize( label, W * 0.68f - 8, 7, 5 ) ){
 					@Override
 					protected void onClick(){
-						GameScene.show( new WndOptions( Messages.titleCase( m.name() ),
-								Messages.get( WndTamer.class, "evolve_confirm", m.name(), toName ),
-								Messages.get( WndTamer.class, "evolve_yes" ), Messages.get( WndTamer.class, "release_no" ) ){
-							@Override
-							protected void onSelect( int i ){
-								if (i == 0){
-									WndPartner.this.hide();
-									cap.evolve( m );
-								}
-							}
-						} );
+						evolveMenu( cap, m, evs, WndPartner.this );
 					}
 				};
-				evo.enable( ready );
-				if (ready) evo.textColor( 0xFFE070 );
+				evo.textColor( ready ? 0xFFE070 : 0xA09888 );
 				row.add( evo ); share.add( 2.2f );
 			}
 			//놓아주기는 칸 수가 정해진 테이머의 캡슐에만 (소환서는 담는 수 제한이 없고 역소환이 있음)
@@ -959,6 +954,43 @@ public class WndTamer extends Window {
 				from.hide();
 				Mob n = com.shatteredpixel.shatteredpixeldungeon.items.summoner.Summoning.evolve( cap, m, to.get( i ) );
 				GameScene.show( new WndPartner( cap, n == null ? m : n ) );
+			}
+		} );
+	}
+
+	//테이머 동료의 진화: 모습마다 단추 하나, 오른쪽 i 단추로 그 모습의 설명·유형·전용 능력을 봄
+	static void evolveMenu( final TamingCapsule cap, final Mob m, final ArrayList<TamerPartner.Evolution> to, final Window from ){
+		boolean ready = false;
+		int need = 99;
+		for (TamerPartner.Evolution e : to){
+			ready |= TamerPartner.canEvolve( m, e );
+			need = Math.min( need, e.level );
+		}
+		String[] opts = new String[to.size() + 1];
+		for (int i = 0; i < to.size(); i++) opts[i] = Messages.titleCase( Messages.get( to.get( i ).to, "name" ) );
+		opts[to.size()] = Messages.get( WndTamer.class, "sm_evolve_later" );
+		String txt = Messages.get( WndTamer.class, to.size() > 1 ? "evolve_desc_two" : "evolve_desc_one", m.name() );
+		if (!ready) txt += "\n\n" + Messages.get( WndTamer.class, "evolve_need", need );
+		GameScene.show( new WndOptions( portrait( m, 16 ), Messages.titleCase( m.name() ), txt, opts ){
+			@Override
+			protected boolean enabled( int i ){ return i >= to.size() || TamerPartner.canEvolve( m, to.get( i ) ); }
+			@Override
+			protected boolean hasInfo( int i ){ return i < to.size(); }
+			@Override
+			protected void onInfo( int i ){
+				Mob n = com.watabou.utils.Reflection.newInstance( to.get( i ).to );
+				if (n == null) return;
+				String d = n.description() + "\n\n" + Messages.get( WndTamer.class, "evolve_kind",
+						Messages.get( WndTamer.class, "kind_" + TamerPartner.kindOf( n ).name().toLowerCase() ) );
+				TamerPartner.Skill s = TamerPartner.traitOf( to.get( i ).to );
+				if (s != null) d += "\n\n_" + s.title() + "_: " + s.desc();
+				GameScene.show( new WndTitledMessage( portrait( n, 32 ), Messages.titleCase( n.name() ), d ) );
+			}
+			@Override
+			protected void onSelect( int i ){
+				if (i < 0 || i >= to.size()) return;
+				from.hide();
+				cap.evolve( m, to.get( i ) );
 			}
 		} );
 	}

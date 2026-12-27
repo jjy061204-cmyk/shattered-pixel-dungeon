@@ -122,7 +122,7 @@ public abstract class Shaman extends Mob {
 				if (enemy == Dungeon.hero) Sample.INSTANCE.play( Assets.Sounds.DEBUFF );
 			}
 			
-			int dmg = Random.NormalIntRange( 6, 15 );
+			int dmg = boltRoll();
 			dmg = Math.round(dmg * AscensionChallenge.statModifier(this));
 			enemy.damage( dmg, new EarthenBolt() );
 			
@@ -136,6 +136,11 @@ public abstract class Shaman extends Mob {
 		}
 	}
 	
+	//모드: 마법 피해 (테이머 진화형이 덮어씀)
+	protected int boltRoll() {
+		return Random.NormalIntRange( 6, 15 );
+	}
+
 	protected abstract void debuff( Char enemy );
 	
 	public void onZapComplete() {

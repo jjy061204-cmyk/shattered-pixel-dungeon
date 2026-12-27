@@ -105,7 +105,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		list.add( new Sc( "n03_maguslag", 3, null, false, "lag" ) ); list.add( new Sc( "n25_maguslag", 25, null, false, "lag" ) );
 		list.add( new Sc( "p16_key", 16, null, false, "key" ) ); list.add( new Sc( "n10_key", 10, null, false, "key" ) );
 		list.add( new Sc( "p08_dev", 8, null, false, "dev" ) ); list.add( new Sc( "n08_dev", 8, null, false, "dev" ) );
-		list.add( new Sc( "n03_powers", 3, null, false, "powers" ) ); list.add( new Sc( "n03_omens", 3, null, false, "omens" ) ); list.add( new Sc( "n03_lantern", 3, null, false, "lantern" ) ); list.add( new Sc( "n03_tamerarts", 3, null, false, "arts4" ) ); list.add( new Sc( "n03_summonarts", 3, null, false, "arts4" ) );
+		list.add( new Sc( "n03_powers", 3, null, false, "powers" ) ); list.add( new Sc( "n03_omens", 3, null, false, "omens" ) ); list.add( new Sc( "n03_lantern", 3, null, false, "lantern" ) ); list.add( new Sc( "n03_tamerarts", 3, null, false, "arts4" ) ); list.add( new Sc( "n03_tamerevo", 3, null, false, "evo" ) ); list.add( new Sc( "n03_summonarts", 3, null, false, "arts4" ) );
 		list.add( new Sc( "n03_splash", 3, null, false, "splash" ) ); list.add( new Sc( "n03_anotherui", 3, null, false, "anotherui" ) );
 		list.add( new Sc( "p03_text", 3, null, false, "text" ) );
 		list.add( new Sc( "n03_magus", 3, null, false, "magus" ) ); list.add( new Sc( "n03_maguswater", 3, null, false, "water" ) ); list.add( new Sc( "n03_magusstars", 3, null, false, "stars" ) ); list.add( new Sc( "n03_magusmana", 3, null, false, "manapot" ) ); list.add( new Sc( "n03_maguselem", 3, null, false, "mageelem" ) ); list.add( new Sc( "n03_knight", 3, null, false, "knight" ) ); list.add( new Sc( "n03_knighttwin", 3, null, false, "twin" ) );
@@ -124,7 +124,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		SPDSettings.intro( false );
 		SPDSettings.language( Languages.KOREAN );
 		SPDSettings.challenges( Challenges.INVERTED_DUNGEON );
-		if (!list.isEmpty() && list.get( 0 ).kind.matches( "city|champ|dark|trick|book|start|shop|coin|msub|thrower|bows|bowfx|devbow|arms|synth|relic|wands|oil|oilshop|joseon|vmonkey|robe|text|magus|water|manapot|mageelem|knight|twin|knightpx|dev|lag|splash|anotherui|powers|omens|arts4" )){ cfg.setWindowedMode( 675, 1500 ); SPDSettings.put( SPDSettings.KEY_FULLSCREEN, false ); SPDSettings.scale( 5 ); SPDSettings.interfaceSize( 0 ); }   //세로 휴대폰 화면 (135x300칸)
+		if (!list.isEmpty() && list.get( 0 ).kind.matches( "city|champ|dark|trick|book|start|shop|coin|msub|thrower|bows|bowfx|devbow|arms|synth|relic|wands|oil|oilshop|joseon|vmonkey|robe|text|magus|water|manapot|mageelem|knight|twin|knightpx|dev|lag|splash|anotherui|powers|omens|arts4|evo" )){ cfg.setWindowedMode( 675, 1500 ); SPDSettings.put( SPDSettings.KEY_FULLSCREEN, false ); SPDSettings.scale( 5 ); SPDSettings.interfaceSize( 0 ); }   //세로 휴대폰 화면 (135x300칸)
 		else cfg.setWindowedMode( 900, 720 );
 		cfg.disableAudio( true );
 		new Lwjgl3Application( new AutoPlay(), cfg );
@@ -172,7 +172,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 			if (!list.isEmpty() && list.get( 0 ).name.matches( ".*knight.*" )){ GamesInProgress.selectedClass = HeroClass.WARRIOR; openHero( HeroClass.WARRIOR ); AnotherMode.selected = true; }
 			if (!list.isEmpty() && list.get( 0 ).name.startsWith( "n" )) SPDSettings.challenges( 0 );
 			if (!list.isEmpty() && list.get( 0 ).kind.matches( "powers|omens|lantern" )){ GamesInProgress.selectedClass = HeroClass.COLLECTOR; openHero( HeroClass.COLLECTOR ); AnotherMode.selected = true; }
-			if (!list.isEmpty() && list.get( 0 ).kind.equals( "arts4" )){ GamesInProgress.selectedClass = HeroClass.TAMER; openHero( HeroClass.TAMER ); AnotherMode.selected = list.get( 0 ).name.contains( "summon" ); }
+			if (!list.isEmpty() && list.get( 0 ).kind.matches( "arts4|evo" )){ GamesInProgress.selectedClass = HeroClass.TAMER; openHero( HeroClass.TAMER ); AnotherMode.selected = list.get( 0 ).name.contains( "summon" ); }
 			SPDSettings.experiment( !list.isEmpty() && list.get( 0 ).kind.equals( "dev" ) );
 			if (!list.isEmpty() && list.get( 0 ).kind.equals( "coin" )) GamesInProgress.selectedClass = HeroClass.GAMBLER;
 			if (!list.isEmpty() && list.get( 0 ).kind.matches( "thrower|bows|bowfx" )) GamesInProgress.selectedClass = HeroClass.HUNTRESS;
@@ -278,7 +278,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		Sc s = list.get( idx ); Hero h = Dungeon.hero;
 		while (h.lvl < s.p + 3) h.earnExp( h.maxExp(), AutoPlay.class );
 		h.STR = 20;
-		if (s.kind.matches( "magus|water|stars|manapot|mageelem|knight|twin|dev|key|lag|powers|omens|arts4|lantern" )){ log( "START " + s.name + " " + Dungeon.level.getClass().getSimpleName() + " 도전=" + Dungeon.challenges ); return; }
+		if (s.kind.matches( "magus|water|stars|manapot|mageelem|knight|twin|dev|key|lag|powers|omens|arts4|evo|lantern" )){ log( "START " + s.name + " " + Dungeon.level.getClass().getSimpleName() + " 도전=" + Dungeon.challenges ); return; }
 		int up = s.p / 3;
 		MeleeWeapon w = s.p <= 6 ? new Sword() : s.p <= 11 ? new Longsword() : new Greatsword();
 		Armor ar = s.p <= 6 ? new MailArmor() : s.p <= 11 ? new ScaleArmor() : new PlateArmor();
@@ -1687,6 +1687,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		if (s.kind.equals( "powers" )){ powersStep( h ); return; }
 		if (s.kind.equals( "omens" )){ omensStep( h ); return; }
 		if (s.kind.equals( "lantern" )){ lanternStep( h ); return; }
+		if (s.kind.equals( "evo" )){ evoStep( h ); return; }
 		if (s.kind.equals( "arts4" )){ if (AnotherMode.isSummoner( h )) summonArtsStep( h ); else tamerArtsStep( h ); return; }
 		if (s.kind.equals( "knight" )){ knightStep( h ); return; }
 		if (s.kind.equals( "twin" )){ twinStep( h ); return; }
@@ -2754,6 +2755,76 @@ public class AutoPlay extends ShatteredPixelDungeon {
 	}
 	void art( Hero h, int cell ){ cloth.execute( h, "ABILITY" ); if (cell >= 0) GameScene.handleCell( cell ); }
 	com.shatteredpixel.shatteredpixeldungeon.items.TamingCapsule tc(){ return com.shatteredpixel.shatteredpixeldungeon.items.TamingCapsule.get(); }
+	//테이머 진화형 (12-27): 갈래 표 전부 진화시켜 능력치·저장·창 크기 확인 → 고르는 창 → 그림 → 능력 하나하나 → 실제 전투
+	ArrayList<Class> evFrom = new ArrayList<>(), evTo = new ArrayList<>(); int evI = 0; Mob evM; String evBad = "";
+	static float avgDmg( Mob m ){ float t = 0; for (int i = 0; i < 400; i++) t += m.damageRoll(); return t / 400 * TamerPartner.bond( m ).dmgMul(); }
+	static float avgDR( Mob m ){ float t = 0; for (int i = 0; i < 300; i++) t += m.drRoll() + TamerPartner.bonusDR( m ); return t / 300; }
+	static String evStat( Mob m ){ return "체력 " + m.HT + " 공 " + Math.round( avgDmg( m ) * 10 ) / 10f + " 명중 " + Math.round( TamerPartner.accuracy( m, m.attackSkill( null ) ) ) + " 회피 " + Math.round( TamerPartner.evasion( m, m.defenseSkill ) ) + " 방어 " + Math.round( avgDR( m ) * 10 ) / 10f; }
+	void evoStep( Hero h ) throws Exception {
+		lastReal = System.currentTimeMillis(); if (h.buff( Hunger.class ) != null) h.buff( Hunger.class ).satisfy( 100 );
+		if (resting( h )) return;
+		waitUntil = System.currentTimeMillis() + 900; pw++; int k = 0; slow = 0.6f;
+		if (pw == ++k){ Gdx.graphics.setWindowedMode( 675, 1500 ); waitUntil += 4000; return; }
+		if (pw == ++k){ h.lvl = 28; h.updateHT( true ); h.HP = h.HT; h.STR = 20; arena( h ); clear( h, -4, 0 );
+			Field ef = TamerPartner.class.getDeclaredField( "EVOLUTIONS" ); ef.setAccessible( true ); HashMap<Class, ArrayList<TamerPartner.Evolution>> all = (HashMap) ef.get( null );
+			Field wf = Window.class.getDeclaredField( "width" ), hf = Window.class.getDeclaredField( "height" ); wf.setAccessible( true ); hf.setAccessible( true ); TreeMap<String, String> bad2 = new TreeMap<>(); int tall = 0, n = 0;
+			Class[] sewer = { Rat.class, Snake.class, Gnoll.class, GnollExile.class, Crab.class, Slime.class, CausticSlime.class };
+			Class[] one = { Skeleton.class, Thief.class, DM100.class, Guard.class, Bat.class, Brute.class, Shaman.RedShaman.class, Shaman.BlueShaman.class, Shaman.PurpleShaman.class, Spinner.class, DM200.class, GnollScout.class, GnollJavelineer.class, ScrapGnoll.class, GnollCenturion.class, BloodPriest.class, BloodSpider.class, CastleKnight.class, VampireBride.class,
+				CrystalVeinMobs.CrystalBat.class, CrystalVeinMobs.CrystalBrute.class, CrystalVeinMobs.CrystalRedShaman.class, CrystalVeinMobs.CrystalBlueShaman.class, CrystalVeinMobs.CrystalPurpleShaman.class, CrystalVeinMobs.CrystalSpinner.class, CrystalVeinMobs.CrystalDM200.class };
+			for (Class c : sewer) check( all.get( c ) != null && all.get( c ).size() == 2 && all.get( c ).get( 0 ).level == all.get( c ).get( 1 ).level, "하수구 두 갈래 " + c.getSimpleName() );
+			for (Class c : one) check( all.get( c ) != null && all.get( c ).size() == 1, "한 갈래 " + c.getSimpleName() );
+			for (Class c : all.keySet()) for (TamerPartner.Evolution e : all.get( c )){
+				Mob a = TamerPartner.create( c, 22, 800 + n++, null, false, null ); tc().stored.add( a ); String was = a.name() + " " + evStat( a ); TamerPartner.Bond b = TamerPartner.bond( a );
+				int lv = b.level; b.level = e.level - 1; boolean early = TamerPartner.canEvolve( a, e ); b.level = lv; b.exp = 7; b.skills.add( TamerPartner.speciesOf( a ).uniques[0] );
+				Window w0 = new com.shatteredpixel.shatteredpixeldungeon.windows.WndTamer.WndPartner( tc(), a ); fits( w0, wf.getInt( w0 ), hf.getInt( w0 ), "전 " + a.name(), bad2 ); tall = Math.max( tall, hf.getInt( w0 ) ); w0.destroy();
+				Mob m = tc().evolve( a, e ); if (m == null){ check( false, "진화 안 됨 " + c.getSimpleName() + "→" + e.to.getSimpleName() ); continue; }
+				TamerPartner.Bond nb = TamerPartner.bond( m ); TamerPartner.Skill t = TamerPartner.traitOf( e.to ); String tx1 = m.name() + m.description() + (t == null ? "" : t.title() + t.desc());
+				Bundle bd = new Bundle(); bd.put( "m", m ); Mob r = (Mob) bd.get( "m" ); TamerPartner.Bond rb = TamerPartner.bond( r );
+				boolean ok = !early && m.getClass() == e.to && nb.level == lv && nb.exp == 7 && nb.skills.size() == 1 && t != null && nb.has( t ) && !tx1.contains( "NO TEXT" ) && r.getClass() == e.to && rb != null && r.HT == m.HT && rb.level == lv && rb.has( t ) && TamerPartner.evolutionsOf( m ).isEmpty() == !all.containsKey( e.to );
+				Window w = new com.shatteredpixel.shatteredpixeldungeon.windows.WndTamer.WndPartner( tc(), m ); fits( w, wf.getInt( w ), hf.getInt( w ), "후 " + m.name(), bad2 ); tall = Math.max( tall, hf.getInt( w ) ); w.destroy();
+				check( ok, "Lv" + e.level + " " + was + " → " + m.name() + " " + evStat( m ) + " ★" + (t == null ? "-" : t.title()) + " " + TamerPartner.speciesOf( m ) + "/" + TamerPartner.activeOf( m ) );
+				if (e.to.getName().contains( "Evolved" ) && !evTo.contains( e.to )){ evFrom.add( c ); evTo.add( e.to ); }
+				tc().stored.remove( m );
+			}
+			log( "EVO 새 모습 " + evTo.size() + "종, 창 가장 높이 " + tall + "/" + PixelScene.uiCamera.height + " 넘침 " + bad2 ); return; }
+		//고르는 창: 레벨이 모자랄 때, 될 때, 정보 창, 진화
+		if (pw == ++k){ tc().stored.clear(); Mob a = TamerPartner.create( Rat.class, 3, 901, null, false, null ), b = TamerPartner.create( Snake.class, 9, 902, null, false, null ), c = TamerPartner.create( Skeleton.class, 13, 903, null, false, null ); tc().stored.add( a ); tc().stored.add( b ); tc().stored.add( c ); open( tc(), a ); return; }
+		if (pw == ++k){ shot( "rat3", 1 ); coinFits( "쥐 3" ); tap( "두 갈래 진화" ); return; }
+		if (pw == ++k){ snap( "rat3menu" ); open( tc(), tc().stored.get( 1 ) ); return; }
+		if (pw == ++k){ shot( "snake9", 1 ); tap( "진화 방향 선택" ); return; }
+		if (pw == ++k || pw == ++k){ snap( pw == k && evI == 0 ? "snakemenu" : "info" ); evI = 1; com.shatteredpixel.shatteredpixeldungeon.windows.WndTamer.WndPartner w = new com.shatteredpixel.shatteredpixeldungeon.windows.WndTamer.WndPartner( tc(), tc().stored.get( 1 ) ); GameScene.show( w ); evMenu( w, tc().stored.get( 1 ) ); Window q = top(); Method m = q.getClass().getDeclaredMethod( "onInfo", int.class ); m.setAccessible( true ); m.invoke( q, pw % 2 ); return; }
+		if (pw == ++k){ snap( "info2" ); com.shatteredpixel.shatteredpixeldungeon.windows.WndTamer.WndPartner w = new com.shatteredpixel.shatteredpixeldungeon.windows.WndTamer.WndPartner( tc(), tc().stored.get( 1 ) ); GameScene.show( w ); evMenu( w, tc().stored.get( 1 ) ); opt( 0 ); return; }
+		if (pw == ++k){ check( tc().stored.get( 1 ) instanceof EvolvedMobs.Cobra && top() == null, "고르기 → " + tc().stored.get( 1 ).name() + " 열린 창 " + what() ); open( tc(), tc().stored.get( 1 ) ); return; }
+		if (pw == ++k){ snap( "cobrawnd" ); com.shatteredpixel.shatteredpixeldungeon.windows.WndTamer.WndPartner w = new com.shatteredpixel.shatteredpixeldungeon.windows.WndTamer.WndPartner( tc(), tc().stored.get( 2 ) ); GameScene.show( w ); evMenu( w, tc().stored.get( 2 ) ); return; }
+		if (pw == ++k){ snap( "skelmenu" ); evI = 0; return; }
+		//그림: 열둘씩 세워 놓고 대기·걷기·공격·쓰러짐
+		if (pw == ++k){ clear( h, 5, 4 ); for (int i = 0; i < 12 && evI + i < evTo.size(); i++){ Mob m = (Mob) Reflection.newInstance( evTo.get( evI + i ) ); put( m, -4 + (i % 4) * 3, -3 + (i / 4) * 3, 50, false ); } Dungeon.observe(); com.watabou.noosa.Camera.main.zoom( 5 ); return; }
+		if (pw == ++k){ shot( "gal" + evI + "_idle", 1 ); for (Mob m : Dungeon.level.mobs) m.sprite.play( (com.watabou.noosa.MovieClip.Animation) anim( m, "attack" ) ); waitUntil -= 780; return; }
+		if (pw == ++k){ shot( "gal" + evI + "_atk", 1 ); for (Mob m : Dungeon.level.mobs) m.sprite.play( (com.watabou.noosa.MovieClip.Animation) anim( m, "run" ), true ); waitUntil -= 600; return; }
+		if (pw == ++k){ shot( "gal" + evI + "_run", 1 ); evI += 12; if (evI < evTo.size()) pw -= 4; else evI = 0; return; }
+		//능력: 정해진 만큼 때리고 맞아 보며 효과가 몇 번 나오는지
+		if (pw == ++k){ clear( h, -4, 0 ); evProbe( h, evTo.get( evI ) ); waitUntil -= 700; if (++evI < evTo.size()) pw--; else evI = 0; return; }
+		//실제 전투: 동료 하나와 적 셋
+		if (pw == ++k){ clear( h, -5, 0 ); tc().stored.clear(); evM = TamerPartner.create( evFrom.get( evI ), 22, 950 + evI, null, false, null ); tc().stored.add( evM ); for (TamerPartner.Evolution e : TamerPartner.evolutionsOf( evM )) if (e.to == evTo.get( evI )){ evM = tc().evolve( evM, e ); break; } tc().stored.remove( evM ); evM.pos = at( -2, 0 ); evM.state = evM.WANDERING; GameScene.add( evM );
+			for (int i = 0; i < 3; i++){ Mob g = put( new Brute(), 2 + i, i - 1, 90, true ); g.aggro( evM ); } Dungeon.observe(); if (evTo.get( evI ).getSimpleName().matches( "Cobra|GnollArcher|JavelinCaptain|SpiderQueen|DM150|CrystalHighShaman|BloodBishop" )) film( "fight_" + evTo.get( evI ).getSimpleName(), 5 ); restLeft = 16; h.HP = h.HT; return; }
+		if (pw == ++k){ live = 0; shot( "fight" + evI, 1 ); String who = evTo.get( evI ).getSimpleName(); log( "FIGHT " + who + " 동료 " + (tc().stored.contains( evM ) ? "쓰러짐" : evM.HP + "/" + evM.HT + buffsOf( evM )) + all() ); evBad += tc().stored.contains( evM ) ? " " + who : ""; if (++evI < evTo.size()) pw -= 2; return; }
+		if (pw == ++k){ log( "EVO 쓰러진 동료:" + evBad + " / 문제 " + pBad ); finishAll(); }
+	}
+	static Object anim( Mob m, String n ) throws Exception { Field f = com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite.class.getDeclaredField( n ); f.setAccessible( true ); return f.get( m.sprite ); }
+	void evMenu( Window from, Mob m ) throws Exception { Method q = com.shatteredpixel.shatteredpixeldungeon.windows.WndTamer.class.getDeclaredMethod( "evolveMenu", com.shatteredpixel.shatteredpixeldungeon.items.TamingCapsule.class, Mob.class, ArrayList.class, Window.class ); q.setAccessible( true ); q.invoke( null, tc(), m, TamerPartner.evolutionsOf( m ), from ); }
+	static void tally( TreeMap<String, Integer> t, String who, Char c ){ for (Buff b : c.buffs()) if (!(b instanceof TamerPartner.Bond) && !b.getClass().getSimpleName().isEmpty()){ String q = who + b.getClass().getSimpleName(); t.put( q, (t.containsKey( q ) ? t.get( q ) : 0) + 1 ); } }
+	static void strip( Char c ){ for (Buff b : c.buffs().toArray( new Buff[0] )) if (!(b instanceof TamerPartner.Bond)) b.detach(); }
+	void evProbe( Hero h, Class cls ) throws Exception {
+		Class from = evFrom.get( evTo.indexOf( cls ) ); tc().stored.clear(); Mob m = TamerPartner.create( from, 22, 940, null, false, null ); tc().stored.add( m ); for (TamerPartner.Evolution e : TamerPartner.evolutionsOf( m )) if (e.to == cls){ m = tc().evolve( m, e ); break; }
+		tc().stored.remove( m ); m.pos = at( -1, 0 ); m.state = m.WANDERING; GameScene.add( m ); TamerPartner.Bond b = TamerPartner.bond( m ); Mob a = put( new Rat(), 0, 0, 100000, false ), c = put( new Rat(), 1, 0, 100000, false ); Dungeon.observe(); m.fieldOfView = new boolean[Dungeon.level.length()]; Arrays.fill( m.fieldOfView, true ); m.aggro( a ); m.state = m.HUNTING;
+		Method act = TamerPartner.Bond.class.getDeclaredMethod( "act" ); act.setAccessible( true ); TreeMap<String, Integer> t = new TreeMap<>(); float base = avgDmg( m ); long sum = 0; int hits = 0, hp0 = m.HP;
+		for (int i = 0; i < 60; i++){ int was = a.HP; m.attack( a ); if (a.HP < was){ hits++; sum += was - a.HP; } tally( t, "적:", a ); tally( t, "옆:", c ); if (i % 2 == 1) strip( a ); strip( c ); }
+		int pre = a.HP; m.HP = m.HT / 2; TreeMap<String, Integer> s = new TreeMap<>(); for (int i = 0; i < 40; i++){ m.HP = m.HT; a.attack( m ); tally( s, "나:", m ); tally( s, "적:", a ); strip( a ); strip( m ); } int back = pre - a.HP;
+		a.pos = at( 2, 0 ); a.sprite.place( a.pos ); c.pos = at( 3, 0 ); c.sprite.place( c.pos ); m.aggro( a ); m.HP = Math.round( m.HT * 0.2f ); h.HP = h.HT / 4; Buff.affect( a, Bleeding.class ).set( 5 ); int mh = m.HP, hh = h.HP, ah = a.HP; TreeMap<String, Integer> u = new TreeMap<>(); for (int i = 0; i < 12; i++){ m.pos = at( -1, i % 2 ); m.state = m.HUNTING; act.invoke( b ); tally( u, "나:", m ); tally( u, "적:", a ); } String tick = "나 " + mh + "→" + m.HP + " 영웅 " + hh + "→" + h.HP + " 적 -" + (ah - a.HP); m.pos = at( -1, 0 ); h.HP = h.HT;
+		strip( a ); strip( c ); strip( m ); m.HP = m.HT / 2; int cw = c.HP; a.pos = at( 0, 0 ); c.pos = at( 1, 0 ); int mobs0 = Dungeon.level.mobs.size(); a.HT = 100; a.HP = 24; for (int i = 0; i < 30 && a.isAlive(); i++) m.attack( a ); String kill = "처치=" + !a.isAlive() + " 나 " + m.HT / 2 + "→" + m.HP + buffsOf( m ) + " 옆 -" + (cw - c.HP) + buffsOf( c ) + " 몹 " + mobs0 + "→" + Dungeon.level.mobs.size();
+		m.HP = m.HT * 6 / 10; int q0 = m.HP; m.damage( Math.max( 2, m.HT / 5 ), c ); String dmg = "한 방 " + Math.max( 2, m.HT / 5 ) + "→" + (q0 - m.HP) + buffsOf( m ); int hq = h.HP; h.pos = at( -2, 0 ); h.damage( 20, c ); String hd = "영웅 20→" + (hq - h.HP); h.HP = h.HT;
+		log( "PROBE " + m.name() + " [" + b.innate().title() + "] 적중 " + hits + "/60 평균 " + Math.round( sum * 10f / Math.max( 1, hits ) ) / 10f + " (기본 " + Math.round( base * 10 ) / 10f + ") " + t + " ‖ 맞을 때 40번: 되돌림 " + back + " " + s + " ‖ 12턴 " + tick + " " + u + " ‖ " + kill + " ‖ " + dmg + " " + hd );
+	}
 	void tamerArtsStep( Hero h ) throws Exception {
 		lastReal = System.currentTimeMillis(); if (h.buff( Hunger.class ) != null) h.buff( Hunger.class ).satisfy( 100 );
 		if (resting( h )) return;
