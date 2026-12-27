@@ -132,6 +132,14 @@ public class ShatteredDimensionLevel extends RegularLevel {
 		return fallback;
 	}
 
+	//지역마다 다른 그림(융단·낭떠러지 가장자리·먼 우물 등)을 고를 때 쓰는 층 번호: 이차원 층이면 가져온 지역의 대표 층
+	public static int visualDepth(){
+		if (Dungeon.level instanceof ShatteredDimensionLevel){
+			return ((ShatteredDimensionLevel) Dungeon.level).region.roomDepth;
+		}
+		return com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.eq();
+	}
+
 	@Override
 	public String tilesTex() {
 		return region.tiles;

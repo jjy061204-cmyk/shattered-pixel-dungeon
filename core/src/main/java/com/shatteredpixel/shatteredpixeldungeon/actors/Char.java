@@ -504,6 +504,8 @@ public abstract class Char extends Actor {
 			}
 			//모드: 침식된 장비가 쌓은 침식
 			dmg *= com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Erosion.weaken( this );
+			//모드: 나락의 마법 막대로 타락한 몹
+			dmg *= com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Corruption.strengthen( this );
 
 			int effectiveDamage = enemy.defenseProc( this, Math.round(dmg) );
 			//모드: 깨어진 이차원 DM-100의 정전기
@@ -707,7 +709,8 @@ public abstract class Char extends Actor {
 		}
 
 		//invisible chars always hit (for the hero this is surprise attacking)
-		if (attacker.invisible > 0 && attacker.canSurpriseAttack()){
+		if (attacker.invisible > 0 && attacker.canSurpriseAttack()
+				&& !com.shatteredpixel.shatteredpixeldungeon.actors.buffs.MistShroud.clouds( attacker )){
 			acuStat = INFINITE_ACCURACY;
 		}
 

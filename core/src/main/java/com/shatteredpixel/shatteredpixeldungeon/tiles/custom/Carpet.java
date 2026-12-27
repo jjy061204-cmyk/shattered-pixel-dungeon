@@ -75,7 +75,8 @@ public class Carpet extends CustomTilemap {
 	public Tilemap create() {
 		Tilemap v = super.create();
 		int[] data = new int[tileW*tileH];
-		int regionOfs = 16 * (int)((com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.eq()-1)/5);
+		//모드: 26~29층은 가져온 지역의 융단 (층 번호로 고르면 석상·받침대 그림 줄로 넘어감)
+		int regionOfs = 16 * Math.min( 4, (com.shatteredpixel.shatteredpixeldungeon.levels.ShatteredDimensionLevel.visualDepth()-1)/5 );
 		int i = 0;
 		for (int y = 0; y < tileH; y++){
 			for (int x = 0; x < tileW; x++){

@@ -148,6 +148,11 @@ public class WandOfCorruption extends Wand {
 		return 3 + lvl/3f;
 	}
 
+	//이 적에게 미치는 힘 (나락의 손길에 붙잡힌 적에게는 더 셈)
+	protected float power( Mob enemy ){
+		return power( buffedLvl() );
+	}
+
 	//막 타락시킨 적에게 덧붙이는 효과
 	protected void onCorrupted( Mob enemy ){
 	}
@@ -158,7 +163,7 @@ public class WandOfCorruption extends Wand {
 			Statistics.qualifiedForBossChallengeBadge = false;
 		}
 
-		float corruptingPower = power(buffedLvl());
+		float corruptingPower = power(enemy);
 		
 		//base enemy resistance is usually based on their exp, but in special cases it is based on other criteria
 		float enemyResist;

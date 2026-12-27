@@ -419,11 +419,16 @@ public class Item implements Bundlable {
 		return level;
 	}
 	
+	//모드: 장비 약화의 영향을 받지 않는 아이템 (엑스칼리버)
+	protected boolean resistsDegrade(){
+		return false;
+	}
+
 	//returns the level of the item, after it may have been modified by temporary boosts/reductions
 	//note that not all item properties should care about buffs/debuffs! (e.g. str requirement)
 	public int buffedLvl(){
 		//only the hero can be affected by Degradation
-		if (Dungeon.hero != null && Dungeon.hero.buff( Degrade.class ) != null
+		if (Dungeon.hero != null && !resistsDegrade() && Dungeon.hero.buff( Degrade.class ) != null
 			&& (isEquipped( Dungeon.hero ) || Dungeon.hero.belongings.contains( this ))) {
 			return Degrade.reduceLevel(level());
 		} else {
