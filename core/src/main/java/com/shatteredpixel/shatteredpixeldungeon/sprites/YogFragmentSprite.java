@@ -18,6 +18,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ChampionStrike;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.YogFragment;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Beam;
 import com.shatteredpixel.shatteredpixeldungeon.effects.MagicMissile;
+import com.shatteredpixel.shatteredpixeldungeon.levels.DimensionBossLevel;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
 import com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonTilemap;
@@ -75,7 +76,7 @@ public class YogFragmentSprite extends MobSprite implements ChampionStrike.Lungi
 
 	private boolean dashing = false;
 	private boolean thrustStrong = false;
-	private float ghostTimer = 0;
+	private float ghostTimer = 0, ghostFrame = -1;
 	private boolean slashFx = false;
 	private boolean slamFx = false;
 	private int dieFx = -1;
@@ -107,7 +108,10 @@ public class YogFragmentSprite extends MobSprite implements ChampionStrike.Lungi
 
 	public YogFragmentSprite() {
 		super();
-		great();
+		//칸에 놓이지 않는 그림(공격 단추 등)도 지금 모습으로
+		YogFragment now = Dungeon.level instanceof DimensionBossLevel ? ((DimensionBossLevel) Dungeon.level).fragment() : null;
+		if (now != null && now.human()) human();
+		else great();
 		play( idle );
 	}
 
@@ -287,7 +291,7 @@ public class YogFragmentSprite extends MobSprite implements ChampionStrike.Lungi
 	@Override
 	public void link( Char ch ) {
 		super.link( ch );
-		if (ch instanceof YogFragment && ((YogFragment) ch).human()) transform( true );
+		if (ch instanceof YogFragment) transform( ((YogFragment) ch).human() );
 
 		thrustBack = makeEmitter( Mote.THRUST, 0.05f );
 		thrustFront = makeEmitter( Mote.THRUST, 0.05f );
@@ -362,7 +366,9 @@ public class YogFragmentSprite extends MobSprite implements ChampionStrike.Lungi
 		if (dashing && motion != null){
 			float p = motion.elapsed / motion.interval;
 			if (p > DASH_HOLD && curAnim == dashStart) play( dashLoop );
-			if (p > DASH_HOLD){
+			//맨 뒤에 끼워 넣으면 이 그림이 한 칸 밀려 같은 프레임에 다시 불림: 프레임마다 한 번만 셈 (안 그러면 느린 기기에서 끝없이 돎)
+			if (p > DASH_HOLD && ghostFrame != Game.timeTotal){
+				ghostFrame = Game.timeTotal;
 				ghostTimer -= Game.elapsed;
 				if (ghostTimer <= 0){
 					ghostTimer = 0.035f;

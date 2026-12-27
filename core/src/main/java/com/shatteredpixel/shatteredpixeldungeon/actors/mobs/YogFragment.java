@@ -105,6 +105,7 @@ public class YogFragment extends Mob implements ChampionStrike.Struck {
 
 	private int move = -1, last = -1;
 	private int rest = 2;            //다음 기술까지 남은 턴
+	private boolean spent = false;   //막 터뜨림: 한 턴은 숨을 고름 (피한 영웅이 되받아칠 틈)
 	private int combo = 0;           //이어지는 박자
 	private int aimAt = -1;          //겨눈 자리 (그림이 바라볼 곳)
 	private boolean slant = false;   //십자 참격: 빗금 차례인지
@@ -314,6 +315,14 @@ public class YogFragment extends Mob implements ChampionStrike.Struck {
 			enemy = h;
 			target = h.pos;
 		}
+
+		//막 터뜨린 참에는 바로 베지 않음 (피한 자리가 곁이어도)
+		if (spent && combo <= 0){
+			spent = false;
+			spend( TICK );
+			return true;
+		}
+		spent = false;
 
 		//이어지는 박자
 		if (combo > 0 && see){
@@ -571,6 +580,7 @@ public class YogFragment extends Mob implements ChampionStrike.Struck {
 	//터지는 순간의 그림
 	@Override
 	public void onStrike( boolean hit, int from ){
+		spent = true;
 		if (hit && Dungeon.hero != null){
 			Statistics.qualifiedForBossChallengeBadge = false;
 			if (Statistics.bossScores.length > 5) Statistics.bossScores[5] -= 100;
