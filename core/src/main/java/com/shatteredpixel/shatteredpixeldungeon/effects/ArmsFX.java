@@ -81,9 +81,9 @@ public class ArmsFX extends Image {
 		new ArmsFX( kind + turn, at, dx < 0, dy < 0 );
 	}
 
-	//떨어진 적을 꿰뚫는 찌르기 (저격의 활과 같은 가는 은빛 창)
+	//떨어진 적을 꿰뚫는 찌르기 (가는 은빛 창)
 	public static void thrust( CharSprite from, CharSprite to ){
-		if (seen( to ) && from != null) ArcaneBowFX.formHit( SpiritBow.Form.SNIPER, from.center(), to, false );
+		if (seen( to ) && from != null) ArcaneBowFX.thrust( from.center(), to );
 	}
 
 	public static void ring( int kind, CharSprite at ){

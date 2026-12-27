@@ -3,7 +3,7 @@
  * '영혼의 마법궁'의 이펙트 3판 (12-25): 명중이 중심 — 몸을 꿰뚫은 빛의 창, 꿰인 자리의 마법진, 나간 쪽으로 튀는 수정 조각
  *  화살·꼬리·명중·맞는 순간이 모두 같은 줄(쏜 이 몸 가운데 → 마지막 적 몸 가운데) 위에 놓임
  *  그림은 방향마다 따로 찍혀 있고(0~90도 17줄) 나머지는 뒤집어 씀 — 돌리지 않으므로 도트가 깨지지 않음
- *  원래 영혼의 활과 변형한 활 셋(저격·생명·표적)의 소소한 화살 꼬리와 명중도 여기서 (effects/bow_hits.png, bow_arrows.py)
+ *  원래 영혼의 활의 소소한 화살 꼬리와 명중도 여기서 (effects/bow_hits.png, bow_arrows.py). 변형한 활 셋(저격·생명·표적)은 BowFX
  *  effects/arcane_hit·arcane_crit·arcane_shot.png — 원작 도트와 같은 굵기 1배 (tools/art-src/thrower/arcane_fx.py)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -36,22 +36,23 @@ public class ArcaneBowFX extends Image {
 	private static final float NOCK = 8f;        //화살 한가운데가 쏜 이 몸 가운데에서 이만큼 앞에서 출발
 	private static final float HEAD = 9f;        //화살 한가운데에서 촉까지
 
-	private static final int ROWS = 17;          //0~90도
+	static final int ROWS = 17;          //0~90도
 
 	private final int row, size, count;
 	private final float dur;
 	private float time = 0;
 	private boolean glow = true;
+	private float wait = 0;
 
-	private ArcaneBowFX( String tex, int size, int count, float dur, PointF at, float dx, float dy ){
+	ArcaneBowFX( String tex, int size, int count, float dur, PointF at, float dx, float dy ){
 		this( tex, rowOf( dx, dy ), size, count, dur, at, dx, dy );
 	}
 
-	private static int rowOf( float dx, float dy ){
+	static int rowOf( float dx, float dy ){
 		return Math.round( (float) Math.toDegrees( Math.atan2( Math.abs( dy ), Math.abs( dx ) ) ) / 90f * (ROWS - 1) );
 	}
 
-	private ArcaneBowFX( String tex, int row, int size, int count, float dur, PointF at, float dx, float dy ){
+	ArcaneBowFX( String tex, int row, int size, int count, float dur, PointF at, float dx, float dy ){
 		super( tex );
 		this.row = row;
 		this.size = size;
@@ -69,9 +70,27 @@ public class ArcaneBowFX extends Image {
 		frame( f * size, row * size, size, size );
 	}
 
+	//빛 섞기로 덧그리지 않음
+	ArcaneBowFX plain(){
+		glow = false;
+		return this;
+	}
+
+	//이만큼 뒤에 나타남 (초)
+	ArcaneBowFX delay( float seconds ){
+		wait = seconds;
+		visible = seconds <= 0;
+		return this;
+	}
+
 	@Override
 	public void update(){
 		super.update();
+		if (wait > 0){
+			wait -= Game.elapsed;
+			if (wait > 0) return;
+			visible = true;
+		}
 		time += Game.elapsed;
 		int f = (int) (time / dur);
 		if (f >= count) killAndErase();
@@ -112,38 +131,30 @@ public class ArcaneBowFX extends Image {
 
 	private static final int SPIRIT_ROW = 19;    //bow_hits.png에서 원래 활의 명중이 시작하는 줄
 
-	//활의 명중 (작게): 원래 활 = 화살이 스치며 흩어지는 옅은 영혼 빛 몇 조각, 저격 = 화살 쪽으로 가는 은빛 창(치명타는 별빛을 더함), 생명 = 꽃잎과 잎이 톡, 표적 = 과녁이 조여듦
+	//활의 명중: 원래 활 = 화살이 스치며 흩어지는 옅은 영혼 빛 몇 조각, 변형한 활 셋은 BowFX
 	public static void formHit( SpiritBow.Form form, PointF from, CharSprite target, boolean crit ){
+		if (BowFX.has( form )){
+			BowFX.hit( form, from, target, crit );
+			return;
+		}
 		PointF at = target.center();
 		float dx = at.x - from.x, dy = at.y - from.y;
-		switch (form){
-			case SPIRIT:
-				new ArcaneBowFX( Assets.Effects.BOW_HITS, SPIRIT_ROW + rowOf( dx, dy ), 32, 5, 0.045f, at, dx, dy );
-				break;
-			case SNIPER:
-				new ArcaneBowFX( Assets.Effects.BOW_HITS, 32, 6, 0.035f, at, dx, dy );
-				if (crit) new ArcaneBowFX( Assets.Effects.BOW_HITS, 17, 32, 6, 0.05f, at, 1, 1 );
-				break;
-			case WARDEN:
-				Emitter e = target.centerEmitter();
-				if (e != null) e.burst( Mote.PETAL_BURST, 7 );
-				break;
-			case THROWER:
-				new ArcaneBowFX( Assets.Effects.BOW_HITS, 18, 32, 7, 0.045f, at, 1, 1 ).glow = false;
-				break;
-		}
+		new ArcaneBowFX( Assets.Effects.BOW_HITS, SPIRIT_ROW + rowOf( dx, dy ), 32, 5, 0.045f, at, dx, dy );
 	}
 
-	//활의 화살 꼬리
+	//떨어진 적을 꿰뚫는 가는 은빛 창 (동양풍 무기의 찌르기)
+	public static void thrust( PointF from, CharSprite target ){
+		PointF at = target.center();
+		new ArcaneBowFX( Assets.Effects.BOW_HITS, 32, 6, 0.035f, at, at.x - from.x, at.y - from.y );
+	}
+
+	//원래 영혼의 활의 화살 꼬리 (변형한 활의 길은 BowFX.loose)
 	public static Emitter formTrail( SpiritBow.Form form ){
+		if (form != SpiritBow.Form.SPIRIT) return null;
 		Trail t = new Trail();
-		switch (form){
-			case SPIRIT:  t.step = 5f; t.pour( Mote.WISP, 1000f ); return t;
-			case SNIPER:  t.step = 2f; t.pour( Mote.STEEL, 1000f ); return t;
-			case WARDEN:  t.step = 6f; t.pour( Mote.PETAL, 1000f ); return t;
-			case THROWER: t.step = 4f; t.pour( Mote.MARK, 1000f );  return t;
-			default:      return null;
-		}
+		t.step = 5f;
+		t.pour( Mote.WISP, 1000f );
+		return t;
 	}
 
 	//쏘는 순간: 활 앞의 작은 섬광
@@ -284,48 +295,6 @@ public class ArcaneBowFX extends Image {
 				m.color( index % 3 == 0 ? 0xD8FFFF : 0x99FFFF );
 				m.big = 1;
 				m.opacity = 0.6f;
-			}
-		};
-		//저격의 활: 곧고 가는 은빛 줄
-		public static final Emitter.Factory STEEL = new Emitter.Factory() {
-			@Override
-			public void emit( Emitter emitter, int index, float x, float y ) {
-				Mote m = (Mote) emitter.recycle( Mote.class );
-				m.reset( x, y, 0.16f, 0, 0 );
-				m.color( index % 3 == 0 ? 0xFFFFFF : 0xB4C6D8 );
-				m.big = 1;
-				m.opacity = 0.7f;
-			}
-		};
-		//생명의 활: 화살을 따라 드문드문 떨어지는 잎과 꽃잎
-		private static final int[] PETALS = { 0x7CD860, 0xFF9CC8, 0x4CAC44, 0xFFFFFF, 0x7CD860, 0xC49CFF };
-		private static void petal( Emitter emitter, int color, float x, float y, float life, float spread, float rise ){
-			Mote m = (Mote) emitter.recycle( Mote.class );
-			m.reset( x, y, life, spread, rise );
-			m.color( color );
-			m.acc.set( 0, 34 );
-			m.opacity = 0.9f;
-		}
-		public static final Emitter.Factory PETAL = new Emitter.Factory() {
-			@Override
-			public void emit( Emitter emitter, int index, float x, float y ) {
-				petal( emitter, PETALS[index % PETALS.length], x, y, Random.Float( 0.45f, 0.75f ), 5, -5 );
-			}
-		};
-		public static final Emitter.Factory PETAL_BURST = new Emitter.Factory() {
-			@Override
-			public void emit( Emitter emitter, int index, float x, float y ) {
-				petal( emitter, PETALS[index % PETALS.length], x, y, Random.Float( 0.5f, 0.8f ), Random.Float( 14, 26 ), -14 );
-			}
-		};
-		//표적의 활: 붉고 흰 점선
-		public static final Emitter.Factory MARK = new Emitter.Factory() {
-			@Override
-			public void emit( Emitter emitter, int index, float x, float y ) {
-				Mote m = (Mote) emitter.recycle( Mote.class );
-				m.reset( x, y, 0.26f, 0, 0 );
-				m.color( index % 2 == 0 ? 0xF04C40 : 0xFFF4EC );
-				m.opacity = 0.8f;
 			}
 		};
 

@@ -82,6 +82,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		list.add( new Sc( "p03_bows", 3, null, false, "bows" ) );
 		list.add( new Sc( "p03_bowfx", 3, null, false, "bowfx" ) );
 		list.add( new Sc( "p03_devbow", 3, null, false, "devbow" ) );
+		list.add( new Sc( "p03_bow3", 3, null, false, "bow3" ) );
 		list.add( new Sc( "p03_arms", 3, null, false, "arms" ) );
 		list.add( new Sc( "p03_synth", 3, null, false, "synth" ) );
 		list.add( new Sc( "p03_relic", 3, null, false, "relic" ) );
@@ -124,7 +125,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		SPDSettings.intro( false );
 		SPDSettings.language( Languages.KOREAN );
 		SPDSettings.challenges( Challenges.INVERTED_DUNGEON );
-		if (!list.isEmpty() && list.get( 0 ).kind.matches( "city|champ|dark|trick|book|start|shop|coin|msub|thrower|bows|bowfx|devbow|arms|synth|relic|wands|oil|oilshop|joseon|vmonkey|robe|text|magus|water|manapot|mageelem|knight|twin|knightpx|dev|lag|splash|anotherui|powers|omens|arts4|evo|market|rift" )){ cfg.setWindowedMode( 675, 1500 ); SPDSettings.put( SPDSettings.KEY_FULLSCREEN, false ); SPDSettings.scale( 5 ); SPDSettings.interfaceSize( 0 ); }   //세로 휴대폰 화면 (135x300칸)
+		if (!list.isEmpty() && list.get( 0 ).kind.matches( "city|champ|dark|trick|book|start|shop|coin|msub|thrower|bows|bowfx|bow3|devbow|arms|synth|relic|wands|oil|oilshop|joseon|vmonkey|robe|text|magus|water|manapot|mageelem|knight|twin|knightpx|dev|lag|splash|anotherui|powers|omens|arts4|evo|market|rift" )){ cfg.setWindowedMode( 675, 1500 ); SPDSettings.put( SPDSettings.KEY_FULLSCREEN, false ); SPDSettings.scale( 5 ); SPDSettings.interfaceSize( 0 ); }   //세로 휴대폰 화면 (135x300칸)
 		else cfg.setWindowedMode( 900, 720 );
 		cfg.disableAudio( true );
 		new Lwjgl3Application( new AutoPlay(), cfg );
@@ -175,7 +176,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 			if (!list.isEmpty() && list.get( 0 ).kind.matches( "arts4|evo" )){ GamesInProgress.selectedClass = HeroClass.TAMER; openHero( HeroClass.TAMER ); AnotherMode.selected = list.get( 0 ).name.contains( "summon" ); }
 			SPDSettings.experiment( !list.isEmpty() && list.get( 0 ).kind.equals( "dev" ) );
 			if (!list.isEmpty() && list.get( 0 ).kind.equals( "coin" )) GamesInProgress.selectedClass = HeroClass.GAMBLER;
-			if (!list.isEmpty() && list.get( 0 ).kind.matches( "thrower|bows|bowfx" )) GamesInProgress.selectedClass = HeroClass.HUNTRESS;
+			if (!list.isEmpty() && list.get( 0 ).kind.matches( "thrower|bows|bowfx|bow3" )) GamesInProgress.selectedClass = HeroClass.HUNTRESS;
 			if (!list.isEmpty() && list.get( 0 ).kind.matches( "vlance|vmonkey|vedge" )) GamesInProgress.selectedClass = HeroClass.VAMPIRE;
 			if (!list.isEmpty() && list.get( 0 ).kind.matches( "oil|oilshop" )) GamesInProgress.selectedClass = HeroClass.ROGUE;
 			if (!list.isEmpty() && list.get( 0 ).kind.matches( "arms|synth|relic|joseon" )) GamesInProgress.selectedClass = HeroClass.DUELIST;
@@ -889,6 +890,24 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		if (xs == ++k){ line3( h, XD[0] ); for (Mob m : row3){ m.destroy(); m.sprite.killAndErase(); } slow = 0.15f; film( "empty", 12 ); bw.knockArrow().cast( h, row3[2].pos ); waitUntil += 4000; return; }
 		if (xs == ++k){ live = 0; row3 = null; setForm( com.shatteredpixel.shatteredpixeldungeon.items.weapon.SpiritBow.Form.SPIRIT ); slow = 0.3f; film( "evolve", 14 ); bw.become( h, com.shatteredpixel.shatteredpixeldungeon.items.weapon.SpiritBow.Form.ARCANE ); waitUntil += 4000; return; }
 		if (xs == ++k){ live = 0; slow = 1f; log( "FX 끝 차례=" + h.ready ); return; }
+		next();
+	}
+
+	//변형한 활 셋의 이펙트 (12-28): 활마다 네 방향, 저격은 치명타도. 멀리·가까이, 빈 곳, 연달아 쏘기
+	static final int[][] B3 = { { -4, 0, 8, 0 }, { -3, -3, 5, 4 }, { 0, -4, 0, 7 }, { 4, 3, -7, -4 }, { -1, 0, 1, 0 } };
+	void bow3Step( Hero h ) throws Exception {
+		waitUntil = System.currentTimeMillis() + 700; xs++; int k = 0; h.HP = h.HT;
+		com.shatteredpixel.shatteredpixeldungeon.items.weapon.SpiritBow.Form[] fs = { com.shatteredpixel.shatteredpixeldungeon.items.weapon.SpiritBow.Form.SNIPER, com.shatteredpixel.shatteredpixeldungeon.items.weapon.SpiritBow.Form.SNIPER, com.shatteredpixel.shatteredpixeldungeon.items.weapon.SpiritBow.Form.WARDEN, com.shatteredpixel.shatteredpixeldungeon.items.weapon.SpiritBow.Form.THROWER };
+		int f = bc / 5, d = bc % 5;
+		if (xs == ++k){ Gdx.graphics.setWindowedMode( 1500, 1100 ); waitUntil += 4000; return; }
+		if (xs == ++k){ h.STR = 20; arena( h ); com.watabou.noosa.Camera.main.zoom( 6 ); bw = ThrowerBelt.bow(); bc = 0; return; }
+		if (xs == ++k){ setForm( fs[f] ); h.lvl = f == 1 ? 100 : 1; h.updateHT( true ); com.shatteredpixel.shatteredpixeldungeon.effects.BowFX.preload( fs[f] ); foes( h, 1, false, 100000 ); h.pos = at( B3[d][0], B3[d][1] ); h.sprite.place( h.pos ); am[0].pos = at( B3[d][0] + B3[d][2], B3[d][1] + B3[d][3] ); am[0].sprite.place( am[0].pos ); Dungeon.observe(); GameScene.updateFog(); return; }
+		if (xs == ++k){ slow = 0.12f; film( "b" + f + d, 16 ); bw.knockArrow().cast( h, am[0].pos ); waitUntil += 5500; return; }
+		if (xs == ++k){ live = 0; slow = 1f; log( "BOW3 " + bw.form() + (f == 1 ? "(치명타)" : "") + " " + d + " 체력 " + am[0].HP + buffsOf( am[0] ) + " 차례=" + h.ready ); if (++bc < 20) xs -= 3; else { bc = 10; h.lvl = 1; } return; }
+		//빈 곳과 연달아 쏘기: 남은 이펙트가 없는지
+		if (xs == ++k){ setForm( fs[bc / 5] ); foes( h, 1, false, 100000 ); slow = 0.15f; film( "e" + bc / 5, 8 ); bw.knockArrow().cast( h, at( 4, 3 ) ); waitUntil += 3500; return; }
+		if (xs == ++k){ live = 0; slow = 1f; am[0].pos = at( 3, 0 ); am[0].sprite.place( am[0].pos ); for (int i = 0; i < 3; i++) ((MissileSprite) h.sprite.parent.recycle( MissileSprite.class )).reset( h.sprite.center(), am[0].sprite.center(), bw.knockArrow(), null ); film( "r" + bc / 5, 4 ); waitUntil += 1500; return; }
+		if (xs == ++k){ live = 0; int left = 0; Field ef = GameScene.class.getDeclaredField( "effects" ); ef.setAccessible( true ); Field sf = GameScene.class.getDeclaredField( "scene" ); sf.setAccessible( true ); Field mf = Group.class.getDeclaredField( "members" ); mf.setAccessible( true ); for (Object o : (ArrayList) mf.get( ef.get( sf.get( null ) ) )) if (o != null && ((Gizmo) o).exists && o.getClass().getName().contains( "BowFX" )) left++; log( "BOW3 연달아 " + bw.form() + " 남은 이펙트 " + left ); bc += 5; if (bc < 20) xs -= 3; return; }
 		next();
 	}
 
@@ -1664,6 +1683,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		if (s.kind.equals( "thrower" )){ throwStep( h ); return; }
 		if (s.kind.equals( "bows" )){ bowStep( h ); return; }
 		if (s.kind.equals( "bowfx" )){ bowFxStep( h ); return; }
+		if (s.kind.equals( "bow3" )){ bow3Step( h ); return; }
 		if (s.kind.equals( "devbow" )){ devBowStep( h ); return; }
 		if (s.kind.equals( "arms" )){ armsStep( h ); return; }
 		if (s.kind.equals( "synth" )){ synthStep( h ); return; }

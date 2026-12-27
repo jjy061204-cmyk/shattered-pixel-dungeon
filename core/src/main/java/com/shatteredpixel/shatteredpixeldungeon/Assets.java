@@ -32,7 +32,16 @@ public class Assets {
 		public static final String ARCANE_HIT = "effects/arcane_hit.png";
 		public static final String ARCANE_CRIT = "effects/arcane_crit.png";
 		public static final String ARCANE_SHOT = "effects/arcane_shot.png";
-		public static final String BOW_HITS = "effects/bow_hits.png";       //저격의 활·표적의 활 명중
+		public static final String BOW_HITS = "effects/bow_hits.png";       //원래 영혼의 활의 명중과 동양풍 무기의 가는 찌르기
+		//모드: 사냥꾼의 전직 활 셋 (tools/art-src/thrower/bow_fx.py)
+		public static final String BOW_SHOT        = "effects/bow/shot.png";
+		public static final String BOW_BITS        = "effects/bow/bits.png";
+		public static final String BOW_SNIPER      = "effects/bow/sniper_hit.png";
+		public static final String BOW_SNIPER_CRIT = "effects/bow/sniper_crit.png";
+		public static final String BOW_SNIPER_RING = "effects/bow/sniper_ring.png";
+		public static final String BOW_WARDEN      = "effects/bow/warden_hit.png";
+		public static final String BOW_THROWER     = "effects/bow/thrower_hit.png";
+		public static final String BOW_THROWER_AIM = "effects/bow/thrower_aim.png";
 		public static final String ARMS_FX      = "effects/arms_fx.png"; //모드: 동양풍 무기·합성 장비의 타격 이펙트 (tools/art-src/eastern/fx.py)
 		public static final String DRAGON_FLAME = "effects/dragon_flame.png";   //모드: 고룡의 불길 혀
 		public static final String DRAGON_SWIPE = "effects/dragon_swipe.png";   //모드: 고룡의 할퀴기·꼬리 휩쓸기
