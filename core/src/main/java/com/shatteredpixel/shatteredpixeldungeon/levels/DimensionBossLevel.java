@@ -172,11 +172,32 @@ public class DimensionBossLevel extends Level {
 		}
 	}
 
-	//벽이 무너지면 화면을 한 단계 넓게 (그 뒤로는 손으로 바꾼 대로)
-	public void widen(){
-		if (!fenced || Camera.main == null) return;
-		float z = Camera.main.zoom;
-		if (z > 2 && z > PixelScene.minZoom) Camera.main.zoom( z - 1 );
+	//싸우는 동안 화면을 넓게: 짧은 쪽으로 tiles 타일이 들어오게 물러남 (그 뒤로 손으로 바꾸면 바꾼 대로). 싸움이 끝나면 되돌림
+	public static final float WIDE_ROOM = 10f, WIDE_OPEN = 12.5f;
+	private static float zoomWas = 0;
+
+	public void widen( final float tiles ){
+		if (!fenced) return;
+		Game.runOnRenderThread( new Callback() {
+			@Override
+			public void call() {
+				if (Camera.main == null || !(Game.scene() instanceof GameScene)) return;
+				float z = Math.max( Math.max( 2, PixelScene.minZoom ), (float) Math.floor( Math.min( Game.width, Game.height ) / (tiles * DungeonTilemap.SIZE) ) );
+				if (z >= Camera.main.zoom) return;
+				if (zoomWas <= 0) zoomWas = Camera.main.zoom;
+				Camera.main.zoom( z );
+			}
+		} );
+	}
+
+	private void narrow(){
+		Game.runOnRenderThread( new Callback() {
+			@Override
+			public void call() {
+				if (zoomWas > 0 && Camera.main != null && Camera.main.zoom < zoomWas) Camera.main.zoom( zoomWas );
+				zoomWas = 0;
+			}
+		} );
 	}
 
 	public void playLevelMusicLater(){
@@ -638,6 +659,8 @@ public class DimensionBossLevel extends Level {
 			GameScene.add( f );
 		}
 		f.awaken();
+		zoomWas = 0;
+		widen( WIDE_ROOM );
 
 		PixelScene.shake( 2, 0.7f );
 		Sample.INSTANCE.play( Assets.Sounds.CURSED );
@@ -705,6 +728,7 @@ public class DimensionBossLevel extends Level {
 			for (int w = crumbled; w < 3; w++) crumbleWave( w );
 		}
 		restorePlatforms();
+		narrow();
 		for (Class<? extends Blob> c : new Class[]{ TimeField.Slow.class, TimeField.Fast.class }){
 			Blob b = blobs.get( c );
 			if (b != null) b.fullyClear();
@@ -898,6 +922,10 @@ public class DimensionBossLevel extends Level {
 			if (map[i] == Terrain.CHASM && Random.Int( fenced ? 11 : 3 ) == 0) addStars( i );
 		}
 		TimeCircle.restore();
+		if (locked && !bossDefeated){
+			zoomWas = 0;
+			widen( opened ? WIDE_OPEN : WIDE_ROOM );
+		}
 		return visuals;
 	}
 

@@ -110,7 +110,7 @@ public class FragmentShift extends Window {
 
 		while (wave < 3 && t >= T_WALL + wave * WALL_GAP){
 			level.crumbleWave( wave );
-			if (wave == 0) level.widen();
+			if (wave == 0) level.widen( DimensionBossLevel.WIDE_OPEN );
 			wave++;
 		}
 
@@ -153,7 +153,7 @@ public class FragmentShift extends Window {
 	private void finish(){
 		if (done) return;
 		done = true;
-		if (wave == 0) level.widen();
+		if (wave == 0) level.widen( DimensionBossLevel.WIDE_OPEN );
 		if (!shifted){
 			shifted = true;
 			shift( false );

@@ -3017,6 +3017,17 @@ public class AutoPlay extends ShatteredPixelDungeon {
 	//30층 요그제바 분체 (12-28): 새 배치·시야·투구 인간 → 변신 컷씬 → 큰 기사, 기술마다 예고와 터지는 그림, 피할 수 있는지, 분열, 저장
 	int fgS = 0, fgN = 0, fgHP = 0; String fgMove = ""; HashMap<String, Integer> fgSeen = new HashMap<>(); boolean fgSplit = false, fgSaved = false;
 	com.shatteredpixel.shatteredpixeldungeon.actors.mobs.YogFragment frag(){ for (Mob m : Dungeon.level.mobs) if (m instanceof com.shatteredpixel.shatteredpixeldungeon.actors.mobs.YogFragment) return (com.shatteredpixel.shatteredpixeldungeon.actors.mobs.YogFragment) m; return null; }
+	//기술을 하나씩 시켜 겨눔부터 터짐까지 찍음: 사람 0 1 2 3 6 → 변신 → 큰 기사 2 3 4 5 6 7, 자리도 바꿔 가며
+	int[][] FGP = { { 0, 0, -4, 0 }, { 0, 1, 3, 2 }, { 0, 2, 1, 1 }, { 0, 3, 3, 0 }, { 0, 6, -3, 1 }, { 0, 0, 2, -3 }, { 1, 2, 2, 1 }, { 1, 2, -2, -1 }, { 1, 3, -4, 1 }, { 1, 4, 3, 1 }, { 1, 5, 5, 1 }, { 1, 5, -1, 5 }, { 1, 6, -3, 2 }, { 1, 7, 4, 0 }, { 1, 3, 0, -6 } }; int fgP = 0;
+	void fragShow( Hero h, com.shatteredpixel.shatteredpixeldungeon.levels.DimensionBossLevel l, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.YogFragment b ) throws Exception {
+		slow = 0.4f; int w = l.width(); fgN++;
+		if (fgP >= FGP.length){ log( "FRAG 보여 주기 끝 문제 " + pBad ); finishAll(); return; }
+		int[] p = FGP[fgP / 1]; if (p[0] == 1 && b.human()){ b.HP = b.HT / 2 + 5; film( "shift", 130 ); b.damage( 20, h ); h.rest( false ); waitUntil = System.currentTimeMillis() + 2000; return; }
+		if (fgSplit){ if (com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ChampionStrike.pending( b ) || fgHP-- > 0){ h.rest( false ); waitUntil = System.currentTimeMillis() + 900; return; } fgSplit = false; live = 0; fgP++; waitUntil = System.currentTimeMillis() + 1200; return; }
+		int bp = l.centerCell() + (fgP % 2 == 0 ? 0 : -w), hp = bp + p[2] + p[3] * w; if (!l.passable[hp]) hp = l.centerCell() + w * 3; b.pos = bp; b.sprite.place( bp ); warp( h, l, hp ); com.watabou.noosa.Camera.main.snapTo( b.sprite.center() );
+		Field f = b.getClass().getDeclaredField( "move" ); f.setAccessible( true ); f.setInt( b, p[1] ); f = b.getClass().getDeclaredField( "rest" ); f.setAccessible( true ); f.setInt( b, 4 ); f = b.getClass().getDeclaredField( "combo" ); f.setAccessible( true ); f.setInt( b, 0 ); f = Mob.class.getDeclaredField( "enemy" ); f.setAccessible( true ); f.set( b, h );
+		Method u = b.getClass().getDeclaredMethod( "use", int.class, Char.class ); u.setAccessible( true ); boolean ok = (Boolean) u.invoke( b, p[1], h ); check( ok, "기술 " + (p[0] == 0 ? "사람 " : "기사 ") + p[1] + " 자세 " + b.stance() + strikesOf( h ) ); fgSplit = true; fgHP = 2; film( "s" + (fgP < 10 ? "0" : "") + fgP, 26 ); waitUntil = System.currentTimeMillis() + 900;
+	}
 	int fgInt( Object o, String n ) throws Exception { Field f = o.getClass().getDeclaredField( n ); f.setAccessible( true ); return f.getInt( o ); }
 	void fragStep( Hero h, Sc s ) throws Exception {
 		Level l = Dungeon.level; lastReal = System.currentTimeMillis(); if (h.buff( Hunger.class ) != null) h.buff( Hunger.class ).satisfy( 100 );
@@ -3026,22 +3037,23 @@ public class AutoPlay extends ShatteredPixelDungeon {
 			if (fgS == ++k){ riGo( 30, 771 + (tall ? 0 : 5) ); return; }
 			if (fgS == ++k){ if (lv == null){ check( false, "30층에 못 감 " + l.getClass().getSimpleName() ); finishAll(); return; } int f = 0, v = 0, r = 0; for (int c = 0; c < l.length(); c++){ if (l.map[c] == Terrain.CHASM) v++; if (l.map[c] == Terrain.CUSTOM_DECO) r++; if (l.passable[c]) f++; } check( l.width() == 35 && l.height() == 37 && r > 60, "30층 " + l.width() + "x" + l.height() + " 바닥 " + f + " 허공 " + v + " 난간 " + r ); shot( "arrive", 1 ); PathFinder.buildDistanceMap( h.pos, l.passable ); check( PathFinder.distance[lv.centerCell()] < 99, "입구에서 가운데까지 " + PathFinder.distance[lv.centerCell()] ); return; }
 			if (fgS == ++k){ warp( h, l, lv.centerCell() + l.width() * 5 ); h.next(); film( "appear", 14 ); waitUntil += 2500; return; }
-			if (fgS == ++k){ live = 0; int seen = 0; for (int c = 0; c < l.length(); c++) if (l.heroFOV[c]) seen++; check( b != null && b.human() && l.locked, "투구 인간 나타남, 보이는 칸 " + seen + " 체력 " + (b == null ? 0 : b.HP) ); taken = maxHit = trapped = dodges = 0; lastHP = h.HP; fgN = 0; return; }
+			if (fgS == ++k){ live = 0; int seen = 0; for (int c = 0; c < l.length(); c++) if (l.heroFOV[c]) seen++; check( b != null && b.human() && l.locked, "투구 인간 나타남, 보이는 칸 " + seen + " 체력 " + (b == null ? 0 : b.HP) ); taken = maxHit = trapped = dodges = 0; lastHP = h.HP; fgN = 0; fgHP = 0; return; }
 		}
 		if (top() != null && !(top() instanceof com.shatteredpixel.shatteredpixeldungeon.levels.FragmentShift)) closeAll();
 		if (lastHP > 0 && h.HP < lastHP){ int d = lastHP - h.HP; taken += d; maxHit = Math.max( maxHit, d ); log( "FRAG 맞음 " + d + " (" + fgMove + ")" ); } h.HP = lastHP = GOD; h.HT = GOD;
 		if (fgS >= 20){ //끝난 뒤
 			waitUntil = System.currentTimeMillis() + 2500; fgS++; if (fgS == 21){ int v = 0; for (int c = 0; c < l.length(); c++) if (l.map[c] == Terrain.CUSTOM_DECO) v++; check( b == null && !l.locked, "쓰러뜨림, 난간 되돌아옴 " + v ); shot( "won", 1 ); return; } log( "FRAG 문제 " + pBad ); finishAll(); return; }
 		if (b == null){ fgS = 20; waitUntil = System.currentTimeMillis() + 3000; return; }
+		if (s.name.endsWith( "1" )){ fragShow( h, lv, b ); return; }
 		turns++; fgN++; slow = 0.5f; waitUntil = System.currentTimeMillis() + 60; int hp = b.HP;
 		String mv = b.human() ? "h" : "g"; int m = fgInt( b, "move" ); boolean pend = com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ChampionStrike.pending( b ); fgMove = mv + m;
-		if (pend){ String key = mv + m + (m == 4 ? (fgInt( b, "combo" ) > 0 ? "a" : "b") : ""); int n = fgSeen.containsKey( key ) ? fgSeen.get( key ) : 0; fgSeen.put( key, n + 1 ); if (n == 0){ shot( "aim_" + key, 1 ); film( "do_" + key, 12 ); } }
+		if (pend){ String key = mv + m + (m == 4 ? (fgInt( b, "combo" ) > 0 ? "a" : "b") : ""); int n = fgSeen.containsKey( key ) ? fgSeen.get( key ) : 0; fgSeen.put( key, n + 1 ); if (n == 0) shot( "aim_" + key, 1 ); }
 		else if (live > 0 && System.currentTimeMillis() - live > 2500) live = 0;
 		if (fgN % 25 == 0) log( "FRAG t" + fgN + " " + (b.human() ? "사람" : "기사") + " 체력 " + b.HP + " 받은 피해 " + taken + " 피함 " + dodges + " 갇힘 " + trapped + " 쓴 기술 " + fgSeen + (b.splitting() ? " 분열중" : "") );
 		//저장했다 이어 하기 (사람 모습일 때 한 번)
 		if (!fgSaved && fgN == 30){ fgSaved = true; fgHP = b.HP; reload(); return; }
 		if (fgSaved && fgHP > 0){ check( b.human() && b.HP == fgHP && l.locked == false || b.HP == fgHP, "이어 하기: 체력 " + fgHP + "→" + b.HP + " 사람=" + b.human() + " 잠김=" + l.locked ); l.locked = true; shot( "again", 1 ); fgHP = 0; }
-		if (b.human() && fgN > 110 || b.human() && fgSeen.size() >= 4 && fgN > 60){ log( "FRAG 변신 t" + fgN ); film( "shift", 60 ); b.damage( b.HP, h ); fgN = 200; h.rest( false ); waitUntil += 9000; return; }
+		if (b.human() && fgN > 110 || b.human() && fgSeen.size() >= 4 && fgN > 60){ log( "FRAG 변신 t" + fgN ); film( "shift", 130 ); b.damage( b.HP, h ); fgN = 200; h.rest( false ); waitUntil += 9000; return; }
 		if (fgN == 201){ check( !b.human() && lv.isOpened() && !b.breaking(), "변신 끝: 큰 기사 " + !b.human() + " 벽 무너짐 " + lv.isOpened() + " 자리 " + (b.pos == lv.centerCell()) ); live = 0; int seen = 0; for (int c = 0; c < l.length(); c++) if (l.heroFOV[c]) seen++; log( "FRAG 보이는 칸 " + seen + "/" + l.length() + " 배율 " + com.watabou.noosa.Camera.main.zoom ); shot( "great", 1 ); }
 		if (!b.human() && !fgSplit && fgN > 330){ fgSplit = true; log( "FRAG 분열 받은 피해 " + taken ); b.damage( b.HP, h ); h.rest( false ); film( "split", 10 ); return; }
 		if (b.splitting()){ for (Mob q : l.mobs.toArray( new Mob[0] )) if (q instanceof com.shatteredpixel.shatteredpixeldungeon.actors.mobs.BossEcho && fgN % 6 == 0){ q.damage( 9999, h ); break; } h.rest( false ); return; }
