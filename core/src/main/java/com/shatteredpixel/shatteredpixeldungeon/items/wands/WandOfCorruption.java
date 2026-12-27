@@ -157,6 +157,17 @@ public class WandOfCorruption extends Wand {
 	protected void onCorrupted( Mob enemy ){
 	}
 
+	//더 이상 새로 영향을 줄 수 없는 적을 맞혔을 때 (나락의 마법 막대는 걸려 있는 디버프를 연장함). 할 일이 있었으면 참
+	protected boolean exhausted( Mob enemy ){
+		return false;
+	}
+
+	//이 막대가 거는 디버프인지
+	protected static boolean inflicts( Buff b ){
+		Float minor = MINOR_DEBUFFS.get( b.getClass() ), major = MAJOR_DEBUFFS.get( b.getClass() );
+		return minor != null && minor > 0 || major != null && major > 0;
+	}
+
 	//모드: 한 적을 타락시키거나 디버프를 거는 본래의 판정 (나락의 마법 막대가 둘레의 적에게도 씀)
 	protected void corrupt( Mob enemy ){
 		if (enemy instanceof DwarfKing){
@@ -239,7 +250,7 @@ public class WandOfCorruption extends Wand {
 	private void corruptEnemy( Mob enemy ){
 		//cannot re-corrupt or doom an enemy, so give them a major debuff instead
 		if(enemy.buff(Corruption.class) != null || enemy.buff(Doom.class) != null){
-			GLog.w( Messages.get(this, "already_corrupted") );
+			if (!exhausted( enemy )) GLog.w( Messages.get(this, "already_corrupted") );
 			return;
 		}
 		

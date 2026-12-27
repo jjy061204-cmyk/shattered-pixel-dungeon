@@ -17,6 +17,8 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.AbyssTouch;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Corruption;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.FlavourBuff;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Paralysis;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Roots;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
 import com.shatteredpixel.shatteredpixeldungeon.effects.AbyssFlood;
@@ -24,6 +26,7 @@ import com.shatteredpixel.shatteredpixeldungeon.effects.FloatingText;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.EastArm;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.MagesStaff;
 import com.shatteredpixel.shatteredpixeldungeon.mechanics.Ballistica;
+import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 import com.watabou.noosa.Camera;
@@ -63,6 +66,23 @@ public class WandOfAbyss extends WandOfCorruption {
 	protected void onCorrupted( Mob enemy ) {
 		Corruption c = enemy.buff( Corruption.class );
 		if (c != null) c.deep = true;
+	}
+
+	//더 걸 것이 없는 적(이미 파멸이나 타락에 빠진 적)에게는 걸려 있는 디버프를 모두 연장함. 처음 거는 시간의 세 배까지 (마비는 처음 시간으로 되돌리기만)
+	@Override
+	@SuppressWarnings("unchecked")
+	protected boolean exhausted( Mob enemy ) {
+		float add = 6 + buffedLvl()*3;
+		boolean any = false;
+		for (Buff b : enemy.buffs()){
+			if (!(b instanceof FlavourBuff) || !inflicts( b )) continue;
+			float more = Math.min( add, (b instanceof Paralysis ? 1 : 3)*add - b.cooldown() );
+			if (more <= 0) continue;
+			Buff.affect( enemy, (Class<? extends FlavourBuff>) b.getClass(), more );
+			any = true;
+		}
+		if (any && enemy.sprite != null && enemy.sprite.visible) enemy.sprite.showStatus( 0xC060FF, Messages.get( this, "prolonged" ) );
+		return any;
 	}
 
 	@Override

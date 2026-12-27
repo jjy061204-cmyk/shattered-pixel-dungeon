@@ -26,6 +26,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Roots;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.enchantments.Blooming;
 import com.shatteredpixel.shatteredpixeldungeon.levels.Terrain;
 import com.shatteredpixel.shatteredpixeldungeon.effects.ArcaneBowFX;
+import com.shatteredpixel.shatteredpixeldungeon.effects.BowFX;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Flare;
 import com.shatteredpixel.shatteredpixeldungeon.mechanics.Ballistica;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite;
@@ -186,6 +187,7 @@ public class SpiritBow extends Weapon {
 			ArcaneBowFX.ascend( hero.sprite.center() );
 		} else {
 			Sample.INSTANCE.play( Assets.Sounds.EVOKE );
+			BowFX.preload( to );
 			if (to == Form.WARDEN) hero.sprite.emitter().burst( LeafParticle.GENERAL, 16 );
 			else ArcaneBowFX.motes( hero.sprite, 16 );
 		}
@@ -554,6 +556,10 @@ public class SpiritBow extends Weapon {
 			return form == Form.ARCANE;
 		}
 
+		public Form form(){
+			return form;
+		}
+
 		@Override
 		public int image() {
 			switch (form){
@@ -815,8 +821,8 @@ public class SpiritBow extends Weapon {
 				user.sprite.zap(cell);
 				((MissileSprite) user.sprite.parent.recycle(MissileSprite.class)).
 						reset(user.sprite.center(),
-								//모드: 마법궁은 이펙트와 같은 줄로
-								arcane() ? new PointF( to.x, to.y ) : DungeonTilemap.raisedTileCenterToWorld( cell ),
+								//모드: 마법궁과 변형한 활은 이펙트와 같은 줄로
+								arcane() ? new PointF( to.x, to.y ) : BowFX.has( form ) && enemy.sprite != null ? enemy.sprite.center() : DungeonTilemap.raisedTileCenterToWorld( cell ),
 								this,
 								new Callback() {
 									@Override
