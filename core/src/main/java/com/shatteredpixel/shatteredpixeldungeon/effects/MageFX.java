@@ -168,6 +168,44 @@ public class MageFX {
 		GameScene.effectGizmo( g );
 	}
 
+	//바닥에서 튀어 올라 다른 칸에 내려앉음. up: 솟는 높이
+	public static void hop( final FxSheet fx, int from, int to, final float up, final float seconds, final int color, final Callback then ){
+		final PointF a = floor( from ), b = floor( to );
+		final SheetFX im = new SheetFX( fx ).at( a ).loop();
+		final Emitter dust = new Emitter();
+		Group g = new Group(){
+			private float t = 0;
+			private boolean told = false;
+			@Override
+			public void update(){
+				super.update();
+				t += Game.elapsed;
+				float p = Math.min( 1f, t / seconds ), x = a.x + (b.x - a.x) * p, y = a.y + (b.y - a.y) * p - up * 4 * p * (1f - p);
+				im.at( x, y );
+				dust.pos( x - 2, y - 2, 4, 4 );
+				Mote.tint = color;
+				if (p < 1f) return;
+				if (!told){
+					told = true;
+					dust.on = false;
+					if (then != null) then.call();
+				}
+				//내려앉은 자리의 별이 떠오르는 동안 겹쳐 사라짐
+				float left = 1f - (t - seconds) / 0.25f;
+				im.alpha( Math.max( 0, left ) );
+				if (left <= 0 && !dust.alive) killAndErase();
+			}
+			@Override
+			public boolean isVisible(){ return visible; }
+		};
+		dust.autoKill = true;
+		dust.pos( a.x - 2, a.y - 2, 4, 4 );
+		dust.pour( Mote.TRAIL, 0.04f );
+		g.add( dust );
+		g.add( im );
+		GameScene.effectGizmo( g );
+	}
+
 	// ── 번개 한 줄기: 원작의 번개 그대로, 끝에 불티
 	public static void zap( PointF from, PointF to ){
 		GameScene.effectGizmo( new Lightning( new PointF( from.x, from.y ), new PointF( to.x, to.y ), null ) );

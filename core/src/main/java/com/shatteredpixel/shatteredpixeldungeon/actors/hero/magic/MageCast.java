@@ -1211,6 +1211,25 @@ public class MageCast {
 
 		public static void clear( Hero hero ){ Buff.detach( hero, Constellation.class ); }
 
+		//별이 튕겨 나가 놓일 가까운 빈 바닥: 두 타일 떨어진 곳부터, 되도록 영웅에게 보이는 곳 (없으면 -1)
+		static int aside( Hero hero, int from ){
+			final int w = Dungeon.level.width();
+			ArrayList<Integer> stars = of( hero ), near = new ArrayList<>();
+			for (int seen = 1; seen >= 0; seen--) for (int d : new int[]{ 2, 1, 3 }){
+				near.clear();
+				for (int y = -d; y <= d; y++) for (int x = -d; x <= d; x++){
+					if (Math.max( Math.abs( x ), Math.abs( y ) ) != d) continue;
+					int cx = from % w + x, cy = from / w + y, c = cx + cy * w;
+					if (cx < 1 || cy < 1 || cx > w - 2 || cy > Dungeon.level.height() - 2) continue;
+					if (Dungeon.level.solid[c] || Dungeon.level.pit[c] || stars.contains( c ) || Actor.findChar( c ) != null) continue;
+					if (seen == 1 && !Dungeon.level.heroFOV[c]) continue;
+					if (new Ballistica( from, c, Ballistica.STOP_TARGET | Ballistica.STOP_SOLID ).collisionPos == c) near.add( c );
+				}
+				if (!near.isEmpty()) return Random.element( near );
+			}
+			return -1;
+		}
+
 		private void redraw(){
 			if (sky == null) fx( true );
 			else sky.set( cells, edges( cells ) );
@@ -1310,7 +1329,7 @@ public class MageCast {
 		}
 	}
 
-	//별똥별: 빈 자리에도 떨어뜨릴 수 있고, 떨어진 자리에 별이 남음
+	//별똥별: 빈 자리에도 떨어뜨릴 수 있고, 떨어진 자리에 별이 남음. 이미 별이 뜬 자리면 그 별은 새로 빛나고, 떨어진 별은 가까운 빈 자리로 튕겨 나가 놓임 (12-27, 사용자 요청)
 	private static void starfall( final Hero hero, final int cell ){
 		Sample.INSTANCE.play( Assets.Sounds.CHARGEUP, 0.6f, 1.8f );
 		final PointF at = MageFX.middle( cell );
@@ -1321,8 +1340,21 @@ public class MageCast {
 				Sample.INSTANCE.play( Assets.Sounds.HIT_MAGIC, 1f, 1.3f );
 				Char ch = Actor.findChar( cell );
 				if (foe( ch )) hurt( hero, ch, MageSpell.STARFALL, 1f );
+				final int aside = Constellation.of( hero ).contains( cell ) ? Constellation.aside( hero, cell ) : -1;
 				Constellation.raise( hero, cell );
-				done( hero );
+				if (aside == -1){
+					done( hero );
+					return;
+				}
+				MageFX.hop( FxSheet.C_SKY, cell, aside, 18, 0.36f, School.STAR.color, new Callback() {
+					@Override
+					public void call(){
+						MageFX.play( FxSheet.C_GLINT, MageFX.floor( aside ) );
+						Sample.INSTANCE.play( Assets.Sounds.HIT_MAGIC, 0.5f, 1.8f );
+						Constellation.raise( hero, aside );
+						done( hero );
+					}
+				} );
 			}
 		} );
 	}
