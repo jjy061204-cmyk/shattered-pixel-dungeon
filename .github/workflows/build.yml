@@ -2,57 +2,15 @@ name: Fuzz check
 on: [push]
 permissions:
   contents: write
+  actions: read
 jobs:
-  build:
-    runs-on: ubuntu-latest
-    timeout-minutes: 25
-    outputs:
-      jobs: ${{ steps.j.outputs.jobs }}
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
-        with: { distribution: temurin, java-version: 17, cache: gradle }
-      - run: chmod +x gradlew; for k in 1 2 3; do ./gradlew -q desktop:fuzzDist > build.txt 2>&1 && break; tail -60 build.txt; grep -q "429" build.txt || exit 1; sleep 60; done; ls fzlib | wc -l; du -sh fzlib
-      - uses: actions/upload-artifact@v4
-        with: { name: fzlib, path: fzlib, retention-days: 3 }
-      - id: j
-        run: echo "jobs=$(cat fz_jobs.json)" >> $GITHUB_OUTPUT
-  run:
-    needs: build
-    runs-on: ubuntu-latest
-    timeout-minutes: 75
-    strategy:
-      fail-fast: false
-      matrix:
-        job: ${{ fromJson(needs.build.outputs.jobs) }}
-    steps:
-      - uses: actions/setup-java@v4
-        with: { distribution: temurin, java-version: 17 }
-      - run: for k in 1 2 3; do sudo apt-get update -q && sudo apt-get install -y -q xvfb libgl1-mesa-dri libgl1 libglx-mesa0 && break; sleep 20; done
-      - uses: actions/download-artifact@v4
-        with: { name: fzlib, path: fzlib }
-      - env:
-          C: ${{ matrix.job.c }}
-          MIN: ${{ matrix.job.m }}
-          SEED: ${{ github.run_id }}
-        run: |
-          export LIBGL_ALWAYS_SOFTWARE=1; mkdir -p ap; end=$((SECONDS+MIN*60)); k=0; P=com.shatteredpixel.shatteredpixeldungeon
-          export CLASSPATH="$PWD/fzlib/*"; J="java -Xmx3g -Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8"
-          if [ "${C:0:2}" = "A " ]; then timeout $((MIN*60)) xvfb-run -a -s "-screen 0 2100x1600x24" $J $P.AutoPlay "${C:2}" > ap/log.txt 2>&1 || true
-          else while [ $SECONDS -lt $end ]; do k=$((k+1)); timeout 600 xvfb-run -a -s "-screen 0 1000x1000x24" $J $P.Fuzz $C 6 $((SEED%1000000*100+k)) 2>&1 | grep -v --line-buffered "^   log " >> ap/log.txt || true; sleep 2; done; fi
-          rm -rf ap/save; tail -3 ap/log.txt; if [ $(stat -c %s ap/log.txt) -gt 6000000 ]; then head -c 5000000 ap/log.txt > ap/l2; tail -c 900000 ap/log.txt >> ap/l2; mv ap/l2 ap/log.txt; fi
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with: { name: "r_${{ matrix.job.n }}", path: ap, retention-days: 3 }
   collect:
-    needs: run
-    if: always()
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
-        with: { pattern: "r_*", path: res }
+        with: { pattern: "r_*", path: res, run-id: "52190315165", github-token: "${{ github.token }}" }
       - run: |
-          rm -rf ap; mkdir ap; mv res/* ap/ || true; du -sh ap
+          rm -rf ap; mkdir ap; for d in res/r_*; do n=$(basename $d); mkdir -p ap/$n; cp $d/log.txt ap/$n/ || true; ls $d > ap/$n/files.txt; for f in $(ls $d | grep -E 'fz_bug|trapped' | head -12); do cp $d/$f ap/$n/; done; done; du -sh ap
           git config user.name check; git config user.email check@example.com
           git add -A -f ap; git commit -qm "점검 결과 [skip ci]"; git push -q origin HEAD:${{ github.ref_name }}
