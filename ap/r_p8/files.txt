@@ -1,0 +1,3 @@
+fz_bug1_0.png
+fz_bug2_0.png
+log.txt
