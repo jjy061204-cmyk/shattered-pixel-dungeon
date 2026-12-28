@@ -24,6 +24,7 @@ package com.shatteredpixel.shatteredpixeldungeon;
 public class Assets {
 
 	public static class Effects {
+		public static final String LIBRARY_SHELF = "effects/library_shelf.png";   //모드: 미끄러지는 서가 한 칸
 		public static final String DRAGON_FX = "effects/dragon_fx.png";
 		//영혼의 마법궁
 		public static final String STILL_SAND     = "effects/still_sand.png";        //모드: 모래시계 '멈춘 자리' 48x48 여섯 장 (tools/art-src/collector/omens.py)
@@ -100,6 +101,10 @@ public class Assets {
 		public static final String TILES_DRAGON_NEST = "environment/tiles_dragon_nest.png";
 		public static final String WATER_DRAGON_NEST = "environment/water_dragon_nest.png";
 		public static final String DRAGON_NEST_OVERLAY = "environment/custom_tiles/dragon_nest.png";
+		//모드: 거대한 도서관
+		public static final String TILES_LIBRARY = "environment/tiles_library.png";
+		public static final String WATER_LIBRARY = "environment/water_library.png";
+		public static final String LIBRARY_PROPS = "environment/custom_tiles/library_props.png";
 		//모드: 25층 고룡 보스 방 횃불 (벽 횃불·용암 화로 기둥, 꺼짐/켜짐)
 		public static final String RIFT_FENCE   = "environment/custom_tiles/rift_fence.png";
 		public static final String DRAGON_TORCH = "environment/custom_tiles/dragon_torch.png";
@@ -502,6 +507,15 @@ public class Assets {
 		public static final String DRAGON_BOSS = "sprites/dragon_boss.png";
 		public static final String DN_BONE_TAIL  = "sprites/dn_bone_tail.png";
 		public static final String DN_EGG_NEST   = "sprites/dn_egg_nest.png";
+		//모드: 거대한 도서관의 몹과 보스
+		public static final String LIB_KEEPER    = "sprites/lib_keeper.png";
+		public static final String LIB_LIBRARIAN = "sprites/lib_librarian.png";
+		public static final String LIB_GRIMOIRE  = "sprites/lib_grimoire.png";
+		public static final String LIB_SCRIBE    = "sprites/lib_scribe.png";
+		public static final String LIB_WORM      = "sprites/lib_worm.png";
+		public static final String LIB_NEST      = "sprites/lib_nest.png";
+		public static final String LIB_WALKER    = "sprites/lib_walker.png";
+		public static final String LIB_PRIMAL    = "sprites/lib_primal.png";
 		public static final String SPAWNER  = "sprites/spawner.png";
 		public static final String TRAINING_DUMMY = "sprites/training_dummy.png";   //모드: 테스터 소환 기기의 허수아비
 		public static final String DM100    = "sprites/dm100.png";

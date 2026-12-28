@@ -914,13 +914,18 @@ public abstract class Level implements Bundlable {
 		return null;
 	}
 
+	//모드: 거대한 도서관은 화기엄금 — 바리케이드 말고는 아무것도 불에 타지 않음 (주문서도: Burning·Heap.burn)
+	private boolean fireproof( int terrain ){
+		return this instanceof FireBan && terrain != Terrain.BARRICADE;
+	}
+
 	public void buildFlagMaps() {
 		
 		for (int i=0; i < length(); i++) {
 			int flags = Terrain.flags[map[i]];
 			passable[i]     = (flags & Terrain.PASSABLE) != 0;
 			losBlocking[i]  = (flags & Terrain.LOS_BLOCKING) != 0;
-			flamable[i]     = (flags & Terrain.FLAMABLE) != 0;
+			flamable[i]     = (flags & Terrain.FLAMABLE) != 0 && !fireproof( map[i] );
 			secret[i]       = (flags & Terrain.SECRET) != 0;
 			solid[i]        = (flags & Terrain.SOLID) != 0;
 			avoid[i]        = (flags & Terrain.AVOID) != 0;
@@ -1041,7 +1046,7 @@ public abstract class Level implements Bundlable {
 		int flags = Terrain.flags[terrain];
 		passable[cell]      = (flags & Terrain.PASSABLE) != 0;
 		losBlocking[cell]   = (flags & Terrain.LOS_BLOCKING) != 0;
-		flamable[cell]      = (flags & Terrain.FLAMABLE) != 0;
+		flamable[cell]      = (flags & Terrain.FLAMABLE) != 0 && !fireproof( terrain );
 		secret[cell]        = (flags & Terrain.SECRET) != 0;
 		solid[cell]         = (flags & Terrain.SOLID) != 0;
 		avoid[cell]         = (flags & Terrain.AVOID) != 0;

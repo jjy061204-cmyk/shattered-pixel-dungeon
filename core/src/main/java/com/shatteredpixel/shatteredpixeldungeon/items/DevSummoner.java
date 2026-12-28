@@ -72,11 +72,14 @@ public class DevSummoner extends Item {
 		{ DragonNestMobs.DragonPriestess.class, DragonNestMobs.Wyvern.class, DragonNestMobs.DragonkinHunter.class,
 		  DragonNestMobs.Whelp.class, DragonNestMobs.EggNest.class, DragonNestMobs.BoneDragon.class },
 		//왕도의 기사단
-		{ com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel.RoyalKnight.class, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel.RoyalHalberdier.class, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel.RoyalCrossbow.class }
+		{ com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel.RoyalKnight.class, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel.RoyalHalberdier.class, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel.RoyalCrossbow.class },
+		//갈림길: 거대한 도서관 (21~24층)
+		{ LibraryMobs.Librarian.class, LibraryMobs.Grimoire.class, LibraryMobs.Scribe.class,
+		  LibraryMobs.Bookworm.class, LibraryMobs.WormNest.class, LibraryMobs.WalkingShelf.class }
 	};
 
 	//보스: 그 자리 소환이 되는 보스(구)와, 전용 무대가 있어야 하는 보스(그 층으로 이동)
-	public static final Class<?>[] BOSSES = { Goo.class, Tengu.class, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Archmage.class, DM300.class, DwarfKing.class, YogDzewa.class, RedDragon.class, SanctuaryColossus.class, GnollWarlord.class,
+	public static final Class<?>[] BOSSES = { Goo.class, Tengu.class, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Archmage.class, DM300.class, DwarfKing.class, YogDzewa.class, RedDragon.class, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.HeadLibrarian.class, SanctuaryColossus.class, GnollWarlord.class,
 			com.shatteredpixel.shatteredpixeldungeon.actors.mobs.VampireLord.class, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.CrystalDM300.class,
 			com.shatteredpixel.shatteredpixeldungeon.actors.mobs.YogFragment.class,
 			//왕도의 직업별 보스
@@ -106,6 +109,7 @@ public class DevSummoner extends Item {
 	public static com.shatteredpixel.shatteredpixeldungeon.levels.Routes.Halls hallsRoute( Class<?> boss ){
 		if (boss == YogDzewa.class) return com.shatteredpixel.shatteredpixeldungeon.levels.Routes.Halls.DEMON_HALLS;
 		if (boss == RedDragon.class) return com.shatteredpixel.shatteredpixeldungeon.levels.Routes.Halls.DRAGON_RUINS;
+		if (boss == com.shatteredpixel.shatteredpixeldungeon.actors.mobs.HeadLibrarian.class) return com.shatteredpixel.shatteredpixeldungeon.levels.Routes.Halls.GREAT_LIBRARY;
 		return null;
 	}
 
@@ -129,6 +133,7 @@ public class DevSummoner extends Item {
 			case 9:  return DevRemote.txt( "crystal_vein" );
 			case 10: return DevRemote.txt( "dragon_nest" );
 			case 11: return DevRemote.txt( "citadel" );
+			case 12: return DevRemote.txt( "great_library" );
 			default: return DevRemote.txt( "bosses" );
 		}
 	}

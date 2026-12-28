@@ -97,7 +97,8 @@ public abstract class ChampionEnemy extends Buff {
 		//we roll for a champion enemy even if we aren't spawning one to ensure that
 		//mobsToChampion does not affect levelgen RNG (number of calls to Random.Int() is constant)
 		Class<?extends ChampionEnemy> buffCls;
-		switch (Random.Int(6)){
+		//모드: 거대한 도서관(화기엄금)에는 불타는 강화 개체가 나오지 않음 (난수를 뽑는 횟수는 그대로)
+		switch (Dungeon.level instanceof com.shatteredpixel.shatteredpixeldungeon.levels.FireBan ? 1 + Random.Int(5) : Random.Int(6)){
 			case 0: default:    buffCls = Blazing.class;      break;
 			case 1:             buffCls = Projecting.class;   break;
 			case 2:             buffCls = AntiMagic.class;    break;

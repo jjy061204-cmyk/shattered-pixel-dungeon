@@ -382,6 +382,7 @@ public class Dungeon {
 				case 24:
 					switch (Routes.halls()){
 						case DRAGON_RUINS:        level = new DragonRuinsLevel(); break;
+						case GREAT_LIBRARY:       level = new com.shatteredpixel.shatteredpixeldungeon.levels.LibraryLevel(); break;
 						case FROZEN_ABYSS:        level = new FrozenAbyssLevel(); break;
 						case DEMON_HALLS: default: level = new HallsLevel(); break;
 					}
@@ -390,6 +391,8 @@ public class Dungeon {
 					//모드: 고룡의 둥지 루트는 붉은 고룡의 둥지
 					if (Routes.halls() == Routes.Halls.DRAGON_RUINS){
 						level = new com.shatteredpixel.shatteredpixeldungeon.levels.DragonBossLevel();
+					} else if (Routes.halls() == Routes.Halls.GREAT_LIBRARY){
+						level = new com.shatteredpixel.shatteredpixeldungeon.levels.LibraryBossLevel();
 					} else {
 						level = new HallsBossLevel();
 					}

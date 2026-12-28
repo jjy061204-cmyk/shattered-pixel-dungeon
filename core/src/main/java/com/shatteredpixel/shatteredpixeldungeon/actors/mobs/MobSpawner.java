@@ -67,6 +67,8 @@ public class MobSpawner extends Actor {
 		addRareMobs(depth, mobs);
 		//모드: 고룡의 둥지 희귀 몹 (용골 망령, 2.5%)
 		if (dragonNest( depth )) DragonNestMobs.addRare( mobs );
+		//모드: 거대한 도서관 희귀 몹 (거니는 서가, 2.5%)
+		if (library( depth )) LibraryMobs.addRare( mobs );
 		swapMobAlts(mobs);
 		Random.shuffle(mobs);
 		return mobs;
@@ -93,10 +95,17 @@ public class MobSpawner extends Actor {
 				&& com.shatteredpixel.shatteredpixeldungeon.levels.Routes.halls() == com.shatteredpixel.shatteredpixeldungeon.levels.Routes.Halls.DRAGON_RUINS;
 	}
 
+	private static boolean library( int depth ){
+		return depth >= 21 && depth <= 25 && Dungeon.branch == 0
+				&& com.shatteredpixel.shatteredpixeldungeon.levels.Routes.halls() == com.shatteredpixel.shatteredpixeldungeon.levels.Routes.Halls.GREAT_LIBRARY;
+	}
+
 	//returns a rotation of standard mobs, unshuffled.
 	private static ArrayList<Class<? extends Mob>> standardMobRotation( int depth ){
 		//모드: 갈림길 루트 '고룡의 둥지'의 지옥 (서큐버스→무녀, 악마의 눈→와이번, 전갈→용인 사냥꾼)
 		if (dragonNest( depth )) return DragonNestMobs.rotation( depth );
+		//모드: 갈림길 루트 '거대한 도서관'의 지옥 (서큐버스→잠식된 사서, 악마의 눈→살아 있는 마도서, 전갈→해골 필경사)
+		if (library( depth )) return LibraryMobs.rotation( depth );
 		//모드: 26~29층 깨어진 이차원은 층마다 하수도·감옥·광산·드워프 도시 몹 (균열에 물들어 강해짐, RiftEmpowered)
 		if (depth >= 26 && depth <= 29) return com.shatteredpixel.shatteredpixeldungeon.actors.buffs.RiftEmpowered.rotation( depth );
 		if (depth >= 26) depth = Math.min( 24, depth - 5 );

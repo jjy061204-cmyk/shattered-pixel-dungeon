@@ -46,6 +46,7 @@ public class Routes {
 	public enum Halls {
 		DEMON_HALLS( 3, true ),          //원작 지옥 (요그제바)
 		DRAGON_RUINS( 4, true ),         //고룡의 둥지: 요그제바가 잠든 고룡의 꿈을 붙잡은 흰 대리석·금빛 신전 (25층 보스는 붉은 고룡, DragonBossLevel)
+		GREAT_LIBRARY( 4, true ),        //거대한 도서관: 고대 드워프의 금서가 요그제바의 속삭임에 잠식된 서고 (25층 보스는 잠식된 도서관장, LibraryBossLevel)
 		FROZEN_ABYSS( 3, false );        //요그제바의 냉기가 지옥 불을 꺼 버린 얼어붙은 심연
 
 		public final int danger;

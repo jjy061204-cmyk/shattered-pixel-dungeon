@@ -36,7 +36,7 @@ public class RingOfCommand extends Ring {
 		buffClass = Command.class;
 	}
 
-	private static final float DMG = 1.1f, RESIST = 0.92f;
+	private static final float DMG = 1.08f, RESIST = 0.94f;
 
 	private static String attack( int lvl ){
 		return Messages.decimalFormat( "#.##", 100f * (Math.pow( DMG, lvl ) - 1f) );

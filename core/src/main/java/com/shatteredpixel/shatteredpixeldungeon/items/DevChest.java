@@ -95,6 +95,7 @@ public class DevChest extends Item {
 
 		String label( Item sample ){
 			if (sample == null) return cls.getSimpleName();
+			if (stars > 0) return Messages.titleCase( sample.name() );
 			return Messages.titleCase( form != null ? SpiritBow.formName( form ) : sample.trueName() );
 		}
 	}

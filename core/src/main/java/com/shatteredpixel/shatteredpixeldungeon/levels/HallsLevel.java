@@ -118,7 +118,7 @@ public class HallsLevel extends RegularLevel {
 	
 	@Override
 	public void create() {
-		if (!com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.on()){
+		if (!com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.on() && !(this instanceof LibraryLevel)){
 			addItemToSpawn( new Torch() );
 			addItemToSpawn( new Torch() );
 		}
@@ -192,7 +192,7 @@ public class HallsLevel extends RegularLevel {
 	@Override
 	public Group addVisuals() {
 		super.addVisuals();
-		addHallsVisuals( this, visuals );
+		if (!(this instanceof LibraryLevel)) addHallsVisuals( this, visuals );
 		return visuals;
 	}
 	

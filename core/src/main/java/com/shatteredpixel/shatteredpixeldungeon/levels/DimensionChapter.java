@@ -156,6 +156,7 @@ public class DimensionChapter {
 	public static boolean yogDefeated( Level level ){
 		//모드: 고룡의 둥지 루트는 붉은 고룡
 		if (level instanceof DragonBossLevel) return ((DragonBossLevel) level).bossDefeated();
+		if (level instanceof LibraryBossLevel) return ((LibraryBossLevel) level).bossDefeated();
 		if (!(level instanceof HallsBossLevel)) return false;
 		for (Mob m : level.mobs){
 			if (m instanceof YogDzewa && m.isAlive()) return false;
@@ -166,7 +167,7 @@ public class DimensionChapter {
 
 	private static boolean onAmuletFloor(){
 		return Dungeon.branch == 0 && Dungeon.depth == AMULET_DEPTH
-				&& (Dungeon.level instanceof HallsBossLevel || Dungeon.level instanceof DragonBossLevel);
+				&& (Dungeon.level instanceof HallsBossLevel || Dungeon.level instanceof DragonBossLevel || Dungeon.level instanceof LibraryBossLevel);
 	}
 
 	//보스의 전리품 하나를 쓰러진 자리(아뮬렛) 곁의 빈칸에 떨어뜨림
@@ -205,7 +206,8 @@ public class DimensionChapter {
 				amuletSpawned = true;
 				return;
 			}
-			int cell = Dungeon.level instanceof DragonBossLevel
+			int cell = Dungeon.level instanceof LibraryBossLevel ? ((LibraryBossLevel) Dungeon.level).bossCell()
+					: Dungeon.level instanceof DragonBossLevel
 					? ((DragonBossLevel) Dungeon.level).bossCell()
 					: ((HallsBossLevel) Dungeon.level).bossCell();
 			spawnAmulet( Dungeon.level, cell );

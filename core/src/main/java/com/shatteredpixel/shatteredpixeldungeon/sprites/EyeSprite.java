@@ -114,6 +114,11 @@ public class EyeSprite extends MobSprite {
 		super.play(anim);
 	}
 
+	//모드: 변종마다 다른 빛줄기
+	protected Beam ray( com.watabou.utils.PointF from, com.watabou.utils.PointF to ){
+		return new Beam.DeathRay( from, to );
+	}
+
 	@Override
 	public void zap( int pos ) {
 		zapPos = pos;
@@ -127,9 +132,9 @@ public class EyeSprite extends MobSprite {
 		if (anim == zap) {
 			idle();
 			if (Actor.findChar(zapPos) != null){
-				parent.add(new Beam.DeathRay(center(), Actor.findChar(zapPos).sprite.center()));
+				parent.add(ray(center(), Actor.findChar(zapPos).sprite.center()));
 			} else {
-				parent.add(new Beam.DeathRay(center(), DungeonTilemap.raisedTileCenterToWorld(zapPos)));
+				parent.add(ray(center(), DungeonTilemap.raisedTileCenterToWorld(zapPos)));
 			}
 			Sample.INSTANCE.play( Assets.Sounds.RAY );
 			((Eye)ch).deathGaze();

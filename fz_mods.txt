@@ -102,6 +102,8 @@ com.shatteredpixel.shatteredpixeldungeon.actors.mobs.GnollScout
 com.shatteredpixel.shatteredpixeldungeon.actors.mobs.GnollWarlord
 com.shatteredpixel.shatteredpixeldungeon.actors.mobs.GooSpawn
 com.shatteredpixel.shatteredpixeldungeon.actors.mobs.GrailAltar
+com.shatteredpixel.shatteredpixeldungeon.actors.mobs.HeadLibrarian
+com.shatteredpixel.shatteredpixeldungeon.actors.mobs.LibraryMobs
 com.shatteredpixel.shatteredpixeldungeon.actors.mobs.RedDragon
 com.shatteredpixel.shatteredpixeldungeon.actors.mobs.RelicPhantoms
 com.shatteredpixel.shatteredpixeldungeon.actors.mobs.RuneSentinel
@@ -169,6 +171,7 @@ com.shatteredpixel.shatteredpixeldungeon.effects.MageFX
 com.shatteredpixel.shatteredpixeldungeon.effects.PhantomRun
 com.shatteredpixel.shatteredpixeldungeon.effects.RiftSlash
 com.shatteredpixel.shatteredpixeldungeon.effects.SheetFX
+com.shatteredpixel.shatteredpixeldungeon.effects.ShelfFX
 com.shatteredpixel.shatteredpixeldungeon.effects.SkillFx
 com.shatteredpixel.shatteredpixeldungeon.effects.SpiritAura
 com.shatteredpixel.shatteredpixeldungeon.effects.SpiritMissile
@@ -500,12 +503,15 @@ com.shatteredpixel.shatteredpixeldungeon.levels.DragonBossLevel
 com.shatteredpixel.shatteredpixeldungeon.levels.DragonIntro
 com.shatteredpixel.shatteredpixeldungeon.levels.DragonNest
 com.shatteredpixel.shatteredpixeldungeon.levels.DragonRuinsLevel
+com.shatteredpixel.shatteredpixeldungeon.levels.FireBan
 com.shatteredpixel.shatteredpixeldungeon.levels.FragmentShift
 com.shatteredpixel.shatteredpixeldungeon.levels.FrozenAbyssLevel
 com.shatteredpixel.shatteredpixeldungeon.levels.GnollEmpire
 com.shatteredpixel.shatteredpixeldungeon.levels.GnollEmpireBossLevel
 com.shatteredpixel.shatteredpixeldungeon.levels.GnollEmpireLevel
 com.shatteredpixel.shatteredpixeldungeon.levels.InvertedStartLevel
+com.shatteredpixel.shatteredpixeldungeon.levels.LibraryBossLevel
+com.shatteredpixel.shatteredpixeldungeon.levels.LibraryLevel
 com.shatteredpixel.shatteredpixeldungeon.levels.ModernCityData
 com.shatteredpixel.shatteredpixeldungeon.levels.ModernLevel
 com.shatteredpixel.shatteredpixeldungeon.levels.Routes
@@ -529,6 +535,7 @@ com.shatteredpixel.shatteredpixeldungeon.levels.rooms.gnoll.ScrapWorkshopRoom
 com.shatteredpixel.shatteredpixeldungeon.levels.rooms.sanctuary.SanctuaryArenaRoom
 com.shatteredpixel.shatteredpixeldungeon.levels.rooms.sanctuary.SanctuaryGateRoom
 com.shatteredpixel.shatteredpixeldungeon.levels.rooms.special.DragonEggRoom
+com.shatteredpixel.shatteredpixeldungeon.levels.rooms.special.WormNestRoom
 com.shatteredpixel.shatteredpixeldungeon.mechanics.CrystalBounce
 com.shatteredpixel.shatteredpixeldungeon.sprites.ArchmageSprite
 com.shatteredpixel.shatteredpixeldungeon.sprites.CitadelSprites
@@ -546,6 +553,7 @@ com.shatteredpixel.shatteredpixeldungeon.sprites.GiantSlimeSprite
 com.shatteredpixel.shatteredpixeldungeon.sprites.GnollEmpireSprites
 com.shatteredpixel.shatteredpixeldungeon.sprites.GnollWarlordSprite
 com.shatteredpixel.shatteredpixeldungeon.sprites.GreaterSpiritSprite
+com.shatteredpixel.shatteredpixeldungeon.sprites.LibrarySprites
 com.shatteredpixel.shatteredpixeldungeon.sprites.RedDragonSprite
 com.shatteredpixel.shatteredpixeldungeon.sprites.RoseSpiritSprite
 com.shatteredpixel.shatteredpixeldungeon.sprites.SanctuaryGolemSprite
