@@ -370,6 +370,8 @@ public class DragonNestMobs {
 
 		private int tailId = -1;
 
+		public void forgetTail(){ tailId = -1; }
+
 		public BoneTail tail(){
 			if (tailId == -1) return null;
 			Actor a = Actor.findById( tailId );

@@ -150,7 +150,7 @@ public class Fuzz extends AutoPlay {
 
 	// ── 한 판의 흐름
 	Object gs; long gsAt; boolean busyNoted; int st = 0; long next, ready0 = System.currentTimeMillis(), wnd0, sessEnd, travelAt, saveAt, sceneAt; int wndHits; Window lastWnd; boolean mortal, moving; String lastScene = "";
-	int heroNo(){ if (mode.equals( "arts" )) return new int[]{ 15, 7, 13, 6, 10, 15, 13, 6, 10, 11 }[Math.max( 0, who ) % 10]; if (mode.matches( "play|mix|pick|stack" ) || mode.equals( "mortal" ) && who > 0) return who % 16; return (part + turn * 5) % 16; }
+	int heroNo(){ if (mode.equals( "arts" )) return new int[]{ 15, 7, 13, 6, 10, 15, 13, 14, 0, 11 }[Math.max( 0, who ) % 10]; if (mode.matches( "play|mix|pick|stack" ) || mode.equals( "mortal" ) && who > 0) return who % 16; return (part + turn * 5) % 16; }
 	int turn = 0; static final File CNT = new File( "ap/save/count.txt" ); int count() throws Exception { int n = 0; if (CNT.exists()){ BufferedReader r = new BufferedReader( new FileReader( CNT ) ); n = Integer.parseInt( r.readLine().trim() ); r.close(); } FileWriter w = new FileWriter( CNT ); w.write( "" + (n + 1) ); w.close(); return n; }
 	@Override void tick() throws Exception {
 		try { fuzz(); } catch (Throwable e){ while (e instanceof java.lang.reflect.InvocationTargetException && e.getCause() != null) e = e.getCause(); bug( "누름 오류", "", e ); next = System.currentTimeMillis() + 200; }
