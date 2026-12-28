@@ -177,7 +177,6 @@ public class DemonContract extends Artifact {
 		m.invertedScaled = true;
 		m.invertedXp = true;
 		m.EXP = 0;
-		m.lootChance = 0;
 		m.pos = cell;
 		Pact p = new Pact();
 		p.baseHT = m.HT;
@@ -417,7 +416,6 @@ public class DemonContract extends Artifact {
 			if (target instanceof Mob){
 				((Mob) target).tame();
 				((Mob) target).EXP = 0;
-				((Mob) target).lootChance = 0;
 			}
 			return true;
 		}
