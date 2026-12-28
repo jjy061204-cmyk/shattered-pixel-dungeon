@@ -160,6 +160,12 @@ public class BeastRide extends ArmorAbility {
 		private int uid = -1, left = 0, full = 1;
 		private Saddle saddle;
 
+		//나는 동료를 타고 있는지
+		public boolean flies(){
+			Mob m = mount();
+			return m != null && m.flying && m.HP > 0;
+		}
+
 		public Mob mount(){
 			TamingCapsule cap = TamingCapsule.get();
 			if (cap == null) return null;
@@ -222,7 +228,7 @@ public class BeastRide extends ArmorAbility {
 			Mob m = mount();
 			Hero hero = (Hero) target;
 			super.detach();
-			if (m != null && m.flying && hero.buff( Levitation.class ) == null){
+			if (m != null && m.flying && hero.buffs( Levitation.class ).isEmpty()){
 				hero.flying = false;
 				if (ShatteredPixelDungeon.scene() instanceof GameScene) Dungeon.level.occupyCell( hero );
 			}

@@ -60,12 +60,12 @@ public class Fuzz extends AutoPlay {
 		SPDSettings.intro( false ); if (!new File( "ap/save/cold.bin" ).exists()) SPDSettings.language( chance( 12 ) ? Languages.ENGLISH : Languages.KOREAN ); SPDSettings.challenges( 0 );
 		wide = (seed & 3) == 3; cfg.setWindowedMode( wide ? 1200 : 405, wide ? 540 : 900 ); SPDSettings.put( SPDSettings.KEY_FULLSCREEN, false ); SPDSettings.scale( 3 ); SPDSettings.interfaceSize( 0 );
 		cfg.disableAudio( true ); cfg.useVsync( false ); cfg.setForegroundFPS( 0 );
-		new Lwjgl3Application( new Fuzz(), cfg );
+		new Lwjgl3Application( mode.matches( "mix|pick|brew|stack" ) ? new Mix() : new Fuzz(), cfg );
 	}
 
 	// ── 기록
 	final ArrayDeque<String> hist = new ArrayDeque<>(); final HashMap<String, Integer> seenBug = new HashMap<>(); int acts, sessions, saves; final TreeMap<String, Integer> did = new TreeMap<>();
-	void note( String s ){ synchronized (hist){ hist.addLast( s ); while (hist.size() > 24) hist.removeFirst(); } }
+	void note( String s ){ synchronized (hist){ hist.addLast( s ); while (hist.size() > (mode.equals( "mix" ) ? 44 : 24)) hist.removeFirst(); } }
 	String sname( Object o ){ return o == null ? "null" : o.getClass().getName().replaceAll( ".*\\.", "" ); }
 	String where(){ try { Hero h = Dungeon.hero; return "층 " + Dungeon.depth + "/" + Dungeon.branch + " " + sname( Dungeon.level ) + " 도전 " + Dungeon.challenges + " 영웅 " + (h == null ? "-" : h.heroClass + (h.another ? "(어나더)" : "") + "/" + h.subClass + "/" + sname( h.armorAbility ) + " lv" + h.lvl + " HP" + h.HP + "/" + h.HT + " ready=" + h.ready); } catch (Throwable t){ return "?" + t; } }
 	void bug( String kind, String sum, Throwable e ){
@@ -150,7 +150,7 @@ public class Fuzz extends AutoPlay {
 
 	// ── 한 판의 흐름
 	Object gs; long gsAt; boolean busyNoted; int st = 0; long next, ready0 = System.currentTimeMillis(), wnd0, sessEnd, travelAt, saveAt, sceneAt; int wndHits; Window lastWnd; boolean mortal, moving; String lastScene = "";
-	int heroNo(){ if (mode.equals( "play" ) || mode.equals( "mortal" ) && who > 0) return who % 16; return (part + turn * 5) % 16; }
+	int heroNo(){ if (mode.matches( "play|mix|pick|stack" ) || mode.equals( "mortal" ) && who > 0) return who % 16; return (part + turn * 5) % 16; }
 	int turn = 0; static final File CNT = new File( "ap/save/count.txt" ); int count() throws Exception { int n = 0; if (CNT.exists()){ BufferedReader r = new BufferedReader( new FileReader( CNT ) ); n = Integer.parseInt( r.readLine().trim() ); r.close(); } FileWriter w = new FileWriter( CNT ); w.write( "" + (n + 1) ); w.close(); return n; }
 	@Override void tick() throws Exception {
 		try { fuzz(); } catch (Throwable e){ while (e instanceof java.lang.reflect.InvocationTargetException && e.getCause() != null) e = e.getCause(); bug( "누름 오류", "", e ); next = System.currentTimeMillis() + 200; }
@@ -163,6 +163,7 @@ public class Fuzz extends AutoPlay {
 	void go( int d, int b ) throws Exception { note( "이동 " + d + "/" + b ); did( "이동" ); closeAll(); if (asking()) GameScene.cancelCellSelector(); Dungeon.level.locked = false; for (Buff q : Dungeon.hero.buffs()) if (q instanceof LockedFloor) q.detach(); Level.beforeTransition(); InterlevelScene.mode = InterlevelScene.Mode.RETURN; InterlevelScene.returnDepth = d; InterlevelScene.returnBranch = b; InterlevelScene.returnPos = -1; moving = true; Game.switchScene( InterlevelScene.class ); }
 	void did( String k ){ Integer n = did.get( k ); did.put( k, n == null ? 1 : n + 1 ); }
 
+	boolean extra( Hero h ) throws Exception { return false; }   //Mix가 덮어씀
 	void fuzz() throws Exception {
 		long now = System.currentTimeMillis(); if (Game.scene() == null) return; Game.timeScale = 6f; size( now );
 		String sc = sname( Game.scene() ); if (!sc.equals( lastScene )){ lastScene = sc; sceneAt = now; }
@@ -186,7 +187,7 @@ public class Fuzz extends AutoPlay {
 		if (now > endMs){ coldSave( h ); return; }
 		if (now > sessEnd){ newGame(); return; }
 		if (now > saveAt){ saveAt = now + 14000 + ri( 16000 ); if (Dungeon.level != null){ save( "이어 하기" ); return; } }
-		if (mode.equals( "items" )) itemStep( h ); else if (mode.equals( "mobs" )) mobStep( h ); else if (mode.equals( "buffs" )) buffStep( h ); else { if (now > travelAt){ travel( h, now ); return; } act( h ); }
+		if (extra( h )) ; else if (mode.equals( "items" )) itemStep( h ); else if (mode.equals( "mobs" )) mobStep( h ); else if (mode.equals( "buffs" )) buffStep( h ); else { if (now > travelAt){ travel( h, now ); return; } act( h ); }
 	}
 	void save( String how ) throws Exception { note( "저장하고 이어 하기" ); did( "저장" ); Dungeon.saveAll(); before = state(); loadHow = how; moving = true; resume = true; Game.switchScene( TitleScene.class ); } boolean resume = false;
 	//아예 껐다 켜기: 끝날 때 저장해 두고 다음 실행이 이어 받아 견줌
@@ -199,10 +200,10 @@ public class Fuzz extends AutoPlay {
 
 	// ── 준비
 	void arriveAt( Hero h ) throws Exception {
-		long now = System.currentTimeMillis(); next = now + 120; if (st == 1){ st = 2; setup( h ); travelAt = now + 1500; saveAt = now + 20000 + ri( 15000 ); sessEnd = now + (mode.matches( "items|mobs|buffs" ) ? 240000 : mortal ? 100000 : 170000); if (mode.matches( "items|mobs|buffs" )) go( 3 + ri( 2 ), 0 ); return; }
+		long now = System.currentTimeMillis(); next = now + 120; if (st == 1){ st = 2; setup( h ); travelAt = now + 1500; saveAt = now + 20000 + ri( 15000 ); sessEnd = now + (mode.matches( "items|mobs|buffs|pick" ) ? 240000 : mode.matches( "brew|stack" ) ? 9000000 : mortal ? 100000 : 170000); if (mode.equals( "mix" )){ int[] D = { 3, 4, 8, 13, 18, 23, 27 }; go( D[ri( InvertedDungeon.on() ? 6 : 7 )], 0 ); } else if (mode.matches( "items|mobs|buffs|pick|brew|stack" )) go( 3 + ri( 2 ), 0 ); return; }
 		if (mode.matches( "play|levels|mortal" )) Arrays.fill( Dungeon.level.mapped, true ); }
 	void setup( Hero h ) throws Exception {
-		int[] LV = { 1, 6, 12, 14, 20, 24, 30, 30 }; int L = mode.matches( "boss|items|mobs|buffs" ) ? 30 : LV[ri( LV.length )]; while (h.lvl < L) h.earnExp( h.maxExp(), Fuzz.class ); h.STR = 25; Dungeon.gold = 20000; Dungeon.energy = 200; closeAll();
+		int[] LV = { 1, 6, 12, 14, 20, 24, 30, 30 }; int L = mode.matches( "boss|items|mobs|buffs|pick|brew|stack" ) || mode.equals( "mix" ) && chance( 70 ) ? 30 : LV[ri( LV.length )]; while (h.lvl < L) h.earnExp( h.maxExp(), Fuzz.class ); h.STR = 25; Dungeon.gold = 20000; Dungeon.energy = 200; closeAll();
 		HeroSubClass[] subs = h.heroClass.subClasses(); if (L >= 12 && subs.length > 0){ TengusMask m = new TengusMask(); m.collect(); m.execute( h, "WEAR" ); closeAll(); HeroSubClass s = subs[(turn + part) % subs.length]; note( "전직 " + s ); did( "전직 " + s ); m.choose( s ); }
 		if (h.belongings.armor == null){ Armor a = new PlateArmor(); a.identify(); h.belongings.armor = a; a.activate( h ); }
 		if (L >= 20){ ArmorAbility[] ab = h.heroClass.armorAbilities(); KingsCrown k = new KingsCrown(); k.collect(); set( null, Item.class, "curUser", h ); ArmorAbility a = chance( 8 ) ? new com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.Ratmogrify() : ab[(turn + part + (turn + part) / Math.max( 1, subs.length )) % ab.length]; note( "갑옷 능력 " + sname( a ) ); did( "갑옷 " + sname( a ) ); k.upgradeArmor( h, h.belongings.armor, a ); }

@@ -476,6 +476,9 @@ abstract public class MissileWeapon extends Weapon {
 		//at 100 uses, items just last forever.
 		if (usages >= 100f) return 0;
 
+		//한 번은 쓸 수 있음 (원작 4.0.4)
+		if (usages < 1f) return 100;
+
 		if (useRoundingInDurabilityCalc){
 			usages = Math.round(usages);
 			//add a tiny amount to account for rounding error for calculations like 1/3

@@ -253,6 +253,13 @@ public abstract class Actor implements Bundlable {
 		}
 	}
 
+	//앞서 넘긴 차례를 도로 거둠 (그 뒤에 스스로 next()를 부를 것). 분쇄 연타와 시간 정지가 겹칠 때 씀 (원작 4.0.4)
+	public void cancelNext(){
+		if (current == null){
+			current = this;
+		}
+	}
+
 	public static boolean processing(){
 		return current != null;
 	}

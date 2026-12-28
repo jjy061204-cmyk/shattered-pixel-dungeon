@@ -126,8 +126,10 @@ public class Golem extends Mob {
 		selfTeleCooldown--;
 		enemyTeleCooldown--;
 		if (teleporting){
+			//자리를 정한 뒤 층이 바뀌었을 수도 있으므로 언제나 새로 고름 (원작 4.0.4에서 고친 것)
+			target = Dungeon.level.randomDestination(this);
 			((GolemSprite)sprite).teleParticles(false);
-			if (Actor.findChar(target) == null && Dungeon.level.openSpace[target]) {
+			if (target != -1 && Actor.findChar(target) == null && Dungeon.level.openSpace[target]) {
 				ScrollOfTeleportation.appear(this, target);
 				selfTeleCooldown = InvertedDungeon.mild( this ) ? 60 : 30;   //모드: 뒤집힌 던전 초반
 			} else {
@@ -152,6 +154,7 @@ public class Golem extends Mob {
 		for (int i : PathFinder.NEIGHBOURS8){
 			if (Dungeon.level.passable[pos + i]
 				&& Actor.findChar(pos+i) == null
+				&& (Dungeon.level.openSpace[pos+i] || !Char.hasProp(enemy, Property.LARGE))
 				&& Dungeon.level.trueDistance(pos+i, enemy.pos) > Dungeon.level.trueDistance(bestPos, enemy.pos)){
 				bestPos = pos+i;
 			}

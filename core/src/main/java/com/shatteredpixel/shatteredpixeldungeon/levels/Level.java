@@ -670,14 +670,18 @@ public abstract class Level implements Bundlable {
 		//time freeze effects need to resolve their pressed cells before transitioning
 		TimekeepersHourglass.timeFreeze timeFreeze = Dungeon.hero.buff(TimekeepersHourglass.timeFreeze.class);
 		if (timeFreeze != null) timeFreeze.disarmPresses();
-		Swiftthistle.TimeBubble timeBubble = Swiftthistle.TimeBubble.of(Dungeon.hero);
-		if (timeBubble != null) timeBubble.disarmPresses();
+		//시간 거품과 외골격의 가동이 함께 걸려 있을 수 있음
+		for (Swiftthistle.TimeBubble timeBubble : Dungeon.hero.buffs(Swiftthistle.TimeBubble.class)) timeBubble.disarmPresses();
 
 		//iron stomach and challenge arena do not persist between floors
 		Talent.WarriorFoodImmunity foodImmune = Dungeon.hero.buff(Talent.WarriorFoodImmunity.class);
 		if (foodImmune != null) foodImmune.detach();
 		ScrollOfChallenge.ChallengeArena arena = Dungeon.hero.buff(ScrollOfChallenge.ChallengeArena.class);
 		if (arena != null) arena.detach();
+		//결투가의 결투 (원작 4.0.4에서 고친 것: 층을 옮기면 상대 없이 남았음)
+		com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.duelist.Challenge.DuelParticipant duel
+				= Dungeon.hero.buff(com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.duelist.Challenge.DuelParticipant.class);
+		if (duel != null) duel.detach();
 		//awareness also doesn't, honestly it's weird that it's a buff
 		Awareness awareness = Dungeon.hero.buff(Awareness.class);
 		if (awareness != null) awareness.detach();
@@ -1625,7 +1629,8 @@ public abstract class Level implements Bundlable {
 
 	public boolean invalidHeroPos( int tile ){
 		int flags = Terrain.flags[map[tile]];
-		return (flags & Terrain.PASSABLE) != 0 && (flags & Terrain.AVOID) != 0;
+		//원작 4.0.4에서 고친 것: 예전에는 거꾸로 물어서 벽 속으로 돌아오는 일이 드물게 있었음
+		return (flags & Terrain.PASSABLE) == 0 && (flags & Terrain.AVOID) == 0;
 	}
 
 	//returns true if the input is a valid tile within the level

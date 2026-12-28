@@ -12,7 +12,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17, cache: gradle }
-      - run: chmod +x gradlew; for k in 1 2 3; do ./gradlew -q desktop:fuzzDist > build.txt 2>&1 && break; tail -60 build.txt; grep -q "429" build.txt || exit 1; sleep 60; done; ls fzlib; du -sh fzlib; V=0.8.12; M=https://repo1.maven.org/maven2/org/jacoco; mkdir -p cov; curl -sfL -o cov/agent.jar $M/org.jacoco.agent/$V/org.jacoco.agent-$V-runtime.jar; curl -sfL -o cov/cli.jar $M/org.jacoco.cli/$V/org.jacoco.cli-$V-nodeps.jar; ls -la cov; mv cov fzlib/
+      - run: chmod +x gradlew; for k in 1 2 3; do ./gradlew -q desktop:fuzzDist > build.txt 2>&1 && break; tail -60 build.txt; grep -q "429" build.txt || exit 1; sleep 60; done; ls fzlib; du -sh fzlib; V=0.8.12; M=https://repo1.maven.org/maven2/org/jacoco; mkdir -p cov; curl -sfL -o cov/agent.jar $M/org.jacoco.agent/$V/org.jacoco.agent-$V-runtime.jar; curl -sfL -o cov/cli.jar $M/org.jacoco.cli/$V/org.jacoco.cli-$V-nodeps.jar; ls -la cov; mv cov fzlib/; cp fz_mods.txt fzlib/
       - uses: actions/upload-artifact@v4
         with: { name: fzlib, path: fzlib, retention-days: 3 }
       - id: j
