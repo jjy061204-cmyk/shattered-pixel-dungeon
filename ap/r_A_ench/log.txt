@@ -1,0 +1,77 @@
+[Controllers] added manager for application, 1 managers active
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] @@ 던전의 3층으로 돌아왔다.
+[GAME] ** 당신은 진한 풀 냄새를 맡았다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 초보 탐험가 (6레벨 도달)
+AP START n03_ench 화면층=3 level=SewerLevel feel=GRASS view=8/8 lvl=6 HT=45 +1
+AP ENCH 감속의 장검 +0 발동 16.9% 옮김 0.0% 평균 턴 3.0 공격 시간 0.0 잔향 피해 0.0/20
+AP ENCH 감속의 장검 +5 발동 41.1% 옮김 0.0% 평균 턴 3.0 공격 시간 0.0 잔향 피해 0.0/20
+AP ENCH 감속의 장검 +10 발동 54.8% 옮김 0.0% 평균 턴 3.0 공격 시간 0.0 잔향 피해 0.0/20
+AP ENCH 찰나의 장검 +0 발동 0.0% 옮김 0.0% 평균 턴 0.0 공격 시간 0.89 잔향 피해 0.0/20
+AP ENCH 찰나의 장검 +5 발동 0.0% 옮김 0.0% 평균 턴 0.0 공격 시간 0.79 잔향 피해 0.0/20
+AP ENCH 찰나의 장검 +10 발동 0.0% 옮김 0.0% 평균 턴 0.0 공격 시간 0.71999997 잔향 피해 0.0/20
+AP ENCH 잔향의 장검 +0 발동 32.3% 옮김 0.0% 평균 턴 0.0 공격 시간 0.0 잔향 피해 8.0/20
+AP ENCH 잔향의 장검 +5 발동 75.2% 옮김 0.0% 평균 턴 0.0 공격 시간 0.0 잔향 피해 8.0/20
+AP ENCH 잔향의 장검 +10 발동 84.2% 옮김 0.0% 평균 턴 0.0 공격 시간 0.0 잔향 피해 8.0/20
+AP ENCH 충전의 장검 +0 발동 20.3% 옮김 0.0% 평균 턴 2.0 공격 시간 0.0 잔향 피해 0.0/20
+AP ENCH 충전의 장검 +5 발동 45.6% 옮김 0.0% 평균 턴 2.0 공격 시간 0.0 잔향 피해 0.0/20
+AP ENCH 충전의 장검 +10 발동 59.7% 옮김 0.0% 평균 턴 2.0 공격 시간 0.0 잔향 피해 0.0/20
+AP ENCH 전염의 장검 +0 발동 10.4% 옮김 21.4% 평균 턴 0.0 공격 시간 0.0 잔향 피해 0.0/20
+AP ENCH 전염의 장검 +5 발동 29.6% 옮김 58.5% 평균 턴 0.0 공격 시간 0.0 잔향 피해 0.0/20
+AP ENCH 전염의 장검 +10 발동 36.5% 옮김 74.2% 평균 턴 0.0 공격 시간 0.0 잔향 피해 0.0/20
+AP ENCH 목록 Blazing Chilling Echoing Kinetic Shocking Venomous Blooming Contagious Eldritch Elastic Energizing Lucky Projecting Slowing Unstable Vorpal Corrupting Crystal Grim Swift Vampiric
+AP CHECK 좋음 글 Slowing.name
+AP CHECK 좋음 글 Slowing.desc
+AP CHECK 좋음 글 Slowing.elestrike_desc
+AP CHECK 좋음 글 Swift.name
+AP CHECK 좋음 글 Swift.desc
+AP CHECK 좋음 글 Swift.elestrike_desc
+AP CHECK 좋음 글 Echoing.name
+AP CHECK 좋음 글 Echoing.desc
+AP CHECK 좋음 글 Echoing.elestrike_desc
+AP CHECK 좋음 글 Energizing.name
+AP CHECK 좋음 글 Energizing.desc
+AP CHECK 좋음 글 Energizing.elestrike_desc
+AP CHECK 좋음 글 Contagious.name
+AP CHECK 좋음 글 Contagious.desc
+AP CHECK 좋음 글 Contagious.elestrike_desc
+AP CHECK 좋음 예전 저장의 방어 마법 → com.shatteredpixel.shatteredpixeldungeon.items.weapon.enchantments.Slowing@144142c8
+AP FROZEN SHPD Actor Thread WAITING
+   java.base@17.0.21.1/java.lang.Object.wait(Native Method)
+   java.base@17.0.21.1/java.lang.Object.wait(Object.java:338)
+   app//com.shatteredpixel.shatteredpixeldungeon.actors.Actor.process(Actor.java:347)
+   app//com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene$3.run(GameScene.java:975)
+AP FROZEN SHPD Render Thread RUNNABLE
+   app//com.shatteredpixel.shatteredpixeldungeon.ui.RenderedTextBlock.layout(RenderedTextBlock.java:217)
+   app//com.shatteredpixel.shatteredpixeldungeon.effects.FloatingText.layout(FloatingText.java:199)
+   app//com.watabou.noosa.ui.Component.setPos(Component.java:41)
+   app//com.shatteredpixel.shatteredpixeldungeon.effects.FloatingText.push(FloatingText.java:326)
+   app//com.shatteredpixel.shatteredpixeldungeon.effects.FloatingText$1.call(FloatingText.java:301)
+   app//com.watabou.noosa.Game$1.run(Game.java:310)
+   app//com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:197)
+   app//com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+   app//com.shatteredpixel.shatteredpixeldungeon.AutoPlay.main(AutoPlay.java:138)
+AP FROZEN SHPD Actor Thread WAITING
+   java.base@17.0.21.1/java.lang.Object.wait(Native Method)
+   java.base@17.0.21.1/java.lang.Object.wait(Object.java:338)
+   app//com.shatteredpixel.shatteredpixeldungeon.actors.Actor.process(Actor.java:347)
+   app//com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene$3.run(GameScene.java:975)
+AP FROZEN SHPD Render Thread RUNNABLE
+   app//com.shatteredpixel.shatteredpixeldungeon.effects.FloatingText.layout(FloatingText.java:199)
+   app//com.watabou.noosa.ui.Component.setPos(Component.java:41)
+   app//com.shatteredpixel.shatteredpixeldungeon.effects.FloatingText.push(FloatingText.java:326)
+   app//com.shatteredpixel.shatteredpixeldungeon.effects.FloatingText$1.call(FloatingText.java:301)
+   app//com.watabou.noosa.Game$1.run(Game.java:310)
+   app//com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:197)
+   app//com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+   app//com.shatteredpixel.shatteredpixeldungeon.AutoPlay.main(AutoPlay.java:138)
