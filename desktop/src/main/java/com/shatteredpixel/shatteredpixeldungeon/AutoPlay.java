@@ -1476,7 +1476,14 @@ public class AutoPlay extends ShatteredPixelDungeon {
 			for (HeroSubClass s : c.subClasses()){ see( "전직 " + s, s.title() + s.shortDesc() + s.desc() ); tall( "전직 " + s.title(), new com.shatteredpixel.shatteredpixeldungeon.windows.WndInfoSubclass( c, s ) ); }
 			for (com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.ArmorAbility q : c.armorAbilities()){ see( "갑옷 " + q.name(), q.name() + q.shortDesc() + q.desc() ); System.out.println( "   갑옷 " + q.name() + " · " + q.shortDesc().replace( '\n', ' ' ) ); for (Talent t : q.talents()) see( "특성 " + t, t.title() + t.desc() ); } }
 			for (com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageSpell q : com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageSpell.values()) see( "마법 " + q, q.title() + q.desc( h, 3 ) ); for (com.shatteredpixel.shatteredpixeldungeon.actors.hero.sword.SwordArt q : com.shatteredpixel.shatteredpixeldungeon.actors.hero.sword.SwordArt.values()) see( "검술 " + q, q.title() + q.desc( h ) );
-			log( "TEXT 어나더 둘 문제 " + (tbad - before) ); finishAll(); }
+			log( "TEXT 어나더 둘 문제 " + (tbad - before) ); Gdx.graphics.setWindowedMode( 2000, 900 ); waitUntil += 5000; return; }
+		//가로 화면에서 두세 줄로 펴지는 창
+		if (tx == ++k){ closeAll(); as( Dungeon.hero, HeroClass.TAMER, HeroSubClass.NONE, true ); GameScene.show( new com.shatteredpixel.shatteredpixeldungeon.windows.WndTamer.WndTeach( vaultCap, bm[3], false ) ); waitUntil += 600; return; }
+		if (tx == ++k){ snap( "landteach" ); com.shatteredpixel.shatteredpixeldungeon.items.artifacts.CrimsonGrail cg = new com.shatteredpixel.shatteredpixeldungeon.items.artifacts.CrimsonGrail(); cg.identify(); as( Dungeon.hero, HeroClass.VAMPIRE, HeroSubClass.NONE, false ); GameScene.show( new com.shatteredpixel.shatteredpixeldungeon.windows.WndGrailSkills( cg, Dungeon.hero, false ) ); waitUntil += 600; return; }
+		if (tx == ++k){ snap( "landgrail" ); GameScene.show( new com.shatteredpixel.shatteredpixeldungeon.windows.WndExcaliburSeal( new Excalibur() ) ); waitUntil += 600; return; }
+		if (tx == ++k){ snap( "landexcalibur" ); String[] o = new String[9]; for (int i = 0; i < 9; i++) o[i] = "고를 것 " + (i + 1); GameScene.show( new com.shatteredpixel.shatteredpixeldungeon.windows.WndOptions( "고르기", "가로 화면에서 단추가 많은 창은 두 줄로 나뉩니다.", o ) ); waitUntil += 600; return; }
+		if (tx == ++k){ snap( "landoptions" ); GameScene.show( new com.shatteredpixel.shatteredpixeldungeon.windows.WndContract( new com.shatteredpixel.shatteredpixeldungeon.items.summoner.SummonTome() ) ); waitUntil += 600; return; }
+		if (tx == ++k){ snap( "landcontract" ); finishAll(); }
 	}
 	static class ItemSpriteOf extends com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite { ItemSpriteOf( Item i ){ super( i ); } }
 

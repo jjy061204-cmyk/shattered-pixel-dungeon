@@ -53,6 +53,6 @@ jobs:
       - uses: actions/download-artifact@v4
         with: { pattern: "r_*", path: res }
       - run: |
-          rm -rf ap; mkdir ap; for d in res/r_*; do n=$(basename $d); mkdir -p ap/$n; cp $d/log.txt ap/$n/ || true; ls $d > ap/$n/files.txt; for f in $(ls $d | grep -E 'fz_bug|trapped|p03_text_(teach|summonteach|contract|grail|excalibur|clay)_|n03_market_.*(buy|goods)|n03_frag.*info' | head -16); do cp $d/$f ap/$n/; done; done; du -sh ap
+          rm -rf ap; mkdir ap; for d in res/r_*; do n=$(basename $d); mkdir -p ap/$n; cp $d/log.txt ap/$n/ || true; ls $d > ap/$n/files.txt; for f in $(ls $d | grep -E 'fz_bug|trapped|p03_text_(land.*|teach|summonteach|contract|grail|excalibur|clay)_|n03_market_.*(buy|goods)|n03_frag.*info' | head -16); do cp $d/$f ap/$n/; done; done; du -sh ap
           git config user.name check; git config user.email check@example.com
           git add -A -f ap; git commit -qm "점검 결과 [skip ci]"; git push -q origin HEAD:${{ github.ref_name }}
