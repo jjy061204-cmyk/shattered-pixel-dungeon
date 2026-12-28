@@ -1,8 +1,0 @@
-cov.exec
-log.txt
-n03_charge_applied_0.png
-n03_charge_armor_0.png
-n03_charge_ask_0.png
-n03_charge_bag_0.png
-n03_charge_chest_0.png
-n03_charge_list_0.png

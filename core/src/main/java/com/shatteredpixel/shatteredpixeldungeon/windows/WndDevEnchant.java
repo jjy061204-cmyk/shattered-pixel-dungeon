@@ -38,6 +38,7 @@ public class WndDevEnchant extends Window {
 		IconTitle title = new IconTitle( new ItemSprite( item ), Messages.titleCase( item.name() ) );
 		title.setRect( 0, 0, w, 0 );
 		add( title );
+		resize( w, h );   //목록의 자리는 창의 자리를 보고 정해지므로 창부터
 
 		ScrollingListPane list = new ScrollingListPane();
 		add( list );
@@ -68,7 +69,6 @@ public class WndDevEnchant extends Window {
 		erase.enable( item instanceof Weapon ? ((Weapon) item).enchantment != null : ((Armor) item).glyph != null );
 		add( erase );
 
-		resize( w, h );
 		list.scrollTo( 0, 0 );
 	}
 
