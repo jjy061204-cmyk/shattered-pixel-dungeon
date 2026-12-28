@@ -73,7 +73,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		list.add( new Sc( "p03_rose", 3, null, false, "rose" ) );
 		list.add( new Sc( "p03_gear", 3, null, false, "rosegear" ) );
 		list.add( new Sc( "p03_book", 3, null, false, "book" ) );
-		list.add( new Sc( "p01_start", 1, null, false, "start" ) );
+		list.add( new Sc( "p01_start", 1, null, false, "start" ) ); More.list( list );
 		list.add( new Sc( "p06_shop", 6, null, false, "shop" ) );
 		list.add( new Sc( "p03_fairy", 3, null, false, "fairy" ) );
 		list.add( new Sc( "p03_coin", 3, null, false, "coin" ) );
@@ -1778,6 +1778,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 	void step( Hero h ) throws Exception {
 		Sc s = list.get( idx ); Level l = Dungeon.level;
 		lastReal = System.currentTimeMillis(); turns++;
+		if (More.step( this, s, h )) return;
 		if (s.kind.equals( "book" )){ bookStep( h ); return; }
 		if (s.kind.equals( "start" )){ startStep( h ); return; }
 		if (s.kind.equals( "shop" )){ shopStep( h ); return; }

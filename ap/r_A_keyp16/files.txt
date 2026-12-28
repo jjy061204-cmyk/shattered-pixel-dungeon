@@ -1,4 +1,0 @@
-cov.exec
-log.txt
-p16_key_door_0.png
-p16_key_door_1.png

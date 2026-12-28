@@ -228,7 +228,11 @@ public class InvertedDungeon {
 	private static float factor( Char ch, int stat ){
 		if (!on() || !(ch instanceof Mob) || ch instanceof NPC || ch instanceof SummonMob) return -1;
 		if (ch instanceof Ratmogrify.TransmogRat) ch = ((Ratmogrify.TransmogRat) ch).getOriginal();
-		if (ch == null || ch.buff( TamerPartner.Bond.class ) != null
+		if (ch == null) return -1;
+		//악마 계약서로 부른 악마: 영웅 레벨에 비례 (체력은 계약이 스스로 맞춤)
+		com.shatteredpixel.shatteredpixeldungeon.items.artifacts.DemonContract.Pact pact = ch.buff( com.shatteredpixel.shatteredpixeldungeon.items.artifacts.DemonContract.Pact.class );
+		if (pact != null) return stat == HP || stat == XP ? -1 : pact.factor( stat );
+		if (ch.buff( TamerPartner.Bond.class ) != null
 				|| ch.buff( AscensionChallenge.AscensionBuffBlocker.class ) != null) return -1;
 		if (ch instanceof TamedFireElemental || (ch instanceof Elemental && ((Elemental) ch).isSummonedAlly())) return -1;
 

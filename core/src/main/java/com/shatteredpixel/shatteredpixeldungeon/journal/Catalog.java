@@ -280,6 +280,7 @@ public enum Catalog {
 		RINGS.addItems(Generator.Category.RING.classes);
 
 		ARTIFACTS.addItems(Generator.Category.ARTIFACT.classes);
+		ARTIFACTS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.artifacts.DemonContract.class);   //모드: 뒤집힌 던전 전용
 
 		TRINKETS.addItems(Generator.Category.TRINKET.classes);
 

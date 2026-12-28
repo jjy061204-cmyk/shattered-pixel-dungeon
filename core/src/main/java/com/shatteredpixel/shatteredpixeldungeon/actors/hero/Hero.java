@@ -2557,6 +2557,10 @@ public class Hero extends Char {
 		if (com.shatteredpixel.shatteredpixeldungeon.items.wands.ForestWand.lifeRevive( this )){
 			return;
 		}
+		//모드: 유물수집가의 악마 계약서 — 악마가 대신 값을 치름
+		if (com.shatteredpixel.shatteredpixeldungeon.items.artifacts.DemonContract.payFor( this )){
+			return;
+		}
 		//모드: 살려 보낸 용사가 건네준 앙크
 		if (com.shatteredpixel.shatteredpixeldungeon.actors.buffs.SparedGrace.tryRevive( this )){
 			return;

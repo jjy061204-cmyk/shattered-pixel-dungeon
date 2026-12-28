@@ -33,7 +33,6 @@ public class Unstable extends Weapon.Enchantment {
 
 	private static Class<?extends Weapon.Enchantment>[] randomEnchants = new Class[]{
 			Blazing.class,
-			Blocking.class,
 			Blooming.class,
 			Chilling.class,
 			Kinetic.class,
@@ -46,7 +45,12 @@ public class Unstable extends Weapon.Enchantment {
 			Vampiric.class,
 			Venomous.class,
 			Vorpal.class,
-			Eldritch.class
+			Eldritch.class,
+			Echoing.class,
+			Slowing.class,
+			Contagious.class,
+			Energizing.class,
+			Swift.class
 	};
 
 	@Override

@@ -56,7 +56,11 @@ import com.shatteredpixel.shatteredpixeldungeon.items.weapon.curses.Sacrificial;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.curses.Wayward;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.curses.Wondrous;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.enchantments.Blazing;
-import com.shatteredpixel.shatteredpixeldungeon.items.weapon.enchantments.Blocking;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.enchantments.Contagious;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.enchantments.Echoing;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.enchantments.Energizing;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.enchantments.Slowing;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.enchantments.Swift;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.enchantments.Blooming;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.enchantments.Chilling;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.enchantments.Corrupting;
@@ -324,7 +328,8 @@ abstract public class Weapon extends KindOfWeapon {
 	
 	@Override
 	public float delayFactor( Char owner ) {
-		return baseDelay(owner) * (1f/speedMultiplier(owner));
+		//모드: 찰나의 마법부여
+		return Swift.hasten( owner, baseDelay(owner) * (1f/speedMultiplier(owner)) );
 	}
 
 	protected float baseDelay( Char owner ){
@@ -567,22 +572,22 @@ abstract public class Weapon extends KindOfWeapon {
 	public static abstract class Enchantment implements Bundlable {
 
 		public static final Class<?>[] common = new Class<?>[]{
-				Blazing.class, Chilling.class, Kinetic.class, Shocking.class, Venomous.class
+				Blazing.class, Chilling.class, Echoing.class, Kinetic.class, Shocking.class, Venomous.class
 		};
 
 		public static final Class<?>[] uncommon = new Class<?>[]{
-				Blocking.class, Blooming.class, Eldritch.class, Elastic.class,
-				Lucky.class, Projecting.class, Unstable.class, Vorpal.class
+				Blooming.class, Contagious.class, Eldritch.class, Elastic.class, Energizing.class,
+				Lucky.class, Projecting.class, Slowing.class, Unstable.class, Vorpal.class
 		};
 
 		public static final Class<?>[] rare = new Class<?>[]{
-				Corrupting.class, Crystal.class, Grim.class, Vampiric.class
+				Corrupting.class, Crystal.class, Grim.class, Swift.class, Vampiric.class
 		};
 
 		public static final float[] typeChances = new float[]{
-				50, //10% each
-				40, //5%  each
-				10  //2.5% each
+				50, //8.3% each
+				40, //4%  each
+				10  //2% each
 		};
 
 		public static final Class<?>[] curses = new Class<?>[]{

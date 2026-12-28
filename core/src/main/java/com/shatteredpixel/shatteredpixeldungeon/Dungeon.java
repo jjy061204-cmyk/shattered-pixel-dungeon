@@ -267,6 +267,7 @@ public class Dungeon {
 			SecretRoom.initForRun();
 
 			Generator.fullReset();
+			if (InvertedDungeon.on()) Generator.dropRose();
 
 		Random.resetGenerators();
 		

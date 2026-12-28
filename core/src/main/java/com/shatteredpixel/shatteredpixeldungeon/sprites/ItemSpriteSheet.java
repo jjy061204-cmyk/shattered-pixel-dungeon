@@ -439,6 +439,8 @@ public class ItemSpriteSheet {
 	public static final int RING_QUARTZ     = RINGS+9;
 	public static final int RING_AGATE      = RINGS+10;
 	public static final int RING_DIAMOND    = RINGS+11;
+	public static final int RING_TURQUOISE  = RINGS+12;  //모드: 새 반지 둘의 보석
+	public static final int RING_SUNSTONE   = RINGS+13;
 	static {
 		for (int i = RINGS; i < RINGS+16; i++)
 			assignItemRect(i, 8, 10);
@@ -1257,6 +1259,8 @@ public class ItemSpriteSheet {
 	public static final int PLANT_OIL           =                    xy(14, 56);
 	public static final int ARTIFACT_LANTERN    =                    xy(15, 56); //인도자의 랜턴 (tools/art-src/collector/lantern.py)
 	public static final int ARTIFACT_LANTERN_LIT=                    xy(16, 56); //밝힌 모습
+	public static final int ARTIFACT_CONTRACT   =                    xy(1, 64); //악마 계약서 (tools/art-src/contract/contract.py)
+	public static final int ARTIFACT_CONTRACT_LIT=                   xy(2, 64); //악마가 나와 있는 모습
 	public static final int TIER4_HOLDER        =                    xy(11, 56); //안내서의 '4티어 장비' 자리
 	public static final int ERODED_LONGSWORD    =                    xy(1, 57); //침식된 장검
 	public static final int ERODED_BATTLE_AXE   =                    xy(2, 57); //침식된 전투 도끼
@@ -1281,6 +1285,8 @@ public class ItemSpriteSheet {
 		assignItemRect( EARTH_CORE, 15, 16 );
 		assignItemRect( ABYSS_ROOT, 15, 16 );
 		assignItemRect( TIER4_HOLDER, 16, 16 );
+		assignItemRect( ARTIFACT_CONTRACT, 14, 16 );
+		assignItemRect( ARTIFACT_CONTRACT_LIT, 14, 16 );
 		assignItemRect( ARTIFACT_LANTERN, 13, 16 );
 		assignItemRect( ARTIFACT_LANTERN_LIT, 13, 16 );
 		assignItemRect( OIL_KIT, 15, 16 );
@@ -1692,6 +1698,8 @@ public class ItemSpriteSheet {
 		public static final int RING_SHARPSHOOT = RINGS+9;
 		public static final int RING_TENACITY   = RINGS+10;
 		public static final int RING_WEALTH     = RINGS+11;
+		public static final int RING_AMBUSH     = RINGS+12;  //모드
+		public static final int RING_COMMAND    = RINGS+13;
 		static {
 			assignIconRect( RING_ACCURACY,      7, 7 );
 			assignIconRect( RING_ARCANA,        7, 7 );
@@ -1705,6 +1713,8 @@ public class ItemSpriteSheet {
 			assignIconRect( RING_SHARPSHOOT,    7, 7 );
 			assignIconRect( RING_TENACITY,      6, 6 );
 			assignIconRect( RING_WEALTH,        7, 6 );
+			assignIconRect( RING_AMBUSH,        7, 7 );
+			assignIconRect( RING_COMMAND,       6, 7 );
 		}
 
 		                                                                                //16 free slots

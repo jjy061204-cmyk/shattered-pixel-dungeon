@@ -229,6 +229,7 @@ com.shatteredpixel.shatteredpixeldungeon.items.armor.VampireArmor
 com.shatteredpixel.shatteredpixeldungeon.items.armor.glyphs.SpiritGlyph
 com.shatteredpixel.shatteredpixeldungeon.items.artifacts.ClockworkExoskeleton
 com.shatteredpixel.shatteredpixeldungeon.items.artifacts.CrimsonGrail
+com.shatteredpixel.shatteredpixeldungeon.items.artifacts.DemonContract
 com.shatteredpixel.shatteredpixeldungeon.items.artifacts.FortunaCoin
 com.shatteredpixel.shatteredpixeldungeon.items.artifacts.GamblerDeck
 com.shatteredpixel.shatteredpixeldungeon.items.artifacts.GuidingLantern
@@ -380,6 +381,8 @@ com.shatteredpixel.shatteredpixeldungeon.items.quest.GolemHeart
 com.shatteredpixel.shatteredpixeldungeon.items.quest.LightDarkShard
 com.shatteredpixel.shatteredpixeldungeon.items.quest.RuneCrystal
 com.shatteredpixel.shatteredpixeldungeon.items.quest.YogRelic
+com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfAmbush
+com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfCommand
 com.shatteredpixel.shatteredpixeldungeon.items.summoner.ContractRing
 com.shatteredpixel.shatteredpixeldungeon.items.summoner.ContractSeal
 com.shatteredpixel.shatteredpixeldungeon.items.summoner.SummonScroll
@@ -400,9 +403,14 @@ com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfPrism
 com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfWorldTree
 com.shatteredpixel.shatteredpixeldungeon.items.wands.WandPart
 com.shatteredpixel.shatteredpixeldungeon.items.weapon.TrumpDeck
+com.shatteredpixel.shatteredpixeldungeon.items.weapon.enchantments.Contagious
 com.shatteredpixel.shatteredpixeldungeon.items.weapon.enchantments.Dreaming
+com.shatteredpixel.shatteredpixeldungeon.items.weapon.enchantments.Echoing
+com.shatteredpixel.shatteredpixeldungeon.items.weapon.enchantments.Energizing
 com.shatteredpixel.shatteredpixeldungeon.items.weapon.enchantments.Reverie
+com.shatteredpixel.shatteredpixeldungeon.items.weapon.enchantments.Slowing
 com.shatteredpixel.shatteredpixeldungeon.items.weapon.enchantments.SpiritEnchant
+com.shatteredpixel.shatteredpixeldungeon.items.weapon.enchantments.Swift
 com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.AceOfSpades
 com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.AdventureRecord
 com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.AkashicRecord

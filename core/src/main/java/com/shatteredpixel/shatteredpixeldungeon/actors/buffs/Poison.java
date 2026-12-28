@@ -57,6 +57,11 @@ public class Poison extends Buff implements Hero.Doom, Buff.DOTbuff {
 		left = bundle.getFloat( LEFT );
 	}
 	
+	//모드: 남은 시간
+	public float left(){
+		return left;
+	}
+
 	public void set( float duration ) {
 		this.left = Math.max(duration, left);
 		if (target != null) target.needsIncomingDOTUpdate = true;

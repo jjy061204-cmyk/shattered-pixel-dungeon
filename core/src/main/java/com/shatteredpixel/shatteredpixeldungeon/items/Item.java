@@ -752,7 +752,8 @@ public class Item implements Bundlable {
 								user.buff(Talent.LethalMomentumTracker.class).detach();
 								user.next();
 							} else {
-								user.spendAndNext(delay);
+								//모드: 찰나의 마법부여
+								user.spendAndNext( com.shatteredpixel.shatteredpixeldungeon.items.weapon.enchantments.Swift.hasten( user, delay ) );
 							}
 						}
 					});

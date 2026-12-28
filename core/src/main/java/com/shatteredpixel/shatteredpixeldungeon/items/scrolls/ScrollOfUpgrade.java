@@ -148,6 +148,12 @@ public class ScrollOfUpgrade extends InventoryScroll {
 		return item;
 	}
 	
+	//모드: 주문서 없이 강화 (뒤집힌 던전의 슬픈 유령)
+	public static Item bless( Hero hero, Item item ){
+		curUser = hero;
+		return new ScrollOfUpgrade().upgradeItem( item );
+	}
+
 	public static void upgrade( Hero hero ) {
 		hero.sprite.emitter().start( Speck.factory( Speck.UP ), 0.2f, 3 );
 	}

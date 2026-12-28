@@ -465,6 +465,9 @@ public abstract class Char extends Actor {
 			}
 			//모드: 깨어진 이차원 몹의 근접 능력 (놀 광분·수도승 연타)
 			dmg *= com.shatteredpixel.shatteredpixeldungeon.actors.buffs.RiftEmpowered.meleeFactor( this );
+			//모드: 급습의 반지 (기습 피해), 통솔의 반지 (동료의 공격)
+			dmg *= com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfAmbush.damageMultiplier( this, enemy );
+			dmg *= com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfCommand.allyDamage( this );
 			//모드: 뒤집힌 던전 후반 몬스터의 능력
 			dmg *= com.shatteredpixel.shatteredpixeldungeon.actors.buffs.InvertedGift.meleeFactor( this, enemy );
 
@@ -976,6 +979,9 @@ public abstract class Char extends Actor {
 			}
 		}
 
+		//모드: 통솔의 반지 (동료가 덜 다침)
+		damage *= com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfCommand.allyResist( this );
+
 		if (buff(PowerOfMany.PowerBuff.class) != null){
 			if (buff(LifeLinkSpell.LifeLinkSpellBuff.class) != null){
 				damage *= 0.70f - 0.05f*Dungeon.hero.pointsInTalent(Talent.LIFE_LINK);
@@ -1423,6 +1429,8 @@ public abstract class Char extends Actor {
 		float stealth = 0;
 
 		stealth += Obfuscation.stealthBoost(this, glyphLevel(Obfuscation.class));
+		//모드: 급습의 반지
+		stealth += com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfAmbush.stealthBonus(this);
 		//모드: 도박사의 은둔자 카드
 		stealth += com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ArcanaBuff.stealthBonus(this);
 
