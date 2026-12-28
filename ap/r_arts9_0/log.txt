@@ -1,0 +1,1686 @@
+AP FUZZ arts:9:9 씨앗 270927057 6.0분
+[Controllers] added manager for application, 1 managers active
+AP 이름 없는 아이템(건너뜀) HolyLance$HolyLanceVFX
+AP 이름 없는 아이템(건너뜀) GnollGeomancer$Boulder
+AP 그림 없는 몹(건너뜀) DirectableAlly
+AP 이름 없는 아이템(건너뜀) WandOfRegrowth$Dewcatcher$Seed
+AP 이름 없는 아이템(건너뜀) WandOfRegrowth$Seedpod$Seed
+AP 종류 아이템 669 몹 320 버프 421
+AP 판 1 GAMBLER 어나더 도전 0
+[GAME] @@ You descend to floor 1 of the dungeon.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge unlocked: Novice Adventurer (Reach level 6).
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge unlocked: Adept Adventurer (Reach level 12).
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge unlocked: Expert Adventurer (Reach level 18).
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge unlocked: Master Adventurer (Reach level 24).
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge unlocked: Grandmaster Adventurer (Reach level 30).
+[GAME] ++ The mask disintegrates as its power flows into you!
+[GAME] ++ Rat King's paws glow brightly as your armor transforms!
+[GAME] @@ Badge unlocked: Novice Enchanter (Acquire an item of level 3 or higher).
+[GAME] @@ Badge unlocked: Adept Enchanter (Acquire an item of level 6 or higher).
+[GAME] ++ Chip interest: you gained 7 chips.
+[GAME] @@ You return to floor 3 of the dungeon.
+[GAME] You picked up: wondrous resin.
+[GAME] You leave nothing but a clean bone.
+[GAME] @@ Badge unlocked: Duelist Unlocked! (Unlock the Duelist by equipping a tier 2 or higher weapon with no strength penalty).
+[GAME] -- Your grip involuntarily tightens around the weapon.
+[GAME] @@ You return to floor 17 of the dungeon.
+[GAME] ** You can't remove a cursed item!
+[GAME] House's eye: 1 chips refunded.
+[GAME] You got 1 3-star items.
+[GAME] @@ Badge unlocked: Expert Enchanter (Acquire an item of level 9 or higher).
+[GAME] ++ You received the master's gear case.
+[GAME] @@ Badge unlocked: Novice Treasure Hunter (Collect 250 gold in one game).
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] ++ 5-star: Otherworld Codex +2!
+[GAME] You got 1 3-star items.
+[GAME] @@ Badge unlocked: Novice Researcher (Fill in 40 catalog entries in your journal).
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] ++ You received the master's gear case.
+[GAME] You picked up: master's gear case.
+[GAME] ** The torn cards will not move for the Master.
+[GAME] That food tasted delicious!
+[GAME] ** You catch fire!
+[GAME] @@ Badge unlocked: Adept Treasure Hunter (Collect 1000 gold in one game).
+[GAME] @@ You return to floor 17 of the dungeon.
+AP BUG 저장 어긋남 | 이어 하기 가방 WondrousResin
+   뜻 앞 [at, and it's now affecting your wands.  Typically this trinket will force cursed wand effects to become neutral or positive _25%_ of the time, and will cause un] 뒤 [at, and it's now affecting your wands.  At its current level this trinket will force cursed wand effects to become neutral or positive _25%_ of the time, and wi]
+   층 17/1 VaultLevel 도전 0 영웅 GAMBLER(어나더)/EDGE_GAMBLER/Ratmogrify lv30 HP147/165 ready=true
+   앞 동작
+      창 WndTradeItem [Blazing Assassin's Blade ¶ A small wavy blade made of obsidi]
+      단추 WndTradeItem > Sell for 120g
+      창 WndBag [Sell an Item ¶ ]
+      단추 WndBag > BagTab
+      단추 WndBag > BagTab
+      창 WndBag [Sell an Item ¶ ]
+      단추 WndBag > InventorySlot JackpotCocktail
+      창 WndTradeItem [Jackpot Cocktail x4 ¶ A bright red cocktail with a cherry. B]
+      단추 WndTradeItem > Sell 1 for 20g
+      창 WndBag [Sell an Item ¶ ]
+      단추 WndBag > InventorySlot JackpotCocktail
+      창 WndTradeItem [Jackpot Cocktail x3 ¶ A bright red cocktail with a cherry. B]
+      단추 WndTradeItem > Sell all for 60g
+      창 WndBag [Sell an Item ¶ ]
+      단추 WndBag > BagTab
+      창 WndBag [Sell an Item ¶ ]
+      단추 WndBag > BagTab
+      창 WndBag [Sell an Item ¶ ]
+      단추 WndBag > BagTab
+      창 WndBag [Sell an Item ¶ ]
+      뒤로 WndBag
+      창 WndGacha [Lucky Draw ¶ 67 ¶ Pickup ¶ Otherworld Library ¶ 5-star exclu]
+      뒤로 WndGacha
+      저장하고 이어 하기
+AP    그림 bug1 저장 어긋남 | 이어 하기 가방 WondrousResin
+[GAME] ** You catch fire!
+[GAME] You got 1 3-star items.
+[GAME] House's eye: 1 chips refunded.
+[GAME] You got 1 3-star items.
+[GAME] You got 10 3-star items.
+[GAME] ** You catch fire!
+[GAME] ++ 6-star: Akashic Record +3
+[GAME] You got 9 3-star items.
+[GAME] ++ 6-star: Akashic Record +3
+[GAME] ++ 6-star: Akashic Record +3
+[GAME] ++ 5-star: Snuffed Starlight Candelabra +2!
+[GAME] You got 7 3-star items.
+[GAME] ** You catch fire!
+[GAME] House's eye: 2 chips refunded.
+[GAME] You got 10 3-star items.
+[GAME] ** You catch fire!
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] House's eye: 2 chips refunded.
+[GAME] You got 10 3-star items.
+[GAME] ++ 5-star: Unsealed Archive Plate +2!
+[GAME] House's eye: 1 chips refunded.
+[GAME] You got 9 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] ** You catch fire!
+[GAME] ** You are paralysed!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You catch fire!
+[GAME] ++ You merged an identical item: Akashic Record ·LB2 reached limit break 2!
+[GAME] You picked up: Akashic Record.
+[GAME] You picked up: broken deck.
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] @@ Badge unlocked: Expert Treasure Hunter (Collect 2500 gold in one game).
+[GAME] ** You catch fire!
+[GAME] You got 1 3-star items.
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] @@ You return to floor 17 of the dungeon.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You catch fire!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You catch fire!
+[GAME] You feel refreshed all the way through!
+[GAME] @@ Badge unlocked: Adept Researcher (Fill in 80 catalog entries in your journal).
+[GAME] ** The teleportation magic fails.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] You picked up: ruby ring.
+[GAME] Is it bread or pizza? It is gone before you can decide.
+[GAME] ++ You received the master's gear case.
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] House's eye: 1 chips refunded.
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] @@ You return to floor 17 of the dungeon.
+[GAME] ++ Chip interest: you gained 2 chips.
+[GAME] @@ You return to floor 21 of the dungeon.
+[GAME] ** The ground seems especially treacherous here.
+[GAME] You picked up: master's gear case.
+[GAME] ++ You received the master's gear case.
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] The defeated gnoll scout left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated helmed slime left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** No lingering aura is in sight.
+[GAME] ++ You received the master's gear case.
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] @@ You return to floor 21 of the dungeon.
+[GAME] ** The ground seems especially treacherous here.
+[GAME] Only a Chip Shooter can use this.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] Only a Chip Shooter can use this.
+[GAME] ** No lingering aura is in sight.
+[GAME] ** No lingering aura is in sight.
+[GAME] @@ You return to floor 12 of the dungeon.
+[GAME] ** The ground seems especially treacherous here.
+[GAME] The earth king returns to its own world.
+[GAME] A hidden guardian trap activates!
+[GAME] ** The trap emits a piercing sound that echoes throughout the dungeon!
+[GAME] @@ You return to floor 12 of the dungeon.
+[GAME] ** The ground seems especially treacherous here.
+[GAME] ** You noticed something.
+[GAME] ++ You received the master's gear case.
+[GAME] You dunk the seaweed roll in the red sauce.
+[GAME] The defeated gnoll scout left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated gnoll scout.
+[GAME] ** You can't remove a cursed item!
+[GAME] ++ Strength surges through you!
+[GAME] That food tasted delicious!
+[GAME] @@ Badge unlocked: Master Treasure Hunter (Collect 7500 gold in one game).
+[GAME] ** You have been hexed!
+[GAME] ++ You received the master's gear case.
+[GAME] You got 1 3-star items.
+[GAME] You picked up: magenta potion.
+[GAME] ** You feel fragile!
+[GAME] ** You feel weakened!
+[GAME] ** No lingering aura is in sight.
+[GAME] The defeated gnoll scout left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated gnoll scout.
+[GAME] Crispy outside, sweet and steaming inside!
+[GAME] That food tasted delicious!
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] ++ Newfound strength surges through your body, you now have 27 strength!
+[GAME] @@ Badge unlocked: Grandmaster Bodybuilder (Reach 20 base points of strength).
+[GAME] Only a Chip Shooter can use this.
+[GAME] ++ You received the master's gear case.
+[GAME] You got 1 3-star items.
+[GAME] @@ You return to floor 12 of the dungeon.
+[GAME] ** The ground seems especially treacherous here.
+[GAME] -- Royal Arbalist: "Shut your windows! Get the children inside! ...Come, then, monster!" 
+[GAME] @@ You return to floor 20 of the dungeon.
+[GAME] -- King of Dwarves: "How dare you! You have no idea what you're interfering with!" 
+[GAME] -- King of Dwarves: "Bleed for me, slave!" 
+AP 판 2 GAMBLER 어나더 도전 0
+[GAME] @@ You descend to floor 1 of the dungeon.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Novice Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Adept Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Expert Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Master Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Grandmaster Adventurer.
+[GAME] ++ The mask disintegrates as its power flows into you!
+[GAME] ++ The crown glows brightly and then disintegrates as your armor transforms!
+[GAME] @@ Badge endorsed: Adept Enchanter.
+[GAME] @@ Badge unlocked: Expert Researcher (Fill in 160 catalog entries in your journal).
+[GAME] ++ Chip interest: you gained 3 chips.
+[GAME] @@ You return to floor 3 of the dungeon.
+[GAME] ** You noticed something.
+[GAME] -- The armor constricts around you painfully.
+[GAME] ++ Chip interest: you gained 3 chips.
+[GAME] @@ You return to floor 15 of the dungeon.
+[GAME] You picked up: jackpot cocktail.
+[GAME] ++ Your wounds begin to close.
+[GAME] Soft and fragrant. Your thoughts grow calm.
+[GAME] ** You are bleeding!
+[GAME] 4-star: wand of blast wave +2
+[GAME] 4-star: seed of starflower x2
+[GAME] House's eye: 2 chips refunded.
+[GAME] You got 8 3-star items.
+[GAME] 4-star: scroll of anti-magic x3
+[GAME] 4-star: wand of blast wave +2
+[GAME] House's eye: 4 chips refunded.
+[GAME] You got 8 3-star items.
+[GAME] 4-star: Attractor Disc x3
+[GAME] House's eye: 5 chips refunded.
+[GAME] You got 9 3-star items.
+[GAME] 4-star: scroll of anti-magic
+[GAME] House's eye: 1 chips refunded.
+[GAME] You got 9 3-star items.
+[GAME] 4-star: Cryo Cutter
+[GAME] 4-star: seed of sungrass x2
+[GAME] House's eye: 3 chips refunded.
+[GAME] You got 8 3-star items.
+[GAME] 4-star: exotic scroll of BERKANAN x2
+[GAME] ++ 6-star: Event Horizon, Flagship Field Armor +3
+[GAME] House's eye: 4 chips refunded.
+[GAME] You got 8 3-star items.
+[GAME] @@ Badge endorsed: Novice Treasure Hunter.
+[GAME] ** You are bleeding!
+[GAME] 4-star: exotic bistre potion x3
+[GAME] House's eye: 3 chips refunded.
+[GAME] You got 9 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] House's eye: 1 chips refunded.
+[GAME] You got 1 3-star items.
+[GAME] ** You are bleeding!
+[GAME] House's eye: 1 chips refunded.
+[GAME] You got 1 3-star items.
+[GAME] 4-star: ring of arcana +2
+[GAME] 4-star: exotic scroll of ISAZ x2
+[GAME] House's eye: 2 chips refunded.
+[GAME] You got 8 3-star items.
+[GAME] @@ Badge endorsed: Adept Treasure Hunter.
+[GAME] You got 1 3-star items.
+[GAME] @@ Badge unlocked: Zapped (Die to an enemy's magical attack).
+[GAME] @@ Badge unlocked: Adept Score Chaser (End a run with a score of 25,000 or higher).
+[GAME] -- The magic bolt killed you...
+AP 판 3 GAMBLER 어나더 도전 512
+[GAME] @@ You climb to floor 25 of the dungeon.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Novice Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Adept Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Expert Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Master Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Grandmaster Adventurer.
+[GAME] ++ The mask disintegrates as its power flows into you!
+[GAME] ++ The crown glows brightly and then disintegrates as your armor transforms!
+[GAME] @@ Badge unlocked: Well Equipped (Fill in one catalog entry for every type of equipment item in your journal).
+[GAME] @@ You return to floor 23 of the dungeon.
+[GAME] ** You hear water splashing around you.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] House's eye: 1 chips refunded.
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] House's eye: 2 chips refunded.
+[GAME] You got 10 3-star items.
+[GAME] House's eye: 2 chips refunded.
+[GAME] You got 10 3-star items.
+[GAME] @@ You return to floor 14 of the dungeon.
+[GAME] ** The sound of drums echoes off the cave walls.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] ** You feel weakened!
+[GAME] ++ 5-star: Rebound Tailcoat +1!
+[GAME] House's eye: 6 chips refunded.
+[GAME] You got 9 3-star items.
+[GAME] ++ 5-star: Rebound Tailcoat +1!
+[GAME] House's eye: 4 chips refunded.
+[GAME] You got 10 3-star items.
+[GAME] @@ Badge endorsed: Novice Treasure Hunter.
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] You picked up: stone of fear.
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] House's eye: 1 chips refunded.
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] ++ 5-star: Rebound Tailcoat +2!
+[GAME] House's eye: 1 chips refunded.
+[GAME] You got 9 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] House's eye: 1 chips refunded.
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] The fire king returns to its own world.
+[GAME] ** You are poisoned!
+[GAME] House's eye: 1 chips refunded.
+[GAME] You got 10 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] @@ Badge endorsed: Adept Treasure Hunter.
+[GAME] @@ Badge endorsed: Adept Score Chaser.
+[GAME] -- Chaos elemental killed you...
+AP 판 4 GAMBLER 어나더 도전 128
+[GAME] @@ You descend to floor 1 of the dungeon.
+[GAME] ** You sense a deadly presence.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Novice Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Adept Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Expert Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Master Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Grandmaster Adventurer.
+[GAME] ++ The mask disintegrates as its power flows into you!
+[GAME] ++ The crown glows brightly and then disintegrates as your armor transforms!
+[GAME] ++ Chip interest: you gained 3 chips.
+[GAME] @@ You return to floor 4 of the dungeon.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You are crippled!
+[GAME] You got 1 3-star items.
+[GAME] ++ Chip interest: you gained 3 chips.
+[GAME] @@ You return to floor 16 of the dungeon.
+[GAME] ** The ground seems especially treacherous here.
+[GAME] ** You sense a deadly presence.
+[GAME] ++ 5-star: Warden Queen of Hearts +1!
+[GAME] 4-star: exotic scroll of YNGVI x3
+[GAME] 4-star: exotic magenta potion x2
+[GAME] House's eye: 2 chips refunded.
+[GAME] You got 7 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] House's eye: 1 chips refunded.
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] @@ Badge endorsed: Novice Treasure Hunter.
+[GAME] ** You are poisoned!
+[GAME] You got 1 3-star items.
+[GAME] ** You are blinded!
+[GAME] 4-star: rift dagger +1
+[GAME] 4-star: seed of starflower x2
+[GAME] 4-star: stone of clairvoyance
+[GAME] 4-star: seed of sungrass x2
+[GAME] 4-star: stone of clairvoyance
+[GAME] House's eye: 2 chips refunded.
+[GAME] You got 6 3-star items.
+[GAME] 4-star: exotic scroll of GYFU x2
+[GAME] House's eye: 2 chips refunded.
+[GAME] You got 9 3-star items.
+[GAME] 4-star: wand of fortune
+[GAME] House's eye: 4 chips refunded.
+[GAME] You got 9 3-star items.
+[GAME] You defeated aurora firefly.
+[GAME] -- Ambitious Imp: "Psst, Chip Shooter!" 
+[GAME] You got 1 3-star items.
+[GAME] ** You can't move!
+[GAME] You got 1 3-star items.
+[GAME] House's eye: 1 chips refunded.
+[GAME] You got 1 3-star items.
+[GAME] 4-star: Snake Eyes
+[GAME] 4-star: wand of fireblast +2
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] You hear something die in the distance.
+[GAME] ** You catch fire!
+[GAME] ** You are poisoned!
+[GAME] ** Exotic scroll of YNGVI burns up!
+[GAME] ** You can't move!
+[GAME] ++ You received the master's gear case.
+[GAME] @@ Badge endorsed: Adept Treasure Hunter.
+[GAME] You got 1 3-star items.
+[GAME] ** You are poisoned!
+[GAME] 4-star: exotic ivory potion x3
+[GAME] 4-star: stone of enchantment
+[GAME] House's eye: 3 chips refunded.
+[GAME] You got 8 3-star items.
+[GAME] 4-star: plate armor +1
+[GAME] 4-star: exotic scroll of ODAL x3
+[GAME] 4-star: exotic scroll of ODAL
+[GAME] House's eye: 2 chips refunded.
+[GAME] You got 7 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] @@ You return to floor 16 of the dungeon.
+[GAME] ** The ground seems especially treacherous here.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You sense a deadly presence.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] You picked up: throwing knife.
+[GAME] ** You can't move!
+[GAME] ** Potion of snap freeze freezes!
+[GAME] -- Shopkeeper: "Watch it! I won't warn you again." 
+[GAME] You got 1 3-star items.
+[GAME] 4-star: wand of corrosion +1
+[GAME] ** You are poisoned!
+[GAME] You picked up: stone of detect magic.
+[GAME] You defeated blood priest.
+[GAME] ** You can't move!
+[GAME] You got 1 3-star items.
+[GAME] ** You are poisoned!
+[GAME] You got 1 3-star items.
+[GAME] @@ Badge endorsed: Adept Enchanter.
+[GAME] The defeated fetid rat left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** You can't move!
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] @@ You return to floor 16 of the dungeon.
+[GAME] ** The ground seems especially treacherous here.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You sense a deadly presence.
+[GAME] The shopkeeper reluctantly returns your item.
+[GAME] The defeated frog commander left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You got 1 3-star items.
+[GAME] @@ You return to floor 7 of the dungeon.
+[GAME] ** The ground seems especially treacherous here.
+[GAME] ** You sense a deadly presence.
+[GAME] House's eye: 1 chips refunded.
+[GAME] You got 1 3-star items.
+[GAME] ** You have been hexed!
+[GAME] @@ Badge endorsed: Expert Treasure Hunter.
+[GAME] You got 1 3-star items.
+[GAME] House's eye: 1 chips refunded.
+[GAME] You got 1 3-star items.
+[GAME] -- The armor constricts around you painfully.
+[GAME] A hidden ooze trap activates!
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] ** You can't remove a cursed item!
+[GAME] The defeated skeleton left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated skeleton.
+[GAME] ** The thief stole exotic scroll of GYFU from you!
+[GAME] You got 1 3-star items.
+[GAME] ** You can't remove a cursed item!
+[GAME] @@ You return to floor 7 of the dungeon.
+[GAME] ** The ground seems especially treacherous here.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You sense a deadly presence.
+[GAME] ++ You received the master's gear case.
+[GAME] You got 1 3-star items.
+[GAME] ** You feel weakened!
+[GAME] House's eye: 1 chips refunded.
+[GAME] You got 1 3-star items.
+[GAME] -- The thief gets away with your exotic scroll of GYFU!
+[GAME] @@ Badge endorsed: Zapped.
+[GAME] @@ Badge endorsed: Adept Score Chaser.
+[GAME] -- The magic bolt killed you...
+AP 판 5 GAMBLER 어나더 도전 0
+[GAME] @@ You descend to floor 1 of the dungeon.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Novice Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Adept Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Expert Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Master Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Grandmaster Adventurer.
+[GAME] ++ The mask disintegrates as its power flows into you!
+[GAME] ++ The crown glows brightly and then disintegrates as your armor transforms!
+[GAME] @@ Badge endorsed: Adept Enchanter.
+[GAME] ++ Chip interest: you gained 4 chips.
+[GAME] @@ You return to floor 4 of the dungeon.
+[GAME] The ice rattles. You feel wide awake!
+[GAME] You defeated plague rat.
+[GAME] @@ You return to floor 14 of the dungeon.
+[GAME] ++ You received the master's gear case.
+[GAME] @@ Badge endorsed: Novice Treasure Hunter.
+[GAME] @@ Badge endorsed: Expert Enchanter.
+[GAME] Streeetch! The cheese goes on forever.
+[GAME] Is it bread or pizza? It is gone before you can decide.
+[GAME] You picked up: waterskin.
+[GAME] ++ You received the master's gear case.
+[GAME] House's eye: 1 chips refunded.
+[GAME] You got 10 3-star items.
+[GAME] ** You are crippled!
+[GAME] ** You catch fire!
+[GAME] ** Scroll of dread burns up!
+[GAME] You got 1 3-star items.
+[GAME] You got 10 3-star items.
+[GAME] ++ 5-star: Unshaken Iron Mask +2!
+[GAME] You got 9 3-star items.
+[GAME] You got 10 3-star items.
+[GAME] ** You are crippled!
+[GAME] ** Scroll of dread burns up!
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] House's eye: 1 chips refunded.
+[GAME] You got 10 3-star items.
+[GAME] House's eye: 1 chips refunded.
+[GAME] You got 10 3-star items.
+[GAME] ** You are crippled!
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] House's eye: 1 chips refunded.
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] ++ 5-star: Warden Queen of Hearts +1!
+[GAME] House's eye: 1 chips refunded.
+[GAME] You got 9 3-star items.
+[GAME] @@ Badge endorsed: Adept Treasure Hunter.
+[GAME] You hear something die in the distance.
+[GAME] You hear something die in the distance.
+[GAME] House's eye: 1 chips refunded.
+[GAME] You got 1 3-star items.
+[GAME] You hear something die in the distance.
+[GAME] You got 1 3-star items.
+[GAME] @@ Badge unlocked: Novice Monster Hunter (Defeat 10 enemies in one game).
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] @@ You return to floor 14 of the dungeon.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You sense a deadly presence.
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+AP END 시간 판 5 동작 652 저장 10 한 일 {갑옷 FateCoin=2, 갑옷 Ratmogrify=1, 갑옷 SmokeBomb=2, 걸음=38, 공격·말 걸기=90, 빠른 기술 LuckyChips=68, 쉼=29, 아이템 동작=222, 옮겨 섬=12, 이동=14, 작게 맞춘 창 WndGacha 세로 2.75/3=580, 작게 맞춘 창 WndGachaHistory 세로 2.75/3=151, 작게 맞춘 창 WndGachaInfo 세로 2.75/3=125, 작게 맞춘 창 WndGachaReveal 세로 2.75/3=145, 작게 맞춘 창 WndTamer 세로 2.75/3=5, 저장=10, 전직 CHIP_SHOOTER=2, 전직 EDGE_GAMBLER=3, 죽음=3, 줍기=12, 창 ClassArmor$1=3, 창 Dart$2$1=1, 창 Hero$1$1=1, 창 MenuPane$JournalButton$1=1, 창 Potion$3=2, 창 Shopkeeper$3$1=2, 창 TippedDart$1=1, 창 Toolbar$1$1=1, 창 WndBag=842, 창 WndChips=5, 창 WndGacha=580, 창 WndGachaHistory=151, 창 WndGachaInfo=125, 창 WndGachaReveal=145, 창 WndHero=33, 창 WndHeroInfo=5, 창 WndInfoBuff=5, 창 WndInfoTalent=25, 창 WndJournal=2, 창 WndTamer=5, 창 WndTitledMessage=1, 창 WndTradeItem=349, 창 WndUseItem=1, 칸 고름=60, 화면 단추=31}
+   합 1 저장 어긋남 | 이어 하기 가방 WondrousResin
+AP FUZZ arts:9:9 씨앗 270927088 6.0분
+[Controllers] added manager for application, 1 managers active
+AP 이름 없는 아이템(건너뜀) HolyLance$HolyLanceVFX
+AP 이름 없는 아이템(건너뜀) GnollGeomancer$Boulder
+AP 그림 없는 몹(건너뜀) DirectableAlly
+AP 이름 없는 아이템(건너뜀) WandOfRegrowth$Dewcatcher$Seed
+AP 이름 없는 아이템(건너뜀) WandOfRegrowth$Seedpod$Seed
+AP 종류 아이템 669 몹 320 버프 421
+[GAME] @@ You return to floor 14 of the dungeon.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You sense a deadly presence.
+[GAME] You picked up: fire talisman.
+[GAME] You hear something die in the distance.
+[GAME] ** Undine is exhausted and returns to the spirit realm.
+[GAME] You picked up: stone of fear.
+[GAME] ++ You received the master's gear case.
+[GAME] @@ Badge endorsed: Expert Treasure Hunter.
+[GAME] ++ You received the master's gear case.
+[GAME] ** That chest is a mimic!
+[GAME] ** The mimic ate your noisemaker!
+AP 판 2 GAMBLER 어나더 도전 16
+[GAME] @@ You descend to floor 1 of the dungeon.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Novice Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Adept Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Expert Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Master Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Grandmaster Adventurer.
+[GAME] ++ The mask disintegrates as its power flows into you!
+[GAME] ++ The crown glows brightly and then disintegrates as your armor transforms!
+[GAME] @@ Badge endorsed: Expert Enchanter.
+[GAME] @@ You return to floor 4 of the dungeon.
+[GAME] -- The coin turned its back on you. You lost 25 health and 2000 gold.
+[GAME] ++ You received the master's gear case.
+[GAME] You got 1 3-star items.
+[GAME] @@ You return to floor 29 of the dungeon.
+[GAME] ** The streets of the dwarven city are stitched onto the void. Beyond the rifts, a branch of Yog-Dzewa's power writhes.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You have no mana for this potion to restore.
+[GAME] ** You are blinded!
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] House's eye: 1 chips refunded.
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] House's eye: 1 chips refunded.
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] 4-star: wand of regrowth +2
+[GAME] 4-star: Mirror Knife x3
+[GAME] ** You are blinded!
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] ** You are blinded!
+[GAME] 4-star: wand of disintegration +2
+[GAME] House's eye: 2 chips refunded.
+[GAME] You got 9 3-star items.
+[GAME] @@ Badge endorsed: Novice Treasure Hunter.
+[GAME] ** You are blinded!
+AP 판 3 GAMBLER 어나더 도전 384
+[GAME] @@ You descend to floor 1 of the dungeon.
+[GAME] ** You sense a deadly presence.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Novice Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Adept Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Expert Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Master Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Grandmaster Adventurer.
+[GAME] ++ The mask disintegrates as its power flows into you!
+[GAME] ++ The crown glows brightly and then disintegrates as your armor transforms!
+[GAME] @@ Badge endorsed: Novice Enchanter.
+[GAME] @@ You return to floor 3 of the dungeon.
+[GAME] ** You sense a deadly presence.
+[GAME] House's eye: 2 chips refunded.
+[GAME] You got 10 3-star items.
+[GAME] House's eye: 2 chips refunded.
+[GAME] You got 10 3-star items.
+[GAME] House's eye: 1 chips refunded.
+[GAME] You got 10 3-star items.
+[GAME] @@ Badge endorsed: Novice Treasure Hunter.
+[GAME] House's eye: 1 chips refunded.
+[GAME] You got 10 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] @@ You return to floor 5 of the dungeon.
+[GAME] You are now aware of the level layout.
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] ++ 5-star: Unshaken Iron Mask +1!
+[GAME] House's eye: 2 chips refunded.
+[GAME] You got 9 3-star items.
+[GAME] House's eye: 1 chips refunded.
+[GAME] You got 10 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] @@ Badge endorsed: Adept Treasure Hunter.
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] -- Goo: "GLURP-GLURP!" 
+[GAME] -- Goo is pumping itself up!
+[GAME] -- Goo: "GLUUUURP!" 
+[GAME] -- Goo is pumping itself up!
+[GAME] -- Rat King: "I'm not sleeping!" 
+[GAME] @@ You return to floor 5 of the dungeon.
+AP BUG 저장 어긋남 | 이어 하기 가방 ParchmentScrap
+   뜻 앞 [eapons and armor found in the dungeon.  Typically this trinket will make enchantments and glyphs _2x_ as common, and curses on weapons and armor _1.5x_ as commo] 뒤 [eapons and armor found in the dungeon.  At its current level this trinket will make enchantments and glyphs _2x_ as common, and curses on weapons and armor _1.5]
+   층 5/0 SewerBossLevel 도전 384 영웅 GAMBLER(어나더)/EDGE_GAMBLER/SmokeBomb lv30 HP151/165 ready=true
+   앞 동작
+      창 WndBag [Choose an Item to Sell ¶ ]
+      단추 WndBag > BagTab
+      창 WndBag [Choose an Item to Sell ¶ ]
+      단추 WndBag > BagTab
+      단추 WndBag > BagTab
+      창 WndBag [Choose an Item to Sell ¶ ]
+      단추 WndBag > BagTab
+      창 WndBag [Choose an Item to Sell ¶ ]
+      단추 WndBag > BagTab
+      창 WndBag [Choose an Item to Sell ¶ ]
+      단추 WndBag > BagTab
+      창 WndBag [Choose an Item to Sell ¶ ]
+      단추 WndBag > BagTab
+      창 WndBag [Choose an Item to Sell ¶ ]
+      단추 WndBag > BagTab
+      창 WndBag [Choose an Item to Sell ¶ ]
+      뒤로 WndBag
+      창 WndGacha [Lucky Draw ¶ 0 ¶ Pickup ¶ Otherworld Library ¶ 5-star exclus]
+      단추 WndGacha > History
+      창 WndGachaHistory [Draw History ¶ 79 draws so far · latest 60 shown ¶ stone of ]
+      뒤로 WndGachaHistory
+      창 WndGacha [Lucky Draw ¶ 0 ¶ Pickup ¶ Otherworld Library ¶ 5-star exclus]
+      뒤로 WndGacha
+      저장하고 이어 하기
+AP    그림 bug1 저장 어긋남 | 이어 하기 가방 ParchmentScrap
+[GAME] @@ Badge endorsed: Adept Enchanter.
+[GAME] -- Goo is pumping itself up!
+[GAME] @@ Badge endorsed: Expert Treasure Hunter.
+[GAME] -- Goo is pumping itself up!
+[GAME] ** You are poisoned!
+[GAME] -- Goo is pumping itself up!
+[GAME] -- Goo is pumping itself up!
+[GAME] -- Goo is pumping itself up!
+[GAME] -- Goo is pumping itself up!
+[GAME] -- Goo is pumping itself up!
+[GAME] -- Goo is pumping itself up!
+[GAME] @@ You return to floor 12 of the dungeon.
+[GAME] @@ You return to floor 12 of the dungeon.
+AP BUG 저장 어긋남 | 이어 하기 가방 MimicTooth
+   뜻 앞 [king them more frequent and dangerous.  Typically this trinket will make all kinds of mimic _1.5x_ more common and much more difficult to detect, but will also ] 뒤 [king them more frequent and dangerous.  At its current level this trinket will make all kinds of mimic _1.5x_ more common and much more difficult to detect, but]
+   층 12/1 MiningLevel 도전 384 영웅 GAMBLER(어나더)/EDGE_GAMBLER/SmokeBomb lv30 HP165/165 ready=true
+   앞 동작
+      단추 WndBag > BagTab
+      창 WndBag [Choose an Item to Sell ¶ ]
+      단추 WndBag > BagTab
+      단추 WndBag > BagTab
+      창 WndBag [Choose an Item to Sell ¶ ]
+      단추 WndBag > InventorySlot ShrapnelBomb
+      창 WndTradeItem [Shrapnel Bomb ¶ This bomb has been modified with scraps of D]
+      단추 WndTradeItem > Sell for 70g
+      창 WndBag [Sell an Item ¶ ]
+      단추 WndBag > InventorySlot ModernFoods$GrapeJelly
+      창 WndTradeItem [Grape Jelly ¶ Bouncy jellies shaped like grapes. They taste ]
+      단추 WndTradeItem > Sell for 9g
+      창 WndBag [Sell an Item ¶ ]
+      뒤로 WndBag
+      창 WndGacha [Lucky Draw ¶ 0 ¶ Pickup ¶ Otherworld Library ¶ 5-star exclus]
+      단추 WndGacha > Sell
+      창 WndBag [Choose an Item to Sell ¶ ]
+      단추 WndBag > BagTab
+      창 WndBag [Choose an Item to Sell ¶ ]
+      단추 WndBag > BagTab
+      뒤로 WndBag
+      창 WndGacha [Lucky Draw ¶ 0 ¶ Pickup ¶ Otherworld Library ¶ 5-star exclus]
+      뒤로 WndGacha
+      저장하고 이어 하기
+AP    그림 bug2 저장 어긋남 | 이어 하기 가방 MimicTooth
+[GAME] @@ You return to floor 12 of the dungeon.
+[GAME] ** You are bleeding!
+[GAME] The earth spirit leaves the gear and returns to nature.
+[GAME] @@ You return to floor 6 of the dungeon.
+[GAME] ** You sense a deadly presence.
+[GAME] @@ Badge endorsed: Expert Enchanter.
+[GAME] You defeated firefly spirit.
+[GAME] ** You are blinded!
+[GAME] You picked up: steps of the journey.
+[GAME] You picked up: wand of lightning.
+[GAME] You defeated albino rat.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] You picked up: garnet ring.
+[GAME] You hear something die in the distance.
+[GAME] ** The thief stole chicken burger from you!
+[GAME] ** You are blinded!
+[GAME] ** You are poisoned!
+[GAME] ** You are crippled!
+[GAME] ++ You received the master's gear case.
+[GAME] You got 1 3-star items.
+[GAME] -- The thief gets away with your chicken burger!
+[GAME] ++ Your crystal weapon is fully repaired!
+[GAME] You got 1 3-star items.
+[GAME] @@ Badge endorsed: Adept Score Chaser.
+[GAME] -- Skeleton killed you...
+AP 판 4 GAMBLER 어나더 도전 896
+[GAME] @@ You climb to floor 25 of the dungeon.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Novice Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Adept Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Expert Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Master Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Grandmaster Adventurer.
+[GAME] ++ The mask disintegrates as its power flows into you!
+[GAME] ++ The crown glows brightly and then disintegrates as your armor transforms!
+[GAME] ++ Chip interest: you gained 3 chips.
+[GAME] @@ You return to floor 23 of the dungeon.
+[GAME] ** This dungeon floor seems unusually large.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You sense a deadly presence.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] The beacon was set at your current location.
+[GAME] You got 1 3-star items.
+[GAME] 4-star: mail armor +2
+[GAME] House's eye: 1 chips refunded.
+[GAME] You got 9 3-star items.
+[GAME] 4-star: ring of might +2
+[GAME] 4-star: wand of fireblast +1
+[GAME] House's eye: 4 chips refunded.
+[GAME] You got 8 3-star items.
+[GAME] 4-star: Mirror-Chip Mail
+[GAME] 4-star: exotic magenta potion x3
+[GAME] House's eye: 3 chips refunded.
+[GAME] You got 8 3-star items.
+[GAME] 4-star: scroll of divination x2
+[GAME] 4-star: exotic turquoise potion x3
+[GAME] 4-star: potion of magical sight x2
+[GAME] House's eye: 2 chips refunded.
+[GAME] You got 7 3-star items.
+[GAME] 4-star: leather armor +1
+[GAME] House's eye: 1 chips refunded.
+[GAME] You got 9 3-star items.
+[GAME] 4-star: exotic bistre potion
+[GAME] 4-star: wand of fortune
+[GAME] House's eye: 1 chips refunded.
+[GAME] You got 8 3-star items.
+[GAME] 4-star: Mirror Knife x3
+[GAME] 4-star: exotic scroll of LAGUZ x2
+[GAME] House's eye: 1 chips refunded.
+[GAME] You got 8 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] 4-star: exotic scroll of KAUNAN x3
+[GAME] You got 1 3-star items.
+[GAME] House's eye: 1 chips refunded.
+[GAME] You got 1 3-star items.
+[GAME] @@ Badge endorsed: Novice Treasure Hunter.
+[GAME] You got 1 3-star items.
+[GAME] ++ Chip interest: you gained 1 chips.
+[GAME] @@ You return to floor 3 of the dungeon.
+[GAME] ** The atmosphere hints that this floor hides many secrets.
+[GAME] ** You sense a deadly presence.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] -- Your grip involuntarily tightens around the weapon.
+[GAME] ** You are poisoned!
+[GAME] You got 1 3-star items.
+[GAME] ++ You received the master's gear case.
+[GAME] @@ Badge endorsed: Adept Treasure Hunter.
+[GAME] ** You are poisoned!
+[GAME] @@ Badge unlocked: Poisoned (Die from poison).
+[GAME] @@ Badge endorsed: Adept Score Chaser.
+[GAME] -- You died from poison...
+AP 판 5 GAMBLER 어나더 도전 0
+[GAME] @@ You descend to floor 1 of the dungeon.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Novice Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Adept Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Expert Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Master Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Grandmaster Adventurer.
+[GAME] ++ The mask disintegrates as its power flows into you!
+[GAME] ++ The crown glows brightly and then disintegrates as your armor transforms!
+[GAME] ++ Chip interest: you gained 4 chips.
+[GAME] @@ You return to floor 3 of the dungeon.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] You got 1 3-star items.
+[GAME] House's eye: 4 chips refunded.
+[GAME] You got 10 3-star items.
+[GAME] ++ 5-star: Rebound Tailcoat +1!
+[GAME] House's eye: 4 chips refunded.
+[GAME] You got 9 3-star items.
+[GAME] House's eye: 3 chips refunded.
+[GAME] You got 10 3-star items.
+[GAME] House's eye: 3 chips refunded.
+[GAME] You got 10 3-star items.
+[GAME] House's eye: 4 chips refunded.
+[GAME] You got 10 3-star items.
+[GAME] ++ 5-star: Warden Queen of Hearts +2!
+[GAME] ++ 5-star: Rebound Tailcoat +1!
+[GAME] House's eye: 3 chips refunded.
+[GAME] You got 8 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] House's eye: 2 chips refunded.
+[GAME] You got 10 3-star items.
+[GAME] ++ 5-star: Rebound Tailcoat +2!
+[GAME] House's eye: 4 chips refunded.
+[GAME] You got 9 3-star items.
+[GAME] House's eye: 2 chips refunded.
+[GAME] You got 10 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] @@ Badge endorsed: Novice Treasure Hunter.
+[GAME] ++ Chip interest: you gained 1 chips.
+[GAME] @@ You return to floor 15 of the dungeon.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] You picked up: earth core.
+[GAME] @@ You return to floor 15 of the dungeon.
+[GAME] ** You are paralysed!
+[GAME] You got 1 3-star items.
+[GAME] @@ Badge endorsed: Adept Treasure Hunter.
+[GAME] @@ Badge endorsed: Adept Score Chaser.
+[GAME] -- Royal halberdier killed you...
+AP 판 6 GAMBLER 어나더 도전 0
+[GAME] @@ You descend to floor 1 of the dungeon.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Novice Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Adept Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Expert Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Master Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Grandmaster Adventurer.
+[GAME] ++ The mask disintegrates as its power flows into you!
+[GAME] ++ The crown glows brightly and then disintegrates as your armor transforms!
+[GAME] ++ Chip interest: you gained 3 chips.
+[GAME] @@ You return to floor 3 of the dungeon.
+[GAME] @@ You return to floor 14 of the dungeon.
+[GAME] ** The card refuses to work here.
+[GAME] ** You are bleeding!
+[GAME] 4-star: exotic scroll of ODAL x3
+[GAME] House's eye: 1 chips refunded.
+[GAME] You got 9 3-star items.
+[GAME] 4-star: stone of enchantment
+[GAME] 4-star: exotic silver potion x3
+[GAME] House's eye: 1 chips refunded.
+[GAME] You got 9 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] @@ Badge endorsed: Novice Treasure Hunter.
+[GAME] 4-star: exotic scroll of ODAL
+[GAME] 4-star: exotic charcoal potion x2
+[GAME] You got 8 3-star items.
+[GAME] 4-star: Mirror-Chip Mail
+[GAME] House's eye: 2 chips refunded.
+[GAME] You got 9 3-star items.
+[GAME] ** You catch fire!
+[GAME] @@ Badge endorsed: Novice Enchanter.
+[GAME] ++ 6-star: House of Fortune +3
+[GAME] You got 9 3-star items.
+[GAME] ++ You received the master's gear case.
+[GAME] 4-star: Mirror Knife x3
+[GAME] 4-star: Gilded Shuriken x4
+[GAME] You got 8 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] You feel refreshed.
+[GAME] ** You are bleeding!
+[GAME] ++ You received the master's gear case.
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] 4-star: potion of shielding x3
+[GAME] You got 1 3-star items.
+[GAME] You defeated glacier slime.
+[GAME] You picked up: potion of shielding.
+[GAME] @@ You return to floor 14 of the dungeon.
+[GAME] ++ You received the master's gear case.
+[GAME] You picked up: potion of shielding.
+[GAME] You got 1 3-star items.
+[GAME] You defeated unicorn.
+[GAME] ** You catch fire!
+[GAME] You picked up: projecting dice mace.
+[GAME] You picked up: seed of sorrowmoss.
+[GAME] You defeated sewer crab.
+[GAME] You defeated lizardman.
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] ** Potion of shielding freezes!
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] You defeated newborn fire elemental.
+[GAME] ** You are charmed!
+[GAME] ** You are charmed!
+[GAME] ** You are charmed by that enemy and can't attack them.
+[GAME] ** You are charmed!
+[GAME] House's eye: 1 chips refunded.
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] @@ Badge endorsed: Adept Treasure Hunter.
+[GAME] You got 1 3-star items.
+[GAME] 4-star: stone of enchantment
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] House's eye: 1 chips refunded.
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] @@ You return to floor 14 of the dungeon.
+[GAME] ++ Chip interest: you gained 1 chips.
+[GAME] @@ You return to floor 18 of the dungeon.
+[GAME] You got 1 3-star items.
+[GAME] @@ You return to floor 18 of the dungeon.
+[GAME] You hear something die in the distance.
+[GAME] @@ Badge endorsed: Novice Monster Hunter.
+[GAME] @@ You come to your senses in the middle of a bright, noisy city of glass and stone. Shop signs glow all along the street. This must be the modern world. The _jeweler_ just across the street looks like a place to exchange your gold for local money.
+[GAME] @@ You return to floor 18 of the dungeon.
+[GAME] ++ 2! You feel a little better.
+[GAME] ++ You affix the seal to your armor!
+[GAME] Spicy! You regret not buying water with it.
+[GAME] You picked up: master's gear case.
+[GAME] @@ You return to floor 18 of the dungeon.
+[GAME] ** You can only use this inside the cinema screening hall.
+[GAME] You hear something die in the distance.
+[GAME] ** That chest is a mimic!
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] House's eye: 1 chips refunded.
+[GAME] You got 1 3-star items.
+[GAME] 4-star: exotic jade potion x3
+[GAME] The red crystal spirit and Salamander leave the gear and return to nature.
+[GAME] -- The crystal mimic has escaped!
+[GAME] @@ Badge endorsed: Adept Score Chaser.
+[GAME] -- Dwarf monk killed you...
+AP 판 7 GAMBLER 어나더 도전 640
+[GAME] @@ You climb to floor 25 of the dungeon.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Novice Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Adept Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Expert Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Master Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Grandmaster Adventurer.
+[GAME] ++ The mask disintegrates as its power flows into you!
+[GAME] ++ Rat King's paws glow brightly as your armor transforms!
+[GAME] ++ Chip interest: you gained 4 chips.
+[GAME] @@ You return to floor 23 of the dungeon.
+[GAME] ** You sense a deadly presence.
+[GAME] A hidden confusion gas trap activates!
+[GAME] House's eye: 2 chips refunded.
+[GAME] You got 10 3-star items.
+[GAME] ++ Chip interest: you gained 3 chips.
+[GAME] @@ You return to floor 15 of the dungeon.
+[GAME] You got 1 3-star items.
+[GAME] @@ Badge endorsed: Novice Enchanter.
+[GAME] ++ 6-star: Prime Mover, Steam Colossus Plate +3
+[GAME] House's eye: 1 chips refunded.
+[GAME] You got 9 3-star items.
+[GAME] ++ 5-star: Double Piston Gauntlet +2!
+[GAME] House's eye: 2 chips refunded.
+[GAME] You got 9 3-star items.
+[GAME] The water spirit and wind spirit leave the gear and return to nature.
+[GAME] You got 1 3-star items.
+[GAME] You picked up: noisemaker.
+[GAME] ++ You received the master's gear case.
+[GAME] House's eye: 1 chips refunded.
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] @@ Badge endorsed: Novice Treasure Hunter.
+[GAME] House's eye: 2 chips refunded.
+[GAME] You got 10 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] You picked up: master's gear case.
+[GAME] -- DM-300: "UNAUTHORIZED PERSONNEL DETECTED!" 
+[GAME] ** You are paralysed!
+[GAME] ** The thief stole stone of blink from you!
+[GAME] The clear broth settles your stomach, and the room stops spinning.
+[GAME] ++ You received the master's gear case.
+[GAME] House's eye: 1 chips refunded.
+[GAME] You got 10 3-star items.
+[GAME] ++ 5-star: Blue Furnace Axe +2!
+[GAME] You got 9 3-star items.
+[GAME] House's eye: 1 chips refunded.
+[GAME] You got 10 3-star items.
+[GAME] -- The thief gets away with your stone of blink!
+[GAME] House's eye: 2 chips refunded.
+[GAME] You got 10 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] ++ 5-star: Blue Furnace Axe +1!
+[GAME] @@ Badge endorsed: Adept Treasure Hunter.
+[GAME] @@ You return to floor 15 of the dungeon.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You are paralysed!
+AP END 시간 판 7 동작 550 저장 9 한 일 {갑옷 FateCoin=3, 갑옷 Ratmogrify=1, 갑옷 SmokeBomb=2, 걸음=28, 공격·말 걸기=127, 빠른 기술 LuckyChips=54, 쉼=22, 아이템 동작=149, 옮겨 섬=22, 이동=15, 작게 맞춘 창 WndGacha 세로 2.75/3=597, 작게 맞춘 창 WndGachaHistory 세로 2.75/3=156, 작게 맞춘 창 WndGachaInfo 세로 2.75/3=148, 작게 맞춘 창 WndGachaReveal 세로 2.75/3=118, 저장=8, 전직 CHIP_SHOOTER=3, 전직 EDGE_GAMBLER=3, 죽음=5, 줍기=12, 창 ClassArmor$1=3, 창 MenuPane$JournalButton$1=1, 창 Toolbar$7$1=1, 창 WndBag=854, 창 WndChips=1, 창 WndCoinFlip=1, 창 WndGacha=597, 창 WndGachaHistory=156, 창 WndGachaInfo=148, 창 WndGachaReveal=118, 창 WndHero=45, 창 WndHeroInfo=16, 창 WndInfoBuff=5, 창 WndInfoMob=1, 창 WndInfoTalent=42, 창 WndJournal=2, 창 WndTradeItem=284, 창 WndUseItem=1, 칸 고름=52, 화면 단추=31}
+   합 1 저장 어긋남 | 이어 하기 가방 ParchmentScrap
+   합 1 저장 어긋남 | 이어 하기 가방 MimicTooth
