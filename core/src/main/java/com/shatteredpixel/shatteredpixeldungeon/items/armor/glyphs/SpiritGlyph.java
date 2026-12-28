@@ -60,15 +60,17 @@ public class SpiritGlyph extends Armor.Glyph {
 		boolean boost = SpiritEnchant.enchanter( defender );
 		float pow = boost ? 1.3f : 1f;
 		float chanceMul = SpiritEnchant.chanceBonus( defender, level );
-		boolean p1 = Random.Float() < chance( spirit, level, boost, defender, chanceMul );
-		boolean p2 = spirit2 != null && Random.Float() < chance( spirit2, level, boost, defender, chanceMul );
+		//효과가 터지는 사이에 생명의 정령이 힘을 다해 떠날 수 있어(ForestWand.fadeLife) 처음에 적어 둔 것을 씀
+		final ForestWand.Spirit s1 = spirit, s2 = spirit2;
+		boolean p1 = Random.Float() < chance( s1, level, boost, defender, chanceMul );
+		boolean p2 = s2 != null && Random.Float() < chance( s2, level, boost, defender, chanceMul );
 		//쌍정령 조화
-		if (spirit2 != null && (p1 ^ p2) && defender instanceof Hero
+		if (s2 != null && (p1 ^ p2) && defender instanceof Hero
 				&& Random.Float() < 0.2f * ((Hero) defender).pointsInTalent( Talent.TWIN_HARMONY )){
 			p1 = p2 = true;
 		}
-		if (p1) damage = defend( spirit, attacker, defender, damage, level, pow );
-		if (p2) damage = defend( spirit2, attacker, defender, damage, level, pow );
+		if (p1) damage = defend( s1, attacker, defender, damage, level, pow );
+		if (p2) damage = defend( s2, attacker, defender, damage, level, pow );
 		return damage;
 	}
 

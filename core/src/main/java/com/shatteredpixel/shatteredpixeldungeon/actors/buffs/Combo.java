@@ -450,6 +450,8 @@ public class Combo extends Buff implements ActionIndicator.Action {
 					count = 0;
 					detach();
 					hero.spend(hero.attackDelay());
+					//시간 정지가 이때 끝나더라도 남은 타격이 먼저 (원작 4.0.4에서 고친 것)
+					hero.cancelNext();
 				}
 				furyHitsLeft--;
 				//fury attacks as many times as you have combo count
@@ -465,6 +467,10 @@ public class Combo extends Buff implements ActionIndicator.Action {
 					furyHitsLeft = 0;
 					Sample.INSTANCE.play(Assets.Sounds.HIT_STRONG);
 					ActionIndicator.clearAction(Combo.this);
+					if (hero.buff(Talent.LethalMomentumTracker.class) != null){
+						hero.buff(Talent.LethalMomentumTracker.class).detach();
+						hero.spend(-hero.attackDelay());
+					}
 					hero.next();
 				}
 				break;

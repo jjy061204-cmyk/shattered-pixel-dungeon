@@ -204,7 +204,7 @@ public class HornOfPlenty extends Artifact {
 		//처치한 것으로 침 (경험치·전리품). 구울은 삼켜지면 다시 일어나지 못함
 		GLog.p( Messages.get(this, "swallowed", mob.name(), dish.name()) );
 		mob.HP = 0;
-		mob.die(mob instanceof Ghoul ? Ghoul.GhoulLifeLink.class : hero);
+		mob.die(mob instanceof Ghoul || mob instanceof com.shatteredpixel.shatteredpixeldungeon.actors.mobs.GhoulGnoll ? Ghoul.GhoulLifeLink.class : hero);
 		if (mob.sprite != null) mob.sprite.killAndErase();
 
 		if (!room) Dungeon.level.drop(dish, hero.pos).sprite.drop();

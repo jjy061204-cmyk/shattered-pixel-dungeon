@@ -851,6 +851,8 @@ public class GnollGeomancer extends Mob {
 
 		@Override
 		public void affectCell(int cell) {
+			//모드: 광산이 아닌 층(개발자 상자로 불러낸 경우)에서는 바위가 계단이나 문을 막지 않게
+			if (!(Dungeon.level instanceof com.shatteredpixel.shatteredpixeldungeon.levels.MiningLevel)) return;
 			if (Dungeon.level.map[cell] != Terrain.EMPTY_SP
 					&& !Dungeon.level.adjacent(cell, Dungeon.level.entrance())
 					&& Random.Int(3) == 0) {

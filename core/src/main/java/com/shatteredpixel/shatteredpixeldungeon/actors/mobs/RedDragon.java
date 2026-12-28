@@ -314,7 +314,7 @@ public class RedDragon extends Mob {
 
 	//잠(마법 수면·수면)은 느려짐 3턴으로 바꿔 받음 (잠든 채 깨지 않는 일이 없게, 마비는 면역)
 	@Override
-	public synchronized boolean add( Buff buff ) {
+	public boolean add( Buff buff ) {
 		if (buff instanceof MagicalSleep || buff instanceof Sleep){
 			if (awake && isAlive()) Buff.prolong( this, Slow.class, 10f );
 			return false;
@@ -2177,7 +2177,7 @@ public class RedDragon extends Mob {
 
 		//부위 칸에 거는 해로운 상태는 본체에 걸림: 같은 종류가 이미 있으면 그것을 돌려줘서(Buff.affect·prolong) 늘어나게
 		@Override
-		public synchronized <T extends Buff> T buff( Class<T> c ) {
+		public <T extends Buff> T buff( Class<T> c ) {
 			RedDragon core = core();
 			if (core != null){
 				T b = core.buff( c );
@@ -2187,7 +2187,7 @@ public class RedDragon extends Mob {
 		}
 
 		@Override
-		public synchronized boolean add( Buff buff ) {
+		public boolean add( Buff buff ) {
 			RedDragon c = core();
 			if (c != null && !gone && buff.type == Buff.buffType.NEGATIVE){
 				//본체에 붙임 (붙인 버프의 target 은 본체가 됨, 뒤이은 spend 도 본체의 것에)

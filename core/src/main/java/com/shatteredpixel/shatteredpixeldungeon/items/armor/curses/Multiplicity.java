@@ -25,13 +25,17 @@ import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.PinCushion;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.RosePossession;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.Ratmogrify;
+import com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.summoner.ForcedPact;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.DragonNestMobs;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.DwarfKing;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Ghoul;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mimic;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Statue;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.TamerPartner;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Thief;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.MirrorImage;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.NPC;
@@ -78,10 +82,18 @@ public class Multiplicity extends Armor.Glyph {
 						toDuplicate = ((Ratmogrify.TransmogRat)attacker).getOriginal();
 					}
 
+					//모드: 용골 망령의 꼬리는 머리를 복제함
+					if (toDuplicate instanceof DragonNestMobs.BoneTail){
+						toDuplicate = ((DragonNestMobs.BoneTail)toDuplicate).head();
+					}
+
 					//FIXME should probably have a mob property for this
 					if (!(toDuplicate instanceof Mob)
 							|| toDuplicate.properties().contains(Char.Property.BOSS) || toDuplicate.properties().contains(Char.Property.MINIBOSS)
-							|| toDuplicate instanceof Mimic || toDuplicate instanceof Statue || toDuplicate instanceof NPC) {
+							|| toDuplicate instanceof Mimic || toDuplicate instanceof Statue || toDuplicate instanceof NPC
+							//모드: 테이머의 동료·소환수, 강제 계약, 장미의 유령이 깃든 몸은 하나뿐 (저주받은 갑옷을 입은 석상을 때릴 때)
+							|| toDuplicate.buff( TamerPartner.Bond.class ) != null || toDuplicate.buff( TamerPartner.Minion.class ) != null
+							|| toDuplicate.buff( ForcedPact.Pact.class ) != null || toDuplicate.buff( RosePossession.class ) != null) {
 						m = Dungeon.level.createMob();
 					} else {
 						m = duplicate((Mob)toDuplicate);
@@ -136,6 +148,9 @@ public class Multiplicity extends Armor.Glyph {
 			m.remove(DwarfKing.KingDamager.class);
 			//don't duplicate downed ghouls
 			m.remove(Ghoul.GhoulLifeLink.class);
+
+			//모드: 용골 망령은 꼬리를 나눠 갖지 않음 (첫 차례에 제 꼬리를 새로 냄)
+			if (m instanceof DragonNestMobs.BoneDragon) ((DragonNestMobs.BoneDragon) m).forgetTail();
 
 			//If a thief has stolen an item, that item is not duplicated.
 			if (m instanceof Thief) {

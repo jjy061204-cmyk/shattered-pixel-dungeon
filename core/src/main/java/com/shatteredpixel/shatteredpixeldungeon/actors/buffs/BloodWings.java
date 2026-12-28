@@ -14,6 +14,8 @@ import com.shatteredpixel.shatteredpixeldungeon.effects.VampireFX;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
 import com.watabou.noosa.Image;
+import java.util.HashSet;
+import com.watabou.noosa.Group;
 import com.watabou.utils.Bundle;
 
 //뱀파이어의 비행: 부유와 효과는 같지만, 구름 대신 등 뒤에 붉은 에너지 날개가 돋음
@@ -51,14 +53,21 @@ public class BloodWings extends Levitation {
 
 	//날개 그림이 지금 캐릭터 그림을 따라다니는지 확인하고, 없으면 하나 만듦
 	// (층을 옮기거나 불러오면 캐릭터 그림이 새로 만들어지므로 HeroSprite.update에서도 부름)
-	public static synchronized void ensureFx( CharSprite s ){
-		if (s == null || s.ch == null || s.parent == null) return;
-		BloodWings first = null;
-		for (BloodWings w : s.ch.buffs( BloodWings.class )){
-			if (w.wings != null && w.wings.parent != null && w.wings.follows( s )) return;
-			if (first == null) first = w;
+	//자물쇠는 날개가 붙을 그룹의 것 하나만 씀 (따로 두면 그리는 쪽과 차례 쪽이 서로 기다리며 멈출 수 있음)
+	public static void ensureFx( CharSprite s ){
+		if (s == null || s.ch == null) return;
+		Group parent = s.parent;
+		if (parent == null) return;
+		HashSet<BloodWings> all = s.ch.buffs( BloodWings.class );
+		if (all.isEmpty()) return;
+		synchronized (parent){
+			BloodWings first = null;
+			for (BloodWings w : all){
+				if (w.wings != null && w.wings.parent != null && w.wings.follows( s )) return;
+				if (first == null) first = w;
+			}
+			if (first != null) first.wings = VampireFX.Wings.on( s );
 		}
-		if (first != null) first.wings = VampireFX.Wings.on( s );
 	}
 
 	@Override

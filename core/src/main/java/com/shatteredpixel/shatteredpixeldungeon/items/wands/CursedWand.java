@@ -1144,7 +1144,7 @@ public class CursedWand {
 		public boolean valid(Item origin, Char user, Ballistica bolt, boolean positiveOnly) {
 			if (positiveOnly){
 				return true;
-			} else if (origin == null || user != Dungeon.hero || !Dungeon.hero.belongings.contains(origin)){
+			} else if (origin == null || origin.unique || user != Dungeon.hero || !Dungeon.hero.belongings.contains(origin)){
 				return false;
 			} else {
 				return true;
@@ -1160,7 +1160,7 @@ public class CursedWand {
 			}
 
 			//skips this effect if there is no item to transmogrify
-			if (origin == null || user != Dungeon.hero || !Dungeon.hero.belongings.contains(origin)){
+			if (origin == null || origin.unique || user != Dungeon.hero || !Dungeon.hero.belongings.contains(origin)){
 				return false;
 			}
 			if (origin.isEquipped(Dungeon.hero) && origin instanceof EquipableItem){

@@ -272,6 +272,11 @@ public class ScrollOfTransmutation extends InventoryScroll {
 		n.augment = w.augment;
 		n.enchantHardened = w.enchantHardened;
 		n.ghostGift = w.ghostGift;   //모드: 유령에게서 받은 무기는 모습이 바뀌어도 받은 무기
+		//모드: 붙여 둔 부착물과 발라 둔 기름도 옮겨 감 (예전에는 사라졌음)
+		if (w instanceof MeleeWeapon && n instanceof MeleeWeapon){
+			n.charms.addAll( w.charms );
+			((MeleeWeapon) n).coats.addAll( ((MeleeWeapon) w).coats );
+		}
 
 		//technically a new set, ensure old one is destroyed (except for darts)
 		if (w instanceof MissileWeapon && w.isUpgradable()){

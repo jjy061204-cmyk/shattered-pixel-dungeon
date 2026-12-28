@@ -43,7 +43,7 @@ Shattered Pixel Dungeon(녹픽던) 포크로 만드는 모드. 사용자와는 �
   - **어두운 그림자(12-26 밤, 사용자 요청)**: 성문에서 '나를 위해' → `raiseShadow()`가 문을 닫고 `actors/mobs/citadel/DarkShadow`(그림 `sprites/DarkShadowSprite` — 지금 영웅의 그림 그대로, 밝기 0.3)를 세움 → 쓰러뜨리면 `freed()`, 성문에서 결말. 기술은 `Trick` 95가지 = 직업 고유 기술(`ofClass`) + 전직(`ofSub`) + 갑옷 능력(`ofArmor`), 그리고 그림자 스스로의 기술 둘(UNDERFOOT·SPLIT, known()에 없음 — **서로 가만히 서서 쏘기만 하는 싸움이 되지 않게**, 12-27 사용자 요청. 맴도는 걸음은 `roam`, 확인은 봇 `p25_aims00A`~`15B`·`p25_volt0`~`1`). **새 직업·전직·갑옷 능력을 만들면 여기에도 더할 것**(Trick 한 줄 + of~ + title + beats + play). 동료·소환수·분신이 달려드는 그림은 `ChampionStrike.herd`+`phantom()`, 영웅이 쓰는 이펙트를 그대로 쓰는 것은 `ChampionStrike.Art`의 BLOOD_*·AURORA·ETHER_BOLT. 확인은 봇 `p25_trick0`~`3`(기술 하나하나와 빠진 짝)·`p25_dark00`~`15`(직업마다 끝까지, `S`는 강한 보스 + 두 번째 전직·갑옷 능력)
   - **살려 보낸 보스가 도우러 옴(12-27, 사용자 요청)**: 보내준 보스는 `CitadelLevel.friend()`에 저장 → `CitadelSquareLevel.summonFriend`가 그림자전에서 `Champion.comeBack`(아군, 체력 30%, 피해 `ChampionStrike.ALLY_DAMAGE` 0.35배)으로 세우고 `actors/buffs/SparedGrace`(보스마다 하나, 그림자를 처치할 때까지)를 건넴 → 체력이 다하면 `withdraw()`로 무릎을 꿇었다 물러남, 이기면 곁에 남음(`rest`). 아군의 예고 공격은 바닥에 표시하지 않고 이펙트도 적 둘레에만(피해야 할 표시와 헷갈리지 않게). '나를 위해' 결말 화면(`SurfaceScene`)과 결말 글에도 함께 나옴. **'그의 목적을 위해' 결말은 검은 하늘 아래 홀로(12-27, 사용자 요청, `CitadelLevel.served`)** — 보스·쥐·유령·무덤 모두 없음. **새 보스를 만들면** `SparedGrace.Kind` 한 줄 + 문구(return·retreat·won + 버프 이름·설명)를 더할 것. 피해를 늘리는 버프는 `SparedGrace.dealt`(그림자가 피해를 받는 곳) 한 곳에서 셈. 확인은 봇 `p25_friend0`~`7`·`p25_surf`(결말 화면)
 - **테스터 도구(실험 모드)**: 보스를 더하면 `DevSummoner.BOSSES`와 `bossDepth()` 둘 다 고칠 것. 전직을 더하면 전직하며 주는 버프·아이템은 `TengusMask.grant`에, 떠날 때 거둘 것은 `actors/hero/DevSubclass.leave`에 넣을 것(리모컨 '전직 변경'이 둘을 씀).
-- **버그 찾기 봇(12-28)**: `tools/autoplay/README.md`의 'Fuzz' — 직업·아이템·몬스터·보스를 마구 섞어 누름. 새 직업·아이템·몬스터를 넣거나 공용 코드를 고치면 돌릴 것(`runfz.sh` → `waitfz.sh` → `fzsum.py`)
+- **버그 찾기 봇(12-28)**: `tools/autoplay/README.md`의 'Fuzz' — 직업·아이템·몬스터·보스를 마구 섞어 누름. 새 직업·아이템·몬스터를 넣거나 공용 코드를 고치면 돌릴 것(`runfz.sh` → `waitfz.sh` → `fzsum.py`) 아이템·기술을 겹쳐 쓰는 시험(Mix: mix·pick·brew·stack·arts)과 밟지 않은 코드 찾기(covrep.py), 교착 살피기도 거기에
 - **실제 게임으로 확인하기**: `tools/autoplay/README.md` — GitHub Actions 가상 화면에서 봇이 보스와 싸우고 기록·화면을 남김.
 
 ## 그림 만드는 도구
@@ -146,6 +146,15 @@ Shattered Pixel Dungeon(녹픽던) 포크로 만드는 모드. 사용자와는 �
   - 예고 공격이 비워 둔 칸에는 다른 적이 들어서지 않음(`ChampionStrike.keeps`, Mob.nextStep이 물어봄). 새 예고 공격 버프를 만들면 여기에 더할 것
   - 어나더 영웅을 더하면 `AnotherMode.onGameStart`에서 `resetTalents`를 부를 것(소환사가 새 게임에서 테이머 특성을 들고 있었음)
   - 티어로 표를 찾는 곳(`Generator.wepTiers[tier - 1]`)은 6티어 뽑기 장비를 생각할 것
+  - **자물쇠(12-28 저녁)**: `synchronized`를 쥔 채로 그룹에 이펙트를 더하거나 빼지 말고, Actor의 자물쇠를 쥔 채 화면을 부르지 말 것 — 그리는 스레드와 서로 기다리다 게임이 영영 멈춤(버프 붙이기·떼기, 공격 동작에서 실제로 났음). `Char.add/remove/onRemove`·`Actor.remove`·`HeroSprite.attack`과 그것을 덮어쓰는 쪽에 synchronized를 다시 붙이지 말 것. 봇의 `교착 위험`으로 확인
+  - 층을 옮겨도 남는 버프가 **칸 번호를 기억하면 층(깊이·가지)도 함께** 기억할 것(그림자 망토의 '남겨 둔 그림자'가 다른 층에서 튕겼음)
+  - 효과를 거는 사이에 장비가 바뀔 수 있음: 생명의 정령이 힘을 다하면 무기의 정령이 그 자리에서 빠짐 → 쓰기 전에 지역 변수에 적어 둘 것
+  - 불러올 때 버프는 **직업·전직·장비보다 먼저** 붙음(`Hero.restoreFromBundle`). 붙으면서 최대 체력을 다시 세는 버프는 틀린 값을 냄 → 끝에서 저장된 HT·HP로 되돌림
+  - 새 마법부여·막대·몬스터를 만들면 **종류로 표를 찾는 원작 코드**도 볼 것: 결투가 원소 강타(`ElementalStrike.effectTypes`), 마법사 원소 폭발(`ElementalBlast`), 삼위일체
+  - 적을 **복제하거나 종류만 보고 새로 만드는 코드**(`Multiplicity.duplicate` — 저주받은 갑옷·타락 마법부여, `TamerPartner.create`)는 하나뿐이어야 하는 것(동료·소환수·계약·빙의)과 짝이 있는 것(용골 망령 머리와 꼬리), 원래 모습을 품은 것(쥐로 변한 적)을 가릴 것. 잡을 수 없는 것은 `UNTAMABLE`에
+  - 한 번 되살아나는 적(구울 놀)은 `die()` 한 번으로 죽지 않음 — 시간이 다 된 아군을 없앨 때는 살아 있는지 다시 볼 것
+  - `Level.randomRespawnCell`은 -1을 줄 수 있음(싸우는 중인 성소는 언제나) — `do … while (cell == -1)`로 돌면 멈춤
+  - 원작 v4.0.3·4.0.4의 고친 점 가운데 우리 코드에 걸리는 것은 옮겨 둠(12-28). 원작과 견줄 때는 /home/claude/orig(태그 v4.0.2가 바탕)
   - 15초 넘게 끝나지 않는 몹의 차례는 `GameScene.unstick`이 넘김(안전장치일 뿐 — 봇에 '멈춤 풀림'이 뜨면 원인을 찾을 것). 화면보다 큰 창은 `Window.fitZoom`이 조금 작게 보여 줌 — 그래도 새 창은 처음부터 맞게 만들 것
 - **그래픽 버퍼**: `killAndErase()`와 Emitter의 `kill()`이 버퍼를 돌려줌(Image.releaseBuffer → Vertexbuffer.discard, 다음 그림이 다시 씀). 새 이펙트는 끝나면 `killAndErase()`로 치울 것. 그림 파일이 많은 이펙트는 `TextureCache.preload`(다른 스레드에서 불러도 됨)로 미리 읽을 것(MageFX.preload). 렉은 봇의 `n03_maguslag`로 잼.
 - **게임 진행 스레드에서 그림 만들기**: 몹의 `act()`나 기술 안(Actor 스레드)에서 스프라이트를 새로 만들 수 있음. 그때 GL을 바로 부르면 PC는 꺼지고 휴대폰은 그림이 섞임 — `SmartTexture.filter`는 적어 두었다가 그리는 스레드에서 넣도록 고쳤음(12-26). 그 밖의 GL 호출은 `Game.runOnRenderThread`로.

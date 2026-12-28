@@ -83,7 +83,7 @@ public abstract class CrystalWispSprite extends MobSprite {
 	}
 
 	@Override
-	public synchronized void attack(int cell) {
+	public void attack(int cell) { //모드: synchronized를 뺌 (HeroSprite.attack의 주의와 같은 까닭)
 		super.attack(cell);
 		parent.add(new AlphaTweener(light, 1f, 0.2f) {
 			@Override

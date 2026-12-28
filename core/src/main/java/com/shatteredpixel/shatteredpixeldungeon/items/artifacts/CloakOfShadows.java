@@ -98,7 +98,7 @@ public class CloakOfShadows extends Artifact {
 					Sample.INSTANCE.play(Assets.Sounds.MELD);
 					activeBuff = activeBuff();
 					activeBuff.attachTo(hero);
-					((cloakStealth) activeBuff).shadowCell = hero.pos;   //모드: 유물수집가의 '남겨 둔 그림자'
+					((cloakStealth) activeBuff).markShadow( hero.pos );   //모드: 유물수집가의 '남겨 둔 그림자'
 					{ Talent.onArtifactUsed(Dungeon.hero); com.shatteredpixel.shatteredpixeldungeon.actors.hero.CollectorBonus.onUse(Dungeon.hero, CloakOfShadows.class); }
 					hero.sprite.operate(hero.pos);
 				}
@@ -276,7 +276,13 @@ public class CloakOfShadows extends Artifact {
 		
 		int turnsToCost = 0;
 		//모드: 은신한 자리. 여기서 발을 떼면 유물수집가의 그림자가 일어섬 (-1 = 이미 일어섰거나 없음)
-		int shadowCell = -1;
+		int shadowCell = -1, shadowFloor = -1;
+		private int floorId(){ return Dungeon.depth * 100 + Dungeon.branch; }
+
+		void markShadow( int cell ){
+			shadowCell = cell;
+			shadowFloor = floorId();
+		}
 
 		@Override
 		public int icon() {
@@ -321,6 +327,7 @@ public class CloakOfShadows extends Artifact {
 
 		@Override
 		public boolean act(){
+			if (shadowCell >= 0 && shadowFloor != floorId()) shadowCell = -1;   //층을 옮김
 			if (shadowCell >= 0 && target instanceof Hero && target.pos != shadowCell){
 				com.shatteredpixel.shatteredpixeldungeon.actors.hero.CollectorBonus.leaveShadow((Hero) target, shadowCell);
 				shadowCell = -1;
@@ -391,6 +398,7 @@ public class CloakOfShadows extends Artifact {
 		private static final String TURNSTOCOST = "turnsToCost";
 		private static final String BARRIER_INC = "barrier_inc";
 		private static final String SHADOW_CELL = "shadow_cell";
+		private static final String SHADOW_FLOOR = "shadow_floor";
 		
 		@Override
 		public void storeInBundle(Bundle bundle) {
@@ -398,6 +406,7 @@ public class CloakOfShadows extends Artifact {
 			
 			bundle.put( TURNSTOCOST , turnsToCost);
 			bundle.put( SHADOW_CELL , shadowCell);
+			bundle.put( SHADOW_FLOOR , shadowFloor);
 		}
 		
 		@Override
@@ -405,7 +414,8 @@ public class CloakOfShadows extends Artifact {
 			super.restoreFromBundle(bundle);
 			
 			turnsToCost = bundle.getInt( TURNSTOCOST );
-			shadowCell = bundle.contains( SHADOW_CELL ) ? bundle.getInt( SHADOW_CELL ) : -1;
+			shadowCell = bundle.contains( SHADOW_FLOOR ) ? bundle.getInt( SHADOW_CELL ) : -1;
+			shadowFloor = bundle.getInt( SHADOW_FLOOR );
 		}
 	}
 }

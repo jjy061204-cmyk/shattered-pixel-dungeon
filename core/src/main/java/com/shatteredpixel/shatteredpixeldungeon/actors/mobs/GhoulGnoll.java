@@ -17,6 +17,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.NightBlood;
 import com.shatteredpixel.shatteredpixeldungeon.effects.CellEmitter;
 import com.shatteredpixel.shatteredpixeldungeon.effects.particles.ShadowParticle;
 import com.shatteredpixel.shatteredpixeldungeon.items.Gold;
+import com.shatteredpixel.shatteredpixeldungeon.levels.features.Chasm;
 import com.shatteredpixel.shatteredpixeldungeon.levels.VampireCastle;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.VampireCastleSprites;
@@ -78,7 +79,9 @@ public class GhoulGnoll extends Mob {
 	@Override
 	public void die( Object cause ) {
 		if (fallen < 0 && !revived && !VampireCastle.isLit( pos )
-				&& buff( Burning.class ) == null && !(cause instanceof Burning)){
+				&& buff( Burning.class ) == null && !(cause instanceof Burning)
+				//낭떠러지로 떨어지거나 통째로 삼켜지면(풍요의 뿔) 되살아날 몸이 없음
+				&& cause != Chasm.class && cause != Ghoul.GhoulLifeLink.class && !Dungeon.level.pit[pos]){
 			//쓰러지지만 아직 죽지 않음
 			revived = true;
 			fallen = 3;

@@ -253,6 +253,13 @@ public abstract class Actor implements Bundlable {
 		}
 	}
 
+	//앞서 넘긴 차례를 도로 거둠 (그 뒤에 스스로 next()를 부를 것). 분쇄 연타와 시간 정지가 겹칠 때 씀 (원작 4.0.4)
+	public void cancelNext(){
+		if (current == null){
+			current = this;
+		}
+	}
+
 	public static boolean processing(){
 		return current != null;
 	}
@@ -376,15 +383,22 @@ public abstract class Actor implements Bundlable {
 		}
 	}
 	
-	public static synchronized void remove( Actor actor ) {
+	//모드: onRemove(걸린 버프를 모두 걷어 냄 — 이펙트를 지우거나 새로 띄움)는 자물쇠를 쥐지 않고 부름.
+	// 쥔 채로 부르면 그리는 쪽(이펙트 그룹 → Actor)이나 버프를 거는 쪽(Char → Actor)과 서로 기다리며 게임이 멈출 수 있음
+	public static void remove( Actor actor ) {
 		
 		if (actor != null) {
-			all.remove( actor );
-			chars.remove( actor );
+			synchronized (Actor.class) {
+				all.remove( actor );
+				chars.remove( actor );
+			}
+
 			actor.onRemove();
 
-			if (actor.id > 0) {
-				ids.remove( actor.id );
+			synchronized (Actor.class) {
+				if (actor.id > 0) {
+					ids.remove( actor.id );
+				}
 			}
 		}
 	}

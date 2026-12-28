@@ -531,7 +531,7 @@ public class WndTamer extends Window {
 
 		private void openTeach(){
 			hide();
-			GameScene.show( new WndTeach( cap, m ) );
+			if (TamerPartner.bond( m ) != null) GameScene.show( new WndTeach( cap, m ) );
 		}
 
 		private String gearText( boolean weapon ){

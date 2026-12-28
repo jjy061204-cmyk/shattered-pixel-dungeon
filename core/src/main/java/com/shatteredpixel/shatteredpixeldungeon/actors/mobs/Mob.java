@@ -1925,14 +1925,14 @@ public abstract class Mob extends Char {
 	}
 
 	//걸어서 닿는 가장 가까운 빈칸. 없으면 그 자리
-	private static int roomNear( Level level, int pos ){
+	public static int roomNear( Level level, int pos ){
 		ArrayList<Integer> cells = new ArrayList<>();
 		cells.add( pos );
 		for (int i = 0; i < cells.size() && i < 200; i++){
 			for (int n : PathFinder.NEIGHBOURS8){
 				int c = cells.get( i ) + n;
 				if (c < 0 || c >= level.length() || level.solid[c] || level.avoid[c] || cells.contains( c )) continue;
-				if (level.findMob( c ) == null) return c;
+				if (level.findMob( c ) == null && !(level == Dungeon.level && Dungeon.hero != null && Dungeon.hero.pos == c)) return c;
 				cells.add( c );
 			}
 		}

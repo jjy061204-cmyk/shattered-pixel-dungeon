@@ -416,7 +416,7 @@ public class TamingCapsule extends Item {
 		m.clearTime();
 		GameScene.add( m );
 		Dungeon.level.occupyCell( m );
-		if (m.sprite != null){
+		if (m.sprite != null && m.sprite.parent != null){
 			m.sprite.alpha( 0f );
 			m.sprite.parent.add( new com.watabou.noosa.tweeners.AlphaTweener( m.sprite, 1f, 0.3f ) );
 		}

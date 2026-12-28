@@ -85,6 +85,10 @@ public class Levitation extends FlavourBuff {
 		for (Levitation l : target.buffs( Levitation.class )){
 			if (l != this) return true;
 		}
+		//날아다니는 동료를 타고 있으면 부유의 물약이 끝나도 떨어지지 않음
+		com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.tamer.BeastRide.Riding ride
+				= target.buff( com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.tamer.BeastRide.Riding.class );
+		if (ride != null && ride.flies()) return true;
 		return false;
 	}
 

@@ -186,6 +186,11 @@ public class ElementalStrike extends ArmorAbility {
 		if (w instanceof MeleeWeapon) {
 			enchantment = ((MeleeWeapon) w).enchantment;
 		}
+		//모드: 표에 없는 마법부여(정령이 깃든 무기, 에테르 점토 전용 마법)는 마법부여가 없을 때의 효과로
+		if (enchantment != null && !effectTypes.containsKey(enchantment.getClass())){
+			enchantment = null;
+		}
+
 		Class<?extends Weapon.Enchantment> enchCls = null;
 		if (enchantment != null){
 			enchCls = enchantment.getClass();
@@ -656,7 +661,8 @@ public class ElementalStrike extends ArmorAbility {
 		String desc = Messages.get(this, "desc");
 		if (Game.scene() instanceof GameScene){
 			KindOfWeapon w = Dungeon.hero.belongings.weapon();
-			if (w instanceof MeleeWeapon && ((MeleeWeapon) w).enchantment != null){
+			if (w instanceof MeleeWeapon && ((MeleeWeapon) w).enchantment != null
+					&& effectTypes.containsKey(((MeleeWeapon) w).enchantment.getClass())){
 				desc += "\n\n" + Messages.get(((MeleeWeapon) w).enchantment, "elestrike_desc");
 			} else {
 				desc += "\n\n" + Messages.get(this, "generic_desc");

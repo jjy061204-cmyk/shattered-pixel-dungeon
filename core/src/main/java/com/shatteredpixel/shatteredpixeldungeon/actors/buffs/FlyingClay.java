@@ -409,7 +409,7 @@ public class FlyingClay extends Buff implements ActionIndicator.Action {
 		return Messages.get( this, "desc", dist );
 	}
 
-	private static final String CLAY = "clay";
+	private static final String CLAY = "clay", SLOT = "clay_slot";
 	private static final String CELL = "cell";
 	private static final String DEPTH = "depth";
 	private static final String BRANCH = "branch";
@@ -417,7 +417,10 @@ public class FlyingClay extends Buff implements ActionIndicator.Action {
 	@Override
 	public void storeInBundle( Bundle bundle ) {
 		super.storeInBundle( bundle );
-		if (clay != null) bundle.put( CLAY, clay );
+		if (clay != null){
+			bundle.put( CLAY, clay );
+			bundle.put( SLOT, Dungeon.quickslot.getSlot( clay ) );
+		}
 		bundle.put( CELL, cell );
 		bundle.put( DEPTH, depth );
 		bundle.put( BRANCH, branch );
@@ -430,6 +433,8 @@ public class FlyingClay extends Buff implements ActionIndicator.Action {
 		cell = bundle.getInt( CELL );
 		depth = bundle.getInt( DEPTH );
 		branch = bundle.getInt( BRANCH );
+		//던져 둔 점토는 소지품이 아니라서 퀵슬롯 자리를 따로 되찾아 줌
+		if (clay != null && bundle.contains( SLOT ) && bundle.getInt( SLOT ) >= 0) Dungeon.quickslot.setSlot( bundle.getInt( SLOT ), clay );
 	}
 
 	//영웅이 쓰러지거나 할 때 대비: 점토를 쥐고 있지 않으면 되돌려 받음

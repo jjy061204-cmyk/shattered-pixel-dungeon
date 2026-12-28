@@ -78,8 +78,9 @@ public class DarkShadowSprite extends MobSprite {
 	}
 
 	//뱀파이어·정령사·마법 기사·도박사는 영웅일 때와 같은 고유 참격 (영웅과 같은 그림, 검게)
+	//(synchronized를 붙이면 멈출 수 있음 — HeroSprite.attack)
 	@Override
-	public synchronized void attack( int cell, Callback callback ) {
+	public void attack( int cell, Callback callback ) {
 		super.attack( cell, callback );
 		if (look.hdSheet() == null || look == HeroClass.TAMER || parent == null || ch == null || cell == ch.pos) return;
 		HeroAttackFX fx = new HeroAttackFX( this, cell, look == HeroClass.VAMPIRE ? HeroAttackFX.SLASH : look == HeroClass.ELEMENTALIST ? HeroAttackFX.LEAF
