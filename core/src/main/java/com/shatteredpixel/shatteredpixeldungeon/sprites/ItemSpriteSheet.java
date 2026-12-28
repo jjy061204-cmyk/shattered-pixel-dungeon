@@ -1699,7 +1699,7 @@ public class ItemSpriteSheet {
 		public static final int RING_TENACITY   = RINGS+10;
 		public static final int RING_WEALTH     = RINGS+11;
 		public static final int RING_AMBUSH     = RINGS+12;  //모드
-		public static final int RING_COMMAND    = RINGS+13;
+		public static final int RING_FOCUS      = RINGS+13;
 		static {
 			assignIconRect( RING_ACCURACY,      7, 7 );
 			assignIconRect( RING_ARCANA,        7, 7 );
@@ -1714,7 +1714,7 @@ public class ItemSpriteSheet {
 			assignIconRect( RING_TENACITY,      6, 6 );
 			assignIconRect( RING_WEALTH,        7, 6 );
 			assignIconRect( RING_AMBUSH,        7, 7 );
-			assignIconRect( RING_COMMAND,       6, 7 );
+			assignIconRect( RING_FOCUS,         7, 7 );
 		}
 
 		                                                                                //16 free slots

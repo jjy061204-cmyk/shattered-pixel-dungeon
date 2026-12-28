@@ -80,9 +80,13 @@ public class Succubus extends Mob {
 		return Random.NormalIntRange( 25, 30 );
 	}
 	
+	//모드: 매혹과 흡혈 대신 다른 효과를 쓰는 변종 (거대한 도서관의 잠식된 사서)
+	protected boolean charms(){ return true; }
+
 	@Override
 	public int attackProc( Char enemy, int damage ) {
 		damage = super.attackProc( enemy, damage );
+		if (!charms()) return damage;
 		boolean mild = InvertedDungeon.mild( this );   //모드: 뒤집힌 던전 초반 — 매혹은 드물고 짧게, 흡혈은 준 피해만큼 (보호막 없음)
 		
 		if (enemy.buff(Charm.class) != null && mild){

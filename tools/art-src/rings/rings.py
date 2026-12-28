@@ -16,10 +16,10 @@ for col, mid, dark in ((12, (0x3D, 0xD6, 0xC4), (0x1C, 0x8C, 0x8A)),    # 터키
 im.save(A + 'items.png')
 ic = Image.open(A + 'item_icons.png').convert('RGBA')
 AMBUSH = ['.....Ww', '....Www', '...Www.', 'G.Www..', '.Gww...', '.GG....', 'b..G...']
-COMMAND = ['p.....', 'pRRRr.', 'pRRRRr', 'pRRRr.', 'p.....', 'p.....', 'p.....']
+FOCUS = ['.YYYYY.', 'Y.....Y', 'Y.WWW.Y', 'Y.WGW.Y', 'Y.WWW.Y', 'Y.....Y', '.YYYYY.']   # 한 겹씩 좁아지는 과녁 (몰입)
 PAL = {'W': (0xF2, 0xF2, 0xF2, 255), 'w': (0x9A, 0xA0, 0xAA, 255), 'G': (0xD9, 0x3A, 0x3A, 255), 'b': (0x7A, 0x1E, 0x1E, 255),
-       'p': (0xC8, 0x9A, 0x4A, 255), 'R': (0x2F, 0xC8, 0xB4, 255), 'r': (0x1B, 0x8C, 0x86, 255)}
-for col, g in ((12, AMBUSH), (13, COMMAND)):
+       'Y': (0xF0, 0xB0, 0x4A, 255)}
+for col, g in ((12, AMBUSH), (13, FOCUS)):
     for y in range(8):
         for x in range(8):
             ch = g[y][x] if y < len(g) and x < len(g[y]) else '.'

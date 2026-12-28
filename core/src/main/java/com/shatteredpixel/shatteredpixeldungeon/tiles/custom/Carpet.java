@@ -73,6 +73,8 @@ public class Carpet extends CustomTilemap {
 
 	@Override
 	public Tilemap create() {
+		//모드: 거대한 도서관의 융단은 청록과 황동
+		texture = com.shatteredpixel.shatteredpixeldungeon.Dungeon.level instanceof com.shatteredpixel.shatteredpixeldungeon.levels.FireBan ? Assets.Environment.CARPET_LIBRARY : Assets.Environment.CARPET;
 		Tilemap v = super.create();
 		int[] data = new int[tileW*tileH];
 		//모드: 26~29층은 가져온 지역의 융단 (층 번호로 고르면 석상·받침대 그림 줄로 넘어감)

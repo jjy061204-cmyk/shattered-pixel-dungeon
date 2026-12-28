@@ -46,6 +46,18 @@ Shattered Pixel Dungeon(녹픽던) 포크로 만드는 모드. 사용자와는 �
 - **버그 찾기 봇(12-28)**: `tools/autoplay/README.md`의 'Fuzz' — 직업·아이템·몬스터·보스를 마구 섞어 누름. 새 직업·아이템·몬스터를 넣거나 공용 코드를 고치면 돌릴 것(`runfz.sh` → `waitfz.sh` → `fzsum.py`) 아이템·기술을 겹쳐 쓰는 시험(Mix: mix·pick·brew·stack·arts)과 밟지 않은 코드 찾기(covrep.py), 교착 살피기도 거기에
 - **실제 게임으로 확인하기**: `tools/autoplay/README.md` — GitHub Actions 가상 화면에서 봇이 보스와 싸우고 기록·화면을 남김.
 
+## 12-29에 더한 것의 규칙
+- **거대한 도서관(`Routes.Halls.GREAT_LIBRARY`)**: `levels/LibraryLevel`(21~24)·`LibraryBossLevel`(25), 몹 `actors/mobs/LibraryMobs`, 보스 `HeadLibrarian`, 그림 클래스 `sprites/LibrarySprites`, 서가 움직임 `effects/ShelfFX`. '관내 화기엄금'은 표시 인터페이스 `FireBan` 하나로 걸림 — `Level.fireproof`(바리케이드만 탐)·`Burning`·`Heap.burn`·`ChampionEnemy.rollForChampion`·`TerrainFeaturesTilemap`(풀·석상 줄 6번)·`Carpet`이 물어봄. **지옥(21~25층) 갈림길을 더할 때 볼 곳**: Routes, Dungeon.newLevel(21~24와 25), MobSpawner, DimensionChapter(yogDefeated·onAmuletFloor·bossCell), DevSummoner(MOBS·BOSSES·hallsRoute·groupName), Bestiary, `ShatteredDimensionLevel.visualDepth`
+  - 보스 기술은 모두 `ChampionStrike`. **넓은 서가 공격은 빈칸을 뚫지 않는 대신 `HeadLibrarian.canDodge`로 두 턴 안에 걸어 나갈 수 있는 수만** 고름. 서가를 옮긴 뒤 바닥이 하나로 이어지는지는 `LibraryBossLevel.keepsOpen`. 서가 배치(LAYOUTS)를 고치면 가운데를 비우고 봇 `n03_libboss0~3(S)`로 '끊긴 바닥'·'갇힘'이 0인지 볼 것
+  - 그림 `tools/art-src/library/` : `tiles.py write`(원작 드워프 도시 시트를 다시 칠함) · `features.py write`(terrain_features.png 14줄·raised_terrain.png 6줄·융단) · `props.py`(마력등·팻말·사다리·자국·책 더미, 미끄러지는 책장) · `mobs.py write`(몹·보스). 사용자의 GPT 그림이 아니라 우리가 다시 칠한 것 — 사용자가 새 그림을 주면 그것으로 바꿀 것. 확인은 봇 `n03_libgen`(층 160판)·`n03_libshow`(화면)·`n03_libmob`
+- **마법부여를 더하거나 뺄 때 볼 곳**: Weapon.Enchantment의 표, Unstable, ElementalStrike(effectTypes와 효과, 문구 elestrike_desc), 예전 저장의 이름 바꾸기. 충전(Energizing)은 **버프를 걸지 않고 바로 채움**(사용자 요청, `Energizing.charge` — 유물은 `ArtifactRecharge.chargeArtifacts`). 확인은 봇 `n03_ench`·`n03_charge`
+- **반지**: 급습(RingOfAmbush)·몰입(RingOfFocus — 쌓인 횟수는 Streak 버프, 곱하는 곳은 Char.attack, 쌓는 곳은 Hero.attackProc). 통솔은 사용자가 바꿔 달라고 해서 없앰. 그림 `tools/art-src/rings/rings.py`
+- **악마 계약서(DemonContract)**: 뒤집힌 던전에서만 메마른 장미 자리에 나옴 — 유물 표의 그 칸을 `Generator.artifactClass(i)`가 바꿔 읽음(표를 직접 `classes[i]`로 읽지 말 것). 그림 `tools/art-src/contract/contract.py`, 확인은 봇 `p09_contract`·`p01_invrun`
+- **테이머·소환사 게임 안 그림**은 원작식 `another/tamer_px.py`·`summoner_px.py`(→ sprites/tamer_px.png·summoner_px.png, 12x15 일곱 줄)를 씀. 아래에 적힌 예전 HD 시트(summoner_robe_hd.png 등)는 이제 안 씀
+- **도박사 갑옷 능력**: 운명의 동전·쇼다운(`abilities/gambler/Showdown`, 창 WndShowdown)·야바위(`ShellGame`). 룰렛은 넣지 말 것(사용자 요청). 그림 `tools/art-src/poker/poker_px.py`, 확인은 봇 `n03_poker`
+- **개발자 상자**: 도감에 없는 직업 전용 아이템을 만들면 `DevChest.EXCLUSIVE`에 더할 것. 개발자의 마법부여 주문서는 `items/DevEnchanter`·`windows/WndDevEnchant`
+- 새 봇 장면은 `tools/autoplay/More.java.txt`에. 일 이름이 `S_`로 시작하면 화면 그림을 모두 남김
+
 ## 그림 만드는 도구
 - `tools/art-src/` : 지금까지 도트를 찍은 파이썬 스크립트 모음 (Pillow 필요). 원본 참고 그림(GPT 이미지 등)은 들어 있지 않음.
   - `boss/eng.py` : 공용 도트 엔진 (모양·베벨 음영·외곽선·시트)
@@ -169,4 +181,4 @@ Shattered Pixel Dungeon(녹픽던) 포크로 만드는 모드. 사용자와는 �
   그 전에 확인할 것 — 저장 폴더가 원작과 겹치지 않게(`appPackageName`/`DesktopLauncher`의 vendor), 원작 업데이트·뉴스 알림이 뜨지 않게(desktop은 githubUpdates·shatteredNews를 씀).
 - 26~29층 장치(균열 문·시간 왜곡 방·잔상·메아리 몹), 28층을 고른 광산 루트에 맞추기. (26~29층 몹은 12-20 밤 RiftEmpowered로 층마다 지역 몹 + 승천 배율 + 능력 하나)
 - 고룡의 둥지: 25층 붉은 고룡은 1차 구현(게임에서 확인 필요), 층별 구조(22 기둥 회랑·23 증기 분출구·24 지구라트), 용의 보물 더미 방, 엑스칼리버 이벤트.
-- 마법 기사 마무리, 유물수집가 갑옷 능력(아직 도적 것을 빌림), 도박사 갑옷 기술 둘(운명의 동전 말고는 도적 것을 빌림).
+- 마법 기사 마무리, 유물수집가 갑옷 능력(아직 도적 것을 빌림).

@@ -573,7 +573,7 @@ public class Generator {
 					RingOfWealth.class,
 					//모드 (12-29)
 					com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfAmbush.class,
-					com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfCommand.class};
+					com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfFocus.class};
 			RING.defaultProbs = new float[]{ 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3 };
 			RING.probs = RING.defaultProbs.clone();
 			
@@ -656,11 +656,11 @@ public class Generator {
 		}
 	}
 
-	//모드: 뒤집힌 던전에서는 유령의 퀘스트가 맨 끝에 있어 메마른 장미를 쓸 수 없으므로 나오지 않음 (그 몫은 임프가 주는 악마 계약서)
-	public static void dropRose(){
-		for (int i = 0; i < Category.ARTIFACT.classes.length; i++){
-			if (Category.ARTIFACT.classes[i] == com.shatteredpixel.shatteredpixeldungeon.items.artifacts.DriedRose.class) Category.ARTIFACT.probs[i] = 0;
-		}
+	//모드: 뒤집힌 던전에서는 메마른 장미 자리에 악마 계약서가 나옴 (장미의 확률과 자리를 그대로 씀, 12-29 사용자 요청)
+	public static Class<?> artifactClass( int i ){
+		Class<?> c = Category.ARTIFACT.classes[i];
+		return c == DriedRose.class && com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.on()
+				? com.shatteredpixel.shatteredpixeldungeon.items.artifacts.DemonContract.class : c;
 	}
 
 	public static void generalReset(){
@@ -903,14 +903,14 @@ public class Generator {
 		}
 
 		cat.probs[i]--;
-		return (Artifact) Reflection.newInstance((Class<? extends Artifact>) cat.classes[i]).random();
+		return (Artifact) Reflection.newInstance((Class<? extends Artifact>) artifactClass( i )).random();
 
 	}
 
 	public static boolean removeArtifact(Class<?extends Artifact> artifact) {
 		Category cat = Category.ARTIFACT;
 		for (int i = 0; i < cat.classes.length; i++){
-			if (cat.classes[i].equals(artifact) && cat.probs[i] > 0) {
+			if (artifactClass( i ).equals(artifact) && cat.probs[i] > 0) {
 				cat.probs[i] = 0;
 				return true;
 			}

@@ -465,9 +465,9 @@ public abstract class Char extends Actor {
 			}
 			//모드: 깨어진 이차원 몹의 근접 능력 (놀 광분·수도승 연타)
 			dmg *= com.shatteredpixel.shatteredpixeldungeon.actors.buffs.RiftEmpowered.meleeFactor( this );
-			//모드: 급습의 반지 (기습 피해), 통솔의 반지 (동료의 공격)
+			//모드: 급습의 반지 (기습 피해), 몰입의 반지 (같은 적을 이어서 공격)
 			dmg *= com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfAmbush.damageMultiplier( this, enemy );
-			dmg *= com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfCommand.allyDamage( this );
+			dmg *= com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfFocus.damageMultiplier( this, enemy );
 			//모드: 뒤집힌 던전 후반 몬스터의 능력
 			dmg *= com.shatteredpixel.shatteredpixeldungeon.actors.buffs.InvertedGift.meleeFactor( this, enemy );
 
@@ -978,9 +978,6 @@ public abstract class Char extends Actor {
 				damage *= 0.9f - 0.1f*Dungeon.hero.pointsInTalent(Talent.AURA_OF_PROTECTION);
 			}
 		}
-
-		//모드: 통솔의 반지 (동료가 덜 다침)
-		damage *= com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfCommand.allyResist( this );
 
 		if (buff(PowerOfMany.PowerBuff.class) != null){
 			if (buff(LifeLinkSpell.LifeLinkSpellBuff.class) != null){

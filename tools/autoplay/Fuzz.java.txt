@@ -247,6 +247,7 @@ public class Fuzz extends AutoPlay {
 	void travel( Hero h, long now ) throws Exception {
 		travelAt = now + (mode.equals( "boss" ) ? 75000 : 38000) + ri( 15000 ); if (chance( 60 )) Routes.caves = Routes.Caves.values()[ri( Routes.Caves.values().length )]; if (chance( 60 )) Routes.halls = Routes.Halls.values()[ri( Routes.Halls.values().length )];
 		int d, b = 0; if (mode.equals( "boss" ) || chance( 25 )){ int[] B = { 5, 10, 15, 15, 20, 25, 25, 30 }; d = B[mode.equals( "boss" ) ? (part + bossNo++) % B.length : ri( B.length )]; if (InvertedDungeon.on() && d == 30) d = 25; if (chance( 9 )){ d = 13; b = 8; } else if (InvertedDungeon.on() && chance( 25 )){ d = 1; b = 11; } } else if (chance( 25 )){ int[] q = BR[ri( BR.length )]; d = q[0]; b = q[1]; if (b >= 10 && !InvertedDungeon.on()) b = 9; } else d = 1 + ri( InvertedDungeon.on() ? 25 : 30 );
+		if (mode.equals( "boss" ) && part >= 100){ Routes.halls = Routes.Halls.GREAT_LIBRARY; SPDSettings.challenges( SPDSettings.challenges() & ~Challenges.INVERTED_DUNGEON ); Dungeon.challenges &= ~Challenges.INVERTED_DUNGEON; d = chance( 60 ) ? 25 : 21 + ri( 4 ); b = 0; }   //boss:100/n = 거대한 도서관만
 		if (chance( 50 ) || d % 5 == 0 || b >= 7) Dungeon.generatedLevels.remove( (Integer) (d + 1000 * b) ); go( d, b ); } int bossNo = 0;
 
 	// ── 층만 거듭 만들어 봄 (화면 없이): 몹이 겹치거나 벽에 낀 것, 물건이 벽 속에 있는 것, 출구까지 길이 없는 것, 저장했다 꺼내면 달라지는 것

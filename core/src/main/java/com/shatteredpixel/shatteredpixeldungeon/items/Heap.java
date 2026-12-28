@@ -223,7 +223,9 @@ public class Heap implements Bundlable {
 		boolean evaporated = false;
 		
 		for (Item item : items.toArray( new Item[0] )) {
-			if (item instanceof Scroll && !item.unique) {
+			if (item instanceof Scroll && Dungeon.level instanceof com.shatteredpixel.shatteredpixeldungeon.levels.FireBan) {
+				//모드: 거대한 도서관의 주문서는 불에 타지 않음
+			} else if (item instanceof Scroll && !item.unique) {
 				items.remove( item );
 				burnt = true;
 			} else if (item instanceof Dewdrop) {

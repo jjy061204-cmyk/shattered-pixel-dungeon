@@ -103,6 +103,7 @@ public class DevChest extends Item {
 	//영혼의 활은 원래 활·전직별 변형·마법궁이 저마다 단추 하나 ('기타 장비' 분류)
 	private static ArrayList<Pick> picks( Catalog cat ){
 		ArrayList<Pick> result = new ArrayList<>();
+		if (cat == Catalog.SCROLLS) result.add( new Pick( DevEnchanter.class, null ) );   //원하는 마법을 골라 부여하는 테스터용 주문서
 		for (Class<?> cls : itemClasses( cat )){
 			if (cls == SpiritBow.class){
 				for (SpiritBow.Form f : SpiritBow.Form.values()) result.add( new Pick( cls, f ) );

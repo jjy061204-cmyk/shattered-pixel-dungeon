@@ -71,11 +71,13 @@ public class ChampionStrike extends FlavourBuff {
 		//어두운 그림자가 쓰는 것
 		BLOOD( 0xE82048 ), WIND( 0x70E0B0 ), EARTH( 0xD09850 ), WATER( 0x4090FF ), ETHER( 0x90C8FF ), GOLD( 0xFFC830 ), VIOLET( 0xA878FF ),
 		//요그제바의 분체: 시공의 빛(포격)·내리꽂기
-		RIFT( 0xB464FF ), QUAKE( 0xFFA030 );
+		RIFT( 0xB464FF ), QUAKE( 0xFFA030 ),
+		//잠식된 도서관장: 움직이는 서가
+		SHELF( 0xFFB850 ), RUNE( 0x58A8FF );
 
 		public final int color;
 		Style( int color ){ this.color = color; }
-		public boolean magic(){ return ordinal() >= FIRE.ordinal() && this != QUAKE; }
+		public boolean magic(){ return ordinal() >= FIRE.ordinal() && this != QUAKE && this != SHELF; }
 	}
 
 	//한 번만 그리는 큰 그림
@@ -208,6 +210,12 @@ public class ChampionStrike extends FlavourBuff {
 	}
 
 	public static boolean pending( Char host ){ return host.buff( ChampionStrike.class ) != null; }
+
+	//적 누군가가 이 칸을 겨누고 있는지
+	public static boolean threatened( int cell ){
+		for (Char ch : Actor.chars()) if (!ours( ch )) for (ChampionStrike s : ch.buffs( ChampionStrike.class )) for (int c : s.cells) if (c == cell) return true;
+		return false;
+	}
 
 	//비워 둔 칸 (없으면 -1). 벽을 등지고 있을 때 겨눈 뒤에 다른 기사가 그 칸으로 걸어 들어가면 피할 데가 없어져서, 터질 때까지 적이 들어서지 않게 함
 	private int escape = -1;
@@ -418,6 +426,8 @@ public class ChampionStrike extends FlavourBuff {
 					break;
 				case GOLD: CellEmitter.get( c ).burst( GoldSparkle.BURST, 3 ); break;
 				case RIFT: CellEmitter.get( c ).burst( YogFragmentSprite.Mote.RIFT, few ? 4 : 2 ); break;
+				case RUNE:  CellEmitter.get( c ).burst( MageFX.Mote.RISE, sparse ? 1 : 2 ); break;   //큰 그림은 도서관장이 자리마다 하나씩
+				case SHELF: CellEmitter.get( c ).burst( Speck.factory( Speck.DUST ), 1 ); break;
 				case QUAKE:
 					CellEmitter.get( c ).burst( Speck.factory( Speck.ROCK ), 1 );
 					CellEmitter.get( c ).burst( Speck.factory( Speck.DUST ), 1 );
@@ -448,6 +458,8 @@ public class ChampionStrike extends FlavourBuff {
 			case GOLD:   Sample.INSTANCE.play( Assets.Sounds.GOLD, 1f, 0.9f ); break;
 			case VIOLET: Sample.INSTANCE.play( Assets.Sounds.HIT_MAGIC, 1f, 0.7f ); break;
 			case RIFT:   Sample.INSTANCE.play( Assets.Sounds.ZAP, 1f, 0.7f ); Sample.INSTANCE.play( Assets.Sounds.HIT_MAGIC, 0.8f, 0.8f ); break;
+			case RUNE:   Sample.INSTANCE.play( Assets.Sounds.HIT_MAGIC, 0.9f, 0.9f ); break;
+			case SHELF:  Sample.INSTANCE.play( Assets.Sounds.MISS, 1f, 0.5f ); break;
 			case QUAKE:  Sample.INSTANCE.play( Assets.Sounds.ROCKS, 1f, 0.8f ); PixelScene.shake( 3, 0.4f ); break;
 		}
 	}

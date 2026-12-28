@@ -300,6 +300,12 @@ public enum Bestiary {
 		classConversions.put(DragonNestMobs.DragonkinHunter.class,  Scorpio.class);
 		classConversions.put(DragonNestMobs.Whelp.class,            RipperDemon.class);
 		classConversions.put(DragonNestMobs.EggNest.class,          DemonSpawner.class);
+		//모드: 거대한 도서관
+		classConversions.put(com.shatteredpixel.shatteredpixeldungeon.actors.mobs.LibraryMobs.Librarian.class, Succubus.class);
+		classConversions.put(com.shatteredpixel.shatteredpixeldungeon.actors.mobs.LibraryMobs.Grimoire.class,  Eye.class);
+		classConversions.put(com.shatteredpixel.shatteredpixeldungeon.actors.mobs.LibraryMobs.Scribe.class,    Scorpio.class);
+		classConversions.put(com.shatteredpixel.shatteredpixeldungeon.actors.mobs.LibraryMobs.Bookworm.class,  RipperDemon.class);
+		classConversions.put(com.shatteredpixel.shatteredpixeldungeon.actors.mobs.LibraryMobs.WormNest.class,  DemonSpawner.class);
 		classConversions.put(CrystalVeinMobs.CrystalBrute.class,        Brute.class);
 		classConversions.put(CrystalVeinMobs.CrystalArmoredBrute.class, ArmoredBrute.class);
 		classConversions.put(CrystalVeinMobs.CrystalRedShaman.class,    Shaman.RedShaman.class);

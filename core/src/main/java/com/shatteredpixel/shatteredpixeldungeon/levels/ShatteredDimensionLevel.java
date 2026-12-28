@@ -137,6 +137,7 @@ public class ShatteredDimensionLevel extends RegularLevel {
 		if (Dungeon.level instanceof ShatteredDimensionLevel){
 			return ((ShatteredDimensionLevel) Dungeon.level).region.roomDepth;
 		}
+		if (Dungeon.level instanceof FireBan) return 17;   //거대한 도서관은 드워프 도시의 모양을 씀
 		return com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.eq();
 	}
 

@@ -126,7 +126,7 @@ public class Burning extends Buff implements Hero.Doom, Buff.DOTbuff {
 					//does not reach inside of containers
 					if (!hero.belongings.lostInventory()) {
 						for (Item i : hero.belongings.backpack.items) {
-							if (!i.unique && (i instanceof Scroll || i instanceof MysteryMeat || i instanceof FrozenCarpaccio)) {
+							if (!i.unique && (i instanceof Scroll && !(Dungeon.level instanceof com.shatteredpixel.shatteredpixeldungeon.levels.FireBan) || i instanceof MysteryMeat || i instanceof FrozenCarpaccio)) {
 								burnable.add(i);
 							}
 						}
