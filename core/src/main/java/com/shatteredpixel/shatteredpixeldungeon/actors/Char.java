@@ -1365,7 +1365,7 @@ public abstract class Char extends Actor {
 			return false; //can't add buffs while frozen and game is loaded
 		}
 
-		synchronized (this) { com.watabou.noosa.LockProbe.at( "Char", this );
+		synchronized (this) { com.watabou.noosa.LockProbe.at( "Char", this ); com.watabou.noosa.LockProbe.at( "Char", this );
 			buffs.add( buff );
 		}
 		if (Actor.chars().contains(this)) Actor.add( buff );
@@ -1391,7 +1391,7 @@ public abstract class Char extends Actor {
 	
 	public boolean remove( Buff buff ) {
 		
-		synchronized (this) { com.watabou.noosa.LockProbe.at( "Char", this );
+		synchronized (this) { com.watabou.noosa.LockProbe.at( "Char", this ); com.watabou.noosa.LockProbe.at( "Char", this );
 			buffs.remove( buff );
 		}
 		Actor.remove( buff );

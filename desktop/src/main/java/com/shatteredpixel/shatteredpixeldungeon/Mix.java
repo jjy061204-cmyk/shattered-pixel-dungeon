@@ -3,6 +3,7 @@ package com.shatteredpixel.shatteredpixeldungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.*;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.*;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.*;
+import com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.ArmorAbility;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.*;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.*;
 import com.shatteredpixel.shatteredpixeldungeon.items.*;
@@ -19,12 +20,14 @@ import com.watabou.noosa.Game;
 import com.watabou.utils.*;
 import java.io.*;
 import java.lang.reflect.Field;
+import java.lang.reflect.Method;
 import java.util.*;
 
 //겹쳐 쓰기 점검 (Fuzz를 물려받음)
 //  mix:<직업>:<조각>   아이템·기술·버프를 둘 셋씩 골라 같은 턴이나 이어진 턴에 겹쳐 쓰고, 남은 자국(마비·투명·부유 셈, 화면 밖 몹, 멈춘 시간, 지나친 배율)을 봄
 //  pick:<직업>:<조각>  무언가를 고르게 하는 아이템(강화·변환·재활용·판매…)마다 모든 아이템을 골라 봄 — 하나뿐인 아이템이 사라지는지
 //  brew:<조각>/<전체>  재료 하나·둘은 모두, 셋은 아무렇게나 넣어 솥을 끓여 봄 — 튕김, 하나뿐인 아이템, 에너지가 불어나는 고리
+//  arts:<번호>:<조각>   쌓아 두고 쓰는 기술(혈성배·아르카나·정령·동료·소환수)을 하나씩 빠짐없이 (번호는 Fuzz.heroNo)
 //  stack:<직업>:<조각> 강해지는 것 하나하나의 배율을 재고, 둘씩·모두 겹쳤을 때의 배율을 적음
 public class Mix extends Fuzz {
 
@@ -36,8 +39,8 @@ public class Mix extends Fuzz {
 	Class pickItem( int modPct ){ return any( chance( modPct ) ? mine : base ); }
 
 	@Override boolean extra( Hero h ) throws Exception {
-		if (!mode.matches( "mix|pick|stack|brew" )) return false; split(); checks( h );
-		if (mode.equals( "mix" )) mixStep( h ); else if (mode.equals( "pick" )) pickStep( h ); else if (mode.equals( "brew" )) brewStep( h ); else stackStep( h ); return true; }
+		if (!mode.matches( "mix|pick|stack|brew|arts" )) return false; split(); checks( h );
+		if (mode.equals( "mix" )) mixStep( h ); else if (mode.equals( "arts" )) artsStep( h ); else if (mode.equals( "pick" )) pickStep( h ); else if (mode.equals( "brew" )) brewStep( h ); else stackStep( h ); return true; }
 
 	// ── 늘 맞아야 하는 것: 겹쳤다 풀린 자국
 	HashMap<String, Integer> odd = new HashMap<>(); int chk = 0; float now0 = -1; int act0 = 0; int gold0 = -1;
@@ -56,7 +59,7 @@ public class Mix extends Fuzz {
 			float s = c.speed(); if (Float.isNaN( s ) || Float.isInfinite( s ) || s > 12 || s < 0.05f) suspect( cur, n + " 이동 속도 " + (s > 12 ? "지나침" : "이상"), s + buffs( c ) );
 			float cd = c.cooldown(); if (Float.isNaN( cd ) || cd > 200 && !n.equals( "Sheep" )) suspect( cur, n + " 차례가 너무 멂", cd + buffs( c ) ); if (c.HP > c.HT * 3 || c.HP < 0) suspect( cur, n + " 체력 이상", c.HP + "/" + c.HT );
 			if (c.shielding() > Math.max( 200, c.HT * 4 )) suspect( cur, n + " 방어막이 지나치게 쌓임", c.shielding() + "/" + c.HT + buffs( c ) ); if (c.shielding() < 0) suspect( cur, n + " 방어막 음수", "" + c.shielding() );
-			if (c instanceof Mob && !(c instanceof NPC)){ boolean held = !c.buffs( AllyBuff.class ).isEmpty() || c.buff( TamerPartner.Bond.class ) != null || c.buff( TamerPartner.Minion.class ) != null || c.buff( GnollCage.Freed.class ) != null; if (held && c.alignment != Char.Alignment.ALLY) suspect( cur, n + " 아군 버프가 있는데 아군이 아님", buffs( c ) ); if (!held && c.alignment == Char.Alignment.ALLY && nature( c.getClass() ) == Char.Alignment.ENEMY && !n.matches( "Bee|Rat|Statue|ArmoredStatue|.*Champion.*" )) suspect( cur, n + " 아군으로 남음", buffs( c ) ); }
+			if (c instanceof Mob && !(c instanceof NPC)){ boolean held = !c.buffs( AllyBuff.class ).isEmpty() || c.buff( TamerPartner.Bond.class ) != null || c.buff( TamerPartner.Minion.class ) != null || c.buff( GnollCage.Freed.class ) != null; if (held && c.alignment != Char.Alignment.ALLY) suspect( cur, n + " 아군 버프가 있는데 아군이 아님", buffs( c ) ); if (!held && c.alignment == Char.Alignment.ALLY && nature( c.getClass() ) == Char.Alignment.ENEMY && !n.matches( "DragonNestMobs.BoneTail|RedDragon.Part|Bee|Rat|Statue|ArmoredStatue|.*Champion.*" )) suspect( cur, n + " 아군으로 남음", buffs( c ) ); }
 			if (c != h && !act.contains( c )) suspect( cur, "차례를 받지 못하는 몹 " + n, "" ); }
 		for (Actor a : act) if (a instanceof Mob && !l.mobs.contains( a ) && ((Mob) a).isAlive()) suspect( cur, "층에 없는데 움직이는 몹 " + sname( a ), "" );
 		try { float d = h.attackDelay(); if (Float.isNaN( d ) || d < 0.04f || d > 12) suspect( cur, "공격에 걸리는 시간 이상", d + buffs( h ) ); } catch (Throwable t){ bug( "공격 시간 셈", "", t ); }
@@ -171,5 +174,40 @@ public class Mix extends Fuzz {
 	String extraB( Hero h ){ StringBuilder b = new StringBuilder(); for (Buff q : h.buffs()) if (!keepB.contains( sname( q ) )) b.append( " " ).append( sname( q ) ); return b.toString(); }
 	static String r2( float f ){ return "" + Math.round( f * 100 ) / 100f; }
 	void all( Hero h, String who ) throws Exception { if (phase == 1){ phase = 2; clean( h ); bare( h ); base0 = meas( h ); bare( h ); log( "모두 겹치기 " + who + " " + gain.keySet() ); for (Class c : cand) if (gain.containsKey( c.getSimpleName() )) todo2.add( c.getName() ); return; } if (!todo2.isEmpty()){ useOne( h, Class.forName( todo2.remove( 0 ) ) ); return; } if (phase == 2){ phase = 3; return; } float[] o = meas( h ); log( "모두 겹침 " + who + " " + rat( o, base0 ) + " 버프" + extraB( h ) ); sh = null; newGame(); }
+
+	// ── arts: 직업이 쌓아 두고 쓰는 것(혈성배 기술·아르카나 카드·정령·동료의 기술과 고유기·소환서)을 하나씩 빠짐없이. 앞에 적이 있는 채로 쓰고 몇 턴 더 싸움
+	ArrayList<Runnable> arts = new ArrayList<>(); ArrayList<String> artN = new ArrayList<>(); int an = 0, ap = 0; Hero artHero;
+	interface Try { void go() throws Exception; }
+	void art( String n, final Try t ){ artN.add( n ); arts.add( new Runnable(){ public void run(){ try { t.go(); } catch (Throwable e){ while (e instanceof java.lang.reflect.InvocationTargetException && e.getCause() != null) e = e.getCause(); bug( "기술 오류", artN.get( an ), e ); } } } ); }
+	void foes( Hero h, int n ) throws Exception { for (Mob m : Dungeon.level.mobs.toArray( new Mob[0] )) if (!(m instanceof NPC) && m.buff( TamerPartner.Bond.class ) == null && !(m instanceof com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.GreaterSpirit)){ if (m.sprite != null) m.sprite.killAndErase(); m.destroy(); Dungeon.level.mobs.remove( m ); }
+		for (int i = 0; i < n; i++){ Class[] C = { Gnoll.class, Crab.class, Thief.class, Skeleton.class, Bat.class, Brute.class, Monk.class, Golem.class, Succubus.class }; Mob m = prep( (Mob) make( any( Arrays.asList( C ) ) ) ); int c = -1; for (int k = 0; k < 60 && c == -1; k++){ int q = near( h, i == 0 ? 1 : 4 ); if (Dungeon.level.passable[q] && Actor.findChar( q ) == null && Dungeon.level.heroFOV[q]) c = q; } if (c == -1) continue; m.pos = c; m.HP = m.HT = 150; m.state = m.HUNTING; GameScene.add( m ); } }
+	Char foe( Hero h ){ Char b = null; for (Mob m : seen( h )) if (m.alignment == Char.Alignment.ENEMY && (b == null || Dungeon.level.distance( m.pos, h.pos ) < Dungeon.level.distance( b.pos, h.pos ))) b = m; return b; }
+	Object call( Object o, Class c, String n, Class[] p, Object... a ) throws Exception { Method m = c.getDeclaredMethod( n, p ); m.setAccessible( true ); return m.invoke( o, a ); }
+	void maxTalents( Hero h ){ for (LinkedHashMap<Talent, Integer> t : h.talents) for (Talent k : new ArrayList<>( t.keySet() )) while (t.get( k ) < k.maxPoints()) h.upgradeTalent( k ); }
+	void armour( Hero h, ArmorAbility a ) throws Exception { h.armorAbility = null; if (h.talents.size() > 3) h.talents.get( 3 ).clear(); KingsCrown k = new KingsCrown(); k.collect(); set( null, Item.class, "curUser", h ); if (h.belongings.armor instanceof ClassArmor){ h.armorAbility = a; Talent.initArmorTalents( h ); ((ClassArmor) h.belongings.armor).charge = 100; k.detachAll( h.belongings.backpack ); } else k.upgradeArmor( h, h.belongings.armor, a ); }
+	@SuppressWarnings("unchecked") void plans( final Hero h ) throws Exception {
+		arts.clear(); artN.clear(); an = 0; ap = 0; artHero = h; ArmorAbility[] ab = h.heroClass.armorAbilities();
+		if (h.heroClass == HeroClass.VAMPIRE){ for (ArmorAbility a : ab) if (sname( a ).contains( "Crown" )) armour( h, a ); maxTalents( h );
+			for (int r = 0; r < 3; r++) for (final com.shatteredpixel.shatteredpixeldungeon.items.artifacts.CrimsonGrail.Skill s : com.shatteredpixel.shatteredpixeldungeon.items.artifacts.CrimsonGrail.Skill.values()) art( "혈성배 " + s, new Try(){ public void go() throws Exception { com.shatteredpixel.shatteredpixeldungeon.items.artifacts.CrimsonGrail g = h.belongings.getItem( com.shatteredpixel.shatteredpixeldungeon.items.artifacts.CrimsonGrail.class ); g.cursed = false; if (!g.isEquipped( h )) g.doEquip( h ); g.fillLife(); if (s.crown()) Buff.prolong( h, com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.vampire.CrimsonCrown.Crown.class, 30f ); h.HP = h.HT / 2; g.use( s ); } } ); }
+		else if (h.heroClass == HeroClass.GAMBLER){ maxTalents( h ); for (int r = 0; r < 3; r++) for (final com.shatteredpixel.shatteredpixeldungeon.items.artifacts.GamblerDeck.Card c : com.shatteredpixel.shatteredpixeldungeon.items.artifacts.GamblerDeck.Card.values()) for (final boolean self : new boolean[]{ true, false }) art( "카드 " + c + (self ? " 나" : " 적"), new Try(){ public void go() throws Exception { com.shatteredpixel.shatteredpixeldungeon.items.artifacts.GamblerDeck d = h.belongings.getItem( com.shatteredpixel.shatteredpixeldungeon.items.artifacts.GamblerDeck.class ); if (d == null){ d = new com.shatteredpixel.shatteredpixeldungeon.items.artifacts.GamblerDeck(); d.identify(); d.collect(); } Char f = foe( h ); if (chance( 30 )) h.HP = h.HT / 3; d.playChosen( h, c, self || f == null ? h.pos : f.pos ); } } ); }
+		else if (h.heroClass == HeroClass.ELEMENTALIST){ for (ArmorAbility a : ab) if (sname( a ).equals( "SpiritKingCall" )) armour( h, a ); maxTalents( h ); final com.shatteredpixel.shatteredpixeldungeon.items.wands.ForestWand.Spirit[] S = com.shatteredpixel.shatteredpixeldungeon.items.wands.ForestWand.Spirit.values();
+			for (final com.shatteredpixel.shatteredpixeldungeon.items.wands.ForestWand.Spirit s : S) for (int r = 0; r < 2; r++) art( "정령 " + s, new Try(){ public void go() throws Exception { com.shatteredpixel.shatteredpixeldungeon.items.wands.ForestWand w = h.belongings.getItem( com.shatteredpixel.shatteredpixeldungeon.items.wands.ForestWand.class ); for (int i = 0; i < w.slots.length; i++) w.slots[i] = i == 0 ? s : s == com.shatteredpixel.shatteredpixeldungeon.items.wands.ForestWand.Spirit.LIFE ? null : S[ri( 8 )]; com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.MeleeWeapon q = new com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Longsword(); q.identify(); com.shatteredpixel.shatteredpixeldungeon.items.weapon.enchantments.SpiritEnchant e = new com.shatteredpixel.shatteredpixeldungeon.items.weapon.enchantments.SpiritEnchant( S[ri( S.length )] ); e.spirit2 = s; q.enchantment = e; h.belongings.weapon = q; com.shatteredpixel.shatteredpixeldungeon.items.armor.glyphs.SpiritGlyph g = new com.shatteredpixel.shatteredpixeldungeon.items.armor.glyphs.SpiritGlyph( s ); g.spirit2 = S[ri( S.length )]; h.belongings.armor.glyph = g; Char f = foe( h ); w.execute( h, "SHOOT" ); if (asking() && f != null) GameScene.handleCell( f.pos ); } } );
+			for (int r = 0; r < 3; r++) for (final com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.SpiritKing.Element e : com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.SpiritKing.Element.values()) for (final boolean big : new boolean[]{ true, false }) art( "정령왕 " + e + big, new Try(){ public void go() throws Exception { com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.SpiritKing k = com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.SpiritKing.find(); if (k != null && chance( 60 )){ if (k.sprite != null) k.sprite.killAndErase(); k.destroy(); Dungeon.level.mobs.remove( k ); } com.shatteredpixel.shatteredpixeldungeon.items.wands.ForestWand w = h.belongings.getItem( com.shatteredpixel.shatteredpixeldungeon.items.wands.ForestWand.class ); Arrays.fill( w.slots, null ); w.slots[1] = big ? e.greater : e.spirit; if (!big) w.slots[2] = e.spirit; ((ClassArmor) h.belongings.armor).charge = 100; h.belongings.armor.execute( h, "ABILITY" ); Window q = top(); if (q instanceof WndOptions) for (int i = 0; i < 4; i++) if ((Boolean) call( q, q.getClass(), "enabled", new Class[]{ int.class }, i )){ q.hide(); call( q, q.getClass(), "onSelect", new Class[]{ int.class }, i ); break; } } } );
+			for (int r = 0; r < 4; r++) art( "생명의 정령 부활", new Try(){ public void go() throws Exception { com.shatteredpixel.shatteredpixeldungeon.items.armor.glyphs.SpiritGlyph g = new com.shatteredpixel.shatteredpixeldungeon.items.armor.glyphs.SpiritGlyph( com.shatteredpixel.shatteredpixeldungeon.items.wands.ForestWand.Spirit.LIFE ); if (chance( 50 )) g.spirit2 = S[ri( 8 )]; h.belongings.armor.glyph = g; h.damage( 9999, foe( h ) == null ? new Gnoll() : foe( h ) ); if (!h.isAlive()) bug( "생명의 정령이 되살리지 않음", "", null ); } } ); }
+		else if (h.heroClass == HeroClass.TAMER){ maxTalents( h ); ArrayList<Class> sp = new ArrayList<>(); for (Class c : mobs) if (c.getName().contains( "summons" ) == h.another && (h.another || canTame( c ))) sp.add( c ); Collections.shuffle( sp, new java.util.Random( part ) ); final com.shatteredpixel.shatteredpixeldungeon.items.TamingCapsule cap = com.shatteredpixel.shatteredpixeldungeon.items.TamingCapsule.get(); log( "동료 종 " + sp.size() );
+			int[] at = { 0 }; for (int i = 0; i < sp.size(); i++){ if (i % 3 != part % 3) continue; final Class c = sp.get( i ); final Mob[] me = { null };
+				art( "동료 " + sname2( c ), new Try(){ public void go() throws Exception { for (Mob q : TamerPartner.activePartners()) cap.stow( q ); cap.stored.clear(); Mob m = TamerPartner.create( c, 22, cap.newUid(), null, false ); if (m == null){ log( "동료로 못 만듦 " + c.getSimpleName() ); return; } me[0] = m; cap.stored.add( m ); TamerPartner.Bond b = m.buff( TamerPartner.Bond.class ); for (TamerPartner.Skill k : TamerPartner.learnable( m )) if (b.skills.size() < 6 && !b.skills.contains( k )) b.skills.add( k ); b.refreshHT(); m.HP = m.HT; cap.summon( m ); } } );
+				for (int r = 0; r < 2; r++) art( "고유기 " + sname2( c ), new Try(){ public void go() throws Exception { Mob m = me[0]; TamerPartner.Bond b = m == null ? null : m.buff( TamerPartner.Bond.class ); if (b == null || !Dungeon.level.mobs.contains( m )) return; b.activeCd = 0; if (b.useActive( m )) did( "고유기 됨" ); else did( "고유기 안 됨" ); b.skills.clear(); ArrayList<TamerPartner.Skill> all = new ArrayList<>( TamerPartner.learnable( m ) ); Collections.shuffle( all, rnd ); for (TamerPartner.Skill k : all) if (b.skills.size() < 6) b.skills.add( k ); m.HP = Math.max( 1, m.HT / 4 ); for (Mob q : seen( h )) if (q.alignment == Char.Alignment.ENEMY && chance( 50 )) q.HP = 12; } } );
+				art( "쓰러짐 " + sname2( c ), new Try(){ public void go() throws Exception { Mob m = me[0]; if (m == null || !Dungeon.level.mobs.contains( m )) return; Char f = foe( h ); m.damage( 9999, f == null ? new Gnoll() : f ); if (m.isAlive()) m.damage( 9999, f == null ? new Gnoll() : f ); } } ); }
+			if (h.another) for (int r = 0; r < 3; r++) art( "소환서 강림", new Try(){ public void go() throws Exception { com.shatteredpixel.shatteredpixeldungeon.items.summoner.SummonTome t = com.shatteredpixel.shatteredpixeldungeon.items.summoner.SummonTome.held( h ); if (t == null) return; t.ultCd = 0; t.level( 10 ); com.shatteredpixel.shatteredpixeldungeon.items.summoner.Summoning.summonMany( h, 2 ); for (Mob q : new ArrayList<>( cap.stored )) if (TamerPartner.activePartners().size() < 2) cap.summon( q ); t.execute( h, "TOME_ULT" ); } } ); } }
+	static String sname2( Class c ){ return c.getName().replaceAll( ".*\\.", "" ); }
+	void artsStep( Hero h ) throws Exception {
+		if (artHero != h && !(artHero != null && an > 0 && an < arts.size() && h.heroClass == artHero.heroClass)) plans( h ); else if (artHero != h){ int keep = an; plans( h ); an = keep; }
+		next = System.currentTimeMillis() + 15; travelAt = saveAt = sessEnd = System.currentTimeMillis() + 999999;
+		if (an >= arts.size()){ log( "기술 한 바퀴 " + h.heroClass + " " + h.another + " " + h.subClass + " " + arts.size() ); did( "한 바퀴" ); artHero = null; newGame(); return; }
+		if (ap == 0){ if (h.buffs( com.shatteredpixel.shatteredpixeldungeon.plants.Swiftthistle.TimeBubble.class ).isEmpty()) h.HP = h.HT; if (an % 12 == 0) clean( h ); foes( h, 3 ); ap = 1; h.rest( false ); return; }
+		if (ap == 1){ note( "══ " + artN.get( an ) ); did( "기술" ); arts.get( an ).run(); ap = 2; return; }
+		if (ap < 7){ ap++; if (h.HP < h.HT / 4) h.HP = h.HT; if (ap % 2 == 0 && foe( h ) != null) GameScene.handleCell( foe( h ).pos ); else h.rest( false ); return; }
+		ap = 0; an++; }
 	@Override void fin( String why ){ if (!pairs.isEmpty()) log( "겹쳐 본 짝 " + pairs.size() + " 묶음 " + plans ); if (hits > 0) log( "골라 본 것 " + hits ); super.fin( why ); }
 }

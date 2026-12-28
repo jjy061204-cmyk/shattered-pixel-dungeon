@@ -68,7 +68,7 @@ public class Stampede extends ArmorAbility {
 	private static ArrayList<Mob> herd(){
 		ArrayList<Mob> out = new ArrayList<>();
 		TamingCapsule cap = TamingCapsule.get();
-		if (cap != null) for (Mob m : cap.partners()) if (m.HP > 0) out.add( m );
+		if (cap != null) for (Mob m : cap.partners()) if (m.HP > 0 && TamerPartner.bond( m ) != null) out.add( m );
 		return out;
 	}
 

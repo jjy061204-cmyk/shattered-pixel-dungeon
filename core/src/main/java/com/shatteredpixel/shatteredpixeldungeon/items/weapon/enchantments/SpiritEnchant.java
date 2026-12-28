@@ -37,15 +37,17 @@ public class SpiritEnchant extends Weapon.Enchantment {
 		boolean boost = enchanter( attacker );
 		float mul = boost ? 1.3f : 1f;
 		float chanceMul = chanceBonus( attacker, level );
-		boolean p1 = Random.Float() < chance( spirit, level, boost, attacker, chanceMul );
-		boolean p2 = spirit2 != null && Random.Float() < chance( spirit2, level, boost, attacker, chanceMul );
+		//효과가 터지는 사이에 생명의 정령이 힘을 다해 떠날 수 있어(ForestWand.fadeLife) 처음에 적어 둔 것을 씀
+		final ForestWand.Spirit s1 = spirit, s2 = spirit2;
+		boolean p1 = Random.Float() < chance( s1, level, boost, attacker, chanceMul );
+		boolean p2 = s2 != null && Random.Float() < chance( s2, level, boost, attacker, chanceMul );
 		//쌍정령 조화: 둘 중 하나가 발동하면 다른 하나도 20/40/60% 확률로 함께
-		if (spirit2 != null && (p1 ^ p2) && attacker instanceof Hero
+		if (s2 != null && (p1 ^ p2) && attacker instanceof Hero
 				&& Random.Float() < 0.2f * ((Hero) attacker).pointsInTalent( Talent.TWIN_HARMONY )){
 			p1 = p2 = true;
 		}
-		if (p1) damage = ForestWand.spiritHit( spirit, attacker, defender, damage, mul );
-		if (p2 && defender.isAlive()) damage = ForestWand.spiritHit( spirit2, attacker, defender, damage, mul );
+		if (p1) damage = ForestWand.spiritHit( s1, attacker, defender, damage, mul );
+		if (p2 && defender.isAlive()) damage = ForestWand.spiritHit( s2, attacker, defender, damage, mul );
 		return damage;
 	}
 

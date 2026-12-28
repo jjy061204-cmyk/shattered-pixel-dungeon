@@ -398,6 +398,10 @@ public class Hero extends Char {
 		if (belongings.getItem( com.shatteredpixel.shatteredpixeldungeon.items.wands.ForestWand.class ) != null){
 			com.shatteredpixel.shatteredpixeldungeon.actors.buffs.SpiritSwitch.attach( this );
 		}
+
+		//모드: 버프(왕의 가호)가 붙으며 최대 체력을 다시 셀 때는 아직 직업도 반지도 없어 작게 나옴 → 저장된 값으로 되돌림
+		HT = bundle.getInt( Char.TAG_HT );
+		HP = bundle.getInt( Char.TAG_HP );
 	}
 	
 	public static void preview( GamesInProgress.Info info, Bundle bundle ) {
