@@ -1924,6 +1924,21 @@ public abstract class Mob extends Char {
 		}
 	}
 
+	//걸어서 닿는 가장 가까운 빈칸. 없으면 그 자리
+	private static int roomNear( Level level, int pos ){
+		ArrayList<Integer> cells = new ArrayList<>();
+		cells.add( pos );
+		for (int i = 0; i < cells.size() && i < 200; i++){
+			for (int n : PathFinder.NEIGHBOURS8){
+				int c = cells.get( i ) + n;
+				if (c < 0 || c >= level.length() || level.solid[c] || level.avoid[c] || cells.contains( c )) continue;
+				if (level.findMob( c ) == null) return c;
+				cells.add( c );
+			}
+		}
+		return pos;
+	}
+
 	public static void restoreAllies( Level level, int pos ){
 		restoreAllies(level, pos, -1);
 	}
@@ -1977,7 +1992,8 @@ public abstract class Mob extends Char {
 				if (!candidatePositions.isEmpty()){
 					ally.pos = candidatePositions.remove(0);
 				} else {
-					ally.pos = pos;
+					//모드: 바로 곁이 꽉 차면 조금 더 떨어진 빈칸에 (예전에는 영웅과 같은 칸에 겹쳐 섰음)
+					ally.pos = roomNear( level, pos );
 				}
 				if (ally.sprite != null) ally.sprite.place(ally.pos);
 
