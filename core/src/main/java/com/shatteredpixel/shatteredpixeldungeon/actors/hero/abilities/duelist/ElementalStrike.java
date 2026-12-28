@@ -282,7 +282,7 @@ public class ElementalStrike extends ArmorAbility {
 
 		//*** 모드: 충전 ***
 		} else if (ench instanceof Energizing){
-			if (targetsHit > 0) Energizing.charge(hero, 2f*targetsHit*powerMulti);
+			if (targetsHit > 0) Energizing.charge(hero, targetsHit*powerMulti);
 
 		//*** 모드: 찰나 ***
 		} else if (ench instanceof Swift){

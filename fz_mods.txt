@@ -198,6 +198,7 @@ com.shatteredpixel.shatteredpixeldungeon.items.BrokenDeck
 com.shatteredpixel.shatteredpixeldungeon.items.ChipCase
 com.shatteredpixel.shatteredpixeldungeon.items.CompleteSeal
 com.shatteredpixel.shatteredpixeldungeon.items.DevChest
+com.shatteredpixel.shatteredpixeldungeon.items.DevEnchanter
 com.shatteredpixel.shatteredpixeldungeon.items.DevRemote
 com.shatteredpixel.shatteredpixeldungeon.items.DevSummoner
 com.shatteredpixel.shatteredpixeldungeon.items.DimensionReturnTicket
@@ -587,6 +588,7 @@ com.shatteredpixel.shatteredpixeldungeon.windows.WndContract
 com.shatteredpixel.shatteredpixeldungeon.windows.WndCorruptedInfo
 com.shatteredpixel.shatteredpixeldungeon.windows.WndCrystalMerge
 com.shatteredpixel.shatteredpixeldungeon.windows.WndDeckCards
+com.shatteredpixel.shatteredpixeldungeon.windows.WndDevEnchant
 com.shatteredpixel.shatteredpixeldungeon.windows.WndDevSubclass
 com.shatteredpixel.shatteredpixeldungeon.windows.WndDevSummon
 com.shatteredpixel.shatteredpixeldungeon.windows.WndEtherArts

@@ -24,19 +24,22 @@ package com.shatteredpixel.shatteredpixeldungeon.items.weapon.enchantments;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ArtifactRecharge;
-import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.MagicImmune;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Mana;
-import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Recharging;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
-import com.shatteredpixel.shatteredpixeldungeon.effects.SpellSprite;
+import com.shatteredpixel.shatteredpixeldungeon.effects.particles.EnergyParticle;
+import com.shatteredpixel.shatteredpixeldungeon.items.artifacts.DriedRose;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.Weapon;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite;
 import com.watabou.utils.Random;
 
-//모드: 충전의 마법부여 (12-29) — 때린 힘이 마법 막대와 유물로 흘러듦
+//모드: 충전의 마법부여 (12-29) — 때린 힘이 마법 막대와 유물로 흘러듦. 버프를 걸지 않고 그 자리에서 바로 조금 채움 (사용자 요청)
 public class Energizing extends Weapon.Enchantment {
 
 	private static final ItemSprite.Glowing AMBER = new ItemSprite.Glowing( 0xFFBB44 );
+
+	//한 번 발동할 때: 마법 막대마다 충전량 1/4, 유물마다 유물 충전 한 턴 몫, 마나는 최대치의 3%
+	private static final float WAND = 0.25f, ARTIFACT = 1f, MANA = 0.03f;
 
 	@Override
 	public int proc( Weapon weapon, Char attacker, Char defender, int damage ) {
@@ -47,21 +50,21 @@ public class Energizing extends Weapon.Enchantment {
 		// lvl 2 - 33%
 		float procChance = (level + 2f) / (level + 10f) * procChanceMultiplier( attacker );
 		if (Random.Float() < procChance) {
-			charge( attacker, 2f * Math.max( 1f, procChance ) );
+			charge( attacker, Math.max( 1f, procChance ) );
 		}
 		return damage;
 	}
 
-	//장미의 유령이 휘두르면 영웅의 것이 충전됨
-	public static void charge( Char attacker, float turns ){
+	//times: 몇 번 발동한 몫인지. 장미의 유령이 휘두르면 영웅의 것이 충전됨
+	public static void charge( Char attacker, float times ){
 		Hero hero = attacker instanceof Hero ? (Hero) attacker
-				: attacker instanceof com.shatteredpixel.shatteredpixeldungeon.items.artifacts.DriedRose.GhostHero ? Dungeon.hero : null;
-		if (hero == null || !hero.isAlive()) return;
-		Buff.prolong( hero, Recharging.class, turns );
-		Buff.affect( hero, ArtifactRecharge.class ).extend( turns );
+				: attacker instanceof DriedRose.GhostHero ? Dungeon.hero : null;
+		if (hero == null || !hero.isAlive() || times <= 0 || hero.buff( MagicImmune.class ) != null) return;
+		hero.belongings.charge( WAND * times );
+		ArtifactRecharge.chargeArtifacts( hero, ARTIFACT * times );
 		Mana mana = Mana.of( hero );
-		if (mana != null) mana.gain( mana.max() * turns / Mana.FULL_TURNS );
-		SpellSprite.show( hero, SpellSprite.CHARGE );
+		if (mana != null) mana.gain( mana.max() * MANA * times );
+		if (hero.sprite != null && hero.sprite.visible) hero.sprite.centerEmitter().burst( EnergyParticle.FACTORY, 5 );
 	}
 
 	@Override
