@@ -1,0 +1,1913 @@
+AP FUZZ mix:11:6 씨앗 452553057 6.0분
+[Controllers] added manager for application, 1 managers active
+AP 이름 없는 아이템(건너뜀) HolyLance$HolyLanceVFX
+AP 이름 없는 아이템(건너뜀) GnollGeomancer$Boulder
+AP 그림 없는 몹(건너뜀) DirectableAlly
+AP 이름 없는 아이템(건너뜀) WandOfRegrowth$Dewcatcher$Seed
+AP 이름 없는 아이템(건너뜀) WandOfRegrowth$Seedpod$Seed
+AP 종류 아이템 669 몹 320 버프 421
+AP 판 1 GAMBLER 어나더 도전 128
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 초보 탐험가 (6레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 능숙한 탐험가 (12레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 베테랑 탐험가 (18레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 마스터 탐험가 (24레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 최고의 탐험가 (30레벨 도달)
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 당신의 방어구가 변화함에 따라, 왕관은 밝게 빛나다가 산산조각나 버렸다!
+[GAME] @@ 던전의 4층으로 돌아왔다.
+[GAME] ** 당신은 적들이 어둠 속에서 움직이는 것을 들었다...
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+AP 모드 아이템 374 원작 295
+[GAME] 달콤한 과즙이 손목까지 흘러내렸다!
+[GAME] 당신은 코코아 가루에 사레들릴 뻔했다. 그래도 맛있다!
+[GAME] ** 당신은 주술에 걸렸다!
+[GAME] 당신은 고대 트렌트을(를) 쓰러뜨렸다.
+[GAME] 달콤한 과즙이 손목까지 흘러내렸다!
+[GAME] 당신은 코코아 가루에 사레들릴 뻔했다. 그래도 맛있다!
+[GAME] ** 당신은 무언가를 눈치챘다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] 이 음식은 겉은 바삭하고 속은 촉촉했다!
+[GAME] @@ 배지 해금: 초보 보물 사냥꾼 (한 판에 250골드 획득)
+[GAME] 바위의 정령과 푸른 수정 정령이 장비를 떠나 자연으로 돌아갔다.
+[GAME] ** 리퍼 악마가 도약하려고 한다!
+[GAME] ** 당신은 피를 흘린다!
+[GAME] @@ 배지 해금: 점수 경쟁 풋내기 (5,000점 이상 획득한 채로 한 판을 끝냄)
+[GAME] -- 리퍼 악마에 의해 죽었습니다...
+AP 판 2 GAMBLER 어나더 도전 896
+[GAME] @@ 당신은 던전의 25층으로 올라왔다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 베테랑 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 당신의 방어구가 변화함에 따라, 왕관은 밝게 빛나다가 산산조각나 버렸다!
+[GAME] @@ 배지 해금: 능숙한 인챈터 (강화 수치 6레벨 이상 도달)
+[GAME] @@ 배지 해금: 초급 연구자 (일지에 40개의 항목 작성)
+[GAME] @@ 배지 해금: 베테랑 인챈터 (강화 수치 9레벨 이상 도달)
+[GAME] ++ 행운 칩 4개를 이자로 얻었다.
+[GAME] @@ 던전의 22층으로 돌아왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] ** 당신은 마비되었다!
+[GAME] 행운 칩 1개를 돌려받았다.
+[GAME] 3성 아이템 10개를 얻었다.
+[GAME] 행운 칩 1개를 돌려받았다.
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] 3성 아이템 10개를 얻었다.
+[GAME] 행운 칩 2개를 돌려받았다.
+[GAME] 3성 아이템 10개를 얻었다.
+[GAME] ++ 5성 획득: 꺼진 별빛 촛대 +1
+[GAME] 3성 아이템 9개를 얻었다.
+[GAME] ++ 5성 획득: 풀린 봉인의 갑옷 +2
+[GAME] ++ 5성 획득: 풀린 봉인의 갑옷 +1
+[GAME] 행운 칩 1개를 돌려받았다.
+[GAME] 3성 아이템 8개를 얻었다.
+[GAME] 행운 칩 2개를 돌려받았다.
+[GAME] 3성 아이템 10개를 얻었다.
+[GAME] 행운 칩 1개를 돌려받았다.
+[GAME] 3성 아이템 10개를 얻었다.
+[GAME] 행운 칩 1개를 돌려받았다.
+[GAME] 3성 아이템 10개를 얻었다.
+[GAME] @@ 배지 획득: 초보 보물 사냥꾼
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] 행운 칩 1개를 돌려받았다.
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] @@ 배지 해금: 초보 몬스터 사냥꾼 (한 판에 적 10마리 처치)
+[GAME] @@ 배지 해금: 결투자 해금! (2티어 이상의 무기를 힘 패널티 없이 착용해 결투자 해금)
+[GAME] 당신은 꼬마김밥을 겨자 간장에 찍어 먹었다. 코가 찡하다!
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] ** 시야 안의 빈 공간으로만 이동할 수 있다.
+[GAME] @@ 배지 해금: 숙련된 연구자 (일지에 80개의 항목 작성)
+[GAME] 당신은 DM-201을(를) 쓰러뜨렸다.
+[GAME] 이 빵은 폭신하고 고소했다!
+[GAME] 3성 아이템 10개를 얻었다.
+[GAME] 행운 칩 1개를 돌려받았다.
+[GAME] 3성 아이템 10개를 얻었다.
+[GAME] ** 당신은 피를 흘린다!
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] ** 당신은 움직일 수 없다!
+[GAME] @@ 배지 해금: 능숙한 보물 사냥꾼 (한 판에 1000골드 획득)
+[GAME] ** 당신은 피를 흘린다!
+[GAME] ** 당신은 피를 흘린다!
+[GAME] ** 당신은 에너지로 가득 찼다!
+[GAME] 유령 피라냐는 다른 곳으로 순간이동했다...
+[GAME] ** 당신은 피를 흘린다!
+[GAME] ++ 당신은 피의 매듭을(를) 도에 부착했다.
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] @@ 배지 해금: 베테랑 보물 사냥꾼 (한 판에 2500골드 획득)
+[GAME] 당신은 눈 깜짝할 사이에 이 층의 다른 지역으로 이동했다.
+[GAME] @@ 던전의 22층으로 돌아왔다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] ** 시야 안의 빈 공간으로만 이동할 수 있다.
+[GAME] 숨겨진 전격 함정이(가) 발동했다!
+[GAME] ** 당신은 마비되었다!
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] 칩이 번쩍이며 당신을 계단 앞으로 순간이동시켰다.
+[GAME] ++ 행운 칩 1개를 이자로 얻었다.
+[GAME] @@ 던전의 13층으로 돌아왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] ** 연약해진 느낌이 들었다!
+[GAME] 톡! 새우 살이 탱글탱글하다.
+[GAME] ++ 새로운 힘이 당신의 몸을 타고 흘러, 힘이 26로 올랐다!
+[GAME] @@ 배지 해금: 최고의 보디빌더 (기본 힘 수치 20 도달)
+[GAME] ** 시야 안의 빈 공간으로만 이동할 수 있다.
+[GAME] ++ 5성 획득: 첫 장의 레이피어 +1
+[GAME] 행운 칩 1개를 돌려받았다.
+[GAME] 3성 아이템 9개를 얻었다.
+[GAME] ** 당신은 마비되었다!
+[GAME] ++ 새로운 힘이 당신의 몸을 타고 흘러, 힘이 27로 올랐다!
+[GAME] 당신은 치즈케이크의 뾰족한 끝부터 먹었다.
+[GAME] 3성 아이템 10개를 얻었다.
+[GAME] 행운 칩 1개를 돌려받았다.
+[GAME] 3성 아이템 10개를 얻었다.
+[GAME] ++ 5성 획득: 첫 장의 레이피어 +2
+[GAME] 행운 칩 2개를 돌려받았다.
+[GAME] 3성 아이템 9개를 얻었다.
+[GAME] @@ 소환수가 죽으면서, 이곳에 있는 악마의 기운이 감소한 느낌이 든다.
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] 당신은 리퍼 악마을(를) 쓰러뜨렸다.
+[GAME] ++ 계약이 끝나 고블린 왕이(가) 1성 시공의 결정 1개로 변했다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] 룬 마법 정령과 물의 정령이 장비를 떠나 자연으로 돌아갔다.
+[GAME] @@ 던전의 13층으로 돌아왔다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] ** 당신은 마비되었다!
+[GAME] ** 당신은 중독되었다!
+[GAME] ++ 당신의 상처가 낫기 시작했다.
+[GAME] ** 시야 안의 빈 공간으로만 이동할 수 있다.
+[GAME] 당신은 얼음과자를 모서리부터 깨물었다. 이가 시리다!
+[GAME] ++ 당신의 상처가 낫기 시작했다.
+[GAME] ** 갑옷의 특별한 능력을 발동할 충전량이 부족하다!
+[GAME] ** 당신은 약해진 기분이 든다!
+[GAME] ** 갑옷의 특별한 능력을 발동할 충전량이 부족하다!
+[GAME] ** 시야 안의 빈 공간으로만 이동할 수 있다.
+[GAME] 당신은 스스로를 겨냥할 수 없다.
+[GAME] ** 당신은 움직일 수 없다!
+[GAME] ** 그곳에 수호석을 소환할 수 없다.
+[GAME] ** 당신은 중독되었다!
+[GAME] ** 당신은 주술에 걸렸다!
+[GAME] 당신은 눈 깜짝할 사이에 이 층의 다른 지역으로 이동했다.
+[GAME] ** 당신은 마비되었다!
+[GAME] ** 당신은 약해진 기분이 든다!
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] 행운 칩 1개를 돌려받았다.
+[GAME] 3성 아이템 10개를 얻었다.
+[GAME] 3성 아이템 10개를 얻었다.
+[GAME] @@ 던전의 13층으로 돌아왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] ++ 계약이 끝나 마도 기계이(가) 1성 시공의 결정 1개로 변했다.
+[GAME] @@ 던전의 13층으로 돌아왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] @@ 배지 해금: 능숙한 몬스터 사냥꾼 (한 판에 적 50마리 처치)
+[GAME] ++ 성공이다! 별이 깨끗하게 떨어져 나왔다!
+[GAME] 당신은 숨을 죽이고 별 모양을 떼어 내기 시작했다...
+[GAME] 새콤하다! 눈꺼풀이 가벼워졌다.
+[GAME] 톡! 새우 살이 탱글탱글하다.
+[GAME] 당신은 맹독 코카트리스을(를) 쓰러뜨렸다.
+[GAME] 톡! 새우 살이 탱글탱글하다.
+[GAME] 당신은 치즈를 실처럼 가늘게 찢는 데에 온 정신을 쏟았다.
+[GAME] @@ 배지 해금: 초보 미식가 (한 판에 음식 10번 섭취)
+[GAME] ** 시야 안의 빈 공간으로만 이동할 수 있다.
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] 이 스테이크는 엄청난 맛이 났다!
+[GAME] ++ 5성 획득: 꺼진 별빛 촛대 +1
+[GAME] 행운 칩 1개를 돌려받았다.
+[GAME] 3성 아이템 9개를 얻었다.
+[GAME] 행운 칩 1개를 돌려받았다.
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] 3성 아이템 10개를 얻었다.
+[GAME] @@ 던전의 18층으로 돌아왔다.
+[GAME] ** 당신은 물이 흐르는 소리를 들었다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] ** 앙크는 부활의 에너지로 폭발했다!
+[GAME] 숨겨진 발화 함정이(가) 발동했다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 리퍼 악마가 도약하려고 한다!
+[GAME] ** 당신은 피를 흘린다!
+[GAME] 주문서가 당신의 거울상을 만들었다.
+[GAME] 폭신! 몸까지 가벼워지는 기분이다.
+[GAME] 당신은 리퍼 악마을(를) 쓰러뜨렸다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] ** 거울상의 주문서에 불이 붙었다!
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] 주문서가 당신의 거울상을 만들었다.
+[GAME] ** 거울상의 주문서에 불이 붙었다!
+[GAME] 보글보글... 당신은 부대찌개를 국물까지 비웠다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] @@ 던전의 18층으로 돌아왔다.
+[GAME] ** 당신은 물이 흐르는 소리를 들었다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] ** 시야 안의 빈 공간으로만 이동할 수 있다.
+[GAME] 이 스테이크는 엄청난 맛이 났다!
+[GAME] ** 거울상의 주문서에 불이 붙었다!
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 거울상의 주문서에 불이 붙었다!
+[GAME] @@ 배지 해금: 마스터 보물 사냥꾼 (한 판에 7500골드 획득)
+[GAME] ** 당신은 불구가 되었다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ++ 5성 획득: 첫 장의 레이피어 +1
+[GAME] ++ 5성 획득: 첫 장의 레이피어 +1
+[GAME] 행운 칩 1개를 돌려받았다.
+[GAME] 3성 아이템 8개를 얻었다.
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] 행운 칩 1개를 돌려받았다.
+[GAME] 3성 아이템 10개를 얻었다.
+[GAME] 당신은 슬라임 대왕을(를) 쓰러뜨렸다.
+[GAME] 숟가락을 넣을 때마다 새로운 맛이 난다!
+[GAME] ++ 5성 획득: 꺼진 별빛 촛대 +2
+[GAME] 행운 칩 1개를 돌려받았다.
+[GAME] 3성 아이템 9개를 얻었다.
+[GAME] 행운 칩 4개를 돌려받았다.
+[GAME] 3성 아이템 10개를 얻었다.
+[GAME] 행운 칩 1개를 돌려받았다.
+[GAME] 3성 아이템 10개를 얻었다.
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] 숟가락을 넣을 때마다 새로운 맛이 난다!
+[GAME] @@ 던전의 18층으로 돌아왔다.
+[GAME] ** 당신은 물이 흐르는 소리를 들었다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] -- 거대한 게가 거대한 집게발로 공격을 막았다.
+[GAME] -- 거대한 게가 거대한 집게발로 공격을 막았다.
+[GAME] -- 거대한 게가 거대한 집게발로 공격을 막았다.
+[GAME] -- 거대한 게가 거대한 집게발로 공격을 막았다.
+[GAME] -- 거대한 게가 거대한 집게발로 공격을 막았다.
+[GAME] -- 거대한 게가 거대한 집게발로 공격을 막았다.
+[GAME] -- 거대한 게가 거대한 집게발로 공격을 막았다.
+[GAME] -- 거대한 게가 거대한 집게발로 공격을 막았다.
+[GAME] -- 거대한 게가 거대한 집게발로 공격을 막았다.
+[GAME] -- 거대한 게가 거대한 집게발로 공격을 막았다.
+[GAME] -- 거대한 게가 거대한 집게발로 공격을 막았다.
+[GAME] -- 거대한 게가 거대한 집게발로 공격을 막았다.
+[GAME] -- 거대한 게가 거대한 집게발로 공격을 막았다.
+[GAME] -- 거대한 게가 거대한 집게발로 공격을 막았다.
+[GAME] ** 당신의 눈이 멀었다!
+[GAME] 당신은 스스로를 겨냥할 수 없다.
+[GAME] ** 시야 안의 빈 공간으로만 이동할 수 있다.
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] @@ 던전의 18층으로 돌아왔다.
+[GAME] ** 당신은 물이 흐르는 소리를 들었다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] 바람의 정령왕이 원래의 세계로 돌아갔다.
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] ** 당신은 무언가를 눈치챘다.
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] 행운 칩 1개를 돌려받았다.
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] ** 리퍼 악마가 도약하려고 한다!
+[GAME] ** 당신은 피를 흘린다!
+[GAME] 행운 칩 1개를 돌려받았다.
+[GAME] 3성 아이템 10개를 얻었다.
+[GAME] ** 장비가 약해진 느낌을 받았다!
+[GAME] 통증이 서서히 가라앉는다.
+[GAME] ++ 5성 획득: 첫 장의 레이피어 +2
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] ** 시야 안의 빈 공간으로만 이동할 수 있다.
+[GAME] ** 당신은 마비되었다!
+[GAME] ** 당신은 주술에 걸렸다!
+[GAME] ** 당신은 마비되었다!
+[GAME] 흔드는 것을 잊었다. 마지막 한 모금이 아주 진하다!
+[GAME] ** 당신은 피를 흘린다!
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] 흔드는 것을 잊었다. 마지막 한 모금이 아주 진하다!
+[GAME] ** 시야 안의 빈 공간으로만 이동할 수 있다.
+[GAME] ** 당신은 피를 흘린다!
+[GAME] 쫀득! 당신은 떡꼬치의 양념을 입가에 묻혔다.
+[GAME] 당신은 트러플을 입안에서 천천히 녹였다. 심장이 두근거린다!
+[GAME] @@ 배지 해금: 능숙한 미식가 (한 판에 음식 20번 섭취)
+[GAME] ** 당신의 눈이 멀었다!
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] @@ 던전의 18층으로 돌아왔다.
+[GAME] ** 당신은 물이 흐르는 소리를 들었다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] @@ 던전의 13층으로 돌아왔다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] 행운 칩 1개를 돌려받았다.
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] 행운 칩 2개를 돌려받았다.
+[GAME] 3성 아이템 10개를 얻었다.
+[GAME] 당신은 사냥꾼의 송곳니을(를) 장도리에서 제거했다.
+[GAME] ++ 당신의 상처가 낫기 시작했다.
+[GAME] @@ 던전의 13층으로 돌아왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] ** 미니 앙크가 부서지며 당신을 부활시켰다!
+[GAME] ** 당신은 피를 흘린다!
+[GAME] 이 우유는 달콤하고 시원했다!
+[GAME] 행운 칩 1개를 돌려받았다.
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] 행운 칩 1개를 돌려받았다.
+[GAME] 3성 아이템 10개를 얻었다.
+[GAME] 당신은 유니콘을(를) 쓰러뜨렸다.
+[GAME] 당신은 고블린 주술사을(를) 쓰러뜨렸다.
+[GAME] 이 우유는 달콤하고 시원했다!
+[GAME] 뽀득! 껍질이 터지며 육즙이 흘러나온다!
+[GAME] 금화 72개가 장치 속으로 사라졌다.
+[GAME] ** 연약해진 느낌이 들었다!
+[GAME] ++ 마스터의 장비 가방을(를) 획득했다!
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] @@ 던전의 13층으로 돌아왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] ** 앙크는 부활의 에너지로 폭발했다!
+[GAME] ** 시야 안의 빈 공간으로만 이동할 수 있다.
+[GAME] 흔드는 것을 잊었다. 마지막 한 모금이 아주 진하다!
+[GAME] ++ 계약이 끝나 놀 병정이(가) 1성 시공의 결정 1개로 변했다.
+[GAME] 찌잉! 머리가 얼어붙는 것 같다!
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] ** 당신은 마비되었다!
+[GAME] 흔드는 것을 잊었다. 마지막 한 모금이 아주 진하다!
+[GAME] ** 당신은 마비되었다!
+[GAME] @@ 던전의 13층으로 돌아왔다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] ** 당신은 마비되었다!
+[GAME] ** 당신은 마비되었다!
+[GAME] ** 당신은 마비되었다!
+[GAME] ** 당신은 마비되었다!
+[GAME] ** 시야 안의 빈 공간으로만 이동할 수 있다.
+[GAME] 당신은 코코아 가루에 사레들릴 뻔했다. 그래도 맛있다!
+[GAME] 당신은 뿔토끼을(를) 쓰러뜨렸다.
+[GAME] -- 슬픈 유령: "난 돌아올 거야..." 
+[GAME] @@ 배지 해금: 전문 연구자 (일지에 160개의 항목 작성)
+[GAME] ** 시야 안의 빈 공간으로만 이동할 수 있다.
+[GAME] 이 과자는 쫀득하고 달콤했다!
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] 3성 아이템 1개를 얻었다.
+AP 판 3 GAMBLER 어나더 도전 1
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 베테랑 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 마스터 탐험가
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 당신의 방어구가 변화함에 따라, 왕관은 밝게 빛나다가 산산조각나 버렸다!
+[GAME] ++ 행운 칩 3개를 이자로 얻었다.
+[GAME] @@ 던전의 8층으로 돌아왔다.
+[GAME] ** 당신은 적들이 어둠 속에서 움직이는 것을 들었다...
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] @@ 배지 획득: 초보 보물 사냥꾼
+[GAME] 4성 획득: 태양초의 씨앗 x2
+[GAME] 행운 칩 3개를 돌려받았다.
+[GAME] 3성 아이템 9개를 얻었다.
+[GAME] 행운 칩 1개를 돌려받았다.
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] 행운 칩 1개를 돌려받았다.
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] 4성 획득: 극저온 커터
+[GAME] 4성 획득: 사슬 갑옷 +1
+[GAME] 행운 칩 3개를 돌려받았다.
+[GAME] 3성 아이템 8개를 얻었다.
+[GAME] 4성 획득: 마법 부여의 돌
+[GAME] 4성 획득: 별꽃의 씨앗 x2
+[GAME] 4성 획득: 신비로운 은색 물약 x2
+[GAME] 행운 칩 4개를 돌려받았다.
+[GAME] 3성 아이템 7개를 얻었다.
+[GAME] 4성 획득: 불안정한 손도끼 +2
+[GAME] 행운 칩 2개를 돌려받았다.
+[GAME] 3성 아이템 9개를 얻었다.
+[GAME] 4성 획득: 신비로운 군청색 물약 x3
+[GAME] 4성 획득: 균열 투창 x2
+[GAME] 4성 획득: 인력 원반 x3
+[GAME] 행운 칩 3개를 돌려받았다.
+[GAME] 3성 아이템 7개를 얻었다.
+[GAME] @@ 던전의 8층으로 돌아왔다.
+[GAME] ** 당신은 적들이 어둠 속에서 움직이는 것을 들었다...
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] 숨겨진 냉동 함정이(가) 발동했다!
+[GAME] -- 감옥 경비원: "이쪽으로 와라!" 
+[GAME] ** 당신은 불구가 되었다!
+[GAME] @@ 배지 획득: 초보 몬스터 사냥꾼
+[GAME] 부스러기가 갑옷 틈으로 들어갔다. 그래도 고소하다!
+[GAME] 당신은 손가락에 묻은 치즈 가루까지 깨끗이 핥았다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 주문서가 당신의 거울상을 만들었다.
+[GAME] -- 당신은 동전의 면을 맞히지 못해 체력 20, 금화 2036개를 잃었다.
+[GAME] ** 거울상의 주문서에 불이 붙었다!
+[GAME] 부스러기가 갑옷 틈으로 들어갔다. 그래도 고소하다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 주문서가 당신의 거울상을 만들었다.
+[GAME] @@ 던전의 8층으로 돌아왔다.
+[GAME] ** 당신은 적들이 어둠 속에서 움직이는 것을 들었다...
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] @@ 던전의 3층으로 돌아왔다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] ** 거울상의 주문서에 불이 붙었다!
+[GAME] 4성 획득: 가죽 갑옷 +1
+[GAME] 행운 칩 1개를 돌려받았다.
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] 4성 획득: 점성술의 주문서 x3
+[GAME] 4성 획득: 인력 원반 x3
+[GAME] 행운 칩 2개를 돌려받았다.
+[GAME] 3성 아이템 8개를 얻었다.
+[GAME] 4성 획득: 태양초의 씨앗 x2
+[GAME] ++ 5성 획득: 초신성 수류탄 +1 x2
+[GAME] 행운 칩 3개를 돌려받았다.
+[GAME] 3성 아이템 8개를 얻었다.
+[GAME] 4성 획득: 점성술의 주문서
+[GAME] 행운 칩 3개를 돌려받았다.
+[GAME] 3성 아이템 9개를 얻었다.
+[GAME] 4성 획득: 더크 +2
+[GAME] 4성 획득: 신비로운 카우난 룬의 주문서 x2
+[GAME] 4성 획득: 균열 투창 x2
+[GAME] 3성 아이템 7개를 얻었다.
+[GAME] 4성 획득: 금화 표창 x4
+[GAME] 행운 칩 5개를 돌려받았다.
+[GAME] 3성 아이템 9개를 얻었다.
+[GAME] 4성 획득: 금화 표창 x4
+[GAME] 4성 획득: 행운의 마법 막대
+[GAME] 행운 칩 1개를 돌려받았다.
+[GAME] 3성 아이템 8개를 얻었다.
+[GAME] 4성 획득: 수호의 마법 막대 +2
+[GAME] 4성 획득: 극저온 커터
+[GAME] 4성 획득: 육척봉 +1
+[GAME] 행운 칩 5개를 돌려받았다.
+[GAME] 3성 아이템 7개를 얻었다.
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] 4성 획득: 정확성의 반지 +1
+[GAME] @@ 배지 획득: 능숙한 보물 사냥꾼
+[GAME] @@ 던전의 3층으로 돌아왔다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] 하하하! 웃다 보니 긴장이 풀렸다.
+[GAME] 당신은 약한 땅 정령을(를) 쓰러뜨렸다.
+[GAME] ++ 흡혈: 입힌 피해의 20%만큼 체력 회복
+[GAME] ++ 그림자 걸음: 회피 +50%
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 당신은 피의 매듭을(를) 단검에서 제거했다.
+[GAME] @@ 던전의 3층으로 돌아왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 당신은 상처에 반창고를 붙였다.
+[GAME] 4성 획득: 신비로운 군청색 물약 x2
+[GAME] 4성 획득: 타락의 마법 막대 +1
+[GAME] 행운 칩 2개를 돌려받았다.
+[GAME] 3성 아이템 8개를 얻었다.
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] 4성 획득: 신비로운 하늘색 물약 x2
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] 행운 칩 1개를 돌려받았다.
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] 당신은 상처에 반창고를 붙였다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 당신은 스스로를 겨냥할 수 없다.
+[GAME] 주문서가 당신의 거울상을 만들었다.
+[GAME] ** 당신은 약해진 기분이 든다!
+[GAME] 4성 획득: 신비로운 호박색 물약 x2
+[GAME] 행운 칩 2개를 돌려받았다.
+[GAME] 3성 아이템 9개를 얻었다.
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] 4성 획득: 신비로운 상아색 물약 x3
+[GAME] 행운 칩 1개를 돌려받았다.
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] 행운 칩 1개를 돌려받았다.
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] ** 당신은 마비되었다!
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] 4성 획득: 신비로운 은색 물약 x2
+[GAME] @@ 배지 획득: 베테랑 보물 사냥꾼
+[GAME] ** 당신은 움직일 수 없다!
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] @@ 던전의 3층으로 돌아왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] 이 초콜릿은 달콤했다! 금박은 잘 챙겨 두었다.
+[GAME] 이 주문서에서 매우 부드러운 소리가 흘러나왔다. 당신은 매우 졸리다.
+[GAME] ** 고통으로 인해 당신은 수면 욕구에 저항했다.
+[GAME] 행운 칩 1개를 돌려받았다.
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] 행운 칩 1개를 돌려받았다.
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] 행운 칩 1개를 돌려받았다.
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] 4성 획득: 금화 표창 x4
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] 이 초콜릿은 달콤했다! 금박은 잘 챙겨 두었다.
+[GAME] 당신은 물을 세 숟가락 남기고 버렸다. 완벽하다!
+[GAME] ** 연약해진 느낌이 들었다!
+[GAME] 이 음식은 괜찮은 맛이 났다.
+[GAME] 4성 획득: 마법 부여의 돌
+[GAME] 4성 획득: 사슬 갑옷 +2
+[GAME] 4성 획득: 청명의 돌
+[GAME] 4성 획득: 별꽃의 씨앗 x2
+[GAME] 행운 칩 4개를 돌려받았다.
+[GAME] 3성 아이템 6개를 얻었다.
+[GAME] 4성 획득: 프리즈마 거울상의 주문서 x2
+[GAME] 행운 칩 2개를 돌려받았다.
+[GAME] 3성 아이템 9개를 얻었다.
+[GAME] 너무 건강한 당신은 수면의 욕구에 저항했다.
+[GAME] 행운 칩 1개를 돌려받았다.
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] 4성 획득: 신비로운 가이푸 룬의 주문서 x3
+[GAME] 행운 칩 1개를 돌려받았다.
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] 4성 획득: 인력 원반 x3
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] 당신은 물을 세 숟가락 남기고 버렸다. 완벽하다!
+[GAME] 이 음식은 괜찮은 맛이 났다.
+[GAME] ** 당신은 피를 흘린다!
+[GAME] @@ 배지 획득: 능숙한 인챈터
+[GAME] ++ 당신은 에테르 점토를 메이스의 형태로 빚었다.
+[GAME] 행운 칩 1개를 돌려받았다.
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] @@ 던전의 3층으로 돌아왔다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] @@ 배지 획득: 베테랑 인챈터
+[GAME] ** 이 상자는 미믹이다!
+[GAME] 점이 찍힌 것이 고기였다. 이번에는 제대로 골랐다!
+[GAME] @@ 배지 획득: 초보 미식가
+[GAME] 당신은 알비노 쥐을(를) 쓰러뜨렸다.
+[GAME] 점이 찍힌 것이 고기였다. 이번에는 제대로 골랐다!
+[GAME] -- 수정 미믹이 탈출했다!
+[GAME] @@ 배지 획득: 능숙한 몬스터 사냥꾼
+[GAME] 숨겨진 독가스 함정이(가) 발동했다!
+[GAME] ** 주문서가 내뱉은 분노에 찬 함성이 던전 전체에 울려퍼졌다!
+[GAME] 4성 획득: 신비로운 라구즈 룬의 주문서 x2
+[GAME] 행운 칩 1개를 돌려받았다.
+[GAME] 3성 아이템 9개를 얻었다.
+[GAME] 4성 획득: 사슬 갑옷 +1
+[GAME] ++ 5성 획득: 나노 방벽 +1
+[GAME] 행운 칩 2개를 돌려받았다.
+[GAME] 3성 아이템 8개를 얻었다.
+[GAME] 4성 획득: 신비로운 티와즈 룬의 주문서 x2
+[GAME] 행운 칩 1개를 돌려받았다.
+[GAME] 3성 아이템 9개를 얻었다.
+[GAME] 4성 획득: 신비로운 티와즈 룬의 주문서
+[GAME] ++ 성공이다! 별이 깨끗하게 떨어져 나왔다!
+[GAME] 당신은 숨을 죽이고 별 모양을 떼어 내기 시작했다...
+[GAME] ** 당신은 방어구를 바늘로 새겼다.
+[GAME] 당신은 망령을(를) 쓰러뜨렸다.
+[GAME] 당신은 거석 골렘을(를) 쓰러뜨렸다.
+[GAME] 관객: "팝콘은 캐러멜이 진리죠."
+[GAME] 관객: "누구 기다리는 중이에요."
+[GAME] 4성 획득: 금화 표창 x4
+[GAME] 행운 칩 1개를 돌려받았다.
+[GAME] 3성 아이템 9개를 얻었다.
+[GAME] 행운 칩 1개를 돌려받았다.
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] 행운 칩 1개를 돌려받았다.
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] 4성 획득: 반사 장갑복
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] 4성 획득: 신비로운 소윌로 룬의 주문서 x3
+[GAME] 행운 칩 1개를 돌려받았다.
+[GAME] 3성 아이템 9개를 얻었다.
+[GAME] 4성 획득: 손도끼 +2
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] @@ 던전의 3층으로 돌아왔다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] ** 도구는 아군에게만 던질 수 있다.
+[GAME] 탱글! 진짜 포도가 조금 심심하게 느껴진다.
+[GAME] 관객: "인형뽑기 한 판 해 볼까..."
+[GAME] 관객: "누구 기다리는 중이에요."
+[GAME] 관객: "누구 기다리는 중이에요."
+[GAME] ** 도구는 아군에게만 던질 수 있다.
+[GAME] 탱글! 진짜 포도가 조금 심심하게 느껴진다.
+[GAME] @@ 던전의 3층으로 돌아왔다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] 관객: "인형뽑기 한 판 해 볼까..."
+[GAME] -- 슬픈 유령: "난 돌아올 거야..." 
+[GAME] 관객: "인형뽑기 한 판 해 볼까..."
+[GAME] 관객: "팝콘은 캐러멜이 진리죠."
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] ++ 외골격이 가동되었다! 9턴 동안 시간이 흐르지 않는다.
+[GAME] 파삭! 설탕 옷이 깨지며 과즙이 터진다!
+[GAME] 당신은 프레첼의 매듭을 이로 풀었다.
+[GAME] ** 당신은 불구가 되었다!
+[GAME] ** 연약해진 느낌이 들었다!
+[GAME] ** 외골격이 과열되었다! 9턴 동안 취약 상태가 되고 49의 지연된 피해를 입는다.
+[GAME] @@ 배지 해금: 수많은 색깔 (한 번에 10종류 이상의 버프/디버프 효과를 받기)
+[GAME] 관객: "누구 기다리는 중이에요."
+[GAME] 4성 획득: 신비로운 자주색 물약 x3
+[GAME] 너무 건강한 당신은 수면의 욕구에 저항했다.
+[GAME] 4성 획득: 신비로운 소윌로 룬의 주문서 x2
+[GAME] 4성 획득: 태양초의 씨앗 x2
+[GAME] 행운 칩 2개를 돌려받았다.
+[GAME] 3성 아이템 8개를 얻었다.
+[GAME] 4성 획득: 태양초의 씨앗
+[GAME] 3성 아이템 9개를 얻었다.
+[GAME] 행운 칩 1개를 돌려받았다.
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] 관객: "인형뽑기 한 판 해 볼까..."
+[GAME] 당신은 회색 늑대을(를) 쓰러뜨렸다.
+[GAME] @@ 던전의 3층으로 돌아왔다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] ** 앙크는 부활의 에너지로 폭발했다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 행운 칩 1개를 돌려받았다.
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] 행운 칩 1개를 돌려받았다.
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] 4성 획득: 별꽃의 씨앗 x2
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] 행운 칩 1개를 돌려받았다.
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] 행운 칩 1개를 돌려받았다.
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] 당신은 기름을 다루는 법을 모른다.
+[GAME] ++ 계약이 끝나 고블린 왕이(가) 1성 시공의 결정 1개로 변했다.
+[GAME] 당신은 기름을 다루는 법을 모른다.
+[GAME] @@ 던전의 3층으로 돌아왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] @@ 던전의 3층으로 돌아왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] ++ 핵이 고동치며 룬 갑주가 당신의 몸을 감쌌다!
+[GAME] 당신은 달걀 샌드위치를 베어 물었다. 뒤쪽은 조금 허전하다.
+[GAME] ** 당신은 움직일 수 없다!
+[GAME] 당신은 꼬마 트렌트을(를) 쓰러뜨렸다.
+[GAME] 당신은 달걀 샌드위치를 베어 물었다. 뒤쪽은 조금 허전하다.
+[GAME] ** 당신은 약해진 기분이 든다!
+[GAME] ++ 핵이 고동치며 룬 갑주가 당신의 몸을 감쌌다!
+[GAME] 4성 획득: 신비로운 암회색 물약 x2
+[GAME] 4성 획득: 항마의 주문서 x2
+[GAME] 4성 획득: 신비로운 티와즈 룬의 주문서 x3
+[GAME] 행운 칩 1개를 돌려받았다.
+[GAME] 3성 아이템 7개를 얻었다.
+[GAME] 4성 획득: 마법 부여의 돌
+[GAME] 행운 칩 2개를 돌려받았다.
+[GAME] 3성 아이템 9개를 얻었다.
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] 4성 획득: 신비로운 가이푸 룬의 주문서 x3
+[GAME] ** 당신은 약해진 기분이 든다!
+[GAME] @@ 배지 해금: 점수 경쟁 숙련자 (25,000점 이상 획득한 채로 한 판을 끝냄)
+[GAME] -- 당신은 룬 화살에 의해 사망했다...
+AP 겹쳐 본 짝 111 묶음 48
+AP END 시간 판 3 동작 1075 저장 19 한 일 {갑옷 FateCoin=2, 갑옷 SmokeBomb=1, 갑옷 능력=17, 겹침 쓰기=171, 공격·말 걸기=186, 되살아남=4, 빠른 기술=58, 옮겨 섬=17, 이동=10, 작게 맞춘 창 WndGacha 세로 2.75/3=483, 작게 맞춘 창 WndGachaHistory 세로 2.75/3=98, 작게 맞춘 창 WndGachaInfo 세로 2.75/3=119, 작게 맞춘 창 WndGachaReveal 세로 2.75/3=167, 저장=19, 전직 CHIP_SHOOTER=2, 전직 EDGE_GAMBLER=1, 죽음=2, 창 Alchemize$WndAlchemizeItem=4, 창 ClockworkExoskeleton$1=1, 창 Dart$2$1=1, 창 EtherClay$4=1, 창 EtherClay$5=1, 창 MeleeWeapon$1=2, 창 ScrollOfDivination$WndDivination=1, 창 Shopkeeper$3$1=4, 창 TippedDart$1=1, 창 WndBag=764, 창 WndCoinFlip=2, 창 WndGacha=483, 창 WndGachaHistory=98, 창 WndGachaInfo=119, 창 WndGachaReveal=167, 창 WndTitledMessage=3, 창 WndTradeItem=387, 칸 고름=40, 편 겹치기=15}
+AP FUZZ mix:11:6 씨앗 452553088 6.0분
+[Controllers] added manager for application, 1 managers active
+AP 이름 없는 아이템(건너뜀) HolyLance$HolyLanceVFX
+AP 이름 없는 아이템(건너뜀) GnollGeomancer$Boulder
+AP 그림 없는 몹(건너뜀) DirectableAlly
+AP 이름 없는 아이템(건너뜀) WandOfRegrowth$Dewcatcher$Seed
+AP 이름 없는 아이템(건너뜀) WandOfRegrowth$Seedpod$Seed
+AP 종류 아이템 669 몹 320 버프 421
+AP 판 1 GAMBLER 어나더 도전 512
+[GAME] @@ You climb to floor 25 of the dungeon.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Novice Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Adept Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Expert Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Master Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Grandmaster Adventurer.
+[GAME] ++ The mask disintegrates as its power flows into you!
+[GAME] ++ The crown glows brightly and then disintegrates as your armor transforms!
+[GAME] @@ You return to floor 23 of the dungeon.
+[GAME] ** The atmosphere hints that this floor hides many secrets.
+AP 모드 아이템 374 원작 295
+[GAME] You defeated skeleton.
+[GAME] House's eye: 2 chips refunded.
+[GAME] You got 10 3-star items.
+[GAME] ++ 5-star: Otherworld Codex +2!
+[GAME] You got 1 3-star items.
+[GAME] @@ Badge endorsed: Novice Treasure Hunter.
+[GAME] ** You feel weakened!
+[GAME] ** You can only jump to an empty location in your field of view.
+[GAME] ** You feel energetic!
+[GAME] The phantom piranha teleports away...
+[GAME] ** You can't move!
+[GAME] ** You feel energetic!
+[GAME] @@ Badge endorsed: Novice Monster Hunter.
+[GAME] ** You can only jump to an empty location in your field of view.
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] ** You noticed something.
+[GAME] @@ Badge endorsed: Adept Treasure Hunter.
+[GAME] You got 1 3-star items.
+[GAME] House's eye: 1 chips refunded.
+[GAME] You got 1 3-star items.
+[GAME] House's eye: 1 chips refunded.
+[GAME] You got 1 3-star items.
+[GAME] House's eye: 1 chips refunded.
+[GAME] You got 1 3-star items.
+[GAME] House's eye: 1 chips refunded.
+[GAME] You got 1 3-star items.
+[GAME] House's eye: 4 chips refunded.
+[GAME] You got 10 3-star items.
+[GAME] ** You are blinded!
+[GAME] ** You are blinded!
+[GAME] @@ You return to floor 23 of the dungeon.
+[GAME] ** The atmosphere hints that this floor hides many secrets.
+[GAME] @@ You return to floor 23 of the dungeon.
+[GAME] ** The atmosphere hints that this floor hides many secrets.
+[GAME] @@ Badge endorsed: Adept Enchanter.
+[GAME] -- Ambitious Imp: "Hello, Edge Gambler!" 
+[GAME] ** You are blinded!
+[GAME] Powerful magical energy erupts from the scroll!
+[GAME] -- Ambitious Imp: "Watch it! I won't warn you again." 
+[GAME] ** You feel weakened!
+[GAME] ** You are blinded!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can only jump to an empty location in your field of view.
+[GAME] You got 1 3-star items.
+[GAME] -- Prison Guard: "Get over here!" 
+[GAME] ** You are crippled!
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] House's eye: 4 chips refunded.
+[GAME] You got 10 3-star items.
+[GAME] House's eye: 2 chips refunded.
+[GAME] You got 10 3-star items.
+[GAME] ** You can't remove a cursed item!
+[GAME] House's eye: 2 chips refunded.
+[GAME] You got 10 3-star items.
+[GAME] House's eye: 4 chips refunded.
+[GAME] You got 10 3-star items.
+[GAME] House's eye: 2 chips refunded.
+[GAME] You got 10 3-star items.
+[GAME] ++ 5-star: First-Page Rapier +2!
+[GAME] House's eye: 2 chips refunded.
+[GAME] You got 9 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] ++ 5-star: Unsealed Archive Plate +1!
+[GAME] ++ 6-star: Akashic Record +3
+[GAME] House's eye: 1 chips refunded.
+[GAME] You got 8 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] ++ 5-star: First-Page Rapier +1!
+[GAME] You got 1 3-star items.
+[GAME] House's eye: 1 chips refunded.
+[GAME] You got 10 3-star items.
+[GAME] House's eye: 1 chips refunded.
+[GAME] You got 1 3-star items.
+[GAME] You defeated wraith.
+[GAME] ** You can't remove a cursed item!
+[GAME] @@ You return to floor 23 of the dungeon.
+[GAME] ** The atmosphere hints that this floor hides many secrets.
+[GAME] Plump grapes pop in your mouth!
+[GAME] You hear something die in the distance.
+[GAME] ** You can only jump to an empty location in your field of view.
+[GAME] ** You are melting!
+[GAME] ** You feel energetic!
+[GAME] ** You are charmed!
+[GAME] Plump grapes pop in your mouth!
+[GAME] A sweet rush of energy!
+[GAME] You hear something die in the distance.
+[GAME] You toss the walnut cakes into your mouth one by one.
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] ++ 5-star: Twice-Read Bookmark +2 x2!
+[GAME] House's eye: 3 chips refunded.
+[GAME] You got 9 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] House's eye: 1 chips refunded.
+[GAME] You got 1 3-star items.
+[GAME] You defeated evil eye.
+[GAME] You hear something die in the distance.
+[GAME] You hear something die in the distance.
+[GAME] You hear something die in the distance.
+[GAME] ++ The pact ends, and the treant turns into 1 1-star crystal(s) of time and space.
+[GAME] Crisp! And hot! You juggle the dumpling in your mouth.
+[GAME] ** You are poisoned!
+[GAME] You got 1 3-star items.
+[GAME] House's eye: 1 chips refunded.
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] House's eye: 1 chips refunded.
+[GAME] You got 1 3-star items.
+[GAME] House's eye: 6 chips refunded.
+[GAME] You got 10 3-star items.
+[GAME] You picked up: summon elemental.
+[GAME] @@ You return to floor 23 of the dungeon.
+[GAME] ** The atmosphere hints that this floor hides many secrets.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You sense a deadly presence.
+[GAME] ** The ankh explodes with life-giving energy!
+[GAME] ** The ripper demon prepares to leap!
+[GAME] ** You are crippled!
+[GAME] ++ 5-star: First-Page Rapier +1!
+[GAME] You got 9 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] House's eye: 5 chips refunded.
+[GAME] You got 10 3-star items.
+[GAME] @@ Badge endorsed: Expert Treasure Hunter.
+[GAME] House's eye: 4 chips refunded.
+[GAME] You got 10 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] ** You are crippled!
+[GAME] ++ 5-star: Otherworld Codex +1!
+[GAME] ** You are crippled!
+[GAME] ** You can't move!
+[GAME] @@ You return to floor 23 of the dungeon.
+[GAME] ** The atmosphere hints that this floor hides many secrets.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You are crippled!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] You got 1 3-star items.
+[GAME] House's eye: 2 chips refunded.
+[GAME] You got 10 3-star items.
+[GAME] ** You can only jump to an empty location in your field of view.
+[GAME] ** You can't remove a cursed item!
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] @@ You return to floor 23 of the dungeon.
+[GAME] ** The atmosphere hints that this floor hides many secrets.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You can't remove a cursed item!
+[GAME] It is a soft one! You lick the juice off your wrist.
+[GAME] You roll the lamb in cumin. Your strength surges!
+[GAME] You got 1 3-star items.
+[GAME] You roll the lamb in cumin. Your strength surges!
+[GAME] ** You are poisoned!
+[GAME] @@ You return to floor 23 of the dungeon.
+[GAME] ** The atmosphere hints that this floor hides many secrets.
+[GAME] ** You sense a deadly presence.
+[GAME] The scroll forms mirror images of you.
+[GAME] ** BOOM, BOOM! A war drum sounds. Nearby gnolls are rushing this way!
+[GAME] You quietly tear the drum's hide apart.
+[GAME] The war drum breaks apart.
+[GAME] You leave nothing but a clean bone.
+[GAME] ** You are poisoned!
+[GAME] You got 1 3-star items.
+[GAME] House's eye: 3 chips refunded.
+[GAME] You got 10 3-star items.
+[GAME] House's eye: 1 chips refunded.
+[GAME] You got 1 3-star items.
+[GAME] ** You are crippled!
+[GAME] @@ You return to floor 23 of the dungeon.
+[GAME] ** The atmosphere hints that this floor hides many secrets.
+[GAME] @@ Badge endorsed: Expert Enchanter.
+[GAME] ** You can't remove a cursed item!
+[GAME] You see your hands turn invisible!
+[GAME] You see your hands turn invisible!
+[GAME] ** You are crippled!
+[GAME] You hear something die in the distance.
+[GAME] ** You can't remove a cursed item!
+[GAME] @@ You return to floor 23 of the dungeon.
+[GAME] ** The atmosphere hints that this floor hides many secrets.
+[GAME] ** You can only jump to an empty location in your field of view.
+[GAME] ** You can't remove a cursed item!
+[GAME] House's eye: 1 chips refunded.
+[GAME] You got 10 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] You defeated crimson great bat.
+[GAME] -- Sad Ghost: "Tired... for now..." 
+[GAME] That food tasted... strange.
+[GAME] @@ Badge endorsed: Novice Gourmet.
+[GAME] ** You can only jump to an empty location in your field of view.
+[GAME] House's eye: 6 chips refunded.
+[GAME] You got 10 3-star items.
+[GAME] House's eye: 2 chips refunded.
+[GAME] You got 10 3-star items.
+[GAME] @@ Badge endorsed: Adept Monster Hunter.
+[GAME] @@ You return to floor 25 of the dungeon.
+[GAME] ** You feel weakened!
+[GAME] You defeated swarm of flies.
+[GAME] Peeling them is half the fun.
+[GAME] ** The DM-200 fires a jet of toxic exhaust!
+[GAME] ** You can only jump to an empty location in your field of view.
+[GAME] Tangy! Your eyelids feel lighter.
+[GAME] ++ The pact ends, and the training dummy turns into 1 1-star crystal(s) of time and space.
+[GAME] You defeated Astrea the Sword Saint.
+[GAME] Tangy! Your eyelids feel lighter.
+[GAME] @@ You return to floor 8 of the dungeon.
+[GAME] ** The smell of vegetation is thick in the air.
+AP BUG 자국 | TrainingDummy 아군으로 남음
+   뜻 
+   층 18/0 PrisonLevel 도전 512 영웅 GAMBLER(어나더)/EDGE_GAMBLER/SmokeBomb lv30 HP157/165 ready=true
+   앞 동작
+      강제 계약 TrainingDummy
+      누름 Swarm@465
+      바쁜 중에 칸 누름
+      쉼
+      쉼
+      바쁜 중에 칸 누름
+      쉼
+      누름 Swarm@433
+      누름 Swarm@433
+      쉼
+      쉼
+      쉼
+      누름 TrainingDummy@496
+      옮겨 섬 465 지형 14
+      쉼
+      쉼
+      바쁜 중에 칸 누름
+      ══ 겹침 VitaminDrink Chestnuts
+      나타남 SummonMob$Astrea@366
+      나타남 DM200@334
+      나타남 SummonMob$GoblinKing@659
+      아이템 Chestnuts +0 EAT
+      버프 Light → Hero
+      버프 Chill → Hero
+      갑옷 능력 SmokeBomb
+      칸 고름 334 DM200
+      버프 Vertigo → SummonMob$GoblinKing
+      아이템 ModernFoods$VitaminDrink +0 EAT
+      바쁜 중에 칸 누름
+      누름 DM200@433
+      바쁜 중에 칸 누름
+      누름 DM200@433
+      누름 SummonMob$Astrea@432
+      걸음 403
+      바쁜 중에 칸 누름
+      쉼
+      누름 SummonMob$GoblinKing@627
+      걸음 464
+      아이템 ModernFoods$VitaminDrink +0 EAT
+      바쁜 중에 칸 누름
+      층 옮김
+      이동 18/0
+      나타남 SummonMob$BlueSlime@953
+      쉼
+AP    그림 bug1 자국 | TrainingDummy 아군으로 남음
+[GAME] You defeated blue slime.
+[GAME] ** You can only use this inside the cinema screening hall.
+[GAME] ++ 5-star: First-Page Rapier +1!
+[GAME] House's eye: 3 chips refunded.
+[GAME] You got 9 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] ++ 5-star: First-Page Rapier +2!
+[GAME] House's eye: 3 chips refunded.
+[GAME] You got 9 3-star items.
+[GAME] @@ Badge unlocked: Adept Score Chaser (End a run with a score of 25,000 or higher).
+[GAME] -- Ripper demon killed you...
+AP 판 2 GAMBLER 어나더 도전 512
+[GAME] @@ You climb to floor 25 of the dungeon.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Novice Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Adept Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Expert Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Master Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Grandmaster Adventurer.
+[GAME] ++ The mask disintegrates as its power flows into you!
+[GAME] ++ The crown glows brightly and then disintegrates as your armor transforms!
+[GAME] @@ Badge unlocked: Well Equipped (Fill in one catalog entry for every type of equipment item in your journal).
+[GAME] @@ Badge endorsed: Novice Enchanter.
+[GAME] ++ Chip interest: you gained 6 chips.
+[GAME] @@ You return to floor 22 of the dungeon.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] A sip of broth warms you right through.
+[GAME] ++ Leech: heal 20% of damage dealt
+[GAME] ++ Bulwark: shield equal to 25% of max HP
+[GAME] ++ Gale: +50% attack speed
+[GAME] 4-star: seed of starflower x2
+[GAME] 4-star: scroll of divination x2
+[GAME] You got 8 3-star items.
+[GAME] @@ Badge endorsed: Novice Monster Hunter.
+[GAME] @@ Badge endorsed: Novice Treasure Hunter.
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] You hear something die in the distance.
+[GAME] 4-star: potion of magical sight x2
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] ++ 6-star: House of Fortune +3
+[GAME] ++ 5-star: Rebound Tailcoat +1!
+[GAME] 4-star: exotic scroll of ODAL x2
+[GAME] 4-star: wand of fortune
+[GAME] You got 1 3-star items.
+[GAME] 4-star: exotic scroll of MANNAZ x2
+[GAME] 4-star: wand of fortune
+[GAME] You got 8 3-star items.
+[GAME] 4-star: potion of magical sight
+[GAME] 4-star: seed of starflower
+[GAME] 4-star: stone of enchantment
+[GAME] 4-star: potion of magical sight
+[GAME] You got 6 3-star items.
+[GAME] @@ Badge endorsed: Adept Treasure Hunter.
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] 4-star: stone of clairvoyance
+[GAME] 4-star: scroll of divination x3
+[GAME] 4-star: wand of fortune
+[GAME] You got 7 3-star items.
+[GAME] 4-star: Mirror-Chip Mail
+[GAME] You got 9 3-star items.
+[GAME] 4-star: stone of clairvoyance
+[GAME] 4-star: exotic scroll of RAIDO x2
+[GAME] You got 8 3-star items.
+[GAME] @@ Badge endorsed: Expert Treasure Hunter.
+[GAME] You defeated crystal DM-200.
+[GAME] You see your hands turn invisible!
+[GAME] ** The scroll emits an enraging roar that echoes throughout the dungeon!
+[GAME] ** You feel fragile!
+[GAME] ** You are crippled!
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] ** You are poisoned!
+[GAME] You got 1 3-star items.
+[GAME] ** The scroll emits an enraging roar that echoes throughout the dungeon!
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] -- The coin turned its back on you. You lost 25 health and 2306 gold.
+[GAME] @@ You return to floor 22 of the dungeon.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] @@ Badge endorsed: Adept Enchanter.
+[GAME] You got 1 3-star items.
+[GAME] 4-star: exotic jade potion x2
+[GAME] ++ 5-star: Opening Ace +2!
+[GAME] You got 9 3-star items.
+[GAME] 4-star: dirk +1
+[GAME] 4-star: exotic scroll of SOWILO x2
+[GAME] ++ 6-star: House of Fortune +3
+[GAME] You got 7 3-star items.
+[GAME] ++ Chip interest: you gained 2 chips.
+[GAME] @@ You return to floor 8 of the dungeon.
+[GAME] ** This dungeon floor seems unusually large.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] -- Your grip involuntarily tightens around the weapon.
+[GAME] ** You can't remove a cursed item!
+[GAME] 138 gold vanishes into the device.
+[GAME] ** The pain helps you resist the urge to sleep.
+[GAME] ** It is still cooling down. (77 turns left)
+[GAME] ** No lingering aura is in sight.
+[GAME] ** You can't remove a cursed item!
+[GAME] @@ You return to floor 8 of the dungeon.
+[GAME] ** This dungeon floor seems unusually large.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] ** You are charmed!
+[GAME] Plump grapes pop in your mouth!
+[GAME] ** You are charmed!
+[GAME] You feel refreshed all the way through!
+[GAME] ** You are charmed!
+[GAME] You got 1 3-star items.
+[GAME] 4-star: exotic scroll of ODAL x3
+[GAME] ** You are charmed!
+[GAME] @@ Badge endorsed: Adept Score Chaser.
+[GAME] -- Fiddler crab killed you...
+AP 판 3 GAMBLER 어나더 도전 0
+[GAME] @@ You descend to floor 1 of the dungeon.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Novice Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Adept Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Expert Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Master Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Grandmaster Adventurer.
+[GAME] ++ The mask disintegrates as its power flows into you!
+[GAME] ++ The crown glows brightly and then disintegrates as your armor transforms!
+[GAME] ++ Chip interest: you gained 7 chips.
+[GAME] @@ You return to floor 8 of the dungeon.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] ** You can't move!
+[GAME] ++ You received the master's gear case.
+[GAME] You got 1 3-star items.
+[GAME] ++ 5-star: Red-Thunder Aegis +2!
+[GAME] House's eye: 1 chips refunded.
+[GAME] You got 9 3-star items.
+[GAME] ** You have been hexed!
+[GAME] House's eye: 4 chips refunded.
+[GAME] You got 10 3-star items.
+[GAME] House's eye: 1 chips refunded.
+[GAME] You got 10 3-star items.
+[GAME] House's eye: 1 chips refunded.
+[GAME] You got 10 3-star items.
+[GAME] ** You feel weakened!
+[GAME] @@ Badge endorsed: Novice Treasure Hunter.
+[GAME] You got 1 3-star items.
+[GAME] @@ Badge endorsed: Adept Treasure Hunter.
+[GAME] ** Oh it's hot!
+[GAME] ** You catch fire!
+[GAME] That food tasted... strange.
+[GAME] ** You are not feeling well.
+[GAME] ** You are poisoned!
+[GAME] That food tasted... strange.
+[GAME] @@ Badge endorsed: Expert Enchanter.
+[GAME] It is a soft one! You lick the juice off your wrist.
+[GAME] ** You are bleeding!
+[GAME] You defeated blue slime.
+[GAME] It is a soft one! You lick the juice off your wrist.
+[GAME] ** You are bleeding!
+[GAME] Astrea the Sword Saint: "Swordplay? It begins with how you stand. Plant your feet."
+[GAME] @@ Badge endorsed: Novice Monster Hunter.
+[GAME] ++ The pact ends, and the Astrea the Sword Saint turns into 1 1-star crystal(s) of time and space.
+[GAME] You eat from the horn.
+[GAME] ** You can only jump to an empty location in your field of view.
+[GAME] Smooth and nutty. You feel energized!
+[GAME] You defeated red slime.
+[GAME] You defeated fairy queen.
+[GAME] Smooth and nutty. You feel energized!
+[GAME] You eat from the horn.
+[GAME] ++ Chip interest: you gained 8 chips.
+[GAME] @@ You return to floor 18 of the dungeon.
+[GAME] ** You can hear enemies moving in the darkness.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] You defeated lizardman.
+[GAME] ** You are charmed!
+[GAME] 138 gold vanishes into the device.
+[GAME] You got 1 3-star items.
+[GAME] ** You are charmed!
+[GAME] You got 1 3-star items.
+[GAME] ** You are charmed by that enemy and can't attack them.
+[GAME] ** You are charmed by that enemy and can't attack them.
+[GAME] ** You are charmed by that enemy and can't attack them.
+[GAME] ** You are charmed by that enemy and can't attack them.
+[GAME] ** You are bleeding!
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] ** You are crippled!
+[GAME] House's eye: 1 chips refunded.
+[GAME] You got 1 3-star items.
+[GAME] House's eye: 1 chips refunded.
+[GAME] You got 10 3-star items.
+[GAME] You got 10 3-star items.
+[GAME] -- Sad Ghost: "I will return..." 
+[GAME] You hear something die in the distance.
+[GAME] @@ You return to floor 18 of the dungeon.
+[GAME] ** You can hear enemies moving in the darkness.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] You hear something die in the distance.
+[GAME] ** You can't move!
+[GAME] You are now aware of the level layout.
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] ++ The pact ends, and the acidic scorpio turns into 1 1-star crystal(s) of time and space.
+[GAME] @@ You return to floor 18 of the dungeon.
+[GAME] ** You can hear enemies moving in the darkness.
+[GAME] ** You sense a deadly presence.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] You fill in the last square. Your head feels clear!
+[GAME] ** You feel weakened!
+[GAME] You are too healthy, and resist the urge to sleep.
+[GAME] ** You are bleeding!
+[GAME] You defeated kobold.
+[GAME] House's eye: 2 chips refunded.
+[GAME] You got 10 3-star items.
+[GAME] ++ 5-star: Broad-Daylight Stiletto +2!
+[GAME] ++ 5-star: Red-Thunder Plate +2!
+[GAME] House's eye: 2 chips refunded.
+[GAME] You got 8 3-star items.
+[GAME] ++ 5-star: Broad-Daylight Stiletto +1!
+[GAME] House's eye: 1 chips refunded.
+[GAME] You got 9 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] ** You are crippled!
+[GAME] ** You can't place a ward there.
+[GAME] @@ You return to floor 18 of the dungeon.
+[GAME] ** You can hear enemies moving in the darkness.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] ++ Your weapon glows in the darkness!
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] ++ 5-star: Broad-Daylight Stiletto +1!
+[GAME] House's eye: 1 chips refunded.
+[GAME] You got 9 3-star items.
+[GAME] The flame spirit leaves the gear and returns to nature.
+[GAME] House's eye: 2 chips refunded.
+[GAME] You got 10 3-star items.
+[GAME] ++ You attach the lucky feather to the Broad-Daylight Stiletto.
+[GAME] @@ You return to floor 18 of the dungeon.
+[GAME] ** You can hear enemies moving in the darkness.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] You wipe your face and hands clean. The tissue turns pitch black.
+[GAME] ** You are melting!
+[GAME] You wipe your face and hands clean. The tissue turns pitch black.
+[GAME] House's eye: 3 chips refunded.
+[GAME] You got 10 3-star items.
+[GAME] House's eye: 1 chips refunded.
+[GAME] You got 10 3-star items.
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] House's eye: 1 chips refunded.
+[GAME] You got 10 3-star items.
+[GAME] @@ You return to floor 18 of the dungeon.
+[GAME] ** You can hear enemies moving in the darkness.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] @@ You return to floor 18 of the dungeon.
+[GAME] ** You can hear enemies moving in the darkness.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] ** You feel weakened!
+[GAME] House's eye: 2 chips refunded.
+[GAME] You got 10 3-star items.
+[GAME] @@ Badge endorsed: Adept Monster Hunter.
+[GAME] House's eye: 2 chips refunded.
+[GAME] You got 10 3-star items.
+[GAME] @@ Badge endorsed: Expert Treasure Hunter.
+[GAME] You got 1 3-star items.
+[GAME] House's eye: 3 chips refunded.
+[GAME] You got 10 3-star items.
+[GAME] ++ 5-star: Red-Thunder Aegis +1!
+[GAME] You got 9 3-star items.
+[GAME] ** You are charmed!
+[GAME] House's eye: 1 chips refunded.
+[GAME] You got 1 3-star items.
+[GAME] @@ Badge endorsed: Adept Score Chaser.
+[GAME] -- Shock elemental killed you...
+AP 판 4 GAMBLER 어나더 도전 256
+[GAME] @@ You descend to floor 1 of the dungeon.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Novice Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Adept Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Expert Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Master Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Grandmaster Adventurer.
+[GAME] ++ The mask disintegrates as its power flows into you!
+[GAME] ++ The crown glows brightly and then disintegrates as your armor transforms!
+[GAME] ++ Chip interest: you gained 3 chips.
+[GAME] @@ You return to floor 3 of the dungeon.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] ** You are blinded!
+[GAME] ** You feel weakened!
+[GAME] ** You are paralysed!
+[GAME] Nutty! The peanut crunches between your teeth.
+[GAME] @@ You return to floor 3 of the dungeon.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] @@ Badge endorsed: Adept Enchanter.
+[GAME] 4-star: exotic scroll of ODAL x2
+[GAME] You got 9 3-star items.
+[GAME] 4-star: exotic magenta potion x3
+[GAME] You got 9 3-star items.
+[GAME] 4-star: chain sickle +2
+[GAME] House's eye: 1 chips refunded.
+[GAME] You got 9 3-star items.
+[GAME] 4-star: mail armor of anti-magic +2
+[GAME] 4-star: hand axe +2
+[GAME] House's eye: 1 chips refunded.
+[GAME] You got 8 3-star items.
+[GAME] ++ Shadow Step: +50% evasion
+[GAME] ++ Leech: heal 20% of damage dealt
+[GAME] ++ Onslaught: +30% damage dealt
+[GAME] ++ Your cloak grows stronger!
+[GAME] ++ A rock spirit dwells in the center of your forest wand. Its power now fills your bolts.
+[GAME] ** You catch fire!
+[GAME] ** Exotic scroll of ODAL burns up!
+[GAME] @@ You return to floor 3 of the dungeon.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] @@ Badge endorsed: Novice Monster Hunter.
+[GAME] ** You catch fire!
+[GAME] ** Exotic scroll of ODAL burns up!
+[GAME] ** The mini ankh shatters and brings you back!
+[GAME] You bite off a corner. Your teeth ache!
+[GAME] You bite off a corner. Your teeth ache!
+[GAME] You hear something die in the distance.
+[GAME] You hear something die in the distance.
+[GAME] Crunch! Crumbs all over your clothes.
+[GAME] @@ Badge endorsed: Novice Treasure Hunter.
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] You defeated sewer crab.
+[GAME] @@ You return to floor 3 of the dungeon.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] Mix, mix! You finish every last grain!
+[GAME] ** You are poisoned!
+[GAME] 4-star: seed of sungrass x2
+[GAME] House's eye: 2 chips refunded.
+[GAME] You got 9 3-star items.
+[GAME] 4-star: Snake Eyes
+[GAME] House's eye: 1 chips refunded.
+[GAME] You got 9 3-star items.
+[GAME] @@ Badge endorsed: Adept Treasure Hunter.
+[GAME] 4-star: scroll of anti-magic x2
+[GAME] 4-star: wand of living earth +1
+[GAME] You got 8 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] ** The ankh explodes with life-giving energy!
+[GAME] 4-star: spear +2
+[GAME] 4-star: exotic scroll of ODAL x3
+[GAME] House's eye: 2 chips refunded.
+[GAME] You got 9 3-star items.
+[GAME] 4-star: leather armor +2
+[GAME] 4-star: wand of fortune
+[GAME] House's eye: 2 chips refunded.
+[GAME] You got 8 3-star items.
+[GAME] ** You feel weakened!
+[GAME] ** You are paralysed!
+[GAME] ** You are poisoned!
+[GAME] ++ Bulwark: shield equal to 25% of max HP
+[GAME] ++ Shadow Step: +50% evasion
+[GAME] ++ True Aim: +50% accuracy
+[GAME] Mix, mix! You finish every last grain!
+[GAME] @@ You return to floor 3 of the dungeon.
+[GAME] ** You sense a deadly presence.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] ** You are poisoned!
+[GAME] Ouch! The filling is like lava!
+[GAME] You got 1 3-star items.
+[GAME] 4-star: seed of starflower x2
+[GAME] 4-star: stone of clairvoyance
+[GAME] 4-star: Rift Javelin x2
+[GAME] 4-star: wand of disintegration +2
+[GAME] You got 6 3-star items.
+[GAME] 4-star: exotic bistre potion x3
+[GAME] 4-star: exotic scroll of NAUDIZ x3
+[GAME] You got 9 3-star items.
+[GAME] Ouch! The filling is like lava!
+[GAME] Chew, chew... Your mind sharpens with every bite.
+[GAME] ** You feel weakened!
+[GAME] You got 1 3-star items.
+[GAME] You leave exactly three spoonfuls of water. Perfect!
+[GAME] @@ Badge endorsed: Novice Gourmet.
+[GAME] Zap! Energy flows from your fingertips into your gear.
+[GAME] You defeated frog commander.
+AP 판 5 GAMBLER 어나더 도전 256
+[GAME] @@ You descend to floor 1 of the dungeon.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Novice Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Adept Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Expert Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Master Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Grandmaster Adventurer.
+[GAME] ++ The mask disintegrates as its power flows into you!
+[GAME] ++ The crown glows brightly and then disintegrates as your armor transforms!
+[GAME] @@ Badge endorsed: Expert Enchanter.
+[GAME] ++ Chip interest: you gained 4 chips.
+[GAME] @@ You return to floor 13 of the dungeon.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] You defeated frost slime.
+[GAME] House's eye: 5 chips refunded.
+[GAME] You got 10 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] House's eye: 1 chips refunded.
+[GAME] You got 10 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] House's eye: 4 chips refunded.
+[GAME] You got 10 3-star items.
+[GAME] House's eye: 1 chips refunded.
+[GAME] You got 1 3-star items.
+[GAME] ++ 5-star: Opening Ace +2!
+[GAME] House's eye: 1 chips refunded.
+[GAME] You got 9 3-star items.
+[GAME] You defeated fetid rat.
+[GAME] ** You are paralysed!
+[GAME] House's eye: 2 chips refunded.
+[GAME] You got 10 3-star items.
+[GAME] @@ Badge endorsed: Novice Treasure Hunter.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] ** You have been hexed!
+[GAME] ** You catch fire!
+[GAME] House's eye: 3 chips refunded.
+[GAME] You got 10 3-star items.
+[GAME] ++ 6-star: House of Fortune +3
+[GAME] House's eye: 1 chips refunded.
+[GAME] You got 9 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] ** Scroll of rage burns up!
+[GAME] ++ 5-star: Opening Ace +1!
+[GAME] House's eye: 1 chips refunded.
+[GAME] You got 9 3-star items.
+[GAME] House's eye: 5 chips refunded.
+[GAME] You got 10 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] ** Scroll of rage burns up!
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] You defeated Astrea the Sword Saint.
+[GAME] ** Scroll of rage burns up!
+[GAME] @@ Badge endorsed: Novice Monster Hunter.
+[GAME] You defeated frog knight.
+[GAME] ++ You merged an identical item: Opening Ace ·LB2 reached limit break 2!
+[GAME] Brain freeze!
+[GAME] ++ Chip interest: you gained 1 chips.
+[GAME] @@ You return to floor 23 of the dungeon.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] Crunch! Juice runs down your chin.
+[GAME] ** You feel fragile!
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] House's eye: 1 chips refunded.
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] ++ 5-star: Warden Queen of Hearts +2!
+[GAME] You got 9 3-star items.
+[GAME] ++ 6-star: House of Fortune +3
+[GAME] House's eye: 2 chips refunded.
+[GAME] You got 9 3-star items.
+[GAME] ++ 5-star: Warden Queen of Hearts +2!
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] @@ You return to floor 23 of the dungeon.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] @@ You return to floor 3 of the dungeon.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] ** The ankh explodes with life-giving energy!
+[GAME] You got 1 3-star items.
+[GAME] @@ Badge endorsed: Adept Treasure Hunter.
+[GAME] @@ Badge endorsed: Expert Treasure Hunter.
+[GAME] The red crystal spirit leaves the gear and returns to nature.
+[GAME] House's eye: 1 chips refunded.
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] House's eye: 1 chips refunded.
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] @@ You return to floor 3 of the dungeon.
+[GAME] ** You sense a deadly presence.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] ** You are paralysed!
+[GAME] House's eye: 4 chips refunded.
+[GAME] You got 10 3-star items.
+[GAME] House's eye: 1 chips refunded.
+[GAME] You got 1 3-star items.
+AP 겹쳐 본 짝 106 묶음 51
+AP END 시간 판 5 동작 1094 저장 21 한 일 {갑옷 FateCoin=2, 갑옷 SmokeBomb=3, 갑옷 능력=17, 겹침 쓰기=179, 공격·말 걸기=194, 되살아남=4, 빠른 기술=52, 옮겨 섬=16, 이동=12, 작게 맞춘 창 WndGacha 세로 2.75/3=485, 작게 맞춘 창 WndGachaHistory 세로 2.75/3=92, 작게 맞춘 창 WndGachaInfo 세로 2.75/3=101, 작게 맞춘 창 WndGachaReveal 세로 2.75/3=175, 작게 맞춘 창 WndTamer 세로 2.75/3=1, 저장=21, 전직 CHIP_SHOOTER=2, 전직 EDGE_GAMBLER=3, 죽음=4, 창 GnollProp$1$1=2, 창 MagesStaff$1$1=1, 창 Potion$3=2, 창 WandOfWarding$Ward$1$1=1, 창 Wandmaker$3$1=1, 창 WndBag=709, 창 WndClericSpells=2, 창 WndCoinFlip=4, 창 WndGacha=485, 창 WndGachaHistory=92, 창 WndGachaInfo=101, 창 WndGachaReveal=175, 창 WndQuest=3, 창 WndTamer=1, 창 WndTradeItem=308, 칸 고름=42, 편 겹치기=14}
+   합 1 자국 | TrainingDummy 아군으로 남음
