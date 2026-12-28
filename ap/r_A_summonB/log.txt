@@ -1,0 +1,72 @@
+[Controllers] added manager for application, 1 managers active
+[GAME] @@ 당신은 던전의 25층으로 올라왔다.
+[GAME] @@ 던전의 23층으로 돌아왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 초보 탐험가 (6레벨 도달)
+AP START p03_summon05 화면층=23 level=HallsLevel feel=NONE view=8/8 lvl=6 HT=45 +1
+AP   t1 boss=- enemies=0 taken=0 max=0
+AP SUMMON p03_summon05 n=9 samples=117 runWhileStill={} seen={FrogCommander.idle=83, FrogCommander.special=24, IronTurtle.idle=83, IronTurtle.special=24, KoboldCaptain.idle=83, KoboldCaptain.special=24, Minotaur.idle=87, Minotaur.special=20, MonolithGolem.idle=87, MonolithGolem.special=20, SilverWolf.idle=83, SilverWolf.special=24, StarFly.idle=83, StarFly.special=24, Treant.idle=83, Treant.special=24, VenomCockatrice.idle=83, VenomCockatrice.special=24}
+AP END p03_summon05 turns=8 taken=0 maxHit=0 dodges=0 trapped=0 events={}
+[GAME] @@ 던전의 23층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 이 층은 유난히 넓은 것 같다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+AP START p03_summon06 화면층=23 level=HallsLevel feel=LARGE view=8/8 lvl=6 HT=45 +1
+[GAME] @@ 배지 해금: 초보 몬스터 사냥꾼 (한 판에 적 10마리 처치)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+AP   t1 boss=- enemies=0 taken=8950 max=8950
+AP SUMMON p03_summon06 n=9 samples=102 runWhileStill={} seen={Dullahan.idle=76, Dullahan.special=18, GlacierSlime.idle=76, GlacierSlime.special=18, Griffin.idle=76, Griffin.special=18, Harpy.idle=76, Harpy.special=18, Mermaid.idle=76, Mermaid.special=18, Siren.idle=76, Siren.special=18, SlimeKing.idle=76, SlimeKing.special=18, Unicorn.idle=76, Unicorn.special=18, VolcanoSlime.idle=76, VolcanoSlime.special=18}
+AP END p03_summon06 turns=8 taken=8950 maxHit=8950 dodges=0 trapped=0 events={}
+[GAME] @@ 던전의 23층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+AP START p03_summon07 화면층=23 level=HallsLevel feel=NONE view=8/8 lvl=7 HT=50 +1
+AP   t1 boss=- enemies=0 taken=0 max=0
+AP SUMMON p03_summon07 n=9 samples=137 runWhileStill={} seen={AbyssSlime.idle=102, AbyssSlime.special=24, AuroraFly.idle=102, AuroraFly.special=24, DragonKobold.idle=102, DragonKobold.special=24, EarthLord.idle=102, EarthLord.special=24, FairyQueen.idle=102, FairyQueen.special=24, Fenrir.idle=102, Fenrir.special=24, GoblinKing.idle=102, GoblinKing.special=24, MoonRabbit.idle=102, MoonRabbit.special=24, MushLord.idle=102, MushLord.special=24}
+AP END p03_summon07 turns=8 taken=0 maxHit=0 dodges=0 trapped=0 events={}
+[GAME] @@ 던전의 23층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+AP START p03_summon08 화면층=23 level=HallsLevel feel=NONE view=8/8 lvl=7 HT=50 +1
+AP   t1 boss=- enemies=0 taken=0 max=0
+AP SUMMON p03_summon08 n=9 samples=117 runWhileStill={} seen={Astrea.idle=89, Astrea.special=18, Basilisk.idle=87, Basilisk.special=20, ElderTreant.idle=87, ElderTreant.special=20, Elysia.idle=89, Elysia.special=18, FrogKing.idle=87, FrogKing.special=20, Garon.idle=87, Garon.special=20, Lunaris.idle=89, Lunaris.special=18, MountainTurtle.idle=87, MountainTurtle.special=20, Silphina.idle=87, Silphina.special=20}
+AP END p03_summon08 turns=8 taken=0 maxHit=0 dodges=0 trapped=0 events={}
+[GAME] @@ 던전의 23층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+AP START p03_summon09 화면층=23 level=HallsLevel feel=NONE view=8/8 lvl=7 HT=50 +1
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+AP   t1 boss=- enemies=0 taken=8945 max=8945
+AP SUMMON p03_summon09 n=3 samples=153 runWhileStill={} seen={Barkan.idle=112, Barkan.special=28, Freya.idle=112, Freya.special=28, Kael.idle=112, Kael.special=28}
+AP END p03_summon09 turns=8 taken=8945 maxHit=8945 dodges=0 trapped=0 events={}
+AP DONE
+AP BUG 교착 위험 | Char ↔ Actor.class
+   차례 스레드: Char을 쥐고 Actor.class
+        Actor.remove:386
+        Char.remove:1391
+        Hero.remove:2520
+        Buff.detach:85
+        ShieldBuff.detach:58
+        BrokenSeal$WarriorShield.act:340
+        Actor.process:323
+        GameScene$3.run:975
+   그리는 스레드: Actor.class을 쥐고 Char
+        Char.onRemove:1403
+        Actor.remove:391
+        Char.destroy:1220
+        Mob.destroy:1106
+        AutoPlay.arrive:332
+        AutoPlay.tick:255
+        AutoPlay.render:174
+        Lwjgl3Window.update:435
+        Lwjgl3Application.loop:181
+        Lwjgl3Application.<init>:153
+        AutoPlay.main:137

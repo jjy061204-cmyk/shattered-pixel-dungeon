@@ -1,0 +1,4426 @@
+AP FUZZ stack:2:0 씨앗 3372586949 6.0분
+[Controllers] added manager for application, 1 managers active
+AP 이름 없는 아이템(건너뜀) HolyLance$HolyLanceVFX
+AP 이름 없는 아이템(건너뜀) GnollGeomancer$Boulder
+AP 그림 없는 몹(건너뜀) DirectableAlly
+AP 이름 없는 아이템(건너뜀) WandOfRegrowth$Dewcatcher$Seed
+AP 이름 없는 아이템(건너뜀) WandOfRegrowth$Seedpod$Seed
+AP 종류 아이템 669 몹 320 버프 421
+AP 판 1 ROGUE 도전 256
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 초보 탐험가 (6레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 능숙한 탐험가 (12레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 베테랑 탐험가 (18레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 마스터 탐험가 (24레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 최고의 탐험가 (30레벨 도달)
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 당신의 방어구가 변화함에 따라, 왕관은 밝게 빛나다가 산산조각나 버렸다!
+[GAME] @@ 배지 해금: 초보 인챈터 (강화 수치 3레벨 이상 도달)
+[GAME] @@ 던전의 3층으로 돌아왔다.
+[GAME] ++ 당신은 이 층 어딘가에 숨겨진 방이 존재함을 확신했다.
+[GAME] ** 이 층엔 많은 비밀이 숨겨져 있는 것 같다...
+AP 모드 아이템 374 원작 295
+[GAME] @@ 배지 해금: 초보 몬스터 사냥꾼 (한 판에 적 10마리 처치)
+[GAME] ** 시야 안의 빈 공간으로만 이동할 수 있다.
+[GAME] 새콤하다! 눈꺼풀이 가벼워졌다.
+AP 배율 ROGUE/ASSASSIN VitaminDrink 공격 x0.97 받는 피해 x1.0 회피 x1.0 방어 0.97→1.05 이동 x3.0 버프 Haste ArtifactRecharge
+[GAME] 구수한 맛이 속을 편안하게 한다.
+[GAME] 파삭! 당신은 떨어지는 초콜릿 조각을 손으로 받아 냈다.
+AP 배율 ROGUE/ASSASSIN ChocoIceBar 공격 x1.0 받는 피해 x1.0 회피 x1.0 방어 1.0→0.92 이동 x3.0 버프 Haste ArtifactRecharge
+[GAME] 사진과는 다르지만, 배고픈 새벽에는 이만한 것이 없다.
+[GAME] 아삭! 양상추가 아직 살아 있다.
+[GAME] 질겅질겅... 씹을수록 정신이 또렷해진다.
+[GAME] @@ 배지 해금: 초급 연구자 (일지에 40개의 항목 작성)
+[GAME] 당신은 숟가락을 펴다가 부러뜨릴 뻔했다. 밥은 든든하다!
+[GAME] ** 용의 피 영약이(가) 얼어붙었다!
+[GAME] 물병이 깨지며 안에 든 액체가 무해하게 쏟아졌다.
+[GAME] ** 당신은 움직일 수 없다!
+[GAME] 이 우유는 달콤하고 시원했다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 주문서에서 눈이 부시도록 시뻘건 빛이 뿜어져 나오며 놀 정찰병이(가) 도망쳤다!
+[GAME] 끔찍하게 쓰다! 하지만 몸은 나아진 것 같다.
+[GAME] 부스러기가 갑옷 틈으로 들어갔다. 그래도 고소하다!
+[GAME] @@ 배지 해금: 초보 미식가 (한 판에 음식 10번 섭취)
+AP 배율 ROGUE/ASSASSIN SoboroBread 공격 x1.09 받는 피해 x1.0 회피 x1.0 방어 1.05→6.8 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] ++ 힘이 솟아난다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 쭈우욱! 가래떡이 끝없이 늘어난다.
+AP 배율 ROGUE/ASSASSIN GrilledRicecake 공격 x0.93 받는 피해 x1.0 회피 x1.0 방어 1.13→5.63 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] 톡 쏘는 액체가 목구멍을 타고 넘어갔다!
+[GAME] ++ 당신은 심장이 거세게 뛰는 것을 느꼈다!
+AP 배율 ROGUE/ASSASSIN EnergyDrink 공격 x2.34 받는 피해 x1.0 회피 x1.0 방어 1.0→1.12 이동 x2.0 버프 EnergyRush ArtifactRecharge
+[GAME] 고소하다! 땅콩이 오도독 씹힌다.
+AP 배율 ROGUE/ASSASSIN PeanutBread 공격 x1.02 받는 피해 x1.0 회피 x1.0 방어 0.88→6.5 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] ++ 1! 금화 몇 개가 굴러 나왔다.
+[GAME] 쓰다! 흐릿하던 머릿속이 거짓말처럼 맑아졌다.
+[GAME] 구수하고 든든하다. 손까지 따뜻해진다.
+AP 배율 ROGUE/ASSASSIN SoyMilk 공격 x1.01 받는 피해 x1.0 회피 x1.0 방어 1.02→5.48 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] 겉은 바삭하고 속은 촉촉하다. 당신은 스스로에게 박수를 보냈다!
+AP 배율 ROGUE/ASSASSIN SteakKit 공격 x0.96 받는 피해 x1.0 회피 x1.0 방어 0.95→0.9 이동 x2.0 버프 Adrenaline
+[GAME] ++ 당신은 깃털과도 같이 가벼워짐을 느낀다!
+[GAME] 살이 뼈에서 스르르 떨어진다! 온몸에 힘이 솟는다!
+AP 배율 ROGUE/ASSASSIN GalbiKit 공격 x0.96 받는 피해 x1.0 회피 x1.0 방어 1.02→0.92 이동 x2.0 버프 Adrenaline
+[GAME] ++ 당신은 행운의 깃털을(를) 장검에 부착했다.
+[GAME] 이것은 빵인가, 피자인가. 당신은 고민하는 사이에 다 먹어 버렸다.
+[GAME] @@ 배지 해금: 능숙한 미식가 (한 판에 음식 20번 섭취)
+AP 배율 ROGUE/ASSASSIN PizzaBread 공격 x0.87 받는 피해 x1.0 회피 x1.0 방어 1.03→1.03 이동 x2.0 버프 Adrenaline ArtifactRecharge
+[GAME] ** 당신은 움직일 수 없다!
+AP 배율 ROGUE/ASSASSIN PotionOfEarthenArmor 공격 x0.96 받는 피해 x1.0 회피 x1.0 방어 1.02→7.33 이동 x1.0 버프 Barkskin Roots
+[GAME] ++ 당신은 서리 방울을(를) 희생의 아카식 레코드에 부착했다.
+[GAME] 고소하다. 역시 땅콩만 남았다.
+AP 배율 ROGUE/ASSASSIN MixedNuts 공격 x1.05 받는 피해 x1.0 회피 x1.0 방어 1.08→7.13 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] 이 음식은 매우 맛있었다!
+AP 배율 ROGUE/ASSASSIN PhantomMeat 공격 x1.19 받는 피해 x1.0 회피 x1.0 방어 1.13→21.12 이동 x1.0 버프 Barkskin Invisibility Preparation Talent$ProtectiveShadowsTracker ArtifactRecharge
+AP 배율 ROGUE/ASSASSIN PotionOfStamina 공격 x0.99 받는 피해 x1.0 회피 x1.0 방어 0.97→0.9 이동 x1.5 버프 Stamina
+[GAME] ++ 당신은 피의 매듭을(를) 희생의 아카식 레코드에 부착했다.
+[GAME] 지글지글... 당신은 해물파전의 바삭한 가장자리부터 뜯어 먹었다!
+AP 배율 ROGUE/ASSASSIN PajeonKit 공격 x1.13 받는 피해 x1.0 회피 x1.0 방어 1.02→8.63 이동 x1.0 버프 Barkskin WellFed
+[GAME] 질겅질겅... 익숙한 맛이다. 투지가 솟는다!
+AP 배율 ROGUE/ASSASSIN BeefJerky 공격 x0.94 받는 피해 x1.0 회피 x1.0 방어 1.07→1.0 이동 x2.0 버프 Adrenaline ArtifactRecharge
+[GAME] ** 이 아이템은 영화관의 상영관 안에서만 사용할 수 있다.
+[GAME] 당신은 트러플을 입안에서 천천히 녹였다. 심장이 두근거린다!
+AP 배율 ROGUE/ASSASSIN Truffles 공격 x0.92 받는 피해 x1.0 회피 x1.0 방어 1.15→0.9 이동 x2.0 버프 Adrenaline ArtifactRecharge
+[GAME] 당신은 갑옷의 틈새에 테이프를 감았다. 왠지 든든하다.
+[GAME] 당신은 상처에 반창고를 붙였다.
+[GAME] 당신은 캐러멜이 가장 많이 묻은 것부터 골라 먹었다.
+AP 배율 ROGUE/ASSASSIN CaramelPopcorn 공격 x0.91 받는 피해 x1.0 회피 x1.0 방어 1.02→0.95 이동 x3.0 버프 Haste ArtifactRecharge
+AP 배율 ROGUE/ASSASSIN ReversalTonic 공격 x1.01 받는 피해 x0.75 회피 x1.0 방어 0.97→0.92 이동 x1.0 버프 ReversalTonic$Guard
+[GAME] 이 음식은 매우 맛있었다!
+AP 배율 ROGUE/ASSASSIN JackpotCocktail 공격 x1.08 받는 피해 x1.0 회피 x1.0 방어 0.93→1.12 이동 x2.0 버프 Adrenaline ArtifactRecharge
+[GAME] ** 당신은 에너지로 가득 찼다!
+AP 배율 ROGUE/ASSASSIN PotionOfHaste 공격 x1.09 받는 피해 x1.0 회피 x1.0 방어 0.9→0.97 이동 x3.0 버프 Haste
+[GAME] 당신은 파인애플을 손질했다. 껍질과 싸우는 것이 더 힘들었다.
+AP 배율 ROGUE/ASSASSIN Pineapple 공격 x0.96 받는 피해 x1.0 회피 x1.0 방어 1.08→7.58 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] 이 음식은 바삭하고 고소했다!
+[GAME] ++ 당신은 칩 펜던트을(를) 희생의 아카식 레코드에 부착했다.
+[GAME] 칩이 번쩍이며 당신을 계단 앞으로 순간이동시켰다.
+[GAME] 당신은 피부가 단단해지는 것을 느꼈다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] @@ 배지 해금: 베테랑 미식가 (한 판에 음식 30번 섭취)
+AP 배율 ROGUE/ASSASSIN FrozenCarpaccio 공격 x1.0 받는 피해 x1.0 회피 x1.0 방어 1.03→22.18 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] ** 무기 하나에 부착물을 3개까지만 부착할 수 있다.
+[GAME] ++ 당신은 숫돌 조각을(를) 장검에 부착했다.
+AP 모두 겹치기 ROGUE/ASSASSIN [VitaminDrink, ChocoIceBar, SoboroBread, GrilledRicecake, EnergyDrink, PeanutBread, SoyMilk, SteakKit, GalbiKit, PizzaBread, PotionOfEarthenArmor, MixedNuts, PhantomMeat, PotionOfStamina, PajeonKit, BeefJerky, Truffles, CaramelPopcorn, ReversalTonic, JackpotCocktail, PotionOfHaste, Pineapple, FrozenCarpaccio]
+[GAME] 새콤하다! 눈꺼풀이 가벼워졌다.
+[GAME] 파삭! 당신은 떨어지는 초콜릿 조각을 손으로 받아 냈다.
+[GAME] 부스러기가 갑옷 틈으로 들어갔다. 그래도 고소하다!
+[GAME] 쭈우욱! 가래떡이 끝없이 늘어난다.
+[GAME] 톡 쏘는 액체가 목구멍을 타고 넘어갔다!
+[GAME] ++ 당신은 심장이 거세게 뛰는 것을 느꼈다!
+[GAME] 고소하다! 땅콩이 오도독 씹힌다.
+[GAME] 구수하고 든든하다. 손까지 따뜻해진다.
+[GAME] 겉은 바삭하고 속은 촉촉하다. 당신은 스스로에게 박수를 보냈다!
+[GAME] 살이 뼈에서 스르르 떨어진다! 온몸에 힘이 솟는다!
+[GAME] ** 당신은 약해진 기분이 든다!
+[GAME] ** 연약해진 느낌이 들었다!
+[GAME] ** 기운이 빠져나가며 온몸이 무거워졌다...
+[GAME] 이것은 빵인가, 피자인가. 당신은 고민하는 사이에 다 먹어 버렸다.
+[GAME] @@ 배지 해금: 마스터 미식가 (한 판에 음식 40번 섭취)
+[GAME] 고소하다. 역시 땅콩만 남았다.
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 지글지글... 당신은 해물파전의 바삭한 가장자리부터 뜯어 먹었다!
+[GAME] 질겅질겅... 익숙한 맛이다. 투지가 솟는다!
+[GAME] 당신은 트러플을 입안에서 천천히 녹였다. 심장이 두근거린다!
+[GAME] 당신은 캐러멜이 가장 많이 묻은 것부터 골라 먹었다.
+[GAME] @@ 배지 해금: 수많은 색깔 (한 번에 10종류 이상의 버프/디버프 효과를 받기)
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] @@ 배지 해금: 능숙한 몬스터 사냥꾼 (한 판에 적 50마리 처치)
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+AP 모두 겹침 ROGUE/ASSASSIN 공격 x3855.42 받는 피해 x1.0 회피 x1.0 방어 0.93→16.88 이동 x9.0 버프 Barkskin Barkskin Invisibility Preparation Talent$ProtectiveShadowsTracker Stamina WellFed Adrenaline ArtifactRecharge Haste
+AP 판 2 ROGUE 도전 256
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 베테랑 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 마스터 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 최고의 탐험가
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 당신의 방어구가 변화함에 따라, 왕관은 밝게 빛나다가 산산조각나 버렸다!
+[GAME] @@ 배지 해금: 숙련된 연구자 (일지에 80개의 항목 작성)
+[GAME] @@ 던전의 3층으로 돌아왔다.
+[GAME] ++ 당신은 이 층 어딘가에 숨겨진 방이 존재함을 확신했다.
+[GAME] 당신은 파인애플을 손질했다. 껍질과 싸우는 것이 더 힘들었다.
+AP 배율 ROGUE/FREERUNNER Pineapple 공격 x0.95 받는 피해 x1.0 회피 x1.0 방어 1.07→7.67 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] 당신은 붕어빵을 꼬리부터 먹었다. 슈크림이 주르륵 흘렀다!
+[GAME] 눈이 맑아지며 주변이 또렷하게 보인다.
+[GAME] 당신은 양념을 입가에 묻혀 가며 먹었다! 몸이 후끈해진다!
+AP 배율 ROGUE/FREERUNNER SpicyChicken 공격 x1.05 받는 피해 x1.0 회피 x1.0 방어 1.07→1.03 이동 x2.0 버프 Adrenaline ArtifactRecharge
+[GAME] 당신은 이쑤시개로 콕콕 집어 먹었다!
+[GAME] ++ 힘이 솟아난다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] ** 주문서가 내뱉은 분노에 찬 함성이 던전 전체에 울려퍼졌다!
+[GAME] ++ 당신은 행운의 깃털을(를) 장검에 부착했다.
+[GAME] 크아악! 입에서 불을 뿜을 수 있을 것 같다!
+AP 배율 ROGUE/FREERUNNER FireNoodles 공격 x0.99 받는 피해 x1.0 회피 x1.0 방어 1.12→1.08 이동 x3.0 버프 FireImbue Haste ArtifactRecharge
+[GAME] 당신은 가장자리를 한 바퀴 핥은 뒤에 베어 물었다.
+[GAME] 당신은 손가락에 묻은 치즈 가루까지 깨끗이 핥았다!
+[GAME] 달콤하고 부드럽다! 힘이 솟아난다.
+[GAME] 달고 톡 쏘는 맛에 정신이 번쩍 든다!
+[GAME] @@ 배지 획득: 초보 미식가
+AP 배율 ROGUE/FREERUNNER Cola 공격 x1.02 받는 피해 x1.0 회피 x1.0 방어 0.87→0.83 이동 x3.0 버프 Haste ArtifactRecharge
+[GAME] 당신은 문제집을 끝까지 풀었다. 조금 똑똑해진 것 같다!
+[GAME] 달콤한 과즙이 손목까지 흘러내렸다!
+[GAME] 이 케이크는 호화로운 맛이 났다!
+[GAME] 당신은 어떻게든 다른 존재들의 생각을 느낄 수 있게 되었다!
+[GAME] ** 이 아이템은 영화관의 상영관 안에서만 사용할 수 있다.
+[GAME] 쓰다! 흐릿하던 머릿속이 거짓말처럼 맑아졌다.
+[GAME] 상태 회복!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 지글지글... 당신은 해물파전의 바삭한 가장자리부터 뜯어 먹었다!
+AP 배율 ROGUE/FREERUNNER PajeonKit 공격 x1.03 받는 피해 x1.0 회피 x1.0 방어 0.9→8.38 이동 x1.0 버프 Barkskin WellFed
+AP 배율 ROGUE/FREERUNNER ReversalTonic 공격 x1.11 받는 피해 x0.75 회피 x1.0 방어 1.07→1.08 이동 x1.0 버프 ReversalTonic$Guard
+[GAME] 이 음식은 매우 맛있었다!
+AP 배율 ROGUE/FREERUNNER PhantomMeat 공격 x0.99 받는 피해 x1.0 회피 x1.0 방어 0.93→21.47 이동 x1.0 버프 Barkskin Invisibility Talent$ProtectiveShadowsTracker ArtifactRecharge
+AP 배율 ROGUE/FREERUNNER PotionOfStamina 공격 x0.89 받는 피해 x1.0 회피 x1.0 방어 0.95→0.98 이동 x1.5 버프 Stamina
+[GAME] 당신은 트러플을 입안에서 천천히 녹였다. 심장이 두근거린다!
+AP 배율 ROGUE/FREERUNNER Truffles 공격 x0.99 받는 피해 x1.0 회피 x1.0 방어 0.95→1.03 이동 x2.0 버프 Adrenaline ArtifactRecharge
+[GAME] 이것은 빵인가, 피자인가. 당신은 고민하는 사이에 다 먹어 버렸다.
+AP 배율 ROGUE/FREERUNNER PizzaBread 공격 x1.14 받는 피해 x1.0 회피 x1.0 방어 0.87→0.88 이동 x2.0 버프 Adrenaline ArtifactRecharge
+[GAME] 겉은 바삭하고 속은 촉촉하다. 당신은 스스로에게 박수를 보냈다!
+AP 배율 ROGUE/FREERUNNER SteakKit 공격 x0.97 받는 피해 x1.0 회피 x1.0 방어 1.0→1.02 이동 x2.0 버프 Adrenaline
+[GAME] 질겅질겅... 익숙한 맛이다. 투지가 솟는다!
+[GAME] @@ 배지 획득: 능숙한 미식가
+AP 배율 ROGUE/FREERUNNER BeefJerky 공격 x0.92 받는 피해 x1.0 회피 x1.0 방어 0.97→0.98 이동 x2.0 버프 Adrenaline ArtifactRecharge
+[GAME] 당신은 상처에 반창고를 붙였다.
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 고소하다. 역시 땅콩만 남았다.
+AP 배율 ROGUE/FREERUNNER MixedNuts 공격 x0.98 받는 피해 x1.0 회피 x1.0 방어 1.02→7.07 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] 이 음식은 바삭하고 고소했다!
+[GAME] ++ 당신은 피의 매듭을(를) 장검에 부착했다.
+[GAME] 톡 쏘는 액체가 목구멍을 타고 넘어갔다!
+[GAME] ++ 당신은 심장이 거세게 뛰는 것을 느꼈다!
+AP 배율 ROGUE/FREERUNNER EnergyDrink 공격 x1.88 받는 피해 x1.0 회피 x1.0 방어 1.05→0.85 이동 x2.0 버프 EnergyRush ArtifactRecharge
+[GAME] 당신은 갑옷의 틈새에 테이프를 감았다. 왠지 든든하다.
+[GAME] ** 당신은 마비되었다!
+[GAME] ++ 6! 금화가 쏟아지고, 플래티넘 칩 2개를 얻었다!
+[GAME] 쭈우욱! 가래떡이 끝없이 늘어난다.
+AP 배율 ROGUE/FREERUNNER GrilledRicecake 공격 x0.9 받는 피해 x1.0 회피 x1.0 방어 0.93→5.98 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] 이 음식은 매우 맛있었다!
+AP 배율 ROGUE/FREERUNNER JackpotCocktail 공격 x1.07 받는 피해 x1.0 회피 x1.0 방어 0.9→1.0 이동 x2.0 버프 Adrenaline ArtifactRecharge
+[GAME] ++ 당신은 칩 펜던트을(를) 장검에 부착했다.
+[GAME] ++ 당신은 깃털과도 같이 가벼워짐을 느낀다!
+[GAME] 당신은 캐러멜이 가장 많이 묻은 것부터 골라 먹었다.
+AP 배율 ROGUE/FREERUNNER CaramelPopcorn 공격 x1.08 받는 피해 x1.0 회피 x1.0 방어 1.05→1.05 이동 x3.0 버프 Haste ArtifactRecharge
+AP 배율 ROGUE/FREERUNNER PotionOfEarthenArmor 공격 x0.97 받는 피해 x1.0 회피 x1.0 방어 0.98→6.4 이동 x1.0 버프 Barkskin
+[GAME] ** 당신은 에너지로 가득 찼다!
+AP 배율 ROGUE/FREERUNNER PotionOfHaste 공격 x0.91 받는 피해 x1.0 회피 x1.0 방어 1.07→0.95 이동 x3.0 버프 Haste
+[GAME] 부스러기가 갑옷 틈으로 들어갔다. 그래도 고소하다!
+AP 배율 ROGUE/FREERUNNER SoboroBread 공격 x0.98 받는 피해 x1.0 회피 x1.0 방어 0.95→6.13 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 살이 뼈에서 스르르 떨어진다! 온몸에 힘이 솟는다!
+[GAME] @@ 배지 획득: 베테랑 미식가
+AP 배율 ROGUE/FREERUNNER GalbiKit 공격 x0.95 받는 피해 x1.0 회피 x1.0 방어 1.12→1.12 이동 x2.0 버프 Adrenaline
+[GAME] 구수하고 든든하다. 손까지 따뜻해진다.
+AP 배율 ROGUE/FREERUNNER SoyMilk 공격 x0.98 받는 피해 x1.0 회피 x1.0 방어 0.97→6.05 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] 칩이 번쩍이며 당신을 계단 앞으로 순간이동시켰다.
+[GAME] ++ 당신은 서리 방울을(를) 장검에 부착했다.
+[GAME] 고소하다! 땅콩이 오도독 씹힌다.
+AP 배율 ROGUE/FREERUNNER PeanutBread 공격 x1.08 받는 피해 x1.0 회피 x1.0 방어 1.02→6.23 이동 x1.0 버프 Barkskin ArtifactRecharge
+AP 모두 겹치기 ROGUE/FREERUNNER [Pineapple, SpicyChicken, FireNoodles, Cola, PajeonKit, ReversalTonic, PhantomMeat, PotionOfStamina, Truffles, PizzaBread, SteakKit, BeefJerky, MixedNuts, EnergyDrink, GrilledRicecake, JackpotCocktail, CaramelPopcorn, PotionOfEarthenArmor, PotionOfHaste, SoboroBread, GalbiKit, SoyMilk, PeanutBread]
+[GAME] 당신은 파인애플을 손질했다. 껍질과 싸우는 것이 더 힘들었다.
+[GAME] 당신은 양념을 입가에 묻혀 가며 먹었다! 몸이 후끈해진다!
+[GAME] 크아악! 입에서 불을 뿜을 수 있을 것 같다!
+[GAME] 달고 톡 쏘는 맛에 정신이 번쩍 든다!
+[GAME] 지글지글... 당신은 해물파전의 바삭한 가장자리부터 뜯어 먹었다!
+[GAME] 금화을(를) 얻었다.
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 당신은 트러플을 입안에서 천천히 녹였다. 심장이 두근거린다!
+[GAME] 이것은 빵인가, 피자인가. 당신은 고민하는 사이에 다 먹어 버렸다.
+[GAME] @@ 배지 획득: 마스터 미식가
+[GAME] 겉은 바삭하고 속은 촉촉하다. 당신은 스스로에게 박수를 보냈다!
+[GAME] @@ 배지 획득: 초보 몬스터 사냥꾼
+[GAME] 질겅질겅... 익숙한 맛이다. 투지가 솟는다!
+[GAME] 고소하다. 역시 땅콩만 남았다.
+[GAME] 부스러기가 갑옷 틈으로 들어갔다. 그래도 고소하다!
+[GAME] 구수하고 든든하다. 손까지 따뜻해진다.
+[GAME] 고소하다! 땅콩이 오도독 씹힌다.
+AP 모두 겹침 ROGUE/FREERUNNER 공격 x1.03 받는 피해 x1.0 회피 x1.0 방어 0.9→13.5 이동 x3.0 버프 Barkskin WellFed Momentum Invisibility Talent$ProtectiveShadowsTracker Stamina ArtifactRecharge Barkskin
+AP 판 3 ROGUE 도전 0
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 베테랑 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 마스터 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 최고의 탐험가
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 당신의 방어구가 변화함에 따라, 왕관은 밝게 빛나다가 산산조각나 버렸다!
+[GAME] @@ 던전의 4층으로 돌아왔다.
+[GAME] 당신은 빨대를 포기하고 컵째 마셨다. 머리가 띵하다!
+[GAME] 이 음식은 매우 든든했다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 시다! 당신은 눈을 질끈 감았다 떴다.
+AP 배율 ROGUE/CUTTHROAT Lemonade 공격 x1.1 받는 피해 x1.0 회피 x1.0 방어 0.77→1.08 이동 x3.0 버프 Haste ArtifactRecharge
+[GAME] 당신은 마지막 칸을 채웠다. 머리가 맑아진다!
+[GAME] 파삭! 당신은 떨어지는 초콜릿 조각을 손으로 받아 냈다.
+AP 배율 ROGUE/CUTTHROAT ChocoIceBar 공격 x1.03 받는 피해 x1.0 회피 x1.0 방어 0.95→0.97 이동 x3.0 버프 Haste ArtifactRecharge
+[GAME] 이 음식은 매우 든든했다!
+[GAME] 당신은 문제집을 끝까지 풀었다. 조금 똑똑해진 것 같다!
+[GAME] 지글지글... 당신은 빵으로 기름까지 싹싹 닦아 먹었다!
+[GAME] 당신은 블루베리를 한 줌 털어 넣었다. 눈이 밝아진 것 같다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] @@ 배지 획득: 초보 미식가
+AP 배율 ROGUE/CUTTHROAT JackpotCocktail 공격 x1.06 받는 피해 x1.0 회피 x1.0 방어 1.18→0.85 이동 x2.0 버프 Adrenaline ArtifactRecharge
+[GAME] 이 음식은 바삭하고 고소했다!
+[GAME] 구수하고 든든하다. 손까지 따뜻해진다.
+AP 배율 ROGUE/CUTTHROAT SoyMilk 공격 x1.04 받는 피해 x1.0 회피 x1.0 방어 1.0→6.25 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 당신은 갑옷의 틈새에 테이프를 감았다. 왠지 든든하다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 쭈우욱! 가래떡이 끝없이 늘어난다.
+[GAME] ** 당신에게 불이 붙었다!
+AP 배율 ROGUE/CUTTHROAT GrilledRicecake 공격 x1.03 받는 피해 x1.0 회피 x1.0 방어 1.05→6.02 이동 x1.0 버프 Barkskin ArtifactRecharge Burning
+AP 배율 ROGUE/CUTTHROAT ReversalTonic 공격 x0.99 받는 피해 x0.75 회피 x1.0 방어 1.02→1.0 이동 x1.0 버프 ReversalTonic$Guard
+[GAME] 겉은 바삭하고 속은 촉촉하다. 당신은 스스로에게 박수를 보냈다!
+AP 배율 ROGUE/CUTTHROAT SteakKit 공격 x0.93 받는 피해 x1.0 회피 x1.0 방어 1.07→1.05 이동 x2.0 버프 Adrenaline
+[GAME] 당신은 캐러멜이 가장 많이 묻은 것부터 골라 먹었다.
+AP 배율 ROGUE/CUTTHROAT CaramelPopcorn 공격 x0.98 받는 피해 x1.0 회피 x1.0 방어 0.97→0.93 이동 x3.0 버프 Haste ArtifactRecharge
+[GAME] ++ 당신은 칩 펜던트을(를) 장검에 부착했다.
+[GAME] 살이 뼈에서 스르르 떨어진다! 온몸에 힘이 솟는다!
+AP 배율 ROGUE/CUTTHROAT GalbiKit 공격 x1.07 받는 피해 x1.0 회피 x1.0 방어 0.9→0.95 이동 x2.0 버프 Adrenaline
+[GAME] 이것은 빵인가, 피자인가. 당신은 고민하는 사이에 다 먹어 버렸다.
+AP 배율 ROGUE/CUTTHROAT PizzaBread 공격 x0.96 받는 피해 x1.0 회피 x1.0 방어 1.05→0.98 이동 x2.0 버프 Adrenaline ArtifactRecharge
+AP 배율 ROGUE/CUTTHROAT PotionOfEarthenArmor 공격 x0.99 받는 피해 x1.0 회피 x1.0 방어 1.02→6.93 이동 x1.0 버프 Barkskin
+[GAME] ++ 힘이 솟아난다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 고소하다! 땅콩이 오도독 씹힌다.
+[GAME] @@ 배지 획득: 능숙한 미식가
+AP 배율 ROGUE/CUTTHROAT PeanutBread 공격 x0.97 받는 피해 x1.0 회피 x1.0 방어 1.15→5.97 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] 지글지글... 당신은 해물파전의 바삭한 가장자리부터 뜯어 먹었다!
+AP 배율 ROGUE/CUTTHROAT PajeonKit 공격 x1.1 받는 피해 x1.0 회피 x1.0 방어 1.03→8.17 이동 x1.0 버프 Barkskin WellFed
+[GAME] 부스러기가 갑옷 틈으로 들어갔다. 그래도 고소하다!
+AP 배율 ROGUE/CUTTHROAT SoboroBread 공격 x0.95 받는 피해 x1.0 회피 x1.0 방어 1.07→6.12 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] 당신은 파인애플을 손질했다. 껍질과 싸우는 것이 더 힘들었다.
+AP 배율 ROGUE/CUTTHROAT Pineapple 공격 x0.94 받는 피해 x1.0 회피 x1.0 방어 1.13→7.78 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] 이 음식은 매우 맛있었다!
+AP 배율 ROGUE/CUTTHROAT PhantomMeat 공격 x1.13 받는 피해 x1.0 회피 x1.0 방어 0.93→22.28 이동 x1.0 버프 Barkskin Invisibility Talent$ProtectiveShadowsTracker ArtifactRecharge
+[GAME] ++ 당신은 깃털과도 같이 가벼워짐을 느낀다!
+[GAME] ** 이 아이템은 영화관의 상영관 안에서만 사용할 수 있다.
+[GAME] 톡 쏘는 액체가 목구멍을 타고 넘어갔다!
+[GAME] ++ 당신은 심장이 거세게 뛰는 것을 느꼈다!
+AP 배율 ROGUE/CUTTHROAT EnergyDrink 공격 x1.89 받는 피해 x1.0 회피 x1.0 방어 1.05→0.88 이동 x2.0 버프 EnergyRush ArtifactRecharge
+[GAME] 칩이 번쩍이며 당신을 계단 앞으로 순간이동시켰다.
+[GAME] @@ 배지 획득: 초보 몬스터 사냥꾼
+[GAME] ** 당신은 에너지로 가득 찼다!
+AP 배율 ROGUE/CUTTHROAT PotionOfHaste 공격 x0.94 받는 피해 x1.0 회피 x1.0 방어 1.08→1.1 이동 x3.0 버프 Haste
+[GAME] ++ 당신은 서리 방울을(를) 장검에 부착했다.
+[GAME] ++ 당신은 피의 매듭을(를) 장검에 부착했다.
+[GAME] ++ 6! 금화가 쏟아지고, 플래티넘 칩 2개를 얻었다!
+[GAME] 질겅질겅... 익숙한 맛이다. 투지가 솟는다!
+AP 배율 ROGUE/CUTTHROAT BeefJerky 공격 x1.06 받는 피해 x1.0 회피 x1.0 방어 0.98→1.05 이동 x2.0 버프 Adrenaline ArtifactRecharge
+[GAME] ++ 당신은 숫돌 조각을(를) 장검에 부착했다.
+[GAME] 당신은 트러플을 입안에서 천천히 녹였다. 심장이 두근거린다!
+AP 배율 ROGUE/CUTTHROAT Truffles 공격 x1.02 받는 피해 x1.0 회피 x1.0 방어 0.92→0.82 이동 x2.0 버프 Adrenaline ArtifactRecharge
+[GAME] 당신의 기분이 나아졌다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 쓰다! 흐릿하던 머릿속이 거짓말처럼 맑아졌다.
+[GAME] 당신은 상처에 반창고를 붙였다.
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] @@ 배지 획득: 베테랑 미식가
+[GAME] 고소하다. 역시 땅콩만 남았다.
+AP 배율 ROGUE/CUTTHROAT MixedNuts 공격 x1.07 받는 피해 x1.0 회피 x1.0 방어 1.15→6.72 이동 x1.0 버프 Barkskin ArtifactRecharge
+AP 배율 ROGUE/CUTTHROAT PotionOfStamina 공격 x0.98 받는 피해 x1.0 회피 x1.0 방어 1.1→1.1 이동 x1.5 버프 Stamina
+AP 모두 겹치기 ROGUE/CUTTHROAT [Lemonade, ChocoIceBar, JackpotCocktail, SoyMilk, GrilledRicecake, ReversalTonic, SteakKit, CaramelPopcorn, GalbiKit, PizzaBread, PotionOfEarthenArmor, PeanutBread, PajeonKit, SoboroBread, Pineapple, PhantomMeat, EnergyDrink, PotionOfHaste, BeefJerky, Truffles, MixedNuts, PotionOfStamina]
+[GAME] 시다! 당신은 눈을 질끈 감았다 떴다.
+[GAME] 파삭! 당신은 떨어지는 초콜릿 조각을 손으로 받아 냈다.
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 구수하고 든든하다. 손까지 따뜻해진다.
+[GAME] 쭈우욱! 가래떡이 끝없이 늘어난다.
+[GAME] 겉은 바삭하고 속은 촉촉하다. 당신은 스스로에게 박수를 보냈다!
+[GAME] 당신은 캐러멜이 가장 많이 묻은 것부터 골라 먹었다.
+[GAME] 살이 뼈에서 스르르 떨어진다! 온몸에 힘이 솟는다!
+[GAME] 이것은 빵인가, 피자인가. 당신은 고민하는 사이에 다 먹어 버렸다.
+[GAME] @@ 배지 획득: 마스터 미식가
+[GAME] 고소하다! 땅콩이 오도독 씹힌다.
+[GAME] 지글지글... 당신은 해물파전의 바삭한 가장자리부터 뜯어 먹었다!
+[GAME] 부스러기가 갑옷 틈으로 들어갔다. 그래도 고소하다!
+[GAME] 당신은 파인애플을 손질했다. 껍질과 싸우는 것이 더 힘들었다.
+[GAME] 당신은 트러플을 입안에서 천천히 녹였다. 심장이 두근거린다!
+[GAME] 고소하다. 역시 땅콩만 남았다.
+AP 모두 겹침 ROGUE/CUTTHROAT 공격 x0.94 받는 피해 x1.0 회피 x1.0 방어 1.13→6.8 이동 x3.0 버프 Barkskin Barkskin WellFed ArtifactRecharge Adrenaline Stamina
+AP 판 4 ROGUE 도전 160
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 베테랑 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 마스터 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 최고의 탐험가
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 당신의 방어구가 변화함에 따라, 왕관은 밝게 빛나다가 산산조각나 버렸다!
+[GAME] @@ 배지 해금: 능숙한 인챈터 (강화 수치 6레벨 이상 도달)
+[GAME] @@ 던전의 4층으로 돌아왔다.
+[GAME] ++ 당신은 이 층 어딘가에 숨겨진 방이 존재함을 확신했다.
+[GAME] ** 당신은 적들이 어둠 속에서 움직이는 것을 들었다...
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] @@ 던전의 1층으로 돌아왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] @@ 배지 획득: 초보 몬스터 사냥꾼
+[GAME] 당신은 치즈 소스를 듬뿍 찍어 먹었다!
+[GAME] 겉은 바삭하고 속은 뜨끈하다!
+[GAME] 쩐득! 캐러멜이 어금니에 달라붙었다.
+[GAME] ** 당신은 속이 막혔다.
+[GAME] 이 음식은...수상한 맛이 났다.
+[GAME] 당신은 양념을 입가에 묻혀 가며 먹었다! 몸이 후끈해진다!
+AP 배율 ROGUE/ASSASSIN SpicyChicken 공격 x0.92 받는 피해 x1.0 회피 x1.0 방어 0.9→0.92 이동 x2.0 버프 Adrenaline ArtifactRecharge
+[GAME] 온몸에 수분이 퍼진다!
+[GAME] 당신은 코코아 가루에 사레들릴 뻔했다. 그래도 맛있다!
+AP 배율 ROGUE/ASSASSIN Tiramisu 공격 x0.96 받는 피해 x1.0 회피 x1.0 방어 0.98→1.03 이동 x3.0 버프 Haste ArtifactRecharge
+[GAME] 이 우유는 달콤하고 시원했다!
+[GAME] 쓰다! 흐릿하던 머릿속이 거짓말처럼 맑아졌다.
+[GAME] ++ 당신은 칩 펜던트을(를) 장검에 부착했다.
+[GAME] 보글보글... 당신은 겹겹이 쌓인 고기와 배추를 건져 먹었다!
+[GAME] @@ 배지 획득: 초보 미식가
+[GAME] 당신은 눈 깜짝할 사이에 이 층의 다른 지역으로 이동했다.
+[GAME] 강력한 마법 에너지가 주문서를 찢고 나왔다!
+[GAME] ** 당신의 눈이 멀었다!
+[GAME] ** 당신은 약해진 기분이 든다!
+[GAME] 당신은 갑옷의 틈새에 테이프를 감았다. 왠지 든든하다.
+AP 배율 ROGUE/ASSASSIN PotionOfEarthenArmor 공격 x1.04 받는 피해 x1.0 회피 x1.0 방어 0.9→6.87 이동 x1.0 버프 Barkskin
+[GAME] 톡 쏘는 액체가 목구멍을 타고 넘어갔다!
+[GAME] ++ 당신은 심장이 거세게 뛰는 것을 느꼈다!
+AP 배율 ROGUE/ASSASSIN EnergyDrink 공격 x2.07 받는 피해 x1.0 회피 x1.0 방어 0.83→1.1 이동 x2.0 버프 EnergyRush ArtifactRecharge
+[GAME] 칩이 번쩍이며 당신을 계단 앞으로 순간이동시켰다.
+[GAME] ++ 당신은 숫돌 조각을(를) 장검에 부착했다.
+[GAME] 이 음식은 매우 맛있었다!
+AP 배율 ROGUE/ASSASSIN PhantomMeat 공격 x1.22 받는 피해 x1.0 회피 x1.0 방어 0.92→18.8 이동 x1.0 버프 Barkskin Invisibility Preparation Talent$ProtectiveShadowsTracker ArtifactRecharge Talent$BountyHunterTracker
+[GAME] 질겅질겅... 익숙한 맛이다. 투지가 솟는다!
+AP 배율 ROGUE/ASSASSIN BeefJerky 공격 x0.96 받는 피해 x1.0 회피 x1.0 방어 0.95→1.07 이동 x2.0 버프 Adrenaline ArtifactRecharge
+[GAME] 구수하고 든든하다. 손까지 따뜻해진다.
+AP 배율 ROGUE/ASSASSIN SoyMilk 공격 x0.98 받는 피해 x1.0 회피 x1.0 방어 1.05→6.13 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] 당신은 캐러멜이 가장 많이 묻은 것부터 골라 먹었다.
+AP 배율 ROGUE/ASSASSIN CaramelPopcorn 공격 x0.88 받는 피해 x1.0 회피 x1.0 방어 1.02→0.97 이동 x3.0 버프 Haste ArtifactRecharge
+AP 배율 ROGUE/ASSASSIN PotionOfStamina 공격 x0.92 받는 피해 x1.0 회피 x1.0 방어 1.08→0.98 이동 x1.5 버프 Stamina
+AP 배율 ROGUE/ASSASSIN ReversalTonic 공격 x1.02 받는 피해 x0.75 회피 x1.0 방어 1.1→1.03 이동 x1.0 버프 ReversalTonic$Guard
+[GAME] ** 당신은 에너지로 가득 찼다!
+AP 배율 ROGUE/ASSASSIN PotionOfHaste 공격 x0.98 받는 피해 x1.0 회피 x1.0 방어 0.87→1.12 이동 x3.0 버프 Haste
+[GAME] 부스러기가 갑옷 틈으로 들어갔다. 그래도 고소하다!
+AP 배율 ROGUE/ASSASSIN SoboroBread 공격 x1.17 받는 피해 x1.0 회피 x1.0 방어 0.95→6.37 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 고소하다! 땅콩이 오도독 씹힌다.
+AP 배율 ROGUE/ASSASSIN PeanutBread 공격 x1.11 받는 피해 x1.0 회피 x1.0 방어 1.0→6.13 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] 겉은 바삭하고 속은 촉촉하다. 당신은 스스로에게 박수를 보냈다!
+AP 배율 ROGUE/ASSASSIN SteakKit 공격 x0.99 받는 피해 x1.0 회피 x1.0 방어 1.02→1.03 이동 x2.0 버프 Adrenaline
+[GAME] ** 이 아이템은 영화관의 상영관 안에서만 사용할 수 있다.
+[GAME] 이것은 빵인가, 피자인가. 당신은 고민하는 사이에 다 먹어 버렸다.
+[GAME] @@ 배지 획득: 능숙한 미식가
+AP 배율 ROGUE/ASSASSIN PizzaBread 공격 x0.93 받는 피해 x1.0 회피 x1.0 방어 0.92→0.95 이동 x2.0 버프 Adrenaline ArtifactRecharge
+[GAME] ++ 당신은 깃털과도 같이 가벼워짐을 느낀다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 당신은 상처에 반창고를 붙였다.
+[GAME] 쭈우욱! 가래떡이 끝없이 늘어난다.
+AP 배율 ROGUE/ASSASSIN GrilledRicecake 공격 x0.97 받는 피해 x1.0 회피 x1.0 방어 1.02→5.68 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] ++ 6! 금화가 쏟아지고, 플래티넘 칩 2개를 얻었다!
+[GAME] ++ 당신은 피의 매듭을(를) 장검에 부착했다.
+[GAME] ++ 당신은 사냥꾼의 송곳니을(를) 장검에 부착했다.
+[GAME] 당신은 파인애플을 손질했다. 껍질과 싸우는 것이 더 힘들었다.
+AP 배율 ROGUE/ASSASSIN Pineapple 공격 x0.95 받는 피해 x1.0 회피 x1.0 방어 1.02→7.57 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] 살이 뼈에서 스르르 떨어진다! 온몸에 힘이 솟는다!
+AP 배율 ROGUE/ASSASSIN GalbiKit 공격 x1.04 받는 피해 x1.0 회피 x1.0 방어 1.13→1.13 이동 x2.0 버프 Adrenaline
+[GAME] ++ 힘이 솟아난다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 이 음식은 매우 맛있었다!
+AP 배율 ROGUE/ASSASSIN JackpotCocktail 공격 x0.9 받는 피해 x1.0 회피 x1.0 방어 0.93→0.95 이동 x2.0 버프 Adrenaline ArtifactRecharge
+[GAME] 당신은 피부가 단단해지는 것을 느꼈다!
+[GAME] 이 음식은 매우 맛있었다!
+AP 배율 ROGUE/ASSASSIN FrozenCarpaccio 공격 x1.03 받는 피해 x1.0 회피 x1.0 방어 0.8→20.42 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] 고소하다. 역시 땅콩만 남았다.
+AP 배율 ROGUE/ASSASSIN MixedNuts 공격 x1.03 받는 피해 x1.0 회피 x1.0 방어 0.92→6.85 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] 당신은 트러플을 입안에서 천천히 녹였다. 심장이 두근거린다!
+AP 배율 ROGUE/ASSASSIN Truffles 공격 x0.96 받는 피해 x1.0 회피 x1.0 방어 0.88→0.9 이동 x2.0 버프 Adrenaline ArtifactRecharge
+[GAME] 이 음식은 바삭하고 고소했다!
+[GAME] @@ 배지 획득: 베테랑 미식가
+[GAME] ++ 당신은 처형인의 리본을(를) 장검에 부착했다.
+[GAME] 지글지글... 당신은 해물파전의 바삭한 가장자리부터 뜯어 먹었다!
+AP 배율 ROGUE/ASSASSIN PajeonKit 공격 x1.06 받는 피해 x1.0 회피 x1.0 방어 0.92→7.63 이동 x1.0 버프 Barkskin WellFed
+AP 모두 겹치기 ROGUE/ASSASSIN [SpicyChicken, Tiramisu, PotionOfEarthenArmor, EnergyDrink, PhantomMeat, BeefJerky, SoyMilk, CaramelPopcorn, PotionOfStamina, ReversalTonic, PotionOfHaste, SoboroBread, PeanutBread, SteakKit, PizzaBread, GrilledRicecake, Pineapple, GalbiKit, JackpotCocktail, FrozenCarpaccio, MixedNuts, Truffles, PajeonKit]
+[GAME] 당신은 양념을 입가에 묻혀 가며 먹었다! 몸이 후끈해진다!
+[GAME] 당신은 코코아 가루에 사레들릴 뻔했다. 그래도 맛있다!
+[GAME] 톡 쏘는 액체가 목구멍을 타고 넘어갔다!
+[GAME] ++ 당신은 심장이 거세게 뛰는 것을 느꼈다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 질겅질겅... 익숙한 맛이다. 투지가 솟는다!
+[GAME] 구수하고 든든하다. 손까지 따뜻해진다.
+[GAME] 당신은 캐러멜이 가장 많이 묻은 것부터 골라 먹었다.
+[GAME] @@ 배지 획득: 수많은 색깔
+[GAME] ** 당신은 에너지로 가득 찼다!
+[GAME] 부스러기가 갑옷 틈으로 들어갔다. 그래도 고소하다!
+[GAME] 고소하다! 땅콩이 오도독 씹힌다.
+[GAME] @@ 배지 획득: 마스터 미식가
+[GAME] 겉은 바삭하고 속은 촉촉하다. 당신은 스스로에게 박수를 보냈다!
+[GAME] ** 당신은 약해진 기분이 든다!
+[GAME] ** 연약해진 느낌이 들었다!
+[GAME] ** 기운이 빠져나가며 온몸이 무거워졌다...
+[GAME] 이것은 빵인가, 피자인가. 당신은 고민하는 사이에 다 먹어 버렸다.
+[GAME] 살이 뼈에서 스르르 떨어진다! 온몸에 힘이 솟는다!
+[GAME] 고소하다. 역시 땅콩만 남았다.
+[GAME] 당신은 트러플을 입안에서 천천히 녹였다. 심장이 두근거린다!
+[GAME] 지글지글... 당신은 해물파전의 바삭한 가장자리부터 뜯어 먹었다!
+AP 모두 겹침 ROGUE/ASSASSIN 공격 x0.97 받는 피해 x1.0 회피 x1.0 방어 0.88→7.48 이동 x1.5 버프 Barkskin Barkskin Stamina WellFed
+AP 판 5 ROGUE 도전 768
+[GAME] @@ 당신은 던전의 25층으로 올라왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 베테랑 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 마스터 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 최고의 탐험가
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 당신의 방어구가 변화함에 따라, 왕관은 밝게 빛나다가 산산조각나 버렸다!
+[GAME] @@ 배지 획득: 능숙한 인챈터
+[GAME] @@ 던전의 23층으로 돌아왔다.
+[GAME] ++ 당신은 이 층 어딘가에 숨겨진 방이 존재함을 확신했다.
+[GAME] 당신은 새콤달콤한 딸기를 한입에 넣었다!
+[GAME] 후루룩... 유부가 머금은 국물이 입안에 퍼진다.
+[GAME] 이 음식은 매우 맛있었다!
+AP 배율 ROGUE/FREERUNNER PhantomMeat 공격 x0.99 받는 피해 x1.0 회피 x1.0 방어 1.02→18.43 이동 x1.0 버프 Barkskin Invisibility Talent$ProtectiveShadowsTracker
+[GAME] 당신은 눈 깜짝할 사이에 이 층의 다른 지역으로 이동했다.
+[GAME] 당신은 가장자리를 한 바퀴 핥은 뒤에 베어 물었다.
+[GAME] 쓰다! 흐릿하던 머릿속이 거짓말처럼 맑아졌다.
+[GAME] 당신은 달걀 샌드위치를 베어 물었다. 뒤쪽은 조금 허전하다.
+[GAME] 찌릿! 손끝에서 장비로 기운이 흘러 들어간다.
+[GAME] @@ 배지 해금: 전문 연구자 (일지에 160개의 항목 작성)
+[GAME] 당신은 빵을 갈라 크림을 고르게 펴 발랐다.
+[GAME] 당신은 치즈케이크의 뾰족한 끝부터 먹었다.
+AP 배율 ROGUE/FREERUNNER PotionOfEarthenArmor 공격 x1.04 받는 피해 x1.0 회피 x1.0 방어 1.02→7.0 이동 x1.0 버프 Barkskin
+[GAME] ++ 당신은 피의 매듭을(를) 장검에 부착했다.
+[GAME] 당신은 손이 투명해지는 것을 보았다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 살이 뼈에서 스르르 떨어진다! 온몸에 힘이 솟는다!
+[GAME] @@ 배지 획득: 초보 미식가
+AP 배율 ROGUE/FREERUNNER GalbiKit 공격 x1.02 받는 피해 x1.0 회피 x1.0 방어 1.23→0.93 이동 x2.0 버프 Adrenaline
+[GAME] 당신은 갑옷의 틈새에 테이프를 감았다. 왠지 든든하다.
+[GAME] ++ 당신은 숫돌 조각을(를) 장검에 부착했다.
+[GAME] ** 이 아이템은 영화관의 상영관 안에서만 사용할 수 있다.
+[GAME] ++ 당신은 사냥꾼의 송곳니을(를) 장검에 부착했다.
+[GAME] ++ 힘이 솟아난다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 이 음식은 바삭하고 고소했다!
+[GAME] ++ 당신은 깃털과도 같이 가벼워짐을 느낀다!
+AP 배율 ROGUE/FREERUNNER ReversalTonic 공격 x0.99 받는 피해 x0.75 회피 x1.0 방어 0.88→1.13 이동 x1.0 버프 ReversalTonic$Guard
+[GAME] ++ 6! 금화가 쏟아지고, 플래티넘 칩 2개를 얻었다!
+[GAME] 구수하고 든든하다. 손까지 따뜻해진다.
+AP 배율 ROGUE/FREERUNNER SoyMilk 공격 x0.94 받는 피해 x1.0 회피 x1.0 방어 0.97→4.97 이동 x1.0 버프 Barkskin
+[GAME] 질겅질겅... 익숙한 맛이다. 투지가 솟는다!
+AP 배율 ROGUE/FREERUNNER BeefJerky 공격 x1.03 받는 피해 x1.0 회피 x1.0 방어 1.0→0.98 이동 x2.0 버프 Adrenaline
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 이 음식은 매우 맛있었다!
+AP 배율 ROGUE/FREERUNNER JackpotCocktail 공격 x0.96 받는 피해 x1.0 회피 x1.0 방어 1.03→0.98 이동 x2.0 버프 Adrenaline
+[GAME] 당신은 트러플을 입안에서 천천히 녹였다. 심장이 두근거린다!
+AP 배율 ROGUE/FREERUNNER Truffles 공격 x0.94 받는 피해 x1.0 회피 x1.0 방어 1.03→1.05 이동 x2.0 버프 Adrenaline
+[GAME] 쭈우욱! 가래떡이 끝없이 늘어난다.
+AP 배율 ROGUE/FREERUNNER GrilledRicecake 공격 x1.01 받는 피해 x1.0 회피 x1.0 방어 1.13→4.7 이동 x1.0 버프 Barkskin
+AP 배율 ROGUE/FREERUNNER PotionOfStamina 공격 x0.97 받는 피해 x1.0 회피 x1.0 방어 0.98→0.98 이동 x1.5 버프 Stamina
+[GAME] 당신은 파인애플을 손질했다. 껍질과 싸우는 것이 더 힘들었다.
+AP 배율 ROGUE/FREERUNNER Pineapple 공격 x0.94 받는 피해 x1.0 회피 x1.0 방어 1.07→6.43 이동 x1.0 버프 Barkskin
+[GAME] ** 당신은 에너지로 가득 찼다!
+AP 배율 ROGUE/FREERUNNER PotionOfHaste 공격 x1.02 받는 피해 x1.0 회피 x1.0 방어 0.98→1.22 이동 x3.0 버프 Haste
+[GAME] 칩이 번쩍이며 당신을 계단 앞으로 순간이동시켰다.
+[GAME] @@ 배지 획득: 초보 몬스터 사냥꾼
+[GAME] 톡 쏘는 액체가 목구멍을 타고 넘어갔다!
+[GAME] @@ 배지 획득: 능숙한 미식가
+[GAME] ++ 당신은 심장이 거세게 뛰는 것을 느꼈다!
+AP 배율 ROGUE/FREERUNNER EnergyDrink 공격 x1.78 받는 피해 x1.0 회피 x1.0 방어 1.0→0.93 이동 x2.0 버프 EnergyRush
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 이것은 빵인가, 피자인가. 당신은 고민하는 사이에 다 먹어 버렸다.
+AP 배율 ROGUE/FREERUNNER PizzaBread 공격 x1.09 받는 피해 x1.0 회피 x1.0 방어 0.98→0.97 이동 x2.0 버프 Adrenaline
+[GAME] 지글지글... 당신은 해물파전의 바삭한 가장자리부터 뜯어 먹었다!
+AP 배율 ROGUE/FREERUNNER PajeonKit 공격 x1.11 받는 피해 x1.0 회피 x1.0 방어 1.1→8.02 이동 x1.0 버프 Barkskin WellFed
+[GAME] 겉은 바삭하고 속은 촉촉하다. 당신은 스스로에게 박수를 보냈다!
+AP 배율 ROGUE/FREERUNNER SteakKit 공격 x0.91 받는 피해 x1.0 회피 x1.0 방어 0.97→0.82 이동 x2.0 버프 Adrenaline
+[GAME] 당신은 상처에 반창고를 붙였다.
+[GAME] ++ 당신은 처형인의 리본을(를) 장검에 부착했다.
+[GAME] 당신은 캐러멜이 가장 많이 묻은 것부터 골라 먹었다.
+AP 배율 ROGUE/FREERUNNER CaramelPopcorn 공격 x0.88 받는 피해 x1.0 회피 x1.0 방어 0.9→0.88 이동 x3.0 버프 Haste
+[GAME] 고소하다! 땅콩이 오도독 씹힌다.
+AP 배율 ROGUE/FREERUNNER PeanutBread 공격 x1.03 받는 피해 x1.0 회피 x1.0 방어 1.0→5.5 이동 x1.0 버프 Barkskin
+[GAME] 부스러기가 갑옷 틈으로 들어갔다. 그래도 고소하다!
+AP 배율 ROGUE/FREERUNNER SoboroBread 공격 x1.05 받는 피해 x1.0 회피 x1.0 방어 1.12→5.17 이동 x1.0 버프 Barkskin
+[GAME] ++ 당신은 서리 방울을(를) 장검에 부착했다.
+[GAME] 고소하다. 역시 땅콩만 남았다.
+AP 배율 ROGUE/FREERUNNER MixedNuts 공격 x0.91 받는 피해 x1.0 회피 x1.0 방어 0.95→7.1 이동 x1.0 버프 Barkskin
+AP 모두 겹치기 ROGUE/FREERUNNER [PhantomMeat, PotionOfEarthenArmor, GalbiKit, ReversalTonic, SoyMilk, BeefJerky, JackpotCocktail, Truffles, GrilledRicecake, PotionOfStamina, Pineapple, PotionOfHaste, EnergyDrink, PizzaBread, PajeonKit, SteakKit, CaramelPopcorn, PeanutBread, SoboroBread, MixedNuts]
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 살이 뼈에서 스르르 떨어진다! 온몸에 힘이 솟는다!
+[GAME] @@ 배지 획득: 베테랑 미식가
+[GAME] 구수하고 든든하다. 손까지 따뜻해진다.
+[GAME] 질겅질겅... 익숙한 맛이다. 투지가 솟는다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 당신은 트러플을 입안에서 천천히 녹였다. 심장이 두근거린다!
+[GAME] 쭈우욱! 가래떡이 끝없이 늘어난다.
+[GAME] 당신은 파인애플을 손질했다. 껍질과 싸우는 것이 더 힘들었다.
+[GAME] 부스러기가 갑옷 틈으로 들어갔다. 그래도 고소하다!
+[GAME] 고소하다. 역시 땅콩만 남았다.
+AP 모두 겹침 ROGUE/FREERUNNER 공격 x0.98 받는 피해 x1.0 회피 x1.0 방어 1.02→7.68 이동 x3.0 버프 Barkskin Barkskin Adrenaline Stamina
+AP 판 6 ROGUE 도전 128
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 베테랑 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 마스터 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 최고의 탐험가
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 당신의 방어구가 변화함에 따라, 왕관은 밝게 빛나다가 산산조각나 버렸다!
+[GAME] @@ 배지 획득: 능숙한 인챈터
+[GAME] @@ 던전의 4층으로 돌아왔다.
+[GAME] ++ 당신은 이 층 어딘가에 숨겨진 방이 존재함을 확신했다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 시야 안의 빈 공간으로만 이동할 수 있다.
+[GAME] 당신은 빵 밖으로 삐져나온 치킨부터 공략했다.
+[GAME] 새콤하다! 당신은 키위를 숟가락으로 파 먹었다.
+[GAME] 당신은 손이 투명해지는 것을 보았다!
+[GAME] 당신은 물을 세 숟가락 남기고 버렸다. 완벽하다!
+[GAME] ** 주문서가 내뱉은 분노에 찬 함성이 던전 전체에 울려퍼졌다!
+[GAME] 파삭! 당신은 떨어지는 초콜릿 조각을 손으로 받아 냈다.
+AP 배율 ROGUE/CUTTHROAT ChocoIceBar 공격 x0.89 받는 피해 x1.0 회피 x1.0 방어 0.92→1.03 이동 x3.0 버프 Haste ArtifactRecharge
+[GAME] 당신은 호두과자를 한 알씩 입에 던져 넣었다.
+[GAME] 쭈욱! 당신은 치즈를 팔 길이만큼 늘였다.
+[GAME] 당신은 블루베리를 한 줌 털어 넣었다. 눈이 밝아진 것 같다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 쌉싸름하고 쫀득하다. 속이 편안해진다.
+[GAME] ** 당신은 마비되었다!
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] 주문서가 당신의 거울상을 만들었다.
+[GAME] 이 음식은 바삭하고 고소했다!
+[GAME] @@ 배지 획득: 초보 미식가
+[GAME] ++ 힘이 솟아난다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 구수하고 든든하다. 손까지 따뜻해진다.
+AP 배율 ROGUE/CUTTHROAT SoyMilk 공격 x1.1 받는 피해 x1.0 회피 x1.0 방어 1.12→6.08 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] ++ 3! 당신은 축복받았다.
+[GAME] 살이 뼈에서 스르르 떨어진다! 온몸에 힘이 솟는다!
+AP 배율 ROGUE/CUTTHROAT GalbiKit 공격 x1.04 받는 피해 x1.0 회피 x1.0 방어 1.03→1.03 이동 x2.0 버프 Adrenaline
+[GAME] 쭈우욱! 가래떡이 끝없이 늘어난다.
+AP 배율 ROGUE/CUTTHROAT GrilledRicecake 공격 x1.05 받는 피해 x1.0 회피 x1.0 방어 1.0→5.85 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] 이 음식은 매우 맛있었다!
+AP 배율 ROGUE/CUTTHROAT PhantomMeat 공격 x1.05 받는 피해 x1.0 회피 x1.0 방어 0.97→21.7 이동 x1.0 버프 Barkskin Invisibility ArtifactRecharge
+[GAME] 당신은 상처에 반창고를 붙였다.
+[GAME] 당신은 캐러멜이 가장 많이 묻은 것부터 골라 먹었다.
+AP 배율 ROGUE/CUTTHROAT CaramelPopcorn 공격 x1.01 받는 피해 x1.0 회피 x1.0 방어 1.1→0.8 이동 x3.0 버프 Haste ArtifactRecharge
+[GAME] 고소하다. 역시 땅콩만 남았다.
+AP 배율 ROGUE/CUTTHROAT MixedNuts 공격 x1.12 받는 피해 x1.0 회피 x1.0 방어 0.93→6.93 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] 당신은 갑옷의 틈새에 테이프를 감았다. 왠지 든든하다.
+[GAME] 부스러기가 갑옷 틈으로 들어갔다. 그래도 고소하다!
+AP 배율 ROGUE/CUTTHROAT SoboroBread 공격 x1.03 받는 피해 x1.0 회피 x1.0 방어 1.03→6.15 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] 겉은 바삭하고 속은 촉촉하다. 당신은 스스로에게 박수를 보냈다!
+[GAME] @@ 배지 획득: 능숙한 미식가
+AP 배율 ROGUE/CUTTHROAT SteakKit 공격 x0.92 받는 피해 x1.0 회피 x1.0 방어 0.82→1.08 이동 x2.0 버프 Adrenaline
+[GAME] 톡 쏘는 액체가 목구멍을 타고 넘어갔다!
+[GAME] ++ 당신은 심장이 거세게 뛰는 것을 느꼈다!
+AP 배율 ROGUE/CUTTHROAT EnergyDrink 공격 x2.33 받는 피해 x1.0 회피 x1.0 방어 1.1→1.1 이동 x2.0 버프 EnergyRush ArtifactRecharge
+[GAME] 지글지글... 당신은 해물파전의 바삭한 가장자리부터 뜯어 먹었다!
+AP 배율 ROGUE/CUTTHROAT PajeonKit 공격 x0.91 받는 피해 x1.0 회피 x1.0 방어 1.0→8.15 이동 x1.0 버프 Barkskin WellFed
+[GAME] 당신은 트러플을 입안에서 천천히 녹였다. 심장이 두근거린다!
+AP 배율 ROGUE/CUTTHROAT Truffles 공격 x1.04 받는 피해 x1.0 회피 x1.0 방어 0.9→1.07 이동 x2.0 버프 Adrenaline ArtifactRecharge
+[GAME] 쓰다! 흐릿하던 머릿속이 거짓말처럼 맑아졌다.
+AP 배율 ROGUE/CUTTHROAT PotionOfStamina 공격 x0.99 받는 피해 x1.0 회피 x1.0 방어 1.05→1.03 이동 x1.5 버프 Stamina
+AP 배율 ROGUE/CUTTHROAT ReversalTonic 공격 x0.98 받는 피해 x0.75 회피 x1.0 방어 0.97→0.92 이동 x1.0 버프 ReversalTonic$Guard
+[GAME] 상태 회복!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 이것은 빵인가, 피자인가. 당신은 고민하는 사이에 다 먹어 버렸다.
+AP 배율 ROGUE/CUTTHROAT PizzaBread 공격 x0.99 받는 피해 x1.0 회피 x1.0 방어 1.08→0.92 이동 x2.0 버프 Adrenaline ArtifactRecharge
+[GAME] ++ 당신은 처형인의 리본을(를) 장검에 부착했다.
+[GAME] ** 당신은 에너지로 가득 찼다!
+AP 배율 ROGUE/CUTTHROAT PotionOfHaste 공격 x1.03 받는 피해 x1.0 회피 x1.0 방어 1.03→0.93 이동 x3.0 버프 Haste
+[GAME] 당신은 파인애플을 손질했다. 껍질과 싸우는 것이 더 힘들었다.
+AP 배율 ROGUE/CUTTHROAT Pineapple 공격 x1.02 받는 피해 x1.0 회피 x1.0 방어 1.05→7.27 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] 질겅질겅... 익숙한 맛이다. 투지가 솟는다!
+AP 배율 ROGUE/CUTTHROAT BeefJerky 공격 x0.99 받는 피해 x1.0 회피 x1.0 방어 0.83→0.98 이동 x2.0 버프 Adrenaline ArtifactRecharge
+AP 배율 ROGUE/CUTTHROAT PotionOfEarthenArmor 공격 x1.01 받는 피해 x1.0 회피 x1.0 방어 1.12→7.62 이동 x1.0 버프 Barkskin
+[GAME] 칩이 번쩍이며 당신을 계단 앞으로 순간이동시켰다.
+[GAME] 고소하다! 땅콩이 오도독 씹힌다.
+AP 배율 ROGUE/CUTTHROAT PeanutBread 공격 x0.97 받는 피해 x1.0 회피 x1.0 방어 1.12→6.02 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] ** 이 아이템은 영화관의 상영관 안에서만 사용할 수 있다.
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] @@ 배지 획득: 베테랑 미식가
+AP 배율 ROGUE/CUTTHROAT JackpotCocktail 공격 x0.98 받는 피해 x1.0 회피 x1.0 방어 0.9→1.0 이동 x2.0 버프 Adrenaline ArtifactRecharge
+[GAME] ++ 당신은 깃털과도 같이 가벼워짐을 느낀다!
+[GAME] ++ 당신은 서리 방울을(를) 장검에 부착했다.
+AP 모두 겹치기 ROGUE/CUTTHROAT [ChocoIceBar, SoyMilk, GalbiKit, GrilledRicecake, PhantomMeat, CaramelPopcorn, MixedNuts, SoboroBread, SteakKit, EnergyDrink, PajeonKit, Truffles, PotionOfStamina, ReversalTonic, PizzaBread, PotionOfHaste, Pineapple, BeefJerky, PotionOfEarthenArmor, PeanutBread, JackpotCocktail]
+[GAME] 파삭! 당신은 떨어지는 초콜릿 조각을 손으로 받아 냈다.
+[GAME] 구수하고 든든하다. 손까지 따뜻해진다.
+[GAME] 살이 뼈에서 스르르 떨어진다! 온몸에 힘이 솟는다!
+[GAME] 쭈우욱! 가래떡이 끝없이 늘어난다.
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 당신은 캐러멜이 가장 많이 묻은 것부터 골라 먹었다.
+[GAME] 고소하다. 역시 땅콩만 남았다.
+[GAME] @@ 배지 획득: 초보 몬스터 사냥꾼
+[GAME] 부스러기가 갑옷 틈으로 들어갔다. 그래도 고소하다!
+[GAME] 겉은 바삭하고 속은 촉촉하다. 당신은 스스로에게 박수를 보냈다!
+[GAME] 톡 쏘는 액체가 목구멍을 타고 넘어갔다!
+[GAME] @@ 배지 획득: 마스터 미식가
+[GAME] ++ 당신은 심장이 거세게 뛰는 것을 느꼈다!
+[GAME] 지글지글... 당신은 해물파전의 바삭한 가장자리부터 뜯어 먹었다!
+[GAME] 당신은 트러플을 입안에서 천천히 녹였다. 심장이 두근거린다!
+[GAME] 이것은 빵인가, 피자인가. 당신은 고민하는 사이에 다 먹어 버렸다.
+[GAME] ** 당신은 약해진 기분이 든다!
+[GAME] ** 연약해진 느낌이 들었다!
+[GAME] ** 기운이 빠져나가며 온몸이 무거워졌다...
+[GAME] ** 당신은 에너지로 가득 찼다!
+[GAME] @@ 배지 획득: 수많은 색깔
+[GAME] 당신은 파인애플을 손질했다. 껍질과 싸우는 것이 더 힘들었다.
+[GAME] 질겅질겅... 익숙한 맛이다. 투지가 솟는다!
+[GAME] 이 음식은 매우 맛있었다!
+AP 모두 겹침 ROGUE/CUTTHROAT 공격 x0.72 받는 피해 x0.75 회피 x1.0 방어 1.03→8.23 이동 x9.0 버프 Barkskin WellFed Adrenaline ArtifactRecharge Stamina ReversalTonic$Guard Weakness Vulnerable Viscosity$DeferedDamage Haste
+AP 판 7 ROGUE 도전 288
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 베테랑 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 마스터 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 최고의 탐험가
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 당신의 방어구가 변화함에 따라, 왕관은 밝게 빛나다가 산산조각나 버렸다!
+[GAME] @@ 배지 해금: 잘 갖춰진 장비 (일지의 장비 도감 중 하나에 모든 종류의 장비 아이템을 작성)
+[GAME] @@ 던전의 3층으로 돌아왔다.
+[GAME] ++ 당신은 이 층 어딘가에 숨겨진 방이 존재함을 확신했다.
+[GAME] ** 당신은 진한 풀 냄새를 맡았다.
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 아삭! 과즙이 흘러내린다.
+[GAME] 소시지, 떡, 소시지, 떡... 끝까지 맛있었다.
+[GAME] 아삭! 양상추가 아직 살아 있다.
+[GAME] ++ 포도 맛이다! 말랑한 기운이 몸을 감싼다.
+[GAME] 당신은 눈을 감고 젤리빈 하나를 골랐다...
+[GAME] 당신은 감자튀김을 한 움큼씩 집어 먹었다!
+[GAME] 당신은 빨대를 포기하고 컵째 마셨다. 머리가 띵하다!
+[GAME] 고소하다! 땅콩이 오도독 씹힌다.
+AP 배율 ROGUE/ASSASSIN PeanutBread 공격 x1.02 받는 피해 x1.0 회피 x1.0 방어 0.77→6.47 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] 쌉쌀하고 부드럽다. 머릿속이 맑아진다.
+[GAME] 쇄도하는 에너지가 당신 몸을 타고 흘러 가,  당신의 마법 막대를 충전시켰다!
+[GAME] 톡 쏘는 탄산이 목을 시원하게 긁고 지나간다!
+[GAME] @@ 배지 획득: 초보 미식가
+[GAME] 쭉! 치즈가 팔 길이만큼 늘어났다!
+[GAME] 당신은 껍질을 벗겨 단숨에 먹었다. 다리가 풀리는 느낌이다.
+[GAME] 당신은 햄버거를 크게 베어 물었다!
+[GAME] 이 과자는 바삭했다! 손가락에 소금이 묻었다.
+[GAME] ++ 힘이 솟아난다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 당신은 갑옷의 틈새에 테이프를 감았다. 왠지 든든하다.
+[GAME] ++ 당신은 깃털과도 같이 가벼워짐을 느낀다!
+AP 배율 ROGUE/ASSASSIN ReversalTonic 공격 x1.05 받는 피해 x0.75 회피 x1.0 방어 1.12→1.05 이동 x1.0 버프 ReversalTonic$Guard
+AP 배율 ROGUE/ASSASSIN PotionOfStamina 공격 x0.97 받는 피해 x1.0 회피 x1.0 방어 1.03→1.12 이동 x1.5 버프 Stamina
+[GAME] 질겅질겅... 익숙한 맛이다. 투지가 솟는다!
+AP 배율 ROGUE/ASSASSIN BeefJerky 공격 x1.05 받는 피해 x1.0 회피 x1.0 방어 0.97→1.08 이동 x2.0 버프 Adrenaline ArtifactRecharge
+AP 배율 ROGUE/ASSASSIN PotionOfEarthenArmor 공격 x0.96 받는 피해 x1.0 회피 x1.0 방어 1.07→7.33 이동 x1.0 버프 Barkskin
+[GAME] 고소하다. 역시 땅콩만 남았다.
+AP 배율 ROGUE/ASSASSIN MixedNuts 공격 x0.94 받는 피해 x1.0 회피 x1.0 방어 0.98→6.88 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] 부스러기가 갑옷 틈으로 들어갔다. 그래도 고소하다!
+AP 배율 ROGUE/ASSASSIN SoboroBread 공격 x1.17 받는 피해 x1.0 회피 x1.0 방어 0.8→6.37 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 겉은 바삭하고 속은 촉촉하다. 당신은 스스로에게 박수를 보냈다!
+[GAME] @@ 배지 획득: 능숙한 미식가
+AP 배율 ROGUE/ASSASSIN SteakKit 공격 x1.01 받는 피해 x1.0 회피 x1.0 방어 0.92→1.05 이동 x2.0 버프 Adrenaline
+[GAME] 이 음식은 매우 맛있었다!
+AP 배율 ROGUE/ASSASSIN JackpotCocktail 공격 x1.0 받는 피해 x1.0 회피 x1.0 방어 1.12→1.02 이동 x2.0 버프 Adrenaline ArtifactRecharge
+[GAME] ++ 1! 금화 몇 개가 굴러 나왔다.
+[GAME] 칩이 번쩍이며 당신을 계단 앞으로 순간이동시켰다.
+[GAME] ++ 당신은 사냥꾼의 송곳니을(를) 장검에 부착했다.
+[GAME] ++ 당신은 처형인의 리본을(를) 장검에 부착했다.
+[GAME] 이 음식은 바삭하고 고소했다!
+[GAME] 이 음식은 매우 맛있었다!
+AP 배율 ROGUE/ASSASSIN PhantomMeat 공격 x1.22 받는 피해 x1.0 회피 x1.0 방어 1.1→20.32 이동 x1.0 버프 Barkskin Invisibility Preparation Talent$ProtectiveShadowsTracker ArtifactRecharge Talent$BountyHunterTracker
+[GAME] ++ 당신은 피의 매듭을(를) 장검에 부착했다.
+[GAME] ++ 당신은 서리 방울을(를) 장검에 부착했다.
+[GAME] 상태 회복!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] ** 이 아이템은 영화관의 상영관 안에서만 사용할 수 있다.
+[GAME] ** 당신은 에너지로 가득 찼다!
+AP 배율 ROGUE/ASSASSIN PotionOfHaste 공격 x1.02 받는 피해 x1.0 회피 x1.0 방어 0.9→0.87 이동 x3.0 버프 Haste
+[GAME] ++ 당신은 칩 펜던트을(를) 장검에 부착했다.
+[GAME] 당신은 캐러멜이 가장 많이 묻은 것부터 골라 먹었다.
+AP 배율 ROGUE/ASSASSIN CaramelPopcorn 공격 x0.99 받는 피해 x1.0 회피 x1.0 방어 1.12→1.1 이동 x3.0 버프 Haste ArtifactRecharge
+[GAME] 이것은 빵인가, 피자인가. 당신은 고민하는 사이에 다 먹어 버렸다.
+AP 배율 ROGUE/ASSASSIN PizzaBread 공격 x0.94 받는 피해 x1.0 회피 x1.0 방어 1.05→1.03 이동 x2.0 버프 Adrenaline ArtifactRecharge
+[GAME] 쓰다! 흐릿하던 머릿속이 거짓말처럼 맑아졌다.
+[GAME] ++ 당신은 숫돌 조각을(를) 장검에 부착했다.
+[GAME] 살이 뼈에서 스르르 떨어진다! 온몸에 힘이 솟는다!
+AP 배율 ROGUE/ASSASSIN GalbiKit 공격 x0.97 받는 피해 x1.0 회피 x1.0 방어 0.95→1.0 이동 x2.0 버프 Adrenaline
+[GAME] 당신은 트러플을 입안에서 천천히 녹였다. 심장이 두근거린다!
+AP 배율 ROGUE/ASSASSIN Truffles 공격 x0.96 받는 피해 x1.0 회피 x1.0 방어 1.1→0.8 이동 x2.0 버프 Adrenaline ArtifactRecharge
+[GAME] 구수하고 든든하다. 손까지 따뜻해진다.
+[GAME] @@ 배지 획득: 베테랑 미식가
+AP 배율 ROGUE/ASSASSIN SoyMilk 공격 x0.99 받는 피해 x1.0 회피 x1.0 방어 0.98→5.57 이동 x1.0 버프 Barkskin ArtifactRecharge Chill
+[GAME] 톡 쏘는 액체가 목구멍을 타고 넘어갔다!
+[GAME] ++ 당신은 심장이 거세게 뛰는 것을 느꼈다!
+AP 배율 ROGUE/ASSASSIN EnergyDrink 공격 x1.99 받는 피해 x1.0 회피 x1.0 방어 1.02→1.08 이동 x2.0 버프 EnergyRush ArtifactRecharge Chill
+[GAME] 당신은 상처에 반창고를 붙였다.
+[GAME] 쭈우욱! 가래떡이 끝없이 늘어난다.
+AP 배율 ROGUE/ASSASSIN GrilledRicecake 공격 x1.03 받는 피해 x1.0 회피 x1.0 방어 0.92→5.78 이동 x1.0 버프 Barkskin ArtifactRecharge Chill
+[GAME] 지글지글... 당신은 해물파전의 바삭한 가장자리부터 뜯어 먹었다!
+AP 배율 ROGUE/ASSASSIN PajeonKit 공격 x1.04 받는 피해 x1.0 회피 x1.0 방어 0.85→3.57 이동 x1.0 버프 Barkskin WellFed
+[GAME] 당신은 파인애플을 손질했다. 껍질과 싸우는 것이 더 힘들었다.
+AP 배율 ROGUE/ASSASSIN Pineapple 공격 x1.01 받는 피해 x1.0 회피 x1.0 방어 1.0→7.85 이동 x1.0 버프 Barkskin ArtifactRecharge
+AP 모두 겹치기 ROGUE/ASSASSIN [PeanutBread, ReversalTonic, PotionOfStamina, BeefJerky, PotionOfEarthenArmor, MixedNuts, SoboroBread, SteakKit, JackpotCocktail, PhantomMeat, PotionOfHaste, CaramelPopcorn, PizzaBread, GalbiKit, Truffles, SoyMilk, EnergyDrink, GrilledRicecake, PajeonKit, Pineapple]
+[GAME] 고소하다! 땅콩이 오도독 씹힌다.
+[GAME] 질겅질겅... 익숙한 맛이다. 투지가 솟는다!
+[GAME] 고소하다. 역시 땅콩만 남았다.
+[GAME] 부스러기가 갑옷 틈으로 들어갔다. 그래도 고소하다!
+[GAME] 겉은 바삭하고 속은 촉촉하다. 당신은 스스로에게 박수를 보냈다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] @@ 배지 획득: 마스터 미식가
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] @@ 배지 획득: 초보 몬스터 사냥꾼
+[GAME] ** 당신은 에너지로 가득 찼다!
+[GAME] 당신은 캐러멜이 가장 많이 묻은 것부터 골라 먹었다.
+[GAME] 톡 쏘는 액체가 목구멍을 타고 넘어갔다!
+[GAME] @@ 배지 획득: 수많은 색깔
+[GAME] ++ 당신은 심장이 거세게 뛰는 것을 느꼈다!
+[GAME] 쭈우욱! 가래떡이 끝없이 늘어난다.
+[GAME] 지글지글... 당신은 해물파전의 바삭한 가장자리부터 뜯어 먹었다!
+[GAME] 당신은 파인애플을 손질했다. 껍질과 싸우는 것이 더 힘들었다.
+AP 모두 겹침 ROGUE/ASSASSIN 공격 x3.87 받는 피해 x1.0 회피 x1.0 방어 0.98→14.98 이동 x18.0 버프 Barkskin Stamina Adrenaline Barkskin Invisibility Preparation Talent$ProtectiveShadowsTracker Haste EnergyRush WellFed ArtifactRecharge Talent$BountyHunterTracker
+AP 판 8 ROGUE 도전 768
+[GAME] @@ 당신은 던전의 25층으로 올라왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 베테랑 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 마스터 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 최고의 탐험가
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 당신의 방어구가 변화함에 따라, 왕관은 밝게 빛나다가 산산조각나 버렸다!
+[GAME] @@ 배지 획득: 능숙한 인챈터
+[GAME] @@ 던전의 23층으로 돌아왔다.
+[GAME] ++ 당신은 이 층 어딘가에 숨겨진 방이 존재함을 확신했다.
+[GAME] ** 이 층의 지형은 매우 위험해보인다.
+[GAME] @@ 배지 획득: 초보 몬스터 사냥꾼
+AP 배율 ROGUE/FREERUNNER 갑옷 SmokeBomb 공격 x0.97 받는 피해 x1.0 회피 x1.0 방어 1.07→1.0 이동 x3.0 버프 Haste Invisibility Talent$ProtectiveShadowsTracker
+[GAME] 당신은 햄버거를 크게 베어 물었다!
+[GAME] 톡 쏘는 탄산이 목을 시원하게 긁고 지나간다!
+[GAME] 후우, 후우... 당신은 호빵을 갈라 김을 식혀 가며 먹었다.
+[GAME] 달고 톡 쏘는 맛에 정신이 번쩍 든다!
+AP 배율 ROGUE/FREERUNNER Cola 공격 x1.05 받는 피해 x1.0 회피 x1.0 방어 1.08→1.03 이동 x3.0 버프 Haste ArtifactRecharge
+[GAME] 당신은 귤을 까서 한 조각씩 먹었다. 눈이 번쩍 뜨인다!
+[GAME] 쌉싸름하고 쫀득하다. 속이 편안해진다.
+[GAME] 오독! 턱에 힘이 들어간다.
+[GAME] 눈이 맑아지며 주변이 또렷하게 보인다.
+[GAME] ** 당신은 무언가를 눈치챘다.
+[GAME] 당신은 호두과자를 한 알씩 입에 던져 넣었다.
+[GAME] 바삭한 패티 사이로 새우가 통통 씹힌다!
+[GAME] 쇄도하는 에너지가 당신 몸을 타고 흘러 가,  당신의 마법 막대를 충전시켰다!
+[GAME] ++ 당신은 깃털과도 같이 가벼워짐을 느낀다!
+AP 배율 ROGUE/FREERUNNER PotionOfStamina 공격 x0.97 받는 피해 x1.0 회피 x1.0 방어 0.95→1.08 이동 x1.5 버프 Stamina
+[GAME] 톡 쏘는 액체가 목구멍을 타고 넘어갔다!
+[GAME] @@ 배지 획득: 초보 미식가
+[GAME] ++ 당신은 심장이 거세게 뛰는 것을 느꼈다!
+AP 배율 ROGUE/FREERUNNER EnergyDrink 공격 x2.21 받는 피해 x1.0 회피 x1.0 방어 0.93→1.07 이동 x2.0 버프 EnergyRush ArtifactRecharge
+[GAME] ++ 5! 황금빛 방어막이 당신을 감쌌다.
+[GAME] 고소하다! 땅콩이 오도독 씹힌다.
+AP 배율 ROGUE/FREERUNNER PeanutBread 공격 x1.05 받는 피해 x1.0 회피 x1.0 방어 1.12→6.78 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] 겉은 바삭하고 속은 촉촉하다. 당신은 스스로에게 박수를 보냈다!
+AP 배율 ROGUE/FREERUNNER SteakKit 공격 x0.97 받는 피해 x1.0 회피 x1.0 방어 1.0→1.02 이동 x2.0 버프 Adrenaline
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] ++ 당신은 숫돌 조각을(를) 장검에 부착했다.
+[GAME] 당신은 상처에 반창고를 붙였다.
+AP 배율 ROGUE/FREERUNNER ReversalTonic 공격 x0.99 받는 피해 x0.75 회피 x1.0 방어 1.12→1.07 이동 x1.0 버프 ReversalTonic$Guard
+[GAME] 당신은 파인애플을 손질했다. 껍질과 싸우는 것이 더 힘들었다.
+AP 배율 ROGUE/FREERUNNER Pineapple 공격 x0.91 받는 피해 x1.0 회피 x1.0 방어 1.08→6.8 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] 살이 뼈에서 스르르 떨어진다! 온몸에 힘이 솟는다!
+AP 배율 ROGUE/FREERUNNER GalbiKit 공격 x0.94 받는 피해 x1.0 회피 x1.0 방어 1.02→0.95 이동 x2.0 버프 Adrenaline
+[GAME] 이 음식은 매우 맛있었다!
+AP 배율 ROGUE/FREERUNNER PhantomMeat 공격 x1.07 받는 피해 x1.0 회피 x1.0 방어 1.12→21.77 이동 x1.0 버프 Barkskin Invisibility Talent$ProtectiveShadowsTracker ArtifactRecharge
+[GAME] 당신은 트러플을 입안에서 천천히 녹였다. 심장이 두근거린다!
+AP 배율 ROGUE/FREERUNNER Truffles 공격 x0.94 받는 피해 x1.0 회피 x1.0 방어 1.12→0.95 이동 x2.0 버프 Adrenaline ArtifactRecharge
+[GAME] ++ 힘이 솟아난다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 이 음식은 매우 맛있었다!
+AP 배율 ROGUE/FREERUNNER JackpotCocktail 공격 x1.0 받는 피해 x1.0 회피 x1.0 방어 1.08→0.88 이동 x2.0 버프 Adrenaline ArtifactRecharge
+[GAME] 당신은 갑옷의 틈새에 테이프를 감았다. 왠지 든든하다.
+[GAME] 고소하다. 역시 땅콩만 남았다.
+[GAME] @@ 배지 획득: 능숙한 미식가
+AP 배율 ROGUE/FREERUNNER MixedNuts 공격 x0.92 받는 피해 x1.0 회피 x1.0 방어 0.98→7.45 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 지글지글... 당신은 해물파전의 바삭한 가장자리부터 뜯어 먹었다!
+AP 배율 ROGUE/FREERUNNER PajeonKit 공격 x0.99 받는 피해 x1.0 회피 x1.0 방어 1.02→8.13 이동 x1.0 버프 Barkskin WellFed
+[GAME] ++ 당신은 처형인의 리본을(를) 장검에 부착했다.
+[GAME] ++ 당신은 칩 펜던트을(를) 장검에 부착했다.
+[GAME] 쓰다! 흐릿하던 머릿속이 거짓말처럼 맑아졌다.
+AP 배율 ROGUE/FREERUNNER PotionOfEarthenArmor 공격 x0.99 받는 피해 x1.0 회피 x1.0 방어 0.98→7.05 이동 x1.0 버프 Barkskin
+[GAME] 이 음식은 바삭하고 고소했다!
+[GAME] ++ 당신은 행운의 깃털을(를) 장검에 부착했다.
+[GAME] 칩이 번쩍이며 당신을 계단 앞으로 순간이동시켰다.
+[GAME] 당신은 캐러멜이 가장 많이 묻은 것부터 골라 먹었다.
+AP 배율 ROGUE/FREERUNNER CaramelPopcorn 공격 x0.99 받는 피해 x1.0 회피 x1.0 방어 1.02→1.03 이동 x3.0 버프 Haste ArtifactRecharge
+[GAME] 질겅질겅... 익숙한 맛이다. 투지가 솟는다!
+AP 배율 ROGUE/FREERUNNER BeefJerky 공격 x1.01 받는 피해 x1.0 회피 x1.0 방어 1.02→1.02 이동 x2.0 버프 Adrenaline ArtifactRecharge
+[GAME] ** 이 아이템은 영화관의 상영관 안에서만 사용할 수 있다.
+[GAME] 이것은 빵인가, 피자인가. 당신은 고민하는 사이에 다 먹어 버렸다.
+AP 배율 ROGUE/FREERUNNER PizzaBread 공격 x0.97 받는 피해 x1.0 회피 x1.0 방어 1.07→1.02 이동 x2.0 버프 Adrenaline ArtifactRecharge
+[GAME] 당신은 손이 투명해지는 것을 보았다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] ++ 당신은 피의 매듭을(를) 낡은 소검에 부착했다.
+[GAME] 부스러기가 갑옷 틈으로 들어갔다. 그래도 고소하다!
+AP 배율 ROGUE/FREERUNNER SoboroBread 공격 x0.91 받는 피해 x1.0 회피 x1.0 방어 1.03→6.43 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] 쭈우욱! 가래떡이 끝없이 늘어난다.
+[GAME] @@ 배지 획득: 베테랑 미식가
+AP 배율 ROGUE/FREERUNNER GrilledRicecake 공격 x0.95 받는 피해 x1.0 회피 x1.0 방어 1.05→6.2 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] ** 당신은 에너지로 가득 찼다!
+AP 배율 ROGUE/FREERUNNER PotionOfHaste 공격 x0.99 받는 피해 x1.0 회피 x1.0 방어 1.07→1.07 이동 x3.0 버프 Haste
+[GAME] 구수하고 든든하다. 손까지 따뜻해진다.
+AP 배율 ROGUE/FREERUNNER SoyMilk 공격 x0.89 받는 피해 x1.0 회피 x1.0 방어 1.03→5.68 이동 x1.0 버프 Barkskin ArtifactRecharge
+AP 모두 겹치기 ROGUE/FREERUNNER [갑옷 SmokeBomb, Cola, PotionOfStamina, EnergyDrink, PeanutBread, SteakKit, ReversalTonic, Pineapple, GalbiKit, PhantomMeat, Truffles, JackpotCocktail, MixedNuts, PajeonKit, PotionOfEarthenArmor, CaramelPopcorn, BeefJerky, PizzaBread, SoboroBread, GrilledRicecake, PotionOfHaste, SoyMilk]
+[GAME] 달고 톡 쏘는 맛에 정신이 번쩍 든다!
+[GAME] 톡 쏘는 액체가 목구멍을 타고 넘어갔다!
+[GAME] ++ 당신은 심장이 거세게 뛰는 것을 느꼈다!
+[GAME] 고소하다! 땅콩이 오도독 씹힌다.
+[GAME] 겉은 바삭하고 속은 촉촉하다. 당신은 스스로에게 박수를 보냈다!
+[GAME] 당신은 파인애플을 손질했다. 껍질과 싸우는 것이 더 힘들었다.
+[GAME] 살이 뼈에서 스르르 떨어진다! 온몸에 힘이 솟는다!
+[GAME] ** 당신은 약해진 기분이 든다!
+[GAME] ** 연약해진 느낌이 들었다!
+[GAME] ** 기운이 빠져나가며 온몸이 무거워졌다...
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 당신은 트러플을 입안에서 천천히 녹였다. 심장이 두근거린다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] @@ 배지 획득: 마스터 미식가
+[GAME] 고소하다. 역시 땅콩만 남았다.
+[GAME] 지글지글... 당신은 해물파전의 바삭한 가장자리부터 뜯어 먹었다!
+[GAME] 당신은 캐러멜이 가장 많이 묻은 것부터 골라 먹었다.
+[GAME] 질겅질겅... 익숙한 맛이다. 투지가 솟는다!
+[GAME] 이것은 빵인가, 피자인가. 당신은 고민하는 사이에 다 먹어 버렸다.
+[GAME] 부스러기가 갑옷 틈으로 들어갔다. 그래도 고소하다!
+[GAME] 쭈우욱! 가래떡이 끝없이 늘어난다.
+[GAME] ** 당신은 에너지로 가득 찼다!
+[GAME] 구수하고 든든하다. 손까지 따뜻해진다.
+AP 모두 겹침 ROGUE/FREERUNNER 공격 x1.1 받는 피해 x1.0 회피 x1.0 방어 0.98→12.25 이동 x4.5 버프 Stamina Barkskin Invisibility Talent$ProtectiveShadowsTracker WellFed Barkskin ArtifactRecharge Haste
+AP 판 9 ROGUE 도전 256
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 베테랑 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 마스터 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 최고의 탐험가
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 쥐 대왕의 앞발이 밝게 빛나며 당신의 갑옷이 변화했다!
+[GAME] @@ 배지 획득: 능숙한 인챈터
+[GAME] @@ 던전의 3층으로 돌아왔다.
+[GAME] ** 지정할 대상이 없다!
+[GAME] 톡 쏘는 탄산이 목을 시원하게 긁고 지나간다!
+[GAME] 당신은 빨대를 포기하고 컵째 마셨다. 머리가 띵하다!
+[GAME] ++ 4! 당신의 발걸음이 빨라졌다.
+AP 배율 ROGUE/CUTTHROAT LuckyDie 공격 x1.04 받는 피해 x1.0 회피 x1.0 방어 0.95→1.03 이동 x3.0 버프 Haste
+[GAME] 숟가락을 넣을 때마다 새로운 맛이 난다!
+[GAME] ++ 당신은 사냥꾼의 송곳니을(를) 장검에 부착했다.
+[GAME] 이 빵은 폭신하고 고소했다!
+[GAME] 겉은 바삭하고 속은 촉촉하다. 당신은 스스로에게 박수를 보냈다!
+AP 배율 ROGUE/CUTTHROAT SteakKit 공격 x0.97 받는 피해 x1.0 회피 x1.0 방어 1.03→1.0 이동 x2.0 버프 Adrenaline
+[GAME] 말랑말랑하다! 당신은 손목까지 흐른 과즙을 핥았다.
+[GAME] 쓱쓱 싹싹! 당신은 비빔밥을 남김없이 비벼 먹었다!
+[GAME] 당신은 달걀을 이마에 톡 깨서 까먹었다.
+[GAME] 구수한 맛이 속을 편안하게 한다.
+[GAME] 당신은 포도알을 하나씩 톡톡 터뜨려 먹었다. 손끝이 찌릿하다.
+[GAME] @@ 배지 획득: 초보 미식가
+[GAME] 하하하! 웃다 보니 긴장이 풀렸다.
+[GAME] 당신은 국화빵을 꽃잎부터 하나씩 떼어 먹었다.
+[GAME] 쭈욱! 당신은 치즈를 팔 길이만큼 늘였다.
+[GAME] 칩이 번쩍이며 당신을 계단 앞으로 순간이동시켰다.
+[GAME] ++ 당신은 서리 방울을(를) 장검에 부착했다.
+[GAME] 당신은 상처에 반창고를 붙였다.
+[GAME] 당신은 트러플을 입안에서 천천히 녹였다. 심장이 두근거린다!
+AP 배율 ROGUE/CUTTHROAT Truffles 공격 x1.1 받는 피해 x1.0 회피 x1.0 방어 1.05→1.05 이동 x2.0 버프 Adrenaline ArtifactRecharge
+AP 배율 ROGUE/CUTTHROAT ReversalTonic 공격 x1.08 받는 피해 x0.75 회피 x1.0 방어 1.03→1.07 이동 x1.0 버프 ReversalTonic$Guard
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] ** 당신은 에너지로 가득 찼다!
+AP 배율 ROGUE/CUTTHROAT PotionOfHaste 공격 x0.94 받는 피해 x1.0 회피 x1.0 방어 1.02→1.03 이동 x3.0 버프 Haste
+[GAME] ++ 당신은 칩 펜던트을(를) 장검에 부착했다.
+[GAME] 당신은 캐러멜이 가장 많이 묻은 것부터 골라 먹었다.
+AP 배율 ROGUE/CUTTHROAT CaramelPopcorn 공격 x0.97 받는 피해 x1.0 회피 x1.0 방어 1.08→0.97 이동 x3.0 버프 Haste ArtifactRecharge
+[GAME] 이 음식은 매우 맛있었다!
+AP 배율 ROGUE/CUTTHROAT JackpotCocktail 공격 x0.94 받는 피해 x1.0 회피 x1.0 방어 1.05→0.97 이동 x2.0 버프 Adrenaline ArtifactRecharge
+[GAME] ++ 화염 부적이(가) 불타 없어지며 당신을 보호했다!
+[GAME] 살이 뼈에서 스르르 떨어진다! 온몸에 힘이 솟는다!
+AP 배율 ROGUE/CUTTHROAT GalbiKit 공격 x1.03 받는 피해 x1.0 회피 x1.0 방어 1.03→0.97 이동 x2.0 버프 Adrenaline
+[GAME] 당신은 손이 투명해지는 것을 보았다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 톡 쏘는 액체가 목구멍을 타고 넘어갔다!
+[GAME] ++ 당신은 심장이 거세게 뛰는 것을 느꼈다!
+AP 배율 ROGUE/CUTTHROAT EnergyDrink 공격 x1.72 받는 피해 x1.0 회피 x1.0 방어 1.08→0.95 이동 x2.0 버프 EnergyRush ArtifactRecharge
+AP 배율 ROGUE/CUTTHROAT PotionOfStamina 공격 x0.91 받는 피해 x1.0 회피 x1.0 방어 1.13→1.12 이동 x1.5 버프 Stamina
+[GAME] 고소하다. 역시 땅콩만 남았다.
+[GAME] @@ 배지 획득: 능숙한 미식가
+AP 배율 ROGUE/CUTTHROAT MixedNuts 공격 x0.96 받는 피해 x1.0 회피 x1.0 방어 0.93→6.88 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] 고소하다! 땅콩이 오도독 씹힌다.
+AP 배율 ROGUE/CUTTHROAT PeanutBread 공격 x1.04 받는 피해 x1.0 회피 x1.0 방어 1.12→6.42 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] 지글지글... 당신은 해물파전의 바삭한 가장자리부터 뜯어 먹었다!
+AP 배율 ROGUE/CUTTHROAT PajeonKit 공격 x0.97 받는 피해 x1.0 회피 x1.0 방어 1.05→7.88 이동 x1.0 버프 Barkskin WellFed
+[GAME] 이것은 빵인가, 피자인가. 당신은 고민하는 사이에 다 먹어 버렸다.
+AP 배율 ROGUE/CUTTHROAT PizzaBread 공격 x1.0 받는 피해 x1.0 회피 x1.0 방어 1.08→0.85 이동 x2.0 버프 Adrenaline ArtifactRecharge
+[GAME] 쭈우욱! 가래떡이 끝없이 늘어난다.
+AP 배율 ROGUE/CUTTHROAT GrilledRicecake 공격 x1.09 받는 피해 x1.0 회피 x1.0 방어 1.07→6.58 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] 구수하고 든든하다. 손까지 따뜻해진다.
+[GAME] @@ 배지 획득: 초보 몬스터 사냥꾼
+AP 배율 ROGUE/CUTTHROAT SoyMilk 공격 x1.07 받는 피해 x1.0 회피 x1.0 방어 1.0→4.73 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] ++ 당신은 깃털과도 같이 가벼워짐을 느낀다!
+[GAME] ** 이 아이템은 영화관의 상영관 안에서만 사용할 수 있다.
+[GAME] 이 음식은 바삭하고 고소했다!
+[GAME] 당신은 파인애플을 손질했다. 껍질과 싸우는 것이 더 힘들었다.
+AP 배율 ROGUE/CUTTHROAT Pineapple 공격 x0.96 받는 피해 x1.0 회피 x1.0 방어 1.0→7.33 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] ++ 당신은 피의 매듭을(를) 장검에 부착했다.
+[GAME] 부스러기가 갑옷 틈으로 들어갔다. 그래도 고소하다!
+AP 배율 ROGUE/CUTTHROAT SoboroBread 공격 x0.88 받는 피해 x1.0 회피 x1.0 방어 0.98→6.68 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] 이 음식은 매우 맛있었다!
+AP 배율 ROGUE/CUTTHROAT PhantomMeat 공격 x1.1 받는 피해 x1.0 회피 x1.0 방어 0.98→22.13 이동 x1.0 버프 Barkskin Invisibility Talent$ProtectiveShadowsTracker ArtifactRecharge
+[GAME] ++ 힘이 솟아난다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] @@ 배지 획득: 베테랑 미식가
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 질겅질겅... 익숙한 맛이다. 투지가 솟는다!
+AP 배율 ROGUE/CUTTHROAT BeefJerky 공격 x0.99 받는 피해 x1.0 회피 x1.0 방어 1.03→1.18 이동 x2.0 버프 Adrenaline ArtifactRecharge
+[GAME] 당신은 갑옷의 틈새에 테이프를 감았다. 왠지 든든하다.
+AP 배율 ROGUE/CUTTHROAT PotionOfEarthenArmor 공격 x0.88 받는 피해 x1.0 회피 x1.0 방어 0.92→7.05 이동 x1.0 버프 Barkskin
+[GAME] 쓰다! 흐릿하던 머릿속이 거짓말처럼 맑아졌다.
+AP 모두 겹치기 ROGUE/CUTTHROAT [LuckyDie, SteakKit, Truffles, ReversalTonic, PotionOfHaste, CaramelPopcorn, JackpotCocktail, GalbiKit, EnergyDrink, PotionOfStamina, MixedNuts, PeanutBread, PajeonKit, PizzaBread, GrilledRicecake, SoyMilk, Pineapple, SoboroBread, PhantomMeat, BeefJerky, PotionOfEarthenArmor]
+[GAME] ++ 4! 당신의 발걸음이 빨라졌다.
+[GAME] 겉은 바삭하고 속은 촉촉하다. 당신은 스스로에게 박수를 보냈다!
+[GAME] 당신은 트러플을 입안에서 천천히 녹였다. 심장이 두근거린다!
+[GAME] ** 당신은 에너지로 가득 찼다!
+[GAME] 당신은 캐러멜이 가장 많이 묻은 것부터 골라 먹었다.
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 살이 뼈에서 스르르 떨어진다! 온몸에 힘이 솟는다!
+[GAME] 톡 쏘는 액체가 목구멍을 타고 넘어갔다!
+[GAME] ++ 당신은 심장이 거세게 뛰는 것을 느꼈다!
+[GAME] 고소하다. 역시 땅콩만 남았다.
+[GAME] @@ 배지 획득: 마스터 미식가
+[GAME] 고소하다! 땅콩이 오도독 씹힌다.
+[GAME] 당신은 파인애플을 손질했다. 껍질과 싸우는 것이 더 힘들었다.
+AP BUG 자국 | 영웅 이동 속도 지나침
+   뜻 18.0 Regeneration Hunger CloakOfShadows$cloakRecharge ClassArmor$Charger Talent$CachedRationsDropped Haste Adrenaline EnergyRush ArtifactRecharge Stamina Barkskin Barkskin
+   층 3/0 SewerLevel 도전 256 영웅 ROGUE/CUTTHROAT/Ratmogrify lv30 HP165/165 ready=true
+   앞 동작
+      뒤로 WndArcanaPick
+      배율 ScrollOfChallenge READ
+      배율 HangoverTonic EAT
+      바쁜 중에 칸 누름
+      배율 LuckyDie USE
+      배율 SteakKit EAT
+      바쁜 중에 칸 누름
+      배율 Truffles EAT
+      바쁜 중에 칸 누름
+      배율 ReversalTonic DRINK
+      배율 PotionOfHaste DRINK
+      바쁜 중에 칸 누름
+      배율 CaramelPopcorn EAT
+      바쁜 중에 칸 누름
+      배율 JackpotCocktail EAT
+      배율 GalbiKit EAT
+      바쁜 중에 칸 누름
+      배율 EnergyDrink EAT
+      배율 PotionOfStamina DRINK
+      배율 MixedNuts EAT
+      배율 PeanutBread EAT
+      배율 Pineapple EAT
+      바쁜 중에 칸 누름
+      배율 PotionOfEarthenArmor DRINK
+AP    그림 bug1 자국 | 영웅 이동 속도 지나침
+AP 모두 겹침 ROGUE/CUTTHROAT 공격 x1.95 받는 피해 x1.0 회피 x1.0 방어 1.02→7.18 이동 x18.0 버프 Haste Adrenaline EnergyRush ArtifactRecharge Stamina Barkskin Barkskin
+AP 판 10 ROGUE 도전 256
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 베테랑 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 마스터 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 최고의 탐험가
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 당신의 방어구가 변화함에 따라, 왕관은 밝게 빛나다가 산산조각나 버렸다!
+[GAME] @@ 던전의 4층으로 돌아왔다.
+[GAME] ++ 당신은 이 층 어딘가에 숨겨진 방이 존재함을 확신했다.
+[GAME] ** 시야 안의 빈 공간으로만 이동할 수 있다.
+[GAME] 당신은 마스크를 단단히 눌러 썼다. 자신의 숨소리가 크게 들린다.
+[GAME] ** 당신은 에너지로 가득 찼다!
+AP 배율 ROGUE/ASSASSIN PotionOfHaste 공격 x1.06 받는 피해 x1.0 회피 x1.0 방어 1.0→1.1 이동 x3.0 버프 Haste
+[GAME] 코끝까지 화하다! 머릿속이 맑아진다.
+[GAME] 당신은 빨대를 포기하고 컵째 마셨다. 머리가 띵하다!
+[GAME] 당신은 감자튀김을 한 움큼씩 집어 먹었다!
+[GAME] 당신은 닭다리를 뼈만 남기고 깨끗이 발라 먹었다.
+[GAME] 지글지글... 당신은 빵으로 기름까지 싹싹 닦아 먹었다!
+[GAME] 이 주문서에서 매우 부드러운 소리가 흘러나왔다. 당신은 매우 졸리다.
+[GAME] @@ 배지 획득: 초보 몬스터 사냥꾼
+[GAME] ** 고통으로 인해 당신은 수면 욕구에 저항했다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 당신은 막대 과자를 쉬지 않고 오도독 씹어 넣었다.
+[GAME] ** 당신에게 불이 붙었다!
+AP 배율 ROGUE/ASSASSIN ChocoSticks 공격 x0.92 받는 피해 x1.0 회피 x1.0 방어 0.98→1.0 이동 x3.0 버프 Haste ArtifactRecharge Burning
+[GAME] 이 우유는 달콤하고 시원했다!
+[GAME] 이 음식은 매우 든든했다!
+[GAME] 당신은 새콤달콤한 딸기를 한입에 넣었다!
+[GAME] 당신은 문제집을 끝까지 풀었다. 조금 똑똑해진 것 같다!
+[GAME] 당신은 캐러멜이 가장 많이 묻은 것부터 골라 먹었다.
+[GAME] @@ 배지 획득: 초보 미식가
+AP 배율 ROGUE/ASSASSIN CaramelPopcorn 공격 x1.05 받는 피해 x1.0 회피 x1.0 방어 1.1→1.15 이동 x3.0 버프 Haste ArtifactRecharge
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 질겅질겅... 익숙한 맛이다. 투지가 솟는다!
+AP 배율 ROGUE/ASSASSIN BeefJerky 공격 x1.07 받는 피해 x1.0 회피 x1.0 방어 1.05→1.03 이동 x2.0 버프 Adrenaline ArtifactRecharge
+[GAME] 당신은 상처에 반창고를 붙였다.
+[GAME] 쓰다! 흐릿하던 머릿속이 거짓말처럼 맑아졌다.
+[GAME] 고소하다! 땅콩이 오도독 씹힌다.
+AP 배율 ROGUE/ASSASSIN PeanutBread 공격 x1.03 받는 피해 x1.0 회피 x1.0 방어 0.9→6.37 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] 칩이 번쩍이며 당신을 계단 앞으로 순간이동시켰다.
+[GAME] 겉은 바삭하고 속은 촉촉하다. 당신은 스스로에게 박수를 보냈다!
+AP 배율 ROGUE/ASSASSIN SteakKit 공격 x1.05 받는 피해 x1.0 회피 x1.0 방어 0.92→0.9 이동 x2.0 버프 Adrenaline
+[GAME] 이것은 빵인가, 피자인가. 당신은 고민하는 사이에 다 먹어 버렸다.
+AP 배율 ROGUE/ASSASSIN PizzaBread 공격 x0.97 받는 피해 x1.0 회피 x1.0 방어 1.08→0.9 이동 x2.0 버프 Adrenaline ArtifactRecharge
+[GAME] ++ 힘이 솟아난다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 이 음식은 매우 맛있었다!
+AP 배율 ROGUE/ASSASSIN PhantomMeat 공격 x1.14 받는 피해 x1.0 회피 x1.0 방어 1.08→21.82 이동 x1.0 버프 Barkskin Invisibility Preparation Talent$ProtectiveShadowsTracker ArtifactRecharge Talent$BountyHunterTracker
+[GAME] ++ 당신은 숫돌 조각을(를) 장검에 부착했다.
+[GAME] 쭈우욱! 가래떡이 끝없이 늘어난다.
+AP 배율 ROGUE/ASSASSIN GrilledRicecake 공격 x1.01 받는 피해 x1.0 회피 x1.0 방어 1.12→6.3 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] 당신은 갑옷의 틈새에 테이프를 감았다. 왠지 든든하다.
+[GAME] ++ 당신은 깃털과도 같이 가벼워짐을 느낀다!
+[GAME] 고소하다. 역시 땅콩만 남았다.
+[GAME] @@ 배지 획득: 능숙한 미식가
+AP 배율 ROGUE/ASSASSIN MixedNuts 공격 x1.0 받는 피해 x1.0 회피 x1.0 방어 0.92→6.88 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] ** 당신은 움직일 수 없다!
+[GAME] ** 당신은 움직일 수 없다!
+AP 배율 ROGUE/ASSASSIN PotionOfEarthenArmor 공격 x1.11 받는 피해 x1.0 회피 x1.0 방어 1.05→6.82 이동 x1.0 버프 Barkskin Roots
+[GAME] 지글지글... 당신은 해물파전의 바삭한 가장자리부터 뜯어 먹었다!
+[GAME] ** 당신은 움직일 수 없다!
+AP 배율 ROGUE/ASSASSIN PajeonKit 공격 x1.04 받는 피해 x1.0 회피 x1.0 방어 0.93→8.02 이동 x1.0 버프 Barkskin WellFed
+[GAME] ** 이 아이템은 영화관의 상영관 안에서만 사용할 수 있다.
+[GAME] 당신은 파인애플을 손질했다. 껍질과 싸우는 것이 더 힘들었다.
+AP 배율 ROGUE/ASSASSIN Pineapple 공격 x0.94 받는 피해 x1.0 회피 x1.0 방어 1.0→7.53 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] ++ 당신은 사냥꾼의 송곳니을(를) 장검에 부착했다.
+[GAME] 이 음식은 매우 맛있었다!
+AP 배율 ROGUE/ASSASSIN JackpotCocktail 공격 x0.98 받는 피해 x1.0 회피 x1.0 방어 0.95→0.95 이동 x2.0 버프 Adrenaline ArtifactRecharge
+AP 배율 ROGUE/ASSASSIN ReversalTonic 공격 x0.98 받는 피해 x0.75 회피 x1.0 방어 1.05→0.97 이동 x1.0 버프 ReversalTonic$Guard
+[GAME] ++ 당신은 칩 펜던트을(를) 장검에 부착했다.
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 톡 쏘는 액체가 목구멍을 타고 넘어갔다!
+[GAME] ++ 당신은 심장이 거세게 뛰는 것을 느꼈다!
+AP 배율 ROGUE/ASSASSIN EnergyDrink 공격 x1.87 받는 피해 x1.0 회피 x1.0 방어 0.92→1.08 이동 x2.0 버프 EnergyRush ArtifactRecharge
+AP 배율 ROGUE/ASSASSIN PotionOfStamina 공격 x1.01 받는 피해 x1.0 회피 x1.0 방어 1.22→1.1 이동 x1.5 버프 Stamina
+[GAME] 살이 뼈에서 스르르 떨어진다! 온몸에 힘이 솟는다!
+AP 배율 ROGUE/ASSASSIN GalbiKit 공격 x1.01 받는 피해 x1.0 회피 x1.0 방어 0.95→1.12 이동 x2.0 버프 Adrenaline
+[GAME] 구수하고 든든하다. 손까지 따뜻해진다.
+AP 배율 ROGUE/ASSASSIN SoyMilk 공격 x0.95 받는 피해 x1.0 회피 x1.0 방어 1.08→5.98 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] 이 음식은 바삭하고 고소했다!
+[GAME] 부스러기가 갑옷 틈으로 들어갔다. 그래도 고소하다!
+AP 배율 ROGUE/ASSASSIN SoboroBread 공격 x1.06 받는 피해 x1.0 회피 x1.0 방어 0.97→6.62 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] 당신은 트러플을 입안에서 천천히 녹였다. 심장이 두근거린다!
+[GAME] @@ 배지 획득: 베테랑 미식가
+AP 배율 ROGUE/ASSASSIN Truffles 공격 x0.99 받는 피해 x1.0 회피 x1.0 방어 0.87→0.9 이동 x2.0 버프 Adrenaline ArtifactRecharge
+[GAME] ++ 당신은 처형인의 리본을(를) 장검에 부착했다.
+[GAME] 당신은 피부가 단단해지는 것을 느꼈다!
+[GAME] 이 음식은 매우 맛있었다!
+AP 배율 ROGUE/ASSASSIN FrozenCarpaccio 공격 x0.91 받는 피해 x1.0 회피 x1.0 방어 0.97→20.87 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] ++ 3! 당신은 축복받았다.
+AP 모두 겹치기 ROGUE/ASSASSIN [PotionOfHaste, ChocoSticks, CaramelPopcorn, BeefJerky, PeanutBread, SteakKit, PizzaBread, PhantomMeat, GrilledRicecake, MixedNuts, PotionOfEarthenArmor, PajeonKit, Pineapple, JackpotCocktail, ReversalTonic, EnergyDrink, PotionOfStamina, GalbiKit, SoyMilk, SoboroBread, Truffles, FrozenCarpaccio]
+[GAME] ** 당신은 에너지로 가득 찼다!
+[GAME] 당신은 막대 과자를 쉬지 않고 오도독 씹어 넣었다.
+[GAME] 당신은 캐러멜이 가장 많이 묻은 것부터 골라 먹었다.
+[GAME] 질겅질겅... 익숙한 맛이다. 투지가 솟는다!
+[GAME] 고소하다! 땅콩이 오도독 씹힌다.
+[GAME] 겉은 바삭하고 속은 촉촉하다. 당신은 스스로에게 박수를 보냈다!
+[GAME] 이것은 빵인가, 피자인가. 당신은 고민하는 사이에 다 먹어 버렸다.
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 쭈우욱! 가래떡이 끝없이 늘어난다.
+[GAME] 고소하다. 역시 땅콩만 남았다.
+[GAME] @@ 배지 획득: 마스터 미식가
+[GAME] 지글지글... 당신은 해물파전의 바삭한 가장자리부터 뜯어 먹었다!
+[GAME] 부스러기가 갑옷 틈으로 들어갔다. 그래도 고소하다!
+[GAME] 이 음식은 매우 맛있었다!
+AP 모두 겹침 ROGUE/ASSASSIN 공격 x2.05 받는 피해 x1.0 회피 x1.0 방어 1.03→14.82 이동 x3.0 버프 Haste Barkskin Invisibility Preparation Talent$ProtectiveShadowsTracker Barkskin WellFed ArtifactRecharge Talent$BountyHunterTracker
+AP 판 11 ROGUE 도전 0
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 베테랑 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 마스터 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 최고의 탐험가
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 당신의 방어구가 변화함에 따라, 왕관은 밝게 빛나다가 산산조각나 버렸다!
+[GAME] @@ 던전의 4층으로 돌아왔다.
+[GAME] ++ 당신은 이 층 어딘가에 숨겨진 방이 존재함을 확신했다.
+[GAME] ** 이 층엔 많은 비밀이 숨겨져 있는 것 같다...
+[GAME] ** 지정할 대상이 없다!
+[GAME] 후우, 후우... 당신은 호빵을 갈라 김을 식혀 가며 먹었다.
+[GAME] ++ 당신은 더 이상 강해질 순 없지만, 당신의 경험들은 당신에게 새로운 힘을 주었다!
+[GAME] 당신은 치즈 소스를 듬뿍 찍어 먹었다!
+[GAME] ++ "지키는 자에게 복이 옵니다." 방어막이 당신을 감쌌다!
+[GAME] 당신은 쿠키를 쪼개 쪽지를 펼쳤다.
+[GAME] 당신은 국물까지 전부 마셨다.
+[GAME] 쭈욱! 치즈가 끝도 없이 늘어난다.
+[GAME] 통증이 서서히 가라앉는다.
+[GAME] 당신은 호두과자를 한 알씩 입에 던져 넣었다.
+[GAME] 당신은 마스크를 단단히 눌러 썼다. 자신의 숨소리가 크게 들린다.
+[GAME] 이 열매는 맛있었다!
+[GAME] 당신은 국화빵을 꽃잎부터 하나씩 떼어 먹었다.
+[GAME] 쭉! 치즈가 팔 길이만큼 늘어났다!
+[GAME] 당신은 고리를 하나씩 손가락에 끼웠다가 먹었다.
+[GAME] @@ 배지 획득: 초보 미식가
+[GAME] 세상이 똑바로 보이기 시작한다.
+[GAME] 질겅질겅... 익숙한 맛이다. 투지가 솟는다!
+AP 배율 ROGUE/FREERUNNER BeefJerky 공격 x0.99 받는 피해 x1.0 회피 x1.0 방어 1.15→0.98 이동 x2.0 버프 Adrenaline ArtifactRecharge
+[GAME] 당신은 파인애플을 손질했다. 껍질과 싸우는 것이 더 힘들었다.
+AP 배율 ROGUE/FREERUNNER Pineapple 공격 x1.09 받는 피해 x1.0 회피 x1.0 방어 0.97→6.98 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] 고소하다. 역시 땅콩만 남았다.
+AP 배율 ROGUE/FREERUNNER MixedNuts 공격 x1.05 받는 피해 x1.0 회피 x1.0 방어 1.05→6.52 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] 이 음식은 매우 맛있었다!
+AP 배율 ROGUE/FREERUNNER PhantomMeat 공격 x1.02 받는 피해 x1.0 회피 x1.0 방어 0.9→22.05 이동 x1.0 버프 Barkskin Invisibility ArtifactRecharge
+[GAME] ++ 5! 황금빛 방어막이 당신을 감쌌다.
+[GAME] 당신은 캐러멜이 가장 많이 묻은 것부터 골라 먹었다.
+AP 배율 ROGUE/FREERUNNER CaramelPopcorn 공격 x1.03 받는 피해 x1.0 회피 x1.0 방어 0.97→0.97 이동 x3.0 버프 Haste ArtifactRecharge
+[GAME] ** 이 아이템은 영화관의 상영관 안에서만 사용할 수 있다.
+[GAME] ++ 당신은 피의 매듭을(를) 중력 망치에 부착했다.
+[GAME] ++ 당신은 깃털과도 같이 가벼워짐을 느낀다!
+[GAME] ++ 당신은 행운의 깃털을(를) 중력 망치에 부착했다.
+[GAME] 칩이 번쩍이며 당신을 계단 앞으로 순간이동시켰다.
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 구수하고 든든하다. 손까지 따뜻해진다.
+AP 배율 ROGUE/FREERUNNER SoyMilk 공격 x0.98 받는 피해 x1.0 회피 x1.0 방어 0.98→6.23 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] ++ 당신은 칩 펜던트을(를) 장검에 부착했다.
+[GAME] 쭈우욱! 가래떡이 끝없이 늘어난다.
+AP 배율 ROGUE/FREERUNNER GrilledRicecake 공격 x1.11 받는 피해 x1.0 회피 x1.0 방어 1.02→5.83 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] ++ 당신은 사냥꾼의 송곳니을(를) 장검에 부착했다.
+[GAME] 부스러기가 갑옷 틈으로 들어갔다. 그래도 고소하다!
+[GAME] @@ 배지 획득: 능숙한 미식가
+AP 배율 ROGUE/FREERUNNER SoboroBread 공격 x0.97 받는 피해 x1.0 회피 x1.0 방어 0.9→6.58 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] 당신은 트러플을 입안에서 천천히 녹였다. 심장이 두근거린다!
+AP 배율 ROGUE/FREERUNNER Truffles 공격 x0.86 받는 피해 x1.0 회피 x1.0 방어 1.03→0.92 이동 x2.0 버프 Adrenaline ArtifactRecharge
+[GAME] 이 음식은 매우 맛있었다!
+AP 배율 ROGUE/FREERUNNER JackpotCocktail 공격 x1.06 받는 피해 x1.0 회피 x1.0 방어 1.05→1.02 이동 x2.0 버프 Adrenaline ArtifactRecharge
+[GAME] ++ 당신은 처형인의 리본을(를) 장검에 부착했다.
+[GAME] 상태 회복!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 당신은 갑옷의 틈새에 테이프를 감았다. 왠지 든든하다.
+[GAME] 이것은 빵인가, 피자인가. 당신은 고민하는 사이에 다 먹어 버렸다.
+AP 배율 ROGUE/FREERUNNER PizzaBread 공격 x1.0 받는 피해 x1.0 회피 x1.0 방어 1.0→1.05 이동 x2.0 버프 Adrenaline ArtifactRecharge
+[GAME] 겉은 바삭하고 속은 촉촉하다. 당신은 스스로에게 박수를 보냈다!
+AP 배율 ROGUE/FREERUNNER SteakKit 공격 x1.08 받는 피해 x1.0 회피 x1.0 방어 1.1→0.98 이동 x2.0 버프 Adrenaline
+[GAME] 고소하다! 땅콩이 오도독 씹힌다.
+AP 배율 ROGUE/FREERUNNER PeanutBread 공격 x0.91 받는 피해 x1.0 회피 x1.0 방어 0.85→6.57 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] 살이 뼈에서 스르르 떨어진다! 온몸에 힘이 솟는다!
+AP 배율 ROGUE/FREERUNNER GalbiKit 공격 x0.9 받는 피해 x1.0 회피 x1.0 방어 1.08→1.07 이동 x2.0 버프 Adrenaline
+AP 배율 ROGUE/FREERUNNER PotionOfEarthenArmor 공격 x1.09 받는 피해 x1.0 회피 x1.0 방어 1.12→6.7 이동 x1.0 버프 Barkskin
+AP 배율 ROGUE/FREERUNNER ReversalTonic 공격 x1.08 받는 피해 x0.75 회피 x1.0 방어 0.88→1.02 이동 x1.0 버프 ReversalTonic$Guard
+AP 배율 ROGUE/FREERUNNER PotionOfStamina 공격 x1.05 받는 피해 x1.0 회피 x1.0 방어 0.68→1.12 이동 x1.5 버프 Stamina Momentum
+[GAME] 이 음식은 바삭하고 고소했다!
+[GAME] 지글지글... 당신은 해물파전의 바삭한 가장자리부터 뜯어 먹었다!
+AP 배율 ROGUE/FREERUNNER PajeonKit 공격 x0.98 받는 피해 x1.0 회피 x1.0 방어 0.97→7.58 이동 x1.0 버프 Barkskin WellFed
+[GAME] 쓰다! 흐릿하던 머릿속이 거짓말처럼 맑아졌다.
+[GAME] @@ 배지 획득: 베테랑 미식가
+[GAME] ** 당신은 에너지로 가득 찼다!
+AP 배율 ROGUE/FREERUNNER PotionOfHaste 공격 x1.02 받는 피해 x1.0 회피 x1.0 방어 1.08→1.05 이동 x3.0 버프 Haste
+[GAME] 당신은 상처에 반창고를 붙였다.
+[GAME] 톡 쏘는 액체가 목구멍을 타고 넘어갔다!
+[GAME] ++ 당신은 심장이 거세게 뛰는 것을 느꼈다!
+AP 배율 ROGUE/FREERUNNER EnergyDrink 공격 x2.23 받는 피해 x1.0 회피 x1.0 방어 1.0→1.07 이동 x2.0 버프 EnergyRush ArtifactRecharge
+[GAME] ++ 힘이 솟아난다!
+[GAME] 이 음식은 매우 맛있었다!
+AP 모두 겹치기 ROGUE/FREERUNNER [BeefJerky, Pineapple, MixedNuts, PhantomMeat, CaramelPopcorn, SoyMilk, GrilledRicecake, SoboroBread, Truffles, JackpotCocktail, PizzaBread, SteakKit, PeanutBread, GalbiKit, PotionOfEarthenArmor, ReversalTonic, PotionOfStamina, PajeonKit, PotionOfHaste, EnergyDrink]
+[GAME] 질겅질겅... 익숙한 맛이다. 투지가 솟는다!
+[GAME] 당신은 파인애플을 손질했다. 껍질과 싸우는 것이 더 힘들었다.
+[GAME] 고소하다. 역시 땅콩만 남았다.
+[GAME] ** 신속의 물약이(가) 얼어붙었다!
+[GAME] 물병이 깨지며 안에 든 액체가 무해하게 쏟아졌다.
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 당신은 캐러멜이 가장 많이 묻은 것부터 골라 먹었다.
+[GAME] 구수하고 든든하다. 손까지 따뜻해진다.
+[GAME] 쭈우욱! 가래떡이 끝없이 늘어난다.
+[GAME] @@ 배지 획득: 초보 몬스터 사냥꾼
+[GAME] 부스러기가 갑옷 틈으로 들어갔다. 그래도 고소하다!
+[GAME] @@ 배지 획득: 마스터 미식가
+[GAME] 당신은 트러플을 입안에서 천천히 녹였다. 심장이 두근거린다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 이것은 빵인가, 피자인가. 당신은 고민하는 사이에 다 먹어 버렸다.
+[GAME] 겉은 바삭하고 속은 촉촉하다. 당신은 스스로에게 박수를 보냈다!
+[GAME] 고소하다! 땅콩이 오도독 씹힌다.
+[GAME] 살이 뼈에서 스르르 떨어진다! 온몸에 힘이 솟는다!
+[GAME] 지글지글... 당신은 해물파전의 바삭한 가장자리부터 뜯어 먹었다!
+[GAME] 톡 쏘는 액체가 목구멍을 타고 넘어갔다!
+[GAME] ++ 당신은 심장이 거세게 뛰는 것을 느꼈다!
+AP 모두 겹침 ROGUE/FREERUNNER 공격 x2.05 받는 피해 x0.75 회피 x1.0 방어 0.97→7.73 이동 x2.0 버프 Barkskin Barkskin ReversalTonic$Guard WellFed EnergyRush ArtifactRecharge
+AP 판 12 ROGUE 도전 0
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 베테랑 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 마스터 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 최고의 탐험가
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 당신의 방어구가 변화함에 따라, 왕관은 밝게 빛나다가 산산조각나 버렸다!
+[GAME] @@ 던전의 4층으로 돌아왔다.
+[GAME] ++ 당신은 이 층 어딘가에 숨겨진 방이 존재함을 확신했다.
+[GAME] 당신은 마지막 한 조각의 돈가스를 위해 밥의 양을 조절했다.
+[GAME] 당신은 다리부터 집어 들었다! 바삭하다!
+[GAME] 이 과자는 바삭했다! 손가락에 소금이 묻었다.
+[GAME] 바삭! 앗 뜨거워! 당신은 군만두를 입안에서 굴렸다.
+[GAME] 아삭! 알싸한 파가 치킨의 기름기를 싹 잡아 준다.
+AP 배율 ROGUE/CUTTHROAT ScallionChicken 공격 x1.06 받는 피해 x1.0 회피 x1.0 방어 0.9→1.05 이동 x3.0 버프 Haste ArtifactRecharge
+[GAME] ** 방어막이 당신을 감싼다!
+[GAME] 톡! 앗 뜨거워! 뜨거운 토마토즙이 짭짤한 베이컨과 섞인다.
+[GAME] 이 음식은 쫄깃하고 고소했다!
+[GAME] 손끝까지 따뜻해진다.
+[GAME] @@ 배지 해금: 초보 보물 사냥꾼 (한 판에 250골드 획득)
+[GAME] ++ 당신은 칩 펜던트을(를) 장검에 부착했다.
+[GAME] 맵다! 정말 맵다! 당신은 입에서 불을 뿜을 것 같다!
+[GAME] ++ 당신은 깃털과도 같이 가벼워짐을 느낀다!
+[GAME] 겉은 바삭하고 속은 촉촉하다. 당신은 스스로에게 박수를 보냈다!
+AP 배율 ROGUE/CUTTHROAT SteakKit 공격 x1.01 받는 피해 x1.0 회피 x1.0 방어 1.03→0.92 이동 x2.0 버프 Adrenaline
+[GAME] ++ 당신은 사냥꾼의 송곳니을(를) 장검에 부착했다.
+[GAME] ** 이 아이템은 영화관의 상영관 안에서만 사용할 수 있다.
+[GAME] 칩이 번쩍이며 당신을 계단 앞으로 순간이동시켰다.
+[GAME] @@ 배지 획득: 초보 몬스터 사냥꾼
+[GAME] 쓰다! 흐릿하던 머릿속이 거짓말처럼 맑아졌다.
+[GAME] @@ 배지 획득: 초보 미식가
+[GAME] 지글지글... 당신은 해물파전의 바삭한 가장자리부터 뜯어 먹었다!
+AP 배율 ROGUE/CUTTHROAT PajeonKit 공격 x0.99 받는 피해 x1.0 회피 x1.0 방어 1.02→8.05 이동 x1.0 버프 Barkskin WellFed
+[GAME] 살이 뼈에서 스르르 떨어진다! 온몸에 힘이 솟는다!
+AP 배율 ROGUE/CUTTHROAT GalbiKit 공격 x1.02 받는 피해 x1.0 회피 x1.0 방어 0.98→0.9 이동 x2.0 버프 Adrenaline
+[GAME] 고소하다! 땅콩이 오도독 씹힌다.
+AP 배율 ROGUE/CUTTHROAT PeanutBread 공격 x1.11 받는 피해 x1.0 회피 x1.0 방어 1.02→6.65 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 이 음식은 매우 맛있었다!
+AP 배율 ROGUE/CUTTHROAT PotionOfStamina 공격 x0.92 받는 피해 x1.0 회피 x1.0 방어 0.95→0.92 이동 x1.5 버프 Stamina
+[GAME] 질겅질겅... 익숙한 맛이다. 투지가 솟는다!
+AP 배율 ROGUE/CUTTHROAT BeefJerky 공격 x1.05 받는 피해 x1.0 회피 x1.0 방어 1.05→1.0 이동 x2.0 버프 Adrenaline ArtifactRecharge
+[GAME] ++ 힘이 솟아난다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 구수하고 든든하다. 손까지 따뜻해진다.
+AP 배율 ROGUE/CUTTHROAT SoyMilk 공격 x0.86 받는 피해 x1.0 회피 x1.0 방어 0.75→6.15 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] ++ 1! 금화 몇 개가 굴러 나왔다.
+[GAME] 당신은 트러플을 입안에서 천천히 녹였다. 심장이 두근거린다!
+AP 배율 ROGUE/CUTTHROAT Truffles 공격 x0.98 받는 피해 x1.0 회피 x1.0 방어 1.03→0.87 이동 x2.0 버프 Adrenaline ArtifactRecharge
+[GAME] 당신은 상처에 반창고를 붙였다.
+AP 배율 ROGUE/CUTTHROAT PotionOfEarthenArmor 공격 x1.07 받는 피해 x1.0 회피 x1.0 방어 0.83→7.2 이동 x1.0 버프 Barkskin
+[GAME] 당신은 파인애플을 손질했다. 껍질과 싸우는 것이 더 힘들었다.
+[GAME] @@ 배지 획득: 능숙한 미식가
+AP 배율 ROGUE/CUTTHROAT Pineapple 공격 x1.0 받는 피해 x1.0 회피 x1.0 방어 0.97→7.48 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] 이 음식은 바삭하고 고소했다!
+[GAME] 톡 쏘는 액체가 목구멍을 타고 넘어갔다!
+[GAME] ++ 당신은 심장이 거세게 뛰는 것을 느꼈다!
+AP 배율 ROGUE/CUTTHROAT EnergyDrink 공격 x2.0 받는 피해 x1.0 회피 x1.0 방어 0.98→1.03 이동 x2.0 버프 EnergyRush ArtifactRecharge
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 고소하다. 역시 땅콩만 남았다.
+AP 배율 ROGUE/CUTTHROAT MixedNuts 공격 x0.97 받는 피해 x1.0 회피 x1.0 방어 1.02→6.68 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] ++ 당신은 피의 매듭을(를) 장검에 부착했다.
+[GAME] 이것은 빵인가, 피자인가. 당신은 고민하는 사이에 다 먹어 버렸다.
+AP 배율 ROGUE/CUTTHROAT PizzaBread 공격 x1.0 받는 피해 x1.0 회피 x1.0 방어 0.9→1.03 이동 x2.0 버프 Adrenaline ArtifactRecharge
+[GAME] 당신은 캐러멜이 가장 많이 묻은 것부터 골라 먹었다.
+AP 배율 ROGUE/CUTTHROAT CaramelPopcorn 공격 x0.96 받는 피해 x1.0 회피 x1.0 방어 1.1→0.93 이동 x3.0 버프 Haste ArtifactRecharge
+[GAME] 당신은 갑옷의 틈새에 테이프를 감았다. 왠지 든든하다.
+[GAME] ++ 당신은 숫돌 조각을(를) 장검에 부착했다.
+AP 배율 ROGUE/CUTTHROAT ReversalTonic 공격 x0.95 받는 피해 x0.75 회피 x1.0 방어 1.15→1.02 이동 x1.0 버프 ReversalTonic$Guard
+[GAME] 부스러기가 갑옷 틈으로 들어갔다. 그래도 고소하다!
+AP 배율 ROGUE/CUTTHROAT SoboroBread 공격 x1.0 받는 피해 x1.0 회피 x1.0 방어 0.92→6.58 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] 이 음식은 매우 맛있었다!
+AP 배율 ROGUE/CUTTHROAT JackpotCocktail 공격 x0.91 받는 피해 x1.0 회피 x1.0 방어 1.07→1.03 이동 x2.0 버프 Adrenaline ArtifactRecharge
+[GAME] 쭈우욱! 가래떡이 끝없이 늘어난다.
+AP 배율 ROGUE/CUTTHROAT GrilledRicecake 공격 x1.01 받는 피해 x1.0 회피 x1.0 방어 1.13→5.62 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] ++ 당신은 처형인의 리본을(를) 장검에 부착했다.
+[GAME] ** 당신은 에너지로 가득 찼다!
+AP 배율 ROGUE/CUTTHROAT PotionOfHaste 공격 x0.95 받는 피해 x1.0 회피 x1.0 방어 1.08→1.02 이동 x3.0 버프 Haste
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] @@ 배지 획득: 베테랑 미식가
+AP 배율 ROGUE/CUTTHROAT PhantomMeat 공격 x1.11 받는 피해 x1.0 회피 x1.0 방어 1.13→20.92 이동 x1.0 버프 Barkskin Invisibility Talent$ProtectiveShadowsTracker ArtifactRecharge
+AP 모두 겹치기 ROGUE/CUTTHROAT [ScallionChicken, SteakKit, PajeonKit, GalbiKit, PeanutBread, PotionOfStamina, BeefJerky, SoyMilk, Truffles, PotionOfEarthenArmor, Pineapple, EnergyDrink, MixedNuts, PizzaBread, CaramelPopcorn, ReversalTonic, SoboroBread, JackpotCocktail, GrilledRicecake, PotionOfHaste, PhantomMeat]
+[GAME] 아삭! 알싸한 파가 치킨의 기름기를 싹 잡아 준다.
+[GAME] 겉은 바삭하고 속은 촉촉하다. 당신은 스스로에게 박수를 보냈다!
+[GAME] 지글지글... 당신은 해물파전의 바삭한 가장자리부터 뜯어 먹었다!
+[GAME] 살이 뼈에서 스르르 떨어진다! 온몸에 힘이 솟는다!
+[GAME] 고소하다! 땅콩이 오도독 씹힌다.
+[GAME] 질겅질겅... 익숙한 맛이다. 투지가 솟는다!
+[GAME] 구수하고 든든하다. 손까지 따뜻해진다.
+[GAME] 당신은 트러플을 입안에서 천천히 녹였다. 심장이 두근거린다!
+[GAME] 당신은 파인애플을 손질했다. 껍질과 싸우는 것이 더 힘들었다.
+[GAME] 톡 쏘는 액체가 목구멍을 타고 넘어갔다!
+[GAME] @@ 배지 획득: 마스터 미식가
+[GAME] ++ 당신은 심장이 거세게 뛰는 것을 느꼈다!
+[GAME] 고소하다. 역시 땅콩만 남았다.
+[GAME] 이것은 빵인가, 피자인가. 당신은 고민하는 사이에 다 먹어 버렸다.
+[GAME] 당신은 캐러멜이 가장 많이 묻은 것부터 골라 먹었다.
+[GAME] 부스러기가 갑옷 틈으로 들어갔다. 그래도 고소하다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 쭈우욱! 가래떡이 끝없이 늘어난다.
+[GAME] ** 당신은 에너지로 가득 찼다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] @@ 배지 획득: 수많은 색깔
+AP 모두 겹침 ROGUE/CUTTHROAT 공격 x2.0 받는 피해 x1.0 회피 x1.0 방어 0.98→19.48 이동 x18.0 버프 Barkskin WellFed ArtifactRecharge Stamina Barkskin EnergyRush Adrenaline Haste Invisibility Talent$ProtectiveShadowsTracker
+AP 판 13 ROGUE 도전 384
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 베테랑 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 마스터 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 최고의 탐험가
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 당신의 방어구가 변화함에 따라, 왕관은 밝게 빛나다가 산산조각나 버렸다!
+[GAME] @@ 던전의 4층으로 돌아왔다.
+[GAME] ** 이 층엔 많은 비밀이 숨겨져 있는 것 같다...
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] 이 빵은 폭신하고 고소했다!
+[GAME] @@ 배지 해금: 성직자 해금! (아이템 하나에 깃든 저주를 완전히 정화하여 성직자 해금)
+[GAME] ++ 아이템이 깨끗한 빛으로 빛나면서 사악한 에너지가 사라졌다!
+[GAME] 당신은 현재 층의 구조를 알게 되었다.
+[GAME] 당신은 붕어빵을 꼬리부터 먹었다. 슈크림이 주르륵 흘렀다!
+[GAME] 톡! 새우 살이 탱글탱글하다.
+[GAME] 폭신! 몸까지 가벼워지는 기분이다.
+[GAME] 당신은 빵을 갈라 크림을 고르게 펴 발랐다.
+[GAME] 당신은 감자튀김을 한 움큼씩 집어 먹었다!
+[GAME] 입안에서 사르르 녹는다. 발이 바닥에서 떨어진다!
+[GAME] ** 이 아이템은 영화관의 상영관 안에서만 사용할 수 있다.
+[GAME] 칩이 번쩍이며 당신을 계단 앞으로 순간이동시켰다.
+[GAME] 당신은 트러플을 입안에서 천천히 녹였다. 심장이 두근거린다!
+AP 배율 ROGUE/ASSASSIN Truffles 공격 x0.96 받는 피해 x1.0 회피 x1.0 방어 0.93→0.97 이동 x2.0 버프 Adrenaline ArtifactRecharge
+[GAME] 당신은 파인애플을 손질했다. 껍질과 싸우는 것이 더 힘들었다.
+AP 배율 ROGUE/ASSASSIN Pineapple 공격 x1.04 받는 피해 x1.0 회피 x1.0 방어 1.02→8.02 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] ** 당신은 에너지로 가득 찼다!
+AP 배율 ROGUE/ASSASSIN PotionOfHaste 공격 x0.96 받는 피해 x1.0 회피 x1.0 방어 0.77→1.08 이동 x3.0 버프 Haste
+AP 배율 ROGUE/ASSASSIN ReversalTonic 공격 x0.91 받는 피해 x0.75 회피 x1.0 방어 1.08→1.0 이동 x1.0 버프 ReversalTonic$Guard
+[GAME] 당신은 상처에 반창고를 붙였다.
+[GAME] 고소하다! 땅콩이 오도독 씹힌다.
+[GAME] @@ 배지 획득: 초보 미식가
+AP 배율 ROGUE/ASSASSIN PeanutBread 공격 x0.98 받는 피해 x1.0 회피 x1.0 방어 0.87→6.42 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] 이 음식은 매우 맛있었다!
+AP 배율 ROGUE/ASSASSIN JackpotCocktail 공격 x1.0 받는 피해 x1.0 회피 x1.0 방어 1.03→0.85 이동 x2.0 버프 Adrenaline ArtifactRecharge
+[GAME] 상태 회복!
+[GAME] 이 음식은 매우 맛있었다!
+AP 배율 ROGUE/ASSASSIN PotionOfStamina 공격 x0.96 받는 피해 x1.0 회피 x1.0 방어 0.95→0.92 이동 x1.5 버프 Stamina
+[GAME] 고소하다. 역시 땅콩만 남았다.
+AP 배율 ROGUE/ASSASSIN MixedNuts 공격 x0.99 받는 피해 x1.0 회피 x1.0 방어 0.98→6.93 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] 질겅질겅... 익숙한 맛이다. 투지가 솟는다!
+AP 배율 ROGUE/ASSASSIN BeefJerky 공격 x0.95 받는 피해 x1.0 회피 x1.0 방어 0.93→0.98 이동 x2.0 버프 Adrenaline ArtifactRecharge
+[GAME] 지글지글... 당신은 해물파전의 바삭한 가장자리부터 뜯어 먹었다!
+AP 배율 ROGUE/ASSASSIN PajeonKit 공격 x1.13 받는 피해 x1.0 회피 x1.0 방어 1.02→8.13 이동 x1.0 버프 Barkskin WellFed
+[GAME] 쭈우욱! 가래떡이 끝없이 늘어난다.
+AP 배율 ROGUE/ASSASSIN GrilledRicecake 공격 x0.93 받는 피해 x1.0 회피 x1.0 방어 0.95→5.53 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] ++ 4! 당신의 발걸음이 빨라졌다.
+AP 배율 ROGUE/ASSASSIN LuckyDie 공격 x0.97 받는 피해 x1.0 회피 x1.0 방어 1.2→1.03 이동 x3.0 버프 Haste
+[GAME] ++ 당신은 사냥꾼의 송곳니을(를) 장검에 부착했다.
+[GAME] 당신은 눈 깜짝할 사이에 이 층의 다른 지역으로 이동했다.
+[GAME] 이 음식은 매우 맛있었다!
+AP 배율 ROGUE/ASSASSIN PhantomMeat 공격 x1.13 받는 피해 x1.0 회피 x1.0 방어 1.15→20.65 이동 x1.0 버프 Barkskin Invisibility Preparation Talent$ProtectiveShadowsTracker ArtifactRecharge Talent$BountyHunterTracker
+[GAME] 이 음식은 바삭하고 고소했다!
+[GAME] 쓰다! 흐릿하던 머릿속이 거짓말처럼 맑아졌다.
+[GAME] 톡 쏘는 액체가 목구멍을 타고 넘어갔다!
+[GAME] @@ 배지 획득: 능숙한 미식가
+[GAME] ++ 당신은 심장이 거세게 뛰는 것을 느꼈다!
+AP 배율 ROGUE/ASSASSIN EnergyDrink 공격 x2.02 받는 피해 x1.0 회피 x1.0 방어 1.08→1.07 이동 x2.0 버프 EnergyRush ArtifactRecharge
+[GAME] ++ 당신은 행운의 깃털을(를) 장검에 부착했다.
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 부스러기가 갑옷 틈으로 들어갔다. 그래도 고소하다!
+AP 배율 ROGUE/ASSASSIN SoboroBread 공격 x1.0 받는 피해 x1.0 회피 x1.0 방어 0.98→6.65 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] 당신은 캐러멜이 가장 많이 묻은 것부터 골라 먹었다.
+AP 배율 ROGUE/ASSASSIN CaramelPopcorn 공격 x0.88 받는 피해 x1.0 회피 x1.0 방어 1.07→0.83 이동 x3.0 버프 Haste ArtifactRecharge
+[GAME] 살이 뼈에서 스르르 떨어진다! 온몸에 힘이 솟는다!
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+AP 배율 ROGUE/ASSASSIN GalbiKit 공격 x0.99 받는 피해 x1.0 회피 x1.0 방어 0.92→1.07 이동 x2.0 버프 Adrenaline
+[GAME] ++ 힘이 솟아난다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 겉은 바삭하고 속은 촉촉하다. 당신은 스스로에게 박수를 보냈다!
+AP 배율 ROGUE/ASSASSIN SteakKit 공격 x0.99 받는 피해 x1.0 회피 x1.0 방어 0.93→1.03 이동 x2.0 버프 Adrenaline
+[GAME] ++ 당신은 피의 매듭을(를) 장검에 부착했다.
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 당신은 갑옷의 틈새에 테이프를 감았다. 왠지 든든하다.
+[GAME] ++ 당신은 깃털과도 같이 가벼워짐을 느낀다!
+[GAME] ++ 당신은 서리 방울을(를) 장검에 부착했다.
+AP 배율 ROGUE/ASSASSIN PotionOfEarthenArmor 공격 x1.1 받는 피해 x1.0 회피 x1.0 방어 0.92→6.78 이동 x1.0 버프 Barkskin
+[GAME] 이것은 빵인가, 피자인가. 당신은 고민하는 사이에 다 먹어 버렸다.
+AP 배율 ROGUE/ASSASSIN PizzaBread 공격 x1.0 받는 피해 x1.0 회피 x1.0 방어 0.98→0.98 이동 x2.0 버프 Adrenaline ArtifactRecharge
+[GAME] 구수하고 든든하다. 손까지 따뜻해진다.
+AP 배율 ROGUE/ASSASSIN SoyMilk 공격 x1.11 받는 피해 x1.0 회피 x1.0 방어 1.0→5.92 이동 x1.0 버프 Barkskin ArtifactRecharge
+AP 모두 겹치기 ROGUE/ASSASSIN [Truffles, Pineapple, PotionOfHaste, ReversalTonic, PeanutBread, JackpotCocktail, PotionOfStamina, MixedNuts, BeefJerky, PajeonKit, GrilledRicecake, LuckyDie, PhantomMeat, EnergyDrink, SoboroBread, CaramelPopcorn, GalbiKit, SteakKit, PotionOfEarthenArmor, PizzaBread, SoyMilk]
+[GAME] 당신은 트러플을 입안에서 천천히 녹였다. 심장이 두근거린다!
+[GAME] @@ 배지 획득: 베테랑 미식가
+[GAME] 당신은 파인애플을 손질했다. 껍질과 싸우는 것이 더 힘들었다.
+[GAME] ** 당신은 에너지로 가득 찼다!
+[GAME] 고소하다! 땅콩이 오도독 씹힌다.
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] @@ 배지 획득: 초보 몬스터 사냥꾼
+[GAME] 고소하다. 역시 땅콩만 남았다.
+[GAME] 질겅질겅... 익숙한 맛이다. 투지가 솟는다!
+[GAME] 지글지글... 당신은 해물파전의 바삭한 가장자리부터 뜯어 먹었다!
+[GAME] 쭈우욱! 가래떡이 끝없이 늘어난다.
+[GAME] ++ 2! 상처가 아물기 시작한다.
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 톡 쏘는 액체가 목구멍을 타고 넘어갔다!
+[GAME] @@ 배지 획득: 수많은 색깔
+[GAME] ++ 당신은 심장이 거세게 뛰는 것을 느꼈다!
+[GAME] 부스러기가 갑옷 틈으로 들어갔다. 그래도 고소하다!
+[GAME] @@ 배지 획득: 마스터 미식가
+[GAME] 당신은 캐러멜이 가장 많이 묻은 것부터 골라 먹었다.
+[GAME] 살이 뼈에서 스르르 떨어진다! 온몸에 힘이 솟는다!
+[GAME] 겉은 바삭하고 속은 촉촉하다. 당신은 스스로에게 박수를 보냈다!
+[GAME] ** 당신은 약해진 기분이 든다!
+[GAME] ** 연약해진 느낌이 들었다!
+[GAME] ** 기운이 빠져나가며 온몸이 무거워졌다...
+[GAME] 이것은 빵인가, 피자인가. 당신은 고민하는 사이에 다 먹어 버렸다.
+[GAME] 구수하고 든든하다. 손까지 따뜻해진다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] @@ 배지 획득: 능숙한 몬스터 사냥꾼
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+AP 모두 겹침 ROGUE/ASSASSIN 공격 x3698.57 받는 피해 x1.0 회피 x1.0 방어 0.95→12.77 이동 x3.0 버프 Barkskin Stamina WellFed Invisibility Preparation Talent$ProtectiveShadowsTracker Adrenaline ArtifactRecharge Talent$BountyHunterTracker
+AP 판 14 ROGUE 도전 0
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 베테랑 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 마스터 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 최고의 탐험가
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 당신의 방어구가 변화함에 따라, 왕관은 밝게 빛나다가 산산조각나 버렸다!
+[GAME] @@ 던전의 4층으로 돌아왔다.
+[GAME] ++ 당신은 이 층 어딘가에 숨겨진 방이 존재함을 확신했다.
+[GAME] ** 이 층엔 많은 비밀이 숨겨져 있는 것 같다...
+[GAME] 온몸에 수분이 퍼진다!
+[GAME] 맵다! 당신은 물을 같이 사지 않은 것을 후회했다.
+[GAME] ++ 당신은 처형인의 리본을(를) 피스톤 건틀릿에 부착했다.
+[GAME] 겉은 바삭하고 속은 뜨끈하다!
+[GAME] 당신은 달걀 샌드위치를 베어 물었다. 뒤쪽은 조금 허전하다.
+[GAME] ** 당신은 마비되었다!
+[GAME] 점이 찍힌 것이 고기였다. 이번에는 제대로 골랐다!
+[GAME] 당신은 화끈거리는 곳에 연고를 발랐다.
+[GAME] 마늘 향이 온몸을 감싼다. 웬만한 독기는 범접도 못 할 것 같다!
+[GAME] ++ 당신은 행운의 깃털을(를) 혼잡한 환도에 부착했다.
+[GAME] 당신은 감자튀김을 한 움큼씩 집어 먹었다!
+[GAME] 폭신하다! ...목이 멘다.
+[GAME] @@ 배지 획득: 초보 몬스터 사냥꾼
+[GAME] 이 우유는 달콤하고 시원했다!
+[GAME] 당신은 턱이 빠질 뻔했지만 결국 해냈다!
+[GAME] @@ 배지 획득: 초보 미식가
+[GAME] 껍질을 까는 재미가 있다.
+[GAME] 부스러기가 갑옷 틈으로 들어갔다. 그래도 고소하다!
+AP 배율 ROGUE/FREERUNNER SoboroBread 공격 x0.99 받는 피해 x1.0 회피 x1.0 방어 0.87→7.1 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] ++ 당신은 칩 펜던트을(를) 혼잡한 환도에 부착했다.
+[GAME] 당신은 손이 투명해지는 것을 보았다!
+[GAME] 겉은 바삭하고 속은 촉촉하다. 당신은 스스로에게 박수를 보냈다!
+AP 배율 ROGUE/FREERUNNER SteakKit 공격 x0.9 받는 피해 x1.0 회피 x1.0 방어 0.97→0.95 이동 x2.0 버프 Adrenaline
+[GAME] ++ 당신은 깃털과도 같이 가벼워짐을 느낀다!
+AP 배율 ROGUE/FREERUNNER ReversalTonic 공격 x1.1 받는 피해 x0.75 회피 x1.0 방어 1.12→1.05 이동 x1.0 버프 ReversalTonic$Guard Momentum
+AP 배율 ROGUE/FREERUNNER PotionOfStamina 공격 x1.04 받는 피해 x1.0 회피 x1.0 방어 0.93→0.95 이동 x1.5 버프 Stamina
+[GAME] 이것은 빵인가, 피자인가. 당신은 고민하는 사이에 다 먹어 버렸다.
+AP 배율 ROGUE/FREERUNNER PizzaBread 공격 x0.96 받는 피해 x1.0 회피 x1.0 방어 0.95→0.95 이동 x2.0 버프 Adrenaline ArtifactRecharge
+[GAME] 살이 뼈에서 스르르 떨어진다! 온몸에 힘이 솟는다!
+AP 배율 ROGUE/FREERUNNER GalbiKit 공격 x0.98 받는 피해 x1.0 회피 x1.0 방어 0.97→1.02 이동 x2.0 버프 Adrenaline
+[GAME] ** 이 아이템은 영화관의 상영관 안에서만 사용할 수 있다.
+[GAME] ++ 1! 금화 몇 개가 굴러 나왔다.
+AP 배율 ROGUE/FREERUNNER PotionOfEarthenArmor 공격 x0.94 받는 피해 x1.0 회피 x1.0 방어 1.05→7.0 이동 x1.0 버프 Barkskin
+[GAME] 쭈우욱! 가래떡이 끝없이 늘어난다.
+AP 배율 ROGUE/FREERUNNER GrilledRicecake 공격 x0.99 받는 피해 x1.0 회피 x1.0 방어 0.92→6.27 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] ++ 당신은 서리 방울을(를) 장검에 부착했다.
+[GAME] ++ 당신은 피의 매듭을(를) 혼잡한 환도에 부착했다.
+[GAME] ++ 힘이 솟아난다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 고소하다! 땅콩이 오도독 씹힌다.
+AP 배율 ROGUE/FREERUNNER PeanutBread 공격 x0.97 받는 피해 x1.0 회피 x1.0 방어 1.05→5.95 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] 당신은 갑옷의 틈새에 테이프를 감았다. 왠지 든든하다.
+[GAME] 당신은 트러플을 입안에서 천천히 녹였다. 심장이 두근거린다!
+[GAME] @@ 배지 획득: 능숙한 미식가
+AP 배율 ROGUE/FREERUNNER Truffles 공격 x1.0 받는 피해 x1.0 회피 x1.0 방어 1.05→1.03 이동 x2.0 버프 Adrenaline ArtifactRecharge
+[GAME] 지글지글... 당신은 해물파전의 바삭한 가장자리부터 뜯어 먹었다!
+AP 배율 ROGUE/FREERUNNER PajeonKit 공격 x0.92 받는 피해 x1.0 회피 x1.0 방어 0.97→7.8 이동 x1.0 버프 Barkskin WellFed
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 당신은 상처에 반창고를 붙였다.
+[GAME] 질겅질겅... 익숙한 맛이다. 투지가 솟는다!
+AP 배율 ROGUE/FREERUNNER BeefJerky 공격 x1.0 받는 피해 x1.0 회피 x1.0 방어 0.95→1.07 이동 x2.0 버프 Adrenaline ArtifactRecharge
+[GAME] 톡 쏘는 액체가 목구멍을 타고 넘어갔다!
+[GAME] ++ 당신은 심장이 거세게 뛰는 것을 느꼈다!
+AP 배율 ROGUE/FREERUNNER EnergyDrink 공격 x2.03 받는 피해 x1.0 회피 x1.0 방어 1.08→1.02 이동 x2.0 버프 EnergyRush ArtifactRecharge
+[GAME] ** 당신은 에너지로 가득 찼다!
+AP 배율 ROGUE/FREERUNNER PotionOfHaste 공격 x1.02 받는 피해 x1.0 회피 x1.0 방어 1.1→1.05 이동 x3.0 버프 Haste
+[GAME] 쓰다! 흐릿하던 머릿속이 거짓말처럼 맑아졌다.
+[GAME] 이 음식은 바삭하고 고소했다!
+[GAME] 고소하다. 역시 땅콩만 남았다.
+AP 배율 ROGUE/FREERUNNER MixedNuts 공격 x0.99 받는 피해 x1.0 회피 x1.0 방어 0.92→7.55 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] ++ 당신은 숫돌 조각을(를) 장검에 부착했다.
+[GAME] 구수하고 든든하다. 손까지 따뜻해진다.
+AP 배율 ROGUE/FREERUNNER SoyMilk 공격 x1.03 받는 피해 x1.0 회피 x1.0 방어 1.03→5.45 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] 당신의 기분이 나아졌다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 당신은 파인애플을 손질했다. 껍질과 싸우는 것이 더 힘들었다.
+[GAME] @@ 배지 획득: 베테랑 미식가
+AP 배율 ROGUE/FREERUNNER Pineapple 공격 x1.02 받는 피해 x1.0 회피 x1.0 방어 0.95→7.13 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] 당신은 캐러멜이 가장 많이 묻은 것부터 골라 먹었다.
+AP 배율 ROGUE/FREERUNNER CaramelPopcorn 공격 x0.95 받는 피해 x1.0 회피 x1.0 방어 0.93→0.98 이동 x3.0 버프 Haste ArtifactRecharge
+[GAME] 이 음식은 매우 맛있었다!
+AP 배율 ROGUE/FREERUNNER JackpotCocktail 공격 x1.06 받는 피해 x1.0 회피 x1.0 방어 0.87→1.03 이동 x2.0 버프 Adrenaline ArtifactRecharge
+[GAME] ++ 당신은 사냥꾼의 송곳니을(를) 장검에 부착했다.
+[GAME] 칩이 번쩍이며 당신을 계단 앞으로 순간이동시켰다.
+[GAME] 이 음식은 매우 맛있었다!
+AP 배율 ROGUE/FREERUNNER PhantomMeat 공격 x0.95 받는 피해 x1.0 회피 x1.0 방어 0.97→19.32 이동 x1.0 버프 Barkskin Invisibility Talent$ProtectiveShadowsTracker ArtifactRecharge
+AP 모두 겹치기 ROGUE/FREERUNNER [SoboroBread, SteakKit, ReversalTonic, PotionOfStamina, PizzaBread, GalbiKit, PotionOfEarthenArmor, GrilledRicecake, PeanutBread, Truffles, PajeonKit, BeefJerky, EnergyDrink, PotionOfHaste, MixedNuts, SoyMilk, Pineapple, CaramelPopcorn, JackpotCocktail, PhantomMeat]
+[GAME] 부스러기가 갑옷 틈으로 들어갔다. 그래도 고소하다!
+[GAME] 겉은 바삭하고 속은 촉촉하다. 당신은 스스로에게 박수를 보냈다!
+[GAME] 이것은 빵인가, 피자인가. 당신은 고민하는 사이에 다 먹어 버렸다.
+[GAME] 살이 뼈에서 스르르 떨어진다! 온몸에 힘이 솟는다!
+[GAME] 쭈우욱! 가래떡이 끝없이 늘어난다.
+[GAME] 고소하다! 땅콩이 오도독 씹힌다.
+[GAME] 당신은 트러플을 입안에서 천천히 녹였다. 심장이 두근거린다!
+[GAME] @@ 배지 획득: 마스터 미식가
+[GAME] 지글지글... 당신은 해물파전의 바삭한 가장자리부터 뜯어 먹었다!
+[GAME] 질겅질겅... 익숙한 맛이다. 투지가 솟는다!
+[GAME] 톡 쏘는 액체가 목구멍을 타고 넘어갔다!
+[GAME] ++ 당신은 심장이 거세게 뛰는 것을 느꼈다!
+[GAME] 당신은 캐러멜이 가장 많이 묻은 것부터 골라 먹었다.
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] @@ 배지 획득: 수많은 색깔
+AP 모두 겹침 ROGUE/FREERUNNER 공격 x1.96 받는 피해 x1.0 회피 x1.0 방어 1.03→19.35 이동 x9.0 버프 Stamina Barkskin Barkskin WellFed ArtifactRecharge EnergyRush Momentum Haste Invisibility Talent$ProtectiveShadowsTracker
+AP 판 15 ROGUE 도전 912
+[GAME] @@ 당신은 던전의 25층으로 올라왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 베테랑 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 마스터 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 최고의 탐험가
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 당신의 방어구가 변화함에 따라, 왕관은 밝게 빛나다가 산산조각나 버렸다!
+[GAME] @@ 던전의 22층으로 돌아왔다.
+[GAME] ++ 당신은 이 층 어딘가에 숨겨진 방이 존재함을 확신했다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 시야 안의 빈 공간으로만 이동할 수 있다.
+[GAME] 아삭! 입안이 개운해졌다.
+[GAME] 후루룩... 유부가 머금은 국물이 입안에 퍼진다.
+[GAME] 당신은 막대사탕을 입에 물었다. 뭐든 할 수 있을 것 같다!
+[GAME] 당신은 어떻게든 다른 존재들의 생각을 느낄 수 있게 되었다!
+[GAME] 이 음식은 겉은 바삭하고 속은 촉촉했다!
+[GAME] 입안에 불향이 가득 퍼진다!
+[GAME] 후우, 후우... 당신은 호빵을 갈라 김을 식혀 가며 먹었다.
+[GAME] 당신은 국물을 두 번 더 받아 마셨다. 언 손이 풀린다.
+[GAME] ** 방어막이 당신을 감싼다!
+[GAME] 느끼하다... 너무나도 느끼하다. 다시는 배고프지 않을 것 같다.
+[GAME] @@ 배지 획득: 초보 보물 사냥꾼
+[GAME] 말랑말랑하다! 당신은 손목까지 흐른 과즙을 핥았다.
+[GAME] 당신은 눈 깜짝할 사이에 이 층의 다른 지역으로 이동했다.
+[GAME] @@ 배지 획득: 초보 몬스터 사냥꾼
+[GAME] ++ 당신은 깃털과도 같이 가벼워짐을 느낀다!
+[GAME] 당신은 파인애플을 손질했다. 껍질과 싸우는 것이 더 힘들었다.
+[GAME] @@ 배지 획득: 초보 미식가
+AP 배율 ROGUE/CUTTHROAT Pineapple 공격 x0.95 받는 피해 x1.0 회피 x1.0 방어 1.1→7.92 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] ** 당신은 에너지로 가득 찼다!
+AP 배율 ROGUE/CUTTHROAT PotionOfHaste 공격 x1.0 받는 피해 x1.0 회피 x1.0 방어 0.88→1.07 이동 x3.0 버프 Haste
+[GAME] ** 당신은 그곳으로 순간이동할 수 없다.
+[GAME] 톡 쏘는 액체가 목구멍을 타고 넘어갔다!
+[GAME] ++ 당신은 심장이 거세게 뛰는 것을 느꼈다!
+AP 배율 ROGUE/CUTTHROAT EnergyDrink 공격 x1.85 받는 피해 x1.0 회피 x1.0 방어 1.03→0.92 이동 x2.0 버프 EnergyRush ArtifactRecharge
+[GAME] 당신은 갑옷의 틈새에 테이프를 감았다. 왠지 든든하다.
+[GAME] 이 음식은 매우 맛있었다!
+AP 배율 ROGUE/CUTTHROAT PhantomMeat 공격 x1.18 받는 피해 x1.0 회피 x1.0 방어 0.87→20.97 이동 x1.0 버프 Barkskin Invisibility ArtifactRecharge
+AP 배율 ROGUE/CUTTHROAT ReversalTonic 공격 x1.01 받는 피해 x0.75 회피 x1.0 방어 1.1→0.95 이동 x1.0 버프 ReversalTonic$Guard
+[GAME] 쭈우욱! 가래떡이 끝없이 늘어난다.
+AP 배율 ROGUE/CUTTHROAT GrilledRicecake 공격 x0.98 받는 피해 x1.0 회피 x1.0 방어 1.02→6.28 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 쓰다! 흐릿하던 머릿속이 거짓말처럼 맑아졌다.
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 살이 뼈에서 스르르 떨어진다! 온몸에 힘이 솟는다!
+AP 배율 ROGUE/CUTTHROAT GalbiKit 공격 x0.93 받는 피해 x1.0 회피 x1.0 방어 1.02→0.93 이동 x2.0 버프 Adrenaline
+AP 배율 ROGUE/CUTTHROAT PotionOfStamina 공격 x1.01 받는 피해 x1.0 회피 x1.0 방어 1.0→0.88 이동 x1.5 버프 Stamina
+[GAME] 이 음식은 바삭하고 고소했다!
+[GAME] ++ 당신은 숫돌 조각을(를) 장검에 부착했다.
+[GAME] 부스러기가 갑옷 틈으로 들어갔다. 그래도 고소하다!
+AP 배율 ROGUE/CUTTHROAT SoboroBread 공격 x0.92 받는 피해 x1.0 회피 x1.0 방어 1.07→7.27 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] ++ 당신은 행운의 깃털을(를) 장검에 부착했다.
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] @@ 배지 획득: 능숙한 미식가
+[GAME] ** 이 아이템은 영화관의 상영관 안에서만 사용할 수 있다.
+[GAME] 지글지글... 당신은 해물파전의 바삭한 가장자리부터 뜯어 먹었다!
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+AP 배율 ROGUE/CUTTHROAT PajeonKit 공격 x0.95 받는 피해 x1.0 회피 x1.0 방어 0.97→8.27 이동 x1.0 버프 Barkskin WellFed
+[GAME] ++ 힘이 솟아난다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 이것은 빵인가, 피자인가. 당신은 고민하는 사이에 다 먹어 버렸다.
+AP 배율 ROGUE/CUTTHROAT PizzaBread 공격 x1.01 받는 피해 x1.0 회피 x1.0 방어 0.93→0.98 이동 x2.0 버프 Adrenaline ArtifactRecharge
+[GAME] 겉은 바삭하고 속은 촉촉하다. 당신은 스스로에게 박수를 보냈다!
+AP 배율 ROGUE/CUTTHROAT SteakKit 공격 x1.03 받는 피해 x1.0 회피 x1.0 방어 0.83→0.98 이동 x2.0 버프 Adrenaline
+[GAME] 고소하다! 땅콩이 오도독 씹힌다.
+AP 배율 ROGUE/CUTTHROAT PeanutBread 공격 x1.02 받는 피해 x1.0 회피 x1.0 방어 1.05→6.37 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] ++ 당신은 서리 방울을(를) 장검에 부착했다.
+[GAME] 당신은 트러플을 입안에서 천천히 녹였다. 심장이 두근거린다!
+AP 배율 ROGUE/CUTTHROAT Truffles 공격 x1.01 받는 피해 x1.0 회피 x1.0 방어 1.02→0.87 이동 x2.0 버프 Adrenaline ArtifactRecharge
+AP 배율 ROGUE/CUTTHROAT PotionOfEarthenArmor 공격 x0.96 받는 피해 x1.0 회피 x1.0 방어 1.05→7.28 이동 x1.0 버프 Barkskin
+[GAME] 고소하다. 역시 땅콩만 남았다.
+AP 배율 ROGUE/CUTTHROAT MixedNuts 공격 x0.98 받는 피해 x1.0 회피 x1.0 방어 1.15→6.58 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] 구수하고 든든하다. 손까지 따뜻해진다.
+AP 배율 ROGUE/CUTTHROAT SoyMilk 공격 x0.98 받는 피해 x1.0 회피 x1.0 방어 0.97→6.03 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] ++ 당신은 처형인의 리본을(를) 장검에 부착했다.
+[GAME] ++ 당신은 피의 매듭을(를) 장검에 부착했다.
+[GAME] 당신은 상처에 반창고를 붙였다.
+[GAME] 이 음식은 매우 맛있었다!
+AP 배율 ROGUE/CUTTHROAT JackpotCocktail 공격 x0.98 받는 피해 x1.0 회피 x1.0 방어 1.07→1.02 이동 x2.0 버프 Adrenaline ArtifactRecharge SwarmIntelTracker
+[GAME] 당신은 캐러멜이 가장 많이 묻은 것부터 골라 먹었다.
+[GAME] @@ 배지 획득: 베테랑 미식가
+AP 배율 ROGUE/CUTTHROAT CaramelPopcorn 공격 x1.02 받는 피해 x1.0 회피 x1.0 방어 1.02→0.85 이동 x3.0 버프 Haste ArtifactRecharge SwarmIntelTracker
+[GAME] ++ 1! 금화 몇 개가 굴러 나왔다.
+[GAME] ++ 당신은 칩 펜던트을(를) 장검에 부착했다.
+[GAME] 질겅질겅... 익숙한 맛이다. 투지가 솟는다!
+AP 배율 ROGUE/CUTTHROAT BeefJerky 공격 x1.11 받는 피해 x1.0 회피 x1.0 방어 1.0→1.05 이동 x2.0 버프 Adrenaline ArtifactRecharge SwarmIntelTracker
+AP 모두 겹치기 ROGUE/CUTTHROAT [Pineapple, PotionOfHaste, EnergyDrink, PhantomMeat, ReversalTonic, GrilledRicecake, GalbiKit, PotionOfStamina, SoboroBread, PajeonKit, PizzaBread, SteakKit, PeanutBread, Truffles, PotionOfEarthenArmor, MixedNuts, SoyMilk, JackpotCocktail, CaramelPopcorn, BeefJerky]
+[GAME] 당신은 파인애플을 손질했다. 껍질과 싸우는 것이 더 힘들었다.
+[GAME] ** 당신은 에너지로 가득 찼다!
+[GAME] 톡 쏘는 액체가 목구멍을 타고 넘어갔다!
+[GAME] ++ 당신은 심장이 거세게 뛰는 것을 느꼈다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 쭈우욱! 가래떡이 끝없이 늘어난다.
+[GAME] 살이 뼈에서 스르르 떨어진다! 온몸에 힘이 솟는다!
+[GAME] ** 당신은 약해진 기분이 든다!
+[GAME] ** 연약해진 느낌이 들었다!
+[GAME] ** 기운이 빠져나가며 온몸이 무거워졌다...
+[GAME] 부스러기가 갑옷 틈으로 들어갔다. 그래도 고소하다!
+[GAME] @@ 배지 획득: 수많은 색깔
+[GAME] 지글지글... 당신은 해물파전의 바삭한 가장자리부터 뜯어 먹었다!
+[GAME] 이것은 빵인가, 피자인가. 당신은 고민하는 사이에 다 먹어 버렸다.
+[GAME] 겉은 바삭하고 속은 촉촉하다. 당신은 스스로에게 박수를 보냈다!
+[GAME] @@ 배지 획득: 마스터 미식가
+[GAME] 고소하다! 땅콩이 오도독 씹힌다.
+[GAME] 당신은 트러플을 입안에서 천천히 녹였다. 심장이 두근거린다!
+[GAME] 고소하다. 역시 땅콩만 남았다.
+[GAME] 구수하고 든든하다. 손까지 따뜻해진다.
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 당신은 캐러멜이 가장 많이 묻은 것부터 골라 먹었다.
+[GAME] 질겅질겅... 익숙한 맛이다. 투지가 솟는다!
+AP 모두 겹침 ROGUE/CUTTHROAT 공격 x1.01 받는 피해 x1.0 회피 x1.0 방어 1.13→7.43 이동 x9.0 버프 Barkskin SwarmIntelTracker Stamina WellFed ArtifactRecharge Barkskin Adrenaline Haste
+AP 판 16 ROGUE 도전 912
+[GAME] @@ 당신은 던전의 25층으로 올라왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 베테랑 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 마스터 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 최고의 탐험가
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 당신의 방어구가 변화함에 따라, 왕관은 밝게 빛나다가 산산조각나 버렸다!
+[GAME] @@ 배지 해금: 베테랑 인챈터 (강화 수치 9레벨 이상 도달)
+[GAME] @@ 던전의 23층으로 돌아왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] 쫀득! 당신은 떡꼬치의 양념을 입가에 묻혔다.
+AP 배율 ROGUE/ASSASSIN ReversalTonic 공격 x1.03 받는 피해 x0.75 회피 x1.0 방어 1.08→1.1 이동 x1.0 버프 ReversalTonic$Guard
+[GAME] 오독! 턱에 힘이 들어간다.
+[GAME] 이 고구마는 뜨겁고 달콤했다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 당신은 붕어빵을 꼬리부터 먹었다. 슈크림이 주르륵 흘렀다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ++ 당신은 깃털과도 같이 가벼워짐을 느낀다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 말하지 않아도 알 것 같은 맛이다.
+[GAME] 맵다! 당신은 물을 같이 사지 않은 것을 후회했다.
+[GAME] 당신은 갑옷의 틈새에 테이프를 감았다. 왠지 든든하다.
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 쭈욱! 당신은 치즈를 팔 길이만큼 늘였다.
+[GAME] 당신은 블루베리를 한 줌 털어 넣었다. 눈이 밝아진 것 같다!
+[GAME] @@ 배지 획득: 초보 미식가
+[GAME] 쭈욱! 치즈가 끝도 없이 늘어난다.
+[GAME] 마늘 향이 온몸을 감싼다. 웬만한 독기는 범접도 못 할 것 같다!
+[GAME] 당신은 치즈를 실처럼 가늘게 찢는 데에 온 정신을 쏟았다.
+AP 배율 ROGUE/ASSASSIN PotionOfStamina 공격 x0.95 받는 피해 x1.0 회피 x1.0 방어 0.97→1.07 이동 x1.5 버프 Stamina
+[GAME] ++ 당신은 행운의 깃털을(를) 장검에 부착했다.
+[GAME] 톡 쏘는 액체가 목구멍을 타고 넘어갔다!
+[GAME] ++ 당신은 심장이 거세게 뛰는 것을 느꼈다!
+AP 배율 ROGUE/ASSASSIN EnergyDrink 공격 x2.04 받는 피해 x1.0 회피 x1.0 방어 0.85→1.02 이동 x2.0 버프 EnergyRush ArtifactRecharge
+[GAME] 당신은 트러플을 입안에서 천천히 녹였다. 심장이 두근거린다!
+AP 배율 ROGUE/ASSASSIN Truffles 공격 x0.98 받는 피해 x1.0 회피 x1.0 방어 1.03→0.92 이동 x2.0 버프 Adrenaline ArtifactRecharge
+[GAME] 이것은 빵인가, 피자인가. 당신은 고민하는 사이에 다 먹어 버렸다.
+AP 배율 ROGUE/ASSASSIN PizzaBread 공격 x0.96 받는 피해 x1.0 회피 x1.0 방어 1.0→1.17 이동 x2.0 버프 Adrenaline ArtifactRecharge
+[GAME] ++ 당신은 칩 펜던트을(를) 장검에 부착했다.
+[GAME] 쓰다! 흐릿하던 머릿속이 거짓말처럼 맑아졌다.
+[GAME] 이 음식은 매우 맛있었다!
+AP 배율 ROGUE/ASSASSIN JackpotCocktail 공격 x1.08 받는 피해 x1.0 회피 x1.0 방어 1.07→1.1 이동 x2.0 버프 Adrenaline ArtifactRecharge
+[GAME] 구수하고 든든하다. 손까지 따뜻해진다.
+AP 배율 ROGUE/ASSASSIN SoyMilk 공격 x1.0 받는 피해 x1.0 회피 x1.0 방어 0.98→6.03 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] 고소하다! 땅콩이 오도독 씹힌다.
+[GAME] @@ 배지 획득: 능숙한 미식가
+AP 배율 ROGUE/ASSASSIN PeanutBread 공격 x1.05 받는 피해 x1.0 회피 x1.0 방어 0.95→6.65 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] ** 당신은 움직일 수 없다!
+[GAME] 이 음식은 매우 맛있었다!
+AP 배율 ROGUE/ASSASSIN PhantomMeat 공격 x1.1 받는 피해 x1.0 회피 x1.0 방어 1.0→19.03 이동 x1.0 버프 Barkskin Invisibility Preparation Talent$ProtectiveShadowsTracker ArtifactRecharge Talent$BountyHunterTracker
+[GAME] 겉은 바삭하고 속은 촉촉하다. 당신은 스스로에게 박수를 보냈다!
+AP 배율 ROGUE/ASSASSIN SteakKit 공격 x0.88 받는 피해 x1.0 회피 x1.0 방어 1.0→1.02 이동 x2.0 버프 Adrenaline
+[GAME] ++ 2! 상처가 아물기 시작한다.
+[GAME] 지글지글... 당신은 해물파전의 바삭한 가장자리부터 뜯어 먹었다!
+AP 배율 ROGUE/ASSASSIN PajeonKit 공격 x1.0 받는 피해 x1.0 회피 x1.0 방어 0.97→7.88 이동 x1.0 버프 Barkskin WellFed
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 쭈우욱! 가래떡이 끝없이 늘어난다.
+AP 배율 ROGUE/ASSASSIN GrilledRicecake 공격 x0.92 받는 피해 x1.0 회피 x1.0 방어 0.9→6.47 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] ++ 당신은 서리 방울을(를) 장검에 부착했다.
+[GAME] 당신은 상처에 반창고를 붙였다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] @@ 배지 획득: 초보 몬스터 사냥꾼
+[GAME] 고소하다. 역시 땅콩만 남았다.
+AP 배율 ROGUE/ASSASSIN MixedNuts 공격 x0.89 받는 피해 x1.0 회피 x1.0 방어 1.08→7.5 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] 부스러기가 갑옷 틈으로 들어갔다. 그래도 고소하다!
+AP 배율 ROGUE/ASSASSIN SoboroBread 공격 x1.03 받는 피해 x1.0 회피 x1.0 방어 1.0→6.2 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] 살이 뼈에서 스르르 떨어진다! 온몸에 힘이 솟는다!
+AP 배율 ROGUE/ASSASSIN GalbiKit 공격 x1.0 받는 피해 x1.0 회피 x1.0 방어 1.02→0.95 이동 x2.0 버프 Adrenaline
+[GAME] ++ 당신은 사냥꾼의 송곳니을(를) 장검에 부착했다.
+[GAME] 당신은 캐러멜이 가장 많이 묻은 것부터 골라 먹었다.
+AP 배율 ROGUE/ASSASSIN CaramelPopcorn 공격 x1.03 받는 피해 x1.0 회피 x1.0 방어 1.03→1.05 이동 x3.0 버프 Haste ArtifactRecharge
+[GAME] 질겅질겅... 익숙한 맛이다. 투지가 솟는다!
+[GAME] @@ 배지 획득: 베테랑 미식가
+AP 배율 ROGUE/ASSASSIN BeefJerky 공격 x0.95 받는 피해 x1.0 회피 x1.0 방어 0.97→0.93 이동 x2.0 버프 Adrenaline ArtifactRecharge
+[GAME] ** 당신은 에너지로 가득 찼다!
+AP 배율 ROGUE/ASSASSIN PotionOfHaste 공격 x1.15 받는 피해 x1.0 회피 x1.0 방어 0.97→1.02 이동 x3.0 버프 Haste
+[GAME] ++ 힘이 솟아난다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 칩이 번쩍이며 당신을 계단 앞으로 순간이동시켰다.
+[GAME] 당신의 기분이 나아졌다!
+[GAME] 이 음식은 매우 맛있었다!
+AP 배율 ROGUE/ASSASSIN PotionOfEarthenArmor 공격 x1.08 받는 피해 x1.0 회피 x1.0 방어 1.02→6.82 이동 x1.0 버프 Barkskin SwarmIntelTracker
+[GAME] 당신은 파인애플을 손질했다. 껍질과 싸우는 것이 더 힘들었다.
+AP 배율 ROGUE/ASSASSIN Pineapple 공격 x1.03 받는 피해 x1.0 회피 x1.0 방어 0.87→7.15 이동 x1.0 버프 Barkskin ArtifactRecharge SwarmIntelTracker
+[GAME] 이 음식은 바삭하고 고소했다!
+[GAME] ** 이 아이템은 영화관의 상영관 안에서만 사용할 수 있다.
+AP 모두 겹치기 ROGUE/ASSASSIN [ReversalTonic, PotionOfStamina, EnergyDrink, Truffles, PizzaBread, JackpotCocktail, SoyMilk, PeanutBread, PhantomMeat, SteakKit, PajeonKit, GrilledRicecake, MixedNuts, SoboroBread, GalbiKit, CaramelPopcorn, BeefJerky, PotionOfHaste, PotionOfEarthenArmor, Pineapple]
+[GAME] 톡 쏘는 액체가 목구멍을 타고 넘어갔다!
+[GAME] ++ 당신은 심장이 거세게 뛰는 것을 느꼈다!
+[GAME] 당신은 트러플을 입안에서 천천히 녹였다. 심장이 두근거린다!
+[GAME] 이것은 빵인가, 피자인가. 당신은 고민하는 사이에 다 먹어 버렸다.
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 구수하고 든든하다. 손까지 따뜻해진다.
+[GAME] 고소하다! 땅콩이 오도독 씹힌다.
+[GAME] @@ 배지 획득: 마스터 미식가
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] @@ 배지 획득: 수많은 색깔
+[GAME] 겉은 바삭하고 속은 촉촉하다. 당신은 스스로에게 박수를 보냈다!
+[GAME] ** 당신은 약해진 기분이 든다!
+[GAME] ** 연약해진 느낌이 들었다!
+[GAME] ** 기운이 빠져나가며 온몸이 무거워졌다...
+[GAME] 지글지글... 당신은 해물파전의 바삭한 가장자리부터 뜯어 먹었다!
+[GAME] 부스러기가 갑옷 틈으로 들어갔다. 그래도 고소하다!
+[GAME] 질겅질겅... 익숙한 맛이다. 투지가 솟는다!
+[GAME] ** 당신은 에너지로 가득 찼다!
+[GAME] 당신은 파인애플을 손질했다. 껍질과 싸우는 것이 더 힘들었다.
+AP 모두 겹침 ROGUE/ASSASSIN 공격 x1.95 받는 피해 x1.0 회피 x1.0 방어 0.98→12.05 이동 x9.0 버프 SwarmIntelTracker Stamina Barkskin Invisibility Preparation Talent$ProtectiveShadowsTracker WellFed ArtifactRecharge Adrenaline Haste Barkskin Talent$BountyHunterTracker
+AP 판 17 ROGUE 도전 16
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 베테랑 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 마스터 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 최고의 탐험가
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 당신의 방어구가 변화함에 따라, 왕관은 밝게 빛나다가 산산조각나 버렸다!
+[GAME] @@ 배지 해금: 마스터 연구자 (일지에 320개의 항목 작성)
+[GAME] @@ 던전의 3층으로 돌아왔다.
+[GAME] ** 시야 안의 빈 공간으로만 이동할 수 있다.
+[GAME] 당신은 귤을 까서 한 조각씩 먹었다. 눈이 번쩍 뜨인다!
+[GAME] 보글보글... 당신은 부대찌개를 국물까지 비웠다!
+[GAME] 찌잉! 머리가 얼어붙는 것 같다!
+[GAME] ++ 당신은 더 이상 강해질 순 없지만, 당신의 경험들은 당신에게 새로운 힘을 주었다!
+[GAME] 입안에서 사르르 녹는다. 발이 바닥에서 떨어진다!
+[GAME] 강력한 마법 에너지가 주문서를 찢고 나왔다!
+[GAME] ** 당신의 눈이 멀었다!
+[GAME] ** 당신은 약해진 기분이 든다!
+[GAME] 파삭! 설탕 옷이 깨지며 과즙이 터진다!
+AP 배율 ROGUE/FREERUNNER Tanghulu 공격 x0.9 받는 피해 x1.0 회피 x1.0 방어 0.92→1.05 이동 x3.0 버프 Haste ArtifactRecharge
+[GAME] 눈이 맑아지며 주변이 또렷하게 보인다.
+[GAME] 당신은 씨앗호떡을 씨앗 한 알까지 털어 먹었다!
+AP 배율 ROGUE/FREERUNNER SeedHotteok 공격 x1.02 받는 피해 x1.0 회피 x1.0 방어 0.93→0.97 이동 x1.5 버프 Stamina ArtifactRecharge
+[GAME] 당신은 꼭지까지 혼자 다 먹었다. 머리가 띵하다!
+[GAME] 폭신하다! ...목이 멘다.
+[GAME] 구수하고 든든하다. 손까지 따뜻해진다.
+AP 배율 ROGUE/FREERUNNER SoyMilk 공격 x1.08 받는 피해 x1.0 회피 x1.0 방어 1.05→5.55 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] 당신은 턱이 빠질 뻔했지만 결국 해냈다!
+[GAME] @@ 배지 획득: 초보 미식가
+[GAME] 말하지 않아도 알 것 같은 맛이다.
+[GAME] ++ 당신은 행운의 깃털을(를) 장검에 부착했다.
+[GAME] 당신은 트러플을 입안에서 천천히 녹였다. 심장이 두근거린다!
+AP 배율 ROGUE/FREERUNNER Truffles 공격 x1.06 받는 피해 x1.0 회피 x1.0 방어 1.07→0.95 이동 x2.0 버프 Adrenaline ArtifactRecharge
+[GAME] 달고 진한 커피가 졸음을 쫓아낸다.
+AP 배율 ROGUE/FREERUNNER CanCoffee 공격 x1.03 받는 피해 x1.0 회피 x1.0 방어 1.12→1.0 이동 x3.0 버프 Haste ArtifactRecharge
+[GAME] ++ 당신은 숫돌 조각을(를) 장검에 부착했다.
+[GAME] ++ 당신은 서리 방울을(를) 장검에 부착했다.
+[GAME] 당신은 캐러멜이 가장 많이 묻은 것부터 골라 먹었다.
+AP 배율 ROGUE/FREERUNNER CaramelPopcorn 공격 x1.06 받는 피해 x1.0 회피 x1.0 방어 0.95→1.13 이동 x3.0 버프 Haste ArtifactRecharge
+[GAME] 쓰다! 흐릿하던 머릿속이 거짓말처럼 맑아졌다.
+[GAME] 이 음식은 매우 맛있었다!
+AP 배율 ROGUE/FREERUNNER PhantomMeat 공격 x1.0 받는 피해 x1.0 회피 x1.0 방어 0.97→22.12 이동 x1.0 버프 Barkskin Invisibility Talent$ProtectiveShadowsTracker ArtifactRecharge
+[GAME] 쭈우욱! 가래떡이 끝없이 늘어난다.
+AP 배율 ROGUE/FREERUNNER GrilledRicecake 공격 x0.94 받는 피해 x1.0 회피 x1.0 방어 0.83→6.43 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] 고소하다! 땅콩이 오도독 씹힌다.
+AP 배율 ROGUE/FREERUNNER PeanutBread 공격 x1.02 받는 피해 x1.0 회피 x1.0 방어 0.98→6.18 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] 지글지글... 당신은 해물파전의 바삭한 가장자리부터 뜯어 먹었다!
+AP 배율 ROGUE/FREERUNNER PajeonKit 공격 x1.01 받는 피해 x1.0 회피 x1.0 방어 1.12→7.43 이동 x1.0 버프 Barkskin WellFed
+[GAME] 부스러기가 갑옷 틈으로 들어갔다. 그래도 고소하다!
+[GAME] @@ 배지 획득: 능숙한 미식가
+AP 배율 ROGUE/FREERUNNER SoboroBread 공격 x0.98 받는 피해 x1.0 회피 x1.0 방어 1.1→6.57 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] ** 이 아이템은 영화관의 상영관 안에서만 사용할 수 있다.
+[GAME] 당신은 피부가 단단해지는 것을 느꼈다!
+[GAME] 이 음식은 매우 맛있었다!
+AP 배율 ROGUE/FREERUNNER FrozenCarpaccio 공격 x1.05 받는 피해 x1.0 회피 x1.0 방어 0.92→22.3 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] 이 음식은 매우 맛있었다!
+AP 배율 ROGUE/FREERUNNER JackpotCocktail 공격 x1.06 받는 피해 x1.0 회피 x1.0 방어 1.1→1.08 이동 x2.0 버프 Adrenaline ArtifactRecharge
+[GAME] ++ 당신은 피의 매듭을(를) 장검에 부착했다.
+[GAME] 고소하다. 역시 땅콩만 남았다.
+AP 배율 ROGUE/FREERUNNER MixedNuts 공격 x0.98 받는 피해 x1.0 회피 x1.0 방어 0.95→7.87 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] 이 음식은 바삭하고 고소했다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 살이 뼈에서 스르르 떨어진다! 온몸에 힘이 솟는다!
+AP 배율 ROGUE/FREERUNNER GalbiKit 공격 x0.93 받는 피해 x1.0 회피 x1.0 방어 1.02→1.12 이동 x2.0 버프 Adrenaline
+AP 배율 ROGUE/FREERUNNER PotionOfEarthenArmor 공격 x1.06 받는 피해 x1.0 회피 x1.0 방어 0.97→6.72 이동 x1.0 버프 Barkskin
+[GAME] ++ 힘이 솟아난다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 겉은 바삭하고 속은 촉촉하다. 당신은 스스로에게 박수를 보냈다!
+AP 배율 ROGUE/FREERUNNER SteakKit 공격 x1.05 받는 피해 x1.0 회피 x1.0 방어 0.97→1.02 이동 x2.0 버프 Adrenaline
+[GAME] 이것은 빵인가, 피자인가. 당신은 고민하는 사이에 다 먹어 버렸다.
+AP 배율 ROGUE/FREERUNNER PizzaBread 공격 x1.04 받는 피해 x1.0 회피 x1.0 방어 1.03→0.82 이동 x2.0 버프 Adrenaline ArtifactRecharge
+AP 배율 ROGUE/FREERUNNER PotionOfStamina 공격 x0.94 받는 피해 x1.0 회피 x1.0 방어 1.02→0.85 이동 x1.5 버프 Stamina
+[GAME] 칩이 번쩍이며 당신을 계단 앞으로 순간이동시켰다.
+[GAME] ** 당신은 에너지로 가득 찼다!
+AP 배율 ROGUE/FREERUNNER PotionOfHaste 공격 x0.96 받는 피해 x1.0 회피 x1.0 방어 0.92→1.05 이동 x3.0 버프 Haste
+[GAME] ++ 당신은 처형인의 리본을(를) 장검에 부착했다.
+[GAME] 당신은 갑옷의 틈새에 테이프를 감았다. 왠지 든든하다.
+[GAME] ++ 5! 황금빛 방어막이 당신을 감쌌다.
+AP 배율 ROGUE/FREERUNNER ReversalTonic 공격 x1.1 받는 피해 x0.75 회피 x1.0 방어 0.88→0.92 이동 x1.0 버프 ReversalTonic$Guard
+[GAME] 질겅질겅... 익숙한 맛이다. 투지가 솟는다!
+[GAME] @@ 배지 획득: 베테랑 미식가
+AP 배율 ROGUE/FREERUNNER BeefJerky 공격 x1.02 받는 피해 x1.0 회피 x1.0 방어 1.0→1.13 이동 x2.0 버프 Adrenaline ArtifactRecharge
+[GAME] ++ 당신은 깃털과도 같이 가벼워짐을 느낀다!
+[GAME] 톡 쏘는 액체가 목구멍을 타고 넘어갔다!
+[GAME] ++ 당신은 심장이 거세게 뛰는 것을 느꼈다!
+AP 배율 ROGUE/FREERUNNER EnergyDrink 공격 x2.0 받는 피해 x1.0 회피 x1.0 방어 1.03→1.1 이동 x2.0 버프 EnergyRush ArtifactRecharge
+[GAME] 당신은 상처에 반창고를 붙였다.
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 당신은 파인애플을 손질했다. 껍질과 싸우는 것이 더 힘들었다.
+AP 배율 ROGUE/FREERUNNER Pineapple 공격 x1.05 받는 피해 x1.0 회피 x1.0 방어 1.1→7.02 이동 x1.0 버프 Barkskin ArtifactRecharge
+AP 모두 겹치기 ROGUE/FREERUNNER [Tanghulu, SeedHotteok, SoyMilk, Truffles, CanCoffee, CaramelPopcorn, PhantomMeat, GrilledRicecake, PeanutBread, PajeonKit, SoboroBread, FrozenCarpaccio, JackpotCocktail, MixedNuts, GalbiKit, PotionOfEarthenArmor, SteakKit, PizzaBread, PotionOfStamina, PotionOfHaste, ReversalTonic, BeefJerky, EnergyDrink, Pineapple]
+[GAME] 파삭! 설탕 옷이 깨지며 과즙이 터진다!
+[GAME] 당신은 씨앗호떡을 씨앗 한 알까지 털어 먹었다!
+[GAME] 구수하고 든든하다. 손까지 따뜻해진다.
+[GAME] 당신은 트러플을 입안에서 천천히 녹였다. 심장이 두근거린다!
+[GAME] 달고 진한 커피가 졸음을 쫓아낸다.
+[GAME] 당신은 캐러멜이 가장 많이 묻은 것부터 골라 먹었다.
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] @@ 배지 획득: 마스터 미식가
+[GAME] 쭈우욱! 가래떡이 끝없이 늘어난다.
+[GAME] 고소하다! 땅콩이 오도독 씹힌다.
+[GAME] 지글지글... 당신은 해물파전의 바삭한 가장자리부터 뜯어 먹었다!
+[GAME] @@ 배지 획득: 초보 몬스터 사냥꾼
+[GAME] 부스러기가 갑옷 틈으로 들어갔다. 그래도 고소하다!
+[GAME] 당신은 피부가 단단해지는 것을 느꼈다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 고소하다. 역시 땅콩만 남았다.
+[GAME] 살이 뼈에서 스르르 떨어진다! 온몸에 힘이 솟는다!
+[GAME] 겉은 바삭하고 속은 촉촉하다. 당신은 스스로에게 박수를 보냈다!
+[GAME] 질겅질겅... 익숙한 맛이다. 투지가 솟는다!
+[GAME] @@ 배지 해금: 최고의 미식가 (한 판에 음식 50번 섭취)
+AP 모두 겹침 ROGUE/FREERUNNER 공격 x1.0 받는 피해 x1.0 회피 x1.0 방어 0.9→11.4 이동 x2.0 버프 SwarmIntelTracker Barkskin WellFed Momentum Adrenaline Barkskin ArtifactRecharge
+AP 판 18 ROGUE 도전 384
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 베테랑 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 마스터 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 최고의 탐험가
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 당신의 방어구가 변화함에 따라, 왕관은 밝게 빛나다가 산산조각나 버렸다!
+[GAME] @@ 던전의 4층으로 돌아왔다.
+[GAME] ++ 당신은 이 층 어딘가에 숨겨진 방이 존재함을 확신했다.
+[GAME] ** 당신은 물이 흐르는 소리를 들었다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 지정할 대상이 없다!
+[GAME] 당신은 빨대를 포기하고 컵째 마셨다. 머리가 띵하다!
+[GAME] 이 음식은 매우 맛있었다!
+AP 배율 ROGUE/CUTTHROAT JackpotCocktail 공격 x0.93 받는 피해 x1.0 회피 x1.0 방어 0.92→1.05 이동 x2.0 버프 Adrenaline ArtifactRecharge
+[GAME] 맵다! 정말 맵다! 당신은 입에서 불을 뿜을 것 같다!
+[GAME] 말랑말랑하다! 당신은 손목까지 흐른 과즙을 핥았다.
+[GAME] ++ 당신은 깃털과도 같이 가벼워짐을 느낀다!
+[GAME] 시원한 물이 목을 적신다.
+[GAME] 맵다! 당신은 물을 같이 사지 않은 것을 후회했다.
+[GAME] 당신은 마지막 한 조각의 돈가스를 위해 밥의 양을 조절했다.
+[GAME] 주문서가 당신의 거울상을 만들었다.
+[GAME] 통증이 서서히 가라앉는다.
+[GAME] 쌉싸름하고 쫀득하다. 속이 편안해진다.
+[GAME] 이 주문서에서 매우 부드러운 소리가 흘러나왔다. 당신은 매우 졸리다.
+[GAME] ** 고통으로 인해 당신은 수면 욕구에 저항했다.
+[GAME] 이 음식은 엄청난 맛이 났다!
+[GAME] 강력한 마법 에너지가 주문서를 찢고 나왔다!
+[GAME] ** 당신의 눈이 멀었다!
+[GAME] ** 당신은 약해진 기분이 든다!
+[GAME] 이 음식은 바삭하고 고소했다!
+[GAME] @@ 배지 획득: 초보 미식가
+[GAME] ++ 4! 당신의 발걸음이 빨라졌다.
+AP 배율 ROGUE/CUTTHROAT LuckyDie 공격 x1.07 받는 피해 x1.0 회피 x1.0 방어 1.05→1.18 이동 x3.0 버프 Haste
+[GAME] 고소하다. 역시 땅콩만 남았다.
+AP 배율 ROGUE/CUTTHROAT MixedNuts 공격 x1.04 받는 피해 x1.0 회피 x1.0 방어 1.08→7.47 이동 x1.0 버프 Barkskin ArtifactRecharge
+AP 배율 ROGUE/CUTTHROAT ReversalTonic 공격 x0.98 받는 피해 x0.75 회피 x1.0 방어 1.1→0.92 이동 x1.0 버프 ReversalTonic$Guard
+[GAME] 부스러기가 갑옷 틈으로 들어갔다. 그래도 고소하다!
+AP 배율 ROGUE/CUTTHROAT SoboroBread 공격 x1.05 받는 피해 x1.0 회피 x1.0 방어 1.03→6.83 이동 x1.0 버프 Barkskin ArtifactRecharge
+AP 배율 ROGUE/CUTTHROAT PotionOfStamina 공격 x1.02 받는 피해 x1.0 회피 x1.0 방어 0.75→0.85 이동 x1.5 버프 Stamina
+[GAME] 살이 뼈에서 스르르 떨어진다! 온몸에 힘이 솟는다!
+AP 배율 ROGUE/CUTTHROAT GalbiKit 공격 x1.02 받는 피해 x1.0 회피 x1.0 방어 1.08→1.02 이동 x2.0 버프 Adrenaline
+[GAME] ++ 당신은 행운의 깃털을(를) 장검에 부착했다.
+[GAME] 고소하다! 땅콩이 오도독 씹힌다.
+AP 배율 ROGUE/CUTTHROAT PeanutBread 공격 x1.01 받는 피해 x1.0 회피 x1.0 방어 0.88→5.93 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] 쭈우욱! 가래떡이 끝없이 늘어난다.
+AP 배율 ROGUE/CUTTHROAT GrilledRicecake 공격 x0.92 받는 피해 x1.0 회피 x1.0 방어 1.1→6.15 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] 당신은 파인애플을 손질했다. 껍질과 싸우는 것이 더 힘들었다.
+AP 배율 ROGUE/CUTTHROAT Pineapple 공격 x1.04 받는 피해 x1.0 회피 x1.0 방어 0.98→7.67 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] ++ 힘이 솟아난다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 겉은 바삭하고 속은 촉촉하다. 당신은 스스로에게 박수를 보냈다!
+AP 배율 ROGUE/CUTTHROAT SteakKit 공격 x1.0 받는 피해 x1.0 회피 x1.0 방어 0.98→0.93 이동 x2.0 버프 Adrenaline
+AP 배율 ROGUE/CUTTHROAT PotionOfEarthenArmor 공격 x0.98 받는 피해 x1.0 회피 x1.0 방어 1.07→6.57 이동 x1.0 버프 Barkskin
+[GAME] 지글지글... 당신은 해물파전의 바삭한 가장자리부터 뜯어 먹었다!
+AP 배율 ROGUE/CUTTHROAT PajeonKit 공격 x1.13 받는 피해 x1.0 회피 x1.0 방어 0.98→8.33 이동 x1.0 버프 Barkskin WellFed
+[GAME] 당신은 손이 투명해지는 것을 보았다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] @@ 배지 획득: 능숙한 미식가
+[GAME] 당신은 캐러멜이 가장 많이 묻은 것부터 골라 먹었다.
+AP 배율 ROGUE/CUTTHROAT CaramelPopcorn 공격 x0.89 받는 피해 x1.0 회피 x1.0 방어 1.05→0.88 이동 x3.0 버프 Haste ArtifactRecharge
+[GAME] ** 이 아이템은 영화관의 상영관 안에서만 사용할 수 있다.
+[GAME] 칩이 번쩍이며 당신을 계단 앞으로 순간이동시켰다.
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 당신은 갑옷의 틈새에 테이프를 감았다. 왠지 든든하다.
+[GAME] 구수하고 든든하다. 손까지 따뜻해진다.
+AP 배율 ROGUE/CUTTHROAT SoyMilk 공격 x0.96 받는 피해 x1.0 회피 x1.0 방어 0.92→5.93 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] ** 당신은 에너지로 가득 찼다!
+AP 배율 ROGUE/CUTTHROAT PotionOfHaste 공격 x0.97 받는 피해 x1.0 회피 x1.0 방어 0.9→1.12 이동 x3.0 버프 Haste
+[GAME] 톡 쏘는 액체가 목구멍을 타고 넘어갔다!
+[GAME] ++ 당신은 심장이 거세게 뛰는 것을 느꼈다!
+AP 배율 ROGUE/CUTTHROAT EnergyDrink 공격 x2.17 받는 피해 x1.0 회피 x1.0 방어 1.07→1.07 이동 x2.0 버프 EnergyRush ArtifactRecharge
+[GAME] ++ 당신은 서리 방울을(를) 장검에 부착했다.
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 당신은 상처에 반창고를 붙였다.
+[GAME] ++ 당신은 칩 펜던트을(를) 장검에 부착했다.
+[GAME] ++ 당신은 사냥꾼의 송곳니을(를) 장검에 부착했다.
+[GAME] ++ 당신은 처형인의 리본을(를) 장검에 부착했다.
+[GAME] 쓰다! 흐릿하던 머릿속이 거짓말처럼 맑아졌다.
+[GAME] 이것은 빵인가, 피자인가. 당신은 고민하는 사이에 다 먹어 버렸다.
+AP 배율 ROGUE/CUTTHROAT PizzaBread 공격 x1.02 받는 피해 x1.0 회피 x1.0 방어 1.2→1.08 이동 x2.0 버프 Adrenaline ArtifactRecharge
+[GAME] 질겅질겅... 익숙한 맛이다. 투지가 솟는다!
+AP 배율 ROGUE/CUTTHROAT BeefJerky 공격 x0.96 받는 피해 x1.0 회피 x1.0 방어 0.92→0.95 이동 x2.0 버프 Adrenaline ArtifactRecharge
+[GAME] 이 음식은 매우 맛있었다!
+AP 배율 ROGUE/CUTTHROAT PhantomMeat 공격 x1.05 받는 피해 x1.0 회피 x1.0 방어 1.12→22.82 이동 x1.0 버프 Barkskin Invisibility Talent$ProtectiveShadowsTracker ArtifactRecharge
+[GAME] ** 당신은 마비되었다!
+[GAME] ++ 피뢰 부적이(가) 불타 없어지며 당신을 보호했다!
+[GAME] 당신은 트러플을 입안에서 천천히 녹였다. 심장이 두근거린다!
+[GAME] @@ 배지 획득: 베테랑 미식가
+AP 배율 ROGUE/CUTTHROAT Truffles 공격 x1.0 받는 피해 x1.0 회피 x1.0 방어 1.0→0.83 이동 x2.0 버프 Adrenaline ArtifactRecharge
+AP 모두 겹치기 ROGUE/CUTTHROAT [JackpotCocktail, LuckyDie, MixedNuts, ReversalTonic, SoboroBread, PotionOfStamina, GalbiKit, PeanutBread, GrilledRicecake, Pineapple, SteakKit, PotionOfEarthenArmor, PajeonKit, CaramelPopcorn, SoyMilk, PotionOfHaste, EnergyDrink, PizzaBread, BeefJerky, PhantomMeat, Truffles]
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] ++ 1! 금화 몇 개가 굴러 나왔다.
+[GAME] 고소하다. 역시 땅콩만 남았다.
+[GAME] 부스러기가 갑옷 틈으로 들어갔다. 그래도 고소하다!
+[GAME] 살이 뼈에서 스르르 떨어진다! 온몸에 힘이 솟는다!
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] 고소하다! 땅콩이 오도독 씹힌다.
+[GAME] 쭈우욱! 가래떡이 끝없이 늘어난다.
+[GAME] 당신은 파인애플을 손질했다. 껍질과 싸우는 것이 더 힘들었다.
+[GAME] 겉은 바삭하고 속은 촉촉하다. 당신은 스스로에게 박수를 보냈다!
+[GAME] 지글지글... 당신은 해물파전의 바삭한 가장자리부터 뜯어 먹었다!
+[GAME] 질겅질겅... 익숙한 맛이다. 투지가 솟는다!
+[GAME] @@ 배지 획득: 마스터 미식가
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 당신은 트러플을 입안에서 천천히 녹였다. 심장이 두근거린다!
+[GAME] @@ 배지 획득: 초보 몬스터 사냥꾼
+AP 모두 겹침 ROGUE/CUTTHROAT 공격 x1.11 받는 피해 x1.0 회피 x1.0 방어 1.05→17.87 이동 x3.0 버프 Barkskin Stamina Barkskin WellFed Adrenaline ArtifactRecharge Invisibility Talent$ProtectiveShadowsTracker
+AP 판 19 ROGUE 도전 640
+[GAME] @@ 당신은 던전의 25층으로 올라왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 베테랑 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 마스터 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 최고의 탐험가
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 당신의 방어구가 변화함에 따라, 왕관은 밝게 빛나다가 산산조각나 버렸다!
+[GAME] @@ 던전의 23층으로 돌아왔다.
+[GAME] ++ 당신은 이 층 어딘가에 숨겨진 방이 존재함을 확신했다.
+[GAME] ** 이 층은 유난히 넓은 것 같다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] @@ 배지 획득: 초보 몬스터 사냥꾼
+AP 배율 ROGUE/ASSASSIN 갑옷 SmokeBomb 공격 x1.06 받는 피해 x1.0 회피 x1.0 방어 0.97→1.03 이동 x3.0 버프 Haste Invisibility Preparation Talent$ProtectiveShadowsTracker Talent$BountyHunterTracker
+[GAME] 당신은 김말이를 떡볶이 국물에 푹 찍어 먹었다.
+[GAME] ** 당신은 마비되었다!
+[GAME] 당신은 씨앗호떡을 씨앗 한 알까지 털어 먹었다!
+AP 배율 ROGUE/ASSASSIN SeedHotteok 공격 x0.95 받는 피해 x1.0 회피 x1.0 방어 1.0→0.93 이동 x1.5 버프 Stamina ArtifactRecharge
+AP 배율 ROGUE/ASSASSIN PotionOfEarthenArmor 공격 x0.99 받는 피해 x1.0 회피 x1.0 방어 1.03→7.6 이동 x1.0 버프 Barkskin
+[GAME] ++ 당신은 처형인의 리본을(를) 시미타에 부착했다.
+[GAME] 사진과는 다르지만, 배고픈 새벽에는 이만한 것이 없다.
+[GAME] ++ +2 특성 포인트!
+[GAME] 하하하! 웃다 보니 긴장이 풀렸다.
+[GAME] 당신은 문제집을 끝까지 풀었다. 조금 똑똑해진 것 같다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 칩이 번쩍이며 당신을 계단 앞으로 순간이동시켰다.
+AP 배율 ROGUE/ASSASSIN PotionOfStamina 공격 x1.08 받는 피해 x1.0 회피 x1.0 방어 0.85→0.97 이동 x1.5 버프 Stamina
+[GAME] 당신은 옥수수를 하모니카처럼 물고 먹었다.
+[GAME] 당신은 감자튀김을 한 움큼씩 집어 먹었다!
+[GAME] 당신은 마지막 칸을 채웠다. 머리가 맑아진다!
+[GAME] 쭈우욱! 가래떡이 끝없이 늘어난다.
+AP 배율 ROGUE/ASSASSIN GrilledRicecake 공격 x1.04 받는 피해 x1.0 회피 x1.0 방어 1.13→5.95 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] 고소하다. 역시 땅콩만 남았다.
+AP 배율 ROGUE/ASSASSIN MixedNuts 공격 x1.04 받는 피해 x1.0 회피 x1.0 방어 1.05→7.2 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] 부스러기가 갑옷 틈으로 들어갔다. 그래도 고소하다!
+AP 배율 ROGUE/ASSASSIN SoboroBread 공격 x0.99 받는 피해 x1.0 회피 x1.0 방어 0.98→6.55 이동 x1.0 버프 Barkskin ArtifactRecharge
+AP 배율 ROGUE/ASSASSIN ReversalTonic 공격 x1.02 받는 피해 x0.75 회피 x1.0 방어 0.9→0.9 이동 x1.0 버프 ReversalTonic$Guard
+[GAME] ++ 당신은 칩 펜던트을(를) 장검에 부착했다.
+[GAME] 구수하고 든든하다. 손까지 따뜻해진다.
+[GAME] @@ 배지 획득: 초보 미식가
+AP 배율 ROGUE/ASSASSIN SoyMilk 공격 x0.94 받는 피해 x1.0 회피 x1.0 방어 1.12→6.25 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] 당신은 파인애플을 손질했다. 껍질과 싸우는 것이 더 힘들었다.
+AP 배율 ROGUE/ASSASSIN Pineapple 공격 x0.97 받는 피해 x1.0 회피 x1.0 방어 1.13→7.5 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] 겉은 바삭하고 속은 촉촉하다. 당신은 스스로에게 박수를 보냈다!
+AP 배율 ROGUE/ASSASSIN SteakKit 공격 x0.99 받는 피해 x1.0 회피 x1.0 방어 0.78→0.98 이동 x2.0 버프 Adrenaline
+[GAME] 당신은 상처에 반창고를 붙였다.
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] ++ 당신은 깃털과도 같이 가벼워짐을 느낀다!
+[GAME] 이 음식은 매우 맛있었다!
+AP 배율 ROGUE/ASSASSIN JackpotCocktail 공격 x0.89 받는 피해 x1.0 회피 x1.0 방어 1.03→0.98 이동 x2.0 버프 Adrenaline ArtifactRecharge
+[GAME] 지글지글... 당신은 해물파전의 바삭한 가장자리부터 뜯어 먹었다!
+AP 배율 ROGUE/ASSASSIN PajeonKit 공격 x0.94 받는 피해 x1.0 회피 x1.0 방어 0.97→7.9 이동 x1.0 버프 Barkskin WellFed
+[GAME] ++ 힘이 솟아난다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] ++ 당신은 피의 매듭을(를) 장검에 부착했다.
+[GAME] 톡 쏘는 액체가 목구멍을 타고 넘어갔다!
+[GAME] ++ 당신은 심장이 거세게 뛰는 것을 느꼈다!
+AP 배율 ROGUE/ASSASSIN EnergyDrink 공격 x1.88 받는 피해 x1.0 회피 x1.0 방어 0.92→0.93 이동 x2.0 버프 EnergyRush ArtifactRecharge
+[GAME] ++ 당신은 사냥꾼의 송곳니을(를) 장검에 부착했다.
+[GAME] 고소하다! 땅콩이 오도독 씹힌다.
+AP 배율 ROGUE/ASSASSIN PeanutBread 공격 x1.05 받는 피해 x1.0 회피 x1.0 방어 1.07→7.07 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] 당신은 캐러멜이 가장 많이 묻은 것부터 골라 먹었다.
+AP 배율 ROGUE/ASSASSIN CaramelPopcorn 공격 x1.02 받는 피해 x1.0 회피 x1.0 방어 1.0→1.1 이동 x3.0 버프 Haste ArtifactRecharge
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] @@ 배지 획득: 능숙한 미식가
+[GAME] 당신의 기분이 나아졌다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 쓰다! 흐릿하던 머릿속이 거짓말처럼 맑아졌다.
+[GAME] 살이 뼈에서 스르르 떨어진다! 온몸에 힘이 솟는다!
+AP 배율 ROGUE/ASSASSIN GalbiKit 공격 x1.02 받는 피해 x1.0 회피 x1.0 방어 1.08→0.93 이동 x2.0 버프 Adrenaline
+[GAME] ++ 4! 당신의 발걸음이 빨라졌다.
+AP 배율 ROGUE/ASSASSIN LuckyDie 공격 x1.04 받는 피해 x1.0 회피 x1.0 방어 1.1→0.93 이동 x3.0 버프 Haste
+[GAME] 이것은 빵인가, 피자인가. 당신은 고민하는 사이에 다 먹어 버렸다.
+AP 배율 ROGUE/ASSASSIN PizzaBread 공격 x1.02 받는 피해 x1.0 회피 x1.0 방어 0.8→1.03 이동 x2.0 버프 Adrenaline ArtifactRecharge
+[GAME] 질겅질겅... 익숙한 맛이다. 투지가 솟는다!
+AP 배율 ROGUE/ASSASSIN BeefJerky 공격 x0.9 받는 피해 x1.0 회피 x1.0 방어 1.08→1.0 이동 x2.0 버프 Adrenaline ArtifactRecharge
+[GAME] 당신은 트러플을 입안에서 천천히 녹였다. 심장이 두근거린다!
+AP 배율 ROGUE/ASSASSIN Truffles 공격 x0.98 받는 피해 x1.0 회피 x1.0 방어 0.88→1.05 이동 x2.0 버프 Adrenaline ArtifactRecharge
+[GAME] ++ 당신은 서리 방울을(를) 장검에 부착했다.
+[GAME] ** 이 아이템은 영화관의 상영관 안에서만 사용할 수 있다.
+[GAME] ++ 당신은 숫돌 조각을(를) 장검에 부착했다.
+[GAME] 이 음식은 매우 맛있었다!
+AP 배율 ROGUE/ASSASSIN PhantomMeat 공격 x1.15 받는 피해 x1.0 회피 x1.0 방어 0.98→20.2 이동 x1.0 버프 Barkskin Invisibility Preparation Talent$ProtectiveShadowsTracker ArtifactRecharge Talent$BountyHunterTracker
+[GAME] 당신은 갑옷의 틈새에 테이프를 감았다. 왠지 든든하다.
+[GAME] 이 음식은 바삭하고 고소했다!
+[GAME] ** 당신은 에너지로 가득 찼다!
+AP 배율 ROGUE/ASSASSIN PotionOfHaste 공격 x0.88 받는 피해 x1.0 회피 x1.0 방어 0.9→1.07 이동 x3.0 버프 Haste
+AP 모두 겹치기 ROGUE/ASSASSIN [갑옷 SmokeBomb, SeedHotteok, PotionOfEarthenArmor, PotionOfStamina, GrilledRicecake, MixedNuts, SoboroBread, ReversalTonic, SoyMilk, Pineapple, SteakKit, JackpotCocktail, PajeonKit, EnergyDrink, PeanutBread, CaramelPopcorn, GalbiKit, LuckyDie, PizzaBread, BeefJerky, Truffles, PhantomMeat, PotionOfHaste]
+[GAME] 당신은 씨앗호떡을 씨앗 한 알까지 털어 먹었다!
+[GAME] 쭈우욱! 가래떡이 끝없이 늘어난다.
+[GAME] @@ 배지 획득: 베테랑 미식가
+[GAME] 고소하다. 역시 땅콩만 남았다.
+[GAME] 부스러기가 갑옷 틈으로 들어갔다. 그래도 고소하다!
+[GAME] 구수하고 든든하다. 손까지 따뜻해진다.
+[GAME] 당신은 파인애플을 손질했다. 껍질과 싸우는 것이 더 힘들었다.
+[GAME] 겉은 바삭하고 속은 촉촉하다. 당신은 스스로에게 박수를 보냈다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 지글지글... 당신은 해물파전의 바삭한 가장자리부터 뜯어 먹었다!
+[GAME] 톡 쏘는 액체가 목구멍을 타고 넘어갔다!
+[GAME] ++ 당신은 심장이 거세게 뛰는 것을 느꼈다!
+[GAME] 고소하다! 땅콩이 오도독 씹힌다.
+[GAME] 당신은 캐러멜이 가장 많이 묻은 것부터 골라 먹었다.
+[GAME] @@ 배지 획득: 마스터 미식가
+[GAME] 살이 뼈에서 스르르 떨어진다! 온몸에 힘이 솟는다!
+[GAME] ++ 5! 황금빛 방어막이 당신을 감쌌다.
+[GAME] 이것은 빵인가, 피자인가. 당신은 고민하는 사이에 다 먹어 버렸다.
+[GAME] ** 당신은 약해진 기분이 든다!
+[GAME] ** 연약해진 느낌이 들었다!
+[GAME] ** 기운이 빠져나가며 온몸이 무거워졌다...
+[GAME] @@ 배지 획득: 수많은 색깔
+[GAME] 질겅질겅... 익숙한 맛이다. 투지가 솟는다!
+[GAME] 당신은 트러플을 입안에서 천천히 녹였다. 심장이 두근거린다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] ** 당신은 에너지로 가득 찼다!
+AP 모두 겹침 ROGUE/ASSASSIN 공격 x1.13 받는 피해 x1.0 회피 x1.0 방어 1.0→20.92 이동 x9.0 버프 Stamina Barkskin Adrenaline WellFed ArtifactRecharge Barkskin Invisibility Preparation Talent$ProtectiveShadowsTracker Haste Talent$BountyHunterTracker
+AP 판 20 ROGUE 도전 0
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 베테랑 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 마스터 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 최고의 탐험가
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 당신의 방어구가 변화함에 따라, 왕관은 밝게 빛나다가 산산조각나 버렸다!
+[GAME] @@ 배지 획득: 베테랑 인챈터
+[GAME] @@ 던전의 4층으로 돌아왔다.
+[GAME] ++ 당신은 이 층 어딘가에 숨겨진 방이 존재함을 확신했다.
+[GAME] 이 주문서에서 매우 부드러운 소리가 흘러나왔다. 당신은 매우 졸리다.
+[GAME] ** 고통으로 인해 당신은 수면 욕구에 저항했다.
+[GAME] 아삭! 알싸한 파가 치킨의 기름기를 싹 잡아 준다.
+AP 배율 ROGUE/FREERUNNER ScallionChicken 공격 x0.95 받는 피해 x1.0 회피 x1.0 방어 0.92→1.0 이동 x3.0 버프 Haste ArtifactRecharge
+[GAME] 후우, 후우... 당신은 호빵을 갈라 김을 식혀 가며 먹었다.
+[GAME] ** 집을만한 것이 없다.
+[GAME] 쫀득! 당신은 떡꼬치의 양념을 입가에 묻혔다.
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 당신은 열 손가락에 과자를 끼우고 허공을 할퀴어 보았다. 크앙!
+[GAME] 화한 기운이 코끝까지 퍼진다. 정신이 번쩍 든다!
+AP BUG 자국 | Gnoll 아군으로 남음
+   뜻  Talent$SuckerPunchTracker
+   층 4/0 SewerLevel 도전 0 영웅 ROGUE/FREERUNNER/DeathMark lv30 HP165/165 ready=true
+   앞 동작
+      얻음 FireExtinguisher +0 x4
+      얻음 CafeLatte +0 x1
+      얻음 PrimeMover +11 x1
+      얻음 ModernFoods$Gimbap +0 x1
+      얻음 ExoticCrystals +0 x1
+      얻음 ModernFoods$NabeKit +0 x1
+      얻음 HandAxe +10 x1
+      얻음 GooBlob +0 x1
+      얻음 EnergyCrystal +0 x1
+      이동 4/0
+      칸 고름 896 Gnoll
+      배율 ScrollOfLullaby READ
+      배율 ScallionChicken EAT
+      배율 SteamedBun EAT
+      배율 ScrollOfSirensSong READ
+      칸 고름 896 Gnoll
+      배율 TelekineticGrab CAST
+      칸 고름 970
+      배율 RicecakeSkewer EAT
+      배율 Chunks EAT
+      바쁜 중에 칸 누름
+      배율 ConeChips EAT
+      바쁜 중에 칸 누름
+      배율 ChewingGum EAT
+AP    그림 bug2 자국 | Gnoll 아군으로 남음
+[GAME] ++ 힘이 솟아난다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 이 음식은 괜찮은 맛이 났다.
+[GAME] 끔찍하게 쓰다! 하지만 몸은 나아진 것 같다.
+[GAME] 이 음식은 매우 맛있었다!
+AP 배율 ROGUE/FREERUNNER PhantomMeat 공격 x1.02 받는 피해 x1.0 회피 x1.0 방어 1.02→21.77 이동 x1.0 버프 Barkskin Invisibility Talent$ProtectiveShadowsTracker ArtifactRecharge
+[GAME] 고소하다. 역시 땅콩만 남았다.
+[GAME] @@ 배지 획득: 초보 미식가
+AP 배율 ROGUE/FREERUNNER MixedNuts 공격 x1.05 받는 피해 x1.0 회피 x1.0 방어 0.97→7.07 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] 당신은 파인애플을 손질했다. 껍질과 싸우는 것이 더 힘들었다.
+AP 배율 ROGUE/FREERUNNER Pineapple 공격 x0.99 받는 피해 x1.0 회피 x1.0 방어 1.07→7.2 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] 당신은 갑옷의 틈새에 테이프를 감았다. 왠지 든든하다.
+[GAME] ** 당신은 에너지로 가득 찼다!
+AP 배율 ROGUE/FREERUNNER PotionOfHaste 공격 x1.06 받는 피해 x1.0 회피 x1.0 방어 1.02→1.05 이동 x3.0 버프 Haste
+[GAME] ++ 당신은 깃털과도 같이 가벼워짐을 느낀다!
+[GAME] 톡 쏘는 액체가 목구멍을 타고 넘어갔다!
+[GAME] ++ 당신은 심장이 거세게 뛰는 것을 느꼈다!
+AP 배율 ROGUE/FREERUNNER EnergyDrink 공격 x1.92 받는 피해 x1.0 회피 x1.0 방어 0.92→1.18 이동 x2.0 버프 EnergyRush ArtifactRecharge
+[GAME] ++ 당신은 숫돌 조각을(를) 장검에 부착했다.
+[GAME] 이것은 빵인가, 피자인가. 당신은 고민하는 사이에 다 먹어 버렸다.
+AP 배율 ROGUE/FREERUNNER PizzaBread 공격 x1.01 받는 피해 x1.0 회피 x1.0 방어 0.93→1.15 이동 x2.0 버프 Adrenaline ArtifactRecharge
+[GAME] 이 음식은 매우 맛있었다!
+AP 배율 ROGUE/FREERUNNER JackpotCocktail 공격 x1.06 받는 피해 x1.0 회피 x1.0 방어 1.05→1.03 이동 x2.0 버프 Adrenaline ArtifactRecharge
+[GAME] 쭈우욱! 가래떡이 끝없이 늘어난다.
+AP 배율 ROGUE/FREERUNNER GrilledRicecake 공격 x0.95 받는 피해 x1.0 회피 x1.0 방어 0.9→5.93 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] ++ 5! 황금빛 방어막이 당신을 감쌌다.
+[GAME] 당신은 상처에 반창고를 붙였다.
+[GAME] 쓰다! 흐릿하던 머릿속이 거짓말처럼 맑아졌다.
+[GAME] 당신의 기분이 나아졌다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 당신은 캐러멜이 가장 많이 묻은 것부터 골라 먹었다.
+AP 배율 ROGUE/FREERUNNER CaramelPopcorn 공격 x1.02 받는 피해 x1.0 회피 x1.0 방어 0.92→0.92 이동 x3.0 버프 Haste ArtifactRecharge
+[GAME] 이 음식은 바삭하고 고소했다!
+[GAME] 고소하다! 땅콩이 오도독 씹힌다.
+[GAME] @@ 배지 획득: 능숙한 미식가
+AP 배율 ROGUE/FREERUNNER PeanutBread 공격 x0.94 받는 피해 x1.0 회피 x1.0 방어 1.12→6.8 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] 살이 뼈에서 스르르 떨어진다! 온몸에 힘이 솟는다!
+AP 배율 ROGUE/FREERUNNER GalbiKit 공격 x1.02 받는 피해 x1.0 회피 x1.0 방어 0.95→1.02 이동 x2.0 버프 Adrenaline
+[GAME] 당신은 트러플을 입안에서 천천히 녹였다. 심장이 두근거린다!
+AP 배율 ROGUE/FREERUNNER Truffles 공격 x0.93 받는 피해 x1.0 회피 x1.0 방어 0.88→0.88 이동 x2.0 버프 Adrenaline ArtifactRecharge
+[GAME] 칩이 번쩍이며 당신을 계단 앞으로 순간이동시켰다.
+[GAME] 부스러기가 갑옷 틈으로 들어갔다. 그래도 고소하다!
+AP 배율 ROGUE/FREERUNNER SoboroBread 공격 x1.03 받는 피해 x1.0 회피 x1.0 방어 1.08→6.67 이동 x1.0 버프 Barkskin ArtifactRecharge
+AP 배율 ROGUE/FREERUNNER PotionOfEarthenArmor 공격 x1.06 받는 피해 x1.0 회피 x1.0 방어 1.1→7.27 이동 x1.0 버프 Barkskin
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 구수하고 든든하다. 손까지 따뜻해진다.
+AP 배율 ROGUE/FREERUNNER SoyMilk 공격 x0.93 받는 피해 x1.0 회피 x1.0 방어 1.02→6.1 이동 x1.0 버프 Barkskin ArtifactRecharge
+AP 배율 ROGUE/FREERUNNER PotionOfStamina 공격 x1.1 받는 피해 x1.0 회피 x1.0 방어 1.0→0.88 이동 x1.5 버프 Stamina
+AP 배율 ROGUE/FREERUNNER ReversalTonic 공격 x0.97 받는 피해 x0.75 회피 x1.0 방어 0.95→0.98 이동 x1.0 버프 ReversalTonic$Guard
+[GAME] ** 이 아이템은 영화관의 상영관 안에서만 사용할 수 있다.
+[GAME] 질겅질겅... 익숙한 맛이다. 투지가 솟는다!
+AP 배율 ROGUE/FREERUNNER BeefJerky 공격 x1.05 받는 피해 x1.0 회피 x1.0 방어 0.95→1.15 이동 x2.0 버프 Adrenaline ArtifactRecharge
+[GAME] ++ 당신은 행운의 깃털을(를) 장검에 부착했다.
+[GAME] 지글지글... 당신은 해물파전의 바삭한 가장자리부터 뜯어 먹었다!
+AP 배율 ROGUE/FREERUNNER PajeonKit 공격 x0.95 받는 피해 x1.0 회피 x1.0 방어 1.02→8.3 이동 x1.0 버프 Barkskin WellFed
+[GAME] 겉은 바삭하고 속은 촉촉하다. 당신은 스스로에게 박수를 보냈다!
+AP 배율 ROGUE/FREERUNNER SteakKit 공격 x1.12 받는 피해 x1.0 회피 x1.0 방어 1.03→0.92 이동 x2.0 버프 Adrenaline
+AP 모두 겹치기 ROGUE/FREERUNNER [ScallionChicken, PhantomMeat, MixedNuts, Pineapple, PotionOfHaste, EnergyDrink, PizzaBread, JackpotCocktail, GrilledRicecake, CaramelPopcorn, PeanutBread, GalbiKit, Truffles, SoboroBread, PotionOfEarthenArmor, SoyMilk, PotionOfStamina, ReversalTonic, BeefJerky, PajeonKit, SteakKit]
+[GAME] 아삭! 알싸한 파가 치킨의 기름기를 싹 잡아 준다.
+[GAME] @@ 배지 획득: 베테랑 미식가
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 고소하다. 역시 땅콩만 남았다.
+[GAME] 당신은 파인애플을 손질했다. 껍질과 싸우는 것이 더 힘들었다.
+[GAME] ** 당신은 에너지로 가득 찼다!
+[GAME] 톡 쏘는 액체가 목구멍을 타고 넘어갔다!
+[GAME] ++ 당신은 심장이 거세게 뛰는 것을 느꼈다!
+[GAME] 이것은 빵인가, 피자인가. 당신은 고민하는 사이에 다 먹어 버렸다.
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 쭈우욱! 가래떡이 끝없이 늘어난다.
+[GAME] 당신은 캐러멜이 가장 많이 묻은 것부터 골라 먹었다.
+[GAME] 고소하다! 땅콩이 오도독 씹힌다.
+[GAME] 살이 뼈에서 스르르 떨어진다! 온몸에 힘이 솟는다!
+[GAME] @@ 배지 획득: 마스터 미식가
+[GAME] ** 당신은 약해진 기분이 든다!
+[GAME] ** 연약해진 느낌이 들었다!
+[GAME] ** 기운이 빠져나가며 온몸이 무거워졌다...
+[GAME] 당신은 트러플을 입안에서 천천히 녹였다. 심장이 두근거린다!
+[GAME] 부스러기가 갑옷 틈으로 들어갔다. 그래도 고소하다!
+[GAME] @@ 배지 획득: 수많은 색깔
+[GAME] 질겅질겅... 익숙한 맛이다. 투지가 솟는다!
+[GAME] 지글지글... 당신은 해물파전의 바삭한 가장자리부터 뜯어 먹었다!
+[GAME] 겉은 바삭하고 속은 촉촉하다. 당신은 스스로에게 박수를 보냈다!
+AP 모두 겹침 ROGUE/FREERUNNER 공격 x0.96 받는 피해 x1.0 회피 x1.0 방어 0.87→5.52 이동 x2.0 버프 Barkskin WellFed Adrenaline
+AP 판 21 ROGUE 도전 544
+[GAME] @@ 당신은 던전의 25층으로 올라왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 베테랑 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 마스터 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 최고의 탐험가
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 당신의 방어구가 변화함에 따라, 왕관은 밝게 빛나다가 산산조각나 버렸다!
+[GAME] @@ 던전의 22층으로 돌아왔다.
+[GAME] ++ 당신은 이 층 어딘가에 숨겨진 방이 존재함을 확신했다.
+[GAME] @@ 배지 획득: 초보 몬스터 사냥꾼
+[GAME] 당신은 오징어 다리를 하나씩 뜯었다. 옆자리에서 쳐다보는 것 같다.
+[GAME] 맑은 국물이 속을 달래 준다. 어지러움도 가라앉는 것 같다.
+[GAME] 고소하다. 역시 땅콩만 남았다.
+AP 배율 ROGUE/CUTTHROAT MixedNuts 공격 x0.97 받는 피해 x1.0 회피 x1.0 방어 1.13→6.93 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 점이 찍힌 것이 고기였다. 이번에는 제대로 골랐다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 이 음식은 짭짤하고 쫄깃했다!
+[GAME] 당신은 머리부터 먹었다. 몸이 탱글탱글해진 기분이다.
+[GAME] 당신은 치즈케이크의 뾰족한 끝부터 먹었다.
+[GAME] 당신은 꼬마김밥을 겨자 간장에 찍어 먹었다. 코가 찡하다!
+[GAME] 꽝. 손톱 밑에 은박 가루만 남았다.
+[GAME] 이것은 빵인가, 피자인가. 당신은 고민하는 사이에 다 먹어 버렸다.
+AP 배율 ROGUE/CUTTHROAT PizzaBread 공격 x1.03 받는 피해 x1.0 회피 x1.0 방어 0.87→0.97 이동 x2.0 버프 Adrenaline ArtifactRecharge
+[GAME] 지글지글... 당신은 해물파전의 바삭한 가장자리부터 뜯어 먹었다!
+[GAME] @@ 배지 획득: 초보 미식가
+AP 배율 ROGUE/CUTTHROAT PajeonKit 공격 x1.05 받는 피해 x1.0 회피 x1.0 방어 0.93→8.0 이동 x1.0 버프 Barkskin WellFed
+AP 배율 ROGUE/CUTTHROAT PotionOfStamina 공격 x0.97 받는 피해 x1.0 회피 x1.0 방어 0.9→0.95 이동 x1.5 버프 Stamina
+[GAME] ++ 당신은 칩 펜던트을(를) 장검에 부착했다.
+[GAME] 당신은 갑옷의 틈새에 테이프를 감았다. 왠지 든든하다.
+[GAME] ++ 힘이 솟아난다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] ++ 당신은 처형인의 리본을(를) 장검에 부착했다.
+[GAME] ** 당신은 에너지로 가득 찼다!
+AP 배율 ROGUE/CUTTHROAT PotionOfHaste 공격 x0.9 받는 피해 x1.0 회피 x1.0 방어 0.98→1.02 이동 x3.0 버프 Haste
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] ++ 당신은 깃털과도 같이 가벼워짐을 느낀다!
+[GAME] 당신은 파인애플을 손질했다. 껍질과 싸우는 것이 더 힘들었다.
+AP 배율 ROGUE/CUTTHROAT Pineapple 공격 x1.04 받는 피해 x1.0 회피 x1.0 방어 1.05→7.32 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] 부스러기가 갑옷 틈으로 들어갔다. 그래도 고소하다!
+AP 배율 ROGUE/CUTTHROAT SoboroBread 공격 x0.97 받는 피해 x1.0 회피 x1.0 방어 0.97→6.15 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] 겉은 바삭하고 속은 촉촉하다. 당신은 스스로에게 박수를 보냈다!
+AP 배율 ROGUE/CUTTHROAT SteakKit 공격 x0.95 받는 피해 x1.0 회피 x1.0 방어 0.82→0.98 이동 x2.0 버프 Adrenaline
+[GAME] 이 음식은 바삭하고 고소했다!
+[GAME] 고소하다! 땅콩이 오도독 씹힌다.
+AP 배율 ROGUE/CUTTHROAT PeanutBread 공격 x1.05 받는 피해 x1.0 회피 x1.0 방어 1.02→6.42 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] 당신은 상처에 반창고를 붙였다.
+[GAME] 질겅질겅... 익숙한 맛이다. 투지가 솟는다!
+AP 배율 ROGUE/CUTTHROAT BeefJerky 공격 x0.92 받는 피해 x1.0 회피 x1.0 방어 1.07→1.1 이동 x2.0 버프 Adrenaline ArtifactRecharge
+[GAME] 이 음식은 매우 맛있었다!
+AP 배율 ROGUE/CUTTHROAT JackpotCocktail 공격 x0.99 받는 피해 x1.0 회피 x1.0 방어 1.08→0.68 이동 x2.0 버프 Adrenaline ArtifactRecharge
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] ** 이 아이템은 영화관의 상영관 안에서만 사용할 수 있다.
+AP 배율 ROGUE/CUTTHROAT ReversalTonic 공격 x1.09 받는 피해 x0.75 회피 x1.0 방어 0.98→1.0 이동 x1.0 버프 ReversalTonic$Guard
+[GAME] 살이 뼈에서 스르르 떨어진다! 온몸에 힘이 솟는다!
+[GAME] @@ 배지 획득: 능숙한 미식가
+AP 배율 ROGUE/CUTTHROAT GalbiKit 공격 x1.01 받는 피해 x1.0 회피 x1.0 방어 0.93→0.93 이동 x2.0 버프 Adrenaline
+[GAME] 이 음식은 매우 맛있었다!
+AP 배율 ROGUE/CUTTHROAT PotionOfEarthenArmor 공격 x0.96 받는 피해 x1.0 회피 x1.0 방어 0.97→6.88 이동 x1.0 버프 Barkskin
+[GAME] ++ 당신은 숫돌 조각을(를) 장검에 부착했다.
+[GAME] 이 음식은 매우 맛있었다!
+AP 배율 ROGUE/CUTTHROAT PhantomMeat 공격 x1.04 받는 피해 x1.0 회피 x1.0 방어 1.02→21.25 이동 x1.0 버프 Barkskin Invisibility Talent$ProtectiveShadowsTracker ArtifactRecharge
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 칩이 번쩍이며 당신을 계단 앞으로 순간이동시켰다.
+[GAME] ++ 당신은 행운의 깃털을(를) 장검에 부착했다.
+[GAME] 당신은 캐러멜이 가장 많이 묻은 것부터 골라 먹었다.
+AP 배율 ROGUE/CUTTHROAT CaramelPopcorn 공격 x1.02 받는 피해 x1.0 회피 x1.0 방어 1.07→0.95 이동 x3.0 버프 Haste ArtifactRecharge
+[GAME] ++ 당신은 피의 매듭을(를) 장검에 부착했다.
+[GAME] 구수하고 든든하다. 손까지 따뜻해진다.
+AP 배율 ROGUE/CUTTHROAT SoyMilk 공격 x1.02 받는 피해 x1.0 회피 x1.0 방어 1.05→5.78 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] 쭈우욱! 가래떡이 끝없이 늘어난다.
+AP 배율 ROGUE/CUTTHROAT GrilledRicecake 공격 x1.01 받는 피해 x1.0 회피 x1.0 방어 1.03→6.25 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] 톡 쏘는 액체가 목구멍을 타고 넘어갔다!
+[GAME] ++ 당신은 심장이 거세게 뛰는 것을 느꼈다!
+AP 배율 ROGUE/CUTTHROAT EnergyDrink 공격 x1.92 받는 피해 x1.0 회피 x1.0 방어 0.98→1.15 이동 x2.0 버프 EnergyRush ArtifactRecharge
+[GAME] ++ 4! 당신의 발걸음이 빨라졌다.
+AP 배율 ROGUE/CUTTHROAT LuckyDie 공격 x1.02 받는 피해 x1.0 회피 x1.0 방어 1.03→1.02 이동 x3.0 버프 Haste
+[GAME] 당신은 트러플을 입안에서 천천히 녹였다. 심장이 두근거린다!
+AP 배율 ROGUE/CUTTHROAT Truffles 공격 x0.94 받는 피해 x1.0 회피 x1.0 방어 0.93→1.08 이동 x2.0 버프 Adrenaline ArtifactRecharge
+[GAME] ++ 당신은 사냥꾼의 송곳니을(를) 변위의 곡괭이에 부착했다.
+[GAME] 쓰다! 흐릿하던 머릿속이 거짓말처럼 맑아졌다.
+AP 모두 겹치기 ROGUE/CUTTHROAT [MixedNuts, PizzaBread, PajeonKit, PotionOfStamina, PotionOfHaste, Pineapple, SoboroBread, SteakKit, PeanutBread, BeefJerky, JackpotCocktail, ReversalTonic, GalbiKit, PotionOfEarthenArmor, PhantomMeat, CaramelPopcorn, SoyMilk, GrilledRicecake, EnergyDrink, LuckyDie, Truffles]
+[GAME] 고소하다. 역시 땅콩만 남았다.
+[GAME] @@ 배지 획득: 베테랑 미식가
+[GAME] 이것은 빵인가, 피자인가. 당신은 고민하는 사이에 다 먹어 버렸다.
+[GAME] 지글지글... 당신은 해물파전의 바삭한 가장자리부터 뜯어 먹었다!
+[GAME] ** 당신은 에너지로 가득 찼다!
+[GAME] 당신은 파인애플을 손질했다. 껍질과 싸우는 것이 더 힘들었다.
+[GAME] 부스러기가 갑옷 틈으로 들어갔다. 그래도 고소하다!
+[GAME] 겉은 바삭하고 속은 촉촉하다. 당신은 스스로에게 박수를 보냈다!
+[GAME] 고소하다! 땅콩이 오도독 씹힌다.
+[GAME] 질겅질겅... 익숙한 맛이다. 투지가 솟는다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 살이 뼈에서 스르르 떨어진다! 온몸에 힘이 솟는다!
+[GAME] 구수하고 든든하다. 손까지 따뜻해진다.
+[GAME] @@ 배지 획득: 마스터 미식가
+[GAME] ** 당신은 무언가를 눈치챘다.
+[GAME] ++ 4! 당신의 발걸음이 빨라졌다.
+[GAME] 당신은 트러플을 입안에서 천천히 녹였다. 심장이 두근거린다!
+AP 모두 겹침 ROGUE/CUTTHROAT 공격 x1.16 받는 피해 x1.0 회피 x1.0 방어 1.03→7.17 이동 x9.0 버프 Barkskin Stamina Adrenaline Barkskin ArtifactRecharge Haste
+AP 판 22 ROGUE 도전 256
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 베테랑 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 마스터 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 최고의 탐험가
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 당신의 방어구가 변화함에 따라, 왕관은 밝게 빛나다가 산산조각나 버렸다!
+[GAME] @@ 배지 획득: 능숙한 인챈터
+[GAME] @@ 던전의 4층으로 돌아왔다.
+[GAME] 당신은 체리 꼭지를 혀로 묶어 보려다 포기했다.
+[GAME] 시원한 물이 목을 적신다.
+[GAME] 당신은 귤을 까서 한 조각씩 먹었다. 눈이 번쩍 뜨인다!
+[GAME] 파삭! 설탕 옷이 깨지며 과즙이 터진다!
+AP 배율 ROGUE/ASSASSIN Tanghulu 공격 x0.94 받는 피해 x1.0 회피 x1.0 방어 0.92→1.13 이동 x3.0 버프 Haste ArtifactRecharge
+[GAME] 후우, 후우... 당신은 호빵을 갈라 김을 식혀 가며 먹었다.
+[GAME] 이 열매는 맛있었다!
+[GAME] 당신은 국물까지 전부 마셨다.
+[GAME] 당신은 턱이 빠질 뻔했지만 결국 해냈다!
+[GAME] 점이 찍힌 것이 고기였다. 이번에는 제대로 골랐다!
+[GAME] 달고 톡 쏘는 맛에 정신이 번쩍 든다!
+[GAME] @@ 배지 획득: 초보 미식가
+AP 배율 ROGUE/ASSASSIN Cola 공격 x0.88 받는 피해 x1.0 회피 x1.0 방어 0.87→0.92 이동 x3.0 버프 Haste
+[GAME] ** 당신은 이걸 억지로도 먹을 수 없을 것 같다.
+[GAME] 당신은 상처에 반창고를 붙였다.
+[GAME] 이 음식은 바삭하고 고소했다!
+[GAME] ++ 힘이 솟아난다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 부스러기가 갑옷 틈으로 들어갔다. 그래도 고소하다!
+AP 배율 ROGUE/ASSASSIN SoboroBread 공격 x0.98 받는 피해 x1.0 회피 x1.0 방어 0.97→5.8 이동 x1.0 버프 Barkskin
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 쓰다! 흐릿하던 머릿속이 거짓말처럼 맑아졌다.
+[GAME] 질겅질겅... 익숙한 맛이다. 투지가 솟는다!
+AP 배율 ROGUE/ASSASSIN BeefJerky 공격 x0.94 받는 피해 x1.0 회피 x1.0 방어 1.17→1.13 이동 x2.0 버프 Adrenaline
+[GAME] 쭈우욱! 가래떡이 끝없이 늘어난다.
+AP 배율 ROGUE/ASSASSIN GrilledRicecake 공격 x1.06 받는 피해 x1.0 회피 x1.0 방어 1.02→4.88 이동 x1.0 버프 Barkskin
+[GAME] 이것은 빵인가, 피자인가. 당신은 고민하는 사이에 다 먹어 버렸다.
+AP 배율 ROGUE/ASSASSIN PizzaBread 공격 x1.02 받는 피해 x1.0 회피 x1.0 방어 1.0→0.93 이동 x2.0 버프 Adrenaline
+AP 배율 ROGUE/ASSASSIN PotionOfStamina 공격 x1.07 받는 피해 x1.0 회피 x1.0 방어 1.07→0.98 이동 x1.5 버프 Stamina
+AP 배율 ROGUE/ASSASSIN ReversalTonic 공격 x0.97 받는 피해 x0.75 회피 x1.0 방어 1.1→1.0 이동 x1.0 버프 ReversalTonic$Guard
+[GAME] 당신은 캐러멜이 가장 많이 묻은 것부터 골라 먹었다.
+AP 배율 ROGUE/ASSASSIN CaramelPopcorn 공격 x1.05 받는 피해 x1.0 회피 x1.0 방어 0.9→0.93 이동 x3.0 버프 Haste
+[GAME] ++ 당신은 처형인의 리본을(를) 아카식 레코드에 부착했다.
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] @@ 배지 획득: 능숙한 미식가
+AP 배율 ROGUE/ASSASSIN PhantomMeat 공격 x1.35 받는 피해 x1.0 회피 x1.0 방어 0.92→20.43 이동 x1.0 버프 Barkskin Invisibility Preparation Talent$BountyHunterTracker
+[GAME] 고소하다! 땅콩이 오도독 씹힌다.
+AP 배율 ROGUE/ASSASSIN PeanutBread 공격 x0.96 받는 피해 x1.0 회피 x1.0 방어 0.97→5.5 이동 x1.0 버프 Barkskin
+[GAME] ++ 당신은 피의 매듭을(를) 장검에 부착했다.
+[GAME] 고소하다. 역시 땅콩만 남았다.
+AP 배율 ROGUE/ASSASSIN MixedNuts 공격 x1.03 받는 피해 x1.0 회피 x1.0 방어 1.05→7.17 이동 x1.0 버프 Barkskin
+[GAME] 당신은 트러플을 입안에서 천천히 녹였다. 심장이 두근거린다!
+AP 배율 ROGUE/ASSASSIN Truffles 공격 x0.95 받는 피해 x1.0 회피 x1.0 방어 1.0→0.85 이동 x2.0 버프 Adrenaline
+[GAME] 톡 쏘는 액체가 목구멍을 타고 넘어갔다!
+[GAME] ++ 당신은 심장이 거세게 뛰는 것을 느꼈다!
+AP 배율 ROGUE/ASSASSIN EnergyDrink 공격 x2.06 받는 피해 x1.0 회피 x1.0 방어 0.98→1.02 이동 x2.0 버프 EnergyRush
+[GAME] 구수하고 든든하다. 손까지 따뜻해진다.
+AP 배율 ROGUE/ASSASSIN SoyMilk 공격 x0.92 받는 피해 x1.0 회피 x1.0 방어 0.9→4.8 이동 x1.0 버프 Barkskin
+[GAME] ++ 6! 금화가 쏟아지고, 플래티넘 칩 2개를 얻었다!
+[GAME] 살이 뼈에서 스르르 떨어진다! 온몸에 힘이 솟는다!
+AP 배율 ROGUE/ASSASSIN GalbiKit 공격 x1.09 받는 피해 x1.0 회피 x1.0 방어 1.02→1.02 이동 x2.0 버프 Adrenaline
+[GAME] 상태 회복!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 이 음식은 매우 맛있었다!
+AP 배율 ROGUE/ASSASSIN JackpotCocktail 공격 x0.9 받는 피해 x1.0 회피 x1.0 방어 0.98→0.95 이동 x2.0 버프 Adrenaline
+AP 배율 ROGUE/ASSASSIN ScrollOfChallenge 공격 x1.27 받는 피해 x1.0 회피 x1.0 방어 0.93→0.98 이동 x1.0 버프 ScrollOfChallenge$ChallengeArena Invisibility Preparation Talent$BountyHunterTracker
+[GAME] ++ 당신은 깃털과도 같이 가벼워짐을 느낀다!
+[GAME] ++ 당신은 칩 펜던트을(를) 아카식 레코드에 부착했다.
+[GAME] 겉은 바삭하고 속은 촉촉하다. 당신은 스스로에게 박수를 보냈다!
+AP 배율 ROGUE/ASSASSIN SteakKit 공격 x0.99 받는 피해 x1.0 회피 x1.0 방어 0.98→1.03 이동 x2.0 버프 Adrenaline
+[GAME] 지글지글... 당신은 해물파전의 바삭한 가장자리부터 뜯어 먹었다!
+[GAME] @@ 배지 획득: 베테랑 미식가
+AP 배율 ROGUE/ASSASSIN PajeonKit 공격 x1.0 받는 피해 x1.0 회피 x1.0 방어 0.93→8.78 이동 x1.0 버프 Barkskin WellFed
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 칩이 번쩍이며 당신을 계단 앞으로 순간이동시켰다.
+[GAME] ++ 당신은 행운의 깃털을(를) 장검에 부착했다.
+[GAME] ** 이 아이템은 영화관의 상영관 안에서만 사용할 수 있다.
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] ** 당신은 에너지로 가득 찼다!
+AP 배율 ROGUE/ASSASSIN PotionOfHaste 공격 x0.93 받는 피해 x1.0 회피 x1.0 방어 0.93→1.17 이동 x3.0 버프 Haste
+[GAME] 당신은 갑옷의 틈새에 테이프를 감았다. 왠지 든든하다.
+AP 배율 ROGUE/ASSASSIN PotionOfEarthenArmor 공격 x0.92 받는 피해 x1.0 회피 x1.0 방어 1.05→7.2 이동 x1.0 버프 Barkskin
+[GAME] ++ 당신은 서리 방울을(를) 장검에 부착했다.
+[GAME] 당신은 파인애플을 손질했다. 껍질과 싸우는 것이 더 힘들었다.
+AP 배율 ROGUE/ASSASSIN Pineapple 공격 x1.07 받는 피해 x1.0 회피 x1.0 방어 0.92→6.85 이동 x1.0 버프 Barkskin
+AP 모두 겹치기 ROGUE/ASSASSIN [Tanghulu, Cola, SoboroBread, BeefJerky, GrilledRicecake, PizzaBread, PotionOfStamina, ReversalTonic, CaramelPopcorn, PhantomMeat, PeanutBread, MixedNuts, Truffles, EnergyDrink, SoyMilk, GalbiKit, JackpotCocktail, ScrollOfChallenge, SteakKit, PajeonKit, PotionOfHaste, PotionOfEarthenArmor, Pineapple]
+[GAME] 파삭! 설탕 옷이 깨지며 과즙이 터진다!
+[GAME] 달고 톡 쏘는 맛에 정신이 번쩍 든다!
+[GAME] 부스러기가 갑옷 틈으로 들어갔다. 그래도 고소하다!
+[GAME] 질겅질겅... 익숙한 맛이다. 투지가 솟는다!
+[GAME] 쭈우욱! 가래떡이 끝없이 늘어난다.
+[GAME] 이것은 빵인가, 피자인가. 당신은 고민하는 사이에 다 먹어 버렸다.
+[GAME] 당신은 캐러멜이 가장 많이 묻은 것부터 골라 먹었다.
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] @@ 배지 획득: 마스터 미식가
+[GAME] 고소하다! 땅콩이 오도독 씹힌다.
+[GAME] @@ 배지 획득: 초보 몬스터 사냥꾼
+[GAME] 고소하다. 역시 땅콩만 남았다.
+[GAME] 당신은 트러플을 입안에서 천천히 녹였다. 심장이 두근거린다!
+AP 모두 겹침 ROGUE/ASSASSIN 공격 x1.81 받는 피해 x1.0 회피 x1.0 방어 1.05→15.95 이동 x3.0 버프 Stamina Barkskin Invisibility Preparation Adrenaline Talent$BountyHunterTracker
+AP 판 23 ROGUE 도전 768
+[GAME] @@ 당신은 던전의 25층으로 올라왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 베테랑 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 마스터 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 최고의 탐험가
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 당신의 방어구가 변화함에 따라, 왕관은 밝게 빛나다가 산산조각나 버렸다!
+[GAME] @@ 던전의 22층으로 돌아왔다.
+[GAME] ++ 당신은 이 층 어딘가에 숨겨진 방이 존재함을 확신했다.
+[GAME] ** 당신의 발걸음이 던전에 울려 퍼졌다.
+[GAME] @@ 배지 획득: 초보 몬스터 사냥꾼
+[GAME] 당신은 어떻게든 다른 존재들의 생각을 느낄 수 있게 되었다!
+[GAME] 질겅질겅... 씹을수록 정신이 또렷해진다.
+[GAME] 화한 기운이 근육을 풀어준다!
+[GAME] 크아악! 입에서 불을 뿜을 수 있을 것 같다!
+AP 배율 ROGUE/FREERUNNER FireNoodles 공격 x1.01 받는 피해 x1.0 회피 x1.0 방어 0.9→0.95 이동 x3.0 버프 FireImbue Haste ArtifactRecharge
+[GAME] 이 음식은 괜찮은 맛이 났다.
+[GAME] 당신은 트러플을 입안에서 천천히 녹였다. 심장이 두근거린다!
+AP 배율 ROGUE/FREERUNNER Truffles 공격 x1.04 받는 피해 x1.0 회피 x1.0 방어 0.88→1.0 이동 x2.0 버프 Adrenaline ArtifactRecharge
+[GAME] 쌉쌀한 맛이 온몸을 일깨운다!
+AP 배율 ROGUE/FREERUNNER CupCoffee 공격 x1.03 받는 피해 x1.0 회피 x1.0 방어 1.02→0.88 이동 x3.0 버프 Haste Bless ArtifactRecharge
+[GAME] 눈이 맑아지며 주변이 또렷하게 보인다.
+[GAME] ** 당신은 무언가를 눈치챘다.
+[GAME] ** 주문서가 내뱉은 분노에 찬 함성이 던전 전체에 울려퍼졌다!
+[GAME] 당신은 턱이 빠질 뻔했지만 결국 해냈다!
+[GAME] 당신은 파인애플을 손질했다. 껍질과 싸우는 것이 더 힘들었다.
+AP 배율 ROGUE/FREERUNNER Pineapple 공격 x1.01 받는 피해 x1.0 회피 x1.0 방어 1.08→8.67 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] 당신은 프레첼의 매듭을 이로 풀었다.
+[GAME] 당신은 양념을 입가에 묻혀 가며 먹었다! 몸이 후끈해진다!
+AP 배율 ROGUE/FREERUNNER SpicyChicken 공격 x1.03 받는 피해 x1.0 회피 x1.0 방어 0.97→1.22 이동 x2.0 버프 Adrenaline ArtifactRecharge
+[GAME] 당신은 귤을 까서 한 조각씩 먹었다. 눈이 번쩍 뜨인다!
+[GAME] @@ 배지 획득: 초보 미식가
+[GAME] 지글지글... 당신은 해물파전의 바삭한 가장자리부터 뜯어 먹었다!
+AP 배율 ROGUE/FREERUNNER PajeonKit 공격 x0.94 받는 피해 x1.0 회피 x1.0 방어 0.9→8.13 이동 x1.0 버프 Barkskin WellFed
+[GAME] ++ 당신은 숫돌 조각을(를) 장검에 부착했다.
+AP 배율 ROGUE/FREERUNNER ReversalTonic 공격 x0.95 받는 피해 x0.75 회피 x1.0 방어 0.87→0.8 이동 x1.0 버프 ReversalTonic$Guard
+[GAME] 구수하고 든든하다. 손까지 따뜻해진다.
+AP 배율 ROGUE/FREERUNNER SoyMilk 공격 x0.96 받는 피해 x1.0 회피 x1.0 방어 1.05→5.25 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] 이 음식은 바삭하고 고소했다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 이것은 빵인가, 피자인가. 당신은 고민하는 사이에 다 먹어 버렸다.
+AP 배율 ROGUE/FREERUNNER PizzaBread 공격 x0.96 받는 피해 x1.0 회피 x1.0 방어 1.12→0.95 이동 x2.0 버프 Adrenaline ArtifactRecharge
+[GAME] ++ 당신은 피의 매듭을(를) 장검에 부착했다.
+[GAME] 이 음식은 매우 맛있었다!
+AP 배율 ROGUE/FREERUNNER PhantomMeat 공격 x1.2 받는 피해 x1.0 회피 x1.0 방어 1.1→20.87 이동 x1.0 버프 Barkskin Invisibility Talent$ProtectiveShadowsTracker ArtifactRecharge
+[GAME] 쭈우욱! 가래떡이 끝없이 늘어난다.
+AP 배율 ROGUE/FREERUNNER GrilledRicecake 공격 x0.98 받는 피해 x1.0 회피 x1.0 방어 1.07→5.93 이동 x1.0 버프 Barkskin ArtifactRecharge
+AP 배율 ROGUE/FREERUNNER PotionOfStamina 공격 x1.01 받는 피해 x1.0 회피 x1.0 방어 0.9→1.0 이동 x1.5 버프 Stamina
+[GAME] ** 당신은 에너지로 가득 찼다!
+AP 배율 ROGUE/FREERUNNER PotionOfHaste 공격 x0.99 받는 피해 x1.0 회피 x1.0 방어 1.02→1.07 이동 x3.0 버프 Haste
+[GAME] ++ 당신은 깃털과도 같이 가벼워짐을 느낀다!
+AP 배율 ROGUE/FREERUNNER PotionOfEarthenArmor 공격 x1.04 받는 피해 x1.0 회피 x1.0 방어 1.15→7.2 이동 x1.0 버프 Barkskin
+[GAME] ++ 당신은 처형인의 리본을(를) 장검에 부착했다.
+[GAME] 부스러기가 갑옷 틈으로 들어갔다. 그래도 고소하다!
+AP 배율 ROGUE/FREERUNNER SoboroBread 공격 x0.96 받는 피해 x1.0 회피 x1.0 방어 0.92→6.38 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] 당신은 상처에 반창고를 붙였다.
+[GAME] 톡 쏘는 액체가 목구멍을 타고 넘어갔다!
+[GAME] ++ 당신은 심장이 거세게 뛰는 것을 느꼈다!
+AP 배율 ROGUE/FREERUNNER EnergyDrink 공격 x2.18 받는 피해 x1.0 회피 x1.0 방어 0.83→0.88 이동 x2.0 버프 EnergyRush ArtifactRecharge
+[GAME] 살이 뼈에서 스르르 떨어진다! 온몸에 힘이 솟는다!
+[GAME] @@ 배지 획득: 능숙한 미식가
+AP 배율 ROGUE/FREERUNNER GalbiKit 공격 x0.96 받는 피해 x1.0 회피 x1.0 방어 0.92→1.05 이동 x2.0 버프 Adrenaline
+[GAME] 당신은 손이 투명해지는 것을 보았다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 당신은 갑옷의 틈새에 테이프를 감았다. 왠지 든든하다.
+[GAME] ++ 4! 당신의 발걸음이 빨라졌다.
+AP 배율 ROGUE/FREERUNNER LuckyDie 공격 x1.01 받는 피해 x1.0 회피 x1.0 방어 1.0→0.87 이동 x3.0 버프 Haste
+[GAME] 고소하다. 역시 땅콩만 남았다.
+AP 배율 ROGUE/FREERUNNER MixedNuts 공격 x1.09 받는 피해 x1.0 회피 x1.0 방어 1.03→7.02 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] ++ 당신은 칩 펜던트을(를) 장검에 부착했다.
+[GAME] 이 음식은 매우 맛있었다!
+AP 배율 ROGUE/FREERUNNER JackpotCocktail 공격 x1.02 받는 피해 x1.0 회피 x1.0 방어 1.18→1.0 이동 x2.0 버프 Adrenaline ArtifactRecharge
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 쓰다! 흐릿하던 머릿속이 거짓말처럼 맑아졌다.
+[GAME] ++ 당신은 행운의 깃털을(를) 장검에 부착했다.
+[GAME] 겉은 바삭하고 속은 촉촉하다. 당신은 스스로에게 박수를 보냈다!
+AP 배율 ROGUE/FREERUNNER SteakKit 공격 x0.97 받는 피해 x1.0 회피 x1.0 방어 1.07→0.97 이동 x2.0 버프 Adrenaline
+[GAME] 질겅질겅... 익숙한 맛이다. 투지가 솟는다!
+AP 배율 ROGUE/FREERUNNER BeefJerky 공격 x1.0 받는 피해 x1.0 회피 x1.0 방어 0.92→0.98 이동 x2.0 버프 Adrenaline ArtifactRecharge
+[GAME] 칩이 번쩍이며 당신을 계단 앞으로 순간이동시켰다.
+[GAME] ++ 힘이 솟아난다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 당신은 캐러멜이 가장 많이 묻은 것부터 골라 먹었다.
+AP 배율 ROGUE/FREERUNNER CaramelPopcorn 공격 x0.97 받는 피해 x1.0 회피 x1.0 방어 0.92→0.92 이동 x3.0 버프 Haste ArtifactRecharge
+[GAME] 고소하다! 땅콩이 오도독 씹힌다.
+[GAME] @@ 배지 획득: 베테랑 미식가
+AP 배율 ROGUE/FREERUNNER PeanutBread 공격 x1.11 받는 피해 x1.0 회피 x1.0 방어 0.95→6.45 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] ** 이 아이템은 영화관의 상영관 안에서만 사용할 수 있다.
+AP 모두 겹치기 ROGUE/FREERUNNER [FireNoodles, Truffles, CupCoffee, Pineapple, SpicyChicken, PajeonKit, ReversalTonic, SoyMilk, PizzaBread, PhantomMeat, GrilledRicecake, PotionOfStamina, PotionOfHaste, PotionOfEarthenArmor, SoboroBread, EnergyDrink, GalbiKit, LuckyDie, MixedNuts, JackpotCocktail, SteakKit, BeefJerky, CaramelPopcorn, PeanutBread]
+[GAME] 크아악! 입에서 불을 뿜을 수 있을 것 같다!
+[GAME] 당신은 트러플을 입안에서 천천히 녹였다. 심장이 두근거린다!
+[GAME] 쌉쌀한 맛이 온몸을 일깨운다!
+[GAME] 당신은 파인애플을 손질했다. 껍질과 싸우는 것이 더 힘들었다.
+[GAME] 당신은 양념을 입가에 묻혀 가며 먹었다! 몸이 후끈해진다!
+[GAME] 지글지글... 당신은 해물파전의 바삭한 가장자리부터 뜯어 먹었다!
+[GAME] 구수하고 든든하다. 손까지 따뜻해진다.
+[GAME] 이것은 빵인가, 피자인가. 당신은 고민하는 사이에 다 먹어 버렸다.
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 쭈우욱! 가래떡이 끝없이 늘어난다.
+[GAME] @@ 배지 획득: 마스터 미식가
+[GAME] ** 당신은 에너지로 가득 찼다!
+[GAME] @@ 배지 획득: 수많은 색깔
+[GAME] 부스러기가 갑옷 틈으로 들어갔다. 그래도 고소하다!
+[GAME] 톡 쏘는 액체가 목구멍을 타고 넘어갔다!
+[GAME] ++ 당신은 심장이 거세게 뛰는 것을 느꼈다!
+[GAME] 살이 뼈에서 스르르 떨어진다! 온몸에 힘이 솟는다!
+[GAME] ++ 2! 상처가 아물기 시작한다.
+[GAME] 고소하다. 역시 땅콩만 남았다.
+[GAME] 당신은 캐러멜이 가장 많이 묻은 것부터 골라 먹었다.
+AP 모두 겹침 ROGUE/FREERUNNER 공격 x2.2 받는 피해 x1.0 회피 x1.0 방어 1.05→14.07 이동 x9.0 버프 Barkskin Momentum WellFed Invisibility Talent$ProtectiveShadowsTracker Stamina Haste Barkskin EnergyRush ArtifactRecharge
+AP 판 24 ROGUE 도전 528
+[GAME] @@ 당신은 던전의 25층으로 올라왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 베테랑 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 마스터 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 최고의 탐험가
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 쥐 대왕의 앞발이 밝게 빛나며 당신의 갑옷이 변화했다!
+[GAME] @@ 배지 획득: 초보 인챈터
+[GAME] @@ 배지 획득: 능숙한 인챈터
+[GAME] @@ 던전의 23층으로 돌아왔다.
+[GAME] ++ 당신은 이 층 어딘가에 숨겨진 방이 존재함을 확신했다.
+[GAME] 차가운 커피에 정신이 번쩍 든다!
+AP 배율 ROGUE/CUTTHROAT IcedAmericano 공격 x0.99 받는 피해 x1.0 회피 x1.0 방어 0.97→1.02 이동 x3.0 버프 Haste ArtifactRecharge
+[GAME] 껍질을 까는 재미가 있다.
+[GAME] 당신은 트러플을 입안에서 천천히 녹였다. 심장이 두근거린다!
+AP 배율 ROGUE/CUTTHROAT Truffles 공격 x1.01 받는 피해 x1.0 회피 x1.0 방어 0.83→1.07 이동 x2.0 버프 Adrenaline ArtifactRecharge
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 주문서가 당신의 거울상을 만들었다.
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 달콤한 국물 끝에 밥알이 씹힌다!
+[GAME] 이 커피는 부드럽고 고소했다!
+AP 배율 ROGUE/CUTTHROAT CafeLatte 공격 x0.91 받는 피해 x1.0 회피 x1.0 방어 0.88→1.03 이동 x3.0 버프 Haste ArtifactRecharge
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 당신은 빨대를 포기하고 컵째 마셨다. 머리가 띵하다!
+[GAME] 바삭한 패티 사이로 새우가 통통 씹힌다!
+[GAME] @@ 배지 획득: 초보 미식가
+[GAME] 이 음식은 매우 든든했다!
+[GAME] 탱글! 진짜 포도가 조금 심심하게 느껴진다.
+[GAME] ++ 당신은 칩 펜던트을(를) 특대검에 부착했다.
+[GAME] 찌릿! 손끝에서 장비로 기운이 흘러 들어간다.
+[GAME] ** 이 아이템은 영화관의 상영관 안에서만 사용할 수 있다.
+[GAME] ++ 당신은 서리 방울을(를) 특대검에 부착했다.
+[GAME] 지글지글... 당신은 해물파전의 바삭한 가장자리부터 뜯어 먹었다!
+AP 배율 ROGUE/CUTTHROAT PajeonKit 공격 x1.01 받는 피해 x1.0 회피 x1.0 방어 1.15→8.52 이동 x1.0 버프 Barkskin WellFed
+[GAME] ++ 당신은 숫돌 조각을(를) 장검에 부착했다.
+AP 배율 ROGUE/CUTTHROAT WhetstoneCharm 공격 x1.29 받는 피해 x1.0 회피 x1.0 방어 0.97→0.97 이동 x1.0 버프
+[GAME] 쓰다! 흐릿하던 머릿속이 거짓말처럼 맑아졌다.
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 당신은 파인애플을 손질했다. 껍질과 싸우는 것이 더 힘들었다.
+AP 배율 ROGUE/CUTTHROAT Pineapple 공격 x1.05 받는 피해 x1.0 회피 x1.0 방어 1.18→7.65 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] 이 음식은 매우 맛있었다!
+AP 배율 ROGUE/CUTTHROAT PhantomMeat 공격 x1.18 받는 피해 x1.0 회피 x1.0 방어 0.82→21.88 이동 x1.0 버프 Barkskin Invisibility Talent$ProtectiveShadowsTracker ArtifactRecharge
+[GAME] 고소하다! 땅콩이 오도독 씹힌다.
+AP 배율 ROGUE/CUTTHROAT PeanutBread 공격 x0.89 받는 피해 x1.0 회피 x1.0 방어 1.0→6.5 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] 구수하고 든든하다. 손까지 따뜻해진다.
+AP 배율 ROGUE/CUTTHROAT SoyMilk 공격 x0.98 받는 피해 x1.0 회피 x1.0 방어 1.02→5.98 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] ++ 당신은 사냥꾼의 송곳니을(를) 장검에 부착했다.
+[GAME] ++ 힘이 솟아난다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] @@ 배지 획득: 능숙한 미식가
+[GAME] 쭈우욱! 가래떡이 끝없이 늘어난다.
+AP 배율 ROGUE/CUTTHROAT GrilledRicecake 공격 x1.03 받는 피해 x1.0 회피 x1.0 방어 1.0→6.0 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] 질겅질겅... 익숙한 맛이다. 투지가 솟는다!
+AP 배율 ROGUE/CUTTHROAT BeefJerky 공격 x1.03 받는 피해 x1.0 회피 x1.0 방어 0.97→0.98 이동 x2.0 버프 Adrenaline ArtifactRecharge
+[GAME] ++ 6! 금화가 쏟아지고, 플래티넘 칩 2개를 얻었다!
+[GAME] 이 음식은 매우 맛있었다!
+AP 배율 ROGUE/CUTTHROAT JackpotCocktail 공격 x0.99 받는 피해 x1.0 회피 x1.0 방어 0.95→1.03 이동 x2.0 버프 Adrenaline ArtifactRecharge
+[GAME] 당신은 갑옷의 틈새에 테이프를 감았다. 왠지 든든하다.
+[GAME] 상태 회복!
+[GAME] 이 음식은 매우 맛있었다!
+AP 배율 ROGUE/CUTTHROAT ReversalTonic 공격 x0.96 받는 피해 x0.75 회피 x1.0 방어 0.98→1.08 이동 x1.0 버프 ReversalTonic$Guard
+[GAME] 칩이 번쩍이며 당신을 계단 앞으로 순간이동시켰다.
+[GAME] 겉은 바삭하고 속은 촉촉하다. 당신은 스스로에게 박수를 보냈다!
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+AP 배율 ROGUE/CUTTHROAT SteakKit 공격 x0.97 받는 피해 x1.0 회피 x1.0 방어 0.9→0.95 이동 x2.0 버프 Adrenaline SwarmIntelTracker
+[GAME] 당신은 상처에 반창고를 붙였다.
+[GAME] ++ 당신은 행운의 깃털을(를) 장검에 부착했다.
+[GAME] 톡 쏘는 액체가 목구멍을 타고 넘어갔다!
+[GAME] ++ 당신은 심장이 거세게 뛰는 것을 느꼈다!
+[GAME] @@ 배지 획득: 초보 몬스터 사냥꾼
+AP 배율 ROGUE/CUTTHROAT EnergyDrink 공격 x1.99 받는 피해 x1.0 회피 x1.0 방어 0.97→0.97 이동 x2.0 버프 EnergyRush ArtifactRecharge SwarmIntelTracker
+[GAME] ** 당신은 에너지로 가득 찼다!
+AP 배율 ROGUE/CUTTHROAT PotionOfHaste 공격 x0.94 받는 피해 x1.0 회피 x1.0 방어 1.12→0.97 이동 x3.0 버프 Haste
+[GAME] ++ 당신은 깃털과도 같이 가벼워짐을 느낀다!
+[GAME] 이것은 빵인가, 피자인가. 당신은 고민하는 사이에 다 먹어 버렸다.
+AP 배율 ROGUE/CUTTHROAT PizzaBread 공격 x1.01 받는 피해 x1.0 회피 x1.0 방어 0.97→1.02 이동 x2.0 버프 Adrenaline ArtifactRecharge
+[GAME] ++ 당신은 처형인의 리본을(를) 장검에 부착했다.
+[GAME] 부스러기가 갑옷 틈으로 들어갔다. 그래도 고소하다!
+AP 배율 ROGUE/CUTTHROAT SoboroBread 공격 x1.01 받는 피해 x1.0 회피 x1.0 방어 0.9→6.13 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] 고소하다. 역시 땅콩만 남았다.
+AP 배율 ROGUE/CUTTHROAT MixedNuts 공격 x0.98 받는 피해 x1.0 회피 x1.0 방어 1.0→7.17 이동 x1.0 버프 Barkskin ArtifactRecharge
+[GAME] 당신은 캐러멜이 가장 많이 묻은 것부터 골라 먹었다.
+[GAME] @@ 배지 획득: 베테랑 미식가
+AP 배율 ROGUE/CUTTHROAT CaramelPopcorn 공격 x1.01 받는 피해 x1.0 회피 x1.0 방어 1.0→1.15 이동 x3.0 버프 Haste ArtifactRecharge
+AP 배율 ROGUE/CUTTHROAT PotionOfEarthenArmor 공격 x0.98 받는 피해 x1.0 회피 x1.0 방어 0.92→7.22 이동 x1.0 버프 Barkskin
+AP 배율 ROGUE/CUTTHROAT PotionOfStamina 공격 x0.96 받는 피해 x1.0 회피 x1.0 방어 0.92→0.95 이동 x1.5 버프 Stamina
+[GAME] 이 음식은 바삭하고 고소했다!
+[GAME] 살이 뼈에서 스르르 떨어진다! 온몸에 힘이 솟는다!
+AP 배율 ROGUE/CUTTHROAT GalbiKit 공격 x1.01 받는 피해 x1.0 회피 x1.0 방어 1.1→1.07 이동 x2.0 버프 Adrenaline
+AP 모두 겹치기 ROGUE/CUTTHROAT [IcedAmericano, Truffles, CafeLatte, PajeonKit, WhetstoneCharm, Pineapple, PhantomMeat, PeanutBread, SoyMilk, GrilledRicecake, BeefJerky, JackpotCocktail, ReversalTonic, SteakKit, EnergyDrink, PotionOfHaste, PizzaBread, SoboroBread, MixedNuts, CaramelPopcorn, PotionOfEarthenArmor, PotionOfStamina, GalbiKit]
+[GAME] 차가운 커피에 정신이 번쩍 든다!
+[GAME] 당신은 트러플을 입안에서 천천히 녹였다. 심장이 두근거린다!
+[GAME] 이 커피는 부드럽고 고소했다!
+[GAME] 지글지글... 당신은 해물파전의 바삭한 가장자리부터 뜯어 먹었다!
+[GAME] ++ 당신은 숫돌 조각을(를) 특대검에 부착했다.
+[GAME] 당신은 파인애플을 손질했다. 껍질과 싸우는 것이 더 힘들었다.
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 고소하다! 땅콩이 오도독 씹힌다.
+[GAME] 구수하고 든든하다. 손까지 따뜻해진다.
+[GAME] @@ 배지 획득: 마스터 미식가
+[GAME] 쭈우욱! 가래떡이 끝없이 늘어난다.
+[GAME] 질겅질겅... 익숙한 맛이다. 투지가 솟는다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 겉은 바삭하고 속은 촉촉하다. 당신은 스스로에게 박수를 보냈다!
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] 톡 쏘는 액체가 목구멍을 타고 넘어갔다!
+[GAME] ++ 당신은 심장이 거세게 뛰는 것을 느꼈다!
+[GAME] ** 당신은 에너지로 가득 찼다!
+[GAME] 이것은 빵인가, 피자인가. 당신은 고민하는 사이에 다 먹어 버렸다.
+[GAME] @@ 배지 획득: 수많은 색깔
+AP 모두 겹침 ROGUE/CUTTHROAT 공격 x2.03 받는 피해 x1.0 회피 x1.0 방어 0.82→11.85 이동 x12.0 버프 Barkskin WellFed Invisibility Talent$ProtectiveShadowsTracker Adrenaline EnergyRush ArtifactRecharge Haste Barkskin
+AP 판 25 ROGUE 도전 512
+[GAME] @@ 당신은 던전의 25층으로 올라왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 베테랑 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 마스터 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 최고의 탐험가
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 당신의 방어구가 변화함에 따라, 왕관은 밝게 빛나다가 산산조각나 버렸다!
+[GAME] @@ 던전의 22층으로 돌아왔다.
+[GAME] 끔찍하게 쓰다! 하지만 몸은 나아진 것 같다.
+[GAME] ++ 당신은 사냥꾼의 송곳니을(를) 장검에 부착했다.
+[GAME] 당신은 갑옷의 틈새에 테이프를 감았다. 왠지 든든하다.
+[GAME] 파삭! 설탕 옷이 깨지며 과즙이 터진다!
+AP 배율 ROGUE/ASSASSIN Tanghulu 공격 x0.95 받는 피해 x1.0 회피 x1.0 방어 0.9→1.1 이동 x3.0 버프 Haste
+[GAME] 보글보글... 당신은 겹겹이 쌓인 고기와 배추를 건져 먹었다!
+[GAME] @@ 배지 획득: 초보 몬스터 사냥꾼
+[GAME] 부드럽고 향긋하다. 생각이 차분해진다.
+[GAME] ** 집을만한 것이 없다.
+[GAME] 당신은 김말이를 떡볶이 국물에 푹 찍어 먹었다.
+[GAME] ** 앗 뜨거!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 이 음식은...수상한 맛이 났다.
+[GAME] 이 음식은 바삭하고 고소했다!
+[GAME] 당신은 순식간에 한 마리를 비웠다! 왠지 든든하다.
+[GAME] ++ 당신은 더 이상 강해질 순 없지만, 당신의 경험들은 당신에게 새로운 힘을 주었다!
+[GAME] 당신은 턱이 빠질 뻔했지만 결국 해냈다!
+[GAME] 이번에는 김이 찢어지지 않았다! 작은 승리다.
+[GAME] ++ 당신은 행운의 깃털을(를) 장검에 부착했다.
+[GAME] 고소하다! 땅콩이 오도독 씹힌다.
+[GAME] @@ 배지 획득: 초보 미식가
+AP 배율 ROGUE/ASSASSIN PeanutBread 공격 x1.0 받는 피해 x1.0 회피 x1.0 방어 1.05→5.12 이동 x1.0 버프 Barkskin
+[GAME] 살이 뼈에서 스르르 떨어진다! 온몸에 힘이 솟는다!
+AP 배율 ROGUE/ASSASSIN GalbiKit 공격 x0.97 받는 피해 x1.0 회피 x1.0 방어 1.0→0.92 이동 x2.0 버프 Adrenaline
+[GAME] 쭈우욱! 가래떡이 끝없이 늘어난다.
+AP 배율 ROGUE/ASSASSIN GrilledRicecake 공격 x0.98 받는 피해 x1.0 회피 x1.0 방어 0.93→5.12 이동 x1.0 버프 Barkskin
+[GAME] 당신의 기분이 나아졌다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 이것은 빵인가, 피자인가. 당신은 고민하는 사이에 다 먹어 버렸다.
+AP 배율 ROGUE/ASSASSIN PizzaBread 공격 x1.07 받는 피해 x1.0 회피 x1.0 방어 0.93→0.98 이동 x2.0 버프 Adrenaline
+[GAME] ++ 1! 금화 몇 개가 굴러 나왔다.
+[GAME] ** 이 아이템은 영화관의 상영관 안에서만 사용할 수 있다.
+[GAME] ** 당신은 에너지로 가득 찼다!
+AP 배율 ROGUE/ASSASSIN PotionOfHaste 공격 x1.04 받는 피해 x1.0 회피 x1.0 방어 1.0→1.07 이동 x3.0 버프 Haste
+[GAME] ++ 당신은 칩 펜던트을(를) 장검에 부착했다.
+[GAME] 구수하고 든든하다. 손까지 따뜻해진다.
+AP 배율 ROGUE/ASSASSIN SoyMilk 공격 x0.99 받는 피해 x1.0 회피 x1.0 방어 1.07→5.12 이동 x1.0 버프 Barkskin
+[GAME] 이 음식은 매우 맛있었다!
+AP 배율 ROGUE/ASSASSIN PotionOfStamina 공격 x1.07 받는 피해 x1.0 회피 x1.0 방어 1.05→1.05 이동 x1.5 버프 Stamina
+[GAME] 이 음식은 매우 맛있었다!
+AP 배율 ROGUE/ASSASSIN JackpotCocktail 공격 x0.9 받는 피해 x1.0 회피 x1.0 방어 1.02→0.92 이동 x2.0 버프 Adrenaline
+[GAME] 칩이 번쩍이며 당신을 계단 앞으로 순간이동시켰다.
+[GAME] 쓰다! 흐릿하던 머릿속이 거짓말처럼 맑아졌다.
+[GAME] ++ 힘이 솟아난다!
+[GAME] 이 음식은 매우 맛있었다!
+AP 배율 ROGUE/ASSASSIN PotionOfEarthenArmor 공격 x0.96 받는 피해 x1.0 회피 x1.0 방어 0.95→6.97 이동 x1.0 버프 Barkskin
+[GAME] 지글지글... 당신은 해물파전의 바삭한 가장자리부터 뜯어 먹었다!
+[GAME] @@ 배지 획득: 능숙한 미식가
+AP 배율 ROGUE/ASSASSIN PajeonKit 공격 x1.0 받는 피해 x1.0 회피 x1.0 방어 0.97→8.72 이동 x1.0 버프 Barkskin WellFed
+AP 배율 ROGUE/ASSASSIN ScrollOfChallenge 공격 x1.3 받는 피해 x1.0 회피 x1.0 방어 0.9→1.08 이동 x1.0 버프 ScrollOfChallenge$ChallengeArena Invisibility Preparation Talent$ProtectiveShadowsTracker Talent$BountyHunterTracker
+[GAME] 당신은 상처에 반창고를 붙였다.
+[GAME] 질겅질겅... 익숙한 맛이다. 투지가 솟는다!
+AP 배율 ROGUE/ASSASSIN BeefJerky 공격 x1.0 받는 피해 x1.0 회피 x1.0 방어 1.17→1.0 이동 x2.0 버프 Adrenaline
+[GAME] ++ 당신은 숫돌 조각을(를) 장검에 부착했다.
+AP 배율 ROGUE/ASSASSIN ReversalTonic 공격 x1.01 받는 피해 x0.75 회피 x1.0 방어 0.82→1.13 이동 x1.0 버프 ReversalTonic$Guard
+[GAME] 겉은 바삭하고 속은 촉촉하다. 당신은 스스로에게 박수를 보냈다!
+AP 배율 ROGUE/ASSASSIN SteakKit 공격 x0.94 받는 피해 x1.0 회피 x1.0 방어 0.88→1.05 이동 x2.0 버프 Adrenaline
+[GAME] 톡 쏘는 액체가 목구멍을 타고 넘어갔다!
+[GAME] ++ 당신은 심장이 거세게 뛰는 것을 느꼈다!
+AP 배율 ROGUE/ASSASSIN EnergyDrink 공격 x2.1 받는 피해 x1.0 회피 x1.0 방어 1.03→0.98 이동 x2.0 버프 EnergyRush
+[GAME] ++ 당신은 서리 방울을(를) 장검에 부착했다.
+[GAME] 당신은 캐러멜이 가장 많이 묻은 것부터 골라 먹었다.
+AP END 시간 판 25 동작 3843 저장 0 한 일 {갑옷 DeathMark=7, 갑옷 Ratmogrify=2, 갑옷 ShadowClone=9, 갑옷 SmokeBomb=7, 이동=25, 작게 맞춘 창 WndArcanaPick 세로 2.75/3=25, 전직 ASSASSIN=9, 전직 CUTTHROAT=8, 전직 FREERUNNER=8, 창 Alchemize$WndAlchemizeItem=10, 창 Chasm$1$1=2, 창 Potion$2=12, 창 PotionOfDivineInspiration$1=1, 창 ScrollOfDivination$WndDivination=2, 창 ScrollOfMetamorphosis$WndMetamorphChoose=2, 창 ScrollOfMetamorphosis$WndMetamorphReplace=4, 창 WndArcanaPick=25, 창 WndBag=425, 창 WndInfoTalent=6, 칸 고름=51}
+   합 1 자국 | 영웅 이동 속도 지나침
+   합 1 자국 | Gnoll 아군으로 남음
+AP BUG 교착 위험 | Actor.class ↔ Char
+   차례 스레드: Actor.class을 쥐고 Char
+        Char.buff:1327
+        AscensionChallenge.statModifier:113
+        Mob.onAdd:242
+        Actor.add:375
+        Actor.addDelayed:362
+        GameScene.add:1292
+        GameScene.add:1279
+        Level.spawnMob:844
+        MobSpawner.act:45
+        Actor.process:323
+        GameScene$3.run:975
+   그리는 스레드: Char을 쥐고 Actor.class
+        Actor.chars:424
+        Char.add:1367
+        Hero.add:2499
+        Buff.attachTo:75
+        ClassArmor$Charger.attachTo:363
+        ClassArmor.activate:83
+        KingsCrown.upgradeArmor:112
+        Fuzz.setup:209
+        Fuzz.arriveAt:203
+        Fuzz.fuzz:179
+        Fuzz.tick:156
+        AutoPlay.render:174
+        Lwjgl3Window.update:435
+        Lwjgl3Application.loop:181
+AP BUG 교착 위험 | Char ↔ Actor.class
+   차례 스레드: Char을 쥐고 Actor.class
+        Actor.remove:386
+        Char.remove:1391
+        Mob.remove:651
+        Buff.detach:85
+        Frost.detach:108
+        FlavourBuff.act:31
+        Actor.process:323
+        GameScene$3.run:975
+   그리는 스레드: Actor.class을 쥐고 Char
+        Char.onRemove:1403
+        Actor.remove:391
+        Char.destroy:1220
+        Mob.destroy:1106
+        Mix.place:159
+        Mix.stackStep:167
+        Mix.extra:40
+        Fuzz.fuzz:190
+        Fuzz.tick:156
+        AutoPlay.render:174
+        Lwjgl3Window.update:435
+        Lwjgl3Application.loop:181
+        Lwjgl3Application.<init>:153
+        Fuzz.main:63

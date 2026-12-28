@@ -1,0 +1,33 @@
+[Controllers] added manager for application, 1 managers active
+[GAME] @@ 당신은 던전의 25층으로 올라왔다.
+[GAME] @@ 던전의 25층으로 돌아왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+AP START p01_halls 화면층=25 level=InvertedStartLevel feel=NONE view=8/8 lvl=4 HT=35 +0
+AP   t1 boss=- enemies=0 taken=0 max=0
+AP END p01_halls turns=4 taken=0 maxHit=0 dodges=0 trapped=0 events={}
+[GAME] @@ 던전의 23층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 초보 탐험가 (6레벨 도달)
+AP START p03_halls 화면층=23 level=HallsLevel feel=NONE view=8/8 lvl=6 HT=45 +1
+AP   t1 boss=- enemies=9 taken=0 max=0
+AP END p03_halls turns=4 taken=0 maxHit=0 dodges=0 trapped=0 events={}
+[GAME] @@ 던전의 21층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 당신은 진한 풀 냄새를 맡았다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+AP START p05_halls 화면층=21 level=HallsLevel feel=GRASS view=8/8 lvl=8 HT=55 +1
+AP   t1 boss=- enemies=4 taken=0 max=0
+AP END p05_halls turns=4 taken=0 maxHit=0 dodges=0 trapped=0 events={}
+AP DONE

@@ -1,0 +1,75 @@
+[Controllers] added manager for application, 1 managers active
+[GAME] @@ 당신은 던전의 25층으로 올라왔다.
+[GAME] @@ 던전의 23층으로 돌아왔다.
+[GAME] ** 당신은 물이 흐르는 소리를 들었다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 초보 탐험가 (6레벨 도달)
+AP START p03_summon00 화면층=23 level=HallsLevel feel=WATER view=8/8 lvl=6 HT=45 +1
+AP   t1 boss=- enemies=0 taken=0 max=0
+AP SUMMON p03_summon00 n=6 samples=123 runWhileStill={} seen={BlackSlime.idle=91, BlackSlime.special=22, BlueSlime.idle=91, BlueSlime.special=22, EarthWisp.idle=88, EarthWisp.special=25, Goblin.idle=88, Goblin.special=25, RedSlime.idle=91, RedSlime.special=22, Slime.idle=91, Slime.special=22}
+AP END p03_summon00 turns=8 taken=0 maxHit=0 dodges=0 trapped=0 events={}
+[GAME] @@ 던전의 23층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+AP START p03_summon01 화면층=23 level=HallsLevel feel=NONE view=8/8 lvl=6 HT=45 +1
+[GAME] @@ 배지 해금: 초보 몬스터 사냥꾼 (한 판에 적 10마리 처치)
+AP   t1 boss=- enemies=0 taken=0 max=0
+AP SUMMON p03_summon01 n=9 samples=113 runWhileStill={} seen={Firefly.idle=81, Firefly.special=22, FrogKnight.idle=81, FrogKnight.special=22, GoblinShaman.idle=81, GoblinShaman.special=22, GrayWolf.idle=81, GrayWolf.special=22, Kobold.idle=81, Kobold.special=22, Mushling.idle=81, Mushling.special=22, Sapling.idle=81, Sapling.special=22, SpikeTurtle.idle=81, SpikeTurtle.special=22, StoneGolem.idle=81, StoneGolem.special=22}
+AP END p03_summon01 turns=8 taken=0 maxHit=0 dodges=0 trapped=0 events={}
+[GAME] @@ 던전의 23층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 당신은 물이 흐르는 소리를 들었다.
+AP START p03_summon02 화면층=23 level=HallsLevel feel=WATER view=8/8 lvl=6 HT=45 +1
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+AP   t1 boss=- enemies=0 taken=8950 max=8950
+AP SUMMON p03_summon02 n=9 samples=137 runWhileStill={} seen={Cockatrice.idle=97, Cockatrice.special=28, FlameSlime.idle=101, FlameSlime.special=24, FlowerFairy.idle=97, FlowerFairy.special=28, FrostSlime.idle=101, FrostSlime.special=24, MushBrawler.idle=97, MushBrawler.special=28, RockSpirit.idle=97, RockSpirit.special=28, ShadowSlime.idle=101, ShadowSlime.special=24, SlimeHeap.idle=101, SlimeHeap.special=24, ThunderRabbit.idle=97, ThunderRabbit.special=28}
+AP END p03_summon02 turns=8 taken=8950 maxHit=8950 dodges=0 trapped=0 events={}
+[GAME] @@ 던전의 23층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 당신은 물이 흐르는 소리를 들었다.
+AP START p03_summon03 화면층=23 level=HallsLevel feel=WATER view=8/8 lvl=7 HT=50 +1
+AP   t1 boss=- enemies=0 taken=0 max=0
+AP SUMMON p03_summon03 n=9 samples=155 runWhileStill={} seen={Centaur.idle=109, Centaur.special=33, DarkElf.idle=109, DarkElf.special=33, ElfArcher.idle=109, ElfArcher.special=33, LanternFly.idle=109, LanternFly.special=33, Lizardman.idle=109, Lizardman.special=33, Magitech.idle=109, Magitech.special=33, OrcWarrior.idle=109, OrcWarrior.special=33, RockGolem.idle=109, RockGolem.special=33, Salamander.idle=109, Salamander.special=33}
+AP END p03_summon03 turns=8 taken=0 maxHit=0 dodges=0 trapped=0 events={}
+[GAME] @@ 던전의 23층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 이 층의 지형은 매우 위험해보인다.
+AP START p03_summon04 화면층=23 level=HallsLevel feel=TRAPS view=8/8 lvl=7 HT=50 +1
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+AP   t1 boss=- enemies=0 taken=8945 max=8945
+[GAME] ** 당신은 무언가를 눈치챘다.
+AP SUMMON p03_summon04 n=9 samples=137 runWhileStill={} seen={CrystalSlime.idle=100, CrystalSlime.special=25, EarthSpirit.idle=96, EarthSpirit.special=29, FairyPrincess.idle=96, FairyPrincess.special=29, GoblinWarlock.idle=96, GoblinWarlock.special=29, HelmSlime.idle=100, HelmSlime.special=25, LavaSlime.idle=100, LavaSlime.special=25, MushKnight.idle=96, MushKnight.special=29, VoidSlime.idle=100, VoidSlime.special=25, WarRabbit.idle=96, WarRabbit.special=29}
+AP END p03_summon04 turns=8 taken=8945 maxHit=8945 dodges=0 trapped=0 events={}
+AP DONE
+AP BUG 교착 위험 | Char ↔ Actor.class
+   차례 스레드: Char을 쥐고 Actor.class
+        Actor.remove:386
+        Char.remove:1391
+        Hero.remove:2520
+        Buff.detach:85
+        ShieldBuff.detach:58
+        BrokenSeal$WarriorShield.act:340
+        Actor.process:323
+        GameScene$3.run:975
+   그리는 스레드: Actor.class을 쥐고 Char
+        Char.onRemove:1403
+        Actor.remove:391
+        Char.destroy:1220
+        Mob.destroy:1106
+        AutoPlay.arrive:332
+        AutoPlay.tick:255
+        AutoPlay.render:174
+        Lwjgl3Window.update:435
+        Lwjgl3Application.loop:181
+        Lwjgl3Application.<init>:153
+        AutoPlay.main:137

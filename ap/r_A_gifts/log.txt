@@ -1,0 +1,284 @@
+[Controllers] added manager for application, 1 managers active
+[GAME] @@ 당신은 던전의 25층으로 올라왔다.
+[GAME] @@ 던전의 9층으로 돌아왔다.
+[GAME] ** 이 층의 지형은 매우 위험해보인다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 초보 탐험가 (6레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 능숙한 탐험가 (12레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 베테랑 탐험가 (18레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+AP START p17_gifts 화면층=9 level=PrisonLevel feel=TRAPS view=8/8 lvl=20 HT=115 +5
+AP   mob 해골 HT=65 gift=UNDYING 뒤집힌 힘
+   desc 뒤집힌 던전의 힘이 이 적에게 새로운 능력을 부여했습니다.  _불사의 뼈_: 처음 죽음에 이르는 피해를 입으면 최대 체력의 30%로 다시 일어섭니다.
+AP   mob 미치광이 도둑 HT=44 gift=VITALS 뒤집힌 힘
+   desc 뒤집힌 던전의 힘이 이 적에게 새로운 능력을 부여했습니다.  _급소 찌르기_: 5턴마다 한 번, 급소를 찔러 75%의 추가 피해를 입힙니다.
+AP   mob DM-100 HT=44 gift=OVERLOAD 뒤집힌 힘
+   desc 뒤집힌 던전의 힘이 이 적에게 새로운 능력을 부여했습니다.  _과부하_: 죽으면 바닥에 표시를 남기고, 잠시 후 주변 한 타일에 전류를 방출합니다. 멀리 떨어지면 피할 수 있습니다.
+AP   mob 감옥 경비원 HT=78 gift=BULWARK 뒤집힌 힘
+   desc 뒤집힌 던전의 힘이 이 적에게 새로운 능력을 부여했습니다.  _수문장의 방패_: 원거리 공격과 마법으로 받는 피해가 40% 감소합니다.
+AP   mob 사령술사 HT=78 gift=SOUL_SPLIT 뒤집힌 힘
+   desc 뒤집힌 던전의 힘이 이 적에게 새로운 능력을 부여했습니다.  _영혼 나누기_: 6타일 이내에 해골이 있으면 받는 피해의 절반을 해골에게 떠넘깁니다.
+AP   mob 흡혈 박쥐 HT=47 gift=SHRIEK 뒤집힌 힘
+   desc 뒤집힌 던전의 힘이 이 적에게 새로운 능력을 부여했습니다.  _부르는 울음_: 공격하면서 비명을 질러 10타일 이내의 적들을 불러 모읍니다.
+AP   t1 boss=- enemies=12 taken=0 max=0
+[GAME] 당신은 흡혈 박쥐을(를) 쓰러뜨렸다.
+[GAME] -- 감옥 경비원: "이쪽으로 와라!" 
+[GAME] ** 당신은 불구가 되었다!
+[GAME] ** 미치광이 도둑이 당신에게서 투척용 돌을(를) 훔쳤다!
+AP   t21 boss=- enemies=12 taken=222 max=28
+AP   t41 boss=- enemies=12 taken=654 max=42
+AP   t61 boss=- enemies=12 taken=999 max=42
+AP   t81 boss=- enemies=12 taken=1342 max=42
+AP   t101 boss=- enemies=12 taken=1737 max=42
+AP   t121 boss=- enemies=12 taken=2137 max=42
+AP   t141 boss=- enemies=12 taken=2463 max=42
+AP   t161 boss=- enemies=12 taken=2817 max=50
+AP done
+AP END p17_gifts turns=161 taken=2817 maxHit=50 dodges=0 trapped=0 events={SHRIEK=1, VITALS=2}
+[GAME] @@ 던전의 6층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 당신의 발걸음이 던전에 울려 퍼졌다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+AP START p20_gifts 화면층=6 level=PrisonLevel feel=CHASM view=8/8 lvl=23 HT=130 +6
+AP   mob 해골 HT=83 gift=UNDYING 뒤집힌 힘
+   desc 뒤집힌 던전의 힘이 이 적에게 새로운 능력을 부여했습니다.  _불사의 뼈_: 처음 죽음에 이르는 피해를 입으면 최대 체력의 30%로 다시 일어섭니다.
+AP   mob 미치광이 도둑 HT=57 gift=VITALS 뒤집힌 힘
+   desc 뒤집힌 던전의 힘이 이 적에게 새로운 능력을 부여했습니다.  _급소 찌르기_: 5턴마다 한 번, 급소를 찔러 75%의 추가 피해를 입힙니다.
+AP   mob DM-100 HT=57 gift=OVERLOAD 뒤집힌 힘
+   desc 뒤집힌 던전의 힘이 이 적에게 새로운 능력을 부여했습니다.  _과부하_: 죽으면 바닥에 표시를 남기고, 잠시 후 주변 한 타일에 전류를 방출합니다. 멀리 떨어지면 피할 수 있습니다.
+AP   mob 감옥 경비원 HT=100 gift=BULWARK 뒤집힌 힘
+   desc 뒤집힌 던전의 힘이 이 적에게 새로운 능력을 부여했습니다.  _수문장의 방패_: 원거리 공격과 마법으로 받는 피해가 40% 감소합니다.
+AP   mob 사령술사 HT=100 gift=SOUL_SPLIT 뒤집힌 힘
+   desc 뒤집힌 던전의 힘이 이 적에게 새로운 능력을 부여했습니다.  _영혼 나누기_: 6타일 이내에 해골이 있으면 받는 피해의 절반을 해골에게 떠넘깁니다.
+AP   mob 흡혈 박쥐 HT=61 gift=SHRIEK 뒤집힌 힘
+   desc 뒤집힌 던전의 힘이 이 적에게 새로운 능력을 부여했습니다.  _부르는 울음_: 공격하면서 비명을 질러 10타일 이내의 적들을 불러 모읍니다.
+AP   t1 boss=- enemies=10 taken=0 max=0
+[GAME] 당신은 DM-100을(를) 쓰러뜨렸다.
+[GAME] 당신은 사령술사가 일으킨 해골을(를) 쓰러뜨렸다.
+AP   t21 boss=- enemies=10 taken=42 max=19
+[GAME] 당신은 사령술사가 일으킨 해골을(를) 쓰러뜨렸다.
+[GAME] 당신은 사령술사가 일으킨 해골을(를) 쓰러뜨렸다.
+[GAME] 당신은 사령술사가 일으킨 해골을(를) 쓰러뜨렸다.
+[GAME] 당신은 흡혈 박쥐을(를) 쓰러뜨렸다.
+AP   t41 boss=- enemies=7 taken=98 max=19
+[GAME] -- 감옥 경비원: "이쪽으로 와라!" 
+[GAME] ** 당신은 불구가 되었다!
+[GAME] 당신은 감옥 경비원을(를) 쓰러뜨렸다.
+[GAME] @@ 배지 해금: 초보 몬스터 사냥꾼 (한 판에 적 10마리 처치)
+[GAME] 당신은 미치광이 도둑을(를) 쓰러뜨렸다.
+[GAME] 당신은 해골을(를) 쓰러뜨렸다.
+[GAME] 당신은 미치광이 도둑을(를) 쓰러뜨렸다.
+AP   t61 boss=- enemies=3 taken=155 max=25
+[GAME] 당신은 사령술사을(를) 쓰러뜨렸다.
+[GAME] 당신은 해골을(를) 쓰러뜨렸다.
+AP   t81 boss=- enemies=2 taken=189 max=25
+[GAME] ** 당신은 무언가를 눈치챘다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 마스터 탐험가 (24레벨 도달)
+[GAME] 당신은 DM-100을(를) 쓰러뜨렸다.
+AP   t101 boss=- enemies=3 taken=9095 max=8865
+[GAME] 당신은 사령술사가 일으킨 해골을(를) 쓰러뜨렸다.
+[GAME] 당신은 사령술사을(를) 쓰러뜨렸다.
+[GAME] -- 감옥 경비원: "이쪽으로 와라!" 
+[GAME] ** 당신은 불구가 되었다!
+[GAME] 당신은 감옥 경비원을(를) 쓰러뜨렸다.
+AP   t121 boss=- enemies=1 taken=9134 max=8865
+[GAME] 숨겨진 소환 함정이(가) 발동했다!
+[GAME] 당신은 감옥 경비원을(를) 쓰러뜨렸다.
+[GAME] 당신은 DM-100을(를) 쓰러뜨렸다.
+AP   t141 boss=- enemies=1 taken=9145 max=8865
+[GAME] 당신은 DM-100을(를) 쓰러뜨렸다.
+AP   t161 boss=- enemies=0 taken=9153 max=8865
+AP done
+AP END p20_gifts turns=161 taken=9153 maxHit=8865 dodges=4 trapped=0 events={SHRIEK=1, UNDYING=2, VITALS=1, strike_SPARK=4}
+[GAME] @@ 던전의 4층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+AP START p22_gifts 화면층=4 level=SewerLevel feel=NONE view=8/8 lvl=25 HT=140 +7
+AP   mob 주머니쥐 HT=84 gift=PACK 뒤집힌 힘
+   desc 뒤집힌 던전의 힘이 이 적에게 새로운 능력을 부여했습니다.  _무리 사냥_: 대상과 인접한 다른 쥐 한 마리마다 20%의 추가 피해를 입히며, 최대 60%까지 증가합니다.
+AP   mob 주머니쥐 HT=84 gift=PACK 뒤집힌 힘
+AP   mob 주머니쥐 HT=84 gift=PACK 뒤집힌 힘
+AP   mob 하수구 뱀 HT=36 gift=MOLT 뒤집힌 힘
+   desc 뒤집힌 던전의 힘이 이 적에게 새로운 능력을 부여했습니다.  _허물벗기_: 체력이 절반 이하로 떨어지면 한 번 허물을 벗어 체력의 25%를 회복하고, 해로운 효과를 모두 제거하며, 4턴 동안 빨라집니다.
+AP   mob 놀 정찰병 HT=95 gift=WARCRY 뒤집힌 힘
+   desc 뒤집힌 던전의 힘이 이 적에게 새로운 능력을 부여했습니다.  _전투 함성_: 영웅을 발견하면 15턴마다 함성을 질러, 5타일 이내의 적들의 근접 공격 피해량을 6턴 동안 25% 증가시킵니다.
+AP   mob 놀 정찰병 HT=95 gift=WARCRY 뒤집힌 힘
+AP   mob 파리떼 HT=152 gift=PLAGUE 뒤집힌 힘
+   desc 뒤집힌 던전의 힘이 이 적에게 새로운 능력을 부여했습니다.  _역병 안개_: 죽은 자리에 유독 가스를 남깁니다.
+AP   mob 하수구 게 HT=95 gift=SHELL 뒤집힌 힘
+   desc 뒤집힌 던전의 힘이 이 적에게 새로운 능력을 부여했습니다.  _단단한 등딱지_: 5턴마다 한 번, 물리 공격을 완전히 막아냅니다.
+AP   mob 슬라임 HT=106 gift=STICKY 뒤집힌 힘
+   desc 뒤집힌 던전의 힘이 이 적에게 새로운 능력을 부여했습니다.  _끈끈한 몸_: 근접 공격을 받으면 25% 확률로 공격자를 2턴 동안 속박합니다.
+AP   t1 boss=- enemies=14 taken=0 max=0
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼(J)을 눌러 읽어 보세요.
+[GAME] 당신은 하수구 게을(를) 쓰러뜨렸다.
+[GAME] 당신은 하수구 뱀을(를) 쓰러뜨렸다.
+[GAME] 당신은 주머니쥐을(를) 쓰러뜨렸다.
+[GAME] 당신은 파리떼을(를) 쓰러뜨렸다.
+[GAME] 당신은 파리떼을(를) 쓰러뜨렸다.
+[GAME] 당신은 파리떼을(를) 쓰러뜨렸다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+AP   t21 boss=- enemies=9 taken=8954 max=8860
+[GAME] 당신은 슬라임을(를) 쓰러뜨렸다.
+[GAME] 당신은 주머니쥐을(를) 쓰러뜨렸다.
+[GAME] 당신은 하수구 뱀을(를) 쓰러뜨렸다.
+AP   t41 boss=- enemies=6 taken=9006 max=8860
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 주머니쥐을(를) 쓰러뜨렸다.
+[GAME] 당신은 주머니쥐을(를) 쓰러뜨렸다.
+[GAME] 당신은 주머니쥐을(를) 쓰러뜨렸다.
+AP   t61 boss=- enemies=2 taken=9114 max=8860
+[GAME] 당신은 주머니쥐을(를) 쓰러뜨렸다.
+[GAME] 당신은 주머니쥐을(를) 쓰러뜨렸다.
+[GAME] 당신은 주머니쥐을(를) 쓰러뜨렸다.
+AP   t81 boss=- enemies=0 taken=9153 max=8860
+[GAME] ** 당신은 무언가를 눈치챘다.
+[GAME] 당신은 주머니쥐을(를) 쓰러뜨렸다.
+AP   t101 boss=- enemies=0 taken=9190 max=8860
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼(J)을 눌러 읽어 보세요.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼(J)을 눌러 읽어 보세요.
+[GAME] 당신은 하수구 뱀을(를) 쓰러뜨렸다.
+AP   t121 boss=- enemies=0 taken=9191 max=8860
+AP   t141 boss=- enemies=0 taken=9191 max=8860
+[GAME] 슬픔이끼의 씨앗을(를) 얻었다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] 당신은 주머니쥐을(를) 쓰러뜨렸다.
+AP   t161 boss=- enemies=0 taken=18069 max=8860
+AP done
+AP END p22_gifts turns=161 taken=18069 maxHit=8860 dodges=0 trapped=0 events={MOLT=1, SHELL=1, WARCRY=3}
+[GAME] @@ 던전의 1층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+AP START p25_gifts 화면층=1 level=SewerLevel feel=NONE view=8/8 lvl=28 HT=155 +8
+AP   mob 주머니쥐 HT=98 gift=PACK 뒤집힌 힘
+   desc 뒤집힌 던전의 힘이 이 적에게 새로운 능력을 부여했습니다.  _무리 사냥_: 대상과 인접한 다른 쥐 한 마리마다 20%의 추가 피해를 입히며, 최대 60%까지 증가합니다.
+AP   mob 주머니쥐 HT=98 gift=PACK 뒤집힌 힘
+AP   mob 주머니쥐 HT=98 gift=PACK 뒤집힌 힘
+AP   mob 하수구 뱀 HT=42 gift=MOLT 뒤집힌 힘
+   desc 뒤집힌 던전의 힘이 이 적에게 새로운 능력을 부여했습니다.  _허물벗기_: 체력이 절반 이하로 떨어지면 한 번 허물을 벗어 체력의 25%를 회복하고, 해로운 효과를 모두 제거하며, 4턴 동안 빨라집니다.
+AP   mob 놀 정찰병 HT=110 gift=WARCRY 뒤집힌 힘
+   desc 뒤집힌 던전의 힘이 이 적에게 새로운 능력을 부여했습니다.  _전투 함성_: 영웅을 발견하면 15턴마다 함성을 질러, 5타일 이내의 적들의 근접 공격 피해량을 6턴 동안 25% 증가시킵니다.
+AP   mob 놀 정찰병 HT=110 gift=WARCRY 뒤집힌 힘
+AP   mob 파리떼 HT=176 gift=PLAGUE 뒤집힌 힘
+   desc 뒤집힌 던전의 힘이 이 적에게 새로운 능력을 부여했습니다.  _역병 안개_: 죽은 자리에 유독 가스를 남깁니다.
+AP   mob 하수구 게 HT=110 gift=SHELL 뒤집힌 힘
+   desc 뒤집힌 던전의 힘이 이 적에게 새로운 능력을 부여했습니다.  _단단한 등딱지_: 5턴마다 한 번, 물리 공격을 완전히 막아냅니다.
+AP   mob 슬라임 HT=122 gift=STICKY 뒤집힌 힘
+   desc 뒤집힌 던전의 힘이 이 적에게 새로운 능력을 부여했습니다.  _끈끈한 몸_: 근접 공격을 받으면 25% 확률로 공격자를 2턴 동안 속박합니다.
+AP   t1 boss=- enemies=13 taken=0 max=0
+[GAME] 당신은 주머니쥐을(를) 쓰러뜨렸다.
+AP   t21 boss=- enemies=13 taken=498 max=76
+AP   t41 boss=- enemies=13 taken=1277 max=90
+AP   t61 boss=- enemies=13 taken=2068 max=94
+AP   t81 boss=- enemies=13 taken=3240 max=111
+AP   t101 boss=- enemies=13 taken=4122 max=115
+AP   t121 boss=- enemies=13 taken=4801 max=115
+AP   t141 boss=- enemies=13 taken=5549 max=115
+AP   t161 boss=- enemies=13 taken=6442 max=151
+AP done
+AP END p25_gifts turns=161 taken=6442 maxHit=151 dodges=0 trapped=0 events={WARCRY=21}
+AP DONE
+AP BUG 교착 위험 | Actor.class ↔ Char
+   차례 스레드: Actor.class을 쥐고 Char
+        Char.buff:1327
+        InvertedDungeon.factor:231
+        InvertedDungeon.onAdd:314
+        Mob.onAdd:246
+        Actor.add:375
+        Actor.addDelayed:362
+        GameScene.add:1292
+        GameScene.add:1279
+        Necromancer.summonMinion:250
+        Necromancer$Hunting.act:285
+        Mob.act:401
+        Necromancer.act:83
+        Actor.process:323
+        GameScene$3.run:975
+   그리는 스레드: Char을 쥐고 Actor.class
+        Actor.chars:424
+        Char.add:1367
+        Mob.add:635
+        Buff.attachTo:75
+        Buff.append:164
+        Buff.affect:180
+        InvertedGift.grant:90
+        InvertedDungeon.onAdd:325
+        Mob.onAdd:246
+        Actor.add:375
+        Actor.addDelayed:362
+        GameScene.add:1292
+        GameScene.add:1279
+        AutoPlay.arrive:325
+AP BUG 교착 위험 | Char ↔ Actor.class
+   차례 스레드: Char을 쥐고 Actor.class
+        Actor.remove:386
+        Char.remove:1391
+        Hero.remove:2520
+        Buff.detach:85
+        ShieldBuff.detach:58
+        BrokenSeal$WarriorShield.act:340
+        Actor.process:323
+        GameScene$3.run:975
+   그리는 스레드: Actor.class을 쥐고 Char
+        Char.buff:1327
+        InvertedDungeon.factor:231
+        InvertedDungeon.onAdd:314
+        Mob.onAdd:246
+        Actor.add:375
+        Actor.addDelayed:362
+        GameScene.add:1292
+        GameScene.add:1279
+        AutoPlay.arrive:325
+        AutoPlay.tick:255
+        AutoPlay.render:174
+        Lwjgl3Window.update:435
+        Lwjgl3Application.loop:181
+        Lwjgl3Application.<init>:153

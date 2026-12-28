@@ -1,0 +1,3660 @@
+AP FUZZ stack:13:0 씨앗 3645778777 6.0분
+[Controllers] added manager for application, 1 managers active
+AP 이름 없는 아이템(건너뜀) HolyLance$HolyLanceVFX
+AP 이름 없는 아이템(건너뜀) GnollGeomancer$Boulder
+AP 그림 없는 몹(건너뜀) DirectableAlly
+AP 이름 없는 아이템(건너뜀) WandOfRegrowth$Dewcatcher$Seed
+AP 이름 없는 아이템(건너뜀) WandOfRegrowth$Seedpod$Seed
+AP 종류 아이템 669 몹 320 버프 421
+AP 판 1 ELEMENTALIST 어나더 도전 128
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 초보 탐험가 (6레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 능숙한 탐험가 (12레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 베테랑 탐험가 (18레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 마스터 탐험가 (24레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 최고의 탐험가 (30레벨 도달)
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 당신의 방어구가 변화함에 따라, 왕관은 밝게 빛나다가 산산조각나 버렸다!
+[GAME] @@ 던전의 4층으로 돌아왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+AP 모드 아이템 374 원작 295
+[GAME] @@ 배지 해금: 도적 해금! (한 판에 10번 기습 공격을 해서 도적 해금)
+[GAME] ** 그곳에는 공격할 대상이 없다.
+[GAME] 달콤한 과즙이 손목까지 흘러내렸다!
+[GAME] 신호기가 당신의 현재 위치에 설정되었다.
+[GAME] 당신은 얼음과자를 모서리부터 깨물었다. 이가 시리다!
+[GAME] 칩이 번쩍이며 당신을 계단 앞으로 순간이동시켰다.
+[GAME] 당신은 트러플을 입안에서 천천히 녹였다. 심장이 두근거린다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER Truffles 공격 x1.06 받는 피해 x1.0 회피 x1.0 방어 1.02→1.03 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal
+[GAME] 느끼하다... 너무나도 느끼하다. 다시는 배고프지 않을 것 같다.
+[GAME] 이 음식은 매우 달콤했다. 앗 뜨거!
+[GAME] 이 우유는 달콤하고 시원했다!
+[GAME] 당신은 빵을 갈라 크림을 고르게 펴 발랐다.
+[GAME] @@ 배지 해금: 초보 몬스터 사냥꾼 (한 판에 적 10마리 처치)
+[GAME] 달콤하고 부드럽다! 힘이 솟아난다.
+[GAME] 당신은 손이 투명해지는 것을 보았다!
+[GAME] ** 방어막이 당신을 감싼다!
+[GAME] 당신은 체리 꼭지를 혀로 묶어 보려다 포기했다.
+[GAME] 당신은 양념을 입가에 묻혀 가며 먹었다! 몸이 후끈해진다!
+[GAME] @@ 배지 해금: 초보 미식가 (한 판에 음식 10번 섭취)
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER SpicyChicken 공격 x1.03 받는 피해 x1.0 회피 x1.0 방어 0.97→1.17 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal
+[GAME] 당신은 책을 읽으며 주변의 바닥을 유심히 살폈다.
+[GAME] 주변에 숨겨진 함정은 없는 것 같다.
+[GAME] @@ 배지 해금: 초급 연구자 (일지에 40개의 항목 작성)
+[GAME] 당신은 눈 깜짝할 사이에 이 층의 다른 지역으로 이동했다.
+[GAME] 당신은 캐러멜이 가장 많이 묻은 것부터 골라 먹었다.
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER CaramelPopcorn 공격 x1.02 받는 피해 x1.0 회피 x1.0 방어 1.07→0.98 이동 x3.0 버프 Haste Talent$SpiritedMeal
+[GAME] ++ 힘이 솟아난다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] ++ 당신은 피의 매듭을(를) 특대 방패에 부착했다.
+[GAME] 이 음식은 매우 맛있었다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER PhantomMeat 공격 x1.1 받는 피해 x1.0 회피 x1.0 방어 0.93→18.62 이동 x1.0 버프 Barkskin Invisibility Talent$SpiritedMeal
+[GAME] 지글지글... 당신은 해물파전의 바삭한 가장자리부터 뜯어 먹었다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER PajeonKit 공격 x0.98 받는 피해 x1.0 회피 x1.0 방어 1.1→7.92 이동 x1.0 버프 Barkskin WellFed Talent$SpiritedMeal
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER PotionOfStamina 공격 x1.01 받는 피해 x1.0 회피 x1.0 방어 1.08→1.05 이동 x1.5 버프 Stamina
+[GAME] ++ 2! 상처가 아물기 시작한다.
+[GAME] ++ 당신은 숫돌 조각을(를) 특대 방패에 부착했다.
+[GAME] 이 음식은 매우 맛있었다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER JackpotCocktail 공격 x1.0 받는 피해 x1.0 회피 x1.0 방어 0.95→1.03 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal
+[GAME] ++ 당신은 처형인의 리본을(를) 특대 방패에 부착했다.
+[GAME] 톡 쏘는 액체가 목구멍을 타고 넘어갔다!
+[GAME] ++ 당신은 심장이 거세게 뛰는 것을 느꼈다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER EnergyDrink 공격 x2.04 받는 피해 x1.0 회피 x1.0 방어 1.03→0.93 이동 x2.0 버프 EnergyRush Talent$SpiritedMeal
+[GAME] 쓰다! 흐릿하던 머릿속이 거짓말처럼 맑아졌다.
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER ReversalTonic 공격 x1.02 받는 피해 x0.75 회피 x1.0 방어 0.93→0.82 이동 x1.0 버프 ReversalTonic$Guard
+[GAME] ++ 당신은 서리 방울을(를) 장검에 부착했다.
+[GAME] 상태 회복!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 살이 뼈에서 스르르 떨어진다! 온몸에 힘이 솟는다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER GalbiKit 공격 x1.0 받는 피해 x1.0 회피 x1.0 방어 1.02→1.05 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal
+[GAME] ++ 당신은 행운의 깃털을(를) 장검에 부착했다.
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] @@ 배지 해금: 능숙한 미식가 (한 판에 음식 20번 섭취)
+[GAME] 부스러기가 갑옷 틈으로 들어갔다. 그래도 고소하다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER SoboroBread 공격 x1.02 받는 피해 x1.0 회피 x1.0 방어 1.13→5.32 이동 x1.0 버프 Barkskin Talent$SpiritedMeal
+[GAME] 당신은 상처에 반창고를 붙였다.
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER PotionOfEarthenArmor 공격 x1.04 받는 피해 x1.0 회피 x1.0 방어 0.97→7.62 이동 x1.0 버프 Barkskin
+[GAME] 당신은 갑옷의 틈새에 테이프를 감았다. 왠지 든든하다.
+[GAME] 고소하다. 역시 땅콩만 남았다.
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER MixedNuts 공격 x1.04 받는 피해 x1.0 회피 x1.0 방어 1.2→6.63 이동 x1.0 버프 Barkskin Talent$SpiritedMeal
+[GAME] 질겅질겅... 익숙한 맛이다. 투지가 솟는다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER BeefJerky 공격 x1.03 받는 피해 x1.0 회피 x1.0 방어 0.92→1.05 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 겉은 바삭하고 속은 촉촉하다. 당신은 스스로에게 박수를 보냈다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER SteakKit 공격 x0.99 받는 피해 x1.0 회피 x1.0 방어 0.98→0.92 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal
+[GAME] ++ 당신은 칩 펜던트을(를) 장검에 부착했다.
+[GAME] 당신은 파인애플을 손질했다. 껍질과 싸우는 것이 더 힘들었다.
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER Pineapple 공격 x0.96 받는 피해 x1.0 회피 x1.0 방어 1.12→6.8 이동 x1.0 버프 Barkskin Talent$SpiritedMeal
+[GAME] 이 음식은 바삭하고 고소했다!
+[GAME] ++ 당신은 깃털과도 같이 가벼워짐을 느낀다!
+[GAME] ++ 당신은 사냥꾼의 송곳니을(를) 장검에 부착했다.
+[GAME] 고소하다! 땅콩이 오도독 씹힌다.
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER PeanutBread 공격 x0.98 받는 피해 x1.0 회피 x1.0 방어 1.0→5.35 이동 x1.0 버프 Barkskin Talent$SpiritedMeal
+[GAME] ** 이 아이템은 영화관의 상영관 안에서만 사용할 수 있다.
+[GAME] ** 당신은 에너지로 가득 찼다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER PotionOfHaste 공격 x1.01 받는 피해 x1.0 회피 x1.0 방어 1.03→0.98 이동 x3.0 버프 Haste
+[GAME] 구수하고 든든하다. 손까지 따뜻해진다.
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER SoyMilk 공격 x1.11 받는 피해 x1.0 회피 x1.0 방어 1.07→4.75 이동 x1.0 버프 Barkskin Talent$SpiritedMeal
+[GAME] 쭈우욱! 가래떡이 끝없이 늘어난다.
+[GAME] @@ 배지 해금: 베테랑 미식가 (한 판에 음식 30번 섭취)
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER GrilledRicecake 공격 x0.96 받는 피해 x1.0 회피 x1.0 방어 0.88→4.78 이동 x1.0 버프 Barkskin Talent$SpiritedMeal
+[GAME] 이것은 빵인가, 피자인가. 당신은 고민하는 사이에 다 먹어 버렸다.
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER PizzaBread 공격 x0.98 받는 피해 x1.0 회피 x1.0 방어 1.12→0.95 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal
+AP 모두 겹치기 ELEMENTALIST/SPIRIT_ENCHANTER [Truffles, SpicyChicken, CaramelPopcorn, PhantomMeat, PajeonKit, PotionOfStamina, JackpotCocktail, EnergyDrink, ReversalTonic, GalbiKit, SoboroBread, PotionOfEarthenArmor, MixedNuts, BeefJerky, SteakKit, Pineapple, PeanutBread, PotionOfHaste, SoyMilk, GrilledRicecake, PizzaBread]
+[GAME] 당신은 트러플을 입안에서 천천히 녹였다. 심장이 두근거린다!
+[GAME] 당신은 양념을 입가에 묻혀 가며 먹었다! 몸이 후끈해진다!
+[GAME] 당신은 캐러멜이 가장 많이 묻은 것부터 골라 먹었다.
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 지글지글... 당신은 해물파전의 바삭한 가장자리부터 뜯어 먹었다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 톡 쏘는 액체가 목구멍을 타고 넘어갔다!
+[GAME] ++ 당신은 심장이 거세게 뛰는 것을 느꼈다!
+[GAME] 살이 뼈에서 스르르 떨어진다! 온몸에 힘이 솟는다!
+[GAME] 부스러기가 갑옷 틈으로 들어갔다. 그래도 고소하다!
+[GAME] @@ 배지 해금: 마스터 미식가 (한 판에 음식 40번 섭취)
+[GAME] ** 당신은 약해진 기분이 든다!
+[GAME] ** 연약해진 느낌이 들었다!
+[GAME] ** 기운이 빠져나가며 온몸이 무거워졌다...
+[GAME] @@ 배지 해금: 수많은 색깔 (한 번에 10종류 이상의 버프/디버프 효과를 받기)
+[GAME] 고소하다. 역시 땅콩만 남았다.
+[GAME] 질겅질겅... 익숙한 맛이다. 투지가 솟는다!
+[GAME] 겉은 바삭하고 속은 촉촉하다. 당신은 스스로에게 박수를 보냈다!
+[GAME] 당신은 파인애플을 손질했다. 껍질과 싸우는 것이 더 힘들었다.
+[GAME] 고소하다! 땅콩이 오도독 씹힌다.
+[GAME] ** 당신은 에너지로 가득 찼다!
+[GAME] 구수하고 든든하다. 손까지 따뜻해진다.
+[GAME] 쭈우욱! 가래떡이 끝없이 늘어난다.
+[GAME] 이것은 빵인가, 피자인가. 당신은 고민하는 사이에 다 먹어 버렸다.
+AP 모두 겹침 ELEMENTALIST/SPIRIT_ENCHANTER 공격 x1.02 받는 피해 x1.0 회피 x1.0 방어 0.93→6.67 이동 x9.0 버프 Talent$SpiritedMeal Barkskin Stamina Barkskin Haste Adrenaline
+AP 판 2 ELEMENTALIST 어나더 도전 768
+[GAME] @@ 당신은 던전의 25층으로 올라왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 베테랑 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 마스터 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 최고의 탐험가
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 당신의 방어구가 변화함에 따라, 왕관은 밝게 빛나다가 산산조각나 버렸다!
+[GAME] @@ 던전의 22층으로 돌아왔다.
+[GAME] ** 당신은 진한 풀 냄새를 맡았다.
+[GAME] @@ 배지 해금: 숙련된 연구자 (일지에 80개의 항목 작성)
+[GAME] @@ 배지 획득: 초보 몬스터 사냥꾼
+[GAME] ++ 숲의 완드에서 정령의 기운이 넘쳐흐른다!
+[GAME] ** 집을만한 것이 없다.
+[GAME] 당신은 갑옷의 틈새에 테이프를 감았다. 왠지 든든하다.
+[GAME] 당신은 꼬마김밥을 겨자 간장에 찍어 먹었다. 코가 찡하다!
+[GAME] 구수하고 든든하다. 손까지 따뜻해진다.
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR SoyMilk 공격 x1.12 받는 피해 x1.0 회피 x1.0 방어 0.95→5.08 이동 x1.0 버프 Barkskin Talent$SpiritedMeal
+[GAME] 상큼하다! 과육이 톡톡 씹힌다.
+[GAME] 코끝까지 화하다! 머릿속이 맑아진다.
+[GAME] 매콤달콤한 맛에 입안이 얼얼하다!
+[GAME] ++ 당신은 알갱이를 한꺼번에 빨아들였다! 기운이 솟아난다.
+[GAME] 쫀득한 알갱이가 빨대를 타고 올라온다!
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR BubbleTea 공격 x1.02 받는 피해 x1.0 회피 x1.0 방어 1.15→0.92 이동 x3.0 버프 Haste Talent$SpiritedMeal
+[GAME] 당신은 닭다리를 뼈만 남기고 깨끗이 발라 먹었다.
+[GAME] 살이 뼈에서 스르르 떨어진다! 온몸에 힘이 솟는다!
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR GalbiKit 공격 x1.08 받는 피해 x1.0 회피 x1.0 방어 0.97→1.02 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal
+[GAME] ** 주문서가 내뱉은 분노에 찬 함성이 던전 전체에 울려퍼졌다!
+[GAME] 이 음식은 매우 달콤했다. 앗 뜨거!
+[GAME] 크아악! 입에서 불을 뿜을 수 있을 것 같다!
+[GAME] @@ 배지 획득: 초보 미식가
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR FireNoodles 공격 x1.05 받는 피해 x1.0 회피 x1.0 방어 1.1→0.98 이동 x3.0 버프 FireImbue Haste Talent$SpiritedMeal
+[GAME] 팡! 당신은 우산을 펼쳐 들었다. 어디든 뛰어내릴 수 있을 것 같다.
+[GAME] 쓰다! 흐릿하던 머릿속이 거짓말처럼 맑아졌다.
+[GAME] 고소하다! 땅콩이 오도독 씹힌다.
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR PeanutBread 공격 x0.89 받는 피해 x1.0 회피 x1.0 방어 0.92→5.4 이동 x1.0 버프 Barkskin Talent$SpiritedMeal
+[GAME] 당신은 트러플을 입안에서 천천히 녹였다. 심장이 두근거린다!
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR Truffles 공격 x0.95 받는 피해 x1.0 회피 x1.0 방어 1.08→0.95 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal
+[GAME] ++ 당신은 칩 펜던트을(를) 장검에 부착했다.
+[GAME] 당신은 캐러멜이 가장 많이 묻은 것부터 골라 먹었다.
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR CaramelPopcorn 공격 x1.03 받는 피해 x1.0 회피 x1.0 방어 1.17→1.22 이동 x3.0 버프 Haste Talent$SpiritedMeal
+[GAME] 이 음식은 매우 맛있었다!
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR JackpotCocktail 공격 x0.92 받는 피해 x1.0 회피 x1.0 방어 1.02→0.95 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal
+[GAME] 부스러기가 갑옷 틈으로 들어갔다. 그래도 고소하다!
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR SoboroBread 공격 x1.02 받는 피해 x1.0 회피 x1.0 방어 1.03→5.07 이동 x1.0 버프 Barkskin Talent$SpiritedMeal
+[GAME] ++ 당신은 깃털과도 같이 가벼워짐을 느낀다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 이것은 빵인가, 피자인가. 당신은 고민하는 사이에 다 먹어 버렸다.
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR PizzaBread 공격 x0.93 받는 피해 x1.0 회피 x1.0 방어 1.12→1.12 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal
+[GAME] 이 음식은 바삭하고 고소했다!
+[GAME] ** 이 아이템은 영화관의 상영관 안에서만 사용할 수 있다.
+[GAME] 겉은 바삭하고 속은 촉촉하다. 당신은 스스로에게 박수를 보냈다!
+[GAME] @@ 배지 획득: 능숙한 미식가
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR SteakKit 공격 x0.91 받는 피해 x1.0 회피 x1.0 방어 1.1→0.88 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal
+[GAME] 칩이 번쩍이며 당신을 계단 앞으로 순간이동시켰다.
+[GAME] ++ 당신은 행운의 깃털을(를) 장검에 부착했다.
+[GAME] ** 당신은 에너지로 가득 찼다!
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR PotionOfHaste 공격 x0.97 받는 피해 x1.0 회피 x1.0 방어 1.02→1.03 이동 x3.0 버프 Haste
+[GAME] 이 음식은 매우 맛있었다!
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR PhantomMeat 공격 x1.09 받는 피해 x1.0 회피 x1.0 방어 1.02→19.07 이동 x1.0 버프 Barkskin Invisibility Talent$SpiritedMeal
+[GAME] 이 음식은 매우 맛있었다!
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR PotionOfStamina 공격 x0.97 받는 피해 x1.0 회피 x1.0 방어 1.02→1.08 이동 x1.5 버프 Stamina
+[GAME] 당신은 상처에 반창고를 붙였다.
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR PotionOfEarthenArmor 공격 x1.15 받는 피해 x1.0 회피 x1.0 방어 1.07→6.83 이동 x1.0 버프 Barkskin
+[GAME] 톡 쏘는 액체가 목구멍을 타고 넘어갔다!
+[GAME] ++ 당신은 심장이 거세게 뛰는 것을 느꼈다!
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR EnergyDrink 공격 x1.93 받는 피해 x1.0 회피 x1.0 방어 0.85→1.05 이동 x2.0 버프 EnergyRush Talent$SpiritedMeal
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR ReversalTonic 공격 x1.05 받는 피해 x0.75 회피 x1.0 방어 1.02→0.95 이동 x1.0 버프 ReversalTonic$Guard
+[GAME] 고소하다. 역시 땅콩만 남았다.
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR MixedNuts 공격 x1.08 받는 피해 x1.0 회피 x1.0 방어 1.02→7.38 이동 x1.0 버프 Barkskin Talent$SpiritedMeal
+[GAME] 질겅질겅... 익숙한 맛이다. 투지가 솟는다!
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR BeefJerky 공격 x1.07 받는 피해 x1.0 회피 x1.0 방어 0.83→0.88 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal
+[GAME] 쭈우욱! 가래떡이 끝없이 늘어난다.
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR GrilledRicecake 공격 x1.01 받는 피해 x1.0 회피 x1.0 방어 0.98→5.27 이동 x1.0 버프 Barkskin Talent$SpiritedMeal
+[GAME] 당신은 파인애플을 손질했다. 껍질과 싸우는 것이 더 힘들었다.
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR Pineapple 공격 x0.93 받는 피해 x1.0 회피 x1.0 방어 0.95→6.62 이동 x1.0 버프 Barkskin Talent$SpiritedMeal
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] ++ 2! 상처가 아물기 시작한다.
+[GAME] ** 당신은 마비되었다!
+[GAME] ++ 힘이 솟아난다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] ++ 당신은 숫돌 조각을(를) 장검에 부착했다.
+[GAME] 지글지글... 당신은 해물파전의 바삭한 가장자리부터 뜯어 먹었다!
+[GAME] @@ 배지 획득: 베테랑 미식가
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR PajeonKit 공격 x1.01 받는 피해 x1.0 회피 x1.0 방어 1.05→7.88 이동 x1.0 버프 Barkskin WellFed Talent$SpiritedMeal
+AP 모두 겹치기 ELEMENTALIST/SPIRIT_CONTRACTOR [SoyMilk, BubbleTea, GalbiKit, FireNoodles, PeanutBread, Truffles, CaramelPopcorn, JackpotCocktail, SoboroBread, PizzaBread, SteakKit, PotionOfHaste, PhantomMeat, PotionOfStamina, PotionOfEarthenArmor, EnergyDrink, ReversalTonic, MixedNuts, BeefJerky, GrilledRicecake, Pineapple, PajeonKit]
+[GAME] 구수하고 든든하다. 손까지 따뜻해진다.
+[GAME] 쫀득한 알갱이가 빨대를 타고 올라온다!
+[GAME] 살이 뼈에서 스르르 떨어진다! 온몸에 힘이 솟는다!
+[GAME] 크아악! 입에서 불을 뿜을 수 있을 것 같다!
+[GAME] 고소하다! 땅콩이 오도독 씹힌다.
+[GAME] 당신은 트러플을 입안에서 천천히 녹였다. 심장이 두근거린다!
+[GAME] 당신은 캐러멜이 가장 많이 묻은 것부터 골라 먹었다.
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 부스러기가 갑옷 틈으로 들어갔다. 그래도 고소하다!
+[GAME] 이것은 빵인가, 피자인가. 당신은 고민하는 사이에 다 먹어 버렸다.
+[GAME] @@ 배지 획득: 마스터 미식가
+[GAME] 겉은 바삭하고 속은 촉촉하다. 당신은 스스로에게 박수를 보냈다!
+[GAME] ** 당신은 에너지로 가득 찼다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 고소하다. 역시 땅콩만 남았다.
+[GAME] 당신은 파인애플을 손질했다. 껍질과 싸우는 것이 더 힘들었다.
+[GAME] 지글지글... 당신은 해물파전의 바삭한 가장자리부터 뜯어 먹었다!
+AP 모두 겹침 ELEMENTALIST/SPIRIT_CONTRACTOR 공격 x1.01 받는 피해 x1.0 회피 x1.0 방어 1.03→14.27 이동 x4.5 버프 Talent$SpiritedMeal Haste Barkskin Invisibility Stamina Barkskin WellFed
+AP 판 3 ELEMENTALIST 어나더 도전 32
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 베테랑 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 마스터 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 최고의 탐험가
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 쥐 대왕의 앞발이 밝게 빛나며 당신의 갑옷이 변화했다!
+[GAME] @@ 던전의 4층으로 돌아왔다.
+[GAME] 지글지글... 당신은 빵으로 기름까지 싹싹 닦아 먹었다!
+[GAME] 당신은 프레첼의 매듭을 이로 풀었다.
+[GAME] 고소하다! 땅콩이 오도독 씹힌다.
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER PeanutBread 공격 x0.91 받는 피해 x1.0 회피 x1.0 방어 0.95→5.33 이동 x1.0 버프 Barkskin Talent$SpiritedMeal
+[GAME] 코끝까지 화하다! 머릿속이 맑아진다.
+[GAME] 당신은 별사탕을 털어 넣었다. 몸에서 별빛이 새어 나온다!
+[GAME] @@ 배지 획득: 초보 몬스터 사냥꾼
+[GAME] ** 텔레포트할 대상이 없다.
+[GAME] 당신은 마지막 칸을 채웠다. 머리가 맑아진다!
+[GAME] ** 앗 뜨거!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 이 음식은...수상한 맛이 났다.
+[GAME] ** 이 지도에는 던전이 나오지 않는다.
+[GAME] 시다! 당신은 눈을 질끈 감았다 떴다.
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER Lemonade 공격 x0.95 받는 피해 x1.0 회피 x1.0 방어 1.05→0.88 이동 x3.0 버프 Haste Talent$SpiritedMeal
+[GAME] 이 음식은 매우 든든했다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 이것은 빵인가, 피자인가. 당신은 고민하는 사이에 다 먹어 버렸다.
+[GAME] @@ 배지 획득: 초보 미식가
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER PizzaBread 공격 x0.9 받는 피해 x1.0 회피 x1.0 방어 0.97→1.12 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal
+[GAME] ++ 당신은 칩 펜던트을(를) 장검에 부착했다.
+[GAME] 당신은 트러플을 입안에서 천천히 녹였다. 심장이 두근거린다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER Truffles 공격 x0.95 받는 피해 x1.0 회피 x1.0 방어 0.92→0.98 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal
+[GAME] 이 음식은 매우 맛있었다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER PotionOfStamina 공격 x1.04 받는 피해 x1.0 회피 x1.0 방어 1.27→1.1 이동 x1.5 버프 Stamina
+[GAME] 살이 뼈에서 스르르 떨어진다! 온몸에 힘이 솟는다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER GalbiKit 공격 x1.0 받는 피해 x1.0 회피 x1.0 방어 0.92→1.17 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 겉은 바삭하고 속은 촉촉하다. 당신은 스스로에게 박수를 보냈다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER SteakKit 공격 x1.06 받는 피해 x1.0 회피 x1.0 방어 1.08→0.98 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal
+[GAME] ++ 당신은 사냥꾼의 송곳니을(를) 장검에 부착했다.
+[GAME] ++ 당신은 숫돌 조각을(를) 장검에 부착했다.
+[GAME] 쭈우욱! 가래떡이 끝없이 늘어난다.
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER GrilledRicecake 공격 x0.89 받는 피해 x1.0 회피 x1.0 방어 0.82→4.62 이동 x1.0 버프 Barkskin Talent$SpiritedMeal
+[GAME] 질겅질겅... 익숙한 맛이다. 투지가 솟는다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER BeefJerky 공격 x0.99 받는 피해 x1.0 회피 x1.0 방어 1.27→1.03 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal
+[GAME] 당신은 파인애플을 손질했다. 껍질과 싸우는 것이 더 힘들었다.
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER Pineapple 공격 x1.0 받는 피해 x1.0 회피 x1.0 방어 0.97→6.35 이동 x1.0 버프 Barkskin Talent$SpiritedMeal
+[GAME] 당신은 갑옷의 틈새에 테이프를 감았다. 왠지 든든하다.
+[GAME] 지글지글... 당신은 해물파전의 바삭한 가장자리부터 뜯어 먹었다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER PajeonKit 공격 x0.94 받는 피해 x1.0 회피 x1.0 방어 0.95→8.33 이동 x1.0 버프 Barkskin WellFed Talent$SpiritedMeal
+[GAME] 톡 쏘는 액체가 목구멍을 타고 넘어갔다!
+[GAME] @@ 배지 획득: 능숙한 미식가
+[GAME] ++ 당신은 심장이 거세게 뛰는 것을 느꼈다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER EnergyDrink 공격 x2.07 받는 피해 x1.0 회피 x1.0 방어 1.03→1.05 이동 x2.0 버프 EnergyRush Talent$SpiritedMeal
+[GAME] 고소하다. 역시 땅콩만 남았다.
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER MixedNuts 공격 x1.06 받는 피해 x1.0 회피 x1.0 방어 0.97→7.38 이동 x1.0 버프 Barkskin Talent$SpiritedMeal
+[GAME] ++ 6! 금화가 쏟아지고, 플래티넘 칩 2개를 얻었다!
+[GAME] ++ 힘이 솟아난다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 이 음식은 바삭하고 고소했다!
+[GAME] 이 음식은 매우 맛있었다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER JackpotCocktail 공격 x1.01 받는 피해 x1.0 회피 x1.0 방어 1.08→0.97 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal
+[GAME] 당신은 상처에 반창고를 붙였다.
+[GAME] ++ 당신은 피의 매듭을(를) 장검에 부착했다.
+[GAME] 칩이 번쩍이며 당신을 계단 앞으로 순간이동시켰다.
+[GAME] ** 당신은 에너지로 가득 찼다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER PotionOfHaste 공격 x0.97 받는 피해 x1.0 회피 x1.0 방어 1.03→1.0 이동 x3.0 버프 Haste
+[GAME] ++ 당신은 깃털과도 같이 가벼워짐을 느낀다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER PotionOfEarthenArmor 공격 x0.93 받는 피해 x1.0 회피 x1.0 방어 1.18→7.13 이동 x1.0 버프 Barkskin
+[GAME] 이 음식은 매우 맛있었다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER PhantomMeat 공격 x1.07 받는 피해 x1.0 회피 x1.0 방어 1.1→18.95 이동 x1.0 버프 Barkskin Invisibility Talent$SpiritedMeal
+[GAME] ** 이 아이템은 영화관의 상영관 안에서만 사용할 수 있다.
+[GAME] ** 당신은 움직일 수 없다!
+[GAME] 당신은 캐러멜이 가장 많이 묻은 것부터 골라 먹었다.
+[GAME] ** 당신은 움직일 수 없다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER CaramelPopcorn 공격 x1.01 받는 피해 x1.0 회피 x1.0 방어 1.05→0.97 이동 x3.0 버프 Haste Talent$SpiritedMeal
+[GAME] 구수하고 든든하다. 손까지 따뜻해진다.
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER SoyMilk 공격 x0.95 받는 피해 x1.0 회피 x1.0 방어 1.1→4.68 이동 x1.0 버프 Barkskin Talent$SpiritedMeal
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER ReversalTonic 공격 x0.95 받는 피해 x0.75 회피 x1.0 방어 1.08→1.17 이동 x1.0 버프 ReversalTonic$Guard
+[GAME] 부스러기가 갑옷 틈으로 들어갔다. 그래도 고소하다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER SoboroBread 공격 x1.15 받는 피해 x1.0 회피 x1.0 방어 1.07→5.55 이동 x1.0 버프 Barkskin Talent$SpiritedMeal
+[GAME] 쓰다! 흐릿하던 머릿속이 거짓말처럼 맑아졌다.
+AP 모두 겹치기 ELEMENTALIST/SPIRIT_ENCHANTER [PeanutBread, Lemonade, PizzaBread, Truffles, PotionOfStamina, GalbiKit, SteakKit, GrilledRicecake, BeefJerky, Pineapple, PajeonKit, EnergyDrink, MixedNuts, JackpotCocktail, PotionOfHaste, PotionOfEarthenArmor, PhantomMeat, CaramelPopcorn, SoyMilk, ReversalTonic, SoboroBread]
+[GAME] 고소하다! 땅콩이 오도독 씹힌다.
+[GAME] @@ 배지 획득: 베테랑 미식가
+[GAME] 시다! 당신은 눈을 질끈 감았다 떴다.
+[GAME] 이것은 빵인가, 피자인가. 당신은 고민하는 사이에 다 먹어 버렸다.
+[GAME] 당신은 트러플을 입안에서 천천히 녹였다. 심장이 두근거린다!
+[GAME] 살이 뼈에서 스르르 떨어진다! 온몸에 힘이 솟는다!
+[GAME] 겉은 바삭하고 속은 촉촉하다. 당신은 스스로에게 박수를 보냈다!
+[GAME] 쭈우욱! 가래떡이 끝없이 늘어난다.
+[GAME] 질겅질겅... 익숙한 맛이다. 투지가 솟는다!
+[GAME] 당신은 파인애플을 손질했다. 껍질과 싸우는 것이 더 힘들었다.
+[GAME] 지글지글... 당신은 해물파전의 바삭한 가장자리부터 뜯어 먹었다!
+[GAME] 톡 쏘는 액체가 목구멍을 타고 넘어갔다!
+[GAME] @@ 배지 획득: 마스터 미식가
+[GAME] ++ 당신은 심장이 거세게 뛰는 것을 느꼈다!
+[GAME] 고소하다. 역시 땅콩만 남았다.
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] ** 당신은 에너지로 가득 찼다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 당신은 캐러멜이 가장 많이 묻은 것부터 골라 먹었다.
+AP 모두 겹침 ELEMENTALIST/SPIRIT_ENCHANTER 공격 x2.24 받는 피해 x1.0 회피 x1.0 방어 0.92→19.17 이동 x18.0 버프 Talent$SpiritedMeal Stamina Barkskin WellFed EnergyRush Adrenaline Haste Invisibility
+AP 판 4 ELEMENTALIST 어나더 도전 256
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 베테랑 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 마스터 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 최고의 탐험가
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 쥐 대왕의 앞발이 밝게 빛나며 당신의 갑옷이 변화했다!
+[GAME] @@ 던전의 4층으로 돌아왔다.
+[GAME] ** 이 층의 지형은 매우 위험해보인다.
+[GAME] @@ 배지 획득: 초보 몬스터 사냥꾼
+[GAME] ** 지정할 대상이 없다!
+[GAME] @@ 배지 해금: 결투자 해금! (2티어 이상의 무기를 힘 패널티 없이 착용해 결투자 해금)
+[GAME] 아삭아삭하고 새콤하다. 입안이 개운해진다.
+[GAME] ++ 당신은 칩 펜던트을(를) 장검에 부착했다.
+[GAME] 후루룩! 입에서 불이 나올 것 같다!
+[GAME] 당신은 햄버거를 크게 베어 물었다!
+[GAME] 당신은 막대 과자를 쉬지 않고 오도독 씹어 넣었다.
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR ChocoSticks 공격 x0.96 받는 피해 x1.0 회피 x1.0 방어 1.0→0.85 이동 x3.0 버프 Haste Talent$SpiritedMeal
+[GAME] 이 음식은 매우 든든했다!
+[GAME] 당신은 새콤달콤한 딸기를 한입에 넣었다!
+[GAME] 톡! 앗 뜨거워! 뜨거운 토마토즙이 짭짤한 베이컨과 섞인다.
+[GAME] ++ 당신의 상처가 낫기 시작했다.
+[GAME] 쭉! 치즈가 팔 길이만큼 늘어났다!
+[GAME] 앗 뜨거워! 사과 속은 용암 같다!
+[GAME] 맵다! 당신은 물을 같이 사지 않은 것을 후회했다.
+[GAME] @@ 배지 획득: 초보 미식가
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] 이 음식은 바삭하고 고소했다!
+[GAME] 고소하다! 땅콩이 오도독 씹힌다.
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR PeanutBread 공격 x1.01 받는 피해 x1.0 회피 x1.0 방어 1.1→5.6 이동 x1.0 버프 Barkskin Talent$SpiritedMeal
+[GAME] ** 이 아이템은 영화관의 상영관 안에서만 사용할 수 있다.
+[GAME] 칩이 번쩍이며 당신을 계단 앞으로 순간이동시켰다.
+[GAME] 살이 뼈에서 스르르 떨어진다! 온몸에 힘이 솟는다!
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR GalbiKit 공격 x1.02 받는 피해 x1.0 회피 x1.0 방어 1.03→1.07 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal
+[GAME] 당신은 손이 투명해지는 것을 보았다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 쓰다! 흐릿하던 머릿속이 거짓말처럼 맑아졌다.
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR PotionOfStamina 공격 x0.95 받는 피해 x1.0 회피 x1.0 방어 1.12→1.07 이동 x1.5 버프 Stamina
+[GAME] ++ 당신은 피의 매듭을(를) 마법사의 지팡이에 부착했다.
+[GAME] 질겅질겅... 익숙한 맛이다. 투지가 솟는다!
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR BeefJerky 공격 x0.89 받는 피해 x1.0 회피 x1.0 방어 1.05→0.95 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal
+[GAME] 톡 쏘는 액체가 목구멍을 타고 넘어갔다!
+[GAME] ++ 당신은 심장이 거세게 뛰는 것을 느꼈다!
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR EnergyDrink 공격 x1.96 받는 피해 x1.0 회피 x1.0 방어 0.93→1.2 이동 x2.0 버프 EnergyRush Talent$SpiritedMeal
+[GAME] ++ 힘이 솟아난다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 쭈우욱! 가래떡이 끝없이 늘어난다.
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR GrilledRicecake 공격 x0.87 받는 피해 x1.0 회피 x1.0 방어 1.03→4.83 이동 x1.0 버프 Barkskin Talent$SpiritedMeal
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] @@ 배지 획득: 능숙한 미식가
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR PhantomMeat 공격 x1.05 받는 피해 x1.0 회피 x1.0 방어 1.08→19.45 이동 x1.0 버프 Barkskin Invisibility Talent$SpiritedMeal
+[GAME] 구수하고 든든하다. 손까지 따뜻해진다.
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR SoyMilk 공격 x0.87 받는 피해 x1.0 회피 x1.0 방어 0.98→5.27 이동 x1.0 버프 Barkskin Talent$SpiritedMeal
+[GAME] ++ 당신은 깃털과도 같이 가벼워짐을 느낀다!
+[GAME] 지글지글... 당신은 해물파전의 바삭한 가장자리부터 뜯어 먹었다!
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR PajeonKit 공격 x0.85 받는 피해 x1.0 회피 x1.0 방어 1.33→7.48 이동 x1.0 버프 Barkskin WellFed Talent$SpiritedMeal
+[GAME] 이 음식은 매우 맛있었다!
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR JackpotCocktail 공격 x0.93 받는 피해 x1.0 회피 x1.0 방어 1.0→0.98 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal
+[GAME] ++ 당신은 행운의 깃털을(를) 마법사의 지팡이에 부착했다.
+[GAME] 당신은 트러플을 입안에서 천천히 녹였다. 심장이 두근거린다!
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR Truffles 공격 x0.96 받는 피해 x1.0 회피 x1.0 방어 0.93→0.95 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR ReversalTonic 공격 x0.99 받는 피해 x0.75 회피 x1.0 방어 0.9→0.83 이동 x1.0 버프 ReversalTonic$Guard
+[GAME] 이것은 빵인가, 피자인가. 당신은 고민하는 사이에 다 먹어 버렸다.
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR PizzaBread 공격 x0.97 받는 피해 x1.0 회피 x1.0 방어 0.95→1.02 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR PotionOfEarthenArmor 공격 x1.05 받는 피해 x1.0 회피 x1.0 방어 0.95→6.48 이동 x1.0 버프 Barkskin
+[GAME] 고소하다. 역시 땅콩만 남았다.
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR MixedNuts 공격 x1.07 받는 피해 x1.0 회피 x1.0 방어 1.07→7.05 이동 x1.0 버프 Barkskin Talent$SpiritedMeal
+[GAME] 당신은 갑옷의 틈새에 테이프를 감았다. 왠지 든든하다.
+[GAME] ++ 5! 황금빛 방어막이 당신을 감쌌다.
+[GAME] 당신은 상처에 반창고를 붙였다.
+[GAME] 당신은 캐러멜이 가장 많이 묻은 것부터 골라 먹었다.
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR CaramelPopcorn 공격 x0.99 받는 피해 x1.0 회피 x1.0 방어 0.93→0.95 이동 x3.0 버프 Haste Talent$SpiritedMeal
+[GAME] 겉은 바삭하고 속은 촉촉하다. 당신은 스스로에게 박수를 보냈다!
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR SteakKit 공격 x0.95 받는 피해 x1.0 회피 x1.0 방어 0.9→1.0 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal
+[GAME] ** 당신은 에너지로 가득 찼다!
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR PotionOfHaste 공격 x1.02 받는 피해 x1.0 회피 x1.0 방어 0.92→0.8 이동 x3.0 버프 Haste
+[GAME] 부스러기가 갑옷 틈으로 들어갔다. 그래도 고소하다!
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR SoboroBread 공격 x0.95 받는 피해 x1.0 회피 x1.0 방어 0.97→5.38 이동 x1.0 버프 Barkskin Talent$SpiritedMeal
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] @@ 배지 획득: 베테랑 미식가
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 당신은 파인애플을 손질했다. 껍질과 싸우는 것이 더 힘들었다.
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR Pineapple 공격 x1.01 받는 피해 x1.0 회피 x1.0 방어 1.03→6.62 이동 x1.0 버프 Barkskin Talent$SpiritedMeal
+[GAME] ++ 당신은 서리 방울을(를) 마법사의 지팡이에 부착했다.
+[GAME] ++ 당신은 사냥꾼의 송곳니을(를) 장검에 부착했다.
+AP 모두 겹치기 ELEMENTALIST/SPIRIT_CONTRACTOR [ChocoSticks, PeanutBread, GalbiKit, PotionOfStamina, BeefJerky, EnergyDrink, GrilledRicecake, PhantomMeat, SoyMilk, PajeonKit, JackpotCocktail, Truffles, ReversalTonic, PizzaBread, PotionOfEarthenArmor, MixedNuts, CaramelPopcorn, SteakKit, PotionOfHaste, SoboroBread, Pineapple]
+[GAME] 당신은 막대 과자를 쉬지 않고 오도독 씹어 넣었다.
+[GAME] 고소하다! 땅콩이 오도독 씹힌다.
+[GAME] 살이 뼈에서 스르르 떨어진다! 온몸에 힘이 솟는다!
+[GAME] 질겅질겅... 익숙한 맛이다. 투지가 솟는다!
+[GAME] 톡 쏘는 액체가 목구멍을 타고 넘어갔다!
+[GAME] ++ 당신은 심장이 거세게 뛰는 것을 느꼈다!
+[GAME] 쭈우욱! 가래떡이 끝없이 늘어난다.
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 구수하고 든든하다. 손까지 따뜻해진다.
+[GAME] @@ 배지 획득: 마스터 미식가
+[GAME] 지글지글... 당신은 해물파전의 바삭한 가장자리부터 뜯어 먹었다!
+[GAME] ** 당신은 약해진 기분이 든다!
+[GAME] ** 연약해진 느낌이 들었다!
+[GAME] ** 기운이 빠져나가며 온몸이 무거워졌다...
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 당신은 트러플을 입안에서 천천히 녹였다. 심장이 두근거린다!
+[GAME] 이것은 빵인가, 피자인가. 당신은 고민하는 사이에 다 먹어 버렸다.
+[GAME] 부스러기가 갑옷 틈으로 들어갔다. 그래도 고소하다!
+AP 모두 겹침 ELEMENTALIST/SPIRIT_CONTRACTOR 공격 x1.05 받는 피해 x0.75 회피 x1.0 방어 0.97→10.98 이동 x3.0 버프 Talent$SpiritedMeal Stamina Barkskin WellFed Adrenaline ReversalTonic$Guard
+AP 판 5 ELEMENTALIST 어나더 도전 640
+[GAME] @@ 당신은 던전의 25층으로 올라왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 베테랑 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 마스터 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 최고의 탐험가
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 당신의 방어구가 변화함에 따라, 왕관은 밝게 빛나다가 산산조각나 버렸다!
+[GAME] @@ 던전의 22층으로 돌아왔다.
+[GAME] ** 이 층엔 많은 비밀이 숨겨져 있는 것 같다...
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] 당신은 치즈를 실처럼 가늘게 찢는 데에 온 정신을 쏟았다.
+[GAME] 당신은 달걀을 이마에 톡 깨서 까먹었다.
+[GAME] 당신은 햄을 통째로 베어 물었다. 언젠가 꼭 해 보고 싶었던 일이다.
+[GAME] 강력한 마법 에너지가 주문서를 찢고 나왔다!
+[GAME] ** 당신은 약해진 기분이 든다!
+[GAME] ** 당신의 눈이 멀었다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 겉은 바삭하고 속은 뜨끈하다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 아삭아삭하고 새콤하다. 입안이 개운해진다.
+[GAME] 당신은 이쑤시개로 알감자를 콕 찍어 먹었다.
+[GAME] 이 음식은 괜찮은 맛이 났다.
+[GAME] 입안에서 사르르 녹는다. 발이 바닥에서 떨어진다!
+[GAME] 숟가락을 넣을 때마다 새로운 맛이 난다!
+[GAME] 당신은 햄버거를 크게 베어 물었다!
+[GAME] @@ 배지 획득: 초보 미식가
+[GAME] ** 당신은 이걸 억지로도 먹을 수 없을 것 같다.
+[GAME] 아삭! 과즙이 흘러내린다.
+[GAME] 구수하고 든든하다. 손까지 따뜻해진다.
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER SoyMilk 공격 x0.9 받는 피해 x1.0 회피 x1.0 방어 1.05→5.08 이동 x1.0 버프 Barkskin Talent$SpiritedMeal
+[GAME] ++ 당신은 피의 매듭을(를) 장검에 부착했다.
+[GAME] ++ 당신은 깃털과도 같이 가벼워짐을 느낀다!
+[GAME] 당신의 기분이 나아졌다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 겉은 바삭하고 속은 촉촉하다. 당신은 스스로에게 박수를 보냈다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER SteakKit 공격 x1.02 받는 피해 x1.0 회피 x1.0 방어 1.0→1.12 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal
+[GAME] ** 당신은 에너지로 가득 찼다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER PotionOfHaste 공격 x0.9 받는 피해 x1.0 회피 x1.0 방어 1.02→1.08 이동 x3.0 버프 Haste
+[GAME] 이 음식은 바삭하고 고소했다!
+[GAME] 이것은 빵인가, 피자인가. 당신은 고민하는 사이에 다 먹어 버렸다.
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER PizzaBread 공격 x0.98 받는 피해 x1.0 회피 x1.0 방어 1.02→0.97 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal
+[GAME] ++ 힘이 솟아난다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 당신은 파인애플을 손질했다. 껍질과 싸우는 것이 더 힘들었다.
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER Pineapple 공격 x1.01 받는 피해 x1.0 회피 x1.0 방어 1.07→6.82 이동 x1.0 버프 Barkskin Talent$SpiritedMeal
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER PotionOfEarthenArmor 공격 x0.9 받는 피해 x1.0 회피 x1.0 방어 1.07→6.32 이동 x1.0 버프 Barkskin
+[GAME] 당신은 캐러멜이 가장 많이 묻은 것부터 골라 먹었다.
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER CaramelPopcorn 공격 x1.02 받는 피해 x1.0 회피 x1.0 방어 0.97→1.02 이동 x3.0 버프 Haste Talent$SpiritedMeal
+[GAME] 질겅질겅... 익숙한 맛이다. 투지가 솟는다!
+[GAME] @@ 배지 획득: 능숙한 미식가
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER BeefJerky 공격 x1.07 받는 피해 x1.0 회피 x1.0 방어 1.03→0.95 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal
+[GAME] 칩이 번쩍이며 당신을 계단 앞으로 순간이동시켰다.
+[GAME] 쓰다! 흐릿하던 머릿속이 거짓말처럼 맑아졌다.
+[GAME] ++ 당신은 처형인의 리본을(를) 장검에 부착했다.
+[GAME] 고소하다! 땅콩이 오도독 씹힌다.
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER PeanutBread 공격 x1.08 받는 피해 x1.0 회피 x1.0 방어 0.98→5.77 이동 x1.0 버프 Barkskin Talent$SpiritedMeal
+[GAME] ++ 당신은 행운의 깃털을(를) 장검에 부착했다.
+[GAME] 당신은 갑옷의 틈새에 테이프를 감았다. 왠지 든든하다.
+[GAME] 살이 뼈에서 스르르 떨어진다! 온몸에 힘이 솟는다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER GalbiKit 공격 x1.01 받는 피해 x1.0 회피 x1.0 방어 1.15→0.98 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal
+[GAME] 쭈우욱! 가래떡이 끝없이 늘어난다.
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER GrilledRicecake 공격 x1.02 받는 피해 x1.0 회피 x1.0 방어 1.07→5.05 이동 x1.0 버프 Barkskin Talent$SpiritedMeal
+[GAME] 고소하다. 역시 땅콩만 남았다.
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER MixedNuts 공격 x0.9 받는 피해 x1.0 회피 x1.0 방어 0.93→6.58 이동 x1.0 버프 Barkskin Talent$SpiritedMeal
+[GAME] ** 이 아이템은 영화관의 상영관 안에서만 사용할 수 있다.
+[GAME] 지글지글... 당신은 해물파전의 바삭한 가장자리부터 뜯어 먹었다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER PajeonKit 공격 x0.9 받는 피해 x1.0 회피 x1.0 방어 0.92→7.93 이동 x1.0 버프 Barkskin WellFed Talent$SpiritedMeal
+[GAME] 당신은 트러플을 입안에서 천천히 녹였다. 심장이 두근거린다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER Truffles 공격 x0.98 받는 피해 x1.0 회피 x1.0 방어 0.88→1.08 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER PotionOfStamina 공격 x1.05 받는 피해 x1.0 회피 x1.0 방어 1.08→0.88 이동 x1.5 버프 Stamina
+[GAME] 부스러기가 갑옷 틈으로 들어갔다. 그래도 고소하다!
+[GAME] @@ 배지 획득: 베테랑 미식가
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER SoboroBread 공격 x1.05 받는 피해 x1.0 회피 x1.0 방어 1.02→5.23 이동 x1.0 버프 Barkskin Talent$SpiritedMeal
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER ReversalTonic 공격 x1.06 받는 피해 x0.75 회피 x1.0 방어 0.98→0.9 이동 x1.0 버프 ReversalTonic$Guard
+[GAME] ++ 5! 황금빛 방어막이 당신을 감쌌다.
+[GAME] 이 음식은 매우 맛있었다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER PhantomMeat 공격 x1.04 받는 피해 x1.0 회피 x1.0 방어 1.13→20.93 이동 x1.0 버프 Barkskin Invisibility Talent$SpiritedMeal
+[GAME] 당신은 상처에 반창고를 붙였다.
+[GAME] 톡 쏘는 액체가 목구멍을 타고 넘어갔다!
+[GAME] ++ 당신은 심장이 거세게 뛰는 것을 느꼈다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER EnergyDrink 공격 x1.97 받는 피해 x1.0 회피 x1.0 방어 1.08→0.97 이동 x2.0 버프 EnergyRush Talent$SpiritedMeal
+[GAME] 이 음식은 매우 맛있었다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER JackpotCocktail 공격 x0.97 받는 피해 x1.0 회피 x1.0 방어 1.03→0.87 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal
+[GAME] ++ 당신은 사냥꾼의 송곳니을(를) 장검에 부착했다.
+AP 모두 겹치기 ELEMENTALIST/SPIRIT_ENCHANTER [SoyMilk, SteakKit, PotionOfHaste, PizzaBread, Pineapple, PotionOfEarthenArmor, CaramelPopcorn, BeefJerky, PeanutBread, GalbiKit, GrilledRicecake, MixedNuts, PajeonKit, Truffles, PotionOfStamina, SoboroBread, ReversalTonic, PhantomMeat, EnergyDrink, JackpotCocktail]
+[GAME] 구수하고 든든하다. 손까지 따뜻해진다.
+[GAME] 겉은 바삭하고 속은 촉촉하다. 당신은 스스로에게 박수를 보냈다!
+[GAME] ** 당신은 에너지로 가득 찼다!
+[GAME] 이것은 빵인가, 피자인가. 당신은 고민하는 사이에 다 먹어 버렸다.
+[GAME] 당신은 파인애플을 손질했다. 껍질과 싸우는 것이 더 힘들었다.
+[GAME] 당신은 캐러멜이 가장 많이 묻은 것부터 골라 먹었다.
+[GAME] 질겅질겅... 익숙한 맛이다. 투지가 솟는다!
+[GAME] 고소하다! 땅콩이 오도독 씹힌다.
+[GAME] @@ 배지 획득: 마스터 미식가
+[GAME] 살이 뼈에서 스르르 떨어진다! 온몸에 힘이 솟는다!
+[GAME] ** 당신은 불구가 되었다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] @@ 배지 획득: 초보 몬스터 사냥꾼
+[GAME] 이 음식은 매우 맛있었다!
+AP 모두 겹침 ELEMENTALIST/SPIRIT_ENCHANTER 공격 x1.11 받는 피해 x0.75 회피 x1.0 방어 0.9→19.78 이동 x2.0 버프 Talent$SpiritedMeal Barkskin Barkskin ReversalTonic$Guard Invisibility Adrenaline
+AP 판 6 ELEMENTALIST 어나더 도전 672
+[GAME] @@ 당신은 던전의 25층으로 올라왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 베테랑 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 마스터 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 최고의 탐험가
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 당신의 방어구가 변화함에 따라, 왕관은 밝게 빛나다가 산산조각나 버렸다!
+[GAME] @@ 배지 해금: 전문 연구자 (일지에 160개의 항목 작성)
+[GAME] @@ 배지 해금: 능숙한 인챈터 (강화 수치 6레벨 이상 도달)
+[GAME] @@ 던전의 22층으로 돌아왔다.
+[GAME] ** 이 층의 지형은 매우 위험해보인다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ++ 숲의 완드에서 정령의 기운이 넘쳐흐른다!
+[GAME] 당신은 손이 투명해지는 것을 보았다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 맵다! 당신은 물을 같이 사지 않은 것을 후회했다.
+[GAME] 쌉쌀하고 부드럽다. 머릿속이 맑아진다.
+[GAME] 달콤한 과즙이 손목까지 흘러내렸다!
+[GAME] 구수한 맛이 속을 편안하게 한다.
+[GAME] 톡 쏘는 탄산이 목을 시원하게 긁고 지나간다!
+[GAME] ** 집을만한 것이 없다.
+[GAME] 입안에 불향이 가득 퍼진다!
+[GAME] 이 음식은 매우 맛있었다!
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR JackpotCocktail 공격 x0.91 받는 피해 x1.0 회피 x1.0 방어 1.02→0.9 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal
+[GAME] 차가운 커피에 정신이 번쩍 든다!
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR IcedAmericano 공격 x0.98 받는 피해 x1.0 회피 x1.0 방어 1.02→1.1 이동 x3.0 버프 Haste Talent$SpiritedMeal
+[GAME] 톡! 새우 살이 탱글탱글하다.
+[GAME] @@ 배지 획득: 초보 미식가
+[GAME] 달고 진한 커피가 졸음을 쫓아낸다.
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR CanCoffee 공격 x1.03 받는 피해 x1.0 회피 x1.0 방어 1.05→1.03 이동 x3.0 버프 Haste Talent$SpiritedMeal
+[GAME] 맵다! 정말 맵다! 당신은 입에서 불을 뿜을 것 같다!
+[GAME] 손전등의 밝은 빛이 어둠을 몰아낸다.
+[GAME] ++ 당신은 사냥꾼의 송곳니을(를) 장검에 부착했다.
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 쭈우욱! 가래떡이 끝없이 늘어난다.
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR GrilledRicecake 공격 x1.05 받는 피해 x1.0 회피 x1.0 방어 0.88→4.87 이동 x1.0 버프 Barkskin Talent$SpiritedMeal
+[GAME] 당신은 갑옷의 틈새에 테이프를 감았다. 왠지 든든하다.
+[GAME] 고소하다. 역시 땅콩만 남았다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR MixedNuts 공격 x1.05 받는 피해 x1.0 회피 x1.0 방어 1.13→7.13 이동 x1.0 버프 Barkskin Talent$SpiritedMeal
+[GAME] 칩이 번쩍이며 당신을 계단 앞으로 순간이동시켰다.
+[GAME] 이 음식은 바삭하고 고소했다!
+[GAME] ++ 당신은 숫돌 조각을(를) 광자 검에 부착했다.
+[GAME] 쓰다! 흐릿하던 머릿속이 거짓말처럼 맑아졌다.
+[GAME] 당신은 캐러멜이 가장 많이 묻은 것부터 골라 먹었다.
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR CaramelPopcorn 공격 x0.93 받는 피해 x1.0 회피 x1.0 방어 0.92→1.08 이동 x3.0 버프 Haste Talent$SpiritedMeal
+[GAME] ++ 당신은 서리 방울을(를) 하우스 오브 포춘에 부착했다.
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] @@ 배지 획득: 능숙한 미식가
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR PhantomMeat 공격 x0.99 받는 피해 x1.0 회피 x1.0 방어 1.0→20.75 이동 x1.0 버프 Barkskin Invisibility Talent$SpiritedMeal
+[GAME] ++ 당신은 처형인의 리본을(를) 장검에 부착했다.
+[GAME] 부스러기가 갑옷 틈으로 들어갔다. 그래도 고소하다!
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR SoboroBread 공격 x1.1 받는 피해 x1.0 회피 x1.0 방어 0.93→5.63 이동 x1.0 버프 Barkskin Talent$SpiritedMeal
+[GAME] 구수하고 든든하다. 손까지 따뜻해진다.
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR SoyMilk 공격 x1.01 받는 피해 x1.0 회피 x1.0 방어 0.9→4.6 이동 x1.0 버프 Barkskin Talent$SpiritedMeal
+[GAME] ** 이 아이템은 영화관의 상영관 안에서만 사용할 수 있다.
+[GAME] ++ 1! 금화 몇 개가 굴러 나왔다.
+[GAME] 당신은 트러플을 입안에서 천천히 녹였다. 심장이 두근거린다!
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR Truffles 공격 x1.02 받는 피해 x1.0 회피 x1.0 방어 0.85→1.03 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal
+[GAME] 이것은 빵인가, 피자인가. 당신은 고민하는 사이에 다 먹어 버렸다.
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR PizzaBread 공격 x1.05 받는 피해 x1.0 회피 x1.0 방어 1.07→0.98 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal
+[GAME] 고소하다! 땅콩이 오도독 씹힌다.
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR PeanutBread 공격 x1.03 받는 피해 x1.0 회피 x1.0 방어 0.93→5.43 이동 x1.0 버프 Barkskin Talent$SpiritedMeal
+[GAME] 살이 뼈에서 스르르 떨어진다! 온몸에 힘이 솟는다!
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR GalbiKit 공격 x1.08 받는 피해 x1.0 회피 x1.0 방어 0.93→1.02 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal
+[GAME] ++ 당신은 칩 펜던트을(를) 장검에 부착했다.
+[GAME] 지글지글... 당신은 해물파전의 바삭한 가장자리부터 뜯어 먹었다!
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR PajeonKit 공격 x1.0 받는 피해 x1.0 회피 x1.0 방어 0.93→7.88 이동 x1.0 버프 Barkskin WellFed Talent$SpiritedMeal
+[GAME] 질겅질겅... 익숙한 맛이다. 투지가 솟는다!
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR BeefJerky 공격 x1.03 받는 피해 x1.0 회피 x1.0 방어 0.95→1.02 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal
+[GAME] 당신은 상처에 반창고를 붙였다.
+[GAME] ** 당신은 에너지로 가득 찼다!
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR PotionOfHaste 공격 x0.96 받는 피해 x1.0 회피 x1.0 방어 0.92→0.97 이동 x3.0 버프 Haste
+[GAME] 당신은 파인애플을 손질했다. 껍질과 싸우는 것이 더 힘들었다.
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR Pineapple 공격 x0.98 받는 피해 x1.0 회피 x1.0 방어 0.92→6.48 이동 x1.0 버프 Barkskin Talent$SpiritedMeal
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR PotionOfEarthenArmor 공격 x0.92 받는 피해 x1.0 회피 x1.0 방어 0.88→7.07 이동 x1.0 버프 Barkskin
+[GAME] ++ 힘이 솟아난다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] @@ 배지 획득: 베테랑 미식가
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR ReversalTonic 공격 x1.02 받는 피해 x0.75 회피 x1.0 방어 1.07→0.9 이동 x1.0 버프 ReversalTonic$Guard
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR PotionOfStamina 공격 x0.95 받는 피해 x1.0 회피 x1.0 방어 1.0→1.05 이동 x1.5 버프 Stamina
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 톡 쏘는 액체가 목구멍을 타고 넘어갔다!
+[GAME] ++ 당신은 심장이 거세게 뛰는 것을 느꼈다!
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR EnergyDrink 공격 x2.24 받는 피해 x1.0 회피 x1.0 방어 1.15→1.05 이동 x2.0 버프 EnergyRush Talent$SpiritedMeal
+[GAME] 겉은 바삭하고 속은 촉촉하다. 당신은 스스로에게 박수를 보냈다!
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR SteakKit 공격 x1.03 받는 피해 x1.0 회피 x1.0 방어 1.05→1.13 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal
+[GAME] ++ 당신은 깃털과도 같이 가벼워짐을 느낀다!
+AP 모두 겹치기 ELEMENTALIST/SPIRIT_CONTRACTOR [JackpotCocktail, IcedAmericano, CanCoffee, GrilledRicecake, MixedNuts, CaramelPopcorn, PhantomMeat, SoboroBread, SoyMilk, Truffles, PizzaBread, PeanutBread, GalbiKit, PajeonKit, BeefJerky, PotionOfHaste, Pineapple, PotionOfEarthenArmor, ReversalTonic, PotionOfStamina, EnergyDrink, SteakKit]
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 차가운 커피에 정신이 번쩍 든다!
+[GAME] 달고 진한 커피가 졸음을 쫓아낸다.
+[GAME] 쭈우욱! 가래떡이 끝없이 늘어난다.
+[GAME] 고소하다. 역시 땅콩만 남았다.
+[GAME] 당신은 캐러멜이 가장 많이 묻은 것부터 골라 먹었다.
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] @@ 배지 획득: 초보 몬스터 사냥꾼
+[GAME] 부스러기가 갑옷 틈으로 들어갔다. 그래도 고소하다!
+[GAME] @@ 배지 획득: 마스터 미식가
+[GAME] 구수하고 든든하다. 손까지 따뜻해진다.
+[GAME] 당신은 트러플을 입안에서 천천히 녹였다. 심장이 두근거린다!
+[GAME] 이것은 빵인가, 피자인가. 당신은 고민하는 사이에 다 먹어 버렸다.
+[GAME] 고소하다! 땅콩이 오도독 씹힌다.
+[GAME] 살이 뼈에서 스르르 떨어진다! 온몸에 힘이 솟는다!
+[GAME] 지글지글... 당신은 해물파전의 바삭한 가장자리부터 뜯어 먹었다!
+[GAME] 겉은 바삭하고 속은 촉촉하다. 당신은 스스로에게 박수를 보냈다!
+AP 모두 겹침 ELEMENTALIST/SPIRIT_CONTRACTOR 공격 x0.95 받는 피해 x1.0 회피 x1.0 방어 0.82→4.23 이동 x3.0 버프 Talent$SpiritedMeal Barkskin WellFed Stamina Adrenaline
+AP 판 7 ELEMENTALIST 어나더 도전 768
+[GAME] @@ 당신은 던전의 25층으로 올라왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 베테랑 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 마스터 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 최고의 탐험가
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 당신의 방어구가 변화함에 따라, 왕관은 밝게 빛나다가 산산조각나 버렸다!
+[GAME] @@ 던전의 22층으로 돌아왔다.
+[GAME] ++ 당신의 상처가 낫기 시작했다.
+[GAME] 당신은 감자튀김을 한 움큼씩 집어 먹었다!
+[GAME] 당신은 햄을 통째로 베어 물었다. 언젠가 꼭 해 보고 싶었던 일이다.
+[GAME] 찰칵! 눈부신 빛이 터졌다. 사진은 아마 흔들렸을 것이다.
+[GAME] ++ 성공이다! 별이 깨끗하게 떨어져 나왔다!
+[GAME] 당신은 숨을 죽이고 별 모양을 떼어 내기 시작했다...
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER Dalgona 공격 x0.94 받는 피해 x1.0 회피 x1.0 방어 0.98→1.02 이동 x3.0 버프 Haste Talent$SpiritedMeal
+[GAME] 당신은 트러플을 입안에서 천천히 녹였다. 심장이 두근거린다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER Truffles 공격 x1.03 받는 피해 x1.0 회피 x1.0 방어 1.08→1.03 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal
+[GAME] ++ 당신의 상처가 낫기 시작했다.
+[GAME] ++ 당신은 숫돌 조각을(를) 장검에 부착했다.
+[GAME] 당신은 상처에 반창고를 붙였다.
+[GAME] 끔찍하게 쓰다! 하지만 몸은 나아진 것 같다.
+[GAME] 찌잉! 머리가 얼어붙는 것 같다!
+[GAME] 쭉! 치즈가 팔 길이만큼 늘어났다!
+[GAME] 당신은 치즈케이크의 뾰족한 끝부터 먹었다.
+[GAME] 당신은 꼬마김밥을 겨자 간장에 찍어 먹었다. 코가 찡하다!
+[GAME] 당신은 치즈 소스를 듬뿍 찍어 먹었다!
+[GAME] 살이 뼈에서 스르르 떨어진다! 온몸에 힘이 솟는다!
+[GAME] @@ 배지 획득: 초보 미식가
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER GalbiKit 공격 x0.97 받는 피해 x1.0 회피 x1.0 방어 1.03→0.95 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] ++ 당신은 처형인의 리본을(를) 고압의 죽도에 부착했다.
+[GAME] ++ 당신은 피의 매듭을(를) 고압의 죽도에 부착했다.
+[GAME] ** 이 아이템은 영화관의 상영관 안에서만 사용할 수 있다.
+[GAME] ++ 당신은 깃털과도 같이 가벼워짐을 느낀다!
+[GAME] 칩이 번쩍이며 당신을 계단 앞으로 순간이동시켰다.
+[GAME] 이 음식은 바삭하고 고소했다!
+[GAME] 쭈우욱! 가래떡이 끝없이 늘어난다.
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER GrilledRicecake 공격 x0.94 받는 피해 x1.0 회피 x1.0 방어 1.08→4.97 이동 x1.0 버프 Barkskin Talent$SpiritedMeal
+[GAME] ++ 화염 부적이(가) 불타 없어지며 당신을 보호했다!
+[GAME] ++ 당신은 사냥꾼의 송곳니을(를) 장검에 부착했다.
+[GAME] ++ 힘이 솟아난다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 이것은 빵인가, 피자인가. 당신은 고민하는 사이에 다 먹어 버렸다.
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER PizzaBread 공격 x1.01 받는 피해 x1.0 회피 x1.0 방어 1.0→1.1 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal
+[GAME] ** 당신은 에너지로 가득 찼다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER PotionOfHaste 공격 x1.14 받는 피해 x1.0 회피 x1.0 방어 1.0→1.12 이동 x3.0 버프 Haste
+[GAME] 톡 쏘는 액체가 목구멍을 타고 넘어갔다!
+[GAME] ++ 당신은 심장이 거세게 뛰는 것을 느꼈다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER EnergyDrink 공격 x2.1 받는 피해 x1.0 회피 x1.0 방어 1.08→1.05 이동 x2.0 버프 EnergyRush Talent$SpiritedMeal
+[GAME] 이 음식은 매우 맛있었다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER JackpotCocktail 공격 x0.97 받는 피해 x1.0 회피 x1.0 방어 0.92→1.12 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal
+[GAME] 질겅질겅... 익숙한 맛이다. 투지가 솟는다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER BeefJerky 공격 x1.03 받는 피해 x1.0 회피 x1.0 방어 0.75→1.03 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER PotionOfEarthenArmor 공격 x1.01 받는 피해 x1.0 회피 x1.0 방어 1.08→6.88 이동 x1.0 버프 Barkskin
+[GAME] ++ 당신은 칩 펜던트을(를) 장검에 부착했다.
+[GAME] 겉은 바삭하고 속은 촉촉하다. 당신은 스스로에게 박수를 보냈다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER SteakKit 공격 x1.02 받는 피해 x1.0 회피 x1.0 방어 0.92→1.1 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal
+[GAME] 당신은 파인애플을 손질했다. 껍질과 싸우는 것이 더 힘들었다.
+[GAME] @@ 배지 획득: 능숙한 미식가
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER Pineapple 공격 x1.06 받는 피해 x1.0 회피 x1.0 방어 0.95→6.72 이동 x1.0 버프 Barkskin Talent$SpiritedMeal
+[GAME] 당신은 피부가 단단해지는 것을 느꼈다!
+[GAME] 이 음식은 매우 맛있었다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER FrozenCarpaccio 공격 x1.05 받는 피해 x1.0 회피 x1.0 방어 0.9→19.25 이동 x1.0 버프 Barkskin Talent$SpiritedMeal
+[GAME] ++ 당신은 행운의 깃털을(를) 장검에 부착했다.
+[GAME] ++ 6! 금화가 쏟아지고, 플래티넘 칩 2개를 얻었다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER PotionOfStamina 공격 x0.9 받는 피해 x1.0 회피 x1.0 방어 1.05→1.22 이동 x1.5 버프 Stamina
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] @@ 배지 획득: 초보 몬스터 사냥꾼
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER PhantomMeat 공격 x1.2 받는 피해 x1.0 회피 x1.0 방어 1.12→19.38 이동 x1.0 버프 Barkskin Invisibility Talent$SpiritedMeal
+[GAME] 지글지글... 당신은 해물파전의 바삭한 가장자리부터 뜯어 먹었다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER PajeonKit 공격 x1.03 받는 피해 x1.0 회피 x1.0 방어 1.02→8.15 이동 x1.0 버프 Barkskin WellFed Talent$SpiritedMeal
+[GAME] 이 음식은 매우 맛있었다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER ReversalTonic 공격 x0.95 받는 피해 x0.75 회피 x1.0 방어 0.87→0.93 이동 x1.0 버프 ReversalTonic$Guard
+[GAME] ++ 당신은 서리 방울을(를) 장검에 부착했다.
+[GAME] 쓰다! 흐릿하던 머릿속이 거짓말처럼 맑아졌다.
+[GAME] 당신은 갑옷의 틈새에 테이프를 감았다. 왠지 든든하다.
+[GAME] 구수하고 든든하다. 손까지 따뜻해진다.
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER SoyMilk 공격 x0.89 받는 피해 x1.0 회피 x1.0 방어 1.07→5.03 이동 x1.0 버프 Barkskin Talent$SpiritedMeal
+[GAME] 고소하다. 역시 땅콩만 남았다.
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER MixedNuts 공격 x0.87 받는 피해 x1.0 회피 x1.0 방어 1.02→7.25 이동 x1.0 버프 Barkskin Talent$SpiritedMeal
+[GAME] 당신은 캐러멜이 가장 많이 묻은 것부터 골라 먹었다.
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER CaramelPopcorn 공격 x0.98 받는 피해 x1.0 회피 x1.0 방어 1.07→1.08 이동 x3.0 버프 Haste Talent$SpiritedMeal
+[GAME] 고소하다! 땅콩이 오도독 씹힌다.
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER PeanutBread 공격 x0.91 받는 피해 x1.0 회피 x1.0 방어 0.98→5.7 이동 x1.0 버프 Barkskin Talent$SpiritedMeal
+[GAME] 부스러기가 갑옷 틈으로 들어갔다. 그래도 고소하다!
+[GAME] @@ 배지 획득: 베테랑 미식가
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER SoboroBread 공격 x1.04 받는 피해 x1.0 회피 x1.0 방어 0.88→5.25 이동 x1.0 버프 Barkskin Talent$SpiritedMeal
+AP 모두 겹치기 ELEMENTALIST/SPIRIT_ENCHANTER [Dalgona, Truffles, GalbiKit, GrilledRicecake, PizzaBread, PotionOfHaste, EnergyDrink, JackpotCocktail, BeefJerky, PotionOfEarthenArmor, SteakKit, Pineapple, FrozenCarpaccio, PotionOfStamina, PhantomMeat, PajeonKit, ReversalTonic, SoyMilk, MixedNuts, CaramelPopcorn, PeanutBread, SoboroBread]
+[GAME] ** 빠직! 별이 두 동강 났다... 그래도 달콤하다.
+[GAME] 당신은 숨을 죽이고 별 모양을 떼어 내기 시작했다...
+[GAME] 당신은 트러플을 입안에서 천천히 녹였다. 심장이 두근거린다!
+[GAME] 살이 뼈에서 스르르 떨어진다! 온몸에 힘이 솟는다!
+[GAME] 쭈우욱! 가래떡이 끝없이 늘어난다.
+[GAME] 이것은 빵인가, 피자인가. 당신은 고민하는 사이에 다 먹어 버렸다.
+[GAME] ** 당신은 에너지로 가득 찼다!
+[GAME] 톡 쏘는 액체가 목구멍을 타고 넘어갔다!
+[GAME] ++ 당신은 심장이 거세게 뛰는 것을 느꼈다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 질겅질겅... 익숙한 맛이다. 투지가 솟는다!
+[GAME] 겉은 바삭하고 속은 촉촉하다. 당신은 스스로에게 박수를 보냈다!
+[GAME] 당신은 파인애플을 손질했다. 껍질과 싸우는 것이 더 힘들었다.
+[GAME] @@ 배지 획득: 마스터 미식가
+[GAME] ** 당신은 약해진 기분이 든다!
+[GAME] ** 연약해진 느낌이 들었다!
+[GAME] ** 기운이 빠져나가며 온몸이 무거워졌다...
+[GAME] 당신은 피부가 단단해지는 것을 느꼈다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 지글지글... 당신은 해물파전의 바삭한 가장자리부터 뜯어 먹었다!
+[GAME] 고소하다! 땅콩이 오도독 씹힌다.
+[GAME] 부스러기가 갑옷 틈으로 들어갔다. 그래도 고소하다!
+AP 모두 겹침 ELEMENTALIST/SPIRIT_ENCHANTER 공격 x1.02 받는 피해 x1.0 회피 x1.0 방어 1.08→14.07 이동 x1.5 버프 Talent$SpiritedMeal Barkskin Barkskin Stamina Invisibility WellFed
+AP 판 8 ELEMENTALIST 어나더 도전 32
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 베테랑 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 마스터 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 최고의 탐험가
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 당신의 방어구가 변화함에 따라, 왕관은 밝게 빛나다가 산산조각나 버렸다!
+[GAME] @@ 던전의 4층으로 돌아왔다.
+[GAME] ++ 숲의 완드에서 정령의 기운이 넘쳐흐른다!
+[GAME] 당신은 순식간에 한 마리를 비웠다! 왠지 든든하다.
+[GAME] 이 빵은 폭신하고 고소했다!
+[GAME] ** 이 지도에는 던전이 나오지 않는다.
+[GAME] 찌잉! 머리가 얼어붙는 것 같다!
+[GAME] 신호기가 당신의 현재 위치에 설정되었다.
+[GAME] 당신은 가장자리를 한 바퀴 핥은 뒤에 베어 물었다.
+[GAME] ++ 6! 금화가 쏟아지고, 플래티넘 칩 2개를 얻었다!
+[GAME] ++ 당신의 아이템은 신비한 에너지의 주문서(으)로 재활용되었다.
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 당신은 턱이 빠질 뻔했지만 결국 해냈다!
+[GAME] 당신은 감자튀김을 한 움큼씩 집어 먹었다!
+[GAME] 이 음식은 매우 맛있었다!
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR PhantomMeat 공격 x1.06 받는 피해 x1.0 회피 x1.0 방어 1.0→20.58 이동 x1.0 버프 Barkskin Invisibility
+[GAME] ** 그곳에는 함정이 없다.
+[GAME] 당신은 파인애플을 손질했다. 껍질과 싸우는 것이 더 힘들었다.
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR Pineapple 공격 x0.96 받는 피해 x1.0 회피 x1.0 방어 1.05→6.4 이동 x1.0 버프 Barkskin
+[GAME] 점이 찍힌 것이 고기였다. 이번에는 제대로 골랐다!
+[GAME] @@ 배지 획득: 초보 미식가
+[GAME] 이 음식은 매우 맛있었다!
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR PotionOfStamina 공격 x1.04 받는 피해 x1.0 회피 x1.0 방어 1.0→0.93 이동 x1.5 버프 Stamina
+[GAME] ** 당신은 에너지로 가득 찼다!
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR PotionOfHaste 공격 x1.09 받는 피해 x1.0 회피 x1.0 방어 1.12→0.85 이동 x3.0 버프 Haste
+[GAME] 쭈우욱! 가래떡이 끝없이 늘어난다.
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR GrilledRicecake 공격 x1.09 받는 피해 x1.0 회피 x1.0 방어 0.97→4.87 이동 x1.0 버프 Barkskin
+[GAME] 고소하다! 땅콩이 오도독 씹힌다.
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR PeanutBread 공격 x0.98 받는 피해 x1.0 회피 x1.0 방어 0.92→5.2 이동 x1.0 버프 Barkskin
+[GAME] ++ 당신은 사냥꾼의 송곳니을(를) 장검에 부착했다.
+[GAME] ++ 당신은 깃털과도 같이 가벼워짐을 느낀다!
+[GAME] 당신은 손이 투명해지는 것을 보았다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] @@ 배지 획득: 초보 몬스터 사냥꾼
+[GAME] 지글지글... 당신은 해물파전의 바삭한 가장자리부터 뜯어 먹었다!
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR PajeonKit 공격 x1.05 받는 피해 x1.0 회피 x1.0 방어 0.98→8.22 이동 x1.0 버프 Barkskin WellFed
+[GAME] 부스러기가 갑옷 틈으로 들어갔다. 그래도 고소하다!
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR SoboroBread 공격 x0.94 받는 피해 x1.0 회피 x1.0 방어 0.9→5.52 이동 x1.0 버프 Barkskin
+[GAME] ++ 당신은 피의 매듭을(를) 장검에 부착했다.
+[GAME] 당신은 트러플을 입안에서 천천히 녹였다. 심장이 두근거린다!
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR Truffles 공격 x0.98 받는 피해 x1.0 회피 x1.0 방어 1.02→1.08 이동 x2.0 버프 Adrenaline
+[GAME] 구수하고 든든하다. 손까지 따뜻해진다.
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR SoyMilk 공격 x1.03 받는 피해 x1.0 회피 x1.0 방어 1.03→4.7 이동 x1.0 버프 Barkskin
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] ++ 당신은 행운의 깃털을(를) 장검에 부착했다.
+[GAME] 고소하다. 역시 땅콩만 남았다.
+[GAME] @@ 배지 획득: 능숙한 미식가
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR MixedNuts 공격 x1.06 받는 피해 x1.0 회피 x1.0 방어 0.88→7.13 이동 x1.0 버프 Barkskin
+[GAME] ++ 당신은 칩 펜던트을(를) 장검에 부착했다.
+[GAME] 이것은 빵인가, 피자인가. 당신은 고민하는 사이에 다 먹어 버렸다.
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR PizzaBread 공격 x1.03 받는 피해 x1.0 회피 x1.0 방어 1.02→0.98 이동 x2.0 버프 Adrenaline
+[GAME] 질겅질겅... 익숙한 맛이다. 투지가 솟는다!
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR BeefJerky 공격 x0.84 받는 피해 x1.0 회피 x1.0 방어 0.98→1.15 이동 x2.0 버프 Adrenaline
+[GAME] 톡 쏘는 액체가 목구멍을 타고 넘어갔다!
+[GAME] ++ 당신은 심장이 거세게 뛰는 것을 느꼈다!
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR EnergyDrink 공격 x2.04 받는 피해 x1.0 회피 x1.0 방어 0.83→0.93 이동 x2.0 버프 EnergyRush
+[GAME] 당신은 캐러멜이 가장 많이 묻은 것부터 골라 먹었다.
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR CaramelPopcorn 공격 x0.93 받는 피해 x1.0 회피 x1.0 방어 0.9→0.85 이동 x3.0 버프 Haste
+[GAME] 당신은 상처에 반창고를 붙였다.
+[GAME] 살이 뼈에서 스르르 떨어진다! 온몸에 힘이 솟는다!
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR GalbiKit 공격 x1.08 받는 피해 x1.0 회피 x1.0 방어 1.13→0.9 이동 x2.0 버프 Adrenaline
+[GAME] 이 음식은 바삭하고 고소했다!
+[GAME] 쓰다! 흐릿하던 머릿속이 거짓말처럼 맑아졌다.
+[GAME] 칩이 번쩍이며 당신을 계단 앞으로 순간이동시켰다.
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR PotionOfEarthenArmor 공격 x1.1 받는 피해 x1.0 회피 x1.0 방어 0.85→7.22 이동 x1.0 버프 Barkskin
+[GAME] ++ 힘이 솟아난다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 당신은 갑옷의 틈새에 테이프를 감았다. 왠지 든든하다.
+[GAME] 이 음식은 매우 맛있었다!
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR JackpotCocktail 공격 x0.93 받는 피해 x1.0 회피 x1.0 방어 1.13→0.82 이동 x2.0 버프 Adrenaline
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR ReversalTonic 공격 x0.95 받는 피해 x0.75 회피 x1.0 방어 1.03→1.05 이동 x1.0 버프 ReversalTonic$Guard
+[GAME] ** 이 아이템은 영화관의 상영관 안에서만 사용할 수 있다.
+[GAME] 겉은 바삭하고 속은 촉촉하다. 당신은 스스로에게 박수를 보냈다!
+[GAME] @@ 배지 획득: 베테랑 미식가
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR SteakKit 공격 x1.0 받는 피해 x1.0 회피 x1.0 방어 0.95→0.97 이동 x2.0 버프 Adrenaline
+[GAME] @@ 던전의 3층으로 돌아왔다.
+AP 모두 겹치기 ELEMENTALIST/SPIRIT_CONTRACTOR [PhantomMeat, Pineapple, PotionOfStamina, PotionOfHaste, GrilledRicecake, PeanutBread, PajeonKit, SoboroBread, Truffles, SoyMilk, MixedNuts, PizzaBread, BeefJerky, EnergyDrink, CaramelPopcorn, GalbiKit, PotionOfEarthenArmor, JackpotCocktail, ReversalTonic, SteakKit]
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 당신은 파인애플을 손질했다. 껍질과 싸우는 것이 더 힘들었다.
+[GAME] ** 당신은 에너지로 가득 찼다!
+[GAME] 쭈우욱! 가래떡이 끝없이 늘어난다.
+[GAME] 고소하다! 땅콩이 오도독 씹힌다.
+[GAME] 지글지글... 당신은 해물파전의 바삭한 가장자리부터 뜯어 먹었다!
+[GAME] 부스러기가 갑옷 틈으로 들어갔다. 그래도 고소하다!
+[GAME] 당신은 트러플을 입안에서 천천히 녹였다. 심장이 두근거린다!
+[GAME] 구수하고 든든하다. 손까지 따뜻해진다.
+[GAME] 고소하다. 역시 땅콩만 남았다.
+[GAME] 이것은 빵인가, 피자인가. 당신은 고민하는 사이에 다 먹어 버렸다.
+[GAME] @@ 배지 획득: 마스터 미식가
+[GAME] 질겅질겅... 익숙한 맛이다. 투지가 솟는다!
+[GAME] 톡 쏘는 액체가 목구멍을 타고 넘어갔다!
+[GAME] ++ 당신은 심장이 거세게 뛰는 것을 느꼈다!
+[GAME] 당신은 캐러멜이 가장 많이 묻은 것부터 골라 먹었다.
+[GAME] 살이 뼈에서 스르르 떨어진다! 온몸에 힘이 솟는다!
+[GAME] ** 당신은 약해진 기분이 든다!
+[GAME] ** 연약해진 느낌이 들었다!
+[GAME] ** 기운이 빠져나가며 온몸이 무거워졌다...
+[GAME] 겉은 바삭하고 속은 촉촉하다. 당신은 스스로에게 박수를 보냈다!
+AP 모두 겹침 ELEMENTALIST/SPIRIT_CONTRACTOR 공격 x0.94 받는 피해 x1.0 회피 x1.0 방어 0.85→7.13 이동 x3.0 버프 Stamina Adrenaline Barkskin
+AP 판 9 ELEMENTALIST 어나더 도전 400
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 베테랑 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 마스터 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 최고의 탐험가
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 쥐 대왕의 앞발이 밝게 빛나며 당신의 갑옷이 변화했다!
+[GAME] @@ 배지 획득: 초보 인챈터
+[GAME] @@ 배지 해금: 베테랑 인챈터 (강화 수치 9레벨 이상 도달)
+[GAME] @@ 던전의 4층으로 돌아왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] @@ 배지 획득: 초보 몬스터 사냥꾼
+[GAME] 당신은 얼음과자를 모서리부터 깨물었다. 이가 시리다!
+[GAME] ** 집을만한 것이 없다.
+[GAME] 이 음식은 괜찮은 맛이 났다.
+[GAME] 이 커피는 부드럽고 고소했다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER CafeLatte 공격 x1.0 받는 피해 x1.0 회피 x1.0 방어 1.13→0.85 이동 x3.0 버프 Haste Talent$SpiritedMeal
+[GAME] 당신은 껍질을 벗겨 단숨에 먹었다. 다리가 풀리는 느낌이다.
+[GAME] 당신은 다리부터 집어 들었다! 바삭하다!
+[GAME] 온몸에 수분이 퍼진다!
+[GAME] 새콤하다! 눈꺼풀이 가벼워졌다.
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER VitaminDrink 공격 x1.01 받는 피해 x1.0 회피 x1.0 방어 1.08→1.18 이동 x3.0 버프 Haste Talent$SpiritedMeal
+[GAME] 고소하다. 역시 땅콩만 남았다.
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER MixedNuts 공격 x1.09 받는 피해 x1.0 회피 x1.0 방어 0.97→6.53 이동 x1.0 버프 Barkskin Talent$SpiritedMeal
+[GAME] 당신은 치즈를 실처럼 가늘게 찢는 데에 온 정신을 쏟았다.
+[GAME] ++ 6! 금화가 쏟아지고, 플래티넘 칩 2개를 얻었다!
+[GAME] 구수하고 든든하다. 손까지 따뜻해진다.
+[GAME] @@ 배지 획득: 초보 미식가
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER SoyMilk 공격 x0.93 받는 피해 x1.0 회피 x1.0 방어 1.08→5.17 이동 x1.0 버프 Barkskin Talent$SpiritedMeal Vertigo
+[GAME] 부스러기가 갑옷 틈으로 들어갔다. 그래도 고소하다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER SoboroBread 공격 x1.02 받는 피해 x1.0 회피 x1.0 방어 0.9→5.53 이동 x1.0 버프 Barkskin Talent$SpiritedMeal Vertigo
+[GAME] 당신은 갑옷의 틈새에 테이프를 감았다. 왠지 든든하다.
+[GAME] ** 당신은 에너지로 가득 찼다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER PotionOfHaste 공격 x0.94 받는 피해 x1.0 회피 x1.0 방어 1.05→1.0 이동 x3.0 버프 Haste Vertigo
+[GAME] 겉은 바삭하고 속은 촉촉하다. 당신은 스스로에게 박수를 보냈다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER SteakKit 공격 x1.02 받는 피해 x1.0 회피 x1.0 방어 0.88→1.07 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal Vertigo
+[GAME] 당신은 상처에 반창고를 붙였다.
+[GAME] 쭈우욱! 가래떡이 끝없이 늘어난다.
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER GrilledRicecake 공격 x1.1 받는 피해 x1.0 회피 x1.0 방어 1.0→5.1 이동 x1.0 버프 Barkskin Talent$SpiritedMeal Vertigo
+[GAME] 지글지글... 당신은 해물파전의 바삭한 가장자리부터 뜯어 먹었다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER PajeonKit 공격 x0.97 받는 피해 x1.0 회피 x1.0 방어 0.98→7.67 이동 x1.0 버프 Barkskin WellFed Talent$SpiritedMeal Vertigo
+[GAME] 톡 쏘는 액체가 목구멍을 타고 넘어갔다!
+[GAME] ++ 당신은 심장이 거세게 뛰는 것을 느꼈다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER EnergyDrink 공격 x2.07 받는 피해 x1.0 회피 x1.0 방어 1.03→1.02 이동 x2.0 버프 EnergyRush Talent$SpiritedMeal Vertigo
+[GAME] ++ 당신은 행운의 깃털을(를) 장검에 부착했다.
+[GAME] ++ 당신은 서리 방울을(를) 장검에 부착했다.
+[GAME] 쓰다! 흐릿하던 머릿속이 거짓말처럼 맑아졌다.
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 이것은 빵인가, 피자인가. 당신은 고민하는 사이에 다 먹어 버렸다.
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER PizzaBread 공격 x1.1 받는 피해 x1.0 회피 x1.0 방어 1.15→0.93 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal Vertigo SwarmIntelTracker
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] ** 이 아이템은 영화관의 상영관 안에서만 사용할 수 있다.
+[GAME] ++ 당신은 피의 매듭을(를) 장검에 부착했다.
+[GAME] 살이 뼈에서 스르르 떨어진다! 온몸에 힘이 솟는다!
+[GAME] @@ 배지 획득: 능숙한 미식가
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER GalbiKit 공격 x1.12 받는 피해 x1.0 회피 x1.0 방어 1.03→1.0 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal SwarmIntelTracker
+[GAME] 질겅질겅... 익숙한 맛이다. 투지가 솟는다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER BeefJerky 공격 x0.98 받는 피해 x1.0 회피 x1.0 방어 0.83→0.83 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal SwarmIntelTracker
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER PotionOfEarthenArmor 공격 x0.97 받는 피해 x1.0 회피 x1.0 방어 1.1→7.78 이동 x1.0 버프 Barkskin SwarmIntelTracker
+[GAME] ++ 힘이 솟아난다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 이 음식은 매우 맛있었다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER PhantomMeat 공격 x1.17 받는 피해 x1.0 회피 x1.0 방어 1.08→20.52 이동 x1.0 버프 Barkskin Invisibility Talent$SpiritedMeal
+[GAME] 당신은 파인애플을 손질했다. 껍질과 싸우는 것이 더 힘들었다.
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER Pineapple 공격 x0.92 받는 피해 x1.0 회피 x1.0 방어 1.05→6.47 이동 x1.0 버프 Barkskin Talent$SpiritedMeal
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] ++ 당신은 사냥꾼의 송곳니을(를) 장검에 부착했다.
+[GAME] 이 음식은 매우 맛있었다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER JackpotCocktail 공격 x1.01 받는 피해 x1.0 회피 x1.0 방어 1.1→0.95 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER PotionOfStamina 공격 x0.96 받는 피해 x1.0 회피 x1.0 방어 0.98→1.03 이동 x1.5 버프 Stamina
+[GAME] 당신은 트러플을 입안에서 천천히 녹였다. 심장이 두근거린다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER Truffles 공격 x0.97 받는 피해 x1.0 회피 x1.0 방어 0.93→0.98 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal
+[GAME] 칩이 번쩍이며 당신을 계단 앞으로 순간이동시켰다.
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER ReversalTonic 공격 x1.09 받는 피해 x0.75 회피 x1.0 방어 0.95→0.88 이동 x1.0 버프 ReversalTonic$Guard
+[GAME] 당신은 캐러멜이 가장 많이 묻은 것부터 골라 먹었다.
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER CaramelPopcorn 공격 x0.95 받는 피해 x1.0 회피 x1.0 방어 1.07→0.93 이동 x3.0 버프 Haste Talent$SpiritedMeal
+[GAME] ++ 당신은 칩 펜던트을(를) 장검에 부착했다.
+[GAME] 고소하다! 땅콩이 오도독 씹힌다.
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER PeanutBread 공격 x1.03 받는 피해 x1.0 회피 x1.0 방어 1.0→5.28 이동 x1.0 버프 Barkskin Talent$SpiritedMeal
+[GAME] ++ 당신은 깃털과도 같이 가벼워짐을 느낀다!
+[GAME] 이 음식은 바삭하고 고소했다!
+[GAME] @@ 배지 획득: 베테랑 미식가
+AP 모두 겹치기 ELEMENTALIST/SPIRIT_ENCHANTER [CafeLatte, VitaminDrink, MixedNuts, SoyMilk, SoboroBread, PotionOfHaste, SteakKit, GrilledRicecake, PajeonKit, EnergyDrink, PizzaBread, GalbiKit, BeefJerky, PotionOfEarthenArmor, PhantomMeat, Pineapple, JackpotCocktail, PotionOfStamina, Truffles, ReversalTonic, CaramelPopcorn, PeanutBread]
+[GAME] 이 커피는 부드럽고 고소했다!
+[GAME] 새콤하다! 눈꺼풀이 가벼워졌다.
+[GAME] 고소하다. 역시 땅콩만 남았다.
+[GAME] 구수하고 든든하다. 손까지 따뜻해진다.
+[GAME] 부스러기가 갑옷 틈으로 들어갔다. 그래도 고소하다!
+[GAME] ** 당신은 에너지로 가득 찼다!
+[GAME] 겉은 바삭하고 속은 촉촉하다. 당신은 스스로에게 박수를 보냈다!
+[GAME] 쭈우욱! 가래떡이 끝없이 늘어난다.
+[GAME] 지글지글... 당신은 해물파전의 바삭한 가장자리부터 뜯어 먹었다!
+[GAME] 톡 쏘는 액체가 목구멍을 타고 넘어갔다!
+[GAME] ++ 당신은 심장이 거세게 뛰는 것을 느꼈다!
+[GAME] 이것은 빵인가, 피자인가. 당신은 고민하는 사이에 다 먹어 버렸다.
+[GAME] @@ 배지 획득: 마스터 미식가
+[GAME] 살이 뼈에서 스르르 떨어진다! 온몸에 힘이 솟는다!
+[GAME] 질겅질겅... 익숙한 맛이다. 투지가 솟는다!
+[GAME] ** 당신은 약해진 기분이 든다!
+[GAME] ** 연약해진 느낌이 들었다!
+[GAME] ** 기운이 빠져나가며 온몸이 무거워졌다...
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 당신은 파인애플을 손질했다. 껍질과 싸우는 것이 더 힘들었다.
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 고소하다! 땅콩이 오도독 씹힌다.
+AP 모두 겹침 ELEMENTALIST/SPIRIT_ENCHANTER 공격 x1.07 받는 피해 x0.75 회피 x1.0 방어 1.03→14.5 이동 x3.0 버프 Talent$SpiritedMeal Barkskin Barkskin Invisibility Adrenaline Stamina ReversalTonic$Guard
+AP 판 10 ELEMENTALIST 어나더 도전 384
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 베테랑 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 마스터 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 최고의 탐험가
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 쥐 대왕의 앞발이 밝게 빛나며 당신의 갑옷이 변화했다!
+[GAME] @@ 배지 획득: 능숙한 인챈터
+[GAME] @@ 던전의 3층으로 돌아왔다.
+[GAME] ** 당신은 물이 흐르는 소리를 들었다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] 당신은 햄을 통째로 베어 물었다. 언젠가 꼭 해 보고 싶었던 일이다.
+[GAME] ** 당신은 에너지로 가득 찼다!
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR PotionOfHaste 공격 x1.02 받는 피해 x1.0 회피 x1.0 방어 1.12→0.93 이동 x3.0 버프 Haste
+[GAME] 크아악! 입에서 불을 뿜을 수 있을 것 같다!
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR FireNoodles 공격 x0.93 받는 피해 x1.0 회피 x1.0 방어 0.93→1.0 이동 x3.0 버프 FireImbue Haste Talent$SpiritedMeal
+[GAME] @@ 배지 해금: 잘 갖춰진 장비 (일지의 장비 도감 중 하나에 모든 종류의 장비 아이템을 작성)
+[GAME] 아이템으로 메마른 장미을(를) 감정했다.
+[GAME] 쓱쓱 싹싹! 당신은 비빔밥을 남김없이 비벼 먹었다!
+[GAME] 이 빵은 폭신하고 고소했다!
+[GAME] ** 그곳에는 함정이 없다.
+[GAME] ** 집을만한 것이 없다.
+[GAME] 칩이 번쩍이며 당신을 계단 앞으로 순간이동시켰다.
+[GAME] 숟가락을 넣을 때마다 새로운 맛이 난다!
+[GAME] 마늘 향이 온몸을 감싼다. 웬만한 독기는 범접도 못 할 것 같다!
+[GAME] 아삭아삭하고 새콤하다. 입안이 개운해진다.
+[GAME] 당신은 마스크를 단단히 눌러 썼다. 자신의 숨소리가 크게 들린다.
+[GAME] ++ ...번개 맛? 손끝이 찌릿하다!
+[GAME] 당신은 눈을 감고 젤리빈 하나를 골랐다...
+[GAME] 새콤하다! 눈꺼풀이 가벼워졌다.
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR VitaminDrink 공격 x1.08 받는 피해 x1.0 회피 x1.0 방어 1.03→0.87 이동 x3.0 버프 Haste Talent$SpiritedMeal
+[GAME] 살이 뼈에서 스르르 떨어진다! 온몸에 힘이 솟는다!
+[GAME] @@ 배지 획득: 초보 미식가
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR GalbiKit 공격 x1.01 받는 피해 x1.0 회피 x1.0 방어 0.97→1.03 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal
+[GAME] ++ 당신은 서리 방울을(를) 장검에 부착했다.
+[GAME] 구수하고 든든하다. 손까지 따뜻해진다.
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR SoyMilk 공격 x0.95 받는 피해 x1.0 회피 x1.0 방어 0.98→4.38 이동 x1.0 버프 Barkskin Talent$SpiritedMeal
+[GAME] 당신은 상처에 반창고를 붙였다.
+[GAME] ++ 힘이 솟아난다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 이것은 빵인가, 피자인가. 당신은 고민하는 사이에 다 먹어 버렸다.
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR PizzaBread 공격 x1.05 받는 피해 x1.0 회피 x1.0 방어 1.1→0.93 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal
+[GAME] ++ 당신은 처형인의 리본을(를) 장검에 부착했다.
+[GAME] 지글지글... 당신은 해물파전의 바삭한 가장자리부터 뜯어 먹었다!
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR PajeonKit 공격 x1.0 받는 피해 x1.0 회피 x1.0 방어 0.95→8.83 이동 x1.0 버프 Barkskin WellFed Talent$SpiritedMeal
+[GAME] 톡 쏘는 액체가 목구멍을 타고 넘어갔다!
+[GAME] ++ 당신은 심장이 거세게 뛰는 것을 느꼈다!
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR EnergyDrink 공격 x1.93 받는 피해 x1.0 회피 x1.0 방어 0.97→1.0 이동 x2.0 버프 EnergyRush Talent$SpiritedMeal
+[GAME] 당신은 갑옷의 틈새에 테이프를 감았다. 왠지 든든하다.
+[GAME] 쓰다! 흐릿하던 머릿속이 거짓말처럼 맑아졌다.
+[GAME] 이 음식은 바삭하고 고소했다!
+[GAME] ++ 2! 상처가 아물기 시작한다.
+[GAME] 당신은 캐러멜이 가장 많이 묻은 것부터 골라 먹었다.
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR CaramelPopcorn 공격 x0.92 받는 피해 x1.0 회피 x1.0 방어 0.98→1.08 이동 x3.0 버프 Haste Talent$SpiritedMeal
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR ReversalTonic 공격 x1.03 받는 피해 x0.75 회피 x1.0 방어 0.92→1.08 이동 x1.0 버프 ReversalTonic$Guard
+[GAME] 고소하다. 역시 땅콩만 남았다.
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR MixedNuts 공격 x0.99 받는 피해 x1.0 회피 x1.0 방어 0.95→6.95 이동 x1.0 버프 Barkskin Talent$SpiritedMeal
+[GAME] ++ 당신은 깃털과도 같이 가벼워짐을 느낀다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] @@ 배지 획득: 능숙한 미식가
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR PotionOfStamina 공격 x1.03 받는 피해 x1.0 회피 x1.0 방어 1.03→0.98 이동 x1.5 버프 Stamina
+[GAME] 당신은 파인애플을 손질했다. 껍질과 싸우는 것이 더 힘들었다.
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR Pineapple 공격 x1.07 받는 피해 x1.0 회피 x1.0 방어 0.9→6.45 이동 x1.0 버프 Barkskin Talent$SpiritedMeal
+[GAME] ++ 당신은 행운의 깃털을(를) 장검에 부착했다.
+[GAME] 고소하다! 땅콩이 오도독 씹힌다.
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR PeanutBread 공격 x0.88 받는 피해 x1.0 회피 x1.0 방어 0.98→5.65 이동 x1.0 버프 Barkskin Talent$SpiritedMeal
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR JackpotCocktail 공격 x0.95 받는 피해 x1.0 회피 x1.0 방어 0.98→1.13 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal
+[GAME] 쭈우욱! 가래떡이 끝없이 늘어난다.
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR GrilledRicecake 공격 x0.99 받는 피해 x1.0 회피 x1.0 방어 0.95→5.15 이동 x1.0 버프 Barkskin Talent$SpiritedMeal
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] ++ 당신은 숫돌 조각을(를) 장검에 부착했다.
+[GAME] 당신은 트러플을 입안에서 천천히 녹였다. 심장이 두근거린다!
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR Truffles 공격 x0.91 받는 피해 x1.0 회피 x1.0 방어 1.05→1.02 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal
+[GAME] 질겅질겅... 익숙한 맛이다. 투지가 솟는다!
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR BeefJerky 공격 x0.94 받는 피해 x1.0 회피 x1.0 방어 1.05→0.9 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal
+[GAME] ++ 당신은 피의 매듭을(를) 장검에 부착했다.
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR PotionOfEarthenArmor 공격 x1.0 받는 피해 x1.0 회피 x1.0 방어 0.98→7.08 이동 x1.0 버프 Barkskin
+[GAME] 부스러기가 갑옷 틈으로 들어갔다. 그래도 고소하다!
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR SoboroBread 공격 x0.93 받는 피해 x1.0 회피 x1.0 방어 1.22→5.53 이동 x1.0 버프 Barkskin Talent$SpiritedMeal
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] @@ 배지 획득: 초보 몬스터 사냥꾼
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR PhantomMeat 공격 x1.02 받는 피해 x1.0 회피 x1.0 방어 1.22→19.42 이동 x1.0 버프 Barkskin Invisibility Talent$SpiritedMeal
+[GAME] ** 이 아이템은 영화관의 상영관 안에서만 사용할 수 있다.
+[GAME] 겉은 바삭하고 속은 촉촉하다. 당신은 스스로에게 박수를 보냈다!
+[GAME] @@ 배지 획득: 베테랑 미식가
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR SteakKit 공격 x0.91 받는 피해 x1.0 회피 x1.0 방어 0.95→1.12 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal
+[GAME] 이 음식은 매우 맛있었다!
+AP 모두 겹치기 ELEMENTALIST/SPIRIT_CONTRACTOR [PotionOfHaste, FireNoodles, VitaminDrink, GalbiKit, SoyMilk, PizzaBread, PajeonKit, EnergyDrink, CaramelPopcorn, ReversalTonic, MixedNuts, PotionOfStamina, Pineapple, PeanutBread, JackpotCocktail, GrilledRicecake, Truffles, BeefJerky, PotionOfEarthenArmor, SoboroBread, PhantomMeat, SteakKit]
+[GAME] ** 당신은 에너지로 가득 찼다!
+[GAME] 크아악! 입에서 불을 뿜을 수 있을 것 같다!
+[GAME] 새콤하다! 눈꺼풀이 가벼워졌다.
+[GAME] 살이 뼈에서 스르르 떨어진다! 온몸에 힘이 솟는다!
+[GAME] 구수하고 든든하다. 손까지 따뜻해진다.
+[GAME] 이것은 빵인가, 피자인가. 당신은 고민하는 사이에 다 먹어 버렸다.
+[GAME] 지글지글... 당신은 해물파전의 바삭한 가장자리부터 뜯어 먹었다!
+[GAME] 톡 쏘는 액체가 목구멍을 타고 넘어갔다!
+[GAME] ++ 당신은 심장이 거세게 뛰는 것을 느꼈다!
+[GAME] 당신은 캐러멜이 가장 많이 묻은 것부터 골라 먹었다.
+[GAME] 고소하다. 역시 땅콩만 남았다.
+[GAME] @@ 배지 획득: 마스터 미식가
+[GAME] 당신은 파인애플을 손질했다. 껍질과 싸우는 것이 더 힘들었다.
+[GAME] 고소하다! 땅콩이 오도독 씹힌다.
+[GAME] ** 당신은 약해진 기분이 든다!
+[GAME] ** 연약해진 느낌이 들었다!
+[GAME] ** 기운이 빠져나가며 온몸이 무거워졌다...
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 쭈우욱! 가래떡이 끝없이 늘어난다.
+[GAME] 이 음식은 매우 맛있었다!
+AP 모두 겹침 ELEMENTALIST/SPIRIT_CONTRACTOR 공격 x1.0 받는 피해 x1.0 회피 x1.0 방어 1.07→19.83 이동 x3.0 버프 Talent$SpiritedMeal Barkskin WellFed Stamina Adrenaline Invisibility
+AP 판 11 ELEMENTALIST 어나더 도전 0
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 베테랑 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 마스터 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 최고의 탐험가
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 당신의 방어구가 변화함에 따라, 왕관은 밝게 빛나다가 산산조각나 버렸다!
+[GAME] @@ 배지 획득: 초보 인챈터
+[GAME] @@ 던전의 3층으로 돌아왔다.
+[GAME] ** 당신은 진한 풀 냄새를 맡았다.
+[GAME] 톡 쏘는 탄산이 목을 시원하게 긁고 지나간다!
+[GAME] 퍽퍽하다. 하지만 근육이 기뻐하는 것 같다!
+[GAME] 당신은 문제집을 끝까지 풀었다. 조금 똑똑해진 것 같다!
+[GAME] 당신은 츄러스를 초콜릿에 푹 찍었다!
+[GAME] 사진과는 다르지만, 배고픈 새벽에는 이만한 것이 없다.
+[GAME] 손전등의 밝은 빛이 어둠을 몰아낸다.
+[GAME] 고소하다! 땅콩이 오도독 씹힌다.
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER PeanutBread 공격 x1.03 받는 피해 x1.0 회피 x1.0 방어 0.92→5.67 이동 x1.0 버프 Barkskin Talent$SpiritedMeal
+[GAME] 당신은 포크로 면을 돌돌 말아 먹었다. 면수는 깜빡하고 버렸다.
+[GAME] 하하하! 웃다 보니 긴장이 풀렸다.
+[GAME] 당신은 얼음과자를 모서리부터 깨물었다. 이가 시리다!
+[GAME] 푸딩이 혀 위에서 사르르 녹았다. 몸이 한결 개운해졌다!
+[GAME] 고소하다. 역시 땅콩만 남았다.
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER MixedNuts 공격 x1.09 받는 피해 x1.0 회피 x1.0 방어 0.98→7.22 이동 x1.0 버프 Barkskin Talent$SpiritedMeal
+[GAME] 살이 뼈에서 스르르 떨어진다! 온몸에 힘이 솟는다!
+[GAME] @@ 배지 획득: 초보 미식가
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER GalbiKit 공격 x0.95 받는 피해 x1.0 회피 x1.0 방어 0.88→0.77 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal
+[GAME] 질겅질겅... 익숙한 맛이다. 투지가 솟는다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER BeefJerky 공격 x1.02 받는 피해 x1.0 회피 x1.0 방어 0.93→1.0 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER PotionOfEarthenArmor 공격 x1.02 받는 피해 x1.0 회피 x1.0 방어 1.05→7.55 이동 x1.0 버프 Barkskin
+[GAME] 이 음식은 바삭하고 고소했다!
+[GAME] 당신은 상처에 반창고를 붙였다.
+[GAME] 당신은 갑옷의 틈새에 테이프를 감았다. 왠지 든든하다.
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] ** 당신은 움직일 수 없다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER JackpotCocktail 공격 x0.94 받는 피해 x1.0 회피 x1.0 방어 0.97→1.1 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal Roots
+[GAME] 당신은 파인애플을 손질했다. 껍질과 싸우는 것이 더 힘들었다.
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER Pineapple 공격 x1.0 받는 피해 x1.0 회피 x1.0 방어 0.95→6.03 이동 x1.0 버프 Barkskin Talent$SpiritedMeal
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER ReversalTonic 공격 x0.93 받는 피해 x0.75 회피 x1.0 방어 1.02→1.0 이동 x1.0 버프 ReversalTonic$Guard
+[GAME] ++ 당신은 피의 매듭을(를) 장검에 부착했다.
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 이 음식은 매우 맛있었다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER PhantomMeat 공격 x1.1 받는 피해 x1.0 회피 x1.0 방어 1.05→19.83 이동 x1.0 버프 Barkskin Invisibility Talent$SpiritedMeal
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 부스러기가 갑옷 틈으로 들어갔다. 그래도 고소하다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER SoboroBread 공격 x1.06 받는 피해 x1.0 회피 x1.0 방어 1.12→5.53 이동 x1.0 버프 Barkskin Talent$SpiritedMeal
+[GAME] 톡 쏘는 액체가 목구멍을 타고 넘어갔다!
+[GAME] @@ 배지 획득: 능숙한 미식가
+[GAME] ++ 당신은 심장이 거세게 뛰는 것을 느꼈다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER EnergyDrink 공격 x2.01 받는 피해 x1.0 회피 x1.0 방어 1.17→0.95 이동 x2.0 버프 EnergyRush Talent$SpiritedMeal
+[GAME] 당신은 캐러멜이 가장 많이 묻은 것부터 골라 먹었다.
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER CaramelPopcorn 공격 x1.08 받는 피해 x1.0 회피 x1.0 방어 1.03→0.92 이동 x3.0 버프 Haste Talent$SpiritedMeal
+[GAME] ** 당신은 에너지로 가득 찼다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER PotionOfHaste 공격 x1.01 받는 피해 x1.0 회피 x1.0 방어 0.95→1.07 이동 x3.0 버프 Haste
+[GAME] ++ 3! 당신은 축복받았다.
+[GAME] 칩이 번쩍이며 당신을 계단 앞으로 순간이동시켰다.
+[GAME] 지글지글... 당신은 해물파전의 바삭한 가장자리부터 뜯어 먹었다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER PajeonKit 공격 x1.0 받는 피해 x1.0 회피 x1.0 방어 1.0→7.68 이동 x1.0 버프 Barkskin WellFed Talent$SpiritedMeal
+[GAME] ++ 힘이 솟아난다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] ++ 당신은 숫돌 조각을(를) 장검에 부착했다.
+[GAME] ++ 당신은 깃털과도 같이 가벼워짐을 느낀다!
+[GAME] 구수하고 든든하다. 손까지 따뜻해진다.
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER SoyMilk 공격 x1.08 받는 피해 x1.0 회피 x1.0 방어 0.97→4.88 이동 x1.0 버프 Barkskin Talent$SpiritedMeal
+[GAME] 쭈우욱! 가래떡이 끝없이 늘어난다.
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER GrilledRicecake 공격 x0.95 받는 피해 x1.0 회피 x1.0 방어 1.12→5.0 이동 x1.0 버프 Barkskin Talent$SpiritedMeal
+[GAME] 쓰다! 흐릿하던 머릿속이 거짓말처럼 맑아졌다.
+[GAME] 겉은 바삭하고 속은 촉촉하다. 당신은 스스로에게 박수를 보냈다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER SteakKit 공격 x1.03 받는 피해 x1.0 회피 x1.0 방어 0.97→1.05 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal
+[GAME] ++ 당신은 사냥꾼의 송곳니을(를) 장검에 부착했다.
+[GAME] ** 이 아이템은 영화관의 상영관 안에서만 사용할 수 있다.
+[GAME] 당신은 트러플을 입안에서 천천히 녹였다. 심장이 두근거린다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER Truffles 공격 x0.97 받는 피해 x1.0 회피 x1.0 방어 1.03→1.1 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER PotionOfStamina 공격 x0.95 받는 피해 x1.0 회피 x1.0 방어 0.98→0.95 이동 x1.5 버프 Stamina
+[GAME] ++ 당신은 행운의 깃털을(를) 장검에 부착했다.
+[GAME] 이것은 빵인가, 피자인가. 당신은 고민하는 사이에 다 먹어 버렸다.
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER PizzaBread 공격 x0.89 받는 피해 x1.0 회피 x1.0 방어 1.0→1.05 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal
+AP 모두 겹치기 ELEMENTALIST/SPIRIT_ENCHANTER [PeanutBread, MixedNuts, GalbiKit, BeefJerky, PotionOfEarthenArmor, JackpotCocktail, Pineapple, ReversalTonic, PhantomMeat, SoboroBread, EnergyDrink, CaramelPopcorn, PotionOfHaste, PajeonKit, SoyMilk, GrilledRicecake, SteakKit, Truffles, PotionOfStamina, PizzaBread]
+[GAME] 고소하다! 땅콩이 오도독 씹힌다.
+[GAME] @@ 배지 획득: 베테랑 미식가
+[GAME] 고소하다. 역시 땅콩만 남았다.
+[GAME] 살이 뼈에서 스르르 떨어진다! 온몸에 힘이 솟는다!
+[GAME] 질겅질겅... 익숙한 맛이다. 투지가 솟는다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 당신은 파인애플을 손질했다. 껍질과 싸우는 것이 더 힘들었다.
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] @@ 배지 획득: 초보 몬스터 사냥꾼
+[GAME] 부스러기가 갑옷 틈으로 들어갔다. 그래도 고소하다!
+[GAME] 톡 쏘는 액체가 목구멍을 타고 넘어갔다!
+[GAME] ++ 당신은 심장이 거세게 뛰는 것을 느꼈다!
+[GAME] 당신은 캐러멜이 가장 많이 묻은 것부터 골라 먹었다.
+[GAME] ** 당신은 에너지로 가득 찼다!
+[GAME] 지글지글... 당신은 해물파전의 바삭한 가장자리부터 뜯어 먹었다!
+[GAME] @@ 배지 획득: 마스터 미식가
+[GAME] ** 당신은 약해진 기분이 든다!
+[GAME] ** 연약해진 느낌이 들었다!
+[GAME] ** 기운이 빠져나가며 온몸이 무거워졌다...
+[GAME] @@ 배지 획득: 수많은 색깔
+[GAME] 이것은 빵인가, 피자인가. 당신은 고민하는 사이에 다 먹어 버렸다.
+AP 모두 겹침 ELEMENTALIST/SPIRIT_ENCHANTER 공격 x0.64 받는 피해 x1.0 회피 x1.0 방어 1.08→9.78 이동 x9.0 버프 Barkskin Talent$SpiritedMeal Barkskin Haste WellFed Weakness Vulnerable Viscosity$DeferedDamage Stamina Adrenaline
+AP 판 12 ELEMENTALIST 어나더 도전 432
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 베테랑 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 마스터 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 최고의 탐험가
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 당신의 방어구가 변화함에 따라, 왕관은 밝게 빛나다가 산산조각나 버렸다!
+[GAME] @@ 던전의 3층으로 돌아왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ++ 숲의 완드에서 정령의 기운이 넘쳐흐른다!
+[GAME] 당신은 막대사탕을 입에 물었다. 뭐든 할 수 있을 것 같다!
+[GAME] 강력한 마법 에너지가 주문서를 찢고 나왔다!
+[GAME] ** 당신의 눈이 멀었다!
+[GAME] ** 당신은 약해진 기분이 든다!
+[GAME] 당신은 국물까지 전부 마셨다.
+[GAME] 당신은 프레첼의 매듭을 이로 풀었다.
+[GAME] ++ 당신은 행운의 깃털을(를) 장검에 부착했다.
+[GAME] 고소하다. 역시 땅콩만 남았다.
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR MixedNuts 공격 x1.0 받는 피해 x1.0 회피 x1.0 방어 1.07→7.53 이동 x1.0 버프 Barkskin Talent$SpiritedMeal
+[GAME] 이 음식은 겉은 바삭하고 속은 촉촉했다!
+[GAME] 당신은 달걀을 이마에 톡 깨서 까먹었다.
+[GAME] 탱글! 진짜 포도가 조금 심심하게 느껴진다.
+[GAME] 이 빵은 폭신하고 고소했다!
+[GAME] 세상이 똑바로 보이기 시작한다.
+[GAME] 칩이 번쩍이며 당신을 계단 앞으로 순간이동시켰다.
+[GAME] 바삭! 손이 저절로 다시 봉지로 향한다.
+[GAME] ** 빠직! 별이 두 동강 났다... 그래도 달콤하다.
+[GAME] 당신은 숨을 죽이고 별 모양을 떼어 내기 시작했다...
+[GAME] @@ 배지 획득: 초보 미식가
+[GAME] 당신은 포도알을 하나씩 톡톡 터뜨려 먹었다. 손끝이 찌릿하다.
+[GAME] 따뜻한 국물에 온몸이 녹는다.
+[GAME] ++ 당신은 처형인의 리본을(를) 장검에 부착했다.
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] ++ 당신은 숫돌 조각을(를) 관성의 침식된 암살자의 칼에 부착했다.
+[GAME] ++ 6! 금화가 쏟아지고, 플래티넘 칩 2개를 얻었다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] ** 당신은 에너지로 가득 찼다!
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR PotionOfHaste 공격 x0.99 받는 피해 x1.0 회피 x1.0 방어 1.05→0.98 이동 x3.0 버프 Haste SwarmIntelTracker
+[GAME] 이것은 빵인가, 피자인가. 당신은 고민하는 사이에 다 먹어 버렸다.
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR PizzaBread 공격 x1.02 받는 피해 x1.0 회피 x1.0 방어 0.88→1.08 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal SwarmIntelTracker
+[GAME] 당신은 갑옷의 틈새에 테이프를 감았다. 왠지 든든하다.
+[GAME] 살이 뼈에서 스르르 떨어진다! 온몸에 힘이 솟는다!
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR GalbiKit 공격 x0.96 받는 피해 x1.0 회피 x1.0 방어 1.12→0.97 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal SwarmIntelTracker
+[GAME] ++ 당신은 서리 방울을(를) 장검에 부착했다.
+[GAME] 당신의 기분이 나아졌다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 쓰다! 흐릿하던 머릿속이 거짓말처럼 맑아졌다.
+[GAME] 부스러기가 갑옷 틈으로 들어갔다. 그래도 고소하다!
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR SoboroBread 공격 x1.0 받는 피해 x1.0 회피 x1.0 방어 0.98→5.4 이동 x1.0 버프 Barkskin Talent$SpiritedMeal SwarmIntelTracker
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR PotionOfEarthenArmor 공격 x1.05 받는 피해 x1.0 회피 x1.0 방어 1.1→6.72 이동 x1.0 버프 Barkskin SwarmIntelTracker
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] 당신은 트러플을 입안에서 천천히 녹였다. 심장이 두근거린다!
+[GAME] @@ 배지 획득: 능숙한 미식가
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR Truffles 공격 x0.97 받는 피해 x1.0 회피 x1.0 방어 0.97→0.92 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal SwarmIntelTracker
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR ReversalTonic 공격 x1.03 받는 피해 x0.75 회피 x1.0 방어 1.02→1.12 이동 x1.0 버프 ReversalTonic$Guard SwarmIntelTracker
+[GAME] 당신은 캐러멜이 가장 많이 묻은 것부터 골라 먹었다.
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR CaramelPopcorn 공격 x0.98 받는 피해 x1.0 회피 x1.0 방어 1.17→0.93 이동 x3.0 버프 Haste Talent$SpiritedMeal SwarmIntelTracker
+[GAME] ++ 힘이 솟아난다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 톡 쏘는 액체가 목구멍을 타고 넘어갔다!
+[GAME] ++ 당신은 심장이 거세게 뛰는 것을 느꼈다!
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR EnergyDrink 공격 x1.99 받는 피해 x1.0 회피 x1.0 방어 1.1→1.08 이동 x2.0 버프 EnergyRush Talent$SpiritedMeal SwarmIntelTracker
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR PotionOfStamina 공격 x1.03 받는 피해 x1.0 회피 x1.0 방어 1.1→0.9 이동 x1.5 버프 Stamina SwarmIntelTracker
+[GAME] 구수하고 든든하다. 손까지 따뜻해진다.
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR SoyMilk 공격 x1.02 받는 피해 x1.0 회피 x1.0 방어 0.83→5.27 이동 x1.0 버프 Barkskin Talent$SpiritedMeal SwarmIntelTracker
+[GAME] 지글지글... 당신은 해물파전의 바삭한 가장자리부터 뜯어 먹었다!
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR PajeonKit 공격 x1.0 받는 피해 x1.0 회피 x1.0 방어 1.0→8.0 이동 x1.0 버프 Barkskin WellFed Talent$SpiritedMeal SwarmIntelTracker
+[GAME] ++ 당신은 깃털과도 같이 가벼워짐을 느낀다!
+[GAME] ++ 당신은 사냥꾼의 송곳니을(를) 장검에 부착했다.
+[GAME] 고소하다! 땅콩이 오도독 씹힌다.
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR PeanutBread 공격 x0.97 받는 피해 x1.0 회피 x1.0 방어 0.95→5.82 이동 x1.0 버프 Barkskin Talent$SpiritedMeal SwarmIntelTracker
+[GAME] 당신은 상처에 반창고를 붙였다.
+[GAME] ** 이 아이템은 영화관의 상영관 안에서만 사용할 수 있다.
+[GAME] 이 음식은 바삭하고 고소했다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] @@ 배지 획득: 초보 몬스터 사냥꾼
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR PhantomMeat 공격 x1.08 받는 피해 x1.0 회피 x1.0 방어 1.03→19.83 이동 x1.0 버프 Barkskin Invisibility Talent$SpiritedMeal
+[GAME] 당신은 파인애플을 손질했다. 껍질과 싸우는 것이 더 힘들었다.
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR Pineapple 공격 x0.92 받는 피해 x1.0 회피 x1.0 방어 1.07→6.55 이동 x1.0 버프 Barkskin Talent$SpiritedMeal
+[GAME] 겉은 바삭하고 속은 촉촉하다. 당신은 스스로에게 박수를 보냈다!
+[GAME] @@ 배지 획득: 베테랑 미식가
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR SteakKit 공격 x0.99 받는 피해 x1.0 회피 x1.0 방어 1.02→1.13 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal
+[GAME] ++ 당신은 피의 매듭을(를) 장검에 부착했다.
+[GAME] 이 음식은 매우 맛있었다!
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR JackpotCocktail 공격 x0.91 받는 피해 x1.0 회피 x1.0 방어 1.07→1.05 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal
+[GAME] ++ 당신은 칩 펜던트을(를) 장검에 부착했다.
+[GAME] 쭈우욱! 가래떡이 끝없이 늘어난다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR GrilledRicecake 공격 x1.0 받는 피해 x1.0 회피 x1.0 방어 1.08→5.08 이동 x1.0 버프 Barkskin Talent$SpiritedMeal SwarmIntelTracker
+[GAME] 질겅질겅... 익숙한 맛이다. 투지가 솟는다!
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR BeefJerky 공격 x0.89 받는 피해 x1.0 회피 x1.0 방어 0.97→1.07 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal SwarmIntelTracker
+AP 모두 겹치기 ELEMENTALIST/SPIRIT_CONTRACTOR [MixedNuts, PotionOfHaste, PizzaBread, GalbiKit, SoboroBread, PotionOfEarthenArmor, Truffles, ReversalTonic, CaramelPopcorn, EnergyDrink, PotionOfStamina, SoyMilk, PajeonKit, PeanutBread, PhantomMeat, Pineapple, SteakKit, JackpotCocktail, GrilledRicecake, BeefJerky]
+[GAME] 고소하다. 역시 땅콩만 남았다.
+[GAME] ** 당신은 에너지로 가득 찼다!
+[GAME] 이것은 빵인가, 피자인가. 당신은 고민하는 사이에 다 먹어 버렸다.
+[GAME] 살이 뼈에서 스르르 떨어진다! 온몸에 힘이 솟는다!
+[GAME] 부스러기가 갑옷 틈으로 들어갔다. 그래도 고소하다!
+[GAME] 당신은 트러플을 입안에서 천천히 녹였다. 심장이 두근거린다!
+[GAME] 당신은 캐러멜이 가장 많이 묻은 것부터 골라 먹었다.
+[GAME] 톡 쏘는 액체가 목구멍을 타고 넘어갔다!
+[GAME] @@ 배지 획득: 마스터 미식가
+[GAME] ++ 당신은 심장이 거세게 뛰는 것을 느꼈다!
+[GAME] 지글지글... 당신은 해물파전의 바삭한 가장자리부터 뜯어 먹었다!
+[GAME] 당신은 파인애플을 손질했다. 껍질과 싸우는 것이 더 힘들었다.
+[GAME] ** 당신은 약해진 기분이 든다!
+[GAME] ** 연약해진 느낌이 들었다!
+[GAME] ** 기운이 빠져나가며 온몸이 무거워졌다...
+[GAME] 질겅질겅... 익숙한 맛이다. 투지가 솟는다!
+[GAME] @@ 배지 획득: 수많은 색깔
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+AP 모두 겹침 ELEMENTALIST/SPIRIT_CONTRACTOR 공격 x0.65 받는 피해 x1.0 회피 x1.0 방어 0.97→6.87 이동 x3.0 버프 Talent$SpiritedMeal SwarmIntelTracker Barkskin Stamina Barkskin WellFed Weakness Vulnerable Viscosity$DeferedDamage Adrenaline
+AP 판 13 ELEMENTALIST 어나더 도전 0
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 베테랑 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 마스터 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 최고의 탐험가
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 당신의 방어구가 변화함에 따라, 왕관은 밝게 빛나다가 산산조각나 버렸다!
+[GAME] @@ 배지 획득: 초보 인챈터
+[GAME] @@ 던전의 3층으로 돌아왔다.
+[GAME] ** 당신은 진한 풀 냄새를 맡았다.
+[GAME] 강력한 마법 에너지가 주문서를 찢고 나왔다!
+[GAME] 처치한 놀 정찰병의 기운이 남았다. 테이밍 캡슐을 던져 포획할 수 있다.
+[GAME] ** 당신의 눈이 멀었다!
+[GAME] ** 당신은 약해진 기분이 든다!
+[GAME] 이번에는 김이 찢어지지 않았다! 작은 승리다.
+[GAME] 겉은 바삭하고 속은 촉촉하다. 당신은 스스로에게 박수를 보냈다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER SteakKit 공격 x0.97 받는 피해 x1.0 회피 x1.0 방어 1.0→1.0 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal
+[GAME] 당신은 양념을 입가에 묻혀 가며 먹었다! 몸이 후끈해진다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER SpicyChicken 공격 x0.99 받는 피해 x1.0 회피 x1.0 방어 1.03→0.92 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 차가운 커피에 정신이 번쩍 든다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER IcedAmericano 공격 x1.02 받는 피해 x1.0 회피 x1.0 방어 1.08→1.12 이동 x3.0 버프 Haste Talent$SpiritedMeal
+[GAME] 부드럽고 향긋하다. 생각이 차분해진다.
+[GAME] 찌잉! 머리가 얼어붙는 것 같다!
+[GAME] 후우... 부드러운 순두부가 속을 따뜻하게 데운다.
+[GAME] 칩이 번쩍이며 당신을 계단 앞으로 순간이동시켰다.
+[GAME] 꿀꺽. 한 모금 만에 끝나 버렸다.
+[GAME] 당신은 새콤달콤한 딸기를 한입에 넣었다!
+[GAME] @@ 배지 획득: 초보 미식가
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 당신은 상처에 반창고를 붙였다.
+[GAME] 맑은 국물이 속을 달래 준다. 어지러움도 가라앉는 것 같다.
+[GAME] 당신은 얼굴과 손을 깨끗이 닦았다. 물티슈가 새까매졌다.
+[GAME] ++ 힘이 솟아난다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] ++ 당신은 칩 펜던트을(를) 죽도에 부착했다.
+[GAME] ++ 당신은 서리 방울을(를) 장검에 부착했다.
+[GAME] ++ 1! 금화 몇 개가 굴러 나왔다.
+[GAME] ++ 당신은 처형인의 리본을(를) 장검에 부착했다.
+[GAME] 당신은 파인애플을 손질했다. 껍질과 싸우는 것이 더 힘들었다.
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER Pineapple 공격 x1.02 받는 피해 x1.0 회피 x1.0 방어 0.95→6.52 이동 x1.0 버프 Barkskin Talent$SpiritedMeal
+[GAME] 살이 뼈에서 스르르 떨어진다! 온몸에 힘이 솟는다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER GalbiKit 공격 x1.04 받는 피해 x1.0 회피 x1.0 방어 1.03→1.0 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal
+[GAME] 고소하다. 역시 땅콩만 남았다.
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER MixedNuts 공격 x1.01 받는 피해 x1.0 회피 x1.0 방어 1.03→7.35 이동 x1.0 버프 Barkskin Talent$SpiritedMeal
+[GAME] 구수하고 든든하다. 손까지 따뜻해진다.
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER SoyMilk 공격 x0.97 받는 피해 x1.0 회피 x1.0 방어 0.95→4.9 이동 x1.0 버프 Barkskin Talent$SpiritedMeal
+[GAME] 부스러기가 갑옷 틈으로 들어갔다. 그래도 고소하다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER SoboroBread 공격 x1.0 받는 피해 x1.0 회피 x1.0 방어 1.03→5.37 이동 x1.0 버프 Barkskin Talent$SpiritedMeal
+[GAME] 고소하다! 땅콩이 오도독 씹힌다.
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER PeanutBread 공격 x1.0 받는 피해 x1.0 회피 x1.0 방어 1.15→5.92 이동 x1.0 버프 Barkskin Talent$SpiritedMeal
+[GAME] 지글지글... 당신은 해물파전의 바삭한 가장자리부터 뜯어 먹었다!
+[GAME] @@ 배지 획득: 능숙한 미식가
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER PajeonKit 공격 x0.96 받는 피해 x1.0 회피 x1.0 방어 1.08→8.87 이동 x1.0 버프 Barkskin WellFed Talent$SpiritedMeal
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER PotionOfEarthenArmor 공격 x1.03 받는 피해 x1.0 회피 x1.0 방어 1.18→6.7 이동 x1.0 버프 Barkskin
+[GAME] ** 이 아이템은 영화관의 상영관 안에서만 사용할 수 있다.
+[GAME] 쓰다! 흐릿하던 머릿속이 거짓말처럼 맑아졌다.
+[GAME] 이 음식은 바삭하고 고소했다!
+[GAME] ++ 당신은 행운의 깃털을(를) 장검에 부착했다.
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER PotionOfStamina 공격 x1.03 받는 피해 x1.0 회피 x1.0 방어 1.03→1.03 이동 x1.5 버프 Stamina
+[GAME] 쭈우욱! 가래떡이 끝없이 늘어난다.
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER GrilledRicecake 공격 x0.98 받는 피해 x1.0 회피 x1.0 방어 0.95→4.8 이동 x1.0 버프 Barkskin Talent$SpiritedMeal
+[GAME] ** 당신은 에너지로 가득 찼다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER PotionOfHaste 공격 x0.99 받는 피해 x1.0 회피 x1.0 방어 0.92→0.92 이동 x3.0 버프 Haste
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER ReversalTonic 공격 x1.0 받는 피해 x0.75 회피 x1.0 방어 1.07→1.03 이동 x1.0 버프 ReversalTonic$Guard
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] @@ 배지 획득: 초보 몬스터 사냥꾼
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER PhantomMeat 공격 x1.06 받는 피해 x1.0 회피 x1.0 방어 1.07→19.47 이동 x1.0 버프 Barkskin Invisibility Talent$SpiritedMeal
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 당신은 트러플을 입안에서 천천히 녹였다. 심장이 두근거린다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER Truffles 공격 x0.96 받는 피해 x1.0 회피 x1.0 방어 1.27→1.02 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal
+[GAME] 이 음식은 매우 맛있었다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER JackpotCocktail 공격 x0.97 받는 피해 x1.0 회피 x1.0 방어 1.0→0.9 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal
+[GAME] 질겅질겅... 익숙한 맛이다. 투지가 솟는다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER BeefJerky 공격 x0.98 받는 피해 x1.0 회피 x1.0 방어 1.1→1.05 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal
+[GAME] ++ 당신은 사냥꾼의 송곳니을(를) 장검에 부착했다.
+[GAME] 당신은 캐러멜이 가장 많이 묻은 것부터 골라 먹었다.
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER CaramelPopcorn 공격 x0.96 받는 피해 x1.0 회피 x1.0 방어 0.93→0.92 이동 x3.0 버프 Haste Talent$SpiritedMeal
+[GAME] 상태 회복!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] @@ 배지 획득: 베테랑 미식가
+[GAME] ++ 당신은 깃털과도 같이 가벼워짐을 느낀다!
+[GAME] 이것은 빵인가, 피자인가. 당신은 고민하는 사이에 다 먹어 버렸다.
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER PizzaBread 공격 x0.96 받는 피해 x1.0 회피 x1.0 방어 1.0→1.03 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal
+[GAME] 톡 쏘는 액체가 목구멍을 타고 넘어갔다!
+[GAME] ++ 당신은 심장이 거세게 뛰는 것을 느꼈다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER EnergyDrink 공격 x2.01 받는 피해 x1.0 회피 x1.0 방어 0.9→0.98 이동 x2.0 버프 EnergyRush Talent$SpiritedMeal
+[GAME] 당신은 갑옷의 틈새에 테이프를 감았다. 왠지 든든하다.
+AP 모두 겹치기 ELEMENTALIST/SPIRIT_ENCHANTER [SteakKit, SpicyChicken, IcedAmericano, Pineapple, GalbiKit, MixedNuts, SoyMilk, SoboroBread, PeanutBread, PajeonKit, PotionOfEarthenArmor, PotionOfStamina, GrilledRicecake, PotionOfHaste, ReversalTonic, PhantomMeat, Truffles, JackpotCocktail, BeefJerky, CaramelPopcorn, PizzaBread, EnergyDrink]
+[GAME] 겉은 바삭하고 속은 촉촉하다. 당신은 스스로에게 박수를 보냈다!
+[GAME] 당신은 양념을 입가에 묻혀 가며 먹었다! 몸이 후끈해진다!
+[GAME] 차가운 커피에 정신이 번쩍 든다!
+[GAME] 당신은 파인애플을 손질했다. 껍질과 싸우는 것이 더 힘들었다.
+[GAME] 살이 뼈에서 스르르 떨어진다! 온몸에 힘이 솟는다!
+[GAME] 고소하다. 역시 땅콩만 남았다.
+[GAME] 구수하고 든든하다. 손까지 따뜻해진다.
+[GAME] 부스러기가 갑옷 틈으로 들어갔다. 그래도 고소하다!
+[GAME] @@ 배지 획득: 마스터 미식가
+[GAME] 고소하다! 땅콩이 오도독 씹힌다.
+[GAME] 지글지글... 당신은 해물파전의 바삭한 가장자리부터 뜯어 먹었다!
+[GAME] 쭈우욱! 가래떡이 끝없이 늘어난다.
+[GAME] ** 당신은 에너지로 가득 찼다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 당신은 트러플을 입안에서 천천히 녹였다. 심장이 두근거린다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 질겅질겅... 익숙한 맛이다. 투지가 솟는다!
+[GAME] 당신은 캐러멜이 가장 많이 묻은 것부터 골라 먹었다.
+[GAME] 이것은 빵인가, 피자인가. 당신은 고민하는 사이에 다 먹어 버렸다.
+[GAME] 톡 쏘는 액체가 목구멍을 타고 넘어갔다!
+[GAME] @@ 배지 해금: 최고의 미식가 (한 판에 음식 50번 섭취)
+[GAME] ++ 당신은 심장이 거세게 뛰는 것을 느꼈다!
+AP 모두 겹침 ELEMENTALIST/SPIRIT_ENCHANTER 공격 x2.18 받는 피해 x1.0 회피 x1.0 방어 0.98→14.92 이동 x18.0 버프 Talent$SpiritedMeal Barkskin WellFed Barkskin Stamina Haste Invisibility Adrenaline EnergyRush
+AP 판 14 ELEMENTALIST 어나더 도전 256
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 베테랑 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 마스터 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 최고의 탐험가
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 당신의 방어구가 변화함에 따라, 왕관은 밝게 빛나다가 산산조각나 버렸다!
+[GAME] @@ 던전의 4층으로 돌아왔다.
+[GAME] ++ 숲의 완드에서 정령의 기운이 넘쳐흐른다!
+[GAME] 이 음식은 매우 달콤했다. 앗 뜨거!
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR ReversalTonic 공격 x1.1 받는 피해 x0.75 회피 x1.0 방어 0.98→0.98 이동 x1.0 버프 ReversalTonic$Guard
+[GAME] 당신은 눈 깜짝할 사이에 이 층의 다른 지역으로 이동했다.
+[GAME] 당신은 김밥을 꼬투리부터 집어 먹었다.
+[GAME] 쭈우욱! 가래떡이 끝없이 늘어난다.
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR GrilledRicecake 공격 x0.84 받는 피해 x1.0 회피 x1.0 방어 1.08→4.88 이동 x1.0 버프 Barkskin Talent$SpiritedMeal
+[GAME] 끔찍하게 쓰다! 하지만 몸은 나아진 것 같다.
+[GAME] 후우, 후우... 당신은 호빵을 갈라 김을 식혀 가며 먹었다.
+[GAME] 매콤달콤한 맛에 입안이 얼얼하다!
+[GAME] 당신은 별사탕을 털어 넣었다. 몸에서 별빛이 새어 나온다!
+[GAME] 이 주문서에서 매우 부드러운 소리가 흘러나왔다. 당신은 매우 졸리다.
+[GAME] ** 고통으로 인해 당신은 수면 욕구에 저항했다.
+[GAME] 당신은 이쑤시개로 콕콕 집어 먹었다!
+[GAME] 살이 뼈에서 스르르 떨어진다! 온몸에 힘이 솟는다!
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR GalbiKit 공격 x0.99 받는 피해 x1.0 회피 x1.0 방어 1.03→1.0 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal
+[GAME] 당신은 고리를 하나씩 손가락에 끼웠다가 먹었다.
+[GAME] 당신은 캐러멜이 가장 많이 묻은 것부터 골라 먹었다.
+[GAME] @@ 배지 획득: 초보 미식가
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR CaramelPopcorn 공격 x1.02 받는 피해 x1.0 회피 x1.0 방어 1.08→1.02 이동 x3.0 버프 Haste Talent$SpiritedMeal
+[GAME] ++ 당신은 깃털과도 같이 가벼워짐을 느낀다!
+[GAME] 질겅질겅... 익숙한 맛이다. 투지가 솟는다!
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR BeefJerky 공격 x1.03 받는 피해 x1.0 회피 x1.0 방어 0.98→0.95 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal
+[GAME] 지글지글... 당신은 해물파전의 바삭한 가장자리부터 뜯어 먹었다!
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR PajeonKit 공격 x0.93 받는 피해 x1.0 회피 x1.0 방어 0.83→8.68 이동 x1.0 버프 Barkskin WellFed Talent$SpiritedMeal
+[GAME] 이 음식은 매우 맛있었다!
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR JackpotCocktail 공격 x1.07 받는 피해 x1.0 회피 x1.0 방어 0.9→1.07 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal
+[GAME] 이 음식은 매우 맛있었다!
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR PotionOfEarthenArmor 공격 x0.97 받는 피해 x1.0 회피 x1.0 방어 0.92→6.78 이동 x1.0 버프 Barkskin
+[GAME] 부스러기가 갑옷 틈으로 들어갔다. 그래도 고소하다!
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR SoboroBread 공격 x0.93 받는 피해 x1.0 회피 x1.0 방어 1.02→5.27 이동 x1.0 버프 Barkskin Talent$SpiritedMeal
+[GAME] 이 음식은 매우 맛있었다!
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR PhantomMeat 공격 x1.01 받는 피해 x1.0 회피 x1.0 방어 1.03→20.8 이동 x1.0 버프 Barkskin Invisibility Talent$SpiritedMeal
+[GAME] ++ 힘이 솟아난다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] ++ 당신은 서리 방울을(를) 장검에 부착했다.
+[GAME] ++ 당신은 행운의 깃털을(를) 장검에 부착했다.
+[GAME] 당신은 상처에 반창고를 붙였다.
+[GAME] 쓰다! 흐릿하던 머릿속이 거짓말처럼 맑아졌다.
+[GAME] ++ 당신은 피의 매듭을(를) 장검에 부착했다.
+[GAME] 당신은 파인애플을 손질했다. 껍질과 싸우는 것이 더 힘들었다.
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR Pineapple 공격 x0.96 받는 피해 x1.0 회피 x1.0 방어 1.17→7.0 이동 x1.0 버프 Barkskin Talent$SpiritedMeal
+[GAME] ** 당신은 에너지로 가득 찼다!
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR PotionOfHaste 공격 x1.01 받는 피해 x1.0 회피 x1.0 방어 0.92→1.0 이동 x3.0 버프 Haste
+[GAME] ** 이 아이템은 영화관의 상영관 안에서만 사용할 수 있다.
+[GAME] 칩이 번쩍이며 당신을 계단 앞으로 순간이동시켰다.
+[GAME] @@ 배지 획득: 초보 몬스터 사냥꾼
+[GAME] 톡 쏘는 액체가 목구멍을 타고 넘어갔다!
+[GAME] @@ 배지 획득: 능숙한 미식가
+[GAME] ++ 당신은 심장이 거세게 뛰는 것을 느꼈다!
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR EnergyDrink 공격 x1.96 받는 피해 x1.0 회피 x1.0 방어 0.98→0.98 이동 x2.0 버프 EnergyRush Talent$SpiritedMeal
+[GAME] 당신의 기분이 나아졌다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 당신은 갑옷의 틈새에 테이프를 감았다. 왠지 든든하다.
+[GAME] ++ 당신은 처형인의 리본을(를) 장검에 부착했다.
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR PotionOfStamina 공격 x0.88 받는 피해 x1.0 회피 x1.0 방어 0.85→0.9 이동 x1.5 버프 Stamina
+[GAME] 이것은 빵인가, 피자인가. 당신은 고민하는 사이에 다 먹어 버렸다.
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR PizzaBread 공격 x0.91 받는 피해 x1.0 회피 x1.0 방어 1.07→0.95 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal
+[GAME] 당신은 트러플을 입안에서 천천히 녹였다. 심장이 두근거린다!
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR Truffles 공격 x0.98 받는 피해 x1.0 회피 x1.0 방어 1.02→1.03 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal
+[GAME] 고소하다! 땅콩이 오도독 씹힌다.
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR PeanutBread 공격 x1.0 받는 피해 x1.0 회피 x1.0 방어 1.03→5.6 이동 x1.0 버프 Barkskin Talent$SpiritedMeal
+[GAME] ++ 1! 금화 몇 개가 굴러 나왔다.
+[GAME] 이 음식은 바삭하고 고소했다!
+[GAME] ++ 당신은 사냥꾼의 송곳니을(를) 장검에 부착했다.
+[GAME] 고소하다. 역시 땅콩만 남았다.
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR MixedNuts 공격 x1.03 받는 피해 x1.0 회피 x1.0 방어 1.07→6.83 이동 x1.0 버프 Barkskin Talent$SpiritedMeal
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 겉은 바삭하고 속은 촉촉하다. 당신은 스스로에게 박수를 보냈다!
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR SteakKit 공격 x0.91 받는 피해 x1.0 회피 x1.0 방어 0.98→0.98 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal
+[GAME] 구수하고 든든하다. 손까지 따뜻해진다.
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR SoyMilk 공격 x1.0 받는 피해 x1.0 회피 x1.0 방어 0.87→5.25 이동 x1.0 버프 Barkskin Talent$SpiritedMeal
+AP 모두 겹치기 ELEMENTALIST/SPIRIT_CONTRACTOR [ReversalTonic, GrilledRicecake, GalbiKit, CaramelPopcorn, BeefJerky, PajeonKit, JackpotCocktail, PotionOfEarthenArmor, SoboroBread, PhantomMeat, Pineapple, PotionOfHaste, EnergyDrink, PotionOfStamina, PizzaBread, Truffles, PeanutBread, MixedNuts, SteakKit, SoyMilk]
+[GAME] 쭈우욱! 가래떡이 끝없이 늘어난다.
+[GAME] @@ 배지 획득: 베테랑 미식가
+[GAME] 살이 뼈에서 스르르 떨어진다! 온몸에 힘이 솟는다!
+[GAME] 당신은 캐러멜이 가장 많이 묻은 것부터 골라 먹었다.
+[GAME] 질겅질겅... 익숙한 맛이다. 투지가 솟는다!
+[GAME] 지글지글... 당신은 해물파전의 바삭한 가장자리부터 뜯어 먹었다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 부스러기가 갑옷 틈으로 들어갔다. 그래도 고소하다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 당신은 파인애플을 손질했다. 껍질과 싸우는 것이 더 힘들었다.
+[GAME] ** 당신은 에너지로 가득 찼다!
+[GAME] 톡 쏘는 액체가 목구멍을 타고 넘어갔다!
+[GAME] ++ 당신은 심장이 거세게 뛰는 것을 느꼈다!
+[GAME] 이것은 빵인가, 피자인가. 당신은 고민하는 사이에 다 먹어 버렸다.
+[GAME] @@ 배지 획득: 마스터 미식가
+[GAME] 당신은 트러플을 입안에서 천천히 녹였다. 심장이 두근거린다!
+[GAME] 겉은 바삭하고 속은 촉촉하다. 당신은 스스로에게 박수를 보냈다!
+[GAME] ** 당신은 약해진 기분이 든다!
+[GAME] ** 연약해진 느낌이 들었다!
+[GAME] ** 기운이 빠져나가며 온몸이 무거워졌다...
+[GAME] 구수하고 든든하다. 손까지 따뜻해진다.
+AP 모두 겹침 ELEMENTALIST/SPIRIT_CONTRACTOR 공격 x0.67 받는 피해 x1.0 회피 x1.0 방어 0.98→10.47 이동 x9.0 버프 Talent$SpiritedMeal Barkskin Barkskin Haste Stamina Adrenaline Weakness Vulnerable Viscosity$DeferedDamage
+AP 판 15 ELEMENTALIST 어나더 도전 0
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 베테랑 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 마스터 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 최고의 탐험가
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 당신의 방어구가 변화함에 따라, 왕관은 밝게 빛나다가 산산조각나 버렸다!
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 동료의 최대 체력과 공격력이 0% 증가한다.
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 동료의 최대 체력과 공격력이 0% 증가한다.
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 동료의 최대 체력과 공격력이 0% 증가한다.
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 동료의 최대 체력과 공격력이 0% 증가한다.
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 동료의 최대 체력과 공격력이 0% 증가한다.
+[GAME] @@ 던전의 3층으로 돌아왔다.
+[GAME] ** 당신은 진한 풀 냄새를 맡았다.
+[GAME] ** 그곳에는 공격할 대상이 없다.
+[GAME] 당신은 문제집을 끝까지 풀었다. 조금 똑똑해진 것 같다!
+[GAME] 당신은 달걀을 이마에 톡 깨서 까먹었다.
+[GAME] 당신은 마지막 칸을 채웠다. 머리가 맑아진다!
+[GAME] 후루룩... 유부가 머금은 국물이 입안에 퍼진다.
+[GAME] 이 우유는 달콤하고 시원했다!
+[GAME] 톡! 새우 살이 탱글탱글하다.
+[GAME] 당신은 오징어 다리를 하나씩 뜯었다. 옆자리에서 쳐다보는 것 같다.
+[GAME] 입안에서 사르르 녹는다. 발이 바닥에서 떨어진다!
+[GAME] 당신은 갑옷의 틈새에 테이프를 감았다. 왠지 든든하다.
+[GAME] 입안에 불향이 가득 퍼진다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 달고 톡 쏘는 맛에 정신이 번쩍 든다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER Cola 공격 x0.98 받는 피해 x1.0 회피 x1.0 방어 0.95→1.02 이동 x3.0 버프 Haste Talent$SpiritedMeal
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER ReversalTonic 공격 x1.07 받는 피해 x0.75 회피 x1.0 방어 0.92→1.07 이동 x1.0 버프 ReversalTonic$Guard
+[GAME] 당신은 포도알을 하나씩 톡톡 터뜨려 먹었다. 손끝이 찌릿하다.
+[GAME] @@ 배지 획득: 초보 미식가
+[GAME] 찌릿! 손끝에서 장비로 기운이 흘러 들어간다.
+[GAME] ++ 5! 황금빛 방어막이 당신을 감쌌다.
+[GAME] 부스러기가 갑옷 틈으로 들어갔다. 그래도 고소하다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER SoboroBread 공격 x0.99 받는 피해 x1.0 회피 x1.0 방어 1.05→5.6 이동 x1.0 버프 Barkskin Talent$SpiritedMeal
+[GAME] ** 이 아이템은 영화관의 상영관 안에서만 사용할 수 있다.
+[GAME] 상태 회복!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 고소하다. 역시 땅콩만 남았다.
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER MixedNuts 공격 x0.94 받는 피해 x1.0 회피 x1.0 방어 1.03→7.12 이동 x1.0 버프 Barkskin Talent$SpiritedMeal
+[GAME] ++ 당신은 처형인의 리본을(를) 장검에 부착했다.
+[GAME] 이것은 빵인가, 피자인가. 당신은 고민하는 사이에 다 먹어 버렸다.
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER PizzaBread 공격 x1.05 받는 피해 x1.0 회피 x1.0 방어 0.98→1.13 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal
+[GAME] ++ 당신은 피의 매듭을(를) 장검에 부착했다.
+[GAME] 구수하고 든든하다. 손까지 따뜻해진다.
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER SoyMilk 공격 x1.08 받는 피해 x1.0 회피 x1.0 방어 0.98→4.58 이동 x1.0 버프 Barkskin Talent$SpiritedMeal
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER PotionOfStamina 공격 x0.99 받는 피해 x1.0 회피 x1.0 방어 1.05→0.97 이동 x1.5 버프 Stamina
+[GAME] 이 음식은 바삭하고 고소했다!
+[GAME] 당신은 파인애플을 손질했다. 껍질과 싸우는 것이 더 힘들었다.
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER Pineapple 공격 x1.0 받는 피해 x1.0 회피 x1.0 방어 0.92→6.05 이동 x1.0 버프 Barkskin Talent$SpiritedMeal
+[GAME] 톡 쏘는 액체가 목구멍을 타고 넘어갔다!
+[GAME] ++ 당신은 심장이 거세게 뛰는 것을 느꼈다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER EnergyDrink 공격 x1.75 받는 피해 x1.0 회피 x1.0 방어 1.18→1.05 이동 x2.0 버프 EnergyRush Talent$SpiritedMeal
+[GAME] 당신은 상처에 반창고를 붙였다.
+[GAME] 지글지글... 당신은 해물파전의 바삭한 가장자리부터 뜯어 먹었다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER PajeonKit 공격 x0.99 받는 피해 x1.0 회피 x1.0 방어 1.07→7.78 이동 x1.0 버프 Barkskin WellFed Talent$SpiritedMeal
+[GAME] 쭈우욱! 가래떡이 끝없이 늘어난다.
+[GAME] @@ 배지 획득: 능숙한 미식가
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER GrilledRicecake 공격 x0.91 받는 피해 x1.0 회피 x1.0 방어 1.0→4.73 이동 x1.0 버프 Barkskin Talent$SpiritedMeal
+[GAME] 질겅질겅... 익숙한 맛이다. 투지가 솟는다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER BeefJerky 공격 x0.95 받는 피해 x1.0 회피 x1.0 방어 0.88→0.98 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal
+[GAME] ++ 당신은 행운의 깃털을(를) 장검에 부착했다.
+[GAME] 이 음식은 매우 맛있었다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER JackpotCocktail 공격 x0.99 받는 피해 x1.0 회피 x1.0 방어 1.02→0.93 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal
+[GAME] 쓰다! 흐릿하던 머릿속이 거짓말처럼 맑아졌다.
+[GAME] ++ 당신은 사냥꾼의 송곳니을(를) 장검에 부착했다.
+[GAME] 당신은 캐러멜이 가장 많이 묻은 것부터 골라 먹었다.
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER CaramelPopcorn 공격 x0.89 받는 피해 x1.0 회피 x1.0 방어 1.0→1.02 이동 x3.0 버프 Haste Talent$SpiritedMeal
+[GAME] 당신은 트러플을 입안에서 천천히 녹였다. 심장이 두근거린다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER Truffles 공격 x1.04 받는 피해 x1.0 회피 x1.0 방어 1.03→1.03 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal
+[GAME] ++ 당신은 깃털과도 같이 가벼워짐을 느낀다!
+[GAME] 고소하다! 땅콩이 오도독 씹힌다.
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER PeanutBread 공격 x1.0 받는 피해 x1.0 회피 x1.0 방어 0.97→5.48 이동 x1.0 버프 Barkskin Talent$SpiritedMeal
+[GAME] ++ 힘이 솟아난다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] ++ 당신은 숫돌 조각을(를) 장검에 부착했다.
+[GAME] 칩이 번쩍이며 당신을 계단 앞으로 순간이동시켰다.
+[GAME] 이 음식은 매우 맛있었다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER PhantomMeat 공격 x1.03 받는 피해 x1.0 회피 x1.0 방어 0.92→20.83 이동 x1.0 버프 Barkskin Invisibility Talent$SpiritedMeal
+[GAME] 살이 뼈에서 스르르 떨어진다! 온몸에 힘이 솟는다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER GalbiKit 공격 x0.96 받는 피해 x1.0 회피 x1.0 방어 1.05→0.97 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER PotionOfEarthenArmor 공격 x0.96 받는 피해 x1.0 회피 x1.0 방어 1.08→7.1 이동 x1.0 버프 Barkskin
+[GAME] 겉은 바삭하고 속은 촉촉하다. 당신은 스스로에게 박수를 보냈다!
+[GAME] @@ 배지 획득: 베테랑 미식가
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER SteakKit 공격 x0.94 받는 피해 x1.0 회피 x1.0 방어 1.02→1.02 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] ** 당신은 에너지로 가득 찼다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER PotionOfHaste 공격 x1.11 받는 피해 x1.0 회피 x1.0 방어 1.02→0.9 이동 x3.0 버프 Haste
+AP 모두 겹치기 ELEMENTALIST/SPIRIT_ENCHANTER [Cola, ReversalTonic, SoboroBread, MixedNuts, PizzaBread, SoyMilk, PotionOfStamina, Pineapple, EnergyDrink, PajeonKit, GrilledRicecake, BeefJerky, JackpotCocktail, CaramelPopcorn, Truffles, PeanutBread, PhantomMeat, GalbiKit, PotionOfEarthenArmor, SteakKit, PotionOfHaste]
+[GAME] 달고 톡 쏘는 맛에 정신이 번쩍 든다!
+[GAME] 부스러기가 갑옷 틈으로 들어갔다. 그래도 고소하다!
+[GAME] 고소하다. 역시 땅콩만 남았다.
+[GAME] 이것은 빵인가, 피자인가. 당신은 고민하는 사이에 다 먹어 버렸다.
+[GAME] 구수하고 든든하다. 손까지 따뜻해진다.
+[GAME] 당신은 파인애플을 손질했다. 껍질과 싸우는 것이 더 힘들었다.
+[GAME] 톡 쏘는 액체가 목구멍을 타고 넘어갔다!
+[GAME] ++ 당신은 심장이 거세게 뛰는 것을 느꼈다!
+[GAME] 지글지글... 당신은 해물파전의 바삭한 가장자리부터 뜯어 먹었다!
+[GAME] 쭈우욱! 가래떡이 끝없이 늘어난다.
+[GAME] @@ 배지 획득: 마스터 미식가
+[GAME] 질겅질겅... 익숙한 맛이다. 투지가 솟는다!
+[GAME] ** 당신은 약해진 기분이 든다!
+[GAME] ** 연약해진 느낌이 들었다!
+[GAME] ** 기운이 빠져나가며 온몸이 무거워졌다...
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 당신은 캐러멜이 가장 많이 묻은 것부터 골라 먹었다.
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] @@ 배지 획득: 초보 몬스터 사냥꾼
+[GAME] ** 당신은 에너지로 가득 찼다!
+AP 모두 겹침 ELEMENTALIST/SPIRIT_ENCHANTER 공격 x0.99 받는 피해 x1.0 회피 x1.0 방어 0.82→19.87 이동 x9.0 버프 Talent$SpiritedMeal Barkskin Stamina WellFed Adrenaline Invisibility Haste
+AP 판 16 ELEMENTALIST 어나더 도전 144
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 베테랑 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 마스터 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 최고의 탐험가
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 당신의 방어구가 변화함에 따라, 왕관은 밝게 빛나다가 산산조각나 버렸다!
+[GAME] @@ 던전의 3층으로 돌아왔다.
+[GAME] ** 당신의 발걸음이 던전에 울려 퍼졌다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ++ 숲의 완드에서 정령의 기운이 넘쳐흐른다!
+[GAME] 포도알이 입안에서 톡톡 터진다!
+[GAME] 당신은 가장자리를 한 바퀴 핥은 뒤에 베어 물었다.
+[GAME] 꿀꺽. 한 모금 만에 끝나 버렸다.
+[GAME] 당신은 씨앗호떡을 씨앗 한 알까지 털어 먹었다!
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR SeedHotteok 공격 x1.0 받는 피해 x1.0 회피 x1.0 방어 1.12→0.82 이동 x1.5 버프 Stamina Talent$SpiritedMeal
+[GAME] 폭신! 몸까지 가벼워지는 기분이다.
+[GAME] ++ +2 특성 포인트!
+[GAME] 파삭! 당신은 떨어지는 초콜릿 조각을 손으로 받아 냈다.
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR ChocoIceBar 공격 x0.95 받는 피해 x1.0 회피 x1.0 방어 1.03→0.85 이동 x3.0 버프 Haste Talent$SpiritedMeal
+[GAME] ** 방어막이 당신을 감싼다!
+[GAME] 찰칵! 작은 불꽃이 옮겨붙었다.
+[GAME] 당신은 빵 밖으로 삐져나온 치킨부터 공략했다.
+[GAME] 김이 조금 찢어졌지만 맛있었다!
+[GAME] 이 음식은 괜찮은 맛이 났다.
+[GAME] ++ 3! 당신은 축복받았다.
+[GAME] 바삭! 손이 저절로 다시 봉지로 향한다.
+[GAME] @@ 배지 획득: 초보 미식가
+[GAME] 달고 진한 커피가 졸음을 쫓아낸다.
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR CanCoffee 공격 x0.93 받는 피해 x1.0 회피 x1.0 방어 1.02→1.02 이동 x3.0 버프 Haste Talent$SpiritedMeal
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 이 음식은 매우 맛있었다!
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR PhantomMeat 공격 x1.01 받는 피해 x1.0 회피 x1.0 방어 1.07→20.85 이동 x1.0 버프 Barkskin Invisibility Talent$SpiritedMeal
+[GAME] 고소하다. 역시 땅콩만 남았다.
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR MixedNuts 공격 x1.06 받는 피해 x1.0 회피 x1.0 방어 0.98→7.18 이동 x1.0 버프 Barkskin Talent$SpiritedMeal
+[GAME] 부스러기가 갑옷 틈으로 들어갔다. 그래도 고소하다!
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR SoboroBread 공격 x1.0 받는 피해 x1.0 회피 x1.0 방어 0.87→5.75 이동 x1.0 버프 Barkskin Talent$SpiritedMeal
+[GAME] 당신은 트러플을 입안에서 천천히 녹였다. 심장이 두근거린다!
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR Truffles 공격 x0.93 받는 피해 x1.0 회피 x1.0 방어 1.03→0.93 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal
+[GAME] 당신은 갑옷의 틈새에 테이프를 감았다. 왠지 든든하다.
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR PotionOfStamina 공격 x0.96 받는 피해 x1.0 회피 x1.0 방어 1.02→1.05 이동 x1.5 버프 Stamina
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR PotionOfEarthenArmor 공격 x1.06 받는 피해 x1.0 회피 x1.0 방어 1.0→6.13 이동 x1.0 버프 Barkskin
+[GAME] 당신은 캐러멜이 가장 많이 묻은 것부터 골라 먹었다.
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR CaramelPopcorn 공격 x1.05 받는 피해 x1.0 회피 x1.0 방어 0.9→1.08 이동 x3.0 버프 Haste Talent$SpiritedMeal
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR ReversalTonic 공격 x1.06 받는 피해 x0.75 회피 x1.0 방어 1.02→0.9 이동 x1.0 버프 ReversalTonic$Guard
+[GAME] 쓰다! 흐릿하던 머릿속이 거짓말처럼 맑아졌다.
+[GAME] 지글지글... 당신은 해물파전의 바삭한 가장자리부터 뜯어 먹었다!
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR PajeonKit 공격 x0.98 받는 피해 x1.0 회피 x1.0 방어 1.0→7.32 이동 x1.0 버프 Barkskin WellFed Talent$SpiritedMeal
+[GAME] 칩이 번쩍이며 당신을 계단 앞으로 순간이동시켰다.
+[GAME] 이것은 빵인가, 피자인가. 당신은 고민하는 사이에 다 먹어 버렸다.
+[GAME] @@ 배지 획득: 능숙한 미식가
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR PizzaBread 공격 x1.01 받는 피해 x1.0 회피 x1.0 방어 0.95→0.98 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal
+[GAME] ++ 당신은 숫돌 조각을(를) 장검에 부착했다.
+[GAME] 고소하다! 땅콩이 오도독 씹힌다.
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR PeanutBread 공격 x0.99 받는 피해 x1.0 회피 x1.0 방어 0.93→5.32 이동 x1.0 버프 Barkskin Talent$SpiritedMeal
+[GAME] 이 음식은 매우 맛있었다!
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR JackpotCocktail 공격 x0.97 받는 피해 x1.0 회피 x1.0 방어 1.05→0.95 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal
+[GAME] 톡 쏘는 액체가 목구멍을 타고 넘어갔다!
+[GAME] ++ 당신은 심장이 거세게 뛰는 것을 느꼈다!
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR EnergyDrink 공격 x2.16 받는 피해 x1.0 회피 x1.0 방어 1.02→1.0 이동 x2.0 버프 EnergyRush Talent$SpiritedMeal
+[GAME] 겉은 바삭하고 속은 촉촉하다. 당신은 스스로에게 박수를 보냈다!
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR SteakKit 공격 x0.98 받는 피해 x1.0 회피 x1.0 방어 1.07→1.0 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal
+[GAME] ++ 당신은 행운의 깃털을(를) 장검에 부착했다.
+[GAME] ** 당신은 에너지로 가득 찼다!
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR PotionOfHaste 공격 x0.96 받는 피해 x1.0 회피 x1.0 방어 0.98→1.08 이동 x3.0 버프 Haste
+[GAME] ++ 당신은 피의 매듭을(를) 아카식 레코드에 부착했다.
+[GAME] 상태 회복!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 살이 뼈에서 스르르 떨어진다! 온몸에 힘이 솟는다!
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR GalbiKit 공격 x0.98 받는 피해 x1.0 회피 x1.0 방어 0.98→1.22 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal SwarmIntelTracker
+[GAME] ++ 당신은 처형인의 리본을(를) 장검에 부착했다.
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 구수하고 든든하다. 손까지 따뜻해진다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR SoyMilk 공격 x1.06 받는 피해 x1.0 회피 x1.0 방어 1.03→4.65 이동 x1.0 버프 Barkskin Talent$SpiritedMeal SwarmIntelTracker
+[GAME] ** 이 아이템은 영화관의 상영관 안에서만 사용할 수 있다.
+[GAME] 당신은 상처에 반창고를 붙였다.
+[GAME] ++ 당신은 서리 방울을(를) 장검에 부착했다.
+[GAME] ++ 당신은 깃털과도 같이 가벼워짐을 느낀다!
+[GAME] 질겅질겅... 익숙한 맛이다. 투지가 솟는다!
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR BeefJerky 공격 x1.05 받는 피해 x1.0 회피 x1.0 방어 1.08→1.0 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal SwarmIntelTracker
+[GAME] ++ 힘이 솟아난다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] @@ 배지 획득: 베테랑 미식가
+[GAME] 당신은 파인애플을 손질했다. 껍질과 싸우는 것이 더 힘들었다.
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR Pineapple 공격 x1.03 받는 피해 x1.0 회피 x1.0 방어 1.05→6.42 이동 x1.0 버프 Barkskin Talent$SpiritedMeal SwarmIntelTracker
+[GAME] 쭈우욱! 가래떡이 끝없이 늘어난다.
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR GrilledRicecake 공격 x1.03 받는 피해 x1.0 회피 x1.0 방어 0.93→4.92 이동 x1.0 버프 Barkskin Talent$SpiritedMeal SwarmIntelTracker
+[GAME] 이 음식은 바삭하고 고소했다!
+AP 모두 겹치기 ELEMENTALIST/SPIRIT_CONTRACTOR [SeedHotteok, ChocoIceBar, CanCoffee, PhantomMeat, MixedNuts, SoboroBread, Truffles, PotionOfStamina, PotionOfEarthenArmor, CaramelPopcorn, ReversalTonic, PajeonKit, PizzaBread, PeanutBread, JackpotCocktail, EnergyDrink, SteakKit, PotionOfHaste, GalbiKit, SoyMilk, BeefJerky, Pineapple, GrilledRicecake]
+[GAME] 당신은 씨앗호떡을 씨앗 한 알까지 털어 먹었다!
+[GAME] 파삭! 당신은 떨어지는 초콜릿 조각을 손으로 받아 냈다.
+[GAME] 달고 진한 커피가 졸음을 쫓아낸다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] ** 얼린 생고기에 불이 붙었다!
+[GAME] @@ 배지 획득: 초보 몬스터 사냥꾼
+[GAME] 고소하다. 역시 땅콩만 남았다.
+[GAME] 부스러기가 갑옷 틈으로 들어갔다. 그래도 고소하다!
+[GAME] ** 도전의 주문서에 불이 붙었다!
+[GAME] 당신은 트러플을 입안에서 천천히 녹였다. 심장이 두근거린다!
+[GAME] @@ 배지 획득: 마스터 미식가
+[GAME] 당신은 캐러멜이 가장 많이 묻은 것부터 골라 먹었다.
+[GAME] 지글지글... 당신은 해물파전의 바삭한 가장자리부터 뜯어 먹었다!
+[GAME] 이것은 빵인가, 피자인가. 당신은 고민하는 사이에 다 먹어 버렸다.
+[GAME] 고소하다! 땅콩이 오도독 씹힌다.
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 톡 쏘는 액체가 목구멍을 타고 넘어갔다!
+[GAME] ++ 당신은 심장이 거세게 뛰는 것을 느꼈다!
+[GAME] 겉은 바삭하고 속은 촉촉하다. 당신은 스스로에게 박수를 보냈다!
+[GAME] ** 당신은 에너지로 가득 찼다!
+[GAME] 당신은 파인애플을 손질했다. 껍질과 싸우는 것이 더 힘들었다.
+[GAME] ** 당신은 약해진 기분이 든다!
+[GAME] ** 연약해진 느낌이 들었다!
+[GAME] ** 기운이 빠져나가며 온몸이 무거워졌다...
+[GAME] @@ 배지 획득: 수많은 색깔
+[GAME] 쭈우욱! 가래떡이 끝없이 늘어난다.
+AP 모두 겹침 ELEMENTALIST/SPIRIT_CONTRACTOR 공격 x0.64 받는 피해 x1.0 회피 x1.0 방어 0.92→7.08 이동 x4.5 버프 Talent$SpiritedMeal SwarmIntelTracker Barkskin Stamina Barkskin WellFed Haste Weakness Vulnerable Viscosity$DeferedDamage
+AP 판 17 ELEMENTALIST 어나더 도전 272
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 베테랑 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 마스터 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 최고의 탐험가
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 당신의 방어구가 변화함에 따라, 왕관은 밝게 빛나다가 산산조각나 버렸다!
+[GAME] @@ 던전의 4층으로 돌아왔다.
+[GAME] ** 그곳에는 공격할 대상이 없다.
+[GAME] 아삭! 과즙이 흘러내린다.
+[GAME] 당신은 턱이 빠질 뻔했지만 결국 해냈다!
+[GAME] @@ 던전의 1층으로 돌아왔다.
+[GAME] @@ 배지 획득: 초보 몬스터 사냥꾼
+[GAME] 꿀꺽. 한 모금 만에 끝나 버렸다.
+[GAME] 당신은 상처에 반창고를 붙였다.
+[GAME] 파삭! 설탕 옷이 깨지며 과즙이 터진다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER Tanghulu 공격 x1.01 받는 피해 x1.0 회피 x1.0 방어 1.02→1.02 이동 x3.0 버프 Haste
+[GAME] ++ 3! 당신은 축복받았다.
+[GAME] @@ 배지 해금: 마스터 연구자 (일지에 320개의 항목 작성)
+[GAME] 말하지 않아도 알 것 같은 맛이다.
+[GAME] 당신은 현재 층의 구조를 알게 되었다.
+[GAME] 쫀득한 알갱이가 빨대를 타고 올라온다!
+[GAME] 당신은 국화빵을 꽃잎부터 하나씩 떼어 먹었다.
+[GAME] 파삭! 당신은 떨어지는 초콜릿 조각을 손으로 받아 냈다.
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER ChocoIceBar 공격 x0.97 받는 피해 x1.0 회피 x1.0 방어 1.02→1.17 이동 x3.0 버프 Haste
+[GAME] 당신은 빵을 갈라 크림을 고르게 펴 발랐다.
+[GAME] 아삭아삭하고 새콤하다. 입안이 개운해진다.
+[GAME] @@ 배지 획득: 초보 미식가
+[GAME] 당신은 파인애플을 손질했다. 껍질과 싸우는 것이 더 힘들었다.
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER Pineapple 공격 x0.89 받는 피해 x1.0 회피 x1.0 방어 1.1→7.05 이동 x1.0 버프 Barkskin
+[GAME] 쭈우욱! 가래떡이 끝없이 늘어난다.
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER GrilledRicecake 공격 x1.0 받는 피해 x1.0 회피 x1.0 방어 1.02→4.82 이동 x1.0 버프 Barkskin
+[GAME] ++ 힘이 솟아난다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] ++ 당신은 행운의 깃털을(를) 장검에 부착했다.
+[GAME] 고소하다! 땅콩이 오도독 씹힌다.
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER PeanutBread 공격 x0.99 받는 피해 x1.0 회피 x1.0 방어 1.08→5.95 이동 x1.0 버프 Barkskin SwarmIntelTracker
+[GAME] 당신은 피부가 단단해지는 것을 느꼈다!
+[GAME] 이 음식은 매우 맛있었다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER FrozenCarpaccio 공격 x0.99 받는 피해 x1.0 회피 x1.0 방어 1.2→20.18 이동 x1.0 버프 Barkskin SwarmIntelTracker
+[GAME] 부스러기가 갑옷 틈으로 들어갔다. 그래도 고소하다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER SoboroBread 공격 x1.03 받는 피해 x1.0 회피 x1.0 방어 0.9→5.95 이동 x1.0 버프 Barkskin SwarmIntelTracker
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER PotionOfStamina 공격 x1.03 받는 피해 x1.0 회피 x1.0 방어 0.95→1.0 이동 x1.5 버프 Stamina SwarmIntelTracker
+[GAME] ++ 당신은 서리 방울을(를) 아카식 레코드에 부착했다.
+[GAME] 칩이 번쩍이며 당신을 계단 앞으로 순간이동시켰다.
+[GAME] ++ 당신은 깃털과도 같이 가벼워짐을 느낀다!
+[GAME] 고소하다. 역시 땅콩만 남았다.
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER MixedNuts 공격 x0.95 받는 피해 x1.0 회피 x1.0 방어 0.92→7.07 이동 x1.0 버프 Barkskin SwarmIntelTracker
+[GAME] 살이 뼈에서 스르르 떨어진다! 온몸에 힘이 솟는다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER GalbiKit 공격 x0.95 받는 피해 x1.0 회피 x1.0 방어 1.02→0.93 이동 x2.0 버프 Adrenaline SwarmIntelTracker
+[GAME] 이 음식은 매우 맛있었다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER PhantomMeat 공격 x1.01 받는 피해 x1.0 회피 x1.0 방어 1.05→20.33 이동 x1.0 버프 Barkskin Invisibility
+[GAME] ++ 당신은 피의 매듭을(를) 장검에 부착했다.
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER ReversalTonic 공격 x0.94 받는 피해 x0.75 회피 x1.0 방어 0.97→0.82 이동 x1.0 버프 ReversalTonic$Guard
+[GAME] ++ 당신은 처형인의 리본을(를) 장검에 부착했다.
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER PotionOfEarthenArmor 공격 x1.01 받는 피해 x1.0 회피 x1.0 방어 0.82→7.17 이동 x1.0 버프 Barkskin
+[GAME] 당신은 갑옷의 틈새에 테이프를 감았다. 왠지 든든하다.
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] @@ 배지 획득: 능숙한 미식가
+[GAME] ++ 당신은 사냥꾼의 송곳니을(를) 아카식 레코드에 부착했다.
+[GAME] 지글지글... 당신은 해물파전의 바삭한 가장자리부터 뜯어 먹었다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER PajeonKit 공격 x0.96 받는 피해 x1.0 회피 x1.0 방어 1.05→8.23 이동 x1.0 버프 Barkskin WellFed
+[GAME] 당신은 캐러멜이 가장 많이 묻은 것부터 골라 먹었다.
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER CaramelPopcorn 공격 x0.98 받는 피해 x1.0 회피 x1.0 방어 1.07→0.92 이동 x3.0 버프 Haste
+[GAME] ** 당신은 에너지로 가득 찼다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER PotionOfHaste 공격 x1.02 받는 피해 x1.0 회피 x1.0 방어 0.97→0.93 이동 x3.0 버프 Haste
+[GAME] 이 음식은 바삭하고 고소했다!
+[GAME] 겉은 바삭하고 속은 촉촉하다. 당신은 스스로에게 박수를 보냈다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER SteakKit 공격 x0.94 받는 피해 x1.0 회피 x1.0 방어 0.9→0.98 이동 x2.0 버프 Adrenaline
+[GAME] 톡 쏘는 액체가 목구멍을 타고 넘어갔다!
+[GAME] ++ 당신은 심장이 거세게 뛰는 것을 느꼈다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER EnergyDrink 공격 x1.95 받는 피해 x1.0 회피 x1.0 방어 1.05→1.17 이동 x2.0 버프 EnergyRush
+[GAME] 쓰다! 흐릿하던 머릿속이 거짓말처럼 맑아졌다.
+[GAME] 이 음식은 매우 맛있었다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER JackpotCocktail 공격 x1.01 받는 피해 x1.0 회피 x1.0 방어 1.1→1.18 이동 x2.0 버프 Adrenaline
+[GAME] 질겅질겅... 익숙한 맛이다. 투지가 솟는다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER BeefJerky 공격 x0.96 받는 피해 x1.0 회피 x1.0 방어 1.13→0.92 이동 x2.0 버프 Adrenaline
+[GAME] 이것은 빵인가, 피자인가. 당신은 고민하는 사이에 다 먹어 버렸다.
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER PizzaBread 공격 x1.02 받는 피해 x1.0 회피 x1.0 방어 1.05→1.05 이동 x2.0 버프 Adrenaline
+[GAME] 당신은 트러플을 입안에서 천천히 녹였다. 심장이 두근거린다!
+[GAME] @@ 배지 획득: 베테랑 미식가
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER Truffles 공격 x1.04 받는 피해 x1.0 회피 x1.0 방어 1.08→1.07 이동 x2.0 버프 Adrenaline
+[GAME] ** 당신은 마비되었다!
+[GAME] ** 이 아이템은 영화관의 상영관 안에서만 사용할 수 있다.
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 구수하고 든든하다. 손까지 따뜻해진다.
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER SoyMilk 공격 x1.0 받는 피해 x1.0 회피 x1.0 방어 1.05→4.98 이동 x1.0 버프 Barkskin
+AP 모두 겹치기 ELEMENTALIST/SPIRIT_ENCHANTER [Tanghulu, ChocoIceBar, Pineapple, GrilledRicecake, PeanutBread, FrozenCarpaccio, SoboroBread, PotionOfStamina, MixedNuts, GalbiKit, PhantomMeat, ReversalTonic, PotionOfEarthenArmor, PajeonKit, CaramelPopcorn, PotionOfHaste, SteakKit, EnergyDrink, JackpotCocktail, BeefJerky, PizzaBread, Truffles, SoyMilk]
+[GAME] 파삭! 설탕 옷이 깨지며 과즙이 터진다!
+[GAME] 파삭! 당신은 떨어지는 초콜릿 조각을 손으로 받아 냈다.
+[GAME] 당신은 파인애플을 손질했다. 껍질과 싸우는 것이 더 힘들었다.
+[GAME] 쭈우욱! 가래떡이 끝없이 늘어난다.
+[GAME] 고소하다! 땅콩이 오도독 씹힌다.
+[GAME] 당신은 피부가 단단해지는 것을 느꼈다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 부스러기가 갑옷 틈으로 들어갔다. 그래도 고소하다!
+[GAME] 고소하다. 역시 땅콩만 남았다.
+[GAME] @@ 배지 획득: 마스터 미식가
+[GAME] 살이 뼈에서 스르르 떨어진다! 온몸에 힘이 솟는다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 지글지글... 당신은 해물파전의 바삭한 가장자리부터 뜯어 먹었다!
+[GAME] 당신은 트러플을 입안에서 천천히 녹였다. 심장이 두근거린다!
+[GAME] 구수하고 든든하다. 손까지 따뜻해진다.
+AP 모두 겹침 ELEMENTALIST/SPIRIT_ENCHANTER 공격 x1.01 받는 피해 x1.0 회피 x1.0 방어 1.05→10.38 이동 x1.5 버프 Barkskin Stamina Barkskin WellFed
+AP 판 18 ELEMENTALIST 어나더 도전 0
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 베테랑 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 마스터 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 최고의 탐험가
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 당신의 방어구가 변화함에 따라, 왕관은 밝게 빛나다가 산산조각나 버렸다!
+[GAME] @@ 배지 획득: 베테랑 인챈터
+[GAME] @@ 던전의 3층으로 돌아왔다.
+[GAME] ++ 숲의 완드에서 정령의 기운이 넘쳐흐른다!
+[GAME] 당신은 빵을 갈라 크림을 고르게 펴 발랐다.
+[GAME] ++ 꼬리 끝까지 팥이 가득 차 있다! 몸이 한층 더 따뜻해진다.
+[GAME] 겉은 바삭하고 속은 뜨끈하다!
+[GAME] 이 음식은 바삭하고 고소했다!
+[GAME] ** 당신은 이걸 억지로도 먹을 수 없을 것 같다.
+[GAME] 당신은 머리부터 먹었다. 몸이 탱글탱글해진 기분이다.
+[GAME] 아삭! 알싸한 파가 치킨의 기름기를 싹 잡아 준다.
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR ScallionChicken 공격 x0.99 받는 피해 x1.0 회피 x1.0 방어 0.87→1.12 이동 x3.0 버프 Haste Talent$SpiritedMeal
+[GAME] 당신은 귤을 까서 한 조각씩 먹었다. 눈이 번쩍 뜨인다!
+[GAME] 꽝. "다음 기회에"라는 글씨가 웃는 것처럼 보인다.
+[GAME] 당신은 물을 세 숟가락 남기고 버렸다. 완벽하다!
+[GAME] 눈이 맑아지며 주변이 또렷하게 보인다.
+[GAME] ** 당신은 무언가를 눈치챘다.
+[GAME] 숟가락을 넣을 때마다 새로운 맛이 난다!
+[GAME] 당신은 갑옷의 틈새에 테이프를 감았다. 왠지 든든하다.
+[GAME] 이 음식은 매우 달콤했다. 앗 뜨거!
+[GAME] 당신은 열 손가락에 과자를 끼우고 허공을 할퀴어 보았다. 크앙!
+[GAME] @@ 배지 획득: 초보 미식가
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] ++ 당신은 숫돌 조각을(를) 장검에 부착했다.
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR PotionOfEarthenArmor 공격 x1.06 받는 피해 x1.0 회피 x1.0 방어 1.05→7.27 이동 x1.0 버프 Barkskin
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR ReversalTonic 공격 x0.94 받는 피해 x0.75 회피 x1.0 방어 0.95→1.02 이동 x1.0 버프 ReversalTonic$Guard
+[GAME] ++ 당신은 사냥꾼의 송곳니을(를) 장검에 부착했다.
+[GAME] 당신은 상처에 반창고를 붙였다.
+[GAME] 겉은 바삭하고 속은 촉촉하다. 당신은 스스로에게 박수를 보냈다!
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR SteakKit 공격 x0.95 받는 피해 x1.0 회피 x1.0 방어 0.9→0.9 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal
+[GAME] ++ 당신은 깃털과도 같이 가벼워짐을 느낀다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] ++ 당신은 피의 매듭을(를) 장검에 부착했다.
+[GAME] ++ 당신은 칩 펜던트을(를) 장검에 부착했다.
+[GAME] 부스러기가 갑옷 틈으로 들어갔다. 그래도 고소하다!
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR SoboroBread 공격 x0.96 받는 피해 x1.0 회피 x1.0 방어 0.92→5.58 이동 x1.0 버프 Barkskin Talent$SpiritedMeal
+[GAME] 당신은 캐러멜이 가장 많이 묻은 것부터 골라 먹었다.
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR CaramelPopcorn 공격 x1.01 받는 피해 x1.0 회피 x1.0 방어 1.18→1.12 이동 x3.0 버프 Haste Talent$SpiritedMeal
+[GAME] 고소하다. 역시 땅콩만 남았다.
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR MixedNuts 공격 x1.02 받는 피해 x1.0 회피 x1.0 방어 1.0→7.08 이동 x1.0 버프 Barkskin Talent$SpiritedMeal
+[GAME] 쓰다! 흐릿하던 머릿속이 거짓말처럼 맑아졌다.
+[GAME] ++ 2! 상처가 아물기 시작한다.
+[GAME] 쭈우욱! 가래떡이 끝없이 늘어난다.
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR GrilledRicecake 공격 x0.97 받는 피해 x1.0 회피 x1.0 방어 0.93→5.2 이동 x1.0 버프 Barkskin Talent$SpiritedMeal
+[GAME] 이 음식은 매우 맛있었다!
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR JackpotCocktail 공격 x0.97 받는 피해 x1.0 회피 x1.0 방어 1.02→1.07 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal
+[GAME] 칩이 번쩍이며 당신을 계단 앞으로 순간이동시켰다.
+[GAME] ++ 당신은 행운의 깃털을(를) 장검에 부착했다.
+[GAME] ** 이 아이템은 영화관의 상영관 안에서만 사용할 수 있다.
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR PotionOfStamina 공격 x1.0 받는 피해 x1.0 회피 x1.0 방어 0.92→0.82 이동 x1.5 버프 Stamina
+[GAME] 당신은 파인애플을 손질했다. 껍질과 싸우는 것이 더 힘들었다.
+[GAME] @@ 배지 획득: 능숙한 미식가
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR Pineapple 공격 x1.03 받는 피해 x1.0 회피 x1.0 방어 1.05→6.25 이동 x1.0 버프 Barkskin Talent$SpiritedMeal
+[GAME] 당신은 트러플을 입안에서 천천히 녹였다. 심장이 두근거린다!
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR Truffles 공격 x0.94 받는 피해 x1.0 회피 x1.0 방어 0.97→0.92 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal
+[GAME] 이것은 빵인가, 피자인가. 당신은 고민하는 사이에 다 먹어 버렸다.
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR PizzaBread 공격 x1.0 받는 피해 x1.0 회피 x1.0 방어 1.02→0.95 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal
+[GAME] ** 당신은 에너지로 가득 찼다!
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR PotionOfHaste 공격 x0.92 받는 피해 x1.0 회피 x1.0 방어 0.95→1.08 이동 x3.0 버프 Haste
+[GAME] 구수하고 든든하다. 손까지 따뜻해진다.
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR SoyMilk 공격 x1.11 받는 피해 x1.0 회피 x1.0 방어 1.07→4.77 이동 x1.0 버프 Barkskin Talent$SpiritedMeal
+[GAME] 고소하다! 땅콩이 오도독 씹힌다.
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR PeanutBread 공격 x0.99 받는 피해 x1.0 회피 x1.0 방어 1.0→5.83 이동 x1.0 버프 Barkskin Talent$SpiritedMeal
+[GAME] 질겅질겅... 익숙한 맛이다. 투지가 솟는다!
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR BeefJerky 공격 x1.07 받는 피해 x1.0 회피 x1.0 방어 1.02→1.07 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal
+[GAME] 살이 뼈에서 스르르 떨어진다! 온몸에 힘이 솟는다!
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR GalbiKit 공격 x0.94 받는 피해 x1.0 회피 x1.0 방어 1.07→1.07 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal
+[GAME] ++ 힘이 솟아난다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] 이 음식은 매우 맛있었다!
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR PhantomMeat 공격 x1.01 받는 피해 x1.0 회피 x1.0 방어 0.95→19.3 이동 x1.0 버프 Barkskin Invisibility Talent$SpiritedMeal
+[GAME] ++ 당신은 처형인의 리본을(를) 장검에 부착했다.
+[GAME] 톡 쏘는 액체가 목구멍을 타고 넘어갔다!
+[GAME] ++ 당신은 심장이 거세게 뛰는 것을 느꼈다!
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR EnergyDrink 공격 x2.08 받는 피해 x1.0 회피 x1.0 방어 1.0→1.1 이동 x2.0 버프 EnergyRush Talent$SpiritedMeal
+[GAME] 상태 회복!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] @@ 배지 획득: 베테랑 미식가
+[GAME] 지글지글... 당신은 해물파전의 바삭한 가장자리부터 뜯어 먹었다!
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR PajeonKit 공격 x1.02 받는 피해 x1.0 회피 x1.0 방어 1.23→8.17 이동 x1.0 버프 Barkskin WellFed Talent$SpiritedMeal
+AP 모두 겹치기 ELEMENTALIST/SPIRIT_CONTRACTOR [ScallionChicken, PotionOfEarthenArmor, ReversalTonic, SteakKit, SoboroBread, CaramelPopcorn, MixedNuts, GrilledRicecake, JackpotCocktail, PotionOfStamina, Pineapple, Truffles, PizzaBread, PotionOfHaste, SoyMilk, PeanutBread, BeefJerky, GalbiKit, PhantomMeat, EnergyDrink, PajeonKit]
+[GAME] 아삭! 알싸한 파가 치킨의 기름기를 싹 잡아 준다.
+[GAME] 겉은 바삭하고 속은 촉촉하다. 당신은 스스로에게 박수를 보냈다!
+[GAME] 부스러기가 갑옷 틈으로 들어갔다. 그래도 고소하다!
+[GAME] 당신은 캐러멜이 가장 많이 묻은 것부터 골라 먹었다.
+[GAME] 고소하다. 역시 땅콩만 남았다.
+[GAME] 쭈우욱! 가래떡이 끝없이 늘어난다.
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 당신은 파인애플을 손질했다. 껍질과 싸우는 것이 더 힘들었다.
+[GAME] 당신은 트러플을 입안에서 천천히 녹였다. 심장이 두근거린다!
+[GAME] @@ 배지 획득: 마스터 미식가
+[GAME] 이것은 빵인가, 피자인가. 당신은 고민하는 사이에 다 먹어 버렸다.
+[GAME] 고소하다! 땅콩이 오도독 씹힌다.
+[GAME] 지글지글... 당신은 해물파전의 바삭한 가장자리부터 뜯어 먹었다!
+AP 모두 겹침 ELEMENTALIST/SPIRIT_CONTRACTOR 공격 x0.96 받는 피해 x1.0 회피 x1.0 방어 1.0→7.47 이동 x1.5 버프 Talent$SpiritedMeal Barkskin Barkskin Stamina WellFed
+AP 판 19 ELEMENTALIST 어나더 도전 512
+[GAME] @@ 당신은 던전의 25층으로 올라왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 베테랑 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 마스터 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 최고의 탐험가
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 당신의 방어구가 변화함에 따라, 왕관은 밝게 빛나다가 산산조각나 버렸다!
+[GAME] @@ 던전의 23층으로 돌아왔다.
+[GAME] ** 그곳에는 공격할 대상이 없다.
+[GAME] 이 음식은 엄청난 맛이 났다!
+[GAME] 당신은 코코아 가루에 사레들릴 뻔했다. 그래도 맛있다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER Tiramisu 공격 x1.0 받는 피해 x1.0 회피 x1.0 방어 1.05→0.9 이동 x3.0 버프 Haste
+[GAME] 쌉쌀한 맛이 온몸을 일깨운다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER CupCoffee 공격 x0.9 받는 피해 x1.0 회피 x1.0 방어 1.05→1.12 이동 x3.0 버프 Haste
+[GAME] ++ 당신은 깃털과도 같이 가벼워짐을 느낀다!
+[GAME] 당신은 문제집을 끝까지 풀었다. 조금 똑똑해진 것 같다!
+[GAME] 당신은 어떻게든 다른 존재들의 생각을 느낄 수 있게 되었다!
+[GAME] 고소하다! 땅콩이 오도독 씹힌다.
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER PeanutBread 공격 x1.0 받는 피해 x1.0 회피 x1.0 방어 1.0→5.27 이동 x1.0 버프 Barkskin
+[GAME] 당신은 꼬마김밥을 겨자 간장에 찍어 먹었다. 코가 찡하다!
+[GAME] 시다! 당신은 눈을 질끈 감았다 떴다.
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER Lemonade 공격 x1.04 받는 피해 x1.0 회피 x1.0 방어 0.98→0.88 이동 x3.0 버프 Haste
+[GAME] 후루룩... 유부가 머금은 국물이 입안에 퍼진다.
+[GAME] 쫀득하다! 하지만 노점의 맛에는 미치지 못한다.
+[GAME] ** 방어막이 당신을 감싼다!
+[GAME] 당신은 숟가락을 펴다가 부러뜨릴 뻔했다. 밥은 든든하다!
+[GAME] 당신은 공중으로 떠올랐다!
+[GAME] 당신은 트러플을 입안에서 천천히 녹였다. 심장이 두근거린다!
+[GAME] @@ 배지 획득: 초보 미식가
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER Truffles 공격 x1.07 받는 피해 x1.0 회피 x1.0 방어 1.15→0.85 이동 x2.0 버프 Adrenaline
+[GAME] 이 음식은 바삭하고 고소했다!
+[GAME] 부스러기가 갑옷 틈으로 들어갔다. 그래도 고소하다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER SoboroBread 공격 x0.97 받는 피해 x1.0 회피 x1.0 방어 1.02→5.03 이동 x1.0 버프 Barkskin
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER PotionOfEarthenArmor 공격 x0.89 받는 피해 x1.0 회피 x1.0 방어 1.13→6.73 이동 x1.0 버프 Barkskin
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER PotionOfStamina 공격 x1.03 받는 피해 x1.0 회피 x1.0 방어 0.97→1.08 이동 x1.5 버프 Stamina
+[GAME] 이 음식은 매우 맛있었다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER JackpotCocktail 공격 x0.97 받는 피해 x1.0 회피 x1.0 방어 0.98→1.03 이동 x2.0 버프 Adrenaline
+[GAME] 당신의 기분이 나아졌다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 구수하고 든든하다. 손까지 따뜻해진다.
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER SoyMilk 공격 x1.05 받는 피해 x1.0 회피 x1.0 방어 1.0→5.05 이동 x1.0 버프 Barkskin
+[GAME] 칩이 번쩍이며 당신을 계단 앞으로 순간이동시켰다.
+[GAME] ++ 2! 상처가 아물기 시작한다.
+[GAME] ** 이 아이템은 영화관의 상영관 안에서만 사용할 수 있다.
+[GAME] 고소하다. 역시 땅콩만 남았다.
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER MixedNuts 공격 x1.02 받는 피해 x1.0 회피 x1.0 방어 1.03→6.43 이동 x1.0 버프 Barkskin
+[GAME] 겉은 바삭하고 속은 촉촉하다. 당신은 스스로에게 박수를 보냈다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER SteakKit 공격 x1.04 받는 피해 x1.0 회피 x1.0 방어 0.93→1.02 이동 x2.0 버프 Adrenaline
+[GAME] 당신은 캐러멜이 가장 많이 묻은 것부터 골라 먹었다.
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER CaramelPopcorn 공격 x1.01 받는 피해 x1.0 회피 x1.0 방어 1.23→1.07 이동 x3.0 버프 Haste
+[GAME] ++ 당신은 피의 매듭을(를) 장검에 부착했다.
+[GAME] ** 당신은 에너지로 가득 찼다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER PotionOfHaste 공격 x0.95 받는 피해 x1.0 회피 x1.0 방어 1.0→1.03 이동 x3.0 버프 Haste
+[GAME] 살이 뼈에서 스르르 떨어진다! 온몸에 힘이 솟는다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER GalbiKit 공격 x1.01 받는 피해 x1.0 회피 x1.0 방어 1.0→1.18 이동 x2.0 버프 Adrenaline
+[GAME] ++ 당신은 서리 방울을(를) 장검에 부착했다.
+[GAME] 쓰다! 흐릿하던 머릿속이 거짓말처럼 맑아졌다.
+[GAME] @@ 배지 획득: 능숙한 미식가
+[GAME] ++ 당신은 칩 펜던트을(를) 장검에 부착했다.
+[GAME] ++ 당신은 행운의 깃털을(를) 장검에 부착했다.
+[GAME] 쭈우욱! 가래떡이 끝없이 늘어난다.
+[GAME] @@ 배지 획득: 초보 몬스터 사냥꾼
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER GrilledRicecake 공격 x1.09 받는 피해 x1.0 회피 x1.0 방어 0.9→4.08 이동 x1.0 버프 Barkskin
+[GAME] 당신은 갑옷의 틈새에 테이프를 감았다. 왠지 든든하다.
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 지글지글... 당신은 해물파전의 바삭한 가장자리부터 뜯어 먹었다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER PajeonKit 공격 x1.05 받는 피해 x1.0 회피 x1.0 방어 1.02→7.95 이동 x1.0 버프 Barkskin WellFed
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 톡 쏘는 액체가 목구멍을 타고 넘어갔다!
+[GAME] ++ 당신은 심장이 거세게 뛰는 것을 느꼈다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER EnergyDrink 공격 x2.08 받는 피해 x1.0 회피 x1.0 방어 0.92→1.0 이동 x2.0 버프 EnergyRush
+[GAME] 이것은 빵인가, 피자인가. 당신은 고민하는 사이에 다 먹어 버렸다.
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER PizzaBread 공격 x0.98 받는 피해 x1.0 회피 x1.0 방어 0.98→1.2 이동 x2.0 버프 Adrenaline
+[GAME] ++ 당신은 사냥꾼의 송곳니을(를) 장검에 부착했다.
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER ReversalTonic 공격 x0.93 받는 피해 x0.75 회피 x1.0 방어 1.02→0.98 이동 x1.0 버프 ReversalTonic$Guard
+[GAME] ++ 힘이 솟아난다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 당신은 상처에 반창고를 붙였다.
+[GAME] 질겅질겅... 익숙한 맛이다. 투지가 솟는다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER BeefJerky 공격 x0.95 받는 피해 x1.0 회피 x1.0 방어 0.83→0.9 이동 x2.0 버프 Adrenaline
+[GAME] 당신은 파인애플을 손질했다. 껍질과 싸우는 것이 더 힘들었다.
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER Pineapple 공격 x1.01 받는 피해 x1.0 회피 x1.0 방어 0.98→7.03 이동 x1.0 버프 Barkskin
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] @@ 배지 획득: 베테랑 미식가
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER PhantomMeat 공격 x1.16 받는 피해 x1.0 회피 x1.0 방어 0.93→19.05 이동 x1.0 버프 Barkskin Invisibility
+AP 모두 겹치기 ELEMENTALIST/SPIRIT_ENCHANTER [Tiramisu, CupCoffee, PeanutBread, Lemonade, Truffles, SoboroBread, PotionOfEarthenArmor, PotionOfStamina, JackpotCocktail, SoyMilk, MixedNuts, SteakKit, CaramelPopcorn, PotionOfHaste, GalbiKit, GrilledRicecake, PajeonKit, EnergyDrink, PizzaBread, ReversalTonic, BeefJerky, Pineapple, PhantomMeat]
+[GAME] 당신은 코코아 가루에 사레들릴 뻔했다. 그래도 맛있다!
+[GAME] 쌉쌀한 맛이 온몸을 일깨운다!
+[GAME] 고소하다! 땅콩이 오도독 씹힌다.
+[GAME] 시다! 당신은 눈을 질끈 감았다 떴다.
+[GAME] 당신은 트러플을 입안에서 천천히 녹였다. 심장이 두근거린다!
+[GAME] 부스러기가 갑옷 틈으로 들어갔다. 그래도 고소하다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 구수하고 든든하다. 손까지 따뜻해진다.
+[GAME] 고소하다. 역시 땅콩만 남았다.
+[GAME] 겉은 바삭하고 속은 촉촉하다. 당신은 스스로에게 박수를 보냈다!
+[GAME] @@ 배지 획득: 마스터 미식가
+[GAME] 당신은 캐러멜이 가장 많이 묻은 것부터 골라 먹었다.
+[GAME] ** 당신은 에너지로 가득 찼다!
+[GAME] 살이 뼈에서 스르르 떨어진다! 온몸에 힘이 솟는다!
+[GAME] 톡 쏘는 액체가 목구멍을 타고 넘어갔다!
+[GAME] ++ 당신은 심장이 거세게 뛰는 것을 느꼈다!
+[GAME] 당신은 파인애플을 손질했다. 껍질과 싸우는 것이 더 힘들었다.
+[GAME] 이 음식은 매우 맛있었다!
+AP 모두 겹침 ELEMENTALIST/SPIRIT_ENCHANTER 공격 x2.19 받는 피해 x1.0 회피 x1.0 방어 1.02→19.22 이동 x9.0 버프 Barkskin Stamina Haste EnergyRush Barkskin Invisibility
+AP 판 20 ELEMENTALIST 어나더 도전 0
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 베테랑 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 마스터 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 최고의 탐험가
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 당신의 방어구가 변화함에 따라, 왕관은 밝게 빛나다가 산산조각나 버렸다!
+[GAME] @@ 던전의 3층으로 돌아왔다.
+[GAME] ** 당신은 적들이 어둠 속에서 움직이는 것을 들었다...
+[GAME] ++ 숲의 완드에서 정령의 기운이 넘쳐흐른다!
+[GAME] 와삭! 스콘 부스러기가 사방으로 흩어졌다.
+[GAME] 맑은 국물이 속을 달래 준다. 어지러움도 가라앉는 것 같다.
+[GAME] 이 열매는 맛있었다!
+[GAME] 톡 쏘는 액체가 목구멍을 타고 넘어갔다!
+[GAME] ++ 당신은 심장이 거세게 뛰는 것을 느꼈다!
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR EnergyDrink 공격 x2.18 받는 피해 x1.0 회피 x1.0 방어 0.95→0.92 이동 x2.0 버프 EnergyRush Talent$SpiritedMeal
+[GAME] 신호기가 당신의 현재 위치에 설정되었다.
+[GAME] 당신은 가장자리를 한 바퀴 핥은 뒤에 베어 물었다.
+[GAME] 당신은 머리부터 먹었다. 몸이 탱글탱글해진 기분이다.
+[GAME] 살이 뼈에서 스르르 떨어진다! 온몸에 힘이 솟는다!
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR GalbiKit 공격 x1.11 받는 피해 x1.0 회피 x1.0 방어 1.03→0.92 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal
+[GAME] ** 당신은 다리에 감각이 없다!
+[GAME] ** 당신은 움직일 수 없다!
+[GAME] 이 음식은...수상한 맛이 났다.
+[GAME] ++ 당신의 상처가 낫기 시작했다.
+[GAME] 당신은 너겟을 소스에 푹 찍어 먹었다!
+[GAME] 달고 톡 쏘는 맛에 정신이 번쩍 든다!
+[GAME] @@ 배지 획득: 초보 미식가
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR Cola 공격 x1.06 받는 피해 x1.0 회피 x1.0 방어 1.02→1.1 이동 x3.0 버프 Haste Talent$SpiritedMeal
+[GAME] 껍질을 까는 재미가 있다.
+[GAME] 이 음식은 매우 맛있었다!
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR JackpotCocktail 공격 x0.91 받는 피해 x1.0 회피 x1.0 방어 1.2→0.92 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal
+[GAME] 겉은 바삭하고 속은 촉촉하다. 당신은 스스로에게 박수를 보냈다!
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR SteakKit 공격 x0.9 받는 피해 x1.0 회피 x1.0 방어 1.05→1.02 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal
+[GAME] ** 당신은 에너지로 가득 찼다!
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR PotionOfHaste 공격 x0.99 받는 피해 x1.0 회피 x1.0 방어 1.02→0.88 이동 x3.0 버프 Haste
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR PotionOfStamina 공격 x1.02 받는 피해 x1.0 회피 x1.0 방어 1.1→1.13 이동 x1.5 버프 Stamina
+[GAME] 당신은 갑옷의 틈새에 테이프를 감았다. 왠지 든든하다.
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] ++ 4! 당신의 발걸음이 빨라졌다.
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR LuckyDie 공격 x0.88 받는 피해 x1.0 회피 x1.0 방어 0.95→1.02 이동 x3.0 버프 Haste
+[GAME] 지글지글... 당신은 해물파전의 바삭한 가장자리부터 뜯어 먹었다!
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR PajeonKit 공격 x1.03 받는 피해 x1.0 회피 x1.0 방어 0.95→8.17 이동 x1.0 버프 Barkskin WellFed Talent$SpiritedMeal
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 고소하다. 역시 땅콩만 남았다.
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR MixedNuts 공격 x1.05 받는 피해 x1.0 회피 x1.0 방어 0.98→6.93 이동 x1.0 버프 Barkskin Talent$SpiritedMeal
+[GAME] ++ 힘이 솟아난다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 당신은 상처에 반창고를 붙였다.
+[GAME] 당신은 파인애플을 손질했다. 껍질과 싸우는 것이 더 힘들었다.
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR Pineapple 공격 x0.95 받는 피해 x1.0 회피 x1.0 방어 1.13→6.43 이동 x1.0 버프 Barkskin Talent$SpiritedMeal
+[GAME] 쓰다! 흐릿하던 머릿속이 거짓말처럼 맑아졌다.
+[GAME] @@ 배지 획득: 능숙한 미식가
+[GAME] 구수하고 든든하다. 손까지 따뜻해진다.
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR SoyMilk 공격 x1.0 받는 피해 x1.0 회피 x1.0 방어 1.0→4.82 이동 x1.0 버프 Barkskin Talent$SpiritedMeal
+[GAME] ++ 당신은 숫돌 조각을(를) 장검에 부착했다.
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] ++ 당신은 서리 방울을(를) 장검에 부착했다.
+[GAME] ** 이 아이템은 영화관의 상영관 안에서만 사용할 수 있다.
+[GAME] 질겅질겅... 익숙한 맛이다. 투지가 솟는다!
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR BeefJerky 공격 x1.03 받는 피해 x1.0 회피 x1.0 방어 1.17→0.95 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal
+[GAME] 이 음식은 매우 맛있었다!
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR PhantomMeat 공격 x1.05 받는 피해 x1.0 회피 x1.0 방어 1.03→20.33 이동 x1.0 버프 Barkskin Invisibility Talent$SpiritedMeal
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR ReversalTonic 공격 x0.93 받는 피해 x0.75 회피 x1.0 방어 1.15→1.1 이동 x1.0 버프 ReversalTonic$Guard
+[GAME] 당신은 트러플을 입안에서 천천히 녹였다. 심장이 두근거린다!
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR Truffles 공격 x0.99 받는 피해 x1.0 회피 x1.0 방어 1.03→0.98 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal
+[GAME] 이 음식은 바삭하고 고소했다!
+[GAME] ++ 당신은 깃털과도 같이 가벼워짐을 느낀다!
+[GAME] ++ 당신은 행운의 깃털을(를) 장검에 부착했다.
+[GAME] 쭈우욱! 가래떡이 끝없이 늘어난다.
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR GrilledRicecake 공격 x1.09 받는 피해 x1.0 회피 x1.0 방어 1.05→4.72 이동 x1.0 버프 Barkskin Talent$SpiritedMeal
+[GAME] 당신은 캐러멜이 가장 많이 묻은 것부터 골라 먹었다.
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR CaramelPopcorn 공격 x1.08 받는 피해 x1.0 회피 x1.0 방어 1.0→0.98 이동 x3.0 버프 Haste Talent$SpiritedMeal
+[GAME] 부스러기가 갑옷 틈으로 들어갔다. 그래도 고소하다!
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR SoboroBread 공격 x0.91 받는 피해 x1.0 회피 x1.0 방어 0.88→5.58 이동 x1.0 버프 Barkskin Talent$SpiritedMeal
+[GAME] 고소하다! 땅콩이 오도독 씹힌다.
+[GAME] @@ 배지 획득: 베테랑 미식가
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR PeanutBread 공격 x1.12 받는 피해 x1.0 회피 x1.0 방어 0.95→5.33 이동 x1.0 버프 Barkskin Talent$SpiritedMeal
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR PotionOfEarthenArmor 공격 x0.98 받는 피해 x1.0 회피 x1.0 방어 1.0→7.55 이동 x1.0 버프 Barkskin
+[GAME] 칩이 번쩍이며 당신을 계단 앞으로 순간이동시켰다.
+[GAME] 이것은 빵인가, 피자인가. 당신은 고민하는 사이에 다 먹어 버렸다.
+AP 배율 ELEMENTALIST/SPIRIT_CONTRACTOR PizzaBread 공격 x0.92 받는 피해 x1.0 회피 x1.0 방어 1.02→0.97 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal
+AP 모두 겹치기 ELEMENTALIST/SPIRIT_CONTRACTOR [EnergyDrink, GalbiKit, Cola, JackpotCocktail, SteakKit, PotionOfHaste, PotionOfStamina, LuckyDie, PajeonKit, MixedNuts, Pineapple, SoyMilk, BeefJerky, PhantomMeat, ReversalTonic, Truffles, GrilledRicecake, CaramelPopcorn, SoboroBread, PeanutBread, PotionOfEarthenArmor, PizzaBread]
+[GAME] 톡 쏘는 액체가 목구멍을 타고 넘어갔다!
+[GAME] ++ 당신은 심장이 거세게 뛰는 것을 느꼈다!
+[GAME] 살이 뼈에서 스르르 떨어진다! 온몸에 힘이 솟는다!
+[GAME] 달고 톡 쏘는 맛에 정신이 번쩍 든다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] ** 당신은 약해진 기분이 든다!
+[GAME] ** 연약해진 느낌이 들었다!
+[GAME] ** 기운이 빠져나가며 온몸이 무거워졌다...
+[GAME] 겉은 바삭하고 속은 촉촉하다. 당신은 스스로에게 박수를 보냈다!
+[GAME] ** 당신은 에너지로 가득 찼다!
+[GAME] ++ 1! 금화 몇 개가 굴러 나왔다.
+[GAME] 지글지글... 당신은 해물파전의 바삭한 가장자리부터 뜯어 먹었다!
+[GAME] 고소하다. 역시 땅콩만 남았다.
+[GAME] 당신은 파인애플을 손질했다. 껍질과 싸우는 것이 더 힘들었다.
+[GAME] 구수하고 든든하다. 손까지 따뜻해진다.
+[GAME] @@ 배지 획득: 마스터 미식가
+[GAME] 질겅질겅... 익숙한 맛이다. 투지가 솟는다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] @@ 배지 획득: 초보 몬스터 사냥꾼
+[GAME] 당신은 트러플을 입안에서 천천히 녹였다. 심장이 두근거린다!
+[GAME] 쭈우욱! 가래떡이 끝없이 늘어난다.
+[GAME] 당신은 캐러멜이 가장 많이 묻은 것부터 골라 먹었다.
+[GAME] 고소하다! 땅콩이 오도독 씹힌다.
+[GAME] 이것은 빵인가, 피자인가. 당신은 고민하는 사이에 다 먹어 버렸다.
+AP 모두 겹침 ELEMENTALIST/SPIRIT_CONTRACTOR 공격 x1.11 받는 피해 x1.0 회피 x1.0 방어 1.1→12.85 이동 x3.0 버프 Talent$SpiritedMeal Stamina Barkskin Invisibility Adrenaline
+AP 판 21 ELEMENTALIST 어나더 도전 512
+[GAME] @@ 당신은 던전의 25층으로 올라왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 베테랑 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 마스터 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 최고의 탐험가
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 당신의 방어구가 변화함에 따라, 왕관은 밝게 빛나다가 산산조각나 버렸다!
+[GAME] @@ 던전의 22층으로 돌아왔다.
+[GAME] ** 당신의 발걸음이 던전에 울려 퍼졌다.
+[GAME] @@ 배지 획득: 초보 몬스터 사냥꾼
+[GAME] 쭈욱! 치즈가 끝도 없이 늘어난다.
+[GAME] 당신은 현재 층의 구조를 알게 되었다.
+[GAME] 마늘 향이 온몸을 감싼다. 웬만한 독기는 범접도 못 할 것 같다!
+[GAME] 당신은 체리 꼭지를 혀로 묶어 보려다 포기했다.
+[GAME] 톡! 새우 살이 탱글탱글하다.
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER PotionOfEarthenArmor 공격 x1.0 받는 피해 x1.0 회피 x1.0 방어 1.02→6.95 이동 x1.0 버프 Barkskin
+[GAME] 고소하다! 땅콩이 오도독 씹힌다.
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER PeanutBread 공격 x0.96 받는 피해 x1.0 회피 x1.0 방어 0.9→5.52 이동 x1.0 버프 Barkskin Talent$SpiritedMeal
+[GAME] ** 이 아이템은 영화관의 상영관 안에서만 사용할 수 있다.
+[GAME] ++ "지키는 자에게 복이 옵니다." 방어막이 당신을 감쌌다!
+[GAME] 당신은 쿠키를 쪼개 쪽지를 펼쳤다.
+[GAME] ++ 당신의 아이템은 치유 다트(으)로 재활용되었다.
+[GAME] 당신은 햄을 통째로 베어 물었다. 언젠가 꼭 해 보고 싶었던 일이다.
+[GAME] 이 초콜릿은 달콤했다! 금박은 잘 챙겨 두었다.
+[GAME] 톡 쏘는 액체가 목구멍을 타고 넘어갔다!
+[GAME] ++ 당신은 심장이 거세게 뛰는 것을 느꼈다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER EnergyDrink 공격 x1.81 받는 피해 x1.0 회피 x1.0 방어 1.13→0.97 이동 x2.0 버프 EnergyRush Talent$SpiritedMeal
+[GAME] 당신은 가장자리를 한 바퀴 핥은 뒤에 베어 물었다.
+[GAME] @@ 배지 획득: 초보 미식가
+[GAME] @@ 배지 해금: 초보 보물 사냥꾼 (한 판에 250골드 획득)
+[GAME] ++ 당신은 숫돌 조각을(를) 장검에 부착했다.
+[GAME] 이것은 빵인가, 피자인가. 당신은 고민하는 사이에 다 먹어 버렸다.
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER PizzaBread 공격 x0.99 받는 피해 x1.0 회피 x1.0 방어 1.0→1.1 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal
+[GAME] 당신은 캐러멜이 가장 많이 묻은 것부터 골라 먹었다.
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER CaramelPopcorn 공격 x0.99 받는 피해 x1.0 회피 x1.0 방어 0.87→0.97 이동 x3.0 버프 Haste Talent$SpiritedMeal
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 쭈우욱! 가래떡이 끝없이 늘어난다.
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER GrilledRicecake 공격 x0.96 받는 피해 x1.0 회피 x1.0 방어 1.05→5.0 이동 x1.0 버프 Barkskin Talent$SpiritedMeal
+[GAME] 겉은 바삭하고 속은 촉촉하다. 당신은 스스로에게 박수를 보냈다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER SteakKit 공격 x0.92 받는 피해 x1.0 회피 x1.0 방어 1.07→1.0 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal
+[GAME] 구수하고 든든하다. 손까지 따뜻해진다.
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER SoyMilk 공격 x1.01 받는 피해 x1.0 회피 x1.0 방어 1.13→5.0 이동 x1.0 버프 Barkskin Talent$SpiritedMeal
+[GAME] ++ 서리 부적이(가) 불타 없어지며 당신을 보호했다!
+[GAME] ++ 당신은 깃털과도 같이 가벼워짐을 느낀다!
+[GAME] 당신은 상처에 반창고를 붙였다.
+[GAME] ++ 당신은 처형인의 리본을(를) 장검에 부착했다.
+[GAME] ++ 당신은 피의 매듭을(를) 스톰브링어에 부착했다.
+[GAME] ++ 4! 당신의 발걸음이 빨라졌다.
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER LuckyDie 공격 x1.0 받는 피해 x1.0 회피 x1.0 방어 1.03→1.03 이동 x3.0 버프 Haste
+[GAME] 지글지글... 당신은 해물파전의 바삭한 가장자리부터 뜯어 먹었다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER PajeonKit 공격 x1.02 받는 피해 x1.0 회피 x1.0 방어 0.92→7.4 이동 x1.0 버프 Barkskin WellFed Talent$SpiritedMeal
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER ReversalTonic 공격 x1.03 받는 피해 x0.75 회피 x1.0 방어 1.05→0.97 이동 x1.0 버프 ReversalTonic$Guard
+[GAME] ++ 당신은 서리 방울을(를) 장검에 부착했다.
+[GAME] ++ 당신은 사냥꾼의 송곳니을(를) 스톰브링어에 부착했다.
+[GAME] 이 음식은 매우 맛있었다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER PhantomMeat 공격 x1.09 받는 피해 x1.0 회피 x1.0 방어 1.05→19.63 이동 x1.0 버프 Barkskin Invisibility Talent$SpiritedMeal
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER PotionOfStamina 공격 x0.92 받는 피해 x1.0 회피 x1.0 방어 0.73→1.0 이동 x1.5 버프 Stamina
+[GAME] ++ 힘이 솟아난다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] @@ 배지 획득: 능숙한 미식가
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER JackpotCocktail 공격 x1.07 받는 피해 x1.0 회피 x1.0 방어 1.02→0.93 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal
+[GAME] 당신은 트러플을 입안에서 천천히 녹였다. 심장이 두근거린다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER Truffles 공격 x1.0 받는 피해 x1.0 회피 x1.0 방어 1.17→0.93 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 당신은 갑옷의 틈새에 테이프를 감았다. 왠지 든든하다.
+[GAME] ++ 당신은 행운의 깃털을(를) 장검에 부착했다.
+[GAME] 고소하다. 역시 땅콩만 남았다.
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER MixedNuts 공격 x0.95 받는 피해 x1.0 회피 x1.0 방어 1.12→6.18 이동 x1.0 버프 Barkskin Talent$SpiritedMeal
+[GAME] 질겅질겅... 익숙한 맛이다. 투지가 솟는다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER BeefJerky 공격 x1.08 받는 피해 x1.0 회피 x1.0 방어 0.97→1.03 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal
+[GAME] 칩이 번쩍이며 당신을 계단 앞으로 순간이동시켰다.
+[GAME] 당신의 기분이 나아졌다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 부스러기가 갑옷 틈으로 들어갔다. 그래도 고소하다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER SoboroBread 공격 x1.06 받는 피해 x1.0 회피 x1.0 방어 0.95→5.28 이동 x1.0 버프 Barkskin Talent$SpiritedMeal
+[GAME] 쓰다! 흐릿하던 머릿속이 거짓말처럼 맑아졌다.
+[GAME] 살이 뼈에서 스르르 떨어진다! 온몸에 힘이 솟는다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER GalbiKit 공격 x0.97 받는 피해 x1.0 회피 x1.0 방어 0.98→0.87 이동 x2.0 버프 Adrenaline Talent$SpiritedMeal
+[GAME] 이 음식은 바삭하고 고소했다!
+[GAME] 당신은 파인애플을 손질했다. 껍질과 싸우는 것이 더 힘들었다.
+[GAME] @@ 배지 획득: 베테랑 미식가
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER Pineapple 공격 x1.0 받는 피해 x1.0 회피 x1.0 방어 1.13→5.48 이동 x1.0 버프 Barkskin Talent$SpiritedMeal
+[GAME] ** 당신은 에너지로 가득 찼다!
+AP 배율 ELEMENTALIST/SPIRIT_ENCHANTER PotionOfHaste 공격 x1.08 받는 피해 x1.0 회피 x1.0 방어 0.98→0.98 이동 x3.0 버프 Haste
+AP 모두 겹치기 ELEMENTALIST/SPIRIT_ENCHANTER [PotionOfEarthenArmor, PeanutBread, EnergyDrink, PizzaBread, CaramelPopcorn, GrilledRicecake, SteakKit, SoyMilk, LuckyDie, PajeonKit, ReversalTonic, PhantomMeat, PotionOfStamina, JackpotCocktail, Truffles, MixedNuts, BeefJerky, SoboroBread, GalbiKit, Pineapple, PotionOfHaste]
+[GAME] 고소하다! 땅콩이 오도독 씹힌다.
+[GAME] 톡 쏘는 액체가 목구멍을 타고 넘어갔다!
+[GAME] ++ 당신은 심장이 거세게 뛰는 것을 느꼈다!
+[GAME] 이것은 빵인가, 피자인가. 당신은 고민하는 사이에 다 먹어 버렸다.
+[GAME] 당신은 캐러멜이 가장 많이 묻은 것부터 골라 먹었다.
+[GAME] 쭈우욱! 가래떡이 끝없이 늘어난다.
+[GAME] 겉은 바삭하고 속은 촉촉하다. 당신은 스스로에게 박수를 보냈다!
+[GAME] ** 당신은 약해진 기분이 든다!
+[GAME] ** 연약해진 느낌이 들었다!
+[GAME] ** 기운이 빠져나가며 온몸이 무거워졌다...
+[GAME] 구수하고 든든하다. 손까지 따뜻해진다.
+[GAME] ++ 3! 당신은 축복받았다.
+[GAME] 지글지글... 당신은 해물파전의 바삭한 가장자리부터 뜯어 먹었다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] @@ 배지 획득: 마스터 미식가
+[GAME] 당신은 트러플을 입안에서 천천히 녹였다. 심장이 두근거린다!
+[GAME] 고소하다. 역시 땅콩만 남았다.
+[GAME] ** 당신은 에너지로 가득 찼다!
+[GAME] @@ 배지 획득: 수많은 색깔
+AP 모두 겹침 ELEMENTALIST/SPIRIT_ENCHANTER 공격 x1.05 받는 피해 x0.75 회피 x1.0 방어 0.95→17.73 이동 x9.0 버프 Barkskin Talent$SpiritedMeal Barkskin Bless WellFed ReversalTonic$Guard Invisibility Stamina Adrenaline Haste
+AP 판 22 ELEMENTALIST 어나더 도전 768
+[GAME] @@ 당신은 던전의 25층으로 올라왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 베테랑 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 마스터 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 최고의 탐험가
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 당신의 방어구가 변화함에 따라, 왕관은 밝게 빛나다가 산산조각나 버렸다!
+[GAME] @@ 던전의 22층으로 돌아왔다.
+[GAME] ** 이 층은 유난히 넓은 것 같다.
+[GAME] @@ 배지 획득: 초보 몬스터 사냥꾼
+[GAME] ++ 숲의 완드에서 정령의 기운이 넘쳐흐른다!
+[GAME] 당신은 비비지 않고 조심스레 떠먹었다. 이것이 정답이다.
+[GAME] 김이 조금 찢어졌지만 맛있었다!
+[GAME] 이 음식은 매우 맛있었다!
+AP END 시간 판 22 동작 3277 저장 0 한 일 {갑옷 Ratmogrify=4, 갑옷 SpiritSurge=9, 갑옷 SpiritVolley=9, 이동=22, 작게 맞춘 창 WndArcanaPick 세로 2.75/3=21, 전직 SPIRIT_CONTRACTOR=11, 전직 SPIRIT_ENCHANTER=11, 창 Alchemize$WndAlchemizeItem=2, 창 Potion$2=9, 창 PotionOfDivineInspiration$1=1, 창 ScrollOfMetamorphosis$1=1, 창 ScrollOfMetamorphosis$WndMetamorphChoose=1, 창 ScrollOfMetamorphosis$WndMetamorphReplace=3, 창 WndArcanaPick=21, 창 WndBag=387, 창 WndInfoTalent=3, 칸 고름=42}
+AP BUG 교착 위험 | Actor.class ↔ Char
+   차례 스레드: Actor.class을 쥐고 Char
+        Char.buff:1327
+        AscensionChallenge.statModifier:113
+        Mob.onAdd:242
+        Actor.add:375
+        Actor.addDelayed:362
+        GameScene.add:1292
+        GameScene.add:1279
+        Level.spawnMob:844
+        MobSpawner.act:45
+        Actor.process:323
+        GameScene$3.run:975
+   그리는 스레드: Char을 쥐고 Actor.class
+        Actor.chars:424
+        Char.add:1367
+        Hero.add:2499
+        Buff.attachTo:75
+        ClassArmor$Charger.attachTo:363
+        ClassArmor.activate:83
+        KingsCrown.upgradeArmor:112
+        Fuzz.setup:209
+        Fuzz.arriveAt:203
+        Fuzz.fuzz:179
+        Fuzz.tick:156
+        AutoPlay.render:174
+        Lwjgl3Window.update:435
+        Lwjgl3Application.loop:181
+AP BUG 교착 위험 | Char ↔ Actor.class
+   차례 스레드: Char을 쥐고 Actor.class
+        Actor.remove:386
+        Char.remove:1391
+        Hero.remove:2520
+        Buff.detach:85
+        FlavourBuff.act:31
+        Actor.process:323
+        GameScene$3.run:975
+   그리는 스레드: Actor.class을 쥐고 Char
+        Char.onRemove:1403
+        Actor.remove:391
+        Char.destroy:1220
+        Mob.destroy:1106
+        Mix.place:159
+        Mix.stackStep:167
+        Mix.extra:40
+        Fuzz.fuzz:190
+        Fuzz.tick:156
+        AutoPlay.render:174
+        Lwjgl3Window.update:435
+        Lwjgl3Application.loop:181
+        Lwjgl3Application.<init>:153
+        Fuzz.main:63

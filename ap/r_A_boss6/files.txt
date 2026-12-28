@@ -1,0 +1,10 @@
+cov.exec
+log.txt
+p06_dwarfkingS_in_0.png
+p06_dwarfkingS_t_0.png
+p06_dwarfkingS_t_1.png
+p06_dwarfkingS_win_0.png
+p06_dwarfking_in_0.png
+p06_dwarfking_t_0.png
+p06_dwarfking_t_1.png
+p06_dwarfking_win_0.png

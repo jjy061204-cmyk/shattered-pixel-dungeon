@@ -1,0 +1,297 @@
+[Controllers] added manager for application, 1 managers active
+[GAME] @@ 당신은 던전의 25층으로 올라왔다.
+[GAME] @@ 던전의 19층으로 돌아왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 초보 탐험가 (6레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+AP START p07_early 화면층=19 level=CityLevel feel=NONE view=8/8 lvl=10 HT=65 +2
+AP   mob 드워프 구울 HT=22 gift=없음
+AP   mob 드워프 구울 HT=22 gift=없음
+AP   mob 화염 정령 HT=29 gift=없음
+AP   mob 서리 정령 HT=29 gift=없음
+AP   mob 전기 정령 HT=29 gift=없음
+AP   mob 혼돈 정령 HT=29 gift=없음
+AP   mob 드워프 흑마법사 HT=32 gift=없음
+AP   mob 드워프 수도승 HT=32 gift=없음
+AP   mob 골렘 HT=49 gift=없음
+AP   t1 boss=- enemies=15 taken=0 max=0
+[GAME] 당신은 전기 정령을(를) 쓰러뜨렸다.
+[GAME] 당신은 드워프 수도승을(를) 쓰러뜨렸다.
+[GAME] 당신은 드워프 구울을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 움직일 수 없다!
+[GAME] 당신은 혼돈 정령을(를) 쓰러뜨렸다.
+[GAME] 당신은 서리 정령을(를) 쓰러뜨렸다.
+[GAME] 당신은 화염 정령을(를) 쓰러뜨렸다.
+AP   t21 boss=- enemies=13 taken=17 max=7
+[GAME] 당신은 드워프 구울을(를) 쓰러뜨렸다.
+[GAME] @@ 배지 해금: 초보 몬스터 사냥꾼 (한 판에 적 10마리 처치)
+[GAME] 당신은 드워프 흑마법사을(를) 쓰러뜨렸다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] 당신은 드워프 구울을(를) 쓰러뜨렸다.
+AP   t41 boss=- enemies=7 taken=8956 max=8930
+[GAME] 당신은 드워프 흑마법사을(를) 쓰러뜨렸다.
+[GAME] 당신은 드워프 구울을(를) 쓰러뜨렸다.
+AP   t61 boss=- enemies=3 taken=8963 max=8930
+[GAME] 당신은 드워프 구울을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 무언가를 눈치챘다.
+[GAME] 당신은 골렘을(를) 쓰러뜨렸다.
+[GAME] 당신은 전기 정령을(를) 쓰러뜨렸다.
+[GAME] 당신은 화염 정령을(를) 쓰러뜨렸다.
+AP   t81 boss=- enemies=2 taken=8970 max=8930
+[GAME] 당신은 드워프 구울을(를) 쓰러뜨렸다.
+AP   t101 boss=- enemies=0 taken=8970 max=8930
+[GAME] 숨겨진 통로 함정이(가) 발동했다!
+[GAME] 당신은 눈 깜짝할 사이에 이 층의 다른 지역으로 이동했다.
+AP   t121 boss=- enemies=1 taken=8970 max=8930
+[GAME] 당신은 드워프 흑마법사을(를) 쓰러뜨렸다.
+AP   t141 boss=- enemies=0 taken=8970 max=8930
+AP   t161 boss=- enemies=1 taken=8970 max=8930
+AP done
+AP END p07_early turns=161 taken=8970 maxHit=8930 dodges=0 trapped=0 events={}
+[GAME] @@ 던전의 18층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+AP START p08_early 화면층=18 level=CityLevel feel=NONE view=8/8 lvl=11 HT=70 +2
+AP   mob 드워프 구울 HT=25 gift=없음
+AP   mob 드워프 구울 HT=25 gift=없음
+AP   mob 화염 정령 HT=33 gift=없음
+AP   mob 서리 정령 HT=33 gift=없음
+AP   mob 전기 정령 HT=33 gift=없음
+AP   mob 혼돈 정령 HT=33 gift=없음
+AP   mob 드워프 흑마법사 HT=36 gift=없음
+AP   mob 드워프 수도승 HT=36 gift=없음
+AP   mob 골렘 HT=56 gift=없음
+AP   t1 boss=- enemies=17 taken=0 max=0
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 능숙한 탐험가 (12레벨 도달)
+[GAME] 당신은 혼돈 정령을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 움직일 수 없다!
+[GAME] ** 당신의 눈이 멀었다!
+[GAME] ** 장비가 약해진 느낌을 받았다!
+[GAME] 당신은 전기 정령을(를) 쓰러뜨렸다.
+[GAME] 당신은 드워프 구울을(를) 쓰러뜨렸다.
+[GAME] 당신은 골렘을(를) 쓰러뜨렸다.
+AP   t21 boss=- enemies=15 taken=17932 max=8931
+[GAME] 당신은 드워프 수도승을(를) 쓰러뜨렸다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 당신은 드워프 구울을(를) 쓰러뜨렸다.
+[GAME] 당신은 드워프 구울을(를) 쓰러뜨렸다.
+[GAME] 당신은 드워프 구울을(를) 쓰러뜨렸다.
+[GAME] 당신은 화염 정령을(를) 쓰러뜨렸다.
+[GAME] ** 장비가 약해진 느낌을 받았다!
+[GAME] 당신은 서리 정령을(를) 쓰러뜨렸다.
+[GAME] 당신은 드워프 흑마법사을(를) 쓰러뜨렸다.
+AP   t41 boss=- enemies=9 taken=35839 max=8932
+[GAME] 당신은 드워프 흑마법사을(를) 쓰러뜨렸다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] 당신은 드워프 흑마법사을(를) 쓰러뜨렸다.
+AP   t61 boss=- enemies=6 taken=53699 max=8932
+[GAME] 당신은 드워프 구울을(를) 쓰러뜨렸다.
+[GAME] 당신은 화염 정령을(를) 쓰러뜨렸다.
+[GAME] 당신은 서리 정령을(를) 쓰러뜨렸다.
+AP   t81 boss=- enemies=5 taken=53705 max=8932
+[GAME] 당신은 드워프 수도승을(를) 쓰러뜨렸다.
+[GAME] 당신은 화염 정령을(를) 쓰러뜨렸다.
+[GAME] 당신은 전기 정령을(를) 쓰러뜨렸다.
+AP   t101 boss=- enemies=3 taken=53718 max=8932
+[GAME] 당신은 드워프 구울을(를) 쓰러뜨렸다.
+[GAME] @@ 배지 해금: 능숙한 몬스터 사냥꾼 (한 판에 적 50마리 처치)
+[GAME] 당신은 드워프 수도승을(를) 쓰러뜨렸다.
+AP   t121 boss=- enemies=1 taken=53727 max=8932
+[GAME] 당신은 서리 정령을(를) 쓰러뜨렸다.
+AP   t141 boss=- enemies=0 taken=53730 max=8932
+AP   t161 boss=- enemies=1 taken=53733 max=8932
+AP done
+AP END p08_early turns=161 taken=53733 maxHit=8932 dodges=0 trapped=0 events={}
+[GAME] @@ 던전의 17층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+AP START p09_early 화면층=17 level=CityLevel feel=NONE view=8/8 lvl=13 HT=80 +3
+AP   mob 드워프 구울 HT=28 gift=없음
+AP   mob 드워프 구울 HT=28 gift=없음
+AP   mob 화염 정령 HT=37 gift=없음
+AP   mob 서리 정령 HT=37 gift=없음
+AP   mob 전기 정령 HT=37 gift=없음
+AP   mob 혼돈 정령 HT=37 gift=없음
+AP   mob 드워프 흑마법사 HT=40 gift=없음
+AP   mob 드워프 수도승 HT=40 gift=없음
+AP   mob 골렘 HT=62 gift=없음
+AP   t1 boss=- enemies=18 taken=0 max=0
+[GAME] ** 장비가 약해진 느낌을 받았다!
+[GAME] 당신은 드워프 구울을(를) 쓰러뜨렸다.
+[GAME] 당신은 서리 정령을(를) 쓰러뜨렸다.
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] 당신은 드워프 수도승을(를) 쓰러뜨렸다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 당신은 화염 정령을(를) 쓰러뜨렸다.
+[GAME] 당신은 혼돈 정령을(를) 쓰러뜨렸다.
+[GAME] 당신은 전기 정령을(를) 쓰러뜨렸다.
+[GAME] ** 장비가 약해진 느낌을 받았다!
+AP   t21 boss=- enemies=15 taken=26881 max=8930
+[GAME] 당신은 드워프 흑마법사을(를) 쓰러뜨렸다.
+[GAME] 당신은 드워프 구울을(를) 쓰러뜨렸다.
+[GAME] 당신은 드워프 구울을(를) 쓰러뜨렸다.
+AP   t41 boss=- enemies=10 taken=35822 max=8930
+[GAME] 당신은 드워프 구울을(를) 쓰러뜨렸다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] 당신은 드워프 흑마법사을(를) 쓰러뜨렸다.
+[GAME] 당신은 골렘을(를) 쓰러뜨렸다.
+AP   t61 boss=- enemies=6 taken=44745 max=8930
+[GAME] 당신은 드워프 수도승을(를) 쓰러뜨렸다.
+[GAME] 당신은 화염 정령을(를) 쓰러뜨렸다.
+AP   t81 boss=- enemies=5 taken=44753 max=8930
+[GAME] ** 장비가 약해진 느낌을 받았다!
+[GAME] 당신은 화염 정령을(를) 쓰러뜨렸다.
+[GAME] 당신은 드워프 흑마법사을(를) 쓰러뜨렸다.
+AP   t101 boss=- enemies=3 taken=62626 max=8930
+[GAME] 당신은 골렘을(를) 쓰러뜨렸다.
+[GAME] 당신은 드워프 수도승을(를) 쓰러뜨렸다.
+[GAME] 당신은 드워프 수도승을(를) 쓰러뜨렸다.
+AP   t121 boss=- enemies=1 taken=62626 max=8930
+[GAME] 당신은 드워프 흑마법사을(를) 쓰러뜨렸다.
+AP   t141 boss=- enemies=1 taken=62626 max=8930
+[GAME] 당신은 골렘을(를) 쓰러뜨렸다.
+AP   t161 boss=- enemies=0 taken=62634 max=8930
+AP done
+AP END p09_early turns=161 taken=62634 maxHit=8930 dodges=0 trapped=0 events={}
+[GAME] @@ 던전의 16층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 이 층엔 많은 비밀이 숨겨져 있는 것 같다...
+AP START p10_early 화면층=16 level=CityLevel feel=SECRETS view=8/8 lvl=14 HT=85 +3
+AP   mob 드워프 구울 HT=29 gift=없음
+AP   mob 드워프 구울 HT=29 gift=없음
+AP   mob 화염 정령 HT=39 gift=없음
+AP   mob 서리 정령 HT=39 gift=없음
+AP   mob 전기 정령 HT=39 gift=없음
+AP   mob 혼돈 정령 HT=39 gift=없음
+AP   mob 드워프 흑마법사 HT=42 gift=없음
+AP   mob 드워프 수도승 HT=42 gift=없음
+AP   mob 골렘 HT=66 gift=없음
+AP   t1 boss=- enemies=13 taken=0 max=0
+[GAME] ** 장비가 약해진 느낌을 받았다!
+[GAME] 당신은 골렘을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 마비되었다!
+[GAME] 당신은 드워프 수도승을(를) 쓰러뜨렸다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신은 마비되었다!
+[GAME] ** 당신은 움직일 수 없다!
+[GAME] ** 당신은 움직일 수 없다!
+[GAME] 당신은 화염 정령을(를) 쓰러뜨렸다.
+AP   t21 boss=- enemies=12 taken=17970 max=8926
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] ** 당신은 마비되었다!
+[GAME] ** 장비가 약해진 느낌을 받았다!
+[GAME] ** 당신은 마비되었다!
+[GAME] ** 당신은 마비되었다!
+AP   t41 boss=- enemies=4 taken=27016 max=8950
+AP   t61 boss=- enemies=4 taken=27019 max=8950
+AP   t81 boss=- enemies=4 taken=27019 max=8950
+AP   t101 boss=- enemies=4 taken=27022 max=8950
+AP   t121 boss=- enemies=4 taken=27025 max=8950
+AP   t141 boss=- enemies=4 taken=27028 max=8950
+AP   t161 boss=- enemies=4 taken=27028 max=8950
+AP done
+AP END p10_early turns=161 taken=27028 maxHit=8950 dodges=0 trapped=0 events={}
+AP DONE
+AP BUG 교착 위험 | Actor.class ↔ Char
+   차례 스레드: Actor.class을 쥐고 Char
+        Char.buff:1327
+        InvertedDungeon.factor:231
+        InvertedDungeon.onAdd:314
+        Mob.onAdd:246
+        Actor.add:375
+        Actor.addDelayed:362
+        GameScene.add:1292
+        GameScene.add:1279
+        Ghoul.act:131
+        Actor.process:323
+        GameScene$3.run:975
+   그리는 스레드: Char을 쥐고 Actor.class
+        Actor.remove:386
+        Char.remove:1391
+        Mob.remove:651
+        Buff.detach:85
+        Monk.defenseVerb:121
+        Char.attack:648
+        Hero.attack:567
+        Char.attack:369
+        Hero.onAttackComplete:2756
+        CharSprite.onComplete:1019
+        HeroSprite.onComplete:405
+        MovieClip.updateAnimation:74
+        MovieClip.update:49
+        CharSprite.update:740
+AP BUG 교착 위험 | Char ↔ Actor.class
+   차례 스레드: Char을 쥐고 Actor.class
+        Actor.remove:386
+        Char.remove:1391
+        Hero.remove:2520
+        Buff.detach:85
+        ShieldBuff.detach:58
+        BrokenSeal$WarriorShield.act:340
+        Actor.process:323
+        GameScene$3.run:975
+   그리는 스레드: Actor.class을 쥐고 Char
+        Char.buff:1327
+        InvertedDungeon.factor:231
+        InvertedDungeon.onAdd:314
+        Mob.onAdd:246
+        Actor.add:375
+        Actor.addDelayed:362
+        GameScene.add:1292
+        GameScene.add:1279
+        AutoPlay.arrive:325
+        AutoPlay.tick:255
+        AutoPlay.render:174
+        Lwjgl3Window.update:435
+        Lwjgl3Application.loop:181
+        Lwjgl3Application.<init>:153
+AP BUG 교착 위험 | Char ↔ healthIndicators
+   차례 스레드: Char을 쥐고 healthIndicators
+        Group.erase:221
+        Gizmo.killAndErase:92
+        Group.killAndErase:209
+        CharSprite.die:462
+        GhoulSprite.die:68
+        Char.die:1253
+        Mob.die:1230
+        Ghoul.die:174
+        Ghoul$GhoulLifeLink.detach:343
+        Char.onRemove:1405
+        Ghoul.onRemove:201
+        Actor.remove:391
+        Char.destroy:1220
+        Mob.destroy:1106
+   그리는 스레드: healthIndicators을 쥐고 Char
+        Char.buffs:1315
+        Char.shielding:892
+        HealthBar.level:96
+        CharHealthIndicator.update:61
+        Group.update:66
+        Group.update:66
+        Scene.update:63
+        PixelScene.update:211
+        GameScene.update:957
+        Game.update:281
+        Game.step:242
+        Game.render:170
+        AutoPlay.render:171
+        Lwjgl3Window.update:435

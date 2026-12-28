@@ -1,0 +1,250 @@
+[Controllers] added manager for application, 1 managers active
+[GAME] @@ 당신은 던전의 25층으로 올라왔다.
+[GAME] @@ 던전의 1층으로 돌아왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 초보 탐험가 (6레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 능숙한 탐험가 (12레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 베테랑 탐험가 (18레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 마스터 탐험가 (24레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+AP START p25_friend4 화면층=1 level=SewerLevel feel=NONE view=8/8 lvl=28 HT=155 +8
+[GAME] @@ 당신은 왕도로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 성문이 굉음과 함께 닫혔다! 광장 둘레의 궤짝들이 어둠에 이끌려 저절로 쌓이며 돌아갈 길을 막았다!
+[GAME] -- 어두운 그림자: "나를 두고 가겠다고? 여기까지 너를 업고 온 것은 나였는데." 
+[GAME] ++ 용사: "다음에 만나면 내가 이긴다고 했잖아! 그 전에 네가 지면 곤란하다고!" 
+AP FRIEND 나타남 용사 240/800 ALLY 국면2=true 자리 17,6 영웅 MAGIC_KNIGHT STARLIGHT_KNIGHT 15,6 그림자 760/760 잠김=true
+AP FRIEND 버프 ANKH 용사의 앙크 받는 100→100 주는 100→100.0 속도 1.0 반드시 맞음=true 용사가 아껴 두었던 앙크를 당신의 손에 쥐여 주었습니다.  체력이 다하면 앙크가 부서지며 _최대 체력의 25%로 되살아납니다._ 한 번만 발동합니다.  이 효과는 그가 퇴각한 뒤에도 _어두운 그림자를 처치할 때까지_ 유지됩니다.
+AP COIN 창 info 120x123 화면 667x300 넘침={}
+AP COIN 창 buff 120x73 화면 667x300 넘침={}
+[GAME] ** 용사의 앙크가 부서지며 당신을 일으켜 세웠다!
+AP FRIEND 용사의 앙크: 체력 2250/9000 살아 있음=true 버프 남음=false
+AP   t21 boss=DarkShadow 563+0/760 enemies=0 taken=0 max=0
+   친구 용사 27/800 ALLY 국면2=true 자리 15,8 그림자 398
+[GAME] ++ 용사: "윽... 미안! 내 앙크까지 줬으니까, 꼭 이겨야 해!" 
+[GAME] 용사은(는) 귀환의 주문서를 읽고 성으로 돌아갔다.
+AP FRIEND 퇴각 21턴 그림자 760→398 턴마다 17.238094 버프 씀 기술 {0=10, 1=3, 2=2}
+[GAME] -- 어두운 그림자: "네가 눈을 감은 순간마다 싸운 것은 나였다! 이제 그 몸을 돌려받겠다!" 
+AP   t41 boss=DarkShadow 257+61/760 enemies=0 taken=7 max=7
+   친구 없음 그림자 257
+AP   t61 boss=DarkShadow 180+61/760 enemies=0 taken=11 max=7
+   친구 없음 그림자 180
+AP   t81 boss=DarkShadow 151+33/760 enemies=0 taken=23 max=12
+   친구 없음 그림자 62
+[GAME] -- 어두운 그림자: "...그래. 이제... 네 발로... 걸어라..." 
+[GAME] ++ 그림자가 흩어지고, 닫혔던 성문이 천천히 열렸다. 등 뒤에서는 더 이상 아무 목소리도 들리지 않는다.
+[GAME] 당신은 어두운 그림자을(를) 쓰러뜨렸다.
+AP FRIEND 이김 89턴 없음 턴마다 8.539326 받은 피해 28 가장 큰 12 갇힘 0 기술 {0=10, 1=3, 2=2} 문 열림=true 버프 사라짐=true
+AP FRIEND 결말 글 뜸
+AP COIN 창 ending 120x93 화면 667x300 넘침={}
+AP END p25_friend4 turns=99 taken=28 maxHit=12 dodges=39 trapped=0 events={}
+[GAME] @@ 던전의 1층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+AP START p25_friend4S 화면층=1 level=SewerLevel feel=NONE view=8/8 lvl=28 HT=155 +8
+[GAME] @@ 당신은 왕도로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 성문이 굉음과 함께 닫혔다! 광장 둘레의 궤짝들이 어둠에 이끌려 저절로 쌓이며 돌아갈 길을 막았다!
+[GAME] -- 어두운 그림자: "나를 두고 가겠다고? 여기까지 너를 업고 온 것은 나였는데." 
+[GAME] ++ 용사: "다음에 만나면 내가 이긴다고 했잖아! 그 전에 네가 지면 곤란하다고!" 
+AP FRIEND 나타남 용사 300/1000 ALLY 국면2=true 자리 17,6 영웅 MAGIC_KNIGHT FORM_KNIGHT 15,6 그림자 950/950 잠김=true
+AP FRIEND 버프 ANKH 용사의 앙크 받는 100→100 주는 100→100.0 속도 1.0 반드시 맞음=true 용사가 아껴 두었던 앙크를 당신의 손에 쥐여 주었습니다.  체력이 다하면 앙크가 부서지며 _최대 체력의 25%로 되살아납니다._ 한 번만 발동합니다.  이 효과는 그가 퇴각한 뒤에도 _어두운 그림자를 처치할 때까지_ 유지됩니다.
+AP COIN 창 info 120x123 화면 667x300 넘침={}
+AP COIN 창 buff 120x73 화면 667x300 넘침={}
+[GAME] ** 용사의 앙크가 부서지며 당신을 일으켜 세웠다!
+AP FRIEND 용사의 앙크: 체력 2250/9000 살아 있음=true 버프 남음=false
+AP   t21 boss=DarkShadow 803+0/950 enemies=0 taken=0 max=0
+   친구 용사 120/1000 ALLY 국면2=true 자리 16,10 그림자 793
+[GAME] ++ 용사: "윽... 미안! 내 앙크까지 줬으니까, 꼭 이겨야 해!" 
+[GAME] 용사은(는) 귀환의 주문서를 읽고 성으로 돌아갔다.
+AP FRIEND 퇴각 29턴 그림자 950→650 턴마다 10.344828 버프 씀 기술 {0=13, 1=6, 2=2}
+AP   t41 boss=DarkShadow 618+0/950 enemies=0 taken=0 max=0
+   친구 없음 그림자 530
+[GAME] -- 어두운 그림자: "네가 눈을 감은 순간마다 싸운 것은 나였다! 이제 그 몸을 돌려받겠다!" 
+AP   t61 boss=DarkShadow 421+0/950 enemies=0 taken=21 max=15
+   친구 없음 그림자 421
+AP   t81 boss=DarkShadow 353+0/950 enemies=0 taken=34 max=15
+   친구 없음 그림자 297
+AP   t101 boss=DarkShadow 117+0/950 enemies=0 taken=40 max=15
+   친구 없음 그림자 117
+[GAME] -- 어두운 그림자: "...그래. 이제... 네 발로... 걸어라..." 
+[GAME] ++ 그림자가 흩어지고, 닫혔던 성문이 천천히 열렸다. 등 뒤에서는 더 이상 아무 목소리도 들리지 않는다.
+[GAME] 당신은 어두운 그림자을(를) 쓰러뜨렸다.
+AP FRIEND 이김 114턴 없음 턴마다 8.333333 받은 피해 57 가장 큰 17 갇힘 0 기술 {0=13, 1=6, 2=2} 문 열림=true 버프 사라짐=true
+AP FRIEND 결말 글 뜸
+AP COIN 창 ending 120x93 화면 667x300 넘침={}
+AP END p25_friend4S turns=124 taken=57 maxHit=17 dodges=70 trapped=0 events={}
+[GAME] @@ 던전의 1층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+AP START p25_friend5 화면층=1 level=SewerLevel feel=NONE view=8/8 lvl=28 HT=155 +8
+[GAME] @@ 당신은 왕도로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 성문이 굉음과 함께 닫혔다! 광장 둘레의 궤짝들이 어둠에 이끌려 저절로 쌓이며 돌아갈 길을 막았다!
+[GAME] -- 어두운 그림자: "나를 두고 가겠다고? 여기까지 너를 업고 온 것은 나였는데." 
+[GAME] ++ 성녀: "빛이 저를 이곳으로 돌려보냈습니다. 함께 기도하겠습니다." 
+AP FRIEND 나타남 성녀 204/680 ALLY 국면2=true 자리 17,6 영웅 VAMPIRE TRUE_ANCESTOR 15,6 그림자 760/760 잠김=true
+AP FRIEND 버프 PRAYER 성녀의 기도 받는 100→100 주는 100→100.0 속도 1.0 반드시 맞음=true 10턴 회복 720/9000 성녀의 기도가 따뜻한 빛이 되어 당신을 감싸고 있습니다.  5턴마다 _최대 체력의 4%_를 회복합니다.  이 효과는 그가 퇴각한 뒤에도 _어두운 그림자를 처치할 때까지_ 유지됩니다.
+AP COIN 창 info 120x116 화면 667x300 넘침={}
+AP COIN 창 buff 120x66 화면 667x300 넘침={}
+AP   t21 boss=DarkShadow 565+0/760 enemies=0 taken=27 max=15
+   친구 성녀 136/680 ALLY 국면2=true 자리 17,6 그림자 459
+[GAME] -- 어두운 그림자: "네가 눈을 감은 순간마다 싸운 것은 나였다! 이제 그 몸을 돌려받겠다!" 
+AP   t41 boss=DarkShadow 192+0/760 enemies=0 taken=28 max=15
+   친구 성녀 112/680 ALLY 국면2=true 자리 16,5 그림자 34
+[GAME] ++ 레벨 업! +정확성, +회피, +7 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] -- 어두운 그림자: "...그래. 이제... 네 발로... 걸어라..." 
+[GAME] ++ 그림자가 흩어지고, 닫혔던 성문이 천천히 열렸다. 등 뒤에서는 더 이상 아무 목소리도 들리지 않는다.
+[GAME] ++ 성녀: "보십시오. 빛 아래에 서 있는 것은 분명히 당신입니다." 
+[GAME] 당신은 어두운 그림자을(를) 쓰러뜨렸다.
+AP FRIEND 이김 45턴 곁에 남음 성녀 67/680 ALLY 국면2=true 자리 17,6 턴마다 16.88889 받은 피해 31 가장 큰 15 갇힘 0 기술 {0=18, 1=4, 3=9} 문 열림=true 버프 사라짐=true
+AP FRIEND 이긴 뒤 성녀 67/680 ALLY 국면2=true 자리 16,5 버프=null 자리 바꿈=true
+AP FRIEND 결말 글 뜸
+AP COIN 창 ending 120x93 화면 667x300 넘침={}
+AP END p25_friend5 turns=55 taken=31 maxHit=15 dodges=18 trapped=0 events={}
+[GAME] @@ 던전의 1층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+AP START p25_friend5S 화면층=1 level=SewerLevel feel=NONE view=8/8 lvl=29 HT=216 +8
+[GAME] @@ 당신은 왕도로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 성문이 굉음과 함께 닫혔다! 광장 둘레의 궤짝들이 어둠에 이끌려 저절로 쌓이며 돌아갈 길을 막았다!
+[GAME] -- 어두운 그림자: "나를 두고 가겠다고? 여기까지 너를 업고 온 것은 나였는데." 
+[GAME] ++ 성녀: "빛이 저를 이곳으로 돌려보냈습니다. 함께 기도하겠습니다." 
+AP FRIEND 나타남 성녀 255/850 ALLY 국면2=true 자리 17,6 영웅 VAMPIRE BLOOD_LORD 15,6 그림자 950/950 잠김=true
+AP FRIEND 버프 PRAYER 성녀의 기도 받는 100→100 주는 100→100.0 속도 1.0 반드시 맞음=true 10턴 회복 720/9000 성녀의 기도가 따뜻한 빛이 되어 당신을 감싸고 있습니다.  5턴마다 _최대 체력의 4%_를 회복합니다.  이 효과는 그가 퇴각한 뒤에도 _어두운 그림자를 처치할 때까지_ 유지됩니다.
+AP COIN 창 info 120x116 화면 667x300 넘침={}
+AP COIN 창 buff 120x66 화면 667x300 넘침={}
+AP   t21 boss=Saint 118+0/850 enemies=1 taken=2 max=2
+   친구 성녀 92/850 ALLY 국면2=true 자리 18,5 그림자 699
+[GAME] ++ 성녀: "몸은 물러나지만... 기도는 당신 곁에 남겨 두겠습니다." 
+[GAME] 성녀은(는) 귀환의 주문서를 읽고 성으로 돌아갔다.
+AP FRIEND 퇴각 23턴 그림자 950→685 턴마다 11.521739 버프 성녀의 기도 기술 {0=10, 3=4}
+AP   t41 boss=DarkShadow 595+0/950 enemies=0 taken=2 max=2
+   친구 없음 그림자 524
+[GAME] -- 어두운 그림자: "네가 눈을 감은 순간마다 싸운 것은 나였다! 이제 그 몸을 돌려받겠다!" 
+AP   t61 boss=DarkShadow 357+0/950 enemies=0 taken=2 max=2
+   친구 없음 그림자 357
+AP   t81 boss=DarkShadow 370+0/950 enemies=0 taken=2 max=2
+   친구 없음 그림자 370
+AP   t101 boss=DarkShadow 370+0/950 enemies=0 taken=6 max=4
+   친구 없음 그림자 389
+AP   t121 boss=DarkShadow 328+0/950 enemies=0 taken=6 max=4
+   친구 없음 그림자 249
+AP   t141 boss=DarkShadow 184+0/950 enemies=0 taken=9 max=4
+   친구 없음 그림자 204
+AP   t161 boss=DarkShadow 56+0/950 enemies=0 taken=21 max=12
+   친구 없음 그림자 103
+AP   t181 boss=DarkShadow 73+0/950 enemies=0 taken=32 max=12
+   친구 없음 그림자 72
+AP   t201 boss=DarkShadow 78+0/950 enemies=0 taken=51 max=19
+   친구 없음 그림자 83
+AP   t221 boss=DarkShadow 57+0/950 enemies=0 taken=53 max=19
+[GAME] -- 어두운 그림자: "...그래. 이제... 네 발로... 걸어라..." 
+[GAME] ++ 그림자가 흩어지고, 닫혔던 성문이 천천히 열렸다. 등 뒤에서는 더 이상 아무 목소리도 들리지 않는다.
+[GAME] 당신은 어두운 그림자을(를) 쓰러뜨렸다.
+AP FRIEND 이김 220턴 없음 턴마다 4.318182 받은 피해 53 가장 큰 19 갇힘 0 기술 {0=10, 3=4} 문 열림=true 버프 사라짐=true
+AP FRIEND 결말 글 뜸
+AP COIN 창 ending 120x93 화면 667x300 넘침={}
+AP END p25_friend5S turns=230 taken=53 maxHit=19 dodges=149 trapped=0 events={}
+AP DONE
+AP BUG 교착 위험 | Actor.class ↔ Char
+   차례 스레드: Actor.class을 쥐고 Char
+        Char.onRemove:1403
+        Actor.remove:391
+        Char.destroy:1220
+        Mob.destroy:1106
+        RoyalKnight.vanish:196
+        Champion.act:146
+        Actor.process:323
+        GameScene$3.run:975
+   그리는 스레드: Char을 쥐고 Actor.class
+        Actor.chars:424
+        Char.add:1367
+        Hero.add:2499
+        Buff.attachTo:75
+        Buff.append:164
+        Buff.affect:180
+        Level.seal:708
+        CitadelSquareLevel.seal:189
+        CitadelSquareLevel.occupyCell:175
+        CitadelSquareLevel.raiseShadow:291
+        InvertedDungeon$4.hide:444
+        AutoPlay.friendStep:2469
+        AutoPlay.step:1827
+        AutoPlay.tick:263
+AP BUG 교착 위험 | Char ↔ Actor.class
+   차례 스레드: Char을 쥐고 Actor.class
+        Actor.remove:386
+        Char.remove:1391
+        Hero.remove:2520
+        Buff.detach:85
+        ShieldBuff.detach:58
+        BrokenSeal$WarriorShield.act:340
+        Actor.process:323
+        GameScene$3.run:975
+   그리는 스레드: Actor.class을 쥐고 Char
+        Char.buff:1327
+        InvertedDungeon.factor:231
+        InvertedDungeon.onAdd:314
+        Mob.onAdd:246
+        Actor.add:375
+        Actor.addDelayed:362
+        GameScene.add:1292
+        CitadelSquareLevel.raiseShadow:297
+        InvertedDungeon$4.hide:444
+        AutoPlay.friendStep:2469
+        AutoPlay.step:1827
+        AutoPlay.tick:263
+        AutoPlay.render:174
+        Lwjgl3Window.update:435

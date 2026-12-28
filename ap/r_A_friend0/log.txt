@@ -1,0 +1,295 @@
+[Controllers] added manager for application, 1 managers active
+[GAME] @@ 당신은 던전의 25층으로 올라왔다.
+[GAME] @@ 던전의 1층으로 돌아왔다.
+[GAME] ** 당신은 적들이 어둠 속에서 움직이는 것을 들었다...
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 초보 탐험가 (6레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 능숙한 탐험가 (12레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 베테랑 탐험가 (18레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 마스터 탐험가 (24레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+AP START p25_friend0 화면층=1 level=SewerLevel feel=DARK view=5/5 lvl=28 HT=155 +8
+[GAME] @@ 당신은 왕도로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 성문이 굉음과 함께 닫혔다! 광장 둘레의 궤짝들이 어둠에 이끌려 저절로 쌓이며 돌아갈 길을 막았다!
+[GAME] -- 어두운 그림자: "나를 두고 가겠다고? 여기까지 너를 업고 온 것은 나였는데." 
+[GAME] ++ 황실 기사단장: "등은 보이지 않겠다고 했지. 이번에는 네 등을 지키겠다." 
+AP FRIEND 나타남 황실 기사단장 270/900 ALLY 국면2=true 자리 17,6 영웅 WARRIOR BERSERKER 15,6 그림자 760/760 잠김=true
+AP FRIEND 버프 GUARD 기사단장의 맹세 받는 100→80 주는 100→100.0 속도 1.0 반드시 맞음=true 황실 기사단장이 당신의 등을 지키겠다고 맹세했습니다.  받는 모든 피해가 _20% 감소합니다._  이 효과는 그가 퇴각한 뒤에도 _어두운 그림자를 처치할 때까지_ 유지됩니다.
+AP COIN 창 info 120x119 화면 667x300 넘침={}
+AP COIN 창 buff 120x66 화면 667x300 넘침={}
+AP FRIEND 저장 전 황실 기사단장 214/900 ALLY 국면2=true 자리 15,6 버프 기사단장의 맹세
+[GAME] @@ 당신은 왕도로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+AP FRIEND 저장 뒤 황실 기사단장 214/900 ALLY 국면2=true 자리 15,6 버프 기사단장의 맹세 체력바=true
+[GAME] ** 성문이 굉음과 함께 닫혔다! 광장 둘레의 궤짝들이 어둠에 이끌려 저절로 쌓이며 돌아갈 길을 막았다!
+AP   t21 boss=DarkShadow 723+0/760 enemies=0 taken=8 max=8
+   친구 황실 기사단장 114/900 ALLY 국면2=true 자리 13,5 그림자 613
+AP   t41 boss=DarkShadow 450+33/760 enemies=0 taken=24 max=16
+   친구 황실 기사단장 3/900 ALLY 국면2=true 자리 15,9 그림자 416
+[GAME] -- 어두운 그림자: "네가 눈을 감은 순간마다 싸운 것은 나였다! 이제 그 몸을 돌려받겠다!" 
+[GAME] ++ 황실 기사단장: "...방패가 더는 올라가지 않는군. 나머지는 네게 맡기겠다." 
+[GAME] 황실 기사단장은(는) 귀환의 주문서를 읽고 성으로 돌아갔다.
+AP FRIEND 퇴각 42턴 그림자 760→380 턴마다 9.047619 버프 기사단장의 맹세 기술 {0=6, 1=11, 2=6}
+AP   t61 boss=DarkShadow 301+32/760 enemies=0 taken=33 max=16
+   친구 없음 그림자 288
+AP   t81 boss=DarkShadow 263+0/760 enemies=0 taken=33 max=16
+   친구 없음 그림자 263
+AP   t101 boss=DarkShadow 232+0/760 enemies=0 taken=33 max=16
+   친구 없음 그림자 208
+AP   t121 boss=DarkShadow 147+24/760 enemies=0 taken=43 max=16
+   친구 없음 그림자 137
+AP   t141 boss=DarkShadow 130+27/760 enemies=0 taken=43 max=16
+   친구 없음 그림자 130
+AP   t161 boss=DarkShadow 116+23/760 enemies=0 taken=43 max=16
+   친구 없음 그림자 46
+[GAME] -- 어두운 그림자: "...그래. 이제... 네 발로... 걸어라..." 
+[GAME] ++ 그림자가 흩어지고, 닫혔던 성문이 천천히 열렸다. 등 뒤에서는 더 이상 아무 목소리도 들리지 않는다.
+[GAME] 당신은 어두운 그림자을(를) 쓰러뜨렸다.
+AP FRIEND 이김 171턴 없음 턴마다 4.4444447 받은 피해 45 가장 큰 16 갇힘 0 기술 {0=6, 1=11, 2=6} 문 열림=true 버프 사라짐=true
+AP COIN 창 ending 120x93 화면 667x300 넘침={}
+AP COIN 창 ending_p 120x117 화면 338x750 넘침={}
+AP COIN 창 buff_p 120x85 화면 338x750 넘침={}
+AP COIN 창 info_p 120x133 화면 338x750 넘침={}
+AP END p25_friend0 turns=185 taken=45 maxHit=16 dodges=103 trapped=0 events={}
+[GAME] @@ 던전의 1층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 당신은 적들이 어둠 속에서 움직이는 것을 들었다...
+AP START p25_friend0S 화면층=1 level=SewerLevel feel=DARK view=5/5 lvl=28 HT=155 +8
+[GAME] @@ 당신은 왕도로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 성문이 굉음과 함께 닫혔다! 광장 둘레의 궤짝들이 어둠에 이끌려 저절로 쌓이며 돌아갈 길을 막았다!
+[GAME] -- 어두운 그림자: "나를 두고 가겠다고? 여기까지 너를 업고 온 것은 나였는데." 
+[GAME] ++ 황실 기사단장: "등은 보이지 않겠다고 했지. 이번에는 네 등을 지키겠다." 
+AP FRIEND 나타남 황실 기사단장 338/1125 ALLY 국면2=true 자리 17,6 영웅 WARRIOR GLADIATOR 15,6 그림자 950/950 잠김=true
+AP FRIEND 버프 GUARD 기사단장의 맹세 받는 100→80 주는 100→100.0 속도 1.0 반드시 맞음=true 황실 기사단장이 당신의 등을 지키겠다고 맹세했습니다.  받는 모든 피해가 _20% 감소합니다._  이 효과는 그가 퇴각한 뒤에도 _어두운 그림자를 처치할 때까지_ 유지됩니다.
+AP COIN 창 info 120x119 화면 667x300 넘침={}
+AP COIN 창 buff 120x66 화면 667x300 넘침={}
+AP FRIEND 저장 전 황실 기사단장 278/1125 ALLY 국면2=true 자리 16,6 버프 기사단장의 맹세
+[GAME] @@ 당신은 왕도로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+AP FRIEND 저장 뒤 황실 기사단장 278/1125 ALLY 국면2=true 자리 16,6 버프 기사단장의 맹세 체력바=true
+[GAME] ** 성문이 굉음과 함께 닫혔다! 광장 둘레의 궤짝들이 어둠에 이끌려 저절로 쌓이며 돌아갈 길을 막았다!
+AP   t21 boss=RoyalCommander 180+0/1125 enemies=1 taken=0 max=0
+   친구 황실 기사단장 110/1125 ALLY 국면2=true 자리 17,6 그림자 913
+[GAME] ++ 2 연속 명중!
+[GAME] ++ 3 연속 명중!
+[GAME] ++ 4 연속 명중!
+AP   t41 boss=RoyalCommander 64+0/1125 enemies=1 taken=9 max=9
+   친구 황실 기사단장 64/1125 ALLY 국면2=true 자리 17,10 그림자 720
+[GAME] ++ 2 연속 명중!
+[GAME] ++ 3 연속 명중!
+[GAME] ++ 4 연속 명중!
+[GAME] ++ 5 연속 명중!
+[GAME] ++ 6 연속 명중!
+[GAME] ++ 황실 기사단장: "...방패가 더는 올라가지 않는군. 나머지는 네게 맡기겠다." 
+[GAME] 황실 기사단장은(는) 귀환의 주문서를 읽고 성으로 돌아갔다.
+AP FRIEND 퇴각 47턴 그림자 950→515 턴마다 9.25532 버프 기사단장의 맹세 기술 {0=2, 1=18, 2=6}
+AP   t61 boss=DarkShadow 515+29/950 enemies=0 taken=24 max=15
+[GAME] -- 어두운 그림자: "네가 눈을 감은 순간마다 싸운 것은 나였다! 이제 그 몸을 돌려받겠다!" 
+[GAME] ++ 2 연속 명중!
+   친구 없음 그림자 475
+[GAME] ++ 2 연속 명중!
+[GAME] ++ 3 연속 명중!
+[GAME] ++ 4 연속 명중!
+AP   t81 boss=DarkShadow 393+33/950 enemies=0 taken=27 max=15
+[GAME] ++ 5 연속 명중!
+[GAME] ++ 6 연속 명중!
+   친구 없음 그림자 332
+[GAME] ++ 2 연속 명중!
+[GAME] ++ 3 연속 명중!
+AP   t101 boss=DarkShadow 160+0/950 enemies=0 taken=41 max=15
+   친구 없음 그림자 120
+[GAME] ++ 2 연속 명중!
+AP   t121 boss=DarkShadow 25+30/950 enemies=0 taken=41 max=15
+   친구 없음 그림자 10
+[GAME] -- 어두운 그림자: "...그래. 이제... 네 발로... 걸어라..." 
+[GAME] ++ 그림자가 흩어지고, 닫혔던 성문이 천천히 열렸다. 등 뒤에서는 더 이상 아무 목소리도 들리지 않는다.
+[GAME] 당신은 어두운 그림자을(를) 쓰러뜨렸다.
+[GAME] ++ 2 연속 명중!
+AP FRIEND 이김 125턴 없음 턴마다 7.6 받은 피해 41 가장 큰 15 갇힘 0 기술 {0=2, 1=18, 2=6} 문 열림=true 버프 사라짐=true
+AP COIN 창 ending 120x93 화면 667x300 넘침={}
+AP COIN 창 ending_p 120x117 화면 338x750 넘침={}
+AP COIN 창 buff_p 120x85 화면 338x750 넘침={}
+AP COIN 창 info_p 120x133 화면 338x750 넘침={}
+AP END p25_friend0S turns=139 taken=41 maxHit=15 dodges=75 trapped=0 events={}
+[GAME] @@ 던전의 1층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 당신은 적들이 어둠 속에서 움직이는 것을 들었다...
+AP START p25_friend1 화면층=1 level=SewerLevel feel=DARK view=5/5 lvl=28 HT=155 +8
+[GAME] @@ 당신은 왕도로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 성문이 굉음과 함께 닫혔다! 광장 둘레의 궤짝들이 어둠에 이끌려 저절로 쌓이며 돌아갈 길을 막았다!
+[GAME] -- 어두운 그림자: "나를 두고 가겠다고? 여기까지 너를 업고 온 것은 나였는데." 
+[GAME] ++ 마탑 대마법사: "기록할 것이 하나 더 늘었군. 마탑의 마력을 빌려주겠네." 
+AP FRIEND 나타남 마탑 대마법사 168/560 ALLY 국면2=true 자리 17,6 영웅 MAGE FIRE_SCHOOL 15,6 그림자 760/760 잠김=true
+AP FRIEND 버프 MANA 마탑의 지원 받는 100→100 주는 100→100.0 속도 1.0 반드시 맞음=true 마나 68→91/128 마탑에서 끌어온 마력이 당신에게 흘러들고 있습니다.  마나가 _3배 빠르게_ 회복되고, 모든 마법 막대가 _10턴마다 1씩_ 추가로 충전됩니다.  이 효과는 그가 퇴각한 뒤에도 _어두운 그림자를 처치할 때까지_ 유지됩니다.
+AP COIN 창 info 120x116 화면 667x300 넘침={}
+AP COIN 창 buff 120x73 화면 667x300 넘침={}
+AP   t21 boss=DarkShadow 593+0/760 enemies=0 taken=0 max=0
+   친구 마탑 대마법사 16/560 ALLY 국면2=true 자리 17,6 그림자 457
+[GAME] -- 어두운 그림자: "네가 눈을 감은 순간마다 싸운 것은 나였다! 이제 그 몸을 돌려받겠다!" 
+[GAME] ++ 마탑 대마법사: "마력이 또 바닥났군. 결과는 나중에 들려주게." 
+[GAME] 마탑 대마법사은(는) 귀환의 주문서를 읽고 성으로 돌아갔다.
+AP FRIEND 퇴각 26턴 그림자 760→380 턴마다 14.615385 버프 마탑의 지원 기술 {0=4, 1=4, 3=4, 5=7}
+AP   t41 boss=DarkShadow 380+0/760 enemies=0 taken=12 max=12
+   친구 없음 그림자 355
+AP   t61 boss=DarkShadow 290+0/760 enemies=0 taken=27 max=15
+   친구 없음 그림자 290
+AP   t81 boss=DarkShadow 224+0/760 enemies=0 taken=29 max=15
+   친구 없음 그림자 224
+AP   t101 boss=DarkShadow 142+0/760 enemies=0 taken=29 max=15
+   친구 없음 그림자 142
+AP   t121 boss=DarkShadow 112+0/760 enemies=0 taken=32 max=15
+   친구 없음 그림자 112
+AP   t141 boss=DarkShadow 112+0/760 enemies=0 taken=32 max=15
+   친구 없음 그림자 90
+AP   t161 boss=DarkShadow 21+0/760 enemies=0 taken=43 max=15
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] -- 어두운 그림자: "...그래. 이제... 네 발로... 걸어라..." 
+[GAME] ++ 그림자가 흩어지고, 닫혔던 성문이 천천히 열렸다. 등 뒤에서는 더 이상 아무 목소리도 들리지 않는다.
+[GAME] 당신은 어두운 그림자을(를) 쓰러뜨렸다.
+AP FRIEND 이김 158턴 없음 턴마다 4.810127 받은 피해 43 가장 큰 15 갇힘 0 기술 {0=4, 1=4, 3=4, 5=7} 문 열림=true 버프 사라짐=true
+AP FRIEND 결말 글 뜸
+AP COIN 창 ending 120x93 화면 667x300 넘침={}
+AP END p25_friend1 turns=168 taken=43 maxHit=15 dodges=107 trapped=0 events={}
+[GAME] @@ 던전의 1층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 당신은 물이 흐르는 소리를 들었다.
+AP START p25_friend1S 화면층=1 level=SewerLevel feel=WATER view=8/8 lvl=29 HT=160 +8
+[GAME] @@ 당신은 왕도로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 성문이 굉음과 함께 닫혔다! 광장 둘레의 궤짝들이 어둠에 이끌려 저절로 쌓이며 돌아갈 길을 막았다!
+[GAME] -- 어두운 그림자: "나를 두고 가겠다고? 여기까지 너를 업고 온 것은 나였는데." 
+[GAME] ++ 마탑 대마법사: "기록할 것이 하나 더 늘었군. 마탑의 마력을 빌려주겠네." 
+AP FRIEND 나타남 마탑 대마법사 210/700 ALLY 국면2=true 자리 17,6 영웅 MAGE ICE_SCHOOL 15,6 그림자 950/950 잠김=true
+AP FRIEND 버프 MANA 마탑의 지원 받는 100→100 주는 100→100.0 속도 1.0 반드시 맞음=true 마나 72→96/132 마탑에서 끌어온 마력이 당신에게 흘러들고 있습니다.  마나가 _3배 빠르게_ 회복되고, 모든 마법 막대가 _10턴마다 1씩_ 추가로 충전됩니다.  이 효과는 그가 퇴각한 뒤에도 _어두운 그림자를 처치할 때까지_ 유지됩니다.
+AP COIN 창 info 120x116 화면 667x300 넘침={}
+AP COIN 창 buff 120x73 화면 667x300 넘침={}
+AP   t21 boss=TowerArchmage 174+0/700 enemies=1 taken=0 max=0
+   친구 마탑 대마법사 136/700 ALLY 국면2=true 자리 17,6 그림자 802
+AP   t41 boss=TowerArchmage 59+0/700 enemies=1 taken=0 max=0
+   친구 마탑 대마법사 59/700 ALLY 국면2=true 자리 17,7 그림자 584
+[GAME] -- 어두운 그림자: "네가 눈을 감은 순간마다 싸운 것은 나였다! 이제 그 몸을 돌려받겠다!" 
+AP   t61 boss=TowerArchmage 24+0/700 enemies=1 taken=0 max=0
+   친구 마탑 대마법사 24/700 ALLY 국면2=true 자리 15,8 그림자 433
+[GAME] ++ 마탑 대마법사: "마력이 또 바닥났군. 결과는 나중에 들려주게." 
+[GAME] 마탑 대마법사은(는) 귀환의 주문서를 읽고 성으로 돌아갔다.
+AP FRIEND 퇴각 63턴 그림자 950→433 턴마다 8.206349 버프 마탑의 지원 기술 {0=7, 1=10, 2=2, 3=4, 5=20}
+AP   t81 boss=DarkShadow 292+0/950 enemies=0 taken=8 max=8
+   친구 없음 그림자 292
+AP   t101 boss=DarkShadow 174+0/950 enemies=0 taken=8 max=8
+   친구 없음 그림자 140
+AP   t121 boss=DarkShadow 36+0/950 enemies=0 taken=29 max=21
+[GAME] -- 어두운 그림자: "...그래. 이제... 네 발로... 걸어라..." 
+[GAME] ++ 그림자가 흩어지고, 닫혔던 성문이 천천히 열렸다. 등 뒤에서는 더 이상 아무 목소리도 들리지 않는다.
+[GAME] 당신은 어두운 그림자을(를) 쓰러뜨렸다.
+AP FRIEND 이김 120턴 없음 턴마다 7.9166665 받은 피해 29 가장 큰 21 갇힘 0 기술 {0=7, 1=10, 2=2, 3=4, 5=20} 문 열림=true 버프 사라짐=true
+AP FRIEND 결말 글 뜸
+AP COIN 창 ending 120x93 화면 667x300 넘침={}
+AP END p25_friend1S turns=130 taken=29 maxHit=21 dodges=71 trapped=0 events={}
+AP DONE
+AP BUG 교착 위험 | Actor.class ↔ Char
+   차례 스레드: Actor.class을 쥐고 Char
+        Char.onRemove:1403
+        Actor.remove:391
+        Char.destroy:1220
+        Mob.destroy:1106
+        RoyalKnight.vanish:196
+        Champion.act:146
+        RoyalCommander.act:70
+        Actor.process:323
+        GameScene$3.run:975
+   그리는 스레드: Char을 쥐고 Actor.class
+        Actor.chars:424
+        Char.add:1367
+        Hero.add:2499
+        Buff.attachTo:75
+        Buff.append:164
+        Buff.affect:180
+        Level.seal:708
+        CitadelSquareLevel.seal:189
+        CitadelSquareLevel.occupyCell:175
+        CitadelSquareLevel.raiseShadow:291
+        InvertedDungeon$4.hide:444
+        AutoPlay.friendStep:2469
+        AutoPlay.step:1827
+        AutoPlay.tick:263
+AP BUG 교착 위험 | Char ↔ Actor.class
+   차례 스레드: Char을 쥐고 Actor.class
+        Actor.remove:386
+        Char.remove:1391
+        Hero.remove:2520
+        Buff.detach:85
+        ShieldBuff.detach:58
+        BrokenSeal$WarriorShield.act:340
+        Actor.process:323
+        GameScene$3.run:975
+   그리는 스레드: Actor.class을 쥐고 Char
+        Char.buff:1327
+        InvertedDungeon.factor:231
+        InvertedDungeon.onAdd:314
+        Mob.onAdd:246
+        Actor.add:375
+        Actor.addDelayed:362
+        GameScene.add:1292
+        CitadelSquareLevel.raiseShadow:297
+        InvertedDungeon$4.hide:444
+        AutoPlay.friendStep:2469
+        AutoPlay.step:1827
+        AutoPlay.tick:263
+        AutoPlay.render:174
+        Lwjgl3Window.update:435

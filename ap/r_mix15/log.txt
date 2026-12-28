@@ -1,0 +1,2936 @@
+AP FUZZ mix:15:3 씨앗 527471498 6.0분
+[Controllers] added manager for application, 1 managers active
+AP 이름 없는 아이템(건너뜀) HolyLance$HolyLanceVFX
+AP 이름 없는 아이템(건너뜀) GnollGeomancer$Boulder
+AP 그림 없는 몹(건너뜀) DirectableAlly
+AP 이름 없는 아이템(건너뜀) WandOfRegrowth$Dewcatcher$Seed
+AP 이름 없는 아이템(건너뜀) WandOfRegrowth$Seedpod$Seed
+AP 종류 아이템 669 몹 320 버프 421
+AP 판 1 VAMPIRE 어나더 도전 512
+[GAME] @@ You climb to floor 25 of the dungeon.
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge unlocked: Novice Adventurer (Reach level 6).
+[GAME] @@ You return to floor 8 of the dungeon.
+AP 모드 아이템 374 원작 295
+[GAME] ** You are bleeding!
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] It is nothing like the picture, but nothing beats it at three in the morning.
+[GAME] A hidden warping trap activates!
+[GAME] @@ Badge unlocked: Novice Score Chaser (End a run with a score of 5000 or higher).
+[GAME] -- Python killed you...
+AP 판 2 VAMPIRE 어나더 도전 0
+[GAME] @@ You descend to floor 1 of the dungeon.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Novice Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge unlocked: Adept Adventurer (Reach level 12).
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge unlocked: Expert Adventurer (Reach level 18).
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge unlocked: Master Adventurer (Reach level 24).
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge unlocked: Grandmaster Adventurer (Reach level 30).
+[GAME] ++ The mask disintegrates as its power flows into you!
+[GAME] ++ The crown glows brightly and then disintegrates as your armor transforms!
+[GAME] @@ You return to floor 23 of the dungeon.
+[GAME] ** You can hear enemies moving in the darkness.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] @@ You return to floor 23 of the dungeon.
+[GAME] ** You can hear enemies moving in the darkness.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] @@ Badge unlocked: Novice Researcher (Fill in 40 catalog entries in your journal).
+[GAME] ** You catch fire!
+[GAME] Crisp outside, juicy inside. You give yourself a round of applause!
+[GAME] You defeated gnoll archer.
+[GAME] @@ Badge unlocked: Duelist Unlocked! (Unlock the Duelist by equipping a tier 2 or higher weapon with no strength penalty).
+[GAME] ** You are crippled!
+[GAME] ++ Your cloak grows stronger!
+[GAME] ** That chest is a mimic!
+[GAME] @@ Badge unlocked: Novice Monster Hunter (Defeat 10 enemies in one game).
+[GAME] ++ Your cloak grows stronger!
+[GAME] Smooth and nutty. You feel energized!
+[GAME] The scroll forms mirror images of you.
+[GAME] Salty and chewy!
+[GAME] ** You noticed something.
+[GAME] Smoky flavor fills your mouth!
+[GAME] Salty and chewy!
+[GAME] You hear something die in the distance.
+[GAME] You hear something die in the distance.
+[GAME] @@ You return to floor 23 of the dungeon.
+[GAME] ** You can hear enemies moving in the darkness.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] Sweet and fizzy, it snaps you awake!
+[GAME] Click! A bright beam cuts through the darkness.
+[GAME] ** You are bleeding!
+[GAME] Sweet and fizzy, it snaps you awake!
+[GAME] @@ You return to floor 23 of the dungeon.
+[GAME] ** You can hear enemies moving in the darkness.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] ** Tools can only be thrown at allies.
+[GAME] @@ Badge unlocked: Novice Enchanter (Acquire an item of level 3 or higher).
+[GAME] ** You are bleeding!
+[GAME] ** You can't move!
+[GAME] ** There is no enemy to pierce.
+[GAME] Plump grapes pop in your mouth!
+[GAME] ** You feel weakened!
+[GAME] @@ You return to floor 18 of the dungeon.
+[GAME] ** Your steps echo across the dungeon.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] @@ Badge unlocked: Adept Researcher (Fill in 80 catalog entries in your journal).
+[GAME] Sweet rice grains at the bottom. Filling!
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] ** You can't move!
+[GAME] Sweet rice grains at the bottom. Filling!
+[GAME] @@ Badge unlocked: Novice Gourmet (Eat food 10 times in one game).
+[GAME] ** You are bleeding!
+[GAME] @@ Badge unlocked: Expert Enchanter (Acquire an item of level 9 or higher).
+[GAME] Chewy and savory, dipped in salt.
+[GAME] ** There is no enemy to pierce.
+[GAME] You defeated horned rabbit.
+[GAME] Sweet rice grains at the bottom. Filling!
+[GAME] -- Sad Ghost: "Good luck..." 
+[GAME] You defeated void slime.
+[GAME] Sweet rice grains at the bottom. Filling!
+[GAME] @@ You return to floor 18 of the dungeon.
+[GAME] ** Your steps echo across the dungeon.
+[GAME] ** You sense a deadly presence.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] You pop them one at a time. Your fingertips tingle.
+[GAME] ** There is no enemy to pierce.
+[GAME] You pop them one at a time. Your fingertips tingle.
+[GAME] ** You catch fire!
+[GAME] -- Your grip involuntarily tightens around the weapon.
+[GAME] ** You catch fire!
+[GAME] 330 gold vanishes into the device.
+[GAME] ** You can't remove a cursed item!
+[GAME] You defeated hermit crab.
+[GAME] You hear something die in the distance.
+[GAME] ** It is still cooling down. (244 turns left)
+[GAME] A hidden burning trap activates!
+[GAME] ** You catch fire!
+[GAME] -- Ambitious Imp: "Psst, True Ancestor!" 
+[GAME] You hear something die in the distance.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] You defeated boulder spirit.
+[GAME] ** You catch fire!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** There is no enemy to pierce.
+[GAME] Bitter! Your foggy head clears as if by magic.
+[GAME] ** You are blinded!
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] Bitter! Your foggy head clears as if by magic.
+[GAME] @@ Badge unlocked: Adept Monster Hunter (Defeat 50 enemies in one game).
+[GAME] Hahaha! Laughing eases your nerves.
+[GAME] ** There is no enemy to pierce.
+[GAME] ++ Your weapon glows in the darkness!
+[GAME] ** There is no enemy to pierce.
+[GAME] -- Sad Ghost: "Good luck..." 
+[GAME] Your eyes feel cool, and everything comes into sharp focus.
+[GAME] ++ Your armor glows in the darkness!
+[GAME] You quickly lick the side that is melting.
+[GAME] The scroll forms mirror images of you.
+[GAME] It melts in your mouth. Your feet leave the ground!
+[GAME] It melts in your mouth. Your feet leave the ground!
+[GAME] @@ Badge unlocked: Adept Gourmet (Eat food 20 times in one game).
+[GAME] You quickly lick the side that is melting.
+[GAME] The scroll forms mirror images of you.
+[GAME] ** You can't remove a cursed item!
+[GAME] The chill reaches your nose. You are wide awake!
+[GAME] ** The dungeon isn't on this map.
+[GAME] ** There is no enemy to pierce.
+[GAME] ** The ripper demon prepares to leap!
+[GAME] ** You can't remove a cursed item!
+[GAME] You defeated ripper demon.
+[GAME] The chill reaches your nose. You are wide awake!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** There is no enemy to pierce.
+[GAME] You defeated spiderling.
+[GAME] You defeated fiddler crab.
+[GAME] Bubble, bubble... You finish the stew down to the last drop!
+[GAME] You tear off the legs one at a time. You feel eyes on you.
+[GAME] You hear something die in the distance.
+[GAME] ** Salamander is exhausted and returns to the spirit realm.
+[GAME] You defeated stone soldier.
+[GAME] Bubble, bubble... You finish the stew down to the last drop!
+[GAME] You tear off the legs one at a time. You feel eyes on you.
+[GAME] ** The ankh explodes with life-giving energy!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] The snappy sausage hits the spot!
+[GAME] You defeated gnoll javelin captain.
+[GAME] The snappy sausage hits the spot!
+[GAME] @@ You return to floor 18 of the dungeon.
+[GAME] ** Your steps echo across the dungeon.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] @@ You return to floor 18 of the dungeon.
+[GAME] ** Your steps echo across the dungeon.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] @@ You return to floor 18 of the dungeon.
+[GAME] ** Your steps echo across the dungeon.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] ** You are poisoned!
+[GAME] You defeated mushling.
+[GAME] You defeated fetid rat.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You are paralysed!
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] ** You can't remove a cursed item!
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The gnoll lands a vicious blow with the tip of its spear!
+[GAME] -- The gnoll lands a vicious blow with the tip of its spear!
+[GAME] ** You can't remove a cursed item!
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The gnoll lands a vicious blow with the tip of its spear!
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The gnoll lands a vicious blow with the tip of its spear!
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The gnoll lands a vicious blow with the tip of its spear!
+[GAME] -- The gnoll lands a vicious blow with the tip of its spear!
+[GAME] -- The gnoll lands a vicious blow with the tip of its spear!
+[GAME] -- The gnoll lands a vicious blow with the tip of its spear!
+[GAME] You dunk the churro deep in the chocolate!
+[GAME] @@ Badge unlocked: Expert Gourmet (Eat food 30 times in one game).
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] You dunk the churro deep in the chocolate!
+[GAME] You pick them off one by one with a toothpick!
+[GAME] You defeated mushroom knight.
+[GAME] ** You are crippled!
+[GAME] ** You are paralysed!
+[GAME] ** You are crippled!
+[GAME] ** You feel weakened!
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] You defeated cockatrice.
+[GAME] ** You are crippled!
+[GAME] @@ You return to floor 18 of the dungeon.
+[GAME] ** Your steps echo across the dungeon.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] @@ You return to floor 3 of the dungeon.
+[GAME] ** The ground seems especially treacherous here.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] You dunk them deep in the cheese!
+[GAME] ** You feel fragile!
+[GAME] ** You are poisoned!
+[GAME] ** You have been hexed!
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] In a blink of an eye you were teleported to another location of the level.
+[GAME] You defeated sewer crab.
+[GAME] ** You feel energetic!
+[GAME] ++ Your cloak grows stronger!
+[GAME] You defeated Silphina the Storm Archer.
+[GAME] ** You are poisoned!
+[GAME] @@ Badge unlocked: Expert Researcher (Fill in 160 catalog entries in your journal).
+[GAME] Chewy! You get sauce all over your mouth.
+[GAME] ** You are poisoned!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You have been hexed!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You are poisoned!
+[GAME] You defeated fungal sentry.
+[GAME] ** You can't remove a cursed item!
+[GAME] You defeated shadow slime.
+[GAME] Sticky! The caramel clings to your molars.
+[GAME] ** You are bleeding!
+[GAME] ** You can't move!
+[GAME] @@ You return to floor 3 of the dungeon.
+[GAME] ** The ground seems especially treacherous here.
+[GAME] ** You sense a deadly presence.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] @@ You return to floor 3 of the dungeon.
+[GAME] ** The ground seems especially treacherous here.
+[GAME] ** You sense a deadly presence.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] @@ You return to floor 23 of the dungeon.
+[GAME] ** You can hear enemies moving in the darkness.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] @@ Badge unlocked: Expert Monster Hunter (Defeat 100 enemies in one game).
+[GAME] ** You can't remove a cursed item!
+[GAME] The scroll forms mirror images of you.
+[GAME] You blow on it and take a sweet bite.
+[GAME] The scroll forms mirror images of you.
+[GAME] A hidden summoning trap activates!
+[GAME] You go for the head first. You feel bouncy.
+[GAME] You are too healthy, and resist the urge to sleep.
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] You defeated frog knight.
+[GAME] You defeated firefly spirit.
+[GAME] ** You feel weakened!
+[GAME] ** You noticed something.
+[GAME] ** You feel weakened!
+[GAME] You defeated magitech construct.
+[GAME] @@ You return to floor 23 of the dungeon.
+[GAME] ** You can hear enemies moving in the darkness.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] ++ Your cloak grows stronger!
+[GAME] ** The ankh explodes with life-giving energy!
+[GAME] You twirl the pasta around your fork. You forgot and threw away the pasta water.
+[GAME] You twirl the pasta around your fork. You forgot and threw away the pasta water.
+[GAME] ** You have been hexed!
+[GAME] ** The armor does not have enough charge to use its special power!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] You defeated Lunaris the Starlight Witch.
+[GAME] Crisp and tangy. Your mouth feels refreshed.
+[GAME] @@ Badge unlocked: Master Gourmet (Eat food 40 times in one game).
+[GAME] Fwump! You open the umbrella. You feel like you could jump from anywhere.
+[GAME] You picked up: obsidian statuette.
+[GAME] -- Sad Ghost: "Tired... for now..." 
+[GAME] You hear something die in the distance.
+[GAME] Crisp and tangy. Your mouth feels refreshed.
+[GAME] You devote yourself to peeling the thinnest strand possible.
+[GAME] You defeated vampire bat.
+[GAME] You defeated gnoll exile.
+[GAME] You devote yourself to peeling the thinnest strand possible.
+[GAME] You hear something die in the distance.
+[GAME] @@ You return to floor 23 of the dungeon.
+[GAME] ** You can hear enemies moving in the darkness.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] ** You can't remove a cursed item!
+[GAME] You nearly snap the spoon while unfolding it. A hearty cup!
+[GAME] You hear something die in the distance.
+[GAME] ** You can't remove a cursed item!
+[GAME] You nearly snap the spoon while unfolding it. A hearty cup!
+[GAME] ** You can't remove a cursed item!
+[GAME] @@ You return to floor 23 of the dungeon.
+[GAME] ** You can hear enemies moving in the darkness.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] @@ You return to floor 18 of the dungeon.
+[GAME] ** Your steps echo across the dungeon.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] You hear something die in the distance.
+[GAME] ++ The pact ends, and the crazy thief turns into 1 1-star crystal(s) of time and space.
+[GAME] You defeated lantern firefly.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] ** The ankh explodes with life-giving energy!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You need to hold the bow first.
+[GAME] ** You can't remove a cursed item!
+[GAME] You open it up and spread the cream evenly.
+[GAME] ** You are crippled!
+[GAME] ** You noticed something.
+[GAME] You defeated volcano slime.
+[GAME] ** You catch fire!
+[GAME] You open it up and spread the cream evenly.
+[GAME] ** You are crippled!
+[GAME] You hear something die in the distance.
+[GAME] Gulp. It is gone in a single sip.
+[GAME] You devote yourself to peeling the thinnest strand possible.
+[GAME] You defeated blue slime.
+[GAME] You defeated drake whelp.
+[GAME] You devote yourself to peeling the thinnest strand possible.
+[GAME] @@ Badge unlocked: Grandmaster Gourmet (Eat food 50 times in one game).
+[GAME] Gulp. It is gone in a single sip.
+[GAME] ** You are poisoned!
+[GAME] ++ The pact ends, and the mushroom knight turns into 1 1-star crystal(s) of time and space.
+[GAME] Crispy outside, sweet and steaming inside!
+[GAME] ** You are poisoned!
+[GAME] A surge of energy courses through your body, invigorating your wands!
+[GAME] ** You can't move!
+[GAME] ++ Your wounds begin to close.
+[GAME] ** You are poisoned!
+[GAME] You eat it all yourself, cap included. Brain freeze!
+[GAME] ** You can't move!
+[GAME] You defeated starlight firefly.
+[GAME] You defeated minotaur.
+[GAME] ++ Your wounds begin to close.
+[GAME] -- The armor constricts around you painfully.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You catch fire!
+[GAME] ** You are crippled!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** The fire consumes your offering and grows stronger.
+[GAME] You defeated Fenrir.
+[GAME] ** You can't remove a cursed item!
+[GAME] Rich... incredibly rich. You may never need to eat again.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] You defeated albino rat.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You noticed something.
+[GAME] @@ You return to floor 18 of the dungeon.
+[GAME] ** Your steps echo across the dungeon.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] ** You can't remove a cursed item!
+[GAME] @@ You return to floor 18 of the dungeon.
+[GAME] ** Your steps echo across the dungeon.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] @@ You return to floor 18 of the dungeon.
+[GAME] ** Your steps echo across the dungeon.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] ** The backlash of your last stand prevents you from drinking this. (199 turns)
+[GAME] ++ Your tome grows stronger!
+[GAME] A hidden blazing trap activates!
+[GAME] ** You catch fire!
+[GAME] Crunch! Crumbs all over your clothes.
+[GAME] ** You catch fire!
+[GAME] Crunch! Crumbs all over your clothes.
+[GAME] ** You are bleeding!
+[GAME] @@ You return to floor 18 of the dungeon.
+[GAME] ** Your steps echo across the dungeon.
+[GAME] ** You sense a deadly presence.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You are melting!
+[GAME] ++ You shape the ether clay into a Runic Blade.
+[GAME] -- The elemental is charging up!
+[GAME] You defeated newborn fire elemental.
+[GAME] ** You are charmed!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You are melting!
+[GAME] You do not know how to work with these oils.
+[GAME] ** You are charmed!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't move!
+[GAME] ** You are bleeding!
+[GAME] ** You can't remove a cursed item!
+[GAME] You hear something die in the distance.
+[GAME] You blow on it and take a sweet bite.
+[GAME] The scroll forms mirror images of you.
+[GAME] ** A protective film envelops you!
+[GAME] You defeated flame slime.
+[GAME] You feel uncommon freshness in the air.
+[GAME] The scroll forms mirror images of you.
+[GAME] @@ You return to floor 18 of the dungeon.
+[GAME] ** Your steps echo across the dungeon.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] @@ You return to floor 27 of the dungeon.
+[GAME] ** Beyond the torn space, the corridors of the prison stretch on. Violet rifts shimmer in the cracks of the walls.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] -- Prison Guard: "Get over here!" 
+[GAME] ** You are crippled!
+[GAME] ** You feel fragile!
+[GAME] ** You can't remove a cursed item!
+[GAME] You hear something die in the distance.
+[GAME] ** You can't remove a cursed item!
+[GAME] ++ You attach the blood knot to the eroded crossbow.
+[GAME] ** You feel fragile!
+[GAME] ++ You attach the blood knot to the kinetic great dragon blade.
+[GAME] Crack! You feel the strength return to your jaw.
+[GAME] @@ You return to floor 27 of the dungeon.
+[GAME] ** Beyond the torn space, the corridors of the prison stretch on. Violet rifts shimmer in the cracks of the walls.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You catch fire!
+[GAME] You defeated blue slime.
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ** You can't remove a cursed item!
+[GAME] 465 gold vanishes into the device.
+[GAME] ** You catch fire!
+[GAME] You fall into a deep magical sleep.
+[GAME] ** You can't remove a cursed item!
+[GAME] You defeated Lunaris the Starlight Witch.
+[GAME] You hear something die in the distance.
+[GAME] ** You catch fire!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You are poisoned!
+[GAME] That food tasted ok.
+[GAME] ** You are poisoned!
+[GAME] ** You catch fire!
+[GAME] That food tasted delicious!
+[GAME] That food tasted delicious!
+[GAME] ** You are crippled!
+[GAME] It is nothing like the picture, but nothing beats it at three in the morning.
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] You defeated stone golem.
+[GAME] It is nothing like the picture, but nothing beats it at three in the morning.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** That chest is a mimic!
+[GAME] ** You have been hexed!
+[GAME] You dunk them deep in the cheese!
+[GAME] You hear something die in the distance.
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ** You can't remove a cursed item!
+[GAME] @@ You return to floor 27 of the dungeon.
+[GAME] ** Beyond the torn space, the corridors of the prison stretch on. Violet rifts shimmer in the cracks of the walls.
+[GAME] ** You sense a deadly presence.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] You hear something die in the distance.
+[GAME] ** You can't remove a cursed item!
+[GAME] A sip of broth warms you right through.
+[GAME] ** You can't remove a cursed item!
+[GAME] A sip of broth warms you right through.
+[GAME] ** You can't remove a cursed item!
+[GAME] @@ Badge unlocked: Rogue Unlocked! (Unlock the Rogue by performing 10 surprise attacks in one game).
+[GAME] ** You noticed something.
+[GAME] ** You feel weakened!
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] Sweet juice runs down to your wrists!
+[GAME] -- Giant slime killed you...
+[GAME] @@ You materialize somewhere on floor 27.
+[GAME] ** Beyond the torn space, the corridors of the prison stretch on. Violet rifts shimmer in the cracks of the walls.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] You defeated Fenrir.
+AP BUG 자국 | 퀵슬롯에 없는 물건 CloakOfShadows
+   뜻 
+   층 27/0 ShatteredDimensionLevel 도전 0 영웅 VAMPIRE/TRUE_ANCESTOR/HeartPierce lv32 HP237/237 ready=true
+   앞 동작
+      버프 Foresight → Hero
+      버프 Weakness → Hero
+      아이템 ErodedKatana +0 THROW
+      칸 고름 1354
+      누름 GiantSlime@1314
+      아이템 ModernFoods$Mango +0 EAT
+      죽음
+      창 WndResurrect [Resurrection ¶ As you perish you can feel your ankh guiding ]
+      단추 WndResurrect > ItemSlot ErodedCrossbow
+      창 WndBag [Select an Item ¶ ]
+      단추 WndBag > InventorySlot ModernFoods$Mango
+      창 WndResurrect [Resurrection ¶ As you perish you can feel your ankh guiding ]
+      단추 WndResurrect > ItemSlot ModernFoods$Mango
+      창 WndBag [Select an Item ¶ ]
+      뒤로 WndBag
+      창 WndResurrect [Resurrection ¶ As you perish you can feel your ankh guiding ]
+      단추 WndResurrect > ItemSlot ClockworkArmor
+      창 WndBag [Select an Item ¶ ]
+      단추 WndBag > InventorySlot ModernFoods$Mango
+      창 WndResurrect [Resurrection ¶ As you perish you can feel your ankh guiding ]
+      단추 WndResurrect > Preserve these items
+      창 WndResurrect$3$1 [Missing Items ¶ You haven't selected two items. Are you sure]
+      단추 WndResurrect$3$1 > No, let me reconsider
+      창 WndResurrect [Resurrection ¶ As you perish you can feel your ankh guiding ]
+      단추 WndResurrect > ItemSlot ModernFoods$Mango
+      창 WndBag [Select an Item ¶ ]
+      단추 WndBag > InventorySlot ErodedCrossbow
+      창 WndResurrect [Resurrection ¶ As you perish you can feel your ankh guiding ]
+      단추 WndResurrect > Preserve these items
+      창 WndResurrect$3$1 [Missing Items ¶ You haven't selected two items. Are you sure]
+      단추 WndResurrect$3$1 > No, let me reconsider
+      창 WndResurrect [Resurrection ¶ As you perish you can feel your ankh guiding ]
+      뒤로 WndResurrect
+      단추 WndResurrect > Preserve these items
+      창 WndResurrect$3$1 [Missing Items ¶ You haven't selected two items. Are you sure]
+      단추 WndResurrect$3$1 > Yes, I'm sure
+      나타남 SummonMob$Fenrir@299
+      누름 SummonMob$Fenrir@299
+      누름 SummonMob$Fenrir@299
+      쉼
+      걸음 336
+      누름 SummonMob$Fenrir@336
+      쉼
+      나타남 DragonNestMobs$BoneDragon@300
+AP    그림 bug1 자국 | 퀵슬롯에 없는 물건 CloakOfShadows
+AP BUG 자국 | 퀵슬롯에 없는 물건 Waterskin
+   뜻 
+   층 27/0 ShatteredDimensionLevel 도전 0 영웅 VAMPIRE/TRUE_ANCESTOR/HeartPierce lv32 HP237/237 ready=true
+   앞 동작
+      버프 Foresight → Hero
+      버프 Weakness → Hero
+      아이템 ErodedKatana +0 THROW
+      칸 고름 1354
+      누름 GiantSlime@1314
+      아이템 ModernFoods$Mango +0 EAT
+      죽음
+      창 WndResurrect [Resurrection ¶ As you perish you can feel your ankh guiding ]
+      단추 WndResurrect > ItemSlot ErodedCrossbow
+      창 WndBag [Select an Item ¶ ]
+      단추 WndBag > InventorySlot ModernFoods$Mango
+      창 WndResurrect [Resurrection ¶ As you perish you can feel your ankh guiding ]
+      단추 WndResurrect > ItemSlot ModernFoods$Mango
+      창 WndBag [Select an Item ¶ ]
+      뒤로 WndBag
+      창 WndResurrect [Resurrection ¶ As you perish you can feel your ankh guiding ]
+      단추 WndResurrect > ItemSlot ClockworkArmor
+      창 WndBag [Select an Item ¶ ]
+      단추 WndBag > InventorySlot ModernFoods$Mango
+      창 WndResurrect [Resurrection ¶ As you perish you can feel your ankh guiding ]
+      단추 WndResurrect > Preserve these items
+      창 WndResurrect$3$1 [Missing Items ¶ You haven't selected two items. Are you sure]
+      단추 WndResurrect$3$1 > No, let me reconsider
+      창 WndResurrect [Resurrection ¶ As you perish you can feel your ankh guiding ]
+      단추 WndResurrect > ItemSlot ModernFoods$Mango
+      창 WndBag [Select an Item ¶ ]
+      단추 WndBag > InventorySlot ErodedCrossbow
+      창 WndResurrect [Resurrection ¶ As you perish you can feel your ankh guiding ]
+      단추 WndResurrect > Preserve these items
+      창 WndResurrect$3$1 [Missing Items ¶ You haven't selected two items. Are you sure]
+      단추 WndResurrect$3$1 > No, let me reconsider
+      창 WndResurrect [Resurrection ¶ As you perish you can feel your ankh guiding ]
+      뒤로 WndResurrect
+      단추 WndResurrect > Preserve these items
+      창 WndResurrect$3$1 [Missing Items ¶ You haven't selected two items. Are you sure]
+      단추 WndResurrect$3$1 > Yes, I'm sure
+      나타남 SummonMob$Fenrir@299
+      누름 SummonMob$Fenrir@299
+      누름 SummonMob$Fenrir@299
+      쉼
+      걸음 336
+      누름 SummonMob$Fenrir@336
+      쉼
+      나타남 DragonNestMobs$BoneDragon@300
+AP    그림 bug2 자국 | 퀵슬롯에 없는 물건 Waterskin
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] You find yourself scanning the area as you eat.
+[GAME] You hear something die in the distance.
+[GAME] ** You feel fragile!
+[GAME] ** You are melting!
+[GAME] You defeated lantern firefly.
+[GAME] You find yourself scanning the area as you eat.
+[GAME] You pop them one at a time. Your fingertips tingle.
+[GAME] Spicy! So spicy! You feel like you could breathe fire!
+[GAME] Spicy! So spicy! You feel like you could breathe fire!
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] @@ You come to your senses in the middle of a bright, noisy city of glass and stone. Shop signs glow all along the street. This must be the modern world. The _jeweler_ just across the street looks like a place to exchange your gold for local money.
+[GAME] @@ You return to floor 27 of the dungeon.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] @@ You return to floor 27 of the dungeon.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] You defeated Garon the Dragonslayer.
+[GAME] @@ You return to floor 27 of the dungeon.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] @@ You return to floor 27 of the dungeon.
+[GAME] ** Beyond the torn space, the corridors of the prison stretch on. Violet rifts shimmer in the cracks of the walls.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] Pop! Ouch, hot! The juice mixes with the salty bacon.
+[GAME] You defeated moonlit rabbit.
+[GAME] @@ You return to floor 27 of the dungeon.
+[GAME] ** Beyond the torn space, the corridors of the prison stretch on. Violet rifts shimmer in the cracks of the walls.
+[GAME] ** You sense a deadly presence.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] @@ You return to floor 18 of the dungeon.
+[GAME] ** Your steps echo across the dungeon.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] You hear something die in the distance.
+[GAME] ** You are blinded!
+[GAME] Click! A bright beam cuts through the darkness.
+[GAME] You hear something die in the distance.
+[GAME] That food tasted delicious!
+[GAME] You defeated ice crystal slime.
+[GAME] You picked up: blooming flail.
+[GAME] ** You feel fragile!
+[GAME] You hear something die in the distance.
+[GAME] ** You feel weakened!
+[GAME] You defeated shadow slime.
+[GAME] You defeated abyssal slime.
+[GAME] You hear something die in the distance.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ++ The freed vampire bat rushes at the gnolls!
+[GAME] ** You feel weakened!
+[GAME] ** You have been hexed!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] The cheese stretches as long as your arm!
+[GAME] ** You are poisoned!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You are melting!
+[GAME] ** You have been hexed!
+[GAME] You hear something die in the distance.
+[GAME] ** You catch fire!
+[GAME] ++ 6! Jackpot! Gold pours out and you gain 2 platinum chips!
+[GAME] Bitter and smooth. Your mind clears.
+[GAME] Smoky flavor fills your mouth!
+[GAME] Smoky flavor fills your mouth!
+[GAME] ++ 2! You feel a little better.
+[GAME] @@ You return to floor 18 of the dungeon.
+[GAME] ** Your steps echo across the dungeon.
+[GAME] ** You sense a deadly presence.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] You pick them off one by one with a toothpick!
+[GAME] @@ Badge unlocked: Huntress Unlocked! (Unlock the Huntress by hitting enemies with thrown weapons 10 times in one game).
+[GAME] ** You catch fire!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] Sticky! The caramel clings to your molars.
+[GAME] ++ You attach the whetstone shard to the eroded crossbow.
+[GAME] ** You are blinded!
+[GAME] ** You can't remove a cursed item!
+[GAME] ++ You attach the whetstone shard to the sword.
+[GAME] A hidden frost trap activates!
+[GAME] That food tasted delicious!
+[GAME] Everything around you suddenly freezes.
+[GAME] You play the corn like a harmonica.
+[GAME] @@ You return to floor 18 of the dungeon.
+[GAME] ** Your steps echo across the dungeon.
+[GAME] ** You sense a deadly presence.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] ** You are charmed!
+[GAME] ** You are charmed!
+[GAME] You play the corn like a harmonica.
+[GAME] ** You are charmed!
+[GAME] @@ Badge unlocked: Master Monster Hunter (Defeat 250 enemies in one game).
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You are melting!
+[GAME] You feed them in one after another without stopping.
+[GAME] ** You have been hexed!
+[GAME] You feed them in one after another without stopping.
+[GAME] ** You can't remove a cursed item!
+[GAME] Smoky flavor fills your mouth!
+[GAME] ** This weapon already has that charm.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You are poisoned!
+[GAME] -- Rat King: "I'm not sleeping!" 
+[GAME] ++ You attach the blood knot to the eroded flail.
+[GAME] @@ You return to floor 18 of the dungeon.
+[GAME] ** Your steps echo across the dungeon.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] ** You have been hexed!
+[GAME] ** You are poisoned!
+[GAME] ** You are poisoned!
+[GAME] Slurp... The fried tofu releases all the broth it was holding.
+[GAME] ** You are paralysed!
+[GAME] You defeated skeleton.
+[GAME] Crunch! Your mouth feels refreshed.
+[GAME] Everything around you suddenly freezes.
+[GAME] ** You are poisoned!
+[GAME] You defeated animated statue.
+[GAME] Crunch! Your mouth feels refreshed.
+[GAME] ** You are poisoned!
+[GAME] @@ You return to floor 18 of the dungeon.
+[GAME] ** Your steps echo across the dungeon.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] @@ You return to floor 18 of the dungeon.
+[GAME] ** Your steps echo across the dungeon.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] ** You can't remove a cursed item!
+[GAME] A surge of energy courses through your body, invigorating your wands!
+[GAME] A surge of energy courses through your body, invigorating your wands!
+[GAME] You hear something die in the distance.
+[GAME] @@ You return to floor 23 of the dungeon.
+[GAME] ** You can hear enemies moving in the darkness.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] ** You are crippled!
+[GAME] You hear something die in the distance.
+[GAME] You hear something die in the distance.
+[GAME] You hear something die in the distance.
+[GAME] ++ The pact ends, and the mud golem turns into 1 1-star crystal(s) of time and space.
+[GAME] You defeated mud golem.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] You see your hands turn invisible!
+[GAME] You see your hands turn invisible!
+[GAME] @@ You return to floor 23 of the dungeon.
+[GAME] ** You can hear enemies moving in the darkness.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] ** The mini ankh shatters and brings you back!
+AP 판 3 VAMPIRE 어나더 도전 16
+[GAME] @@ You descend to floor 1 of the dungeon.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Novice Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Adept Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Expert Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Master Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Grandmaster Adventurer.
+[GAME] ++ The mask disintegrates as its power flows into you!
+[GAME] ++ The crown glows brightly and then disintegrates as your armor transforms!
+[GAME] @@ You return to floor 27 of the dungeon.
+[GAME] ** You hear water splashing around you.
+[GAME] ** Beyond the torn space, the corridors of the prison stretch on. Violet rifts shimmer in the cracks of the walls.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] @@ Badge unlocked: Well Equipped (Fill in one catalog entry for every type of equipment item in your journal).
+[GAME] Salty and chewy!
+[GAME] ++ The power of the true ancestor awakens! Crown skills open in the crimson grail.
+[GAME] ** You feel weakened!
+[GAME] Salty and chewy!
+[GAME] @@ You return to floor 27 of the dungeon.
+[GAME] ** You hear water splashing around you.
+[GAME] ** Beyond the torn space, the corridors of the prison stretch on. Violet rifts shimmer in the cracks of the walls.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] ** You feel weakened!
+[GAME] The scroll forms mirror images of you.
+[GAME] The scroll forms mirror images of you.
+[GAME] ** You are charmed!
+[GAME] You hear something die in the distance.
+[GAME] You hear something die in the distance.
+[GAME] ++ Apple! Your steps feel lighter.
+[GAME] You close your eyes and pick one...
+[GAME] That food tasted delicious!
+[GAME] That food tasted delicious!
+[GAME] @@ You return to floor 3 of the dungeon.
+[GAME] ** The atmosphere hints that this floor hides many secrets.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] @@ Badge endorsed: Novice Monster Hunter.
+[GAME] Is it bread or pizza? It is gone before you can decide.
+[GAME] ** You are blinded!
+[GAME] You defeated Astrea the Sword Saint.
+[GAME] ** You can't read a scroll while blinded.
+[GAME] @@ Badge endorsed: Novice Enchanter.
+[GAME] -- Guard Captain: "Get over here!" 
+[GAME] ** You are crippled!
+[GAME] ** You feel fragile!
+[GAME] You defeated Lunaris the Starlight Witch.
+[GAME] ** You are crippled!
+[GAME] Slurp! You feel like you could breathe fire!
+[GAME] You start with the chicken sticking out of the bun.
+[GAME] ** You catch fire!
+[GAME] ++ Newfound strength surges through your body, you now have 26 strength!
+[GAME] @@ Badge unlocked: Grandmaster Bodybuilder (Reach 20 base points of strength).
+[GAME] ** You are crippled!
+[GAME] ** Scroll of foresight burns up!
+[GAME] ** You are paralysed!
+[GAME] ** You are crippled!
+[GAME] ** You catch fire!
+[GAME] @@ Badge endorsed: Adept Enchanter.
+[GAME] ++ Newfound strength surges through your body, you now have 27 strength!
+[GAME] You start with the chicken sticking out of the bun.
+[GAME] ** Exotic scroll of LAGUZ burns up!
+[GAME] @@ You return to floor 13 of the dungeon.
+[GAME] ** The ground seems especially treacherous here.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] ** You are poisoned!
+[GAME] You see your hands turn invisible!
+[GAME] ++ Your item glows with a cleansing light, and a malevolent energy disperses!
+[GAME] ** You are poisoned!
+[GAME] Is it bread or pizza? It is gone before you can decide.
+[GAME] @@ Badge endorsed: Novice Gourmet.
+[GAME] ++ Your item glows with a cleansing light, and a malevolent energy disperses!
+[GAME] @@ You return to floor 13 of the dungeon.
+[GAME] ** The ground seems especially treacherous here.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] Chewy! But it is no match for the food stall.
+[GAME] You defeated Garon the Dragonslayer.
+[GAME] ** You are melting!
+[GAME] Chewy! But it is no match for the food stall.
+[GAME] Crunch! The sharp scallions cut right through the grease.
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] Crunch! The sharp scallions cut right through the grease.
+[GAME] ** You catch fire!
+[GAME] @@ You return to floor 13 of the dungeon.
+[GAME] ** The ground seems especially treacherous here.
+[GAME] ** You sense a deadly presence.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] @@ You return to floor 8 of the dungeon.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] ** Scroll of foresight burns up!
+[GAME] @@ Badge unlocked: Master Researcher (Fill in 320 catalog entries in your journal).
+[GAME] Crunch! Juice runs down your chin.
+[GAME] ** You noticed something.
+[GAME] You scoop it carefully without mixing. This is the right way.
+[GAME] Bubble, bubble... You finish the stew down to the last drop!
+[GAME] @@ You return to floor 8 of the dungeon.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] You defeated Barkan the Bulwark.
+[GAME] Bubble, bubble... You finish the stew down to the last drop!
+[GAME] Crunch! Juice runs down your chin.
+[GAME] @@ You return to floor 8 of the dungeon.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] @@ You return to floor 23 of the dungeon.
+[GAME] ** This dungeon floor seems unusually large.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] ** You noticed something.
+[GAME] @@ Badge endorsed: Adept Monster Hunter.
+[GAME] Powerful magical energy erupts from the scroll!
+[GAME] ** You are blinded!
+[GAME] ** You feel weakened!
+[GAME] ** You catch fire!
+[GAME] @@ You return to floor 23 of the dungeon.
+[GAME] ** This dungeon floor seems unusually large.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] ** Scroll of remove curse burns up!
+[GAME] You hear something die in the distance.
+[GAME] ** Scroll of remove curse burns up!
+[GAME] ** You catch fire!
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] ** You feel fragile!
+[GAME] ** Scroll of remove curse burns up!
+[GAME] Huff, huff... You split the bun and let the steam out as you eat.
+[GAME] @@ Badge endorsed: Adept Gourmet.
+[GAME] ** Scroll of foresight burns up!
+[GAME] ** You feel energetic!
+[GAME] It melts on your tongue. You feel so much better!
+[GAME] ** You catch fire!
+[GAME] 168 gold vanishes into the device.
+[GAME] @@ You return to floor 23 of the dungeon.
+[GAME] ** This dungeon floor seems unusually large.
+[GAME] ** You sense a deadly presence.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] The scroll forms mirror images of you.
+[GAME] The scroll forms mirror images of you.
+[GAME] ** You catch fire!
+[GAME] ** Scroll of mirror image burns up!
+[GAME] ** Scroll of remove curse burns up!
+[GAME] Peeling them is half the fun.
+[GAME] ** You are poisoned!
+[GAME] ++ 4! Your steps quicken.
+[GAME] ** You can't move!
+[GAME] @@ Badge unlocked: Big Game Hunter (Fill in ten catalog entries for rare enemies in your journal).
+[GAME] @@ Badge endorsed: Expert Enchanter.
+[GAME] ++ The pact ends, and the prism bat turns into 1 1-star crystal(s) of time and space.
+[GAME] The scroll forms mirror images of you.
+[GAME] ** You are poisoned!
+[GAME] ** You are bleeding!
+[GAME] You defeated earth elemental.
+[GAME] You finish the whole thing in no time! You feel sturdy.
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] ** You are poisoned!
+[GAME] 112 gold vanishes into the device.
+[GAME] You defeated mountain turtle.
+[GAME] ** You feel energetic!
+[GAME] ** You can only use this inside the cinema screening hall.
+[GAME] ** You are poisoned!
+[GAME] @@ You return to floor 23 of the dungeon.
+[GAME] ** This dungeon floor seems unusually large.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] Crisp outside, juicy inside. You give yourself a round of applause!
+[GAME] ** You are poisoned!
+[GAME] Sour! You squeeze your eyes shut and open them again.
+[GAME] ** You catch fire!
+[GAME] ** Blizzard brew freezes!
+[GAME] ** You are charmed!
+[GAME] ** You are charmed!
+[GAME] ** Blizzard brew freezes!
+[GAME] ** You are charmed!
+[GAME] ** You are charmed!
+[GAME] ** You are charmed!
+[GAME] Smoky flavor fills your mouth!
+[GAME] ** You catch fire!
+[GAME] ** You are charmed!
+[GAME] ** You are charmed!
+[GAME] Smoky flavor fills your mouth!
+[GAME] @@ You return to floor 23 of the dungeon.
+[GAME] ** This dungeon floor seems unusually large.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] ** You are charmed!
+[GAME] ** You are paralysed!
+[GAME] ** You are charmed!
+[GAME] ** You are charmed by that enemy and can't attack them.
+[GAME] ** You are charmed by that enemy and can't attack them.
+[GAME] ** You are charmed by that enemy and can't attack them.
+[GAME] ** The armor does not have enough charge to use its special power!
+[GAME] Spicy! So spicy! You feel like you could breathe fire!
+[GAME] You hear something die in the distance.
+[GAME] Spicy! So spicy! You feel like you could breathe fire!
+[GAME] ** You are crippled!
+[GAME] ++ The power of the true ancestor awakens! Crown skills open in the crimson grail.
+[GAME] 112 gold vanishes into the device.
+[GAME] You dunk the churro deep in the chocolate!
+[GAME] @@ Badge endorsed: Expert Gourmet.
+[GAME] @@ You return to floor 23 of the dungeon.
+[GAME] ** This dungeon floor seems unusually large.
+[GAME] ** You sense a deadly presence.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] ** The ghoul gnoll falls... but it is still twitching.
+[GAME] It tingles all the way up your nose! Your mind clears.
+[GAME] You defeated elder treant.
+[GAME] Wholesome and filling. Even your hands feel warm.
+[GAME] ** You are charmed!
+[GAME] ** You are charmed!
+[GAME] It tingles all the way up your nose! Your mind clears.
+[GAME] ** You are charmed!
+[GAME] Wholesome and filling. Even your hands feel warm.
+[GAME] Everything around you suddenly freezes.
+[GAME] Hahaha! Laughing eases your nerves.
+[GAME] -- Guard Captain: "Get over here!" 
+[GAME] ** You are crippled!
+[GAME] ** You are charmed!
+[GAME] The dotted one is meat. You picked right this time!
+[GAME] ** You have been hexed!
+[GAME] A hidden summoning trap activates!
+[GAME] @@ Badge unlocked: Zapped (Die to an enemy's magical attack).
+[GAME] @@ Badge unlocked: Adept Score Chaser (End a run with a score of 25,000 or higher).
+[GAME] -- The deathgaze killed you...
+AP 판 4 VAMPIRE 어나더 도전 128
+[GAME] @@ You descend to floor 1 of the dungeon.
+[GAME] ** You sense a deadly presence.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Novice Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Adept Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Expert Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Master Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Grandmaster Adventurer.
+[GAME] ++ The mask disintegrates as its power flows into you!
+[GAME] ++ The crown glows brightly and then disintegrates as your armor transforms!
+[GAME] @@ You return to floor 18 of the dungeon.
+[GAME] ** You sense a deadly presence.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] @@ Badge endorsed: Novice Monster Hunter.
+[GAME] ** You have no mana for this potion to restore.
+[GAME] Refreshing! You spit the seeds as far as you can.
+[GAME] ** You feel fragile!
+[GAME] ++ Strength surges through you!
+[GAME] That food tasted delicious!
+[GAME] ** The thief stole dried rose from you!
+[GAME] ** You are blinded!
+[GAME] ** You are poisoned!
+[GAME] ** You are crippled!
+[GAME] Refreshing! You spit the seeds as far as you can.
+[GAME] @@ You return to floor 18 of the dungeon.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+AP BUG 저장 어긋남 | 이어 하기 가방 RatSkull
+   뜻 앞 [on, making them appear far more often.  Typically this trinket will make rare exotic enemies _2x_ as likely to appear. The skull is only half as effective at at] 뒤 [on, making them appear far more often.  At its current level this trinket will make rare exotic enemies _2x_ as likely to appear. The skull is only half as effe]
+   층 18/0 CityLevel 도전 128 영웅 VAMPIRE/TRUE_ANCESTOR/HeartPierce lv30 HP165/223 ready=true
+   앞 동작
+      단추 WndSummonBook > 0
+      창 WndTitledMessage [A crystal of tangled time and space, left behind by an unsum]
+      뒤로 WndTitledMessage
+      창 WndSummonBook [Grimoire ¶ Out 0/2 · stats +0% ¶ 0 summons ¶ All ¶ 5 ¶ 4 ¶ 3]
+      단추 WndSummonBook > Cell
+      뒤로 WndSummonBook
+      아이템 FocusTonic +0 DRINK
+      빙의 ScrapGnoll
+      타락 ScrapGnoll
+      쉼
+      바쁜 중에 칸 누름
+      쉼
+      바쁜 중에 칸 누름
+      누름 ScrapGnoll@1014
+      쉼
+      쉼
+      바쁜 중에 칸 누름
+      쉼
+      쉼
+      쉼
+      쉼
+      쉼
+      옮겨 섬 618 지형 29
+      쉼
+      쉼
+      ══ 겹침 Watermelon PlatinumSteak ManaPotion
+      나타남 Shaman$BlueShaman@647
+      나타남 RotHeart@781
+      나타남 Bandit@583
+      아이템 ManaPotion +0 DRINK
+      아이템 Watermelon +0 EAT
+      바쁜 중에 칸 누름
+      버프 Doom → Hero
+      버프 Adrenaline → Hero
+      갑옷 능력 HeartPierce
+      칸 고름 -1
+      아이템 PlatinumSteak +0 EAT
+      나타남 SummonMob$DarkElf@647
+      나타남 CrystalGuardian@614
+      나타남 CrystalVeinMobs$CrystalRedShaman@717
+      나타남 CrystalVeinMobs$CrystalSpinner@649
+      아이템 Watermelon +0 EAT
+      바쁜 중에 칸 누름
+      저장하고 이어 하기
+AP    그림 bug3 저장 어긋남 | 이어 하기 가방 RatSkull
+[GAME] You hear something die in the distance.
+[GAME] -- The thief gets away with your dried rose!
+[GAME] ++ Your cloak grows stronger!
+[GAME] ** You sense a deadly presence.
+[GAME] ++ Your weapon becomes easier to wield!
+[GAME] -- Sad Ghost: "Tired... for now..." 
+[GAME] You hear something die in the distance.
+[GAME] You hear something die in the distance.
+[GAME] ++ Your weapon becomes easier to wield!
+[GAME] ++ Your cloak grows stronger!
+[GAME] You defeated fairy queen.
+[GAME] ** The ankh explodes with life-giving energy!
+[GAME] You feel refreshed all the way through!
+[GAME] You hear something die in the distance.
+[GAME] ** There is no enemy to pierce.
+[GAME] A hidden summoning trap activates!
+[GAME] @@ Badge endorsed: Adept Enchanter.
+[GAME] ** There is no enemy to pierce.
+[GAME] You defeated thunderhorn rabbit.
+[GAME] You hear something die in the distance.
+[GAME] ** There is no enemy to pierce.
+[GAME] Wholesome and filling. Even your hands feel warm.
+[GAME] ++ Your cloak grows stronger!
+[GAME] Wholesome and filling. Even your hands feel warm.
+[GAME] @@ You return to floor 18 of the dungeon.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] You leave exactly three spoonfuls of water. Perfect!
+[GAME] ++ Your cloak grows stronger!
+[GAME] ** The thief stole knight's longsword from you!
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] ** You are crippled!
+[GAME] -- The thief gets away with your knight's longsword!
+[GAME] ** There is no enemy to pierce.
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] @@ You return to floor 18 of the dungeon.
+[GAME] ** You sense a deadly presence.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] @@ You return to floor 18 of the dungeon.
+[GAME] ** You sense a deadly presence.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] You do not know how to work with these oils.
+[GAME] You hear something die in the distance.
+[GAME] You defeated earth elemental.
+[GAME] You do not know how to work with these oils.
+[GAME] Sausage, rice cake, sausage, rice cake... good to the end.
+[GAME] You defeated tormented spirit.
+[GAME] Click! A bright beam cuts through the darkness.
+[GAME] @@ You return to floor 27 of the dungeon.
+[GAME] ** The smell of vegetation is thick in the air.
+[GAME] ** Beyond the torn space, the corridors of the prison stretch on. Violet rifts shimmer in the cracks of the walls.
+[GAME] ** You sense a deadly presence.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] ** You can make nothing of the formulae in this book.
+[GAME] In a blink of an eye you were teleported to another location of the level.
+[GAME] ** There is no enemy to pierce.
+[GAME] ** You noticed something.
+[GAME] A cool, tingling feeling loosens your muscles!
+[GAME] You defeated fairy.
+[GAME] @@ You return to floor 3 of the dungeon.
+[GAME] ** You sense a deadly presence.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] @@ You return to floor 3 of the dungeon.
+[GAME] ** You sense a deadly presence.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] @@ You return to floor 13 of the dungeon.
+[GAME] ** You sense a deadly presence.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] ** You are paralysed!
+[GAME] You defeated rock golem.
+[GAME] You defeated helmed slime.
+[GAME] @@ Badge endorsed: Adept Monster Hunter.
+[GAME] The chill reaches your nose. You are wide awake!
+[GAME] ++ You affix the seal to your armor!
+[GAME] The chill reaches your nose. You are wide awake!
+[GAME] @@ Badge endorsed: Novice Gourmet.
+[GAME] You float into the air!
+[GAME] Powerful magical energy erupts from the scroll!
+[GAME] ** You feel weakened!
+[GAME] ** You are blinded!
+[GAME] ** There is no enemy to pierce.
+[GAME] ** There is nothing to teleport there.
+[GAME] @@ You return to floor 13 of the dungeon.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] You are now aware of the level layout.
+[GAME] You are now aware of the level layout.
+[GAME] @@ You return to floor 13 of the dungeon.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] @@ You return to floor 13 of the dungeon.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] You defeated lesser earth spirit.
+[GAME] You hear something die in the distance.
+[GAME] The fizzing liquid burns all the way down!
+[GAME] ++ Your heart starts pounding!
+[GAME] The fizzing liquid burns all the way down!
+[GAME] ++ Your heart starts pounding!
+[GAME] ** You feel fragile!
+[GAME] ** You catch fire!
+[GAME] -- Sad Ghost: "Good luck..." 
+[GAME] ++ You shape the ether clay into a Battle Axe.
+[GAME] You defeated cave spinner.
+[GAME] ++ You shape the ether clay into a Round Shield.
+[GAME] ** You feel weakened!
+[GAME] ** You feel fragile!
+[GAME] ** The rush fades, and your whole body feels heavy...
+[GAME] @@ You return to floor 8 of the dungeon.
+[GAME] ** You sense a deadly presence.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] You hear something die in the distance.
+[GAME] You hear something die in the distance.
+[GAME] The clear broth settles your stomach, and the room stops spinning.
+[GAME] It melts in your mouth. Your feet leave the ground!
+[GAME] You defeated marsupial rat.
+[GAME] You see your hands turn invisible!
+[GAME] You defeated kobold captain.
+[GAME] It melts in your mouth. Your feet leave the ground!
+[GAME] The clear broth settles your stomach, and the room stops spinning.
+[GAME] You see your hands turn invisible!
+[GAME] ** The ankh explodes with life-giving energy!
+[GAME] -- The artifact painfully binds itself to you.
+[GAME] ** The armor does not have enough charge to use its special power!
+[GAME] ** You can't remove a cursed item!
+[GAME] ++ 4! Your steps quicken.
+[GAME] ** Your equipment feels weaker!
+[GAME] ** The armor does not have enough charge to use its special power!
+[GAME] ** You can't remove a cursed item!
+[GAME] A hidden toxic gas trap activates!
+[GAME] ** You are blinded!
+[GAME] ** You are poisoned!
+[GAME] ++ Your wounds begin to close.
+[GAME] ++ Your wounds begin to close.
+[GAME] You crack an egg on your forehead and peel it.
+[GAME] ** You are crippled!
+[GAME] @@ You return to floor 8 of the dungeon.
+[GAME] ** You sense a deadly presence.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] ** You can't remove a cursed item!
+[GAME] Chew, chew... A familiar taste. Your fighting spirit rises!
+[GAME] Gulp. It is gone in a single sip.
+[GAME] @@ You return to floor 8 of the dungeon.
+[GAME] ** You sense a deadly presence.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] ** You are crippled!
+[GAME] Gulp. It is gone in a single sip.
+[GAME] @@ Badge endorsed: Adept Gourmet.
+[GAME] ** You can't remove a cursed item!
+[GAME] You see your hands turn invisible!
+[GAME] ** You sense a deadly presence.
+[GAME] @@ You return to floor 13 of the dungeon.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] The scroll forms mirror images of you.
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ** There is no enemy to pierce.
+[GAME] ** The wyvern takes a deep breath!
+[GAME] ** You catch fire!
+[GAME] ** The wyvern takes a deep breath!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] The scroll forms mirror images of you.
+[GAME] ** Scroll of mirror image burns up!
+[GAME] ** The wyvern takes a deep breath!
+[GAME] ** You catch fire!
+[GAME] ** There is no enemy to pierce.
+[GAME] You defeated flame slime.
+[GAME] -- Your grip involuntarily tightens around the weapon.
+[GAME] ** You can't remove a cursed item!
+[GAME] Crisp outside, juicy inside. You give yourself a round of applause!
+[GAME] You defeated tormented spirit.
+[GAME] Crisp outside, juicy inside. You give yourself a round of applause!
+[GAME] ** You are bleeding!
+[GAME] ** You can't remove a cursed item!
+[GAME] Crack! You feel the strength return to your jaw.
+[GAME] ++ Your wounds begin to close.
+[GAME] ** You are blinded!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You catch fire!
+[GAME] Crack! You feel the strength return to your jaw.
+[GAME] ++ Your wounds begin to close.
+[GAME] ** You are bleeding!
+[GAME] ** You can't remove a cursed item!
+[GAME] @@ You return to floor 13 of the dungeon.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] You hear something die in the distance.
+[GAME] -- Sad Ghost: "I will return..." 
+[GAME] ** That chest is a mimic!
+[GAME] You pick out the pieces with the most caramel first.
+[GAME] -- Sad Ghost: "I will return..." 
+[GAME] ** You have been hexed!
+[GAME] -- The crystal mimic has escaped!
+[GAME] @@ Badge endorsed: Expert Enchanter.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You are crippled!
+[GAME] ** You can't remove a cursed item!
+[GAME] @@ Badge endorsed: Expert Monster Hunter.
+[GAME] ** You can't remove a cursed item!
+[GAME] @@ You return to floor 27 of the dungeon.
+[GAME] ** The smell of vegetation is thick in the air.
+[GAME] ** Beyond the torn space, the corridors of the prison stretch on. Violet rifts shimmer in the cracks of the walls.
+[GAME] ** You sense a deadly presence.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] -- Sad Ghost: "I will return..." 
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] ** You noticed something.
+[GAME] You see your hands turn invisible!
+[GAME] You apply ointment to the burns.
+[GAME] You see your hands turn invisible!
+[GAME] ** The mini ankh shatters and brings you back!
+[GAME] ** You can't remove a cursed item!
+[GAME] ++ You attach the executioner's ribbon to the annoying Royal Flush.
+[GAME] @@ You return to floor 13 of the dungeon.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] You start with the tail. Custard oozes out!
+[GAME] You hear something die in the distance.
+[GAME] Mix, mix! You finish every last grain!
+[GAME] You hear something die in the distance.
+[GAME] @@ You return to floor 13 of the dungeon.
+[GAME] ** You sense a deadly presence.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] You start with the tail. Custard oozes out!
+[GAME] That food tasted ok.
+[GAME] ** Sylph is exhausted and returns to the spirit realm.
+AP 겹쳐 본 짝 381 묶음 158
+AP END 시간 판 4 동작 3294 저장 49 한 일 {갑옷 CrimsonCrown=1, 갑옷 HeartPierce=2, 갑옷 능력=25, 겹침 쓰기=639, 공격·말 걸기=642, 되살아남=7, 옮겨 섬=55, 이동=25, 작게 맞춘 창 WndArcanaPick 세로 2.75/3=4, 작게 맞춘 창 WndCrystalMerge 세로 2.75/3=1, 작게 맞춘 창 WndSummonBook 세로 2.75/3=3, 저장=49, 전직 BLOOD_LORD=1, 전직 TRUE_ANCESTOR=2, 죽음=2, 창 Chasm$1$1=2, 창 ClassArmor$1=4, 창 EtherClay$4=3, 창 EtherClay$5=3, 창 GnollProp$1$1=1, 창 Imp$2$1=1, 창 KindofMisc$1=9, 창 Potion$2=1, 창 Potion$3=1, 창 ScrollOfEnchantment$WndEnchantSelect=1, 창 ScrollOfEnchantment$WndGlyphSelect=1, 창 StoneOfAugmentation$WndAugment=2, 창 TimekeepersHourglass$1=3, 창 TippedDart$1=5, 창 Wandmaker$3$1=1, 창 WndArcanaPick=4, 창 WndBag=50, 창 WndClericSpells=9, 창 WndCrystalMerge=1, 창 WndQuest=9, 창 WndResurrect=7, 창 WndResurrect$3$1=3, 창 WndSummonBook=3, 창 WndTitledMessage=7, 칸 고름=131, 편 겹치기=31}
+   합 1 자국 | 퀵슬롯에 없는 물건 CloakOfShadows
+   합 1 자국 | 퀵슬롯에 없는 물건 Waterskin
+   합 1 저장 어긋남 | 이어 하기 가방 RatSkull
+AP BUG 교착 위험 | Actor.class ↔ Char
+   차례 스레드: Actor.class을 쥐고 Char
+        Char.onRemove:1403
+        Actor.remove:391
+        Char.destroy:1220
+        Mob.destroy:1106
+        Char.die:1251
+        Mob.die:1230
+        Char.damage:1194
+        Mob.damage:1095
+        SummonMob.damage:142
+        Bomb.explode:213
+        WoollyBomb.explode:51
+        Bomb$Fuse.trigger:330
+        Bomb$Fuse.act:316
+        Actor.process:323
+   그리는 스레드: Char을 쥐고 Actor.class
+        Actor.remove:386
+        Char.remove:1391
+        Mob.remove:651
+        Buff.detach:85
+        Char.onRemove:1405
+        Actor.remove:391
+        Char.destroy:1220
+        Mob.destroy:1106
+        Mix.plan:85
+        Mix.mixStep:94
+        Mix.extra:40
+        Fuzz.fuzz:190
+        Fuzz.tick:156
+        AutoPlay.render:174
+AP BUG 교착 위험 | Actor.class ↔ effects
+   차례 스레드: Actor.class을 쥐고 effects
+        Group.add:104
+        GameScene.effect:1315
+        VioletRingFX.burst:65
+        ForcedPact$Pact.detach:164
+        Char.onRemove:1405
+        Actor.remove:391
+        Char.destroy:1220
+        Mob.destroy:1106
+        Char.die:1251
+        Mob.die:1230
+        ForcedPact$Pact.act:146
+        Actor.process:323
+        GameScene$3.run:975
+   그리는 스레드: effects을 쥐고 Actor.class
+        Actor.remove:386
+        Char.destroy:1220
+        Mob.destroy:1106
+        Char.die:1251
+        Mob.die:1230
+        Char.damage:1194
+        Mob.damage:1095
+        HeartPierce$1.call:105
+        VampireFX$Projectile.update:200
+        Group.update:66
+        Group.update:66
+        Scene.update:63
+        PixelScene.update:211
+        GameScene.update:957
+AP BUG 교착 위험 | Char ↔ Actor.class
+   차례 스레드: Char을 쥐고 Actor.class
+        Actor.remove:386
+        Char.remove:1391
+        Hero.remove:2520
+        Buff.detach:85
+        Bleeding.detach:150
+        Bleeding.act:134
+        Actor.process:323
+        GameScene$3.run:975
+   그리는 스레드: Actor.class을 쥐고 Char
+        Char.onRemove:1403
+        Actor.remove:391
+        Char.destroy:1220
+        Mob.destroy:1106
+        Mix.plan:85
+        Mix.mixStep:94
+        Mix.extra:40
+        Fuzz.fuzz:190
+        Fuzz.tick:156
+        AutoPlay.render:174
+        Lwjgl3Window.update:435
+        Lwjgl3Application.loop:181
+        Lwjgl3Application.<init>:153
+        Fuzz.main:63
+AP BUG 교착 위험 | Char ↔ effects
+   차례 스레드: Char을 쥐고 effects
+        Group.add:104
+        GameScene.effect:1315
+        VioletRingFX.burst:65
+        ForcedPact$Pact.detach:164
+        Char.onRemove:1405
+        Actor.remove:391
+        Char.destroy:1220
+        Mob.destroy:1106
+        Char.die:1251
+        Mob.die:1230
+        ForcedPact$Pact.act:146
+        Actor.process:323
+        GameScene$3.run:975
+   그리는 스레드: effects을 쥐고 Char
+        Char.buff:1327
+        Char.properties:1545
+        Char.hasProp:1615
+        HeartPierce$1.call:102
+        VampireFX$Projectile.update:200
+        Group.update:66
+        Group.update:66
+        Scene.update:63
+        PixelScene.update:211
+        GameScene.update:957
+        Game.update:281
+        Game.step:242
+        Game.render:170
+        AutoPlay.render:171
+AP BUG 교착 위험 | Char ↔ healthIndicators
+   차례 스레드: Char을 쥐고 healthIndicators
+        Group.erase:221
+        Gizmo.killAndErase:92
+        Group.killAndErase:209
+        CharSprite.die:462
+        GhoulSprite.die:68
+        Char.die:1253
+        Mob.die:1230
+        Ghoul.die:174
+        Ghoul$GhoulLifeLink.detach:343
+        Char.onRemove:1405
+        Ghoul.onRemove:201
+        Actor.remove:391
+        Char.destroy:1220
+        Mob.destroy:1106
+   그리는 스레드: healthIndicators을 쥐고 Char
+        Char.buffs:1315
+        Char.shielding:892
+        HealthBar.level:96
+        CharHealthIndicator.update:61
+        Group.update:66
+        Group.update:66
+        Scene.update:63
+        PixelScene.update:211
+        GameScene.update:957
+        Game.update:281
+        Game.step:242
+        Game.render:170
+        AutoPlay.render:171
+        Lwjgl3Window.update:435
+AP FUZZ mix:15:3 씨앗 527471529 6.0분
+[Controllers] added manager for application, 1 managers active
+AP 이름 없는 아이템(건너뜀) HolyLance$HolyLanceVFX
+AP 이름 없는 아이템(건너뜀) GnollGeomancer$Boulder
+AP 그림 없는 몹(건너뜀) DirectableAlly
+AP 이름 없는 아이템(건너뜀) WandOfRegrowth$Dewcatcher$Seed
+AP 이름 없는 아이템(건너뜀) WandOfRegrowth$Seedpod$Seed
+AP 종류 아이템 669 몹 320 버프 421
+[GAME] @@ You return to floor 13 of the dungeon.
+[GAME] ** You sense a deadly presence.
+AP 모드 아이템 374 원작 295
+[GAME] You can somehow feel the presence of other creatures' minds!
+[GAME] ++ The spear-wielding gnoll looks at you warily, but doesn't move to attack.
+[GAME] ** You are paralysed!
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] ** You are paralysed!
+[GAME] @@ You return to floor 13 of the dungeon.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You sense a deadly presence.
+[GAME] You float into the air!
+[GAME] ** You are poisoned!
+[GAME] Chewy pearls shoot up the straw!
+[GAME] @@ Badge endorsed: Expert Gourmet.
+[GAME] Chewy pearls shoot up the straw!
+[GAME] You float into the air!
+[GAME] @@ You return to floor 13 of the dungeon.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You sense a deadly presence.
+[GAME] You hear something die in the distance.
+[GAME] ** You are crippled!
+[GAME] You picked up: pickaxe.
+[GAME] You hear something die in the distance.
+[GAME] You hear something die in the distance.
+[GAME] You hear something die in the distance.
+[GAME] ** You catch fire!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You catch fire!
+[GAME] ** This card only works in the modern world.
+[GAME] You defeated wraith.
+[GAME] ** You are poisoned!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** The wyvern takes a deep breath!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You catch fire!
+[GAME] You hear something die in the distance.
+[GAME] You defeated wraith.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] In a blink of an eye you were teleported to another location of the level.
+[GAME] ** You can't remove a cursed item!
+[GAME] In a blink of an eye you were teleported to another location of the level.
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] You defeated harpy.
+[GAME] You hear something die in the distance.
+[GAME] ** You can't remove a cursed item!
+[GAME] -- YEAH, GET THEM!
+[GAME] ** You are crippled!
+[GAME] You tear off the legs one at a time. You feel eyes on you.
+[GAME] ** You are crippled!
+[GAME] ** You sense a deadly presence.
+[GAME] You defeated frost slime.
+[GAME] ** You are crippled!
+[GAME] ** You can't remove a cursed item!
+[GAME] You defeated volcano slime.
+[GAME] You hear something die in the distance.
+[GAME] ** The wyvern takes a deep breath!
+[GAME] ** You catch fire!
+[GAME] ** You are crippled!
+[GAME] ** The wyvern takes a deep breath!
+[GAME] ** You catch fire!
+[GAME] ** You are crippled!
+[GAME] -- Sad Ghost: "Tired... for now..." 
+[GAME] You defeated golden bee.
+[GAME] You defeated gnoll scout.
+[GAME] @@ You return to floor 3 of the dungeon.
+[GAME] ** You sense a deadly presence.
+[GAME] You hear something die in the distance.
+[GAME] You can't target yourself!
+[GAME] You are too healthy, and resist the urge to sleep.
+[GAME] ** You are blinded!
+[GAME] You hear something die in the distance.
+[GAME] You hear something die in the distance.
+[GAME] You swallow a pill and the world stops spinning.
+[GAME] You blow on it and take a sweet bite.
+[GAME] You hear something die in the distance.
+[GAME] You blow on it and take a sweet bite.
+[GAME] You hear something die in the distance.
+[GAME] You hear something die in the distance.
+[GAME] ** You are bleeding!
+[GAME] You defeated Kael of the Shadows.
+[GAME] ** You feel weakened!
+[GAME] ** You can't move!
+[GAME] You start with the tail. Custard oozes out!
+[GAME] ** The wyvern takes a deep breath!
+[GAME] ** You catch fire!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] You devote yourself to peeling the thinnest strand possible.
+[GAME] ** You feel fragile!
+[GAME] You devote yourself to peeling the thinnest strand possible.
+[GAME] ** You can't remove a cursed item!
+[GAME] @@ You return to floor 27 of the dungeon.
+[GAME] ** The smell of vegetation is thick in the air.
+[GAME] ** Beyond the torn space, the corridors of the prison stretch on. Violet rifts shimmer in the cracks of the walls.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] ** You are poisoned!
+[GAME] @@ You come to your senses in the middle of a bright, noisy city of glass and stone. Shop signs glow all along the street. This must be the modern world. The _jeweler_ just across the street looks like a place to exchange your gold for local money.
+[GAME] @@ You return to floor 27 of the dungeon.
+[GAME] A sweet rush of energy!
+[GAME] A sweet rush of energy!
+[GAME] @@ You return to floor 27 of the dungeon.
+[GAME] ** The smell of vegetation is thick in the air.
+[GAME] ** Beyond the torn space, the corridors of the prison stretch on. Violet rifts shimmer in the cracks of the walls.
+[GAME] @@ You return to floor 27 of the dungeon.
+[GAME] ** The smell of vegetation is thick in the air.
+[GAME] ** Beyond the torn space, the corridors of the prison stretch on. Violet rifts shimmer in the cracks of the walls.
+AP 판 2 VAMPIRE 어나더 도전 0
+[GAME] @@ You descend to floor 1 of the dungeon.
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Novice Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Adept Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Expert Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Master Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Grandmaster Adventurer.
+[GAME] ++ The mask disintegrates as its power flows into you!
+[GAME] ++ The crown glows brightly and then disintegrates as your armor transforms!
+[GAME] @@ You return to floor 13 of the dungeon.
+[GAME] ** You can hear enemies moving in the darkness.
+[GAME] ** You are poisoned!
+[GAME] You spear a little potato with a toothpick.
+[GAME] You spear a little potato with a toothpick.
+[GAME] @@ Badge endorsed: Adept Enchanter.
+[GAME] ++ Your cloak grows stronger!
+[GAME] You are too healthy, and resist the urge to sleep.
+[GAME] ** You catch fire!
+[GAME] You stick the bandage over your wound.
+[GAME] ++ The power of the true ancestor awakens! Crown skills open in the crimson grail.
+[GAME] @@ Badge endorsed: Novice Monster Hunter.
+[GAME] ++ The pact ends, and the armored brute turns into 1 1-star crystal(s) of time and space.
+[GAME] Every time your spoon reaches a new layer, a new flavor appears!
+[GAME] ++ The power of the true ancestor awakens! Crown skills open in the crimson grail.
+[GAME] You dunk the seaweed roll in the red sauce.
+[GAME] ++ The pact ends, and the cockatrice turns into 1 1-star crystal(s) of time and space.
+[GAME] ++ The power of the true ancestor awakens! Crown skills open in the crimson grail.
+[GAME] ** You are poisoned!
+[GAME] ** You are paralysed!
+[GAME] ** The ripper demon prepares to leap!
+[GAME] That food tasted delicious!
+[GAME] ** The ripper demon prepares to leap!
+[GAME] ++ The pact ends, and the drake whelp turns into 1 1-star crystal(s) of time and space.
+[GAME] Spicy! You regret not buying water with it.
+[GAME] Spicy! You regret not buying water with it.
+[GAME] So fluffy! ...And stuck in your throat.
+[GAME] ++ The power of the true ancestor awakens! Crown skills open in the crimson grail.
+[GAME] ++ You attach the hunter's fang to the ornamental sword.
+[GAME] @@ You return to floor 13 of the dungeon.
+[GAME] ** You can hear enemies moving in the darkness.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] You defeated cobra.
+[GAME] ** The mini ankh shatters and brings you back!
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] You hear something die in the distance.
+[GAME] ++ The power of the true ancestor awakens! Crown skills open in the crimson grail.
+[GAME] Slurp! You feel like you could breathe fire!
+[GAME] You hear something die in the distance.
+[GAME] ++ The power of the true ancestor awakens! Crown skills open in the crimson grail.
+[GAME] ** Your toolkit has not finished warming up.
+[GAME] ++ Newfound strength surges through your body, you now have 26 strength!
+[GAME] @@ Badge endorsed: Grandmaster Bodybuilder.
+[GAME] ** The DM-200 fires a jet of toxic exhaust!
+[GAME] You defeated shadow slime.
+[GAME] ** Your toolkit has not finished warming up.
+[GAME] ++ Newfound strength surges through your body, you now have 27 strength!
+[GAME] @@ You return to floor 13 of the dungeon.
+[GAME] ** You can hear enemies moving in the darkness.
+[GAME] Everything around you suddenly freezes.
+[GAME] ** You must choose a target.
+[GAME] ** The ankh explodes with life-giving energy!
+[GAME] ++ The power of the true ancestor awakens! Crown skills open in the crimson grail.
+[GAME] ** You are poisoned!
+[GAME] You get glaze all over your face! Your blood is pumping!
+[GAME] @@ Badge endorsed: Novice Gourmet.
+[GAME] You get glaze all over your face! Your blood is pumping!
+[GAME] Sweet, strong coffee chases away drowsiness.
+[GAME] ** You are poisoned!
+[GAME] You rack your brain and finish every page. You feel a little smarter!
+[GAME] ** You catch fire!
+[GAME] @@ You return to floor 13 of the dungeon.
+[GAME] ** You can hear enemies moving in the darkness.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You sense a deadly presence.
+[GAME] You rack your brain and finish every page. You feel a little smarter!
+[GAME] Sweet, strong coffee chases away drowsiness.
+[GAME] @@ You return to floor 13 of the dungeon.
+[GAME] ** You can hear enemies moving in the darkness.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You catch fire!
+[GAME] ** You are poisoned!
+[GAME] ** You catch fire!
+[GAME] ** You feel fragile!
+[GAME] ** You are blinded!
+[GAME] ++ The power of the true ancestor awakens! Crown skills open in the crimson grail.
+[GAME] ** You are poisoned!
+[GAME] ** You feel fragile!
+[GAME] ** You have no mana for this potion to restore.
+[GAME] ** You have no mana for this potion to restore.
+[GAME] ** The DM-201 lobs a corrosive grenade!
+[GAME] ** You are melting!
+[GAME] ** You are melting!
+[GAME] ** You are poisoned!
+[GAME] ++ The power of the true ancestor awakens! Crown skills open in the crimson grail.
+[GAME] ** You are poisoned!
+[GAME] ++ Success! The star comes out clean!
+[GAME] You hold your breath and start working around the star...
+[GAME] ** You catch fire!
+[GAME] ** You feel fragile!
+[GAME] ** The DM-201 lobs a corrosive grenade!
+[GAME] ** You are melting!
+[GAME] You defeated fungal sentry.
+[GAME] ** You are blinded!
+[GAME] ++ Success! The star comes out clean!
+[GAME] You hold your breath and start working around the star...
+[GAME] Crumbs slip into your armor. Nutty and delicious all the same!
+[GAME] ** The DM-201 lobs a corrosive grenade!
+[GAME] ** You are melting!
+[GAME] ** You catch fire!
+[GAME] ++ The crown shatters as the progenitor's blood raises you once more!
+[GAME] ** You feel fragile!
+[GAME] ** You are paralysed!
+[GAME] ** You must target an enemy that is adjacent to you.
+[GAME] ** You are paralysed!
+[GAME] A sweet rush of energy!
+[GAME] ** You catch fire!
+[GAME] @@ Badge endorsed: Expert Enchanter.
+[GAME] ** This card only works in the modern world.
+[GAME] A hidden corrosive gas trap activates!
+[GAME] You hear something die in the distance.
+[GAME] ++ Your armor becomes easier to wear!
+[GAME] ** This card only works in the modern world.
+[GAME] ++ Your armor becomes easier to wear!
+[GAME] You hear something die in the distance.
+[GAME] ** You are melting!
+[GAME] ** You are paralysed!
+[GAME] You hear something die in the distance.
+[GAME] The chill reaches your nose. You are wide awake!
+[GAME] Refreshing! You spit the seeds as far as you can.
+[GAME] The chill reaches your nose. You are wide awake!
+[GAME] @@ Badge endorsed: Adept Gourmet.
+[GAME] @@ You return to floor 13 of the dungeon.
+[GAME] ** You can hear enemies moving in the darkness.
+[GAME] ** You sense a deadly presence.
+[GAME] A hidden summoning trap activates!
+[GAME] ** The DM-200 fires a jet of toxic exhaust!
+[GAME] @@ Badge endorsed: Adept Monster Hunter.
+[GAME] ** Potion of levitation freezes!
+[GAME] Powerful magical energy erupts from the scroll!
+[GAME] ** You feel weakened!
+[GAME] ** You are blinded!
+[GAME] The scroll forms mirror images of you.
+[GAME] You hear something die in the distance.
+[GAME] You hear something die in the distance.
+[GAME] You defeated necromancer's skeleton.
+[GAME] @@ You return to floor 13 of the dungeon.
+[GAME] ** You can hear enemies moving in the darkness.
+[GAME] ** You are bleeding!
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] You scoop it carefully without mixing. This is the right way.
+[GAME] You open it up and spread the cream evenly.
+[GAME] You open it up and spread the cream evenly.
+[GAME] ** Your dart's tip is about to expire.
+[GAME] @@ You return to floor 23 of the dungeon.
+[GAME] ** The smell of vegetation is thick in the air.
+[GAME] -- Sad Ghost: "I will return..." 
+[GAME] ** This card only works in the modern world.
+[GAME] You peel it and finish it in seconds. Your legs loosen up.
+[GAME] ** You are blinded!
+[GAME] You defeated sewer crab.
+[GAME] You peel it and finish it in seconds. Your legs loosen up.
+[GAME] ** This card only works in the modern world.
+[GAME] You hear something die in the distance.
+[GAME] @@ Badge endorsed: Expert Monster Hunter.
+[GAME] @@ You return to floor 23 of the dungeon.
+[GAME] ** The smell of vegetation is thick in the air.
+[GAME] A hidden storm trap activates!
+[GAME] ** You are paralysed!
+[GAME] ++ The lightning talisman flares up and wards off the harm!
+[GAME] ++ The lightning talisman flares up and wards off the harm!
+[GAME] ** You are paralysed!
+[GAME] ++ The lightning talisman flares up and wards off the harm!
+[GAME] ++ The lightning talisman flares up and wards off the harm!
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] ** You are paralysed!
+[GAME] ++ The lightning talisman flares up and wards off the harm!
+[GAME] @@ You return to floor 23 of the dungeon.
+[GAME] ** The smell of vegetation is thick in the air.
+[GAME] You bite straight into the whole block. You have always wanted to do that.
+[GAME] ** The thief stole cream bread from you!
+[GAME] ** You are blinded!
+[GAME] ** You are poisoned!
+[GAME] ** You are crippled!
+[GAME] ** You are bleeding!
+[GAME] @@ You return to floor 23 of the dungeon.
+[GAME] ** The smell of vegetation is thick in the air.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You are bleeding!
+[GAME] -- The thief gets away with your cream bread!
+[GAME] ** There was a mimic there!
+[GAME] Every time your spoon reaches a new layer, a new flavor appears!
+[GAME] ** You catch fire!
+[GAME] Ugh, bitter! But your stomach settles.
+[GAME] ** You catch fire!
+[GAME] Crunch! Your fingers are salty.
+[GAME] ** You are melting!
+[GAME] @@ You return to floor 23 of the dungeon.
+[GAME] ** The smell of vegetation is thick in the air.
+[GAME] ** You catch fire!
+[GAME] ** Scroll of challenge burns up!
+[GAME] ** Scroll of challenge burns up!
+[GAME] @@ You return to floor 23 of the dungeon.
+[GAME] ** The smell of vegetation is thick in the air.
+[GAME] You tear off the legs one at a time. You feel eyes on you.
+[GAME] You don't know how to use these tools.
+[GAME] You tear off the legs one at a time. You feel eyes on you.
+[GAME] @@ Badge endorsed: Expert Gourmet.
+[GAME] @@ You return to floor 18 of the dungeon.
+[GAME] ** You hear water splashing around you.
+[GAME] You wrap tape around the gaps in your armor. Somehow it feels reassuring.
+[GAME] Slurp! You feel like you could breathe fire!
+[GAME] ** Crack! The star snaps in two... It is still sweet, at least.
+[GAME] You hold your breath and start working around the star...
+[GAME] @@ You return to floor 18 of the dungeon.
+[GAME] ** You hear water splashing around you.
+[GAME] You feel uncommon freshness in the air.
+[GAME] You defeated wraith.
+[GAME] ** You feel weakened!
+[GAME] ** You feel fragile!
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] You defeated abyssal slime.
+[GAME] @@ You return to floor 27 of the dungeon.
+[GAME] ** The smell of vegetation is thick in the air.
+[GAME] ** Beyond the torn space, the corridors of the prison stretch on. Violet rifts shimmer in the cracks of the walls.
+[GAME] ** You have been hexed!
+[GAME] ** Potion of purity freezes!
+[GAME] You feel uncommon freshness in the air.
+[GAME] Sweet, spicy, and tingly!
+[GAME] @@ You return to floor 27 of the dungeon.
+[GAME] ** The smell of vegetation is thick in the air.
+[GAME] ** Beyond the torn space, the corridors of the prison stretch on. Violet rifts shimmer in the cracks of the walls.
+[GAME] ** Potion of storm clouds freezes!
+[GAME] @@ You come to your senses in the middle of a bright, noisy city of glass and stone. Shop signs glow all along the street. This must be the modern world. The _jeweler_ just across the street looks like a place to exchange your gold for local money.
+[GAME] @@ You return to floor 27 of the dungeon.
+[GAME] You defeated venom cockatrice.
+[GAME] @@ You return to floor 27 of the dungeon.
+[GAME] ** The smell of vegetation is thick in the air.
+[GAME] ** Beyond the torn space, the corridors of the prison stretch on. Violet rifts shimmer in the cracks of the walls.
+[GAME] ** You are paralysed!
+[GAME] Tangy! Your eyelids feel lighter.
+[GAME] ** You are bleeding!
+[GAME] @@ You return to floor 27 of the dungeon.
+[GAME] ** The smell of vegetation is thick in the air.
+[GAME] ** Beyond the torn space, the corridors of the prison stretch on. Violet rifts shimmer in the cracks of the walls.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You are blinded!
+[GAME] ** You are blinded!
+[GAME] ** You can't read a scroll while blinded.
+[GAME] The world seems to shift around you in an instant.
+[GAME] Everything around you suddenly freezes.
+[GAME] In a blink of an eye you were teleported to another location of the level.
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] Chewy and savory, dipped in salt.
+[GAME] Chewy and savory, dipped in salt.
+[GAME] ** The DM-200 fires a jet of toxic exhaust!
+[GAME] That food tasted ok.
+[GAME] ** The DM-200 fires a jet of toxic exhaust!
+[GAME] You leave nothing but a clean bone.
+[GAME] Fwump! You open the umbrella. You feel like you could jump from anywhere.
+[GAME] The lump of chocolate at the tip! This is what you were waiting for.
+[GAME] ** You are paralysed!
+[GAME] ++ The pact ends, and the crystal gnoll brute turns into 1 1-star crystal(s) of time and space.
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] You defeated red slime.
+[GAME] @@ You return to floor 3 of the dungeon.
+[GAME] ** You hear water splashing around you.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] @@ You return to floor 3 of the dungeon.
+[GAME] ** You hear water splashing around you.
+[GAME] ** The ripper demon prepares to leap!
+[GAME] You defeated gnoll scout.
+[GAME] ** The ankh explodes with life-giving energy!
+[GAME] You go back for broth twice. Your frozen hands loosen up.
+[GAME] @@ Badge endorsed: Master Gourmet.
+[GAME] A surge of energy courses through your body, invigorating your wands!
+[GAME] A hidden burning trap activates!
+[GAME] ** You catch fire!
+[GAME] -- Mysterious Something: "...ssss..." 
+[GAME] ** The scroll emits an enraging roar that echoes throughout the dungeon!
+[GAME] ** The mini ankh shatters and brings you back!
+[GAME] You dunk them deep in the sauce!
+[GAME] -- Ambitious Imp: "Psst, Blood Lord!" 
+[GAME] You defeated Lunaris the Starlight Witch.
+[GAME] ** You noticed something.
+[GAME] You dunk them deep in the sauce!
+[GAME] ** There was a mimic there!
+[GAME] That food was incredible!
+[GAME] ** You are blinded!
+[GAME] ** You are bleeding!
+[GAME] ** The pain helps you resist the urge to sleep.
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] That food was incredible!
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] ** You are bleeding!
+[GAME] ++ The pact ends, and the black widow turns into 1 1-star crystal(s) of time and space.
+[GAME] ++ The pact ends, and the silver wolf turns into 1 1-star crystal(s) of time and space.
+[GAME] You defeated silver wolf.
+[GAME] ** You are crippled!
+[GAME] You start from the pointy end.
+[GAME] You are too healthy, and resist the urge to sleep.
+[GAME] ** You are crippled!
+[GAME] You start with the tail. Custard oozes out!
+[GAME] Crunch! Crumbs all over your clothes.
+[GAME] Crunch! Crumbs all over your clothes.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] @@ You return to floor 3 of the dungeon.
+[GAME] ** You hear water splashing around you.
+[GAME] ** You sense a deadly presence.
+[GAME] You wrap tape around the gaps in your armor. Somehow it feels reassuring.
+[GAME] You wrap tape around the gaps in your armor. Somehow it feels reassuring.
+[GAME] ** You catch fire!
+[GAME] @@ You return to floor 18 of the dungeon.
+[GAME] ** You hear water splashing around you.
+[GAME] You start with the chicken sticking out of the bun.
+[GAME] ** You catch fire!
+[GAME] Salty and chewy!
+[GAME] @@ Badge endorsed: Grandmaster Gourmet.
+[GAME] Salty and chewy!
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] @@ You return to floor 18 of the dungeon.
+[GAME] ** You hear water splashing around you.
+[GAME] ** You sense a deadly presence.
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] ** There was a mimic there!
+[GAME] @@ You return to floor 16 of the dungeon.
+[GAME] ** You hear water splashing around you.
+[GAME] ++ Newfound strength surges through your body, you now have 28 strength!
+[GAME] You pick them off one by one with a toothpick!
+[GAME] You twirl the pasta around your fork. You forgot and threw away the pasta water.
+[GAME] You defeated earth elemental.
+[GAME] You twirl the pasta around your fork. You forgot and threw away the pasta water.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] @@ You return to floor 16 of the dungeon.
+[GAME] ** You hear water splashing around you.
+[GAME] It melts in your mouth. Your feet leave the ground!
+[GAME] ** You feel weakened!
+[GAME] It melts in your mouth. Your feet leave the ground!
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] @@ You return to floor 16 of the dungeon.
+[GAME] ** You hear water splashing around you.
+[GAME] You are now aware of the level layout.
+[GAME] You are now aware of the level layout.
+[GAME] Dry. But your muscles seem delighted!
+[GAME] -- The elemental is charging up!
+[GAME] ** You can't move!
+[GAME] ** You are paralysed!
+[GAME] ** You catch fire!
+[GAME] ** You are bleeding!
+[GAME] -- The elemental is charging up!
+[GAME] ** Scroll of magic mapping burns up!
+[GAME] You defeated kobold.
+[GAME] -- The elemental is charging up!
+[GAME] ** Scroll of magic mapping burns up!
+[GAME] Dry. But your muscles seem delighted!
+[GAME] -- The elemental is charging up!
+[GAME] ** Scroll of magic mapping burns up!
+[GAME] -- The elemental is charging up!
+[GAME] ** Scroll of magic mapping burns up!
+[GAME] -- The elemental is charging up!
+[GAME] ** You catch fire!
+[GAME] -- The elemental is charging up!
+[GAME] ** You feel energetic!
+[GAME] -- The elemental is charging up!
+[GAME] -- The elemental is charging up!
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] ++ You attach the chip pendant to the Forbidden Grimoire.
+[GAME] -- The elemental is charging up!
+[GAME] ** You catch fire!
+[GAME] You defeated lizardman.
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] ** This weapon already has that charm.
+[GAME] Smooth and nutty. You feel energized!
+[GAME] -- The elemental is charging up!
+[GAME] ** You catch fire!
+[GAME] -- The elemental is charging up!
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] ** The mini ankh shatters and brings you back!
+[GAME] -- The elemental is charging up!
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] ++ The pact ends, and the crazy thief turns into 1 1-star crystal(s) of time and space.
+[GAME] The cheese stretches as long as your arm!
+[GAME] You eat the hotteok down to the last seed!
+[GAME] You defeated mushling.
+[GAME] ** You are blinded!
+[GAME] You hear something die in the distance.
+[GAME] You defeated helmed slime.
+[GAME] ** The ankh explodes with life-giving energy!
+[GAME] ** You have been hexed!
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] @@ You return to floor 16 of the dungeon.
+[GAME] ** You hear water splashing around you.
+[GAME] ++ The pact ends, and the spike turtle turns into 1 1-star crystal(s) of time and space.
+[GAME] Sweet rice grains at the bottom. Filling!
+[GAME] ** You are melting!
+[GAME] ** You have been hexed!
+[GAME] You hear something die in the distance.
+[GAME] ** You can't move!
+[GAME] That food tasted ok.
+[GAME] ** You feel energetic!
+[GAME] ** You feel energetic!
+[GAME] Streeetch! It just keeps going.
+[GAME] You hear something die in the distance.
+[GAME] You defeated swarm of flies.
+[GAME] You defeated slime.
+[GAME] You defeated swarm of flies.
+[GAME] You defeated swarm of flies.
+[GAME] You hear something die in the distance.
+[GAME] A surge of energy courses through your body, invigorating your wands!
+[GAME] You defeated lesser earth spirit.
+[GAME] You can't target yourself!
+[GAME] ** You are paralysed!
+[GAME] Royal Halberdier falls to their knees and can fight no longer.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] ++ The summon book grows stronger! Your summons gain 0% health and attack.
+[GAME] @@ You return to floor 16 of the dungeon.
+[GAME] ** You hear water splashing around you.
+AP 판 3 VAMPIRE 어나더 도전 256
+[GAME] @@ You descend to floor 1 of the dungeon.
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Novice Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Adept Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Expert Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Master Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Grandmaster Adventurer.
+[GAME] ++ The mask disintegrates as its power flows into you!
+[GAME] ++ The crown glows brightly and then disintegrates as your armor transforms!
+[GAME] @@ You return to floor 27 of the dungeon.
+[GAME] ** You can hear enemies moving in the darkness.
+[GAME] ** Beyond the torn space, the corridors of the prison stretch on. Violet rifts shimmer in the cracks of the walls.
+[GAME] @@ You return to floor 18 of the dungeon.
+[GAME] ** There is no enemy to pierce.
+[GAME] ** You can't move!
+[GAME] You hear something die in the distance.
+[GAME] @@ You return to floor 18 of the dungeon.
+[GAME] ** You sense a deadly presence.
+AP BUG 저장 어긋남 | 이어 하기 가방 MossyClump
+   뜻 앞 [grass and water more likely to appear.  Typically this trinket will make _25%_ of unthemed floors become filled with either water or grass instead.  This trinke] 뒤 [grass and water more likely to appear.  At its current level this trinket will make _25%_ of unthemed floors become filled with either water or grass instead.  ]
+   층 18/0 CityLevel 도전 256 영웅 VAMPIRE/TRUE_ANCESTOR/HeartPierce lv30 HP205/223 ready=true
+   앞 동작
+      아이템 Swiftthistle$Seed +0 PLANT
+      저장하고 이어 하기
+      새 게임 VAMPIRE false 도전 256
+      전직 TRUE_ANCESTOR
+      갑옷 능력 HeartPierce
+      얻음 StoreGoods$Lighter +0 x4
+      얻음 Hoodie +0 x1
+      얻음 MossyClump +0 x1
+      얻음 WarScythe +0 x1
+      얻음 Sotteok +0 x1
+      얻음 RingOfArcana +0 x1
+      얻음 AlchemistsToolkit +0 x1
+      얻음 BattleAxe +0 x1
+      얻음 Firebomb +0 x3
+      얻음 CausticBrew +0 x1
+      얻음 EnergySuit +0 x1
+      얻음 ScrollOfRetribution +0 x1
+      얻음 Bomb$DoubleBomb +0 x1
+      얻음 ModernFoods$BibimTriangle +0 x1
+      이동 27/0
+      층 옮김
+      이동 18/0
+      쉼
+      쉼
+      ══ 겹침 FurnaceAxe GrilledRicecake
+      장착 FurnaceAxe
+      나타남 SummonMob$MushLord@1295
+      나타남 EvolvedMobs$SkeletonWarrior@1436
+      갑옷 능력 HeartPierce
+      칸 고름 1582
+      아이템 FurnaceAxe +0 THROW
+      칸 고름 1534 Hero
+      버프 Doom → Hero
+      버프 Roots → Hero
+      아이템 ModernFoods$GrilledRicecake +0 THROW
+      칸 고름 1486
+      나타남 DragonNestMobs$DragonPriestess@1444
+      나타남 DragonNestMobs$BoneTail@1348
+      나타남 CrystalVeinMobs$CrystalBat@1394
+      누름 CrystalVeinMobs$CrystalBat@1394
+      쉼
+      걸음 1486
+      쉼
+      저장하고 이어 하기
+AP    그림 bug1 저장 어긋남 | 이어 하기 가방 MossyClump
+[GAME] You twirl the pasta around your fork. You forgot and threw away the pasta water.
+[GAME] @@ Badge endorsed: Novice Monster Hunter.
+[GAME] @@ Badge endorsed: Adept Enchanter.
+[GAME] It is nothing like the picture, but nothing beats it at three in the morning.
+[GAME] ** You noticed something.
+[GAME] ** You can't move!
+[GAME] ++ A winner! You receive 80 coins.
+[GAME] It is nothing like the picture, but nothing beats it at three in the morning.
+[GAME] ** This card only works in the modern world.
+[GAME] ++ You feel light as a feather!
+[GAME] It melts in your mouth. Your feet leave the ground!
+[GAME] @@ You return to floor 13 of the dungeon.
+[GAME] ** This dungeon floor seems unusually large.
+[GAME] You nearly dislocate your jaw, but you make it!
+[GAME] You nearly dislocate your jaw, but you make it!
+[GAME] You are now aware of the level layout.
+[GAME] ** You are poisoned!
+[GAME] Slurp! You feel like you could breathe fire!
+[GAME] ** You can't move!
+[GAME] ** You can't read a scroll while magic immune.
+[GAME] Slurp! You feel like you could breathe fire!
+[GAME] That food tasted... strange.
+[GAME] You defeated albino rat.
+[GAME] You take the pork and scallion in one bite. A perfect pair.
+[GAME] @@ Badge endorsed: Novice Gourmet.
+[GAME] ++ Your heroic armor's properties have been transferred!
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] ** There is no enemy to pierce.
+[GAME] You defeated stone golem.
+[GAME] ** There is no enemy to pierce.
+[GAME] @@ You return to floor 13 of the dungeon.
+[GAME] ** This dungeon floor seems unusually large.
+[GAME] ** You are charmed!
+[GAME] ** You are charmed!
+[GAME] ** You are charmed by that enemy and can't attack them.
+[GAME] You hear something die in the distance.
+[GAME] ++ The pact ends, and the slime turns into 1 1-star crystal(s) of time and space.
+[GAME] Slightly bitter and chewy. Your stomach settles.
+[GAME] You defeated centaur archer.
+[GAME] That food tasted ok.
+[GAME] @@ You come to your senses in the middle of a bright, noisy city of glass and stone. Shop signs glow all along the street. This must be the modern world. The _jeweler_ just across the street looks like a place to exchange your gold for local money.
+[GAME] @@ You return to floor 13 of the dungeon.
+[GAME] Brain freeze!
+[GAME] That food tasted ok.
+[GAME] You do not know how to work with these oils.
+[GAME] ** You are charmed!
+[GAME] ** You are charmed by that enemy and can't attack them.
+[GAME] You do not know how to work with these oils.
+[GAME] ** You are charmed!
+[GAME] ** You are charmed!
+[GAME] ** You are charmed by that enemy and can't attack them.
+[GAME] ** You are charmed!
+[GAME] ** You are crippled!
+[GAME] @@ You return to floor 13 of the dungeon.
+[GAME] ** You sense a deadly presence.
+[GAME] Ahh... The silky tofu warms you from the inside.
+[GAME] ** You are bleeding!
+[GAME] ** You are bleeding!
+[GAME] You hear something die in the distance.
+[GAME] @@ Badge endorsed: Adept Monster Hunter.
+[GAME] You pop the sweet strawberry into your mouth!
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] That food tasted delicious!
+[GAME] ** You are crippled!
+[GAME] ** You catch fire!
+[GAME] You bite off a corner. Your teeth ache!
+[GAME] You pop the sweet strawberry into your mouth!
+[GAME] You hear something die in the distance.
+[GAME] You defeated goblin.
+[GAME] The chill reaches your nose. You are wide awake!
+[GAME] @@ Badge endorsed: Adept Gourmet.
+[GAME] The chill reaches your nose. You are wide awake!
+[GAME] @@ You return to floor 13 of the dungeon.
+[GAME] ** You feel weakened!
+[GAME] You float into the air!
+[GAME] You defeated abyssal slime.
+[GAME] ** That chest is a mimic!
+[GAME] You float into the air!
+[GAME] ++ The pact ends, and the golden mimic turns into 1 1-star crystal(s) of time and space.
+[GAME] A proper meal. You feel full.
+[GAME] You unfold the map and check the street you're on.
+[GAME] A proper meal. You feel full.
+[GAME] Elysia the Saint: "Tell me if you're hungry. I can't make bread with miracles... yet."
+[GAME] You undo the knot with your teeth.
+[GAME] ** You feel weakened!
+[GAME] You undo the knot with your teeth.
+[GAME] ** You are charmed!
+[GAME] You swallow a pill and the world stops spinning.
+[GAME] ** You are bleeding!
+[GAME] @@ You return to floor 13 of the dungeon.
+[GAME] 255 gold vanishes into the device.
+[GAME] ** You can't move!
+[GAME] ** You are paralysed!
+[GAME] -- Convenience Store Clerk: "Watch it! I won't warn you again." 
+[GAME] ** The wyvern takes a deep breath!
+[GAME] ** You catch fire!
+[GAME] 72 gold vanishes into the device.
+[GAME] Chewy! You get sauce all over your mouth.
+[GAME] You defeated mushroom lord.
+[GAME] You defeated slime.
+[GAME] ** You catch fire!
+[GAME] ** It is still cooling down. (91 turns left)
+[GAME] Chewy pearls shoot up the straw!
+[GAME] ** You are crippled!
+[GAME] @@ You return to floor 27 of the dungeon.
+[GAME] ** You can hear enemies moving in the darkness.
+[GAME] ** Beyond the torn space, the corridors of the prison stretch on. Violet rifts shimmer in the cracks of the walls.
+[GAME] @@ You return to floor 27 of the dungeon.
+[GAME] ** You can hear enemies moving in the darkness.
+[GAME] ** Beyond the torn space, the corridors of the prison stretch on. Violet rifts shimmer in the cracks of the walls.
+[GAME] ** The armor does not have enough charge to use its special power!
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] ** The wyvern takes a deep breath!
+[GAME] ** You catch fire!
+[GAME] ** You are charmed!
+[GAME] ** You are charmed!
+[GAME] ** The wyvern takes a deep breath!
+[GAME] ** You catch fire!
+[GAME] ** You are charmed!
+[GAME] @@ You return to floor 27 of the dungeon.
+[GAME] ** You can hear enemies moving in the darkness.
+[GAME] ** Beyond the torn space, the corridors of the prison stretch on. Violet rifts shimmer in the cracks of the walls.
+[GAME] ** The wyvern takes a deep breath!
+[GAME] ** You catch fire!
+[GAME] ** You can't move!
+[GAME] ** The wyvern takes a deep breath!
+[GAME] ** You are charmed!
+[GAME] ** You catch fire!
+[GAME] ** The wyvern takes a deep breath!
+[GAME] ** The wyvern takes a deep breath!
+[GAME] -- Sad Ghost: "Good luck..." 
+[GAME] You hear something die in the distance.
+[GAME] @@ Badge endorsed: Expert Enchanter.
+[GAME] Sweet rice grains at the bottom. Filling!
+[GAME] You hear something die in the distance.
+[GAME] A hidden alarm trap activates!
+[GAME] ** The trap emits a piercing sound that echoes throughout the dungeon!
+[GAME] @@ You return to floor 27 of the dungeon.
+[GAME] ** You can hear enemies moving in the darkness.
+[GAME] ** Beyond the torn space, the corridors of the prison stretch on. Violet rifts shimmer in the cracks of the walls.
+[GAME] @@ You return to floor 3 of the dungeon.
+[GAME] ** The smell of vegetation is thick in the air.
+[GAME] You defeated lesser earth spirit.
+[GAME] You defeated marsupial rat.
+[GAME] You defeated gnoll scout.
+[GAME] ** You have been hexed!
+[GAME] Click! A bright beam cuts through the darkness.
+[GAME] ** You feel fragile!
+[GAME] ** You have been hexed!
+[GAME] ** The pain helps you resist the urge to sleep.
+[GAME] @@ You return to floor 3 of the dungeon.
+[GAME] ** The smell of vegetation is thick in the air.
+[GAME] ** The ankh explodes with life-giving energy!
+[GAME] ** You are paralysed!
+[GAME] A hidden alarm trap activates!
+[GAME] ** The trap emits a piercing sound that echoes throughout the dungeon!
+[GAME] You defeated gnoll scout.
+[GAME] Crispy outside, sweet and steaming inside!
+[GAME] ** You are crippled!
+[GAME] Crispy outside, sweet and steaming inside!
+[GAME] @@ Badge endorsed: Expert Gourmet.
+[GAME] ** You are crippled!
+[GAME] ** You are poisoned!
+[GAME] You defeated albino rat.
+[GAME] @@ You return to floor 3 of the dungeon.
+[GAME] ** The smell of vegetation is thick in the air.
+[GAME] ** You sense a deadly presence.
+[GAME] @@ You return to floor 3 of the dungeon.
+[GAME] ** The smell of vegetation is thick in the air.
+[GAME] ** You sense a deadly presence.
+[GAME] Crunch! Crumbs scatter everywhere.
+[GAME] ++ Your item morphs into something different!
+[GAME] Sizzle... You tear off the crispy edges first!
+[GAME] Crunch! Crumbs scatter everywhere.
+[GAME] @@ Badge endorsed: Expert Monster Hunter.
+[GAME] ** You are crippled!
+[GAME] Crunch! The sharp scallions cut right through the grease.
+[GAME] ** You catch fire!
+[GAME] @@ You return to floor 3 of the dungeon.
+[GAME] ** The smell of vegetation is thick in the air.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You sense a deadly presence.
+[GAME] @@ You return to floor 3 of the dungeon.
+[GAME] ** The smell of vegetation is thick in the air.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You sense a deadly presence.
+[GAME] Click! A dazzling light bursts out. The photo is probably blurry.
+[GAME] ** You catch fire!
+[GAME] Click! A dazzling light bursts out. The photo is probably blurry.
+[GAME] ** You catch fire!
+[GAME] ** The ankh explodes with life-giving energy!
+[GAME] -- Your grip involuntarily tightens around the weapon.
+[GAME] ** There was a mimic there!
+[GAME] ** You catch fire!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] @@ You return to floor 3 of the dungeon.
+[GAME] ** The smell of vegetation is thick in the air.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You sense a deadly presence.
+[GAME] You defeated glacier slime.
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] Salty and chewy!
+[GAME] @@ You return to floor 3 of the dungeon.
+[GAME] ** The smell of vegetation is thick in the air.
+[GAME] You start with the tail. Custard oozes out!
+[GAME] -- The elemental is charging up!
+[GAME] ** You catch fire!
+[GAME] You defeated newborn fire elemental.
+[GAME] ++ Your wounds begin to close.
+[GAME] @@ You return to floor 3 of the dungeon.
+[GAME] ** The smell of vegetation is thick in the air.
+[GAME] ** You can only light an open tile right next to you.
+[GAME] ** You feel energetic!
+[GAME] ** You are poisoned!
+[GAME] You defeated blue slime.
+[GAME] @@ You return to floor 3 of the dungeon.
+[GAME] ** The smell of vegetation is thick in the air.
+[GAME] ** You can't remove a cursed item!
+[GAME] You start with the chicken sticking out of the bun.
+[GAME] You put one on every finger and claw at the air. Rawr!
+[GAME] You defeated goblin.
+[GAME] ** You are poisoned!
+[GAME] You start with the chicken sticking out of the bun.
+[GAME] You nearly snap the spoon while unfolding it. A hearty cup!
+[GAME] @@ Badge endorsed: Master Gourmet.
+[GAME] @@ You return to floor 3 of the dungeon.
+[GAME] ** The smell of vegetation is thick in the air.
+[GAME] ** You have been hexed!
+[GAME] You hear something die in the distance.
+[GAME] ++ The pact ends, and the goblin shaman turns into 1 1-star crystal(s) of time and space.
+[GAME] You defeated armored brute.
+[GAME] ++ You attach the lucky feather to the eroded longsword.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] You defeated treant sapling.
+[GAME] ** You can't remove a cursed item!
+[GAME] @@ You return to floor 23 of the dungeon.
+[GAME] ** You can hear enemies moving in the darkness.
+[GAME] ** You sense a deadly presence.
+[GAME] ** The mini ankh shatters and brings you back!
+[GAME] You crack an egg on your forehead and peel it.
+[GAME] You eat the flower bread petal by petal.
+[GAME] You defeated helmed slime.
+[GAME] You crack an egg on your forehead and peel it.
+[GAME] @@ You return to floor 23 of the dungeon.
+[GAME] ** You can hear enemies moving in the darkness.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You can't remove a cursed item!
+[GAME] ++ Your wounds begin to close.
+[GAME] ++ Your wounds begin to close.
+[GAME] ** You feel energetic!
+[GAME] You defeated centaur archer.
+[GAME] ** The armor does not have enough charge to use its special power!
+[GAME] You carve up the pineapple. The peel put up a good fight.
+[GAME] ** There is no enemy to pierce.
+[GAME] You defeated goblin.
+[GAME] You carve up the pineapple. The peel put up a good fight.
+[GAME] ** There is no enemy to pierce.
+[GAME] You defeated vampire bat.
+[GAME] ** You are charmed!
+[GAME] ** You are charmed!
+[GAME] The fizzing liquid burns all the way down!
+[GAME] ++ Your heart starts pounding!
+[GAME] ** You are charmed!
+[GAME] ** You are charmed by that enemy and can't attack them.
+[GAME] ** You are charmed by that enemy and can't attack them.
+[GAME] ** You are charmed by that enemy and can't attack them.
+[GAME] ** You are charmed by that enemy and can't attack them.
+[GAME] The fizzing liquid burns all the way down!
+[GAME] ** You are charmed!
+[GAME] ++ Your heart starts pounding!
+[GAME] You hear something die in the distance.
+[GAME] ** You feel weakened!
+[GAME] ** You feel fragile!
+[GAME] ** The rush fades, and your whole body feels heavy...
+[GAME] ** The card refuses to work here.
+[GAME] Hot syrup drips out. Ouch, hot!
+[GAME] That food tasted delicious!
+[GAME] Hot syrup drips out. Ouch, hot!
+[GAME] @@ Badge endorsed: Grandmaster Gourmet.
+[GAME] That food tasted delicious!
+[GAME] You start with the chicken sticking out of the bun.
+[GAME] ++ Your weapon glows in the darkness!
+[GAME] You defeated spiderling.
+[GAME] You hear something die in the distance.
+[GAME] You start with the chicken sticking out of the bun.
+[GAME] ** The ripper demon prepares to leap!
+[GAME] You hear something die in the distance.
+[GAME] You hear something die in the distance.
+[GAME] @@ You return to floor 23 of the dungeon.
+[GAME] ** You can hear enemies moving in the darkness.
+[GAME] ** The armor does not have enough charge to use its special power!
+[GAME] You hear something die in the distance.
+[GAME] You defeated spike turtle.
+[GAME] ** The armor does not have enough charge to use its special power!
+[GAME] You leave nothing but a clean bone.
+[GAME] In a blink of an eye you were teleported to another location of the level.
+[GAME] You hear something die in the distance.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] You defeated plague rat.
+[GAME] @@ You return to floor 23 of the dungeon.
+[GAME] ** You can hear enemies moving in the darkness.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You feel weakened!
+[GAME] Slightly bitter and chewy. Your stomach settles.
+[GAME] @@ You return to floor 23 of the dungeon.
+[GAME] ** You can hear enemies moving in the darkness.
+[GAME] ** You sense a deadly presence.
+[GAME] Slightly bitter and chewy. Your stomach settles.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] You hear something die in the distance.
+AP 판 4 VAMPIRE 어나더 도전 272
+[GAME] @@ You descend to floor 1 of the dungeon.
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Novice Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Adept Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Expert Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Master Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Grandmaster Adventurer.
+[GAME] ++ The mask disintegrates as its power flows into you!
+[GAME] ++ The crown glows brightly and then disintegrates as your armor transforms!
+[GAME] @@ You return to floor 8 of the dungeon.
+[GAME] ++ The power of the true ancestor awakens! Crown skills open in the crimson grail.
+[GAME] Mix, mix! You finish every last grain!
+[GAME] Zap! Energy flows from your fingertips into your gear.
+[GAME] The world seems to shift around you in an instant.
+[GAME] Mix, mix! You finish every last grain!
+[GAME] The world seems to shift around you in an instant.
+[GAME] ** You noticed something.
+[GAME] @@ Badge endorsed: Novice Monster Hunter.
+[GAME] ++ The power of the true ancestor awakens! Crown skills open in the crimson grail.
+[GAME] You undo the knot with your teeth.
+[GAME] -- Sad Ghost: "Good luck..." 
+[GAME] @@ You return to floor 23 of the dungeon.
+[GAME] ** You sense a deadly presence.
+[GAME] ** The armor does not have enough charge to use its special power!
+[GAME] You wipe your face and hands clean. The tissue turns pitch black.
+[GAME] You wipe your face and hands clean. The tissue turns pitch black.
+[GAME] ** You catch fire!
+[GAME] ** You are bleeding!
+[GAME] ** The armor does not have enough charge to use its special power!
+[GAME] @@ Badge endorsed: Expert Enchanter.
+[GAME] ++ The contract is sealed: 1 scroll(s) of summoning appear!
+[GAME] @@ You return to floor 23 of the dungeon.
+[GAME] ** You sense a deadly presence.
+[GAME] A hidden explosive trap activates!
+[GAME] Gulp. It is gone in a single sip.
+[GAME] You hear something die in the distance.
+[GAME] You hear something die in the distance.
+[GAME] The dotted one is meat. You picked right this time!
+[GAME] You defeated salamander.
+[GAME] Gulp. It is gone in a single sip.
+[GAME] The dotted one is meat. You picked right this time!
+[GAME] Sweet and fizzy, it snaps you awake!
+[GAME] That food tasted delicious!
+[GAME] A hidden summoning trap activates!
+[GAME] ** You are charmed!
+[GAME] @@ Badge endorsed: Zapped.
+[GAME] @@ Badge endorsed: Adept Score Chaser.
+[GAME] -- The deathgaze killed you...
+AP 판 5 VAMPIRE 어나더 도전 672
+[GAME] @@ You climb to floor 25 of the dungeon.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Novice Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Adept Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Expert Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Master Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Grandmaster Adventurer.
+[GAME] ++ The mask disintegrates as its power flows into you!
+[GAME] ++ The crown glows brightly and then disintegrates as your armor transforms!
+[GAME] @@ Badge endorsed: Adept Enchanter.
+[GAME] @@ You return to floor 13 of the dungeon.
+[GAME] ** The ground seems especially treacherous here.
+[GAME] ** You sense a deadly presence.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] You defeated void slime.
+[GAME] @@ You return to floor 13 of the dungeon.
+[GAME] ** The ground seems especially treacherous here.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You sense a deadly presence.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] ** You catch fire!
+[GAME] You can make nothing of the formulae in this book.
+[GAME] Pop! Ouch, hot! The juice mixes with the salty bacon.
+AP 겹쳐 본 짝 402 묶음 156
+AP END 시간 판 5 동작 3315 저장 44 한 일 {갑옷 CrimsonCrown=2, 갑옷 HeartPierce=2, 갑옷 능력=18, 겹침 쓰기=621, 공격·말 걸기=669, 되살아남=11, 옮겨 섬=46, 이동=22, 작게 맞춘 창 WndSummonBook 세로 2.75/3=4, 저장=43, 전직 BLOOD_LORD=2, 전직 TRUE_ANCESTOR=2, 죽음=2, 창 Blacksmith$1$1=1, 창 ClassArmor$1=1, 창 Dart$2$1=2, 창 Ghost$3$1=1, 창 Imp$2$1=1, 창 KindofMisc$1=7, 창 MeleeWeapon$1=2, 창 ModernClerk$3=3, 창 ModernClerk$4=3, 창 Potion$2=2, 창 Potion$3=2, 창 ScrollOfEnchantment$WndConfirmCancel=1, 창 ScrollOfEnchantment$WndEnchantSelect=3, 창 StoneOfAugmentation$WndAugment=1, 창 TimekeepersHourglass$1=6, 창 WandOfWarding$Ward$1$1=1, 창 WndBag=87, 창 WndContract=4, 창 WndExcaliburSeal=2, 창 WndModernShop=1, 창 WndQuest=12, 창 WndSummonBook=4, 창 WndTitledMessage=7, 칸 고름=125, 편 겹치기=42}
+   합 1 저장 어긋남 | 이어 하기 가방 MossyClump
+AP BUG 교착 위험 | Actor.class ↔ Char
+   차례 스레드: Actor.class을 쥐고 Char
+        Char.buff:1327
+        AscensionChallenge.statModifier:113
+        Mob.onAdd:242
+        Actor.add:375
+        Actor.addDelayed:362
+        GameScene.add:1292
+        GameScene.add:1279
+        Level.spawnMob:844
+        MobSpawner.act:45
+        Actor.process:323
+        GameScene$3.run:975
+   그리는 스레드: Char을 쥐고 Actor.class
+        Actor.chars:424
+        Char.add:1367
+        Mob.add:635
+        Buff.attachTo:75
+        Buff.append:164
+        Buff.affect:180
+        Fuzz.mob:261
+        Fuzz.spawn:260
+        Mix.mixStep:96
+        Mix.extra:40
+        Fuzz.fuzz:190
+        Fuzz.tick:156
+        AutoPlay.render:174
+        Lwjgl3Window.update:435
+AP BUG 교착 위험 | Actor.class ↔ effects
+   차례 스레드: Actor.class을 쥐고 effects
+        Group.add:104
+        GameScene.effect:1315
+        VioletRingFX.burst:65
+        ForcedPact$Pact.detach:164
+        Char.onRemove:1405
+        Actor.remove:391
+        Char.destroy:1220
+        Mob.destroy:1106
+        Char.die:1251
+        Mob.die:1230
+        Brute.die:76
+        ForcedPact$Pact.act:146
+        Actor.process:323
+        GameScene$3.run:975
+   그리는 스레드: effects을 쥐고 Actor.class
+        Actor.chars:424
+        Char.add:1367
+        Mob.add:635
+        Buff.attachTo:75
+        Buff.append:164
+        Buff.affect:180
+        Buff.prolong:192
+        HeartPierce$1.call:141
+        VampireFX$Projectile.update:200
+        Group.update:66
+        Group.update:66
+        Scene.update:63
+        PixelScene.update:211
+        GameScene.update:957
+AP BUG 교착 위험 | Char ↔ Actor.class
+   차례 스레드: Char을 쥐고 Actor.class
+        Actor.remove:386
+        Char.remove:1391
+        Hero.remove:2520
+        Buff.detach:85
+        Paralysis.detach:68
+        FlavourBuff.act:31
+        Actor.process:323
+        GameScene$3.run:975
+   그리는 스레드: Actor.class을 쥐고 Char
+        Char.buff:1327
+        AscensionChallenge.statModifier:113
+        Mob.onAdd:242
+        Actor.add:375
+        Actor.addDelayed:362
+        GameScene.add:1292
+        GameScene.add:1279
+        Fuzz.mob:261
+        Fuzz.spawn:260
+        Mix.mixStep:96
+        Mix.extra:40
+        Fuzz.fuzz:190
+        Fuzz.tick:156
+        AutoPlay.render:174
+AP BUG 교착 위험 | Char ↔ effects
+   차례 스레드: Char을 쥐고 effects
+        Group.add:104
+        GameScene.effect:1315
+        VioletRingFX.burst:65
+        ForcedPact$Pact.detach:164
+        Char.onRemove:1405
+        Actor.remove:391
+        Char.destroy:1220
+        Mob.destroy:1106
+        Char.die:1251
+        Mob.die:1230
+        Brute.die:76
+        ForcedPact$Pact.act:146
+        Actor.process:323
+        GameScene$3.run:975
+   그리는 스레드: effects을 쥐고 Char
+        Char.buff:1327
+        VampireFX$CrownImage.update:425
+        Group.update:66
+        Group.update:66
+        Scene.update:63
+        PixelScene.update:211
+        GameScene.update:957
+        Game.update:281
+        Game.step:242
+        Game.render:170
+        AutoPlay.render:171
+        Lwjgl3Window.update:435
+        Lwjgl3Application.loop:181
+        Lwjgl3Application.<init>:153

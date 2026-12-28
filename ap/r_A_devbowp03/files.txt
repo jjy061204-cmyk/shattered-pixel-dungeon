@@ -1,0 +1,8 @@
+cov.exec
+log.txt
+p03_devbow_bag_0.png
+p03_devbow_bows_0.png
+p03_devbow_bows_1.png
+p03_devbow_cats_0.png
+p03_devbow_land_0.png
+p03_devbow_misc_0.png

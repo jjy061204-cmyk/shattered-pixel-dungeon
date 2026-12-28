@@ -1,0 +1,66 @@
+[Controllers] added manager for application, 1 managers active
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] @@ 던전의 3층으로 돌아왔다.
+[GAME] ** 이 층엔 많은 비밀이 숨겨져 있는 것 같다...
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 초보 탐험가 (6레벨 도달)
+AP START n03_maguselem SewerLevel 도전=0
+AP ELEM 무색 마력(학파 속성) 보통/항마/불/서리/번개 정령 100 50 100 100 100
+AP ELEM FIRE 불(정령 속성) 보통/항마/불/서리/번개 정령 100 50 50 100 100
+AP ELEM ICE 냉기(정령 속성) 보통/항마/불/서리/번개 정령 100 50 100 50 100
+AP ELEM STORM 번개(정령 속성) 보통/항마/불/서리/번개 정령 100 50 100 100 50
+AP ELEM EARTH 땅(정령 속성) 보통/항마/불/서리/번개 정령 100 50 100 100 100
+AP ELEM STEEL 강철(학파 속성) 보통/항마/불/서리/번개 정령 100 50 100 100 100
+AP ELEM WIND 바람(정령 속성) 보통/항마/불/서리/번개 정령 100 50 100 100 100
+AP ELEM STAR 별(학파 속성) 보통/항마/불/서리/번개 정령 100 50 100 100 100
+AP ELEM ECLIPSE 어둠(정령 속성) 보통/항마/불/서리/번개 정령 100 50 100 100 100
+AP ELEM WATER 물(정령 속성) 보통/항마/불/서리/번개 정령 100 50 100 100 100
+AP ELEM 항마에게 다른 마법(그대로 막혀야 함) 0 0
+[GAME] @@ 배지 해금: 초보 몬스터 사냥꾼 (한 판에 적 10마리 처치)
+AP ELEM 시전 무색 항마 6 옆 0 0
+AP ELEM 시전 FIRE 항마 9 옆 9 10
+AP ELEM 시전 ICE 항마 6 옆 0 0
+AP ELEM 시전 STORM 항마 9 옆 7 12
+AP ELEM 시전 EARTH 항마 9 옆 0 0
+AP ELEM 시전 STEEL 항마 13 옆 0 0
+AP ELEM 시전 WIND 항마 5 옆 0 0
+AP ELEM 시전 STAR 항마 6 옆 0 0
+AP ELEM 시전 ECLIPSE 항마 9 옆 0 0
+AP ELEM 시전 WATER 항마 6 옆 0 0
+AP COIN 창 spells 120x162 화면 135x300 넘침={}
+AP COIN 창 desc 120x70 화면 135x300 넘침={}
+AP COIN 창 tome 120x222 화면 135x300 넘침={}
+AP DONE
+AP BUG 교착 위험 | Char ↔ Actor.class
+   차례 스레드: Char을 쥐고 Actor.class
+        Actor.remove:386
+        Char.remove:1391
+        Hero.remove:2520
+        Buff.detach:85
+        FlavourBuff.act:31
+        Actor.process:323
+        GameScene$3.run:975
+   그리는 스레드: Actor.class을 쥐고 Char
+        Char.onRemove:1403
+        Actor.remove:391
+        Char.destroy:1220
+        Mob.destroy:1106
+        AutoPlay.arena:1035
+        AutoPlay.elemStep:2526
+        AutoPlay.step:1823
+        AutoPlay.tick:263
+        AutoPlay.render:174
+        Lwjgl3Window.update:435
+        Lwjgl3Application.loop:181
+        Lwjgl3Application.<init>:153
+        AutoPlay.main:137
