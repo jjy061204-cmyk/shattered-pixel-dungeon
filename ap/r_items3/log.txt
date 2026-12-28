@@ -1,0 +1,2557 @@
+AP FUZZ items:3/6 씨앗 -1072720169 6.0분
+[Controllers] added manager for application, 1 managers active
+AP 이름 없는 아이템(건너뜀) HolyLance$HolyLanceVFX
+AP 이름 없는 아이템(건너뜀) GnollGeomancer$Boulder
+AP 그림 없는 몹(건너뜀) DirectableAlly
+AP 이름 없는 아이템(건너뜀) WandOfRegrowth$Dewcatcher$Seed
+AP 이름 없는 아이템(건너뜀) WandOfRegrowth$Seedpod$Seed
+AP 종류 아이템 669 몹 320 버프 421
+AP 판 1 HUNTRESS 도전 162
+[GAME] @@ You descend to floor 1 of the dungeon.
+[GAME] ** You sense a deadly presence.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge unlocked: Novice Adventurer (Reach level 6).
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge unlocked: Adept Adventurer (Reach level 12).
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge unlocked: Expert Adventurer (Reach level 18).
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge unlocked: Master Adventurer (Reach level 24).
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Your long-time companion, the spirit bow, shines brilliantly. It seems ready to evolve! (Use the evolve button in the bow's item window)
+[GAME] @@ Badge unlocked: Grandmaster Adventurer (Reach level 30).
+[GAME] ++ The mask disintegrates as its power flows into you!
+[GAME] ++ A new power seems to dwell in your spirit bow. (Use the transform button in the bow's item window)
+[GAME] ++ The crown glows brightly and then disintegrates as your armor transforms!
+[GAME] @@ Badge unlocked: Expert Enchanter (Acquire an item of level 9 or higher).
+[GAME] @@ You return to floor 3 of the dungeon.
+[GAME] ** You sense a deadly presence.
+[GAME] You hear something die in the distance.
+[GAME] You hear something die in the distance.
+[GAME] You defeated cockatrice.
+[GAME] You defeated wraith.
+[GAME] @@ Badge unlocked: Novice Monster Hunter (Defeat 10 enemies in one game).
+[GAME] ** This card only works in the modern world.
+[GAME] You defeated wraith.
+[GAME] ** This card only works in the modern world.
+[GAME] You defeated golden mimic.
+[GAME] ** This card only works in the modern world.
+[GAME] You defeated treant sapling.
+[GAME] You defeated wraith.
+[GAME] You defeated wraith.
+[GAME] You defeated golden bee.
+[GAME] ** You can make nothing of the formulae in this book.
+[GAME] ** You can make nothing of the formulae in this book.
+[GAME] ** You can make nothing of the formulae in this book.
+[GAME] ** You can make nothing of the formulae in this book.
+[GAME] You defeated golden bee.
+[GAME] ** You can make nothing of the formulae in this book.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] ** You can make nothing of the formulae in this book.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] You defeated golden bee.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] You defeated lizardman.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] ** The armor does not have enough charge to use its special power!
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The armor constricts around you painfully.
+[GAME] ** The armor does not have enough charge to use its special power!
+[GAME] -- The crab blocks with its massive claw.
+[GAME] ** You can't remove a cursed item!
+[GAME] -- The crab blocks with its massive claw.
+[GAME] ** You can't remove a cursed item!
+[GAME] -- The crab blocks with its massive claw.
+[GAME] ** You can't remove a cursed item!
+[GAME] You defeated mushling.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] @@ Badge unlocked: Novice Researcher (Fill in 40 catalog entries in your journal).
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] @@ You return to floor 3 of the dungeon.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You can't remove a cursed item!
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] ** You are poisoned!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You are poisoned!
+[GAME] ** You can't remove a cursed item!
+[GAME] -- The crab blocks with its massive claw.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You are poisoned!
+[GAME] -- The crab blocks with its massive claw.
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] You defeated dwarf monk.
+[GAME] ** You are poisoned!
+[GAME] ** You are poisoned!
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] ** You can't move!
+[GAME] -- The crab blocks with its massive claw.
+[GAME] ** You are crippled!
+[GAME] ** You catch fire!
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] ** You catch fire!
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] ** You are paralysed!
+[GAME] @@ You return to floor 3 of the dungeon.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You sense a deadly presence.
+[GAME] -- The artifact painfully binds itself to you.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] You defeated horned rabbit.
+[GAME] ** The thief stole honeypot from you!
+[GAME] You defeated blue slime.
+[GAME] You defeated basilisk.
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] You defeated crazy thief.
+[GAME] @@ Badge unlocked: Adept Monster Hunter (Defeat 50 enemies in one game).
+[GAME] You defeated sewer crab.
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] ** You have been hexed!
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] You hear something die in the distance.
+[GAME] ** You feel weakened!
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] You hear something die in the distance.
+[GAME] ** You are poisoned!
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] You hear something die in the distance.
+[GAME] You defeated thunderhorn rabbit.
+[GAME] ** You are poisoned!
+[GAME] ** You feel weakened!
+[GAME] You hear something die in the distance.
+[GAME] You hear something die in the distance.
+[GAME] ** You are blinded!
+[GAME] ** You are crippled!
+[GAME] ** You have been hexed!
+[GAME] ** You feel fragile!
+[GAME] ** You can't bear to eat it raw.
+[GAME] ** You can't bear to eat it raw.
+[GAME] ** You can't bear to eat it raw.
+[GAME] ** You can't bear to eat it raw.
+[GAME] ** You can't bear to eat it raw.
+[GAME] ** You can't bear to eat it raw.
+[GAME] ** You can't bear to eat it raw.
+[GAME] ** You can't bear to eat it raw.
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] The fizzing liquid burns all the way down!
+[GAME] ++ Your heart starts pounding!
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] The fizzing liquid burns all the way down!
+[GAME] ++ Your heart starts pounding!
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] The fizzing liquid burns all the way down!
+[GAME] ++ Your heart starts pounding!
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] The fizzing liquid burns all the way down!
+[GAME] ++ Your heart starts pounding!
+[GAME] @@ You return to floor 3 of the dungeon.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You sense a deadly presence.
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] The fizzing liquid burns all the way down!
+[GAME] ++ Your heart starts pounding!
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] The fizzing liquid burns all the way down!
+[GAME] ++ Your heart starts pounding!
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] The fizzing liquid burns all the way down!
+[GAME] ++ Your heart starts pounding!
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] The fizzing liquid burns all the way down!
+[GAME] ++ Your heart starts pounding!
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] That food tasted delicious!
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] That food tasted delicious!
+[GAME] @@ Badge unlocked: Novice Gourmet (Eat food 10 times in one game).
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] That food tasted delicious!
+[GAME] ** You feel weakened!
+[GAME] ** You feel fragile!
+[GAME] ** The rush fades, and your whole body feels heavy...
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] That food tasted delicious!
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] That food tasted delicious!
+[GAME] You defeated flame slime.
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] That was sweet and refreshing!
+[GAME] ** You feel fragile!
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] That was sweet and refreshing!
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] That was sweet and refreshing!
+[GAME] ** You are poisoned!
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] That was sweet and refreshing!
+[GAME] You defeated gnoll shaman.
+[GAME] ** You catch fire!
+[GAME] You hear something die in the distance.
+[GAME] ** You catch fire!
+[GAME] You defeated gnoll scout.
+[GAME] ** You are poisoned!
+[GAME] ** You are poisoned!
+[GAME] You stick the bandage over your wound.
+[GAME] You stick the bandage over your wound.
+[GAME] You stick the bandage over your wound.
+[GAME] You stick the bandage over your wound.
+[GAME] You stick the bandage over your wound.
+[GAME] You stick the bandage over your wound.
+[GAME] You stick the bandage over your wound.
+[GAME] You defeated salamander.
+[GAME] You stick the bandage over your wound.
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] Sweet, strong coffee chases away drowsiness.
+[GAME] You defeated crystal high shaman.
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] Sweet, strong coffee chases away drowsiness.
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] Sweet, strong coffee chases away drowsiness.
+[GAME] @@ Badge unlocked: Adept Gourmet (Eat food 20 times in one game).
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] Sweet, strong coffee chases away drowsiness.
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] Sweet, strong coffee chases away drowsiness.
+[GAME] You defeated monolith golem.
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] Sweet and fizzy, it snaps you awake!
+[GAME] You defeated mushling.
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] Sweet and fizzy, it snaps you awake!
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] Sweet and fizzy, it snaps you awake!
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] Sweet and fizzy, it snaps you awake!
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] Sweet and fizzy, it snaps you awake!
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] Slurp! You drank every last drop of the broth.
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] Slurp! You drank every last drop of the broth.
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] Slurp! You drank every last drop of the broth.
+[GAME] @@ Badge unlocked: Expert Gourmet (Eat food 30 times in one game).
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] Slurp! You drank every last drop of the broth.
+[GAME] ** The ghoul gnoll falls... but it is still twitching.
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] Slurp! You drank every last drop of the broth.
+[GAME] ** The ghoul gnoll rises again!
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] Slurp! You drank every last drop of the broth.
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] Slurp! You drank every last drop of the broth.
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] Slurp! You drank every last drop of the broth.
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] Slurp! You drank every last drop of the broth.
+[GAME] You wrap tape around the gaps in your armor. Somehow it feels reassuring.
+[GAME] You defeated magitech construct.
+[GAME] You wrap tape around the gaps in your armor. Somehow it feels reassuring.
+[GAME] @@ You return to floor 3 of the dungeon.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You sense a deadly presence.
+[GAME] You wrap tape around the gaps in your armor. Somehow it feels reassuring.
+[GAME] You wrap tape around the gaps in your armor. Somehow it feels reassuring.
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] You go for the drumstick first! So crispy!
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] You go for the drumstick first! So crispy!
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] You go for the drumstick first! So crispy!
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] You go for the drumstick first! So crispy!
+[GAME] @@ Badge unlocked: Master Gourmet (Eat food 40 times in one game).
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] You go for the drumstick first! So crispy!
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] You take a huge bite!
+[GAME] ** You catch fire!
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] You take a huge bite!
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] You take a huge bite!
+[GAME] -- The elemental is charging up!
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] -- The elemental is charging up!
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] You take a huge bite!
+[GAME] ** You catch fire!
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] You take a huge bite!
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] -- The elemental is charging up!
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] You take a huge bite!
+[GAME] ** You catch fire!
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] You take a huge bite!
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] You take a huge bite!
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] You feel refreshed all the way through!
+[GAME] @@ Badge unlocked: Grandmaster Gourmet (Eat food 50 times in one game).
+[GAME] -- The elemental is charging up!
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] You feel refreshed all the way through!
+[GAME] ** You catch fire!
+[GAME] -- The elemental is charging up!
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] -- The elemental is charging up!
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] You feel refreshed all the way through!
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] You feel refreshed all the way through!
+[GAME] ** You catch fire!
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] You feel refreshed all the way through!
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] You feel refreshed all the way through!
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] You feel refreshed all the way through!
+[GAME] You defeated slime king.
+[GAME] @@ Badge unlocked: Adept Researcher (Fill in 80 catalog entries in your journal).
+[GAME] ** You can't move!
+[GAME] ** You are poisoned!
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] Mix, mix! You finish every last grain!
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] You defeated python.
+[GAME] You defeated fungal spinner.
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] Mix, mix! You finish every last grain!
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] Mix, mix! You finish every last grain!
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] Mix, mix! You finish every last grain!
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] Mix, mix! You finish every last grain!
+[GAME] You defeated marsupial rat.
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] You pick out the pieces with the most caramel first.
+[GAME] ** You are poisoned!
+[GAME] You hear something die in the distance.
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] You pick out the pieces with the most caramel first.
+[GAME] ** You catch fire!
+[GAME] ** You are poisoned!
+[GAME] ** You are poisoned!
+[GAME] @@ You return to floor 3 of the dungeon.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You sense a deadly presence.
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] The cheese stretches as long as your arm!
+[GAME] ** You catch fire!
+[GAME] You hear something die in the distance.
+[GAME] @@ Badge unlocked: Expert Monster Hunter (Defeat 100 enemies in one game).
+[GAME] ** You catch fire!
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] The cheese stretches as long as your arm!
+[GAME] ** You catch fire!
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] The cheese stretches as long as your arm!
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] The cheese stretches as long as your arm!
+[GAME] You defeated elder treant.
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] You forgot to shake it. The last sip is incredibly rich!
+[GAME] ** You are paralysed!
+[GAME] ** You catch fire!
+[GAME] ** You are paralysed!
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] You forgot to shake it. The last sip is incredibly rich!
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] You forgot to shake it. The last sip is incredibly rich!
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] You forgot to shake it. The last sip is incredibly rich!
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] You forgot to shake it. The last sip is incredibly rich!
+[GAME] ** You catch fire!
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] You forgot to shake it. The last sip is incredibly rich!
+[GAME] ** You catch fire!
+[GAME] You defeated harpy.
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] You forgot to shake it. The last sip is incredibly rich!
+[GAME] ** You catch fire!
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] You open it up and spread the cream evenly.
+[GAME] ** You are crippled!
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] You open it up and spread the cream evenly.
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] You open it up and spread the cream evenly.
+[GAME] ** You catch fire!
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] You open it up and spread the cream evenly.
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] You open it up and spread the cream evenly.
+[GAME] ** You catch fire!
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] You open it up and spread the cream evenly.
+[GAME] ** You catch fire!
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] You go back for broth twice. Your frozen hands loosen up.
+[GAME] You defeated scrap-armored gnoll.
+[GAME] ** You are bleeding!
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] You go back for broth twice. Your frozen hands loosen up.
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] You start with the end piece.
+[GAME] ** You catch fire!
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] You start with the end piece.
+[GAME] ** You can't move!
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] You start with the end piece.
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] You start with the end piece.
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] Snap! The skin bursts and the juice runs out!
+[GAME] ** You catch fire!
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] Snap! The skin bursts and the juice runs out!
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] Snap! The skin bursts and the juice runs out!
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] Snap! The skin bursts and the juice runs out!
+[GAME] ** You can't move!
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] Snap! The skin bursts and the juice runs out!
+[GAME] You defeated fungal spinner.
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] Snap! The skin bursts and the juice runs out!
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] You leave exactly three spoonfuls of water. Perfect!
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] You leave exactly three spoonfuls of water. Perfect!
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] You leave exactly three spoonfuls of water. Perfect!
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] You leave exactly three spoonfuls of water. Perfect!
+[GAME] @@ You return to floor 3 of the dungeon.
+[GAME] ** You sense a deadly presence.
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] You leave exactly three spoonfuls of water. Perfect!
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] You leave exactly three spoonfuls of water. Perfect!
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] You leave exactly three spoonfuls of water. Perfect!
+[GAME] ** You are poisoned!
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] You leave exactly three spoonfuls of water. Perfect!
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] Bitter and smooth. Your mind clears.
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] Bitter and smooth. Your mind clears.
+[GAME] In a blink of an eye you were teleported to another location of the level.
+[GAME] You hear something die in the distance.
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] Bitter and smooth. Your mind clears.
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] The lump of chocolate at the tip! This is what you were waiting for.
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] The lump of chocolate at the tip! This is what you were waiting for.
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] The lump of chocolate at the tip! This is what you were waiting for.
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] The lump of chocolate at the tip! This is what you were waiting for.
+[GAME] ** The ripper demon prepares to leap!
+[GAME] ** You are poisoned!
+[GAME] ** You are crippled!
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] The lump of chocolate at the tip! This is what you were waiting for.
+[GAME] ** You are crippled!
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] The lump of chocolate at the tip! This is what you were waiting for.
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] You nearly snap the spoon while unfolding it. A hearty cup!
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] You nearly snap the spoon while unfolding it. A hearty cup!
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] You nearly snap the spoon while unfolding it. A hearty cup!
+[GAME] ** You are crippled!
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] You nearly snap the spoon while unfolding it. A hearty cup!
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] Chewy! You get sauce all over your mouth.
+[GAME] ** Salamander is exhausted and returns to the spirit realm.
+[GAME] @@ You return to floor 3 of the dungeon.
+[GAME] ** You are poisoned!
+[GAME] ** You are crippled!
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] Chewy! You get sauce all over your mouth.
+[GAME] ** You are crippled!
+[GAME] A hidden explosive trap activates!
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] Chewy! You get sauce all over your mouth.
+[GAME] You feel refreshed.
+[GAME] @@ The demonic energy here seems to lessen as the spawner dies.
+[GAME] You defeated demon spawner.
+[GAME] ** You are crippled!
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] Chewy! You get sauce all over your mouth.
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] Chewy! You get sauce all over your mouth.
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] Chewy! You get sauce all over your mouth.
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] Chewy! You get sauce all over your mouth.
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] Crunch! Your hand returns to the bag on its own.
+[GAME] ** You are crippled!
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] Crunch! Your hand returns to the bag on its own.
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] Crunch! Your hand returns to the bag on its own.
+[GAME] ** You are poisoned!
+[GAME] You defeated ripper demon.
+[GAME] ** You are crippled!
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] Crunch! Your hand returns to the bag on its own.
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] Crunch! Your hand returns to the bag on its own.
+[GAME] ** You are crippled!
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] Crunch! Your hand returns to the bag on its own.
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] Crunch! Your hand returns to the bag on its own.
+[GAME] ** You catch fire!
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] Wholesome and filling. Even your hands feel warm.
+[GAME] @@ You return to floor 3 of the dungeon.
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] Wholesome and filling. Even your hands feel warm.
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] Wholesome and filling. Even your hands feel warm.
+[GAME] ** You are crippled!
+[GAME] ** You catch fire!
+[GAME] ** You noticed something.
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] Wholesome and filling. Even your hands feel warm.
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] Crack! The sugar shell shatters and juice bursts out!
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] Crack! The sugar shell shatters and juice bursts out!
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] Crack! The sugar shell shatters and juice bursts out!
+[GAME] You defeated ripper demon.
+[GAME] ** You catch fire!
+[GAME] You defeated centaur archer.
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] Crack! The sugar shell shatters and juice bursts out!
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] Crack! The sugar shell shatters and juice bursts out!
+[GAME] ** You noticed something.
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] Crack! The sugar shell shatters and juice bursts out!
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] Crack! The sugar shell shatters and juice bursts out!
+[GAME] You defeated golden mimic.
+[GAME] ** You catch fire!
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] Slurp... The fried tofu releases all the broth it was holding.
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] Slurp... The fried tofu releases all the broth it was holding.
+[GAME] You defeated spike turtle.
+[GAME] ** You catch fire!
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] Slurp... The fried tofu releases all the broth it was holding.
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] ** You are crippled!
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] Slurp... The fried tofu releases all the broth it was holding.
+[GAME] ** You are poisoned!
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] Slurp... The fried tofu releases all the broth it was holding.
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] Slurp... The fried tofu releases all the broth it was holding.
+[GAME] ** You catch fire!
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] You dunk them deep in the cheese!
+[GAME] ** You catch fire!
+[GAME] You defeated Garon the Dragonslayer.
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] You dunk them deep in the cheese!
+[GAME] ** You are crippled!
+[GAME] ** You are paralysed!
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] You dunk them deep in the cheese!
+[GAME] ** You catch fire!
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] You dunk them deep in the cheese!
+[GAME] You defeated treant.
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] It is a soft one! You lick the juice off your wrist.
+[GAME] ** You are paralysed!
+[GAME] ** You are crippled!
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] It is a soft one! You lick the juice off your wrist.
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] It is a soft one! You lick the juice off your wrist.
+[GAME] ** You catch fire!
+[GAME] ** You are crippled!
+[GAME] ** The DM-200 fires a jet of toxic exhaust!
+[GAME] You defeated crystal DM-200.
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] It is a soft one! You lick the juice off your wrist.
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] You finish the whole thing in no time! You feel sturdy.
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] ** The ripper demon prepares to leap!
+[GAME] ** You catch fire!
+[GAME] @@ You return to floor 3 of the dungeon.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You are poisoned!
+[GAME] ** You feel weakened!
+[GAME] ** You are blinded!
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] You finish the whole thing in no time! You feel sturdy.
+[GAME] ** You feel weakened!
+[GAME] You press the mask on tight. Your own breathing sounds very loud.
+[GAME] ** You catch fire!
+[GAME] You defeated ripper demon.
+[GAME] ** You are bleeding!
+[GAME] ** You feel weakened!
+[GAME] You press the mask on tight. Your own breathing sounds very loud.
+[GAME] ** You feel weakened!
+[GAME] In a blink of an eye you were teleported to another location of the level.
+[GAME] ** You are bleeding!
+[GAME] You defeated abyssal slime.
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] Chewy and savory, dipped in salt.
+[GAME] ** You are bleeding!
+[GAME] ** You catch fire!
+[GAME] ** You are poisoned!
+[GAME] In a blink of an eye you were teleported to another location of the level.
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] Chewy and savory, dipped in salt.
+[GAME] ** The ripper demon prepares to leap!
+[GAME] You defeated wraith.
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] Chewy and savory, dipped in salt.
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] Crisp outside, soft inside!
+[GAME] -- The crab blocks with its massive claw.
+[GAME] You defeated wraith.
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] Crisp outside, soft inside!
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] Crisp outside, soft inside!
+[GAME] ** You are bleeding!
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] Crisp outside, soft inside!
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] Crisp outside, soft inside!
+[GAME] In a blink of an eye you were teleported to another location of the level.
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] Crisp outside, soft inside!
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] That food tasted delicious!
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] That food tasted delicious!
+[GAME] ** You catch fire!
+[GAME] You defeated Garon the Dragonslayer.
+[GAME] ** You catch fire!
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] That food tasted delicious!
+[GAME] ** You are blinded!
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] That food tasted delicious!
+[GAME] ** You catch fire!
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] That food tasted delicious!
+[GAME] -- The cursed horn steals some of the food energy as you eat.
+[GAME] That food tasted delicious!
+[GAME] ** You catch fire!
+[GAME] ** The ripper demon prepares to leap!
+AP 판 2 WARRIOR 어나더 도전 128
+[GAME] @@ You descend to floor 1 of the dungeon.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You sense a deadly presence.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Novice Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Adept Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Expert Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Master Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Grandmaster Adventurer.
+[GAME] ++ The mask disintegrates as its power flows into you!
+[GAME] ++ The crown glows brightly and then disintegrates as your armor transforms!
+[GAME] @@ You return to floor 4 of the dungeon.
+[GAME] ** The smell of vegetation is thick in the air.
+[GAME] ** You sense a deadly presence.
+[GAME] You defeated cobra.
+[GAME] 36 gold vanishes into the device.
+[GAME] You defeated sewer crab.
+[GAME] You defeated hermit crab.
+[GAME] -- Ambitious Imp: "Psst, Knight Commander!" 
+[GAME] You defeated gnoll scout.
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] You defeated caustic slime.
+[GAME] ** It is still cooling down. (81 turns left)
+[GAME] ** You are charmed!
+[GAME] ** You are charmed by that enemy and can't attack them.
+[GAME] ** It is still cooling down. (79 turns left)
+[GAME] ++ 6! Jackpot! Gold pours out and you gain 2 platinum chips!
+[GAME] ++ 5! A golden shield surrounds you.
+[GAME] ** You are charmed!
+[GAME] ++ 2! You feel a little better.
+[GAME] ++ 2! You feel a little better.
+[GAME] ** You are charmed!
+[GAME] ++ 3! Luck blesses you.
+[GAME] ** You are charmed!
+[GAME] ++ You attach the executioner's ribbon to the worn shortsword.
+[GAME] You defeated kobold captain.
+[GAME] ** You noticed something.
+[GAME] ++ You attach the executioner's ribbon to the corrupting Stormbringer.
+[GAME] The phantom piranha teleports away...
+[GAME] @@ Badge endorsed: Novice Monster Hunter.
+[GAME] You defeated stone warden.
+[GAME] ** Elixir of icy touch freezes!
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] ** Potion of frost freezes!
+[GAME] ** You have been hexed!
+[GAME] ** You feel fragile!
+[GAME] ** Potion of frost freezes!
+[GAME] ** Potion of frost freezes!
+[GAME] ** You sense a deadly presence.
+[GAME] ** You feel fragile!
+[GAME] ** Potion of frost freezes!
+[GAME] ** Potion of frost freezes!
+[GAME] You can somehow feel the presence of other creatures' minds!
+[GAME] You can somehow feel the presence of other creatures' minds!
+[GAME] -- Prison Guard: "Get over here!" 
+[GAME] ** You are crippled!
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] You can somehow feel the presence of other creatures' minds!
+[GAME] You defeated wraith.
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] You can somehow feel the presence of other creatures' minds!
+[GAME] You can somehow feel the presence of other creatures' minds!
+[GAME] You defeated wraith.
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] You defeated sewer crab.
+[GAME] ** Blizzard brew freezes!
+[GAME] ** Potion of mind vision freezes!
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated wraith.
+[GAME] You defeated slime.
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] ** Potion of mind vision freezes!
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] You defeated gnoll high shaman.
+[GAME] ** Potion of mind vision freezes!
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] ** Elixir of arcane armor freezes!
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] @@ You return to floor 4 of the dungeon.
+[GAME] ** The smell of vegetation is thick in the air.
+[GAME] ** You sense a deadly presence.
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] You defeated gnoll assassin.
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] You defeated slime.
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] ** You feel weakened!
+[GAME] You defeated crystal high shaman.
+[GAME] You defeated flower fairy.
+[GAME] You defeated slime.
+[GAME] ** You are crippled!
+[GAME] ** You are crippled!
+[GAME] ** You are crippled!
+[GAME] ** You are crippled!
+[GAME] You defeated rot lasher.
+[GAME] You defeated gnoll scout.
+[GAME] @@ You return to floor 4 of the dungeon.
+[GAME] ** The smell of vegetation is thick in the air.
+[GAME] ** You sense a deadly presence.
+[GAME] -- The ring tightens around your finger painfully!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] You defeated fairy queen.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] You are now aware of the level layout.
+[GAME] You defeated sewer crab.
+[GAME] You are now aware of the level layout.
+[GAME] You are now aware of the level layout.
+[GAME] You defeated wraith.
+[GAME] You defeated wraith.
+[GAME] You are now aware of the level layout.
+[GAME] You are now aware of the level layout.
+[GAME] In a blink of an eye you were teleported to another location of the level.
+[GAME] In a blink of an eye you were teleported to another location of the level.
+[GAME] In a blink of an eye you were teleported to another location of the level.
+[GAME] In a blink of an eye you were teleported to another location of the level.
+[GAME] In a blink of an eye you were teleported to another location of the level.
+[GAME] In a blink of an eye you were teleported to another location of the level.
+[GAME] In a blink of an eye you were teleported to another location of the level.
+[GAME] @@ Badge unlocked: Expert Researcher (Fill in 160 catalog entries in your journal).
+[GAME] @@ Badge endorsed: Adept Monster Hunter.
+[GAME] You defeated Astrea the Sword Saint.
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] You defeated caustic slime.
+[GAME] You defeated mountain turtle.
+[GAME] ** You are paralysed!
+[GAME] ** You catch fire!
+[GAME] ** You are paralysed!
+[GAME] ** Scroll of divination burns up!
+[GAME] ** You can't move!
+[GAME] @@ You return to floor 1 of the dungeon.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You sense a deadly presence.
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] ** You are poisoned!
+[GAME] You defeated fetid rat.
+[GAME] ** You are paralysed!
+[GAME] You defeated fiddler crab.
+[GAME] You defeated vampire bat.
+[GAME] ** You are bleeding!
+[GAME] You defeated dark elf assassin.
+[GAME] You defeated dark elf assassin.
+[GAME] You defeated marsupial rat.
+[GAME] You picked up: curse infusion.
+[GAME] You picked up: scroll of passage.
+[GAME] You picked up: curse infusion.
+[GAME] You defeated orc warrior.
+[GAME] You defeated treant.
+[GAME] ** There's nothing to grab there.
+[GAME] -- Guard Captain: "Get over here!" 
+[GAME] ** You are crippled!
+[GAME] You defeated horned rabbit.
+[GAME] ** You are poisoned!
+[GAME] @@ You return to floor 1 of the dungeon.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You can't move!
+[GAME] You defeated guard captain.
+[GAME] ** You are poisoned!
+[GAME] ** You catch fire!
+[GAME] You defeated vampire bat.
+[GAME] ** Scroll of passage burns up!
+[GAME] ** You are poisoned!
+[GAME] ** Scroll of magic mapping burns up!
+[GAME] ** Scroll of passage burns up!
+[GAME] You defeated goblin warlock.
+[GAME] ++ You merge 2 1-star crystals into 1 2-star crystal(s)!
+AP BUG 묶음 설명 어긋남 | FerretTuft
+   뜻 앞 ancing the evasion of anything nearby.  Typically this trinket will increase the evasion of all characters by _12.5%_. 뒤 ancing the evasion of anything nearby.  At its current level this trinket will increase the evasion of all characters by _12.5%_.
+   층 1/0 SewerLevel 도전 128 영웅 WARRIOR(어나더)/SOUTH_SWIFT/Endure lv30 HP159/159 ready=true
+   앞 동작
+      누름 Sheep@681
+      누름 Sheep@681
+      누름 Sheep@681
+      나타남 Crab@598
+      누름 Sheep@733
+      아이템 TimeCrystal +0 DROP
+      누름 Sheep@733
+      나타남 EvolvedMobs$Python@546
+      아이템 TimeCrystal +0 THROW
+      아이템 TimeCrystal +0 DROP
+      아이템 TimeCrystal +0 THROW
+      칸 고름 680 Crab
+      아이템 TimeCrystal +0 DROP
+      아이템 TimeCrystal +0 MERGE
+      창 WndCrystalMerge [1-star Time-space Crystal x6 ¶ 2 1-star crystals → 1 2-star ]
+      단추 WndCrystalMerge > Keep merging the results up to higher st
+      뒤로 WndCrystalMerge
+      던짐 TimeCrystal → EvolvedMobs$Python
+      아이템 TimeCrystal +0 THROW
+      아이템 TimeCrystal +0 THROW
+      아이템 TimeCrystal +0 MERGE
+      창 WndCrystalMerge [1-star Time-space Crystal x3 ¶ 2 1-star crystals → 1 2-star ]
+      단추 WndCrystalMerge > Merge
+      ── 아이템 FerretTuft
+AP    그림 bug1 묶음 설명 어긋남 | FerretTuft
+AP BUG 묶음 설명 어긋남 | FerretTuft
+   뜻 앞 ancing the evasion of anything nearby.  Typically this trinket will increase the evasion of all characters by _12.5%_. 뒤 ancing the evasion of anything nearby.  At its current level this trinket will increase the evasion of all characters by _12.5%_.
+   층 1/0 SewerLevel 도전 128 영웅 WARRIOR(어나더)/SOUTH_SWIFT/Endure lv30 HP159/159 ready=true
+   앞 동작
+      누름 Sheep@681
+      누름 Sheep@681
+      누름 Sheep@681
+      나타남 Crab@598
+      누름 Sheep@733
+      아이템 TimeCrystal +0 DROP
+      누름 Sheep@733
+      나타남 EvolvedMobs$Python@546
+      아이템 TimeCrystal +0 THROW
+      아이템 TimeCrystal +0 DROP
+      아이템 TimeCrystal +0 THROW
+      칸 고름 680 Crab
+      아이템 TimeCrystal +0 DROP
+      아이템 TimeCrystal +0 MERGE
+      창 WndCrystalMerge [1-star Time-space Crystal x6 ¶ 2 1-star crystals → 1 2-star ]
+      단추 WndCrystalMerge > Keep merging the results up to higher st
+      뒤로 WndCrystalMerge
+      던짐 TimeCrystal → EvolvedMobs$Python
+      아이템 TimeCrystal +0 THROW
+      아이템 TimeCrystal +0 THROW
+      아이템 TimeCrystal +0 MERGE
+      창 WndCrystalMerge [1-star Time-space Crystal x3 ¶ 2 1-star crystals → 1 2-star ]
+      단추 WndCrystalMerge > Merge
+      ── 아이템 FerretTuft
+[GAME] You defeated sewer crab.
+[GAME] You defeated python.
+[GAME] You defeated treant sapling.
+AP BUG 묶음 설명 어긋남 | SaltCube
+   뜻 앞  health restoration when not starving.  Typically this trinket will increase the amount of time before you grow hungry by _25%_, b 뒤  health restoration when not starving.  At its current level this trinket will increase the amount of time before you grow hungry 
+   층 1/0 SewerLevel 도전 128 영웅 WARRIOR(어나더)/SOUTH_SWIFT/Endure lv30 HP159/159 ready=true
+   앞 동작
+      아이템 FerretTuft THROW
+      칸 고름 680 Crab
+      아이템 FerretTuft +0 DROP
+      누름 Crab@680
+      누름 Crab@680
+      아이템 FerretTuft +0 DROP
+      누름 EvolvedMobs$Python@681
+      바쁜 중에 칸 누름
+      누름 SummonMob$Sapling@680
+      나타남 GhoulGnoll@844
+      아이템 FerretTuft +0 THROW
+      칸 고름 680
+      나타남 SummonMob$OrcWarrior@544
+      누름 SummonMob$OrcWarrior@544
+      나타남 SummonMob$StoneGolem@788
+      누름 SummonMob$OrcWarrior@544
+      아이템 FerretTuft +0 DROP
+      누름 SummonMob$OrcWarrior@598
+      누름 SummonMob$StoneGolem@707
+      아이템 FerretTuft +0 THROW
+      바쁜 중에 칸 누름
+      아이템 FerretTuft +0 THROW
+      누름 SummonMob$OrcWarrior@598
+      ── 아이템 SaltCube
+AP    그림 bug2 묶음 설명 어긋남 | SaltCube
+AP BUG 묶음 설명 어긋남 | SaltCube
+   뜻 앞  health restoration when not starving.  Typically this trinket will increase the amount of time before you grow hungry by _25%_, b 뒤  health restoration when not starving.  At its current level this trinket will increase the amount of time before you grow hungry 
+   층 1/0 SewerLevel 도전 128 영웅 WARRIOR(어나더)/SOUTH_SWIFT/Endure lv30 HP159/159 ready=true
+   앞 동작
+      아이템 FerretTuft THROW
+      칸 고름 680 Crab
+      아이템 FerretTuft +0 DROP
+      누름 Crab@680
+      누름 Crab@680
+      아이템 FerretTuft +0 DROP
+      누름 EvolvedMobs$Python@681
+      바쁜 중에 칸 누름
+      누름 SummonMob$Sapling@680
+      나타남 GhoulGnoll@844
+      아이템 FerretTuft +0 THROW
+      칸 고름 680
+      나타남 SummonMob$OrcWarrior@544
+      누름 SummonMob$OrcWarrior@544
+      나타남 SummonMob$StoneGolem@788
+      누름 SummonMob$OrcWarrior@544
+      아이템 FerretTuft +0 DROP
+      누름 SummonMob$OrcWarrior@598
+      누름 SummonMob$StoneGolem@707
+      아이템 FerretTuft +0 THROW
+      바쁜 중에 칸 누름
+      아이템 FerretTuft +0 THROW
+      누름 SummonMob$OrcWarrior@598
+      ── 아이템 SaltCube
+[GAME] ** You are bleeding!
+[GAME] You defeated stone golem.
+AP BUG 묶음 설명 어긋남 | VialOfBlood
+   뜻 앞 aling effects, but also delaying them.  Typically this trinket will increase the overall health you gain from drinking potions of  뒤 aling effects, but also delaying them.  At its current level this trinket will increase the overall health you gain from drinking 
+   층 1/0 SewerLevel 도전 128 영웅 WARRIOR(어나더)/SOUTH_SWIFT/Endure lv30 HP159/159 ready=true
+   앞 동작
+      바쁜 중에 칸 누름
+      누름 Brute@599
+      아이템 SaltCube +0 THROW
+      누름 Brute@599
+      누름 Brute@599
+      누름 SummonMob$StoneGolem@654
+      바쁜 중에 칸 누름
+      아이템 SaltCube +0 THROW
+      바쁜 중에 칸 누름
+      누름 Brute@599
+      누름 SummonMob$OrcWarrior@598
+      아이템 SaltCube +0 THROW
+      칸 고름 -1
+      아이템 SaltCube +0 THROW
+      바쁜 중에 칸 누름
+      누름 Brute@599
+      아이템 SaltCube +0 DROP
+      누름 EvolvedMobs$WidowSpider@625
+      누름 SummonMob$OrcWarrior@598
+      누름 Brute@599
+      아이템 SaltCube +0 THROW
+      칸 고름 598 SummonMob$OrcWarrior
+      누름 EvolvedMobs$WidowSpider@625
+      ── 아이템 VialOfBlood
+AP    그림 bug3 묶음 설명 어긋남 | VialOfBlood
+AP BUG 묶음 설명 어긋남 | VialOfBlood
+   뜻 앞 aling effects, but also delaying them.  Typically this trinket will increase the overall health you gain from drinking potions of  뒤 aling effects, but also delaying them.  At its current level this trinket will increase the overall health you gain from drinking 
+   층 1/0 SewerLevel 도전 128 영웅 WARRIOR(어나더)/SOUTH_SWIFT/Endure lv30 HP159/159 ready=true
+   앞 동작
+      바쁜 중에 칸 누름
+      누름 Brute@599
+      아이템 SaltCube +0 THROW
+      누름 Brute@599
+      누름 Brute@599
+      누름 SummonMob$StoneGolem@654
+      바쁜 중에 칸 누름
+      아이템 SaltCube +0 THROW
+      바쁜 중에 칸 누름
+      누름 Brute@599
+      누름 SummonMob$OrcWarrior@598
+      아이템 SaltCube +0 THROW
+      칸 고름 -1
+      아이템 SaltCube +0 THROW
+      바쁜 중에 칸 누름
+      누름 Brute@599
+      아이템 SaltCube +0 DROP
+      누름 EvolvedMobs$WidowSpider@625
+      누름 SummonMob$OrcWarrior@598
+      누름 Brute@599
+      아이템 SaltCube +0 THROW
+      칸 고름 598 SummonMob$OrcWarrior
+      누름 EvolvedMobs$WidowSpider@625
+      ── 아이템 VialOfBlood
+[GAME] ** You are bleeding!
+[GAME] You defeated orc warrior.
+[GAME] @@ Badge unlocked: Well Equipped (Fill in one catalog entry for every type of equipment item in your journal).
+[GAME] ** You are paralysed!
+[GAME] ** You are bleeding!
+[GAME] You can't target yourself!
+[GAME] @@ Badge endorsed: Expert Enchanter.
+[GAME] ** You are bleeding!
+[GAME] You defeated black widow.
+[GAME] ** The DM-201 lobs a corrosive grenade!
+[GAME] ** You are melting!
+[GAME] ** The DM-200 fires a jet of toxic exhaust!
+[GAME] ** The ghoul gnoll falls... but it is still twitching.
+[GAME] @@ You return to floor 1 of the dungeon.
+[GAME] You defeated crystal DM-201.
+[GAME] You defeated crystal DM-200.
+[GAME] @@ Badge endorsed: Expert Monster Hunter.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] ** You are crippled!
+[GAME] You defeated dullahan.
+[GAME] You defeated wraith.
+[GAME] ** You are bleeding!
+[GAME] @@ Badge unlocked: Big Game Hunter (Fill in ten catalog entries for rare enemies in your journal).
+[GAME] You defeated armored statue.
+AP END 시간 판 2 동작 2506 저장 13 한 일 {갑옷 Endure=1, 갑옷 NaturesPower=1, 공격·말 걸기=761, 아이템 동작=798, 아이템 종류=89, 이동=2, 저장=13, 전직 SNIPER=1, 전직 SOUTH_SWIFT=1, 창 ClassArmor$1=5, 창 Imp$2$1=1, 창 Potion$2=8, 창 Potion$3=13, 창 ScrollOfDivination$WndDivination=5, 창 WndBag=67, 창 WndCrystalMerge=3, 창 WndQuest=16, 칸 고름=263}
+   합 2 묶음 설명 어긋남 | SaltCube
+   합 2 묶음 설명 어긋남 | VialOfBlood
+   합 2 묶음 설명 어긋남 | FerretTuft
+AP FUZZ items:3/6 씨앗 -1072720138 6.0분
+[Controllers] added manager for application, 1 managers active
+AP 이름 없는 아이템(건너뜀) HolyLance$HolyLanceVFX
+AP 이름 없는 아이템(건너뜀) GnollGeomancer$Boulder
+AP 그림 없는 몹(건너뜀) DirectableAlly
+AP 이름 없는 아이템(건너뜀) WandOfRegrowth$Dewcatcher$Seed
+AP 이름 없는 아이템(건너뜀) WandOfRegrowth$Seedpod$Seed
+AP 종류 아이템 669 몹 320 버프 421
+[GAME] @@ You return to floor 1 of the dungeon.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] ** You are crippled!
+[GAME] ** You are bleeding!
+[GAME] You defeated ironclad spike turtle.
+[GAME] ** You are blinded!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] ** You are crippled!
+[GAME] ** You are blinded!
+[GAME] You defeated war rabbit.
+[GAME] ** You catch fire!
+[GAME] ** Scroll of magic mapping burns up!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] ** You are crippled!
+[GAME] ** You are blinded!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** The ghoul gnoll falls... but it is still twitching.
+[GAME] You defeated ghoul gnoll.
+[GAME] ** You are blinded!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] ** You are crippled!
+[GAME] You defeated dwarf monk.
+[GAME] ** You are blinded!
+[GAME] ** You catch fire!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] You defeated crazy bandit.
+[GAME] You defeated shadow slime.
+[GAME] ** You catch fire!
+[GAME] ** You are blinded!
+[GAME] You defeated firefly spirit.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] ** You are crippled!
+[GAME] ** You are blinded!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You catch fire!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] You defeated castle knight.
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] ** You are crippled!
+[GAME] You defeated mushling.
+[GAME] ** You are blinded!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] You defeated spike turtle.
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+AP 판 2 ELEMENTALIST 어나더 도전 0
+[GAME] @@ You descend to floor 1 of the dungeon.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Novice Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Adept Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Expert Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Master Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Grandmaster Adventurer.
+[GAME] ++ The mask disintegrates as its power flows into you!
+[GAME] ++ The crown glows brightly and then disintegrates as your armor transforms!
+[GAME] @@ Badge endorsed: Adept Enchanter.
+[GAME] @@ You return to floor 3 of the dungeon.
+[GAME] @@ Badge unlocked: Duelist Unlocked! (Unlock the Duelist by equipping a tier 2 or higher weapon with no strength penalty).
+[GAME] ** You are crippled!
+[GAME] You defeated wraith.
+[GAME] ** You are crippled!
+[GAME] ** You are crippled!
+[GAME] ** That chest is a mimic!
+[GAME] -- Your grip involuntarily tightens around the weapon.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] You defeated mimic.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] You defeated war rabbit.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] @@ Badge endorsed: Novice Monster Hunter.
+[GAME] You defeated spike turtle.
+[GAME] You defeated gnoll assassin.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] You defeated mushling.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] You defeated siren.
+[GAME] You defeated dragonblood kobold.
+[GAME] @@ Badge endorsed: Expert Enchanter.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You have been hexed!
+[GAME] You defeated fire elemental.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] You defeated lesser earth spirit.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** Your weapon is building energy and getting warm...
+[GAME] You defeated gnoll scout.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** The ripper demon prepares to leap!
+[GAME] ** You are bleeding!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] You defeated ripper demon.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] -- Your weapon is hot! It's about to explode!
+[GAME] @@ You return to floor 3 of the dungeon.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You sense a deadly presence.
+AP BUG 저장 어긋남 | 이어 하기 가방 TrapMechanism
+   뜻 앞 [o increasing your affinity towards it.  Typically this trinket will make _25%_ of unthemed floors become filled with either traps or chasms instead. Additionall] 뒤 [o increasing your affinity towards it.  At its current level this trinket will make _25%_ of unthemed floors become filled with either traps or chasms instead. ]
+   층 3/0 SewerLevel 도전 0 영웅 ELEMENTALIST/SPIRIT_CONTRACTOR/SpiritSurge lv30 HP165/165 ready=true
+   앞 동작
+      나타남 Monk@341
+      아이템 MirrorKnife THROW
+      칸 고름 219 RoyalKnight
+      누름 Monk@299
+      바쁜 중에 칸 누름
+      던짐 MirrorKnife → RoyalKnight
+      아이템 MirrorKnife +0 DROP
+      아이템 MirrorKnife +9 DROP
+      바쁜 중에 칸 누름
+      누름 Monk@299
+      아이템 MirrorKnife +0 DROP
+      바쁜 중에 칸 누름
+      누름 EvolvedMobs$RoyalGuard@300
+      바쁜 중에 칸 누름
+      누름 EvolvedMobs$RoyalGuard@300
+      바쁜 중에 칸 누름
+      누름 Monk@299
+      바쁜 중에 칸 누름
+      누름 Monk@299
+      바쁜 중에 칸 누름
+      아이템 MirrorKnife +0 DROP
+      누름 Monk@299
+      바쁜 중에 칸 누름
+      저장하고 이어 하기
+AP    그림 bug1 저장 어긋남 | 이어 하기 가방 TrapMechanism
+[GAME] You defeated dwarf monk.
+[GAME] Royal Knight falls to their knees and can fight no longer.
+[GAME] -- You feel something stirring at the bottom of your soul.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] You defeated frog commander.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] You defeated castle knight.
+[GAME] You defeated war rabbit.
+[GAME] You defeated lesser earth spirit.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] You defeated mushroom knight.
+[GAME] ** You catch fire!
+[GAME] ** Scroll of teleportation burns up!
+[GAME] ** Your dart's tip is about to expire.
+[GAME] You defeated earth elemental.
+[GAME] ** Your weapon is building energy and getting warm...
+[GAME] You defeated minotaur.
+[GAME] ** Your dart's tip is about to expire.
+[GAME] -- Your dart's tip has expired.
+[GAME] -- The elemental is charging up!
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] @@ You return to floor 3 of the dungeon.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You catch fire!
+[GAME] -- The elemental is charging up!
+[GAME] You defeated crimson great bat.
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] -- The elemental is charging up!
+[GAME] ** You catch fire!
+[GAME] You defeated newborn fire elemental.
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] -- Your weapon is hot! It's about to explode!
+[GAME] You defeated necromancer's skeleton.
+AP 아이템 한 바퀴 끝
+[GAME] You defeated royal guard.
+[GAME] ** Your weapon is building energy and getting warm...
+[GAME] ** This card only works in the modern world.
+[GAME] You defeated frost elemental.
+[GAME] @@ You return to floor 3 of the dungeon.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You sense a deadly presence.
+[GAME] ** This card only works in the modern world.
+[GAME] You defeated magitech construct.
+[GAME] You defeated golden bee.
+[GAME] You defeated golden bee.
+[GAME] -- Your weapon is hot! It's about to explode!
+[GAME] You defeated golden bee.
+[GAME] You defeated golden bee.
+[GAME] @@ Badge endorsed: Adept Monster Hunter.
+[GAME] You defeated golden bee.
+[GAME] You defeated golden bee.
+[GAME] ** You can make nothing of the formulae in this book.
+[GAME] ** You can make nothing of the formulae in this book.
+[GAME] ** You can make nothing of the formulae in this book.
+[GAME] ** You can make nothing of the formulae in this book.
+[GAME] ** You can make nothing of the formulae in this book.
+[GAME] ** You can make nothing of the formulae in this book.
+[GAME] ** You can make nothing of the formulae in this book.
+[GAME] ** Your weapon is building energy and getting warm...
+[GAME] You defeated steel-plated gnoll.
+[GAME] You defeated ice crystal slime.
+[GAME] You defeated fetid rat.
+[GAME] ** You are paralysed!
+[GAME] The phantom piranha teleports away...
+[GAME] ** The armor does not have enough charge to use its special power!
+[GAME] -- The armor constricts around you painfully.
+[GAME] ** You can't remove a cursed item!
+[GAME] -- Your weapon is hot! It's about to explode!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] You defeated castle knight.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] You defeated gnoll scout.
+[GAME] ** You can't remove a cursed item!
+[GAME] You defeated crystal vampire bat.
+[GAME] ** You are bleeding!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't move!
+[GAME] You defeated black slime.
+[GAME] ** Your weapon is building energy and getting warm...
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] You defeated fungal spinner.
+[GAME] ** You catch fire!
+[GAME] -- The artifact painfully binds itself to you.
+[GAME] You defeated crystal high shaman.
+[GAME] You defeated treant.
+[GAME] -- Your weapon is hot! It's about to explode!
+[GAME] You defeated goblin king.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** That chest is a mimic!
+[GAME] ** The mimic ate your unstable Rift Javelin!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** The ripper demon prepares to leap!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] -- The crystal mimic has escaped!
+[GAME] -- The artifact painfully binds itself to you.
+[GAME] ++ Your Cape begins radiating energy, you feel protected!
+[GAME] ++ Your Cape grows stronger!
+[GAME] @@ You return to floor 3 of the dungeon.
+[GAME] You defeated ripper demon.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ++ Your Cape grows stronger!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] You defeated crimson great bat.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** Your Cape becomes inert again.
+[GAME] You defeated swarm of flies.
+[GAME] You defeated swarm of flies.
+[GAME] You defeated fiddler crab.
+[GAME] You defeated slime king.
+[GAME] You defeated frog king.
+[GAME] ** The ripper demon prepares to leap!
+[GAME] ** Your weapon is building energy and getting warm...
+[GAME] ++ Your Cape begins radiating energy, you feel protected!
+[GAME] ++ Your Cape grows stronger!
+[GAME] You defeated ripper demon.
+[GAME] You defeated cave spinner.
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] ++ Your Cape grows stronger!
+[GAME] ** Your Cape becomes inert again.
+[GAME] ** You catch fire!
+[GAME] @@ The demonic energy here seems to lessen as the spawner dies.
+[GAME] You defeated demon spawner.
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] ++ Your Cape begins radiating energy, you feel protected!
+[GAME] ++ Your Cape grows stronger!
+[GAME] ++ Your Cape grows stronger!
+[GAME] You defeated armored statue.
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] ++ Your Cape grows stronger!
+[GAME] ** You catch fire!
+[GAME] ** The wyvern takes a deep breath!
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] ++ Your Cape grows stronger!
+[GAME] ** Your Cape becomes inert again.
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] You hear something die in the distance.
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] ** The wyvern takes a deep breath!
+[GAME] ** You catch fire!
+[GAME] ++ Your Cape begins radiating energy, you feel protected!
+[GAME] ** You catch fire!
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] ** You catch fire!
+[GAME] ++ Your Cape grows stronger!
+[GAME] You defeated wyvern.
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] @@ Badge endorsed: Expert Monster Hunter.
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] ++ Your Cape grows stronger!
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] ** You are charmed!
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] -- Your weapon is hot! It's about to explode!
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] ** You can't bear to eat it raw.
+[GAME] ** You catch fire!
+[GAME] ** Your Cape becomes inert again.
+[GAME] ** You catch fire!
+[GAME] ** You can't bear to eat it raw.
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] You defeated Astrea the Sword Saint.
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] You defeated vampire countess.
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] ** You feel weakened!
+[GAME] ** You catch fire!
+[GAME] ** You can't bear to eat it raw.
+[GAME] ** You can't bear to eat it raw.
+[GAME] ** You can't bear to eat it raw.
+[GAME] The fizzing liquid burns all the way down!
+[GAME] ** You catch fire!
+[GAME] ** You are bleeding!
+[GAME] ++ Your Cape begins radiating energy, you feel protected!
+[GAME] ++ Your heart starts pounding!
+[GAME] The fizzing liquid burns all the way down!
+[GAME] ++ Your heart starts pounding!
+[GAME] You defeated cockatrice.
+[GAME] ** Your weapon is building energy and getting warm...
+[GAME] The fizzing liquid burns all the way down!
+[GAME] ++ Your heart starts pounding!
+[GAME] The fizzing liquid burns all the way down!
+[GAME] ** Your Cape becomes inert again.
+[GAME] ++ Your heart starts pounding!
+[GAME] The fizzing liquid burns all the way down!
+[GAME] ++ Your heart starts pounding!
+[GAME] That food tasted delicious!
+[GAME] ** You catch fire!
+[GAME] ** You are bleeding!
+[GAME] ++ Your Cape begins radiating energy, you feel protected!
+[GAME] That food tasted delicious!
+[GAME] ** You feel weakened!
+[GAME] ** You feel fragile!
+[GAME] ** The rush fades, and your whole body feels heavy...
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] That food tasted delicious!
+[GAME] You defeated minotaur.
+[GAME] -- Your weapon is hot! It's about to explode!
+[GAME] ** You catch fire!
+[GAME] That food tasted delicious!
+[GAME] ** Your Cape becomes inert again.
+[GAME] That food tasted delicious!
+[GAME] @@ Badge endorsed: Novice Gourmet.
+[GAME] That food tasted delicious!
+[GAME] That food tasted delicious!
+[GAME] That was sweet and refreshing!
+[GAME] You defeated gnoll scout.
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] That was sweet and refreshing!
+[GAME] @@ You return to floor 3 of the dungeon.
+[GAME] ** Your weapon is building energy and getting warm...
+[GAME] You defeated blood bishop.
+[GAME] That was sweet and refreshing!
+[GAME] ** You have been hexed!
+[GAME] ++ Your Cape begins radiating energy, you feel protected!
+[GAME] You defeated unicorn.
+[GAME] You defeated wraith.
+[GAME] ** Your Cape becomes inert again.
+[GAME] You stick the bandage over your wound.
+[GAME] ** The thief stole unstable Rift Javelin from you!
+[GAME] You stick the bandage over your wound.
+[GAME] ** You have been hexed!
+[GAME] ** You sense a deadly presence.
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] You defeated albino rat.
+[GAME] You stick the bandage over your wound.
+[GAME] -- The thief gets away with your unstable Rift Javelin!
+[GAME] You stick the bandage over your wound.
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] You defeated gnoll shaman.
+[GAME] -- Your weapon is hot! It's about to explode!
+[GAME] Sweet, strong coffee chases away drowsiness.
+[GAME] ++ Your Cape begins radiating energy, you feel protected!
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] You defeated devouring slime.
+[GAME] Sweet, strong coffee chases away drowsiness.
+[GAME] You defeated crazy thief.
+[GAME] Sweet, strong coffee chases away drowsiness.
+[GAME] ** You are poisoned!
+[GAME] ** Your Cape becomes inert again.
+[GAME] Sweet, strong coffee chases away drowsiness.
+[GAME] ** Your weapon is building energy and getting warm...
+[GAME] Sweet and fizzy, it snaps you awake!
+[GAME] @@ Badge endorsed: Adept Gourmet.
+[GAME] ** You are poisoned!
+[GAME] Sweet and fizzy, it snaps you awake!
+[GAME] Sweet and fizzy, it snaps you awake!
+[GAME] Sweet and fizzy, it snaps you awake!
+[GAME] Sweet and fizzy, it snaps you awake!
+[GAME] You defeated gnoll scout.
+[GAME] Slurp! You drank every last drop of the broth.
+[GAME] ** You can't move!
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] ++ Your Cape begins radiating energy, you feel protected!
+[GAME] You defeated fungal spinner.
+[GAME] Slurp! You drank every last drop of the broth.
+[GAME] ** You are poisoned!
+[GAME] @@ You return to floor 3 of the dungeon.
+[GAME] ** You sense a deadly presence.
+[GAME] -- Your weapon is hot! It's about to explode!
+[GAME] You defeated mushroom lord.
+[GAME] Slurp! You drank every last drop of the broth.
+[GAME] ** Your Cape becomes inert again.
+[GAME] You defeated fairy princess.
+[GAME] You wrap tape around the gaps in your armor. Somehow it feels reassuring.
+[GAME] ++ Your Cape begins radiating energy, you feel protected!
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] You go for the drumstick first! So crispy!
+[GAME] ** Your Cape becomes inert again.
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] You go for the drumstick first! So crispy!
+[GAME] ** Your weapon is building energy and getting warm...
+[GAME] You defeated Elysia the Saint.
+[GAME] You go for the drumstick first! So crispy!
+[GAME] @@ Badge endorsed: Expert Gourmet.
+[GAME] You defeated swarm of flies.
+[GAME] You defeated swarm of flies.
+[GAME] You defeated griffin.
+[GAME] -- Your weapon is hot! It's about to explode!
+[GAME] You take a huge bite!
+[GAME] ++ Your Cape begins radiating energy, you feel protected!
+[GAME] You take a huge bite!
+[GAME] You take a huge bite!
+[GAME] You take a huge bite!
+[GAME] ** Your Cape becomes inert again.
+[GAME] You take a huge bite!
+[GAME] ++ Your Cape begins radiating energy, you feel protected!
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] ** Your weapon is building energy and getting warm...
+[GAME] You feel refreshed all the way through!
+[GAME] @@ You return to floor 3 of the dungeon.
+[GAME] ** You sense a deadly presence.
+[GAME] You feel refreshed all the way through!
+[GAME] You feel refreshed all the way through!
+[GAME] You feel refreshed all the way through!
+[GAME] ** Your Cape becomes inert again.
+[GAME] You defeated magitech construct.
+[GAME] ** That chest is a mimic!
+[GAME] ** The mimic ate your firebomb!
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] You defeated fiddler crab.
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] -- Your weapon is hot! It's about to explode!
+[GAME] -- The crystal mimic has escaped!
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] ++ Your Cape begins radiating energy, you feel protected!
+[GAME] Mix, mix! You finish every last grain!
+[GAME] @@ Badge endorsed: Master Gourmet.
+[GAME] ** Your Cape becomes inert again.
+[GAME] Mix, mix! You finish every last grain!
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] ++ Your Cape begins radiating energy, you feel protected!
+[GAME] You defeated sewer crab.
+[GAME] Mix, mix! You finish every last grain!
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] Mix, mix! You finish every last grain!
+[GAME] Mix, mix! You finish every last grain!
+[GAME] ** Your Cape becomes inert again.
+[GAME] ** You catch fire!
+[GAME] ++ Your Cape begins radiating energy, you feel protected!
+[GAME] ** You catch fire!
+[GAME] You defeated gnoll scout.
+[GAME] ** You catch fire!
+[GAME] You pick out the pieces with the most caramel first.
+[GAME] ** Your weapon is building energy and getting warm...
+[GAME] ** Your Cape becomes inert again.
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] You pick out the pieces with the most caramel first.
+[GAME] You defeated sewer snake.
+[GAME] -- Your weapon is hot! It's about to explode!
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] ** You catch fire!
+[GAME] ++ Your Cape begins radiating energy, you feel protected!
+[GAME] ** You catch fire!
+[GAME] The cheese stretches as long as your arm!
+[GAME] You defeated marsupial rat.
+[GAME] ** You catch fire!
+[GAME] The cheese stretches as long as your arm!
+[GAME] ** You catch fire!
+[GAME] The cheese stretches as long as your arm!
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] The cheese stretches as long as your arm!
+[GAME] @@ Badge endorsed: Grandmaster Gourmet.
+[GAME] ** You catch fire!
+[GAME] ** Your Cape becomes inert again.
+[GAME] The cheese stretches as long as your arm!
+[GAME] ** Your weapon is building energy and getting warm...
+[GAME] The cheese stretches as long as your arm!
+[GAME] You forgot to shake it. The last sip is incredibly rich!
+[GAME] ** You catch fire!
+[GAME] ++ Your Cape begins radiating energy, you feel protected!
+[GAME] ** You catch fire!
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] ** You catch fire!
+[GAME] You forgot to shake it. The last sip is incredibly rich!
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] You forgot to shake it. The last sip is incredibly rich!
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] ** You are crippled!
+[GAME] You forgot to shake it. The last sip is incredibly rich!
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] You defeated slime.
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] You forgot to shake it. The last sip is incredibly rich!
+[GAME] ** Your Cape becomes inert again.
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] ++ Your Cape begins radiating energy, you feel protected!
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] -- Your weapon is hot! It's about to explode!
+[GAME] You defeated gnoll scout.
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] You open it up and spread the cream evenly.
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] ** You are crippled!
+[GAME] You open it up and spread the cream evenly.
+[GAME] ** You catch fire!
+[GAME] ** Your Cape becomes inert again.
+[GAME] ** You catch fire!
+[GAME] ++ Your Cape begins radiating energy, you feel protected!
+[GAME] ** Your weapon is building energy and getting warm...
+[GAME] @@ You return to floor 3 of the dungeon.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You catch fire!
+[GAME] You open it up and spread the cream evenly.
+[GAME] You go back for broth twice. Your frozen hands loosen up.
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] ** You are crippled!
+[GAME] ** You catch fire!
+[GAME] ** Your Cape becomes inert again.
+[GAME] You go back for broth twice. Your frozen hands loosen up.
+[GAME] ++ Your Cape begins radiating energy, you feel protected!
+[GAME] ** You catch fire!
+[GAME] You go back for broth twice. Your frozen hands loosen up.
+[GAME] ** You are crippled!
+[GAME] You go back for broth twice. Your frozen hands loosen up.
+[GAME] You go back for broth twice. Your frozen hands loosen up.
+[GAME] ** Your Cape becomes inert again.
+[GAME] ++ Your Cape begins radiating energy, you feel protected!
+[GAME] ** You catch fire!
+[GAME] You start with the end piece.
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] ** You are crippled!
+[GAME] ** You catch fire!
+[GAME] You start with the end piece.
+[GAME] -- Your weapon is hot! It's about to explode!
+[GAME] ** You catch fire!
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] You start with the end piece.
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] ** Your Cape becomes inert again.
+[GAME] ** You catch fire!
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] ++ Your Cape begins radiating energy, you feel protected!
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] ** You catch fire!
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] You start with the end piece.
+[GAME] ** You catch fire!
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] ** You are crippled!
+[GAME] Snap! The skin bursts and the juice runs out!
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] Snap! The skin bursts and the juice runs out!
+[GAME] ** You catch fire!
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] ** You catch fire!
+[GAME] Snap! The skin bursts and the juice runs out!
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] ** Your Cape becomes inert again.
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] Snap! The skin bursts and the juice runs out!
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] ++ Your Cape begins radiating energy, you feel protected!
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] ** Your weapon is building energy and getting warm...
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] Snap! The skin bursts and the juice runs out!
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] You leave exactly three spoonfuls of water. Perfect!
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] ** You are poisoned!
+[GAME] ** The DM-200 fires a jet of toxic exhaust!
+[GAME] You leave exactly three spoonfuls of water. Perfect!
+[GAME] You defeated gnoll scout.
+[GAME] You leave exactly three spoonfuls of water. Perfect!
+[GAME] ** Your Cape becomes inert again.
+[GAME] You leave exactly three spoonfuls of water. Perfect!
+[GAME] You leave exactly three spoonfuls of water. Perfect!
+[GAME] You leave exactly three spoonfuls of water. Perfect!
+[GAME] -- Your weapon is hot! It's about to explode!
+[GAME] Bitter and smooth. Your mind clears.
+[GAME] ** You feel weakened!
+[GAME] ** You have been hexed!
+[GAME] You defeated basilisk.
+[GAME] ++ Your Cape begins radiating energy, you feel protected!
+[GAME] You defeated DM-200.
+[GAME] ** You feel fragile!
+[GAME] Bitter and smooth. Your mind clears.
+[GAME] Bitter and smooth. Your mind clears.
+[GAME] ** You feel weakened!
+[GAME] ** Your Cape becomes inert again.
+[GAME] Bitter and smooth. Your mind clears.
+[GAME] The lump of chocolate at the tip! This is what you were waiting for.
+[GAME] ** You are poisoned!
+[GAME] You defeated crystal high shaman.
+[GAME] The lump of chocolate at the tip! This is what you were waiting for.
+[GAME] ** You can't move!
+[GAME] ** Your weapon is building energy and getting warm...
+[GAME] The lump of chocolate at the tip! This is what you were waiting for.
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] ** You are crippled!
+[GAME] ++ Your Cape begins radiating energy, you feel protected!
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] ** You are crippled!
+[GAME] You nearly snap the spoon while unfolding it. A hearty cup!
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] You defeated armored statue.
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] -- Your weapon is hot! It's about to explode!
+[GAME] You nearly snap the spoon while unfolding it. A hearty cup!
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] You defeated wraith.
+[GAME] ** Your Cape becomes inert again.
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] You nearly snap the spoon while unfolding it. A hearty cup!
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] ** You are crippled!
+[GAME] ++ Your Cape begins radiating energy, you feel protected!
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] You nearly snap the spoon while unfolding it. A hearty cup!
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] ** You are crippled!
+[GAME] Chewy! You get sauce all over your mouth.
+[GAME] ** You catch fire!
+[GAME] ** You are poisoned!
+[GAME] Chewy! You get sauce all over your mouth.
+[GAME] ** Your Cape becomes inert again.
+[GAME] Chewy! You get sauce all over your mouth.
+[GAME] @@ You return to floor 3 of the dungeon.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You sense a deadly presence.
+[GAME] Chewy! You get sauce all over your mouth.
+[GAME] ** You feel fragile!
+[GAME] You defeated fairy queen.
+[GAME] Chewy! You get sauce all over your mouth.
+[GAME] Crunch! Your hand returns to the bag on its own.
+[GAME] Crunch! Your hand returns to the bag on its own.
+[GAME] ** You catch fire!
+[GAME] ++ Your Cape begins radiating energy, you feel protected!
+[GAME] You defeated marsupial rat.
+[GAME] ** You catch fire!
+[GAME] Crunch! Your hand returns to the bag on its own.
+[GAME] ** You feel fragile!
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] Crunch! Your hand returns to the bag on its own.
+[GAME] ** You catch fire!
+[GAME] ** Your Cape becomes inert again.
+[GAME] ** Your weapon is building energy and getting warm...
+[GAME] ** You catch fire!
+[GAME] ** You feel fragile!
+[GAME] Wholesome and filling. Even your hands feel warm.
+[GAME] ++ Your Cape begins radiating energy, you feel protected!
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] Wholesome and filling. Even your hands feel warm.
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] ** You catch fire!
+[GAME] Wholesome and filling. Even your hands feel warm.
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] Wholesome and filling. Even your hands feel warm.
+[GAME] ** Your Cape becomes inert again.
+[GAME] ** You catch fire!
+[GAME] Crack! The sugar shell shatters and juice bursts out!
+[GAME] ++ Your Cape begins radiating energy, you feel protected!
+[GAME] ** You catch fire!
+[GAME] Crack! The sugar shell shatters and juice bursts out!
+[GAME] ** You feel fragile!
+[GAME] ** You catch fire!
+[GAME] Crack! The sugar shell shatters and juice bursts out!
+[GAME] Crack! The sugar shell shatters and juice bursts out!
+[GAME] Crack! The sugar shell shatters and juice bursts out!
+[GAME] ** You catch fire!
+[GAME] -- Your weapon is hot! It's about to explode!
+[GAME] ** You catch fire!
+[GAME] ** Your Cape becomes inert again.
+[GAME] Slurp... The fried tofu releases all the broth it was holding.
+[GAME] ** You catch fire!
+[GAME] ++ Your Cape begins radiating energy, you feel protected!
+[GAME] ** You feel fragile!
+[GAME] @@ You return to floor 3 of the dungeon.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You catch fire!
+[GAME] Slurp... The fried tofu releases all the broth it was holding.
+[GAME] ** You catch fire!
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] ** You catch fire!
+[GAME] ** Your Cape becomes inert again.
+[GAME] You dunk them deep in the cheese!
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] ** You are crippled!
+[GAME] ++ Your Cape begins radiating energy, you feel protected!
+[GAME] ** You feel fragile!
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+AP 판 3 ROGUE 도전 256
+[GAME] @@ You descend to floor 1 of the dungeon.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Novice Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Adept Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Expert Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Master Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Grandmaster Adventurer.
+[GAME] ++ The mask disintegrates as its power flows into you!
+[GAME] ++ The crown glows brightly and then disintegrates as your armor transforms!
+[GAME] @@ You return to floor 4 of the dungeon.
+[GAME] ++ You're certain that there's a secret room somewhere on this floor.
+[GAME] You dunk them deep in the cheese!
+[GAME] You dunk them deep in the cheese!
+[GAME] You dunk them deep in the cheese!
+[GAME] You dunk them deep in the cheese!
+[GAME] You dunk them deep in the cheese!
+[GAME] You dunk them deep in the cheese!
+[GAME] It is a soft one! You lick the juice off your wrist.
+[GAME] It is a soft one! You lick the juice off your wrist.
+[GAME] It is a soft one! You lick the juice off your wrist.
+[GAME] It is a soft one! You lick the juice off your wrist.
+[GAME] @@ Badge endorsed: Novice Gourmet.
+[GAME] Royal Knight falls to their knees and can fight no longer.
+[GAME] You finish the whole thing in no time! You feel sturdy.
+[GAME] You defeated skeleton.
+[GAME] You finish the whole thing in no time! You feel sturdy.
+[GAME] You finish the whole thing in no time! You feel sturdy.
+[GAME] You finish the whole thing in no time! You feel sturdy.
+[GAME] @@ Badge endorsed: Novice Monster Hunter.
+[GAME] You press the mask on tight. Your own breathing sounds very loud.
+[GAME] You press the mask on tight. Your own breathing sounds very loud.
+[GAME] You press the mask on tight. Your own breathing sounds very loud.
+[GAME] ** The spear-wielding gnoll moves to attack!
+[GAME] You defeated stone golem.
+[GAME] You press the mask on tight. Your own breathing sounds very loud.
+[GAME] You press the mask on tight. Your own breathing sounds very loud.
+[GAME] You press the mask on tight. Your own breathing sounds very loud.
+[GAME] You press the mask on tight. Your own breathing sounds very loud.
+[GAME] Chewy and savory, dipped in salt.
+[GAME] You defeated wraith.
+[GAME] You defeated wraith.
+[GAME] Chewy and savory, dipped in salt.
+[GAME] Chewy and savory, dipped in salt.
+[GAME] Chewy and savory, dipped in salt.
+[GAME] Crisp outside, soft inside!
+[GAME] Crisp outside, soft inside!
+[GAME] @@ Badge endorsed: Adept Gourmet.
+[GAME] Crisp outside, soft inside!
+[GAME] Crisp outside, soft inside!
+[GAME] Crisp outside, soft inside!
+[GAME] Crisp outside, soft inside!
+[GAME] You defeated wraith.
+[GAME] That food tasted delicious!
+[GAME] That food tasted delicious!
+[GAME] You defeated void slime.
+[GAME] You defeated frog king.
+[GAME] You defeated wraith.
+[GAME] ** The DM-200 fires a jet of toxic exhaust!
+[GAME] ** You are poisoned!
+[GAME] 36 gold vanishes into the device.
+[GAME] ** You are poisoned!
+[GAME] ** It is still cooling down. (97 turns left)
+[GAME] ** It is still cooling down. (97 turns left)
+[GAME] ** The DM-200 fires a jet of toxic exhaust!
+[GAME] You defeated sewer crab.
+[GAME] ** It is still cooling down. (94 turns left)
+[GAME] ** It is still cooling down. (92 turns left)
+[GAME] ** It is still cooling down. (91 turns left)
+[GAME] ** It is still cooling down. (91 turns left)
+[GAME] ** It is still cooling down. (91 turns left)
+[GAME] ++ 5! A golden shield surrounds you.
+[GAME] ** You are poisoned!
+[GAME] -- Prison Guard: "Get over here!" 
+[GAME] ** You are crippled!
+[GAME] ++ 5! A golden shield surrounds you.
+[GAME] You defeated magitech construct.
+[GAME] You defeated Silphina the Storm Archer.
+[GAME] ++ 6! Jackpot! Gold pours out and you gain 2 platinum chips!
+[GAME] ++ 2! You feel a little better.
+[GAME] You defeated prison guard.
+[GAME] ++ 2! You feel a little better.
+[GAME] ** You are poisoned!
+[GAME] ** The DM-200 fires a jet of toxic exhaust!
+[GAME] @@ You return to floor 4 of the dungeon.
+[GAME] ++ You're certain that there's a secret room somewhere on this floor.
+[GAME] ++ You attach the executioner's ribbon to the dagger.
+[GAME] ** This weapon already has that charm.
+[GAME] ** This weapon already has that charm.
+[GAME] ** This weapon already has that charm.
+[GAME] ** You are poisoned!
+[GAME] ** Elixir of aquatic rejuvenation freezes!
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] ** Potion of frost freezes!
+[GAME] ** The DM-200 fires a jet of toxic exhaust!
+[GAME] ** Potion of frost freezes!
+[GAME] You defeated fungal sentry.
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] You can somehow feel the presence of other creatures' minds!
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] ** Potion of mind vision freezes!
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] You can somehow feel the presence of other creatures' minds!
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] You can somehow feel the presence of other creatures' minds!
+[GAME] ** Potion of mind vision freezes!
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] ** The DM-200 fires a jet of toxic exhaust!
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] You can somehow feel the presence of other creatures' minds!
+[GAME] ** Potion of frost freezes!
+[GAME] You defeated devouring slime.
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] ** Potion of frost freezes!
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] ** You noticed something.
+[GAME] You can somehow feel the presence of other creatures' minds!
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] ** Blizzard brew freezes!
+[GAME] ** Blizzard brew freezes!
+[GAME] ** Blizzard brew freezes!
+[GAME] ** You are hungry.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] ** Potion of frost freezes!
+[GAME] ** You are hungry.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] ** Potion of frost freezes!
+[GAME] ** You are hungry.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] -- You are starving!
+[GAME] You defeated swarm of flies.
+[GAME] You defeated gnoll scout.
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] You defeated slime.
+[GAME] You defeated swarm of flies.
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] You defeated swarm of flies.
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] You defeated gnoll scout.
+[GAME] @@ You return to floor 4 of the dungeon.
+[GAME] ++ You're certain that there's a secret room somewhere on this floor.
+[GAME] ** You sense a deadly presence.
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] You defeated earth elemental.
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] You defeated sewer crab.
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] You defeated rot heart.
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] ** You noticed something.
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] @@ Badge endorsed: Adept Monster Hunter.
+[GAME] You defeated skeleton.
+[GAME] You defeated crimson great bat.
+[GAME] ** There was a mimic there!
+[GAME] ** That chest is a mimic!
+[GAME] @@ You return to floor 4 of the dungeon.
+[GAME] ++ You're certain that there's a secret room somewhere on this floor.
+[GAME] You defeated slime.
+[GAME] You defeated phantom piranha.
+[GAME] You defeated mimic.
+[GAME] You defeated slime.
+[GAME] ** You can't move!
+[GAME] ** You are bleeding!
+[GAME] ** You are bleeding!
+[GAME] ** You are poisoned!
+[GAME] You defeated venom cockatrice.
+[GAME] ** You are paralysed!
+[GAME] -- The ring tightens around your finger painfully!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] -- The ring tightens around your finger painfully!
+[GAME] You defeated swarm of flies.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] You defeated frog king.
+[GAME] ** You can't remove a cursed item!
+[GAME] You defeated crystal wisp.
+[GAME] ** You can't remove a cursed item!
+[GAME] You defeated swarm of flies.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] You are now aware of the level layout.
+[GAME] ** You can't move!
+[GAME] You are now aware of the level layout.
+[GAME] You defeated earth elemental.
+[GAME] ** You are bleeding!
+[GAME] You are now aware of the level layout.
+[GAME] You are now aware of the level layout.
+[GAME] You are now aware of the level layout.
+[GAME] You are now aware of the level layout.
+[GAME] You are now aware of the level layout.
+[GAME] In a blink of an eye you were teleported to another location of the level.
+[GAME] In a blink of an eye you were teleported to another location of the level.
+[GAME] In a blink of an eye you were teleported to another location of the level.
+[GAME] In a blink of an eye you were teleported to another location of the level.
+[GAME] You defeated abyssal slime.
+AP END 시간 판 3 동작 2681 저장 14 한 일 {갑옷 ShadowClone=1, 갑옷 SpiritSurge=1, 공격·말 걸기=830, 아이템 동작=773, 아이템 종류=96, 이동=2, 저장=13, 전직 ASSASSIN=1, 전직 SPIRIT_CONTRACTOR=1, 창 ClassArmor$1=3, 창 KindofMisc$1=11, 창 Potion$2=7, 창 Potion$3=10, 창 RoyalKnight$2$1=1, 창 ScrollOfDivination$WndDivination=1, 창 TippedDart$1=9, 창 WndBag=38, 칸 고름=238}
+   합 1 저장 어긋남 | 이어 하기 가방 TrapMechanism
