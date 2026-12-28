@@ -1,0 +1,3046 @@
+AP FUZZ boss:1/8 씨앗 4448226264 6.0분
+[Controllers] added manager for application, 1 managers active
+AP 이름 없는 아이템(건너뜀) HolyLance$HolyLanceVFX
+AP 이름 없는 아이템(건너뜀) GnollGeomancer$Boulder
+AP 그림 없는 몹(건너뜀) DirectableAlly
+AP 이름 없는 아이템(건너뜀) WandOfRegrowth$Dewcatcher$Seed
+AP 이름 없는 아이템(건너뜀) WandOfRegrowth$Seedpod$Seed
+AP 종류 아이템 669 몹 320 버프 421
+AP 판 1 MAGE 도전 160
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 초보 탐험가 (6레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 능숙한 탐험가 (12레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 베테랑 탐험가 (18레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 마스터 탐험가 (24레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 최고의 탐험가 (30레벨 도달)
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 당신의 방어구가 변화함에 따라, 왕관은 밝게 빛나다가 산산조각나 버렸다!
+[GAME] 호두과자을(를) 얻었다.
+[GAME] 후루룩... 유부가 머금은 국물이 입안에 퍼진다.
+[GAME] @@ 던전의 10층으로 돌아왔다.
+[GAME] @@ 배지 해금: 결투자 해금! (2티어 이상의 무기를 힘 패널티 없이 착용해 결투자 해금)
+[GAME] 당신은 푸른 슬라임을(를) 쓰러뜨렸다.
+[GAME] 붕괴의 마법 막대을(를) 얻었다.
+[GAME] 금화 105개가 장치 속으로 사라졌다.
+[GAME] 당신은 갓 소환된 화염 정령을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 불구가 되었다!
+[GAME] ** 당신은 약해진 기분이 든다!
+[GAME] 이 주문서에서 매우 부드러운 소리가 흘러나왔다. 당신은 매우 졸리다.
+[GAME] ** 당신은 중독되었다!
+[GAME] ** 고통으로 인해 당신은 수면 욕구에 저항했다.
+[GAME] 당신은 수정 동굴 거미을(를) 쓰러뜨렸다.
+[GAME] 대지의 핵을(를) 얻었다.
+[GAME] -- 손가락이 제멋대로 무기를 움켜쥐었다.
+[GAME] 당신은 머리부터 먹었다. 몸이 탱글탱글해진 기분이다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] @@ 배지 해금: 초급 연구자 (일지에 40개의 항목 작성)
+[GAME] 정령의 잉걸불을(를) 얻었다.
+[GAME] 당신은 코카트리스을(를) 쓰러뜨렸다.
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] @@ 배지 해금: 능숙한 인챈터 (강화 수치 6레벨 이상 도달)
+[GAME] @@ 배지 해금: 잘 갖춰진 장비 (일지의 장비 도감 중 하나에 모든 종류의 장비 아이템을 작성)
+[GAME] 이 우유는 달콤하고 시원했다!
+[GAME] 당신은 버섯 투사을(를) 쓰러뜨렸다.
+[GAME] 마비 다트을(를) 얻었다.
+[GAME] 톡 쏘는 액체가 목구멍을 타고 넘어갔다!
+[GAME] ++ 당신은 심장이 거세게 뛰는 것을 느꼈다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 톡 쏘는 액체가 목구멍을 타고 넘어갔다!
+[GAME] ++ 당신은 심장이 거세게 뛰는 것을 느꼈다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 석상 수호병을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 약해진 기분이 든다!
+[GAME] ** 연약해진 느낌이 들었다!
+[GAME] ** 기운이 빠져나가며 온몸이 무거워졌다...
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 이 아이템은 영화관의 상영관 안에서만 사용할 수 있다.
+[GAME] 하하하! 웃다 보니 긴장이 풀렸다.
+[GAME] 더크을(를) 얻었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 인내의 반지을(를) 얻었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 마도 기계을(를) 쓰러뜨렸다.
+[GAME] 희생의 삼지창을(를) 얻었다.
+[GAME] 느끼하다... 너무나도 느끼하다. 다시는 배고프지 않을 것 같다.
+[GAME] 당신은 사령술사가 일으킨 해골을(를) 쓰러뜨렸다.
+[GAME] 더크을(를) 얻었다.
+[GAME] ** 연약해진 느낌이 들었다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 톡 쏘는 액체가 목구멍을 타고 넘어갔다!
+[GAME] ++ 당신은 심장이 거세게 뛰는 것을 느꼈다!
+[GAME] ** 고통으로 인해 당신은 수면 욕구에 저항했다.
+[GAME] ** 당신은 약해진 기분이 든다!
+[GAME] 복숭아을(를) 얻었다.
+[GAME] ** 연약해진 느낌이 들었다!
+[GAME] ** 기운이 빠져나가며 온몸이 무거워졌다...
+[GAME] 서리의 마법 막대을(를) 얻었다.
+[GAME] 당신은 붕어빵을 꼬리부터 먹었다. 슈크림이 주르륵 흘렀다!
+[GAME] @@ 배지 해금: 초보 미식가 (한 판에 음식 10번 섭취)
+[GAME] ** 반드시 대상을 선택해야 한다.
+[GAME] @@ 던전의 10층으로 돌아왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] 희생의 삼지창을(를) 얻었다.
+[GAME] 말랑말랑하다! 당신은 손목까지 흐른 과즙을 핥았다.
+[GAME] 당신은 드워프 수도승을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 스스로를 겨냥할 수 없다.
+[GAME] ** 강화에 필요한 송진이 부족하다!
+[GAME] 파삭! 설탕 옷이 깨지며 과즙이 터진다!
+[GAME] ** 강화에 필요한 송진이 부족하다!
+[GAME] 이 빵은 폭신하고 고소했다!
+[GAME] 칩 케이스는 칩 슈터만이 사용할 수 있다.
+[GAME] 당신은 상처에 반창고를 붙였다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 칩 케이스는 칩 슈터만이 사용할 수 있다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 군밤을(를) 얻었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] @@ 배지 해금: 초보 몬스터 사냥꾼 (한 판에 적 10마리 처치)
+[GAME] 당신은 놀 주술사을(를) 쓰러뜨렸다.
+[GAME] 당신은 서리 방울을(를) 실피드가 깃든 당파에서 제거했다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 개구리 기사단장을(를) 쓰러뜨렸다.
+[GAME] 당신은 심연의 슬라임을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 칩 케이스는 칩 슈터만이 사용할 수 있다.
+[GAME] @@ 배지 해금: 숙련된 연구자 (일지에 80개의 항목 작성)
+[GAME] 당신은 돌 골렘을(를) 쓰러뜨렸다.
+[GAME] 당신은 고블린 왕을(를) 쓰러뜨렸다.
+[GAME] 칩 케이스는 칩 슈터만이 사용할 수 있다.
+[GAME] 말하지 않아도 알 것 같은 맛이다.
+[GAME] 생장의 특대검을(를) 얻었다.
+[GAME] 영웅의 흉갑을(를) 얻었다.
+[GAME] 인내의 반지을(를) 얻었다.
+[GAME] 더크을(를) 얻었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 숲의 완드 가운데에서 땅의 정령이(가) 깨어났다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 처형인의 리본을(를) 생장의 특대검에서 제거했다.
+[GAME] ** 당신은 마비되었다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 칩 케이스는 칩 슈터만이 사용할 수 있다.
+[GAME] @@ 배지 해금: 베테랑 인챈터 (강화 수치 9레벨 이상 도달)
+[GAME] 쌉쌀한 맛이 온몸을 일깨운다!
+[GAME] ** 신비로운 암회색 물약이(가) 얼어붙었다!
+[GAME] 당신은 용골 망령을(를) 쓰러뜨렸다.
+[GAME] 이 음식은 엄청난 맛이 났다!
+[GAME] 당신은 새끼 비룡을(를) 쓰러뜨렸다.
+[GAME] 칩 케이스는 칩 슈터만이 사용할 수 있다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] 철퇴을(를) 얻었다.
+[GAME] ++ 정령들의 기운이 하나로 모여 숲의 완드가 꽃을 피웠다! 이제 이 완드는 대 정령사의 완드이다.
+[GAME] 당신은 행운의 깃털을(를) 맹독의 환도에서 제거했다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 가래떡 구이을(를) 얻었다.
+[GAME] 땅의 정령을 소환 해제했다.
+[GAME] ** 숲의 완드에 정령이 가득 찼다. 정령 부여나 소환 해제로 자리를 비워야 한다.
+[GAME] @@ 던전의 10층으로 돌아왔다.
+[GAME] 숲의 완드 가운데에서 전기 정령이(가) 깨어났다.
+[GAME] 숲의 완드 가운데에서 혼돈 정령이(가) 깨어났다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 쌉쌀한 맛이 온몸을 일깨운다!
+[GAME] 얼린 생고기을(를) 얻었다.
+[GAME] 초코 파이을(를) 얻었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 숲의 완드 가운데에서 전기 정령이(가) 깨어났다.
+[GAME] 당신은 새끼 비룡을(를) 쓰러뜨렸다.
+[GAME] 숲의 완드 가운데에서 혼돈 정령이(가) 깨어났다.
+[GAME] 쌉쌀한 맛이 온몸을 일깨운다!
+[GAME] 서리 방울을(를) 얻었다.
+[GAME] 당신은 손이 투명해지는 것을 보았다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 숲의 완드 가운데에서 전기 정령이(가) 깨어났다.
+[GAME] 숲의 완드 가운데에서 혼돈 정령이(가) 깨어났다.
+[GAME] 숲의 완드 가운데에서 전기 정령이(가) 깨어났다.
+[GAME] 초코 파이을(를) 얻었다.
+[GAME] 생장의 특대검을(를) 얻었다.
+[GAME] @@ 알 둥지가 부서졌다!
+[GAME] 당신은 알 둥지을(를) 쓰러뜨렸다.
+[GAME] 이 음식은 엄청난 맛이 났다!
+[GAME] @@ 배지 해금: 능숙한 미식가 (한 판에 음식 20번 섭취)
+[GAME] 칩 케이스는 칩 슈터만이 사용할 수 있다.
+[GAME] ** 당신은 약해진 기분이 든다!
+[GAME] ++ 당신은 서리 방울을(를) 고대 룬 대검에 부착했다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 주문서에서 눈이 부시도록 시뻘건 빛이 뿜어져 나오며 새끼 비룡이(가) 도망쳤다!
+[GAME] 당신은 새끼 비룡을(를) 쓰러뜨렸다.
+[GAME] 주문서에서 눈이 부시도록 시뻘건 빛이 뿜어져 나오며 바실리스크이(가) 도망쳤다!
+[GAME] 당신은 바실리스크을(를) 쓰러뜨렸다.
+[GAME] 생장의 특대검을(를) 얻었다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] 침식된 언월도을(를) 얻었다.
+[GAME] 당신은 흔치 않은 공기의 상쾌함을 느꼈다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 주문서에서 눈이 부시도록 시뻘건 빛이 뿜어져 나왔다.
+[GAME] 다트을(를) 얻었다.
+[GAME] 맹독의 환도을(를) 얻었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 행운의 깃털을(를) 얻었다.
+[GAME] ** 당신은 약해진 기분이 든다!
+[GAME] 이 과자는 바삭했다! 손가락에 소금이 묻었다.
+[GAME] 당신은 흔치 않은 공기의 상쾌함을 느꼈다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 흔치 않은 공기의 상쾌함을 느꼈다.
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 동료의 최대 체력과 공격력이 0% 증가한다.
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 동료의 최대 체력과 공격력이 0% 증가한다.
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 동료의 최대 체력과 공격력이 0% 증가한다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 칩 케이스는 칩 슈터만이 사용할 수 있다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 얼린 생고기에 불이 붙었다!
+[GAME] 당신은 피부가 단단해지는 것을 느꼈다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] ** 당신은 중독되었다!
+[GAME] 처치한 버섯 투사의 기운이 남았다. 테이밍 캡슐을 던져 포획할 수 있다.
+[GAME] 당신은 버섯 투사을(를) 쓰러뜨렸다.
+[GAME] 당신은 체리 꼭지를 혀로 묶어 보려다 포기했다.
+[GAME] 친화적인 플라스마 수류탄을(를) 얻었다.
+[GAME] 마늘 향이 온몸을 감싼다. 웬만한 독기는 범접도 못 할 것 같다!
+[GAME] 물병이 깨지며 안에 든 액체가 무해하게 쏟아졌다.
+[GAME] ** 당신은 주술에 걸렸다!
+[GAME] 칩 케이스는 칩 슈터만이 사용할 수 있다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 처치한 트렌트의 기운이 남았다. 테이밍 캡슐을 던져 포획할 수 있다.
+[GAME] 당신은 트렌트을(를) 쓰러뜨렸다.
+[GAME] 칩 케이스는 칩 슈터만이 사용할 수 있다.
+[GAME] ** 그곳에는 쓰러진 기운이 없다.
+[GAME] 마늘 향이 온몸을 감싼다. 웬만한 독기는 범접도 못 할 것 같다!
+[GAME] ** 당신의 눈이 멀었다!
+[GAME] 처치한 별빛 마녀 루나리스의 기운이 남았다. 테이밍 캡슐을 던져 포획할 수 있다.
+[GAME] 당신은 별빛 마녀 루나리스을(를) 쓰러뜨렸다.
+[GAME] 칩 케이스는 칩 슈터만이 사용할 수 있다.
+[GAME] 생장의 특대검을(를) 얻었다.
+[GAME] ** 당신의 눈이 멀었다!
+[GAME] 처치한 꼬마 트렌트의 기운이 남았다. 테이밍 캡슐을 던져 포획할 수 있다.
+[GAME] 당신은 꼬마 트렌트을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 쭈욱! 당신은 치즈를 팔 길이만큼 늘였다.
+[GAME] ** 당신의 몸이 녹고 있다!
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 동료의 최대 체력과 공격력이 0% 증가한다.
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 동료의 최대 체력과 공격력이 0% 증가한다.
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 동료의 최대 체력과 공격력이 0% 증가한다.
+[GAME] @@ 던전의 10층으로 돌아왔다.
+[GAME] ++ 관이 부서지며 검은 재가 흩날렸다.
+[GAME] 처치한 별빛 마녀 루나리스의 기운이 남았다. 테이밍 캡슐을 던져 포획할 수 있다.
+[GAME] 당신은 별빛 마녀 루나리스을(를) 쓰러뜨렸다.
+[GAME] ** 당신의 몸이 녹고 있다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 포획할 수 있는 쓰러진 기운이 없다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 처치한 놀 경비병의 기운이 남았다. 테이밍 캡슐을 던져 포획할 수 있다.
+[GAME] 당신은 놀 경비병을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 바로 옆의 열린 타일에만 불을 붙일 수 있다.
+[GAME] 당신은 깊은 마법의 잠에 빠졌다.
+[GAME] ++ 당신은 생기있고 건강한 기분으로 깨어났다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 처치한 코볼트의 기운이 남았다. 테이밍 캡슐을 던져 포획할 수 있다.
+[GAME] 당신은 코볼트을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 중독되었다!
+[GAME] ** 그곳에는 쓰러진 기운이 없다.
+[GAME] 칩 케이스는 칩 슈터만이 사용할 수 있다.
+[GAME] ** 포획할 수 있는 쓰러진 기운이 없다.
+[GAME] 처치한 요정 공주의 기운이 남았다. 테이밍 캡슐을 던져 포획할 수 있다.
+[GAME] 당신은 요정 공주을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 처치한 성의 호위 기사의 기운이 남았다. 테이밍 캡슐을 던져 포획할 수 있다.
+[GAME] 당신은 성의 호위 기사을(를) 쓰러뜨렸다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 투척용 대못을(를) 얻었다.
+[GAME] ** 포획할 수 있는 쓰러진 기운이 없다.
+[GAME] @@ 던전의 15층으로 돌아왔다.
+[GAME] 라이터을(를) 얻었다.
+[GAME] ** 포획할 수 있는 쓰러진 기운이 없다.
+[GAME] 찰칵! 눈부신 빛이 터졌다. 사진은 아마 흔들렸을 것이다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 투척용 대못을(를) 얻었다.
+[GAME] ** 당신의 몸이 녹고 있다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 고통으로 인해 당신은 수면 욕구에 저항했다.
+[GAME] 쩐득! 캐러멜이 어금니에 달라붙었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 포획할 수 있는 쓰러진 기운이 없다.
+[GAME] 시원하다! 당신은 씨를 멀리 뱉어 냈다.
+[GAME] 당신은 국물을 두 번 더 받아 마셨다. 언 손이 풀린다.
+[GAME] 당신은 국물을 두 번 더 받아 마셨다. 언 손이 풀린다.
+[GAME] @@ 배지 해금: 베테랑 미식가 (한 판에 음식 30번 섭취)
+[GAME] ** 포획할 수 있는 쓰러진 기운이 없다.
+[GAME] 공포의 주문서을(를) 얻었다.
+[GAME] 미믹 이빨을(를) 얻었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 행운의 깃털을(를) 메이스에서 제거했다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] -- 수정 DM-300: "무단 침입자 감지!" 
+[GAME] 처치한 놀 정찰병의 기운이 남았다. 테이밍 캡슐을 던져 포획할 수 있다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] ** 공포의 주문서에 불이 붙었다!
+[GAME] 칩 케이스는 칩 슈터만이 사용할 수 있다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 팡! 당신은 우산을 펼쳐 들었다. 어디든 뛰어내릴 수 있을 것 같다.
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 동료의 최대 체력과 공격력이 0% 증가한다.
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 동료의 최대 체력과 공격력이 0% 증가한다.
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 동료의 최대 체력과 공격력이 0% 증가한다.
+[GAME] @@ 던전의 15층으로 돌아왔다.
+[GAME] 감자튀김을(를) 얻었다.
+[GAME] ** DM-300이 노출된 전력관의 동력을 충전하여 방어막을 생성했다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 부식 가스의 물약을(를) 얻었다.
+[GAME] 특대 방패을(를) 얻었다.
+[GAME] 지글지글... 당신은 해물파전의 바삭한 가장자리부터 뜯어 먹었다!
+[GAME] ** 포획할 수 있는 쓰러진 기운이 없다.
+[GAME] 당신은 국물을 두 번 더 받아 마셨다. 언 손이 풀린다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 칩 케이스는 칩 슈터만이 사용할 수 있다.
+[GAME] 작살을(를) 얻었다.
+[GAME] 칩 케이스는 칩 슈터만이 사용할 수 있다.
+[GAME] 당신은 행운의 깃털을(를) 변위의 특대 도끼에서 제거했다.
+[GAME] 칩 케이스는 칩 슈터만이 사용할 수 있다.
+[GAME] 달콤한 기운이 온몸에 퍼진다!
+[GAME] 공격성의 돌을(를) 얻었다.
+[GAME] 칩 케이스는 칩 슈터만이 사용할 수 있다.
+[GAME] 차가운 스네이크 아이즈을(를) 얻었다.
+[GAME] 당신은 순식간에 한 마리를 비웠다! 왠지 든든하다.
+[GAME] ** 포획할 수 있는 쓰러진 기운이 없다.
+[GAME] ** 당신의 몸이 녹고 있다!
+[GAME] 팡! 당신은 우산을 펼쳐 들었다. 어디든 뛰어내릴 수 있을 것 같다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 순식간에 한 마리를 비웠다! 왠지 든든하다.
+[GAME] 쓱쓱 싹싹! 당신은 비빔밥을 남김없이 비벼 먹었다!
+[GAME] ++ 1성 검은 슬라임(Lv.16)이(가) 소환되었다!
+[GAME] 찰칵! 작은 불꽃이 옮겨붙었다.
+[GAME] ** 당신은 마비되었다!
+[GAME] 작살을(를) 얻었다.
+[GAME] 가라, 검은 슬라임!
+[GAME] 당신은 순식간에 한 마리를 비웠다! 왠지 든든하다.
+[GAME] -- 수수께끼의 무언가: "……스으으……." 
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ++ 검은 슬라임의 강타!
+[GAME] 칩 케이스는 칩 슈터만이 사용할 수 있다.
+[GAME] 뽀득! 껍질이 터지며 육즙이 흘러나온다!
+[GAME] ** DM-300이 노출된 전력관의 동력을 충전하여 방어막을 생성했다!
+[GAME] 찰칵! 작은 불꽃이 옮겨붙었다.
+[GAME] 쓱쓱 싹싹! 당신은 비빔밥을 남김없이 비벼 먹었다!
+[GAME] ** 포획할 수 있는 쓰러진 기운이 없다.
+[GAME] 용 숨결의 지팡이을(를) 얻었다.
+[GAME] 호두과자을(를) 얻었다.
+[GAME] ** 검은 슬라임이(가) 쓰러져 테이밍 캡슐로 돌아갔다.
+[GAME] ** 순간 빙결 물약이(가) 얼어붙었다!
+[GAME] ** 당신은 움직일 수 없다!
+[GAME] -- 수정 DM-300: "동체 피해 발생! 전력탑 활성화!" 
+[GAME] ** DM-300은 전력탑에서 충전 중일 때는 피해를 받지 않는다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] -- 수정 DM-300: "파괴! 파괴! 파괴!" 
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 동료의 최대 체력과 공격력이 0% 증가한다.
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 동료의 최대 체력과 공격력이 0% 증가한다.
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 동료의 최대 체력과 공격력이 0% 증가한다.
+[GAME] @@ 던전의 15층으로 돌아왔다.
+[GAME] 메이스을(를) 얻었다.
+[GAME] 칩 케이스는 칩 슈터만이 사용할 수 있다.
+[GAME] 순간 빙결 물약을(를) 얻었다.
+[GAME] ** 연약해진 느낌이 들었다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 쓱쓱 싹싹! 당신은 비빔밥을 남김없이 비벼 먹었다!
+[GAME] @@ 배지 해금: 마스터 미식가 (한 판에 음식 40번 섭취)
+[GAME] 성서을(를) 얻었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 매콤달콤한 맛에 입안이 얼얼하다!
+[GAME] @@ 배지 해금: 전문 연구자 (일지에 160개의 항목 작성)
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 하하하! 웃다 보니 긴장이 풀렸다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 순간 빙결 물약이(가) 얼어붙었다!
+[GAME] ** 당신은 움직일 수 없다!
+[GAME] @@ 배지 해금: 수많은 색깔 (한 번에 10종류 이상의 버프/디버프 효과를 받기)
+[GAME] ** DM-300은 전력탑에서 충전 중일 때는 피해를 받지 않는다!
+[GAME] 돈가스 도시락을(를) 얻었다.
+[GAME] 녹차 라떼을(를) 얻었다.
+[GAME] ++ 검은 슬라임이(가) 「그림자 끈적임」 기술을 배웠다!
+[GAME] ++ 검은 슬라임이(가) 「그림자 삼키기」 기술을 배웠다!
+[GAME] 비빔밥 밀키트을(를) 얻었다.
+[GAME] 수리검을(를) 얻었다.
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 껍질을 까는 재미가 있다.
+[GAME] 쓱쓱 싹싹! 당신은 비빔밥을 남김없이 비벼 먹었다!
+[GAME] ** 당신은 움직일 수 없다!
+[GAME] 당신은 치즈케이크의 뾰족한 끝부터 먹었다.
+[GAME] 칩 케이스는 칩 슈터만이 사용할 수 있다.
+[GAME] 처치한 다크엘프 암살자의 기운이 남았다. 테이밍 캡슐을 던져 포획할 수 있다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 칩 케이스는 칩 슈터만이 사용할 수 있다.
+[GAME] 당신은 치즈케이크의 뾰족한 끝부터 먹었다.
+[GAME] 당신은 마지막 한 조각의 돈가스를 위해 밥의 양을 조절했다.
+[GAME] 당신은 호두과자를 한 알씩 입에 던져 넣었다.
+[GAME] 쌉쌀하고 부드럽다. 머릿속이 맑아진다.
+[GAME] 칩 케이스는 칩 슈터만이 사용할 수 있다.
+[GAME] 당신은 치즈케이크의 뾰족한 끝부터 먹었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 포획할 수 있는 쓰러진 기운이 없다.
+[GAME] ** 포획할 수 있는 쓰러진 기운이 없다.
+[GAME] 곤봉을(를) 얻었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 검은 슬라임을(를) 놓아주었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 침식된 미늘 갑옷을(를) 얻었다.
+[GAME] 칩 케이스는 칩 슈터만이 사용할 수 있다.
+[GAME] 당신은 손이 투명해지는 것을 보았다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 장검을(를) 얻었다.
+[GAME] 칩 케이스는 칩 슈터만이 사용할 수 있다.
+[GAME] 장검을(를) 얻었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 소환된 소환수가 없다.
+[GAME] 부식 가스의 물약을(를) 얻었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 물병이 깨지며 안에 든 액체가 무해하게 쏟아졌다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ++ 당신은 더 이상 강해질 순 없지만, 당신의 경험들은 당신에게 새로운 힘을 주었다!
+[GAME] 칩 케이스는 칩 슈터만이 사용할 수 있다.
+[GAME] ** 포획할 수 있는 쓰러진 기운이 없다.
+[GAME] ** 포획할 수 있는 쓰러진 기운이 없다.
+[GAME] 딸기 파르페을(를) 얻었다.
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 동료의 최대 체력과 공격력이 0% 증가한다.
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 동료의 최대 체력과 공격력이 0% 증가한다.
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 동료의 최대 체력과 공격력이 0% 증가한다.
+[GAME] @@ 던전의 15층으로 돌아왔다.
+[GAME] ** DM-300은 전력탑에서 충전 중일 때는 피해를 받지 않는다!
+[GAME] 당신은 꼬마김밥을 겨자 간장에 찍어 먹었다. 코가 찡하다!
+[GAME] @@ 배지 해금: 최고의 미식가 (한 판에 음식 50번 섭취)
+[GAME] ** 소환된 소환수가 없다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ++ 당신은 깃털과도 같이 가벼워짐을 느낀다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 후우... 부드러운 순두부가 속을 따뜻하게 데운다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ++ 1성 고블린(Lv.16)이(가) 소환되었다!
+[GAME] 가라, 고블린!
+[GAME] 소환수들이 수정 DM-300을(를) 공격한다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 손이 투명해지는 것을 보았다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 달콤하고 부드럽다! 힘이 솟아난다.
+[GAME] ** 강타을(를) 사용할 수 없다. 사정거리 내에 대상이 없다.
+[GAME] 쭈우욱! 가래떡이 끝없이 늘어난다.
+[GAME] 비닐우산을(를) 얻었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 소환수들이 수정 DM-300을(를) 공격한다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 칩 케이스는 칩 슈터만이 사용할 수 있다.
+[GAME] ** 포획할 수 있는 쓰러진 기운이 없다.
+[GAME] 팡! 당신은 우산을 펼쳐 들었다. 어디든 뛰어내릴 수 있을 것 같다.
+[GAME] 칩 케이스는 칩 슈터만이 사용할 수 있다.
+[GAME] 맵다! 정말 맵다! 당신은 입에서 불을 뿜을 것 같다!
+[GAME] 칩 케이스는 칩 슈터만이 사용할 수 있다.
+[GAME] 보글보글... 당신은 겹겹이 쌓인 고기와 배추를 건져 먹었다!
+[GAME] 이 과자는 바삭했다! 손가락에 소금이 묻었다.
+[GAME] 칩 케이스는 칩 슈터만이 사용할 수 있다.
+[GAME] 칩 케이스는 칩 슈터만이 사용할 수 있다.
+[GAME] ** 강타을(를) 사용할 수 없다. 사정거리 내에 대상이 없다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 처치한 놀 정찰병의 기운이 남았다. 테이밍 캡슐을 던져 포획할 수 있다.
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] 금화을(를) 얻었다.
+[GAME] 이 과자는 바삭했다! 손가락에 소금이 묻었다.
+[GAME] 보글보글... 당신은 겹겹이 쌓인 고기와 배추를 건져 먹었다!
+[GAME] 칩 케이스는 칩 슈터만이 사용할 수 있다.
+[GAME] 칩 케이스는 칩 슈터만이 사용할 수 있다.
+[GAME] 칩 케이스는 칩 슈터만이 사용할 수 있다.
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 동료의 최대 체력과 공격력이 0% 증가한다.
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 동료의 최대 체력과 공격력이 0% 증가한다.
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 동료의 최대 체력과 공격력이 0% 증가한다.
+[GAME] @@ 던전의 15층으로 돌아왔다.
+[GAME] ** DM-300은 전력탑에서 충전 중일 때는 피해를 받지 않는다!
+[GAME] ++ 고블린이(가) 「슬쩍하기」 기술을 배웠다!
+[GAME] 아이스 아메리카노을(를) 얻었다.
+[GAME] -- 손가락이 제멋대로 무기를 움켜쥐었다.
+[GAME] 서리의 마법 막대을(를) 얻었다.
+[GAME] 칩 케이스는 칩 슈터만이 사용할 수 있다.
+[GAME] 보글보글... 당신은 겹겹이 쌓인 고기와 배추를 건져 먹었다!
+[GAME] 투척용 대못을(를) 얻었다.
+[GAME] @@ 던전의 13층으로 돌아왔다.
+[GAME] 당신은 이 도구를 어떻게 사용하는지 알지 못한다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 처치한 미노타우로스의 기운이 남았다. 테이밍 캡슐을 던져 포획할 수 있다.
+[GAME] ++ 고블린의 레벨이 17로 올랐다!
+[GAME] 능력치 변화: 체력 +6, 공격력 +20%, 정확성 +1, 회피 +1, 방어력 +0
+[GAME] 당신은 미노타우로스을(를) 쓰러뜨렸다.
+[GAME] 칩 케이스는 칩 슈터만이 사용할 수 있다.
+[GAME] 처치한 거석 골렘의 기운이 남았다. 테이밍 캡슐을 던져 포획할 수 있다.
+[GAME] 당신은 거석 골렘을(를) 쓰러뜨렸다.
+[GAME] 당신은 이 도구를 어떻게 사용하는지 알지 못한다.
+[GAME] 칩 케이스는 칩 슈터만이 사용할 수 있다.
+[GAME] ** 이 상자는 미믹이다!
+[GAME] 키위을(를) 얻었다.
+[GAME] 당신은 이 도구를 어떻게 사용하는지 알지 못한다.
+[GAME] 새콤하다! 당신은 키위를 숟가락으로 파 먹었다.
+[GAME] ** 당신은 피를 흘린다!
+[GAME] ** 고블린이(가) 쓰러져 테이밍 캡슐로 돌아갔다.
+[GAME] 처치한 코볼트 대장의 기운이 남았다. 테이밍 캡슐을 던져 포획할 수 있다.
+[GAME] 당신은 코볼트 대장을(를) 쓰러뜨렸다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 처치한 석상 병사의 기운이 남았다. 테이밍 캡슐을 던져 포획할 수 있다.
+[GAME] 당신은 석상 병사을(를) 쓰러뜨렸다.
+[GAME] 처치한 푸른 슬라임의 기운이 남았다. 테이밍 캡슐을 던져 포획할 수 있다.
+[GAME] 당신은 푸른 슬라임을(를) 쓰러뜨렸다.
+[GAME] 희귀한 하수구 뱀의 기운이 남았다! 기운이 사라지기 전에 테이밍 캡슐을 던져야 한다.
+[GAME] 당신은 하수구 뱀을(를) 쓰러뜨렸다.
+[GAME] 칩 케이스는 칩 슈터만이 사용할 수 있다.
+[GAME] 새콤하다! 당신은 키위를 숟가락으로 파 먹었다.
+[GAME] 부러진 지팡이을(를) 얻었다.
+[GAME] 당신은 이 도구를 어떻게 사용하는지 알지 못한다.
+[GAME] 당신은 마스크를 단단히 눌러 썼다. 자신의 숨소리가 크게 들린다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 칩 케이스는 칩 슈터만이 사용할 수 있다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+AP 판 2 TAMER 도전 256
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 이제 4마리까지 담을 수 있다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 이제 5마리까지 담을 수 있다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 베테랑 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 이제 6마리까지 담을 수 있다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 마스터 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 최고의 탐험가
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 당신의 방어구가 변화함에 따라, 왕관은 밝게 빛나다가 산산조각나 버렸다!
+[GAME] ++ 어두운 그림자의 레벨이 25로 올랐다!
+[GAME] 능력치 변화: 체력 +579, 공격력 +49%, 정확성 +15, 회피 +12, 방어력 +3
+[GAME] ++ 어두운 그림자이(가) 이제 「맷집」 기술을 배울 수 있다.
+[GAME] ++ 어두운 그림자이(가) 이제 「생명 흡수」 기술을 배울 수 있다.
+[GAME] ++ 어두운 그림자이(가) 이제 「광폭화」 기술을 배울 수 있다.
+[GAME] ++ 어두운 그림자이(가) 이제 「대지 울리기」 기술을 배울 수 있다.
+[GAME] ++ 기술 칸이 5칸으로 늘어났다!
+[GAME] ++ 어두운 그림자이(가) 「가시 갑피」 기술을 배웠다!
+[GAME] ++ 어두운 그림자이(가) 「날카로운 이빨」 기술을 배웠다!
+[GAME] ++ 어두운 그림자이(가) 「강타」 기술을 배웠다!
+[GAME] ++ 어두운 그림자이(가) 「돌진」 기술을 배웠다!
+[GAME] ++ 놀 대주술사의 레벨이 19로 올랐다!
+[GAME] 능력치 변화: 체력 +176, 공격력 +416%, 정확성 +8, 회피 +7, 방어력 +3
+[GAME] ++ 놀 대주술사이(가) 이제 「약점 사격」 기술을 배울 수 있다.
+[GAME] ++ 기술 칸이 4칸으로 늘어났다!
+[GAME] ++ 놀 대주술사이(가) 「집중」 기술을 배웠다!
+[GAME] ++ 놀 대주술사이(가) 「방어막 두르기」 기술을 배웠다!
+[GAME] ++ 드워프 제왕의 레벨이 25로 올랐다!
+[GAME] 능력치 변화: 체력 +501, 공격력 +82%, 정확성 +23, 회피 +20, 방어력 +4
+[GAME] ++ 드워프 제왕이(가) 이제 「투지」 기술을 배울 수 있다.
+[GAME] ++ 드워프 제왕이(가) 이제 「맷집」 기술을 배울 수 있다.
+[GAME] ++ 드워프 제왕이(가) 이제 「돌진」 기술을 배울 수 있다.
+[GAME] ++ 드워프 제왕이(가) 이제 「가시 갑피」 기술을 배울 수 있다.
+[GAME] ++ 드워프 제왕이(가) 이제 「생명 흡수」 기술을 배울 수 있다.
+[GAME] ++ 드워프 제왕이(가) 이제 「광폭화」 기술을 배울 수 있다.
+[GAME] ++ 드워프 제왕이(가) 이제 「대지 울리기」 기술을 배울 수 있다.
+[GAME] ++ 기술 칸이 5칸으로 늘어났다!
+[GAME] ++ 드워프 제왕이(가) 「광폭화」 기술을 배웠다!
+[GAME] ++ 드워프 제왕이(가) 「대지 울리기」 기술을 배웠다!
+[GAME] ++ 드워프 제왕이(가) 「투지」 기술을 배웠다!
+[GAME] ++ 드워프 제왕이(가) 「생명 흡수」 기술을 배웠다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] @@ 던전의 20층으로 돌아왔다.
+[GAME] 벨벳 주머니을(를) 얻었다.
+[GAME] 처치한 빙하 슬라임의 기운이 남았다. 테이밍 캡슐을 던져 포획할 수 있다.
+[GAME] -- 드워프 제왕: "무엄하도다! 네놈이 감히 누구한테 덤비는가!" 
+[GAME] ** 당신은 그곳으로 순간이동할 수 없다.
+[GAME] -- 드워프 제왕: "피를 바치거라, 노예들아!" 
+[GAME] ** 도구는 아군에게만 던질 수 있다.
+[GAME] 물병이 깨지며 안에 든 액체가 무해하게 쏟아졌다.
+[GAME] -- 드워프 제왕: "놈을 해치워라, 노예들아!" 
+[GAME] ** 도구는 아군에게만 던질 수 있다.
+[GAME] ** 당신은 불구가 되었다!
+[GAME] -- 이 투척 무기는 저주받았다!
+[GAME] -- 드워프 제왕: "너희들의 정수가 필요하다, 노예들아!" 
+[GAME] ** 장비가 약해진 느낌을 받았다!
+[GAME] ** 도구는 아군에게만 던질 수 있다.
+[GAME] 세계수의 마법 막대을(를) 얻었다.
+[GAME] 가라, 지팡이 깎는 노인!
+[GAME] ** 도구는 아군에게만 던질 수 있다.
+[GAME] -- 드워프 제왕: "놈을 방해해라, 노예들아!" 
+[GAME] 당신은 드워프 흑마법사을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 그곳으로 순간이동할 수 없다.
+[GAME] -- 드워프 제왕: "너희들의 정수가 필요하다, 노예들아!" 
+[GAME] ** 당신은 그곳으로 순간이동할 수 없다.
+[GAME] -- 드워프 제왕: "놈을 해치워라, 노예들아!" 
+[GAME] -- 드워프 제왕: "피를 바치거라, 노예들아!" 
+[GAME] ** 당신의 눈이 멀었다!
+[GAME] -- 드워프 제왕: "너희들의 정수가 필요하다, 노예들아!" 
+[GAME] ** 포획할 수 있는 대상이 없다.
+[GAME] 당신은 마스크를 단단히 눌러 썼다. 자신의 숨소리가 크게 들린다.
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] -- 드워프 제왕: "놈을 해치워라, 노예들아!" 
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] -- 드워프 제왕: "피를 바치거라, 노예들아!" 
+[GAME] ** 도구는 아군에게만 던질 수 있다.
+[GAME] 당신은 어떻게든 다른 존재들의 생각을 느낄 수 있게 되었다!
+[GAME] 당신은 호두과자를 한 알씩 입에 던져 넣었다.
+[GAME] -- 드워프 제왕: "피를 바치거라, 노예들아!" 
+[GAME] ** 포획할 수 있는 대상이 없다.
+[GAME] @@ 배지 획득: 초보 몬스터 사냥꾼
+[GAME] -- 드워프 제왕: "그만! 일어나라, 나의 종들아!" 
+[GAME] 크아악! 입에서 불을 뿜을 수 있을 것 같다!
+[GAME] 징 박힌 장갑을(를) 얻었다.
+[GAME] 금고 신호기을(를) 얻었다.
+[GAME] 놀 대주술사을(를) 놓아주었다.
+[GAME] ** 당신의 눈이 멀었다!
+[GAME] @@ 던전의 20층으로 돌아왔다.
+[GAME] ** 도구는 아군에게만 던질 수 있다.
+[GAME] 당신은 마스크를 단단히 눌러 썼다. 자신의 숨소리가 크게 들린다.
+[GAME] -- 손가락이 제멋대로 무기를 움켜쥐었다.
+[GAME] 스톰브링어을(를) 얻었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 국물을 두 번 더 받아 마셨다. 언 손이 풀린다.
+[GAME] -- 드워프 제왕: "더! 피를 더 바치란 말이다!" 
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 포획할 수 있는 대상이 없다.
+[GAME] 금고 신호기을(를) 얻었다.
+[GAME] ** 장비가 약해진 느낌을 받았다!
+[GAME] ** 당신은 그곳으로 순간이동할 수 없다.
+[GAME] ** 이 적은 훔칠 것이 없다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] -- 드워프 제왕: "쓸모 없는 것들! 놈을 당장 끝장내라!" 
+[GAME] 티라미수을(를) 얻었다.
+[GAME] ++ 당신의 아이템은 뱀뿌리의 씨앗(으)로 재활용되었다.
+[LWJGL] GLFW_FORMAT_UNAVAILABLE error
+	Description : X11: Failed to convert selection to string
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwGetClipboardString(GLFW.java:4763)
+		org.lwjgl.glfw.GLFW.glfwGetClipboardString(GLFW.java:4790)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.getContents(Lwjgl3Clipboard.java:35)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.hasContents(Lwjgl3Clipboard.java:29)
+		com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput.<init>(WndTextInput.java:165)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton$1.<init>(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.addNote(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.customNote(ItemJournalButton.java:76)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.onClick(ItemJournalButton.java:49)
+		com.shatteredpixel.shatteredpixeldungeon.ui.Button$1.onClick(Button.java:75)
+		com.watabou.noosa.PointerArea.onSignal(PointerArea.java:82)
+		com.watabou.noosa.PointerArea.onSignal(PointerArea.java:27)
+		com.watabou.utils.Signal.dispatch(Signal.java:75)
+		com.watabou.input.PointerEvent.processPointerEvents(PointerEvent.java:173)
+		com.watabou.input.InputHandler.processAllEvents(InputHandler.java:66)
+		com.watabou.noosa.Game.update(Game.java:277)
+		com.watabou.noosa.Game.step(Game.java:242)
+		com.watabou.noosa.Game.render(Game.java:170)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:171)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.main(Fuzz.java:63)
+[LWJGL] GLFW_FORMAT_UNAVAILABLE error
+	Description : X11: Failed to convert selection to string
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwGetClipboardString(GLFW.java:4763)
+		org.lwjgl.glfw.GLFW.glfwGetClipboardString(GLFW.java:4790)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.getContents(Lwjgl3Clipboard.java:35)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.hasContents(Lwjgl3Clipboard.java:29)
+		com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput.<init>(WndTextInput.java:165)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton$1.<init>(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.addNote(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.customNote(ItemJournalButton.java:76)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.onClick(ItemJournalButton.java:49)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+		java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+		java.base/java.lang.reflect.Method.invoke(Method.java:569)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.press(AutoPlay.java:2074)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.window(Fuzz.java:276)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.fuzz(Fuzz.java:180)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.tick(Fuzz.java:156)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:174)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.main(Fuzz.java:63)
+[GAME] @@ 배지 획득: 초보 인챈터
+[GAME] ++ 당신의 아이템은 신비로운 나우디즈 룬의 주문서(으)로 재활용되었다.
+[GAME] ** 장비가 약해진 느낌을 받았다!
+[GAME] @@ 던전의 20층으로 돌아왔다.
+[GAME] 당신은 드워프 구울을(를) 쓰러뜨렸다.
+[GAME] 당신은 드워프 흑마법사을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 마비되었다!
+[GAME] 변위의 육척봉을(를) 얻었다.
+[GAME] -- 드워프 제왕: "네놈은 날 죽일 수 없다, 무리 지휘관(이)여. 짐은 불멸이다!!" 
+[GAME] 당신은 골렘을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 손낫을(를) 얻었다.
+[GAME] ** 장비가 약해진 느낌을 받았다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] @@ 던전의 20층으로 돌아왔다.
+[GAME] ** 도구는 아군에게만 던질 수 있다.
+[GAME] 당신은 국물을 두 번 더 받아 마셨다. 언 손이 풀린다.
+[GAME] 하하하! 웃다 보니 긴장이 풀렸다.
+[GAME] 너무 건강한 당신은 수면의 욕구에 저항했다.
+[GAME] @@ 던전의 25층으로 돌아왔다.
+[GAME] -- 요그제바: "숨을. 곳은. 없다." 
+[GAME] 당신은 옥수수를 하모니카처럼 물고 먹었다.
+[GAME] ** 도구는 아군에게만 던질 수 있다.
+[GAME] 당신은 리퍼 악마을(를) 쓰러뜨렸다.
+[GAME] ** 포획할 수 있는 대상이 없다.
+[GAME] ** 도구는 아군에게만 던질 수 있다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 머리부터 먹었다. 몸이 탱글탱글해진 기분이다.
+[GAME] 가라, 어두운 그림자!
+[GAME] 신비로운 티와즈 룬의 주문서을(를) 얻었다.
+[GAME] 이 음식은 매우 든든했다!
+[GAME] 당신은 리퍼 악마을(를) 쓰러뜨렸다.
+[GAME] ++ 어두운 그림자의 레벨이 26로 올랐다!
+[GAME] 능력치 변화: 체력 +67, 공격력 +4%, 정확성 +1, 회피 +1, 방어력 +0
+[GAME] 당신은 신의 애벌레을(를) 쓰러뜨렸다.
+[GAME] -- 어두운 그림자: "나를 두고 가겠다고? 여기까지 너를 업고 온 것은 나였는데." 
+[GAME] 당신은 흔치 않은 공기의 상쾌함을 느꼈다.
+[GAME] 당신은 신의 애벌레을(를) 쓰러뜨렸다.
+[GAME] -- 어둠이 가까워지고 있다...
+[GAME] ** 주먹은 눈알 근처에 있을 때는 피해를 받지 않는다!
+[GAME] ** 주먹은 눈알 근처에 있을 때는 피해를 받지 않는다!
+[GAME] @@ 배지 획득: 베테랑 인챈터
+[GAME] 이 음식은 매우 든든했다!
+[GAME] ++ 어두운 그림자의 레벨이 27로 올랐다!
+[GAME] 능력치 변화: 체력 +69, 공격력 +4%, 정확성 +1, 회피 +1, 방어력 +1
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] ** 신비로운 티와즈 룬의 주문서에 불이 붙었다!
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] ++ 어두운 그림자의 레벨이 28로 올랐다!
+[GAME] 능력치 변화: 체력 +72, 공격력 +5%, 정확성 +2, 회피 +1, 방어력 +0
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] @@ 던전의 25층으로 돌아왔다.
+[GAME] ** 주먹은 눈알 근처에 있을 때는 피해를 받지 않는다!
+[GAME] ** 주먹은 눈알 근처에 있을 때는 피해를 받지 않는다!
+[GAME] 당신은 피의 매듭을(를) 짜릿한 원형 방패에서 제거했다.
+[GAME] 메이스을(를) 얻었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 냉동 다트을(를) 얻었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 훈제 닭가슴살을(를) 얻었다.
+[GAME] -- 어두운 그림자: "네가 눈을 감은 순간마다 싸운 것은 나였다! 이제 그 몸을 돌려받겠다!" 
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 퍽퍽하다. 하지만 근육이 기뻐하는 것 같다!
+[GAME] @@ 배지 획득: 초보 미식가
+[GAME] 곰젤리을(를) 얻었다.
+[GAME] ++ 어두운 그림자의 레벨이 29로 올랐다!
+[GAME] 능력치 변화: 체력 +74, 공격력 +4%, 정확성 +1, 회피 +1, 방어력 +1
+[GAME] 당신은 신의 애벌레을(를) 쓰러뜨렸다.
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] 메이스을(를) 얻었다.
+[GAME] 당신은 머리부터 먹었다. 몸이 탱글탱글해진 기분이다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 흔드는 것을 잊었다. 마지막 한 모금이 아주 진하다!
+[GAME] -- 갑옷이 당신을 고통스럽게 옥죄입니다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 숙취 해소제을(를) 얻었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] @@ 던전의 25층으로 돌아왔다.
+[GAME] ** 주먹은 눈알 근처에 있을 때는 피해를 받지 않는다!
+[GAME] ** 주먹은 눈알 근처에 있을 때는 피해를 받지 않는다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 쓰다! 흐릿하던 머릿속이 거짓말처럼 맑아졌다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 이 음식은 매우 든든했다!
+[GAME] ** 어두운 그림자이(가) 쓰러져 테이밍 캡슐로 돌아갔다.
+[GAME] -- 어두운 그림자: "...그래. 이제... 네 발로... 걸어라..." 
+[GAME] ++ 당신은 드워프 제왕의 등에 올라탔다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 흔드는 것을 잊었다. 마지막 한 모금이 아주 진하다!
+[GAME] ** 당신은 불구가 되었다!
+[GAME] ** 신비로운 벨카난 룬의 주문서에 불이 붙었다!
+[GAME] 던전 숙련 지침서을(를) 얻었다.
+[GAME] ++ 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 방금 주운 책을 읽으세요.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 드워프 제왕이(가) 당신을 감싸다 쓰러졌다!
+[GAME] ** 신비로운 벨카난 룬의 주문서에 불이 붙었다!
+[GAME] ** 합치려면 1성 결정 2개가 필요하다.
+[GAME] ** 합치려면 1성 결정 2개가 필요하다.
+[GAME] ** 신비로운 벨카난 룬의 주문서에 불이 붙었다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] @@ 배지 해금: 능숙한 몬스터 사냥꾼 (한 판에 적 50마리 처치)
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 테이밍 캡슐을(를) 얻었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 포획할 수 있는 대상이 없다.
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] ++ 당신은 어두운 그림자의 등에 올라탔다!
+[GAME] 오독! 턱에 힘이 들어간다.
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] 당신은 흔치 않은 공기의 상쾌함을 느꼈다.
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] ** 당신은 마비되었다!
+[GAME] 오독! 턱에 힘이 들어간다.
+[GAME] ++ 어두운 그림자의 레벨이 30로 올랐다!
+[GAME] 능력치 변화: 체력 +77, 공격력 +5%, 정확성 +1, 회피 +1, 방어력 +1
+[GAME] ++ 성공이다! 별이 깨끗하게 떨어져 나왔다!
+[GAME] 당신은 숨을 죽이고 별 모양을 떼어 내기 시작했다...
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 어두운 그림자을(를) 캡슐로 되돌렸다.
+[GAME] @@ 던전의 25층으로 돌아왔다.
+[GAME] 가라, 어두운 그림자!
+[GAME] 당신은 신의 애벌레을(를) 쓰러뜨렸다.
+[GAME] 당신은 신의 애벌레을(를) 쓰러뜨렸다.
+[GAME] 어두운 그림자을(를) 캡슐로 되돌렸다.
+[GAME] 물병이 깨지며 안에 든 액체가 무해하게 쏟아졌다.
+[GAME] -- 어둠이 가까워지고 있다...
+[GAME] ** 주먹은 눈알 근처에 있을 때는 피해를 받지 않는다!
+[GAME] 보글보글... 당신은 겹겹이 쌓인 고기와 배추를 건져 먹었다!
+[GAME] -- 더러워진 주먹에 의해 죽었습니다...
+[GAME] @@ 당신은 25층 어딘가를 구체화했다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] -- 요그제바: "숨을. 곳은. 없다." 
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 신의 애벌레을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 약해진 기분이 든다!
+[GAME] 당신은 신의 애벌레을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 피를 흘린다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 흑과부거미을(를) 쓰러뜨렸다.
+[GAME] -- 튜브 얼음과자를 주울 수 없다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 리퍼 악마가 도약하려고 한다!
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] @@ 던전의 25층으로 돌아왔다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] -- 요그제바: "숨을. 곳은. 없다." 
+[GAME] ++ 당신의 소환서가 더욱 강해졌다! 이제 _차원 결속_을 사용할 수 있다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 피를 흘린다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] @@ 던전의 25층으로 돌아왔다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 신의 애벌레을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 신의 애벌레을(를) 쓰러뜨렸다.
+[GAME] -- 어둠이 가까워지고 있다...
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 리퍼 악마을(를) 쓰러뜨렸다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 주먹은 눈알 근처에 있을 때는 피해를 받지 않는다!
+[GAME] -- 깃펜 단검를 주울 수 없다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 주먹은 눈알 근처에 있을 때는 피해를 받지 않는다!
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+AP 판 3 GAMBLER 어나더 도전 192
+AP BUG 튕김 차례 | NullPointerException @Rankings.submit:115 @Dungeon.fail:1001 @Ooze.act:112
+   뜻 java.lang.NullPointerException: Cannot read field "heroClass" because "com.shatteredpixel.shatteredpixeldungeon.Dungeon.hero" is null
+   층 25/0 HallsBossLevel 도전 256 영웅 -
+   앞 동작
+      단추 WndBag > InventorySlot DuelistArmor
+      누름 YogDzewa$YogRipper@463
+      바쁜 중에 칸 누름
+      누름 YogDzewa@400
+      바쁜 중에 칸 누름
+      발밑 HEAP
+      얻음 WhetstoneCharm +0 x1
+      얻음 DuctTape +0 x4
+      얻음 ModernFoods$Churros +0 x1
+      얻음 Longsword +0 x1
+      얻음 WandOfFireblast +0 x1
+      얻음 ChipCase +0 x1
+      아이템 DuelistArmor +0 ABILITY
+      얻음 Waterskin +0 x1
+      얻음 ModernFoods$MilkTea +0 x1
+      얻음 BubbleTea +0 x1
+      얻음 RingOfEvasion +1 x1
+      얻음 FireTalisman +0 x5
+      얻음 ModernFoods$YogurtDrink +0 x1
+      아이템 DuelistArmor +0 THROW
+      칸 고름 526
+      쉼
+      바쁜 중에 칸 누름
+      새 게임 GAMBLER true 도전 192
+   java.lang.NullPointerException: Cannot read field "heroClass" because "com.shatteredpixel.shatteredpixeldungeon.Dungeon.hero" is null
+   at com.shatteredpixel.shatteredpixeldungeon.Rankings.submit(Rankings.java:115)
+   at com.shatteredpixel.shatteredpixeldungeon.Dungeon.fail(Dungeon.java:1001)
+   at com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Ooze.act(Ooze.java:112)
+   at com.shatteredpixel.shatteredpixeldungeon.actors.Actor.process(Actor.java:323)
+   at com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene$3.run(GameScene.java:975)
+AP END 튕김 판 3 동작 3187 저장 14 한 일 {갑옷 BeastRide=1, 갑옷 WildMagic=1, 걸음=100, 공격·말 걸기=987, 빠른 기술 SpiritSwitch=7, 쉼=118, 아이템 동작=962, 옮겨 섬=98, 이동=6, 작게 맞춘 창 WndForestWand 세로 2.75/3=10, 작게 맞춘 창 WndTamer 세로 2.75/3=32, 저장=14, 전직 PACKMASTER=1, 전직 WARLOCK=1, 죽음=1, 줍기=81, 창 ClassArmor$1=10, 창 GameScene$10=2, 창 GnollProp$1$1=2, 창 ItemJournalButton$1=2, 창 MeleeWeapon$1=13, 창 MenuPane$JournalButton$1=1, 창 Potion$2=8, 창 Potion$3=3, 창 StoneOfAugmentation$WndAugment=2, 창 TippedDart$1=5, 창 Toolbar$1$1=6, 창 Toolbar$7$1=1, 창 Wandmaker$3$1=1, 창 WndBag=44, 창 WndChallenges=8, 창 WndChips=24, 창 WndForestWand=10, 창 WndGame=7, 창 WndHero=138, 창 WndHeroInfo=38, 창 WndInfoBuff=55, 창 WndInfoCell=3, 창 WndInfoMob=8, 창 WndInfoTalent=122, 창 WndJournal=12, 창 WndQuest=6, 창 WndResurrect=1, 창 WndTamer=32, 창 WndTamer$2=1, 창 WndTamer$7=1, 창 WndTamer$WndPartner=62, 창 WndTamer$WndPartner$14$1=3, 창 WndTamer$WndTeach=42, 창 WndTitledMessage=39, 창 WndUseItem=6, 칸 고름=218, 화면 단추=163}
+   합 1 튕김 차례 | NullPointerException @Rankings.submit:115 @Dungeon.fail:1001 @Ooze.act:112
+AP FUZZ boss:1/8 씨앗 4448226295 6.0분
+[Controllers] added manager for application, 1 managers active
+AP 이름 없는 아이템(건너뜀) HolyLance$HolyLanceVFX
+AP 이름 없는 아이템(건너뜀) GnollGeomancer$Boulder
+AP 그림 없는 몹(건너뜀) DirectableAlly
+AP 이름 없는 아이템(건너뜀) WandOfRegrowth$Dewcatcher$Seed
+AP 이름 없는 아이템(건너뜀) WandOfRegrowth$Seedpod$Seed
+AP 종류 아이템 669 몹 320 버프 421
+AP 판 1 WARRIOR 도전 896
+[GAME] @@ You climb to floor 25 of the dungeon.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Novice Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Adept Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Expert Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Master Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Grandmaster Adventurer.
+[GAME] ++ The mask disintegrates as its power flows into you!
+[GAME] ++ The crown glows brightly and then disintegrates as your armor transforms!
+[GAME] You start with the end piece.
+[GAME] ** You are blinded!
+[GAME] ** You are crippled!
+[GAME] @@ You return to floor 16 of the dungeon.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You sense a deadly presence.
+[GAME] You picked up: summon elemental.
+[GAME] ++ +2 Talent Points!
+[GAME] You picked up: wild energy.
+[GAME] You defeated centaur archer.
+[GAME] ++ The heart beats and rune armor wraps around you!
+[GAME] Spicy! So spicy! You feel like you could breathe fire!
+[GAME] The scroll forms mirror images of you.
+[GAME] ** There was a mimic there!
+[GAME] -- Shopkeeper: "Watch it! I won't warn you again." 
+[GAME] You defeated crystal vampire bat.
+[GAME] The garlic wraps around you. No foul air would dare come near!
+[GAME] -- The shopkeeper flees!
+[GAME] -- The shopkeeper flees!
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] That food tasted delicious!
+[LWJGL] GLFW_FORMAT_UNAVAILABLE error
+	Description : X11: Failed to convert selection to string
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwGetClipboardString(GLFW.java:4763)
+		org.lwjgl.glfw.GLFW.glfwGetClipboardString(GLFW.java:4790)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.getContents(Lwjgl3Clipboard.java:35)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.hasContents(Lwjgl3Clipboard.java:29)
+		com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput.<init>(WndTextInput.java:165)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton$1.<init>(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.addNote(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.customNote(ItemJournalButton.java:76)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.onClick(ItemJournalButton.java:49)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+		java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+		java.base/java.lang.reflect.Method.invoke(Method.java:569)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.press(AutoPlay.java:2074)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.window(Fuzz.java:276)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.fuzz(Fuzz.java:180)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.tick(Fuzz.java:156)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:174)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.main(Fuzz.java:63)
+[GAME] ** You catch fire!
+[GAME] You defeated frog commander.
+[GAME] ++ +2 Talent Points!
+[GAME] ** You have been hexed!
+[GAME] Sweet and fizzy, it snaps you awake!
+[GAME] You defeated Kael of the Shadows.
+[GAME] @@ Badge endorsed: Adept Enchanter.
+[GAME] Chewy and sweet. You feel wonderful!
+[GAME] You defeated gnoll shaman.
+[GAME] ** You are crippled!
+[GAME] ** You are crippled!
+[GAME] You picked up: stone of aggression.
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] You start with the chicken sticking out of the bun.
+[GAME] You defeated blue slime.
+[GAME] @@ Badge endorsed: Novice Monster Hunter.
+[GAME] You defeated mushroom knight.
+[GAME] You picked up: bibimbap meal kit.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] You picked up: chain sickle.
+[GAME] Chewy and sweet. You feel wonderful!
+[GAME] @@ You return to floor 16 of the dungeon.
+[GAME] ** You have unspent talent points!
+[GAME] ** You sense a deadly presence.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You sense a deadly presence.
+[GAME] You defeated ironclad spike turtle.
+[GAME] You picked up: summon elemental.
+[GAME] ** You catch fire!
+[GAME] ** Mystery meat burns up!
+[GAME] A bitter jolt runs through your whole body!
+[GAME] Chewy and sweet. You feel wonderful!
+[GAME] @@ Badge endorsed: Novice Gourmet.
+[GAME] You defeated slime.
+[GAME] You defeated newborn fire elemental.
+[GAME] -- The artifact painfully binds itself to you.
+[GAME] Sweet, soft, and utterly luxurious!
+[GAME] You hear something die in the distance.
+[GAME] You defeated goblin warlock.
+[GAME] You defeated Kael of the Shadows.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] You hear something die in the distance.
+[GAME] You hear something die in the distance.
+[GAME] -- Prison Guard: "Get over here!" 
+[GAME] ** You are crippled!
+[GAME] ++ You attach the hunter's fang to the eroded assassin's blade.
+[GAME] You defeated goblin warlock.
+[GAME] You defeated red slime.
+[GAME] Sizzle... You mop up the oil with the bread!
+[GAME] ** You can't remove a cursed item!
+[GAME] You defeated ice crystal slime.
+[GAME] ** You catch fire!
+[GAME] You defeated volcano slime.
+[GAME] You defeated mushling.
+[GAME] You picked up: shattered honeypot.
+[GAME] ** You need your broken seal to berserk!
+[GAME] ** You need your broken seal to berserk!
+[GAME] ** You need your broken seal to berserk!
+[GAME] ** You need your broken seal to berserk!
+[GAME] ** You need your broken seal to berserk!
+[GAME] You detach the hunter's fang from the dirk.
+[GAME] ** You need your broken seal to berserk!
+[GAME] ** You need your broken seal to berserk!
+[GAME] ** You need your broken seal to berserk!
+[GAME] ** You have no summons out.
+[GAME] You defeated caustic slime.
+[GAME] You defeated newborn fire elemental.
+[GAME] ** You catch fire!
+[GAME] A bitter jolt runs through your whole body!
+[GAME] ++ Strength surges through you!
+[GAME] That food tasted delicious!
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] You hear something die in the distance.
+[GAME] -- Your grip involuntarily tightens around the weapon.
+[GAME] You try to tie the stem with your tongue, and give up.
+[GAME] Sausage, rice cake, sausage, rice cake... good to the end.
+[GAME] Sausage, rice cake, sausage, rice cake... good to the end.
+[GAME] Crispy outside, sweet and steaming inside!
+[GAME] ** You have no summons out.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You are crippled!
+[GAME] ++ You attach the hunter's fang to the crossbow.
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] ** You are bleeding!
+[GAME] You defeated dwarf monk.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] You detach the hunter's fang from the eroded assassin's blade.
+[GAME] ** You catch fire!
+[GAME] Crispy outside, sweet and steaming inside!
+[GAME] You defeated fire elemental.
+[GAME] ** You can't remove a cursed item!
+[GAME] ++ You attach the hunter's fang to the eroded assassin's blade.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] You defeated frog king.
+[GAME] You defeated newborn fire elemental.
+[GAME] Sausage, rice cake, sausage, rice cake... good to the end.
+[GAME] @@ Badge endorsed: Adept Gourmet.
+[GAME] ** You have no summons out.
+[GAME] You picked up: star candy.
+[GAME] @@ You return to floor 16 of the dungeon.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can only light an open tile right next to you.
+[GAME] ** You can't remove a cursed item!
+[GAME] You toss them back. Starlight leaks from your body!
+[GAME] Ouch! The filling is like lava!
+[GAME] ** You can't remove a cursed item!
+[GAME] You picked up: chocolate ice bar.
+[GAME] ** You have been hexed!
+[GAME] You picked up: ankh.
+[GAME] You defeated golem.
+[GAME] ** That chest is a mimic!
+[GAME] You defeated blood spider.
+[GAME] You defeated stacked slime.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You noticed something.
+[GAME] You detach the hunter's fang from the crossbow.
+[GAME] You defeated golden mimic.
+[GAME] You defeated goblin king.
+[GAME] ** You have no summons out.
+[GAME] You picked up: tonic of fortune.
+[GAME] Crunch! Crumbs all over your clothes.
+[GAME] ** You have no summons out.
+[GAME] ** You are charmed!
+[GAME] ** You are bleeding!
+[GAME] You picked up: wondrous resin.
+[GAME] You defeated vampire countess.
+[GAME] You defeated crystal armored brute.
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] @@ Badge endorsed: Expert Enchanter.
+[GAME] ** You are bleeding!
+[GAME] You defeated crystal armored brute.
+[GAME] You picked up: strawberry cake.
+[GAME] ** You catch fire!
+[GAME] ** You have no summons out.
+[GAME] -- Ambitious Imp: "Psst, Berserker!" 
+[GAME] ** You can't remove a cursed item!
+[GAME] Crumbs slip into your armor. Nutty and delicious all the same!
+[GAME] Chewy! The squid slides right out of its batter.
+[GAME] ** You are bleeding!
+[GAME] You defeated stone warden.
+[GAME] You defeated giant slime.
+[GAME] You defeated golem.
+[GAME] ** You have no summons out.
+[GAME] ** You have no summons out.
+[GAME] @@ Badge endorsed: Adept Monster Hunter.
+[GAME] You defeated gnoll scout.
+[GAME] Royal Knight falls to their knees and can fight no longer.
+[GAME] -- You feel something stirring at the bottom of your soul.
+[GAME] A hidden shocking trap activates!
+[GAME] ** You are paralysed!
+[GAME] ** You catch fire!
+[GAME] You defeated python.
+[GAME] ** You are paralysed!
+[GAME] ** Scroll of prismatic image burns up!
+[GAME] You hear something die in the distance.
+[GAME] ** You can't remove a cursed item!
+[GAME] You hear something die in the distance.
+[GAME] You defeated frost elemental.
+[GAME] You defeated Freya the Ice Princess.
+[GAME] ** You are paralysed!
+[GAME] ** You have no mana for this potion to restore.
+[GAME] You defeated kobold.
+[GAME] ** You can't remove a cursed item!
+[GAME] @@ You return to floor 16 of the dungeon.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You sense a deadly presence.
+[GAME] You defeated centaur archer.
+[GAME] You defeated harpy.
+[GAME] You stick the bandage over your wound.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You are bleeding!
+[GAME] ** You are blinded!
+[GAME] A hidden burning trap activates!
+[GAME] A hidden burning trap activates!
+[GAME] You hear something die in the distance.
+[GAME] ** You are blinded!
+[GAME] ** You can't remove a cursed item!
+[GAME] You defeated bone dragon wraith's tail.
+[GAME] ** You can't remove a cursed item!
+[GAME] @@ You return to the royal city.
+[GAME] ** Beyond the gate lies an empty square. Someone is waiting for you in the middle of it.
+[GAME] ** You can't remove a cursed item!
+[GAME] You picked up: seafood pancake meal kit.
+[GAME] ** You are poisoned!
+[GAME] -- The armor constricts around you painfully.
+[GAME] ** You can't remove a cursed item!
+[GAME] Fwump! You open the umbrella. You feel like you could jump from anywhere.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] You defeated rot heart.
+[GAME] ** You can't remove a cursed item!
+[GAME] Plump grapes pop in your mouth!
+[GAME] You defeated Barkan the Bulwark.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You are bleeding!
+[GAME] You defeated crazy thief.
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ++ The spirit bow has evolved into the arcane spirit bow!
+[GAME] You peel it and eat it segment by segment. Your eyes snap open!
+[GAME] ** You can't remove a cursed item!
+[GAME] You picked up: gold.
+[GAME] -- Royal Knight Commander: "A human face, wrapped in that darkness. In the king's name, I will not yield you a single step." 
+[GAME] ** Soldiers pile up crates behind you and block the way back!
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] You picked up: ancient rune greatsword.
+[GAME] You peel it and finish it in seconds. Your legs loosen up.
+[GAME] ** You can't remove a cursed item!
+[GAME] You defeated hermit crab.
+[GAME] You picked up: motion sickness pills.
+[GAME] You swallow a pill and the world stops spinning.
+[GAME] ** You can't remove a cursed item!
+[GAME] You defeated spike turtle.
+[GAME] ** You feel fragile!
+[GAME] ** You can't remove a cursed item!
+[GAME] You swallow a pill and the world stops spinning.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You are blinded!
+[GAME] ** You are crippled!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You have no summons out.
+[GAME] ** You can't remove a cursed item!
+[GAME] You hear something die in the distance.
+[GAME] You defeated Garon the Dragonslayer.
+[GAME] ** The scroll emits an enraging roar that echoes throughout the dungeon!
+[GAME] You defeated crystal thorn spider.
+[GAME] Brain freeze!
+[GAME] You defeated gnoll shaman.
+[GAME] ** You have no summons out.
+[GAME] Soft bread and a savory egg.
+[GAME] @@ Badge endorsed: Expert Gourmet.
+[GAME] -- This thrown weapon is cursed!
+[GAME] @@ You return to the royal city.
+[GAME] You picked up: chicken nuggets.
+[GAME] ** That chest is a mimic!
+[GAME] ** The scroll emits an enraging roar that echoes throughout the dungeon!
+[GAME] ** You can't remove a cursed item!
+[GAME] You defeated Astrea the Sword Saint.
+[GAME] You defeated mimic.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** Potion of snap freeze freezes!
+[GAME] ** You can't move!
+[GAME] ** You can't remove a cursed item!
+[GAME] In a blink of an eye you were teleported to another location of the level.
+[GAME] ** You can't remove a cursed item!
+[GAME] You picked up: seed oil.
+[GAME] ** You can't move!
+[GAME] You picked up: caramel popcorn.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You are bleeding!
+[GAME] ** You are poisoned!
+[GAME] You defeated stacked slime.
+[GAME] You defeated royal guard.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] Pop! The shrimp is springy and sweet.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You are poisoned!
+[GAME] ** Potion of snap freeze freezes!
+[GAME] ** You can't move!
+[GAME] ** You have no summons out.
+[GAME] ** You are bleeding!
+[GAME] You defeated mushroom lord.
+[GAME] -- Royal Knight Commander: "Behind this shield stands the whole capital! Knights, forward!" 
+[GAME] -- Royal Halberdier: "Found it! Raise the torches! Stop it before it reaches the gate!" 
+[GAME] ** You are bleeding!
+[GAME] -- Royal Knight: "There! That is what the alarm bells are for!" 
+[GAME] Royal Halberdier falls to their knees and can fight no longer.
+[GAME] ** You can't remove a cursed item!
+[GAME] -- You feel something stirring at the bottom of your soul.
+[GAME] ** You can't remove a cursed item!
+[GAME] In a blink of an eye you were teleported to another location of the level.
+[GAME] ** You can't remove a cursed item!
+[GAME] -- Royal Knight: "Shut your windows! Get the children inside! ...Come, then, monster!" 
+[GAME] You defeated rune sentinel.
+[GAME] ** You are paralysed!
+[GAME] You defeated ironclad spike turtle.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You are crippled!
+[GAME] ** You are bleeding!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] You picked up: unstable spell.
+[GAME] Royal Knight falls to their knees and can fight no longer.
+[GAME] ** You have no summons out.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] Royal Knight reads a scroll of return and goes back to the castle.
+[GAME] ** You are bleeding!
+[GAME] ** You can't remove a cursed item!
+[GAME] You peel it and eat it segment by segment. Your eyes snap open!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You are bleeding!
+[GAME] You defeated frog commander.
+[GAME] So fluffy! ...And stuck in your throat.
+[GAME] You defeated salamander.
+[GAME] You defeated wraith.
+[GAME] @@ You return to the royal city.
+[GAME] ** You catch fire!
+[GAME] You defeated armored brute.
+[GAME] That food tasted delicious!
+[GAME] ** You can't remove a cursed item!
+[GAME] You defeated greater earth spirit.
+[GAME] You defeated gnoll archer.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] You defeated lantern firefly.
+[GAME] ** You catch fire!
+[GAME] ** Scroll of metamorphosis burns up!
+[GAME] Crack! The sugar shell shatters and juice bursts out!
+[GAME] ** Scroll of metamorphosis burns up!
+[GAME] ** You are bleeding!
+[GAME] You defeated spike turtle.
+[GAME] ** You can't remove a cursed item!
+[GAME] You float into the air!
+[GAME] ** You can't remove a cursed item!
+[GAME] You defeated kobold.
+[GAME] You tear off the legs one at a time. You feel eyes on you.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You are bleeding!
+[GAME] You defeated rune sentinel.
+[GAME] ** You can't remove a cursed item!
+[GAME] You picked up: executioner's ribbon.
+[GAME] ** You can't remove a cursed item!
+[GAME] You defeated crystal DM-200.
+[GAME] Crack! The sugar shell shatters and juice bursts out!
+[GAME] You float into the air!
+[GAME] You picked up: liquid metal.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You are bleeding!
+[GAME] You defeated slime king.
+[GAME] ** The pain helps you resist the urge to sleep.
+[GAME] You defeated dwarf warlock.
+[GAME] ** You can't remove a cursed item!
+[GAME] A toasty flavor spreads and your stomach settles.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] You defeated shock elemental.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You have no summons out.
+[GAME] You defeated minotaur.
+[GAME] ** You are paralysed!
+[GAME] ** You can't remove a cursed item!
+[GAME] @@ You return to the royal city.
+[GAME] ++ You attach the whetstone shard to the sai.
+[GAME] ** You can't remove a cursed item!
+[GAME] @@ Badge unlocked: Rogue Unlocked! (Unlock the Rogue by performing 10 surprise attacks in one game).
+[GAME] You defeated golden bee.
+[GAME] ++ You shape the ether clay into a Longsword.
+[GAME] ** You are blinded!
+[GAME] Crack! The sugar shell shatters and juice bursts out!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] Crisp and tangy. Your mouth feels refreshed.
+[GAME] @@ Badge endorsed: Master Gourmet.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You are blinded!
+[GAME] You defeated Barkan the Bulwark.
+[GAME] ** You catch fire!
+[GAME] ** You are blinded!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ++ You attach the blood knot to the sacrificial First-Page Rapier.
+[GAME] You defeated fiddler crab.
+[GAME] You tear off the legs one at a time. You feel eyes on you.
+[GAME] ** You are bleeding!
+[GAME] @@ Badge unlocked: Expert Monster Hunter (Defeat 100 enemies in one game).
+[GAME] You defeated firefly spirit.
+[GAME] You detach the blood knot from the sacrificial First-Page Rapier.
+[GAME] You defeated spike turtle.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You are crippled!
+[GAME] ** You are crippled!
+[GAME] You defeated treant sapling.
+[GAME] ** You have no summons out.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You have no summons out.
+[GAME] You picked up: holy tome.
+[GAME] ** You can't remove a cursed item!
+[GAME] @@ You return to the royal city.
+[GAME] ** You catch fire!
+[GAME] @@ You return to floor 11 of the dungeon.
+[GAME] ** This dungeon floor seems unusually large.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You can't remove a cursed item!
+[GAME] -- Prison Guard: "Get over here!" 
+[GAME] ** You are crippled!
+[GAME] ** The pain helps you resist the urge to sleep.
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] ** You can't move!
+[GAME] In a blink of an eye you were teleported to another location of the level.
+[GAME] You put the lollipop in your mouth. You feel like you can do anything!
+[GAME] Sizzle... You mop up the oil with the bread!
+[GAME] ** You can't remove a cursed item!
+[GAME] You defeated cave spinner.
+[GAME] You defeated vampire bat.
+[GAME] ** You are bleeding!
+[GAME] You picked up: blood knot.
+[GAME] In a blink of an eye you were teleported to another location of the level.
+[GAME] Sizzle... You mop up the oil with the bread!
+[GAME] ** You can't remove a cursed item!
+[GAME] You picked up: hero's spirit robe.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] You defeated crystal gnoll shaman.
+[GAME] ** You have no summons out.
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] A hidden guardian trap activates!
+[GAME] ** The trap emits a piercing sound that echoes throughout the dungeon!
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] You picked up: gambas meal kit.
+[GAME] You hear something die in the distance.
+[GAME] You rack your brain and finish every page. You feel a little smarter!
+[GAME] You hear something die in the distance.
+[GAME] ++ Your armor becomes easier to wear!
+[GAME] You nearly dislocate your jaw, but you make it!
+AP 판 2 CLERIC 도전 896
+[GAME] @@ You climb to floor 25 of the dungeon.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Novice Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Adept Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Expert Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Master Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Grandmaster Adventurer.
+[GAME] ++ The mask disintegrates as its power flows into you!
+[GAME] ++ The crown glows brightly and then disintegrates as your armor transforms!
+[GAME] ++ Your heroic armor's properties have been transferred!
+[GAME] @@ You return to the royal city.
+[GAME] ** Beyond the gate lies an empty square. Someone is waiting for you in the middle of it.
+[GAME] -- Saint: "Poor soul. Is it truly you in there? Let the light reveal it." 
+[GAME] ** Soldiers pile up crates behind you and block the way back!
+[GAME] ** You are blinded!
+[GAME] You blow on it and take a sweet bite.
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] ** You are blinded!
+[GAME] ** You are blinded!
+[GAME] You picked up: velvet pouch.
+[GAME] ** You are blinded!
+[GAME] You defeated Fenrir.
+[GAME] -- The armor constricts around you painfully.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You are blinded!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** The ripper demon prepares to leap!
+[GAME] You defeated ripper demon.
+[GAME] @@ Badge endorsed: Expert Enchanter.
+[GAME] ** You are blinded!
+[GAME] ** You are blinded!
+[GAME] @@ The egg nest is destroyed!
+[GAME] You defeated unicorn.
+[GAME] You can't target yourself!
+[GAME] In a blink of an eye you were teleported to another location of the level.
+[GAME] ** The ripper demon prepares to leap!
+[GAME] You defeated abyssal slime.
+[GAME] You defeated drake whelp.
+[GAME] ** You are blinded!
+[GAME] ** You are crippled!
+[GAME] -- This thrown weapon is cursed!
+[GAME] ** The wyvern takes a deep breath!
+[GAME] ** You are crippled!
+[GAME] You defeated golden bee.
+[GAME] ** You catch fire!
+[GAME] ** You are blinded!
+[GAME] ** The wyvern takes a deep breath!
+[GAME] ** You catch fire!
+[GAME] ** You are crippled!
+[GAME] You picked up: shattered honeypot.
+[GAME] ** Scroll of remove curse burns up!
+[GAME] ** The wyvern takes a deep breath!
+[GAME] ** You are crippled!
+[GAME] You picked up: antidote talisman.
+[GAME] ** You catch fire!
+[GAME] ** Scroll of remove curse burns up!
+[GAME] You defeated horned rabbit.
+[GAME] ** You are blinded!
+[GAME] ** The wyvern takes a deep breath!
+[GAME] ** You catch fire!
+[GAME] ** You are crippled!
+[GAME] ** Scroll of remove curse burns up!
+[GAME] ** You are blinded!
+[GAME] ** The wyvern takes a deep breath!
+[GAME] ** You catch fire!
+[GAME] ** You are blinded!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** The wyvern takes a deep breath!
+[GAME] @@ Badge endorsed: Novice Monster Hunter.
+[GAME] You defeated fairy.
+[GAME] ** You catch fire!
+[GAME] ** You are blinded!
+[GAME] ** The wyvern takes a deep breath!
+[GAME] ** You catch fire!
+[GAME] ** You are blinded!
+[GAME] You defeated mushling.
+[GAME] ** The wyvern takes a deep breath!
+[GAME] ** You catch fire!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** The wyvern takes a deep breath!
+[GAME] ** You catch fire!
+[GAME] ** You are blinded!
+[GAME] -- Wyvern killed you...
+AP 판 3 TAMER 어나더 도전 768
+[GAME] @@ You climb to floor 25 of the dungeon.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Novice Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ The taming capsule grew stronger! It can now hold 4 monsters.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Adept Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ The taming capsule grew stronger! It can now hold 5 monsters.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Expert Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ The taming capsule grew stronger! It can now hold 6 monsters.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Master Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Grandmaster Adventurer.
+[GAME] ++ The mask disintegrates as its power flows into you!
+[GAME] ++ The crown glows brightly and then disintegrates as your armor transforms!
+[GAME] @@ Badge endorsed: Adept Enchanter.
+[GAME] ++ Your mastery of the grimoire grows! (mastery 1)
+[GAME] ++ Your mastery of the grimoire grows! (mastery 2)
+[GAME] ++ You read 8 summoning scrolls: 2-star x3 · 1-star x5
+[GAME] ++ mushling grew to level 12!
+[GAME] Stats: HP +55, damage +193%, accuracy +14, evasion +12, armor +8
+[GAME] ++ mushling can now learn "Toxic Spore".
+[GAME] ++ mushling can now learn "Hard Cap".
+[GAME] ++ mushling can now learn "Vigor".
+[GAME] ++ mushling can now learn "Battle Sense".
+[GAME] ++ Skill slots increased to 3!
+[GAME] ++ mushling learned "Sturdy Body"!
+[GAME] ++ fairy learned "Mana Ward"!
+[GAME] ++ flame slime grew to level 19!
+[GAME] Stats: HP +89, damage +335%, accuracy +23, evasion +20, armor +12
+[GAME] ++ flame slime can now learn "Flame Rub".
+[GAME] ++ flame slime can now learn "Ablaze".
+[GAME] ++ flame slime can now learn "Spark Spit".
+[GAME] ++ flame slime can now learn "Vigor".
+[GAME] ++ flame slime can now learn "Battle Sense".
+[GAME] ++ flame slime can now learn "Steadfast".
+[GAME] ++ Skill slots increased to 4!
+[GAME] ++ flame slime learned "Flame Rub"!
+[GAME] ++ flame slime learned "Ablaze"!
+[GAME] ++ flame slime learned "Battle Sense"!
+[GAME] ++ mushling grew to level 22!
+[GAME] Stats: HP +103, damage +368%, accuracy +27, evasion +23, armor +15
+[GAME] ++ mushling can now learn "Toxic Spore".
+[GAME] ++ mushling can now learn "Hard Cap".
+[GAME] ++ mushling can now learn "Spore Cloud".
+[GAME] ++ mushling can now learn "Mycelium".
+[GAME] ++ mushling can now learn "Vigor".
+[GAME] ++ mushling can now learn "Battle Sense".
+[GAME] ++ mushling can now learn "Steadfast".
+[GAME] ++ Skill slots increased to 5!
+[GAME] ++ mushling learned "Mycelium"!
+[GAME] ++ mushling learned "Toxic Spore"!
+[GAME] ++ mushling learned "Spore Cloud"!
+[GAME] ++ mushling learned "Strength Drill"!
+[GAME] ++ black slime grew to level 5!
+[GAME] Stats: HP +19, damage +70%, accuracy +5, evasion +4, armor +3
+[GAME] ++ black slime can now learn "Shade Goo".
+[GAME] ++ black slime learned "Strength Drill"!
+[GAME] ++ frost slime grew to level 17!
+[GAME] Stats: HP +76, damage +279%, accuracy +20, evasion +17, armor +10
+[GAME] ++ frost slime can now learn "Frost Smear".
+[GAME] ++ frost slime can now learn "Rime Wind".
+[GAME] ++ frost slime can now learn "Frost Crust".
+[GAME] ++ frost slime can now learn "Vigor".
+[GAME] ++ frost slime can now learn "Battle Sense".
+[GAME] ++ frost slime can now learn "Steadfast".
+[GAME] ++ Skill slots increased to 4!
+[GAME] ++ frost slime learned "Sturdy Body"!
+[GAME] ++ frost slime learned "Steadfast"!
+[GAME] ++ stacked slime learned "Strength Drill"!
+[GAME] ++ stacked slime learned "Sturdy Body"!
+[GAME] ++ blue slime grew to level 21!
+[GAME] Stats: HP +95, damage +350%, accuracy +26, evasion +22, armor +14
+[GAME] ++ blue slime can now learn "Cool Touch".
+[GAME] ++ blue slime can now learn "Ice Film".
+[GAME] ++ blue slime can now learn "Frost Ripple".
+[GAME] ++ blue slime can now learn "Dewdrop".
+[GAME] ++ blue slime can now learn "Vigor".
+[GAME] ++ blue slime can now learn "Battle Sense".
+[GAME] ++ blue slime can now learn "Steadfast".
+[GAME] ++ Skill slots increased to 4!
+[GAME] ++ blue slime learned "Vigor"!
+[GAME] ++ blue slime learned "Battle Sense"!
+[GAME] ++ blue slime learned "Ice Film"!
+[GAME] ++ blue slime learned "Cool Touch"!
+[GAME] @@ A 5-star Elysia the Saint (Lv.1) answers your summons!
+[GAME] ++ Your mastery of the grimoire grows! (mastery 3)
+[GAME] You defeated spider queen.
+[GAME] That food tasted delicious!
+[GAME] You defeated fire elemental.
+[GAME] ** You have been hexed!
+[GAME] @@ You return to floor 1 of the dungeon.
+[GAME] ** The atmosphere hints that this floor hides many secrets.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] -- The ring tightens around your finger painfully!
+[GAME] -- Your grip involuntarily tightens around the weapon.
+[GAME] Chewy! The squid slides right out of its batter.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] Chewy and savory, dipped in salt.
+[GAME] You swallow a pill and the world stops spinning.
+[GAME] ** You are crippled!
+[GAME] ++ fairy grew to level 3!
+[GAME] Stats: HP +9, damage +36%, accuracy +3, evasion +2, armor +1
+[GAME] ++ fairy can now learn "Fairy Dust".
+[GAME] ++ black slime grew to level 6!
+[GAME] Stats: HP +5, damage +19%, accuracy +2, evasion +2, armor +1
+[GAME] ++ black slime can now learn "Vigor".
+[GAME] ++ stacked slime grew to level 3!
+[GAME] Stats: HP +11, damage +40%, accuracy +3, evasion +2, armor +2
+[GAME] ++ stacked slime can now learn "Double Bounce".
+[GAME] ++ Elysia the Saint grew to level 3!
+[GAME] Stats: HP +11, damage +48%, accuracy +3, evasion +2, armor +1
+[GAME] ++ Elysia the Saint can now learn "Saint's Prayer".
+[GAME] ++ mushling grew to level 13!
+[GAME] Stats: HP +5, damage +17%, accuracy +2, evasion +1, armor +0
+[GAME] ++ fairy grew to level 5!
+[GAME] Stats: HP +9, damage +37%, accuracy +2, evasion +3, armor +1
+[GAME] ++ black slime grew to level 7!
+[GAME] Stats: HP +5, damage +18%, accuracy +1, evasion +1, armor +0
+[GAME] ++ stacked slime grew to level 5!
+[GAME] Stats: HP +10, damage +39%, accuracy +2, evasion +2, armor +2
+[GAME] ++ Elysia the Saint grew to level 5!
+[GAME] Stats: HP +10, damage +48%, accuracy +2, evasion +3, armor +1
+[GAME] ++ fairy grew to level 6!
+[GAME] Stats: HP +5, damage +20%, accuracy +2, evasion +2, armor +1
+[GAME] ++ fairy can now learn "Vigor".
+[GAME] ++ flame slime grew to level 20!
+[GAME] Stats: HP +5, damage +19%, accuracy +3, evasion +1, armor +2
+[GAME] ++ flame slime can now learn "Heat Up".
+[GAME] ++ black slime grew to level 8!
+[GAME] Stats: HP +5, damage +19%, accuracy +1, evasion +1, armor +1
+[GAME] ++ black slime can now learn "Shadow Gulp".
+[GAME] ++ Skill slots increased to 3!
+[GAME] ++ frost slime grew to level 18!
+[GAME] Stats: HP +4, damage +18%, accuracy +1, evasion +1, armor +2
+[GAME] ++ stacked slime grew to level 6!
+[GAME] Stats: HP +5, damage +20%, accuracy +2, evasion +2, armor +2
+[GAME] ++ stacked slime can now learn "Vigor".
+[GAME] ++ Elysia the Saint grew to level 6!
+[GAME] Stats: HP +6, damage +25%, accuracy +2, evasion +2, armor +1
+[GAME] ++ Elysia the Saint can now learn "Vigor".
+[GAME] ++ mushling grew to level 14!
+[GAME] Stats: HP +4, damage +18%, accuracy +1, evasion +1, armor +2
+[GAME] ++ mushling can now learn "Spore Cloud".
+[GAME] ++ mushling can now learn "Steadfast".
+[GAME] ++ fairy grew to level 7!
+[GAME] Stats: HP +4, damage +19%, accuracy +1, evasion +1, armor +0
+[GAME] ++ mushling grew to level 23!
+[GAME] Stats: HP +5, damage +19%, accuracy +2, evasion +1, armor +0
+[GAME] ++ black slime grew to level 9!
+[GAME] Stats: HP +5, damage +19%, accuracy +1, evasion +1, armor +0
+[GAME] ++ stacked slime grew to level 7!
+[GAME] Stats: HP +6, damage +20%, accuracy +1, evasion +1, armor +0
+[GAME] ++ blue slime grew to level 22!
+[GAME] Stats: HP +5, damage +18%, accuracy +1, evasion +1, armor +1
+[GAME] ++ Skill slots increased to 5!
+[GAME] ++ Elysia the Saint grew to level 7!
+[GAME] Stats: HP +5, damage +25%, accuracy +1, evasion +1, armor +0
+[GAME] ++ fairy grew to level 8!
+[GAME] Stats: HP +5, damage +20%, accuracy +1, evasion +2, armor +1
+[GAME] ++ fairy can now learn "Petal Mend".
+[GAME] ++ Skill slots increased to 3!
+[GAME] ++ black slime grew to level 10!
+[GAME] Stats: HP +4, damage +19%, accuracy +2, evasion +1, armor +2
+[GAME] ++ black slime can now learn "Battle Sense".
+[GAME] ++ frost slime grew to level 19!
+[GAME] Stats: HP +5, damage +19%, accuracy +1, evasion +1, armor +0
+[GAME] ++ stacked slime grew to level 8!
+[GAME] Stats: HP +5, damage +20%, accuracy +1, evasion +1, armor +1
+[GAME] ++ stacked slime can now learn "Layered Jelly".
+[GAME] ++ Skill slots increased to 3!
+[GAME] ++ Elysia the Saint grew to level 8!
+[GAME] Stats: HP +5, damage +26%, accuracy +1, evasion +2, armor +1
+[GAME] ++ Elysia the Saint can now learn "Sanctuary".
+[GAME] ++ Skill slots increased to 3!
+[GAME] 435 gold vanishes into the device.
+[GAME] ++ mushling grew to level 15!
+[GAME] Stats: HP +5, damage +17%, accuracy +1, evasion +1, armor +1
+[GAME] ++ Skill slots increased to 4!
+[GAME] ++ fairy grew to level 9!
+[GAME] Stats: HP +4, damage +20%, accuracy +1, evasion +1, armor +0
+[GAME] ++ flame slime grew to level 21!
+[GAME] Stats: HP +5, damage +18%, accuracy +1, evasion +1, armor +0
+[GAME] ++ stacked slime grew to level 9!
+[GAME] Stats: HP +5, damage +20%, accuracy +1, evasion +1, armor +0
+[GAME] ++ Elysia the Saint grew to level 9!
+[GAME] Stats: HP +6, damage +26%, accuracy +1, evasion +1, armor +0
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] You picked up: dagger.
+[GAME] @@ Badge endorsed: Novice Monster Hunter.
+[GAME] ++ fairy grew to level 10!
+[GAME] Stats: HP +5, damage +20%, accuracy +2, evasion +1, armor +1
+[GAME] ++ fairy can now learn "Sturdy Body".
+[GAME] ++ black slime grew to level 11!
+[GAME] Stats: HP +5, damage +18%, accuracy +1, evasion +1, armor +0
+[GAME] ++ stacked slime grew to level 10!
+[GAME] Stats: HP +5, damage +20%, accuracy +2, evasion +1, armor +3
+[GAME] ++ stacked slime can now learn "Battle Sense".
+[GAME] ++ blue slime grew to level 23!
+[GAME] Stats: HP +5, damage +17%, accuracy +3, evasion +1, armor +0
+[GAME] ++ Elysia the Saint grew to level 10!
+[GAME] Stats: HP +5, damage +27%, accuracy +2, evasion +1, armor +1
+[GAME] ++ Elysia the Saint can now learn "Sturdy Body".
+[GAME] The snappy sausage hits the spot!
+[GAME] @@ Badge unlocked: Adept Score Chaser (End a run with a score of 25,000 or higher).
+[GAME] -- Giant slime killed you...
+AP 판 4 VAMPIRE 어나더 도전 176
+[GAME] @@ You descend to floor 1 of the dungeon.
+[GAME] ** You sense a deadly presence.
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Novice Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Adept Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Expert Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Master Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Grandmaster Adventurer.
+[GAME] ++ The mask disintegrates as its power flows into you!
+[GAME] ++ The crown glows brightly and then disintegrates as your armor transforms!
+[GAME] You can somehow feel the presence of other creatures' minds!
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] You picked up: chip mail ·LB5.
+[GAME] You picked up: wand of regrowth.
+[GAME] You picked up: black bean cup noodles.
+[GAME] You picked up: wand of regrowth.
+[GAME] You defeated kobold captain.
+[GAME] Crunch! The sharp scallions cut right through the grease.
+[GAME] @@ You return to floor 25 of the dungeon.
+[GAME] ** Something enormous is breathing at the heart of the nest.
+[GAME] You leave exactly three spoonfuls of water. Perfect!
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] You picked up: greataxe.
+[GAME] -- Red Elder Dragon: "...A thousand years of sleep, ended by you, of all things." 
+[GAME] ** The tiles the dragon is aiming at glow red. Its attack will land there on its next turn.
+[GAME] ++ The dragon lowers its head and heaves for breath after its onslaught. Now is your chance!
+[GAME] You leave nothing but a clean bone.
+[GAME] The scroll utters a soothing melody. You feel very sleepy.
+[GAME] ** The pain helps you resist the urge to sleep.
+[GAME] ** You are bleeding!
+[GAME] ** You catch fire!
+[GAME] ** Scroll of recharging burns up!
+[GAME] ** You are bleeding!
+[GAME] Slurp... The fried tofu releases all the broth it was holding.
+[GAME] Crunch! The sharp scallions cut right through the grease.
+[GAME] ** You are bleeding!
+[GAME] ** You catch fire!
+[GAME] ** The dragon draws a deep breath! Its fire will sweep the room one swath at a time, following its head. The brightly marked tiles burn next - take cover behind a pillar, in a golden spring, or where the flames have already passed.
+[GAME] ** The lava channel begins to boil.
+[GAME] ** The nest shakes and the lava channel begins to overflow!
+[GAME] ++ The dragon's horn snaps!
+[GAME] Salty and chewy!
+[GAME] ** The dragon spreads its wings and takes off! Get clear of where it will land and the ring around it.
+[GAME] You eat the chocolate and pocket the gold leaf.
+[GAME] ** You catch fire!
+[GAME] ** You are bleeding!
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] -- Your grip involuntarily tightens around the weapon.
+[GAME] Salty and chewy!
+[GAME] Salty and chewy!
+[GAME] ** The dragon raises a foreleg and gathers fire in its claws! In 2 turns it will rake two rows with blazing talons.
+[GAME] ** You catch fire!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** Scroll of dread burns up!
+[GAME] ** The dragon draws breath again!
+[GAME] ** Violet veins spread between the dragon's scales, as if something were laughing through its mouth. Wounds from those claws will not close easily.
+[GAME] -- Red Elder Dragon: "That voice again... Stop whispering inside my head!" 
+[GAME] ** You catch fire!
+[GAME] The snappy sausage hits the spot!
+[GAME] @@ Badge endorsed: Novice Gourmet.
+[GAME] ** You are bleeding!
+[GAME] Ouch! The filling is like lava!
+[GAME] ** You can't remove a cursed item!
+[GAME] Salty and chewy!
+[GAME] ** You can't remove a cursed item!
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] ** You can't remove a cursed item!
+[GAME] Crunch! Your hand returns to the bag on its own.
+[GAME] You wipe your face and hands clean. The tissue turns pitch black.
+[GAME] ** You catch fire!
+[GAME] ** The dragon draws breath again!
+[GAME] ** The pillar collapses!
+[GAME] ** The pillar collapses!
+[GAME] ** The dragon draws breath again!
+[GAME] ** The pillar collapses!
+[GAME] ** The pillar collapses!
+[GAME] ** The dragon is consumed by rage!
+[GAME] -- Red Elder Dragon: "The nest, the sky, and you! I will leave nothing unburned!" 
+[GAME] ** The nest shakes and the lava channel begins to overflow!
+[GAME] ** You catch fire!
+[GAME] ** You can't remove a cursed item!
+[GAME] @@ As the dragon falls, the alcove above the nest opens to reveal stairs leading down.
+[GAME] ++ The Amulet of Yendor falls where Yog-Dzewa vanished!
+[GAME] -- Red Elder Dragon: "...Ahh. Quiet, at last. Thank you, little one." 
+[GAME] You devote yourself to peeling the thinnest strand possible.
+[GAME] @@ You return to floor 25 of the dungeon.
+[GAME] You defeated mushroom lord.
+[GAME] -- The artifact painfully binds itself to you.
+[GAME] You picked up: magical holster.
+[GAME] You picked up: gold.
+[GAME] Crunch! Your hand returns to the bag on its own.
+[GAME] ** You can't remove a cursed item!
+[GAME] You defeated mountain turtle.
+[GAME] ++ You attach the frost bell to the displacing rift dagger.
+[GAME] ** This weapon already has that charm.
+[GAME] ** You can't remove a cursed item!
+[GAME] Crunch! Your hand returns to the bag on its own.
+[GAME] Soft bread and a savory egg.
+[GAME] ** You are crippled!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] @@ Badge unlocked: Master Researcher (Fill in 320 catalog entries in your journal).
+[GAME] It tingles all the way up your nose! Your mind clears.
+[GAME] Nutty. As always, only peanuts remain.
+[GAME] ** You are crippled!
+[GAME] Click! A bright beam cuts through the darkness.
+[GAME] ** You are crippled!
+[GAME] You hear something die in the distance.
+[GAME] You defeated gnoll javelineer.
+[GAME] You see your hands turn invisible!
+[GAME] That food tasted delicious!
+[GAME] @@ Badge endorsed: Adept Gourmet.
+[GAME] Sweet, strong coffee chases away drowsiness.
+[GAME] @@ Badge endorsed: Novice Enchanter.
+[GAME] @@ Badge endorsed: Adept Enchanter.
+[GAME] You picked up: blood knot.
+[GAME] ** You are crippled!
+[GAME] Crack! You feel the strength return to your jaw.
+[GAME] You defeated basilisk.
+[GAME] It tastes like something nobody needs to explain.
+[GAME] ** You can't remove a cursed item!
+[GAME] Bubble, bubble... You fish out layer after layer of beef and cabbage!
+[GAME] Crunch! Your hand returns to the bag on its own.
+[GAME] You defeated necromancer's skeleton.
+[GAME] Crunch! Your hand returns to the bag on its own.
+[GAME] ** You can't remove a cursed item!
+[GAME] You defeated necromancer's skeleton.
+[GAME] Bubble, bubble... You fish out layer after layer of beef and cabbage!
+[GAME] You defeated necromancer's skeleton.
+[GAME] @@ Badge endorsed: Novice Monster Hunter.
+[GAME] You defeated necromancer's skeleton.
+[GAME] You defeated necromancer's skeleton.
+[GAME] You defeated necromancer.
+[GAME] ** You can't remove a cursed item!
+[GAME] ++ Grape! Something soft wraps around you.
+[GAME] You close your eyes and pick one...
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] You hear something die in the distance.
+[GAME] You defeated blood thrall.
+[GAME] You defeated Fenrir.
+[GAME] You defeated griffin.
+[GAME] You defeated cave spinner.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] You picked up: studded gloves.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You are poisoned!
+[GAME] Bubble, bubble... You finish the stew down to the last drop!
+[GAME] ** The ripper demon prepares to leap!
+[GAME] You picked up: obsidian statuette.
+[GAME] You defeated ripper demon.
+[GAME] ** You are crippled!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** The dungeon isn't on this map.
+[GAME] You picked up: chocolate milk.
+[GAME] ** You can't bear to eat it raw.
+[GAME] You picked up: tallow.
+[GAME] ** You can't bear to eat it raw.
+[GAME] You don't know how to use these tools.
+[GAME] In a blink of an eye you were teleported to another location of the level.
+[GAME] @@ You return to floor 25 of the dungeon.
+[GAME] You defeated boulder spirit.
+[GAME] You go for the drumstick first! So crispy!
+[GAME] @@ Badge endorsed: Expert Gourmet.
+[GAME] ** The dungeon isn't on this map.
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] Crunch! The lettuce is still alive.
+[GAME] You don't know how to use these tools.
+[GAME] ** You are melting!
+[GAME] You don't know how to use these tools.
+[GAME] ** You are paralysed!
+[GAME] You don't know how to use these tools.
+[GAME] You forgot to shake it. The last sip is incredibly rich!
+[GAME] You picked up: bibimbap meal kit.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] You picked up: greataxe.
+[GAME] You picked up: sparkling potion.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** The dungeon isn't on this map.
+[GAME] Sticky! The caramel clings to your molars.
+[GAME] Nutty! The peanut crunches between your teeth.
+[GAME] Sweet, soft, and utterly luxurious!
+[GAME] You don't know how to use these tools.
+[GAME] Mix, mix! You finish every last grain!
+[GAME] Nutty! The peanut crunches between your teeth.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] You picked up: bolas.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] You picked up: petrified seed.
+[GAME] ** You can't remove a cursed item!
+[GAME] You do not know how to work with these oils.
+[GAME] ** You can't remove a cursed item!
+[GAME] You do not know how to work with these oils.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] -- This thrown weapon is cursed!
+[GAME] You don't know how to use these tools.
+[GAME] You detach the frost bell from the displacing rift dagger.
+[GAME] ** You can't remove a cursed item!
+[GAME] You forgot to shake it. The last sip is incredibly rich!
+[GAME] ** You can't remove a cursed item!
+[GAME] You don't know how to use these tools.
+[GAME] That food tasted delicious!
+[GAME] You fill in the last square. Your head feels clear!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] You do not know how to work with these oils.
+[GAME] ** You can't remove a cursed item!
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] That food tasted delicious!
+[GAME] @@ Badge endorsed: Master Gourmet.
+[GAME] ** You can't remove a cursed item!
+[GAME] Sweet, soft, and utterly luxurious!
+[GAME] ** Your dart's tip is about to expire.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] You don't know how to use these tools.
+[GAME] ++ Your item morphs into something different!
+[GAME] You don't know how to use these tools.
+[GAME] You picked up: wand of regrowth.
+[GAME] You picked up: infernal brew.
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] You do not know how to work with these oils.
+[GAME] You picked up: bubble tea.
+[GAME] @@ You return to floor 25 of the dungeon.
+[GAME] You picked up: frozen carpaccio.
+[GAME] You feel your skin harden!
+[GAME] That food tasted delicious!
+[GAME] That food tasted delicious!
+[GAME] ** You catch fire!
+[GAME] You do not know how to work with these oils.
+[GAME] ** Frozen carpaccio burns up!
+[GAME] ** Frozen carpaccio burns up!
+[GAME] Crisp outside, juicy inside. You give yourself a round of applause!
+[GAME] ** Frozen carpaccio burns up!
+[GAME] You don't know how to use these tools.
+[GAME] ** You are blinded!
+[GAME] Chewy pearls shoot up the straw!
+[GAME] You picked up: petrified seed.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] You don't know how to use these tools.
+[GAME] ** You can't remove a cursed item!
+[GAME] Chewy! You get sauce all over your mouth.
+[GAME] You do not know how to work with these oils.
+[GAME] That food tasted delicious!
+[GAME] You don't know how to use these tools.
+[GAME] Chewy! You get sauce all over your mouth.
+[GAME] @@ You return to floor 30 of the dungeon.
+[GAME] ** Beyond a rift between dimensions, a room just like the Dwarf King's throne room is held captive. The place where the throne should be stands empty, and thin strings hang down from somewhere above.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You catch fire!
+[GAME] ** Gnome is exhausted and returns to the spirit realm.
+[GAME] You defeated gnoll assassin.
+[GAME] Pop! Ouch, hot! The juice mixes with the salty bacon.
+[GAME] -- Fragment of Yog-Dzewa: "You. think. your. feet. brought. you. here. The. amulet. did." 
+[GAME] You don't know how to use these tools.
+[GAME] You defeated necromancer's skeleton.
+[GAME] ** The floor glows orange. The fragment will crash down there!
+[GAME] That food tasted delicious!
+[GAME] @@ Badge endorsed: Grandmaster Gourmet.
+[GAME] ** The floor turns red. The fragment's blade will pass there!
+[GAME] You don't know how to use these tools.
+[GAME] ** You can't remove a cursed item!
+[GAME] You don't know how to use these tools.
+[GAME] ** The fragment raises its blade to the sky and draws circles of time on the floor! Inside violet circles you slow down; inside cyan circles you speed up.
+[GAME] -- Fragment of Yog-Dzewa: "This. shell. is. too. small. This. room. is. too. small!" 
+[GAME] ** The walls are crumbling! Beyond the room, stitched-together fragments of other dimensions come into view.
+[GAME] -- Fragment of Yog-Dzewa: "Look. up. The. strings. still. hold." 
+[GAME] ** The fragment has risen with its sword raised! The marked floor will soon collapse into the void.
+[GAME] You do not know how to work with these oils.
+[LWJGL] GLFW_FORMAT_UNAVAILABLE error
+	Description : X11: Failed to convert selection to string
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwGetClipboardString(GLFW.java:4763)
+		org.lwjgl.glfw.GLFW.glfwGetClipboardString(GLFW.java:4790)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.getContents(Lwjgl3Clipboard.java:35)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.hasContents(Lwjgl3Clipboard.java:29)
+		com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput.<init>(WndTextInput.java:165)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton$1.<init>(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.addNote(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.customNote(ItemJournalButton.java:76)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.onClick(ItemJournalButton.java:49)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+		java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+		java.base/java.lang.reflect.Method.invoke(Method.java:569)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.press(AutoPlay.java:2074)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.window(Fuzz.java:276)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.fuzz(Fuzz.java:180)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.tick(Fuzz.java:156)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:174)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.main(Fuzz.java:63)
+[LWJGL] GLFW_FORMAT_UNAVAILABLE error
+	Description : X11: Failed to convert selection to string
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwGetClipboardString(GLFW.java:4763)
+		org.lwjgl.glfw.GLFW.glfwGetClipboardString(GLFW.java:4790)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.getContents(Lwjgl3Clipboard.java:35)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.hasContents(Lwjgl3Clipboard.java:29)
+		com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput.<init>(WndTextInput.java:165)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton$1.<init>(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.addNote(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.customNote(ItemJournalButton.java:76)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.onClick(ItemJournalButton.java:49)
+		com.shatteredpixel.shatteredpixeldungeon.ui.Button$1.onClick(Button.java:75)
+		com.watabou.noosa.PointerArea.onSignal(PointerArea.java:82)
+		com.watabou.noosa.PointerArea.onSignal(PointerArea.java:27)
+		com.watabou.utils.Signal.dispatch(Signal.java:75)
+		com.watabou.input.PointerEvent.processPointerEvents(PointerEvent.java:173)
+		com.watabou.input.InputHandler.processAllEvents(InputHandler.java:66)
+		com.watabou.noosa.Game.update(Game.java:277)
+		com.watabou.noosa.Game.step(Game.java:242)
+		com.watabou.noosa.Game.render(Game.java:170)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:171)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.main(Fuzz.java:63)
+[LWJGL] GLFW_FORMAT_UNAVAILABLE error
+	Description : X11: Failed to convert selection to string
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwGetClipboardString(GLFW.java:4763)
+		org.lwjgl.glfw.GLFW.glfwGetClipboardString(GLFW.java:4790)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.getContents(Lwjgl3Clipboard.java:35)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.hasContents(Lwjgl3Clipboard.java:29)
+		com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput.<init>(WndTextInput.java:165)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton$1.<init>(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.addNote(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.customNote(ItemJournalButton.java:76)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.onClick(ItemJournalButton.java:49)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+		java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+		java.base/java.lang.reflect.Method.invoke(Method.java:569)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.press(AutoPlay.java:2074)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.window(Fuzz.java:276)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.fuzz(Fuzz.java:180)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.tick(Fuzz.java:156)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:174)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.main(Fuzz.java:63)
+[LWJGL] GLFW_FORMAT_UNAVAILABLE error
+	Description : X11: Failed to convert selection to string
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwGetClipboardString(GLFW.java:4763)
+		org.lwjgl.glfw.GLFW.glfwGetClipboardString(GLFW.java:4790)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.getContents(Lwjgl3Clipboard.java:35)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.hasContents(Lwjgl3Clipboard.java:29)
+		com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput.<init>(WndTextInput.java:165)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton$1.<init>(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.addNote(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.customNote(ItemJournalButton.java:76)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.onClick(ItemJournalButton.java:49)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+		java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+		java.base/java.lang.reflect.Method.invoke(Method.java:569)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.press(AutoPlay.java:2074)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.window(Fuzz.java:276)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.fuzz(Fuzz.java:180)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.tick(Fuzz.java:156)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:174)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.main(Fuzz.java:63)
+[LWJGL] GLFW_FORMAT_UNAVAILABLE error
+	Description : X11: Failed to convert selection to string
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwGetClipboardString(GLFW.java:4763)
+		org.lwjgl.glfw.GLFW.glfwGetClipboardString(GLFW.java:4790)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.getContents(Lwjgl3Clipboard.java:35)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.hasContents(Lwjgl3Clipboard.java:29)
+		com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput.<init>(WndTextInput.java:165)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton$1.<init>(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.addNote(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.customNote(ItemJournalButton.java:76)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.onClick(ItemJournalButton.java:49)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+		java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+		java.base/java.lang.reflect.Method.invoke(Method.java:569)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.press(AutoPlay.java:2074)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.window(Fuzz.java:276)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.fuzz(Fuzz.java:180)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.tick(Fuzz.java:156)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:174)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.main(Fuzz.java:63)
+[LWJGL] GLFW_FORMAT_UNAVAILABLE error
+	Description : X11: Failed to convert selection to string
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwGetClipboardString(GLFW.java:4763)
+		org.lwjgl.glfw.GLFW.glfwGetClipboardString(GLFW.java:4790)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.getContents(Lwjgl3Clipboard.java:35)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.hasContents(Lwjgl3Clipboard.java:29)
+		com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput.<init>(WndTextInput.java:165)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton$1.<init>(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.addNote(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.customNote(ItemJournalButton.java:76)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.onClick(ItemJournalButton.java:49)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+		java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+		java.base/java.lang.reflect.Method.invoke(Method.java:569)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.press(AutoPlay.java:2074)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.window(Fuzz.java:276)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.fuzz(Fuzz.java:180)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.tick(Fuzz.java:156)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:174)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.main(Fuzz.java:63)
+[LWJGL] GLFW_FORMAT_UNAVAILABLE error
+	Description : X11: Failed to convert selection to string
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwGetClipboardString(GLFW.java:4763)
+		org.lwjgl.glfw.GLFW.glfwGetClipboardString(GLFW.java:4790)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.getContents(Lwjgl3Clipboard.java:35)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.hasContents(Lwjgl3Clipboard.java:29)
+		com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput.<init>(WndTextInput.java:165)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton$1.<init>(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.addNote(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.customNote(ItemJournalButton.java:76)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.onClick(ItemJournalButton.java:49)
+		com.shatteredpixel.shatteredpixeldungeon.ui.Button$1.onClick(Button.java:75)
+		com.watabou.noosa.PointerArea.onSignal(PointerArea.java:82)
+		com.watabou.noosa.PointerArea.onSignal(PointerArea.java:27)
+		com.watabou.utils.Signal.dispatch(Signal.java:75)
+		com.watabou.input.PointerEvent.processPointerEvents(PointerEvent.java:173)
+		com.watabou.input.InputHandler.processAllEvents(InputHandler.java:66)
+		com.watabou.noosa.Game.update(Game.java:277)
+		com.watabou.noosa.Game.step(Game.java:242)
+		com.watabou.noosa.Game.render(Game.java:170)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:171)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.main(Fuzz.java:63)
+[LWJGL] GLFW_FORMAT_UNAVAILABLE error
+	Description : X11: Failed to convert selection to string
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwGetClipboardString(GLFW.java:4763)
+		org.lwjgl.glfw.GLFW.glfwGetClipboardString(GLFW.java:4790)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.getContents(Lwjgl3Clipboard.java:35)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.hasContents(Lwjgl3Clipboard.java:29)
+		com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput.<init>(WndTextInput.java:165)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton$1.<init>(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.addNote(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.customNote(ItemJournalButton.java:76)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.onClick(ItemJournalButton.java:49)
+		com.shatteredpixel.shatteredpixeldungeon.ui.Button$1.onClick(Button.java:75)
+		com.watabou.noosa.PointerArea.onSignal(PointerArea.java:82)
+		com.watabou.noosa.PointerArea.onSignal(PointerArea.java:27)
+		com.watabou.utils.Signal.dispatch(Signal.java:75)
+		com.watabou.input.PointerEvent.processPointerEvents(PointerEvent.java:173)
+		com.watabou.input.InputHandler.processAllEvents(InputHandler.java:66)
+		com.watabou.noosa.Game.update(Game.java:277)
+		com.watabou.noosa.Game.step(Game.java:242)
+		com.watabou.noosa.Game.render(Game.java:170)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:171)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.main(Fuzz.java:63)
+[LWJGL] GLFW_FORMAT_UNAVAILABLE error
+	Description : X11: Failed to convert selection to string
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwGetClipboardString(GLFW.java:4763)
+		org.lwjgl.glfw.GLFW.glfwGetClipboardString(GLFW.java:4790)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.getContents(Lwjgl3Clipboard.java:35)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.hasContents(Lwjgl3Clipboard.java:29)
+		com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput.<init>(WndTextInput.java:165)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton$1.<init>(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.addNote(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.customNote(ItemJournalButton.java:76)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.onClick(ItemJournalButton.java:49)
+		com.shatteredpixel.shatteredpixeldungeon.ui.Button$1.onClick(Button.java:75)
+		com.watabou.noosa.PointerArea.onSignal(PointerArea.java:82)
+		com.watabou.noosa.PointerArea.onSignal(PointerArea.java:27)
+		com.watabou.utils.Signal.dispatch(Signal.java:75)
+		com.watabou.input.PointerEvent.processPointerEvents(PointerEvent.java:173)
+		com.watabou.input.InputHandler.processAllEvents(InputHandler.java:66)
+		com.watabou.noosa.Game.update(Game.java:277)
+		com.watabou.noosa.Game.step(Game.java:242)
+		com.watabou.noosa.Game.render(Game.java:170)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:171)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.main(Fuzz.java:63)
+[LWJGL] GLFW_FORMAT_UNAVAILABLE error
+	Description : X11: Failed to convert selection to string
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwGetClipboardString(GLFW.java:4763)
+		org.lwjgl.glfw.GLFW.glfwGetClipboardString(GLFW.java:4790)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.getContents(Lwjgl3Clipboard.java:35)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.hasContents(Lwjgl3Clipboard.java:29)
+		com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput.<init>(WndTextInput.java:165)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton$1.<init>(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.addNote(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.customNote(ItemJournalButton.java:76)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.onClick(ItemJournalButton.java:49)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+		java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+		java.base/java.lang.reflect.Method.invoke(Method.java:569)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.press(AutoPlay.java:2074)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.window(Fuzz.java:276)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.fuzz(Fuzz.java:180)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.tick(Fuzz.java:156)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:174)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.main(Fuzz.java:63)
+[LWJGL] GLFW_FORMAT_UNAVAILABLE error
+	Description : X11: Failed to convert selection to string
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwGetClipboardString(GLFW.java:4763)
+		org.lwjgl.glfw.GLFW.glfwGetClipboardString(GLFW.java:4790)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.getContents(Lwjgl3Clipboard.java:35)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.hasContents(Lwjgl3Clipboard.java:29)
+		com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput.<init>(WndTextInput.java:165)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton$1.<init>(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.addNote(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.customNote(ItemJournalButton.java:76)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.onClick(ItemJournalButton.java:49)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+		java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+		java.base/java.lang.reflect.Method.invoke(Method.java:569)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.press(AutoPlay.java:2074)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.window(Fuzz.java:276)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.fuzz(Fuzz.java:180)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.tick(Fuzz.java:156)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:174)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.main(Fuzz.java:63)
+[LWJGL] GLFW_FORMAT_UNAVAILABLE error
+	Description : X11: Failed to convert selection to string
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwGetClipboardString(GLFW.java:4763)
+		org.lwjgl.glfw.GLFW.glfwGetClipboardString(GLFW.java:4790)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.getContents(Lwjgl3Clipboard.java:35)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.hasContents(Lwjgl3Clipboard.java:29)
+		com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput.<init>(WndTextInput.java:165)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton$1.<init>(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.addNote(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.customNote(ItemJournalButton.java:76)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.onClick(ItemJournalButton.java:49)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+		java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+		java.base/java.lang.reflect.Method.invoke(Method.java:569)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.press(AutoPlay.java:2074)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.window(Fuzz.java:276)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.fuzz(Fuzz.java:180)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.tick(Fuzz.java:156)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:174)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.main(Fuzz.java:63)
+[LWJGL] GLFW_FORMAT_UNAVAILABLE error
+	Description : X11: Failed to convert selection to string
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwGetClipboardString(GLFW.java:4763)
+		org.lwjgl.glfw.GLFW.glfwGetClipboardString(GLFW.java:4790)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.getContents(Lwjgl3Clipboard.java:35)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.hasContents(Lwjgl3Clipboard.java:29)
+		com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput.<init>(WndTextInput.java:165)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton$1.<init>(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.addNote(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.customNote(ItemJournalButton.java:76)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.onClick(ItemJournalButton.java:49)
+		com.shatteredpixel.shatteredpixeldungeon.ui.Button$1.onClick(Button.java:75)
+		com.watabou.noosa.PointerArea.onSignal(PointerArea.java:82)
+		com.watabou.noosa.PointerArea.onSignal(PointerArea.java:27)
+		com.watabou.utils.Signal.dispatch(Signal.java:75)
+		com.watabou.input.PointerEvent.processPointerEvents(PointerEvent.java:173)
+		com.watabou.input.InputHandler.processAllEvents(InputHandler.java:66)
+		com.watabou.noosa.Game.update(Game.java:277)
+		com.watabou.noosa.Game.step(Game.java:242)
+		com.watabou.noosa.Game.render(Game.java:170)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:171)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.main(Fuzz.java:63)
+[LWJGL] GLFW_FORMAT_UNAVAILABLE error
+	Description : X11: Failed to convert selection to string
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwGetClipboardString(GLFW.java:4763)
+		org.lwjgl.glfw.GLFW.glfwGetClipboardString(GLFW.java:4790)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.getContents(Lwjgl3Clipboard.java:35)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.hasContents(Lwjgl3Clipboard.java:29)
+		com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput.<init>(WndTextInput.java:165)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton$1.<init>(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.addNote(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.customNote(ItemJournalButton.java:76)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.onClick(ItemJournalButton.java:49)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+		java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+		java.base/java.lang.reflect.Method.invoke(Method.java:569)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.press(AutoPlay.java:2074)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.window(Fuzz.java:276)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.fuzz(Fuzz.java:180)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.tick(Fuzz.java:156)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:174)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.main(Fuzz.java:63)
+[LWJGL] GLFW_FORMAT_UNAVAILABLE error
+	Description : X11: Failed to convert selection to string
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwGetClipboardString(GLFW.java:4763)
+		org.lwjgl.glfw.GLFW.glfwGetClipboardString(GLFW.java:4790)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.getContents(Lwjgl3Clipboard.java:35)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.hasContents(Lwjgl3Clipboard.java:29)
+		com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput.<init>(WndTextInput.java:165)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton$1.<init>(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.addNote(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.customNote(ItemJournalButton.java:76)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.onClick(ItemJournalButton.java:49)
+		com.shatteredpixel.shatteredpixeldungeon.ui.Button$1.onClick(Button.java:75)
+		com.watabou.noosa.PointerArea.onSignal(PointerArea.java:82)
+		com.watabou.noosa.PointerArea.onSignal(PointerArea.java:27)
+		com.watabou.utils.Signal.dispatch(Signal.java:75)
+		com.watabou.input.PointerEvent.processPointerEvents(PointerEvent.java:173)
+		com.watabou.input.InputHandler.processAllEvents(InputHandler.java:66)
+		com.watabou.noosa.Game.update(Game.java:277)
+		com.watabou.noosa.Game.step(Game.java:242)
+		com.watabou.noosa.Game.render(Game.java:170)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:171)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.main(Fuzz.java:63)
+[LWJGL] GLFW_FORMAT_UNAVAILABLE error
+	Description : X11: Failed to convert selection to string
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwGetClipboardString(GLFW.java:4763)
+		org.lwjgl.glfw.GLFW.glfwGetClipboardString(GLFW.java:4790)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.getContents(Lwjgl3Clipboard.java:35)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.hasContents(Lwjgl3Clipboard.java:29)
+		com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput.<init>(WndTextInput.java:165)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton$1.<init>(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.addNote(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.customNote(ItemJournalButton.java:76)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.onClick(ItemJournalButton.java:49)
+		com.shatteredpixel.shatteredpixeldungeon.ui.Button$1.onClick(Button.java:75)
+		com.watabou.noosa.PointerArea.onSignal(PointerArea.java:82)
+		com.watabou.noosa.PointerArea.onSignal(PointerArea.java:27)
+		com.watabou.utils.Signal.dispatch(Signal.java:75)
+		com.watabou.input.PointerEvent.processPointerEvents(PointerEvent.java:173)
+		com.watabou.input.InputHandler.processAllEvents(InputHandler.java:66)
+		com.watabou.noosa.Game.update(Game.java:277)
+		com.watabou.noosa.Game.step(Game.java:242)
+		com.watabou.noosa.Game.render(Game.java:170)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:171)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.main(Fuzz.java:63)
+[LWJGL] GLFW_FORMAT_UNAVAILABLE error
+	Description : X11: Failed to convert selection to string
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwGetClipboardString(GLFW.java:4763)
+		org.lwjgl.glfw.GLFW.glfwGetClipboardString(GLFW.java:4790)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.getContents(Lwjgl3Clipboard.java:35)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.hasContents(Lwjgl3Clipboard.java:29)
+		com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput.<init>(WndTextInput.java:165)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton$1.<init>(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.addNote(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.customNote(ItemJournalButton.java:76)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.onClick(ItemJournalButton.java:49)
+		com.shatteredpixel.shatteredpixeldungeon.ui.Button$1.onClick(Button.java:75)
+		com.watabou.noosa.PointerArea.onSignal(PointerArea.java:82)
+		com.watabou.noosa.PointerArea.onSignal(PointerArea.java:27)
+		com.watabou.utils.Signal.dispatch(Signal.java:75)
+		com.watabou.input.PointerEvent.processPointerEvents(PointerEvent.java:173)
+		com.watabou.input.InputHandler.processAllEvents(InputHandler.java:66)
+		com.watabou.noosa.Game.update(Game.java:277)
+		com.watabou.noosa.Game.step(Game.java:242)
+		com.watabou.noosa.Game.render(Game.java:170)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:171)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.main(Fuzz.java:63)
+[LWJGL] GLFW_FORMAT_UNAVAILABLE error
+	Description : X11: Failed to convert selection to string
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwGetClipboardString(GLFW.java:4763)
+		org.lwjgl.glfw.GLFW.glfwGetClipboardString(GLFW.java:4790)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.getContents(Lwjgl3Clipboard.java:35)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.hasContents(Lwjgl3Clipboard.java:29)
+		com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput.<init>(WndTextInput.java:165)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton$1.<init>(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.addNote(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.customNote(ItemJournalButton.java:76)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.onClick(ItemJournalButton.java:49)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+		java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+		java.base/java.lang.reflect.Method.invoke(Method.java:569)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.press(AutoPlay.java:2074)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.window(Fuzz.java:276)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.fuzz(Fuzz.java:180)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.tick(Fuzz.java:156)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:174)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.main(Fuzz.java:63)
+[GAME] ** You can't remove a cursed item!
+[LWJGL] GLFW_FORMAT_UNAVAILABLE error
+	Description : X11: Failed to convert selection to string
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwGetClipboardString(GLFW.java:4763)
+		org.lwjgl.glfw.GLFW.glfwGetClipboardString(GLFW.java:4790)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.getContents(Lwjgl3Clipboard.java:35)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.hasContents(Lwjgl3Clipboard.java:29)
+		com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput.<init>(WndTextInput.java:165)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton$1.<init>(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.addNote(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.customNote(ItemJournalButton.java:76)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.onClick(ItemJournalButton.java:49)
+		com.shatteredpixel.shatteredpixeldungeon.ui.Button$1.onClick(Button.java:75)
+		com.watabou.noosa.PointerArea.onSignal(PointerArea.java:82)
+		com.watabou.noosa.PointerArea.onSignal(PointerArea.java:27)
+		com.watabou.utils.Signal.dispatch(Signal.java:75)
+		com.watabou.input.PointerEvent.processPointerEvents(PointerEvent.java:173)
+		com.watabou.input.InputHandler.processAllEvents(InputHandler.java:66)
+		com.watabou.noosa.Game.update(Game.java:277)
+		com.watabou.noosa.Game.step(Game.java:242)
+		com.watabou.noosa.Game.render(Game.java:170)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:171)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.main(Fuzz.java:63)
+[GAME] -- Fragment of Yog-Dzewa: "All. that. you. killed. is. still. here." 
+[GAME] ** The fragment slips into the rift, and echoes of the bosses you have slain rise up! Defeat them all to drag it back out.
+[GAME] -- Echo of the Dwarf King: "I am... immortal... immortal..." 
+[GAME] -- Echo of Tengu: "Gotcha... gotcha... got..." 
+[GAME] You don't know how to use these tools.
+[GAME] You defeated wraith.
+[GAME] You defeated wraith.
+[GAME] ** You can't remove a cursed item!
+[GAME] You detach the lucky feather from the kinetic dusk halberd.
+[LWJGL] GLFW_FORMAT_UNAVAILABLE error
+	Description : X11: Failed to convert selection to string
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwGetClipboardString(GLFW.java:4763)
+		org.lwjgl.glfw.GLFW.glfwGetClipboardString(GLFW.java:4790)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.getContents(Lwjgl3Clipboard.java:35)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.hasContents(Lwjgl3Clipboard.java:29)
+		com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput.<init>(WndTextInput.java:165)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton$1.<init>(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.addNote(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.customNote(ItemJournalButton.java:76)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.onClick(ItemJournalButton.java:49)
+		com.shatteredpixel.shatteredpixeldungeon.ui.Button$1.onClick(Button.java:75)
+		com.watabou.noosa.PointerArea.onSignal(PointerArea.java:82)
+		com.watabou.noosa.PointerArea.onSignal(PointerArea.java:27)
+		com.watabou.utils.Signal.dispatch(Signal.java:75)
+		com.watabou.input.PointerEvent.processPointerEvents(PointerEvent.java:173)
+		com.watabou.input.InputHandler.processAllEvents(InputHandler.java:66)
+		com.watabou.noosa.Game.update(Game.java:277)
+		com.watabou.noosa.Game.step(Game.java:242)
+		com.watabou.noosa.Game.render(Game.java:170)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:171)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.main(Fuzz.java:63)
+[GAME] You don't know how to use these tools.
+[GAME] You detach the hunter's fang from the kinetic dusk halberd.
+[GAME] You do not know how to work with these oils.
+[GAME] You bite straight into the whole block. You have always wanted to do that.
+[GAME] @@ Badge endorsed: Expert Enchanter.
+[GAME] A cool, tingling feeling loosens your muscles!
+[GAME] @@ You return to floor 30 of the dungeon.
+[GAME] ** Beyond a rift between dimensions, a room just like the Dwarf King's throne room is held captive. The place where the throne should be stands empty, and thin strings hang down from somewhere above.
+[GAME] Peeling them is half the fun.
+[GAME] ++ The echo scatters, and the amulet's light severs one of the strings!
+[GAME] You defeated echo of the Dwarf King.
+[GAME] ** You are blinded!
+[GAME] You do not know how to work with these oils.
+[GAME] You forgot to shake it. The last sip is incredibly rich!
+[GAME] You defeated harpy.
+[GAME] You carve up the pineapple. The peel put up a good fight.
+[GAME] You carve up the pineapple. The peel put up a good fight.
+[GAME] You picked up: pain relief patch.
+[GAME] You don't know how to use these tools.
+[GAME] ** You are blinded!
+[GAME] ** You are crippled!
+[GAME] ++ You attach the lucky feather to the elastic war hammer.
+[GAME] You picked up: Backwards Quill.
+[GAME] ++ Your weapon glows in the darkness!
+[GAME] You picked up: bomb.
+[GAME] You do not know how to work with these oils.
+[GAME] You don't know how to use these tools.
+[GAME] Salty and chewy!
+[GAME] You do not know how to work with these oils.
+[GAME] You toss the walnut cakes into your mouth one by one.
+[GAME] You picked up: cup noodles.
+[GAME] You don't know how to use these tools.
+[GAME] A cool, tingling feeling loosens your muscles!
+[GAME] @@ You return to floor 30 of the dungeon.
+[GAME] ** Beyond a rift between dimensions, a room just like the Dwarf King's throne room is held captive. The place where the throne should be stands empty, and thin strings hang down from somewhere above.
+[GAME] Streeetch! It just keeps going.
+[GAME] ** You catch fire!
+[GAME] A cool, tingling feeling loosens your muscles!
+[GAME] ** Scroll of anti-magic burns up!
+[GAME] Salty and chewy!
+[GAME] 140 gold vanishes into the device.
+[GAME] Slurp! You drank every last drop of the broth.
+[GAME] Spicy! So spicy! You feel like you could breathe fire!
+[GAME] Chewy pearls shoot up the straw!
+[GAME] ** You are paralysed!
+[GAME] ++ The echo scatters, and the amulet's light severs one of the strings!
+[GAME] -- Fragment of Yog-Dzewa: "You. would. cut. down. even. memory. Then. let. it. all. fall!" 
+[GAME] ** You are paralysed!
+[GAME] You do not know how to work with these oils.
+[GAME] ** The floor ripples with violet light. The rift will pour down there!
+[GAME] ** It is still cooling down. (44 turns left)
+[GAME] Chewy pearls shoot up the straw!
+[GAME] You do not know how to work with these oils.
+[GAME] -- Fragment of Yog-Dzewa: "The strings... are cut... Now. who. will. move. you...?" 
+[GAME] @@ As the fragment scatters, the collapsed floor knits itself back together.
+[GAME] ++ The branches of Yog-Dzewa's power are gone! The dimensional seal is broken.
+[GAME] @@ Badge unlocked: Victory! (Obtain the Amulet of Yendor).
+[GAME] @@ Badge unlocked: Silver Champion (Beat the game with 3 or more challenges enabled).
+AP 판 5 DUELIST 도전 384
+[GAME] @@ You descend to floor 1 of the dungeon.
+[GAME] ** You sense a deadly presence.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Novice Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Adept Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Expert Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Master Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Grandmaster Adventurer.
+[GAME] ++ The mask disintegrates as its power flows into you!
+[GAME] ++ The crown glows brightly and then disintegrates as your armor transforms!
+[GAME] You picked up: shocking sickle.
+[GAME] -- Your grip involuntarily tightens around the weapon.
+[GAME] You swiftly equip your weapon.
+[GAME] @@ You return to floor 5 of the dungeon.
+[GAME] -- Goo: "GLURP-GLURP!" 
+[GAME] You picked up: nut ice cone.
+[GAME] Only a Chip Shooter can use this.
+[GAME] ** You can't remove a cursed item!
+[GAME] -- Goo is pumping itself up!
+[GAME] -- Goo is pumping itself up!
+[GAME] ** You can't remove a cursed item!
+[GAME] -- Goo: "GLUUUURP!" 
+[GAME] -- Goo is pumping itself up!
+[GAME] -- Goo is pumping itself up!
+[GAME] -- Goo is pumping itself up!
+[GAME] -- Goo is pumping itself up!
+[GAME] ** You can't remove a cursed item!
+[GAME] -- Goo is pumping itself up!
+[GAME] ** You can't remove a cursed item!
+[GAME] The lump of chocolate at the tip! This is what you were waiting for.
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] ++ The taming capsule grew stronger! Partners have 0% more health and damage.
+[GAME] ++ The taming capsule grew stronger! Partners have 0% more health and damage.
+[GAME] ++ The taming capsule grew stronger! Partners have 0% more health and damage.
+[GAME] ++ The taming capsule grew stronger! Partners have 0% more health and damage.
+[GAME] ++ The taming capsule grew stronger! Partners have 0% more health and damage.
+[GAME] @@ Badge endorsed: Novice Enchanter.
+[GAME] ** You can't remove a cursed item!
+[GAME] -- Goo is pumping itself up!
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] -- Goo is pumping itself up!
+[GAME] -- Goo is pumping itself up!
+[GAME] -- Goo is pumping itself up!
+[GAME] @@ Badge unlocked: Slime Janitor (Defeat the boss at the end of the sewers).
+[GAME] -- Goo: "glurp... glurp..." 
+[GAME] You defeated Goo.
+[GAME] ** Potion of liquid flame freezes!
+AP END 시간 판 5 동작 3490 저장 12 한 일 {갑옷 Challenge=1, 갑옷 CrimsonCrown=1, 갑옷 DimensionGate=1, 갑옷 HeroicLeap=1, 갑옷 Trinity=1, 걸음=197, 공격·말 걸기=1127, 빠른 기술 Berserk=8, 빠른 기술 MeleeWeapon$Charger=8, 쉼=124, 아이템 동작=1090, 옮겨 섬=136, 이동=8, 작게 맞춘 창 WndCorruptedInfo 가로 2.75/3=2, 장면 AmuletScene=1, 저장=12, 전직 BERSERKER=1, 전직 BLOOD_LORD=1, 전직 CHAMPION=1, 전직 PACKMASTER=1, 전직 PALADIN=1, 죽음=2, 줍기=52, 창 ClassArmor$1=8, 창 DragonIntro=1, 창 EtherClay$4=2, 창 EtherClay$5=2, 창 FragmentShift=1, 창 GameScene$10=1, 창 Imp$2$1=1, 창 ItemJournalButton$1=21, 창 KindOfWeapon$1=5, 창 MeleeWeapon$1=13, 창 MenuPane$JournalButton$1=3, 창 Potion$2=6, 창 Potion$3=7, 창 PotionOfDivineInspiration$1=2, 창 RoyalKnight$2$1=2, 창 ScrollOfDivination$WndDivination=1, 창 ScrollOfEnchantment$WndConfirmCancel=1, 창 ScrollOfEnchantment$WndEnchantSelect=5, 창 ScrollOfMetamorphosis$WndMetamorphChoose=3, 창 ScrollOfMetamorphosis$WndMetamorphReplace=2, 창 SpiritBow$1=1, 창 StoneOfAugmentation$WndAugment=6, 창 TippedDart$1=8, 창 Toolbar$1$1=4, 창 Toolbar$7$1=2, 창 WndArcanaPick=1, 창 WndBag=74, 창 WndChallenges=5, 창 WndChips=1, 창 WndContract=11, 창 WndCorruptedInfo=2, 창 WndGame=10, 창 WndGrailSkills=1, 창 WndHero=125, 창 WndHeroInfo=50, 창 WndInfoBuff=59, 창 WndInfoCell=2, 창 WndInfoItem=1, 창 WndInfoMob=19, 창 WndInfoTalent=119, 창 WndJournal=13, 창 WndQuest=7, 창 WndSummonBook=1, 창 WndTitledMessage=3, 창 WndUseItem=30, 칸 고름=255, 화면 단추=221}
+AP BUG 교착 위험 | scene ↔ mobs
+   차례 스레드: scene을 쥐고 mobs
+        Group.add:104
+        GameScene.addMobSprite:1171
+        GameScene.add:1291
+        GameScene.add:1279
+        DragonNestMobs$BoneDragon.spawnTail:403
+        DragonNestMobs$BoneDragon.act:381
+        Actor.process:323
+        GameScene$3.run:975
+   그리는 스레드: mobs을 쥐고 scene
+        Group.addToFront:129
+        GameScene.showBanner:1252
+        GameScene.bossSlain:1753
+        Goo.die:395
+        Char.damage:1194
+        Mob.damage:1095
+        Goo.damage:374
+        Char.attack:549
+        Hero.attack:567
+        Char.attack:369
+        Hero.onAttackComplete:2756
+        CharSprite.onComplete:1019
+        HeroSprite.onComplete:405
+        MovieClip.updateAnimation:74

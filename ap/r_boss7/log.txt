@@ -1,0 +1,2433 @@
+AP FUZZ boss:7/8 씨앗 4448232030 6.0분
+[Controllers] added manager for application, 1 managers active
+AP 이름 없는 아이템(건너뜀) HolyLance$HolyLanceVFX
+AP 이름 없는 아이템(건너뜀) GnollGeomancer$Boulder
+AP 그림 없는 몹(건너뜀) DirectableAlly
+AP 이름 없는 아이템(건너뜀) WandOfRegrowth$Dewcatcher$Seed
+AP 이름 없는 아이템(건너뜀) WandOfRegrowth$Seedpod$Seed
+AP 종류 아이템 669 몹 320 버프 421
+AP 판 1 GAMBLER 도전 48
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 초보 탐험가 (6레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 능숙한 탐험가 (12레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 베테랑 탐험가 (18레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 마스터 탐험가 (24레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 최고의 탐험가 (30레벨 도달)
+[GAME] ++ 전직하여 플래티넘 칩 20개를 얻었다! 슬롯 버튼을 눌러 슬롯머신을 돌릴 수 있다.
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 당신의 방어구가 변화함에 따라, 왕관은 밝게 빛나다가 산산조각나 버렸다!
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 동료의 최대 체력과 공격력이 0% 증가한다.
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 동료의 최대 체력과 공격력이 0% 증가한다.
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 동료의 최대 체력과 공격력이 0% 증가한다.
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 동료의 최대 체력과 공격력이 0% 증가한다.
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 동료의 최대 체력과 공격력이 0% 증가한다.
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 동료의 최대 체력과 공격력이 0% 증가한다.
+[GAME] @@ 배지 해금: 능숙한 인챈터 (강화 수치 6레벨 이상 도달)
+[GAME] ** 당신의 몸이 녹고 있다!
+[GAME] ++ 새로운 층에 진입하여 카드덱이 2만큼 충전되었다.
+[GAME] @@ 던전의 30층으로 돌아왔다.
+[GAME] ** 드워프 제왕의 방과 똑같이 생긴 방이다. 하지만 왕좌가 있어야 할 자리는 텅 비어 있고, 천장에서는 가느다란 줄들이 늘어져 있다.
+[GAME] -- 요그제바의 분체: "네. 발로. 왔다고. 믿는가. 부적이. 너를. 데려왔다." 
+[GAME] ** 바닥이 붉게 물든다. 분체의 칼이 지나갈 자리이다!
+[GAME] ** 바닥이 주황색으로 달아오른다. 분체가 내리꽂힐 자리이다!
+[GAME] 처치한 망령의 기운이 남았다. 테이밍 캡슐을 던져 포획할 수 있다.
+[GAME] 당신은 망령을(를) 쓰러뜨렸다.
+[GAME] ** 바닥이 보라색으로 일렁인다. 시공의 빛이 쏟아질 자리이다!
+[GAME] ** 포획할 수 있는 쓰러진 기운이 없다.
+[GAME] ** 갑옷의 특별한 능력을 발동할 충전량이 부족하다!
+[GAME] ** 분체가 바닥에 시간의 원을 그렸다! 보라색 원 안에서는 느려지고, 하늘색 원 안에서는 빨라진다.
+[GAME] @@ 배지 해금: 결투자 해금! (2티어 이상의 무기를 힘 패널티 없이 착용해 결투자 해금)
+[GAME] @@ 배지 해금: 도적 해금! (한 판에 10번 기습 공격을 해서 도적 해금)
+[GAME] ** 합치려면 1성 결정 2개가 필요하다.
+[GAME] ** 포획할 수 있는 쓰러진 기운이 없다.
+[GAME] 당신은 생기를 되찾았다.
+[GAME] 금화 510개가 장치 속으로 사라졌다.
+[GAME] ++ 당신의 아이템이 다른 것으로 변했다!
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] 희생의 트럼프 덱을(를) 얻었다.
+[GAME] 프리즈마 거울상의 주문서을(를) 얻었다.
+[GAME] ++ 서리 부적을(를) 구매했다. (플래티넘 칩 -12)
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 동료의 최대 체력과 공격력이 0% 증가한다.
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 동료의 최대 체력과 공격력이 0% 증가한다.
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 동료의 최대 체력과 공격력이 0% 증가한다.
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 동료의 최대 체력과 공격력이 0% 증가한다.
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 동료의 최대 체력과 공격력이 0% 증가한다.
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 동료의 최대 체력과 공격력이 0% 증가한다.
+[GAME] @@ 던전의 30층으로 돌아왔다.
+[GAME] ** 드워프 제왕의 방과 똑같이 생긴 방이다. 하지만 왕좌가 있어야 할 자리는 텅 비어 있고, 천장에서는 가느다란 줄들이 늘어져 있다.
+[GAME] 당신은 양꼬치를 쯔란에 굴려 먹었다. 힘이 솟는다!
+[GAME] -- 손가락이 제멋대로 무기를 움켜쥐었다.
+[GAME] 찌릿! 손끝에서 장비로 기운이 흘러 들어간다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 포획할 수 있는 쓰러진 기운이 없다.
+AP BUG 문구 | 창 WndCorruptedInfo #러진 요그제바가 시%% %으로 이 차원에 투%한 자신의 한 ■면입■■. ■■ 세계의 파편을 이어 붙인 갑옷을 입고 있으며, 갑옷의 틈새에서는 공■# 빛이 새어 나옵니·. ■ 뒤의 날개는 %직 닫히지 않은 시공의 균열입니다.
+
+분■의 공%은 바닥에 먼저 ■러납니다. _붉은 칸_은 칼이 지나갈 자리, _보라색 칸_은 시공의 ■이 쏟아질 자리, _주황색 칸_은 분체가 내리꽂히거나 무?질 자리입니다.
+
+처음에는 투구를 쓴 사람의 모습이지만, 위기/ 몰리면 방의 벽을 무너뜨■고 본모습을 드러냅니다. 그 뒤■■ 균열 ■에 숨어 당신■ 지금■지 처치한 보스들의 메아■를 불러내■■ 합니다.
+   뜻 요그제바의 분체 ¶ #러진 요그제바가 시%% %으로 이 차원에 투%한 자신의 한 ■면입■■. ■■ 세계의 파편을 이어 붙인 갑옷을 입고 있으며, 갑옷의 틈새에서는 공■# 빛이 새어 나옵니·. ■ 뒤의 날개는 %직 닫히지 않은 시공의 균열입니다.  분■의 공%은 바닥에 먼저 ■러납니다. _붉은 칸_은 칼이 지나갈 자리, _보라색 칸_은 시공의 ■이 쏟아질 자리, _주황색 칸_은 분체가 내리꽂히거나 무?질 자리입니다.  처음에는 투구를 쓴 사람의 모습이지만, 위기/ 몰리면 방의 벽을 무너뜨■고 본모습을 드러냅니다. 그 뒤■■ 균열 ■에 숨어 당신■ 지금■지 처치한 보스들의 메아■를 불러내■■ 합니다. ¶ 줄은 위에서 내려온다. 그 끝을 올려다본 자는 아무도 돌아오지 않았다. ¶ 너는 부적을 쥐었다고 믿겠지. 부적도 너를 쥐고 있다. ¶ 이것은 끝이 아니다. 꿰맨 자리일 뿐이다. ¶ 
+   층 30/0 DimensionBossLevel 도전 48 영웅 GAMBLER/HIGH_ROLLER/SmokeBomb lv30 HP165/165 ready=true
+   앞 동작
+      창 WndMessage [_배당표_ 가운데 줄의 그림에 따라 건 금화 10개당 칩 1개에 배수를 곱해 지급합니다. 플래티넘 3개: _]
+      뒤로 WndMessage
+      창 WndSlots [금화 17590 / 플래티넘 칩 275 ¶ 금화를 선택하고 레버를 당기세요 ¶ 50 ¶ 100 ¶ 250 ¶]
+      단추 WndSlots > 250
+      단추 WndSlots > 250
+      뒤로 WndSlots
+      누름 YogFragment@649
+      바쁜 중에 칸 누름
+      아이템 Pyeongon +0 UNEQUIP
+      아이템 VampireArmor +0 UNEQUIP
+      아이템 WoollyBomb +0 LIGHTTHROW
+      칸 고름 648 PrismaticImage
+      아이템 TamingCapsule +6 PARTNERS
+      창 WndTamer [테이밍 캡슐  0/6 ¶ 테이머의 레벨이 오를수록 캡슐이 강해집니다. 현재 _6칸_, 동료 능력치 _+60%]
+      뒤로 WndTamer
+      버프 Amok → PrismaticImage
+      아이템 RogueArmor +0 EQUIP
+      누름 YogFragment@614
+      옮겨 섬 820 지형 1
+      아이템 TamingCapsule +6 CAPTURE
+      옮겨 섬 713 지형 1
+      옮겨 섬 748 지형 1
+      화면 단추 Button
+      창 WndCorruptedInfo [요그제바의 분체 ¶ #러진 요그제바가 시%% %으로 이 차원에 투%한 자신의 한 ■면입■■. ■■ 세계의 파]
+AP    그림 bug1 문구 | 창 WndCorruptedInfo #러진 요그제바가 시%% %으로 이 차원에 투%한 자신의 한 ■면입■■. ■■ 세계의 파편을 이어 붙인 갑옷을 입고 있으며, 갑옷의 틈새에서는 공■# 빛이 새어 나옵니·. ■ 뒤의 날개는 %직 닫히지 않은 시공의 균열입니다.
+
+분■의 공%은 바닥에 먼저 ■러납니다. _붉은 칸_은 칼이 지나갈 자리, _보라색 칸_은 시공의 ■이 쏟아질 자리, _주황색 칸_은 분체가 내리꽂히거나 무?질 자리입니다.
+
+처음에는 투구를 쓴 사람의 모습이지만, 위기/ 몰리면 방의 벽을 무너뜨■고 본모습을 드러냅니다. 그 뒤■■ 균열 ■에 숨어 당신■ 지금■지 처치한 보스들의 메아■를 불러내■■ 합니다.
+[GAME] ++ 행운의 깃털을(를) 구매했다. (플래티넘 칩 -40)
+[GAME] ++ 숫돌 조각을(를) 구매했다. (플래티넘 칩 -45)
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 시야 안의 빈 공간으로만 이동할 수 있다.
+[GAME] 강력한 마법 에너지가 주문서를 찢고 나왔다!
+[GAME] ** 당신은 약해진 기분이 든다!
+[GAME] ** 당신의 눈이 멀었다!
+[GAME] -- 유물이 당신에게 고통스럽게 달라붙었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 주문서가 당신의 거울상을 만들었다.
+[GAME] @@ 배지 해금: 초급 연구자 (일지에 40개의 항목 작성)
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] -- 요그제바의 분체: "이. 껍데기는. 너무. 작다. 이. 방도. 너무. 작다!" 
+[GAME] ** 벽이 무너지며 방 너머의 뒤틀린 공간이 드러났다!
+[GAME] -- 요그제바의 분체: "올려다보아라. 줄은. 아직. 끊어지지. 않았다." 
+[GAME] ++ 역전의 영약을(를) 구매했다. (플래티넘 칩 -18)
+[GAME] ++ 응급 붕대을(를) 구매했다. (플래티넘 칩 -12)
+[GAME] 당신은 눈 깜짝할 사이에 이 층의 다른 지역으로 이동했다.
+[GAME] ** 분체가 검을 들고 날아올랐다! 표시된 바닥은 곧 낭떠러지로 무너질 것이다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 마비되었다!
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 동료의 최대 체력과 공격력이 0% 증가한다.
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 동료의 최대 체력과 공격력이 0% 증가한다.
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 동료의 최대 체력과 공격력이 0% 증가한다.
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 동료의 최대 체력과 공격력이 0% 증가한다.
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 동료의 최대 체력과 공격력이 0% 증가한다.
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 동료의 최대 체력과 공격력이 0% 증가한다.
+[GAME] @@ 던전의 30층으로 돌아왔다.
+[GAME] ** 드워프 제왕의 방과 똑같이 생긴 방이다. 하지만 왕좌가 있어야 할 자리는 텅 비어 있고, 천장에서는 가느다란 줄들이 늘어져 있다.
+[GAME] ** 합치려면 1성 결정 2개가 필요하다.
+[GAME] 고기 스튜을(를) 얻었다.
+[GAME] 이 음식은 괜찮은 맛이 났다.
+[GAME] 찌릿! 손끝에서 장비로 기운이 흘러 들어간다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] -- 요그제바의 분체: "네가. 죽인. 것들은. 아직. 여기에. 있다." 
+[GAME] ** 분체가 시공의 균열 속으로 숨어들자, 당신이 처치했던 보스들의 메아리가 일어섰다! 메아리를 모두 처치하면 분체를 끌어낼 수 있을 것이다.
+[GAME] -- 요그제바의 메아리: "숨을. 곳은. ...곳은. ...곳은." 
+[GAME] -- 드워프 왕의 메아리: "짐은... 불멸... 이다... 불멸..." 
+[GAME] -- 유물이 당신에게 고통스럽게 달라붙었다.
+[GAME] ++ 행운의 주사위을(를) 구매했다. (플래티넘 칩 -14)
+[GAME] ++ 행운의 주사위을(를) 구매했다. (플래티넘 칩 -14)
+[GAME] ++ 화염 부적을(를) 구매했다. (플래티넘 칩 -12)
+[GAME] ++ 황금 향로을(를) 구매했다. (플래티넘 칩 -70)
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] 고대 룬 대검을(를) 얻었다.
+[GAME] 탱글! 진짜 포도가 조금 심심하게 느껴진다.
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 동료의 최대 체력과 공격력이 0% 증가한다.
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 동료의 최대 체력과 공격력이 0% 증가한다.
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 동료의 최대 체력과 공격력이 0% 증가한다.
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 동료의 최대 체력과 공격력이 0% 증가한다.
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 동료의 최대 체력과 공격력이 0% 증가한다.
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 동료의 최대 체력과 공격력이 0% 증가한다.
+[GAME] @@ 던전의 30층으로 돌아왔다.
+[GAME] ** 드워프 제왕의 방과 똑같이 생긴 방이다. 하지만 왕좌가 있어야 할 자리는 텅 비어 있고, 천장에서는 가느다란 줄들이 늘어져 있다.
+[GAME] ++ 5! 황금빛 방어막이 당신을 감쌌다.
+[GAME] 김이 조금 찢어졌지만 맛있었다!
+[GAME] ++ 처형인의 리본을(를) 구매했다. (플래티넘 칩 -45)
+[GAME] ++ 처형인의 리본을(를) 구매했다. (플래티넘 칩 -45)
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 김이 조금 찢어졌지만 맛있었다!
+[GAME] 처치한 망령의 기운이 남았다. 테이밍 캡슐을 던져 포획할 수 있다.
+[GAME] 당신은 망령을(를) 쓰러뜨렸다.
+[GAME] ++ 각성 부적을(를) 구매했다. (플래티넘 칩 -15)
+[GAME] ++ 황금 인장을(를) 구매했다. (플래티넘 칩 -80)
+[GAME] 당신은 칩 펜던트을(를) 용살검에서 제거했다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 포획할 수 있는 쓰러진 기운이 없다.
+[GAME] @@ 던전의 5층으로 돌아왔다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] -- 쥐 대왕: "짐은 자고 있지 않았다!" 
+[GAME] ++ 당신은 처형인의 리본을(를) 용살검에 부착했다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] -- 쥐 대왕: "뭐지? 짐은 이 황당한 일을 지켜볼 시간이 없다. 내 왕국은 그냥 돌아가지 않는단 말이다!" 
+[GAME] 금화을(를) 얻었다.
+[GAME] -- 쥐 대왕: "뭐지? 짐은 이 황당한 일을 지켜볼 시간이 없다. 내 왕국은 그냥 돌아가지 않는단 말이다!" 
+[GAME] -- 쥐 대왕: "뭐지? 짐은 이 황당한 일을 지켜볼 시간이 없다. 내 왕국은 그냥 돌아가지 않는단 말이다!" 
+[GAME] 당신은 눈 깜짝할 사이에 이 층의 다른 지역으로 이동했다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 금화 60개가 장치 속으로 사라졌다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신의 몸이 녹고 있다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 포획할 수 있는 쓰러진 기운이 없다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ++ 각성 부적이(가) 불타 없어지며 당신을 보호했다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 동료의 최대 체력과 공격력이 0% 증가한다.
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 동료의 최대 체력과 공격력이 0% 증가한다.
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 동료의 최대 체력과 공격력이 0% 증가한다.
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 동료의 최대 체력과 공격력이 0% 증가한다.
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 동료의 최대 체력과 공격력이 0% 증가한다.
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 동료의 최대 체력과 공격력이 0% 증가한다.
+[GAME] @@ 던전의 5층으로 돌아왔다.
+[GAME] -- 구: "꾸륵-꾸륵!" 
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] ++ 배수진의 영약을(를) 구매했다. (플래티넘 칩 -30)
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] -- 구: "꾸르르륵!" 
+[GAME] 번개의 마법 막대을(를) 얻었다.
+[GAME] -- 구가 스스로의 몸집을 불리기 시작했다!
+[GAME] -- 구가 스스로의 몸집을 불리기 시작했다!
+[GAME] @@ 배지 해금: 슬라임 수문장 (하수구 끝의 보스를 처치)
+[GAME] -- 구: "꾸륵...꾸륵..." 
+[GAME] 당신은 구을(를) 쓰러뜨렸다.
+[GAME] ** 포획할 수 있는 쓰러진 기운이 없다.
+[GAME] 처치한 바위 골렘의 기운이 남았다. 테이밍 캡슐을 던져 포획할 수 있다.
+[GAME] 당신은 바위 골렘을(를) 쓰러뜨렸다.
+[GAME] 희귀한 산성 슬라임의 기운이 남았다! 기운이 사라지기 전에 테이밍 캡슐을 던져야 한다.
+[GAME] ++ 당신은 숫돌 조각을(를) 수정 전쟁 망치에 부착했다.
+[GAME] 노움이 깃든 모험의 기록을(를) 얻었다.
+[GAME] 황금 저울을(를) 얻었다.
+[GAME] ++ 화염 부적을(를) 구매했다. (플래티넘 칩 -12)
+[GAME] -- 쥐 대왕: "뭐지? 짐은 이 황당한 일을 지켜볼 시간이 없다. 내 왕국은 그냥 돌아가지 않는단 말이다!" 
+[GAME] 달콤한 기운이 온몸에 퍼진다!
+[GAME] -- 쥐 대왕: "뭐지? 짐은 이 황당한 일을 지켜볼 시간이 없다. 내 왕국은 그냥 돌아가지 않는단 말이다!" 
+[GAME] 당신은 스스로를 겨냥할 수 없다.
+[GAME] 금화을(를) 얻었다.
+[GAME] ** 포획할 수 있는 쓰러진 기운이 없다.
+[GAME] -- 쥐 대왕: "뭐지? 짐은 이 황당한 일을 지켜볼 시간이 없다. 내 왕국은 그냥 돌아가지 않는단 말이다!" 
+[GAME] -- 쥐 대왕: "뭐지? 짐은 이 황당한 일을 지켜볼 시간이 없다. 내 왕국은 그냥 돌아가지 않는단 말이다!" 
+[GAME] ++ 당신은 깃털과도 같이 가벼워짐을 느낀다!
+[GAME] -- 쥐 대왕: "뭐지? 짐은 이 황당한 일을 지켜볼 시간이 없다. 내 왕국은 그냥 돌아가지 않는단 말이다!" 
+[GAME] -- 쥐 대왕: "뭐지? 짐은 이 황당한 일을 지켜볼 시간이 없다. 내 왕국은 그냥 돌아가지 않는단 말이다!" 
+[GAME] ++ 5! 황금빛 방어막이 당신을 감쌌다.
+[GAME] -- 쥐 대왕: "뭐지? 짐은 이 황당한 일을 지켜볼 시간이 없다. 내 왕국은 그냥 돌아가지 않는단 말이다!" 
+[GAME] -- 쥐 대왕: "뭐지? 짐은 이 황당한 일을 지켜볼 시간이 없다. 내 왕국은 그냥 돌아가지 않는단 말이다!" 
+[GAME] ++ 정령들의 기운이 하나로 모여 숲의 완드가 꽃을 피웠다! 이제 이 완드는 대 정령사의 완드이다.
+[GAME] -- 쥐 대왕: "뭐지? 짐은 이 황당한 일을 지켜볼 시간이 없다. 내 왕국은 그냥 돌아가지 않는단 말이다!" 
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] 그림자의 망토을(를) 얻었다.
+[GAME] -- 쥐 대왕: "뭐지? 짐은 이 황당한 일을 지켜볼 시간이 없다. 내 왕국은 그냥 돌아가지 않는단 말이다!" 
+[GAME] -- 쥐 대왕: "뭐지? 짐은 이 황당한 일을 지켜볼 시간이 없다. 내 왕국은 그냥 돌아가지 않는단 말이다!" 
+[GAME] 금화을(를) 얻었다.
+[GAME] -- 쥐 대왕: "뭐지? 짐은 이 황당한 일을 지켜볼 시간이 없다. 내 왕국은 그냥 돌아가지 않는단 말이다!" 
+[GAME] ** 포획할 수 있는 쓰러진 기운이 없다.
+[GAME] 겉은 바삭하고 속은 촉촉하다. 당신은 스스로에게 박수를 보냈다!
+[GAME] ** 포획할 수 있는 쓰러진 기운이 없다.
+[GAME] -- 쥐 대왕: "뭐지? 짐은 이 황당한 일을 지켜볼 시간이 없다. 내 왕국은 그냥 돌아가지 않는단 말이다!" 
+[GAME] 달고나을(를) 얻었다.
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 동료의 최대 체력과 공격력이 0% 증가한다.
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 동료의 최대 체력과 공격력이 0% 증가한다.
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 동료의 최대 체력과 공격력이 0% 증가한다.
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 동료의 최대 체력과 공격력이 0% 증가한다.
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 동료의 최대 체력과 공격력이 0% 증가한다.
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 동료의 최대 체력과 공격력이 0% 증가한다.
+[GAME] @@ 던전의 5층으로 돌아왔다.
+[GAME] -- 쥐 대왕: "뭐지? 짐은 이 황당한 일을 지켜볼 시간이 없다. 내 왕국은 그냥 돌아가지 않는단 말이다!" 
+[GAME] -- 쥐 대왕: "뭐지? 짐은 이 황당한 일을 지켜볼 시간이 없다. 내 왕국은 그냥 돌아가지 않는단 말이다!" 
+[GAME] -- 쥐 대왕: "뭐지? 짐은 이 황당한 일을 지켜볼 시간이 없다. 내 왕국은 그냥 돌아가지 않는단 말이다!" 
+[GAME] -- 쥐 대왕: "뭐지? 짐은 이 황당한 일을 지켜볼 시간이 없다. 내 왕국은 그냥 돌아가지 않는단 말이다!" 
+[GAME] -- 쥐 대왕: "뭐지? 짐은 이 황당한 일을 지켜볼 시간이 없다. 내 왕국은 그냥 돌아가지 않는단 말이다!" 
+[GAME] 당신은 스스로를 겨냥할 수 없다.
+[GAME] -- 쥐 대왕: "뭐지? 짐은 이 황당한 일을 지켜볼 시간이 없다. 내 왕국은 그냥 돌아가지 않는단 말이다!" 
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 금화을(를) 얻었다.
+[GAME] -- 쥐 대왕: "뭐지? 짐은 이 황당한 일을 지켜볼 시간이 없다. 내 왕국은 그냥 돌아가지 않는단 말이다!" 
+[GAME] -- 쥐 대왕: "뭐지? 짐은 이 황당한 일을 지켜볼 시간이 없다. 내 왕국은 그냥 돌아가지 않는단 말이다!" 
+[GAME] 금화을(를) 얻었다.
+[GAME] 바삭! 손이 저절로 다시 봉지로 향한다.
+[GAME] 처치한 그림자 슬라임의 기운이 남았다. 테이밍 캡슐을 던져 포획할 수 있다.
+[GAME] 당신은 그림자 슬라임을(를) 쓰러뜨렸다.
+[GAME] ++ 숫돌 조각을(를) 구매했다. (플래티넘 칩 -45)
+[GAME] ++ 숫돌 조각을(를) 구매했다. (플래티넘 칩 -45)
+[GAME] -- 쥐 대왕: "뭐지? 짐은 이 황당한 일을 지켜볼 시간이 없다. 내 왕국은 그냥 돌아가지 않는단 말이다!" 
+[GAME] 당신은 국화빵을 꽃잎부터 하나씩 떼어 먹었다.
+[GAME] @@ 배지 해금: 초보 미식가 (한 판에 음식 10번 섭취)
+[GAME] ** 당신의 몸이 녹고 있다!
+[GAME] ** 당신은 마비되었다!
+[GAME] ++ 플래티넘 스테이크을(를) 구매했다. (플래티넘 칩 -35)
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] @@ 배지 해금: 숙련된 연구자 (일지에 80개의 항목 작성)
+[GAME] ** 무기 하나에 부착물을 3개까지만 부착할 수 있다.
+[GAME] ** 당신은 중독되었다!
+[GAME] -- 쥐 대왕: "뭐지? 짐은 이 황당한 일을 지켜볼 시간이 없다. 내 왕국은 그냥 돌아가지 않는단 말이다!" 
+[GAME] -- 쥐 대왕: "뭐지? 짐은 이 황당한 일을 지켜볼 시간이 없다. 내 왕국은 그냥 돌아가지 않는단 말이다!" 
+[GAME] -- 쥐 대왕: "뭐지? 짐은 이 황당한 일을 지켜볼 시간이 없다. 내 왕국은 그냥 돌아가지 않는단 말이다!" 
+[GAME] 이 과자는 쫀득하고 달콤했다!
+[GAME] ** 당신은 무언가를 눈치챘다.
+[GAME] ** 숲의 완드에 정령이 가득 찼다. 정령 부여나 소환 해제로 자리를 비워야 한다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 이 과자는 쫀득하고 달콤했다!
+[GAME] ++ 당신은 숫돌 조각을(를) 더크에 부착했다.
+[GAME] 이 과자는 쫀득하고 달콤했다!
+[GAME] 처치한 철벽 기사 바르칸의 기운이 남았다. 테이밍 캡슐을 던져 포획할 수 있다.
+[GAME] 당신은 철벽 기사 바르칸을(를) 쓰러뜨렸다.
+[GAME] ** 숲의 완드에 정령이 가득 찼다. 정령 부여나 소환 해제로 자리를 비워야 한다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 달고나을(를) 얻었다.
+[GAME] ++ 당신은 숫돌 조각을(를) 음침한 도에 부착했다.
+[GAME] ** 고통으로 인해 당신은 수면 욕구에 저항했다.
+[GAME] 처치한 미치광이 도둑의 기운이 남았다. 테이밍 캡슐을 던져 포획할 수 있다.
+[GAME] 당신은 미치광이 도둑을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 처치한 드워프 흑마법사의 기운이 남았다. 테이밍 캡슐을 던져 포획할 수 있다.
+[GAME] 당신은 드워프 흑마법사을(를) 쓰러뜨렸다.
+[GAME] ++ 역전의 영약을(를) 구매했다. (플래티넘 칩 -18)
+[GAME] ** 그곳에는 쓰러진 기운이 없다.
+[GAME] 구수한 맛이 속을 편안하게 한다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 동료의 최대 체력과 공격력이 0% 증가한다.
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 동료의 최대 체력과 공격력이 0% 증가한다.
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 동료의 최대 체력과 공격력이 0% 증가한다.
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 동료의 최대 체력과 공격력이 0% 증가한다.
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 동료의 최대 체력과 공격력이 0% 증가한다.
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 동료의 최대 체력과 공격력이 0% 증가한다.
+[GAME] @@ 던전의 5층으로 돌아왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] @@ 배지 해금: 초보 몬스터 사냥꾼 (한 판에 적 10마리 처치)
+[GAME] 당신은 핏빛 왕박쥐을(를) 쓰러뜨렸다.
+[GAME] 경이로운 반중력 원반을(를) 얻었다.
+[GAME] 부스러기가 갑옷 틈으로 들어갔다. 그래도 고소하다!
+[GAME] ** 빠직! 별이 두 동강 났다... 그래도 달콤하다.
+[GAME] 당신은 숨을 죽이고 별 모양을 떼어 내기 시작했다...
+[GAME] ** 당신은 마비되었다!
+[GAME] 처치한 개구리 기사의 기운이 남았다. 테이밍 캡슐을 던져 포획할 수 있다.
+[GAME] 당신은 개구리 기사을(를) 쓰러뜨렸다.
+[GAME] ** 그곳에는 쓰러진 기운이 없다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 황금 벌을(를) 쓰러뜨렸다.
+[GAME] 부스러기가 갑옷 틈으로 들어갔다. 그래도 고소하다!
+[GAME] ** 연약해진 느낌이 들었다!
+[GAME] -- 쥐 대왕: "뭐지? 짐은 이 황당한 일을 지켜볼 시간이 없다. 내 왕국은 그냥 돌아가지 않는단 말이다!" 
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] -- 쥐 대왕: "뭐지? 짐은 이 황당한 일을 지켜볼 시간이 없다. 내 왕국은 그냥 돌아가지 않는단 말이다!" 
+[GAME] -- 쥐 대왕: "뭐지? 짐은 이 황당한 일을 지켜볼 시간이 없다. 내 왕국은 그냥 돌아가지 않는단 말이다!" 
+[GAME] -- 쥐 대왕: "뭐지? 짐은 이 황당한 일을 지켜볼 시간이 없다. 내 왕국은 그냥 돌아가지 않는단 말이다!" 
+[GAME] -- 쥐 대왕: "뭐지? 짐은 이 황당한 일을 지켜볼 시간이 없다. 내 왕국은 그냥 돌아가지 않는단 말이다!" 
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] @@ 배지 해금: 능숙한 미식가 (한 판에 음식 20번 섭취)
+[GAME] 처치한 대지 정령의 기운이 남았다. 테이밍 캡슐을 던져 포획할 수 있다.
+[GAME] 당신은 대지 정령을(를) 쓰러뜨렸다.
+[GAME] ** 그곳에는 쓰러진 기운이 없다.
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 동료의 최대 체력과 공격력이 0% 증가한다.
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 동료의 최대 체력과 공격력이 0% 증가한다.
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 동료의 최대 체력과 공격력이 0% 증가한다.
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 동료의 최대 체력과 공격력이 0% 증가한다.
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 동료의 최대 체력과 공격력이 0% 증가한다.
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 동료의 최대 체력과 공격력이 0% 증가한다.
+[GAME] @@ 던전의 5층으로 돌아왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ++ 잭팟 칵테일을(를) 구매했다. (플래티넘 칩 -18)
+[GAME] ++ 바니의 당근 케이크을(를) 구매했다. (플래티넘 칩 -16)
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 금화을(를) 얻었다.
+[GAME] 블루베리을(를) 얻었다.
+[GAME] ++ 역전의 영약을(를) 구매했다. (플래티넘 칩 -18)
+[GAME] ++ 역전의 영약을(를) 구매했다. (플래티넘 칩 -18)
+[GAME] ++ 역전의 영약을(를) 구매했다. (플래티넘 칩 -18)
+AP 판 2 COLLECTOR 어나더 도전 0
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신의 팔찌가 완전히 충전되었다!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 베테랑 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 마스터 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 최고의 탐험가
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 당신의 방어구가 변화함에 따라, 왕관은 밝게 빛나다가 산산조각나 버렸다!
+[GAME] @@ 던전의 10층으로 돌아왔다.
+[GAME] ++ 당신은 숫돌 조각을(를) 차가운 이차원 소환서에 부착했다.
+[GAME] 쫀득하다! 하지만 노점의 맛에는 미치지 못한다.
+[GAME] ** 당신은 움직일 수 없다!
+[GAME] ** 근접해 있는 대상을 지정해야 한다.
+[GAME] 물병이 깨지며 안에 든 액체가 무해하게 쏟아졌다.
+[GAME] ** 당신은 불구가 되었다!
+[GAME] ** 장비가 약해진 느낌을 받았다!
+[GAME] 벨벳 주머니을(를) 얻었다.
+[GAME] 이 음식은 매우 든든했다!
+[GAME] 당신은 드워프 흑마법사을(를) 쓰러뜨렸다.
+[GAME] @@ 당신은 유리와 돌로 이루어진 밝고 시끄러운 도시 한가운데에서 정신을 차렸다. 아무래도 이곳이 현대 세계인 것 같다. 길 건너편에 있는 _금은방_에서 금화를 이 세계의 돈으로 교환할 수 있을 것 같다.
+[GAME] @@ 던전의 10층으로 돌아왔다.
+[GAME] 주문서가 당신의 거울상을 만들었다.
+[GAME] @@ 배지 획득: 능숙한 인챈터
+[GAME] 흡혈의 특대검을(를) 얻었다.
+[GAME] 부유함의 반지을(를) 얻었다.
+[GAME] @@ 던전의 10층으로 돌아왔다.
+[GAME] ** 당신의 눈이 멀었다!
+[GAME] ** 당신은 피를 흘린다!
+[GAME] 당신은 대지 정령을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 피를 흘린다!
+[GAME] @@ 던전의 10층으로 돌아왔다.
+[GAME] 당신은 그림자 암살자 카엘을(를) 쓰러뜨렸다.
+[GAME] ** 같은 유물 아이템 두 개를 동시에 착용할 수 없습니다.
+[GAME] 당신은 턱이 빠질 뻔했지만 결국 해냈다!
+[GAME] 당신은 수정 놀 주술사을(를) 쓰러뜨렸다.
+[GAME] 당신은 공중으로 떠올랐다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 당신은 서리 방울을(를) 쇠뇌에서 제거했다.
+[GAME] 손전등을(를) 얻었다.
+[GAME] ** 리퍼 악마가 도약하려고 한다!
+[GAME] 당신은 놀 경비병을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 피를 흘린다!
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] 황동 리벳 갑옷을(를) 얻었다.
+[GAME] 당신은 사냥꾼의 송곳니을(를) 죽도에서 제거했다.
+[LWJGL] GLFW_FORMAT_UNAVAILABLE error
+	Description : X11: Failed to convert selection to string
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwGetClipboardString(GLFW.java:4763)
+		org.lwjgl.glfw.GLFW.glfwGetClipboardString(GLFW.java:4790)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.getContents(Lwjgl3Clipboard.java:35)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.hasContents(Lwjgl3Clipboard.java:29)
+		com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput.<init>(WndTextInput.java:165)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton$1.<init>(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.addNote(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.customNote(ItemJournalButton.java:76)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.onClick(ItemJournalButton.java:49)
+		com.shatteredpixel.shatteredpixeldungeon.ui.Button$1.onClick(Button.java:75)
+		com.watabou.noosa.PointerArea.onSignal(PointerArea.java:82)
+		com.watabou.noosa.PointerArea.onSignal(PointerArea.java:27)
+		com.watabou.utils.Signal.dispatch(Signal.java:75)
+		com.watabou.input.PointerEvent.processPointerEvents(PointerEvent.java:173)
+		com.watabou.input.InputHandler.processAllEvents(InputHandler.java:66)
+		com.watabou.noosa.Game.update(Game.java:277)
+		com.watabou.noosa.Game.step(Game.java:242)
+		com.watabou.noosa.Game.render(Game.java:170)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:171)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.main(Fuzz.java:63)
+[LWJGL] GLFW_FORMAT_UNAVAILABLE error
+	Description : X11: Failed to convert selection to string
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwGetClipboardString(GLFW.java:4763)
+		org.lwjgl.glfw.GLFW.glfwGetClipboardString(GLFW.java:4790)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.getContents(Lwjgl3Clipboard.java:35)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.hasContents(Lwjgl3Clipboard.java:29)
+		com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput.<init>(WndTextInput.java:165)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton$1.<init>(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.addNote(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.customNote(ItemJournalButton.java:76)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.onClick(ItemJournalButton.java:49)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+		java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+		java.base/java.lang.reflect.Method.invoke(Method.java:569)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.press(AutoPlay.java:2074)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.window(Fuzz.java:276)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.fuzz(Fuzz.java:180)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.tick(Fuzz.java:156)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:174)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.main(Fuzz.java:63)
+[GAME] @@ 알 둥지가 부서졌다!
+[GAME] 당신은 알 둥지을(를) 쓰러뜨렸다.
+[GAME] 당신은 바위 정령을(를) 쓰러뜨렸다.
+[GAME] ** 와이번이 숨을 깊이 들이마셨다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 와이번이 숨을 깊이 들이마셨다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 와이번이 숨을 깊이 들이마셨다!
+[GAME] 당신은 깊은 마법의 잠에 빠졌다.
+[GAME] ** 와이번이 숨을 깊이 들이마셨다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 당신은 트렌트을(를) 쓰러뜨렸다.
+[GAME] @@ 배지 획득: 초보 몬스터 사냥꾼
+[GAME] 당신은 와이번을(를) 쓰러뜨렸다.
+[GAME] @@ 당신은 유리와 돌로 이루어진 밝고 시끄러운 도시 한가운데에서 정신을 차렸다. 아무래도 이곳이 현대 세계인 것 같다. 길 건너편에 있는 _금은방_에서 금화를 이 세계의 돈으로 교환할 수 있을 것 같다.
+[GAME] @@ 던전의 10층으로 돌아왔다.
+[GAME] ** 당신에게는 이 물약이 채워 줄 마나가 없다.
+[GAME] @@ 배지 해금: 전문 연구자 (일지에 160개의 항목 작성)
+[GAME] @@ 배지 해금: 베테랑 인챈터 (강화 수치 9레벨 이상 도달)
+[GAME] @@ 던전의 10층으로 돌아왔다.
+[GAME] 당신은 깊은 마법의 잠에 빠졌다.
+[GAME] ++ 당신은 생기있고 건강한 기분으로 깨어났다.
+[GAME] ** 당신은 마비되었다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신은 중독되었다!
+[GAME] 해골 열쇠을(를) 얻었다.
+[GAME] 달콤한 과즙이 손목까지 흘러내렸다!
+[GAME] 당신은 가시 거북을(를) 쓰러뜨렸다.
+[GAME] 사슬낫을(를) 얻었다.
+[GAME] ** 당신에게는 이 물약이 채워 줄 마나가 없다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 이곳에서는 카드를 사용할 수 없다.
+[GAME] ** 당신은 중독되었다!
+[GAME] 당신은 수정가시 거미을(를) 쓰러뜨렸다.
+[GAME] 당신은 오로라 반딧불을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 마비되었다!
+[GAME] ** 당신은 마비되었다!
+[GAME] 당신은 리퍼 악마을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 마비되었다!
+[GAME] 당신은 슬라임 대왕을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 마비되었다!
+[LWJGL] GLFW_FORMAT_UNAVAILABLE error
+	Description : X11: Failed to convert selection to string
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwGetClipboardString(GLFW.java:4763)
+		org.lwjgl.glfw.GLFW.glfwGetClipboardString(GLFW.java:4790)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.getContents(Lwjgl3Clipboard.java:35)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.hasContents(Lwjgl3Clipboard.java:29)
+		com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput.<init>(WndTextInput.java:165)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton$1.<init>(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.addNote(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.customNote(ItemJournalButton.java:76)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.onClick(ItemJournalButton.java:49)
+		com.shatteredpixel.shatteredpixeldungeon.ui.Button$1.onClick(Button.java:75)
+		com.watabou.noosa.PointerArea.onSignal(PointerArea.java:82)
+		com.watabou.noosa.PointerArea.onSignal(PointerArea.java:27)
+		com.watabou.utils.Signal.dispatch(Signal.java:75)
+		com.watabou.input.PointerEvent.processPointerEvents(PointerEvent.java:173)
+		com.watabou.input.InputHandler.processAllEvents(InputHandler.java:66)
+		com.watabou.noosa.Game.update(Game.java:277)
+		com.watabou.noosa.Game.step(Game.java:242)
+		com.watabou.noosa.Game.render(Game.java:170)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:171)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.main(Fuzz.java:63)
+[GAME] 당신은 철갑 가시거북을(를) 쓰러뜨렸다.
+[GAME] 당신은 숫돌 조각을(를) 차가운 이차원 소환서에서 제거했다.
+[GAME] 숟가락을 넣을 때마다 새로운 맛이 난다!
+[GAME] 만나즈 룬의 주문서을(를) 얻었다.
+[GAME] @@ 던전의 10층으로 돌아왔다.
+[GAME] 쫄깃! 한 입 베어 물자 오징어만 쏙 빠져나왔다.
+[GAME] ** 당신은 마비되었다!
+[GAME] ** 당신은 피를 흘린다!
+[GAME] 당신은 피의 주교을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 약해진 기분이 든다!
+[GAME] @@ 배지 해금: 잘 갖춰진 장비 (일지의 장비 도감 중 하나에 모든 종류의 장비 아이템을 작성)
+[GAME] ** 이곳에서는 카드를 사용할 수 없다.
+[GAME] 당신은 코볼트 대장을(를) 쓰러뜨렸다.
+[GAME] 당신은 고블린 주술사을(를) 쓰러뜨렸다.
+[GAME] 당신은 미치광이 강도을(를) 쓰러뜨렸다.
+[GAME] 쫄깃! 한 입 베어 물자 오징어만 쏙 빠져나왔다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 트럼프 덱을(를) 얻었다.
+[GAME] ** 수상한 고기에 불이 붙었다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 군밤을(를) 얻었다.
+[GAME] 당신은 닭다리를 뼈만 남기고 깨끗이 발라 먹었다.
+[GAME] 쫄깃! 한 입 베어 물자 오징어만 쏙 빠져나왔다.
+[GAME] @@ 배지 획득: 초보 미식가
+[GAME] ** 이곳에서는 카드를 사용할 수 없다.
+[GAME] 쭈욱! 당신은 치즈를 팔 길이만큼 늘였다.
+[GAME] 당신은 뿔토끼을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 중독되었다!
+[GAME] 쭈우욱! 가래떡이 끝없이 늘어난다.
+[GAME] 트럼프 덱을(를) 얻었다.
+[GAME] 파괴의 마법 막대을(를) 얻었다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] 올 오어 낫싱 ·5돌을(를) 얻었다.
+[GAME] 당신은 수정 갑옷 놀 병정을(를) 쓰러뜨렸다.
+[GAME] -- 이 파괴의 마법 막대는 저주받았다!
+[GAME] 껍질을 까는 재미가 있다.
+[GAME] ** 이곳에서는 카드를 사용할 수 없다.
+[GAME] 가죽 물통을(를) 얻었다.
+[GAME] 초록 수정 정령이 깃든 영웅의 망토을(를) 얻었다.
+[GAME] 당신은 검성 아스트레아을(를) 쓰러뜨렸다.
+[GAME] ** 이곳에서는 카드를 사용할 수 없다.
+[GAME] 음식 바구니을(를) 얻었다.
+[GAME] 바삭! 손이 저절로 다시 봉지로 향한다.
+[GAME] ** 이곳에서는 카드를 사용할 수 없다.
+[GAME] 당신은 파리떼을(를) 쓰러뜨렸다.
+[GAME] -- 손가락이 제멋대로 무기를 움켜쥐었다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] 당신은 파리떼을(를) 쓰러뜨렸다.
+[GAME] 주문서에서 눈이 부시도록 시뻘건 빛이 뿜어져 나오며 파리떼이(가) 도망쳤다!
+[GAME] ** 이곳에서는 카드를 사용할 수 없다.
+[GAME] 당신은 파리떼을(를) 쓰러뜨렸다.
+[GAME] 당신은 스스로를 겨냥할 수 없다.
+[GAME] 구운 쥐포을(를) 얻었다.
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] ++ 용력의 영약을(를) 얻었다.
+[GAME] 물병이 깨지며 안에 든 액체가 무해하게 쏟아졌다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 주술에 걸렸다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] @@ 던전의 10층으로 돌아왔다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 옥수수를 하모니카처럼 물고 먹었다.
+[GAME] 프리즈마 거울상의 주문서을(를) 얻었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 스스로를 겨냥할 수 없다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 씨앗호떡을 씨앗 한 알까지 털어 먹었다!
+[GAME] 당신은 씨앗호떡을 씨앗 한 알까지 털어 먹었다!
+[GAME] 트럼프 덱을(를) 얻었다.
+[GAME] ** 이곳에서는 카드를 사용할 수 없다.
+[GAME] 당신은 씨앗호떡을 씨앗 한 알까지 털어 먹었다!
+[GAME] 신속엉겅퀴의 씨앗을(를) 얻었다.
+[GAME] 질겅질겅... 씹을수록 정신이 또렷해진다.
+[GAME] 신비로운 수정을(를) 얻었다.
+[GAME] 당신은 너겟을 소스에 푹 찍어 먹었다!
+[GAME] @@ 배지 획득: 능숙한 미식가
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[LWJGL] GLFW_FORMAT_UNAVAILABLE error
+	Description : X11: Failed to convert selection to string
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwGetClipboardString(GLFW.java:4763)
+		org.lwjgl.glfw.GLFW.glfwGetClipboardString(GLFW.java:4790)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.getContents(Lwjgl3Clipboard.java:35)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.hasContents(Lwjgl3Clipboard.java:29)
+		com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput.<init>(WndTextInput.java:165)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton$1.<init>(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.addNote(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.customNote(ItemJournalButton.java:76)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.onClick(ItemJournalButton.java:49)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+		java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+		java.base/java.lang.reflect.Method.invoke(Method.java:569)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.press(AutoPlay.java:2074)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.window(Fuzz.java:276)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.fuzz(Fuzz.java:180)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.tick(Fuzz.java:156)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:174)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.main(Fuzz.java:63)
+[LWJGL] GLFW_FORMAT_UNAVAILABLE error
+	Description : X11: Failed to convert selection to string
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwGetClipboardString(GLFW.java:4763)
+		org.lwjgl.glfw.GLFW.glfwGetClipboardString(GLFW.java:4790)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.getContents(Lwjgl3Clipboard.java:35)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.hasContents(Lwjgl3Clipboard.java:29)
+		com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput.<init>(WndTextInput.java:165)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton$1.<init>(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.addNote(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.customNote(ItemJournalButton.java:76)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.onClick(ItemJournalButton.java:49)
+		com.shatteredpixel.shatteredpixeldungeon.ui.Button$1.onClick(Button.java:75)
+		com.watabou.noosa.PointerArea.onSignal(PointerArea.java:82)
+		com.watabou.noosa.PointerArea.onSignal(PointerArea.java:27)
+		com.watabou.utils.Signal.dispatch(Signal.java:75)
+		com.watabou.input.PointerEvent.processPointerEvents(PointerEvent.java:173)
+		com.watabou.input.InputHandler.processAllEvents(InputHandler.java:66)
+		com.watabou.noosa.Game.update(Game.java:277)
+		com.watabou.noosa.Game.step(Game.java:242)
+		com.watabou.noosa.Game.render(Game.java:170)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:171)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.main(Fuzz.java:63)
+[GAME] 톡! 앗 뜨거워! 뜨거운 토마토즙이 짭짤한 베이컨과 섞인다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 구의 점액을(를) 얻었다.
+[GAME] ** 소환된 소환수가 없다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 이곳에서는 카드를 사용할 수 없다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 이곳에서는 카드를 사용할 수 없다.
+[GAME] ** 빠직! 별이 두 동강 났다... 그래도 달콤하다.
+[GAME] 당신은 숨을 죽이고 별 모양을 떼어 내기 시작했다...
+[GAME] 톡! 새우 살이 탱글탱글하다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 눈보라 혼합물을(를) 얻었다.
+[GAME] ** 이곳에서는 카드를 사용할 수 없다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 자주색 물약이(가) 얼어붙었다!
+[GAME] 물병이 깨지며 안에 든 액체가 무해하게 쏟아졌다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 이곳에서는 카드를 사용할 수 없다.
+[GAME] 편곤을(를) 얻었다.
+[GAME] ** 소환된 소환수가 없다.
+[GAME] @@ 던전의 15층으로 돌아왔다.
+[GAME] ** 거대한 북소리와 함성이 투기장을 뒤흔든다.
+[GAME] 쫄깃! 한 입 베어 물자 오징어만 쏙 빠져나왔다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 이곳에서는 카드를 사용할 수 없다.
+[GAME] -- 놀 대족장: "기계 깡통도 내 도끼에 갈려 나갔다! 네놈 뼈는 몇 조각이 나올까? 북을 울려라!" 
+[GAME] ** 대족장이 높이 뛰어오르려 한다. 표시된 곳에서 벗어나야 한다!
+[GAME] -- 놀 대족장: "나를 왕좌에서 내려오게 한 놈은 네가 두 번째다. 첫 번째는 저 벽에 걸려 있지!" 
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 대족장이 드릴 도끼를 크게 휘두르려 한다. 표시된 곳에서 벗어나야 한다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] -- 놀 대족장: "땅 위만 조심하면 될 줄 알았느냐!" 
+[GAME] ** 대족장이 땅속으로 파고들었다! 땅속에 있는 동안은 피해를 받지 않는다. 땅이 울리는 곳에서 벗어나야 한다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] -- 놀 대족장: "크하하! 발밑이 허전하지 않으냐? 아직 멀었다!" 
+[GAME] 느끼하다... 너무나도 느끼하다. 다시는 배고프지 않을 것 같다.
+[GAME] 이 과자는 쫀득하고 달콤했다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 숟가락을 넣을 때마다 새로운 맛이 난다!
+[GAME] ** 이곳에서는 카드를 사용할 수 없다.
+[GAME] 강력한 마법 에너지가 주문서를 찢고 나왔다!
+[GAME] ** 샐러맨더가 쓰러져 정령계로 돌아갔다.
+[GAME] ** 당신의 눈이 멀었다!
+[GAME] ** 당신은 약해진 기분이 든다!
+[GAME] 흑요석 조각상을(를) 얻었다.
+[GAME] 딜러의 장비 가방을(를) 얻었다.
+[GAME] ** 다트의 끝에 붙인 추출물이 거의 사라졌다.
+[GAME] ** 벽에 부딪힌 대족장이 벽을 박차고 다시 돌진하려 한다! 이번에도 벽에 부딪히면 오랫동안 기절할 것이다.
+[GAME] ** 드릴 도끼가 굉음을 내며 돌기 시작했다. 대족장이 돌진하려 한다!
+[GAME] ** 장비가 약해진 느낌을 받았다!
+[GAME] @@ 던전의 15층으로 돌아왔다.
+[GAME] ** 거대한 북소리와 함성이 투기장을 뒤흔든다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 대족장이 땅속으로 파고들었다! 땅속에 있는 동안은 피해를 받지 않는다. 땅이 울리는 곳에서 벗어나야 한다!
+[GAME] 편곤을(를) 얻었다.
+[GAME] ** 대족장이 드릴 도끼를 크게 휘두르려 한다. 표시된 곳에서 벗어나야 한다!
+[GAME] ** 당신은 피를 흘린다!
+[GAME] ** 이곳에서는 카드를 사용할 수 없다.
+[GAME] ** 당신은 불구가 되었다!
+[GAME] ** 이곳에서는 카드를 사용할 수 없다.
+[GAME] ** 당신은 불구가 되었다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 이곳에서는 카드를 사용할 수 없다.
+[GAME] ** 이곳에서는 카드를 사용할 수 없다.
+[GAME] ** 당신은 불구가 되었다!
+[GAME] ** 눈보라 혼합물이(가) 얼어붙었다!
+[GAME] ** 눈보라 혼합물이(가) 얼어붙었다!
+[GAME] ** 눈보라 혼합물이(가) 얼어붙었다!
+[GAME] ** 이곳에서는 카드를 사용할 수 없다.
+[GAME] 당신은 단팥빵을 먹으며 괜히 주위를 살폈다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] 숟가락을 넣을 때마다 새로운 맛이 난다!
+[GAME] @@ 배지 해금: 베테랑 미식가 (한 판에 음식 30번 섭취)
+[GAME] ** 드릴 도끼가 굉음을 내며 돌기 시작했다. 대족장이 돌진하려 한다!
+[GAME] ** 소환된 소환수가 없다.
+[GAME] 당신은 국화빵을 꽃잎부터 하나씩 떼어 먹었다.
+[GAME] ** 벽에 부딪힌 대족장이 벽을 박차고 다시 돌진하려 한다! 이번에도 벽에 부딪히면 오랫동안 기절할 것이다.
+[GAME] ** 대족장이 높이 뛰어오르려 한다. 표시된 곳에서 벗어나야 한다!
+[GAME] ** 소환된 소환수가 없다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 폭신하다! ...목이 멘다.
+[GAME] 폭신하다! ...목이 멘다.
+[GAME] ++ 당신의 무기가 다루기 더 쉬워졌다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] @@ 던전의 15층으로 돌아왔다.
+[GAME] ** 거대한 북소리와 함성이 투기장을 뒤흔든다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] 숟가락을 넣을 때마다 새로운 맛이 난다!
+[GAME] ** 대족장이 드릴 도끼를 크게 휘두르려 한다. 표시된 곳에서 벗어나야 한다!
+[GAME] 당신은 국화빵을 꽃잎부터 하나씩 떼어 먹었다.
+[GAME] ** 이곳에서는 카드를 사용할 수 없다.
+[GAME] 당신은 수정 DM-200을(를) 쓰러뜨렸다.
+[GAME] ** 대족장이 땅속으로 파고들었다! 땅속에 있는 동안은 피해를 받지 않는다. 땅이 울리는 곳에서 벗어나야 한다!
+[GAME] 당신은 드워프 흑마법사을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 그 적에게 매혹되어 있어 공격할 수 없다.
+[GAME] ** 당신은 그 적에게 매혹되어 있어 공격할 수 없다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 소환된 소환수가 없다.
+[GAME] 후우... 부드러운 순두부가 속을 따뜻하게 데운다.
+[GAME] -- 놀 대족장: "드릴이 부러지든 네놈이 부러지든, 둘 중 하나다!" 
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] 당신은 흡혈 박쥐을(를) 쓰러뜨렸다.
+[GAME] 당신은 켄타우로스 궁수을(를) 쓰러뜨렸다.
+[GAME] -- 놀 대족장: "아우우우! 이 광산은 놀의 피로 산 땅이다! 빼앗길 바엔 전부 태워 버리겠다!" 
+[GAME] ** 대족장은 공격받을 때마다 분노가 쌓인다. 5번 공격받으면 주변을 크게 내려찍을 것이다!
+[GAME] 물병이 깨지며 안에 든 액체가 무해하게 쏟아졌다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 이곳에서는 카드를 사용할 수 없다.
+[GAME] ** 분노한 대족장이 도끼를 높이 치켜들었다. 주변 두 타일에서 벗어나야 한다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 드릴 도끼가 굉음을 내며 돌기 시작했다. 대족장이 돌진하려 한다!
+[GAME] 새콤하다! 당신은 키위를 숟가락으로 파 먹었다.
+[GAME] ++ 당신의 차원 이동 카드가 충전되었다! (충전량 1/2)
+[GAME] @@ 대족장이 쓰러지자 북소리가 멈췄다.
+[GAME] @@ 배지 해금: 고철 땡처리 (동굴의 끝에 있는 보스를 처치)
+[GAME] -- 놀 대족장: "북을... 멈추지... 마라... 제국은... 아직..." 
+[GAME] 당신은 놀 대족장을(를) 쓰러뜨렸다.
+[GAME] ** 왕좌 뒤의 커다란 문이 무너지기 시작했다...
+[GAME] ++ 성문과 바위벽이 무너지며 아래층으로 내려가는 계단이 드러났다!
+[GAME] 국화빵을(를) 얻었다.
+[GAME] ** 소환된 소환수가 없다.
+[GAME] ** 이곳에서는 카드를 사용할 수 없다.
+[GAME] ** 이곳에서는 카드를 사용할 수 없다.
+[GAME] 가죽 물통을(를) 얻었다.
+[GAME] ** 미치광이 도둑이 당신에게서 훈제 닭가슴살을(를) 훔쳤다!
+[GAME] 뽀득! 껍질이 터지며 육즙이 흘러나온다!
+[GAME] -- 미치광이 도둑이 당신의 훈제 닭가슴살을(를) 들고 탈출했다!
+[GAME] 이 주문서에서 매우 부드러운 소리가 흘러나왔다. 당신은 매우 졸리다.
+[GAME] 당신은 깊은 마법의 잠에 빠졌다.
+[GAME] ++ 당신은 생기있고 건강한 기분으로 깨어났다.
+[GAME] 당신은 버섯 투사을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 단팥빵을 먹으며 괜히 주위를 살폈다.
+[GAME] 금박 마카롱을(를) 얻었다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 미치광이 도둑이 당신에게서 꿀단지을(를) 훔쳤다!
+[GAME] ++ 강화의 주문서을(를) 얻었다.
+[GAME] ++ 강화의 주문서가 아이템의 저주를 약화했다.
+[GAME] @@ 배지 해금: 마법사 해금! (강화의 주문서를 사용해 마법사 해금)
+[GAME] ** 당신은 피를 흘린다!
+[GAME] ** 이곳에서는 카드를 사용할 수 없다.
+[GAME] 당신은 황금 벌을(를) 쓰러뜨렸다.
+[GAME] ++ 이 아이템에서 긍정적인 마법이 확인되었다!
+[GAME] ** 이곳에서는 카드를 사용할 수 없다.
+[GAME] ** 당신의 눈이 멀었다!
+[GAME] ** 당신의 도구 상자는 아직 준비되지 않았다.
+[GAME] ** 당신의 도구 상자는 아직 준비되지 않았다.
+[GAME] 당신은 바실리스크을(를) 쓰러뜨렸다.
+[GAME] @@ 던전의 15층으로 돌아왔다.
+[GAME] 고소하다. 역시 땅콩만 남았다.
+[GAME] @@ 배지 해금: 마스터 미식가 (한 판에 음식 40번 섭취)
+[GAME] ** 이곳에서는 카드를 사용할 수 없다.
+[GAME] -- 갑옷이 당신을 고통스럽게 옥죄입니다.
+[GAME] ** 인장은 저주받은 방어구에 붙일 수 없다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신의 도구 상자는 아직 준비되지 않았다.
+[GAME] ** 당신의 도구 상자는 아직 준비되지 않았다.
+[GAME] ** 소환된 소환수가 없다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 열 손가락에 과자를 끼우고 허공을 할퀴어 보았다. 크앙!
+[GAME] 당신은 미노타우로스을(를) 쓰러뜨렸다.
+[GAME] 쓰다! 흐릿하던 머릿속이 거짓말처럼 맑아졌다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 이 카드는 현대 세계에서만 사용할 수 있다.
+[GAME] ** 소환된 소환수가 없다.
+[GAME] ** 이곳에서는 카드를 사용할 수 없다.
+[GAME] 물병이 깨지며 안에 든 액체가 무해하게 쏟아졌다.
+[GAME] 당신은 기름을 다루는 법을 모른다.
+[GAME] ** 이곳에서는 카드를 사용할 수 없다.
+[GAME] ** 이곳에서는 카드를 사용할 수 없다.
+[GAME] ** 이곳에서는 카드를 사용할 수 없다.
+[GAME] ** 소환된 소환수가 없다.
+[GAME] ** 이곳에서는 카드를 사용할 수 없다.
+[GAME] ** 이곳에서는 카드를 사용할 수 없다.
+[GAME] 액체 금속을(를) 얻었다.
+[GAME] 당신은 기름을 다루는 법을 모른다.
+[GAME] @@ 던전의 15층으로 돌아왔다.
+[GAME] ** 소환된 소환수가 없다.
+[GAME] ** 당신은 피를 흘린다!
+[GAME] ** 이곳에서는 카드를 사용할 수 없다.
+[GAME] 다트을(를) 얻었다.
+[GAME] 당신은 캐러멜이 가장 많이 묻은 것부터 골라 먹었다.
+[GAME] ** 구울 놀이 쓰러졌지만, 아직 꿈틀거리고 있다...
+[GAME] 당신은 구울 놀을(를) 쓰러뜨렸다.
+[GAME] 당신은 기름을 다루는 법을 모른다.
+[GAME] 시원한 물이 목을 적신다.
+[GAME] 폭신하다! ...목이 멘다.
+[GAME] -- 손가락이 제멋대로 무기를 움켜쥐었다.
+[GAME] ** 이곳에서는 카드를 사용할 수 없다.
+[GAME] 당신은 기름을 다루는 법을 모른다.
+[GAME] 당신은 기름을 다루는 법을 모른다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] 당신은 기름을 다루는 법을 모른다.
+[GAME] 당신은 사냥꾼의 송곳니을(를) 경이로운 역압 랜스에서 제거했다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 그 적에게 매혹되어 있어 공격할 수 없다.
+[GAME] 당신은 기름을 다루는 법을 모른다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] 감자칩을(를) 얻었다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] 이 우유는 달콤하고 시원했다!
+[GAME] 당신은 기름을 다루는 법을 모른다.
+[GAME] ** 소환된 소환수가 없다.
+[GAME] ++ 당신은 사냥꾼의 송곳니을(를) 경이로운 역압 랜스에 부착했다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 이곳에서는 카드를 사용할 수 없다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] 전쟁 낫을(를) 얻었다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 그 적에게 매혹되어 있어 공격할 수 없다.
+[GAME] ** 당신은 그 적에게 매혹되어 있어 공격할 수 없다.
+[GAME] ** 당신은 그 적에게 매혹되어 있어 공격할 수 없다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 갑자기 그 자리에서 얼어붙었다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 행운의 깃털을(를) 전쟁 낫에서 제거했다.
+[GAME] 쇄도하는 에너지가 당신 몸을 타고 흘러 가,  당신의 마법 막대를 충전시켰다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 이곳에서는 카드를 사용할 수 없다.
+[GAME] 쇄도하는 에너지가 당신 몸을 타고 흘러 가,  당신의 마법 막대를 충전시켰다!
+AP 판 3 MAGE 도전 768
+[GAME] @@ 당신은 던전의 25층으로 올라왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 베테랑 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 마스터 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 최고의 탐험가
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 당신의 방어구가 변화함에 따라, 왕관은 밝게 빛나다가 산산조각나 버렸다!
+[GAME] @@ 배지 획득: 베테랑 인챈터
+[GAME] 당신은 닭다리를 뼈만 남기고 깨끗이 발라 먹었다.
+[GAME] 당신은 거석 골렘을(를) 쓰러뜨렸다.
+[GAME] @@ 던전의 11층으로 돌아왔다.
+[GAME] ** 당신의 발걸음이 던전에 울려 퍼졌다.
+[GAME] -- 갑옷이 당신을 고통스럽게 옥죄입니다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 요정을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 약해진 기분이 든다!
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] 당신은 스스로를 겨냥할 수 없다.
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] ** 방어막이 당신을 감싼다!
+[GAME] ** 당신의 눈이 멀었다!
+[GAME] 당신은 리자드맨을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 달콤한 과즙이 손목까지 흘러내렸다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 중독되었다!
+[GAME] ** 당신은 마비되었다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 하하하! 웃다 보니 긴장이 풀렸다.
+[GAME] 달콤한 과즙이 손목까지 흘러내렸다!
+[GAME] 달콤한 기운이 온몸에 퍼진다!
+AP END 시간 판 3 동작 2737 저장 14 한 일 {갑옷 ElementalBlast=1, 갑옷 SmokeBomb=2, 걸음=119, 공격·말 걸기=703, 빠른 기술 HighRollerSlots=85, 쉼=99, 아이템 동작=855, 옮겨 섬=133, 이동=5, 작게 맞춘 창 WndDeckCards 세로 2.75/3=5, 작게 맞춘 창 WndPlatinumShop 세로 2.75/3=92, 작게 맞춘 창 WndSlots 세로 2.75/3=228, 작게 맞춘 창 WndSummonBook 세로 2.75/3=30, 작게 맞춘 창 WndTamer 세로 2.75/3=16, 저장=14, 전직 BATTLEMAGE=1, 전직 CHANNELER=1, 전직 HIGH_ROLLER=1, 줍기=44, 창 ClassArmor$1=2, 창 Dart$2$1=1, 창 FragmentShift=1, 창 GameScene$10=1, 창 ItemJournalButton$1=5, 창 MagesStaff$1$1=2, 창 MeleeWeapon$1=14, 창 MenuPane$JournalButton$1=1, 창 ModernClerk$3=17, 창 Potion$3=2, 창 PotionOfDivineInspiration$1=1, 창 SpiritBow$1=1, 창 TippedDart$1=2, 창 Toolbar$1$1=4, 창 Toolbar$7$1=3, 창 WndBag=46, 창 WndChallenges=2, 창 WndContract=61, 창 WndCorruptedInfo=2, 창 WndDeckCards=5, 창 WndGame=8, 창 WndHero=161, 창 WndHeroInfo=5, 창 WndInfoBuff=23, 창 WndInfoCell=1, 창 WndInfoItem=32, 창 WndInfoMob=4, 창 WndInfoPlant=1, 창 WndInfoTalent=110, 창 WndJournal=12, 창 WndMessage=80, 창 WndModernBuy=4, 창 WndModernShop=7, 창 WndPlatinumShop=92, 창 WndSlots=228, 창 WndSummonBook=30, 창 WndTamer=16, 창 WndTitledMessage=29, 창 WndUpgrade=1, 창 WndUseItem=15, 칸 고름=212, 화면 단추=166}
+   합 1 문구 | 창 WndCorruptedInfo #러진 요그제바가 시%% %으로 이 차원에 투%한 자신의 한 ■면입■■. ■■ 세계의 파편을 이어 붙인 갑옷을 입고 있으며, 갑옷의 틈새에서는 공■# 빛이 새어 나옵니·. ■ 뒤의 날개는 %직 닫히지 않은 시공의 균열입니다.
+
+분■의 공%은 바닥에 먼저 ■러납니다. _붉은 칸_은 칼이 지나갈 자리, _보라색 칸_은 시공의 ■이 쏟아질 자리, _주황색 칸_은 분체가 내리꽂히거나 무?질 자리입니다.
+
+처음에는 투구를 쓴 사람의 모습이지만, 위기/ 몰리면 방의 벽을 무너뜨■고 본모습을 드러냅니다. 그 뒤■■ 균열 ■에 숨어 당신■ 지금■지 처치한 보스들의 메아■를 불러내■■ 합니다.
+AP BUG 교착 위험 | scene ↔ mobs
+   차례 스레드: scene을 쥐고 mobs
+        Group.add:104
+        GameScene.addMobSprite:1171
+        GameScene.add:1291
+        PrismaticGuard.act:82
+        Actor.process:323
+        GameScene$3.run:975
+   그리는 스레드: mobs을 쥐고 scene
+        Group.addToFront:129
+        GameScene.showBanner:1252
+        GameScene.bossSlain:1753
+        Goo.die:395
+        Char.damage:1194
+        Mob.damage:1095
+        Goo.damage:374
+        Char.attack:549
+        Hero.attack:567
+        Char.attack:369
+        Hero.onAttackComplete:2756
+        CharSprite.onComplete:1019
+        HeroSprite.onComplete:405
+        MovieClip.updateAnimation:74
+AP FUZZ boss:7/8 씨앗 4448232061 6.0분
+[Controllers] added manager for application, 1 managers active
+AP 이름 없는 아이템(건너뜀) HolyLance$HolyLanceVFX
+AP 이름 없는 아이템(건너뜀) GnollGeomancer$Boulder
+AP 그림 없는 몹(건너뜀) DirectableAlly
+AP 이름 없는 아이템(건너뜀) WandOfRegrowth$Dewcatcher$Seed
+AP 이름 없는 아이템(건너뜀) WandOfRegrowth$Seedpod$Seed
+AP 종류 아이템 669 몹 320 버프 421
+[GAME] @@ 던전의 11층으로 돌아왔다.
+[GAME] ** 당신의 발걸음이 던전에 울려 퍼졌다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] 당신은 막대 과자를 쉬지 않고 오도독 씹어 넣었다.
+[GAME] ** 당신은 중독되었다!
+[GAME] 당신은 버섯 꼬마을(를) 쓰러뜨렸다.
+[GAME] 달콤한 과즙이 손목까지 흘러내렸다!
+[GAME] 당신은 번개뿔토끼을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 막대 과자를 쉬지 않고 오도독 씹어 넣었다.
+[GAME] @@ 배지 획득: 초보 몬스터 사냥꾼
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 스스로를 겨냥할 수 없다.
+[GAME] ** 리퍼 악마가 도약하려고 한다!
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] 튜브 얼음과자을(를) 얻었다.
+[GAME] ++ 당신의 상처가 낫기 시작했다.
+[GAME] ** 당신은 움직일 수 없다!
+[GAME] ** 이 상자는 미믹이다!
+[GAME] 당신은 리퍼 악마을(를) 쓰러뜨렸다.
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ++ 당신의 상처가 낫기 시작했다.
+[GAME] ** 당신은 움직일 수 없다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 당신은 화염 정령을(를) 쓰러뜨렸다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] 당신은 막대 과자를 쉬지 않고 오도독 씹어 넣었다.
+[GAME] 당신은 그림자 암살자 카엘을(를) 쓰러뜨렸다.
+[GAME] ** 당신의 눈이 멀었다!
+[GAME] ** 연약해진 느낌이 들었다!
+[GAME] 당신은 씨앗호떡을 씨앗 한 알까지 털어 먹었다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 와이번이 숨을 깊이 들이마셨다!
+[GAME] 당신은 씨앗호떡을 씨앗 한 알까지 털어 먹었다!
+[GAME] @@ 배지 획득: 초보 미식가
+[GAME] -- 정령이 힘을 모으고 있다!
+[GAME] ** 당신은 무언가를 눈치챘다.
+AP 판 2 TAMER 도전 128
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 이제 4마리까지 담을 수 있다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 이제 5마리까지 담을 수 있다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 베테랑 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신의 테이밍 캡슐이 더욱 강해졌다! 이제 6마리까지 담을 수 있다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 마스터 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 최고의 탐험가
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 당신의 방어구가 변화함에 따라, 왕관은 밝게 빛나다가 산산조각나 버렸다!
+[GAME] ++ 슬라임이(가) 「위협의 포효」 기술을 배웠다!
+[GAME] ++ 흡혈 군주이(가) 「몸통 박치기」 기술을 배웠다!
+[GAME] ++ 흡혈 군주이(가) 「날카로운 이빨」 기술을 배웠다!
+[GAME] ++ 흡혈 군주이(가) 「강타」 기술을 배웠다!
+[GAME] ++ 어두운 주먹의 레벨이 22로 올랐다!
+[GAME] 능력치 변화: 체력 +2949, 공격력 +788%, 정확성 +20, 회피 +14, 방어력 +7
+[GAME] ++ 어두운 주먹이(가) 이제 「견제」 기술을 배울 수 있다.
+[GAME] ++ 어두운 주먹이(가) 이제 「방어막」 기술을 배울 수 있다.
+[GAME] ++ 어두운 주먹이(가) 이제 「방어막 두르기」 기술을 배울 수 있다.
+[GAME] ++ 어두운 주먹이(가) 이제 「약점 사격」 기술을 배울 수 있다.
+[GAME] ++ 기술 칸이 5칸으로 늘어났다!
+[GAME] ++ 어두운 주먹이(가) 「집중」 기술을 배웠다!
+[GAME] ++ 어두운 주먹이(가) 「약점 사격」 기술을 배웠다!
+[GAME] ++ 어두운 주먹이(가) 「방어막」 기술을 배웠다!
+[GAME] ++ 붉은 고룡이(가) 「강타」 기술을 배웠다!
+[GAME] ++ 붉은 고룡이(가) 「몸통 박치기」 기술을 배웠다!
+[GAME] ++ 빛의 동료의 레벨이 30로 올랐다!
+[GAME] 능력치 변화: 체력 +108, 공격력 +60%, 정확성 +20, 회피 +17, 방어력 +6
+[GAME] ++ 빛의 동료이(가) 이제 「맷집」 기술을 배울 수 있다.
+[GAME] ++ 빛의 동료이(가) 이제 「생명 흡수」 기술을 배울 수 있다.
+[GAME] ++ 빛의 동료이(가) 이제 「광폭화」 기술을 배울 수 있다.
+[GAME] ++ 빛의 동료이(가) 이제 「대지 울리기」 기술을 배울 수 있다.
+[GAME] ++ 기술 칸이 5칸으로 늘어났다!
+[GAME] ++ 빛의 동료이(가) 「돌진」 기술을 배웠다!
+[GAME] ++ 빛의 동료이(가) 「단단해지기」 기술을 배웠다!
+[GAME] ++ 빛의 동료이(가) 「맷집」 기술을 배웠다!
+[GAME] ++ 빛의 동료이(가) 「생명 흡수」 기술을 배웠다!
+[GAME] ** 도구는 아군에게만 던질 수 있다.
+[GAME] @@ 던전의 30층으로 돌아왔다.
+[GAME] ** 드워프 제왕의 방과 똑같이 생긴 방이다. 하지만 왕좌가 있어야 할 자리는 텅 비어 있고, 천장에서는 가느다란 줄들이 늘어져 있다.
+[GAME] -- 요그제바의 분체: "네. 발로. 왔다고. 믿는가. 부적이. 너를. 데려왔다." 
+[GAME] ** 바닥이 붉게 물든다. 분체의 칼이 지나갈 자리이다!
+[GAME] ** 분체가 바닥에 시간의 원을 그렸다! 보라색 원 안에서는 느려지고, 하늘색 원 안에서는 빨라진다.
+[GAME] 점이 찍힌 것이 고기였다. 이번에는 제대로 골랐다!
+[GAME] 이 빵은 바삭했다! 옷에 부스러기가 잔뜩 묻었다.
+[GAME] ** 바닥이 보라색으로 일렁인다. 시공의 빛이 쏟아질 자리이다!
+[GAME] ** 도구는 아군에게만 던질 수 있다.
+[GAME] ** 바닥이 주황색으로 달아오른다. 분체가 내리꽂힐 자리이다!
+[GAME] @@ 배지 획득: 능숙한 인챈터
+[GAME] -- 요그제바의 분체: "이. 껍데기는. 너무. 작다. 이. 방도. 너무. 작다!" 
+[GAME] ** 벽이 무너지며 방 너머의 뒤틀린 공간이 드러났다!
+[GAME] -- 요그제바의 분체: "올려다보아라. 줄은. 아직. 끊어지지. 않았다." 
+[GAME] 책 속의 술식은 당신이 알아볼 수 있는 것이 아니다.
+[GAME] ** 분체가 검을 들고 날아올랐다! 표시된 바닥은 곧 낭떠러지로 무너질 것이다.
+[GAME] 물병이 깨지며 안에 든 액체가 무해하게 쏟아졌다.
+[GAME] 입안에 불향이 가득 퍼진다!
+[GAME] ** 도구는 아군에게만 던질 수 있다.
+[GAME] 벨벳 주머니을(를) 얻었다.
+[GAME] ++ 당신의 상처가 낫기 시작했다.
+[GAME] -- 요그제바의 분체: "네가. 죽인. 것들은. 아직. 여기에. 있다." 
+[GAME] ** 분체가 시공의 균열 속으로 숨어들자, 당신이 처치했던 보스들의 메아리가 일어섰다! 메아리를 모두 처치하면 분체를 끌어낼 수 있을 것이다.
+[GAME] -- 구의 메아리: "꾸륵... 꾸르르... 륵..." 
+[GAME] -- 드워프 왕의 메아리: "짐은... 불멸... 이다... 불멸..." 
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] 물병이 깨지며 안에 든 액체가 무해하게 쏟아졌다.
+[GAME] ** 캡슐이 가득 찼다. (최대 6마리)
+[GAME] 금화 510개가 장치 속으로 사라졌다.
+[GAME] 당신은 빵 밖으로 삐져나온 치킨부터 공략했다.
+[GAME] 책 속의 술식은 당신이 알아볼 수 있는 것이 아니다.
+[GAME] ** 도구는 아군에게만 던질 수 있다.
+[GAME] 황금 저울을(를) 얻었다.
+[GAME] 처치한 망령의 기운이 남았다. 테이밍 캡슐을 던져 포획할 수 있다.
+[GAME] ++ 슬라임의 레벨이 3로 올랐다!
+[GAME] 능력치 변화: 체력 +6, 공격력 +39%, 정확성 +3, 회피 +2, 방어력 +0
+[GAME] ++ 붉은 고룡의 레벨이 7로 올랐다!
+[GAME] 능력치 변화: 체력 +250, 공격력 +41%, 정확성 +1, 회피 +1, 방어력 +0
+[GAME] 탐험가의 도구가방을(를) 얻었다.
+[GAME] 당신은 비비지 않고 조심스레 떠먹었다. 이것이 정답이다.
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 탐험가의 도구가방을(를) 얻었다.
+[GAME] 물병이 깨지며 안에 든 액체가 무해하게 쏟아졌다.
+[GAME] 책 속의 술식은 당신이 알아볼 수 있는 것이 아니다.
+[GAME] 물병이 깨지며 안에 든 액체가 무해하게 쏟아졌다.
+[GAME] ** 이곳에서는 칩을 사용할 수 없다.
+[GAME] ** 당신은 불구가 되었다!
+[GAME] @@ 던전의 30층으로 돌아왔다.
+[GAME] ** 드워프 제왕의 방과 똑같이 생긴 방이다. 하지만 왕좌가 있어야 할 자리는 텅 비어 있고, 천장에서는 가느다란 줄들이 늘어져 있다.
+[GAME] ** 당신은 약해진 기분이 든다!
+[GAME] 처치한 망령의 기운이 남았다. 테이밍 캡슐을 던져 포획할 수 있다.
+[GAME] ++ 슬라임의 레벨이 5로 올랐다!
+[GAME] 능력치 변화: 체력 +9, 공격력 +41%, 정확성 +2, 회피 +3, 방어력 +1
+[GAME] ++ 슬라임이(가) 이제 「삼키기」 기술을 배울 수 있다.
+[GAME] ++ 흡혈 군주의 레벨이 10로 올랐다!
+[GAME] 능력치 변화: 체력 +0, 공격력 +41%, 정확성 +2, 회피 +1, 방어력 +2
+[GAME] ++ 붉은 고룡의 레벨이 8로 올랐다!
+[GAME] 능력치 변화: 체력 +631, 공격력 +41%, 정확성 +1, 회피 +1, 방어력 +1
+[GAME] ++ 붉은 고룡이(가) 이제 「돌진」 기술을 배울 수 있다.
+[GAME] ++ 기술 칸이 3칸으로 늘어났다!
+[GAME] ++ 강철 갑주 놀의 레벨이 13로 올랐다!
+[GAME] 능력치 변화: 체력 +8, 공격력 +41%, 정확성 +2, 회피 +1, 방어력 +0
+[GAME] 당신은 망령을(를) 쓰러뜨렸다.
+[GAME] ++ 슬라임의 레벨이 7로 올랐다!
+[GAME] 능력치 변화: 체력 +9, 공격력 +42%, 정확성 +3, 회피 +2, 방어력 +1
+[GAME] ++ 슬라임이(가) 이제 「숨 고르기」 기술을 배울 수 있다.
+[GAME] ++ 슬라임이(가) 이제 「돌보기」 기술을 배울 수 있다.
+[GAME] ++ 흡혈 군주의 레벨이 12로 올랐다!
+[GAME] 능력치 변화: 체력 +2, 공격력 +83%, 정확성 +2, 회피 +2, 방어력 +1
+[GAME] ++ 흡혈 군주이(가) 이제 「투지」 기술을 배울 수 있다.
+[GAME] ++ 흡혈 군주이(가) 이제 「가시 갑피」 기술을 배울 수 있다.
+[GAME] ++ 어두운 주먹의 레벨이 23로 올랐다!
+[GAME] 능력치 변화: 체력 +-161, 공격력 +69%, 정확성 +3, 회피 +1, 방어력 +0
+[GAME] ++ 붉은 고룡의 레벨이 9로 올랐다!
+[GAME] 능력치 변화: 체력 +670, 공격력 +41%, 정확성 +1, 회피 +1, 방어력 +0
+[GAME] ++ 강철 갑주 놀의 레벨이 14로 올랐다!
+[GAME] 능력치 변화: 체력 +85, 공격력 +41%, 정확성 +1, 회피 +1, 방어력 +1
+[GAME] ++ 메아리가 흩어지며, 부적의 빛이 줄 하나를 끊었다!
+[GAME] ++ 슬라임의 레벨이 9로 올랐다!
+[GAME] 능력치 변화: 체력 +11, 공격력 +43%, 정확성 +3, 회피 +4, 방어력 +1
+[GAME] ++ 기술 칸이 3칸으로 늘어났다!
+[GAME] ++ 흡혈 군주의 레벨이 13로 올랐다!
+[GAME] 능력치 변화: 체력 +0, 공격력 +41%, 정확성 +2, 회피 +1, 방어력 +0
+[GAME] ++ 어두운 주먹의 레벨이 24로 올랐다!
+[GAME] 능력치 변화: 체력 +257, 공격력 +71%, 정확성 +2, 회피 +1, 방어력 +1
+[GAME] ++ 붉은 고룡의 레벨이 11로 올랐다!
+[GAME] 능력치 변화: 체력 +1460, 공격력 +83%, 정확성 +3, 회피 +2, 방어력 +2
+[GAME] ++ 강철 갑주 놀의 레벨이 15로 올랐다!
+[GAME] 능력치 변화: 체력 +89, 공격력 +41%, 정확성 +1, 회피 +1, 방어력 +1
+[GAME] ++ 기술 칸이 4칸으로 늘어났다!
+[GAME] ++ 메아리가 흩어지며, 부적의 빛이 줄 하나를 끊었다!
+[GAME] 당신은 드워프 왕의 메아리을(를) 쓰러뜨렸다.
+[GAME] -- 요그제바의 분체: "기억마저. 베어. 버리는가. 그렇다면. 모두. 무너져라!" 
+[GAME] 어두운 주먹을(를) 놓아주었다.
+[GAME] 당신은 가장자리를 한 바퀴 핥은 뒤에 베어 물었다.
+[GAME] 책 속의 술식은 당신이 알아볼 수 있는 것이 아니다.
+[GAME] 사이렌의 노래의 주문서을(를) 얻었다.
+[GAME] ++ 슬라임의 레벨이 11로 올랐다!
+[GAME] 능력치 변화: 체력 +12, 공격력 +45%, 정확성 +2, 회피 +2, 방어력 +1
+[GAME] ++ 슬라임이(가) 이제 「옭아매기」 기술을 배울 수 있다.
+[GAME] ++ 흡혈 군주의 레벨이 15로 올랐다!
+[GAME] 능력치 변화: 체력 +2, 공격력 +82%, 정확성 +2, 회피 +2, 방어력 +2
+[GAME] ++ 기술 칸이 4칸으로 늘어났다!
+[GAME] ++ 붉은 고룡의 레벨이 13로 올랐다!
+[GAME] 능력치 변화: 체력 +1627, 공격력 +82%, 정확성 +3, 회피 +2, 방어력 +1
+[GAME] ++ 붉은 고룡이(가) 이제 「투지」 기술을 배울 수 있다.
+[GAME] ++ 붉은 고룡이(가) 이제 「가시 갑피」 기술을 배울 수 있다.
+[GAME] ++ 강철 갑주 놀의 레벨이 17로 올랐다!
+[GAME] 능력치 변화: 체력 +193, 공격력 +82%, 정확성 +3, 회피 +3, 방어력 +1
+[GAME] ++ 강철 갑주 놀이(가) 이제 「생명 흡수」 기술을 배울 수 있다.
+[GAME] -- 요그제바의 분체: "줄이... 끊어졌다... 이제. 누가. 너를. 움직이지...?" 
+[GAME] @@ 분체가 흩어지자 무너졌던 바닥이 원래대로 돌아왔다.
+[GAME] ++ 요그제바의 힘이 완전히 사라졌다! 이차원의 봉인이 풀렸다.
+[GAME] @@ 배지 해금: 승리! (옌더의 부적 획득)
+[GAME] @@ 배지 해금: 브론즈 챔피언 (1개 이상의 도전을 활성화하고 클리어)
+[GAME] 당신은 요그제바의 분체을(를) 쓰러뜨렸다.
+[GAME] 금박 마카롱을(를) 얻었다.
+[GAME] 치즈스틱을(를) 얻었다.
+[GAME] ** 당신은 불구가 되었다!
+[GAME] 쭉! 치즈가 팔 길이만큼 늘어났다!
+[GAME] ** 당신은 불구가 되었다!
+[GAME] ** 당신은 불구가 되었다!
+[GAME] 삼각김밥을(를) 얻었다.
+[GAME] ** 당신은 마비되었다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 책 속의 술식은 당신이 알아볼 수 있는 것이 아니다.
+[GAME] ** 도구는 아군에게만 던질 수 있다.
+[GAME] 부패 다트을(를) 얻었다.
+[GAME] 신비로운 황금색 물약을(를) 얻었다.
+[GAME] ** 포획할 수 있는 대상이 없다.
+[GAME] ** 포획할 수 있는 대상이 없다.
+[GAME] -- 손가락이 제멋대로 무기를 움켜쥐었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 너무 건강한 당신은 수면의 욕구에 저항했다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ++ 당신의 무기가 다루기 더 쉬워졌다!
+[GAME] 갓 소환된 화염 정령에게 「용기 사탕」을(를) 던졌다!
+[GAME] ** 도구는 아군에게만 던질 수 있다.
+[GAME] ** 도구는 아군에게만 던질 수 있다.
+[GAME] 책 속의 술식은 당신이 알아볼 수 있는 것이 아니다.
+[GAME] 크림 파스타 밀키트을(를) 얻었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 책 속의 술식은 당신이 알아볼 수 있는 것이 아니다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 갓 소환된 화염 정령에게 「약초 진액」을(를) 던졌다!
+[GAME] ** 집을만한 것이 없다.
+[GAME] 갓 소환된 화염 정령에게 「질주 사탕」을(를) 던졌다!
+[GAME] ** 집을만한 것이 없다.
+[GAME] 당신은 가장자리를 한 바퀴 핥은 뒤에 베어 물었다.
+[GAME] @@ 배지 획득: 초보 미식가
+[GAME] 갓 소환된 화염 정령에게 「질주 사탕」을(를) 던졌다!
+[GAME] ** 포획할 수 있는 대상이 없다.
+[GAME] 이 음식은 쫄깃하고 고소했다!
+[GAME] 이 음식은 쫄깃하고 고소했다!
+[GAME] @@ 던전의 30층으로 돌아왔다.
+[GAME] 책 속의 술식은 당신이 알아볼 수 있는 것이 아니다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 책 속의 술식은 당신이 알아볼 수 있는 것이 아니다.
+[GAME] 갓 소환된 화염 정령에게 「숫돌 가루」을(를) 던졌다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 문제집을 끝까지 풀었다. 조금 똑똑해진 것 같다!
+[GAME] 책 속의 술식은 당신이 알아볼 수 있는 것이 아니다.
+[GAME] 카스텔라을(를) 얻었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 처치한 대지의 상급 정령의 기운이 남았다. 테이밍 캡슐을 던져 포획할 수 있다.
+[GAME] ++ 슬라임의 레벨이 12로 올랐다!
+[GAME] 능력치 변화: 체력 +6, 공격력 +23%, 정확성 +1, 회피 +2, 방어력 +0
+[GAME] ++ 슬라임이(가) 이제 「끈적한 점액」 기술을 배울 수 있다.
+[GAME] ++ 슬라임이(가) 이제 「방어막 두르기」 기술을 배울 수 있다.
+[GAME] 처치한 요정 여왕의 기운이 남았다. 테이밍 캡슐을 던져 포획할 수 있다.
+[GAME] ++ 슬라임의 레벨이 13로 올랐다!
+[GAME] 능력치 변화: 체력 +6, 공격력 +23%, 정확성 +2, 회피 +1, 방어력 +1
+[GAME] ++ 흡혈 군주의 레벨이 16로 올랐다!
+[GAME] 능력치 변화: 체력 +1, 공격력 +41%, 정확성 +2, 회피 +2, 방어력 +1
+[GAME] ++ 흡혈 군주이(가) 이제 「생명 흡수」 기술을 배울 수 있다.
+[GAME] ++ 붉은 고룡의 레벨이 14로 올랐다!
+[GAME] 능력치 변화: 체력 +879, 공격력 +41%, 정확성 +1, 회피 +1, 방어력 +1
+[GAME] 당신은 요정 여왕을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 은행꼬치을(를) 얻었다.
+[GAME] 코인을(를) 얻었다.
+[GAME] ** 연약해진 느낌이 들었다!
+[GAME] 책 속의 술식은 당신이 알아볼 수 있는 것이 아니다.
+[GAME] 폭신하다! ...목이 멘다.
+[GAME] ** 당신은 마비되었다!
+[GAME] 처치한 샐러맨더의 기운이 남았다. 테이밍 캡슐을 던져 포획할 수 있다.
+[GAME] ++ 붉은 고룡의 레벨이 15로 올랐다!
+[GAME] 능력치 변화: 체력 +923, 공격력 +41%, 정확성 +1, 회피 +1, 방어력 +1
+[GAME] ++ 기술 칸이 4칸으로 늘어났다!
+[GAME] ++ 강철 갑주 놀의 레벨이 18로 올랐다!
+[GAME] 능력치 변화: 체력 +103, 공격력 +42%, 정확성 +1, 회피 +1, 방어력 +1
+[GAME] ++ 강철 갑주 놀이(가) 이제 「광폭화」 기술을 배울 수 있다.
+[GAME] 당신은 샐러맨더을(를) 쓰러뜨렸다.
+[GAME] 당신은 깊은 마법의 잠에 빠졌다.
+[GAME] ++ 당신은 생기있고 건강한 기분으로 깨어났다.
+[GAME] 쌉싸름하고 쫀득하다. 속이 편안해진다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 와삭! 스콘 부스러기가 사방으로 흩어졌다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 처치한 철벽 기사 바르칸의 기운이 남았다. 테이밍 캡슐을 던져 포획할 수 있다.
+[GAME] @@ 배지 획득: 초보 몬스터 사냥꾼
+[GAME] ++ 슬라임의 레벨이 14로 올랐다!
+[GAME] 능력치 변화: 체력 +7, 공격력 +23%, 정확성 +1, 회피 +1, 방어력 +0
+[GAME] ++ 슬라임이(가) 이제 「저주 기운」 기술을 배울 수 있다.
+[GAME] 당신은 철벽 기사 바르칸을(를) 쓰러뜨렸다.
+[GAME] ** 그곳에는 쓰러진 기운이 없다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 주술에 걸렸다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] @@ 던전의 5층으로 돌아왔다.
+[GAME] -- 쥐 대왕: "짐은 자고 있지 않았다!" 
+[GAME] -- 쥐 대왕: "뭐지? 짐은 이 황당한 일을 지켜볼 시간이 없다. 내 왕국은 그냥 돌아가지 않는단 말이다!" 
+[GAME] 쌉싸름하고 쫀득하다. 속이 편안해진다.
+[GAME] ** 당신은 그곳으로 순간이동할 수 없다.
+[GAME] -- 쥐 대왕: "뭐지? 짐은 이 황당한 일을 지켜볼 시간이 없다. 내 왕국은 그냥 돌아가지 않는단 말이다!" 
+[GAME] -- 쥐 대왕: "뭐지? 짐은 이 황당한 일을 지켜볼 시간이 없다. 내 왕국은 그냥 돌아가지 않는단 말이다!" 
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 쌉싸름하고 쫀득하다. 속이 편안해진다.
+[GAME] -- 쥐 대왕: "뭐지? 짐은 이 황당한 일을 지켜볼 시간이 없다. 내 왕국은 그냥 돌아가지 않는단 말이다!" 
+[GAME] -- 쥐 대왕: "뭐지? 짐은 이 황당한 일을 지켜볼 시간이 없다. 내 왕국은 그냥 돌아가지 않는단 말이다!" 
+[GAME] ** 당신은 그곳으로 순간이동할 수 없다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] -- 쥐 대왕: "뭐지? 짐은 이 황당한 일을 지켜볼 시간이 없다. 내 왕국은 그냥 돌아가지 않는단 말이다!" 
+[GAME] -- 쥐 대왕: "뭐지? 짐은 이 황당한 일을 지켜볼 시간이 없다. 내 왕국은 그냥 돌아가지 않는단 말이다!" 
+[GAME] -- 쥐 대왕: "뭐지? 짐은 이 황당한 일을 지켜볼 시간이 없다. 내 왕국은 그냥 돌아가지 않는단 말이다!" 
+[GAME] -- 쥐 대왕: "뭐지? 짐은 이 황당한 일을 지켜볼 시간이 없다. 내 왕국은 그냥 돌아가지 않는단 말이다!" 
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] @@ 배지 획득: 베테랑 인챈터
+[GAME] 앗 뜨거워! 사과 속은 용암 같다!
+[GAME] -- 쥐 대왕: "뭐지? 짐은 이 황당한 일을 지켜볼 시간이 없다. 내 왕국은 그냥 돌아가지 않는단 말이다!" 
+[GAME] -- 쥐 대왕: "뭐지? 짐은 이 황당한 일을 지켜볼 시간이 없다. 내 왕국은 그냥 돌아가지 않는단 말이다!" 
+[GAME] -- 쥐 대왕: "뭐지? 짐은 이 황당한 일을 지켜볼 시간이 없다. 내 왕국은 그냥 돌아가지 않는단 말이다!" 
+[GAME] ** 당신은 그곳으로 순간이동할 수 없다.
+[GAME] -- 쥐 대왕: "뭐지? 짐은 이 황당한 일을 지켜볼 시간이 없다. 내 왕국은 그냥 돌아가지 않는단 말이다!" 
+[GAME] -- 쥐 대왕: "뭐지? 짐은 이 황당한 일을 지켜볼 시간이 없다. 내 왕국은 그냥 돌아가지 않는단 말이다!" 
+[GAME] -- 쥐 대왕: "뭐지? 짐은 이 황당한 일을 지켜볼 시간이 없다. 내 왕국은 그냥 돌아가지 않는단 말이다!" 
+[GAME] 와삭! 스콘 부스러기가 사방으로 흩어졌다.
+[GAME] 금화을(를) 얻었다.
+[GAME] ** 당신은 무언가를 눈치챘다.
+[GAME] ** 당신의 몸이 녹고 있다!
+[GAME] -- 구: "꾸륵-꾸륵!" 
+[GAME] -- 구가 스스로의 몸집을 불리기 시작했다!
+[GAME] -- 구가 스스로의 몸집을 불리기 시작했다!
+[GAME] ** 이 무기는 에너지를 모아 뜨거워지고 있습니다...
+[GAME] -- 구: "꾸르르륵!" 
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] -- 구가 스스로의 몸집을 불리기 시작했다!
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] ++ 흡혈 군주의 레벨이 17로 올랐다!
+[GAME] 능력치 변화: 체력 +1, 공격력 +41%, 정확성 +1, 회피 +1, 방어력 +0
+[GAME] @@ 배지 획득: 슬라임 수문장
+[GAME] -- 구: "꾸륵...꾸륵..." 
+[GAME] 당신은 구을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 움직일 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] -- 무기가 뜨겁습니다! 머지않아 폭발할 겁니다!
+[GAME] ** 포획할 수 있는 대상이 없다.
+[GAME] 당신은 이쑤시개로 콕콕 집어 먹었다!
+[GAME] @@ 배지 획득: 능숙한 미식가
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 피를 흘린다!
+[GAME] ** 포획할 수 있는 대상이 없다.
+[GAME] 처치한 폭풍 궁수 실피나의 기운이 남았다. 테이밍 캡슐을 던져 포획할 수 있다.
+[GAME] 당신은 폭풍 궁수 실피나을(를) 쓰러뜨렸다.
+[GAME] ** 이 무기는 에너지를 모아 뜨거워지고 있습니다...
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] -- 무기가 뜨겁습니다! 머지않아 폭발할 겁니다!
+[GAME] @@ 던전의 5층으로 돌아왔다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] 가죽 갑옷을(를) 얻었다.
+[GAME] 보글보글... 당신은 부대찌개를 국물까지 비웠다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 이 무기는 에너지를 모아 뜨거워지고 있습니다...
+[GAME] ** 당신의 몸이 녹고 있다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 포획할 수 있는 대상이 없다.
+[GAME] -- 무기가 뜨겁습니다! 머지않아 폭발할 겁니다!
+[GAME] ** 이 무기는 에너지를 모아 뜨거워지고 있습니다...
+[GAME] 부대찌개 밀키트을(를) 얻었다.
+[GAME] -- 무기가 뜨겁습니다! 머지않아 폭발할 겁니다!
+[GAME] ** 포획할 수 있는 대상이 없다.
+[GAME] ** 당신은 주술에 걸렸다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 희귀한 빙하 슬라임의 기운이 남았다! 기운이 사라지기 전에 테이밍 캡슐을 던져야 한다.
+[GAME] 당신은 빙하 슬라임을(를) 쓰러뜨렸다.
+[GAME] ++ 당신의 무기는 어둠 속에서 빛났다!
+[GAME] ++ 당신의 상처가 낫기 시작했다.
+[GAME] ** 당신은 움직일 수 없다!
+[GAME] 당신은 어떻게든 다른 존재들의 생각을 느낄 수 있게 되었다!
+[GAME] 당신은 어떻게든 다른 존재들의 생각을 느낄 수 있게 되었다!
+[GAME] 당신은 어떻게든 다른 존재들의 생각을 느낄 수 있게 되었다!
+[GAME] ** 당신의 몸이 녹고 있다!
+[GAME] ++ 당신의 상처가 낫기 시작했다.
+[GAME] ** 당신은 움직일 수 없다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 쌉쌀한 맛이 온몸을 일깨운다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 아직 체력이 너무 많아 포획할 수 없다.
+[GAME] 처치한 수정 위습의 기운이 남았다. 테이밍 캡슐을 던져 포획할 수 있다.
+[GAME] 당신은 수정 위습을(를) 쓰러뜨렸다.
+[GAME] ** 이 무기는 에너지를 모아 뜨거워지고 있습니다...
+[GAME] 당신은 치즈케이크의 뾰족한 끝부터 먹었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] @@ 던전의 5층으로 돌아왔다.
+[GAME] 가라, 빛의 동료!
+[GAME] ** 빛의 동료이(가) 쓰러져 테이밍 캡슐로 돌아갔다.
+[GAME] -- 쥐 대왕: "뭐지? 짐은 이 황당한 일을 지켜볼 시간이 없다. 내 왕국은 그냥 돌아가지 않는단 말이다!" 
+[GAME] -- 쥐 대왕: "뭐지? 짐은 이 황당한 일을 지켜볼 시간이 없다. 내 왕국은 그냥 돌아가지 않는단 말이다!" 
+[GAME] -- 쥐 대왕: "뭐지? 짐은 이 황당한 일을 지켜볼 시간이 없다. 내 왕국은 그냥 돌아가지 않는단 말이다!" 
+[GAME] -- 쥐 대왕: "뭐지? 짐은 이 황당한 일을 지켜볼 시간이 없다. 내 왕국은 그냥 돌아가지 않는단 말이다!" 
+[GAME] -- 쥐 대왕: "뭐지? 짐은 이 황당한 일을 지켜볼 시간이 없다. 내 왕국은 그냥 돌아가지 않는단 말이다!" 
+[GAME] 쌉싸름하고 쫀득하다. 속이 편안해진다.
+[GAME] 쌉싸름하고 쫀득하다. 속이 편안해진다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] -- 무기가 뜨겁습니다! 머지않아 폭발할 겁니다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] 귀신들린 장도을(를) 얻었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] @@ 배지 획득: 승리!
+[GAME] @@ 배지 획득: 브론즈 챔피언
+AP 판 3 GAMBLER 어나더 도전 800
+[GAME] @@ 당신은 던전의 25층으로 올라왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 베테랑 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 마스터 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 최고의 탐험가
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 당신의 방어구가 변화함에 따라, 왕관은 밝게 빛나다가 산산조각나 버렸다!
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] 행운 칩 1개를 돌려받았다.
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] 행운 칩 1개를 돌려받았다.
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] @@ 배지 해금: 초보 보물 사냥꾼 (한 판에 250골드 획득)
+[GAME] ++ 5성 획득: 역 잭팟 +2
+[GAME] 행운 칩 6개를 돌려받았다.
+[GAME] 3성 아이템 9개를 얻었다.
+[GAME] 행운 칩 2개를 돌려받았다.
+[GAME] 3성 아이템 10개를 얻었다.
+[GAME] 행운 칩 2개를 돌려받았다.
+[GAME] 3성 아이템 10개를 얻었다.
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] 행운 칩 1개를 돌려받았다.
+[GAME] 3성 아이템 10개를 얻었다.
+[GAME] 행운 칩 3개를 돌려받았다.
+[GAME] 3성 아이템 10개를 얻었다.
+[GAME] 행운 칩 2개를 돌려받았다.
+[GAME] 3성 아이템 10개를 얻었다.
+[GAME] 행운 칩 2개를 돌려받았다.
+[GAME] 3성 아이템 10개를 얻었다.
+[GAME] ++ 5성 획득: 역 잭팟 +2
+[GAME] 행운 칩 2개를 돌려받았다.
+[GAME] 3성 아이템 9개를 얻었다.
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] @@ 던전의 13층으로 돌아왔다.
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] 장도리을(를) 얻었다.
+[GAME] 앗 뜨거워! 사과 속은 용암 같다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] @@ 배지 해금: 능숙한 보물 사냥꾼 (한 판에 1000골드 획득)
+[GAME] @@ 던전의 13층으로 돌아왔다.
+[GAME] 물의 정령왕이 원래의 세계로 돌아갔다.
+[GAME] @@ 배지 획득: 베테랑 인챈터
+[GAME] ** 당신은 중독되었다!
+[GAME] 행운 칩 4개를 돌려받았다.
+[GAME] 3성 아이템 10개를 얻었다.
+[GAME] 당신은 맹독 코카트리스을(를) 쓰러뜨렸다.
+[GAME] 물의 정령이 장비를 떠나 자연으로 돌아갔다.
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] 숨겨진 섬광 함정이(가) 발동했다!
+[GAME] ** 당신은 피를 흘린다!
+[GAME] ** 당신의 눈이 멀었다!
+[GAME] ** 당신은 불구가 되었다!
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] ++ 마스터의 장비 가방을(를) 획득했다!
+[GAME] @@ 던전의 13층으로 돌아왔다.
+AP BUG 저장 어긋남 | 이어 하기 가방 EyeOfNewt
+   뜻 앞 [야를 좁게 만드는 대신 사물을 다른 방식으로 볼 수 있게 해 줍니다.  일반적으로 이 장신구는 당신의 시야 범위를 _12.5%_만큼 줄이지만, 주변 _2_타일 내에 있는 모든 적들에 대한 심안 효과를 제공합니다.] 뒤 [야를 좁게 만드는 대신 사물을 다른 방식으로 볼 수 있게 해 줍니다.  이 장신구는 현재 강화 수치에서 당신의 시야 범위를 _12.5%_만큼 줄이지만, 주변 _2_타일 내에 있는 모든 적들에 대한 심안 효과를 제공합니다.]
+   층 13/8 SanctuaryBossLevel 도전 800 영웅 GAMBLER(어나더)/EDGE_GAMBLER/SmokeBomb lv30 HP108/165 ready=true
+   앞 동작
+      단추 WndBag > BagTab
+      창 WndBag [판매할 아이템을 선택하세요 ¶ ]
+      단추 WndBag > BagTab
+      창 WndBag [판매할 아이템을 선택하세요 ¶ ]
+      단추 WndBag > InventorySlot PotionOfCorrosiveGas
+      창 WndTradeItem [신비로운 호박색 물약 ¶ 이 둥근 물병은 거칠고 알록달록한 액체를 담고 있습니다. 이 곳과는 어울리지 않는 ]
+      단추 WndTradeItem > 판매 가격 50g
+      창 WndBag [판매할 아이템을 선택하세요 ¶ ]
+      단추 WndBag > InventorySlot Tangerine
+      창 WndTradeItem [귤 x4 ¶ 껍질이 얇은 귤입니다. 하나만 먹으려다 보면 어느새 손끝이 노래져 있습니다.  재빨리 먹을 수 ]
+      단추 WndTradeItem > 모두 판매 가격 36g
+      창 WndBag [판매할 아이템을 선택하세요 ¶ ]
+      뒤로 WndBag
+      창 WndGacha [행운의 뽑기 ¶ 5 ¶ 픽업 ¶ 이차원 도서관 ¶ 5성 전용 장비 _첫 장의 레이피어_ 확률 UP! ¶ 픽업]
+      단추 WndGacha > 확률 정보
+      창 WndGachaInfo [엔드리스 카지노 확률 정보 ¶ 확률 ¶ _6성:_ 0.4% _5성:_ 3.1% _3성:_ 96.5%  극한의]
+      뒤로 WndGachaInfo
+      창 WndGacha [행운의 뽑기 ¶ 5 ¶ 픽업 ¶ 이차원 도서관 ¶ 5성 전용 장비 _첫 장의 레이피어_ 확률 UP! ¶ 픽업]
+      단추 WndGacha > 확률 정보
+      창 WndGachaInfo [엔드리스 카지노 확률 정보 ¶ 확률 ¶ _6성:_ 0.4% _5성:_ 3.1% _3성:_ 96.5%  극한의]
+      뒤로 WndGachaInfo
+      창 WndGacha [행운의 뽑기 ¶ 5 ¶ 픽업 ¶ 이차원 도서관 ¶ 5성 전용 장비 _첫 장의 레이피어_ 확률 UP! ¶ 픽업]
+      뒤로 WndGacha
+      저장하고 이어 하기
+AP    그림 bug1 저장 어긋남 | 이어 하기 가방 EyeOfNewt
+[GAME] 당신은 기름을 다루는 법을 모른다.
+[GAME] ** 당신은 피를 흘린다!
+[GAME] ** 당신의 눈이 멀었다!
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] 행운 칩 1개를 돌려받았다.
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] 행운 칩 1개를 돌려받았다.
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] 행운 칩 2개를 돌려받았다.
+[GAME] 3성 아이템 10개를 얻었다.
+[GAME] 3성 아이템 1개를 얻었다.
+[GAME] @@ 배지 해금: 점수 경쟁 풋내기 (5,000점 이상 획득한 채로 한 판을 끝냄)
+[GAME] -- 미늘창 기사에 의해 죽었습니다...
+AP 판 4 WARRIOR 도전 512
+[GAME] @@ 당신은 던전의 25층으로 올라왔다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 베테랑 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 마스터 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 최고의 탐험가
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 당신의 방어구가 변화함에 따라, 왕관은 밝게 빛나다가 산산조각나 버렸다!
+[GAME] @@ 배지 획득: 초보 인챈터
+[GAME] 당신은 기름을 다루는 법을 모른다.
+[GAME] 당신은 이쑤시개로 콕콕 집어 먹었다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] -- 갑옷이 당신을 고통스럽게 옥죄입니다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] @@ 던전의 11층으로 돌아왔다.
+[GAME] ** 이 층의 지형은 매우 위험해보인다.
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 당신은 듀라한을(를) 쓰러뜨렸다.
+[GAME] 작살을(를) 얻었다.
+[GAME] ** 당신은 약해진 기분이 든다!
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 공허 슬라임을(를) 쓰러뜨렸다.
+[GAME] 당신은 투구 슬라임을(를) 쓰러뜨렸다.
+[GAME] 작살을(를) 얻었다.
+[GAME] 숨겨진 폭발 함정이(가) 발동했다!
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] 물병이 깨지며 안에 든 액체가 무해하게 쏟아졌다.
+[GAME] 신비로운 이사즈 룬의 주문서을(를) 얻었다.
+[GAME] 감자칩을(를) 얻었다.
+[GAME] ++ 힘이 솟아난다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 당신은 기름을 다루는 법을 모른다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 기름을 다루는 법을 모른다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 이 과자는 쫀득하고 달콤했다!
+[GAME] 당신은 개구리 기사을(를) 쓰러뜨렸다.
+[GAME] 당신은 귤을 까서 한 조각씩 먹었다. 눈이 번쩍 뜨인다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 작살을(를) 얻었다.
+[GAME] @@ 배지 획득: 초보 몬스터 사냥꾼
+[GAME] 당신은 슬라임을(를) 쓰러뜨렸다.
+[GAME] 당신은 슬라임 대왕을(를) 쓰러뜨렸다.
+[GAME] 당신은 망령을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 무언가를 눈치챘다.
+[GAME] 당신은 놀 척후병을(를) 쓰러뜨렸다.
+[GAME] 당신은 수정 대주술사을(를) 쓰러뜨렸다.
+[GAME] 당신은 가시 거북을(를) 쓰러뜨렸다.
+[GAME] 필중의 영약을(를) 얻었다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 당신은 기름을 다루는 법을 모른다.
+[GAME] ** 연약해진 느낌이 들었다!
+[GAME] ** 항마의 주문서에 불이 붙었다!
+[GAME] 당신은 버섯 기사을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 불구가 되었다!
+[GAME] 당신은 기름을 다루는 법을 모른다.
+[GAME] -- 손가락이 제멋대로 무기를 움켜쥐었다.
+[GAME] 숨겨진 폭발 함정이(가) 발동했다!
+[GAME] 당신은 코코아 가루에 사레들릴 뻔했다. 그래도 맛있다!
+[GAME] 당신은 흡혈 박쥐을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] 차원 균열 단검을(를) 얻었다.
+[GAME] 당신은 역병 쥐을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 입안에서 사르르 녹는다. 발이 바닥에서 떨어진다!
+[GAME] 맹독의 고대 룬 대검을(를) 얻었다.
+[GAME] ** 당신은 무언가를 눈치챘다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] @@ 던전의 11층으로 돌아왔다.
+[GAME] ** 이 층의 지형은 매우 위험해보인다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 연약해진 느낌이 들었다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 미명초의 씨앗을(를) 얻었다.
+[GAME] 금화을(를) 얻었다.
+[GAME] ++ ...번개 맛? 손끝이 찌릿하다!
+[GAME] 당신은 눈을 감고 젤리빈 하나를 골랐다...
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 움직일 수 없다!
+[GAME] 썩은열매의 씨앗을(를) 얻었다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] 썩은열매의 씨앗을(를) 얻었다.
+[GAME] 당신은 미치광이 도둑을(를) 쓰러뜨렸다.
+[GAME] 당신은 꼬마 트렌트을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 중독되었다!
+[GAME] 당신은 포식 슬라임을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 주술사을(를) 쓰러뜨렸다.
+[GAME] 당신은 흡혈귀 백작부인을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 펜리르을(를) 쓰러뜨렸다.
+[GAME] 정화 다트을(를) 얻었다.
+[GAME] 당신은 기름을 다루는 법을 모른다.
+[GAME] ** 당신은 중독되었다!
+[GAME] 당신은 기름을 다루는 법을 모른다.
+[GAME] ** 당신은 움직일 수 없다!
+[GAME] 당신은 슬라임을(를) 쓰러뜨렸다.
+[GAME] 당신은 기름을 다루는 법을 모른다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 숟가락을 넣을 때마다 새로운 맛이 난다!
+[GAME] 아삭! 양상추가 아직 살아 있다.
+[GAME] @@ 배지 획득: 초보 미식가
+[GAME] 반 엔트로피의 영웅의 에테르 드레스을(를) 얻었다.
+[GAME] 당신은 국물을 두 번 더 받아 마셨다. 언 손이 풀린다.
+[GAME] ** 당신은 중독되었다!
+[GAME] 당신은 바위 정령을(를) 쓰러뜨렸다.
+[GAME] 당신은 기름을 다루는 법을 모른다.
+[GAME] 귤을(를) 얻었다.
+[GAME] 당신은 놀 궁수을(를) 쓰러뜨렸다.
+[LWJGL] GLFW_FORMAT_UNAVAILABLE error
+	Description : X11: Failed to convert selection to string
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwGetClipboardString(GLFW.java:4763)
+		org.lwjgl.glfw.GLFW.glfwGetClipboardString(GLFW.java:4790)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.getContents(Lwjgl3Clipboard.java:35)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.hasContents(Lwjgl3Clipboard.java:29)
+		com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput.<init>(WndTextInput.java:165)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton$1.<init>(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.addNote(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.customNote(ItemJournalButton.java:76)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.onClick(ItemJournalButton.java:49)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+		java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+		java.base/java.lang.reflect.Method.invoke(Method.java:569)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.press(AutoPlay.java:2074)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.window(Fuzz.java:276)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.fuzz(Fuzz.java:180)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.tick(Fuzz.java:156)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:174)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.main(Fuzz.java:63)
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 여왕거미을(를) 쓰러뜨렸다.
+[GAME] 당신은 기름을 다루는 법을 모른다.
+[GAME] @@ 배지 획득: 능숙한 인챈터
+[GAME] 당신은 기름을 다루는 법을 모른다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 용 숭배 무녀을(를) 쓰러뜨렸다.
+[GAME] ++ 화염 부적이(가) 불타 없어지며 당신을 보호했다!
+[GAME] 당신은 바위 정령을(를) 쓰러뜨렸다.
+[GAME] ++ 벌꿀 맛이다! 기분이 좋아진다.
+[GAME] 당신은 눈을 감고 젤리빈 하나를 골랐다...
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 아삭! 양상추가 아직 살아 있다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ++ 포도 맛이다! 말랑한 기운이 몸을 감싼다.
+[GAME] 당신은 눈을 감고 젤리빈 하나를 골랐다...
+[GAME] 아삭! 양상추가 아직 살아 있다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] 채찍을(를) 얻었다.
+[GAME] 숨겨진 쇠덫 함정이(가) 발동했다!
+[GAME] ** 당신은 피를 흘린다!
+[GAME] ** 당신은 불구가 되었다!
+[GAME] 당신은 귤을 까서 한 조각씩 먹었다. 눈이 번쩍 뜨인다!
+[GAME] 당신은 켄타우로스 궁수을(를) 쓰러뜨렸다.
+[GAME] ** 리퍼 악마가 도약하려고 한다!
+[GAME] ** 이곳에서는 카드를 사용할 수 없다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] 당신은 기름을 다루는 법을 모른다.
+[GAME] 새콤하다! 눈꺼풀이 가벼워졌다.
+[GAME] 당신은 리퍼 악마을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 이곳에서는 카드를 사용할 수 없다.
+[GAME] 당신은 엘프 궁수을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 DM-150을(를) 쓰러뜨렸다.
+[GAME] 벨벳 주머니을(를) 얻었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 끔찍하게 쓰다! 하지만 몸은 나아진 것 같다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] @@ 던전의 11층으로 돌아왔다.
+[GAME] ** 이 층의 지형은 매우 위험해보인다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] 아삭! 양상추가 아직 살아 있다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 그 적에게 매혹되어 있어 공격할 수 없다.
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] ** 당신은 그 적에게 매혹되어 있어 공격할 수 없다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 그 적에게 매혹되어 있어 공격할 수 없다.
+[GAME] ** 당신은 그 적에게 매혹되어 있어 공격할 수 없다.
+[GAME] ** 당신은 그 적에게 매혹되어 있어 공격할 수 없다.
+[GAME] ** 당신은 약해진 기분이 든다!
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] 역 잭팟 ·4돌을(를) 얻었다.
+[GAME] ** 연약해진 느낌이 들었다!
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] ** 당신은 불구가 되었다!
+[GAME] 당신은 리자드맨을(를) 쓰러뜨렸다.
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 개구리 기사을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 이곳에서는 카드를 사용할 수 없다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 기름을 다루는 법을 모른다.
+[GAME] 당신은 기름을 다루는 법을 모른다.
+[GAME] 이 음식은 매우 든든했다!
+[GAME] @@ 배지 획득: 능숙한 미식가
+[GAME] ** 이곳에서는 카드를 사용할 수 없다.
+[GAME] ** 당신은 불구가 되었다!
+[GAME] ** 장비가 약해진 느낌을 받았다!
+[GAME] @@ 배지 해금: 능숙한 몬스터 사냥꾼 (한 판에 적 50마리 처치)
+[GAME] 당신은 드워프 흑마법사을(를) 쓰러뜨렸다.
+[GAME] 당신은 기름을 다루는 법을 모른다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 이 상자는 미믹이다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** DM-201이 부식성 수류탄을 던졌다!
+[GAME] ** 이곳에서는 카드를 사용할 수 없다.
+[GAME] 벨벳 주머니을(를) 얻었다.
+[GAME] ** 이곳에서는 카드를 사용할 수 없다.
+[GAME] 이 음식은 매우 든든했다!
+[GAME] ** 여기 미믹이 있었다!
+[GAME] 당신은 기름을 다루는 법을 모른다.
+[GAME] @@ 던전의 11층으로 돌아왔다.
+[GAME] ** 이 층의 지형은 매우 위험해보인다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] 소형 비상식량을(를) 얻었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 금박 마카롱을(를) 얻었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 프레첼의 매듭을 이로 풀었다.
+[GAME] ** 이곳에서는 카드를 사용할 수 없다.
+[GAME] ** 광포화하기 위해서는 부러진 인장을 착용해야만 한다!
+[GAME] ** 광포화하기 위해서는 부러진 인장을 착용해야만 한다!
+[GAME] ** 이곳에서는 카드를 사용할 수 없다.
+[GAME] 당신은 프레첼의 매듭을 이로 풀었다.
+[GAME] ** 광포화하기 위해서는 부러진 인장을 착용해야만 한다!
+[GAME] ** 연약해진 느낌이 들었다!
+[GAME] ** 광포화하기 위해서는 부러진 인장을 착용해야만 한다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 기름을 다루는 법을 모른다.
+[GAME] ** 광포화하기 위해서는 부러진 인장을 착용해야만 한다!
+[GAME] ** 광포화하기 위해서는 부러진 인장을 착용해야만 한다!
+[GAME] 미늘창 기사은(는) 무릎을 꿇었다. 더 이상 싸울 수 없다.
+[GAME] 당신은 기름을 다루는 법을 모른다.
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] ** 광포화하기 위해서는 부러진 인장을 착용해야만 한다!
+[GAME] 당신은 흡혈 박쥐을(를) 쓰러뜨렸다.
+[GAME] 균열 투창을(를) 얻었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] ** 구울 놀이 쓰러졌지만, 아직 꿈틀거리고 있다...
+[GAME] 당신은 구울 놀을(를) 쓰러뜨렸다.
+[GAME] 미늘창 기사은(는) 귀환의 주문서를 읽고 성으로 돌아갔다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 중독되었다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 놀 군단장을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 이곳에서는 카드를 사용할 수 없다.
+[GAME] ++ 창을 든 놀이 당신을 노려보지만, 공격하려고 하지는 않습니다.
+[GAME] ** 이곳에서는 카드를 사용할 수 없다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 독성 정수의 영약을(를) 얻었다.
+[GAME] ** 광포화하기 위해서는 부러진 인장을 착용해야만 한다!
+[GAME] 당신은 투구 슬라임을(를) 쓰러뜨렸다.
+[GAME] ** 광포화하기 위해서는 부러진 인장을 착용해야만 한다!
+[GAME] ** 이곳에서는 카드를 사용할 수 없다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] 성서을(를) 얻었다.
+[GAME] 쇠뇌 기사은(는) 무릎을 꿇었다. 더 이상 싸울 수 없다.
+[GAME] -- 영혼 밑바닥에서 꿈틀대는 무언가가 느껴진다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] 재점화 엔진 대검을(를) 얻었다.
+[GAME] 당신은 검성 아스트레아을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 중독되었다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 기름을 다루는 법을 모른다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 숨겨진 서리 함정이(가) 발동했다!
+[GAME] 당신은 놀 주술사을(를) 쓰러뜨렸다.
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] ** 당신은 불구가 되었다!
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 당신은 파인애플을 손질했다. 껍질과 싸우는 것이 더 힘들었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 이곳에서는 카드를 사용할 수 없다.
+[GAME] 당신은 사령술사을(를) 쓰러뜨렸다.
+[GAME] 관객: "인형뽑기 한 판 해 볼까..."
+[GAME] 관객: "팝콘은 캐러멜이 진리죠."
+[GAME] 관객: "인형뽑기 한 판 해 볼까..."
+[GAME] 당신은 피의 주교을(를) 쓰러뜨렸다.
+[GAME] 관객: "누구 기다리는 중이에요."
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 관객: "누구 기다리는 중이에요."
+[GAME] 관객: "누구 기다리는 중이에요."
+[GAME] 금화 140개가 장치 속으로 사라졌다.
+[GAME] 관객: "팝콘은 캐러멜이 진리죠."
+[GAME] ** 이 장치를 다시 사용하려면 119턴이 더 필요하다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 기름을 다루는 법을 모른다.
+[GAME] 관객: "누구 기다리는 중이에요."
+[GAME] 관객: "인형뽑기 한 판 해 볼까..."
+[GAME] 관객: "팝콘은 캐러멜이 진리죠."
+[GAME] 관객: "팝콘은 캐러멜이 진리죠."
+[GAME] 관객: "팝콘은 캐러멜이 진리죠."
+[GAME] ** 이곳에서는 카드를 사용할 수 없다.
+[GAME] ** 이곳에서는 카드를 사용할 수 없다.
+[GAME] 현재 4개의 어두운 금 원석을 가지고 있다.
+[GAME] 황금 모래시계을(를) 얻었다.
+[GAME] ** 창을 든 놀이 당신을 공격하려고 합니다!
+[GAME] 맹독의 고대 룬 대검을(를) 얻었다.
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 미믹을(를) 쓰러뜨렸다.
+[GAME] 세븐 카운트을(를) 얻었다.
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] ** 연약해진 느낌이 들었다!
+[GAME] 당신은 놀 추방자을(를) 쓰러뜨렸다.
+[GAME] @@ 던전의 11층으로 돌아왔다.
+[GAME] ** 이 층의 지형은 매우 위험해보인다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] -- 유물이 당신에게 고통스럽게 달라붙었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 움직일 수 없다!
+[GAME] ** 이곳에서는 카드를 사용할 수 없다.
+[GAME] 당신은 슬라임을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 기름을 다루는 법을 모른다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 기름을 다루는 법을 모른다.
+[GAME] 당신은 수정 동굴 거미을(를) 쓰러뜨렸다.
+[GAME] 당신은 용암 슬라임을(를) 쓰러뜨렸다.
+[GAME] 당신은 기름을 다루는 법을 모른다.
+[GAME] @@ 던전의 11층으로 돌아왔다.
+[GAME] ** 이 층의 지형은 매우 위험해보인다.
+[GAME] 당신은 기름을 다루는 법을 모른다.
+[GAME] ** 이곳에서는 카드를 사용할 수 없다.
+[GAME] ** 이곳에서는 카드를 사용할 수 없다.
+[GAME] 당신은 수정 놀 주술사을(를) 쓰러뜨렸다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 물병이 깨지며 안에 든 액체가 무해하게 쏟아졌다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] -- 감옥 경비원: "이쪽으로 와라!" 
+[GAME] ** 당신은 불구가 되었다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 지옥불 혼합물이(가) 얼어붙었다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신은 약해진 기분이 든다!
+[GAME] 당신은 기름을 다루는 법을 모른다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 당신은 너겟을 소스에 푹 찍어 먹었다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 수정 흡혈 박쥐을(를) 쓰러뜨렸다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 이 장치를 다시 사용하려면 40턴이 더 필요하다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ++ 창을 든 놀이 당신을 노려보지만, 공격하려고 하지는 않습니다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 이 장치를 다시 사용하려면 38턴이 더 필요하다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ++ 피뢰 부적이(가) 불타 없어지며 당신을 보호했다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신의 눈이 멀었다!
+[GAME] ** 이 장치를 다시 사용하려면 36턴이 더 필요하다.
+[GAME] 당신은 전기 정령을(를) 쓰러뜨렸다.
+[GAME] ** 창을 든 놀이 당신을 공격하려고 합니다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 당신은 프리즘 박쥐을(를) 쓰러뜨렸다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 광포화하기 위해서는 부러진 인장을 착용해야만 한다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 광포화하기 위해서는 부러진 인장을 착용해야만 한다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 당신은 기름을 다루는 법을 모른다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 신호기가 당신의 현재 위치에 설정되었다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 이곳에서는 카드를 사용할 수 없다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 슈크림 붕어빵을(를) 얻었다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] @@ 던전의 11층으로 돌아왔다.
+[GAME] ** 이 층의 지형은 매우 위험해보인다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 광포화하기 위해서는 부러진 인장을 착용해야만 한다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] @@ 배지 해금: 베테랑 몬스터 사냥꾼 (한 판에 적 100마리 처치)
+[GAME] ** 이곳에서는 카드를 사용할 수 없다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 광포화하기 위해서는 부러진 인장을 착용해야만 한다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 광포화하기 위해서는 부러진 인장을 착용해야만 한다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 놀 경비병을(를) 쓰러뜨렸다.
+[GAME] 드워프 주화을(를) 얻었다.
+[GAME] ** 이곳에서는 카드를 사용할 수 없다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 쭉! 치즈가 팔 길이만큼 늘어났다!
+[GAME] ** 이곳에서는 카드를 사용할 수 없다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 이곳에서는 카드를 사용할 수 없다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] 당신은 폭풍 궁수 실피나을(를) 쓰러뜨렸다.
+[GAME] 찰칵! 작은 불꽃이 옮겨붙었다.
+[GAME] -- 상점 주인: "조심하세요! 마지막 경고입니다." 
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] @@ 배지 획득: 초보 보물 사냥꾼
+[GAME] 당신은 망령을(를) 쓰러뜨렸다.
+[GAME] ** 연약해진 느낌이 들었다!
+[GAME] @@ 배지 해금: 점수 경쟁 숙련자 (25,000점 이상 획득한 채로 한 판을 끝냄)
+[GAME] -- 비단뱀에 의해 죽었습니다...
+AP 판 5 CLERIC 도전 400
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 베테랑 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 마스터 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 최고의 탐험가
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 당신의 방어구가 변화함에 따라, 왕관은 밝게 빛나다가 산산조각나 버렸다!
+[GAME] @@ 배지 해금: 마스터 연구자 (일지에 320개의 항목 작성)
+[GAME] 당신은 주머니쥐을(를) 쓰러뜨렸다.
+[GAME] ** 해당 지역을 목표로 할 수 없다.
+[GAME] @@ 던전의 20층으로 돌아왔다.
+[GAME] -- 드워프 제왕: "무엄하도다! 네놈이 감히 누구한테 덤비는가!" 
+[GAME] ** 대상이 없다.
+[GAME] -- 드워프 제왕: "놈을 방해해라, 노예들아!" 
+[GAME] 곤봉을(를) 얻었다.
+[GAME] -- 드워프 제왕: "너희들의 정수가 필요하다, 노예들아!" 
+[GAME] ++ 당신의 성서가 더욱 강해졌다!
+[GAME] -- 드워프 제왕: "놈을 방해해라, 노예들아!" 
+AP END 시간 판 5 동작 2505 저장 12 한 일 {갑옷 BeastRide=1, 갑옷 HeroicLeap=1, 갑옷 SmokeBomb=1, 갑옷 Trinity=1, 걸음=133, 공격·말 걸기=805, 빠른 기술 Berserk=14, 빠른 기술 LuckyChips=16, 쉼=87, 아이템 동작=769, 옮겨 섬=91, 이동=6, 작게 맞춘 창 WndGacha 세로 2.75/3=121, 작게 맞춘 창 WndGachaHistory 세로 2.75/3=22, 작게 맞춘 창 WndGachaInfo 세로 2.75/3=35, 작게 맞춘 창 WndGachaReveal 세로 2.75/3=31, 작게 맞춘 창 WndTamer 세로 2.75/3=8, 장면 AmuletScene=1, 저장=11, 전직 BERSERKER=1, 전직 EDGE_GAMBLER=1, 전직 PACKMASTER=1, 전직 PALADIN=1, 죽음=2, 줍기=50, 창 ClassArmor$1=5, 창 FragmentShift=1, 창 ItemJournalButton$1=1, 창 MenuPane$JournalButton$1=3, 창 Potion$2=1, 창 Potion$3=2, 창 RoyalKnight$2$1=2, 창 ScrollOfEnchantment$WndEnchantSelect=1, 창 ScrollOfMetamorphosis$WndMetamorphChoose=1, 창 ScrollOfMetamorphosis$WndMetamorphReplace=1, 창 Shopkeeper$3$1=3, 창 TippedDart$1=6, 창 Toolbar$1$1=6, 창 WndBag=248, 창 WndChallenges=10, 창 WndClericSpells=19, 창 WndGacha=121, 창 WndGachaHistory=22, 창 WndGachaInfo=35, 창 WndGachaReveal=31, 창 WndGame=3, 창 WndHero=125, 창 WndHeroInfo=17, 창 WndInfoBuff=24, 창 WndInfoCell=3, 창 WndInfoMob=2, 창 WndInfoSubclass=15, 창 WndInfoTalent=112, 창 WndJournal=5, 창 WndTamer=8, 창 WndTamer$6=1, 창 WndTamer$WndPartner=19, 창 WndTamer$WndPartner$14$1=1, 창 WndTamer$WndTeach=17, 창 WndTitledMessage=36, 창 WndTradeItem=79, 창 WndUseItem=12, 칸 고름=200, 화면 단추=145}
+   합 1 저장 어긋남 | 이어 하기 가방 EyeOfNewt
+AP BUG 교착 위험 | scene ↔ mobs
+   차례 스레드: scene을 쥐고 mobs
+        Group.add:104
+        GameScene.addMobSprite:1171
+        GameScene.add:1291
+        DemonSpawner.act:131
+        Actor.process:323
+        GameScene$3.run:975
+   그리는 스레드: mobs을 쥐고 scene
+        Group.addToFront:129
+        GameScene.showBanner:1252
+        GameScene.bossSlain:1753
+        YogFragment.die:923
+        Char.damage:1194
+        Mob.damage:1095
+        YogFragment.damage:248
+        Char.attack:549
+        Hero.attack:567
+        Char.attack:369
+        Hero.onAttackComplete:2756
+        CharSprite.onComplete:1019
+        HeroSprite.onComplete:405
+        MovieClip.updateAnimation:74

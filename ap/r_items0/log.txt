@@ -1,0 +1,2233 @@
+AP FUZZ items:0/6 씨앗 198038248 6.0분
+[Controllers] added manager for application, 1 managers active
+AP 이름 없는 아이템(건너뜀) HolyLance$HolyLanceVFX
+AP 이름 없는 아이템(건너뜀) GnollGeomancer$Boulder
+AP 그림 없는 몹(건너뜀) DirectableAlly
+AP 이름 없는 아이템(건너뜀) WandOfRegrowth$Dewcatcher$Seed
+AP 이름 없는 아이템(건너뜀) WandOfRegrowth$Seedpod$Seed
+AP 종류 아이템 669 몹 320 버프 421
+AP 판 1 WARRIOR 도전 256
+[GAME] @@ You descend to floor 1 of the dungeon.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge unlocked: Novice Adventurer (Reach level 6).
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge unlocked: Adept Adventurer (Reach level 12).
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge unlocked: Expert Adventurer (Reach level 18).
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge unlocked: Master Adventurer (Reach level 24).
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge unlocked: Grandmaster Adventurer (Reach level 30).
+[GAME] ++ The mask disintegrates as its power flows into you!
+[GAME] ++ The crown glows brightly and then disintegrates as your armor transforms!
+[GAME] @@ You return to floor 4 of the dungeon.
+[GAME] @@ Badge unlocked: Duelist Unlocked! (Unlock the Duelist by equipping a tier 2 or higher weapon with no strength penalty).
+[GAME] -- Your grip involuntarily tightens around the weapon.
+[GAME] You hear something die in the distance.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] @@ Badge unlocked: Novice Monster Hunter (Defeat 10 enemies in one game).
+[GAME] Only a Chip Shooter can use this.
+[GAME] Only a Chip Shooter can use this.
+[GAME] Only a Chip Shooter can use this.
+[GAME] Only a Chip Shooter can use this.
+[GAME] Only a Chip Shooter can use this.
+[GAME] Only a Chip Shooter can use this.
+[GAME] Only a Chip Shooter can use this.
+[GAME] @@ Badge unlocked: Novice Researcher (Fill in 40 catalog entries in your journal).
+[GAME] @@ Badge unlocked: Adept Monster Hunter (Defeat 50 enemies in one game).
+[GAME] ** Tools can only be thrown at allies.
+[GAME] ** Tools can only be thrown at allies.
+[GAME] You hear something die in the distance.
+[GAME] You hear something die in the distance.
+[GAME] You hear something die in the distance.
+[GAME] You hear something die in the distance.
+[GAME] You hear something die in the distance.
+[GAME] You hear something die in the distance.
+[GAME] ** Tools can only be thrown at allies.
+[GAME] ** Tools can only be thrown at allies.
+[GAME] You hear something die in the distance.
+[GAME] You hear something die in the distance.
+[GAME] You hear something die in the distance.
+[GAME] You hear something die in the distance.
+[GAME] You hear something die in the distance.
+[GAME] You hear something die in the distance.
+[GAME] -- Sad Ghost: "Good luck..." 
+[GAME] You hear something die in the distance.
+[GAME] You defeated stacked slime.
+[GAME] You hear something die in the distance.
+[GAME] You hear something die in the distance.
+[GAME] You hear something die in the distance.
+[GAME] You hear something die in the distance.
+[GAME] You hear something die in the distance.
+[GAME] You hear something die in the distance.
+[GAME] @@ Badge unlocked: Expert Monster Hunter (Defeat 100 enemies in one game).
+[GAME] You hear something die in the distance.
+[GAME] You hear something die in the distance.
+[GAME] You hear something die in the distance.
+[GAME] You hear something die in the distance.
+[GAME] You hear something die in the distance.
+[GAME] You hear something die in the distance.
+[GAME] You hear something die in the distance.
+[GAME] You hear something die in the distance.
+[GAME] ** The armor does not have enough charge to use its special power!
+[GAME] You hear something die in the distance.
+[GAME] You hear something die in the distance.
+[GAME] You hear something die in the distance.
+[GAME] You hear something die in the distance.
+[GAME] You hear something die in the distance.
+[GAME] You hear something die in the distance.
+[GAME] You picked up: tallow.
+[GAME] You hear something die in the distance.
+[GAME] You hear something die in the distance.
+[GAME] You hear something die in the distance.
+[GAME] You hear something die in the distance.
+[GAME] @@ Badge unlocked: Novice Enchanter (Acquire an item of level 3 or higher).
+[GAME] You hear something die in the distance.
+[GAME] @@ Badge unlocked: Expert Enchanter (Acquire an item of level 9 or higher).
+[GAME] You hear something die in the distance.
+[GAME] You hear something die in the distance.
+[GAME] You hear something die in the distance.
+[GAME] You hear something die in the distance.
+[GAME] You hear something die in the distance.
+[GAME] You hear something die in the distance.
+[GAME] ** Sylph is exhausted and returns to the spirit realm.
+[GAME] -- The armor constricts around you painfully.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] You defeated crystal DM-200.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] @@ Badge unlocked: Big Game Hunter (Fill in ten catalog entries for rare enemies in your journal).
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] You hear something die in the distance.
+[GAME] You hear something die in the distance.
+[GAME] You hear something die in the distance.
+[GAME] You hear something die in the distance.
+[GAME] @@ Badge unlocked: Adept Researcher (Fill in 80 catalog entries in your journal).
+[GAME] You hear something die in the distance.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] You hear something die in the distance.
+[GAME] You hear something die in the distance.
+[GAME] You hear something die in the distance.
+[GAME] You defeated kobold.
+[GAME] ** You can't remove a cursed item!
+[GAME] -- Royal Halberdier: "Shut your windows! Get the children inside! ...Come, then, monster!" 
+[GAME] ** You catch fire!
+[GAME] You hear something die in the distance.
+[GAME] ** You are paralysed!
+[GAME] You defeated cockatrice.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You catch fire!
+[GAME] You hear something die in the distance.
+[GAME] ** You are bleeding!
+[GAME] ** You can't remove a cursed item!
+[GAME] You defeated gnoll centurion.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ++ Your heroic armor's properties have been transferred!
+[GAME] ** You can't remove a cursed item!
+[GAME] ++ Your heroic armor's properties have been transferred!
+[GAME] You detach the seal from your armor.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ++ Your heroic armor's properties have been transferred!
+[GAME] ++ The exoskeleton whirs to life! The world stands still for 9 turns.
+[GAME] -- The artifact painfully binds itself to you.
+[GAME] ** You feel fragile!
+[GAME] ** The exoskeleton overheats! You are vulnerable for 9 turns and will take 59 damage over time.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] -- The artifact painfully binds itself to you.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] @@ You return to floor 4 of the dungeon.
+[GAME] ** You are bleeding!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] -- Convenience Store Clerk: "Watch it! I won't warn you again." 
+[GAME] -- The shopkeeper flees!
+[GAME] Sweet and mellow! You feel a surge of strength.
+[GAME] Sweet and mellow! You feel a surge of strength.
+[GAME] Sweet and mellow! You feel a surge of strength.
+[GAME] Sweet and mellow! You feel a surge of strength.
+[GAME] Sweet and mellow! You feel a surge of strength.
+[GAME] Sweet and mellow! You feel a surge of strength.
+[GAME] Sweet and mellow! You feel a surge of strength.
+[GAME] Sweet and mellow! You feel a surge of strength.
+[GAME] Sweet and mellow! You feel a surge of strength.
+[GAME] That food tasted delicious!
+[GAME] @@ Badge unlocked: Novice Gourmet (Eat food 10 times in one game).
+[GAME] That food tasted delicious!
+[GAME] That food tasted delicious!
+[GAME] That food tasted delicious!
+[GAME] That food was incredible!
+[GAME] That food was incredible!
+[GAME] You defeated gnoll scout.
+[GAME] That food was incredible!
+[GAME] That food was incredible!
+[GAME] That food was incredible!
+[GAME] That food was incredible!
+[GAME] That food was incredible!
+[GAME] @@ Badge unlocked: Adept Gourmet (Eat food 20 times in one game).
+[GAME] That food tasted ok.
+[GAME] That food tasted ok.
+[GAME] That food tasted ok.
+[GAME] That food tasted ok.
+[GAME] That food tasted ok.
+[GAME] Crunch! Juice runs down your chin.
+[GAME] Crunch! Juice runs down your chin.
+[GAME] Crunch! Juice runs down your chin.
+[GAME] Crunch! Juice runs down your chin.
+[GAME] Crunch! Juice runs down your chin.
+[GAME] @@ Badge unlocked: Expert Gourmet (Eat food 30 times in one game).
+[GAME] Crunch! Juice runs down your chin.
+[GAME] Chewy pearls shoot up the straw!
+[GAME] ++ You slurp up a whole mouthful of pearls! You feel a surge of energy.
+[GAME] Chewy pearls shoot up the straw!
+[GAME] Chewy pearls shoot up the straw!
+[GAME] Chewy pearls shoot up the straw!
+[GAME] Chewy pearls shoot up the straw!
+[GAME] Chewy pearls shoot up the straw!
+[GAME] ++ You slurp up a whole mouthful of pearls! You feel a surge of energy.
+[GAME] Chewy pearls shoot up the straw!
+[GAME] @@ You return to floor 4 of the dungeon.
+[GAME] A sweet rush of energy!
+[GAME] A sweet rush of energy!
+[GAME] @@ Badge unlocked: Master Gourmet (Eat food 40 times in one game).
+[GAME] A sweet rush of energy!
+[GAME] A sweet rush of energy!
+[GAME] A sweet rush of energy!
+[GAME] A sweet rush of energy!
+[GAME] You twirl the pasta around your fork. You forgot and threw away the pasta water.
+[GAME] You twirl the pasta around your fork. You forgot and threw away the pasta water.
+[GAME] You twirl the pasta around your fork. You forgot and threw away the pasta water.
+[GAME] ** You are bleeding!
+[GAME] You twirl the pasta around your fork. You forgot and threw away the pasta water.
+[GAME] You twirl the pasta around your fork. You forgot and threw away the pasta water.
+[GAME] You twirl the pasta around your fork. You forgot and threw away the pasta water.
+[GAME] @@ Badge unlocked: Grandmaster Gourmet (Eat food 50 times in one game).
+[GAME] ++ Success! The star comes out clean!
+[GAME] You hold your breath and start working around the star...
+[GAME] ** Crack! The star snaps in two... It is still sweet, at least.
+[GAME] You hold your breath and start working around the star...
+[GAME] ++ Success! The star comes out clean!
+[GAME] You hold your breath and start working around the star...
+[GAME] ** You are bleeding!
+[GAME] ** Crack! The star snaps in two... It is still sweet, at least.
+[GAME] You hold your breath and start working around the star...
+[GAME] ** Crack! The star snaps in two... It is still sweet, at least.
+[GAME] You hold your breath and start working around the star...
+[GAME] ++ Success! The star comes out clean!
+[GAME] You hold your breath and start working around the star...
+[GAME] ++ Success! The star comes out clean!
+[GAME] You hold your breath and start working around the star...
+[GAME] ** Crack! The star snaps in two... It is still sweet, at least.
+[GAME] You hold your breath and start working around the star...
+[GAME] You pop them one at a time. Your fingertips tingle.
+[GAME] You pop them one at a time. Your fingertips tingle.
+[GAME] You pop them one at a time. Your fingertips tingle.
+[GAME] You pop them one at a time. Your fingertips tingle.
+[GAME] You pop them one at a time. Your fingertips tingle.
+[GAME] You pop them one at a time. Your fingertips tingle.
+[GAME] You pop them one at a time. Your fingertips tingle.
+[GAME] The snappy sausage hits the spot!
+[GAME] @@ You return to floor 4 of the dungeon.
+[GAME] The snappy sausage hits the spot!
+[GAME] The snappy sausage hits the spot!
+[GAME] The snappy sausage hits the spot!
+[GAME] You defeated slime.
+[GAME] The snappy sausage hits the spot!
+[GAME] Spicy! So spicy! You feel like you could breathe fire!
+[GAME] Spicy! So spicy! You feel like you could breathe fire!
+[GAME] You crack an egg on your forehead and peel it.
+[GAME] ** You are bleeding!
+[GAME] You crack an egg on your forehead and peel it.
+[GAME] You crack an egg on your forehead and peel it.
+[GAME] You crack an egg on your forehead and peel it.
+[GAME] You crack an egg on your forehead and peel it.
+[GAME] You spear a little potato with a toothpick.
+[GAME] You defeated sewer crab.
+[GAME] You spear a little potato with a toothpick.
+[GAME] You spear a little potato with a toothpick.
+[GAME] You spear a little potato with a toothpick.
+[GAME] You spear a little potato with a toothpick.
+[GAME] Streeetch! The cheese goes on forever.
+[GAME] You defeated gnoll scout.
+[GAME] Streeetch! The cheese goes on forever.
+[GAME] Streeetch! The cheese goes on forever.
+[GAME] Streeetch! The cheese goes on forever.
+[GAME] The chill reaches your nose. You are wide awake!
+[GAME] The chill reaches your nose. You are wide awake!
+[GAME] The chill reaches your nose. You are wide awake!
+[GAME] The chill reaches your nose. You are wide awake!
+[GAME] You defeated slime.
+[GAME] The chill reaches your nose. You are wide awake!
+[GAME] You dunk the churro deep in the chocolate!
+[GAME] You dunk the churro deep in the chocolate!
+[GAME] @@ You return to floor 4 of the dungeon.
+[GAME] You dunk the churro deep in the chocolate!
+[GAME] You dunk the churro deep in the chocolate!
+[GAME] You dunk the churro deep in the chocolate!
+[GAME] You dunk the churro deep in the chocolate!
+[GAME] You ration the rice to match the very last slice of cutlet.
+[GAME] You ration the rice to match the very last slice of cutlet.
+[GAME] You ration the rice to match the very last slice of cutlet.
+[GAME] You ration the rice to match the very last slice of cutlet.
+[GAME] You ration the rice to match the very last slice of cutlet.
+[GAME] ** You are bleeding!
+[GAME] You ration the rice to match the very last slice of cutlet.
+[GAME] Crisp! And hot! You juggle the dumpling in your mouth.
+[GAME] Crisp! And hot! You juggle the dumpling in your mouth.
+[GAME] Crisp! And hot! You juggle the dumpling in your mouth.
+[GAME] Crisp! And hot! You juggle the dumpling in your mouth.
+[GAME] You play the corn like a harmonica.
+[GAME] You play the corn like a harmonica.
+[GAME] You play the corn like a harmonica.
+[GAME] You play the corn like a harmonica.
+[GAME] You play the corn like a harmonica.
+[GAME] You play the corn like a harmonica.
+[GAME] You bite off a corner. Your teeth ache!
+[GAME] You bite off a corner. Your teeth ache!
+[GAME] ** You are bleeding!
+[GAME] You defeated sewer crab.
+[GAME] You bite off a corner. Your teeth ache!
+[GAME] Sour! You squeeze your eyes shut and open them again.
+[GAME] Sour! You squeeze your eyes shut and open them again.
+[GAME] Sour! You squeeze your eyes shut and open them again.
+[GAME] Sour! You squeeze your eyes shut and open them again.
+[GAME] Sour! You squeeze your eyes shut and open them again.
+[GAME] Sour! You squeeze your eyes shut and open them again.
+[GAME] Sour! You squeeze your eyes shut and open them again.
+[GAME] ** You are bleeding!
+[GAME] You dip the mini gimbap in mustard sauce. It goes straight to your nose!
+[GAME] You dip the mini gimbap in mustard sauce. It goes straight to your nose!
+[GAME] You dip the mini gimbap in mustard sauce. It goes straight to your nose!
+[GAME] @@ You return to floor 4 of the dungeon.
+[GAME] You defeated sewer crab.
+[GAME] You dip the mini gimbap in mustard sauce. It goes straight to your nose!
+[GAME] You dip the mini gimbap in mustard sauce. It goes straight to your nose!
+[GAME] Nutty! The peanut crunches between your teeth.
+[GAME] ** You are bleeding!
+[GAME] Nutty! The peanut crunches between your teeth.
+[GAME] Nutty! The peanut crunches between your teeth.
+[GAME] Nutty! The peanut crunches between your teeth.
+[GAME] Slurp! You feel like you could breathe fire!
+[GAME] You defeated slime.
+[GAME] You dunk the seaweed roll in the red sauce.
+[GAME] You dunk the seaweed roll in the red sauce.
+[GAME] You dunk the seaweed roll in the red sauce.
+[GAME] You dunk the seaweed roll in the red sauce.
+[GAME] You dunk the seaweed roll in the red sauce.
+[GAME] Dry. But your muscles seem delighted!
+[GAME] Dry. But your muscles seem delighted!
+[GAME] Dry. But your muscles seem delighted!
+[GAME] You defeated gnoll scout.
+[GAME] Dry. But your muscles seem delighted!
+[GAME] Dry. But your muscles seem delighted!
+[GAME] Dry. But your muscles seem delighted!
+[GAME] Dry. But your muscles seem delighted!
+[GAME] It is nothing like the picture, but nothing beats it at three in the morning.
+[GAME] @@ You return to floor 4 of the dungeon.
+[GAME] It is nothing like the picture, but nothing beats it at three in the morning.
+[GAME] It is nothing like the picture, but nothing beats it at three in the morning.
+[GAME] You defeated sewer crab.
+[GAME] It is nothing like the picture, but nothing beats it at three in the morning.
+[GAME] You eat it all yourself, cap included. Brain freeze!
+[GAME] You eat it all yourself, cap included. Brain freeze!
+[GAME] You eat it all yourself, cap included. Brain freeze!
+[GAME] You eat it all yourself, cap included. Brain freeze!
+[GAME] You eat it all yourself, cap included. Brain freeze!
+[GAME] You eat it all yourself, cap included. Brain freeze!
+[GAME] You eat it all yourself, cap included. Brain freeze!
+[GAME] You eat it all yourself, cap included. Brain freeze!
+[GAME] Gulp. It is gone in a single sip.
+[GAME] Gulp. It is gone in a single sip.
+[GAME] You defeated slime.
+[GAME] A cool, tingling feeling loosens your muscles!
+[GAME] A cool, tingling feeling loosens your muscles!
+[GAME] A cool, tingling feeling loosens your muscles!
+[GAME] Crunch! Your fingers are salty.
+[GAME] Crunch! Your fingers are salty.
+[GAME] Crunch! Your fingers are salty.
+[GAME] Crunch! Your fingers are salty.
+[GAME] Crunch! Your fingers are salty.
+[GAME] Crisp outside, juicy inside. You give yourself a round of applause!
+[GAME] @@ You return to floor 4 of the dungeon.
+[GAME] Crisp outside, juicy inside. You give yourself a round of applause!
+[GAME] Crisp outside, juicy inside. You give yourself a round of applause!
+[GAME] Fwump! You open the umbrella. You feel like you could jump from anywhere.
+[GAME] Fwump! You open the umbrella. You feel like you could jump from anywhere.
+[GAME] Fwump! You open the umbrella. You feel like you could jump from anywhere.
+[GAME] Fwump! You open the umbrella. You feel like you could jump from anywhere.
+[GAME] Fwump! You open the umbrella. You feel like you could jump from anywhere.
+[GAME] You peel it and eat it segment by segment. Your eyes snap open!
+[GAME] You peel it and eat it segment by segment. Your eyes snap open!
+[GAME] You peel it and eat it segment by segment. Your eyes snap open!
+[GAME] ** You are bleeding!
+[GAME] You rack your brain and finish every page. You feel a little smarter!
+[GAME] You rack your brain and finish every page. You feel a little smarter!
+[GAME] @@ You return to floor 4 of the dungeon.
+[GAME] ** You are bleeding!
+[GAME] ++ You are now familiar enough with your weapon to identify it.
+[GAME] You rack your brain and finish every page. You feel a little smarter!
+[GAME] ++ You cannot grow stronger, but your experiences do give you a surge of power!
+[GAME] You rack your brain and finish every page. You feel a little smarter!
+[GAME] ++ You attach the hunter's fang to the worn shortsword.
+[GAME] You defeated slime.
+[GAME] ** This weapon already has that charm.
+[GAME] You defeated swarm of flies.
+[GAME] ** This weapon already has that charm.
+[GAME] You defeated slime.
+[GAME] That food tasted delicious!
+[GAME] That food tasted delicious!
+[GAME] That food tasted delicious!
+[GAME] That food tasted delicious!
+[GAME] That food tasted delicious!
+[GAME] ++ Strength surges through you!
+[GAME] That food tasted delicious!
+[GAME] ++ Strength surges through you!
+[GAME] That food tasted delicious!
+[GAME] ++ Strength surges through you!
+[GAME] That food tasted delicious!
+[GAME] ++ Strength surges through you!
+[GAME] That food tasted delicious!
+[GAME] ++ Strength surges through you!
+[GAME] That food tasted delicious!
+[GAME] ++ You attach the whetstone shard to the worn shortsword.
+[GAME] You defeated swarm of flies.
+[GAME] ** This weapon already has that charm.
+[GAME] ++ You attach the whetstone shard to the sacrificial greatsword.
+[GAME] You defeated sewer crab.
+[GAME] You defeated swarm of flies.
+[GAME] ** This weapon already has that charm.
+[GAME] You see your hands turn invisible!
+[GAME] You see your hands turn invisible!
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] You defeated sewer crab.
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] You see your hands turn invisible!
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] You see your hands turn invisible!
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] ++ Newfound strength surges through your body, you now have 27 strength!
+[GAME] @@ Badge unlocked: Grandmaster Bodybuilder (Reach 20 base points of strength).
+[GAME] ++ Newfound strength surges through your body, you now have 28 strength!
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] ++ Newfound strength surges through your body, you now have 29 strength!
+[GAME] ++ Newfound strength surges through your body, you now have 30 strength!
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] ++ Newfound strength surges through your body, you now have 31 strength!
+[GAME] ++ Newfound strength surges through your body, you now have 32 strength!
+[GAME] ++ Newfound strength surges through your body, you now have 33 strength!
+[GAME] ** You are paralysed!
+[GAME] ** You are paralysed!
+[GAME] ++ The coffin breaks apart in a cloud of black ash.
+[GAME] ** You are paralysed!
+[GAME] ** You are paralysed!
+[GAME] ** You are paralysed!
+[GAME] ** You are paralysed!
+[GAME] ** You are paralysed!
+[GAME] ** You are paralysed!
+[GAME] ** You are paralysed!
+[GAME] ** You are paralysed!
+[GAME] ** You are paralysed!
+[GAME] ** You are paralysed!
+[GAME] ** You are paralysed!
+[GAME] ** You are paralysed!
+[GAME] ** You are paralysed!
+[GAME] @@ You return to floor 4 of the dungeon.
+[GAME] ** You are paralysed!
+[GAME] @@ Badge unlocked: Master Monster Hunter (Defeat 250 enemies in one game).
+[GAME] ** You are paralysed!
+[GAME] ++ Your wounds begin to close.
+[GAME] ** You are paralysed!
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] ** You are paralysed!
+[GAME] ** You are paralysed!
+[GAME] ** You are paralysed!
+[GAME] ++ Your wounds begin to close.
+[GAME] ** You are paralysed!
+[GAME] ++ Your wounds begin to close.
+[GAME] ** Your equipment feels weaker!
+[GAME] ++ Your wounds begin to close.
+[GAME] ++ Your wounds begin to close.
+[GAME] ++ Your wounds begin to close.
+[GAME] ++ Your wounds begin to close.
+[GAME] ++ +2 Talent Points!
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] ** You are bleeding!
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] ++ +2 Talent Points!
+[GAME] You defeated dwarf warlock.
+[GAME] ++ +2 Talent Points!
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] You defeated sewer crab.
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] You defeated skeleton warrior.
+[GAME] You hear something die in the distance.
+[GAME] ** You are bleeding!
+[GAME] You defeated Barkan the Bulwark.
+[GAME] You defeated centaur archer.
+[GAME] ** You are charmed!
+[GAME] ** You are charmed!
+[GAME] ** You are charmed by that enemy and can't attack them.
+[GAME] ** You are charmed!
+[GAME] ** You are charmed by that enemy and can't attack them.
+[GAME] ** You are charmed by that enemy and can't attack them.
+[GAME] ** You are charmed!
+[GAME] ** You are charmed!
+[GAME] ** You are charmed!
+[GAME] ** You are charmed!
+[GAME] ** You are charmed by that enemy and can't attack them.
+[GAME] You defeated dragon priestess.
+[GAME] A surge of energy courses through your body, invigorating your wands!
+[GAME] -- Sad Ghost: "Good luck..." 
+[GAME] You hear something die in the distance.
+[GAME] A surge of energy courses through your body, invigorating your wands!
+[GAME] ** You are bleeding!
+[GAME] @@ You return to floor 4 of the dungeon.
+[GAME] ** You have unspent talent points!
+[GAME] You defeated drake whelp.
+[GAME] A surge of energy courses through your body, invigorating your wands!
+[GAME] A surge of energy courses through your body, invigorating your wands!
+[GAME] @@ Badge unlocked: Mage Unlocked! (Unlock the Mage by using a scroll of upgrade).
+[GAME] ** You catch fire!
+[GAME] ++ The scroll of upgrade weakens the curse on your item.
+[GAME] ** Scroll of recharging burns up!
+[GAME] ** Scroll of recharging burns up!
+AP 판 2 CLERIC 도전 256
+[GAME] @@ You descend to floor 1 of the dungeon.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Novice Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Adept Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Expert Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Master Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Grandmaster Adventurer.
+[GAME] ++ The mask disintegrates as its power flows into you!
+[GAME] ++ The crown glows brightly and then disintegrates as your armor transforms!
+[GAME] @@ You return to floor 4 of the dungeon.
+[GAME] @@ Badge endorsed: Novice Enchanter.
+[GAME] ** You are charmed!
+[GAME] ** You are charmed!
+[GAME] ** You are charmed!
+[GAME] ** You must choose a target.
+[GAME] ** You must choose a target.
+[GAME] ** You must choose a target.
+[GAME] -- Shopkeeper: "Watch it! I won't warn you again." 
+[GAME] @@ Badge endorsed: Novice Monster Hunter.
+[GAME] -- The shopkeeper flees!
+[GAME] @@ Badge unlocked: Expert Researcher (Fill in 160 catalog entries in your journal).
+[GAME] ** There is no trap there.
+[GAME] ** There is no trap there.
+[GAME] ** There is no trap there.
+[GAME] ** There is no trap there.
+[GAME] ** There is no trap there.
+[GAME] ** There is no trap there.
+[GAME] ** There is no trap there.
+[GAME] ** There is no trap there.
+[GAME] You defeated sewer crab.
+[GAME] @@ You return to floor 4 of the dungeon.
+[GAME] ** You have no summons out.
+[GAME] ** You have no summons out.
+[GAME] ** You have no summons out.
+[GAME] ** You have no summons out.
+[GAME] ** You have no summons out.
+[GAME] ** You have no summons out.
+AP BUG 묶음 설명 어긋남 | DimensionalSundial
+   뜻 앞 , the sundial seems to attract danger.  Typically this trinket will reduce the spawning rate of enemies by _5%_ during the daytime 뒤 , the sundial seems to attract danger.  At its current level, this trinket will reduce the spawning rate of enemies by _5%_ during
+   층 4/0 SewerLevel 도전 256 영웅 CLERIC/PALADIN/Trinity lv30 HP165/165 ready=true
+   앞 동작
+      아이템 ContractSeal UNEQUIP
+      장착 ContractSeal
+      바쁜 중에 칸 누름
+      누름 DragonNestMobs$BoneDragon@1111
+      누름 DragonNestMobs$BoneDragon@1111
+      아이템 ContractSeal +0 DIRECT
+      아이템 ContractSeal +0 UNEQUIP
+      아이템 ContractSeal EQUIP
+      누름 DragonNestMobs$BoneTail@1144
+      아이템 ContractSeal +0 DIRECT
+      아이템 ContractSeal +0 DIRECT
+      아이템 ContractSeal +0 UNEQUIP
+      아이템 ContractSeal +0 EQUIP
+      누름 DragonNestMobs$BoneTail@1144
+      아이템 ContractSeal +0 UNEQUIP
+      아이템 ContractSeal +0 EQUIP
+      누름 DragonNestMobs$BoneDragon@1111
+      바쁜 중에 칸 누름
+      누름 DragonNestMobs$BoneDragon@1111
+      누름 DragonNestMobs$BoneDragon@1111
+      아이템 ContractSeal +0 DIRECT
+      아이템 ContractSeal +0 DIRECT
+      아이템 ContractSeal +0 UNEQUIP
+      ── 아이템 DimensionalSundial
+AP    그림 bug1 묶음 설명 어긋남 | DimensionalSundial
+AP BUG 묶음 설명 어긋남 | DimensionalSundial
+   뜻 앞 , the sundial seems to attract danger.  Typically this trinket will reduce the spawning rate of enemies by _5%_ during the daytime 뒤 , the sundial seems to attract danger.  At its current level, this trinket will reduce the spawning rate of enemies by _5%_ during
+   층 4/0 SewerLevel 도전 256 영웅 CLERIC/PALADIN/Trinity lv30 HP165/165 ready=true
+   앞 동작
+      아이템 ContractSeal UNEQUIP
+      장착 ContractSeal
+      바쁜 중에 칸 누름
+      누름 DragonNestMobs$BoneDragon@1111
+      누름 DragonNestMobs$BoneDragon@1111
+      아이템 ContractSeal +0 DIRECT
+      아이템 ContractSeal +0 UNEQUIP
+      아이템 ContractSeal EQUIP
+      누름 DragonNestMobs$BoneTail@1144
+      아이템 ContractSeal +0 DIRECT
+      아이템 ContractSeal +0 DIRECT
+      아이템 ContractSeal +0 UNEQUIP
+      아이템 ContractSeal +0 EQUIP
+      누름 DragonNestMobs$BoneTail@1144
+      아이템 ContractSeal +0 UNEQUIP
+      아이템 ContractSeal +0 EQUIP
+      누름 DragonNestMobs$BoneDragon@1111
+      바쁜 중에 칸 누름
+      누름 DragonNestMobs$BoneDragon@1111
+      누름 DragonNestMobs$BoneDragon@1111
+      아이템 ContractSeal +0 DIRECT
+      아이템 ContractSeal +0 DIRECT
+      아이템 ContractSeal +0 UNEQUIP
+      ── 아이템 DimensionalSundial
+[GAME] You picked up: stone of detect magic.
+AP BUG 묶음 설명 어긋남 | ParchmentScrap
+   뜻 앞 eapons and armor found in the dungeon.  Typically this trinket will make enchantments and glyphs _2x_ as common, and curses on wea 뒤 eapons and armor found in the dungeon.  At its current level this trinket will make enchantments and glyphs _2x_ as common, and cu
+   층 4/0 SewerLevel 도전 256 영웅 CLERIC/PALADIN/Trinity lv30 HP165/165 ready=true
+   앞 동작
+      바쁜 중에 칸 누름
+      아이템 DimensionalSundial +0 THROW
+      누름 DragonNestMobs$BoneDragon@1111
+      누름 DragonNestMobs$BoneDragon@1111
+      바쁜 중에 칸 누름
+      누름 DragonNestMobs$BoneDragon@1111
+      아이템 DimensionalSundial +0 THROW
+      칸 고름 1012 RotLasher
+      아이템 DimensionalSundial +0 THROW
+      칸 고름 1007
+      바쁜 중에 칸 누름
+      누름 DragonNestMobs$BoneTail@1144
+      아이템 DimensionalSundial +0 DROP
+      누름 DragonNestMobs$BoneDragon@1111
+      누름 DragonNestMobs$BoneTail@1144
+      아이템 DimensionalSundial +0 THROW
+      칸 고름 1146
+      아이템 DimensionalSundial +0 THROW
+      누름 DragonNestMobs$BoneTail@1144
+      바쁜 중에 칸 누름
+      아이템 DimensionalSundial +0 THROW
+      칸 고름 -1
+      아이템 DimensionalSundial +0 THROW
+      ── 아이템 ParchmentScrap
+AP    그림 bug2 묶음 설명 어긋남 | ParchmentScrap
+AP BUG 묶음 설명 어긋남 | ParchmentScrap
+   뜻 앞 eapons and armor found in the dungeon.  Typically this trinket will make enchantments and glyphs _2x_ as common, and curses on wea 뒤 eapons and armor found in the dungeon.  At its current level this trinket will make enchantments and glyphs _2x_ as common, and cu
+   층 4/0 SewerLevel 도전 256 영웅 CLERIC/PALADIN/Trinity lv30 HP165/165 ready=true
+   앞 동작
+      바쁜 중에 칸 누름
+      아이템 DimensionalSundial +0 THROW
+      누름 DragonNestMobs$BoneDragon@1111
+      누름 DragonNestMobs$BoneDragon@1111
+      바쁜 중에 칸 누름
+      누름 DragonNestMobs$BoneDragon@1111
+      아이템 DimensionalSundial +0 THROW
+      칸 고름 1012 RotLasher
+      아이템 DimensionalSundial +0 THROW
+      칸 고름 1007
+      바쁜 중에 칸 누름
+      누름 DragonNestMobs$BoneTail@1144
+      아이템 DimensionalSundial +0 DROP
+      누름 DragonNestMobs$BoneDragon@1111
+      누름 DragonNestMobs$BoneTail@1144
+      아이템 DimensionalSundial +0 THROW
+      칸 고름 1146
+      아이템 DimensionalSundial +0 THROW
+      누름 DragonNestMobs$BoneTail@1144
+      바쁜 중에 칸 누름
+      아이템 DimensionalSundial +0 THROW
+      칸 고름 -1
+      아이템 DimensionalSundial +0 THROW
+      ── 아이템 ParchmentScrap
+AP BUG 묶음 설명 어긋남 | TrapMechanism
+   뜻 앞 o increasing your affinity towards it.  Typically this trinket will make _25%_ of unthemed floors become filled with either traps  뒤 o increasing your affinity towards it.  At its current level this trinket will make _25%_ of unthemed floors become filled with ei
+   층 4/0 SewerLevel 도전 256 영웅 CLERIC/PALADIN/Trinity lv30 HP165/165 ready=true
+   앞 동작
+      아이템 ParchmentScrap +0 THROW
+      바쁜 중에 칸 누름
+      누름 DragonNestMobs$BoneDragon@1111
+      누름 DragonNestMobs$BoneDragon@1111
+      누름 DragonNestMobs$BoneTail@1144
+      아이템 ParchmentScrap +0 THROW
+      칸 고름 1111 DragonNestMobs$BoneDragon
+      누름 DragonNestMobs$BoneDragon@1111
+      누름 DragonNestMobs$BoneDragon@1111
+      아이템 ParchmentScrap +0 DROP
+      누름 DragonNestMobs$BoneDragon@1111
+      누름 DragonNestMobs$BoneDragon@1111
+      바쁜 중에 칸 누름
+      누름 DragonNestMobs$BoneTail@1144
+      누름 DragonNestMobs$BoneDragon@1111
+      바쁜 중에 칸 누름
+      아이템 ParchmentScrap +0 THROW
+      칸 고름 1040
+      바쁜 중에 칸 누름
+      누름 DragonNestMobs$BoneDragon@1111
+      아이템 ParchmentScrap +0 THROW
+      칸 고름 1012 RotLasher
+      누름 DragonNestMobs$BoneTail@1144
+      ── 아이템 TrapMechanism
+AP    그림 bug3 묶음 설명 어긋남 | TrapMechanism
+AP BUG 묶음 설명 어긋남 | TrapMechanism
+   뜻 앞 o increasing your affinity towards it.  Typically this trinket will make _25%_ of unthemed floors become filled with either traps  뒤 o increasing your affinity towards it.  At its current level this trinket will make _25%_ of unthemed floors become filled with ei
+   층 4/0 SewerLevel 도전 256 영웅 CLERIC/PALADIN/Trinity lv30 HP165/165 ready=true
+   앞 동작
+      아이템 ParchmentScrap +0 THROW
+      바쁜 중에 칸 누름
+      누름 DragonNestMobs$BoneDragon@1111
+      누름 DragonNestMobs$BoneDragon@1111
+      누름 DragonNestMobs$BoneTail@1144
+      아이템 ParchmentScrap +0 THROW
+      칸 고름 1111 DragonNestMobs$BoneDragon
+      누름 DragonNestMobs$BoneDragon@1111
+      누름 DragonNestMobs$BoneDragon@1111
+      아이템 ParchmentScrap +0 DROP
+      누름 DragonNestMobs$BoneDragon@1111
+      누름 DragonNestMobs$BoneDragon@1111
+      바쁜 중에 칸 누름
+      누름 DragonNestMobs$BoneTail@1144
+      누름 DragonNestMobs$BoneDragon@1111
+      바쁜 중에 칸 누름
+      아이템 ParchmentScrap +0 THROW
+      칸 고름 1040
+      바쁜 중에 칸 누름
+      누름 DragonNestMobs$BoneDragon@1111
+      아이템 ParchmentScrap +0 THROW
+      칸 고름 1012 RotLasher
+      누름 DragonNestMobs$BoneTail@1144
+      ── 아이템 TrapMechanism
+[GAME] You defeated mushroom brawler.
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] You defeated caustic slime.
+[GAME] You defeated bone dragon wraith.
+[GAME] ** That catalyst is too far. It must be visible and within 3 tiles.
+[GAME] ++ A rock spirit dwells in the center of your forest wand. Its power now fills your bolts.
+[GAME] You release the rock spirit back to nature.
+[GAME] ** That catalyst is too far. It must be visible and within 3 tiles.
+[GAME] ** That catalyst is too far. It must be visible and within 3 tiles.
+[GAME] You defeated glacier slime.
+[GAME] ** That catalyst is too far. It must be visible and within 3 tiles.
+[GAME] ** That catalyst is too far. It must be visible and within 3 tiles.
+[GAME] @@ You return to floor 4 of the dungeon.
+[GAME] ** That catalyst is too far. It must be visible and within 3 tiles.
+[GAME] ++ A water spirit dwells in the center of your forest wand. Its power now fills your bolts.
+[GAME] ++ The earth spirit settles into a side slot of the forest wand.
+[GAME] ++ The rock spirit settles into a side slot of the forest wand.
+[GAME] ++ Your forest wand, brimming with spirits, swells into a bud. You can now _grow_ the wand.
+[GAME] You defeated sewer snake.
+[GAME] @@ Badge unlocked: Well Equipped (Fill in one catalog entry for every type of equipment item in your journal).
+[GAME] @@ Badge endorsed: Adept Enchanter.
+[GAME] You can't target yourself!
+[GAME] You defeated drake whelp.
+[GAME] @@ Badge endorsed: Expert Enchanter.
+[GAME] @@ The egg nest is destroyed!
+[GAME] You defeated egg nest.
+[GAME] You defeated drake whelp.
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] ** You are crippled!
+[GAME] ** Your equipment feels weaker!
+[GAME] @@ You return to floor 4 of the dungeon.
+[GAME] ** You sense a deadly presence.
+[GAME] ** Your equipment feels weaker!
+[GAME] ** You are crippled!
+[GAME] ** The ghoul gnoll falls... but it is still twitching.
+[GAME] ** The ghoul gnoll rises again!
+[GAME] ** You are crippled!
+[GAME] ** That chest is a mimic!
+[GAME] You defeated mimic.
+[GAME] ** You are crippled!
+[GAME] -- Your grip involuntarily tightens around the weapon.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You are crippled!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You are crippled!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You are crippled!
+[GAME] You defeated rot lasher.
+[GAME] ** You can't remove a cursed item!
+[GAME] You defeated sewer crab.
+[GAME] You defeated monolith golem.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] You defeated newborn fire elemental.
+[GAME] ** The frost oil on your weapon has worn off.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] @@ You return to floor 4 of the dungeon.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You can't remove a cursed item!
+[GAME] You defeated devouring slime.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] You defeated gnoll brute.
+[GAME] -- Guard Captain: "Get over here!" 
+[GAME] ** You are crippled!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] You defeated crystal gnoll brute.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] You defeated crystal gnoll brute.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] You defeated gnoll scout.
+[GAME] You detach the lucky feather from the Quill Dagger.
+[GAME] You detach the lucky feather from the Backwards Quill.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] You defeated slime.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] You defeated glacier slime.
+[GAME] ** You are bleeding!
+[GAME] @@ Badge endorsed: Adept Monster Hunter.
+[GAME] You defeated Fenrir.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You need to hold the bow first.
+[GAME] ** You can't remove a cursed item!
+[GAME] You defeated fairy queen.
+[GAME] ** You need to hold the bow first.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] You defeated ironclad spike turtle.
+[GAME] ** You can't remove a cursed item!
+[GAME] You defeated swarm of flies.
+[GAME] You defeated swarm of flies.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] You defeated swarm of flies.
+[GAME] @@ You return to floor 4 of the dungeon.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You sense a deadly presence.
+[GAME] You defeated Freya the Ice Princess.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] You defeated Silphina the Storm Archer.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] You defeated sewer crab.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] @@ Badge unlocked: Huntress Unlocked! (Unlock the Huntress by hitting enemies with thrown weapons 10 times in one game).
+[GAME] -- This thrown weapon is cursed!
+AP END 시간 판 2 동작 3030 저장 15 한 일 {갑옷 HeroicLeap=1, 갑옷 Trinity=1, 공격·말 걸기=852, 아이템 동작=878, 아이템 종류=108, 이동=2, 작게 맞춘 창 WndDeckCards 세로 2.75/3=4, 작게 맞춘 창 WndForestWand 세로 2.75/3=22, 저장=15, 전직 BERSERKER=1, 전직 PALADIN=1, 창 Armor$1=1, 창 ClassArmor$1=9, 창 ClockworkExoskeleton$1=1, 창 Ghost$3$1=1, 창 KindofMisc$1=10, 창 MeleeWeapon$1=8, 창 ModernClerk$3=5, 창 Potion$2=3, 창 Potion$3=12, 창 PotionOfDivineInspiration$1=4, 창 Wandmaker$3$1=1, 창 WndBag=140, 창 WndChips=9, 창 WndDeckCards=4, 창 WndForestWand=22, 창 WndModernShop=2, 창 WndQuest=172, 창 WndTitledMessage=8, 창 WndUpgrade=13, 칸 고름=313}
+   합 2 묶음 설명 어긋남 | DimensionalSundial
+   합 2 묶음 설명 어긋남 | ParchmentScrap
+   합 2 묶음 설명 어긋남 | TrapMechanism
+AP FUZZ items:0/6 씨앗 198038279 6.0분
+[Controllers] added manager for application, 1 managers active
+AP 이름 없는 아이템(건너뜀) HolyLance$HolyLanceVFX
+AP 이름 없는 아이템(건너뜀) GnollGeomancer$Boulder
+AP 그림 없는 몹(건너뜀) DirectableAlly
+AP 이름 없는 아이템(건너뜀) WandOfRegrowth$Dewcatcher$Seed
+AP 이름 없는 아이템(건너뜀) WandOfRegrowth$Seedpod$Seed
+AP 종류 아이템 669 몹 320 버프 421
+[GAME] @@ You return to floor 4 of the dungeon.
+[GAME] ** You sense a deadly presence.
+[GAME] @@ Badge unlocked: Huntress Unlocked! (Unlock the Huntress by hitting enemies with thrown weapons 10 times in one game).
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] You defeated slime.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] You defeated sewer crab.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] -- The crab blocks with its massive claw.
+[GAME] ** You catch fire!
+[GAME] -- Thank you... come find me...
+[GAME] You defeated slime.
+[GAME] You picked up: venomous glaive.
+[GAME] -- Sad Ghost: "Farewell, adventurer!" 
+AP 아이템 한 바퀴 끝
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] You defeated crystal armored brute.
+[GAME] You defeated shadow slime.
+[GAME] Only a Chip Shooter can use this.
+[GAME] Only a Chip Shooter can use this.
+[GAME] Only a Chip Shooter can use this.
+AP 판 2 TAMER 어나더 도전 128
+[GAME] @@ You descend to floor 1 of the dungeon.
+[GAME] ** You sense a deadly presence.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Novice Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ The taming capsule grew stronger! It can now hold 4 monsters.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Adept Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ The taming capsule grew stronger! It can now hold 5 monsters.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Expert Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ The taming capsule grew stronger! It can now hold 6 monsters.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Master Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Grandmaster Adventurer.
+[GAME] ++ The mask disintegrates as its power flows into you!
+[GAME] ++ The crown glows brightly and then disintegrates as your armor transforms!
+[GAME] ++ Your mastery of the grimoire grows! (mastery 1)
+[GAME] ++ Your mastery of the grimoire grows! (mastery 2)
+[GAME] ++ You read 8 summoning scrolls: 4-star x2 · 2-star x3 · 1-star x3
+[GAME] ++ fairy grew to level 8!
+[GAME] Stats: HP +34, damage +141%, accuracy +9, evasion +10, armor +4
+[GAME] ++ fairy can now learn "Fairy Dust".
+[GAME] ++ fairy can now learn "Petal Mend".
+[GAME] ++ fairy can now learn "Vigor".
+[GAME] ++ Skill slots increased to 3!
+[GAME] ++ fairy learned "Fairy Dust"!
+[GAME] ++ mushling grew to level 22!
+[GAME] Stats: HP +110, damage +391%, accuracy +27, evasion +23, armor +15
+[GAME] ++ mushling can now learn "Toxic Spore".
+[GAME] ++ mushling can now learn "Hard Cap".
+[GAME] ++ mushling can now learn "Spore Cloud".
+[GAME] ++ mushling can now learn "Mycelium".
+[GAME] ++ mushling can now learn "Vigor".
+[GAME] ++ mushling can now learn "Battle Sense".
+[GAME] ++ mushling can now learn "Steadfast".
+[GAME] ++ Skill slots increased to 5!
+[GAME] ++ mushling learned "Toxic Spore"!
+[GAME] ++ mushling learned "Spore Cloud"!
+[GAME] ++ mushling learned "Steadfast"!
+[GAME] ++ frog knight grew to level 20!
+[GAME] Stats: HP +102, damage +375%, accuracy +25, evasion +21, armor +14
+[GAME] ++ frog knight can now learn "Tongue Lash".
+[GAME] ++ frog knight can now learn "Lily Shield".
+[GAME] ++ frog knight can now learn "Frog Leap".
+[GAME] ++ frog knight can now learn "Knightly Riposte".
+[GAME] ++ frog knight can now learn "Vigor".
+[GAME] ++ frog knight can now learn "Battle Sense".
+[GAME] ++ frog knight can now learn "Steadfast".
+[GAME] ++ Skill slots increased to 4!
+[GAME] ++ frog knight learned "Lily Shield"!
+[GAME] ++ frog knight learned "Strength Drill"!
+[GAME] ++ frog knight learned "Steadfast"!
+[GAME] ++ frog knight learned "Battle Sense"!
+[GAME] ++ blue slime grew to level 8!
+[GAME] Stats: HP +36, damage +131%, accuracy +9, evasion +8, armor +5
+[GAME] ++ blue slime can now learn "Cool Touch".
+[GAME] ++ blue slime can now learn "Ice Film".
+[GAME] ++ blue slime can now learn "Vigor".
+[GAME] ++ Skill slots increased to 3!
+[GAME] ++ treant sapling grew to level 24!
+[GAME] Stats: HP +122, damage +434%, accuracy +29, evasion +24, armor +15
+[GAME] ++ treant sapling can now learn "Root Grab".
+[GAME] ++ treant sapling can now learn "Bark Skin".
+[GAME] ++ treant sapling can now learn "Sunbathe".
+[GAME] ++ treant sapling can now learn "Branch Sweep".
+[GAME] ++ treant sapling can now learn "Vigor".
+[GAME] ++ treant sapling can now learn "Battle Sense".
+[GAME] ++ treant sapling can now learn "Steadfast".
+[GAME] ++ Skill slots increased to 5!
+[GAME] ++ treant sapling learned "Sunbathe"!
+[GAME] ++ treant sapling learned "Root Grab"!
+[GAME] ++ siren grew to level 5!
+[GAME] Stats: HP +16, damage +76%, accuracy +5, evasion +3, armor +1
+[GAME] ++ siren can now learn "Luring Song".
+[GAME] ++ siren learned "Footwork"!
+[GAME] ++ mermaid grew to level 2!
+[GAME] Stats: HP +5, damage +23%, accuracy +1, evasion +1, armor +1
+[GAME] ++ mermaid learned "Mana Ward"!
+[GAME] @@ You return to floor 4 of the dungeon.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You sense a deadly presence.
+[GAME] Only a Chip Shooter can use this.
+[GAME] Only a Chip Shooter can use this.
+[GAME] Only a Chip Shooter can use this.
+[GAME] Only a Chip Shooter can use this.
+[GAME] Only a Chip Shooter can use this.
+[GAME] Only a Chip Shooter can use this.
+[GAME] Only a Chip Shooter can use this.
+[GAME] Only a Chip Shooter can use this.
+[GAME] Only a Chip Shooter can use this.
+[GAME] Only a Chip Shooter can use this.
+[GAME] ++ mushroom brawler grew to level 2!
+[GAME] Stats: HP +6, damage +20%, accuracy +1, evasion +1, armor +1
+[GAME] ++ mermaid grew to level 3!
+[GAME] Stats: HP +6, damage +23%, accuracy +2, evasion +1, armor +0
+[GAME] ++ mermaid can now learn "Ocean Mend".
+[GAME] ++ mushroom brawler grew to level 3!
+[GAME] Stats: HP +6, damage +20%, accuracy +2, evasion +1, armor +0
+[GAME] ++ mushroom brawler can now learn "Poison Punch".
+[GAME] You threw "Herbal Tonic" at yourself!
+[GAME] ** Tools can only be thrown at allies.
+[GAME] You defeated helmed slime.
+[GAME] ** Tools can only be thrown at allies.
+[GAME] ** Tools can only be thrown at allies.
+[GAME] ** Tools can only be thrown at allies.
+[GAME] ** Tools can only be thrown at allies.
+[GAME] ** Tools can only be thrown at allies.
+[GAME] ++ mermaid grew to level 4!
+[GAME] Stats: HP +6, damage +24%, accuracy +1, evasion +2, armor +1
+[GAME] You defeated minotaur.
+[GAME] ** Tools can only be thrown at allies.
+[GAME] ** Tools can only be thrown at allies.
+[GAME] ** Tools can only be thrown at allies.
+[GAME] ** Tools can only be thrown at allies.
+[GAME] ** You are poisoned!
+[GAME] ** You are poisoned!
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] You defeated greater earth spirit.
+[GAME] ++ mushroom brawler grew to level 4!
+[GAME] Stats: HP +6, damage +20%, accuracy +1, evasion +1, armor +1
+[GAME] ++ siren grew to level 6!
+[GAME] Stats: HP +5, damage +26%, accuracy +2, evasion +2, armor +1
+[GAME] ++ siren can now learn "Range Drill".
+[GAME] A hidden teleportation trap activates!
+[GAME] ** You feel weakened!
+[GAME] You defeated swarm of flies.
+[GAME] @@ Badge endorsed: Novice Monster Hunter.
+[GAME] You defeated swarm of flies.
+[GAME] ++ mermaid grew to level 5!
+[GAME] Stats: HP +5, damage +24%, accuracy +1, evasion +1, armor +0
+[GAME] -- The armor constricts around you painfully.
+[GAME] ++ Your heroic armor's properties have been transferred!
+[GAME] ** You feel weakened!
+[GAME] ** The armor does not have enough charge to use its special power!
+[GAME] ++ mushroom brawler grew to level 5!
+[GAME] Stats: HP +6, damage +19%, accuracy +1, evasion +1, armor +1
+[GAME] You defeated swarm of flies.
+[GAME] -- The armor constricts around you painfully.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** The armor does not have enough charge to use its special power!
+[GAME] ** You can't remove a cursed item!
+[GAME] You defeated swarm of flies.
+[GAME] ** You can't remove a cursed item!
+[GAME] You defeated swarm of flies.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] @@ You return to floor 4 of the dungeon.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You feel weakened!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** That chest is a mimic!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] You defeated ironclad spike turtle.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ++ siren grew to level 7!
+[GAME] Stats: HP +5, damage +27%, accuracy +1, evasion +1, armor +0
+[GAME] You defeated venom cockatrice.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] @@ Badge endorsed: Expert Enchanter.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ++ Your heroic armor's properties have been transferred!
+[GAME] -- The armor constricts around you painfully.
+[GAME] ** The armor does not have enough charge to use its special power!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ++ mermaid grew to level 6!
+[GAME] Stats: HP +6, damage +25%, accuracy +2, evasion +2, armor +1
+[GAME] ++ mermaid can now learn "Vigor".
+[GAME] You defeated crystal mimic.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] -- The artifact painfully binds itself to you.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] You defeated steel-plated gnoll.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] -- The artifact painfully binds itself to you.
+[GAME] ** You can't remove a cursed item!
+[GAME] ++ mushroom brawler grew to level 6!
+[GAME] Stats: HP +5, damage +20%, accuracy +2, evasion +2, armor +1
+[GAME] ++ mushroom brawler can now learn "Vigor".
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** The spear-wielding gnoll moves to attack!
+[GAME] ++ fairy grew to level 9!
+[GAME] Stats: HP +5, damage +21%, accuracy +1, evasion +1, armor +0
+[GAME] ++ blue slime grew to level 9!
+[GAME] Stats: HP +6, damage +18%, accuracy +1, evasion +1, armor +0
+[GAME] @@ You return to floor 4 of the dungeon.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You are poisoned!
+[GAME] Sweet and mellow! You feel a surge of strength.
+[GAME] ** You are poisoned!
+[GAME] ** The spear-wielding gnoll moves to attack!
+[GAME] Sweet and mellow! You feel a surge of strength.
+[GAME] Sweet and mellow! You feel a surge of strength.
+[GAME] Sweet and mellow! You feel a surge of strength.
+[GAME] Sweet and mellow! You feel a surge of strength.
+[GAME] That food tasted delicious!
+[GAME] ** You are poisoned!
+[GAME] That food tasted delicious!
+[GAME] ++ siren grew to level 8!
+[GAME] Stats: HP +5, damage +28%, accuracy +2, evasion +2, armor +1
+[GAME] ++ siren can now learn "Siren Melody".
+[GAME] ++ Skill slots increased to 3!
+[GAME] ++ mermaid grew to level 7!
+[GAME] Stats: HP +6, damage +25%, accuracy +1, evasion +1, armor +0
+[GAME] You defeated sewer crab.
+[GAME] That food tasted delicious!
+[GAME] That food tasted delicious!
+[GAME] That food tasted delicious!
+[GAME] @@ Badge endorsed: Novice Gourmet.
+[GAME] That food was incredible!
+[GAME] ** You are poisoned!
+[GAME] That food was incredible!
+[GAME] That food was incredible!
+[GAME] ++ mushroom brawler grew to level 7!
+[GAME] Stats: HP +6, damage +20%, accuracy +1, evasion +1, armor +0
+[GAME] You defeated fungal sentry.
+[GAME] That food tasted ok.
+[GAME] That food tasted ok.
+[GAME] That food tasted ok.
+[GAME] That food tasted ok.
+[GAME] That food tasted ok.
+[GAME] You defeated sewer crab.
+[GAME] ** You are poisoned!
+[GAME] Crunch! Juice runs down your chin.
+[GAME] ** You are poisoned!
+[GAME] Crunch! Juice runs down your chin.
+[GAME] @@ Badge endorsed: Adept Gourmet.
+[GAME] Crunch! Juice runs down your chin.
+[GAME] Crunch! Juice runs down your chin.
+[GAME] You defeated gnoll scout.
+[GAME] ** You are poisoned!
+[GAME] Chewy pearls shoot up the straw!
+[GAME] ** You can't move!
+[GAME] ++ You slurp up a whole mouthful of pearls! You feel a surge of energy.
+[GAME] Chewy pearls shoot up the straw!
+[GAME] ** You are charmed!
+[GAME] ** You are charmed!
+[GAME] ** You are charmed!
+[GAME] ** You can't move!
+[GAME] ** You are charmed!
+[GAME] ** You catch fire!
+[GAME] Chewy pearls shoot up the straw!
+[GAME] @@ You return to floor 4 of the dungeon.
+[GAME] ** You sense a deadly presence.
+[GAME] Chewy pearls shoot up the straw!
+[GAME] You hear something die in the distance.
+[GAME] A sweet rush of energy!
+[GAME] A sweet rush of energy!
+[GAME] ++ mushroom brawler grew to level 8!
+[GAME] Stats: HP +6, damage +19%, accuracy +1, evasion +1, armor +1
+[GAME] ++ mushroom brawler can now learn "One-Two".
+[GAME] ++ Skill slots increased to 3!
+[GAME] ++ mermaid grew to level 8!
+[GAME] Stats: HP +5, damage +25%, accuracy +1, evasion +2, armor +1
+[GAME] ++ mermaid can now learn "Bubble Guard".
+[GAME] ++ Skill slots increased to 3!
+[GAME] A sweet rush of energy!
+[GAME] A sweet rush of energy!
+[GAME] @@ Badge endorsed: Expert Gourmet.
+[GAME] A sweet rush of energy!
+[GAME] A sweet rush of energy!
+[GAME] A sweet rush of energy!
+[GAME] You defeated swarm of flies.
+[GAME] A sweet rush of energy!
+[GAME] A sweet rush of energy!
+[GAME] You twirl the pasta around your fork. You forgot and threw away the pasta water.
+[GAME] You twirl the pasta around your fork. You forgot and threw away the pasta water.
+[GAME] ** You feel fragile!
+[GAME] ** You feel weakened!
+[GAME] You twirl the pasta around your fork. You forgot and threw away the pasta water.
+[GAME] ** You have been hexed!
+[GAME] You twirl the pasta around your fork. You forgot and threw away the pasta water.
+[GAME] ++ Success! The star comes out clean!
+[GAME] You hold your breath and start working around the star...
+[GAME] @@ Badge endorsed: Master Gourmet.
+[GAME] ** You feel weakened!
+[GAME] ** Crack! The star snaps in two... It is still sweet, at least.
+[GAME] You hold your breath and start working around the star...
+[GAME] ** Crack! The star snaps in two... It is still sweet, at least.
+[GAME] You hold your breath and start working around the star...
+[GAME] ** You sense a deadly presence.
+[GAME] ** Crack! The star snaps in two... It is still sweet, at least.
+[GAME] You hold your breath and start working around the star...
+[GAME] ++ Success! The star comes out clean!
+[GAME] You hold your breath and start working around the star...
+[GAME] @@ You return to floor 4 of the dungeon.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You are paralysed!
+[GAME] ** You are paralysed!
+[GAME] You pop them one at a time. Your fingertips tingle.
+[GAME] You pop them one at a time. Your fingertips tingle.
+[GAME] You pop them one at a time. Your fingertips tingle.
+[GAME] You pop them one at a time. Your fingertips tingle.
+[GAME] ** The thief stole apple from you!
+[GAME] ** You are blinded!
+[GAME] ** You are poisoned!
+[GAME] ** You are crippled!
+[GAME] You pop them one at a time. Your fingertips tingle.
+[GAME] You pop them one at a time. Your fingertips tingle.
+[GAME] @@ Badge endorsed: Grandmaster Gourmet.
+[GAME] @@ Badge endorsed: Adept Monster Hunter.
+[GAME] ++ siren grew to level 9!
+[GAME] Stats: HP +6, damage +28%, accuracy +1, evasion +1, armor +0
+[GAME] You pop them one at a time. Your fingertips tingle.
+[GAME] ** You can't move!
+[GAME] You pop them one at a time. Your fingertips tingle.
+[GAME] -- The thief gets away with your apple!
+[GAME] The snappy sausage hits the spot!
+[GAME] The snappy sausage hits the spot!
+[GAME] ++ fairy grew to level 10!
+[GAME] Stats: HP +5, damage +21%, accuracy +2, evasion +1, armor +1
+[GAME] ++ fairy can now learn "Sturdy Body".
+[GAME] ++ blue slime grew to level 10!
+[GAME] Stats: HP +4, damage +19%, accuracy +2, evasion +1, armor +2
+[GAME] ++ blue slime can now learn "Battle Sense".
+[GAME] ** You can't move!
+[GAME] The snappy sausage hits the spot!
+[GAME] The snappy sausage hits the spot!
+[GAME] @@ You return to floor 4 of the dungeon.
+[GAME] The snappy sausage hits the spot!
+[GAME] The snappy sausage hits the spot!
+[GAME] Spicy! So spicy! You feel like you could breathe fire!
+[GAME] Spicy! So spicy! You feel like you could breathe fire!
+[GAME] Spicy! So spicy! You feel like you could breathe fire!
+[GAME] ** The thief stole scroll of retribution from you!
+[GAME] ** You are blinded!
+[GAME] ** You are poisoned!
+[GAME] ** You are crippled!
+[GAME] Spicy! So spicy! You feel like you could breathe fire!
+[GAME] -- The thief gets away with your scroll of retribution!
+[GAME] You defeated slime.
+[GAME] You crack an egg on your forehead and peel it.
+[GAME] ** You are bleeding!
+[GAME] You crack an egg on your forehead and peel it.
+[GAME] You crack an egg on your forehead and peel it.
+[GAME] ** The thief stole reclaim trap from you!
+[GAME] ** You are blinded!
+[GAME] ** You are poisoned!
+[GAME] ** You are crippled!
+[GAME] You crack an egg on your forehead and peel it.
+[GAME] ** You are bleeding!
+[GAME] You crack an egg on your forehead and peel it.
+[GAME] You crack an egg on your forehead and peel it.
+[GAME] You crack an egg on your forehead and peel it.
+[GAME] ** You are crippled!
+[GAME] You spear a little potato with a toothpick.
+[GAME] ** You are crippled!
+[GAME] -- The thief gets away with your reclaim trap!
+[GAME] You defeated blood priest.
+[GAME] ** You are crippled!
+[GAME] You spear a little potato with a toothpick.
+[GAME] You spear a little potato with a toothpick.
+[GAME] You spear a little potato with a toothpick.
+[GAME] ** The thief stole small food ration from you!
+[GAME] ** You are blinded!
+[GAME] ** You are poisoned!
+[GAME] ** You are crippled!
+[GAME] You spear a little potato with a toothpick.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] ** You are crippled!
+[GAME] -- The thief gets away with your small food ration!
+[GAME] You defeated crazy bandit.
+[GAME] You spear a little potato with a toothpick.
+[GAME] You spear a little potato with a toothpick.
+[GAME] ** You are crippled!
+[GAME] You defeated Silphina the Storm Archer.
+[GAME] ** You are crippled!
+[GAME] Streeetch! The cheese goes on forever.
+[GAME] @@ You return to floor 4 of the dungeon.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You are crippled!
+[GAME] ** You are crippled!
+[GAME] Streeetch! The cheese goes on forever.
+[GAME] ** You are crippled!
+[GAME] The chill reaches your nose. You are wide awake!
+[GAME] ** You are crippled!
+[GAME] You defeated sewer crab.
+[GAME] The chill reaches your nose. You are wide awake!
+[GAME] The chill reaches your nose. You are wide awake!
+[GAME] ** You are crippled!
+[GAME] ** You are crippled!
+[GAME] The chill reaches your nose. You are wide awake!
+[GAME] The chill reaches your nose. You are wide awake!
+[GAME] The chill reaches your nose. You are wide awake!
+[GAME] The chill reaches your nose. You are wide awake!
+[GAME] ** You are crippled!
+[GAME] You dunk the churro deep in the chocolate!
+[GAME] ** You are crippled!
+[GAME] You dunk the churro deep in the chocolate!
+[GAME] ** You are crippled!
+[GAME] ** You are crippled!
+[GAME] ** You are crippled!
+[GAME] You dunk the churro deep in the chocolate!
+[GAME] You dunk the churro deep in the chocolate!
+[GAME] You dunk the churro deep in the chocolate!
+[GAME] You dunk the churro deep in the chocolate!
+[GAME] You ration the rice to match the very last slice of cutlet.
+[GAME] ** You are crippled!
+[GAME] ** You are crippled!
+[GAME] You ration the rice to match the very last slice of cutlet.
+[GAME] ** You are crippled!
+[GAME] You ration the rice to match the very last slice of cutlet.
+[GAME] You ration the rice to match the very last slice of cutlet.
+[GAME] ** You are crippled!
+[GAME] You ration the rice to match the very last slice of cutlet.
+[GAME] ** You are crippled!
+[GAME] ** You are crippled!
+[GAME] You ration the rice to match the very last slice of cutlet.
+[GAME] Crisp! And hot! You juggle the dumpling in your mouth.
+[GAME] You defeated lizardman.
+[GAME] Crisp! And hot! You juggle the dumpling in your mouth.
+[GAME] ++ frog knight grew to level 21!
+[GAME] Stats: HP +5, damage +21%, accuracy +1, evasion +1, armor +0
+[GAME] ++ mermaid grew to level 9!
+[GAME] Stats: HP +6, damage +26%, accuracy +1, evasion +1, armor +0
+[GAME] You defeated swarm of flies.
+[GAME] ++ mushroom brawler grew to level 9!
+[GAME] Stats: HP +6, damage +20%, accuracy +1, evasion +1, armor +0
+[GAME] You defeated swarm of flies.
+[GAME] You play the corn like a harmonica.
+[GAME] You play the corn like a harmonica.
+[GAME] You defeated ice crystal slime.
+[GAME] You play the corn like a harmonica.
+[GAME] You play the corn like a harmonica.
+[GAME] You play the corn like a harmonica.
+[GAME] You play the corn like a harmonica.
+[GAME] You play the corn like a harmonica.
+[GAME] @@ You return to floor 4 of the dungeon.
+[GAME] ** You sense a deadly presence.
+[GAME] You play the corn like a harmonica.
+[GAME] You play the corn like a harmonica.
+[GAME] ** The ghoul gnoll falls... but it is still twitching.
+[GAME] You bite off a corner. Your teeth ache!
+[GAME] ** The ghoul gnoll rises again!
+[GAME] You bite off a corner. Your teeth ache!
+[GAME] You bite off a corner. Your teeth ache!
+[GAME] You bite off a corner. Your teeth ache!
+[GAME] You defeated slime.
+[GAME] ++ mushling grew to level 23!
+[GAME] Stats: HP +6, damage +19%, accuracy +2, evasion +1, armor +0
+[GAME] ** You sense a deadly presence.
+[GAME] Sour! You squeeze your eyes shut and open them again.
+[GAME] ** You are bleeding!
+[GAME] Sour! You squeeze your eyes shut and open them again.
+[GAME] ** You are bleeding!
+[GAME] Sour! You squeeze your eyes shut and open them again.
+[GAME] Sour! You squeeze your eyes shut and open them again.
+[GAME] Sour! You squeeze your eyes shut and open them again.
+[GAME] ** You are bleeding!
+[GAME] You defeated Kael of the Shadows.
+[GAME] Sour! You squeeze your eyes shut and open them again.
+[GAME] Sour! You squeeze your eyes shut and open them again.
+[GAME] You dip the mini gimbap in mustard sauce. It goes straight to your nose!
+[GAME] You dip the mini gimbap in mustard sauce. It goes straight to your nose!
+[GAME] @@ You return to floor 4 of the dungeon.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You sense a deadly presence.
+[GAME] You dip the mini gimbap in mustard sauce. It goes straight to your nose!
+[GAME] You defeated necromancer's skeleton.
+[GAME] Nutty! The peanut crunches between your teeth.
+[GAME] ** You are blinded!
+[GAME] Nutty! The peanut crunches between your teeth.
+[GAME] Nutty! The peanut crunches between your teeth.
+[GAME] Nutty! The peanut crunches between your teeth.
+[GAME] Nutty! The peanut crunches between your teeth.
+[GAME] ++ treant sapling grew to level 25!
+[GAME] Stats: HP +5, damage +20%, accuracy +1, evasion +1, armor +1
+[GAME] ++ siren grew to level 10!
+[GAME] Stats: HP +5, damage +30%, accuracy +2, evasion +1, armor +1
+[GAME] ++ siren can now learn "Strength Drill".
+[GAME] Slurp! You feel like you could breathe fire!
+[GAME] ++ fairy grew to level 11!
+[GAME] Stats: HP +5, damage +22%, accuracy +1, evasion +1, armor +0
+[GAME] ++ blue slime grew to level 11!
+[GAME] Stats: HP +6, damage +19%, accuracy +1, evasion +1, armor +0
+[GAME] Slurp! You feel like you could breathe fire!
+[GAME] Slurp! You feel like you could breathe fire!
+[GAME] You dunk the seaweed roll in the red sauce.
+[GAME] You dunk the seaweed roll in the red sauce.
+[GAME] You defeated sewer crab.
+[GAME] You dunk the seaweed roll in the red sauce.
+[GAME] Dry. But your muscles seem delighted!
+[GAME] @@ You return to floor 4 of the dungeon.
+[GAME] ** You sense a deadly presence.
+[GAME] You defeated necromancer's skeleton.
+[GAME] You defeated griffin.
+[GAME] Dry. But your muscles seem delighted!
+[GAME] Dry. But your muscles seem delighted!
+[GAME] ** You are paralysed!
+[GAME] Dry. But your muscles seem delighted!
+[GAME] ** You are paralysed!
+[GAME] Dry. But your muscles seem delighted!
+[GAME] ** You are paralysed!
+[GAME] ** You are paralysed!
+[GAME] ** You are crippled!
+[GAME] It is nothing like the picture, but nothing beats it at three in the morning.
+[GAME] ** You are crippled!
+[GAME] ** You are paralysed!
+[GAME] It is nothing like the picture, but nothing beats it at three in the morning.
+[GAME] ** You are paralysed!
+[GAME] ** You are crippled!
+[GAME] It is nothing like the picture, but nothing beats it at three in the morning.
+[GAME] You defeated slime.
+[GAME] It is nothing like the picture, but nothing beats it at three in the morning.
+[GAME] ** You are crippled!
+[GAME] ** You are paralysed!
+[GAME] It is nothing like the picture, but nothing beats it at three in the morning.
+[GAME] It is nothing like the picture, but nothing beats it at three in the morning.
+[GAME] ** You are paralysed!
+[GAME] It is nothing like the picture, but nothing beats it at three in the morning.
+[GAME] ** You are paralysed!
+[GAME] ** You are crippled!
+[GAME] It is nothing like the picture, but nothing beats it at three in the morning.
+[GAME] It is nothing like the picture, but nothing beats it at three in the morning.
+[GAME] ** You are paralysed!
+[GAME] ** You are crippled!
+[GAME] It is nothing like the picture, but nothing beats it at three in the morning.
+[GAME] ** You are paralysed!
+[GAME] ** You are crippled!
+[GAME] You eat it all yourself, cap included. Brain freeze!
+[GAME] ** You are crippled!
+[GAME] ** You are paralysed!
+[GAME] You eat it all yourself, cap included. Brain freeze!
+[GAME] ** You are crippled!
+[GAME] ** You are paralysed!
+[GAME] You eat it all yourself, cap included. Brain freeze!
+[GAME] You eat it all yourself, cap included. Brain freeze!
+[GAME] You eat it all yourself, cap included. Brain freeze!
+[GAME] ** You are crippled!
+[GAME] You defeated swarm of flies.
+[GAME] You eat it all yourself, cap included. Brain freeze!
+[GAME] ** You are paralysed!
+[GAME] ** You are paralysed!
+[GAME] You defeated gnoll javelin captain.
+[GAME] ** You are paralysed!
+[GAME] Gulp. It is gone in a single sip.
+[GAME] ** You are paralysed!
+[GAME] ** You are paralysed!
+[GAME] Gulp. It is gone in a single sip.
+[GAME] ** You are paralysed!
+[GAME] ** You are paralysed!
+[GAME] ** You are paralysed!
+[GAME] You defeated gnoll centurion.
+[GAME] Gulp. It is gone in a single sip.
+[GAME] ** You are paralysed!
+[GAME] Gulp. It is gone in a single sip.
+[GAME] Gulp. It is gone in a single sip.
+[GAME] ** You are paralysed!
+[GAME] Gulp. It is gone in a single sip.
+[GAME] ** You are paralysed!
+[GAME] Gulp. It is gone in a single sip.
+[GAME] ** You are paralysed!
+[GAME] @@ You return to floor 4 of the dungeon.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You sense a deadly presence.
+[GAME] A cool, tingling feeling loosens your muscles!
+[GAME] ** The wyvern takes a deep breath!
+[GAME] ** You catch fire!
+[GAME] ** You are paralysed!
+[GAME] ** You are crippled!
+[GAME] ** The wyvern takes a deep breath!
+[GAME] A cool, tingling feeling loosens your muscles!
+[GAME] ** You catch fire!
+[GAME] ** You are crippled!
+[GAME] ++ mushroom brawler grew to level 10!
+[GAME] Stats: HP +5, damage +20%, accuracy +2, evasion +1, armor +2
+[GAME] ++ mushroom brawler can now learn "Battle Sense".
+[GAME] ++ mermaid grew to level 10!
+[GAME] Stats: HP +5, damage +26%, accuracy +2, evasion +1, armor +1
+[GAME] ++ mermaid can now learn "Sturdy Body".
+[GAME] ** You sense a deadly presence.
+[GAME] ** The wyvern takes a deep breath!
+[GAME] ** You catch fire!
+[GAME] ** You are crippled!
+[GAME] A cool, tingling feeling loosens your muscles!
+[GAME] ** The wyvern takes a deep breath!
+[GAME] ** You catch fire!
+[GAME] A cool, tingling feeling loosens your muscles!
+[GAME] @@ Badge endorsed: Expert Monster Hunter.
+[GAME] Crunch! Your fingers are salty.
+[GAME] ** The wyvern takes a deep breath!
+[GAME] You defeated gnoll scout.
+[GAME] ** You catch fire!
+[GAME] You defeated slime.
+[GAME] ** The wyvern takes a deep breath!
+[GAME] Crunch! Your fingers are salty.
+[GAME] ** You catch fire!
+[GAME] Crunch! Your fingers are salty.
+[GAME] ** The wyvern takes a deep breath!
+[GAME] ** You catch fire!
+[GAME] Crunch! Your fingers are salty.
+[GAME] ** The wyvern takes a deep breath!
+[GAME] You defeated wyvern.
+[GAME] Crisp outside, juicy inside. You give yourself a round of applause!
+[GAME] You defeated treant sapling.
+[GAME] Crisp outside, juicy inside. You give yourself a round of applause!
+[GAME] Crisp outside, juicy inside. You give yourself a round of applause!
+[GAME] Crisp outside, juicy inside. You give yourself a round of applause!
+[GAME] Fwump! You open the umbrella. You feel like you could jump from anywhere.
+[GAME] Fwump! You open the umbrella. You feel like you could jump from anywhere.
+[GAME] Fwump! You open the umbrella. You feel like you could jump from anywhere.
+[GAME] You defeated cobra.
+[GAME] Fwump! You open the umbrella. You feel like you could jump from anywhere.
+[GAME] Fwump! You open the umbrella. You feel like you could jump from anywhere.
+[GAME] Fwump! You open the umbrella. You feel like you could jump from anywhere.
+[GAME] Fwump! You open the umbrella. You feel like you could jump from anywhere.
+[GAME] You defeated thunderhorn rabbit.
+[GAME] Fwump! You open the umbrella. You feel like you could jump from anywhere.
+[GAME] Fwump! You open the umbrella. You feel like you could jump from anywhere.
+[GAME] @@ Badge unlocked: So Many Colors (Have 10 or more buff/debuff icons active at once).
+[GAME] Fwump! You open the umbrella. You feel like you could jump from anywhere.
+[GAME] You defeated slime.
+[GAME] Fwump! You open the umbrella. You feel like you could jump from anywhere.
+[GAME] You peel it and eat it segment by segment. Your eyes snap open!
+[GAME] You peel it and eat it segment by segment. Your eyes snap open!
+[GAME] You peel it and eat it segment by segment. Your eyes snap open!
+[GAME] You peel it and eat it segment by segment. Your eyes snap open!
+[GAME] You peel it and eat it segment by segment. Your eyes snap open!
+[GAME] You peel it and eat it segment by segment. Your eyes snap open!
+[GAME] You rack your brain and finish every page. You feel a little smarter!
+[GAME] You rack your brain and finish every page. You feel a little smarter!
+[GAME] @@ You return to floor 4 of the dungeon.
+[GAME] ** You sense a deadly presence.
+[GAME] You rack your brain and finish every page. You feel a little smarter!
+[GAME] You rack your brain and finish every page. You feel a little smarter!
+[GAME] ++ You cannot grow stronger, but your experiences do give you a surge of power!
+[GAME] You rack your brain and finish every page. You feel a little smarter!
+AP 판 3 VAMPIRE 어나더 도전 272
+[GAME] @@ You descend to floor 1 of the dungeon.
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Novice Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Adept Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Expert Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Master Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +7 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Grandmaster Adventurer.
+[GAME] ++ The mask disintegrates as its power flows into you!
+[GAME] ++ The crown glows brightly and then disintegrates as your armor transforms!
+[GAME] @@ Badge endorsed: Expert Enchanter.
+[GAME] @@ You return to floor 4 of the dungeon.
+[GAME] ++ You attach the hunter's fang to the sai.
+[GAME] ++ You attach the hunter's fang to the ornamental sword.
+[GAME] ** This weapon already has that charm.
+[GAME] ++ You attach the hunter's fang to the eroded runic blade.
+[GAME] ** This weapon already has that charm.
+[GAME] ** This weapon already has that charm.
+[GAME] ** This weapon already has that charm.
+[GAME] You defeated sewer crab.
+[GAME] You defeated slime.
+[GAME] You defeated DM-100.
+[GAME] That food tasted delicious!
+[GAME] That food tasted delicious!
+[GAME] You defeated devouring slime.
+[GAME] ++ Strength surges through you!
+[GAME] That food tasted delicious!
+[GAME] You defeated gnoll scout.
+[GAME] ++ Strength surges through you!
+[GAME] That food tasted delicious!
+[GAME] ++ Strength surges through you!
+[GAME] That food tasted delicious!
+[GAME] You defeated gnoll legate.
+[GAME] ++ Strength surges through you!
+[GAME] That food tasted delicious!
+[GAME] @@ Badge endorsed: Novice Monster Hunter.
+[GAME] You defeated silver wolf.
+[GAME] ++ You attach the whetstone shard to the eroded runic blade.
+[GAME] ** You are bleeding!
+[GAME] You defeated ice crystal slime.
+[GAME] ++ You attach the whetstone shard to the ornamental sword.
+[GAME] @@ You return to floor 4 of the dungeon.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You can't move!
+[GAME] ** You are bleeding!
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] You see your hands turn invisible!
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] You see your hands turn invisible!
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] You defeated mermaid.
+[GAME] You see your hands turn invisible!
+[GAME] ** You are bleeding!
+[GAME] You see your hands turn invisible!
+[GAME] ++ Newfound strength surges through your body, you now have 27 strength!
+[GAME] @@ Badge endorsed: Grandmaster Bodybuilder.
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] ** You are bleeding!
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] ++ Newfound strength surges through your body, you now have 28 strength!
+[GAME] ++ Newfound strength surges through your body, you now have 29 strength!
+[GAME] ++ Newfound strength surges through your body, you now have 30 strength!
+[GAME] ++ Newfound strength surges through your body, you now have 31 strength!
+[GAME] ** You are paralysed!
+[GAME] ** You are bleeding!
+[GAME] ** You are paralysed!
+[GAME] ** You are paralysed!
+[GAME] ** You are paralysed!
+[GAME] ** You are paralysed!
+[GAME] ** You are paralysed!
+[GAME] ** You are paralysed!
+[GAME] ** You are paralysed!
+[GAME] ** You are paralysed!
+[GAME] ** You are paralysed!
+[GAME] ** You are paralysed!
+[GAME] ** You are paralysed!
+[GAME] ** You are paralysed!
+[GAME] ** You are paralysed!
+[GAME] ** You are paralysed!
+[GAME] ** You are bleeding!
+[GAME] ** You are paralysed!
+[GAME] ** You are paralysed!
+[GAME] ** You are paralysed!
+[GAME] ** You are paralysed!
+[GAME] ** You are paralysed!
+[GAME] ** You are paralysed!
+[GAME] ** You are paralysed!
+[GAME] ** You are paralysed!
+[GAME] ** You are paralysed!
+[GAME] You defeated blood spider.
+[GAME] ** You are paralysed!
+[GAME] ++ Your wounds begin to close.
+[GAME] ** You have been hexed!
+[GAME] ** You are paralysed!
+[GAME] ** You are paralysed!
+[GAME] ** You are paralysed!
+[GAME] ** You are paralysed!
+[GAME] ** You are paralysed!
+[GAME] ** You catch fire!
+[GAME] ** You are paralysed!
+[GAME] ** You are paralysed!
+[GAME] ** You are paralysed!
+[GAME] ** You are paralysed!
+[GAME] ++ Your wounds begin to close.
+[GAME] ** You are paralysed!
+[GAME] ** You are paralysed!
+[GAME] ** You are paralysed!
+[GAME] ** You are paralysed!
+[GAME] ** You are paralysed!
+[GAME] @@ Badge unlocked: Rogue Unlocked! (Unlock the Rogue by performing 10 surprise attacks in one game).
+[GAME] ** You are paralysed!
+[GAME] ** You are paralysed!
+[GAME] ** You are paralysed!
+[GAME] ** You are paralysed!
+[GAME] ** You are paralysed!
+[GAME] ** You are paralysed!
+[GAME] ++ Your wounds begin to close.
+[GAME] ** You are paralysed!
+[GAME] ** You are paralysed!
+[GAME] ** You are paralysed!
+[GAME] ** You are paralysed!
+[GAME] ** You are paralysed!
+[GAME] ** You are paralysed!
+[GAME] ++ +2 Talent Points!
+[GAME] You hear something die in the distance.
+[GAME] ** You have been hexed!
+[GAME] ** You are paralysed!
+[GAME] ** You are paralysed!
+[GAME] ** You are paralysed!
+[GAME] ** You are paralysed!
+[GAME] ** You are paralysed!
+[GAME] ** You are paralysed!
+[GAME] ** You are paralysed!
+[GAME] ** You are paralysed!
+[GAME] ** You are paralysed!
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] ** You are paralysed!
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] ** You are paralysed!
+[GAME] ** You are paralysed!
+[GAME] ** You are paralysed!
+[GAME] ++ +2 Talent Points!
+[GAME] ** You are paralysed!
+[GAME] ** You are paralysed!
+[GAME] ** You are paralysed!
+[GAME] ** You are paralysed!
+[GAME] ** You are paralysed!
+[GAME] ** You are paralysed!
+[GAME] ** You are paralysed!
+[GAME] ** You are paralysed!
+[GAME] ** You are paralysed!
+[GAME] ** You are paralysed!
+[GAME] ** You are paralysed!
+[GAME] ** You are paralysed!
+[GAME] ** You are paralysed!
+[GAME] ++ +2 Talent Points!
+[GAME] ** You are paralysed!
+[GAME] ** You are paralysed!
+[GAME] ** You are paralysed!
+[GAME] ** You are paralysed!
+[GAME] ** You are paralysed!
+[GAME] ** You are paralysed!
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] ** You are paralysed!
+[GAME] ** You are paralysed!
+[GAME] ** You are paralysed!
+[GAME] ** You are blinded!
+[GAME] @@ You return to floor 4 of the dungeon.
+[GAME] ** You have unspent talent points!
+[GAME] ** You are paralysed!
+[GAME] You defeated lantern firefly.
+[GAME] You defeated crystal gnoll shaman.
+[GAME] ** You are paralysed!
+[GAME] You defeated DM-150.
+[GAME] You defeated sewer crab.
+[GAME] You defeated dwarf warlock.
+[GAME] ** You are crippled!
+[GAME] @@ You return to floor 4 of the dungeon.
+[GAME] ** You have unspent talent points!
+[GAME] ** You sense a deadly presence.
+[GAME] You defeated slime.
+[GAME] ** You are crippled!
+[GAME] ** You are crippled!
+[GAME] You defeated centaur archer.
+[GAME] You defeated frost slime.
+[GAME] You defeated senior monk.
+[GAME] ** You can't move!
+[GAME] -- The ring tightens around your finger painfully!
+[GAME] ** You can't remove a cursed item!
+[GAME] You defeated treant sapling.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] You defeated venom cockatrice.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You are paralysed!
+[GAME] ** You catch fire!
+[GAME] -- The ring tightens around your finger painfully!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] You defeated moonlit rabbit.
+[GAME] ** You can't remove a cursed item!
+[GAME] You defeated blood priest.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] A surge of energy courses through your body, invigorating your wands!
+[GAME] You defeated gnoll guard.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated cobra.
+[GAME] A surge of energy courses through your body, invigorating your wands!
+[GAME] A surge of energy courses through your body, invigorating your wands!
+[GAME] A surge of energy courses through your body, invigorating your wands!
+[GAME] A surge of energy courses through your body, invigorating your wands!
+[GAME] @@ You return to floor 4 of the dungeon.
+[GAME] ** You have unspent talent points!
+AP END 시간 판 3 동작 2171 저장 16 한 일 {갑옷 CrimsonCrown=1, 갑옷 ForcedPact=1, 공격·말 걸기=637, 아이템 동작=718, 아이템 종류=77, 이동=2, 저장=15, 전직 BLOOD_LORD=1, 전직 PACKMASTER=1, 창 ClassArmor$1=4, 창 KindofMisc$1=10, 창 MeleeWeapon$1=2, 창 Potion$2=5, 창 Potion$3=8, 창 PotionOfDivineInspiration$1=3, 창 TippedDart$1=11, 창 WndBag=24, 창 WndChips=3, 창 WndDeckCards=3, 창 WndSadGhost=1, 창 WndSadGhost$RewardWindow=1, 칸 고름=195}
