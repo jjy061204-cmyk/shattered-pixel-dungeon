@@ -15,6 +15,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.items.armor.Armor;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.Weapon;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.MagesStaff;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.MissileWeapon;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
@@ -43,6 +44,26 @@ public class GearCase extends Bag {
 
 	public int capacity(){
 		return 19;
+	}
+
+	//안에 든 마법사의 지팡이도 배낭에 있을 때처럼 충전됨 (이어하기 뒤에도)
+	@Override
+	public boolean collect( Bag container ) {
+		if (!super.collect( container )) return false;
+		if (owner != null){
+			for (Item item : items){
+				if (item instanceof MagesStaff) ((MagesStaff) item).applyWandChargeBuff( owner );
+			}
+		}
+		return true;
+	}
+
+	@Override
+	public void onDetach() {
+		super.onDetach();
+		for (Item item : items){
+			if (item instanceof MagesStaff) ((MagesStaff) item).onDetach();
+		}
 	}
 
 	@Override
