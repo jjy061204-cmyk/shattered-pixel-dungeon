@@ -529,7 +529,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		if (bs == ++k){ tap( "단검" ); return; }
 		if (bs == ++k){ bag( "무기 +20:" );
 			for (Object c : (ArrayList) call( null, CHEST, "itemClasses", new Class[]{ com.shatteredpixel.shatteredpixeldungeon.journal.Catalog.class }, com.shatteredpixel.shatteredpixeldungeon.journal.Catalog.ARTIFACTS )){
-				String r = ""; for (int lv = 0; lv <= 20; lv += lv < 10 ? 1 : 10){ h.belongings.backpack.items.clear(); call( null, CHEST, "give", new Class[]{ Class.class, int.class, int.class }, c, 1, lv ); com.shatteredpixel.shatteredpixeldungeon.items.artifacts.Artifact a = null; for (com.shatteredpixel.shatteredpixeldungeon.items.Item i : h.belongings.backpack.items) if (i.getClass() == c) a = (com.shatteredpixel.shatteredpixeldungeon.items.artifacts.Artifact) i;
+				String r = ""; for (int lv = 0; lv <= 20; lv += lv < 10 ? 1 : 10){ h.belongings.backpack.items.clear(); { Class<?> pk = Class.forName( CHEST.getName() + "$Pick" ); java.lang.reflect.Constructor<?> pc = pk.getDeclaredConstructors()[0]; pc.setAccessible( true ); call( null, CHEST, "give", new Class[]{ pk, int.class, int.class }, pc.newInstance( c, null ), 1, lv ); } com.shatteredpixel.shatteredpixeldungeon.items.artifacts.Artifact a = null; for (com.shatteredpixel.shatteredpixeldungeon.items.Item i : h.belongings.backpack.items) if (i.getClass() == c) a = (com.shatteredpixel.shatteredpixeldungeon.items.artifacts.Artifact) i;
 					if (a != null){ Bundle b = new Bundle(); b.put( "a", a ); com.shatteredpixel.shatteredpixeldungeon.items.artifacts.Artifact a2 = (com.shatteredpixel.shatteredpixeldungeon.items.artifacts.Artifact) b.get( "a" ); r += " " + lv + "→+" + a.visiblyUpgraded() + (a2.visiblyUpgraded() == a.visiblyUpgraded() && a2.image() == a.image() ? "" : "(저장 뒤 다름)"); a.info(); } }
 				System.out.println( "   유물 " + ((Class) c).getSimpleName() + r ); }
 			return; }
@@ -654,7 +654,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 			Bundle old = again( b, "gambler.FateCoin", "gambler.FateRoulette", "buffs.CoinFlip", "buffs.RouletteSpins", "LOADED_COIN", "LOADED_WHEEL" ); String raw = old.toString();
 			for (Talent t : fc.talents()) t4.put( t, 0 ); Talent.restoreTalentsFromBundle( old, h );
 			log( "COIN 예전 저장: 룰렛 이름 들어 있음=" + (raw.contains( "FateRoulette" ) && raw.contains( "RouletteSpins$Swift" ) && raw.contains( "LOADED_WHEEL" )) + " → 기술 " + old.get( "a" ).getClass().getSimpleName() + " 버프 " + old.get( "p" ).getClass().getSimpleName() + " " + old.get( "o" ).getClass().getSimpleName() + " 특성 " + t4 );
-			coinReset( h ); return; }
+			com.shatteredpixel.shatteredpixeldungeon.ui.GameLog.wipe(); coinReset( h ); return; }
 		if (cs == ++k){ GameScene.show( new com.shatteredpixel.shatteredpixeldungeon.windows.WndSlots( Buff.affect( h, HighRollerSlots.class ) ) ); return; }
 		if (cs == ++k){ shot( "slots", 1 ); closeAll(); GameScene.show( new com.shatteredpixel.shatteredpixeldungeon.windows.WndHeroInfo( HeroClass.GAMBLER ) ); return; }
 		if (cs == ++k){ closeAll(); SPDSettings.language( Languages.ENGLISH ); Messages.setup( Languages.ENGLISH ); fc.use( ca, h ); return; }

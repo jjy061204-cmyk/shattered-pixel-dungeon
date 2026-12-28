@@ -242,6 +242,8 @@ public abstract class Elemental extends Mob {
 		summonedALly = bundle.getBoolean( SUMMONED_ALLY );
 		if (summonedALly){
 			setSummonedALly();
+			//얕은 층으로 데려오면 최대 체력이 줄어듦
+			HP = Math.min( HP, HT );
 		}
 	}
 	

@@ -79,6 +79,10 @@ public class FlyingClay extends Buff implements ActionIndicator.Action {
 		return target instanceof Hero ? (Hero) target : null;
 	}
 
+	private boolean here(){
+		return depth == Dungeon.depth && branch == Dungeon.branch;
+	}
+
 	private static EtherClay held( Hero hero ){
 		return hero.belongings.weapon instanceof EtherClay ? (EtherClay) hero.belongings.weapon : null;
 	}
@@ -87,7 +91,7 @@ public class FlyingClay extends Buff implements ActionIndicator.Action {
 	public boolean act() {
 		Hero hero = hero();
 		if (hero != null && clay != null){
-			if (depth != Dungeon.depth || branch != Dungeon.branch){
+			if (!here()){
 				returnClay( hero );
 			} else if (hero.pos == cell){
 				returnClay( hero );
@@ -352,6 +356,11 @@ public class FlyingClay extends Buff implements ActionIndicator.Action {
 	public void doAction() {
 		final Hero hero = hero();
 		if (hero == null || !hero.ready) return;
+		if (clay != null && !here()){
+			//층을 막 옮겨 아직 돌아오지 않은 점토: 바로 손에 쥠 (예전에는 다른 층의 자리로 뛰려다 게임이 꺼졌음)
+			returnClay( hero );
+			return;
+		}
 		if (clay == null){
 			GameScene.selectCell( throwListener );
 			return;
@@ -362,7 +371,7 @@ public class FlyingClay extends Buff implements ActionIndicator.Action {
 				Messages.get( this, "recall" ), Messages.get( this, "blink" ) ){
 			@Override
 			protected void onSelect( int index ) {
-				if (!hero.ready || clay == null) return;
+				if (!hero.ready || clay == null || !here()) return;
 				if (index == 0) recall( hero );
 				else if (index == 1) blink( hero );
 			}
@@ -374,7 +383,8 @@ public class FlyingClay extends Buff implements ActionIndicator.Action {
 	public boolean doLongAction() {
 		Hero hero = hero();
 		if (clay != null && hero != null && hero.ready){
-			recall( hero );
+			if (here()) recall( hero );
+			else returnClay( hero );
 			return true;
 		}
 		return false;

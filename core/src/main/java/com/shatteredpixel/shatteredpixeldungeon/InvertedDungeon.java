@@ -307,6 +307,8 @@ public class InvertedDungeon {
 
 	//몹이 층에 놓일 때 (Mob.onAdd): 체력·최대 레벨은 한 번만(저장됨), 경험치는 저장되지 않아 불러올 때마다
 	public static void onAdd( Mob m ){
+		//쥐로 변한 몹은 이미 맞춰진 능력치를 그대로 물려받음
+		if (m instanceof com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.Ratmogrify.TransmogRat) return;
 		if (!m.invertedXp){
 			m.invertedXp = true;
 			float f = factor( m, XP );

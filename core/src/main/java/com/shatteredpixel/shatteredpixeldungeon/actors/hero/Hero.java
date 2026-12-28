@@ -1094,6 +1094,23 @@ public class Hero extends Char {
 	
 	public void busy() {
 		ready = false;
+		held = false;
+	}
+
+	//모드: 결투가 능력처럼 busy() 없이 휘두르는 기술은 그 동작이 끝날 때까지만 조작을 멈춤 (HeroSprite.attack).
+	// 휘두르는 사이에 다른 행동을 하면, 기술이 뒤늦게 터지며 자기 차례이던 적을 쓰러뜨려 게임이 멈췄음
+	private volatile boolean held = false;
+
+	public void hold(){
+		if (!ready) return;
+		ready = false;
+		held = true;
+	}
+
+	public void release(){
+		if (!held) return;
+		held = false;
+		ready = true;
 	}
 	
 	private void ready() {
@@ -1103,6 +1120,7 @@ public class Hero extends Char {
 		curAction = null;
 		damageInterrupt = true;
 		waitOrPickup = false;
+		held = false;
 		ready = true;
 		canSelfTrample = true;
 

@@ -1,2 +1,0 @@
-fz_bug1_0.png
-log.txt
