@@ -1,0 +1,67 @@
+[Controllers] added manager for application, 1 managers active
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] @@ 던전의 3층으로 돌아왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신의 팔찌가 완전히 충전되었다!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 초보 탐험가 (6레벨 도달)
+AP START n03_lantern SewerLevel 도전=0
+AP CHECK 좋음 랜턴: 예전 저장의 유물 표 [1.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0] 지금 저장 14 도감 true
+AP LAMP 밝히기 전 충전 3/3 남긴 빛 0 경험 0 강화 0 꺼짐 시야 8 그림 꺼짐 기본 동작 LIGHT 찾은 칸 55 계단 앎 false
+[GAME] 불씨가 계단을 찾아냈다!
+AP LAMP 밝힌 뒤 충전 2/3 남긴 빛 0 경험 10 강화 0 켜짐 28 시야 8 그림 켜짐 기본 동작 SNUFF 찾은 칸 55 → 152
+AP CHECK 좋음 랜턴: 밝히고 불씨가 길을 밝힘
+[GAME] 불씨가 아이템이 있는 곳을 찾아냈다!
+AP LAMP 32턴 뒤 충전 1/3 남긴 빛 0 경험 20 강화 0 켜짐 26 시야 8 그림 켜짐 찾은 칸 152 → 198
+AP CHECK 좋음 랜턴: 30턴마다 충전량 1
+[GAME] 불씨가 아이템이 있는 곳을 찾아냈다!
+[GAME] 불씨가 아이템이 있는 곳을 찾아냈다!
+[GAME] 불씨가 아이템이 있는 곳을 찾아냈다!
+[GAME] 불씨가 아이템이 있는 곳을 찾아냈다!
+[GAME] 불씨가 아이템이 있는 곳을 찾아냈다!
+[GAME] 불씨가 아이템이 있는 곳을 찾아냈다!
+AP LAMP 불씨 여섯 번 198→207(계단 앎) 207→216(계단 앎) 216→232(계단 앎) 232→271(계단 앎) 271→289(계단 앎) 289→301(계단 앎)
+AP LAMP 아직 못 본 물건 더미 7/20
+AP CHECK 좋음 랜턴: 끄기
+AP LAMP 끈 뒤 충전 1/3 남긴 빛 26 경험 20 강화 0 꺼짐 시야 8 그림 꺼짐
+AP CHECK 좋음 랜턴: 남은 빛으로 다시 밝히면 충전량이 줄지 않음 충전 1/3 남긴 빛 0 경험 20 강화 0 켜짐 26 시야 8 그림 켜짐
+AP LAMP 근접 +0꺼짐 실명 0% 맞은 평균 69.86 강화 뒤 0 +5꺼짐 실명 0% 맞은 평균 69.87 강화 뒤 5 +10꺼짐 실명 0% 맞은 평균 69.88 강화 뒤 10 (실명 3턴) +0켜짐 실명 29% 맞은 평균 67.732 강화 뒤 0 (실명 4턴) +5켜짐 실명 44% 맞은 평균 66.3495 강화 뒤 5 (실명 5턴) +10켜짐 실명 60% 맞은 평균 65.355 강화 뒤 10
+AP LAMP 충전 4/4 남긴 빛 0 경험 0 강화 3 꺼짐 시야 8 그림 꺼짐
+AP FROZEN SHPD Actor Thread WAITING
+   java.base@17.0.21.1/java.lang.Object.wait(Native Method)
+   java.base@17.0.21.1/java.lang.Object.wait(Object.java:338)
+   app//com.shatteredpixel.shatteredpixeldungeon.actors.Actor.process(Actor.java:347)
+   app//com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene$3.run(GameScene.java:975)
+AP FROZEN SHPD Render Thread RUNNABLE
+   app//com.shatteredpixel.shatteredpixeldungeon.ui.RenderedTextBlock.layout(RenderedTextBlock.java:217)
+   app//com.shatteredpixel.shatteredpixeldungeon.effects.FloatingText.layout(FloatingText.java:199)
+   app//com.watabou.noosa.ui.Component.setPos(Component.java:41)
+   app//com.shatteredpixel.shatteredpixeldungeon.effects.FloatingText.push(FloatingText.java:326)
+   app//com.shatteredpixel.shatteredpixeldungeon.effects.FloatingText$1.call(FloatingText.java:301)
+   app//com.watabou.noosa.Game$1.run(Game.java:310)
+   app//com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:197)
+   app//com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+   app//com.shatteredpixel.shatteredpixeldungeon.AutoPlay.main(AutoPlay.java:137)
+AP FROZEN SHPD Actor Thread WAITING
+   java.base@17.0.21.1/java.lang.Object.wait(Native Method)
+   java.base@17.0.21.1/java.lang.Object.wait(Object.java:338)
+   app//com.shatteredpixel.shatteredpixeldungeon.actors.Actor.process(Actor.java:347)
+   app//com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene$3.run(GameScene.java:975)
+AP FROZEN SHPD Render Thread RUNNABLE
+   app//com.shatteredpixel.shatteredpixeldungeon.ui.RenderedTextBlock.layout(RenderedTextBlock.java:282)
+   app//com.shatteredpixel.shatteredpixeldungeon.effects.FloatingText.layout(FloatingText.java:199)
+   app//com.watabou.noosa.ui.Component.setPos(Component.java:41)
+   app//com.shatteredpixel.shatteredpixeldungeon.effects.FloatingText.push(FloatingText.java:326)
+   app//com.shatteredpixel.shatteredpixeldungeon.effects.FloatingText$1.call(FloatingText.java:301)
+   app//com.watabou.noosa.Game$1.run(Game.java:310)
+   app//com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:197)
+   app//com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+   app//com.shatteredpixel.shatteredpixeldungeon.AutoPlay.main(AutoPlay.java:137)

@@ -1,0 +1,157 @@
+[Controllers] added manager for application, 1 managers active
+[GAME] @@ 당신은 던전의 25층으로 올라왔다.
+[GAME] @@ 던전의 1층으로 돌아왔다.
+[GAME] ** 당신은 물이 흐르는 소리를 들었다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 초보 탐험가 (6레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 능숙한 탐험가 (12레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 베테랑 탐험가 (18레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 마스터 탐험가 (24레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+AP START p25_dark04 화면층=1 level=SewerLevel feel=WATER view=8/8 lvl=28 HT=155 +8
+[GAME] @@ 당신은 왕도로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 성문을 지나자 텅 빈 광장이 나타났다. 한가운데에서 누군가가 당신을 기다리고 있다.
+AP DARK ROGUE ASSASSIN 연막탄 [CLOAK, ASSASSINATE, SMOKE_BOMB] 체력 760 당신의 발밑에서 떨어져 나온 그림자입니다. 얼굴도, 옷차림도, 무기를 쥔 손의 버릇까지도 당신과 똑같습니다. 다만 빛이 닿아도 밝아지지 않습니다.  던전 밑바닥에서부터 당신을 따라온 그의 손길이 마침내 스스로의 모습을 갖춘 것입니다. 당신이 할 수 있는 것은 그림자도 할 수 있습니다.  이 그림자는 당신에게서 배운 기술을 사용합니다: _그림자의 망토_, _암살_, _연막탄_  그림자는 한자리에 머무르는 적을 내버려 두지 않습니다. 당신이 떨어진 곳에 가만히 서 있거나 멀리서 계속 공격하면, 바닥으로 스며들었다가 당신의 등 뒤에서 일어섭니다.
+[GAME] -- 어두운 그림자: "나를 두고 가겠다고? 여기까지 너를 업고 온 것은 나였는데." 
+[GAME] ** 뒤따라온 병사들이 궤짝을 쌓아 돌아갈 길을 막았다!
+AP   t21 boss=DarkShadow 539+0/760 enemies=0 taken=8 max=8
+[GAME] -- 어두운 그림자: "네가 눈을 감은 순간마다 싸운 것은 나였다! 이제 그 몸을 돌려받겠다!" 
+AP   t41 boss=DarkShadow 347+0/760 enemies=0 taken=8 max=8
+AP   t61 boss=DarkShadow 196+0/760 enemies=0 taken=8 max=8
+AP   t81 boss=DarkShadow 10+0/760 enemies=0 taken=8 max=8
+[GAME] -- 어두운 그림자: "...그래. 이제... 네 발로... 걸어라..." 
+[GAME] ++ 광장 너머의 쇠창살이 올라가고 성문이 열렸다!
+[GAME] 당신은 어두운 그림자을(를) 쓰러뜨렸다.
+AP DARK 이김 ROGUE 89턴 받은 피해 8 가장 큰 8 갇힘 0 피함 50 기술 {0=32, 1=12, 2=6}
+AP END p25_dark04 turns=89 taken=8 maxHit=8 dodges=50 trapped=0 events={}
+[GAME] @@ 던전의 1층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 당신은 물이 흐르는 소리를 들었다.
+AP START p25_dark04S 화면층=1 level=SewerLevel feel=WATER view=8/8 lvl=28 HT=155 +8
+[GAME] @@ 당신은 왕도로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 성문을 지나자 텅 빈 광장이 나타났다. 한가운데에서 누군가가 당신을 기다리고 있다.
+AP DARK ROGUE FREERUNNER 죽음의 표식 [CLOAK, FREERUN, DEATH_MARK] 체력 950 당신의 발밑에서 떨어져 나온 그림자입니다. 얼굴도, 옷차림도, 무기를 쥔 손의 버릇까지도 당신과 똑같습니다. 다만 빛이 닿아도 밝아지지 않습니다.  던전 밑바닥에서부터 당신을 따라온 그의 손길이 마침내 스스로의 모습을 갖춘 것입니다. 당신이 할 수 있는 것은 그림자도 할 수 있습니다.  이 그림자는 당신에게서 배운 기술을 사용합니다: _그림자의 망토_, _프리러닝_, _죽음의 표식_  그림자는 한자리에 머무르는 적을 내버려 두지 않습니다. 당신이 떨어진 곳에 가만히 서 있거나 멀리서 계속 공격하면, 바닥으로 스며들었다가 당신의 등 뒤에서 일어섭니다.
+[GAME] -- 어두운 그림자: "나를 두고 가겠다고? 여기까지 너를 업고 온 것은 나였는데." 
+[GAME] ** 뒤따라온 병사들이 궤짝을 쌓아 돌아갈 길을 막았다!
+AP   t21 boss=DarkShadow 805+0/950 enemies=0 taken=4 max=4
+AP   t41 boss=DarkShadow 751+0/950 enemies=0 taken=4 max=4
+AP   t61 boss=DarkShadow 582+0/950 enemies=0 taken=17 max=13
+[GAME] -- 어두운 그림자: "네가 눈을 감은 순간마다 싸운 것은 나였다! 이제 그 몸을 돌려받겠다!" 
+AP   t81 boss=DarkShadow 475+0/950 enemies=0 taken=30 max=13
+AP   t101 boss=DarkShadow 318+0/950 enemies=0 taken=30 max=13
+AP   t121 boss=DarkShadow 237+0/950 enemies=0 taken=37 max=13
+AP   t141 boss=DarkShadow 140+0/950 enemies=0 taken=49 max=13
+[GAME] -- 어두운 그림자: "...그래. 이제... 네 발로... 걸어라..." 
+[GAME] ++ 광장 너머의 쇠창살이 올라가고 성문이 열렸다!
+[GAME] 당신은 어두운 그림자을(를) 쓰러뜨렸다.
+AP DARK 이김 ROGUE 150턴 받은 피해 49 가장 큰 13 갇힘 0 피함 108 기술 {0=14, 1=39, 2=55}
+AP END p25_dark04S turns=150 taken=49 maxHit=13 dodges=108 trapped=0 events={}
+[GAME] @@ 던전의 1층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 당신은 물이 흐르는 소리를 들었다.
+AP START p25_dark05 화면층=1 level=SewerLevel feel=WATER view=8/8 lvl=28 HT=155 +8
+[GAME] @@ 당신은 왕도로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 성문을 지나자 텅 빈 광장이 나타났다. 한가운데에서 누군가가 당신을 기다리고 있다.
+AP DARK COLLECTOR CHANNELER 연막탄 [RELIC, RESONANCE, SMOKE_BOMB] 체력 760 당신의 발밑에서 떨어져 나온 그림자입니다. 얼굴도, 옷차림도, 무기를 쥔 손의 버릇까지도 당신과 똑같습니다. 다만 빛이 닿아도 밝아지지 않습니다.  던전 밑바닥에서부터 당신을 따라온 그의 손길이 마침내 스스로의 모습을 갖춘 것입니다. 당신이 할 수 있는 것은 그림자도 할 수 있습니다.  이 그림자는 당신에게서 배운 기술을 사용합니다: _대도의 팔찌_, _공명 파동_, _연막탄_  그림자는 한자리에 머무르는 적을 내버려 두지 않습니다. 당신이 떨어진 곳에 가만히 서 있거나 멀리서 계속 공격하면, 바닥으로 스며들었다가 당신의 등 뒤에서 일어섭니다.
+[GAME] -- 어두운 그림자: "나를 두고 가겠다고? 여기까지 너를 업고 온 것은 나였는데." 
+[GAME] ** 뒤따라온 병사들이 궤짝을 쌓아 돌아갈 길을 막았다!
+AP   t21 boss=DarkShadow 644+0/760 enemies=0 taken=18 max=18
+AP   t41 boss=DarkShadow 383+0/760 enemies=0 taken=38 max=19
+[GAME] -- 어두운 그림자: "네가 눈을 감은 순간마다 싸운 것은 나였다! 이제 그 몸을 돌려받겠다!" 
+AP   t61 boss=DarkShadow 361+0/760 enemies=0 taken=45 max=19
+AP   t81 boss=DarkShadow 132+0/760 enemies=0 taken=52 max=19
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] -- 어두운 그림자: "...그래. 이제... 네 발로... 걸어라..." 
+[GAME] ++ 광장 너머의 쇠창살이 올라가고 성문이 열렸다!
+[GAME] 당신은 어두운 그림자을(를) 쓰러뜨렸다.
+AP DARK 이김 COLLECTOR 95턴 받은 피해 52 가장 큰 19 갇힘 0 피함 48 기술 {0=18, 1=22, 2=14}
+AP END p25_dark05 turns=95 taken=52 maxHit=19 dodges=48 trapped=0 events={}
+[GAME] @@ 던전의 1층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 당신은 물이 흐르는 소리를 들었다.
+AP START p25_dark05S 화면층=1 level=SewerLevel feel=WATER view=8/8 lvl=29 HT=160 +8
+[GAME] @@ 당신은 왕도로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 성문을 지나자 텅 빈 광장이 나타났다. 한가운데에서 누군가가 당신을 기다리고 있다.
+AP DARK COLLECTOR CURATOR 죽음의 표식 [RELIC, CURATE, DEATH_MARK] 체력 950 당신의 발밑에서 떨어져 나온 그림자입니다. 얼굴도, 옷차림도, 무기를 쥔 손의 버릇까지도 당신과 똑같습니다. 다만 빛이 닿아도 밝아지지 않습니다.  던전 밑바닥에서부터 당신을 따라온 그의 손길이 마침내 스스로의 모습을 갖춘 것입니다. 당신이 할 수 있는 것은 그림자도 할 수 있습니다.  이 그림자는 당신에게서 배운 기술을 사용합니다: _대도의 팔찌_, _유물의 방어막_, _죽음의 표식_  그림자는 한자리에 머무르는 적을 내버려 두지 않습니다. 당신이 떨어진 곳에 가만히 서 있거나 멀리서 계속 공격하면, 바닥으로 스며들었다가 당신의 등 뒤에서 일어섭니다.
+[GAME] -- 어두운 그림자: "나를 두고 가겠다고? 여기까지 너를 업고 온 것은 나였는데." 
+[GAME] ** 뒤따라온 병사들이 궤짝을 쌓아 돌아갈 길을 막았다!
+AP   t21 boss=DarkShadow 900+51/950 enemies=0 taken=0 max=0
+AP   t41 boss=DarkShadow 843+4/950 enemies=0 taken=0 max=0
+AP   t61 boss=DarkShadow 646+0/950 enemies=0 taken=0 max=0
+AP   t81 boss=DarkShadow 589+55/950 enemies=0 taken=4 max=4
+AP   t101 boss=DarkShadow 494+32/950 enemies=0 taken=7 max=4
+[GAME] -- 어두운 그림자: "네가 눈을 감은 순간마다 싸운 것은 나였다! 이제 그 몸을 돌려받겠다!" 
+AP   t121 boss=DarkShadow 475+0/950 enemies=0 taken=7 max=4
+AP   t141 boss=DarkShadow 399+48/950 enemies=0 taken=7 max=4
+AP   t161 boss=DarkShadow 396+2/950 enemies=0 taken=8 max=4
+AP   t181 boss=DarkShadow 333+43/950 enemies=0 taken=31 max=19
+AP   t201 boss=DarkShadow 333+15/950 enemies=0 taken=31 max=19
+AP   t221 boss=DarkShadow 326+11/950 enemies=0 taken=35 max=19
+AP   t241 boss=DarkShadow 315+19/950 enemies=0 taken=46 max=19
+AP   t261 boss=DarkShadow 240+0/950 enemies=0 taken=46 max=19
+AP   t281 boss=DarkShadow 240+7/950 enemies=0 taken=51 max=19
+AP   t301 boss=DarkShadow 154+0/950 enemies=0 taken=54 max=19
+AP   t321 boss=DarkShadow 33+12/950 enemies=0 taken=83 max=19
+[GAME] -- 어두운 그림자: "...그래. 이제... 네 발로... 걸어라..." 
+[GAME] ++ 광장 너머의 쇠창살이 올라가고 성문이 열렸다!
+[GAME] 당신은 어두운 그림자을(를) 쓰러뜨렸다.
+AP DARK 이김 COLLECTOR 323턴 받은 피해 83 가장 큰 19 갇힘 0 피함 211 기술 {0=52, 1=45, 2=125}
+AP END p25_dark05S turns=323 taken=83 maxHit=19 dodges=211 trapped=0 events={}
+AP DONE

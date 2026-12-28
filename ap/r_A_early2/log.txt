@@ -1,0 +1,217 @@
+[Controllers] added manager for application, 1 managers active
+[GAME] @@ 당신은 던전의 25층으로 올라왔다.
+[GAME] @@ 던전의 19층으로 돌아왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 초보 탐험가 (6레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+AP START p07_early 화면층=19 level=CityLevel feel=NONE view=8/8 lvl=10 HT=65 +2
+AP   mob 드워프 구울 HT=22 gift=없음
+AP   mob 드워프 구울 HT=22 gift=없음
+AP   mob 화염 정령 HT=29 gift=없음
+AP   mob 서리 정령 HT=29 gift=없음
+AP   mob 전기 정령 HT=29 gift=없음
+AP   mob 혼돈 정령 HT=29 gift=없음
+AP   mob 드워프 흑마법사 HT=32 gift=없음
+AP   mob 드워프 수도승 HT=32 gift=없음
+AP   mob 골렘 HT=49 gift=없음
+AP   t1 boss=- enemies=16 taken=0 max=0
+[GAME] 당신은 화염 정령을(를) 쓰러뜨렸다.
+[GAME] 당신은 서리 정령을(를) 쓰러뜨렸다.
+[GAME] 당신은 드워프 흑마법사을(를) 쓰러뜨렸다.
+[GAME] 당신은 드워프 구울을(를) 쓰러뜨렸다.
+AP   t21 boss=- enemies=19 taken=17 max=8
+[GAME] 당신은 혼돈 정령을(를) 쓰러뜨렸다.
+[GAME] 당신은 드워프 구울을(를) 쓰러뜨렸다.
+[GAME] 당신은 드워프 구울을(를) 쓰러뜨렸다.
+[GAME] 당신은 드워프 수도승을(를) 쓰러뜨렸다.
+[GAME] ** 당신의 눈이 멀었다!
+[GAME] 당신은 전기 정령을(를) 쓰러뜨렸다.
+[GAME] @@ 배지 해금: 초보 몬스터 사냥꾼 (한 판에 적 10마리 처치)
+[GAME] 당신은 드워프 구울을(를) 쓰러뜨렸다.
+AP   t41 boss=- enemies=13 taken=42 max=8
+[GAME] 당신은 드워프 흑마법사을(를) 쓰러뜨렸다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] 당신은 서리 정령을(를) 쓰러뜨렸다.
+[GAME] 당신은 드워프 구울을(를) 쓰러뜨렸다.
+[GAME] 당신은 드워프 구울을(를) 쓰러뜨렸다.
+AP   t61 boss=- enemies=7 taken=8974 max=8930
+[GAME] 금화을(를) 얻었다.
+AP   t81 boss=- enemies=7 taken=8974 max=8930
+AP   t101 boss=- enemies=7 taken=8974 max=8930
+AP   t121 boss=- enemies=7 taken=8974 max=8930
+AP   t141 boss=- enemies=7 taken=8974 max=8930
+AP   t161 boss=- enemies=7 taken=8974 max=8930
+AP done
+AP END p07_early turns=161 taken=8974 maxHit=8930 dodges=0 trapped=0 events={}
+[GAME] @@ 던전의 18층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 이 층은 유난히 넓은 것 같다.
+AP START p08_early 화면층=18 level=CityLevel feel=LARGE view=8/8 lvl=11 HT=70 +2
+AP   mob 드워프 구울 HT=25 gift=없음
+AP   mob 드워프 구울 HT=25 gift=없음
+AP   mob 화염 정령 HT=33 gift=없음
+AP   mob 서리 정령 HT=33 gift=없음
+AP   mob 전기 정령 HT=33 gift=없음
+AP   mob 혼돈 정령 HT=33 gift=없음
+AP   mob 드워프 흑마법사 HT=36 gift=없음
+AP   mob 드워프 수도승 HT=36 gift=없음
+AP   mob 골렘 HT=56 gift=없음
+AP   t1 boss=- enemies=20 taken=0 max=0
+[GAME] 당신은 드워프 수도승을(를) 쓰러뜨렸다.
+[GAME] 당신은 서리 정령을(를) 쓰러뜨렸다.
+[GAME] 당신은 전기 정령을(를) 쓰러뜨렸다.
+[GAME] 당신은 화염 정령을(를) 쓰러뜨렸다.
+AP   t21 boss=- enemies=21 taken=3 max=3
+[GAME] 당신은 드워프 구울을(를) 쓰러뜨렸다.
+[GAME] 당신은 화염 정령을(를) 쓰러뜨렸다.
+[GAME] 당신은 혼돈 정령을(를) 쓰러뜨렸다.
+[GAME] ** 장비가 약해진 느낌을 받았다!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 능숙한 탐험가 (12레벨 도달)
+[GAME] 당신은 드워프 흑마법사을(를) 쓰러뜨렸다.
+AP   t41 boss=- enemies=16 taken=17882 max=8936
+[GAME] ** 당신은 무언가를 눈치챘다.
+[GAME] 당신은 서리 정령을(를) 쓰러뜨렸다.
+[GAME] 당신은 드워프 수도승을(를) 쓰러뜨렸다.
+AP   t61 boss=- enemies=13 taken=26807 max=8936
+[GAME] 당신은 골렘을(를) 쓰러뜨렸다.
+[GAME] 당신은 드워프 구울을(를) 쓰러뜨렸다.
+[GAME] 당신은 드워프 구울을(를) 쓰러뜨렸다.
+[GAME] 당신은 드워프 흑마법사을(를) 쓰러뜨렸다.
+AP   t81 boss=- enemies=8 taken=26812 max=8936
+[GAME] 당신은 서리 정령을(를) 쓰러뜨렸다.
+[GAME] 당신은 드워프 흑마법사을(를) 쓰러뜨렸다.
+[GAME] 당신은 드워프 구울을(를) 쓰러뜨렸다.
+AP   t101 boss=- enemies=5 taken=26819 max=8936
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] 당신은 드워프 구울을(를) 쓰러뜨렸다.
+[GAME] ** 장비가 약해진 느낌을 받았다!
+[GAME] 당신은 드워프 흑마법사을(를) 쓰러뜨렸다.
+[GAME] 당신은 전기 정령을(를) 쓰러뜨렸다.
+AP   t121 boss=- enemies=2 taken=53600 max=8936
+[GAME] 당신은 화염 정령을(를) 쓰러뜨렸다.
+[GAME] 당신은 드워프 수도승을(를) 쓰러뜨렸다.
+[GAME] 당신은 드워프 수도승을(를) 쓰러뜨렸다.
+AP   t141 boss=- enemies=1 taken=53603 max=8936
+[GAME] 당신은 화염 정령을(를) 쓰러뜨렸다.
+AP   t161 boss=- enemies=0 taken=53608 max=8936
+AP done
+AP END p08_early turns=161 taken=53608 maxHit=8936 dodges=0 trapped=0 events={}
+[GAME] @@ 던전의 17층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+AP START p09_early 화면층=17 level=CityLevel feel=NONE view=8/8 lvl=13 HT=80 +3
+AP   mob 드워프 구울 HT=28 gift=없음
+AP   mob 드워프 구울 HT=28 gift=없음
+AP   mob 화염 정령 HT=37 gift=없음
+AP   mob 서리 정령 HT=37 gift=없음
+AP   mob 전기 정령 HT=37 gift=없음
+AP   mob 혼돈 정령 HT=37 gift=없음
+AP   mob 드워프 흑마법사 HT=40 gift=없음
+AP   mob 드워프 수도승 HT=40 gift=없음
+AP   mob 골렘 HT=62 gift=없음
+AP   t1 boss=- enemies=16 taken=0 max=0
+[GAME] 당신은 전기 정령을(를) 쓰러뜨렸다.
+[GAME] 당신은 골렘을(를) 쓰러뜨렸다.
+[GAME] 당신은 서리 정령을(를) 쓰러뜨렸다.
+[GAME] 당신은 드워프 구울을(를) 쓰러뜨렸다.
+[GAME] ** 장비가 약해진 느낌을 받았다!
+AP   t21 boss=- enemies=14 taken=9032 max=8927
+[GAME] @@ 배지 해금: 능숙한 몬스터 사냥꾼 (한 판에 적 50마리 처치)
+[GAME] 당신은 드워프 구울을(를) 쓰러뜨렸다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 장비가 약해진 느낌을 받았다!
+[GAME] ** 당신에게 불이 붙었다!
+AP   t41 boss=- enemies=14 taken=26986 max=8927
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신은 마비되었다!
+[GAME] ** 당신은 움직일 수 없다!
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] ** 당신은 마비되었다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 장비가 약해진 느낌을 받았다!
+AP   t61 boss=- enemies=10 taken=45007 max=8929
+[GAME] 당신은 드워프 흑마법사을(를) 쓰러뜨렸다.
+[GAME] 당신은 드워프 흑마법사을(를) 쓰러뜨렸다.
+[GAME] 당신은 드워프 구울을(를) 쓰러뜨렸다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] 당신은 드워프 수도승을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 무언가를 눈치챘다.
+AP   t81 boss=- enemies=5 taken=62853 max=8929
+[GAME] 당신은 드워프 흑마법사을(를) 쓰러뜨렸다.
+[GAME] 당신은 드워프 수도승을(를) 쓰러뜨렸다.
+[GAME] 당신은 드워프 수도승을(를) 쓰러뜨렸다.
+AP   t101 boss=- enemies=3 taken=62856 max=8929
+[GAME] 당신은 드워프 수도승을(를) 쓰러뜨렸다.
+[GAME] 당신은 서리 정령을(를) 쓰러뜨렸다.
+[GAME] 당신은 골렘을(를) 쓰러뜨렸다.
+AP   t121 boss=- enemies=0 taken=62859 max=8929
+[GAME] 당신은 드워프 수도승을(를) 쓰러뜨렸다.
+AP   t141 boss=- enemies=0 taken=62859 max=8929
+AP   t161 boss=- enemies=1 taken=62859 max=8929
+AP done
+AP END p09_early turns=161 taken=62859 maxHit=8929 dodges=0 trapped=0 events={}
+[GAME] @@ 던전의 16층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 당신은 적들이 어둠 속에서 움직이는 것을 들었다...
+AP START p10_early 화면층=16 level=CityLevel feel=DARK view=5/5 lvl=14 HT=85 +3
+AP   mob 드워프 구울 HT=29 gift=없음
+AP   mob 드워프 구울 HT=29 gift=없음
+AP   mob 화염 정령 HT=39 gift=없음
+AP   mob 서리 정령 HT=39 gift=없음
+AP   mob 전기 정령 HT=39 gift=없음
+AP   mob 혼돈 정령 HT=39 gift=없음
+AP   mob 드워프 흑마법사 HT=42 gift=없음
+AP   mob 드워프 수도승 HT=42 gift=없음
+AP   mob 골렘 HT=66 gift=없음
+AP   t1 boss=- enemies=13 taken=0 max=0
+[GAME] ** 장비가 약해진 느낌을 받았다!
+[GAME] 당신은 전기 정령을(를) 쓰러뜨렸다.
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] 당신은 눈 깜짝할 사이에 이 층의 다른 지역으로 이동했다.
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] 당신은 서리 정령을(를) 쓰러뜨렸다.
+AP   t21 boss=- enemies=11 taken=17965 max=8923
+[GAME] 당신은 드워프 구울을(를) 쓰러뜨렸다.
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] 당신은 드워프 수도승을(를) 쓰러뜨렸다.
+[GAME] 당신은 드워프 흑마법사을(를) 쓰러뜨렸다.
+AP   t41 boss=- enemies=7 taken=17978 max=8923
+[GAME] 당신은 골렘을(를) 쓰러뜨렸다.
+[GAME] 당신은 드워프 구울을(를) 쓰러뜨렸다.
+AP   t61 boss=- enemies=4 taken=17988 max=8923
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] 당신은 드워프 흑마법사을(를) 쓰러뜨렸다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 당신은 화염 정령을(를) 쓰러뜨렸다.
+[GAME] 당신은 상급 수도승을(를) 쓰러뜨렸다.
+[GAME] 당신은 골렘을(를) 쓰러뜨렸다.
+AP   t81 boss=- enemies=1 taken=26926 max=8923
+[GAME] 반짝이는 물약을(를) 얻었다.
+AP   t101 boss=- enemies=1 taken=26926 max=8923
+AP   t121 boss=- enemies=1 taken=26926 max=8923
+AP   t141 boss=- enemies=1 taken=26926 max=8923
+AP   t161 boss=- enemies=1 taken=26926 max=8923
+AP done
+AP END p10_early turns=161 taken=26926 maxHit=8923 dodges=0 trapped=0 events={}
+AP DONE

@@ -1,0 +1,31 @@
+[Controllers] added manager for application, 1 managers active
+[GAME] @@ 당신은 던전의 25층으로 올라왔다.
+[GAME] @@ 던전의 23층으로 돌아왔다.
+[GAME] ** 당신의 발걸음이 던전에 울려 퍼졌다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 초보 탐험가 (6레벨 도달)
+AP START p03_overlap 화면층=23 level=HallsLevel feel=CHASM view=8/8 lvl=6 HT=45 +1
+[GAME] @@ 배지 해금: 초보 몬스터 사냥꾼 (한 판에 적 10마리 처치)
+AP SEAL equipped=true another=true cls=TAMER quick=3 actions=[UNEQUIP, DIRECT]
+AP   t1 boss=- enemies=0 taken=0 max=0
+AP FRONT 전 48
+AP FRONT 뒤 1 w=48
+[GAME] 소환수들이 지정한 위치로 이동한다.
+AP SEAL 저장 com.shatteredpixel.shatteredpixeldungeon.items.summoner.ContractSeal@310aee0b / 지시 뒤 front 목표
+AP FRONT 지시 뒤 2,0
+AP 벗기 true 칸=null 가방=true 동작=[EQUIP] 퀵=3
+[GAME] 먼저 유물을 착용해야 합니다.
+AP 벗은 뒤 grant: 칸=null
+AP 끼기 칸=com.shatteredpixel.shatteredpixeldungeon.items.summoner.ContractSeal@29fd8e67
+AP 옮기기 같은 것=true 모두=1 퀵=2 효과 붙음=true
+AP END p03_overlap turns=16 taken=0 maxHit=0 dodges=0 trapped=0 events={}
+AP DONE
