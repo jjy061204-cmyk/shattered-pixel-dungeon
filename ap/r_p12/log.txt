@@ -1,0 +1,2787 @@
+AP FUZZ play:12:3 씨앗 989726331 6.0분
+[Controllers] added manager for application, 1 managers active
+AP 이름 없는 아이템(건너뜀) HolyLance$HolyLanceVFX
+AP 이름 없는 아이템(건너뜀) GnollGeomancer$Boulder
+AP 그림 없는 몹(건너뜀) DirectableAlly
+AP 이름 없는 아이템(건너뜀) WandOfRegrowth$Dewcatcher$Seed
+AP 이름 없는 아이템(건너뜀) WandOfRegrowth$Seedpod$Seed
+AP 종류 아이템 669 몹 320 버프 421
+AP 판 1 COLLECTOR 어나더 도전 144
+[GAME] @@ You descend to floor 1 of the dungeon.
+[GAME] ** You sense a deadly presence.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Your armband is fully charged!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge unlocked: Novice Adventurer (Reach level 6).
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge unlocked: Adept Adventurer (Reach level 12).
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge unlocked: Expert Adventurer (Reach level 18).
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge unlocked: Master Adventurer (Reach level 24).
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge unlocked: Grandmaster Adventurer (Reach level 30).
+[GAME] ++ The mask disintegrates as its power flows into you!
+[GAME] ++ The crown glows brightly and then disintegrates as your armor transforms!
+[GAME] Ahh... The silky tofu warms you from the inside.
+[GAME] ** You are paralysed!
+[GAME] @@ You return to floor 13 of the dungeon.
+[GAME] ** There was a mimic there!
+[GAME] That food tasted delicious!
+[GAME] The defeated frog knight left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated frog knight.
+[GAME] You can't target yourself!
+[GAME] Ugh, bitter! But your stomach settles.
+[GAME] ** The thief stole elixir of aquatic rejuvenation from you!
+[GAME] ** You are blinded!
+[GAME] ** You are poisoned!
+[GAME] ** You are crippled!
+[GAME] @@ Badge unlocked: Novice Researcher (Fill in 40 catalog entries in your journal).
+[GAME] ** You must target an enemy that is adjacent to you.
+[GAME] -- The ring tightens around your finger painfully!
+[GAME] -- The thief gets away with your elixir of aquatic rejuvenation!
+[GAME] ** You catch fire!
+[GAME] ** No lingering aura is in sight.
+[GAME] ** Scroll of dread burns up!
+[GAME] You hear something die in the distance.
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] You hear something die in the distance.
+[GAME] ** The ripper demon prepares to leap!
+[GAME] ** The thief stole potion of divine inspiration from you!
+[GAME] ** You are blinded!
+[GAME] ** You are poisoned!
+[GAME] ** You are crippled!
+[GAME] A rare crazy bandit left a lingering aura! Throw the taming capsule before it fades.
+[GAME] You defeated crazy bandit.
+[GAME] ++ The awakening talisman flares up and wards off the harm!
+[GAME] That food tasted ok.
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] You float into the air!
+[GAME] You picked up: hero's ether dress of potential.
+[GAME] You devote yourself to peeling the thinnest strand possible.
+[GAME] A hidden guardian trap activates!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You feel weakened!
+[GAME] -- Stone warden killed you...
+AP 판 2 COLLECTOR 어나더 도전 0
+[GAME] @@ You descend to floor 1 of the dungeon.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Your armband is fully charged!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Novice Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Adept Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Expert Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Master Adventurer.
+[GAME] ++ The mask disintegrates as its power flows into you!
+[GAME] ++ The crown glows brightly and then disintegrates as your armor transforms!
+[GAME] You toss the walnut cakes into your mouth one by one.
+[GAME] ** You catch fire!
+[GAME] You defeated void slime.
+[GAME] ** Scroll of foresight burns up!
+[GAME] You stretch the cheese as far as your arm can reach!
+[GAME] @@ You return to floor 17 of the dungeon.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] That was a juicy steak. You feel stronger!
+[LWJGL] GLFW_FORMAT_UNAVAILABLE error
+	Description : X11: Failed to convert selection to string
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwGetClipboardString(GLFW.java:4763)
+		org.lwjgl.glfw.GLFW.glfwGetClipboardString(GLFW.java:4790)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.getContents(Lwjgl3Clipboard.java:35)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.hasContents(Lwjgl3Clipboard.java:29)
+		com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput.<init>(WndTextInput.java:165)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton$1.<init>(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.addNote(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.customNote(ItemJournalButton.java:76)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.onClick(ItemJournalButton.java:49)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+		java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+		java.base/java.lang.reflect.Method.invoke(Method.java:569)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.press(AutoPlay.java:2055)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.window(Fuzz.java:245)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.fuzz(Fuzz.java:179)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.tick(Fuzz.java:156)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:174)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.main(Fuzz.java:63)
+[LWJGL] GLFW_FORMAT_UNAVAILABLE error
+	Description : X11: Failed to convert selection to string
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwGetClipboardString(GLFW.java:4763)
+		org.lwjgl.glfw.GLFW.glfwGetClipboardString(GLFW.java:4790)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.getContents(Lwjgl3Clipboard.java:35)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.hasContents(Lwjgl3Clipboard.java:29)
+		com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput.<init>(WndTextInput.java:165)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton$1.<init>(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.addNote(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.customNote(ItemJournalButton.java:76)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.onClick(ItemJournalButton.java:49)
+		com.shatteredpixel.shatteredpixeldungeon.ui.Button$1.onClick(Button.java:75)
+		com.watabou.noosa.PointerArea.onSignal(PointerArea.java:82)
+		com.watabou.noosa.PointerArea.onSignal(PointerArea.java:27)
+		com.watabou.utils.Signal.dispatch(Signal.java:75)
+		com.watabou.input.PointerEvent.processPointerEvents(PointerEvent.java:173)
+		com.watabou.input.InputHandler.processAllEvents(InputHandler.java:66)
+		com.watabou.noosa.Game.update(Game.java:277)
+		com.watabou.noosa.Game.step(Game.java:242)
+		com.watabou.noosa.Game.render(Game.java:170)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:171)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.main(Fuzz.java:63)
+[LWJGL] GLFW_FORMAT_UNAVAILABLE error
+	Description : X11: Failed to convert selection to string
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwGetClipboardString(GLFW.java:4763)
+		org.lwjgl.glfw.GLFW.glfwGetClipboardString(GLFW.java:4790)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.getContents(Lwjgl3Clipboard.java:35)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.hasContents(Lwjgl3Clipboard.java:29)
+		com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput.<init>(WndTextInput.java:165)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton$1.<init>(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.addNote(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.customNote(ItemJournalButton.java:76)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.onClick(ItemJournalButton.java:49)
+		com.shatteredpixel.shatteredpixeldungeon.ui.Button$1.onClick(Button.java:75)
+		com.watabou.noosa.PointerArea.onSignal(PointerArea.java:82)
+		com.watabou.noosa.PointerArea.onSignal(PointerArea.java:27)
+		com.watabou.utils.Signal.dispatch(Signal.java:75)
+		com.watabou.input.PointerEvent.processPointerEvents(PointerEvent.java:173)
+		com.watabou.input.InputHandler.processAllEvents(InputHandler.java:66)
+		com.watabou.noosa.Game.update(Game.java:277)
+		com.watabou.noosa.Game.step(Game.java:242)
+		com.watabou.noosa.Game.render(Game.java:170)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:171)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.main(Fuzz.java:63)
+[GAME] ** You catch fire!
+[GAME] ++ You attach the executioner's ribbon to the dagger.
+[GAME] You ration the rice to match the very last slice of cutlet.
+[GAME] ** You are bleeding!
+[GAME] @@ Badge unlocked: Novice Enchanter (Acquire an item of level 3 or higher).
+[GAME] ** You are blinded!
+[GAME] You picked up: velvet pouch.
+[GAME] Slurp... The fried tofu releases all the broth it was holding.
+[GAME] You float into the air!
+[GAME] ++ Your weapon glows in the darkness!
+[GAME] You float into the air!
+[GAME] You float into the air!
+[GAME] @@ Badge unlocked: Adept Researcher (Fill in 80 catalog entries in your journal).
+[GAME] ** You are melting!
+[GAME] 132 gold vanishes into the device.
+[GAME] Slurp... The fried tofu releases all the broth it was holding.
+[GAME] You pick them off one by one with a toothpick!
+[GAME] You picked up: hero's garb.
+[GAME] Slurp... The fried tofu releases all the broth it was holding.
+[GAME] 88 gold vanishes into the device.
+[GAME] You pick them off one by one with a toothpick!
+[GAME] You dunk them deep in the cheese!
+[GAME] @@ Badge unlocked: Novice Gourmet (Eat food 10 times in one game).
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] -- The artifact painfully binds itself to you.
+[GAME] A cool, tingling feeling loosens your muscles!
+[GAME] ** You catch fire!
+[GAME] ++ The taming capsule grew stronger! Partners have 0% more health and damage.
+[GAME] ++ The taming capsule grew stronger! Partners have 0% more health and damage.
+[GAME] ++ The taming capsule grew stronger! Partners have 0% more health and damage.
+[GAME] ++ The taming capsule grew stronger! Partners have 0% more health and damage.
+[GAME] ++ The taming capsule grew stronger! Partners have 0% more health and damage.
+[GAME] ++ The taming capsule grew stronger! Partners have 0% more health and damage.
+[GAME] ++ Your heroic armor's properties have been transferred!
+[GAME] Chew, chew... A familiar taste. Your fighting spirit rises!
+[GAME] You pick them off one by one with a toothpick!
+[GAME] ++ You attach the executioner's ribbon to the chilling quarterstaff.
+[GAME] @@ Badge unlocked: Well Equipped (Fill in one catalog entry for every type of equipment item in your journal).
+[GAME] ** The armor does not have enough charge to use its special power!
+[GAME] ** You can't remove a cursed item!
+[GAME] You carve up the pineapple. The peel put up a good fight.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** No lingering aura is in sight.
+[GAME] That food tasted delicious!
+[GAME] ** You can't remove a cursed item!
+[GAME] You fall into a deep magical sleep.
+[GAME] ++ A rock spirit dwells in the center of your forest wand. Its power now fills your bolts.
+[GAME] You pop them one at a time. Your fingertips tingle.
+[GAME] @@ Badge unlocked: Duelist Unlocked! (Unlock the Duelist by equipping a tier 2 or higher weapon with no strength penalty).
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You catch fire!
+[GAME] ** You feel fragile!
+[GAME] ** You catch fire!
+[GAME] You start with the tail. Custard oozes out!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** That catalyst is too far. It must be visible and within 3 tiles.
+[GAME] Plump grapes pop in your mouth!
+[GAME] A proper meal. You feel full.
+[GAME] You release the rock spirit back to nature.
+[GAME] ++ A water spirit dwells in the center of your forest wand. Its power now fills your bolts.
+[GAME] That food tasted delicious!
+[GAME] ** No lingering aura is in sight.
+[GAME] ++ The rock spirit settles into a side slot of the forest wand.
+[GAME] You pop the sweet strawberry into your mouth!
+[GAME] @@ Badge unlocked: Adept Gourmet (Eat food 20 times in one game).
+[GAME] ** No lingering aura is in sight.
+[GAME] Plump grapes pop in your mouth!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] You are too healthy, and resist the urge to sleep.
+[GAME] You picked up: strawberry.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] You picked up: grape juice.
+[GAME] ** You are paralysed!
+[GAME] ** You can't remove a cursed item!
+[GAME] ++ The taming capsule grew stronger! Partners have 0% more health and damage.
+[GAME] ++ The taming capsule grew stronger! Partners have 0% more health and damage.
+[GAME] ++ The taming capsule grew stronger! Partners have 0% more health and damage.
+[GAME] ++ The taming capsule grew stronger! Partners have 0% more health and damage.
+[GAME] ++ The taming capsule grew stronger! Partners have 0% more health and damage.
+[GAME] ++ The taming capsule grew stronger! Partners have 0% more health and damage.
+[GAME] @@ You return to floor 17 of the dungeon.
+[GAME] ** Your sundial isn't casting a shadow, you feel uneasy.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+AP BUG 저장 어긋남 | 이어 하기 가방 DimensionalSundial
+   뜻 앞 [, the sundial seems to attract danger.  Typically this trinket will reduce the spawning rate of enemies by _5%_ during the daytime in real life (8am-8pm), and i] 뒤 [, the sundial seems to attract danger.  At its current level, this trinket will reduce the spawning rate of enemies by _5%_ during the daytime in real life (8am]
+   층 17/1 VaultLevel 도전 0 영웅 COLLECTOR/CHANNELER/SmokeBomb lv24 HP135/135 ready=true
+   앞 동작
+      얻음 ScrollOfPassage +0 x5
+      얻음 Sundae +0 x1
+      얻음 StoneOfDeepSleep +0 x2
+      아이템 DragonHorn +0 THROW
+      칸 고름 2826
+      아이템 MasterThievesArmband +0 UNEQUIP
+      쉼
+      발밑 HEAP
+      아이템 MasterThievesArmband +0 UNEQUIP
+      아이템 MasterThievesArmband +0 UNEQUIP
+      아이템 GrapeJuice +0 DROP
+      발밑 HEAP
+      아이템 ThrowingStone +0 THROW
+      칸 고름 2762 Hero
+      걸음 2947
+      아이템 Grapes +0 THROW
+      칸 고름 -1
+      버프 Paralysis → Hero
+      아이템 MasterThievesArmband +0 DROP
+      발밑 HEAP
+      화면 단추 Button
+      창 WndJournal [This Run ¶ Overall ¶ Novice Enchanter ¶ Adept Gourmet ¶ Mast]
+      창 닫기 WndJournal
+      저장하고 이어 하기
+AP    그림 bug1 저장 어긋남 | 이어 하기 가방 DimensionalSundial
+[GAME] You find yourself scanning the area as you eat.
+[GAME] The rock spirit awakens in the center of the forest wand.
+[GAME] ** You catch fire!
+[GAME] The water spirit awakens in the center of the forest wand.
+[GAME] ** The teleportation magic fails.
+[GAME] ** You can't remove a cursed item!
+[GAME] The rock spirit awakens in the center of the forest wand.
+[GAME] ** You can't remove a cursed item!
+[GAME] The water spirit awakens in the center of the forest wand.
+[GAME] You picked up: strawberry.
+[GAME] ** You can't remove a cursed item!
+[GAME] The rock spirit awakens in the center of the forest wand.
+[GAME] ** No lingering aura is in sight.
+[GAME] Plump grapes pop in your mouth!
+[GAME] ** There is no catalyst to call a spirit from there.
+[GAME] You picked up: encyclopedia.
+[GAME] The water spirit awakens in the center of the forest wand.
+[GAME] The rock spirit awakens in the center of the forest wand.
+[GAME] You picked up: grapes.
+[GAME] ** You are charmed!
+[GAME] The water spirit awakens in the center of the forest wand.
+[GAME] @@ Badge unlocked: Adept Enchanter (Acquire an item of level 6 or higher).
+[GAME] ** That catalyst is too far. It must be visible and within 3 tiles.
+[GAME] Only a Chip Shooter can use this.
+[GAME] The rock spirit awakens in the center of the forest wand.
+[GAME] ** That catalyst is too far. It must be visible and within 3 tiles.
+[GAME] You picked up: master thieves' armband.
+[GAME] The water spirit awakens in the center of the forest wand.
+[GAME] The rock spirit awakens in the center of the forest wand.
+[GAME] You picked up: golden censer.
+[GAME] You picked up: cup udon.
+[GAME] The water spirit awakens in the center of the forest wand.
+[GAME] You picked up: adhesive bandage.
+[GAME] The rock spirit awakens in the center of the forest wand.
+[GAME] The water spirit awakens in the center of the forest wand.
+[GAME] You start with the tail. Custard oozes out!
+[GAME] ** You feel weakened!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** No lingering aura is in sight.
+[GAME] The defeated dwarven skeleton left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated dwarven skeleton.
+[GAME] 88 gold vanishes into the device.
+[GAME] The rock spirit awakens in the center of the forest wand.
+[GAME] The water spirit awakens in the center of the forest wand.
+[GAME] The rock spirit awakens in the center of the forest wand.
+[GAME] The water spirit awakens in the center of the forest wand.
+[GAME] The defeated captured shaman left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** You are charmed!
+[GAME] You stick the bandage over your wound.
+[GAME] The rock spirit awakens in the center of the forest wand.
+[GAME] The water spirit awakens in the center of the forest wand.
+[GAME] Slurp... The fried tofu releases all the broth it was holding.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** The card refuses to work here.
+[GAME] The rock spirit awakens in the center of the forest wand.
+[GAME] The water spirit awakens in the center of the forest wand.
+[GAME] Chewy and sweet. You feel wonderful!
+[GAME] The rock spirit awakens in the center of the forest wand.
+[GAME] You picked up: cloak of shadows.
+[GAME] Slurp... The fried tofu releases all the broth it was holding.
+[GAME] ++ Apple! Your steps feel lighter.
+[GAME] You close your eyes and pick one...
+[GAME] ** No lingering aura is in sight.
+[GAME] Plump bits of shrimp pop inside the crispy patty!
+[GAME] Only a Chip Shooter can use this.
+[GAME] You picked up: Nano Armor.
+[GAME] You picked up: unstable spell.
+[GAME] You picked up: Rune Bookmark.
+[GAME] The water spirit awakens in the center of the forest wand.
+[GAME] The rock spirit awakens in the center of the forest wand.
+[GAME] ++ The rock spirit now dwells in your Akashic Record.
+[GAME] You picked up: exotic crystals.
+[GAME] You are now aware of the level layout.
+[GAME] The water spirit awakens in the center of the forest wand.
+[GAME] You picked up: throwing knife.
+[GAME] You picked up: cudgel.
+[GAME] The rock spirit leaves the equipment and returns to the forest wand.
+[GAME] ++ The water spirit now dwells in your Akashic Record.
+[GAME] ** No lingering aura is in sight.
+[GAME] ** You can't remove a cursed item!
+[GAME] You wipe your face and hands clean. The tissue turns pitch black.
+[GAME] -- The armor constricts around you painfully.
+[GAME] You picked up: Rune Bookmark.
+[GAME] ** You can't remove a cursed item!
+[GAME] Nutty. As always, only peanuts remain.
+[GAME] @@ Badge unlocked: Expert Gourmet (Eat food 30 times in one game).
+[GAME] The defeated frost elemental left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated frost elemental.
+[GAME] You picked up: beef jerky.
+[GAME] Crack! You catch the falling chocolate in your hand.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** That thrown weapon is already in perfect condition!
+[GAME] You can make nothing of the formulae in this book.
+[GAME] Only a Chip Shooter can use this.
+[GAME] ** You can't remove a cursed item!
+[GAME] @@ Badge unlocked: Expert Enchanter (Acquire an item of level 9 or higher).
+[GAME] ** The card refuses to work here.
+[GAME] You picked up: eroded equipment.
+[GAME] ** You catch fire!
+[GAME] That food tasted ok.
+[GAME] ** You can't remove a cursed item!
+[GAME] ++ The taming capsule grew stronger! Partners have 0% more health and damage.
+[GAME] ++ The taming capsule grew stronger! Partners have 0% more health and damage.
+[GAME] ++ The taming capsule grew stronger! Partners have 0% more health and damage.
+[GAME] ++ The taming capsule grew stronger! Partners have 0% more health and damage.
+[GAME] ++ The taming capsule grew stronger! Partners have 0% more health and damage.
+[GAME] ++ The taming capsule grew stronger! Partners have 0% more health and damage.
+[GAME] @@ You return to floor 17 of the dungeon.
+[GAME] @@ You return to floor 19 of the dungeon.
+[GAME] ** The smell of vegetation is thick in the air.
+[GAME] ** You are melting!
+[GAME] ** You are charmed!
+[GAME] The defeated mushroom knight left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated mushroom knight.
+[GAME] ** You are poisoned!
+[GAME] The defeated monolith golem left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated monolith golem.
+[GAME] You picked up: eroded equipment.
+[GAME] You hear something die in the distance.
+[GAME] Only a Chip Shooter can use this.
+[GAME] You picked up: Akashic Record of the water spirit.
+[GAME] You can make nothing of the formulae in this book.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You are blinded!
+[GAME] ** No lingering aura is in sight.
+[GAME] ** Your equipment feels weaker!
+[GAME] ** You can't remove a cursed item!
+[GAME] You wrap tape around the gaps in your armor. Somehow it feels reassuring.
+[GAME] The defeated mountain turtle left a lingering aura. Throw the taming capsule to catch it.
+[GAME] @@ Badge unlocked: Expert Researcher (Fill in 160 catalog entries in your journal).
+[GAME] The defeated gnoll scout left a lingering aura. Throw the taming capsule to catch it.
+[GAME] @@ Badge unlocked: Novice Monster Hunter (Defeat 10 enemies in one game).
+[GAME] You defeated gnoll scout.
+[GAME] The defeated Garon the Dragonslayer left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated stacked slime left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated stacked slime.
+[GAME] You picked up: lucky Rift Javelin.
+[GAME] Brain freeze!
+[GAME] ++ You attach the frost bell to the kinetic arcane tome.
+[GAME] The defeated red slime left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated red slime.
+[GAME] ** You can't remove a cursed item!
+[GAME] Brain freeze!
+[GAME] -- Royal Arbalist: "Shut your windows! Get the children inside! ...Come, then, monster!" 
+[GAME] ** You can't remove a cursed item!
+[GAME] You picked up: bistre potion.
+[GAME] ** You can't remove a cursed item!
+[GAME] You picked up: clockwork armor.
+[GAME] ** You can't remove a cursed item!
+[GAME] You picked up: broken staff.
+[GAME] ** You can't remove a cursed item!
+[GAME] You picked up: lucky Rift Javelin.
+[GAME] @@ You come to your senses in the middle of a bright, noisy city of glass and stone. Shop signs glow all along the street. This must be the modern world. The _jeweler_ just across the street looks like a place to exchange your gold for local money.
+[GAME] @@ You return to floor 19 of the dungeon.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You are melting!
+[GAME] You eat them by the handful!
+[GAME] ++ The taming capsule grew stronger! Partners have 0% more health and damage.
+[GAME] ++ The taming capsule grew stronger! Partners have 0% more health and damage.
+[GAME] ++ The taming capsule grew stronger! Partners have 0% more health and damage.
+[GAME] ++ The taming capsule grew stronger! Partners have 0% more health and damage.
+[GAME] ++ The taming capsule grew stronger! Partners have 0% more health and damage.
+[GAME] ++ The taming capsule grew stronger! Partners have 0% more health and damage.
+[GAME] @@ You return to floor 19 of the dungeon.
+[GAME] -- Your grip involuntarily tightens around the weapon.
+[GAME] -- Chicken Shop Owner: "Watch it! I won't warn you again." 
+[GAME] ** You can't remove a cursed item!
+[GAME] Moviegoer: "This seat has the best view."
+[GAME] Moviegoer: "I bought way too big a cola."
+[GAME] ** No lingering aura is in sight.
+[GAME] ** You can't remove a cursed item!
+[GAME] Moviegoer: "Last week's sci-fi film was amazing."
+[GAME] Moviegoer: "Oh, let me move my knees for you."
+[GAME] @@ You return to floor 19 of the dungeon.
+[GAME] ** The smell of vegetation is thick in the air.
+[GAME] ** You sense a deadly presence.
+[GAME] The defeated griffin left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** The spear-wielding gnoll moves to attack!
+[GAME] ** You catch fire!
+[GAME] You hear something die in the distance.
+[GAME] ** You are melting!
+[GAME] ** You catch fire!
+[GAME] A rare crazy bandit left a lingering aura! Throw the taming capsule before it fades.
+[GAME] Only a Chip Shooter can use this.
+[GAME] Royal Halberdier falls to their knees and can fight no longer.
+[GAME] ** Frozen carpaccio burns up!
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] ** You noticed something.
+[GAME] ** Your equipment feels weaker!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You catch fire!
+[GAME] Royal Halberdier reads a scroll of return and goes back to the castle.
+[GAME] The defeated gnoll scout left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated marsupial rat left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated fire elemental left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated frost elemental left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated frost elemental.
+[GAME] That food tasted delicious!
+[GAME] @@ Badge unlocked: Adept Score Chaser (End a run with a score of 25,000 or higher).
+[GAME] -- Golem killed you...
+AP 판 3 COLLECTOR 어나더 도전 176
+[GAME] @@ You descend to floor 1 of the dungeon.
+[GAME] ** You sense a deadly presence.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Your armband is fully charged!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Novice Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Adept Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Expert Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Master Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Grandmaster Adventurer.
+[GAME] ++ The mask disintegrates as its power flows into you!
+[GAME] ++ The crown glows brightly and then disintegrates as your armor transforms!
+[GAME] @@ Badge endorsed: Adept Enchanter.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] You defeated sewer snake.
+[GAME] ** You are bleeding!
+[GAME] @@ You return to floor 4 of the dungeon.
+[GAME] ** This dungeon floor seems unusually large.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You sense a deadly presence.
+[GAME] You picked up: waterskin.
+[GAME] You picked up: exotic scroll of BERKANAN.
+[GAME] You nearly snap the spoon while unfolding it. A hearty cup!
+[GAME] You defeated sewer crab.
+[GAME] You defeated lesser earth spirit.
+[GAME] Brain freeze!
+[GAME] You defeated gnoll scout.
+[GAME] You defeated gnoll scout.
+[GAME] ** You are bleeding!
+[GAME] ** You can't move!
+[GAME] You defeated swarm of flies.
+[GAME] You picked up: grape juice.
+[GAME] Brain freeze!
+[GAME] That food tasted delicious!
+[GAME] Plump grapes pop in your mouth!
+[GAME] ++ You feel light as a feather!
+[GAME] You defeated basilisk.
+[GAME] You can't target yourself!
+[GAME] You defeated flower fairy.
+[GAME] ** You are crippled!
+[GAME] ** You catch fire!
+[GAME] Only a Chip Shooter can use this.
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] You defeated swarm of flies.
+[GAME] ** You are bleeding!
+[GAME] ** You catch fire!
+[GAME] ** You are crippled!
+[GAME] You picked up: waterskin.
+[GAME] Only a Chip Shooter can use this.
+[GAME] You hear something die in the distance.
+[GAME] @@ Badge endorsed: Novice Monster Hunter.
+[GAME] @@ Badge endorsed: Expert Enchanter.
+[GAME] You picked up: food basket.
+[GAME] You hear something die in the distance.
+[GAME] ** Scroll of retribution burns up!
+[GAME] You defeated slime.
+[GAME] You roll the lamb in cumin. Your strength surges!
+[GAME] ** You are bleeding!
+[GAME] You hear something die in the distance.
+[GAME] ** You are charmed!
+[GAME] @@ Badge endorsed: Novice Score Chaser.
+[GAME] -- Dragon priestess killed you...
+AP 판 4 COLLECTOR 어나더 도전 144
+[GAME] @@ You descend to floor 1 of the dungeon.
+[GAME] ** You sense a deadly presence.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Your armband is fully charged!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Novice Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Adept Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Expert Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Master Adventurer.
+[GAME] ++ The mask disintegrates as its power flows into you!
+[GAME] ++ Rat King's paws glow brightly as your armor transforms!
+[GAME] ** You are charmed!
+[GAME] ** You can't move!
+[GAME] @@ You return to floor 13 of the dungeon.
+[GAME] ** There's nothing to target there!
+[GAME] -- Your grip involuntarily tightens around the weapon.
+[GAME] You defeated slime.
+[GAME] ** You can't remove a cursed item!
+[GAME] You picked up: stewed meat.
+[GAME] A cool, tingling feeling loosens your muscles!
+[GAME] ** The card refuses to work here.
+[GAME] ** The card refuses to work here.
+[GAME] -- This thrown weapon is cursed!
+[GAME] You defeated wraith.
+[GAME] You defeated boulder spirit.
+[GAME] You picked up: throwing knife.
+[GAME] ** You are paralysed!
+[GAME] You picked up: gummy bears.
+[GAME] ** The card refuses to work here.
+[GAME] ** The card refuses to work here.
+[GAME] That food tasted delicious!
+[GAME] You go for the head first. You feel bouncy.
+[GAME] You defeated frog commander.
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] ** You can't move!
+[GAME] ** You can't move!
+[GAME] You go for the head first. You feel bouncy.
+[GAME] ** You are charmed!
+[GAME] Your item has been identified: eroded scale armor of repulsion.
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] ** The card refuses to work here.
+[GAME] ** You have no grimoire to hold a summon.
+[GAME] You picked up: gummy bears.
+[GAME] ** You noticed something.
+[GAME] ** You are charmed!
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] You picked up: pressure lance.
+[GAME] Nutty! The peanut crunches between your teeth.
+[GAME] @@ Badge endorsed: Adept Enchanter.
+[GAME] You defeated sewer crab.
+[GAME] You picked up: throwing knife.
+[GAME] ** You are charmed!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You have no grimoire to hold a summon.
+[GAME] ** You are charmed!
+[GAME] ** You are charmed by that enemy and can't attack them.
+[GAME] ** You can't remove a cursed item!
+[GAME] You defeated stone soldier.
+[GAME] ** You can't remove a cursed item!
+[GAME] You roll the lamb in cumin. Your strength surges!
+[GAME] @@ You return to floor 13 of the dungeon.
+[GAME] ** You sense a deadly presence.
+AP BUG 저장 어긋남 | 이어 하기 가방 ParchmentScrap
+   뜻 앞 [eapons and armor found in the dungeon.  Typically this trinket will make enchantments and glyphs _2x_ as common, and curses on weapons and armor _1.5x_ as commo] 뒤 [eapons and armor found in the dungeon.  At its current level this trinket will make enchantments and glyphs _2x_ as common, and curses on weapons and armor _1.5]
+   층 13/7 SanctuaryLevel 도전 144 영웅 COLLECTOR/CHANNELER/Ratmogrify lv24 HP115/135 ready=true
+   앞 동작
+      누름 StoneSoldier@969
+      아이템 ThrowingKnife +0 THROW
+      쉼
+      누름 StoneSoldier@969
+      누름 StoneSoldier@969
+      바쁜 중에 칸 누름
+      아이템 BubbleTea +0 THROW
+      바쁜 중에 칸 누름
+      아이템 PressureLance +0 EQUIP
+      누름 StoneSoldier@969
+      쉼
+      아이템 ModernFoods$PeanutBread +0 THROW
+      칸 고름 969 GhoulGnoll
+      누름 GhoulGnoll@969
+      바쁜 중에 칸 누름
+      아이템 Greatsword +7 THROW
+      칸 고름 1129
+      바쁜 중에 칸 누름
+      누름 GhoulGnoll@969
+      바쁜 중에 칸 누름
+      아이템 OrnamentalSword +0 UNEQUIP
+      아이템 ModernFoods$LambSkewer +0 EAT
+      바쁜 중에 칸 누름
+      저장하고 이어 하기
+AP    그림 bug2 저장 어긋남 | 이어 하기 가방 ParchmentScrap
+[GAME] ** You have no summons out.
+[GAME] ** You can't remove a cursed item!
+[GAME] You do not know how to work with these oils.
+[GAME] ** You can't remove a cursed item!
+[GAME] You do not know how to work with these oils.
+[GAME] ** You have no summons out.
+[GAME] You put the lollipop in your mouth. You feel like you can do anything!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You are charmed!
+[GAME] Nutty! The peanut crunches between your teeth.
+[GAME] ** You have no grimoire to hold a summon.
+[GAME] ** You can't remove a cursed item!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ** You are charmed!
+[GAME] You do not know how to work with these oils.
+[GAME] ** You can't remove a cursed item!
+[GAME] You flip through the pages and study the floor around you.
+[GAME] There seem to be no hidden traps nearby.
+[GAME] @@ Badge endorsed: Novice Monster Hunter.
+[GAME] ** You cannot wear two of the same artifact.
+[GAME] You hear something die in the distance.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] You picked up: pressure lance.
+[GAME] ** You feel weakened!
+[GAME] A hidden warping trap activates!
+[GAME] In a blink of an eye you were teleported to another location of the level.
+[GAME] ** The ghoul gnoll falls... but it is still twitching.
+[GAME] You defeated ghoul gnoll.
+[GAME] ** The card refuses to work here.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You have no grimoire to hold a summon.
+[GAME] ** You cannot wear two of the same artifact.
+[GAME] @@ You return to floor 16 of the dungeon.
+[GAME] ** You have unspent talent points!
+[GAME] ** The atmosphere hints that this floor hides many secrets.
+[GAME] ** You sense a deadly presence.
+[GAME] The beacon was set at your current location.
+[GAME] ** You noticed something.
+[GAME] ** You have no summons out.
+[GAME] You do not know how to work with these oils.
+[GAME] You lick the last of the cheese powder off your fingers!
+[GAME] ** You can only use this inside the cinema screening hall.
+[GAME] You put the lollipop in your mouth. You feel like you can do anything!
+[GAME] Bouncy! Real grapes seem a little dull now.
+[GAME] @@ Badge endorsed: Novice Gourmet.
+[GAME] ** You are charmed!
+[GAME] ** You are charmed by that enemy and can't attack them.
+[GAME] Bouncy! Real grapes seem a little dull now.
+[GAME] You picked up: scroll of summoning.
+[GAME] -- The armor constricts around you painfully.
+[GAME] ** You catch fire!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] You do not know how to work with these oils.
+[GAME] ** That chest is a mimic!
+[GAME] You put the lollipop in your mouth. You feel like you can do anything!
+[GAME] ** You are charmed!
+[GAME] You do not know how to work with these oils.
+[GAME] ** You can't remove a cursed item!
+[GAME] You do not know how to work with these oils.
+[GAME] ** You have no grimoire to hold a summon.
+[GAME] ** You are charmed!
+[GAME] ** You are charmed by that enemy and can't attack them.
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] @@ You return to floor 16 of the dungeon.
+[GAME] ** You have unspent talent points!
+[GAME] ** The atmosphere hints that this floor hides many secrets.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You are charmed!
+[GAME] ** You catch fire!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You cannot wear two of the same artifact.
+[GAME] ** You cannot wear two of the same artifact.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated volcano slime.
+[GAME] You defeated red slime.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** The ripper demon prepares to leap!
+[GAME] ** You catch fire!
+[GAME] ** You are poisoned!
+[GAME] ** You are bleeding!
+[GAME] ** You cannot wear two of the same artifact.
+[GAME] You do not know how to work with these oils.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You are poisoned!
+[GAME] You do not know how to work with these oils.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] ** You can't remove a cursed item!
+[GAME] -- The crab blocks with its massive claw.
+[GAME] You picked up: ferret tuft.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] ** You are charmed!
+[GAME] ** You can't remove a cursed item!
+[GAME] You do not know how to work with these oils.
+[GAME] @@ You come to your senses in the middle of a bright, noisy city of glass and stone. Shop signs glow all along the street. This must be the modern world. The _jeweler_ just across the street looks like a place to exchange your gold for local money.
+[GAME] @@ You return to floor 16 of the dungeon.
+[GAME] ** You have unspent talent points!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** Elixir of aquatic rejuvenation freezes!
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] You picked up: ferret tuft.
+[GAME] ** You can't remove a cursed item!
+[GAME] You do not know how to work with these oils.
+[GAME] ** You are paralysed!
+[GAME] You picked up: summon elemental.
+[GAME] @@ You return to floor 16 of the dungeon.
+[GAME] ** You have unspent talent points!
+[GAME] ** The atmosphere hints that this floor hides many secrets.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You catch fire!
+[GAME] ** You are poisoned!
+[GAME] You defeated blood thrall.
+[GAME] ** You can't move!
+[GAME] You defeated mermaid.
+[GAME] ** You catch fire!
+[GAME] ** You can't remove a cursed item!
+[GAME] @@ You come to your senses in the middle of a bright, noisy city of glass and stone. Shop signs glow all along the street. This must be the modern world. The _jeweler_ just across the street looks like a place to exchange your gold for local money.
+[GAME] @@ You return to floor 16 of the dungeon.
+[GAME] ** You have unspent talent points!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You catch fire!
+[GAME] ** You have no summons out.
+[GAME] ** You can't remove a cursed item!
+[GAME] It melts in your mouth. Your feet leave the ground!
+[GAME] ** You have no summons out.
+[GAME] ** Blizzard brew freezes!
+[GAME] ** There is no trap there.
+[GAME] You picked up: summon elemental.
+[GAME] You picked up: chocolate truffles.
+[GAME] ** You cannot wear two of the same artifact.
+[GAME] ** There is no trap there.
+[GAME] @@ You return to floor 16 of the dungeon.
+[GAME] Smooth and nutty. You feel energized!
+[GAME] You do not know how to work with these oils.
+[GAME] ** You cannot wear two of the same artifact.
+[GAME] ** You have no summons out.
+[GAME] ** You can't remove a cursed item!
+[GAME] You picked up: chocolate truffles.
+[GAME] You picked up: gilded macaron.
+[GAME] @@ You return to floor 16 of the dungeon.
+[GAME] ** The atmosphere hints that this floor hides many secrets.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You sense a deadly presence.
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] ** You catch fire!
+[GAME] You let the truffle melt slowly. Your heart races!
+[GAME] You picked up: pain relief patch.
+[GAME] ** You catch fire!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** The card's light has gone out. Defeating a boss will recharge it.
+[GAME] That food tasted delicious!
+[GAME] ** Your equipment feels weaker!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You are poisoned!
+[GAME] ** The ripper demon prepares to leap!
+[GAME] ** You can't move!
+[GAME] You do not know how to work with these oils.
+[GAME] You defeated fungal spinner.
+[GAME] You do not know how to work with these oils.
+[GAME] That food tasted delicious!
+[GAME] You defeated ripper demon.
+[GAME] ** The card's light has gone out. Defeating a boss will recharge it.
+[GAME] @@ Badge unlocked: Novice Treasure Hunter (Collect 250 gold in one game).
+[GAME] -- The crab blocks with its massive claw.
+[GAME] The shopkeeper reluctantly returns your item.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] A hidden frost trap activates!
+[GAME] You don't know how to use these tools.
+[GAME] ** Your equipment feels weaker!
+[GAME] You picked up: gilded macaron.
+[GAME] You hear something die in the distance.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] ** You catch fire!
+[GAME] ** You are poisoned!
+[GAME] ** The card's light has gone out. Defeating a boss will recharge it.
+[GAME] ** You catch fire!
+[GAME] ** Exotic scroll of GYFU burns up!
+[GAME] You do not know how to work with these oils.
+[GAME] ** You have no summons out.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You catch fire!
+[GAME] ** You don't have a matching key.
+[GAME] ** You can't remove a cursed item!
+[GAME] You don't know how to use these tools.
+[GAME] ** Exotic scroll of SOWILO burns up!
+[GAME] You swallow a pill and the world stops spinning.
+[GAME] ** The card's light has gone out. Defeating a boss will recharge it.
+[GAME] You defeated frost elemental.
+[GAME] ** You have no summons out.
+[GAME] @@ You return to floor 16 of the dungeon.
+[GAME] ** The atmosphere hints that this floor hides many secrets.
+[GAME] ** You sense a deadly presence.
+[GAME] You don't know how to use these tools.
+[GAME] @@ You return to floor 24 of the dungeon.
+[GAME] ** Your steps echo across the dungeon.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You cannot wear two of the same artifact.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] You do not know how to work with these oils.
+[GAME] ** The card's light has gone out. Defeating a boss will recharge it.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You cannot wear two of the same artifact.
+[GAME] ** You cannot wear two of the same artifact.
+[GAME] You defeated venom cockatrice.
+[GAME] ** You cannot wear two of the same artifact.
+[GAME] ** You are crippled!
+[GAME] ** You are charmed!
+[GAME] You defeated starlight firefly.
+[GAME] That food tasted ok.
+[GAME] You don't know how to use these tools.
+[GAME] You do not know how to work with these oils.
+[GAME] You don't know how to use these tools.
+[GAME] You do not know how to work with these oils.
+[GAME] ** You cannot wear two of the same artifact.
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] ** You are charmed!
+[GAME] You do not know how to work with these oils.
+[GAME] Crisp and tangy. Your mouth feels refreshed.
+[GAME] ** You have no summons out.
+[GAME] @@ Badge endorsed: Expert Enchanter.
+[GAME] ** You can't remove a cursed item!
+[LWJGL] GLFW_FORMAT_UNAVAILABLE error
+	Description : X11: Failed to convert selection to string
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwGetClipboardString(GLFW.java:4763)
+		org.lwjgl.glfw.GLFW.glfwGetClipboardString(GLFW.java:4790)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.getContents(Lwjgl3Clipboard.java:35)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.hasContents(Lwjgl3Clipboard.java:29)
+		com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput.<init>(WndTextInput.java:165)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton$1.<init>(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.addNote(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.customNote(ItemJournalButton.java:76)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.onClick(ItemJournalButton.java:49)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+		java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+		java.base/java.lang.reflect.Method.invoke(Method.java:569)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.press(AutoPlay.java:2055)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.window(Fuzz.java:245)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.fuzz(Fuzz.java:179)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.tick(Fuzz.java:156)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:174)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.main(Fuzz.java:63)
+[GAME] ** The card's light has gone out. Defeating a boss will recharge it.
+[GAME] ** You cannot wear two of the same artifact.
+[GAME] You hear something die in the distance.
+[GAME] ** You cannot wear two of the same artifact.
+[GAME] You don't know how to use these tools.
+[GAME] Chewy! But it is no match for the food stall.
+[GAME] @@ Badge endorsed: Adept Gourmet.
+[GAME] You hear something die in the distance.
+[GAME] You hear something die in the distance.
+[GAME] You hear something die in the distance.
+[GAME] You hear something die in the distance.
+[GAME] You hear something die in the distance.
+[GAME] ** The ripper demon prepares to leap!
+[GAME] ** You can't remove a cursed item!
+[GAME] You picked up: scroll of RAIDO.
+[GAME] ** You are paralysed!
+[GAME] You hear something die in the distance.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You have no summons out.
+[GAME] -- The crab blocks with its massive claw.
+[GAME] ** You catch fire!
+[GAME] A hidden corrosive gas trap activates!
+[GAME] ** You are melting!
+[GAME] You don't know how to use these tools.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] You don't know how to use these tools.
+[GAME] You picked up: marshmallows.
+[GAME] A hidden storm trap activates!
+[GAME] ** You are paralysed!
+[GAME] You hear something die in the distance.
+[GAME] ** You are paralysed!
+[GAME] ** The card's light has gone out. Defeating a boss will recharge it.
+[GAME] You do not know how to work with these oils.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You are paralysed!
+[GAME] ** The ripper demon prepares to leap!
+[GAME] You can't target yourself!
+[GAME] You do not know how to work with these oils.
+[GAME] ** You catch fire!
+[GAME] ** You are crippled!
+[GAME] You defeated frog commander.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You are charmed!
+[GAME] ** You are charmed!
+[GAME] ** You are charmed!
+[GAME] ** You are charmed by that enemy and can't attack them.
+[GAME] Crunch! Your hand returns to the bag on its own.
+[GAME] ** You are charmed!
+[GAME] ** You catch fire!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** The card's light has gone out. Defeating a boss will recharge it.
+[GAME] ** The ripper demon prepares to leap!
+[GAME] ** You are bleeding!
+[GAME] ** You can't remove a cursed item!
+[GAME] You do not know how to work with these oils.
+[GAME] ** You catch fire!
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] You eat them by the handful!
+[GAME] @@ You return to floor 24 of the dungeon.
+[GAME] ** Your steps echo across the dungeon.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You sense a deadly presence.
+[GAME] You do not know how to work with these oils.
+[GAME] You picked up: wayward Lucky Seven.
+[GAME] You picked up: wondrous scimitar.
+[GAME] You picked up: torn alchemy book page.
+[GAME] You defeated rune sentinel.
+[GAME] ** You are crippled!
+[GAME] ** You are charmed!
+[GAME] You defeated DM-150.
+[GAME] ** You catch fire!
+[GAME] You do not know how to work with these oils.
+[GAME] You defeated wraith.
+[GAME] ** You are crippled!
+[GAME] ** You are crippled!
+[GAME] ** You are paralysed!
+[GAME] @@ Badge unlocked: Adept Monster Hunter (Defeat 50 enemies in one game).
+[GAME] You defeated drake whelp.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You cannot wear two of the same artifact.
+[GAME] You do not know how to work with these oils.
+[GAME] ** You are crippled!
+[GAME] ** You have no summons out.
+[GAME] ** The card's light has gone out. Defeating a boss will recharge it.
+[GAME] You do not know how to work with these oils.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You have no summons out.
+[GAME] You defeated lesser earth spirit.
+[GAME] You do not know how to work with these oils.
+[GAME] ** You are charmed!
+[GAME] ** You are charmed by that enemy and can't attack them.
+[GAME] You do not know how to work with these oils.
+[GAME] You defeated Fenrir.
+[GAME] ** You are charmed by that enemy and can't attack them.
+[GAME] ** You are charmed by that enemy and can't attack them.
+[GAME] You do not know how to work with these oils.
+[GAME] ** The card's light has gone out. Defeating a boss will recharge it.
+[GAME] ** You catch fire!
+[GAME] You hear something die in the distance.
+[GAME] ** You are charmed!
+[GAME] You defeated shadow slime.
+[GAME] ** The card's light has gone out. Defeating a boss will recharge it.
+[GAME] You defeated silver wolf.
+[GAME] You defeated mushling.
+[GAME] ** You are crippled!
+[GAME] @@ Badge unlocked: Master Researcher (Fill in 320 catalog entries in your journal).
+[GAME] ** You cannot wear two of the same artifact.
+[GAME] Slurp... The fried tofu releases all the broth it was holding.
+[GAME] ** You catch fire!
+[GAME] You put one on every finger and claw at the air. Rawr!
+[GAME] ** The ripper demon prepares to leap!
+[GAME] ** You are charmed!
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] You picked up: sealed Excalibur.
+[GAME] ** You catch fire!
+[GAME] You defeated crystal gnoll shaman.
+[GAME] ** The ripper demon prepares to leap!
+[GAME] ** The ripper demon prepares to leap!
+[GAME] ** You are bleeding!
+[GAME] You hear something die in the distance.
+[GAME] ++ You are now familiar enough with your armor to identify it.
+[GAME] ** Scroll of teleportation burns up!
+[GAME] @@ You come to your senses in the middle of a bright, noisy city of glass and stone. Shop signs glow all along the street. This must be the modern world. The _jeweler_ just across the street looks like a place to exchange your gold for local money.
+[GAME] @@ You return to floor 24 of the dungeon.
+[GAME] Slurp! You feel like you could breathe fire!
+[GAME] Bouncy! Real grapes seem a little dull now.
+[GAME] You do not know how to work with these oils.
+[GAME] ** You are poisoned!
+[GAME] @@ You return to floor 24 of the dungeon.
+[GAME] ** Your steps echo across the dungeon.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You sense a deadly presence.
+[GAME] ** The pain helps you resist the urge to sleep.
+[GAME] ** You cannot wear two of the same artifact.
+[GAME] You do not know how to work with these oils.
+[GAME] You defeated glacier slime.
+[GAME] ** You are poisoned!
+[GAME] ** You catch fire!
+[GAME] ** You can't remove a cursed item!
+[GAME] You do not know how to work with these oils.
+[GAME] You don't know how to use these tools.
+[GAME] ** You are charmed!
+[GAME] ** You cannot wear two of the same artifact.
+[GAME] You defeated goblin king.
+[GAME] ** The card's light has gone out. Defeating a boss will recharge it.
+[GAME] You defeated caustic slime.
+[GAME] ** You are poisoned!
+[GAME] ** The ripper demon prepares to leap!
+[GAME] You don't know how to use these tools.
+[GAME] ** You cannot wear two of the same artifact.
+[GAME] You defeated basilisk.
+[GAME] ** You cannot wear two of the same artifact.
+[GAME] You do not know how to work with these oils.
+[GAME] You do not know how to work with these oils.
+[GAME] ** The card's light has gone out. Defeating a boss will recharge it.
+[GAME] ** The ripper demon prepares to leap!
+[GAME] ** You are bleeding!
+[GAME] ** You catch fire!
+[GAME] You do not know how to work with these oils.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] You do not know how to work with these oils.
+[GAME] @@ You come to your senses in the middle of a bright, noisy city of glass and stone. Shop signs glow all along the street. This must be the modern world. The _jeweler_ just across the street looks like a place to exchange your gold for local money.
+[GAME] @@ You return to floor 24 of the dungeon.
+[GAME] @@ You return to floor 24 of the dungeon.
+[GAME] ** Your steps echo across the dungeon.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You sense a deadly presence.
+[GAME] ** The ripper demon prepares to leap!
+[GAME] ** You cannot wear two of the same artifact.
+[GAME] You picked up: adhesive bandage.
+[GAME] ** You are paralysed!
+[GAME] ** You catch fire!
+[GAME] You defeated basilisk.
+[GAME] ** You can't remove a cursed item!
+[GAME] You stick the bandage over your wound.
+[GAME] ** The card's light has gone out. Defeating a boss will recharge it.
+[GAME] ** You can't remove a cursed item!
+[GAME] You picked up: shrimp burger.
+[GAME] You hear something die in the distance.
+[GAME] ** You are charmed!
+[GAME] @@ You return to floor 24 of the dungeon.
+[GAME] ** Your steps echo across the dungeon.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You sense a deadly presence.
+[GAME] You hear something die in the distance.
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] You hear something die in the distance.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** The card's light has gone out. Defeating a boss will recharge it.
+[GAME] You picked up: arcane tome.
+[GAME] You stick the bandage over your wound.
+[GAME] @@ You return to floor 14 of the dungeon.
+[GAME] ** You sense a deadly presence.
+[GAME] You do not know how to work with these oils.
+[GAME] You do not know how to work with these oils.
+[GAME] You picked up: stone gauntlet.
+[GAME] ** You can't remove a cursed item!
+[GAME] Plump bits of shrimp pop inside the crispy patty!
+[GAME] ** The card's light has gone out. Defeating a boss will recharge it.
+[GAME] ** You are bleeding!
+[GAME] ** You can't remove a cursed item!
+[GAME] You don't know how to use these tools.
+[GAME] You do not know how to work with these oils.
+[GAME] You can make nothing of the formulae in this book.
+[GAME] You picked up: spear.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] You do not know how to work with these oils.
+[GAME] ** The card's light has gone out. Defeating a boss will recharge it.
+[GAME] ** The ghoul gnoll falls... but it is still twitching.
+[GAME] You hear something die in the distance.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** The card's light has gone out. Defeating a boss will recharge it.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] You need to equip your artifact to do that.
+[GAME] You need to equip your artifact to do that.
+[GAME] ** The card's light has gone out. Defeating a boss will recharge it.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You catch fire!
+[GAME] ** You can't remove a cursed item!
+[GAME] You defeated cockatrice.
+[GAME] ** You cannot wear two of the same artifact.
+[GAME] You do not know how to work with these oils.
+[GAME] ** You catch fire!
+[GAME] You picked up: spear.
+[GAME] ** You can't remove a cursed item!
+[GAME] You do not know how to work with these oils.
+[GAME] ** You are charmed!
+[GAME] ** You cannot wear two of the same artifact.
+[GAME] ** You have no summons out.
+[GAME] ** You are charmed by that enemy and can't attack them.
+[GAME] ** The card's light has gone out. Defeating a boss will recharge it.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You are bleeding!
+[GAME] You picked up: wand of magic missile.
+[GAME] ** The card's light has gone out. Defeating a boss will recharge it.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You cannot wear two of the same artifact.
+[GAME] ** You have no summons out.
+[GAME] ** The card's light has gone out. Defeating a boss will recharge it.
+[GAME] You do not know how to work with these oils.
+[GAME] You defeated Astrea the Sword Saint.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You catch fire!
+[GAME] ** Your equipment feels weaker!
+[GAME] You don't know how to use these tools.
+[GAME] ** You are charmed!
+[GAME] You defeated blood spider.
+[GAME] You do not know how to work with these oils.
+[GAME] You don't know how to use these tools.
+[GAME] ** You can't remove a cursed item!
+[GAME] You defeated lava slime.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** The card's light has gone out. Defeating a boss will recharge it.
+[GAME] ** You can't remove a cursed item!
+[GAME] You defeated treant.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You are bleeding!
+[GAME] ** You can't remove a cursed item!
+AP 판 5 COLLECTOR 어나더 도전 0
+[GAME] @@ You descend to floor 1 of the dungeon.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Your armband is fully charged!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Novice Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Adept Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Expert Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ The mask disintegrates as its power flows into you!
+[GAME] ++ The crown glows brightly and then disintegrates as your armor transforms!
+[GAME] ** You are bleeding!
+[GAME] You defeated earth elemental.
+[GAME] Pop! Ouch, hot! The juice mixes with the salty bacon.
+[GAME] A hand of shadow brings you: ration of food.
+[GAME] You picked up: dagger.
+[GAME] @@ You return to floor 30 of the dungeon.
+[GAME] ** Beyond a rift between dimensions, a room just like the Dwarf King's throne room is held captive. The place where the throne should be stands empty, and thin strings hang down from somewhere above.
+[GAME] -- Fragment of Yog-Dzewa: "You. think. your. feet. brought. you. here. The. amulet. did." 
+[GAME] ** The floor ripples with violet light. The rift will pour down there!
+[GAME] ** The floor turns red. The fragment's blade will pass there!
+[GAME] ** You are blinded!
+[GAME] ** The fragment raises its blade to the sky and draws circles of time on the floor! Inside violet circles you slow down; inside cyan circles you speed up.
+[GAME] Nutty! The peanut crunches between your teeth.
+[GAME] You rack your brain and finish every page. You feel a little smarter!
+[GAME] ** The pain helps you resist the urge to sleep.
+[GAME] You picked up: velvet pouch.
+[GAME] ** The floor glows orange. The fragment will crash down there!
+[GAME] ** You are paralysed!
+[GAME] You are too healthy, and resist the urge to sleep.
+[GAME] ** Blizzard brew freezes!
+[GAME] The clear broth settles your stomach, and the room stops spinning.
+[GAME] You picked up: whistle.
+[GAME] ** Blizzard brew freezes!
+[GAME] That food tasted delicious!
+[GAME] You let the truffle melt slowly. Your heart races!
+AP BUG 문구 | 창 WndCorruptedInfo An %spect of the fallen Yog-Dz-#a, pro#ected i##o #?is dimensio- by the power of space-time. It wea?- a/mor stitc#ed to#-ther /r#m the fra##ents of ma/y worlds, and t?e light o% th? void leaks fr#m its seams. %he wings on its back are rifts that have #et to c##se.
+
+The fragment's a##acks sh#w on the f#oor before they land. _Red tiles_ %re w?ere its blade will pass, _violet tiles_ are where th? lig#t of th# r/ft will po%r dow/, and _orange tiles_ are whe#e it will cras# down or w#ere the flo/- -il# g/ve way.
+
+At firs# it take? the shape of a h/lmete# human, but when co?nered it brings down the w###s and show% it/ tr## f#rm. After that i- may hide -n%ide a rift a/d #all up echoes of t#e b/sses yo# ###e d-%eated.
+   뜻 Fragment of Yog-Dzewa ¶ An %spect of the fallen Yog-Dz-#a, pro#ected i##o #?is dimensio- by the power of space-time. It wea?- a/mor stitc#ed to#-ther /r#m the fra##ents of ma/y worlds, and t?e light o% th? void leaks fr#m its seams. %he wings on its back are rifts that have #et to c##se.  The fragment's a##acks sh#w on the f#oor before they land. _Red tiles_ %re w?ere its blade will pass, _violet tiles_ are where th? lig#t of th# r/ft will po%r dow/, and _orange tiles_ are whe#e it will cras# down or w#ere the flo/- -il# g/ve way.  At firs# it take? the shape of a h/lmete# human, but when co?nered it brings down the w###s and show% it/ tr## f#rm. After that i- may hide -n%ide a rift a/d #all up echoes of t#e b/sses yo# ###e d-%eated. ¶ The strings come down from above. No one who looked up to their end has returned. ¶ You believe you hold the amulet. It holds you as well. ¶ The stairs up and the stairs down are tied with the same thread. ¶ 
+   층 30/0 DimensionBossLevel 도전 0 영웅 COLLECTOR/CURATOR/DeathMark lv20 HP103/115 ready=true
+   앞 동작
+      누름 YogFragment@578
+      바닥에 놓기
+      아이템 ThrowingKnife +0 THROW
+      칸 고름 578 YogFragment
+      누름 YogFragment@578
+      아이템 ModernFoods$ChocoSticks +0 DROP
+      바쁜 중에 칸 누름
+      누름 YogFragment@578
+      아이템 Whistle +0 THROW
+      얻음 BellCharm +0 x1
+      얻음 PotatoChips +0 x5
+      얻음 Katana +0 x1
+      얻음 CrackedSpyglass +0 x1
+      얻음 ArcaneBomb +0 x1
+      얻음 VelvetPouch +0 x1
+      아이템 Pasty +0 EAT
+      아이템 BellCharm +0 THROW
+      칸 고름 578 YogFragment
+      아이템 ModernFoods$Truffles +0 EAT
+      화면 단추 Tool
+      칸 고름 578 YogFragment
+      창 GameScene$10 [Choose Examine ¶ There are multiple things of interest here,]
+      단추 GameScene$10 > Fragment of Yog-Dzewa
+      창 WndCorruptedInfo [Fragment of Yog-Dzewa ¶ An %spect of the fallen Yog-Dz-#a, p]
+AP    그림 bug3 문구 | 창 WndCorruptedInfo An %spect of the fallen Yog-Dz-#a, pro#ected i##o #?is dimensio- by the power of space-time. It wea?- a/mor stitc#ed to#-ther /r#m the fra##ents of ma/y worlds, and t?e light o% th? void leaks fr#m its seams. %he wings on its back are rifts that have #et to c##se.
+
+The fragment's a##acks sh#w on the f#oor before they land. _Red tiles_ %re w?ere its blade will pass, _violet tiles_ are where th? lig#t of th# r/ft will po%r dow/, and _orange tiles_ are whe#e it will cras# down or w#ere the flo/- -il# g/ve way.
+
+At firs# it take? the shape of a h/lmete# human, but when co?nered it brings down the w###s and show% it/ tr## f#rm. After that i- may hide -n%ide a rift a/d #all up echoes of t#e b/sses yo# ###e d-%eated.
+AP BUG 문구 | 창 WndCorruptedInfo An %spect of the fallen Yog-Dz-#a, pro#ected i##o #?is dimensio- by the power of space-time. It wea?- a/mor stitc#ed to#-ther /r#m the fra##ents of ma/y worlds, and t?e light o% th? void leaks fr#m its seams. %he wings on its back are rifts that have #et to c##se.
+
+The fragment's a##acks sh#w on the f#oor before they land. _Red tiles_ %re w?ere its blade will pass, _violet tiles_ are where th? lig#t of th# r/ft will po%r dow/, and _orange tiles_ are whe#e it will cras# down or w#ere the flo/- -il# g/ve way.
+
+At firs# it take? the shape of a h/lmete# human, but when co?nered it brings down the w###s and show% it/ tr## f#rm. After that i- may hide -n%ide a rift a/d #all up echoes of t#e b/sses yo# ###e d-%eated.
+   뜻 Fragment of Yog-Dzewa ¶ An %spect of the fallen Yog-Dz-#a, pro#ected i##o #?is dimensio- by the power of space-time. It wea?- a/mor stitc#ed to#-ther /r#m the fra##ents of ma/y worlds, and t?e light o% th? void leaks fr#m its seams. %he wings on its back are rifts that have #et to c##se.  The fragment's a##acks sh#w on the f#oor before they land. _Red tiles_ %re w?ere its blade will pass, _violet tiles_ are where th? lig#t of th# r/ft will po%r dow/, and _orange tiles_ are whe#e it will cras# down or w#ere the flo/- -il# g/ve way.  At firs# it take? the shape of a h/lmete# human, but when co?nered it brings down the w###s and show% it/ tr## f#rm. After that i- may hide -n%ide a rift a/d #all up echoes of t#e b/sses yo# ###e d-%eated. ¶ The strings come down from above. No one who looked up to their end has returned. ¶ You believe you hold the amulet. It holds you as well. ¶ The stairs up and the stairs down are tied with the same thread. ¶ 
+   층 30/0 DimensionBossLevel 도전 0 영웅 COLLECTOR/CURATOR/DeathMark lv20 HP103/115 ready=true
+   앞 동작
+      누름 YogFragment@578
+      아이템 ModernFoods$ChocoSticks +0 DROP
+      바쁜 중에 칸 누름
+      누름 YogFragment@578
+      아이템 Whistle +0 THROW
+      얻음 BellCharm +0 x1
+      얻음 PotatoChips +0 x5
+      얻음 Katana +0 x1
+      얻음 CrackedSpyglass +0 x1
+      얻음 ArcaneBomb +0 x1
+      얻음 VelvetPouch +0 x1
+      아이템 Pasty +0 EAT
+      아이템 BellCharm +0 THROW
+      칸 고름 578 YogFragment
+      아이템 ModernFoods$Truffles +0 EAT
+      화면 단추 Tool
+      칸 고름 578 YogFragment
+      창 GameScene$10 [Choose Examine ¶ There are multiple things of interest here,]
+      단추 GameScene$10 > Fragment of Yog-Dzewa
+      창 WndCorruptedInfo [Fragment of Yog-Dzewa ¶ An %spect of the fallen Yog-Dz-#a, p]
+      단추 WndCorruptedInfo > BuffButton
+      창 WndInfoBuff [Pincushion ¶ The thrown weapons you have used against this c]
+      뒤로 WndInfoBuff
+      창 WndCorruptedInfo [Fragment of Yog-Dzewa ¶ An %spect of the fallen Yog-Dz-#a, p]
+[GAME] You picked up: chocolate sticks.
+[GAME] You feed them in one after another without stopping.
+[GAME] -- Fragment of Yog-Dzewa: "This. shell. is. too. small. This. room. is. too. small!" 
+[GAME] ** The walls are crumbling! Beyond the room, stitched-together fragments of other dimensions come into view.
+[GAME] -- Fragment of Yog-Dzewa: "Look. up. The. strings. still. hold." 
+[GAME] ** The fragment has risen with its sword raised! The marked floor will soon collapse into the void.
+[GAME] -- Fragment of Yog-Dzewa: "All. that. you. killed. is. still. here." 
+[GAME] ** The fragment slips into the rift, and echoes of the bosses you have slain rise up! Defeat them all to drag it back out.
+[GAME] -- Echo of Tengu: "Gotcha... gotcha... got..." 
+[GAME] -- Echo of Yog-Dzewa: "Hope. is. ...is. ...is." 
+[GAME] That food tasted delicious!
+[GAME] You picked up: hot dog.
+[GAME] Ugh, bitter! But your stomach settles.
+[GAME] Crunch! Your fingers are salty.
+[GAME] ++ The echo scatters, and the amulet's light severs one of the strings!
+[GAME] @@ Badge unlocked: Friendly Fire (Die to your own magical item).
+[GAME] -- The explosion killed you...
+[GAME] @@ Badge endorsed: Adept Score Chaser.
+AP END 시간 판 5 동작 3125 저장 9 한 일 {갑옷 DeathMark=3, 갑옷 Ratmogrify=1, 갑옷 SmokeBomb=1, 걸음=125, 공격·말 걸기=781, 빠른 기술 SpiritSwitch=27, 쉼=133, 아이템 동작=990, 옮겨 섬=86, 이동=9, 저장=9, 전직 CHANNELER=2, 전직 CURATOR=3, 죽음=4, 줍기=65, 창 ClassArmor$1=10, 창 FragmentShift=1, 창 GameScene$10=3, 창 Ghost$3$1=1, 창 ItemJournalButton$1=4, 창 MeleeWeapon$1=1, 창 MenuPane$JournalButton$1=1, 창 ModernClerk$3=5, 창 Potion$2=7, 창 Potion$3=1, 창 ScrollOfDivination$WndDivination=1, 창 Shopkeeper$3$1=3, 창 TippedDart$1=3, 창 Toolbar$1$1=3, 창 VaultMirror$1$1=2, 창 WndBag=89, 창 WndChallenges=9, 창 WndChips=6, 창 WndCorruptedInfo=5, 창 WndExcaliburSeal=1, 창 WndForestWand=25, 창 WndGame=10, 창 WndHero=145, 창 WndHeroInfo=4, 창 WndInfoBuff=28, 창 WndInfoCell=5, 창 WndInfoMob=2, 창 WndInfoTalent=92, 창 WndJournal=19, 창 WndModernBuy=9, 창 WndModernShop=16, 창 WndSummonCount=3, 창 WndTamer=16, 창 WndTitledMessage=28, 창 WndTradeItem=9, 창 WndUseItem=13, 칸 고름=247, 화면 단추=191}
+   합 1 저장 어긋남 | 이어 하기 가방 ParchmentScrap
+   합 3 문구 | 창 WndCorruptedInfo An %spect of the fallen Yog-Dz-#a, pro#ected i##o #?is dimensio- by the power of space-time. It wea?- a/mor stitc#ed to#-ther /r#m the fra##ents of ma/y worlds, and t?e light o% th? void leaks fr#m its seams. %he wings on its back are rifts that have #et to c##se.
+
+The fragment's a##acks sh#w on the f#oor before they land. _Red tiles_ %re w?ere its blade will pass, _violet tiles_ are where th? lig#t of th# r/ft will po%r dow/, and _orange tiles_ are whe#e it will cras# down or w#ere the flo/- -il# g/ve way.
+
+At firs# it take? the shape of a h/lmete# human, but when co?nered it brings down the w###s and show% it/ tr## f#rm. After that i- may hide -n%ide a rift a/d #all up echoes of t#e b/sses yo# ###e d-%eated.
+   합 1 저장 어긋남 | 이어 하기 가방 DimensionalSundial
+AP FUZZ play:12:3 씨앗 989726362 6.0분
+[Controllers] added manager for application, 1 managers active
+AP 이름 없는 아이템(건너뜀) HolyLance$HolyLanceVFX
+AP 이름 없는 아이템(건너뜀) GnollGeomancer$Boulder
+AP 그림 없는 몹(건너뜀) DirectableAlly
+AP 이름 없는 아이템(건너뜀) WandOfRegrowth$Dewcatcher$Seed
+AP 이름 없는 아이템(건너뜀) WandOfRegrowth$Seedpod$Seed
+AP 종류 아이템 669 몹 320 버프 421
+AP 판 1 COLLECTOR 어나더 도전 272
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신의 팔찌가 완전히 충전되었다!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 베테랑 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 당신의 방어구가 변화함에 따라, 왕관은 밝게 빛나다가 산산조각나 버렸다!
+[GAME] @@ 배지 획득: 베테랑 인챈터
+[GAME] ** 은색 물약이(가) 얼어붙었다!
+[GAME] 당신은 흔치 않은 공기의 상쾌함을 느꼈다.
+[GAME] 단검을(를) 얻었다.
+[GAME] 당신은 역병 쥐을(를) 쓰러뜨렸다.
+[GAME] 당신은 겹친 슬라임을(를) 쓰러뜨렸다.
+[GAME] 영웅의 의복을(를) 얻었다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] @@ 던전의 25층으로 돌아왔다.
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] -- 요그제바: "숨을. 곳은. 없다." 
+[GAME] @@ 배지 획득: 점수 경쟁 숙련자
+[GAME] -- 신의 애벌레에 의해 죽었습니다...
+AP 판 2 COLLECTOR 어나더 도전 272
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신의 팔찌가 완전히 충전되었다!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] 당신은 하수구 뱀을(를) 쓰러뜨렸다.
+[GAME] ++ 당신의 상처가 낫기 시작했다.
+[GAME] @@ 던전의 29층으로 돌아왔다.
+[GAME] ** 당신은 진한 풀 냄새를 맡았다.
+[GAME] ** 드워프 대도시의 거리가 허공에 떠 있다. 균열 너머에서 무언가가 꿈틀거리고 있다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] 당신은 용암 슬라임을(를) 쓰러뜨렸다.
+[GAME] @@ 배지 획득: 베테랑 인챈터
+[GAME] ** 근접해 있는 대상을 지정해야 한다.
+[GAME] 숨겨진 통로 함정이(가) 발동했다!
+[GAME] 당신은 눈 깜짝할 사이에 이 층의 다른 지역으로 이동했다.
+[GAME] 파삭! 당신은 떨어지는 초콜릿 조각을 손으로 받아 냈다.
+[GAME] ** 당신은 움직일 수 없다!
+[GAME] ** 당신은 움직일 수 없다!
+[GAME] -- 유물이 당신에게 고통스럽게 달라붙었다.
+[GAME] ** 당신은 약해진 기분이 든다!
+[GAME] @@ 배지 획득: 점수 경쟁 숙련자
+[GAME] -- 드워프 구울에 의해 죽었습니다...
+AP 판 3 COLLECTOR 어나더 도전 256
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신의 팔찌가 완전히 충전되었다!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] 당신은 막대사탕을 입에 물었다. 뭐든 할 수 있을 것 같다!
+[GAME] 자신에게 「응급 연고」을(를) 던졌다!
+[GAME] ** 도구는 아군에게만 던질 수 있다.
+[GAME] ** 당신은 불구가 되었다!
+[GAME] ** 당신은 주술에 걸렸다!
+[GAME] @@ 던전의 30층으로 돌아왔다.
+[GAME] ** 드워프 제왕의 방과 똑같이 생긴 방이다. 하지만 왕좌가 있어야 할 자리는 텅 비어 있고, 천장에서는 가느다란 줄들이 늘어져 있다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] 당신은 고리를 하나씩 손가락에 끼웠다가 먹었다.
+[GAME] 짜장 컵라면을(를) 얻었다.
+[GAME] -- 요그제바의 분체: "네. 발로. 왔다고. 믿는가. 부적이. 너를. 데려왔다." 
+[GAME] ** 바닥이 붉게 물든다. 분체의 칼이 지나갈 자리이다!
+[GAME] ** 분체가 바닥에 시간의 원을 그렸다! 보라색 원 안에서는 느려지고, 하늘색 원 안에서는 빨라진다.
+[GAME] ** 바닥이 보라색으로 일렁인다. 시공의 빛이 쏟아질 자리이다!
+[GAME] ** 당신은 마비되었다!
+[GAME] ** 당신은 피를 흘린다!
+[GAME] 소화기을(를) 얻었다.
+[GAME] 당신은 코볼트을(를) 쓰러뜨렸다.
+[GAME] ** 바닥이 주황색으로 달아오른다. 분체가 내리꽂힐 자리이다!
+[GAME] 신속엉겅퀴의 씨앗을(를) 얻었다.
+[GAME] 쫀득하다! 하지만 노점의 맛에는 미치지 못한다.
+[GAME] 음식 바구니을(를) 얻었다.
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 당신은 고리를 하나씩 손가락에 끼웠다가 먹었다.
+[GAME] ** 당신은 마비되었다!
+[GAME] -- 이 투척 무기는 저주받았다!
+[GAME] 물병이 깨지며 안에 든 액체가 무해하게 쏟아졌다.
+[GAME] -- 손가락이 제멋대로 무기를 움켜쥐었다.
+[GAME] @@ 배지 획득: 초보 인챈터
+[GAME] 당신은 비비지 않고 조심스레 떠먹었다. 이것이 정답이다.
+[GAME] -- 요그제바의 분체: "이. 껍데기는. 너무. 작다. 이. 방도. 너무. 작다!" 
+[GAME] ** 벽이 무너지며 방 너머의 뒤틀린 공간이 드러났다!
+[GAME] -- 요그제바의 분체: "올려다보아라. 줄은. 아직. 끊어지지. 않았다." 
+[GAME] 김이 조금 찢어졌지만 맛있었다!
+[GAME] ** 분체가 검을 들고 날아올랐다! 표시된 바닥은 곧 낭떠러지로 무너질 것이다.
+[GAME] ** 당신의 눈이 멀었다!
+[GAME] 지글지글... 당신은 빵으로 기름까지 싹싹 닦아 먹었다!
+[GAME] -- 요그제바의 분체: "네가. 죽인. 것들은. 아직. 여기에. 있다." 
+[GAME] ** 분체가 시공의 균열 속으로 숨어들자, 당신이 처치했던 보스들의 메아리가 일어섰다! 메아리를 모두 처치하면 분체를 끌어낼 수 있을 것이다.
+[GAME] -- DM-300의 메아리: "무단... 침입자... 감지... 감지... 감..." 
+[GAME] -- 요그제바의 메아리: "숨을. 곳은. ...곳은. ...곳은." 
+[GAME] -- 드워프 왕의 메아리: "짐은... 불멸... 이다... 불멸..." 
+[GAME] 당신은 수정 흡혈 박쥐을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 불구가 되었다!
+[GAME] 당신은 어떻게든 다른 존재들의 생각을 느낄 수 있게 되었다!
+[GAME] ** 당신은 불구가 되었다!
+[GAME] ** 당신은 불구가 되었다!
+[GAME] -- 이 마탄의 마법 막대는 저주받았다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] @@ 배지 획득: 점수 경쟁 숙련자
+[GAME] -- 요그제바의 메아리에 의해 죽었습니다...
+AP 판 4 COLLECTOR 어나더 도전 0
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신의 팔찌가 완전히 충전되었다!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 베테랑 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 마스터 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 최고의 탐험가
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 당신의 방어구가 변화함에 따라, 왕관은 밝게 빛나다가 산산조각나 버렸다!
+[GAME] 금화 42개가 장치 속으로 사라졌다.
+[GAME] 당신은 망령을(를) 쓰러뜨렸다.
+[GAME] @@ 던전의 20층으로 돌아왔다.
+[GAME] -- 드워프 제왕: "무엄하도다! 네놈이 감히 누구한테 덤비는가!" 
+[GAME] 강력한 마법 에너지가 주문서를 찢고 나왔다!
+[GAME] ** 당신의 눈이 멀었다!
+[GAME] ** 당신은 약해진 기분이 든다!
+[GAME] -- 드워프 제왕: "너희들의 정수가 필요하다, 노예들아!" 
+[GAME] -- 드워프 제왕: "놈을 방해해라, 노예들아!" 
+[GAME] ** 다트의 끝에 붙인 추출물이 거의 사라졌다.
+[GAME] -- 드워프 제왕: "피를 바치거라, 노예들아!" 
+[GAME] -- 드워프 제왕: "놈을 방해해라, 노예들아!" 
+[GAME] -- 드워프 제왕: "너희들의 정수가 필요하다, 노예들아!" 
+[GAME] ** 반드시 대상을 선택해야 한다.
+[GAME] -- 드워프 제왕: "놈을 해치워라, 노예들아!" 
+[GAME] ** 장비가 약해진 느낌을 받았다!
+[GAME] 이 고구마는 뜨겁고 달콤했다!
+[GAME] -- 드워프 제왕: "너희들의 정수가 필요하다, 노예들아!" 
+[GAME] ++ 당신의 무기가 다루기 더 쉬워졌다!
+[GAME] -- 드워프 제왕: "놈을 해치워라, 노예들아!" 
+[GAME] 물병이 깨지며 안에 든 액체가 무해하게 쏟아졌다.
+[GAME] -- 드워프 제왕: "피를 바치거라, 노예들아!" 
+[GAME] -- 드워프 제왕: "놈을 해치워라, 노예들아!" 
+[GAME] ** 반드시 대상을 선택해야 한다.
+[GAME] 당신은 턱이 빠질 뻔했지만 결국 해냈다!
+[GAME] -- 드워프 제왕: "피를 바치거라, 노예들아!" 
+[GAME] 더블 치즈버거을(를) 얻었다.
+[GAME] 당신은 드워프 흑마법사을(를) 쓰러뜨렸다.
+[GAME] 대도의 팔찌을(를) 얻었다.
+[GAME] @@ 던전의 20층으로 돌아왔다.
+[GAME] -- 드워프 제왕: "피를 바치거라, 노예들아!" 
+[GAME] ** 소환된 소환수가 없다.
+[GAME] -- 드워프 제왕: "놈을 해치워라, 노예들아!" 
+[GAME] 더블 치즈버거을(를) 얻었다.
+[GAME] 칩 케이스는 칩 슈터만이 사용할 수 있다.
+[GAME] -- 드워프 제왕: "너희들의 정수가 필요하다, 노예들아!" 
+[GAME] @@ 배지 획득: 초보 몬스터 사냥꾼
+[GAME] 당신은 드워프 구울을(를) 쓰러뜨렸다.
+[GAME] -- 드워프 제왕: "그만! 일어나라, 나의 종들아!" 
+[GAME] -- 손가락이 제멋대로 무기를 움켜쥐었다.
+[GAME] 칩 케이스는 칩 슈터만이 사용할 수 있다.
+[GAME] ** 이곳에서는 카드를 사용할 수 없다.
+[GAME] 칩 케이스는 칩 슈터만이 사용할 수 있다.
+[GAME] 쌉쌀하고 부드럽다. 머릿속이 맑아진다.
+[GAME] ** 당신은 불구가 되었다!
+[GAME] ** 소환된 소환수가 없다.
+[GAME] 당신은 눈 깜짝할 사이에 이 층의 다른 지역으로 이동했다.
+[GAME] ** 이곳에서는 카드를 사용할 수 없다.
+[GAME] 당신은 양념을 입가에 묻혀 가며 먹었다! 몸이 후끈해진다!
+[GAME] 칩 케이스는 칩 슈터만이 사용할 수 있다.
+[GAME] @@ 던전의 7층으로 돌아왔다.
+[GAME] ++ 당신은 행운의 깃털을(를) 에테르 점토에 부착했다.
+[GAME] @@ 당신은 유리와 돌로 이루어진 밝고 시끄러운 도시 한가운데에서 정신을 차렸다. 아무래도 이곳이 현대 세계인 것 같다. 길 건너편에 있는 _금은방_에서 금화를 이 세계의 돈으로 교환할 수 있을 것 같다.
+[GAME] @@ 던전의 7층으로 돌아왔다.
+[GAME] 금화 48개가 장치 속으로 사라졌다.
+[GAME] ** 소환된 소환수가 없다.
+[GAME] @@ 배지 획득: 능숙한 인챈터
+[GAME] ** 소환된 소환수가 없다.
+[GAME] 양자 창을(를) 얻었다.
+[GAME] @@ 던전의 7층으로 돌아왔다.
+[GAME] ++ 당신은 에테르 점토를 메이스의 형태로 빚었다.
+[GAME] ** 연약해진 느낌이 들었다!
+[GAME] @@ 던전의 7층으로 돌아왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 숨겨진 전격 함정이(가) 발동했다!
+[GAME] ** 당신은 마비되었다!
+[GAME] ** 미치광이 도둑이 당신에게서 토르말린 반지을(를) 훔쳤다!
+[GAME] ++ 당신은 숫돌 조각을(를) 경이로운 특대 방패에 부착했다.
+[GAME] -- 감옥 경비원: "이쪽으로 와라!" 
+[GAME] ** 당신은 불구가 되었다!
+[GAME] 당신은 미치광이 도둑을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 마비되었다!
+[GAME] ** 미치광이 도둑이 당신에게서 다트을(를) 훔쳤다!
+[GAME] ** 당신의 눈이 멀었다!
+[GAME] ** 당신은 중독되었다!
+[GAME] ** 당신은 불구가 되었다!
+[GAME] 당신은 감옥 경비원을(를) 쓰러뜨렸다.
+[GAME] 당신은 스스로를 겨냥할 수 없다.
+[GAME] ** 눈이 먼 상태에선 주문서를 읽을 수 없다.
+[GAME] -- 미치광이 도둑이 당신의 다트을(를) 들고 탈출했다!
+[GAME] 포춘 쿠키을(를) 얻었다.
+[GAME] ** 미치광이 도둑이 당신에게서 소떡소떡을(를) 훔쳤다!
+[GAME] ** 당신의 눈이 멀었다!
+[GAME] ** 당신은 중독되었다!
+[GAME] ** 당신은 불구가 되었다!
+[GAME] ** 이 무기에는 이미 같은 부착물이 있다.
+[GAME] 당신은 듀라한을(를) 쓰러뜨렸다.
+[GAME] 당신은 해골을(를) 쓰러뜨렸다.
+[GAME] -- 미치광이 도둑이 당신의 소떡소떡을(를) 들고 탈출했다!
+[GAME] 당신은 황금 벌을(를) 쓰러뜨렸다.
+[GAME] 칩 케이스는 칩 슈터만이 사용할 수 있다.
+[GAME] 칩 케이스는 칩 슈터만이 사용할 수 있다.
+[GAME] 소떡소떡을(를) 얻었다.
+[GAME] 소시지, 떡, 소시지, 떡... 끝까지 맛있었다.
+[GAME] 당신은 트렌트을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 중독되었다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 당신은 놀 백부장을(를) 쓰러뜨렸다.
+[GAME] 당신은 미치광이 강도을(를) 쓰러뜨렸다.
+[GAME] 칩 케이스는 칩 슈터만이 사용할 수 있다.
+[GAME] 포춘 쿠키을(를) 얻었다.
+[GAME] 당신은 스스로를 겨냥할 수 없다.
+[GAME] 당신은 검은 슬라임을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 하피을(를) 쓰러뜨렸다.
+[GAME] @@ 당신은 유리와 돌로 이루어진 밝고 시끄러운 도시 한가운데에서 정신을 차렸다. 아무래도 이곳이 현대 세계인 것 같다. 길 건너편에 있는 _금은방_에서 금화를 이 세계의 돈으로 교환할 수 있을 것 같다.
+[GAME] @@ 던전의 7층으로 돌아왔다.
+[GAME] 칩 케이스는 칩 슈터만이 사용할 수 있다.
+[GAME] ** 이 무기에는 이미 같은 부착물이 있다.
+[GAME] ** 당신은 주술에 걸렸다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] 에테르 점토을(를) 얻었다.
+[GAME] ** 소환된 소환수가 없다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 포춘 쿠키을(를) 얻었다.
+[GAME] 이 음식은 겉은 바삭하고 속은 촉촉했다!
+[GAME] @@ 던전의 7층으로 돌아왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] 칩 케이스는 칩 슈터만이 사용할 수 있다.
+[GAME] 당신은 바위 골렘을(를) 쓰러뜨렸다.
+[GAME] 당신은 그림자 암살자 카엘을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 컵어묵을(를) 얻었다.
+[GAME] 당신은 부패 심장을(를) 쓰러뜨렸다.
+[GAME] 이 음식은 엄청난 맛이 났다!
+[GAME] ** 리퍼 악마가 도약하려고 한다!
+[GAME] ** 당신은 피를 흘린다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] @@ 던전의 7층으로 돌아왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] 칩 케이스는 칩 슈터만이 사용할 수 있다.
+[GAME] 당신은 숫돌 조각을(를) 경이로운 특대 방패에서 제거했다.
+[GAME] ** 당신은 불구가 되었다!
+[GAME] ** 당신은 불구가 되었다!
+[GAME] ++ 당신은 에테르 점토를 레이피어의 형태로 빚었다.
+[GAME] ** 당신은 불구가 되었다!
+[GAME] 당신은 DM-100을(를) 쓰러뜨렸다.
+[GAME] 당신은 해골을(를) 쓰러뜨렸다.
+[GAME] 당신은 버섯 기사을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 불구가 되었다!
+[GAME] ++ 당신은 에테르 점토를 메이스의 형태로 빚었다.
+[GAME] 당신은 알비노 쥐을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 불구가 되었다!
+[GAME] ** 카드의 충전량이 부족하다. 보스를 처치하면 충전될 것이다.
+[GAME] ** 당신은 불구가 되었다!
+[GAME] 당신은 미치광이 강도을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 주술에 걸렸다!
+[GAME] 당신은 리자드맨을(를) 쓰러뜨렸다.
+[GAME] ** 리퍼 악마가 도약하려고 한다!
+[GAME] -- 경비대장: "이쪽으로 와라!" 
+[GAME] ** 당신은 불구가 되었다!
+[GAME] ** 당신은 피를 흘린다!
+[GAME] 아삭아삭하고 새콤하다. 입안이 개운해진다.
+[GAME] 당신은 망령을(를) 쓰러뜨렸다.
+[LWJGL] GLFW_FORMAT_UNAVAILABLE error
+	Description : X11: Failed to convert selection to string
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwGetClipboardString(GLFW.java:4763)
+		org.lwjgl.glfw.GLFW.glfwGetClipboardString(GLFW.java:4790)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.getContents(Lwjgl3Clipboard.java:35)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.hasContents(Lwjgl3Clipboard.java:29)
+		com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput.<init>(WndTextInput.java:165)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton$1.<init>(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.addNote(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.customNote(ItemJournalButton.java:76)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.onClick(ItemJournalButton.java:49)
+		com.shatteredpixel.shatteredpixeldungeon.ui.Button$1.onClick(Button.java:75)
+		com.watabou.noosa.PointerArea.onSignal(PointerArea.java:82)
+		com.watabou.noosa.PointerArea.onSignal(PointerArea.java:27)
+		com.watabou.utils.Signal.dispatch(Signal.java:75)
+		com.watabou.input.PointerEvent.processPointerEvents(PointerEvent.java:173)
+		com.watabou.input.InputHandler.processAllEvents(InputHandler.java:66)
+		com.watabou.noosa.Game.update(Game.java:277)
+		com.watabou.noosa.Game.step(Game.java:242)
+		com.watabou.noosa.Game.render(Game.java:170)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:171)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.main(Fuzz.java:63)
+[GAME] 당신은 리퍼 악마을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 불구가 되었다!
+[GAME] ** 당신은 불구가 되었다!
+[GAME] ** 리퍼 악마가 도약하려고 한다!
+[GAME] ** 당신은 피를 흘린다!
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] 에테르 점토 (메이스)을(를) 얻었다.
+[GAME] ** 카드의 충전량이 부족하다. 보스를 처치하면 충전될 것이다.
+[GAME] 당신은 눈 깜짝할 사이에 이 층의 다른 지역으로 이동했다.
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] 당신은 리퍼 악마을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] -- 이 투척 무기는 저주받았다!
+[GAME] 당신은 사령술사가 일으킨 해골을(를) 쓰러뜨렸다.
+[GAME] 당신은 눈 깜짝할 사이에 이 층의 다른 지역으로 이동했다.
+[GAME] ** 당신은 마비되었다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 폭풍 궁수 실피나을(를) 쓰러뜨렸다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] 까마귀 투척검을(를) 얻었다.
+[GAME] 당신은 투구 슬라임을(를) 쓰러뜨렸다.
+[GAME] 당신은 약한 땅 정령을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] 당신은 리퍼 악마을(를) 쓰러뜨렸다.
+[GAME] @@ 던전의 7층으로 돌아왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] 당신은 펜리르을(를) 쓰러뜨렸다.
+[GAME] 당신은 황금 벌을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 칩 케이스는 칩 슈터만이 사용할 수 있다.
+[GAME] 당신은 소라게을(를) 쓰러뜨렸다.
+[GAME] ** 카드의 충전량이 부족하다. 보스를 처치하면 충전될 것이다.
+[GAME] ** 리퍼 악마가 도약하려고 한다!
+[GAME] @@ 던전의 30층으로 돌아왔다.
+[GAME] ** 드워프 제왕의 방과 똑같이 생긴 방이다. 하지만 왕좌가 있어야 할 자리는 텅 비어 있고, 천장에서는 가느다란 줄들이 늘어져 있다.
+[GAME] -- 요그제바의 분체: "네. 발로. 왔다고. 믿는가. 부적이. 너를. 데려왔다." 
+[GAME] ** 바닥이 보라색으로 일렁인다. 시공의 빛이 쏟아질 자리이다!
+[GAME] 칩 케이스는 칩 슈터만이 사용할 수 있다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 그 적에게 매혹되어 있어 공격할 수 없다.
+[GAME] ** 당신은 그 적에게 매혹되어 있어 공격할 수 없다.
+[GAME] ** 소환된 소환수가 없다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 바닥이 붉게 물든다. 분체의 칼이 지나갈 자리이다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 그 적에게 매혹되어 있어 공격할 수 없다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 그 적에게 매혹되어 있어 공격할 수 없다.
+[GAME] ** 분체가 바닥에 시간의 원을 그렸다! 보라색 원 안에서는 느려지고, 하늘색 원 안에서는 빨라진다.
+[GAME] ** 이곳에서는 카드를 사용할 수 없다.
+[GAME] ** 바닥이 주황색으로 달아오른다. 분체가 내리꽂힐 자리이다!
+[GAME] 칩 케이스는 칩 슈터만이 사용할 수 있다.
+[GAME] 질겅질겅... 씹을수록 정신이 또렷해진다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 이곳에서는 카드를 사용할 수 없다.
+[GAME] ** 이곳에서는 카드를 사용할 수 없다.
+[GAME] 단백과을(를) 얻었다.
+[GAME] ** 당신은 불구가 되었다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] 금화 210개가 장치 속으로 사라졌다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] 칩 케이스는 칩 슈터만이 사용할 수 있다.
+[GAME] ++ "오늘은 운이 당신 편입니다." 축복받은 기분이 든다!
+[GAME] 당신은 쿠키를 쪼개 쪽지를 펼쳤다.
+[GAME] @@ 배지 획득: 초보 미식가
+[GAME] ** 당신은 불구가 되었다!
+[GAME] ** 이곳에서는 카드를 사용할 수 없다.
+[GAME] ++ 강화의 주문서을(를) 얻었다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] 칩 케이스는 칩 슈터만이 사용할 수 있다.
+[GAME] ** 이 장치를 다시 사용하려면 39턴이 더 필요하다.
+[GAME] -- 요그제바의 분체: "이. 껍데기는. 너무. 작다. 이. 방도. 너무. 작다!" 
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 벽이 무너지며 방 너머의 뒤틀린 공간이 드러났다!
+[GAME] -- 요그제바의 분체: "올려다보아라. 줄은. 아직. 끊어지지. 않았다." 
+[GAME] 칩 케이스는 칩 슈터만이 사용할 수 있다.
+[GAME] @@ 배지 획득: 점수 경쟁 숙련자
+[GAME] -- 서큐버스에 의해 죽었습니다...
+AP 판 5 COLLECTOR 어나더 도전 768
+[GAME] @@ 당신은 던전의 25층으로 올라왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신의 팔찌가 완전히 충전되었다!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] -- 손가락이 제멋대로 무기를 움켜쥐었다.
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] ** 근접해 있는 대상을 지정해야 한다.
+[GAME] @@ 던전의 6층으로 돌아왔다.
+[GAME] @@ 배지 획득: 점수 경쟁 풋내기
+[GAME] -- 감옥 경비원에 의해 죽었습니다...
+AP 판 6 COLLECTOR 어나더 도전 288
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신의 팔찌가 완전히 충전되었다!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 베테랑 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 마스터 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 최고의 탐험가
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 당신의 방어구가 변화함에 따라, 왕관은 밝게 빛나다가 산산조각나 버렸다!
+[GAME] ** 근접해 있는 대상을 지정해야 한다.
+[GAME] 당신은 얼음 공주 프레야을(를) 쓰러뜨렸다.
+[GAME] @@ 던전의 13층으로 돌아왔다.
+[GAME] 너무 건강한 당신은 수면의 욕구에 저항했다.
+[GAME] 거추장스러운 영웅의 판금 갑옷을(를) 얻었다.
+[GAME] ** 근접해 있는 대상을 지정해야 한다.
+[GAME] 당신은 포크로 면을 돌돌 말아 먹었다. 면수는 깜빡하고 버렸다.
+[GAME] ++ 당신의 상처가 낫기 시작했다.
+[GAME] 당신은 이쑤시개로 알감자를 콕 찍어 먹었다.
+[GAME] 당신은 현재 층의 구조를 알게 되었다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] 금화 표창을(를) 얻었다.
+[GAME] 차가운 커피에 정신이 번쩍 든다!
+[GAME] -- 갑옷이 당신을 고통스럽게 옥죄입니다.
+[GAME] ++ 당신의 상처가 낫기 시작했다.
+[GAME] 활 조각을(를) 얻었다.
+[GAME] ** 당신은 피를 흘린다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 물병이 깨지며 안에 든 액체가 무해하게 쏟아졌다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 상큼하다! 과육이 톡톡 씹힌다.
+[GAME] @@ 배지 획득: 능숙한 인챈터
+[GAME] ++ 영웅의 방어구가 전승되었다!
+[GAME] -- 갑옷이 당신을 고통스럽게 옥죄입니다.
+[GAME] -- 이 투척 무기는 저주받았다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 소윌로 룬의 주문서에 불이 붙었다!
+[GAME] 짐승 기름을(를) 얻었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 영웅의 의복을(를) 얻었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 중독되었다!
+[GAME] ** 당신은 피를 흘린다!
+[GAME] ** 당신은 마비되었다!
+[GAME] 쫀득하다! 하지만 노점의 맛에는 미치지 못한다.
+[GAME] 짐승 기름을(를) 얻었다.
+[GAME] ** 당신은 피를 흘린다!
+[GAME] 폭신하다! ...목이 멘다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 찌릿! 손끝에서 장비로 기운이 흘러 들어간다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 이 초콜릿은 달콤했다! 금박은 잘 챙겨 두었다.
+[GAME] ** 당신은 피를 흘린다!
+[GAME] @@ 배지 획득: 점수 경쟁 풋내기
+[GAME] @@ 배지 해금: 초보 모험가 (10판 플레이 혹은 1판 승리)
+[GAME] -- 거대 피라냐에 의해 죽었습니다...
+AP 판 7 COLLECTOR 어나더 도전 640
+[GAME] @@ 당신은 던전의 25층으로 올라왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신의 팔찌가 완전히 충전되었다!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] 소화기을(를) 얻었다.
+[GAME] ** 연약해진 느낌이 들었다!
+[GAME] 입안에 불향이 가득 퍼진다!
+[GAME] 당신은 수정 놀 주술사을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 주술에 걸렸다!
+[GAME] @@ 당신은 왕도로 돌아왔다.
+[GAME] ** 성문을 지나자 텅 빈 광장이 나타났다. 한가운데에서 누군가가 당신을 기다리고 있다.
+[GAME] -- 도적 길드마스터: "내 구역에서 이렇게 요란한 손님은 처음이야. 입장료는 네 목숨으로 받지." 
+[GAME] ** 뒤따라온 병사들이 궤짝을 쌓아 돌아갈 길을 막았다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 당신은 코볼트을(를) 쓰러뜨렸다.
+[GAME] ++ 당신의 아이템은 신비한 에너지와 합쳐졌다!
+[GAME] ++ 당신의 아이템은 신비한 에너지와 합쳐졌다!
+[GAME] ++ 당신의 아이템은 신비한 에너지와 합쳐졌다!
+[GAME] ++ 당신의 아이템은 신비한 에너지와 합쳐졌다!
+[GAME] ++ 당신의 아이템은 신비한 에너지와 합쳐졌다!
+[GAME] 후루룩! 입에서 불이 나올 것 같다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신은 피를 흘린다!
+[GAME] 당신은 개구리 기사을(를) 쓰러뜨렸다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] -- 당신은 과다출혈로 죽었다...
+AP 판 8 COLLECTOR 어나더 도전 32
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신의 팔찌가 완전히 충전되었다!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 베테랑 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 마스터 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 최고의 탐험가
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 당신의 방어구가 변화함에 따라, 왕관은 밝게 빛나다가 산산조각나 버렸다!
+[GAME] @@ 배지 획득: 능숙한 인챈터
+[GAME] ** 당신은 약해진 기분이 든다!
+[GAME] 프리즘의 마법 막대을(를) 얻었다.
+[GAME] @@ 던전의 26층으로 돌아왔다.
+[GAME] ** 발밑의 바닥이 한순간 하수도의 바닥으로 바뀌었다가 돌아왔다. 곳곳에 보라색 균열이 나 있다.
+[GAME] ** 근접해 있는 대상을 지정해야 한다.
+[GAME] ** 당신은 중독되었다!
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] ** 당신은 불구가 되었다!
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] ++ 핵이 고동치며 룬 갑주가 당신의 몸을 감쌌다!
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] ++ 핵이 고동치며 룬 갑주가 당신의 몸을 감쌌다!
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] 당신은 책을 읽으며 주변의 바닥을 유심히 살폈다.
+[GAME] 숨겨진 함정 1개를 발견했다!
+[GAME] ** 당신은 불구가 되었다!
+[GAME] 소형 비상식량을(를) 얻었다.
+[GAME] ** 당신은 중독되었다!
+[GAME] 씨앗 화석을(를) 얻었다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] 신호기가 당신의 현재 위치에 설정되었다.
+[GAME] 당신은 하수구 뱀을(를) 쓰러뜨렸다.
+[GAME] 숨겨진 전격 함정이(가) 발동했다!
+[GAME] ** 당신은 마비되었다!
+[GAME] ** 당신은 불구가 되었다!
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] 당신은 트렌트을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 불구가 되었다!
+[GAME] @@ 배지 획득: 점수 경쟁 숙련자
+[GAME] -- DM-150에 의해 죽었습니다...
+AP 판 9 COLLECTOR 어나더 도전 0
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신의 팔찌가 완전히 충전되었다!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] 단검을(를) 얻었다.
+[GAME] 당신은 마도 기계을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 피를 흘린다!
+[GAME] 아이템이 깨끗한 빛으로 빛났지만, 아무런 일도 일어나지 않았다.
+[GAME] @@ 던전의 21층으로 돌아왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 와이번이 숨을 깊이 들이마셨다!
+[GAME] @@ 배지 획득: 점수 경쟁 풋내기
+[GAME] -- 당신은 와이번의 불길에 타 사망했다...
+AP 판 10 COLLECTOR 어나더 도전 384
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신의 팔찌가 완전히 충전되었다!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 베테랑 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 마스터 탐험가
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 쥐 대왕의 앞발이 밝게 빛나며 당신의 갑옷이 변화했다!
+[GAME] 쫄깃! 한 입 베어 물자 오징어만 쏙 빠져나왔다.
+[GAME] ** 지정할 대상이 없다!
+[GAME] ** 와이번이 숨을 깊이 들이마셨다!
+[GAME] @@ 던전의 15층으로 돌아왔다.
+[GAME] ** 거대한 북소리와 함성이 투기장을 뒤흔든다.
+[GAME] 아삭! 알싸한 파가 치킨의 기름기를 싹 잡아 준다.
+[GAME] -- 놀 대족장: "기계 깡통도 내 도끼에 갈려 나갔다! 네놈 뼈는 몇 조각이 나올까? 북을 울려라!" 
+[GAME] ** 대족장이 높이 뛰어오르려 한다. 표시된 곳에서 벗어나야 한다!
+[GAME] -- 놀 대족장: "나를 왕좌에서 내려오게 한 놈은 네가 두 번째다. 첫 번째는 저 벽에 걸려 있지!" 
+[GAME] ** 근접해 있는 대상을 지정해야 한다.
+[GAME] ** 대족장이 드릴 도끼를 크게 휘두르려 한다. 표시된 곳에서 벗어나야 한다!
+[GAME] -- 놀 대족장: "땅 위만 조심하면 될 줄 알았느냐!" 
+[GAME] ** 대족장이 땅속으로 파고들었다! 땅속에 있는 동안은 피해를 받지 않는다. 땅이 울리는 곳에서 벗어나야 한다!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] -- 놀 대족장: "크하하! 발밑이 허전하지 않으냐? 아직 멀었다!" 
+[GAME] ** 벽에 부딪힌 대족장이 벽을 박차고 다시 돌진하려 한다! 이번에도 벽에 부딪히면 오랫동안 기절할 것이다.
+[GAME] ** 드릴 도끼가 굉음을 내며 돌기 시작했다. 대족장이 돌진하려 한다!
+[GAME] 물병이 깨지며 안에 든 액체가 무해하게 쏟아졌다.
+[GAME] 물병이 깨지며 안에 든 액체가 무해하게 쏟아졌다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 쭈욱! 당신은 치즈를 팔 길이만큼 늘였다.
+[GAME] 물병이 깨지며 안에 든 액체가 무해하게 쏟아졌다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 쓰다! 흐릿하던 머릿속이 거짓말처럼 맑아졌다.
+[GAME] 당신은 고블린 주술사을(를) 쓰러뜨렸다.
+[GAME] 고룡대도을(를) 얻었다.
+[GAME] 푸딩이 혀 위에서 사르르 녹았다. 몸이 한결 개운해졌다!
+[GAME] 구수하고 든든하다. 손까지 따뜻해진다.
+[GAME] 횃불을(를) 얻었다.
+[GAME] -- 놀 대족장: "땅 위만 조심하면 될 줄 알았느냐!" 
+[GAME] 당신은 슬라임을(를) 쓰러뜨렸다.
+[GAME] -- 놀 대족장: "크하하! 발밑이 허전하지 않으냐? 아직 멀었다!" 
+[GAME] 쇄도하는 에너지가 당신 몸을 타고 흘러 가,  당신의 마법 막대를 충전시켰다!
+[GAME] 당신은 체리 꼭지를 혀로 묶어 보려다 포기했다.
+[GAME] -- 놀 대족장: "드릴이 부러지든 네놈이 부러지든, 둘 중 하나다!" 
+[GAME] 당신은 숟가락을 펴다가 부러뜨릴 뻔했다. 밥은 든든하다!
+[GAME] 푸딩이 혀 위에서 사르르 녹았다. 몸이 한결 개운해졌다!
+[GAME] -- 갑옷이 당신을 고통스럽게 옥죄입니다.
+[GAME] -- 놀 대족장: "아우우우! 이 광산은 놀의 피로 산 땅이다! 빼앗길 바엔 전부 태워 버리겠다!" 
+[GAME] ** 대족장은 공격받을 때마다 분노가 쌓인다. 4번 공격받으면 주변을 크게 내려찍을 것이다!
+[GAME] 부러진 힐트을(를) 얻었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] @@ 대족장이 쓰러지자 북소리가 멈췄다.
+[GAME] @@ 배지 해금: 고철 땡처리 (동굴의 끝에 있는 보스를 처치)
+[GAME] -- 놀 대족장: "북을... 멈추지... 마라... 제국은... 아직..." 
+[GAME] ** 왕좌 뒤의 커다란 문이 무너지기 시작했다...
+[GAME] 구수하고 든든하다. 손까지 따뜻해진다.
+[GAME] @@ 배지 획득: 초보 미식가
+[GAME] ++ 성문과 바위벽이 무너지며 아래층으로 내려가는 계단이 드러났다!
+[GAME] 당신은 체리 꼭지를 혀로 묶어 보려다 포기했다.
+[GAME] 푸딩이 혀 위에서 사르르 녹았다. 몸이 한결 개운해졌다!
+[GAME] 당신은 켄타우로스 궁수을(를) 쓰러뜨렸다.
+[GAME] 주문서가 당신의 거울상을 만들었다.
+[GAME] 당신은 김밥을 꼬투리부터 집어 먹었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] @@ 배지 획득: 능숙한 인챈터
+[GAME] 당신은 프레첼의 매듭을 이로 풀었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 푸딩이 혀 위에서 사르르 녹았다. 몸이 한결 개운해졌다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] -- 반지가 당신의 손가락을 고통스럽게 옥죄였다!
+[GAME] ++ 당신의 아이템이 다른 것으로 변했다!
+[GAME] @@ 던전의 15층으로 돌아왔다.
+[GAME] 당신은 현재 층의 구조를 알게 되었다.
+[GAME] 파삭! 설탕 옷이 깨지며 과즙이 터진다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 손끝까지 따뜻해진다.
+[GAME] 충격의 돌을(를) 얻었다.
+[GAME] 당신은 빵을 갈라 크림을 고르게 펴 발랐다.
+[GAME] ** 당신은 마비되었다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[LWJGL] GLFW_FORMAT_UNAVAILABLE error
+	Description : X11: Failed to convert selection to string
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwGetClipboardString(GLFW.java:4763)
+		org.lwjgl.glfw.GLFW.glfwGetClipboardString(GLFW.java:4790)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.getContents(Lwjgl3Clipboard.java:35)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.hasContents(Lwjgl3Clipboard.java:29)
+		com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput.<init>(WndTextInput.java:165)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton$1.<init>(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.addNote(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.customNote(ItemJournalButton.java:76)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.onClick(ItemJournalButton.java:49)
+		com.shatteredpixel.shatteredpixeldungeon.ui.Button$1.onClick(Button.java:75)
+		com.watabou.noosa.PointerArea.onSignal(PointerArea.java:82)
+		com.watabou.noosa.PointerArea.onSignal(PointerArea.java:27)
+		com.watabou.utils.Signal.dispatch(Signal.java:75)
+		com.watabou.input.PointerEvent.processPointerEvents(PointerEvent.java:173)
+		com.watabou.input.InputHandler.processAllEvents(InputHandler.java:66)
+		com.watabou.noosa.Game.update(Game.java:277)
+		com.watabou.noosa.Game.step(Game.java:242)
+		com.watabou.noosa.Game.render(Game.java:170)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:171)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.main(Fuzz.java:63)
+[LWJGL] GLFW_FORMAT_UNAVAILABLE error
+	Description : X11: Failed to convert selection to string
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwGetClipboardString(GLFW.java:4763)
+		org.lwjgl.glfw.GLFW.glfwGetClipboardString(GLFW.java:4790)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.getContents(Lwjgl3Clipboard.java:35)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.hasContents(Lwjgl3Clipboard.java:29)
+		com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput.<init>(WndTextInput.java:165)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton$1.<init>(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.addNote(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.customNote(ItemJournalButton.java:76)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.onClick(ItemJournalButton.java:49)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+		java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+		java.base/java.lang.reflect.Method.invoke(Method.java:569)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.press(AutoPlay.java:2055)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.window(Fuzz.java:245)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.fuzz(Fuzz.java:179)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.tick(Fuzz.java:156)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:174)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.main(Fuzz.java:63)
+[GAME] 따뜻한 국물에 온몸이 녹는다.
+[GAME] 크림빵을(를) 얻었다.
+[GAME] 당신은 햄을 통째로 베어 물었다. 언젠가 꼭 해 보고 싶었던 일이다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 이 음식은 매우 달콤했다. 앗 뜨거!
+[GAME] @@ 배지 획득: 능숙한 미식가
+[GAME] 두유을(를) 얻었다.
+[GAME] 이 주문서에서 매우 부드러운 소리가 흘러나왔다. 당신은 매우 졸리다.
+[GAME] 너무 건강한 당신은 수면의 욕구에 저항했다.
+[GAME] 파삭! 설탕 옷이 깨지며 과즙이 터진다!
+[GAME] ** 당신의 눈이 멀었다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 중독되었다!
+[GAME] @@ 배지 획득: 베테랑 인챈터
+[GAME] 이 음식은 겉은 바삭하고 속은 촉촉했다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 눈 깜짝할 사이에 이 층의 다른 지역으로 이동했다.
+[LWJGL] GLFW_FORMAT_UNAVAILABLE error
+	Description : X11: Failed to convert selection to string
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwGetClipboardString(GLFW.java:4763)
+		org.lwjgl.glfw.GLFW.glfwGetClipboardString(GLFW.java:4790)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.getContents(Lwjgl3Clipboard.java:35)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.hasContents(Lwjgl3Clipboard.java:29)
+		com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput.<init>(WndTextInput.java:165)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton$1.<init>(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.addNote(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.customNote(ItemJournalButton.java:76)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.onClick(ItemJournalButton.java:49)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+		java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+		java.base/java.lang.reflect.Method.invoke(Method.java:569)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.press(AutoPlay.java:2055)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.window(Fuzz.java:245)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.fuzz(Fuzz.java:179)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.tick(Fuzz.java:156)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:174)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.main(Fuzz.java:63)
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 놀 주술사을(를) 쓰러뜨렸다.
+[GAME] 팡! 당신은 우산을 펼쳐 들었다. 어디든 뛰어내릴 수 있을 것 같다.
+[GAME] 하트 퀸을(를) 얻었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 약해진 기분이 든다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 통조림 햄을(를) 얻었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] -- 손가락이 제멋대로 무기를 움켜쥐었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 저주받은 쇳조각을(를) 얻었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ++ "서두르는 자가 판을 가져갑니다." 몸이 가벼워졌다!
+[GAME] 당신은 쿠키를 쪼개 쪽지를 펼쳤다.
+[GAME] ++ 영웅의 방어구가 전승되었다!
+[GAME] 이 초콜릿은 달콤했다! 금박은 잘 챙겨 두었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] @@ 던전의 25층으로 돌아왔다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 양극화의 반중력 원반을(를) 얻었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] -- 요그제바: "숨을. 곳은. 없다." 
+[GAME] ** 당신은 에너지로 가득 찼다!
+[GAME] ** 당신은 에너지로 가득 찼다!
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] 당신은 눈 깜짝할 사이에 이 층의 다른 지역으로 이동했다.
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] 당신은 신의 애벌레을(를) 쓰러뜨렸다.
+[GAME] 당신은 햄을 통째로 베어 물었다. 언젠가 꼭 해 보고 싶었던 일이다.
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] 당신은 신의 애벌레을(를) 쓰러뜨렸다.
+[GAME] 당신은 신의 애벌레을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 중독되었다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] @@ 배지 획득: 초보 몬스터 사냥꾼
+[GAME] 당신은 신의 애벌레을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] ** 리퍼 악마가 도약하려고 한다!
+[GAME] 당신은 붕어빵을 꼬리부터 먹었다. 슈크림이 주르륵 흘렀다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 쭈욱! 당신은 치즈를 팔 길이만큼 늘였다.
+[GAME] @@ 던전의 25층으로 돌아왔다.
+[GAME] 생장의 투척용 도끼을(를) 얻었다.
+[GAME] 당신은 신의 애벌레을(를) 쓰러뜨렸다.
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] 당신은 리퍼 악마을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] -- 어둠이 가까워지고 있다...
+[GAME] 당신은 신의 애벌레을(를) 쓰러뜨렸다.
+[GAME] ** 주먹은 눈알 근처에 있을 때는 피해를 받지 않는다!
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] ** 주먹은 눈알 근처에 있을 때는 피해를 받지 않는다!
+[GAME] 금박 마카롱을(를) 얻었다.
+[GAME] ** 바늘의 마법은 저주받은 갑옷에는 무용지물이다.
+[GAME] 당신은 신의 애벌레을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 생장의 투척용 도끼을(를) 얻었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 바늘의 마법은 저주받은 갑옷에는 무용지물이다.
+[GAME] 해독 부적을(를) 얻었다.
+[GAME] ** 리퍼 악마가 도약하려고 한다!
+[GAME] ** 당신은 피를 흘린다!
+[GAME] ** 리퍼 악마가 도약하려고 한다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] @@ 던전의 25층으로 돌아왔다.
+[GAME] ** 주먹은 눈알 근처에 있을 때는 피해를 받지 않는다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 주먹은 눈알 근처에 있을 때는 피해를 받지 않는다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 고블린 왕을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 리퍼 악마가 도약하려고 한다!
+[GAME] ** 당신은 피를 흘린다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 갑옷의 틈새에 테이프를 감았다. 왠지 든든하다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] 당신은 신의 애벌레을(를) 쓰러뜨렸다.
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] ** 어두운 주먹은 당신의 광원을 없애는 어둠의 폭발 속에서 순간이동했다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 놀 궁수을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 강력한 마법 에너지가 주문서를 찢고 나왔다!
+[GAME] ** 당신은 약해진 기분이 든다!
+[GAME] ** 당신의 눈이 멀었다!
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] 당신은 치즈케이크의 뾰족한 끝부터 먹었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 신의 애벌레을(를) 쓰러뜨렸다.
+[GAME] 차가운 커피에 정신이 번쩍 든다!
+[GAME] @@ 배지 획득: 베테랑 미식가
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 리퍼 악마가 도약하려고 한다!
+[GAME] 맵다! 당신은 물을 같이 사지 않은 것을 후회했다.
+[GAME] @@ 던전의 25층으로 돌아왔다.
+[GAME] @@ 던전의 26층으로 돌아왔다.
+[GAME] ** 발밑의 바닥이 한순간 하수도의 바닥으로 바뀌었다가 돌아왔다. 곳곳에 보라색 균열이 나 있다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] 훈제 닭가슴살을(를) 얻었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 피를 흘린다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 피를 흘린다!
+AP END 시간 판 10 동작 2736 저장 8 한 일 {갑옷 DeathMark=3, 갑옷 Ratmogrify=1, 갑옷 SmokeBomb=1, 걸음=119, 공격·말 걸기=753, 쉼=124, 아이템 동작=881, 옮겨 섬=139, 이동=14, 저장=8, 전직 CHANNELER=4, 전직 CURATOR=5, 죽음=9, 줍기=40, 창 ClassArmor$1=10, 창 EtherClay$4=3, 창 EtherClay$5=3, 창 FragmentShift=2, 창 GameScene$10=2, 창 ItemJournalButton$1=4, 창 KindofMisc$1=1, 창 MeleeWeapon$1=3, 창 MenuPane$JournalButton$1=2, 창 Potion$2=2, 창 Potion$3=6, 창 ScrollOfEnchantment$1=1, 창 ScrollOfMetamorphosis$WndMetamorphChoose=1, 창 ScrollOfMetamorphosis$WndMetamorphReplace=1, 창 TippedDart$1=9, 창 Toolbar$1$1=2, 창 Toolbar$7$1=2, 창 WndBag=65, 창 WndChallenges=3, 창 WndChips=14, 창 WndCorruptedInfo=3, 창 WndGame=10, 창 WndHero=90, 창 WndHeroInfo=8, 창 WndInfoBuff=41, 창 WndInfoCell=5, 창 WndInfoItem=1, 창 WndInfoTalent=60, 창 WndJournal=19, 창 WndTitledMessage=1, 창 WndUpgrade=18, 창 WndUseItem=11, 칸 고름=260, 화면 단추=183}

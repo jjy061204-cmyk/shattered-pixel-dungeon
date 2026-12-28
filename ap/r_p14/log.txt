@@ -1,0 +1,2562 @@
+AP FUZZ play:14:3 씨앗 989728253 6.0분
+[Controllers] added manager for application, 1 managers active
+AP 이름 없는 아이템(건너뜀) HolyLance$HolyLanceVFX
+AP 이름 없는 아이템(건너뜀) GnollGeomancer$Boulder
+AP 그림 없는 몹(건너뜀) DirectableAlly
+AP 이름 없는 아이템(건너뜀) WandOfRegrowth$Dewcatcher$Seed
+AP 이름 없는 아이템(건너뜀) WandOfRegrowth$Seedpod$Seed
+AP 종류 아이템 669 몹 320 버프 421
+AP 판 1 MAGIC_KNIGHT 어나더 도전 0
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ** 도구는 아군에게만 던질 수 있다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] 강력한 마법 에너지가 주문서를 찢고 나왔다!
+[GAME] ** 당신의 눈이 멀었다!
+[GAME] ** 당신은 약해진 기분이 든다!
+[GAME] @@ 던전의 13층으로 돌아왔다.
+[GAME] 맵다! 당신은 물을 같이 사지 않은 것을 후회했다.
+[GAME] 이 음식은 괜찮은 맛이 났다.
+[GAME] -- 흑과부거미에 의해 죽었습니다...
+AP 판 2 MAGIC_KNIGHT 어나더 도전 512
+[GAME] @@ 당신은 던전의 25층으로 올라왔다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신의 에테르 점토가 성장했다! 이제 2티어 무기의 형태까지 빚을 수 있다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 초보 탐험가 (6레벨 도달)
+[GAME] 천 갑옷을(를) 얻었다.
+[GAME] 당신은 수정 놀 주술사을(를) 쓰러뜨렸다.
+[GAME] 당신은 슬라임을(를) 쓰러뜨렸다.
+[GAME] @@ 던전의 1층으로 돌아왔다.
+[GAME] ++ 당신은 칩 펜던트을(를) 에테르 점토에 부착했다.
+[GAME] @@ 배지 해금: 점수 경쟁 풋내기 (5,000점 이상 획득한 채로 한 판을 끝냄)
+[GAME] -- 미치광이 강도에 의해 죽었습니다...
+AP 판 3 MAGIC_KNIGHT 어나더 도전 0
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신의 에테르 점토가 성장했다! 이제 2티어 무기의 형태까지 빚을 수 있다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신의 에테르 점토가 성장했다! 이제 3티어 무기의 형태까지 빚을 수 있다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 능숙한 탐험가 (12레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 초급 연구자 (일지에 40개의 항목 작성)
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 당신의 에테르 점토가 성장했다! 이제 4티어 무기의 형태까지 빚을 수 있다.
+[GAME] @@ 배지 해금: 초보 인챈터 (강화 수치 3레벨 이상 도달)
+[GAME] ** 당신의 몸이 녹고 있다!
+[GAME] 비상식량을(를) 얻었다.
+[GAME] 마법 융합을(를) 얻었다.
+[GAME] 당신은 거석 골렘을(를) 쓰러뜨렸다.
+[GAME] 당신은 유니콘을(를) 쓰러뜨렸다.
+[GAME] @@ 던전의 20층으로 돌아왔다.
+[GAME] -- 드워프 제왕: "무엄하도다! 네놈이 감히 누구한테 덤비는가!" 
+[GAME] -- 드워프 제왕: "놈을 해치워라, 노예들아!" 
+[GAME] -- 드워프 제왕: "너희들의 정수가 필요하다, 노예들아!" 
+[GAME] 손전등의 밝은 빛이 어둠을 몰아낸다.
+[GAME] -- 드워프 제왕: "놈을 방해해라, 노예들아!" 
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] 봉인된 서고 갑옷을(를) 얻었다.
+[GAME] -- 드워프 제왕: "너희들의 정수가 필요하다, 노예들아!" 
+[GAME] ++ 당신은 에테르 점토를 전투 도끼의 형태로 빚었다.
+[GAME] -- 드워프 제왕: "놈을 해치워라, 노예들아!" 
+[GAME] -- 드워프 제왕: "놈을 해치워라, 노예들아!" 
+[GAME] 멀미약을(를) 얻었다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] -- 드워프 제왕: "피를 바치거라, 노예들아!" 
+[GAME] 행운의 영약을(를) 얻었다.
+[GAME] @@ 배지 획득: 점수 경쟁 풋내기
+[GAME] -- 드워프 제왕에 의해 죽었습니다...
+AP 판 4 MAGIC_KNIGHT 어나더 도전 768
+[GAME] @@ 당신은 던전의 25층으로 올라왔다.
+[GAME] @@ 배지 해금: 숙련된 연구자 (일지에 80개의 항목 작성)
+[GAME] 후우... 부드러운 순두부가 속을 따뜻하게 데운다.
+[GAME] @@ 던전의 14층으로 돌아왔다.
+[GAME] -- 용골 망령에 의해 죽었습니다...
+AP 판 5 MAGIC_KNIGHT 어나더 도전 288
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신의 에테르 점토가 성장했다! 이제 2티어 무기의 형태까지 빚을 수 있다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신의 에테르 점토가 성장했다! 이제 3티어 무기의 형태까지 빚을 수 있다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신의 에테르 점토가 성장했다! 이제 4티어 무기의 형태까지 빚을 수 있다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 베테랑 탐험가 (18레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신의 에테르 점토가 성장했다! 이제 5티어 무기의 형태까지 빚을 수 있다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 마스터 탐험가 (24레벨 도달)
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 당신의 방어구가 변화함에 따라, 왕관은 밝게 빛나다가 산산조각나 버렸다!
+[GAME] @@ 배지 해금: 베테랑 인챈터 (강화 수치 9레벨 이상 도달)
+[GAME] 영웅의 에테르 드레스을(를) 얻었다.
+[GAME] ** 날카로운 호루라기 소리가 층 전체에 울려 퍼진다!
+[GAME] ++ 당신은 에테르 점토를 검의 형태로 빚었다.
+[GAME] ++ 당신은 에테르 점토를 쇠뇌의 형태로 빚었다.
+[GAME] @@ 던전의 13층으로 돌아왔다.
+[GAME] 숙취 해소제을(를) 얻었다.
+[GAME] ++ 당신은 에테르 점토를 원형 방패의 형태로 빚었다.
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] 이 빵은 바삭했다! 옷에 부스러기가 잔뜩 묻었다.
+[GAME] 쓰다! 흐릿하던 머릿속이 거짓말처럼 맑아졌다.
+[GAME] ++ 당신은 에테르 점토를 철선의 형태로 빚었다.
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] ** 당신은 불구가 되었다!
+[GAME] 톡 쏘는 탄산이 목을 시원하게 긁고 지나간다!
+[GAME] ++ 당신은 에테르 점토를 쇠뇌의 형태로 빚었다.
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] 당신은 상처에 반창고를 붙였다.
+[GAME] 소시지, 떡, 소시지, 떡... 끝까지 맛있었다.
+[GAME] ++ 당신은 에테르 점토를 원형 방패의 형태로 빚었다.
+[GAME] 일회용 카메라을(를) 얻었다.
+[GAME] 톡 쏘는 탄산이 목을 시원하게 긁고 지나간다!
+[GAME] 피자빵을(를) 얻었다.
+[GAME] 당신은 악마의 눈을(를) 쓰러뜨렸다.
+[GAME] -- 성소의 수호 거상: "...걸음을 멈춰라. 천 년 동안, 이 문을 넘은 자는 없었다." 
+[GAME] ** 거상의 갑주에 룬이 떠오르자, 네 곳의 룬 거울 수호상이 빛나기 시작했다.
+[GAME] ** 등 뒤의 문이 무너져 내린 돌에 막혔다!
+[GAME] ** 거상이 바위를 들어 올렸다! 두 턴 뒤 표시된 곳에 떨어질 것이다.
+[GAME] ** 거상의 핵이 빛을 모으고 있다! 표시된 곳에서 벗어나야 한다.
+[GAME] ** 거상이 바위를 들어 올렸다! 두 턴 뒤 표시된 곳에 떨어질 것이다.
+[GAME] ** 바늘의 마법은 저주받은 갑옷에는 무용지물이다.
+[GAME] @@ 던전의 13층으로 돌아왔다.
+[GAME] ** 거상의 핵이 빛을 모으고 있다! 표시된 곳에서 벗어나야 한다.
+[GAME] ** 거상이 바위를 들어 올렸다! 두 턴 뒤 표시된 곳에 떨어질 것이다.
+[GAME] ++ 당신은 에테르 점토를 쇠뇌의 형태로 빚었다.
+[GAME] ** 거상의 핵이 빛을 모으고 있다! 표시된 곳에서 벗어나야 한다.
+[GAME] 가죽 물통을(를) 얻었다.
+[GAME] ** 거상이 바위를 들어 올렸다! 두 턴 뒤 표시된 곳에 떨어질 것이다.
+[GAME] -- 갑옷이 당신을 고통스럽게 옥죄입니다.
+[GAME] ++ 흡수한 무기의 힘이 점토 속에서 메아리친다. (피해량 +4)
+[GAME] ** 거상의 핵이 빛을 모으고 있다! 표시된 곳에서 벗어나야 한다.
+[GAME] ** 거상이 바위를 들어 올렸다! 두 턴 뒤 표시된 곳에 떨어질 것이다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ++ 당신은 에테르 점토를 레이피어의 형태로 빚었다.
+[GAME] ** 당신은 주술에 걸렸다!
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] 가죽 물통을(를) 얻었다.
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] @@ 배지 해금: 초보 몬스터 사냥꾼 (한 판에 적 10마리 처치)
+[GAME] 당신은 해골 전사을(를) 쓰러뜨렸다.
+[GAME] 당신은 주머니쥐을(를) 쓰러뜨렸다.
+[GAME] 당신은 번개뿔토끼을(를) 쓰러뜨렸다.
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] 미늘창 기사은(는) 무릎을 꿇었다. 더 이상 싸울 수 없다.
+[GAME] ++ 광선이 룬 거울을 향하고 있다! 피하면 거상에게 반사될 것이다.
+[GAME] ** 거상의 핵이 빛을 모으고 있다! 표시된 곳에서 벗어나야 한다.
+[GAME] -- 성소의 수호 거상: "룬이... 나를... 등지는가..." 
+[GAME] ++ 룬 거울이 광선을 반사하여 거상의 핵이 과부하되었다! 갑주가 해제되었으니 지금 공격해야 한다!
+[GAME] 당신은 성녀 엘리시아을(를) 쓰러뜨렸다.
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] 당신은 거석 골렘을(를) 쓰러뜨렸다.
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] ** 거상이 바위를 들어 올렸다! 두 턴 뒤 표시된 곳에 떨어질 것이다.
+[GAME] ** 거상의 핵이 빛을 모으고 있다! 표시된 곳에서 벗어나야 한다.
+[GAME] 에테르 점토 (레이피어)을(를) 얻었다.
+[GAME] ** 운디네가 쓰러져 정령계로 돌아갔다.
+[GAME] 쓱쓱 싹싹! 당신은 비빔밥을 남김없이 비벼 먹었다!
+[GAME] ** 거상이 바위를 들어 올렸다! 두 턴 뒤 표시된 곳에 떨어질 것이다.
+[GAME] ** 거상의 핵이 빛을 모으고 있다! 표시된 곳에서 벗어나야 한다.
+[GAME] ** 거상이 바위를 들어 올렸다! 두 턴 뒤 표시된 곳에 떨어질 것이다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] @@ 던전의 13층으로 돌아왔다.
+[GAME] ** 연약해진 느낌이 들었다!
+[GAME] ** 거상의 핵이 빛을 모으고 있다! 표시된 곳에서 벗어나야 한다.
+[GAME] 찌잉! 머리가 얼어붙는 것 같다!
+[GAME] ** 거상이 바위를 들어 올렸다! 두 턴 뒤 표시된 곳에 떨어질 것이다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] 연금술사의 도구상자을(를) 얻었다.
+[GAME] 당신은 개구리 왕을(를) 쓰러뜨렸다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 거상의 핵이 빛을 모으고 있다! 표시된 곳에서 벗어나야 한다.
+[GAME] ** 거상이 바위를 들어 올렸다! 두 턴 뒤 표시된 곳에 떨어질 것이다.
+[GAME] ++ 당신은 에테르 점토를 원형 방패의 형태로 빚었다.
+[GAME] @@ 던전의 10층으로 돌아왔다.
+[GAME] ++ 당신은 에테르 점토를 사인검의 형태로 빚었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ++ 당신은 에테르 점토를 풍화륜의 형태로 빚었다.
+[GAME] 시원한 물이 목을 적신다.
+[GAME] ** 방어막이 당신을 감싼다!
+[GAME] 탱글! 진짜 포도가 조금 심심하게 느껴진다.
+[GAME] 당신은 체리 꼭지를 혀로 묶어 보려다 포기했다.
+[GAME] @@ 배지 해금: 초보 미식가 (한 판에 음식 10번 섭취)
+[GAME] ++ 당신은 에테르 점토를 레이피어의 형태로 빚었다.
+[GAME] ++ 당신은 에테르 점토를 풍화륜의 형태로 빚었다.
+[GAME] 주사위 철퇴을(를) 얻었다.
+[GAME] ++ 당신은 에테르 점토를 사인검의 형태로 빚었다.
+[GAME] ++ 당신은 에테르 점토를 곤봉의 형태로 빚었다.
+[GAME] ** 연약해진 느낌이 들었다!
+[GAME] 당신은 바위 정령을(를) 쓰러뜨렸다.
+[GAME] 일회용 카메라을(를) 얻었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 주사위 철퇴을(를) 얻었다.
+[GAME] 당신은 리퍼 악마을(를) 쓰러뜨렸다.
+[GAME] 물병이 깨지며 안에 든 액체가 무해하게 쏟아졌다.
+[GAME] ** 당신은 불구가 되었다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 주술에 걸렸다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 마법 탐지의 돌을(를) 얻었다.
+[GAME] ** 얼린 생고기에 불이 붙었다!
+[GAME] 당신은 고블린 왕을(를) 쓰러뜨렸다.
+[GAME] @@ 배지 해금: 전문 연구자 (일지에 160개의 항목 작성)
+[GAME] @@ 배지 해금: 잘 갖춰진 장비 (일지의 장비 도감 중 하나에 모든 종류의 장비 아이템을 작성)
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] @@ 던전의 10층으로 돌아왔다.
+[GAME] 일회용 카메라을(를) 얻었다.
+[GAME] 용의 피 영약을(를) 얻었다.
+[GAME] ** 용의 피 영약이(가) 얼어붙었다!
+[GAME] 물병이 깨지며 안에 든 액체가 무해하게 쏟아졌다.
+[GAME] ** 폭풍우 물약이(가) 얼어붙었다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 그 적에게 매혹되어 있어 공격할 수 없다.
+[GAME] ** 당신은 그 적에게 매혹되어 있어 공격할 수 없다.
+[GAME] ** 당신은 그 적에게 매혹되어 있어 공격할 수 없다.
+[GAME] ** 당신은 그 적에게 매혹되어 있어 공격할 수 없다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 그 적에게 매혹되어 있어 공격할 수 없다.
+[GAME] ** 당신은 그 적에게 매혹되어 있어 공격할 수 없다.
+[GAME] ** 당신은 그 적에게 매혹되어 있어 공격할 수 없다.
+[GAME] ** 당신은 그 적에게 매혹되어 있어 공격할 수 없다.
+[GAME] ** 주문서가 내뱉은 분노에 찬 함성이 던전 전체에 울려퍼졌다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] 당신은 꼬마 트렌트을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] 물병이 깨지며 안에 든 액체가 무해하게 쏟아졌다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 그 적에게 매혹되어 있어 공격할 수 없다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 그 적에게 매혹되어 있어 공격할 수 없다.
+[GAME] ** 당신은 그 적에게 매혹되어 있어 공격할 수 없다.
+[GAME] 김이 조금 찢어졌지만 맛있었다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 그 적에게 매혹되어 있어 공격할 수 없다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 그 적에게 매혹되어 있어 공격할 수 없다.
+[GAME] ** 당신은 그 적에게 매혹되어 있어 공격할 수 없다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 그 적에게 매혹되어 있어 공격할 수 없다.
+[GAME] ++ 당신은 에테르 점토를 특대 방패의 형태로 빚었다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] 마법풀의 씨앗을(를) 얻었다.
+[GAME] 환도을(를) 얻었다.
+[GAME] 김이 조금 찢어졌지만 맛있었다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ++ 당신은 에테르 점토를 방천화극의 형태로 빚었다.
+[GAME] ++ 당신은 에테르 점토를 참마도의 형태로 빚었다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] -- 유물이 당신에게 고통스럽게 달라붙었다.
+[GAME] 증강의 돌을(를) 얻었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ++ 당신은 에테르 점토를 글레이브의 형태로 빚었다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 그 적에게 매혹되어 있어 공격할 수 없다.
+[GAME] ** 당신은 그 적에게 매혹되어 있어 공격할 수 없다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 그 적에게 매혹되어 있어 공격할 수 없다.
+[GAME] ** 당신은 그 적에게 매혹되어 있어 공격할 수 없다.
+[GAME] 환도을(를) 얻었다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] 삼지창을(를) 얻었다.
+[LWJGL] GLFW_FORMAT_UNAVAILABLE error
+	Description : X11: Failed to convert selection to string
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwGetClipboardString(GLFW.java:4763)
+		org.lwjgl.glfw.GLFW.glfwGetClipboardString(GLFW.java:4790)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.getContents(Lwjgl3Clipboard.java:35)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.hasContents(Lwjgl3Clipboard.java:29)
+		com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput.<init>(WndTextInput.java:165)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton$1.<init>(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.addNote(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.customNote(ItemJournalButton.java:76)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.onClick(ItemJournalButton.java:49)
+		com.shatteredpixel.shatteredpixeldungeon.ui.Button$1.onClick(Button.java:75)
+		com.watabou.noosa.PointerArea.onSignal(PointerArea.java:82)
+		com.watabou.noosa.PointerArea.onSignal(PointerArea.java:27)
+		com.watabou.utils.Signal.dispatch(Signal.java:75)
+		com.watabou.input.PointerEvent.processPointerEvents(PointerEvent.java:173)
+		com.watabou.input.InputHandler.processAllEvents(InputHandler.java:66)
+		com.watabou.noosa.Game.update(Game.java:277)
+		com.watabou.noosa.Game.step(Game.java:242)
+		com.watabou.noosa.Game.render(Game.java:170)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:171)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.main(Fuzz.java:63)
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 그 적에게 매혹되어 있어 공격할 수 없다.
+[GAME] ** 당신은 그 적에게 매혹되어 있어 공격할 수 없다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 그 적에게 매혹되어 있어 공격할 수 없다.
+[GAME] ** 당신은 그 적에게 매혹되어 있어 공격할 수 없다.
+[GAME] ** 당신은 그 적에게 매혹되어 있어 공격할 수 없다.
+[GAME] ** 당신은 그 적에게 매혹되어 있어 공격할 수 없다.
+[GAME] ** 당신은 그 적에게 매혹되어 있어 공격할 수 없다.
+[GAME] ** 당신은 그 적에게 매혹되어 있어 공격할 수 없다.
+[GAME] @@ 던전의 10층으로 돌아왔다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 그 적에게 매혹되어 있어 공격할 수 없다.
+[GAME] ** 당신은 그 적에게 매혹되어 있어 공격할 수 없다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 연약해진 느낌이 들었다!
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] 삼지창을(를) 얻었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 밀푀유나베 밀키트을(를) 얻었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 환도을(를) 얻었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 그 적에게 매혹되어 있어 공격할 수 없다.
+[GAME] ** 당신은 그 적에게 매혹되어 있어 공격할 수 없다.
+[GAME] ** 당신은 그 적에게 매혹되어 있어 공격할 수 없다.
+[GAME] @@ 던전의 19층으로 돌아왔다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] 숨겨진 소환 함정이(가) 발동했다!
+[GAME] 당신은 화끈거리는 곳에 연고를 발랐다.
+[GAME] ** 당신의 눈이 멀었다!
+[GAME] ** 당신의 눈이 멀었다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신의 눈이 멀었다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 손가락에 묻은 치즈 가루까지 깨끗이 핥았다!
+[GAME] @@ 배지 해금: 도적 해금! (한 판에 10번 기습 공격을 해서 도적 해금)
+[GAME] 당신은 황금 벌을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 주술에 걸렸다!
+[GAME] 초코 파이을(를) 얻었다.
+[LWJGL] GLFW_FORMAT_UNAVAILABLE error
+	Description : X11: Failed to convert selection to string
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwGetClipboardString(GLFW.java:4763)
+		org.lwjgl.glfw.GLFW.glfwGetClipboardString(GLFW.java:4790)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.getContents(Lwjgl3Clipboard.java:35)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.hasContents(Lwjgl3Clipboard.java:29)
+		com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput.<init>(WndTextInput.java:165)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton$1.<init>(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.addNote(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.customNote(ItemJournalButton.java:76)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.onClick(ItemJournalButton.java:49)
+		com.shatteredpixel.shatteredpixeldungeon.ui.Button$1.onClick(Button.java:75)
+		com.watabou.noosa.PointerArea.onSignal(PointerArea.java:82)
+		com.watabou.noosa.PointerArea.onSignal(PointerArea.java:27)
+		com.watabou.utils.Signal.dispatch(Signal.java:75)
+		com.watabou.input.PointerEvent.processPointerEvents(PointerEvent.java:173)
+		com.watabou.input.InputHandler.processAllEvents(InputHandler.java:66)
+		com.watabou.noosa.Game.update(Game.java:277)
+		com.watabou.noosa.Game.step(Game.java:242)
+		com.watabou.noosa.Game.render(Game.java:170)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:171)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.main(Fuzz.java:63)
+[LWJGL] GLFW_FORMAT_UNAVAILABLE error
+	Description : X11: Failed to convert selection to string
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwGetClipboardString(GLFW.java:4763)
+		org.lwjgl.glfw.GLFW.glfwGetClipboardString(GLFW.java:4790)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.getContents(Lwjgl3Clipboard.java:35)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.hasContents(Lwjgl3Clipboard.java:29)
+		com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput.<init>(WndTextInput.java:165)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton$1.<init>(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.addNote(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.customNote(ItemJournalButton.java:76)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.onClick(ItemJournalButton.java:49)
+		com.shatteredpixel.shatteredpixeldungeon.ui.Button$1.onClick(Button.java:75)
+		com.watabou.noosa.PointerArea.onSignal(PointerArea.java:82)
+		com.watabou.noosa.PointerArea.onSignal(PointerArea.java:27)
+		com.watabou.utils.Signal.dispatch(Signal.java:75)
+		com.watabou.input.PointerEvent.processPointerEvents(PointerEvent.java:173)
+		com.watabou.input.InputHandler.processAllEvents(InputHandler.java:66)
+		com.watabou.noosa.Game.update(Game.java:277)
+		com.watabou.noosa.Game.step(Game.java:242)
+		com.watabou.noosa.Game.render(Game.java:170)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:171)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.main(Fuzz.java:63)
+[LWJGL] GLFW_FORMAT_UNAVAILABLE error
+	Description : X11: Failed to convert selection to string
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwGetClipboardString(GLFW.java:4763)
+		org.lwjgl.glfw.GLFW.glfwGetClipboardString(GLFW.java:4790)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.getContents(Lwjgl3Clipboard.java:35)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.hasContents(Lwjgl3Clipboard.java:29)
+		com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput.<init>(WndTextInput.java:165)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton$1.<init>(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.addNote(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.customNote(ItemJournalButton.java:76)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.onClick(ItemJournalButton.java:49)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+		java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+		java.base/java.lang.reflect.Method.invoke(Method.java:569)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.press(AutoPlay.java:2055)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.window(Fuzz.java:245)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.fuzz(Fuzz.java:179)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.tick(Fuzz.java:156)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:174)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.main(Fuzz.java:63)
+[LWJGL] GLFW_FORMAT_UNAVAILABLE error
+	Description : X11: Failed to convert selection to string
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwGetClipboardString(GLFW.java:4763)
+		org.lwjgl.glfw.GLFW.glfwGetClipboardString(GLFW.java:4790)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.getContents(Lwjgl3Clipboard.java:35)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.hasContents(Lwjgl3Clipboard.java:29)
+		com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput.<init>(WndTextInput.java:165)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton$1.<init>(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.addNote(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.customNote(ItemJournalButton.java:76)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.onClick(ItemJournalButton.java:49)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+		java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+		java.base/java.lang.reflect.Method.invoke(Method.java:569)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.press(AutoPlay.java:2055)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.window(Fuzz.java:245)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.fuzz(Fuzz.java:179)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.tick(Fuzz.java:156)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:174)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.main(Fuzz.java:63)
+[LWJGL] GLFW_FORMAT_UNAVAILABLE error
+	Description : X11: Failed to convert selection to string
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwGetClipboardString(GLFW.java:4763)
+		org.lwjgl.glfw.GLFW.glfwGetClipboardString(GLFW.java:4790)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.getContents(Lwjgl3Clipboard.java:35)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.hasContents(Lwjgl3Clipboard.java:29)
+		com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput.<init>(WndTextInput.java:165)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton$1.<init>(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.addNote(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.customNote(ItemJournalButton.java:76)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.onClick(ItemJournalButton.java:49)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+		java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+		java.base/java.lang.reflect.Method.invoke(Method.java:569)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.press(AutoPlay.java:2055)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.window(Fuzz.java:245)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.fuzz(Fuzz.java:179)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.tick(Fuzz.java:156)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:174)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.main(Fuzz.java:63)
+[LWJGL] GLFW_FORMAT_UNAVAILABLE error
+	Description : X11: Failed to convert selection to string
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwGetClipboardString(GLFW.java:4763)
+		org.lwjgl.glfw.GLFW.glfwGetClipboardString(GLFW.java:4790)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.getContents(Lwjgl3Clipboard.java:35)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.hasContents(Lwjgl3Clipboard.java:29)
+		com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput.<init>(WndTextInput.java:165)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton$1.<init>(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.addNote(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.customNote(ItemJournalButton.java:76)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.onClick(ItemJournalButton.java:49)
+		com.shatteredpixel.shatteredpixeldungeon.ui.Button$1.onClick(Button.java:75)
+		com.watabou.noosa.PointerArea.onSignal(PointerArea.java:82)
+		com.watabou.noosa.PointerArea.onSignal(PointerArea.java:27)
+		com.watabou.utils.Signal.dispatch(Signal.java:75)
+		com.watabou.input.PointerEvent.processPointerEvents(PointerEvent.java:173)
+		com.watabou.input.InputHandler.processAllEvents(InputHandler.java:66)
+		com.watabou.noosa.Game.update(Game.java:277)
+		com.watabou.noosa.Game.step(Game.java:242)
+		com.watabou.noosa.Game.render(Game.java:170)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:171)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.main(Fuzz.java:63)
+[LWJGL] GLFW_FORMAT_UNAVAILABLE error
+	Description : X11: Failed to convert selection to string
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwGetClipboardString(GLFW.java:4763)
+		org.lwjgl.glfw.GLFW.glfwGetClipboardString(GLFW.java:4790)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.getContents(Lwjgl3Clipboard.java:35)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.hasContents(Lwjgl3Clipboard.java:29)
+		com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput.<init>(WndTextInput.java:165)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton$1.<init>(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.addNote(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.customNote(ItemJournalButton.java:76)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.onClick(ItemJournalButton.java:49)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+		java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+		java.base/java.lang.reflect.Method.invoke(Method.java:569)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.press(AutoPlay.java:2055)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.window(Fuzz.java:245)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.fuzz(Fuzz.java:179)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.tick(Fuzz.java:156)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:174)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.main(Fuzz.java:63)
+[LWJGL] GLFW_FORMAT_UNAVAILABLE error
+	Description : X11: Failed to convert selection to string
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwGetClipboardString(GLFW.java:4763)
+		org.lwjgl.glfw.GLFW.glfwGetClipboardString(GLFW.java:4790)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.getContents(Lwjgl3Clipboard.java:35)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.hasContents(Lwjgl3Clipboard.java:29)
+		com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput.<init>(WndTextInput.java:165)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton$1.<init>(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.addNote(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.customNote(ItemJournalButton.java:76)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.onClick(ItemJournalButton.java:49)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+		java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+		java.base/java.lang.reflect.Method.invoke(Method.java:569)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.press(AutoPlay.java:2055)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.window(Fuzz.java:245)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.fuzz(Fuzz.java:179)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.tick(Fuzz.java:156)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:174)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.main(Fuzz.java:63)
+[LWJGL] GLFW_FORMAT_UNAVAILABLE error
+	Description : X11: Failed to convert selection to string
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwGetClipboardString(GLFW.java:4763)
+		org.lwjgl.glfw.GLFW.glfwGetClipboardString(GLFW.java:4790)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.getContents(Lwjgl3Clipboard.java:35)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.hasContents(Lwjgl3Clipboard.java:29)
+		com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput.<init>(WndTextInput.java:165)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton$1.<init>(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.addNote(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.customNote(ItemJournalButton.java:76)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.onClick(ItemJournalButton.java:49)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+		java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+		java.base/java.lang.reflect.Method.invoke(Method.java:569)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.press(AutoPlay.java:2055)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.window(Fuzz.java:245)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.fuzz(Fuzz.java:179)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.tick(Fuzz.java:156)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:174)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.main(Fuzz.java:63)
+[LWJGL] GLFW_FORMAT_UNAVAILABLE error
+	Description : X11: Failed to convert selection to string
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwGetClipboardString(GLFW.java:4763)
+		org.lwjgl.glfw.GLFW.glfwGetClipboardString(GLFW.java:4790)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.getContents(Lwjgl3Clipboard.java:35)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.hasContents(Lwjgl3Clipboard.java:29)
+		com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput.<init>(WndTextInput.java:165)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton$1.<init>(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.addNote(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.customNote(ItemJournalButton.java:76)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.onClick(ItemJournalButton.java:49)
+		com.shatteredpixel.shatteredpixeldungeon.ui.Button$1.onClick(Button.java:75)
+		com.watabou.noosa.PointerArea.onSignal(PointerArea.java:82)
+		com.watabou.noosa.PointerArea.onSignal(PointerArea.java:27)
+		com.watabou.utils.Signal.dispatch(Signal.java:75)
+		com.watabou.input.PointerEvent.processPointerEvents(PointerEvent.java:173)
+		com.watabou.input.InputHandler.processAllEvents(InputHandler.java:66)
+		com.watabou.noosa.Game.update(Game.java:277)
+		com.watabou.noosa.Game.step(Game.java:242)
+		com.watabou.noosa.Game.render(Game.java:170)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:171)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.main(Fuzz.java:63)
+[LWJGL] GLFW_FORMAT_UNAVAILABLE error
+	Description : X11: Failed to convert selection to string
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwGetClipboardString(GLFW.java:4763)
+		org.lwjgl.glfw.GLFW.glfwGetClipboardString(GLFW.java:4790)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.getContents(Lwjgl3Clipboard.java:35)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.hasContents(Lwjgl3Clipboard.java:29)
+		com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput.<init>(WndTextInput.java:165)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton$1.<init>(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.addNote(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.customNote(ItemJournalButton.java:76)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.onClick(ItemJournalButton.java:49)
+		com.shatteredpixel.shatteredpixeldungeon.ui.Button$1.onClick(Button.java:75)
+		com.watabou.noosa.PointerArea.onSignal(PointerArea.java:82)
+		com.watabou.noosa.PointerArea.onSignal(PointerArea.java:27)
+		com.watabou.utils.Signal.dispatch(Signal.java:75)
+		com.watabou.input.PointerEvent.processPointerEvents(PointerEvent.java:173)
+		com.watabou.input.InputHandler.processAllEvents(InputHandler.java:66)
+		com.watabou.noosa.Game.update(Game.java:277)
+		com.watabou.noosa.Game.step(Game.java:242)
+		com.watabou.noosa.Game.render(Game.java:170)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:171)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.main(Fuzz.java:63)
+[LWJGL] GLFW_FORMAT_UNAVAILABLE error
+	Description : X11: Failed to convert selection to string
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwGetClipboardString(GLFW.java:4763)
+		org.lwjgl.glfw.GLFW.glfwGetClipboardString(GLFW.java:4790)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.getContents(Lwjgl3Clipboard.java:35)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.hasContents(Lwjgl3Clipboard.java:29)
+		com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput.<init>(WndTextInput.java:165)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton$1.<init>(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.addNote(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.customNote(ItemJournalButton.java:76)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.onClick(ItemJournalButton.java:49)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+		java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+		java.base/java.lang.reflect.Method.invoke(Method.java:569)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.press(AutoPlay.java:2055)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.window(Fuzz.java:245)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.fuzz(Fuzz.java:179)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.tick(Fuzz.java:156)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:174)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.main(Fuzz.java:63)
+[LWJGL] GLFW_FORMAT_UNAVAILABLE error
+	Description : X11: Failed to convert selection to string
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwGetClipboardString(GLFW.java:4763)
+		org.lwjgl.glfw.GLFW.glfwGetClipboardString(GLFW.java:4790)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.getContents(Lwjgl3Clipboard.java:35)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.hasContents(Lwjgl3Clipboard.java:29)
+		com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput.<init>(WndTextInput.java:165)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton$1.<init>(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.addNote(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.customNote(ItemJournalButton.java:76)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.onClick(ItemJournalButton.java:49)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+		java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+		java.base/java.lang.reflect.Method.invoke(Method.java:569)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.press(AutoPlay.java:2055)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.window(Fuzz.java:245)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.fuzz(Fuzz.java:179)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.tick(Fuzz.java:156)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:174)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.main(Fuzz.java:63)
+[LWJGL] GLFW_FORMAT_UNAVAILABLE error
+	Description : X11: Failed to convert selection to string
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwGetClipboardString(GLFW.java:4763)
+		org.lwjgl.glfw.GLFW.glfwGetClipboardString(GLFW.java:4790)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.getContents(Lwjgl3Clipboard.java:35)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.hasContents(Lwjgl3Clipboard.java:29)
+		com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput.<init>(WndTextInput.java:165)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton$1.<init>(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.addNote(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.customNote(ItemJournalButton.java:76)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.onClick(ItemJournalButton.java:49)
+		com.shatteredpixel.shatteredpixeldungeon.ui.Button$1.onClick(Button.java:75)
+		com.watabou.noosa.PointerArea.onSignal(PointerArea.java:82)
+		com.watabou.noosa.PointerArea.onSignal(PointerArea.java:27)
+		com.watabou.utils.Signal.dispatch(Signal.java:75)
+		com.watabou.input.PointerEvent.processPointerEvents(PointerEvent.java:173)
+		com.watabou.input.InputHandler.processAllEvents(InputHandler.java:66)
+		com.watabou.noosa.Game.update(Game.java:277)
+		com.watabou.noosa.Game.step(Game.java:242)
+		com.watabou.noosa.Game.render(Game.java:170)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:171)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.main(Fuzz.java:63)
+[LWJGL] GLFW_FORMAT_UNAVAILABLE error
+	Description : X11: Failed to convert selection to string
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwGetClipboardString(GLFW.java:4763)
+		org.lwjgl.glfw.GLFW.glfwGetClipboardString(GLFW.java:4790)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.getContents(Lwjgl3Clipboard.java:35)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.hasContents(Lwjgl3Clipboard.java:29)
+		com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput.<init>(WndTextInput.java:165)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton$1.<init>(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.addNote(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.customNote(ItemJournalButton.java:76)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.onClick(ItemJournalButton.java:49)
+		com.shatteredpixel.shatteredpixeldungeon.ui.Button$1.onClick(Button.java:75)
+		com.watabou.noosa.PointerArea.onSignal(PointerArea.java:82)
+		com.watabou.noosa.PointerArea.onSignal(PointerArea.java:27)
+		com.watabou.utils.Signal.dispatch(Signal.java:75)
+		com.watabou.input.PointerEvent.processPointerEvents(PointerEvent.java:173)
+		com.watabou.input.InputHandler.processAllEvents(InputHandler.java:66)
+		com.watabou.noosa.Game.update(Game.java:277)
+		com.watabou.noosa.Game.step(Game.java:242)
+		com.watabou.noosa.Game.render(Game.java:170)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:171)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.main(Fuzz.java:63)
+[LWJGL] GLFW_FORMAT_UNAVAILABLE error
+	Description : X11: Failed to convert selection to string
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwGetClipboardString(GLFW.java:4763)
+		org.lwjgl.glfw.GLFW.glfwGetClipboardString(GLFW.java:4790)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.getContents(Lwjgl3Clipboard.java:35)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.hasContents(Lwjgl3Clipboard.java:29)
+		com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput.<init>(WndTextInput.java:165)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton$1.<init>(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.addNote(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.customNote(ItemJournalButton.java:76)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.onClick(ItemJournalButton.java:49)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+		java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+		java.base/java.lang.reflect.Method.invoke(Method.java:569)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.press(AutoPlay.java:2055)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.window(Fuzz.java:245)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.fuzz(Fuzz.java:179)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.tick(Fuzz.java:156)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:174)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.main(Fuzz.java:63)
+[LWJGL] GLFW_FORMAT_UNAVAILABLE error
+	Description : X11: Failed to convert selection to string
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwGetClipboardString(GLFW.java:4763)
+		org.lwjgl.glfw.GLFW.glfwGetClipboardString(GLFW.java:4790)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.getContents(Lwjgl3Clipboard.java:35)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.hasContents(Lwjgl3Clipboard.java:29)
+		com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput.<init>(WndTextInput.java:165)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton$1.<init>(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.addNote(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.customNote(ItemJournalButton.java:76)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.onClick(ItemJournalButton.java:49)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+		java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+		java.base/java.lang.reflect.Method.invoke(Method.java:569)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.press(AutoPlay.java:2055)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.window(Fuzz.java:245)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.fuzz(Fuzz.java:179)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.tick(Fuzz.java:156)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:174)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.main(Fuzz.java:63)
+[LWJGL] GLFW_FORMAT_UNAVAILABLE error
+	Description : X11: Failed to convert selection to string
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwGetClipboardString(GLFW.java:4763)
+		org.lwjgl.glfw.GLFW.glfwGetClipboardString(GLFW.java:4790)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.getContents(Lwjgl3Clipboard.java:35)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.hasContents(Lwjgl3Clipboard.java:29)
+		com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput.<init>(WndTextInput.java:165)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton$1.<init>(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.addNote(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.customNote(ItemJournalButton.java:76)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.onClick(ItemJournalButton.java:49)
+		com.shatteredpixel.shatteredpixeldungeon.ui.Button$1.onClick(Button.java:75)
+		com.watabou.noosa.PointerArea.onSignal(PointerArea.java:82)
+		com.watabou.noosa.PointerArea.onSignal(PointerArea.java:27)
+		com.watabou.utils.Signal.dispatch(Signal.java:75)
+		com.watabou.input.PointerEvent.processPointerEvents(PointerEvent.java:173)
+		com.watabou.input.InputHandler.processAllEvents(InputHandler.java:66)
+		com.watabou.noosa.Game.update(Game.java:277)
+		com.watabou.noosa.Game.step(Game.java:242)
+		com.watabou.noosa.Game.render(Game.java:170)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:171)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.main(Fuzz.java:63)
+[LWJGL] GLFW_FORMAT_UNAVAILABLE error
+	Description : X11: Failed to convert selection to string
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwGetClipboardString(GLFW.java:4763)
+		org.lwjgl.glfw.GLFW.glfwGetClipboardString(GLFW.java:4790)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.getContents(Lwjgl3Clipboard.java:35)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.hasContents(Lwjgl3Clipboard.java:29)
+		com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput.<init>(WndTextInput.java:165)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton$1.<init>(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.addNote(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.customNote(ItemJournalButton.java:76)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.onClick(ItemJournalButton.java:49)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+		java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+		java.base/java.lang.reflect.Method.invoke(Method.java:569)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.press(AutoPlay.java:2055)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.window(Fuzz.java:245)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.fuzz(Fuzz.java:179)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.tick(Fuzz.java:156)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:174)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.main(Fuzz.java:63)
+[GAME] @@ 던전의 19층으로 돌아왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 화끈거리는 곳에 연고를 발랐다.
+[GAME] ** 당신의 눈이 멀었다!
+[GAME] 당신은 수정 놀 주술사을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 중독되었다!
+[GAME] 보글보글... 당신은 겹겹이 쌓인 고기와 배추를 건져 먹었다!
+[GAME] 직감의 돌을(를) 얻었다.
+[GAME] @@ 배지 해금: 점수 경쟁 숙련자 (25,000점 이상 획득한 채로 한 판을 끝냄)
+[GAME] -- 드워프 수도승에 의해 죽었습니다...
+AP 판 6 MAGIC_KNIGHT 어나더 도전 768
+[GAME] @@ 당신은 던전의 25층으로 올라왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신의 에테르 점토가 성장했다! 이제 2티어 무기의 형태까지 빚을 수 있다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신의 에테르 점토가 성장했다! 이제 3티어 무기의 형태까지 빚을 수 있다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] 보글보글... 당신은 부대찌개를 국물까지 비웠다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 앙크을(를) 얻었다.
+[GAME] ** 당신은 움직일 수 없다!
+[GAME] ** 당신의 몸이 녹고 있다!
+[GAME] 씨앗 화석을(를) 얻었다.
+[GAME] 벨벳 주머니을(를) 얻었다.
+[GAME] @@ 당신은 왕도로 돌아왔다.
+[GAME] ** 성문을 지나자 텅 빈 광장이 나타났다. 한가운데에서 누군가가 당신을 기다리고 있다.
+[GAME] 화상 연고을(를) 얻었다.
+[GAME] 보글보글... 당신은 부대찌개를 국물까지 비웠다!
+[GAME] 당신은 놀 궁수을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 움직일 수 없다!
+[GAME] -- 용사: "네가 던전에서 올라온 어둠이구나! 내 모험은 여기서부터 시작이다!" 
+[GAME] ** 뒤따라온 병사들이 궤짝을 쌓아 돌아갈 길을 막았다!
+[GAME] 당신은 숟가락을 펴다가 부러뜨릴 뻔했다. 밥은 든든하다!
+[GAME] -- 경비대장: "이쪽으로 와라!" 
+[GAME] ** 당신은 불구가 되었다!
+[GAME] 당신은 경비대장을(를) 쓰러뜨렸다.
+[GAME] 달콤하고 부드럽다! 힘이 솟아난다.
+[GAME] -- 왕국 기사에 의해 죽었습니다...
+[GAME] @@ 당신은 왕도 어딘가에서 되살아났다.
+[GAME] ** 성문을 지나자 텅 빈 광장이 나타났다. 한가운데에서 누군가가 당신을 기다리고 있다.
+[GAME] -- 용사: "네가 던전에서 올라온 어둠이구나! 내 모험은 여기서부터 시작이다!" 
+[GAME] ** 뒤따라온 병사들이 궤짝을 쌓아 돌아갈 길을 막았다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] -- 용사에 의해 죽었습니다...
+AP 판 7 MAGIC_KNIGHT 어나더 도전 416
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신의 에테르 점토가 성장했다! 이제 2티어 무기의 형태까지 빚을 수 있다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신의 에테르 점토가 성장했다! 이제 3티어 무기의 형태까지 빚을 수 있다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신의 에테르 점토가 성장했다! 이제 4티어 무기의 형태까지 빚을 수 있다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 베테랑 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신의 에테르 점토가 성장했다! 이제 5티어 무기의 형태까지 빚을 수 있다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 마스터 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 최고의 탐험가 (30레벨 도달)
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 당신의 방어구가 변화함에 따라, 왕관은 밝게 빛나다가 산산조각나 버렸다!
+[GAME] 쫀득! 당신은 떡꼬치의 양념을 입가에 묻혔다.
+[GAME] 후우... 부드러운 순두부가 속을 따뜻하게 데운다.
+[GAME] 당신은 프리즘 박쥐을(를) 쓰러뜨렸다.
+[GAME] 물병이 깨지며 안에 든 액체가 무해하게 쏟아졌다.
+[GAME] @@ 던전의 29층으로 돌아왔다.
+[GAME] ** 드워프 대도시의 거리가 허공에 떠 있다. 균열 너머에서 무언가가 꿈틀거리고 있다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 그곳에는 사용할 수 없다.
+[GAME] 물병이 깨지며 안에 든 액체가 무해하게 쏟아졌다.
+[GAME] 가죽 물통을(를) 얻었다.
+[GAME] 당신은 산악 거북을(를) 쓰러뜨렸다.
+[GAME] ** 장비가 약해진 느낌을 받았다!
+[GAME] ** 구울 놀이 쓰러졌지만, 아직 꿈틀거리고 있다...
+[GAME] 당신은 양념을 입가에 묻혀 가며 먹었다! 몸이 후끈해진다!
+[GAME] ** 구울 놀이 다시 일어섰다!
+[GAME] ** 미니 앙크가 부서지며 당신을 부활시켰다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 당신은 막대사탕을 입에 물었다. 뭐든 할 수 있을 것 같다!
+[GAME] @@ 배지 해금: 수많은 색깔 (한 번에 10종류 이상의 버프/디버프 효과를 받기)
+[GAME] ++ 당신은 별빛 에너지를 모으고 있다...
+[GAME] 당신은 빵 밖으로 삐져나온 치킨부터 공략했다.
+[GAME] 새콤하다! 당신은 키위를 숟가락으로 파 먹었다.
+[GAME] ++ 힘이 솟아난다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] ** 그곳에는 사용할 수 없다.
+[GAME] 당신은 저주받은 영혼을(를) 쓰러뜨렸다.
+[GAME] ** 그곳에는 사용할 수 없다.
+[GAME] ++ 당신은 별빛 에너지를 모으고 있다...
+[GAME] ** 그곳에는 사용할 수 없다.
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] 이 초콜릿은 달콤했다! 금박은 잘 챙겨 두었다.
+[GAME] @@ 배지 획득: 점수 경쟁 숙련자
+[GAME] -- 놀 추방자에 의해 죽었습니다...
+AP 판 8 MAGIC_KNIGHT 어나더 도전 128
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신의 에테르 점토가 성장했다! 이제 2티어 무기의 형태까지 빚을 수 있다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신의 에테르 점토가 성장했다! 이제 3티어 무기의 형태까지 빚을 수 있다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신의 에테르 점토가 성장했다! 이제 4티어 무기의 형태까지 빚을 수 있다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 베테랑 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신의 에테르 점토가 성장했다! 이제 5티어 무기의 형태까지 빚을 수 있다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 마스터 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 최고의 탐험가
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 당신의 방어구가 변화함에 따라, 왕관은 밝게 빛나다가 산산조각나 버렸다!
+[GAME] ++ 당신은 에테르 점토를 차원 균열 단검의 형태로 빚었다.
+[GAME] @@ 던전의 10층으로 돌아왔다.
+[GAME] ++ 당신은 에테르 점토를 단검의 형태로 빚었다.
+[GAME] 쇄도하는 에너지가 당신 몸을 타고 흘러 가,  당신의 마법 막대를 충전시켰다!
+[GAME] @@ 배지 획득: 능숙한 인챈터
+[GAME] ** 이 카드는 현대 세계에서만 사용할 수 있다.
+[GAME] ++ 당신은 에테르 점토를 차원 균열 단검의 형태로 빚었다.
+[GAME] 당신은 거대 슬라임을(를) 쓰러뜨렸다.
+[GAME] ++ 당신은 에테르 점토를 방천화극의 형태로 빚었다.
+[GAME] -- 손가락이 제멋대로 무기를 움켜쥐었다.
+[GAME] ++ 당신은 에테르 점토를 손도끼의 형태로 빚었다.
+[GAME] ++ 숲의 완드 가운데에 바위의 정령이 소환되었다. 이제 정령 탄에 이 정령의 힘이 실린다.
+[GAME] ** 그곳에는 정령을 소환할 만한 것이 없다.
+[GAME] 물병이 깨지며 안에 든 액체가 무해하게 쏟아졌다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] 이 음식은 괜찮은 맛이 났다.
+[GAME] ++ 당신은 에테르 점토를 글레이브의 형태로 빚었다.
+[GAME] 어묵꼬치을(를) 얻었다.
+[GAME] ++ 당신은 에테르 점토를 육척봉의 형태로 빚었다.
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 해골을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 이 음식은 바삭하고 고소했다!
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] 새우꼬치을(를) 얻었다.
+[GAME] ++ 당신은 에테르 점토를 차원 균열 단검의 형태로 빚었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 말랑말랑하다! 당신은 손목까지 흐른 과즙을 핥았다.
+[GAME] 이 음식은 괜찮은 맛이 났다.
+[GAME] 초코바을(를) 얻었다.
+[GAME] 잃어버린 배낭을(를) 얻었다.
+[GAME] 당신은 골렘을(를) 쓰러뜨렸다.
+[GAME] ++ 당신은 에테르 점토를 손도끼의 형태로 빚었다.
+[GAME] ** 당신은 마비되었다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ++ 숲의 완드에 바위의 정령이 소환되었다.
+[GAME] 따뜻한 국물에 온몸이 녹는다.
+[GAME] 당신은 별사탕을 털어 넣었다. 몸에서 별빛이 새어 나온다!
+[GAME] ** 쇠뇌을(를) 흡수해도 아무런 효과가 없다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 비단뱀을(를) 쓰러뜨렸다.
+[GAME] ++ 당신은 에테르 점토를 특대 방패의 형태로 빚었다.
+[GAME] ++ 당신은 에테르 점토를 손도끼의 형태로 빚었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 소형 비상식량을(를) 얻었다.
+[GAME] ** 당신의 몸이 녹고 있다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신의 눈이 멀었다!
+[GAME] 투창을(를) 얻었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ++ 당신은 에테르 점토를 당파의 형태로 빚었다.
+[GAME] 새콤하다! 당신은 키위를 숟가락으로 파 먹었다.
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] @@ 배지 획득: 초보 몬스터 사냥꾼
+[GAME] 당신은 이쑤시개로 콕콕 집어 먹었다!
+[GAME] @@ 배지 획득: 초보 미식가
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] 이 음식은 괜찮은 맛이 났다.
+[GAME] 당신은 3개의 액체 금속으로 투척 무기를 수리했다.
+[GAME] ++ 당신은 에테르 점토를 특대검의 형태로 빚었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ++ 당신은 에테르 점토를 룬 검의 형태로 빚었다.
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] ++ 당신은 에테르 점토를 육척봉의 형태로 빚었다.
+[GAME] 대지의 마법 막대을(를) 얻었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 이쑤시개로 알감자를 콕 찍어 먹었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ++ 당신은 에테르 점토를 룬 검의 형태로 빚었다.
+[GAME] ++ 당신은 에테르 점토를 당파의 형태로 빚었다.
+[GAME] 당신은 귤을 까서 한 조각씩 먹었다. 눈이 번쩍 뜨인다!
+[GAME] @@ 던전의 10층으로 돌아왔다.
+[GAME] 이 음식은 괜찮은 맛이 났다.
+[GAME] 당신은 슬라임 대왕을(를) 쓰러뜨렸다.
+[GAME] @@ 배지 해금: 성직자 해금! (아이템 하나에 깃든 저주를 완전히 정화하여 성직자 해금)
+[GAME] ++ 아이템이 깨끗한 빛으로 빛나면서 사악한 에너지가 사라졌다!
+[GAME] 당신은 갓 소환된 화염 정령을(를) 쓰러뜨렸다.
+[GAME] 물 혼합물을(를) 얻었다.
+[GAME] ++ 당신은 에테르 점토를 육척봉의 형태로 빚었다.
+[GAME] 이 케이크는 호화로운 맛이 났다!
+[GAME] ** 당신은 중독되었다!
+[GAME] 당신은 수정 대주술사을(를) 쓰러뜨렸다.
+[GAME] ** 그곳에는 정령을 소환할 만한 것이 없다.
+[GAME] ++ 당신은 에테르 점토를 당파의 형태로 빚었다.
+[GAME] 당신은 비단뱀을(를) 쓰러뜨렸다.
+[GAME] ** 특대 방패을(를) 흡수해도 아무런 효과가 없다.
+[GAME] ++ 당신은 에테르 점토를 철퇴의 형태로 빚었다.
+[GAME] ++ 당신은 에테르 점토를 당파의 형태로 빚었다.
+[GAME] 당신은 산성 슬라임을(를) 쓰러뜨렸다.
+[GAME] 각성 부적을(를) 얻었다.
+[GAME] @@ 던전의 26층으로 돌아왔다.
+[GAME] ** 발밑의 바닥이 한순간 하수도의 바닥으로 바뀌었다가 돌아왔다. 곳곳에 보라색 균열이 나 있다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 무언가를 눈치챘다.
+[GAME] ++ 당신은 에테르 점토를 원형 방패의 형태로 빚었다.
+[GAME] ++ 꼬리 끝까지 팥이 가득 차 있다! 몸이 한층 더 따뜻해진다.
+[GAME] 겉은 바삭하고 속은 뜨끈하다!
+[GAME] 글레이브을(를) 얻었다.
+[GAME] 이 빵은 폭신하고 고소했다!
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] ++ 당신은 에테르 점토를 당파의 형태로 빚었다.
+[GAME] 이 빵은 폭신하고 고소했다!
+[GAME] ++ 당신은 에테르 점토를 소검의 형태로 빚었다.
+[GAME] 각성 부적을(를) 얻었다.
+[GAME] 당신은 양념을 입가에 묻혀 가며 먹었다! 몸이 후끈해진다!
+[GAME] 트렌치코트을(를) 얻었다.
+[GAME] ++ 당신은 에테르 점토를 징 박힌 장갑의 형태로 빚었다.
+[GAME] 숨겨진 공간이동 함정이(가) 발동했다!
+[GAME] 당신은 눈 깜짝할 사이에 이 층의 다른 지역으로 이동했다.
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] ** 당신은 피를 흘린다!
+[GAME] -- 손가락이 제멋대로 무기를 움켜쥐었다.
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] ** 당신은 불구가 되었다!
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] ** 이 카드는 현대 세계에서만 사용할 수 있다.
+[GAME] ** 연약해진 느낌이 들었다!
+[GAME] 물 혼합물을(를) 얻었다.
+[GAME] 당신은 망령을(를) 쓰러뜨렸다.
+[GAME] 너무 건강한 당신은 수면의 욕구에 저항했다.
+[GAME] ** 이 카드는 현대 세계에서만 사용할 수 있다.
+[GAME] @@ 던전의 26층으로 돌아왔다.
+[GAME] ** 발밑의 바닥이 한순간 하수도의 바닥으로 바뀌었다가 돌아왔다. 곳곳에 보라색 균열이 나 있다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ++ 당신은 에테르 점토를 소검의 형태로 빚었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ++ 당신은 에테르 점토를 징 박힌 장갑의 형태로 빚었다.
+[GAME] ** 이 카드는 현대 세계에서만 사용할 수 있다.
+[GAME] @@ 배지 획득: 점수 경쟁 숙련자
+[GAME] -- 놀 궁수에 의해 죽었습니다...
+AP 판 9 MAGIC_KNIGHT 어나더 도전 400
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신의 에테르 점토가 성장했다! 이제 2티어 무기의 형태까지 빚을 수 있다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신의 에테르 점토가 성장했다! 이제 3티어 무기의 형태까지 빚을 수 있다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] @@ 배지 획득: 능숙한 인챈터
+[GAME] ** 당신의 몸이 녹고 있다!
+[GAME] 당신은 상처에 반창고를 붙였다.
+[GAME] @@ 던전의 10층으로 돌아왔다.
+[GAME] ** 당신은 배가 고프다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] ++ 당신은 에테르 점토를 검의 형태로 빚었다.
+[LWJGL] GLFW_FORMAT_UNAVAILABLE error
+	Description : X11: Failed to convert selection to string
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwGetClipboardString(GLFW.java:4763)
+		org.lwjgl.glfw.GLFW.glfwGetClipboardString(GLFW.java:4790)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.getContents(Lwjgl3Clipboard.java:35)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.hasContents(Lwjgl3Clipboard.java:29)
+		com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput.<init>(WndTextInput.java:165)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton$1.<init>(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.addNote(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.customNote(ItemJournalButton.java:76)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.onClick(ItemJournalButton.java:49)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+		java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+		java.base/java.lang.reflect.Method.invoke(Method.java:569)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.press(AutoPlay.java:2055)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.window(Fuzz.java:245)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.fuzz(Fuzz.java:179)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.tick(Fuzz.java:156)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:174)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.main(Fuzz.java:63)
+[GAME] 당신은 달걀 샌드위치를 베어 물었다. 뒤쪽은 조금 허전하다.
+[GAME] 당신은 달걀 샌드위치를 베어 물었다. 뒤쪽은 조금 허전하다.
+[GAME] ** 연약해진 느낌이 들었다!
+[GAME] 당신은 츄러스를 초콜릿에 푹 찍었다!
+[GAME] 천 갑옷을(를) 얻었다.
+[GAME] 이 음식은 매우 달콤했다. 앗 뜨거!
+[GAME] 차가운 부패 다트을(를) 얻었다.
+[GAME] 혼잡한 모험의 기록을(를) 얻었다.
+[GAME] 당신은 용암 슬라임을(를) 쓰러뜨렸다.
+[GAME] 아이템으로 쿠나이 x3을(를) 감정했다.
+[GAME] 이 음식은 겉은 바삭하고 속은 촉촉했다!
+[GAME] 당신은 반딧불 정령을(를) 쓰러뜨렸다.
+[GAME] @@ 배지 해금: 마스터 연구자 (일지에 320개의 항목 작성)
+[GAME] 폭신하다! ...목이 멘다.
+[GAME] 당신은 호두과자를 한 알씩 입에 던져 넣었다.
+[GAME] 부스러기가 갑옷 틈으로 들어갔다. 그래도 고소하다!
+[GAME] @@ 배지 획득: 점수 경쟁 풋내기
+[GAME] -- 왕국 기사에 의해 죽었습니다...
+AP 판 10 MAGIC_KNIGHT 어나더 도전 384
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신의 에테르 점토가 성장했다! 이제 2티어 무기의 형태까지 빚을 수 있다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신의 에테르 점토가 성장했다! 이제 3티어 무기의 형태까지 빚을 수 있다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신의 에테르 점토가 성장했다! 이제 4티어 무기의 형태까지 빚을 수 있다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 베테랑 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신의 에테르 점토가 성장했다! 이제 5티어 무기의 형태까지 빚을 수 있다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 마스터 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 최고의 탐험가
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 당신의 방어구가 변화함에 따라, 왕관은 밝게 빛나다가 산산조각나 버렸다!
+[GAME] 당신은 양념을 입가에 묻혀 가며 먹었다! 몸이 후끈해진다!
+[GAME] 당신은 듀라한을(를) 쓰러뜨렸다.
+[GAME] 당신은 포도알을 하나씩 톡톡 터뜨려 먹었다. 손끝이 찌릿하다.
+[GAME] ** 당신은 불구가 되었다!
+[GAME] @@ 던전의 16층으로 돌아왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] 당신은 그림자 암살자 카엘을(를) 쓰러뜨렸다.
+[GAME] 특대검을(를) 얻었다.
+[GAME] -- 손가락이 제멋대로 무기를 움켜쥐었다.
+[GAME] 당신은 꼬마 트렌트을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 그 적에게 매혹되어 있어 공격할 수 없다.
+[GAME] ** 연약해진 느낌이 들었다!
+[GAME] 당신은 요정 공주을(를) 쓰러뜨렸다.
+[GAME] 당신은 DM-150을(를) 쓰러뜨렸다.
+[GAME] 신성한 영감의 물약을(를) 얻었다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 그 적에게 매혹되어 있어 공격할 수 없다.
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] ** 당신은 마비되었다!
+[GAME] ++ +2 특성 포인트!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신에게는 이 물약이 채워 줄 마나가 없다.
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] -- 상점 주인: "조심하세요! 마지막 경고입니다." 
+[GAME] 화한 기운이 코끝까지 퍼진다. 정신이 번쩍 든다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신은 중독되었다!
+[GAME] 미늘창 기사은(는) 귀환의 주문서를 읽고 성으로 돌아갔다.
+[GAME] ** 4타일 이내의 적에게만 도약할 수 있다.
+[GAME] 콘 끝에 뭉친 초콜릿! 당신은 이 순간을 기다렸다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] -- 상점 주인이 달아났다!
+[GAME] ++ 마나 물약을(를) 얻었다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 당신은 턱이 빠질 뻔했지만 결국 해냈다!
+[GAME] ** 당신에게는 이 물약이 채워 줄 마나가 없다.
+[GAME] ** 당신에게는 이 물약이 채워 줄 마나가 없다.
+[GAME] ** 당신은 마비되었다!
+[GAME] ** 그곳에는 사용할 수 없다.
+[GAME] 새콤하다! 당신은 키위를 숟가락으로 파 먹었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] @@ 던전의 16층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 그곳에는 사용할 수 없다.
+[GAME] 당신은 화염 정령을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신은 약해진 기분이 든다!
+[GAME] @@ 배지 획득: 초보 몬스터 사냥꾼
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] ++ 당신은 별빛 에너지를 모으고 있다...
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 장비가 약해진 느낌을 받았다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 화한 기운이 코끝까지 퍼진다. 정신이 번쩍 든다!
+[GAME] 물병이 깨지며 안에 든 액체가 무해하게 쏟아졌다.
+[GAME] 당신은 마스크를 단단히 눌러 썼다. 자신의 숨소리가 크게 들린다.
+[GAME] ** 그곳에는 사용할 수 없다.
+[GAME] 물병이 깨지며 안에 든 액체가 무해하게 쏟아졌다.
+[GAME] ** 그곳에는 사용할 수 없다.
+[GAME] ** 그곳에는 사용할 수 없다.
+[GAME] ** 당신의 몸이 녹고 있다!
+[GAME] 숨겨진 부식성 가스 함정이(가) 발동했다!
+[GAME] ** 그곳에는 사용할 수 없다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] @@ 배지 획득: 초보 인챈터
+[GAME] 영웅의 판금 갑옷을(를) 얻었다.
+[GAME] ** 이 아이템은 영화관의 상영관 안에서만 사용할 수 있다.
+[GAME] 당신은 망령을(를) 쓰러뜨렸다.
+AP END 시간 판 10 동작 2185 저장 8 한 일 {갑옷 EtherArmor=2, 갑옷 EtherDeepen=2, 걸음=70, 공격·말 걸기=432, 빠른 기술 FlyingClay=12, 빠른 기술 FormQuick=73, 빠른 기술 StarEther=36, 쉼=95, 아이템 동작=658, 옮겨 섬=49, 이동=13, 작게 맞춘 창 WndEtherArts 세로 2.75/3=36, 작게 맞춘 창 WndForestWand 세로 2.75/3=7, 작게 맞춘 창 WndFormQuick 세로 2.75/3=142, 저장=8, 전직 FLYING_BLADE=3, 전직 FORM_KNIGHT=2, 전직 STARLIGHT_KNIGHT=2, 죽음=9, 줍기=44, 창 Alchemize$WndAlchemizeItem=3, 창 ClassArmor$1=2, 창 EtherClay$2=1, 창 EtherClay$4=66, 창 EtherClay$5=55, 창 FlyingClay$5=6, 창 GameScene$10=2, 창 ItemJournalButton$1=21, 창 MenuPane$JournalButton$1=2, 창 Potion$2=4, 창 Potion$3=6, 창 PotionOfDivineInspiration$1=1, 창 ScrollOfDivination$WndDivination=1, 창 StoneOfAugmentation$WndAugment=4, 창 TippedDart$1=2, 창 Toolbar$1$1=3, 창 Toolbar$7$1=1, 창 WndBag=51, 창 WndChallenges=6, 창 WndEtherArts=36, 창 WndForestWand=7, 창 WndFormQuick=142, 창 WndFormQuick$4=41, 창 WndGame=4, 창 WndHero=136, 창 WndHeroInfo=39, 창 WndInfoBuff=25, 창 WndInfoCell=3, 창 WndInfoMob=3, 창 WndInfoTalent=112, 창 WndJournal=11, 창 WndResurrect=2, 창 WndResurrect$3$1=1, 창 WndTitledMessage=2, 창 WndUseItem=34, 칸 고름=247, 화면 단추=139}
+AP FUZZ play:14:3 씨앗 989728284 6.0분
+[Controllers] added manager for application, 1 managers active
+AP 이름 없는 아이템(건너뜀) HolyLance$HolyLanceVFX
+AP 이름 없는 아이템(건너뜀) GnollGeomancer$Boulder
+AP 그림 없는 몹(건너뜀) DirectableAlly
+AP 이름 없는 아이템(건너뜀) WandOfRegrowth$Dewcatcher$Seed
+AP 이름 없는 아이템(건너뜀) WandOfRegrowth$Seedpod$Seed
+AP 종류 아이템 669 몹 320 버프 421
+[GAME] @@ 던전의 16층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] 상큼하다! 과육이 톡톡 씹힌다.
+[GAME] 당신은 망령을(를) 쓰러뜨렸다.
+[GAME] 당신은 망령을(를) 쓰러뜨렸다.
+[GAME] 당신은 망령을(를) 쓰러뜨렸다.
+[GAME] 당신은 망령을(를) 쓰러뜨렸다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신은 중독되었다!
+[GAME] -- 유물이 당신에게 고통스럽게 달라붙었다.
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] ** 벨카난 룬의 주문서에 불이 붙었다!
+[GAME] 숨겨진 섬광 함정이(가) 발동했다!
+[GAME] ** 당신은 피를 흘린다!
+[GAME] ** 당신의 눈이 멀었다!
+[GAME] ** 당신은 불구가 되었다!
+[GAME] ** 장비가 약해진 느낌을 받았다!
+[GAME] ** 연약해진 느낌이 들었다!
+[GAME] 벨카난 룬의 주문서을(를) 얻었다.
+[GAME] ** 당신은 약해진 기분이 든다!
+[GAME] ** 당신은 주술에 걸렸다!
+[GAME] 화한 기운이 코끝까지 퍼진다. 정신이 번쩍 든다!
+[GAME] @@ 배지 획득: 초보 미식가
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] -- 수수께끼의 무언가: "……스으으……." 
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 그곳에는 사용할 수 없다.
+[GAME] 별사탕을(를) 얻었다.
+[GAME] 당신은 수정 대주술사을(를) 쓰러뜨렸다.
+[GAME] ++ 당신은 별빛 에너지를 모으고 있다...
+[GAME] ** 이 아이템은 영화관의 상영관 안에서만 사용할 수 있다.
+[GAME] ** 당신은 마비되었다!
+[GAME] 영화 관람권을(를) 얻었다.
+[GAME] 고소하다! 땅콩이 오도독 씹힌다.
+[GAME] 당신은 드워프 구울을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 황금 미믹을(를) 쓰러뜨렸다.
+[GAME] 당신은 용사냥꾼 가론을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 마비되었다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 망령을(를) 쓰러뜨렸다.
+[GAME] ** 라구즈 룬의 주문서에 불이 붙었다!
+AP 판 2 MAGIC_KNIGHT 어나더 도전 0
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신의 에테르 점토가 성장했다! 이제 2티어 무기의 형태까지 빚을 수 있다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신의 에테르 점토가 성장했다! 이제 3티어 무기의 형태까지 빚을 수 있다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신의 에테르 점토가 성장했다! 이제 4티어 무기의 형태까지 빚을 수 있다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 베테랑 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신의 에테르 점토가 성장했다! 이제 5티어 무기의 형태까지 빚을 수 있다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 마스터 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 최고의 탐험가
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 당신의 방어구가 변화함에 따라, 왕관은 밝게 빛나다가 산산조각나 버렸다!
+[GAME] @@ 배지 획득: 초보 인챈터
+[GAME] ** 당신은 중독되었다!
+[GAME] @@ 던전의 10층으로 돌아왔다.
+[GAME] ++ 당신은 에테르와 더욱 깊이 연결되었다!
+[GAME] ++ 당신은 에테르 점토를 사인검의 형태로 빚었다.
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] ** 당신은 불구가 되었다!
+[GAME] -- 유물이 당신에게 고통스럽게 달라붙었다.
+[GAME] ++ 당신은 에테르 점토를 기사의 장검의 형태로 빚었다.
+[GAME] ++ 당신은 에테르 점토를 사인검의 형태로 빚었다.
+[GAME] 차가운 더블 오어 낫싱을(를) 얻었다.
+[GAME] 정신 폭발의 주문서을(를) 얻었다.
+[GAME] ++ 당신은 에테르 점토를 기사의 장검의 형태로 빚었다.
+[GAME] 세상이 똑바로 보이기 시작한다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ++ 당신은 에테르 점토를 사인검의 형태로 빚었다.
+[GAME] 당신은 대파와 고기를 한입에 넣었다. 완벽한 짝이다.
+[GAME] ** 합치려면 1성 결정 2개가 필요하다.
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] 당신은 성의 호위 기사을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 불구가 되었다!
+[GAME] ** 합치려면 1성 결정 2개가 필요하다.
+[GAME] 강력한 마법 에너지가 주문서를 찢고 나왔다!
+[GAME] ** 당신의 눈이 멀었다!
+[GAME] ** 당신은 약해진 기분이 든다!
+[GAME] 당신은 햄을 통째로 베어 물었다. 언젠가 꼭 해 보고 싶었던 일이다.
+[GAME] ++ 당신은 에테르와 더욱 깊이 연결되었다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ++ 당신은 에테르와 더욱 깊이 연결되었다!
+[GAME] 당신은 다리부터 집어 들었다! 바삭하다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 국화빵을 꽃잎부터 하나씩 떼어 먹었다.
+[GAME] 컵어묵을(를) 얻었다.
+[GAME] 당신은 국물을 두 번 더 받아 마셨다. 언 손이 풀린다.
+[GAME] 육척봉을(를) 얻었다.
+[GAME] ** 당신은 피를 흘린다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 입안에서 사르르 녹는다. 발이 바닥에서 떨어진다!
+[GAME] 국화빵을(를) 얻었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 햄을 통째로 베어 물었다. 언젠가 꼭 해 보고 싶었던 일이다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 국화빵을 꽃잎부터 하나씩 떼어 먹었다.
+[GAME] 영웅의 에테르 드레스을(를) 얻었다.
+[GAME] @@ 던전의 10층으로 돌아왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] 당신은 손가락에 묻은 치즈 가루까지 깨끗이 핥았다!
+[GAME] 시원한 물이 목을 적신다.
+[GAME] @@ 배지 획득: 초보 미식가
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] @@ 당신은 유리와 돌로 이루어진 밝고 시끄러운 도시 한가운데에서 정신을 차렸다. 아무래도 이곳이 현대 세계인 것 같다. 길 건너편에 있는 _금은방_에서 금화를 이 세계의 돈으로 교환할 수 있을 것 같다.
+[GAME] @@ 던전의 10층으로 돌아왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] 부스러기가 갑옷 틈으로 들어갔다. 그래도 고소하다!
+[GAME] -- 손가락이 제멋대로 무기를 움켜쥐었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] -- 이 투척 무기는 저주받았다!
+[GAME] -- 사탕가게 주인: "조심하세요! 마지막 경고입니다." 
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] @@ 던전의 10층으로 돌아왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] 국화빵을(를) 얻었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 후라이드 치킨을(를) 얻었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] @@ 당신은 유리와 돌로 이루어진 밝고 시끄러운 도시 한가운데에서 정신을 차렸다. 아무래도 이곳이 현대 세계인 것 같다. 길 건너편에 있는 _금은방_에서 금화를 이 세계의 돈으로 교환할 수 있을 것 같다.
+[GAME] @@ 던전의 10층으로 돌아왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] @@ 던전의 10층으로 돌아왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 카드의 충전량이 부족하다. 보스를 처치하면 충전될 것이다.
+[GAME] 후라이드 치킨을(를) 얻었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 입안에서 사르르 녹는다. 발이 바닥에서 떨어진다!
+[GAME] ** 카드의 충전량이 부족하다. 보스를 처치하면 충전될 것이다.
+[GAME] ++ 당신은 에테르와 더욱 깊이 연결되었다!
+[GAME] ** 갑옷의 특별한 능력을 발동할 충전량이 부족하다!
+[GAME] ** 카드의 충전량이 부족하다. 보스를 처치하면 충전될 것이다.
+[GAME] 당신은 고리를 하나씩 손가락에 끼웠다가 먹었다.
+[GAME] 이 초콜릿은 달콤했다! 금박은 잘 챙겨 두었다.
+[GAME] 통조림 햄을(를) 얻었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 카드의 충전량이 부족하다. 보스를 처치하면 충전될 것이다.
+[GAME] 이 케이크는 호화로운 맛이 났다!
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] 예지의 부적을(를) 얻었다.
+[GAME] 이 초콜릿은 달콤했다! 금박은 잘 챙겨 두었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 카드의 충전량이 부족하다. 보스를 처치하면 충전될 것이다.
+[GAME] 어니언링을(를) 얻었다.
+[GAME] ** 카드의 충전량이 부족하다. 보스를 처치하면 충전될 것이다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] 투척용 대못을(를) 얻었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 흑요석 조각상을(를) 얻었다.
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] ** 카드의 충전량이 부족하다. 보스를 처치하면 충전될 것이다.
+[GAME] 특대검을(를) 얻었다.
+[GAME] ++ 당신은 에테르와 더욱 깊이 연결되었다!
+[GAME] 이 초콜릿은 달콤했다! 금박은 잘 챙겨 두었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 카드의 충전량이 부족하다. 보스를 처치하면 충전될 것이다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 수호의 마법 막대을(를) 얻었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 갑옷의 특별한 능력을 발동할 충전량이 부족하다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[LWJGL] GLFW_FORMAT_UNAVAILABLE error
+	Description : X11: Failed to convert selection to string
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwGetClipboardString(GLFW.java:4763)
+		org.lwjgl.glfw.GLFW.glfwGetClipboardString(GLFW.java:4790)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.getContents(Lwjgl3Clipboard.java:35)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.hasContents(Lwjgl3Clipboard.java:29)
+		com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput.<init>(WndTextInput.java:165)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton$1.<init>(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.addNote(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.customNote(ItemJournalButton.java:76)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.onClick(ItemJournalButton.java:49)
+		com.shatteredpixel.shatteredpixeldungeon.ui.Button$1.onClick(Button.java:75)
+		com.watabou.noosa.PointerArea.onSignal(PointerArea.java:82)
+		com.watabou.noosa.PointerArea.onSignal(PointerArea.java:27)
+		com.watabou.utils.Signal.dispatch(Signal.java:75)
+		com.watabou.input.PointerEvent.processPointerEvents(PointerEvent.java:173)
+		com.watabou.input.InputHandler.processAllEvents(InputHandler.java:66)
+		com.watabou.noosa.Game.update(Game.java:277)
+		com.watabou.noosa.Game.step(Game.java:242)
+		com.watabou.noosa.Game.render(Game.java:170)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:171)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.main(Fuzz.java:63)
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 그곳에 수호석을 소환할 수 없다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] @@ 던전의 12층으로 돌아왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 핏빛 왕박쥐을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 리퍼 악마가 도약하려고 한다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 행운의 주사위을(를) 얻었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] @@ 알 둥지가 부서졌다!
+[GAME] @@ 던전의 12층으로 돌아왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] 캐러멜을(를) 얻었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 새끼 비룡을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] ** 미치광이 도둑이 당신에게서 닭꼬치을(를) 훔쳤다!
+[GAME] ** 놀 척후병이 경보 북을 향해 달려가고 있다!
+[GAME] ** 놀 척후병이 경보 북을 두드리기 시작했다!
+[GAME] ** 경보 북이 울린다! 근처의 놀들이 이곳으로 몰려오고 있다!
+[GAME] -- 미치광이 도둑이 당신의 닭꼬치을(를) 들고 탈출했다!
+[GAME] 당신은 공중으로 떠올랐다!
+[GAME] ** 경보 북이 울린다! 근처의 놀들이 이곳으로 몰려오고 있다!
+[GAME] ** 리퍼 악마가 도약하려고 한다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] @@ 배지 획득: 초보 몬스터 사냥꾼
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 미치광이 도둑을(를) 쓰러뜨렸다.
+[GAME] ++ 풀려난 하수구 게: 놀들에게 달려들고 있다!
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 리퍼 악마가 도약하려고 한다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 쩐득! 캐러멜이 어금니에 달라붙었다.
+[GAME] @@ 배지 해금: 능숙한 미식가 (한 판에 음식 20번 섭취)
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 1성 시공의 결정을(를) 얻었다.
+[GAME] ** 경보 북이 울린다! 근처의 놀들이 이곳으로 몰려오고 있다!
+[GAME] ** 놀 척후병이 경보 북을 향해 달려가고 있다!
+[GAME] ** 경보 북이 울린다! 근처의 놀들이 이곳으로 몰려오고 있다!
+[GAME] ** 놀 척후병이 경보 북을 두드리기 시작했다!
+[GAME] ** 경보 북이 울린다! 근처의 놀들이 이곳으로 몰려오고 있다!
+[GAME] 당신은 북의 가죽을 찢어 조용히 망가뜨렸다.
+[GAME] 경보 북이 부서졌다.
+[GAME] ** 연약해진 느낌이 들었다!
+[GAME] 비닐우산을(를) 얻었다.
+[GAME] 당신은 놀 척후병을(를) 쓰러뜨렸다.
+[GAME] 말랑말랑하다! 당신은 손목까지 흐른 과즙을 핥았다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 달콤하고 부드럽다! 힘이 솟아난다.
+[GAME] 감자튀김을(를) 얻었다.
+[GAME] ** 당신은 무언가를 눈치챘다.
+[GAME] ** 경보 북이 울린다! 근처의 놀들이 이곳으로 몰려오고 있다!
+[GAME] @@ 던전의 12층으로 돌아왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 팡! 당신은 우산을 펼쳐 들었다. 어디든 뛰어내릴 수 있을 것 같다.
+[GAME] 금화 68개가 장치 속으로 사라졌다.
+[GAME] ** 경보 북이 울린다! 근처의 놀들이 이곳으로 몰려오고 있다!
+[GAME] ** 이 장치를 다시 사용하려면 97턴이 더 필요하다.
+[GAME] 아삭! 양상추가 아직 살아 있다.
+[GAME] 당신은 놀 병정을(를) 쓰러뜨렸다.
+[GAME] ** 이 장치를 다시 사용하려면 82턴이 더 필요하다.
+[GAME] ** 연약해진 느낌이 들었다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 북의 가죽을 찢어 조용히 망가뜨렸다.
+[GAME] 경보 북이 부서졌다.
+[GAME] 당신은 공중으로 떠올랐다!
+[GAME] ** 당신은 불구가 되었다!
+[GAME] 물병이 깨지며 안에 든 액체가 무해하게 쏟아졌다.
+[GAME] ** 당신은 불구가 되었다!
+[GAME] 당신은 핏빛 왕박쥐을(를) 쓰러뜨렸다.
+[GAME] 물병이 깨지며 안에 든 액체가 무해하게 쏟아졌다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 연약해진 느낌이 들었다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 입안에서 사르르 녹는다. 발이 바닥에서 떨어진다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 불구가 되었다!
+[GAME] 응급 붕대을(를) 얻었다.
+[GAME] 당신은 숟가락을 펴다가 부러뜨릴 뻔했다. 밥은 든든하다!
+[GAME] @@ 던전의 25층으로 돌아왔다.
+[GAME] -- 요그제바: "숨을. 곳은. 없다." 
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 신의 애벌레을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] -- 어둠이 가까워지고 있다...
+[GAME] ** 다트의 끝에 붙인 추출물이 거의 사라졌다.
+[GAME] ** 주먹은 눈알 근처에 있을 때는 피해를 받지 않는다!
+[GAME] 당파을(를) 얻었다.
+[GAME] ++ 당첨! 240코인을 받았다.
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] 방어의 투척용 돌을(를) 얻었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 신의 애벌레을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 응급 붕대을(를) 얻었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 신의 애벌레을(를) 쓰러뜨렸다.
+[GAME] 느끼하다... 너무나도 느끼하다. 다시는 배고프지 않을 것 같다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] @@ 배지 획득: 능숙한 인챈터
+[GAME] 당신은 신의 애벌레을(를) 쓰러뜨렸다.
+[GAME] 당신은 꼭지까지 혼자 다 먹었다. 머리가 띵하다!
+[GAME] @@ 던전의 25층으로 돌아왔다.
+[GAME] ** 주먹은 눈알 근처에 있을 때는 피해를 받지 않는다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 바삭! 앗 뜨거워! 당신은 군만두를 입안에서 굴렸다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] 양꼬치을(를) 얻었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] 김말이 튀김을(를) 얻었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 소환된 소환수가 없다.
+[GAME] 찌릿! 손끝에서 장비로 기운이 흘러 들어간다.
+[GAME] 코인을(를) 얻었다.
+[GAME] 당신은 신의 애벌레을(를) 쓰러뜨렸다.
+[LWJGL] GLFW_FORMAT_UNAVAILABLE error
+	Description : X11: Failed to convert selection to string
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwGetClipboardString(GLFW.java:4763)
+		org.lwjgl.glfw.GLFW.glfwGetClipboardString(GLFW.java:4790)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.getContents(Lwjgl3Clipboard.java:35)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.hasContents(Lwjgl3Clipboard.java:29)
+		com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput.<init>(WndTextInput.java:165)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton$1.<init>(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.addNote(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.customNote(ItemJournalButton.java:76)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.onClick(ItemJournalButton.java:49)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+		java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+		java.base/java.lang.reflect.Method.invoke(Method.java:569)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.press(AutoPlay.java:2055)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.window(Fuzz.java:245)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.fuzz(Fuzz.java:179)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.tick(Fuzz.java:156)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:174)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.main(Fuzz.java:63)
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 꼭지까지 혼자 다 먹었다. 머리가 띵하다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 소환된 소환수가 없다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 아삭아삭하고 새콤하다. 입안이 개운해진다.
+[GAME] @@ 배지 해금: 베테랑 미식가 (한 판에 음식 30번 섭취)
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 신의 애벌레을(를) 쓰러뜨렸다.
+[GAME] ** 소환된 소환수가 없다.
+[GAME] 겉은 바삭하고 속은 뜨끈하다!
+[GAME] ** 소환된 소환수가 없다.
+[GAME] 당신은 수정 흡혈 박쥐을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 소환된 소환수가 없다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 신의 애벌레을(를) 쓰러뜨렸다.
+[GAME] 당신은 마지막 칸을 채웠다. 머리가 맑아진다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 달콤한 과즙이 손목까지 흘러내렸다!
+[GAME] 느끼하다... 너무나도 느끼하다. 다시는 배고프지 않을 것 같다.
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] 대지의 마법 막대을(를) 얻었다.
+[GAME] ** 당신은 움직일 수 없다!
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] 당신은 펜리르을(를) 쓰러뜨렸다.
+[GAME] ** 연약해진 느낌이 들었다!
+[GAME] 세공 도구을(를) 얻었다.
+[GAME] ** 당신은 중독되었다!
+[GAME] ** 당신은 움직일 수 없다!
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] 이 음식은 매우 든든했다!
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] 당신은 이 도구를 어떻게 사용하는지 알지 못한다.
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 대파와 고기를 한입에 넣었다. 완벽한 짝이다.
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] 당신은 신의 애벌레을(를) 쓰러뜨렸다.
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] 신성 폭탄을(를) 얻었다.
+[GAME] 당신은 이 도구를 어떻게 사용하는지 알지 못한다.
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] @@ 던전의 25층으로 돌아왔다.
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] 당신은 이 도구를 어떻게 사용하는지 알지 못한다.
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] ** 당신은 중독되었다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 소환된 소환수가 없다.
+[GAME] ** 주먹은 눈알 근처에 있을 때는 피해를 받지 않는다!
+[GAME] @@ 던전의 14층으로 돌아왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 샌드 아이스크림을(를) 얻었다.
+[GAME] 당신은 이 도구를 어떻게 사용하는지 알지 못한다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 드워프 구울을(를) 쓰러뜨렸다.
+[GAME] ** 갑옷의 특별한 능력을 발동할 충전량이 부족하다!
+[GAME] 당신은 흡혈 박쥐을(를) 쓰러뜨렸다.
+[GAME] 당신은 다크엘프 암살자을(를) 쓰러뜨렸다.
+[GAME] @@ 던전의 14층으로 돌아왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] 당신은 고블린을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] -- 이 투척 무기는 저주받았다!
+[GAME] 당신은 검성 아스트레아을(를) 쓰러뜨렸다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 흡혈 박쥐을(를) 쓰러뜨렸다.
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] @@ 배지 해금: 능숙한 몬스터 사냥꾼 (한 판에 적 50마리 처치)
+[GAME] 당신은 사령술사가 일으킨 해골을(를) 쓰러뜨렸다.
+[GAME] 아삭아삭하고 새콤하다. 입안이 개운해진다.
+[GAME] 당신은 흡혈 박쥐을(를) 쓰러뜨렸다.
+[GAME] 물병이 깨지며 안에 든 액체가 무해하게 쏟아졌다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 에너지로 가득 찼다!
+[GAME] 당신은 이 도구를 어떻게 사용하는지 알지 못한다.
+[GAME] ++ 아이템이 깨끗한 빛으로 빛나면서 사악한 에너지가 사라졌다!
+[GAME] ++ "오늘은 운이 당신 편입니다." 축복받은 기분이 든다!
+[GAME] 당신은 쿠키를 쪼개 쪽지를 펼쳤다.
+[GAME] 당신은 흑단 미믹을(를) 쓰러뜨렸다.
+[GAME] -- 손가락이 제멋대로 무기를 움켜쥐었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 꿀단지을(를) 얻었다.
+[GAME] 톡 쏘는 액체가 목구멍을 타고 넘어갔다!
+[GAME] ** 당신은 피를 흘린다!
+[GAME] ++ 당신은 심장이 거세게 뛰는 것을 느꼈다!
+[GAME] ** 당신은 피를 흘린다!
+[GAME] ** 당신은 피를 흘린다!
+[GAME] 치킨버거을(를) 얻었다.
+[GAME] ** 당신은 약해진 기분이 든다!
+[GAME] ** 연약해진 느낌이 들었다!
+[GAME] ** 기운이 빠져나가며 온몸이 무거워졌다...
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] ++ 아이템이 깨끗한 빛으로 빛나면서 사악한 에너지가 사라졌다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 마비되었다!
+[GAME] ** 당신은 불구가 되었다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 갑옷의 특별한 능력을 발동할 충전량이 부족하다!
+[GAME] ++ 외골격이 가동되었다! 9턴 동안 시간이 흐르지 않는다.
+[GAME] 당신은 흡혈귀 백작부인을(를) 쓰러뜨렸다.
+[GAME] 당신은 이 도구를 어떻게 사용하는지 알지 못한다.
+[GAME] ** 연약해진 느낌이 들었다!
+[GAME] ** 외골격이 과열되었다! 9턴 동안 취약 상태가 되고 61의 지연된 피해를 입는다.
+[GAME] ** 이 상자는 미믹이다!
+[GAME] 당신은 흡혈 박쥐을(를) 쓰러뜨렸다.
+[GAME] ** 미치광이 도둑이 당신에게서 풍화륜을(를) 훔쳤다!
+[GAME] 폭풍덩굴의 씨앗을(를) 얻었다.
+[GAME] 당신은 전투 뿔토끼을(를) 쓰러뜨렸다.
+[GAME] -- 미치광이 도둑이 당신의 풍화륜을(를) 들고 탈출했다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 경이로운 투척용 망치을(를) 얻었다.
+[GAME] -- 수정 미믹이 탈출했다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 인어을(를) 쓰러뜨렸다.
+[GAME] @@ 던전의 14층으로 돌아왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] -- 이 투척 무기는 저주받았다!
+[GAME] 당신은 유니콘을(를) 쓰러뜨렸다.
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] ** 리퍼 악마가 도약하려고 한다!
+[GAME] ** 당신은 피를 흘린다!
+[GAME] ** 와이번이 숨을 깊이 들이마셨다!
+[GAME] ** 당신에게 불이 붙었다!
+AP 판 3 MAGIC_KNIGHT 어나더 도전 128
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신의 에테르 점토가 성장했다! 이제 2티어 무기의 형태까지 빚을 수 있다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신의 에테르 점토가 성장했다! 이제 3티어 무기의 형태까지 빚을 수 있다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ** 당신의 눈이 멀었다!
+[GAME] 쓱쓱 싹싹! 당신은 비빔밥을 남김없이 비벼 먹었다!
+[GAME] -- 감옥 경비원: "이쪽으로 와라!" 
+[GAME] ** 당신은 불구가 되었다!
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] 당신은 하수구 뱀을(를) 쓰러뜨렸다.
+[GAME] @@ 던전의 23층으로 돌아왔다.
+[GAME] ** 이 층엔 많은 비밀이 숨겨져 있는 것 같다...
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 연약해진 느낌이 들었다!
+[GAME] 양념치킨을(를) 얻었다.
+[GAME] ++ 당신의 무기는 어둠 속에서 빛났다!
+[GAME] @@ 배지 획득: 베테랑 인챈터
+[GAME] ** 리퍼 악마가 도약하려고 한다!
+[GAME] ** 당신은 피를 흘린다!
+[GAME] @@ 배지 획득: 점수 경쟁 풋내기
+[GAME] @@ 배지 해금: 초보 모험가 (10판 플레이 혹은 1판 승리)
+[GAME] -- 새끼 비룡에 의해 죽었습니다...
+AP 판 4 MAGIC_KNIGHT 어나더 도전 0
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] ** 투명화의 물약이(가) 얼어붙었다!
+[GAME] 물병이 깨지며 안에 든 액체가 무해하게 쏟아졌다.
+[GAME] ** 당신은 움직일 수 없다!
+[GAME] ** 당신은 중독되었다!
+[GAME] ** 당신은 약해진 기분이 든다!
+[GAME] -- 새끼 비룡에 의해 죽었습니다...
+AP 판 5 MAGIC_KNIGHT 어나더 도전 320
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신의 에테르 점토가 성장했다! 이제 2티어 무기의 형태까지 빚을 수 있다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] @@ 배지 획득: 능숙한 인챈터
+[GAME] 금화을(를) 얻었다.
+[GAME] 와삭! 스콘 부스러기가 사방으로 흩어졌다.
+[GAME] 채찍을(를) 얻었다.
+[GAME] ** 당신은 중독되었다!
+[GAME] @@ 던전의 25층으로 돌아왔다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] 당신은 스스로를 겨냥할 수 없다.
+[GAME] 비상식량을(를) 얻었다.
+[GAME] ** 당신은 주술에 걸렸다!
+[GAME] 음식 바구니을(를) 얻었다.
+[GAME] -- 요그제바: "숨을. 곳은. 없다." 
+[GAME] @@ 배지 해금: 마법에 의한 사망 (적의 마법 공격에 사망)
+[GAME] @@ 배지 획득: 점수 경쟁 풋내기
+[GAME] -- 요그제바에 의해 죽었습니다...
+AP 판 6 MAGIC_KNIGHT 어나더 도전 128
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신의 에테르 점토가 성장했다! 이제 2티어 무기의 형태까지 빚을 수 있다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신의 에테르 점토가 성장했다! 이제 3티어 무기의 형태까지 빚을 수 있다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신의 에테르 점토가 성장했다! 이제 4티어 무기의 형태까지 빚을 수 있다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 베테랑 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신의 에테르 점토가 성장했다! 이제 5티어 무기의 형태까지 빚을 수 있다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 마스터 탐험가
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 당신의 방어구가 변화함에 따라, 왕관은 밝게 빛나다가 산산조각나 버렸다!
+[GAME] @@ 배지 획득: 초보 인챈터
+[GAME] 당신은 오징어 다리를 하나씩 뜯었다. 옆자리에서 쳐다보는 것 같다.
+[GAME] @@ 던전의 15층으로 돌아왔다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] ** 신비한 갑옷 영약이(가) 얼어붙었다!
+[GAME] 물병이 깨지며 안에 든 액체가 무해하게 쏟아졌다.
+[GAME] ** 당신은 움직일 수 없다!
+[GAME] 거울 단검을(를) 얻었다.
+[GAME] -- DM-300: "무단 침입자 감지!" 
+[GAME] 물병이 깨지며 안에 든 액체가 무해하게 쏟아졌다.
+[GAME] 어묵꼬치을(를) 얻었다.
+[GAME] ** 당신은 마비되었다!
+[GAME] ** DM-300이 노출된 전력관의 동력을 충전하여 방어막을 생성했다!
+[GAME] ++ 영웅의 방어구가 전승되었다!
+[GAME] ** 당신은 마비되었다!
+[GAME] 라이도 룬의 주문서을(를) 얻었다.
+[GAME] ** 당신은 마비되었다!
+[GAME] ** 당신은 마비되었다!
+[GAME] -- DM-300: "동체 피해 발생! 전력탑 활성화!" 
+[GAME] -- DM-300: "파괴! 파괴! 파괴!" 
+[GAME] ** DM-300은 전력탑에서 충전 중일 때는 피해를 받지 않는다!
+[GAME] ++ 아이템이 깨끗한 빛으로 빛나면서 사악한 에너지가 사라졌다!
+[GAME] ** 신비한 갑옷 영약이(가) 얼어붙었다!
+[GAME] 물병이 깨지며 안에 든 액체가 무해하게 쏟아졌다.
+[GAME] ** 눈보라 혼합물이(가) 얼어붙었다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] 당신은 황금 벌을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 에너지로 가득 찼다!
+[GAME] 칩 케이스는 칩 슈터만이 사용할 수 있다.
+[GAME] -- DM-300: "전력탑 파괴됨! 내부 동력으로 전환 중!" 
+[GAME] 당신은 전력탑을(를) 쓰러뜨렸다.
+[GAME] 당신은 황금 벌을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 마비되었다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 톡! 새우 살이 탱글탱글하다.
+[GAME] ** 당신은 마비되었다!
+[GAME] ** 당신은 마비되었다!
+[GAME] ** 당신은 마비되었다!
+[GAME] 톡! 새우 살이 탱글탱글하다.
+[GAME] 새우꼬치을(를) 얻었다.
+[GAME] 칩 케이스는 칩 슈터만이 사용할 수 있다.
+[GAME] ** 당신은 마비되었다!
+[GAME] -- DM-300: "동체 피해 발생! 전력탑 활성화!" 
+[GAME] -- DM-300: "파괴! 파괴! 파괴!" 
+[GAME] @@ 던전의 15층으로 돌아왔다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] ** DM-300은 전력탑에서 충전 중일 때는 피해를 받지 않는다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] ** 당신은 방어구를 바늘로 새겼다.
+[GAME] 톡! 새우 살이 탱글탱글하다.
+[GAME] @@ 배지 획득: 능숙한 인챈터
+[GAME] 당신은 손이 투명해지는 것을 보았다!
+[GAME] 칩 케이스는 칩 슈터만이 사용할 수 있다.
+[GAME] 속박의 미늘 갑옷을(를) 얻었다.
+[GAME] 깨진 꿀단지을(를) 얻었다.
+[GAME] 칩 케이스는 칩 슈터만이 사용할 수 있다.
+[GAME] 당신은 열 손가락에 과자를 끼우고 허공을 할퀴어 보았다. 크앙!
+[GAME] 얼린 생고기을(를) 얻었다.
+[GAME] 이 빵은 바삭했다! 옷에 부스러기가 잔뜩 묻었다.
+[GAME] 당신은 열 손가락에 과자를 끼우고 허공을 할퀴어 보았다. 크앙!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] @@ 배지 획득: 초보 미식가
+[GAME] 당신은 꼬마김밥을 겨자 간장에 찍어 먹었다. 코가 찡하다!
+[GAME] @@ 던전의 15층으로 돌아왔다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] 당신은 황금 벌을(를) 쓰러뜨렸다.
+[GAME] ** DM-300은 전력탑에서 충전 중일 때는 피해를 받지 않는다!
+[GAME] 액체 금속을(를) 얻었다.
+[GAME] @@ 던전의 30층으로 돌아왔다.
+[GAME] ** 드워프 제왕의 방과 똑같이 생긴 방이다. 하지만 왕좌가 있어야 할 자리는 텅 비어 있고, 천장에서는 가느다란 줄들이 늘어져 있다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] ** 당신은 움직일 수 없다!
+[GAME] -- 요그제바의 분체: "네. 발로. 왔다고. 믿는가. 부적이. 너를. 데려왔다." 
+[GAME] ** 바닥이 주황색으로 달아오른다. 분체가 내리꽂힐 자리이다!
+[GAME] ** 바닥이 붉게 물든다. 분체의 칼이 지나갈 자리이다!
+[GAME] 강력한 마법 에너지가 주문서를 찢고 나왔다!
+[GAME] ** 당신은 약해진 기분이 든다!
+[GAME] ** 당신의 눈이 멀었다!
+[GAME] ** 분체가 바닥에 시간의 원을 그렸다! 보라색 원 안에서는 느려지고, 하늘색 원 안에서는 빨라진다.
+[GAME] 고깔 과자을(를) 얻었다.
+[GAME] ** 바닥이 보라색으로 일렁인다. 시공의 빛이 쏟아질 자리이다!
+[GAME] ** 그 투척 무기는 손상된 부분이 없다!
+[GAME] 당신은 손이 투명해지는 것을 보았다!
+[GAME] 이 음식은 매우 맛있었다!
+[GAME] ** 그 투척 무기는 손상된 부분이 없다!
+[GAME] 아삭아삭하고 새콤하다. 입안이 개운해진다.
+[GAME] ++ 당신은 처형인의 리본을(를) 짜릿한 양자 창에 부착했다.
+[GAME] 양피지 조각을(를) 얻었다.
+[GAME] -- 요그제바의 분체: "이. 껍데기는. 너무. 작다. 이. 방도. 너무. 작다!" 
+[GAME] ** 벽이 무너지며 방 너머의 뒤틀린 공간이 드러났다!
+[GAME] -- 요그제바의 분체: "올려다보아라. 줄은. 아직. 끊어지지. 않았다." 
+[GAME] -- 손가락이 제멋대로 무기를 움켜쥐었다.
+[GAME] 칩 케이스는 칩 슈터만이 사용할 수 있다.
+[GAME] ** 당신은 피를 흘린다!
+[GAME] 당신은 황금 벌을(를) 쓰러뜨렸다.
+[GAME] 칩 케이스는 칩 슈터만이 사용할 수 있다.
+[GAME] ** 분체가 검을 들고 날아올랐다! 표시된 바닥은 곧 낭떠러지로 무너질 것이다.
+[GAME] 칩 케이스는 칩 슈터만이 사용할 수 있다.
+[GAME] 시원한 물이 목을 적신다.
+[GAME] -- 요그제바의 분체: "네가. 죽인. 것들은. 아직. 여기에. 있다." 
+[GAME] ** 분체가 시공의 균열 속으로 숨어들자, 당신이 처치했던 보스들의 메아리가 일어섰다! 메아리를 모두 처치하면 분체를 끌어낼 수 있을 것이다.
+[GAME] -- DM-300의 메아리: "무단... 침입자... 감지... 감지... 감..." 
+[GAME] -- 구의 메아리: "꾸륵... 꾸르르... 륵..." 
+[GAME] ** 당신은 불구가 되었다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 불구가 되었다!
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 칩 케이스는 칩 슈터만이 사용할 수 있다.
+[GAME] ** 당신은 불구가 되었다!
+[GAME] 칩 케이스는 칩 슈터만이 사용할 수 있다.
+[GAME] @@ 던전의 30층으로 돌아왔다.
+[GAME] ** 드워프 제왕의 방과 똑같이 생긴 방이다. 하지만 왕좌가 있어야 할 자리는 텅 비어 있고, 천장에서는 가느다란 줄들이 늘어져 있다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] ** 당신은 움직일 수 없다!
+[GAME] ** 당신은 불구가 되었다!
+[GAME] 아삭! 양상추가 아직 살아 있다.
+[GAME] ** 당신은 주술에 걸렸다!
+[GAME] ** 당신은 불구가 되었다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 불구가 되었다!
+[GAME] ++ 메아리가 흩어지며, 부적의 빛이 줄 하나를 끊었다!
+[GAME] 당신은 구의 메아리을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 불구가 되었다!
+[GAME] ** 당신은 불구가 되었다!
+[GAME] ** 당신은 불구가 되었다!
+[GAME] ** 당신은 불구가 되었다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 짜릿한 럭키 세븐을(를) 얻었다.
+[GAME] ** 당신은 불구가 되었다!
+[GAME] ** 당신의 몸이 녹고 있다!
+[GAME] ++ 메아리가 흩어지며, 부적의 빛이 줄 하나를 끊었다!
+[GAME] -- 요그제바의 분체: "기억마저. 베어. 버리는가. 그렇다면. 모두. 무너져라!" 
+[GAME] 시원하다! 당신은 씨를 멀리 뱉어 냈다.
+[GAME] ** 당신은 피를 흘린다!
+[GAME] @@ 배지 획득: 초보 몬스터 사냥꾼
+[GAME] -- 요그제바의 분체: "줄이... 끊어졌다... 이제. 누가. 너를. 움직이지...?" 
+[GAME] @@ 분체가 흩어지자 무너졌던 바닥이 원래대로 돌아왔다.
+[GAME] ++ 요그제바의 힘이 완전히 사라졌다! 이차원의 봉인이 풀렸다.
+[GAME] @@ 배지 해금: 승리! (옌더의 부적 획득)
+[GAME] @@ 배지 해금: 브론즈 챔피언 (1개 이상의 도전을 활성화하고 클리어)
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 칩 케이스는 칩 슈터만이 사용할 수 있다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 황금 벌을(를) 쓰러뜨렸다.
+[GAME] 이 음식은 쫄깃하고 고소했다!
+[GAME] 코울슬로을(를) 얻었다.
+[GAME] ** 당신은 피를 흘린다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] @@ 던전의 30층으로 돌아왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] 관성의 고대 룬 대검을(를) 얻었다.
+[GAME] 찰칵! 작은 불꽃이 옮겨붙었다.
+[GAME] 당신은 얼음과자를 모서리부터 깨물었다. 이가 시리다!
+[GAME] @@ 배지 획득: 베테랑 인챈터
+[GAME] 관성의 고대 룬 대검을(를) 얻었다.
+[GAME] 당신은 거대 슬라임을(를) 쓰러뜨렸다.
+[GAME] 당신은 순식간에 한 마리를 비웠다! 왠지 든든하다.
+[GAME] 피의 성배을(를) 얻었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 성녀 엘리시아을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 바로 옆의 열린 타일에만 불을 붙일 수 있다.
+[GAME] @@ 던전의 21층으로 돌아왔다.
+[GAME] ** 이 층엔 많은 비밀이 숨겨져 있는 것 같다...
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 주술에 걸렸다!
+[GAME] 금화을(를) 얻었다.
+[GAME] ** 반드시 대상을 선택해야 한다.
+[GAME] ** 당신은 피를 흘린다!
+[GAME] 라이터을(를) 얻었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 맹독의 룰렛을(를) 얻었다.
+[GAME] ** 당신의 눈이 멀었다!
+[GAME] ** 당신은 중독되었다!
+[GAME] 이것은 빵인가, 피자인가. 당신은 고민하는 사이에 다 먹어 버렸다.
+[GAME] @@ 배지 획득: 능숙한 미식가
+[GAME] 당신은 별빛 반딧불을(를) 쓰러뜨렸다.
+[GAME] 칩 케이스는 칩 슈터만이 사용할 수 있다.
+[GAME] 당신은 씨앗호떡을 씨앗 한 알까지 털어 먹었다!
+[GAME] 당신은 망령을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 마비되었다!
+[GAME] 유령 피라냐는 다른 곳으로 순간이동했다...
+[GAME] 침식된 철퇴을(를) 얻었다.
+[GAME] ** 당신은 마비되었다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] 당신은 미노타우로스을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 마비되었다!
+[GAME] ** 당신은 피를 흘린다!
+[GAME] ** 당신은 마비되었다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] 팡! 당신은 우산을 펼쳐 들었다. 어디든 뛰어내릴 수 있을 것 같다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 그 적에게 매혹되어 있어 공격할 수 없다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] 물병이 깨지며 안에 든 액체가 무해하게 쏟아졌다.
+[GAME] 당신은 미치광이 강도을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 그 적에게 매혹되어 있어 공격할 수 없다.
+[GAME] 찌잉! 머리가 얼어붙는 것 같다!
+[GAME] ** 당신은 불구가 되었다!
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 불구가 되었다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 불구가 되었다!
+[GAME] 당신은 서큐버스을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 불구가 되었다!
+[GAME] 칩 케이스는 칩 슈터만이 사용할 수 있다.
+[GAME] 유령 피라냐는 다른 곳으로 순간이동했다...
+[GAME] 침식된 철퇴을(를) 얻었다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 마비되었다!
+[GAME] ** 당신은 약해진 기분이 든다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 불구가 되었다!
+[GAME] 찌잉! 머리가 얼어붙는 것 같다!
+[GAME] 당신은 전기 정령을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 약해진 기분이 든다!
+[GAME] 힘의 큐브을(를) 얻었다.
+[GAME] @@ 던전의 21층으로 돌아왔다.
+[GAME] ** 이 층엔 많은 비밀이 숨겨져 있는 것 같다...
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 저주받은 장비를 벗을 수 없다!
+[GAME] ** 당신은 중독되었다!
+[GAME] 당신은 맹독 코카트리스을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 약해진 기분이 든다!
+[GAME] 당신은 석상 병사을(를) 쓰러뜨렸다.
+[GAME] ** 와이번이 숨을 깊이 들이마셨다!
+[GAME] 당신은 검은 슬라임을(를) 쓰러뜨렸다.
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] 당신은 수정 갑옷 놀 병정을(를) 쓰러뜨렸다.
+[GAME] ** 바로 옆의 열린 타일에만 불을 붙일 수 있다.
+[GAME] 당신은 리자드맨을(를) 쓰러뜨렸다.
+[GAME] ** 와이번이 숨을 깊이 들이마셨다!
+[GAME] 톡! 새우 살이 탱글탱글하다.
+[GAME] ** 와이번이 숨을 깊이 들이마셨다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 와이번이 숨을 깊이 들이마셨다!
+[GAME] -- 야심만만한 임프: "안녕, 비검 기사!" 
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신은 피를 흘린다!
+[GAME] 당신은 전투 뿔토끼을(를) 쓰러뜨렸다.
+[GAME] ** 이 지도에는 던전이 나오지 않는다.
+[GAME] 희생의 쇠뇌을(를) 얻었다.
+[GAME] 당신은 샐러맨더을(를) 쓰러뜨렸다.
+[GAME] ** 와이번이 숨을 깊이 들이마셨다!
+[GAME] 마늘 향이 온몸을 감싼다. 웬만한 독기는 범접도 못 할 것 같다!
+[GAME] 당신은 비비지 않고 조심스레 떠먹었다. 이것이 정답이다.
+[GAME] ** 리퍼 악마가 도약하려고 한다!
+[GAME] ** 당신은 피를 흘린다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] 찰칵! 작은 불꽃이 옮겨붙었다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] 당신은 리퍼 악마을(를) 쓰러뜨렸다.
+[GAME] 당신은 오크 전사을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] 당신은 역병 쥐을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] 당신은 바위 골렘을(를) 쓰러뜨렸다.
+[GAME] 당신은 개구리 기사을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] 칩 케이스는 칩 슈터만이 사용할 수 있다.
+[GAME] -- 경비대장: "이쪽으로 와라!" 
+[GAME] ** 당신은 불구가 되었다!
+[GAME] ** 리퍼 악마가 도약하려고 한다!
+[GAME] ** 당신은 마비되었다!
+[GAME] ** 당신은 피를 흘린다!
+[GAME] ** 당신은 마비되었다!
+[GAME] @@ 배지 획득: 점수 경쟁 숙련자
+[GAME] -- 당신은 과다출혈로 죽었다...
+AP 판 7 MAGIC_KNIGHT 어나더 도전 144
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] @@ 배지 획득: 능숙한 인챈터
+[GAME] ++ 당신은 에테르 점토를 단검의 형태로 빚었다.
+[GAME] 쌉쌀한 맛이 온몸을 일깨운다!
+[GAME] -- 갓 소환된 화염 정령에 의해 죽었습니다...
+AP END 시간 판 7 동작 2718 저장 13 한 일 {갑옷 EtherArmor=1, 갑옷 EtherDeepen=1, 걸음=115, 공격·말 걸기=875, 빠른 기술 FlyingClay=7, 빠른 기술 FormQuick=8, 빠른 기술 StarEther=7, 쉼=96, 아이템 동작=862, 옮겨 섬=105, 이동=9, 작게 맞춘 창 WndEtherArts 세로 2.75/3=8, 작게 맞춘 창 WndFormQuick 세로 2.75/3=16, 저장=12, 전직 FLYING_BLADE=2, 전직 FORM_KNIGHT=1, 죽음=5, 줍기=57, 창 Alchemize$WndAlchemizeItem=3, 창 ClassArmor$1=10, 창 ClockworkExoskeleton$1=1, 창 EtherClay$4=8, 창 EtherClay$5=9, 창 FlyingClay$5=3, 창 FragmentShift=1, 창 GameScene$10=1, 창 GnollProp$1$1=8, 창 ItemJournalButton$1=2, 창 KindofMisc$1=2, 창 MeleeWeapon$1=1, 창 MenuPane$JournalButton$1=2, 창 MissileWeapon$1=1, 창 ModernClerk$3=5, 창 Potion$2=6, 창 Potion$3=2, 창 ScrollOfEnchantment$WndEnchantSelect=1, 창 SpiritBow$1=1, 창 TippedDart$1=12, 창 Toolbar$1$1=2, 창 Toolbar$7$1=2, 창 WndBag=47, 창 WndChallenges=3, 창 WndChips=6, 창 WndCorruptedInfo=17, 창 WndEtherArts=8, 창 WndFormQuick=16, 창 WndFormQuick$4=4, 창 WndGame=5, 창 WndHero=147, 창 WndHeroInfo=2, 창 WndInfoBuff=54, 창 WndInfoItem=2, 창 WndInfoMob=1, 창 WndInfoTalent=96, 창 WndJournal=13, 창 WndModernBuy=6, 창 WndModernShop=9, 창 WndTitledMessage=3, 창 WndUseItem=14, 칸 고름=206, 화면 단추=173}

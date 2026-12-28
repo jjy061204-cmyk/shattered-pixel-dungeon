@@ -1,0 +1,1387 @@
+AP FUZZ play:7:3 씨앗 4781398341 6.0분
+[Controllers] added manager for application, 1 managers active
+AP 이름 없는 아이템(건너뜀) HolyLance$HolyLanceVFX
+AP 이름 없는 아이템(건너뜀) GnollGeomancer$Boulder
+AP 그림 없는 몹(건너뜀) DirectableAlly
+AP 이름 없는 아이템(건너뜀) WandOfRegrowth$Dewcatcher$Seed
+AP 이름 없는 아이템(건너뜀) WandOfRegrowth$Seedpod$Seed
+AP 종류 아이템 669 몹 320 버프 421
+AP 판 1 GAMBLER 도전 128
+[GAME] @@ You descend to floor 1 of the dungeon.
+[GAME] ** You sense a deadly presence.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge unlocked: Novice Adventurer (Reach level 6).
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge unlocked: Adept Adventurer (Reach level 12).
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ You receive 20 platinum chips to celebrate your new path! Try the slots button at the bottom right.
+[GAME] ++ The mask disintegrates as its power flows into you!
+[GAME] @@ Badge unlocked: Novice Enchanter (Acquire an item of level 3 or higher).
+[GAME] @@ Badge unlocked: Adept Enchanter (Acquire an item of level 6 or higher).
+[GAME] ++ You slip a spare card into the deck. Deck +1.
+[GAME] @@ You return to floor 28 of the dungeon.
+[GAME] ** You hear water splashing around you.
+[GAME] ** The rock walls of the caves are split by violet rifts. Starlight flows beyond the cracks.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You sense a deadly presence.
+[GAME] ++ You bought the tonic of fortune (-15 platinum chips).
+[GAME] ** You are poisoned!
+[GAME] You picked up: cafe latte.
+[GAME] @@ Badge unlocked: Adept Score Chaser (End a run with a score of 25,000 or higher).
+[GAME] -- Royal knight killed you...
+AP 판 2 GAMBLER 도전 8
+[GAME] @@ You descend to floor 1 of the dungeon.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Novice Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Adept Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge unlocked: Expert Adventurer (Reach level 18).
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge unlocked: Master Adventurer (Reach level 24).
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge unlocked: Grandmaster Adventurer (Reach level 30).
+[GAME] ++ You receive 10 lucky chips to celebrate your new path! Try a draw with the button at the bottom right.
+[GAME] ++ You received the dealer's gear case.
+[GAME] ++ The mask disintegrates as its power flows into you!
+[GAME] ++ The crown glows brightly and then disintegrates as your armor transforms!
+[GAME] @@ Badge unlocked: Novice Researcher (Fill in 40 catalog entries in your journal).
+[GAME] You wipe your face and hands clean. The tissue turns pitch black.
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] 4-star: gear saw
+[GAME] ++ You slip a spare card into the deck. Deck +2.
+[GAME] @@ You return to floor 22 of the dungeon.
+[GAME] ** The ground seems especially treacherous here.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] 4-star: piston hammer
+[GAME] You got 1 3-star items.
+[GAME] ** The ripper demon prepares to leap!
+[GAME] 4-star: ring of furor +2
+[GAME] ** You are bleeding!
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] @@ Badge unlocked: Novice Treasure Hunter (Collect 250 gold in one game).
+[GAME] @@ Badge endorsed: Adept Score Chaser.
+[GAME] -- Ripper demon killed you...
+AP 판 3 GAMBLER 도전 272
+[GAME] @@ You descend to floor 1 of the dungeon.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Novice Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Adept Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Expert Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Master Adventurer.
+[GAME] ++ You receive 20 platinum chips to celebrate your new path! Try the slots button at the bottom right.
+[GAME] ++ The mask disintegrates as its power flows into you!
+[GAME] ++ The crown glows brightly and then disintegrates as your armor transforms!
+[GAME] ++ You slip a spare card into the deck. Deck +2.
+[GAME] @@ You return to floor 6 of the dungeon.
+[GAME] ** The smell of vegetation is thick in the air.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] ++ You bought the fire talisman (-12 platinum chips).
+[GAME] ++ You bought the tonic of reversal (-18 platinum chips).
+[GAME] @@ Badge unlocked: Duelist Unlocked! (Unlock the Duelist by equipping a tier 2 or higher weapon with no strength penalty).
+[GAME] You defeated swarm of flies.
+[GAME] You defeated swarm of flies.
+[GAME] ** The thief stole fire talisman from you!
+[GAME] Hahaha! Laughing eases your nerves.
+[GAME] You need to equip your artifact to do that.
+[GAME] ** Your waterskin is empty!
+[GAME] ++ Your weapon glows in the darkness!
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] You picked up: scroll of YNGVI.
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] -- The thief gets away with your fire talisman!
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] ** That item isn't ready to be identified yet.
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] ** You are crippled!
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] You picked up: scroll of YNGVI.
+[GAME] You defeated skeleton.
+[GAME] You defeated skeleton.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] You picked up: throwing spear.
+[GAME] You defeated skeleton.
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] ** You are crippled!
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] You picked up: dazzling throwing spike.
+[GAME] ** The thief stole throwing spear from you!
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] ** You can only jump to an empty location in your field of view.
+[GAME] ** You are poisoned!
+[GAME] ** You catch fire!
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] ** You catch fire!
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] ** You catch fire!
+[GAME] -- The thief gets away with your throwing spear!
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] @@ Badge endorsed: Novice Score Chaser.
+[GAME] -- Acidic scorpio killed you...
+AP 판 4 GAMBLER 도전 0
+[GAME] @@ You descend to floor 1 of the dungeon.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Novice Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Adept Adventurer.
+[GAME] ++ You receive 10 lucky chips to celebrate your new path! Try a draw with the button at the bottom right.
+[GAME] ++ You received the dealer's gear case.
+[GAME] ++ The mask disintegrates as its power flows into you!
+[GAME] ** You are melting!
+[GAME] You do not know how to work with these oils.
+[GAME] 4-star: chip mail
+[GAME] You got 9 3-star items.
+[GAME] @@ Badge endorsed: Novice Treasure Hunter.
+[GAME] @@ You return to floor 13 of the dungeon.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] You do not know how to work with these oils.
+[GAME] You picked up: food basket.
+[GAME] @@ Badge unlocked: Adept Treasure Hunter (Collect 1000 gold in one game).
+[GAME] @@ You return to floor 13 of the dungeon.
+[GAME] ** You sense a deadly presence.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] @@ Badge unlocked: Adept Researcher (Fill in 80 catalog entries in your journal).
+[GAME] @@ Badge endorsed: Novice Enchanter.
+[GAME] -- Vampire bat killed you...
+AP 판 5 GAMBLER 도전 0
+[GAME] @@ You descend to floor 1 of the dungeon.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Novice Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Adept Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Expert Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Master Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Grandmaster Adventurer.
+[GAME] ++ You receive 20 platinum chips to celebrate your new path! Try the slots button at the bottom right.
+[GAME] ++ The mask disintegrates as its power flows into you!
+[GAME] ++ The crown glows brightly and then disintegrates as your armor transforms!
+[GAME] @@ Badge unlocked: Expert Enchanter (Acquire an item of level 9 or higher).
+[GAME] That food tasted delicious!
+[GAME] ++ You slip a spare card into the deck. Deck +2.
+[GAME] @@ You return to floor 26 of the dungeon.
+[GAME] ** You hear water splashing around you.
+[GAME] ** For an instant the stone underfoot becomes the sewers, then returns. Violet rifts split the floor here and there.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] You hear something die in the distance.
+[GAME] A surge of energy courses through your body, invigorating your wands!
+[GAME] ++ You bought the gilded macaron (-12 platinum chips).
+[GAME] You hear something die in the distance.
+[GAME] You picked up: shattered honeypot.
+[GAME] You defeated treant.
+[GAME] ** That chest is a mimic!
+[GAME] You hear something die in the distance.
+[GAME] ** You are blinded!
+[GAME] ** You are paralysed!
+[GAME] @@ Badge unlocked: Well Equipped (Fill in one catalog entry for every type of equipment item in your journal).
+[GAME] The defeated goblin left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated goblin.
+[GAME] The defeated minotaur left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** There is no lingering aura there.
+[GAME] ++ You bought the gilded seal (-80 platinum chips).
+[GAME] ++ You bought the tonic of reversal (-18 platinum chips).
+[GAME] @@ You return to floor 26 of the dungeon.
+[GAME] ** You hear water splashing around you.
+[GAME] ** For an instant the stone underfoot becomes the sewers, then returns. Violet rifts split the floor here and there.
+[GAME] The defeated Kael of the Shadows left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated Kael of the Shadows.
+[GAME] You picked up: exotic scroll of TIWAZ.
+[GAME] ** You are blinded!
+[GAME] The defeated frog king left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated frog king.
+[GAME] ++ You bought the tonic of fortune (-15 platinum chips).
+[GAME] @@ You return to floor 20 of the dungeon.
+[GAME] -- King of Dwarves: "How dare you! You have no idea what you're interfering with!" 
+[GAME] -- King of Dwarves: "Keep them busy, slave!" 
+[GAME] -- King of Dwarves: "Deal with them, slave!" 
+[GAME] -- King of Dwarves: "Bleed for me, slave!" 
+[GAME] -- King of Dwarves: "Bleed for me, slave!" 
+[GAME] ++ You bought the gilded macaron (-12 platinum chips).
+[GAME] ++ Your wounds begin to close.
+[GAME] You picked up: gilded seal.
+[GAME] -- King of Dwarves: "Keep them busy, slave!" 
+[GAME] @@ Badge unlocked: Novice Monster Hunter (Defeat 10 enemies in one game).
+[GAME] -- King of Dwarves: "Enough! Arise my slaves!" 
+[GAME] It tingles all the way up your nose! Your mind clears.
+[GAME] ++ You bought the tonic of reversal (-18 platinum chips).
+[GAME] ++ You bought the gilded seal (-80 platinum chips).
+[GAME] That food tasted delicious!
+[GAME] 150 gold vanishes into the device.
+[GAME] @@ You return to floor 20 of the dungeon.
+[GAME] You eat the hotteok down to the last seed!
+[GAME] You eat them by the handful!
+[GAME] You carve up the pineapple. The peel put up a good fight.
+[GAME] ++ You bought the golden censer (-70 platinum chips).
+[GAME] ++ You bought the single-use arcana card (-22 platinum chips).
+[GAME] ++ You bought the single-use arcana card (-22 platinum chips).
+[GAME] ** You are paralysed!
+[GAME] You picked up: french fries.
+[GAME] ** You are paralysed!
+[GAME] ** You are paralysed!
+[GAME] ** You are paralysed!
+[GAME] -- King of Dwarves: "More! Bleed for your king!" 
+[GAME] ** You are paralysed!
+[GAME] ++ Newfound strength surges through your body, you now have 26 strength!
+[GAME] @@ Badge unlocked: Grandmaster Bodybuilder (Reach 20 base points of strength).
+[GAME] -- King of Dwarves: "Useless! KILL THEM NOW!" 
+[GAME] ** Your equipment feels weaker!
+[GAME] Slurp... The fried tofu releases all the broth it was holding.
+[GAME] @@ You return to floor 20 of the dungeon.
+[GAME] @@ You return to floor 9 of the dungeon.
+[GAME] You picked up: tonic of reversal.
+[GAME] ++ The spear-wielding gnoll looks at you warily, but doesn't move to attack.
+[GAME] ** The spear-wielding gnoll moves to attack!
+[GAME] Bubble, bubble... You fish out layer after layer of beef and cabbage!
+[GAME] A rare gnoll exile left a lingering aura! Throw the taming capsule before it fades.
+[GAME] The defeated slime left a lingering aura. Throw the taming capsule to catch it.
+[GAME] 56 gold vanishes into the device.
+[GAME] You peel it and finish it in seconds. Your legs loosen up.
+[GAME] You picked up: exotic crystals.
+[GAME] Powerful magical energy erupts from the scroll!
+[GAME] ** You are blinded!
+[GAME] ** You feel weakened!
+[GAME] ** No lingering aura is in sight.
+[GAME] The defeated blood thrall left a lingering aura. Throw the taming capsule to catch it.
+[GAME] Slurp... The fried tofu releases all the broth it was holding.
+[GAME] @@ Badge unlocked: Novice Gourmet (Eat food 10 times in one game).
+[GAME] ++ You bought the tonic of reversal (-18 platinum chips).
+[GAME] You picked up: hangover tonic.
+[GAME] The defeated black slime left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ A rock spirit dwells in the center of your forest wand. Its power now fills your bolts.
+[GAME] You hear something die in the distance.
+[GAME] Sausage, rice cake, sausage, rice cake... good to the end.
+[GAME] @@ You return to floor 9 of the dungeon.
+[GAME] ** You sense a deadly presence.
+AP BUG 저장 어긋남 | 이어 하기 가방 ParchmentScrap
+   뜻 앞 [eapons and armor found in the dungeon.  Typically this trinket will make enchantments and glyphs _2x_ as common, and curses on weapons and armor _1.5x_ as commo] 뒤 [eapons and armor found in the dungeon.  At its current level this trinket will make enchantments and glyphs _2x_ as common, and curses on weapons and armor _1.5]
+   층 9/0 PrisonLevel 도전 0 영웅 GAMBLER/HIGH_ROLLER/SmokeBomb lv30 HP161/165 ready=true
+   앞 동작
+      창 WndMessage [_Payouts_ (multiplied by 1 chip per 10 gold bet, middle row)]
+      뒤로 WndMessage
+      창 WndSlots [Gold 13009 · Platinum chips 1459 ¶ Pick a bet and pull the l]
+      단추 WndSlots > Platinum shop
+      창 WndPlatinumShop [With chips like that, a gold device is worth a look. ¶ Bunny]
+      단추 WndPlatinumShop > Card
+      단추 WndPlatinumShop > Card
+      단추 WndPlatinumShop > Button
+      창 WndInfoItem [Jackpot Cocktail ¶ A bright red cocktail with a cherry. Bare]
+      뒤로 WndInfoItem
+      창 WndPlatinumShop [One glass and your hands and feet get quick. ¶ Bunny - Shopk]
+      단추 WndPlatinumShop > Card
+      단추 WndPlatinumShop > Tab
+      단추 WndPlatinumShop > Card
+      단추 WndPlatinumShop > Tab
+      단추 WndPlatinumShop > Button
+      창 WndInfoItem [Whetstone Shard ¶ A small whetstone shard that keeps the edg]
+      뒤로 WndInfoItem
+      창 WndPlatinumShop [Up to three per melee weapon. You can move them to another w]
+      뒤로 WndPlatinumShop
+      창 WndSlots [Gold 13009 · Platinum chips 1459 ¶ Pick a bet and pull the l]
+      단추 WndSlots > 100
+      뒤로 WndSlots
+      저장하고 이어 하기
+AP    그림 bug1 저장 어긋남 | 이어 하기 가방 ParchmentScrap
+[GAME] Pop! The shrimp is springy and sweet.
+[GAME] ** You are blinded!
+[GAME] Slurp... The fried tofu releases all the broth it was holding.
+[GAME] You eat them by the handful!
+[GAME] ++ You bought the single-use arcana card (-22 platinum chips).
+[GAME] You picked up: ferret tuft.
+[GAME] ++ You bought the tonic of fortune (-15 platinum chips).
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] @@ You return to floor 9 of the dungeon.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You sense a deadly presence.
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] The defeated flame slime left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated flame slime.
+[GAME] ** Oh it's hot!
+[GAME] ** You catch fire!
+[GAME] That food tasted... strange.
+[GAME] ** There is no catalyst to call a spirit from there.
+[GAME] The defeated wraith left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated wraith.
+[GAME] ** Scroll of metamorphosis burns up!
+[GAME] The defeated wraith left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated wraith left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated wraith left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated wraith left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated wraith left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated wraith left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated wraith left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ The water spirit settles into a side slot of the forest wand.
+[GAME] The defeated spike turtle left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated siren left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated siren.
+[GAME] The defeated rock golem left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated rock golem.
+[GAME] @@ You return to floor 13 of the dungeon.
+[GAME] Your eyes feel cool, and everything comes into sharp focus.
+[GAME] ++ You bought the blood knot (-40 platinum chips).
+[GAME] ++ You bought the fire talisman (-12 platinum chips).
+[GAME] ++ You attach the blood knot to the dusk halberd.
+[GAME] ** You are melting!
+[GAME] ** No lingering aura is in sight.
+[GAME] Plump grapes pop in your mouth!
+[GAME] @@ You return to floor 13 of the dungeon.
+[GAME] ++ You bought the tonic of reversal (-18 platinum chips).
+[GAME] ++ You bought the whetstone shard (-45 platinum chips).
+[GAME] ++ You bought the whetstone shard (-45 platinum chips).
+[GAME] ++ You bought the golden censer (-70 platinum chips).
+[GAME] ++ You attach the whetstone shard to the dusk halberd.
+[GAME] Slurp! You drank every last drop of the broth.
+[GAME] You open it up and spread the cream evenly.
+[GAME] @@ Badge unlocked: Expert Researcher (Fill in 160 catalog entries in your journal).
+[GAME] The defeated scrap-armored gnoll left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated scrap-armored gnoll.
+[GAME] You picked up: paralytic dart.
+[GAME] Chewy! You get sauce all over your mouth.
+[GAME] ++ You bought the platinum steak (-35 platinum chips).
+[GAME] -- The ring tightens around your finger painfully!
+[GAME] ** You are charmed!
+[GAME] The defeated rune sentinel left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated rune sentinel.
+[GAME] You picked up: paralytic dart.
+[GAME] Crunch! Juice runs down your chin.
+[GAME] @@ Badge unlocked: Adept Gourmet (Eat food 20 times in one game).
+[GAME] Refreshing! You spit the seeds as far as you can.
+[GAME] @@ You return to floor 13 of the dungeon.
+[GAME] ** You can't remove a cursed item!
+[GAME] You can somehow feel the presence of other creatures' minds!
+[GAME] Crunch! Juice runs down your chin.
+[GAME] ** No lingering aura is in sight.
+[GAME] Chewy! But it is no match for the food stall.
+[GAME] You picked up: gold.
+[GAME] ** No lingering aura is in sight.
+[GAME] ++ Your heroic armor's properties have been transferred!
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] You picked up: dusk halberd.
+[GAME] Chewy! But it is no match for the food stall.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** This weapon already has that charm.
+[GAME] Crunch! Juice runs down your chin.
+[GAME] You can somehow feel the presence of other creatures' minds!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** No lingering aura is in sight.
+[GAME] ** You have been hexed!
+AP 판 6 GAMBLER 도전 192
+[GAME] @@ You descend to floor 1 of the dungeon.
+[GAME] ** You sense a deadly presence.
+[GAME] It tingles all the way up your nose! Your mind clears.
+[GAME] It tingles all the way up your nose! Your mind clears.
+[GAME] @@ You return to floor 3 of the dungeon.
+[GAME] ** You hear water splashing around you.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You sense a deadly presence.
+[GAME] You picked up: food basket.
+[GAME] You defeated gnoll scout.
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] ** That chest is a mimic!
+[GAME] The scroll utters a soothing melody. You feel very sleepy.
+[GAME] ** The pain helps you resist the urge to sleep.
+[GAME] @@ Badge endorsed: Expert Enchanter.
+[GAME] The phantom piranha teleports away...
+[GAME] A hidden summoning trap activates!
+[GAME] You hear something die in the distance.
+[GAME] -- Your grip involuntarily tightens around the weapon.
+[GAME] You picked up: eldritch dragon slayer.
+[GAME] The scroll utters a soothing melody. You feel very sleepy.
+[GAME] ** You can't remove a cursed item!
+[GAME] -- The armor constricts around you painfully.
+[GAME] You nearly choke on the cocoa powder. Worth it!
+[GAME] You are too healthy, and resist the urge to sleep.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** That chest is a mimic!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You are poisoned!
+[GAME] ** You have been hexed!
+[GAME] ** You are poisoned!
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] -- Fungal spinner killed you...
+AP 판 7 GAMBLER 도전 384
+[GAME] @@ You descend to floor 1 of the dungeon.
+[GAME] ** You sense a deadly presence.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Novice Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Adept Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Expert Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Master Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Grandmaster Adventurer.
+[GAME] ++ You receive 20 platinum chips to celebrate your new path! Try the slots button at the bottom right.
+[GAME] ++ The mask disintegrates as its power flows into you!
+[GAME] ++ The crown glows brightly and then disintegrates as your armor transforms!
+[GAME] ++ You slip a spare card into the deck. Deck +2.
+[GAME] @@ You return to floor 15 of the dungeon.
+[GAME] ** A throne room lit by moonlight. Blood has pooled around the coffin altar.
+[GAME] That food tasted delicious!
+[GAME] ** You are bleeding!
+[GAME] You defeated ripper demon.
+[GAME] ** You catch fire!
+[GAME] Salty and chewy!
+[GAME] That food tasted delicious!
+[GAME] ** Potion of cleansing freezes!
+[GAME] -- Vampire Lord: "It has been a century since a living heart echoed in this castle. Let me make it beat a little faster." 
+[GAME] Click! A dazzling light bursts out. The photo is probably blurry.
+[GAME] It is already burning.
+[GAME] It is already burning.
+[GAME] ++ You bought the tonic of reversal (-18 platinum chips).
+[GAME] It is already burning.
+[GAME] It is already burning.
+[GAME] It is already burning.
+[GAME] You picked up: butter-grilled squid.
+[GAME] ** The lord scattered into mist. He will gather again on the marked cell. He cannot gather on a lit cell.
+[GAME] It is already burning.
+[GAME] ** The lord is about to scatter into a swarm of bats. Get off the marked line! Bats crossing lit cells burn.
+[GAME] ** You are bleeding!
+[GAME] ** The lord swapped places with a shadow decoy. Blood from shadows cut down in darkness flows back to the lord.
+[GAME] -- Vampire Lord: "In the dark, every face is the same. Guess which one is mine." 
+[GAME] ** The lord scattered among identical shadows and every brazier went out. False shadows burn away in light, and the real lord can only be hurt in light. Light the braziers and lure the shadows into it!
+[GAME] It is already burning.
+[GAME] It is already burning.
+[GAME] It is already burning.
+[GAME] It is already burning.
+[GAME] It is already burning.
+[GAME] -- Your grip involuntarily tightens around the weapon.
+[GAME] ++ You bought the jackpot cocktail (-18 platinum chips).
+[GAME] It is already burning.
+[GAME] -- Vampire Lord: "Ugh! A mere ember... dares hold me!" 
+[GAME] You pick out the pieces with the most caramel first.
+[GAME] @@ Badge endorsed: Adept Enchanter.
+[GAME] ** You can't move!
+[GAME] ** Blood reflections of the lord rise from the pools of blood. When the lord swings his blood blade, the reflections swing too. A reflection scatters at a single blow and evaporates in light.
+[GAME] ** The lord raises a sword forged of blood. It cuts a cone two cells in front of him. Step aside or behind him!
+[GAME] You defeated blood reflection.
+[GAME] You fall into a deep magical sleep.
+[GAME] @@ Badge endorsed: Novice Monster Hunter.
+[GAME] It is already burning.
+[GAME] It is already burning.
+[GAME] It is already burning.
+[GAME] It is already burning.
+[GAME] ** You can't remove a cursed item!
+[GAME] It is already burning.
+[GAME] It is already burning.
+[GAME] You picked up: frost bomb.
+[GAME] You defeated blood reflection.
+[GAME] You defeated blood reflection.
+[GAME] ** Potion of frost freezes!
+[GAME] @@ You return to floor 15 of the dungeon.
+[GAME] ** A throne room lit by moonlight. Blood has pooled around the coffin altar.
+[GAME] You defeated blood reflection.
+[GAME] You defeated blood reflection.
+[GAME] ** Blood reflections of the lord rise from the pools of blood. When the lord swings his blood blade, the reflections swing too. A reflection scatters at a single blow and evaporates in light.
+[GAME] You defeated blood reflection.
+[GAME] ** The lord raises a sword forged of blood. It cuts a cone two cells in front of him. Step aside or behind him!
+[GAME] You defeated blood reflection.
+[GAME] You defeated blood reflection.
+[GAME] ** The lord scattered into mist. He will gather again on the marked cell. He cannot gather on a lit cell.
+[GAME] ** Blizzard brew freezes!
+[GAME] ** You catch fire!
+[GAME] You defeated blood reflection.
+[GAME] ** You can't remove a cursed item!
+[GAME] It is already burning.
+[GAME] It is already burning.
+[GAME] You picked up: hot dog.
+[GAME] It is already burning.
+[GAME] It is already burning.
+[GAME] The snappy sausage hits the spot!
+[GAME] It is already burning.
+[GAME] It is already burning.
+[GAME] You feed them in one after another without stopping.
+[GAME] ** The lord is about to scatter into a swarm of bats. Get off the marked line! Bats crossing lit cells burn.
+[GAME] It is already burning.
+[GAME] It is already burning.
+[GAME] It is already burning.
+[GAME] It is already burning.
+[GAME] It is already burning.
+[GAME] @@ Badge unlocked: Mage Unlocked! (Unlock the Mage by using a scroll of upgrade).
+[GAME] ++ The scroll of upgrade cleanses the curse on your item!
+[GAME] @@ Badge unlocked: Cleric Unlocked! (Unlock the Cleric by fully cleansing the curse on any piece of cursed equipment).
+[GAME] ** The lord swapped places with a shadow decoy. Blood from shadows cut down in darkness flows back to the lord.
+[GAME] -- Vampire Lord: "In the dark, every face is the same. Guess which one is mine." 
+[GAME] ** The lord scattered among identical shadows and every brazier went out. False shadows burn away in light, and the real lord can only be hurt in light. Light the braziers and lure the shadows into it!
+[GAME] It is a soft one! You lick the juice off your wrist.
+[GAME] -- Vampire Lord: "The hide-and-seek is over. I am coming to see that throat of yours in person." 
+[GAME] It is already burning.
+[GAME] It is already burning.
+[GAME] It is already burning.
+[GAME] It is already burning.
+[GAME] ++ You bought the executioner's ribbon (-45 platinum chips).
+[GAME] It is already burning.
+[GAME] It is already burning.
+[GAME] Hot syrup drips out. Ouch, hot!
+[GAME] You picked up: scroll of anti-magic.
+[GAME] It is already burning.
+[GAME] -- Vampire Lord: "Moon, fill with blood! This night shall not end!" 
+[GAME] ** The lord seeped into the coffin as mist and the moon windows turned blood red. Light 4 braziers to draw him out, and dodge the blood beams pouring from the windows!
+[GAME] Light falls over the coffin... (braziers 1/4)
+[GAME] ** Blood beams pour from the windows and sweep sideways. Avoid the marked columns!
+[GAME] ** You are bleeding!
+[GAME] It is already burning.
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] You defeated golden bee.
+[GAME] ** You are bleeding!
+[GAME] ++ You bought the tonic of last stand (-30 platinum chips).
+[GAME] ++ You bought the platinum steak (-35 platinum chips).
+[GAME] ++ You bought the golden censer (-70 platinum chips).
+[GAME] ++ You bought the executioner's ribbon (-45 platinum chips).
+[GAME] ++ You bought the Bunny's carrot cake (-16 platinum chips).
+[GAME] ++ You bought the frost talisman (-12 platinum chips).
+[GAME] ++ You bought the frost talisman (-12 platinum chips).
+[GAME] @@ You return to floor 25 of the dungeon.
+[GAME] @@ You return to floor 25 of the dungeon.
+[GAME] -- Yog-Dzewa: "I. SEE. YOU." 
+[GAME] ** The ripper demon prepares to leap!
+[GAME] ** You are bleeding!
+[GAME] ++ Strength surges through you!
+[GAME] That food tasted delicious!
+[GAME] You defeated ripper demon.
+[GAME] Smoky flavor fills your mouth!
+[GAME] @@ Badge endorsed: Novice Gourmet.
+[GAME] You defeated god's larva.
+[GAME] You picked up: executioner's ribbon.
+AP END 시간 판 7 동작 1388 저장 10 한 일 {갑옷 FateCoin=1, 갑옷 SmokeBomb=3, 걸음=67, 공격·말 걸기=309, 빠른 기술 HighRollerSlots=116, 빠른 기술 LuckyChips=7, 쉼=62, 아이템 동작=429, 옮겨 섬=36, 이동=11, 작게 맞춘 창 WndDeckCards 세로 2.75/3=4, 작게 맞춘 창 WndForestWand 세로 2.75/3=2, 작게 맞춘 창 WndGacha 세로 2.75/3=72, 작게 맞춘 창 WndGachaHistory 세로 2.75/3=17, 작게 맞춘 창 WndGachaInfo 세로 2.75/3=24, 작게 맞춘 창 WndGachaReveal 세로 2.75/3=9, 작게 맞춘 창 WndPlatinumShop 세로 2.75/3=119, 작게 맞춘 창 WndSlots 세로 2.75/3=355, 작게 맞춘 창 WndTamer 세로 2.75/3=10, 저장=10, 전직 FATE_DEALER=2, 전직 HIGH_ROLLER=4, 죽음=5, 줍기=23, 창 ClassArmor$1=1, 창 GameScene$10=2, 창 Ghost$3$1=1, 창 MenuPane$JournalButton$1=1, 창 Potion$2=2, 창 Potion$3=1, 창 ScrollOfDivination$WndDivination=1, 창 ScrollOfMetamorphosis$WndMetamorphChoose=1, 창 Shopkeeper$3$1=1, 창 TippedDart$1=6, 창 Toolbar$1$1=2, 창 Toolbar$7$1=1, 창 Wandmaker$3$1=1, 창 WndBag=156, 창 WndChallenges=3, 창 WndDeckCards=4, 창 WndForestWand=2, 창 WndGacha=72, 창 WndGachaHistory=17, 창 WndGachaInfo=24, 창 WndGachaReveal=9, 창 WndGame=6, 창 WndHero=84, 창 WndHeroInfo=8, 창 WndInfoBuff=25, 창 WndInfoCell=1, 창 WndInfoItem=38, 창 WndInfoMob=3, 창 WndInfoTalent=56, 창 WndJournal=5, 창 WndMessage=153, 창 WndPlatinumShop=119, 창 WndQuest=2, 창 WndSlots=355, 창 WndTamer=10, 창 WndTitledMessage=3, 창 WndTradeItem=41, 창 WndUpgrade=9, 창 WndUseItem=3, 칸 고름=113, 화면 단추=90}
+   합 1 저장 어긋남 | 이어 하기 가방 ParchmentScrap
+AP FUZZ play:7:3 씨앗 4781398372 6.0분
+[Controllers] added manager for application, 1 managers active
+AP 이름 없는 아이템(건너뜀) HolyLance$HolyLanceVFX
+AP 이름 없는 아이템(건너뜀) GnollGeomancer$Boulder
+AP 그림 없는 몹(건너뜀) DirectableAlly
+AP 이름 없는 아이템(건너뜀) WandOfRegrowth$Dewcatcher$Seed
+AP 이름 없는 아이템(건너뜀) WandOfRegrowth$Seedpod$Seed
+AP 종류 아이템 669 몹 320 버프 421
+[GAME] @@ You return to floor 25 of the dungeon.
+[GAME] You let the truffle melt slowly. Your heart races!
+[GAME] @@ Badge endorsed: Adept Score Chaser.
+[GAME] -- Ripper demon killed you...
+AP 판 2 GAMBLER 도전 256
+[GAME] @@ You descend to floor 1 of the dungeon.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Novice Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Adept Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Expert Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Master Adventurer.
+[GAME] ++ You receive 10 lucky chips to celebrate your new path! Try a draw with the button at the bottom right.
+[GAME] ++ You received the dealer's gear case.
+[GAME] ++ The mask disintegrates as its power flows into you!
+[GAME] ++ The crown glows brightly and then disintegrates as your armor transforms!
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] You picked up: magical holster.
+[GAME] ++ You received the dealer's gear case.
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] You got 1 3-star items.
+[GAME] ++ 5-star: engine blade +1!
+[GAME] You got 1 3-star items.
+[GAME] ++ 5-star: engine blade +1!
+[GAME] @@ Badge endorsed: Novice Treasure Hunter.
+[GAME] You got 1 3-star items.
+[GAME] ** You are poisoned!
+[GAME] @@ Badge endorsed: Adept Treasure Hunter.
+[GAME] ** You are poisoned!
+[GAME] ++ You slip a spare card into the deck. Deck +1.
+[GAME] @@ You return to floor 30 of the dungeon.
+[GAME] ** Beyond a rift between dimensions, a room just like the Dwarf King's throne room is held captive. The place where the throne should be stands empty, and thin strings hang down from somewhere above.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] @@ You return to floor 30 of the dungeon.
+[GAME] ** Beyond a rift between dimensions, a room just like the Dwarf King's throne room is held captive. The place where the throne should be stands empty, and thin strings hang down from somewhere above.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] @@ Badge endorsed: Adept Enchanter.
+[GAME] ++ You received the dealer's gear case.
+[GAME] -- Fragment of Yog-Dzewa: "You. think. your. feet. brought. you. here. The. amulet. did." 
+[GAME] ++ You received the dealer's gear case.
+[GAME] ** The floor turns red. The fragment's blade will pass there!
+[GAME] You eat the chocolate and pocket the gold leaf.
+[GAME] ** The fragment raises its blade to the sky and draws circles of time on the floor! Inside violet circles you slow down; inside cyan circles you speed up.
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] ** The floor glows orange. The fragment will crash down there!
+[GAME] ** You can't move!
+[GAME] ++ You received the dealer's gear case.
+[GAME] ** The floor ripples with violet light. The rift will pour down there!
+[LWJGL] GLFW_FORMAT_UNAVAILABLE error
+	Description : X11: Failed to convert selection to string
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwGetClipboardString(GLFW.java:4763)
+		org.lwjgl.glfw.GLFW.glfwGetClipboardString(GLFW.java:4790)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.getContents(Lwjgl3Clipboard.java:35)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.hasContents(Lwjgl3Clipboard.java:29)
+		com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput.<init>(WndTextInput.java:165)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton$1.<init>(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.addNote(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.customNote(ItemJournalButton.java:76)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.onClick(ItemJournalButton.java:49)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+		java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+		java.base/java.lang.reflect.Method.invoke(Method.java:569)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.press(AutoPlay.java:2055)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.window(Fuzz.java:245)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.fuzz(Fuzz.java:179)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.tick(Fuzz.java:156)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:174)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.main(Fuzz.java:63)
+[GAME] @@ Badge endorsed: Expert Enchanter.
+[GAME] ++ You received the dealer's gear case.
+[GAME] @@ Badge unlocked: Expert Treasure Hunter (Collect 2500 gold in one game).
+[GAME] @@ You return to floor 17 of the dungeon.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] ++ You received the dealer's gear case.
+[GAME] @@ You return to floor 17 of the dungeon.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] You picked up: dealer's gear case.
+[GAME] The snappy sausage hits the spot!
+[GAME] You picked up: hero's garb.
+[GAME] You picked up: archmage's grimoire.
+[GAME] That food tasted delicious!
+[GAME] ** The card refuses to work here.
+[GAME] ++ You received the dealer's gear case.
+[GAME] @@ You return to floor 17 of the dungeon.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] Crack! You feel the strength return to your jaw.
+[GAME] You picked up: chargrilled meat.
+[GAME] ** You are melting!
+[GAME] Salty and chewy!
+[GAME] Bitter and smooth. Your mind clears.
+[GAME] Mix, mix! You finish every last grain!
+[GAME] ++ You received the dealer's gear case.
+[GAME] That food tasted delicious!
+[GAME] You eat the flower bread petal by petal.
+[GAME] ** The card refuses to work here.
+[GAME] You bite into the egg sandwich. The back half is a little empty.
+[GAME] @@ Badge endorsed: Novice Gourmet.
+[GAME] ++ You received the dealer's gear case.
+[GAME] You eat the flower bread petal by petal.
+[GAME] The clear broth settles your stomach, and the room stops spinning.
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] @@ You return to floor 17 of the dungeon.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+AP BUG 저장 어긋남 | 이어 하기 영웅
+   뜻 앞 [ STR25 금26483 에너지200 층17/1 @1628 방패0 배고픔0] 뒤 [ STR25 금26483 에너지200 층17/1 @1628 방패0 배고픔2]
+   층 17/1 VaultLevel 도전 256 영웅 GAMBLER/FATE_DEALER/FateCoin lv24 HP135/135 ready=true
+   앞 동작
+      뒤로 WndGacha
+      얻음 PotionOfDivineInspiration +0 x5
+      얻음 Macaron +0 x1
+      얻음 ThrowingSpear +0 x4
+      얻음 ScrollOfMagicMapping +0 x3
+      얻음 ExoticCrystals +0 x1
+      얻음 DuskHalberd +0 x1
+      아이템 MagicalHolster +0 DROP
+      옮겨 섬 1785 지형 15
+      얻음 StoreGoods$DustMask +0 x1
+      얻음 ScrollOfRetribution +0 x1
+      얻음 QueenOfHearts +8 x1
+      얻음 WandOfBlastWave +0 x1
+      얻음 Watermelon +0 x2
+      얻음 CausticBrew +0 x3
+      아이템 ExoticCrystals +0 THROW
+      칸 고름 2045
+      쉼
+      걸음 1577
+      바쁜 중에 칸 누름
+      아이템 FortunaCoin +0 THROW
+      칸 고름 1575
+      버프 Frost → Hero
+      저장하고 이어 하기
+AP    그림 bug1 저장 어긋남 | 이어 하기 영웅
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] You picked up: Fortuna's Coin.
+[GAME] @@ You return to floor 5 of the dungeon.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] You picked up: gold.
+[GAME] -- Rat King: "I'm not sleeping!" 
+[GAME] -- Rat King: "What is it? I have no time for this nonsense. My kingdom won't rule itself!" 
+[GAME] ++ You received the dealer's gear case.
+[GAME] @@ Badge unlocked: Master Treasure Hunter (Collect 7500 gold in one game).
+[GAME] -- Rat King: "What is it? I have no time for this nonsense. My kingdom won't rule itself!" 
+[GAME] @@ You return to floor 5 of the dungeon.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] ++ You received the dealer's gear case.
+[GAME] You picked up: dwarf token.
+[GAME] That food tasted ok.
+[GAME] -- Rat King: "What is it? I have no time for this nonsense. My kingdom won't rule itself!" 
+[GAME] -- Rat King: "What is it? I have no time for this nonsense. My kingdom won't rule itself!" 
+[GAME] You picked up: dealer's gear case.
+[GAME] -- Rat King: "What is it? I have no time for this nonsense. My kingdom won't rule itself!" 
+[GAME] -- Rat King: "What is it? I have no time for this nonsense. My kingdom won't rule itself!" 
+[GAME] You do not know how to work with these oils.
+[GAME] You picked up: gold.
+[GAME] -- Rat King: "What is it? I have no time for this nonsense. My kingdom won't rule itself!" 
+[GAME] -- Rat King: "What is it? I have no time for this nonsense. My kingdom won't rule itself!" 
+[GAME] -- Goo: "GLURP-GLURP!" 
+[GAME] @@ You return to floor 5 of the dungeon.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] @@ You return to floor 21 of the dungeon.
+[GAME] ** Your steps echo across the dungeon.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] You eat it all yourself, cap included. Brain freeze!
+[GAME] ++ The spear-wielding gnoll looks at you warily, but doesn't move to attack.
+[GAME] ** The spear-wielding gnoll moves to attack!
+[GAME] The chip flashes and carries you to the stairs.
+[GAME] The chip flashes and carries you to the stairs.
+[GAME] You hear something die in the distance.
+[GAME] You hear something die in the distance.
+[GAME] Chewy! But it is no match for the food stall.
+AP 판 3 GAMBLER 도전 512
+[GAME] @@ You climb to floor 25 of the dungeon.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Novice Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Adept Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Expert Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ You receive 20 platinum chips to celebrate your new path! Try the slots button at the bottom right.
+[GAME] ++ The mask disintegrates as its power flows into you!
+[GAME] ++ The crown glows brightly and then disintegrates as your armor transforms!
+[GAME] @@ Badge endorsed: Expert Enchanter.
+[GAME] ** You must choose a target.
+[GAME] You picked up: shard of oblivion.
+[GAME] ++ You slip a spare card into the deck. Deck +2.
+[GAME] @@ You return to floor 10 of the dungeon.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] ++ You attach the hunter's fang to the studded gloves.
+[GAME] ++ You bought the gilded macaron (-12 platinum chips).
+[GAME] You picked up: gilded macaron.
+[GAME] ** You feel fragile!
+[GAME] ++ You bought the platinum steak (-35 platinum chips).
+[GAME] You defeated earth elemental.
+[GAME] ** That item isn't ready to be identified yet.
+[GAME] You roll the lamb in cumin. Your strength surges!
+[GAME] You defeated necromancer's skeleton.
+[GAME] ++ You bought the lucky die (-14 platinum chips).
+[GAME] ++ Strength surges through you!
+[GAME] That food tasted delicious!
+[GAME] You defeated necromancer.
+[GAME] ++ You bought the single-use arcana card (-22 platinum chips).
+[GAME] ++ You bought the jackpot cocktail (-18 platinum chips).
+[GAME] You defeated plague rat.
+[GAME] You picked up: annoying chilling dart.
+[GAME] You devote yourself to peeling the thinnest strand possible.
+[GAME] That food tasted delicious!
+[GAME] You picked up: shard of oblivion.
+[GAME] You picked up: eye of newt.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] You picked up: agate ring.
+[GAME] ++ 4! Your steps quicken.
+[GAME] You defeated skeleton warrior.
+[GAME] ++ You bought the escape chip (-16 platinum chips).
+[GAME] ** You are bleeding!
+[GAME] @@ You return to floor 10 of the dungeon.
+[GAME] ** You sense a deadly presence.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+AP BUG 저장 어긋남 | 이어 하기 가방 EyeOfNewt
+   뜻 앞 [ letting you see things in other ways.  Typically this trinket will reduce your vision range by _12.5%_, but will also grant you mind vision on enemies within _] 뒤 [ letting you see things in other ways.  At its current level this trinket will reduce your vision range by _12.5%_, but will also grant you mind vision on enemi]
+   층 16/0 PrisonBossLevel 도전 512 영웅 GAMBLER/HIGH_ROLLER/SmokeBomb lv20 HP79/115 ready=true
+   앞 동작
+      창 WndSlots [Gold 18365 · Platinum chips 50 ¶ Cherry · Clover · Bell Plat]
+      단추 WndSlots > 50
+      뒤로 WndSlots
+      화면 단추 QuickslotTool
+      창 WndBag [Quickslot an Item ¶ ]
+      단추 WndBag > InventorySlot EscapeChip
+      빠른 기술 HighRollerSlots
+      창 WndSlots [Gold 18365 · Platinum chips 50 ¶ Pick a bet and pull the lev]
+      단추 WndSlots > Pull the lever (50 gold)
+      단추 WndSlots > Platinum shop
+      단추 WndSlots > 100
+      단추 WndSlots > 500
+      단추 WndSlots > 500
+      단추 WndSlots > Platinum shop
+      단추 WndSlots > 50
+      단추 WndSlots > 500
+      단추 WndSlots > 100
+      단추 WndSlots > Pull the lever (100 gold)
+      단추 WndSlots > Payouts
+      창 WndMessage [_Payouts_ (multiplied by 1 chip per 10 gold bet, middle row)]
+      뒤로 WndMessage
+      창 WndSlots [Gold 18230 · Platinum chips 52 ¶ The reels are spinning... ¶]
+      뒤로 WndSlots
+      저장하고 이어 하기
+AP    그림 bug2 저장 어긋남 | 이어 하기 가방 EyeOfNewt
+[GAME] The dotted one is meat. You picked right this time!
+[GAME] You defeated harpy.
+[GAME] Chewy! But it is no match for the food stall.
+[GAME] The dotted one is meat. You picked right this time!
+[GAME] You picked up: Energy Suit of corrosion.
+[GAME] The dotted one is meat. You picked right this time!
+[GAME] The scroll emits a brilliant flash of red light and the hermit crab flees!
+[GAME] You picked up: cup tteokbokki.
+[GAME] @@ You return to floor 10 of the dungeon.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] @@ You return to floor 2 of the dungeon.
+[GAME] ** The ground seems especially treacherous here.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] ** That item isn't ready to be identified yet.
+[GAME] ** You are bleeding!
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] You picked up: agate ring.
+[GAME] @@ Badge endorsed: Adept Score Chaser.
+[GAME] -- Gnoll scout killed you...
+AP 판 4 GAMBLER 도전 0
+[GAME] @@ You descend to floor 1 of the dungeon.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] -- Necromancer's skeleton killed you...
+AP 판 5 GAMBLER 도전 0
+[GAME] @@ You descend to floor 1 of the dungeon.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Novice Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Adept Adventurer.
+[GAME] ++ You receive 20 platinum chips to celebrate your new path! Try the slots button at the bottom right.
+[GAME] ++ The mask disintegrates as its power flows into you!
+[GAME] ++ You slip a spare card into the deck. Deck +2.
+[GAME] @@ You return to floor 19 of the dungeon.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] ++ The contract is sealed: 1 scroll(s) of summoning appear!
+[GAME] You toss them back. Starlight leaks from your body!
+[GAME] ++ You bought the tonic of certainty (-20 platinum chips).
+[GAME] You picked up: trump deck.
+[GAME] ++ You bought the frost bell (-40 platinum chips).
+[GAME] ++ You bought the platinum steak (-35 platinum chips).
+[GAME] ++ You bought the blood knot (-40 platinum chips).
+[GAME] ++ You bought the blood knot (-40 platinum chips).
+[GAME] ++ You bought the lightning talisman (-12 platinum chips).
+[GAME] A hidden explosive trap activates!
+[GAME] ** Your equipment feels weaker!
+[GAME] You picked up: gold.
+[GAME] ++ You bought the frost talisman (-12 platinum chips).
+[GAME] ++ You bought the tonic of reversal (-18 platinum chips).
+[GAME] ++ You bought the Bunny's carrot cake (-16 platinum chips).
+[GAME] ++ You bought the hunter's fang (-40 platinum chips).
+[GAME] ++ You bought the fire talisman (-12 platinum chips).
+[GAME] @@ You return to floor 19 of the dungeon.
+[GAME] ** You sense a deadly presence.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] @@ Badge endorsed: Novice Score Chaser.
+[GAME] -- Dwarf monk killed you...
+AP 판 6 GAMBLER 도전 256
+[GAME] @@ You descend to floor 1 of the dungeon.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Novice Adventurer.
+[GAME] @@ Badge unlocked: Novice Dungeoneer (Play 10 games or win 1 game).
+[GAME] -- Ripper demon killed you...
+AP 판 7 GAMBLER 도전 128
+[GAME] @@ You descend to floor 1 of the dungeon.
+[GAME] ** You sense a deadly presence.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Novice Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Adept Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Expert Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ You receive 20 platinum chips to celebrate your new path! Try the slots button at the bottom right.
+[GAME] ++ The mask disintegrates as its power flows into you!
+[GAME] ++ The crown glows brightly and then disintegrates as your armor transforms!
+[GAME] ++ You slip a spare card into the deck. Deck +2.
+[GAME] @@ You return to floor 5 of the dungeon.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] You defeated fetid rat.
+[GAME] ** You are paralysed!
+[GAME] @@ Badge endorsed: Adept Enchanter.
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] ** You noticed something.
+[GAME] -- Goo: "GLURP-GLURP!" 
+[LWJGL] GLFW_FORMAT_UNAVAILABLE error
+	Description : X11: Failed to convert selection to string
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwGetClipboardString(GLFW.java:4763)
+		org.lwjgl.glfw.GLFW.glfwGetClipboardString(GLFW.java:4790)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.getContents(Lwjgl3Clipboard.java:35)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.hasContents(Lwjgl3Clipboard.java:29)
+		com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput.<init>(WndTextInput.java:165)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton$1.<init>(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.addNote(ItemJournalButton.java:91)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.customNote(ItemJournalButton.java:76)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.onClick(ItemJournalButton.java:49)
+		com.shatteredpixel.shatteredpixeldungeon.ui.Button$1.onClick(Button.java:75)
+		com.watabou.noosa.PointerArea.onSignal(PointerArea.java:82)
+		com.watabou.noosa.PointerArea.onSignal(PointerArea.java:27)
+		com.watabou.utils.Signal.dispatch(Signal.java:75)
+		com.watabou.input.PointerEvent.processPointerEvents(PointerEvent.java:173)
+		com.watabou.input.InputHandler.processAllEvents(InputHandler.java:66)
+		com.watabou.noosa.Game.update(Game.java:277)
+		com.watabou.noosa.Game.step(Game.java:242)
+		com.watabou.noosa.Game.render(Game.java:170)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:171)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.main(Fuzz.java:63)
+[GAME] -- Your grip involuntarily tightens around the weapon.
+[GAME] ** You can't remove a cursed item!
+[GAME] -- Goo is pumping itself up!
+[GAME] You defeated venom cockatrice.
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] -- Goo is pumping itself up!
+[GAME] -- Goo: "GLUUUURP!" 
+[GAME] -- Goo is pumping itself up!
+[GAME] -- Goo is pumping itself up!
+[GAME] -- Goo is pumping itself up!
+[GAME] ** The scroll emits an enraging roar that echoes throughout the dungeon!
+[GAME] @@ Badge unlocked: Slime Janitor (Defeat the boss at the end of the sewers).
+[GAME] -- Goo: "glurp... glurp..." 
+[GAME] You defeated Goo.
+[GAME] ** You can't remove a cursed item!
+[GAME] ++ You bought the first aid bandage (-12 platinum chips).
+[GAME] ++ You bought the fire talisman (-12 platinum chips).
+[GAME] ++ You bought the gilded seal (-80 platinum chips).
+[GAME] ** You can't remove a cursed item!
+[GAME] You try to tie the stem with your tongue, and give up.
+[GAME] You picked up: first aid bandage.
+[GAME] You defeated fiddler crab.
+[GAME] -- Rat King: "I'm not sleeping!" 
+[GAME] -- Rat King: "What is it? I have no time for this nonsense. My kingdom won't rule itself!" 
+[GAME] -- Rat King: "What is it? I have no time for this nonsense. My kingdom won't rule itself!" 
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You have been hexed!
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You noticed something.
+[GAME] ** You noticed something.
+[GAME] ** You are poisoned!
+[GAME] ++ You bought the whetstone shard (-45 platinum chips).
+[GAME] ++ You bought the lucky feather (-40 platinum chips).
+[GAME] @@ You return to floor 5 of the dungeon.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] ++ You attach the lucky feather to the annoying claw hammer.
+[GAME] ** You are poisoned!
+[GAME] ** You can't remove a cursed item!
+[GAME] You defeated crazy bandit.
+[GAME] You defeated cave spinner.
+[GAME] ** You can't remove a cursed item!
+[GAME] ** The ripper demon prepares to leap!
+[GAME] @@ The egg nest is destroyed!
+[GAME] ** You have no mana for this potion to restore.
+[GAME] ** You can't remove a cursed item!
+[GAME] You hear something die in the distance.
+[GAME] You pop the sweet strawberry into your mouth!
+[GAME] -- Rat King: "What is it? I have no time for this nonsense. My kingdom won't rule itself!" 
+[GAME] ** You can't remove a cursed item!
+[GAME] ** You can't remove a cursed item!
+[GAME] ++ You bought the whetstone shard (-45 platinum chips).
+[GAME] ++ You bought the tonic of reversal (-18 platinum chips).
+[GAME] ++ You bought the tonic of last stand (-30 platinum chips).
+[GAME] ++ You bought the golden censer (-70 platinum chips).
+AP END 시간 판 7 동작 989 저장 11 한 일 {갑옷 FateCoin=1, 갑옷 SmokeBomb=2, 걸음=22, 공격·말 걸기=160, 빠른 기술 HighRollerSlots=66, 빠른 기술 LuckyChips=30, 쉼=54, 아이템 동작=289, 옮겨 섬=30, 이동=8, 작게 맞춘 창 WndArcanaPick 세로 2.75/3=1, 작게 맞춘 창 WndDeckCards 세로 2.75/3=1, 작게 맞춘 창 WndGacha 세로 2.75/3=299, 작게 맞춘 창 WndGachaHistory 세로 2.75/3=88, 작게 맞춘 창 WndGachaInfo 세로 2.75/3=76, 작게 맞춘 창 WndGachaReveal 세로 2.75/3=10, 작게 맞춘 창 WndPlatinumShop 세로 2.75/3=60, 작게 맞춘 창 WndSlots 세로 2.75/3=181, 저장=10, 전직 FATE_DEALER=1, 전직 HIGH_ROLLER=3, 죽음=5, 줍기=21, 창 ClassArmor$1=2, 창 ItemJournalButton$1=2, 창 Potion$2=1, 창 Potion$3=1, 창 ScrollOfMetamorphosis$1=1, 창 ScrollOfMetamorphosis$WndMetamorphChoose=3, 창 ScrollOfMetamorphosis$WndMetamorphReplace=4, 창 TippedDart$1=1, 창 Toolbar$1$1=1, 창 WndArcanaPick=1, 창 WndBag=612, 창 WndChallenges=2, 창 WndContract=3, 창 WndDeckCards=1, 창 WndGacha=299, 창 WndGachaHistory=88, 창 WndGachaInfo=76, 창 WndGachaReveal=10, 창 WndGame=6, 창 WndHero=52, 창 WndHeroInfo=19, 창 WndInfoBuff=30, 창 WndInfoItem=22, 창 WndInfoMob=15, 창 WndInfoTalent=49, 창 WndJournal=4, 창 WndMessage=77, 창 WndPlatinumShop=60, 창 WndSlots=181, 창 WndTitledMessage=12, 창 WndTradeItem=156, 창 WndUseItem=5, 칸 고름=82, 화면 단추=67}
+   합 1 저장 어긋남 | 이어 하기 영웅
+   합 1 저장 어긋남 | 이어 하기 가방 EyeOfNewt

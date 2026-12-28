@@ -1,0 +1,217 @@
+[Controllers] added manager for application, 1 managers active
+[GAME] @@ 당신은 던전의 25층으로 올라왔다.
+[GAME] @@ 던전의 1층으로 돌아왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 초보 탐험가 (6레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 능숙한 탐험가 (12레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 베테랑 탐험가 (18레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 마스터 탐험가 (24레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+AP START p25_champ6 화면층=1 level=SewerLevel feel=NONE view=8/8 lvl=28 HT=155 +8
+[GAME] @@ 당신은 왕도로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 성문을 지나자 텅 빈 광장이 나타났다. 한가운데에서 누군가가 당신을 기다리고 있다.
+AP CHAMP Dragoon 용기사 체력 850
+[GAME] -- 용기사: "짐승도 너를 두려워하는구나. 괜찮다, 네 곁에는 내가 있다. 가자!" 
+[GAME] ** 뒤따라온 병사들이 궤짝을 쌓아 돌아갈 길을 막았다!
+AP   t21 boss=Dragoon 727+0/850 enemies=0 taken=25 max=18
+AP   t41 boss=Dragoon 435+0/850 enemies=0 taken=95 max=27
+[GAME] -- 용기사: "이제부터는 둘이다! 너는 하늘에서, 나는 땅에서!" 
+AP   t61 boss=Dragoon 224+0/850 enemies=1 taken=102 max=27
+[GAME] -- 용기사: "물러서라, 괜찮다. 이 녀석은... 이 녀석만은 놓아주어라." 
+[GAME] ** 용기사은(는) 무릎을 꿇었다. 어떻게 할지 정하기 전에는 성문이 열리지 않을 것이다.
+AP CHAMP 이김 80턴 받은 피해 121 가장 큰 27 갇힘 0 피함 35 기술 {0=14, 1=8, 2=13} 체력 1 NEUTRAL 문 잠김=true 층 잠김=false 체력바=false
+[GAME] ** 성문은 아직 열리지 않는다. 무릎을 꿇은 상대를 어떻게 할지 먼저 정해야 한다.
+AP CHAMP 정하기 전 성문: 창 없음 자리 5
+[GAME] @@ 당신은 왕도로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+AP CHAMP 저장 뒤 무릎=true NEUTRAL 비룡과 함께 자란 왕국의 하늘 기사입니다. 새끼 때부터 길러 온 비룡과는 눈빛만으로도 뜻이 통합니다.  하늘에서 내리찍고, 비룡의 숨결로 앞을 태우며, 긴 창을 겨누고 돌격합니다.  이 상대는 _전투 불능_ 상태입니다. 다가가 공격하면 _죽일지 보내줄지_ 정할 수 있습니다. 정하기 전에는 성문이 열리지 않습니다. 잠김=false
+AP COIN 창 judge 144x96 화면 400x180 넘침={}
+[GAME] -- 용기사: "너만이라도... 날아가거라..." 
+[GAME] ++ 광장 너머의 쇠창살이 올라가고 성문이 열렸다!
+[GAME] -- 영혼 밑바닥에서 꿈틀대는 무언가가 느껴진다.
+AP CHAMP 죽임 죽임 1 보냄 0 문 열림=true
+AP CHAMP 결말 창 
+AP COIN 창 end 144x126 화면 400x180 넘침={}
+AP COIN 창 ending 120x92 화면 400x180 넘침={}
+AP END p25_champ6 turns=87 taken=121 maxHit=27 dodges=35 trapped=0 events={}
+[GAME] @@ 던전의 1층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+AP START p25_champ6S 화면층=1 level=SewerLevel feel=NONE view=8/8 lvl=28 HT=155 +8
+[GAME] @@ 당신은 왕도로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 성문을 지나자 텅 빈 광장이 나타났다. 한가운데에서 누군가가 당신을 기다리고 있다.
+AP CHAMP Dragoon 용기사 체력 1062
+[GAME] -- 용기사: "짐승도 너를 두려워하는구나. 괜찮다, 네 곁에는 내가 있다. 가자!" 
+[GAME] ** 뒤따라온 병사들이 궤짝을 쌓아 돌아갈 길을 막았다!
+AP   t21 boss=Dragoon 1024+0/1062 enemies=0 taken=25 max=14
+[GAME] ** 당신에게 불이 붙었다!
+AP   t41 boss=Dragoon 802+0/1062 enemies=0 taken=138 max=55
+AP   t61 boss=Dragoon 785+0/1062 enemies=0 taken=182 max=55
+AP   t81 boss=Dragoon 598+0/1062 enemies=0 taken=193 max=55
+[GAME] -- 용기사: "이제부터는 둘이다! 너는 하늘에서, 나는 땅에서!" 
+AP   t101 boss=Dragoon 531+0/1062 enemies=1 taken=261 max=55
+[GAME] 당신은 왕국의 비룡을(를) 쓰러뜨렸다.
+AP   t121 boss=Dragoon 438+0/1062 enemies=0 taken=378 max=55
+AP   t141 boss=Dragoon 335+0/1062 enemies=0 taken=409 max=55
+AP   t161 boss=Dragoon 128+0/1062 enemies=0 taken=448 max=55
+[GAME] -- 용기사: "물러서라, 괜찮다. 이 녀석은... 이 녀석만은 놓아주어라." 
+[GAME] ** 용기사은(는) 무릎을 꿇었다. 어떻게 할지 정하기 전에는 성문이 열리지 않을 것이다.
+AP CHAMP 이김 177턴 받은 피해 450 가장 큰 55 갇힘 0 피함 98 기술 {0=32, 1=31, 2=35} 체력 1 NEUTRAL 문 잠김=true 층 잠김=false 체력바=false
+[GAME] ** 성문은 아직 열리지 않는다. 무릎을 꿇은 상대를 어떻게 할지 먼저 정해야 한다.
+AP CHAMP 정하기 전 성문: 창 없음 자리 5
+[GAME] @@ 당신은 왕도로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+AP CHAMP 저장 뒤 무릎=true NEUTRAL 비룡과 함께 자란 왕국의 하늘 기사입니다. 새끼 때부터 길러 온 비룡과는 눈빛만으로도 뜻이 통합니다.  하늘에서 내리찍고, 비룡의 숨결로 앞을 태우며, 긴 창을 겨누고 돌격합니다.  이 상대는 _전투 불능_ 상태입니다. 다가가 공격하면 _죽일지 보내줄지_ 정할 수 있습니다. 정하기 전에는 성문이 열리지 않습니다. 잠김=false
+AP COIN 창 judge 144x96 화면 400x180 넘침={}
+[GAME] -- 용기사: "너만이라도... 날아가거라..." 
+[GAME] ++ 광장 너머의 쇠창살이 올라가고 성문이 열렸다!
+[GAME] -- 영혼 밑바닥에서 꿈틀대는 무언가가 느껴진다.
+AP CHAMP 죽임 죽임 2 보냄 0 문 열림=true 문제
+AP CHAMP 결말 창 
+AP COIN 창 end 144x126 화면 400x180 넘침={}
+AP COIN 창 ending 120x92 화면 400x180 넘침={}
+AP END p25_champ6S turns=184 taken=450 maxHit=55 dodges=98 trapped=0 events={}
+[GAME] @@ 던전의 1층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+AP START p25_champ7 화면층=1 level=SewerLevel feel=NONE view=8/8 lvl=28 HT=155 +8
+[GAME] @@ 당신은 왕도로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 성문을 지나자 텅 빈 광장이 나타났다. 한가운데에서 누군가가 당신을 기다리고 있다.
+AP CHAMP Astrologer 황실 점성술사 체력 580
+[GAME] -- 황실 점성술사: "기다리고 있었습니다. 점패가 말하더군요. 오늘, 밑바닥에서 올라온 패가 뒤집힌다고." 
+[GAME] ** 뒤따라온 병사들이 궤짝을 쌓아 돌아갈 길을 막았다!
+AP   t21 boss=Astrologer 532+0/580 enemies=0 taken=0 max=0
+[GAME] -- 황실 점성술사: "한 장으로는 당신을 다 읽을 수 없군요. 두 장을 뽑겠습니다." 
+AP   t41 boss=Astrologer 290+58/580 enemies=0 taken=3 max=3
+AP   t61 boss=Astrologer 290+38/580 enemies=0 taken=3 max=3
+AP   t81 boss=Astrologer 176+0/580 enemies=0 taken=3 max=3
+AP   t101 boss=Astrologer 176+0/580 enemies=0 taken=3 max=3
+AP   t121 boss=Astrologer 99+0/580 enemies=0 taken=3 max=3
+AP   t141 boss=Astrologer 99+0/580 enemies=0 taken=3 max=3
+AP   t161 boss=Astrologer 99+0/580 enemies=0 taken=3 max=3
+AP   t181 boss=Astrologer 41+0/580 enemies=0 taken=3 max=3
+AP   t201 boss=Astrologer 41+0/580 enemies=0 taken=3 max=3
+AP   t221 boss=Astrologer 6+0/580 enemies=0 taken=3 max=3
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] -- 황실 점성술사: "마지막 패는 비어 있군요. 이제 당신이 그려 넣을 차례입니다." 
+[GAME] ** 황실 점성술사은(는) 무릎을 꿇었다. 어떻게 할지 정하기 전에는 성문이 열리지 않을 것이다.
+AP CHAMP 이김 224턴 받은 피해 3 가장 큰 3 갇힘 0 피함 69 기술 {0=28, 1=13, 2=12, 3=8, 4=42, 5=22} 체력 1 NEUTRAL 문 잠김=true 층 잠김=false 체력바=false
+[GAME] ** 성문은 아직 열리지 않는다. 무릎을 꿇은 상대를 어떻게 할지 먼저 정해야 한다.
+AP CHAMP 정하기 전 성문: 창 없음 자리 5
+[GAME] @@ 당신은 왕도로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+AP CHAMP 저장 뒤 무릎=true NEUTRAL 왕의 곁에서 미래를 읽는 점성술사입니다. 점패가 틀린 적은 단 한 번도 없었으며, 오늘의 점패에는 당신의 얼굴이 그려져 있었습니다.  점패를 뽑아 그 이름대로 재앙을 일으킵니다. _태양_은 넓게 타오르고, _달_은 가만히 있는 이를 비껴갑니다. _운명의 수레바퀴_가 나오면 표시되지 않은 자리를 찾아야 합니다.  이 상대는 _전투 불능_ 상태입니다. 다가가 공격하면 _죽일지 보내줄지_ 정할 수 있습니다. 정하기 전에는 성문이 열리지 않습니다. 잠김=false
+AP COIN 창 judge 144x95 화면 400x180 넘침={}
+[GAME] -- 황실 점성술사: "이런 패는 처음 봅니다. 미래가 보이지 않는다는 것이 이렇게 기쁜 일일 줄이야." 
+[GAME] 황실 점성술사은(는) 귀환의 주문서를 읽고 성으로 돌아갔다.
+[GAME] ++ 광장 너머의 쇠창살이 올라가고 성문이 열렸다!
+AP CHAMP 보내줌 죽임 2 보냄 1 문 열림=true
+AP CHAMP 결말 창 
+AP COIN 창 end 144x126 화면 400x180 넘침={}
+AP COIN 창 ending 120x118 화면 400x180 넘침={}
+AP END p25_champ7 turns=231 taken=3 maxHit=3 dodges=69 trapped=0 events={}
+[GAME] @@ 던전의 1층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+AP START p25_champ7S 화면층=1 level=SewerLevel feel=NONE view=8/8 lvl=29 HT=160 +8
+[GAME] @@ 당신은 왕도로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 성문을 지나자 텅 빈 광장이 나타났다. 한가운데에서 누군가가 당신을 기다리고 있다.
+AP CHAMP Astrologer 황실 점성술사 체력 725
+[GAME] -- 황실 점성술사: "기다리고 있었습니다. 점패가 말하더군요. 오늘, 밑바닥에서 올라온 패가 뒤집힌다고." 
+[GAME] ** 뒤따라온 병사들이 궤짝을 쌓아 돌아갈 길을 막았다!
+AP   t21 boss=Astrologer 725+0/725 enemies=0 taken=0 max=0
+AP   t41 boss=Astrologer 501+0/725 enemies=0 taken=0 max=0
+AP   t61 boss=Astrologer 448+0/725 enemies=0 taken=0 max=0
+AP   t81 boss=Astrologer 417+0/725 enemies=0 taken=0 max=0
+[GAME] -- 황실 점성술사: "한 장으로는 당신을 다 읽을 수 없군요. 두 장을 뽑겠습니다." 
+AP   t101 boss=Astrologer 282+0/725 enemies=0 taken=4 max=4
+AP   t121 boss=Astrologer 282+0/725 enemies=0 taken=4 max=4
+AP   t141 boss=Astrologer 282+0/725 enemies=0 taken=4 max=4
+AP   t161 boss=Astrologer 282+0/725 enemies=0 taken=4 max=4
+AP   t181 boss=Astrologer 223+0/725 enemies=0 taken=4 max=4
+AP   t201 boss=Astrologer 223+0/725 enemies=0 taken=4 max=4
+AP   t221 boss=Astrologer 223+0/725 enemies=0 taken=4 max=4
+AP   t241 boss=Astrologer 223+0/725 enemies=0 taken=4 max=4
+AP   t261 boss=Astrologer 223+0/725 enemies=0 taken=4 max=4
+AP   t281 boss=Astrologer 199+0/725 enemies=0 taken=4 max=4
+AP   t301 boss=Astrologer 199+0/725 enemies=0 taken=4 max=4
+AP   t321 boss=Astrologer 74+0/725 enemies=0 taken=4 max=4
+AP   t341 boss=Astrologer 74+0/725 enemies=0 taken=4 max=4
+AP   t361 boss=Astrologer 74+0/725 enemies=0 taken=4 max=4
+AP   t381 boss=Astrologer 74+0/725 enemies=0 taken=4 max=4
+[GAME] -- 황실 점성술사: "마지막 패는 비어 있군요. 이제 당신이 그려 넣을 차례입니다." 
+[GAME] ** 황실 점성술사은(는) 무릎을 꿇었다. 어떻게 할지 정하기 전에는 성문이 열리지 않을 것이다.
+AP CHAMP 이김 383턴 받은 피해 4 가장 큰 4 갇힘 0 피함 121 기술 {0=56, 1=33, 2=30, 3=26, 4=33, 5=28} 체력 1 NEUTRAL 문 잠김=true 층 잠김=false 체력바=false
+[GAME] ** 성문은 아직 열리지 않는다. 무릎을 꿇은 상대를 어떻게 할지 먼저 정해야 한다.
+AP CHAMP 정하기 전 성문: 창 없음 자리 5
+[GAME] @@ 당신은 왕도로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+AP CHAMP 저장 뒤 무릎=true NEUTRAL 왕의 곁에서 미래를 읽는 점성술사입니다. 점패가 틀린 적은 단 한 번도 없었으며, 오늘의 점패에는 당신의 얼굴이 그려져 있었습니다.  점패를 뽑아 그 이름대로 재앙을 일으킵니다. _태양_은 넓게 타오르고, _달_은 가만히 있는 이를 비껴갑니다. _운명의 수레바퀴_가 나오면 표시되지 않은 자리를 찾아야 합니다.  이 상대는 _전투 불능_ 상태입니다. 다가가 공격하면 _죽일지 보내줄지_ 정할 수 있습니다. 정하기 전에는 성문이 열리지 않습니다. 잠김=false
+AP COIN 창 judge 144x95 화면 400x180 넘침={}
+[GAME] -- 황실 점성술사: "이런 패는 처음 봅니다. 미래가 보이지 않는다는 것이 이렇게 기쁜 일일 줄이야." 
+[GAME] 황실 점성술사은(는) 귀환의 주문서를 읽고 성으로 돌아갔다.
+[GAME] ++ 광장 너머의 쇠창살이 올라가고 성문이 열렸다!
+AP CHAMP 보내줌 죽임 2 보냄 2 문 열림=true 문제
+AP CHAMP 결말 창 
+AP COIN 창 end 144x126 화면 400x180 넘침={}
+AP COIN 창 ending 120x118 화면 400x180 넘침={}
+[GAME] @@ 배지 해금: 승리! (옌더의 부적 획득)
+[GAME] @@ 배지 해금: 브론즈 챔피언 (1개 이상의 도전을 활성화하고 클리어)
+[GAME] @@ 배지 해금: 점수 경쟁 전문가 (100,000점 이상 획득한 채로 한 판을 끝냄)
+[GAME] @@ 배지 해금: 초보 모험가 (10판 플레이 혹은 1판 승리)
+AP CHAMP 지상 화면까지 감
+AP DONE
