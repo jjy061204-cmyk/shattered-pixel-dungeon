@@ -143,8 +143,10 @@ public class ForcedPact extends ArmorAbility {
 		@Override
 		public boolean act(){
 			if (--left <= 0){
-				target.die( null );
-				if (target.isAlive()) detach();
+				Char body = target;
+				body.die( null );
+				if (body.isAlive()) body.die( null );   //한 번 되살아나는 적(구울 놀)도 계약이 끝나면 완전히 쓰러짐
+				if (body.isAlive()) detach();
 				return true;
 			}
 			spend( TICK );

@@ -161,7 +161,7 @@ public class RosePossession extends AllyBuff {
 			if (Actor.findChar( c ) == null && (Dungeon.level.passable[c] || Dungeon.level.avoid[c])
 					&& (cell == -1 || Dungeon.level.distance( c, Dungeon.hero.pos ) < Dungeon.level.distance( cell, Dungeon.hero.pos ))) cell = c;
 		}
-		if (cell == -1) cell = body.pos;
+		if (cell == -1) cell = body.isAlive() ? Mob.roomNear( Dungeon.level, body.pos ) : body.pos;
 		g.pos = cell;
 		GameScene.add( g );
 		if (ShatteredPixelDungeon.scene() instanceof GameScene && Dungeon.level.heroFOV[cell]){

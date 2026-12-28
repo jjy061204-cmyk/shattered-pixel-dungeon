@@ -281,7 +281,7 @@ public abstract class Actor implements Bundlable {
 			if (!interrupted && !Game.switchingScene()) {
 				float earliest = Float.MAX_VALUE;
 
-				synchronized (Actor.class) {
+				synchronized (Actor.class) { com.watabou.noosa.LockProbe.at( "Actor.class", Actor.class );
 					for (Actor actor : all) {
 
 						//some actors will always go before others if time is equal.
@@ -383,15 +383,22 @@ public abstract class Actor implements Bundlable {
 		}
 	}
 	
-	public static synchronized void remove( Actor actor ) { com.watabou.noosa.LockProbe.at( "Actor.class", com.shatteredpixel.shatteredpixeldungeon.actors.Actor.class );
+	//모드: onRemove(걸린 버프를 모두 걷어 냄 — 이펙트를 지우거나 새로 띄움)는 자물쇠를 쥐지 않고 부름.
+	// 쥔 채로 부르면 그리는 쪽(이펙트 그룹 → Actor)이나 버프를 거는 쪽(Char → Actor)과 서로 기다리며 게임이 멈출 수 있음
+	public static void remove( Actor actor ) {
 		
 		if (actor != null) {
-			all.remove( actor );
-			chars.remove( actor );
+			synchronized (Actor.class) { com.watabou.noosa.LockProbe.at( "Actor.class", Actor.class );
+				all.remove( actor );
+				chars.remove( actor );
+			}
+
 			actor.onRemove();
 
-			if (actor.id > 0) {
-				ids.remove( actor.id );
+			synchronized (Actor.class) { com.watabou.noosa.LockProbe.at( "Actor.class", Actor.class );
+				if (actor.id > 0) {
+					ids.remove( actor.id );
+				}
 			}
 		}
 	}

@@ -3256,7 +3256,9 @@ public class TamerPartner {
 		public boolean act(){
 			if (--left <= 0 && target.isAlive()){
 				if (target.sprite != null) target.sprite.emitter().burst( Speck.factory( Speck.WOOL ), 4 );
-				target.die( null );
+				Char body = target;
+				body.die( null );
+				if (body.isAlive()) body.die( null );   //한 번 되살아나는 몬스터도 시간이 다 되면 사라짐
 				return true;
 			}
 			spend( TICK );

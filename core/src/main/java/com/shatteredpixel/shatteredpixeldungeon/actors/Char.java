@@ -1343,7 +1343,9 @@ public abstract class Char extends Actor {
 		return false;
 	}
 
-	public synchronized boolean add( Buff buff ) { com.watabou.noosa.LockProbe.at( "Char", this );
+	//모드: 버프를 걸고 걷을 때 이 캐릭터의 자물쇠는 목록을 고치는 동안에만 쥠. 쥔 채로 Actor를 부르면
+	// 새 몬스터가 나타나는 차례(Actor → 영웅의 버프를 살핌)와 서로 기다리며 게임이 멈출 수 있음 (덮어쓰는 쪽에도 synchronized를 붙이지 말 것)
+	public boolean add( Buff buff ) {
 
 		//모드: 도박사 전용 상점의 부적 (불·독·마비·냉기)
 		if (this instanceof com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero
@@ -1363,7 +1365,9 @@ public abstract class Char extends Actor {
 			return false; //can't add buffs while frozen and game is loaded
 		}
 
-		buffs.add( buff );
+		synchronized (this) { com.watabou.noosa.LockProbe.at( "Char", this );
+			buffs.add( buff );
+		}
 		if (Actor.chars().contains(this)) Actor.add( buff );
 
 		if (sprite != null && sprite.alive && buff.announced) {
@@ -1385,29 +1389,32 @@ public abstract class Char extends Actor {
 
 	}
 	
-	public synchronized boolean remove( Buff buff ) { com.watabou.noosa.LockProbe.at( "Char", this );
+	public boolean remove( Buff buff ) {
 		
-		buffs.remove( buff );
+		synchronized (this) { com.watabou.noosa.LockProbe.at( "Char", this );
+			buffs.remove( buff );
+		}
 		Actor.remove( buff );
 
 		return true;
 	}
 	
-	public synchronized void remove( Class<? extends Buff> buffClass ) { com.watabou.noosa.LockProbe.at( "Char", this );
+	public void remove( Class<? extends Buff> buffClass ) {
 		for (Buff buff : buffs( buffClass )) {
 			remove( buff );
 		}
 	}
 	
+	//모드: 버프를 걷거나 그림을 다시 입히는 동안에는 이 캐릭터의 자물쇠를 쥐지 않음 (Actor.remove와 같은 까닭)
 	@Override
-	protected synchronized void onRemove() { com.watabou.noosa.LockProbe.at( "Char", this );
-		for (Buff buff : buffs.toArray(new Buff[buffs.size()])) {
+	protected void onRemove() {
+		for (Buff buff : buffs()) {
 			buff.detach();
 		}
 	}
 	
-	public synchronized void updateSpriteState() { com.watabou.noosa.LockProbe.at( "Char", this );
-		for (Buff buff:buffs) {
+	public void updateSpriteState() {
+		for (Buff buff : buffs()) {
 			buff.fx( true );
 		}
 	}

@@ -1,6 +1,0 @@
-cov.exec
-log.txt
-p03_overlap_a_0.png
-p03_overlap_b_0.png
-p03_overlap_t_0.png
-p03_overlap_window_0.png

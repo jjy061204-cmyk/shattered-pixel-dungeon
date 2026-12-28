@@ -1932,7 +1932,7 @@ public abstract class Mob extends Char {
 			for (int n : PathFinder.NEIGHBOURS8){
 				int c = cells.get( i ) + n;
 				if (c < 0 || c >= level.length() || level.solid[c] || level.avoid[c] || cells.contains( c )) continue;
-				if (level.findMob( c ) == null) return c;
+				if (level.findMob( c ) == null && !(level == Dungeon.level && Dungeon.hero != null && Dungeon.hero.pos == c)) return c;
 				cells.add( c );
 			}
 		}

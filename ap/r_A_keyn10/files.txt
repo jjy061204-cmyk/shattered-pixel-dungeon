@@ -1,4 +1,0 @@
-cov.exec
-log.txt
-n10_key_door_0.png
-n10_key_door_1.png

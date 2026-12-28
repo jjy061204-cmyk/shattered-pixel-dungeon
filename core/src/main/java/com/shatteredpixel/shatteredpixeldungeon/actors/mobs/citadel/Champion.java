@@ -415,7 +415,7 @@ public abstract class Champion extends Mob implements ChampionStrike.Struck, Cit
 	}
 
 	@Override
-	public synchronized boolean add( Buff buff ) { return !downed && super.add( buff ); }
+	public boolean add( Buff buff ) { return !downed && super.add( buff ); }
 
 	@Override
 	public boolean isInvulnerable( Class effect ) { return downed && !finished || super.isInvulnerable( effect ); }

@@ -157,7 +157,7 @@ public class RoyalKnight extends Mob implements CitadelSprites.Fallen {
 	}
 
 	@Override
-	public synchronized boolean add( Buff buff ) {
+	public boolean add( Buff buff ) {
 		return !downed && super.add( buff );
 	}
 

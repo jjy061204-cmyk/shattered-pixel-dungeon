@@ -1,2 +1,0 @@
-cov.exec
-log.txt

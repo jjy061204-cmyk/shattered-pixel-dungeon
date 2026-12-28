@@ -1,5 +1,0 @@
-cov.exec
-log.txt
-p01_halls_t_0.png
-p03_halls_t_0.png
-p05_halls_t_0.png
