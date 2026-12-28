@@ -694,6 +694,9 @@ public class VaultBossElemental extends Mob {
 
 		//0,1,2,3 for left,top,right,bottom
 		Point heroPos = Dungeon.level.cellToPoint(Dungeon.hero.pos);
+		//모드: 영웅이 방 밖에 있으면 (동료가 대신 싸우는 동안) 빈칸을 고르는 고리가 끝나지 않음 → 방 안의 가장 가까운 자리로 셈
+		heroPos.x = Math.max( c.x-5, Math.min( c.x+5, heroPos.x ) );
+		heroPos.y = Math.max( c.y-5, Math.min( c.y+5, heroPos.y ) );
 		wallDistances.add(0, heroPos.x - (c.x-6));
 		wallDistances.add(1, heroPos.y - (c.y-6));
 		wallDistances.add(2, (c.x+6) - heroPos.x);

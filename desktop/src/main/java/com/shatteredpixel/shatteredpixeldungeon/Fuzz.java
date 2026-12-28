@@ -60,7 +60,7 @@ public class Fuzz extends AutoPlay {
 		SPDSettings.intro( false ); if (!new File( "ap/save/cold.bin" ).exists()) SPDSettings.language( chance( 12 ) ? Languages.ENGLISH : Languages.KOREAN ); SPDSettings.challenges( 0 );
 		wide = (seed & 3) == 3; cfg.setWindowedMode( wide ? 1200 : 405, wide ? 540 : 900 ); SPDSettings.put( SPDSettings.KEY_FULLSCREEN, false ); SPDSettings.scale( 3 ); SPDSettings.interfaceSize( 0 );
 		cfg.disableAudio( true ); cfg.useVsync( false ); cfg.setForegroundFPS( 0 );
-		new Lwjgl3Application( mode.matches( "mix|pick|brew|stack" ) ? new Mix() : new Fuzz(), cfg );
+		new Lwjgl3Application( mode.matches( "mix|pick|brew|stack|arts" ) ? new Mix() : new Fuzz(), cfg );
 	}
 
 	// ── 기록

@@ -1319,7 +1319,8 @@ public class TamerPartner {
 	}
 
 	//잡을 수 없는 몬스터 (나뉘거나, 숨어 있거나, 동료를 깨우거나 부르는 몬스터)
-	private static final Class<?>[] UNTAMABLE = { Swarm.class, Bee.class, Necromancer.class, Ghoul.class, GhoulGnoll.class, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel.RoyalKnight.class };
+	private static final Class<?>[] UNTAMABLE = { com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.Ratmogrify.TransmogRat.class,   //쥐로 변한 적은 원래 모습을 품고 있어 새로 만들 수 없음
+			Swarm.class, Bee.class, Necromancer.class, Ghoul.class, GhoulGnoll.class, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel.RoyalKnight.class };
 
 	//경험치를 주지 않거나 퀘스트·특수 몬스터라 평소 규칙에선 빠지지만 잡을 수 있는 몬스터
 	//(석상·미믹·망령·피라냐, 움직이지 않던 DM-201, 퀘스트 몬스터. 보스와 움직일 수 없는 퀘스트 몬스터는 제외)

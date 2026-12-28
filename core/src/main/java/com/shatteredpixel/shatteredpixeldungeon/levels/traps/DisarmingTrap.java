@@ -87,7 +87,7 @@ public class DisarmingTrap extends Trap{
 				int tries = 50;
 				do {
 					cell = Dungeon.level.randomRespawnCell( null );
-					if (tries-- < 0 && cell != -1) break;
+					if (tries-- < 0) break;   //모드: 싸우는 동안 빈자리를 내주지 않는 층(성소)에서 고리가 끝나지 않던 것
 
 					PathFinder.buildDistanceMap(pos, Dungeon.level.passable);
 				} while (cell == -1 || PathFinder.distance[cell] < 10 || PathFinder.distance[cell] > 20);
