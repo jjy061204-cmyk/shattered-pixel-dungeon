@@ -413,8 +413,9 @@ public class HeroSprite extends CharSprite {
 	}
 
 	//모드: 영웅 고유 공격 이펙트 (뱀파이어: 은빛 장검 참격, 정령사: 정령빛, 마법 기사: 에테르 참격·형상 기사는 무기별). 영웅 → 대상 방향으로 돌려 그림
+	//주의: synchronized를 붙이지 말 것. 이 그림의 자물쇠를 쥔 채 그룹에 이펙트를 더하면(그룹 자물쇠) 그리는 쪽(그룹 → 그림)과 서로 기다리며 게임이 멈춤. 겹치면 안 되는 부분은 super가 이미 막음
 	@Override
-	public synchronized void attack( int cell, Callback callback ) {
+	public void attack( int cell, Callback callback ) {
 		super.attack( cell, callback );
 		if (callback != null && ch == Dungeon.hero) ((Hero) ch).hold();
 		//테이머는 캡슐로 내리치는 동작 안에 번쩍임이 그려져 있어 따로 덧그리지 않음

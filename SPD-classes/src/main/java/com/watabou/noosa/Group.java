@@ -42,7 +42,7 @@ public class Group extends Gizmo {
 	}
 	
 	@Override
-	public synchronized void destroy() {
+	public synchronized void destroy() { com.watabou.noosa.LockProbe.group( this );
 		super.destroy();
 		for (int i=0; i < length; i++) {
 			Gizmo g = members.get( i );
@@ -59,7 +59,7 @@ public class Group extends Gizmo {
 	}
 	
 	@Override
-	public synchronized void update() {
+	public synchronized void update() { com.watabou.noosa.LockProbe.group( this );
 		for (int i=0; i < length; i++) {
 			Gizmo g = members.get( i );
 			if (g != null && g.exists && g.active) {
@@ -69,7 +69,7 @@ public class Group extends Gizmo {
 	}
 	
 	@Override
-	public synchronized void draw() {
+	public synchronized void draw() { com.watabou.noosa.LockProbe.group( this );
 		for (int i=0; i < length; i++) {
 			Gizmo g = members.get( i );
 			if (g != null && g.exists && g.isVisible()) {
@@ -79,7 +79,7 @@ public class Group extends Gizmo {
 	}
 	
 	@Override
-	public synchronized void kill() {
+	public synchronized void kill() { com.watabou.noosa.LockProbe.group( this );
 		// A killed group keeps all its members,
 		// but they get killed too
 		for (int i=0; i < length; i++) {
@@ -93,15 +93,15 @@ public class Group extends Gizmo {
 	}
 	
 	//모드: 바깥 패키지에서 자식을 하나씩 훑을 때 (마스터 비단 창의 단추 바꾸기)
-	public synchronized Gizmo member( int i ) {
+	public synchronized Gizmo member( int i ) { com.watabou.noosa.LockProbe.group( this );
 		return members.get( i );
 	}
 
-	public synchronized int indexOf( Gizmo g ) {
+	public synchronized int indexOf( Gizmo g ) { com.watabou.noosa.LockProbe.group( this );
 		return members.indexOf( g );
 	}
 	
-	public synchronized Gizmo add( Gizmo g ) {
+	public synchronized Gizmo add( Gizmo g ) { com.watabou.noosa.LockProbe.group( this );
 		
 		if (g.parent == this) {
 			return g;
@@ -126,7 +126,7 @@ public class Group extends Gizmo {
 		return g;
 	}
 	
-	public synchronized Gizmo addToFront( Gizmo g){
+	public synchronized Gizmo addToFront( Gizmo g){ com.watabou.noosa.LockProbe.group( this );
 
 		if (g.parent == this) {
 			return g;
@@ -156,7 +156,7 @@ public class Group extends Gizmo {
 		return g;
 	}
 	
-	public synchronized Gizmo addToBack( Gizmo g ) {
+	public synchronized Gizmo addToBack( Gizmo g ) { com.watabou.noosa.LockProbe.group( this );
 		
 		if (g.parent == this) {
 			sendToBack( g );
@@ -179,7 +179,7 @@ public class Group extends Gizmo {
 		return g;
 	}
 	
-	public synchronized Gizmo recycle( Class<? extends Gizmo> c ) {
+	public synchronized Gizmo recycle( Class<? extends Gizmo> c ) { com.watabou.noosa.LockProbe.group( this );
 
 		Gizmo g = getFirstAvailable( c );
 		if (g != null) {
@@ -210,7 +210,7 @@ public class Group extends Gizmo {
 		releaseBuffers();
 	}
 
-	public synchronized void releaseBuffers() {
+	public synchronized void releaseBuffers() { com.watabou.noosa.LockProbe.group( this );
 		for (int i=0; i < length; i++) {
 			Gizmo g = members.get( i );
 			if (g instanceof Image)      ((Image) g).releaseBuffer();
@@ -218,7 +218,7 @@ public class Group extends Gizmo {
 		}
 	}
 
-	public synchronized Gizmo erase( Gizmo g ) {
+	public synchronized Gizmo erase( Gizmo g ) { com.watabou.noosa.LockProbe.group( this );
 		int index = members.indexOf( g );
 
 		if (index != -1) {
@@ -231,7 +231,7 @@ public class Group extends Gizmo {
 	}
 	
 	// Real removal
-	public synchronized Gizmo remove( Gizmo g ) {
+	public synchronized Gizmo remove( Gizmo g ) { com.watabou.noosa.LockProbe.group( this );
 		if (members.remove( g )) {
 			length--;
 			g.parent = null;
@@ -241,7 +241,7 @@ public class Group extends Gizmo {
 		}
 	}
 	
-	public synchronized Gizmo replace( Gizmo oldOne, Gizmo newOne ) {
+	public synchronized Gizmo replace( Gizmo oldOne, Gizmo newOne ) { com.watabou.noosa.LockProbe.group( this );
 		int index = members.indexOf( oldOne );
 		if (index != -1) {
 			members.set( index, newOne );
@@ -253,7 +253,7 @@ public class Group extends Gizmo {
 		}
 	}
 	
-	public synchronized Gizmo getFirstAvailable( Class<? extends Gizmo> c ) {
+	public synchronized Gizmo getFirstAvailable( Class<? extends Gizmo> c ) { com.watabou.noosa.LockProbe.group( this );
 		
 		for (int i=0; i < length; i++) {
 			Gizmo g = members.get( i );
@@ -265,7 +265,7 @@ public class Group extends Gizmo {
 		return null;
 	}
 	
-	public synchronized int countLiving() {
+	public synchronized int countLiving() { com.watabou.noosa.LockProbe.group( this );
 		
 		int count = 0;
 		
@@ -279,7 +279,7 @@ public class Group extends Gizmo {
 		return count;
 	}
 	
-	public synchronized int countDead() {
+	public synchronized int countDead() { com.watabou.noosa.LockProbe.group( this );
 		
 		int count = 0;
 		
@@ -293,7 +293,7 @@ public class Group extends Gizmo {
 		return count;
 	}
 	
-	public synchronized Gizmo random() {
+	public synchronized Gizmo random() { com.watabou.noosa.LockProbe.group( this );
 		if (length > 0) {
 			return members.get( Random.Int(length) );
 		} else {
@@ -301,7 +301,7 @@ public class Group extends Gizmo {
 		}
 	}
 	
-	public synchronized void clear() {
+	public synchronized void clear() { com.watabou.noosa.LockProbe.group( this );
 		if (length == 0) return;
 		for (int i=0; i < length; i++) {
 			Gizmo g = members.get( i );
@@ -313,7 +313,7 @@ public class Group extends Gizmo {
 		length = 0;
 	}
 	
-	public synchronized Gizmo bringToFront( Gizmo g ) {
+	public synchronized Gizmo bringToFront( Gizmo g ) { com.watabou.noosa.LockProbe.group( this );
 		if (members.contains( g )) {
 			members.remove( g );
 			members.add( g );
@@ -323,7 +323,7 @@ public class Group extends Gizmo {
 		}
 	}
 	
-	public synchronized Gizmo sendToBack( Gizmo g ) {
+	public synchronized Gizmo sendToBack( Gizmo g ) { com.watabou.noosa.LockProbe.group( this );
 		if (members.contains( g )) {
 			members.remove( g );
 			members.add( 0, g );
@@ -333,7 +333,7 @@ public class Group extends Gizmo {
 		}
 	}
 
-	public synchronized void sort(Comparator c){
+	public synchronized void sort(Comparator c){ com.watabou.noosa.LockProbe.group( this );
 		//only sort if we aren't already sorted
 		for (int i=0; i < length-1; i++) {
 			if (c.compare(members.get(i), members.get(i+1)) > 0) {

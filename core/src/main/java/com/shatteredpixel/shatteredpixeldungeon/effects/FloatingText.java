@@ -220,7 +220,7 @@ public class FloatingText extends RenderedTextBlock {
 	@Override
 	public void kill() {
 		if (key != -1) {
-			synchronized (stacks) {
+			synchronized (stacks) { com.watabou.noosa.LockProbe.at( "FloatingText.stacks", stacks );
 				stacks.get(key).remove(this);
 			}
 			key = -1;
@@ -306,7 +306,7 @@ public class FloatingText extends RenderedTextBlock {
 	
 	private static void push( FloatingText txt, int key ) {
 		
-		synchronized (stacks) {
+		synchronized (stacks) { com.watabou.noosa.LockProbe.at( "FloatingText.stacks", stacks );
 			txt.key = key;
 			
 			ArrayList<FloatingText> stack = stacks.get(key);

@@ -205,7 +205,7 @@ public class CrimsonCrown extends ArmorAbility {
 		}
 
 		//게임 진행과 화면 그리기가 동시에 부르면 왕관이 두 개 생길 수 있어 한 번에 하나만
-		public static synchronized void ensureFx( CharSprite s ){
+		public static synchronized void ensureFx( CharSprite s ){ com.watabou.noosa.LockProbe.at( "Crown.class", Crown.class );
 			if (s == null || s.ch == null || s.parent == null) return;
 			Crown c = s.ch.buff( Crown.class );
 			if (c == null) return;

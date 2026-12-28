@@ -89,7 +89,7 @@ public class TargetedCell extends Image implements Bundlable {
 		alpha(1f);
 		scale.set(1f);
 
-		synchronized (cells) {
+		synchronized (cells) { com.watabou.noosa.LockProbe.at( "TargetedCell.cells", cells );
 			cells.put(pos, this);
 		}
 	}
@@ -105,7 +105,7 @@ public class TargetedCell extends Image implements Bundlable {
 			scale.set( (float)Math.pow(alpha, 0.33f) );
 		} else {
 			time = 0;
-			synchronized (cells) {
+			synchronized (cells) { com.watabou.noosa.LockProbe.at( "TargetedCell.cells", cells );
 				cells.remove(pos);
 			}
 			killAndErase();
@@ -114,7 +114,7 @@ public class TargetedCell extends Image implements Bundlable {
 
 	//모드: 겨누던 공격이 거두어졌을 때 바닥의 표시도 함께 지움
 	public static void clear(){
-		synchronized (cells){
+		synchronized (cells){ com.watabou.noosa.LockProbe.at( "TargetedCell.cells", cells );
 			for (TargetedCell c : cells.valueList()){
 				c.time = 0;
 			}
@@ -122,7 +122,7 @@ public class TargetedCell extends Image implements Bundlable {
 	}
 
 	public static void fixTime(float min){
-		synchronized (cells){
+		synchronized (cells){ com.watabou.noosa.LockProbe.at( "TargetedCell.cells", cells );
 			for (TargetedCell c : cells.valueList()){
 				c.time -= min;
 			}

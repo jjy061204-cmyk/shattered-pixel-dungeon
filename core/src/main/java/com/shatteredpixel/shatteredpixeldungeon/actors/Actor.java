@@ -165,7 +165,7 @@ public abstract class Actor implements Bundlable {
 	}
 
 	//모드: 게임이 훑는 차례 그대로의 행위자들 (같은 때에 움직이는 몹 가운데 누가 먼저인지 — 예지의 부적)
-	public static synchronized java.util.ArrayList<Actor> inOrder(){
+	public static synchronized java.util.ArrayList<Actor> inOrder(){ com.watabou.noosa.LockProbe.at( "Actor.class", com.shatteredpixel.shatteredpixeldungeon.actors.Actor.class );
 		return new java.util.ArrayList<>( all );
 	}
 
@@ -178,7 +178,7 @@ public abstract class Actor implements Bundlable {
 		return now;
 	}
 	
-	public static synchronized void clear() {
+	public static synchronized void clear() { com.watabou.noosa.LockProbe.at( "Actor.class", com.shatteredpixel.shatteredpixeldungeon.actors.Actor.class );
 		
 		now = 0;
 
@@ -188,7 +188,7 @@ public abstract class Actor implements Bundlable {
 		ids.clear();
 	}
 
-	public static synchronized void fixTime() {
+	public static synchronized void fixTime() { com.watabou.noosa.LockProbe.at( "Actor.class", com.shatteredpixel.shatteredpixeldungeon.actors.Actor.class );
 		
 		if (all.isEmpty()) return;
 		
@@ -362,7 +362,7 @@ public abstract class Actor implements Bundlable {
 		add( actor, now + Math.max(delay, 0) );
 	}
 	
-	private static synchronized void add( Actor actor, float time ) {
+	private static synchronized void add( Actor actor, float time ) { com.watabou.noosa.LockProbe.at( "Actor.class", com.shatteredpixel.shatteredpixeldungeon.actors.Actor.class );
 		
 		if (all.contains( actor )) {
 			return;
@@ -383,7 +383,7 @@ public abstract class Actor implements Bundlable {
 		}
 	}
 	
-	public static synchronized void remove( Actor actor ) {
+	public static synchronized void remove( Actor actor ) { com.watabou.noosa.LockProbe.at( "Actor.class", com.shatteredpixel.shatteredpixeldungeon.actors.Actor.class );
 		
 		if (actor != null) {
 			all.remove( actor );
@@ -405,7 +405,7 @@ public abstract class Actor implements Bundlable {
 		}
 	}
 	
-	public static synchronized Char findChar( int pos ) {
+	public static synchronized Char findChar( int pos ) { com.watabou.noosa.LockProbe.at( "Actor.class", com.shatteredpixel.shatteredpixeldungeon.actors.Actor.class );
 		for (Char ch : chars){
 			if (ch.pos == pos)
 				return ch;
@@ -413,13 +413,13 @@ public abstract class Actor implements Bundlable {
 		return null;
 	}
 
-	public static synchronized Actor findById( int id ) {
+	public static synchronized Actor findById( int id ) { com.watabou.noosa.LockProbe.at( "Actor.class", com.shatteredpixel.shatteredpixeldungeon.actors.Actor.class );
 		return ids.get( id );
 	}
 
-	public static synchronized HashSet<Actor> all() {
+	public static synchronized HashSet<Actor> all() { com.watabou.noosa.LockProbe.at( "Actor.class", com.shatteredpixel.shatteredpixeldungeon.actors.Actor.class );
 		return new HashSet<>(all);
 	}
 
-	public static synchronized HashSet<Char> chars() { return new HashSet<>(chars); }
+	public static synchronized HashSet<Char> chars() { com.watabou.noosa.LockProbe.at( "Actor.class", com.shatteredpixel.shatteredpixeldungeon.actors.Actor.class ); return new HashSet<>(chars); }
 }

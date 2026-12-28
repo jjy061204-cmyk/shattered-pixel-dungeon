@@ -514,7 +514,7 @@ public class CharSprite extends MovieClip implements Tweener.Listener, MovieClip
 		if (state == State.PARALYSED){
 			paused = true;
 		} else {
-			synchronized (State.class) {
+			synchronized (State.class) { com.watabou.noosa.LockProbe.at( "State.class", State.class );
 				stateRemovals.remove(state);
 				stateAdditions.add(state);
 			}
@@ -623,7 +623,7 @@ public class CharSprite extends MovieClip implements Tweener.Listener, MovieClip
 		if (state == State.PARALYSED){
 			paused = false;
 		} else {
-			synchronized (State.class) {
+			synchronized (State.class) { com.watabou.noosa.LockProbe.at( "State.class", State.class );
 				stateAdditions.remove(state);
 				stateRemovals.add(state);
 			}
@@ -727,7 +727,7 @@ public class CharSprite extends MovieClip implements Tweener.Listener, MovieClip
 	}
 	
 	@Override
-	public void update() {
+	public void update() { com.watabou.noosa.LockProbe.at( "Sprite", this );
 		if (paused && ch != null && curAnim != null && !curAnim.looped && !finished){
 			//모드: 끝났다고 먼저 적고 알림. 알린 뒤에 적으면, 그사이 다음 차례가 시작한 새 동작까지 '끝남'이 되어 그 차례가 영영 끝나지 않는 수가 있었음
 			synchronized (this) {
@@ -743,7 +743,7 @@ public class CharSprite extends MovieClip implements Tweener.Listener, MovieClip
 			resetColor();
 		}
 
-		synchronized (State.class) {
+		synchronized (State.class) { com.watabou.noosa.LockProbe.at( "State.class", State.class );
 			for (State s : stateAdditions) {
 				processStateAddition(s);
 			}
@@ -798,7 +798,7 @@ public class CharSprite extends MovieClip implements Tweener.Listener, MovieClip
 		} else {
 			hideSleep();
 		}
-		synchronized (EmoIcon.class) {
+		synchronized (EmoIcon.class) { com.watabou.noosa.LockProbe.at( "EmoIcon.class", EmoIcon.class );
 			if (emo != null && emo.alive) {
 				emo.visible = visible;
 			}
@@ -820,7 +820,7 @@ public class CharSprite extends MovieClip implements Tweener.Listener, MovieClip
 	}
 	
 	public void showSleep() {
-		synchronized (EmoIcon.class) {
+		synchronized (EmoIcon.class) { com.watabou.noosa.LockProbe.at( "EmoIcon.class", EmoIcon.class );
 			if (!(emo instanceof EmoIcon.Sleep)) {
 				if (emo != null) {
 					emo.killAndErase();
@@ -833,7 +833,7 @@ public class CharSprite extends MovieClip implements Tweener.Listener, MovieClip
 	}
 	
 	public void hideSleep() {
-		synchronized (EmoIcon.class) {
+		synchronized (EmoIcon.class) { com.watabou.noosa.LockProbe.at( "EmoIcon.class", EmoIcon.class );
 			if (emo instanceof EmoIcon.Sleep) {
 				emo.killAndErase();
 				emo = null;
@@ -842,7 +842,7 @@ public class CharSprite extends MovieClip implements Tweener.Listener, MovieClip
 	}
 	
 	public void showAlert() {
-		synchronized (EmoIcon.class) {
+		synchronized (EmoIcon.class) { com.watabou.noosa.LockProbe.at( "EmoIcon.class", EmoIcon.class );
 			if (!(emo instanceof EmoIcon.Alert)) {
 				if (emo != null) {
 					emo.killAndErase();
@@ -854,7 +854,7 @@ public class CharSprite extends MovieClip implements Tweener.Listener, MovieClip
 	}
 	
 	public void hideAlert() {
-		synchronized (EmoIcon.class) {
+		synchronized (EmoIcon.class) { com.watabou.noosa.LockProbe.at( "EmoIcon.class", EmoIcon.class );
 			if (emo instanceof EmoIcon.Alert) {
 				emo.killAndErase();
 				emo = null;
@@ -863,7 +863,7 @@ public class CharSprite extends MovieClip implements Tweener.Listener, MovieClip
 	}
 
 	public void showInvestigate() {
-		synchronized (EmoIcon.class) {
+		synchronized (EmoIcon.class) { com.watabou.noosa.LockProbe.at( "EmoIcon.class", EmoIcon.class );
 			if (!(emo instanceof EmoIcon.Investigate)) {
 				if (emo != null) {
 					emo.killAndErase();
@@ -875,7 +875,7 @@ public class CharSprite extends MovieClip implements Tweener.Listener, MovieClip
 	}
 
 	public void hideInvestigate() {
-		synchronized (EmoIcon.class) {
+		synchronized (EmoIcon.class) { com.watabou.noosa.LockProbe.at( "EmoIcon.class", EmoIcon.class );
 			if (emo instanceof EmoIcon.Investigate) {
 				emo.killAndErase();
 				emo = null;
@@ -884,7 +884,7 @@ public class CharSprite extends MovieClip implements Tweener.Listener, MovieClip
 	}
 	
 	public void showLost() {
-		synchronized (EmoIcon.class) {
+		synchronized (EmoIcon.class) { com.watabou.noosa.LockProbe.at( "EmoIcon.class", EmoIcon.class );
 			if (!(emo instanceof EmoIcon.Lost)) {
 				if (emo != null) {
 					emo.killAndErase();
@@ -896,7 +896,7 @@ public class CharSprite extends MovieClip implements Tweener.Listener, MovieClip
 	}
 	
 	public void hideLost() {
-		synchronized (EmoIcon.class) {
+		synchronized (EmoIcon.class) { com.watabou.noosa.LockProbe.at( "EmoIcon.class", EmoIcon.class );
 			if (emo instanceof EmoIcon.Lost) {
 				emo.killAndErase();
 				emo = null;
@@ -905,7 +905,7 @@ public class CharSprite extends MovieClip implements Tweener.Listener, MovieClip
 	}
 
 	public void hideEmo(){
-		synchronized (EmoIcon.class) {
+		synchronized (EmoIcon.class) { com.watabou.noosa.LockProbe.at( "EmoIcon.class", EmoIcon.class );
 			if (emo != null) {
 				emo.killAndErase();
 				emo = null;

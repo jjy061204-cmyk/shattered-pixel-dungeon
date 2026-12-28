@@ -86,7 +86,7 @@ public class ActionIndicator extends Tag {
 	public void update() {
 		super.update();
 
-		synchronized (ActionIndicator.class) {
+		synchronized (ActionIndicator.class) { com.watabou.noosa.LockProbe.at( "ActionIndicator.class", ActionIndicator.class );
 			if (!visible && action != null) {
 				visible = true;
 				needsRefresh = true;
@@ -160,7 +160,7 @@ public class ActionIndicator extends Tag {
 	}
 
 	public static void setAction(Action action){
-		synchronized (ActionIndicator.class) {
+		synchronized (ActionIndicator.class) { com.watabou.noosa.LockProbe.at( "ActionIndicator.class", ActionIndicator.class );
 			ActionIndicator.action = action;
 			refresh();
 		}
@@ -171,7 +171,7 @@ public class ActionIndicator extends Tag {
 	}
 
 	public static void clearAction(Action action){
-		synchronized (ActionIndicator.class) {
+		synchronized (ActionIndicator.class) { com.watabou.noosa.LockProbe.at( "ActionIndicator.class", ActionIndicator.class );
 			if (action == null || ActionIndicator.action == action) {
 				ActionIndicator.action = null;
 			}
@@ -179,7 +179,7 @@ public class ActionIndicator extends Tag {
 	}
 
 	public static void refresh(){
-		synchronized (ActionIndicator.class) {
+		synchronized (ActionIndicator.class) { com.watabou.noosa.LockProbe.at( "ActionIndicator.class", ActionIndicator.class );
 			if (instance != null) {
 				instance.needsRefresh = true;
 			}

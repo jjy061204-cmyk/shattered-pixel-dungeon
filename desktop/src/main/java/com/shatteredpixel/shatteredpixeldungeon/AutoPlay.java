@@ -138,7 +138,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 	}
 
 	@Override public void create(){
-		super.create();
+		super.create(); probe();
 		Thread.setDefaultUncaughtExceptionHandler( new Thread.UncaughtExceptionHandler(){
 			public void uncaughtException( Thread t, Throwable e ){ log( "CRASH in " + cur() + " 마지막 창 " + vHow ); e.printStackTrace( System.out ); System.out.flush(); AutoPlay.stop( 3 ); }
 		} );
@@ -264,7 +264,17 @@ public class AutoPlay extends ShatteredPixelDungeon {
 	}
 
 	//밟은 코드 기록(JaCoCo)이 켜져 있으면 적어 두고 끝냄 — 봇은 halt로 끝나 저절로 적히지 않음
-	static void stop( int code ){ try { Object g = Class.forName( "org.jacoco.agent.rt.RT" ).getMethod( "getAgent" ).invoke( null ); Class.forName( "org.jacoco.agent.rt.IAgent" ).getMethod( "dump", boolean.class ).invoke( g, false ); } catch (Throwable t){ } Runtime.getRuntime().halt( code ); }
+	//교착 위험: 그리는 스레드와 차례 스레드가 자물쇠를 서로 거꾸로 잡는 짝 (LockProbe — runfz.sh가 끼워 넣음)
+	static void probe(){ try { final Thread draw = Thread.currentThread(); final Object stacks, state = Class.forName( "com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite$State" ); Field sf = com.shatteredpixel.shatteredpixeldungeon.effects.FloatingText.class.getDeclaredField( "stacks" ); sf.setAccessible( true ); stacks = sf.get( null ); final Field gs = GameScene.class.getDeclaredField( "scene" ); gs.setAccessible( true ); final ArrayList<Field> gf = new ArrayList<>(); for (Field f : GameScene.class.getDeclaredFields()) if (com.watabou.noosa.Group.class.isAssignableFrom( f.getType() ) && !java.lang.reflect.Modifier.isStatic( f.getModifiers() )){ f.setAccessible( true ); gf.add( f ); }
+		final Class wings = com.shatteredpixel.shatteredpixeldungeon.actors.buffs.BloodWings.class, crown = Class.forName( "com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.vampire.CrimsonCrown$Crown" );
+		com.watabou.noosa.LockProbe.src = new com.watabou.noosa.LockProbe.Source(){
+			public int who(){ Thread t = Thread.currentThread(); return t == draw ? 0 : t.getName().contains( "Actor" ) ? 1 : -1; }
+			public String group( Object g ){ try { Object s = gs.get( null ); if (g == s) return "scene"; if (s != null) for (Field f : gf) if (f.get( s ) == g) return f.getName(); } catch (Throwable t){ } return "그룹 " + g.getClass().getName().replaceAll( ".*\\.", "" ); }
+			public void held( ArrayList<String> out, Object self ){ try { Object s = gs.get( null ); if (s != null){ if (Thread.holdsLock( s )) out.add( "scene" ); for (Field f : gf){ Object g = f.get( s ); if (g != null && Thread.holdsLock( g )) out.add( f.getName() ); } } } catch (Throwable t){ }
+				if (Thread.holdsLock( Actor.class )) out.add( "Actor.class" ); if (Thread.holdsLock( wings )) out.add( "BloodWings.class" ); if (Thread.holdsLock( crown )) out.add( "Crown.class" ); if (Thread.holdsLock( com.shatteredpixel.shatteredpixeldungeon.effects.EmoIcon.class )) out.add( "EmoIcon.class" ); if (Thread.holdsLock( state )) out.add( "State.class" ); if (Thread.holdsLock( com.shatteredpixel.shatteredpixeldungeon.effects.TargetedCell.cells )) out.add( "TargetedCell.cells" ); if (Thread.holdsLock( stacks )) out.add( "FloatingText.stacks" ); if (Thread.holdsLock( com.shatteredpixel.shatteredpixeldungeon.ui.ActionIndicator.class )) out.add( "ActionIndicator.class" );
+				Hero h = Dungeon.hero; boolean c = false, p = false; if (h != null){ c = Thread.holdsLock( h ); p = h.sprite != null && Thread.holdsLock( h.sprite ); } if (Dungeon.level != null) try { for (com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob m : Dungeon.level.mobs){ if (!c && Thread.holdsLock( m )) c = true; if (!p && m.sprite != null && Thread.holdsLock( m.sprite )) p = true; } } catch (Throwable t){ } if (c) out.add( "Char" ); if (p) out.add( "Sprite" ); } }; } catch (Throwable t){ log( "자물쇠 살핌 없음 " + t ); } }
+	static void probed(){ try { for (String r : com.watabou.noosa.LockProbe.report()) System.out.println( "AP BUG 교착 위험 | " + r ); System.out.flush(); } catch (Throwable t){ } }
+	static void stop( int code ){ probed(); try { Object g = Class.forName( "org.jacoco.agent.rt.RT" ).getMethod( "getAgent" ).invoke( null ); Class.forName( "org.jacoco.agent.rt.IAgent" ).getMethod( "dump", boolean.class ).invoke( g, false ); } catch (Throwable t){ } Runtime.getRuntime().halt( code ); }
 	void finishAll(){ log( "DONE" ); System.out.flush(); AutoPlay.stop( 0 ); }
 
 	void next(){

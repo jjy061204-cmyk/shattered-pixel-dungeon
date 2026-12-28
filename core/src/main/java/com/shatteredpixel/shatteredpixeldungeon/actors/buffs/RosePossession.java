@@ -140,7 +140,9 @@ public class RosePossession extends AllyBuff {
 		DriedRose.GhostHero g = ghost;
 		ghost = null;
 		super.detach();
-		body.alignment = Char.Alignment.ENEMY;
+		//깃든 동안 타락시켰다면 (다른 아군 버프가 걸려 있다면) 그대로 아군
+		boolean stays = !body.buffs( AllyBuff.class ).isEmpty();
+		if (!stays) body.alignment = Char.Alignment.ENEMY;
 		if (wander != null){
 			boolean was = body.state == body.WANDERING;
 			body.WANDERING = wander;
@@ -149,7 +151,7 @@ public class RosePossession extends AllyBuff {
 		body.clearEnemy();
 		forget( body );
 		if (g != null) release( g, body );
-		if (body.isAlive() && Dungeon.hero != null && Dungeon.hero.isAlive() && Dungeon.level.distance( body.pos, Dungeon.hero.pos ) <= 8) body.aggro( Dungeon.hero );
+		if (!stays && body.isAlive() && Dungeon.hero != null && Dungeon.hero.isAlive() && Dungeon.level.distance( body.pos, Dungeon.hero.pos ) <= 8) body.aggro( Dungeon.hero );
 	}
 
 	private static void release( DriedRose.GhostHero g, Mob body ){

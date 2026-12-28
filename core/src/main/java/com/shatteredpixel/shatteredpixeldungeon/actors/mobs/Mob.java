@@ -1925,7 +1925,7 @@ public abstract class Mob extends Char {
 	}
 
 	//걸어서 닿는 가장 가까운 빈칸. 없으면 그 자리
-	private static int roomNear( Level level, int pos ){
+	public static int roomNear( Level level, int pos ){
 		ArrayList<Integer> cells = new ArrayList<>();
 		cells.add( pos );
 		for (int i = 0; i < cells.size() && i < 200; i++){

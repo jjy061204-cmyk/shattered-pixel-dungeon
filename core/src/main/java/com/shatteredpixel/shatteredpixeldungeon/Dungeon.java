@@ -579,6 +579,8 @@ public class Dungeon {
 						break;
 					}
 				}
+				//모드: 곁이 꽉 찼으면 (양 떼 등) 조금 더 떨어진 빈칸으로
+				if (m.pos == hero.pos) m.pos = Mob.roomNear( level, hero.pos );
 			}
 		}
 		

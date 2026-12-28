@@ -263,7 +263,7 @@ public class Blandfruit extends Food {
 			Seed seed = (Seed) ingredients.get(1);
 			
 			if (fruit.quantity() >= 1 && fruit.potionAttrib == null
-				&& seed.quantity() >= 1){
+				&& seed.quantity() >= 1 && Potion.SeedToPotion.types.containsKey(seed.getClass())){
 
 				return true;
 			}

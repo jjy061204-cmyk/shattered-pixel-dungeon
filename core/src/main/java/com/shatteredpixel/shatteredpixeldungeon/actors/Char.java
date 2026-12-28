@@ -1306,13 +1306,13 @@ public abstract class Char extends Actor {
 		super.spend( time / timeScale );
 	}
 	
-	public synchronized LinkedHashSet<Buff> buffs() {
+	public synchronized LinkedHashSet<Buff> buffs() { com.watabou.noosa.LockProbe.at( "Char", this );
 		return new LinkedHashSet<>(buffs);
 	}
 	
 	@SuppressWarnings("unchecked")
 	//returns all buffs assignable from the given buff class
-	public synchronized <T extends Buff> HashSet<T> buffs( Class<T> c ) {
+	public synchronized <T extends Buff> HashSet<T> buffs( Class<T> c ) { com.watabou.noosa.LockProbe.at( "Char", this );
 		HashSet<T> filtered = new HashSet<>();
 		for (Buff b : buffs) {
 			if (c.isInstance( b )) {
@@ -1324,7 +1324,7 @@ public abstract class Char extends Actor {
 
 	@SuppressWarnings("unchecked")
 	//returns an instance of the specific buff class, if it exists. Not just assignable
-	public synchronized  <T extends Buff> T buff( Class<T> c ) {
+	public synchronized  <T extends Buff> T buff( Class<T> c ) { com.watabou.noosa.LockProbe.at( "Char", this );
 		for (Buff b : buffs) {
 			if (b.getClass() == c) {
 				return (T)b;
@@ -1333,7 +1333,7 @@ public abstract class Char extends Actor {
 		return null;
 	}
 
-	public synchronized boolean isCharmedBy( Char ch ) {
+	public synchronized boolean isCharmedBy( Char ch ) { com.watabou.noosa.LockProbe.at( "Char", this );
 		int chID = ch.id();
 		for (Buff b : buffs) {
 			if (b instanceof Charm && ((Charm)b).object == chID) {
@@ -1343,7 +1343,7 @@ public abstract class Char extends Actor {
 		return false;
 	}
 
-	public synchronized boolean add( Buff buff ) {
+	public synchronized boolean add( Buff buff ) { com.watabou.noosa.LockProbe.at( "Char", this );
 
 		//모드: 도박사 전용 상점의 부적 (불·독·마비·냉기)
 		if (this instanceof com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero
@@ -1385,7 +1385,7 @@ public abstract class Char extends Actor {
 
 	}
 	
-	public synchronized boolean remove( Buff buff ) {
+	public synchronized boolean remove( Buff buff ) { com.watabou.noosa.LockProbe.at( "Char", this );
 		
 		buffs.remove( buff );
 		Actor.remove( buff );
@@ -1393,20 +1393,20 @@ public abstract class Char extends Actor {
 		return true;
 	}
 	
-	public synchronized void remove( Class<? extends Buff> buffClass ) {
+	public synchronized void remove( Class<? extends Buff> buffClass ) { com.watabou.noosa.LockProbe.at( "Char", this );
 		for (Buff buff : buffs( buffClass )) {
 			remove( buff );
 		}
 	}
 	
 	@Override
-	protected synchronized void onRemove() {
+	protected synchronized void onRemove() { com.watabou.noosa.LockProbe.at( "Char", this );
 		for (Buff buff : buffs.toArray(new Buff[buffs.size()])) {
 			buff.detach();
 		}
 	}
 	
-	public synchronized void updateSpriteState() {
+	public synchronized void updateSpriteState() { com.watabou.noosa.LockProbe.at( "Char", this );
 		for (Buff buff:buffs) {
 			buff.fx( true );
 		}
