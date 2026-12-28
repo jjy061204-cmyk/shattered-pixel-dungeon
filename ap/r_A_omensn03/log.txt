@@ -1,0 +1,45 @@
+[Controllers] added manager for application, 1 managers active
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] @@ 던전의 3층으로 돌아왔다.
+[GAME] ** 이 층은 유난히 넓은 것 같다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신의 팔찌가 완전히 충전되었다!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 초보 탐험가 (6레벨 도달)
+AP START n03_omens SewerLevel 도전=0
+[GAME] @@ 배지 해금: 초보 몬스터 사냥꾼 (한 판에 적 10마리 처치)
+AP CHECK 좋음 부적: 공격 예지 맞은 것 29 틀린 것 0 (맞음 16·빗나감 13)
+AP OMEN | 드워프 수도승@1,4→0,4
+AP OMEN | 드워프 수도승@0,4→-1,4
+AP OMEN | 드워프 수도승@-1,4→-2,3 | 하수구 게@1,-4→-1,-4 | 하수구 뱀@3,1→2,1
+AP OMEN | 드워프 수도승@-2,3→-3,2 | 하수구 게@-1,-4→-3,-2 | 하수구 뱀@2,1→1,1
+AP OMEN | 드워프 수도승@-3,2→-4,1 | 하수구 게@-3,-2→-4,-1 맞음 | 하수구 뱀@1,1→0,1
+AP OMEN | 드워프 수도승@-4,1 빗나감 | 하수구 게@-4,-1 맞음 | 하수구 뱀@0,1→-1,1
+[GAME] ++ 가이드북이 당신에게 조언할 게 있습니다! 오른쪽 위에 있는 빛나는 일지 버튼을 눌러 읽어 보세요.
+AP OMEN | 드워프 수도승@-4,1 맞음 | 하수구 게@-4,-1 빗나감 | 하수구 뱀@-1,1→-2,1
+AP OMEN | 드워프 수도승@-4,1 맞음 | 하수구 게@-4,-1 맞음 | 하수구 뱀@-2,1→-3,1
+AP OMEN | 드워프 수도승@-4,1 맞음 | 하수구 게@-4,-1 빗나감 | 하수구 뱀@-3,1→-4,0
+AP OMEN | 드워프 수도승@-4,1 빗나감 | 하수구 게@-4,-1 빗나감 | 하수구 뱀@-4,0 빗나감
+AP OMEN | 드워프 수도승@-4,1 맞음 | 하수구 게@-4,-1 맞음 | 하수구 뱀@-4,0 빗나감
+AP OMEN | 드워프 수도승@-4,1 맞음 | 놀 정찰병@3,0→2,0 | 하수구 게@-4,-1 빗나감 | 하수구 뱀@-4,0 맞음
+AP CHECK 좋음 부적: 걸음 예지 맞은 것 29 틀린 것 0 걸음 15
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ** 당신은 불구가 되었다!
+AP OMEN | 주머니쥐@-4,4→-3,4 | DM-100@-4,-3 맞음 | 흡혈 박쥐@2,2→1,1 맞음 | 전갈@4,-3 맞음
+[GAME] -- 전갈에 의해 죽었습니다...
+AP TIMEOUT 60s scene=GameScene in n03_omens
+AP ACTORS 0.0 | MobSpawner:6.0 Bat:0.5/Hunting Alchemy:1.0 Scorpio:1.0/Hunting SacrificialFire:0.0 WaterOfAwareness:1.0 Rat:1.0/Wandering DM100:1.0/Hunting
+AP Notification Thread []
+AP SHPD Render Thread [java.base@17.0.21.1/java.lang.Thread.dumpThreads(Native Method), java.base@17.0.21.1/java.lang.Thread.getAllStackTraces(Thread.java:1671), app//com.shatteredpixel.shatteredpixeldungeon.AutoPlay.tick(AutoPlay.java:209), app//com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:174), app//com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435), app//com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181), app//com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153), app//com.shatteredpixel.shatteredpixeldungeon.AutoPlay.main(AutoPlay.java:137)]
+AP SHPD Actor Thread [java.base@17.0.21.1/java.lang.Object.wait(Native Method), java.base@17.0.21.1/java.lang.Object.wait(Object.java:338), app//com.shatteredpixel.shatteredpixeldungeon.actors.Actor.process(Actor.java:340), app//com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene$3.run(GameScene.java:974)]
+AP END n03_omens turns=47 taken=0 maxHit=0 dodges=0 trapped=0 events={}
+AP DONE

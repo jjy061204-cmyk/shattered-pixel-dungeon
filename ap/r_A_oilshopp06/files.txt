@@ -1,0 +1,12 @@
+log.txt
+p06_oilshop_after_0.png
+p06_oilshop_before_0.png
+p06_oilshop_bought_0.png
+p06_oilshop_buy_0.png
+p06_oilshop_buy_1.png
+p06_oilshop_flask_0.png
+p06_oilshop_imp_0.png
+p06_oilshop_imp_1.png
+p06_oilshop_info_0.png
+p06_oilshop_kit_0.png
+p06_oilshop_old_0.png

@@ -1,0 +1,14 @@
+log.txt
+n03_magusmana_about_0.png
+n03_magusmana_about_1.png
+n03_magusmana_drink_0.png
+n03_magusmana_drink_1.png
+n03_magusmana_drink_2.png
+n03_magusmana_drink_3.png
+n03_magusmana_drink_4.png
+n03_magusmana_drink_5.png
+n03_magusmana_drink_6.png
+n03_magusmana_drink_7.png
+n03_magusmana_drink_8.png
+n03_magusmana_floor_0.png
+n03_magusmana_info_0.png

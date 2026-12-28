@@ -1,0 +1,228 @@
+[Controllers] added manager for application, 1 managers active
+[GAME] @@ 당신은 던전의 25층으로 올라왔다.
+[GAME] @@ 던전의 1층으로 돌아왔다.
+[GAME] ** 이 층엔 많은 비밀이 숨겨져 있는 것 같다...
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 초보 탐험가 (6레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 능숙한 탐험가 (12레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 베테랑 탐험가 (18레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 마스터 탐험가 (24레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+AP START p25_champ2 화면층=1 level=SewerLevel feel=SECRETS view=8/8 lvl=28 HT=155 +8
+[GAME] @@ 당신은 왕도로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 성문을 지나자 텅 빈 광장이 나타났다. 한가운데에서 누군가가 당신을 기다리고 있다.
+AP CHAMP GuildMaster 도적 길드마스터 체력 800
+[GAME] -- 도적 길드마스터: "내 구역에서 이렇게 요란한 손님은 처음이야. 입장료는 네 목숨으로 받지." 
+[GAME] ** 뒤따라온 병사들이 궤짝을 쌓아 돌아갈 길을 막았다!
+AP   t21 boss=GuildMaster 646+0/800 enemies=0 taken=9 max=9
+[GAME] -- 도적 길드마스터: "좋아, 연습은 끝났어. 그림자를 셀 줄은 알지?" 
+AP   t41 boss=GuildMaster 400+0/800 enemies=0 taken=25 max=9
+AP   t61 boss=GuildMaster 175+0/800 enemies=0 taken=38 max=13
+[GAME] ** 당신은 피를 흘린다!
+[GAME] -- 도적 길드마스터: "그래, 그래. 내가 졌어. 이제 값을 부르시지." 
+[GAME] ** 도적 길드마스터은(는) 무릎을 꿇었다. 어떻게 할지 정하기 전에는 성문이 열리지 않을 것이다.
+AP CHAMP 이김 81턴 받은 피해 85 가장 큰 18 갇힘 0 피함 42 기술 {0=22, 1=10, 2=14} 체력 1 NEUTRAL 문 잠김=true 층 잠김=false 체력바=false
+[GAME] ** 성문은 아직 열리지 않는다. 무릎을 꿇은 상대를 어떻게 할지 먼저 정해야 한다.
+AP CHAMP 정하기 전 성문: 창 없음 자리 5
+[GAME] @@ 당신은 왕도로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+AP CHAMP 저장 뒤 무릎=true NEUTRAL 왕도의 뒷골목을 다스리는 도적들의 우두머리입니다. 기사단과 손을 잡은 것은 이번이 처음이자 마지막일 것입니다. 도시가 사라지면 훔칠 것도 사라지기 때문입니다.  연기 속에서 적을 꿰뚫고 지나가며 출혈을 일으키고, 단검을 부채처럼 던지며, 화약 주머니를 흩뿌립니다.  이 상대는 _전투 불능_ 상태입니다. 다가가 공격하면 _죽일지 보내줄지_ 정할 수 있습니다. 정하기 전에는 성문이 열리지 않습니다. 잠김=false
+AP COIN 창 judge 144x96 화면 400x180 넘침={}
+[GAME] -- 도적 길드마스터: "하... 이번 건은... 손해로군..." 
+[GAME] ++ 광장 너머의 쇠창살이 올라가고 성문이 열렸다!
+[GAME] -- 영혼 밑바닥에서 꿈틀대는 무언가가 느껴진다.
+AP CHAMP 죽임 죽임 1 보냄 0 문 열림=true
+AP CHAMP 결말 창 
+AP COIN 창 end 144x126 화면 400x180 넘침={}
+AP COIN 창 ending 120x92 화면 400x180 넘침={}
+AP END p25_champ2 turns=88 taken=85 maxHit=18 dodges=42 trapped=0 events={}
+[GAME] @@ 던전의 1층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 이 층엔 많은 비밀이 숨겨져 있는 것 같다...
+AP START p25_champ2S 화면층=1 level=SewerLevel feel=SECRETS view=8/8 lvl=28 HT=155 +8
+[GAME] @@ 당신은 왕도로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 성문을 지나자 텅 빈 광장이 나타났다. 한가운데에서 누군가가 당신을 기다리고 있다.
+AP CHAMP GuildMaster 도적 길드마스터 체력 1000
+[GAME] -- 도적 길드마스터: "내 구역에서 이렇게 요란한 손님은 처음이야. 입장료는 네 목숨으로 받지." 
+[GAME] ** 뒤따라온 병사들이 궤짝을 쌓아 돌아갈 길을 막았다!
+AP   t21 boss=GuildMaster 1000+0/1000 enemies=0 taken=0 max=0
+[GAME] ** 당신은 피를 흘린다!
+AP   t41 boss=GuildMaster 889+0/1000 enemies=0 taken=36 max=20
+[GAME] ** 당신은 피를 흘린다!
+[GAME] ** 당신은 피를 흘린다!
+AP   t61 boss=GuildMaster 841+0/1000 enemies=0 taken=97 max=22
+AP   t81 boss=GuildMaster 668+0/1000 enemies=0 taken=122 max=22
+AP   t101 boss=GuildMaster 579+0/1000 enemies=0 taken=122 max=22
+[GAME] -- 도적 길드마스터: "좋아, 연습은 끝났어. 그림자를 셀 줄은 알지?" 
+AP   t121 boss=GuildMaster 469+0/1000 enemies=0 taken=139 max=22
+AP   t141 boss=GuildMaster 469+0/1000 enemies=0 taken=141 max=22
+AP   t161 boss=GuildMaster 337+0/1000 enemies=0 taken=141 max=22
+AP   t181 boss=GuildMaster 257+0/1000 enemies=0 taken=159 max=22
+AP   t201 boss=GuildMaster 164+0/1000 enemies=0 taken=159 max=22
+AP   t221 boss=GuildMaster 89+0/1000 enemies=0 taken=159 max=22
+[GAME] -- 도적 길드마스터: "그래, 그래. 내가 졌어. 이제 값을 부르시지." 
+[GAME] ** 도적 길드마스터은(는) 무릎을 꿇었다. 어떻게 할지 정하기 전에는 성문이 열리지 않을 것이다.
+AP CHAMP 이김 232턴 받은 피해 165 가장 큰 22 갇힘 0 피함 147 기술 {0=79, 1=29, 2=46} 체력 1 NEUTRAL 문 잠김=true 층 잠김=false 체력바=false
+[GAME] ** 성문은 아직 열리지 않는다. 무릎을 꿇은 상대를 어떻게 할지 먼저 정해야 한다.
+AP CHAMP 정하기 전 성문: 창 없음 자리 5
+[GAME] @@ 당신은 왕도로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+AP CHAMP 저장 뒤 무릎=true NEUTRAL 왕도의 뒷골목을 다스리는 도적들의 우두머리입니다. 기사단과 손을 잡은 것은 이번이 처음이자 마지막일 것입니다. 도시가 사라지면 훔칠 것도 사라지기 때문입니다.  연기 속에서 적을 꿰뚫고 지나가며 출혈을 일으키고, 단검을 부채처럼 던지며, 화약 주머니를 흩뿌립니다.  이 상대는 _전투 불능_ 상태입니다. 다가가 공격하면 _죽일지 보내줄지_ 정할 수 있습니다. 정하기 전에는 성문이 열리지 않습니다. 잠김=false
+AP COIN 창 judge 144x96 화면 400x180 넘침={}
+[GAME] -- 도적 길드마스터: "하... 이번 건은... 손해로군..." 
+[GAME] ++ 광장 너머의 쇠창살이 올라가고 성문이 열렸다!
+[GAME] -- 영혼 밑바닥에서 꿈틀대는 무언가가 느껴진다.
+AP CHAMP 죽임 죽임 2 보냄 0 문 열림=true 문제
+AP CHAMP 결말 창 
+AP COIN 창 end 144x126 화면 400x180 넘침={}
+AP COIN 창 ending 120x92 화면 400x180 넘침={}
+AP END p25_champ2S turns=239 taken=165 maxHit=22 dodges=147 trapped=0 events={}
+[GAME] @@ 던전의 1층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 이 층엔 많은 비밀이 숨겨져 있는 것 같다...
+AP START p25_champ3 화면층=1 level=SewerLevel feel=SECRETS view=8/8 lvl=28 HT=155 +8
+[GAME] @@ 당신은 왕도로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 성문을 지나자 텅 빈 광장이 나타났다. 한가운데에서 누군가가 당신을 기다리고 있다.
+AP CHAMP ElfArcher 엘프 궁수 체력 520
+[GAME] -- 엘프 궁수: "숲이 떨고 있어. 네가 걸어온 자리마다 풀이 시들었단다." 
+[GAME] ** 뒤따라온 병사들이 궤짝을 쌓아 돌아갈 길을 막았다!
+AP   t21 boss=ElfArcher 520+0/520 enemies=0 taken=0 max=0
+AP   t41 boss=ElfArcher 484+0/520 enemies=0 taken=7 max=7
+AP   t61 boss=ElfArcher 408+0/520 enemies=0 taken=7 max=7
+AP   t81 boss=ElfArcher 350+0/520 enemies=0 taken=7 max=7
+[GAME] -- 엘프 궁수: "바람아, 저 아이가 달아날 길까지 전부 들려주렴." 
+AP   t101 boss=ElfArcher 260+0/520 enemies=0 taken=11 max=7
+AP   t121 boss=ElfArcher 238+0/520 enemies=0 taken=11 max=7
+AP   t141 boss=ElfArcher 196+0/520 enemies=0 taken=12 max=7
+AP   t161 boss=ElfArcher 115+0/520 enemies=0 taken=22 max=10
+AP   t181 boss=ElfArcher 50+0/520 enemies=0 taken=22 max=10
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] -- 엘프 궁수: "활시위가 끊어졌구나... 바람도 멎었어." 
+[GAME] ** 엘프 궁수은(는) 무릎을 꿇었다. 어떻게 할지 정하기 전에는 성문이 열리지 않을 것이다.
+AP CHAMP 이김 193턴 받은 피해 22 가장 큰 10 갇힘 0 피함 96 기술 {0=49, 1=31, 2=16} 체력 1 NEUTRAL 문 잠김=true 층 잠김=false 체력바=false
+[GAME] ** 성문은 아직 열리지 않는다. 무릎을 꿇은 상대를 어떻게 할지 먼저 정해야 한다.
+AP CHAMP 정하기 전 성문: 창 없음 자리 5
+[GAME] @@ 당신은 왕도로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+AP CHAMP 저장 뒤 무릎=true NEUTRAL 숲의 맹약에 따라 왕국을 돕고 있는 엘프입니다. 백 년 전 던전의 입구가 봉인되는 것을 직접 보았다고 합니다.  벽에 닿을 때까지 멈추지 않는 화살을 쏘고, 하늘에서 화살비를 내리며, 덩굴로 발을 묶습니다. 근접하면 멀리 뛰어 물러납니다.  이 상대는 _전투 불능_ 상태입니다. 다가가 공격하면 _죽일지 보내줄지_ 정할 수 있습니다. 정하기 전에는 성문이 열리지 않습니다. 잠김=false
+AP COIN 창 judge 144x96 화면 400x180 넘침={}
+[GAME] -- 엘프 궁수: "네가 걸어온 자리에도 언젠가 풀이 돋겠지. 숲에 그렇게 전할게." 
+[GAME] 엘프 궁수은(는) 귀환의 주문서를 읽고 성으로 돌아갔다.
+[GAME] ++ 광장 너머의 쇠창살이 올라가고 성문이 열렸다!
+AP CHAMP 보내줌 죽임 2 보냄 1 문 열림=true
+AP CHAMP 결말 창 
+AP COIN 창 end 144x126 화면 400x180 넘침={}
+AP COIN 창 ending 120x118 화면 400x180 넘침={}
+AP END p25_champ3 turns=200 taken=22 maxHit=10 dodges=96 trapped=0 events={}
+[GAME] @@ 던전의 1층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 이 층엔 많은 비밀이 숨겨져 있는 것 같다...
+AP START p25_champ3S 화면층=1 level=SewerLevel feel=SECRETS view=8/8 lvl=29 HT=160 +8
+[GAME] @@ 당신은 왕도로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 성문을 지나자 텅 빈 광장이 나타났다. 한가운데에서 누군가가 당신을 기다리고 있다.
+AP CHAMP ElfArcher 엘프 궁수 체력 650
+[GAME] -- 엘프 궁수: "숲이 떨고 있어. 네가 걸어온 자리마다 풀이 시들었단다." 
+[GAME] ** 뒤따라온 병사들이 궤짝을 쌓아 돌아갈 길을 막았다!
+AP   t21 boss=ElfArcher 598+0/650 enemies=0 taken=0 max=0
+AP   t41 boss=ElfArcher 598+0/650 enemies=0 taken=0 max=0
+AP   t61 boss=ElfArcher 497+0/650 enemies=0 taken=3 max=3
+AP   t81 boss=ElfArcher 497+0/650 enemies=0 taken=3 max=3
+AP   t101 boss=ElfArcher 403+0/650 enemies=0 taken=3 max=3
+AP   t121 boss=ElfArcher 338+0/650 enemies=0 taken=3 max=3
+[GAME] -- 엘프 궁수: "바람아, 저 아이가 달아날 길까지 전부 들려주렴." 
+AP   t141 boss=ElfArcher 325+0/650 enemies=0 taken=3 max=3
+AP   t161 boss=ElfArcher 281+0/650 enemies=0 taken=3 max=3
+AP   t181 boss=ElfArcher 281+0/650 enemies=0 taken=3 max=3
+AP   t201 boss=ElfArcher 252+0/650 enemies=0 taken=7 max=4
+AP   t221 boss=ElfArcher 223+0/650 enemies=0 taken=9 max=4
+AP   t241 boss=ElfArcher 223+0/650 enemies=0 taken=9 max=4
+AP   t261 boss=ElfArcher 223+0/650 enemies=0 taken=9 max=4
+AP   t281 boss=ElfArcher 223+0/650 enemies=0 taken=9 max=4
+AP   t301 boss=ElfArcher 223+0/650 enemies=0 taken=9 max=4
+AP   t321 boss=ElfArcher 223+0/650 enemies=0 taken=9 max=4
+AP   t341 boss=ElfArcher 223+0/650 enemies=0 taken=9 max=4
+AP   t361 boss=ElfArcher 188+0/650 enemies=0 taken=24 max=15
+AP   t381 boss=ElfArcher 188+0/650 enemies=0 taken=24 max=15
+AP   t401 boss=ElfArcher 124+0/650 enemies=0 taken=24 max=15
+AP   t421 boss=ElfArcher 86+0/650 enemies=0 taken=24 max=15
+AP   t441 boss=ElfArcher 44+0/650 enemies=0 taken=24 max=15
+AP   t461 boss=ElfArcher 9+0/650 enemies=0 taken=29 max=15
+[GAME] -- 엘프 궁수: "활시위가 끊어졌구나... 바람도 멎었어." 
+[GAME] ** 엘프 궁수은(는) 무릎을 꿇었다. 어떻게 할지 정하기 전에는 성문이 열리지 않을 것이다.
+AP CHAMP 이김 473턴 받은 피해 29 가장 큰 15 갇힘 0 피함 266 기술 {0=141, 1=82, 2=43} 체력 1 NEUTRAL 문 잠김=true 층 잠김=false 체력바=false
+[GAME] ** 성문은 아직 열리지 않는다. 무릎을 꿇은 상대를 어떻게 할지 먼저 정해야 한다.
+AP CHAMP 정하기 전 성문: 창 없음 자리 5
+[GAME] @@ 당신은 왕도로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+AP CHAMP 저장 뒤 무릎=true NEUTRAL 숲의 맹약에 따라 왕국을 돕고 있는 엘프입니다. 백 년 전 던전의 입구가 봉인되는 것을 직접 보았다고 합니다.  벽에 닿을 때까지 멈추지 않는 화살을 쏘고, 하늘에서 화살비를 내리며, 덩굴로 발을 묶습니다. 근접하면 멀리 뛰어 물러납니다.  이 상대는 _전투 불능_ 상태입니다. 다가가 공격하면 _죽일지 보내줄지_ 정할 수 있습니다. 정하기 전에는 성문이 열리지 않습니다. 잠김=false
+AP COIN 창 judge 144x96 화면 400x180 넘침={}
+[GAME] -- 엘프 궁수: "네가 걸어온 자리에도 언젠가 풀이 돋겠지. 숲에 그렇게 전할게." 
+[GAME] 엘프 궁수은(는) 귀환의 주문서를 읽고 성으로 돌아갔다.
+[GAME] ++ 광장 너머의 쇠창살이 올라가고 성문이 열렸다!
+AP CHAMP 보내줌 죽임 2 보냄 2 문 열림=true 문제
+AP CHAMP 결말 창 
+AP COIN 창 end 144x126 화면 400x180 넘침={}
+AP COIN 창 ending 120x118 화면 400x180 넘침={}
+[GAME] @@ 배지 해금: 승리! (옌더의 부적 획득)
+[GAME] @@ 배지 해금: 브론즈 챔피언 (1개 이상의 도전을 활성화하고 클리어)
+[GAME] @@ 배지 해금: 점수 경쟁 전문가 (100,000점 이상 획득한 채로 한 판을 끝냄)
+[GAME] @@ 배지 해금: 초보 모험가 (10판 플레이 혹은 1판 승리)
+AP CHAMP 지상 화면까지 감
+AP DONE
