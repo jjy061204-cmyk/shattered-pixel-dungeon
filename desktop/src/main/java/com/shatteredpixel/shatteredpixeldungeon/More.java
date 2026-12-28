@@ -141,7 +141,7 @@ r = new RingOfFocus(); r.identify(); r.level( lv ); h.belongings.ring = r; r.act
 		Level keep = Dungeon.level; Object live = Game.scene(); AutoPlay.scene( null ); int runs = 16; TreeMap<String, int[]> sum = new TreeMap<>(); TreeMap<String, Integer> bad = new TreeMap<>(); HashMap<String, Integer> rooms = new HashMap<>();
 		Method reset = null;
 		for (int r = 0; r < runs; r++){
-			Dungeon.challenges = Challenges.INVERTED_DUNGEON; Dungeon.seed = 77000 + r * 131; Dungeon.branch = 0; Dungeon.LimitedDrops.reset(); Dungeon.chapters.clear(); Statistics.reset(); Ghost.Quest.reset(); Wandmaker.Quest.reset(); Blacksmith.Quest.reset(); Imp.Quest.reset(); Generator.fullReset(); Generator.dropRose(); SpecialReset(); Routes.caves = Routes.Caves.values()[r % Routes.Caves.values().length];
+			Dungeon.challenges = Challenges.INVERTED_DUNGEON; Dungeon.seed = 77000 + r * 131; Dungeon.branch = 0; Dungeon.LimitedDrops.reset(); Dungeon.chapters.clear(); Statistics.reset(); Ghost.Quest.reset(); Wandmaker.Quest.reset(); Blacksmith.Quest.reset(); Imp.Quest.reset(); Generator.fullReset(); SpecialReset(); Routes.caves = Routes.Caves.values()[r % Routes.Caves.values().length];
 			String line = ""; int up = 0, st0 = 0, food = 0, heal = 0, shops = 0; String quests = "";
 			for (int d = 1; d <= 25; d++){ Dungeon.depth = d; Dungeon.level = null; h.pos = 0; h.lvl = Math.min( 30, 1 + d ); Level l;
 				try { l = Dungeon.newLevel(); } catch (Throwable e){ add( bad, "층 " + d + " 만들기 " + e + " " + e.getStackTrace()[0] ); continue; }
