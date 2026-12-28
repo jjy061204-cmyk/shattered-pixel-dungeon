@@ -257,6 +257,9 @@ public enum Talent {
 	GOLDEN_TOUCH(400, 3), BOUNTY(401, 3), CASHBACK(402, 3),
 	//모드: 도박사 갑옷 기술 운명의 동전 (기울어진 동전 · 더블 다운 · 렛 잇 라이드)
 	LOADED_COIN(397, 4), DOUBLE_DOWN(398, 4), LET_IT_RIDE(399, 4),
+	//모드: 쇼다운 (밑장빼기 · 판 키우기 · 쓸어 담기), 야바위 (늘어난 패 · 꽝! · 손은 눈보다 빠르다)
+	BOTTOM_DEAL(487, 4), HIGH_STAKES(488, 4), RAKE_IN(489, 4),
+	EXTRA_SHELLS(490, 4), JOKER_BOMB(491, 4), SHELL_FEINT(492, 4),
 	//모드: 도박사 T1 (운수 좋은 식사 · 꾼의 눈썰미 · 첫 패 · 허세)
 	LUCKY_MEAL(375), GAMBLERS_EYE(376), OPENING_HAND(377), GAMBLER_BLUFF(378),
 	//도박사 T2 (축배 · 판돈 올리기 · 손기술 · 하우스 엣지 · 예비 카드)

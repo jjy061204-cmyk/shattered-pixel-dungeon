@@ -492,8 +492,10 @@ public enum HeroClass {
 					return new ArmorAbility[]{new com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.magus.ManaRelease()};
 				}
 				return new ArmorAbility[]{new ElementalBlast(), new WildMagic(), new WarpBeacon()};
-			case GAMBLER:   //모드: 운명의 동전 + 아직 도적의 것 둘을 빌림
-				return new ArmorAbility[]{new com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.gambler.FateCoin(), new SmokeBomb(), new DeathMark()};
+			case GAMBLER:   //모드: 운명의 동전 · 쇼다운 · 야바위
+				return new ArmorAbility[]{new com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.gambler.FateCoin(),
+						new com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.gambler.Showdown(),
+						new com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.gambler.ShellGame()};
 			case TAMER:   //모드: 테이머 — 맹수 기승 · 짐승 떼의 질주 · 사냥 개시 / 소환사 — 이차원의 문 · 강제 계약 · 전설 현현 (12-26)
 				if (com.shatteredpixel.shatteredpixeldungeon.AnotherMode.drawAnother( this )){
 					return new ArmorAbility[]{new com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.summoner.DimensionGate(),

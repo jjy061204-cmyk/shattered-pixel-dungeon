@@ -22,6 +22,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Barrier;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Berserk;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Blindness;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Vertigo;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ChampionStrike;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ChampionStrike.Art;
@@ -186,7 +187,7 @@ public class DarkShadow extends Champion implements ChampionStrike.PhantomHost {
 		CHALLENGE( 0, 99 ), ELEMENTAL_STRIKE( 0, 4 ), FEINT( 0, 2 ), ASCENDED( 0, 99 ), TRINITY( 0, 4 ), POWER_OF_MANY( 0, 99 ),
 		HEART_PIERCE( 0, 99 ), CRIMSON_CROWN( 0, 99 ), LIFELINE( 0, 4 ), SPIRIT_VOLLEY( 0, 99 ), SPIRIT_SURGE( 0, 99 ), SPIRIT_KING( 0, 99 ),
 		ETHER_ARMOR( 0, 2 ), ETHER_DEEPEN( 0, 3 ), BEAST_RIDE( 0, 99 ), STAMPEDE( 0, 99 ), HUNT_CALL( 0, 99 ), DIMENSION_GATE( 0, 99 ), FORCED_PACT( 0, 99 ), LEGEND_CALL( 0, 99 ),
-		FATE_COIN( 0, 99 ), RATS( 0, 99 ),
+		FATE_COIN( 0, 99 ), SHOWDOWN( 0, 99 ), SHELL_GAME( 0, 4 ), RATS( 0, 99 ),
 		//아직 전직·갑옷 능력이 없을 때
 		DARK_CUT( 0, 4 ),
 		//그림자 스스로의 기술: 서서 버티는 영웅을 움직이게 함
@@ -305,6 +306,8 @@ public class DarkShadow extends Champion implements ChampionStrike.PhantomHost {
 		if (a instanceof ForcedPact)      return Trick.FORCED_PACT;
 		if (a instanceof LegendCall)      return Trick.LEGEND_CALL;
 		if (a instanceof FateCoin)        return Trick.FATE_COIN;
+		if (a instanceof com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.gambler.Showdown)  return Trick.SHOWDOWN;
+		if (a instanceof com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.gambler.ShellGame) return Trick.SHELL_GAME;
 		if (a instanceof Ratmogrify)      return Trick.RATS;
 		return null;
 	}
@@ -413,7 +416,7 @@ public class DarkShadow extends Champion implements ChampionStrike.PhantomHost {
 
 	//영웅에게서 멀어지는 기술: 붙은 영웅이 때릴 틈이 있어야 하므로 잇달아 쓰지 않음
 	private static boolean slips( Trick t ){
-		return t == Trick.BLINK || t == Trick.SMOKE_BOMB || t == Trick.WARP_BEACON || t == Trick.FEINT || t == Trick.ASSASSINATE
+		return t == Trick.BLINK || t == Trick.SMOKE_BOMB || t == Trick.SHELL_GAME || t == Trick.WARP_BEACON || t == Trick.FEINT || t == Trick.ASSASSINATE
 				|| t == Trick.FREERUN || t == Trick.BEAST_RIDE;
 	}
 
@@ -426,7 +429,7 @@ public class DarkShadow extends Champion implements ChampionStrike.PhantomHost {
 			case BEAST_RIDE: case DIMENSION_GATE: case DEATH_MARK: case MANA_RELEASE:            return 3 + more;
 			case DRILL: case MONK: case TRINITY: case LIFELINE: case FORMS:                      return 3;
 			case STAFF: case BOW: case MAGIC_SLASH: case BATTLE_STAFF: case OIL: case WAND_CRAFT: case SMITE: case CLAY: case ENCHANT:
-			case FOREST_WAND: case GUIDING_LIGHT: case METEOR: case JUDGMENT: case DARK_CUT: case CHIPS: case SPIRIT_HAWK: return 2 + more;
+			case FOREST_WAND: case GUIDING_LIGHT: case METEOR: case JUDGMENT: case DARK_CUT: case CHIPS: case SPIRIT_HAWK: case SHOWDOWN: return 2 + more;
 			case WEAPON: case EAST: case SNIPE: case WARDEN: case WARP_BEACON: case GUST: case PENTAGRAM: case SHADE_HAND: case SOUL_MARK:
 			case TWO_WEAPONS: case CHALLENGE: case ASCENDED: case RESONANCE: case SPIRIT_VOLLEY: case FLYING: case GRAIL: return 2 + (t == Trick.TWO_WEAPONS || t == Trick.ASCENDED ? more : 0);
 			case UNDERFOOT:                                                                      return 2 + more;
@@ -1450,6 +1453,22 @@ public class DarkShadow extends Champion implements ChampionStrike.PhantomHost {
 				cast();
 				if (heads) aim( Style.GOLD, rays( e, 4, true, true ), 34, 50, 1 );
 				else aim( Style.ICE, ring( pos, 1, 2 ), 24, 36, 1 );
+				return true;
+			}
+			case SHOWDOWN: {
+				//다섯 장의 카드가 둘레에 꽂힘. 마지막은 네 갈래로 펼쳐짐
+				cast();
+				if (i < end) aim( Style.GOLD, spots( second ? 6 : 5, 3, 1 ), 26, 38, 0 );
+				else aim( Style.STEEL, rays( e, 4, true, true ), 34, 50, 0 );
+				return true;
+			}
+			case SHELL_GAME: {
+				int to = away( 4, 6 );
+				if (to == -1 || rooted) return false;
+				int old = pos;
+				hop( to, false );
+				smoke( old );
+				aim( Style.BOMB, ring( old, 0, 1 ), 28, 42, 1 ).hex( Vertigo.class, 3 );
 				return true;
 			}
 			case RATS: return charge( Style.STEEL, 4, 22, 32, 0 );

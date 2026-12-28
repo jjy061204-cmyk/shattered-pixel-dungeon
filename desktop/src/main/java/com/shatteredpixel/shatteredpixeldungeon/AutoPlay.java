@@ -189,7 +189,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 			if (!list.isEmpty() && list.get( 0 ).kind.matches( "powers|omens|lantern" )){ GamesInProgress.selectedClass = HeroClass.COLLECTOR; openHero( HeroClass.COLLECTOR ); AnotherMode.selected = true; }
 			if (!list.isEmpty() && list.get( 0 ).kind.matches( "arts4|evo" )){ GamesInProgress.selectedClass = HeroClass.TAMER; openHero( HeroClass.TAMER ); AnotherMode.selected = list.get( 0 ).name.contains( "summon" ); }
 			SPDSettings.experiment( !list.isEmpty() && list.get( 0 ).kind.equals( "dev" ) );
-			if (!list.isEmpty() && list.get( 0 ).kind.equals( "coin" )) GamesInProgress.selectedClass = HeroClass.GAMBLER;
+			if (!list.isEmpty() && list.get( 0 ).kind.matches( "coin|poker" )) GamesInProgress.selectedClass = HeroClass.GAMBLER;
 			if (!list.isEmpty() && list.get( 0 ).kind.matches( "thrower|bows|bowfx|bow3" )) GamesInProgress.selectedClass = HeroClass.HUNTRESS;
 			if (!list.isEmpty() && list.get( 0 ).kind.equals( "craft" )) GamesInProgress.selectedClass = HeroClass.MAGE;
 			if (!list.isEmpty() && list.get( 0 ).kind.matches( "vlance|vmonkey|vedge" )) GamesInProgress.selectedClass = HeroClass.VAMPIRE;

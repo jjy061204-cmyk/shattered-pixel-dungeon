@@ -42,11 +42,12 @@ class More {
 		l.add( new AutoPlay.Sc( "n03_ench", 3, null, false, "ench" ) );
 		l.add( new AutoPlay.Sc( "p09_contract", 9, null, false, "contract" ) );
 		l.add( new AutoPlay.Sc( "p01_invrun", 1, null, false, "invrun" ) );
+		l.add( new AutoPlay.Sc( "n03_poker", 3, null, false, "poker" ) );
 	}
 
 	static boolean step( AutoPlay ap, AutoPlay.Sc s, Hero h ) throws Exception {
 		a = ap;
-		if (s.kind.equals( "ench" )) ench( h ); else if (s.kind.equals( "contract" )) contract( h ); else if (s.kind.equals( "invrun" )) invrun( h ); else return false;
+		if (s.kind.equals( "ench" )) ench( h ); else if (s.kind.equals( "contract" )) contract( h ); else if (s.kind.equals( "invrun" )) invrun( h ); else if (s.kind.equals( "poker" )) poker( h ); else return false;
 		return true;
 	}
 
@@ -64,7 +65,7 @@ class More {
 		st++; int k = 0; wait( 600 );
 		if (st == ++k){ a.arena( h ); return; }
 		if (st == ++k){
-			a.clear( h, 0, 0 ); h.lvl = 20; h.STR = 20; t0 = foe( 1, 0, 9000000 ); t1 = foe( 2, 0, 9000000 );
+			a.clear( h, 0, 0 ); h.lvl = 20; h.STR = 20; t0 = foe( 1, 0, 9000000 ); t1 = foe( 2, 0, 9000000 ); t0.sprite.visible = t1.sprite.visible = false;
 			for (Class c : ENCH) for (int lv : new int[]{ 0, 5, 10 }){
 				Longsword w = new Longsword(); w.identify(); w.level( lv ); w.enchantment = (Weapon.Enchantment) Reflection.newInstance( c ); int n = 4000, on = 0, side = 0; float tm = 0, dm = 0, turns = 0;
 				for (int i = 0; i < n; i++){ bare( t0 ); bare( t1 ); bare( h ); if (c == Contagious.class && i % 2 == 0){ Buff.affect( t0, Poison.class ).set( 6 ); Buff.prolong( t0, Cripple.class, 4 ); }
@@ -73,7 +74,7 @@ class More {
 					if (c == Echoing.class && t0.buff( Echoing.Echo.class ) != null){ on++; int hp = t0.HP; t0.buff( Echoing.Echo.class ).act(); dm += hp - t0.HP; }
 					if (c == Contagious.class){ if (i % 2 == 0){ if (t1.buff( Poison.class ) != null && t1.buff( Cripple.class ) != null) side++; } else if (t0.buff( Weakness.class ) != null && t1.buff( Weakness.class ) != null) on++; } }
 				log( "ENCH " + new Longsword().enchant( w.enchantment ).name() + " +" + lv + " 발동 " + r1( on * 100f / n ) + "% 옮김 " + r1( side * 200f / n ) + "% 평균 턴 " + r1( turns / Math.max( 1, on ) ) + " 공격 시간 " + r1( tm * 10 / n ) / 10f + " 잔향 피해 " + r1( dm / Math.max( 1, on ) ) + "/20" ); }
-			bare( t0 ); bare( t1 ); bare( h );
+			t0.sprite.visible = t1.sprite.visible = true; bare( t0 ); bare( t1 ); bare( h );
 			String bad = ""; for (Class[] v : new Class[][]{ (Class[]) Weapon.Enchantment.common, (Class[]) Weapon.Enchantment.uncommon, (Class[]) Weapon.Enchantment.rare }) for (Class c : v) bad += " " + c.getSimpleName(); log( "ENCH 목록" + bad );
 			for (Class c : ENCH) for (String q : new String[]{ "name", "desc", "elestrike_desc" }) ck( !Messages.get( c, q, "검" ).equals( Messages.NO_TEXT_FOUND ), "글 " + c.getSimpleName() + "." + q );
 			Bundle b = new Bundle(); Longsword w = new Longsword(); w.enchant( new Slowing() ); b.put( "w", w ); Bundle z = Bundle.read( new java.io.ByteArrayInputStream( b.toString().replace( "enchantments.Slowing", "enchantments.Blocking" ).getBytes( "UTF-8" ) ) ); w = (Longsword) z.get( "w" ); ck( w.enchantment instanceof Slowing, "예전 저장의 방어 마법 → " + w.enchantment );
@@ -161,4 +162,36 @@ class More {
 	static void SpecialReset(){ com.shatteredpixel.shatteredpixeldungeon.levels.rooms.secret.SecretRoom.initForRun(); com.shatteredpixel.shatteredpixeldungeon.levels.rooms.special.SpecialRoom.initForRun(); }
 	static int[] v( TreeMap<String, int[]> m, String k ){ int[] v = m.get( k ); if (v == null) m.put( k, v = new int[31] ); return v; }
 	static void add( TreeMap<String, Integer> m, String k ){ Integer n = m.get( k ); m.put( k, n == null ? 1 : n + 1 ); }
+
+	// ── 도박사 쇼다운·야바위, 개발자 상자의 전용 장비
+	static ArrayList<Mob> pf = new ArrayList<>(); static int pg;
+	static com.watabou.noosa.Group view( Object w, int i ) throws Exception { return null; }
+	static void click( Object w, String field ) throws Exception { Object b = get( w.getClass(), w, field ); Method m = null; for (Class c = b.getClass(); m == null; c = c.getSuperclass()) try { m = c.getDeclaredMethod( "onClick" ); } catch (NoSuchMethodException e){ } m.setAccessible( true ); m.invoke( b ); }
+	static void poker( Hero h ) throws Exception {
+		st++; int k = 0; wait( 900 ); Class SD = com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.gambler.Showdown.class;
+		if (st == ++k){ Gdx.graphics.setWindowedMode( 675, 1500 ); wait( 4000 ); return; }
+		if (st == ++k){ a.arena( h ); a.clear( h, 0, 0 ); h.lvl = 24; int[] n = new int[9]; int[] su = new int[4]; long d = 0; int T = 300000;
+			for (int i = 0; i < T; i++){ ArrayList<com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.gambler.Showdown.Card> q = com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.gambler.Showdown.deck( h ); com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.gambler.Showdown.Card[] c = new com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.gambler.Showdown.Card[5]; for (int j = 0; j < 5; j++) c[j] = q.remove( 0 );
+				com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.gambler.Showdown.Hand x = com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.gambler.Showdown.judge( c ); if (i % 2 == 1){ for (int j = 0; j < 5; j++) if (!x.made.contains( c[j] )) c[j] = q.remove( 0 ); x = com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.gambler.Showdown.judge( c ); d += x.rank.min + x.rank.max; su[x.key.suit]++; } else n[x.rank.ordinal()]++; }
+			String o = ""; double[] want = { 50.12, 42.26, 4.754, 2.113, 0.392, 0.1965, 0.1441, 0.024, 0.0015 }; for (int i = 0; i < 9; i++) o += " " + com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.gambler.Showdown.Rank.values()[i] + " " + Math.round( n[i] * 20000000f / T / 100 ) / 1000f + "%(" + want[i] + ")"; log( "POKER 처음 패" + o ); log( "POKER 교환 뒤 평균 피해 " + r1( d / (double) T ) + " 문양 " + Arrays.toString( su ) );
+			for (int i = 0; i < 3; i++) pf.add( foe( i == 0 ? 2 : i == 1 ? -3 : 1, i == 2 ? 3 : i - 1, 200 ) ); Dungeon.observe(); a.arm( h, new com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.gambler.Showdown(), 2 ); a.art( h, -1 ); return; }
+		if (st == ++k){ a.shot( "ready", 1 ); fit( "쇼다운 시작" ); log( "POKER 충전 전 " + a.cloth.charge ); click( a.top(), "left" ); wait( 1600 ); return; }
+		if (st == ++k){ a.shot( "dealt", 1 ); fit( "쇼다운 받은 패" ); ck( a.cloth.charge < 100, "패를 받으면 충전을 씀 " + a.cloth.charge ); Object[] v = (Object[]) get( a.top().getClass(), a.top(), "views" ); for (int i : new int[]{ 1, 3 }){ Method m = v[i].getClass().getDeclaredMethod( "tap" ); m.setAccessible( true ); m.invoke( v[i] ); } return; }
+		if (st == ++k){ a.shot( "picked", 1 ); fit( "쇼다운 고름" ); click( a.top(), "left" ); wait( 1300 ); return; }
+		if (st == ++k){ a.shot( "swapped", 1 ); fit( "쇼다운 교환 뒤" ); a.film( "throw", 5 ); click( a.top(), "right" ); wait( 1800 ); return; }
+		if (st == ++k){ a.live = 0; String o = ""; int hurt = 0; for (Mob m : pf){ o += " " + m.HP + "/" + m.HT + bs( m ); if (m.HP < m.HT) hurt++; } ck( hurt == 3 && a.top() == null, "카드가 세 적을 모두 맞힘" + o ); a.clear( h, 0, 0 ); a.art( h, -1 ); return; }
+		if (st == ++k){ ck( a.top() == null || a.top() instanceof WndMessage == false, "적이 없으면 창이 열리지 않음 " + a.top() ); a.closeAll(); pf.clear(); for (int i = 0; i < 2; i++){ Mob m = new Brute(); a.put( m, 2 + i, i, 60, true ); m.defenseSkill = 0; pf.add( m ); } Dungeon.observe(); a.arm( h, new com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.gambler.ShellGame(), 4 ); a.film( "shell", 14 ); a.cloth.charge = 100; a.art( h, a.at( -4, 0 ) ); return; }
+		if (st == ++k){ String o = ""; int c = 0; for (Mob m : Dungeon.level.mobs) if (m instanceof com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.gambler.ShellGame.FaceCard) c++; for (Mob m : pf) o += " " + m.name() + "→" + (get( Mob.class, m, "enemy" ) == null ? "없음" : ((Char) get( Mob.class, m, "enemy" )).name()); ck( c == 4 && h.pos == a.at( -4, 0 ), "야바위 카드 " + c + "장, 영웅 " + a.xy( h.pos ) + " 은신 " + h.invisible + o ); a.restLeft = 9; return; }
+		if (st == ++k){ if (a.resting( h )){ st--; return; } a.live = 0; String o = ""; for (Mob m : Dungeon.level.mobs) o += " " + m.name() + m.HP + "/" + m.HT + bs( m ); int c = 0; for (Mob m : Dungeon.level.mobs) if (m instanceof com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.gambler.ShellGame.FaceCard) c++; ck( c == 0, "8턴 뒤 카드가 없음" + o ); a.clear( h, 0, 0 );
+			for (com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.ArmorAbility b : HeroClass.GAMBLER.armorAbilities()) log( "POKER 능력 " + b.name() + " | " + b.shortDesc().replace( "\n", " " ) );
+			Item cr = new KingsCrown(); GameScene.show( new WndChooseAbility( (KingsCrown) cr, a.cloth, h ) ); return; }
+		if (st == ++k){ a.shot( "choose", 1 ); a.closeAll(); GameScene.show( new WndInfoArmorAbility( HeroClass.GAMBLER, HeroClass.GAMBLER.armorAbilities()[1] ) ); return; }
+		if (st == ++k){ a.shot( "info", 1 ); fit( "쇼다운 설명" ); a.closeAll(); GameScene.show( new WndInfoArmorAbility( HeroClass.GAMBLER, HeroClass.GAMBLER.armorAbilities()[2] ) ); return; }
+		if (st == ++k){ a.shot( "info", 2 ); fit( "야바위 설명" ); a.closeAll(); for (Talent t : new Talent[]{ Talent.BOTTOM_DEAL, Talent.HIGH_STAKES, Talent.RAKE_IN, Talent.EXTRA_SHELLS, Talent.JOKER_BOMB, Talent.SHELL_FEINT }) ck( !t.title().contains( "!!!" ) && !t.desc().contains( "!!!" ) && !t.desc().contains( "%%" ), "특성 " + t.title() + ": " + t.desc().replace( "\n", " " ) );
+			set( DevChest.WndDevChest.class, null, "catIdx", 999 ); Window w = new DevChest.WndDevChest(); ArrayList cats = (ArrayList) get( DevChest.WndDevChest.class, w, "cats" ); set( DevChest.WndDevChest.class, null, "catIdx", cats.size() - 1 ); pg = 0; GameScene.show( new DevChest.WndDevChest() ); return; }
+		if (st == ++k){ Window w = a.top(); Method pc = DevChest.WndDevChest.class.getDeclaredMethod( "pageCount" ); pc.setAccessible( true ); int n = (Integer) pc.invoke( w ); a.shot( "dev", 9 ); fit( "개발자 상자 " + pg ); if (++pg < n){ st--; set( DevChest.WndDevChest.class, null, "page", pg ); Method r = DevChest.WndDevChest.class.getDeclaredMethod( "refresh" ); r.setAccessible( true ); r.invoke( w ); return; }
+			Method ex = DevChest.class.getDeclaredMethod( "exclusives" ), gv = null; ex.setAccessible( true ); for (Method m : DevChest.class.getDeclaredMethods()) if (m.getName().equals( "give" )) gv = m; gv.setAccessible( true ); String o = ""; int c = 0; for (Object p : (ArrayList) ex.invoke( null )){ try { o += ", " + gv.invoke( null, p, 1, 0 ); c++; } catch (Throwable e){ ck( false, "꺼내기 " + e.getCause() ); } } log( "DEV 전용 장비 " + c + "가지" + o ); a.closeAll(); return; }
+		if (st == ++k){ TreeMap<String, Integer> dup = new TreeMap<>(); for (Class c : (Class[]) get( DevChest.class, null, "EXCLUSIVE" )) for (com.shatteredpixel.shatteredpixeldungeon.journal.Catalog q : com.shatteredpixel.shatteredpixeldungeon.journal.Catalog.values()) if (q.items().contains( c )) dup.put( c.getSimpleName() + "@" + q, 1 ); ck( dup.isEmpty(), "앞 분류와 겹치는 것 " + dup.keySet() ); log( "POKER 문제 " + a.pBad ); st = 0; a.finishAll(); }
+	}
+	static void fit( String what ) throws Exception { TreeMap<String, String> bad = new TreeMap<>(); Window w = a.top(); if (w == null){ ck( false, "창 없음 " + what ); return; } float W = (Integer) get( Window.class, w, "width" ), H = (Integer) get( Window.class, w, "height" ); a.fits( w, W, H, what, bad ); ck( bad.isEmpty() && W + 12 <= com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene.uiCamera.width + 1 && H + 12 <= com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene.uiCamera.height, "창 크기 " + what + " " + W + "x" + H + " " + bad ); }
 }

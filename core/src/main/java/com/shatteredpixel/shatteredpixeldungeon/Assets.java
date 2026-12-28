@@ -154,6 +154,7 @@ public class Assets {
 		public static final String EXCALIBUR_SEAL = "interfaces/excalibur_seal.png";
 		public static final String GACHA = "interfaces/gacha.png";
 		public static final String FORESIGHT = "interfaces/foresight.png"; //모드: 예지의 부적 표식 9x9 두 장 — 맞음·빗나감 (tools/art-src/collector/omens.py)
+		public static final String POKER = "interfaces/poker.png";         //모드: 쇼다운의 카드 (tools/art-src/poker/poker_px.py)
 		public static final String COIN = "interfaces/coin.png";           //모드: 운명의 동전 44x44 16장 (앞면 태양 → 뒷면 달 → 앞면, tools/art-src/coin/coin_px.py)
 		public static final String CASINO_UI = "interfaces/casino_ui.png"; //전구 빛무리·카지노 단추·결과 띠·펠트 판·그림자·작은 동전 (슬롯머신 창도 씀)
 		public static final String SLOTS = "interfaces/slots.png";
@@ -432,6 +433,7 @@ public class Assets {
 		public static final String MAGIC_KNIGHT = "sprites/magic_knight_hd.png";
 		public static final String TAMER = "sprites/tamer_px.png";
 		public static final String GAMBLER = "sprites/gambler_hd.png";
+		public static final String FACE_CARD = "sprites/face_card.png";   //모드: 야바위의 엎어 둔 카드
 		public static final String GAMBLER_MASTER = "sprites/gambler_master_hd.png";
 		public static final String TAMER_SUMMONER = "sprites/summoner_px.png";
 		public static final String AVATARS  = "sprites/avatars.png";

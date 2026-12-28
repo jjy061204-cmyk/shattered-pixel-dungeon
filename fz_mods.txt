@@ -53,6 +53,8 @@ com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.elementalist.Spir
 com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.elementalist.SpiritSurge
 com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.elementalist.SpiritVolley
 com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.gambler.FateCoin
+com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.gambler.ShellGame
+com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.gambler.Showdown
 com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.magicknight.EtherArmor
 com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.magicknight.EtherDeepen
 com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.magus.ManaRelease
@@ -538,6 +540,7 @@ com.shatteredpixel.shatteredpixeldungeon.sprites.CrystalVeinSprites
 com.shatteredpixel.shatteredpixeldungeon.sprites.DarkShadowSprite
 com.shatteredpixel.shatteredpixeldungeon.sprites.DragonNestSprites
 com.shatteredpixel.shatteredpixeldungeon.sprites.EvolvedSprites
+com.shatteredpixel.shatteredpixeldungeon.sprites.FaceCardSprite
 com.shatteredpixel.shatteredpixeldungeon.sprites.FoodSheet
 com.shatteredpixel.shatteredpixeldungeon.sprites.GiantSlimeSprite
 com.shatteredpixel.shatteredpixeldungeon.sprites.GnollEmpireSprites
@@ -594,6 +597,7 @@ com.shatteredpixel.shatteredpixeldungeon.windows.WndModernShop
 com.shatteredpixel.shatteredpixeldungeon.windows.WndOilKit
 com.shatteredpixel.shatteredpixeldungeon.windows.WndPlatinumShop
 com.shatteredpixel.shatteredpixeldungeon.windows.WndSchools
+com.shatteredpixel.shatteredpixeldungeon.windows.WndShowdown
 com.shatteredpixel.shatteredpixeldungeon.windows.WndSlots
 com.shatteredpixel.shatteredpixeldungeon.windows.WndSpiritArts
 com.shatteredpixel.shatteredpixeldungeon.windows.WndSummonBook

@@ -77,10 +77,11 @@ public class DevChest extends Item {
 		return result;
 	}
 
-	//단추 하나로 꺼내는 것: 아이템 클래스, 영혼의 활은 어떤 모습인지까지
+	//단추 하나로 꺼내는 것: 아이템 클래스, 영혼의 활은 어떤 모습인지까지, 시공의 결정은 몇 성인지까지
 	private static class Pick {
 		final Class<?> cls;
 		final SpiritBow.Form form;
+		int stars = 0;
 
 		Pick( Class<?> cls, SpiritBow.Form form ){
 			this.cls = cls;
@@ -88,6 +89,7 @@ public class DevChest extends Item {
 		}
 
 		Item make(){
+			if (stars > 0) return new com.shatteredpixel.shatteredpixeldungeon.items.summoner.TimeCrystal( stars );
 			return form != null ? SpiritBow.of( form ) : (Item) Reflection.newInstance( cls );
 		}
 
@@ -103,6 +105,83 @@ public class DevChest extends Item {
 		for (Class<?> cls : itemClasses( cat )){
 			if (cls == SpiritBow.class){
 				for (SpiritBow.Form f : SpiritBow.Form.values()) result.add( new Pick( cls, f ) );
+			} else {
+				result.add( new Pick( cls, null ) );
+			}
+		}
+		return result;
+	}
+
+	//분류 하나: 도감의 분류, 또는 맨 뒤에 붙는 '직업 전용 장비'
+	private static class Section {
+		final Catalog cat;
+		Section( Catalog cat ){ this.cat = cat; }
+		String title(){ return cat != null ? cat.title() : txt( "exclusive" ); }
+		ArrayList<Pick> picks(){ return cat != null ? DevChest.picks( cat ) : exclusives(); }
+	}
+
+	//직업·전직이 처음부터 지니거나 그 직업의 가게에서만 사는 것들. 도감에 없어 앞 분류에서는 꺼낼 수 없음 (12-29, 사용자 요청)
+	//새 직업 전용 아이템을 만들고 도감에 넣지 않으면 여기에 더할 것
+	private static final Class<?>[] EXCLUSIVE = {
+			//도박사 · 마스터
+			com.shatteredpixel.shatteredpixeldungeon.items.artifacts.GamblerDeck.class,
+			com.shatteredpixel.shatteredpixeldungeon.items.weapon.TrumpDeck.class,
+			BrokenDeck.class, ChipCase.class,
+			//테이머 · 소환사
+			TamingCapsule.class, ExplorerToolbag.class,
+			com.shatteredpixel.shatteredpixeldungeon.items.summoner.SummonTome.class,
+			com.shatteredpixel.shatteredpixeldungeon.items.summoner.ContractSeal.class,
+			com.shatteredpixel.shatteredpixeldungeon.items.summoner.SummonScroll.class,
+			com.shatteredpixel.shatteredpixeldungeon.items.summoner.TimeCrystal.class,
+			//뱀파이어 · 정령사 · 마법 기사
+			com.shatteredpixel.shatteredpixeldungeon.items.artifacts.CrimsonGrail.class,
+			com.shatteredpixel.shatteredpixeldungeon.items.wands.ForestWand.class,
+			com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.EtherClay.class,
+			//막대 장인 · 자객
+			com.shatteredpixel.shatteredpixeldungeon.items.wands.WandKit.class,
+			OilKit.class, OilFlask.Animal.class, OilFlask.Plant.class,
+			//하이 롤러: 플래티넘 라운지의 물건
+			com.shatteredpixel.shatteredpixeldungeon.items.platinum.ArcanaCard.class,
+			com.shatteredpixel.shatteredpixeldungeon.items.platinum.MiniAnkh.class,
+			com.shatteredpixel.shatteredpixeldungeon.items.platinum.ReversalTonic.class,
+			com.shatteredpixel.shatteredpixeldungeon.items.platinum.FortuneTonic.class,
+			com.shatteredpixel.shatteredpixeldungeon.items.platinum.LastStandTonic.class,
+			com.shatteredpixel.shatteredpixeldungeon.items.platinum.FocusTonic.class,
+			com.shatteredpixel.shatteredpixeldungeon.items.platinum.WhetstoneCharm.class,
+			com.shatteredpixel.shatteredpixeldungeon.items.platinum.FeatherCharm.class,
+			com.shatteredpixel.shatteredpixeldungeon.items.platinum.RibbonCharm.class,
+			com.shatteredpixel.shatteredpixeldungeon.items.platinum.ChipCharm.class,
+			com.shatteredpixel.shatteredpixeldungeon.items.platinum.BellCharm.class,
+			com.shatteredpixel.shatteredpixeldungeon.items.platinum.KnotCharm.class,
+			com.shatteredpixel.shatteredpixeldungeon.items.platinum.FangCharm.class,
+			com.shatteredpixel.shatteredpixeldungeon.items.platinum.FireTalisman.class,
+			com.shatteredpixel.shatteredpixeldungeon.items.platinum.PoisonTalisman.class,
+			com.shatteredpixel.shatteredpixeldungeon.items.platinum.ParalysisTalisman.class,
+			com.shatteredpixel.shatteredpixeldungeon.items.platinum.FrostTalisman.class,
+			com.shatteredpixel.shatteredpixeldungeon.items.platinum.ShockTalisman.class,
+			com.shatteredpixel.shatteredpixeldungeon.items.platinum.LuckyDie.class,
+			com.shatteredpixel.shatteredpixeldungeon.items.platinum.EscapeChip.class,
+			com.shatteredpixel.shatteredpixeldungeon.items.platinum.SmokeCard.class,
+			com.shatteredpixel.shatteredpixeldungeon.items.platinum.FirstAidBandage.class,
+			com.shatteredpixel.shatteredpixeldungeon.items.platinum.GoldenCenser.class,
+			com.shatteredpixel.shatteredpixeldungeon.items.platinum.GildedSeal.class,
+			com.shatteredpixel.shatteredpixeldungeon.items.platinum.GoldenHourglass.class,
+			com.shatteredpixel.shatteredpixeldungeon.items.platinum.GoldenScales.class,
+			com.shatteredpixel.shatteredpixeldungeon.items.platinum.PlatinumSteak.class,
+			com.shatteredpixel.shatteredpixeldungeon.items.platinum.GildedMacaron.class,
+			com.shatteredpixel.shatteredpixeldungeon.items.platinum.CarrotCake.class,
+			com.shatteredpixel.shatteredpixeldungeon.items.platinum.JackpotCocktail.class
+	};
+
+	private static ArrayList<Pick> exclusives(){
+		ArrayList<Pick> result = new ArrayList<>();
+		for (Class<?> cls : EXCLUSIVE){
+			if (cls == com.shatteredpixel.shatteredpixeldungeon.items.summoner.TimeCrystal.class){
+				for (int s = 1; s <= 4; s++){
+					Pick p = new Pick( cls, null );
+					p.stars = s;
+					result.add( p );
+				}
 			} else {
 				result.add( new Pick( cls, null ) );
 			}
@@ -134,7 +213,7 @@ public class DevChest extends Item {
 
 		private static final int BTN_H = 18;
 
-		private final ArrayList<Catalog> cats = new ArrayList<>();
+		private final ArrayList<Section> cats = new ArrayList<>();
 		private final ArrayList<com.watabou.noosa.ui.Component> cells = new ArrayList<>();
 
 		private final int cols;
@@ -154,8 +233,9 @@ public class DevChest extends Item {
 		public WndDevChest(){
 			super();
 			for (Catalog cat : Catalog.values()){
-				if (!itemClasses( cat ).isEmpty()) cats.add( cat );
+				if (!itemClasses( cat ).isEmpty()) cats.add( new Section( cat ) );
 			}
+			cats.add( new Section( null ) );
 			if (catIdx >= cats.size()) catIdx = 0;
 
 			boolean wide = com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene.landscape();
@@ -248,7 +328,7 @@ public class DevChest extends Item {
 		private int perPage(){ return cols * rows; }
 
 		private int count(){
-			return pickingCategory ? cats.size() : picks( cats.get( catIdx ) ).size();
+			return pickingCategory ? cats.size() : cats.get( catIdx ).picks().size();
 		}
 
 		private int pageCount(){ return Math.max( 1, (count() + perPage() - 1) / perPage() ); }
@@ -267,7 +347,7 @@ public class DevChest extends Item {
 			float cw = (width - (cols - 1)) / (float) cols;
 			int start = page * perPage();
 			int end = Math.min( start + perPage(), count() );
-			ArrayList<Pick> picks = pickingCategory ? null : picks( cats.get( catIdx ) );
+			ArrayList<Pick> picks = pickingCategory ? null : cats.get( catIdx ).picks();
 			for (int i = start; i < end; i++){
 				final int idx = i;
 				com.shatteredpixel.shatteredpixeldungeon.ui.RedButton b;
@@ -319,7 +399,7 @@ public class DevChest extends Item {
 			barsFor = catIdx;
 			qtyUsed = false;
 			maxLvl = 0;
-			for (Pick p : picks( cats.get( catIdx ) )){
+			for (Pick p : cats.get( catIdx ).picks()){
 				Item it = p.make();
 				if (it == null) continue;
 				if (it.stackable) qtyUsed = true;
