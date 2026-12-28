@@ -430,10 +430,10 @@ public class Assets {
 		public static final String VAMPIRE   = "sprites/vampire_hd.png";
 		public static final String ELEMENTALIST = "sprites/elementalist_hd.png";
 		public static final String MAGIC_KNIGHT = "sprites/magic_knight_hd.png";
-		public static final String TAMER = "sprites/tamer_hd.png";
+		public static final String TAMER = "sprites/tamer_px.png";
 		public static final String GAMBLER = "sprites/gambler_hd.png";
 		public static final String GAMBLER_MASTER = "sprites/gambler_master_hd.png";
-		public static final String TAMER_SUMMONER = "sprites/summoner_robe_hd.png";
+		public static final String TAMER_SUMMONER = "sprites/summoner_px.png";
 		public static final String AVATARS  = "sprites/avatars.png";
 		public static final String PET      = "sprites/pet.png";
 		public static final String AMULET   = "sprites/amulet.png";
