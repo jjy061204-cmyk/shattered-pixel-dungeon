@@ -12,7 +12,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17, cache: gradle }
-      - run: chmod +x gradlew; for k in 1 2 3; do ./gradlew -q desktop:fuzzDist > build.txt 2>&1 && break; tail -60 build.txt; grep -q "429" build.txt || exit 1; sleep 60; done; ls fzlib | wc -l; du -sh fzlib
+      - run: chmod +x gradlew; for k in 1 2 3; do ./gradlew -q desktop:fuzzDist > build.txt 2>&1 && break; tail -60 build.txt; grep -q "429" build.txt || exit 1; sleep 60; done; ls fzlib; du -sh fzlib; V=0.8.12; M=https://repo1.maven.org/maven2/org/jacoco; mkdir -p cov; curl -sfL -o cov/agent.jar $M/org.jacoco.agent/$V/org.jacoco.agent-$V-runtime.jar; curl -sfL -o cov/cli.jar $M/org.jacoco.cli/$V/org.jacoco.cli-$V-nodeps.jar; ls -la cov; mv cov fzlib/
       - uses: actions/upload-artifact@v4
         with: { name: fzlib, path: fzlib, retention-days: 3 }
       - id: j
@@ -37,7 +37,8 @@ jobs:
           SEED: ${{ github.run_id }}
         run: |
           export LIBGL_ALWAYS_SOFTWARE=1; mkdir -p ap; end=$((SECONDS+MIN*60)); k=0; P=com.shatteredpixel.shatteredpixeldungeon
-          export CLASSPATH="$PWD/fzlib/*"; J="java -Xmx3g -Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8"
+          export CLASSPATH="$PWD/fzlib/*"; A="-javaagent:$PWD/fzlib/cov/agent.jar=destfile=$PWD/ap/cov.exec,append=true,includes=com.shatteredpixel.*:com.watabou.*"; [ -s fzlib/cov/agent.jar ] || A=""
+          J="java $A -Xmx3g -Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8"
           if [ "${C:0:2}" = "A " ]; then timeout $((MIN*60)) xvfb-run -a -s "-screen 0 2100x1600x24" $J $P.AutoPlay "${C:2}" > ap/log.txt 2>&1 || true
           else while [ $SECONDS -lt $end ]; do k=$((k+1)); timeout 600 xvfb-run -a -s "-screen 0 1000x1000x24" $J $P.Fuzz $C 6 $((SEED%1000000*100+k)) 2>&1 | grep -v --line-buffered "^   log " >> ap/log.txt || true; sleep 2; done; fi
           rm -rf ap/save; tail -3 ap/log.txt; if [ $(stat -c %s ap/log.txt) -gt 6000000 ]; then head -c 5000000 ap/log.txt > ap/l2; tail -c 900000 ap/log.txt >> ap/l2; mv ap/l2 ap/log.txt; fi
@@ -52,7 +53,11 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with: { pattern: "r_*", path: res }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: actions/download-artifact@v4
+        with: { name: fzlib, path: fzlib }
       - run: |
-          rm -rf ap; mkdir ap; for d in res/r_*; do n=$(basename $d); mkdir -p ap/$n; cp $d/log.txt ap/$n/ || true; ls $d > ap/$n/files.txt; for f in $(ls $d | grep -E 'fz_bug|trapped|p03_text_(land.*|teach|summonteach|contract|grail|excalibur|clay)_|n03_market_.*(buy|goods)|n03_frag.*info' | head -16); do cp $d/$f ap/$n/; done; done; du -sh ap
+          rm -rf ap; mkdir ap; java -jar fzlib/cov/cli.jar merge $(find res -name cov.exec) --destfile all.exec | tail -1; mkdir cls; for q in $(ls fzlib/*.jar | grep -iE "core|SPD-classes"); do (cd cls; unzip -qo ../$q "com/*"); done; java -jar fzlib/cov/cli.jar report all.exec --classfiles cls --xml cov.xml | tail -1; ls -la cov.xml; gzip -9 < cov.xml > ap/cov.xml.gz; cp all.exec ap/all.exec; for d in in res/r_*; do n=$(basename $d); mkdir -p ap/$n; cp $d/log.txt ap/$n/ || true; ls $d > ap/$n/files.txt; for f in $(ls $d | grep -E 'fz_bug|trapped|p03_text_(land.*|teach|summonteach|contract|grail|excalibur|clay)_|n03_market_.*(buy|goods)|n03_frag.*info' | head -16); do cp $d/$f ap/$n/; done; done; du -sh ap
           git config user.name check; git config user.email check@example.com
           git add -A -f ap; git commit -qm "점검 결과 [skip ci]"; git push -q origin HEAD:${{ github.ref_name }}

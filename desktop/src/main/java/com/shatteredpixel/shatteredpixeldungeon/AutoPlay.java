@@ -140,7 +140,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 	@Override public void create(){
 		super.create();
 		Thread.setDefaultUncaughtExceptionHandler( new Thread.UncaughtExceptionHandler(){
-			public void uncaughtException( Thread t, Throwable e ){ log( "CRASH in " + cur() + " 마지막 창 " + vHow ); e.printStackTrace( System.out ); System.out.flush(); Runtime.getRuntime().halt( 3 ); }
+			public void uncaughtException( Thread t, Throwable e ){ log( "CRASH in " + cur() + " 마지막 창 " + vHow ); e.printStackTrace( System.out ); System.out.flush(); stop( 3 ); }
 		} );
 		GLog.update.add( new Signal.Listener<String>(){
 			public boolean onSignal( String s ){ if (!s.trim().isEmpty()) System.out.println( "   log " + s.replace( '\n', ' ' ) ); return false; }
@@ -164,7 +164,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 	volatile long beatAt = 0;
 	void guard(){ final Thread main = Thread.currentThread(); Thread w = new Thread( "지킴이" ){ @Override public void run(){ while (true){ try { Thread.sleep( 2000 ); } catch (InterruptedException e){ return; } if (System.currentTimeMillis() - beatAt < 25000) continue;
 		for (int i = 0; i < 2; i++){ for (Map.Entry<Thread, StackTraceElement[]> e : Thread.getAllStackTraces().entrySet()) if (e.getKey() == main || e.getKey().getName().contains( "Actor" )){ StringBuilder b = new StringBuilder( "FROZEN " + e.getKey().getName() + " " + e.getKey().getState() ); int n = 0; for (StackTraceElement q : e.getValue()) if (n++ < 22) b.append( "\n   " ).append( q ); log( b.toString() ); } try { Thread.sleep( 700 ); } catch (InterruptedException e){ return; } }
-		System.out.flush(); Runtime.getRuntime().halt( 0 ); } } }; w.setDaemon( true ); w.start(); }
+		System.out.flush(); stop( 0 ); } } }; w.setDaemon( true ); w.start(); }
 	@Override public void render(){
 		if (beatAt == 0){ beatAt = System.currentTimeMillis(); guard(); } beatAt = System.currentTimeMillis();
 		long t0 = System.nanoTime(); lagFrom = t0; if (lagOn && lagPrev > 0){ lagWhole.add( (t0 - lagPrev) / 1e6f ); } if (lagGl != null) lagGl.reset(); lagPrev = lagOn ? t0 : 0;
@@ -263,7 +263,9 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		step( h );
 	}
 
-	void finishAll(){ log( "DONE" ); System.out.flush(); Runtime.getRuntime().halt( 0 ); }
+	//밟은 코드 기록(JaCoCo)이 켜져 있으면 적어 두고 끝냄 — 봇은 halt로 끝나 저절로 적히지 않음
+	static void stop( int code ){ try { Object g = Class.forName( "org.jacoco.agent.rt.RT" ).getMethod( "getAgent" ).invoke( null ); Class.forName( "org.jacoco.agent.rt.IAgent" ).getMethod( "dump", boolean.class ).invoke( g, false ); } catch (Throwable t){ } Runtime.getRuntime().halt( code ); }
+	void finishAll(){ log( "DONE" ); System.out.flush(); stop( 0 ); }
 
 	void next(){
 		if (idx >= 0){
