@@ -25,6 +25,7 @@ import com.shatteredpixel.shatteredpixeldungeon.ui.RedButton;
 import com.shatteredpixel.shatteredpixeldungeon.ui.ScrollingListPane;
 import com.shatteredpixel.shatteredpixeldungeon.ui.Window;
 import com.watabou.noosa.Image;
+import com.watabou.utils.ColorMath;
 import com.watabou.utils.Reflection;
 
 public class WndDevEnchant extends Window {
@@ -101,9 +102,10 @@ public class WndDevEnchant extends Window {
 					return true;
 				}
 			};
-			//이름을 마법의 빛깔로 (너무 어두운 빛깔은 읽히지 않으므로 회색으로)
+			//이름을 마법의 빛깔로 (어두운 빛깔은 읽히게 밝힘)
 			int c0 = glow == null ? 0xFFFFFF : glow.color;
-			row.hardlight( ((c0 >> 16) & 0xFF) + ((c0 >> 8) & 0xFF) + (c0 & 0xFF) < 200 ? 0x999999 : c0 );
+			int sum = ((c0 >> 16) & 0xFF) + ((c0 >> 8) & 0xFF) + (c0 & 0xFF);
+			row.hardlight( sum < 380 ? ColorMath.interpolate( c0, 0xFFFFFF, 0.5f ) : c0 );
 			list.addItem( row );
 		}
 	}
