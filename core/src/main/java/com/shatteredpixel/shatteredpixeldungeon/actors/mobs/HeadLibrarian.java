@@ -384,7 +384,7 @@ public class HeadLibrarian extends Mob implements ChampionStrike.Struck {
 		plan = ends;
 		call( "rays" );
 		cast( enemy.pos );
-		aim( RAYS, ChampionStrike.Style.ARCANE, cells, 24, 36, 0, false ).sparse();
+		aim( RAYS, ChampionStrike.Style.RUNE, cells, 24, 36, 0, false ).sparse();
 		return true;
 	}
 
@@ -392,18 +392,23 @@ public class HeadLibrarian extends Mob implements ChampionStrike.Struck {
 		if (first) combo = phase == 0 ? 1 : 2;   //뒤따르는 박자
 		HashSet<Integer> cells = new HashSet<>( square( enemy.pos, 1 ) );
 		ArrayList<Integer> around = square( enemy.pos, 4 );
-		for (int i = 0; i <= phase && !around.isEmpty(); i++) cells.addAll( square( Random.element( around ), 1 ) );
+		plan = new int[phase + 2];
+		plan[0] = enemy.pos;
+		for (int i = 0; i <= phase; i++){
+			plan[i + 1] = Random.element( around );
+			cells.addAll( square( plan[i + 1], 1 ) );
+		}
 		cells.remove( pos );
 		call( "burst" );
 		cast( enemy.pos );
-		aim( BURST, ChampionStrike.Style.ARCANE, cells, 20, 30, 0, false );
+		aim( BURST, ChampionStrike.Style.RUNE, cells, 20, 30, 0, false );
 		return true;
 	}
 
 	private boolean ink(){
 		ArrayList<Integer> cells = new ArrayList<>();
 		ConeAOE cone = new ConeAOE( new Ballistica( pos, enemy.pos, Ballistica.WONT_STOP ), 5, 100, Ballistica.STOP_SOLID | Ballistica.IGNORE_SOFT_SOLID );
-		for (int c : cone.cells) if (c != pos && floor( c )) cells.add( c );
+		for (int c : cone.cells) if (c != pos && floor( c ) && Dungeon.level.trueDistance( c, pos ) <= 5.2f) cells.add( c );
 		if (!cells.contains( enemy.pos )) return false;
 		call( "ink" );
 		cast( enemy.pos );
@@ -496,6 +501,9 @@ public class HeadLibrarian extends Mob implements ChampionStrike.Struck {
 			case REARRANGE:
 				shift = false;
 				if (l != null) l.rearrange( phase );
+				break;
+			case BURST:
+				for (int c : plan) if (Dungeon.level.heroFOV[c]) MageFX.play( com.shatteredpixel.shatteredpixeldungeon.effects.FxSheet.A_HIT, c );
 				break;
 			case RAYS:
 				if (sprite != null && sprite.parent != null && (sprite.visible || Dungeon.level.heroFOV[pos])){

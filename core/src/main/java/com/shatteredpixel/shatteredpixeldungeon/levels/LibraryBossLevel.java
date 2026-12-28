@@ -60,6 +60,9 @@ public class LibraryBossLevel extends Level implements FireBan, LibraryLevel.Dec
 	{
 		color1 = 0x4a5472;
 		color2 = 0xe0c890;
+
+		//서가가 어디서 밀려오는지 보이게 넓은 서고 전체를 비춤
+		viewDistance = Dungeon.isChallenged( com.shatteredpixel.shatteredpixeldungeon.Challenges.DARKNESS ) ? 4 : 14;
 	}
 
 	public static final int W = 31;

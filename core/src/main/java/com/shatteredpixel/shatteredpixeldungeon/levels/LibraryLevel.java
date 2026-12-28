@@ -170,7 +170,7 @@ public class LibraryLevel extends HallsLevel implements FireBan {
 
 	private boolean plain( int c ){
 		int t = map[c];
-		return (t == Terrain.EMPTY || t == Terrain.EMPTY_DECO || t == Terrain.EMPTY_SP || t == Terrain.GRASS) && traps.get( c ) == null && plants.get( c ) == null;
+		return (t == Terrain.EMPTY || t == Terrain.EMPTY_DECO || t == Terrain.EMPTY_SP || t == Terrain.GRASS) && traps.get( c ) == null && plants.get( c ) == null && heaps.get( c ) == null && findMob( c ) == null;
 	}
 
 	//이 칸을 막아도 둘레의 길이 끊기지 않는지: 둘레 여덟 칸의 걸을 수 있는 칸이 한 덩어리로 이어져 있어야 함

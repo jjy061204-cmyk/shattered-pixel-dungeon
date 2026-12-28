@@ -73,7 +73,7 @@ public class ChampionStrike extends FlavourBuff {
 		//요그제바의 분체: 시공의 빛(포격)·내리꽂기
 		RIFT( 0xB464FF ), QUAKE( 0xFFA030 ),
 		//잠식된 도서관장: 움직이는 서가
-		SHELF( 0xFFB850 );
+		SHELF( 0xFFB850 ), RUNE( 0x58A8FF );
 
 		public final int color;
 		Style( int color ){ this.color = color; }
@@ -426,6 +426,7 @@ public class ChampionStrike extends FlavourBuff {
 					break;
 				case GOLD: CellEmitter.get( c ).burst( GoldSparkle.BURST, 3 ); break;
 				case RIFT: CellEmitter.get( c ).burst( YogFragmentSprite.Mote.RIFT, few ? 4 : 2 ); break;
+				case RUNE:  CellEmitter.get( c ).burst( MageFX.Mote.RISE, sparse ? 1 : 2 ); break;   //큰 그림은 도서관장이 자리마다 하나씩
 				case SHELF: CellEmitter.get( c ).burst( Speck.factory( Speck.DUST ), 1 ); break;
 				case QUAKE:
 					CellEmitter.get( c ).burst( Speck.factory( Speck.ROCK ), 1 );
@@ -457,6 +458,7 @@ public class ChampionStrike extends FlavourBuff {
 			case GOLD:   Sample.INSTANCE.play( Assets.Sounds.GOLD, 1f, 0.9f ); break;
 			case VIOLET: Sample.INSTANCE.play( Assets.Sounds.HIT_MAGIC, 1f, 0.7f ); break;
 			case RIFT:   Sample.INSTANCE.play( Assets.Sounds.ZAP, 1f, 0.7f ); Sample.INSTANCE.play( Assets.Sounds.HIT_MAGIC, 0.8f, 0.8f ); break;
+			case RUNE:   Sample.INSTANCE.play( Assets.Sounds.HIT_MAGIC, 0.9f, 0.9f ); break;
 			case SHELF:  Sample.INSTANCE.play( Assets.Sounds.MISS, 1f, 0.5f ); break;
 			case QUAKE:  Sample.INSTANCE.play( Assets.Sounds.ROCKS, 1f, 0.8f ); PixelScene.shake( 3, 0.4f ); break;
 		}
