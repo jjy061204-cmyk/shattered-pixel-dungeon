@@ -192,7 +192,7 @@ public class HeadLibrarian extends Mob implements ChampionStrike.Struck {
 					combo = 0;
 					if (use( m, enemyInFOV, true )){
 						last = m;
-						wait = Math.max( 1, (phase == 2 ? 2 : 3) - (strong() ? 1 : 0) );
+						wait = phase == 2 || strong() ? 2 : 3;
 						return true;
 					}
 					w[m] = 0;

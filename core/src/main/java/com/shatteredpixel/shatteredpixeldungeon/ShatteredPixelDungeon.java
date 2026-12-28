@@ -74,6 +74,14 @@ public class ShatteredPixelDungeon extends Game {
 				com.shatteredpixel.shatteredpixeldungeon.actors.buffs.EnergyRush.class,
 				"com.shatteredpixel.shatteredpixeldungeon.actors.buffs.BonsterRush" );
 
+		//모드: 통솔의 반지는 몰입의 반지로 바뀜 (12-29)
+		com.watabou.utils.Bundle.addAlias(
+				com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfFocus.class,
+				"com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfCommand" );
+		com.watabou.utils.Bundle.addAlias(
+				com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfFocus.Focus.class,
+				"com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfCommand$Command" );
+
 		//모드: 방어의 마법부여는 없어지고 그 자리를 감속의 마법부여가 이어받음 (12-29)
 		com.watabou.utils.Bundle.addAlias(
 				com.shatteredpixel.shatteredpixeldungeon.items.weapon.enchantments.Slowing.class,

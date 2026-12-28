@@ -40,7 +40,6 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.RipperDemon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Scorpio;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Succubus;
-import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Imp;
 import com.shatteredpixel.shatteredpixeldungeon.effects.CellEmitter;
 import com.shatteredpixel.shatteredpixeldungeon.effects.particles.ElmoParticle;
 import com.shatteredpixel.shatteredpixeldungeon.effects.particles.ShadowParticle;
@@ -64,7 +63,7 @@ import com.watabou.utils.Reflection;
 
 import java.util.ArrayList;
 
-//모드 유물: 악마 계약서 (12-29, 사용자 요청) — 뒤집힌 던전에서 임프의 퀘스트를 마치면 받음
+//모드 유물: 악마 계약서 (12-29, 사용자 요청) — 뒤집힌 던전에서만 메마른 장미 대신 던전에 나오는 유물 (Generator.artifactClass)
 //서명하면 무작위 악마가 계약에 묶여 동료로 싸움. 능력치는 영웅 레벨에 비례하고, 25레벨에 원래 악마의 70%로 가장 셈
 public class DemonContract extends Artifact {
 
@@ -88,9 +87,9 @@ public class DemonContract extends Artifact {
 
 	private int demonID = 0;
 
-	//임프의 퀘스트를 마친 뒤, 뒤집힌 던전에서만 효력이 있음
+	//뒤집힌 던전에서만 효력이 있음
 	private static boolean valid(){
-		return InvertedDungeon.on() && Imp.Quest.isCompleted();
+		return InvertedDungeon.on();
 	}
 
 	//계약에 묶여 나와 있는 악마 (없으면 null)
@@ -396,9 +395,9 @@ public class DemonContract extends Artifact {
 
 	//───────────────────────── 계약에 묶인 악마 ─────────────────────────
 
-	//영웅 레벨에 비례 (25레벨에 원래 악마의 70%)
+	//영웅 레벨에 비례 (25레벨에 원래 악마의 70%). 이른 층에서도 주울 수 있어서 1레벨에도 조금은 쓸모가 있게 0이 아니라 15%에서 시작
 	public static float power( int lvl ){
-		return MAX_POWER * Math.min( 1f, lvl / FULL_LEVEL );
+		return MAX_POWER * (0.15f + 0.85f * Math.min( 1f, lvl / FULL_LEVEL ));
 	}
 
 	public static class Pact extends AllyBuff {

@@ -107,6 +107,11 @@ public class TerrainFeaturesTilemap extends DungeonTilemap {
 		stage = Math.min(stage, 4);
 		//모드: 깨어진 이차원(26~29층)은 가져온 지역의 풀 그림
 		stage = com.shatteredpixel.shatteredpixeldungeon.levels.ShatteredDimensionLevel.visualStage( stage );
+		//모드: 거대한 도서관은 양피지 풀·잿빛 석상·잉크 얼룩 (14줄, tools/art-src/library/features.py)
+		if (Dungeon.level instanceof com.shatteredpixel.shatteredpixeldungeon.levels.FireBan){
+			stage = 6;
+			if (tile == Terrain.EMBERS) return 128 + 16*stage + (DungeonTileSheet.getVisualWithAlts(DungeonTileSheet.EMBERS, pos) == DungeonTileSheet.EMBERS_ALT ? 12 : 11);
+		}
 		if (tile == Terrain.HIGH_GRASS){
 			if (DungeonTileSheet.getVisualWithAlts(DungeonTileSheet.RAISED_HIGH_GRASS, pos) == DungeonTileSheet.RAISED_HIGH_GRASS_ALT){
 				return 128 + 16*stage + 1;

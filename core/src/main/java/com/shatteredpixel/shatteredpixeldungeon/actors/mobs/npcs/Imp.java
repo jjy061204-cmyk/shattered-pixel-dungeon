@@ -81,9 +81,6 @@ public class Imp extends NPC {
 			Quest.reward = null;
 		}
 
-		//모드: 뒤집힌 던전에서는 퀘스트의 덤으로 악마 계약서를 건넴
-		giveContract( this );
-
 		//모드: 뒤집힌 던전에서는 퀘스트를 마치기만 하면 도시 끝자락(16층)에 상점을 차리러 감
 		if (Quest.isCompleted() && (Quest.score > 2000 || com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.on())
 				&& fieldOfView != null && !fieldOfView[Dungeon.hero.pos]){
@@ -100,15 +97,6 @@ public class Imp extends NPC {
 		return super.act();
 	}
 	
-	//임프나 임프 상점 주인이 한 번만 건넴 (예전 저장에서 이미 퀘스트를 마쳤으면 상점에서)
-	static void giveContract( final NPC giver ){
-		if (!com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.on() || !Quest.isCompleted() || Quest.contract) return;
-		if (giver.fieldOfView == null || !giver.fieldOfView[Dungeon.hero.pos]) return;
-		Quest.contract = true;
-		giver.yell( Messages.get( Imp.class, "contract" ) );
-		Dungeon.level.drop( new com.shatteredpixel.shatteredpixeldungeon.items.artifacts.DemonContract().identify( false ), Dungeon.hero.pos ).sprite.drop( giver.pos );
-	}
-
 	@Override
 	public int defenseSkill( Char enemy ) {
 		return INFINITE_EVASION;
@@ -230,7 +218,6 @@ public class Imp extends NPC {
 		//variables shared by both quests
 		private static boolean given;
 		private static boolean completed;
-		static boolean contract;   //모드: 악마 계약서를 건넸는지
 		public static Item reward; //just used to hold the reward if her's inventory is full in new version
 
 		//variables exclusive to new quest
@@ -243,7 +230,6 @@ public class Imp extends NPC {
 			spawned = false;
 			given = false;
 			completed = false;
-			contract = false;
 
 			reward = null;
 			hazardFreebies = 2;
@@ -280,7 +266,6 @@ public class Imp extends NPC {
 				
 				node.put( GIVEN, given );
 				node.put( COMPLETED, completed );
-				node.put( "contract", contract );
 				node.put( REWARD, reward );
 
 				node.put( HAZRD_FREEBIES, hazardFreebies );
@@ -320,7 +305,6 @@ public class Imp extends NPC {
 				
 				given = node.getBoolean( GIVEN );
 				completed = node.getBoolean( COMPLETED );
-				contract = node.getBoolean( "contract" );
 			}
 		}
 

@@ -114,6 +114,7 @@ public class RaisedTerrainTilemap extends DungeonTilemap {
 		}
 
 		int region = com.shatteredpixel.shatteredpixeldungeon.levels.ShatteredDimensionLevel.visualStage( Math.min( 4, (com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.eq()-1)/5 ) );
+		if (Dungeon.level instanceof com.shatteredpixel.shatteredpixeldungeon.levels.FireBan) region = 6;   //모드: 거대한 도서관의 양피지 덩굴
 		int regionOffset = region*4;
 
 		if (tile == Terrain.HIGH_GRASS){

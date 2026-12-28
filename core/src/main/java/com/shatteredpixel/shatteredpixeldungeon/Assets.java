@@ -104,6 +104,7 @@ public class Assets {
 		//모드: 거대한 도서관
 		public static final String TILES_LIBRARY = "environment/tiles_library.png";
 		public static final String WATER_LIBRARY = "environment/water_library.png";
+		public static final String CARPET_LIBRARY = "environment/custom_tiles/carpet_library.png";
 		public static final String LIBRARY_PROPS = "environment/custom_tiles/library_props.png";
 		//모드: 25층 고룡 보스 방 횃불 (벽 횃불·용암 화로 기둥, 꺼짐/켜짐)
 		public static final String RIFT_FENCE   = "environment/custom_tiles/rift_fence.png";

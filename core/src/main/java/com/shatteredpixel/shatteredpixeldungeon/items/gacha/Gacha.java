@@ -458,7 +458,7 @@ public class Gacha {
 		ArrayList<Class<? extends Artifact>> list = new ArrayList<>();
 		Generator.Category cat = Generator.Category.ARTIFACT;
 		for (int i = 0; i < cat.classes.length; i++){
-			if (cat.probs[i] > 0) list.add( (Class<? extends Artifact>) cat.classes[i] );
+			if (cat.probs[i] > 0) list.add( (Class<? extends Artifact>) Generator.artifactClass( i ) );
 		}
 		return list;
 	}
@@ -479,7 +479,7 @@ public class Gacha {
 		int start = region();
 		for (int k = 0; k < n; k++){
 			int i = order[ (start + k) % n ];
-			if (cat.probs[i] > 0) return (Class<? extends Artifact>) cat.classes[i];
+			if (cat.probs[i] > 0) return (Class<? extends Artifact>) Generator.artifactClass( i );
 		}
 		return null;
 	}

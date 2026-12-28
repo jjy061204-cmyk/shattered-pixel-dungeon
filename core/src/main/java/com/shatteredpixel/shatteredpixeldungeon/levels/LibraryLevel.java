@@ -231,7 +231,7 @@ public class LibraryLevel extends HallsLevel implements FireBan {
 			if (map[c] != Terrain.WALL || !frontWall( this, c )) continue;
 			if (best == -1 || trueDistance( c + w, in ) < trueDistance( best + w, in )) best = c;
 		}
-		if (best != -1 && distance( best + w, in ) <= 8) props[best] = SIGN;
+		if (best != -1) props[best] = SIGN;
 
 		ArrayList<Integer> lamps = new ArrayList<>();
 		float dark = 0.02f + 0.02f * Math.max( 0, Dungeon.depth - 21 );   //깊을수록 잠식된 자국이 많음

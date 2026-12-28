@@ -1805,6 +1805,8 @@ public class Hero extends Char {
 		
 		//모드: 자객이 무기에 바른 기름
 		damage = com.shatteredpixel.shatteredpixeldungeon.items.BladeOil.onAttack( this, enemy, damage, wep );
+		//모드: 몰입의 반지 (같은 적을 이어서 맞힌 횟수)
+		com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfFocus.onHit( this, enemy );
 		//모드: 기사단장의 기세
 		com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Swordsmanship.onHeroHit( this, enemy );
 
