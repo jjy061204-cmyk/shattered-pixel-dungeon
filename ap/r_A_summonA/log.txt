@@ -1,0 +1,53 @@
+[Controllers] added manager for application, 1 managers active
+[GAME] @@ 당신은 던전의 25층으로 올라왔다.
+[GAME] @@ 던전의 23층으로 돌아왔다.
+[GAME] ** 당신은 진한 풀 냄새를 맡았다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 초보 탐험가 (6레벨 도달)
+AP START p03_summon00 화면층=23 level=HallsLevel feel=GRASS view=8/8 lvl=6 HT=45 +1
+AP   t1 boss=- enemies=0 taken=0 max=0
+AP SUMMON p03_summon00 n=9 samples=207 runWhileStill={} seen={BlackSlime.idle=149, BlackSlime.special=41, BlueSlime.idle=149, BlueSlime.special=41, EarthWisp.idle=143, EarthWisp.special=47, Fairy.idle=143, Fairy.special=47, Goblin.idle=143, Goblin.special=47, HornRabbit.idle=143, HornRabbit.special=47, MudGolem.idle=143, MudGolem.special=47, RedSlime.idle=149, RedSlime.special=41, Slime.idle=149, Slime.special=41}
+AP END p03_summon00 turns=8 taken=0 maxHit=0 dodges=0 trapped=0 events={}
+[GAME] @@ 던전의 23층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 당신은 물이 흐르는 소리를 들었다.
+AP START p03_summon01 화면층=23 level=HallsLevel feel=WATER view=8/8 lvl=6 HT=45 +1
+[GAME] @@ 배지 해금: 초보 몬스터 사냥꾼 (한 판에 적 10마리 처치)
+AP   t1 boss=- enemies=0 taken=0 max=0
+AP SUMMON p03_summon01 n=9 samples=212 runWhileStill={} seen={Firefly.idle=147, Firefly.special=47, FrogKnight.idle=147, FrogKnight.special=47, GoblinShaman.idle=147, GoblinShaman.special=47, GrayWolf.idle=147, GrayWolf.special=47, Kobold.idle=147, Kobold.special=47, Mushling.idle=147, Mushling.special=47, Sapling.idle=147, Sapling.special=47, SpikeTurtle.idle=147, SpikeTurtle.special=47, StoneGolem.idle=147, StoneGolem.special=47}
+AP END p03_summon01 turns=8 taken=0 maxHit=0 dodges=0 trapped=0 events={}
+[GAME] @@ 던전의 23층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+AP START p03_summon02 화면층=23 level=HallsLevel feel=NONE view=8/8 lvl=6 HT=45 +1
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+AP   t1 boss=- enemies=0 taken=8950 max=8950
+AP SUMMON p03_summon02 n=9 samples=200 runWhileStill={} seen={Cockatrice.idle=138, Cockatrice.special=45, FlameSlime.idle=144, FlameSlime.special=39, FlowerFairy.idle=138, FlowerFairy.special=45, FrostSlime.idle=144, FrostSlime.special=39, MushBrawler.idle=138, MushBrawler.special=45, RockSpirit.idle=138, RockSpirit.special=45, ShadowSlime.idle=144, ShadowSlime.special=39, SlimeHeap.idle=144, SlimeHeap.special=39, ThunderRabbit.idle=138, ThunderRabbit.special=45}
+AP END p03_summon02 turns=8 taken=8950 maxHit=8950 dodges=0 trapped=0 events={}
+[GAME] @@ 던전의 23층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 이 층엔 많은 비밀이 숨겨져 있는 것 같다...
+AP START p03_summon03 화면층=23 level=HallsLevel feel=SECRETS view=8/8 lvl=7 HT=50 +1
+AP   t1 boss=- enemies=0 taken=0 max=0
+AP SUMMON p03_summon03 n=9 samples=226 runWhileStill={} seen={Centaur.idle=156, Centaur.special=51, DarkElf.idle=156, DarkElf.special=51, ElfArcher.idle=156, ElfArcher.special=51, LanternFly.idle=156, LanternFly.special=51, Lizardman.idle=156, Lizardman.special=51, Magitech.idle=156, Magitech.special=51, OrcWarrior.idle=156, OrcWarrior.special=51, RockGolem.idle=156, RockGolem.special=51, Salamander.idle=156, Salamander.special=51}
+AP END p03_summon03 turns=8 taken=0 maxHit=0 dodges=0 trapped=0 events={}
+[GAME] @@ 던전의 23층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 당신은 물이 흐르는 소리를 들었다.
+AP START p03_summon04 화면층=23 level=HallsLevel feel=WATER view=8/8 lvl=7 HT=50 +1
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+AP   t1 boss=- enemies=0 taken=8945 max=8945
+AP SUMMON p03_summon04 n=9 samples=187 runWhileStill={} seen={CrystalSlime.idle=135, CrystalSlime.special=37, EarthSpirit.idle=130, EarthSpirit.special=42, FairyPrincess.idle=130, FairyPrincess.special=42, GoblinWarlock.idle=130, GoblinWarlock.special=42, HelmSlime.idle=135, HelmSlime.special=37, LavaSlime.idle=135, LavaSlime.special=37, MushKnight.idle=130, MushKnight.special=42, VoidSlime.idle=135, VoidSlime.special=37, WarRabbit.idle=130, WarRabbit.special=42}
+AP END p03_summon04 turns=8 taken=8945 maxHit=8945 dodges=0 trapped=0 events={}
+AP DONE
