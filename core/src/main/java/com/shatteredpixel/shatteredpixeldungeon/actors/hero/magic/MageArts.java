@@ -357,7 +357,7 @@ public class MageArts {
 			return Messages.get( this, "desc", MageSpell.THUNDER_MARK.min( l ), MageSpell.THUNDER_MARK.max( l ), left );
 		}
 		@Override public void fx( boolean on ){
-			if (on && mark == null) mark = new SheetFX( FxSheet.S_BRAND ).on( target.sprite, 0, -target.sprite.bodyHeight() / 2 - 7 ).loop().show();
+			if (on && (mark == null || mark.parent == null)) mark = new SheetFX( FxSheet.S_BRAND ).on( target.sprite, 0, -target.sprite.bodyHeight() / 2 - 7 ).loop().show();
 			else if (!on && mark != null){ mark.killAndErase(); mark = null; }
 		}
 		@Override public void storeInBundle( Bundle b ){ super.storeInBundle( b ); b.put( "left", left ); }
@@ -918,7 +918,7 @@ public class MageArts {
 		@Override public void fx( boolean on ){
 			if (on){
 				target.sprite.add( CharSprite.State.PARALYSED );
-				if (look == null) look = new SheetFX( FxSheet.Q_BUBBLE ).on( target.sprite, 0, 0 ).loop().show();
+				if ((look == null || look.parent == null)) look = new SheetFX( FxSheet.Q_BUBBLE ).on( target.sprite, 0, 0 ).loop().show();
 			} else {
 				if (target.paralysed <= 1) target.sprite.remove( CharSprite.State.PARALYSED );
 				if (look != null){ look.killAndErase(); look = null; }
@@ -1096,7 +1096,7 @@ public class MageArts {
 		}
 		@Override public void fx( boolean on ){
 			if (look() == null) return;
-			if (on && look == null) look = new SheetFX( look() ).on( target.sprite, 0, 0 ).loop().fade( 0.85f ).show();
+			if (on && (look == null || look.parent == null)) look = new SheetFX( look() ).on( target.sprite, 0, 0 ).loop().fade( 0.85f ).show();
 			else if (!on && look != null){ look.killAndErase(); look = null; }
 		}
 		@Override public void storeInBundle( Bundle b ){ super.storeInBundle( b ); b.put( "left", left ); }
@@ -1126,7 +1126,7 @@ public class MageArts {
 		@Override protected MageSpell spell(){ return MageSpell.FROST_ARMOR; }
 		private MageFX.Orbit shards;
 		@Override public void fx( boolean on ){
-			if (on && shards == null) shards = MageFX.Orbit.on( target.sprite, FxSheet.I_ORB, 4, 13, 5, -2, 2.2f, false );
+			if (on && (shards == null || shards.parent == null)) shards = MageFX.Orbit.on( target.sprite, FxSheet.I_ORB, 4, 13, 5, -2, 2.2f, false );
 			else if (!on && shards != null){ shards.killAndErase(); shards = null; }
 		}
 		@Override public int icon(){ return BuffIndicator.ARMOR; }
@@ -1160,7 +1160,7 @@ public class MageArts {
 		}
 		private MageFX.Orbit blades;
 		@Override public void fx( boolean on ){
-			if (on && blades == null) blades = MageFX.Orbit.on( target.sprite, FxSheet.T_ORBIT, 6, 30, 20, 0, 4.4f, true );
+			if (on && (blades == null || blades.parent == null)) blades = MageFX.Orbit.on( target.sprite, FxSheet.T_ORBIT, 6, 30, 20, 0, 4.4f, true );
 			else if (!on && blades != null){ blades.killAndErase(); blades = null; }
 		}
 		@Override public int icon(){ return BuffIndicator.WEAPON; }
@@ -1278,7 +1278,7 @@ public class MageArts {
 			return Messages.get( this, spell.name().toLowerCase(), left, spell.min( l ), spell.max( l ) );
 		}
 		@Override public void fx( boolean on ){
-			if (on && look == null && here()){
+			if (on && (look == null || look.parent == null) && here()){
 				if (spell == MageSpell.THUNDERCLOUD) look = MageFX.Patch.over( FxSheet.S_CLOUD, cell, 22, 0.86f );
 				else if (spell == MageSpell.MAELSTROM) look = MageFX.Patch.lay( FxSheet.Q_POOL, cell, 0.9f );
 				else look = MageFX.Patch.lay( spell == MageSpell.NEBULA ? FxSheet.C_NEBULA : FxSheet.E_SAND, cell, spell == MageSpell.NEBULA ? 1f : 0.88f );

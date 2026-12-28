@@ -119,6 +119,9 @@ public class KingsCrown extends Item {
 			}
 		}
 
+		//모드: 왕관을 한 번 더 써서 능력을 바꾸면 예전 능력의 특성은 비움 (찍은 포인트는 돌아옴)
+		if (hero.armorAbility != null && hero.armorAbility.getClass() != ability.getClass()) hero.talents.get(3).clear();
+
 		hero.armorAbility = ability;
 		Talent.initArmorTalents(hero);
 

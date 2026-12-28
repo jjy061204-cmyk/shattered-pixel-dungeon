@@ -860,7 +860,7 @@ public class MageCast {
 			return Messages.get( this, "desc", MageSpell.STORM_ORB.min( l ), MageSpell.STORM_ORB.max( l ), left );
 		}
 		@Override public void fx( boolean on ){
-			if (on && ball == null && here()) ball = MageFX.Drift.at( FxSheet.S_ORB, cell );
+			if (on && (ball == null || ball.parent == null) && here()) ball = MageFX.Drift.at( FxSheet.S_ORB, cell );
 			else if (!on && ball != null){ ball.end(); ball = null; }
 		}
 		private static final String CELL = "cell", LEFT = "left", DEPTH = "depth", BRANCH = "branch";
@@ -900,7 +900,7 @@ public class MageCast {
 		@Override public float iconFadePercent(){ return Math.max( 0, (DURATION - visualcooldown()) / DURATION ); }
 		private SheetFX aura;
 		@Override public void fx( boolean on ){
-			if (on && aura == null) aura = new SheetFX( FxSheet.S_AURA ).on( target.sprite, 0, 0 ).loop().fade( 0.75f ).show();
+			if (on && (aura == null || aura.parent == null)) aura = new SheetFX( FxSheet.S_AURA ).on( target.sprite, 0, 0 ).loop().fade( 0.75f ).show();
 			else if (!on && aura != null){ aura.killAndErase(); aura = null; }
 		}
 		@Override public String desc(){
@@ -1231,6 +1231,8 @@ public class MageCast {
 		}
 
 		private void redraw(){
+			//다른 층에 다녀오면 예전 화면의 밤하늘은 이미 지워져 있음
+			if (sky != null && sky.gone()) sky = null;
 			if (sky == null) fx( true );
 			else sky.set( cells, edges( cells ) );
 		}
@@ -1299,6 +1301,7 @@ public class MageCast {
 			return Messages.get( this, "desc", cells.size(), MAX, left );
 		}
 		@Override public void fx( boolean on ){
+			if (sky != null && sky.gone()) sky = null;
 			if (on && sky == null && here() && !cells.isEmpty()){
 				sky = MageFX.Sky.open();
 				sky.set( cells, edges( cells ) );
