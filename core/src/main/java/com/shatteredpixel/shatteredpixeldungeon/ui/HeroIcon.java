@@ -168,6 +168,8 @@ public class HeroIcon extends Image {
 	//모드: 어나더 마법사 '마도사' (12-25) — 192~219는 비어 있음(마법 아이콘은 12-26에 interfaces/mage_spells.png로 옮김), 갑옷 능력
 	public static final int MANA_RELEASE    = 220;
 	//모드: 테이머·소환사 갑옷 능력 (tools/art-src/tamer_arts/icons.py)
+	public static final int SHOWDOWN        = 192;   //모드: 도박사 쇼다운·야바위 (tools/art-src/poker/poker_px.py)
+	public static final int SHELL_GAME      = 193;
 	public static final int BEAST_RIDE      = 121;
 	public static final int STAMPEDE        = 122;
 	public static final int HUNT_CALL       = 123;

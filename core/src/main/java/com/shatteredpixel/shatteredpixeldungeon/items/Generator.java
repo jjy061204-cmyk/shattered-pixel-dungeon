@@ -570,8 +570,11 @@ public class Generator {
 					RingOfMight.class,
 					RingOfSharpshooting.class,
 					RingOfTenacity.class,
-					RingOfWealth.class};
-			RING.defaultProbs = new float[]{ 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3 };
+					RingOfWealth.class,
+					//모드 (12-29)
+					com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfAmbush.class,
+					com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfCommand.class};
+			RING.defaultProbs = new float[]{ 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3 };
 			RING.probs = RING.defaultProbs.clone();
 			
 			ARTIFACT.classes = new Class<?>[]{
@@ -650,6 +653,13 @@ public class Generator {
 				cat.seed = Random.Long();
 				cat.dropped = 0;
 			}
+		}
+	}
+
+	//모드: 뒤집힌 던전에서는 유령의 퀘스트가 맨 끝에 있어 메마른 장미를 쓸 수 없으므로 나오지 않음 (그 몫은 임프가 주는 악마 계약서)
+	public static void dropRose(){
+		for (int i = 0; i < Category.ARTIFACT.classes.length; i++){
+			if (Category.ARTIFACT.classes[i] == com.shatteredpixel.shatteredpixeldungeon.items.artifacts.DriedRose.class) Category.ARTIFACT.probs[i] = 0;
 		}
 	}
 

@@ -74,6 +74,14 @@ public class ShatteredPixelDungeon extends Game {
 				com.shatteredpixel.shatteredpixeldungeon.actors.buffs.EnergyRush.class,
 				"com.shatteredpixel.shatteredpixeldungeon.actors.buffs.BonsterRush" );
 
+		//모드: 방어의 마법부여는 없어지고 그 자리를 감속의 마법부여가 이어받음 (12-29)
+		com.watabou.utils.Bundle.addAlias(
+				com.shatteredpixel.shatteredpixeldungeon.items.weapon.enchantments.Slowing.class,
+				"com.shatteredpixel.shatteredpixeldungeon.items.weapon.enchantments.Blocking" );
+		com.watabou.utils.Bundle.addAlias(
+				com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Barrier.class,
+				"com.shatteredpixel.shatteredpixeldungeon.items.weapon.enchantments.Blocking$BlockBuff" );
+
 		//모드: 염통꼬치는 토마토 베이컨 꼬치로 바뀜
 		com.watabou.utils.Bundle.addAlias(
 				com.shatteredpixel.shatteredpixeldungeon.items.modern.ModernFoods.BaconTomatoSkewer.class,

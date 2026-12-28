@@ -54,6 +54,7 @@ public class ImpShopkeeper extends Shopkeeper {
 			}
 			seenBefore = true;
 		}
+		Imp.giveContract( this );   //모드: 뒤집힌 던전
 
 		return super.act();
 	}

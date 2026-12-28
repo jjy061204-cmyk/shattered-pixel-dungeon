@@ -492,8 +492,10 @@ public enum HeroClass {
 					return new ArmorAbility[]{new com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.magus.ManaRelease()};
 				}
 				return new ArmorAbility[]{new ElementalBlast(), new WildMagic(), new WarpBeacon()};
-			case GAMBLER:   //모드: 운명의 동전 + 아직 도적의 것 둘을 빌림
-				return new ArmorAbility[]{new com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.gambler.FateCoin(), new SmokeBomb(), new DeathMark()};
+			case GAMBLER:   //모드: 운명의 동전 · 쇼다운 · 야바위
+				return new ArmorAbility[]{new com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.gambler.FateCoin(),
+						new com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.gambler.Showdown(),
+						new com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.gambler.ShellGame()};
 			case TAMER:   //모드: 테이머 — 맹수 기승 · 짐승 떼의 질주 · 사냥 개시 / 소환사 — 이차원의 문 · 강제 계약 · 전설 현현 (12-26)
 				if (com.shatteredpixel.shatteredpixeldungeon.AnotherMode.drawAnother( this )){
 					return new ArmorAbility[]{new com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.summoner.DimensionGate(),
@@ -548,7 +550,7 @@ public enum HeroClass {
 			case MAGIC_KNIGHT:
 				return Assets.Sprites.MAGIC_KNIGHT;
 			case TAMER:
-				return Assets.Sprites.TAMER;
+				return com.shatteredpixel.shatteredpixeldungeon.AnotherMode.drawAnother( this ) ? Assets.Sprites.TAMER_SUMMONER : Assets.Sprites.TAMER;
 			case GAMBLER:
 				return Assets.Sprites.GAMBLER;
 		}
@@ -560,8 +562,7 @@ public enum HeroClass {
 			case VAMPIRE:   return Assets.Sprites.VAMPIRE;
 			case ELEMENTALIST: return Assets.Sprites.ELEMENTALIST;
 			case MAGIC_KNIGHT: return Assets.Sprites.MAGIC_KNIGHT;
-			case TAMER:     return com.shatteredpixel.shatteredpixeldungeon.AnotherMode.drawAnother( this )
-					? Assets.Sprites.TAMER_SUMMONER : Assets.Sprites.TAMER;
+			//테이머·소환사는 12-29부터 원작 영웅과 같은 12x15 도트 (spritesheet)
 			case GAMBLER:   return com.shatteredpixel.shatteredpixeldungeon.AnotherMode.drawAnother( this )
 					? Assets.Sprites.GAMBLER_MASTER : Assets.Sprites.GAMBLER;
 			default:        return null;
@@ -569,9 +570,7 @@ public enum HeroClass {
 	}
 
 	//모드: 세밀한 도트 영웅을 그릴 때 곱하는 크기. 지금은 모든 영웅이 뱀파이어 기준(키 57칸)으로 그려져 있어 1
-	// (소환사만 받은 그림의 칸을 그대로 써서 키가 47칸이라 그만큼 키움 — 게임에서 한 칸이 0.375배)
 	public float hdScale(){
-		if (this == TAMER && com.shatteredpixel.shatteredpixeldungeon.AnotherMode.drawAnother( this )) return 0.375f / 0.32f;
 		return 1f;
 	}
 

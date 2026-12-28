@@ -22,9 +22,11 @@
 package com.shatteredpixel.shatteredpixeldungeon.windows;
 
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
+import com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Ghost;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.items.armor.Armor;
+import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfUpgrade;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.Weapon;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
@@ -32,6 +34,7 @@ import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.FetidRatSprite;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.GnollTricksterSprite;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.GreatCrabSprite;
+import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite;
 import com.shatteredpixel.shatteredpixeldungeon.ui.ItemButton;
 import com.shatteredpixel.shatteredpixeldungeon.ui.RedButton;
 import com.shatteredpixel.shatteredpixeldungeon.ui.RenderedTextBlock;
@@ -59,17 +62,17 @@ public class WndSadGhost extends Window {
 			case 1:default:
 				titlebar.icon( new FetidRatSprite() );
 				titlebar.label( Messages.get(this, "rat_title") );
-				message = PixelScene.renderTextBlock( Messages.get(this, "rat")+"\n\n"+Messages.get(this, "give_item"), 6 );
+				message = PixelScene.renderTextBlock( Messages.get(this, "rat")+"\n\n"+Messages.get(this, InvertedDungeon.on() ? "give_upgrade" : "give_item"), 6 );
 				break;
 			case 2:
 				titlebar.icon( new GnollTricksterSprite() );
 				titlebar.label( Messages.get(this, "gnoll_title") );
-				message = PixelScene.renderTextBlock( Messages.get(this, "gnoll")+"\n\n"+Messages.get(this, "give_item"), 6 );
+				message = PixelScene.renderTextBlock( Messages.get(this, "gnoll")+"\n\n"+Messages.get(this, InvertedDungeon.on() ? "give_upgrade" : "give_item"), 6 );
 				break;
 			case 3:
 				titlebar.icon( new GreatCrabSprite());
 				titlebar.label( Messages.get(this, "crab_title") );
-				message = PixelScene.renderTextBlock( Messages.get(this, "crab")+"\n\n"+Messages.get(this, "give_item"), 6 );
+				message = PixelScene.renderTextBlock( Messages.get(this, "crab")+"\n\n"+Messages.get(this, InvertedDungeon.on() ? "give_upgrade" : "give_item"), 6 );
 				break;
 
 		}
@@ -80,6 +83,20 @@ public class WndSadGhost extends Window {
 		message.maxWidth(WIDTH);
 		message.setPos(0, titlebar.bottom() + GAP);
 		add( message );
+
+		//모드: 뒤집힌 던전에서는 여정의 끝에 만나므로, 새 장비 대신 지닌 아이템 하나를 강화해 줌 (12-29, 사용자 요청)
+		if (InvertedDungeon.on()) {
+			RedButton btnUpgrade = new RedButton( Messages.get(this, "choose") ){
+				@Override
+				protected void onClick() {
+					GameScene.selectItem( upgradeSelector );
+				}
+			};
+			btnUpgrade.setRect( 0, message.bottom() + BTN_GAP, WIDTH, 18 );
+			add( btnUpgrade );
+			resize( WIDTH, (int) btnUpgrade.bottom() );
+			return;
+		}
 
 		//모드: 유령에게서 받은 장비라는 표시 (메마른 장미의 유령에게 들려주면 전용 장비로 바뀜)
 		if (Ghost.Quest.weapon != null) Ghost.Quest.weapon.ghostGift = true;
@@ -108,6 +125,38 @@ public class WndSadGhost extends Window {
 		resize(WIDTH, (int) btnArmor.bottom() + BTN_GAP);
 	}
 	
+	private final WndBag.ItemSelector upgradeSelector = new WndBag.ItemSelector() {
+		@Override
+		public String textPrompt() {
+			return Messages.get( WndSadGhost.class, "prompt" );
+		}
+
+		@Override
+		public boolean itemSelectable( Item item ) {
+			return item.isUpgradable();
+		}
+
+		@Override
+		public void onSelect( final Item item ) {
+			if (item == null || !ghost.isAlive()) return;
+			GameScene.show( new WndOptions( new ItemSprite( item ), Messages.titleCase( item.title() ),
+					Messages.get( WndSadGhost.class, "sure" ),
+					Messages.get( WndSadGhost.class, "yes" ), Messages.get( WndSadGhost.class, "no" ) ){
+				@Override
+				protected void onSelect( int index ) {
+					if (index != 0 || !ghost.isAlive()) return;
+					WndSadGhost.this.hide();
+					Item got = ScrollOfUpgrade.bless( Dungeon.hero, item );
+					Item.updateQuickslot();
+					GLog.p( Messages.get( WndSadGhost.class, "blessed", got.title() ) );
+					ghost.yell( Messages.get( WndSadGhost.class, "farewell" ) );
+					ghost.die( null );
+					Ghost.Quest.complete();
+				}
+			} );
+		}
+	};
+
 	private void selectReward( Item reward ) {
 		
 		hide();

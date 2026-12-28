@@ -31,7 +31,9 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Fire;
 import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Freezing;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.AllyBuff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Amok;
-import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Barrier;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Haste;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Slow;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Weakness;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Bleeding;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Blindness;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
@@ -75,7 +77,11 @@ import com.shatteredpixel.shatteredpixeldungeon.items.weapon.curses.Sacrificial;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.curses.Wayward;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.curses.Wondrous;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.enchantments.Blazing;
-import com.shatteredpixel.shatteredpixeldungeon.items.weapon.enchantments.Blocking;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.enchantments.Contagious;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.enchantments.Echoing;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.enchantments.Energizing;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.enchantments.Slowing;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.enchantments.Swift;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.enchantments.Blooming;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.enchantments.Chilling;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.enchantments.Corrupting;
@@ -121,7 +127,11 @@ public class ElementalStrike extends ArmorAbility {
 		effectTypes.put(Kinetic.class,      MagicMissile.FORCE_CONE);
 		effectTypes.put(Shocking.class,     MagicMissile.SPARK_CONE);
 		effectTypes.put(Venomous.class,     MagicMissile.POISON_CONE);
-		effectTypes.put(Blocking.class,     MagicMissile.WARD_CONE);
+		effectTypes.put(Echoing.class,      MagicMissile.MAGIC_MISS_CONE);
+		effectTypes.put(Contagious.class,   MagicMissile.POISON_CONE);
+		effectTypes.put(Energizing.class,   MagicMissile.SPARK_CONE);
+		effectTypes.put(Slowing.class,      MagicMissile.WARD_CONE);
+		effectTypes.put(Swift.class,        MagicMissile.FORCE_CONE);
 		effectTypes.put(Blooming.class,     MagicMissile.FOLIAGE_CONE);
 		effectTypes.put(Eldritch.class,     MagicMissile.SHADOW_CONE);
 		effectTypes.put(Elastic.class,      MagicMissile.FORCE_CONE);
@@ -270,13 +280,13 @@ public class ElementalStrike extends ArmorAbility {
 				storedKineticDamage = hero.buff(Kinetic.ConservedDamage.class).damageBonus();
 			}
 
-		//*** Blocking ***
-		} else if (ench instanceof Blocking){
-			if (targetsHit > 0){
-				int shield = Math.round(Math.round(6f*targetsHit*powerMulti));
-				Buff.affect(hero, Barrier.class).setShield(Math.round(6f*targetsHit*powerMulti));
-				hero.sprite.showStatusWithIcon(CharSprite.POSITIVE, Integer.toString(shield), FloatingText.SHIELDING);
-			}
+		//*** 모드: 충전 ***
+		} else if (ench instanceof Energizing){
+			if (targetsHit > 0) Energizing.charge(hero, 2f*targetsHit*powerMulti);
+
+		//*** 모드: 찰나 ***
+		} else if (ench instanceof Swift){
+			if (targetsHit > 0) Buff.prolong(hero, Haste.class, Math.min(10f, 2f*targetsHit*powerMulti));
 
 		//*** Vampiric ***
 		} else if (ench instanceof Vampiric){
@@ -462,6 +472,29 @@ public class ElementalStrike extends ArmorAbility {
 						true,
 						true,
 						ElementalStrike.this);
+			}
+
+		//*** 모드: 감속 ***
+		} else if (ench instanceof Slowing){
+			for (Char ch : affected){
+				Buff.prolong(ch, Slow.class, 4f*powerMulti);
+			}
+
+		//*** 모드: 잔향 ***
+		} else if (ench instanceof Echoing){
+			for (Char ch : affected){
+				if (ch != primaryTarget) {
+					Buff.affect(ch, Echoing.Echo.class).add(Math.round(powerMulti*Hero.heroDamageIntRange(10, 20)));
+				}
+			}
+
+		//*** 모드: 전염 ***
+		} else if (ench instanceof Contagious){
+			for (Char ch : affected){
+				if (primaryTarget != null && ch != primaryTarget && primaryTarget.isAlive()) {
+					Contagious.spread(primaryTarget, ch, 6f*powerMulti);
+				}
+				Buff.prolong(ch, Weakness.class, 6f*powerMulti);
 			}
 
 		//*** Eldritch ***

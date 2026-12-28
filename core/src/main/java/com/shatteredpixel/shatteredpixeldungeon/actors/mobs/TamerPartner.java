@@ -2944,7 +2944,8 @@ public class TamerPartner {
 	//동료가 행동하는 중(빔·폭발 등)에 영웅·다른 아군이 다치지 않게
 	public static boolean blockFriendlyFire( Char target, Object src ){
 		Actor cur = Actor.currentActor();
-		if (!(cur instanceof Mob) || cur == target || ((Mob) cur).buff( Bond.class ) == null) return false;
+		if (!(cur instanceof Mob) || cur == target || (((Mob) cur).buff( Bond.class ) == null
+				&& ((Mob) cur).buff( com.shatteredpixel.shatteredpixeldungeon.items.artifacts.DemonContract.Pact.class ) == null)) return false;
 		if (target.alignment != Char.Alignment.ALLY) return false;
 		if (src instanceof Char && ((Char) src).alignment == Char.Alignment.ENEMY) return false;
 		return true;

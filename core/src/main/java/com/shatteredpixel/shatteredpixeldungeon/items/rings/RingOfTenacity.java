@@ -36,14 +36,14 @@ public class RingOfTenacity extends Ring {
 	public String statsInfo() {
 		if (isIdentified()){
 			String info = Messages.get(this, "stats",
-					Messages.decimalFormat("#.##", 100f * (1f - Math.pow(0.85f, soloBuffedBonus()))));
+					Messages.decimalFormat("#.##", 100f * (1f - Math.pow(0.85f, soloBuffedBonus()))), full( soloBuffedBonus() ));
 			if (isEquipped(Dungeon.hero) && soloBuffedBonus() != combinedBuffedBonus(Dungeon.hero)){
 				info += "\n\n" + Messages.get(this, "combined_stats",
-						Messages.decimalFormat("#.##", 100f * (1f - Math.pow(0.85f, combinedBuffedBonus(Dungeon.hero)))));
+						Messages.decimalFormat("#.##", 100f * (1f - Math.pow(0.85f, combinedBuffedBonus(Dungeon.hero)))), full( combinedBuffedBonus(Dungeon.hero) ));
 			}
 			return info;
 		} else {
-			return Messages.get(this, "typical_stats", Messages.decimalFormat("#.##", 15f));
+			return Messages.get(this, "typical_stats", Messages.decimalFormat("#.##", 15f), full( 1 ));
 		}
 	}
 
@@ -57,9 +57,17 @@ public class RingOfTenacity extends Ring {
 		return new Tenacity();
 	}
 	
+	private static final float FLOOR = 0.25f;
+
+	private static String full( int lvl ){
+		return Messages.decimalFormat("#.##", 100f * (1f - Math.pow(0.85f, lvl * FLOOR)));
+	}
+
 	public static float damageMultiplier( Char t ){
 		//(HT - HP)/HT = heroes current % missing health.
-		return (float)Math.pow(0.85, getBuffedBonus( t, Tenacity.class)*((float)(t.HT - t.HP)/t.HT));
+		//모드(12-29 상향): 체력이 가득해도 효과의 4분의 1은 나고, 체력을 4분의 3 잃으면 최대가 됨
+		float power = Math.min( 1f, FLOOR + Math.max( 0, (float)(t.HT - t.HP)/t.HT ) );
+		return (float)Math.pow(0.85, getBuffedBonus( t, Tenacity.class) * power);
 	}
 
 	public class Tenacity extends RingBuff {
