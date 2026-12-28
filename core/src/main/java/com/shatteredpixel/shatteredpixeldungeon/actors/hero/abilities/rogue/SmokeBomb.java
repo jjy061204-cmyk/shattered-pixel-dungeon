@@ -116,7 +116,8 @@ public class SmokeBomb extends ArmorAbility {
 					}
 				}
 
-				if (hero.hasTalent(Talent.BODY_REPLACEMENT)) {
+				//모드: 제자리에 쓰면 통나무와 한 칸에 겹치므로 놓지 않음
+				if (hero.hasTalent(Talent.BODY_REPLACEMENT) && target != hero.pos) {
 					for (Char ch : Actor.chars()){
 						if (ch instanceof NinjaLog){
 							ch.die(null);

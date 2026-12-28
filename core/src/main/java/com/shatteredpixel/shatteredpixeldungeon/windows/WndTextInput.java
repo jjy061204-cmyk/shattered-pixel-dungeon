@@ -219,6 +219,12 @@ public class WndTextInput extends Window {
 
 	}
 
+	//글 쓰는 칸은 화면 배율에 맞춰 놓이므로 원작 크기 그대로
+	@Override
+	protected float fitZoom( float w, float h, int screenW, int screenH ){
+		return PixelScene.defaultZoom;
+	}
+
 	@Override
 	public void offset(int xOffset, int yOffset) {
 		super.offset(xOffset, yOffset);

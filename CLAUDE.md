@@ -43,6 +43,7 @@ Shattered Pixel Dungeon(녹픽던) 포크로 만드는 모드. 사용자와는 �
   - **어두운 그림자(12-26 밤, 사용자 요청)**: 성문에서 '나를 위해' → `raiseShadow()`가 문을 닫고 `actors/mobs/citadel/DarkShadow`(그림 `sprites/DarkShadowSprite` — 지금 영웅의 그림 그대로, 밝기 0.3)를 세움 → 쓰러뜨리면 `freed()`, 성문에서 결말. 기술은 `Trick` 95가지 = 직업 고유 기술(`ofClass`) + 전직(`ofSub`) + 갑옷 능력(`ofArmor`), 그리고 그림자 스스로의 기술 둘(UNDERFOOT·SPLIT, known()에 없음 — **서로 가만히 서서 쏘기만 하는 싸움이 되지 않게**, 12-27 사용자 요청. 맴도는 걸음은 `roam`, 확인은 봇 `p25_aims00A`~`15B`·`p25_volt0`~`1`). **새 직업·전직·갑옷 능력을 만들면 여기에도 더할 것**(Trick 한 줄 + of~ + title + beats + play). 동료·소환수·분신이 달려드는 그림은 `ChampionStrike.herd`+`phantom()`, 영웅이 쓰는 이펙트를 그대로 쓰는 것은 `ChampionStrike.Art`의 BLOOD_*·AURORA·ETHER_BOLT. 확인은 봇 `p25_trick0`~`3`(기술 하나하나와 빠진 짝)·`p25_dark00`~`15`(직업마다 끝까지, `S`는 강한 보스 + 두 번째 전직·갑옷 능력)
   - **살려 보낸 보스가 도우러 옴(12-27, 사용자 요청)**: 보내준 보스는 `CitadelLevel.friend()`에 저장 → `CitadelSquareLevel.summonFriend`가 그림자전에서 `Champion.comeBack`(아군, 체력 30%, 피해 `ChampionStrike.ALLY_DAMAGE` 0.35배)으로 세우고 `actors/buffs/SparedGrace`(보스마다 하나, 그림자를 처치할 때까지)를 건넴 → 체력이 다하면 `withdraw()`로 무릎을 꿇었다 물러남, 이기면 곁에 남음(`rest`). 아군의 예고 공격은 바닥에 표시하지 않고 이펙트도 적 둘레에만(피해야 할 표시와 헷갈리지 않게). '나를 위해' 결말 화면(`SurfaceScene`)과 결말 글에도 함께 나옴. **'그의 목적을 위해' 결말은 검은 하늘 아래 홀로(12-27, 사용자 요청, `CitadelLevel.served`)** — 보스·쥐·유령·무덤 모두 없음. **새 보스를 만들면** `SparedGrace.Kind` 한 줄 + 문구(return·retreat·won + 버프 이름·설명)를 더할 것. 피해를 늘리는 버프는 `SparedGrace.dealt`(그림자가 피해를 받는 곳) 한 곳에서 셈. 확인은 봇 `p25_friend0`~`7`·`p25_surf`(결말 화면)
 - **테스터 도구(실험 모드)**: 보스를 더하면 `DevSummoner.BOSSES`와 `bossDepth()` 둘 다 고칠 것. 전직을 더하면 전직하며 주는 버프·아이템은 `TengusMask.grant`에, 떠날 때 거둘 것은 `actors/hero/DevSubclass.leave`에 넣을 것(리모컨 '전직 변경'이 둘을 씀).
+- **버그 찾기 봇(12-28)**: `tools/autoplay/README.md`의 'Fuzz' — 직업·아이템·몬스터·보스를 마구 섞어 누름. 새 직업·아이템·몬스터를 넣거나 공용 코드를 고치면 돌릴 것(`runfz.sh` → `waitfz.sh` → `fzsum.py`)
 - **실제 게임으로 확인하기**: `tools/autoplay/README.md` — GitHub Actions 가상 화면에서 봇이 보스와 싸우고 기록·화면을 남김.
 
 ## 그림 만드는 도구
@@ -132,6 +133,20 @@ Shattered Pixel Dungeon(녹픽던) 포크로 만드는 모드. 사용자와는 �
 - **스크롤 칸(ScrollPane) 안의 단추는 눌리지 않음** — 스크롤 칸이 누름을 먼저 가져감. `ScrollPane.onClick(x, y)`를 덮어써 누른 자리의 단추를 찾아 부를 것(WndHeroInfo.SubclassInfoTab.press) 또는 ScrollingListPane의 ListItem.onClick.
 - **바닥에 까는 이펙트**는 `GameScene.floorEffect`(타일 위·캐릭터 아래). `groundEffect`는 물결 층이라 타일에 가려 물 위에서만 보임.
 - **휘두르는 동작만 보여 줄 때는 `sprite.swing(칸)`**: `sprite.attack(칸)`(콜백이 null인 것도)은 동작이 끝나면 `onAttackComplete` → 진짜 평타가 거리와 상관없이 한 번 더 나가고 시간도 씀. 12-27에 왕도 보스·그림자·흡혈 군주에서 이것 때문에 예고 없는 추가 타격과 드문 멈춤이 있던 것을 고침(테이머 동료의 고유기 `TamerPartner`에도 같은 꼴이 남아 있음 — 동료의 세기가 바뀌므로 그대로 둠). 동작 중에 캐릭터를 무릎 꿇리거나 치울 때는 `next()`로 차례를 넘길 것.
+- **버그 찾기에서 배운 것(12-28)** — 새 코드를 쓸 때 볼 것:
+  - 층을 옮기거나 불러온 뒤 **몹의 첫 차례에는 `fieldOfView`가 null**. `super.act()`보다 앞에서 시야를 보면 게임이 꺼짐(피의 사제·종복이 그랬음)
+  - **편(alignment)은 저장되지 않음**: 잠깐 아군이 되는 몹은 버프의 `attachTo`에서 다시 정할 것(TamerPartner.Minion·GnollCage.Freed)
+  - 버프가 들고 있는 이펙트는 층을 옮기면 화면과 함께 지워짐: `fx(on)`에서 `x == null`만 보지 말고 `x.parent == null`도 볼 것(마도사 기운들이 계단을 지나면 사라졌음)
+  - `busy()` 없이 `sprite.attack(칸, 콜백)`으로 휘두르는 기술(결투가 능력 따위)은 동작이 끝날 때까지 `Hero.hold()`가 조작을 막음(HeroSprite.attack). 다른 동작(zap·operate)에 콜백을 달 때는 직접 `busy()`를 부를 것
+  - 화면(ui·windows)에서 `Dungeon.level.mobs`를 바로 돌지 말 것 — 적의 차례와 겹치면 게임이 꺼짐. `toArray`로 베끼거나 TamerPartner.mobsNow처럼
+  - 층마다 자리를 기억하는 버프(던진 점토 등)는 단추를 누를 때도 층이 같은지 볼 것(계단을 지난 바로 뒤에는 act()가 아직 안 불렸음)
+  - 영웅의 차례를 `busy()` 없이 `next()`로 넘기면 적이 움직이는 동안에도 조작이 먹힘 → 지금은 `Hero.next()`가 언제나 막음
+  - 몹의 `act()`를 새로 쓰면 맨 앞에서 `paralysed > 0`을 볼 것(성소 수호 거상이 마비된 채 광선을 쏘았음)
+  - 방에 물건을 놓는 `do … while` 고리는 자리가 모자라면 영영 돎: 26층 아래처럼 원작보다 깊은 층에서 놓는 수가 늘어나는지 볼 것(연구실 방)
+  - 예고 공격이 비워 둔 칸에는 다른 적이 들어서지 않음(`ChampionStrike.keeps`, Mob.nextStep이 물어봄). 새 예고 공격 버프를 만들면 여기에 더할 것
+  - 어나더 영웅을 더하면 `AnotherMode.onGameStart`에서 `resetTalents`를 부를 것(소환사가 새 게임에서 테이머 특성을 들고 있었음)
+  - 티어로 표를 찾는 곳(`Generator.wepTiers[tier - 1]`)은 6티어 뽑기 장비를 생각할 것
+  - 15초 넘게 끝나지 않는 몹의 차례는 `GameScene.unstick`이 넘김(안전장치일 뿐 — 봇에 '멈춤 풀림'이 뜨면 원인을 찾을 것). 화면보다 큰 창은 `Window.fitZoom`이 조금 작게 보여 줌 — 그래도 새 창은 처음부터 맞게 만들 것
 - **그래픽 버퍼**: `killAndErase()`와 Emitter의 `kill()`이 버퍼를 돌려줌(Image.releaseBuffer → Vertexbuffer.discard, 다음 그림이 다시 씀). 새 이펙트는 끝나면 `killAndErase()`로 치울 것. 그림 파일이 많은 이펙트는 `TextureCache.preload`(다른 스레드에서 불러도 됨)로 미리 읽을 것(MageFX.preload). 렉은 봇의 `n03_maguslag`로 잼.
 - **게임 진행 스레드에서 그림 만들기**: 몹의 `act()`나 기술 안(Actor 스레드)에서 스프라이트를 새로 만들 수 있음. 그때 GL을 바로 부르면 PC는 꺼지고 휴대폰은 그림이 섞임 — `SmartTexture.filter`는 적어 두었다가 그리는 스레드에서 넣도록 고쳤음(12-26). 그 밖의 GL 호출은 `Game.runOnRenderThread`로.
 - **창 만들 때**: 사용자 폰은 세로 135x300칸(가로 400x180칸). 창 너비는 `min(원하는 너비, uiCamera.width - chrome.marginHor())`로 — 그냥 124·140을 쓰면 틀 양옆이 화면 밖으로 잘림. 단추 글자는 `WndPartner.fitSize`처럼 너비에 맞춰 줄일 것. 값을 끌어서 고르는 막대는 `ui/SliderBar`.

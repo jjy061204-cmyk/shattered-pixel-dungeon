@@ -136,3 +136,11 @@ tasks.register('autoPlay', JavaExec) {
     args System.getenv('AP_ONLY') ?: ''
     jvmArgs '-Dfile.encoding=UTF-8', '-Dstdout.encoding=UTF-8'
 }
+
+//버그 찾기 봇(Fuzz): 실행에 필요한 것을 한 폴더에 모아 여러 기계가 나눠 돌림
+tasks.register('fuzzDist', Copy) {
+    dependsOn jar
+    from sourceSets.main.runtimeClasspath.filter { it.isFile() }
+    from jar
+    into rootProject.file('fzlib')
+}

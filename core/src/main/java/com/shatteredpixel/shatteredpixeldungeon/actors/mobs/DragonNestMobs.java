@@ -415,13 +415,26 @@ public class DragonNestMobs {
 			return super.cellIsPathable( cell );
 		}
 
+		//아군이 된 망령과 자리를 바꿀 때: 머리가 있던 칸에는 영웅이 들어서므로 꼬리는 그 칸으로 따라오지 않음
+		private boolean swapping = false;
+
+		@Override
+		public boolean interact( Char c ) {
+			swapping = true;
+			boolean done = super.interact( c );
+			swapping = false;
+			BoneTail t = tail();
+			if (t != null && !Dungeon.level.adjacent( t.pos, pos )) t.reattach( this );
+			return done;
+		}
+
 		//머리가 움직이면 꼬리가 머리가 있던 칸으로 따라옴
 		@Override
 		public void move( int step, boolean travelling ) {
 			int from = pos;
 			BoneTail t = tail();
 			super.move( step, travelling );
-			if (t == null) return;
+			if (t == null || swapping) return;
 			if (travelling && pos != from && Dungeon.level.adjacent( from, pos )){
 				int tFrom = t.pos;
 				if (tFrom != from){
@@ -657,12 +670,14 @@ public class DragonNestMobs {
 		public void storeInBundle( Bundle bundle ) {
 			super.storeInBundle( bundle );
 			bundle.put( HEAD_ID, headId );
+			bundle.put( "ally", alignment == Alignment.ALLY );
 		}
 
 		@Override
 		public void restoreFromBundle( Bundle bundle ) {
 			super.restoreFromBundle( bundle );
 			headId = bundle.contains( HEAD_ID ) ? bundle.getInt( HEAD_ID ) : -1;
+			if (bundle.getBoolean( "ally" )) alignment = Alignment.ALLY;
 		}
 	}
 

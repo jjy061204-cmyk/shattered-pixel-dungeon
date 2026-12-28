@@ -153,6 +153,20 @@ public class SanctuaryColossus extends Mob {
 			return true;
 		}
 
+		//마비되면 모으던 광선과 들고 있던 바위를 놓침 (예전에는 마비된 채로도 쏘았음)
+		if (paralysed > 0){
+			if (beamCharging || rockHeld){
+				beamCharging = rockHeld = false;
+				beamTargets = new int[0];
+				rockTargets = new int[0];
+				beamCD = Math.max( beamCD, 2 );
+				rockCD = Math.max( rockCD, 2 );
+				if (spr() != null) spr().forceIdle();
+			}
+			spend( TICK );
+			return true;
+		}
+
 		if (beamCharging) return fireBeam();
 		if (rockHeld) return throwRocks();
 

@@ -104,6 +104,13 @@ public class LaboratoryRoom extends SpecialRoom {
 			
 			//for each chapter ahead of the target chapter, drop 1 additional page
 			int pagesToDrop = Math.min(missingPages.size(), (chapter - chapterTarget) + 1);
+			//모드: 26층 아래가 생기면서 쪽지가 여섯 장까지 나와, 작은 방에서는 놓을 자리가 모자라 층을 만들다 영영 멈췄음
+			int space = 0;
+			for (Point pt : getPoints()) {
+				int c = level.pointToCell(pt);
+				if (level.map[c] == Terrain.EMPTY_SP && level.heaps.get(c) == null) space++;
+			}
+			pagesToDrop = Math.min(pagesToDrop, space);
 			
 			for (int i = 0; i < pagesToDrop; i++) {
 				AlchemyPage p = new AlchemyPage();

@@ -2540,12 +2540,24 @@ public class TamerPartner {
 		return m.buff( com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.summoner.LegendCall.Manifest.class ) != null;
 	}
 
+	//화면(그리는 스레드)에서도 물어보므로 베껴 둔 목록으로 봄. 그사이에 몹이 늘거나 줄면 다시 베낌 (예전에는 드물게 게임이 꺼졌음)
+	private static Mob[] mobsNow(){
+		for (int i = 0; i < 4; i++){
+			try {
+				return Dungeon.level.mobs.toArray( new Mob[0] );
+			} catch (RuntimeException e){
+				//바뀌는 사이에 베끼다 어긋남
+			}
+		}
+		return new Mob[0];
+	}
+
 	//나와 있는 동료 모두 (무리 지휘관은 여럿을 함께 꺼냄)
 	public static ArrayList<Mob> activePartners(){
 		ArrayList<Mob> out = new ArrayList<>();
 		if (Dungeon.level == null) return out;
-		for (Mob m : Dungeon.level.mobs){
-			if (m.buff( Bond.class ) != null && m.isAlive() && !passing( m )) out.add( m );
+		for (Mob m : mobsNow()){
+			if (m != null && m.buff( Bond.class ) != null && m.isAlive() && !passing( m )) out.add( m );
 		}
 		return out;
 	}
@@ -2565,8 +2577,8 @@ public class TamerPartner {
 
 	public static Mob activePartner(){
 		if (Dungeon.level == null) return null;
-		for (Mob m : Dungeon.level.mobs){
-			if (m.buff( Bond.class ) != null && m.isAlive() && !passing( m )) return m;
+		for (Mob m : mobsNow()){
+			if (m != null && m.buff( Bond.class ) != null && m.isAlive() && !passing( m )) return m;
 		}
 		return null;
 	}
@@ -3228,6 +3240,17 @@ public class TamerPartner {
 	public static class Minion extends Buff {
 		{ type = buffType.NEUTRAL; }
 		int left;
+		//편은 저장되지 않으므로, 이어 하기를 했을 때 불러낸 몬스터가 적으로 돌아서지 않게 여기서 다시 정함
+		@Override
+		public boolean attachTo( Char target ){
+			if (!super.attachTo( target )) return false;
+			if (target instanceof Mob){
+				target.alignment = Char.Alignment.ALLY;
+				((Mob) target).EXP = 0;
+				((Mob) target).lootChance = 0;
+			}
+			return true;
+		}
 		public void set( int turns ){ left = turns; }
 		@Override
 		public boolean act(){

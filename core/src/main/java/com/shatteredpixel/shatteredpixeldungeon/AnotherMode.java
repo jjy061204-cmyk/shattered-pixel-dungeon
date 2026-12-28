@@ -281,6 +281,7 @@ public class AnotherMode {
 		if (isSummoner( hero )){
 			//소환사: 테이밍 캡슐·탐험가의 도구가방 대신 전용 유물 『이차원 소환서』(소환수 저장 — 담는 수 제한 없음)와 소환 주문서 한 장
 			stripTamerKit( hero );
+			resetTalents( hero );   //특성도 소환사 것으로 (예전에는 저장했다 불러오기 전까지 테이머 특성이 보였음)
 			com.shatteredpixel.shatteredpixeldungeon.items.summoner.SummonScroll scroll = new com.shatteredpixel.shatteredpixeldungeon.items.summoner.SummonScroll();
 			scroll.collect( hero.belongings.backpack );
 			//『이차원 소환서』는 무기 (테이머의 장갑 대신 손에 듦)

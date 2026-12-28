@@ -55,7 +55,11 @@ public class VaultLongRingsRoom extends VaultLongRoom {
 		for (int n = 0; n < 2; n++) {
 			Mob enemy = level.createMob();
 			int[] wanderPositions = new int[20];
-			wanderPositions[0] = randomWander(level, -1);
+			//모드: 두 적이 같은 칸에서 시작하지 않게
+			int tries = 50;
+			do {
+				wanderPositions[0] = randomWander(level, -1);
+			} while (level.findMob(wanderPositions[0]) != null && tries-- > 0);
 
 			for (int idx = 1; idx < wanderPositions.length; idx++) {
 				wanderPositions[idx] = randomWander(level, wanderPositions[idx - 1]);

@@ -144,6 +144,7 @@ public class ScrollPane extends Component {
 		Camera cs = content.camera;
 		cs.x = p.x;
 		cs.y = p.y;
+		cs.zoom = camera().zoom;   //모드: 작게 맞춘 창(Window.fitZoom) 안에서도 같은 크기로
 		cs.resize( (int)width, (int)height );
 
 		thumb.visible = height < content.height();

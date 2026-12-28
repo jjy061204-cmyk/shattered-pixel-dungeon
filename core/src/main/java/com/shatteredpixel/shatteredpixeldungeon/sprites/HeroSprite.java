@@ -375,6 +375,9 @@ public class HeroSprite extends CharSprite {
 		
 		super.update();
 
+		//모드: 휘두르는 동작이 끝났거나 다른 동작으로 바뀌면 다시 조작을 받음 (기술이 차례를 넘겼으면 이미 풀려 있음)
+		if (animCallback == null || curAnim != attack) ((Hero) ch).release();
+
 		//모드: 뱀파이어의 핏빛 날개가 새 그림에도 붙어 있게 함
 		if (ch != null && ch.flying) com.shatteredpixel.shatteredpixeldungeon.actors.buffs.BloodWings.ensureFx( this );
 		//모드: 진조의 왕관도 새 그림 위에 다시 얹음
@@ -413,6 +416,7 @@ public class HeroSprite extends CharSprite {
 	@Override
 	public synchronized void attack( int cell, Callback callback ) {
 		super.attack( cell, callback );
+		if (callback != null && ch == Dungeon.hero) ((Hero) ch).hold();
 		//테이머는 캡슐로 내리치는 동작 안에 번쩍임이 그려져 있어 따로 덧그리지 않음
 		if (look != null && look.hdSheet() != null && look != HeroClass.TAMER && parent != null && ch != null && cell != ch.pos){
 			//형상 기사: 빚은 무기 종류마다 다른 기본 공격 이펙트

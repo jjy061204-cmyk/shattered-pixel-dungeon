@@ -281,7 +281,7 @@ public class Dart extends MissileWeapon {
 
 		@Override
 		public boolean itemSelectable(Item item) {
-			return item instanceof Plant.Seed;
+			return item instanceof Plant.Seed && TippedDart.types.containsKey( item.getClass() );   //모드: 다트에 바를 수 없는 씨앗은 고르지 못하게 함
 		}
 
 		@Override

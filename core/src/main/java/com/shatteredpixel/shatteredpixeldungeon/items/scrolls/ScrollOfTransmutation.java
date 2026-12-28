@@ -81,10 +81,13 @@ public class ScrollOfTransmutation extends InventoryScroll {
 			if (item instanceof com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.EtherClay) return false;
 			//모드: 마도사의 마도서와 소환사의 『이차원 소환서』는 하나뿐인 촉매라 바뀌면 안 됨
 			if (item instanceof com.shatteredpixel.shatteredpixeldungeon.items.ArcaneTome || item instanceof com.shatteredpixel.shatteredpixeldungeon.items.summoner.SummonTome) return false;
+			//모드: 같은 티어로 바꿀 무기가 없는 6티어 뽑기 장비는 바꿀 수 없음 (예전에는 고르면 게임이 꺼졌음)
+			if (((MeleeWeapon) item).tier < 1 || ((MeleeWeapon) item).tier > Generator.wepTiers.length) return false;
 			return !(item instanceof Pickaxe && Dungeon.level instanceof MiningLevel);
 
 		//all missile weapons except untipped darts
 		} else if (item instanceof MissileWeapon){
+			if (((MissileWeapon) item).tier < 1 || ((MissileWeapon) item).tier > Generator.misTiers.length) return false;
 			return item.getClass() != Dart.class;
 
 		//all regular or exotic potions. No brews or elixirs

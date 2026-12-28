@@ -422,6 +422,15 @@ public class MageFX {
 		private java.util.ArrayList<Integer> cells = new java.util.ArrayList<>();
 		private float t = 0, line = 0;
 		private boolean over = false;
+		private volatile boolean gone = false;
+
+		public boolean gone(){ return gone; }
+
+		@Override
+		public void destroy(){
+			gone = true;
+			super.destroy();
+		}
 
 		public static Sky open(){
 			Sky s = new Sky();

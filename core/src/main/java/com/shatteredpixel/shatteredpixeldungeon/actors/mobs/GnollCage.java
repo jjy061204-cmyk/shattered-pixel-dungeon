@@ -147,6 +147,14 @@ public class GnollCage extends GnollProp {
 			announced = true;
 		}
 
+		//편은 저장되지 않으므로 다시 불러와도 아군으로 남게 함
+		@Override
+		public boolean attachTo( Char target ) {
+			if (!super.attachTo( target )) return false;
+			if (target instanceof Mob) target.alignment = Alignment.ALLY;
+			return true;
+		}
+
 		@Override
 		public int icon() {
 			return BuffIndicator.MARK;

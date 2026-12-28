@@ -67,10 +67,11 @@ public class InvertedStrike extends FlavourBuff {
 
 	//host: 공격의 주인 (쓰러지면 공격도 사라짐). 터지고 사라지는 몹의 공격은 영웅에게 붙임
 	public static void aim( Char host, Kind kind, HashSet<Integer> cells, int min, int max, float extraDelay, Class<?> killer ){
-		if (kind != Kind.SPAWN) leaveEscape( cells );
-		if (cells.isEmpty()) return;
 		float delay = fairDelay() + extraDelay;
+		int escape = kind != Kind.SPAWN ? leaveEscape( cells, delay ) : -1;
+		if (cells.isEmpty()) return;
 		InvertedStrike s = Buff.append( host, InvertedStrike.class, delay );
+		s.escape = escape;
 		s.kind = kind;
 		s.min = min;
 		s.max = max;
@@ -91,20 +92,31 @@ public class InvertedStrike extends FlavourBuff {
 		Dungeon.hero.interrupt();
 	}
 
-	//영웅이 선 칸이 표시됐다면, 한 걸음에 닿는 칸 중 하나는 반드시 비움
-	private static void leaveEscape( HashSet<Integer> cells ){
+	//비워 둔 칸 (없으면 -1). 터질 때까지 다른 몹이 들어서지 않음 (ChampionStrike.keeps가 물어봄)
+	private int escape = -1;
+	boolean keeps( int cell ){ return escape == cell; }
+
+	//영웅이 선 칸이 표시됐다면, 한 걸음에 닿는 칸 중 하나는 반드시 비움 (같은 때에 터지는 다른 예고까지 함께 봄). 돌려줌: 그 칸
+	private static int leaveEscape( HashSet<Integer> cells, float delay ){
 		int h = Dungeon.hero.pos;
-		if (!cells.contains( h )) return;
+		HashSet<Integer> others = new HashSet<>();
+		for (Char ch : Actor.chars()) for (InvertedStrike s : ch.buffs( InvertedStrike.class )){
+			if (s.kind != Kind.SPAWN && Math.abs( s.cooldown() - delay ) < 1f) for (int c : s.cells) others.add( c );
+		}
+		if (!cells.contains( h ) && !others.contains( h )) return -1;
 		ArrayList<Integer> open = new ArrayList<>();
+		int spare = -1;
 		for (int n : PathFinder.NEIGHBOURS8){
 			int c = h + n;
-			if (!Dungeon.level.insideMap( c ) || !Dungeon.level.passable[c] || Dungeon.level.avoid[c] || Actor.findChar( c ) != null) continue;
-			if (!cells.contains( c )) return;
-			open.add( c );
+			if (!Dungeon.level.insideMap( c ) || !Dungeon.level.passable[c] || Dungeon.level.avoid[c] || Actor.findChar( c ) != null || others.contains( c )) continue;
+			if (!cells.contains( c )) spare = c;
+			else open.add( c );
 		}
+		if (spare != -1) return spare;
 		//사방이 막혀 움직일 수 없으면 영웅 칸 자체를 뺌
-		if (open.isEmpty()) cells.remove( h );
-		else cells.remove( Random.element( open ) );
+		int c = open.isEmpty() ? h : Random.element( open );
+		cells.remove( c );
+		return c;
 	}
 
 	@Override
@@ -174,6 +186,7 @@ public class InvertedStrike extends FlavourBuff {
 		super.storeInBundle( bundle );
 		bundle.put( KIND, kind );
 		bundle.put( CELLS, cells );
+		bundle.put( "escape", escape );
 		bundle.put( MIN, min );
 		bundle.put( MAX, max );
 		bundle.put( DEPTH, depth );
@@ -186,6 +199,7 @@ public class InvertedStrike extends FlavourBuff {
 		super.restoreFromBundle( bundle );
 		kind = bundle.getEnum( KIND, Kind.class );
 		cells = bundle.getIntArray( CELLS );
+		escape = bundle.contains( "escape" ) ? bundle.getInt( "escape" ) : -1;
 		min = bundle.getInt( MIN );
 		max = bundle.getInt( MAX );
 		depth = bundle.getInt( DEPTH );

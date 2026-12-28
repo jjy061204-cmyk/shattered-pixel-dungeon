@@ -1,0 +1,15 @@
+import json
+J=[]
+def a(n,p,m=45): J.append({"n":"A_"+n,"c":"A "+p,"m":m})
+for i in range(4): a('champ%d'%i,'p25_champ[%d%d]S?'%(2*i,2*i+1),65)
+for i in range(8): a('dark%d'%i,'p25_dark(%02d|%02d)S?'%(2*i,2*i+1),65)
+for i in range(4): a('trick%d'%i,'p25_trick%d'%i,60)
+for i in range(4): a('friend%d'%i,'p25_friend[%d%d]S?'%(2*i,2*i+1),60)
+for i in range(4): a('aims%d'%i,'p25_aims(%s)B'%('|'.join('%02d'%k for k in range(i*4,i*4+4))),60)
+a('volt','p25_volt[01]S?'); a('surf','p25_surf|p25_ending'); a('city','p25_city')
+a('summonA','p03_summon0[0-4]'); a('summonB','p03_summon0[5-9]')
+a('boss6','p06_dwarfkingS?'); a('boss11a','p11_(mines|gnoll_empire|vampire_castle|crystal_vein)S?',65); a('boss16','(p16_tengu|p21_goo)S?')
+a('gifts','p(17|20|22|25)_gifts'); a('halls','p0[135]_halls'); a('early1','p0[2345]_early'); a('early2','p(07|08|09|10)_early')
+a('archmage','(n10_archmageS?|p16_archmage)'); a('n10knight','n10_knight')
+for n in 'p03_overlap p03_rose p03_gear p03_book p01_start p06_shop p03_fairy p03_coin p03_msub p03_thrower p03_bows p03_devbow p03_bow3 p03_glad p03_craft n03_foods n03_frag0 n03_frag1 n03_fragS1 p03_arms p03_synth p03_relic p03_wands p03_oil p06_oilshop p03_joseon p11_vedge n03_powers n03_omens n03_lantern n03_tamerarts n03_summonarts n03_tamerevo n03_market n03_rift p16_key n10_key p08_dev n08_dev n03_splash n03_anotherui p03_text n03_magus n03_maguswater n03_magusstars n03_magusmana n03_maguselem n03_knight n03_knighttwin p11_vmonkey0 p11_vmonkey1 p11_vlance0'.split(): a(n[4:]+n[0]+n[1:3],n,45)
+json.dump(J,open('/tmp/reg_jobs.json','w'),ensure_ascii=False); print(len(J))

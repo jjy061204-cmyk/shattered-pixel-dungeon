@@ -43,7 +43,7 @@ public class WndContract extends Window {
 		super( 0, 0, com.shatteredpixel.shatteredpixeldungeon.ui.SummonPane.windowChrome() );
 		this.tome = tome;
 		this.picks = picks;
-		int W = PixelScene.landscape() ? 170 : 130;
+		int W = (int) Math.min( PixelScene.landscape() ? 170 : 130, PixelScene.uiCamera.width - chrome.marginHor() );
 
 		ArrayList<Item> scrolls = new ArrayList<>();
 		for (Item it : Dungeon.hero.belongings){

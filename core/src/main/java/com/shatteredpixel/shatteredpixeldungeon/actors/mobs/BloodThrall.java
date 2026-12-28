@@ -54,6 +54,8 @@ public class BloodThrall extends Mob {
 	//가까이 보이는, 끌 수 있는 불
 	private CastleLight targetLight(){
 		CastleLight best = null;
+		//불러온 뒤 첫 차례에는 아직 시야가 없음 (예전에는 여기서 게임이 꺼졌음)
+		if (fieldOfView == null || fieldOfView.length != Dungeon.level.length()) return null;
 		for (Mob m : Dungeon.level.mobs){
 			if (!(m instanceof CastleLight) || !m.isAlive()) continue;
 			CastleLight l = (CastleLight) m;

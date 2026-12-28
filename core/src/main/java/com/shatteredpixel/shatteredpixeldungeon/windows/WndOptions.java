@@ -81,6 +81,16 @@ public class WndOptions extends Window {
 		tfMesage.setPos( 0, pos );
 		add( tfMesage );
 
+		//모드: 가로 화면에서 고를 것이 많아 창이 화면을 넘으면 단추를 두 줄로 나란히 놓음
+		boolean twoCols = PixelScene.landscape() && options.length > 3
+				&& tfMesage.bottom() + 2*MARGIN + options.length*(BUTTON_HEIGHT + MARGIN) > PixelScene.uiCamera.height - chrome.marginVer();
+		int colWidth = width;
+		if (twoCols){
+			width = 2*WIDTH_P + MARGIN;
+			colWidth = WIDTH_P;
+			tfMesage.maxWidth(width);
+		}
+
 		pos = tfMesage.bottom() + 2*MARGIN;
 
 		for (int i=0; i < options.length; i++) {
@@ -96,23 +106,24 @@ public class WndOptions extends Window {
 			btn.multiline = true;
 			add( btn );
 
+			float left = twoCols && i % 2 == 1 ? colWidth + MARGIN : 0;
 			if (!hasInfo(i)) {
-				btn.setRect(0, pos, width, BUTTON_HEIGHT);
+				btn.setRect(left, pos, colWidth, BUTTON_HEIGHT);
 			} else {
-				btn.setRect(0, pos, width - BUTTON_HEIGHT, BUTTON_HEIGHT);
+				btn.setRect(left, pos, colWidth - BUTTON_HEIGHT, BUTTON_HEIGHT);
 				IconButton info = new IconButton(Icons.get(Icons.INFO)){
 					@Override
 					protected void onClick() {
 						onInfo( index );
 					}
 				};
-				info.setRect(width-BUTTON_HEIGHT, pos, BUTTON_HEIGHT, BUTTON_HEIGHT);
+				info.setRect(left + colWidth-BUTTON_HEIGHT, pos, BUTTON_HEIGHT, BUTTON_HEIGHT);
 				add(info);
 			}
 
 			btn.enable(enabled(i));
 
-			pos += BUTTON_HEIGHT + MARGIN;
+			if (!twoCols || i % 2 == 1 || i == options.length - 1) pos += BUTTON_HEIGHT + MARGIN;
 		}
 
 		resize( width, (int)(pos - MARGIN) );

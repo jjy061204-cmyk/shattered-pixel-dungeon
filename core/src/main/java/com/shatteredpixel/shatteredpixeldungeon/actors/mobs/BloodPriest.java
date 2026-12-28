@@ -44,7 +44,8 @@ public class BloodPriest extends Shaman {
 	@Override
 	protected boolean act() {
 		if (healCooldown > 0) healCooldown--;
-		if (state == HUNTING && healCooldown <= 0 && !VampireCastle.isLit( pos )){
+		//불러온 뒤 첫 차례에는 아직 시야가 없음 (예전에는 여기서 게임이 꺼졌음). 마비되어 있으면 치유하지 못함
+		if (state == HUNTING && healCooldown <= 0 && paralysed <= 0 && fieldOfView != null && fieldOfView.length == Dungeon.level.length() && !VampireCastle.isLit( pos )){
 			Mob best = null;
 			for (Mob m : Dungeon.level.mobs){
 				if (m == this || !m.isAlive() || m.alignment != alignment || m.buff( NightBlood.class ) == null) continue;

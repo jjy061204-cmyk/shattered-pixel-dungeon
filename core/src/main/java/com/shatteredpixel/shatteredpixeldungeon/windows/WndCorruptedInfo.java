@@ -39,6 +39,16 @@ public class WndCorruptedInfo extends Window {
 
 	//지워진 글자 자리에 들어가는 것들
 	private static final String[] GLITCH = { "■", "#", "%", "?", "/", "·", "■" };
+	//영어 등에서 쓰는 도트 글꼴에는 네모와 가운뎃점이 없음
+	private static final String[] GLITCH_PIXEL = { "#", "#", "%", "?", "/", "-", "#" };
+
+	private static boolean pixelFont(){
+		switch (Messages.lang()){
+			case KOREAN: case JAPANESE: case CHI_SMPL: case CHI_TRAD: return false;
+			default: return true;
+		}
+	}
+	private static String block(){ return pixelFont() ? "#" : "■"; }
 
 	private final String baseName;
 	private final CharSprite image;
@@ -65,7 +75,7 @@ public class WndCorruptedInfo extends Window {
 	public WndCorruptedInfo( Mob mob, String descKey, String[] whispers, String[] flickering ) {
 		super();
 
-		WIDTH = (int) Math.min( PixelScene.landscape() ? 200 : WIDTH_MAX, PixelScene.uiCamera.width - chrome.marginHor() - 2 );
+		WIDTH = (int) Math.min( PixelScene.landscape() ? 260 : WIDTH_MAX, PixelScene.uiCamera.width - chrome.marginHor() - 2 );
 		baseName = Messages.titleCase( mob.name() );
 		Random.pushGenerator( Random.Long() );
 
@@ -214,7 +224,7 @@ public class WndCorruptedInfo extends Window {
 				continue;
 			}
 			if (burst > 0){
-				sb.append( "■" );
+				sb.append( block() );
 				burst--;
 				continue;
 			}
@@ -222,9 +232,9 @@ public class WndCorruptedInfo extends Window {
 			if (r < amount * 0.12f){
 				//한 덩어리가 통째로 지워짐
 				burst = Random.IntRange( 1, 3 );
-				sb.append( "■" );
+				sb.append( block() );
 			} else if (r < amount){
-				sb.append( GLITCH[Random.Int( GLITCH.length )] );
+				sb.append( (pixelFont() ? GLITCH_PIXEL : GLITCH)[Random.Int( GLITCH.length )] );
 			} else {
 				sb.append( c );
 			}

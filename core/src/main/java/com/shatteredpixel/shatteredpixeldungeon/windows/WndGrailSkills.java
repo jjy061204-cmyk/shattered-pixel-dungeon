@@ -41,13 +41,16 @@ public class WndGrailSkills extends Window {
 
 	public WndGrailSkills( final CrimsonGrail grail, final Hero hero, final boolean info ){
 
+		//가로 화면은 높이가 낮아서 기술 묶음을 두 줄로 나란히 놓음
+		final int cols = PixelScene.landscape() ? 2 : 1, W = WIDTH * cols + 6 * (cols - 1);
+
 		IconTitle title;
 		if (!info){
 			title = new IconTitle( new ItemSprite( grail ), Messages.titleCase( Messages.get( this, "use_title" ) ) );
 		} else {
 			title = new IconTitle( Icons.INFO.get(), Messages.titleCase( Messages.get( this, "info_title" ) ) );
 		}
-		title.setRect( 0, 0, WIDTH, 0 );
+		title.setRect( 0, 0, W, 0 );
 		title.color( 0xFF6680 );
 		add( title );
 
@@ -61,7 +64,7 @@ public class WndGrailSkills extends Window {
 				hide();
 			}
 		};
-		btnInfo.setRect( WIDTH - 16, 0, 16, 16 );
+		btnInfo.setRect( W - 16, 0, 16, 16 );
 		add( btnInfo );
 
 		String text;
@@ -69,16 +72,16 @@ public class WndGrailSkills extends Window {
 		else if (DeviceCompat.isDesktop())  text = Messages.get( this, "use_desc_desktop" );
 		else                                text = Messages.get( this, "use_desc_mobile" );
 		RenderedTextBlock msg = PixelScene.renderTextBlock( text, 6 );
-		msg.maxWidth( WIDTH );
+		msg.maxWidth( W );
 		msg.setPos( 0, title.bottom() + 4 );
 		add( msg );
 
 		//성배에 담긴 생명력: 핏빛 게이지
 		float gy = msg.bottom() + 4;
 		float ratio = grail.lifeCap() <= 0 ? 0 : Math.min( 1f, grail.vitality() / (float) grail.lifeCap() );
-		addBlock( 0, gy, WIDTH, 11, 0xFF14040A );                       //테두리
-		addBlock( 1, gy + 1, WIDTH - 2, 9, 0xFF3A0A16 );                //빈 칸
-		int fillW = Math.round( (WIDTH - 2) * ratio );
+		addBlock( 0, gy, W, 11, 0xFF14040A );                       //테두리
+		addBlock( 1, gy + 1, W - 2, 9, 0xFF3A0A16 );                //빈 칸
+		int fillW = Math.round( (W - 2) * ratio );
 		if (fillW > 0){
 			addBlock( 1, gy + 1, fillW, 9, 0xFFA8142E );                 //피
 			addBlock( 1, gy + 1, fillW, 2, 0xFFE0485C );                 //윗면 반사
@@ -86,39 +89,42 @@ public class WndGrailSkills extends Window {
 		}
 		RenderedTextBlock life = PixelScene.renderTextBlock( Messages.get( this, "life", grail.vitality(), grail.lifeCap() ), 6 );
 		life.hardlight( 0xFFE8EC );
-		life.setPos( (WIDTH - life.width()) / 2f, gy + (11 - life.height()) / 2f + 0.5f );
+		life.setPos( (W - life.width()) / 2f, gy + (11 - life.height()) / 2f + 0.5f );
 		PixelScene.align( life );
 		add( life );
 
-		int top = (int) (gy + 11) + 4;
+		int top = (int) (gy + 11) + 4, rowTop = top;
 
 		//줄 0: 처음부터 있는 기술, 줄 1~3: 특성 단계별로 얻은 기술과 전직 기술 (성서처럼 줄 사이에 구분선)
-		boolean first = true;
+		int at = -1;
 		//줄 4: 진조의 왕관을 쓰는 동안만 쓰는 왕관 기술 (왕관이 없으면 흐리게)
 		for (int row = 0; row <= 4; row++){
 			java.util.ArrayList<CrimsonGrail.Skill> skills = CrimsonGrail.skillList( hero, row );
 			if (skills.isEmpty()) continue;
 
-			if (!first) top += BTN_SIZE + 9;
-			first = false;
+			at++;
+			if (at > 0 && at % cols == 0) top += BTN_SIZE + 9;
+			else if (at > 0) top = rowTop;
+			rowTop = top;
+			int cx = (at % cols) * (WIDTH + 6);
 
 			//줄 제목: ── 기본 기술 ── 처럼 양옆에 붉은 선
 			RenderedTextBlock head = PixelScene.renderTextBlock( Messages.get( WndGrailSkills.class, "section_" + row ), 6 );
 			head.hardlight( row == 4 ? 0xFFD870 : 0xD86A7C );
-			head.setPos( (WIDTH - head.width()) / 2f, top );
+			head.setPos( cx + (WIDTH - head.width()) / 2f, top );
 			PixelScene.align( head );
 			add( head );
 			float lineY = top + head.height() / 2f;
 			float side = (WIDTH - head.width()) / 2f - 4;
 			if (side > 2){
-				addBlock( 0, lineY, side, 1, 0xFF7A1A2C );
-				addBlock( WIDTH - side, lineY, side, 1, 0xFF7A1A2C );
-				addBlock( side - 2, lineY - 1, 2, 3, 0xFFB0283E );          //선 끝의 마름모 장식
-				addBlock( WIDTH - side, lineY - 1, 2, 3, 0xFFB0283E );
+				addBlock( cx, lineY, side, 1, 0xFF7A1A2C );
+				addBlock( cx + WIDTH - side, lineY, side, 1, 0xFF7A1A2C );
+				addBlock( cx + side - 2, lineY - 1, 2, 3, 0xFFB0283E );          //선 끝의 마름모 장식
+				addBlock( cx + WIDTH - side, lineY - 1, 2, 3, 0xFFB0283E );
 			}
 			top += (int) head.height() + 3;
 
-			int left = 2 + (WIDTH - skills.size() * (BTN_SIZE + 4)) / 2;
+			int left = cx + 2 + (WIDTH - skills.size() * (BTN_SIZE + 4)) / 2;
 			for (CrimsonGrail.Skill skill : skills){
 				SkillButton btn = new SkillButton( skill, grail, info );
 				btn.setRect( left, top, BTN_SIZE, BTN_SIZE );
@@ -127,7 +133,7 @@ public class WndGrailSkills extends Window {
 			}
 		}
 
-		resize( WIDTH, top + BTN_SIZE + 8 );
+		resize( W, top + BTN_SIZE + 8 );
 
 		//모바일에서는 창을 도구 모음 바로 위로 내림
 		if (SPDSettings.interfaceSize() != 2){
