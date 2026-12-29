@@ -149,6 +149,14 @@ public class Mana extends Buff implements ActionIndicator.Action {
 
 	public MageSpell quick(){ return quick; }
 
+	//대마법사의 마법 창에서 마지막으로 펼쳐 본 학파
+	private School tab = School.FIRE;
+	public School tab(){ return tab; }
+	public void setTab( School s ){
+		tab = s;
+		MageFX.preload( s );
+	}
+
 	//버튼이 지금 쏠 마법: 마도서를 장착하지 않았으면 스스로 쓸 수 있는 마법만 (등록한 것이 그렇지 않으면 매직 미사일)
 	private MageSpell ready(){
 		if (ArcaneTome.equipped( (Hero) target ) != null) return quick;
@@ -227,6 +235,7 @@ public class Mana extends Buff implements ActionIndicator.Action {
 		bundle.put( BLINK, blinkCd );
 		bundle.put( BOSSES, bosses );
 		if (quick != null) bundle.put( QUICK, quick );
+		bundle.put( "tab", tab.name() );
 	}
 
 	@Override
@@ -236,6 +245,7 @@ public class Mana extends Buff implements ActionIndicator.Action {
 		lastMax = bundle.getInt( LAST );
 		blinkCd = bundle.getInt( BLINK );
 		bosses = bundle.getInt( BOSSES );
+		if (com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageGrand.named( bundle.getString( "tab" ) ) != null) tab = com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageGrand.named( bundle.getString( "tab" ) );
 		quick = bundle.contains( QUICK ) ? MageSpell.load( bundle.getString( QUICK ) ) : null;
 	}
 }

@@ -27,6 +27,8 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.hero.sword.SwordStyle;
 import com.shatteredpixel.shatteredpixeldungeon.effects.FloatingText;
 import com.shatteredpixel.shatteredpixeldungeon.effects.FxSheet;
 import com.shatteredpixel.shatteredpixeldungeon.effects.SheetFX;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
+import com.shatteredpixel.shatteredpixeldungeon.effects.SaintFX;
 import com.shatteredpixel.shatteredpixeldungeon.effects.SwordStyleFX;
 import com.shatteredpixel.shatteredpixeldungeon.items.armor.ClassArmor;
 import com.shatteredpixel.shatteredpixeldungeon.mechanics.Ballistica;
@@ -49,8 +51,8 @@ public class AuraBlade extends ArmorAbility {
 	}
 
 	public static final float DURATION = 15f, BONUS = 0.25f;
-	public static final float PIERCE = 0.5f, ECHO = 0.4f, WARD = 0.2f, SHOCK = 0.4f;
-	public static final int REACH = 2;
+	public static final float PIERCE = 0.5f, ECHO = 0.4f, WARD = 0.2f, SHOCK = 0.4f, WAKE = 0.5f, WAKE_SAME = 0.25f;
+	public static final int REACH = 2, WAKE_RANGE = 4;
 
 	@Override
 	protected void activate( ClassArmor armor, Hero hero, Integer target ) {
@@ -125,6 +127,29 @@ public class AuraBlade extends ArmorAbility {
 				}
 				break;
 			}
+			case SAINT: {
+				//빛의 검 하나가 날아올라 가까운 다른 적을 벰. 다른 적이 없으면 같은 적을 한 번 더
+				Char other = null;
+				for (Mob m : Dungeon.level.mobs.toArray( new Mob[0] )){
+					if (m == enemy || !m.isAlive() || !Char.foeTarget( m ) || !Dungeon.level.heroFOV[m.pos] || Dungeon.level.distance( hero.pos, m.pos ) > WAKE_RANGE) continue;
+					if (other == null || Dungeon.level.trueDistance( hero.pos, m.pos ) < Dungeon.level.trueDistance( hero.pos, other.pos )) other = m;
+				}
+				final Char next = other == null ? enemy : other;
+				final int dmg = Math.max( 1, Math.round( total * (other == null ? WAKE_SAME : WAKE) * pow ) );
+				Actor.add( new Actor() {
+					{ actPriority = VFX_PRIO; }
+					@Override
+					protected boolean act(){
+						Actor.remove( this );
+						if (next.isAlive() && Char.foeTarget( next )){
+							SaintFX.wake( hero, next.sprite );
+							next.damage( dmg, new AuraBlade() );
+						}
+						return true;
+					}
+				} );
+				break;
+			}
 			case HEAVY:
 				SwordStyleFX.shock( enemy.sprite, color );
 				for (int i : PathFinder.NEIGHBOURS8) hurt( hero, Actor.findChar( enemy.pos + i ), enemy, total * SHOCK * pow, color );
@@ -178,6 +203,7 @@ public class AuraBlade extends ArmorAbility {
 			case EAST:  n = REACH; break;
 			case ROYAL: n = Math.round( 100 * WARD * p ); break;
 			case HEAVY: n = Math.round( 100 * SHOCK * p ); break;
+			case SAINT: return Messages.get( AuraBlade.class, "saint", WAKE_RANGE, Math.round( 100 * WAKE * p ), Math.round( 100 * WAKE_SAME * p ) );
 			default: break;
 		}
 		return Messages.get( AuraBlade.class, st.name().toLowerCase(), n );

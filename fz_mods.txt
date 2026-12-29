@@ -5,6 +5,7 @@ com.shatteredpixel.shatteredpixeldungeon.actors.blobs.SpiritRemnant
 com.shatteredpixel.shatteredpixeldungeon.actors.blobs.TimeField
 com.shatteredpixel.shatteredpixeldungeon.actors.buffs.AbyssTouch
 com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ArcanaBuff
+com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Awakening
 com.shatteredpixel.shatteredpixeldungeon.actors.buffs.BloodBlade
 com.shatteredpixel.shatteredpixeldungeon.actors.buffs.BloodFlight
 com.shatteredpixel.shatteredpixeldungeon.actors.buffs.BloodWings
@@ -74,6 +75,7 @@ com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.vampire.Lifeline
 com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageArts
 com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageBattle
 com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageCast
+com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageGrand
 com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageMoon
 com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageSpell
 com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageSun
@@ -171,12 +173,14 @@ com.shatteredpixel.shatteredpixeldungeon.effects.EtherBolt
 com.shatteredpixel.shatteredpixeldungeon.effects.ForesightFX
 com.shatteredpixel.shatteredpixeldungeon.effects.FxSheet
 com.shatteredpixel.shatteredpixeldungeon.effects.GladiatorFX
+com.shatteredpixel.shatteredpixeldungeon.effects.GrandFX
 com.shatteredpixel.shatteredpixeldungeon.effects.GuideWisp
 com.shatteredpixel.shatteredpixeldungeon.effects.HeroAttackFX
 com.shatteredpixel.shatteredpixeldungeon.effects.LegendFx
 com.shatteredpixel.shatteredpixeldungeon.effects.MageFX
 com.shatteredpixel.shatteredpixeldungeon.effects.PhantomRun
 com.shatteredpixel.shatteredpixeldungeon.effects.RiftSlash
+com.shatteredpixel.shatteredpixeldungeon.effects.SaintFX
 com.shatteredpixel.shatteredpixeldungeon.effects.SheetFX
 com.shatteredpixel.shatteredpixeldungeon.effects.ShelfFX
 com.shatteredpixel.shatteredpixeldungeon.effects.SkillFx

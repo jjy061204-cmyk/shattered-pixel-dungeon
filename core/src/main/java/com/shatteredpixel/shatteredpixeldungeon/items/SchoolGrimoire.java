@@ -12,7 +12,9 @@ package com.shatteredpixel.shatteredpixeldungeon.items;
 
 import com.shatteredpixel.shatteredpixeldungeon.AnotherMode;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
+import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Awakening;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Mana;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroSubClass;
@@ -22,6 +24,7 @@ import com.shatteredpixel.shatteredpixeldungeon.effects.MageFX;
 import com.shatteredpixel.shatteredpixeldungeon.journal.Catalog;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
+import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
 import com.shatteredpixel.shatteredpixeldungeon.windows.WndSchools;
@@ -76,6 +79,10 @@ public class SchoolGrimoire extends Item {
 		MageFX.motes( hero.sprite, 14, school.color );
 		GLog.p( Messages.get( SchoolGrimoire.class, "learned", school.sub.title() ) );
 	}
+
+	//특수 전직의 자격 (12-29)
+	@Override public String desc(){ return super.desc() + Awakening.hint( Dungeon.hero ); }
+	@Override public ItemSprite.Glowing glowing(){ return Awakening.open( Dungeon.hero ) ? new ItemSprite.Glowing( Awakening.GOLD, 0.8f ) : null; }
 
 	@Override public boolean isUpgradable(){ return false; }
 	@Override public boolean isIdentified(){ return true; }

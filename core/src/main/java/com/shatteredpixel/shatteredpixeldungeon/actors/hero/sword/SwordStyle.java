@@ -22,7 +22,9 @@ public enum SwordStyle {
 	EAST ( HeroSubClass.EAST_IAI,     0xB8A0F0, 7 ),   //동방 발도술
 	ROYAL( HeroSubClass.ROYAL_GUARD,  0xF0D060, 4 ),   //왕실 근위 검술
 	TWIN ( HeroSubClass.TWIN_BLADES,  0x62DCCC, 7 ),   //서부 쌍검술 (12-26, 사용자가 고름)
-	HEAVY( HeroSubClass.HEAVY_BLADE,  0xE0A878, 7 );   //변경 중검술 (12-29)
+	HEAVY( HeroSubClass.HEAVY_BLADE,  0xE0A878, 7 ),   //변경 중검술 (12-29)
+	//검성의 무극검 (12-29, 사용자 요청): 자세를 나누지 않는 공방일체의 검. 전직하지 않은 채 드워프 왕을 쓰러뜨리면 얻는 특수 전직
+	SAINT( HeroSubClass.SWORD_SAINT,  0xBCE0FF, 5 );
 
 	public final HeroSubClass sub;
 	public final int color, focusTurns;

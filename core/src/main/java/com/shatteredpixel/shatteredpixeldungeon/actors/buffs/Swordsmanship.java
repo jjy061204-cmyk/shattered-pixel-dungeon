@@ -19,7 +19,9 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.hero.KnightTalents;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.knight.AuraBlade;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.knight.StanceUnity;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.vampire.Lifeline;
+import com.shatteredpixel.shatteredpixeldungeon.actors.hero.sword.SwordArt;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.sword.SwordStyle;
+import com.shatteredpixel.shatteredpixeldungeon.effects.SaintFX;
 import com.shatteredpixel.shatteredpixeldungeon.effects.SwordStyleFX;
 import com.shatteredpixel.shatteredpixeldungeon.effects.FloatingText;
 import com.shatteredpixel.shatteredpixeldungeon.items.KindOfWeapon;
@@ -52,6 +54,9 @@ public class Swordsmanship extends Buff implements ActionIndicator.Action {
 	public static final int MAX_MOMENTUM = 6;
 	public static final float ATTACK_BONUS = 0.1f, GUARD_WEAK = 0.25f, GUARD_WEAK_ROYAL = 0.1f, GUARD_BLOCK = 0.15f;
 	public static final float HEAVY_POWER = 0.3f, HEAVY_SLOW = 1.25f;   //변경 중검술: 무겁고 느린 검
+	//검성: 자세의 구분이 없음. 튕겨 내면 바로 되받아치고 다음 공격이 강해짐
+	public static final float SAINT_RIPOSTE = 0.8f, SAINT_EDGE = 0.3f;
+	public static final int VEIL = 2, VEIL_TURNS = 5;
 	public static final float FLURRY = 0.07f, IAI = 0.2f, RIPOSTE_SOUTH = 0.5f, RIPOSTE_ROYAL = 0.6f;
 	private static final int FLURRY_CAP = 5, IAI_CAP = 4, GRUDGE_CAP = 4;
 
@@ -70,6 +75,10 @@ public class Swordsmanship extends Buff implements ActionIndicator.Action {
 	private boolean countering = false;
 	private int beat = 0, beatLeft = 0;       //서부: 다음에 휘두를 손 (0 오른손 · 1 왼손 · 2 쌍격)
 	private boolean pair = false;      //쌍격의 왼손을 휘두르는 중
+	private boolean edge = false;      //검성: 튕겨 낸 뒤의 강한 한 번
+	private int veil = 0, veilLeft = 0;       //검성: 검막 (남은 횟수와 턴)
+	private SwordArt lastArt = null;   //검성: 길게 누르면 다시 쓰는 기술
+	private SaintFX.Halo halo = null;
 	private Char attacker = null;     //방금 공격해 온 적 (defenseSkill → defenseVerb)
 
 	public static Swordsmanship of( Hero hero ){
@@ -78,7 +87,12 @@ public class Swordsmanship extends Buff implements ActionIndicator.Action {
 
 	private Hero hero(){ return (Hero) target; }
 	public SwordStyle style(){ return SwordStyle.of( hero() ); }
-	public boolean guarding(){ return guard; }
+	public boolean saint(){ return style() == SwordStyle.SAINT; }
+	//방어 자세의 이점을 누리는지 · 공격 자세의 이점을 누리는지 (검성은 늘 둘 다)
+	public boolean guarding(){ return guard || saint(); }
+	public boolean attacking(){ return !guard || saint(); }
+	public int veil(){ return veil; }
+	public void setLastArt( SwordArt a ){ lastArt = a; }
 	public int momentum(){ return momentum; }
 	public boolean focused(){ return focus || (target != null && target.buff( Bulwark.class ) != null); }
 	public int focusLeft(){ return (int) Math.ceil( focusIn ); }
@@ -125,8 +139,10 @@ public class Swordsmanship extends Buff implements ActionIndicator.Action {
 				momentum--;
 			}
 		} else calm = 0;
+		if (st == SwordStyle.SAINT) guard = false;
+		if (veil > 0 && (--veilLeft <= 0 || st != SwordStyle.SAINT)) veil = 0;
 		//방어 자세: 집중이 차오름
-		if (guard && !focus){
+		if (guarding() && !focus){
 			focusIn--;
 			if (focusIn <= 0) fillFocus();
 		}
@@ -137,13 +153,42 @@ public class Swordsmanship extends Buff implements ActionIndicator.Action {
 		//동방: 검을 휘두르지 않은 턴마다 거합이 쌓임
 		if (st == SwordStyle.EAST && !struck && iai < iaiCap()) iai++;
 		struck = false;
+		halo();
 		refresh();
 		spend( TICK );
 		return true;
 	}
 
+	//검성: 기세만큼의 빛의 검이 등 뒤에 떠 있음
+	private void halo(){
+		if (!saint() || target.sprite == null || target.sprite.parent == null){
+			if (halo != null) halo.end();
+			halo = null;
+			return;
+		}
+		if (halo == null || halo.parent == null) halo = SaintFX.Halo.rise( hero(), this );
+	}
+
+	@Override
+	public void fx( boolean on ){
+		if (on) halo();
+		else if (halo != null){
+			halo.end();
+			halo = null;
+		}
+	}
+
+	//검막: 물리 공격을 이만큼 튕겨 냄
+	public void raiseVeil( int n ){
+		veil = n;
+		veilLeft = VEIL_TURNS + 1;
+		halo();
+		refresh();
+	}
+
 	// ── 자세 (턴을 쓰지 않음)
 	public void swap(){
+		if (saint()) return;
 		guard = !guard;
 		focus = false;
 		focusIn = focusTurns();
@@ -270,11 +315,12 @@ public class Swordsmanship extends Buff implements ActionIndicator.Action {
 		Swordsmanship s = of( hero );
 		if (s == null || hero.belongings.attackingWeapon() instanceof MissileWeapon) return 1f;
 		SwordStyle st = s.style();
-		float m = s.guard ? 1f - (st == SwordStyle.ROYAL ? GUARD_WEAK_ROYAL : GUARD_WEAK) : 1f + ATTACK_BONUS;
+		float m = !s.attacking() ? 1f - (st == SwordStyle.ROYAL ? GUARD_WEAK_ROYAL : GUARD_WEAK) : 1f + ATTACK_BONUS;
 		if (s.countering) m = 1f;
 		if (st == SwordStyle.EAST) m *= 1f + IAI * s.iai;
 		if (st == SwordStyle.HEAVY) m *= 1f + HEAVY_POWER;
 		if (s.riposteReady) m *= 1f + KnightTalents.riposte( hero );
+		if (s.edge && !s.countering) m *= 1f + SAINT_EDGE;
 		m *= StanceUnity.damageMult( hero, s.guard );
 		return m;
 	}
@@ -305,7 +351,10 @@ public class Swordsmanship extends Buff implements ActionIndicator.Action {
 		s.struck = true;
 		s.riposteReady = false;
 		s.show( enemy, true );
-		if (!s.art && !s.countering) s.gainMomentum( 1 + KnightTalents.openingBlow( hero, enemy ) + (StanceUnity.of( hero ) != null && !s.guard ? 1 : 0) );
+		if (!s.art && !s.countering) s.gainMomentum( 1 + KnightTalents.openingBlow( hero, enemy ) + (StanceUnity.of( hero ) != null && s.attacking() ? 1 : 0) );
+		if (!s.countering) s.edge = false;
+		//검성: 평타를 맞힐 때마다 튕겨 낼 준비가 한 턴씩 빨라짐
+		if (s.saint() && !s.art && !s.countering && !s.focus && --s.focusIn <= 0) s.fillFocus();
 		StanceUnity.onHit( hero );
 		if (s.style() == SwordStyle.HEAVY) Posture.shake( hero, enemy, 1 );
 		if (s.style() == SwordStyle.SOUTH){
@@ -334,6 +383,7 @@ public class Swordsmanship extends Buff implements ActionIndicator.Action {
 		lastSwing = Actor.now();
 		SwordStyle st = style();
 		if (st == SwordStyle.TWIN) SwordStyleFX.twin( hero(), enemy.sprite, twin() ? beat : 0, hit );
+		else if (st == SwordStyle.SAINT) SaintFX.attack( hero(), enemy.sprite, step, edge, hit );
 		else SwordStyleFX.attack( hero(), enemy.sprite, st, step, st == SwordStyle.EAST ? iai : flurry, hit );
 		if (AuraBlade.active( target )) SwordStyleFX.aura( hero(), enemy.sprite, st, step, hit );
 	}
@@ -353,7 +403,7 @@ public class Swordsmanship extends Buff implements ActionIndicator.Action {
 	// ── 방어 (Hero.defenseSkill · Hero.defenseVerb · Hero.damage)
 	public static boolean parries( Hero hero ){
 		Swordsmanship s = of( hero );
-		return s != null && hero.paralysed == 0 && (s.guard && s.focus || hero.buff( Bulwark.class ) != null);
+		return s != null && hero.paralysed == 0 && (s.guarding() && s.focus || s.saint() && s.veil > 0 || hero.buff( Bulwark.class ) != null);
 	}
 
 	public static float evasionMult( Hero hero ){
@@ -376,11 +426,23 @@ public class Swordsmanship extends Buff implements ActionIndicator.Action {
 	private void parried( final Char enemy ){
 		final Hero h = hero();
 		boolean wall = h.buff( Bulwark.class ) != null;
-		if (!wall){
+		//검막은 집중을 다 쓴 뒤에 하나씩 줄어들고, 이때는 기세를 얻지 않음
+		boolean curtain = !wall && !focus && saint() && veil > 0;
+		if (curtain) veil--;
+		else if (!wall){
 			focus = false;
 			focusIn = focusTurns();
 		}
-		gainMomentum( wall ? 1 : 2 );
+		if (!curtain) gainMomentum( wall ? 1 : 2 );
+		if (saint()){
+			edge = true;
+			//빠른 전환: 검성은 자세를 바꾸지 않으므로, 튕겨 내는 즉시 다시 준비함
+			if (!curtain && !wall && KnightTalents.quickStance( h ) > 0 && quickWait <= 0){
+				quickWait = KnightTalents.quickStance( h );
+				fillFocus();
+			}
+			SaintFX.parry( h, enemy );
+		}
 		if (KnightTalents.riposte( h ) > 0) riposteReady = true;
 		SwordStyle st = style();
 		if (st == SwordStyle.EAST) setIai( iai + 2 );
@@ -395,8 +457,10 @@ public class Swordsmanship extends Buff implements ActionIndicator.Action {
 				h.sprite.showStatusWithIcon( CharSprite.POSITIVE, Integer.toString( sh ), FloatingText.SHIELDING );
 			}
 		}
-		final float back = st == SwordStyle.SOUTH ? RIPOSTE_SOUTH : st == SwordStyle.ROYAL ? RIPOSTE_ROYAL + KnightTalents.ironOath( h ) : 0;
-		if (back > 0 && enemy != null && Dungeon.level.adjacent( h.pos, enemy.pos )){
+		final float back = st == SwordStyle.SOUTH ? RIPOSTE_SOUTH : st == SwordStyle.ROYAL ? RIPOSTE_ROYAL + KnightTalents.ironOath( h )
+				: st == SwordStyle.SAINT ? SAINT_RIPOSTE + KnightTalents.saintRiposte( h ) : 0;
+		//검성의 되받아치기는 빛의 검이 날아가므로 보이는 적이면 거리를 가리지 않음
+		if (back > 0 && enemy != null && (Dungeon.level.adjacent( h.pos, enemy.pos ) || st == SwordStyle.SAINT && Dungeon.level.heroFOV[enemy.pos])){
 			//적의 공격이 끝난 다음 순간에 되받아침
 			Actor.add( new Actor() {
 				{ actPriority = VFX_PRIO; }
@@ -404,7 +468,8 @@ public class Swordsmanship extends Buff implements ActionIndicator.Action {
 				protected boolean act(){
 					Actor.remove( this );
 					if (enemy.isAlive() && h.isAlive() && Char.foeTarget( enemy )){
-						SwordStyleFX.riposte( h, enemy.sprite, style() );
+						if (saint()) SaintFX.riposte( h, enemy.sprite );
+						else SwordStyleFX.riposte( h, enemy.sprite, style() );
 						countering = true;
 						h.attack( enemy, back, 0, Char.INFINITE_ACCURACY );
 						countering = false;
@@ -418,7 +483,7 @@ public class Swordsmanship extends Buff implements ActionIndicator.Action {
 
 	public static int reduceDamage( Hero hero, int dmg, Object src ){
 		Swordsmanship s = of( hero );
-		if (s == null || !s.guard || dmg <= 0 || src instanceof Hunger) return dmg;
+		if (s == null || !s.guarding() || dmg <= 0 || src instanceof Hunger) return dmg;
 		return Math.max( 1, Math.round( dmg * (1f - GUARD_BLOCK - KnightTalents.firmStance( hero )) * StanceUnity.damageTaken( hero ) ) );
 	}
 
@@ -431,16 +496,17 @@ public class Swordsmanship extends Buff implements ActionIndicator.Action {
 	}
 
 	// ── 보이는 것
-	@Override public int icon(){ return guard ? BuffIndicator.PARRY : BuffIndicator.WEAPON; }
+	@Override public int icon(){ return guarding() ? BuffIndicator.PARRY : BuffIndicator.WEAPON; }
 
 	//방어 자세에서 집중이 차면 금빛
 	@Override public void tintIcon( Image icon ){
-		if (!guard) icon.hardlight( 1f, 0.55f, 0.45f );
+		if (!guarding()) icon.hardlight( 1f, 0.55f, 0.45f );
 		else if (focus) icon.hardlight( 1.4f, 1.15f, 0.4f );
+		else if (saint()) icon.hardlight( 0.75f, 0.95f, 1.2f );
 		else icon.hardlight( 0.5f, 0.7f, 1.1f );
 	}
 
-	@Override public float iconFadePercent(){ return guard && !focus ? Math.max( 0, Math.min( 1f, focusIn / focusTurns() ) ) : 0; }
+	@Override public float iconFadePercent(){ return guarding() && !focus ? Math.max( 0, Math.min( 1f, focusIn / focusTurns() ) ) : 0; }
 
 	@Override public String iconTextDisplay(){ return Integer.toString( momentum ); }
 
@@ -449,6 +515,15 @@ public class Swordsmanship extends Buff implements ActionIndicator.Action {
 	@Override
 	public String desc(){
 		SwordStyle st = style();
+		if (st == SwordStyle.SAINT){
+			String t = Messages.get( this, "saint_desc", Math.round( 100 * ATTACK_BONUS ), Math.round( 100 * (GUARD_BLOCK + KnightTalents.firmStance( hero() )) ), focusTurns(),
+					Math.round( 100 * (SAINT_RIPOSTE + KnightTalents.saintRiposte( hero() )) ), Math.round( 100 * SAINT_EDGE ) );
+			t += "\n\n" + Messages.get( this, "momentum", momentum, MAX_MOMENTUM );
+			t += "\n" + (focus ? Messages.get( this, "focus_ready" ) : Messages.get( this, "focus_in", focusLeft() ));
+			if (veil > 0) t += "\n" + Messages.get( this, "veil", veil, Math.max( 1, veilLeft ) );
+			if (edge) t += "\n" + Messages.get( this, "edge" );
+			return t;
+		}
 		String d = Messages.get( this, guard ? "guard_desc" : "attack_desc", Math.round( 100 * ATTACK_BONUS ),
 				Math.round( 100 * (st == SwordStyle.ROYAL ? GUARD_WEAK_ROYAL : GUARD_WEAK) ), Math.round( 100 * (GUARD_BLOCK + KnightTalents.firmStance( hero() )) ), focusTurns() );
 		d += "\n\n" + (guard ? st.guardDesc() : st.attackDesc());
@@ -463,7 +538,7 @@ public class Swordsmanship extends Buff implements ActionIndicator.Action {
 
 	// ── 행동 버튼: 누르면 검술 창, 길게 누르면 자세 바꾸기
 	@Override public String actionName(){ return style().title(); }
-	@Override public int actionIcon(){ return guard ? HeroIcon.STANCE_GUARD : HeroIcon.STANCE_ATTACK; }
+	@Override public int actionIcon(){ return saint() ? HeroIcon.SWORD_SAINT : guard ? HeroIcon.STANCE_GUARD : HeroIcon.STANCE_ATTACK; }
 
 	@Override
 	public Visual secondaryVisual(){
@@ -474,16 +549,23 @@ public class Swordsmanship extends Buff implements ActionIndicator.Action {
 		return txt;
 	}
 
-	@Override public int indicatorColor(){ return guard ? 0x2C4470 : 0x7A2C22; }
+	@Override public int indicatorColor(){ return saint() ? 0x3A5A8C : guard ? 0x2C4470 : 0x7A2C22; }
 	@Override public void doAction(){ GameScene.show( new WndSwordArts( this, hero() ) ); }
-	@Override public boolean doLongAction(){ swap(); return true; }
+	@Override
+	public boolean doLongAction(){
+		if (!saint()) swap();
+		//검성은 바꿀 자세가 없으므로 방금 쓴 기술을 다시 씀
+		else if (lastArt != null && lastArt.style == SwordStyle.SAINT && lastArt.canUse( hero() )) lastArt.use( hero() );
+		else doAction();
+		return true;
+	}
 
 	@Override
 	public void storeInBundle( Bundle b ){
 		super.storeInBundle( b );
 		b.put( "guard", guard ); b.put( "momentum", momentum ); b.put( "focus", focus ); b.put( "focus_in", focusIn ); b.put( "quick", quickWait );
 		b.put( "flurry", flurry ); b.put( "flurry_left", flurryLeft ); b.put( "iai", iai ); b.put( "grudge", grudge ); b.put( "riposte", riposteReady );
-		b.put( "beat", beat ); b.put( "beat_left", beatLeft );
+		b.put( "beat", beat ); b.put( "beat_left", beatLeft ); b.put( "edge", edge ); b.put( "veil", veil ); b.put( "veil_left", veilLeft );
 	}
 
 	@Override
@@ -491,6 +573,6 @@ public class Swordsmanship extends Buff implements ActionIndicator.Action {
 		super.restoreFromBundle( b );
 		guard = b.getBoolean( "guard" ); momentum = b.getInt( "momentum" ); focus = b.getBoolean( "focus" ); focusIn = b.getFloat( "focus_in" ); quickWait = b.getInt( "quick" );
 		flurry = b.getInt( "flurry" ); flurryLeft = b.getInt( "flurry_left" ); iai = b.getInt( "iai" ); grudge = b.getInt( "grudge" ); riposteReady = b.getBoolean( "riposte" );
-		beat = b.getInt( "beat" ); beatLeft = b.getInt( "beat_left" );
+		beat = b.getInt( "beat" ); beatLeft = b.getInt( "beat_left" ); edge = b.getBoolean( "edge" ); veil = b.getInt( "veil" ); veilLeft = b.getInt( "veil_left" );
 	}
 }

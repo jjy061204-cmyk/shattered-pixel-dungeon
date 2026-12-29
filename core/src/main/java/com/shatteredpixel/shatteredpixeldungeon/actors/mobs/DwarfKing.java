@@ -631,6 +631,9 @@ public class DwarfKing extends Mob {
 			Dungeon.level.drop(new KingsCrown(), pos).sprite.drop();
 		}
 
+		//모드: 전직하지 않은 채 왕을 쓰러뜨린 기사단장과 마도사 (특수 전직)
+		if (!com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.on()) com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Awakening.onCrown();
+
 		Badges.validateBossSlain();
 		if (Statistics.qualifiedForBossChallengeBadge){
 			Badges.validateBossChallengeCompleted();

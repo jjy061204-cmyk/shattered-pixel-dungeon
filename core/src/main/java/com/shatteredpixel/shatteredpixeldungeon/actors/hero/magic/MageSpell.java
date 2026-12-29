@@ -155,7 +155,10 @@ public enum MageSpell {
 	RISING_BLOW ( School.BATTLE, 4, 13, Aim.ENEMY, 1, new float[]{ 7, 2.4f, 18, 4.1f } ),
 	MANA_MAIL   ( School.BATTLE, 5, 15, Aim.SELF, 0,  null ),
 	METEOR_DIVE ( School.BATTLE, 6, 28, Aim.EMPTY, 5, new float[]{ 8, 2.8f, 20, 4.7f } ),
-	MANA_FLURRY ( School.BATTLE, 7, 34, Aim.ENEMY, 1, new float[]{ 3, 1f, 8, 1.7f } );
+	MANA_FLURRY ( School.BATTLE, 7, 34, Aim.ENEMY, 1, new float[]{ 3, 1f, 8, 1.7f } ),
+
+	//대마법사의 전용 마법 (12-29, MageGrand): 원소 구슬 다섯을 한꺼번에 터뜨림
+	COLLAPSE    ( School.GRAND, 0, 40, Aim.AREA, 8,  new float[]{ 14, 4.5f, 34, 8.5f } );
 
 	//조준: 날아가는 것 · 보이는 적 하나 · 빈 자리 · 부채꼴 · 자리(그 둘레) · 자신
 	public enum Aim { BOLT, ENEMY, EMPTY, CONE, AREA, SELF }
@@ -166,8 +169,8 @@ public enum MageSpell {
 	//상급 마법에 필요한 처치한 보스의 수 (4·5번, 6·7번)
 	public static final int[] BOSSES = { 3, 4 };
 
-	//아이콘 그림 (interfaces/mage_spells.png): 한 칸 20x20, 한 줄에 열 칸, 아래 열 줄은 바탕 없는 것
-	private static final int ICON = 20, ICON_COLS = 10, ICON_PLAIN = 200;
+	//아이콘 그림 (interfaces/mage_spells.png): 한 칸 20x20, 한 줄에 열 칸, 아래 열한 줄은 바탕 없는 것
+	private static final int ICON = 20, ICON_COLS = 10, ICON_PLAIN = 220;
 
 	public final School school;
 	public final int order, baseCost, range;
@@ -196,7 +199,7 @@ public enum MageSpell {
 
 	//배울 수 있는 마법인지 (학파가 맞는지)
 	public boolean owned( Hero hero ){
-		return school == null || school == School.of( hero );
+		return school == null || school.knownBy( hero );
 	}
 
 	public boolean advanced(){ return school != null && order >= 4; }
@@ -258,6 +261,7 @@ public enum MageSpell {
 		if (this == SILVER_MIRROR)    return Messages.get( MageSpell.class, k, min( lvl ), max( lvl ), MageMoon.Mirrors.COUNT );
 		if (this == SUN_EMBRACE)      return Messages.get( MageSpell.class, k, MageSun.embraceShield( lvl ) );
 		if (this == SECOND_SUN)       return Messages.get( MageSpell.class, k, min( lvl ), max( lvl ), MageSun.SecondSun.TURNS );
+		if (this == COLLAPSE)         return Messages.get( MageSpell.class, k, min( lvl ), max( lvl ), MageGrand.ORBS );
 		if (dmg == null)              return Messages.get( MageSpell.class, k );
 		return Messages.get( MageSpell.class, k, min( lvl ), max( lvl ) );
 	}

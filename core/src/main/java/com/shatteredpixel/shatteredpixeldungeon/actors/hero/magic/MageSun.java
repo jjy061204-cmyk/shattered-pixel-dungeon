@@ -82,7 +82,7 @@ public class MageSun {
 		@Override
 		public boolean act(){
 			Hero hero = (Hero) target;
-			if (School.of( hero ) != School.SUN || size <= 0){
+			if (!School.SUN.knownBy( hero ) || size <= 0){
 				detach();
 				return true;
 			}

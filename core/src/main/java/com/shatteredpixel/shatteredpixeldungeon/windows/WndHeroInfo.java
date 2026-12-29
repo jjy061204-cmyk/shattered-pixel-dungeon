@@ -455,13 +455,21 @@ public class WndHeroInfo extends WndTabbed {
 			message = PixelScene.renderTextBlock(Messages.get(WndHeroInfo.class, "subclasses_msg"), 6);
 			add(message);
 
-			HeroSubClass[] subClasses = subs = cls.subClasses();
+			//모드: 특수 전직은 조건과 함께 맨 아래에 (12-29)
+			HeroSubClass secret = !com.shatteredpixel.shatteredpixeldungeon.AnotherMode.drawAnother( cls ) ? null
+					: cls == HeroClass.WARRIOR ? HeroSubClass.SWORD_SAINT : cls == HeroClass.MAGE ? HeroSubClass.GRAND_MAGE : null;
+			HeroSubClass[] all = cls.subClasses();
+			if (secret != null){
+				all = java.util.Arrays.copyOf( all, all.length + 1 );
+				all[all.length - 1] = secret;
+			}
+			HeroSubClass[] subClasses = subs = all;
 
 			subClsDescs = new RenderedTextBlock[subClasses.length];
 			subClsInfos = new IconButton[subClasses.length];
 
 			for (int i = 0; i < subClasses.length; i++){
-				subClsDescs[i] = PixelScene.renderTextBlock(subClasses[i].shortDesc(), 6);
+				subClsDescs[i] = PixelScene.renderTextBlock(subClasses[i].shortDesc() + (subClasses[i].special() ? " " + Messages.get( com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Awakening.class, "condition" ) : ""), 6);
 				int finalI = i;
 				subClsInfos[i] = new IconButton( Icons.get(Icons.INFO) ){
 					@Override

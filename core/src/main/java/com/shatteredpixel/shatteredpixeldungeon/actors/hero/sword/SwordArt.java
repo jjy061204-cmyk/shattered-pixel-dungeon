@@ -28,6 +28,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.hero.KnightTalents;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.vampire.Lifeline;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
 import com.shatteredpixel.shatteredpixeldungeon.effects.FloatingText;
+import com.shatteredpixel.shatteredpixeldungeon.effects.SaintFX;
 import com.shatteredpixel.shatteredpixeldungeon.effects.SheetFX;
 import com.shatteredpixel.shatteredpixeldungeon.effects.SwordStyleFX;
 import com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfBlastWave;
@@ -36,6 +37,7 @@ import com.shatteredpixel.shatteredpixeldungeon.mechanics.Ballistica;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.CellSelector;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
+import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
 import com.shatteredpixel.shatteredpixeldungeon.ui.AttackIndicator;
 import com.shatteredpixel.shatteredpixeldungeon.ui.QuickSlotButton;
@@ -74,12 +76,20 @@ public enum SwordArt {
 	//변경 중검술
 	EARTH_SPLIT ( SwordStyle.HEAVY, 2, Aim.FOE ),
 	GREAT_SWEEP ( SwordStyle.HEAVY, 3, Aim.NONE ),
-	WALL_BREAKER( SwordStyle.HEAVY, 5, Aim.FOE );
+	WALL_BREAKER( SwordStyle.HEAVY, 5, Aim.FOE ),
+	//검성의 무극검 (12-29)
+	SWORD_VEIL  ( SwordStyle.SAINT, 2, Aim.NONE ),
+	MIND_SWORD  ( SwordStyle.SAINT, 3, Aim.MIND ),
+	SKY_RIFT    ( SwordStyle.SAINT, 4, Aim.LINE ),
+	MYRIAD_BLADES( SwordStyle.SAINT, 6, Aim.NONE );
 
-	//FOE 닿는 적 하나 · LEAP 몇 타일 안의 적에게 파고듦 · DASH 곧은 길의 빈 자리 · THROW 곧은 길로 던져 닿는 적 · NONE 고르지 않음
-	public enum Aim { FOE, LEAP, DASH, THROW, NONE }
+	//FOE 닿는 적 하나 · LEAP 몇 타일 안의 적에게 파고듦 · DASH 곧은 길의 빈 자리 · THROW 곧은 길로 던져 닿는 적 · MIND 몇 타일 안에 보이는 적 · LINE 뻗어 나갈 쪽 · NONE 고르지 않음
+	public enum Aim { FOE, LEAP, DASH, THROW, MIND, LINE, NONE }
 
-	public static final int ICON_BASE = 224, TWIN_ICONS = 188, HEAVY_ICONS = 195;
+	public static final int ICON_BASE = 224, TWIN_ICONS = 188, HEAVY_ICONS = 195, SAINT_ICONS = 205;
+	//검성의 기술: 심검·파공참·만검귀종의 거리와 위력, 만검귀종의 검의 수
+	public static final int MYRIAD_RANGE = 5, MYRIAD_HITS = 3;
+	public static final float VEIL_CUT = 0.8f, MIND = 1.5f, RIFT = 1.3f, MYRIAD = 0.7f;
 
 	public final SwordStyle style;
 	public final int cost;
@@ -91,7 +101,7 @@ public enum SwordArt {
 		this.aim = aim;
 	}
 
-	public int icon(){ return style == SwordStyle.HEAVY ? HEAVY_ICONS + ordinal() - EARTH_SPLIT.ordinal() : style == SwordStyle.TWIN ? TWIN_ICONS + ordinal() - SCISSOR_CUT.ordinal() : ICON_BASE + ordinal(); }
+	public int icon(){ return style == SwordStyle.SAINT ? SAINT_ICONS + ordinal() - SWORD_VEIL.ordinal() : style == SwordStyle.HEAVY ? HEAVY_ICONS + ordinal() - EARTH_SPLIT.ordinal() : style == SwordStyle.TWIN ? TWIN_ICONS + ordinal() - SCISSOR_CUT.ordinal() : ICON_BASE + ordinal(); }
 
 	public String title(){ return Messages.get( SwordArt.class, name().toLowerCase() ); }
 
@@ -99,11 +109,21 @@ public enum SwordArt {
 		String k = name().toLowerCase() + "_desc";
 		if (this == STEP_IN || this == FLASH_CUT || this == BLADE_THROW) return Messages.get( SwordArt.class, k, range( hero ) );
 		if (this == GUARD_OATH) return Messages.get( SwordArt.class, k, oath( hero ) );
+		if (style == SwordStyle.SAINT){
+			float p = 100 * KnightTalents.swordTruth( hero );
+			if (this == SWORD_VEIL) return Messages.get( SwordArt.class, k, Math.round( VEIL_CUT * p ), Swordsmanship.VEIL_TURNS, Swordsmanship.VEIL + KnightTalents.veilBonus( hero ) );
+			if (this == MIND_SWORD) return Messages.get( SwordArt.class, k, range( hero ), Math.round( MIND * p ) );
+			if (this == SKY_RIFT) return Messages.get( SwordArt.class, k, range( hero ), Math.round( RIFT * p ) );
+			return Messages.get( SwordArt.class, k, MYRIAD_RANGE, MYRIAD_HITS, Math.round( MYRIAD * p ), myriadShield( hero ) );
+		}
 		if (this == BULWARK) return Messages.get( SwordArt.class, k, KnightTalents.bulwarkTurns( hero ) );
 		return Messages.get( SwordArt.class, k );
 	}
 
-	public int range( Hero hero ){ return this == STEP_IN ? 3 + KnightTalents.stepBonus( hero ) : this == BLADE_THROW ? 5 + KnightTalents.throwBonus( hero ) : 4; }
+	public int range( Hero hero ){ return this == STEP_IN ? 3 + KnightTalents.stepBonus( hero ) : this == BLADE_THROW ? 5 + KnightTalents.throwBonus( hero ) : style == SwordStyle.SAINT ? 6 : 4; }
+
+	//만검귀종: 벤 적 하나마다 얻는 방어막
+	private static int myriadShield( Hero hero ){ return 3 + hero.lvl / 5; }
 
 	private static int oath( Hero hero ){ return 6 + hero.lvl / 2; }
 
@@ -122,6 +142,7 @@ public enum SwordArt {
 
 	private boolean valid( Hero hero, Char ch ){
 		if (!foe( ch ) || !Dungeon.level.heroFOV[ch.pos] || hero.isCharmedBy( ch )) return false;
+		if (aim == Aim.MIND) return Dungeon.level.distance( hero.pos, ch.pos ) <= range( hero );
 		if (aim == Aim.THROW) return Dungeon.level.distance( hero.pos, ch.pos ) <= range( hero ) && flight( hero, ch ).collisionPos == ch.pos;
 		return aim == Aim.LEAP ? Dungeon.level.distance( hero.pos, ch.pos ) <= range( hero ) + 1 : hero.canAttack( ch );
 	}
@@ -138,7 +159,7 @@ public enum SwordArt {
 			return;
 		}
 		//고를 적이 하나뿐이면 바로
-		if (aim == Aim.FOE){
+		if (aim == Aim.FOE || aim == Aim.MIND){
 			ArrayList<Char> near = new ArrayList<>();
 			for (Mob m : Dungeon.level.mobs) if (valid( hero, m )) near.add( m );
 			if (near.isEmpty()){
@@ -162,6 +183,11 @@ public enum SwordArt {
 							&& Dungeon.level.distance( hero.pos, cell ) <= range( hero ) && !hero.rooted
 							&& new Ballistica( hero.pos, cell, Ballistica.STOP_SOLID | Ballistica.STOP_TARGET ).collisionPos == cell;
 					if (!ok) GLog.w( Messages.get( SwordArt.class, "bad_dash", range( hero ) ) );
+					else perform( hero, s, null, cell );
+					return;
+				}
+				if (aim == Aim.LINE){
+					if (Dungeon.level.solid[new Ballistica( hero.pos, cell, Ballistica.WONT_STOP ).path.get( 1 )]) GLog.w( Messages.get( SwordArt.class, "no_room" ) );
 					else perform( hero, s, null, cell );
 					return;
 				}
@@ -189,7 +215,12 @@ public enum SwordArt {
 			GLog.w( Messages.get( SwordArt.class, "no_foe" ) );
 			return;
 		}
+		if (this == MYRIAD_BLADES && seen( hero, MYRIAD_RANGE ).isEmpty()){
+			GLog.w( Messages.get( SwordArt.class, "no_foe" ) );
+			return;
+		}
 		s.spendMomentum( cost );
+		s.setLastArt( this );
 		Invisibility.dispel();
 		switch (this){
 			case FRONT_CUT:   swing( hero, s, foe, 1.3f, true, 1, new Hit(){ public void on( Char e ){ if (e.isAlive()) Buff.prolong( e, Vulnerable.class, 3f ); } } ); break;
@@ -279,6 +310,10 @@ public enum SwordArt {
 				} } );
 				break;
 			}
+			case SWORD_VEIL:    veil( hero, s ); break;
+			case MIND_SWORD:    mind( hero, s, foe ); break;
+			case SKY_RIFT:      rift( hero, s, cell ); break;
+			case MYRIAD_BLADES: myriad( hero, s ); break;
 			case RETRIBUTION: swing( hero, s, foe, 1f + 0.3f * s.takeGrudge(), true, 1, null ); break;
 			case BULWARK:
 				Buff.affect( hero, Swordsmanship.Bulwark.class, KnightTalents.bulwarkTurns( hero ) );
@@ -424,6 +459,134 @@ public enum SwordArt {
 				done( hero, delay );
 			}
 		} );
+	}
+
+	// ── 검성의 무극검
+	//몇 타일 안에 보이는 적 모두
+	private static ArrayList<Char> seen( Hero hero, int range ){
+		ArrayList<Char> near = new ArrayList<>();
+		for (Mob m : Dungeon.level.mobs.toArray( new Mob[0] )) if (foe( m ) && Dungeon.level.heroFOV[m.pos] && Dungeon.level.distance( hero.pos, m.pos ) <= range && !hero.isCharmedBy( m )) near.add( m );
+		return near;
+	}
+
+	private static boolean saintHit( Hero hero, Swordsmanship s, Char e, float mult ){
+		if (!foe( e ) || !e.isAlive() || !hero.isAlive()) return false;
+		s.art = true;
+		boolean hit = hero.attack( e, mult * KnightTalents.swordTruth( hero ), 0, Char.INFINITE_ACCURACY );
+		s.art = false;
+		if (hit) KnightTalents.onArtHit( hero, e );
+		return hit;
+	}
+
+	//검막: 몸 둘레를 한 바퀴 베고, 물리 공격을 몇 번 튕겨 내는 검의 장막을 두름 (적이 없어도 씀)
+	private void veil( final Hero hero, final Swordsmanship s ){
+		final ArrayList<Char> near = around( hero );
+		final float delay = near.isEmpty() ? 1f : hero.attackDelay();
+		hero.busy();
+		SaintFX.veil( hero );
+		Sample.INSTANCE.play( Assets.Sounds.HIT_PARRY, 0.9f, 0.8f );
+		Callback cut = new Callback() {
+			@Override
+			public void call(){
+				for (Char e : near) saintHit( hero, s, e, VEIL_CUT );
+				s.raiseVeil( Swordsmanship.VEIL + KnightTalents.veilBonus( hero ) );
+				if (near.isEmpty()) hero.sprite.idle();
+				done( hero, delay );
+			}
+		};
+		if (near.isEmpty()) hero.sprite.operate( hero.pos, cut );
+		else hero.sprite.attack( near.get( 0 ).pos, cut );
+	}
+
+	//심검: 거리와 상관없이 마음으로 벰
+	private void mind( final Hero hero, final Swordsmanship s, final Char foe ){
+		final float delay = hero.attackDelay();
+		hero.busy();
+		AttackIndicator.target( foe );
+		hero.sprite.operate( foe.pos );
+		Sample.INSTANCE.play( Assets.Sounds.CHARGEUP, 0.6f, 1.6f );
+		SaintFX.mind( hero, foe.sprite );
+		hero.sprite.parent.add( new Delayer( SaintFX.MIND ){
+			@Override
+			protected void onComplete(){
+				super.onComplete();
+				saintHit( hero, s, foe, MIND );
+				Sample.INSTANCE.play( Assets.Sounds.HIT_SLASH, 1f, 1.3f );
+				hero.sprite.idle();
+				done( hero, delay );
+			}
+		} );
+	}
+
+	//파공참: 하늘을 가르는 검기가 곧게 뻗어 나가며 줄 위의 적을 모두 벰
+	private void rift( final Hero hero, final Swordsmanship s, final int cell ){
+		final ArrayList<Integer> run = new ArrayList<>();
+		Ballistica b = new Ballistica( hero.pos, cell, Ballistica.WONT_STOP );
+		for (int i = 1; i < b.path.size() && i <= range( hero ); i++){
+			if (Dungeon.level.solid[b.path.get( i )]) break;
+			run.add( b.path.get( i ) );
+		}
+		final ArrayList<Char> cut = new ArrayList<>();
+		for (int c : run){
+			Char e = Actor.findChar( c );
+			if (foe( e ) && !cut.contains( e )) cut.add( e );
+		}
+		final float delay = hero.attackDelay();
+		hero.busy();
+		hero.sprite.attack( cell, new Callback() {
+			@Override
+			public void call(){
+				Sample.INSTANCE.play( Assets.Sounds.MISS, 1f, 0.7f );
+				float time = SaintFX.rift( hero, run );
+				for (final Char e : cut){
+					float at = SaintFX.reach( hero, e.pos );
+					hero.sprite.parent.add( new Delayer( at ){
+						@Override
+						protected void onComplete(){
+							super.onComplete();
+							saintHit( hero, s, e, RIFT );
+						}
+					} );
+				}
+				hero.sprite.parent.add( new Delayer( time ){
+					@Override
+					protected void onComplete(){
+						super.onComplete();
+						done( hero, delay );
+					}
+				} );
+			}
+		} );
+	}
+
+	//만검귀종: 하늘에 떠오른 수많은 검이 보이는 적마다 세 번씩 내리꽂힘
+	private void myriad( final Hero hero, final Swordsmanship s ){
+		final ArrayList<Char> all = seen( hero, MYRIAD_RANGE );
+		final float delay = hero.attackDelay();
+		hero.busy();
+		hero.sprite.operate( hero.pos );
+		Sample.INSTANCE.play( Assets.Sounds.CHARGEUP, 1f, 0.9f );
+		SaintFX.myriad( hero, all, MYRIAD_HITS );
+		for (int n = 0; n < MYRIAD_HITS; n++){
+			final int wave = n;
+			hero.sprite.parent.add( new Delayer( SaintFX.MYRIAD + SaintFX.WAVE * n ){
+				@Override
+				protected void onComplete(){
+					super.onComplete();
+					PixelScene.shake( 1, 0.2f );
+					Sample.INSTANCE.play( Assets.Sounds.HIT_SLASH, 0.9f, 1f + 0.12f * wave );
+					for (Char e : all) saintHit( hero, s, e, MYRIAD );
+					if (wave < MYRIAD_HITS - 1) return;
+					int sh = Math.min( myriadShield( hero ) * all.size(), hero.HT / 3 );
+					if (sh > 0 && hero.isAlive()){
+						Buff.affect( hero, Barrier.class ).incShield( sh );
+						hero.sprite.showStatusWithIcon( CharSprite.POSITIVE, Integer.toString( sh ), FloatingText.SHIELDING );
+					}
+					hero.sprite.idle();
+					done( hero, delay );
+				}
+			} );
+		}
 	}
 
 	// ── 서부 쌍검술

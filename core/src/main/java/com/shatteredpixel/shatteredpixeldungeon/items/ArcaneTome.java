@@ -95,7 +95,7 @@ public class ArcaneTome extends MeleeWeapon {
 		d += "\n\n" + Messages.get( this, "mana", m.current(), m.max() );
 		d += "\n\n" + Messages.get( this, "power", MageSpell.MISSILE.min( l ), MageSpell.MISSILE.max( l ), MageSpell.SLASH.min( l ), MageSpell.SLASH.max( l ) );
 		School s = School.of( h );
-		d += "\n\n" + (s == null ? Messages.get( this, "no_school" ) : Messages.get( this, "school", s.sub.title() ));
+		d += "\n\n" + (s == null ? Messages.get( this, "no_school" ) : Messages.get( this, s == School.GRAND ? "grand" : "school", s.sub.title() ));
 		return d;
 	}
 

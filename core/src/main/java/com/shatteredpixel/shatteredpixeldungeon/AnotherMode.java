@@ -115,7 +115,7 @@ public class AnotherMode {
 
 	//기록·저장 칸에 쓰는 이름: 전직 전이면 어나더 이름
 	public static String className( HeroClass cls, com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroSubClass sub, boolean another ){
-		if (sub != null && sub != com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroSubClass.NONE && !keepsTitle( cls, another )){
+		if (sub != null && sub != com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroSubClass.NONE && (!keepsTitle( cls, another ) || sub.special())){
 			Boolean was = lookOverride;
 			lookOverride = another;
 			String t = sub.title();

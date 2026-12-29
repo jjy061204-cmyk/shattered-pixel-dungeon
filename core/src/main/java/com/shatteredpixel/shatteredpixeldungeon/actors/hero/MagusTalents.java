@@ -51,6 +51,8 @@ public class MagusTalents {
 		if (s.school == School.WATER && MageCast.onWater( hero )) c *= 1f - Math.min( 0.5f, MageCast.WATER_SAVE * schoolMult( hero ) );
 		//월광학파의 고유 효과: 초승달이면 마나를 덜 씀
 		c *= com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageMoon.costMult( hero );
+		//대마법사: 원소를 바꿔 가며 쓰면 덜 씀
+		c *= com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageGrand.costMult( hero, s );
 		return Math.max( 1, Math.round( c * ManaRelease.costMult( hero ) ) );
 	}
 

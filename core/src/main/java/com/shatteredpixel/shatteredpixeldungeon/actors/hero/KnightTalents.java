@@ -28,7 +28,7 @@ import com.watabou.utils.Random;
 
 // T1 야전 식사 · 인장의 맹세 · 기선 제압 · 굳건한 자세
 // T2 응수 · 빠른 전환 · 전장의 호흡 · 중갑 숙련 · 집중 유지
-// T3 불굴 · 지휘관의 위압 / 남부 연격의 극치·파고들기·바람 가르기 / 동방 깊은 납도·잔심·칼끝의 고요 / 근위 철벽의 서약·근위의 방패·엄중한 응징 / 서부 양손의 조율·공명하는 칼날·되돌아오는 칼날 / 변경 짓누르는 무게·넓은 칼날·산울림
+// T3 불굴 · 지휘관의 위압 / 남부 연격의 극치·파고들기·바람 가르기 / 동방 깊은 납도·잔심·칼끝의 고요 / 근위 철벽의 서약·근위의 방패·엄중한 응징 / 서부 양손의 조율·공명하는 칼날·되돌아오는 칼날 / 변경 짓누르는 무게·넓은 칼날·산울림 / 검성 무극의 응수·겹겹의 검막·검의 극의
 public class KnightTalents {
 
 	private static int pts( Hero h, Talent t ){
@@ -159,6 +159,14 @@ public class KnightTalents {
 			Posture.shake( hero, o, 1 );
 		}
 	}
+
+	// ── 검성
+	//무극의 응수: 되받아치기의 위력 +20/40/60%p
+	public static float saintRiposte( Hero hero ){ return 0.2f * pts( hero, Talent.SAINT_RIPOSTE ); }
+	//겹겹의 검막: 검막이 튕겨 내는 횟수 +1/2/3
+	public static int veilBonus( Hero hero ){ return pts( hero, Talent.LAYERED_VEIL ); }
+	//검의 극의: 검성의 기술 피해 +10/20/30%
+	public static float swordTruth( Hero hero ){ return 1f + 0.1f * pts( hero, Talent.SWORD_TRUTH ); }
 
 	// ── 서부 쌍검술
 	//양손의 조율: 강화가 낮은 무기가 높은 쪽을 따라가는 정도 50% → 65/80/100%
