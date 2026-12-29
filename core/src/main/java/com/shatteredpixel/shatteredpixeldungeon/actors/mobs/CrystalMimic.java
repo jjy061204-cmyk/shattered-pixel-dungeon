@@ -145,15 +145,20 @@ public class CrystalMimic extends Mimic {
 		return super.attackProc(enemy, damage);
 	}
 
+	//모드: 도금한 유물은 하나뿐인 액체 황금이 들어 있으므로 먹지 않음
+	private static boolean gilded( Item item ){
+		return item instanceof Artifact && ((Artifact) item).gilded();
+	}
+
 	protected void steal( Hero hero ) {
 
 		int tries = 10;
 		Item item;
 		do {
 			item = hero.belongings.randomUnequipped();
-		} while (tries-- > 0 && (item == null || item.unique || item.level() > 0));
+		} while (tries-- > 0 && (item == null || item.unique || item.level() > 0 || gilded( item )));
 
-		if (item != null && !item.unique && item.level() < 1 ) {
+		if (item != null && !item.unique && item.level() < 1 && !gilded( item )) {
 
 			GLog.w( Messages.get(this, "ate", item.name()) );
 			if (!item.stackable) {

@@ -205,7 +205,7 @@ public class RelicRage extends Buff {
 
 	@Override
 	public boolean attachTo( Char target ){
-		if (!super.attachTo( target )) return false;
+		if (!(target instanceof Hero) || !super.attachTo( target )) return false;
 		if (kind == Kind.CLOAK && !hidden){
 			hidden = true;
 			target.invisible++;

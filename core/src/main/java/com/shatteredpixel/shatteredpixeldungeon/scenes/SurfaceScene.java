@@ -153,11 +153,11 @@ public class SurfaceScene extends PixelScene {
 			window.add( patch );
 		}
 		
-		Avatar a = new Avatar( Dungeon.hero.heroClass );
+		Image a = Avatar.of( Dungeon.hero );
 		// Removing semitransparent contour
 		a.am = 2; a.aa = -1;
-		a.x = (SKY_WIDTH - a.width) / 2;
-		a.y = SKY_HEIGHT - a.height;
+		a.x = (SKY_WIDTH - a.width()) / 2;
+		a.y = SKY_HEIGHT - a.height();
 		align(a);
 
 		if (Dungeon.hero.armorAbility instanceof Ratmogrify && !alone) {
@@ -238,7 +238,7 @@ public class SurfaceScene extends PixelScene {
 			friend.scale = new PointF(2, 2);
 			friend.flipHorizontal = right;
 			friend.y = SKY_HEIGHT - (friend.bodyTop() + friend.bodyHeight() - friend.y);
-			float mid = right ? a.x + a.width + 8 : a.x - 9;
+			float mid = right ? a.x + a.width() + 8 : a.x - 9;
 			friend.x = mid - friend.width() / 2f;
 			align(friend);
 			if (dayTime) friend.brightness( 1.2f );
@@ -456,6 +456,19 @@ public class SurfaceScene extends PixelScene {
 		public Avatar( HeroClass cl ) {
 			super( Assets.Sprites.AVATARS );
 			frame( new TextureFilm( texture, WIDTH, HEIGHT ).get( cl.ordinal() ) );
+		}
+
+		//모드: 큰 초상은 원작의 여섯 직업 것만 있음. 나머지 직업과 어나더는 게임 안 그림을 같은 키로 키워서 세움
+		// (예전에는 그림이 비거나, 테이머·도박사로 클리어하면 게임이 꺼졌음)
+		private static final int CLASSIC = 6;
+
+		public static Image of( com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero hero ){
+			HeroClass cl = hero.heroClass;
+			if (!hero.another && cl.ordinal() < CLASSIC) return new Avatar( cl );
+			if (cl.hdSheet() != null) return com.shatteredpixel.shatteredpixeldungeon.sprites.HeroSprite.hdPortrait( cl, HEIGHT );
+			Image i = com.shatteredpixel.shatteredpixeldungeon.sprites.HeroSprite.avatar( cl, hero.tier() );
+			i.scale.set( 2f );
+			return i;
 		}
 	}
 	

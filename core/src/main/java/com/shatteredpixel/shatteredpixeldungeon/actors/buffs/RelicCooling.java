@@ -58,6 +58,11 @@ public class RelicCooling extends Buff {
 	}
 
 	@Override
+	public boolean attachTo( com.shatteredpixel.shatteredpixeldungeon.actors.Char target ){
+		return target instanceof Hero && super.attachTo( target );
+	}
+
+	@Override
 	public boolean act(){
 		if (--left <= 0 && target.isAlive()){
 			detach();
