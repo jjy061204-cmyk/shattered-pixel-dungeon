@@ -1275,7 +1275,7 @@ public class MageArts {
 		@Override public float iconFadePercent(){ return Math.max( 0, (turns( spell ) - left) / (float) turns( spell ) ); }
 		@Override public String desc(){
 			int l = lvl( (Hero) target );
-			return Messages.get( this, spell.name().toLowerCase(), left, spell.min( l ), spell.max( l ) );
+			return Messages.get( this, spell.name().toLowerCase( java.util.Locale.ENGLISH ), left, spell.min( l ), spell.max( l ) );
 		}
 		@Override public void fx( boolean on ){
 			if (on && (look == null || look.parent == null) && here()){

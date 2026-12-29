@@ -1136,7 +1136,7 @@ public class ModernLevel extends Level {
 			} else if (ck.equals( "fountain" )){
 				tossCoin();
 			} else if (ck.startsWith( "stall_" )){
-				ModernClerk v = findClerk( ModernClerk.Shop.valueOf( ck.substring( 6 ).toUpperCase() ) );
+				ModernClerk v = findClerk( ModernClerk.Shop.valueOf( ck.substring( 6 ).toUpperCase( java.util.Locale.ENGLISH ) ) );
 				if (v != null) {
 					v.say( v.line( "prop" ) );
 					v.openShop( null );
@@ -1434,7 +1434,7 @@ public class ModernLevel extends Level {
 		//주차된 차, 노점 수레, 공사장 기물 이름
 		public static String extraKey( int img ){
 			if (img >= CAR_IMG && img < CAR_IMG + 16) return "parked_car";
-			if (img >= CART_IMG && img < CART_IMG + 8) return "cart_" + STALL_TYPES[(img - CART_IMG) / 2].name().toLowerCase();
+			if (img >= CART_IMG && img < CART_IMG + 8) return "cart_" + STALL_TYPES[(img - CART_IMG) / 2].name().toLowerCase( java.util.Locale.ENGLISH );
 			switch (img){
 				case SITE_FENCE: return "site_fence";
 				case SITE_BARRIER: return "barrier";

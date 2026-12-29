@@ -203,7 +203,7 @@ public enum MageSpell {
 
 	public int color(){ return school == null ? 0x6CC8FF : school.color; }
 
-	public String title(){ return Messages.get( MageSpell.class, name().toLowerCase() ); }
+	public String title(){ return Messages.get( MageSpell.class, name().toLowerCase( java.util.Locale.ENGLISH ) ); }
 
 	//대마법사만 쓰는 마법인지
 	public boolean grandOnly(){ return this == COLLAPSE || this == ARCANE_RAY || this == QUICKEN || this == SPELL_WARD; }
@@ -256,7 +256,7 @@ public enum MageSpell {
 	}
 
 	public String desc( Hero hero, int lvl ){
-		String k = name().toLowerCase() + "_desc";
+		String k = name().toLowerCase( java.util.Locale.ENGLISH ) + "_desc";
 		if (this == ARMOR)            return Messages.get( MageSpell.class, k, com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ManaArmor.power( hero ) );
 		if (this == BLINK)            return Messages.get( MageSpell.class, k, range( hero ), MageCast.blinkCooldown( hero ) );
 		if (this == STONE_ARMOR)      return Messages.get( MageSpell.class, k, MageCast.stoneArmor( lvl ) );

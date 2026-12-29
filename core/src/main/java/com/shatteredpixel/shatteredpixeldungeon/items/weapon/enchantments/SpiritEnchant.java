@@ -77,10 +77,10 @@ public class SpiritEnchant extends Weapon.Enchantment {
 	@Override
 	public String desc() {
 		if (spirit2 != null){
-			return "_" + spirit.title() + "_: " + Messages.get( SpiritEnchant.class, "desc_" + spirit.name().toLowerCase() )
-					+ "\n\n_" + spirit2.title() + "_: " + Messages.get( SpiritEnchant.class, "desc_" + spirit2.name().toLowerCase() );
+			return "_" + spirit.title() + "_: " + Messages.get( SpiritEnchant.class, "desc_" + spirit.name().toLowerCase( java.util.Locale.ENGLISH ) )
+					+ "\n\n_" + spirit2.title() + "_: " + Messages.get( SpiritEnchant.class, "desc_" + spirit2.name().toLowerCase( java.util.Locale.ENGLISH ) );
 		}
-		return Messages.get( SpiritEnchant.class, "desc_" + spirit.name().toLowerCase() );
+		return Messages.get( SpiritEnchant.class, "desc_" + spirit.name().toLowerCase( java.util.Locale.ENGLISH ) );
 	}
 
 	@Override

@@ -189,7 +189,7 @@ public class ForestWand extends Weapon {
 		}
 
 		public String title(){
-			return Messages.get(ForestWand.class, "spirit_" + name().toLowerCase());
+			return Messages.get(ForestWand.class, "spirit_" + name().toLowerCase( java.util.Locale.ENGLISH ));
 		}
 
 		public ItemSprite.Glowing glowing(){
@@ -1924,7 +1924,7 @@ public class ForestWand extends Weapon {
 		}
 
 		if (active() != null){
-			info += "\n\n" + Messages.get( ForestWand.class, "shot_" + active().name().toLowerCase() );
+			info += "\n\n" + Messages.get( ForestWand.class, "shot_" + active().name().toLowerCase( java.util.Locale.ENGLISH ) );
 		}
 		else info += "\n\n" + Messages.get( ForestWand.class, "shot_none" );
 

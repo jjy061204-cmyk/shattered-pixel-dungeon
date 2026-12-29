@@ -63,7 +63,7 @@ public class PistonHammer extends MeleeWeapon {
 				protected boolean act() {
 					Actor.remove( this );
 					if (target.isAlive()){
-						Ballistica knock = new Ballistica( target.pos, target.pos + (target.pos - user.pos), Ballistica.MAGIC_BOLT );
+						Ballistica knock = new Ballistica( target.pos, Ballistica.beyond( user.pos, target.pos ), Ballistica.MAGIC_BOLT );
 						if (knock.dist > 0) WandOfBlastWave.throwChar( target, knock, 2, false, true, PistonHammer.this );
 					}
 					return true;

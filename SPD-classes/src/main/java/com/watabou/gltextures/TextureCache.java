@@ -149,6 +149,8 @@ public class TextureCache {
 	}
 	
 	public synchronized static void reload() {
+		//the last bound id belongs to the old GL context; if a new id happened to match it, that texture would never be bound
+		Texture.clear();
 		for (SmartTexture tx : all.values()) {
 			tx.reload();
 		}
@@ -165,7 +167,7 @@ public class TextureCache {
 				
 			} else if (src instanceof String) {
 				
-				return new Pixmap(Gdx.files.internal((String)src));
+				return foldStrip( new Pixmap(Gdx.files.internal((String)src)) );
 				
 			} else if (src instanceof Pixmap) {
 				
@@ -184,6 +186,28 @@ public class TextureCache {
 		}
 	}
 	
+	//Mirror Pixel Dungeon: some phones can't take textures wider than 4096px (they just draw black),
+	// so a sheet that is one long row of square frames is folded into several rows as it's loaded.
+	// TextureFilm counts frames row by row, so every frame keeps its number and its pixels.
+	private static final int MAX_STRIP = 2048;
+
+	private static Pixmap foldStrip( Pixmap strip ){
+		int size = strip.getHeight();
+		if (strip.getWidth() <= MAX_STRIP || size > MAX_STRIP / 2 || strip.getWidth() % size != 0) return strip;
+
+		int cols = MAX_STRIP / size;
+		int frames = strip.getWidth() / size;
+		int rows = (frames + cols - 1) / cols;
+
+		Pixmap folded = new Pixmap( cols * size, rows * size, strip.getFormat() );
+		folded.setBlending( Pixmap.Blending.None );
+		for (int i = 0; i < rows; i++){
+			folded.drawPixmap( strip, 0, i * size, i * cols * size, 0, Math.min( cols, frames - i * cols ) * size, size );
+		}
+		strip.dispose();
+		return folded;
+	}
+
 	public synchronized static boolean contains( Object key ) {
 		return all.containsKey( key );
 	}

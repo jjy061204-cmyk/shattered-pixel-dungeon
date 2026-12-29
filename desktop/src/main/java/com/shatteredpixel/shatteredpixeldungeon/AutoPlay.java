@@ -188,7 +188,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 			if (!list.isEmpty() && list.get( 0 ).name.startsWith( "n" )) SPDSettings.challenges( 0 );
 			if (!list.isEmpty() && list.get( 0 ).kind.matches( "powers|omens|lantern|gold.?" )){ GamesInProgress.selectedClass = HeroClass.COLLECTOR; openHero( HeroClass.COLLECTOR ); AnotherMode.selected = true; }
 			if (!list.isEmpty() && list.get( 0 ).kind.matches( "arts4|evo" )){ GamesInProgress.selectedClass = HeroClass.TAMER; openHero( HeroClass.TAMER ); AnotherMode.selected = list.get( 0 ).name.contains( "summon" ); }
-			SPDSettings.experiment( !list.isEmpty() && list.get( 0 ).kind.equals( "dev" ) );
+			SPDSettings.devTools( true ); SPDSettings.experiment( !list.isEmpty() && list.get( 0 ).kind.equals( "dev" ) );
 			if (!list.isEmpty() && list.get( 0 ).kind.matches( "coin|poker" )) GamesInProgress.selectedClass = HeroClass.GAMBLER;
 			if (!list.isEmpty() && list.get( 0 ).kind.matches( "thrower|bows|bowfx|bow3" )) GamesInProgress.selectedClass = HeroClass.HUNTRESS;
 			if (!list.isEmpty() && list.get( 0 ).kind.equals( "craft" )) GamesInProgress.selectedClass = HeroClass.MAGE;
@@ -201,7 +201,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 			Game.switchScene( InterlevelScene.class );
 			return;
 		}
-		if (spAt > 0 && !(auiPlay && !(Game.scene() instanceof GameScene))){ if (System.currentTimeMillis() < spAt) return; if (auiOn) auiStep(); else splashStep(); return; }
+		if (spAt > 0 && !(auiPlay && !(Game.scene() instanceof GameScene))){ if (System.currentTimeMillis() < spAt) return; if (auiOn) auiStep(); else if (relOn) relStep(); else splashStep(); return; }
 		if (menuAt > 0){ if (System.currentTimeMillis() < menuAt) return; shot( "menu", 9 ); if (++menuStage < 7){ menuAt = System.currentTimeMillis() + 4000;
 			if (menuStage == 3) Game.scene().addToFront( new com.shatteredpixel.shatteredpixeldungeon.windows.WndHeroInfo( menuCls ) ); else if (menuStage == 4){ Field f = com.shatteredpixel.shatteredpixeldungeon.windows.WndHeroInfo.class.getDeclaredField( "heroScroll" ); f.setAccessible( true ); com.shatteredpixel.shatteredpixeldungeon.ui.ScrollPane sp = (com.shatteredpixel.shatteredpixeldungeon.ui.ScrollPane) f.get( anyWindow() ); log( "INFO 스크롤 " + (sp == null ? "없음" : sp.content().height() + "/" + sp.height()) ); if (sp != null) sp.scrollTo( 0, sp.content().height() - sp.height() ); }
 			else if (menuStage == 5){ anyWindow().hide(); Gdx.graphics.setWindowedMode( 2000, 900 ); } else if (menuStage == 6){ AnotherMode.selected = false; ShatteredPixelDungeon.switchNoFade( com.shatteredpixel.shatteredpixeldungeon.scenes.HeroSelectScene.class ); } else if (menuStage == 1) ShatteredPixelDungeon.switchNoFade( com.shatteredpixel.shatteredpixeldungeon.scenes.StartScene.class ); else { GamesInProgress.selectedClass = menuCls; openHero( menuCls ); AnotherMode.selected = true; ShatteredPixelDungeon.switchNoFade( com.shatteredpixel.shatteredpixeldungeon.scenes.HeroSelectScene.class ); } } else finishAll(); return; }
@@ -1809,6 +1809,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		if (s.kind.equals( "magus" )){ magusStep( h ); return; }
 		if (s.kind.equals( "dev" )){ devStep( h ); return; }
 		if (s.kind.equals( "key" )){ keyStep( h ); return; }
+		if (s.kind.equals( "release" )){ relOn = true; Dungeon.saveAll(); SPDSettings.devTools( false ); fakeCrash(); spAt = System.currentTimeMillis() + 3000; ShatteredPixelDungeon.switchNoFade( TitleScene.class ); return; }
 		if (s.kind.equals( "anotherui" )){ auiOn = true; Dungeon.saveAll(); spAt = System.currentTimeMillis() + 3000; GamesInProgress.selectedClass = null; AnotherMode.selected = true; ShatteredPixelDungeon.switchNoFade( com.shatteredpixel.shatteredpixeldungeon.scenes.HeroSelectScene.class ); return; }
 		if (s.kind.equals( "splash" )){ Dungeon.saveAll(); spAt = System.currentTimeMillis() + 3000; GamesInProgress.selectedClass = HeroClass.WARRIOR; ShatteredPixelDungeon.switchNoFade( com.shatteredpixel.shatteredpixeldungeon.scenes.HeroSelectScene.class ); return; }
 		if (s.kind.equals( "lag" )){ lagStep( h ); return; }
@@ -2071,6 +2072,23 @@ public class AutoPlay extends ShatteredPixelDungeon {
 	void show( Window w ) throws Exception { closeAll(); GameScene.show( w ); }
 	void pages( Hero h, HeroClass c, String tag, int tab ) throws Exception { Field gf = Badges.class.getDeclaredField( "global" ); gf.setAccessible( true ); Collections.addAll( (HashSet<Badges.Badge>) gf.get( null ), Badges.Badge.BOSS_SLAIN_2, Badges.Badge.BOSS_SLAIN_4 ); Window w = new com.shatteredpixel.shatteredpixeldungeon.windows.WndHeroInfo( c ); show( w ); ((com.shatteredpixel.shatteredpixeldungeon.windows.WndTabbed) w).select( tab ); }
 	//영웅 선택 화면의 어나더 단추: 영웅 버튼이 모두 함께 바뀌는지 (세로 → 가로)
+	//출시판의 숨긴 것들 (n03_release, 12-30): 실험 모드 버튼·튕김 기록 창이 안 보이다가, 연결 설정에서 켜면 다시 나오는지 (세로·가로)
+	boolean relOn = false; int rel = 0;
+	void fakeCrash(){ Gdx.files.local( "mod_crash_log.txt" ).writeString( "v0 / test\njava.lang.RuntimeException: 점검용\n\tat com.shatteredpixel.shatteredpixeldungeon.Test.run(Test.java:1)", false, "UTF-8" ); }
+	static void words( Group g, StringBuilder b, String want, ArrayList<Object> hit ) throws Exception { Field f = Group.class.getDeclaredField( "members" ); f.setAccessible( true ); for (Object o : new ArrayList<Object>( (ArrayList) f.get( g ) )){ if (o == null || !((com.watabou.noosa.Gizmo) o).exists) continue; String t = null; if (o instanceof com.shatteredpixel.shatteredpixeldungeon.ui.StyledButton) t = ((com.shatteredpixel.shatteredpixeldungeon.ui.StyledButton) o).text(); if (t != null){ b.append( " [" + t + "]" ); if (want != null && t.contains( want )) hit.add( o ); } if (o instanceof Group) words( (Group) o, b, want, hit ); } }
+	boolean optionsHave( String t ) throws Exception { StringBuilder b = new StringBuilder(); ArrayList<Object> hit = new ArrayList<>(); words( (Group) hsField( "optionsPane" ), b, t, hit ); log( "REL 영웅 선택 단추:" + b ); return !hit.isEmpty(); }
+	void relStep() throws Exception {
+		spAt = System.currentTimeMillis() + 1800; lastReal = System.currentTimeMillis(); int k = 0; boolean land = rel >= 100; String z = land ? "land" : "port"; int q = land ? rel - 100 : rel; Class HS = com.shatteredpixel.shatteredpixeldungeon.scenes.HeroSelectScene.class;
+		if (q == k++){ check( Game.scene() instanceof TitleScene && anyWindow() == null, z + " 숨긴 채로는 튕김 기록 창이 뜨지 않음" ); shot( z + "_title", 1 ); com.shatteredpixel.shatteredpixeldungeon.windows.WndSettings.last_index = 3; Game.scene().addToFront( new com.shatteredpixel.shatteredpixeldungeon.windows.WndSettings() ); }
+		else if (q == k++){ shot( z + "_data_off", 1 ); ArrayList<Object> hit = new ArrayList<>(); words( anyWindow(), new StringBuilder(), com.shatteredpixel.shatteredpixeldungeon.messages.Messages.get( com.shatteredpixel.shatteredpixeldungeon.scenes.HeroSelectScene.class, "experiment" ), hit ); check( hit.size() == 1, z + " 연결 설정에 켜는 단추 " + hit.size() ); if (hit.size() > 0) press( hit.get( 0 ) ); check( SPDSettings.devTools() && !SPDSettings.experiment(), "켜면 버튼만 나오고 실험 모드는 꺼진 채" ); }
+		else if (q == k++){ shot( z + "_data_on", 1 ); anyWindow().hide(); ShatteredPixelDungeon.switchNoFade( TitleScene.class ); }
+		else if (q == k++){ check( anyWindow() != null, z + " 켜면 마지막 튕김 기록이 나옴" ); shot( z + "_crash", 1 ); if (anyWindow() != null) anyWindow().hide(); SPDSettings.experiment( true ); check( SPDSettings.experiment(), "켠 채로 실험 모드 켜기" ); GamesInProgress.selectedClass = HeroClass.ROGUE; AnotherMode.selected = false; ShatteredPixelDungeon.switchNoFade( HS ); }
+		else if (q == k++){ Object o = hsField( "optionsPane" ); ((com.watabou.noosa.Gizmo) o).visible = ((com.watabou.noosa.Gizmo) o).active = true; check( optionsHave( com.shatteredpixel.shatteredpixeldungeon.messages.Messages.get( HS, "experiment" ) ), z + " 켜면 실험 모드 버튼" ); }
+		else if (q == k++){ shot( z + "_options_on", 1 ); SPDSettings.devTools( false ); check( !SPDSettings.experiment(), "끄면 실험 모드도 꺼짐" ); GamesInProgress.selectedClass = HeroClass.ROGUE; ShatteredPixelDungeon.switchNoFade( HS ); }
+		else if (q == k++){ Object o = hsField( "optionsPane" ); ((com.watabou.noosa.Gizmo) o).visible = ((com.watabou.noosa.Gizmo) o).active = true; check( !optionsHave( com.shatteredpixel.shatteredpixeldungeon.messages.Messages.get( HS, "experiment" ) ), z + " 끄면 실험 모드 버튼 없음" ); }
+		else if (q == k++){ shot( z + "_options_off", 1 ); if (land){ SPDSettings.devTools( true ); log( "REL 문제 " + pBad ); finishAll(); return; } rel = 99; fakeCrash(); Gdx.graphics.setWindowedMode( 1200, 540 ); spAt += 4000; ShatteredPixelDungeon.switchNoFade( TitleScene.class ); }
+		rel++;
+	}
 	boolean auiOn = false, auiWide = false, auiPlay = false; int aui = 0, auiGo = 0;
 	Object hsField( String n ) throws Exception { Field f = com.shatteredpixel.shatteredpixeldungeon.scenes.HeroSelectScene.class.getDeclaredField( n ); f.setAccessible( true ); return f.get( Game.scene() ); }
 	Object hsCall( String n, Class<?>[] t, Object... a ) throws Exception { Method m = com.shatteredpixel.shatteredpixeldungeon.scenes.HeroSelectScene.class.getDeclaredMethod( n, t ); m.setAccessible( true ); return m.invoke( Game.scene(), a ); }

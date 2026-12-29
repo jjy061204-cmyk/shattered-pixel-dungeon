@@ -21,6 +21,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.items.artifacts;
 
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Regeneration;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.CollectorBonus;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Challenges;
@@ -68,6 +69,14 @@ public class MasterThievesArmband extends Artifact {
 	}
 
 	public static final String AC_STEAL = "STEAL";
+
+	private static final float IDLE_TURNS = 120f;   //모드: 유물수집가의 자연 충전 (+0에 120턴, +10에 80턴마다 1)
+
+	//모드: 유물수집가는 망토를 든 도적처럼 가득 충전된 채로 시작함
+	public MasterThievesArmband filled(){
+		charge = cap();
+		return this;
+	}
 
 	@Override
 	public ArrayList<String> actions(Hero hero) {
@@ -292,6 +301,11 @@ public class MasterThievesArmband extends Artifact {
 				updateQuickslot();
 			}
 
+			//모드: 유물수집가가 끼고 있으면 경험치를 얻지 않아도 조금씩 충전됨 (12-30, 사용자 제보: 충전이 안 됨)
+			if (target instanceof Hero && charge < cap() && CollectorBonus.active( (Hero) target, MasterThievesArmband.class ) && Regeneration.regenOn()){
+				fill( rate( target ) / (IDLE_TURNS - 4f*level()) );
+			}
+
 			spend(TICK);
 			return true;
 		}
@@ -304,20 +318,24 @@ public class MasterThievesArmband extends Artifact {
 				float chargeGain = (3f + 0.15f*level()) * levelPortion;
 				chargeGain *= rate( target );
 
-				partialCharge += chargeGain;
-				while (partialCharge > 1f){
-					partialCharge--;
-					charge++;
-					updateQuickslot();
-
-					if (charge == cap()){
-						GLog.p( Messages.get(MasterThievesArmband.class, "full") );
-						partialCharge = 0;
-					}
-				}
+				fill( chargeGain );
 
 			} else {
 				partialCharge = 0f;
+			}
+		}
+
+		private void fill( float amount ){
+			partialCharge += amount;
+			while (partialCharge > 1f){
+				partialCharge--;
+				charge++;
+				updateQuickslot();
+
+				if (charge == cap()){
+					GLog.p( Messages.get(MasterThievesArmband.class, "full") );
+					partialCharge = 0;
+				}
 			}
 		}
 		

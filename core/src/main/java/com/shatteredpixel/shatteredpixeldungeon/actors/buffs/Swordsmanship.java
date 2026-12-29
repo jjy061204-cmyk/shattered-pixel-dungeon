@@ -379,6 +379,12 @@ public class Swordsmanship extends Buff implements ActionIndicator.Action {
 	private int step = -1;
 	private float lastSwing = -100;
 
+	@Override
+	public void fixTime( float decrement ) {
+		super.fixTime( decrement );
+		lastSwing -= decrement;   //저장할 때 시계가 당겨지면 함께
+	}
+
 	private void show( Char enemy, boolean hit ){
 		if (art || countering || pair || enemy == null) return;
 		step = Actor.now() - lastSwing <= 3f ? step + 1 : 0;

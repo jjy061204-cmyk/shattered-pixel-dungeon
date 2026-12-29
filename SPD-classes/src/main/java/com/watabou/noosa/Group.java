@@ -337,7 +337,15 @@ public class Group extends Gizmo {
 		//only sort if we aren't already sorted
 		for (int i=0; i < length-1; i++) {
 			if (c.compare(members.get(i), members.get(i+1)) > 0) {
-				Collections.sort(members, c);
+				//Mirror Pixel Dungeon: sort a copy. If another thread moves something mid-sort, the order can contradict itself
+				// and java throws, which would leave this list with missing or doubled members. It's sorted again on the next move.
+				ArrayList<Gizmo> sorted = new ArrayList<>(members);
+				try {
+					Collections.sort(sorted, c);
+				} catch (IllegalArgumentException e){
+					return;
+				}
+				for (int j=0; j < sorted.size(); j++) members.set(j, sorted.get(j));
 				return;
 			}
 		}

@@ -334,7 +334,7 @@ public class Gacha {
 
 		public String title(){
 			//어나더 마스터: 엔드리스 카지노 · 적뢰의 성 · 고대 기술 공방
-			return Messages.get( Gacha.class, (master() ? "mtheme_" : "theme_") + name().toLowerCase() );
+			return Messages.get( Gacha.class, (master() ? "mtheme_" : "theme_") + name().toLowerCase( java.util.Locale.ENGLISH ) );
 		}
 	}
 
@@ -366,8 +366,8 @@ public class Gacha {
 
 		public String title(){
 			//어나더 마스터의 테마 배너는 이름이 다름
-			if (theme != null && master()) return Messages.get( Gacha.class, "mbanner_" + name().toLowerCase() );
-			return Messages.get( Gacha.class, "banner_" + name().toLowerCase() );
+			if (theme != null && master()) return Messages.get( Gacha.class, "mbanner_" + name().toLowerCase( java.util.Locale.ENGLISH ) );
+			return Messages.get( Gacha.class, "banner_" + name().toLowerCase( java.util.Locale.ENGLISH ) );
 		}
 
 		//배너 그림·이름표 칸 (어나더 마스터의 테마 배너는 전용 그림)
@@ -376,7 +376,7 @@ public class Gacha {
 		}
 
 		public String tag(){
-			return Messages.get( Gacha.class, "tag_" + name().toLowerCase() );
+			return Messages.get( Gacha.class, "tag_" + name().toLowerCase( java.util.Locale.ENGLISH ) );
 		}
 
 		public boolean pickup(){

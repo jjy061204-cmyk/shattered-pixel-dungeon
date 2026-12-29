@@ -171,9 +171,9 @@ public class CrimsonGrail extends Artifact {
 			return Math.max( 1, Math.round( scaledCost( hero ) * mult ) );
 		}
 
-		public String title(){ return Messages.get( CrimsonGrail.class, "skill_" + name().toLowerCase() ); }
+		public String title(){ return Messages.get( CrimsonGrail.class, "skill_" + name().toLowerCase( java.util.Locale.ENGLISH ) ); }
 		public String desc(){
-			String key = "skill_" + name().toLowerCase() + "_desc";
+			String key = "skill_" + name().toLowerCase( java.util.Locale.ENGLISH ) + "_desc";
 			if (this == MIST) return Messages.get( CrimsonGrail.class, key, mistRange( Dungeon.hero ) );
 			if (this == MEND) return Messages.get( CrimsonGrail.class, key, mending( Dungeon.hero ) );
 			return Messages.get( CrimsonGrail.class, key );

@@ -259,7 +259,7 @@ public class LiquidGold extends Artifact {
 
 	//도금한 유물의 설명 아래에 붙음
 	public static String note( Artifact a ){
-		String key = "gild_" + a.getClass().getSimpleName().toLowerCase();
+		String key = "gild_" + a.getClass().getSimpleName().toLowerCase( java.util.Locale.ENGLISH );
 		String more = Dungeon.hero != null && Dungeon.hero.heroClass == HeroClass.COLLECTOR ? Messages.get( LiquidGold.class, key ) : null;
 		String s = Messages.get( LiquidGold.class, "note", Math.round( 100 * (GILD_CAP - 1f) ), Math.round( 100 * (GILD_RATE - 1f) ) );
 		return more == null || more.equals( Messages.NO_TEXT_FOUND ) ? s : s + "\n\n" + more;

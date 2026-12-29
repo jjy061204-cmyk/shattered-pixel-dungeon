@@ -73,7 +73,7 @@ public class SecretArt extends ArmorAbility {
 	@Override
 	public int targetedPos( Char user, int dst ){ return dst; }
 
-	public static String title( SwordStyle s ){ return Messages.get( SecretArt.class, s.name().toLowerCase() ); }
+	public static String title( SwordStyle s ){ return Messages.get( SecretArt.class, s.name().toLowerCase( java.util.Locale.ENGLISH ) ); }
 
 	private static float power( Hero hero ){ return 1f + 0.1f * hero.pointsInTalent( Talent.HIDDEN_LORE ); }
 
@@ -428,7 +428,7 @@ public class SecretArt extends ArmorAbility {
 
 	public static String detail( Hero hero, SwordStyle s ){
 		float p = power( hero ) * 100;
-		String key = s.name().toLowerCase() + "_desc";
+		String key = s.name().toLowerCase( java.util.Locale.ENGLISH ) + "_desc";
 		switch (s){
 			case NORTH: default: return Messages.get( SecretArt.class, key, CHARGE_RANGE, Math.round( CHARGE * p ) );
 			case SOUTH: return Messages.get( SecretArt.class, key, NEEDLE_RANGE, NEEDLES, Math.round( NEEDLE * p ) );

@@ -100,7 +100,7 @@ public class BossEcho extends Mob implements ChampionStrike.Struck {
 	}
 
 	private String voice(){
-		if (kind != Kind.CAVES) return kind.name().toLowerCase();
+		if (kind != Kind.CAVES) return kind.name().toLowerCase( java.util.Locale.ENGLISH );
 		switch (Routes.caves()){
 			case GNOLL_EMPIRE:   return "caves_gnoll";
 			case VAMPIRE_CASTLE: return "caves_vampire";
@@ -123,7 +123,7 @@ public class BossEcho extends Mob implements ChampionStrike.Struck {
 
 	@Override
 	public String description() {
-		return Messages.get( this, "desc" ) + "\n\n" + Messages.get( this, "skill_" + kind.name().toLowerCase() );
+		return Messages.get( this, "desc" ) + "\n\n" + Messages.get( this, "skill_" + kind.name().toLowerCase( java.util.Locale.ENGLISH ) );
 	}
 
 	// ── 모습: 지나온 보스의 그림을 보랏빛으로 ──
@@ -236,7 +236,7 @@ public class BossEcho extends Mob implements ChampionStrike.Struck {
 	private ChampionStrike strike( ChampionStrike.Style style, ArrayList<Integer> cells, int min, int max ){
 		ChampionStrike st = ChampionStrike.aim( this, style, cells, min, max, 0 );
 		if (sprite != null && sprite.visible){
-			sprite.showStatus( CharSprite.WARNING, Messages.get( this, "skill_name_" + kind.name().toLowerCase() ) );
+			sprite.showStatus( CharSprite.WARNING, Messages.get( this, "skill_name_" + kind.name().toLowerCase( java.util.Locale.ENGLISH ) ) );
 		}
 		Sample.INSTANCE.play( Assets.Sounds.CHARGEUP, 0.7f, 1.1f );
 		return st;

@@ -40,7 +40,7 @@ public enum SwordStyle {
 		return NORTH;
 	}
 
-	public String title(){ return Messages.get( SwordStyle.class, name().toLowerCase() ); }
-	public String attackDesc(){ return Messages.get( SwordStyle.class, name().toLowerCase() + "_attack" ); }
-	public String guardDesc(){ return Messages.get( SwordStyle.class, name().toLowerCase() + "_guard" ); }
+	public String title(){ return Messages.get( SwordStyle.class, name().toLowerCase( java.util.Locale.ENGLISH ) ); }
+	public String attackDesc(){ return Messages.get( SwordStyle.class, name().toLowerCase( java.util.Locale.ENGLISH ) + "_attack" ); }
+	public String guardDesc(){ return Messages.get( SwordStyle.class, name().toLowerCase( java.util.Locale.ENGLISH ) + "_guard" ); }
 }

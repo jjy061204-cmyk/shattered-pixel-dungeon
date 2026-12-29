@@ -70,14 +70,15 @@ public class KnightLongsword extends Longsword {
 		//같은 적을 직전 공격 뒤 2턴 안에 다시 맞히면 연속 단계가 오름
 		//(서부 쌍검술은 두 손을 번갈아 쓰므로 한 턴 더 기다림)
 		boolean twin = attacker instanceof Hero && Swordsmanship.of( (Hero) attacker ) != null && Swordsmanship.of( (Hero) attacker ).twin();
-		if (defender.id() == comboTarget && Actor.now() - comboTime <= (twin ? 3.01f : 2.01f)){
+		float now = com.shatteredpixel.shatteredpixeldungeon.Statistics.duration + Actor.now();   //저장할 때 당겨지지 않는 시계
+		if (defender.id() == comboTarget && Math.abs( now - comboTime ) <= (twin ? 3.01f : 2.01f)){
 			combo = Math.min( MAX_COMBO, combo + 1 );
 		} else {
 			combo = 0;
 		}
 		swingStep = combo > 0 ? (swingStep + 1) % 3 : 0;
 		comboTarget = defender.id();
-		comboTime = Actor.now();
+		comboTime = now;
 
 		if (combo > 0){
 			damage += combo * comboBonus( buffedLvl() );

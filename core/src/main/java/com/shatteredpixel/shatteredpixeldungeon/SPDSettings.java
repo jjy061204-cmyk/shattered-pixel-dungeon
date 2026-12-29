@@ -260,7 +260,20 @@ public class SPDSettings extends GameSettings {
 	}
 
 	public static boolean experiment() {
-		return getBoolean( KEY_EXPERIMENT, false );
+		return devTools() && getBoolean( KEY_EXPERIMENT, false );
+	}
+
+	public static final String KEY_DEV_TOOLS	= "dev_tools";
+
+	//모드: 출시판에서는 실험 모드 버튼과 튕김 기록 창을 숨겨 둠 (12-30, 사용자 요청).
+	// 설정 → 연결 설정에서 켜면 둘 다 다시 나옴
+	public static void devTools( boolean value ){
+		put( KEY_DEV_TOOLS, value );
+		if (!value) experiment( false );
+	}
+
+	public static boolean devTools() {
+		return getBoolean( KEY_DEV_TOOLS, false );
 	}
 
 	public static void customSeed( String value ){

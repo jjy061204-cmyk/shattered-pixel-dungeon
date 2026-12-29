@@ -56,7 +56,7 @@ public enum WandPart {
 	}
 
 	private String text( String kind ){
-		return Messages.get( WandPart.class, kind + "_" + name().toLowerCase() );
+		return Messages.get( WandPart.class, kind + "_" + name().toLowerCase( java.util.Locale.ENGLISH ) );
 	}
 
 	public String baseName(){ return text( "base" ); }

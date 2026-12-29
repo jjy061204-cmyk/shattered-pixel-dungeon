@@ -377,10 +377,10 @@ public class SpiritGlyph extends Armor.Glyph {
 	@Override
 	public String desc() {
 		if (spirit2 != null){
-			return "_" + spirit.title() + "_: " + Messages.get( SpiritGlyph.class, "desc_" + spirit.name().toLowerCase() )
-					+ "\n\n_" + spirit2.title() + "_: " + Messages.get( SpiritGlyph.class, "desc_" + spirit2.name().toLowerCase() );
+			return "_" + spirit.title() + "_: " + Messages.get( SpiritGlyph.class, "desc_" + spirit.name().toLowerCase( java.util.Locale.ENGLISH ) )
+					+ "\n\n_" + spirit2.title() + "_: " + Messages.get( SpiritGlyph.class, "desc_" + spirit2.name().toLowerCase( java.util.Locale.ENGLISH ) );
 		}
-		return Messages.get( SpiritGlyph.class, "desc_" + spirit.name().toLowerCase() );
+		return Messages.get( SpiritGlyph.class, "desc_" + spirit.name().toLowerCase( java.util.Locale.ENGLISH ) );
 	}
 
 	@Override

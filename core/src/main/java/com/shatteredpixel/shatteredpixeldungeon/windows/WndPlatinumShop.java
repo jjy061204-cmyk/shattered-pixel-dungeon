@@ -104,7 +104,7 @@ public class WndPlatinumShop extends Window {
 		GOLD( ItemSpriteSheet.GOLD_HOURGLASS );
 		public final int icon;
 		Cat( int icon ){ this.icon = icon; }
-		public String title(){ return Messages.get( WndPlatinumShop.class, "cat_" + name().toLowerCase() ); }
+		public String title(){ return Messages.get( WndPlatinumShop.class, "cat_" + name().toLowerCase( java.util.Locale.ENGLISH ) ); }
 	}
 
 	public static final Entry[] CATALOG = {
@@ -489,7 +489,7 @@ public class WndPlatinumShop extends Window {
 			cat = c; lastCat = c; page = 0;
 			selectFirst();
 			rebuild();
-			say( Messages.get( WndPlatinumShop.class, "cat_say_" + c.name().toLowerCase() ) );
+			say( Messages.get( WndPlatinumShop.class, "cat_say_" + c.name().toLowerCase( java.util.Locale.ENGLISH ) ) );
 		}
 		@Override
 		protected String hoverText() { return c.title(); }
@@ -647,7 +647,7 @@ public class WndPlatinumShop extends Window {
 			Sample.INSTANCE.play( Assets.Sounds.CLICK );
 			selected = e;
 			rebuild();
-			say( Messages.get( WndPlatinumShop.class, "item_" + e.cls.getSimpleName().toLowerCase() ) );
+			say( Messages.get( WndPlatinumShop.class, "item_" + e.cls.getSimpleName().toLowerCase( java.util.Locale.ENGLISH ) ) );
 		}
 
 		@Override
@@ -681,8 +681,8 @@ public class WndPlatinumShop extends Window {
 		name.maxWidth( (int) detailW - 36 );
 		name.setPos( detailX + 30, detailY + 6 );
 		PixelScene.align( name );
-		String tagText = Messages.get( this, "tag_" + selected.cat.name().toLowerCase() );
-		if (selected.limited()) tagText = Messages.get( this, "limit_" + selected.cls.getSimpleName().toLowerCase() );
+		String tagText = Messages.get( this, "tag_" + selected.cat.name().toLowerCase( java.util.Locale.ENGLISH ) );
+		if (selected.limited()) tagText = Messages.get( this, "limit_" + selected.cls.getSimpleName().toLowerCase( java.util.Locale.ENGLISH ) );
 		if (narrow) tagText += " · " + Messages.get( this, "owned", owned( selected.cls ) );
 		RenderedTextBlock tag = dyn( PixelScene.renderTextBlock( tagText, 5 ) );
 		tag.maxWidth( (int) detailW - 36 );
@@ -725,7 +725,7 @@ public class WndPlatinumShop extends Window {
 			protected void onClick() {
 				if (e.soldOut()){
 					Sample.INSTANCE.play( Assets.Sounds.CLICK, 1f, 0.7f );
-					say( Messages.get( WndPlatinumShop.class, "say_sold_" + e.cls.getSimpleName().toLowerCase() ) );
+					say( Messages.get( WndPlatinumShop.class, "say_sold_" + e.cls.getSimpleName().toLowerCase( java.util.Locale.ENGLISH ) ) );
 				} else if (Dungeon.platinum >= e.price) buy( e );
 				else {
 					Sample.INSTANCE.play( Assets.Sounds.CLICK, 1f, 0.7f );

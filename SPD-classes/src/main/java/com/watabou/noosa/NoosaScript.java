@@ -208,10 +208,18 @@ public class NoosaScript extends Script {
 		
 		//fragment shader
 		//preprocessor directives let us define precision on GLES platforms, and ignore it elsewhere
+		//Mirror Pixel Dungeon: texture coordinates in high precision where possible. Half floats only have steps of 1/2048,
+		// so on mobile GPUs that really use them, pixels of our large sheets (up to 3120px) would land on their neighbours
 		"#ifdef GL_ES\n" +
 		"  precision mediump float;\n" +
+		"  #ifdef GL_FRAGMENT_PRECISION_HIGH\n" +
+		"    varying highp vec2 vUV;\n" +
+		"  #else\n" +
+		"    varying mediump vec2 vUV;\n" +
+		"  #endif\n" +
+		"#else\n" +
+		"  varying vec2 vUV;\n" +
 		"#endif\n" +
-		"varying vec2 vUV;\n" +
 		"uniform sampler2D uTex;\n" +
 		"uniform vec4 uColorM;\n" +
 		"uniform vec4 uColorA;\n" +

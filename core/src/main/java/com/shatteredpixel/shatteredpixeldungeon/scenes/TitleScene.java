@@ -302,8 +302,8 @@ public class TitleScene extends PixelScene {
 
 		fadeIn();
 	
-		//모드: 지난번에 튕겼다면 원인을 보여 줌
-		final String crash = com.shatteredpixel.shatteredpixeldungeon.utils.CrashLog.take();
+		//모드: 지난번에 튕겼다면 원인을 보여 줌 (출시판에서는 숨김: 설정에서 실험 모드 버튼을 켜면 마지막 기록이 나옴)
+		final String crash = SPDSettings.devTools() ? com.shatteredpixel.shatteredpixeldungeon.utils.CrashLog.take() : null;
 		if (crash != null){
 			add( new WndOptions( Messages.get( TitleScene.class, "crash_title" ),
 					Messages.get( TitleScene.class, "crash_body" ) + "\n\n" + com.shatteredpixel.shatteredpixeldungeon.utils.CrashLog.summary( crash ),

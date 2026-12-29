@@ -379,6 +379,10 @@ public class Hero extends Char {
 		if (another && heroClass == HeroClass.MAGE && armorAbility instanceof com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.mage.WarpBeacon){
 			armorAbility = new com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.magus.ManaRelease();
 		}
+		//모드: 유물수집가가 도적에게서 빌리던 갑옷 능력은 없앰 → 예전 저장은 갑옷에서 다시 고르게 하고 특성 점수는 돌려줌 (12-30)
+		if (heroClass == HeroClass.COLLECTOR && armorAbility != null && armorAbility.getClass().getName().contains( ".abilities.rogue." )){
+			armorAbility = null;
+		}
 		Talent.restoreTalentsFromBundle( bundle, this );
 		
 		attackSkill = bundle.getInt( ATTACK );

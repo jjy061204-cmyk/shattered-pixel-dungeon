@@ -315,7 +315,7 @@ public abstract class SummonMob extends Mob {
 			if (evo.length() > 0) evo.append( ", " );
 			evo.append( Messages.get( SummonMob.class, "evo_item", Messages.get( n, "name" ), tierOf( n ) ) );
 		}
-		return Messages.get( this, "desc" ) + "\n\n" + Messages.get( SummonMob.class, "trait_" + trait.name().toLowerCase() )
+		return Messages.get( this, "desc" ) + "\n\n" + Messages.get( SummonMob.class, "trait_" + trait.name().toLowerCase( java.util.Locale.ENGLISH ) )
 				+ (mid() ? "\n" + Messages.get( SummonMob.class, "mid", MID_RANGE, Math.round( MID_FAR * 100 ), Math.round( MID_NEAR * 100 ) ) : "")
 				+ (SummonSignature.of( this ) != null ? "\n" + Messages.get( SummonMob.class, "basic", SummonSignature.of( this ).title(), SummonSignature.EVERY, SummonSignature.of( this ).desc() )
 						+ "\n" + Messages.get( SummonMob.class, "active", TamerPartner.activeOf( this ).title() ) : "")

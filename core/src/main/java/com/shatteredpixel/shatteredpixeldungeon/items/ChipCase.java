@@ -71,9 +71,9 @@ public class ChipCase extends Item {
 			this.color = color;
 			this.power = power;
 		}
-		public String title(){ return Messages.get( ChipCase.class, name().toLowerCase() ); }
-		public String enemyDesc(){ return Messages.get( ChipCase.class, name().toLowerCase() + "_enemy" ); }
-		public String selfDesc(){ return Messages.get( ChipCase.class, name().toLowerCase() + "_self" ); }
+		public String title(){ return Messages.get( ChipCase.class, name().toLowerCase( java.util.Locale.ENGLISH ) ); }
+		public String enemyDesc(){ return Messages.get( ChipCase.class, name().toLowerCase( java.util.Locale.ENGLISH ) + "_enemy" ); }
+		public String selfDesc(){ return Messages.get( ChipCase.class, name().toLowerCase( java.util.Locale.ENGLISH ) + "_self" ); }
 
 		public static Chip roll(){
 			int r = Random.Int( 100 );

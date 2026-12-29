@@ -181,7 +181,7 @@ public class ModernClerk extends Shopkeeper {
 	}
 
 	private String key(){
-		return shop.name().toLowerCase();
+		return shop.name().toLowerCase( java.util.Locale.ENGLISH );
 	}
 
 	public String txt( String k, Object... args ){

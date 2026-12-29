@@ -108,9 +108,9 @@ public class GamblerDeck extends Artifact {
 		WHEEL, JUSTICE, HANGED_MAN, DEATH, TEMPERANCE, DEVIL, TOWER, STAR, MOON, SUN, JUDGEMENT, WORLD,
 		JOKER;
 
-		public String title(){ return Messages.get( GamblerDeck.class, "card_" + name().toLowerCase() ); }
-		public String enemyDesc(){ return Messages.get( GamblerDeck.class, "card_" + name().toLowerCase() + "_enemy" ); }
-		public String selfDesc(){ return Messages.get( GamblerDeck.class, "card_" + name().toLowerCase() + "_self" ); }
+		public String title(){ return Messages.get( GamblerDeck.class, "card_" + name().toLowerCase( java.util.Locale.ENGLISH ) ); }
+		public String enemyDesc(){ return Messages.get( GamblerDeck.class, "card_" + name().toLowerCase( java.util.Locale.ENGLISH ) + "_enemy" ); }
+		public String selfDesc(){ return Messages.get( GamblerDeck.class, "card_" + name().toLowerCase( java.util.Locale.ENGLISH ) + "_self" ); }
 		//맞을 때 화면이 흔들리는 센 카드
 		public boolean strong(){
 			switch (this){

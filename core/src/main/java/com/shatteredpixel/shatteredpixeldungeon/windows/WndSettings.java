@@ -782,6 +782,8 @@ public class WndSettings extends WndTabbed {
 		CheckBox chkUpdates;
 		CheckBox chkBetas;
 		CheckBox chkWifi;
+		ColorBlock sep2;
+		CheckBox chkDev;
 
 		@Override
 		protected void createChildren() {
@@ -840,6 +842,20 @@ public class WndSettings extends WndTabbed {
 				chkWifi.checked(SPDSettings.WiFi());
 				add(chkWifi);
 			}
+
+			//모드: 영웅 선택 화면의 실험 모드 버튼을 다시 보이게 함
+			sep2 = new ColorBlock(1, 1, 0xFF000000);
+			add(sep2);
+
+			chkDev = new CheckBox(Messages.get(this, "dev_tools")){
+				@Override
+				protected void onClick() {
+					super.onClick();
+					SPDSettings.devTools(checked());
+				}
+			};
+			chkDev.checked(SPDSettings.devTools());
+			add(chkDev);
 		}
 
 		@Override
@@ -871,6 +887,11 @@ public class WndSettings extends WndTabbed {
 				chkWifi.setRect(0, pos + GAP, width, BTN_HEIGHT);
 				pos = chkWifi.bottom();
 			}
+
+			sep2.size(width, 1);
+			sep2.y = pos + GAP;
+			chkDev.setRect(0, sep2.y + 1 + GAP, width, BTN_HEIGHT);
+			pos = chkDev.bottom();
 
 			height = pos;
 

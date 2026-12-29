@@ -31,7 +31,7 @@ public class ExplorerTools {
 		CANDY;      //용기 사탕: 나쁜 상태를 모두 풀고 최대 체력 15% 회복
 
 		public String title(){
-			return Messages.get( ExplorerTools.class, "tool_" + name().toLowerCase() );
+			return Messages.get( ExplorerTools.class, "tool_" + name().toLowerCase( java.util.Locale.ENGLISH ) );
 		}
 	}
 
@@ -107,7 +107,7 @@ public class ExplorerTools {
 
 	//도구가방 설명에 쓰는 도구 한 줄 (지금 위력 반영)
 	public static String toolDesc( Tool t, float pow ){
-		String k = "tool_" + t.name().toLowerCase() + "_desc";
+		String k = "tool_" + t.name().toLowerCase( java.util.Locale.ENGLISH ) + "_desc";
 		switch (t){
 			case SALVE: return Messages.get( ExplorerTools.class, k, Math.round( 30 * pow ) );
 			case TONIC: return Messages.get( ExplorerTools.class, k, String.format( java.util.Locale.ROOT, "%.1f", 3 * pow ) );

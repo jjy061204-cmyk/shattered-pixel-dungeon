@@ -394,7 +394,7 @@ public class GnollWarlord extends Mob {
 				PixelScene.shake( 2, 0.3f );
 				hurtHero( victim, 150, "charge_kill" );
 				if (victim.isAlive()){
-					Ballistica knock = new Ballistica( victim.pos, victim.pos + (victim.pos - pos), Ballistica.MAGIC_BOLT );
+					Ballistica knock = new Ballistica( victim.pos, Ballistica.beyond( pos, victim.pos ), Ballistica.MAGIC_BOLT );
 					WandOfBlastWave.throwChar( victim, knock, 2, false, true, this );
 				}
 			} else if (victim.sprite != null){
@@ -541,7 +541,7 @@ public class GnollWarlord extends Mob {
 			if (ch.sprite != null) ch.sprite.flash();
 			hurtHero( ch, 150, "slam_kill" );
 			if (ch.isAlive()){
-				Ballistica knock = new Ballistica( ch.pos, ch.pos + (ch.pos - pos), Ballistica.MAGIC_BOLT );
+				Ballistica knock = new Ballistica( ch.pos, Ballistica.beyond( pos, ch.pos ), Ballistica.MAGIC_BOLT );
 				WandOfBlastWave.throwChar( ch, knock, 2, false, true, this );
 			}
 		}
@@ -619,7 +619,7 @@ public class GnollWarlord extends Mob {
 			ch.damage( com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.bossDmg( Random.NormalIntRange( 12, 20 ) ), this );
 			hurtHero( ch, 100, "leap_kill" );
 			if (ch.isAlive() && ch.pos != center){
-				Ballistica knock = new Ballistica( ch.pos, ch.pos + (ch.pos - center), Ballistica.MAGIC_BOLT );
+				Ballistica knock = new Ballistica( ch.pos, Ballistica.beyond( center, ch.pos ), Ballistica.MAGIC_BOLT );
 				WandOfBlastWave.throwChar( ch, knock, 1, false, true, this );
 			}
 		}
@@ -721,7 +721,7 @@ public class GnollWarlord extends Mob {
 			if (ch.sprite != null) ch.sprite.flash();
 			hurtHero( ch, 100, "burrow_kill" );
 			if (ch.isAlive() && ch.pos != eruptCenter){
-				Ballistica knock = new Ballistica( ch.pos, ch.pos + (ch.pos - eruptCenter), Ballistica.MAGIC_BOLT );
+				Ballistica knock = new Ballistica( ch.pos, Ballistica.beyond( eruptCenter, ch.pos ), Ballistica.MAGIC_BOLT );
 				WandOfBlastWave.throwChar( ch, knock, 1, false, true, this );
 			}
 		}

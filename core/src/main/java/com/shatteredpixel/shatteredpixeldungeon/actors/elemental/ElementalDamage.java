@@ -47,7 +47,7 @@ public abstract class ElementalDamage {
 		ETHER;      //마법 기사 전용 속성
 
 		public String title(){
-			return Messages.get( ElementalDamage.class, "cat_" + name().toLowerCase() );
+			return Messages.get( ElementalDamage.class, "cat_" + name().toLowerCase( java.util.Locale.ENGLISH ) );
 		}
 	}
 

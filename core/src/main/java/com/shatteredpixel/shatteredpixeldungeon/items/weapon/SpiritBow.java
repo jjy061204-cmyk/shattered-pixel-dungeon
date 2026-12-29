@@ -92,7 +92,7 @@ public class SpiritBow extends Weapon {
 	//변형하지 않은 채 30레벨이 되면 '영혼의 마법궁'으로 진화할 수 있음: 5레벨만큼 센 피해와 강화 +1(30레벨에 +7), 힘의 15% 추가 피해, 치명타 20%, 적 관통
 	public enum Form {
 		SPIRIT, SNIPER, WARDEN, THROWER, ARCANE;
-		public String key(){ return name().toLowerCase(); }
+		public String key(){ return name().toLowerCase( java.util.Locale.ENGLISH ); }
 		public int image(){
 			switch (this){
 				case SPIRIT: return ItemSpriteSheet.SPIRIT_BOW;
