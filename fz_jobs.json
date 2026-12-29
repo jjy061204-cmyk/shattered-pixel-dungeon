@@ -1,1 +1,1 @@
-[{"n":"S_karts","c":"A n03_knightarts","m":25},{"n":"S_knight","c":"A n03_knight$","m":25},{"n":"champ","c":"A p25_champ[0-1]$","m":20},{"n":"echo","c":"A n03_frag1","m":20},{"n":"trick","c":"A p25_trick[0-3]","m":25},{"n":"dark","c":"A p25_dark(00|08|08S)$","m":25},{"n":"play8","c":"play:8:0","m":20},{"n":"mix8","c":"mix:8:0","m":20},{"n":"arts","c":"arts:0:0","m":20}]
+[{"n":"S_kA","c":"A n03_knightarts$","m":25},{"n":"S_kB","c":"A n03_knightartsB","m":25},{"n":"S_kC","c":"A n03_knightartsC","m":25}]
