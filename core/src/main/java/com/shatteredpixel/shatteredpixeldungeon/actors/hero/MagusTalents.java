@@ -108,6 +108,7 @@ public class MagusTalents {
 
 	//마력 치환: 체력이 절반 이하일 때 받는 피해의 15/30/45%를 마나로 대신 받음 (피해 1마다 마나 1)
 	public static int onHeroDamaged( Hero hero, int dmg, Object src ){
+		dmg = com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageFree.ward( hero, dmg, src );   //주문 방벽
 		int p = pts( hero, Talent.MANA_SHUNT );
 		Mana m = Mana.of( hero );
 		if (p <= 0 || dmg <= 1 || m == null || src instanceof Hunger || hero.HP > hero.HT / 2) return dmg;

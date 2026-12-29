@@ -134,7 +134,8 @@ public class MageCast {
 		ArcaneTome tome = ArcaneTome.equipped( hero );
 		if (tome == null && !bare( s )) return "need_tome";
 		if (hero.buff( MagicImmune.class ) != null) return "no_magic";
-		if (!s.owned( hero ) || !s.learned( hero )) return "not_learned";
+		if (MageGrand.is( hero ) && s.school != null && s.school.knownBy( hero ) && !s.owned( hero )) return "not_engraved";
+		if (!s.learned( hero )) return "not_learned";
 		Mana m = Mana.of( hero );
 		if (m == null || m.current() < s.cost( hero )) return "no_mana";
 		if (s == MageSpell.BLINK && m.blinkCd > 0) return "blink_wait";
@@ -218,7 +219,9 @@ public class MageCast {
 			QuickSlotButton.target( suggest );
 			//마도서가 퀵슬롯에 있으면 성서·성배처럼 그 칸에 조준 표시가 뜨고, 그 칸을 한 번 더 누르면 바로 발사 (12-26, 사용자 요청)
 			ArcaneTome tome = ArcaneTome.held( hero );
-			if (tome != null && Dungeon.quickslot.contains( tome )) QuickSlotButton.useTargeting( Dungeon.quickslot.getSlot( tome ) );
+			int skill = com.shatteredpixel.shatteredpixeldungeon.items.SkillSlot.find( s );
+			if (skill != -1) QuickSlotButton.useTargeting( skill );
+			else if (tome != null && Dungeon.quickslot.contains( tome )) QuickSlotButton.useTargeting( Dungeon.quickslot.getSlot( tome ) );
 			else MageFX.mark( suggest.sprite );
 		}
 	}
@@ -229,6 +232,7 @@ public class MageCast {
 		if (foe( last ) && Dungeon.level.distance( hero.pos, last.pos ) <= range && Dungeon.level.heroFOV[last.pos]) return last;
 		Char best = null;
 		for (Mob m : Dungeon.level.mobs){
+			if (s == MageSpell.MAGE_HAND && MageFree.unreachable( hero, m.pos ) != null) continue;   //끌어당길 수 있는 적만
 			if (!foe( m ) || Char.hasProp( m, Char.Property.OBJECT ) || !Dungeon.level.heroFOV[m.pos] || Dungeon.level.distance( hero.pos, m.pos ) > range) continue;
 			if (best == null || Dungeon.level.distance( hero.pos, m.pos ) < Dungeon.level.distance( hero.pos, best.pos )) best = m;
 		}
@@ -263,6 +267,10 @@ public class MageCast {
 					GLog.w( Messages.get( MageCast.class, "bad_area", range ) );
 					return -1;
 				}
+				if (s == MageSpell.MAGE_HAND && MageFree.unreachable( hero, cell ) != null){
+					GLog.w( Messages.get( MageCast.class, MageFree.unreachable( hero, cell ) ) );
+					return -1;
+				}
 				return cell;
 			case EMPTY: {
 				boolean ok = cell != hero.pos && Dungeon.level.heroFOV[cell] && Dungeon.level.passable[cell] && !Dungeon.level.avoid[cell]
@@ -292,6 +300,7 @@ public class MageCast {
 		MageSun.onCast( hero, s );
 		MageBattle.onCast( hero, s );
 		MageGrand.onCast( hero, s );
+		MageFree.Quicken.onCast( hero, s );
 		if (s.school == School.WIND && s != MageSpell.WIND_WALK){
 			//폭풍학파의 고유 효과: 순풍
 			Buff.prolong( hero, Haste.class, 2f * MagusTalents.schoolMult( hero ) );
@@ -309,6 +318,7 @@ public class MageCast {
 			//제 그림이 바닥이나 몸을 채우는 마법은 마법진을 빼거나 옅게 (겹쳐서 난잡하지 않게)
 			float circle = 0.4f;
 			if (s == MageSpell.JUDGMENT || s == MageSpell.BLADE_RING) circle = 0.9f;
+			if (s == MageSpell.PULSE || s == MageSpell.SENSE || s == MageSpell.QUICKEN || s == MageSpell.SPELL_WARD) circle = 0;
 			if (s == MageSpell.FROST_NOVA || s == MageSpell.EARTHQUAKE || s == MageSpell.WIND_WALK || s == MageSpell.STAR_VEIL || s == MageSpell.DREAD_WHISPER || s == MageSpell.CLEANSE) circle = 0;
 			if (s.advanced()) circle = MageArts.circle( s );
 			if (s.school == School.MOON || s.school == School.SUN || s.school == School.BATTLE) circle = s == MageSpell.SILVER_MIRROR || s == MageSpell.MOON_SONATA ? 0.5f : 0;
@@ -362,6 +372,7 @@ public class MageCast {
 				else if (s.school == School.SUN) MageSun.cast( hero, s, cell );
 				else if (s.school == School.BATTLE) MageBattle.cast( hero, s, cell );
 				else if (s == MageSpell.COLLAPSE) MageGrand.cast( hero, cell );
+				else if (s.school == null) MageFree.cast( hero, s, cell );
 				else MageArts.cast( hero, s, cell );
 				break;
 		}
@@ -370,7 +381,7 @@ public class MageCast {
 	static void done( Hero hero ){
 		MageMoon.onDone( hero );
 		MageBattle.onDone( hero );
-		hero.spendAndNext( 1f );
+		hero.spendAndNext( MageFree.Quicken.free( hero ) ? 0f : 1f );   //무영창이면 턴을 쓰지 않음
 	}
 
 	//몸을 감싸는 그림 (시전자를 따라다님)

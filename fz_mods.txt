@@ -75,6 +75,7 @@ com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.vampire.Lifeline
 com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageArts
 com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageBattle
 com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageCast
+com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageFree
 com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageGrand
 com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageMoon
 com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageSpell
@@ -219,6 +220,7 @@ com.shatteredpixel.shatteredpixeldungeon.items.ExplorerToolbag
 com.shatteredpixel.shatteredpixeldungeon.items.OilFlask
 com.shatteredpixel.shatteredpixeldungeon.items.OilKit
 com.shatteredpixel.shatteredpixeldungeon.items.SchoolGrimoire
+com.shatteredpixel.shatteredpixeldungeon.items.SkillSlot
 com.shatteredpixel.shatteredpixeldungeon.items.Synthesis
 com.shatteredpixel.shatteredpixeldungeon.items.TamingCapsule
 com.shatteredpixel.shatteredpixeldungeon.items.armor.ArchivePlate
@@ -626,6 +628,7 @@ com.shatteredpixel.shatteredpixeldungeon.windows.WndOilKit
 com.shatteredpixel.shatteredpixeldungeon.windows.WndPlatinumShop
 com.shatteredpixel.shatteredpixeldungeon.windows.WndSchools
 com.shatteredpixel.shatteredpixeldungeon.windows.WndShowdown
+com.shatteredpixel.shatteredpixeldungeon.windows.WndSkillSlots
 com.shatteredpixel.shatteredpixeldungeon.windows.WndSlots
 com.shatteredpixel.shatteredpixeldungeon.windows.WndSpiritArts
 com.shatteredpixel.shatteredpixeldungeon.windows.WndSummonBook

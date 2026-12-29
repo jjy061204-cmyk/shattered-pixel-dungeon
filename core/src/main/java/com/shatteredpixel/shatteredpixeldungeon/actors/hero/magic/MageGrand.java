@@ -1,6 +1,6 @@
 /*
  * Mirror Pixel Dungeon (Shattered Pixel Dungeon 모드)
- * 대마법사 (12-29, 사용자 요청): 전직하지 않은 채 드워프 왕을 쓰러뜨린 마도사의 특수 전직. 배틀메이지를 뺀 모든 학파의 기본·상급 마법을 씀.
+ * 대마법사 (12-29, 사용자 요청): 전직하지 않은 채 드워프 왕을 쓰러뜨린 마도사의 특수 전직. 배틀메이지를 뺀 모든 학파에서 기본 마법 하나와 상급 마법 하나씩을 새겨 두고 씀.
  * 고유 효과는 원소 구슬 — 서로 다른 학파의 마법을 이어 쓰면 구슬이 모이고, 다섯이 모이면 전용 마법 '만상 붕괴'로 터뜨림
  *
  * This program is free software: you can redistribute it and/or modify
@@ -24,7 +24,11 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Vulnerable;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Weakness;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Mana;
 import com.shatteredpixel.shatteredpixeldungeon.effects.GrandFX;
+import com.shatteredpixel.shatteredpixeldungeon.effects.MageFX;
+import com.shatteredpixel.shatteredpixeldungeon.items.SkillSlot;
+import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
 import com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator;
@@ -38,10 +42,59 @@ import java.util.ArrayList;
 public class MageGrand {
 
 	//원소 구슬 하나마다 마법 피해 +4% (특성 +1/2/3%p), 마지막 원소 마법 뒤로 이만큼 지나면 흩어짐
-	public static final int ORBS = 5, TURNS = 15, RADIUS = 3;
+	public static final int ORBS = 5, TURNS = 15, RADIUS = 3, ENGRAVE_TURNS = 5;
 	public static final float BONUS = 0.04f;
 
 	public static boolean is( Hero hero ){ return School.of( hero ) == School.GRAND; }
+
+	// ───── 새겨 둔 마법 (12-29 밤, 사용자 요청): 학파마다 기본 하나와 상급 하나만 쓸 수 있음. 적이 보이지 않을 때 다른 것으로 바꿔 새김 ─────
+	//처음에 새겨져 있는 것 (School.elements() 차례의 order). 저장은 Mana에
+	public static final int[] LOW = { 0, 0, 0, 1, 0, 1, 0, 1, 2, 1, 0 }, HIGH = { 6, 7, 6, 7, 6, 7, 7, 6, 7, 6, 7 };
+
+	public static boolean engraved( Hero hero, MageSpell s ){
+		Mana m = Mana.of( hero );
+		int i = s.school == null ? -1 : s.school.ordinal();
+		return m != null && i >= 0 && i < LOW.length && (s.advanced() ? m.high : m.low)[i] == s.order;
+	}
+
+	public static MageSpell engraved( Hero hero, School school, boolean advanced ){
+		for (MageSpell s : MageSpell.ofSchool( school, advanced )) if (engraved( hero, s )) return s;
+		return null;
+	}
+
+	//학파마다 새겨 둔 마법 (기본이나 상급만)
+	public static ArrayList<MageSpell> engraved( Hero hero, boolean advanced ){
+		ArrayList<MageSpell> l = new ArrayList<>();
+		for (School s : School.elements()) if (engraved( hero, s, advanced ) != null) l.add( engraved( hero, s, advanced ) );
+		return l;
+	}
+
+	//바꿔 새길 수 없으면 까닭
+	public static String cantEngrave( Hero hero, MageSpell s ){
+		if (!hero.ready) return "engrave_busy";
+		if (hero.visibleEnemies() > 0) return "engrave_enemy";
+		return s.reached( hero ) ? null : "not_learned";
+	}
+
+	public static void engrave( Hero hero, MageSpell s ){
+		Mana m = Mana.of( hero );
+		if (!is( hero ) || m == null || s.school == null || s.school.ordinal() >= LOW.length || engraved( hero, s )) return;
+		String why = cantEngrave( hero, s );
+		if (why != null){
+			GLog.w( Messages.get( MageCast.class, why ) );
+			return;
+		}
+		MageSpell old = engraved( hero, s.school, s.advanced() );
+		(s.advanced() ? m.high : m.low)[s.school.ordinal()] = s.order;
+		//행동 버튼과 퀵슬롯에 있던 것도 함께 바뀜
+		if (m.quick() == old) m.setQuick( s );
+		SkillSlot.replace( old, s );
+		hero.sprite.operate( hero.pos );
+		MageFX.circle( hero.sprite, s.school );
+		Sample.INSTANCE.play( Assets.Sounds.READ );
+		GLog.p( Messages.get( MageCast.class, "engraved", s.title() ) );
+		hero.spendAndNext( ENGRAVE_TURNS );
+	}
 
 	public static float bonus( Hero hero ){ return BONUS + 0.01f * hero.pointsInTalent( Talent.ELEMENT_RESONANCE ); }
 

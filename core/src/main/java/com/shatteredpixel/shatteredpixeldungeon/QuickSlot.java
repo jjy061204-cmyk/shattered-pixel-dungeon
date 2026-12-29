@@ -113,7 +113,7 @@ public class QuickSlot {
 
 		ArrayList<Item> result = new ArrayList<>();
 		for (int i = 0; i < SIZE; i ++) {
-			if (getItem(i) != null && !isPlaceholder(i)) {
+			if (getItem(i) != null && !isPlaceholder(i) && !(getItem(i) instanceof com.shatteredpixel.shatteredpixeldungeon.items.SkillSlot)) {
 				result.add(getItem(i));
 			}
 		}
@@ -134,7 +134,8 @@ public class QuickSlot {
 		boolean[] placements = new boolean[SIZE];
 
 		for (int i = 0; i < SIZE; i++) {
-			if (isPlaceholder(i)) {
+			//모드: 마법과 검술 기술은 가방에 없으므로 여기에 함께 저장
+			if (isPlaceholder(i) || getItem(i) instanceof com.shatteredpixel.shatteredpixeldungeon.items.SkillSlot) {
 				placeholders.add(getItem(i));
 				placements[i] = true;
 			}

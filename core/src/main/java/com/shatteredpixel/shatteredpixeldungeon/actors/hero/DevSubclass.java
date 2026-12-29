@@ -97,6 +97,7 @@ public class DevSubclass {
 		if (hero.buff( HighRollerSlots.class ) != null) hero.buff( HighRollerSlots.class ).refreshButton();
 		if (hero.buff( ThrowerBelt.class ) != null) hero.buff( ThrowerBelt.class ).refreshButton();
 
+		com.shatteredpixel.shatteredpixeldungeon.items.SkillSlot.sweep( hero );
 		hero.updateHT( false );
 		Item.updateQuickslot();
 		BuffIndicator.refreshHero();

@@ -17,6 +17,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.sword.SwordArt;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.sword.SwordStyle;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
+import com.shatteredpixel.shatteredpixeldungeon.items.SkillSlot;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
@@ -41,8 +42,14 @@ public class WndSwordArts extends Window {
 	private final Swordsmanship sword;
 	private final Hero hero;
 
-	public WndSwordArts( final Swordsmanship sword, final Hero hero ){
+	//퀵슬롯에 넣을 기술을 고르는 중이면 그 칸 (아니면 -1)
+	private final int pick;
+
+	public WndSwordArts( Swordsmanship sword, Hero hero ){ this( sword, hero, -1 ); }
+
+	public WndSwordArts( final Swordsmanship sword, final Hero hero, int pick ){
 		super();
+		this.pick = pick;
 		this.sword = sword;
 		this.hero = hero;
 		final SwordStyle style = sword.style();
@@ -112,6 +119,13 @@ public class WndSwordArts extends Window {
 			add( b );
 			y = b.bottom() + 2;
 		}
+		RenderedTextBlock hint = PixelScene.renderTextBlock( Messages.get( this, pick >= 0 ? "pick" : com.watabou.utils.DeviceCompat.isDesktop() ? "hint_desktop" : "hint" ), 5 );
+		hint.maxWidth( WIDTH );
+		hint.hardlight( pick >= 0 ? 0xFFE9A8 : 0x98A2B4 );
+		hint.setPos( 1, y );
+		PixelScene.align( hint );
+		add( hint );
+		y = hint.bottom() + 2;
 		resize( WIDTH, (int) Math.ceil( y - 2 ) );
 		if (SPDSettings.interfaceSize() != 2 && !PixelScene.landscape()) offset( 0, (int) (GameScene.uiCamera.height / 2 - 40 - height / 2) );
 	}
@@ -263,7 +277,19 @@ public class WndSwordArts extends Window {
 		@Override
 		protected void onClick(){
 			hide();
-			art.use( hero );
+			if (pick >= 0) SkillSlot.put( pick, new SkillSlot( art ) );
+			else art.use( hero );
 		}
+
+		//길게 누르거나 오른쪽 단추: 퀵슬롯에 등록
+		@Override
+		protected boolean onLongClick(){
+			hide();
+			GameScene.show( new WndSkillSlots( new SkillSlot( art ) ) );
+			return true;
+		}
+
+		@Override
+		protected void onRightClick(){ onLongClick(); }
 	}
 }

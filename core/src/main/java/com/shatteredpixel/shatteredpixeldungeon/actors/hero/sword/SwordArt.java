@@ -31,6 +31,7 @@ import com.shatteredpixel.shatteredpixeldungeon.effects.FloatingText;
 import com.shatteredpixel.shatteredpixeldungeon.effects.SaintFX;
 import com.shatteredpixel.shatteredpixeldungeon.effects.SheetFX;
 import com.shatteredpixel.shatteredpixeldungeon.effects.SwordStyleFX;
+import com.shatteredpixel.shatteredpixeldungeon.items.SkillSlot;
 import com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfBlastWave;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.enchantments.Swift;
 import com.shatteredpixel.shatteredpixeldungeon.mechanics.Ballistica;
@@ -142,7 +143,7 @@ public enum SwordArt {
 
 	private boolean valid( Hero hero, Char ch ){
 		if (!foe( ch ) || !Dungeon.level.heroFOV[ch.pos] || hero.isCharmedBy( ch )) return false;
-		if (aim == Aim.MIND) return Dungeon.level.distance( hero.pos, ch.pos ) <= range( hero );
+		if (aim == Aim.MIND || aim == Aim.LINE) return Dungeon.level.distance( hero.pos, ch.pos ) <= range( hero );
 		if (aim == Aim.THROW) return Dungeon.level.distance( hero.pos, ch.pos ) <= range( hero ) && flight( hero, ch ).collisionPos == ch.pos;
 		return aim == Aim.LEAP ? Dungeon.level.distance( hero.pos, ch.pos ) <= range( hero ) + 1 : hero.canAttack( ch );
 	}
@@ -198,6 +199,13 @@ public enum SwordArt {
 			@Override
 			public String prompt(){ return Messages.get( SwordArt.class, "prompt", title() ); }
 		} );
+		//퀵슬롯에 등록했으면 겨눌 만한 적에게 조준 표시가 뜨고, 같은 칸을 한 번 더 누르면 바로 씀
+		int slot = SkillSlot.find( this );
+		Char mark = slot == -1 || aim == Aim.DASH ? null : suggest( hero );
+		if (mark != null){
+			QuickSlotButton.target( mark );
+			QuickSlotButton.useTargeting( slot );
+		}
 	}
 
 	// ─────────────────────────────── 펼치기
@@ -372,6 +380,16 @@ public enum SwordArt {
 			case WALL_BREAKER: SwordStyleFX.breaker( hero, e ); break;
 			default: break;
 		}
+	}
+
+	//겨눌 만한 적: 마지막으로 노린 적이 닿으면 그 적, 아니면 가장 가까운 적
+	private Char suggest( Hero hero ){
+		Char last = QuickSlotButton.lastTarget;
+		if (foe( last ) && last.isAlive() && valid( hero, last )) return last;
+		Char best = null;
+		for (Mob m : Dungeon.level.mobs) if (!Char.hasProp( m, Char.Property.OBJECT ) && valid( hero, m )
+				&& (best == null || Dungeon.level.distance( hero.pos, m.pos ) < Dungeon.level.distance( hero.pos, best.pos ))) best = m;
+		return best;
 	}
 
 	//어깨치기: 2타일 밀쳐 내고 멍하게 만듦
