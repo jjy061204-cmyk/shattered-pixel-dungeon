@@ -63,7 +63,7 @@ public abstract class SpiritKing extends DirectableAlly {
 		}
 
 		public String title(){
-			return Messages.get( SpiritKing.class, name().toLowerCase() + "_name" );
+			return Messages.get( SpiritKing.class, name().toLowerCase( java.util.Locale.ENGLISH ) + "_name" );
 		}
 
 		//같은 속성으로 치는 일반 정령

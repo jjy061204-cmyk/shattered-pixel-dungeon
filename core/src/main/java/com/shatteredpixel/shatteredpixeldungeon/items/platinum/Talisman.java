@@ -150,7 +150,7 @@ public abstract class Talisman extends Item {
 			for (Kind k : Kind.values()){
 				if (left[k.ordinal()] > 0){
 					if (sb.length() > 0) sb.append( ", " );
-					sb.append( Messages.get( Talisman.class, "kind_" + k.name().toLowerCase() ) );
+					sb.append( Messages.get( Talisman.class, "kind_" + k.name().toLowerCase( java.util.Locale.ENGLISH ) ) );
 				}
 			}
 			return Messages.get( Talisman.class, "ward_desc", sb.toString(), (int) Math.ceil( max() ) );

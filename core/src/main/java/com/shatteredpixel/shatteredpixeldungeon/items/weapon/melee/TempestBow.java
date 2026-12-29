@@ -119,7 +119,7 @@ public class TempestBow extends MeleeWeapon {
 			if (defender.sprite != null && defender.sprite.visible){
 				defender.sprite.showStatus( 0x9FC8FF, Messages.get( this, "gust" ) );
 			}
-			Ballistica knock = new Ballistica( defender.pos, defender.pos + (defender.pos - attacker.pos), Ballistica.MAGIC_BOLT );
+			Ballistica knock = new Ballistica( defender.pos, Ballistica.beyond( attacker.pos, defender.pos ), Ballistica.MAGIC_BOLT );
 			if (knock.dist > 0) WandOfBlastWave.throwChar( defender, knock, 1, false, true, this );
 		}
 		return damage;

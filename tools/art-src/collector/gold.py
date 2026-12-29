@@ -50,6 +50,16 @@ def gild(im):
             v = (p[0] * 30 + p[1] * 59 + p[2] * 11) / 100; t = (v - lo) / (hi - lo); t = t * .75 + v / 255 * .25
             k = 1 + t * 5.4; q[x, y] = LADDER[max(0, min(6, int(round(k))))] + (255,)
     return o
+def chains(im):
+    # 에테르 사슬: 몸이 거의 까만 초록이고 둘레에 청록빛 오라가 비쳐서, 밝기만 옮기면 칙칙한 갈색 사슬에 청록 오라가 남음
+    #  → 사슬은 밝은 금, 오라는 같은 투명도의 호박빛 금으로 (12-30, 사용자 요청)
+    o = im.copy(); M = {(0, 0x27, 0): hx('dc9c1e'), (0, 0x3e, 0): hx('f6c83c'), (0, 0x47, 0): hx('fff0b0')}
+    for y in range(im.height):
+        for x in range(im.width):
+            p = im.getpixel((x, y))
+            if p[3] == 255: o.putpixel((x, y), M[p[:3]] + (255,))
+            elif p[3]: o.putpixel((x, y), (232, 164, 36, p[3]))
+    return o
 GILT = ['ARTIFACT_CLOAK', 'ARTIFACT_ARMBAND', 'ARTIFACT_CAPE', 'ARTIFACT_TALISMAN', 'ARTIFACT_HOURGLASS', 'ARTIFACT_TOOLKIT', 'ARTIFACT_SPELLBOOK', 'ARTIFACT_BEACON', 'ARTIFACT_CHAINS',
         'ARTIFACT_HORN1', 'ARTIFACT_HORN2', 'ARTIFACT_HORN3', 'ARTIFACT_HORN4', 'ARTIFACT_CHALICE1', 'ARTIFACT_CHALICE2', 'ARTIFACT_CHALICE3', 'ARTIFACT_SANDALS', 'ARTIFACT_SHOES', 'ARTIFACT_BOOTS', 'ARTIFACT_GREAVES',
         'ARTIFACT_ROSE1', 'ARTIFACT_ROSE2', 'ARTIFACT_ROSE3', 'ARTIFACT_TOME', 'ARTIFACT_KEY', 'ARTIFACT_LANTERN', 'ARTIFACT_LANTERN_LIT', 'ARTIFACT_CONTRACT', 'ARTIFACT_CONTRACT_LIT', 'CLOCKWORK_EXOSKELETON', 'FORTUNA_COIN', 'CRIMSON_GRAIL', 'GAMBLER_DECK']
@@ -93,7 +103,7 @@ def rage():
     return im
 def main():
     S = Image.open(os.path.join(A, 'sprites/items.png')).convert('RGBA'); T = table(); ref = liquid()
-    cells = [(n, i, gild(S.crop((i % 16 * 16, i // 16 * 16, i % 16 * 16 + 16, i // 16 * 16 + 16)))) for n, i in T.items()]
+    cells = [(n, i, (chains if n == 'ARTIFACT_CHAINS' else gild)(S.crop((i % 16 * 16, i // 16 * 16, i % 16 * 16 + 16, i // 16 * 16 + 16)))) for n, i in T.items()]
     hero = [(i, paint(s, True)) for i, s in HERO.items()]; tal = [(i, paint(s, True)) for i, s in TAL.items()]; lar = [(i, paint(s, False)) for i, s in LARGE.items()] + [(132, rage())]; sm = [(i, grid(s)) for i, s in SMALL.items()]
     for a in sys.argv[1:]:
         if a.endswith('.png'):

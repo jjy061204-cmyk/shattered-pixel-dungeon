@@ -916,32 +916,34 @@ public class HeroSelectScene extends PixelScene {
 			buttons.add(seedButton);
 			add(seedButton);
 
-			//모드: 실험 모드 - 테스터가 쓰던 아이템을 들고 시작. 도감·배지·점수에 영향 없음
-			StyledButton experimentButton = new StyledButton(Chrome.Type.BLANK, experimentLabel(), 6){
-				@Override
-				protected void onClick() {
-					final StyledButton self = this;
-					ShatteredPixelDungeon.scene().addToFront(new WndOptions(
-							new com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite(com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet.CRYSTAL_CHEST),
-							Messages.get(HeroSelectScene.class, "experiment"),
-							Messages.get(HeroSelectScene.class, "experiment_desc"),
-							Messages.get(HeroSelectScene.class, "experiment_turn_on"),
-							Messages.get(HeroSelectScene.class, "experiment_turn_off")){
-						@Override
-						protected void onSelect(int index) {
-							SPDSettings.experiment(index == 0);
-							self.text(experimentLabel());
-							self.icon().alpha(SPDSettings.experiment() ? 1f : 0.4f);
-							updateOptionsColor();
-						}
-					});
-				}
-			};
-			experimentButton.leftJustify = true;
-			experimentButton.icon(new com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite(com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet.CRYSTAL_CHEST));
-			experimentButton.icon().alpha(SPDSettings.experiment() ? 1f : 0.4f);
-			buttons.add(experimentButton);
-			add(experimentButton);
+			//모드: 실험 모드 - 테스터가 쓰던 아이템을 들고 시작. 도감·배지·점수에 영향 없음 (설정 → 연결 설정에서 켰을 때만 버튼이 나옴)
+			if (SPDSettings.devTools()) {
+				StyledButton experimentButton = new StyledButton(Chrome.Type.BLANK, experimentLabel(), 6){
+					@Override
+					protected void onClick() {
+						final StyledButton self = this;
+						ShatteredPixelDungeon.scene().addToFront(new WndOptions(
+								new com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite(com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet.CRYSTAL_CHEST),
+								Messages.get(HeroSelectScene.class, "experiment"),
+								Messages.get(HeroSelectScene.class, "experiment_desc"),
+								Messages.get(HeroSelectScene.class, "experiment_turn_on"),
+								Messages.get(HeroSelectScene.class, "experiment_turn_off")){
+							@Override
+							protected void onSelect(int index) {
+								SPDSettings.experiment(index == 0);
+								self.text(experimentLabel());
+								self.icon().alpha(SPDSettings.experiment() ? 1f : 0.4f);
+								updateOptionsColor();
+							}
+						});
+					}
+				};
+				experimentButton.leftJustify = true;
+				experimentButton.icon(new com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite(com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet.CRYSTAL_CHEST));
+				experimentButton.icon().alpha(SPDSettings.experiment() ? 1f : 0.4f);
+				buttons.add(experimentButton);
+				add(experimentButton);
+			}
 
 			StyledButton dailyButton = new StyledButton(Chrome.Type.BLANK, Messages.get(HeroSelectScene.class, "daily"), 6){
 

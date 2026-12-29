@@ -257,6 +257,13 @@ public class Lifeline extends ArmorAbility {
 		private float lastSwing = -100;
 		private float decided = -1;
 
+		@Override
+		public void fixTime( float decrement ) {
+			super.fixTime( decrement );
+			lastSwing -= decrement;   //저장할 때 시계가 당겨지면 함께
+			decided -= decrement;
+		}
+
 		public int stepNow(){
 			float now = Actor.now();
 			if (decided != now){

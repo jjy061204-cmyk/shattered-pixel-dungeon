@@ -721,17 +721,17 @@ public class TamerPartner {
 		}
 
 		public String title(){
-			return Messages.get( TamerPartner.class, "skill_" + name().toLowerCase() );
+			return Messages.get( TamerPartner.class, "skill_" + name().toLowerCase( java.util.Locale.ENGLISH ) );
 		}
 
 		//설명: 전용 기술은 따로 쓴 글, 나머지는 효과 틀 + 수치로 만듦
 		public String desc(){
-			if (exclusive) return Messages.get( TamerPartner.class, "skill_" + name().toLowerCase() + "_desc" );
+			if (exclusive) return Messages.get( TamerPartner.class, "skill_" + name().toLowerCase( java.util.Locale.ENGLISH ) + "_desc" );
 			String bn = buff == null ? "" : Messages.get( buff, "name" );
 			int pa = Math.round( a * 100 );
 			switch (tpl){
 				case STAT_ACC: case STAT_EVA: case STAT_DR:
-					return Messages.get( TamerPartner.class, "tpl_" + tpl.name().toLowerCase(), (int) a, (int) b );
+					return Messages.get( TamerPartner.class, "tpl_" + tpl.name().toLowerCase( java.util.Locale.ENGLISH ), (int) a, (int) b );
 				case ON_HIT:
 					if (buff == Bleeding.class || buff == Poison.class) return Messages.get( TamerPartner.class, "tpl_on_hit_lvl", pa, bn );
 					return Messages.get( TamerPartner.class, "tpl_on_hit", pa, bn, (int) b );
@@ -743,8 +743,8 @@ public class TamerPartner {
 					return Messages.get( TamerPartner.class, buff == null ? "tpl_pulse_damage" : "tpl_pulse_damage_buff", Math.round( b * 100 ), cd, bn );
 				case DASH: return Messages.get( TamerPartner.class, "tpl_dash", (int) a, Math.round( b * 100 ), cd );
 				case HEAL_SELF: return Messages.get( TamerPartner.class, "tpl_heal_self", pa, Math.round( b * 100 ), cd );
-				case HEAL_ALLY: case BARRIER: case KNOCK: return Messages.get( TamerPartner.class, "tpl_" + tpl.name().toLowerCase(), pa, cd );
-				case BLINK: case PULL: return Messages.get( TamerPartner.class, "tpl_" + tpl.name().toLowerCase(), (int) a, cd );
+				case HEAL_ALLY: case BARRIER: case KNOCK: return Messages.get( TamerPartner.class, "tpl_" + tpl.name().toLowerCase( java.util.Locale.ENGLISH ), pa, cd );
+				case BLINK: case PULL: return Messages.get( TamerPartner.class, "tpl_" + tpl.name().toLowerCase( java.util.Locale.ENGLISH ), (int) a, cd );
 				case REGEN: return Messages.get( TamerPartner.class, "tpl_regen", (int) a );
 				case RANGED_BONUS: return Messages.get( TamerPartner.class, (int) b <= 1 ? "tpl_ranged_bonus_any" : "tpl_ranged_bonus", pa, (int) b );
 				case BARRAGE: return Messages.get( TamerPartner.class, "tpl_barrage", cd, Math.round( (a - 1) * 100 ) );
@@ -752,15 +752,15 @@ public class TamerPartner {
 				case BONUS_VS: return Messages.get( TamerPartner.class, "tpl_bonus_vs", pa, bn );
 				case SUMMON: return Messages.get( TamerPartner.class, "tpl_summon", (int) a, (int) b, cd, Messages.get( minionOf( this ), "name" ) );
 				case COUNTER: case EXECUTE: case CHAIN: case DOUBLE:
-					return Messages.get( TamerPartner.class, "tpl_" + tpl.name().toLowerCase(), pa, Math.round( b * 100 ) );
+					return Messages.get( TamerPartner.class, "tpl_" + tpl.name().toLowerCase( java.util.Locale.ENGLISH ), pa, Math.round( b * 100 ) );
 				case SHED: return Messages.get( TamerPartner.class, "tpl_shed", pa, Math.round( b * 100 ), cd );
-				case MARK: case KILL_FRENZY: return Messages.get( TamerPartner.class, "tpl_" + tpl.name().toLowerCase(), pa, (int) b );
+				case MARK: case KILL_FRENZY: return Messages.get( TamerPartner.class, "tpl_" + tpl.name().toLowerCase( java.util.Locale.ENGLISH ), pa, (int) b );
 				case DEVOUR: return Messages.get( TamerPartner.class, "tpl_devour", (int) a, (int) b );
-				case LAST_STAND: case STEALTH_KILL: return Messages.get( TamerPartner.class, "tpl_" + tpl.name().toLowerCase(), (int) b );
+				case LAST_STAND: case STEALTH_KILL: return Messages.get( TamerPartner.class, "tpl_" + tpl.name().toLowerCase( java.util.Locale.ENGLISH ), (int) b );
 				case SHIELD_TAMER: return Messages.get( TamerPartner.class, "tpl_shield_tamer", pa, cd );
 				case HASTE_ON_HIT: return Messages.get( TamerPartner.class, "tpl_haste_on_hit", (int) b, cd );
 				case SPIT: return Messages.get( TamerPartner.class, "tpl_spit", (int) a, Math.round( b * 100 ), cd, bn );
-				default: return Messages.get( TamerPartner.class, "tpl_" + tpl.name().toLowerCase(), pa );
+				default: return Messages.get( TamerPartner.class, "tpl_" + tpl.name().toLowerCase( java.util.Locale.ENGLISH ), pa );
 			}
 		}
 
@@ -770,16 +770,16 @@ public class TamerPartner {
 			int pa = Math.round( a * 100 );
 			switch (tpl){
 				case ON_HIT: case PULSE_DEBUFF: case BONUS_VS:
-					return Messages.get( TamerPartner.class, "tplshort_" + tpl.name().toLowerCase(), tpl == Tpl.PULSE_DEBUFF ? (int) a : pa, bn );
+					return Messages.get( TamerPartner.class, "tplshort_" + tpl.name().toLowerCase( java.util.Locale.ENGLISH ), tpl == Tpl.PULSE_DEBUFF ? (int) a : pa, bn );
 				case HIT_EXTRA: return Messages.get( TamerPartner.class, "tplshort_hit_extra", pa, Math.round( b * 100 ) );
-				case KNOCK: case BARRAGE: return Messages.get( TamerPartner.class, "tplshort_" + tpl.name().toLowerCase(), cd );
+				case KNOCK: case BARRAGE: return Messages.get( TamerPartner.class, "tplshort_" + tpl.name().toLowerCase( java.util.Locale.ENGLISH ), cd );
 				case REGEN: return Messages.get( TamerPartner.class, "tplshort_regen", (int) a );
 				case STAT_ACC: case STAT_EVA: case STAT_DR: case PULSE_DAMAGE: case DASH: case HEAL_SELF: case HEAL_ALLY:
 				case BARRIER: case BLINK: case PULL: case TAUNT:
 				case SUMMON: case SHED: case LAST_STAND: case STEALTH_KILL: case SHIELD_TAMER: case HASTE_ON_HIT: case SPIT:
 				case THORN_AURA: case FAINT_BURST: case DEVOUR: case MARK:
-					return Messages.get( TamerPartner.class, "tplshort_" + tpl.name().toLowerCase() );
-				default: return Messages.get( TamerPartner.class, "tplshort_" + tpl.name().toLowerCase(), pa );
+					return Messages.get( TamerPartner.class, "tplshort_" + tpl.name().toLowerCase( java.util.Locale.ENGLISH ) );
+				default: return Messages.get( TamerPartner.class, "tplshort_" + tpl.name().toLowerCase( java.util.Locale.ENGLISH ), pa );
 			}
 		}
 
@@ -1166,12 +1166,12 @@ public class TamerPartner {
 		}
 
 		public String title(){
-			return Messages.get( TamerPartner.class, "act_" + name().toLowerCase() );
+			return Messages.get( TamerPartner.class, "act_" + name().toLowerCase( java.util.Locale.ENGLISH ) );
 		}
 
 		public String desc(){
 			String bn = buff == null ? "" : Messages.get( buff, "name" );
-			String body = Messages.get( TamerPartner.class, "actdesc_" + name().toLowerCase() );
+			String body = Messages.get( TamerPartner.class, "actdesc_" + name().toLowerCase( java.util.Locale.ENGLISH ) );
 			String rule;
 			switch (kind){
 				case STRIKE: case BLAST: case LEAP: case PULL: case LINE: case NOVA:
@@ -2120,7 +2120,7 @@ public class TamerPartner {
 				burst( t.sprite, 0xFFE070, 10 );
 			}
 			if (adj && t.isAlive() && !Char.hasProp( t, Char.Property.IMMOVABLE )){
-				Ballistica knock = new Ballistica( t.pos, t.pos + (t.pos - m.pos), Ballistica.MAGIC_BOLT );
+				Ballistica knock = new Ballistica( t.pos, Ballistica.beyond( m.pos, t.pos ), Ballistica.MAGIC_BOLT );
 				WandOfBlastWave.throwChar( t, knock, 2, false, true, m );
 			}
 			if (Dungeon.level.heroFOV[m.pos]) PixelScene.shake( 2, 0.3f );
@@ -2274,7 +2274,7 @@ public class TamerPartner {
 					}
 					actHit( m, a, t );
 					if (a == Active.KNIGHT && t.isAlive() && !Char.hasProp( t, Char.Property.IMMOVABLE )){
-						Ballistica knock = new Ballistica( t.pos, t.pos + (t.pos - m.pos), Ballistica.MAGIC_BOLT );
+						Ballistica knock = new Ballistica( t.pos, Ballistica.beyond( m.pos, t.pos ), Ballistica.MAGIC_BOLT );
 						WandOfBlastWave.throwChar( t, knock, 2, false, true, m );
 					}
 					if (a == Active.BAT) heal( m, Math.round( m.HT * 0.2f ) );
@@ -2521,7 +2521,7 @@ public class TamerPartner {
 		if (b == null) return "";
 		String s = Messages.get( TamerPartner.class, "info_head", b.level,
 				b.level >= MAX_LEVEL ? "-" : (b.exp + "/" + expToLevel( b.level )),
-				Messages.get( TamerPartner.class, "kind_" + kindOf( m ).name().toLowerCase() ) );
+				Messages.get( TamerPartner.class, "kind_" + kindOf( m ).name().toLowerCase( java.util.Locale.ENGLISH ) ) );
 		ArrayList<String> names = new ArrayList<>();
 		for (Skill k : b.stars()) names.add( "★" + k.title() );
 		for (Skill k : b.skills) names.add( k.title() );
@@ -2815,7 +2815,7 @@ public class TamerPartner {
 						b.use( s );
 						com.shatteredpixel.shatteredpixeldungeon.actors.mobs.summons.SummonSignature.skillFx( partner, s, enemy );
 						if (enemy.isAlive() && !Char.hasProp( enemy, Char.Property.IMMOVABLE )){
-							Ballistica knock = new Ballistica( enemy.pos, enemy.pos + (enemy.pos - partner.pos), Ballistica.MAGIC_BOLT );
+							Ballistica knock = new Ballistica( enemy.pos, Ballistica.beyond( partner.pos, enemy.pos ), Ballistica.MAGIC_BOLT );
 							WandOfBlastWave.throwChar( enemy, knock, 1, false, true, partner );
 						}
 					}

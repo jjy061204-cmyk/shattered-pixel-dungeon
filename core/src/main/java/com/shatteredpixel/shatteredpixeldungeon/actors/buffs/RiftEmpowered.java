@@ -344,8 +344,8 @@ public class RiftEmpowered extends Buff {
 
 	@Override
 	public String desc() {
-		return Messages.get( this, "desc" ) + "\n\n_" + Messages.get( this, "k_" + kind.name().toLowerCase() )
-				+ "_: " + Messages.get( this, "d_" + kind.name().toLowerCase() );
+		return Messages.get( this, "desc" ) + "\n\n_" + Messages.get( this, "k_" + kind.name().toLowerCase( java.util.Locale.ENGLISH ) )
+				+ "_: " + Messages.get( this, "d_" + kind.name().toLowerCase( java.util.Locale.ENGLISH ) );
 	}
 
 	private static final String KIND = "kind";

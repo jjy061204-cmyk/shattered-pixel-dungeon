@@ -177,4 +177,16 @@ public class Ballistica {
 			return new ArrayList<>();
 		}
 	}
+
+	//모드: from에서 to를 지나 같은 쪽으로 그만큼 더 간 칸 (밀쳐 내는 쪽).
+	// to + (to - from)으로 셈하면 멀리서 맞힌 적이 지도 옆 끝에 가까울 때 다음 줄로 넘어가 거꾸로 끌려옴
+	public static int beyond( int from, int to ){
+		int w = Dungeon.level.width(), h = Dungeon.level.height();
+		int x = to % w, y = to / w, dx = x - from % w, dy = y - from / w, far = Math.max( Math.abs( dx ), Math.abs( dy ) );
+		for (int k = far; k >= 1; k--){
+			int nx = x + Math.round( dx * k / (float) far ), ny = y + Math.round( dy * k / (float) far );
+			if (nx >= 0 && nx < w && ny >= 0 && ny < h) return nx + ny * w;
+		}
+		return to;
+	}
 }

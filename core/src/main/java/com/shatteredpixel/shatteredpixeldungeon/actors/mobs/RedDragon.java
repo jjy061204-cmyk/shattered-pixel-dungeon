@@ -352,14 +352,17 @@ public class RedDragon extends Mob {
 	}
 
 	//몸이 25칸이라 한 번의 범위 공격(번개 사슬·가스·휩쓸기 등)이 여러 칸에 맞아도 한 번만 셈
+	// (같은 칸이 거듭 맞으면 쌍격·난무처럼 여러 번 때리는 기술이므로 모두 셈)
 	private Object lastHitKey = null;
 	private float lastHitTime = -1;
+	private Part hitPart = null, lastHitPart = null;
 
 	@Override
 	public void damage( int dmg, Object src ) {
 		Object key = src == null ? null : (src instanceof Char ? src : src.getClass());
-		if (key != null && key == lastHitKey && Actor.now() == lastHitTime) return;
+		if (key != null && key == lastHitKey && Actor.now() == lastHitTime && hitPart != lastHitPart) return;
 		lastHitKey = key;
+		lastHitPart = hitPart;
 		lastHitTime = Actor.now();
 
 		if (com.shatteredpixel.shatteredpixeldungeon.levels.BossGate.shut( this )){   //보스방 밖에서는 통하지 않고 깨어나지도 않음
@@ -428,10 +431,12 @@ public class RedDragon extends Mob {
 	void damageFromPart( Part p, int dmg, Object src ){
 		int pre = HP;
 		viaPart = true;
+		hitPart = p;
 		try {
 			damage( dmg, src );
 		} finally {
 			viaPart = false;
+			hitPart = null;
 		}
 		int lost = pre - HP;
 		if (lost <= 0 || !isAlive()) return;

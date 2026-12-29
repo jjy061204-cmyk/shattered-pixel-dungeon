@@ -48,7 +48,7 @@ public class CoinFlip extends Buff {
 		public final int color;
 		Face( int color ){ this.color = color; }
 		public Face other(){ return this == HEADS ? TAILS : HEADS; }
-		public String title(){ return Messages.get( CoinFlip.class, name().toLowerCase() ); }
+		public String title(){ return Messages.get( CoinFlip.class, name().toLowerCase( java.util.Locale.ENGLISH ) ); }
 	}
 
 	public enum Kind {
@@ -57,8 +57,8 @@ public class CoinFlip extends Buff {
 		public final Face face;
 		public final int color;
 		Kind( Face face, int color ){ this.face = face; this.color = color; }
-		public String title(){ return Messages.get( CoinFlip.class, "s_" + name().toLowerCase() ); }
-		public String effect(){ return Messages.get( CoinFlip.class, "e_" + name().toLowerCase() ); }
+		public String title(){ return Messages.get( CoinFlip.class, "s_" + name().toLowerCase( java.util.Locale.ENGLISH ) ); }
+		public String effect(){ return Messages.get( CoinFlip.class, "e_" + name().toLowerCase( java.util.Locale.ENGLISH ) ); }
 	}
 
 	@Override
@@ -220,7 +220,7 @@ public class CoinFlip extends Buff {
 		@Override
 		public float iconFadePercent() { return Math.max( 0, (total - visualcooldown()) / total ); }
 		@Override
-		public String name() { return Messages.get( CoinFlip.class, "s_" + kind().name().toLowerCase() ); }
+		public String name() { return Messages.get( CoinFlip.class, "s_" + kind().name().toLowerCase( java.util.Locale.ENGLISH ) ); }
 		@Override
 		public String desc() {
 			return Messages.get( CoinFlip.class, "boon_desc", kind().effect(), dispTurns() );

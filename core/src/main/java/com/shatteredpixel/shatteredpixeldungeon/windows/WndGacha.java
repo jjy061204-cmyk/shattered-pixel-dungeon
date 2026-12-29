@@ -333,7 +333,7 @@ public class WndGacha extends Window {
 		if (b.pickup() && chips.guaranteed[ b.ordinal() ]){
 			p += "\n" + Messages.get( this, "guaranteed" );
 		} else {
-			p += "\n" + Messages.get( this, "note_" + b.name().toLowerCase() );
+			p += "\n" + Messages.get( this, "note_" + b.name().toLowerCase( java.util.Locale.ENGLISH ) );
 		}
 		pity.text( p );
 

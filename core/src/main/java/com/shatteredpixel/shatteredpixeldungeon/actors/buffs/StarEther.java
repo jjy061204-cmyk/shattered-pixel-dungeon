@@ -70,10 +70,10 @@ public class StarEther extends Buff implements ActionIndicator.Action {
 		Art( int cost, int color, int icon ){ this.cost = cost; this.color = color; this.icon = icon; }
 
 		public String title(){
-			return Messages.get( StarEther.class, name().toLowerCase() + "_name" );
+			return Messages.get( StarEther.class, name().toLowerCase( java.util.Locale.ENGLISH ) + "_name" );
 		}
 		public String desc(){
-			return Messages.get( StarEther.class, name().toLowerCase() + "_desc" );
+			return Messages.get( StarEther.class, name().toLowerCase( java.util.Locale.ENGLISH ) + "_desc" );
 		}
 	}
 
@@ -415,7 +415,7 @@ public class StarEther extends Buff implements ActionIndicator.Action {
 			int oldPos = ch.pos;
 			hero.attack( ch, NOVA_DMG, 0, Char.INFINITE_ACCURACY );
 			if (ch.isAlive() && ch.pos == oldPos){
-				Ballistica traj = new Ballistica( ch.pos, ch.pos + (ch.pos - hero.pos), Ballistica.MAGIC_BOLT );
+				Ballistica traj = new Ballistica( ch.pos, Ballistica.beyond( hero.pos, ch.pos ), Ballistica.MAGIC_BOLT );
 				WandOfBlastWave.throwChar( ch, traj, 2, true, true, this );
 			}
 		}

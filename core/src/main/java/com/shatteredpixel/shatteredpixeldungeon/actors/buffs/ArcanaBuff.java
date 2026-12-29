@@ -74,7 +74,7 @@ public abstract class ArcanaBuff extends Buff {
 	}
 
 	protected String key(){
-		return card().name().toLowerCase();
+		return card().name().toLowerCase( java.util.Locale.ENGLISH );
 	}
 
 	@Override

@@ -68,7 +68,7 @@ public abstract class ChipBoon extends Buff {
 
 	@Override
 	public String desc() {
-		return Messages.get( ChipBoon.class, "desc", Messages.get( ChipBoon.class, chip().name().toLowerCase() ), dispTurns( left ) );
+		return Messages.get( ChipBoon.class, "desc", Messages.get( ChipBoon.class, chip().name().toLowerCase( java.util.Locale.ENGLISH ) ), dispTurns( left ) );
 	}
 
 	@Override

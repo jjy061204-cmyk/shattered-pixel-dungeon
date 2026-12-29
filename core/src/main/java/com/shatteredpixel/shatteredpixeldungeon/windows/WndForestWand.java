@@ -170,7 +170,7 @@ public class WndForestWand extends Window {
 		name.setPos( (WIDTH - name.width()) / 2f, y );
 		add( name );
 		RenderedTextBlock brief = PixelScene.renderTextBlock(
-				s != null ? Messages.get( this, "brief_" + s.name().toLowerCase() ) : Messages.get( this, "empty_hint" ), 6 );
+				s != null ? Messages.get( this, "brief_" + s.name().toLowerCase( java.util.Locale.ENGLISH ) ) : Messages.get( this, "empty_hint" ), 6 );
 		brief.hardlight( TEXT_DIM );
 		brief.maxWidth( WIDTH );
 		brief.align( RenderedTextBlock.CENTER_ALIGN );
@@ -532,7 +532,7 @@ public class WndForestWand extends Window {
 		Image icon;
 		String title;
 		if (s != null){
-			body = Messages.get( ForestWand.class, "shot_" + s.name().toLowerCase() ) + "\n\n" + body;
+			body = Messages.get( ForestWand.class, "shot_" + s.name().toLowerCase( java.util.Locale.ENGLISH ) ) + "\n\n" + body;
 			icon = new Image( Assets.Sprites.ITEM_ICONS );
 			icon.frame( ItemSpriteSheet.Icons.film.get( s.icon() ) );
 			icon.scale.set( 2f );

@@ -70,7 +70,7 @@ public class EtherForms {
 		}
 
 		public String title(){
-			return Messages.get( EtherForms.class, name().toLowerCase() + "_name" );
+			return Messages.get( EtherForms.class, name().toLowerCase( java.util.Locale.ENGLISH ) + "_name" );
 		}
 	}
 
@@ -145,7 +145,7 @@ public class EtherForms {
 				break;
 			case POLE:
 				if (enemy.isAlive() && !enemy.properties().contains( Char.Property.IMMOVABLE )){
-					Ballistica traj = new Ballistica( enemy.pos, enemy.pos + (enemy.pos - hero.pos), Ballistica.MAGIC_BOLT );
+					Ballistica traj = new Ballistica( enemy.pos, Ballistica.beyond( hero.pos, enemy.pos ), Ballistica.MAGIC_BOLT );
 					WandOfBlastWave.throwChar( enemy, traj, Math.round( b ), true, true, hero );
 				}
 				break;
@@ -199,7 +199,7 @@ public class EtherForms {
 	//점토 설명에 붙는 지금 형상의 효과
 	public static String describe( Hero hero, MeleeWeapon form ){
 		Type t = typeOf( form );
-		String desc = Messages.get( EtherForms.class, t.name().toLowerCase() + "_desc", Math.round( chance( hero, t ) * 100 ) );
+		String desc = Messages.get( EtherForms.class, t.name().toLowerCase( java.util.Locale.ENGLISH ) + "_desc", Math.round( chance( hero, t ) * 100 ) );
 		return Messages.get( EtherForms.class, "info", t.title(), desc );
 	}
 

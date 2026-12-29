@@ -400,7 +400,7 @@ public class DarkShadow extends Champion implements ChampionStrike.PhantomHost {
 			case RISING_BLOW:   return MageSpell.RISING_BLOW.title();
 			default: break;
 		}
-		return Messages.get( DarkShadow.class, t.name().toLowerCase() );
+		return Messages.get( DarkShadow.class, t.name().toLowerCase( java.util.Locale.ENGLISH ) );
 	}
 
 	@Override

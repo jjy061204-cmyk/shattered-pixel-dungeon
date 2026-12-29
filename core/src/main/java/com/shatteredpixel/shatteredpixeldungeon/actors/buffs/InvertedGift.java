@@ -248,7 +248,7 @@ public class InvertedGift extends Buff {
 
 	@Override
 	public String desc(){
-		String k = kind.name().toLowerCase();
+		String k = kind.name().toLowerCase( java.util.Locale.ENGLISH );
 		String s = Messages.get( this, "desc" ) + "\n\n_" + Messages.get( this, "k_" + k ) + "_: " + Messages.get( this, "d_" + k );
 		if (cry > 0) s += "\n\n" + Messages.get( this, "cry", cry );
 		return s;

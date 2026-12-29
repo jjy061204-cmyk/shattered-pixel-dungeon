@@ -97,7 +97,7 @@ public class BladeOil implements Bundlable {
 			return null;
 		}
 
-		public String title(){ return Messages.get( BladeOil.class, name().toLowerCase() ); }
+		public String title(){ return Messages.get( BladeOil.class, name().toLowerCase( java.util.Locale.ENGLISH ) ); }
 	}
 
 	public Kind kind = Kind.PLAIN;
@@ -293,7 +293,7 @@ public class BladeOil implements Bundlable {
 	public static String effect( Hero hero, Kind kind, boolean plant ){
 		float p = plant && kind != Kind.GOO ? PLANT_POWER : 1f;
 		int depth = Dungeon.scalingDepth();
-		String key = kind.name().toLowerCase() + "_desc";
+		String key = kind.name().toLowerCase( java.util.Locale.ENGLISH ) + "_desc";
 		switch (kind){
 			case PLAIN:  return Messages.get( BladeOil.class, key, pct( 0.1f * p ) );
 			case FIRE: case FROST: case BLIND: return Messages.get( BladeOil.class, key, turns( 3f * p ) );

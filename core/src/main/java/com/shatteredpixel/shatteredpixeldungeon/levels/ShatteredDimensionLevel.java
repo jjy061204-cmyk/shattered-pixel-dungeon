@@ -159,7 +159,7 @@ public class ShatteredDimensionLevel extends RegularLevel {
 
 	@Override
 	public String entryText() {
-		return Messages.get( this, "entry_" + region.name().toLowerCase() );
+		return Messages.get( this, "entry_" + region.name().toLowerCase( java.util.Locale.ENGLISH ) );
 	}
 
 	// ── 생성: 그 지역의 방 모양과 꾸밈 ──

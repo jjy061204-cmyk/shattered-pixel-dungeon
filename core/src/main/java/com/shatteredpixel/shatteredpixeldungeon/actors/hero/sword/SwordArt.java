@@ -104,10 +104,10 @@ public enum SwordArt {
 
 	public int icon(){ return style == SwordStyle.SAINT ? SAINT_ICONS + ordinal() - SWORD_VEIL.ordinal() : style == SwordStyle.HEAVY ? HEAVY_ICONS + ordinal() - EARTH_SPLIT.ordinal() : style == SwordStyle.TWIN ? TWIN_ICONS + ordinal() - SCISSOR_CUT.ordinal() : ICON_BASE + ordinal(); }
 
-	public String title(){ return Messages.get( SwordArt.class, name().toLowerCase() ); }
+	public String title(){ return Messages.get( SwordArt.class, name().toLowerCase( java.util.Locale.ENGLISH ) ); }
 
 	public String desc( Hero hero ){
-		String k = name().toLowerCase() + "_desc";
+		String k = name().toLowerCase( java.util.Locale.ENGLISH ) + "_desc";
 		if (this == STEP_IN || this == FLASH_CUT || this == BLADE_THROW) return Messages.get( SwordArt.class, k, range( hero ) );
 		if (this == GUARD_OATH) return Messages.get( SwordArt.class, k, oath( hero ) );
 		if (style == SwordStyle.SAINT){

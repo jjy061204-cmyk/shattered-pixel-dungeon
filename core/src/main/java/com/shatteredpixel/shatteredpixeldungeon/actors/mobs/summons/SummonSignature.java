@@ -183,7 +183,7 @@ public enum SummonSignature {
 
 	private void knock( Mob m, Char t, int power ){
 		if (t == null || !t.isAlive() || Char.hasProp( t, Char.Property.IMMOVABLE ) || !Dungeon.level.adjacent( m.pos, t.pos )) return;
-		Ballistica path = new Ballistica( t.pos, t.pos + (t.pos - m.pos), Ballistica.MAGIC_BOLT );
+		Ballistica path = new Ballistica( t.pos, Ballistica.beyond( m.pos, t.pos ), Ballistica.MAGIC_BOLT );
 		WandOfBlastWave.throwChar( t, path, power, false, true, m );
 	}
 

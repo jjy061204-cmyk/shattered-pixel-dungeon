@@ -215,7 +215,7 @@ public class WndTamer extends Window {
 			add( name );
 			TamerPartner.Kind kd = TamerPartner.kindOf( m );
 			RenderedTextBlock lv = PixelScene.renderTextBlock( Messages.get( WndTamer.class, "lv", b == null ? 1 : b.level )
-					+ " " + Messages.get( WndTamer.class, "kshort_" + kd.name().toLowerCase() )
+					+ " " + Messages.get( WndTamer.class, "kshort_" + kd.name().toLowerCase( java.util.Locale.ENGLISH ) )
 					+ (b != null && b.stars > 0 ? " " + Messages.get( WndTamer.class, "stars", b.stars ) : ""), 6 );
 			lv.hardlight( kindColor( kd ) );
 			add( lv );
@@ -410,7 +410,7 @@ public class WndTamer extends Window {
 		//유형과 레벨당 성장, 종 설명
 		private void showInfo(){
 			TamerPartner.Kind k = TamerPartner.kindOf( m );
-			String t = "_" + txt( "kind_" + k.name().toLowerCase() ) + "_\n" + txt( "growth_" + k.name().toLowerCase() ) + "\n\n" + m.description();
+			String t = "_" + txt( "kind_" + k.name().toLowerCase( java.util.Locale.ENGLISH ) ) + "_\n" + txt( "growth_" + k.name().toLowerCase( java.util.Locale.ENGLISH ) ) + "\n\n" + m.description();
 			GameScene.show( new WndTitledMessage( portrait( m, 24 ), Messages.titleCase( m.name() ), t ) );
 		}
 
@@ -443,7 +443,7 @@ public class WndTamer extends Window {
 			PixelScene.align( lv );
 			add( lv );
 			TamerPartner.Kind k = TamerPartner.kindOf( m );
-			RenderedTextBlock kt = PixelScene.renderTextBlock( txt( "kind_" + k.name().toLowerCase() ), 6 );
+			RenderedTextBlock kt = PixelScene.renderTextBlock( txt( "kind_" + k.name().toLowerCase( java.util.Locale.ENGLISH ) ), 6 );
 			kt.hardlight( kindColor( k ) );
 			kt.setPos( tx + tw - kt.width(), ly );
 			PixelScene.align( kt );
@@ -986,7 +986,7 @@ public class WndTamer extends Window {
 				Mob n = com.watabou.utils.Reflection.newInstance( to.get( i ).to );
 				if (n == null) return;
 				String d = n.description() + "\n\n" + Messages.get( WndTamer.class, "evolve_kind",
-						Messages.get( WndTamer.class, "kind_" + TamerPartner.kindOf( n ).name().toLowerCase() ) );
+						Messages.get( WndTamer.class, "kind_" + TamerPartner.kindOf( n ).name().toLowerCase( java.util.Locale.ENGLISH ) ) );
 				TamerPartner.Skill s = TamerPartner.traitOf( to.get( i ).to );
 				if (s != null) d += "\n\n_" + s.title() + "_: " + s.desc();
 				GameScene.show( new WndTitledMessage( portrait( n, 32 ), Messages.titleCase( n.name() ), d ) );
@@ -1117,7 +1117,7 @@ public class WndTamer extends Window {
 			float y = d.bottom() + 4;
 			//쪽 바꾸기: 고유 기술 / 유형 기술 (배울 수 있는 것이 있으면 초록 점)
 			String nameU = Messages.get( WndTamer.class, "tab_unique" ) + (canLearnIn( m, false ) ? " +" : "");
-			String nameG = Messages.get( WndTamer.class, "tab_" + kind.name().toLowerCase() ) + (canLearnIn( m, true ) ? " +" : "");
+			String nameG = Messages.get( WndTamer.class, "tab_" + kind.name().toLowerCase( java.util.Locale.ENGLISH ) ) + (canLearnIn( m, true ) ? " +" : "");
 			RedButton tabU = new RedButton( nameU, WndPartner.fitSize( nameU, (W - 2) / 2f - 4, 9, 6 ) ){
 				@Override
 				protected void onClick(){ hide(); GameScene.show( new WndTeach( cap, m, false, picked ) ); }

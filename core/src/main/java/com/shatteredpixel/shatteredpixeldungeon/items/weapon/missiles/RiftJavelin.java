@@ -41,7 +41,7 @@ public class RiftJavelin extends MissileWeapon {
 		damage = super.proc( attacker, defender, damage );
 		Buff.prolong( defender, Vulnerable.class, 3f );
 		if (defender.isAlive() && attacker != null){
-			Ballistica knock = new Ballistica( defender.pos, defender.pos + (defender.pos - attacker.pos), Ballistica.MAGIC_BOLT );
+			Ballistica knock = new Ballistica( defender.pos, Ballistica.beyond( attacker.pos, defender.pos ), Ballistica.MAGIC_BOLT );
 			if (knock.dist > 0) WandOfBlastWave.throwChar( defender, knock, 1, false, true, this );
 		}
 		return damage;

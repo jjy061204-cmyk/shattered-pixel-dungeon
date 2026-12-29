@@ -206,7 +206,7 @@ public class AuraBlade extends ArmorAbility {
 			case SAINT: return Messages.get( AuraBlade.class, "saint", WAKE_RANGE, Math.round( 100 * WAKE * p ), Math.round( 100 * WAKE_SAME * p ) );
 			default: break;
 		}
-		return Messages.get( AuraBlade.class, st.name().toLowerCase(), n );
+		return Messages.get( AuraBlade.class, st.name().toLowerCase( java.util.Locale.ENGLISH ), n );
 	}
 
 	public static class Aura extends Buff {

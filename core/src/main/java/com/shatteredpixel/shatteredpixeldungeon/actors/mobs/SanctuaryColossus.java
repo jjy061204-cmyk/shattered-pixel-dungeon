@@ -199,7 +199,7 @@ public class SanctuaryColossus extends Mob {
 	public int attackProc( Char enemy, int damage ) {
 		damage = super.attackProc( enemy, damage );
 		if (enemy.isAlive()){
-			Ballistica away = new Ballistica( enemy.pos, enemy.pos + (enemy.pos - pos), Ballistica.MAGIC_BOLT );
+			Ballistica away = new Ballistica( enemy.pos, Ballistica.beyond( pos, enemy.pos ), Ballistica.MAGIC_BOLT );
 			WandOfBlastWave.throwChar( enemy, away, 3, false, false, this );
 		}
 		return damage;

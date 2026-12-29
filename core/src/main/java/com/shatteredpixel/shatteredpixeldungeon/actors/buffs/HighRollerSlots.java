@@ -56,7 +56,7 @@ public class HighRollerSlots extends Buff implements ActionIndicator.Action {
 		public final float triple;
 		Symbol( int weight, float triple ){ this.weight = weight; this.triple = triple; }
 
-		public String title(){ return Messages.get( HighRollerSlots.class, "sym_" + name().toLowerCase() ); }
+		public String title(){ return Messages.get( HighRollerSlots.class, "sym_" + name().toLowerCase( java.util.Locale.ENGLISH ) ); }
 
 		public static Symbol roll(){
 			int total = 0;

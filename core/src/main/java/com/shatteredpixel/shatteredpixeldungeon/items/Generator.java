@@ -938,15 +938,15 @@ public class Generator {
 		for (Category cat : Category.values()){
 			if (cat.defaultProbs == null) continue;
 
-			bundle.put(cat.name().toLowerCase() + CATEGORY_PROBS, cat.probs);
+			bundle.put(cat.name().toLowerCase( java.util.Locale.ENGLISH ) + CATEGORY_PROBS, cat.probs);
 
 			if (cat.defaultProbs2 != null){
-				bundle.put(cat.name().toLowerCase() + CATEGORY_USING_PROBS2, cat.using2ndProbs);
+				bundle.put(cat.name().toLowerCase( java.util.Locale.ENGLISH ) + CATEGORY_USING_PROBS2, cat.using2ndProbs);
 			}
 
 			if (cat.seed != null) {
-				bundle.put(cat.name().toLowerCase() + CATEGORY_SEED, cat.seed);
-				bundle.put(cat.name().toLowerCase() + CATEGORY_DROPPED, cat.dropped);
+				bundle.put(cat.name().toLowerCase( java.util.Locale.ENGLISH ) + CATEGORY_SEED, cat.seed);
+				bundle.put(cat.name().toLowerCase( java.util.Locale.ENGLISH ) + CATEGORY_DROPPED, cat.dropped);
 			}
 		}
 	}
@@ -966,8 +966,8 @@ public class Generator {
 		}
 
 		for (Category cat : Category.values()){
-			if (bundle.contains(cat.name().toLowerCase() + CATEGORY_PROBS)){
-				float[] probs = bundle.getFloatArray(cat.name().toLowerCase() + CATEGORY_PROBS);
+			if (bundle.contains(cat.name().toLowerCase( java.util.Locale.ENGLISH ) + CATEGORY_PROBS)){
+				float[] probs = bundle.getFloatArray(cat.name().toLowerCase( java.util.Locale.ENGLISH ) + CATEGORY_PROBS);
 				if (cat.defaultProbs != null && probs.length == cat.defaultProbs.length){
 					cat.probs = probs;
 				}
@@ -976,14 +976,14 @@ public class Generator {
 					cat.probs = java.util.Arrays.copyOf( probs, cat.defaultProbs.length );
 					cat.probs[probs.length] = 1;
 				}
-				if (bundle.contains(cat.name().toLowerCase() + CATEGORY_USING_PROBS2)){
-					cat.using2ndProbs = bundle.getBoolean(cat.name().toLowerCase() + CATEGORY_USING_PROBS2);
+				if (bundle.contains(cat.name().toLowerCase( java.util.Locale.ENGLISH ) + CATEGORY_USING_PROBS2)){
+					cat.using2ndProbs = bundle.getBoolean(cat.name().toLowerCase( java.util.Locale.ENGLISH ) + CATEGORY_USING_PROBS2);
 				} else {
 					cat.using2ndProbs = false;
 				}
-				if (bundle.contains(cat.name().toLowerCase() + CATEGORY_SEED)){
-					cat.seed = bundle.getLong(cat.name().toLowerCase() + CATEGORY_SEED);
-					cat.dropped = bundle.getInt(cat.name().toLowerCase() + CATEGORY_DROPPED);
+				if (bundle.contains(cat.name().toLowerCase( java.util.Locale.ENGLISH ) + CATEGORY_SEED)){
+					cat.seed = bundle.getLong(cat.name().toLowerCase( java.util.Locale.ENGLISH ) + CATEGORY_SEED);
+					cat.dropped = bundle.getInt(cat.name().toLowerCase( java.util.Locale.ENGLISH ) + CATEGORY_DROPPED);
 				}
 
 				//pre-v3.3.0 conversion for artifacts (addition of tome and key)

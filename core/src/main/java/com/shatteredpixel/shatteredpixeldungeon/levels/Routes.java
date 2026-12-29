@@ -38,8 +38,8 @@ public class Routes {
 		//만들어진 길인지 (아직이면 갈림길에서 고를 수 없음)
 		public final boolean ready;
 		Caves( int danger, boolean ready ){ this.danger = danger; this.ready = ready; }
-		public String title(){ return Messages.get( Routes.class, "caves_" + name().toLowerCase() ); }
-		public String desc(){ return Messages.get( Routes.class, "caves_" + name().toLowerCase() + "_desc" ); }
+		public String title(){ return Messages.get( Routes.class, "caves_" + name().toLowerCase( java.util.Locale.ENGLISH ) ); }
+		public String desc(){ return Messages.get( Routes.class, "caves_" + name().toLowerCase( java.util.Locale.ENGLISH ) + "_desc" ); }
 	}
 
 	//지옥 (21~25층)
@@ -52,8 +52,8 @@ public class Routes {
 		public final int danger;
 		public final boolean ready;
 		Halls( int danger, boolean ready ){ this.danger = danger; this.ready = ready; }
-		public String title(){ return Messages.get( Routes.class, "halls_" + name().toLowerCase() ); }
-		public String desc(){ return Messages.get( Routes.class, "halls_" + name().toLowerCase() + "_desc" ); }
+		public String title(){ return Messages.get( Routes.class, "halls_" + name().toLowerCase( java.util.Locale.ENGLISH ) ); }
+		public String desc(){ return Messages.get( Routes.class, "halls_" + name().toLowerCase( java.util.Locale.ENGLISH ) + "_desc" ); }
 	}
 
 	public static Caves caves = null;

@@ -308,7 +308,7 @@ public class CollectorBonus {
 	//유물 설명 아래에 붙는 고유 능력 문구 (유물수집가일 때만)
 	public static String info( Hero hero, Item artifact ){
 		if (hero == null || hero.heroClass != HeroClass.COLLECTOR) return null;
-		String key = artifact.getClass().getSimpleName().toLowerCase();
+		String key = artifact.getClass().getSimpleName().toLowerCase( java.util.Locale.ENGLISH );
 		String txt = Messages.get( CollectorBonus.class, key );
 		if (txt == null || txt.equals( Messages.NO_TEXT_FOUND )) return null;
 		return txt;

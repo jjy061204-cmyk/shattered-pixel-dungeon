@@ -71,7 +71,7 @@ public class ThemeFx {
 			protected boolean act() {
 				Actor.remove( this );
 				if (target.isAlive()){
-					Ballistica knock = new Ballistica( target.pos, target.pos + (target.pos - from), Ballistica.MAGIC_BOLT );
+					Ballistica knock = new Ballistica( target.pos, Ballistica.beyond( from, target.pos ), Ballistica.MAGIC_BOLT );
 					if (knock.dist > 0) WandOfBlastWave.throwChar( target, knock, dist, false, true, src );
 				}
 				return true;

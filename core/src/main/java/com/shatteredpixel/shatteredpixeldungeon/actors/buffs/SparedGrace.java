@@ -199,7 +199,7 @@ public class SparedGrace extends Buff {
 	@Override
 	public String iconTextDisplay() { return kind == Kind.CARDS ? Integer.toString( left ) : ""; }
 
-	private String key(){ return kind.name().toLowerCase(); }
+	private String key(){ return kind.name().toLowerCase( java.util.Locale.ENGLISH ); }
 
 	@Override
 	public String name() { return Messages.get( this, key() + "_name" ); }
