@@ -170,6 +170,10 @@ public class HeroIcon extends Image {
 	//모드: 테이머·소환사 갑옷 능력 (tools/art-src/tamer_arts/icons.py)
 	public static final int SHOWDOWN        = 192;   //모드: 도박사 쇼다운·야바위 (tools/art-src/poker/poker_px.py)
 	public static final int SHELL_GAME      = 193;
+	public static final int HEAVY_BLADE     = 194;   //모드: 변경 중검술 (12-29). 195~197 기술 셋(SwordArt.HEAVY_ICONS)
+	public static final int STANCE_UNITY    = 198;   //기사단장 갑옷 능력 셋
+	public static final int SECRET_ART      = 199;
+	public static final int AURA_BLADE      = 200;
 	public static final int BEAST_RIDE      = 121;
 	public static final int STAMPEDE        = 122;
 	public static final int HUNT_CALL       = 123;
@@ -195,6 +199,9 @@ public class HeroIcon extends Image {
 	public static final int STAR_SCHOOL     = 253;
 	public static final int ECLIPSE_SCHOOL  = 254;
 	public static final int WATER_SCHOOL    = 255;
+	public static final int MOON_SCHOOL     = 201;    //월광학파·태양학파·배틀메이지 (12-29)
+	public static final int SUN_SCHOOL      = 202;
+	public static final int BATTLE_MAGE     = 203;
 
 	//모드: 번호로 바로 고르는 아이콘
 	public HeroIcon(int icon){

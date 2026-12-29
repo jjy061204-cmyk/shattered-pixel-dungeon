@@ -1,13 +1,13 @@
-# 마도사 마법 아이콘 76개 (12-26, 사용자 요청: 더 디테일하게) → interfaces/mage_spells.png
-#  한 칸 20x20 도트(좌표 두 단위 = 도트 하나, 가운데가 0,0). 위 여덟 줄은 학파 빛깔 바탕이 깔린 마법 창용, 아래 여덟 줄은 바탕 없는 것(행동 버튼·설명 창)
+# 마도사 마법 아이콘 100개 (12-26, 사용자 요청: 더 디테일하게) → interfaces/mage_spells.png
+#  한 칸 20x20 도트(좌표 두 단위 = 도트 하나, 가운데가 0,0). 위 열 줄은 학파 빛깔 바탕이 깔린 마법 창용, 아래 열 줄은 바탕 없는 것(행동 버튼·설명 창)
 #  이펙트와 같은 엔진(eng.py)으로 그리되 solid 여섯 단 + 짙은 외곽선. 차례는 MageSpell 차례와 같음(열 칸씩)
 #  python3 icons.py [write] [확인.png]
 import sys, os
 from PIL import Image
 from eng import *; from circles import ngon, drawn
 from gale import chip; from astral import gem; from umbra import moon as phase
-BG = dict(arcane=('1c3f86', '081026'), fire=('7a2410', '1a0606'), ice=('1f5a8c', '06142a'), storm=('6a4a10', '160e04'), earth=('5a3e22', '140c06'), steel=('46536e', '0c1018'), wind=('1e5a54', '04140f'), star=('2a358a', '06081e'), eclipse=('43206e', '0a0414'), water=('0e5478', '03121e'))
-OUT = dict(arcane='040a1c', fire='1c0402', ice='04122a', storm='1c1002', earth='120a04', steel='080c16', wind='02120e', star='04061c', eclipse='08020e', water='021018')
+BG = dict(arcane=('1c3f86', '081026'), fire=('7a2410', '1a0606'), ice=('1f5a8c', '06142a'), storm=('6a4a10', '160e04'), earth=('5a3e22', '140c06'), steel=('46536e', '0c1018'), wind=('1e5a54', '04140f'), star=('2a358a', '06081e'), eclipse=('43206e', '0a0414'), water=('0e5478', '03121e'), luna=('2c3462', '080a1c'), sol=('8a4a10', '1c0c02'), battle=('6e1a3c', '1a040e'))
+OUT = dict(arcane='040a1c', fire='1c0402', ice='04122a', storm='1c1002', earth='120a04', steel='080c16', wind='02120e', star='04061c', eclipse='08020e', water='021018', luna='060818', sol='1c0a02', battle='16020a')
 U = -math.pi / 2; ICON = []
 def ico(name, sch, *L): ICON.append((name, sch, L))
 def S(lad, f, k=1.): return ('s', lad, f, k)                 # 또렷한 겹 (외곽선이 붙음)
@@ -216,19 +216,62 @@ def _dhd(c):
     c.poly([(-3, -17), (4, -18), (9, -15), (18, -12.4), (18.6, -9), (10, -8), (6, -6.4), (-2, -6)], .62); c.poly([(-2, -16), (4, -17), (9, -14), (17, -12), (10, -10.6), (2, -11)], .86); c.poly([(5, -6.6), (10, -6.4), (15.4, -3.4), (13.6, -1.6), (6, -3)], .54)
     c.poly([(1, -16.5), (-7, -20), (-3, -15)], .96); c.poly([(-2, -10), (-9, -6.5), (-2, -5.4)], .50)
 ico('WATER_DRAGON', 'water', G('water', lambda c: c.glow(0, 0, 31, 1, .7), 1.7), S('water', _drg), S('water', _dhd), T_(FOAM, lambda c: (c.trail([(17, -11), (15, -16.6), (9.6, -18.6)], 1.2, .8, 1., .85), drops_(c, ((17, 3, 1.1), (-1, 9, 1.), (-17, 3, 1.1), (15, 14, 1.))))), T_('void', lambda c: c.disc(6.6, -13.2, 1.5, .22)))
+# ── 월광학파 (12-29)
+from luna import cres, orb, CRE; from sol import HOT, DARK, disc as sundisc; from battle import WHT, shock
+MOONL = ['56648e', '7c8cb4', 'a4b2d2', 'cbd4e6', 'ece8dc', 'fffbee']
+def spk(e, L): [e.spark(x, y, r, 1.05) for x, y, r in L]
+ico('MOON_BLADE', 'luna', G('luna', lambda c: (c.glow(0, 0, 29, 1, .8), [c.trail([(4 - 20 * u, y - 1 + 1.6 * math.sin(u * 5 + y)) for u in np.linspace(0, 1, 7)], 2., .5, .75, .3) for y in (-9, 0, 9)]), 1.7), S(MOONL, lambda c: cres(c, 17.4, 11.6, 0, 1.5, 1., -3)), T_(CRE, lambda c: cres(c, 17.4, 2.6, 0, 1.2, 1., -3)))
+ico('MOON_HALO', 'luna', G('luna', lambda c: (c.glow(0, 0, 30, 1, .7), c.ring(17, 1.4, .8), c.ring(11, 1., .55)), 1.7), S(MOONL, lambda c: [cres(c, 7.4, 5.4, j * TAU / 5 - .3, 1.4, 1., 10.4 * math.cos(j * TAU / 5 - .3), 10.4 * math.sin(j * TAU / 5 - .3)) for j in range(5)]), T_(CRE, lambda c: spk(c, ((0, 0, 5.6),))))
+def _zz(e, x, y, k): e.line([(x, y), (x + 6 * k, y), (x, y + 7 * k), (x + 6 * k, y + 7 * k)], 1.7, 1.)
+ico('LULLABY', 'luna', G('luna', lambda c: c.glow(-3, 2, 30, 1, .8), 1.6), S(MOONL, lambda c: cres(c, 15, 11, 2.5, 1.55, 1., -1, 2)), T_(CRE, lambda c: (grid_(c, 0, -6, ['6666', '..6.', '.6..', '6666']), grid_(c, 8, -18, ['66666', '...6.', '..6..', '.6...', '66666']), c.disc(-12, -13, 1.1, 1.), c.disc(14, 13, 1.1, 1.))))
+ico('MOONFALL', 'luna', G('luna', lambda c: (c.glow(-3, 5, 30, 1, .8), [c.trail([(x + 14 * u, y - 15 * u) for u in np.linspace(0, 1, 6)], 3., .8, .8, .3) for x, y in ((-6, -9), (3, -4), (9, 5))]), 1.7), S(MOONL, lambda c: orb(c, -3.4, 5, 12.4, 1.)), T_(CRE, lambda c: spk(c, ((15, -14, 4.4),))))
+ico('SILVER_MIRROR', 'luna', G('luna', lambda c: c.glow(0, 0, 29, 1, .8), 1.6), S('iron', lambda c: (c.poly([(11.4 * math.cos(v), 14.6 * math.sin(v) - 2) for v in np.linspace(0, TAU, 22)[:-1]], .62), c.poly([(-4, 11), (4, 11), (2.6, 18), (-2.6, 18)], .5))), S(['24305c', '3c4c84', '5c70b0', '8ca0d8', 'c4d2f4', 'ffffff'], lambda c: (c.poly([(8.4 * math.cos(v), 11.4 * math.sin(v) - 2) for v in np.linspace(0, TAU, 20)[:-1]], .46), c.poly([(-6, 2), (5, -9), (7, -6), (-4, 5)], .84))), T_(CRE, lambda c: (spk(c, ((11, -13, 6),)), c.line([(-3, 6), (3.6, .4)], 1., 1.))))
+ico('FULL_MOON', 'luna', G('luna', lambda c: (c.glow(0, 0, 33, 1, .7), c.ring(17.6, 1.3, .85), rays(c, 0, 0, 12, 15, 21, .12, .5)), 1.7), S(MOONL, lambda c: orb(c, 0, 0, 13.6, 1.)))
+ico('TWIN_MOON', 'luna', G('luna', lambda c: c.glow(0, 0, 29, 1, .8), 1.6), S(MOONL, lambda c: (cres(c, 14.6, 8.6, 2.5, 1.3, 1., -1.4, 1.2), cres(c, 14.6, 8.6, 2.5 + math.pi, 1.3, 1., 1.4, -1.2))), T_(CRE, lambda c: (spk(c, ((0, 0, 8.4),)), c.disc(13, 13, 1., 1.), c.disc(-13, -13, 1., 1.))))
+def _note(e, x, y): e.disc(x, y, 3., .9); e.line([(x + 2.4, y - .4), (x + 2.4, y - 11)], 1.5, .9)
+ico('MOON_SONATA', 'luna', G('luna', lambda c: (c.glow(0, -4, 31, 1, .8), [c.trail([(-19 + 38 * u, 5 + 4 * j + 3 * math.sin(u * 5)) for u in np.linspace(0, 1, 12)], 1., 1., .7, .7) for j in range(3)]), 1.8), S(MOONL, lambda c: cres(c, 11, 8, 2.6, 1.5, 1., -4, -6)), S(CRE, lambda c: (_note(c, 1, 13), _note(c, 11, 9), c.poly([(3, 1.4), (13.8, -2.6), (13.8, .4), (3, 4.4)], .9))))
+# ── 태양학파
+ico('SUNBEAM', 'sol', G('sol', lambda c: c.glow(-7, -7, 32, 1, .8), 1.6), S('sol', lambda c: (c.poly([(-9, -4), (-4, -9), (19, 12), (12, 19)], .5), c.poly([(-7.4, -5), (-5, -7.4), (18, 14), (14, 18)], .78), rays(c, -8, -8, 10, 7, 13, .24, .72, .2), sundisc(c, -8, -8, 7.2, 1.))), T_(HOT, lambda c: (c.disc(-10, -10, 2.4, 1.), c.line([(-4, -4), (15, 15)], 1.6, 1.))))
+ico('SUN_FLARE', 'sol', G('sol', lambda c: c.glow(0, 0, 33, 1, .6), 1.7), S('sol', lambda c: (rays(c, 0, 0, 12, 6, 19.4, .20, .66, .13), rays(c, 0, 0, 6, 6, 15, .16, .9, .13))), T_(HOT, lambda c: (c.disc(0, 0, 6., 1.), c.spark(0, 0, 13, 1.05))))
+ico('SUN_EMBRACE', 'sol', G('sol', lambda c: c.glow(0, -3, 32, 1, .7), 1.6), S('sol', lambda c: (rays(c, 0, -5, 10, 7.4, 12.6, .24, .7, .1), sundisc(c, 0, -5, 7.6, 1.))), S('rose' if 'rose' in LAD else ['7a4028', 'a8603c', 'd08a5c', 'ecb488', 'ffd8b4', 'fff2e0'], lambda c: ([c.trail([(sg * (17 - 2 * u), 1 + 9 * u) if u < .6 else (sg * (15.8 - 18 * (u - .6)), 6.4 + 21 * (u - .6)) for u in np.linspace(0, 1, 9)], 4.6, 5.4, .6, .7) for sg in (1, -1)], c.poly([(-10, 12), (10, 12), (7, 19), (-7, 19)], .5))), T_(HOT, lambda c: c.disc(-2, -7, 2.6, 1.)))
+def _burstsun(c): blast_(c); 
+def blast_(c): u, w = c.grid(); r = np.hypot(u, w); a = np.arctan2(w, u) / TAU; n = nz(a * 4 + .2, r / 40.); R = 14 + 5 * np.sin(a * TAU * 7 + 4 * n); c.field(np.where(r < R, np.clip(.30 + .5 * n + .7 * (1 - r / 16), .16, 1.), 0))
+ico('SUNBURST', 'sol', G('sol', lambda c: c.glow(0, 0, 33, 1, .6), 1.7), S('sol', _burstsun), T_(HOT, lambda c: (c.disc(0, 0, 5.2, 1.), spk(c, ((-13, -14, 4.4), (15, -9, 3.6), (9, 15, 4.)))))) 
+ico('SUNSPOT', 'sol', G('sol', lambda c: (c.glow(0, 0, 31, 1, .7),), 1.6), S('sol', lambda c: (rays(c, 0, 0, 12, 11, 18.6, .19, .7), c.disc(0, 0, 13, .66), c.ring(12.4, 1.8, 1.))), S(DARK, lambda c: (c.disc(0, 0, 9.6, .28), c.disc(-2, -2.4, 5, .5))), T_(HOT, lambda c: c.ring(9.4, .9, .9, 2.6, 5.2)))
+ico('HIGH_NOON', 'sol', G('sol', lambda c: (c.glow(0, -5, 34, 1, .7), [c.poly([(x * .5, 2), (x * 1.5 - 3, 20), (x * 1.5 + 3, 20)], .55) for x in (-10, 0, 10)]), 1.7), S('sol', lambda c: (rays(c, 0, -5, 12, 9, 14.6, .22, .72, .1), sundisc(c, 0, -5, 9.6, 1.))), S(DARK, lambda c: c.poly([(-19, 19), (-19, 14.6), (-8, 12.6), (6, 13.6), (19, 12), (19, 19)], .5)), T_(HOT, lambda c: c.disc(-2.6, -7.6, 3.2, 1.)))
+ico('PROMINENCE', 'sol', G('sol', lambda c: c.glow(0, 0, 33, 1, .6), 1.6), S('sol', lambda c: ([c.trail([(k * 19 * math.cos(j * TAU / 8 + .12 * math.sin(k * 6 + j)), k * 19 * math.sin(j * TAU / 8 + .12 * math.sin(k * 6 + j))) for k in np.linspace(.2, 1, 8)], 4.6, 1., .86, .5) for j in range(8)], c.disc(0, 0, 6.4, .8))), T_(HOT, lambda c: (c.disc(0, 0, 3.8, 1.), [c.trail([(k * 13 * math.cos(j * TAU / 8), k * 13 * math.sin(j * TAU / 8)) for k in (.3, .6, 1.)], 1.5, .5, 1., .8) for j in range(8)])))
+ico('SECOND_SUN', 'sol', G('sol', lambda c: (c.glow(3, 4, 30, 1, .7), c.at(3, 15, 0, 1, .34), c.ring(15, 1.5, .8), c.at()), 1.7), S('sol', lambda c: (rays(c, -11, -11, 8, 4.4, 8, .28, .62), sundisc(c, -11, -11, 4.6, .8), rays(c, 4, 3, 12, 10, 15.6, .2, .72, .1), sundisc(c, 4, 3, 10.4, 1.))), T_(HOT, lambda c: (c.disc(1, 0, 3.4, 1.), c.disc(-12, -12, 1.4, 1.))))
+# ── 배틀메이지
+SKIN = ['5c2c1c', '8c4c30', 'c07c54', 'e4a87c', 'fad0a8', 'fff0dc']
+LV = dict(zip('123456', (.20, .34, .50, .64, .80, 1.)))
+def grid_(e, x, y, rows):
+    """한 글자 = 도트 하나 (1 어두움 ~ 6 밝음). (x, y)가 왼쪽 위"""
+    for r, row in enumerate(rows): [e.poly([(x + 2 * k, y + 2 * r), (x + 2 * k + 2, y + 2 * r), (x + 2 * k + 2, y + 2 * r + 2), (x + 2 * k, y + 2 * r + 2)], LV[ch]) for k, ch in enumerate(row) if ch in LV]
+FIST = ['.66.66.55.', '6616615514', '6516515414', '5515414313', '4414313313', '6555544212', '5555443322', '.44433322.', '.33332222.', '.33332222.']
+FISTS = ['6.6.55', '615141', '514131', '555422', '444322', '.3322.']
+ico('MANA_STRIKE', 'battle', G('battle', lambda c: (c.glow(2, -2, 32, 1, .7), [c.poly([pol_(2, -2, 19 - 3 * (j % 2), j * TAU / 11), pol_(2, -2, 8, j * TAU / 11 + .16), pol_(2, -2, 8, j * TAU / 11 - .16)], .8) for j in range(11)]), 1.8), S(SKIN, lambda c: grid_(c, -10, -9, FIST)), T_(WHT, lambda c: spk(c, ((12, -13, 6), (-13, -10, 3.6)))))
+def _runner(c): c.disc(7, -11, 3.8, 0.82); c.poly([(5, -7), (10, -7), (5, 5), (-1, 4)], 0.82); c.line([(8, -5), (15, -1), (18, -5)], 2.6, 0.76); c.line([(3, 4), (9, 8), (7, 16)], 2.8, 0.73); c.line([(1, 4), (-5, 9), (-12, 9)], 2.8, 0.66); c.line([(5, -4), (-3, -2)], 2.4, 0.66)
+ico('FLASH_DASH', 'battle', G('battle', lambda c: (c.glow(3, 0, 30, 1, .8), [c.trail([(4 - 23 * u, y) for u in np.linspace(0, 1, 6)], 2.4, .5, .85, .3) for y in (-12, -4, 4, 13)]), 1.8), S(['3c0c20', '64183a', '96284f', 'd04878', 'f890b0', 'ffe0ea'], _runner), T_(WHT, lambda c: spk(c, ((17, -10, 5),))))
+def _flamebody(c): man(c, 0, 5, .98, .34)
+ico('BATTLE_TRANCE', 'battle', G('battle', lambda c: (c.glow(0, 0, 32, 1, .7), [flame(c, x, 18, h, 6, sw, .9) for x, h, sw in ((-9, 30, -3), (0, 37, 1), (9, 30, 4))]), 1.7), S('void', _flamebody), T_(WHT, lambda c: (c.disc(-1.6, -5.4, .9, 1.1), c.disc(1.6, -5.4, .9, 1.1), spk(c, ((-13, -8, 3.6), (13, -13, 4.4))))))
+ico('ARCANE_WHIRL', 'battle', G('battle', lambda c: c.glow(0, 0, 31, 1, .7), 1.6), S('battle', lambda c: [c.moon(17.6, 8.6, a, a + 2.7, 1.) for a in (.3, .3 + math.pi)]), *swd(9, -9, -math.pi / 4, 17, 2.4, 5), T_(WHT, lambda c: spk(c, ((-14, 12, 4.4),))))
+ico('RISING_BLOW', 'battle', G('battle', lambda c: (c.glow(0, 0, 31, 1, .7), [c.trail([(x, 17 - 30 * u) for u in np.linspace(0, 1, 6)][::-1], 1., 2.4, .9, .4) for x in (-13, -7, 7, 13)]), 1.8), S('battle', lambda c: c.poly([(0, -19), (10, -8), (5, -8), (5, 0), (-5, 0), (-5, -8), (-10, -8)], .74)), S(SKIN, lambda c: grid_(c, -10, 0, FIST)), T_(WHT, lambda c: (c.line([(-1, -15), (-6, -9.6)], 1.2, 1.),)))
+ico('MANA_MAIL', 'battle', G('battle', lambda c: (c.glow(0, 0, 31, 1, .7),), 1.6), S('battle', lambda c: (c.poly([(0, -17), (13, -11), (11, 7), (0, 18), (-11, 7), (-13, -11)], .40), c.poly([(0, -13), (9.4, -8.4), (8, 5), (0, 13), (-8, 5), (-9.4, -8.4)], .62), c.poly([(0, -13), (0, 13), (-8, 5), (-9.4, -8.4)], .82))), T_(WHT, lambda c: (c.line([(-7, -8.4), (0, -11.8), (7, -8.4)], 1.1, 1.), c.star(0, -.6, 5.4, 1., 0, 4, .4))))
+ico('METEOR_DIVE', 'battle', G('battle', lambda c: (c.glow(-3, 6, 31, 1, .7), [c.trail([(-3 + x * .5 + (19 + x * .2) * u, 5 + x * .4 - 23 * u) for u in np.linspace(0, 1, 8)], 5., .8, .85, .3) for x in (-7, 0, 7)]), 1.8), S(['3c0c20', '64183a', '96284f', 'd04878', 'f890b0', 'ffe0ea'], lambda c: (c.disc(3, -5, 3.6, .84), c.poly([(0, -3), (6, -1), (0, 9), (-5, 6)], .84), c.line([(-3, 7), (-9, 12)], 3., .76), c.line([(0, 8), (-3, 14)], 2.8, .68), c.line([(5, 0), (11, -3)], 2.4, .74))), S('battle', lambda c: [c.poly([(-6, 14), pol_(-6, 14, 13 - 3 * (j % 2), a + .1), pol_(-6, 14, 15 - 3 * (j % 2), a), pol_(-6, 14, 13 - 3 * (j % 2), a - .1)], .74) for j, a in enumerate(np.linspace(-2.9, -.2, 6))]), T_(WHT, lambda c: spk(c, ((-6, 14, 7.4),))))
+ico('MANA_FLURRY', 'battle', G('battle', lambda c: (c.glow(0, 0, 32, 1, .7), [c.trail([(x - 13 * u, y + 5 * u) for u in np.linspace(0, 1, 5)], 3., .6, .8, .3) for x, y in ((8, -9), (12, 1), (6, 10))]), 1.8), S(SKIN, lambda c: (grid_(c, 0, -18, FISTS), grid_(c, 6, -4, FISTS), grid_(c, -12, 0, FISTS))), T_(WHT, lambda c: spk(c, ((14, -14, 5), (-13, -10, 4.4), (17, 13, 3.6)))))
 # MageSpell 차례: 무색 넷 → 학파마다 처음 넷 → 학파마다 상급 넷 (위에는 학파마다 여덟씩 적어 둠)
-ICON = ICON[:4] + [ICON[4 + 8 * k + j] for k in range(8) for j in range(4)] + [ICON[4 + 8 * k + j] for k in range(8) for j in range(4, 8)] + ICON[68:]     # 수류학파는 표 끝에 여덟
+ICON = ICON[:4] + [ICON[4 + 8 * k + j] for k in range(8) for j in range(4)] + [ICON[4 + 8 * k + j] for k in range(8) for j in range(4, 8)] + ICON[68:]     # 수류학파부터는 표 끝에 여덟씩
 def sheet():
-    o = np.zeros((320, 200, 4), np.uint8)
+    o = np.zeros((400, 200, 4), np.uint8)
     for j, (n, s, L) in enumerate(ICON):
-        a = draw(s, L); y, x = j // 10 * 20, j % 10 * 20; o[y:y + 20, x:x + 20] = over(tile(s, j), a); o[160 + y:180 + y, x:x + 20] = a
+        a = draw(s, L); y, x = j // 10 * 20, j % 10 * 20; o[y:y + 20, x:x + 20] = over(tile(s, j), a); o[200 + y:220 + y, x:x + 20] = a
     return o
 if __name__ == '__main__':
     o = sheet(); im = Image.fromarray(o); print(len(ICON))
     if 'write' in sys.argv: im.save(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../../core/src/main/assets/interfaces/mage_spells.png'))
     for a in sys.argv[1:]:
         if a.endswith('.png'):
-            K = 9; W = Image.new('RGBA', (8 * 21 * K, 11 * 21 * K), (58, 60, 66, 255)); R_ = [list(range(4))] + [list(range(4 + 4 * k, 8 + 4 * k)) + list(range(36 + 4 * k, 40 + 4 * k)) for k in range(8)] + [list(range(68, 76))]
+            K = 9; W = Image.new('RGBA', (8 * 21 * K, 14 * 21 * K), (58, 60, 66, 255)); R_ = [list(range(4))] + [list(range(4 + 4 * k, 8 + 4 * k)) + list(range(36 + 4 * k, 40 + 4 * k)) for k in range(8)] + [list(range(68 + 8 * k, 76 + 8 * k)) for k in range(4)]
             for r, l in enumerate(R_):
                 for q, j in enumerate(l): t = im.crop((j % 10 * 20, j // 10 * 20, j % 10 * 20 + 20, j // 10 * 20 + 20)).resize((20 * K, 20 * K), 0); W.paste(t, (q * 21 * K, r * 21 * K))
             W.save(a)

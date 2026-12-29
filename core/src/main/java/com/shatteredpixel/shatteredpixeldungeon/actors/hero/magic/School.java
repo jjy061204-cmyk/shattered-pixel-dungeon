@@ -25,7 +25,11 @@ public enum School {
 	WIND ( HeroSubClass.WIND_SCHOOL,  0x9CDCCE ),
 	STAR ( HeroSubClass.STAR_SCHOOL,  0x8CA6FF ),
 	ECLIPSE( HeroSubClass.ECLIPSE_SCHOOL, 0xBC6CF8 ),
-	WATER( HeroSubClass.WATER_SCHOOL, 0x40BCD8 );        //수류학파 (12-26, 사용자 요청)
+	WATER( HeroSubClass.WATER_SCHOOL, 0x40BCD8 ),        //수류학파 (12-26, 사용자 요청)
+	//12-29, 사용자 요청: 월광학파(MageMoon)·태양학파(MageSun)·배틀메이지(MageBattle)
+	MOON ( HeroSubClass.MOON_SCHOOL,   0xDCE2F8 ),
+	SUN  ( HeroSubClass.SUN_SCHOOL,    0xFFC83C ),
+	BATTLE( HeroSubClass.BATTLE_MAGE,  0xFF7CA4 );
 
 	public final HeroSubClass sub;
 	public final int color;

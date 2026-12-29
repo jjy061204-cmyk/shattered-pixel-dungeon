@@ -67,7 +67,11 @@ public class Guard extends Mob {
 		return Random.NormalIntRange(4, 12);
 	}
 
+	//모드: 사슬 그림이 끝나기를 기다리는지. 보이지 않는 곳에서 끌어온 상대가 시야에 들어오면 그림이 없는데도 기다려 게임이 멈추었음
+	private boolean chaining = false;
+
 	private boolean chain(int target){
+		chaining = false;
 		if (chainsUsed || enemy.properties().contains(Property.IMMOVABLE))
 			return false;
 
@@ -95,6 +99,7 @@ public class Guard extends Mob {
 				this.target = newPos;
 
 				if (sprite.visible || enemy.sprite.visible) {
+					chaining = true;
 					yell(Messages.get(this, "scorpion"));
 					new Item().throwSound();
 					Sample.INSTANCE.play(Assets.Sounds.CHAINS);
@@ -182,7 +187,7 @@ public class Guard extends Mob {
 					&& !canAttack( enemy )
 					&& Dungeon.level.distance( pos, enemy.pos ) < 5
 					&& chain(enemy.pos)){
-				return !(sprite.visible || enemy.sprite.visible);
+				return !chaining;
 			} else {
 				return super.act( enemyInFOV, justAlerted );
 			}

@@ -93,6 +93,7 @@ public abstract class Champion extends Mob implements ChampionStrike.Struck, Cit
 	protected int slip = 0;       //자리를 옮기는 기술을 다시 쓰기까지 (붙은 영웅이 때릴 틈)
 	protected int anchor = -1;    //박자가 이어지는 동안 기준이 되는 칸
 	private boolean stepped = false;
+	private boolean breath = false;   //겨눈 기술이 막 터진 순간 (이때는 평타를 치지 않음 — 비켜 피한 영웅이 같은 때에 맞지 않게, 12-29)
 
 	public boolean second(){ return second; }
 
@@ -196,6 +197,14 @@ public abstract class Champion extends Mob implements ChampionStrike.Struck, Cit
 					w[m] = 0;
 				}
 			}
+			if (breath){
+				breath = false;
+				if (!friend){
+					sprite.turnTo( pos, enemy.pos );
+					spend( TICK );
+					return true;
+				}
+			}
 			if (ranged()){
 				int d = Dungeon.level.distance( pos, enemy.pos );
 				if (d <= 2 && !stepped && !rooted && Random.Int( 2 ) == 0 && retreat()){
@@ -236,6 +245,7 @@ public abstract class Champion extends Mob implements ChampionStrike.Struck, Cit
 	protected ChampionStrike aim( ChampionStrike.Style style, Collection<Integer> cells, int min, int max, float extra ){
 		ChampionStrike s = ChampionStrike.aim( this, style, cells, min, max, extra );
 		spend( ChampionStrike.delay( this ) + extra );
+		breath = true;
 		if (enemy != null && sprite != null) sprite.turnTo( pos, enemy.pos );
 		return s;
 	}

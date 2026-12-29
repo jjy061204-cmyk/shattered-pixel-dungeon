@@ -114,7 +114,7 @@ public class ChampionStrike extends FlavourBuff {
 	private boolean herd = false;           //주인의 동료들이 길을 따라 달려 지나감 (PhantomHost)
 
 	//그림을 놓는 법: 몸 높이 / 바닥 / 바닥에 깖 / 겨눈 쪽으로 돌림 / 휘두름 / 길을 따라 이음
-	public enum Way { MIDDLE, FLOOR, LAY, TURN, ARC, STREAK }
+	public enum Way { MIDDLE, FLOOR, LAY, TURN, ARC, STREAK, FLY }
 
 	//영웅이 한 번 움직일 수 있을 때까지의 시간
 	public static float fairDelay(){
@@ -487,6 +487,7 @@ public class ChampionStrike extends FlavourBuff {
 			case TURN:   new SheetFX( fx ).at( a ).turn( dir ).show(); break;
 			case ARC:    new SheetFX( fx ).at( a ).turn( dir, left ).show(); break;
 			case STREAK: MageFX.streak( fx, a, b, Math.max( 14, fx.w * 0.45f ), 0, 0.02f ); break;
+			case FLY:    MageFX.fly( fx, a, b, 300f, style.color, null ); break;
 		}
 		if (herd && target instanceof PhantomHost){
 			PhantomRun run = ((PhantomHost) target).phantom();

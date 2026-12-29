@@ -222,8 +222,16 @@ public class BossEcho extends Mob implements ChampionStrike.Struck {
 				return true;
 			}
 		}
+		//막 터뜨린 참에는 바로 때리지 않음 (피한 자리가 곁이어도)
+		if (breath){
+			breath = false;
+			spend( TICK );
+			return true;
+		}
 		return super.act();
 	}
+
+	private boolean breath = false;
 
 	private ChampionStrike strike( ChampionStrike.Style style, ArrayList<Integer> cells, int min, int max ){
 		ChampionStrike st = ChampionStrike.aim( this, style, cells, min, max, 0 );
@@ -317,6 +325,7 @@ public class BossEcho extends Mob implements ChampionStrike.Struck {
 	//겨눈 공격이 터지는 순간
 	@Override
 	public void onStrike( boolean hit, int from ){
+		breath = true;
 		if (hit) Statistics.qualifiedForBossChallengeBadge = false;
 		if (kind == Kind.HALLS && gaze != -1 && sprite != null && sprite.parent != null){
 			sprite.parent.add( new Beam.DeathRay( sprite.center(), DungeonTilemap.raisedTileCenterToWorld( gaze ) ) );

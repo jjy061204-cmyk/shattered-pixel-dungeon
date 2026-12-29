@@ -140,6 +140,8 @@ public class Mana extends Buff implements ActionIndicator.Action {
 			if (current() != before) ActionIndicator.refresh();
 		}
 		mana = Math.min( mana, max );
+		//월광학파: 달의 위상은 언제나 떠 있음
+		com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageMoon.of( hero );
 		checkButton();
 		spend( TICK );
 		return true;

@@ -36,7 +36,7 @@ public class MageFX {
 	public static PointF floor( int cell ){ return DungeonTilemap.tileCenterToWorld( cell ); }
 
 	// ── 미리 읽기: 처음 쓰는 마법마다 그림 파일을 읽느라 화면이 멈칫하던 것을 막음 (층에 들어설 때·학파가 바뀔 때, 뒤에서 하나씩)
-	private static final String[] LETTER = { "a_", "f_", "i_", "s_", "e_", "t_", "w_", "c_", "d_", "q_" };   //차례 = row()
+	private static final String[] LETTER = { "a_", "f_", "i_", "s_", "e_", "t_", "w_", "c_", "d_", "q_", "m_", "o_", "b_" };   //차례 = row()
 
 	public static void preload( final School school ){
 		final java.util.ArrayList<String> files = new java.util.ArrayList<>();

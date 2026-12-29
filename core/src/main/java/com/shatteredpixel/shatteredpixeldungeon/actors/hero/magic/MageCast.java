@@ -98,6 +98,8 @@ public class MageCast {
 			case STAR:    return new ElementalDamage.Star();
 			case ECLIPSE: return new ElementalDamage.Dark();
 			case WATER:   return new ElementalDamage.Water();
+			case MOON:    return new ElementalDamage.Moon();
+			case SUN:     return new ElementalDamage.Sun();
 			default:      return new ElementalDamage.Mana();
 		}
 	}
@@ -140,6 +142,9 @@ public class MageCast {
 		//별자리를 쓰는 마법: 떠 있는 별이 있어야 함
 		if (s == MageSpell.STAR_LINK && Constellation.of( hero ).size() < 2) return "few_stars";
 		if ((s == MageSpell.STAR_VEIL || s == MageSpell.SUPERNOVA || s == MageSpell.STAR_VOLLEY) && Constellation.of( hero ).isEmpty()) return "no_star";
+		if (s == MageSpell.SUN_EMBRACE && MageSun.Sunlet.size( hero ) == 0) return "no_sun";
+		String b = MageBattle.blocked( hero, s );
+		if (b != null) return b;
 		return null;
 	}
 
@@ -247,6 +252,10 @@ public class MageCast {
 					GLog.w( Messages.get( MageCast.class, "bad_enemy", range ) );
 					return -1;
 				}
+				if (s == MageSpell.FLASH_DASH && MageBattle.landing( hero, cell ) == -1){
+					GLog.w( Messages.get( MageCast.class, "bad_dash" ) );
+					return -1;
+				}
 				return cell;
 			}
 			case AREA:
@@ -279,6 +288,9 @@ public class MageCast {
 		hero.busy();
 		MagusTalents.onCast( hero, s );
 		MageArts.onCast( hero, s );
+		MageMoon.onCast( hero, s );
+		MageSun.onCast( hero, s );
+		MageBattle.onCast( hero, s );
 		if (s.school == School.WIND && s != MageSpell.WIND_WALK){
 			//폭풍학파의 고유 효과: 순풍
 			Buff.prolong( hero, Haste.class, 2f * MagusTalents.schoolMult( hero ) );
@@ -287,7 +299,8 @@ public class MageCast {
 			//대지학파의 고유 효과: 대지의 가호
 			shield( hero, Math.round( (3 + lvl( hero ) / 2f) * MagusTalents.schoolMult( hero ) ) );
 		}
-		if (cell != hero.pos){
+		if (cell != hero.pos && MageBattle.swings( s )) hero.sprite.swing( cell );
+		else if (cell != hero.pos){
 			hero.sprite.zap( cell );
 			MageFX.cast( hero.sprite, cell, s.school );
 		} else {
@@ -297,6 +310,7 @@ public class MageCast {
 			if (s == MageSpell.JUDGMENT || s == MageSpell.BLADE_RING) circle = 0.9f;
 			if (s == MageSpell.FROST_NOVA || s == MageSpell.EARTHQUAKE || s == MageSpell.WIND_WALK || s == MageSpell.STAR_VEIL || s == MageSpell.DREAD_WHISPER || s == MageSpell.CLEANSE) circle = 0;
 			if (s.advanced()) circle = MageArts.circle( s );
+			if (s.school == School.MOON || s.school == School.SUN || s.school == School.BATTLE) circle = s == MageSpell.SILVER_MIRROR || s == MageSpell.MOON_SONATA ? 0.5f : 0;
 			MageFX.circle( hero.sprite, s.school, circle );
 		}
 		Sample.INSTANCE.play( Assets.Sounds.ZAP, 0.9f, s.school == null ? 1.1f : 0.95f );
@@ -341,11 +355,18 @@ public class MageCast {
 			case SURGE:        wave( hero, cell, s, 1, 2, FxSheet.Q_WAVE, 170f ); break;
 			case CLEANSE:      cleanse( hero ); break;
 			case TIDAL_WAVE:   wave( hero, cell, s, 2, 4, FxSheet.Q_TIDAL, 200f ); break;
-			default:           MageArts.cast( hero, s, cell ); break;
+			default:
+				if (s.school == School.MOON) MageMoon.cast( hero, s, cell );
+				else if (s.school == School.SUN) MageSun.cast( hero, s, cell );
+				else if (s.school == School.BATTLE) MageBattle.cast( hero, s, cell );
+				else MageArts.cast( hero, s, cell );
+				break;
 		}
 	}
 
 	static void done( Hero hero ){
+		MageMoon.onDone( hero );
+		MageBattle.onDone( hero );
 		hero.spendAndNext( 1f );
 	}
 
@@ -379,6 +400,10 @@ public class MageCast {
 		//성좌의 탑은 떠 있는 별마다, 월식 결사는 적에게 걸린 해로운 효과마다 (월식은 두 배)
 		if (sc == School.STAR) dmg *= 1f + STAR_BONUS * Constellation.of( hero ).size() * MagusTalents.schoolMult( hero );
 		if (sc == School.ECLIPSE) dmg *= 1f + CURSE_BONUS * curses( ch ) * MagusTalents.schoolMult( hero ) * (s == MageSpell.ECLIPSE ? 2f : 1f);
+		//월광학파는 보름달에 시전한 마법과 잠든 적에게, 태양학파는 언데드와 악마에게
+		dmg *= MageMoon.damageMult( hero, s );
+		if (sc == School.MOON && MageMoon.asleep( ch )) dmg *= MageMoon.SLEEP_MULT;
+		if (sc == School.SUN && MageSun.unholy( ch )) dmg *= 1f + own;
 		int d = Math.max( 1, Math.round( dmg ) );
 		if (sc == School.STEEL) d = Math.max( 0, d - ch.drRoll() / (s == MageSpell.BLADE_VOLLEY || s == MageSpell.GREATSWORD ? 2 : 1) );
 		boolean was = ch.isAlive();
@@ -1016,6 +1041,7 @@ public class MageCast {
 
 	//Hero.damage: 강철 피부
 	public static int reduceDamage( Hero hero, int dmg ){
+		dmg = MageBattle.reduceDamage( hero, dmg );
 		return dmg > 0 && hero.buff( SteelSkin.class ) != null ? Math.max( 1, Math.round( dmg * (1f - SteelSkin.REDUCTION) ) ) : dmg;
 	}
 

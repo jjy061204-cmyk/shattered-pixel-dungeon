@@ -60,7 +60,17 @@ def motif(c, s, r, g, b, t):
         for j in range(3): q = (t * 1.3 + j / 3) % 1; c.ring(r * .92 * q * g, 1.1 * (1 - q) + .5, b * .8 * math.sin(math.pi * min(1, q + .15)))
         for i in range(3):
             a = -math.pi / 2 + i * TAU / 3; x, y = pol(r * .66, a); c.poly([(x, y - 6.4 * g), (x + 3.4 * g, y + .6), (x + 2.2 * g, y + 3.6 * g), (x - 2.2 * g, y + 3.6 * g), (x - 3.4 * g, y + .6)], b * .95); P = [pol(r * (.98 + .07 * math.sin(v * 9)), a + math.pi / 3 + (v - .5) * 1.5) for v in np.linspace(0, g, 16)]; len(P) > 1 and c.line(P, 1.2, b * .85)
-DIR = dict(arcane=1, fire=1, ice=.5, storm=-1.6, earth=.35, steel=.8, wind=-2., star=.6, eclipse=-.8, water=1.2); NUM = dict(arcane=16, fire=15, ice=18, storm=14, earth=16, steel=16, wind=12, star=16, eclipse=12, water=14)
+    elif s == 'luna':                                                     # 큰 초승달과 네 갈래 별 셋, 바깥을 도는 달무리
+        k = clamp(g * 1.2); m = r * .66; P = [(m * math.cos(v) * k, m * math.sin(v) * k) for v in np.linspace(.75, TAU - .75, 22)] + [(m * .34 * k + m * .78 * math.cos(v) * k, m * .78 * math.sin(v) * k) for v in np.linspace(TAU - 1.05, 1.05, 18)]; c.poly(P, b * .82); c.line(P[:22], .8, b); c.ring(r * .86, .6, b * .5 * g)
+        for i in range(3): a = -.62 + .62 * i; c.spark(*pol(r * (.62 if i != 1 else .4), a), (4.4 if i == 1 else 3.) * g, b, 0, .2)
+    elif s == 'sol':                                                      # 해: 둥근 해와 길고 짧은 햇살 열둘
+        c.disc(0, 0, r * .30 * g, b * .95); c.ring(r * .40, .8, b * .7 * g)
+        for j in range(12): a = j * TAU / 12 + t * .8; L = r * (.98 if j % 2 == 0 else .70) * g; c.poly([pol(r * .46, a - .15), pol(L, a), pol(r * .46, a + .15)], b * (.8 if j % 2 == 0 else .6)) if L > r * .47 else None
+    elif s == 'battle':                                                   # 마름모 안에서 엇갈린 두 칼
+        drawn(c, ngon(4, r), .9, b * .7, g); drawn(c, ngon(4, r * .72, -math.pi / 4), .7, b * .45, g)
+        for sg in (1, -1):
+            a = -math.pi / 2 + sg * .72; T = lambda u, v: (u * math.cos(a) - v * math.sin(a), u * math.sin(a) + v * math.cos(a)); L = r * .74 * g; c.poly([T(L, 0), T(L * .8, 1.9), T(-r * .34, 1.9), T(-r * .34, -1.9), T(L * .8, -1.9)], b * .85); c.line([T(-r * .36, -4.4), T(-r * .36, 4.4)], 1.1, b); c.line([T(-r * .36, 0), T(-r * .6, 0)], 1.1, b * .8)
+DIR = dict(luna=.5, sol=.9, battle=-1., arcane=1, fire=1, ice=.5, storm=-1.6, earth=.35, steel=.8, wind=-2., star=.6, eclipse=-.8, water=1.2); NUM = dict(luna=12, sol=12, battle=16, arcane=16, fire=15, ice=18, storm=14, earth=16, steel=16, wind=12, star=16, eclipse=12, water=14)
 def circle(c, s, R, t, b=1., still=False, seed=0):
     """t 0~1: 그어짐 .38 → 머묾 → .62부터 흩어짐. still이면 흩어지지 않음(자리에 남는 마법)"""
     g = 1 if still else ease(t / .38, 1.6); f = 1 if still else 1 - clamp((t - .62) / .38); B = b * f ** .65; R = R * (1 + .07 * (1 - f)); w = DIR[s] * t * 1.1; band = 9. if R > 30 else 6.5; n = (NUM[s] - 4 if R < 60 else NUM[s] + 6) if R > 30 else 8; r1 = R - band
@@ -68,7 +78,7 @@ def circle(c, s, R, t, b=1., still=False, seed=0):
     c.ring(R, 1.1, B * .9, w, w + TAU * g); (R > 60) and c.ring(R - 3.4, .5, B * .42, -w, -w + TAU * g); c.ring(r1, .8, B * .7, -w, -w + TAU * g)
     for i in range(n):
         if i / n <= g: a = w * .8 + i * TAU / n; new = clamp(1 - (g - i / n) * 4) if g < 1 else 0; glyph(c, i * 3 + seed + len(s), *pol(R - band * .56, a), 2.6 if R < 60 else 3., a + math.pi / 2, B * (.72 + .28 * new), .7)
-    x, y, r, sx, sy = c.T; c.T = (x, y, r + (-w * .7 if s not in ('fire', 'storm', 'eclipse') else 0), sx, sy); motif(c, s, r1 - 1.5, g if still else clamp(g * 1.25 - .2), B, t); c.T = (x, y, r, sx, sy)
+    x, y, r, sx, sy = c.T; c.T = (x, y, r + (-w * .7 if s not in ('fire', 'storm', 'eclipse', 'luna', 'battle') else 0), sx, sy); motif(c, s, r1 - 1.5, g if still else clamp(g * 1.25 - .2), B, t); c.T = (x, y, r, sx, sy)
     if not still and t > .55: burst(c, (t - .55) / .45, 14, R * .8, R * 1.18, 2., .7, .9 * b, 3, .4, kind='disc')
 def standing(c, s, R, t):
     """손 앞에 선 납작한 마법진: 두 고리와 눈금만 (영혼의 마법궁의 마법진처럼)"""

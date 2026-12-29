@@ -17,8 +17,10 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Barrier;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Bleeding;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Cripple;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Daze;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Invisibility;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Posture;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Swordsmanship;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Vulnerable;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
@@ -67,12 +69,16 @@ public enum SwordArt {
 	//서부 쌍검술
 	SCISSOR_CUT ( SwordStyle.TWIN, 2, Aim.FOE ),
 	BLADE_THROW ( SwordStyle.TWIN, 3, Aim.THROW ),
-	WHIRL_CUT   ( SwordStyle.TWIN, 5, Aim.NONE );
+	WHIRL_CUT   ( SwordStyle.TWIN, 5, Aim.NONE ),
+	//변경 중검술
+	EARTH_SPLIT ( SwordStyle.HEAVY, 2, Aim.FOE ),
+	GREAT_SWEEP ( SwordStyle.HEAVY, 3, Aim.NONE ),
+	WALL_BREAKER( SwordStyle.HEAVY, 5, Aim.FOE );
 
 	//FOE 닿는 적 하나 · LEAP 몇 타일 안의 적에게 파고듦 · DASH 곧은 길의 빈 자리 · THROW 곧은 길로 던져 닿는 적 · NONE 고르지 않음
 	public enum Aim { FOE, LEAP, DASH, THROW, NONE }
 
-	public static final int ICON_BASE = 224, TWIN_ICONS = 188;
+	public static final int ICON_BASE = 224, TWIN_ICONS = 188, HEAVY_ICONS = 195;
 
 	public final SwordStyle style;
 	public final int cost;
@@ -84,7 +90,7 @@ public enum SwordArt {
 		this.aim = aim;
 	}
 
-	public int icon(){ return style == SwordStyle.TWIN ? TWIN_ICONS + ordinal() - SCISSOR_CUT.ordinal() : ICON_BASE + ordinal(); }
+	public int icon(){ return style == SwordStyle.HEAVY ? HEAVY_ICONS + ordinal() - EARTH_SPLIT.ordinal() : style == SwordStyle.TWIN ? TWIN_ICONS + ordinal() - SCISSOR_CUT.ordinal() : ICON_BASE + ordinal(); }
 
 	public String title(){ return Messages.get( SwordArt.class, name().toLowerCase() ); }
 
@@ -178,7 +184,7 @@ public enum SwordArt {
 				return;
 			}
 		}
-		if (this == WHIRL_CUT && around( hero ).isEmpty()){
+		if ((this == WHIRL_CUT || this == GREAT_SWEEP) && around( hero ).isEmpty()){
 			GLog.w( Messages.get( SwordArt.class, "no_foe" ) );
 			return;
 		}
@@ -234,6 +240,32 @@ public enum SwordArt {
 			} } ); break;
 			case BLADE_THROW: hurl( hero, s, foe ); break;
 			case WHIRL_CUT:   whirl( hero, s ); break;
+			case EARTH_SPLIT: {
+				final ArrayList<Integer> run = beyond( hero, foe, 3 );
+				swing( hero, s, foe, 1.2f, true, 1, new Hit(){ public void on( Char e ){
+					if (e.isAlive()) Buff.prolong( e, Cripple.class, 3f );
+					SwordStyleFX.rift( foe.pos, run );
+					for (int c : run){
+						Char o = Actor.findChar( c );
+						if (!foe( o ) || o == foe) continue;
+						if (hero.attack( o, 0.8f, 0, Char.INFINITE_ACCURACY )) KnightTalents.onArtHit( hero, o );
+						if (o.isAlive()) Buff.prolong( o, Cripple.class, 3f );
+					}
+				} } );
+				break;
+			}
+			case GREAT_SWEEP: sweep( hero, s ); break;
+			case WALL_BREAKER: {
+				final boolean open = foe.buff( Posture.Toppled.class ) != null;
+				swing( hero, s, foe, open ? 3f : 2f, true, 1, new Hit(){ public void on( Char e ){
+					Posture.shake( hero, e, Posture.FULL );
+					for (int i : PathFinder.NEIGHBOURS8){
+						Char o = Actor.findChar( foe.pos + i );
+						if (foe( o ) && o != foe && hero.attack( o, 0.6f, 0, Char.INFINITE_ACCURACY )) KnightTalents.onArtHit( hero, o );
+					}
+				} } );
+				break;
+			}
 			case RETRIBUTION: swing( hero, s, foe, 1f + 0.3f * s.takeGrudge(), true, 1, null ); break;
 			case BULWARK:
 				Buff.affect( hero, Swordsmanship.Bulwark.class, KnightTalents.bulwarkTurns( hero ) );
@@ -288,6 +320,8 @@ public enum SwordArt {
 			case VOID_CUT:    SwordStyleFX.voidCut( hero, e ); break;
 			case RETRIBUTION: SwordStyleFX.royal( hero, e, 0, 1.3f, true, true ); break;
 			case SCISSOR_CUT: SwordStyleFX.scissor( hero, e ); break;
+			case EARTH_SPLIT: SwordStyleFX.heavy( hero, e, 0, 1f, true ); break;
+			case WALL_BREAKER: SwordStyleFX.breaker( hero, e ); break;
 			default: break;
 		}
 	}
@@ -339,6 +373,42 @@ public enum SwordArt {
 				if (hero.attack( e, 0.4f, 0, 2f )) KnightTalents.onArtHit( hero, e );
 				s.art = false;
 				if (hero.isAlive()) dance( hero, s, left - 1 );
+			}
+		} );
+	}
+
+	// ── 변경 중검술
+	//적 너머로 곧게 이어지는 칸들
+	private static ArrayList<Integer> beyond( Hero hero, Char foe, int len ){
+		ArrayList<Integer> out = new ArrayList<>();
+		Ballistica b = new Ballistica( hero.pos, foe.pos, Ballistica.WONT_STOP );
+		int at = b.path.indexOf( foe.pos );
+		for (int i = at + 1; at >= 0 && i <= at + len && i < b.path.size(); i++){
+			int c = b.path.get( i );
+			if (!Dungeon.level.insideMap( c ) || Dungeon.level.solid[c]) break;
+			out.add( c );
+		}
+		return out;
+	}
+
+	//휘몰아치기: 크게 한 바퀴 휘둘러 닿는 적 모두를 밀쳐 냄
+	private void sweep( final Hero hero, final Swordsmanship s ){
+		final ArrayList<Char> near = around( hero );
+		final float delay = hero.attackDelay();
+		hero.busy();
+		hero.sprite.attack( near.get( 0 ).pos, new Callback() {
+			@Override
+			public void call(){
+				SwordStyleFX.sweep( hero, near );
+				s.art = true;
+				for (Char e : near){
+					if (e.isAlive() && hero.isAlive() && hero.attack( e, 1f, 0, Char.INFINITE_ACCURACY )){
+						KnightTalents.onArtHit( hero, e );
+						shove( hero, e );
+					}
+				}
+				s.art = false;
+				done( hero, delay );
 			}
 		} );
 	}

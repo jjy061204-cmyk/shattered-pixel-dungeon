@@ -911,6 +911,8 @@ public class Hero extends Char {
 			return true;
 		}
 
+		if (com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.knight.AuraBlade.reaches( this, enemy.pos )) return true;   //모드: 동방 발도술의 검기
+
 		KindOfWeapon wep = Dungeon.hero.belongings.attackingWeapon();
 
 		if (wep != null){
@@ -945,6 +947,8 @@ public class Hero extends Char {
 		delay /= com.shatteredpixel.shatteredpixeldungeon.actors.buffs.CoinFlip.attackSpeed( this );
 		//모드: 남부 쾌검술의 연격
 		delay /= com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Swordsmanship.attackSpeed( this );
+		//모드: 배틀메이지의 전투 몰입
+		delay /= com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageBattle.attackSpeed( this );
 
 		if (!RingOfForce.fightingUnarmed(this)) {
 			
@@ -1809,8 +1813,11 @@ public class Hero extends Char {
 		damage = com.shatteredpixel.shatteredpixeldungeon.items.BladeOil.onAttack( this, enemy, damage, wep );
 		//모드: 몰입의 반지 (같은 적을 이어서 맞힌 횟수)
 		com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfFocus.onHit( this, enemy );
-		//모드: 기사단장의 기세
+		//모드: 기사단장의 기세와 오러 블레이드
+		damage = com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Swordsmanship.onStrike( this, enemy, damage );
 		com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Swordsmanship.onHeroHit( this, enemy );
+		//모드: 배틀메이지 — 실린 마력과 마나 회수
+		com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageBattle.onHeroHit( this, enemy, wep );
 
 		switch (subClass) {
 		case SNIPER:
@@ -1855,6 +1862,9 @@ public class Hero extends Char {
 		com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.magicknight.EtherArmor.onHeroDefended( this, enemy );
 		//모드: 마도사 정전기 장막·칼날 고리
 		com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageCast.onHeroDefended( this, enemy );
+		//모드: 월광학파의 은빛 거울
+		damage = com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageMoon.onHeroDefended( this, enemy, damage );
+		if (damage < 0) return damage;
 
 
 		if (damage > 0 && subClass == HeroSubClass.BERSERKER){

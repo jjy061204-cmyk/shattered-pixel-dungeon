@@ -477,7 +477,7 @@ public enum HeroClass {
 			return com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.School.subClasses();
 		}
 		if (this == WARRIOR && com.shatteredpixel.shatteredpixeldungeon.AnotherMode.drawAnother( this )){
-			return new HeroSubClass[]{ HeroSubClass.SOUTH_SWIFT, HeroSubClass.EAST_IAI, HeroSubClass.ROYAL_GUARD, HeroSubClass.TWIN_BLADES };
+			return new HeroSubClass[]{ HeroSubClass.SOUTH_SWIFT, HeroSubClass.EAST_IAI, HeroSubClass.ROYAL_GUARD, HeroSubClass.TWIN_BLADES, HeroSubClass.HEAVY_BLADE };
 		}
 		return subClasses;
 	}
@@ -485,6 +485,12 @@ public enum HeroClass {
 	public ArmorAbility[] armorAbilities(){
 		switch (this) {
 			case WARRIOR: default:
+				//모드: 기사단장 — 공방일체 · 오의 · 오러 블레이드 (12-29, 사용자 요청)
+				if (this == WARRIOR && com.shatteredpixel.shatteredpixeldungeon.AnotherMode.drawAnother( this )){
+					return new ArmorAbility[]{new com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.knight.StanceUnity(),
+							new com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.knight.SecretArt(),
+							new com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.knight.AuraBlade()};
+				}
 				return new ArmorAbility[]{new HeroicLeap(), new Shockwave(), new Endure()};
 			case MAGE:
 				//모드: 마도사는 지팡이와 막대 대신 마나를 씀. 갑옷 능력은 마력 해방 하나로 정해져 있고, 대신 넷째 보스 뒤 상급 마법 둘을 익힘 (12-26, 사용자 요청)

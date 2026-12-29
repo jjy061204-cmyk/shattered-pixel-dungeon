@@ -92,6 +92,8 @@ public class SheetFX extends Image {
 
 	public SheetFX delay( float seconds ){ wait = seconds; return this; }
 	public SheetFX pace( float k ){ pace = k; return this; }
+	//흰 그림(오러)을 물들임
+	public SheetFX tone( int color ){ hardlight( color ); return this; }
 	public SheetFX fade( float a ){ alpha( a ); return this; }
 	public SheetFX loop(){ loop = true; return this; }
 

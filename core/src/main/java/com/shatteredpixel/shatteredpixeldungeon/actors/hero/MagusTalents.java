@@ -49,6 +49,8 @@ public class MagusTalents {
 		float c = s.school == null ? s.baseCost - pts( hero, Talent.TERSE_FORMULA ) : s.baseCost * (1f - 0.08f * pts( hero, Talent.DEFT_CASTING ));
 		//수류학파의 고유 효과: 물 위에 서 있으면 마나를 덜 씀
 		if (s.school == School.WATER && MageCast.onWater( hero )) c *= 1f - Math.min( 0.5f, MageCast.WATER_SAVE * schoolMult( hero ) );
+		//월광학파의 고유 효과: 초승달이면 마나를 덜 씀
+		c *= com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageMoon.costMult( hero );
 		return Math.max( 1, Math.round( c * ManaRelease.costMult( hero ) ) );
 	}
 

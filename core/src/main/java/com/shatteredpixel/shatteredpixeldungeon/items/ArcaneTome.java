@@ -14,6 +14,7 @@ import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Mana;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
+import com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageBattle;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageCast;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageSpell;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.School;
@@ -50,12 +51,12 @@ public class ArcaneTome extends MeleeWeapon {
 		return hero == null || hero.belongings == null ? null : hero.belongings.getItem( ArcaneTome.class );
 	}
 
-	//무기로서는 약함
+	//무기로서는 약함. 배틀메이지가 들면 마력 칼날이 섬
 	@Override
-	public int min( int lvl ){ return 1 + lvl; }
+	public int min( int lvl ){ return MageBattle.is( Dungeon.hero ) ? MageBattle.tomeMin( lvl ) : 1 + lvl; }
 
 	@Override
-	public int max( int lvl ){ return 6 + 2 * lvl; }
+	public int max( int lvl ){ return MageBattle.is( Dungeon.hero ) ? MageBattle.tomeMax( lvl ) : 6 + 2 * lvl; }
 
 	@Override
 	public ArrayList<String> actions( Hero hero ){

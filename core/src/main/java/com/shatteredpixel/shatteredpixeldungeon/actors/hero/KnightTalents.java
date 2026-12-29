@@ -10,19 +10,25 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.actors.hero;
 
+import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Barrier;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.KnightGuard;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Posture;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Swordsmanship;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Weakness;
+import com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.knight.StanceUnity;
+import com.shatteredpixel.shatteredpixeldungeon.actors.hero.sword.SwordStyle;
 import com.shatteredpixel.shatteredpixeldungeon.effects.FloatingText;
+import com.shatteredpixel.shatteredpixeldungeon.effects.SwordStyleFX;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
+import com.watabou.utils.PathFinder;
 import com.watabou.utils.Random;
 
 // T1 야전 식사 · 인장의 맹세 · 기선 제압 · 굳건한 자세
 // T2 응수 · 빠른 전환 · 전장의 호흡 · 중갑 숙련 · 집중 유지
-// T3 불굴 · 지휘관의 위압 / 남부 연격의 극치·파고들기·바람 가르기 / 동방 깊은 납도·잔심·칼끝의 고요 / 근위 철벽의 서약·근위의 방패·엄중한 응징 / 서부 양손의 조율·공명하는 칼날·되돌아오는 칼날
+// T3 불굴 · 지휘관의 위압 / 남부 연격의 극치·파고들기·바람 가르기 / 동방 깊은 납도·잔심·칼끝의 고요 / 근위 철벽의 서약·근위의 방패·엄중한 응징 / 서부 양손의 조율·공명하는 칼날·되돌아오는 칼날 / 변경 짓누르는 무게·넓은 칼날·산울림
 public class KnightTalents {
 
 	private static int pts( Hero h, Talent t ){
@@ -104,7 +110,9 @@ public class KnightTalents {
 	public static float windCut( Hero hero ){
 		int p = pts( hero, Talent.WIND_CUT );
 		Swordsmanship s = p <= 0 ? null : Swordsmanship.of( hero );
-		return s != null && s.flurry() >= s.flurryCap() ? 0.05f + 0.15f * p : 0f;
+		float cut = s != null && s.flurry() >= s.flurryCap() ? 0.05f + 0.15f * p : 0f;
+		//공방일체의 맹공세도 방어력을 무시 (남은 방어력에 다시 곱함)
+		return 1f - (1f - cut) * (1f - StanceUnity.pierce( hero ));
 	}
 
 	// ── 동방 발도술
@@ -128,6 +136,29 @@ public class KnightTalents {
 	}
 	//엄중한 응징: 되받아치기의 위력 +10/20/30%p
 	public static float ironOath( Hero hero ){ return 0.1f * pts( hero, Talent.STERN_JUDGMENT ); }
+
+	// ── 변경 중검술
+	//짓누르는 무게: 자세가 무너진 적에게 주는 피해 +10/20/30%
+	public static float crushing( Hero hero, Char enemy ){
+		return enemy.buff( Posture.Toppled.class ) != null ? 1f + 0.1f * pts( hero, Talent.CRUSHING_WEIGHT ) : 1f;
+	}
+	//넓은 칼날: 평타가 대상의 양옆 적에게도 피해의 20/35/50%
+	public static float wideBlade( Hero hero ){
+		int p = pts( hero, Talent.WIDE_BLADE );
+		return p <= 0 ? 0f : 0.05f + 0.15f * p;
+	}
+	//산울림: 자세가 무너질 때 둘레의 적에게 (2+레벨/5)씩 1/2/3배의 피해를 주고 자세를 한 칸 무너뜨림
+	public static void onTopple( Hero hero, Char enemy ){
+		int p = pts( hero, Talent.MOUNTAIN_ECHO );
+		if (p <= 0) return;
+		SwordStyleFX.shock( enemy.sprite, SwordStyle.HEAVY.color );
+		for (int i : PathFinder.NEIGHBOURS8){
+			Char o = Actor.findChar( enemy.pos + i );
+			if (o == null || o == hero || !Char.foeTarget( o )) continue;
+			o.damage( p * (2 + hero.lvl / 5), hero );
+			Posture.shake( hero, o, 1 );
+		}
+	}
 
 	// ── 서부 쌍검술
 	//양손의 조율: 강화가 낮은 무기가 높은 쪽을 따라가는 정도 50% → 65/80/100%

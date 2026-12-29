@@ -7,7 +7,7 @@
  *   │   ├ 원래 있던 속성: Water 물 · Fire 불 · Ice 냉기 · Shock 번개
  *   │   ├ 정령사의 속성: Wind 바람 · Nature 자연 · Earth 땅 · Rock 바위 · Gold 황금 · Dark 어둠 · Rune 룬 · Chaos 혼돈
  *   │   └ 지역 속성: Life 생명(흡혈귀의 성) · Crystal 수정(수정 광맥)
- *   ├ SchoolElement                ← 학파 속성 (마도사의 학파에만 있는 것: Mana 마력(무색) · Steel 강철 · Star 별)
+ *   ├ SchoolElement                ← 학파 속성 (마도사의 학파에만 있는 것: Mana 마력(무색) · Steel 강철 · Star 별 · Moon 달 · Sun 태양)
  *   │   화염·빙결·뇌전·대지·폭풍·수류학파와 월식 결사는 위의 불·냉기·번개·땅·바람·물·어둠을 그대로 씀 (MageCast.element)
  *   └ Ether 에테르                  ← 마법 기사 전용 속성
  *
@@ -133,6 +133,13 @@ public abstract class ElementalDamage {
 	}
 	public static class Star extends SchoolElement {      //성좌의 탑
 		@Override public int icon(){ return FloatingText.STAR_DMG; }
+	}
+
+	public static class Moon extends SchoolElement {      //월광학파
+		@Override public int icon(){ return FloatingText.MOON_DMG; }
+	}
+	public static class Sun extends SchoolElement {       //태양학파
+		@Override public int icon(){ return FloatingText.SUN_DMG; }
 	}
 
 	// ───── 마법 기사 전용 속성 ─────

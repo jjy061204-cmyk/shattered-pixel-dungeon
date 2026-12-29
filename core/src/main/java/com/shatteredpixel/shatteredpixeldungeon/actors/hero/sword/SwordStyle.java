@@ -21,7 +21,8 @@ public enum SwordStyle {
 	SOUTH( HeroSubClass.SOUTH_SWIFT,  0xFFB45A, 7 ),   //남부 쾌검술
 	EAST ( HeroSubClass.EAST_IAI,     0xB8A0F0, 7 ),   //동방 발도술
 	ROYAL( HeroSubClass.ROYAL_GUARD,  0xF0D060, 4 ),   //왕실 근위 검술
-	TWIN ( HeroSubClass.TWIN_BLADES,  0x62DCCC, 7 );   //서부 쌍검술 (12-26, 사용자가 고름)
+	TWIN ( HeroSubClass.TWIN_BLADES,  0x62DCCC, 7 ),   //서부 쌍검술 (12-26, 사용자가 고름)
+	HEAVY( HeroSubClass.HEAVY_BLADE,  0xE0A878, 7 );   //변경 중검술 (12-29)
 
 	public final HeroSubClass sub;
 	public final int color, focusTurns;

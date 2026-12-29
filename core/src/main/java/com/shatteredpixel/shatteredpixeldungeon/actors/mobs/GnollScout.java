@@ -175,6 +175,6 @@ public class GnollScout extends Mob {
 		super.restoreFromBundle( bundle );
 		alarmRaised = bundle.getBoolean( ALARM );
 		beatTurns = bundle.getInt( BEAT );
-		if (bundle.getBoolean( MINION )){ int hp = HP; makeMinion(); HP = hp; }
+		if (bundle.getBoolean( MINION )){ int hp = HP, ht = HT; makeMinion(); HP = hp; HT = Math.max( hp, ht ); }
 	}
 }

@@ -75,6 +75,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.hero.spells.GuidingLight;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.spells.Smite;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.spells.Sunray;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.sword.SwordArt;
+import com.shatteredpixel.shatteredpixeldungeon.actors.hero.sword.SwordStyle;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.GreaterSpirit;
 import com.shatteredpixel.shatteredpixeldungeon.effects.CellEmitter;
@@ -179,14 +180,16 @@ public class DarkShadow extends Champion implements ChampionStrike.PhantomHost {
 		THROW( 0, 99 ), TWO_WEAPONS( 0, 4 ), MONK( 0, 4 ), SUNRAY( 0, 99 ), SMITE( 0, 3 ), RESONANCE( 0, 99 ), CURATE( 0, 2 ), BLOOD_DIVE( 0, 99 ), BLOOD_BLADE( 0, 4 ),
 		ENCHANT( 0, 3 ), CONTRACT( 0, 99 ), AURORA( 0, 6 ), FORMS( 0, 3 ), FLYING( 0, 99 ), PACK( 0, 99 ), ORDER( 0, 99 ), TOOLS( 0, 99 ), ARMY( 0, 99 ), PULL( 0, 99 ),
 		SLOTS( 0, 99 ), CHIPS( 0, 99 ), ALL_IN( 0, 99 ),
-		SOUTH( 0, 4 ), EAST( 0, 99 ), ROYAL( 0, 3 ), TWIN( 0, 4 ),
+		SOUTH( 0, 4 ), EAST( 0, 99 ), ROYAL( 0, 3 ), TWIN( 0, 4 ), HEAVY( 0, 5 ),
 		METEOR( 0, 99 ), FROST_NOVA( 0, 4 ), JUDGMENT( 0, 99 ), EARTHQUAKE( 0, 3 ), GREATSWORD( 0, 99 ), GUST( 0, 5 ), PENTAGRAM( 0, 99 ), SHADE_HAND( 0, 99 ), SURGE( 0, 99 ),
+		MOON_BLADE( 0, 99 ), PROMINENCE( 0, 99 ), RISING_BLOW( 0, 5 ),
 		//갑옷 능력
 		HEROIC_LEAP( 0, 99 ), SHOCKWAVE( 0, 5 ), ENDURE( 0, 4 ), ELEMENTAL_BLAST( 0, 4 ), WILD_MAGIC( 0, 99 ), WARP_BEACON( 0, 99 ), MANA_RELEASE( 0, 99 ),
 		SMOKE_BOMB( 0, 3 ), DEATH_MARK( 0, 99 ), SHADOW_CLONE( 0, 99 ), SPECTRAL_BLADES( 0, 99 ), NATURES_POWER( 0, 99 ), SPIRIT_HAWK( 0, 99 ),
 		CHALLENGE( 0, 99 ), ELEMENTAL_STRIKE( 0, 4 ), FEINT( 0, 2 ), ASCENDED( 0, 99 ), TRINITY( 0, 4 ), POWER_OF_MANY( 0, 99 ),
 		HEART_PIERCE( 0, 99 ), CRIMSON_CROWN( 0, 99 ), LIFELINE( 0, 4 ), SPIRIT_VOLLEY( 0, 99 ), SPIRIT_SURGE( 0, 99 ), SPIRIT_KING( 0, 99 ),
 		ETHER_ARMOR( 0, 2 ), ETHER_DEEPEN( 0, 3 ), BEAST_RIDE( 0, 99 ), STAMPEDE( 0, 99 ), HUNT_CALL( 0, 99 ), DIMENSION_GATE( 0, 99 ), FORCED_PACT( 0, 99 ), LEGEND_CALL( 0, 99 ),
+		STANCE_UNITY( 0, 4 ), SECRET_ART( 0, 6 ), AURA_BLADE( 0, 99 ),
 		FATE_COIN( 0, 99 ), SHOWDOWN( 0, 99 ), SHELL_GAME( 0, 4 ), RATS( 0, 99 ),
 		//아직 전직·갑옷 능력이 없을 때
 		DARK_CUT( 0, 4 ),
@@ -258,6 +261,7 @@ public class DarkShadow extends Champion implements ChampionStrike.PhantomHost {
 			case EAST_IAI:          return Trick.EAST;
 			case ROYAL_GUARD:       return Trick.ROYAL;
 			case TWIN_BLADES:       return Trick.TWIN;
+			case HEAVY_BLADE:       return Trick.HEAVY;
 			case FIRE_SCHOOL:       return Trick.METEOR;
 			case ICE_SCHOOL:        return Trick.FROST_NOVA;
 			case STORM_SCHOOL:      return Trick.JUDGMENT;
@@ -267,6 +271,9 @@ public class DarkShadow extends Champion implements ChampionStrike.PhantomHost {
 			case STAR_SCHOOL:       return Trick.PENTAGRAM;
 			case ECLIPSE_SCHOOL:    return Trick.SHADE_HAND;
 			case WATER_SCHOOL:      return Trick.SURGE;
+			case MOON_SCHOOL:       return Trick.MOON_BLADE;
+			case SUN_SCHOOL:        return Trick.PROMINENCE;
+			case BATTLE_MAGE:       return Trick.RISING_BLOW;
 			default:                return null;
 		}
 	}
@@ -308,6 +315,9 @@ public class DarkShadow extends Champion implements ChampionStrike.PhantomHost {
 		if (a instanceof FateCoin)        return Trick.FATE_COIN;
 		if (a instanceof com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.gambler.Showdown)  return Trick.SHOWDOWN;
 		if (a instanceof com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.gambler.ShellGame) return Trick.SHELL_GAME;
+		if (a instanceof com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.knight.StanceUnity) return Trick.STANCE_UNITY;
+		if (a instanceof com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.knight.SecretArt)   return Trick.SECRET_ART;
+		if (a instanceof com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.knight.AuraBlade)   return Trick.AURA_BLADE;
 		if (a instanceof Ratmogrify)      return Trick.RATS;
 		return null;
 	}
@@ -367,6 +377,7 @@ public class DarkShadow extends Champion implements ChampionStrike.PhantomHost {
 			case EAST:          return SwordArt.FLASH_CUT.title();
 			case ROYAL:         return SwordArt.RETRIBUTION.title();
 			case TWIN:          return SwordArt.SCISSOR_CUT.title();
+			case HEAVY:         return SwordArt.WALL_BREAKER.title();
 			case METEOR:        return MageSpell.METEOR.title();
 			case FROST_NOVA:    return MageSpell.FROST_NOVA.title();
 			case JUDGMENT:      return MageSpell.JUDGMENT.title();
@@ -376,6 +387,9 @@ public class DarkShadow extends Champion implements ChampionStrike.PhantomHost {
 			case PENTAGRAM:     return MageSpell.PENTAGRAM.title();
 			case SHADE_HAND:    return MageSpell.SHADE_HAND.title();
 			case SURGE:         return MageSpell.SURGE.title();
+			case MOON_BLADE:    return MageSpell.MOON_BLADE.title();
+			case PROMINENCE:    return MageSpell.PROMINENCE.title();
+			case RISING_BLOW:   return MageSpell.RISING_BLOW.title();
 			default: break;
 		}
 		return Messages.get( DarkShadow.class, t.name().toLowerCase() );
@@ -425,14 +439,16 @@ public class DarkShadow extends Champion implements ChampionStrike.PhantomHost {
 		switch (t){
 			case GLADIATE: case WILD_MAGIC: case CONTRACT:                                       return 4 + (t == Trick.CONTRACT ? 0 : more);
 			case SOUTH: case NATURES_POWER: case SPIRIT_SURGE:                                   return 4 + more;
-			case BERSERK: case FREERUN: case FROST_NOVA: case BLOOD_BLADE: case TWIN:
+			case BERSERK: case FREERUN: case FROST_NOVA: case BLOOD_BLADE: case TWIN: case AURA_BLADE:
 			case BEAST_RIDE: case DIMENSION_GATE: case DEATH_MARK: case MANA_RELEASE:            return 3 + more;
 			case DRILL: case MONK: case TRINITY: case LIFELINE: case FORMS:                      return 3;
 			case STAFF: case BOW: case MAGIC_SLASH: case BATTLE_STAFF: case OIL: case WAND_CRAFT: case SMITE: case CLAY: case ENCHANT:
 			case FOREST_WAND: case GUIDING_LIGHT: case METEOR: case JUDGMENT: case DARK_CUT: case CHIPS: case SPIRIT_HAWK: case SHOWDOWN: return 2 + more;
 			case WEAPON: case EAST: case SNIPE: case WARDEN: case WARP_BEACON: case GUST: case PENTAGRAM: case SHADE_HAND: case SOUL_MARK:
 			case TWO_WEAPONS: case CHALLENGE: case ASCENDED: case RESONANCE: case SPIRIT_VOLLEY: case FLYING: case GRAIL: return 2 + (t == Trick.TWO_WEAPONS || t == Trick.ASCENDED ? more : 0);
-			case UNDERFOOT:                                                                      return 2 + more;
+			case MOON_BLADE: case PROMINENCE: case RISING_BLOW:                                  return 2 + more;
+			case UNDERFOOT: case HEAVY: case STANCE_UNITY:                                       return 2 + more;
+			case SECRET_ART:                                                                     return style() == SwordStyle.SOUTH ? 4 + more : 1 + more;
 			case SEAL: case CLOAK: case HEROIC_LEAP: case BLOOD_DIVE: case CAPSULE: case RELIC: case SURGE: case THROW: return 1 + more;
 			default: return 1;
 		}
@@ -889,6 +905,21 @@ public class DarkShadow extends Champion implements ChampionStrike.PhantomHost {
 		return true;
 	}
 
+	private SwordStyle style(){ return SwordStyle.of( Dungeon.hero ); }
+
+	//영웅의 검술에 맞는 오의
+	private boolean secret( int i ){
+		int e = enemy.pos;
+		switch (style()){
+			case NORTH: default: return rush( Style.STEEL, 5, false, 36, 52, FxSheet.N_THRUST ) != null;
+			case SOUTH: aim( Style.STEEL, i % 2 == 0 ? rays( e, 1, true, false ) : rays( e, 1, false, true ), 18, 28, 0 ).fx( FxSheet.S_CUT, Way.TURN, pos, e ); return true;
+			case EAST:  aim( Style.STEEL, cone( e, 4, 100 ), 38, 54, 1 ).fx( FxSheet.E_ARCB, Way.ARC, pos, e ); return true;
+			case ROYAL: aim( Style.LIGHT, ring( e, 0, 1 ), 36, 52, 1 ).fx( FxSheet.R_JUDGE, Way.FLOOR, e, e ); return true;
+			case TWIN:  aim( Style.STEEL, ring( pos, 1, 2 ), 32, 46, 1 ).art( Art.SPIN, pos, pos ); return true;
+			case HEAVY: return leapOn( Style.QUAKE, 36, 52 );
+		}
+	}
+
 	// ───── 기술마다 i번째 박자 ─────
 
 	private boolean play( Trick t, int i ){
@@ -940,6 +971,24 @@ public class DarkShadow extends Champion implements ChampionStrike.PhantomHost {
 					aim( Style.STEEL, rays( pos, 3, i % 2 == 1, i % 2 == 0 ), 24, 36, 0 ).fx( FxSheet.T_CROSS, Way.TURN, pos, enemy.pos );
 				} else aim( Style.STEEL, ring( pos, 1, second ? 2 : 1 ), 28, 42, second ? 1 : 0 ).art( Art.SPIN, pos, pos );
 				return true;
+			case HEAVY:
+				//무겁게 두 번 내려치고, 뛰어올라 내리찍음
+				if (i < end) cut( Style.STEEL, 2, 130, 30, 44, FxSheet.H_ARC, Way.ARC );
+				else aim( Style.QUAKE, ring( pos, 1, 2 ), 34, 50, 1 ).fx( FxSheet.H_SLAM, Way.FLOOR, pos, pos );
+				return true;
+			case STANCE_UNITY:
+				if (i == 0) return brace( 2 );
+				cut( Style.STEEL, 2, 150, 30, 44, FxSheet.R_ARC, Way.ARC );
+				return true;
+			case SECRET_ART: return secret( i );
+			case AURA_BLADE: {
+				//검기를 곧게 날림
+				ArrayList<Integer> path = line( enemy.pos, 7 );
+				if (path.isEmpty()) return false;
+				cast();
+				aim( Style.ETHER, path, 26, 38, 0 ).fx( FxSheet.E_LINE, Way.STREAK, pos, end( path ) );
+				return true;
+			}
 			case HEROIC_LEAP: return leapOn( Style.EARTH, 32, 46 );
 			case SHOCKWAVE:
 				aim( Style.EARTH, cone( e, 5, 75 ), 30, 44, 1 ).fx( FxSheet.E_SLIDE, Way.TURN, pos, e );
@@ -1051,6 +1100,34 @@ public class DarkShadow extends Champion implements ChampionStrike.PhantomHost {
 				cast();
 				if (i == 0) aim( Style.DEATH, ring( e, 0, 1 ), 26, 38, 0 );
 				else aim( Style.DEATH, cone( e, 4, 80 ), 28, 42, 0 ).fx( FxSheet.D_REAP, Way.TURN, pos, e ).drain( 0.4f );
+				return true;
+			case MOON_BLADE: {
+				//초승달이 날아갔다 되돌아오고, 마지막에는 달무리가 번짐
+				if (i > 0 && i == end){
+					cast();
+					aim( Style.STAR, ring( pos, 1, 2 ), 26, 38, 1 ).fx( FxSheet.M_HALO, Way.FLOOR, pos, pos );
+					return true;
+				}
+				ArrayList<Integer> path = line( e, 9 );
+				if (path.isEmpty()) return false;
+				cast();
+				aim( Style.STAR, path, 24, 36, 0 ).fx( FxSheet.M_BLADE, Way.FLY, pos, end( path ) );
+				return true;
+			}
+			case PROMINENCE:
+				//영웅이 선 자리의 해가 터지고, 제 둘레에서 여덟 갈래로 뻗음
+				cast();
+				if (i % 2 == 0) aim( Style.LIGHT, ring( e, 0, 1 ), 26, 38, 0 ).fx( FxSheet.O_FLARE, Way.FLOOR, e, e );
+				else {
+					ArrayList<Integer> sun = rays( pos, 4, true, true );
+					sun.remove( (Integer) pos );
+					aim( Style.LIGHT, sun, 30, 44, 0 ).fx( FxSheet.O_PROM, Way.FLOOR, pos, pos );
+				}
+				return true;
+			case RISING_BLOW:
+				//달려들어 베고, 몸을 돌려 둘레를 휩쓺
+				if (i < end) return rush( Style.VIOLET, 4, false, 24, 36, FxSheet.B_TRAIL ) != null;
+				aim( Style.VIOLET, ring( pos, 1, 2 ), 32, 46, 1 ).fx( FxSheet.B_WHIRL, Way.FLOOR, pos, pos );
 				return true;
 			case SURGE: {
 				ArrayList<Integer> path = line( e, 10 );
