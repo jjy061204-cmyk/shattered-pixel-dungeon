@@ -489,7 +489,7 @@ public class VaultBossElemental extends Mob {
 
 	@Override
 	public float resist(Class effect) {
-		if (form == ElementalForm.SHOCK && effect == WandOfLightning.class){
+		if (form == ElementalForm.SHOCK && effect != null && WandOfLightning.class.isAssignableFrom( effect )){
 			return 1; //shock form doesn't resist wand of lightning as it's a wand, and wands are effective vs. shock form
 		}
 		return super.resist(effect);
