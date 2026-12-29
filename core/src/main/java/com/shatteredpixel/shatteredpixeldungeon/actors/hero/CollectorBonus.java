@@ -76,7 +76,7 @@ public class CollectorBonus {
 	public static boolean active( Hero hero, Class<? extends Artifact> cls ){
 		if (hero == null || hero.heroClass != HeroClass.COLLECTOR || hero.belongings == null) return false;
 		Artifact a = hero.belongings.getItem( cls );
-		return a != null && a.isEquipped( hero ) && !a.cursed && hero.buff( MagicImmune.class ) == null;
+		return a != null && a.isEquipped( hero ) && !a.resting() && !a.cursed && hero.buff( MagicImmune.class ) == null;
 	}
 
 	//유물 본래의 효과에 곱하는 것: 유물 개방 동안 1.5

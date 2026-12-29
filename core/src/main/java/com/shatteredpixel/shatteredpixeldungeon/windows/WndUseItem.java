@@ -48,7 +48,7 @@ public class WndUseItem extends WndInfoItem {
 		if (Dungeon.hero.isAlive() && Dungeon.hero.belongings.contains(item)) {
 			y += GAP;
 			ArrayList<RedButton> buttons = new ArrayList<>();
-			for (final String action : item.actions(Dungeon.hero)) {
+			for (final String action : item.menuActions(Dungeon.hero)) {
 
 				RedButton btn = new RedButton(item.actionName(action, Dungeon.hero), 8) {
 					@Override

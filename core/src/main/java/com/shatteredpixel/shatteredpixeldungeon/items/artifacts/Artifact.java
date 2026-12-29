@@ -88,6 +88,72 @@ public class Artifact extends KindofMisc {
 	//유물이 폭주를 시작하기 직전 (RelicRage): 불러낸 것을 거두고 담긴 것을 돌려줌
 	public void beforeRage( Hero hero ){}
 
+	// ───── 모드: 폭주했거나 식고 있는 유물 (12-30, 사용자 요청: 사라지지 않고 가방에 남아 있되 그동안만 쓸 수 없음) ─────
+	// 제자리(가방·장비 칸·퀵슬롯)에 그대로 있지만 효과도 행동도 없음. 남은 턴은 RelicCooling이 셈
+	private int rest = 0, restFull = 0;
+	private boolean raging = false;   //아직 폭주하는 중 (식는 시간은 폭주가 끝난 뒤부터 셈)
+
+	public boolean resting(){ return rest > 0; }
+	public boolean raging(){ return rest > 0 && raging; }
+
+	public static boolean resting( Item item ){ return item instanceof Artifact && ((Artifact) item).resting(); }
+
+	//다시 쓸 수 있을 때까지 남은 턴 (폭주하는 턴까지 함께)
+	public int restLeft(){
+		return rest + (raging ? com.shatteredpixel.shatteredpixeldungeon.actors.buffs.RelicRage.leftOf( Dungeon.hero ) : 0);
+	}
+
+	public float restFade(){ return restFull <= 0 ? 0 : (restFull - rest) / (float) restFull; }
+
+	//폭주 시작: 제자리에 둔 채로 잠재움
+	public void laySleep( Hero hero, int turns ){
+		int slot = Dungeon.quickslot.getSlot( this );
+		boolean first = hero.belongings.artifact == this, second = hero.belongings.misc == this;
+		//장비 칸에서 뺐다가 그 자리에 도로 넣음 (켜 둔 효과를 저마다의 방법으로 끄게)
+		if (first || second){
+			doUnequip( hero, false, false );
+			if (first)  hero.belongings.artifact = this;
+			else        hero.belongings.misc = this;
+		}
+		if (passiveBuff != null){
+			if (passiveBuff.target != null) passiveBuff.detach();
+			passiveBuff = null;
+		}
+		if (slot != -1) Dungeon.quickslot.setSlot( slot, this );
+		rest = restFull = Math.max( 1, turns );
+		raging = true;
+		updateQuickslot();
+	}
+
+	@Override
+	public boolean doPickUp( Hero hero, int pos ){
+		if (resting()) com.shatteredpixel.shatteredpixeldungeon.actors.buffs.RelicCooling.tend( hero );
+		return super.doPickUp( hero, pos );
+	}
+
+	public void endRage(){
+		raging = false;
+		updateQuickslot();
+	}
+
+	//한 턴 식음. 돌려줌: 이번에 다 식었는지
+	public boolean coolDown( Hero hero ){
+		if (rest <= 0) return false;
+		raging = false;
+		rest--;
+		updateQuickslot();
+		if (rest > 0) return false;
+		if (isEquipped( hero )) activate( hero );
+		else if (this instanceof CloakOfShadows && hero.hasTalent( Talent.LIGHT_CLOAK ) || this instanceof HolyTome && hero.hasTalent( Talent.LIGHT_READING )) activate( hero );
+		return true;
+	}
+
+	//예전 저장: 버프가 들고 있던 유물
+	public void restFor( int turns ){
+		rest = restFull = Math.max( 1, turns );
+		raging = false;
+	}
+
 	public void gild( LiquidGold g ){
 		gold = g;
 		updateQuickslot();
@@ -135,6 +201,12 @@ public class Artifact extends KindofMisc {
 	@Override
 	public boolean doEquip( final Hero hero ) {
 
+		//모드: 폭주했거나 식고 있는 유물
+		if (resting()){
+			tellResting();
+			return false;
+		}
+
 		if ((hero.belongings.artifact != null && hero.belongings.artifact.getClass() == this.getClass())
 				|| (hero.belongings.misc != null && hero.belongings.misc.getClass() == this.getClass())){
 
@@ -169,6 +241,7 @@ public class Artifact extends KindofMisc {
 			if (passiveBuff.target != null) passiveBuff.detach();
 			passiveBuff = null;
 		}
+		if (resting()) return;   //모드: 다 식으면 coolDown이 다시 켬
 		passiveBuff = passiveBuff();
 		passiveBuff.attachTo(ch);
 	}
@@ -255,7 +328,13 @@ public class Artifact extends KindofMisc {
 		String base = baseInfo();
 		if (bonus != null) base += "\n\n" + bonus;
 		if (gilded()) base += "\n\n" + LiquidGold.note( this );
+		if (resting()) base += "\n\n" + Messages.get( com.shatteredpixel.shatteredpixeldungeon.actors.buffs.RelicCooling.class, raging ? "info_raging" : "info", restLeft() );
 		return base;
+	}
+
+	//모드: 지금 쓸 수 없는 까닭
+	public void tellResting(){
+		GLog.w( Messages.get( com.shatteredpixel.shatteredpixeldungeon.actors.buffs.RelicCooling.class, raging ? "not_yet_raging" : "not_yet", name(), restLeft() ) );
 	}
 
 	private String baseInfo() {
@@ -394,7 +473,7 @@ public class Artifact extends KindofMisc {
 	private static final String EXP = "exp";
 	private static final String CHARGE = "charge";
 	private static final String PARTIALCHARGE = "partialcharge";
-	private static final String GOLD = "liquid_gold";
+	private static final String GOLD = "liquid_gold", REST = "rest", REST_FULL = "rest_full", RAGING = "raging";
 
 	@Override
 	public void storeInBundle( Bundle bundle ) {
@@ -403,6 +482,11 @@ public class Artifact extends KindofMisc {
 		bundle.put( CHARGE , charge );
 		bundle.put( PARTIALCHARGE , partialCharge );
 		if (gold != null) bundle.put( GOLD, gold );
+		if (rest > 0){
+			bundle.put( REST, rest );
+			bundle.put( REST_FULL, restFull );
+			bundle.put( RAGING, raging );
+		}
 	}
 
 	@Override
@@ -410,6 +494,9 @@ public class Artifact extends KindofMisc {
 		super.restoreFromBundle(bundle);
 		exp = bundle.getInt( EXP );
 		gold = bundle.contains( GOLD ) ? (LiquidGold) bundle.get( GOLD ) : null;
+		rest = bundle.getInt( REST );
+		restFull = bundle.getInt( REST_FULL );
+		raging = bundle.getBoolean( RAGING );
 		if (chargeCap > 0)  charge = Math.min( cap(), bundle.getInt( CHARGE ));
 		else                charge = bundle.getInt( CHARGE );
 		partialCharge = bundle.getFloat( PARTIALCHARGE );

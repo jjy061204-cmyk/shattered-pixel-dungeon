@@ -57,7 +57,7 @@ public class RightClickMenu extends Component {
 	private Point childOffset;
 
 	public RightClickMenu(Item item){
-		ArrayList<String> actions = item.actions(Dungeon.hero);
+		ArrayList<String> actions = item.menuActions(Dungeon.hero);
 		if (actions.remove(item.quickAction())) {
 			actions.add(0, item.quickAction());
 		}

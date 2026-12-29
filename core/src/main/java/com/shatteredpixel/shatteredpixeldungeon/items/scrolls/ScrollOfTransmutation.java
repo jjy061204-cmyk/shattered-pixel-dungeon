@@ -100,7 +100,7 @@ public class ScrollOfTransmutation extends InventoryScroll {
 
 		//all non-unique artifacts (no holy tome or cloak of shadows, basically)
 		} else if (item instanceof Artifact) {
-			return !item.unique;
+			return !item.unique && !((Artifact) item).resting();
 
 		//all rings, wands, trinkets, seeds, and runestones
 		} else {

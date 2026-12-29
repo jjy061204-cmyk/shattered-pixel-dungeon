@@ -217,6 +217,7 @@ public class Shopkeeper extends NPC {
 
 	public static boolean canSell(Item item){
 		if (item.value() <= 0)                                              return false;
+		if (com.shatteredpixel.shatteredpixeldungeon.items.artifacts.Artifact.resting( item )) return false;   //모드: 폭주했거나 식고 있는 유물
 		if (item.unique && !item.stackable)                                 return false;
 		if (item instanceof Armor && ((Armor) item).checkSeal() != null)    return false;
 		if (item.isEquipped(Dungeon.hero) && item.cursed)                   return false;

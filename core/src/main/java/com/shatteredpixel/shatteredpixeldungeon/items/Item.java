@@ -204,7 +204,19 @@ public class Item implements Bundlable {
 		return defaultAction;
 	}
 	
+	//모드: 창과 메뉴에 내놓는 행동. 폭주했거나 식고 있는 유물은 벗는 것만 됨
+	public final ArrayList<String> menuActions( Hero hero ){
+		ArrayList<String> actions = actions( hero );
+		if (com.shatteredpixel.shatteredpixeldungeon.items.artifacts.Artifact.resting( this )) actions.retainAll( java.util.Collections.singletonList( EquipableItem.AC_UNEQUIP ) );
+		return actions;
+	}
+
 	public void execute( Hero hero ) {
+		if (com.shatteredpixel.shatteredpixeldungeon.items.artifacts.Artifact.resting( this )){
+			GameScene.cancel();
+			((com.shatteredpixel.shatteredpixeldungeon.items.artifacts.Artifact) this).tellResting();
+			return;
+		}
 		String action = quickAction();
 		if (action != null) {
 			execute(hero, action);
@@ -217,7 +229,7 @@ public class Item implements Bundlable {
 	}
 
 	public final boolean quickTargets(){
-		return usesTargeting || ThrowerBelt.registered( this );
+		return (usesTargeting || ThrowerBelt.registered( this )) && !com.shatteredpixel.shatteredpixeldungeon.items.artifacts.Artifact.resting( this );
 	}
 
 	public final int quickAim( Hero user, int dst ){
