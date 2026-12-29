@@ -1,0 +1,117 @@
+[Controllers] added manager for application, 1 managers active
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] @@ 던전의 3층으로 돌아왔다.
+[GAME] ** 당신은 적들이 어둠 속에서 움직이는 것을 들었다...
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 초보 탐험가 (6레벨 도달)
+AP START n03_charge 화면층=3 level=SewerLevel feel=DARK view=5/5 lvl=6 HT=45 +1
+[GAME] ++ 당신의 장미가 준비되었다!
+[GAME] ++ 당신의 장미가 준비되었다!
+[GAME] ++ 당신의 뿔피리가 음식으로 가득 찼다!
+[GAME] ++ 당신의 뿔피리가 음식으로 가득 찼다!
+[GAME] ++ 당신의 팔찌가 완전히 충전되었다!
+[GAME] ++ 당신의 팔찌가 완전히 충전되었다!
+[GAME] ++ 당신의 부적은 완전히 충전되었다!
+[GAME] ++ 당신의 부적은 완전히 충전되었다!
+[GAME] ++ 악마 계약서의 서명란에 잉크가 가득 차올랐다.
+[GAME] ++ 악마 계약서의 서명란에 잉크가 가득 차올랐다.
+[GAME] ++ 당신의 망토가 에너지를 방출하기 시작했다. 당신은 보호받고 있다!
+[GAME] ++ 당신의 망토가 에너지를 방출하기 시작했다. 당신은 보호받고 있다!
+AP CHECK 좋음 유물 24가지 x3 (+0·최대·저주) 바로 채우기
+AP CHARGE {AlchemistsToolkit=75/0, AlchemistsToolkit!=0/0, AlchemistsToolkit+=75/0, CapeOfThorns=0/100, CapeOfThorns!=0/100, CapeOfThorns+=0/100, ChaliceOfBlood=0/0, ChaliceOfBlood!=0/0, ChaliceOfBlood+=0/0, CloakOfShadows=3/3, CloakOfShadows!=0/3, CloakOfShadows+=3/3, ClockworkExoskeleton=3/3, ClockworkExoskeleton!=0/3, ClockworkExoskeleton+=6/6, ContractRing=0/5, ContractRing!=0/5, ContractRing+=0/5, ContractSeal=0/0, ContractSeal!=0/0, ContractSeal+=0/0, CrimsonGrail=0/30, CrimsonGrail!=0/30, CrimsonGrail+=0/30, DemonContract=100/100, DemonContract!=0/100, DemonContract+=100/100, DriedRose=100/100, DriedRose!=0/100, DriedRose+=100/100, EtherealChains=10/0, EtherealChains!=0/0, EtherealChains+=30/0, GamblerDeck=5/5, GamblerDeck!=0/5, GamblerDeck+=5/5, GuidingLantern=3/3, GuidingLantern!=0/3, GuidingLantern+=3/3, HolyTome=3/3, HolyTome!=0/3, HolyTome+=3/3, HornOfPlenty=5/5, HornOfPlenty!=0/5, HornOfPlenty+=10/10, LloydsBeacon=3/3, LloydsBeacon!=0/3, LloydsBeacon+=3/3, MasterThievesArmband=5/5, MasterThievesArmband!=0/5, MasterThievesArmband+=5/5, SandalsOfNature=100/100, SandalsOfNature!=0/100, SandalsOfNature+=100/100, SkeletonKey=3/3, SkeletonKey!=0/3, SkeletonKey+=3/3, TalismanOfForesight=100/100, TalismanOfForesight!=0/100, TalismanOfForesight+=100/100, TimekeepersHourglass=5/5, TimekeepersHourglass!=0/5, TimekeepersHourglass+=5/5, UnstableSpellbook=2/2, UnstableSpellbook!=0/2, UnstableSpellbook+=2/2}
+[GAME] @@ 배지 해금: 초보 인챈터 (강화 수치 3레벨 이상 도달)
+[GAME] @@ 배지 해금: 초급 연구자 (일지에 40개의 항목 작성)
+AP CHECK 좋음 막대 4가지: 네 번 발동에 충전량 1, 넘치지 않음
+AP CHECK 좋음 마법 면역 중·적이 든 무기로는 차지 않음 0 0
+[GAME] ++ 당신의 뿔피리가 음식으로 가득 찼다!
+[GAME] -- "죽어라, 벌레야!"
+[GAME] -- "아야, 그렇게 세게 휘두르지 말라고!"
+[GAME] -- "잘 후려쳤군!"
+[GAME] -- "자만심은 느리지만 교활한 암살자라는 것을 항상 명심하게나."
+[GAME] -- "죽어라, 벌레야!"
+[GAME] -- "난 싸우고 싶지 않아, 원래 난 나무꾼의 도끼여야 했다고!"
+[GAME] -- "잘 후려쳤군!"
+[GAME] -- "이봐, 여기야!"
+[GAME] ** 당신의 눈이 멀었다!
+[GAME] ** 당신은 매혹에 걸렸다!
+AP CHECK 좋음 마법부여 31가지를 무기 다섯으로 5000번
+[GAME] @@ 배지 해금: 초보 몬스터 사냥꾼 (한 판에 적 10마리 처치)
+[GAME] @@ 배지 해금: 숙련된 연구자 (일지에 80개의 항목 작성)
+AP CHECK 좋음 창 크기 부여 목록 200.0x220.0 {}
+AP CHECK 좋음 무기 마법 35줄(제목 넷 포함)
+AP CHECK 좋음 줄을 누름
+AP CHECK 좋음 창 크기 부여 확인 144.0x79.0 {}
+[GAME] ++ 잔향의 장검에 마법이 부여되었다!
+AP CHECK 좋음 고른 마법이 부여됨 잔향의 장검
+[GAME] ++ 불타는 장검에 마법이 부여되었다!
+[GAME] ++ 차가운 장검에 마법이 부여되었다!
+[GAME] ++ 잔향의 장검에 마법이 부여되었다!
+[GAME] ++ 관성의 장검에 마법이 부여되었다!
+[GAME] ++ 짜릿한 장검에 마법이 부여되었다!
+[GAME] ++ 맹독의 장검에 마법이 부여되었다!
+[GAME] ++ 생장의 장검에 마법이 부여되었다!
+[GAME] ++ 전염의 장검에 마법이 부여되었다!
+[GAME] ++ 섬뜩한 장검에 마법이 부여되었다!
+[GAME] ++ 탄성의 장검에 마법이 부여되었다!
+[GAME] ++ 충전의 장검에 마법이 부여되었다!
+[GAME] ++ 행운의 장검에 마법이 부여되었다!
+[GAME] ++ 도달의 장검에 마법이 부여되었다!
+[GAME] ++ 감속의 장검에 마법이 부여되었다!
+[GAME] ++ 불안정한 장검에 마법이 부여되었다!
+[GAME] ++ 예리한 장검에 마법이 부여되었다!
+[GAME] ++ 타락의 장검에 마법이 부여되었다!
+[GAME] ++ 수정 장검에 마법이 부여되었다!
+[GAME] ++ 음침한 장검에 마법이 부여되었다!
+[GAME] ++ 찰나의 장검에 마법이 부여되었다!
+[GAME] ++ 흡혈의 장검에 마법이 부여되었다!
+[GAME] ++ 짜증나는 장검에 마법이 부여되었다!
+[GAME] ++ 변위의 장검에 마법이 부여되었다!
+[GAME] ++ 눈부신 장검에 마법이 부여되었다!
+[GAME] ++ 폭발적인 장검에 마법이 부여되었다!
+[GAME] ++ 친화적인 장검에 마법이 부여되었다!
+[GAME] ++ 양극화의 장검에 마법이 부여되었다!
+[GAME] ++ 고압의 장검에 마법이 부여되었다!
+[GAME] ++ 희생의 장검에 마법이 부여되었다!
+[GAME] ++ 혼잡한 장검에 마법이 부여되었다!
+[GAME] ++ 경이로운 장검에 마법이 부여되었다!
+[GAME] ++ 흐릿함의 판금 갑옷에 마법이 부여되었다!
+[GAME] ++ 신속함의 판금 갑옷에 마법이 부여되었다!
+[GAME] ++ 점성의 판금 갑옷에 마법이 부여되었다!
+[GAME] ++ 전위의 판금 갑옷에 마법이 부여되었다!
+[GAME] ++ 적응의 판금 갑옷에 마법이 부여되었다!
+[GAME] ++ 서릿발의 판금 갑옷에 마법이 부여되었다!
+[GAME] ++ 유황불의 판금 갑옷에 마법이 부여되었다!
+[GAME] ++ 육중함의 판금 갑옷에 마법이 부여되었다!
+[GAME] ++ 속박의 판금 갑옷에 마법이 부여되었다!
+[GAME] ++ 반발의 판금 갑옷에 마법이 부여되었다!
+[GAME] ++ 위장의 판금 갑옷에 마법이 부여되었다!
+[GAME] ++ 흐름의 판금 갑옷에 마법이 부여되었다!
+[GAME] ++ 수복의 판금 갑옷에 마법이 부여되었다!
+[GAME] ++ 전가의 판금 갑옷에 마법이 부여되었다!
+[GAME] ++ 애정의 판금 갑옷에 마법이 부여되었다!
+[GAME] ++ 항마의 판금 갑옷에 마법이 부여되었다!
+[GAME] ++ 가시의 판금 갑옷에 마법이 부여되었다!
+[GAME] ++ 응보의 판금 갑옷에 마법이 부여되었다!
+[GAME] ++ 반 엔트로피의 판금 갑옷에 마법이 부여되었다!
+[GAME] ++ 부식의 판금 갑옷에 마법이 부여되었다!
+[GAME] ++ 변위의 판금 갑옷에 마법이 부여되었다!
+[GAME] ++ 신진대사의 판금 갑옷에 마법이 부여되었다!
+[GAME] ++ 다중성의 판금 갑옷에 마법이 부여되었다!
+[GAME] ++ 악취의 판금 갑옷에 마법이 부여되었다!
+[GAME] ++ 과다성장의 판금 갑옷에 마법이 부여되었다!
+[GAME] ++ 거추장스러운 판금 갑옷에 마법이 부여되었다!
+[GAME] ++ 장검에 깃든 마법이 사라졌다.
+[GAME] ++ 판금 갑옷에 깃든 마법이 사라졌다.
+AP CHECK 좋음 마법 57/57 부여, 지우기
+AP CHECK 좋음 창 크기 갑옷 목록 200.0x220.0 {}
+AP CHARGE 끝
+AP DONE
