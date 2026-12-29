@@ -138,6 +138,7 @@ public class DimensionGate extends ArmorAbility {
 		}
 
 		private void pull( int cells ){
+			java.util.HashSet<Integer> taken = new java.util.HashSet<>();   //끌려오는 동안에는 아직 비어 보이므로 따로 적어 둠 (둘이 한 칸에 겹치던 것)
 			for (Mob m : Dungeon.level.mobs.toArray( new Mob[0] )){
 				if (m.alignment != Char.Alignment.ENEMY || !m.isAlive() || m.pos == pos || Dungeon.level.distance( m.pos, pos ) > cells + 1) continue;
 				if (Char.hasProp( m, Char.Property.IMMOVABLE ) || Char.hasProp( m, Char.Property.BOSS ) || !seen( m )) continue;
@@ -146,16 +147,21 @@ public class DimensionGate extends ArmorAbility {
 				int to = m.pos;
 				for (int i = 1; i <= Math.min( cells, path.dist ); i++){
 					int c = path.path.get( i );
-					if (c == pos || Actor.findChar( c ) != null || !(Dungeon.level.passable[c] || Dungeon.level.avoid[c])
+					if (c == pos || taken.contains( c ) || Actor.findChar( c ) != null || !(Dungeon.level.passable[c] || Dungeon.level.avoid[c])
 							|| (Char.hasProp( m, Char.Property.LARGE ) && !Dungeon.level.openSpace[c])) break;
 					to = c;
 				}
 				if (to == m.pos) continue;
+				taken.add( to );
 				final Mob who = m;
 				final int at = to;
 				Actor.add( new Pushing( m, m.pos, to, new Callback() {
 					@Override
 					public void call(){
+						if (!who.isAlive() || Actor.findChar( at ) != null){
+							if (who.sprite != null) who.sprite.place( who.pos );
+							return;
+						}
 						who.pos = at;
 						Dungeon.level.occupyCell( who );
 					}
