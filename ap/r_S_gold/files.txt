@@ -1,4 +1,0 @@
-cov.exec
-log.txt
-n03_gold_gild_0.png
-n03_gold_gilding_0.png
