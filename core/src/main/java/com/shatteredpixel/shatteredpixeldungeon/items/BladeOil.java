@@ -218,7 +218,7 @@ public class BladeOil implements Bundlable {
 				Buff.prolong( enemy, Chill.class, (Dungeon.level.water[enemy.pos] ? 5f : 3f) * p );
 				break;
 			case VENOM:
-				Buff.affect( enemy, Poison.class ).set( (3f + depth / 4f) * p );
+				Buff.affect( enemy, Poison.class ).set( (4f + depth / 4f) * p );
 				break;
 			case SHOCK:
 				enemy.damage( Math.max( 1, Math.round( Random.NormalIntRange( 2 + depth / 8, 4 + depth / 5 ) * p ) ), new Electricity() );
@@ -297,7 +297,7 @@ public class BladeOil implements Bundlable {
 		switch (kind){
 			case PLAIN:  return Messages.get( BladeOil.class, key, pct( 0.1f * p ) );
 			case FIRE: case FROST: case BLIND: return Messages.get( BladeOil.class, key, turns( 3f * p ) );
-			case VENOM:  return Messages.get( BladeOil.class, key, turns( (3f + depth / 4f) * p ) );
+			case VENOM:  return Messages.get( BladeOil.class, key, turns( (4f + depth / 4f) * p ) );
 			case SHOCK:  return Messages.get( BladeOil.class, key, Math.round( (2 + depth / 8) * p ), Math.round( (4 + depth / 5) * p ) );
 			case NUMB:   return Messages.get( BladeOil.class, key, pct( 0.2f * p ) );
 			case LAME:   return Messages.get( BladeOil.class, key, turns( 3f * p ), pct( 0.2f * p ) );

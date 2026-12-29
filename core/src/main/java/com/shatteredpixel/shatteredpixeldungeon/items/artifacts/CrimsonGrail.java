@@ -50,7 +50,6 @@ import com.shatteredpixel.shatteredpixeldungeon.effects.Chains;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Effects;
 import com.shatteredpixel.shatteredpixeldungeon.effects.particles.BloodParticle;
 import com.shatteredpixel.shatteredpixeldungeon.effects.particles.ShadowParticle;
-import com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfEnergy;
 import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfTeleportation;
 import com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfBlastWave;
 import com.shatteredpixel.shatteredpixeldungeon.mechanics.Ballistica;
@@ -1183,7 +1182,7 @@ public class CrimsonGrail extends Artifact {
 					&& target.buff( MagicImmune.class ) == null && Regeneration.regenOn()){
 				Hero hero = (Hero) target;
 				float perTurn = 1f / 60f;
-				perTurn *= RingOfEnergy.artifactChargeMultiplier( target );
+				perTurn *= rechargeSpeedMultiplier( target );
 				if (hero.subClass == HeroSubClass.BLOOD_LORD) perTurn *= 2f;
 				perTurn *= 1f + 0.25f * hero.pointsInTalent( Talent.DEEP_CUP );
 				//피의 성배를 함께 장착하면 20% + 피의 성배 레벨당 10% 빨라짐 (+10이면 2.2배)

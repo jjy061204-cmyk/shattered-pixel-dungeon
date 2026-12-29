@@ -767,9 +767,14 @@ public class Item implements Bundlable {
 						public void call() {
 							curUser = user;
 							Item i = detachToThrow(user);
-							user.spend(delay);
 							if (i != null) land(user, i, cell);
-							user.next();
+							//specific check for force cube, which can be thrown at empty tile but still kill
+							if (user.buff(Talent.LethalMomentumTracker.class) != null){
+								user.buff(Talent.LethalMomentumTracker.class).detach();
+								user.next();
+							} else {
+								user.spendAndNext(delay);
+							}
 						}
 					});
 		}

@@ -186,7 +186,7 @@ public class RiftEmpowered extends Buff {
 				Buff.affect( enemy, Bleeding.class ).set( Math.max( 3, dmg * 0.4f ) );
 				break;
 			case VENOM:
-				Buff.affect( enemy, Poison.class ).set( 4 + dmg / 3f );
+				Buff.affect( enemy, Poison.class ).set( 5 + dmg / 3f );
 				break;
 			case LEECH: {
 				int heal = Math.min( attacker.HT - attacker.HP, Math.round( dmg * 0.4f ) );

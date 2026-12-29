@@ -82,7 +82,7 @@ public class Imp extends NPC {
 		}
 
 		//모드: 뒤집힌 던전에서는 퀘스트를 마치기만 하면 도시 끝자락(16층)에 상점을 차리러 감
-		if (Quest.isCompleted() && (Quest.score > 2000 || com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.on())
+		if (Quest.isCompleted() && (Quest.score >= 1000 || com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.on())
 				&& fieldOfView != null && !fieldOfView[Dungeon.hero.pos]){
 			flee();
 		} else if (!Quest.given && Dungeon.level.visited[pos]) {
@@ -172,7 +172,7 @@ public class Imp extends NPC {
 			} else if (!Quest.isCompleted()) {
 				tell(Messages.get(Imp.this, "quest_in_progress"));
 			} else {
-				if (Quest.score <= 2000){
+				if (Quest.score < 1000){
 					tell(Messages.get(Imp.this, up("quest_completed_bad")));
 				} else if (Quest.score < 4000){
 					tell(Messages.get(Imp.this, up("quest_completed_good")));
@@ -405,7 +405,7 @@ public class Imp extends NPC {
 		public static boolean earnedShop() {
 			//모드: 뒤집힌 던전은 임프를 드워프 왕보다 나중에 만나므로 왕의 방 상점이 없음 (대신 도시 끝자락 16층의 상인 자리에 나옴: InvertedDungeon.impShop)
 			if (com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.on()) return false;
-			return completed && (oldQuest || score > 2000);
+			return completed && (oldQuest || score >= 1000);
 		}
 	}
 }

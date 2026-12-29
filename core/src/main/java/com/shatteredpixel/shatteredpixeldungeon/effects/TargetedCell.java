@@ -36,7 +36,7 @@ public class TargetedCell extends Image implements Bundlable {
 	public float time;
 	//모드: 예고 칸 색 (기본은 원작 빨강, 모드 보스는 저마다 고유한 색)
 	public int color = DEFAULT_COLOR;
-	public static final int DEFAULT_COLOR = 0xFF0000;
+	public static final int DEFAULT_COLOR = 0xFF4444;
 
 	//모드: 원작 그림이 노랑이라 곱하기만으로는 푸른빛이 나지 않음 → 푸른 예고(대마법사·마도사)는 푸른빛을 더해 제 색으로
 	public boolean pure = false;
@@ -68,13 +68,12 @@ public class TargetedCell extends Image implements Bundlable {
 
 	public TargetedCell distant(){
 		far = time > Actor.now() + 1.01f;
-		if (far) alpha = FAR;
 		return this;
 	}
 
-	private static final float FAR = 0.3f;
+	private static final float FAR = 0.3f, FAR_SIZE = 0.67f;
 
-	private float alpha;
+	private float left;
 
 	public static SparseArray<TargetedCell> cells = new SparseArray<>();
 
@@ -94,7 +93,7 @@ public class TargetedCell extends Image implements Bundlable {
 
 		hardlight(color);
 
-		alpha = 1f;
+		left = 1f;
 		this.time = time;
 
 		alpha(1f);
@@ -105,21 +104,28 @@ public class TargetedCell extends Image implements Bundlable {
 		}
 	}
 
+	//exponent to modify time left with to get alpha and size
+	//This number is chosen so we get ~80% size/opacity at 0.6 seconds left
+	private static final float SCALE_FACTOR = 0.4368f;
+
+	//realtime remaining to pause at while waiting for actors to resolve
+	private static final float PAUSE_TIME = 0.6f;
+
 	@Override
 	public void update() {
-		alpha -= Game.elapsed;
+		left -= Game.elapsed;
 		if (far){
-			alpha = FAR;
-			if (time <= Actor.now() + 1.01f){
-				far = false;
-				alpha = 1f;
-			}
+			left = 1f;
+			if (time <= Actor.now() + 1.01f) far = false;
 		} else if (time >= Actor.now()){
-			alpha = Math.max(alpha, 0.6f);
+			left = Math.max(left, PAUSE_TIME);
 		}
-		if (alpha > 0) {
-			alpha( alpha );
-			scale.set( (float)Math.pow(alpha, 0.33f) );
+		if (far) {
+			alpha( FAR );
+			scale.set( FAR_SIZE );
+		} else if (left > 0) {
+			alpha( (float)Math.pow(left, SCALE_FACTOR) );
+			scale.set( (float)Math.pow(left, SCALE_FACTOR) );
 		} else {
 			time = 0;
 			synchronized (cells) { com.watabou.noosa.LockProbe.at( "TargetedCell.cells", cells );

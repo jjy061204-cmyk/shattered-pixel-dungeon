@@ -21,6 +21,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.tiles;
 
+import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Blacksmith;
 import com.shatteredpixel.shatteredpixeldungeon.levels.CitadelLevel;
@@ -312,6 +313,21 @@ public class DungeonTileSheet {
 	private static int[] doorTiles = new int[]{
 			Terrain.DOOR, Terrain.LOCKED_DOOR, Terrain.HERO_LKD_DR, Terrain.CRYSTAL_DOOR, Terrain.OPEN_DOOR
 	};
+
+	//모드: 지금 층이 원작 타일 시트를 쓰는지, 쓴다면 어느 지역 것인지(0~4). 원작 4.0.4의 문 아랫부분 덧그림과 문 그늘은
+	// 원작 지역 그림에 맞춘 것이라, 자체 타일을 쓰는 층(-1)에는 덧그리지 않음
+	public static int doorRegion(){
+		String tex = Dungeon.level == null ? null : Dungeon.level.tilesTex();
+		if (tex == null) return -1;
+		switch (tex){
+			case Assets.Environment.TILES_SEWERS: return 0;
+			case Assets.Environment.TILES_PRISON: return 1;
+			case Assets.Environment.TILES_CAVES: case Assets.Environment.TILES_CAVES_CRYSTAL: case Assets.Environment.TILES_CAVES_GNOLL: return 2;
+			case Assets.Environment.TILES_CITY: return 3;
+			case Assets.Environment.TILES_HALLS: return 4;
+			default: return -1;
+		}
+	}
 
 	public static boolean doorTile(int tile){
 		for (int i : doorTiles)

@@ -4,7 +4,7 @@ buildscript {
         mavenCentral()
     }
     dependencies {
-        classpath 'com.android.tools.build:gradle:9.2.0'
+        classpath 'com.android.tools.build:gradle:9.4.1'
     }
 }
 
@@ -13,20 +13,22 @@ allprojects {
     ext {
         appName = 'Mirror Pixel Dungeon'
         appPackageName = 'com.shatteredpixel.shatteredpixeldungeon'
+        //모드: 오류 신고가 원작 개발자에게 가지 않도록 비워 둠 (비어 있으면 메일 단추가 나오지 않음)
+        appDevEmail = ''
 
         //Full releases gets +2 on version code, needed for an F-Droid quirk
-        appVersionCode = 922
-        appVersionName = '4.0.2'
+        appVersionCode = 937
+        appVersionName = '4.0.4'
 
         appJavaCompatibility = JavaVersion.VERSION_11
 
-        appAndroidCompileSDK = 36   //Android 15
+        appAndroidCompileSDK = 37   //Android 16
         appAndroidMinSDK = 21       //Android 5.0
-        appAndroidTargetSDK = 36    //Android 15
+        appAndroidTargetSDK = 37    //Android 16
 
-        gdxVersion = '1.14.0'
+        gdxVersion = '1.14.2'
         gdxControllersVersion = '2.2.4'
-        robovmVersion = '2.3.24'
+        robovmVersion = '2.3.26'
     }
     version = appVersionName
 
