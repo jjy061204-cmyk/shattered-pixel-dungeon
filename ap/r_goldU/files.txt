@@ -1,5 +1,0 @@
-cov.exec
-log.txt
-n03_goldU_open_0.png
-n03_goldU_open_1.png
-n03_goldU_open_2.png
