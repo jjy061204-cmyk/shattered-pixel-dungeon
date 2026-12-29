@@ -353,6 +353,8 @@ public class QuickSlotButton extends Button {
 		if (Dungeon.hero == null || target == null){
 			return -1;
 		}
+		//모드: 마도서 없이 마법을 겨눌 때
+		if (item == null) item = new Item();
 
 		//first try to directly target
 		if (item.quickAim(Dungeon.hero, target.pos) == target.pos) {

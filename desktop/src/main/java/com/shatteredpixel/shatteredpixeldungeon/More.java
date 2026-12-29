@@ -527,7 +527,7 @@ r = new RingOfFocus(); r.identify(); r.level( lv ); h.belongings.ring = r; r.act
 	static void newschool( Hero h, School sc ) throws Exception {
 		st++; int k = 0; wait( 1000 ); if (h.buff( Hunger.class ) != null) h.buff( Hunger.class ).satisfy( 100 ); Mana m = Mana.of( h );
 		if (st == ++k){ Gdx.graphics.setWindowedMode( 1200, 900 ); wait( 3500 ); a.arena( h ); return; }
-		if (st == ++k){ h.lvl = 24; h.STR = 20; h.updateHT( true ); a.sch( h, sc.sub ); a.tome( h, 8 ); set( Mana.class, m, "bosses", 4 ); MageFX.preload( sc ); ns = MageSpell.ofSchool( sc, false ); ns.addAll( MageSpell.ofSchool( sc, true ) ); ck( ns.size() == 8, sc + " 마법 " + ns.size() ); sub = 0; wait( 2500 ); return; }
+		if (st == ++k){ h.lvl = 24; h.STR = 20; h.updateHT( true ); a.sch( h, sc.sub ); ArcaneTome tm = new ArcaneTome(); tm.identify(); tm.level( 8 ); h.belongings.weapon = tm; set( Mana.class, m, "bosses", 4 ); MageFX.preload( sc ); ns = MageSpell.ofSchool( sc, false ); ns.addAll( MageSpell.ofSchool( sc, true ) ); ck( ns.size() == 8, sc + " 마법 " + ns.size() ); sub = 0; wait( 2500 ); return; }
 		// 1. 여덟 마법 (월광은 상현달로 한 번, 보름달로 한 번 더)
 		if (st == ++k){ int i = sub % 8; MageSpell q = ns.get( i ); int[][] at = NP; if (q == MageSpell.FLASH_DASH) at = new int[][]{ { 4, 0 }, { 4, 2 }, { 1, 3 }, { 1, -3 } }; if (q == MageSpell.METEOR_DIVE) at = new int[][]{ { 4, 0 }, { 5, 1 }, { 3, -1 }, { 3, 2 } }; if (q == MageSpell.MOON_BLADE || q == MageSpell.PROMINENCE) at = new int[][]{ { 2, 0 }, { 4, 0 }, { 3, 3 }, { -2, -2 } };
 			nset( h, at, 90000 ); if (sc == School.MOON) nphase( h, sub < 8 ? 1 : 2 ); if (q == MageSpell.SUN_EMBRACE){ Buff.affect( h, MageSun.Sunlet.class ); set( MageSun.Sunlet.class, h.buff( MageSun.Sunlet.class ), "size", 3 ); set( MageSun.Sunlet.class, h.buff( MageSun.Sunlet.class ), "left", 6 ); h.HP = 1000; } if (q == MageSpell.SUNBEAM) Buff.prolong( kf[0], Blindness.class, 5f );
@@ -559,7 +559,7 @@ r = new RingOfFocus(); r.identify(); r.level( lv ); h.belongings.ring = r; r.act
 		if (st == ++k){ ck( h.ready, "NEW 특성 최대 " + ns.get( sub ).title() + " 피해" + nd() + bs( h ) ); if (++sub < 8) st -= 2; else sub = 0; return; }
 		// 6. 창 (세로 휴대폰)
 		if (st == ++k){ Gdx.graphics.setWindowedMode( 675, 1500 ); wait( 4500 ); return; }
-		if (st == ++k){ npts( h, 1 ); a.show( new WndMageSpells( ArcaneTome.held( h ), h, false ) ); return; }
+		if (st == ++k){ npts( h, 1 ); a.sch( h, sc.sub ); a.show( new WndMageSpells( ArcaneTome.held( h ), h, false ) ); return; }
 		if (st == ++k){ a.snap( "spells" ); a.show( new WndInfoSubclass( HeroClass.MAGE, sc.sub ) ); return; }
 		if (st == ++k){ a.snap( "sub" ); a.sch( h, HeroSubClass.NONE ); a.show( new WndSchools( new SchoolGrimoire(), h ) ); return; }
 		if (st == ++k){ a.snap( "schools" ); a.pages( h, HeroClass.MAGE, "", 2 ); return; }
