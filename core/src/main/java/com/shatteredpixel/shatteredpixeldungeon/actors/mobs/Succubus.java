@@ -52,7 +52,7 @@ import java.util.ArrayList;
 
 public class Succubus extends Mob {
 
-	private int blinkCooldown = 0;
+	protected int blinkCooldown = 0;   //모드: 도서관의 사서가 큰 소리를 들으면 곧바로 씀
 
 	//모드: 이번에 걷지 않고 순간이동할지 (예지의 부적)
 	boolean aboutToBlink( int target ){

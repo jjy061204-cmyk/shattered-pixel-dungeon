@@ -517,6 +517,7 @@ public abstract class Wand extends Item {
 	}
 
 	public void wandUsed() {
+		com.shatteredpixel.shatteredpixeldungeon.actors.mobs.LibraryMobs.noise( Dungeon.hero.pos, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.LibraryMobs.LOUD );   //모드: 도서관의 사서
 		if (!isIdentified()) {
 			float uses = Math.min( availableUsesToID, Talent.itemIDSpeedFactor(Dungeon.hero, this) );
 			availableUsesToID -= uses;

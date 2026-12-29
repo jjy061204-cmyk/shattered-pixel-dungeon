@@ -232,7 +232,12 @@ com.shatteredpixel.shatteredpixeldungeon.items.armor.StormPlate
 com.shatteredpixel.shatteredpixeldungeon.items.armor.Tracksuit
 com.shatteredpixel.shatteredpixeldungeon.items.armor.TrenchCoat
 com.shatteredpixel.shatteredpixeldungeon.items.armor.VampireArmor
+com.shatteredpixel.shatteredpixeldungeon.items.armor.glyphs.Adaptation
+com.shatteredpixel.shatteredpixeldungeon.items.armor.glyphs.Mending
+com.shatteredpixel.shatteredpixeldungeon.items.armor.glyphs.Retribution
+com.shatteredpixel.shatteredpixeldungeon.items.armor.glyphs.Rime
 com.shatteredpixel.shatteredpixeldungeon.items.armor.glyphs.SpiritGlyph
+com.shatteredpixel.shatteredpixeldungeon.items.armor.glyphs.Transference
 com.shatteredpixel.shatteredpixeldungeon.items.artifacts.ClockworkExoskeleton
 com.shatteredpixel.shatteredpixeldungeon.items.artifacts.CrimsonGrail
 com.shatteredpixel.shatteredpixeldungeon.items.artifacts.DemonContract

@@ -1744,6 +1744,7 @@ public class Hero extends Char {
 	}
 	
 	public void rest( boolean fullRest ) {
+		com.shatteredpixel.shatteredpixeldungeon.actors.mobs.LibraryMobs.hush();   //모드: 숨을 죽임
 		spendAndNextConstant( TIME_TO_REST );
 		if (hasTalent(Talent.HOLD_FAST)){
 			if (heroClass != HeroClass.WARRIOR || buff(BrokenSeal.WarriorShield.class) != null) {
@@ -2731,6 +2732,10 @@ public class Hero extends Char {
 
 		super.move( step, travelling);
 		
+		if (travelling) {   //모드: 거대한 도서관의 사서는 발소리로 영웅을 찾음
+			if (flying) com.shatteredpixel.shatteredpixeldungeon.actors.mobs.LibraryMobs.hush();
+			else com.shatteredpixel.shatteredpixeldungeon.actors.mobs.LibraryMobs.noise( pos, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.LibraryMobs.STEP );
+		}
 		if (!flying && travelling) {
 			if (Dungeon.level.water[pos]) {
 				Sample.INSTANCE.play( Assets.Sounds.WATER, 1, Random.Float( 0.8f, 1.25f ) );
@@ -2763,6 +2768,7 @@ public class Hero extends Char {
 		boolean wasEnemy = attackTarget.alignment == Alignment.ENEMY
 				|| (attackTarget instanceof Mimic && attackTarget.alignment == Alignment.NEUTRAL);
 
+		com.shatteredpixel.shatteredpixeldungeon.actors.mobs.LibraryMobs.noise( pos, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.LibraryMobs.BLOW );   //모드: 싸우는 소리
 		boolean hit = attack(attackTarget);
 		
 		Invisibility.dispel();
@@ -3015,6 +3021,7 @@ public class Hero extends Char {
 		}
 		
 		if (intentional) {
+			com.shatteredpixel.shatteredpixeldungeon.actors.mobs.LibraryMobs.hush();   //모드: 숨을 죽임
 			sprite.showStatus( CharSprite.DEFAULT, Messages.get(this, "search") );
 			sprite.operate( pos );
 			if (!Dungeon.level.locked) {

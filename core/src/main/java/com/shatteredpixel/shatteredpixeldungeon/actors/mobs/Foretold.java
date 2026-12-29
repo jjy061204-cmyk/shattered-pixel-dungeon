@@ -91,6 +91,11 @@ public class Foretold {
 	}
 
 	private void think( Hero hero ){
+		//거대한 도서관의 몹: 소리를 듣거나 서가를 드나드는 움직임은 미리 알 수 없음
+		if (mob instanceof LibraryMobs.Erratic){
+			at = Float.MAX_VALUE;
+			return;
+		}
 		mob.fieldOfView = new boolean[Dungeon.level.length()];
 		Dungeon.level.updateFieldOfView( mob, mob.fieldOfView );
 
@@ -150,6 +155,7 @@ public class Foretold {
 			}
 			//왕도의 쇠뇌 기사는 사거리 안이면 그 자리에서 겨눔
 			if (mob instanceof com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel.RoyalCrossbow && inView && Dungeon.level.distance( mob.pos, goal ) <= 7) return -1;
+			if (mob instanceof LibraryMobs.Scribe) return closer( goal );   //필경사는 물러나지 않음
 			if (mob instanceof GnollTrickster || mob instanceof Scorpio || mob instanceof DragonNestMobs.DragonkinHunter) return inView ? away( goal ) : -1;
 			//순간이동할 자리는 아직 정해지지 않음
 			if (mob instanceof Succubus && ((Succubus) mob).aboutToBlink( goal )) return -1;

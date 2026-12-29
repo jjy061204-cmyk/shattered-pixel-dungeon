@@ -797,6 +797,7 @@ public class Item implements Bundlable {
 			ThrowerBelt.extraHit( user, i, cell );
 		}
 		i.onThrow( cell );
+		if (com.shatteredpixel.shatteredpixeldungeon.actors.Actor.findChar( cell ) == null) com.shatteredpixel.shatteredpixeldungeon.actors.mobs.LibraryMobs.clatter( cell );   //모드: 도서관의 사서가 소리에 이끌림
 	}
 
 	public float castDelay( Char user, int cell ){
