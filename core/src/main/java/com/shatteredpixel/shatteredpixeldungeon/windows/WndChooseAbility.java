@@ -43,8 +43,7 @@ import com.watabou.utils.Random;
 public class WndChooseAbility extends Window {
 
 	//모드: 좁은 휴대폰(135칸)에서 창틀 양옆이 잘리지 않게
-	// 능력이 넷 이상이면(유물수집가) 가로 화면에서는 넓게 펴서 화면 안에 들어오게 함
-	private final int WIDTH		= (int) Math.min( PixelScene.landscape() && Dungeon.hero != null && Dungeon.hero.heroClass.armorAbilities().length > 3 ? 230 : 130, PixelScene.uiCamera.width - chrome.marginHor() );
+	private final int WIDTH		= (int) Math.min( 130, PixelScene.uiCamera.width - chrome.marginHor() );
 	private static final float GAP		= 2;
 
 	public WndChooseAbility(final KingsCrown crown, final Armor armor, final Hero hero){

@@ -102,6 +102,14 @@ public class LibraryMobs {
 		private float heardAt = 0;
 		private float sureUntil = -1;   //부딪히거나 맞아서 숨을 죽여도 놓치지 않는 동안
 
+		//저장할 때(앱을 내릴 때도) 시계가 당겨짐: 적어 둔 때도 함께 당기지 않으면 수백 턴 동안 영웅을 알고 있게 됨
+		@Override
+		public void fixTime( float decrement ) {
+			super.fixTime( decrement );
+			heardAt -= decrement;
+			sureUntil -= decrement;
+		}
+
 		private boolean blind(){ return alignment == Alignment.ENEMY && buff( Amok.class ) == null; }
 
 		boolean hear( int cell, int reach ){
