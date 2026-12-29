@@ -1,0 +1,16 @@
+cov.exec
+log.txt
+n03_magusgrandC_about_0.png
+n03_magusgrandC_en_0.png
+n03_magusgrandC_grimoire_0.png
+n03_magusgrandC_info_0.png
+n03_magusgrandC_land_0.png
+n03_magusgrandC_orbs_0.png
+n03_magusgrandC_reload_0.png
+n03_magusgrandC_ring_0.png
+n03_magusgrandC_schools_0.png
+n03_magusgrandC_schools_port_0.png
+n03_magusgrandC_spells_0.png
+n03_magusgrandC_sub_0.png
+n03_magusgrandC_sub_en_0.png
+n03_magusgrandC_tome_0.png
