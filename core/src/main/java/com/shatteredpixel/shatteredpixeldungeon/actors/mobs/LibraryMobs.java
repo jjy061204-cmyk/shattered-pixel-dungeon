@@ -139,6 +139,21 @@ public class LibraryMobs {
 			return super.chooseEnemy();
 		}
 
+		//보지 못하는 영웅의 자리로 걸어 들어가지 않고, 부딪히면 알아챔
+		@Override
+		protected int nextStep( int target ) {
+			int step = super.nextStep( target );
+			if (!blind() || heard) return step;
+			int hero = Dungeon.hero.pos;
+			if (step == hero || step == -1 && target == hero && Dungeon.level.adjacent( pos, hero )){
+				route( null );
+				heard = true;
+				heardAt = Actor.now();
+				return -1;
+			}
+			return step;
+		}
+
 		//들은 소리의 주인은 놓치지 않음
 		private class Prowl extends Mob.Wandering {
 			@Override
@@ -210,7 +225,7 @@ public class LibraryMobs {
 
 		private static boolean free( int c, Char me ){
 			Char ch = Actor.findChar( c );
-			return Dungeon.level.passable[c] && !Dungeon.level.avoid[c] && (ch == null || ch == me);
+			return Dungeon.level.passable[c] && !Dungeon.level.avoid[c] && (ch == null || ch == me) && fits( me, c );
 		}
 
 		//아직 제자리가 없으면 가장 가까운 서가를 찾음. 아무도 보지 않을 때는 그 서가에서 나온 것으로 침
@@ -534,10 +549,15 @@ public class LibraryMobs {
 		}
 	}
 
+	//거대한 강화 개체는 넓은 자리에만 설 수 있음
+	public static boolean fits( Char ch, int cell ){
+		return !Char.hasProp( ch, Char.Property.LARGE ) || Dungeon.level.openSpace[cell];
+	}
+
 	// ───── 책벌레 (리퍼 악마 자리) ─────
 
 	//foe 곁(두 칸 안)에서 서가에 붙은 빈칸. 벌레가 기어 나올 수 있는 곳
-	private static int burrowExit( int foe, int least, int most ){
+	private static int burrowExit( Mob me, int foe, int least, int most ){
 		ArrayList<Integer> cells = new ArrayList<>();
 		int closest = Integer.MAX_VALUE;
 		int w = Dungeon.level.width(), fx = foe % w, fy = foe / w;
@@ -546,7 +566,7 @@ public class LibraryMobs {
 		for (int y = fy - most; y <= fy + most; y++) for (int x = fx - most; x <= fx + most; x++){
 			if (x < 1 || y < 1 || x >= w - 1 || y >= Dungeon.level.height() - 1) continue;
 			int c = x + y * w, d = Dungeon.level.distance( c, foe );
-			if (d < least || d > closest || !Dungeon.level.passable[c] || Dungeon.level.avoid[c] || PathFinder.distance[c] == Integer.MAX_VALUE || Actor.findChar( c ) != null || !byShelf( c )) continue;
+			if (d < least || d > closest || !Dungeon.level.passable[c] || Dungeon.level.avoid[c] || PathFinder.distance[c] == Integer.MAX_VALUE || Actor.findChar( c ) != null || !byShelf( c ) || !fits( me, c )) continue;
 			if (d < closest){
 				closest = d;
 				cells.clear();
@@ -605,7 +625,7 @@ public class LibraryMobs {
 				}
 				if (enemy != null && enemyInFOV && burrowRest <= 0 && !rooted && !isCharmedBy( enemy )
 						&& Dungeon.level.distance( pos, enemy.pos ) >= 3 && byShelf( pos )){
-					int c = burrowExit( enemy.pos, 1, 2 );
+					int c = burrowExit( Bookworm.this, enemy.pos, 1, 2 );
 					if (c != -1){
 						exit = c;
 						enemySeen = true;
@@ -629,7 +649,7 @@ public class LibraryMobs {
 		private void emerge( int to ){
 			if (Actor.findChar( to ) != null){
 				int near = -1;
-				for (int n : PathFinder.NEIGHBOURS8) if (Dungeon.level.passable[to + n] && Actor.findChar( to + n ) == null && byShelf( to + n )) near = to + n;
+				for (int n : PathFinder.NEIGHBOURS8) if (Dungeon.level.passable[to + n] && Actor.findChar( to + n ) == null && byShelf( to + n ) && fits( this, to + n )) near = to + n;
 				if (near == -1){
 					spend( TICK );
 					sprite.idle();
@@ -694,7 +714,7 @@ public class LibraryMobs {
 		@Override
 		protected int spawnCell( ArrayList<Integer> around ) {
 			if (hasShelves() && Dungeon.hero != null && Dungeon.hero.isAlive() && Dungeon.level.distance( pos, Dungeon.hero.pos ) > 5){
-				int c = burrowExit( Dungeon.hero.pos, 5, 9 );
+				int c = burrowExit( this, Dungeon.hero.pos, 5, 9 );
 				if (c != -1){
 					if (Dungeon.level.heroFOV[c]){
 						GLog.w( Messages.get( this, "crawl" ) );

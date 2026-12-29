@@ -297,7 +297,7 @@ public class LibraryLevel extends HallsLevel implements FireBan {
 				boolean far = true;
 				for (int t : taken) if (distance( t, c ) <= 5) far = false;
 				Mob there = findMob( c + width() );
-				if (!far || there != null && there != m) continue;
+				if (!far || there != null && there != m || Char.hasProp( m, Char.Property.LARGE ) && !openSpace[c + width()]) continue;
 				m.pos = c + width();
 				((LibraryMobs.Grimoire) m).settle( m.pos, c );
 				taken.add( c );
