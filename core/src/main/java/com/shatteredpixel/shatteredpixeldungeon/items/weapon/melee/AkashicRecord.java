@@ -106,8 +106,10 @@ public class AkashicRecord extends MeleeWeapon {
 
 	//주문서를 읽으면 책장이 가득 참 (ThemeFx.onScrollRead)
 	public static void onScrollRead( Hero hero ){
-		if (hero.belongings.weapon() instanceof AkashicRecord){
-			AkashicRecord r = (AkashicRecord) hero.belongings.weapon();
+		//왼손에 든 것도 (서부 쌍검술)
+		for (Object w : new Object[]{ hero.belongings.weapon(), hero.belongings.secondWep() }){
+			if (!(w instanceof AkashicRecord)) continue;
+			AkashicRecord r = (AkashicRecord) w;
 			if (r.pages < PAGES){
 				r.turnPage( hero, PAGES );
 				r.updateQuickslot();

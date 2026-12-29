@@ -21,6 +21,7 @@ import com.shatteredpixel.shatteredpixeldungeon.effects.SwordStyleFX;
 import com.shatteredpixel.shatteredpixeldungeon.effects.FloatingText;
 import com.shatteredpixel.shatteredpixeldungeon.items.KindOfWeapon;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.enchantments.Swift;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.MeleeWeapon;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.MissileWeapon;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
@@ -222,6 +223,11 @@ public class Swordsmanship extends Buff implements ActionIndicator.Action {
 		return true;
 	}
 
+	//이어서 한 번 더 휘두를 수 있는지: 첫 타에 동료가 되었거나(타락) 매혹되었거나 닿지 않게 되면 멈춤
+	public static boolean canStrike( Hero hero, Char enemy ){
+		return enemy != null && enemy.isAlive() && hero.isAlive() && enemy.alignment != Char.Alignment.ALLY && !hero.isCharmedBy( enemy ) && hero.canAttack( enemy );
+	}
+
 	//평타 한 번을 마친 뒤 (Hero.onAttackComplete): 쌍격이면 왼손도 이어서 휘두름. 더 걸리는 시간을 돌려줌 (두 무기 중 느린 쪽에 맞춤)
 	public static float afterAttack( Hero hero, Char enemy, float delay ){
 		Swordsmanship s = of( hero );
@@ -234,12 +240,16 @@ public class Swordsmanship extends Buff implements ActionIndicator.Action {
 		if (s.beat == 2){
 			KindOfWeapon right = hero.belongings.weapon(), left = hero.belongings.secondWep();
 			float r = right.delayFactor( hero ), l = left.delayFactor( hero );
-			if (l > r && r > 0) more = delay * (l / r - 1f);
-			if (enemy != null && enemy.isAlive() && hero.isAlive()){
-				hero.belongings.offhand = true;
+			boolean rush = hero.buff( Swift.Rush.class ) != null;
+			hero.belongings.offhand = true;
+			//오른손에 맞아 밀려나거나 타락한 적, 왼손의 무기가 닿지 않는 적은 치지 않음 (이때는 오른손만큼의 시간만 듦)
+			if (canStrike( hero, enemy )){
+				if (l > r && r > 0) more = delay * (l / r - 1f);
 				s.pair = true;
 				hero.attack( enemy );
 				s.pair = false;
+				//왼손에서 찰나가 발동: 시간은 이미 정해졌으므로 여기서 줄임
+				if (!rush && hero.buff( Swift.Rush.class ) != null) more -= (delay + more) * (1f - 1f / Swift.FASTER);
 			}
 		}
 		s.setBeat( (s.beat + 1) % 3 );

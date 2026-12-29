@@ -886,16 +886,21 @@ public class LibraryMobs {
 				if (unleash( foe )){
 					rest = Random.IntRange( 5, 7 );
 					if (sprite != null) sprite.turnTo( pos, foe.pos );
-					spend( ChampionStrike.delay( this ) );
+					spend( Math.max( ChampionStrike.delay( this ), aimedFor() ) );
 					return true;
 				}
 			}
 			return super.act();
 		}
 
-		//도서관장이 겨누는 동안에는 겨누지 않음 (피할 길이 겹쳐 막히지 않게)
+		private float aimedFor(){
+			ChampionStrike s = buff( ChampionStrike.class );
+			return s == null ? 0 : s.cooldown();
+		}
+
+		//도서관장이나 다른 정령이 겨누는 동안에는 겨누지 않음 (바닥의 예고는 한 번에 하나만)
 		private boolean keeperAims(){
-			for (Mob m : Dungeon.level.mobs) if (m instanceof HeadLibrarian && ChampionStrike.pending( m )) return true;
+			for (Mob m : Dungeon.level.mobs) if ((m instanceof HeadLibrarian || m instanceof Primal) && m != this && ChampionStrike.pending( m )) return true;
 			return false;
 		}
 
@@ -960,7 +965,8 @@ public class LibraryMobs {
 		protected boolean unleash( Char foe ) {
 			ArrayList<Integer> cells = new ArrayList<>();
 			for (int n : PathFinder.NEIGHBOURS9) if (!Dungeon.level.solid[foe.pos + n]) cells.add( foe.pos + n );
-			ChampionStrike.aim( this, ChampionStrike.Style.EARTH, cells, 16, 24, 0 );
+			//도서관장의 룬 폭발과 같은 모양·같은 박자 (3x3, 두 턴 뒤)
+			ChampionStrike.aim( this, ChampionStrike.Style.EARTH, cells, 16, 24, 1, HeadLibrarian.canDodge( cells, 1 ) );
 			return true;
 		}
 	}

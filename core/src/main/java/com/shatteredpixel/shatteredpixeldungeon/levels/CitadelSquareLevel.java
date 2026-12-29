@@ -45,7 +45,7 @@ import com.watabou.utils.Reflection;
 
 import java.util.ArrayList;
 
-public class CitadelSquareLevel extends CitadelLevel {
+public class CitadelSquareLevel extends CitadelLevel implements BossGate.Hall {
 
 	public static final int BRANCH = 11;
 
@@ -181,6 +181,12 @@ public class CitadelSquareLevel extends CitadelLevel {
 		started = true;
 		if (inArena( Dungeon.hero.pos )) seal();
 		musicLater();
+	}
+
+	//보스방에 들어서기 전에는 보스를 때릴 수 없음
+	@Override
+	public boolean waiting( Char boss ) {
+		return boss instanceof Champion && !started && !inArena( Dungeon.hero.pos );
 	}
 
 	@Override

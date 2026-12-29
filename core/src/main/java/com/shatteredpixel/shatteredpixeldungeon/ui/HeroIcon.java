@@ -101,7 +101,7 @@ public class HeroIcon extends Image {
 	public static final int HEART_PIERCE    = 35;
 	public static final int CRIMSON_CROWN   = 36;
 	public static final int UNDYING_BLOOD   = 37;
-	public static final int LIFELINE        = 115;   //생명선 (12-21, tools/art-src/vamp/blood_sword.py)
+	public static final int LIFELINE        = 115;   //혈검 개방 (12-21, tools/art-src/vamp/blood_sword.py)
 
 	//cleric spells
 	public static final int GUIDING_LIGHT   = 40;

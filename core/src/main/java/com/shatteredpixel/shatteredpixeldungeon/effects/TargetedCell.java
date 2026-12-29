@@ -63,6 +63,17 @@ public class TargetedCell extends Image implements Bundlable {
 		return this;
 	}
 
+	//모드: 한 턴 넘게 남은 예고는 작고 옅게 보이다가, 이번 턴에 터질 때가 되면 번쩍이며 짙어짐
+	private boolean far = false;
+
+	public TargetedCell distant(){
+		far = time > Actor.now() + 1.01f;
+		if (far) alpha = FAR;
+		return this;
+	}
+
+	private static final float FAR = 0.3f;
+
 	private float alpha;
 
 	public static SparseArray<TargetedCell> cells = new SparseArray<>();
@@ -73,7 +84,7 @@ public class TargetedCell extends Image implements Bundlable {
 
 	public void reset( int pos, float time, int color ){
 		this.color = color;
-		pure = false;
+		pure = far = false;
 		copy(Icons.get(Icons.TARGET));
 		origin.set( width/2f );
 		camera = null;
@@ -97,7 +108,13 @@ public class TargetedCell extends Image implements Bundlable {
 	@Override
 	public void update() {
 		alpha -= Game.elapsed;
-		if (time >= Actor.now()){
+		if (far){
+			alpha = FAR;
+			if (time <= Actor.now() + 1.01f){
+				far = false;
+				alpha = 1f;
+			}
+		} else if (time >= Actor.now()){
 			alpha = Math.max(alpha, 0.6f);
 		}
 		if (alpha > 0) {

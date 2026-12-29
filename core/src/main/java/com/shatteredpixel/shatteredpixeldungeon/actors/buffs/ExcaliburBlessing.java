@@ -35,8 +35,7 @@ public class ExcaliburBlessing extends Buff {
 
 	//영웅이 행동할 때마다 엑스칼리버를 들고 있는지 확인해서 붙이거나 뗌
 	public static void update( Hero hero ){
-		boolean wielding = hero.belongings.weapon() instanceof Excalibur
-				&& !((Excalibur) hero.belongings.weapon()).sealed;
+		boolean wielding = Excalibur.wielded( hero );
 		ExcaliburBlessing b = hero.buff( ExcaliburBlessing.class );
 		if (wielding && b == null){
 			Buff.affect( hero, ExcaliburBlessing.class );

@@ -415,6 +415,10 @@ public class SanctuaryColossus extends Mob {
 
 	@Override
 	public void damage( int dmg, Object src ) {
+		if (com.shatteredpixel.shatteredpixeldungeon.levels.BossGate.shut( this )){   //보스방 밖에서는 통하지 않고 깨어나지도 않음
+			super.damage( dmg, src );
+			return;
+		}
 		if (!awake) awaken();
 		if (overload <= 0 && dmg > 0){
 			//봉인의 갑주

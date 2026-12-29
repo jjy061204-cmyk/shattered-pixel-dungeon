@@ -12,6 +12,7 @@ package com.shatteredpixel.shatteredpixeldungeon.effects;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ChampionStrike;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.LibrarySprites;
@@ -61,6 +62,49 @@ public class ShelfFX extends Image {
 			if (visible && cell < Dungeon.level.heroFOV.length) CellEmitter.bottom( cell ).burst( Speck.factory( Speck.DUST ), 2 );
 			killAndErase();
 		}
+	}
+
+	//움직이기 전에 그 자리에서 덜컹거리는 책장 한 칸
+	private static class Rattle extends Image {
+		private final float bx, by;
+		private final int dx, dy;
+		private final ChampionStrike until;
+		private float time = 0;
+
+		Rattle( int cell, int step, ChampionStrike until ){
+			super( Assets.Effects.LIBRARY_SHELF );
+			int w = Dungeon.level.width();
+			bx = x = cell % w * 16;
+			by = y = cell / w * 16 - 8;
+			dx = step == 1 ? 1 : step == -1 ? -1 : 0;
+			dy = step == w ? 1 : step == -w ? -1 : 0;
+			this.until = until;
+		}
+
+		@Override
+		public void update(){
+			super.update();
+			time += Game.elapsed;
+			//앞으로 두 번 들썩이고 잠깐 멎음
+			int k = (int) (time * 12) % 10;
+			int push = k == 1 || k == 4 ? 2 : k == 0 || k == 2 || k == 3 || k == 5 ? 1 : 0;
+			if (dx == 0 && dy == 0){
+				x = bx + (k < 6 ? (k % 2 == 0 ? -1 : 1) : 0);
+			} else {
+				x = bx + dx * push;
+				y = by + dy * push;
+			}
+			if (!until.armed()) killAndErase();
+		}
+	}
+
+	//cells: {책장 칸, 갈 쪽(0 = 제자리에서 흔들림)}
+	public static void brace( ArrayList<int[]> cells, ChampionStrike until ){
+		Collections.sort( cells, new Comparator<int[]>() {
+			@Override
+			public int compare( int[] a, int[] b ) { return a[0] - b[0]; }
+		} );
+		for (int[] c : cells) if (Dungeon.level.heroFOV[c[0]]) GameScene.effect( new Rattle( c[0], c[1], until ) );
 	}
 
 	private static void play( ArrayList<ShelfFX> all ){

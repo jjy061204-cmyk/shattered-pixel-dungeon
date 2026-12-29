@@ -2,11 +2,11 @@
  * Mirror Pixel Dungeon (Shattered Pixel Dungeon 모드)
  * 거대한 도서관 보스(25층): 잠식된 도서관장 (12-29)
  *  공중에 조금 떠서 마도서를 읽는 사람 크기의 보스. 모든 기술은 ChampionStrike로 예고하고, 시간제한은 없음
- *   서가 부리기 — 책장이 이어진 서가를 밀어 휩쓺(두 턴 예고). 영웅이 걸어서 벗어날 수 있는 수만 고르고, 국면이 오르면 둘·셋이 함께 움직임
- *   룬 광선     — 마도서에서 부채꼴로 뻗는 광선. 책장이 막아 줌
- *   룬 폭발     — 발밑에서 터지는 룬이 두세 번 뒤쫓음
- *   잉크 해일   — 가까운 적에게 부채꼴로 쏟는 잉크, 맞으면 앞이 보이지 않음
- *   금서의 문양 — (2국면부터) 세로줄과 가로줄 룬이 번갈아 바닥을 덮음
+ *  읽기 쉽게 (12-29, 사용자 요청): 바닥에는 한 번에 한 가지 예고만 뜨고(정령과 번갈아 씀), 모양은 늘 반듯하며 구멍을 뚫지 않음
+ *   주황 = 서가. 움직일 서가가 갈 쪽으로 덜컹거리다 두 턴 뒤 휩쓺. 영웅이 걸어서 벗어날 수 있는 수만 고르고, 국면이 오르면 둘·셋이 함께 움직임
+ *   파랑 = 룬. 광선(한 칸 너비의 곧은 줄, 책장이 막아 줌)·문양(두 칸씩 띄운 줄무늬, 세로와 가로가 번갈아)은 한 턴 뒤 → 한 걸음 옆으로
+ *             폭발(발밑의 3x3, 국면이 오르면 양옆·위아래에도)은 두 턴 뒤 → 두 걸음, 뒤쫓아 한 번 더
+ *   보라 = 잉크. 도서관장에게서 퍼지는 좁은 부채꼴, 두 턴 뒤. 맞으면 앞이 보이지 않음
  *   원시 정령   — 바람·바위·번개의 정령을 불러냄. 정령이 하나 살아 있을 때마다 받는 피해가 20% 줄어듦
  *  체력 2/3·1/3에서 국면이 바뀌며 모든 서가가 새로 늘어섬 (LibraryBossLevel.rearrange)
  *
@@ -52,7 +52,6 @@ import com.shatteredpixel.shatteredpixeldungeon.ui.BossHealthBar;
 import com.watabou.noosa.audio.Sample;
 import com.watabou.utils.Bundle;
 import com.watabou.utils.PathFinder;
-import com.watabou.utils.PointF;
 import com.watabou.utils.Random;
 import com.watabou.utils.Reflection;
 
@@ -96,8 +95,9 @@ public class HeadLibrarian extends Mob implements ChampionStrike.Struck {
 	private int combo = 0;                 //이어지는 박자
 	private int last = -1;
 	private int aimed = -1;                //지금 겨눈 기술
-	private int[] plan = new int[0];       //움직일 서가 (LibraryBossLevel.slide) 또는 광선이 닿는 끝 칸
-	private int offset = 0;                //문양의 줄 자리
+	private int[] plan = new int[0];       //움직일 서가 (LibraryBossLevel.slide), 광선이 닿는 끝 칸들, 폭발의 가운데 칸들
+	private int rayFrom = -1;              //광선이 뻗는 칸
+	private boolean breath = false;        //겨눈 기술이 막 터짐: 그 순간에는 평타를 치지 않음
 	private int summonRest = 0, slip = 0;
 
 	public int phase(){ return phase; }
@@ -175,7 +175,7 @@ public class HeadLibrarian extends Mob implements ChampionStrike.Struck {
 			enemySeen = enemyInFOV;
 			target = enemy.pos;
 
-			if (combo > 0){
+			if (combo > 0 && !crowded()){
 				combo--;
 				if (use( last, enemyInFOV, false )) return true;
 				combo = 0;
@@ -201,6 +201,13 @@ public class HeadLibrarian extends Mob implements ChampionStrike.Struck {
 			//붙은 적을 피해 책장 사이로 흩어짐
 			int d = Dungeon.level.distance( pos, enemy.pos );
 			if (enemyInFOV && d <= 1 && slip <= 0 && !rooted && Random.Int( 3 ) == 0 && drift()) return true;
+			//겨눈 기술이 터진 바로 그 순간에 평타까지 치면, 한 걸음 비켜 피한 적도 같은 때에 맞아 피할 수 없는 공격이 됨 (12-29, 사용자 제보)
+			if (breath){
+				breath = false;
+				sprite.turnTo( pos, enemy.pos );
+				spend( TICK );
+				return true;
+			}
 			if (enemyInFOV && !Dungeon.level.adjacent( pos, enemy.pos ) && d <= 3){
 				sprite.turnTo( pos, enemy.pos );
 				spend( TICK );
@@ -210,12 +217,17 @@ public class HeadLibrarian extends Mob implements ChampionStrike.Struck {
 		}
 	}
 
+	private boolean crowded(){
+		for (LibraryMobs.Primal p : servants()) if (ChampionStrike.pending( p )) return true;
+		return false;
+	}
+
 	private float[] weights( boolean seen ){
 		float[] w = new float[COUNT];
 		int d = Dungeon.level.distance( pos, enemy.pos );
-		boolean calm = true;   //정령이 겨누는 동안에는 서가를 움직이지 않음 (피할 길이 겹쳐 막히지 않게)
-		for (LibraryMobs.Primal p : servants()) if (ChampionStrike.pending( p )) calm = false;
-		w[SHELF] = calm && hall() != null ? 4 : 0;
+		//정령이 겨누는 동안에는 기다림: 바닥의 예고는 한 번에 하나만 (정령도 도서관장이 겨누면 기다림)
+		if (crowded()) return w;
+		w[SHELF] = hall() != null ? 4 : 0;
 		w[RAYS] = seen ? 3 : 0;
 		w[BURST] = seen ? 2.5f : 0;
 		w[INK] = seen && d <= 4 ? 2.5f : 0;
@@ -242,6 +254,7 @@ public class HeadLibrarian extends Mob implements ChampionStrike.Struck {
 		float k = strong() ? 1.15f : 1f;
 		ChampionStrike s = ChampionStrike.aim( this, style, cells, Math.round( min * k ), Math.round( max * k ), extra, wide );
 		aimed = m;
+		breath = false;
 		spend( ChampionStrike.delay( this ) + extra );
 		return s;
 	}
@@ -276,7 +289,7 @@ public class HeadLibrarian extends Mob implements ChampionStrike.Struck {
 	private static final int SHELF_EXTRA = 1;
 
 	//영웅이 터지기 전까지 걸을 수 있는 칸 수 안에 겨눠진 칸을 벗어날 수 있는지
-	private static boolean canDodge( Collection<Integer> cells, float extra ){
+	static boolean canDodge( Collection<Integer> cells, float extra ){
 		Hero hero = Dungeon.hero;
 		if (!cells.contains( hero.pos )) return true;
 		if (hero.rooted || hero.paralysed > 0) return false;
@@ -330,7 +343,7 @@ public class HeadLibrarian extends Mob implements ChampionStrike.Struck {
 		}
 		call( "shelf" );
 		command( enemy.pos );
-		aim( SHELF, ChampionStrike.Style.SHELF, swept, 30, 44, SHELF_EXTRA, true );
+		l.brace( plan, aim( SHELF, ChampionStrike.Style.SHELF, swept, 30, 44, SHELF_EXTRA, true ) );
 		return true;
 	}
 
@@ -358,83 +371,113 @@ public class HeadLibrarian extends Mob implements ChampionStrike.Struck {
 		summonRest = 0;
 		call( "rearrange" );
 		command( Dungeon.hero.pos );
-		aim( REARRANGE, ChampionStrike.Style.SHELF, cells, 30, 44, SHELF_EXTRA, true );
+		ChampionStrike s = aim( REARRANGE, ChampionStrike.Style.SHELF, cells, 30, 44, SHELF_EXTRA, true );
+		if (hall() != null) hall().brace( null, s );
 	}
 
 	// ── 고대 마법 ──
 
+	private static final int RAY_LENGTH = 11, RAY_GAP = 30;
+
+	//한 줄기가 적을 곧장 꿰뚫고 나머지가 양옆으로 벌어짐. 광선마다 한 칸 너비의 줄 하나
 	private boolean rays(){
-		int w = Dungeon.level.width();
-		double a = Math.atan2( enemy.pos / w - pos / w, enemy.pos % w - pos % w );
-		int n = phase == 0 ? 3 : 5;
+		int w = Dungeon.level.width(), n = phase == 0 ? 3 : 5;
+		double turn = Math.atan2( enemy.pos / w - pos / w, enemy.pos % w - pos % w );
 		HashSet<Integer> cells = new HashSet<>();
 		int[] ends = new int[n];
 		for (int i = 0; i < n; i++){
-			double b = a + Math.toRadians( (i - (n - 1) / 2f) * 26 );
-			ends[i] = pos;
-			for (int k = 1; k <= 11; k++){
-				int x = pos % w + (int) Math.round( Math.cos( b ) * k ), y = pos / w + (int) Math.round( Math.sin( b ) * k );
-				if (x < 1 || y < 1 || x >= w - 1 || y >= Dungeon.level.height() - 1 || !floor( x + y * w )) break;
-				ends[i] = x + y * w;
-				cells.add( ends[i] );
-			}
+			int side = i - (n - 1) / 2;
+			ends[i] = ray( side == 0 ? enemy.pos : toward( turn + Math.toRadians( side * RAY_GAP ) ), cells );
 		}
 		cells.remove( pos );
 		if (!cells.contains( enemy.pos )) return false;   //책장이 막아 줌
 		plan = ends;
+		rayFrom = pos;
 		call( "rays" );
 		cast( enemy.pos );
 		aim( RAYS, ChampionStrike.Style.RUNE, cells, 24, 36, 0, false ).sparse();
 		return true;
 	}
 
+	//그쪽으로 가장 멀리 있는 칸 (방 밖으로 나가지 않게)
+	private int toward( double angle ){
+		int w = Dungeon.level.width(), h = Dungeon.level.height();
+		for (int k = RAY_LENGTH; k > 0; k--){
+			int x = pos % w + (int) Math.round( Math.cos( angle ) * k ), y = pos / w + (int) Math.round( Math.sin( angle ) * k );
+			if (x > 0 && y > 0 && x < w - 1 && y < h - 1) return x + y * w;
+		}
+		return pos;
+	}
+
+	//벽이나 책장에 막힐 때까지 지나는 칸을 cells에 더하고 마지막 칸을 돌려줌. 그려지는 광선도 이 줄을 따름
+	private int ray( int to, HashSet<Integer> cells ){
+		if (to == pos) return pos;
+		int end = pos;
+		Ballistica b = new Ballistica( pos, to, Ballistica.WONT_STOP );
+		for (int i = 1; i < b.path.size() && i <= RAY_LENGTH; i++){
+			int c = b.path.get( i );
+			if (!Dungeon.level.insideMap( c ) || !floor( c )) break;
+			cells.add( c );
+			end = c;
+		}
+		return end;
+	}
+
+	private static final int BURST_EXTRA = 1, BURST_GAP = 4;
+
+	//발밑의 3x3. 2국면부터는 양옆에, 3국면에는 위아래에도 — 사이마다 한 칸씩 길이 남음
 	private boolean burst( boolean first ){
-		if (first) combo = phase == 0 ? 1 : 2;   //뒤따르는 박자
-		HashSet<Integer> cells = new HashSet<>( square( enemy.pos, 1 ) );
-		ArrayList<Integer> around = square( enemy.pos, 4 );
-		plan = new int[phase + 2];
-		plan[0] = enemy.pos;
-		for (int i = 0; i <= phase; i++){
-			plan[i + 1] = Random.element( around );
-			cells.addAll( square( plan[i + 1], 1 ) );
+		if (first) combo = 1;   //한 번 더 뒤쫓음
+		int w = Dungeon.level.width(), at = enemy.pos;
+		HashSet<Integer> cells = new HashSet<>( square( at, 1 ) );
+		ArrayList<Integer> mids = new ArrayList<>();
+		mids.add( at );
+		for (int i = 0; i < 2 * phase; i++){
+			int x = at % w + (i == 0 ? -BURST_GAP : i == 1 ? BURST_GAP : 0), y = at / w + (i == 2 ? -BURST_GAP : i == 3 ? BURST_GAP : 0);
+			if (x < 1 || y < 1 || x >= w - 1 || y >= Dungeon.level.height() - 1) continue;
+			ArrayList<Integer> q = square( x + y * w, 1 );
+			if (!q.contains( x + y * w ) || q.size() < 5) continue;   //책장이나 벽 속
+			mids.add( x + y * w );
+			cells.addAll( q );
 		}
 		cells.remove( pos );
+		if (!canDodge( cells, BURST_EXTRA )){   //구석에 몰렸으면 발밑 하나만
+			cells = new HashSet<>( square( at, 1 ) );
+			cells.remove( pos );
+			mids.clear();
+			mids.add( at );
+		}
+		plan = new int[mids.size()];
+		for (int i = 0; i < plan.length; i++) plan[i] = mids.get( i );
 		call( "burst" );
-		cast( enemy.pos );
-		aim( BURST, ChampionStrike.Style.RUNE, cells, 20, 30, 0, false );
+		cast( at );
+		aim( BURST, ChampionStrike.Style.RUNE, cells, 20, 30, BURST_EXTRA, canDodge( cells, BURST_EXTRA ) );
 		return true;
 	}
+
+	private static final int INK_EXTRA = 1;
 
 	private boolean ink(){
 		ArrayList<Integer> cells = new ArrayList<>();
-		ConeAOE cone = new ConeAOE( new Ballistica( pos, enemy.pos, Ballistica.WONT_STOP ), 5, 100, Ballistica.STOP_SOLID | Ballistica.IGNORE_SOFT_SOLID );
+		ConeAOE cone = new ConeAOE( new Ballistica( pos, enemy.pos, Ballistica.WONT_STOP ), 5, 60, Ballistica.STOP_SOLID | Ballistica.IGNORE_SOFT_SOLID );
 		for (int c : cone.cells) if (c != pos && floor( c ) && Dungeon.level.trueDistance( c, pos ) <= 5.2f) cells.add( c );
-		if (!cells.contains( enemy.pos )) return false;
+		if (!cells.contains( enemy.pos ) || !canDodge( cells, INK_EXTRA )) return false;
 		call( "ink" );
 		cast( enemy.pos );
-		aim( INK, ChampionStrike.Style.VIOLET, cells, 20, 30, 0, false ).hex( Blindness.class, 3f );
+		aim( INK, ChampionStrike.Style.VIOLET, cells, 24, 34, INK_EXTRA, true ).hex( Blindness.class, 3f );
 		return true;
 	}
 
+	//두 칸씩 띄운 줄무늬. 영웅이 선 줄이 반드시 들어가고, 박자마다 세로와 가로가 바뀜
 	private boolean lattice( boolean first ){
-		if (first){
-			combo = phase;   //세로줄 → 가로줄 (→ 세로줄)
-			offset = Random.Int( 3 );
-		}
+		if (first) combo = phase;
 		boolean down = (phase - combo) % 2 == 0;
-		int w = Dungeon.level.width();
+		int w = Dungeon.level.width(), line = down ? enemy.pos % w : enemy.pos / w;
 		ArrayList<Integer> cells = new ArrayList<>();
-		for (int c : square( enemy.pos, 6 )) if (((down ? c % w : c / w) + offset) % 3 == 0 && c != pos) cells.add( c );
-		//영웅이 선 줄이 반드시 들어가게
-		int line = (down ? enemy.pos % w : enemy.pos / w);
-		if ((line + offset) % 3 != 0){
-			offset = (3 - line % 3) % 3;
-			cells.clear();
-			for (int c : square( enemy.pos, 6 )) if (((down ? c % w : c / w) + offset) % 3 == 0 && c != pos) cells.add( c );
-		}
+		for (int c : square( enemy.pos, 6 )) if (((down ? c % w : c / w) - line) % 3 == 0 && c != pos) cells.add( c );
 		call( "lattice" );
 		cast( enemy.pos );
-		aim( LATTICE, ChampionStrike.Style.RIFT, cells, 20, 30, 0, false ).sparse();
+		aim( LATTICE, ChampionStrike.Style.RUNE, cells, 20, 30, 0, false ).sparse();
 		return true;
 	}
 
@@ -494,6 +537,7 @@ public class HeadLibrarian extends Mob implements ChampionStrike.Struck {
 	@Override
 	public void onStrike( boolean hit, int from ) {
 		LibraryBossLevel l = hall();
+		breath = true;
 		switch (aimed){
 			case SHELF:
 				if (l != null) l.slide( plan );
@@ -507,9 +551,10 @@ public class HeadLibrarian extends Mob implements ChampionStrike.Struck {
 				break;
 			case RAYS:
 				if (sprite != null && sprite.parent != null && (sprite.visible || Dungeon.level.heroFOV[pos])){
-					PointF a = sprite.center();
-					for (int c : plan) if (c != pos){
-						Beam b = new Beam.DeathRay( a, MageFX.middle( c ) );
+					int book = rayFrom >= 0 ? rayFrom : from;
+					for (int c : plan){
+						if (c == book || c < 0 || c >= Dungeon.level.length()) continue;
+						Beam b = new Beam.DeathRay( MageFX.middle( book ), MageFX.middle( c ) );
 						b.hardlight( 0.35f, 0.85f, 1f );
 						sprite.parent.add( b );
 					}
@@ -525,6 +570,10 @@ public class HeadLibrarian extends Mob implements ChampionStrike.Struck {
 
 	@Override
 	public void damage( int dmg, Object src ) {
+		if (com.shatteredpixel.shatteredpixeldungeon.levels.BossGate.shut( this )){   //보스방 밖에서는 통하지 않고 깨어나지도 않음
+			super.damage( dmg, src );
+			return;
+		}
 		if (!awake) awaken();
 		int helpers = servants().size();
 		if (dmg > 0 && helpers > 0) dmg = Math.max( 1, Math.round( dmg * (1 - 0.2f * Math.min( 3, helpers )) ) );
@@ -611,7 +660,7 @@ public class HeadLibrarian extends Mob implements ChampionStrike.Struck {
 		b.put( "last", last );
 		b.put( "aimed", aimed );
 		b.put( "plan", plan );
-		b.put( "offset", offset );
+		b.put( "ray_from", rayFrom );
 		b.put( "summon_rest", summonRest );
 		b.put( "slip", slip );
 	}
@@ -629,7 +678,7 @@ public class HeadLibrarian extends Mob implements ChampionStrike.Struck {
 		aimed = b.getInt( "aimed" );
 		plan = b.getIntArray( "plan" );
 		if (plan == null) plan = new int[0];
-		offset = b.getInt( "offset" );
+		rayFrom = b.contains( "ray_from" ) ? b.getInt( "ray_from" ) : -1;
 		summonRest = b.getInt( "summon_rest" );
 		slip = b.getInt( "slip" );
 		if (awake){

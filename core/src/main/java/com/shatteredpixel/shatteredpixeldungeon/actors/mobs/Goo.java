@@ -366,6 +366,10 @@ public class Goo extends Mob {
 
 	@Override
 	public void damage(int dmg, Object src) {
+		if (com.shatteredpixel.shatteredpixeldungeon.levels.BossGate.shut( this )){   //보스방 밖에서는 통하지 않고 깨어나지도 않음
+			super.damage( dmg, src );
+			return;
+		}
 		if (!BossHealthBar.isAssigned()){
 			BossHealthBar.assignBoss( this );
 			Dungeon.level.seal();

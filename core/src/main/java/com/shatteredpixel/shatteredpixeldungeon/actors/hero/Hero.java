@@ -510,7 +510,8 @@ public class Hero extends Char {
 
 	@Override
 	public boolean blockSound(float pitch) {
-		if ( belongings.weapon() != null && belongings.weapon().defenseFactor(this) >= 4 ){
+		if ( belongings.weapon() != null && belongings.weapon().defenseFactor(this) >= 4
+				|| subClass == HeroSubClass.TWIN_BLADES && belongings.secondWep() != null && belongings.secondWep().defenseFactor(this) >= 4 ){   //모드: 왼손의 방패
 			Sample.INSTANCE.play( Assets.Sounds.HIT_PARRY, 1, pitch);
 			return true;
 		}

@@ -51,7 +51,7 @@ import com.watabou.utils.Random;
 
 import java.util.ArrayList;
 
-public class VampireCastleBossLevel extends Level {
+public class VampireCastleBossLevel extends Level implements BossGate.Hall {
 
 	{
 		color1 = 0x3a1a22;
@@ -355,6 +355,12 @@ public class VampireCastleBossLevel extends Level {
 		GameScene.flash( 0x660000 );
 		Sample.INSTANCE.play( Assets.Sounds.CURSED );
 		playLevelMusicLater();
+	}
+
+	//보스방에 들어서기 전에는 보스를 때릴 수 없음
+	@Override
+	public boolean waiting( Char boss ) {
+		return boss instanceof VampireLord && !fightStarted && !inArena( Dungeon.hero.pos );
 	}
 
 	@Override

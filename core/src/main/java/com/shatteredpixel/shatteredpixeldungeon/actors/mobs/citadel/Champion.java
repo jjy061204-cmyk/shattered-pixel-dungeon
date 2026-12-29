@@ -339,6 +339,10 @@ public abstract class Champion extends Mob implements ChampionStrike.Struck, Cit
 
 	@Override
 	public void damage( int dmg, Object src ) {
+		if (com.shatteredpixel.shatteredpixeldungeon.levels.BossGate.shut( this )){   //보스방 밖에서는 통하지 않고 깨어나지도 않음
+			super.damage( dmg, src );
+			return;
+		}
 		if (downed || friend){
 			super.damage( friend && !downed && dmg > 0 ? guard( dmg, src ) : dmg, src );
 			return;
