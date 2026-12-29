@@ -196,6 +196,8 @@ public class Gacha {
 	public static Item showGear( Class<?> cls ){
 		Item it = (Item) com.watabou.utils.Reflection.newInstance( cls );
 		if (it != null && master() && masterImage( cls ) >= 0) it.masterForged = true;
+		//마스터의 외골격: 늘어난 충전 칸이 이어 하기 뒤가 아니라 바로 적용되게
+		if (it instanceof com.shatteredpixel.shatteredpixeldungeon.items.artifacts.ClockworkExoskeleton) it.level( it.trueLevel() );
 		return it;
 	}
 
