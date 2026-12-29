@@ -8,6 +8,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Light;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.MagicImmune;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Regeneration;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.RelicRage;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.CollectorBonus;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent;
@@ -65,7 +66,7 @@ public class GuidingLantern extends Artifact {
 
 	@Override
 	public int image(){
-		return lit() ? ItemSpriteSheet.ARTIFACT_LANTERN_LIT : super.image();
+		return lit() ? gilt( ItemSpriteSheet.ARTIFACT_LANTERN_LIT ) : super.image();
 	}
 
 	@Override
@@ -188,17 +189,17 @@ public class GuidingLantern extends Artifact {
 
 	@Override
 	public void charge( Hero target, float amount ){
-		if (cursed || target.buff( MagicImmune.class ) != null || charge >= chargeCap) return;
+		if (cursed || target.buff( MagicImmune.class ) != null || charge >= cap()) return;
 		partialCharge += 0.2f * amount;
 		settle();
 	}
 
 	private void settle(){
-		while (partialCharge >= 1f && charge < chargeCap){
+		while (partialCharge >= 1f && charge < cap()){
 			partialCharge--;
 			charge++;
 		}
-		if (charge >= chargeCap) partialCharge = 0;
+		if (charge >= cap()) partialCharge = 0;
 		updateQuickslot();
 	}
 
@@ -227,8 +228,8 @@ public class GuidingLantern extends Artifact {
 					Buff.prolong( target, Blindness.class, 5f );
 					if (target.sprite != null && target.sprite.visible) target.sprite.centerEmitter().burst( MagicMissile.WhiteParticle.YELLOW, 12 );
 				}
-			} else if (charge < chargeCap && !lit() && Regeneration.regenOn()){
-				partialCharge += RingOfEnergy.artifactChargeMultiplier( target ) / (60f - 2f * level());
+			} else if (charge < cap() && !lit() && Regeneration.regenOn()){
+				partialCharge += rate( target ) / (60f - 2f * level());
 				settle();
 			}
 			return true;
@@ -249,15 +250,17 @@ public class GuidingLantern extends Artifact {
 
 	//그 적이 멀리서 쏘는 마법이 빛에 막힐지 (유물수집가의 '한 수 앞'도 물어봄)
 	public static boolean wards( Char attacker, Char defender ){
-		return glowOf( defender ) != null && castsBolts( attacker );
+		return (glowOf( defender ) != null || RelicRage.on( defender, RelicRage.Kind.LANTERN )) && castsBolts( attacker );
 	}
 
 	//날아온 마법을 막음 (Char.hit). 바로 뒤에 defenseVerb가 불려 글자를 띄움
 	public static boolean block( Char attacker, Char defender ){
 		if (!wards( attacker, defender )) return false;
 		Glow g = defender.buff( Glow.class );
-		g.blocked = true;
-		g.learn( 5 );
+		if (g != null){
+			g.blocked = true;
+			g.learn( 5 );
+		}
 		if (defender.sprite != null && defender.sprite.visible){
 			defender.sprite.centerEmitter().burst( MagicMissile.WhiteParticle.YELLOW, 12 );
 			Sample.INSTANCE.play( Assets.Sounds.HIT_PARRY, 0.8f, 1.4f );
@@ -278,8 +281,8 @@ public class GuidingLantern extends Artifact {
 		Glow g = glowOf( hero );
 		if (g == null || enemy == null || enemy.alignment == hero.alignment || !Dungeon.level.adjacent( enemy.pos, hero.pos )) return damage;
 		int level = g.level();
-		if (Random.Int( 100 ) >= blindChance( level )) return damage;
-		Buff.prolong( enemy, Blindness.class, blindTurns( level ) );
+		if (Random.Int( 100 ) >= blindChance( level ) * CollectorBonus.surge()) return damage;
+		Buff.prolong( enemy, Blindness.class, blindTurns( level ) * CollectorBonus.surge() );
 		if (enemy.sprite != null && enemy.sprite.visible) enemy.sprite.centerEmitter().burst( MagicMissile.WhiteParticle.YELLOW, 6 );
 		g.learn( 5 );
 		return damage <= 0 ? damage : damage - Math.max( 1, Math.round( damage * 0.1f ) );

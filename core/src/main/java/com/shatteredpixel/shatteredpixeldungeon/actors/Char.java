@@ -408,6 +408,8 @@ public abstract class Char extends Actor {
 				if (h.belongings.attackingWeapon() instanceof com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.MeleeWeapon){
 					dr = Math.round(dr * (1f - ((com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.MeleeWeapon) h.belongings.attackingWeapon()).armorPierce(h, enemy)));
 				}
+				//모드: 해골 열쇠의 폭주
+				if (com.shatteredpixel.shatteredpixeldungeon.actors.buffs.RelicRage.pierces( h )) dr = 0;
 				//모드: 남부 쾌검술 바람 가르기
 				if (!(h.belongings.attackingWeapon() instanceof MissileWeapon)) dr = Math.round(dr * (1f - com.shatteredpixel.shatteredpixeldungeon.actors.hero.KnightTalents.windCut(h)));
 			}
@@ -722,6 +724,9 @@ public abstract class Char extends Actor {
 			acuStat = INFINITE_ACCURACY;
 		}
 
+		//모드: 예지의 부적의 폭주
+		if (com.shatteredpixel.shatteredpixeldungeon.actors.buffs.RelicRage.sure( attacker )) acuStat = INFINITE_ACCURACY;
+
 		if (defender.buff(MonkEnergy.MonkAbility.Focus.FocusBuff.class) != null){
 			defStat = INFINITE_EVASION;
 		}
@@ -772,6 +777,8 @@ public abstract class Char extends Actor {
 			defRoll *= 1.01f + 0.02f*Dungeon.hero.pointsInTalent(Talent.BLESS);
 		}
 		defRoll *= FerretTuft.evasionMultiplier();
+		//모드: 예지의 부적 — 도금·유물 개방(미리 본 공격을 더 잘 피함), 폭주
+		if (defender instanceof Hero) defRoll *= com.shatteredpixel.shatteredpixeldungeon.actors.hero.CollectorBonus.foresightEvasion( (Hero) defender ) * com.shatteredpixel.shatteredpixeldungeon.actors.buffs.RelicRage.evasion( defender );
 
 		if (acuRoll >= defRoll){
 			hitMissIcon = FloatingText.getHitReasonIcon(attacker, acuRoll, defender, defRoll);
@@ -1311,6 +1318,8 @@ public abstract class Char extends Actor {
 		}
 		//모드: 30층 요그제바 분체의 느린 원·빠른 원 (모든 행동이 1.5배 / 0.67배 걸림)
 		timeScale /= com.shatteredpixel.shatteredpixeldungeon.actors.blobs.TimeField.factor( this );
+		//모드: 유물수집가 — 갑옷에 스며든 액체 황금, 유물의 폭주
+		if (this instanceof Hero) timeScale *= com.shatteredpixel.shatteredpixeldungeon.items.artifacts.LiquidGold.haste( (Hero) this ) * com.shatteredpixel.shatteredpixeldungeon.actors.buffs.RelicRage.haste( (Hero) this );
 		
 		super.spend( time / timeScale );
 	}

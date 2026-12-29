@@ -102,7 +102,7 @@ public class DemonContract extends Artifact {
 
 	@Override
 	public int image(){
-		return demonID != 0 && Dungeon.level != null && demon() != null ? ItemSpriteSheet.ARTIFACT_CONTRACT_LIT : super.image();
+		return demonID != 0 && Dungeon.level != null && demon() != null ? gilt( ItemSpriteSheet.ARTIFACT_CONTRACT_LIT ) : super.image();
 	}
 
 	@Override
@@ -197,10 +197,56 @@ public class DemonContract extends Artifact {
 		Invisibility.dispel( hero );
 		Talent.onArtifactUsed( hero );
 		CollectorBonus.onUse( hero, DemonContract.class );
-		charge = 0;
+		charge -= chargeCap;   //도금해서 더 모아 둔 잉크는 남음
 		partialCharge = 0;
 		learn( 10 );
 		updateQuickslot();
+	}
+
+	// ───── 계약서의 폭주 (RelicRage) ─────
+
+	@Override
+	public void beforeRage( Hero hero ){
+		Mob m = demon();
+		if (m != null) vanish( m );
+		demonID = 0;
+	}
+
+	//악마 하나가 잠시 뛰쳐나와 싸움
+	public static void rampage( Hero hero, int turns ){
+		int cell = freeCell( hero );
+		if (cell == -1) return;
+		Mob m = Reflection.newInstance( roll( Math.max( 19, hero.lvl ) ) );
+		m.invertedScaled = true;
+		m.invertedXp = true;
+		m.EXP = 0;
+		m.pos = cell;
+		Pact p = new Pact();
+		p.baseHT = m.HT;
+		p.left = Math.max( 1, turns );
+		p.attachTo( m );
+		p.settle( true );
+		m.state = m.WANDERING;
+		GameScene.add( m, 1f );
+		Dungeon.level.occupyCell( m );
+		CellEmitter.get( cell ).burst( ElmoParticle.FACTORY, 10 );
+		Sample.INSTANCE.play( Assets.Sounds.CURSED, 0.8f, 0.8f );
+	}
+
+	private static boolean wild( Mob m ){
+		Pact p = m.buff( Pact.class );
+		return p != null && p.left >= 0;
+	}
+
+	public static int rampaging(){
+		int n = 0;
+		for (Mob m : Dungeon.level.mobs) if (m.isAlive() && wild( m )) n++;
+		return n;
+	}
+
+	//폭주가 끝나면 돌려보냄
+	public static void sendBack( Mob m ){
+		if (m.isAlive() && wild( m )) vanish( m );
 	}
 
 	private static int freeCell( Hero hero ){
@@ -238,7 +284,7 @@ public class DemonContract extends Artifact {
 	private void dismiss( Hero hero ){
 		Mob m = demon();
 		if (m == null) return;
-		charge = Math.min( chargeCap, charge + Math.round( 50f * m.HP / m.HT ) );
+		charge = Math.min( cap(), charge + Math.round( 50f * m.HP / m.HT ) );
 		GLog.i( Messages.get( this, "broken", m.name() ) );
 		vanish( m );
 		demonID = 0;
@@ -262,7 +308,7 @@ public class DemonContract extends Artifact {
 		DemonContract c = hero.belongings.getItem( DemonContract.class );
 		Mob m = c == null ? null : c.demon();
 		if (m == null || !Dungeon.level.mobs.contains( m )) return false;
-		hero.HP = Math.max( 1, Math.min( hero.HT, m.HP / 2 ) );
+		hero.HP = Math.max( 1, Math.min( hero.HT, Math.round( m.HP * Math.min( 1f, 0.5f * CollectorBonus.grace( c ) ) ) ) );
 		hero.interrupt();
 		if (hero.sprite != null) hero.sprite.emitter().start( ShadowParticle.UP, 0.05f, 12 );
 		GLog.w( Messages.get( c, "paid", m.name() ) );
@@ -325,9 +371,9 @@ public class DemonContract extends Artifact {
 		Mob m = demon();
 		if (m != null){
 			m.HP = Math.min( m.HT, m.HP + Math.round( (1 + level() / 3f) * amount ) );
-		} else if (charge < chargeCap){
-			charge = Math.min( chargeCap, charge + Math.round( 4 * amount ) );
-			if (charge == chargeCap) filled();
+		} else if (charge < cap()){
+			charge = Math.min( cap(), charge + Math.round( 4 * amount ) );
+			if (charge == cap()) filled();
 		}
 		updateQuickslot();
 	}
@@ -369,14 +415,14 @@ public class DemonContract extends Artifact {
 						target.damage( Math.max( 1, target.HT / 20 ), this );
 						if (target.sprite != null) target.sprite.emitter().burst( ShadowParticle.CURSE, 6 );
 					}
-				} else if (charge < chargeCap && Regeneration.regenOn()){
+				} else if (charge < cap() && Regeneration.regenOn()){
 					//100을 채우는 데 400턴(+0)에서 200턴(+10)
-					partialCharge += RingOfEnergy.artifactChargeMultiplier( target ) / (4f - 0.2f * level());
-					while (partialCharge >= 1 && charge < chargeCap){
+					partialCharge += rate( target ) / (4f - 0.2f * level());
+					while (partialCharge >= 1 && charge < cap()){
 						partialCharge--;
 						charge++;
 					}
-					if (charge >= chargeCap) filled();
+					if (charge >= cap()) filled();
 					updateQuickslot();
 				}
 			} else if (m.HP < m.HT && Regeneration.regenOn()){
@@ -408,6 +454,7 @@ public class DemonContract extends Artifact {
 
 		private int baseHT = 1;
 		private int lvl = 0;
+		private int left = -1;   //계약서가 폭주해 뛰쳐나온 악마의 남은 턴 (-1은 서명한 악마)
 
 		@Override
 		public boolean attachTo( Char target ){
@@ -429,6 +476,10 @@ public class DemonContract extends Artifact {
 
 		@Override
 		public boolean act(){
+			if (left >= 0 && --left < 0){
+				vanish( (Mob) target );
+				return true;
+			}
 			if (Dungeon.hero != null && lvl != Dungeon.hero.lvl) settle( false );
 			spend( TICK );
 			return true;
@@ -437,6 +488,7 @@ public class DemonContract extends Artifact {
 		//피해·방어는 체력과 같은 비율, 명중·회피는 조금 덜 깎음 (InvertedDungeon.factor)
 		public float factor( int stat ){
 			float p = power( Dungeon.hero == null ? 1 : Dungeon.hero.lvl );
+			if (left < 0) p *= CollectorBonus.surge();   //유물 개방
 			if (stat == InvertedDungeon.ACC || stat == InvertedDungeon.EVA) return (float) Math.sqrt( MAX_POWER * p );
 			return p;
 		}
@@ -456,13 +508,14 @@ public class DemonContract extends Artifact {
 			return Messages.get( this, "desc", Math.round( 100 * power( lvl ) ) );
 		}
 
-		private static final String BASE = "base_ht", LVL = "lvl";
+		private static final String BASE = "base_ht", LVL = "lvl", LEFT = "left";
 
 		@Override
 		public void storeInBundle( Bundle bundle ){
 			super.storeInBundle( bundle );
 			bundle.put( BASE, baseHT );
 			bundle.put( LVL, lvl );
+			bundle.put( LEFT, left );
 		}
 
 		@Override
@@ -470,6 +523,7 @@ public class DemonContract extends Artifact {
 			super.restoreFromBundle( bundle );
 			baseHT = bundle.getInt( BASE );
 			lvl = bundle.getInt( LVL );
+			left = bundle.contains( LEFT ) ? bundle.getInt( LEFT ) : -1;
 		}
 	}
 }

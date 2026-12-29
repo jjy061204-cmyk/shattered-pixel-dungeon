@@ -21,6 +21,7 @@ def ins(path,pat,call):
     s=open(path,encoding='utf8').read(); k=len(re.findall(pat,s)); assert k,(path,pat); cnt+=k; s=re.sub(pat,lambda m:m.group(0)+' '+call,s); open(path,'w',encoding='utf8').write(s)
 ins(J+'actors/Actor.java',r'synchronized \(Actor\.class\) \{',P+'at( "Actor.class", Actor.class );')
 ins(J+'actors/Char.java',r'synchronized \(this\) \{',P+'at( "Char", this );')
+ins(J+'actors/Char.java',r'public void destroy\(\) \{',P+'died( this, Actor.currentActor() );')
 ins(J+'sprites/CharSprite.java',r'synchronized \(State\.class\) \{',P+'at( "State.class", State.class );')
 ins(J+'sprites/CharSprite.java',r'synchronized \(EmoIcon\.class\) \{',P+'at( "EmoIcon.class", EmoIcon.class );')
 ins(J+'sprites/CharSprite.java',r'public void update\(\) \{',P+'at( "Sprite", this );')

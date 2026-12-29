@@ -78,7 +78,8 @@ public class Regeneration extends Buff {
 					} else {
 						//15% boost at +0, scaling to a 500% boost at +10
 						delay -= 1.33f + chaliceLevel*0.667f;
-						delay /= RingOfEnergy.artifactChargeMultiplier(target);
+						ChaliceOfBlood.chaliceRegen worn = Dungeon.hero.buff(ChaliceOfBlood.chaliceRegen.class);
+						delay /= worn != null ? worn.healRate() : RingOfEnergy.artifactChargeMultiplier(target);   //모드: 도금·유물 개방
 					}
 				}
 

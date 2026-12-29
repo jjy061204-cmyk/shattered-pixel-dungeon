@@ -145,8 +145,8 @@ public class MasterThievesArmband extends Artifact {
 							Sample.INSTANCE.play(Assets.Sounds.HIT);
 
 							boolean surprised = ((Mob) ch).surprisedBy(curUser, false);
-							float lootMultiplier = 1f + 0.1f*level();
-							int debuffDuration = 3 + level()/2;
+							float lootMultiplier = (1f + 0.1f*level()) * CollectorBonus.surge();
+							int debuffDuration = Math.round( (3 + level()/2) * CollectorBonus.surge() );
 
 							Invisibility.dispel(curUser);
 
@@ -213,6 +213,16 @@ public class MasterThievesArmband extends Artifact {
 		}
 	};
 
+	//모드: 팔찌가 폭주하는 동안 때린 적의 전리품을 반드시 빼앗음 (RelicRage). 훔칠 것이 없는 적은 평소와 같음
+	public static void rob( Hero hero, Mob ch ){
+		if (ch.lootChance() <= 0 || hero.lvl > ch.maxLvl + 2 || ch.buff(StolenTracker.class) != null) return;
+		Item loot = ch.createLoot();
+		if (loot == null || Challenges.isItemBlocked(loot)) return;
+		Buff.affect(ch, StolenTracker.class).setItemStolen(true);
+		Dungeon.level.drop(loot, hero.pos).sprite.drop(ch.pos);
+		GLog.i(Messages.get(MasterThievesArmband.class, "stole_item", loot.name()));
+	}
+
 	private void checkLevelUp(){
 		while (exp >= (10 + Math.round(3.33f * level())) && level() < levelCap) {
 			exp -= 10 + Math.round(3.33f * level());
@@ -237,16 +247,16 @@ public class MasterThievesArmband extends Artifact {
 	@Override
 	public void charge(Hero target, float amount) {
 		if (cursed || target.buff(MagicImmune.class) != null) return;
-		if (charge < chargeCap) {
+		if (charge < cap()) {
 			partialCharge += 0.1f * amount;
 			while (partialCharge >= 1f) {
 				charge++;
 				partialCharge--;
 			}
-			if (charge >= chargeCap) {
+			if (charge >= cap()) {
 				GLog.p(Messages.get(MasterThievesArmband.class, "full"));
 				partialCharge = 0;
-				charge = chargeCap;
+				charge = cap();
 			}
 			updateQuickslot();
 		}
@@ -289,10 +299,10 @@ public class MasterThievesArmband extends Artifact {
 		public void gainCharge(float levelPortion) {
 			if (cursed || target.buff(MagicImmune.class) != null) return;
 
-			if (charge < chargeCap){
+			if (charge < cap()){
 				//3 charges per hero lvl at +0, scaling to 4.5 per lvl at +10
 				float chargeGain = (3f + 0.15f*level()) * levelPortion;
-				chargeGain *= RingOfEnergy.artifactChargeMultiplier(target);
+				chargeGain *= rate( target );
 
 				partialCharge += chargeGain;
 				while (partialCharge > 1f){
@@ -300,7 +310,7 @@ public class MasterThievesArmband extends Artifact {
 					charge++;
 					updateQuickslot();
 
-					if (charge == chargeCap){
+					if (charge == cap()){
 						GLog.p( Messages.get(MasterThievesArmband.class, "full") );
 						partialCharge = 0;
 					}
@@ -331,7 +341,7 @@ public class MasterThievesArmband extends Artifact {
 		public float stealChance(Item item){
 			int chargesUsed = chargesToUse(item);
 			float val = chargesUsed * (10 + level()/2f);
-			return Math.min(1f, val/item.value());
+			return Math.min(1f, val/item.value() * CollectorBonus.surge());
 		}
 
 		public int chargesToUse(Item item){

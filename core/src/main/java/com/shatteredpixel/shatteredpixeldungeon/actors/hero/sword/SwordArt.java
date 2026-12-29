@@ -309,13 +309,27 @@ public enum SwordArt {
 			case GREAT_SWEEP: sweep( hero, s ); break;
 			case WALL_BREAKER: {
 				final boolean open = foe.buff( Posture.Toppled.class ) != null;
-				swing( hero, s, foe, open ? 3f : 2f, true, 1, new Hit(){ public void on( Char e ){
-					Posture.shake( hero, e, Posture.FULL );
-					for (int i : PathFinder.NEIGHBOURS8){
-						Char o = Actor.findChar( foe.pos + i );
-						if (foe( o ) && o != foe && hero.attack( o, 0.6f, 0, Char.INFINITE_ACCURACY )) KnightTalents.onArtHit( hero, o );
+				//무기를 머리 위까지 들어 올린 뒤에 내리찍음
+				hero.busy();
+				hero.sprite.idle();   //앞 턴의 몸짓(마시기 따위)이 남아 있다가 끝나면 차례를 넘겨 버리므로 치워 둠
+				hero.sprite.turnTo( hero.pos, foe.pos );
+				SwordStyleFX.heave( hero, foe.sprite, open );
+				hero.sprite.parent.add( new Delayer( SwordStyleFX.HEAVE ){
+					@Override
+					protected void onComplete(){
+						super.onComplete();
+						swing( hero, s, foe, open ? 3f : 2f, true, 1, new Hit(){ public void on( Char e ){
+							Posture.shatter( hero, e );
+							int n = 0;
+							for (int i : PathFinder.NEIGHBOURS8){
+								Char o = Actor.findChar( foe.pos + i );
+								if (!foe( o ) || o == foe) continue;
+								SwordStyleFX.debris( foe.sprite, o.sprite, n++ );
+								if (hero.attack( o, 0.6f, 0, Char.INFINITE_ACCURACY )) KnightTalents.onArtHit( hero, o );
+							}
+						} } );
 					}
-				} } );
+				} );
 				break;
 			}
 			case SWORD_VEIL:    veil( hero, s ); break;
@@ -377,7 +391,7 @@ public enum SwordArt {
 			case RETRIBUTION: SwordStyleFX.royal( hero, e, 0, 1.3f, true, true ); break;
 			case SCISSOR_CUT: SwordStyleFX.scissor( hero, e ); break;
 			case EARTH_SPLIT: SwordStyleFX.heavy( hero, e, 0, 1f, true ); break;
-			case WALL_BREAKER: SwordStyleFX.breaker( hero, e ); break;
+			case WALL_BREAKER: SwordStyleFX.breaker( hero, e, foe.buff( Posture.Toppled.class ) != null ); break;
 			default: break;
 		}
 	}
@@ -521,7 +535,7 @@ public enum SwordArt {
 		final float delay = hero.attackDelay();
 		hero.busy();
 		AttackIndicator.target( foe );
-		hero.sprite.operate( foe.pos );
+		hero.sprite.gesture( foe.pos );
 		Sample.INSTANCE.play( Assets.Sounds.CHARGEUP, 0.6f, 1.6f );
 		SaintFX.mind( hero, foe.sprite );
 		hero.sprite.parent.add( new Delayer( SaintFX.MIND ){
@@ -582,7 +596,7 @@ public enum SwordArt {
 		final ArrayList<Char> all = seen( hero, MYRIAD_RANGE );
 		final float delay = hero.attackDelay();
 		hero.busy();
-		hero.sprite.operate( hero.pos );
+		hero.sprite.gesture( hero.pos );
 		Sample.INSTANCE.play( Assets.Sounds.CHARGEUP, 1f, 0.9f );
 		SaintFX.myriad( hero, all, MYRIAD_HITS );
 		for (int n = 0; n < MYRIAD_HITS; n++){

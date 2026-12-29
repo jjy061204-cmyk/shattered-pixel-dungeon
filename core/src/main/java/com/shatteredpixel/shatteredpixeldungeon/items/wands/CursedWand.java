@@ -1169,6 +1169,7 @@ public class CursedWand {
 			} else {
 				origin.detach(Dungeon.hero.belongings.backpack);
 			}
+			com.shatteredpixel.shatteredpixeldungeon.items.Bookmark.rescue( origin );   //모드: 사라지는 장비의 책갈피는 돌아옴
 			Item result;
 			do {
 				result = Generator.randomUsingDefaults(Random.oneOf(Generator.Category.WEAPON, Generator.Category.ARMOR,

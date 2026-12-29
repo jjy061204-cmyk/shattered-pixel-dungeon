@@ -391,6 +391,9 @@ public class QuickRecipe extends Component {
 				for (ArrayList<Item> in : Synthesis.examples()){
 					result.add(in == null ? null : new QuickRecipe(syn, in, syn.sampleOutput(in)));
 				}
+				result.add(null);
+				result.add(null);
+				result.add(new QuickRecipe(new com.shatteredpixel.shatteredpixeldungeon.items.Bookmark.Recipe()));
 				return result;
 		}
 	}

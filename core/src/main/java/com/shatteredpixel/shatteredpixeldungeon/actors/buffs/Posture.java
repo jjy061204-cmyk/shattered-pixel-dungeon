@@ -40,7 +40,12 @@ public class Posture extends Buff {
 	public int broken(){ return broken; }
 
 	//n칸 무너뜨림. 다 무너지면 지금의 공격이 끝난 바로 다음에 효과가 걸림 (같은 공격의 피해로 마비가 풀리지 않게)
-	public static void shake( final Hero hero, final Char enemy, int n ){
+	public static void shake( Hero hero, Char enemy, int n ){ shake( hero, enemy, n, false ); }
+
+	//파성격: 한 번에 다 무너뜨림. 성벽이 깨지는 그림이 따로 있어서 방패 모양 표시는 겹쳐 그리지 않음
+	public static void shatter( Hero hero, Char enemy ){ shake( hero, enemy, FULL, true ); }
+
+	private static void shake( final Hero hero, final Char enemy, int n, final boolean shown ){
 		if (enemy == null || !enemy.isAlive() || n <= 0 || !Char.foeTarget( enemy ) || enemy.buff( Toppled.class ) != null) return;
 		Posture p = Buff.affect( enemy, Posture.class );
 		if (p == null || p.target == null) return;   //해로운 효과가 통하지 않는 적
@@ -56,13 +61,13 @@ public class Posture extends Buff {
 			@Override
 			protected boolean act(){
 				Actor.remove( this );
-				if (enemy.isAlive()) topple( hero, enemy );
+				if (enemy.isAlive()) topple( hero, enemy, shown );
 				return true;
 			}
 		} );
 	}
 
-	private static void topple( Hero hero, Char enemy ){
+	private static void topple( Hero hero, Char enemy, boolean shown ){
 		boolean great = Char.hasProp( enemy, Char.Property.BOSS ) || Char.hasProp( enemy, Char.Property.MINIBOSS );
 		Buff.affect( enemy, Toppled.class, WEAK );
 		Buff.prolong( enemy, Vulnerable.class, WEAK );
@@ -70,7 +75,7 @@ public class Posture extends Buff {
 		else Buff.prolong( enemy, Paralysis.class, 2f );
 		if (enemy.sprite != null && Dungeon.level.heroFOV[enemy.pos]){
 			enemy.sprite.showStatus( CharSprite.WARNING, Messages.get( Posture.class, "toppled" ) );
-			new SheetFX( FxSheet.H_BREAK ).on( enemy.sprite, 0, -2 ).show();
+			if (!shown) new SheetFX( FxSheet.H_BREAK ).on( enemy.sprite, 0, -2 ).show();
 			Sample.INSTANCE.play( Assets.Sounds.HIT_CRUSH, 1f, 0.7f );
 		}
 		KnightTalents.onTopple( hero, enemy );

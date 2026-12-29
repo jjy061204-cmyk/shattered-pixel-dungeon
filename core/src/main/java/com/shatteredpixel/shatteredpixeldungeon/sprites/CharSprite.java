@@ -410,6 +410,17 @@ public class CharSprite extends MovieClip implements Tweener.Listener, MovieClip
 		operate( cell, null );
 	}
 	
+	//모드: 몸짓만 함. operate(칸)은 동작이 끝나는 0.5초 뒤에 차례를 넘겨서, 그보다 늦게 터지는 기술이면
+	// 터지기 전에 조작이 돌아오고, 자기 차례이던 적을 뒤늦게 쓰러뜨려 게임이 잠깐 멈췄음. 차례는 기술 쪽에서 넘길 것
+	public void gesture( int cell ) {
+		operate( cell, new Callback() {
+			@Override
+			public void call() {
+				idle();
+			}
+		} );
+	}
+
 	public synchronized void operate( int cell, Callback callback ) {
 		animCallback = callback;
 		turnTo( ch.pos, cell );

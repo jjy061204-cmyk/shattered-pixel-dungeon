@@ -135,6 +135,8 @@ abstract public class Weapon extends KindOfWeapon {
 	public Enchantment enchantment;
 	//모드: 도박사 전용 상점의 부착물 (WeaponCharm.Kind 순서 번호, 최대 3개)
 	public java.util.ArrayList<Integer> charms = new java.util.ArrayList<>();
+	//모드: 도서관장의 책갈피 (items/Bookmark)
+	public com.shatteredpixel.shatteredpixeldungeon.items.Bookmark.Mark mark = null;
 	public boolean enchantHardened = false;
 	public boolean curseInfusionBonus = false;
 	public boolean masteryPotionBonus = false;
@@ -246,6 +248,7 @@ abstract public class Weapon extends KindOfWeapon {
 		bundle.put( MASTERY_POTION_BONUS, masteryPotionBonus );
 		bundle.put( AUGMENT, augment );
 		if (ghostGift) bundle.put( GHOST_GIFT, true );
+		if (mark != null) bundle.put( "bookmark", mark );
 		if (!charms.isEmpty()){
 			int[] c = new int[charms.size()];
 			for (int i = 0; i < c.length; i++) c[i] = charms.get( i );
@@ -265,6 +268,7 @@ abstract public class Weapon extends KindOfWeapon {
 
 		augment = bundle.getEnum(AUGMENT, Augment.class);
 		ghostGift = bundle.getBoolean( GHOST_GIFT );
+		mark = bundle.contains( "bookmark" ) ? (com.shatteredpixel.shatteredpixeldungeon.items.Bookmark.Mark) bundle.get( "bookmark" ) : null;
 		charms.clear();
 		if (bundle.contains( "charms" )) for (int c : bundle.getIntArray( "charms" )) charms.add( c );
 	}
@@ -273,6 +277,7 @@ abstract public class Weapon extends KindOfWeapon {
 	public void reset() {
 		super.reset();
 		ghostGift = false;   //모드: 다음 모험으로 넘어간 유품은 유령의 선물이 아님
+		com.shatteredpixel.shatteredpixeldungeon.items.Bookmark.remove( this );
 		usesLeftToID = usesToID();
 		availableUsesToID = usesToID()/2f;
 	}
@@ -404,7 +409,7 @@ abstract public class Weapon extends KindOfWeapon {
 	public int level() {
 		int level = super.level();
 		if (curseInfusionBonus) level += 1 + level/6;
-		return level;
+		return level + com.shatteredpixel.shatteredpixeldungeon.items.Bookmark.bonus( this );
 	}
 	
 	@Override
@@ -423,10 +428,11 @@ abstract public class Weapon extends KindOfWeapon {
 			if (enchantment == null){
 				enchant(Enchantment.random());
 			}
-		} else if (enchantment != null) {
+		} else if (enchantment != null && !com.shatteredpixel.shatteredpixeldungeon.items.Bookmark.holds( this )) {   //책갈피로 고른 마법은 강화해도 사라지지 않음
+			int lvl = level() - com.shatteredpixel.shatteredpixeldungeon.items.Bookmark.bonus( this );
 			//chance to lose harden buff is 10/20/40/80/100% when upgrading from +6/7/8/9/10
 			if (enchantHardened){
-				if (level() >= 6 && Random.Float(10) < Math.pow(2, level()-6)){
+				if (lvl >= 6 && Random.Float(10) < Math.pow(2, lvl-6)){
 					enchantHardened = false;
 				}
 
@@ -435,7 +441,7 @@ abstract public class Weapon extends KindOfWeapon {
 				if (Random.Int(3) == 0) enchant(null);
 
 			//otherwise chance to lose enchant is 10/20/40/80/100% when upgrading from +4/5/6/7/8
-			} else if (level() >= 4 && Random.Float(10) < Math.pow(2, level()-4)){
+			} else if (lvl >= 4 && Random.Float(10) < Math.pow(2, lvl-4)){
 				enchant(null);
 			}
 

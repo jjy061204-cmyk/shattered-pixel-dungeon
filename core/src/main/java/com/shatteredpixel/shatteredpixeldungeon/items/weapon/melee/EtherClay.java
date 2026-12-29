@@ -425,6 +425,7 @@ public class EtherClay extends MeleeWeapon {
 		int oldLvl = trueLevel();
 		int newLvl = absorbLevel( w );
 		w.detach( hero.belongings.backpack );
+		com.shatteredpixel.shatteredpixeldungeon.items.Bookmark.rescue( w );   //녹아 없어지는 무기의 책갈피는 돌아옴
 
 		if (newLvl > oldLvl){
 			level( newLvl );

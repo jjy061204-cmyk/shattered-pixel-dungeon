@@ -49,7 +49,18 @@ public abstract class EquipableItem extends Item {
 	public ArrayList<String> actions(Hero hero ) {
 		ArrayList<String> actions = super.actions( hero );
 		actions.add( isEquipped( hero ) ? AC_UNEQUIP : AC_EQUIP );
+		if (Bookmark.of( this ) != null) actions.add( Bookmark.AC_REMOVE );   //모드: 책갈피 떼기
 		return actions;
+	}
+
+	@Override
+	public String actionName( String action, Hero hero ){
+		return action.equals( Bookmark.AC_REMOVE ) ? Messages.get( Bookmark.class, "ac_unbookmark" ) : super.actionName( action, hero );
+	}
+
+	@Override
+	public String info(){
+		return Bookmark.of( this ) == null ? super.info() : super.info() + "\n\n" + Bookmark.note( this );
 	}
 
 	@Override
@@ -88,6 +99,8 @@ public abstract class EquipableItem extends Item {
 			}
 		} else if (action.equals( AC_UNEQUIP )) {
 			doUnequip( hero, true );
+		} else if (action.equals( Bookmark.AC_REMOVE )) {
+			Bookmark.removeBy( hero, this );
 		}
 	}
 

@@ -297,6 +297,8 @@ public class WndHeroInfo extends WndTabbed {
 					break;
 				case COLLECTOR:
 					icons = new Image[]{ new ItemSprite(ItemSpriteSheet.ARTIFACT_ARMBAND),
+							new ItemSprite(ItemSpriteSheet.LIQUID_GOLD),
+							Icons.TALENT.get(),
 							new ItemSprite(ItemSpriteSheet.DAGGER),
 							new ItemSprite(ItemSpriteSheet.SCROLL_ISAZ)};
 					break;

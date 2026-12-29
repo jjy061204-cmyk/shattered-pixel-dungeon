@@ -39,6 +39,7 @@ public class ErodedScaleArmor extends ScaleArmor {
 		curseInfusionBonus = armor.curseInfusionBonus;
 		masteryPotionBonus = armor.masteryPotionBonus;
 		ghostGift = armor.ghostGift;
+		mark = armor.mark;
 		seal = armor.seal;
 		return this;
 	}

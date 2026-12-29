@@ -148,13 +148,17 @@ public class SkeletonKey extends Artifact {
 					justLock = true;
 					try { targeter.onSelect(door); } finally { justLock = false; }
 				} else if (index == 1){
-					if (charge < 2) GLog.i( Messages.get(SkeletonKey.class, "lock_charges") );
+					if (charge < linkCost()) GLog.i( Messages.get(SkeletonKey.class, "lock_charges") );
 					else GameScene.selectCell(linker);
 				}
 			}
 		});
 		return true;
 	}
+
+	private int linkCost(){ return Math.max( 1, Math.round( 2 / CollectorBonus.grace( this ) ) ); }
+	//유물 개방 동안에는 충전을 덜 씀
+	private int cost( int n ){ return Math.max( 1, Math.round( n / CollectorBonus.surge() ) ); }
 
 	private static boolean isDoor( int cell ){
 		return Dungeon.level.map[cell] == Terrain.DOOR || Dungeon.level.map[cell] == Terrain.OPEN_DOOR;
@@ -183,7 +187,7 @@ public class SkeletonKey extends Artifact {
 			hero.sprite.operate(hero.pos, new Callback() {
 				@Override
 				public void call() {
-					charge -= 2;
+					charge -= linkCost();
 					gainExp(2);
 					{ Talent.onArtifactUsed(hero); CollectorBonus.onUse(hero, SkeletonKey.class); }
 					CellEmitter.get(hero.pos).start(Speck.factory(Speck.DISCOVER), 0.025f, 12);
@@ -238,7 +242,7 @@ public class SkeletonKey extends Artifact {
 								Buff.affect(curUser, KeyReplacementTracker.class).processIronLockOpened();
 								Level.set(target, Terrain.DOOR);
 								GameScene.updateMap(target);
-								charge -= 1;
+								charge -= cost( 1 );
 								gainExp(2 + 1);
 								{ Talent.onArtifactUsed(Dungeon.hero); com.shatteredpixel.shatteredpixeldungeon.actors.hero.CollectorBonus.onUse(Dungeon.hero, SkeletonKey.class); }
 								curUser.spendAndNext(Actor.TICK);
@@ -276,7 +280,7 @@ public class SkeletonKey extends Artifact {
 								Buff.affect(curUser, KeyReplacementTracker.class).processCrystalLockOpened();
 								Level.set(target, Terrain.EMPTY);
 								GameScene.updateMap(target);
-								charge -= 5;
+								charge -= cost( 5 );
 								gainExp(2 + 5);
 								{ Talent.onArtifactUsed(Dungeon.hero); com.shatteredpixel.shatteredpixeldungeon.actors.hero.CollectorBonus.onUse(Dungeon.hero, SkeletonKey.class); }
 								Sample.INSTANCE.play(Assets.Sounds.TELEPORT);
@@ -340,7 +344,7 @@ public class SkeletonKey extends Artifact {
 							public void call() {
 								Level.set(target, Terrain.HERO_LKD_DR);
 								GameScene.updateMap(target);
-								charge -= 2;
+								charge -= cost( 2 );
 								gainExp(2);
 								{ Talent.onArtifactUsed(Dungeon.hero); com.shatteredpixel.shatteredpixeldungeon.actors.hero.CollectorBonus.onUse(Dungeon.hero, SkeletonKey.class); }
 								curUser.spendAndNext(Actor.TICK);
@@ -377,7 +381,7 @@ public class SkeletonKey extends Artifact {
 							public void call() {
 								Buff.affect(curUser, KeyReplacementTracker.class).processGoldLockOpened();
 								Dungeon.level.heaps.get(target).open(curUser);
-								charge -= 2;
+								charge -= cost( 2 );
 								gainExp(2 + 2);
 								{ Talent.onArtifactUsed(Dungeon.hero); com.shatteredpixel.shatteredpixeldungeon.actors.hero.CollectorBonus.onUse(Dungeon.hero, SkeletonKey.class); }
 								curUser.spendAndNext(Actor.TICK);
@@ -398,7 +402,7 @@ public class SkeletonKey extends Artifact {
 							public void call() {
 								Buff.affect(curUser, KeyReplacementTracker.class).processCrystalLockOpened();
 								Dungeon.level.heaps.get(target).open(curUser);
-								charge -= 5;
+								charge -= cost( 5 );
 								gainExp(2 + 5);
 								{ Talent.onArtifactUsed(Dungeon.hero); com.shatteredpixel.shatteredpixeldungeon.actors.hero.CollectorBonus.onUse(Dungeon.hero, SkeletonKey.class); }
 								curUser.spendAndNext(Actor.TICK);
@@ -449,7 +453,7 @@ public class SkeletonKey extends Artifact {
 							placeWall(curUser.pos+2*PathFinder.CIRCLE8[(finalClosestIdx +1)%8], knockBackDir);
 						}
 
-						charge -= 2;
+						charge -= cost( 2 );
 						gainExp(2);
 
 						Dungeon.observe();
@@ -480,13 +484,13 @@ public class SkeletonKey extends Artifact {
 
 	@Override
 	public void charge(Hero target, float amount) {
-		if (charge < chargeCap && !cursed && target.buff(MagicImmune.class) == null){
+		if (charge < cap() && !cursed && target.buff(MagicImmune.class) == null){
 			partialCharge += 0.133f*amount;
 			while (partialCharge >= 1){
 				partialCharge--;
 				charge++;
 			}
-			if (charge >= chargeCap){
+			if (charge >= cap()){
 				partialCharge = 0;
 			}
 			updateQuickslot();
@@ -511,20 +515,20 @@ public class SkeletonKey extends Artifact {
 	public class keyRecharge extends ArtifactBuff {
 		@Override
 		public boolean act() {
-			if (charge < chargeCap
+			if (charge < cap()
 					&& !cursed
 					&& target.buff(MagicImmune.class) == null
 					&& Regeneration.regenOn()) {
 				//120 turns to charge at full, 60 turns to charge at 0/8
-				float chargeGain = 1 / (120f - (chargeCap - charge)*7.5f);
-				chargeGain *= RingOfEnergy.artifactChargeMultiplier(target);
+				float chargeGain = 1 / (120f - missing()*7.5f);
+				chargeGain *= rate( target );
 				partialCharge += chargeGain;
 
 				while (partialCharge >= 1) {
 					partialCharge --;
 					charge ++;
 
-					if (charge == chargeCap){
+					if (charge == cap()){
 						partialCharge = 0;
 					}
 				}

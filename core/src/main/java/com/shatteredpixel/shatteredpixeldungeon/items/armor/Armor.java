@@ -119,6 +119,8 @@ public class Armor extends EquipableItem {
 	public Augment augment = Augment.NONE;
 	
 	public Glyph glyph;
+	//모드: 도서관장의 책갈피 (items/Bookmark)
+	public com.shatteredpixel.shatteredpixeldungeon.items.Bookmark.Mark mark = null;
 	public boolean glyphHardened = false;
 	public boolean curseInfusionBonus = false;
 	public boolean masteryPotionBonus = false;
@@ -169,6 +171,7 @@ public class Armor extends EquipableItem {
 		bundle.put( SEAL, seal);
 		bundle.put( AUGMENT, augment);
 		if (ghostGift) bundle.put( GHOST_GIFT, true );
+		if (mark != null) bundle.put( "bookmark", mark );
 	}
 
 	@Override
@@ -184,6 +187,7 @@ public class Armor extends EquipableItem {
 		
 		augment = bundle.getEnum(AUGMENT, Augment.class);
 		ghostGift = bundle.getBoolean( GHOST_GIFT );
+		mark = bundle.contains( "bookmark" ) ? (com.shatteredpixel.shatteredpixeldungeon.items.Bookmark.Mark) bundle.get( "bookmark" ) : null;
 	}
 
 	@Override
@@ -194,6 +198,7 @@ public class Armor extends EquipableItem {
 		availableUsesToID = USES_TO_ID/2f;
 		//armor can be kept in bones between runs, the seal cannot.
 		seal = null;
+		com.shatteredpixel.shatteredpixeldungeon.items.Bookmark.remove( this );
 	}
 
 	@Override
@@ -355,7 +360,13 @@ public class Armor extends EquipableItem {
 			if (detaching.level() > 0){
 				degrade();
 			}
-			if (detaching.canTransferGlyph()){
+			if (com.shatteredpixel.shatteredpixeldungeon.items.Bookmark.holds( this )){
+				//책갈피로 고른 마법은 갑옷에 남고, 인장은 갑옷에 원래 있던 것을 가져감
+				if (detaching.canTransferGlyph()){
+					detaching.setGlyph( (Glyph) mark.was );
+					mark.was = null;
+				} else detaching.setGlyph(null);
+			} else if (detaching.canTransferGlyph()){
 				inscribe(null);
 			} else {
 				detaching.setGlyph(null);
@@ -471,7 +482,7 @@ public class Armor extends EquipableItem {
 		//TODO warrior's seal upgrade should probably be considered here too
 		// instead of being part of true level
 		if (curseInfusionBonus) level += 1 + level/6;
-		return level;
+		return level + com.shatteredpixel.shatteredpixeldungeon.items.Bookmark.bonus( this );
 	}
 	
 	@Override
@@ -490,10 +501,11 @@ public class Armor extends EquipableItem {
 			if (glyph == null){
 				inscribe( Glyph.random() );
 			}
-		} else if (glyph != null) {
+		} else if (glyph != null && !com.shatteredpixel.shatteredpixeldungeon.items.Bookmark.holds( this )) {   //책갈피로 고른 마법은 강화해도 사라지지 않음
+			int lvl = level() - com.shatteredpixel.shatteredpixeldungeon.items.Bookmark.bonus( this );
 			//chance to lose harden buff is 10/20/40/80/100% when upgrading from +6/7/8/9/10
 			if (glyphHardened) {
-				if (level() >= 6 && Random.Float(10) < Math.pow(2, level()-6)){
+				if (lvl >= 6 && Random.Float(10) < Math.pow(2, lvl-6)){
 					glyphHardened = false;
 				}
 
@@ -510,7 +522,7 @@ public class Armor extends EquipableItem {
 					lossChanceStart += 1+Dungeon.hero.pointsInTalent(Talent.RUNIC_TRANSFERENCE);
 				}
 
-				if (level() >= lossChanceStart && Random.Float(10) < Math.pow(2, level()-4)) {
+				if (lvl >= lossChanceStart && Random.Float(10) < Math.pow(2, lvl-4)) {
 					inscribe(null);
 				}
 			}
@@ -753,14 +765,16 @@ public class Armor extends EquipableItem {
 
 		int price = 20 * tier;
 		//모드: 깃든 정령은 팔 때 자연으로 돌아가므로 값에 셈하지 않음
-		if (hasGoodGlyph() && !(glyph instanceof com.shatteredpixel.shatteredpixeldungeon.items.armor.glyphs.SpiritGlyph)) {
+		Glyph own = (Glyph) com.shatteredpixel.shatteredpixeldungeon.items.Bookmark.own( this );
+		if (own != null && !own.curse() && !(own instanceof com.shatteredpixel.shatteredpixeldungeon.items.armor.glyphs.SpiritGlyph)) {
 			price *= 1.5;
 		}
 		if (cursedKnown && (cursed || hasCurseGlyph())) {
 			price /= 2;
 		}
-		if (levelKnown && level() > 0) {
-			price *= (level() + 1);
+		int lvl = level() - com.shatteredpixel.shatteredpixeldungeon.items.Bookmark.bonus( this );   //책갈피는 팔 때 돌아옴
+		if (levelKnown && lvl > 0) {
+			price *= (lvl + 1);
 		}
 		if (price < 1) {
 			price = 1;

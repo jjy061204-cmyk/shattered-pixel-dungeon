@@ -793,6 +793,8 @@ public class Hero extends Char {
 		dr += com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ManaArmor.drBonus( this );
 		dr += com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageCast.drBonus( this );
 		dr += KnightTalents.armorBonus( this );
+		//모드: 유물수집가의 액체 황금
+		dr += com.shatteredpixel.shatteredpixeldungeon.items.artifacts.LiquidGold.armor( this );
 		
 		return dr;
 	}
@@ -812,6 +814,8 @@ public class Hero extends Char {
 				dmg = ((Weapon)belongings.attackingWeapon()).augment.damageFactor(dmg);
 			}
 		}
+		//모드: 유물수집가의 액체 황금
+		dmg += com.shatteredpixel.shatteredpixeldungeon.items.artifacts.LiquidGold.damage( this );
 
 		PhysicalEmpower emp = buff(PhysicalEmpower.class);
 		if (emp != null){
@@ -947,6 +951,8 @@ public class Hero extends Char {
 		delay /= com.shatteredpixel.shatteredpixeldungeon.actors.buffs.CoinFlip.attackSpeed( this );
 		//모드: 남부 쾌검술의 연격
 		delay /= com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Swordsmanship.attackSpeed( this );
+		//모드: 유물수집가의 액체 황금
+		delay /= com.shatteredpixel.shatteredpixeldungeon.items.artifacts.LiquidGold.attackSpeed( this );
 		//모드: 배틀메이지의 전투 몰입
 		delay /= com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageBattle.attackSpeed( this );
 
@@ -1818,6 +1824,8 @@ public class Hero extends Char {
 		com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Swordsmanship.onHeroHit( this, enemy );
 		//모드: 배틀메이지 — 실린 마력과 마나 회수
 		com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageBattle.onHeroHit( this, enemy, wep );
+		//모드: 유물의 폭주
+		damage = com.shatteredpixel.shatteredpixeldungeon.actors.buffs.RelicRage.onAttack( this, enemy, damage );
 
 		switch (subClass) {
 		case SNIPER:
@@ -1952,6 +1960,8 @@ public class Hero extends Char {
 		//모드: 기사단장 — 방어 자세
 		dmg = com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Swordsmanship.reduceDamage( this, dmg, src );
 		dmg = MagusTalents.onHeroDamaged( this, dmg, src );
+		//모드: 유물의 폭주
+		dmg = com.shatteredpixel.shatteredpixeldungeon.actors.buffs.RelicRage.onDamaged( this, dmg );
 		//모드: 광전사 — 분노에 따라 받는 피해 감소
 		dmg = Berserk.reduceDamage( this, dmg, src );
 

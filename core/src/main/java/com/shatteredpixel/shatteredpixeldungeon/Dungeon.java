@@ -154,7 +154,9 @@ public class Dungeon {
 		LORE_PRISON,
 		LORE_CAVES,
 		LORE_CITY,
-		LORE_HALLS;
+		LORE_HALLS,
+
+		LIQUID_GOLD;   //모드: 유물수집가에게 액체 황금을 건넸는지
 
 		public int count = 0;
 

@@ -187,6 +187,7 @@ public class ScrollOfTransmutation extends InventoryScroll {
 		} else if (item instanceof Runestone) {
 			return changeStone((Runestone) item);
 		} else if (item instanceof Artifact) {
+			((Artifact) item).rescueGold();   //모드: 도금은 벗겨져 돌아옴
 			Artifact a = changeArtifact( (Artifact)item );
 			if (a == null){
 				//if no artifacts are left, generate a random ring with shared ID/curse state
@@ -275,6 +276,7 @@ public class ScrollOfTransmutation extends InventoryScroll {
 		//모드: 붙여 둔 부착물과 발라 둔 기름도 옮겨 감 (예전에는 사라졌음)
 		if (w instanceof MeleeWeapon && n instanceof MeleeWeapon){
 			n.charms.addAll( w.charms );
+			n.mark = w.mark;
 			((MeleeWeapon) n).coats.addAll( ((MeleeWeapon) w).coats );
 		}
 

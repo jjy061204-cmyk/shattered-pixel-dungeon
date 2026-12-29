@@ -1856,7 +1856,7 @@ public class ForestWand extends Weapon {
 
 			hero.busy();
 			try {
-				hero.sprite.operate( cell );
+				hero.sprite.gesture( cell );
 				imbueFx( cell, s );
 				Sample.INSTANCE.play( s.strong ? Assets.Sounds.CHARGEUP : Assets.Sounds.MELD );
 				if (cell == hero.pos){

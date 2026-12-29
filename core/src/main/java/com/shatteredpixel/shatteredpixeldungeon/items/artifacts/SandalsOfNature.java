@@ -127,6 +127,9 @@ public class SandalsOfNature extends Artifact {
 		seedChargeReqs.put(Blindweed.Seed.class,    12);
 	}
 
+	private int pathCost(){ return Math.round( PATH_COST / CollectorBonus.grace( this ) ); }
+	private int seedCost(){ return Math.round( seedChargeReqs.get(curSeedEffect) / CollectorBonus.surge() ); }
+
 	@Override
 	public ArrayList<String> actions( Hero hero ) {
 		ArrayList<String> actions = super.actions( hero );
@@ -139,7 +142,7 @@ public class SandalsOfNature extends Artifact {
 		if (isEquipped( hero )
 				&& !cursed
 				&& curSeedEffect != null
-				&& charge >= seedChargeReqs.get(curSeedEffect)) {
+				&& charge >= seedCost()) {
 			actions.add(AC_ROOT);
 		}
 		if (CollectorBonus.active(hero, SandalsOfNature.class)) {
@@ -162,14 +165,14 @@ public class SandalsOfNature extends Artifact {
 
 			if (!isEquipped( hero ))                                GLog.i( Messages.get(Artifact.class, "need_to_equip") );
 			else if (curSeedEffect == null)                         GLog.i( Messages.get(this, "no_effect") );
-			else if (charge < seedChargeReqs.get(curSeedEffect))    GLog.i( Messages.get(this, "low_charge") );
+			else if (charge < seedCost())                           GLog.i( Messages.get(this, "low_charge") );
 			else {
 				GameScene.selectCell(cellSelector);
 			}
 		} else if (action.equals(AC_PATH) && CollectorBonus.active(hero, SandalsOfNature.class)){
 
 			if (!CollectorBonus.isGrass(hero.pos))  GLog.i( Messages.get(this, "path_stand") );
-			else if (charge < PATH_COST)            GLog.i( Messages.get(this, "path_charge", PATH_COST) );
+			else if (charge < pathCost())           GLog.i( Messages.get(this, "path_charge", pathCost()) );
 			else                                    GameScene.selectCell(pathfinder);
 		}
 	}
@@ -189,7 +192,7 @@ public class SandalsOfNature extends Artifact {
 				GLog.w( Messages.get(SandalsOfNature.class, "path_blocked") );
 				return;
 			}
-			charge -= PATH_COST;
+			charge -= pathCost();
 			{ Talent.onArtifactUsed(hero); CollectorBonus.onUse(hero, SandalsOfNature.class); }
 			Buff.detach(hero, Roots.class);
 			CellEmitter.get(hero.pos).burst(LeafParticle.GENERAL, 12);
@@ -217,14 +220,14 @@ public class SandalsOfNature extends Artifact {
 	@Override
 	public void charge(Hero target, float amount) {
 		if (cursed || target.buff(MagicImmune.class) != null) return;
-		if (charge < chargeCap) {
+		if (charge < cap()) {
 			partialCharge += 2*amount;
 			while (partialCharge >= 1f){
 				charge++;
 				partialCharge--;
 			}
-			if (charge >= chargeCap) {
-				charge = chargeCap;
+			if (charge >= cap()) {
+				charge = cap();
 				partialCharge = 0;
 			}
 			updateQuickslot();
@@ -263,7 +266,7 @@ public class SandalsOfNature extends Artifact {
 		if (curSeedEffect != null){
 				desc += "\n\n" + Messages.get(this, "desc_ability",
 					Messages.titleCase(Messages.get(curSeedEffect, "name")),
-					seedChargeReqs.get(curSeedEffect));
+					seedCost());
 		}
 
 		if (!seeds.isEmpty()){
@@ -323,16 +326,16 @@ public class SandalsOfNature extends Artifact {
 	public class Naturalism extends ArtifactBuff{
 		public void charge() {
 			if (cursed || target.buff(MagicImmune.class) != null) return;
-			if (charge < chargeCap){
+			if (charge < cap()){
 				//0.5 charge per grass at +0, up to 1.5 at +10
 				float chargeGain = (3f + 2*level())/6f;
-				chargeGain *= RingOfEnergy.artifactChargeMultiplier(target);
+				chargeGain *= rate( target );
 				partialCharge += Math.max(0, chargeGain);
 				while (partialCharge >= 1){
 					charge++;
 					partialCharge--;
 				}
-				charge = Math.min(charge, chargeCap);
+				charge = Math.min(charge, cap());
 				updateQuickslot();
 			}
 		}
@@ -411,7 +414,7 @@ public class SandalsOfNature extends Artifact {
 
 					CollectorBonus.sprout(curUser, cell);   //모드: 유물수집가 — 힘이 닿은 자리에 풀이 자람
 
-					charge -= seedChargeReqs.get(curSeedEffect);
+					charge -= seedCost();
 					{ Talent.onArtifactUsed(Dungeon.hero); com.shatteredpixel.shatteredpixeldungeon.actors.hero.CollectorBonus.onUse(Dungeon.hero, SandalsOfNature.class); }
 					updateQuickslot();
 					curUser.spendAndNext(1f);

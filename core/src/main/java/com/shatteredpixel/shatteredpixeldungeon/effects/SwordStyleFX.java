@@ -50,6 +50,7 @@ import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.WarScythe;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Whip;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.WindFireWheels;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
+import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite;
 import com.watabou.gltextures.TextureCache;
@@ -139,13 +140,13 @@ public class SwordStyleFX {
 
 	//그림이 많은 기술이 처음 나올 때 멈칫하지 않게 미리 읽음 (동방의 무심의 일격·무월참, 서부의 쌍룡 회천)
 	public static void preload( final SwordStyle style ){
-		if (style != SwordStyle.EAST && style != SwordStyle.TWIN && style != SwordStyle.SAINT) return;
+		if (style != SwordStyle.EAST && style != SwordStyle.TWIN && style != SwordStyle.HEAVY && style != SwordStyle.SAINT) return;
 		Thread t = new Thread( "검격 그림 미리 읽기" ){
 			@Override
 			public void run(){
 				try {
 					for (FxSheet s : FxSheet.values())
-						if (style == SwordStyle.SAINT ? s.file.contains( "/sword/x_" ) : style == SwordStyle.EAST ? s.file.contains( "/sword/e_" ) || s == FxSheet.U_MOON || s == FxSheet.U_NIGHT : s.file.contains( "/sword/t_" ) || s.file.contains( "/sword/w" )) TextureCache.preload( s.file );
+						if (style == SwordStyle.SAINT ? s.file.contains( "/sword/x_" ) : style == SwordStyle.HEAVY ? s.file.contains( "/sword/h_" ) : style == SwordStyle.EAST ? s.file.contains( "/sword/e_" ) || s == FxSheet.U_MOON || s == FxSheet.U_NIGHT : s.file.contains( "/sword/t_" ) || s.file.contains( "/sword/w" )) TextureCache.preload( s.file );
 				} catch (Throwable e){
 					//미리 읽지 못하면 쓸 때 읽음
 				}
@@ -532,11 +533,57 @@ public class SwordStyleFX {
 		for (Char c : foes) if (c.sprite != null && c.sprite.visible) new SheetFX( FxSheet.H_CUT ).at( c.sprite.center() ).turn( SheetFX.angle( a, c.sprite.center() ) + 90 ).delay( 0.10f + 0.03f * (n++ % 6) ).show();
 	}
 
-	//파성격: 머리 위까지 들어 올렸다가 내리찍음
-	public static void breaker( Hero hero, CharSprite foe ){
+	// ── 파성격 (12-29 밤, 사용자 요청: 더 디테일하게): 무기를 머리 위로 들어 올리는 동안 적의 자세가 벽돌 성벽으로 쌓이고, 내리찍는 순간 벽돌이 한 장씩 깨져 날아감.
+	//이미 자세가 무너진 적(open)은 반쯤 무너진 성벽이고, 갈라진 땅에서 달아오른 빛이 새어 나옴
+	public static final float HEAVE = 0.34f;    //들어 올리는 시간. 이어지는 휘두르는 동작(약 0.27초)이 끝나는 순간에 무기가 닿음
+	private static SheetFX rampart = null;
+
+	public static void heave( Hero hero, CharSprite foe, boolean open ){
+		if (rampart != null) rampart.killAndErase();
+		rampart = null;
 		if (!seen( hero.sprite, foe )) return;
-		heavy( hero, foe, 0, 1.3f, true );
-		new SheetFX( FxSheet.U_SHOCK ).at( foe.center().x, foe.center().y + 5 ).delay( 0.22f ).tone( CLOD ).show();
+		PointF a = hero.sprite.center(), b = foe.center();
+		float dir = SheetFX.angle( a, b ), s = side( dir ), fall = HEAVE + 0.13f;
+		new SheetFX( FxSheet.H_HEAVE ).at( a.x, a.y + 2 ).lay();
+		rampart = new SheetFX( open ? FxSheet.H_RUIN : FxSheet.H_WALL ).at( gate( dir, b ) ).hold( 0.6f );
+		rampart.show();
+		blade( image( hero ), a, dir, s, CLOD, k( 0, -40 * s, -1, 1 ), k( 0.16f, -150 * s, -4, 1 ), k( 0.24f, -146 * s, -4, 1 ), k( 0.32f, -152 * s, -5, 1 ), k( 0.40f, -147 * s, -5, 1 ), k( fall, -156 * s, -5, 1 ),
+				k( fall + 0.135f, 48 * s, 5, 1 ), k( fall + 0.36f, 50 * s, 5, 1 ), k( fall + 0.50f, 50 * s, 4, 0 ) );
+		new SheetFX( FxSheet.H_SIEGE ).at( a ).turn( dir, s < 0 ).delay( fall - 0.02f ).show();
+	}
+
+	//적의 앞을 막아선 성벽의 밑변
+	private static PointF gate( float dir, PointF foe ){
+		double r = Math.toRadians( dir );
+		return new PointF( foe.x - (float) Math.cos( r ) * 4, foe.y + 9 - (float) Math.sin( r ) * 2 );
+	}
+
+	//무기가 닿은 순간
+	public static void breaker( Hero hero, CharSprite foe, boolean open ){
+		PointF at = null;
+		if (rampart != null){
+			if (rampart.exists && rampart.parent != null) at = new PointF( rampart.x + rampart.sheet.ox, rampart.y + rampart.sheet.oy );
+			rampart.killAndErase();
+			rampart = null;
+		}
+		if (!seen( hero.sprite, foe )) return;
+		PointF a = hero.sprite.center(), b = foe.center();
+		float dir = SheetFX.angle( a, b ), s = side( dir );
+		if (at == null) at = gate( dir, b );
+		new SheetFX( open ? FxSheet.H_GROUND2 : FxSheet.H_GROUND ).at( b.x, b.y + 4 ).lay();
+		new SheetFX( FxSheet.H_DUST ).at( b.x, b.y + 6 ).delay( 0.05f ).lay();
+		new SheetFX( open ? FxSheet.H_RUINED : FxSheet.H_FALLEN ).at( at ).show();
+		SheetFX cut = new SheetFX( FxSheet.H_CRUSH ).at( b ).turn( dir + 62 * s );
+		if (open) cut.tone( 0xFFC088 );
+		cut.show();
+		PixelScene.shake( open ? 4 : 3, 0.35f );
+		Sample.INSTANCE.play( Assets.Sounds.ROCKS, 0.9f, open ? 0.9f : 1.15f );
+	}
+
+	//곁의 적에게는 튄 벽돌이 날아가 박힘
+	public static void debris( CharSprite from, CharSprite foe, int n ){
+		if (from == null || foe == null || foe.parent == null || !foe.visible) return;
+		new SheetFX( FxSheet.H_CHIP ).at( foe.center() ).turn( SheetFX.angle( from.center(), foe.center() ) ).delay( 0.07f + 0.03f * n ).show();
 	}
 
 	//산 무너뜨리기: 내려앉은 자리에서 땅이 부서짐

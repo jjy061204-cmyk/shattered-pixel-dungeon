@@ -118,7 +118,7 @@ public class RelicPhantoms {
 		public static void rise( Hero hero, int cell ){
 			for (Mob m : Dungeon.level.mobs.toArray( new Mob[0] )) if (m instanceof LeftShadow) ((LeftShadow) m).fade();
 			LeftShadow s = new LeftShadow();
-			s.left = TURNS;
+			s.left = Math.round( TURNS * com.shatteredpixel.shatteredpixeldungeon.actors.hero.CollectorBonus.grace( hero, com.shatteredpixel.shatteredpixeldungeon.items.artifacts.CloakOfShadows.class ) );
 			s.pos = cell;
 			GameScene.add( s );
 			if (Dungeon.level.heroFOV[cell]){
@@ -224,5 +224,142 @@ public class RelicPhantoms {
 
 		@Override
 		public int blood(){ return 0xFF000000; }
+	}
+
+	// ───────────────────────── 메마른 장미의 폭주: 돌아온 모험가들 (12-30) ─────────────────────────
+
+	//장미에 깃들어 있던 옛 모험가. 폭주하는 동안 셋까지 함께 싸우고, 쓰러져도 잠시 뒤 다시 돌아옴
+	public static class Remembered extends com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.DirectableAlly {
+
+		{
+			spriteClass = RememberedSprite.class;
+			flying = false;
+			EXP = 0;
+			maxLvl = -1;
+			state = HUNTING;
+			properties.add( Property.UNDEAD );
+			properties.add( Property.INORGANIC );
+			immunities.add( com.shatteredpixel.shatteredpixeldungeon.actors.buffs.AllyBuff.class );
+		}
+
+		private int left = 1, look = 0;
+
+		public static int health( int p ){ return 20 + 4 * p; }
+		public static int dmgMin( int p ){ return 2 + p / 3; }
+		public static int dmgMax( int p ){ return 6 + p; }
+
+		public static int standing(){
+			int n = 0;
+			for (Mob m : Dungeon.level.mobs) if (m instanceof Remembered && m.isAlive()) n++;
+			return n;
+		}
+
+		public static void rise( Hero hero, int turns ){
+			java.util.ArrayList<Integer> cells = new java.util.ArrayList<>();
+			for (int i : PathFinder.NEIGHBOURS8){
+				int c = hero.pos + i;
+				if (Dungeon.level.passable[c] && findChar( c ) == null) cells.add( c );
+			}
+			if (cells.isEmpty()) return;
+			boolean[] taken = new boolean[3];
+			for (Mob m : Dungeon.level.mobs) if (m instanceof Remembered) taken[((Remembered) m).look] = true;
+			Remembered r = new Remembered();
+			while (r.look < 2 && taken[r.look]) r.look++;
+			r.left = Math.max( 1, turns );
+			r.HT = r.HP = health( hero.lvl );
+			r.defenseSkill = 4 + hero.lvl;
+			r.pos = com.watabou.utils.Random.element( cells );
+			GameScene.add( r, 1f );
+			Dungeon.level.occupyCell( r );
+			CellEmitter.get( r.pos ).start( com.shatteredpixel.shatteredpixeldungeon.effects.particles.ShaftParticle.FACTORY, 0.3f, 4 );
+			Sample.INSTANCE.play( Assets.Sounds.GHOST, 0.7f, 1f );
+		}
+
+		public void leave(){
+			if (!isAlive()) return;
+			HP = 0;
+			destroy();
+			if (sprite != null) sprite.die();
+		}
+
+		@Override
+		protected boolean act(){
+			if (--left < 0){
+				leave();
+				return true;
+			}
+			return super.act();
+		}
+
+		@Override
+		public int attackSkill( Char target ){ return 9 + Dungeon.hero.lvl; }
+
+		@Override
+		public int damageRoll(){ return com.watabou.utils.Random.NormalIntRange( dmgMin( Dungeon.hero.lvl ), dmgMax( Dungeon.hero.lvl ) ); }
+
+		@Override
+		public int drRoll(){ return super.drRoll() + com.watabou.utils.Random.NormalIntRange( 0, Dungeon.hero.lvl / 3 ); }
+
+		private static final String LEFT = "left", LOOK = "look";
+
+		@Override
+		public void storeInBundle( Bundle bundle ){
+			super.storeInBundle( bundle );
+			bundle.put( LEFT, left );
+			bundle.put( LOOK, look );
+		}
+
+		@Override
+		public void restoreFromBundle( Bundle bundle ){
+			super.restoreFromBundle( bundle );
+			left = bundle.getInt( LEFT );
+			look = bundle.getInt( LOOK );
+		}
+	}
+
+	//원작 영웅들의 도트를 유령빛으로
+	public static class RememberedSprite extends MobSprite {
+
+		private static final HeroClass[] WHO = { HeroClass.WARRIOR, HeroClass.ROGUE, HeroClass.HUNTRESS };
+		private int look = -1;
+
+		public RememberedSprite(){
+			super();
+			dress( 0 );
+		}
+
+		private void dress( int who ){
+			if (look == who) return;
+			look = who;
+			texture( WHO[who] == HeroClass.WARRIOR ? Assets.Sprites.WARRIOR : WHO[who] == HeroClass.ROGUE ? Assets.Sprites.ROGUE : Assets.Sprites.HUNTRESS );
+			TextureFilm film = new TextureFilm( texture, 12, 15 );
+			int r = 3 * (texture.width / 12);
+			idle = new Animation( 1, true );
+			idle.frames( film, r, r, r, r + 1, r, r, r + 1, r + 1 );
+			run = new Animation( 20, true );
+			run.frames( film, r + 2, r + 3, r + 4, r + 5, r + 6, r + 7 );
+			attack = new Animation( 15, false );
+			attack.frames( film, r + 13, r + 14, r + 15, r );
+			die = new Animation( 20, false );
+			die.frames( film, r + 8, r + 9, r + 10, r + 11, r + 12, r + 11 );
+			play( idle );
+			resetColor();
+		}
+
+		@Override
+		public void link( Char ch ){
+			super.link( ch );
+			if (ch instanceof Remembered) dress( ((Remembered) ch).look );
+		}
+
+		@Override
+		public void resetColor(){
+			super.resetColor();
+			tint( 0.75f, 0.92f, 1f, 0.7f );
+			alpha( 0.75f );
+		}
+
+		@Override
+		public int blood(){ return 0xFFE0F0FF; }
 	}
 }

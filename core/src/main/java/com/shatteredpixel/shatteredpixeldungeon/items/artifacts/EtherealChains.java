@@ -30,6 +30,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Cripple;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Invisibility;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.MagicImmune;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Regeneration;
+import com.shatteredpixel.shatteredpixeldungeon.actors.hero.CollectorBonus;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Chains;
@@ -114,10 +115,16 @@ public class EtherealChains extends Artifact {
 		}
 	}
 
+	//자연히 차오르는 만큼 (도금하면 +50%)
+	private int soft(){
+		int c = 5+(level()*2);
+		return gilded() ? Math.round( c * GILD_CAP ) : c;
+	}
+
 	@Override
 	public void resetForTrinity(int visibleLevel) {
 		super.resetForTrinity(visibleLevel);
-		charge = 5+(level()*2); //sets charge to soft cap
+		charge = soft(); //sets charge to soft cap
 	}
 
 	public CellSelector.Listener caster = new CellSelector.Listener(){
@@ -178,7 +185,7 @@ public class EtherealChains extends Artifact {
 		final int pulledPos = bestPos;
 		final int pulledFrom = enemy.pos;
 		
-		int chargeUse = Dungeon.level.distance(enemy.pos, pulledPos);
+		int chargeUse = (int) Math.ceil( Dungeon.level.distance(enemy.pos, pulledPos) / CollectorBonus.surge() );
 		if (chargeUse > charge) {
 			GLog.w( Messages.get(this, "no_charge") );
 			return;
@@ -247,7 +254,7 @@ public class EtherealChains extends Artifact {
 		
 		final int newHeroPos = chain.collisionPos;
 		
-		int chargeUse = Dungeon.level.distance(hero.pos, newHeroPos);
+		int chargeUse = (int) Math.ceil( Dungeon.level.distance(hero.pos, newHeroPos) / CollectorBonus.surge() );
 		if (chargeUse > charge){
 			GLog.w( Messages.get(EtherealChains.class, "no_charge") );
 			return;
@@ -289,7 +296,7 @@ public class EtherealChains extends Artifact {
 	@Override
 	public void charge(Hero target, float amount) {
 		if (cursed || target.buff(MagicImmune.class) != null) return;
-		int chargeTarget = 5+(level()*2);
+		int chargeTarget = soft();
 		if (charge < chargeTarget*2){
 			partialCharge += 0.5f*amount;
 			while (partialCharge >= 1){
@@ -318,14 +325,14 @@ public class EtherealChains extends Artifact {
 
 		@Override
 		public boolean act() {
-			int chargeTarget = 5+(level()*2);
+			int chargeTarget = soft();
 			if (charge < chargeTarget
 					&& !cursed
 					&& target.buff(MagicImmune.class) == null
 					&& Regeneration.regenOn()) {
 				//gains a charge in 40 - 2*missingCharge turns
-				float chargeGain = (1 / (40f - (chargeTarget - charge)*2f));
-				chargeGain *= RingOfEnergy.artifactChargeMultiplier(target);
+				float chargeGain = (1 / Math.max( 10f, 40f - missing( chargeTarget )*2f ));
+				chargeGain *= rate( target );
 				partialCharge += chargeGain;
 			} else if (cursed && Random.Int(100) == 0){
 				Buff.prolong( target, Cripple.class, 10f);
@@ -349,8 +356,8 @@ public class EtherealChains extends Artifact {
 			exp += Math.round(levelPortion*100);
 
 			//past the soft charge cap, gaining  charge from leveling is slowed.
-			if (charge > 5+(level()*2)){
-				levelPortion *= (5+((float)level()*2))/charge;
+			if (charge > soft()){
+				levelPortion *= (float) soft()/charge;
 			}
 			partialCharge += levelPortion*6f;
 

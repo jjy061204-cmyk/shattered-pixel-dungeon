@@ -137,6 +137,7 @@ public class DevChest extends Item {
 			com.shatteredpixel.shatteredpixeldungeon.items.summoner.TimeCrystal.class,
 			//뱀파이어 · 정령사 · 마법 기사
 			com.shatteredpixel.shatteredpixeldungeon.items.artifacts.CrimsonGrail.class,
+			com.shatteredpixel.shatteredpixeldungeon.items.artifacts.LiquidGold.class,
 			com.shatteredpixel.shatteredpixeldungeon.items.wands.ForestWand.class,
 			com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.EtherClay.class,
 			//막대 장인 · 자객

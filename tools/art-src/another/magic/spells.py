@@ -224,7 +224,7 @@ def _(c, t, i): c.at(0, 0); c.trail([(0, 8 - 50 * u) for u in np.linspace(0, 1, 
 def _(c, t, i): f = 1 - t; c.at(0, 6, 0, 1, .4); c.ring(6 + 19 * ease(t), 1.2 * f + .3, .85 * f ** .6); c.at(0, 6); burst(c, t, 8, 3, 25, 4, .8, 1, i // 9 + 3); (t < .35) and c.spark(0, 0, 13 * (1 - t / .35), 1)
 import frost, gale, astral, umbra, high, water; [m.install(fx) for m in (frost, gale, astral, umbra)]; high.install(fx, blast, sword, hilt); water.install(fx)
 import luna, sol, battle, grand, free; luna.install(fx); sol.install(fx, blast); battle.install(fx); grand.install(fx); free.install(fx)
-import swords, heavy, dragons, saint; SW0 = len(FX); swords.install(fx); heavy.install(fx, sword, hilt); dragons.install(fx); saint.install(fx); SWORD = set(list(FX)[SW0:])
+import swords, heavy, dragons, saint, siege; SW0 = len(FX); swords.install(fx); heavy.install(fx, sword, hilt); siege.install(fx); dragons.install(fx); saint.install(fx); SWORD = set(list(FX)[SW0:])
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), *['..'] * 4, 'core', 'src', 'main')
 def main():
     from PIL import Image

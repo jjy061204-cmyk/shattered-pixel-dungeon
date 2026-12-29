@@ -319,7 +319,7 @@ public class ShadowClone extends ArmorAbility {
 				Sample.INSTANCE.play(Assets.Sounds.PUFF);
 			}
 
-			ch.move( pos );
+			ch.move( pos, false );   //모드: 순간이동이므로 현기증에 휘청이지 않음 (둘이 한 칸에 겹치던 원작의 버그)
 			if (ch.pos == pos) ch.sprite.place( pos );
 
 			if (Dungeon.level.heroFOV[pos] || ch == Dungeon.hero ) {

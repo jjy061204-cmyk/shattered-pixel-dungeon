@@ -315,7 +315,7 @@ public class MageCast {
 			hero.sprite.zap( cell );
 			MageFX.cast( hero.sprite, cell, s.school );
 		} else {
-			hero.sprite.operate( hero.pos );
+			hero.sprite.gesture( hero.pos );
 			//제 그림이 바닥이나 몸을 채우는 마법은 마법진을 빼거나 옅게 (겹쳐서 난잡하지 않게)
 			float circle = 0.4f;
 			if (s == MageSpell.JUDGMENT || s == MageSpell.BLADE_RING) circle = 0.9f;

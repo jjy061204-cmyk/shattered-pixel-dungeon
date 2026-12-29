@@ -44,6 +44,7 @@ public class StoppedPlace extends Buff {
 		if (old != null) old.detach();
 		StoppedPlace p = new StoppedPlace();
 		p.pos = cell;
+		p.left = Math.round( TURNS * com.shatteredpixel.shatteredpixeldungeon.actors.hero.CollectorBonus.grace( com.shatteredpixel.shatteredpixeldungeon.Dungeon.hero, com.shatteredpixel.shatteredpixeldungeon.items.artifacts.TimekeepersHourglass.class ) );
 		p.depth = Dungeon.depth;
 		p.branch = Dungeon.branch;
 		p.attachTo( hero );

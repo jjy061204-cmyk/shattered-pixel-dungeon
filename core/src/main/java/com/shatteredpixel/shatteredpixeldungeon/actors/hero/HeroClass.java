@@ -285,8 +285,11 @@ public enum HeroClass {
 		ThrowingKnife knives = new ThrowingKnife();
 		knives.identify().collect();
 
+		com.shatteredpixel.shatteredpixeldungeon.items.artifacts.LiquidGold gold = com.shatteredpixel.shatteredpixeldungeon.items.artifacts.LiquidGold.grant( hero );
+
 		Dungeon.quickslot.setSlot(0, armband);
 		Dungeon.quickslot.setSlot(1, knives);
+		if (gold != null) Dungeon.quickslot.setSlot(2, gold);
 
 		new com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfRemoveCurse().identify();
 		new com.shatteredpixel.shatteredpixeldungeon.items.potions.PotionOfMindVision().identify();
@@ -511,7 +514,11 @@ public enum HeroClass {
 				return new ArmorAbility[]{new com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.tamer.BeastRide(),
 						new com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.tamer.Stampede(),
 						new com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.tamer.HuntCall()};
-			case ROGUE: case COLLECTOR:   //유물수집가 전용 갑옷 기술은 아직 없어 도적의 것을 빌림
+			case COLLECTOR:   //모드: 유물 개방 · 유물 폭주 (12-30), 뒤의 셋은 도적에게서 빌린 것
+				return new ArmorAbility[]{new com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.collector.RelicUnleash(),
+						new com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.collector.RelicOverload(),
+						new SmokeBomb(), new DeathMark(), new ShadowClone()};
+			case ROGUE:
 				return new ArmorAbility[]{new SmokeBomb(), new DeathMark(), new ShadowClone()};
 			case VAMPIRE:
 				return new ArmorAbility[]{new com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.vampire.HeartPierce(),

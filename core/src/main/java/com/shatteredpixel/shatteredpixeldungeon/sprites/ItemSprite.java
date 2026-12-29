@@ -263,6 +263,15 @@ public class ItemSprite extends MovieClip {
 	}
 
 	public void frame( int image ){
+		if (GiltSheet.has( image )){
+			//모드: 액체 황금으로 도금한 유물 (원래 그림과 같은 크기)
+			texture = TextureCache.get( Assets.Sprites.ITEMS_GILT );
+			hdAnim = -1;
+			int x = GiltSheet.x( image ), y = GiltSheet.y( image ), w = Math.round( ItemSpriteSheet.film.width( GiltSheet.plain( image ) ) ), h = Math.round( ItemSpriteSheet.film.height( GiltSheet.plain( image ) ) );
+			frame( x, y, w, h );
+			perspectiveRaise = (h < 8 ? 5 + 8 - h : 5) / 16f;
+			return;
+		}
 		if (image >= com.shatteredpixel.shatteredpixeldungeon.items.SkillSlot.SPELL_IMAGE){
 			//모드: 퀵슬롯에 넣은 마법(20x20)과 검술 기술(16x16)의 아이콘
 			boolean art = image >= com.shatteredpixel.shatteredpixeldungeon.items.SkillSlot.ART_IMAGE;

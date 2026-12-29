@@ -192,7 +192,7 @@ public class DarkShadow extends Champion implements ChampionStrike.PhantomHost {
 		HEART_PIERCE( 0, 99 ), CRIMSON_CROWN( 0, 99 ), LIFELINE( 0, 4 ), SPIRIT_VOLLEY( 0, 99 ), SPIRIT_SURGE( 0, 99 ), SPIRIT_KING( 0, 99 ),
 		ETHER_ARMOR( 0, 2 ), ETHER_DEEPEN( 0, 3 ), BEAST_RIDE( 0, 99 ), STAMPEDE( 0, 99 ), HUNT_CALL( 0, 99 ), DIMENSION_GATE( 0, 99 ), FORCED_PACT( 0, 99 ), LEGEND_CALL( 0, 99 ),
 		STANCE_UNITY( 0, 4 ), SECRET_ART( 0, 6 ), AURA_BLADE( 0, 99 ),
-		FATE_COIN( 0, 99 ), SHOWDOWN( 0, 99 ), SHELL_GAME( 0, 4 ), RATS( 0, 99 ),
+		FATE_COIN( 0, 99 ), SHOWDOWN( 0, 99 ), SHELL_GAME( 0, 4 ), RATS( 0, 99 ), RELIC_UNLEASH( 0, 5 ), RELIC_OVERLOAD( 0, 99 ),
 		//아직 전직·갑옷 능력이 없을 때
 		DARK_CUT( 0, 4 ),
 		//그림자 스스로의 기술: 서서 버티는 영웅을 움직이게 함
@@ -322,6 +322,8 @@ public class DarkShadow extends Champion implements ChampionStrike.PhantomHost {
 		if (a instanceof com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.knight.StanceUnity) return Trick.STANCE_UNITY;
 		if (a instanceof com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.knight.SecretArt)   return Trick.SECRET_ART;
 		if (a instanceof com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.knight.AuraBlade)   return Trick.AURA_BLADE;
+		if (a instanceof com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.collector.RelicUnleash)  return Trick.RELIC_UNLEASH;
+		if (a instanceof com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.collector.RelicOverload) return Trick.RELIC_OVERLOAD;
 		if (a instanceof Ratmogrify)      return Trick.RATS;
 		return null;
 	}
@@ -446,13 +448,13 @@ public class DarkShadow extends Champion implements ChampionStrike.PhantomHost {
 			case GLADIATE: case WILD_MAGIC: case CONTRACT:                                       return 4 + (t == Trick.CONTRACT ? 0 : more);
 			case SOUTH: case NATURES_POWER: case SPIRIT_SURGE:                                   return 4 + more;
 			case BERSERK: case FREERUN: case FROST_NOVA: case BLOOD_BLADE: case TWIN: case AURA_BLADE:
-			case BEAST_RIDE: case DIMENSION_GATE: case DEATH_MARK: case MANA_RELEASE:            return 3 + more;
+			case BEAST_RIDE: case DIMENSION_GATE: case DEATH_MARK: case MANA_RELEASE: case RELIC_UNLEASH: return 3 + more;
 			case DRILL: case MONK: case TRINITY: case LIFELINE: case FORMS:                      return 3;
 			case STAFF: case BOW: case MAGIC_SLASH: case BATTLE_STAFF: case OIL: case WAND_CRAFT: case SMITE: case CLAY: case ENCHANT:
 			case FOREST_WAND: case GUIDING_LIGHT: case METEOR: case JUDGMENT: case DARK_CUT: case CHIPS: case SPIRIT_HAWK: case SHOWDOWN: return 2 + more;
 			case WEAPON: case EAST: case SNIPE: case WARDEN: case WARP_BEACON: case GUST: case PENTAGRAM: case SHADE_HAND: case SOUL_MARK:
 			case TWO_WEAPONS: case CHALLENGE: case ASCENDED: case RESONANCE: case SPIRIT_VOLLEY: case FLYING: case GRAIL: return 2 + (t == Trick.TWO_WEAPONS || t == Trick.ASCENDED ? more : 0);
-			case MOON_BLADE: case PROMINENCE: case RISING_BLOW:                                  return 2 + more;
+			case MOON_BLADE: case PROMINENCE: case RISING_BLOW: case RELIC_OVERLOAD:             return 2 + more;
 			case MYRIAD: case COLLAPSE:                                                          return 3 + more;
 			case UNDERFOOT: case HEAVY: case STANCE_UNITY:                                       return 2 + more;
 			case SECRET_ART:                                                                     return style() == SwordStyle.SOUTH ? 4 + more : 1 + more;
@@ -1333,6 +1335,15 @@ public class DarkShadow extends Champion implements ChampionStrike.PhantomHost {
 
 			// ── 유물수집가 ──
 			case RELIC: return relic( i );
+			case RELIC_UNLEASH:   //유물의 울림이 겹겹이 퍼져 나감
+				if (i == 0) anchor = pos;
+				cast();
+				aim( Style.GOLD, ring( anchor, 1 + 2 * i, 2 + 2 * i ), 26, 38, 0 );
+				return true;
+			case RELIC_OVERLOAD:   //유물이 발밑에서 터지고, 조각이 네 갈래로 튐
+				cast();
+				aim( Style.GOLD, i % 2 == 0 ? ring( e, 0, 1 ) : rays( e, 4, true, true ), 30, 44, 0 );
+				return true;
 			case RESONANCE:
 				if (i == 0) anchor = e;
 				aim( Style.ETHER, i == 0 ? ring( anchor, 0, 1 ) : ring( anchor, 2, 3 ), 28, 42, 0 );

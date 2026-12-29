@@ -211,6 +211,7 @@ public class FlyingClay extends Buff implements ActionIndicator.Action {
 		}
 		removeMarker();
 		hero.busy();
+		hero.sprite.idle();   //앞 턴의 몸짓(마시기 따위)이 남아 있다가 끝나면 차례를 넘겨 버리므로 치워 둠
 		Sample.INSTANCE.play( Assets.Sounds.MISS, 1, 1.2f );
 		((MissileSprite) hero.sprite.parent.recycle( MissileSprite.class )).reset( from, hero.sprite, c, new Callback() {
 			@Override

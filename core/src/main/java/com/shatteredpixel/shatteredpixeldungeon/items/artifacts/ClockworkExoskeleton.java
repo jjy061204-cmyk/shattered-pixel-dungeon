@@ -67,8 +67,14 @@ public class ClockworkExoskeleton extends Artifact {
 
 	//충전 칸: 3칸에서 강화 3마다 +1 (최대 6칸)
 	private void updateCap(){
+		if (charge > cap()) charge = cap();
+	}
+
+	//마스터의 변형인지는 만든 뒤에 정해지므로 물을 때마다 셈 (뽑은 직후에는 늘어난 칸이 적용되지 않았음)
+	@Override
+	protected int cap(){
 		chargeCap = 3 + level() / 3 + (masterForged ? 1 : 0);   //마스터의 변형: +1칸
-		if (charge > chargeCap) charge = chargeCap;
+		return super.cap();
 	}
 
 	@Override
@@ -82,7 +88,7 @@ public class ClockworkExoskeleton extends Artifact {
 	public com.shatteredpixel.shatteredpixeldungeon.items.Item upgrade() {
 		super.upgrade();
 		updateCap();
-		charge = Math.min( chargeCap, charge + 1 );
+		charge = Math.min( cap(), charge + 1 );
 		return this;
 	}
 
@@ -153,7 +159,7 @@ public class ClockworkExoskeleton extends Artifact {
 	public String desc() {
 		String desc = Messages.get( this, masterForged ? "master_desc" : "desc", perCharge() );
 		if (isEquipped( Dungeon.hero )){
-			desc += "\n\n" + (cursed ? Messages.get( this, "desc_cursed" ) : Messages.get( this, "desc_worn", chargeCap ));
+			desc += "\n\n" + (cursed ? Messages.get( this, "desc_cursed" ) : Messages.get( this, "desc_worn", cap() ));
 		}
 		if (masterForged) desc += "\n\n" + Messages.get( this, "master_note" );
 		desc += Gacha.breakNote( this );
@@ -167,13 +173,13 @@ public class ClockworkExoskeleton extends Artifact {
 
 	@Override
 	public void charge( Hero target, float amount ) {
-		if (charge < chargeCap){
+		if (charge < cap()){
 			partialCharge += 0.25f * amount;
 			while (partialCharge >= 1f){
 				partialCharge--;
 				charge++;
 			}
-			if (charge >= chargeCap){ charge = chargeCap; partialCharge = 0; }
+			if (charge >= cap()){ charge = cap(); partialCharge = 0; }
 			updateQuickslot();
 		}
 	}
@@ -182,15 +188,15 @@ public class ClockworkExoskeleton extends Artifact {
 	public class windUp extends ArtifactBuff {
 		@Override
 		public boolean act() {
-			if (charge < chargeCap && !cursed && target.buff( MagicImmune.class ) == null
+			if (charge < cap() && !cursed && target.buff( MagicImmune.class ) == null
 					&& target.buff( Drive.class ) == null && Regeneration.regenOn()){
 				float gain = 1f / (45f - 1.5f * level()) * (masterForged ? 1.25f : 1f) * (1f + Gacha.BREAK_LUCK * (limitBreak - 1));
-				gain *= RingOfEnergy.artifactChargeMultiplier( target );
+				gain *= rate( target );
 				partialCharge += gain;
 				while (partialCharge >= 1f){
 					partialCharge--;
 					charge++;
-					if (charge >= chargeCap){ charge = chargeCap; partialCharge = 0; }
+					if (charge >= cap()){ charge = cap(); partialCharge = 0; }
 				}
 				updateQuickslot();
 			}
