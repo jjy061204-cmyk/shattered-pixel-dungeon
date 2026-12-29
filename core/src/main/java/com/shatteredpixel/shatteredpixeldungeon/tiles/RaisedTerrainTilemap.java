@@ -100,6 +100,17 @@ public class RaisedTerrainTilemap extends DungeonTilemap {
 		return map == null || pos < 0 || pos >= size ? -1 : visual( pos, map[pos], false );
 	}
 
+	//모드: 키 큰 풀 자리를 자체 타일에 그려 둔 층 (장미 덤불·거미줄·수정 덤불·천막 따위) — 원작 지역의 풀잎을 덧그리지 않음.
+	// TerrainFeaturesTilemap이 풀을 그리지 않는 층과 같아야 함 (확인은 봇 n03_doors)
+	private static boolean ownGrass( int pos ){
+		return com.shatteredpixel.shatteredpixeldungeon.levels.VampireCastle.isCastleLevel( Dungeon.level )
+				|| com.shatteredpixel.shatteredpixeldungeon.levels.CrystalVeinLevel.isVein()
+				|| Dungeon.level instanceof com.shatteredpixel.shatteredpixeldungeon.levels.ModernLevel
+				|| Dungeon.level instanceof com.shatteredpixel.shatteredpixeldungeon.levels.SanctuaryLevel
+				|| Dungeon.level instanceof com.shatteredpixel.shatteredpixeldungeon.levels.SanctuaryBossLevel
+				|| com.shatteredpixel.shatteredpixeldungeon.levels.GnollEmpire.isEmpireLevel( Dungeon.level ) && com.shatteredpixel.shatteredpixeldungeon.levels.GnollEmpire.isTent( pos );
+	}
+
 	private int visual(int pos, int tile, boolean flat) {
 		
 		if (flat) return -1;
@@ -108,10 +119,7 @@ public class RaisedTerrainTilemap extends DungeonTilemap {
 			return -1;
 		}
 
-		//모드: 흡혈귀의 성·지하 묘지는 장미 덤불·거미줄을 자체 타일에 그려 두었으므로 동굴 풀잎을 덧그리지 않음
-		if (com.shatteredpixel.shatteredpixeldungeon.levels.VampireCastle.isCastleLevel( Dungeon.level )){
-			return -1;
-		}
+		if (ownGrass( pos )) return -1;
 
 		int region = com.shatteredpixel.shatteredpixeldungeon.levels.ShatteredDimensionLevel.visualStage( Math.min( 4, (com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.eq()-1)/5 ) );
 		if (Dungeon.level instanceof com.shatteredpixel.shatteredpixeldungeon.levels.FireBan) region = 6;   //모드: 거대한 도서관의 양피지 덩굴

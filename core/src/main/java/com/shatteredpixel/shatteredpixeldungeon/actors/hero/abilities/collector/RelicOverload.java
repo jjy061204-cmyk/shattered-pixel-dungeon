@@ -47,7 +47,7 @@ public class RelicOverload extends ArmorAbility {
 	}
 
 	public static boolean can( Item item ){
-		return item instanceof Artifact && !(item instanceof ContractSeal) && !(item instanceof ContractRing);
+		return item instanceof Artifact && !((Artifact) item).resting() && !(item instanceof ContractSeal) && !(item instanceof ContractRing);
 	}
 
 	@Override

@@ -1,6 +1,7 @@
 /*
  * Mirror Pixel Dungeon (Shattered Pixel Dungeon 모드)
- * 도금한 유물이 폭주를 견뎌 내고 식는 동안 (폭주한 턴만큼). 유물은 이 버프가 들고 있다가 다 식으면 가방으로 돌아옴
+ * 도금한 유물이 폭주를 견뎌 내고 식는 동안 (폭주한 턴만큼). 유물은 제자리(가방·장비 칸·퀵슬롯)에 그대로 있되 쓸 수 없음
+ *  남은 턴은 유물이 스스로 지니고(Artifact.rest), 이 버프가 턴마다 하나씩 줄임
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -16,12 +17,15 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.collector.RelicOverload;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.items.artifacts.Artifact;
+import com.shatteredpixel.shatteredpixeldungeon.levels.VaultLevel;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator;
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
 import com.watabou.noosa.Image;
 import com.watabou.noosa.audio.Sample;
 import com.watabou.utils.Bundle;
+
+import java.util.ArrayList;
 
 public class RelicCooling extends Buff {
 
@@ -30,18 +34,28 @@ public class RelicCooling extends Buff {
 		revivePersists = true;
 	}
 
+	//예전 저장에서만: 버프가 들고 있던 유물
 	private Artifact relic = null;
-	private int left = 0, full = 1, slot = -1;
+	private int left = 0, slot = -1;
 
 	public Artifact relic(){ return relic; }
 
-	public static void start( Hero hero, Artifact a, int turns, int slot ){
-		RelicCooling c = new RelicCooling();
-		c.relic = a;
-		c.left = c.full = Math.max( 1, Math.round( turns * RelicOverload.coolingMult( hero ) ) );
-		c.slot = slot;
-		c.attachTo( hero );
-		GLog.w( Messages.get( c, "started", a.name(), c.left ) );
+	//식는 데 걸리는 턴 (특성 '빠른 냉각')
+	public static int turns( Hero hero, int rage ){
+		return Math.max( 1, Math.round( rage * RelicOverload.coolingMult( hero ) ) );
+	}
+
+	//식혀야 할 유물이 있으면 붙어 있게
+	public static void tend( Hero hero ){
+		Buff.affect( hero, RelicCooling.class );
+	}
+
+	//버프가 들고 있던 유물을 가방에 넣고 식히기 시작 (예전 저장)
+	static void take( Hero hero, Artifact a, int turns, int slot ){
+		a.restFor( turns );
+		hand( hero, a, slot );
+		tend( hero );
+		GLog.w( Messages.get( RelicCooling.class, "started", a.name(), a.restLeft() ) );
 	}
 
 	//유물을 가방으로 (가득 찼으면 발밑에). 비어 있으면 원래 있던 퀵슬롯으로
@@ -64,48 +78,83 @@ public class RelicCooling extends Buff {
 
 	@Override
 	public boolean act(){
-		if (--left <= 0 && target.isAlive()){
-			detach();
-			return true;
+		Hero hero = (Hero) target;
+		if (relic != null){
+			Artifact a = relic;
+			relic = null;
+			take( hero, a, left, slot );
 		}
-		spend( TICK );
+		boolean any = false;
+		RelicRage rage = hero.buff( RelicRage.class );
+		if (hero.isAlive()) for (Artifact a : resting( hero )){
+			any = true;
+			if (a.raging() && rage != null && rage.kept()) continue;   //아직 폭주하는 중
+			if (a.coolDown( hero )){
+				GLog.p( Messages.get( this, "ready", a.name() ) );
+				Sample.INSTANCE.play( Assets.Sounds.CHARGEUP, 0.6f, 1.4f );
+			}
+		}
+		//금고 안에서는 짐을 맡겨 두므로 나올 때까지 기다림
+		if (!any && hero.isAlive() && !(Dungeon.level instanceof VaultLevel)) detach();
+		else spend( TICK );
 		return true;
 	}
 
-	@Override
-	public void detach(){
-		super.detach();
-		if (relic == null || !(target instanceof Hero)) return;
-		Artifact a = relic;
-		relic = null;
-		hand( (Hero) target, a, slot );
-		GLog.p( Messages.get( this, "ready", a.name() ) );
-		Sample.INSTANCE.play( Assets.Sounds.CHARGEUP, 0.6f, 1.4f );
+	private static ArrayList<Artifact> resting( Hero hero ){
+		ArrayList<Artifact> out = new ArrayList<>();
+		if (hero != null) for (Item i : hero.belongings) if (i instanceof Artifact && ((Artifact) i).resting()) out.add( (Artifact) i );
+		return out;
 	}
 
-	@Override public int icon(){ return BuffIndicator.RELIC_COOLING; }
-	@Override public void tintIcon( Image icon ){ icon.resetColor(); }
-	@Override public float iconFadePercent(){ return Math.max( 0, (full - left) / (float) full ); }
-	@Override public String iconTextDisplay(){ return Integer.toString( Math.max( 0, left ) ); }
-	@Override public String desc(){ return Messages.get( this, "desc", relic == null ? "" : relic.name(), Math.max( 0, left ) ); }
+	//지금 식고 있는 것 가운데 가장 먼저 다 식을 유물
+	private Artifact soonest(){
+		Artifact best = null;
+		if (target instanceof Hero) for (Artifact a : resting( (Hero) target )) if (!a.raging() && (best == null || a.restLeft() < best.restLeft())) best = a;
+		return best;
+	}
 
-	private static final String RELIC = "relic", LEFT = "left", FULL = "full", SLOT = "slot";
+	//폭주하는 동안에는 폭주 버프가 대신 보임
+	@Override public int icon(){ return soonest() == null ? BuffIndicator.NONE : BuffIndicator.RELIC_COOLING; }
+	@Override public void tintIcon( Image icon ){ icon.resetColor(); }
+
+	@Override
+	public float iconFadePercent(){
+		Artifact a = soonest();
+		return a == null ? 0 : Math.max( 0, Math.min( 1, a.restFade() ) );
+	}
+
+	@Override
+	public String iconTextDisplay(){
+		Artifact a = soonest();
+		return a == null ? "" : Integer.toString( a.restLeft() );
+	}
+
+	@Override
+	public String desc(){
+		StringBuilder s = new StringBuilder( Messages.get( this, "desc" ) ).append( "\n" );
+		if (target instanceof Hero) for (Artifact a : resting( (Hero) target )) if (!a.raging()) s.append( "\n" ).append( Messages.get( this, "line", Messages.titleCase( a.name() ), a.restLeft() ) );
+		return s.toString();
+	}
+
+	private static final String RELIC = "relic", LEFT = "left", SLOT = "slot";
 
 	@Override
 	public void storeInBundle( Bundle bundle ){
 		super.storeInBundle( bundle );
-		if (relic != null) bundle.put( RELIC, relic );
-		bundle.put( LEFT, left );
-		bundle.put( FULL, full );
-		bundle.put( SLOT, slot );
+		if (relic != null){
+			bundle.put( RELIC, relic );
+			bundle.put( LEFT, left );
+			bundle.put( SLOT, slot );
+		}
 	}
 
 	@Override
 	public void restoreFromBundle( Bundle bundle ){
 		super.restoreFromBundle( bundle );
-		relic = bundle.contains( RELIC ) ? (Artifact) bundle.get( RELIC ) : null;
-		left = bundle.getInt( LEFT );
-		full = Math.max( 1, bundle.getInt( FULL ) );
-		slot = bundle.getInt( SLOT );
+		if (bundle.contains( RELIC )){
+			relic = (Artifact) bundle.get( RELIC );
+			left = bundle.getInt( LEFT );
+			slot = bundle.getInt( SLOT );
+		}
 	}
 }

@@ -157,7 +157,7 @@ Shattered Pixel Dungeon(녹픽던) 포크로 만드는 모드. 사용자와는 �
   - **액체 황금·도금·유물 개방·유물 폭주(12-30, 사용자 요청)**: `items/artifacts/LiquidGold`(유물수집가의 시작 유물, 하나뿐 — `held()`·`golds`로 셈). 도금은 인장처럼 유물 안에 합쳐짐 = `Artifact.gold`
     - **유물 코드를 쓸 때**: 최대 충전량은 `chargeCap`이 아니라 **`cap()`**, 자연 충전 속도는 `RingOfEnergy.artifactChargeMultiplier`가 아니라 **`rate(target)`**. 유물 본래의 효과에는 `CollectorBonus.surge()`(개방 1.5), 고유 능력에는 `CollectorBonus.grace(this)`(도금 1.5·개방 +0.5)를 곱함. 비어 있는 만큼을 셀 때는 `missing()`(그대로 `cap() - charge`를 빼면 충전 식의 나누는 수가 0이 되어 **게임이 멈춤** — 에테르 사슬에서 실제로 났음). 유물이 없어지거나 바뀌는 코드는 `rescueGold()`(`Bookmark.rescue`가 함께 부름), 훔치는 적은 `gilded()`를 건너뛸 것
     - **새 유물을 만들면**: `buffs/RelicRage.Kind`에 한 줄(30~50턴, 셀수록 짧게) + 효과(begin·pulse·onAttack이나 static 물음) + 문구(`relicrage.<이름>`·`_desc`), `liquidgold.gild_<클래스 소문자>` 문구, 도금 그림(`collector/gold.py`의 GILT 목록 → sprites/items_gilt.png + 자동으로 만드는 `GiltSheet.java`)
-    - 갑옷 능력 `abilities/collector/`(RelicUnleash·RelicOverload, 도적에게서 빌린 셋도 그대로 고를 수 있음). 폭주하는 유물은 `RelicRage`가 들고 있다가 끝나면 파괴되고, 도금한 유물과 액체 황금은 `RelicCooling`이 폭주한 턴만큼 들고 있다가 돌려줌
+    - 갑옷 능력 `abilities/collector/`(RelicUnleash·RelicOverload 둘뿐 — 도적에게서 빌렸던 셋은 12-30에 사용자 요청으로 뺌. 그 능력을 고른 예전 저장은 `Hero.restoreFromBundle`에서 비워져 다시 고르게 됨). 폭주하는 유물은 `RelicRage`가 들고 있다가 끝나면 파괴됨. **도금한 유물과 액체 황금은 제자리(가방·장비 칸·퀵슬롯)에 그대로 남고 쓸 수만 없음(12-30, 사용자 요청 — 버프가 들고 가게 되돌리지 말 것)**: 상태는 유물의 `rest`(`Artifact.laySleep`·`resting()`·`coolDown`), 턴은 `RelicCooling`이 셈. 유물의 행동을 내놓는 화면은 `item.actions` 말고 **`item.menuActions(hero)`**, 유물을 팔거나 바꾸거나 유물의 힘을 묻는 새 코드는 `Artifact.resting(item)`을 볼 것
     - 그림 `collector/gold.py [write] [확인.png]`. hero_icons의 빈자리(191·223)를 다 씀 — 다음 아이콘은 파일을 늘릴 것. talent_icons는 512x512(512번부터). 확인은 봇 `n03_gold`·`R`(폭주)·`U`(개방)·`W`(창)와 `relics:<조각>/<전체>`(유물 둘씩 x 도금)
   - **인도자의 랜턴(12-26, 사용자 요청, `items/artifacts/GuidingLantern`)**: 빛은 영웅에게 붙는 `Glow` 버프(충전 1 = 30턴, 끄면 남은 턴은 랜턴에 남음). 투사체 마법은 `Char.hit(…, magic)` 앞에서 막음 — **투사체 마법을 쏘는 새 적을 만들면 `GuidingLantern.castsBolts`에 더할 것**(번개·광선은 막지 않음). 불빛을 물을 때는 `Light.lit(ch)`(횃불과 랜턴 둘 다 봄). 유물 표의 맨 끝 칸이라 새 유물을 더하면 `Generator.restoreFromBundle`도 맞출 것. 유물수집가 능력 '길잡이 불씨'는 `CollectorBonus.guide`·`effects/GuideWisp`, 그림은 `collector/lantern.py`, 확인은 봇 `n03_lantern`
   - **테이머·소환사 갑옷 능력(12-26)** — `actors/hero/abilities/tamer/`(BeastRide 맹수 기승·Stampede 짐승 떼의 질주·HuntCall 사냥 개시), `abilities/summoner/`(DimensionGate 이차원의 문·ForcedPact 강제 계약·LegendCall 전설 현현). 동료 그림이 스쳐 지나가는 연출은 `effects/PhantomRun`, 소환진·문은 `effects/VioletRingFX`. 문 그림은 `summoner/gate.py`(effects/dimension_gate.png 32x40 13장), 소환진은 보관해 둔 `saved_fx/arcane_big_ring` 1판을 그대로 복사한 effects/violet_ring.png. 아이콘은 `tamer_arts/icons.py [확인.png] [write]`(hero_icons 121~126, talent_icons 463~480)
@@ -195,9 +195,22 @@ Shattered Pixel Dungeon(녹픽던) 포크로 만드는 모드. 사용자와는 �
   - 적을 **복제하거나 종류만 보고 새로 만드는 코드**(`Multiplicity.duplicate` — 저주받은 갑옷·타락 마법부여, `TamerPartner.create`)는 하나뿐이어야 하는 것(동료·소환수·계약·빙의)과 짝이 있는 것(용골 망령 머리와 꼬리), 원래 모습을 품은 것(쥐로 변한 적)을 가릴 것. 잡을 수 없는 것은 `UNTAMABLE`에
   - 한 번 되살아나는 적(구울 놀)은 `die()` 한 번으로 죽지 않음 — 시간이 다 된 아군을 없앨 때는 살아 있는지 다시 볼 것
   - `Level.randomRespawnCell`은 -1을 줄 수 있음(싸우는 중인 성소는 언제나) — `do … while (cell == -1)`로 돌면 멈춤
-  - 원작 v4.0.3·4.0.4의 고친 점 가운데 우리 코드에 걸리는 것은 옮겨 둠(12-28). 원작과 견줄 때는 /home/claude/orig(태그 v4.0.2가 바탕)
+  - **바탕은 원작 v4.0.4(12-30, 사용자 요청으로 v4.0.2에서 올림)**. 원작과 견줄 때는 /home/claude/orig(v4.0.4). 다음에 올릴 때: 두 태그를 받아 `git merge-tree --write-tree --merge-base=v4.0.4 HEAD v새버전`으로 합친 나무를 만들고 `git diff HEAD <나무>`를 새 가지에 입힘 → 부딪친 곳을 하나씩 → 컴파일은 되지만 뜻이 달라진 곳은 봇(play·boss·`n03_doors`)이 찾음 (v4.0.4 때는 왕도의 안개가 그랬음)
   - `return !(sprite.visible || enemy.sprite.visible)`처럼 그림을 기다릴지 **나중에 다시 물어보지 말 것**: 그 사이 시야가 바뀌면 아무도 `next()`를 부르지 않아 멈춤(간수의 사슬이 그랬음, 원작의 버그). 이펙트를 띄울 때 변수에 적어 두고 그것을 돌려줄 것(12-29)
   - 15초 넘게 끝나지 않는 몹의 차례는 `GameScene.unstick`이 넘김(안전장치일 뿐 — 봇에 '멈춤 풀림'이 뜨면 원인을 찾을 것). 화면보다 큰 창은 `Window.fitZoom`이 조금 작게 보여 줌 — 그래도 새 창은 처음부터 맞게 만들 것
+- **원작 v4.0.4에서 바뀐 약속(12-30)** — 새 코드를 쓸 때 볼 것:
+  - 충전 속도: 유물은 `Artifact.rate(target)`(안에서 `rechargeSpeedMultiplier` — 반지·특성·유물수집가 몫), 막대와 마나는 `Wand.rechargeSpeedMultiplier(target)`, 반지만 물을 때는 `RingOfEnergy.rechargeSpeedMultiplier`. 예전 `artifactChargeMultiplier`·`wandChargeMultiplier`는 없음
+  - 강화 개체(황금 몹 포함)는 `createMob()`이 아니라 `Level.rollForChampion(몹)`에서 고름 — 강화 개체가 나오면 안 되는 층은 이것을 비워 덮어쓸 것(성소 둘이 그렇게 함)
+  - '다음에 움직일 때까지' 가는 버프는 `TargetActTriggerBuff`(턴 길이를 맞출 필요 없음)
+  - 현기증: `Char.move`는 이제 그림을 옮기지 않음 → `move(칸)` 뒤에 `moveSprite(옛 자리, pos)`처럼 **실제로 간 자리**를 쓸 것
+  - 문 아랫부분 덧그림과 문 그늘은 원작 타일 시트를 쓰는 층에만(`DungeonTileSheet.doorRegion()`, 자체 타일은 -1). raised_terrain.png는 128x128로 한 줄에 여덟 칸(지역 번호 x 8). 풀 자리를 자체 타일에 그린 층은 `RaisedTerrainTilemap.ownGrass`에 넣을 것(수정 광맥의 수정 덤불에 동굴 풀잎이 겹쳐 나온 적이 있음)
+  - 독은 지속 시간이 같아도 피해가 조금 줄어듦(원작이 모든 독의 지속 시간을 1씩 늘려 맞춤 — 모드의 독도 함께 늘려 둠)
+  - 아이템 음식 효과는 `satisfy`가 아니라 `onEatFX`에 두는 것이 원작 방식(모드의 음식은 그대로 두어도 됨)
+  - 원작의 튕김 신고 화면은 쓰지 않음(`appDevEmail`을 비워 둠 — 원작 개발자에게 메일이 가지 않게). 백업 파일은 `mirror_backup.dat`
+- **출시용 숨김(12-30, 사용자 요청)**: 실험 모드 버튼과 튕김 기록 창은 `SPDSettings.devTools()`가 켜져 있을 때만(설정 → 연결 설정 → '실험 모드 버튼 표시', 처음에는 꺼짐). `experiment()`도 이것이 꺼져 있으면 거짓. 기록 파일은 꺼져 있어도 조용히 남김. 확인은 봇 `n03_release`
+- **여러 휴대폰을 위한 것(12-30)**: 너비가 2048을 넘는 한 줄짜리 그림은 `TextureCache.foldStrip`이 불러올 때 여러 줄로 접음(4096까지만 되는 휴대폰에서 검게 나옴). 글자 열쇠를 만드는 `toLowerCase()`·`toUpperCase()`에는 `Locale.ENGLISH`를 줄 것(터키어 휴대폰). `Actor.now()`로 적어 둔 때는 저장할 때 시계가 당겨지므로 `fixTime`을 덮어써 함께 당길 것
+- **밀치기**: 밀어낼 방향의 칸은 `Ballistica.beyond(밀치는 자리, 맞은 자리)`로 — `맞은 자리 + (맞은 자리 - 밀치는 자리)`는 지도 가장자리에서 반대쪽 줄로 넘어감
+- **대도의 팔찌**: 유물수집가만 가득 찬 채로 시작하고 시간에 따라서도 참(120턴에 하나, +10이면 80턴, 도금하면 20% 빠름 — 사용자: '충전이 안돼'). 다른 영웅은 원작대로 경험치로만. 확인은 봇 `n03_goldB`
 - **그래픽 버퍼**: `killAndErase()`와 Emitter의 `kill()`이 버퍼를 돌려줌(Image.releaseBuffer → Vertexbuffer.discard, 다음 그림이 다시 씀). 새 이펙트는 끝나면 `killAndErase()`로 치울 것. 그림 파일이 많은 이펙트는 `TextureCache.preload`(다른 스레드에서 불러도 됨)로 미리 읽을 것(MageFX.preload). 렉은 봇의 `n03_maguslag`로 잼.
 - **게임 진행 스레드에서 그림 만들기**: 몹의 `act()`나 기술 안(Actor 스레드)에서 스프라이트를 새로 만들 수 있음. 그때 GL을 바로 부르면 PC는 꺼지고 휴대폰은 그림이 섞임 — `SmartTexture.filter`는 적어 두었다가 그리는 스레드에서 넣도록 고쳤음(12-26). 그 밖의 GL 호출은 `Game.runOnRenderThread`로.
 - **창 만들 때**: 사용자 폰은 세로 135x300칸(가로 400x180칸). 창 너비는 `min(원하는 너비, uiCamera.width - chrome.marginHor())`로 — 그냥 124·140을 쓰면 틀 양옆이 화면 밖으로 잘림. 단추 글자는 `WndPartner.fitSize`처럼 너비에 맞춰 줄일 것. 값을 끌어서 고르는 막대는 `ui/SliderBar`.

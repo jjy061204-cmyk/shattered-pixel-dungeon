@@ -1,7 +1,8 @@
 /*
  * Mirror Pixel Dungeon (Shattered Pixel Dungeon 모드)
  * 유물수집가 갑옷 능력 '유물 폭주': 유물 하나가 강화 수치와 상관없이 제 힘을 한꺼번에 쏟아 냄 (12-30, 사용자 요청)
- *  폭주하는 유물은 이 버프가 들고 있음(가방·장비 칸에서 빠짐). 끝나면 파괴되고, 도금한 유물이면 RelicCooling으로 넘어감.
+ *  폭주하는 유물은 이 버프가 들고 있음(가방·장비 칸에서 빠짐). 끝나면 파괴됨.
+ *  도금한 유물(과 액체 황금)은 제자리에 잠든 채로 남고(Artifact.laySleep), 끝난 뒤 RelicCooling이 식히는 턴을 셈.
  *  새 유물을 넣으면 Kind에 한 줄 + begin·beat·onAttack 가운데 필요한 곳 + 문구(relicrage.<이름>·<이름>_desc)를 더할 것.
  *  힘은 유물이 아니라 영웅의 레벨로 셈. 영웅의 능력치를 바꾸는 것은 아래 static 메서드들을 Hero·Char에서 물어봄
  *
@@ -150,8 +151,22 @@ public class RelicRage extends Buff {
 	private boolean hidden = false;
 	private ArrayList<Integer> robbed = new ArrayList<>();   //팔찌: 이미 턴 적
 
+	private boolean kept = false;   //도금한 유물: 버프가 들고 있지 않고 제자리에 잠들어 있음 (Artifact.laySleep)
+
 	public Artifact relic(){ return relic; }
 	public Kind kind(){ return kind; }
+	public boolean kept(){ return kept; }
+
+	//제자리에 잠든 유물의 폭주가 끝나기까지 남은 턴
+	public static int leftOf( Hero hero ){
+		RelicRage r = hero == null ? null : hero.buff( RelicRage.class );
+		return r != null && r.kept ? Math.max( 0, r.left ) : 0;
+	}
+
+	private static Artifact asleep( Hero hero ){
+		if (hero != null) for (Item i : hero.belongings) if (i instanceof Artifact && ((Artifact) i).raging()) return (Artifact) i;
+		return null;
+	}
 
 	public static boolean on( Char ch, Kind k ){
 		if (!(ch instanceof Hero)) return false;
@@ -170,10 +185,16 @@ public class RelicRage extends Buff {
 		a.cursed = false;
 		a.cursedKnown = true;
 		a.beforeRage( hero );
-		if (a.isEquipped( hero )) a.doUnequip( hero, false, false );
-		else a.detachAll( hero.belongings.backpack );
-		Dungeon.quickslot.clearItem( a );
-		r.relic = a;
+		if (a.gilded() || a instanceof LiquidGold){
+			r.kept = true;
+			a.laySleep( hero, RelicCooling.turns( hero, r.kind.turns ) );
+			RelicCooling.tend( hero );
+		} else {
+			if (a.isEquipped( hero )) a.doUnequip( hero, false, false );
+			else a.detachAll( hero.belongings.backpack );
+			Dungeon.quickslot.clearItem( a );
+			r.relic = a;
+		}
 		r.attachTo( hero );
 		r.begin( hero );
 		Item.updateQuickslot();
@@ -187,13 +208,15 @@ public class RelicRage extends Buff {
 
 	private void finish(){
 		Hero hero = (Hero) target;
-		Artifact a = relic;
+		Artifact a = relic, s = kept ? asleep( hero ) : null;
 		relic = null;
 		detach();
 		com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.collector.RelicOverload.lastLight( hero, kind.color );
+		if (s != null) GLog.w( Messages.get( RelicCooling.class, "started", s.name(), s.restLeft() ) );
 		if (a == null) return;
 		if (a.gilded() || a instanceof LiquidGold){
-			RelicCooling.start( hero, a, kind.turns, slot );
+			//예전 저장: 버프가 들고 있던 도금한 유물
+			RelicCooling.take( hero, a, RelicCooling.turns( hero, kind.turns ), slot );
 		} else {
 			GLog.n( Messages.get( this, "destroyed", a.name() ) );
 			Sample.INSTANCE.play( Assets.Sounds.SHATTER );
@@ -230,6 +253,11 @@ public class RelicRage extends Buff {
 				else DemonContract.sendBack( m );
 			}
 		}
+		if (kept && target instanceof Hero){
+			kept = false;
+			Artifact s = asleep( (Hero) target );
+			if (s != null) s.endRage();   //이제부터 식음
+		}
 		//다른 까닭으로 버프가 풀려도 유물은 잃어버리지 않음
 		if (relic != null && target instanceof Hero && target.isAlive()){
 			Artifact a = relic;
@@ -251,6 +279,7 @@ public class RelicRage extends Buff {
 			return true;
 		}
 		spend( TICK );
+		if (kept) Item.updateQuickslot();
 		beat++;
 		if (Dungeon.level != null) pulse( (Hero) target );
 		return true;
@@ -540,7 +569,8 @@ public class RelicRage extends Buff {
 	@Override
 	public String desc(){
 		String s = kind.desc( target instanceof Hero ? (Hero) target : Dungeon.hero );
-		if (relic != null) s += "\n\n" + Messages.get( this, relic.gilded() || relic instanceof LiquidGold ? "after_gilded" : "after", relic.name() );
+		Artifact a = kept ? asleep( Dungeon.hero ) : relic;
+		if (a != null) s += "\n\n" + Messages.get( this, a.gilded() || a instanceof LiquidGold ? "after_gilded" : "after", a.name() );
 		return s + "\n\n" + Messages.get( this, "left", Math.max( 0, left ) );
 	}
 
@@ -550,7 +580,7 @@ public class RelicRage extends Buff {
 		else target.sprite.clearAura();
 	}
 
-	private static final String RELIC = "relic", KIND = "kind", LEFT = "left", BEAT = "beat", SLOT = "slot", ROBBED = "robbed";
+	private static final String RELIC = "relic", KIND = "kind", LEFT = "left", BEAT = "beat", SLOT = "slot", ROBBED = "robbed", KEPT = "kept";
 
 	@Override
 	public void storeInBundle( Bundle bundle ){
@@ -560,6 +590,7 @@ public class RelicRage extends Buff {
 		bundle.put( LEFT, left );
 		bundle.put( BEAT, beat );
 		bundle.put( SLOT, slot );
+		bundle.put( KEPT, kept );
 		int[] r = new int[robbed.size()];
 		for (int i = 0; i < r.length; i++) r[i] = robbed.get( i );
 		bundle.put( ROBBED, r );
@@ -573,6 +604,7 @@ public class RelicRage extends Buff {
 		left = bundle.getInt( LEFT );
 		beat = bundle.getInt( BEAT );
 		slot = bundle.getInt( SLOT );
+		kept = bundle.getBoolean( KEPT );
 		robbed.clear();
 		int[] r = bundle.getIntArray( ROBBED );
 		if (r != null) for (int i : r) robbed.add( i );

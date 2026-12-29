@@ -253,6 +253,10 @@ public class ItemSlot extends Button {
 		} else if (item instanceof com.shatteredpixel.shatteredpixeldungeon.items.SkillSlot){
 			//모드: 마나나 기세
 			status.hardlight( ((com.shatteredpixel.shatteredpixeldungeon.items.SkillSlot) item).statusColor() );
+		} else if (com.shatteredpixel.shatteredpixeldungeon.items.artifacts.Artifact.resting( item )){
+			//모드: 폭주했거나 식고 있는 유물 — 다시 쓸 수 있을 때까지 남은 턴
+			status.text( Integer.toString( ((com.shatteredpixel.shatteredpixeldungeon.items.artifacts.Artifact) item).restLeft() ) );
+			status.hardlight( WARNING );
 		} else {
 			status.resetColor();
 		}
@@ -299,6 +303,11 @@ public class ItemSlot extends Button {
 			if (!active) ic.alpha( DISABLED );
 			add( ic );
 			spiritIcons.add( ic );
+		}
+
+		//모드: 폭주했거나 식고 있는 유물은 흐리게, 다 식으면 도로 또렷하게
+		if (active && item instanceof com.shatteredpixel.shatteredpixeldungeon.items.artifacts.Artifact){
+			sprite.alpha( com.shatteredpixel.shatteredpixeldungeon.items.artifacts.Artifact.resting( item ) ? 0.4f : ENABLED );
 		}
 
 		int trueLvl = item.visiblyUpgraded();
@@ -361,6 +370,7 @@ public class ItemSlot extends Button {
 		level.alpha( alpha );
 		if (itemIcon != null) itemIcon.alpha( alpha );
 		for (Image ic : spiritIcons) ic.alpha( alpha );
+		if (value && com.shatteredpixel.shatteredpixeldungeon.items.artifacts.Artifact.resting( item )) faint();
 	}
 
 	//모드: 누를 수는 있지만 지금은 쓸 수 없는 마법·기술

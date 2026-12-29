@@ -77,7 +77,7 @@ public class LiquidGold extends Artifact {
 		}
 		RelicRage r = hero.buff( RelicRage.class );
 		if (r != null && of( r.relic() ) != null) return of( r.relic() );
-		for (RelicCooling c : hero.buffs( RelicCooling.class )) if (of( c.relic() ) != null) return of( c.relic() );
+		for (RelicCooling c : hero.buffs( RelicCooling.class )) if (of( c.relic() ) != null) return of( c.relic() );   //예전 저장
 		return null;
 	}
 
@@ -203,7 +203,7 @@ public class LiquidGold extends Artifact {
 	// ───── 도금 ─────
 
 	public static boolean canGild( Item item ){
-		return item instanceof Artifact && !(item instanceof LiquidGold) && !((Artifact) item).gilded()
+		return item instanceof Artifact && !(item instanceof LiquidGold) && !((Artifact) item).gilded() && !((Artifact) item).resting()
 				&& !(item instanceof ContractSeal) && !(item instanceof ContractRing);
 	}
 
