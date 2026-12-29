@@ -45,13 +45,13 @@ class More {
 		l.add( new AutoPlay.Sc( "p01_invrun", 1, null, false, "invrun" ) );
 		l.add( new AutoPlay.Sc( "n03_charge", 3, null, false, "charge" ) );
 		l.add( new AutoPlay.Sc( "n03_poker", 3, null, false, "poker" ) );
-		l.add( new AutoPlay.Sc( "n03_libgen", 3, null, false, "libgen" ) ); l.add( new AutoPlay.Sc( "n03_libshow", 3, null, false, "libshow" ) ); l.add( new AutoPlay.Sc( "n03_libmob", 3, null, false, "libmob" ) ); l.add( new AutoPlay.Sc( "n03_libgim", 3, null, false, "libgim" ) ); l.add( new AutoPlay.Sc( "n03_glyph", 3, null, false, "glyph" ) );
+		l.add( new AutoPlay.Sc( "n03_libgen", 3, null, false, "libgen" ) ); l.add( new AutoPlay.Sc( "n03_libshow", 3, null, false, "libshow" ) ); l.add( new AutoPlay.Sc( "n03_libmob", 3, null, false, "libmob" ) ); l.add( new AutoPlay.Sc( "n03_libgim", 3, null, false, "libgim" ) ); l.add( new AutoPlay.Sc( "n03_glyph", 3, null, false, "glyph" ) ); l.add( new AutoPlay.Sc( "n03_librays", 3, null, false, "librays" ) ); l.add( new AutoPlay.Sc( "n03_bossgate", 3, null, false, "bossgate" ) );
 		for (int i = 0; i < 4; i++){ l.add( new AutoPlay.Sc( "n03_libboss" + i, 3, null, false, "libboss" ) ); l.add( new AutoPlay.Sc( "n03_libboss" + i + "S", 3, null, true, "libboss" ) ); }
 	}
 
 	static boolean step( AutoPlay ap, AutoPlay.Sc s, Hero h ) throws Exception {
 		a = ap;
-		if (s.kind.equals( "charge" )) charge( h ); else if (s.kind.equals( "libgim" )) libgim( h ); else if (s.kind.equals( "glyph" )) glyph( h ); else if (s.kind.equals( "libgen" )) libgen( h ); else if (s.kind.equals( "libshow" )) libshow( h ); else if (s.kind.equals( "libmob" )) libmob( h ); else if (s.kind.equals( "libboss" )) libboss( h, s ); else if (s.kind.equals( "ench" )) ench( h ); else if (s.kind.equals( "contract" )) contract( h ); else if (s.kind.equals( "invrun" )) invrun( h ); else if (s.kind.equals( "poker" )) poker( h ); else return false;
+		if (s.kind.equals( "charge" )) charge( h ); else if (s.kind.equals( "libgim" )) libgim( h ); else if (s.kind.equals( "glyph" )) glyph( h ); else if (s.kind.equals( "librays" )) librays( h ); else if (s.kind.equals( "bossgate" )) bossgate( h ); else if (s.kind.equals( "libgen" )) libgen( h ); else if (s.kind.equals( "libshow" )) libshow( h ); else if (s.kind.equals( "libmob" )) libmob( h ); else if (s.kind.equals( "libboss" )) libboss( h, s ); else if (s.kind.equals( "ench" )) ench( h ); else if (s.kind.equals( "contract" )) contract( h ); else if (s.kind.equals( "invrun" )) invrun( h ); else if (s.kind.equals( "poker" )) poker( h ); else return false;
 		return true;
 	}
 
@@ -384,4 +384,40 @@ r = new RingOfFocus(); r.identify(); r.level( lv ); h.belongings.ring = r; r.act
 		if (st == ++k){ a.closeAll(); com.shatteredpixel.shatteredpixeldungeon.items.armor.PlateArmor w = new com.shatteredpixel.shatteredpixeldungeon.items.armor.PlateArmor(); w.identify(); w.collect(); GameScene.show( new WndDevEnchant( w ) ); a.shot( "dev", 1 ); int n = com.shatteredpixel.shatteredpixeldungeon.items.armor.Armor.Glyph.common.length + com.shatteredpixel.shatteredpixeldungeon.items.armor.Armor.Glyph.uncommon.length + com.shatteredpixel.shatteredpixeldungeon.items.armor.Armor.Glyph.rare.length; ck( n == 18, "상형문자 " + n + "가지" ); return; }
 		if (st == ++k){ a.closeAll(); h.belongings.armor = null; log( "GLYPH 끝" ); a.finishAll(); }
 	}
+
+	// ───── 12-29 저녁: 룬 광선을 피하면 맞지 않는지 (n03_librays), 보스방에 들어서기 전에는 보스를 때릴 수 없는지 (n03_bossgate) ─────
+	static int[] rCells; static int rN, rStep, rTry; static boolean rNear; static TreeMap<String, Integer> rC = new TreeMap<>();
+	static void librays( Hero h ) throws Exception {
+		st++; int k = 0; wait( 120 ); Level l0 = Dungeon.level; if (h.buff( Hunger.class ) != null) h.buff( Hunger.class ).satisfy( 100 );
+		if (st == ++k){ Gdx.graphics.setWindowedMode( 1500, 900 ); wait( 3500 ); h.lvl = 27; h.HT = h.HP = AutoPlay.GOD; Routes.halls = Routes.Halls.GREAT_LIBRARY; return; }
+		if (st == ++k){ a.riGo( 25, 9301 ); return; }
+		if (st == ++k){ a.put( h, 15, 18 ); l0.occupyCell( h ); wait( 2500 ); rN = rStep = rTry = 0; rC.clear(); return; }
+		a.closeAll(); LibraryBossLevel l = (LibraryBossLevel) l0; HeadLibrarian b = keeper(); b.HP = b.HT; h.HT = AutoPlay.GOD; set( HeadLibrarian.class, b, "wait", 50 ); set( HeadLibrarian.class, b, "combo", 0 ); set( HeadLibrarian.class, b, "slip", 50 );
+		for (Mob m : l.mobs.toArray( new Mob[0] )) if (m instanceof LibraryMobs.Primal){ m.destroy(); if (m.sprite != null) m.sprite.killAndErase(); }
+		int[] C = { 1, 1, 2, 3, 5, 7 }; if (rN >= 180 || rTry++ > 1500){ ck( !rC.containsKey( "붙어서 피했는데 맞음" ) && !rC.containsKey( "떨어져 피했는데 맞음" ) && rN >= 150, "룬 광선 " + rN + "번 " + rC ); log( "LIBRAYS 끝" ); a.finishAll(); return; } st--;
+		if (rStep == 0){ //자리 잡고 겨누게 함
+			if (ChampionStrike.pending( b )){ h.rest( false ); return; } int d = C[rN % C.length]; set( HeadLibrarian.class, b, "phase", rN % 3 ); ArrayList<Integer> at = new ArrayList<>(); for (int c = 0; c < l.length(); c++) if (l.inArena( c ) && l.passable[c] && Actor.findChar( c ) == null && l.distance( c, b.pos ) == d) at.add( c ); if (at.isEmpty()){ rN++; return; } a.put( h, Random.element( at ) % 31, h.pos / 31 ); int to = Random.element( at ); a.put( h, to % 31, to / 31 ); h.HP = AutoPlay.GOD; b.aggro( h ); set( Mob.class, b, "enemySeen", true );
+			java.lang.reflect.Method m = HeadLibrarian.class.getDeclaredMethod( "rays" ); m.setAccessible( true ); if (!(Boolean) m.invoke( b )) return; rStep = 1; h.HP = AutoPlay.GOD; h.rest( false ); return; }
+		if (rStep == 1){ if (!ChampionStrike.pending( b )){ add( rC, "겨눔이 먼저 끝남" ); rStep = 0; return; } h.HP = AutoPlay.GOD; Field f = ChampionStrike.class.getDeclaredField( "cells" ); f.setAccessible( true ); rCells = (int[]) f.get( b.buff( ChampionStrike.class ) ); HashSet<Integer> hot = new HashSet<>(); for (int c : rCells) hot.add( c );
+			if (rN < 6 || rN % 40 == 0) a.film( "ray" + rN, 5 ); int to = -1; for (int n : PathFinder.NEIGHBOURS8){ int c = h.pos + n; if (!l.passable[c] || hot.contains( c ) || Actor.findChar( c ) != null) continue; if (to == -1 || l.distance( c, b.pos ) < l.distance( to, b.pos )) to = c; } if (!hot.contains( h.pos )){ add( rC, "겨눈 칸 밖" ); to = h.pos; } if (to == -1){ add( rC, "피할 칸 없음" ); rStep = 0; rN++; h.rest( false ); return; }
+			if (rN % 9 == 8){ rStep = 3; h.rest( false ); return; } rNear = l.distance( to, b.pos ) <= 1; rStep = 2; if (to == h.pos) h.rest( false ); else a.go( h, to ); return; }
+		if (ChampionStrike.pending( b )){ add( rC, "아직 안 터짐" ); h.rest( false ); return; } int lost = AutoPlay.GOD - h.HP; if (rStep == 3) add( rC, lost > 0 ? "안 피하면 맞음" : "안 피했는데 안 맞음" ); else { add( rC, (rNear ? "붙어서 피" : "떨어져 피") + (lost > 0 ? "했는데 맞음" : "함") ); if (lost > 0 && rC.get( (rNear ? "붙어서 피" : "떨어져 피") + "했는데 맞음" ) <= 6) log( "RAY 피했는데 피해 " + lost + " 거리 " + l.distance( h.pos, b.pos ) ); } rStep = 0; rN++;
+	}
+
+	static final String[] GATE = { "Goo", "GnollWarlord", "VampireLord", "RedDragon", "HeadLibrarian", "SanctuaryColossus", "RoyalCommander", "Saint" }; static int gHp;
+	static Mob gateBoss( String n ){ for (Mob m : Dungeon.level.mobs) if (m.getClass().getSimpleName().equals( n )) return m; return null; }
+	static void bossgate( Hero h ) throws Exception {
+		st++; wait( 700 ); if (st == 1){ Gdx.graphics.setWindowedMode( 1500, 900 ); wait( 3500 ); h.lvl = 27; h.HT = h.HP = AutoPlay.GOD; sub = 0; return; }
+		if (sub >= GATE.length){ log( "BOSSGATE 끝" ); a.finishAll(); return; } String n = GATE[sub]; h.HT = h.HP = AutoPlay.GOD; Level l = Dungeon.level; int q = st - 1;
+		if (q == 1){ l.locked = false; Routes.caves = n.equals( "VampireLord" ) ? Routes.Caves.VAMPIRE_CASTLE : Routes.Caves.GNOLL_EMPIRE; Routes.halls = n.equals( "RedDragon" ) ? Routes.Halls.DRAGON_RUINS : Routes.Halls.GREAT_LIBRARY; Dungeon.generatedLevels.clear();
+			if (n.equals( "Goo" )) a.riGo( 5, 9405 ); else if (sub == 1 || sub == 2){ Files( 15 ); a.riGo( 15, 9415 + sub ); } else if (sub == 3 || sub == 4){ Files( 25 ); a.riGo( 25, 9425 + sub ); } else if (sub == 5){ SanctuaryQuest.travel( SanctuaryBossLevel.BRANCH ); wait( 7000 ); } else { CitadelSquareLevel.devBoss = sub == 6 ? com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel.RoyalCommander.class : com.shatteredpixel.shatteredpixeldungeon.actors.mobs.citadel.Saint.class; CitadelLevel.travelFresh( 11 ); wait( 7000 ); } return; }
+		Mob b = gateBoss( n ); if (b == null){ ck( false, n + " 없음 " + l.getClass().getSimpleName() ); sub++; st = 1; return; }
+		if (q == 2){ a.closeAll(); h.belongings.weapon = null; gHp = b.HP; b.damage( 60, h ); b.damage( 60, new com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfMagicMissile() ); for (int i = 0; i < 6; i++) h.attack( b ); Buff.affect( b, Poison.class ).set( 9 ); Buff.prolong( b, Cripple.class, 9 ); Buff.prolong( b, Weakness.class, 9 ); return; }
+		if (q <= 5){ h.rest( false ); return; }
+		if (q == 6){ String bad = ""; for (Buff x : b.buffs()) if (x.type == Buff.buffType.NEGATIVE) bad += " " + x.getClass().getSimpleName(); ck( b.HP == gHp && bad.isEmpty() && !l.locked && b.isInvulnerable( Hero.class ) && Char.hasProp( b, Char.Property.IMMOVABLE ), b.name() + " 방 밖에서: 체력 " + gHp + "→" + b.HP + " 걸린 것" + bad + " 잠김 " + l.locked + " 거리 " + l.distance( h.pos, b.pos ) + " 상태 " + b.state.getClass().getSimpleName() ); a.shot( n, 1 );
+			int to = -1; boolean[] ok = l.passable; for (int c = 0; c < l.length(); c++) if (ok[c] && !l.avoid[c] && Actor.findChar( c ) == null && l.distance( c, b.pos ) >= 3 && l.distance( c, b.pos ) <= 4 && (to == -1 || l.trueDistance( c, b.pos ) < l.trueDistance( to, b.pos ))) to = c; a.put( h, to % l.width(), to / l.width() ); l.occupyCell( h ); wait( 9000 ); return; }
+		if (q <= 8){ a.closeAll(); if (b.sprite != null && h.ready) h.rest( false ); wait( 1500 ); return; }
+		if (q == 9){ a.closeAll(); gHp = b.HP; for (int i = 0; i < 4; i++) b.damage( 30, h ); ck( b.HP < gHp || !b.isAlive(), b.name() + " 방 안에서: 체력 " + gHp + "→" + b.HP + " 잠김 " + l.locked ); a.shot( n + "_in", 1 ); l.locked = false; sub++; st = 1; return; }
+	}
+	static void Files( int d ){ Dungeon.generatedLevels.remove( (Integer) d ); }
 }
