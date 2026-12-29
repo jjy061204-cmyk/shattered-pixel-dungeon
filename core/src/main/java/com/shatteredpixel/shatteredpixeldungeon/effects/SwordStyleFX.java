@@ -15,6 +15,8 @@ package com.shatteredpixel.shatteredpixeldungeon.effects;
 
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
+import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
+import com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.knight.AuraBlade;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.sword.SwordStyle;
 import com.shatteredpixel.shatteredpixeldungeon.items.ArcaneTome;
 import com.shatteredpixel.shatteredpixeldungeon.items.KindOfWeapon;
@@ -83,6 +85,12 @@ public class SwordStyleFX {
 			pose( 0 );
 		}
 
+		private Blade glow( float size ){
+			scale.set( size );
+			tint( rm + ra, gm + ga, bm + ba, 1f );
+			return this;
+		}
+
 		//무기 그림은 손잡이가 왼쪽 아래, 끝이 오른쪽 위. 날이 휘두르는 쪽을 보도록, 반대로 휘두를 때는 그림을 뒤집어 쥠
 		private void hold(){
 			flipHorizontal = lead * edge < 0;
@@ -125,6 +133,12 @@ public class SwordStyleFX {
 	//lead: 휘두르는 쪽 (1 시계 방향, -1 반대). 날이 언제나 이쪽을 봄
 	private static void blade( Look look, PointF at, float dir, float lead, int tint, float[]... keys ){
 		if (look == null) return;
+		//오러 블레이드: 날을 감싸는 오러 (한 치수 크고 빛깔에 물든 그림을 뒤에)
+		if (AuraBlade.active( Dungeon.hero )){
+			int c = AuraBlade.color( Dungeon.hero );
+			GameScene.effect( new Blade( look, at, dir, lead, keys, 0.05f, 0.35f, c ).glow( 1.75f ) );
+			GameScene.effect( new Blade( look, at, dir, lead, keys, 0.001f, 0.55f, c ).glow( 1.5f ) );
+		}
 		GameScene.effect( new Blade( look, at, dir, lead, keys, 0.036f, 0.22f, tint ) );
 		GameScene.effect( new Blade( look, at, dir, lead, keys, 0.018f, 0.42f, tint ) );
 		GameScene.effect( new Blade( look, at, dir, lead, keys, 0, 1f, tint ) );
@@ -167,6 +181,8 @@ public class SwordStyleFX {
 			case SOUTH: south( hero, foe, step, power >= 3 ? 3 : 2, hit ); break;
 			case EAST:  east( hero, foe, step, power >= 3 ? 1.2f : 1f, hit ); break;
 			case ROYAL: royal( hero, foe, step, 1f, hit, step % 3 == 2 ); break;
+			case HEAVY: heavy( hero, foe, step, 1f, hit ); break;
+			default: break;
 		}
 	}
 
@@ -414,6 +430,244 @@ public class SwordStyleFX {
 		private void cut( int n, boolean back ){
 			new SheetFX( FxSheet.T_CUT ).at( foes.get( n ) ).turn( SheetFX.angle( from, to ) + (back ? -48 : 48) ).show();
 			then.pass( n, back );
+		}
+	}
+
+	// ── 변경 중검: 어깨 뒤로 크게 젖혔다가 온몸의 무게를 실어 내려침 (12-29)
+	private static final int CLOD = 0xD8A878;
+
+	public static void heavy( Hero hero, CharSprite foe, int step, float size, boolean hit ){
+		if (!seen( hero.sprite, foe )) return;
+		PointF a = hero.sprite.center(), b = foe.center();
+		float dir = SheetFX.angle( a, b ), s = side( dir ) * (step % 2 == 0 ? 1f : -1f);
+		blade( image( hero ), a, dir, s, CLOD, k( 0, -70 * s, -2, 1 ), k( 0.09f, -142 * s, -4, 1 ), k( 0.13f, -145 * s, -4, 1 ), k( 0.24f, 48 * s, 4, 1 ), k( 0.36f, 52 * s, 4, 1 ), k( 0.50f, 54 * s, 3, 0 ) );
+		new SheetFX( size > 1.1f ? FxSheet.H_ARCB : FxSheet.H_ARC ).at( a ).turn( dir, s < 0 ).delay( 0.13f ).show();
+		if (hit) new SheetFX( FxSheet.H_CUT ).at( b ).turn( dir + 62 * s ).delay( 0.20f ).show();
+	}
+
+	//지면 가르기: 적 너머로 땅이 갈라져 나감
+	public static void rift( int from, java.util.List<Integer> run ){
+		int last = from, n = 0;
+		for (int c : run){
+			PointF p = MageFX.floor( last ), q = MageFX.floor( c );
+			new SheetFX( FxSheet.H_RIFT ).at( (p.x + q.x) / 2, (p.y + q.y) / 2 ).turn( SheetFX.angle( p, q ) ).delay( 0.04f * n++ ).show();
+			last = c;
+		}
+	}
+
+	//휘몰아치기: 크게 한 바퀴
+	public static void sweep( Hero hero, Iterable<Char> foes ){
+		if (hero.sprite == null || !hero.sprite.visible) return;
+		PointF a = hero.sprite.center();
+		blade( image( hero ), a, -90, 1f, CLOD, k( 0, -40, -2, 1 ), k( 0.08f, -60, -3, 1 ), k( 0.40f, 340, 4, 1 ), k( 0.52f, 352, 3, 0 ) );
+		for (int i = 0; i < 3; i++) new SheetFX( FxSheet.H_ARCB ).at( a ).turn( -90 + 120 * i ).delay( 0.08f + 0.09f * i ).show();
+		int n = 0;
+		for (Char c : foes) if (c.sprite != null && c.sprite.visible) new SheetFX( FxSheet.H_CUT ).at( c.sprite.center() ).turn( SheetFX.angle( a, c.sprite.center() ) + 90 ).delay( 0.10f + 0.03f * (n++ % 6) ).show();
+	}
+
+	//파성격: 머리 위까지 들어 올렸다가 내리찍음
+	public static void breaker( Hero hero, CharSprite foe ){
+		if (!seen( hero.sprite, foe )) return;
+		heavy( hero, foe, 0, 1.3f, true );
+		new SheetFX( FxSheet.U_SHOCK ).at( foe.center().x, foe.center().y + 5 ).delay( 0.22f ).tone( CLOD ).show();
+	}
+
+	//산 무너뜨리기: 내려앉은 자리에서 땅이 부서짐
+	public static void slam( Hero hero ){
+		if (hero.sprite == null || !hero.sprite.visible) return;
+		PointF a = hero.sprite.center();
+		new SheetFX( FxSheet.H_SLAM ).at( a.x, a.y + 2 ).show();
+		blade( image( hero ), new PointF( a.x + 5, a.y - 1 ), 90, 1f, CLOD, k( 0, -20, 0, 1 ), k( 0.06f, 0, 5, 1 ), k( 0.40f, 0, 5, 1 ), k( 0.55f, 0, 4, 0 ) );
+	}
+
+	// ── 오러 블레이드 (흰 그림을 검술 빛깔로 물들임)
+	public static void aura( Hero hero, CharSprite foe, SwordStyle style, int step, boolean hit ){
+		if (!seen( hero.sprite, foe )) return;
+		int color = AuraBlade.color( hero );
+		PointF a = hero.sprite.center(), b = foe.center();
+		float dir = SheetFX.angle( a, b ), s = side( dir ) * (step % 2 == 1 ? -1f : 1f), late = style == SwordStyle.HEAVY ? 0.13f : style == SwordStyle.ROYAL ? 0.10f : style == SwordStyle.EAST ? 0.045f : 0f;
+		new SheetFX( FxSheet.U_ARC ).at( a ).turn( dir, s < 0 ).delay( late ).tone( color ).show();
+		if (style == SwordStyle.TWIN) new SheetFX( FxSheet.U_ARC ).at( a ).turn( dir, s > 0 ).delay( late + 0.03f ).tone( color ).show();
+		if (PointF.distance( a, b ) > 26) fly( a, b, color, late );
+		if (hit) new SheetFX( FxSheet.U_CUT ).at( b ).turn( dir + 56 * s ).delay( late + 0.05f ).tone( color ).show();
+	}
+
+	//검기가 날아감
+	private static void fly( final PointF from, final PointF to, int color, float delay ){
+		SheetFX w = new SheetFX( FxSheet.U_WAVE ){
+			private float gone = 0;
+			private final float far = Math.max( 1f, PointF.distance( from, to ) );
+			@Override
+			public void update(){
+				super.update();
+				if (!visible) return;
+				gone += 420f * Game.elapsed;
+				float p = gone / far;
+				if (p >= 1f) killAndErase();
+				else at( from.x + (to.x - from.x) * p, from.y + (to.y - from.y) * p );
+			}
+		};
+		w.at( from ).turn( SheetFX.angle( from, to ) ).loop().delay( delay ).tone( color ).show();
+	}
+
+	public static void pierce( Hero hero, int cell, int color ){
+		if (hero.sprite != null && hero.sprite.visible) fly( hero.sprite.center(), MageFX.middle( cell ), color, 0 );
+	}
+
+	public static void echo( Hero hero, CharSprite foe, int color ){
+		if (!seen( hero.sprite, foe )) return;
+		PointF a = hero.sprite.center(), b = foe.center();
+		float dir = SheetFX.angle( a, b );
+		new SheetFX( FxSheet.U_CUT ).at( b.x + Random.Float( -2, 2 ), b.y + Random.Float( -2, 2 ) ).turn( dir - 50 ).delay( 0.12f ).tone( color ).show();
+	}
+
+	public static void spark( CharSprite foe, int color ){
+		if (foe != null && foe.parent != null) new SheetFX( FxSheet.U_CUT ).at( foe.center() ).turn( Random.Float( 360 ) ).delay( 0.06f ).tone( color ).show();
+	}
+
+	//적 둘레로 퍼지는 충격파
+	public static void shock( CharSprite foe, int color ){
+		if (foe != null && foe.parent != null) new SheetFX( FxSheet.U_SHOCK ).at( foe.center().x, foe.center().y + 4 ).tone( color ).show();
+	}
+
+	//오러를 두름
+	public static void kindle( CharSprite s, int color ){
+		if (s == null || s.parent == null) return;
+		new SheetFX( FxSheet.U_SHOCK ).on( s, 0, 4 ).tone( color ).show();
+		new Flare( 7, 26 ).color( color, true ).show( s, 0.9f );
+	}
+
+	//공방일체: 공격은 붉은, 방어는 푸른 문장
+	public static void unity( CharSprite s, boolean guard ){
+		if (s == null || s.parent == null) return;
+		SheetFX f = new SheetFX( FxSheet.R_HIT ).on( s, 0, 0 );
+		if (guard) f.hardlight( 0.55f, 0.85f, 1.6f );
+		else f.hardlight( 1.2f, 0.5f, 0.5f );
+		f.show();
+	}
+
+	// ── 오의
+	//베인 자국 하나를 검술에 맞게
+	public static void cut( CharSprite foe, SwordStyle style, PointF from ){
+		if (foe == null || foe.parent == null) return;
+		FxSheet c = style == SwordStyle.TWIN ? FxSheet.T_CUT : style == SwordStyle.SOUTH ? FxSheet.S_CUT : style == SwordStyle.ROYAL ? FxSheet.R_CUT : style == SwordStyle.HEAVY ? FxSheet.H_CUT : FxSheet.N_CUT;
+		new SheetFX( c ).at( foe.center() ).turn( SheetFX.angle( from, foe.center() ) + (Random.Int( 2 ) == 0 ? 50 : -50) ).show();
+	}
+
+	//군기 돌격: 창처럼 내민 검이 길을 뚫음
+	public static void march( final Hero hero, java.util.List<Integer> lane ){
+		if (hero.sprite == null || !hero.sprite.visible) return;
+		PointF a = hero.sprite.center(), b = MageFX.middle( lane.get( lane.size() - 1 ) );
+		float dir = SheetFX.angle( a, b );
+		new SheetFX( FxSheet.N_THRUST ).at( a ).turn( dir ).show();
+		int n = 0;
+		for (int c : lane){
+			PointF p = MageFX.middle( c );
+			boolean up = n % 2 == 0;
+			new SheetFX( FxSheet.N_ARCB ).at( p ).turn( dir, up ).delay( 0.05f + 0.045f * n ).show();
+			CellEmitter.bottom( c ).start( Speck.factory( Speck.DUST ), 0.05f, 2 );
+			n++;
+		}
+		new SheetFX( FxSheet.N_THRUST ).at( b ).turn( dir ).delay( 0.06f + 0.04f * lane.size() ).show();
+	}
+
+	//천 자루의 바늘: 적의 곁에서 불쑥 나타나 한 번 그음
+	public static void needle( Hero hero, CharSprite foe, int n ){
+		if (foe == null || foe.parent == null) return;
+		PointF b = foe.center();
+		float dir = Random.Float( 360 ), s = n % 2 == 0 ? 1f : -1f;
+		double r = Math.toRadians( dir );
+		PointF p = new PointF( b.x - (float) Math.cos( r ) * 13, b.y - (float) Math.sin( r ) * 13 );
+		blade( image( hero ), p, dir, s, 0xFFC060, k( 0, -80 * s, 0, 1 ), k( 0.06f, 66 * s, 0, 1 ), k( 0.08f, 66 * s, 0, 1 ), k( 0.15f, 72 * s, 0, 0 ) );
+		new SheetFX( FxSheet.S_ARC ).at( p ).turn( dir, s < 0 ).show();
+		new SheetFX( FxSheet.S_CUT ).at( b ).turn( dir + 50 * s ).delay( 0.025f ).show();
+	}
+
+	//무월참: 뽑는 순간은 보이지 않고, 앞이 통째로 갈라진 자리만 늦게 벌어짐
+	public static void moonless( Hero hero, int cell, Iterable<Char> foes ){
+		if (hero.sprite == null || !hero.sprite.visible) return;
+		PointF a = hero.sprite.center(), b = MageFX.middle( cell );
+		float dir = SheetFX.angle( a, b ), s = side( dir );
+		double r = Math.toRadians( dir );
+		draw( hero, a, dir, s );
+		PointF m = new PointF( a.x + (float) Math.cos( r ) * 34, a.y + (float) Math.sin( r ) * 34 );
+		new SheetFX( FxSheet.E_ARCB ).at( a ).turn( dir, s < 0 ).delay( 0.045f ).show();
+		new SheetFX( FxSheet.E_VOID ).at( m ).turn( dir + 90 ).delay( 0.08f ).show();
+		int n = 0;
+		for (Char c : foes) if (c.sprite != null) opened( c.sprite, dir + 90 + (n % 2 == 0 ? 14 : -14), 0.2f + 0.03f * (n++ % 5) );
+	}
+
+	//왕의 심판: 가까운 셋에게는 검이 내리꽂히고, 나머지는 문장이 박힘
+	public static void judge( java.util.List<CharSprite> foes ){
+		int n = 0;
+		for (CharSprite c : foes){
+			if (c == null || c.parent == null) continue;
+			PointF p = c.center();
+			if (n++ < 3) new SheetFX( FxSheet.R_JUDGE ).at( p.x, p.y + 5 ).show();
+			else new SheetFX( FxSheet.R_HIT ).at( p ).delay( 0.15f ).show();
+		}
+	}
+
+	//쌍룡 회천: 몸 둘레를 도는 두 무기
+	public static Orbit orbit( Hero hero ){
+		Orbit o = new Orbit( hero );
+		GameScene.effect( o.other );
+		GameScene.effect( o );
+		return o;
+	}
+
+	public static class Orbit extends ItemSprite {
+		private static final float SPIN = 330f, FAR = 27f;
+		private final Hero hero;
+		private final float base;
+		private Orbit other = null;
+		private float turn = 0, puff = 0, show = 0;
+		private boolean over = false;
+
+		private Orbit( Hero hero ){
+			this( hero, hero.belongings.weapon(), 0 );
+			KindOfWeapon w = hero.belongings.secondWep() != null ? hero.belongings.secondWep() : hero.belongings.weapon();
+			other = new Orbit( hero, w, 180 );
+		}
+
+		private Orbit( Hero hero, KindOfWeapon w, float base ){
+			super( w == null ? com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet.WEAPON_HOLDER : w.image(), null );
+			this.hero = hero;
+			this.base = base;
+			origin.set( width / 2f, height / 2f );
+			alpha( 0 );
+		}
+
+		public void stop(){
+			over = true;
+			if (other != null) other.over = true;
+		}
+
+		@Override
+		public void update(){
+			super.update();
+			if (hero.sprite == null || hero.sprite.parent == null){
+				killAndErase();
+				return;
+			}
+			show = Math.max( 0, Math.min( 1f, show + (over ? -4f : 4f) * Game.elapsed ) );
+			if (over && show <= 0){
+				killAndErase();
+				return;
+			}
+			alpha( show );
+			visible = hero.sprite.visible;
+			turn += SPIN * Game.elapsed;
+			angle += 900f * Game.elapsed;
+			double r = Math.toRadians( turn + base );
+			PointF c = hero.sprite.center();
+			x = c.x + (float) Math.cos( r ) * FAR - origin.x;
+			y = c.y + (float) Math.sin( r ) * FAR - origin.y;
+			puff -= Game.elapsed;
+			if (puff <= 0 && visible && !over){
+				puff = 0.06f;
+				new SheetFX( FxSheet.T_WHEEL ).at( x + origin.x, y + origin.y ).show();
+			}
 		}
 	}
 

@@ -101,7 +101,7 @@ public class HeroIcon extends Image {
 	public static final int HEART_PIERCE    = 35;
 	public static final int CRIMSON_CROWN   = 36;
 	public static final int UNDYING_BLOOD   = 37;
-	public static final int LIFELINE        = 115;   //생명선 (12-21, tools/art-src/vamp/blood_sword.py)
+	public static final int LIFELINE        = 115;   //혈검 개방 (12-21, tools/art-src/vamp/blood_sword.py)
 
 	//cleric spells
 	public static final int GUIDING_LIGHT   = 40;
@@ -170,6 +170,10 @@ public class HeroIcon extends Image {
 	//모드: 테이머·소환사 갑옷 능력 (tools/art-src/tamer_arts/icons.py)
 	public static final int SHOWDOWN        = 192;   //모드: 도박사 쇼다운·야바위 (tools/art-src/poker/poker_px.py)
 	public static final int SHELL_GAME      = 193;
+	public static final int HEAVY_BLADE     = 194;   //모드: 변경 중검술 (12-29). 195~197 기술 셋(SwordArt.HEAVY_ICONS)
+	public static final int STANCE_UNITY    = 198;   //기사단장 갑옷 능력 셋
+	public static final int SECRET_ART      = 199;
+	public static final int AURA_BLADE      = 200;
 	public static final int BEAST_RIDE      = 121;
 	public static final int STAMPEDE        = 122;
 	public static final int HUNT_CALL       = 123;

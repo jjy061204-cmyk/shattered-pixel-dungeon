@@ -1,6 +1,6 @@
 /*
  * Mirror Pixel Dungeon (Shattered Pixel Dungeon 모드)
- * 뱀파이어 궁극기 '생명선'의 이펙트 (effects/blood_sword.png, tools/art-src/vamp/blood_sword.py)
+ * 뱀파이어 궁극기 '혈검 개방'의 이펙트 (effects/blood_sword.png, tools/art-src/vamp/blood_sword.py)
  *  - 소환: 핏빛 성배 기술 '피의 검'의 솟는 핏줄기가 온전한 칼날로 굳어, 영웅 앞에 검이 곧게 서서 붉게 빛났다가
  *    앞으로 한 번 그어 내리며 핏빛 빛으로 흩어져 몸에 스며듦 (검은 남지 않음)
  *  - 참격(12-21 2판): 기사의 장검처럼 3연격 — 1타 내려베기 → 2타 올려베기(서로 다른 방향) → 3타 찌르기.

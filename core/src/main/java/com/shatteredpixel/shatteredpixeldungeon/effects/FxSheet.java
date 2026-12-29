@@ -165,7 +165,19 @@ public enum FxSheet {
 	T_CUT( "sword/t_cut", 46, 46, 9, 9, 0.03f, 1.0f, 23.0f, 23.0f, 17, false ),
 	T_CROSS( "sword/t_cross", 58, 58, 12, 12, 0.03f, 1.0f, 29.0f, 29.0f, 17, false ),
 	T_SPIN( "sword/t_spin", 74, 74, 13, 13, 0.032f, 1.0f, 37.0f, 37.0f, 1, false ),
-	T_WHEEL( "sword/t_wheel", 22, 22, 6, 6, 0.028f, 1.0f, 11.0f, 11.0f, 1, false );
+	T_WHEEL( "sword/t_wheel", 22, 22, 6, 6, 0.028f, 1.0f, 11.0f, 11.0f, 1, false ),
+	H_ARC( "sword/h_arc", 80, 80, 12, 12, 0.034f, 1.0f, 40.0f, 40.0f, 9, true ),
+	H_ARCB( "sword/h_arcb", 104, 104, 12, 12, 0.034f, 1.0f, 52.0f, 52.0f, 9, true ),
+	H_CUT( "sword/h_cut", 52, 52, 11, 11, 0.034f, 1.0f, 26.0f, 26.0f, 17, false ),
+	H_RIFT( "sword/h_rift", 34, 34, 13, 13, 0.036f, 0.4f, 17.0f, 17.0f, 17, false ),
+	H_SLAM( "sword/h_slam", 104, 104, 16, 16, 0.036f, 0.45f, 52.0f, 52.0f, 1, false ),
+	H_BREAK( "sword/h_break", 38, 38, 13, 13, 0.036f, 1.0f, 19.0f, 19.0f, 1, false ),
+	U_ARC( "sword/u_arc", 88, 88, 11, 11, 0.032f, 0.9f, 44.0f, 44.0f, 9, true ),
+	U_CUT( "sword/u_cut", 58, 58, 10, 10, 0.032f, 0.9f, 29.0f, 29.0f, 17, false ),
+	U_SHOCK( "sword/u_shock", 54, 46, 12, 12, 0.034f, 0.8f, 27.0f, 23.0f, 1, false ),
+	U_WAVE( "sword/u_wave", 46, 46, 6, 6, 0.04f, 0.9f, 23.0f, 23.0f, 17, false ),
+	U_FLARE( "sword/u_flare", 28, 34, 12, 12, 0.06f, 0.8f, 14.0f, 23.0f, 1, false ),
+	R_JUDGE( "sword/r_judge", 60, 130, 18, 18, 0.036f, 0.7f, 30.0f, 107.0f, 1, false );
 
 	public final String file;
 	public final int w, h, count, cols, dirs;

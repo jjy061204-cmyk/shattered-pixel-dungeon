@@ -32,6 +32,7 @@ com.shatteredpixel.shatteredpixeldungeon.actors.buffs.MistShroud
 com.shatteredpixel.shatteredpixeldungeon.actors.buffs.MovieAfterglow
 com.shatteredpixel.shatteredpixeldungeon.actors.buffs.NightBlood
 com.shatteredpixel.shatteredpixeldungeon.actors.buffs.OilSheen
+com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Posture
 com.shatteredpixel.shatteredpixeldungeon.actors.buffs.RiftEmpowered
 com.shatteredpixel.shatteredpixeldungeon.actors.buffs.RosePossession
 com.shatteredpixel.shatteredpixeldungeon.actors.buffs.SoulShackle
@@ -55,6 +56,9 @@ com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.elementalist.Spir
 com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.gambler.FateCoin
 com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.gambler.ShellGame
 com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.gambler.Showdown
+com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.knight.AuraBlade
+com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.knight.SecretArt
+com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.knight.StanceUnity
 com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.magicknight.EtherArmor
 com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.magicknight.EtherDeepen
 com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.magus.ManaRelease

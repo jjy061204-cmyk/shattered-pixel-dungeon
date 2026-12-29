@@ -16,6 +16,9 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.KnightTalents;
+import com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.knight.AuraBlade;
+import com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.knight.StanceUnity;
+import com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.vampire.Lifeline;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.sword.SwordStyle;
 import com.shatteredpixel.shatteredpixeldungeon.effects.SwordStyleFX;
 import com.shatteredpixel.shatteredpixeldungeon.effects.FloatingText;
@@ -48,6 +51,7 @@ public class Swordsmanship extends Buff implements ActionIndicator.Action {
 
 	public static final int MAX_MOMENTUM = 6;
 	public static final float ATTACK_BONUS = 0.1f, GUARD_WEAK = 0.25f, GUARD_WEAK_ROYAL = 0.1f, GUARD_BLOCK = 0.15f;
+	public static final float HEAVY_POWER = 0.3f, HEAVY_SLOW = 1.25f;   //변경 중검술: 무겁고 느린 검
 	public static final float FLURRY = 0.07f, IAI = 0.2f, RIPOSTE_SOUTH = 0.5f, RIPOSTE_ROYAL = 0.6f;
 	private static final int FLURRY_CAP = 5, IAI_CAP = 4, GRUDGE_CAP = 4;
 
@@ -84,7 +88,10 @@ public class Swordsmanship extends Buff implements ActionIndicator.Action {
 	public int iaiCap(){ return IAI_CAP + KnightTalents.iaiBonus( hero() ); }
 	public int grudge(){ return grudge; }
 
-	private int focusTurns(){ return Math.max( 2, style().focusTurns - KnightTalents.focusHaste( hero() ) ); }
+	private int focusTurns(){
+		int n = Math.max( 2, style().focusTurns - KnightTalents.focusHaste( hero() ) );
+		return StanceUnity.of( hero() ) != null ? Math.max( 1, n / 2 ) : n;   //공방일체: 두 배로 빨리
+	}
 
 	@Override
 	public boolean attachTo( Char target ){
@@ -144,6 +151,7 @@ public class Swordsmanship extends Buff implements ActionIndicator.Action {
 			quickWait = KnightTalents.quickStance( hero() );
 			fillFocus();
 		}
+		StanceUnity.onSwap( hero(), this );
 		Sample.INSTANCE.play( guard ? Assets.Sounds.HIT_PARRY : Assets.Sounds.MISS, 0.7f, guard ? 0.8f : 1.2f );
 		if (target.sprite != null) target.sprite.showStatus( CharSprite.NEUTRAL, Messages.get( this, guard ? "to_guard" : "to_attack" ) );
 		refresh();
@@ -193,6 +201,7 @@ public class Swordsmanship extends Buff implements ActionIndicator.Action {
 	public int beat(){ return beat; }
 
 	public void setBeat( int n ){
+		if (n != 2 && AuraBlade.active( target ) && twin()) n = 2;   //오러 블레이드: 늘 쌍격
 		boolean moved = beat != n;
 		beat = n;
 		beatLeft = 4;
@@ -264,13 +273,30 @@ public class Swordsmanship extends Buff implements ActionIndicator.Action {
 		float m = s.guard ? 1f - (st == SwordStyle.ROYAL ? GUARD_WEAK_ROYAL : GUARD_WEAK) : 1f + ATTACK_BONUS;
 		if (s.countering) m = 1f;
 		if (st == SwordStyle.EAST) m *= 1f + IAI * s.iai;
+		if (st == SwordStyle.HEAVY) m *= 1f + HEAVY_POWER;
 		if (s.riposteReady) m *= 1f + KnightTalents.riposte( hero );
+		m *= StanceUnity.damageMult( hero, s.guard );
 		return m;
 	}
 
 	public static float attackSpeed( Hero hero ){
 		Swordsmanship s = of( hero );
-		return s == null || s.style() != SwordStyle.SOUTH ? 1f : 1f + FLURRY * s.flurry;
+		if (s == null) return 1f;
+		return s.style() == SwordStyle.SOUTH ? 1f + FLURRY * s.flurry : s.style() == SwordStyle.HEAVY && !(hero.belongings.attackingWeapon() instanceof MissileWeapon) ? 1f / HEAVY_SLOW : 1f;
+	}
+
+	//맞힌 근접 공격의 피해 (방어력까지 셈한 뒤): 무너진 적에게 더, 넓은 칼날, 오러 블레이드
+	public static int onStrike( Hero hero, Char enemy, int damage ){
+		Swordsmanship s = of( hero );
+		if (s == null || enemy == null || damage <= 0 || hero.belongings.attackingWeapon() instanceof MissileWeapon) return damage;
+		boolean basic = !s.art && !s.countering;
+		damage = Math.round( damage * KnightTalents.crushing( hero, enemy ) );
+		float wide = basic && s.style() == SwordStyle.HEAVY ? KnightTalents.wideBlade( hero ) : 0;
+		if (wide > 0) for (int c : Lifeline.slashSides( hero.pos, enemy.pos, Dungeon.level.width(), Dungeon.level.length() )){
+			Char o = Actor.findChar( c );
+			if (o != null && o != enemy && o != hero && Char.foeTarget( o )) o.damage( Math.max( 1, Math.round( damage * wide ) ), hero );
+		}
+		return AuraBlade.onStrike( hero, enemy, damage, basic, s.pair );
 	}
 
 	public static void onHeroHit( Hero hero, Char enemy ){
@@ -279,7 +305,9 @@ public class Swordsmanship extends Buff implements ActionIndicator.Action {
 		s.struck = true;
 		s.riposteReady = false;
 		s.show( enemy, true );
-		if (!s.art && !s.countering) s.gainMomentum( 1 + KnightTalents.openingBlow( hero, enemy ) );
+		if (!s.art && !s.countering) s.gainMomentum( 1 + KnightTalents.openingBlow( hero, enemy ) + (StanceUnity.of( hero ) != null && !s.guard ? 1 : 0) );
+		StanceUnity.onHit( hero );
+		if (s.style() == SwordStyle.HEAVY) Posture.shake( hero, enemy, 1 );
 		if (s.style() == SwordStyle.SOUTH){
 			s.flurry = Math.min( s.flurryCap(), s.flurry + 1 );
 			s.flurryLeft = 4;
@@ -307,10 +335,12 @@ public class Swordsmanship extends Buff implements ActionIndicator.Action {
 		SwordStyle st = style();
 		if (st == SwordStyle.TWIN) SwordStyleFX.twin( hero(), enemy.sprite, twin() ? beat : 0, hit );
 		else SwordStyleFX.attack( hero(), enemy.sprite, st, step, st == SwordStyle.EAST ? iai : flurry, hit );
+		if (AuraBlade.active( target )) SwordStyleFX.aura( hero(), enemy.sprite, st, step, hit );
 	}
 
 	public static void onKill( Hero hero ){
 		KnightTalents.onKill( hero );
+		AuraBlade.onKill( hero );
 		Swordsmanship s = of( hero );
 		if (s != null && s.style() == SwordStyle.EAST) {
 			int back = KnightTalents.lingering( hero );
@@ -354,6 +384,8 @@ public class Swordsmanship extends Buff implements ActionIndicator.Action {
 		if (KnightTalents.riposte( h ) > 0) riposteReady = true;
 		SwordStyle st = style();
 		if (st == SwordStyle.EAST) setIai( iai + 2 );
+		if (st == SwordStyle.HEAVY) Posture.shake( h, enemy, 2 );
+		StanceUnity.onParry( h );
 		if (st == SwordStyle.TWIN && twin()) setBeat( 2 );
 		if (st == SwordStyle.ROYAL){
 			grudge = Math.min( GRUDGE_CAP, grudge + 1 );
@@ -387,7 +419,7 @@ public class Swordsmanship extends Buff implements ActionIndicator.Action {
 	public static int reduceDamage( Hero hero, int dmg, Object src ){
 		Swordsmanship s = of( hero );
 		if (s == null || !s.guard || dmg <= 0 || src instanceof Hunger) return dmg;
-		return Math.max( 1, Math.round( dmg * (1f - GUARD_BLOCK - KnightTalents.firmStance( hero )) ) );
+		return Math.max( 1, Math.round( dmg * (1f - GUARD_BLOCK - KnightTalents.firmStance( hero )) * StanceUnity.damageTaken( hero ) ) );
 	}
 
 	//철벽: 받는 물리 공격을 모두 튕김

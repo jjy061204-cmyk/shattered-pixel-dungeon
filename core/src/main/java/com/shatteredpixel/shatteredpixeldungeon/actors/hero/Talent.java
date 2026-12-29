@@ -307,6 +307,12 @@ public enum Talent {
 	DEEP_SHEATH(457, 3), LINGERING_MIND(458, 3), STILL_BLADE(459, 3),
 	BULWARK_OATH(460, 3), ROYAL_SHIELD(461, 3), STERN_JUDGMENT(462, 3),
 	TWIN_TUNING(481, 3), RESONANT_BLADES(482, 3), RETURNING_BLADE(483, 3),
+	//변경 중검술 (12-29: 짓누르는 무게 · 넓은 칼날 · 산울림)
+	CRUSHING_WEIGHT(493, 3), WIDE_BLADE(494, 3), MOUNTAIN_ECHO(495, 3),
+	//기사단장 갑옷 능력 T4 (12-29) 공방일체: 맹공세 · 철옹성 · 물 흐르듯 / 오의: 비전 · 여세 · 결정타 / 오러 블레이드: 짙은 오러 · 검술의 정수 · 꺼지지 않는 오러
+	ONSLAUGHT(496, 4), IRON_FORTRESS(497, 4), FLOWING_STANCE(498, 4),
+	HIDDEN_LORE(499, 4), LASTING_MOMENTUM(500, 4), FINISHING_ART(501, 4),
+	DENSE_AURA(502, 4), AURA_ESSENCE(503, 4), UNDYING_AURA(504, 4),
 	//모드: 테이머 갑옷 능력 T4 (12-26) 맹수 기승 / 짐승 떼의 질주 / 사냥 개시
 	TRAMPLE(463, 4), JOINT_FANG(464, 4), LONG_RIDE(465, 4),
 	WIDE_HERD(466, 4), THUNDER_HOOVES(467, 4), LEAD_THE_HERD(468, 4),
@@ -1799,6 +1805,9 @@ public enum Talent {
 				break;
 			case TWIN_BLADES:
 				Collections.addAll(tierTalents, TWIN_TUNING, RESONANT_BLADES, RETURNING_BLADE);
+				break;
+			case HEAVY_BLADE:
+				Collections.addAll(tierTalents, CRUSHING_WEIGHT, WIDE_BLADE, MOUNTAIN_ECHO);
 				break;
 			case EDGE_GAMBLER:
 				Collections.addAll(tierTalents, CLIFF_EDGE, GRAINS_TO_MOUNTAIN, STAR_MAJESTY);

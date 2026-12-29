@@ -88,7 +88,7 @@ public class CharSprite extends MovieClip implements Tweener.Listener, MovieClip
 
 	public enum State {
 		BURNING, LEVITATING, INVISIBLE, PARALYSED, FROZEN, ILLUMINATED, CHILLED, DARKENED, MARKED, HEALING, SHIELDED, HEARTS, GLOWING, AURA,
-		BLOODSTAINED //모드: 뱀파이어 궁극기 '생명선'의 핏빛 낙인 — 몸이 붉게 물듦 (맨 끝에 둠)
+		BLOODSTAINED //모드: 뱀파이어 궁극기 '혈검 개방'의 핏빛 낙인 — 몸이 붉게 물듦 (맨 끝에 둠)
 	}
 	
 	protected Animation idle;

@@ -97,7 +97,9 @@ public enum HeroSubClass {
 	SOUTH_SWIFT(HeroIcon.SOUTH_SWIFT),
 	EAST_IAI(HeroIcon.EAST_IAI),
 	ROYAL_GUARD(HeroIcon.ROYAL_GUARD),
-	TWIN_BLADES(HeroIcon.TWIN_BLADES);
+	TWIN_BLADES(HeroIcon.TWIN_BLADES),
+	//변경 중검술 (12-29)
+	HEAVY_BLADE(HeroIcon.HEAVY_BLADE);
 
 	int icon;
 

@@ -911,6 +911,8 @@ public class Hero extends Char {
 			return true;
 		}
 
+		if (com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.knight.AuraBlade.reaches( this, enemy.pos )) return true;   //모드: 동방 발도술의 검기
+
 		KindOfWeapon wep = Dungeon.hero.belongings.attackingWeapon();
 
 		if (wep != null){
@@ -1809,7 +1811,8 @@ public class Hero extends Char {
 		damage = com.shatteredpixel.shatteredpixeldungeon.items.BladeOil.onAttack( this, enemy, damage, wep );
 		//모드: 몰입의 반지 (같은 적을 이어서 맞힌 횟수)
 		com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfFocus.onHit( this, enemy );
-		//모드: 기사단장의 기세
+		//모드: 기사단장의 기세와 오러 블레이드
+		damage = com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Swordsmanship.onStrike( this, enemy, damage );
 		com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Swordsmanship.onHeroHit( this, enemy );
 
 		switch (subClass) {
