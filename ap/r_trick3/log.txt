@@ -1,0 +1,132 @@
+[Controllers] added manager for application, 1 managers active
+[GAME] @@ 당신은 던전의 25층으로 올라왔다.
+[GAME] @@ 던전의 1층으로 돌아왔다.
+[GAME] ** 이 층은 유난히 넓은 것 같다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 초보 탐험가 (6레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 능숙한 탐험가 (12레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 베테랑 탐험가 (18레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 마스터 탐험가 (24레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+AP START p25_trick3 화면층=1 level=SewerLevel feel=LARGE view=8/8 lvl=28 HT=155 +8
+AP TRICK 모두 105 이번 몫 26
+[GAME] @@ 당신은 왕도로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 성문을 지나자 텅 빈 광장이 나타났다. 한가운데에서 누군가가 당신을 기다리고 있다.
+[GAME] -- 어두운 그림자: "나를 두고 가겠다고? 여기까지 너를 업고 온 것은 나였는데." 
+[GAME] ** 뒤따라온 병사들이 궤짝을 쌓아 돌아갈 길을 막았다!
+AP TRICK 00gladiate 예고 4번 5턴 받은 피해 0
+AP TRICK 00gladiate2 예고 5번 6턴 받은 피해 0
+AP TRICK 01drill 예고 3번 4턴 받은 피해 0
+AP   t21 boss=DarkShadow 375+0/760 enemies=0 taken=0 max=0
+AP TRICK 01drill2 예고 3번 4턴 받은 피해 0
+AP TRICK 02secret_art 예고 2번 3턴 받은 피해 0
+AP TRICK 02secret_art2 예고 4번 5턴 받은 피해 0
+AP TRICK 03heavy 예고 3번 4턴 받은 피해 0
+AP TRICK 03heavy2 예고 4번 5턴 받은 피해 0
+AP   t41 boss=DarkShadow 760+0/760 enemies=0 taken=0 max=0
+AP TRICK 04soul_mark 예고 2번 3턴 받은 피해 0
+AP TRICK 04soul_mark2 예고 2번 3턴 받은 피해 0
+AP TRICK 05magic_slash 예고 2번 3턴 받은 피해 0
+AP TRICK 05magic_slash2 예고 3번 4턴 받은 피해 0
+AP TRICK 06frost_nova 예고 3번 4턴 받은 피해 0
+AP TRICK 06frost_nova2 예고 4번 5턴 받은 피해 0
+AP TRICK 07gust 예고 2번 3턴 받은 피해 0
+AP TRICK 07gust2 예고 2번 3턴 받은 피해 0
+AP TRICK 08moon_blade 예고 3번 4턴 받은 피해 0
+AP TRICK 08moon_blade2 예고 4번 5턴 받은 피해 0
+AP TRICK 09assassinate 예고 2번 3턴 받은 피해 0
+AP   t81 boss=DarkShadow 375+0/760 enemies=0 taken=0 max=0
+AP TRICK 09assassinate2 예고 2번 3턴 받은 피해 0
+AP TRICK 10oil 예고 2번 3턴 받은 피해 0
+AP TRICK 10oil2 예고 3번 4턴 받은 피해 0
+AP TRICK 11curate 예고 1번 2턴 받은 피해 0
+AP TRICK 11curate2 예고 2번 3턴 받은 피해 0
+AP TRICK 12warden 예고 2번 3턴 받은 피해 0
+AP TRICK 12warden2 예고 2번 3턴 받은 피해 0
+AP   t101 boss=DarkShadow 760+0/760 enemies=0 taken=0 max=0
+AP TRICK 13forest_wand 예고 2번 3턴 받은 피해 0
+AP TRICK 13forest_wand2 예고 3번 4턴 받은 피해 0
+AP TRICK 14spirit_surge 예고 4번 5턴 받은 피해 0
+AP TRICK 14spirit_surge2 예고 5번 6턴 받은 피해 0
+AP   t121 boss=DarkShadow 760+0/760 enemies=0 taken=0 max=0
+AP TRICK 15challenge 예고 3번 4턴 받은 피해 0
+AP TRICK 15challenge2 예고 3번 4턴 받은 피해 0
+AP TRICK 16clay 예고 2번 3턴 받은 피해 0
+AP TRICK 16clay2 예고 3번 4턴 받은 피해 0
+AP TRICK 17ether_deepen 예고 2번 3턴 받은 피해 0
+AP TRICK 17ether_deepen2 예고 2번 3턴 받은 피해 0
+AP   t141 boss=DarkShadow 760+33/760 enemies=0 taken=0 max=0
+AP TRICK 18ascended 예고 2번 3턴 받은 피해 0
+AP TRICK 18ascended2 예고 3번 4턴 받은 피해 0
+AP TRICK 19grail 예고 2번 3턴 받은 피해 0
+AP TRICK 19grail2 예고 2번 3턴 받은 피해 0
+AP TRICK 20crimson_crown 예고 2번 3턴 받은 피해 0
+AP TRICK 20crimson_crown2 예고 2번 3턴 받은 피해 0
+AP   t161 boss=DarkShadow 760+0/760 enemies=0 taken=0 max=0
+AP TRICK 21beast_ride 예고 3번 4턴 받은 피해 0
+AP TRICK 21beast_ride2 예고 4번 5턴 받은 피해 0
+AP TRICK 22tome 예고 1번 2턴 받은 피해 0
+AP TRICK 22tome2 예고 1번 2턴 받은 피해 0
+AP TRICK 23legend_call 예고 2번 3턴 받은 피해 0
+AP TRICK 23legend_call2 예고 2번 3턴 받은 피해 0
+AP TRICK 24fate_coin 예고 2번 3턴 받은 피해 0
+AP   t181 boss=DarkShadow 375+0/760 enemies=0 taken=0 max=0
+AP TRICK 24fate_coin2 예고 2번 3턴 받은 피해 0
+AP TRICK 25chips 예고 2번 3턴 받은 피해 0
+AP TRICK 25chips2 예고 3번 4턴 받은 피해 0
+AP TRICK 끝 26개 갇힘 0 피함 128 받은 피해 0 가장 큰 0
+AP END p25_trick3 turns=190 taken=0 maxHit=0 dodges=128 trapped=0 events={}
+AP DONE
