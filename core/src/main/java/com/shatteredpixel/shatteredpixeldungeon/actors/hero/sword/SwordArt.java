@@ -385,7 +385,7 @@ public enum SwordArt {
 	//겨눌 만한 적: 마지막으로 노린 적이 닿으면 그 적, 아니면 가장 가까운 적
 	private Char suggest( Hero hero ){
 		Char last = QuickSlotButton.lastTarget;
-		if (foe( last ) && last.isAlive() && valid( hero, last )) return last;
+		if (foe( last ) && last.isAlive() && com.shatteredpixel.shatteredpixeldungeon.actors.Actor.chars().contains( last ) && valid( hero, last )) return last;
 		Char best = null;
 		for (Mob m : Dungeon.level.mobs) if (!Char.hasProp( m, Char.Property.OBJECT ) && valid( hero, m )
 				&& (best == null || Dungeon.level.distance( hero.pos, m.pos ) < Dungeon.level.distance( hero.pos, best.pos ))) best = m;

@@ -229,7 +229,8 @@ public class MageCast {
 	private static Char nearest( Hero hero, MageSpell s ){
 		int range = s.range( hero );
 		Char last = QuickSlotButton.lastTarget;
-		if (foe( last ) && Dungeon.level.distance( hero.pos, last.pos ) <= range && Dungeon.level.heroFOV[last.pos]) return last;
+		//이미 층에서 사라진 적(죽지 않고 없어진 것)은 겨누지 않음
+		if (foe( last ) && Actor.chars().contains( last ) && Dungeon.level.distance( hero.pos, last.pos ) <= range && Dungeon.level.heroFOV[last.pos]) return last;
 		Char best = null;
 		for (Mob m : Dungeon.level.mobs){
 			if (s == MageSpell.MAGE_HAND && MageFree.unreachable( hero, m.pos ) != null) continue;   //끌어당길 수 있는 적만

@@ -280,8 +280,10 @@ public class Mana extends Buff implements ActionIndicator.Action {
 		lastLvl = bundle.getInt( "last_lvl" );
 		if (MageGrand.named( bundle.getString( "tab" ) ) != null) tab = MageGrand.named( bundle.getString( "tab" ) );
 		if (bundle.contains( "low" )){
-			System.arraycopy( bundle.getIntArray( "low" ), 0, low, 0, low.length );
-			System.arraycopy( bundle.getIntArray( "high" ), 0, high, 0, high.length );
+			//학파가 나중에 늘어도 예전 저장의 짧은 표를 그대로 읽음
+			int[] l = bundle.getIntArray( "low" ), g = bundle.getIntArray( "high" );
+			System.arraycopy( l, 0, low, 0, Math.min( l.length, low.length ) );
+			System.arraycopy( g, 0, high, 0, Math.min( g.length, high.length ) );
 		}
 		quick = bundle.contains( QUICK ) ? MageSpell.load( bundle.getString( QUICK ) ) : null;
 	}
