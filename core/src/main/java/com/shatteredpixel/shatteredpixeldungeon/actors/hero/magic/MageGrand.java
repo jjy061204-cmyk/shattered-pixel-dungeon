@@ -177,7 +177,7 @@ public class MageGrand {
 		@Override
 		public void fx( boolean on ){
 			if (on){
-				if (target.sprite == null || target.sprite.parent == null) return;
+				if (target.sprite == null) return;   //층에 막 들어선 때에는 아직 화면에 얹히기 전일 수 있음
 				if (look == null || look.parent == null) look = GrandFX.Ring.around( target.sprite );
 				look.show( list );
 			} else if (look != null){

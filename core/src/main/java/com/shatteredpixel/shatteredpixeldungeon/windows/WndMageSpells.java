@@ -90,10 +90,12 @@ public class WndMageSpells extends Window {
 		PixelScene.align( left );
 		add( left );
 
-		float y = row( MageSpell.colorless(), Messages.get( this, "colorless" ), 0x9CD8FF, gy + 15, hero, info );
 		School school = School.of( hero );
+		ArrayList<MageSpell> free = MageSpell.colorless();
+		if (school == School.GRAND) free.add( MageSpell.COLLAPSE );   //대마법사의 전용 마법은 무색 마법 옆에
+		float y = row( free, Messages.get( this, school == School.GRAND ? "colorless_grand" : "colorless" ), 0x9CD8FF, gy + 15, hero, info );
 		if (school == School.GRAND){
-			//대마법사: 학파를 골라 보는 칸 열하나와, 구슬 다섯으로 여는 만상 붕괴 (12-29)
+			//대마법사: 학파를 골라 보는 칸 열하나 (12-29)
 			school = mana.tab();
 			y = tabs( tome, hero, info, y + 3 );
 		}
@@ -125,16 +127,12 @@ public class WndMageSpells extends Window {
 
 	private float tabs( final ArcaneTome tome, final Hero hero, final boolean info, float y ){
 		School[] all = School.elements();
-		int cols = wide ? 12 : 6;
+		int cols = wide ? 11 : 6;
 		float gap = wide ? 1 : 2, w = (int) ((WIDTH - gap * (cols - 1)) / cols), left = (int) ((WIDTH - w * cols - gap * (cols - 1)) / 2);
-		for (int i = 0; i <= all.length; i++){
-			float x = left + i % cols * (w + gap), top = y + i / cols * (18 + gap);
-			if (i == all.length){
-				SpellButton b = new SpellButton( MageSpell.COLLAPSE, hero, info );
-				b.setRect( x + 1, top + 1, w - 2, 16 );
-				add( b );
-				break;
-			}
+		int last = all.length % cols;
+		for (int i = 0; i < all.length; i++){
+			//덜 찬 마지막 줄은 가운데로
+			float x = left + i % cols * (w + gap) + (last > 0 && i / cols == all.length / cols ? (cols - last) * (w + gap) / 2f : 0), top = y + i / cols * (18 + gap);
 			final School s = all[i];
 			Tab t = new Tab( s, hero ){
 				@Override
@@ -148,7 +146,7 @@ public class WndMageSpells extends Window {
 			t.setRect( x, top, w, 18 );
 			add( t );
 		}
-		return y + (all.length / cols + 1) * (18 + gap) + (wide ? 8 : 6);
+		return y + (all.length + cols - 1) / cols * (18 + gap);
 	}
 
 	//학파 하나를 고르는 칸: 지금 보는 학파는 그 빛깔로 밝고, 구슬이 모인 학파에는 작은 구슬이 켜짐
@@ -202,12 +200,12 @@ public class WndMageSpells extends Window {
 			}
 			top = head.bottom() + 3;
 		}
-		float x = (WIDTH - spells.size() * (BTN + 6) + 6) / 2f;
+		float space = Math.min( 6, (WIDTH - spells.size() * BTN) / (float) Math.max( 1, spells.size() - 1 ) ), x = (WIDTH - spells.size() * (BTN + space) + space) / 2f;
 		for (MageSpell s : spells){
 			SpellButton b = new SpellButton( s, hero, info );
 			b.setRect( x, top, BTN, BTN );
 			add( b );
-			x += BTN + 6;
+			x += BTN + space;
 		}
 		return top + BTN + 9;
 	}

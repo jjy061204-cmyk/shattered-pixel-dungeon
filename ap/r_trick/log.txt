@@ -1,3 +1,0 @@
-[Controllers] added manager for application, 1 managers active
-[GAME] @@ 당신은 던전의 25층으로 올라왔다.
-AP DONE

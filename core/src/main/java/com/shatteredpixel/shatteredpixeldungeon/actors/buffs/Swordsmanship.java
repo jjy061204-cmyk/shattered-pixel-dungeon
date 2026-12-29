@@ -161,7 +161,8 @@ public class Swordsmanship extends Buff implements ActionIndicator.Action {
 
 	//검성: 기세만큼의 빛의 검이 등 뒤에 떠 있음
 	private void halo(){
-		if (!saint() || target.sprite == null || target.sprite.parent == null){
+		//층에 막 들어선 때에는 그림이 아직 화면에 얹히기 전이므로, 얹혔는지는 묻지 않음
+		if (!saint() || target.sprite == null){
 			if (halo != null) halo.end();
 			halo = null;
 			return;

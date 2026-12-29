@@ -197,7 +197,7 @@ public enum FxSheet {
 	B_BURST( "magic/b_burst", 40, 40, 10, 10, 0.034f, 0.6f, 20.0f, 20.0f, 1, false ),
 	B_MOTE( "magic/b_mote", 14, 14, 6, 6, 0.07f, 0.6f, 7.0f, 7.0f, 1, false ),
 	G_ORB( "magic/g_orb", 16, 16, 6, 6, 0.08f, 0.75f, 8.0f, 8.0f, 11, false ),
-	G_FLARE( "magic/g_flare", 40, 52, 14, 14, 0.034f, 1.0f, 20.0f, 26.0f, 1, false ),
+	G_FLARE( "magic/g_flare", 40, 52, 14, 14, 0.034f, 0.3f, 20.0f, 26.0f, 1, false ),
 	G_READY( "magic/g_ready", 64, 64, 14, 14, 0.036f, 1.0f, 32.0f, 32.0f, 1, false ),
 	G_CIRCLE( "magic/g_circle", 120, 120, 17, 17, 0.05f, 0.75f, 60.0f, 60.0f, 1, false ),
 	G_CORE( "magic/g_core", 88, 88, 14, 14, 0.036f, 1.0f, 44.0f, 44.0f, 1, false ),
