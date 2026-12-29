@@ -13,6 +13,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.effects;
 
+import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
@@ -51,9 +52,15 @@ import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.WindFireWheel
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite;
+import com.watabou.gltextures.TextureCache;
 import com.watabou.noosa.Game;
+import com.watabou.noosa.Image;
+import com.watabou.noosa.audio.Sample;
+import com.watabou.utils.Callback;
 import com.watabou.utils.PointF;
 import com.watabou.utils.Random;
+
+import java.util.ArrayList;
 
 public class SwordStyleFX {
 
@@ -130,6 +137,25 @@ public class SwordStyleFX {
 		}
 	}
 
+	//그림이 많은 기술이 처음 나올 때 멈칫하지 않게 미리 읽음 (동방의 무심의 일격·무월참, 서부의 쌍룡 회천)
+	public static void preload( final SwordStyle style ){
+		if (style != SwordStyle.EAST && style != SwordStyle.TWIN) return;
+		Thread t = new Thread( "검격 그림 미리 읽기" ){
+			@Override
+			public void run(){
+				try {
+					for (FxSheet s : FxSheet.values())
+						if (style == SwordStyle.EAST ? s.file.contains( "/sword/e_" ) || s == FxSheet.U_MOON || s == FxSheet.U_NIGHT : s.file.contains( "/sword/t_" ) || s.file.contains( "/sword/w" )) TextureCache.preload( s.file );
+				} catch (Throwable e){
+					//미리 읽지 못하면 쓸 때 읽음
+				}
+			}
+		};
+		t.setDaemon( true );
+		t.setPriority( Thread.MIN_PRIORITY );
+		t.start();
+	}
+
 	//lead: 휘두르는 쪽 (1 시계 방향, -1 반대). 날이 언제나 이쪽을 봄
 	private static void blade( Look look, PointF at, float dir, float lead, int tint, float[]... keys ){
 		if (look == null) return;
@@ -150,13 +176,13 @@ public class SwordStyleFX {
 	}
 
 	// ── 무기 그림과 날이 난 쪽 (1: 그림의 오른쪽 아래 — 환도·언월도처럼 휜 칼의 볼록한 쪽, -1: 왼쪽 위 — 외날 도끼·큰 낫처럼 날이 왼쪽으로 난 것)
-	private static class Look {
+	static class Look {
 		final int image, edge;
 		Look( int image, int edge ){ this.image = image; this.edge = edge; }
 	}
 
 	//휘두를 만한 모양의 무기만 (주먹·방패·쇠뇌·책 등은 칼바람만 그림)
-	private static Look look( KindOfWeapon w ){
+	static Look look( KindOfWeapon w ){
 		if (!(w instanceof MeleeWeapon)) return null;
 		KindOfWeapon f = w instanceof EtherClay ? ((EtherClay) w).currentForm() : w;
 		if (f == null || f instanceof Gloves || f instanceof Gauntlet || f instanceof PistonGauntlet || f instanceof Sai || f instanceof Whip || f instanceof Flail || f instanceof Crossbow
@@ -257,13 +283,32 @@ public class SwordStyleFX {
 		if (hit) new SheetFX( size > 1.1f ? FxSheet.E_LINE : FxSheet.E_LINES ).at( b ).turn( dir + 74 * s ).delay( 0.055f ).show();
 	}
 
-	private static void draw( Hero hero, PointF a, float dir, float s ){
+	private static final int MOON = 0xB49CF8;
+	//칼을 다 꽂는 때 (뽑은 순간부터)
+	private static final float SHEATHED = 0.31f;
+
+	private static void draw( Hero hero, PointF a, float dir, float s ){ draw( hero, a, dir, s, 0 ); }
+
+	//wait: 칼집에 넣은 채 기다리는 시간
+	private static void draw( Hero hero, PointF a, float dir, float s, float wait ){
 		float sheath = -158 * s;
-		blade( image( hero ), a, dir, s, 0xB49CF8, k( 0, sheath, -3, 1 ), k( 0.045f, sheath, -4, 1 ), k( 0.046f, 66 * s, 2, 0 ), k( 0.075f, 70 * s, 2, 1 ), k( 0.21f, 72 * s, 2, 1 ), k( 0.31f, sheath, -3, 1 ), k( 0.35f, sheath, -5, 0 ) );
+		blade( image( hero ), a, dir, s, MOON, k( 0, sheath, -3, 1 ), k( wait + 0.045f, sheath, -4, 1 ), k( wait + 0.046f, 66 * s, 2, 0 ), k( wait + 0.075f, 70 * s, 2, 1 ), k( wait + 0.21f, 72 * s, 2, 1 ), k( wait + SHEATHED, sheath, -3, 1 ), k( wait + 0.35f, sheath, -5, 0 ) );
+		PointF h = hilt( a, dir );
+		new SheetFX( FxSheet.E_DRAW ).at( h ).delay( wait ).show();
+		new SheetFX( FxSheet.E_DRAW ).at( h ).delay( wait + SHEATHED ).show();
+	}
+
+	private static PointF hilt( PointF a, float dir ){
 		double r = Math.toRadians( dir + 180 );
-		float hx = a.x + (float) Math.cos( r ) * 4, hy = a.y + (float) Math.sin( r ) * 4 + 1;
-		new SheetFX( FxSheet.E_DRAW ).at( hx, hy ).show();
-		new SheetFX( FxSheet.E_DRAW ).at( hx, hy ).delay( 0.31f ).show();
+		return new PointF( a.x + (float) Math.cos( r ) * 4, a.y + (float) Math.sin( r ) * 4 + 1 );
+	}
+
+	//칼을 다 꽂는 소리와 함께
+	private static void click( PointF at, float when ){
+		new SheetFX( FxSheet.E_DRAW ).at( at ).delay( when ).then( when, new Callback() {
+			@Override
+			public void call(){ Sample.INSTANCE.play( Assets.Sounds.CLICK, 0.7f, 0.75f ); }
+		} ).show();
 	}
 
 	//일섬: 지나온 길에 남는 한 줄. 적마다의 자국은 칼을 꽂은 뒤에 벌어짐
@@ -279,14 +324,36 @@ public class SwordStyleFX {
 		if (foe != null && foe.parent != null) new SheetFX( FxSheet.E_LINES ).at( foe.center() ).turn( turn ).delay( delay ).show();
 	}
 
-	//허공 가르기: 허공째 갈라져 어둠이 벌어짐
-	public static void voidCut( Hero hero, CharSprite foe ){
+	// ── 무심의 일격 (12-29): 고요한 파문 → 붓 한 획이 적을 두르는 먹빛 원 → 단 한 줄 → 칼을 다 꽂는 순간 원이 둘로 어긋나 흩어짐
+	//원을 긋기 시작해서 휘두르는 동작에 들어가기까지
+	public static final float STILL = 0.14f;
+	private static SheetFX enso = null;
+
+	public static void still( Hero hero, CharSprite foe ){
 		if (!seen( hero.sprite, foe )) return;
 		PointF a = hero.sprite.center(), b = foe.center();
+		float dir = SheetFX.angle( a, b ), s = side( dir ), sheath = -158 * s;
+		new SheetFX( FxSheet.E_RIPPLE ).at( a.x, a.y + 6 ).lay();
+		blade( image( hero ), a, dir, s, MOON, k( 0, sheath, -2, 0 ), k( 0.10f, sheath, -3, 1 ), k( 0.42f, sheath, -3, 1 ), k( 0.43f, sheath, -3, 0 ) );
+		enso = new SheetFX( FxSheet.E_ENSO ).at( b ).flip( s < 0 ).hold( 0.5f );
+		enso.show();
+	}
+
+	public static void voidCut( Hero hero, CharSprite foe ){
+		PointF at = null;
+		if (enso != null){
+			if (enso.exists && enso.parent != null){
+				at = new PointF( enso.x + enso.width / 2f, enso.y + enso.height / 2f );
+				enso.killAndErase();
+			}
+			enso = null;
+		}
+		if (!seen( hero.sprite, foe )) return;
+		PointF a = hero.sprite.center(), b = at != null ? at : foe.center();
 		float dir = SheetFX.angle( a, b ), s = side( dir );
 		draw( hero, a, dir, s );
-		new SheetFX( FxSheet.E_ARCB ).at( a ).turn( dir, s < 0 ).delay( 0.045f ).show();
-		new SheetFX( FxSheet.E_VOID ).at( b ).turn( dir + 62 * s ).delay( 0.08f ).show();
+		click( hilt( a, dir ), SHEATHED );
+		new SheetFX( FxSheet.E_MUSHIN ).at( b ).flip( s < 0 ).show();
 	}
 
 	// ── 왕실 근위: 검을 높이 들어 예를 갖춘 뒤 무겁게 내려침
@@ -583,18 +650,55 @@ public class SwordStyleFX {
 		new SheetFX( FxSheet.S_CUT ).at( b ).turn( dir + 50 * s ).delay( 0.025f ).show();
 	}
 
-	//무월참: 뽑는 순간은 보이지 않고, 앞이 통째로 갈라진 자리만 늦게 벌어짐
-	public static void moonless( Hero hero, int cell, Iterable<Char> foes ){
+	// ── 무월참 (12-29): 달이 이지러지는 동안 앞이 밤에 잠기고, 달이 사라진 순간 검은 그믐달이 통째로 가름. 베인 자리는 늦게 벌어짐
+	public static final float MOONLESS = 0.40f, MOON_CUT = MOONLESS + 0.16f;
+
+	public static void moonless( Hero hero, int cell, Iterable<Integer> cells, Iterable<Char> foes ){
 		if (hero.sprite == null || !hero.sprite.visible) return;
-		PointF a = hero.sprite.center(), b = MageFX.middle( cell );
-		float dir = SheetFX.angle( a, b ), s = side( dir );
-		double r = Math.toRadians( dir );
-		draw( hero, a, dir, s );
-		PointF m = new PointF( a.x + (float) Math.cos( r ) * 34, a.y + (float) Math.sin( r ) * 34 );
-		new SheetFX( FxSheet.E_ARCB ).at( a ).turn( dir, s < 0 ).delay( 0.045f ).show();
-		new SheetFX( FxSheet.E_VOID ).at( m ).turn( dir + 90 ).delay( 0.08f ).show();
+		PointF a = hero.sprite.center();
+		float dir = SheetFX.angle( a, MageFX.middle( cell ) ), s = side( dir );
+		draw( hero, a, dir, s, MOONLESS - 0.04f );
+		new SheetFX( FxSheet.U_MOON ).at( a.x, a.y - 30 ).show();
+		for (int c : cells){
+			if (c == hero.pos || Dungeon.level.solid[c] || !Dungeon.level.heroFOV[c]) continue;
+			night( c, Dungeon.level.trueDistance( hero.pos, c ) );
+		}
+		new SheetFX( FxSheet.U_NIGHT ).at( a ).turn( dir ).delay( MOONLESS ).show();
 		int n = 0;
-		for (Char c : foes) if (c.sprite != null) opened( c.sprite, dir + 90 + (n % 2 == 0 ? 14 : -14), 0.2f + 0.03f * (n++ % 5) );
+		for (Char c : foes) if (c.sprite != null) opened( c.sprite, dir + 90 + (n % 2 == 0 ? 14 : -14), MOON_CUT - 0.03f + 0.03f * (n++ % 5) );
+	}
+
+	//밤에 잠긴 바닥 한 칸과 그 위의 별. 가까운 데부터 어두워지고, 갈린 뒤 가까운 데부터 걷힘
+	private static void night( int cell, float far ){
+		PointF p = MageFX.middle( cell );
+		GameScene.floorEffect( new Night( 0xFF0E0820, p.x - 8, p.y - 8, 16, 0.62f, far ) );
+		for (int i = Random.Int( 3 ); i > 0; i--)
+			GameScene.floorEffect( new Night( i == 2 ? 0xFFE8DCFF : 0xFF9C7CF0, p.x - 8 + Random.Int( 1, 15 ), p.y - 8 + Random.Int( 1, 15 ), 1, 0.9f, far ) );
+	}
+
+	private static class Night extends Image {
+		private final float deep, in, out;
+		private float time = 0;
+
+		Night( int color, float x, float y, float size, float deep, float far ){
+			super( TextureCache.createSolid( color ) );
+			this.deep = deep;
+			in = 0.05f * far;
+			out = MOONLESS + 0.10f + 0.05f * far;
+			origin.set( 0, 0 );
+			scale.set( size );
+			this.x = x;
+			this.y = y;
+			alpha( 0 );
+		}
+
+		@Override
+		public void update(){
+			super.update();
+			time += Game.elapsed;
+			if (time > out + 0.24f) killAndErase();
+			else alpha( deep * Math.max( 0, Math.min( 1f, (time - in) / 0.14f ) ) * (1f - Math.max( 0, time - out ) / 0.24f) );
+		}
 	}
 
 	//왕의 심판: 가까운 셋에게는 검이 내리꽂히고, 나머지는 문장이 박힘
@@ -608,67 +712,9 @@ public class SwordStyleFX {
 		}
 	}
 
-	//쌍룡 회천: 몸 둘레를 도는 두 무기
-	public static Orbit orbit( Hero hero ){
-		Orbit o = new Orbit( hero );
-		GameScene.effect( o.other );
-		GameScene.effect( o );
-		return o;
-	}
-
-	public static class Orbit extends ItemSprite {
-		private static final float SPIN = 330f, FAR = 27f;
-		private final Hero hero;
-		private final float base;
-		private Orbit other = null;
-		private float turn = 0, puff = 0, show = 0;
-		private boolean over = false;
-
-		private Orbit( Hero hero ){
-			this( hero, hero.belongings.weapon(), 0 );
-			KindOfWeapon w = hero.belongings.secondWep() != null ? hero.belongings.secondWep() : hero.belongings.weapon();
-			other = new Orbit( hero, w, 180 );
-		}
-
-		private Orbit( Hero hero, KindOfWeapon w, float base ){
-			super( w == null ? com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet.WEAPON_HOLDER : w.image(), null );
-			this.hero = hero;
-			this.base = base;
-			origin.set( width / 2f, height / 2f );
-			alpha( 0 );
-		}
-
-		public void stop(){
-			over = true;
-			if (other != null) other.over = true;
-		}
-
-		@Override
-		public void update(){
-			super.update();
-			if (hero.sprite == null || hero.sprite.parent == null){
-				killAndErase();
-				return;
-			}
-			show = Math.max( 0, Math.min( 1f, show + (over ? -4f : 4f) * Game.elapsed ) );
-			if (over && show <= 0){
-				killAndErase();
-				return;
-			}
-			alpha( show );
-			visible = hero.sprite.visible;
-			turn += SPIN * Game.elapsed;
-			angle += 900f * Game.elapsed;
-			double r = Math.toRadians( turn + base );
-			PointF c = hero.sprite.center();
-			x = c.x + (float) Math.cos( r ) * FAR - origin.x;
-			y = c.y + (float) Math.sin( r ) * FAR - origin.y;
-			puff -= Game.elapsed;
-			if (puff <= 0 && visible && !over){
-				puff = 0.06f;
-				new SheetFX( FxSheet.T_WHEEL ).at( x + origin.x, y + origin.y ).show();
-			}
-		}
+	//쌍룡 회천: 용의 송곳니가 맞물림 (휘감아 도는 두 용은 TwinDragons)
+	public static void fang( CharSprite foe ){
+		if (foe != null && foe.parent != null) new SheetFX( FxSheet.W_FANG ).at( foe.center() ).show();
 	}
 
 	//튕겨 낸 뒤의 되받아치기

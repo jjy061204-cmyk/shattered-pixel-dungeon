@@ -90,6 +90,17 @@ public class SheetFX extends Image {
 		return at( px, py );
 	}
 
+	//방향이 없는 그림을 좌우로 뒤집음
+	public SheetFX flip( boolean on ){
+		flipHorizontal = on;
+		set( 0 );
+		return at( px, py );
+	}
+
+	//마지막 장에서 멈춰 있음 (seconds가 지나면 사라짐)
+	private float hold = 0;
+	public SheetFX hold( float seconds ){ hold = seconds; return this; }
+
 	public SheetFX delay( float seconds ){ wait = seconds; return this; }
 	public SheetFX pace( float k ){ pace = k; return this; }
 	//흰 그림(오러)을 물들임
@@ -146,6 +157,7 @@ public class SheetFX extends Image {
 		int f = (int) (t / sheet.dur);
 		if (f < sheet.count) set( f );
 		else if (loop) set( f % sheet.count );
+		else if (t < sheet.count * sheet.dur + hold) set( sheet.count - 1 );
 		else {
 			visible = false;
 			if (then == null) killAndErase();

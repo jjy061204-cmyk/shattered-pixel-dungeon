@@ -41,6 +41,7 @@ import com.shatteredpixel.shatteredpixeldungeon.ui.AttackIndicator;
 import com.shatteredpixel.shatteredpixeldungeon.ui.QuickSlotButton;
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
 import com.watabou.noosa.audio.Sample;
+import com.watabou.noosa.tweeners.Delayer;
 import com.watabou.utils.Callback;
 import com.watabou.utils.PathFinder;
 import com.watabou.utils.PointF;
@@ -223,7 +224,19 @@ public enum SwordArt {
 				break;
 			}
 			case FLASH_CUT:   flash( hero, s, cell ); break;
-			case VOID_CUT:    swing( hero, s, foe, 2.5f, true, 1, new Hit(){ public void on( Char e ){ if (!e.isAlive()) s.gainMomentum( 3 ); } } ); break;
+			case VOID_CUT:
+				//한순간 고요해진 뒤에 벰
+				hero.busy();
+				hero.sprite.turnTo( hero.pos, foe.pos );
+				SwordStyleFX.still( hero, foe.sprite );
+				hero.sprite.parent.add( new Delayer( SwordStyleFX.STILL ){
+					@Override
+					protected void onComplete(){
+						super.onComplete();
+						swing( hero, s, foe, 2.5f, true, 1, new Hit(){ public void on( Char e ){ if (!e.isAlive()) s.gainMomentum( 3 ); } } );
+					}
+				} );
+				break;
 			case GUARD_OATH: {
 				int n = oath( hero );
 				Buff.affect( hero, Barrier.class ).incShield( n );

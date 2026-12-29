@@ -45,13 +45,58 @@ def install(fx):
     fx('e_line', 168, 168, 14, .03, 'moon', dirs=17)(e_line); fx('e_lines', 104, 104, 14, .03, 'moon', dirs=17)(lambda c, t, i: e_line(c, t, i, .58))
     @fx('e_draw', 40, 40, 7, .03, 'moon')
     def _(c, t, i): z = math.sin(math.pi * t); c.spark(0, 0, 17 * z, 1, .3 + t, .11); c.ring(4 + 9 * t, .7, .7 * (1 - t)); c.glow(0, 0, 14, .6 * z)
-    @fx('e_void', 216, 216, 16, .034, 'moon', .5, k=1.5, ss=2, dirs=17)
+    # ── 무심의 일격: 붓 한 획으로 그은 원(일원상) → 한 줄에 둘로 어긋남 (12-29, 사용자 요청: 특색 있게)
+    INK, WASH = (16, 9, 32), (104, 78, 172)
+    ink = lambda m, col, al: np.where(m[..., None], np.array(col + (int(255 * al),), np.uint8), np.zeros(4, np.uint8)).astype(np.uint8)
+    def rim(m): p = np.pad(m, 1); return (p[:-2, 1:-1] | p[2:, 1:-1] | p[1:-1, :-2] | p[1:-1, 2:]) & ~m
+    def enso(w, h, p):
+        """p(0~1)까지 그은 원. 먹이 듬뿍 묻어 시작해 끝에서 갈필로 갈라짐 → 도트 하나 = 칸 하나인 (먹, 옅은 먹) 판"""
+        Y, X = np.mgrid[0:h // 2, 0:w // 2]; u, v = X + .5 - w / 4, Y + .5 - h / 4; r = np.hypot(u, v) + 1e-3; q = ((np.arctan2(v, u) - D(118)) / TAU) % 1 / .955
+        R = 18.2 + 1.9 * q + .7 * np.sin(q * 9); wd = 2.1 + 1.5 * np.sin(np.pi * np.minimum(1, q * 1.5 + .12)) - 1.5 * q ** 3; d = np.abs(r - R); on = (q < p) & (q < 1)
+        wd = np.where(q < .05, wd * np.sqrt(np.clip(q / .05, .12, 1)), wd); s_ = (r - R) / np.maximum(wd, .6); hair = .5 + .5 * np.sin(s_ * 5.2 + 1.4 * np.sin(q * 11)); dry = (hair < np.clip((q - .42) * 1.5, 0, .7)) & (np.sin(q * 46 + s_ * 3) > -.35 - q * .5); m = on & (d < wd); return m & ~dry, m & dry
+    def brush(m, w, g=1., hi=1.):
+        """먹에 달빛 테두리: 왼쪽 위는 밝게, 아래는 옅게"""
+        o = over(ink(w & ~m, WASH, .5 * g), ink(m, INK, .93 * g)); e = rim(m | w); Y, X = np.mgrid[0:m.shape[0], 0:m.shape[1]]; up = (X - m.shape[1] / 2) + (Y - m.shape[0] / 2) * 1.4 < 0
+        return over(over(o, ink(e & ~up, hx(LAD['moon'][1]), .22 * g * hi)), ink(e & up, hx(LAD['moon'][3]), .6 * g * hi))
+    @fx('e_enso', 104, 104, 11, .03, 'moon', 0.)
     def _(c, t, i):
-        L = 102 * ease(t / .14); o = 13 * math.sin(math.pi * clamp((t - .2) / .8)) ** .55 if t > .2 else .8; f = 1 - clamp((t - .62) / .38)                         # 허공이 갈라져 어둠이 벌어짐
-        N = 22; X = np.linspace(-1, 1, N); J = lambda k, sg: sg * o * (1 - X[k] ** 2) ** .8 * (.72 + .5 * RA(k, 3 + sg)); up = [(X[k] * L, J(k, -1)) for k in range(N)]; dn = [(X[k] * L, J(k, 1)) for k in range(N)]
-        c.line(up, 3.4 * f + .3, .42 * f); c.line(dn, 3.4 * f + .3, .42 * f); c.line(up, 1.2, f ** .4); c.line(dn, 1.2, f ** .4); burst(c, clamp(t * 1.2 - .2), 14, 8, 44, 6, 1.6, .95 if t > .17 else 0, 21); [c.line([(x, -o), (x + 4, -o - 13 * RA(j, 1))], .8, .7 * f) for j, x in enumerate((-60, -28, 14, 50))]
-        if o < 2: return None
-        a = c.out('moon'); e = like(c); e.poly(up + dn[::-1], 1.); m = e.level() > .5; d = np.zeros_like(a); d[m] = (14, 6, 30, int(235 * f)); st = like(c); [st.spark(X[k] * L * .9, o * .5 * (RA(k, 9) - .5), 3, .95 * f) for k in range(2, N - 2, 3)]; return over(over(d, a), st.out('moon'))
+        p = 1.02 * ease((i + 1) / 10, 1.5); a = brush(*enso(c.w, c.h, p)); (i < 9) and c.spark(*pol(38 + 3.6 * p, D(118) + TAU * .955 * min(1, p)), 6, .95, t * 3); return over(a, c.out('moon'))
+    CUT_A = D(-34)
+    @fx('e_mushin', 200, 152, 22, .036, 'moon', .35)
+    def _(c, t, i):
+        H, W = c.h // 2, c.w // 2; m, w = enso(c.w, c.h, 1.02); Y, X = np.mgrid[0:H, 0:W]; u, v = X + .5 - W / 2, Y + .5 - H / 2; k, z = math.cos(CUT_A), math.sin(CUT_A); up = -u * z + v * k < 0
+        g = ease((t - .39) / .5, 2.8); mm, ww = np.zeros_like(m), np.zeros_like(w); fall = clamp((t - .62) / .36); die = NZ[(Y * 9) % 256, (X * 9) % 256] < fall * 1.05                      # 한 줄이 먼저 지나가고, 칼을 다 꽂은 순간(t=.39)에야 두 쪽이 줄을 따라 미끄러짐
+        for half, sg in ((up, 1), (~up, -1)):
+            dx, dy = int(round(sg * (9. * g * k + 1.8 * g * z))), int(round(sg * (9. * g * z - 1.8 * g * k)))
+            for src, dst in ((m & half, mm), (w & half, ww)): ys, xs = np.nonzero(src); ys, xs = ys + dy, xs + dx; o = (ys >= 0) & (ys < H) & (xs >= 0) & (xs < W); dst[ys[o], xs[o]] = True
+        a = brush(mm, ww, 1. - .3 * fall, 1 - .7 * fall); a[die] = 0; T = lambda s_, n_: (s_ * k - n_ * z, s_ * z + n_ * k)
+        e = like(c); L = 88 * ease((i + 1) / 2.4); b = 88 * clamp((t - .30) / .32) ** 1.3; f = 1 - clamp((t - .12) / .42); e.poly([T(-L + 2 * b, 0), T(b, 2.9 * f), T(L, 0), T(b, -2.9 * f)], .7 * f ** .4); (b < 80) and e.line([T(-L + 2 * b, 0), T(L, 0)], 1.1, f ** .25); (t < .24) and e.spark(*T(L * .5, 0), 15 * (1 - t / .24), 1, CUT_A)
+        dr = np.zeros_like(m)                                                                              # 줄을 따라 튀는 먹 방울
+        for j in range(12):
+            sg = 1 if j % 2 else -1; q = clamp((t - .38 - .008 * j) / .5)
+            if 0 < q < 1: x, y = T(sg * (16 + (46 + 30 * RA(j, 61)) * ease(q, 2.2)), (RA(j, 62) - .5) * 26 * (.4 + q)); y += 20 * q * q; r_ = (2.1 if j % 3 == 0 else 1.2) * (1 - q) ** .5; dr |= (u - x / 2) ** 2 + (v - y / 2) ** 2 < r_ * r_
+        lo = np.roll(dr, 1, 0) & dr; return over(over(over(a, ink(dr, WASH, .9)), ink(lo, INK, .95)), e.out('moon'))
+    # 발밑의 잔잔한 파문
+    @fx('e_ripple', 116, 52, 15, .04, 'moon', .3)
+    def _(c, t, i): c.at(0, 0, 0, 1, .42); [c.ring(6 + 48 * ease(clamp(t * 1.25 - .22 * j), 1.6), 1., .62 * (1 - clamp(t * 1.25 - .22 * j)) ** .8) for j in (0, 1) if t * 1.25 > .22 * j]
+    # ── 무월참: 이지러져 사라지는 달
+    @fx('u_moon', 76, 76, 15, .028, 'luna', 0.)
+    def _(c, t, i):
+        Y, X = np.mgrid[0:c.h // 2, 0:c.w // 2]; u, v = X + .5 - c.w / 4, Y + .5 - c.h / 4; r = np.hypot(u, v); R = 13.4; g = clamp(t / .16); f = 1 - clamp((t - .84) / .16); o = np.zeros((c.h // 2, c.w // 2, 4), np.uint8); disc = r < R
+        ph = 1 - 2 * clamp((t - .14) / .62) ** 1.15; edge = ph * np.sqrt(np.maximum(0, R * R - v * v)); lit = disc & (u < edge)                                                             # 오른쪽부터 어두워짐
+        sea = ((u + 4) ** 2 + (v + 3) ** 2 < 13) | ((u - 3) ** 2 + (v - 4) ** 2 < 9) | ((u + 5) ** 2 + (v - 5) ** 2 < 4) | ((u - 5) ** 2 + (v + 5) ** 2 < 5); L = LAD['luna']; o = over(o, ink(disc, INK, .86 * g * f)); o = over(o, ink(lit, (222, 220, 236), .95 * g * f)); o = over(o, ink(lit & sea, (186, 184, 214), .95 * g * f)); o = over(o, ink(lit & (r > R - 1.3) & (u + v < 0), hx(L[5]), .95 * g * f)); o = over(o, ink(lit & (u > edge - 1.6) & (ph < .96), (142, 130, 190), .95 * g * f))
+        o = over(o, ink(rim(disc), hx(LAD['moon'][2 if t < .76 else 4]), (.45 if t < .76 else .85) * g * f)); (t < .7) and c.glow(0, 0, 37, .8 * g * (1 - t / .7), .9); return over(c.out('luna'), o)
+    # 앞의 네 칸을 가르는 검은 그믐달 (120도, 영웅이 (ox, oy))
+    @fx('u_night', 288, 288, 13, .036, 'moon', .3, ox=134, oy=134, ss=2, dirs=9)
+    def _(c, t, i):
+        u, w = c.grid(); r = np.hypot(u, w) + 1e-3; a = np.arctan2(w, u); h = ease((i + 1) / 3.2, 1.5); q = clamp((t - .30) / .70); A = D(62); s = -A + 2 * A * h; b = -A + 2 * A * .9 * q ** 1.7; k = np.clip((a - b) / max(.05, s - b), 0, 1); on = (a > b) & (a < s)
+        R1 = 142.; th = 74 * np.sin(np.pi * np.clip(k ** .8 * .97 + .015, 0, 1)) ** 1.15 * (1 - q) ** .85; n = nz(a * .9 + .1, r / 120 - t * .35); body = on & (r < R1) & (r > R1 - th * (.86 + .26 * n)); c.field(body * .9); m = c.level() > .5
+        e = like(c); O = lambda d_, a0, a1, w_, b_: e.ring(R1 - d_, w_, b_, a0, a1); (s - b > .06) and (O(0, b, s, 3.6 * (1 - q) + .5, (1 - q) ** .35), O(-7, b + .12, s - .1, .8, .55 * (1 - q)))
+        [e.ring(rr, .9, .62 * (1 - q) ** .7, -A * .86 + 2 * A * .86 * clamp(q * 1.5), -A * .86 + 2 * A * .86 * ease((i + 1 - j) / 3.4, 1.5)) for j, rr in ((0, 92), (1, 58), (2, 30)) if i + 1 > j]          # 안쪽까지 갈랐다는 가는 줄 셋
+        for j in range(11):                                                                                 # 검은 달 속의 별
+            aa = -A * .86 + 2 * A * .86 * (j + .5 * RA(j, 71)) / 11; kk = (aa - b) / max(.05, s - b)
+            if .08 < kk < .92 and (s - b) > .1: e.spark(*pol(R1 - 10 - 40 * RA(j, 72) * math.sin(math.pi * kk) * (1 - q), aa), 4.4 if (i + j) % 4 else 6.4, .95 * (1 - q) ** .4)
+        (i < 3) and e.spark(R1 * math.cos(s), R1 * math.sin(s), 18, 1, s); return over(over(ink(m, INK, .88 * (1 - .45 * q)), ink(rim(m), hx(LAD['moon'][0]), .4 * (1 - q))), e.out('moon'))
     # ── 왕실 근위: 무거운 금빛 큰 획, 문장이 박힘
     def r_arc(c, t, i, z=1.):
         c.at(0, 0, 0, z); h, q, s = sweep(c, t, D(-118), D(46), 52, 21, .34, .8); c.moon(58, 3.6 * (1 - q), D(-112) + .5 * q, s - .1, .85 * (1 - q) ** .5); c.moon(33, 3.4 * (1 - q), D(-104) + .6 * q, s - .16, .6 * (1 - q) ** .5); (t < .45) and c.spark(53 * math.cos(s), 53 * math.sin(s), 12, 1, s)
