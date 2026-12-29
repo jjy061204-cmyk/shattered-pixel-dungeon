@@ -74,6 +74,7 @@ public abstract class ClericSpell {
 	}
 
 	public void onSpellCast(HolyTome tome, Hero hero){
+		com.shatteredpixel.shatteredpixeldungeon.actors.mobs.LibraryMobs.noise( hero.pos, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.LibraryMobs.LOUD );   //모드: 도서관의 사서
 		Invisibility.dispel();
 		if (hero.hasTalent(Talent.SATIATED_SPELLS) && hero.buff(Talent.SatiatedSpellsTracker.class) != null){
 			int amount = 1 + 2*hero.pointsInTalent(Talent.SATIATED_SPELLS);

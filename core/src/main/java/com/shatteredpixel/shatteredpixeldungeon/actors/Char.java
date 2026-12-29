@@ -522,6 +522,9 @@ public abstract class Char extends Actor {
 					effectiveDamage = enemy.buff(Viscosity.ViscosityTracker.class).deferDamage(effectiveDamage);
 					enemy.buff(Viscosity.ViscosityTracker.class).detach();
 				}
+				//모드: 수복·응보의 상형문자
+				com.shatteredpixel.shatteredpixeldungeon.items.armor.glyphs.Mending.afterArmor( enemy, effectiveDamage );
+				com.shatteredpixel.shatteredpixeldungeon.items.armor.glyphs.Retribution.afterArmor( enemy, effectiveDamage );
 
 				//vulnerable specifically applies after armor reductions
 				if (enemy.buff(Vulnerable.class) != null) {
@@ -529,6 +532,7 @@ public abstract class Char extends Actor {
 				}
 
 				effectiveDamage = attackProc(enemy, effectiveDamage);
+				effectiveDamage = com.shatteredpixel.shatteredpixeldungeon.items.armor.glyphs.Retribution.release( this, enemy, effectiveDamage );
 				//모드: 테이머 동료의 기술 (물어뜯기·가시 갑피 등)
 				effectiveDamage = com.shatteredpixel.shatteredpixeldungeon.actors.mobs.TamerPartner.afterAttack( this, enemy, effectiveDamage );
 				//모드: 깨어진 이차원 몹이 맞혔을 때의 능력

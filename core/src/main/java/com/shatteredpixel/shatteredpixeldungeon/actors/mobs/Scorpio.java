@@ -78,11 +78,14 @@ public class Scorpio extends Mob {
 				&& (super.canAttack(enemy) || new Ballistica( pos, enemy.pos, Ballistica.PROJECTILE).collisionPos == enemy.pos);
 	}
 	
+	//모드: 불구 대신 다른 효과를 쓰는 변종 (거대한 도서관의 해골 필경사)
+	protected boolean cripples(){ return true; }
+
 	@Override
 	public int attackProc( Char enemy, int damage ) {
 		damage = super.attackProc( enemy, damage );
 		boolean mild = InvertedDungeon.mild( this );
-		if (Random.Int( mild ? 4 : 2 ) == 0) {
+		if (cripples() && Random.Int( mild ? 4 : 2 ) == 0) {
 			Buff.prolong( enemy, Cripple.class, mild ? 3f : Cripple.DURATION );
 		}
 		

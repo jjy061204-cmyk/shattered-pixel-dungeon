@@ -42,6 +42,16 @@ public class MovieClip extends Image {
 		super( tx );
 	}
 	
+	//모드: 움직이던 중에 그림 파일만 바꾸면 그림 칸이 전체로 되돌아가, 다음 장이 나올 때까지 폭이 크게 잡힘
+	// (다른 그림 클래스를 물려받아 texture()만 바꾼 몹의 정보 창에서 이름과 체력 막대가 창 밖으로 밀려났음)
+	@Override
+	public void texture( Object tx ) {
+		super.texture( tx );
+		if (curAnim != null && curAnim.frames != null && curFrame < curAnim.frames.length) {
+			frame( curAnim.frames[curFrame] );
+		}
+	}
+
 	@Override
 	public void update() {
 		super.update();

@@ -86,6 +86,11 @@ public class DemonSpawner extends Mob {
 		return new RipperDemon();
 	}
 
+	//모드: 나올 자리 (거대한 도서관의 좀먹은 서가는 영웅 가까운 서가에서)
+	protected int spawnCell( ArrayList<Integer> around ){
+		return Random.element( around );
+	}
+
 	protected float spawnCooldown = 0;
 
 	//모드: 뒤집힌 던전의 지옥은 첫 구간이라 들어서자마자 덤비지 않게 (DemonSpawnerRoom)
@@ -125,13 +130,13 @@ public class DemonSpawner extends Mob {
 			if (!candidates.isEmpty()) {
 				Mob spawn = newSpawn();
 
-				spawn.pos = Random.element( candidates );
+				spawn.pos = spawnCell( candidates );
 				spawn.state = spawn.HUNTING;
 
 				GameScene.add( spawn, 1 );
 				Dungeon.level.occupyCell(spawn);
 
-				if (sprite.visible) {
+				if (sprite.visible && Dungeon.level.adjacent( pos, spawn.pos )) {
 					Actor.add(new Pushing(spawn, pos, spawn.pos));
 				}
 

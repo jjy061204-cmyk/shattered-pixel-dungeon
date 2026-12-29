@@ -194,6 +194,7 @@ public abstract class Scroll extends Item {
 	public abstract void doRead();
 
 	public void readAnimation() {
+		com.shatteredpixel.shatteredpixeldungeon.actors.mobs.LibraryMobs.noise( curUser.pos, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.LibraryMobs.LOUD );   //모드: 도서관에서 소리 내어 읽음
 		Invisibility.dispel();
 		curUser.spend( TIME_TO_READ );
 		curUser.busy();

@@ -113,6 +113,7 @@ public class DangerIndicator extends Tag {
 		if (Dungeon.hero.visibleEnemies() > 0) {
 
 			Mob target = Dungeon.hero.visibleEnemy(++enemyIndex);
+			if (target == null) return;
 
 			QuickSlotButton.target(target);
 			if (Dungeon.hero.canAttack(target)) AttackIndicator.target(target);

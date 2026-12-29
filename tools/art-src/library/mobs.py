@@ -101,7 +101,7 @@ def boss():
     return sheet(f, 24 * 25, 24, 25)
 
 # ───────── 잠식된 사서 14x16 (서큐버스 자리): 0-2 대기 3-8 걷기 9-11 공격 12-14 쓰러짐 ─────────
-LH = ['..aggg...', '.agGGGg..', '.agGllGg.', '.agkkkkg.', '.agkRkRk.', '.vgkkkkk.', '..vakkk..']
+LH = ['..aggg...', '.agGGGg..', '.agGllGg.', '.agkkkkg.', '.agqQQqQ.', '.vgkjkkj.', '..vakkj..']
 LB = ['.vgGGGg..', 'vVgGyGGg.', '.vgGyGGg.', 'vVzyyyYz.', '.vagGyGg.', '.vagGyGGg']
 LF = [['.vagGyGGg', 'v.aa.agg.'], ['.vaggGGg.', '...aa.gg.'], ['.vagGGGgg', '.v.aagg..']]
 LARM = ['CQc', 'CQc', 'ccc']
@@ -120,8 +120,9 @@ def librarian():
 G_OPEN = ['C..............C', 'CC............CC', 'CQQq........qQQC', 'CQqQQq....qQQqQC', 'CQQQqQQcCQQqQQQC', 'CQqQQQQcCQQQQqQC', 'CQQQqQQcCQQqQQQC', 'CCqQQQQcCQQQQqCC', '.cCCqQQcCQQqCCc.', '...cCCCCCCCCc...', '.....cccccc.....']
 G_MID = ['CC............CC', 'CQQC........CQQC', 'CQqQC......CQqQC', 'CQQQQC....CQQQQC', 'CQqQQQc..CQQQqQC', 'CQQqQQQccQQQqQQC', '.CQQQqQcCQqQQQC.', '.cCQqQQcCQQqQCc.', '..cCCQQcCQQCCc..', '....cCCCCCCc....', '......cccc......']
 G_SHUT = ['....CC....CC....', '...CQQC..CQQC...', '...CQqC..CqQC...', '...CQQQC.CQQC...', '...CQqQC.QQqC...', '...CQQqCCqQQC...', '...CQqQcCQqQC...', '...cQQQcCQQQc...', '....CCQcCQCC....', '....cCCCCCCc....', '......cccc......']
-EYE = ['.vVVv.', 'vUXXUv', 'vXRkXv', 'vUXXUv', '.vVVv.']
-EYE_LIT = ['.uUUu.', 'uXNNXu', 'uNRRNu', 'uXNNXu', '.uUUu.']
+EYE = ['.IjjI.', 'IMXXMI', 'IXmkXI', 'IMXXMI', '.IjjI.']                          # 설명대로 푸른 눈 (12-29)
+EYE_LIT = ['.MNNM.', 'MNNNNM', 'MNmmNM', 'MNNNNM', '.MNNM.']
+G_CLOSED = ['..cCCCCCCCCCc...', '..CyCCCCCCCyCQ..', '..CCCCjIICCCCQ..', '..CCCjIIIICCCq..', '..CCCIkkkkICCQ..', '..CCCjIIIICCCQ..', '..CCCCjIICCCCq..', '..CCCCCCCCCCCQ..', '..CyCCCCCCCyCQ..', '..cCCCCCCCCCcQ..', '...qQQqQQQqQQ...']   # 책을 덮음
 RIB = ['y', 'Y', 'y', 'z']
 def grim(g, y, eye=EYE, ex=0, rib=0):
     c = Cell(16, 18); c.put(RIB, 8 + rib, y + 11); c.put(g, 0, y)
@@ -131,8 +132,9 @@ def grimoire():
     f = [grim(G_OPEN, 3), grim(G_MID, 2, ex=1), grim(G_OPEN, 2, ex=1, rib=-1), grim(G_OPEN, 2, EYE_LIT), grim(G_MID, 1, EYE_LIT, rib=-1), grim(G_MID, 2, ex=1), grim(G_SHUT, 1, None, rib=-1)]
     for k in range(3):
         c = Cell(16, 18); c.put([G_OPEN, G_MID, G_OPEN][k][k * 3:], 0, 6 + k * 3)
-        if k == 0: c.put(['.vVVv.', 'vVrrVv', '.vVVv.'], 5, 10)
+        if k == 0: c.put(['.IjjI.', 'IjmmjI', '.IjjI.'], 5, 10)
         f.append(c)
+    f += [grim(G_CLOSED, 4, None), grim(G_CLOSED, 3, None, rib=-1)]                                                                                                            # 10-11 덮은 책
     return sheet(f, 256, 32, 16)
 
 # ───────── 해골 필경사 (전갈 자리): 원작 해골 도트에 잉크가 밴 뼈와 깃펜 ─────────

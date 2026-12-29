@@ -17,6 +17,12 @@ package com.shatteredpixel.shatteredpixeldungeon.levels;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Challenges;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
+import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
+import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.LibraryMobs;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
+import com.shatteredpixel.shatteredpixeldungeon.effects.CellEmitter;
+import com.shatteredpixel.shatteredpixeldungeon.effects.Speck;
 import com.shatteredpixel.shatteredpixeldungeon.effects.particles.ElmoParticle;
 import com.shatteredpixel.shatteredpixeldungeon.levels.painters.Painter;
 import com.shatteredpixel.shatteredpixeldungeon.levels.painters.RegularPainter;
@@ -45,12 +51,16 @@ import com.shatteredpixel.shatteredpixeldungeon.levels.traps.SummoningTrap;
 import com.shatteredpixel.shatteredpixeldungeon.levels.traps.WarpingTrap;
 import com.shatteredpixel.shatteredpixeldungeon.levels.traps.WeakeningTrap;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
+import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
+import com.shatteredpixel.shatteredpixeldungeon.sprites.LibrarySprites;
 import com.shatteredpixel.shatteredpixeldungeon.tiles.CustomTilemap;
 import com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonTilemap;
+import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
 import com.watabou.noosa.Group;
 import com.watabou.noosa.Halo;
 import com.watabou.noosa.Image;
 import com.watabou.noosa.Tilemap;
+import com.watabou.noosa.audio.Sample;
 import com.watabou.noosa.particles.Emitter;
 import com.watabou.utils.Bundle;
 import com.watabou.utils.PathFinder;
@@ -71,7 +81,7 @@ public class LibraryLevel extends HallsLevel implements FireBan {
 	}
 
 	//덧그림 번호 (library_props.png의 칸 차례)
-	public static final int LAMP = 0, SIGN = 1, LADDER = 2, TENDRIL = 3, PILE = 7;
+	public static final int LAMP = 0, SIGN = 1, LADDER = 2, TENDRIL = 3, PILE = 7, LURK = 8;
 
 	public int[] props = new int[0];   //칸마다 덧그림 번호 (없으면 -1)
 
@@ -255,6 +265,88 @@ public class LibraryLevel extends HallsLevel implements FireBan {
 		}
 	}
 
+	// ───── 몹 자리 ─────
+
+	//바로 앞이 빈 바닥인 책장 (방 안의 것만, 입구와 문 곁은 빼고)
+	private ArrayList<Integer> frontShelves(){
+		ArrayList<Integer> out = new ArrayList<>();
+		int in = entrance(), w = width();
+		for (Room r : rooms){
+			if (!(r instanceof StandardRoom)) continue;
+			for (int y = r.top + 1; y < r.bottom - 1; y++) for (int x = r.left + 1; x < r.right; x++){
+				int c = x + y * w, f = c + w;
+				if (map[c] != Terrain.BOOKSHELF || !passable[f] || avoid[f] || door( map[f] ) || traps.get( f ) != null || in >= 0 && distance( f, in ) <= 8) continue;
+				boolean near = false;
+				for (int n : PathFinder.NEIGHBOURS8) if (door( map[f + n] )) near = true;
+				if (!near) out.add( c );
+			}
+		}
+		Random.shuffle( out );
+		return out;
+	}
+
+	@Override
+	protected void createMobs() {
+		super.createMobs();
+		ArrayList<Integer> shelves = frontShelves();
+		ArrayList<Integer> taken = new ArrayList<>();
+		//마도서는 자기가 꽂혀 있던 서가 앞에 (서로 다섯 칸 넘게 떨어져서)
+		for (Mob m : mobs){
+			if (!(m instanceof LibraryMobs.Grimoire)) continue;
+			for (int c : shelves){
+				boolean far = true;
+				for (int t : taken) if (distance( t, c ) <= 5) far = false;
+				Mob there = findMob( c + width() );
+				if (!far || there != null && there != m || Char.hasProp( m, Char.Property.LARGE ) && !openSpace[c + width()]) continue;
+				m.pos = c + width();
+				((LibraryMobs.Grimoire) m).settle( m.pos, c );
+				taken.add( c );
+				break;
+			}
+		}
+		//22층부터 셋에 한 층은 책장 하나가 거니는 서가 (발이 살짝 보임)
+		if (Dungeon.depth >= 22 && Random.Int( 3 ) == 0){
+			for (int c : shelves){
+				boolean far = true;
+				for (int t : taken) if (distance( t, c ) <= 2) far = false;
+				if (!far || props[c] == SIGN) continue;
+				props[c] = LURK;
+				break;
+			}
+		}
+	}
+
+	@Override
+	public void occupyCell( Char ch ) {
+		super.occupyCell( ch );
+		if (ch == Dungeon.hero && Dungeon.level == this && ch.sprite != null && ch.sprite.parent != null) stir( ch.pos );
+	}
+
+	//숨어 있던 서가가 곁을 지나는 영웅에게 다리를 펴고 일어남
+	private void stir( int cell ){
+		for (int n : PathFinder.NEIGHBOURS8){
+			int c = cell + n;
+			if (c < 0 || c >= props.length || props[c] != LURK) continue;
+			if (map[c] != Terrain.BOOKSHELF || Actor.findChar( c ) != null) continue;
+			set( c, Terrain.EMPTY );
+			GameScene.updateMap( c );   //삐져나온 발 그림도 이때 함께 지워지므로 표시는 그 뒤에 거둠
+			props[c] = -1;
+			LibraryMobs.WalkingShelf w = new LibraryMobs.WalkingShelf();
+			w.pos = c;
+			w.state = w.HUNTING;
+			GameScene.add( w, 1f );
+			w.aggro( Dungeon.hero );
+			if (w.sprite != null) w.sprite.turnTo( c, cell );
+			LibrarySprites.pages( c, 8 );
+			CellEmitter.get( c ).burst( Speck.factory( Speck.DUST ), 6 );
+			Sample.INSTANCE.play( Assets.Sounds.MIMIC, 1f, 0.7f );
+			GLog.n( Messages.get( LibraryLevel.class, "lurk_wake" ) );
+			Dungeon.observe();
+			Dungeon.hero.interrupt();
+			return;
+		}
+	}
+
 	@Override
 	public void create() {
 		super.create();
@@ -297,7 +389,7 @@ public class LibraryLevel extends HallsLevel implements FireBan {
 			int p = propAt( i );
 			if (p < 0) return -1;
 			int t = Dungeon.level.map[i];
-			if (p == LADDER) return t == Terrain.BOOKSHELF ? p : -1;
+			if (p == LADDER || p == LURK) return t == Terrain.BOOKSHELF ? p : -1;
 			if (p == LAMP || p == SIGN) return t == Terrain.WALL ? p : -1;
 			return (Terrain.flags[t] & Terrain.PASSABLE) != 0 && t != Terrain.WATER && t != Terrain.HIGH_GRASS && t != Terrain.FURROWED_GRASS ? p : -1;
 		}
@@ -323,7 +415,7 @@ public class LibraryLevel extends HallsLevel implements FireBan {
 
 		private String key( int i ){
 			int p = shown( i );
-			return p == SIGN ? "sign" : p == LAMP ? "lamp" : p == PILE ? "pile" : p == LADDER ? "ladder" : p >= TENDRIL ? "tendril" : null;
+			return p == SIGN ? "sign" : p == LAMP ? "lamp" : p == PILE ? "pile" : p == LADDER ? "ladder" : p == LURK ? "lurk" : p >= TENDRIL ? "tendril" : null;
 		}
 
 		@Override

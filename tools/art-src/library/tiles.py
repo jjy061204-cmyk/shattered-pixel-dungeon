@@ -31,6 +31,8 @@ def px(c, cell):
         return grad(INK, .95 if s > .6 and v > .4 else L * 3) + (a,)                                 # 불씨 → 잉크 얼룩
     if .42 < h < .56 and (s > .45 or (s > .12 and L > .45 and col in (3, 5, 11, 12, 13, 14, 15))): return c                                                          # 수정 문·자물쇠
     if h < .20 and s > .72 and (v > .55 or v > .3 and (row, col) == (7, 0)) and row in (1, 3, 7): return grad(BRASS, L * 1.25) + (a,)     # 금장식
+    door = row == 3 and col in (8, 9, 10) or row == 7 and col in (0, 2) or row == 13 and 4 <= col <= 11 or row == 14 and col in (0, 3, 4)
+    if door and s < .20 and .10 < v < .345 and h < .14: return grad(OAK, .10 + (L - .10) * 2.7) + (a,)   # 문짝: 벽과 갈라 보이게 짙은 참나무 (12-29)
     rug = (row == 0 and col in (4, 10)) or (row == 1 and col == 10)
     if h < .13 and s > .60 and v > .45 and L < .55 and (rug or row in (4, 7, 8)): return grad(BRASS, L * 1.9) + (a,)
     if (rug or (row in (4, 7, 8) and h < .10 and s > .35 and L < .30)) and not (row == 4 and col == 1) and not (row == 7 and col == 9) : return grad(RUG, .06 + L * 1.7) + (a,)

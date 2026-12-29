@@ -1988,6 +1988,7 @@ public abstract class Mob extends Char {
 				}
 
 				level.mobs.add(ally);
+				ally.clearEnemy();   //모드: 두고 온 층의 적을 붙들고 있지 않게
 				ally.state = ally.WANDERING;
 				
 				if (!candidatePositions.isEmpty()){

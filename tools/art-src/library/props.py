@@ -1,5 +1,5 @@
-# 거대한 도서관의 덧그림(12-29): environment/custom_tiles/library_props.png 128x16
-#  0 푸른 마력등 1 '관내 화기엄금' 놋쇠 팻말 2 사다리 3~6 번져 나온 잠식(검보라 실핏줄) 7 책 더미
+# 거대한 도서관의 덧그림(12-29): environment/custom_tiles/library_props.png 144x16
+#  0 푸른 마력등 1 '관내 화기엄금' 놋쇠 팻말 2 사다리 3~6 번져 나온 잠식(검보라 실핏줄) 7 책 더미 8 책장 밑으로 삐져나온 발 (숨어 있는 거니는 서가)
 #  effects/library_shelf.png 16x24 — 레일을 타고 미끄러지는 책장 한 칸 (타일 시트의 책장 앞면 + 윗면)
 # python3 props.py [확인.png]
 import os, sys, random
@@ -30,12 +30,13 @@ def cell(rows):
         for x, ch in enumerate(r):
             if ch in P: p[x, y] = P[ch] + (255,)
     return im
-s = Image.new('RGBA', (128, 16))
+LURK = ['................'] * 13 + ['...OO......OO...', '..oOoO....OoOo..', '..h.h......h.h..']
+s = Image.new('RGBA', (144, 16))
 for i, g in enumerate(G): s.paste(cell(g), (16 * i, 0))
 for i in range(4): s.paste(tendril(11 + i), (16 * (3 + i), 0))
-s.paste(cell(PILE), (112, 0)); s.save(E + 'environment/custom_tiles/library_props.png')
+s.paste(cell(PILE), (112, 0)); s.paste(cell(LURK), (128, 0)); s.save(E + 'environment/custom_tiles/library_props.png')
 t = Image.open(E + 'environment/tiles_library.png').convert('RGBA'); shelf = Image.new('RGBA', (16, 24))
 top = t.crop((13 * 16, 5 * 16, 14 * 16, 5 * 16 + 4)).resize((16, 10), 0); shelf.paste(top, (0, 0)); shelf.paste(t.crop((13 * 16, 5 * 16, 14 * 16, 6 * 16)), (0, 8)); shelf.save(E + 'effects/library_shelf.png')
 for a in sys.argv[1:]:
     if a.endswith('.png'):
-        o = Image.new('RGBA', (1280, 460), (92, 100, 122, 255)); o.alpha_composite(s.resize((1280, 160), 0), (0, 0)); o.alpha_composite(shelf.resize((160, 240), 0), (10, 190)); o.save(a)
+        o = Image.new('RGBA', (1280, 460), (92, 100, 122, 255)); o.alpha_composite(s.crop((0, 0, 128, 16)).resize((1280, 160), 0), (0, 0)); o.alpha_composite(shelf.resize((160, 240), 0), (10, 190)); o.save(a)

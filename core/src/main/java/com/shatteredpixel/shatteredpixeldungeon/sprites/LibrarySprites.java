@@ -13,11 +13,15 @@ package com.shatteredpixel.shatteredpixeldungeon.sprites;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.LibraryMobs;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Beam;
 import com.shatteredpixel.shatteredpixeldungeon.effects.CellEmitter;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Speck;
 import com.shatteredpixel.shatteredpixeldungeon.effects.particles.ShadowParticle;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
+import com.shatteredpixel.shatteredpixeldungeon.levels.LibraryLevel;
+import com.shatteredpixel.shatteredpixeldungeon.levels.Terrain;
+import com.watabou.noosa.Game;
 import com.watabou.noosa.TextureFilm;
 import com.watabou.noosa.audio.Sample;
 import com.watabou.noosa.particles.Emitter;
@@ -88,9 +92,49 @@ public class LibrarySprites {
 
 	//살아 있는 마도서: 눈과 같은 칸 배치, 푸른 룬 광선
 	public static class Grimoire extends EyeSprite {
+
+		private Animation closed, turning;
+
 		public Grimoire(){
 			super();
 			texture( Assets.Sprites.LIB_GRIMOIRE );
+			TextureFilm frames = new TextureFilm( texture, 16, 18 );
+
+			closed = new Animation( 2, true );
+			closed.frames( frames, 10, 10, 11 );
+
+			turning = new Animation( 10, false );
+			turning.frames( frames, 6, 5, 3, 4, 3, 4, 3, 4 );
+		}
+
+		//쪽을 넘겨 마법을 펼침
+		public void turnPage( int cell ){
+			turnTo( ch.pos, cell );
+			play( turning );
+			if (visible) Sample.INSTANCE.play( Assets.Sounds.READ, 1f, 1.1f );
+		}
+
+		@Override
+		public void onComplete( Animation anim ) {
+			super.onComplete( anim );
+			if (anim == turning) idle();
+		}
+
+		private float glint = 0;
+
+		@Override
+		public void update() {
+			super.update();
+			if (!(ch instanceof LibraryMobs.Grimoire) || !alive) return;
+			LibraryMobs.Grimoire g = (LibraryMobs.Grimoire) ch;
+			//닿지 않는 적을 만나면 책을 덮음
+			if (g.closed && (curAnim == idle || curAnim == run)) play( closed );
+			else if (!g.closed && curAnim == closed) idle();
+			//꽂혀 있던 책장이 푸르게 반짝임
+			if (visible && g.bound() && g.shelf() >= 0 && (glint -= Game.elapsed) <= 0){
+				glint = Random.Float( 0.5f, 0.9f );
+				if (g.shelf() < Dungeon.level.length() && Dungeon.level.heroFOV[g.shelf()] && Dungeon.level.map[g.shelf()] == Terrain.BOOKSHELF) CellEmitter.get( g.shelf() ).burst( LibraryLevel.BlueFlame.MOTE, 1 );
+			}
 		}
 
 		@Override
@@ -214,6 +258,8 @@ public class LibrarySprites {
 
 	//거니는 서가: 다리가 돋은 책장
 	public static class WalkingShelf extends MobSprite {
+		private Animation braced, slamming;
+
 		public WalkingShelf(){
 			super();
 			texture( Assets.Sprites.LIB_WALKER );
@@ -228,10 +274,28 @@ public class LibrarySprites {
 			attack = new Animation( 9, false );
 			attack.frames( frames, 7, 8, 9 );
 
+			braced = new Animation( 1, true );
+			braced.frames( frames, 7 );
+
+			//평타 동작을 그대로 쓰면 끝날 때 진짜 평타가 나가므로 따로 둠
+			slamming = attack.clone();
+
 			die = new Animation( 8, false );
 			die.frames( frames, 10, 11, 12, 13 );
 
 			play( idle );
+		}
+
+		//두 팔을 치켜들고 넘어질 자세
+		public void brace(){ play( braced ); }
+
+		//넘어지며 덮침
+		public void slam(){ play( slamming ); }
+
+		@Override
+		public void onComplete( Animation anim ) {
+			super.onComplete( anim );
+			if (anim == slamming) idle();
 		}
 
 		@Override

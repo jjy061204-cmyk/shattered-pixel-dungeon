@@ -274,6 +274,7 @@ public class MageCast {
 	private static void begin( final Hero hero, final MageSpell s, final int cell ){
 		Mana m = Mana.of( hero );
 		if (!m.spendMana( s.cost( hero ) )) return;
+		com.shatteredpixel.shatteredpixeldungeon.actors.mobs.LibraryMobs.noise( hero.pos, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.LibraryMobs.LOUD );   //도서관의 사서
 		Invisibility.dispel();
 		hero.busy();
 		MagusTalents.onCast( hero, s );
