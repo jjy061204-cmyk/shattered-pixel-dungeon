@@ -1,4 +1,4 @@
-# Mirror Pixel Dungeon — 지금까지 추가한 것 (2026-12-29 기준, 우사기 토벌봉은 삭제)
+# Mirror Pixel Dungeon — 지금까지 추가한 것 (2026-12-30 기준, 우사기 토벌봉은 삭제)
 
 녹픽던(Shattered Pixel Dungeon) 포크 · 패키지 com.jjy.mirrorpixeldungeon · 2026-11-08 시작, 커밋 307개
 APK: https://github.com/jjy061204-cmyk/shattered-pixel-dungeon/releases/download/latest/MirrorPixelDungeon.apk
