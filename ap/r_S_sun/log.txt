@@ -1,0 +1,112 @@
+[Controllers] added manager for application, 1 managers active
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] @@ 던전의 3층으로 돌아왔다.
+[GAME] ** 당신은 진한 풀 냄새를 맡았다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 초보 탐험가 (6레벨 도달)
+AP START n03_magusnewSun 화면층=3 level=SewerLevel feel=GRASS view=8/8 lvl=6 HT=45 +1
+[GAME] @@ 배지 해금: 초보 몬스터 사냥꾼 (한 판에 적 10마리 처치)
+AP TICKEX java.lang.NullPointerException: Cannot invoke "com.shatteredpixel.shatteredpixeldungeon.items.ArcaneTome.level(int)" because "t" is null 마지막 창 
+java.lang.NullPointerException: Cannot invoke "com.shatteredpixel.shatteredpixeldungeon.items.ArcaneTome.level(int)" because "t" is null
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.tome(AutoPlay.java:2070)
+	at com.shatteredpixel.shatteredpixeldungeon.More.newschool(More.java:530)
+	at com.shatteredpixel.shatteredpixeldungeon.More.step(More.java:56)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.step(AutoPlay.java:1783)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.tick(AutoPlay.java:265)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:175)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.main(AutoPlay.java:138)
+AP TICKEX java.lang.NullPointerException: Cannot invoke "java.util.ArrayList.get(int)" because "com.shatteredpixel.shatteredpixeldungeon.More.ns" is null 마지막 창 
+java.lang.NullPointerException: Cannot invoke "java.util.ArrayList.get(int)" because "com.shatteredpixel.shatteredpixeldungeon.More.ns" is null
+	at com.shatteredpixel.shatteredpixeldungeon.More.newschool(More.java:532)
+	at com.shatteredpixel.shatteredpixeldungeon.More.step(More.java:56)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.step(AutoPlay.java:1783)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.tick(AutoPlay.java:265)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:175)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.main(AutoPlay.java:138)
+AP TICKEX java.lang.NullPointerException: Cannot invoke "java.util.ArrayList.get(int)" because "com.shatteredpixel.shatteredpixeldungeon.More.ns" is null 마지막 창 
+java.lang.NullPointerException: Cannot invoke "java.util.ArrayList.get(int)" because "com.shatteredpixel.shatteredpixeldungeon.More.ns" is null
+	at com.shatteredpixel.shatteredpixeldungeon.More.newschool(More.java:535)
+	at com.shatteredpixel.shatteredpixeldungeon.More.step(More.java:56)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.step(AutoPlay.java:1783)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.tick(AutoPlay.java:265)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:175)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.main(AutoPlay.java:138)
+[GAME] ** 이 마법을 시전하려면 마도서를 장착해야 한다.
+AP NEW 이어짐 1 피해 0@1,0 0@2,0 0@1,1 0@1,-1 시간 1.0 마나 112 Mana
+AP NEW 이어짐 2 피해 0@1,0 0@2,0 0@1,1 0@1,-1 시간 1.0 마나 112 Mana
+AP NEW 이어짐 3 피해 0@1,0 0@2,0 0@1,1 0@1,-1 시간 1.0 마나 112 Mana
+AP NEW 이어짐 4 피해 0@1,0 0@2,0 0@1,1 0@1,-1 시간 1.0 마나 112 Mana
+AP NEW 이어짐 5 피해 0@1,0 0@2,0 0@1,1 0@1,-1 시간 1.0 마나 112 Mana
+AP NEW 이어짐 6 피해 0@1,0 0@2,0 0@1,1 0@1,-1 시간 1.0 마나 112 Mana
+AP NEW 이어짐 7 피해 0@1,0 0@2,0 0@1,1 0@1,-1 시간 1.0 마나 112 Mana
+AP NEW 이어짐 8 피해 0@1,0 0@2,0 0@1,1 0@1,-1 시간 1.0 마나 112 Mana
+AP NEW 작은 태양 3단계 한 턴 2.0 표시 머리 위에 작은 태양이 떠 있습니다. 태양 마법을 시전할 때마다 커집니다. (크기 _3/3_)  매 턴 2타일 안의 모든 적에게 _2의 태양 속성 피해_를 입히며, 20%의 확률로 실명시킵니다. 언데드와 악마는 더 큰 피해를 입습니다.  태양이 질 때까지 남은 턴: 5.
+AP NEW 셈 뒤 0@1,0 Blindness2.0 0@2,0 Blindness2.0 0@1,1 Blindness2.0 0@1,2 Mana Sunlet
+[GAME] ** 이 마법을 시전하려면 마도서를 장착해야 한다.
+AP NEW 저장 전 Mana HighNoon 적 Sunspot
+[GAME] @@ 던전의 3층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 당신은 진한 풀 냄새를 맡았다.
+AP NEW 저장 뒤 Mana HighNoon 적 | | Sunspot | |
+AP CHECK 문제 저장 뒤에도 그대로
+AP CHECK 좋음 한낮: 태양이 가장 높은 곳에 멈춰 있습니다. 작은 태양이 지지 않으며, 태우는 피해가 50% 증가하고 범위가 1타일 넓어집니다.  한낮 효과의 남은 턴: 4.
+AP TICKEX java.lang.NullPointerException: Cannot invoke "java.util.ArrayList.iterator()" because "com.shatteredpixel.shatteredpixeldungeon.More.ns" is null 마지막 창 
+java.lang.NullPointerException: Cannot invoke "java.util.ArrayList.iterator()" because "com.shatteredpixel.shatteredpixeldungeon.More.ns" is null
+	at com.shatteredpixel.shatteredpixeldungeon.More.newschool(More.java:556)
+	at com.shatteredpixel.shatteredpixeldungeon.More.step(More.java:56)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.step(AutoPlay.java:1783)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.tick(AutoPlay.java:265)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:175)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.main(AutoPlay.java:138)
+AP TICKEX java.lang.NullPointerException: Cannot invoke "java.util.ArrayList.get(int)" because "com.shatteredpixel.shatteredpixeldungeon.More.ns" is null 마지막 창 
+java.lang.NullPointerException: Cannot invoke "java.util.ArrayList.get(int)" because "com.shatteredpixel.shatteredpixeldungeon.More.ns" is null
+	at com.shatteredpixel.shatteredpixeldungeon.More.newschool(More.java:558)
+	at com.shatteredpixel.shatteredpixeldungeon.More.step(More.java:56)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.step(AutoPlay.java:1783)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.tick(AutoPlay.java:265)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:175)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.main(AutoPlay.java:138)
+AP TICKEX java.lang.NullPointerException: Cannot invoke "java.util.ArrayList.get(int)" because "com.shatteredpixel.shatteredpixeldungeon.More.ns" is null 마지막 창 
+java.lang.NullPointerException: Cannot invoke "java.util.ArrayList.get(int)" because "com.shatteredpixel.shatteredpixeldungeon.More.ns" is null
+	at com.shatteredpixel.shatteredpixeldungeon.More.newschool(More.java:559)
+	at com.shatteredpixel.shatteredpixeldungeon.More.step(More.java:56)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.step(AutoPlay.java:1783)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.tick(AutoPlay.java:265)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:175)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+	at com.shatteredpixel.shatteredpixeldungeon.AutoPlay.main(AutoPlay.java:138)
+AP COIN 창 spells 208x128 화면 338x750 넘침={}
+AP COIN 창 sub 220x153 화면 338x750 넘침={}
+AP COIN 창 schools 124x165 화면 338x750 넘침={}
+AP COIN 창 about 120x418 화면 338x750 넘침={}
+AP COIN 창 en 220x172 화면 338x750 넘침={}
+AP COIN 창 schools_en 124x165 화면 338x750 넘침={Society of the Eclipse=schools_en 80.5~125.0 / 63.0~124.0 세로 109.5~112.5 / 101.0~121.0}
+AP NEW 문제 1
+AP DONE
