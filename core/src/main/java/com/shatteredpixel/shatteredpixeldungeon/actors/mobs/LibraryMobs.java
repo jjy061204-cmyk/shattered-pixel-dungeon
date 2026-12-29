@@ -140,13 +140,12 @@ public class LibraryMobs {
 			return super.chooseEnemy();
 		}
 
-		//보지 못하는 영웅의 자리로 걸어 들어가지 않고, 부딪히면 알아챔
+		//다른 곳으로 가던 길을 영웅이 막고 서 있으면, 겹쳐 서지 않고 부딪혀 알아챔
 		@Override
 		protected int nextStep( int target ) {
 			int step = super.nextStep( target );
 			if (!blind() || knows()) return step;
-			int hero = Dungeon.hero.pos;
-			if (step == hero || step == -1 && target == hero && Dungeon.level.adjacent( pos, hero )){
+			if (step == Dungeon.hero.pos){
 				route( null );
 				touch( 4f );
 				return -1;
