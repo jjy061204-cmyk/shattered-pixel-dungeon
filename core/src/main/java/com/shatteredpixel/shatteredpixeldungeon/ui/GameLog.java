@@ -134,6 +134,8 @@ public class GameLog extends Component implements Signal.Listener<String> {
 	}
 	
 	private synchronized void recreateLines() {
+		//모드: 기록이 비워진 뒤에 지난 줄을 이어 쓰려다 튕기지 않게
+		lastEntry = null;
 		for (Entry entry : entries) {
 			lastEntry = PixelScene.renderTextBlock( entry.text, 6 );
 			lastEntry.hardlight( lastColor = entry.color );
