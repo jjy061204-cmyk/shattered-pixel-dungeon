@@ -2131,7 +2131,10 @@ public class Hero extends Char {
 	}
 	
 	public Mob visibleEnemy( int index ) {
-		return visibleEnemies.get(index % visibleEnemies.size());
+		//모드: 화면이 묻는 사이에 목록이 비거나 바뀔 수 있음
+		ArrayList<Mob> seen = visibleEnemies;
+		int n = seen.size();
+		return n == 0 ? null : seen.get(index % n);
 	}
 
 	public ArrayList<Mob> getVisibleEnemies(){

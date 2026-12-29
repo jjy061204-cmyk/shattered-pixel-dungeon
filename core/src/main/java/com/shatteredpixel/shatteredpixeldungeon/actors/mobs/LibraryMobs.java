@@ -100,6 +100,7 @@ public class LibraryMobs {
 
 		boolean heard = false;      //영웅의 마지막 행동을 들었는지
 		private float heardAt = 0;
+		private float sureUntil = -1;   //부딪히거나 맞아서 숨을 죽여도 놓치지 않는 동안
 
 		private boolean blind(){ return alignment == Alignment.ENEMY && buff( Amok.class ) == null; }
 
@@ -135,7 +136,7 @@ public class LibraryMobs {
 		protected Char chooseEnemy() {
 			//듣지 못한 영웅은 눈앞에 있어도 알 수 없음 (시야는 매 턴 새로 셈하므로 이번 턴만 가려짐)
 			if (heard && Actor.now() - heardAt >= 2f) heard = false;
-			if (blind() && !heard && fieldOfView != null && Dungeon.hero.pos < fieldOfView.length) fieldOfView[Dungeon.hero.pos] = false;
+			if (blind() && !knows() && fieldOfView != null && Dungeon.hero.pos < fieldOfView.length) fieldOfView[Dungeon.hero.pos] = false;
 			return super.chooseEnemy();
 		}
 
@@ -143,12 +144,11 @@ public class LibraryMobs {
 		@Override
 		protected int nextStep( int target ) {
 			int step = super.nextStep( target );
-			if (!blind() || heard) return step;
+			if (!blind() || knows()) return step;
 			int hero = Dungeon.hero.pos;
 			if (step == hero || step == -1 && target == hero && Dungeon.level.adjacent( pos, hero )){
 				route( null );
-				heard = true;
-				heardAt = Actor.now();
+				touch( 4f );
 				return -1;
 			}
 			return step;
@@ -158,15 +158,22 @@ public class LibraryMobs {
 		private class Prowl extends Mob.Wandering {
 			@Override
 			protected float detectionChance( Char enemy ) {
-				return blind() && heard && enemy == Dungeon.hero ? 1f : super.detectionChance( enemy );
+				return blind() && knows() && enemy == Dungeon.hero ? 1f : super.detectionChance( enemy );
 			}
 		}
 
-		//맞으면 때린 이가 있는 곳을 앎
-		@Override
-		public void damage( int dmg, Object src ) {
+		private boolean knows(){ return heard || Actor.now() < sureUntil; }
+
+		private void touch( float turns ){
 			heard = true;
 			heardAt = Actor.now();
+			sureUntil = heardAt + turns;
+		}
+
+		//맞으면 때린 이가 있는 곳을 앎 (화상·독 같은 것으로는 모름)
+		@Override
+		public void damage( int dmg, Object src ) {
+			if (!(src instanceof Buff)) touch( 3f );
 			super.damage( dmg, src );
 		}
 

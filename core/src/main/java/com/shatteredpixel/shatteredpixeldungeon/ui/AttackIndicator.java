@@ -114,10 +114,8 @@ public class AttackIndicator extends Tag {
 	private synchronized void checkEnemies() {
 
 		candidates.clear();
-		int v = Dungeon.hero.visibleEnemies();
-		for (int i=0; i < v; i++) {
-			Mob mob = Dungeon.hero.visibleEnemy( i );
-			if ( Dungeon.hero.canAttack( mob) ) {
+		for (Mob mob : Dungeon.hero.getVisibleEnemies()) {   //모드: 적의 차례와 겹쳐도 안전하게 베낀 목록으로
+			if ( mob != null && Dungeon.hero.canAttack( mob) ) {
 				candidates.add( mob );
 			}
 		}

@@ -2086,7 +2086,8 @@ public class TamerPartner {
 				Actor fa = Actor.findById( focusId );
 				if (fa instanceof Char && ((Char) fa).isAlive()) return (Char) fa;
 			}
-			if (m.enemy != null && m.enemy.isAlive() && m.enemy.alignment == Char.Alignment.ENEMY && Dungeon.level.heroFOV[m.enemy.pos]) return m.enemy;
+			if (m.enemy != null && m.enemy.isAlive() && m.enemy.alignment == Char.Alignment.ENEMY
+					&& Actor.findChar( m.enemy.pos ) == m.enemy && Dungeon.level.heroFOV[m.enemy.pos]) return m.enemy;
 			Char best = null;
 			for (Mob e : Dungeon.level.mobs){
 				if (e.alignment != Char.Alignment.ENEMY || !e.isAlive() || !Dungeon.level.heroFOV[e.pos]) continue;
