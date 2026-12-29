@@ -1,8 +1,0 @@
-cov.exec
-log.txt
-n03_glyph_dev_0.png
-n03_glyph_glyph0_0.png
-n03_glyph_glyph1_0.png
-n03_glyph_glyph2_0.png
-n03_glyph_glyph3_0.png
-n03_glyph_glyph4_0.png

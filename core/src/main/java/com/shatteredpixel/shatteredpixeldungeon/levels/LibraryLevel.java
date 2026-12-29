@@ -327,10 +327,10 @@ public class LibraryLevel extends HallsLevel implements FireBan {
 		for (int n : PathFinder.NEIGHBOURS8){
 			int c = cell + n;
 			if (c < 0 || c >= props.length || props[c] != LURK) continue;
-			props[c] = -1;
 			if (map[c] != Terrain.BOOKSHELF || Actor.findChar( c ) != null) continue;
 			set( c, Terrain.EMPTY );
-			GameScene.updateMap( c );
+			GameScene.updateMap( c );   //삐져나온 발 그림도 이때 함께 지워지므로 표시는 그 뒤에 거둠
+			props[c] = -1;
 			LibraryMobs.WalkingShelf w = new LibraryMobs.WalkingShelf();
 			w.pos = c;
 			w.state = w.HUNTING;

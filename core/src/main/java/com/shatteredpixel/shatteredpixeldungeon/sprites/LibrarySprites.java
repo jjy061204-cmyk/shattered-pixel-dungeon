@@ -128,7 +128,7 @@ public class LibrarySprites {
 			if (!(ch instanceof LibraryMobs.Grimoire) || !alive) return;
 			LibraryMobs.Grimoire g = (LibraryMobs.Grimoire) ch;
 			//닿지 않는 적을 만나면 책을 덮음
-			if (g.closed && curAnim == idle) play( closed );
+			if (g.closed && (curAnim == idle || curAnim == run)) play( closed );
 			else if (!g.closed && curAnim == closed) idle();
 			//꽂혀 있던 책장이 푸르게 반짝임
 			if (visible && g.bound() && g.shelf() >= 0 && (glint -= Game.elapsed) <= 0){
