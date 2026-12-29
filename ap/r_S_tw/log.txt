@@ -1,0 +1,140 @@
+[Controllers] added manager for application, 1 managers active
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] @@ 던전의 3층으로 돌아왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 초보 탐험가 (6레벨 도달)
+AP START n03_knighttwinmix 화면층=3 level=SewerLevel feel=NONE view=8/8 lvl=6 HT=45 +1
+[GAME] @@ 배지 해금: 도적 해금! (한 판에 10번 기습 공격을 해서 도적 해금)
+AP TWINMIX Blazing 달라진 횟수(40번씩) 오른손 0 왼손 39 쌍격 40
+AP TWINMIX Chilling 달라진 횟수(40번씩) 오른손 0 왼손 40 쌍격 40
+AP TWINMIX Echoing 달라진 횟수(40번씩) 오른손 0 왼손 37 쌍격 40
+AP TWINMIX Kinetic 달라진 횟수(40번씩) 오른손 0 왼손 25 쌍격 39
+AP TWINMIX Shocking 달라진 횟수(40번씩) 오른손 0 왼손 21 쌍격 40
+AP TWINMIX Venomous 달라진 횟수(40번씩) 오른손 0 왼손 27 쌍격 40
+AP TWINMIX Blooming 달라진 횟수(40번씩) 오른손 0 왼손 25 쌍격 40
+AP TWINMIX Contagious 달라진 횟수(40번씩) 오른손 0 왼손 37 쌍격 40
+AP TWINMIX Eldritch 달라진 횟수(40번씩) 오른손 1 왼손 21 쌍격 40
+AP TWINMIX Elastic 달라진 횟수(40번씩) 오른손 1 왼손 28 쌍격 40
+AP TWINMIX Energizing 달라진 횟수(40번씩) 오른손 0 왼손 25 쌍격 40
+AP TWINMIX Lucky 달라진 횟수(40번씩) 오른손 0 왼손 32 쌍격 40
+AP TWINMIX Projecting 달라진 횟수(40번씩) 오른손 1 왼손 24 쌍격 40
+AP TWINMIX Slowing 달라진 횟수(40번씩) 오른손 0 왼손 37 쌍격 40
+AP TWINMIX Unstable 달라진 횟수(40번씩) 오른손 0 왼손 28 쌍격 40
+AP TWINMIX Vorpal 달라진 횟수(40번씩) 오른손 1 왼손 26 쌍격 39
+AP TWINMIX Corrupting 달라진 횟수(40번씩) 오른손 0 왼손 23 쌍격 39
+AP TWINMIX Crystal 달라진 횟수(40번씩) 오른손 0 왼손 36 쌍격 40
+AP TWINMIX Grim 달라진 횟수(40번씩) 오른손 0 왼손 19 쌍격 40
+AP TWINMIX Swift 달라진 횟수(40번씩) 오른손 1 왼손 36 쌍격 40
+AP TWINMIX Vampiric 달라진 횟수(40번씩) 오른손 0 왼손 17 쌍격 40
+[GAME] -- "빵! 하하하!"
+[GAME] -- "이야호오!!!!!"
+[GAME] -- "이야호오!!!!!"
+[GAME] -- "좋아, 박살내버려!"
+[GAME] -- "잘 후려쳤군!"
+[GAME] -- "보스는 아직이야!?"
+AP TWINMIX Annoying 달라진 횟수(40번씩) 오른손 0 왼손 18 쌍격 40
+[GAME] @@ 배지 해금: 초보 몬스터 사냥꾼 (한 판에 적 10마리 처치)
+AP TWINMIX Displacing 달라진 횟수(40번씩) 오른손 1 왼손 21 쌍격 40
+[GAME] ** 당신의 눈이 멀었다!
+[GAME] ** 당신의 눈이 멀었다!
+[GAME] ** 당신의 눈이 멀었다!
+[GAME] ** 당신의 눈이 멀었다!
+[GAME] ** 당신의 눈이 멀었다!
+[GAME] ** 당신의 눈이 멀었다!
+[GAME] ** 당신의 눈이 멀었다!
+[GAME] ** 당신의 눈이 멀었다!
+[GAME] ** 당신의 눈이 멀었다!
+[GAME] ** 당신의 눈이 멀었다!
+[GAME] ** 당신의 눈이 멀었다!
+AP TWINMIX Dazzling 달라진 횟수(40번씩) 오른손 0 왼손 22 쌍격 40
+AP TWINMIX Explosive 달라진 횟수(40번씩) 오른손 1 왼손 21 쌍격 40
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+AP TWINMIX Friendly 달라진 횟수(40번씩) 오른손 0 왼손 31 쌍격 40
+AP TWINMIX Polarized 달라진 횟수(40번씩) 오른손 0 왼손 22 쌍격 22
+AP TWINMIX Pressurized 달라진 횟수(40번씩) 오른손 0 왼손 23 쌍격 38
+[GAME] ** 당신은 피를 흘린다!
+[GAME] ** 당신은 피를 흘린다!
+[GAME] ** 당신은 피를 흘린다!
+[GAME] ** 당신은 피를 흘린다!
+[GAME] ** 당신은 피를 흘린다!
+[GAME] ** 당신은 피를 흘린다!
+[GAME] ** 당신은 피를 흘린다!
+AP TWINMIX Sacrificial 달라진 횟수(40번씩) 오른손 1 왼손 25 쌍격 39
+AP TWINMIX Wayward 달라진 횟수(40번씩) 오른손 0 왼손 23 쌍격 40
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] ** 산성 점액이 살점을 삼킨다. 물에서 씻어내야 한다!
+[GAME] ++ 당신의 마법 막대에서 눈부신 빛이 뿜어져 나왔다!
+AP TWINMIX Wondrous 달라진 횟수(40번씩) 오른손 3 왼손 23 쌍격 26
+[GAME] @@ 배지 해금: 초급 연구자 (일지에 40개의 항목 작성)
+[GAME] @@ 배지 해금: 능숙한 몬스터 사냥꾼 (한 판에 적 50마리 처치)
+[GAME] @@ 배지 해금: 베테랑 몬스터 사냥꾼 (한 판에 적 100마리 처치)
+[GAME] @@ 배지 해금: 숙련된 연구자 (일지에 80개의 항목 작성)
+[GAME] @@ 배지 해금: 마스터 몬스터 사냥꾼 (한 판에 적 250마리 처치)
+AP CHECK 좋음 무기 62종 섞어 3348번 휘두름, 어긋남 0
+[GAME] @@ 배지 해금: 최고의 몬스터 사냥꾼 (한 판에 적 500마리 처치)
+AP CHECK 문제 타락시킨 적을 왼손이 치지 않음: 타락 0 다침 0
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+AP CHECK 좋음 매혹되면 왼손이 멈춤: 매혹 35 침 0
+AP CHECK 좋음 닿지 않는 왼손은 치지 않음: 피해 0 더 걸린 시간 0.0
+AP CHECK 좋음 쌍격의 왼손에서 찰나: 400번 가운데 빨라짐 227 평균 0.62
+AP CHECK 좋음 기사의 장검 연속: 2
+AP CHECK 좋음 왼손의 엑스칼리버: 최대 체력 115→138, 손을 여섯 번 바꿔도 체력 50
+[GAME] ** 공격이 닿는 적이 없다.
+[GAME] ** 공격이 닿는 적이 없다.
+[GAME] ** 공격이 닿는 적이 없다.
+AP CHECK 좋음 섞어 마흔 번: 시간 34.0 차례 true
+AP TWINMIX 문제 1
+AP END n03_knighttwinmix turns=47 taken=0 maxHit=0 dodges=0 trapped=0 events={}
+AP DONE
