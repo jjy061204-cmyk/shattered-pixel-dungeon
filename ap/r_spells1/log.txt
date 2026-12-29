@@ -1,0 +1,1481 @@
+AP FUZZ spells:1/10 씨앗 2727682311 6.0분
+[Controllers] added manager for application, 1 managers active
+AP 이름 없는 아이템(건너뜀) HolyLance$HolyLanceVFX
+AP 이름 없는 아이템(건너뜀) GnollGeomancer$Boulder
+AP 그림 없는 몹(건너뜀) DirectableAlly
+AP 이름 없는 아이템(건너뜀) WandOfRegrowth$Dewcatcher$Seed
+AP 이름 없는 아이템(건너뜀) WandOfRegrowth$Seedpod$Seed
+AP 종류 아이템 678 몹 331 버프 451
+AP 판 1 MAGE 어나더 도전 512
+[GAME] @@ You climb to floor 25 of the dungeon.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge unlocked: Novice Adventurer (Reach level 6).
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge unlocked: Adept Adventurer (Reach level 12).
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge unlocked: Expert Adventurer (Reach level 18).
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge unlocked: Master Adventurer (Reach level 24).
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge unlocked: Grandmaster Adventurer (Reach level 30).
+[GAME] ++ The mask disintegrates as its power flows into you!
+[GAME] ++ The crown glows brightly and then disintegrates as your armor transforms!
+[GAME] @@ Badge unlocked: Expert Enchanter (Acquire an item of level 9 or higher).
+[GAME] @@ You return to floor 23 of the dungeon.
+AP 모드 아이템 383 원작 295
+AP 짝 9977 가운데 998, 0부터
+[GAME] @@ Badge unlocked: Novice Monster Hunter (Defeat 10 enemies in one game).
+[GAME] You defeated golem.
+[GAME] You defeated crazy thief.
+[GAME] You defeated vampire bat.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated succubus.
+[GAME] @@ Badge unlocked: Adept Monster Hunter (Defeat 50 enemies in one game).
+[GAME] ** The thief stole curse infusion from you!
+[GAME] You defeated gnoll brute.
+[GAME] ** The thief stole wand of blast wave from you!
+[GAME] ** You must choose a visible enemy within 6 tiles.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated vampire bat.
+[GAME] You defeated gnoll brute.
+[GAME] ** The thief stole wand of transfusion from you!
+[GAME] You defeated gnoll scout.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated skeleton.
+[GAME] @@ Badge unlocked: Expert Monster Hunter (Defeat 100 enemies in one game).
+[GAME] You defeated skeleton.
+[GAME] You defeated crazy thief.
+[GAME] You defeated gnoll scout.
+[GAME] ** The thief stole elastic sky halberd from you!
+[GAME] ** You must choose a visible enemy within 8 tiles.
+[GAME] You defeated skeleton.
+[GAME] You defeated sewer crab.
+[GAME] You defeated sewer crab.
+[GAME] You defeated vampire bat.
+[GAME] You defeated golem.
+[GAME] You defeated vampire bat.
+[GAME] You defeated crazy thief.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated skeleton.
+[GAME] You defeated golem.
+[GAME] ** You are charmed!
+[GAME] ** You must choose a visible enemy within 7 tiles.
+[GAME] ** You are charmed!
+[GAME] You defeated vampire bat.
+[GAME] ** That enemy is already next to you.
+[GAME] ** You must choose a visible enemy within 7 tiles.
+[GAME] @@ You return to floor 22 of the dungeon.
+[GAME] ** Your steps echo across the dungeon.
+[GAME] You defeated skeleton.
+[GAME] You defeated vampire bat.
+[GAME] You defeated succubus.
+[GAME] You defeated vampire bat.
+[GAME] You defeated gnoll brute.
+[GAME] ** You must choose a visible enemy within 8 tiles.
+[GAME] ** You are charmed!
+[GAME] @@ Badge unlocked: Master Monster Hunter (Defeat 250 enemies in one game).
+[GAME] You defeated crazy thief.
+[GAME] You defeated golem.
+[GAME] ++ You found a place where the flow of mana is off!
+[GAME] You defeated sewer crab.
+[GAME] You defeated vampire bat.
+[GAME] ** You must choose a visible enemy within 7 tiles.
+[GAME] You defeated skeleton.
+[GAME] ** You must choose a visible enemy within 8 tiles.
+[GAME] You defeated vampire bat.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated dwarf monk.
+[GAME] @@ Badge unlocked: Rogue Unlocked! (Unlock the Rogue by performing 10 surprise attacks in one game).
+[GAME] You defeated skeleton.
+[GAME] You defeated sewer crab.
+[GAME] You defeated skeleton.
+[GAME] ** You must choose a visible enemy within 7 tiles.
+[GAME] You defeated vampire bat.
+[GAME] ** The thief stole slowing Backpressure Lance from you!
+[GAME] @@ You return to floor 23 of the dungeon.
+[GAME] ** You have unspent talent points!
+[GAME] ** Your steps echo across the dungeon.
+[GAME] ** You must choose a visible enemy within 6 tiles.
+[GAME] You defeated golem.
+[GAME] You defeated crazy thief.
+[GAME] You defeated vampire bat.
+[GAME] You defeated golem.
+[GAME] You defeated vampire bat.
+[GAME] ** You must choose a visible enemy within 6 tiles.
+[GAME] You defeated sewer crab.
+[GAME] You defeated sewer crab.
+[GAME] You defeated vampire bat.
+[GAME] ** You must choose a visible enemy within 4 tiles.
+[GAME] You hear something die in the distance.
+[GAME] ** That enemy is already next to you.
+[GAME] You defeated crazy thief.
+[GAME] You defeated dwarf monk.
+[GAME] @@ Badge unlocked: Grandmaster Monster Hunter (Defeat 500 enemies in one game).
+[GAME] You defeated skeleton.
+[GAME] You defeated succubus.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated crazy thief.
+[GAME] You defeated crazy thief.
+[GAME] You defeated skeleton.
+[GAME] You defeated succubus.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated crazy thief.
+[GAME] You defeated gnoll brute.
+[GAME] @@ You return to floor 22 of the dungeon.
+[GAME] @@ Badge unlocked: Novice Researcher (Fill in 40 catalog entries in your journal).
+[GAME] ** You must choose a visible enemy within 6 tiles.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated succubus.
+[GAME] You defeated crazy thief.
+[GAME] ** That enemy is already next to you.
+[GAME] You defeated golem.
+[GAME] You defeated vampire bat.
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] ** That enemy is already next to you.
+[GAME] You defeated golem.
+[GAME] You defeated vampire bat.
+[GAME] You defeated skeleton.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated vampire bat.
+[GAME] You defeated crazy thief.
+[GAME] You defeated skeleton.
+[GAME] You defeated sewer crab.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated succubus.
+[GAME] You defeated skeleton.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated crazy thief.
+[GAME] You defeated golem.
+[GAME] @@ You return to floor 23 of the dungeon.
+[GAME] ** You have unspent talent points!
+[GAME] You hear something die in the distance.
+[GAME] ** You must choose a visible spot within 8 tiles.
+[GAME] ** You must choose a visible spot within 8 tiles.
+[GAME] ** You must choose a visible spot within 8 tiles.
+[GAME] You hear something die in the distance.
+[GAME] You defeated sewer crab.
+[GAME] ** There's nothing to take there.
+[GAME] You defeated golem.
+[GAME] ** You must choose a visible spot within 8 tiles.
+[GAME] ** You must choose a visible enemy within 8 tiles.
+[GAME] You defeated crazy thief.
+[GAME] You defeated sewer crab.
+[GAME] You defeated crazy thief.
+[GAME] You defeated golem.
+[GAME] You defeated skeleton.
+[GAME] You defeated skeleton.
+[GAME] You defeated crazy thief.
+[GAME] You defeated gnoll brute.
+[GAME] ** You must choose a visible enemy within 7 tiles.
+[GAME] You defeated skeleton.
+[GAME] You defeated golem.
+[GAME] ** You must choose a visible enemy within 7 tiles.
+[GAME] You defeated vampire bat.
+[GAME] @@ You return to floor 24 of the dungeon.
+[GAME] ** You are crippled!
+[GAME] ** You are bleeding!
+[GAME] You defeated crazy thief.
+[GAME] You defeated sewer crab.
+[GAME] You defeated golem.
+[GAME] You defeated gnoll brute.
+[GAME] ** You must choose a visible enemy within 4 tiles.
+[GAME] You defeated sewer crab.
+[GAME] You defeated skeleton.
+[GAME] You defeated sewer crab.
+[GAME] @@ You return to floor 22 of the dungeon.
+[GAME] ** You have unspent talent points!
+[GAME] ** You must choose a visible enemy within 8 tiles.
+[GAME] You defeated golem.
+[GAME] ** You are charmed!
+[GAME] You defeated golem.
+[GAME] ** You are charmed!
+[GAME] ** You are charmed by that enemy and can't attack them.
+[GAME] ++ You found a place where the flow of mana is off!
+[GAME] You defeated crazy thief.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated skeleton.
+[GAME] You defeated golem.
+[GAME] You defeated golem.
+[GAME] You defeated skeleton.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated succubus.
+[GAME] You defeated gnoll brute.
+[GAME] ** You must choose a visible enemy within 8 tiles.
+[GAME] You defeated sewer crab.
+[GAME] You defeated dwarf monk.
+[GAME] @@ You return to floor 23 of the dungeon.
+[GAME] You defeated vampire bat.
+[GAME] You defeated crazy thief.
+[GAME] You defeated vampire bat.
+[GAME] ++ You found a place where the flow of mana is off!
+[GAME] You defeated crazy thief.
+[GAME] You defeated succubus.
+[GAME] You defeated vampire bat.
+[GAME] You defeated sewer crab.
+[GAME] You defeated vampire bat.
+[GAME] You defeated golem.
+[GAME] You defeated sewer crab.
+[GAME] You defeated golem.
+[GAME] You defeated skeleton.
+[GAME] You defeated crazy thief.
+[GAME] You defeated vampire bat.
+[GAME] You defeated succubus.
+[GAME] You defeated crazy thief.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated golem.
+[GAME] ** You must choose a visible enemy within 6 tiles.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated crazy thief.
+[GAME] You defeated succubus.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated crazy thief.
+[GAME] You defeated succubus.
+[GAME] @@ You return to floor 23 of the dungeon.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated succubus.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated golem.
+[GAME] You defeated crazy thief.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated vampire bat.
+[GAME] ** You must choose a visible enemy within 4 tiles.
+[GAME] ** That enemy is already next to you.
+[GAME] You defeated vampire bat.
+[GAME] You defeated skeleton.
+[GAME] You defeated succubus.
+[GAME] You defeated vampire bat.
+[GAME] You defeated crazy thief.
+[GAME] ** You must choose a visible enemy within 7 tiles.
+[GAME] ** You are charmed!
+[GAME] You defeated vampire bat.
+[GAME] You defeated vampire bat.
+[GAME] ** That enemy is already next to you.
+[GAME] You defeated vampire bat.
+[GAME] You defeated sewer crab.
+[GAME] You defeated crazy thief.
+[GAME] You defeated skeleton.
+[GAME] ** You must choose a visible enemy within 8 tiles.
+[GAME] You defeated vampire bat.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated crazy thief.
+[GAME] You defeated vampire bat.
+[GAME] You defeated crazy thief.
+AP 짝 474/998 시전 863 못 쓴 것 53 {COLLAPSE=3, STAR_LINK=16, STAR_VEIL=7, STAR_VOLLEY=8, SUN_EMBRACE=5, SUPERNOVA=14}
+AP END 시간 판 1 동작 3330 저장 0 한 일 {갑옷 ManaRelease=1, 마법=863, 이동=8, 전직 ICE_SCHOOL=1}
+AP FUZZ spells:1/10 씨앗 2727682342 6.0분
+[Controllers] added manager for application, 1 managers active
+AP 이름 없는 아이템(건너뜀) HolyLance$HolyLanceVFX
+AP 이름 없는 아이템(건너뜀) GnollGeomancer$Boulder
+AP 그림 없는 몹(건너뜀) DirectableAlly
+AP 이름 없는 아이템(건너뜀) WandOfRegrowth$Dewcatcher$Seed
+AP 이름 없는 아이템(건너뜀) WandOfRegrowth$Seedpod$Seed
+AP 종류 아이템 678 몹 331 버프 451
+[GAME] @@ You return to floor 23 of the dungeon.
+AP BUG 저장 어긋남 | 껐다 켜기 가방 EyeOfNewt
+   뜻 앞 [ letting you see things in other ways.  Typically this trinket will reduce your vision range by _12.5%_, but will also grant you mind vision on enemies within _] 뒤 [ letting you see things in other ways.  At its current level this trinket will reduce your vision range by _12.5%_, but will also grant you mind vision on enemi]
+   층 3/0 HallsLevel 도전 512 영웅 MAGE(어나더)/STAR_SCHOOL/ManaRelease lv30 HP165/165 ready=true
+   앞 동작
+      껐다 켜고 이어 하기
+AP    그림 bug1 저장 어긋남 | 껐다 켜기 가방 EyeOfNewt
+AP 모드 아이템 383 원작 295
+AP 짝 9977 가운데 998, 470부터
+[GAME] @@ You return to floor 22 of the dungeon.
+[GAME] ** You have unspent talent points!
+[GAME] You defeated vampire bat.
+[GAME] You defeated succubus.
+[GAME] ** You must choose a visible enemy within 8 tiles.
+[GAME] ++ You found a place where the flow of mana is off!
+[GAME] You defeated golem.
+[GAME] You defeated skeleton.
+[GAME] You defeated crazy thief.
+[GAME] You defeated vampire bat.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated vampire bat.
+[GAME] You defeated succubus.
+[GAME] You defeated crazy thief.
+[GAME] You defeated skeleton.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated vampire bat.
+[GAME] You defeated gnoll brute.
+[GAME] ** You must choose a visible enemy within 7 tiles.
+[GAME] You defeated golem.
+[GAME] You defeated vampire bat.
+[GAME] You defeated vampire bat.
+[GAME] You defeated dwarf monk.
+[GAME] ++ You found a place where the flow of mana is off!
+[GAME] You defeated crazy thief.
+[GAME] @@ You return to floor 22 of the dungeon.
+[GAME] You defeated vampire bat.
+[GAME] You defeated golem.
+[GAME] You defeated skeleton.
+[GAME] You defeated succubus.
+[GAME] @@ You return to floor 23 of the dungeon.
+[GAME] You defeated evil eye.
+[GAME] You defeated crazy thief.
+[GAME] You defeated sewer crab.
+[GAME] You defeated succubus.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated skeleton.
+[GAME] You defeated gnoll scout.
+[GAME] ** You must choose a visible enemy within 8 tiles.
+[GAME] You defeated skeleton.
+[GAME] You defeated sewer crab.
+[GAME] You defeated skeleton.
+[GAME] You defeated golem.
+[GAME] You defeated gnoll brute.
+[GAME] @@ Badge unlocked: Safety Hazard (Defeat 10 enemies in one game with the help of terrain hazards (traps, plants, or chasms)).
+[GAME] You defeated vampire bat.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated succubus.
+[GAME] @@ You return to floor 23 of the dungeon.
+[GAME] ** You have unspent talent points!
+[GAME] You defeated succubus.
+[GAME] You defeated golem.
+[GAME] You defeated skeleton.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated vampire bat.
+[GAME] You defeated vampire bat.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated succubus.
+[GAME] You defeated crazy thief.
+[GAME] ** You are charmed!
+[GAME] You defeated dwarf monk.
+[GAME] You defeated crazy thief.
+[GAME] You defeated crazy thief.
+[GAME] You defeated golem.
+[GAME] You defeated succubus.
+[GAME] You defeated skeleton.
+[GAME] ** You are charmed!
+[GAME] You defeated skeleton.
+[GAME] You defeated sewer crab.
+[GAME] You defeated skeleton.
+[GAME] You defeated skeleton.
+[GAME] ** You must choose a visible enemy within 7 tiles.
+[GAME] You defeated gnoll brute.
+[GAME] ** You must choose a visible enemy within 7 tiles.
+[GAME] You defeated succubus.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated sewer crab.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated crazy thief.
+[GAME] You defeated skeleton.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated skeleton.
+[GAME] ** You are charmed!
+[GAME] You defeated succubus.
+[GAME] ** You must choose a visible enemy within 8 tiles.
+[GAME] ** That enemy is already next to you.
+[GAME] You defeated crazy thief.
+[GAME] You defeated golem.
+[GAME] ** That enemy is already next to you.
+[GAME] @@ You return to floor 23 of the dungeon.
+[GAME] You defeated skeleton.
+[GAME] You defeated crazy thief.
+[GAME] You defeated skeleton.
+[GAME] You defeated crazy thief.
+[GAME] ** You are charmed!
+[GAME] You defeated golem.
+[GAME] You defeated skeleton.
+[GAME] You defeated vampire bat.
+[GAME] You defeated golem.
+[GAME] ** That enemy is already next to you.
+[GAME] You defeated succubus.
+[GAME] You defeated sewer crab.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated crazy thief.
+[GAME] ** You must choose a visible spot within 8 tiles.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated skeleton.
+[GAME] You defeated vampire bat.
+[GAME] You defeated vampire bat.
+[GAME] You defeated vampire bat.
+[GAME] @@ You return to floor 23 of the dungeon.
+[GAME] ** You have unspent talent points!
+[GAME] You defeated crazy thief.
+[GAME] You defeated skeleton.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated crazy thief.
+[GAME] You defeated sewer crab.
+[GAME] You defeated vampire bat.
+[GAME] You defeated vampire bat.
+[GAME] ** You must choose a visible enemy within 6 tiles.
+[GAME] ** That enemy is already next to you.
+[GAME] You defeated crazy thief.
+[GAME] You defeated vampire bat.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated crazy thief.
+[GAME] You defeated crazy thief.
+[GAME] You defeated vampire bat.
+[GAME] You defeated crazy thief.
+[GAME] You defeated vampire bat.
+[GAME] You defeated gnoll brute.
+[GAME] ** You are charmed!
+[GAME] You defeated gnoll brute.
+[GAME] You defeated crazy thief.
+[GAME] ** You must choose a visible enemy within 6 tiles.
+[GAME] You defeated vampire bat.
+[GAME] ** You must choose a visible enemy within 1 tiles.
+[GAME] You defeated vampire bat.
+[GAME] @@ You return to floor 22 of the dungeon.
+[GAME] You defeated succubus.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated vampire bat.
+[GAME] You defeated golem.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated vampire bat.
+[GAME] You defeated succubus.
+[GAME] You defeated golem.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated succubus.
+[GAME] You defeated skeleton.
+[GAME] You defeated crazy thief.
+[GAME] You defeated vampire bat.
+[GAME] You defeated vampire bat.
+[GAME] You defeated skeleton.
+[GAME] ** You must choose a visible enemy within 1 tiles.
+[GAME] ** You must choose a visible enemy within 8 tiles.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated vampire bat.
+[GAME] @@ You return to floor 23 of the dungeon.
+[GAME] ** You have unspent talent points!
+[GAME] You defeated gnoll brute.
+[GAME] You defeated crazy thief.
+[GAME] ** You must choose a visible enemy within 8 tiles.
+[GAME] You defeated golem.
+[GAME] ++ You found a place where the flow of mana is off!
+[GAME] You defeated succubus.
+[GAME] You defeated golem.
+[GAME] You defeated skeleton.
+[GAME] ** There's nothing to take there.
+[GAME] You defeated crazy thief.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated succubus.
+[GAME] ** You must choose a visible enemy within 4 tiles.
+[GAME] You defeated crazy thief.
+[GAME] You defeated succubus.
+[GAME] You defeated golem.
+[GAME] You defeated skeleton.
+[GAME] You defeated golem.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated skeleton.
+[GAME] You defeated succubus.
+[GAME] ** That enemy is already next to you.
+[GAME] You defeated sewer crab.
+[GAME] You defeated sewer crab.
+[GAME] You defeated crazy thief.
+[GAME] @@ You return to floor 22 of the dungeon.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated crazy thief.
+[GAME] ** That enemy is already next to you.
+[GAME] You defeated golem.
+[GAME] You defeated skeleton.
+[GAME] You defeated golem.
+[GAME] You defeated skeleton.
+[GAME] You defeated golem.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated succubus.
+[GAME] You defeated gnoll brute.
+[GAME] ** You must choose a visible spot within 6 tiles.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated succubus.
+[GAME] ** You are charmed!
+[GAME] You defeated gnoll brute.
+[GAME] You defeated gnoll brute.
+[GAME] ** You are charmed!
+[GAME] You defeated crazy thief.
+[GAME] You defeated vampire bat.
+[GAME] You defeated vampire bat.
+[GAME] You defeated gnoll brute.
+[GAME] ** You must choose a visible enemy within 8 tiles.
+[GAME] You defeated vampire bat.
+[GAME] You defeated crazy thief.
+[GAME] You defeated skeleton.
+[GAME] You defeated golem.
+[GAME] You defeated vampire bat.
+[GAME] You defeated vampire bat.
+[GAME] You defeated vampire bat.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated golem.
+[GAME] @@ You return to floor 23 of the dungeon.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated crazy thief.
+AP 짝 961/998 시전 917 못 쓴 것 47 {COLLAPSE=8, STAR_LINK=6, STAR_VEIL=7, STAR_VOLLEY=9, SUN_EMBRACE=8, SUPERNOVA=9}
+AP END 시간 판 1 동작 3448 저장 1 한 일 {마법=917, 이동=9, 창 Chasm$1$1=1}
+   합 1 저장 어긋남 | 껐다 켜기 가방 EyeOfNewt
+AP FUZZ spells:1/10 씨앗 2727682373 6.0분
+[Controllers] added manager for application, 1 managers active
+AP 이름 없는 아이템(건너뜀) HolyLance$HolyLanceVFX
+AP 이름 없는 아이템(건너뜀) GnollGeomancer$Boulder
+AP 그림 없는 몹(건너뜀) DirectableAlly
+AP 이름 없는 아이템(건너뜀) WandOfRegrowth$Dewcatcher$Seed
+AP 이름 없는 아이템(건너뜀) WandOfRegrowth$Seedpod$Seed
+AP 종류 아이템 678 몹 331 버프 451
+[GAME] @@ You return to floor 23 of the dungeon.
+AP 모드 아이템 383 원작 295
+AP 짝 9977 가운데 998, 960부터
+[GAME] You defeated succubus.
+[GAME] You defeated crazy thief.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated sewer crab.
+[GAME] You defeated skeleton.
+[GAME] You defeated golem.
+[GAME] You defeated gnoll brute.
+[GAME] ** You are charmed!
+[GAME] ** You must choose a visible enemy within 7 tiles.
+[GAME] You defeated succubus.
+[GAME] You defeated succubus.
+[GAME] You defeated crazy thief.
+[GAME] You defeated skeleton.
+[GAME] You defeated crazy thief.
+AP 짝 한 바퀴 998
+[GAME] You defeated sewer crab.
+[GAME] You defeated crazy thief.
+[GAME] You defeated succubus.
+[GAME] You defeated golem.
+[GAME] You defeated skeleton.
+[GAME] You defeated crazy thief.
+[GAME] You defeated vampire bat.
+[GAME] @@ You return to floor 23 of the dungeon.
+[GAME] You defeated crazy thief.
+[GAME] You defeated gnoll scout.
+[GAME] ** You must choose a visible enemy within 8 tiles.
+[GAME] You defeated crazy thief.
+[GAME] You defeated gnoll scout.
+[GAME] ** You must choose a visible enemy within 7 tiles.
+[GAME] You defeated succubus.
+[GAME] You defeated sewer crab.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated golem.
+[GAME] ** You must choose a visible enemy within 7 tiles.
+[GAME] You defeated vampire bat.
+[GAME] ** That enemy is already next to you.
+[GAME] You defeated crazy thief.
+[GAME] ** You must choose a visible enemy within 8 tiles.
+[GAME] You defeated skeleton.
+[GAME] You defeated skeleton.
+[GAME] You defeated vampire bat.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated skeleton.
+[GAME] @@ You return to floor 23 of the dungeon.
+[GAME] You defeated crazy thief.
+[GAME] ** You are charmed!
+[GAME] You defeated crazy thief.
+[GAME] You defeated gnoll brute.
+[GAME] ++ You found a place where the flow of mana is off!
+[GAME] You defeated skeleton.
+[GAME] You defeated crazy thief.
+[GAME] You defeated crazy thief.
+[GAME] You defeated succubus.
+[GAME] You defeated golem.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated skeleton.
+[GAME] You defeated vampire bat.
+[GAME] You defeated vampire bat.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated vampire bat.
+[GAME] ** You must choose a visible enemy within 6 tiles.
+[GAME] You defeated crazy thief.
+[GAME] You defeated crazy thief.
+[GAME] You defeated vampire bat.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated skeleton.
+[GAME] You defeated gnoll scout.
+[GAME] @@ You return to floor 22 of the dungeon.
+[GAME] You defeated golem.
+[GAME] You defeated succubus.
+[GAME] ** You must choose a visible enemy within 4 tiles.
+[GAME] You defeated golem.
+[GAME] You defeated vampire bat.
+[GAME] You defeated skeleton.
+[GAME] You defeated skeleton.
+[GAME] You defeated crazy thief.
+[GAME] You defeated sewer crab.
+[GAME] You defeated vampire bat.
+[GAME] You defeated vampire bat.
+[GAME] You defeated golem.
+[GAME] You defeated succubus.
+[GAME] ** You must choose a visible enemy within 6 tiles.
+[GAME] You defeated sewer crab.
+[GAME] ** That enemy is already next to you.
+[GAME] You defeated golem.
+[GAME] You defeated vampire bat.
+[GAME] You defeated vampire bat.
+[GAME] You defeated gnoll brute.
+[GAME] ** You must choose a visible enemy within 7 tiles.
+[GAME] ** You are charmed!
+[GAME] ** You are charmed by that enemy and can't attack them.
+[GAME] ** That enemy is already next to you.
+[GAME] You defeated gnoll brute.
+[GAME] @@ You return to floor 22 of the dungeon.
+[GAME] You defeated golem.
+[GAME] ++ You found a place where the flow of mana is off!
+[GAME] You defeated gnoll scout.
+[GAME] You defeated succubus.
+[GAME] ** You must choose a visible enemy within 8 tiles.
+[GAME] ** You must choose a visible enemy within 7 tiles.
+[GAME] You defeated crazy thief.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated vampire bat.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated skeleton.
+[GAME] You defeated vampire bat.
+[GAME] You defeated succubus.
+[GAME] ** That enemy is already next to you.
+[GAME] ** You must choose a visible enemy within 7 tiles.
+[GAME] You defeated golem.
+[GAME] You defeated crazy thief.
+[GAME] @@ You return to floor 23 of the dungeon.
+[GAME] ** You must choose a visible enemy within 8 tiles.
+[GAME] You defeated skeleton.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated sewer crab.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated sewer crab.
+[GAME] You defeated skeleton.
+[GAME] You defeated vampire bat.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated crazy thief.
+[GAME] You defeated skeleton.
+[GAME] You defeated skeleton.
+[GAME] You defeated vampire bat.
+[GAME] You defeated skeleton.
+[GAME] You defeated succubus.
+[GAME] You defeated vampire bat.
+[GAME] You defeated skeleton.
+[GAME] ++ You found a place where the flow of mana is off!
+[GAME] You defeated vampire bat.
+[GAME] You defeated sewer crab.
+[GAME] You defeated vampire bat.
+[GAME] You defeated crazy thief.
+[GAME] @@ You return to floor 23 of the dungeon.
+[GAME] ** You have unspent talent points!
+[GAME] You defeated vampire bat.
+[GAME] You defeated crazy thief.
+[GAME] You defeated sewer crab.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated sewer crab.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated vampire bat.
+[GAME] You defeated skeleton.
+[GAME] You defeated succubus.
+[GAME] ** You must choose a visible enemy within 8 tiles.
+[GAME] You defeated vampire bat.
+[GAME] You defeated crazy thief.
+[GAME] You defeated skeleton.
+[GAME] You defeated succubus.
+[GAME] You defeated crazy thief.
+[GAME] ++ You found a place where the flow of mana is off!
+[GAME] You defeated golem.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated vampire bat.
+[GAME] ** You are charmed!
+[GAME] You defeated sewer crab.
+[GAME] @@ You return to floor 22 of the dungeon.
+[GAME] You defeated succubus.
+[GAME] ** You must choose a visible enemy within 4 tiles.
+[GAME] You defeated vampire bat.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated vampire bat.
+[GAME] You defeated gnoll brute.
+[GAME] ** You must choose a visible enemy within 6 tiles.
+[GAME] You defeated golem.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated crazy thief.
+[GAME] You defeated vampire bat.
+[GAME] You defeated golem.
+[GAME] You defeated succubus.
+[GAME] You defeated golem.
+[GAME] You defeated vampire bat.
+[GAME] You defeated vampire bat.
+[GAME] You defeated sewer crab.
+[GAME] You defeated sewer crab.
+[GAME] You defeated vampire bat.
+[GAME] You defeated crazy thief.
+[GAME] You defeated gnoll scout.
+[GAME] ** You must choose a visible enemy within 7 tiles.
+[GAME] ** You must choose a visible enemy within 8 tiles.
+[GAME] ++ You found a place where the flow of mana is off!
+[GAME] You defeated crazy thief.
+[GAME] You defeated golem.
+[GAME] You defeated vampire bat.
+[GAME] You defeated succubus.
+[GAME] ** You must choose a visible enemy within 6 tiles.
+[GAME] You defeated vampire bat.
+[GAME] @@ You return to floor 23 of the dungeon.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated skeleton.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated vampire bat.
+[GAME] ** That enemy is already next to you.
+AP 짝 1459/998 시전 920 못 쓴 것 55 {COLLAPSE=2, STAR_LINK=18, STAR_VEIL=9, STAR_VOLLEY=7, SUN_EMBRACE=5, SUPERNOVA=14}
+AP END 시간 판 1 동작 3503 저장 1 한 일 {마법=920, 이동=8, 짝 한 바퀴=1}
+AP FUZZ spells:1/10 씨앗 2727682404 6.0분
+[Controllers] added manager for application, 1 managers active
+AP 이름 없는 아이템(건너뜀) HolyLance$HolyLanceVFX
+AP 이름 없는 아이템(건너뜀) GnollGeomancer$Boulder
+AP 그림 없는 몹(건너뜀) DirectableAlly
+AP 이름 없는 아이템(건너뜀) WandOfRegrowth$Dewcatcher$Seed
+AP 이름 없는 아이템(건너뜀) WandOfRegrowth$Seedpod$Seed
+AP 종류 아이템 678 몹 331 버프 451
+[GAME] @@ You return to floor 23 of the dungeon.
+AP 모드 아이템 383 원작 295
+AP 짝 9977 가운데 998, 1455부터
+[GAME] ** That enemy is already next to you.
+[GAME] You defeated succubus.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated vampire bat.
+[GAME] You defeated crazy thief.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated vampire bat.
+[GAME] You defeated vampire bat.
+[GAME] You defeated sewer crab.
+[GAME] You defeated skeleton.
+[GAME] You defeated succubus.
+[GAME] You defeated golem.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated vampire bat.
+[GAME] You defeated vampire bat.
+[GAME] You defeated golem.
+[GAME] You defeated crazy thief.
+[GAME] You defeated sewer crab.
+[GAME] @@ You return to floor 22 of the dungeon.
+[GAME] You defeated succubus.
+[GAME] You defeated skeleton.
+[GAME] ** You are charmed!
+[GAME] You defeated crazy thief.
+[GAME] You defeated crazy thief.
+[GAME] You defeated crazy thief.
+[GAME] You defeated crazy thief.
+[GAME] ** You must choose a visible enemy within 7 tiles.
+[GAME] You defeated skeleton.
+[GAME] ++ You found a place where the flow of mana is off!
+[GAME] ** You are charmed!
+[GAME] You defeated crazy thief.
+[GAME] ** You are charmed!
+[GAME] ** You are charmed by that enemy and can't attack them.
+[GAME] You defeated vampire bat.
+[GAME] You defeated crazy thief.
+[GAME] You defeated golem.
+[GAME] You defeated golem.
+[GAME] You defeated succubus.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated succubus.
+[GAME] @@ You return to floor 22 of the dungeon.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated golem.
+[GAME] You defeated sewer crab.
+[GAME] You defeated vampire bat.
+[GAME] You defeated vampire bat.
+[GAME] You defeated golem.
+[GAME] ** You sense a deadly presence.
+[GAME] ++ You found a place where the flow of mana is off!
+[GAME] You defeated golem.
+[GAME] You defeated crazy thief.
+[GAME] You defeated vampire bat.
+[GAME] You defeated golem.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated golem.
+[GAME] You defeated sewer crab.
+[GAME] ** You must choose a visible enemy within 8 tiles.
+[GAME] You defeated gnoll brute.
+[GAME] ** You must choose a visible enemy within 7 tiles.
+[GAME] You defeated vampire bat.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated skeleton.
+[GAME] You defeated golem.
+[GAME] You defeated skeleton.
+[GAME] You defeated skeleton.
+[GAME] @@ You return to floor 22 of the dungeon.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated crazy thief.
+[GAME] ** You must choose a visible enemy within 7 tiles.
+[GAME] You defeated gnoll brute.
+[GAME] ** You must choose a visible enemy within 7 tiles.
+[GAME] ** You must choose a visible enemy within 7 tiles.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated skeleton.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated crazy thief.
+[GAME] ** That enemy is already next to you.
+[GAME] ** You must choose a visible enemy within 8 tiles.
+[GAME] You defeated crazy thief.
+[GAME] You defeated gnoll brute.
+[GAME] ** There's nothing to take there.
+[GAME] You defeated vampire bat.
+[GAME] ** You noticed something.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated skeleton.
+[GAME] You defeated succubus.
+[GAME] You defeated gnoll brute.
+[GAME] @@ You return to floor 23 of the dungeon.
+[GAME] ** That enemy is already next to you.
+[GAME] ** You must choose a visible enemy within 7 tiles.
+[GAME] You defeated vampire bat.
+[GAME] You defeated skeleton.
+[GAME] ** You are charmed!
+[GAME] You defeated crazy thief.
+[GAME] You defeated vampire bat.
+[GAME] You defeated gnoll brute.
+[GAME] ** You are charmed!
+[GAME] You defeated gnoll brute.
+[GAME] You defeated golem.
+[GAME] You defeated succubus.
+[GAME] You defeated succubus.
+[GAME] You defeated crazy thief.
+[GAME] You defeated vampire bat.
+[GAME] You hear something die in the distance.
+[GAME] You defeated crazy thief.
+[GAME] You defeated vampire bat.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated crazy thief.
+[GAME] @@ You return to floor 23 of the dungeon.
+[GAME] ** You must choose a visible enemy within 7 tiles.
+[GAME] ** That enemy is already next to you.
+[GAME] You defeated crazy thief.
+[GAME] You defeated crazy thief.
+[GAME] You defeated crazy thief.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated crazy thief.
+[GAME] You defeated sewer crab.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated succubus.
+[GAME] ** You must choose a visible enemy within 7 tiles.
+[GAME] You defeated skeleton.
+[GAME] You defeated succubus.
+[GAME] You defeated vampire bat.
+[GAME] You defeated golem.
+[GAME] You defeated golem.
+[GAME] @@ You return to floor 23 of the dungeon.
+[GAME] ** You have unspent talent points!
+[GAME] ** You must choose a visible enemy within 8 tiles.
+[GAME] You defeated golem.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated golem.
+[GAME] You defeated vampire bat.
+[GAME] You defeated crazy thief.
+[GAME] You defeated vampire bat.
+[GAME] You defeated vampire bat.
+[GAME] You defeated dwarf monk.
+[GAME] ** You must choose a visible enemy within 4 tiles.
+[GAME] You defeated skeleton.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated crazy thief.
+[GAME] You defeated skeleton.
+[GAME] ** You must choose a visible enemy within 8 tiles.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated golem.
+[GAME] ++ You found a place where the flow of mana is off!
+[GAME] ** That enemy is already next to you.
+[GAME] You defeated crazy thief.
+[GAME] You defeated vampire bat.
+[GAME] You defeated gnoll brute.
+[GAME] @@ You return to floor 23 of the dungeon.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated vampire bat.
+[GAME] You defeated crazy thief.
+[GAME] ** That enemy is already next to you.
+[GAME] You defeated vampire bat.
+[GAME] You defeated succubus.
+[GAME] You defeated crazy thief.
+[GAME] You defeated crazy thief.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated vampire bat.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated skeleton.
+[GAME] You defeated crazy thief.
+[GAME] You defeated vampire bat.
+[GAME] You defeated crazy thief.
+[GAME] ** That enemy is already next to you.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated skeleton.
+[GAME] ++ You found a place where the flow of mana is off!
+[GAME] You defeated vampire bat.
+[GAME] You defeated vampire bat.
+[GAME] You defeated vampire bat.
+[GAME] You defeated vampire bat.
+[GAME] You defeated golem.
+[GAME] You defeated golem.
+[GAME] You defeated vampire bat.
+[GAME] You defeated succubus.
+[GAME] You defeated vampire bat.
+[GAME] ** You must choose a visible enemy within 8 tiles.
+[GAME] You defeated crazy thief.
+[GAME] You defeated skeleton.
+[GAME] You defeated gnoll brute.
+[GAME] ** There's nothing to take there.
+[GAME] You defeated gnoll brute.
+[GAME] ** You are charmed!
+[GAME] ** That enemy is already next to you.
+[GAME] You defeated succubus.
+[GAME] You defeated golem.
+[GAME] You defeated crazy thief.
+[GAME] ** You must choose a visible enemy within 8 tiles.
+[GAME] You defeated golem.
+[GAME] You defeated golem.
+[GAME] @@ You return to floor 22 of the dungeon.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated crazy thief.
+[GAME] You defeated golem.
+[GAME] You defeated sewer crab.
+[GAME] You defeated vampire bat.
+[GAME] ** You are charmed!
+[GAME] You defeated skeleton.
+[GAME] You defeated skeleton.
+[GAME] ** You are charmed!
+[GAME] ** You are charmed by that enemy and can't attack them.
+[GAME] You defeated vampire bat.
+AP 짝 1941/998 시전 907 못 쓴 것 47 {COLLAPSE=8, STAR_LINK=6, STAR_VEIL=7, STAR_VOLLEY=9, SUN_EMBRACE=7, SUPERNOVA=10}
+AP END 시간 판 1 동작 3415 저장 1 한 일 {마법=907, 이동=8}
+AP FUZZ spells:1/10 씨앗 2727682435 6.0분
+[Controllers] added manager for application, 1 managers active
+AP 이름 없는 아이템(건너뜀) HolyLance$HolyLanceVFX
+AP 이름 없는 아이템(건너뜀) GnollGeomancer$Boulder
+AP 그림 없는 몹(건너뜀) DirectableAlly
+AP 이름 없는 아이템(건너뜀) WandOfRegrowth$Dewcatcher$Seed
+AP 이름 없는 아이템(건너뜀) WandOfRegrowth$Seedpod$Seed
+AP 종류 아이템 678 몹 331 버프 451
+[GAME] @@ You return to floor 22 of the dungeon.
+[GAME] ** You have unspent talent points!
+AP 모드 아이템 383 원작 295
+AP 짝 9977 가운데 998, 1940부터
+[GAME] You defeated sewer crab.
+[GAME] ++ You found a place where the flow of mana is off!
+[GAME] ** You must choose a visible enemy within 8 tiles.
+[GAME] You defeated crazy thief.
+[GAME] You defeated skeleton.
+[GAME] ** You must choose a visible enemy within 7 tiles.
+[GAME] You defeated crazy thief.
+[GAME] ** You must choose a visible enemy within 4 tiles.
+[GAME] You defeated crazy thief.
+[GAME] You defeated sewer crab.
+[GAME] You defeated skeleton.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated golem.
+[GAME] You defeated vampire bat.
+[GAME] @@ You return to floor 23 of the dungeon.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated skeleton.
+[GAME] You defeated vampire bat.
+AP 짝 한 바퀴 998
+[GAME] You defeated gnoll brute.
+[GAME] You defeated golem.
+[GAME] You defeated crazy thief.
+[GAME] You defeated golem.
+[GAME] ** You must choose a visible enemy within 6 tiles.
+[GAME] You defeated skeleton.
+[GAME] You defeated skeleton.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated crazy thief.
+[GAME] You defeated crazy thief.
+[GAME] You defeated vampire bat.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated vampire bat.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated crazy thief.
+[GAME] ** You must choose a visible enemy within 6 tiles.
+[GAME] You defeated crazy thief.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated crazy thief.
+[GAME] You defeated gnoll brute.
+[GAME] @@ You return to floor 22 of the dungeon.
+[GAME] You defeated succubus.
+[GAME] ** You are charmed!
+[GAME] ** You are charmed by that enemy and can't attack them.
+[GAME] You defeated succubus.
+[GAME] ** That enemy is already next to you.
+[GAME] ** You are charmed!
+[GAME] You defeated skeleton.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated sewer crab.
+[GAME] You defeated crazy thief.
+[GAME] You defeated golem.
+[GAME] You defeated crazy thief.
+[GAME] You defeated gnoll scout.
+[GAME] ++ You found a place where the flow of mana is off!
+[GAME] ** You are charmed!
+[GAME] You defeated vampire bat.
+[GAME] ** You are charmed!
+[GAME] You defeated crazy thief.
+[GAME] You defeated crazy thief.
+[GAME] You defeated gnoll brute.
+[GAME] @@ You return to floor 23 of the dungeon.
+[GAME] ++ You found a place where the flow of mana is off!
+[GAME] You defeated dwarf monk.
+[GAME] ** You must choose a visible enemy within 8 tiles.
+[GAME] You defeated sewer crab.
+[GAME] You defeated crazy thief.
+[GAME] You defeated succubus.
+[GAME] You defeated succubus.
+[GAME] ** You must choose a visible enemy within 7 tiles.
+[GAME] ** You must choose a visible enemy within 6 tiles.
+[GAME] ** You must choose a visible enemy within 8 tiles.
+[GAME] You defeated gnoll brute.
+[GAME] ** You must choose a visible enemy within 5 tiles.
+[GAME] You defeated golem.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated golem.
+[GAME] You defeated gnoll brute.
+[GAME] ** The fire consumes your offering and grows stronger.
+[GAME] You defeated gnoll brute.
+[GAME] ** The fire consumes your offering and grows stronger.
+[GAME] You defeated skeleton.
+[GAME] ** The fire flares and then dissipates, leaving a reward behind!
+[GAME] ** You must choose a visible enemy within 8 tiles.
+[GAME] You defeated crazy thief.
+[GAME] ** That enemy is already next to you.
+[GAME] You defeated skeleton.
+[GAME] You defeated succubus.
+[GAME] You defeated golem.
+[GAME] You defeated golem.
+[GAME] ** You are charmed!
+[GAME] You defeated gnoll scout.
+[GAME] You defeated vampire bat.
+[GAME] ** You must choose a visible enemy within 8 tiles.
+[GAME] @@ You return to floor 22 of the dungeon.
+[GAME] You defeated golem.
+[GAME] You defeated vampire bat.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated skeleton.
+[GAME] ** That enemy is already next to you.
+[GAME] You defeated golem.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated dwarf monk.
+[GAME] ** That enemy is already next to you.
+[GAME] You defeated vampire bat.
+[GAME] You defeated skeleton.
+[GAME] You defeated vampire bat.
+[GAME] You defeated vampire bat.
+[GAME] You defeated sewer crab.
+[GAME] You defeated skeleton.
+[GAME] You defeated vampire bat.
+[GAME] You defeated succubus.
+[GAME] You defeated golem.
+[GAME] ** You must choose a visible enemy within 7 tiles.
+[GAME] @@ You return to floor 22 of the dungeon.
+[GAME] ** You have unspent talent points!
+[GAME] You defeated skeleton.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated vampire bat.
+[GAME] ** You catch fire!
+[GAME] You defeated sewer crab.
+[GAME] ** You must choose a visible enemy within 7 tiles.
+[GAME] You defeated succubus.
+[GAME] ** You are charmed!
+[GAME] ** You must choose a visible enemy within 8 tiles.
+[GAME] You defeated sewer crab.
+[GAME] You defeated vampire bat.
+[GAME] ** That enemy is already next to you.
+[GAME] You defeated sewer crab.
+[GAME] ** You must choose a visible enemy within 7 tiles.
+[GAME] ** You must choose a visible enemy within 8 tiles.
+[GAME] You defeated golem.
+[GAME] You defeated succubus.
+[GAME] You defeated sewer crab.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated golem.
+[GAME] ** You are charmed!
+[GAME] You defeated golem.
+[GAME] ** You must choose a visible enemy within 7 tiles.
+[GAME] @@ You return to floor 22 of the dungeon.
+[GAME] You defeated golem.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated golem.
+[GAME] You defeated vampire bat.
+[GAME] You defeated crazy thief.
+[GAME] You defeated succubus.
+[GAME] ** You are charmed!
+[GAME] ** You are charmed by that enemy and can't attack them.
+[GAME] You defeated crazy thief.
+[GAME] You defeated vampire bat.
+[GAME] You defeated vampire bat.
+[GAME] You defeated succubus.
+[GAME] You defeated vampire bat.
+[GAME] You defeated succubus.
+[GAME] You defeated crazy thief.
+[GAME] ** You are charmed!
+[GAME] You defeated golem.
+[GAME] You defeated skeleton.
+[GAME] You defeated golem.
+[GAME] You defeated vampire bat.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated crazy thief.
+[GAME] @@ You return to floor 22 of the dungeon.
+[GAME] You defeated succubus.
+[GAME] You defeated golem.
+[GAME] You defeated crazy thief.
+[GAME] You defeated vampire bat.
+[GAME] You defeated crazy thief.
+[GAME] You defeated skeleton.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated succubus.
+[GAME] You defeated succubus.
+[GAME] You defeated vampire bat.
+[GAME] You defeated vampire bat.
+[GAME] You defeated succubus.
+[GAME] You defeated sewer crab.
+[GAME] ** You must choose a visible enemy within 8 tiles.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated vampire bat.
+[GAME] You defeated succubus.
+[GAME] You defeated sewer crab.
+[GAME] You defeated skeleton.
+[GAME] ** You are charmed!
+[GAME] You defeated sewer crab.
+[GAME] You defeated vampire bat.
+[GAME] You defeated vampire bat.
+[GAME] You defeated golem.
+[GAME] You defeated succubus.
+[GAME] You defeated sewer crab.
+[GAME] You defeated golem.
+[GAME] @@ You return to floor 22 of the dungeon.
+[GAME] ** You have unspent talent points!
+[GAME] You defeated crazy thief.
+[GAME] You defeated golem.
+AP 짝 2408/998 시전 863 못 쓴 것 50 {COLLAPSE=2, STAR_LINK=17, STAR_VEIL=8, STAR_VOLLEY=7, SUN_EMBRACE=5, SUPERNOVA=11}
+AP END 시간 판 1 동작 3286 저장 1 한 일 {마법=863, 이동=8, 짝 한 바퀴=1, 창 Chasm$1$1=1}
+AP FUZZ spells:1/10 씨앗 2727682466 6.0분
+[Controllers] added manager for application, 1 managers active
+AP 이름 없는 아이템(건너뜀) HolyLance$HolyLanceVFX
+AP 이름 없는 아이템(건너뜀) GnollGeomancer$Boulder
+AP 그림 없는 몹(건너뜀) DirectableAlly
+AP 이름 없는 아이템(건너뜀) WandOfRegrowth$Dewcatcher$Seed
+AP 이름 없는 아이템(건너뜀) WandOfRegrowth$Seedpod$Seed
+AP 종류 아이템 678 몹 331 버프 451
+[GAME] @@ You return to floor 22 of the dungeon.
+[GAME] ** You have unspent talent points!
+AP 모드 아이템 383 원작 295
+AP 짝 9977 가운데 998, 2405부터
+[GAME] You defeated golem.
+[GAME] You defeated vampire bat.
+[GAME] You defeated crazy thief.
+[GAME] You defeated crazy thief.
+[GAME] You defeated sewer crab.
+[GAME] You defeated crazy thief.
+[GAME] You defeated crazy thief.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated dwarf monk.
+[GAME] ++ You found a place where the flow of mana is off!
+[GAME] ** That enemy is already next to you.
+[GAME] ** You are charmed!
+[GAME] ** You are charmed!
+[GAME] ** You must choose a visible enemy within 8 tiles.
+[GAME] You defeated gnoll scout.
+[GAME] ** You must choose a visible enemy within 7 tiles.
+[GAME] You defeated gnoll brute.
+[GAME] ** That enemy is already next to you.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated succubus.
+[GAME] @@ You return to floor 23 of the dungeon.
+[GAME] You defeated crazy thief.
+[GAME] You defeated golem.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated crazy thief.
+[GAME] ** You must choose a visible enemy within 6 tiles.
+[GAME] You defeated golem.
+[GAME] You defeated dwarf monk.
+[GAME] ** You must choose a visible enemy within 8 tiles.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated golem.
+[GAME] ** You are charmed!
+[GAME] You defeated succubus.
+[GAME] You defeated sewer crab.
+[GAME] You defeated vampire bat.
+[GAME] ** You must choose a visible enemy within 8 tiles.
+[GAME] ** You must choose a visible enemy within 8 tiles.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated succubus.
+[GAME] You defeated succubus.
+[GAME] You defeated crazy thief.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated crazy thief.
+[GAME] You defeated sewer crab.
+[GAME] You defeated golem.
+[GAME] You defeated crazy thief.
+[GAME] @@ You return to floor 22 of the dungeon.
+[GAME] ** You have unspent talent points!
+[GAME] You defeated vampire bat.
+[GAME] You defeated skeleton.
+[GAME] ++ You found a place where the flow of mana is off!
+[GAME] You defeated skeleton.
+[GAME] You defeated crazy thief.
+[GAME] You defeated succubus.
+[GAME] You defeated skeleton.
+[GAME] You defeated skeleton.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated golem.
+[GAME] You defeated gnoll scout.
+[GAME] ** You must choose a visible enemy within 7 tiles.
+[GAME] You defeated skeleton.
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] You defeated dwarf monk.
+[GAME] You defeated skeleton.
+[GAME] You defeated golem.
+[GAME] You defeated golem.
+[GAME] ** You must choose a visible enemy within 8 tiles.
+[GAME] You defeated crazy thief.
+[GAME] You defeated gnoll scout.
+[GAME] You hear something die in the distance.
+[GAME] @@ You return to floor 22 of the dungeon.
+[GAME] You defeated vampire bat.
+[GAME] ++ You found a place where the flow of mana is off!
+[GAME] You defeated golem.
+[GAME] You defeated vampire bat.
+[GAME] You defeated crazy thief.
+[GAME] You defeated succubus.
+[GAME] You defeated vampire bat.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated golem.
+[GAME] ** You must choose a visible enemy within 7 tiles.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated vampire bat.
+[GAME] You defeated golem.
+[GAME] You defeated golem.
+[GAME] ** You are charmed!
+[GAME] ** You are charmed by that enemy and can't attack them.
+[GAME] You defeated succubus.
+[GAME] You defeated skeleton.
+[GAME] You defeated succubus.
+[GAME] You defeated skeleton.
+[GAME] You defeated golem.
+[GAME] ** You are charmed!
+[GAME] You defeated vampire bat.
+[GAME] You defeated gnoll scout.
+[GAME] ** You must choose a visible enemy within 7 tiles.
+[GAME] You defeated vampire bat.
+[GAME] You defeated golem.
+[GAME] You defeated crazy thief.
+[GAME] You defeated sewer crab.
+[GAME] You defeated golem.
+[GAME] You defeated succubus.
+[GAME] You defeated vampire bat.
+[GAME] @@ You return to floor 23 of the dungeon.
+[GAME] ** You have unspent talent points!
+[GAME] You defeated crazy thief.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated sewer crab.
+[GAME] You defeated sewer crab.
+[GAME] ** You must choose a visible enemy within 7 tiles.
+[GAME] You defeated skeleton.
+[GAME] You defeated crazy thief.
+[GAME] ** That enemy is already next to you.
+[GAME] ** That enemy is already next to you.
+[GAME] You defeated vampire bat.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated vampire bat.
+[GAME] You defeated vampire bat.
+[GAME] You defeated gnoll brute.
+[GAME] ** You must choose a visible enemy within 7 tiles.
+[GAME] You defeated skeleton.
+[GAME] You defeated vampire bat.
+[GAME] You defeated gnoll brute.
+[GAME] ** That enemy is already next to you.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated golem.
+[GAME] You defeated sewer crab.
+[GAME] You defeated gnoll brute.
+[GAME] ** You must choose a visible enemy within 7 tiles.
+[GAME] You defeated golem.
+[GAME] @@ You return to floor 23 of the dungeon.
+[GAME] You defeated crazy thief.
+[GAME] You defeated skeleton.
+[GAME] You defeated crazy thief.
+[GAME] You defeated crazy thief.
+AP BUG 마나 | 쓴 마나가 다름 CHAIN
+   뜻 8 인데 -4
+   층 3/0 HallsLevel 도전 512 영웅 MAGE(어나더)/GRAND_MAGE/ManaRelease lv30 HP165/165 ready=false
+   앞 동작
+      ══ 마법 MOON_SCHOOL FULL_MOON → MOON_BLADE
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE SHADE_HAND → PROMINENCE
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE GREATSWORD → GLACIER
+      바쁜 중에 칸 누름
+      ══ 마법 STORM_SCHOOL CHAIN → BLINK
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      이동 3/0
+      ══ 마법 GRAND_MAGE ARCANE_RAY → THUNDER_SPEAR
+      ══ 마법 ECLIPSE_SCHOOL SOUL_REAP → CONTAGION
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE NEBULA → IRON_CHAIN
+      바쁜 중에 칸 누름
+      ══ 마법 BATTLE_MAGE FLASH_DASH → SLASH
+      바쁜 중에 칸 누름
+      ══ 마법 FIRE_SCHOOL FLAME_CLOAK → BLINK
+      ══ 마법 GRAND_MAGE QUICKSAND → DETONATE
+      ══ 마법 GRAND_MAGE BOULDER → CHAIN
+AP    그림 bug1 마나 | 쓴 마나가 다름 CHAIN
+[GAME] You defeated vampire bat.
+[GAME] You defeated golem.
+[GAME] You defeated gnoll brute.
+[GAME] ++ You found a place where the flow of mana is off!
+[GAME] You defeated vampire bat.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated golem.
+[GAME] You defeated succubus.
+[GAME] You defeated golem.
+[GAME] You defeated skeleton.
+[GAME] You defeated vampire bat.
+[GAME] You defeated golem.
+[GAME] ** That enemy is already next to you.
+[GAME] You defeated golem.
+[GAME] You defeated vampire bat.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated golem.
+[GAME] You defeated golem.
+[GAME] You defeated golem.
+[GAME] You defeated skeleton.
+[GAME] ** You must choose a visible enemy within 7 tiles.
+[GAME] @@ You return to floor 22 of the dungeon.
+[GAME] ** You must choose a visible enemy within 8 tiles.
+[GAME] You defeated sewer crab.
+[GAME] You defeated vampire bat.
+[GAME] You defeated gnoll scout.
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] You defeated vampire bat.
+[GAME] You defeated vampire bat.
+[GAME] You defeated succubus.
+[GAME] You defeated golem.
+[GAME] You defeated golem.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated vampire bat.
+[GAME] You defeated golem.
+[GAME] ++ You found a place where the flow of mana is off!
+[GAME] You defeated golem.
+[GAME] You defeated succubus.
+[GAME] You defeated succubus.
+[GAME] You defeated sewer crab.
+[GAME] You defeated golem.
+[GAME] You defeated skeleton.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated dwarf monk.
+[GAME] @@ You return to floor 22 of the dungeon.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated crazy thief.
+[GAME] You defeated vampire bat.
+[GAME] You defeated gnoll brute.
+[GAME] ** You must choose a visible enemy within 7 tiles.
+[GAME] You defeated sewer crab.
+[GAME] You defeated vampire bat.
+[GAME] You defeated succubus.
+[GAME] ** You must choose a visible enemy within 7 tiles.
+[GAME] ** You must choose a visible enemy within 8 tiles.
+[GAME] You defeated dwarf monk.
+[GAME] ** That enemy is already next to you.
+[GAME] You defeated golem.
+[GAME] You defeated skeleton.
+[GAME] You defeated golem.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated crazy thief.
+[GAME] You defeated crazy thief.
+[GAME] You defeated vampire bat.
+[GAME] ** That enemy is already next to you.
+[GAME] You defeated golem.
+[GAME] You defeated skeleton.
+[GAME] You defeated vampire bat.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated succubus.
+[GAME] You defeated vampire bat.
+[GAME] @@ You return to floor 22 of the dungeon.
+[GAME] ** That enemy is already next to you.
+[GAME] You defeated golem.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated gnoll brute.
+[GAME] ++ You found a place where the flow of mana is off!
+[GAME] You defeated golem.
+[GAME] You defeated crazy thief.
+[GAME] You defeated golem.
+AP 짝 2894/998 시전 905 못 쓴 것 51 {COLLAPSE=7, STAR_LINK=8, STAR_VEIL=8, STAR_VOLLEY=9, SUN_EMBRACE=7, SUPERNOVA=12}
+AP END 시간 판 1 동작 3437 저장 1 한 일 {마법=905, 이동=8}
+   합 1 마나 | 쓴 마나가 다름 CHAIN
