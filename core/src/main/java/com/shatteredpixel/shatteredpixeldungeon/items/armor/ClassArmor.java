@@ -146,6 +146,7 @@ abstract public class ClassArmor extends Armor {
 			classArmor.seal = armor.seal;
 		}
 		classArmor.glyphHardened = armor.glyphHardened;
+		classArmor.mark = armor.mark;   //모드: 책갈피도 함께
 		classArmor.cursed = armor.cursed;
 		classArmor.curseInfusionBonus = armor.curseInfusionBonus;
 		classArmor.masteryPotionBonus = armor.masteryPotionBonus;
@@ -274,6 +275,9 @@ abstract public class ClassArmor extends Armor {
 										((HeroSprite) hero.sprite).updateArmor();
 									}
 								}
+								//모드: 이 갑옷의 책갈피는 돌려받고, 옮겨 오는 갑옷의 책갈피를 이어받음
+								com.shatteredpixel.shatteredpixeldungeon.items.Bookmark.rescue( ClassArmor.this );
+								mark = armor.mark;
 								level(armor.trueLevel());
 								tier = armor.tier;
 								eroded = armor.eroded();

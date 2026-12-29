@@ -256,7 +256,8 @@ public class Gacha {
 	public static void doBreak( Hero hero, Item it, Item other ){
 		it.limitBreak = Math.min( MAX_BREAK, it.limitBreak + other.limitBreak );
 		//강화 수치는 더 높은 쪽을 따름
-		if (other.level() > it.level()) it.level( other.level() );
+		com.shatteredpixel.shatteredpixeldungeon.items.Bookmark.rescue( other );   //녹아 없어지는 쪽의 책갈피는 돌아옴
+		if (other.level() > it.level() - com.shatteredpixel.shatteredpixeldungeon.items.Bookmark.bonus( it )) it.level( other.level() );
 		other.detachAll( hero.belongings.backpack );
 		hero.sprite.operate( hero.pos );
 		hero.sprite.emitter().burst( Speck.factory( Speck.STAR ), 14 );

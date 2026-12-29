@@ -398,6 +398,7 @@ public class DriedRose extends Artifact {
 
 	//모드: 유령 퀘스트에서 받은 장비에 유령의 추억이 깃들어 전용 장비가 됨. 마법 부여·상형문자와 조정은 그대로 옮겨 감
 	private Item remember( Item item ){
+		com.shatteredpixel.shatteredpixeldungeon.items.Bookmark.rescue( item );   //책갈피는 영웅에게 돌아옴
 		if (item instanceof MeleeWeapon){
 			MeleeWeapon from = (MeleeWeapon) item;
 			AdventureRecord to = new AdventureRecord();

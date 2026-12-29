@@ -365,8 +365,11 @@ public class WndUpgrade extends Window {
 		// various messages relating to enchantments and curses
 		if (!(upgrader instanceof MagicalInfusion)) {
 
-			if ((toUpgrade instanceof Weapon && ((Weapon) toUpgrade).hasGoodEnchant())
-					|| (toUpgrade instanceof Armor && ((Armor) toUpgrade).hasGoodGlyph())) {
+			//모드: 책갈피로 고른 마법은 사라지지 않고, 책갈피의 +1은 사라질 확률에 들지 않음
+			if (!com.shatteredpixel.shatteredpixeldungeon.items.Bookmark.holds( toUpgrade )
+					&& ((toUpgrade instanceof Weapon && ((Weapon) toUpgrade).hasGoodEnchant())
+					|| (toUpgrade instanceof Armor && ((Armor) toUpgrade).hasGoodGlyph()))) {
+				levelFrom -= com.shatteredpixel.shatteredpixeldungeon.items.Bookmark.bonus( toUpgrade );
 				int lossChance;
 				if ((toUpgrade instanceof Weapon && ((Weapon) toUpgrade).enchantHardened)
 						|| (toUpgrade instanceof Armor && ((Armor) toUpgrade).glyphHardened)) {

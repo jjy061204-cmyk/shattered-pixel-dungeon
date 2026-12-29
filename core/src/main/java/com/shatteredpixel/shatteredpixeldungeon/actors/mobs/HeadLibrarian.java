@@ -36,9 +36,8 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Beam;
 import com.shatteredpixel.shatteredpixeldungeon.effects.MageFX;
 import com.shatteredpixel.shatteredpixeldungeon.items.artifacts.DriedRose;
-import com.shatteredpixel.shatteredpixeldungeon.items.quest.AbyssRoot;
-import com.shatteredpixel.shatteredpixeldungeon.items.quest.EarthCore;
-import com.shatteredpixel.shatteredpixeldungeon.items.quest.LightDarkShard;
+import com.shatteredpixel.shatteredpixeldungeon.items.quest.ChargedSpellbook;
+import com.shatteredpixel.shatteredpixeldungeon.items.quest.LibrarianTrace;
 import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfTeleportation;
 import com.shatteredpixel.shatteredpixeldungeon.levels.DimensionChapter;
 import com.shatteredpixel.shatteredpixeldungeon.levels.LibraryBossLevel;
@@ -632,8 +631,9 @@ public class HeadLibrarian extends Mob implements ChampionStrike.Struck {
 
 		if (hall() != null) hall().onBossDefeated( where );
 		DimensionChapter.spawnAmulet( Dungeon.level, where );
-		//서고에 간직되어 있던 유물 하나 (합성 재료)
-		DimensionChapter.dropBeside( Random.oneOf( new AbyssRoot(), new LightDarkShard(), new EarthCore() ), where );
+		//전리품 둘 (12-30, 사용자 요청): 마탄·번개의 마법 막대에 쓰는 합성 재료와, 연금술로 책갈피가 되는 금서의 쪽
+		DimensionChapter.dropBeside( new ChargedSpellbook(), where );
+		DimensionChapter.dropBeside( new LibrarianTrace(), where );
 		yell( Messages.get( this, "defeated" ) );
 		DimensionChapter.ensureAmulet();
 	}

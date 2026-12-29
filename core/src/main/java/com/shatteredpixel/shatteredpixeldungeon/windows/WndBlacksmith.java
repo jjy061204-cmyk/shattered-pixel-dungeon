@@ -273,6 +273,7 @@ public class WndBlacksmith extends Window {
 						((EquipableItem)second).doUnequip( Dungeon.hero, false );
 					}
 					second.detachAll( Dungeon.hero.belongings.backpack );
+					com.shatteredpixel.shatteredpixeldungeon.items.Bookmark.rescue( second );   //녹아 없어지는 쪽의 책갈피는 돌아옴
 
 					if (second instanceof Armor){
 						BrokenSeal seal = ((Armor) second).checkSeal();

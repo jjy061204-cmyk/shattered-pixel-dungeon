@@ -486,17 +486,19 @@ public class MeleeWeapon extends Weapon {
 	public int value() {
 		int price = 20 * tier;
 		//모드: 깃든 정령은 팔 때 자연으로 돌아가므로 값에 셈하지 않음
-		if (hasGoodEnchant() && !(enchantment instanceof com.shatteredpixel.shatteredpixeldungeon.items.weapon.enchantments.SpiritEnchant)) {
+		Enchantment own = (Enchantment) com.shatteredpixel.shatteredpixeldungeon.items.Bookmark.own( this );
+		if (own != null && !own.curse() && !(own instanceof com.shatteredpixel.shatteredpixeldungeon.items.weapon.enchantments.SpiritEnchant)) {
 			price *= 1.5f;
-			if (enchantment instanceof Crystal){
+			if (own instanceof Crystal){
 				price *= 3;
 			}
 		}
 		if (cursedKnown && (cursed || hasCurseEnchant())) {
 			price /= 2;
 		}
-		if (levelKnown && level() > 0) {
-			price *= (level() + 1);
+		int lvl = level() - com.shatteredpixel.shatteredpixeldungeon.items.Bookmark.bonus( this );   //책갈피는 팔 때 돌아옴
+		if (levelKnown && lvl > 0) {
+			price *= (lvl + 1);
 		}
 		if (price < 1) {
 			price = 1;

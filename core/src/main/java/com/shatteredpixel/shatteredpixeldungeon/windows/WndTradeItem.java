@@ -246,6 +246,7 @@ public class WndTradeItem extends WndInfoItem {
 		item.detachAll( hero.belongings.backpack );
 
 		//모드: 정령이 깃든 장비를 팔면 정령은 자연으로 돌아가고 장비만 팔림
+		com.shatteredpixel.shatteredpixeldungeon.items.Bookmark.rescue( item );
 		releaseSpirits( item );
 
 		if (item instanceof MissileWeapon && item.isUpgradable()){

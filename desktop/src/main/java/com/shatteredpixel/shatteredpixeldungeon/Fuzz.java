@@ -60,7 +60,7 @@ public class Fuzz extends AutoPlay {
 		SPDSettings.intro( false ); if (!new File( "ap/save/cold.bin" ).exists()) SPDSettings.language( chance( 12 ) ? Languages.ENGLISH : Languages.KOREAN ); SPDSettings.challenges( 0 );
 		wide = (seed & 3) == 3; cfg.setWindowedMode( wide ? 1200 : 405, wide ? 540 : 900 ); SPDSettings.put( SPDSettings.KEY_FULLSCREEN, false ); SPDSettings.scale( 3 ); SPDSettings.interfaceSize( 0 );
 		cfg.disableAudio( true ); cfg.useVsync( false ); cfg.setForegroundFPS( 0 );
-		new Lwjgl3Application( mode.matches( "mix|pick|brew|stack|arts" ) ? new Mix() : new Fuzz(), cfg );
+		new Lwjgl3Application( mode.matches( "mix|pick|brew|stack|arts|spells|blades" ) ? new Mix() : new Fuzz(), cfg );
 	}
 
 	// ── 기록
@@ -150,7 +150,7 @@ public class Fuzz extends AutoPlay {
 
 	// ── 한 판의 흐름
 	Object gs; long gsAt; boolean busyNoted; int st = 0; long next, ready0 = System.currentTimeMillis(), wnd0, sessEnd, travelAt, saveAt, sceneAt; int wndHits; Window lastWnd; boolean mortal, moving; String lastScene = "";
-	int heroNo(){ if (mode.equals( "arts" )) return new int[]{ 15, 7, 13, 6, 10, 15, 13, 14, 0, 11 }[Math.max( 0, who ) % 10]; if (mode.matches( "play|mix|pick|stack" ) || mode.equals( "mortal" ) && who > 0) return who % 16; return (part + turn * 5) % 16; }
+	int heroNo(){ if (mode.equals( "spells" )) return 9; if (mode.equals( "blades" )) return 8; if (mode.equals( "arts" )) return new int[]{ 15, 7, 13, 6, 10, 15, 13, 14, 0, 11 }[Math.max( 0, who ) % 10]; if (mode.matches( "play|mix|pick|stack" ) || mode.equals( "mortal" ) && who > 0) return who % 16; return (part + turn * 5) % 16; }
 	int turn = 0; static final File CNT = new File( "ap/save/count.txt" ); int count() throws Exception { int n = 0; if (CNT.exists()){ BufferedReader r = new BufferedReader( new FileReader( CNT ) ); n = Integer.parseInt( r.readLine().trim() ); r.close(); } FileWriter w = new FileWriter( CNT ); w.write( "" + (n + 1) ); w.close(); return n; }
 	@Override void tick() throws Exception {
 		try { fuzz(); } catch (Throwable e){ while (e instanceof java.lang.reflect.InvocationTargetException && e.getCause() != null) e = e.getCause(); bug( "누름 오류", "", e ); next = System.currentTimeMillis() + 200; }
@@ -200,10 +200,10 @@ public class Fuzz extends AutoPlay {
 
 	// ── 준비
 	void arriveAt( Hero h ) throws Exception {
-		long now = System.currentTimeMillis(); next = now + 120; if (st == 1){ st = 2; setup( h ); travelAt = now + 1500; saveAt = now + 20000 + ri( 15000 ); sessEnd = now + (mode.matches( "items|mobs|buffs|pick" ) ? 240000 : mode.matches( "brew|stack" ) ? 9000000 : mortal ? 100000 : 170000); if (mode.equals( "mix" )){ int[] D = { 3, 4, 8, 13, 18, 23, 27 }; go( D[ri( InvertedDungeon.on() ? 6 : 7 )], 0 ); } else if (mode.matches( "items|mobs|buffs|pick|brew|stack|arts" )) go( 3 + ri( 2 ), 0 ); return; }
+		long now = System.currentTimeMillis(); next = now + 120; if (st == 1){ st = 2; setup( h ); travelAt = now + 1500; saveAt = now + 20000 + ri( 15000 ); sessEnd = now + (mode.matches( "items|mobs|buffs|pick" ) ? 240000 : mode.matches( "brew|stack" ) ? 9000000 : mortal ? 100000 : 170000); if (mode.equals( "mix" )){ int[] D = { 3, 4, 8, 13, 18, 23, 27 }; go( D[ri( InvertedDungeon.on() ? 6 : 7 )], 0 ); } else if (mode.matches( "items|mobs|buffs|pick|brew|stack|arts|spells|blades" )) go( 3 + ri( 2 ), 0 ); return; }
 		if (mode.matches( "play|levels|mortal" )) Arrays.fill( Dungeon.level.mapped, true ); }
 	void setup( Hero h ) throws Exception {
-		int[] LV = { 1, 6, 12, 14, 20, 24, 30, 30 }; int L = mode.matches( "boss|items|mobs|buffs|pick|brew|stack|arts" ) || mode.equals( "mix" ) && chance( 70 ) ? 30 : LV[ri( LV.length )]; while (h.lvl < L) h.earnExp( h.maxExp(), Fuzz.class ); h.STR = 25; Dungeon.gold = 20000; Dungeon.energy = 200; closeAll();
+		int[] LV = { 1, 6, 12, 14, 20, 24, 30, 30 }; int L = mode.matches( "boss|items|mobs|buffs|pick|brew|stack|arts|spells|blades" ) || mode.equals( "mix" ) && chance( 70 ) ? 30 : LV[ri( LV.length )]; while (h.lvl < L) h.earnExp( h.maxExp(), Fuzz.class ); h.STR = 25; Dungeon.gold = 20000; Dungeon.energy = 200; closeAll();
 		HeroSubClass[] subs = h.heroClass.subClasses(); if (L >= 12 && subs.length > 0){ TengusMask m = new TengusMask(); m.collect(); m.execute( h, "WEAR" ); closeAll(); HeroSubClass s = subs[(turn + part) % subs.length]; note( "전직 " + s ); did( "전직 " + s ); m.choose( s ); }
 		if (h.belongings.armor == null){ Armor a = new PlateArmor(); a.identify(); h.belongings.armor = a; a.activate( h ); }
 		if (L >= 20){ ArmorAbility[] ab = h.heroClass.armorAbilities(); KingsCrown k = new KingsCrown(); k.collect(); set( null, Item.class, "curUser", h ); ArmorAbility a = chance( 8 ) ? new com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.Ratmogrify() : ab[(turn + part + (turn + part) / Math.max( 1, subs.length )) % ab.length]; note( "갑옷 능력 " + sname( a ) ); did( "갑옷 " + sname( a ) ); k.upgradeArmor( h, h.belongings.armor, a ); }
@@ -238,7 +238,7 @@ public class Fuzz extends AutoPlay {
 			if (i instanceof Armor){ if (chance( 5 )) ((Armor) i).ghostGift = true; if (chance( sp )){ com.shatteredpixel.shatteredpixeldungeon.items.armor.glyphs.SpiritGlyph e = new com.shatteredpixel.shatteredpixeldungeon.items.armor.glyphs.SpiritGlyph( S[ri( S.length )] ); if (chance( 40 )) e.spirit2 = S[ri( S.length )]; ((Armor) i).glyph = e; } }
 			if (i instanceof com.shatteredpixel.shatteredpixeldungeon.items.weapon.SpiritBow && chance( 70 )) set( i, com.shatteredpixel.shatteredpixeldungeon.items.weapon.SpiritBow.class, "form", any( Arrays.asList( com.shatteredpixel.shatteredpixeldungeon.items.weapon.SpiritBow.Form.values() ) ) );
 			if (i instanceof com.shatteredpixel.shatteredpixeldungeon.items.artifacts.DriedRose && chance( 60 )){ Class<?> R = com.shatteredpixel.shatteredpixeldungeon.items.artifacts.DriedRose.class; set( i, R, "weapon", chance( 50 ) ? new com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.AdventureRecord() : new com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Sword() ); set( i, R, "armor", chance( 50 ) ? new com.shatteredpixel.shatteredpixeldungeon.items.armor.JourneySteps() : new PlateArmor() ); }
-			if (i instanceof com.shatteredpixel.shatteredpixeldungeon.items.wands.Wand && chance( 6 )) i.level( 10 );
+			if (i instanceof com.shatteredpixel.shatteredpixeldungeon.items.wands.Wand && chance( 6 )) i.level( 10 ); if (chance( 14 ) && com.shatteredpixel.shatteredpixeldungeon.items.Bookmark.fits( i )) com.shatteredpixel.shatteredpixeldungeon.items.Bookmark.attach( i, chance( 25 ) || i instanceof com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.EtherClay ? null : i instanceof Weapon ? Weapon.Enchantment.random() : Armor.Glyph.random() );
 		} catch (Throwable e){ bug( "특별한 모습 " + sname( i ), "", e ); } return i; }
 	void give( Hero h, Class c ) throws Exception { try { Item i = item( c ); note( "얻음 " + sname( i ) + " +" + i.level() + " x" + i.quantity() ); if (!i.collect()) return; } catch (Throwable e){ bug( "아이템 만들기 " + c.getSimpleName(), "", e ); } }
 

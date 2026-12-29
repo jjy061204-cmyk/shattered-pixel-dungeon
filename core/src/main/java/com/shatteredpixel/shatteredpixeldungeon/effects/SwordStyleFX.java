@@ -549,7 +549,7 @@ public class SwordStyleFX {
 		rampart.show();
 		blade( image( hero ), a, dir, s, CLOD, k( 0, -40 * s, -1, 1 ), k( 0.16f, -150 * s, -4, 1 ), k( 0.24f, -146 * s, -4, 1 ), k( 0.32f, -152 * s, -5, 1 ), k( 0.40f, -147 * s, -5, 1 ), k( fall, -156 * s, -5, 1 ),
 				k( fall + 0.135f, 48 * s, 5, 1 ), k( fall + 0.36f, 50 * s, 5, 1 ), k( fall + 0.50f, 50 * s, 4, 0 ) );
-		new SheetFX( FxSheet.H_SIEGE ).at( a ).turn( dir, s < 0 ).delay( fall ).show();
+		new SheetFX( FxSheet.H_SIEGE ).at( a ).turn( dir, s < 0 ).delay( fall - 0.02f ).show();
 	}
 
 	//적의 앞을 막아선 성벽의 밑변

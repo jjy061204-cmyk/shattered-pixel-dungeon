@@ -275,7 +275,8 @@ public enum Catalog {
 		GLYPHS.addItems(Armor.Glyph.curses);
 
 		WANDS.addItems(Generator.Category.WAND.classes);
-		WANDS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.wands.DragonBreathStaff.class, com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfPrism.class, com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfDestruction.class, com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfLightAndDark.class, com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfEarthCore.class, com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfWorldTree.class, com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfAbyss.class);   //합성
+		WANDS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.wands.DragonBreathStaff.class, com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfPrism.class, com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfDestruction.class, com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfLightAndDark.class, com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfEarthCore.class, com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfWorldTree.class, com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfAbyss.class,
+				com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfOvercharge.class, com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfThundercloud.class);   //합성
 
 		RINGS.addItems(Generator.Category.RING.classes);
 
@@ -360,6 +361,7 @@ public enum Catalog {
 				CorpseDust.class, Embers.class, CeremonialCandle.class, DarkGold.class, EscapeCrystal.class, VaultBeacon.class, DwarfToken.class, ImpStatue.class,
 				GooBlob.class, TengusMask.class, com.shatteredpixel.shatteredpixeldungeon.items.SchoolGrimoire.class, MetalShard.class, com.shatteredpixel.shatteredpixeldungeon.items.quest.GolemHeart.class, KingsCrown.class, com.shatteredpixel.shatteredpixeldungeon.items.quest.DragonHorn.class,
 				com.shatteredpixel.shatteredpixeldungeon.items.quest.AbyssRoot.class, com.shatteredpixel.shatteredpixeldungeon.items.quest.LightDarkShard.class, com.shatteredpixel.shatteredpixeldungeon.items.quest.EarthCore.class,
+				com.shatteredpixel.shatteredpixeldungeon.items.quest.ChargedSpellbook.class, com.shatteredpixel.shatteredpixeldungeon.items.quest.LibrarianTrace.class, com.shatteredpixel.shatteredpixeldungeon.items.Bookmark.class,
 				LiquidMetal.class, ArcaneResin.class,
 				SealShard.class, BrokenStaff.class, CloakScrap.class, BowFragment.class, BrokenHilt.class, TornPage.class,
 				DimensionTicket.class,

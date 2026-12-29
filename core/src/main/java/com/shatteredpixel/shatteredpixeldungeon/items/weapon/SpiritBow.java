@@ -437,7 +437,8 @@ public class SpiritBow extends Weapon {
 	public int min(int lvl) {
 		int dmg = 1 + heroLevel()/5
 				+ RingOfSharpshooting.levelDamageBonus(Dungeon.hero)
-				+ (curseInfusionBonus ? 1 + heroLevel()/30 : 0);
+				+ (curseInfusionBonus ? 1 + heroLevel()/30 : 0)
+				+ com.shatteredpixel.shatteredpixeldungeon.items.Bookmark.bonus( this );   //책갈피: 활의 +1은 영웅 레벨 5와 같음
 		return Math.max(0, dmg);
 	}
 	
@@ -445,7 +446,8 @@ public class SpiritBow extends Weapon {
 	public int max(int lvl) {
 		int dmg = 6 + (int)(heroLevel()/2.5f)
 				+ 2*RingOfSharpshooting.levelDamageBonus(Dungeon.hero)
-				+ (curseInfusionBonus ? 2 + heroLevel()/15 : 0);
+				+ (curseInfusionBonus ? 2 + heroLevel()/15 : 0)
+				+ 2*com.shatteredpixel.shatteredpixeldungeon.items.Bookmark.bonus( this );
 		return Math.max(0, dmg);
 	}
 
@@ -524,7 +526,7 @@ public class SpiritBow extends Weapon {
 	public int level() {
 		int level = Dungeon.hero == null ? 0 : heroLevel()/5;
 		if (curseInfusionBonus) level += 1 + level/6;
-		return level;
+		return level + com.shatteredpixel.shatteredpixeldungeon.items.Bookmark.bonus( this );
 	}
 
 	@Override

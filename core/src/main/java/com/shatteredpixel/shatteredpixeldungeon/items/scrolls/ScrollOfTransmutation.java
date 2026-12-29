@@ -275,6 +275,7 @@ public class ScrollOfTransmutation extends InventoryScroll {
 		//모드: 붙여 둔 부착물과 발라 둔 기름도 옮겨 감 (예전에는 사라졌음)
 		if (w instanceof MeleeWeapon && n instanceof MeleeWeapon){
 			n.charms.addAll( w.charms );
+			n.mark = w.mark;
 			((MeleeWeapon) n).coats.addAll( ((MeleeWeapon) w).coats );
 		}
 

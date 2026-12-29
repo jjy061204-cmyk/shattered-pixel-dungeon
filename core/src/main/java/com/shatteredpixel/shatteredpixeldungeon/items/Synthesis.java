@@ -14,6 +14,7 @@ import com.shatteredpixel.shatteredpixeldungeon.items.armor.Armor;
 import com.shatteredpixel.shatteredpixeldungeon.items.armor.ErodedScaleArmor;
 import com.shatteredpixel.shatteredpixeldungeon.items.armor.ScaleArmor;
 import com.shatteredpixel.shatteredpixeldungeon.items.quest.AbyssRoot;
+import com.shatteredpixel.shatteredpixeldungeon.items.quest.ChargedSpellbook;
 import com.shatteredpixel.shatteredpixeldungeon.items.quest.DragonHorn;
 import com.shatteredpixel.shatteredpixeldungeon.items.quest.EarthCore;
 import com.shatteredpixel.shatteredpixeldungeon.items.quest.GolemHeart;
@@ -28,10 +29,14 @@ import com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfDisintegration
 import com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfEarthCore;
 import com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfFireblast;
 import com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfLightAndDark;
+import com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfLightning;
 import com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfLivingEarth;
+import com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfMagicMissile;
+import com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfOvercharge;
 import com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfPrism;
 import com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfPrismaticLight;
 import com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfRegrowth;
+import com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfThundercloud;
 import com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfWorldTree;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.Weapon;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.AncientRuneSword;
@@ -76,6 +81,10 @@ public class Synthesis extends Recipe {
 			{ DragonSlayer.class, DragonHorn.class, Longsword.class },
 			{ GreatDragonBlade.class, DragonHorn.class, Greatsword.class },
 			{ DragonBreathStaff.class, DragonHorn.class, WandOfFireblast.class },
+
+			//도서관장 (12-30, 사용자 요청)
+			{ WandOfOvercharge.class, ChargedSpellbook.class, WandOfMagicMissile.class },
+			{ WandOfThundercloud.class, ChargedSpellbook.class, WandOfLightning.class },
 
 			{ WandOfPrism.class, LightDarkShard.class, WandOfPrismaticLight.class },
 			{ WandOfDestruction.class, LightDarkShard.class, WandOfDisintegration.class },
@@ -187,6 +196,7 @@ public class Synthesis extends Recipe {
 			n.augment = w.augment;
 			n.ghostGift = w.ghostGift;
 			n.charms.addAll( w.charms );
+			n.mark = w.mark;
 		} else if (base instanceof Armor){
 			((ErodedScaleArmor) made).inherit( (Armor) base );
 		} else if (base instanceof Wand){

@@ -57,7 +57,7 @@ public class WandOfLightning extends DamageWand {
 		image = ItemSpriteSheet.WAND_LIGHTNING;
 	}
 	
-	private ArrayList<Char> affected = new ArrayList<>();
+	protected ArrayList<Char> affected = new ArrayList<>();
 
 	private ArrayList<Lightning.Arc> arcs = new ArrayList<>();
 
@@ -73,7 +73,9 @@ public class WandOfLightning extends DamageWand {
 	public void onZap(Ballistica bolt) {
 
 		for (Char ch : affected.toArray(new Char[0])){
-			if (ch != curUser && ch.alignment == curUser.alignment && ch.pos != bolt.collisionPos){
+			if (spares( ch )){
+				affected.remove(ch);
+			} else if (ch != curUser && ch.alignment == curUser.alignment && ch.pos != bolt.collisionPos){
 				affected.remove(ch);
 			} else if (ch.buff(LightningCharge.class) != null){
 				affected.remove(ch);
@@ -81,7 +83,7 @@ public class WandOfLightning extends DamageWand {
 		}
 
 		//lightning deals less damage per-target, the more targets that are hit.
-		float multiplier = 0.4f + (0.6f/affected.size());
+		float multiplier = falloff( affected.size() );
 		//if the main target is in water, all affected take full damage
 		if (Dungeon.level.water[bolt.collisionPos]) multiplier = 1f;
 
@@ -99,10 +101,17 @@ public class WandOfLightning extends DamageWand {
 					GLog.n(Messages.get(this, "ondeath"));
 				}
 			} else {
-				ch.damage(Math.round(damageRoll() * multiplier), this);
+				ch.damage(Math.round(damageRoll() * multiplier * surge( ch )), this);
+				shocked( ch );
 			}
 		}
 	}
+
+	//모드: 뇌운의 마법 막대가 바꾸는 것 — 번개가 비켜 가는지, 여럿에게 번질 때의 피해, 한 명에게 더 주는 피해, 맞은 뒤에 남는 것
+	protected boolean spares( Char ch ){ return false; }
+	protected float falloff( int targets ){ return 0.4f + (0.6f/targets); }
+	protected float surge( Char ch ){ return 1f; }
+	protected void shocked( Char ch ){}
 
 	@Override
 	public void onHit(MagesStaff staff, Char attacker, Char defender, int damage) {
@@ -155,6 +164,8 @@ public class WandOfLightning extends DamageWand {
 		for (int i = 0; i < PathFinder.distance.length; i++) {
 			if (PathFinder.distance[i] < Integer.MAX_VALUE){
 				Char n = Actor.findChar( i );
+				if (n != null && spares( n ))
+					continue;
 				if (n == Dungeon.hero && PathFinder.distance[i] > 1)
 					//the hero is only zapped if they are adjacent
 					continue;
