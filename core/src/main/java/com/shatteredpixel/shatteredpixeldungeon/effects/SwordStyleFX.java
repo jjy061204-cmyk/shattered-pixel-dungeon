@@ -658,7 +658,7 @@ public class SwordStyleFX {
 		PointF a = hero.sprite.center();
 		float dir = SheetFX.angle( a, MageFX.middle( cell ) ), s = side( dir );
 		draw( hero, a, dir, s, MOONLESS - 0.04f );
-		new SheetFX( FxSheet.U_MOON ).at( a.x, a.y - 26 ).show();
+		new SheetFX( FxSheet.U_MOON ).at( a.x, a.y - 30 ).show();
 		for (int c : cells){
 			if (c == hero.pos || Dungeon.level.solid[c] || !Dungeon.level.heroFOV[c]) continue;
 			night( c, Dungeon.level.trueDistance( hero.pos, c ) );
