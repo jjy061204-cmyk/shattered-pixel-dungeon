@@ -410,7 +410,7 @@ public class UnstableSpellbook extends Artifact {
 					&& target.buff(MagicImmune.class) == null
 					&& Regeneration.regenOn()) {
 				//120 turns to charge at full, 80 turns to charge at 0/8
-				float chargeGain = 1 / (120f - (cap() - charge)*5f);
+				float chargeGain = 1 / (120f - missing()*5f);
 				chargeGain *= rate( target );
 				partialCharge += chargeGain;
 

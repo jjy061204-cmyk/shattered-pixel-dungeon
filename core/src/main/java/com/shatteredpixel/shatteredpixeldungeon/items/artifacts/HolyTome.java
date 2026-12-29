@@ -293,7 +293,7 @@ public class HolyTome extends Artifact {
 		public boolean act() {
 			if (charge < cap() && !cursed && target.buff(MagicImmune.class) == null) {
 				if (Regeneration.regenOn()) {
-					float missing = (cap() - charge);
+					float missing = missing();
 					if (level() > 7) missing += 5*(level() - 7)/3f;
 					float turnsToCharge = (45 - missing);
 					turnsToCharge /= rate( target );

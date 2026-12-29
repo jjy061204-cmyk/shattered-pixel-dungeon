@@ -302,7 +302,7 @@ public class TimekeepersHourglass extends Artifact {
 					&& target.buff(MagicImmune.class) == null
 					&& Regeneration.regenOn()) {
 				//90 turns to charge at full, 60 turns to charge at 0/10
-				float chargeGain = 1 / (90f - (cap() - charge)*3f);
+				float chargeGain = 1 / (90f - missing()*3f);
 				chargeGain *= rate( target );
 				partialCharge += chargeGain;
 

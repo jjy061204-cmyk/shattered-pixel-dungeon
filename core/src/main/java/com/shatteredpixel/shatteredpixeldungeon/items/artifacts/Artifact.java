@@ -73,6 +73,11 @@ public class Artifact extends KindofMisc {
 
 	protected int cap(){ return gilded() ? Math.round( chargeCap * GILD_CAP ) : chargeCap; }
 
+	//비어 있는 충전량. 유물은 많이 비어 있을수록 빨리 차므로, 도금해서 늘어난 만큼은 원래 크기로 줄여서 셈
+	// (그대로 빼면 충전 속도가 +20%를 훌쩍 넘고, 에테르 사슬은 나누는 수가 0이 되어 게임이 멈췄음)
+	protected float missing(){ return missing( cap() ); }
+	protected float missing( int full ){ return Math.max( 0, full - charge ) / (gilded() ? GILD_CAP : 1f); }
+
 	//자연 충전 속도 (에너지의 반지까지 셈)
 	public float rate( Char target ){
 		return com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfEnergy.artifactChargeMultiplier( target ) * (gilded() ? GILD_RATE : 1f);

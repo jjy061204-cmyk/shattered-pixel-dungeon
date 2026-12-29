@@ -45,7 +45,7 @@ public class RelicCooling extends Buff {
 	}
 
 	//유물을 가방으로 (가득 찼으면 발밑에). 비어 있으면 원래 있던 퀵슬롯으로
-	public static void hand( Hero hero, Artifact a, int slot ){
+	public static void hand( Hero hero, Item a, int slot ){
 		if (!a.collect( hero.belongings.backpack )){
 			if (Dungeon.level != null){
 				com.shatteredpixel.shatteredpixeldungeon.items.Heap h = Dungeon.level.drop( a, hero.pos );

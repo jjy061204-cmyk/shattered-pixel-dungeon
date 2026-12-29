@@ -317,7 +317,7 @@ public class LloydsBeacon extends Artifact {
 		@Override
 		public boolean act() {
 			if (charge < cap() && !cursed && Regeneration.regenOn()) {
-				partialCharge += 1 / (100f - (cap() - charge)*10f);
+				partialCharge += 1 / (100f - missing()*10f);
 
 				while (partialCharge >= 1) {
 					partialCharge --;

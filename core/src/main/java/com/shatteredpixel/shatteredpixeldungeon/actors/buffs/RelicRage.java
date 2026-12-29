@@ -377,9 +377,10 @@ public class RelicRage extends Buff {
 			int c = hero.pos + Random.IntRange( -2, 2 ) + Random.IntRange( -2, 2 ) * Dungeon.level.width();
 			if (c < 0 || c >= Dungeon.level.length() || Dungeon.level.distance( hero.pos, c ) > 2) continue;
 			int t = Dungeon.level.map[c];
-			if ((t == Terrain.EMPTY || t == Terrain.EMPTY_DECO || t == Terrain.EMBERS || t == Terrain.GRASS)
+			//키 큰 풀은 영웅의 시야를 막아 뿌리가 닿지 않게 되므로 낮은 풀만 돋음
+			if ((t == Terrain.EMPTY || t == Terrain.EMPTY_DECO || t == Terrain.EMBERS)
 					&& Dungeon.level.plants.get( c ) == null && Dungeon.level.traps.get( c ) == null && Dungeon.level.heroFOV[c]){
-				Level.set( c, Terrain.FURROWED_GRASS );
+				Level.set( c, Terrain.GRASS );
 				GameScene.updateMap( c );
 				CellEmitter.get( c ).burst( LeafParticle.LEVEL_SPECIFIC, 3 );
 				grew = true;

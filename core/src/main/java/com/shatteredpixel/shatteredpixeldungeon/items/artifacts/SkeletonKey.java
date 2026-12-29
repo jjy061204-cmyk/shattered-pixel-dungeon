@@ -520,7 +520,7 @@ public class SkeletonKey extends Artifact {
 					&& target.buff(MagicImmune.class) == null
 					&& Regeneration.regenOn()) {
 				//120 turns to charge at full, 60 turns to charge at 0/8
-				float chargeGain = 1 / (120f - (cap() - charge)*7.5f);
+				float chargeGain = 1 / (120f - missing()*7.5f);
 				chargeGain *= rate( target );
 				partialCharge += chargeGain;
 

@@ -266,16 +266,17 @@ public class DriedRose extends Artifact {
 		RosePossession held = RosePossession.current();
 		if (held != null) held.detach();
 		if (ghost != null){
-			ghost.HP = 0;
-			ghost.destroy();
-			if (ghost.sprite != null) ghost.sprite.die();
+			GhostHero gone = ghost;   //destroy()가 ghost를 비움
+			gone.HP = 0;
+			gone.destroy();
+			if (gone.sprite != null) gone.sprite.die();
 			ghost = null;
 			ghostID = 0;
 		}
 		//유물과 함께 부서지지 않게 유령의 장비를 돌려줌
 		if (!gilded()){
 			for (Item i : new Item[]{ weapon, armor }){
-				if (i != null && !i.collect( hero.belongings.backpack )) Dungeon.level.drop( i, hero.pos ).sprite.drop();
+				if (i != null && !i.collect( hero.belongings.backpack )) com.shatteredpixel.shatteredpixeldungeon.actors.buffs.RelicCooling.hand( hero, i, -1 );
 			}
 			weapon = null;
 			armor = null;

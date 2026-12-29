@@ -187,6 +187,14 @@ public class AnotherMode {
 	//마스터: 도박사의 갑옷 능력을 함께 쓰므로 그 설명에서만 이름을 바꿔 보여 줌 (12-30, 사용자 요청)
 	private static final String[][] MASTER_WORDS = { {"도박사", "마스터"}, {"The Gambler", "The Master"}, {"the Gambler", "the Master"}, {"The gambler", "The Master"}, {"the gambler", "the Master"}, {"Gambler", "Master"} };
 
+	//유물수집가: 도적에게서 빌린 갑옷 능력의 설명에서 이름을 바꿔 보여 줌 (12-30)
+	private static final String[][] COLLECTOR_WORDS = { {"도적은", "유물수집가는"}, {"도적이", "유물수집가가"}, {"도적을", "유물수집가를"}, {"도적과", "유물수집가와"}, {"도적으로", "유물수집가로"}, {"도적", "유물수집가"}, {"Rogue", "Collector"} };
+
+	private static boolean collectorView(){
+		if (lookOverride != null) return GamesInProgress.selectedClass == HeroClass.COLLECTOR;
+		return Dungeon.hero != null && Dungeon.hero.heroClass == HeroClass.COLLECTOR;
+	}
+
 	private static boolean view( HeroClass cls ){
 		if (lookOverride != null) return lookOverride && GamesInProgress.selectedClass == cls;
 		return Dungeon.hero != null && Dungeon.hero.another && Dungeon.hero.heroClass == cls;
@@ -210,6 +218,7 @@ public class AnotherMode {
 			break;
 		}
 		if (key.startsWith( "actors.hero.abilities.gambler." ) && view( HeroClass.GAMBLER )) for (String[] r : MASTER_WORDS) value = value.replace( r[0], r[1] );
+		if (key.startsWith( "actors.hero.abilities.rogue." ) && collectorView()) for (String[] r : COLLECTOR_WORDS) value = value.replace( r[0], r[1] );
 		if (!summonerView()) return value;
 		//5성 소환수의 대사와 이야기는 그대로 (옛 '동료'가 '소환수'로 바뀌지 않게)
 		if (key.startsWith( "actors.mobs.summons.legendvoice." )) return value;
