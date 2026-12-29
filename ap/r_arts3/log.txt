@@ -1,0 +1,2343 @@
+AP FUZZ arts:3:1 씨앗 975622583 6.0분
+[Controllers] added manager for application, 1 managers active
+AP 이름 없는 아이템(건너뜀) HolyLance$HolyLanceVFX
+AP 이름 없는 아이템(건너뜀) GnollGeomancer$Boulder
+AP 그림 없는 몹(건너뜀) DirectableAlly
+AP 이름 없는 아이템(건너뜀) WandOfRegrowth$Dewcatcher$Seed
+AP 이름 없는 아이템(건너뜀) WandOfRegrowth$Seedpod$Seed
+AP 종류 아이템 672 몹 331 버프 429
+AP 판 1 TAMER 도전 160
+[GAME] @@ You descend to floor 1 of the dungeon.
+[GAME] ** You sense a deadly presence.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge unlocked: Novice Adventurer (Reach level 6).
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ The taming capsule grew stronger! It can now hold 4 monsters.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge unlocked: Adept Adventurer (Reach level 12).
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ The taming capsule grew stronger! It can now hold 5 monsters.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge unlocked: Expert Adventurer (Reach level 18).
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ The taming capsule grew stronger! It can now hold 6 monsters.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge unlocked: Master Adventurer (Reach level 24).
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge unlocked: Grandmaster Adventurer (Reach level 30).
+[GAME] ++ The mask disintegrates as its power flows into you!
+[GAME] ++ The crown glows brightly and then disintegrates as your armor transforms!
+[GAME] ++ slime grew to level 2!
+[GAME] Stats: HP +4, damage +19%, accuracy +1, evasion +1, armor +0
+[GAME] ++ slime learned "Agility"!
+[GAME] ++ gnoll javelineer grew to level 28!
+[GAME] Stats: HP +101, damage +186%, accuracy +28, evasion +19, armor +8
+[GAME] ++ gnoll javelineer can now learn "Piercing Javelin".
+[GAME] ++ gnoll javelineer can now learn "Volley".
+[GAME] ++ gnoll javelineer can now learn "Barrier".
+[GAME] ++ gnoll javelineer can now learn "Weak Spot".
+[GAME] ++ Skill slots increased to 5!
+[GAME] ++ gnoll javelineer learned "Barrier"!
+[GAME] ++ gnoll javelineer learned "Barrage"!
+[GAME] ++ gnoll javelineer learned "Marksman"!
+[GAME] ++ gnoll javelineer learned "Agility"!
+[GAME] ++ gnoll shaman learned "Spell Focus"!
+[GAME] ++ gnoll shaman learned "Recover"!
+[GAME] ++ gnoll shaman learned "Barrage"!
+[GAME] @@ You return to floor 3 of the dungeon.
+[GAME] ** This dungeon floor seems unusually large.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You sense a deadly presence.
+AP 모드 아이템 377 원작 295
+AP 동료 종 89
+[GAME] ++ slime grew to level 3!
+[GAME] Stats: HP +5, damage +23%, accuracy +2, evasion +1, armor +0
+[GAME] ++ slime grew to level 4!
+[GAME] Stats: HP +5, damage +23%, accuracy +1, evasion +2, armor +0
+[GAME] @@ Badge unlocked: Novice Monster Hunter (Defeat 10 enemies in one game).
+[GAME] ++ slime grew to level 5!
+[GAME] Stats: HP +5, damage +23%, accuracy +1, evasion +2, armor +1
+[GAME] ++ slime can now learn "Devour".
+[GAME] Go, cave spinner!
+[GAME] ** You are charmed!
+[GAME] The defeated sewer crab left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** You are charmed!
+[GAME] ** You are charmed by that enemy and can't attack them.
+[GAME] ++ cave spinner uses Web Net!
+[GAME] ** cave spinner fainted and returned to the taming capsule.
+[GAME] ** The thief stole scroll of prismatic image from you!
+[GAME] Go, gnoll scout!
+[GAME] ** You are charmed!
+[GAME] ++ gnoll scout uses Pursuit!
+[GAME] The defeated golem left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated vampire bat left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ gnoll scout uses Pursuit!
+[GAME] The defeated sewer crab left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** gnoll scout fainted and returned to the taming capsule.
+[GAME] ** You are charmed!
+[GAME] Go, gnoll brute!
+[GAME] ++ gnoll brute uses Berserk!
+[GAME] The defeated vampire bat left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated gnoll brute left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ gnoll brute uses Berserk!
+[GAME] The defeated sewer crab left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** gnoll brute fainted and returned to the taming capsule.
+[GAME] Go, dragonkin hunter!
+[GAME] The defeated skeleton left a lingering aura. Throw the taming capsule to catch it.
+[GAME] @@ Badge unlocked: Adept Monster Hunter (Defeat 50 enemies in one game).
+[GAME] ++ dragonkin hunter uses Focused Shot!
+[GAME] The defeated crazy thief left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated golem left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated golem.
+[GAME] The defeated skeleton left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated gnoll scout left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated gnoll scout.
+[GAME] ** dragonkin hunter fainted and returned to the taming capsule.
+[GAME] Go, gnoll centurion!
+[GAME] ++ gnoll centurion uses Order: Advance!
+[GAME] The defeated gnoll scout left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated gnoll scout.
+[GAME] The defeated vampire bat left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ gnoll centurion uses Order: Advance!
+[GAME] The defeated skeleton left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated sewer crab left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated crazy thief left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated crazy thief.
+[GAME] ** gnoll centurion fainted and returned to the taming capsule.
+[GAME] ** You are charmed!
+[GAME] Go, caustic slime!
+[GAME] ** The thief stole whip from you!
+[GAME] ++ caustic slime uses Slime Burst!
+[GAME] The defeated golem left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated golem.
+[GAME] ++ caustic slime uses Slime Burst!
+[GAME] ** caustic slime fainted and returned to the taming capsule.
+[GAME] ** You are charmed!
+[GAME] ** You are charmed by that enemy and can't attack them.
+[GAME] Go, dwarf monk!
+[GAME] The defeated crazy thief left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ dwarf monk uses Flurry Strike!
+[GAME] The defeated crazy thief left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated dwarf monk left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** You are charmed!
+[GAME] ** You are charmed by that enemy and can't attack them.
+[GAME] You hear something die in the distance.
+[GAME] You hear something die in the distance.
+[GAME] ** dwarf monk fainted and returned to the taming capsule.
+[GAME] ** You are charmed!
+[GAME] Go, crystal DM-200!
+[GAME] You hear something die in the distance.
+[GAME] @@ Badge unlocked: Expert Monster Hunter (Defeat 100 enemies in one game).
+[GAME] ++ crystal DM-200 uses Toxic Vent!
+[GAME] The defeated gnoll scout left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated sewer crab left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated sewer crab.
+[GAME] The defeated skeleton left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ crystal DM-200 uses Toxic Vent!
+[GAME] The defeated gnoll scout left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated dwarf monk left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated gnoll brute left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated gnoll brute.
+[GAME] ** crystal DM-200 fainted and returned to the taming capsule.
+[GAME] ** giant piranha fainted and returned to the taming capsule.
+[GAME] Go, giant piranha!
+[GAME] ** The thief stole scroll of prismatic image from you!
+[GAME] Go, senior monk!
+[GAME] The defeated skeleton left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ senior monk uses Flurry Strike!
+[GAME] The defeated dwarf monk left a lingering aura. Throw the taming capsule to catch it.
+AP BUG 멈춤 풀림 | com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Monk 남은 차례 0.0 쓰러짐 층 SewerLevel
+   뜻 com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Monk 남은 차례 0.0 쓰러짐 층 SewerLevel
+   층 3/0 SewerLevel 도전 160 영웅 TAMER/COMMANDER/Stampede lv30 HP148/165 ready=false
+   앞 동작
+      ══ 고유기 CrystalVeinMobs$CrystalDM200
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 고유기 CrystalVeinMobs$CrystalDM200
+      바쁜 중에 칸 누름
+      ══ 쓰러짐 CrystalVeinMobs$CrystalDM200
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 동료 Piranha
+      바쁜 중에 칸 누름
+      ══ 고유기 Piranha
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 고유기 Piranha
+      ══ 쓰러짐 Piranha
+      바쁜 중에 칸 누름
+      ══ 동료 Senior
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 고유기 Senior
+AP    그림 bug1 멈춤 풀림 | com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Monk 남은 차례 0.0 쓰러짐 층 SewerLevel
+[GAME] The defeated gnoll brute left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ senior monk uses Flurry Strike!
+[GAME] The defeated vampire bat left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated sewer crab left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** senior monk fainted and returned to the taming capsule.
+[GAME] Go, living grimoire!
+[GAME] ++ living grimoire uses Focused Gaze!
+[GAME] ++ living grimoire uses Focused Gaze!
+[GAME] ** living grimoire fainted and returned to the taming capsule.
+[GAME] Go, crystal gnoll shaman!
+[GAME] ++ crystal gnoll shaman uses Hex Bolt!
+[GAME] The defeated golem left a golden aura! If caught it will be higher level and already know a skill.
+[GAME] ** You are charmed!
+[GAME] ++ crystal gnoll shaman uses Hex Bolt!
+[GAME] The defeated vampire bat left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** crystal gnoll shaman fainted and returned to the taming capsule.
+[GAME] ** You are charmed!
+[GAME] Go, gnoll scout!
+[GAME] ++ gnoll scout uses Spear Throw!
+[GAME] ++ gnoll scout uses Spear Throw!
+[GAME] The defeated gnoll brute left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** gnoll scout fainted and returned to the taming capsule.
+[GAME] Go, crystal cave spinner!
+[GAME] ** The thief stole exotic scroll of MANNAZ from you!
+[GAME] ++ crystal cave spinner uses Web Net!
+[GAME] The defeated crazy thief left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated sewer crab left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated sewer crab.
+[GAME] ++ crystal cave spinner uses Web Net!
+[GAME] ** crystal cave spinner fainted and returned to the taming capsule.
+[GAME] ** You sense a deadly presence.
+[GAME] Go, acidic scorpio!
+[GAME] ** The thief stole lucky feather from you!
+[GAME] The defeated skeleton left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** acidic scorpio fainted and returned to the taming capsule.
+[GAME] ** The thief stole caustic brew from you!
+[GAME] Go, vampire bat!
+[GAME] The defeated vampire bat left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ vampire bat uses Blood Dive!
+[GAME] The defeated skeleton left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated crazy thief left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated sewer crab left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated sewer crab.
+[GAME] ++ vampire bat uses Blood Dive!
+[GAME] ** vampire bat fainted and returned to the taming capsule.
+[GAME] Go, scrap-armored gnoll!
+[GAME] ** You are charmed!
+[GAME] ++ scrap-armored gnoll uses Scrap Bomb!
+[GAME] The defeated golem left a golden aura! If caught it will be higher level and already know a skill.
+[GAME] The defeated gnoll brute left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated crazy thief left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ scrap-armored gnoll uses Scrap Bomb!
+[GAME] ** You are charmed!
+[GAME] ** You are charmed!
+[GAME] ** scrap-armored gnoll fainted and returned to the taming capsule.
+[GAME] Go, shock elemental!
+[GAME] The defeated sewer crab left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated vampire bat left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ shock elemental uses Elemental Burst!
+[GAME] The defeated gnoll scout left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated golem left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated succubus left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ shock elemental uses Elemental Burst!
+[GAME] ** You are charmed!
+[GAME] The defeated dwarf monk left a golden aura! If caught it will be higher level and already know a skill.
+[GAME] You defeated dwarf monk.
+[GAME] The defeated succubus left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** The thief stole staff of dragon breath from you!
+[GAME] ** shock elemental fainted and returned to the taming capsule.
+[GAME] Go, fetid rat!
+[GAME] ** You are charmed!
+[GAME] ++ fetid rat uses Rat Pack!
+[GAME] The defeated crazy thief left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated crazy thief.
+[GAME] ++ fetid rat uses Rat Pack!
+[GAME] The defeated vampire bat left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** fetid rat fainted and returned to the taming capsule.
+[GAME] Go, newborn fire elemental!
+[GAME] @@ Badge unlocked: Master Monster Hunter (Defeat 250 enemies in one game).
+[GAME] ++ newborn fire elemental uses Elemental Burst!
+[GAME] The defeated gnoll brute left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ newborn fire elemental uses Elemental Burst!
+[GAME] The defeated skeleton left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** newborn fire elemental fainted and returned to the taming capsule.
+[GAME] Go, fire elemental!
+[GAME] The defeated crazy thief left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ fire elemental uses Elemental Burst!
+[GAME] The defeated sewer crab left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated gnoll scout left a golden aura! If caught it will be higher level and already know a skill.
+[GAME] ++ fire elemental uses Elemental Burst!
+[GAME] The defeated sewer crab left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated succubus left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated crazy thief left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** fire elemental fainted and returned to the taming capsule.
+[GAME] Go, crazy bandit!
+[GAME] The defeated gnoll scout left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ crazy bandit uses Shadow Slip!
+[GAME] The defeated golem left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ crazy bandit uses Shadow Slip!
+[GAME] The defeated crazy thief left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated dwarf monk left a golden aura! If caught it will be higher level and already know a skill.
+[GAME] ** crazy bandit fainted and returned to the taming capsule.
+[GAME] Go, crystal gnoll shaman!
+[GAME] ++ crystal gnoll shaman uses Hex Bolt!
+[GAME] ++ crystal gnoll shaman uses Hex Bolt!
+[GAME] The defeated gnoll scout left a lingering aura. Throw the taming capsule to catch it.
+AP BUG 멈춤 풀림 | com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Gnoll 남은 차례 0.0 쓰러짐 층 SewerLevel
+   뜻 com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Gnoll 남은 차례 0.0 쓰러짐 층 SewerLevel
+   층 3/0 SewerLevel 도전 160 영웅 TAMER/COMMANDER/Stampede lv30 HP165/165 ready=false
+   앞 동작
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 동료 Bandit
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 고유기 Bandit
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 고유기 Bandit
+      바쁜 중에 칸 누름
+      ══ 쓰러짐 Bandit
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 동료 CrystalVeinMobs$CrystalPurpleShaman
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 고유기 CrystalVeinMobs$CrystalPurpleShaman
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 고유기 CrystalVeinMobs$CrystalPurpleShaman
+AP    그림 bug2 멈춤 풀림 | com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Gnoll 남은 차례 0.0 쓰러짐 층 SewerLevel
+[GAME] ** crystal gnoll shaman fainted and returned to the taming capsule.
+[GAME] ** The thief stole scroll of prismatic image from you!
+[GAME] Go, gnoll trickster!
+[GAME] ++ gnoll trickster uses Piercing Javelin!
+[GAME] ** You are charmed!
+[GAME] The defeated succubus left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ gnoll trickster uses Piercing Javelin!
+[GAME] The defeated sewer crab left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** gnoll trickster fainted and returned to the taming capsule.
+[GAME] Go, shock elemental!
+[GAME] The defeated golem left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ shock elemental uses Elemental Burst!
+[GAME] The defeated crazy thief left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated sewer crab left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated crazy thief left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** You are charmed!
+[GAME] ++ shock elemental uses Elemental Burst!
+[GAME] The defeated crazy thief left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** You are charmed!
+[GAME] The defeated succubus left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated dwarf monk left a golden aura! If caught it will be higher level and already know a skill.
+[GAME] ** shock elemental fainted and returned to the taming capsule.
+[GAME] Go, crazy thief!
+[GAME] ** You are charmed!
+[GAME] ** The thief stole scroll of prismatic image from you!
+[GAME] ++ crazy thief uses Shadow Slip!
+[GAME] ++ crazy thief uses Shadow Slip!
+[GAME] The defeated golem left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** crazy thief fainted and returned to the taming capsule.
+[GAME] Go, slime!
+[GAME] ++ slime uses Slime Burst!
+[GAME] ++ slime uses Slime Burst!
+[GAME] ** slime fainted and returned to the taming capsule.
+[GAME] Go, crystal guardian!
+[GAME] The defeated gnoll scout left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ crystal guardian uses Crystal Bulwark!
+[GAME] The defeated dwarf monk left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated dwarf monk.
+[GAME] ++ crystal guardian uses Crystal Bulwark!
+[GAME] ** crystal guardian fainted and returned to the taming capsule.
+[GAME] Go, newborn fire elemental!
+[GAME] -- The elemental is charging up!
+[GAME] ++ newborn fire elemental uses Elemental Burst!
+[GAME] The defeated skeleton left a lingering aura. Throw the taming capsule to catch it.
+[GAME] -- The elemental is charging up!
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] ++ newborn fire elemental uses Elemental Burst!
+[GAME] The defeated crazy thief left a golden aura! If caught it will be higher level and already know a skill.
+[GAME] -- The elemental is charging up!
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] ** newborn fire elemental fainted and returned to the taming capsule.
+[GAME] ** You catch fire!
+[GAME] Go, tormented spirit!
+[GAME] ++ tormented spirit uses Wail!
+[GAME] The defeated gnoll scout left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ tormented spirit uses Wail!
+[GAME] ** tormented spirit fainted and returned to the taming capsule.
+AP 기술 한 바퀴 TAMER false COMMANDER 120
+AP 판 2 TAMER 도전 288
+[GAME] @@ You descend to floor 1 of the dungeon.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Novice Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ The taming capsule grew stronger! It can now hold 4 monsters.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Adept Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ The taming capsule grew stronger! It can now hold 5 monsters.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Expert Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ The taming capsule grew stronger! It can now hold 6 monsters.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Master Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Grandmaster Adventurer.
+[GAME] ++ The mask disintegrates as its power flows into you!
+[GAME] ++ Rat King's paws glow brightly as your armor transforms!
+[GAME] @@ Badge unlocked: Adept Enchanter (Acquire an item of level 6 or higher).
+[GAME] @@ Badge unlocked: Novice Researcher (Fill in 40 catalog entries in your journal).
+[GAME] ++ slime grew to level 5!
+[GAME] Stats: HP +19, damage +86%, accuracy +5, evasion +5, armor +1
+[GAME] ++ slime can now learn "Devour".
+[GAME] @@ You return to floor 3 of the dungeon.
+[GAME] ** This dungeon floor seems unusually large.
+AP 동료 종 89
+[GAME] ++ DM-200 grew to level 4!
+[GAME] Stats: HP +6, damage +9%, accuracy +1, evasion +2, armor +0
+[GAME] ++ slime grew to level 6!
+[GAME] Stats: HP +5, damage +24%, accuracy +2, evasion +1, armor +0
+[GAME] ++ slime can now learn "Recover".
+[GAME] ++ slime can now learn "Mend".
+[GAME] ++ DM-200 grew to level 5!
+[GAME] Stats: HP +7, damage +8%, accuracy +2, evasion +2, armor +0
+[GAME] ++ DM-200 can now learn "Plating".
+[GAME] @@ Badge endorsed: Novice Monster Hunter.
+[GAME] Go, cave spinner!
+[GAME] The defeated sewer crab left a golden aura! If caught it will be higher level and already know a skill.
+[GAME] ** You are charmed!
+[GAME] ** You are charmed by that enemy and can't attack them.
+[GAME] ++ cave spinner uses Web Net!
+[GAME] ++ cave spinner uses Web Net!
+[GAME] ** cave spinner fainted and returned to the taming capsule.
+[GAME] Go, gnoll scout!
+[GAME] The defeated skeleton left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ gnoll scout uses Pursuit!
+[GAME] The defeated vampire bat left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated vampire bat left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ gnoll scout uses Pursuit!
+[GAME] ** The thief stole explosive eroded longsword from you!
+[GAME] ** gnoll scout fainted and returned to the taming capsule.
+[GAME] Go, gnoll brute!
+[GAME] ** The thief stole aqua brew from you!
+[GAME] ** You are charmed!
+[GAME] The defeated succubus left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ gnoll brute uses Berserk!
+[GAME] The defeated skeleton left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ gnoll brute uses Berserk!
+[GAME] The defeated sewer crab left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated skeleton left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated gnoll brute left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** gnoll brute fainted and returned to the taming capsule.
+[GAME] Go, dragonkin hunter!
+[GAME] The defeated vampire bat left a lingering aura. Throw the taming capsule to catch it.
+[GAME] @@ Badge endorsed: Adept Monster Hunter.
+[GAME] The defeated gnoll brute left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** dragonkin hunter fainted and returned to the taming capsule.
+[GAME] Go, gnoll centurion!
+[GAME] ** The thief stole scroll of prismatic image from you!
+[GAME] ++ gnoll centurion uses Order: Advance!
+[GAME] The defeated gnoll scout left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated dwarf monk left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ gnoll centurion uses Order: Advance!
+[GAME] The defeated golem left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** gnoll centurion fainted and returned to the taming capsule.
+[GAME] ** The thief stole exotic magenta potion from you!
+[GAME] Go, caustic slime!
+[GAME] ++ caustic slime uses Slime Burst!
+[GAME] The defeated gnoll scout left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ caustic slime uses Slime Burst!
+[GAME] The defeated sewer crab left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated golem left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** You are charmed!
+[GAME] The defeated succubus left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** caustic slime fainted and returned to the taming capsule.
+[GAME] ** You are charmed!
+[GAME] ** You are charmed by that enemy and can't attack them.
+[GAME] ** You are charmed!
+[GAME] Go, dwarf monk!
+[GAME] The defeated gnoll brute left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ dwarf monk uses Flurry Strike!
+[GAME] The defeated vampire bat left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated gnoll scout left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated skeleton left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ dwarf monk uses Flurry Strike!
+[GAME] The defeated crazy thief left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** dwarf monk fainted and returned to the taming capsule.
+[GAME] Go, crystal DM-200!
+[GAME] The defeated gnoll scout left a lingering aura. Throw the taming capsule to catch it.
+[GAME] @@ Badge endorsed: Expert Monster Hunter.
+[GAME] ++ crystal DM-200 uses Toxic Vent!
+[GAME] The defeated succubus left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated vampire bat left a golden aura! If caught it will be higher level and already know a skill.
+[GAME] ++ crystal DM-200 uses Toxic Vent!
+[GAME] ** crystal DM-200 fainted and returned to the taming capsule.
+[GAME] Go, giant piranha!
+[GAME] ++ giant piranha uses Feeding Frenzy!
+[GAME] The defeated crazy thief left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ giant piranha uses Feeding Frenzy!
+[GAME] The defeated dwarf monk left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** giant piranha fainted and returned to the taming capsule.
+[GAME] Go, senior monk!
+[GAME] ++ senior monk uses Flurry Strike!
+[GAME] The defeated gnoll brute left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated gnoll brute left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated sewer crab left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ senior monk uses Flurry Strike!
+[GAME] The defeated vampire bat left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated gnoll brute left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** senior monk fainted and returned to the taming capsule.
+[GAME] ** The thief stole movie ticket from you!
+[GAME] ** The thief stole Mirror-Chip Mail of adaptation from you!
+[GAME] Go, living grimoire!
+[GAME] ** You are charmed!
+[GAME] ++ living grimoire uses Focused Gaze!
+[GAME] ** You are charmed!
+[GAME] The defeated succubus left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ living grimoire uses Focused Gaze!
+[GAME] The defeated gnoll scout left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** living grimoire fainted and returned to the taming capsule.
+[GAME] Go, crystal gnoll shaman!
+[GAME] ++ crystal gnoll shaman uses Hex Bolt!
+[GAME] ++ crystal gnoll shaman uses Hex Bolt!
+[GAME] The defeated dwarf monk left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** crystal gnoll shaman fainted and returned to the taming capsule.
+[GAME] ** The thief stole Anti-gravity Disc from you!
+[GAME] Go, gnoll scout!
+[GAME] ++ gnoll scout uses Spear Throw!
+[GAME] The defeated dwarf monk left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** You are charmed!
+[GAME] The defeated sewer crab left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ gnoll scout uses Spear Throw!
+[GAME] The defeated dwarf monk left a lingering aura. Throw the taming capsule to catch it.
+AP BUG 멈춤 풀림 | com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Monk 남은 차례 0.0 쓰러짐 층 SewerLevel
+   뜻 com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Monk 남은 차례 0.0 쓰러짐 층 SewerLevel
+   층 3/0 SewerLevel 도전 288 영웅 TAMER/PACKMASTER/Ratmogrify lv30 HP165/165 ready=false
+   앞 동작
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 고유기 LibraryMobs$Grimoire
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 쓰러짐 LibraryMobs$Grimoire
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 동료 CrystalVeinMobs$CrystalBlueShaman
+      ══ 고유기 CrystalVeinMobs$CrystalBlueShaman
+      ══ 고유기 CrystalVeinMobs$CrystalBlueShaman
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 쓰러짐 CrystalVeinMobs$CrystalBlueShaman
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 동료 Gnoll
+      바쁜 중에 칸 누름
+      ══ 고유기 Gnoll
+      ══ 고유기 Gnoll
+[GAME] You hear something die in the distance.
+[GAME] ** gnoll scout fainted and returned to the taming capsule.
+[GAME] Go, crystal cave spinner!
+[GAME] ** You are charmed!
+[GAME] ++ crystal cave spinner uses Web Net!
+[GAME] ++ crystal cave spinner uses Web Net!
+[GAME] The defeated skeleton left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** crystal cave spinner fainted and returned to the taming capsule.
+[GAME] Go, acidic scorpio!
+[GAME] The defeated golem left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ acidic scorpio uses Crippling Sting!
+[GAME] The defeated skeleton left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated skeleton.
+[GAME] The defeated golem left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ acidic scorpio uses Crippling Sting!
+[GAME] The defeated dwarf monk left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** acidic scorpio fainted and returned to the taming capsule.
+[GAME] Go, vampire bat!
+[GAME] ** The thief stole broken staff from you!
+[GAME] The defeated crazy thief left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ vampire bat uses Blood Dive!
+[GAME] ++ vampire bat uses Blood Dive!
+[GAME] The defeated gnoll scout left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** vampire bat fainted and returned to the taming capsule.
+[GAME] ** You are charmed!
+[GAME] Go, scrap-armored gnoll!
+[GAME] The defeated vampire bat left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** You are charmed!
+[GAME] ++ scrap-armored gnoll uses Scrap Bomb!
+[GAME] The defeated crazy thief left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated crazy thief.
+[GAME] The defeated dwarf monk left a golden aura! If caught it will be higher level and already know a skill.
+[GAME] ++ scrap-armored gnoll uses Scrap Bomb!
+[GAME] The defeated sewer crab left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated vampire bat left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated golem left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** scrap-armored gnoll fainted and returned to the taming capsule.
+[GAME] ** You are charmed!
+[GAME] Go, shock elemental!
+[GAME] The defeated gnoll scout left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** You are charmed!
+[GAME] ++ shock elemental uses Elemental Burst!
+[GAME] ** You are charmed!
+[GAME] The defeated succubus left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated succubus.
+[GAME] ++ shock elemental uses Elemental Burst!
+[GAME] The defeated sewer crab left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated skeleton left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** shock elemental fainted and returned to the taming capsule.
+[GAME] Go, fetid rat!
+[GAME] ++ fetid rat uses Rat Pack!
+[GAME] ** You are paralysed!
+[GAME] ** You sense a deadly presence.
+[GAME] ** You are paralysed!
+[GAME] The defeated sewer crab left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated sewer crab left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ fetid rat uses Rat Pack!
+[GAME] The defeated golem left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated sewer crab left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** fetid rat fainted and returned to the taming capsule.
+[GAME] Go, newborn fire elemental!
+[GAME] @@ Badge endorsed: Master Monster Hunter.
+[GAME] ++ newborn fire elemental uses Elemental Burst!
+[GAME] The defeated sewer crab left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** You are charmed!
+[GAME] ++ newborn fire elemental uses Elemental Burst!
+[GAME] ** You are charmed!
+[GAME] ** newborn fire elemental fainted and returned to the taming capsule.
+[GAME] Go, fire elemental!
+[GAME] The defeated succubus left a golden aura! If caught it will be higher level and already know a skill.
+[GAME] ++ fire elemental uses Elemental Burst!
+[GAME] The defeated sewer crab left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated vampire bat left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated vampire bat.
+[GAME] The defeated gnoll scout left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ fire elemental uses Elemental Burst!
+[GAME] The defeated gnoll scout left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** You are charmed!
+[GAME] ** You are charmed by that enemy and can't attack them.
+[GAME] ** fire elemental fainted and returned to the taming capsule.
+[GAME] Go, crazy bandit!
+[GAME] ** You are charmed!
+[GAME] ++ crazy bandit uses Shadow Slip!
+[GAME] The defeated vampire bat left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated crazy thief left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated crazy thief.
+[GAME] The defeated crazy thief left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** You are charmed!
+[GAME] ++ crazy bandit uses Shadow Slip!
+[GAME] ** You are charmed!
+[GAME] The defeated succubus left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** You are charmed!
+[GAME] ** crazy bandit fainted and returned to the taming capsule.
+[GAME] ** You are charmed!
+[GAME] Go, crystal gnoll shaman!
+[GAME] ** You are charmed!
+[GAME] ** You are charmed!
+[GAME] ** You are charmed!
+[GAME] ++ crystal gnoll shaman uses Hex Bolt!
+[GAME] The defeated skeleton left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** crystal gnoll shaman fainted and returned to the taming capsule.
+[GAME] ** The thief stole Anti-gravity Disc from you!
+[GAME] ** The thief stole exotic magenta potion from you!
+[GAME] Go, gnoll trickster!
+[GAME] ++ gnoll trickster uses Piercing Javelin!
+[GAME] The defeated gnoll scout left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ gnoll trickster uses Piercing Javelin!
+[GAME] The defeated golem left a golden aura! If caught it will be higher level and already know a skill.
+[GAME] ** gnoll trickster fainted and returned to the taming capsule.
+[GAME] ** The thief stole Anti-gravity Disc from you!
+[GAME] Go, shock elemental!
+[GAME] ** You are charmed!
+[GAME] The defeated sewer crab left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated crazy thief left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ shock elemental uses Elemental Burst!
+[GAME] The defeated sewer crab left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated vampire bat left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated sewer crab left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated sewer crab.
+[GAME] ++ shock elemental uses Elemental Burst!
+[GAME] The defeated sewer crab left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated sewer crab left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** shock elemental fainted and returned to the taming capsule.
+[GAME] Go, crazy thief!
+[GAME] The defeated dwarf monk left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ crazy thief uses Shadow Slip!
+[GAME] The defeated golem left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated skeleton left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated gnoll scout left a golden aura! If caught it will be higher level and already know a skill.
+[GAME] ++ crazy thief uses Shadow Slip!
+[GAME] ** crazy thief fainted and returned to the taming capsule.
+[GAME] ** You are charmed!
+[GAME] Go, slime!
+[GAME] ++ slime uses Slime Burst!
+[GAME] ++ slime uses Slime Burst!
+[GAME] The defeated gnoll scout left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated sewer crab left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** slime fainted and returned to the taming capsule.
+[GAME] Go, crystal guardian!
+[GAME] ++ crystal guardian uses Crystal Bulwark!
+[GAME] The defeated crazy thief left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated crazy thief.
+[GAME] ++ crystal guardian uses Crystal Bulwark!
+[GAME] The defeated dwarf monk left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated dwarf monk.
+[GAME] The defeated sewer crab left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated succubus left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated skeleton left a lingering aura. Throw the taming capsule to catch it.
+[GAME] Go, newborn fire elemental!
+[GAME] -- The elemental is charging up!
+[GAME] ++ newborn fire elemental uses Elemental Burst!
+[GAME] -- The elemental is charging up!
+[GAME] ** You catch fire!
+[GAME] ++ newborn fire elemental uses Elemental Burst!
+[GAME] -- The elemental is charging up!
+[GAME] The defeated crazy thief left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated crazy thief.
+[GAME] The defeated gnoll brute left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** newborn fire elemental fainted and returned to the taming capsule.
+[GAME] Go, tormented spirit!
+[GAME] ++ tormented spirit uses Wail!
+[GAME] ++ tormented spirit uses Wail!
+[GAME] ** tormented spirit fainted and returned to the taming capsule.
+AP 기술 한 바퀴 TAMER false PACKMASTER 120
+AP 판 3 TAMER 도전 576
+[GAME] @@ You climb to floor 25 of the dungeon.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Novice Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ The taming capsule grew stronger! It can now hold 4 monsters.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Adept Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ The taming capsule grew stronger! It can now hold 5 monsters.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Expert Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ The taming capsule grew stronger! It can now hold 6 monsters.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Master Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Grandmaster Adventurer.
+[GAME] ++ The mask disintegrates as its power flows into you!
+[GAME] ++ The crown glows brightly and then disintegrates as your armor transforms!
+[GAME] @@ Badge endorsed: Novice Enchanter.
+[GAME] ++ slime grew to level 12!
+[GAME] Stats: HP +64, damage +233%, accuracy +14, evasion +15, armor +4
+[GAME] ++ slime can now learn "Devour".
+[GAME] ++ slime can now learn "Sticky Slime".
+[GAME] ++ slime can now learn "Recover".
+[GAME] ++ slime can now learn "Mend".
+[GAME] ++ slime can now learn "Snare".
+[GAME] ++ slime can now learn "Barrier".
+[GAME] ++ Skill slots increased to 3!
+[GAME] ++ slime learned "Howl"!
+[GAME] ++ slime learned "Barrier"!
+[GAME] ++ slime learned "Agility"!
+[GAME] ++ newborn fire elemental grew to level 13!
+[GAME] Stats: HP +13, damage +13%, accuracy +2, evasion +2, armor +1
+[GAME] ++ newborn fire elemental learned "Howl"!
+[GAME] ++ newborn fire elemental learned "Recover"!
+[GAME] ++ dwarven skeleton grew to level 30!
+[GAME] Stats: HP +226, damage +282%, accuracy +26, evasion +22, armor +14
+[GAME] ++ dwarven skeleton can now learn "Undying Bones".
+[GAME] ++ dwarven skeleton can now learn "Bone Finisher".
+[GAME] ++ dwarven skeleton can now learn "Thorns".
+[GAME] ++ dwarven skeleton can now learn "Drain".
+[GAME] ++ dwarven skeleton can now learn "Frenzy".
+[GAME] ++ dwarven skeleton can now learn "Quake".
+[GAME] ++ Skill slots increased to 5!
+[GAME] ++ dwarven skeleton learned "Bone Rattle"!
+[GAME] ++ dwarven skeleton learned "Tackle"!
+[GAME] ++ dwarven skeleton learned "Thorns"!
+[GAME] ++ crazy thief grew to level 9!
+[GAME] Stats: HP +9, damage +32%, accuracy +3, evasion +3, armor +1
+[GAME] ++ Skill slots increased to 3!
+[GAME] ++ crazy thief learned "Howl"!
+[GAME] ++ crazy thief learned "Agility"!
+[GAME] ++ DM-200 grew to level 30!
+[GAME] Stats: HP +232, damage +159%, accuracy +21, evasion +22, armor +8
+[GAME] ++ DM-200 can now learn "Ram".
+[GAME] ++ DM-200 can now learn "Drain".
+[GAME] ++ Skill slots increased to 5!
+[GAME] ++ DM-200 learned "Mend"!
+[GAME] ++ DM-200 learned "Recover"!
+[GAME] ++ DM-200 learned "Self Repair"!
+[GAME] ++ DM-200 learned "Ram"!
+[GAME] ++ gnoll shaman learned "Barrage"!
+[GAME] ++ gnoll shaman learned "Chant"!
+[GAME] ++ gnoll shaman learned "Focus"!
+[GAME] @@ You return to floor 23 of the dungeon.
+[GAME] ** You sense a deadly presence.
+AP 동료 종 89
+[GAME] Go, cave spinner!
+[GAME] The defeated gnoll brute left a golden aura! If caught it will be higher level and already know a skill.
+[GAME] The defeated gnoll scout left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated gnoll scout.
+[GAME] @@ Badge endorsed: Novice Monster Hunter.
+[GAME] The defeated crazy thief left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ cave spinner uses Web Net!
+[GAME] The defeated gnoll brute left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated crazy thief left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated crazy thief left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ cave spinner uses Web Net!
+[GAME] The defeated succubus left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** cave spinner fainted and returned to the taming capsule.
+[GAME] ** The thief stole hand warmer from you!
+[GAME] Go, gnoll scout!
+[GAME] The defeated vampire bat left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated golem left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated golem left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ gnoll scout uses Pursuit!
+[GAME] The defeated gnoll scout left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated gnoll scout.
+[GAME] The defeated gnoll scout left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated dwarf monk left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ gnoll scout uses Pursuit!
+[GAME] The defeated vampire bat left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated succubus left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** gnoll scout fainted and returned to the taming capsule.
+[GAME] Go, gnoll brute!
+[GAME] The defeated golem left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated golem left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated vampire bat left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ gnoll brute uses Berserk!
+[GAME] The defeated vampire bat left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated crazy thief left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated crazy thief.
+[GAME] The defeated gnoll scout left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ gnoll brute uses Berserk!
+[GAME] The defeated vampire bat left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated sewer crab left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated vampire bat left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** gnoll brute fainted and returned to the taming capsule.
+[GAME] Go, dragonkin hunter!
+[GAME] The defeated gnoll scout left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated sewer crab left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ dragonkin hunter uses Focused Shot!
+[GAME] @@ Badge endorsed: Adept Monster Hunter.
+[GAME] ** dragonkin hunter fainted and returned to the taming capsule.
+[GAME] Go, gnoll centurion!
+[GAME] The defeated skeleton left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ gnoll centurion uses Order: Advance!
+[GAME] The defeated sewer crab left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated gnoll scout left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ gnoll centurion uses Order: Advance!
+[GAME] The defeated sewer crab left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** gnoll centurion fainted and returned to the taming capsule.
+[GAME] Go, caustic slime!
+[GAME] The defeated golem left a golden aura! If caught it will be higher level and already know a skill.
+[GAME] ++ caustic slime uses Slime Burst!
+[GAME] The defeated vampire bat left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ caustic slime uses Slime Burst!
+[GAME] The defeated gnoll brute left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated golem left a golden aura! If caught it will be higher level and already know a skill.
+[GAME] The defeated gnoll scout left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** caustic slime fainted and returned to the taming capsule.
+[GAME] ** The thief stole scroll of challenge from you!
+[GAME] The defeated succubus left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated succubus.
+[GAME] Go, dwarf monk!
+[GAME] The defeated gnoll brute left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated gnoll scout left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated skeleton left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated gnoll scout left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated dwarf monk left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ dwarf monk uses Flurry Strike!
+[GAME] The defeated gnoll brute left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated golem left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated golem.
+[GAME] ** dwarf monk fainted and returned to the taming capsule.
+[GAME] Go, crystal DM-200!
+[GAME] The defeated sewer crab left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ crystal DM-200 uses Toxic Vent!
+[GAME] The defeated crazy thief left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated vampire bat left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated golem left a lingering aura. Throw the taming capsule to catch it.
+[GAME] @@ Badge endorsed: Expert Monster Hunter.
+[GAME] The defeated vampire bat left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ crystal DM-200 uses Toxic Vent!
+[GAME] The defeated skeleton left a golden aura! If caught it will be higher level and already know a skill.
+[GAME] The defeated golem left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** crystal DM-200 fainted and returned to the taming capsule.
+[GAME] ** giant piranha fainted and returned to the taming capsule.
+[GAME] Go, giant piranha!
+[GAME] ** The thief stole arcane stylus from you!
+[GAME] Go, senior monk!
+[GAME] The defeated golem left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated crazy thief left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated vampire bat left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated golem left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated crazy thief left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated succubus left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated vampire bat left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ senior monk uses Flurry Strike!
+[GAME] The defeated crazy thief left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** senior monk fainted and returned to the taming capsule.
+[GAME] Go, living grimoire!
+[GAME] The defeated crazy thief left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated crazy thief.
+[GAME] The defeated succubus left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ living grimoire uses Focused Gaze!
+[GAME] The defeated vampire bat left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** living grimoire fainted and returned to the taming capsule.
+[GAME] Go, crystal gnoll shaman!
+[GAME] ** crystal gnoll shaman fainted and returned to the taming capsule.
+[GAME] Go, gnoll scout!
+[GAME] The defeated golem left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated crazy thief left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated vampire bat left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ gnoll scout uses Spear Throw!
+[GAME] The defeated sewer crab left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated sewer crab.
+[GAME] The defeated crazy thief left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated crazy thief.
+[GAME] The defeated crazy thief left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ gnoll scout uses Spear Throw!
+[GAME] The defeated succubus left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** gnoll scout fainted and returned to the taming capsule.
+[GAME] ** You are charmed!
+[GAME] Go, crystal cave spinner!
+[GAME] The defeated gnoll scout left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated gnoll scout.
+[GAME] The defeated crazy thief left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated crazy thief.
+[GAME] The defeated crazy thief left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated crazy thief.
+[GAME] ** crystal cave spinner fainted and returned to the taming capsule.
+[GAME] Go, acidic scorpio!
+[GAME] You hear something die in the distance.
+[GAME] ++ acidic scorpio uses Crippling Sting!
+[GAME] The defeated skeleton left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated skeleton.
+[GAME] The defeated golem left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ acidic scorpio uses Crippling Sting!
+[GAME] The defeated gnoll brute left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** acidic scorpio fainted and returned to the taming capsule.
+[GAME] ** The thief stole hand warmer from you!
+[GAME] Go, vampire bat!
+[GAME] You hear something die in the distance.
+[GAME] ++ vampire bat uses Blood Dive!
+[GAME] The defeated gnoll brute left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated vampire bat left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ vampire bat uses Blood Dive!
+[GAME] The defeated golem left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** vampire bat fainted and returned to the taming capsule.
+[GAME] Go, scrap-armored gnoll!
+AP END 시간 판 3 동작 2437 저장 0 한 일 {갑옷 Ratmogrify=1, 갑옷 Stampede=2, 고유기 됨=132, 고유기 안 됨=15, 기술=305, 이동=3, 전직 COMMANDER=2, 전직 PACKMASTER=1, 한 바퀴=2}
+   합 1 멈춤 풀림 | com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Gnoll 남은 차례 0.0 쓰러짐 층 SewerLevel
+   합 2 멈춤 풀림 | com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Monk 남은 차례 0.0 쓰러짐 층 SewerLevel
+AP FUZZ arts:3:1 씨앗 975622614 6.0분
+[Controllers] added manager for application, 1 managers active
+AP 이름 없는 아이템(건너뜀) HolyLance$HolyLanceVFX
+AP 이름 없는 아이템(건너뜀) GnollGeomancer$Boulder
+AP 그림 없는 몹(건너뜀) DirectableAlly
+AP 이름 없는 아이템(건너뜀) WandOfRegrowth$Dewcatcher$Seed
+AP 이름 없는 아이템(건너뜀) WandOfRegrowth$Seedpod$Seed
+AP 종류 아이템 672 몹 331 버프 429
+[GAME] @@ You return to floor 23 of the dungeon.
+AP 모드 아이템 377 원작 295
+AP 동료 종 89
+[GAME] Go, cave spinner!
+[GAME] ++ cave spinner uses Web Net!
+[GAME] The defeated skeleton left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated vampire bat left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ cave spinner uses Web Net!
+[GAME] The defeated skeleton left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated dwarf monk left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** cave spinner fainted and returned to the taming capsule.
+[GAME] ** The thief stole azure potion from you!
+[GAME] Go, gnoll scout!
+[GAME] The defeated gnoll brute left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated vampire bat left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ gnoll scout uses Pursuit!
+[GAME] The defeated sewer crab left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ gnoll scout uses Pursuit!
+[GAME] The defeated gnoll brute left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated succubus left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated succubus.
+[GAME] The defeated crazy thief left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** gnoll scout fainted and returned to the taming capsule.
+[GAME] ** The thief stole hand warmer from you!
+[GAME] Go, gnoll brute!
+[GAME] The defeated golem left a golden aura! If caught it will be higher level and already know a skill.
+[GAME] The defeated succubus left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ gnoll brute uses Berserk!
+[GAME] The defeated vampire bat left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated succubus left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ gnoll brute uses Berserk!
+[GAME] The defeated sewer crab left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** gnoll brute fainted and returned to the taming capsule.
+[GAME] Go, dragonkin hunter!
+[GAME] The defeated succubus left a lingering aura. Throw the taming capsule to catch it.
+[GAME] @@ Badge endorsed: Master Monster Hunter.
+[GAME] ++ dragonkin hunter uses Focused Shot!
+[GAME] The defeated gnoll scout left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated gnoll scout left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated crazy thief left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ dragonkin hunter uses Focused Shot!
+[GAME] The defeated dwarf monk left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** dragonkin hunter fainted and returned to the taming capsule.
+[GAME] Go, gnoll centurion!
+[GAME] The defeated gnoll scout left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated succubus left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated succubus.
+[GAME] ++ gnoll centurion uses Order: Advance!
+[GAME] The defeated sewer crab left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated dwarf monk left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated gnoll brute left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated succubus left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ gnoll centurion uses Order: Advance!
+[GAME] The defeated gnoll scout left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** gnoll centurion fainted and returned to the taming capsule.
+[GAME] Go, caustic slime!
+[GAME] The defeated gnoll brute left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ caustic slime uses Slime Burst!
+[GAME] The defeated golem left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated dwarf monk left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ caustic slime uses Slime Burst!
+[GAME] The defeated gnoll scout left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated gnoll scout left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated sewer crab left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** caustic slime fainted and returned to the taming capsule.
+[GAME] Go, dwarf monk!
+[GAME] The defeated skeleton left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated skeleton.
+[GAME] The defeated skeleton left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ dwarf monk uses Flurry Strike!
+[GAME] The defeated dwarf monk left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** dwarf monk fainted and returned to the taming capsule.
+[GAME] Go, crystal DM-200!
+[GAME] The defeated skeleton left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated succubus left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated succubus left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ crystal DM-200 uses Toxic Vent!
+[GAME] ** The DM-200 fires a jet of toxic exhaust!
+[GAME] ++ crystal DM-200 uses Toxic Vent!
+[GAME] The defeated dwarf monk left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated succubus left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** crystal DM-200 fainted and returned to the taming capsule.
+[GAME] ** giant piranha fainted and returned to the taming capsule.
+[GAME] Go, giant piranha!
+[GAME] Go, senior monk!
+[GAME] The defeated succubus left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated dwarf monk left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ senior monk uses Flurry Strike!
+[GAME] The defeated vampire bat left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ senior monk uses Flurry Strike!
+[GAME] The defeated gnoll brute left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated skeleton left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated skeleton left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** senior monk fainted and returned to the taming capsule.
+[GAME] Go, living grimoire!
+[GAME] ++ living grimoire uses Focused Gaze!
+[GAME] The defeated crazy thief left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated crazy thief left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated dwarf monk left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ living grimoire uses Focused Gaze!
+[GAME] The defeated skeleton left a golden aura! If caught it will be higher level and already know a skill.
+[GAME] The defeated vampire bat left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated succubus left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** living grimoire fainted and returned to the taming capsule.
+[GAME] Go, crystal gnoll shaman!
+[GAME] The defeated skeleton left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated golem left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated vampire bat left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ crystal gnoll shaman uses Hex Bolt!
+[GAME] The defeated crazy thief left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated crazy thief.
+[GAME] ++ crystal gnoll shaman uses Hex Bolt!
+[GAME] The defeated sewer crab left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** crystal gnoll shaman fainted and returned to the taming capsule.
+[GAME] Go, gnoll scout!
+[GAME] The defeated golem left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated crazy thief left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated golem left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated succubus left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ gnoll scout uses Spear Throw!
+[GAME] The defeated gnoll scout left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated gnoll brute left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ gnoll scout uses Spear Throw!
+[GAME] The defeated gnoll scout left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** gnoll scout fainted and returned to the taming capsule.
+[GAME] Go, crystal cave spinner!
+[GAME] ** You are charmed!
+[GAME] ** crystal cave spinner fainted and returned to the taming capsule.
+[GAME] Go, acidic scorpio!
+[GAME] The defeated vampire bat left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ acidic scorpio uses Crippling Sting!
+[GAME] The defeated crazy thief left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated gnoll brute left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** acidic scorpio fainted and returned to the taming capsule.
+[GAME] Go, vampire bat!
+[GAME] The defeated dwarf monk left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated succubus left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ vampire bat uses Blood Dive!
+[GAME] The defeated gnoll brute left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated dwarf monk left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated dwarf monk left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ vampire bat uses Blood Dive!
+[GAME] The defeated crazy thief left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated vampire bat left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated dwarf monk left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** vampire bat fainted and returned to the taming capsule.
+[GAME] Go, scrap-armored gnoll!
+[GAME] The defeated gnoll brute left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated golem left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ scrap-armored gnoll uses Scrap Bomb!
+[GAME] The defeated golem left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated gnoll brute left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated golem left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ scrap-armored gnoll uses Scrap Bomb!
+[GAME] The defeated skeleton left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated sewer crab left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated succubus left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** scrap-armored gnoll fainted and returned to the taming capsule.
+[GAME] Go, shock elemental!
+[GAME] The defeated dwarf monk left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated skeleton left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated gnoll scout left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated vampire bat left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated gnoll brute left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ shock elemental uses Elemental Burst!
+[GAME] The defeated sewer crab left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated dwarf monk left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ shock elemental uses Elemental Burst!
+[GAME] The defeated gnoll brute left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated gnoll brute left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated succubus left a golden aura! If caught it will be higher level and already know a skill.
+[GAME] ** shock elemental fainted and returned to the taming capsule.
+[GAME] Go, fetid rat!
+[GAME] The defeated skeleton left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** You are paralysed!
+[GAME] ++ fetid rat uses Rat Pack!
+[GAME] The defeated skeleton left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated crazy thief left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated crazy thief.
+[GAME] ++ fetid rat uses Rat Pack!
+[GAME] The defeated sewer crab left a golden aura! If caught it will be higher level and already know a skill.
+[GAME] The defeated vampire bat left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated dwarf monk left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated dwarf monk.
+[GAME] ** fetid rat fainted and returned to the taming capsule.
+[GAME] ** The thief stole hand warmer from you!
+[GAME] Go, newborn fire elemental!
+[GAME] The defeated succubus left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated skeleton left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ newborn fire elemental uses Elemental Burst!
+[GAME] The defeated crazy thief left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated sewer crab left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated sewer crab.
+[GAME] The defeated dwarf monk left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated dwarf monk left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ newborn fire elemental uses Elemental Burst!
+[GAME] The defeated vampire bat left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated gnoll brute left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** newborn fire elemental fainted and returned to the taming capsule.
+[GAME] Go, fire elemental!
+[GAME] The defeated golem left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated succubus left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated skeleton left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated vampire bat left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ fire elemental uses Elemental Burst!
+[GAME] The defeated skeleton left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated gnoll scout left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated vampire bat left a golden aura! If caught it will be higher level and already know a skill.
+[GAME] The defeated dwarf monk left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ fire elemental uses Elemental Burst!
+[GAME] The defeated crazy thief left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated crazy thief.
+[GAME] The defeated vampire bat left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** fire elemental fainted and returned to the taming capsule.
+[GAME] Go, crazy bandit!
+[GAME] The defeated golem left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated succubus left a golden aura! If caught it will be higher level and already know a skill.
+[GAME] ++ crazy bandit uses Shadow Slip!
+[GAME] The defeated skeleton left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated gnoll brute left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ crazy bandit uses Shadow Slip!
+[GAME] ** The thief stole healing dart from you!
+[GAME] The defeated gnoll brute left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** crazy bandit fainted and returned to the taming capsule.
+[GAME] Go, crystal gnoll shaman!
+[GAME] The defeated gnoll brute left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated succubus left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated gnoll scout left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated golem left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ crystal gnoll shaman uses Hex Bolt!
+[GAME] The defeated gnoll brute left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated crazy thief left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** crystal gnoll shaman fainted and returned to the taming capsule.
+[GAME] Go, gnoll trickster!
+[GAME] ++ gnoll trickster uses Piercing Javelin!
+[GAME] The defeated succubus left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated gnoll scout left a lingering aura. Throw the taming capsule to catch it.
+[GAME] @@ Badge unlocked: Grandmaster Monster Hunter (Defeat 500 enemies in one game).
+[GAME] You defeated gnoll scout.
+[GAME] ** gnoll trickster fainted and returned to the taming capsule.
+[GAME] Go, shock elemental!
+[GAME] The defeated golem left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated vampire bat left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated dwarf monk left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ shock elemental uses Elemental Burst!
+[GAME] The defeated vampire bat left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated succubus left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ shock elemental uses Elemental Burst!
+[GAME] The defeated vampire bat left a golden aura! If caught it will be higher level and already know a skill.
+[GAME] The defeated crazy thief left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** shock elemental fainted and returned to the taming capsule.
+[GAME] Go, crazy thief!
+[GAME] The defeated vampire bat left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated sewer crab left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ crazy thief uses Shadow Slip!
+[GAME] The defeated gnoll scout left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated skeleton left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated skeleton.
+[GAME] The defeated dwarf monk left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ crazy thief uses Shadow Slip!
+[GAME] The defeated skeleton left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated golem left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated golem.
+[GAME] The defeated gnoll scout left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** crazy thief fainted and returned to the taming capsule.
+[GAME] Go, slime!
+[GAME] The defeated golem left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated vampire bat left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ slime uses Slime Burst!
+[GAME] The defeated crazy thief left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated golem left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated succubus left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated succubus.
+[GAME] ++ slime uses Slime Burst!
+[GAME] The defeated crazy thief left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** slime fainted and returned to the taming capsule.
+[GAME] Go, crystal guardian!
+[GAME] The defeated vampire bat left a golden aura! If caught it will be higher level and already know a skill.
+[GAME] The defeated dwarf monk left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated vampire bat left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated vampire bat.
+[GAME] ++ crystal guardian uses Crystal Bulwark!
+[GAME] The defeated golem left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated golem.
+[GAME] The defeated gnoll brute left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated crazy thief left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated succubus left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ crystal guardian uses Crystal Bulwark!
+[GAME] The defeated dwarf monk left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated vampire bat left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated vampire bat.
+[GAME] ** crystal guardian fainted and returned to the taming capsule.
+[GAME] Go, newborn fire elemental!
+[GAME] The defeated sewer crab left a lingering aura. Throw the taming capsule to catch it.
+[GAME] -- The elemental is charging up!
+[GAME] The defeated vampire bat left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ newborn fire elemental uses Elemental Burst!
+[GAME] The defeated sewer crab left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** You catch fire!
+[GAME] -- The elemental is charging up!
+[GAME] ++ newborn fire elemental uses Elemental Burst!
+[GAME] The defeated vampire bat left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated gnoll scout left a lingering aura. Throw the taming capsule to catch it.
+[GAME] -- The elemental is charging up!
+[GAME] ** newborn fire elemental fainted and returned to the taming capsule.
+[GAME] Go, tormented spirit!
+[GAME] The defeated skeleton left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated skeleton.
+[GAME] The defeated succubus left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ tormented spirit uses Wail!
+[GAME] The defeated gnoll scout left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ tormented spirit uses Wail!
+[GAME] The defeated dwarf monk left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated dwarf monk.
+[GAME] ** tormented spirit fainted and returned to the taming capsule.
+[GAME] ** You are charmed!
+AP 기술 한 바퀴 TAMER false COMMANDER 120
+AP 판 2 TAMER 도전 896
+[GAME] @@ You climb to floor 25 of the dungeon.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Novice Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ The taming capsule grew stronger! It can now hold 4 monsters.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Adept Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ The taming capsule grew stronger! It can now hold 5 monsters.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Expert Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ The taming capsule grew stronger! It can now hold 6 monsters.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Master Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Grandmaster Adventurer.
+[GAME] ++ The mask disintegrates as its power flows into you!
+[GAME] ++ The crown glows brightly and then disintegrates as your armor transforms!
+[GAME] @@ Badge unlocked: Expert Enchanter (Acquire an item of level 9 or higher).
+[GAME] ++ slime grew to level 20!
+[GAME] Stats: HP +126, damage +454%, accuracy +25, evasion +26, armor +8
+[GAME] ++ slime can now learn "Devour".
+[GAME] ++ slime can now learn "Sticky Slime".
+[GAME] ++ slime can now learn "Split".
+[GAME] ++ slime can now learn "Recover".
+[GAME] ++ slime can now learn "Mend".
+[GAME] ++ slime can now learn "Snare".
+[GAME] ++ slime can now learn "Barrier".
+[GAME] ++ slime can now learn "Hex Aura".
+[GAME] ++ slime can now learn "Drain".
+[GAME] ++ Skill slots increased to 4!
+[GAME] ++ slime learned "Sticky Slime"!
+[GAME] ++ slime learned "Devour"!
+[GAME] ++ slime learned "Howl"!
+[GAME] ++ crystal gnoll shaman grew to level 21!
+[GAME] Stats: HP +21, damage +61%, accuracy +7, evasion +6, armor +2
+[GAME] ++ crystal gnoll shaman can now learn "Twin Spell".
+[GAME] ++ crystal gnoll shaman learned "Twin Spell"!
+[GAME] ++ crystal gnoll shaman learned "Spell Focus"!
+[GAME] ++ crystal gnoll shaman learned "Recover"!
+[GAME] ++ crystal gnoll shaman learned "Barrage"!
+[GAME] ++ frost elemental grew to level 15!
+[GAME] Stats: HP +11, damage +15%, accuracy +2, evasion +2, armor +0
+[GAME] ++ frost elemental can now learn "Hex Aura".
+[GAME] ++ Skill slots increased to 4!
+[GAME] ++ frost elemental learned "Howl"!
+[GAME] ++ frost elemental learned "Recover"!
+[GAME] ++ frost elemental learned "Elemental Ward"!
+[GAME] @@ You return to floor 23 of the dungeon.
+[GAME] ** You sense a deadly presence.
+AP 동료 종 89
+[GAME] Go, cave spinner!
+[GAME] The defeated succubus left a lingering aura. Throw the taming capsule to catch it.
+[GAME] @@ Badge endorsed: Novice Monster Hunter.
+[GAME] ++ cave spinner uses Web Net!
+[GAME] The defeated sewer crab left a golden aura! If caught it will be higher level and already know a skill.
+[GAME] You defeated sewer crab.
+[GAME] ++ cave spinner uses Web Net!
+[GAME] The defeated gnoll scout left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated golem left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated golem left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** cave spinner fainted and returned to the taming capsule.
+[GAME] Go, gnoll scout!
+[GAME] The defeated gnoll brute left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated dwarf monk left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ gnoll scout uses Pursuit!
+[GAME] The defeated crazy thief left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ gnoll scout uses Pursuit!
+[GAME] The defeated skeleton left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated vampire bat left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated vampire bat left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** gnoll scout fainted and returned to the taming capsule.
+[GAME] Go, gnoll brute!
+[GAME] ++ gnoll brute uses Berserk!
+[GAME] The defeated sewer crab left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated crazy thief left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated dwarf monk left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated vampire bat left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated succubus left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ gnoll brute uses Berserk!
+[GAME] The defeated skeleton left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated vampire bat left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** gnoll brute fainted and returned to the taming capsule.
+[GAME] Go, dragonkin hunter!
+[GAME] The defeated golem left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ dragonkin hunter uses Focused Shot!
+[GAME] The defeated succubus left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated succubus.
+[GAME] @@ Badge endorsed: Adept Monster Hunter.
+[GAME] The defeated skeleton left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated skeleton.
+[GAME] ** dragonkin hunter fainted and returned to the taming capsule.
+[GAME] Go, gnoll centurion!
+[GAME] The defeated skeleton left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ gnoll centurion uses Order: Advance!
+[GAME] The defeated skeleton left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated dwarf monk left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated dwarf monk left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ gnoll centurion uses Order: Advance!
+[GAME] The defeated skeleton left a golden aura! If caught it will be higher level and already know a skill.
+[GAME] ** You noticed something.
+[GAME] The defeated gnoll brute left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated succubus left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** gnoll centurion fainted and returned to the taming capsule.
+[GAME] Go, caustic slime!
+[GAME] The defeated crazy thief left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ caustic slime uses Slime Burst!
+[GAME] The defeated vampire bat left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated dwarf monk left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ caustic slime uses Slime Burst!
+[GAME] The defeated golem left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated crazy thief left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** You are charmed!
+[GAME] ** caustic slime fainted and returned to the taming capsule.
+[GAME] Go, dwarf monk!
+[GAME] The defeated skeleton left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated vampire bat left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated dwarf monk left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated gnoll brute left a golden aura! If caught it will be higher level and already know a skill.
+[GAME] ** You sense a deadly presence.
+[GAME] The defeated gnoll scout left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated crazy thief left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** dwarf monk fainted and returned to the taming capsule.
+[GAME] Go, crystal DM-200!
+[GAME] The defeated skeleton left a golden aura! If caught it will be higher level and already know a skill.
+[GAME] The defeated succubus left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ crystal DM-200 uses Toxic Vent!
+[GAME] The defeated vampire bat left a lingering aura. Throw the taming capsule to catch it.
+[GAME] @@ Badge endorsed: Expert Monster Hunter.
+[GAME] The defeated succubus left a golden aura! If caught it will be higher level and already know a skill.
+[GAME] The defeated succubus left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated succubus left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** crystal DM-200 fainted and returned to the taming capsule.
+[GAME] ** giant piranha fainted and returned to the taming capsule.
+[GAME] Go, giant piranha!
+[GAME] Go, senior monk!
+[GAME] The defeated dwarf monk left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated golem left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated gnoll brute left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated vampire bat left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated sewer crab left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated vampire bat left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ senior monk uses Flurry Strike!
+[GAME] The defeated gnoll scout left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated skeleton left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated crazy thief left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated crazy thief.
+[GAME] ** senior monk fainted and returned to the taming capsule.
+[GAME] Go, living grimoire!
+[GAME] The defeated vampire bat left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ living grimoire uses Focused Gaze!
+[GAME] The defeated gnoll brute left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated golem left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated vampire bat left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated golem left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ living grimoire uses Focused Gaze!
+[GAME] The defeated vampire bat left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** living grimoire fainted and returned to the taming capsule.
+[GAME] Go, crystal gnoll shaman!
+[GAME] The defeated skeleton left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ crystal gnoll shaman uses Hex Bolt!
+[GAME] The defeated sewer crab left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated succubus left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ crystal gnoll shaman uses Hex Bolt!
+[GAME] The defeated gnoll scout left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** crystal gnoll shaman fainted and returned to the taming capsule.
+[GAME] Go, gnoll scout!
+[GAME] The defeated skeleton left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated golem left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ gnoll scout uses Spear Throw!
+[GAME] The defeated dwarf monk left a golden aura! If caught it will be higher level and already know a skill.
+[GAME] ++ gnoll scout uses Spear Throw!
+[GAME] The defeated dwarf monk left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated skeleton left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** gnoll scout fainted and returned to the taming capsule.
+[GAME] Go, crystal cave spinner!
+[GAME] The defeated dwarf monk left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated succubus left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated skeleton left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ crystal cave spinner uses Web Net!
+[GAME] The defeated succubus left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ crystal cave spinner uses Web Net!
+[GAME] The defeated dwarf monk left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** You can't move!
+[GAME] The defeated succubus left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** crystal cave spinner fainted and returned to the taming capsule.
+[GAME] Go, acidic scorpio!
+[GAME] The defeated dwarf monk left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated skeleton left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated golem left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated skeleton left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated succubus left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** acidic scorpio fainted and returned to the taming capsule.
+[GAME] Go, vampire bat!
+[GAME] The defeated succubus left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated golem left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated dwarf monk left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ vampire bat uses Blood Dive!
+[GAME] The defeated skeleton left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated dwarf monk left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ vampire bat uses Blood Dive!
+[GAME] The defeated golem left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated dwarf monk left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated succubus left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** vampire bat fainted and returned to the taming capsule.
+[GAME] Go, scrap-armored gnoll!
+[GAME] The defeated golem left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated skeleton left a golden aura! If caught it will be higher level and already know a skill.
+[GAME] ++ scrap-armored gnoll uses Scrap Bomb!
+[GAME] The defeated sewer crab left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated golem left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated skeleton left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated succubus left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ scrap-armored gnoll uses Scrap Bomb!
+[GAME] The defeated sewer crab left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated skeleton left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** scrap-armored gnoll fainted and returned to the taming capsule.
+[GAME] Go, shock elemental!
+[GAME] The defeated dwarf monk left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated skeleton left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated skeleton left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated skeleton.
+[GAME] The defeated dwarf monk left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated dwarf monk left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ shock elemental uses Elemental Burst!
+[GAME] The defeated gnoll scout left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated succubus left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ shock elemental uses Elemental Burst!
+[GAME] The defeated dwarf monk left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated gnoll scout left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** shock elemental fainted and returned to the taming capsule.
+[GAME] Go, fetid rat!
+[GAME] The defeated golem left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ fetid rat uses Rat Pack!
+[GAME] The defeated golem left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated sewer crab left a golden aura! If caught it will be higher level and already know a skill.
+[GAME] You defeated sewer crab.
+[GAME] The defeated crazy thief left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ fetid rat uses Rat Pack!
+[GAME] The defeated golem left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated golem.
+[GAME] ** You are paralysed!
+[GAME] ** fetid rat fainted and returned to the taming capsule.
+[GAME] Go, newborn fire elemental!
+[GAME] The defeated gnoll brute left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated dwarf monk left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ newborn fire elemental uses Elemental Burst!
+[GAME] The defeated gnoll scout left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated golem left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated golem.
+[GAME] ++ newborn fire elemental uses Elemental Burst!
+[GAME] The defeated crazy thief left a lingering aura. Throw the taming capsule to catch it.
+[GAME] @@ Badge endorsed: Master Monster Hunter.
+[GAME] ** newborn fire elemental fainted and returned to the taming capsule.
+[GAME] Go, fire elemental!
+[GAME] ** The thief stole dust mask from you!
+[GAME] ** You are charmed!
+[GAME] ** You are charmed by that enemy and can't attack them.
+[GAME] The defeated crazy thief left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated succubus left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated succubus.
+[GAME] The defeated succubus left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated succubus left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ fire elemental uses Elemental Burst!
+[GAME] The defeated dwarf monk left a golden aura! If caught it will be higher level and already know a skill.
+[GAME] The defeated golem left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ fire elemental uses Elemental Burst!
+[GAME] The defeated gnoll brute left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** fire elemental fainted and returned to the taming capsule.
+[GAME] ** You are charmed!
+[GAME] ** You are charmed by that enemy and can't attack them.
+[GAME] Go, crazy bandit!
+[GAME] The defeated succubus left a golden aura! If caught it will be higher level and already know a skill.
+[GAME] The defeated gnoll brute left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ crazy bandit uses Shadow Slip!
+[GAME] The defeated golem left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated succubus left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated gnoll brute left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** The thief stole dust mask from you!
+[GAME] ++ crazy bandit uses Shadow Slip!
+[GAME] The defeated succubus left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** crazy bandit fainted and returned to the taming capsule.
+[GAME] ** You are charmed!
+[GAME] Go, crystal gnoll shaman!
+[GAME] The defeated dwarf monk left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated golem left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ crystal gnoll shaman uses Hex Bolt!
+[GAME] The defeated crazy thief left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated succubus left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ crystal gnoll shaman uses Hex Bolt!
+[GAME] The defeated succubus left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated crazy thief left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** crystal gnoll shaman fainted and returned to the taming capsule.
+[GAME] Go, gnoll trickster!
+[GAME] The defeated golem left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated crazy thief left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated golem left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ gnoll trickster uses Piercing Javelin!
+[GAME] The defeated crazy thief left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated succubus left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated skeleton left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ gnoll trickster uses Piercing Javelin!
+[GAME] The defeated skeleton left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated skeleton.
+[GAME] ** gnoll trickster fainted and returned to the taming capsule.
+[GAME] Go, shock elemental!
+[GAME] The defeated golem left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated sewer crab left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated sewer crab left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated dwarf monk left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated dwarf monk left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ shock elemental uses Elemental Burst!
+[GAME] The defeated gnoll brute left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated golem left a golden aura! If caught it will be higher level and already know a skill.
+[GAME] The defeated skeleton left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ shock elemental uses Elemental Burst!
+[GAME] The defeated sewer crab left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** You sense a deadly presence.
+[GAME] The defeated dwarf monk left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated succubus left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** shock elemental fainted and returned to the taming capsule.
+[GAME] Go, crazy thief!
+[GAME] The defeated dwarf monk left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated succubus left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ crazy thief uses Shadow Slip!
+[GAME] The defeated crazy thief left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated gnoll scout left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated skeleton left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ crazy thief uses Shadow Slip!
+[GAME] The defeated vampire bat left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated vampire bat left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** crazy thief fainted and returned to the taming capsule.
+[GAME] Go, slime!
+[GAME] ++ slime uses Slime Burst!
+[GAME] The defeated succubus left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated golem left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated golem.
+[GAME] The defeated crazy thief left a golden aura! If caught it will be higher level and already know a skill.
+[GAME] ++ slime uses Slime Burst!
+[GAME] The defeated skeleton left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** slime fainted and returned to the taming capsule.
+[GAME] Go, crystal guardian!
+[GAME] The defeated succubus left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated golem left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated crazy thief left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ crystal guardian uses Crystal Bulwark!
+[GAME] The defeated crazy thief left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ crystal guardian uses Crystal Bulwark!
+[GAME] The defeated gnoll brute left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated sewer crab left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** crystal guardian fainted and returned to the taming capsule.
+[GAME] Go, newborn fire elemental!
+[GAME] The defeated crazy thief left a lingering aura. Throw the taming capsule to catch it.
+[GAME] -- The elemental is charging up!
+[GAME] ** You catch fire!
+[GAME] The defeated golem left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You hear something die in the distance.
+[GAME] -- The elemental is charging up!
+[GAME] The defeated golem left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated succubus left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ newborn fire elemental uses Elemental Burst!
+[GAME] The defeated sewer crab left a lingering aura. Throw the taming capsule to catch it.
+[GAME] -- The elemental is charging up!
+[GAME] ** newborn fire elemental fainted and returned to the taming capsule.
+[GAME] ** You are charmed!
+[GAME] Go, tormented spirit!
+[GAME] The defeated vampire bat left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated vampire bat.
+[GAME] ++ tormented spirit uses Wail!
+[GAME] The defeated vampire bat left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated vampire bat.
+[GAME] The defeated vampire bat left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ tormented spirit uses Wail!
+[GAME] You hear something die in the distance.
+[GAME] ** tormented spirit fainted and returned to the taming capsule.
+[GAME] The defeated succubus left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated succubus.
+AP 기술 한 바퀴 TAMER false PACKMASTER 120
+AP 판 3 TAMER 도전 128
+[GAME] @@ You descend to floor 1 of the dungeon.
+[GAME] ** You sense a deadly presence.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Novice Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ The taming capsule grew stronger! It can now hold 4 monsters.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Adept Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ The taming capsule grew stronger! It can now hold 5 monsters.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Expert Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ The taming capsule grew stronger! It can now hold 6 monsters.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Master Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Grandmaster Adventurer.
+[GAME] ++ The mask disintegrates as its power flows into you!
+[GAME] ++ The crown glows brightly and then disintegrates as your armor transforms!
+[GAME] @@ Badge endorsed: Novice Enchanter.
+[GAME] ++ slime grew to level 21!
+[GAME] Stats: HP +124, damage +451%, accuracy +26, evasion +27, armor +9
+[GAME] ++ slime can now learn "Devour".
+[GAME] ++ slime can now learn "Sticky Slime".
+[GAME] ++ slime can now learn "Split".
+[GAME] ++ slime can now learn "Recover".
+[GAME] ++ slime can now learn "Mend".
+[GAME] ++ slime can now learn "Snare".
+[GAME] ++ slime can now learn "Barrier".
+[GAME] ++ slime can now learn "Hex Aura".
+[GAME] ++ slime can now learn "Drain".
+[GAME] ++ Skill slots increased to 4!
+[GAME] ++ slime learned "Devour"!
+[GAME] ++ slime learned "Hex Aura"!
+[GAME] ++ slime learned "Snare"!
+[GAME] ++ slime learned "Howl"!
+[GAME] ++ gnoll exile grew to level 24!
+[GAME] Stats: HP +128, damage +178%, accuracy +8, evasion +6, armor +4
+[GAME] ++ gnoll exile can now learn "Hunter's Mark".
+[GAME] ++ gnoll exile can now learn "Quake".
+[GAME] ++ Skill slots increased to 5!
+[GAME] ++ gnoll exile learned "Thorns"!
+[GAME] ++ gnoll exile learned "Sharp Fang"!
+[GAME] ++ gnoll exile learned "Hunter's Mark"!
+[GAME] ++ crystal cave spinner grew to level 11!
+[GAME] Stats: HP +28, damage +53%, accuracy +8, evasion +8, armor +0
+[GAME] ++ crystal cave spinner can now learn "Recover".
+[GAME] ++ crystal cave spinner can now learn "Mend".
+[GAME] ++ crystal cave spinner can now learn "Snare".
+[GAME] ++ Skill slots increased to 3!
+[GAME] ++ crystal cave spinner learned "Silk Cocoon"!
+[GAME] @@ You return to floor 3 of the dungeon.
+[GAME] ** This dungeon floor seems unusually large.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You sense a deadly presence.
+AP 동료 종 89
+[GAME] @@ Badge endorsed: Novice Monster Hunter.
+[GAME] Go, cave spinner!
+[GAME] ++ cave spinner uses Web Net!
+[GAME] The defeated crazy thief left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated crazy thief.
+[GAME] ** cave spinner fainted and returned to the taming capsule.
+[GAME] ** You are charmed!
+[GAME] Go, gnoll scout!
+[GAME] ++ gnoll scout uses Pursuit!
+[GAME] ++ gnoll scout uses Pursuit!
+[GAME] The defeated crazy thief left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated dwarf monk left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** gnoll scout fainted and returned to the taming capsule.
+[GAME] Go, gnoll brute!
+[GAME] The defeated skeleton left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ gnoll brute uses Berserk!
+[GAME] ** You are charmed!
+[GAME] The defeated succubus left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ gnoll brute uses Berserk!
+[GAME] The defeated skeleton left a golden aura! If caught it will be higher level and already know a skill.
+[GAME] The defeated dwarf monk left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** gnoll brute fainted and returned to the taming capsule.
+[GAME] @@ Badge endorsed: Adept Monster Hunter.
+[GAME] Go, dragonkin hunter!
+[GAME] ** You are charmed!
+[GAME] ** You are charmed!
+[GAME] ** You are charmed!
+[GAME] The defeated dwarf monk left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated succubus left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** dragonkin hunter fainted and returned to the taming capsule.
+[GAME] Go, gnoll centurion!
+[GAME] The defeated gnoll scout left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ gnoll centurion uses Order: Advance!
+[GAME] The defeated gnoll scout left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** You are charmed!
+[GAME] ** You are charmed by that enemy and can't attack them.
+[GAME] The defeated succubus left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ gnoll centurion uses Order: Advance!
+[GAME] The defeated skeleton left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated gnoll brute left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** gnoll centurion fainted and returned to the taming capsule.
+[GAME] ** The thief stole potion of experience from you!
+[GAME] Go, caustic slime!
+[GAME] ** The thief stole whetstone shard from you!
+[GAME] ++ caustic slime uses Slime Burst!
+[GAME] The defeated gnoll brute left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ caustic slime uses Slime Burst!
+[GAME] The defeated sewer crab left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** caustic slime fainted and returned to the taming capsule.
+[GAME] Go, dwarf monk!
+[GAME] ** You are charmed!
+[GAME] ** The thief stole whetstone shard from you!
+[GAME] ** dwarf monk fainted and returned to the taming capsule.
+[GAME] @@ Badge endorsed: Expert Monster Hunter.
+[GAME] Go, crystal DM-200!
+[GAME] ** The thief stole random trinket from you!
+[GAME] ++ crystal DM-200 uses Toxic Vent!
+[GAME] The defeated sewer crab left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated crazy thief left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated skeleton left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ crystal DM-200 uses Toxic Vent!
+[GAME] The defeated sewer crab left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** You are charmed!
+[GAME] The defeated dwarf monk left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** crystal DM-200 fainted and returned to the taming capsule.
+[GAME] ** You are charmed!
+[GAME] ** You are charmed by that enemy and can't attack them.
+[GAME] ** giant piranha fainted and returned to the taming capsule.
+[GAME] Go, giant piranha!
+[GAME] ** The thief stole exotic azure potion from you!
+[GAME] ** The thief stole alchemist's toolkit from you!
+[GAME] Go, senior monk!
+[GAME] ** You are charmed!
+[GAME] The defeated succubus left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** You are charmed!
+[GAME] ++ senior monk uses Flurry Strike!
+[GAME] The defeated gnoll scout left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated gnoll scout left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** The thief stole whetstone shard from you!
+[GAME] The defeated crazy thief left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ senior monk uses Flurry Strike!
+[GAME] The defeated vampire bat left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated skeleton left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** senior monk fainted and returned to the taming capsule.
+[GAME] Go, living grimoire!
+[GAME] ++ living grimoire uses Focused Gaze!
+[GAME] The defeated crazy thief left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated sewer crab left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ living grimoire uses Focused Gaze!
+[GAME] The defeated vampire bat left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** living grimoire fainted and returned to the taming capsule.
+[GAME] ** The thief stole lloyd's beacon from you!
+[GAME] Go, crystal gnoll shaman!
+[GAME] ++ crystal gnoll shaman uses Hex Bolt!
+[GAME] The defeated golem left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated vampire bat left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** crystal gnoll shaman fainted and returned to the taming capsule.
+[GAME] Go, gnoll scout!
+[GAME] ++ gnoll scout uses Spear Throw!
+[GAME] The defeated skeleton left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated golem left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ gnoll scout uses Spear Throw!
+[GAME] The defeated golem left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated vampire bat left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** gnoll scout fainted and returned to the taming capsule.
+[GAME] Go, crystal cave spinner!
+[GAME] ** You are charmed!
+[GAME] ++ crystal cave spinner uses Web Net!
+[GAME] The defeated vampire bat left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated crazy thief left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated crazy thief.
+[GAME] ** You are charmed!
+[GAME] ++ crystal cave spinner uses Web Net!
+[GAME] ** crystal cave spinner fainted and returned to the taming capsule.
+[GAME] Go, acidic scorpio!
+[GAME] ++ acidic scorpio uses Crippling Sting!
+[GAME] The defeated gnoll scout left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated gnoll brute left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated succubus left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** acidic scorpio fainted and returned to the taming capsule.
+[GAME] Go, vampire bat!
+[GAME] ++ vampire bat uses Blood Dive!
+[GAME] ++ vampire bat uses Blood Dive!
+[GAME] The defeated sewer crab left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated gnoll brute left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** vampire bat fainted and returned to the taming capsule.
+[GAME] Go, scrap-armored gnoll!
+[GAME] The defeated golem left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ scrap-armored gnoll uses Scrap Bomb!
+[GAME] The defeated gnoll scout left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ scrap-armored gnoll uses Scrap Bomb!
+[GAME] The defeated succubus left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** scrap-armored gnoll fainted and returned to the taming capsule.
+[GAME] Go, shock elemental!
+[GAME] The defeated golem left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ shock elemental uses Elemental Burst!
+[GAME] The defeated dwarf monk left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated skeleton left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ shock elemental uses Elemental Burst!
+[GAME] The defeated skeleton left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** shock elemental fainted and returned to the taming capsule.
+[GAME] Go, fetid rat!
+[GAME] ** You are charmed!
+[GAME] ** You are charmed!
+[GAME] ++ fetid rat uses Rat Pack!
+[GAME] The defeated crazy thief left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** You sense a deadly presence.
+[GAME] ** You are paralysed!
+[GAME] ++ fetid rat uses Rat Pack!
+[GAME] ** fetid rat fainted and returned to the taming capsule.
+[GAME] @@ Badge endorsed: Master Monster Hunter.
+[GAME] Go, newborn fire elemental!
+[GAME] ** You are charmed!
+[GAME] ++ newborn fire elemental uses Elemental Burst!
+[GAME] ++ newborn fire elemental uses Elemental Burst!
+[GAME] The defeated crazy thief left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated sewer crab left a golden aura! If caught it will be higher level and already know a skill.
+[GAME] ** newborn fire elemental fainted and returned to the taming capsule.
+[GAME] ** You are charmed!
+[GAME] Go, fire elemental!
+[GAME] The defeated dwarf monk left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ fire elemental uses Elemental Burst!
+[GAME] The defeated succubus left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated dwarf monk left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated dwarf monk left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated dwarf monk.
+[GAME] ++ fire elemental uses Elemental Burst!
+[GAME] The defeated vampire bat left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated gnoll brute left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** fire elemental fainted and returned to the taming capsule.
+[GAME] Go, crazy bandit!
+[GAME] ++ crazy bandit uses Shadow Slip!
+[GAME] The defeated gnoll scout left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated vampire bat left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ crazy bandit uses Shadow Slip!
+[GAME] The defeated vampire bat left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated vampire bat.
+[GAME] ** crazy bandit fainted and returned to the taming capsule.
+[GAME] Go, crystal gnoll shaman!
+[GAME] ++ crystal gnoll shaman uses Hex Bolt!
+[GAME] ** crystal gnoll shaman fainted and returned to the taming capsule.
+[GAME] ** You are charmed!
+[GAME] Go, gnoll trickster!
+[GAME] The defeated golem left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ gnoll trickster uses Piercing Javelin!
+[GAME] The defeated golem left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ gnoll trickster uses Piercing Javelin!
+[GAME] ** gnoll trickster fainted and returned to the taming capsule.
+[GAME] Go, shock elemental!
+[GAME] The defeated gnoll scout left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ shock elemental uses Elemental Burst!
+[GAME] The defeated skeleton left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ shock elemental uses Elemental Burst!
+[GAME] ** shock elemental fainted and returned to the taming capsule.
+[GAME] ** You are charmed!
+[GAME] Go, crazy thief!
+[GAME] The defeated sewer crab left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ crazy thief uses Shadow Slip!
+[GAME] The defeated sewer crab left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated gnoll scout left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ crazy thief uses Shadow Slip!
+[GAME] The defeated crazy thief left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated succubus left a golden aura! If caught it will be higher level and already know a skill.
+[GAME] ** crazy thief fainted and returned to the taming capsule.
+[GAME] Go, slime!
+[GAME] ** You are charmed!
+[GAME] ** You are charmed!
+[GAME] ++ slime uses Slime Burst!
+[GAME] ++ slime uses Slime Burst!
+[GAME] ** slime fainted and returned to the taming capsule.
+[GAME] Go, crystal guardian!
+[GAME] ++ crystal guardian uses Crystal Bulwark!
+[GAME] The defeated sewer crab left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated gnoll scout left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ crystal guardian uses Crystal Bulwark!
+[GAME] The defeated golem left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated crazy thief left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated crazy thief.
+[GAME] ** crystal guardian fainted and returned to the taming capsule.
+[GAME] ** You are charmed!
+[GAME] Go, newborn fire elemental!
+[GAME] -- The elemental is charging up!
+[GAME] ++ newborn fire elemental uses Elemental Burst!
+[GAME] The defeated gnoll scout left a golden aura! If caught it will be higher level and already know a skill.
+[GAME] -- The elemental is charging up!
+[GAME] The defeated gnoll scout left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** You catch fire!
+[GAME] ++ newborn fire elemental uses Elemental Burst!
+[GAME] -- The elemental is charging up!
+[GAME] The defeated gnoll scout left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** newborn fire elemental fainted and returned to the taming capsule.
+[GAME] Go, tormented spirit!
+[GAME] The defeated gnoll scout left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ tormented spirit uses Wail!
+[GAME] ** You are charmed!
+[GAME] ++ tormented spirit uses Wail!
+[GAME] ** tormented spirit fainted and returned to the taming capsule.
+AP 기술 한 바퀴 TAMER false COMMANDER 120
+AP 판 4 TAMER 도전 128
+[GAME] @@ You descend to floor 1 of the dungeon.
+[GAME] ** You sense a deadly presence.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Novice Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ The taming capsule grew stronger! It can now hold 4 monsters.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Adept Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ The taming capsule grew stronger! It can now hold 5 monsters.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Expert Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ The taming capsule grew stronger! It can now hold 6 monsters.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Master Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Grandmaster Adventurer.
+[GAME] ++ The mask disintegrates as its power flows into you!
+[GAME] ++ The crown glows brightly and then disintegrates as your armor transforms!
+[GAME] @@ Badge endorsed: Novice Enchanter.
+[GAME] ++ slime grew to level 14!
+[GAME] Stats: HP +81, damage +298%, accuracy +17, evasion +17, armor +5
+[GAME] ++ slime can now learn "Devour".
+[GAME] ++ slime can now learn "Sticky Slime".
+[GAME] ++ slime can now learn "Recover".
+[GAME] ++ slime can now learn "Mend".
+[GAME] ++ slime can now learn "Snare".
+[GAME] ++ slime can now learn "Barrier".
+[GAME] ++ slime can now learn "Hex Aura".
+[GAME] ++ Skill slots increased to 3!
+[GAME] ++ slime learned "Snare"!
+[GAME] ++ slime learned "Recover"!
+[GAME] ++ slime learned "Barrier"!
+[GAME] ++ sewer snake grew to level 13!
+[GAME] Stats: HP +31, damage +438%, accuracy +13, evasion +11, armor +7
+[GAME] ++ sewer snake can now learn "Venom Fang".
+[GAME] ++ sewer snake can now learn "Coil Strike".
+[GAME] ++ sewer snake can now learn "Sharp Fang".
+[GAME] ++ sewer snake can now learn "Charge".
+[GAME] ++ sewer snake can now learn "Thorns".
+[GAME] ++ Skill slots increased to 3!
+[GAME] ++ sewer snake learned "Coil Strike"!
+[GAME] ++ sewer snake learned "Venom Fang"!
+[GAME] ++ newborn fire elemental learned "Elemental Burst"!
+[GAME] @@ You return to floor 3 of the dungeon.
+[GAME] ** You sense a deadly presence.
+AP 동료 종 89
+[GAME] ** You are charmed!
+[GAME] Go, cave spinner!
+[GAME] The defeated skeleton left a lingering aura. Throw the taming capsule to catch it.
+[GAME] @@ Badge endorsed: Novice Monster Hunter.
+[GAME] ** You are charmed!
+[GAME] ++ cave spinner uses Web Net!
+[GAME] ** You are charmed by that enemy and can't attack them.
+[GAME] ++ cave spinner uses Web Net!
+[GAME] ** cave spinner fainted and returned to the taming capsule.
+[GAME] Go, gnoll scout!
+[GAME] ** You can't move!
+[GAME] The defeated sewer crab left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ gnoll scout uses Pursuit!
+[GAME] The defeated succubus left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ gnoll scout uses Pursuit!
+[GAME] The defeated gnoll scout left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** The thief stole wand of the abyss from you!
+[GAME] ** gnoll scout fainted and returned to the taming capsule.
+[GAME] Go, gnoll brute!
+[GAME] The defeated sewer crab left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ gnoll brute uses Berserk!
+[GAME] The defeated gnoll scout left a golden aura! If caught it will be higher level and already know a skill.
+[GAME] The defeated dwarf monk left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ++ gnoll brute uses Berserk!
+[GAME] The defeated skeleton left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated dwarf monk left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** gnoll brute fainted and returned to the taming capsule.
+[GAME] Go, dragonkin hunter!
+[GAME] The defeated vampire bat left a golden aura! If caught it will be higher level and already know a skill.
+[GAME] ++ dragonkin hunter uses Focused Shot!
+[GAME] The defeated sewer crab left a lingering aura. Throw the taming capsule to catch it.
+[GAME] @@ Badge endorsed: Adept Monster Hunter.
+[GAME] The defeated vampire bat left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated sewer crab left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** dragonkin hunter fainted and returned to the taming capsule.
+[GAME] Go, gnoll centurion!
+[GAME] ** You are charmed!
+[GAME] ** You are charmed by that enemy and can't attack them.
+[GAME] ** You are charmed!
+[GAME] ++ gnoll centurion uses Order: Advance!
+[GAME] The defeated gnoll scout left a lingering aura. Throw the taming capsule to catch it.
+[GAME] The defeated dwarf monk left a golden aura! If caught it will be higher level and already know a skill.
+[GAME] ++ gnoll centurion uses Order: Advance!
+[GAME] ** You sense a deadly presence.
+[GAME] The defeated gnoll brute left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** gnoll centurion fainted and returned to the taming capsule.
+[GAME] Go, caustic slime!
+[GAME] ** The thief stole poker card from you!
+[GAME] ++ caustic slime uses Slime Burst!
+[GAME] The defeated vampire bat left a lingering aura. Throw the taming capsule to catch it.
+[GAME] You defeated vampire bat.
+[GAME] ++ caustic slime uses Slime Burst!
+[GAME] The defeated succubus left a lingering aura. Throw the taming capsule to catch it.
+[GAME] ** caustic slime fainted and returned to the taming capsule.
+[GAME] ** You are charmed!
+[GAME] Go, dwarf monk!
+AP END 시간 판 4 동작 3080 저장 1 한 일 {갑옷 BeastRide=2, 갑옷 Stampede=1, 고유기 됨=163, 고유기 안 됨=21, 기술=385, 이동=3, 전직 COMMANDER=1, 전직 PACKMASTER=2, 한 바퀴=3}
