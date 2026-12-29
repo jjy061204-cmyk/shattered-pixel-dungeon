@@ -190,6 +190,7 @@ com.shatteredpixel.shatteredpixeldungeon.effects.SwallowFX
 com.shatteredpixel.shatteredpixeldungeon.effects.SwordStyleFX
 com.shatteredpixel.shatteredpixeldungeon.effects.SwordSwing
 com.shatteredpixel.shatteredpixeldungeon.effects.TimeCircle
+com.shatteredpixel.shatteredpixeldungeon.effects.TwinDragons
 com.shatteredpixel.shatteredpixeldungeon.effects.VampireFX
 com.shatteredpixel.shatteredpixeldungeon.effects.VioletRingFX
 com.shatteredpixel.shatteredpixeldungeon.effects.particles.DragonFlameParticle

@@ -30,6 +30,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
 import com.shatteredpixel.shatteredpixeldungeon.effects.FloatingText;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Pushing;
 import com.shatteredpixel.shatteredpixeldungeon.effects.SwordStyleFX;
+import com.shatteredpixel.shatteredpixeldungeon.effects.TwinDragons;
 import com.shatteredpixel.shatteredpixeldungeon.items.armor.ClassArmor;
 import com.shatteredpixel.shatteredpixeldungeon.mechanics.Ballistica;
 import com.shatteredpixel.shatteredpixeldungeon.mechanics.ConeAOE;
@@ -241,9 +242,16 @@ public class SecretArt extends ArmorAbility {
 		final int aim = target;
 		hero.busy();
 		hero.sprite.turnTo( hero.pos, aim );
-		SwordStyleFX.moonless( hero, aim, cut );
-		Sample.INSTANCE.play( Assets.Sounds.MISS, 1f, 0.6f );
-		hero.sprite.parent.add( new Delayer( 0.32f ){
+		SwordStyleFX.moonless( hero, aim, cone.cells, cut );
+		//달이 사라지는 순간
+		hero.sprite.parent.add( new Delayer( SwordStyleFX.MOONLESS ){
+			@Override
+			protected void onComplete(){
+				super.onComplete();
+				Sample.INSTANCE.play( Assets.Sounds.MISS, 1f, 0.6f );
+			}
+		} );
+		hero.sprite.parent.add( new Delayer( SwordStyleFX.MOON_CUT ){
 			@Override
 			protected void onComplete(){
 				super.onComplete();
@@ -386,7 +394,7 @@ public class SecretArt extends ArmorAbility {
 		private int left = 0;
 		private float power = 1f;
 		private boolean hand = false;
-		private SwordStyleFX.Orbit orbit = null;
+		private TwinDragons dragons = null;
 
 		void start( float power ){
 			left = WHEEL_TURNS;
@@ -405,11 +413,12 @@ public class SecretArt extends ArmorAbility {
 			}
 			left--;
 			hand = !hand;
+			if (dragons != null) dragons.lash();
 			for (Char e : foes( hero, hero.pos, WHEEL_RANGE )){
 				if (!hero.isAlive()) break;
 				hero.belongings.offhand = hand;
 				s.art = true;
-				if (e.sprite != null) SwordStyleFX.cut( e.sprite, SwordStyle.TWIN, hero.sprite.center() );
+				SwordStyleFX.fang( e.sprite );
 				if (hero.attack( e, WHEEL * power, 0, Char.INFINITE_ACCURACY )) KnightTalents.onArtHit( hero, e );
 				s.art = false;
 			}
@@ -422,11 +431,11 @@ public class SecretArt extends ArmorAbility {
 		@Override
 		public void fx( boolean on ) {
 			if (on){
-				if (target == null || target.sprite == null || target.sprite.parent == null || orbit != null && orbit.parent != null) return;
-				orbit = SwordStyleFX.orbit( (Hero) target );
-			} else if (orbit != null){
-				orbit.stop();
-				orbit = null;
+				if (target == null || target.sprite == null || target.sprite.parent == null || dragons != null && dragons.parent != null) return;
+				dragons = TwinDragons.rise( (Hero) target );
+			} else if (dragons != null){
+				dragons.stop();
+				dragons = null;
 			}
 		}
 

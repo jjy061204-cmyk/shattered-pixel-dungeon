@@ -207,7 +207,11 @@ public enum FxSheet {
 	E_LINE( "sword/e_line", 84, 84, 14, 14, 0.03f, 1.0f, 42.0f, 42.0f, 17, false ),
 	E_LINES( "sword/e_lines", 52, 52, 14, 14, 0.03f, 1.0f, 26.0f, 26.0f, 17, false ),
 	E_DRAW( "sword/e_draw", 20, 20, 7, 7, 0.03f, 1.0f, 10.0f, 10.0f, 1, false ),
-	E_VOID( "sword/e_void", 108, 108, 16, 16, 0.034f, 0.5f, 54.0f, 54.0f, 17, false ),
+	E_ENSO( "sword/e_enso", 52, 52, 11, 11, 0.03f, 0.0f, 26.0f, 26.0f, 1, false ),
+	E_MUSHIN( "sword/e_mushin", 100, 76, 22, 20, 0.036f, 0.35f, 50.0f, 38.0f, 1, false ),
+	E_RIPPLE( "sword/e_ripple", 58, 26, 15, 15, 0.04f, 0.3f, 29.0f, 13.0f, 1, false ),
+	U_MOON( "sword/u_moon", 38, 38, 15, 15, 0.028f, 0.0f, 19.0f, 19.0f, 1, false ),
+	U_NIGHT( "sword/u_night", 144, 144, 13, 13, 0.036f, 0.3f, 67.0f, 67.0f, 9, false ),
 	R_ARC( "sword/r_arc", 74, 74, 11, 11, 0.032f, 1.0f, 37.0f, 37.0f, 9, true ),
 	R_ARCB( "sword/r_arcb", 94, 94, 11, 11, 0.032f, 1.0f, 47.0f, 47.0f, 9, true ),
 	R_HIT( "sword/r_hit", 52, 52, 13, 13, 0.034f, 1.0f, 26.0f, 26.0f, 1, false ),
@@ -230,7 +234,20 @@ public enum FxSheet {
 	U_SHOCK( "sword/u_shock", 54, 46, 12, 12, 0.034f, 0.8f, 27.0f, 23.0f, 1, false ),
 	U_WAVE( "sword/u_wave", 46, 46, 6, 6, 0.04f, 0.9f, 23.0f, 23.0f, 17, false ),
 	U_FLARE( "sword/u_flare", 28, 34, 12, 12, 0.06f, 0.8f, 14.0f, 23.0f, 1, false ),
-	R_JUDGE( "sword/r_judge", 60, 130, 18, 18, 0.036f, 0.7f, 30.0f, 107.0f, 1, false );
+	R_JUDGE( "sword/r_judge", 60, 130, 18, 18, 0.036f, 0.7f, 30.0f, 107.0f, 1, false ),
+	WJ_HEAD( "sword/wj_head", 48, 48, 4, 4, 0.08f, 0.0f, 24.0f, 24.0f, 17, false ),
+	WJ_BODY( "sword/wj_body", 32, 32, 1, 1, 1.0f, 0.0f, 16.0f, 16.0f, 17, false ),
+	WJ_CLAW( "sword/wj_claw", 32, 32, 1, 1, 1.0f, 0.0f, 16.0f, 16.0f, 17, false ),
+	WJ_MID( "sword/wj_mid", 32, 32, 1, 1, 1.0f, 0.0f, 16.0f, 16.0f, 17, false ),
+	WJ_THIN( "sword/wj_thin", 32, 32, 1, 1, 1.0f, 0.0f, 16.0f, 16.0f, 17, false ),
+	WJ_TAIL( "sword/wj_tail", 36, 36, 4, 4, 0.08f, 0.0f, 18.0f, 18.0f, 17, false ),
+	WG_HEAD( "sword/wg_head", 48, 48, 4, 4, 0.08f, 0.0f, 24.0f, 24.0f, 17, false ),
+	WG_BODY( "sword/wg_body", 32, 32, 1, 1, 1.0f, 0.0f, 16.0f, 16.0f, 17, false ),
+	WG_CLAW( "sword/wg_claw", 32, 32, 1, 1, 1.0f, 0.0f, 16.0f, 16.0f, 17, false ),
+	WG_MID( "sword/wg_mid", 32, 32, 1, 1, 1.0f, 0.0f, 16.0f, 16.0f, 17, false ),
+	WG_THIN( "sword/wg_thin", 32, 32, 1, 1, 1.0f, 0.0f, 16.0f, 16.0f, 17, false ),
+	WG_TAIL( "sword/wg_tail", 36, 36, 4, 4, 0.08f, 0.0f, 18.0f, 18.0f, 17, false ),
+	W_FANG( "sword/w_fang", 46, 46, 12, 12, 0.03f, 0.35f, 23.0f, 23.0f, 1, false );
 
 	public final String file;
 	public final int w, h, count, cols, dirs;
