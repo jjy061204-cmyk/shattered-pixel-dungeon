@@ -649,7 +649,7 @@ r = new RingOfFocus(); r.identify(); r.level( lv ); h.belongings.ring = r; r.act
 		if (st == ++k){ a.snap( "about_sub" ); a.arm( h, new com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.knight.SecretArt(), 1 ); Window w = new WndHero(); a.show( w ); ((WndTabbed) w).select( 1 ); return; }
 		if (st == ++k){ a.snap( "talents" ); a.show( new WndInfoTalent( Talent.SAINT_RIPOSTE, 1, null ) ); return; }
 		if (st == ++k){ a.snap( "talent" ); a.sch( h, HeroSubClass.NONE ); a.show( new WndInfoItem( new TengusMask() ) ); return; }
-		if (st == ++k){ a.snap( "maskinfo" ); a.show( new WndDevSubclass() ); return; }
+		if (st == ++k){ a.snap( "maskinfo" ); a.show( new WndDevSubclass( new DevRemote(), h ) ); return; }
 		if (st == ++k){ a.snap( "dev" ); a.sch( h, HeroSubClass.SWORD_SAINT ); Messages.setup( com.shatteredpixel.shatteredpixeldungeon.messages.Languages.ENGLISH ); a.show( new WndInfoSubclass( HeroClass.WARRIOR, HeroSubClass.SWORD_SAINT ) ); return; }
 		if (st == ++k){ a.snap( "en" ); a.show( new WndSwordArts( s, h ) ); return; }
 		if (st == ++k){ a.snap( "arts_en" ); Messages.setup( com.shatteredpixel.shatteredpixeldungeon.messages.Languages.KOREAN ); log( "SAINT 문제 " + a.pBad ); a.finishAll(); }
