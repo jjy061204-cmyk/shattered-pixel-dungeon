@@ -309,13 +309,26 @@ public enum SwordArt {
 			case GREAT_SWEEP: sweep( hero, s ); break;
 			case WALL_BREAKER: {
 				final boolean open = foe.buff( Posture.Toppled.class ) != null;
-				swing( hero, s, foe, open ? 3f : 2f, true, 1, new Hit(){ public void on( Char e ){
-					Posture.shake( hero, e, Posture.FULL );
-					for (int i : PathFinder.NEIGHBOURS8){
-						Char o = Actor.findChar( foe.pos + i );
-						if (foe( o ) && o != foe && hero.attack( o, 0.6f, 0, Char.INFINITE_ACCURACY )) KnightTalents.onArtHit( hero, o );
+				//무기를 머리 위까지 들어 올린 뒤에 내리찍음
+				hero.busy();
+				hero.sprite.turnTo( hero.pos, foe.pos );
+				SwordStyleFX.heave( hero, foe.sprite, open );
+				hero.sprite.parent.add( new Delayer( SwordStyleFX.HEAVE ){
+					@Override
+					protected void onComplete(){
+						super.onComplete();
+						swing( hero, s, foe, open ? 3f : 2f, true, 1, new Hit(){ public void on( Char e ){
+							Posture.shatter( hero, e );
+							int n = 0;
+							for (int i : PathFinder.NEIGHBOURS8){
+								Char o = Actor.findChar( foe.pos + i );
+								if (!foe( o ) || o == foe) continue;
+								SwordStyleFX.debris( foe.sprite, o.sprite, n++ );
+								if (hero.attack( o, 0.6f, 0, Char.INFINITE_ACCURACY )) KnightTalents.onArtHit( hero, o );
+							}
+						} } );
 					}
-				} } );
+				} );
 				break;
 			}
 			case SWORD_VEIL:    veil( hero, s ); break;
@@ -377,7 +390,7 @@ public enum SwordArt {
 			case RETRIBUTION: SwordStyleFX.royal( hero, e, 0, 1.3f, true, true ); break;
 			case SCISSOR_CUT: SwordStyleFX.scissor( hero, e ); break;
 			case EARTH_SPLIT: SwordStyleFX.heavy( hero, e, 0, 1f, true ); break;
-			case WALL_BREAKER: SwordStyleFX.breaker( hero, e ); break;
+			case WALL_BREAKER: SwordStyleFX.breaker( hero, e, foe.buff( Posture.Toppled.class ) != null ); break;
 			default: break;
 		}
 	}
