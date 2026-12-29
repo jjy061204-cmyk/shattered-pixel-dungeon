@@ -1,0 +1,3751 @@
+AP FUZZ spells:0/6 씨앗 533806671 6.0분
+[Controllers] added manager for application, 1 managers active
+AP 이름 없는 아이템(건너뜀) HolyLance$HolyLanceVFX
+AP 이름 없는 아이템(건너뜀) GnollGeomancer$Boulder
+AP 그림 없는 몹(건너뜀) DirectableAlly
+AP 이름 없는 아이템(건너뜀) WandOfRegrowth$Dewcatcher$Seed
+AP 이름 없는 아이템(건너뜀) WandOfRegrowth$Seedpod$Seed
+AP 종류 아이템 678 몹 331 버프 451
+AP 판 1 MAGE 어나더 도전 128
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 초보 탐험가 (6레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 능숙한 탐험가 (12레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 베테랑 탐험가 (18레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 마스터 탐험가 (24레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 최고의 탐험가 (30레벨 도달)
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 당신의 방어구가 변화함에 따라, 왕관은 밝게 빛나다가 산산조각나 버렸다!
+[GAME] @@ 배지 해금: 초보 인챈터 (강화 수치 3레벨 이상 도달)
+[GAME] @@ 던전의 3층으로 돌아왔다.
+[GAME] ** 당신의 발걸음이 던전에 울려 퍼졌다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+AP 모드 아이템 383 원작 295
+AP 짝 9977 가운데 1663, 0부터
+[GAME] 당신은 해골을(를) 쓰러뜨렸다.
+[GAME] @@ 배지 해금: 초보 몬스터 사냥꾼 (한 판에 적 10마리 처치)
+AP BUG 시전 시간 | 한 턴보다 오래 걸림 STONE_SPIKES
+   뜻 2.0 Regeneration Hunger Mana ClassArmor$Charger MissileWeapon$UpgradedSetTracker MageArts$Zone
+   층 3/0 SewerLevel 도전 128 영웅 MAGE(어나더)/EARTH_SCHOOL/ManaRelease lv30 HP155/165 ready=true
+   앞 동작
+      새 게임 MAGE true 도전 128
+      전직 FIRE_SCHOOL
+      갑옷 능력 ManaRelease
+      얻음 ModernFoods$CheeseSticks +0 x1
+      얻음 MagicKnightArmor +0 x1
+      얻음 ModernFoods$ButterSquid +0 x5
+      얻음 Explosive$ExplosiveCurseBomb +0 x1
+      얻음 Fadeleaf$Seed +0 x2
+      얻음 ModernFoods$NutCone +0 x1
+      얻음 PotionOfMastery +0 x1
+      얻음 StewedMeat +0 x1
+      얻음 WildEnergy +0 x5
+      얻음 ModernFoods$PajeonKit +0 x5
+      얻음 PotionOfHaste +0 x5
+      얻음 Firebloom$Seed +0 x5
+      얻음 ThrowingSpike +4 x2
+      얻음 ModernFoods$Scone +0 x1
+      이동 3/0
+      ══ 마법 GRAND_MAGE BLIZZARD → MOONFALL
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 EARTH_SCHOOL QUICKSAND → STONE_SPIKES
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+AP    그림 bug1 시전 시간 | 한 턴보다 오래 걸림 STONE_SPIKES
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 그 적에게 매혹되어 있어 공격할 수 없다.
+[GAME] ** 당신은 그 적에게 매혹되어 있어 공격할 수 없다.
+[GAME] ** 당신은 무언가를 눈치챘다.
+[GAME] ** 미치광이 도둑이 당신에게서 격렬한 에너지을(를) 훔쳤다!
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] @@ 배지 해금: 초급 연구자 (일지에 40개의 항목 작성)
+[GAME] 당신은 미치광이 도둑을(를) 쓰러뜨렸다.
+[GAME] ** 7타일 안에 보이는 적을 선택해야 한다.
+AP BUG 시전 시간 | 끝나기 전에 조작이 돌아옴 IRON_CHAIN
+   뜻  Regeneration Hunger Mana ClassArmor$Charger MissileWeapon$UpgradedSetTracker MageGrand$Orbs MageArts$FrostArmor
+   층 3/0 SewerLevel 도전 128 영웅 MAGE(어나더)/GRAND_MAGE/ManaRelease lv30 HP143/165 ready=true
+   앞 동작
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE ABSOLUTE_ZERO → WIND_GUARD
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE DETONATE → SWORD_RAIN
+      ══ 마법 GRAND_MAGE FLAME_BREATH → DREAD_WHISPER
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE SHADE_VEIL → SWORD_RAIN
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 STORM_SCHOOL CHAIN → OVERCHARGE
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE HIGH_NOON → SURGE
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE FLAME_CLOAK → STAR_LINK
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE FROST_ARMOR → LONG_NIGHT
+      ══ 마법 GRAND_MAGE IRON_CHAIN → SHADE_HAND
+      바쁜 중에 칸 누름
+AP    그림 bug2 시전 시간 | 끝나기 전에 조작이 돌아옴 IRON_CHAIN
+[GAME] ** 7타일 안에 보이는 적을 선택해야 한다.
+AP BUG 시전 시간 | 끝나기 전에 조작이 돌아옴 SHADE_HAND
+   뜻  Regeneration Hunger Mana ClassArmor$Charger MissileWeapon$UpgradedSetTracker MageGrand$Orbs MageArts$FrostArmor
+   층 3/0 SewerLevel 도전 128 영웅 MAGE(어나더)/GRAND_MAGE/ManaRelease lv30 HP143/165 ready=true
+   앞 동작
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE ABSOLUTE_ZERO → WIND_GUARD
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE DETONATE → SWORD_RAIN
+      ══ 마법 GRAND_MAGE FLAME_BREATH → DREAD_WHISPER
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE SHADE_VEIL → SWORD_RAIN
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 STORM_SCHOOL CHAIN → OVERCHARGE
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE HIGH_NOON → SURGE
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE FLAME_CLOAK → STAR_LINK
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE FROST_ARMOR → LONG_NIGHT
+      ══ 마법 GRAND_MAGE IRON_CHAIN → SHADE_HAND
+      바쁜 중에 칸 누름
+AP    그림 bug3 시전 시간 | 끝나기 전에 조작이 돌아옴 SHADE_HAND
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] @@ 배지 해금: 능숙한 몬스터 사냥꾼 (한 판에 적 50마리 처치)
+[GAME] 당신은 하수구 게을(를) 쓰러뜨렸다.
+[GAME] ** 미치광이 도둑이 당신에게서 폭탄을(를) 훔쳤다!
+[GAME] ** 미치광이 도둑이 당신에게서 반발의 영웅의 에테르 드레스을(를) 훔쳤다!
+[GAME] ** 미치광이 도둑이 당신에게서 격렬한 에너지을(를) 훔쳤다!
+AP BUG 시전 시간 | 한 턴보다 오래 걸림 WIND_GUARD
+   뜻 1.3333359 Regeneration Hunger Mana ClassArmor$Charger MissileWeapon$UpgradedSetTracker MageGrand$Orbs MageCast$StaticVeil Haste MageArts$WindGuard
+   층 3/0 SewerLevel 도전 128 영웅 MAGE(어나더)/GRAND_MAGE/ManaRelease lv30 HP155/165 ready=true
+   앞 동작
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE STORM_ORB → CONTAGION
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE ICE_LANCE → BLADE_RING
+      ══ 마법 GRAND_MAGE STAR_VOLLEY → QUICKEN
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE BLACK_HOLE → THUNDER_SPEAR
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE STAR_LINK → SUNBURST
+      ══ 마법 GRAND_MAGE BLADE_STORM → STONE_SPIKES
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE HIGH_NOON → METEOR
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE STATIC_VEIL → STONE_SPIKES
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE STONE_SPIKES → WIND_GUARD
+      바쁜 중에 칸 누름
+AP    그림 bug4 시전 시간 | 한 턴보다 오래 걸림 WIND_GUARD
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 미치광이 도둑이 당신에게서 신속의 물약을(를) 훔쳤다!
+[GAME] ** 미치광이 도둑이 당신에게서 격렬한 에너지을(를) 훔쳤다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 미치광이 도둑이 당신에게서 격렬한 에너지을(를) 훔쳤다!
+[GAME] ** 미치광이 도둑이 당신에게서 신속의 물약을(를) 훔쳤다!
+[GAME] ** 미치광이 도둑이 당신에게서 신속의 물약을(를) 훔쳤다!
+[GAME] 당신은 미치광이 도둑을(를) 쓰러뜨렸다.
+[GAME] @@ 배지 해금: 베테랑 몬스터 사냥꾼 (한 판에 적 100마리 처치)
+[GAME] ** 미치광이 도둑이 당신에게서 격렬한 에너지을(를) 훔쳤다!
+[GAME] 당신은 하수구 게을(를) 쓰러뜨렸다.
+[GAME] ** 6타일 안에 보이는 적을 선택해야 한다.
+AP BUG 시전 시간 | 끝나기 전에 조작이 돌아옴 FREEZE
+   뜻  Regeneration Hunger Mana ClassArmor$Charger MissileWeapon$UpgradedSetTracker MageGrand$Orbs MageCast$Constellation
+   층 3/0 SewerLevel 도전 128 영웅 MAGE(어나더)/GRAND_MAGE/ManaRelease lv30 HP165/165 ready=true
+   앞 동작
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE UPDRAFT → PROMINENCE
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 ICE_SCHOOL FREEZE → ICE_LANCE
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE PHOENIX → STAR_VOLLEY
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE STEEL_SKIN → LIFE_DRAIN
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 FIRE_SCHOOL FIREBALL → FIRE_WALL
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 STEEL_SCHOOL PULSE → SWORD_RAIN
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE NEBULA → INFERNO
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE FREEZE → FULL_MOON
+AP    그림 bug5 시전 시간 | 끝나기 전에 조작이 돌아옴 FREEZE
+[GAME] ** 이미 곁에 있는 적이다.
+AP BUG 시전 시간 | 끝나기 전에 조작이 돌아옴 MAGE_HAND
+   뜻  Regeneration Hunger Mana ClassArmor$Charger MissileWeapon$UpgradedSetTracker
+   층 3/0 SewerLevel 도전 128 영웅 MAGE(어나더)/BATTLE_MAGE/ManaRelease lv30 HP165/165 ready=true
+   앞 동작
+      ══ 마법 FIRE_SCHOOL FIREBALL → FIRE_WALL
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 STEEL_SCHOOL PULSE → SWORD_RAIN
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE NEBULA → INFERNO
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE FREEZE → FULL_MOON
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE FLAME_CLOAK → THUNDER_MARK
+      ══ 마법 FIRE_SCHOOL MISSILE → FLAME_CLOAK
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE ICICLE → WATER_DRAGON
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 BATTLE_MAGE MAGE_HAND → BATTLE_TRANCE
+      바쁜 중에 칸 누름
+AP    그림 bug6 시전 시간 | 끝나기 전에 조작이 돌아옴 MAGE_HAND
+[GAME] ** 미치광이 도둑이 당신에게서 신속의 물약을(를) 훔쳤다!
+[GAME] 당신은 미치광이 도둑을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 미치광이 도둑이 당신에게서 신속의 물약을(를) 훔쳤다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] 당신은 미치광이 도둑을(를) 쓰러뜨렸다.
+[GAME] 당신은 하수구 게을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] 당신은 하수구 게을(를) 쓰러뜨렸다.
+[GAME] 당신은 드워프 수도승을(를) 쓰러뜨렸다.
+[GAME] ** 이미 곁에 있는 적이다.
+AP BUG 시전 시간 | 끝나기 전에 조작이 돌아옴 MAGE_HAND
+   뜻  Regeneration Hunger Mana ClassArmor$Charger MissileWeapon$UpgradedSetTracker ManaArmor Haste
+   층 3/0 SewerLevel 도전 128 영웅 MAGE(어나더)/WIND_SCHOOL/ManaRelease lv30 HP158/165 ready=true
+   앞 동작
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE GUST → SUPERNOVA
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE BLADE_RING → MOON_SONATA
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 FIRE_SCHOOL INFERNO → SLASH
+      바쁜 중에 칸 누름
+      ══ 마법 WIND_SCHOOL THOUSAND_CUTS → TYPHOON
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE LANDSLIDE → FULL_MOON
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE ARCANE_RAY → BLADE_RING
+      ══ 마법 GRAND_MAGE JUDGMENT → SHADE_VEIL
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 WIND_SCHOOL UPDRAFT → MAGE_HAND
+[GAME] @@ 던전의 3층으로 돌아왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+AP BUG 시전 시간 | 한 턴보다 오래 걸림 MOON_BLADE
+   뜻 2.0 Regeneration Hunger Mana ClassArmor$Charger MissileWeapon$UpgradedSetTracker ManaArmor MageGrand$Orbs
+   층 3/0 SewerLevel 도전 128 영웅 MAGE(어나더)/GRAND_MAGE/ManaRelease lv30 HP165/165 ready=true
+   앞 동작
+      바쁜 중에 칸 누름
+      ══ 마법 WIND_SCHOOL THOUSAND_CUTS → TYPHOON
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE LANDSLIDE → FULL_MOON
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE ARCANE_RAY → BLADE_RING
+      ══ 마법 GRAND_MAGE JUDGMENT → SHADE_VEIL
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 WIND_SCHOOL UPDRAFT → MAGE_HAND
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE STONE_ARMOR → BLACK_HOLE
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE ICE_LANCE → JUDGMENT
+      이동 3/0
+      ══ 마법 ICE_SCHOOL ICICLE → ICICLE
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE MOON_BLADE → CONTAGION
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+AP    그림 bug7 시전 시간 | 한 턴보다 오래 걸림 MOON_BLADE
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] @@ 배지 해금: 도적 해금! (한 판에 10번 기습 공격을 해서 도적 해금)
+[GAME] 당신은 하수구 게을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 그 적에게 매혹되어 있어 공격할 수 없다.
+[GAME] @@ 배지 해금: 마스터 몬스터 사냥꾼 (한 판에 적 250마리 처치)
+[GAME] ** 이미 곁에 있는 적이다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 그 적에게 매혹되어 있어 공격할 수 없다.
+[GAME] ** 당신은 그 적에게 매혹되어 있어 공격할 수 없다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] 당신은 하수구 게을(를) 쓰러뜨렸다.
+[GAME] 당신은 하수구 게을(를) 쓰러뜨렸다.
+[GAME] ** 7타일 안에 보이는 적을 선택해야 한다.
+AP BUG 시전 시간 | 끝나기 전에 조작이 돌아옴 SHADE_HAND
+   뜻  Regeneration Hunger Mana ClassArmor$Charger MissileWeapon$UpgradedSetTracker ManaArmor MageGrand$Orbs MageSun$Sunlet Haste MageArts$StormEye
+   층 3/0 SewerLevel 도전 128 영웅 MAGE(어나더)/GRAND_MAGE/ManaRelease lv30 HP161/165 ready=true
+   앞 동작
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE FROST_ARMOR → GUST
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE PHOENIX → SUN_FLARE
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE ABSOLUTE_ZERO → SWORD_RAIN
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE HIGH_NOON → FULL_MOON
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE SILVER_MIRROR → SUNSPOT
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE WIND_GUARD → TWIN_MOON
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE BOULDER → SECOND_SUN
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE STORM_EYE → SHADE_HAND
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] 당신은 미치광이 도둑을(를) 쓰러뜨렸다.
+[GAME] 당신은 서큐버스을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 이미 곁에 있는 적이다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] 당신은 해골을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] 당신은 미치광이 도둑을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 그 적에게 매혹되어 있어 공격할 수 없다.
+[GAME] @@ 던전의 4층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 6타일 안에 보이는 적을 선택해야 한다.
+AP BUG 시전 시간 | 끝나기 전에 조작이 돌아옴 FREEZE
+   뜻  Regeneration Hunger Mana ClassArmor$Charger MissileWeapon$UpgradedSetTracker ManaArmor MageGrand$Orbs
+   층 4/0 SewerLevel 도전 128 영웅 MAGE(어나더)/GRAND_MAGE/ManaRelease lv30 HP162/165 ready=true
+   앞 동작
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE STONE_ARMOR → STAR_LINK
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE FLAME_BREATH → QUICKEN
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE SWORD_RAIN → PHOENIX
+      바쁜 중에 칸 누름
+      이동 4/0
+      ══ 마법 GRAND_MAGE METEOR → WATER_CLONE
+      바쁜 중에 칸 누름
+      ══ 마법 WATER_SCHOOL SURGE → WATER_DRAGON
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 SUN_SCHOOL ARMOR → SUN_EMBRACE
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE FLAME_BREATH → FREEZE
+      바쁜 중에 칸 누름
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ++ 마력의 흐름이 어긋난 곳을 찾아냈다!
+AP BUG 시전 시간 | 한 턴보다 오래 걸림 SWORD_RAIN
+   뜻 2.0 Regeneration Hunger Mana ClassArmor$Charger MissileWeapon$UpgradedSetTracker ManaArmor MageGrand$Orbs
+   층 4/0 SewerLevel 도전 128 영웅 MAGE(어나더)/GRAND_MAGE/ManaRelease lv30 HP123/165 ready=true
+   앞 동작
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE CONTAGION → HIGH_NOON
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE SUNBURST → LONG_NIGHT
+      ══ 마법 GRAND_MAGE LULLABY → BLADE_FAN
+      바쁜 중에 칸 누름
+      ══ 마법 WIND_SCHOOL WIND_BLADE → SENSE
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE FLAME_CLOAK → LIFE_DRAIN
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE TIDAL_WAVE → STORM_EYE
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE ARCANE_RAY → MAELSTROM
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE SHADE_VEIL → EARTH_GRASP
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE SWORD_RAIN → LONG_NIGHT
+      바쁜 중에 칸 누름
+AP    그림 bug8 시전 시간 | 한 턴보다 오래 걸림 SWORD_RAIN
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] 당신은 미치광이 도둑을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+AP BUG 시전 시간 | 한 턴보다 오래 걸림 GUST
+   뜻 1.6666565 Regeneration Hunger Mana ClassArmor$Charger MissileWeapon$UpgradedSetTracker ManaArmor MageGrand$Orbs Haste
+   층 4/0 SewerLevel 도전 128 영웅 MAGE(어나더)/GRAND_MAGE/ManaRelease lv30 HP165/165 ready=true
+   앞 동작
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE STAR_VEIL → METEOR
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE METEOR → ABSOLUTE_ZERO
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE WIND_GUARD → SPELL_WARD
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 WIND_SCHOOL BLINK → WIND_GUARD
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE SILVER_MIRROR → BLIZZARD
+      바쁜 중에 칸 누름
+      ══ 마법 MOON_SCHOOL SILVER_MIRROR → LULLABY
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE GUST → THUNDER_SPEAR
+      바쁜 중에 칸 누름
+AP    그림 bug9 시전 시간 | 한 턴보다 오래 걸림 GUST
+[GAME] ** 7타일 안에 보이는 적을 선택해야 한다.
+AP BUG 시전 시간 | 끝나기 전에 조작이 돌아옴 UPDRAFT
+   뜻  Regeneration Hunger Mana ClassArmor$Charger MissileWeapon$UpgradedSetTracker ManaArmor
+   층 4/0 SewerLevel 도전 128 영웅 MAGE(어나더)/WIND_SCHOOL/ManaRelease lv30 HP165/165 ready=true
+   앞 동작
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE WIND_GUARD → SPELL_WARD
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 WIND_SCHOOL BLINK → WIND_GUARD
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE SILVER_MIRROR → BLIZZARD
+      바쁜 중에 칸 누름
+      ══ 마법 MOON_SCHOOL SILVER_MIRROR → LULLABY
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE GUST → THUNDER_SPEAR
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE SOUL_REAP → QUICKSAND
+      ══ 마법 GRAND_MAGE STAR_VOLLEY → BLADE_STORM
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 WIND_SCHOOL UPDRAFT → GUST
+AP    그림 bug10 시전 시간 | 끝나기 전에 조작이 돌아옴 UPDRAFT
+[GAME] @@ 배지 해금: 최고의 몬스터 사냥꾼 (한 판에 적 500마리 처치)
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 이미 곁에 있는 적이다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 그 적에게 매혹되어 있어 공격할 수 없다.
+[GAME] 당신은 골렘을(를) 쓰러뜨렸다.
+[GAME] 당신은 미치광이 도둑을(를) 쓰러뜨렸다.
+AP BUG 시전 시간 | 한 턴보다 오래 걸림 FREEZE
+   뜻 2.0 Regeneration Hunger Mana ClassArmor$Charger MissileWeapon$UpgradedSetTracker ManaArmor MageGrand$Orbs
+   층 4/0 SewerLevel 도전 128 영웅 MAGE(어나더)/GRAND_MAGE/ManaRelease lv30 HP153/165 ready=true
+   앞 동작
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE COLLAPSE → STARFALL
+      ══ 마법 GRAND_MAGE MOONFALL → SPELL_WARD
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE MOON_HALO → PHOENIX
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE BUBBLE → PROMINENCE
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE MOONFALL → STAR_VOLLEY
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 MOON_SCHOOL FULL_MOON → SLASH
+      ══ 마법 GRAND_MAGE METEOR → FREEZE
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+AP    그림 bug11 시전 시간 | 한 턴보다 오래 걸림 FREEZE
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] @@ 던전의 3층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ++ 마력의 흐름이 어긋난 곳을 찾아냈다!
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] 당신은 미치광이 도둑을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 7타일 안에 보이는 적을 선택해야 한다.
+AP BUG 시전 시간 | 끝나기 전에 조작이 돌아옴 UPDRAFT
+   뜻  Regeneration Hunger Mana ClassArmor$Charger MissileWeapon$UpgradedSetTracker ManaArmor MageSun$Sunlet MageGrand$Orbs
+   층 3/0 SewerLevel 도전 128 영웅 MAGE(어나더)/GRAND_MAGE/ManaRelease lv30 HP165/165 ready=true
+   앞 동작
+      바쁜 중에 칸 누름
+      ══ 마법 STORM_SCHOOL THUNDERCLOUD → STATIC_VEIL
+      ══ 마법 GRAND_MAGE METEOR → LONG_NIGHT
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE OVERCHARGE → NEBULA
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE SUN_FLARE → SPELL_WARD
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE SHADE_HAND → DETONATE
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 SUN_SCHOOL ARMOR → HIGH_NOON
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE ICE_LANCE → UPDRAFT
+[GAME] 당신은 미치광이 도둑을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] 당신은 미치광이 도둑을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 그 적에게 매혹되어 있어 공격할 수 없다.
+[GAME] @@ 던전의 4층으로 돌아왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 4타일 안의 보이는 빈 자리를 선택해야 한다.
+AP BUG 시전 시간 | 끝나기 전에 조작이 돌아옴 STONE_GIANT
+   뜻  Regeneration Hunger Mana ClassArmor$Charger MissileWeapon$UpgradedSetTracker ManaArmor MageGrand$Orbs Haste
+   층 4/0 SewerLevel 도전 128 영웅 MAGE(어나더)/GRAND_MAGE/ManaRelease lv30 HP160/165 ready=true
+   앞 동작
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE FULL_MOON → JUDGMENT
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE LULLABY → LONG_NIGHT
+      ══ 마법 GRAND_MAGE STAR_VEIL → ARCANE_RAY
+      바쁜 중에 칸 누름
+      ══ 마법 ECLIPSE_SCHOOL DREAD_WHISPER → BLINK
+      ══ 마법 GRAND_MAGE LANDSLIDE → FIRE_WALL
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE WIND_BLADE → STARFALL
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 ECLIPSE_SCHOOL SOUL_REAP → LIFE_DRAIN
+      바쁜 중에 칸 누름
+      ══ 마법 ECLIPSE_SCHOOL BLINK → LIFE_DRAIN
+      ══ 마법 GRAND_MAGE NEBULA → SHADE_HAND
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      이동 4/0
+      ══ 마법 GRAND_MAGE GUST → STONE_GIANT
+      바쁜 중에 칸 누름
+AP    그림 bug12 시전 시간 | 끝나기 전에 조작이 돌아옴 STONE_GIANT
+[GAME] 당신은 미치광이 도둑을(를) 쓰러뜨렸다.
+[GAME] 당신은 미치광이 도둑을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 그 적에게 매혹되어 있어 공격할 수 없다.
+[GAME] ** 당신은 그 적에게 매혹되어 있어 공격할 수 없다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 이미 곁에 있는 적이다.
+[GAME] ** 이미 곁에 있는 적이다.
+[GAME] ** 4타일 안의 보이는 빈 자리를 선택해야 한다.
+AP BUG 시전 시간 | 끝나기 전에 조작이 돌아옴 STONE_GIANT
+   뜻  Regeneration Hunger Mana ClassArmor$Charger MissileWeapon$UpgradedSetTracker ManaArmor
+   층 4/0 SewerLevel 도전 128 영웅 MAGE(어나더)/GRAND_MAGE/ManaRelease lv30 HP140/165 ready=true
+   앞 동작
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE STONE_GIANT → GREATSWORD
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE MOON_SONATA → BOULDER
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE EARTH_GRASP → SHADE_VEIL
+      ══ 마법 GRAND_MAGE QUICKSAND → WIND_GUARD
+      ══ 마법 GRAND_MAGE QUICKSAND → SWORD_RAIN
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE FREEZE → LULLABY
+      ══ 마법 WATER_SCHOOL MAGE_HAND → BUBBLE
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 STORM_SCHOOL MAGE_HAND → THUNDERCLOUD
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 STEEL_SCHOOL BLADE_STORM → SWORD_RAIN
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE STONE_GIANT → WIND_WALK
+[GAME] 당신은 해골을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] 당신은 미치광이 도둑을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 그 적에게 매혹되어 있어 공격할 수 없다.
+AP BUG 시전 시간 | 끝나기 전에 조작이 돌아옴 BLADE_FAN
+   뜻  Regeneration Hunger Mana ClassArmor$Charger MissileWeapon$UpgradedSetTracker ManaArmor MageGrand$Orbs Barrier
+   층 4/0 SewerLevel 도전 128 영웅 MAGE(어나더)/GRAND_MAGE/ManaRelease lv30 HP165/165 ready=true
+   앞 동작
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE OVERCHARGE → SECOND_SUN
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE UPDRAFT → WATER_CLONE
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE BLADE_STORM → FLAME_CLOAK
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE IRON_CHAIN → STARFALL
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 WATER_SCHOOL MISSILE → BUBBLE
+      ══ 마법 MOON_SCHOOL SILVER_MIRROR → SILVER_MIRROR
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE ABSOLUTE_ZERO → CLEANSE
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE BOULDER → BLADE_FAN
+AP    그림 bug13 시전 시간 | 끝나기 전에 조작이 돌아옴 BLADE_FAN
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ++ 마력의 흐름이 어긋난 곳을 찾아냈다!
+[GAME] ** 6타일 안에 보이는 적을 선택해야 한다.
+[GAME] ** 4타일 안에 보이는 적을 선택해야 한다.
+AP BUG 시전 시간 | 끝나기 전에 조작이 돌아옴 SLASH
+   뜻  Regeneration Hunger Mana ClassArmor$Charger MissileWeapon$UpgradedSetTracker ManaArmor MageGrand$Orbs MageCast$Constellation
+   층 4/0 SewerLevel 도전 128 영웅 MAGE(어나더)/GRAND_MAGE/ManaRelease lv30 HP165/165 ready=true
+   앞 동작
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE WATER_JET → NEBULA
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE GUST → FLAME_CLOAK
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE EARTHQUAKE → BLADE_RING
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE SPELL_WARD → SENSE
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 EARTH_SCHOOL EARTHQUAKE → BOULDER
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE LULLABY → FREEZE
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE NEBULA → SHADE_VEIL
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE SLASH → SPELL_WARD
+AP    그림 bug14 시전 시간 | 끝나기 전에 조작이 돌아옴 SLASH
+AP 짝 285/1663 시전 521 못 쓴 것 34 {COLLAPSE=4, STAR_LINK=5, STAR_VEIL=7, STAR_VOLLEY=7, SUN_EMBRACE=6, SUPERNOVA=5}
+AP END 시간 판 1 동작 2003 저장 0 한 일 {갑옷 ManaRelease=1, 마법=521, 시전 시간 0턴=31, 시전 시간 1턴=502, 시전 시간 더 걸림=6, 이동=5, 전직 FIRE_SCHOOL=1}
+   합 7 시전 시간 | 끝나기 전에 조작이 돌아옴 MAGE_HAND
+   합 1 시전 시간 | 끝나기 전에 조작이 돌아옴 SLASH
+   합 2 시전 시간 | 끝나기 전에 조작이 돌아옴 STONE_GIANT
+   합 2 시전 시간 | 끝나기 전에 조작이 돌아옴 UPDRAFT
+   합 1 시전 시간 | 한 턴보다 오래 걸림 FREEZE
+   합 1 시전 시간 | 한 턴보다 오래 걸림 WIND_GUARD
+   합 1 시전 시간 | 한 턴보다 오래 걸림 GUST
+   합 1 시전 시간 | 한 턴보다 오래 걸림 STONE_SPIKES
+   합 3 시전 시간 | 끝나기 전에 조작이 돌아옴 FREEZE
+   합 1 시전 시간 | 한 턴보다 오래 걸림 SWORD_RAIN
+   합 1 시전 시간 | 한 턴보다 오래 걸림 MOON_BLADE
+   합 1 시전 시간 | 끝나기 전에 조작이 돌아옴 BLADE_FAN
+   합 1 시전 시간 | 끝나기 전에 조작이 돌아옴 IRON_CHAIN
+   합 2 시전 시간 | 끝나기 전에 조작이 돌아옴 SHADE_HAND
+AP FUZZ spells:0/6 씨앗 533806702 6.0분
+[Controllers] added manager for application, 1 managers active
+AP 이름 없는 아이템(건너뜀) HolyLance$HolyLanceVFX
+AP 이름 없는 아이템(건너뜀) GnollGeomancer$Boulder
+AP 그림 없는 몹(건너뜀) DirectableAlly
+AP 이름 없는 아이템(건너뜀) WandOfRegrowth$Dewcatcher$Seed
+AP 이름 없는 아이템(건너뜀) WandOfRegrowth$Seedpod$Seed
+AP 종류 아이템 678 몹 331 버프 451
+[GAME] @@ 던전의 4층으로 돌아왔다.
+AP 모드 아이템 383 원작 295
+AP 짝 9977 가운데 1663, 285부터
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] 당신은 미치광이 도둑을(를) 쓰러뜨렸다.
+[GAME] ++ 마력의 흐름이 어긋난 곳을 찾아냈다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 이미 곁에 있는 적이다.
+AP BUG 시전 시간 | 끝나기 전에 조작이 돌아옴 MAGE_HAND
+   뜻  Regeneration Hunger Mana MissileWeapon$UpgradedSetTracker ManaArmor ClassArmor$Charger
+   층 4/0 SewerLevel 도전 128 영웅 MAGE(어나더)/STEEL_SCHOOL/ManaRelease lv30 HP165/165 ready=true
+   앞 동작
+      ══ 마법 GRAND_MAGE ARCANE_RAY → FULL_MOON
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE SECOND_SUN → FROST_ARMOR
+      바쁜 중에 칸 누름
+      ══ 마법 MOON_SCHOOL LULLABY → TWIN_MOON
+      바쁜 중에 칸 누름
+      ══ 마법 WATER_SCHOOL BUBBLE → SLASH
+      바쁜 중에 칸 누름
+      ══ 마법 STORM_SCHOOL SENSE → JUDGMENT
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE EARTH_GRASP → FREEZE
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE SPELL_WARD → BLADE_FAN
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE LULLABY → STORM_ORB
+      바쁜 중에 칸 누름
+      ══ 마법 STEEL_SCHOOL MAGE_HAND → SWORD_RAIN
+      바쁜 중에 칸 누름
+AP    그림 bug1 시전 시간 | 끝나기 전에 조작이 돌아옴 MAGE_HAND
+[GAME] @@ 던전의 4층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] 당신은 하수구 게을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] 당신은 미치광이 도둑을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] 당신은 미치광이 도둑을(를) 쓰러뜨렸다.
+[GAME] 당신은 미치광이 도둑을(를) 쓰러뜨렸다.
+[GAME] ** 이미 곁에 있는 적이다.
+AP BUG 시전 시간 | 끝나기 전에 조작이 돌아옴 MAGE_HAND
+   뜻  Regeneration Hunger Mana MissileWeapon$UpgradedSetTracker ManaArmor ClassArmor$Charger MageArts$Overcharge
+   층 4/0 SewerLevel 도전 128 영웅 MAGE(어나더)/STORM_SCHOOL/ManaRelease lv30 HP165/165 ready=true
+   앞 동작
+      ══ 마법 GRAND_MAGE SUN_FLARE → PENTAGRAM
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE ABSOLUTE_ZERO → STAR_VEIL
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE ARCANE_RAY → SUPERNOVA
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE EARTHQUAKE → TWIN_MOON
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE CHAIN → COLLAPSE
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE BLIZZARD → LONG_NIGHT
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 STORM_SCHOOL OVERCHARGE → MAGE_HAND
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] 당신은 미치광이 도둑을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] 당신은 하수구 게을(를) 쓰러뜨렸다.
+[GAME] 당신은 해골을(를) 쓰러뜨렸다.
+AP BUG 시전 시간 | 한 턴보다 오래 걸림 SUNBURST
+   뜻 4.0 Regeneration Hunger Mana MissileWeapon$UpgradedSetTracker ManaArmor ClassArmor$Charger MageGrand$Orbs MageSun$Sunlet
+   층 4/0 SewerLevel 도전 128 영웅 MAGE(어나더)/GRAND_MAGE/ManaRelease lv30 HP164/165 ready=true
+   앞 동작
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE THOUSAND_CUTS → EARTHQUAKE
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE FROST_ARMOR → SUNBURST
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE PROMINENCE → WATER_CLONE
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE MOON_BLADE → HIGH_NOON
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE MOON_SONATA → STORM_EYE
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE SUNBURST → WIND_WALK
+      바쁜 중에 칸 누름
+AP    그림 bug2 시전 시간 | 한 턴보다 오래 걸림 SUNBURST
+[GAME] ** 이미 곁에 있는 적이다.
+[GAME] ** 7타일 안에 보이는 적을 선택해야 한다.
+AP BUG 시전 시간 | 끝나기 전에 조작이 돌아옴 IRON_CHAIN
+   뜻  Regeneration Hunger Mana MissileWeapon$UpgradedSetTracker ManaArmor ClassArmor$Charger MageGrand$Orbs
+   층 4/0 SewerLevel 도전 128 영웅 MAGE(어나더)/GRAND_MAGE/ManaRelease lv30 HP164/165 ready=true
+   앞 동작
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE MOON_BLADE → HIGH_NOON
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE MOON_SONATA → STORM_EYE
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE SUNBURST → WIND_WALK
+      바쁜 중에 칸 누름
+      ══ 마법 STEEL_SCHOOL STEEL_SKIN → MAGE_HAND
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE BLADE_FAN → ECLIPSE
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE GUST → OVERCHARGE
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 FIRE_SCHOOL FLAME_CLOAK → FLAME_CLOAK
+      ══ 마법 GRAND_MAGE LONG_NIGHT → IRON_CHAIN
+AP    그림 bug3 시전 시간 | 끝나기 전에 조작이 돌아옴 IRON_CHAIN
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ++ 마력의 흐름이 어긋난 곳을 찾아냈다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 그 적에게 매혹되어 있어 공격할 수 없다.
+[GAME] @@ 던전의 4층으로 돌아왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] 당신은 하수구 게을(를) 쓰러뜨렸다.
+[GAME] 당신은 흡혈 박쥐을(를) 쓰러뜨렸다.
+[GAME] 당신은 미치광이 도둑을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 그 적에게 매혹되어 있어 공격할 수 없다.
+[GAME] ** 당신은 그 적에게 매혹되어 있어 공격할 수 없다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] 당신은 미치광이 도둑을(를) 쓰러뜨렸다.
+[GAME] 당신은 골렘을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] 당신은 하수구 게을(를) 쓰러뜨렸다.
+[GAME] 당신은 미치광이 도둑을(를) 쓰러뜨렸다.
+[GAME] ** 4타일 안에 보이는 적을 선택해야 한다.
+AP BUG 시전 시간 | 끝나기 전에 조작이 돌아옴 SLASH
+   뜻  Regeneration Hunger Mana MissileWeapon$UpgradedSetTracker ManaArmor ClassArmor$Charger Barrier
+   층 4/0 SewerLevel 도전 128 영웅 MAGE(어나더)/EARTH_SCHOOL/ManaRelease lv30 HP143/165 ready=true
+   앞 동작
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE TWIN_MOON → LIFE_DRAIN
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE WATER_CLONE → STORM_ORB
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE STONE_ARMOR → IRON_CHAIN
+      바쁜 중에 칸 누름
+      ══ 마법 MOON_SCHOOL TWIN_MOON → MOON_BLADE
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE GLACIER → MOON_SONATA
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 SUN_SCHOOL SUNBURST → ARMOR
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE OVERCHARGE → DREAD_WHISPER
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 EARTH_SCHOOL STONE_GIANT → SLASH
+AP    그림 bug4 시전 시간 | 끝나기 전에 조작이 돌아옴 SLASH
+[GAME] ** 이미 곁에 있는 적이다.
+[GAME] 당신은 미치광이 도둑을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] 당신은 하수구 게을(를) 쓰러뜨렸다.
+[GAME] ** 7타일 안에 보이는 적을 선택해야 한다.
+AP BUG 시전 시간 | 끝나기 전에 조작이 돌아옴 BUBBLE
+   뜻  Regeneration Hunger Mana MissileWeapon$UpgradedSetTracker ManaArmor ClassArmor$Charger MageSun$Sunlet
+   층 4/0 SewerLevel 도전 128 영웅 MAGE(어나더)/GRAND_MAGE/ManaRelease lv30 HP156/165 ready=true
+   앞 동작
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE SHADE_VEIL → PHOENIX
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE STARFALL → FLAME_BREATH
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE UPDRAFT → BLADE_VOLLEY
+      ══ 마법 GRAND_MAGE STORM_EYE → EARTH_GRASP
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE ICE_LANCE → BLADE_VOLLEY
+      바쁜 중에 칸 누름
+      ══ 마법 STORM_SCHOOL THUNDERCLOUD → JUDGMENT
+      ══ 마법 GRAND_MAGE PROMINENCE → ECLIPSE
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 SUN_SCHOOL ARMOR → SUNSPOT
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE BUBBLE → MOON_SONATA
+AP    그림 bug5 시전 시간 | 끝나기 전에 조작이 돌아옴 BUBBLE
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 7타일 안에 보이는 적을 선택해야 한다.
+AP BUG 시전 시간 | 끝나기 전에 조작이 돌아옴 CONTAGION
+   뜻  Regeneration Hunger Mana MissileWeapon$UpgradedSetTracker ManaArmor ClassArmor$Charger MageGrand$Orbs MageMoon$Phase
+   층 4/0 SewerLevel 도전 128 영웅 MAGE(어나더)/GRAND_MAGE/ManaRelease lv30 HP140/165 ready=true
+   앞 동작
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE ICE_LANCE → BLADE_VOLLEY
+      바쁜 중에 칸 누름
+      ══ 마법 STORM_SCHOOL THUNDERCLOUD → JUDGMENT
+      ══ 마법 GRAND_MAGE PROMINENCE → ECLIPSE
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 SUN_SCHOOL ARMOR → SUNSPOT
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE BUBBLE → MOON_SONATA
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE PHOENIX → FULL_MOON
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE THUNDER_SPEAR → STAR_VEIL
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE BLIZZARD → CONTAGION
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+AP    그림 bug6 시전 시간 | 끝나기 전에 조작이 돌아옴 CONTAGION
+[GAME] 당신은 미치광이 도둑을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] @@ 던전의 4층으로 돌아왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 8타일 안에 보이는 적을 선택해야 한다.
+AP BUG 시전 시간 | 끝나기 전에 조작이 돌아옴 SUNSPOT
+   뜻  Regeneration Hunger Mana MissileWeapon$UpgradedSetTracker ManaArmor ClassArmor$Charger MageGrand$Orbs MageArts$StormEye
+   층 4/0 SewerLevel 도전 128 영웅 MAGE(어나더)/GRAND_MAGE/ManaRelease lv30 HP165/165 ready=true
+   앞 동작
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE PHOENIX → FULL_MOON
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE THUNDER_SPEAR → STAR_VEIL
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE BLIZZARD → CONTAGION
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE NEBULA → STORM_EYE
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE STONE_GIANT → SURGE
+      ══ 마법 GRAND_MAGE STAR_VEIL → COLLAPSE
+      ══ 마법 GRAND_MAGE SHADE_HAND → STORM_EYE
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      이동 4/0
+      ══ 마법 GRAND_MAGE ICE_LANCE → STORM_EYE
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE SUNSPOT → SWORD_RAIN
+AP    그림 bug7 시전 시간 | 끝나기 전에 조작이 돌아옴 SUNSPOT
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 이미 곁에 있는 적이다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] 당신은 하수구 게을(를) 쓰러뜨렸다.
+[GAME] ** 5타일 안에 보이는 적을 선택해야 한다.
+AP BUG 시전 시간 | 끝나기 전에 조작이 돌아옴 SLASH
+   뜻  Regeneration Hunger Mana MissileWeapon$UpgradedSetTracker ManaArmor ClassArmor$Charger MageMoon$Phase
+   층 4/0 SewerLevel 도전 128 영웅 MAGE(어나더)/MOON_SCHOOL/ManaRelease lv30 HP163/165 ready=true
+   앞 동작
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE SUNBEAM → PHOENIX
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE METEOR → STAR_VOLLEY
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE LANDSLIDE → LULLABY
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 MOON_SCHOOL MOON_HALO → MOON_SONATA
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE ICICLE → GREATSWORD
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 MOON_SCHOOL MOONFALL → SLASH
+      바쁜 중에 칸 누름
+[GAME] 당신은 미치광이 도둑을(를) 쓰러뜨렸다.
+[GAME] 당신은 미치광이 도둑을(를) 쓰러뜨렸다.
+[GAME] ** 그곳에는 가져올 만한 것이 없다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 그 적에게 매혹되어 있어 공격할 수 없다.
+[GAME] ** 당신은 그 적에게 매혹되어 있어 공격할 수 없다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 7타일 안에 보이는 적을 선택해야 한다.
+AP BUG 시전 시간 | 끝나기 전에 조작이 돌아옴 BUBBLE
+   뜻  Regeneration Hunger Mana MissileWeapon$UpgradedSetTracker ManaArmor ClassArmor$Charger Charm MageGrand$Orbs
+   층 4/0 SewerLevel 도전 128 영웅 MAGE(어나더)/GRAND_MAGE/ManaRelease lv30 HP143/165 ready=true
+   앞 동작
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE WATER_DRAGON → BLADE_RING
+      ══ 마법 GRAND_MAGE NEBULA → ARCANE_RAY
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 STAR_SCHOOL MAGE_HAND → STAR_VEIL
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE FULL_MOON → LONG_NIGHT
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE FREEZE → SHADE_VEIL
+      바쁜 중에 칸 누름
+      ══ 마법 ICE_SCHOOL GLACIER → FROST_ARMOR
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE QUICKEN → ECLIPSE
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 STAR_SCHOOL STAR_VEIL → STARFALL
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE GLACIER → BUBBLE
+[GAME] ** 당신은 그 적에게 매혹되어 있어 공격할 수 없다.
+[GAME] ** 7타일 안에 보이는 적을 선택해야 한다.
+AP BUG 시전 시간 | 끝나기 전에 조작이 돌아옴 SHADE_HAND
+   뜻  Regeneration Hunger Mana MissileWeapon$UpgradedSetTracker ManaArmor ClassArmor$Charger MageGrand$Orbs
+   층 4/0 SewerLevel 도전 128 영웅 MAGE(어나더)/GRAND_MAGE/ManaRelease lv30 HP149/165 ready=true
+   앞 동작
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE FULL_MOON → LONG_NIGHT
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE FREEZE → SHADE_VEIL
+      바쁜 중에 칸 누름
+      ══ 마법 ICE_SCHOOL GLACIER → FROST_ARMOR
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE QUICKEN → ECLIPSE
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 STAR_SCHOOL STAR_VEIL → STARFALL
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE GLACIER → BUBBLE
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE ICICLE → LIFE_DRAIN
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE SHADE_HAND → STARFALL
+      바쁜 중에 칸 누름
+AP    그림 bug8 시전 시간 | 끝나기 전에 조작이 돌아옴 SHADE_HAND
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 그 적에게 매혹되어 있어 공격할 수 없다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] 당신은 미치광이 도둑을(를) 쓰러뜨렸다.
+[GAME] ** 이미 곁에 있는 적이다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] 당신은 흡혈 박쥐을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] 당신은 하수구 게을(를) 쓰러뜨렸다.
+[GAME] @@ 던전의 4층으로 돌아왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 그 적에게 매혹되어 있어 공격할 수 없다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] 당신은 하수구 게을(를) 쓰러뜨렸다.
+[GAME] ** 4타일 안에 보이는 적을 선택해야 한다.
+[GAME] ** 5타일 안의 보이는 빈 자리를 선택해야 한다.
+AP BUG 시전 시간 | 끝나기 전에 조작이 돌아옴 WATER_CLONE
+   뜻  Regeneration Hunger Mana MissileWeapon$UpgradedSetTracker ManaArmor ClassArmor$Charger MageGrand$Orbs MageCast$Constellation MageArts$Zone
+   층 4/0 SewerLevel 도전 128 영웅 MAGE(어나더)/GRAND_MAGE/ManaRelease lv30 HP142/165 ready=true
+   앞 동작
+      ══ 마법 GRAND_MAGE OVERCHARGE → IRON_CHAIN
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE SECOND_SUN → IRON_CHAIN
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE GREATSWORD → TIDAL_WAVE
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE EARTHQUAKE → CONTAGION
+      ══ 마법 GRAND_MAGE BLADE_VOLLEY → SUN_EMBRACE
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE FROST_ARMOR → THUNDER_MARK
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE WIND_WALK → NEBULA
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE THUNDERCLOUD → WATER_CLONE
+      바쁜 중에 칸 누름
+AP    그림 bug9 시전 시간 | 끝나기 전에 조작이 돌아옴 WATER_CLONE
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] 당신은 드워프 수도승을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] ** 4타일 안에 보이는 적을 선택해야 한다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] ** 이미 곁에 있는 적이다.
+[GAME] 당신은 하수구 게을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] 당신은 서큐버스을(를) 쓰러뜨렸다.
+[GAME] 당신은 골렘을(를) 쓰러뜨렸다.
+[GAME] 당신은 흡혈 박쥐을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 매혹에 걸렸다!
+AP BUG 시전 시간 | 끝나기 전에 조작이 돌아옴 LANDSLIDE
+   뜻  Regeneration Hunger Mana MissileWeapon$UpgradedSetTracker ManaArmor ClassArmor$Charger MageGrand$Orbs
+   층 4/0 SewerLevel 도전 128 영웅 MAGE(어나더)/GRAND_MAGE/ManaRelease lv30 HP165/165 ready=true
+   앞 동작
+      ══ 마법 GRAND_MAGE WATER_DRAGON → THUNDER_SPEAR
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE GLACIER → SUNBEAM
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE SECOND_SUN → SILVER_MIRROR
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE SECOND_SUN → CLEANSE
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE ARCANE_RAY → ARCANE_RAY
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE STONE_GIANT → STAR_VEIL
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE WATER_CLONE → LANDSLIDE
+      바쁜 중에 칸 누름
+AP    그림 bug10 시전 시간 | 끝나기 전에 조작이 돌아옴 LANDSLIDE
+[GAME] @@ 던전의 3층으로 돌아왔다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 5타일 안의 보이는 빈 자리를 선택해야 한다.
+AP BUG 시전 시간 | 끝나기 전에 조작이 돌아옴 WATER_CLONE
+   뜻  Regeneration Hunger Mana MissileWeapon$UpgradedSetTracker ManaArmor ClassArmor$Charger MageGrand$Orbs MageArts$StormEye
+   층 3/0 SewerLevel 도전 128 영웅 MAGE(어나더)/GRAND_MAGE/ManaRelease lv30 HP165/165 ready=true
+   앞 동작
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE ARCANE_RAY → ARCANE_RAY
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE STONE_GIANT → STAR_VEIL
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE WATER_CLONE → LANDSLIDE
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      이동 3/0
+      ══ 마법 GRAND_MAGE OVERCHARGE → INFERNO
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE IRON_CHAIN → STORM_EYE
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE WATER_CLONE → TWIN_MOON
+      바쁜 중에 칸 누름
+[GAME] 당신은 미치광이 도둑을(를) 쓰러뜨렸다.
+[GAME] 당신은 흡혈 박쥐을(를) 쓰러뜨렸다.
+[GAME] ** 이미 곁에 있는 적이다.
+[GAME] ** 7타일 안에 보이는 적을 선택해야 한다.
+AP BUG 시전 시간 | 끝나기 전에 조작이 돌아옴 CHAIN
+   뜻  Regeneration Hunger Mana MissileWeapon$UpgradedSetTracker ManaArmor ClassArmor$Charger MageGrand$Orbs MageArts$Zone
+   층 3/0 SewerLevel 도전 128 영웅 MAGE(어나더)/GRAND_MAGE/ManaRelease lv30 HP145/165 ready=true
+   앞 동작
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      이동 3/0
+      ══ 마법 GRAND_MAGE OVERCHARGE → INFERNO
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE IRON_CHAIN → STORM_EYE
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE WATER_CLONE → TWIN_MOON
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE FLAME_CLOAK → BLADE_VOLLEY
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 WATER_SCHOOL MAELSTROM → MAGE_HAND
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE MOON_HALO → LANDSLIDE
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE LULLABY → QUICKSAND
+      ══ 마법 GRAND_MAGE BLACK_HOLE → CHAIN
+      바쁜 중에 칸 누름
+AP    그림 bug11 시전 시간 | 끝나기 전에 조작이 돌아옴 CHAIN
+[GAME] ** 8타일 안에 보이는 적을 선택해야 한다.
+AP BUG 시전 시간 | 끝나기 전에 조작이 돌아옴 DETONATE
+   뜻  Regeneration Hunger Mana MissileWeapon$UpgradedSetTracker ManaArmor ClassArmor$Charger MageGrand$Orbs MageCast$StaticVeil MageMoon$Phase
+   층 3/0 SewerLevel 도전 128 영웅 MAGE(어나더)/GRAND_MAGE/ManaRelease lv30 HP130/165 ready=true
+   앞 동작
+      ══ 마법 WATER_SCHOOL MAELSTROM → MAGE_HAND
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE MOON_HALO → LANDSLIDE
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE LULLABY → QUICKSAND
+      ══ 마법 GRAND_MAGE BLACK_HOLE → CHAIN
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE LONG_NIGHT → CHAIN
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE WIND_GUARD → BUBBLE
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 STORM_SCHOOL STORM_ORB → THUNDER_SPEAR
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE MOON_BLADE → STONE_ARMOR
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE BLADE_FAN → STATIC_VEIL
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE FULL_MOON → DETONATE
+      바쁜 중에 칸 누름
+AP    그림 bug12 시전 시간 | 끝나기 전에 조작이 돌아옴 DETONATE
+[GAME] 당신은 흡혈 박쥐을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 8타일 안에 보이는 적을 선택해야 한다.
+AP BUG 시전 시간 | 끝나기 전에 조작이 돌아옴 TWIN_MOON
+   뜻  Regeneration Hunger Mana MissileWeapon$UpgradedSetTracker ManaArmor ClassArmor$Charger MageGrand$Orbs Barrier MageFree$Ward
+   층 3/0 SewerLevel 도전 128 영웅 MAGE(어나더)/GRAND_MAGE/ManaRelease lv30 HP165/165 ready=true
+   앞 동작
+      ══ 마법 GRAND_MAGE MOONFALL → WIND_GUARD
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE HIGH_NOON → BLIZZARD
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE SUN_EMBRACE → TIDAL_WAVE
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE FREEZE → ARCANE_RAY
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE SURGE → STONE_SPIKES
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE EARTH_GRASP → FROST_NOVA
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE SPELL_WARD → BLIZZARD
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE GLACIER → TWIN_MOON
+AP    그림 bug13 시전 시간 | 끝나기 전에 조작이 돌아옴 TWIN_MOON
+AP 짝 573/1663 시전 532 못 쓴 것 19 {COLLAPSE=1, STAR_LINK=5, STAR_VEIL=7, STAR_VOLLEY=1, SUN_EMBRACE=3, SUPERNOVA=2}
+AP END 시간 판 1 동작 2023 저장 1 한 일 {마법=532, 시전 시간 0턴=40, 시전 시간 1턴=516, 시전 시간 더 걸림=1, 이동=5}
+   합 9 시전 시간 | 끝나기 전에 조작이 돌아옴 MAGE_HAND
+   합 4 시전 시간 | 끝나기 전에 조작이 돌아옴 SLASH
+   합 1 시전 시간 | 끝나기 전에 조작이 돌아옴 LANDSLIDE
+   합 2 시전 시간 | 끝나기 전에 조작이 돌아옴 WATER_CLONE
+   합 1 시전 시간 | 끝나기 전에 조작이 돌아옴 SUNSPOT
+   합 1 시전 시간 | 끝나기 전에 조작이 돌아옴 CHAIN
+   합 1 시전 시간 | 끝나기 전에 조작이 돌아옴 TWIN_MOON
+   합 2 시전 시간 | 끝나기 전에 조작이 돌아옴 BUBBLE
+   합 1 시전 시간 | 끝나기 전에 조작이 돌아옴 CONTAGION
+   합 1 시전 시간 | 끝나기 전에 조작이 돌아옴 DETONATE
+   합 1 시전 시간 | 한 턴보다 오래 걸림 SUNBURST
+   합 1 시전 시간 | 끝나기 전에 조작이 돌아옴 IRON_CHAIN
+   합 1 시전 시간 | 끝나기 전에 조작이 돌아옴 SHADE_HAND
+AP FUZZ spells:0/6 씨앗 533806733 6.0분
+[Controllers] added manager for application, 1 managers active
+AP 이름 없는 아이템(건너뜀) HolyLance$HolyLanceVFX
+AP 이름 없는 아이템(건너뜀) GnollGeomancer$Boulder
+AP 그림 없는 몹(건너뜀) DirectableAlly
+AP 이름 없는 아이템(건너뜀) WandOfRegrowth$Dewcatcher$Seed
+AP 이름 없는 아이템(건너뜀) WandOfRegrowth$Seedpod$Seed
+AP 종류 아이템 678 몹 331 버프 451
+[GAME] @@ 던전의 3층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+AP 모드 아이템 383 원작 295
+AP 짝 9977 가운데 1663, 570부터
+[GAME] ** 8타일 안에 보이는 적을 선택해야 한다.
+AP BUG 시전 시간 | 끝나기 전에 조작이 돌아옴 TWIN_MOON
+   뜻  Regeneration Hunger Mana MissileWeapon$UpgradedSetTracker ManaArmor MageGrand$Orbs ClassArmor$Charger MageFree$Ward
+   층 3/0 SewerLevel 도전 128 영웅 MAGE(어나더)/GRAND_MAGE/ManaRelease lv30 HP157/165 ready=true
+   앞 동작
+      껐다 켜고 이어 하기
+      ══ 마법 GRAND_MAGE EARTH_GRASP → FROST_NOVA
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE SPELL_WARD → BLIZZARD
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE GLACIER → TWIN_MOON
+      바쁜 중에 칸 누름
+AP    그림 bug1 시전 시간 | 끝나기 전에 조작이 돌아옴 TWIN_MOON
+[GAME] 당신은 미치광이 도둑을(를) 쓰러뜨렸다.
+[GAME] 당신은 미치광이 도둑을(를) 쓰러뜨렸다.
+[GAME] ++ 마력의 흐름이 어긋난 곳을 찾아냈다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] 당신은 흡혈 박쥐을(를) 쓰러뜨렸다.
+[GAME] @@ 던전의 4층으로 돌아왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] 당신은 골렘을(를) 쓰러뜨렸다.
+[GAME] 당신은 미치광이 도둑을(를) 쓰러뜨렸다.
+[GAME] ** 7타일 안에 보이는 적을 선택해야 한다.
+AP BUG 시전 시간 | 끝나기 전에 조작이 돌아옴 BUBBLE
+   뜻  Regeneration Hunger Mana MissileWeapon$UpgradedSetTracker ManaArmor ClassArmor$Charger MageSun$Sunlet MageGrand$Orbs
+   층 4/0 SewerLevel 도전 128 영웅 MAGE(어나더)/GRAND_MAGE/ManaRelease lv30 HP165/165 ready=true
+   앞 동작
+      ══ 마법 GRAND_MAGE STEEL_SKIN → GUST
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE SOUL_REAP → STONE_GIANT
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE FLAME_BREATH → SWORD_RAIN
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE ECLIPSE → MAELSTROM
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 SUN_SCHOOL PULSE → SECOND_SUN
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE IRON_CHAIN → PROMINENCE
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE BUBBLE → UPDRAFT
+      바쁜 중에 칸 누름
+AP    그림 bug2 시전 시간 | 끝나기 전에 조작이 돌아옴 BUBBLE
+AP BUG 시전 시간 | 한 턴보다 오래 걸림 HIGH_NOON
+   뜻 2.0 Regeneration Hunger Mana MissileWeapon$UpgradedSetTracker ManaArmor ClassArmor$Charger MageGrand$Orbs MageSun$Sunlet MageSun$HighNoon
+   층 4/0 SewerLevel 도전 128 영웅 MAGE(어나더)/GRAND_MAGE/ManaRelease lv30 HP151/165 ready=true
+   앞 동작
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE FLAME_BREATH → SWORD_RAIN
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE ECLIPSE → MAELSTROM
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 SUN_SCHOOL PULSE → SECOND_SUN
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE IRON_CHAIN → PROMINENCE
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE BUBBLE → UPDRAFT
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE HIGH_NOON → GLACIER
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+AP    그림 bug3 시전 시간 | 한 턴보다 오래 걸림 HIGH_NOON
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 이미 곁에 있는 적이다.
+AP BUG 시전 시간 | 끝나기 전에 조작이 돌아옴 MAGE_HAND
+   뜻  Regeneration Hunger Mana MissileWeapon$UpgradedSetTracker ManaArmor ClassArmor$Charger
+   층 4/0 SewerLevel 도전 128 영웅 MAGE(어나더)/ECLIPSE_SCHOOL/ManaRelease lv30 HP140/165 ready=true
+   앞 동작
+      ══ 마법 GRAND_MAGE HIGH_NOON → GLACIER
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE UPDRAFT → METEOR
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE GUST → THUNDERCLOUD
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 FIRE_SCHOOL FLAME_BREATH → METEOR
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE SOUL_REAP → SUNSPOT
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 STAR_SCHOOL PULSE → STAR_VEIL
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE FROST_NOVA → MOONFALL
+      바쁜 중에 칸 누름
+      ══ 마법 ECLIPSE_SCHOOL MAGE_HAND → SHADE_HAND
+AP    그림 bug4 시전 시간 | 끝나기 전에 조작이 돌아옴 MAGE_HAND
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 그 적에게 매혹되어 있어 공격할 수 없다.
+[GAME] 당신은 하수구 게을(를) 쓰러뜨렸다.
+[GAME] ** 1타일 안에 보이는 적을 선택해야 한다.
+AP BUG 시전 시간 | 끝나기 전에 조작이 돌아옴 RISING_BLOW
+   뜻  Regeneration Hunger Mana MissileWeapon$UpgradedSetTracker ManaArmor ClassArmor$Charger
+   층 4/0 SewerLevel 도전 128 영웅 MAGE(어나더)/BATTLE_MAGE/ManaRelease lv30 HP165/165 ready=true
+   앞 동작
+      ══ 마법 GRAND_MAGE INFERNO → QUICKSAND
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE HIGH_NOON → STORM_EYE
+      ══ 마법 GRAND_MAGE SWORD_RAIN → TIDAL_WAVE
+      바쁜 중에 칸 누름
+      ══ 마법 MOON_SCHOOL MOON_HALO → LULLABY
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE MOON_BLADE → IRON_CHAIN
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE WATER_DRAGON → DETONATE
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE SUN_EMBRACE → SPELL_WARD
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 WIND_SCHOOL TYPHOON → PULSE
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 BATTLE_MAGE RISING_BLOW → MISSILE
+AP    그림 bug5 시전 시간 | 끝나기 전에 조작이 돌아옴 RISING_BLOW
+[GAME] ++ 마력의 흐름이 어긋난 곳을 찾아냈다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 4타일 안에 보이는 적을 선택해야 한다.
+AP BUG 시전 시간 | 끝나기 전에 조작이 돌아옴 SLASH
+   뜻  Regeneration Hunger Mana MissileWeapon$UpgradedSetTracker ManaArmor ClassArmor$Charger MageGrand$Orbs MageSun$Sunlet MageMoon$Phase
+   층 4/0 SewerLevel 도전 128 영웅 MAGE(어나더)/GRAND_MAGE/ManaRelease lv30 HP154/165 ready=true
+   앞 동작
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 EARTH_SCHOOL EARTH_GRASP → ARMOR
+      바쁜 중에 칸 누름
+      ══ 마법 MOON_SCHOOL LULLABY → FULL_MOON
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE HIGH_NOON → FIREBALL
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE FIREBALL → QUICKEN
+      ══ 마법 GRAND_MAGE TYPHOON → CLEANSE
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE SECOND_SUN → MAELSTROM
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE FULL_MOON → SUNSPOT
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE SLASH → QUICKEN
+AP    그림 bug6 시전 시간 | 끝나기 전에 조작이 돌아옴 SLASH
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+AP BUG 시전 시간 | 한 턴보다 오래 걸림 TWIN_MOON
+   뜻 2.0 Regeneration Hunger Mana MissileWeapon$UpgradedSetTracker ManaArmor ClassArmor$Charger MageGrand$Orbs MageFree$Ward
+   층 4/0 SewerLevel 도전 128 영웅 MAGE(어나더)/GRAND_MAGE/ManaRelease lv30 HP165/165 ready=true
+   앞 동작
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE WIND_BLADE → LONG_NIGHT
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE WIND_GUARD → THUNDER_MARK
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE SWORD_RAIN → SURGE
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 BATTLE_MAGE RISING_BLOW → ARCANE_WHIRL
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE TWIN_MOON → SPELL_WARD
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE THUNDER_MARK → TWIN_MOON
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+AP    그림 bug7 시전 시간 | 한 턴보다 오래 걸림 TWIN_MOON
+[GAME] @@ 던전의 4층으로 돌아왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] 당신은 해골을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 미치광이 도둑을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 그 적에게 매혹되어 있어 공격할 수 없다.
+[GAME] ** 8타일 안에 보이는 적을 선택해야 한다.
+AP BUG 시전 시간 | 끝나기 전에 조작이 돌아옴 THUNDER_MARK
+   뜻  Regeneration Hunger Mana MissileWeapon$UpgradedSetTracker ManaArmor ClassArmor$Charger MageGrand$Orbs MageArts$Zone
+   층 4/0 SewerLevel 도전 128 영웅 MAGE(어나더)/GRAND_MAGE/ManaRelease lv30 HP160/165 ready=true
+   앞 동작
+      ══ 마법 GRAND_MAGE SUN_FLARE → GUST
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE WATER_JET → COLLAPSE
+      바쁜 중에 칸 누름
+      ══ 마법 WIND_SCHOOL WIND_BLADE → SLASH
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 EARTH_SCHOOL QUICKSAND → PULSE
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE INFERNO → THOUSAND_CUTS
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE LONG_NIGHT → SUN_EMBRACE
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE IRON_CHAIN → EARTHQUAKE
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE QUICKSAND → THUNDER_MARK
+      바쁜 중에 칸 누름
+AP    그림 bug8 시전 시간 | 끝나기 전에 조작이 돌아옴 THUNDER_MARK
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 그곳에는 가져올 만한 것이 없다.
+AP BUG 시전 시간 | 끝나기 전에 조작이 돌아옴 MAGE_HAND
+   뜻  Regeneration Hunger Mana MissileWeapon$UpgradedSetTracker ManaArmor ClassArmor$Charger
+   층 4/0 SewerLevel 도전 128 영웅 MAGE(어나더)/BATTLE_MAGE/ManaRelease lv30 HP143/165 ready=true
+   앞 동작
+      ══ 마법 WIND_SCHOOL WIND_BLADE → SLASH
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 EARTH_SCHOOL QUICKSAND → PULSE
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE INFERNO → THOUSAND_CUTS
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE LONG_NIGHT → SUN_EMBRACE
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE IRON_CHAIN → EARTHQUAKE
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE QUICKSAND → THUNDER_MARK
+      바쁜 중에 칸 누름
+      ══ 마법 STEEL_SCHOOL BLADE_RING → PULSE
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 BATTLE_MAGE MAGE_HAND → MANA_STRIKE
+      바쁜 중에 칸 누름
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 그 적에게 매혹되어 있어 공격할 수 없다.
+[GAME] ** 당신은 그 적에게 매혹되어 있어 공격할 수 없다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] 당신은 미치광이 도둑을(를) 쓰러뜨렸다.
+[GAME] 당신은 하수구 게을(를) 쓰러뜨렸다.
+[GAME] 당신은 미치광이 도둑을(를) 쓰러뜨렸다.
+[GAME] 당신은 미치광이 도둑을(를) 쓰러뜨렸다.
+AP BUG 시전 시간 | 한 턴보다 오래 걸림 TIDAL_WAVE
+   뜻 2.0 Regeneration Hunger Mana MissileWeapon$UpgradedSetTracker ManaArmor ClassArmor$Charger MageGrand$Orbs
+   층 4/0 SewerLevel 도전 128 영웅 MAGE(어나더)/GRAND_MAGE/ManaRelease lv30 HP127/165 ready=true
+   앞 동작
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE SWORD_RAIN → SPELL_WARD
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE BOULDER → SWORD_RAIN
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE COLLAPSE → BLADE_RING
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE FROST_NOVA → TIDAL_WAVE
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE WATER_JET → BLADE_RING
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE TIDAL_WAVE → STONE_SPIKES
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+AP    그림 bug9 시전 시간 | 한 턴보다 오래 걸림 TIDAL_WAVE
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] 당신은 미치광이 도둑을(를) 쓰러뜨렸다.
+[GAME] ** 이미 곁에 있는 적이다.
+[GAME] ** 8타일 안에 보이는 자리를 선택해야 한다.
+AP BUG 시전 시간 | 끝나기 전에 조작이 돌아옴 THUNDERCLOUD
+   뜻  Regeneration Hunger Mana MissileWeapon$UpgradedSetTracker ManaArmor ClassArmor$Charger MageSun$Sunlet
+   층 4/0 SewerLevel 도전 128 영웅 MAGE(어나더)/GRAND_MAGE/ManaRelease lv30 HP165/165 ready=true
+   앞 동작
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 WIND_SCHOOL BLINK → TYPHOON
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE ARCANE_RAY → DREAD_WHISPER
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE EARTHQUAKE → MOONFALL
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE THUNDER_MARK → UPDRAFT
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE MOONFALL → PENTAGRAM
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 SUN_SCHOOL HIGH_NOON → MAGE_HAND
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE THUNDERCLOUD → GREATSWORD
+AP    그림 bug10 시전 시간 | 끝나기 전에 조작이 돌아옴 THUNDERCLOUD
+[GAME] ** 8타일 안에 보이는 자리를 선택해야 한다.
+AP BUG 시전 시간 | 끝나기 전에 조작이 돌아옴 GREATSWORD
+   뜻  Regeneration Hunger Mana MissileWeapon$UpgradedSetTracker ManaArmor ClassArmor$Charger MageSun$Sunlet
+   층 4/0 SewerLevel 도전 128 영웅 MAGE(어나더)/GRAND_MAGE/ManaRelease lv30 HP165/165 ready=true
+   앞 동작
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 WIND_SCHOOL BLINK → TYPHOON
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE ARCANE_RAY → DREAD_WHISPER
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE EARTHQUAKE → MOONFALL
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE THUNDER_MARK → UPDRAFT
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE MOONFALL → PENTAGRAM
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 SUN_SCHOOL HIGH_NOON → MAGE_HAND
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE THUNDERCLOUD → GREATSWORD
+AP    그림 bug11 시전 시간 | 끝나기 전에 조작이 돌아옴 GREATSWORD
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] @@ 던전의 3층으로 돌아왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 4타일 안에 보이는 적을 선택해야 한다.
+AP BUG 시전 시간 | 끝나기 전에 조작이 돌아옴 SLASH
+   뜻  Regeneration Hunger Mana MissileWeapon$UpgradedSetTracker ManaArmor ClassArmor$Charger
+   층 3/0 SewerLevel 도전 128 영웅 MAGE(어나더)/FIRE_SCHOOL/ManaRelease lv30 HP163/165 ready=true
+   앞 동작
+      ══ 마법 GRAND_MAGE UPDRAFT → ECLIPSE
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE NEBULA → TWIN_MOON
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE MOONFALL → PHOENIX
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE FROST_NOVA → BUBBLE
+      ══ 마법 GRAND_MAGE PENTAGRAM → BUBBLE
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE HIGH_NOON → STONE_SPIKES
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE TYPHOON → TWIN_MOON
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      이동 3/0
+      ══ 마법 FIRE_SCHOOL SLASH → METEOR
+[GAME] ** 4타일 안의 보이는 빈 자리를 선택해야 한다.
+AP BUG 시전 시간 | 끝나기 전에 조작이 돌아옴 STONE_GIANT
+   뜻  Regeneration Hunger Mana MissileWeapon$UpgradedSetTracker ManaArmor ClassArmor$Charger
+   층 3/0 SewerLevel 도전 128 영웅 MAGE(어나더)/EARTH_SCHOOL/ManaRelease lv30 HP161/165 ready=true
+   앞 동작
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE WIND_GUARD → SURGE
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE QUICKEN → FULL_MOON
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE FIRE_WALL → STEEL_SKIN
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE SUN_EMBRACE → LULLABY
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 STORM_SCHOOL THUNDER_SPEAR → THUNDER_SPEAR
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 EARTH_SCHOOL STONE_GIANT → BOULDER
+      바쁜 중에 칸 누름
+AP    그림 bug12 시전 시간 | 끝나기 전에 조작이 돌아옴 STONE_GIANT
+AP BUG 시전 시간 | 끝나기 전에 조작이 돌아옴 BOULDER
+   뜻  Regeneration Hunger Mana MissileWeapon$UpgradedSetTracker ManaArmor ClassArmor$Charger
+   층 3/0 SewerLevel 도전 128 영웅 MAGE(어나더)/EARTH_SCHOOL/ManaRelease lv30 HP161/165 ready=true
+   앞 동작
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE WIND_GUARD → SURGE
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE QUICKEN → FULL_MOON
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE FIRE_WALL → STEEL_SKIN
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE SUN_EMBRACE → LULLABY
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 STORM_SCHOOL THUNDER_SPEAR → THUNDER_SPEAR
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 EARTH_SCHOOL STONE_GIANT → BOULDER
+      바쁜 중에 칸 누름
+AP    그림 bug13 시전 시간 | 끝나기 전에 조작이 돌아옴 BOULDER
+[GAME] 당신은 미치광이 도둑을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+AP BUG 시전 시간 | 끝나기 전에 조작이 돌아옴 PHOENIX
+   뜻  Regeneration Hunger Mana MissileWeapon$UpgradedSetTracker ManaArmor ClassArmor$Charger MageGrand$Orbs
+   층 3/0 SewerLevel 도전 128 영웅 MAGE(어나더)/GRAND_MAGE/ManaRelease lv30 HP145/165 ready=true
+   앞 동작
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 STORM_SCHOOL THUNDER_SPEAR → THUNDER_SPEAR
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 EARTH_SCHOOL STONE_GIANT → BOULDER
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE STORM_EYE → BLADE_FAN
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE BOULDER → MAELSTROM
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE MOON_SONATA → SPELL_WARD
+      ══ 마법 GRAND_MAGE METEOR → STEEL_SKIN
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE LIFE_DRAIN → BUBBLE
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE PHOENIX → WIND_GUARD
+AP    그림 bug14 시전 시간 | 끝나기 전에 조작이 돌아옴 PHOENIX
+[GAME] ** 5타일 안의 보이는 빈 자리를 선택해야 한다.
+AP BUG 시전 시간 | 끝나기 전에 조작이 돌아옴 WATER_CLONE
+   뜻  Regeneration Hunger Mana MissileWeapon$UpgradedSetTracker ManaArmor ClassArmor$Charger
+   층 3/0 SewerLevel 도전 128 영웅 MAGE(어나더)/WATER_SCHOOL/ManaRelease lv30 HP165/165 ready=true
+   앞 동작
+      ══ 마법 GRAND_MAGE BOULDER → MAELSTROM
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE MOON_SONATA → SPELL_WARD
+      ══ 마법 GRAND_MAGE METEOR → STEEL_SKIN
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE LIFE_DRAIN → BUBBLE
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE PHOENIX → WIND_GUARD
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE SUNSPOT → ICE_LANCE
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE MOON_BLADE → BLADE_STORM
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 WATER_SCHOOL WATER_CLONE → BLINK
+[GAME] ** 4타일 안의 보이는 빈 자리를 선택해야 한다.
+AP BUG 시전 시간 | 끝나기 전에 조작이 돌아옴 BLINK
+   뜻  Regeneration Hunger Mana MissileWeapon$UpgradedSetTracker ManaArmor ClassArmor$Charger
+   층 3/0 SewerLevel 도전 128 영웅 MAGE(어나더)/WATER_SCHOOL/ManaRelease lv30 HP165/165 ready=true
+   앞 동작
+      ══ 마법 GRAND_MAGE BOULDER → MAELSTROM
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE MOON_SONATA → SPELL_WARD
+      ══ 마법 GRAND_MAGE METEOR → STEEL_SKIN
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE LIFE_DRAIN → BUBBLE
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE PHOENIX → WIND_GUARD
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE SUNSPOT → ICE_LANCE
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE MOON_BLADE → BLADE_STORM
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 WATER_SCHOOL WATER_CLONE → BLINK
+[GAME] 당신은 골렘을(를) 쓰러뜨렸다.
+[GAME] 당신은 골렘을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ++ 마력의 흐름이 어긋난 곳을 찾아냈다!
+[GAME] 당신은 흡혈 박쥐을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ++ 마력의 흐름이 어긋난 곳을 찾아냈다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 그 적에게 매혹되어 있어 공격할 수 없다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] 당신은 미치광이 도둑을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] @@ 던전의 3층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 그곳에는 가져올 만한 것이 없다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 7타일 안에 보이는 적을 선택해야 한다.
+AP BUG 시전 시간 | 끝나기 전에 조작이 돌아옴 CONTAGION
+   뜻  Regeneration Hunger Mana MissileWeapon$UpgradedSetTracker ManaArmor ClassArmor$Charger Barrier
+   층 3/0 SewerLevel 도전 128 영웅 MAGE(어나더)/GRAND_MAGE/ManaRelease lv30 HP165/165 ready=true
+   앞 동작
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE WIND_GUARD → BLIZZARD
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      이동 3/0
+      ══ 마법 GRAND_MAGE MOON_SONATA → FROST_ARMOR
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 FIRE_SCHOOL ARMOR → MAGE_HAND
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE WIND_WALK → LIFE_DRAIN
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE SUNSPOT → WIND_BLADE
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 WATER_SCHOOL CLEANSE → WATER_JET
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE CONTAGION → STAR_VEIL
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 7타일 안에 보이는 적을 선택해야 한다.
+AP BUG 시전 시간 | 끝나기 전에 조작이 돌아옴 BLADE_VOLLEY
+   뜻  Regeneration Hunger Mana MissileWeapon$UpgradedSetTracker ManaArmor ClassArmor$Charger MageGrand$Orbs MageArts$Zone MageArts$StormEye Charm
+   층 3/0 SewerLevel 도전 128 영웅 MAGE(어나더)/GRAND_MAGE/ManaRelease lv30 HP145/165 ready=true
+   앞 동작
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE WIND_WALK → LIFE_DRAIN
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE SUNSPOT → WIND_BLADE
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 WATER_SCHOOL CLEANSE → WATER_JET
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE CONTAGION → STAR_VEIL
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE LIFE_DRAIN → STEEL_SKIN
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE QUICKEN → BUBBLE
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE MAELSTROM → STORM_EYE
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE BLADE_VOLLEY → SURGE
+[GAME] ** 당신은 그 적에게 매혹되어 있어 공격할 수 없다.
+[GAME] ** 그곳에는 가져올 만한 것이 없다.
+[GAME] ** 8타일 안에 보이는 적을 선택해야 한다.
+AP BUG 시전 시간 | 끝나기 전에 조작이 돌아옴 SUNSPOT
+   뜻  Regeneration Hunger Mana MissileWeapon$UpgradedSetTracker ManaArmor ClassArmor$Charger MageSun$Sunlet
+   층 3/0 SewerLevel 도전 128 영웅 MAGE(어나더)/SUN_SCHOOL/ManaRelease lv30 HP146/165 ready=true
+   앞 동작
+      ══ 마법 GRAND_MAGE CONTAGION → STAR_VEIL
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE LIFE_DRAIN → STEEL_SKIN
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE QUICKEN → BUBBLE
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE MAELSTROM → STORM_EYE
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE BLADE_VOLLEY → SURGE
+      바쁜 중에 칸 누름
+      ══ 마법 FIRE_SCHOOL FIRE_WALL → MAGE_HAND
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE LONG_NIGHT → FIRE_WALL
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 SUN_SCHOOL SUNBURST → SUNSPOT
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] 당신은 골렘을(를) 쓰러뜨렸다.
+[GAME] 당신은 흡혈 박쥐을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] 당신은 미치광이 도둑을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 8타일 안에 보이는 적을 선택해야 한다.
+AP BUG 시전 시간 | 끝나기 전에 조작이 돌아옴 DETONATE
+   뜻  Regeneration Hunger Mana MissileWeapon$UpgradedSetTracker ManaArmor ClassArmor$Charger MageGrand$Orbs
+   층 3/0 SewerLevel 도전 128 영웅 MAGE(어나더)/GRAND_MAGE/ManaRelease lv30 HP151/165 ready=true
+   앞 동작
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE COLLAPSE → LIFE_DRAIN
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE TIDAL_WAVE → FREEZE
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE MOON_SONATA → FROST_NOVA
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE PENTAGRAM → TYPHOON
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE DREAD_WHISPER → SUN_EMBRACE
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE THOUSAND_CUTS → STAR_LINK
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 EARTH_SCHOOL EARTHQUAKE → EARTH_GRASP
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE BOULDER → DETONATE
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 이미 곁에 있는 적이다.
+[GAME] ** 당신은 매혹에 걸렸다!
+AP BUG 시전 시간 | 한 턴보다 오래 걸림 FIRE_WALL
+   뜻 4.0 Regeneration Hunger Mana MissileWeapon$UpgradedSetTracker ManaArmor ClassArmor$Charger MageGrand$Orbs
+   층 3/0 SewerLevel 도전 128 영웅 MAGE(어나더)/GRAND_MAGE/ManaRelease lv30 HP146/165 ready=true
+   앞 동작
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 STAR_SCHOOL NEBULA → PENTAGRAM
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE MOON_HALO → WATER_JET
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE STARFALL → METEOR
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE STONE_GIANT → SUNSPOT
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE STONE_ARMOR → DREAD_WHISPER
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE FREEZE → FIRE_WALL
+      바쁜 중에 칸 누름
+[GAME] ** 7타일 안에 보이는 적을 선택해야 한다.
+AP BUG 시전 시간 | 끝나기 전에 조작이 돌아옴 BUBBLE
+   뜻  Regeneration Hunger Mana MissileWeapon$UpgradedSetTracker ManaArmor ClassArmor$Charger MageGrand$Orbs
+   층 3/0 SewerLevel 도전 128 영웅 MAGE(어나더)/GRAND_MAGE/ManaRelease lv30 HP165/165 ready=true
+   앞 동작
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE MOON_HALO → WATER_JET
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE STARFALL → METEOR
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE STONE_GIANT → SUNSPOT
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE STONE_ARMOR → DREAD_WHISPER
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE FREEZE → FIRE_WALL
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE SILVER_MIRROR → TIDAL_WAVE
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE BUBBLE → BLACK_HOLE
+[GAME] ** 이미 곁에 있는 적이다.
+[GAME] ** 그곳에는 가져올 만한 것이 없다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] @@ 던전의 4층으로 돌아왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 8타일 안에 보이는 적을 선택해야 한다.
+AP BUG 시전 시간 | 끝나기 전에 조작이 돌아옴 DETONATE
+   뜻  Regeneration Hunger Mana MissileWeapon$UpgradedSetTracker ManaArmor ClassArmor$Charger MageGrand$Orbs MageSun$Sunlet
+   층 4/0 SewerLevel 도전 128 영웅 MAGE(어나더)/GRAND_MAGE/ManaRelease lv30 HP165/165 ready=true
+   앞 동작
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE LULLABY → STATIC_VEIL
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 FIRE_SCHOOL MAGE_HAND → MAGE_HAND
+      ══ 마법 GRAND_MAGE CLEANSE → JUDGMENT
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE STAR_LINK → GREATSWORD
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE ICE_LANCE → BLACK_HOLE
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE WATER_DRAGON → FLAME_CLOAK
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      이동 4/0
+      ══ 마법 GRAND_MAGE BLADE_STORM → SHADE_VEIL
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE STORM_EYE → SECOND_SUN
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE BLADE_FAN → DETONATE
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] 당신은 미치광이 도둑을(를) 쓰러뜨렸다.
+[GAME] ** 7타일 안에 보이는 적을 선택해야 한다.
+AP BUG 시전 시간 | 끝나기 전에 조작이 돌아옴 CONTAGION
+   뜻  Regeneration Hunger Mana MissileWeapon$UpgradedSetTracker ManaArmor ClassArmor$Charger MageGrand$Orbs
+   층 4/0 SewerLevel 도전 128 영웅 MAGE(어나더)/GRAND_MAGE/ManaRelease lv30 HP165/165 ready=true
+   앞 동작
+      ══ 마법 GRAND_MAGE STORM_EYE → SECOND_SUN
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE BLADE_FAN → DETONATE
+      ══ 마법 WIND_SCHOOL UPDRAFT → WIND_BLADE
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE STARFALL → SOUL_REAP
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE SWORD_RAIN → DREAD_WHISPER
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 STORM_SCHOOL THUNDER_SPEAR → MISSILE
+      바쁜 중에 칸 누름
+      ══ 마법 EARTH_SCHOOL QUICKSAND → ARMOR
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE JUDGMENT → GREATSWORD
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE CONTAGION → ABSOLUTE_ZERO
+      바쁜 중에 칸 누름
+[GAME] 당신은 하수구 게을(를) 쓰러뜨렸다.
+[GAME] ** 4타일 안의 보이는 빈 자리를 선택해야 한다.
+AP BUG 시전 시간 | 끝나기 전에 조작이 돌아옴 STONE_GIANT
+   뜻  Regeneration Hunger Mana MissileWeapon$UpgradedSetTracker ManaArmor ClassArmor$Charger MageGrand$Orbs
+   층 4/0 SewerLevel 도전 128 영웅 MAGE(어나더)/GRAND_MAGE/ManaRelease lv30 HP157/165 ready=true
+   앞 동작
+      ══ 마법 GRAND_MAGE SWORD_RAIN → DREAD_WHISPER
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 STORM_SCHOOL THUNDER_SPEAR → MISSILE
+      바쁜 중에 칸 누름
+      ══ 마법 EARTH_SCHOOL QUICKSAND → ARMOR
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE JUDGMENT → GREATSWORD
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE CONTAGION → ABSOLUTE_ZERO
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 SUN_SCHOOL HIGH_NOON → SECOND_SUN
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE STORM_ORB → STAR_VOLLEY
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE STONE_GIANT → BLADE_RING
+[GAME] ++ 마력의 흐름이 어긋난 곳을 찾아냈다!
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+AP 짝 861/1663 시전 531 못 쓴 것 29 {COLLAPSE=9, STAR_LINK=6, STAR_VEIL=4, STAR_VOLLEY=2, SUN_EMBRACE=6, SUPERNOVA=2}
+AP END 시간 판 1 동작 2049 저장 1 한 일 {마법=531, 시전 시간 0턴=49, 시전 시간 1턴=507, 시전 시간 더 걸림=4, 이동=5}
+   합 8 시전 시간 | 끝나기 전에 조작이 돌아옴 MAGE_HAND
+   합 1 시전 시간 | 끝나기 전에 조작이 돌아옴 GREATSWORD
+   합 2 시전 시간 | 끝나기 전에 조작이 돌아옴 SLASH
+   합 1 시전 시간 | 끝나기 전에 조작이 돌아옴 BLADE_VOLLEY
+   합 1 시전 시간 | 한 턴보다 오래 걸림 FIRE_WALL
+   합 2 시전 시간 | 끝나기 전에 조작이 돌아옴 STONE_GIANT
+   합 1 시전 시간 | 끝나기 전에 조작이 돌아옴 BOULDER
+   합 1 시전 시간 | 끝나기 전에 조작이 돌아옴 WATER_CLONE
+   합 1 시전 시간 | 한 턴보다 오래 걸림 TIDAL_WAVE
+   합 1 시전 시간 | 끝나기 전에 조작이 돌아옴 SUNSPOT
+   합 1 시전 시간 | 끝나기 전에 조작이 돌아옴 THUNDERCLOUD
+   합 1 시전 시간 | 끝나기 전에 조작이 돌아옴 TWIN_MOON
+   합 1 시전 시간 | 한 턴보다 오래 걸림 TWIN_MOON
+   합 2 시전 시간 | 끝나기 전에 조작이 돌아옴 BUBBLE
+   합 1 시전 시간 | 끝나기 전에 조작이 돌아옴 BLINK
+   합 2 시전 시간 | 끝나기 전에 조작이 돌아옴 CONTAGION
+   합 2 시전 시간 | 끝나기 전에 조작이 돌아옴 DETONATE
+   합 1 시전 시간 | 한 턴보다 오래 걸림 HIGH_NOON
+   합 1 시전 시간 | 끝나기 전에 조작이 돌아옴 THUNDER_MARK
+   합 1 시전 시간 | 끝나기 전에 조작이 돌아옴 PHOENIX
+   합 1 시전 시간 | 끝나기 전에 조작이 돌아옴 RISING_BLOW
+AP FUZZ spells:0/6 씨앗 533806764 6.0분
+[Controllers] added manager for application, 1 managers active
+AP 이름 없는 아이템(건너뜀) HolyLance$HolyLanceVFX
+AP 이름 없는 아이템(건너뜀) GnollGeomancer$Boulder
+AP 그림 없는 몹(건너뜀) DirectableAlly
+AP 이름 없는 아이템(건너뜀) WandOfRegrowth$Dewcatcher$Seed
+AP 이름 없는 아이템(건너뜀) WandOfRegrowth$Seedpod$Seed
+AP 종류 아이템 678 몹 331 버프 451
+[GAME] @@ 던전의 4층으로 돌아왔다.
+AP 모드 아이템 383 원작 295
+AP 짝 9977 가운데 1663, 860부터
+AP BUG 시전 시간 | 한 턴보다 오래 걸림 BUBBLE
+   뜻 2.0 Regeneration Hunger Mana MissileWeapon$UpgradedSetTracker ManaArmor ClassArmor$Charger
+   층 4/0 SewerLevel 도전 128 영웅 MAGE(어나더)/WATER_SCHOOL/ManaRelease lv30 HP165/165 ready=true
+   앞 동작
+      껐다 켜고 이어 하기
+      ══ 마법 GRAND_MAGE SUNBURST → SOUL_REAP
+      ══ 마법 EARTH_SCHOOL PULSE → LANDSLIDE
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 WATER_SCHOOL PULSE → BUBBLE
+      바쁜 중에 칸 누름
+AP    그림 bug1 시전 시간 | 한 턴보다 오래 걸림 BUBBLE
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] 당신은 미치광이 도둑을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] 당신은 하수구 게을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] @@ 던전의 3층으로 돌아왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 이미 곁에 있는 적이다.
+AP BUG 시전 시간 | 끝나기 전에 조작이 돌아옴 MAGE_HAND
+   뜻  Regeneration Hunger Mana MissileWeapon$UpgradedSetTracker ManaArmor ClassArmor$Charger Barrier
+   층 3/0 SewerLevel 도전 128 영웅 MAGE(어나더)/ICE_SCHOOL/ManaRelease lv30 HP165/165 ready=true
+   앞 동작
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE FREEZE → JUDGMENT
+      바쁜 중에 칸 누름
+      ══ 마법 FIRE_SCHOOL FLAME_CLOAK → SLASH
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE SPELL_WARD → STEEL_SKIN
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE LIFE_DRAIN → STAR_LINK
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE SOUL_REAP → PENTAGRAM
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 SUN_SCHOOL ARMOR → SUNBEAM
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 ICE_SCHOOL MAGE_HAND → ICE_LANCE
+      바쁜 중에 칸 누름
+AP    그림 bug2 시전 시간 | 끝나기 전에 조작이 돌아옴 MAGE_HAND
+[GAME] 당신은 하수구 게을(를) 쓰러뜨렸다.
+[GAME] 당신은 골렘을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] 당신은 골렘을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] 당신은 하수구 게을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 그 적에게 매혹되어 있어 공격할 수 없다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 7타일 안에 보이는 적을 선택해야 한다.
+AP BUG 시전 시간 | 끝나기 전에 조작이 돌아옴 IRON_CHAIN
+   뜻  Regeneration Hunger Mana MissileWeapon$UpgradedSetTracker ManaArmor ClassArmor$Charger MageGrand$Orbs
+   층 3/0 SewerLevel 도전 128 영웅 MAGE(어나더)/GRAND_MAGE/ManaRelease lv30 HP165/165 ready=true
+   앞 동작
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE TYPHOON → SUNSPOT
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE UPDRAFT → SPELL_WARD
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE LONG_NIGHT → JUDGMENT
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE ARCANE_RAY → ICICLE
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE SUNBEAM → FIREBALL
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE LULLABY → ICE_LANCE
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE IRON_CHAIN → WIND_WALK
+      바쁜 중에 칸 누름
+AP    그림 bug3 시전 시간 | 끝나기 전에 조작이 돌아옴 IRON_CHAIN
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 그 적에게 매혹되어 있어 공격할 수 없다.
+[GAME] 당신은 미치광이 도둑을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 4타일 안에 보이는 적을 선택해야 한다.
+AP BUG 시전 시간 | 끝나기 전에 조작이 돌아옴 SLASH
+   뜻  Regeneration Hunger Mana MissileWeapon$UpgradedSetTracker ManaArmor ClassArmor$Charger MageCast$BladeRing
+   층 3/0 SewerLevel 도전 128 영웅 MAGE(어나더)/STEEL_SCHOOL/ManaRelease lv30 HP113/165 ready=true
+   앞 동작
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE ARCANE_RAY → ICICLE
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE SUNBEAM → FIREBALL
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE LULLABY → ICE_LANCE
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE IRON_CHAIN → WIND_WALK
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE BLADE_RING → THUNDERCLOUD
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE WIND_BLADE → STEEL_SKIN
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 STEEL_SCHOOL BLADE_RING → SLASH
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+AP    그림 bug4 시전 시간 | 끝나기 전에 조작이 돌아옴 SLASH
+[GAME] ** 8타일 안에 보이는 적을 선택해야 한다.
+AP BUG 시전 시간 | 끝나기 전에 조작이 돌아옴 THUNDER_MARK
+   뜻  Regeneration Hunger Mana MissileWeapon$UpgradedSetTracker ManaArmor ClassArmor$Charger Barrier MageGrand$Orbs
+   층 3/0 SewerLevel 도전 128 영웅 MAGE(어나더)/GRAND_MAGE/ManaRelease lv30 HP165/165 ready=true
+   앞 동작
+      ══ 마법 GRAND_MAGE BLADE_RING → THUNDERCLOUD
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE WIND_BLADE → STEEL_SKIN
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 STEEL_SCHOOL BLADE_RING → SLASH
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE ARCANE_RAY → METEOR
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 WIND_SCHOOL GUST → ARMOR
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE BLADE_FAN → THUNDER_MARK
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+AP    그림 bug5 시전 시간 | 끝나기 전에 조작이 돌아옴 THUNDER_MARK
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 그 적에게 매혹되어 있어 공격할 수 없다.
+[GAME] ** 당신은 그 적에게 매혹되어 있어 공격할 수 없다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] ** 4타일 안의 보이는 빈 자리를 선택해야 한다.
+AP BUG 시전 시간 | 끝나기 전에 조작이 돌아옴 BLINK
+   뜻  Regeneration Hunger Mana MissileWeapon$UpgradedSetTracker ManaArmor ClassArmor$Charger Barrier
+   층 3/0 SewerLevel 도전 128 영웅 MAGE(어나더)/EARTH_SCHOOL/ManaRelease lv30 HP165/165 ready=true
+   앞 동작
+      바쁜 중에 칸 누름
+      ══ 마법 ICE_SCHOOL BLIZZARD → ABSOLUTE_ZERO
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE WATER_DRAGON → IRON_CHAIN
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE SURGE → STORM_EYE
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE FIREBALL → WIND_GUARD
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE ABSOLUTE_ZERO → STARFALL
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 SUN_SCHOOL SUN_FLARE → MISSILE
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE GLACIER → SWORD_RAIN
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 EARTH_SCHOOL EARTHQUAKE → BLINK
+      바쁜 중에 칸 누름
+AP    그림 bug6 시전 시간 | 끝나기 전에 조작이 돌아옴 BLINK
+[GAME] ** 4타일 안의 보이는 빈 자리를 선택해야 한다.
+AP BUG 시전 시간 | 끝나기 전에 조작이 돌아옴 BLINK
+   뜻  Regeneration Hunger Mana MissileWeapon$UpgradedSetTracker ManaArmor ClassArmor$Charger Barrier
+   층 3/0 SewerLevel 도전 128 영웅 MAGE(어나더)/STORM_SCHOOL/ManaRelease lv30 HP165/165 ready=true
+   앞 동작
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE WATER_DRAGON → IRON_CHAIN
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE SURGE → STORM_EYE
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE FIREBALL → WIND_GUARD
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE ABSOLUTE_ZERO → STARFALL
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 SUN_SCHOOL SUN_FLARE → MISSILE
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE GLACIER → SWORD_RAIN
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 EARTH_SCHOOL EARTHQUAKE → BLINK
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 STORM_SCHOOL BLINK → JUDGMENT
+[GAME] ** 5타일 안에 보이는 적을 선택해야 한다.
+AP BUG 시전 시간 | 끝나기 전에 조작이 돌아옴 FLASH_DASH
+   뜻  Regeneration Hunger Mana MissileWeapon$UpgradedSetTracker ManaArmor ClassArmor$Charger
+   층 3/0 SewerLevel 도전 128 영웅 MAGE(어나더)/BATTLE_MAGE/ManaRelease lv30 HP146/165 ready=true
+   앞 동작
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE SURGE → STORM_EYE
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE FIREBALL → WIND_GUARD
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE ABSOLUTE_ZERO → STARFALL
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 SUN_SCHOOL SUN_FLARE → MISSILE
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE GLACIER → SWORD_RAIN
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 EARTH_SCHOOL EARTHQUAKE → BLINK
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 STORM_SCHOOL BLINK → JUDGMENT
+      ══ 마법 BATTLE_MAGE FLASH_DASH → MANA_STRIKE
+      바쁜 중에 칸 누름
+AP    그림 bug7 시전 시간 | 끝나기 전에 조작이 돌아옴 FLASH_DASH
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] @@ 던전의 2층으로 돌아왔다.
+[GAME] ** 이 층의 지형은 매우 위험해보인다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+AP BUG 시전 시간 | 끝나기 전에 조작이 돌아옴 ICICLE
+   뜻  Regeneration Hunger Mana MissileWeapon$UpgradedSetTracker ManaArmor ClassArmor$Charger
+   층 2/0 SewerLevel 도전 128 영웅 MAGE(어나더)/ICE_SCHOOL/ManaRelease lv30 HP165/165 ready=true
+   앞 동작
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 STORM_SCHOOL BLINK → JUDGMENT
+      ══ 마법 BATTLE_MAGE FLASH_DASH → MANA_STRIKE
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 WATER_SCHOOL PULSE → SURGE
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 MOON_SCHOOL SLASH → SILVER_MIRROR
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE STAR_VEIL → LONG_NIGHT
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE FROST_ARMOR → STEEL_SKIN
+      바쁜 중에 칸 누름
+      ══ 마법 ICE_SCHOOL PULSE → ICICLE
+      바쁜 중에 칸 누름
+AP    그림 bug8 시전 시간 | 끝나기 전에 조작이 돌아옴 ICICLE
+[GAME] 당신은 미치광이 도둑을(를) 쓰러뜨렸다.
+[GAME] ** 이미 곁에 있는 적이다.
+AP BUG 시전 시간 | 끝나기 전에 조작이 돌아옴 MAGE_HAND
+   뜻  Regeneration Hunger Mana MissileWeapon$UpgradedSetTracker ManaArmor ClassArmor$Charger Barrier
+   층 2/0 SewerLevel 도전 128 영웅 MAGE(어나더)/GRAND_MAGE/ManaRelease lv30 HP165/165 ready=true
+   앞 동작
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE FROST_ARMOR → STEEL_SKIN
+      바쁜 중에 칸 누름
+      ══ 마법 ICE_SCHOOL PULSE → ICICLE
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE WIND_WALK → STAR_VEIL
+      바쁜 중에 칸 누름
+      ══ 마법 STEEL_SCHOOL SWORD_RAIN → BLADE_FAN
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE IRON_CHAIN → SURGE
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE SHADE_VEIL → ARCANE_RAY
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 FIRE_SCHOOL SLASH → INFERNO
+      바쁜 중에 칸 누름
+      ══ 마법 EARTH_SCHOOL STONE_SPIKES → STONE_GIANT
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE MAGE_HAND → SPELL_WARD
+      바쁜 중에 칸 누름
+[GAME] @@ 던전의 4층으로 돌아왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 이미 곁에 있는 적이다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 이미 곁에 있는 적이다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] 당신은 미치광이 도둑을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 그 적에게 매혹되어 있어 공격할 수 없다.
+[GAME] ** 당신은 그 적에게 매혹되어 있어 공격할 수 없다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 8타일 안에 보이는 적을 선택해야 한다.
+AP BUG 시전 시간 | 끝나기 전에 조작이 돌아옴 DETONATE
+   뜻  Regeneration Hunger Mana MissileWeapon$UpgradedSetTracker ManaArmor ClassArmor$Charger MageGrand$Orbs MageCast$Constellation Barrier
+   층 4/0 SewerLevel 도전 128 영웅 MAGE(어나더)/GRAND_MAGE/ManaRelease lv30 HP165/165 ready=true
+   앞 동작
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE TWIN_MOON → TIDAL_WAVE
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE STONE_SPIKES → JUDGMENT
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE IRON_CHAIN → PENTAGRAM
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE GREATSWORD → QUICKEN
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE LULLABY → WATER_DRAGON
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE EARTHQUAKE → DETONATE
+AP    그림 bug9 시전 시간 | 끝나기 전에 조작이 돌아옴 DETONATE
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 그 적에게 매혹되어 있어 공격할 수 없다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] 당신은 미치광이 도둑을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+[GAME] ** 8타일 안에 보이는 자리를 선택해야 한다.
+AP BUG 시전 시간 | 끝나기 전에 조작이 돌아옴 SWORD_RAIN
+   뜻  Regeneration Hunger Mana MissileWeapon$UpgradedSetTracker ManaArmor ClassArmor$Charger MageSun$Sunlet MageGrand$Orbs
+   층 4/0 SewerLevel 도전 128 영웅 MAGE(어나더)/GRAND_MAGE/ManaRelease lv30 HP165/165 ready=true
+   앞 동작
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE EARTH_GRASP → ICE_LANCE
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE SHADE_HAND → STAR_VEIL
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 MOON_SCHOOL MOON_HALO → BLINK
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE COLLAPSE → GLACIER
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 BATTLE_MAGE MANA_STRIKE → MANA_MAIL
+      바쁜 중에 칸 누름
+      ══ 마법 ECLIPSE_SCHOOL MISSILE → ECLIPSE
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE SUN_FLARE → SWORD_RAIN
+AP    그림 bug10 시전 시간 | 끝나기 전에 조작이 돌아옴 SWORD_RAIN
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] 당신은 흡혈 박쥐을(를) 쓰러뜨렸다.
+[GAME] @@ 던전의 3층으로 돌아왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 6타일 안에 보이는 적을 선택해야 한다.
+AP BUG 시전 시간 | 끝나기 전에 조작이 돌아옴 FREEZE
+   뜻  Regeneration Hunger Mana MissileWeapon$UpgradedSetTracker ManaArmor ClassArmor$Charger
+   층 3/0 SewerLevel 도전 128 영웅 MAGE(어나더)/ICE_SCHOOL/ManaRelease lv30 HP142/165 ready=true
+   앞 동작
+      바쁜 중에 칸 누름
+      ══ 마법 BATTLE_MAGE MANA_STRIKE → MANA_MAIL
+      바쁜 중에 칸 누름
+      ══ 마법 ECLIPSE_SCHOOL MISSILE → ECLIPSE
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE SUN_FLARE → SWORD_RAIN
+      바쁜 중에 칸 누름
+      ══ 마법 ECLIPSE_SCHOOL LONG_NIGHT → SLASH
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE SUN_EMBRACE → MOON_SONATA
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE SUPERNOVA → SOUL_REAP
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE LULLABY → WATER_JET
+      이동 3/0
+      ══ 마법 ICE_SCHOOL MISSILE → FREEZE
+      바쁜 중에 칸 누름
+AP    그림 bug11 시전 시간 | 끝나기 전에 조작이 돌아옴 FREEZE
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] 당신은 미치광이 도둑을(를) 쓰러뜨렸다.
+[GAME] ** 이미 곁에 있는 적이다.
+AP BUG 시전 시간 | 끝나기 전에 조작이 돌아옴 GLACIER
+   뜻  Regeneration Hunger Mana MissileWeapon$UpgradedSetTracker ManaArmor ClassArmor$Charger MageGrand$Orbs MageCast$Constellation
+   층 3/0 SewerLevel 도전 128 영웅 MAGE(어나더)/GRAND_MAGE/ManaRelease lv30 HP124/165 ready=true
+   앞 동작
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE CONTAGION → FULL_MOON
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 STEEL_SCHOOL SWORD_RAIN → SLASH
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE BLIZZARD → SUN_EMBRACE
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE LULLABY → WIND_BLADE
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE FIREBALL → SHADE_HAND
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE NEBULA → BLADE_VOLLEY
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE SWORD_RAIN → GLACIER
+      바쁜 중에 칸 누름
+AP    그림 bug12 시전 시간 | 끝나기 전에 조작이 돌아옴 GLACIER
+[GAME] ** 당신은 매혹에 걸렸다!
+AP BUG 시전 시간 | 끝나기 전에 조작이 돌아옴 GLACIER
+   뜻  Regeneration Hunger Mana MissileWeapon$UpgradedSetTracker ManaArmor ClassArmor$Charger
+   층 3/0 SewerLevel 도전 128 영웅 MAGE(어나더)/GRAND_MAGE/ManaRelease lv30 HP163/165 ready=true
+   앞 동작
+      ══ 마법 GRAND_MAGE FIREBALL → SHADE_HAND
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE NEBULA → BLADE_VOLLEY
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE SWORD_RAIN → GLACIER
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE STONE_ARMOR → STEEL_SKIN
+      ══ 마법 ECLIPSE_SCHOOL ARMOR → ECLIPSE
+      바쁜 중에 칸 누름
+      ══ 마법 ECLIPSE_SCHOOL ECLIPSE → ARMOR
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE GLACIER → INFERNO
+      바쁜 중에 칸 누름
+[GAME] ++ 마력의 흐름이 어긋난 곳을 찾아냈다!
+[GAME] 당신은 하수구 게을(를) 쓰러뜨렸다.
+[GAME] ** 7타일 안에 보이는 적을 선택해야 한다.
+AP BUG 시전 시간 | 끝나기 전에 조작이 돌아옴 CONTAGION
+   뜻  Regeneration Hunger Mana MissileWeapon$UpgradedSetTracker ManaArmor ClassArmor$Charger MageGrand$Orbs MageCast$Constellation Haste Levitation
+   층 3/0 SewerLevel 도전 128 영웅 MAGE(어나더)/GRAND_MAGE/ManaRelease lv30 HP119/165 ready=true
+   앞 동작
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 ECLIPSE_SCHOOL SENSE → SHADE_HAND
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE QUICKEN → STATIC_VEIL
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE BLACK_HOLE → WATER_JET
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE BUBBLE → NEBULA
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE WIND_WALK → CONTAGION
+      바쁜 중에 칸 누름
+AP    그림 bug13 시전 시간 | 끝나기 전에 조작이 돌아옴 CONTAGION
+[GAME] 당신은 미치광이 도둑을(를) 쓰러뜨렸다.
+[GAME] 당신은 흡혈 박쥐을(를) 쓰러뜨렸다.
+[GAME] ** 8타일 안에 보이는 적을 선택해야 한다.
+AP BUG 시전 시간 | 끝나기 전에 조작이 돌아옴 THUNDER_MARK
+   뜻  Regeneration Hunger Mana MissileWeapon$UpgradedSetTracker ManaArmor ClassArmor$Charger
+   층 3/0 SewerLevel 도전 128 영웅 MAGE(어나더)/STORM_SCHOOL/ManaRelease lv30 HP165/165 ready=true
+   앞 동작
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE BUBBLE → NEBULA
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE WIND_WALK → CONTAGION
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE UPDRAFT → THUNDER_SPEAR
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 STORM_SCHOOL OVERCHARGE → THUNDERCLOUD
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE COLLAPSE → JUDGMENT
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 STORM_SCHOOL JUDGMENT → THUNDER_MARK
+      바쁜 중에 칸 누름
+[GAME] ** 5타일 안의 보이는 빈 자리를 선택해야 한다.
+AP BUG 시전 시간 | 끝나기 전에 조작이 돌아옴 WATER_CLONE
+   뜻  Regeneration Hunger Mana MissileWeapon$UpgradedSetTracker ManaArmor ClassArmor$Charger
+   층 3/0 SewerLevel 도전 128 영웅 MAGE(어나더)/WATER_SCHOOL/ManaRelease lv30 HP121/165 ready=true
+   앞 동작
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 STORM_SCHOOL OVERCHARGE → THUNDERCLOUD
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE COLLAPSE → JUDGMENT
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 STORM_SCHOOL JUDGMENT → THUNDER_MARK
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE THOUSAND_CUTS → ICICLE
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 FIRE_SCHOOL INFERNO → PULSE
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE INFERNO → LULLABY
+      바쁜 중에 칸 누름
+      ══ 마법 WATER_SCHOOL BLINK → WATER_CLONE
+      바쁜 중에 칸 누름
+AP    그림 bug14 시전 시간 | 끝나기 전에 조작이 돌아옴 WATER_CLONE
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 그 적에게 매혹되어 있어 공격할 수 없다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] 당신은 골렘을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] 당신은 하수구 게을(를) 쓰러뜨렸다.
+[GAME] ** 이미 곁에 있는 적이다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] @@ 던전의 3층으로 돌아왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 8타일 안에 보이는 적을 선택해야 한다.
+AP BUG 시전 시간 | 끝나기 전에 조작이 돌아옴 SUNSPOT
+   뜻  Regeneration Hunger Mana MissileWeapon$UpgradedSetTracker ManaArmor ClassArmor$Charger Barrier MageGrand$Orbs MageCast$StaticVeil
+   층 3/0 SewerLevel 도전 128 영웅 MAGE(어나더)/GRAND_MAGE/ManaRelease lv30 HP165/165 ready=true
+   앞 동작
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE PENTAGRAM → INFERNO
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 STEEL_SCHOOL ARMOR → STEEL_SKIN
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE HIGH_NOON → JUDGMENT
+      ══ 마법 WIND_SCHOOL WIND_WALK → ARMOR
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE WATER_JET → BLADE_FAN
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE STATIC_VEIL → SUNSPOT
+      바쁜 중에 칸 누름
+[GAME] 당신은 미치광이 도둑을(를) 쓰러뜨렸다.
+[GAME] ** 4타일 안에 보이는 적을 선택해야 한다.
+AP BUG 시전 시간 | 끝나기 전에 조작이 돌아옴 SLASH
+   뜻  Regeneration Hunger Mana MissileWeapon$UpgradedSetTracker ManaArmor ClassArmor$Charger
+   층 3/0 SewerLevel 도전 128 영웅 MAGE(어나더)/ICE_SCHOOL/ManaRelease lv30 HP165/165 ready=true
+   앞 동작
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE STORM_ORB → ABSOLUTE_ZERO
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE WIND_GUARD → NEBULA
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE LIFE_DRAIN → STORM_EYE
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE FULL_MOON → STONE_ARMOR
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE MOON_BLADE → BLIZZARD
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE THUNDERCLOUD → DETONATE
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 ICE_SCHOOL SLASH → FROST_NOVA
+      바쁜 중에 칸 누름
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] 당신은 미치광이 도둑을(를) 쓰러뜨렸다.
+[GAME] ** 6타일 안에 보이는 적을 선택해야 한다.
+AP BUG 시전 시간 | 끝나기 전에 조작이 돌아옴 FREEZE
+   뜻  Regeneration Hunger Mana MissileWeapon$UpgradedSetTracker ManaArmor ClassArmor$Charger MageGrand$Orbs Haste
+   층 3/0 SewerLevel 도전 128 영웅 MAGE(어나더)/GRAND_MAGE/ManaRelease lv30 HP165/165 ready=true
+   앞 동작
+      ══ 마법 ICE_SCHOOL SLASH → FROST_NOVA
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE BUBBLE → THUNDERCLOUD
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE SHADE_VEIL → FLAME_CLOAK
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE PENTAGRAM → EARTH_GRASP
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE SUN_EMBRACE → CHAIN
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE QUICKEN → STAR_VEIL
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE THUNDER_SPEAR → LONG_NIGHT
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE TYPHOON → FREEZE
+[GAME] 당신은 미치광이 도둑을(를) 쓰러뜨렸다.
+[GAME] ** 5타일 안의 보이는 빈 자리를 선택해야 한다.
+AP BUG 시전 시간 | 끝나기 전에 조작이 돌아옴 WATER_CLONE
+   뜻  Regeneration Hunger Mana MissileWeapon$UpgradedSetTracker ManaArmor ClassArmor$Charger MageGrand$Orbs MageCast$SteelSkin MageSun$Sunlet
+   층 3/0 SewerLevel 도전 128 영웅 MAGE(어나더)/GRAND_MAGE/ManaRelease lv30 HP161/165 ready=true
+   앞 동작
+      ══ 마법 GRAND_MAGE PENTAGRAM → EARTH_GRASP
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE SUN_EMBRACE → CHAIN
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE QUICKEN → STAR_VEIL
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE THUNDER_SPEAR → LONG_NIGHT
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE TYPHOON → FREEZE
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE SUNSPOT → MAELSTROM
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE SUNBURST → FROST_NOVA
+      ══ 마법 GRAND_MAGE COLLAPSE → STEEL_SKIN
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE SUNSPOT → WATER_CLONE
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 8타일 안에 보이는 적을 선택해야 한다.
+AP BUG 시전 시간 | 끝나기 전에 조작이 돌아옴 WATER_DRAGON
+   뜻  Regeneration Hunger Mana MissileWeapon$UpgradedSetTracker ManaArmor ClassArmor$Charger MageFree$Ward
+   층 3/0 SewerLevel 도전 128 영웅 MAGE(어나더)/WATER_SCHOOL/ManaRelease lv30 HP165/165 ready=true
+   앞 동작
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE SUN_EMBRACE → CHAIN
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE QUICKEN → STAR_VEIL
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE THUNDER_SPEAR → LONG_NIGHT
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE TYPHOON → FREEZE
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE SUNSPOT → MAELSTROM
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE SUNBURST → FROST_NOVA
+      ══ 마법 GRAND_MAGE COLLAPSE → STEEL_SKIN
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE SUNSPOT → WATER_CLONE
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE QUICKSAND → SPELL_WARD
+      ══ 마법 WATER_SCHOOL MISSILE → WATER_DRAGON
+      바쁜 중에 칸 누름
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] 당신은 미치광이 도둑을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 그 적에게 매혹되어 있어 공격할 수 없다.
+[GAME] ** 당신은 그 적에게 매혹되어 있어 공격할 수 없다.
+[GAME] 당신은 하수구 게을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] @@ 던전의 3층으로 돌아왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ++ 마력의 흐름이 어긋난 곳을 찾아냈다!
+[GAME] ** 당신은 매혹에 걸렸다!
+AP BUG 시전 시간 | 끝나기 전에 조작이 돌아옴 PHOENIX
+   뜻  Regeneration Hunger Mana MissileWeapon$UpgradedSetTracker ManaArmor ClassArmor$Charger MageGrand$Orbs
+   층 3/0 SewerLevel 도전 128 영웅 MAGE(어나더)/GRAND_MAGE/ManaRelease lv30 HP148/165 ready=true
+   앞 동작
+      바쁜 중에 칸 누름
+      ══ 마법 STORM_SCHOOL STORM_ORB → SENSE
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE STONE_ARMOR → FROST_ARMOR
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE LANDSLIDE → STAR_LINK
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 STAR_SCHOOL PENTAGRAM → NEBULA
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE ICE_LANCE → WATER_JET
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 WIND_SCHOOL WIND_BLADE → WIND_GUARD
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE PHOENIX → EARTHQUAKE
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE PHOENIX → ARCANE_RAY
+[GAME] ** 4타일 안의 보이는 빈 자리를 선택해야 한다.
+AP BUG 시전 시간 | 끝나기 전에 조작이 돌아옴 STONE_GIANT
+   뜻  Regeneration Hunger Mana MissileWeapon$UpgradedSetTracker ManaArmor ClassArmor$Charger Barrier
+   층 3/0 SewerLevel 도전 128 영웅 MAGE(어나더)/EARTH_SCHOOL/ManaRelease lv30 HP165/165 ready=true
+   앞 동작
+      ══ 마법 STAR_SCHOOL PENTAGRAM → NEBULA
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE ICE_LANCE → WATER_JET
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 WIND_SCHOOL WIND_BLADE → WIND_GUARD
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE PHOENIX → EARTHQUAKE
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE PHOENIX → ARCANE_RAY
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 STEEL_SCHOOL IRON_CHAIN → PULSE
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE STONE_ARMOR → JUDGMENT
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 EARTH_SCHOOL STONE_ARMOR → STONE_GIANT
+[GAME] ** 4타일 안의 보이는 빈 자리를 선택해야 한다.
+AP BUG 시전 시간 | 끝나기 전에 조작이 돌아옴 STONE_GIANT
+   뜻  Regeneration Hunger Mana MissileWeapon$UpgradedSetTracker ManaArmor ClassArmor$Charger MageGrand$Orbs
+   층 3/0 SewerLevel 도전 128 영웅 MAGE(어나더)/GRAND_MAGE/ManaRelease lv30 HP165/165 ready=true
+   앞 동작
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE PHOENIX → EARTHQUAKE
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE PHOENIX → ARCANE_RAY
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 STEEL_SCHOOL IRON_CHAIN → PULSE
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE STONE_ARMOR → JUDGMENT
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 EARTH_SCHOOL STONE_ARMOR → STONE_GIANT
+      바쁜 중에 칸 누름
+      ══ 마법 ECLIPSE_SCHOOL DREAD_WHISPER → ARMOR
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE BLADE_FAN → SUN_EMBRACE
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE STONE_GIANT → STARFALL
+AP 짝 1155/1663 시전 537 못 쓴 것 30 {COLLAPSE=5, STAR_LINK=8, STAR_VEIL=6, STAR_VOLLEY=2, SUN_EMBRACE=5, SUPERNOVA=4}
+AP END 시간 판 1 동작 2074 저장 1 한 일 {마법=537, 시전 시간 0턴=46, 시전 시간 1턴=517, 시전 시간 더 걸림=1, 이동=5}
+   합 5 시전 시간 | 끝나기 전에 조작이 돌아옴 MAGE_HAND
+   합 2 시전 시간 | 끝나기 전에 조작이 돌아옴 SLASH
+   합 2 시전 시간 | 끝나기 전에 조작이 돌아옴 GLACIER
+   합 2 시전 시간 | 끝나기 전에 조작이 돌아옴 STONE_GIANT
+   합 1 시전 시간 | 끝나기 전에 조작이 돌아옴 FLASH_DASH
+   합 2 시전 시간 | 끝나기 전에 조작이 돌아옴 WATER_CLONE
+   합 1 시전 시간 | 한 턴보다 오래 걸림 BUBBLE
+   합 1 시전 시간 | 끝나기 전에 조작이 돌아옴 SUNSPOT
+   합 1 시전 시간 | 끝나기 전에 조작이 돌아옴 ICICLE
+   합 1 시전 시간 | 끝나기 전에 조작이 돌아옴 WATER_DRAGON
+   합 2 시전 시간 | 끝나기 전에 조작이 돌아옴 FREEZE
+   합 2 시전 시간 | 끝나기 전에 조작이 돌아옴 BLINK
+   합 1 시전 시간 | 끝나기 전에 조작이 돌아옴 SWORD_RAIN
+   합 1 시전 시간 | 끝나기 전에 조작이 돌아옴 DETONATE
+   합 1 시전 시간 | 끝나기 전에 조작이 돌아옴 CONTAGION
+   합 1 시전 시간 | 끝나기 전에 조작이 돌아옴 IRON_CHAIN
+   합 2 시전 시간 | 끝나기 전에 조작이 돌아옴 THUNDER_MARK
+   합 1 시전 시간 | 끝나기 전에 조작이 돌아옴 PHOENIX
+AP FUZZ spells:0/6 씨앗 533806795 6.0분
+[Controllers] added manager for application, 1 managers active
+AP 이름 없는 아이템(건너뜀) HolyLance$HolyLanceVFX
+AP 이름 없는 아이템(건너뜀) GnollGeomancer$Boulder
+AP 그림 없는 몹(건너뜀) DirectableAlly
+AP 이름 없는 아이템(건너뜀) WandOfRegrowth$Dewcatcher$Seed
+AP 이름 없는 아이템(건너뜀) WandOfRegrowth$Seedpod$Seed
+AP 종류 아이템 678 몹 331 버프 451
+[GAME] @@ 던전의 3층으로 돌아왔다.
+AP 모드 아이템 383 원작 295
+AP 짝 9977 가운데 1663, 1155부터
+[GAME] ** 4타일 안의 보이는 빈 자리를 선택해야 한다.
+AP BUG 시전 시간 | 끝나기 전에 조작이 돌아옴 STONE_GIANT
+   뜻  Regeneration Hunger Mana MissileWeapon$UpgradedSetTracker ManaArmor MageGrand$Orbs MageCast$Constellation ClassArmor$Charger
+   층 3/0 SewerLevel 도전 128 영웅 MAGE(어나더)/GRAND_MAGE/ManaRelease lv30 HP138/165 ready=true
+   앞 동작
+      껐다 켜고 이어 하기
+      ══ 마법 GRAND_MAGE STONE_GIANT → STARFALL
+AP    그림 bug1 시전 시간 | 끝나기 전에 조작이 돌아옴 STONE_GIANT
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] 당신은 하수구 게을(를) 쓰러뜨렸다.
+[GAME] ** 이미 곁에 있는 적이다.
+AP BUG 시전 시간 | 끝나기 전에 조작이 돌아옴 MAGE_HAND
+   뜻  Regeneration Hunger Mana MissileWeapon$UpgradedSetTracker ManaArmor ClassArmor$Charger
+   층 3/0 SewerLevel 도전 128 영웅 MAGE(어나더)/ICE_SCHOOL/ManaRelease lv30 HP165/165 ready=true
+   앞 동작
+      껐다 켜고 이어 하기
+      ══ 마법 GRAND_MAGE STONE_GIANT → STARFALL
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 BATTLE_MAGE SENSE → MANA_STRIKE
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE STORM_EYE → QUICKEN
+      ══ 마법 GRAND_MAGE LONG_NIGHT → STAR_LINK
+      ══ 마법 GRAND_MAGE CHAIN → WIND_BLADE
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 ICE_SCHOOL MAGE_HAND → ICICLE
+AP    그림 bug2 시전 시간 | 끝나기 전에 조작이 돌아옴 MAGE_HAND
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 그 적에게 매혹되어 있어 공격할 수 없다.
+[GAME] ** 당신은 그 적에게 매혹되어 있어 공격할 수 없다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] 당신은 미치광이 도둑을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] 당신은 흡혈 박쥐을(를) 쓰러뜨렸다.
+[GAME] 당신은 미치광이 도둑을(를) 쓰러뜨렸다.
+[GAME] @@ 던전의 4층으로 돌아왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 이미 곁에 있는 적이다.
+AP BUG 시전 시간 | 끝나기 전에 조작이 돌아옴 MAGE_HAND
+   뜻  Regeneration Hunger Mana MissileWeapon$UpgradedSetTracker ManaArmor ClassArmor$Charger
+   층 4/0 SewerLevel 도전 128 영웅 MAGE(어나더)/ICE_SCHOOL/ManaRelease lv30 HP159/165 ready=true
+   앞 동작
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE BLADE_RING → FROST_ARMOR
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE SUN_FLARE → BLADE_VOLLEY
+      ══ 마법 STAR_SCHOOL STAR_LINK → BLACK_HOLE
+      ══ 마법 GRAND_MAGE FULL_MOON → METEOR
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      이동 4/0
+      ══ 마법 GRAND_MAGE WIND_GUARD → LONG_NIGHT
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE NEBULA → MOON_BLADE
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 ICE_SCHOOL ICE_LANCE → MAGE_HAND
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+AP BUG 시전 시간 | 한 턴보다 오래 걸림 PULSE
+   뜻 2.0 Regeneration Hunger Mana MissileWeapon$UpgradedSetTracker ManaArmor ClassArmor$Charger MageBattle$Charge
+   층 4/0 SewerLevel 도전 128 영웅 MAGE(어나더)/BATTLE_MAGE/ManaRelease lv30 HP165/165 ready=true
+   앞 동작
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE SUN_FLARE → BLADE_VOLLEY
+      ══ 마법 STAR_SCHOOL STAR_LINK → BLACK_HOLE
+      ══ 마법 GRAND_MAGE FULL_MOON → METEOR
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      이동 4/0
+      ══ 마법 GRAND_MAGE WIND_GUARD → LONG_NIGHT
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE NEBULA → MOON_BLADE
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 ICE_SCHOOL ICE_LANCE → MAGE_HAND
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 BATTLE_MAGE FLASH_DASH → PULSE
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+AP    그림 bug3 시전 시간 | 한 턴보다 오래 걸림 PULSE
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] 당신은 하수구 게을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 7타일 안에 보이는 적을 선택해야 한다.
+AP BUG 시전 시간 | 끝나기 전에 조작이 돌아옴 CONTAGION
+   뜻  Regeneration Hunger Mana MissileWeapon$UpgradedSetTracker ManaArmor ClassArmor$Charger MageGrand$Orbs
+   층 4/0 SewerLevel 도전 128 영웅 MAGE(어나더)/GRAND_MAGE/ManaRelease lv30 HP165/165 ready=true
+   앞 동작
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE NEBULA → MOON_BLADE
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 ICE_SCHOOL ICE_LANCE → MAGE_HAND
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 BATTLE_MAGE FLASH_DASH → PULSE
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 ICE_SCHOOL GLACIER → SLASH
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE BLADE_STORM → SUNBURST
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE TIDAL_WAVE → STATIC_VEIL
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE ABSOLUTE_ZERO → BLADE_STORM
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE GLACIER → CHAIN
+      ══ 마법 GRAND_MAGE CONTAGION → THUNDER_SPEAR
+AP    그림 bug4 시전 시간 | 끝나기 전에 조작이 돌아옴 CONTAGION
+AP BUG 시전 시간 | 끝나기 전에 조작이 돌아옴 THUNDER_SPEAR
+   뜻  Regeneration Hunger Mana MissileWeapon$UpgradedSetTracker ManaArmor ClassArmor$Charger MageGrand$Orbs
+   층 4/0 SewerLevel 도전 128 영웅 MAGE(어나더)/GRAND_MAGE/ManaRelease lv30 HP165/165 ready=true
+   앞 동작
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE NEBULA → MOON_BLADE
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 ICE_SCHOOL ICE_LANCE → MAGE_HAND
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 BATTLE_MAGE FLASH_DASH → PULSE
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 ICE_SCHOOL GLACIER → SLASH
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE BLADE_STORM → SUNBURST
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE TIDAL_WAVE → STATIC_VEIL
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE ABSOLUTE_ZERO → BLADE_STORM
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE GLACIER → CHAIN
+      ══ 마법 GRAND_MAGE CONTAGION → THUNDER_SPEAR
+AP    그림 bug5 시전 시간 | 끝나기 전에 조작이 돌아옴 THUNDER_SPEAR
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] 당신은 미치광이 도둑을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] 당신은 미치광이 도둑을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] ** 7타일 안에 보이는 적을 선택해야 한다.
+AP BUG 시전 시간 | 끝나기 전에 조작이 돌아옴 CHAIN
+   뜻  Regeneration Hunger Mana MissileWeapon$UpgradedSetTracker ManaArmor ClassArmor$Charger
+   층 4/0 SewerLevel 도전 128 영웅 MAGE(어나더)/GRAND_MAGE/ManaRelease lv30 HP165/165 ready=true
+   앞 동작
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE JUDGMENT → COLLAPSE
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 WIND_SCHOOL THOUSAND_CUTS → PULSE
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE SUNBEAM → WIND_BLADE
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE PENTAGRAM → DREAD_WHISPER
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE SPELL_WARD → STONE_GIANT
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 MOON_SCHOOL MOON_BLADE → MISSILE
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE CHAIN → EARTHQUAKE
+      바쁜 중에 칸 누름
+AP    그림 bug6 시전 시간 | 끝나기 전에 조작이 돌아옴 CHAIN
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 그 적에게 매혹되어 있어 공격할 수 없다.
+[GAME] ** 7타일 안에 보이는 적을 선택해야 한다.
+AP BUG 시전 시간 | 끝나기 전에 조작이 돌아옴 BUBBLE
+   뜻  Regeneration Hunger Mana MissileWeapon$UpgradedSetTracker ManaArmor ClassArmor$Charger MageGrand$Orbs
+   층 4/0 SewerLevel 도전 128 영웅 MAGE(어나더)/GRAND_MAGE/ManaRelease lv30 HP165/165 ready=true
+   앞 동작
+      ══ 마법 WIND_SCHOOL THOUSAND_CUTS → PULSE
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE SUNBEAM → WIND_BLADE
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE PENTAGRAM → DREAD_WHISPER
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE SPELL_WARD → STONE_GIANT
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 MOON_SCHOOL MOON_BLADE → MISSILE
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE CHAIN → EARTHQUAKE
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 STORM_SCHOOL THUNDERCLOUD → THUNDER_MARK
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE DETONATE → BUBBLE
+AP    그림 bug7 시전 시간 | 끝나기 전에 조작이 돌아옴 BUBBLE
+[GAME] ** 이미 곁에 있는 적이다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ++ 마력의 흐름이 어긋난 곳을 찾아냈다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] ** 당신에게 불이 붙었다!
+[GAME] @@ 던전의 3층으로 돌아왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+AP BUG 시전 시간 | 끝나기 전에 조작이 돌아옴 LANDSLIDE
+   뜻  Regeneration Hunger Mana MissileWeapon$UpgradedSetTracker ManaArmor ClassArmor$Charger
+   층 3/0 SewerLevel 도전 128 영웅 MAGE(어나더)/GRAND_MAGE/ManaRelease lv30 HP141/165 ready=true
+   앞 동작
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 STAR_SCHOOL STAR_VOLLEY → BLACK_HOLE
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      이동 3/0
+      ══ 마법 GRAND_MAGE INFERNO → THUNDERCLOUD
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE UPDRAFT → STAR_VOLLEY
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE THUNDER_SPEAR → STEEL_SKIN
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE UPDRAFT → ICICLE
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 STAR_SCHOOL STAR_LINK → STARFALL
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE LANDSLIDE → UPDRAFT
+AP    그림 bug8 시전 시간 | 끝나기 전에 조작이 돌아옴 LANDSLIDE
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] 당신은 해골을(를) 쓰러뜨렸다.
+[GAME] 당신은 미치광이 도둑을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] 당신은 미치광이 도둑을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ++ 마력의 흐름이 어긋난 곳을 찾아냈다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] @@ 던전의 4층으로 돌아왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 7타일 안에 보이는 적을 선택해야 한다.
+AP BUG 시전 시간 | 끝나기 전에 조작이 돌아옴 BUBBLE
+   뜻  Regeneration Hunger Mana MissileWeapon$UpgradedSetTracker ManaArmor ClassArmor$Charger
+   층 4/0 SewerLevel 도전 128 영웅 MAGE(어나더)/WATER_SCHOOL/ManaRelease lv30 HP165/165 ready=true
+   앞 동작
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE SUPERNOVA → CHAIN
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE BUBBLE → STATIC_VEIL
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE ICICLE → WATER_CLONE
+      ══ 마법 GRAND_MAGE WIND_WALK → STONE_ARMOR
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE QUICKEN → STONE_ARMOR
+      ══ 마법 GRAND_MAGE FULL_MOON → STAR_VOLLEY
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE BOULDER → JUDGMENT
+      ══ 마법 GRAND_MAGE SHADE_HAND → SWORD_RAIN
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 WATER_SCHOOL BUBBLE → SENSE
+[GAME] 당신은 미치광이 도둑을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 이미 곁에 있는 적이다.
+AP BUG 시전 시간 | 한 턴보다 오래 걸림 SWORD_RAIN
+   뜻 3.0 Regeneration Hunger Mana MissileWeapon$UpgradedSetTracker ManaArmor ClassArmor$Charger MageGrand$Orbs MageSun$Sunlet MageSun$SecondSun
+   층 4/0 SewerLevel 도전 128 영웅 MAGE(어나더)/GRAND_MAGE/ManaRelease lv30 HP163/165 ready=true
+   앞 동작
+      ══ 마법 GRAND_MAGE BLADE_FAN → LANDSLIDE
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE STONE_ARMOR → TIDAL_WAVE
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE MOON_SONATA → SUN_FLARE
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE MAGE_HAND → QUICKEN
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE STONE_ARMOR → BLADE_RING
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE QUICKEN → COLLAPSE
+      ══ 마법 GRAND_MAGE STORM_ORB → FULL_MOON
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE MOONFALL → MAELSTROM
+      ══ 마법 GRAND_MAGE SECOND_SUN → SWORD_RAIN
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+AP    그림 bug9 시전 시간 | 한 턴보다 오래 걸림 SWORD_RAIN
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+AP BUG 시전 시간 | 한 턴보다 오래 걸림 ICE_LANCE
+   뜻 2.0 Regeneration Hunger Mana MissileWeapon$UpgradedSetTracker ManaArmor ClassArmor$Charger MageGrand$Orbs Barrier
+   층 4/0 SewerLevel 도전 128 영웅 MAGE(어나더)/GRAND_MAGE/ManaRelease lv30 HP165/165 ready=true
+   앞 동작
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE FROST_ARMOR → THUNDERCLOUD
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE THUNDER_SPEAR → ARCANE_RAY
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE FLAME_CLOAK → BLADE_RING
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE STARFALL → WIND_WALK
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE STATIC_VEIL → EARTHQUAKE
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 BATTLE_MAGE BATTLE_TRANCE → MANA_STRIKE
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE LANDSLIDE → ICE_LANCE
+      바쁜 중에 칸 누름
+AP    그림 bug10 시전 시간 | 한 턴보다 오래 걸림 ICE_LANCE
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 그 적에게 매혹되어 있어 공격할 수 없다.
+[GAME] ** 당신은 그 적에게 매혹되어 있어 공격할 수 없다.
+[GAME] ** 8타일 안에 보이는 적을 선택해야 한다.
+AP BUG 시전 시간 | 끝나기 전에 조작이 돌아옴 TWIN_MOON
+   뜻  Regeneration Hunger Mana MissileWeapon$UpgradedSetTracker ManaArmor ClassArmor$Charger MageMoon$Phase
+   층 4/0 SewerLevel 도전 128 영웅 MAGE(어나더)/MOON_SCHOOL/ManaRelease lv30 HP165/165 ready=true
+   앞 동작
+      ══ 마법 GRAND_MAGE THUNDER_SPEAR → ARCANE_RAY
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE FLAME_CLOAK → BLADE_RING
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE STARFALL → WIND_WALK
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE STATIC_VEIL → EARTHQUAKE
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 BATTLE_MAGE BATTLE_TRANCE → MANA_STRIKE
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE LANDSLIDE → ICE_LANCE
+      바쁜 중에 칸 누름
+      ══ 마법 FIRE_SCHOOL MISSILE → BLINK
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 MOON_SCHOOL TWIN_MOON → MISSILE
+AP    그림 bug11 시전 시간 | 끝나기 전에 조작이 돌아옴 TWIN_MOON
+[GAME] ** 4타일 안에 보이는 적을 선택해야 한다.
+AP BUG 시전 시간 | 끝나기 전에 조작이 돌아옴 SLASH
+   뜻  Regeneration Hunger Mana MissileWeapon$UpgradedSetTracker ManaArmor ClassArmor$Charger
+   층 4/0 SewerLevel 도전 128 영웅 MAGE(어나더)/FIRE_SCHOOL/ManaRelease lv30 HP165/165 ready=true
+   앞 동작
+      ══ 마법 GRAND_MAGE FLAME_CLOAK → BLADE_RING
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE STARFALL → WIND_WALK
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE STATIC_VEIL → EARTHQUAKE
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 BATTLE_MAGE BATTLE_TRANCE → MANA_STRIKE
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 GRAND_MAGE LANDSLIDE → ICE_LANCE
+      바쁜 중에 칸 누름
+      ══ 마법 FIRE_SCHOOL MISSILE → BLINK
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 MOON_SCHOOL TWIN_MOON → MISSILE
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 마법 FIRE_SCHOOL FIREBALL → SLASH
+      바쁜 중에 칸 누름
+AP    그림 bug12 시전 시간 | 끝나기 전에 조작이 돌아옴 SLASH
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 그 적에게 매혹되어 있어 공격할 수 없다.
+[GAME] @@ 던전의 4층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ++ 마력의 흐름이 어긋난 곳을 찾아냈다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] 당신은 미치광이 도둑을(를) 쓰러뜨렸다.
+[GAME] 당신은 미치광이 도둑을(를) 쓰러뜨렸다.
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매혹에 걸렸다!
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 정찰병을(를) 쓰러뜨렸다.
+[GAME] 당신은 미치광이 도둑을(를) 쓰러뜨렸다.
+AP 짝 1427/1663 시전 509 못 쓴 것 25 {COLLAPSE=2, STAR_LINK=5, STAR_VEIL=5, STAR_VOLLEY=6, SUN_EMBRACE=3, SUPERNOVA=4}
+AP END 시간 판 1 동작 1912 저장 1 한 일 {마법=509, 시전 시간 0턴=39, 시전 시간 1턴=479, 시전 시간 더 걸림=3, 이동=4}
+   합 4 시전 시간 | 끝나기 전에 조작이 돌아옴 MAGE_HAND
+   합 1 시전 시간 | 한 턴보다 오래 걸림 PULSE
+   합 2 시전 시간 | 끝나기 전에 조작이 돌아옴 BUBBLE
+   합 1 시전 시간 | 한 턴보다 오래 걸림 SWORD_RAIN
+   합 1 시전 시간 | 끝나기 전에 조작이 돌아옴 LANDSLIDE
+   합 1 시전 시간 | 끝나기 전에 조작이 돌아옴 SLASH
+   합 1 시전 시간 | 끝나기 전에 조작이 돌아옴 STONE_GIANT
+   합 1 시전 시간 | 끝나기 전에 조작이 돌아옴 CONTAGION
+   합 1 시전 시간 | 끝나기 전에 조작이 돌아옴 CHAIN
+   합 1 시전 시간 | 끝나기 전에 조작이 돌아옴 TWIN_MOON
+   합 1 시전 시간 | 끝나기 전에 조작이 돌아옴 THUNDER_SPEAR
+   합 1 시전 시간 | 한 턴보다 오래 걸림 ICE_LANCE
