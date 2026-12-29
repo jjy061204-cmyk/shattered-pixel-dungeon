@@ -34,6 +34,8 @@ com.shatteredpixel.shatteredpixeldungeon.actors.buffs.MovieAfterglow
 com.shatteredpixel.shatteredpixeldungeon.actors.buffs.NightBlood
 com.shatteredpixel.shatteredpixeldungeon.actors.buffs.OilSheen
 com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Posture
+com.shatteredpixel.shatteredpixeldungeon.actors.buffs.RelicCooling
+com.shatteredpixel.shatteredpixeldungeon.actors.buffs.RelicRage
 com.shatteredpixel.shatteredpixeldungeon.actors.buffs.RiftEmpowered
 com.shatteredpixel.shatteredpixeldungeon.actors.buffs.RosePossession
 com.shatteredpixel.shatteredpixeldungeon.actors.buffs.SoulShackle
@@ -51,6 +53,8 @@ com.shatteredpixel.shatteredpixeldungeon.actors.hero.GamblerTalents
 com.shatteredpixel.shatteredpixeldungeon.actors.hero.KnightTalents
 com.shatteredpixel.shatteredpixeldungeon.actors.hero.MagusTalents
 com.shatteredpixel.shatteredpixeldungeon.actors.hero.MasterTalents
+com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.collector.RelicOverload
+com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.collector.RelicUnleash
 com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.elementalist.SpiritKingCall
 com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.elementalist.SpiritSurge
 com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.elementalist.SpiritVolley
@@ -260,6 +264,7 @@ com.shatteredpixel.shatteredpixeldungeon.items.artifacts.FortunaCoin
 com.shatteredpixel.shatteredpixeldungeon.items.artifacts.GamblerDeck
 com.shatteredpixel.shatteredpixeldungeon.items.artifacts.GuidingLantern
 com.shatteredpixel.shatteredpixeldungeon.items.artifacts.HornMenu
+com.shatteredpixel.shatteredpixeldungeon.items.artifacts.LiquidGold
 com.shatteredpixel.shatteredpixeldungeon.items.artifacts.RoseGear
 com.shatteredpixel.shatteredpixeldungeon.items.bags.FoodBag
 com.shatteredpixel.shatteredpixeldungeon.items.bags.GearCase
@@ -576,6 +581,7 @@ com.shatteredpixel.shatteredpixeldungeon.sprites.EvolvedSprites
 com.shatteredpixel.shatteredpixeldungeon.sprites.FaceCardSprite
 com.shatteredpixel.shatteredpixeldungeon.sprites.FoodSheet
 com.shatteredpixel.shatteredpixeldungeon.sprites.GiantSlimeSprite
+com.shatteredpixel.shatteredpixeldungeon.sprites.GiltSheet
 com.shatteredpixel.shatteredpixeldungeon.sprites.GnollEmpireSprites
 com.shatteredpixel.shatteredpixeldungeon.sprites.GnollWarlordSprite
 com.shatteredpixel.shatteredpixeldungeon.sprites.GreaterSpiritSprite

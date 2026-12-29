@@ -182,15 +182,15 @@ public class HolyTome extends Artifact {
 	}
 
 	public void directCharge(float amount){
-		if (charge < chargeCap) {
+		if (charge < cap()) {
 			partialCharge += amount;
 			while (partialCharge >= 1f) {
 				charge++;
 				partialCharge--;
 			}
-			if (charge >= chargeCap){
+			if (charge >= cap()){
 				partialCharge = 0;
-				charge = chargeCap;
+				charge = cap();
 			}
 			updateQuickslot();
 		}
@@ -212,16 +212,16 @@ public class HolyTome extends Artifact {
 	public void charge(Hero target, float amount) {
 		if (cursed || target.buff(MagicImmune.class) != null) return;
 
-		if (charge < chargeCap) {
+		if (charge < cap()) {
 			if (!isEquipped(target)) amount *= 0.75f*target.pointsInTalent(Talent.LIGHT_READING)/3f;
 			partialCharge += 0.25f*amount;
 			while (partialCharge >= 1f) {
 				charge++;
 				partialCharge--;
 			}
-			if (charge >= chargeCap){
+			if (charge >= cap()){
 				partialCharge = 0;
-				charge = chargeCap;
+				charge = cap();
 			}
 			updateQuickslot();
 		}
@@ -291,12 +291,12 @@ public class HolyTome extends Artifact {
 
 		@Override
 		public boolean act() {
-			if (charge < chargeCap && !cursed && target.buff(MagicImmune.class) == null) {
+			if (charge < cap() && !cursed && target.buff(MagicImmune.class) == null) {
 				if (Regeneration.regenOn()) {
-					float missing = (chargeCap - charge);
+					float missing = (cap() - charge);
 					if (level() > 7) missing += 5*(level() - 7)/3f;
 					float turnsToCharge = (45 - missing);
-					turnsToCharge /= RingOfEnergy.artifactChargeMultiplier(target);
+					turnsToCharge /= rate( target );
 					float chargeToGain = (1f / turnsToCharge);
 					if (!isEquipped(Dungeon.hero)){
 						chargeToGain *= 0.75f*Dungeon.hero.pointsInTalent(Talent.LIGHT_READING)/3f;
@@ -307,7 +307,7 @@ public class HolyTome extends Artifact {
 				while (partialCharge >= 1) {
 					charge++;
 					partialCharge -= 1;
-					if (charge == chargeCap){
+					if (charge == cap()){
 						partialCharge = 0;
 					}
 

@@ -73,9 +73,11 @@ public class AlchemistsToolkit extends Artifact {
 	public static final int DISMANTLE_MAX = 4;
 	private int brokenFloor = -1, brokenCount = 0;
 
+	private int dismantleMax(){ return Math.round( DISMANTLE_MAX * CollectorBonus.grace( this ) ); }
+
 	private int dismantlesLeft(){
 		int floor = Dungeon.depth * 10 + Dungeon.branch;
-		return brokenFloor == floor ? Math.max(0, DISMANTLE_MAX - brokenCount) : DISMANTLE_MAX;
+		return brokenFloor == floor ? Math.max(0, dismantleMax() - brokenCount) : dismantleMax();
 	}
 
 	//그 칸을 분해하면 나오는 에너지 (0 = 분해할 수 없음)
@@ -119,9 +121,10 @@ public class AlchemistsToolkit extends Artifact {
 				Level.set(cell, l.map[cell] == Terrain.STATUE_SP ? Terrain.EMPTY_SP : Terrain.EMPTY);
 			}
 			GameScene.updateMap(cell);
-			int left = dismantlesLeft();
-			brokenFloor = Dungeon.depth * 10 + Dungeon.branch;
-			brokenCount = DISMANTLE_MAX - left + 1;
+			int floor = Dungeon.depth * 10 + Dungeon.branch;
+			brokenCount = brokenFloor == floor ? brokenCount + 1 : 1;
+			brokenFloor = floor;
+			energy = Math.round( energy * CollectorBonus.surge() );
 			charge += energy;
 			{ Talent.onArtifactUsed(hero); CollectorBonus.onUse(hero, AlchemistsToolkit.class); }
 			CellEmitter.get(cell).burst(Speck.factory(Speck.WOOL), 6);
@@ -178,7 +181,7 @@ public class AlchemistsToolkit extends Artifact {
 		} else if (action.equals(AC_DISMANTLE)){
 			if (!CollectorBonus.active(hero, AlchemistsToolkit.class)) return;
 			if (warmUpDelay > 0)                GLog.w( Messages.get(this, "not_ready") );
-			else if (dismantlesLeft() <= 0)     GLog.w( Messages.get(this, "dismantle_spent", DISMANTLE_MAX) );
+			else if (dismantlesLeft() <= 0)     GLog.w( Messages.get(this, "dismantle_spent", dismantleMax()) );
 			else                                GameScene.selectCell(breaker);
 
 		} else if (action.equals(AC_ENERGIZE)){
@@ -347,7 +350,7 @@ public class AlchemistsToolkit extends Artifact {
 			//to a max of 12 energy per hero level
 			//This means that energy absorbed into the kit is recovered in 5 hero levels
 			float chargeGain = (2 + level()) * levelPortion;
-			chargeGain *= RingOfEnergy.artifactChargeMultiplier(target);
+			chargeGain *= rate( target );
 			partialCharge += chargeGain;
 
 			//charge is in increments of 1 energy.

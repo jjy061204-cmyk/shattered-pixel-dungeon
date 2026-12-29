@@ -204,6 +204,8 @@ public class HeroIcon extends Image {
 	public static final int BATTLE_MAGE     = 203;
 	public static final int SWORD_SAINT     = 204;    //특수 전직 (12-29). 205~208 검성의 기술 넷(SwordArt.SAINT_ICONS)
 	public static final int GRAND_MAGE      = 209;
+	public static final int RELIC_UNLEASH   = 191;   //유물수집가 갑옷 능력 (12-30)
+	public static final int RELIC_OVERLOAD  = 223;
 
 	//모드: 번호로 바로 고르는 아이콘
 	public HeroIcon(int icon){

@@ -1265,6 +1265,7 @@ public class ItemSpriteSheet {
 	public static final int BOOKMARK            =                    xy(5, 64); //책갈피
 	public static final int WAND_OVERCHARGE     =                    xy(6, 64); //과충전의 마법 막대
 	public static final int WAND_THUNDERCLOUD   =                    xy(7, 64); //뇌운의 마법 막대
+	public static final int LIQUID_GOLD         =                    xy(8, 64); //유물수집가의 액체 황금 (tools/art-src/collector/gold.py)
 	public static final int ARTIFACT_CONTRACT   =                    xy(1, 64); //악마 계약서 (tools/art-src/contract/contract.py)
 	public static final int ARTIFACT_CONTRACT_LIT=                   xy(2, 64); //악마가 나와 있는 모습
 	public static final int TIER4_HOLDER        =                    xy(11, 56); //안내서의 '4티어 장비' 자리
@@ -1310,6 +1311,7 @@ public class ItemSpriteSheet {
 		assignItemRect( BOOKMARK, 16, 16 );
 		assignItemRect( WAND_OVERCHARGE, 16, 16 );
 		assignItemRect( WAND_THUNDERCLOUD, 16, 16 );
+		assignItemRect( LIQUID_GOLD, 16, 15 );
 		assignItemRect( ERODED_LONGSWORD, 15, 15 );
 		assignItemRect( ERODED_BATTLE_AXE, 16, 16 );
 		assignItemRect( ERODED_FLAIL, 15, 15 );

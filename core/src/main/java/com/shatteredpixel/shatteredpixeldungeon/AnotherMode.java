@@ -184,6 +184,9 @@ public class AnotherMode {
 	private static final String[][] KNIGHT_WORDS = { {"전사는", "기사단장은"}, {"전사가", "기사단장이"}, {"전사를", "기사단장을"}, {"전사와", "기사단장과"}, {"전사로", "기사단장으로"}, {"전사", "기사단장"}, {"부러진 인장", "완전한 인장"}, {"Warrior", "Knight Commander"}, {"broken seal", "complete seal"} };
 	private static final String[][] MAGUS_WORDS = { {"마법사", "마도사"}, {"Mage", "Magus"} };
 
+	//마스터: 도박사의 갑옷 능력을 함께 쓰므로 그 설명에서만 이름을 바꿔 보여 줌 (12-30, 사용자 요청)
+	private static final String[][] MASTER_WORDS = { {"도박사", "마스터"}, {"The Gambler", "The Master"}, {"the Gambler", "the Master"}, {"The gambler", "The Master"}, {"the gambler", "the Master"}, {"Gambler", "Master"} };
+
 	private static boolean view( HeroClass cls ){
 		if (lookOverride != null) return lookOverride && GamesInProgress.selectedClass == cls;
 		return Dungeon.hero != null && Dungeon.hero.another && Dungeon.hero.heroClass == cls;
@@ -206,6 +209,7 @@ public class AnotherMode {
 			else if (view( HeroClass.MAGE )) for (String[] r : MAGUS_WORDS) value = value.replace( r[0], r[1] );
 			break;
 		}
+		if (key.startsWith( "actors.hero.abilities.gambler." ) && view( HeroClass.GAMBLER )) for (String[] r : MASTER_WORDS) value = value.replace( r[0], r[1] );
 		if (!summonerView()) return value;
 		//5성 소환수의 대사와 이야기는 그대로 (옛 '동료'가 '소환수'로 바뀌지 않게)
 		if (key.startsWith( "actors.mobs.summons.legendvoice." )) return value;
@@ -325,6 +329,7 @@ public class AnotherMode {
 
 	//저장을 불러온 뒤 (Dungeon.loadGame): 예전 판 소환사 — 테이밍 캡슐·소환수 책 아이템 속 소환수를 『이차원 소환서』로 옮기고 도구가방을 치움
 	public static void onLoad( Hero hero ){
+		com.shatteredpixel.shatteredpixeldungeon.items.artifacts.LiquidGold.grant( hero );   //예전에 시작한 유물수집가에게도 액체 황금을
 		if (!isSummoner( hero )) return;
 		//12-24: 두 번째 전직을 없앰 → 군세의 소환사로, 지시는 계약의 인장으로
 		dropPactSummoner( hero );

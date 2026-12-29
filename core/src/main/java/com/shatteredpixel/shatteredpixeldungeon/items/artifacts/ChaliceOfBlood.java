@@ -102,6 +102,8 @@ public class ChaliceOfBlood extends Artifact {
 		return super.status();
 	}
 
+	private int reach(){ return Math.round( SCALES_REACH * CollectorBonus.grace( this ) ); }
+
 	private boolean brimming( Hero hero ){
 		return blood >= hero.HT;
 	}
@@ -121,8 +123,8 @@ public class ChaliceOfBlood extends Artifact {
 			Hero hero = Dungeon.hero;
 			Char ch = Actor.findChar( cell );
 			if (!(ch instanceof Mob) || ch.alignment != Char.Alignment.ENEMY || !Dungeon.level.heroFOV[cell]
-					|| Dungeon.level.distance( hero.pos, cell ) > SCALES_REACH){
-				GLog.w( Messages.get(ChaliceOfBlood.class, "scales_target", SCALES_REACH) );
+					|| Dungeon.level.distance( hero.pos, cell ) > reach()){
+				GLog.w( Messages.get(ChaliceOfBlood.class, "scales_target", reach()) );
 				return;
 			}
 			if (Char.hasProp( ch, Char.Property.UNDEAD ) || Char.hasProp( ch, Char.Property.INORGANIC )
@@ -135,7 +137,7 @@ public class ChaliceOfBlood extends Artifact {
 				GLog.w( Messages.get(ChaliceOfBlood.class, "scales_loss") );
 				return;
 			}
-			int gain = Math.min( Math.round( theirs * hero.HT ) - hero.HP, Math.round( hero.HT * SCALES_MAX ) );
+			int gain = Math.min( Math.round( theirs * hero.HT ) - hero.HP, Math.round( hero.HT * Math.min( 1f, SCALES_MAX * CollectorBonus.grace( ChaliceOfBlood.this ) ) ) );
 			hero.HP = Math.min( hero.HT, hero.HP + Math.max( 0, gain ) );
 			ch.HP = Math.max( 1, Math.round( mine * ch.HT ) );
 			blood = 0;

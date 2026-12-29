@@ -227,6 +227,7 @@ public class Bookmark extends Item {
 
 	//장비가 없어질 때: 책갈피는 영웅에게 돌아옴
 	public static void rescue( Item gear ){
+		if (gear instanceof com.shatteredpixel.shatteredpixeldungeon.items.artifacts.Artifact) ((com.shatteredpixel.shatteredpixeldungeon.items.artifacts.Artifact) gear).rescueGold();   //도금한 유물의 액체 황금도 돌아옴
 		if (of( gear ) == null || Dungeon.hero == null) return;
 		remove( gear );
 		give( Dungeon.hero );

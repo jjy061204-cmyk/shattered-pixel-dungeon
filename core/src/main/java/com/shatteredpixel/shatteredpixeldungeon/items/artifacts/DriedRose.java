@@ -135,7 +135,7 @@ public class DriedRose extends Artifact {
 			return actions;
 		}
 		if (isEquipped( hero )
-				&& charge == chargeCap
+				&& charge >= chargeCap
 				&& !cursed
 				&& hero.buff(MagicImmune.class) == null
 				&& ghostID == 0) {
@@ -173,7 +173,7 @@ public class DriedRose extends Artifact {
 			if (!Ghost.Quest.completed())   GameScene.show(new WndUseItem(null, this));
 			else if (ghost != null)         GLog.i( Messages.get(this, "spawned") );
 			else if (!isEquipped( hero ))   GLog.i( Messages.get(Artifact.class, "need_to_equip") );
-			else if (charge != chargeCap)   GLog.i( Messages.get(this, "no_charge") );
+			else if (charge < chargeCap)    GLog.i( Messages.get(this, "no_charge") );
 			else if (cursed)                GLog.i( Messages.get(this, "cursed") );
 			else {
 				ArrayList<Integer> spawnPoints = new ArrayList<>();
@@ -214,7 +214,7 @@ public class DriedRose extends Artifact {
 
 					Invisibility.dispel(hero);
 					{ Talent.onArtifactUsed(hero); com.shatteredpixel.shatteredpixeldungeon.actors.hero.CollectorBonus.onUse(hero, DriedRose.class); }
-					charge = 0;
+					charge -= chargeCap;   //도금해서 더 모아 둔 충전은 남음
 					partialCharge = 0;
 					updateQuickslot();
 
@@ -256,6 +256,32 @@ public class DriedRose extends Artifact {
 		}
 	}
 	
+	private int possessTurns(){
+		return Math.round( RosePossession.duration(level()) * CollectorBonus.grace( this ) );
+	}
+
+	@Override
+	public void beforeRage( Hero hero ){
+		if (ghost == null && ghostID != 0) findGhost();
+		RosePossession held = RosePossession.current();
+		if (held != null) held.detach();
+		if (ghost != null){
+			ghost.HP = 0;
+			ghost.destroy();
+			if (ghost.sprite != null) ghost.sprite.die();
+			ghost = null;
+			ghostID = 0;
+		}
+		//유물과 함께 부서지지 않게 유령의 장비를 돌려줌
+		if (!gilded()){
+			for (Item i : new Item[]{ weapon, armor }){
+				if (i != null && !i.collect( hero.belongings.backpack )) Dungeon.level.drop( i, hero.pos ).sprite.drop();
+			}
+			weapon = null;
+			armor = null;
+		}
+	}
+
 	public int ghostStrength(){
 		return 13 + level()/2;
 	}
@@ -336,14 +362,14 @@ public class DriedRose extends Artifact {
 		if (cursed || target.buff(MagicImmune.class) != null) return;
 
 		if (ghost == null){
-			if (charge < chargeCap) {
+			if (charge < cap()) {
 				partialCharge += 4*amount;
 				while (partialCharge >= 1f){
 					charge++;
 					partialCharge--;
 				}
-				if (charge >= chargeCap) {
-					charge = chargeCap;
+				if (charge >= cap()) {
+					charge = cap();
 					partialCharge = 0;
 					GLog.p(Messages.get(DriedRose.class, "charged"));
 				}
@@ -493,7 +519,7 @@ public class DriedRose extends Artifact {
 				
 				//heals to full over 500 turns
 				if (ghost.HP < ghost.HT && Regeneration.regenOn()) {
-					partialCharge += (ghost.HT / 500f) * RingOfEnergy.artifactChargeMultiplier(target);
+					partialCharge += (ghost.HT / 500f) * rate( target );
 					updateQuickslot();
 					
 					while (partialCharge > 1) {
@@ -510,16 +536,16 @@ public class DriedRose extends Artifact {
 				return true;
 			}
 			
-			if (charge < chargeCap
+			if (charge < cap()
 					&& !cursed
 					&& target.buff(MagicImmune.class) == null
 					&& Regeneration.regenOn()) {
 				//500 turns to a full charge
-				partialCharge += (1/5f * RingOfEnergy.artifactChargeMultiplier(target));
+				partialCharge += (1/5f * rate( target ));
 				while (partialCharge > 1){
 					charge++;
 					partialCharge--;
-					if (charge == chargeCap){
+					if (charge == cap()){
 						partialCharge = 0f;
 						GLog.p( Messages.get(DriedRose.class, "charged") );
 					}
@@ -560,7 +586,7 @@ public class DriedRose extends Artifact {
 			if (CollectorBonus.active(Dungeon.hero, DriedRose.class) && RosePossession.can(ghost, ch)){
 				GameScene.show(new WndOptions(new ItemSprite(DriedRose.this),
 						Messages.titleCase(ch.name()),
-						Messages.get(DriedRose.class, "possess_prompt", RosePossession.duration(level())),
+						Messages.get(DriedRose.class, "possess_prompt", possessTurns()),
 						Messages.get(DriedRose.class, "possess_attack"),
 						possessCd > 0 ? Messages.get(DriedRose.class, "possess_wait", possessCd) : Messages.get(DriedRose.class, "possess_enter")){
 					@Override
@@ -575,7 +601,7 @@ public class DriedRose extends Artifact {
 							ghost.directTocell(at);
 						} else if (index == 1){
 							ghost.yell(Messages.get(GhostHero.class, "possess_" + Random.IntRange(1, 3)));
-							RosePossession.enter(ghost, (Mob) ch, RosePossession.duration(level()));
+							RosePossession.enter(ghost, (Mob) ch, possessTurns());
 							{ Talent.onArtifactUsed(Dungeon.hero); CollectorBonus.onUse(Dungeon.hero, DriedRose.class); }
 							updateQuickslot();
 						}
@@ -815,7 +841,7 @@ public class DriedRose extends Artifact {
 				dmg += Random.NormalIntRange(1, rose.ghostStrength()-8);
 			}
 			
-			return dmg;
+			return Math.round( dmg * CollectorBonus.surge() );   //모드: 유물 개방
 		}
 		
 		@Override
@@ -924,7 +950,7 @@ public class DriedRose extends Artifact {
 			//TODO stasis?
 			if (rose != null) {
 				rose.ghost = null;
-				rose.charge = 0;
+				if (!rose.gilded()) rose.charge = 0;
 				rose.partialCharge = 0;
 				rose.ghostID = -1;
 			}

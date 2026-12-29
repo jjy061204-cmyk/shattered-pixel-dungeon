@@ -323,9 +323,9 @@ public class GamblerDeck extends Artifact {
 
 	//충전 칸 (특성에서 씀)
 	public int charges(){ return charge; }
-	public int maxCharges(){ return chargeCap; }
+	public int maxCharges(){ return cap(); }
 	public void addCharges( int n ){
-		charge = Math.min( chargeCap, charge + n );
+		charge = Math.min( cap(), charge + n );
 		updateQuickslot();
 	}
 
@@ -462,7 +462,7 @@ public class GamblerDeck extends Artifact {
 			case TEMPERANCE:ArcanaBuff.give( hero, ArcanaBuff.Temperance.class ); break;
 			case DEVIL:     //악마의 계약: 생명력 15%를 내고 카드 3장 + 계약
 				selfCost( hero, 0.15f );
-				charge = Math.min( chargeCap, charge + 3 );
+				charge = Math.min( cap(), charge + 3 );
 				ArcanaBuff.give( hero, ArcanaBuff.Devil.class );
 				break;
 			case TOWER:     //탑: 곁의 적을 2턴 기절 + 번개 사슬
@@ -481,7 +481,7 @@ public class GamblerDeck extends Artifact {
 			case JOKER:     //조커: 반반 도박
 				if (Random.Int( 2 ) == 0){
 					heal( hero, Math.round( ht * 0.25f ) );
-					charge = Math.min( chargeCap, charge + 2 );
+					charge = Math.min( cap(), charge + 2 );
 					ArcanaBuff.give( hero, ArcanaBuff.Jackpot.class );
 					hero.sprite.showStatus( CharSprite.POSITIVE, Messages.get( this, "jackpot" ) );
 				} else {
@@ -535,10 +535,10 @@ public class GamblerDeck extends Artifact {
 	@Override
 	public void charge( Hero target, float amount ) {
 		if (cursed || target.buff( MagicImmune.class ) != null) return;
-		if (charge < chargeCap){
+		if (charge < cap()){
 			partialCharge += 0.5f * amount;
-			while (partialCharge >= 1f && charge < chargeCap){ partialCharge--; charge++; }
-			if (charge >= chargeCap) partialCharge = 0;
+			while (partialCharge >= 1f && charge < cap()){ partialCharge--; charge++; }
+			if (charge >= cap()) partialCharge = 0;
 			updateQuickslot();
 		}
 	}
@@ -546,12 +546,12 @@ public class GamblerDeck extends Artifact {
 	public class DeckRecharge extends ArtifactBuff {
 		@Override
 		public boolean act() {
-			if (charge < chargeCap && !cursed && target.buff( MagicImmune.class ) == null && Regeneration.regenOn()){
-				partialCharge += RingOfEnergy.artifactChargeMultiplier( target ) * ArcanaBuff.deckRechargeMult( target ) / turnsPerCharge();
-				while (partialCharge >= 1f && charge < chargeCap){
+			if (charge < cap() && !cursed && target.buff( MagicImmune.class ) == null && Regeneration.regenOn()){
+				partialCharge += rate( target ) * ArcanaBuff.deckRechargeMult( target ) / turnsPerCharge();
+				while (partialCharge >= 1f && charge < cap()){
 					partialCharge--;
 					charge++;
-					if (charge == chargeCap) partialCharge = 0;
+					if (charge == cap()) partialCharge = 0;
 				}
 				updateQuickslot();
 			}
@@ -564,6 +564,6 @@ public class GamblerDeck extends Artifact {
 	public void restoreFromBundle( Bundle bundle ) {
 		super.restoreFromBundle( bundle );
 		chargeCap = BASE_CAP + level();
-		charge = Math.min( chargeCap, bundle.getInt( "charge" ) );
+		charge = Math.min( cap(), bundle.getInt( "charge" ) );
 	}
 }

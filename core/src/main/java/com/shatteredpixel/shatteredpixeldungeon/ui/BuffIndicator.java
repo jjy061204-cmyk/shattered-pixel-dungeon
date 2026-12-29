@@ -148,6 +148,10 @@ public class BuffIndicator extends Component {
 	//127은 '아이콘 없음'(NONE)이라 쓸 수 없음 — 그 뒤로 이어 씀 (12-29, 실린 마력이 보이지 않던 것을 고침)
 	public static final int MANA_CHARGE = 128;    //모드: 배틀메이지의 실린 마력
 	public static final int ORBS        = 129;    //모드: 대마법사의 원소 구슬
+	public static final int LIQUID_GOLD = 130;    //모드: 유물수집가의 액체 황금 (12-30)
+	public static final int RELIC_UNLEASH = 131;  //유물 개방
+	public static final int RELIC_RAGE  = 132;    //유물 폭주 (유물 빛깔로 물듦)
+	public static final int RELIC_COOLING = 133;  //식는 유물
 
 	public static final int SIZE_SMALL  = 7;
 	public static final int SIZE_LARGE  = 16;

@@ -147,6 +147,9 @@ public class HornOfPlenty extends Artifact {
 		}
 	}
 
+	//삼킬 수 있는 체력: 25%, 도금·개방하면 더
+	private float limit(){ return SWALLOW_LIMIT * CollectorBonus.grace( this ); }
+
 	private void refreshImage(){
 		if (charge >= 8)        image = ItemSpriteSheet.ARTIFACT_HORN4;
 		else if (charge >= 5)   image = ItemSpriteSheet.ARTIFACT_HORN3;
@@ -169,8 +172,8 @@ public class HornOfPlenty extends Artifact {
 				GLog.w( Messages.get(HornOfPlenty.class, "swallow_far", SWALLOW_REACH) );
 			} else if (Char.hasProp(ch, Char.Property.BOSS) || Char.hasProp(ch, Char.Property.MINIBOSS) || Char.hasProp(ch, Char.Property.IMMOVABLE)){
 				GLog.w( Messages.get(HornOfPlenty.class, "swallow_big") );
-			} else if (ch.HP > ch.HT * SWALLOW_LIMIT){
-				GLog.w( Messages.get(HornOfPlenty.class, "swallow_strong", Math.round(100*SWALLOW_LIMIT)) );
+			} else if (ch.HP > ch.HT * limit()){
+				GLog.w( Messages.get(HornOfPlenty.class, "swallow_strong", Math.round(100*limit())) );
 			} else {
 				swallow(hero, (Mob) ch);
 			}
@@ -203,9 +206,7 @@ public class HornOfPlenty extends Artifact {
 
 		//처치한 것으로 침 (경험치·전리품). 구울은 삼켜지면 다시 일어나지 못함
 		GLog.p( Messages.get(this, "swallowed", mob.name(), dish.name()) );
-		mob.HP = 0;
-		mob.die(mob instanceof Ghoul || mob instanceof com.shatteredpixel.shatteredpixeldungeon.actors.mobs.GhoulGnoll ? Ghoul.GhoulLifeLink.class : hero);
-		if (mob.sprite != null) mob.sprite.killAndErase();
+		consume(hero, mob);
 
 		if (!room) Dungeon.level.drop(dish, hero.pos).sprite.drop();
 		hero.busy();
@@ -213,11 +214,26 @@ public class HornOfPlenty extends Artifact {
 		updateQuickslot();
 	}
 
+	private static void consume( Hero hero, Mob mob ){
+		mob.HP = 0;
+		mob.die(mob instanceof Ghoul || mob instanceof com.shatteredpixel.shatteredpixeldungeon.actors.mobs.GhoulGnoll ? Ghoul.GhoulLifeLink.class : hero);
+		if (mob.sprite != null) mob.sprite.killAndErase();
+	}
+
+	//모드: 뿔이 폭주하는 동안 저절로 삼킴 (RelicRage). 음식은 나오지 않음
+	public static void devour( final Hero hero, Mob mob ){
+		final com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite from = mob.sprite;
+		if (from != null && hero.sprite != null) SwallowFX.show(from, hero.sprite, null);
+		Sample.INSTANCE.play(Assets.Sounds.DRINK, 0.8f, 0.55f);
+		consume(hero, mob);
+	}
+
 	public void doEatEffect(Hero hero, int chargesToUse){
 		int satietyPerCharge = (int) (Hunger.STARVING/5f);
 		if (Dungeon.isChallenged(Challenges.NO_FOOD)){
 			satietyPerCharge /= 3;
 		}
+		satietyPerCharge = Math.round( satietyPerCharge * CollectorBonus.surge() );
 
 		Buff.affect(hero, Hunger.class).satisfy(satietyPerCharge * chargesToUse);
 
@@ -259,13 +275,13 @@ public class HornOfPlenty extends Artifact {
 	
 	@Override
 	public void charge(Hero target, float amount) {
-		if (charge < chargeCap && !cursed && target.buff(MagicImmune.class) == null){
+		if (charge < cap() && !cursed && target.buff(MagicImmune.class) == null){
 			partialCharge += 0.25f*amount;
 			while (partialCharge >= 1){
 				partialCharge--;
 				charge++;
 				
-				if (charge == chargeCap){
+				if (charge == cap()){
 					GLog.p( Messages.get(HornOfPlenty.class, "full") );
 					partialCharge = 0;
 				}
@@ -358,13 +374,13 @@ public class HornOfPlenty extends Artifact {
 		public void gainCharge(float levelPortion) {
 			if (cursed || target.buff(MagicImmune.class) != null) return;
 			
-			if (charge < chargeCap) {
+			if (charge < cap()) {
 
 				//generates 0.25x max hunger value every hero level, +0.125x max value per horn level
 				//to a max of 1.5x max hunger value per hero level
 				//This means that a standard ration will be recovered in ~5.333 hero levels
 				float chargeGain = Hunger.STARVING * levelPortion * (0.25f + (0.125f*level()));
-				chargeGain *= RingOfEnergy.artifactChargeMultiplier(target);
+				chargeGain *= rate( target );
 
 				//each charge is equal to 1/5 the max hunger value
 				chargeGain /= Hunger.STARVING/5;
@@ -382,7 +398,7 @@ public class HornOfPlenty extends Artifact {
 
 					updateQuickslot();
 
-					if (charge == chargeCap){
+					if (charge == cap()){
 						GLog.p( Messages.get(HornOfPlenty.class, "full") );
 						partialCharge = 0;
 					}

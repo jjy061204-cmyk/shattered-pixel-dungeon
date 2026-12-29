@@ -169,11 +169,16 @@ public class UnstableSpellbook extends Artifact {
 		readRandom(hero);
 	}
 
+	//유물 개방 동안에는 절반의 확률로 충전을 쓰지 않음
+	private void useCharge(){
+		if (Random.Float() >= CollectorBonus.surge() - 1f) charge--;
+	}
+
 	private void readMargin(Hero hero){
 		Scroll scroll = margin == null ? null : Reflection.newInstance(margin);
-		margin = null;
+		if (Random.Float() >= CollectorBonus.grace( this ) - 1f) margin = null;   //도금·개방: 여백의 글자가 남을 수 있음
 		if (scroll == null || charge <= 0) return;
-		charge--;
+		useCharge();
 		scroll.anonymize();
 		scroll.talentChance = 0;
 		curItem = scroll;
@@ -185,7 +190,7 @@ public class UnstableSpellbook extends Artifact {
 	}
 
 	private void readRandom(Hero hero){
-		charge--;
+		useCharge();
 
 		Scroll scroll;
 		do {
@@ -221,7 +226,7 @@ public class UnstableSpellbook extends Artifact {
 					if (index == 1){
 						Scroll scroll = Reflection.newInstance(ExoticScroll.regToExo.get(fScroll.getClass()));
 						curItem = scroll;
-						charge--;
+						useCharge();
 						scroll.anonymize();
 						scroll.talentChance = 0;
 						checkForArtifactProc(curUser, scroll);
@@ -309,13 +314,13 @@ public class UnstableSpellbook extends Artifact {
 	
 	@Override
 	public void charge(Hero target, float amount) {
-		if (charge < chargeCap && !cursed && target.buff(MagicImmune.class) == null){
+		if (charge < cap() && !cursed && target.buff(MagicImmune.class) == null){
 			partialCharge += 0.1f*amount;
 			while (partialCharge >= 1){
 				partialCharge--;
 				charge++;
 			}
-			if (charge >= chargeCap){
+			if (charge >= cap()){
 				partialCharge = 0;
 			}
 			updateQuickslot();
@@ -400,20 +405,20 @@ public class UnstableSpellbook extends Artifact {
 	public class bookRecharge extends ArtifactBuff{
 		@Override
 		public boolean act() {
-			if (charge < chargeCap
+			if (charge < cap()
 					&& !cursed
 					&& target.buff(MagicImmune.class) == null
 					&& Regeneration.regenOn()) {
 				//120 turns to charge at full, 80 turns to charge at 0/8
-				float chargeGain = 1 / (120f - (chargeCap - charge)*5f);
-				chargeGain *= RingOfEnergy.artifactChargeMultiplier(target);
+				float chargeGain = 1 / (120f - (cap() - charge)*5f);
+				chargeGain *= rate( target );
 				partialCharge += chargeGain;
 
 				while (partialCharge >= 1) {
 					partialCharge --;
 					charge ++;
 
-					if (charge == chargeCap){
+					if (charge == cap()){
 						partialCharge = 0;
 					}
 				}

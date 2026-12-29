@@ -61,6 +61,70 @@ public class Artifact extends KindofMisc {
 	//used by some artifacts to keep track of duration of effects or cooldowns to use.
 	protected int cooldown = 0;
 
+	// ───── 모드: 액체 황금으로 도금한 유물 (12-30, 사용자 요청) ─────
+	// 최대 충전량 +50%, 충전 속도 +20%, 유물수집가의 고유 능력 강화 (CollectorBonus.grace).
+	// chargeCap은 도금하지 않은 값 그대로이고, 채울 수 있는 만큼을 물을 때는 cap(), 충전 속도는 rate()를 쓸 것
+	public static final float GILD_CAP = 1.5f, GILD_RATE = 1.2f;
+	public static final String AC_UNGILD = "UNGILD";
+
+	protected LiquidGold gold = null;
+
+	public boolean gilded(){ return gold != null; }
+
+	protected int cap(){ return gilded() ? Math.round( chargeCap * GILD_CAP ) : chargeCap; }
+
+	//자연 충전 속도 (에너지의 반지까지 셈)
+	public float rate( Char target ){
+		return com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfEnergy.artifactChargeMultiplier( target ) * (gilded() ? GILD_RATE : 1f);
+	}
+
+	//유물이 폭주를 시작하기 직전 (RelicRage): 불러낸 것을 거두고 담긴 것을 돌려줌
+	public void beforeRage( Hero hero ){}
+
+	public void gild( LiquidGold g ){
+		gold = g;
+		updateQuickslot();
+	}
+
+	//도금을 벗겨 냄. 돌려줌: 벗겨 낸 액체 황금 (없으면 null)
+	public LiquidGold ungild(){
+		LiquidGold g = gold;
+		gold = null;
+		if (g != null && chargeCap > 0 && charge > chargeCap) charge = chargeCap;
+		updateQuickslot();
+		return g;
+	}
+
+	//유물이 없어지거나 다른 것으로 바뀔 때: 액체 황금은 영웅에게 돌아옴
+	public void rescueGold(){
+		LiquidGold g = ungild();
+		if (g != null) g.giveBack( Dungeon.hero );
+	}
+
+	@Override
+	public int image(){ return gilt( super.image() ); }
+
+	//도금한 유물의 그림 (sprites/items_gilt.png)
+	protected int gilt( int look ){ return gilded() ? com.shatteredpixel.shatteredpixeldungeon.sprites.GiltSheet.of( look ) : look; }
+
+	@Override
+	public java.util.ArrayList<String> actions( Hero hero ){
+		java.util.ArrayList<String> actions = super.actions( hero );
+		if (gilded()) actions.add( AC_UNGILD );
+		return actions;
+	}
+
+	@Override
+	public String actionName( String action, Hero hero ){
+		return action.equals( AC_UNGILD ) ? Messages.get( LiquidGold.class, "ac_ungild" ) : super.actionName( action, hero );
+	}
+
+	@Override
+	public void execute( Hero hero, String action ){
+		super.execute( hero, action );
+		if (action.equals( AC_UNGILD ) && gilded() && hero.ready) LiquidGold.peel( hero, this );
+	}
+
 	@Override
 	public boolean doEquip( final Hero hero ) {
 
@@ -176,7 +240,9 @@ public class Artifact extends KindofMisc {
 		//모드: 유물수집가의 고유 효과 안내
 		String bonus = com.shatteredpixel.shatteredpixeldungeon.actors.hero.CollectorBonus.info( Dungeon.hero, this );
 		String base = baseInfo();
-		return bonus == null ? base : base + "\n\n" + bonus;
+		if (bonus != null) base += "\n\n" + bonus;
+		if (gilded()) base += "\n\n" + LiquidGold.note( this );
+		return base;
 	}
 
 	private String baseInfo() {
@@ -210,7 +276,7 @@ public class Artifact extends KindofMisc {
 
 		//display as #/#
 		if (chargeCap > 0)
-			return Messages.format( "%d/%d", charge, chargeCap );
+			return Messages.format( "%d/%d", charge, cap() );
 
 		//if there's no cap -
 		//- but there is charge anyway, display that charge
@@ -271,6 +337,11 @@ public class Artifact extends KindofMisc {
 			return false;
 		}
 
+		//모드: 자연 충전 속도와 유물 개방을 함께 셈 (피의 성배의 회복)
+		public float healRate() {
+			return Artifact.this.rate( target ) * com.shatteredpixel.shatteredpixeldungeon.actors.hero.CollectorBonus.surge();
+		}
+
 		public int itemLevel() {
 			return level();
 		}
@@ -280,7 +351,7 @@ public class Artifact extends KindofMisc {
 		}
 
 		public void charge(Hero target, float amount){
-			Artifact.this.charge(target, amount);
+			Artifact.this.charge(target, gilded() ? amount * GILD_RATE : amount);   //모드: 도금한 유물은 더 빨리 찬다
 		}
 
 	}
@@ -288,6 +359,7 @@ public class Artifact extends KindofMisc {
 	private static final String EXP = "exp";
 	private static final String CHARGE = "charge";
 	private static final String PARTIALCHARGE = "partialcharge";
+	private static final String GOLD = "liquid_gold";
 
 	@Override
 	public void storeInBundle( Bundle bundle ) {
@@ -295,13 +367,15 @@ public class Artifact extends KindofMisc {
 		bundle.put( EXP , exp );
 		bundle.put( CHARGE , charge );
 		bundle.put( PARTIALCHARGE , partialCharge );
+		if (gold != null) bundle.put( GOLD, gold );
 	}
 
 	@Override
 	public void restoreFromBundle( Bundle bundle ) {
 		super.restoreFromBundle(bundle);
 		exp = bundle.getInt( EXP );
-		if (chargeCap > 0)  charge = Math.min( chargeCap, bundle.getInt( CHARGE ));
+		gold = bundle.contains( GOLD ) ? (LiquidGold) bundle.get( GOLD ) : null;
+		if (chargeCap > 0)  charge = Math.min( cap(), bundle.getInt( CHARGE ));
 		else                charge = bundle.getInt( CHARGE );
 		partialCharge = bundle.getFloat( PARTIALCHARGE );
 	}

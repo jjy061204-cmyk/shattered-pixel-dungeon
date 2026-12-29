@@ -282,6 +282,7 @@ public enum Catalog {
 
 		ARTIFACTS.addItems(Generator.Category.ARTIFACT.classes);
 		ARTIFACTS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.artifacts.DemonContract.class);   //모드: 뒤집힌 던전 전용
+		ARTIFACTS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.artifacts.LiquidGold.class);     //모드: 유물수집가 전용
 
 		TRINKETS.addItems(Generator.Category.TRINKET.classes);
 

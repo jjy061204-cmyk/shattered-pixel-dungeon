@@ -274,16 +274,16 @@ public class LloydsBeacon extends Artifact {
 	
 	@Override
 	public void charge(Hero target, float amount) {
-		if (charge < chargeCap){
+		if (charge < cap()){
 			partialCharge += 0.25f*amount;
 			while (partialCharge >= 1){
 				partialCharge--;
 				charge++;
 
 			}
-			if (charge >= chargeCap){
+			if (charge >= cap()){
 				partialCharge = 0;
-				charge = chargeCap;
+				charge = cap();
 			}
 			updateQuickslot();
 		}
@@ -316,14 +316,14 @@ public class LloydsBeacon extends Artifact {
 	public class beaconRecharge extends ArtifactBuff{
 		@Override
 		public boolean act() {
-			if (charge < chargeCap && !cursed && Regeneration.regenOn()) {
-				partialCharge += 1 / (100f - (chargeCap - charge)*10f);
+			if (charge < cap() && !cursed && Regeneration.regenOn()) {
+				partialCharge += 1 / (100f - (cap() - charge)*10f);
 
 				while (partialCharge >= 1) {
 					partialCharge --;
 					charge ++;
 
-					if (charge == chargeCap){
+					if (charge == cap()){
 						partialCharge = 0;
 					}
 				}

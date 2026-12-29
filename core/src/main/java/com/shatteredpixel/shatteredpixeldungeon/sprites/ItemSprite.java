@@ -273,6 +273,15 @@ public class ItemSprite extends MovieClip {
 			perspectiveRaise = 5 / 16f;
 			return;
 		}
+		if (GiltSheet.has( image )){
+			//모드: 액체 황금으로 도금한 유물 (원래 그림과 같은 크기)
+			texture = TextureCache.get( Assets.Sprites.ITEMS_GILT );
+			hdAnim = -1;
+			int x = GiltSheet.x( image ), y = GiltSheet.y( image ), w = Math.round( ItemSpriteSheet.film.width( GiltSheet.plain( image ) ) ), h = Math.round( ItemSpriteSheet.film.height( GiltSheet.plain( image ) ) );
+			frame( x, y, w, h );
+			perspectiveRaise = (h < 8 ? 5 + 8 - h : 5) / 16f;
+			return;
+		}
 		if (ItemSpriteSheet.Craft.has( image )){
 			//모드: 막대 장인이 조립한 마법 막대와 그 부품
 			texture = TextureCache.get( Assets.Sprites.ITEMS_CRAFT );

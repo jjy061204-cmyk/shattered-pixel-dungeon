@@ -187,6 +187,7 @@ public class ScrollOfTransmutation extends InventoryScroll {
 		} else if (item instanceof Runestone) {
 			return changeStone((Runestone) item);
 		} else if (item instanceof Artifact) {
+			((Artifact) item).rescueGold();   //모드: 도금은 벗겨져 돌아옴
 			Artifact a = changeArtifact( (Artifact)item );
 			if (a == null){
 				//if no artifacts are left, generate a random ring with shared ID/curse state

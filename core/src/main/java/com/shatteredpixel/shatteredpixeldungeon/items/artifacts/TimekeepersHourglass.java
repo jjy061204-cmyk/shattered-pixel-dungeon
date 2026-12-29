@@ -223,13 +223,13 @@ public class TimekeepersHourglass extends Artifact {
 	
 	@Override
 	public void charge(Hero target, float amount) {
-		if (charge < chargeCap && !cursed && target.buff(MagicImmune.class) == null){
+		if (charge < cap() && !cursed && target.buff(MagicImmune.class) == null){
 			partialCharge += 0.25f*amount;
 			while (partialCharge >= 1){
 				partialCharge--;
 				charge++;
 			}
-			if (charge >= chargeCap){
+			if (charge >= cap()){
 				partialCharge = 0;
 			}
 			updateQuickslot();
@@ -297,20 +297,20 @@ public class TimekeepersHourglass extends Artifact {
 		@Override
 		public boolean act() {
 
-			if (charge < chargeCap
+			if (charge < cap()
 					&& !cursed
 					&& target.buff(MagicImmune.class) == null
 					&& Regeneration.regenOn()) {
 				//90 turns to charge at full, 60 turns to charge at 0/10
-				float chargeGain = 1 / (90f - (chargeCap - charge)*3f);
-				chargeGain *= RingOfEnergy.artifactChargeMultiplier(target);
+				float chargeGain = 1 / (90f - (cap() - charge)*3f);
+				chargeGain *= rate( target );
 				partialCharge += chargeGain;
 
 				while (partialCharge >= 1) {
 					partialCharge --;
 					charge ++;
 
-					if (charge == chargeCap){
+					if (charge == cap()){
 						partialCharge = 0;
 					}
 				}
@@ -341,7 +341,7 @@ public class TimekeepersHourglass extends Artifact {
 
 				int usedCharge = Math.min(charge, 2);
 				//buffs always act last, so the stasis buff should end a turn early.
-				spend(5*usedCharge);
+				spend(5*usedCharge*CollectorBonus.surge());
 
 				//shouldn't punish the player for going into stasis frequently
 				Hunger hunger = Buff.affect(target, Hunger.class);
@@ -407,7 +407,7 @@ public class TimekeepersHourglass extends Artifact {
 
 			//use 1/1,000 to account for rounding errors
 			while (turnsToCost < -0.001f){
-				turnsToCost += 2f;
+				turnsToCost += 2f * CollectorBonus.surge();   //모드: 유물 개방 동안 3턴
 				charge --;
 			}
 

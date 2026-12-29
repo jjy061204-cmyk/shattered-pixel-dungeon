@@ -24,7 +24,7 @@ public class SwallowFX extends Image {
 	//gulped: 다 삼킨 순간 (그림을 보여 줄 수 없으면 곧바로)
 	public static void show( CharSprite prey, CharSprite eater, Callback gulped ){
 		if (prey == null || !prey.visible || prey.parent == null){
-			gulped.call();
+			if (gulped != null) gulped.call();
 			return;
 		}
 		SwallowFX fx = new SwallowFX( prey, eater );
@@ -63,7 +63,7 @@ public class SwallowFX extends Image {
 		if (time >= PULL){
 			if (eater.parent != null) eater.emitter().burst( Speck.factory( Speck.STEAM ), 3 );
 			killAndErase();
-			gulped.call();
+			if (gulped != null) gulped.call();
 			return;
 		}
 		put( time / PULL );

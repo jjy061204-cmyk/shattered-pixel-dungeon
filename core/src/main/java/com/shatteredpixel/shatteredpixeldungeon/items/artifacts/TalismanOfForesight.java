@@ -101,14 +101,14 @@ public class TalismanOfForesight extends Artifact {
 	@Override
 	public void charge(Hero target, float amount) {
 		if (cursed || target.buff(MagicImmune.class) != null) return;
-		if (charge < chargeCap){
+		if (charge < cap()){
 			partialCharge += 2*amount;
 			while (partialCharge >= 1f){
 				charge++;
 				partialCharge--;
 			}
-			if (charge >= chargeCap) {
-				charge = chargeCap;
+			if (charge >= cap()) {
+				charge = cap();
 				partialCharge = 0;
 				GLog.p( Messages.get(TalismanOfForesight.class, "full_charge") );
 			}
@@ -133,7 +133,7 @@ public class TalismanOfForesight extends Artifact {
 	}
 
 	private float maxDist(){
-		return Math.min(5 + 2*level(), (charge-3)/1.08f);
+		return Math.min((5 + 2*level()) * com.shatteredpixel.shatteredpixeldungeon.actors.hero.CollectorBonus.surge(), (charge-3)/1.08f);
 	}
 
 	public CellSelector.Listener scry = new CellSelector.Listener(){
@@ -191,7 +191,7 @@ public class TalismanOfForesight extends Artifact {
 					if (ch != null
 							&& (ch.alignment != Char.Alignment.NEUTRAL || ch instanceof Mimic)
 							&& ch.alignment != curUser.alignment){
-						Buff.append(curUser, CharAwareness.class, 5 + 2*level()).charID = ch.id();
+						Buff.append(curUser, CharAwareness.class, (5 + 2*level()) * com.shatteredpixel.shatteredpixeldungeon.actors.hero.CollectorBonus.surge()).charID = ch.id();
 
 						artifactProc(ch, visiblyUpgraded(), (int)(3 + dist*1.08f));
 
@@ -202,7 +202,7 @@ public class TalismanOfForesight extends Artifact {
 
 					Heap h = Dungeon.level.heaps.get(cell);
 					if (h != null){
-						Buff.append(curUser, HeapAwareness.class, 5 + 2*level()).pos = h.pos;
+						Buff.append(curUser, HeapAwareness.class, (5 + 2*level()) * com.shatteredpixel.shatteredpixeldungeon.actors.hero.CollectorBonus.surge()).pos = h.pos;
 
 						if (!h.seen){
 							earnedExp += 10;
@@ -277,19 +277,19 @@ public class TalismanOfForesight extends Artifact {
 
 			checkAwareness();
 
-			if (charge < chargeCap
+			if (charge < cap()
 					&& !cursed
 					&& target.buff(MagicImmune.class) == null
 					&& Regeneration.regenOn()) {
 				//fully charges in 2000 turns at +0, scaling to 1000 turns at +10.
 				float chargeGain = (0.05f+(level()*0.005f));
-				chargeGain *= RingOfEnergy.artifactChargeMultiplier(target);
+				chargeGain *= rate( target );
 				partialCharge += chargeGain;
 
 				while (partialCharge >= 1){
 					partialCharge--;
 					charge++;
-					if (charge >= chargeCap) {
+					if (charge >= cap()) {
 						partialCharge = 0;
 						GLog.p(Messages.get(TalismanOfForesight.class, "full_charge"));
 					}
@@ -354,7 +354,7 @@ public class TalismanOfForesight extends Artifact {
 
 		public void charge(int boost){
 			if (!cursed && target.buff(MagicImmune.class) == null) {
-				charge = Math.min((charge + boost), chargeCap);
+				charge = Math.min((charge + boost), cap());
 				updateQuickslot();
 			}
 		}

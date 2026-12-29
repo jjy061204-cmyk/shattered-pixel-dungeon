@@ -11,6 +11,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.actors.hero;
 
+import com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.collector.RelicUnleash;
 import com.shatteredpixel.shatteredpixeldungeon.effects.GuideWisp;
 import com.shatteredpixel.shatteredpixeldungeon.items.artifacts.GuidingLantern;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
@@ -36,6 +37,7 @@ import com.shatteredpixel.shatteredpixeldungeon.items.artifacts.Artifact;
 import com.shatteredpixel.shatteredpixeldungeon.items.artifacts.ChaliceOfBlood;
 import com.shatteredpixel.shatteredpixeldungeon.items.artifacts.CloakOfShadows;
 import com.shatteredpixel.shatteredpixeldungeon.items.artifacts.EtherealChains;
+import com.shatteredpixel.shatteredpixeldungeon.items.artifacts.MasterThievesArmband;
 import com.shatteredpixel.shatteredpixeldungeon.items.artifacts.SandalsOfNature;
 import com.shatteredpixel.shatteredpixeldungeon.items.artifacts.TalismanOfForesight;
 import com.shatteredpixel.shatteredpixeldungeon.items.artifacts.UnstableSpellbook;
@@ -77,6 +79,20 @@ public class CollectorBonus {
 		return a != null && a.isEquipped( hero ) && !a.cursed && hero.buff( MagicImmune.class ) == null;
 	}
 
+	//유물 본래의 효과에 곱하는 것: 유물 개방 동안 1.5
+	public static float surge(){
+		return RelicUnleash.open( Dungeon.hero ) ? 1f + RelicUnleash.POWER : 1f;
+	}
+
+	//고유 능력에 곱하는 것: 도금하면 +50%, 유물 개방 동안 +50% (1 / 1.5 / 2)
+	public static float grace( Artifact a ){
+		return (a != null && a.gilded() ? 1.5f : 1f) + (RelicUnleash.open( Dungeon.hero ) ? RelicUnleash.POWER : 0f);
+	}
+
+	public static float grace( Hero hero, Class<? extends Artifact> cls ){
+		return grace( hero == null ? null : hero.belongings.getItem( cls ) );
+	}
+
 	//예전 저장에 남아 있을 수 있는 옛 효과 (이제 아무 일도 하지 않음)
 	public static class ChainStrikeTracker extends FlavourBuff {}
 	public static class ForesightDodge extends FlavourBuff {}
@@ -84,6 +100,7 @@ public class CollectorBonus {
 
 	//유물을 사용한 순간 (Talent.onArtifactUsed와 같은 자리에서 불림)
 	public static void onUse( Hero hero, Class<? extends Artifact> cls ){
+		RelicUnleash.onUse( hero );
 		//공명술사: 유물을 쓸 때마다 공명이 쌓임 (다른 유물을 번갈아 쓰면 더 많이)
 		if (hero.subClass == HeroSubClass.CHANNELER){
 			Buff.affect( hero, Talent.RelicResonance.class ).gain( hero, cls );
@@ -114,6 +131,18 @@ public class CollectorBonus {
 		if (item.doPickUp( hero, cell )){
 			heap.pickUp();
 			GLog.i( text( "shadow_hand", item.name() ) );
+			//도금·개방: 그 둘레 1/2칸에 떨어진 것까지 한꺼번에
+			int reach = Math.round( 2 * (grace( hero, MasterThievesArmband.class ) - 1f) );
+			if (reach > 0) for (Heap h : Dungeon.level.heaps.valueList().toArray( new Heap[0] )){
+				if (h.pos == cell || Dungeon.level.distance( h.pos, cell ) > reach || !canGrab( hero, h.pos )) continue;
+				Item more = h.peek();
+				CellEmitter.get( h.pos ).burst( ShadowParticle.UP, 6 );
+				if (more.doPickUp( hero, h.pos )){
+					hero.spend( -more.pickupDelay() );   //한 번에 집은 것으로 침
+					h.pickUp();
+					GLog.i( text( "shadow_hand", more.name() ) );
+				}
+			}
 			return true;
 		}
 		GLog.n( Messages.capitalize( Messages.get( hero, "you_cant_have", item.name() ) ) );
@@ -164,7 +193,8 @@ public class CollectorBonus {
 			}
 		}
 		Random.shuffle( cells );
-		for (int i = 0; i < 3 && i < cells.size(); i++){
+		int many = Math.round( 3 * grace( hero, SandalsOfNature.class ) );
+		for (int i = 0; i < many && i < cells.size(); i++){
 			int c = cells.get( i );
 			Level.set( c, Terrain.HIGH_GRASS );
 			GameScene.updateMap( c );
@@ -179,6 +209,11 @@ public class CollectorBonus {
 	public static ArrayList<Foretold> foresee( Hero hero ){
 		if (!active( hero, TalismanOfForesight.class ) || !hero.isAlive()) return null;
 		return Foretold.look( hero );
+	}
+
+	//도금·유물 개방: 미리 본 공격을 25%/50% 더 잘 피함 (Char.rollHit — 미리 볼 때도 같은 값을 써서 표식과 어긋나지 않음)
+	public static float foresightEvasion( Hero hero ){
+		return active( hero, TalismanOfForesight.class ) ? 1f + (grace( hero, TalismanOfForesight.class ) - 1f) / 2f : 1f;
 	}
 
 	// ───────────────────────── 피의 성배: 생명의 저울 ─────────────────────────
@@ -246,7 +281,7 @@ public class CollectorBonus {
 		ArrayList<Integer> seen = new ArrayList<>();
 		int fresh = 0;
 		for (int c : path){
-			if (fresh >= GUIDE_TILES) break;
+			if (fresh >= GUIDE_TILES * grace( hero, GuidingLantern.class )) break;
 			if (!known( c )) fresh++;
 			seen.add( c );
 			for (int n : PathFinder.NEIGHBOURS9){

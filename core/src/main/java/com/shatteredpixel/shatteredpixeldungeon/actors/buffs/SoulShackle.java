@@ -34,8 +34,9 @@ public class SoulShackle extends FlavourBuff {
 	private int other = 0;
 
 	public static void join( Char a, Char b ){
-		Buff.prolong( a, SoulShackle.class, DURATION ).other = b.id();
-		Buff.prolong( b, SoulShackle.class, DURATION ).other = a.id();
+		float g = com.shatteredpixel.shatteredpixeldungeon.actors.hero.CollectorBonus.grace( com.shatteredpixel.shatteredpixeldungeon.Dungeon.hero, com.shatteredpixel.shatteredpixeldungeon.items.artifacts.EtherealChains.class );
+		Buff.prolong( a, SoulShackle.class, DURATION * g ).other = b.id();
+		Buff.prolong( b, SoulShackle.class, DURATION * g ).other = a.id();
 	}
 
 	private static boolean passing = false;
