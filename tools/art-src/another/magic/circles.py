@@ -70,7 +70,9 @@ def motif(c, s, r, g, b, t):
         drawn(c, ngon(4, r), .9, b * .7, g); drawn(c, ngon(4, r * .72, -math.pi / 4), .7, b * .45, g)
         for sg in (1, -1):
             a = -math.pi / 2 + sg * .72; T = lambda u, v: (u * math.cos(a) - v * math.sin(a), u * math.sin(a) + v * math.cos(a)); L = r * .74 * g; c.poly([T(L, 0), T(L * .8, 1.9), T(-r * .34, 1.9), T(-r * .34, -1.9), T(L * .8, -1.9)], b * .85); c.line([T(-r * .36, -4.4), T(-r * .36, 4.4)], 1.1, b); c.line([T(-r * .36, 0), T(-r * .6, 0)], 1.1, b * .8)
-DIR = dict(luna=.5, sol=.9, battle=-1., arcane=1, fire=1, ice=.5, storm=-1.6, earth=.35, steel=.8, wind=-2., star=.6, eclipse=-.8, water=1.2); NUM = dict(luna=12, sol=12, battle=16, arcane=16, fire=15, ice=18, storm=14, earth=16, steel=16, wind=12, star=16, eclipse=12, water=14)
+    elif s == 'grand':                                                    # 열한 꼭짓점의 별과 다섯 갈래 별, 테두리를 도는 구슬
+        drawn(c, ngon(5, r * .84, t * 2, 2), .9, b * .85, g); c.ring(r * .84, .6, b * .45 * g); c.ring(r * .34, .8, b * .6 * g); c.spark(0, 0, r * .46 * g, b, -t * 2, .13); [c.disc(*pol(r, j * TAU / 11 - math.pi / 2), 1.7 * clamp(g * 11 - j), b) for j in range(11)]
+DIR = dict(grand=1.3, luna=.5, sol=.9, battle=-1., arcane=1, fire=1, ice=.5, storm=-1.6, earth=.35, steel=.8, wind=-2., star=.6, eclipse=-.8, water=1.2); NUM = dict(grand=22, luna=12, sol=12, battle=16, arcane=16, fire=15, ice=18, storm=14, earth=16, steel=16, wind=12, star=16, eclipse=12, water=14)
 def circle(c, s, R, t, b=1., still=False, seed=0):
     """t 0~1: 그어짐 .38 → 머묾 → .62부터 흩어짐. still이면 흩어지지 않음(자리에 남는 마법)"""
     g = 1 if still else ease(t / .38, 1.6); f = 1 if still else 1 - clamp((t - .62) / .38); B = b * f ** .65; R = R * (1 + .07 * (1 - f)); w = DIR[s] * t * 1.1; band = 9. if R > 30 else 6.5; n = (NUM[s] - 4 if R < 60 else NUM[s] + 6) if R > 30 else 8; r1 = R - band

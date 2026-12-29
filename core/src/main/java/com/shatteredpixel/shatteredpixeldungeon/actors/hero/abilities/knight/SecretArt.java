@@ -29,6 +29,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.hero.sword.SwordStyle;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
 import com.shatteredpixel.shatteredpixeldungeon.effects.FloatingText;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Pushing;
+import com.shatteredpixel.shatteredpixeldungeon.effects.SaintFX;
 import com.shatteredpixel.shatteredpixeldungeon.effects.SwordStyleFX;
 import com.shatteredpixel.shatteredpixeldungeon.effects.TwinDragons;
 import com.shatteredpixel.shatteredpixeldungeon.items.armor.ClassArmor;
@@ -58,13 +59,13 @@ public class SecretArt extends ArmorAbility {
 		baseChargeUse = 50f;
 	}
 
-	public static final float CHARGE = 1.8f, NEEDLE = 0.5f, MOONLESS = 1.3f, JUDGE = 1.6f, GRUDGE = 0.3f, WHEEL = 0.6f, FALL = 1.9f, FALL_FAR = 0.9f;
-	public static final int CHARGE_RANGE = 5, NEEDLES = 9, NEEDLE_RANGE = 5, MOON_RANGE = 4, JUDGE_RANGE = 3, WHEEL_TURNS = 5, WHEEL_RANGE = 2, FALL_RANGE = 5;
+	public static final float CHARGE = 1.8f, NEEDLE = 0.5f, MOONLESS = 1.3f, JUDGE = 1.6f, GRUDGE = 0.3f, WHEEL = 0.6f, FALL = 1.9f, FALL_FAR = 0.9f, HEAVEN = 2.2f, HEAVEN_SIDE = 1.5f;
+	public static final int CHARGE_RANGE = 5, NEEDLES = 9, NEEDLE_RANGE = 5, MOON_RANGE = 4, JUDGE_RANGE = 3, WHEEL_TURNS = 5, WHEEL_RANGE = 2, FALL_RANGE = 5, HEAVEN_RANGE = 7;
 
 	private static SwordStyle style(){ return SwordStyle.of( Dungeon.hero ); }
 
 	//앞을 고르는 오의만
-	private static boolean picks( SwordStyle s ){ return s == SwordStyle.NORTH || s == SwordStyle.EAST || s == SwordStyle.HEAVY; }
+	private static boolean picks( SwordStyle s ){ return s == SwordStyle.NORTH || s == SwordStyle.EAST || s == SwordStyle.HEAVY || s == SwordStyle.SAINT; }
 
 	@Override
 	public String targetingPrompt(){ return picks( style() ) ? Messages.get( this, "prompt", title( style() ) ) : null; }
@@ -93,6 +94,7 @@ public class SecretArt extends ArmorAbility {
 			case ROYAL: done = judge( k ); break;
 			case TWIN:  done = wheel( k ); break;
 			case HEAVY: done = fall( k, target ); break;
+			case SAINT: done = heaven( k, target ); break;
 		}
 		if (!done) return;
 		armor.charge -= chargeUse( hero );
@@ -358,6 +360,56 @@ public class SecretArt extends ArmorAbility {
 		return true;
 	}
 
+	//검성 일검개천: 하늘까지 닿는 빛의 검을 내리그어 앞으로 곧게 갈라 버림. 가운데 줄은 크게, 그 양옆은 조금 덜
+	private boolean heaven( final Strike k, int target ){
+		final Hero hero = k.hero;
+		Ballistica b = new Ballistica( hero.pos, target, Ballistica.WONT_STOP );
+		final ArrayList<Integer> lane = new ArrayList<>();
+		for (int i = 1; i < b.path.size() && i <= HEAVEN_RANGE && !Dungeon.level.solid[b.path.get( i )]; i++) lane.add( b.path.get( i ) );
+		if (lane.isEmpty()) return warn( "no_room" );
+		//가운데 줄의 칸마다 가장 가까운 칸을 적어 둠 (그 칸이 갈라질 때 함께 맞음)
+		final ArrayList<Char> cut = new ArrayList<>();
+		final ArrayList<Integer> when = new ArrayList<>();
+		for (Mob m : Dungeon.level.mobs.toArray( new Mob[0] )){
+			if (!Char.foeTarget( m ) || hero.isCharmedBy( m )) continue;
+			int best = -1;
+			for (int i = 0; i < lane.size(); i++) if (Dungeon.level.distance( lane.get( i ), m.pos ) <= 1
+					&& (best == -1 || Dungeon.level.trueDistance( lane.get( i ), m.pos ) < Dungeon.level.trueDistance( lane.get( best ), m.pos ))) best = i;
+			if (best == -1) continue;
+			cut.add( m );
+			when.add( best );
+		}
+		hero.busy();
+		hero.sprite.turnTo( hero.pos, target );
+		hero.sprite.operate( hero.pos );
+		Sample.INSTANCE.play( Assets.Sounds.CHARGEUP, 1f, 0.7f );
+		SaintFX.heaven( hero, lane );
+		hero.sprite.parent.add( new Delayer( SaintFX.HEAVEN ){
+			@Override
+			protected void onComplete(){
+				super.onComplete();
+				hero.sprite.swing( lane.get( 0 ) );
+				PixelScene.shake( 5, 0.7f );
+				Sample.INSTANCE.play( Assets.Sounds.HIT_SLASH, 1f, 0.6f );
+				Sample.INSTANCE.play( Assets.Sounds.BLAST, 0.8f, 1.2f );
+			}
+		} );
+		for (int i = 0; i < lane.size(); i++){
+			final int step = i;
+			hero.sprite.parent.add( new Delayer( SaintFX.HEAVEN + SaintFX.PILLAR * (i + 1) ){
+				@Override
+				protected void onComplete(){
+					super.onComplete();
+					for (int n = 0; n < cut.size(); n++) if (when.get( n ) == step) k.hit( cut.get( n ), lane.contains( cut.get( n ).pos ) ? HEAVEN : HEAVEN_SIDE );
+					if (step < lane.size() - 1) return;
+					hero.sprite.idle();
+					k.end();
+				}
+			} );
+		}
+		return true;
+	}
+
 	@Override public int icon(){ return HeroIcon.SECRET_ART; }
 
 	@Override
@@ -382,6 +434,7 @@ public class SecretArt extends ArmorAbility {
 			case EAST:  return Messages.get( SecretArt.class, key, MOON_RANGE, Math.round( MOONLESS * p ) );
 			case ROYAL: return Messages.get( SecretArt.class, key, JUDGE_RANGE, Math.round( JUDGE * p ), Math.round( GRUDGE * p ), 8 + hero.lvl );
 			case TWIN:  return Messages.get( SecretArt.class, key, WHEEL_TURNS, WHEEL_RANGE, Math.round( WHEEL * p ) );
+			case SAINT: return Messages.get( SecretArt.class, key, HEAVEN_RANGE, Math.round( HEAVEN * p ), Math.round( HEAVEN_SIDE * p ) );
 			case HEAVY: return Messages.get( SecretArt.class, key, FALL_RANGE, Math.round( FALL * p ), Math.round( FALL_FAR * p ) );
 		}
 	}

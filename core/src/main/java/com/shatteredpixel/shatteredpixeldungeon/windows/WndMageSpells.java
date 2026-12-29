@@ -15,6 +15,7 @@ import com.shatteredpixel.shatteredpixeldungeon.SPDSettings;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Mana;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageCast;
+import com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageGrand;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageSpell;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.School;
 import com.shatteredpixel.shatteredpixeldungeon.items.ArcaneTome;
@@ -22,6 +23,8 @@ import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite;
+import com.shatteredpixel.shatteredpixeldungeon.ui.Button;
+import com.shatteredpixel.shatteredpixeldungeon.ui.HeroIcon;
 import com.shatteredpixel.shatteredpixeldungeon.ui.IconButton;
 import com.shatteredpixel.shatteredpixeldungeon.ui.Icons;
 import com.shatteredpixel.shatteredpixeldungeon.ui.RenderedTextBlock;
@@ -87,8 +90,15 @@ public class WndMageSpells extends Window {
 		PixelScene.align( left );
 		add( left );
 
-		float y = row( MageSpell.colorless(), Messages.get( this, "colorless" ), 0x9CD8FF, gy + 15, hero, info );
 		School school = School.of( hero );
+		ArrayList<MageSpell> free = MageSpell.colorless();
+		if (school == School.GRAND) free.add( MageSpell.COLLAPSE );   //대마법사의 전용 마법은 무색 마법 옆에
+		float y = row( free, Messages.get( this, school == School.GRAND ? "colorless_grand" : "colorless" ), 0x9CD8FF, gy + 15, hero, info );
+		if (school == School.GRAND){
+			//대마법사: 학파를 골라 보는 칸 열하나 (12-29)
+			school = mana.tab();
+			y = tabs( tome, hero, info, y + 3 );
+		}
 		if (school != null){
 			ArrayList<MageSpell> low = MageSpell.ofSchool( school, false ), high = MageSpell.ofSchool( school, true );
 			if (wide){
@@ -115,6 +125,66 @@ public class WndMageSpells extends Window {
 		return tome == null ? new ItemSprite( com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet.ARCANE_TOME ) : new ItemSprite( tome );
 	}
 
+	private float tabs( final ArcaneTome tome, final Hero hero, final boolean info, float y ){
+		School[] all = School.elements();
+		int cols = wide ? 11 : 6;
+		float gap = wide ? 1 : 2, w = (int) ((WIDTH - gap * (cols - 1)) / cols), left = (int) ((WIDTH - w * cols - gap * (cols - 1)) / 2);
+		int last = all.length % cols;
+		for (int i = 0; i < all.length; i++){
+			//덜 찬 마지막 줄은 가운데로
+			float x = left + i % cols * (w + gap) + (last > 0 && i / cols == all.length / cols ? (cols - last) * (w + gap) / 2f : 0), top = y + i / cols * (18 + gap);
+			final School s = all[i];
+			Tab t = new Tab( s, hero ){
+				@Override
+				protected void onClick(){
+					if (mana.tab() == s) return;
+					mana.setTab( s );
+					GameScene.show( new WndMageSpells( tome, hero, info ) );
+					hide();
+				}
+			};
+			t.setRect( x, top, w, 18 );
+			add( t );
+		}
+		return y + (all.length + cols - 1) / cols * (18 + gap);
+	}
+
+	//학파 하나를 고르는 칸: 지금 보는 학파는 그 빛깔로 밝고, 구슬이 모인 학파에는 작은 구슬이 켜짐
+	private class Tab extends Button {
+		private final ColorBlock edge, body, orb;
+		private final HeroIcon icon;
+		private final School school;
+
+		Tab( School s, Hero hero ){
+			school = s;
+			boolean now = mana.tab() == s;
+			MageGrand.Orbs o = hero.buff( MageGrand.Orbs.class );
+			edge = new ColorBlock( 1, 1, now ? 0xFF000000 | s.color : 0xFF24386C );
+			body = new ColorBlock( 1, 1, now ? 0xFF203868 : 0xFF0C1430 );
+			icon = new HeroIcon( s.sub );
+			if (!now) icon.alpha( 0.6f );
+			orb = new ColorBlock( 3, 3, 0xFF000000 | s.color );
+			orb.visible = o != null && o.has( s );
+			add( edge ); add( body ); add( icon ); add( orb );
+		}
+
+		@Override
+		protected void layout(){
+			super.layout();
+			if (orb == null) return;
+			edge.size( width, height );         edge.x = x;     edge.y = y;
+			body.size( width - 2, height - 2 ); body.x = x + 1; body.y = y + 1;
+			icon.x = x + (width - icon.width()) / 2f;
+			icon.y = y + (height - icon.height()) / 2f;
+			PixelScene.align( icon );
+			orb.x = x + width - 4;
+			orb.y = y + 1;
+		}
+
+		@Override
+		protected String hoverText(){ return Messages.titleCase( school.sub.title() ); }
+	}
+
 	private float row( ArrayList<MageSpell> spells, String name, int color, float y, Hero hero, boolean info ){
 		float top = y + 1;
 		if (name != null){
@@ -130,12 +200,12 @@ public class WndMageSpells extends Window {
 			}
 			top = head.bottom() + 3;
 		}
-		float x = (WIDTH - spells.size() * (BTN + 6) + 6) / 2f;
+		float space = Math.min( 6, (WIDTH - spells.size() * BTN) / (float) Math.max( 1, spells.size() - 1 ) ), x = (WIDTH - spells.size() * (BTN + space) + space) / 2f;
 		for (MageSpell s : spells){
 			SpellButton b = new SpellButton( s, hero, info );
 			b.setRect( x, top, BTN, BTN );
 			add( b );
-			x += BTN + 6;
+			x += BTN + space;
 		}
 		return top + BTN + 9;
 	}

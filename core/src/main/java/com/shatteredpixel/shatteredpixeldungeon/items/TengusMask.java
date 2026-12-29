@@ -26,6 +26,7 @@ import com.shatteredpixel.shatteredpixeldungeon.Badges;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Preparation;
+import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroSubClass;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent;
@@ -118,6 +119,15 @@ public class TengusMask extends Item {
 		//모드: 사냥꾼의 영혼의 활에 새로운 힘이 깃듦 (변형은 활 아이템 창에서 고름)
 		com.shatteredpixel.shatteredpixeldungeon.items.weapon.SpiritBow.hint( curUser );
 		
+	}
+
+	//모드: 특수 전직의 자격 — 기사단장·마도사 (12-29)
+	@Override
+	public String desc(){ return super.desc() + com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Awakening.hint( Dungeon.hero ); }
+
+	@Override
+	public com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite.Glowing glowing(){
+		return com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Awakening.open( Dungeon.hero ) ? new com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite.Glowing( com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Awakening.GOLD, 0.8f ) : null;
 	}
 
 	//모드: 전직하며 받는 버프와 아이템 (테스터 리모컨의 전직 변경도 여기를 거침)

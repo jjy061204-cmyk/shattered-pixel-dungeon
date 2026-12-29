@@ -43,6 +43,9 @@ public class MageMoon {
 
 	private static final FxSheet[] LOOK = { FxSheet.M_PH0, FxSheet.M_PH1, FxSheet.M_PH2, FxSheet.M_PH3 };
 
+	//대마법사에게는 달의 위상이 없고, 만월을 시전하면 정해진 횟수만큼만 보름달이 뜸 (12-29)
+	private static boolean grand( Hero hero ){ return School.of( hero ) == School.GRAND; }
+
 	//달의 위상 (월광학파인 동안 언제나 붙어 있음)
 	public static class Phase extends Buff {
 		{
@@ -60,7 +63,7 @@ public class MageMoon {
 
 		@Override
 		public boolean act(){
-			if (School.of( (Hero) target ) != School.MOON) detach();
+			if (School.of( (Hero) target ) != School.MOON && !(grand( (Hero) target ) && hold > 0)) detach();
 			spend( TICK );
 			return true;
 		}
@@ -79,15 +82,15 @@ public class MageMoon {
 	}
 
 	public static Phase of( Hero hero ){
-		if (School.of( hero ) != School.MOON) return null;
+		if (School.of( hero ) != School.MOON) return grand( hero ) ? hero.buff( Phase.class ) : null;
 		Phase p = hero.buff( Phase.class );
 		return p != null ? p : Buff.affect( hero, Phase.class );
 	}
 
 	//지금 떠 있는 달 (월광학파가 아니면 -1)
 	public static int now( Hero hero ){
-		if (School.of( hero ) != School.MOON) return -1;
-		Phase p = hero.buff( Phase.class );
+		Phase p = hero == null ? null : hero.buff( Phase.class );
+		if (School.of( hero ) != School.MOON) return grand( hero ) && p != null && p.hold > 0 ? FULL : -1;
 		return p == null ? NEW : p.moon();
 	}
 
@@ -103,23 +106,24 @@ public class MageMoon {
 	}
 
 	static float damageMult( Hero hero, MageSpell s ){
-		Phase p = School.of( hero ) == School.MOON ? hero.buff( Phase.class ) : null;
+		Phase p = School.of( hero ) == School.MOON || grand( hero ) ? hero.buff( Phase.class ) : null;
 		return p != null && p.cast == s && p.castAt == FULL ? 1f + POWER * MagusTalents.schoolMult( hero ) : 1f;
 	}
 
 	//MageCast.begin: 달이 한 번 넘어감
 	static void onCast( Hero hero, MageSpell s ){
-		Phase p = of( hero );
+		boolean grand = grand( hero );
+		Phase p = grand && s == MageSpell.FULL_MOON ? Buff.affect( hero, Phase.class ) : of( hero );
 		if (p == null) return;
 		p.cast = s;
-		p.castAt = p.moon();
+		p.castAt = grand && p.hold <= 0 ? -1 : p.moon();
 		p.veil = p.castAt == DARK;
 		if (s == MageSpell.FULL_MOON){
 			p.hold = HOLD_SPELLS;
 			p.phase = DARK;
 		} else if (p.hold > 0) p.hold--;
 		else p.phase = (p.phase + 1) % 4;
-		if (hero.sprite != null && hero.sprite.parent != null && s != MageSpell.FULL_MOON) new SheetFX( LOOK[p.moon()] ).on( hero.sprite, 0, -hero.sprite.bodyHeight() / 2 - 10 ).show();
+		if (hero.sprite != null && hero.sprite.parent != null && s != MageSpell.FULL_MOON && !(grand && p.castAt == -1)) new SheetFX( LOOK[grand ? FULL : p.moon()] ).on( hero.sprite, 0, -hero.sprite.bodyHeight() / 2 - 10 ).show();
 		BuffIndicator.refreshHero();
 	}
 

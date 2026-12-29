@@ -6,8 +6,8 @@ import sys, os
 from PIL import Image
 from eng import *; from circles import ngon, drawn
 from gale import chip; from astral import gem; from umbra import moon as phase
-BG = dict(arcane=('1c3f86', '081026'), fire=('7a2410', '1a0606'), ice=('1f5a8c', '06142a'), storm=('6a4a10', '160e04'), earth=('5a3e22', '140c06'), steel=('46536e', '0c1018'), wind=('1e5a54', '04140f'), star=('2a358a', '06081e'), eclipse=('43206e', '0a0414'), water=('0e5478', '03121e'), luna=('2c3462', '080a1c'), sol=('8a4a10', '1c0c02'), battle=('6e1a3c', '1a040e'))
-OUT = dict(arcane='040a1c', fire='1c0402', ice='04122a', storm='1c1002', earth='120a04', steel='080c16', wind='02120e', star='04061c', eclipse='08020e', water='021018', luna='060818', sol='1c0a02', battle='16020a')
+BG = dict(grand=('5a4a78', '120a1e'), arcane=('1c3f86', '081026'), fire=('7a2410', '1a0606'), ice=('1f5a8c', '06142a'), storm=('6a4a10', '160e04'), earth=('5a3e22', '140c06'), steel=('46536e', '0c1018'), wind=('1e5a54', '04140f'), star=('2a358a', '06081e'), eclipse=('43206e', '0a0414'), water=('0e5478', '03121e'), luna=('2c3462', '080a1c'), sol=('8a4a10', '1c0c02'), battle=('6e1a3c', '1a040e'))
+OUT = dict(grand='140a22', arcane='040a1c', fire='1c0402', ice='04122a', storm='1c1002', earth='120a04', steel='080c16', wind='02120e', star='04061c', eclipse='08020e', water='021018', luna='060818', sol='1c0a02', battle='16020a')
 U = -math.pi / 2; ICON = []
 def ico(name, sch, *L): ICON.append((name, sch, L))
 def S(lad, f, k=1.): return ('s', lad, f, k)                 # 또렷한 겹 (외곽선이 붙음)
@@ -259,12 +259,15 @@ ico('RISING_BLOW', 'battle', G('battle', lambda c: (c.glow(0, 0, 31, 1, .7), [c.
 ico('MANA_MAIL', 'battle', G('battle', lambda c: (c.glow(0, 0, 31, 1, .7),), 1.6), S('battle', lambda c: (c.poly([(0, -17), (13, -11), (11, 7), (0, 18), (-11, 7), (-13, -11)], .40), c.poly([(0, -13), (9.4, -8.4), (8, 5), (0, 13), (-8, 5), (-9.4, -8.4)], .62), c.poly([(0, -13), (0, 13), (-8, 5), (-9.4, -8.4)], .82))), T_(WHT, lambda c: (c.line([(-7, -8.4), (0, -11.8), (7, -8.4)], 1.1, 1.), c.star(0, -.6, 5.4, 1., 0, 4, .4))))
 ico('METEOR_DIVE', 'battle', G('battle', lambda c: (c.glow(-3, 6, 31, 1, .7), [c.trail([(-3 + x * .5 + (19 + x * .2) * u, 5 + x * .4 - 23 * u) for u in np.linspace(0, 1, 8)], 5., .8, .85, .3) for x in (-7, 0, 7)]), 1.8), S(['3c0c20', '64183a', '96284f', 'd04878', 'f890b0', 'ffe0ea'], lambda c: (c.disc(3, -5, 3.6, .84), c.poly([(0, -3), (6, -1), (0, 9), (-5, 6)], .84), c.line([(-3, 7), (-9, 12)], 3., .76), c.line([(0, 8), (-3, 14)], 2.8, .68), c.line([(5, 0), (11, -3)], 2.4, .74))), S('battle', lambda c: [c.poly([(-6, 14), pol_(-6, 14, 13 - 3 * (j % 2), a + .1), pol_(-6, 14, 15 - 3 * (j % 2), a), pol_(-6, 14, 13 - 3 * (j % 2), a - .1)], .74) for j, a in enumerate(np.linspace(-2.9, -.2, 6))]), T_(WHT, lambda c: spk(c, ((-6, 14, 7.4),))))
 ico('MANA_FLURRY', 'battle', G('battle', lambda c: (c.glow(0, 0, 32, 1, .7), [c.trail([(x - 13 * u, y + 5 * u) for u in np.linspace(0, 1, 5)], 3., .6, .8, .3) for x, y in ((8, -9), (12, 1), (6, 10))]), 1.8), S(SKIN, lambda c: (grid_(c, 0, -18, FISTS), grid_(c, 6, -4, FISTS), grid_(c, -12, 0, FISTS))), T_(WHT, lambda c: spk(c, ((14, -14, 5), (-13, -10, 4.4), (17, 13, 3.6)))))
+# ── 대마법사: 다섯 원소가 한 점으로 모여 터짐
+def _five(c): [c.trail([pol((17.5 - 11 * u), j * TAU / 5 - math.pi / 2 + 1.25 * u) for u in np.linspace(0, 1, 8)], 1., 3.4, .5, .85) for j in range(5)]
+ico('COLLAPSE', 'grand', G('grand', lambda c: c.glow(0, 0, 31, 1, .7), 1.7), S('grand', _five), *[T_(k, lambda c, j=j: (c.disc(*pol(16.5, j * TAU / 5 - math.pi / 2), 3.7, .62), c.disc(*pol(16.5, j * TAU / 5 - math.pi / 2), 1.9, 1.05))) for j, k in enumerate(('fire', 'eclipse', 'star', 'water', 'storm'))], T_('grand', lambda c: (c.disc(0, 0, 5.6, .8), c.disc(0, 0, 3.4, 1.1), c.spark(0, 0, 12, 1.05, .2, .12))))
 # MageSpell 차례: 무색 넷 → 학파마다 처음 넷 → 학파마다 상급 넷 (위에는 학파마다 여덟씩 적어 둠)
 ICON = ICON[:4] + [ICON[4 + 8 * k + j] for k in range(8) for j in range(4)] + [ICON[4 + 8 * k + j] for k in range(8) for j in range(4, 8)] + ICON[68:]     # 수류학파부터는 표 끝에 여덟씩
 def sheet():
-    o = np.zeros((400, 200, 4), np.uint8)
+    o = np.zeros((440, 200, 4), np.uint8)
     for j, (n, s, L) in enumerate(ICON):
-        a = draw(s, L); y, x = j // 10 * 20, j % 10 * 20; o[y:y + 20, x:x + 20] = over(tile(s, j), a); o[200 + y:220 + y, x:x + 20] = a
+        a = draw(s, L); y, x = j // 10 * 20, j % 10 * 20; o[y:y + 20, x:x + 20] = over(tile(s, j), a); o[220 + y:240 + y, x:x + 20] = a
     return o
 if __name__ == '__main__':
     o = sheet(); im = Image.fromarray(o); print(len(ICON))

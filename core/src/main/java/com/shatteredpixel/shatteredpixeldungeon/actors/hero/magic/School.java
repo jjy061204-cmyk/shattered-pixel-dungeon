@@ -29,7 +29,9 @@ public enum School {
 	//12-29, 사용자 요청: 월광학파(MageMoon)·태양학파(MageSun)·배틀메이지(MageBattle)
 	MOON ( HeroSubClass.MOON_SCHOOL,   0xDCE2F8 ),
 	SUN  ( HeroSubClass.SUN_SCHOOL,    0xFFC83C ),
-	BATTLE( HeroSubClass.BATTLE_MAGE,  0xFF7CA4 );
+	BATTLE( HeroSubClass.BATTLE_MAGE,  0xFF7CA4 ),
+	//대마법사 (12-29, 사용자 요청, MageGrand): 배틀메이지를 뺀 모든 학파의 마법을 쓰는 특수 전직. 언제나 맨 끝에 둘 것 (새 학파는 이 앞에)
+	GRAND( HeroSubClass.GRAND_MAGE,    0xFFE6B0 );
 
 	public final HeroSubClass sub;
 	public final int color;
@@ -48,9 +50,26 @@ public enum School {
 		return null;
 	}
 
+	//마법서로 처음부터 고를 수 있는 학파
+	public static School[] basics(){
+		return java.util.Arrays.copyOf( values(), values().length - 1 );
+	}
+
+	//대마법사가 다루는 원소의 학파 (붙어서 싸우는 배틀메이지는 뺌)
+	public static School[] elements(){
+		return java.util.Arrays.copyOf( values(), BATTLE.ordinal() );
+	}
+
+	//이 학파의 마법을 쓸 수 있는 영웅인지
+	public boolean knownBy( Hero hero ){
+		School s = of( hero );
+		return s == this || s == GRAND && ordinal() < BATTLE.ordinal();
+	}
+
 	public static HeroSubClass[] subClasses(){
-		HeroSubClass[] all = new HeroSubClass[values().length];
-		for (int i = 0; i < all.length; i++) all[i] = values()[i].sub;
+		School[] basic = basics();
+		HeroSubClass[] all = new HeroSubClass[basic.length];
+		for (int i = 0; i < all.length; i++) all[i] = basic[i].sub;
 		return all;
 	}
 }

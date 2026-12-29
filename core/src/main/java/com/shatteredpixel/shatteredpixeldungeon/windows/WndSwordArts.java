@@ -54,7 +54,7 @@ public class WndSwordArts extends Window {
 		IconButton info = new IconButton( Icons.INFO.get() ){
 			@Override
 			protected void onClick(){
-				GameScene.show( new WndTitledMessage( new HeroIcon( sword.actionIcon() ), style.title(), sword.desc() + "\n\n" + Messages.get( WndSwordArts.class, "help" ) ) );
+				GameScene.show( new WndTitledMessage( new HeroIcon( sword.actionIcon() ), style.title(), sword.desc() + "\n\n" + Messages.get( WndSwordArts.class, sword.saint() ? "help_saint" : "help" ) ) );
 			}
 		};
 		info.setRect( WIDTH - 16, 0, 16, 16 );
@@ -62,13 +62,24 @@ public class WndSwordArts extends Window {
 
 		float y = title.bottom() + GAP;
 
-		//자세 둘: 지금 자세는 밝게
-		float w = (WIDTH - GAP) / 2f;
-		StanceButton atk = new StanceButton( false ), def = new StanceButton( true );
-		atk.setRect( 0, y, w, 18 );
-		def.setRect( w + GAP, y, w, 18 );
-		add( atk );
-		add( def );
+		//자세 둘: 지금 자세는 밝게. 검성은 자세를 나누지 않으므로 한 줄로 알려 줌
+		if (sword.saint()){
+			block( 0, y, WIDTH, 18, sword.focused() ? GOLD : EDGE );
+			block( 1, y + 1, WIDTH - 2, 16, 0xFF26406C );
+			block( 1, y + 1, WIDTH - 2, 1, 0xFF6C9CDC );
+			RenderedTextBlock one = PixelScene.renderTextBlock( Messages.get( this, sword.focused() ? "saint_ready" : "saint", sword.focusLeft() ), 6 );
+			one.hardlight( sword.focused() ? 0xFFE9A8 : 0xDCEEFF );
+			one.setPos( (WIDTH - one.width()) / 2f, y + (18 - one.height()) / 2f );
+			PixelScene.align( one );
+			add( one );
+		} else {
+			float w = (WIDTH - GAP) / 2f;
+			StanceButton atk = new StanceButton( false ), def = new StanceButton( true );
+			atk.setRect( 0, y, w, 18 );
+			def.setRect( w + GAP, y, w, 18 );
+			add( atk );
+			add( def );
+		}
 		y += 18 + GAP;
 
 		//기세: 칸 여섯
@@ -81,8 +92,8 @@ public class WndSwordArts extends Window {
 		for (int i = 0; i < Swordsmanship.MAX_MOMENTUM; i++){
 			block( px + i * (pw + 1), y + 1, pw, 6, DARK );
 			if (i < sword.momentum()){
-				block( px + i * (pw + 1) + 1, y + 2, pw - 2, 4, 0xFFC04030 );
-				block( px + i * (pw + 1) + 1, y + 2, pw - 2, 1, 0xFFF08858 );
+				block( px + i * (pw + 1) + 1, y + 2, pw - 2, 4, sword.saint() ? 0xFF5C98E0 : 0xFFC04030 );
+				block( px + i * (pw + 1) + 1, y + 2, pw - 2, 1, sword.saint() ? 0xFFDCF0FF : 0xFFF08858 );
 			}
 		}
 		y += Math.max( mt.height(), 8 ) + GAP;

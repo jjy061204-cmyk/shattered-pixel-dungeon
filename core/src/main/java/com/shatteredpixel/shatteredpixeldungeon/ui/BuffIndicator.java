@@ -145,7 +145,9 @@ public class BuffIndicator extends Component {
 	public static final int MOON_PHASE  = 121;    //모드: 월광학파의 달 (121 초승 ~ 124 그믐)
 	public static final int SUNLET      = 125;    //모드: 태양학파의 작은 태양
 	public static final int SUNSPOT     = 126;    //모드: 흑점
-	public static final int MANA_CHARGE = 127;    //모드: 배틀메이지의 실린 마력
+	//127은 '아이콘 없음'(NONE)이라 쓸 수 없음 — 그 뒤로 이어 씀 (12-29, 실린 마력이 보이지 않던 것을 고침)
+	public static final int MANA_CHARGE = 128;    //모드: 배틀메이지의 실린 마력
+	public static final int ORBS        = 129;    //모드: 대마법사의 원소 구슬
 
 	public static final int SIZE_SMALL  = 7;
 	public static final int SIZE_LARGE  = 16;

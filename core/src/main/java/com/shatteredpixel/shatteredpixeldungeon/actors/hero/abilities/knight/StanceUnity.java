@@ -70,11 +70,19 @@ public class StanceUnity extends ArmorAbility {
 	//맹공세: 공격 자세에서 방어력의 10/20/30/40%를 무시
 	public static float pierce( Hero hero ){
 		Swordsmanship s = Swordsmanship.of( hero );
-		return s == null || s.guarding() || of( hero ) == null ? 0f : 0.1f * hero.pointsInTalent( Talent.ONSLAUGHT );
+		return s == null || !s.attacking() || of( hero ) == null ? 0f : 0.1f * hero.pointsInTalent( Talent.ONSLAUGHT );
 	}
 
 	//철옹성: 방어 자세에서 튕겨 낼 때마다 최대 체력의 1/2/3/4% 회복
 	public static void onParry( Hero hero ){
+		//검성은 자세를 바꾸지 않으므로, 물 흐르듯은 튕겨 낼 때 (다섯 턴마다 바로 다시 준비하고 다음 공격이 강해짐)
+		Unity u = of( hero );
+		Swordsmanship s = Swordsmanship.of( hero );
+		if (u != null && s != null && s.saint() && u.flowRest <= 0 && hero.hasTalent( Talent.FLOWING_STANCE )){
+			u.flowRest = FLOW_REST;
+			u.surge = true;
+			s.fillFocus();
+		}
 		int p = of( hero ) == null ? 0 : hero.pointsInTalent( Talent.IRON_FORTRESS );
 		int n = Math.min( hero.HT - hero.HP, (int) Math.ceil( hero.HT * 0.01f * p ) );
 		if (n <= 0) return;

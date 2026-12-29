@@ -54,6 +54,7 @@ public class DevSubclass {
 	public static ArrayList<HeroSubClass> choices( Hero hero ){
 		ArrayList<HeroSubClass> list = new ArrayList<>();
 		for (HeroSubClass s : hero.heroClass.subClasses()) list.add( s );
+		if (com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Awakening.of( hero ) != null) list.add( com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Awakening.of( hero ) );
 		HeroSubClass now = now( hero );
 		if (now != HeroSubClass.NONE && !list.contains( now )) list.add( now );
 		list.add( HeroSubClass.NONE );
@@ -121,7 +122,8 @@ public class DevSubclass {
 		Class<?>[] marks = { Berserk.class, Combo.class, Preparation.class, Momentum.class, SnipersMark.class, MonkEnergy.class,
 				CommandOrders.class, FormQuick.class, StarEther.class, ChipBoon.class,
 				MageArts.Aura.class, MageArts.Zone.class, MageCast.StormOrb.class, MageCast.StaticVeil.class,
-				MageCast.SteelSkin.class, MageCast.BladeRing.class, MageCast.Constellation.class };
+				MageCast.SteelSkin.class, MageCast.BladeRing.class, MageCast.Constellation.class,
+				com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageGrand.Orbs.class };
 		for (Class<?> c : marks){
 			for (Buff b : new ArrayList<>( hero.buffs() )) if (c.isInstance( b )) b.detach();
 		}

@@ -183,6 +183,8 @@ public class DarkShadow extends Champion implements ChampionStrike.PhantomHost {
 		SOUTH( 0, 4 ), EAST( 0, 99 ), ROYAL( 0, 3 ), TWIN( 0, 4 ), HEAVY( 0, 5 ),
 		METEOR( 0, 99 ), FROST_NOVA( 0, 4 ), JUDGMENT( 0, 99 ), EARTHQUAKE( 0, 3 ), GREATSWORD( 0, 99 ), GUST( 0, 5 ), PENTAGRAM( 0, 99 ), SHADE_HAND( 0, 99 ), SURGE( 0, 99 ),
 		MOON_BLADE( 0, 99 ), PROMINENCE( 0, 99 ), RISING_BLOW( 0, 5 ),
+		//특수 전직 (12-29)
+		MYRIAD( 0, 99 ), COLLAPSE( 0, 99 ),
 		//갑옷 능력
 		HEROIC_LEAP( 0, 99 ), SHOCKWAVE( 0, 5 ), ENDURE( 0, 4 ), ELEMENTAL_BLAST( 0, 4 ), WILD_MAGIC( 0, 99 ), WARP_BEACON( 0, 99 ), MANA_RELEASE( 0, 99 ),
 		SMOKE_BOMB( 0, 3 ), DEATH_MARK( 0, 99 ), SHADOW_CLONE( 0, 99 ), SPECTRAL_BLADES( 0, 99 ), NATURES_POWER( 0, 99 ), SPIRIT_HAWK( 0, 99 ),
@@ -274,6 +276,8 @@ public class DarkShadow extends Champion implements ChampionStrike.PhantomHost {
 			case MOON_SCHOOL:       return Trick.MOON_BLADE;
 			case SUN_SCHOOL:        return Trick.PROMINENCE;
 			case BATTLE_MAGE:       return Trick.RISING_BLOW;
+			case SWORD_SAINT:       return Trick.MYRIAD;
+			case GRAND_MAGE:        return Trick.COLLAPSE;
 			default:                return null;
 		}
 	}
@@ -378,6 +382,8 @@ public class DarkShadow extends Champion implements ChampionStrike.PhantomHost {
 			case ROYAL:         return SwordArt.RETRIBUTION.title();
 			case TWIN:          return SwordArt.SCISSOR_CUT.title();
 			case HEAVY:         return SwordArt.WALL_BREAKER.title();
+			case MYRIAD:        return SwordArt.MYRIAD_BLADES.title();
+			case COLLAPSE:      return MageSpell.COLLAPSE.title();
 			case METEOR:        return MageSpell.METEOR.title();
 			case FROST_NOVA:    return MageSpell.FROST_NOVA.title();
 			case JUDGMENT:      return MageSpell.JUDGMENT.title();
@@ -447,6 +453,7 @@ public class DarkShadow extends Champion implements ChampionStrike.PhantomHost {
 			case WEAPON: case EAST: case SNIPE: case WARDEN: case WARP_BEACON: case GUST: case PENTAGRAM: case SHADE_HAND: case SOUL_MARK:
 			case TWO_WEAPONS: case CHALLENGE: case ASCENDED: case RESONANCE: case SPIRIT_VOLLEY: case FLYING: case GRAIL: return 2 + (t == Trick.TWO_WEAPONS || t == Trick.ASCENDED ? more : 0);
 			case MOON_BLADE: case PROMINENCE: case RISING_BLOW:                                  return 2 + more;
+			case MYRIAD: case COLLAPSE:                                                          return 3 + more;
 			case UNDERFOOT: case HEAVY: case STANCE_UNITY:                                       return 2 + more;
 			case SECRET_ART:                                                                     return style() == SwordStyle.SOUTH ? 4 + more : 1 + more;
 			case SEAL: case CLOAK: case HEROIC_LEAP: case BLOOD_DIVE: case CAPSULE: case RELIC: case SURGE: case THROW: return 1 + more;
@@ -917,6 +924,12 @@ public class DarkShadow extends Champion implements ChampionStrike.PhantomHost {
 			case ROYAL: aim( Style.LIGHT, ring( e, 0, 1 ), 36, 52, 1 ).fx( FxSheet.R_JUDGE, Way.FLOOR, e, e ); return true;
 			case TWIN:  aim( Style.STEEL, ring( pos, 1, 2 ), 32, 46, 1 ).art( Art.SPIN, pos, pos ); return true;
 			case HEAVY: return leapOn( Style.QUAKE, 36, 52 );
+			case SAINT: {
+				ArrayList<Integer> path = line( e, 7 );
+				if (path.isEmpty()) return false;
+				aim( Style.LIGHT, path, 38, 54, 1 ).fx( FxSheet.X_WAVE, Way.FLY, pos, end( path ) );
+				return true;
+			}
 		}
 	}
 
@@ -1100,6 +1113,22 @@ public class DarkShadow extends Champion implements ChampionStrike.PhantomHost {
 				cast();
 				if (i == 0) aim( Style.DEATH, ring( e, 0, 1 ), 26, 38, 0 );
 				else aim( Style.DEATH, cone( e, 4, 80 ), 28, 42, 0 ).fx( FxSheet.D_REAP, Way.TURN, pos, e ).drain( 0.4f );
+				return true;
+			case MYRIAD: {
+				//빛의 검이 거듭 내리꽂히고, 마지막에는 검기가 곧게 뻗음
+				cast();
+				ArrayList<Integer> path = i < end ? null : line( e, 8 );
+				if (path != null && !path.isEmpty()) aim( Style.LIGHT, path, 32, 46, 0 ).fx( FxSheet.X_WAVE, Way.FLY, pos, end( path ) );
+				else aim( Style.LIGHT, i % 2 == 0 ? ring( e, 0, 1 ) : rays( e, 2, true, false ), 26, 38, 0 ).fx( FxSheet.X_PILLAR, Way.FLOOR, e, e );
+				return true;
+			}
+			case COLLAPSE:
+				//원소를 바꿔 가며 몰아친 뒤, 모인 원소를 한꺼번에 터뜨림
+				cast();
+				if (i == end) aim( Style.LIGHT, ring( e, 0, 3 ), 36, 52, 1 ).fx( FxSheet.G_COLLAPSE, Way.FLOOR, e, e );
+				else if (i == 0) aim( Style.FIRE, ring( e, 0, 1 ), 26, 38, 0 ).fx( FxSheet.F_METEOR_HIT, Way.FLOOR, e, e );
+				else if (i == 1) aim( Style.STORM, rays( e, 3, true, false ), 26, 38, 0 );
+				else aim( Style.WIND, cone( e, 5, 70 ), 24, 36, 0 ).fx( FxSheet.W_GUST, Way.TURN, pos, e ).push( pos, 2 );
 				return true;
 			case MOON_BLADE: {
 				//초승달이 날아갔다 되돌아오고, 마지막에는 달무리가 번짐

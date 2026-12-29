@@ -489,6 +489,8 @@ public class GameScene extends PixelScene {
 		FloatingText.warmUp();
 		if (com.shatteredpixel.shatteredpixeldungeon.AnotherMode.isMagus( Dungeon.hero ))
 			com.shatteredpixel.shatteredpixeldungeon.effects.MageFX.preload( com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.School.of( Dungeon.hero ) );
+		if (com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageGrand.is( Dungeon.hero ) && com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Mana.of( Dungeon.hero ) != null)
+			com.shatteredpixel.shatteredpixeldungeon.effects.MageFX.preload( com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Mana.of( Dungeon.hero ).tab() );
 		if (com.shatteredpixel.shatteredpixeldungeon.AnotherMode.isKnight( Dungeon.hero ))
 			com.shatteredpixel.shatteredpixeldungeon.effects.SwordStyleFX.preload( com.shatteredpixel.shatteredpixeldungeon.actors.hero.sword.SwordStyle.of( Dungeon.hero ) );
 		com.shatteredpixel.shatteredpixeldungeon.items.weapon.SpiritBow bow = Dungeon.hero.belongings.getItem( com.shatteredpixel.shatteredpixeldungeon.items.weapon.SpiritBow.class );

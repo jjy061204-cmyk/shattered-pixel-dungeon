@@ -10,6 +10,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.windows;
 
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Awakening;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroSubClass;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.School;
@@ -43,7 +44,19 @@ public class WndSchools extends Window {
 		add( msg );
 
 		float y = msg.bottom() + 4, w = (width - GAP) / 2f;
-		School[] all = School.values();
+		//특수 전직의 자격을 얻었으면 맨 위에 금빛으로 (12-29)
+		if (Awakening.open( hero )){
+			RedButton b = new RedButton( Messages.titleCase( HeroSubClass.GRAND_MAGE.title() ), 8 ){
+				@Override
+				protected void onClick(){ ask( source, hero, School.GRAND ); }
+			};
+			b.icon( new HeroIcon( HeroSubClass.GRAND_MAGE ) );
+			b.textColor( Awakening.GOLD );
+			b.setRect( 0, y, width, BTN_H + 2 );
+			add( b );
+			y = b.bottom() + GAP * 2;
+		}
+		School[] all = School.basics();
 		for (int i = 0; i < all.length; i++){
 			final School s = all[i];
 			String name = Messages.titleCase( s.sub.title() ).replace( "School of ", "" ).replace( "Tower of ", "" ).replace( " Society", "" );

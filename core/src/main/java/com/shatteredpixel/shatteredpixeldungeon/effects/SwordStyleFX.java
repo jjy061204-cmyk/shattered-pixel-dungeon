@@ -139,13 +139,13 @@ public class SwordStyleFX {
 
 	//그림이 많은 기술이 처음 나올 때 멈칫하지 않게 미리 읽음 (동방의 무심의 일격·무월참, 서부의 쌍룡 회천)
 	public static void preload( final SwordStyle style ){
-		if (style != SwordStyle.EAST && style != SwordStyle.TWIN) return;
+		if (style != SwordStyle.EAST && style != SwordStyle.TWIN && style != SwordStyle.SAINT) return;
 		Thread t = new Thread( "검격 그림 미리 읽기" ){
 			@Override
 			public void run(){
 				try {
 					for (FxSheet s : FxSheet.values())
-						if (style == SwordStyle.EAST ? s.file.contains( "/sword/e_" ) || s == FxSheet.U_MOON || s == FxSheet.U_NIGHT : s.file.contains( "/sword/t_" ) || s.file.contains( "/sword/w" )) TextureCache.preload( s.file );
+						if (style == SwordStyle.SAINT ? s.file.contains( "/sword/x_" ) : style == SwordStyle.EAST ? s.file.contains( "/sword/e_" ) || s == FxSheet.U_MOON || s == FxSheet.U_NIGHT : s.file.contains( "/sword/t_" ) || s.file.contains( "/sword/w" )) TextureCache.preload( s.file );
 				} catch (Throwable e){
 					//미리 읽지 못하면 쓸 때 읽음
 				}
@@ -157,7 +157,7 @@ public class SwordStyleFX {
 	}
 
 	//lead: 휘두르는 쪽 (1 시계 방향, -1 반대). 날이 언제나 이쪽을 봄
-	private static void blade( Look look, PointF at, float dir, float lead, int tint, float[]... keys ){
+	static void blade( Look look, PointF at, float dir, float lead, int tint, float[]... keys ){
 		if (look == null) return;
 		//오러 블레이드: 날을 감싸는 오러 (한 치수 크고 빛깔에 물든 그림을 뒤에)
 		if (AuraBlade.active( Dungeon.hero )){
@@ -193,7 +193,7 @@ public class SwordStyleFX {
 		return new Look( w.image(), back ? -1 : 1 );
 	}
 
-	private static Look image( Hero hero ){ return look( hero.belongings.attackingWeapon() ); }
+	static Look image( Hero hero ){ return look( hero.belongings.attackingWeapon() ); }
 
 	private static boolean seen( CharSprite a, CharSprite b ){
 		return a != null && b != null && a.parent != null && a.visible;
@@ -212,7 +212,7 @@ public class SwordStyleFX {
 		}
 	}
 
-	private static float side( float dir ){
+	static float side( float dir ){
 		return Math.cos( Math.toRadians( dir ) ) >= -0.01 ? 1f : -1f;
 	}
 
@@ -739,6 +739,6 @@ public class SwordStyleFX {
 		if (s != null && s.parent != null) new SheetFX( FxSheet.R_WALL ).on( s, 0, 0 ).show();
 	}
 
-	private static float[] k( float time, float turn, float forward, float alpha ){ return new float[]{ time, turn, forward, alpha }; }
+	static float[] k( float time, float turn, float forward, float alpha ){ return new float[]{ time, turn, forward, alpha }; }
 	private static float[] k( float time, float turn, float forward, float alpha, float lead ){ return new float[]{ time, turn, forward, alpha, lead }; }
 }

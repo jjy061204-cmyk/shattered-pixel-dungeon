@@ -145,11 +145,11 @@ public class MageCast {
 		if (s == MageSpell.SUN_EMBRACE && MageSun.Sunlet.size( hero ) == 0) return "no_sun";
 		String b = MageBattle.blocked( hero, s );
 		if (b != null) return b;
-		return null;
+		return MageGrand.blocked( hero, s );
 	}
 
 	//마도서 없이도 스스로의 힘으로 쓸 수 있는 마법 (12-26, 사용자 요청): 무색 마법과, 학파를 익히자마자 얻는 둘
-	public static boolean bare( MageSpell s ){ return s.school == null || s.order < 2; }
+	public static boolean bare( MageSpell s ){ return s.school == null || s.order < 2 && s.school != School.GRAND; }
 
 	//마도서를 장착하지 않으면 강화 수치는 절반만, 피해는 -20%
 	public static final float BARE_MULT = 0.8f;
@@ -291,6 +291,7 @@ public class MageCast {
 		MageMoon.onCast( hero, s );
 		MageSun.onCast( hero, s );
 		MageBattle.onCast( hero, s );
+		MageGrand.onCast( hero, s );
 		if (s.school == School.WIND && s != MageSpell.WIND_WALK){
 			//폭풍학파의 고유 효과: 순풍
 			Buff.prolong( hero, Haste.class, 2f * MagusTalents.schoolMult( hero ) );
@@ -313,6 +314,7 @@ public class MageCast {
 			if (s.school == School.MOON || s.school == School.SUN || s.school == School.BATTLE) circle = s == MageSpell.SILVER_MIRROR || s == MageSpell.MOON_SONATA ? 0.5f : 0;
 			MageFX.circle( hero.sprite, s.school, circle );
 		}
+		if (MageGrand.is( hero ) && s.school != null) com.shatteredpixel.shatteredpixeldungeon.effects.GrandFX.cast( hero.sprite, s );
 		Sample.INSTANCE.play( Assets.Sounds.ZAP, 0.9f, s.school == null ? 1.1f : 0.95f );
 		switch (s){
 			case MISSILE:      missile( hero, cell, false ); break;
@@ -359,6 +361,7 @@ public class MageCast {
 				if (s.school == School.MOON) MageMoon.cast( hero, s, cell );
 				else if (s.school == School.SUN) MageSun.cast( hero, s, cell );
 				else if (s.school == School.BATTLE) MageBattle.cast( hero, s, cell );
+				else if (s == MageSpell.COLLAPSE) MageGrand.cast( hero, cell );
 				else MageArts.cast( hero, s, cell );
 				break;
 		}
@@ -402,6 +405,8 @@ public class MageCast {
 		if (sc == School.ECLIPSE) dmg *= 1f + CURSE_BONUS * curses( ch ) * MagusTalents.schoolMult( hero ) * (s == MageSpell.ECLIPSE ? 2f : 1f);
 		//월광학파는 보름달에 시전한 마법과 잠든 적에게, 태양학파는 언데드와 악마에게
 		dmg *= MageMoon.damageMult( hero, s );
+		//대마법사는 모인 원소 구슬마다
+		dmg *= MageGrand.damageMult( hero, s );
 		if (sc == School.MOON && MageMoon.asleep( ch )) dmg *= MageMoon.SLEEP_MULT;
 		if (sc == School.SUN && MageSun.unholy( ch )) dmg *= 1f + own;
 		int d = Math.max( 1, Math.round( dmg ) );
@@ -409,6 +414,7 @@ public class MageCast {
 		boolean was = ch.isAlive();
 		strike( ch, d, sc );
 		if (ch.sprite != null) ch.sprite.flash();
+		if (sc != null && sc != School.GRAND && MageGrand.is( hero )) com.shatteredpixel.shatteredpixeldungeon.effects.GrandFX.hit( ch.sprite, sc );
 		if (sc == School.STORM && ch.isAlive() && Random.Float() < 0.15f * MagusTalents.schoolMult( hero ) && !Char.hasProp( ch, Char.Property.BOSS )) Buff.prolong( ch, Paralysis.class, 1f );
 		if (was && !ch.isAlive()) MagusTalents.onSpellKill( hero, ch );
 		return ch.isAlive();

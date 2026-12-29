@@ -99,7 +99,10 @@ public class WndChooseSubclass extends Window {
 
 		float pos = message.bottom() + 3*GAP;
 
-		for (HeroSubClass subCls : hero.heroClass.subClasses()){
+		//모드: 특수 전직의 자격을 얻었으면 맨 위에 (12-29)
+		java.util.ArrayList<HeroSubClass> ways = new java.util.ArrayList<>( java.util.Arrays.asList( hero.heroClass.subClasses() ) );
+		if (com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Awakening.open( hero )) ways.add( 0, com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Awakening.of( hero ) );
+		for (HeroSubClass subCls : ways){
 			RedButton btnCls = new RedButton( subCls.shortDesc(), 6 ) {
 				@Override
 				protected void onClick() {
@@ -120,6 +123,7 @@ public class WndChooseSubclass extends Window {
 					});
 				}
 			};
+			if (subCls.special()) btnCls.textColor( com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Awakening.GOLD );
 			btnCls.leftJustify = true;
 			btnCls.multiline = true;
 			btnCls.setSize(WIDTH-20, btnCls.reqHeight()+2);

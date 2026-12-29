@@ -36,7 +36,19 @@ public class MageFX {
 	public static PointF floor( int cell ){ return DungeonTilemap.tileCenterToWorld( cell ); }
 
 	// ── 미리 읽기: 처음 쓰는 마법마다 그림 파일을 읽느라 화면이 멈칫하던 것을 막음 (층에 들어설 때·학파가 바뀔 때, 뒤에서 하나씩)
-	private static final String[] LETTER = { "a_", "f_", "i_", "s_", "e_", "t_", "w_", "c_", "d_", "q_", "m_", "o_", "b_" };   //차례 = row()
+	private static final String[] LETTER = { "a_", "f_", "i_", "s_", "e_", "t_", "w_", "c_", "d_", "q_", "m_", "o_", "b_", "g_" };   //차례 = row()
+
+	//대마법사는 열한 학파를 모두 써서 그림이 많이 쌓임: 층을 옮길 때 지금 펼쳐 둔 학파의 것만 남기고 비움 (InterlevelScene)
+	public static void tidy( School keep ){
+		String mine = LETTER[row( keep )];
+		for (FxSheet s : FxSheet.values()){
+			int at = s.file.indexOf( "/magic/" );
+			if (at == -1) continue;
+			String n = s.file.substring( at + 7 );
+			if (n.startsWith( "a_" ) || n.startsWith( "g_" ) || n.startsWith( mine ) || n.endsWith( "grand.png" ) || n.endsWith( "arcane.png" )) continue;
+			com.watabou.gltextures.TextureCache.remove( s.file );
+		}
+	}
 
 	public static void preload( final School school ){
 		final java.util.ArrayList<String> files = new java.util.ArrayList<>();

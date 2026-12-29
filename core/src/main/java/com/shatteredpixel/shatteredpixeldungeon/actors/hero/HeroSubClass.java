@@ -102,7 +102,10 @@ public enum HeroSubClass {
 	ROYAL_GUARD(HeroIcon.ROYAL_GUARD),
 	TWIN_BLADES(HeroIcon.TWIN_BLADES),
 	//변경 중검술 (12-29)
-	HEAVY_BLADE(HeroIcon.HEAVY_BLADE);
+	HEAVY_BLADE(HeroIcon.HEAVY_BLADE),
+	//특수 전직 (12-29, 사용자 요청): 전직하지 않은 채 드워프 왕을 쓰러뜨리면 고를 수 있음 (actors/buffs/Awakening)
+	SWORD_SAINT(HeroIcon.SWORD_SAINT),
+	GRAND_MAGE(HeroIcon.GRAND_MAGE);
 
 	int icon;
 
@@ -144,6 +147,9 @@ public enum HeroSubClass {
 	public int icon(){
 		return icon;
 	}
+
+	//모드: 특수 전직인지 (기사단장·마도사도 이것은 이름으로 보임)
+	public boolean special(){ return this == SWORD_SAINT || this == GRAND_MAGE; }
 
 
 	//모드: 이름이 바뀐 전직 (12-26 모래시계 결사 → 월식 결사)

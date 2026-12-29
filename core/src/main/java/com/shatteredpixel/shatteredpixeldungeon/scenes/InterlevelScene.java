@@ -179,6 +179,8 @@ public class InterlevelScene extends PixelScene {
 			TextureCache.clear();
 			TitleBackground.reset();
 			lastRegion = region;
+		} else if (com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageGrand.is( Dungeon.hero ) && com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Mana.of( Dungeon.hero ) != null){
+			com.shatteredpixel.shatteredpixeldungeon.effects.MageFX.tidy( com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Mana.of( Dungeon.hero ).tab() );
 		}
 
 		int loadingCenter = 400;

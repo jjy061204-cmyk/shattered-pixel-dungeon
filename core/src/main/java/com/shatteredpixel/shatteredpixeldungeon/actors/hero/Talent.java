@@ -313,6 +313,9 @@ public enum Talent {
 	ONSLAUGHT(496, 4), IRON_FORTRESS(497, 4), FLOWING_STANCE(498, 4),
 	HIDDEN_LORE(499, 4), LASTING_MOMENTUM(500, 4), FINISHING_ART(501, 4),
 	DENSE_AURA(502, 4), AURA_ESSENCE(503, 4), UNDYING_AURA(504, 4),
+	//특수 전직 T3 (12-29): 검성 · 대마법사
+	SAINT_RIPOSTE(505, 3), LAYERED_VEIL(506, 3), SWORD_TRUTH(507, 3),
+	ELEMENT_RESONANCE(508, 3), SHIFTING_FORMULA(509, 3), COLLAPSE_MASTERY(510, 3),
 	//모드: 테이머 갑옷 능력 T4 (12-26) 맹수 기승 / 짐승 떼의 질주 / 사냥 개시
 	TRAMPLE(463, 4), JOINT_FANG(464, 4), LONG_RIDE(465, 4),
 	WIDE_HERD(466, 4), THUNDER_HOOVES(467, 4), LEAD_THE_HERD(468, 4),
@@ -1808,6 +1811,12 @@ public enum Talent {
 				break;
 			case HEAVY_BLADE:
 				Collections.addAll(tierTalents, CRUSHING_WEIGHT, WIDE_BLADE, MOUNTAIN_ECHO);
+				break;
+			case SWORD_SAINT:
+				Collections.addAll(tierTalents, SAINT_RIPOSTE, LAYERED_VEIL, SWORD_TRUTH);
+				break;
+			case GRAND_MAGE:
+				Collections.addAll(tierTalents, ELEMENT_RESONANCE, SHIFTING_FORMULA, COLLAPSE_MASTERY);
 				break;
 			case EDGE_GAMBLER:
 				Collections.addAll(tierTalents, CLIFF_EDGE, GRAINS_TO_MOUNTAIN, STAR_MAJESTY);
