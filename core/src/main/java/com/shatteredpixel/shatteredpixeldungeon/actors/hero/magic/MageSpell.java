@@ -125,7 +125,37 @@ public enum MageSpell {
 	BUBBLE      ( School.WATER, 4, 14, Aim.ENEMY, 7, new float[]{ 6, 2.2f, 16, 3.8f } ),
 	WATER_CLONE ( School.WATER, 5, 15, Aim.EMPTY, 5, new float[]{ 4, 1.4f, 12, 2.8f } ),
 	MAELSTROM   ( School.WATER, 6, 28, Aim.AREA, 8,  new float[]{ 2, 0.9f, 7, 1.9f } ),
-	WATER_DRAGON( School.WATER, 7, 34, Aim.ENEMY, 8, new float[]{ 9, 3.2f, 23, 5.5f } );
+	WATER_DRAGON( School.WATER, 7, 34, Aim.ENEMY, 8, new float[]{ 9, 3.2f, 23, 5.5f } ),
+
+	//월광학파 (12-29, 쓰는 곳은 MageMoon): 달의 위상에 따라 달라짐
+	MOON_BLADE  ( School.MOON, 0, 9,  Aim.BOLT, 6,   new float[]{ 2, 1f, 9, 2.1f } ),
+	MOON_HALO   ( School.MOON, 1, 12, Aim.SELF, 2,   new float[]{ 3, 1.1f, 9, 2.1f } ),
+	LULLABY     ( School.MOON, 2, 15, Aim.AREA, 7,   null ),
+	MOONFALL    ( School.MOON, 3, 30, Aim.AREA, 8,   new float[]{ 8, 2.8f, 20, 4.7f } ),
+	SILVER_MIRROR( School.MOON, 4, 14, Aim.SELF, 0,  new float[]{ 5, 1.8f, 13, 3.3f } ),
+	FULL_MOON   ( School.MOON, 5, 15, Aim.SELF, 0,   null ),
+	TWIN_MOON   ( School.MOON, 6, 26, Aim.ENEMY, 8,  new float[]{ 6, 2.4f, 17, 4.1f } ),
+	MOON_SONATA ( School.MOON, 7, 34, Aim.SELF, 5,   new float[]{ 3, 1.1f, 9, 2.2f } ),
+
+	//태양학파 (12-29, MageSun): 작은 태양을 키움
+	SUNBEAM     ( School.SUN, 0, 9,  Aim.BOLT, 99,   new float[]{ 3, 1.2f, 10, 2.4f } ),
+	SUN_FLARE   ( School.SUN, 1, 12, Aim.SELF, 2,    new float[]{ 2, 1f, 8, 2f } ),
+	SUN_EMBRACE ( School.SUN, 2, 14, Aim.SELF, 0,    null ),
+	SUNBURST    ( School.SUN, 3, 30, Aim.AREA, 8,    new float[]{ 7, 2.6f, 18, 4.5f } ),
+	SUNSPOT     ( School.SUN, 4, 13, Aim.ENEMY, 8,   new float[]{ 6, 2.2f, 17, 4f } ),
+	HIGH_NOON   ( School.SUN, 5, 15, Aim.SELF, 0,    null ),
+	PROMINENCE  ( School.SUN, 6, 28, Aim.SELF, 4,    new float[]{ 7, 2.7f, 19, 4.6f } ),
+	SECOND_SUN  ( School.SUN, 7, 34, Aim.AREA, 8,    new float[]{ 4, 1.4f, 11, 2.7f } ),
+
+	//배틀메이지 (12-29, MageBattle): 붙어서 쓰는 마법
+	MANA_STRIKE ( School.BATTLE, 0, 8,  Aim.ENEMY, 1, new float[]{ 5, 1.6f, 13, 3f } ),
+	FLASH_DASH  ( School.BATTLE, 1, 10, Aim.ENEMY, 5, new float[]{ 3, 1.2f, 10, 2.4f } ),
+	BATTLE_TRANCE( School.BATTLE, 2, 14, Aim.SELF, 0, null ),
+	ARCANE_WHIRL( School.BATTLE, 3, 28, Aim.SELF, 2,  new float[]{ 8, 2.8f, 20, 4.7f } ),
+	RISING_BLOW ( School.BATTLE, 4, 13, Aim.ENEMY, 1, new float[]{ 7, 2.4f, 18, 4.1f } ),
+	MANA_MAIL   ( School.BATTLE, 5, 15, Aim.SELF, 0,  null ),
+	METEOR_DIVE ( School.BATTLE, 6, 28, Aim.EMPTY, 5, new float[]{ 8, 2.8f, 20, 4.7f } ),
+	MANA_FLURRY ( School.BATTLE, 7, 34, Aim.ENEMY, 1, new float[]{ 3, 1f, 8, 1.7f } );
 
 	//조준: 날아가는 것 · 보이는 적 하나 · 빈 자리 · 부채꼴 · 자리(그 둘레) · 자신
 	public enum Aim { BOLT, ENEMY, EMPTY, CONE, AREA, SELF }
@@ -136,8 +166,8 @@ public enum MageSpell {
 	//상급 마법에 필요한 처치한 보스의 수 (4·5번, 6·7번)
 	public static final int[] BOSSES = { 3, 4 };
 
-	//아이콘 그림 (interfaces/mage_spells.png): 한 칸 20x20, 한 줄에 열 칸, 아래 여덟 줄은 바탕 없는 것
-	private static final int ICON = 20, ICON_COLS = 10, ICON_PLAIN = 160;
+	//아이콘 그림 (interfaces/mage_spells.png): 한 칸 20x20, 한 줄에 열 칸, 아래 열 줄은 바탕 없는 것
+	private static final int ICON = 20, ICON_COLS = 10, ICON_PLAIN = 200;
 
 	public final School school;
 	public final int order, baseCost, range;
@@ -181,12 +211,13 @@ public enum MageSpell {
 		return MagusTalents.cost( hero, this );
 	}
 
+	//월광학파의 상현달: 사거리 +1
 	public int range( Hero hero ){
-		return range;
+		return range > 0 && range < 99 && aim != Aim.SELF ? range + MageMoon.extraRange( hero ) : range;
 	}
 
 	//벽까지 곧게 뻗어 줄 위의 적을 모두 꿰뚫는 마법
-	public boolean piercing(){ return this == WIND_BLADE || aim == Aim.BOLT && advanced(); }
+	public boolean piercing(){ return this == WIND_BLADE || this == MOON_BLADE || aim == Aim.BOLT && advanced(); }
 
 	public boolean damaging(){ return dmg != null; }
 
@@ -223,6 +254,10 @@ public enum MageSpell {
 		if (this == CLEANSE)          return Messages.get( MageSpell.class, k, MageCast.cleanseShield( lvl ) );
 		if (this == WATER_CLONE)      return Messages.get( MageSpell.class, k, min( lvl ), max( lvl ), MageArts.WaterClone.health( lvl ) );
 		if (this == WATER_DRAGON)     return Messages.get( MageSpell.class, k, min( lvl ), max( lvl ), MageArts.dragonShield( lvl ) );
+		if (this == FULL_MOON)        return Messages.get( MageSpell.class, k, MageMoon.HOLD_SPELLS );
+		if (this == SILVER_MIRROR)    return Messages.get( MageSpell.class, k, min( lvl ), max( lvl ), MageMoon.Mirrors.COUNT );
+		if (this == SUN_EMBRACE)      return Messages.get( MageSpell.class, k, MageSun.embraceShield( lvl ) );
+		if (this == SECOND_SUN)       return Messages.get( MageSpell.class, k, min( lvl ), max( lvl ), MageSun.SecondSun.TURNS );
 		if (dmg == null)              return Messages.get( MageSpell.class, k );
 		return Messages.get( MageSpell.class, k, min( lvl ), max( lvl ) );
 	}

@@ -93,6 +93,9 @@ public enum HeroSubClass {
 	STAR_SCHOOL(HeroIcon.STAR_SCHOOL),
 	ECLIPSE_SCHOOL(HeroIcon.ECLIPSE_SCHOOL),
 	WATER_SCHOOL(HeroIcon.WATER_SCHOOL),
+	MOON_SCHOOL(HeroIcon.MOON_SCHOOL),
+	SUN_SCHOOL(HeroIcon.SUN_SCHOOL),
+	BATTLE_MAGE(HeroIcon.BATTLE_MAGE),
 	//모드: 어나더 기사단장의 검술 (12-25, actors/hero/sword/SwordStyle)
 	SOUTH_SWIFT(HeroIcon.SOUTH_SWIFT),
 	EAST_IAI(HeroIcon.EAST_IAI),

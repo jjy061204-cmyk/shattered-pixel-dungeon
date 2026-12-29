@@ -199,6 +199,9 @@ public class HeroIcon extends Image {
 	public static final int STAR_SCHOOL     = 253;
 	public static final int ECLIPSE_SCHOOL  = 254;
 	public static final int WATER_SCHOOL    = 255;
+	public static final int MOON_SCHOOL     = 201;    //월광학파·태양학파·배틀메이지 (12-29)
+	public static final int SUN_SCHOOL      = 202;
+	public static final int BATTLE_MAGE     = 203;
 
 	//모드: 번호로 바로 고르는 아이콘
 	public HeroIcon(int icon){

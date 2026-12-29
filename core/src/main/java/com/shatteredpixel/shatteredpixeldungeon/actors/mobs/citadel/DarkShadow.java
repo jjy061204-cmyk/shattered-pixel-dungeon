@@ -182,6 +182,7 @@ public class DarkShadow extends Champion implements ChampionStrike.PhantomHost {
 		SLOTS( 0, 99 ), CHIPS( 0, 99 ), ALL_IN( 0, 99 ),
 		SOUTH( 0, 4 ), EAST( 0, 99 ), ROYAL( 0, 3 ), TWIN( 0, 4 ), HEAVY( 0, 5 ),
 		METEOR( 0, 99 ), FROST_NOVA( 0, 4 ), JUDGMENT( 0, 99 ), EARTHQUAKE( 0, 3 ), GREATSWORD( 0, 99 ), GUST( 0, 5 ), PENTAGRAM( 0, 99 ), SHADE_HAND( 0, 99 ), SURGE( 0, 99 ),
+		MOON_BLADE( 0, 99 ), PROMINENCE( 0, 99 ), RISING_BLOW( 0, 5 ),
 		//갑옷 능력
 		HEROIC_LEAP( 0, 99 ), SHOCKWAVE( 0, 5 ), ENDURE( 0, 4 ), ELEMENTAL_BLAST( 0, 4 ), WILD_MAGIC( 0, 99 ), WARP_BEACON( 0, 99 ), MANA_RELEASE( 0, 99 ),
 		SMOKE_BOMB( 0, 3 ), DEATH_MARK( 0, 99 ), SHADOW_CLONE( 0, 99 ), SPECTRAL_BLADES( 0, 99 ), NATURES_POWER( 0, 99 ), SPIRIT_HAWK( 0, 99 ),
@@ -270,6 +271,9 @@ public class DarkShadow extends Champion implements ChampionStrike.PhantomHost {
 			case STAR_SCHOOL:       return Trick.PENTAGRAM;
 			case ECLIPSE_SCHOOL:    return Trick.SHADE_HAND;
 			case WATER_SCHOOL:      return Trick.SURGE;
+			case MOON_SCHOOL:       return Trick.MOON_BLADE;
+			case SUN_SCHOOL:        return Trick.PROMINENCE;
+			case BATTLE_MAGE:       return Trick.RISING_BLOW;
 			default:                return null;
 		}
 	}
@@ -383,6 +387,9 @@ public class DarkShadow extends Champion implements ChampionStrike.PhantomHost {
 			case PENTAGRAM:     return MageSpell.PENTAGRAM.title();
 			case SHADE_HAND:    return MageSpell.SHADE_HAND.title();
 			case SURGE:         return MageSpell.SURGE.title();
+			case MOON_BLADE:    return MageSpell.MOON_BLADE.title();
+			case PROMINENCE:    return MageSpell.PROMINENCE.title();
+			case RISING_BLOW:   return MageSpell.RISING_BLOW.title();
 			default: break;
 		}
 		return Messages.get( DarkShadow.class, t.name().toLowerCase() );
@@ -439,6 +446,7 @@ public class DarkShadow extends Champion implements ChampionStrike.PhantomHost {
 			case FOREST_WAND: case GUIDING_LIGHT: case METEOR: case JUDGMENT: case DARK_CUT: case CHIPS: case SPIRIT_HAWK: case SHOWDOWN: return 2 + more;
 			case WEAPON: case EAST: case SNIPE: case WARDEN: case WARP_BEACON: case GUST: case PENTAGRAM: case SHADE_HAND: case SOUL_MARK:
 			case TWO_WEAPONS: case CHALLENGE: case ASCENDED: case RESONANCE: case SPIRIT_VOLLEY: case FLYING: case GRAIL: return 2 + (t == Trick.TWO_WEAPONS || t == Trick.ASCENDED ? more : 0);
+			case MOON_BLADE: case PROMINENCE: case RISING_BLOW:                                  return 2 + more;
 			case UNDERFOOT: case HEAVY: case STANCE_UNITY:                                       return 2 + more;
 			case SECRET_ART:                                                                     return style() == SwordStyle.SOUTH ? 4 + more : 1 + more;
 			case SEAL: case CLOAK: case HEROIC_LEAP: case BLOOD_DIVE: case CAPSULE: case RELIC: case SURGE: case THROW: return 1 + more;
@@ -1092,6 +1100,34 @@ public class DarkShadow extends Champion implements ChampionStrike.PhantomHost {
 				cast();
 				if (i == 0) aim( Style.DEATH, ring( e, 0, 1 ), 26, 38, 0 );
 				else aim( Style.DEATH, cone( e, 4, 80 ), 28, 42, 0 ).fx( FxSheet.D_REAP, Way.TURN, pos, e ).drain( 0.4f );
+				return true;
+			case MOON_BLADE: {
+				//초승달이 날아갔다 되돌아오고, 마지막에는 달무리가 번짐
+				if (i > 0 && i == end){
+					cast();
+					aim( Style.STAR, ring( pos, 1, 2 ), 26, 38, 1 ).fx( FxSheet.M_HALO, Way.FLOOR, pos, pos );
+					return true;
+				}
+				ArrayList<Integer> path = line( e, 9 );
+				if (path.isEmpty()) return false;
+				cast();
+				aim( Style.STAR, path, 24, 36, 0 ).fx( FxSheet.M_BLADE, Way.FLY, pos, end( path ) );
+				return true;
+			}
+			case PROMINENCE:
+				//영웅이 선 자리의 해가 터지고, 제 둘레에서 여덟 갈래로 뻗음
+				cast();
+				if (i % 2 == 0) aim( Style.LIGHT, ring( e, 0, 1 ), 26, 38, 0 ).fx( FxSheet.O_FLARE, Way.FLOOR, e, e );
+				else {
+					ArrayList<Integer> sun = rays( pos, 4, true, true );
+					sun.remove( (Integer) pos );
+					aim( Style.LIGHT, sun, 30, 44, 0 ).fx( FxSheet.O_PROM, Way.FLOOR, pos, pos );
+				}
+				return true;
+			case RISING_BLOW:
+				//달려들어 베고, 몸을 돌려 둘레를 휩쓺
+				if (i < end) return rush( Style.VIOLET, 4, false, 24, 36, FxSheet.B_TRAIL ) != null;
+				aim( Style.VIOLET, ring( pos, 1, 2 ), 32, 46, 1 ).fx( FxSheet.B_WHIRL, Way.FLOOR, pos, pos );
 				return true;
 			case SURGE: {
 				ArrayList<Integer> path = line( e, 10 );

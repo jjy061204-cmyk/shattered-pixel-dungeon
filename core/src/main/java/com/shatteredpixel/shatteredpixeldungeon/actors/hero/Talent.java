@@ -1791,7 +1791,7 @@ public enum Talent {
 				Collections.addAll(tierTalents, LAYERED_ORNAMENT, ALTERNATING_CAST, PART_SCAVENGER);
 				break;
 			//모드: 마도사의 학파는 특성을 함께 씀 / 기사단장의 검술 셋
-			case FIRE_SCHOOL: case ICE_SCHOOL: case STORM_SCHOOL: case EARTH_SCHOOL: case STEEL_SCHOOL: case WIND_SCHOOL: case STAR_SCHOOL: case ECLIPSE_SCHOOL: case WATER_SCHOOL:
+			case FIRE_SCHOOL: case ICE_SCHOOL: case STORM_SCHOOL: case EARTH_SCHOOL: case STEEL_SCHOOL: case WIND_SCHOOL: case STAR_SCHOOL: case ECLIPSE_SCHOOL: case WATER_SCHOOL: case MOON_SCHOOL: case SUN_SCHOOL: case BATTLE_MAGE:
 				Collections.addAll(tierTalents, SCHOOL_MASTERY, DEFT_CASTING, SCHOOL_ESSENCE);
 				break;
 			case SOUTH_SWIFT:

@@ -121,6 +121,8 @@ public class FloatingText extends RenderedTextBlock {
 	public static int MANA_DMG   = 90;
 	public static int STEEL_DMG  = 91;
 	public static int STAR_DMG   = 92;
+	public static int MOON_DMG   = 93;
+	public static int SUN_DMG    = 94;
 
 	//currency icons
 	public static int GOLD      = 23;

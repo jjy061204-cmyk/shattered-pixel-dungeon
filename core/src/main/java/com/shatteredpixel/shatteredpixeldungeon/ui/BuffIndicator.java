@@ -142,6 +142,10 @@ public class BuffIndicator extends Component {
 	public static final int STARS       = 119;    //모드: 성좌의 탑의 별자리
 	public static final int STORM_ORB   = 120;    //모드: 전격 구체
 	public static final int MANA_ARMOR  = 118;    //모드: 마도사의 마나 아머
+	public static final int MOON_PHASE  = 121;    //모드: 월광학파의 달 (121 초승 ~ 124 그믐)
+	public static final int SUNLET      = 125;    //모드: 태양학파의 작은 태양
+	public static final int SUNSPOT     = 126;    //모드: 흑점
+	public static final int MANA_CHARGE = 127;    //모드: 배틀메이지의 실린 마력
 
 	public static final int SIZE_SMALL  = 7;
 	public static final int SIZE_LARGE  = 16;

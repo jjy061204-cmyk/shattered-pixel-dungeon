@@ -72,8 +72,11 @@ com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.vampire.CrimsonCr
 com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.vampire.HeartPierce
 com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.vampire.Lifeline
 com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageArts
+com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageBattle
 com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageCast
+com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageMoon
 com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageSpell
+com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageSun
 com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.School
 com.shatteredpixel.shatteredpixeldungeon.actors.hero.sword.SwordArt
 com.shatteredpixel.shatteredpixeldungeon.actors.hero.sword.SwordStyle
