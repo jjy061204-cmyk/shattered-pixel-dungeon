@@ -1,0 +1,22 @@
+[Controllers] added manager for application, 1 managers active
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] @@ 던전의 3층으로 돌아왔다.
+[GAME] ** 이 층엔 많은 비밀이 숨겨져 있는 것 같다...
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 초보 탐험가 (6레벨 도달)
+AP START n03_knightfxH 화면층=3 level=SewerLevel feel=SECRETS view=8/8 lvl=6 HT=45 +1
+AP CHECK 좋음 파성격 피해 88무너짐 36(1) 27(1) 0 시간 1.3 기세 1
+[GAME] @@ 배지 해금: 초보 몬스터 사냥꾼 (한 판에 적 10마리 처치)
+AP CHECK 좋음 파성격 피해 113무너짐 28(1) 17(1) 0 시간 1.3 기세 1
+AP CHECK 좋음 파성격 피해 20무너짐 18(1) 19(1) 0 시간 1.3 기세 1
+AP FX 문제 0
+AP DONE
