@@ -1,0 +1,201 @@
+[Controllers] added manager for application, 1 managers active
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] @@ 던전의 3층으로 돌아왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 당신의 팔찌가 완전히 충전되었다!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 초보 탐험가 (6레벨 도달)
+AP START n03_goldR 화면층=3 level=SewerLevel feel=NONE view=8/8 lvl=6 HT=45 +1
+[GAME] ++ 연금술사의 도구상자이(가) 폭주하기 시작했다!
+AP CHECK 좋음 폭주 시작 TOOLKIT 충전 50.600002 황금 0
+AP RAGE TOOLKIT 끓어넘치는 가마솥: 3턴마다 끓어넘친 약이 시야 안의 적에게 튀어 _독성 가스, 부식성 가스, 마비 가스, 냉기, 전기_ 중 하나를 일으킵니다. 당신은 이 모든 효과에 면역입니다.  폭주가 끝나면 _연금술사의 도구상자_은(는) 파괴됩니다.  폭주 효과의 남은 턴: 37.
+AP RAGE TOOLKIT 열세 턴 뒤 영웅 1000/1000 투명 0 걸린 시간 16.0 금화 0 바닥 0 | Brute(E)374 Brute(E)598 Paralysis9.0 ParalysisResist Brute(E)600 Paralysis3.0 Frost7.0
+AP CHECK 좋음 TOOLKIT 뜻밖의 동료 0
+[GAME] @@ 던전의 3층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+AP CHECK 좋음 TOOLKIT 이어 하기 뒤 TOOLKIT 남은 24 투명 0
+[GAME] -- 연금술사의 도구상자이(가) 제 힘을 견디지 못하고 산산이 부서졌다!
+AP CHECK 좋음 TOOLKIT 끝: 파괴 가방 null 황금 0/0 동료 0 투명 0
+AP CHECK 좋음 TOOLKIT 돌아오지 않음 null 황금 0
+[GAME] @@ 배지 해금: 초보 몬스터 사냥꾼 (한 판에 적 10마리 처치)
+[GAME] ++ 피의 성배이(가) 폭주하기 시작했다!
+AP CHECK 좋음 폭주 시작 CHALICE 충전 50.4 황금 1
+AP RAGE CHALICE 피의 향연: 공격이 적중할 때마다 입힌 피해의 _50%_만큼 체력을 회복합니다. 잃은 체력이 많을수록 공격의 피해량이 최대 _50%_까지 증가합니다.  황금이 _피의 성배_을(를) 감싸고 있어 폭주가 끝나도 파괴되지 않지만, 한동안 사용할 수 없습니다.  폭주 효과의 남은 턴: 38.
+AP RAGE CHALICE 열세 턴 뒤 영웅 415/1000 투명 0 걸린 시간 15.0 금화 0 바닥 0 | Brute(E)378 Brute(E)600 Brute(E)600
+AP CHECK 좋음 CHALICE 뜻밖의 동료 0
+AP CHECK 좋음 피의 향연 415
+AP CHECK 좋음 CHALICE CHALICE 남은 25 투명 0
+[GAME] ** 피의 성배이(가) 황금 속에서 식어 간다. 40턴 동안 사용할 수 없다.
+AP CHECK 좋음 CHALICE 끝: 식는 중 38 가방 null 황금 1/1 동료 0 투명 0
+AP CHECK 좋음 쓴 턴만큼 식음 40
+[GAME] ++ 피의 성배이(가) 다 식어 당신에게 돌아왔다.
+AP CHECK 좋음 CHALICE 다 식어 돌아옴 com.shatteredpixel.shatteredpixeldungeon.items.artifacts.ChaliceOfBlood@741ac284 황금 1
+[GAME] ++ 그림자의 망토이(가) 폭주하기 시작했다!
+AP CHECK 좋음 폭주 시작 CLOAK 충전 50.4 황금 0
+AP RAGE CLOAK 짙은 어둠: 그림자가 당신을 완전히 뒤덮어 _투명_해집니다. 이 투명화는 공격해도 풀리지 않으며, 당신의 공격은 모두 기습으로 취급됩니다.  폭주가 끝나면 _그림자의 망토_은(는) 파괴됩니다.  폭주 효과의 남은 턴: 28.
+AP CHECK 좋음 투명 1
+AP RAGE CLOAK 열세 턴 뒤 영웅 1000/1000 투명 1 걸린 시간 15.0 금화 0 바닥 0 | Brute(E)359 Brute(E)600 Brute(E)600 Gnoll(E)12
+AP CHECK 좋음 CLOAK 뜻밖의 동료 0
+AP CHECK 좋음 공격해도 투명 1
+AP CHECK 좋음 CLOAK CLOAK 남은 15 투명 1
+[GAME] -- 그림자의 망토이(가) 제 힘을 견디지 못하고 산산이 부서졌다!
+AP CHECK 좋음 CLOAK 끝: 파괴 가방 null 황금 0/0 동료 0 투명 0
+AP CHECK 좋음 CLOAK 돌아오지 않음 null 황금 0
+[GAME] ++ 메마른 장미이(가) 폭주하기 시작했다!
+AP CHECK 좋음 폭주 시작 ROSE 충전 50.4 황금 1
+AP RAGE ROSE 돌아온 모험가들: 장미에 깃들어 있던 _모험가의 영혼 셋_이 나타나 함께 싸웁니다. 각각 116의 체력을 가지고 10-30의 피해를 입히며, 쓰러져도 잠시 후 다시 나타납니다.  황금이 _메마른 장미_을(를) 감싸고 있어 폭주가 끝나도 파괴되지 않지만, 한동안 사용할 수 없습니다.  폭주 효과의 남은 턴: 43.
+AP RAGE ROSE 열세 턴 뒤 영웅 1000/1000 투명 0 걸린 시간 15.0 금화 0 바닥 0 | Remembered(A)116 Brute(E)369 Remembered(A)116 Brute(E)600 Brute(E)600 Remembered(A)116
+AP CHECK 좋음 ROSE 동료 3
+AP CHECK 좋음 ROSE ROSE 남은 30 투명 0
+[GAME] ** 메마른 장미이(가) 황금 속에서 식어 간다. 45턴 동안 사용할 수 없다.
+AP CHECK 좋음 ROSE 끝: 식는 중 43 가방 null 황금 1/1 동료 0 투명 0
+AP CHECK 좋음 쓴 턴만큼 식음 45
+[GAME] ++ 메마른 장미이(가) 다 식어 당신에게 돌아왔다.
+AP CHECK 좋음 ROSE 다 식어 돌아옴 com.shatteredpixel.shatteredpixeldungeon.items.artifacts.DriedRose@226de93c 황금 1
+[GAME] ++ 에테르 사슬이(가) 폭주하기 시작했다!
+AP CHECK 좋음 폭주 시작 CHAINS 충전 50.4 황금 0
+AP RAGE CHAINS 얽히는 사슬: 시야 안의 모든 적을 당신의 앞으로 끌어당기며, 4턴마다 다시 끌어당깁니다. 적들은 하나의 사슬로 이어져, 당신의 공격으로 입힌 피해의 _50%_를 함께 입습니다.  폭주가 끝나면 _에테르 사슬_은(는) 파괴됩니다.  폭주 효과의 남은 턴: 38.
+AP RAGE CHAINS 열세 턴 뒤 영웅 1000/1000 투명 0 걸린 시간 15.0 금화 0 바닥 0 | Brute(E)501 Brute(E)404 Brute(E)501
+AP CHECK 좋음 CHAINS 뜻밖의 동료 0
+[GAME] @@ 던전의 3층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+AP CHECK 좋음 CHAINS 이어 하기 뒤 CHAINS 남은 25 투명 0
+[GAME] -- 에테르 사슬이(가) 제 힘을 견디지 못하고 산산이 부서졌다!
+AP CHECK 좋음 CHAINS 끝: 파괴 가방 null 황금 0/0 동료 0 투명 0
+AP CHECK 좋음 CHAINS 돌아오지 않음 null 황금 0
+[GAME] ++ 풍요의 뿔이(가) 폭주하기 시작했다!
+AP CHECK 좋음 폭주 시작 HORN 충전 50.4 황금 1
+AP RAGE HORN 끝없는 허기: 매 턴 3타일 이내에 있는 체력 _35%_ 이하의 적 하나를 자동으로 삼킵니다. 삼킬 때마다 최대 체력의 _10%_를 회복하고 허기를 달랩니다. 보스와 움직이지 않는 적은 삼킬 수 없습니다.  황금이 _풍요의 뿔_을(를) 감싸고 있어 폭주가 끝나도 파괴되지 않지만, 한동안 사용할 수 없습니다.  폭주 효과의 남은 턴: 38.
+AP RAGE HORN 열세 턴 뒤 영웅 1000/1000 투명 0 걸린 시간 15.0 금화 0 바닥 0 | Brute(E)600
+AP CHECK 좋음 HORN 뜻밖의 동료 0
+AP CHECK 좋음 HORN HORN 남은 25 투명 0
+[GAME] ** 풍요의 뿔이(가) 황금 속에서 식어 간다. 40턴 동안 사용할 수 없다.
+AP CHECK 좋음 HORN 끝: 식는 중 38 가방 null 황금 1/1 동료 0 투명 0
+AP CHECK 좋음 쓴 턴만큼 식음 40
+[GAME] ++ 풍요의 뿔이(가) 다 식어 당신에게 돌아왔다.
+AP CHECK 좋음 HORN 다 식어 돌아옴 com.shatteredpixel.shatteredpixeldungeon.items.artifacts.HornOfPlenty@51a16adf 황금 1
+[GAME] ++ 대도의 팔찌이(가) 폭주하기 시작했다!
+AP CHECK 좋음 폭주 시작 ARMBAND 충전 50.4 황금 0
+AP RAGE ARMBAND 탐욕의 손길: 공격이 적중할 때마다 _금화_를 훔치고 적을 3턴 동안 약화시킵니다. 처음으로 적중한 적에게서는 그 적이 가지고 있던 _전리품을 반드시_ 빼앗습니다.  폭주가 끝나면 _대도의 팔찌_은(는) 파괴됩니다.  폭주 효과의 남은 턴: 48.
+AP RAGE ARMBAND 열세 턴 뒤 영웅 1000/1000 투명 0 걸린 시간 15.0 금화 0 바닥 1 | Brute(E)600 Brute(E)438 Weakness2.0 Brute(E)600
+AP CHECK 좋음 ARMBAND 뜻밖의 동료 0
+AP CHECK 좋음 ARMBAND ARMBAND 남은 35 투명 0
+[GAME] -- 대도의 팔찌이(가) 제 힘을 견디지 못하고 산산이 부서졌다!
+AP CHECK 좋음 ARMBAND 끝: 파괴 가방 null 황금 0/0 동료 0 투명 0
+AP CHECK 좋음 ARMBAND 돌아오지 않음 null 황금 0
+[GAME] ++ 자연의 경갑이(가) 폭주하기 시작했다!
+AP CHECK 좋음 폭주 시작 SANDALS 충전 50.4 황금 1
+AP RAGE SANDALS 태고의 숲: 당신의 주위에 풀이 우거지고, 매 턴 최대 체력의 _2%_를 회복합니다. 3턴마다 3타일 이내의 모든 적에게 뿌리가 뻗어 나가 8-16의 피해를 입히고 _속박_합니다.  황금이 _자연의 경갑_을(를) 감싸고 있어 폭주가 끝나도 파괴되지 않지만, 한동안 사용할 수 없습니다.  폭주 효과의 남은 턴: 48.
+AP RAGE SANDALS 열세 턴 뒤 영웅 1000/1000 투명 0 걸린 시간 15.0 금화 0 바닥 0 | Crab(E)15 Brute(E)600 Brute(E)321 Roots1.0 Brute(E)534 Roots1.0
+AP CHECK 좋음 SANDALS 뜻밖의 동료 0
+AP CHECK 좋음 SANDALS SANDALS 남은 35 투명 0
+[GAME] ** 자연의 경갑이(가) 황금 속에서 식어 간다. 50턴 동안 사용할 수 없다.
+AP CHECK 좋음 SANDALS 끝: 식는 중 48 가방 null 황금 1/1 동료 0 투명 0
+AP CHECK 좋음 쓴 턴만큼 식음 50
+[GAME] ++ 자연의 경갑이(가) 다 식어 당신에게 돌아왔다.
+AP CHECK 좋음 SANDALS 다 식어 돌아옴 com.shatteredpixel.shatteredpixeldungeon.items.artifacts.SandalsOfNature@7f3fc42f 황금 1
+[GAME] ++ 해골 열쇠이(가) 폭주하기 시작했다!
+AP CHECK 좋음 폭주 시작 KEY 충전 50.4 황금 0
+AP RAGE KEY 부서진 빗장: 당신의 공격이 적의 _방어력을 무시_하고 _25%_의 추가 피해를 입히며, 적중한 적을 잠시 _속박_합니다.  폭주가 끝나면 _해골 열쇠_은(는) 파괴됩니다.  폭주 효과의 남은 턴: 43.
+AP RAGE KEY 열세 턴 뒤 영웅 1000/1000 투명 0 걸린 시간 15.0 금화 0 바닥 0 | Brute(E)349 Roots1.0 Brute(E)600 Brute(E)600
+AP CHECK 좋음 KEY 뜻밖의 동료 0
+[GAME] @@ 던전의 3층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+AP CHECK 좋음 KEY 이어 하기 뒤 KEY 남은 30 투명 0
+[GAME] -- 해골 열쇠이(가) 제 힘을 견디지 못하고 산산이 부서졌다!
+AP CHECK 좋음 KEY 끝: 파괴 가방 null 황금 0/0 동료 0 투명 0
+AP CHECK 좋음 KEY 돌아오지 않음 null 황금 0
+[GAME] ++ 예지의 부적이(가) 폭주하기 시작했다!
+AP CHECK 좋음 폭주 시작 TALISMAN 충전 50.4 황금 1
+AP RAGE TALISMAN 완전한 예지: 이 층에 있는 모든 적의 위치를 알 수 있습니다. 당신의 공격은 _반드시 명중_하며, 당신의 회피가 _4배_로 증가합니다.  황금이 _예지의 부적_을(를) 감싸고 있어 폭주가 끝나도 파괴되지 않지만, 한동안 사용할 수 없습니다.  폭주 효과의 남은 턴: 48.
+AP RAGE TALISMAN 열세 턴 뒤 영웅 1000/1000 투명 0 걸린 시간 15.0 금화 0 바닥 0 | Brute(E)600 Snake(E)4 Brute(E)600 Brute(E)399
+AP CHECK 좋음 TALISMAN 뜻밖의 동료 0
+AP CHECK 좋음 TALISMAN TALISMAN 남은 35 투명 0
+[GAME] ** 예지의 부적이(가) 황금 속에서 식어 간다. 50턴 동안 사용할 수 없다.
+AP CHECK 좋음 TALISMAN 끝: 식는 중 48 가방 null 황금 1/1 동료 0 투명 0
+AP CHECK 좋음 쓴 턴만큼 식음 50
+[GAME] ++ 예지의 부적이(가) 다 식어 당신에게 돌아왔다.
+AP CHECK 좋음 TALISMAN 다 식어 돌아옴 com.shatteredpixel.shatteredpixeldungeon.items.artifacts.TalismanOfForesight@25953be6 황금 1
+[GAME] ++ 시간군주의 모래시계이(가) 폭주하기 시작했다!
+AP CHECK 좋음 폭주 시작 HOURGLASS 충전 50.4 황금 0
+AP RAGE HOURGLASS 쏟아지는 시간: 당신의 모든 행동이 _2배_ 빨라지며, 시야 안에 있는 8타일 이내의 적들은 _감속_됩니다.  폭주가 끝나면 _시간군주의 모래시계_은(는) 파괴됩니다.  폭주 효과의 남은 턴: 28.
+AP RAGE HOURGLASS 열세 턴 뒤 영웅 1000/1000 투명 0 걸린 시간 10.0 금화 0 바닥 0 | Brute(E)600 Slow1.0 Brute(E)600 Slow1.0 Brute(E)343 Slow1.0
+AP CHECK 좋음 HOURGLASS 뜻밖의 동료 0
+AP CHECK 좋음 HOURGLASS HOURGLASS 남은 20 투명 0
+[GAME] -- 시간군주의 모래시계이(가) 제 힘을 견디지 못하고 산산이 부서졌다!
+AP CHECK 좋음 HOURGLASS 끝: 파괴 가방 null 황금 0/0 동료 0 투명 0
+AP CHECK 좋음 HOURGLASS 돌아오지 않음 null 황금 0
+[GAME] ++ 불안정한 마법책이(가) 폭주하기 시작했다!
+AP CHECK 좋음 폭주 시작 SPELLBOOK 충전 50.4 황금 1
+AP RAGE SPELLBOOK 흩날리는 책장: 2턴마다 찢겨 나온 책장에서 _불꽃, 서리, 번개, 공포, 섬광_ 중 하나의 주문이 발동하여 시야 안의 적들을 덮칩니다. 주문은 16-42의 피해를 기본으로 합니다.  황금이 _불안정한 마법책_을(를) 감싸고 있어 폭주가 끝나도 파괴되지 않지만, 한동안 사용할 수 없습니다.  폭주 효과의 남은 턴: 38.
+AP RAGE SPELLBOOK 열세 턴 뒤 영웅 981/1000 투명 0 걸린 시간 15.0 금화 0 바닥 0 | Brute(E)487 Brute(E)487 Brute(E)284
+AP CHECK 좋음 SPELLBOOK 뜻밖의 동료 0
+AP CHECK 좋음 SPELLBOOK SPELLBOOK 남은 25 투명 0
+[GAME] ** 불안정한 마법책이(가) 황금 속에서 식어 간다. 40턴 동안 사용할 수 없다.
+AP CHECK 좋음 SPELLBOOK 끝: 식는 중 38 가방 null 황금 1/1 동료 0 투명 0
+AP CHECK 좋음 쓴 턴만큼 식음 40
+[GAME] ++ 불안정한 마법책이(가) 다 식어 당신에게 돌아왔다.
+AP CHECK 좋음 SPELLBOOK 다 식어 돌아옴 com.shatteredpixel.shatteredpixeldungeon.items.artifacts.UnstableSpellbook@2df65a56 황금 1
+[GAME] ++ 인도자의 랜턴이(가) 폭주하기 시작했다!
+AP CHECK 좋음 폭주 시작 LANTERN 충전 50.4 황금 0
+AP RAGE LANTERN 꺼지지 않는 빛: 눈부신 빛이 4타일 이내의 모든 적에게 매 턴 5-11의 피해를 입히고 _실명_시킵니다. 당신은 실명에 면역이 되며, 투사체 마법은 빛에 닿아 사라집니다.  폭주가 끝나면 _인도자의 랜턴_은(는) 파괴됩니다.  폭주 효과의 남은 턴: 43.
+AP RAGE LANTERN 열세 턴 뒤 영웅 1000/1000 투명 0 걸린 시간 15.0 금화 0 바닥 0 | Brute(E)489 Blindness1.0 Swarm(E)50 Brute(E)481 Blindness1.0 Brute(E)298 Blindness1.0
+AP CHECK 좋음 LANTERN 뜻밖의 동료 0
+[GAME] @@ 던전의 3층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+AP CHECK 좋음 LANTERN 이어 하기 뒤 LANTERN 남은 30 투명 0
+[GAME] -- 인도자의 랜턴이(가) 제 힘을 견디지 못하고 산산이 부서졌다!
+AP CHECK 좋음 LANTERN 끝: 파괴 가방 null 황금 0/0 동료 0 투명 0
+AP CHECK 좋음 LANTERN 돌아오지 않음 null 황금 0
+[GAME] @@ 배지 해금: 능숙한 몬스터 사냥꾼 (한 판에 적 50마리 처치)
+[GAME] ++ 악마 계약서이(가) 폭주하기 시작했다!
+AP CHECK 좋음 폭주 시작 CONTRACT 충전 50.4 황금 1
+AP RAGE CONTRACT 풀려난 악마들: 계약서에 갇혀 있던 _악마 셋_이 뛰쳐나와 당신을 위해 싸웁니다. 악마가 쓰러지면 잠시 후 다른 악마가 뒤를 잇습니다.  황금이 _악마 계약서_을(를) 감싸고 있어 폭주가 끝나도 파괴되지 않지만, 한동안 사용할 수 없습니다.  폭주 효과의 남은 턴: 38.
+AP RAGE CONTRACT 열세 턴 뒤 영웅 1000/1000 투명 0 걸린 시간 15.0 금화 0 바닥 0 | Brute(E)600 Eye(A)68 Pact RipperDemon(A)41 Pact Brute(E)406 Brute(E)600 Succubus(A)54 Pact
+AP CHECK 좋음 CONTRACT 동료 3
+AP CHECK 좋음 CONTRACT CONTRACT 남은 25 투명 0
+[GAME] ** 악마 계약서이(가) 황금 속에서 식어 간다. 40턴 동안 사용할 수 없다.
+AP CHECK 좋음 CONTRACT 끝: 식는 중 38 가방 null 황금 1/1 동료 0 투명 0
+AP CHECK 좋음 쓴 턴만큼 식음 40
+[GAME] ++ 악마 계약서이(가) 다 식어 당신에게 돌아왔다.
+AP CHECK 좋음 CONTRACT 다 식어 돌아옴 com.shatteredpixel.shatteredpixeldungeon.items.artifacts.DemonContract@29962b2f 황금 1
+[GAME] ++ 액체 황금이(가) 폭주하기 시작했다!
+AP CHECK 좋음 폭주 시작 GOLD 충전 50.4 황금 1
+AP RAGE GOLD 황금의 손: 당신의 공격이 _25%_의 추가 피해를 입히고, 30% 확률로 적을 3턴 동안 _금으로 굳힙니다_. 처치한 적은 _금화_를 남기며, 당신의 모든 행동이 _25%_ 빨라집니다. 보스는 금으로 굳는 대신 불구가 됩니다.  황금이 _액체 황금_을(를) 감싸고 있어 폭주가 끝나도 파괴되지 않지만, 한동안 사용할 수 없습니다.  폭주 효과의 남은 턴: 38.
+AP RAGE GOLD 열세 턴 뒤 영웅 1000/1000 투명 0 걸린 시간 13.0 금화 0 바닥 0 | Brute(E)600 Brute(E)600 Brute(E)346 ParalysisResist GnollExile(E)24
+AP CHECK 좋음 GOLD 뜻밖의 동료 0
+AP CHECK 좋음 GOLD GOLD 남은 27 투명 0
+[GAME] ** 액체 황금이(가) 황금 속에서 식어 간다. 40턴 동안 사용할 수 없다.
+AP CHECK 좋음 GOLD 끝: 식는 중 38 가방 null 황금 1/1 동료 0 투명 0
+AP CHECK 좋음 쓴 턴만큼 식음 40
+[GAME] ++ 액체 황금이(가) 다 식어 당신에게 돌아왔다.
+AP CHECK 좋음 GOLD 다 식어 돌아옴 com.shatteredpixel.shatteredpixeldungeon.items.artifacts.LiquidGold@6af609ea 황금 1
+[GAME] ++ 성서이(가) 폭주하기 시작했다!
+AP CHECK 좋음 폭주 시작 OTHER 충전 50.4 황금 1
+AP RAGE OTHER 날뛰는 마력: 공격의 피해량이 _40%_ 증가하고, 받는 피해가 _25%_ 감소합니다.  황금이 _성서_을(를) 감싸고 있어 폭주가 끝나도 파괴되지 않지만, 한동안 사용할 수 없습니다.  폭주 효과의 남은 턴: 38.
+AP RAGE OTHER 열세 턴 뒤 영웅 1000/1000 투명 0 걸린 시간 15.0 금화 0 바닥 0 | Brute(E)600 Brute(E)278 Brute(E)600
+AP CHECK 좋음 OTHER 뜻밖의 동료 0
+AP CHECK 좋음 OTHER OTHER 남은 25 투명 0
+[GAME] ** 성서이(가) 황금 속에서 식어 간다. 40턴 동안 사용할 수 없다.
+AP CHECK 좋음 OTHER 끝: 식는 중 38 가방 null 황금 1/1 동료 0 투명 0
+AP CHECK 좋음 쓴 턴만큼 식음 40
+[GAME] ++ 성서이(가) 다 식어 당신에게 돌아왔다.
+AP CHECK 좋음 OTHER 다 식어 돌아옴 com.shatteredpixel.shatteredpixeldungeon.items.artifacts.HolyTome@679d0be8 황금 1
+[GAME] -- 해골 열쇠이(가) 제 힘을 견디지 못하고 산산이 부서졌다!
+AP CHECK 좋음 잔해 에너지 32 섬광 60 (60이어야 함)
+AP CHECK 좋음 냉각 0.39999998
+AP CHECK 좋음 버프가 억지로 풀려도 유물은 돌아옴
+[GAME] @@ 배지 해금: 결투자 해금! (2티어 이상의 무기를 힘 패널티 없이 착용해 결투자 해금)
+[GAME] ** 예지의 부적이(가) 황금 속에서 식어 간다. 2턴 동안 사용할 수 없다.
+[GAME] ++ 예지의 부적이(가) 다 식어 당신에게 돌아왔다.
+AP CHECK 좋음 가방이 가득 차면 발밑에 com.shatteredpixel.shatteredpixeldungeon.items.artifacts.TalismanOfForesight@58aa1d72
+AP GOLD 폭주 문제 0
+AP DONE

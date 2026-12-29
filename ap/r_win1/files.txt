@@ -1,0 +1,17 @@
+cov.exec
+fz_rank11_0.png
+fz_rank2_0.png
+fz_rank3_0.png
+fz_rank6_0.png
+fz_rank7_0.png
+fz_rank9_0.png
+fz_surface_COLLECTOR_0.png
+fz_surface_DUELIST_0.png
+fz_surface_GAMBLER2_0.png
+fz_surface_GAMBLER_0.png
+fz_surface_MAGE2_0.png
+fz_surface_MAGIC_KNIGHT_0.png
+fz_surface_TAMER_0.png
+fz_surface_VAMPIRE_0.png
+fz_surface_WARRIOR2_0.png
+log.txt
