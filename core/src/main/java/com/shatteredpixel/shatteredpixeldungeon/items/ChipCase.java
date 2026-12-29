@@ -250,7 +250,7 @@ public class ChipCase extends Item {
 				if (t.isAlive()) Buff.prolong( t, Chill.class, 5f );
 				break;
 			case GREEN:
-				if (t.isAlive()) Buff.affect( t, Poison.class ).set( 4 + hero.lvl / 3f );
+				if (t.isAlive()) Buff.affect( t, Poison.class ).set( 5 + hero.lvl / 3f );
 				break;
 			case BLACK:
 				if (t.isAlive()) Buff.prolong( t, Vulnerable.class, 8f );

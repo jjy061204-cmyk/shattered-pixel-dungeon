@@ -33,6 +33,8 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.spells.GuidingLight;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.items.KindofMisc;
+import com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfEnergy;
+import com.shatteredpixel.shatteredpixeldungeon.levels.VaultLevel;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
 import com.watabou.utils.Bundle;
@@ -80,7 +82,7 @@ public class Artifact extends KindofMisc {
 
 	//자연 충전 속도 (에너지의 반지까지 셈)
 	public float rate( Char target ){
-		return com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfEnergy.artifactChargeMultiplier( target ) * (gilded() ? GILD_RATE : 1f);
+		return rechargeSpeedMultiplier( target ) * (gilded() ? GILD_RATE : 1f);
 	}
 
 	//유물이 폭주를 시작하기 직전 (RelicRage): 불러낸 것을 거두고 담긴 것을 돌려줌
@@ -140,6 +142,12 @@ public class Artifact extends KindofMisc {
 			return false;
 
 		} else {
+
+			//standard artifacts cannot be used inside the vault, mainly to prevent exploits with temp vault inventory
+			if (Dungeon.level instanceof VaultLevel && !unique){
+				GLog.w( Messages.get(Artifact.class, "cannot_wear_vault") );
+				return false;
+			}
 
 			if (super.doEquip( hero )){
 
@@ -326,6 +334,28 @@ public class Artifact extends KindofMisc {
 	
 	public void charge(Hero target, float amount){
 		//do nothing by default;
+	}
+
+	public static float rechargeSpeedMultiplier(Char target){
+		float multiplier = 1f;
+
+		multiplier *= RingOfEnergy.rechargeSpeedMultiplier(target);
+
+		if (target instanceof Hero
+				&& ((Hero) target).heroClass != HeroClass.ROGUE
+				&& ((Hero) target).hasTalent(Talent.LIGHT_CLOAK)){
+			multiplier *= 1f + (0.2f * ((Hero) target).pointsInTalent(Talent.LIGHT_CLOAK)/3f);
+		}
+
+		//모드: 유물수집가 - 특성과 보관인 전직
+		if (target instanceof Hero){
+			Hero h = (Hero) target;
+			if (h.hasTalent(Talent.OVERCHARGE)) multiplier *= 1f + 0.1f * h.pointsInTalent(Talent.OVERCHARGE);
+			if (h.subClass == com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroSubClass.CURATOR) multiplier *= 1.15f;
+			if (h.hasTalent(Talent.STEADY_CHARGE) && h.shielding() > 0) multiplier *= 1f + 0.1f * h.pointsInTalent(Talent.STEADY_CHARGE);
+		}
+
+		return multiplier;
 	}
 
 	public class ArtifactBuff extends Buff {

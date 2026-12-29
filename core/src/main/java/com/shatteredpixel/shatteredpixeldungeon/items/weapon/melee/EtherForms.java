@@ -132,7 +132,7 @@ public class EtherForms {
 				break;
 			}
 			case DAGGER:
-				Buff.affect( enemy, Poison.class ).set( Math.round( (2 + 2*tier) * b ) );
+				Buff.affect( enemy, Poison.class ).set( Math.round( (3 + 2*tier) * b ) );
 				if (es != null) es.burst( 0xFF8BC34A, 4 );
 				break;
 			case AXE:

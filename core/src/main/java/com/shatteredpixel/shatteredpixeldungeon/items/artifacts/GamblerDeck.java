@@ -52,7 +52,6 @@ import com.shatteredpixel.shatteredpixeldungeon.effects.Speck;
 import com.shatteredpixel.shatteredpixeldungeon.effects.particles.ShadowParticle;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.items.potions.exotic.PotionOfCleansing;
-import com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfEnergy;
 import com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfBlastWave;
 import com.shatteredpixel.shatteredpixeldungeon.mechanics.Ballistica;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
@@ -390,7 +389,7 @@ public class GamblerDeck extends Artifact {
 				hurt( hero, t, 1f ); if (t.isAlive()) Buff.prolong( t, Chill.class, dur( 5f ) ); break;
 			case DEVIL:     //악마: 피해 + 중독 + 불구
 				hurt( hero, t, 0.8f );
-				if (t.isAlive()){ Buff.affect( t, Poison.class ).set( dur( 3 + hero.lvl / 3f ) ); Buff.prolong( t, Cripple.class, dur( 5f ) ); }
+				if (t.isAlive()){ Buff.affect( t, Poison.class ).set( dur( 4 + hero.lvl / 3f ) ); Buff.prolong( t, Cripple.class, dur( 5f ) ); }
 				break;
 			case TOWER:     //탑: 번개 피해, 곁의 적에게 튀어 감
 				hurt( hero, t, 1.3f );

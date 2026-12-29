@@ -29,7 +29,7 @@ public class ItemSpriteSheet {
 
 	public static final int SIZE = 16;
 
-	private static final int TX_WIDTH = 256;
+	public static final int TX_WIDTH = 256;
 	//모드: 아래쪽에 모드 전용 줄(33줄~)을 붙여서 높이를 늘림
 	private static final int TX_HEIGHT = 1024;   //60~63줄: 현대 도시 음식 60종 (tools/art-src/market/market_items2.py)   //58·59줄: 현대 상점가 음식 29종 (tools/art-src/market/market_items.py)   //54줄: 칩 슈터의 칩 케이스·칩 (tools/art-src/another/master_subs.py)   //53줄: 어나더 테이머 '소환사'(소환 주문서·계약 반지, tools/art-src/summoner/icons.py)   //51~52줄: 도박사 전용 상점(플래티넘) 물건   //47~48줄: 어나더 마스터의 4·5성 변형 장비 30종.   //39~41줄: 에테르 점토 무기 모양, 42~43줄: 정령 탄, 44줄: 모드 무기 둘째 줄(포커 카드), 45~46줄: 뽑기 테마 장비(폭풍의 성·스팀펑크)·카지노 음식
 	//items.png 높이와 반드시 같아야 함 (다르면 모든 아이템 그림이 어긋남)
@@ -38,15 +38,55 @@ public class ItemSpriteSheet {
 
 	public static TextureFilm film = new TextureFilm( TX_WIDTH, TX_HEIGHT, SIZE, SIZE );
 
+	//Item sprites beyond this threshold will use a separate spritesheet file that Shattered will never touch
+	// This makes it easier for games based on shattered to create their own sprites while also merging changes from upstream
+	public static int CUSTOM_THRESHOLD = 10_000;
+	public static int CUST = CUSTOM_THRESHOLD; //shorthand
+
+	//We assume that the second spritesheet has the same width (16 items), but it can be taller or shorter
+	private static final int CUST_TX_HEIGHT = 256;
+	public static TextureFilm cust_film = new TextureFilm( TX_WIDTH, CUST_TX_HEIGHT, SIZE, SIZE );
+
 	private static int xy(int x, int y){
 		x -= 1; y -= 1;
 		return x + WIDTH*y;
 	}
 
 	private static void assignItemRect( int item, int width, int height ){
-		int x = (item % WIDTH) * SIZE;
-		int y = (item / WIDTH) * SIZE;
-		film.add( item, x, y, x+width, y+height);
+		if (item < CUSTOM_THRESHOLD){
+			int x = (item % WIDTH) * SIZE;
+			int y = (item / WIDTH) * SIZE;
+			film.add(item, x, y, x + width, y + height);
+		} else {
+			item -= CUSTOM_THRESHOLD;
+			int x = (item % WIDTH) * SIZE;
+			int y = (item / WIDTH) * SIZE;
+			cust_film.add(item, x, y, x + width, y + height);
+		}
+	}
+
+	public static String getTex(int item){
+		if (item < CUSTOM_THRESHOLD){
+			return Assets.Sprites.ITEMS;
+		} else {
+			return Assets.Custom.ITEMS_CUSTOM;
+		}
+	}
+
+	public static TextureFilm getFilm(int item){
+		if (item < CUSTOM_THRESHOLD){
+			return film;
+		} else {
+			return cust_film;
+		}
+	}
+
+	public static RectF getFrame(int item){
+		if (item < CUSTOM_THRESHOLD){
+			return film.get(item);
+		} else {
+			return cust_film.get(item-CUSTOM_THRESHOLD);
+		}
 	}
 
 	private static final int PLACEHOLDERS   =                               xy(1, 1);   //18 slots
@@ -836,6 +876,16 @@ public class ItemSpriteSheet {
 		assignItemRect(CITY_PAGE,   10, 11);
 		assignItemRect(HALLS_PAGE,  10, 11);
 	}
+
+	/***********************
+	 * Developers can place new item sprites here, using CUSTOM_THRESHOLD as a new start value
+	 *
+	 * for example:
+	 * public static final int NEW_ITEM = CUSTOM_THRESHOLD;
+	 * static {
+	 *     assignItemRect(NEW_ITEM,  10, 10);
+	 * }
+	 ***********************/
 
 	//===== 모드 전용 줄 (33줄부터) =====
 	//원작 그림과 섞이지 않도록 모드 아이템은 이 아래에만 추가
@@ -1686,6 +1736,8 @@ public class ItemSpriteSheet {
 		public static final int SIZE = 8;
 
 		public static TextureFilm film = new TextureFilm( Assets.Sprites.ITEM_ICONS, SIZE, SIZE );
+		//just like with items we assume the custom texture is the same width
+		public static TextureFilm custFilm = new TextureFilm( Assets.Sprites.ITEM_ICONS, SIZE, SIZE );
 
 		private static int xy(int x, int y){
 			x -= 1; y -= 1;
@@ -1693,9 +1745,32 @@ public class ItemSpriteSheet {
 		}
 
 		private static void assignIconRect( int item, int width, int height ){
-			int x = (item % WIDTH) * SIZE;
-			int y = (item / WIDTH) * SIZE;
-			film.add( item, x, y, x+width, y+height);
+			if (item < CUSTOM_THRESHOLD){
+				int x = (item % WIDTH) * SIZE;
+				int y = (item / WIDTH) * SIZE;
+				film.add(item, x, y, x + width, y + height);
+			} else {
+				item -= CUSTOM_THRESHOLD;
+				int x = (item % WIDTH) * SIZE;
+				int y = (item / WIDTH) * SIZE;
+				custFilm.add(item, x, y, x + width, y + height);
+			}
+		}
+
+		public static String getTex(int item){
+			if (item < CUSTOM_THRESHOLD){
+				return Assets.Sprites.ITEM_ICONS;
+			} else {
+				return Assets.Custom.ITEM_ICONS_CUSTOM;
+			}
+		}
+
+		public static RectF getFrame(int item){
+			if (item < CUSTOM_THRESHOLD){
+				return film.get(item);
+			} else {
+				return custFilm.get(item-CUSTOM_THRESHOLD);
+			}
 		}
 
 		private static final int RINGS          =                            xy(1, 1);  //16 slots
@@ -1857,6 +1932,12 @@ public class ItemSpriteSheet {
 		static {
 			for (int i = 0; i < 32; i++) assignIconRect( spirit( i ), 8, 8 );
 		}
+
+		/***********************
+		 * Just as with Item sprites, new icons can be added here using CUSTOM_THRESHOLD as a new start value
+		 ***********************/
+
+
 
 	}
 

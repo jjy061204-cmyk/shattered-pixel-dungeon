@@ -583,7 +583,7 @@ public class DragonNestMobs {
 
 		void follow( int from, int to ){
 			move( to, true );
-			if (sprite != null) moveSprite( from, to );
+			if (sprite != null) moveSprite( from, pos );   //현기증에 걸리면 다른 칸으로 갔을 수 있음
 		}
 
 		//머리에서 떨어지면 (순간이동·밀려남 등) 머리 곁 빈칸으로 다시 붙음

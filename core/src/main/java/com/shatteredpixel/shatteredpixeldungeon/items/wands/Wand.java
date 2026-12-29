@@ -879,13 +879,26 @@ public abstract class Wand extends Item {
 		}
 	};
 	
+	//충전의 반지와 특성을 함께 셈한 충전 속도 (모드: 마도사의 마나도 같은 속도로 차오름)
+	public static float rechargeSpeedMultiplier( Char target ){
+		float multiplier = RingOfEnergy.rechargeSpeedMultiplier(target);
+
+		if (target instanceof Hero
+				&& ((Hero) target).heroClass != HeroClass.CLERIC
+				&& ((Hero) target).hasTalent(Talent.LIGHT_READING)){
+			multiplier *= 1f + (0.2f * ((Hero) target).pointsInTalent(Talent.LIGHT_READING)/3f);
+		}
+
+		return multiplier;
+	}
+
 	public class Charger extends Buff {
 		
 		private static final float BASE_CHARGE_DELAY = 10f;
 		private static final float SCALING_CHARGE_ADDITION = 40f;
 		private static final float NORMAL_SCALE_FACTOR = 0.875f;
 
-		private static final float CHARGE_BUFF_BONUS = 0.25f;
+		public static final float CHARGE_BUFF_BONUS = 0.25f;
 
 		float scalingFactor = NORMAL_SCALE_FACTOR;
 
@@ -928,9 +941,13 @@ public abstract class Wand extends Item {
 			float turnsToCharge = (float) (BASE_CHARGE_DELAY
 					+ (SCALING_CHARGE_ADDITION * Math.pow(scalingFactor, missingCharges)));
 
-			if (Regeneration.regenOn())
-				partialCharge += (1f/turnsToCharge) * RingOfEnergy.wandChargeMultiplier(target) * chargeSpeed()
-						* com.shatteredpixel.shatteredpixeldungeon.actors.buffs.MovieAfterglow.wandMult(target);   //모드: SF 영화의 여운
+			if (Regeneration.regenOn()) {
+				float chargeToGain = (1f / turnsToCharge);
+				chargeToGain *= rechargeSpeedMultiplier(target);
+
+				chargeToGain *= chargeSpeed() * com.shatteredpixel.shatteredpixeldungeon.actors.buffs.MovieAfterglow.wandMult(target);   //모드: SF 영화의 여운
+				partialCharge += chargeToGain;
+			}
 
 			for (Recharging bonus : target.buffs(Recharging.class)){
 				if (bonus != null && bonus.remainder() > 0f) {

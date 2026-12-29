@@ -24,7 +24,6 @@ package com.shatteredpixel.shatteredpixeldungeon.tiles;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.levels.Level;
 import com.watabou.noosa.Image;
-import com.watabou.noosa.NoosaScript;
 import com.watabou.noosa.TextureFilm;
 import com.watabou.noosa.Tilemap;
 import com.watabou.utils.Bundlable;
@@ -93,12 +92,6 @@ public abstract class CustomTilemap implements Bundlable {
 			public void update() {
 				super.update();
 				onVisUpdate( this );
-			}
-
-			@Override
-			protected NoosaScript script() {
-				//allow lighting for custom tilemaps
-				return NoosaScript.get();
 			}
 
 			@Override

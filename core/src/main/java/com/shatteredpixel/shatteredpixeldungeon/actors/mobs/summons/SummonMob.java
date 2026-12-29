@@ -233,7 +233,7 @@ public abstract class SummonMob extends Mob {
 						} break;
 			case BERSERK: if (HP * 2 < HT) damage = Math.round( damage * 1.2f ); break;
 			case SLAYER:  if (boss) damage = Math.round( damage * 1.25f ); break;
-			case POISON:  if (Random.Int( 10 ) < 3) Buff.affect( enemy, Poison.class ).set( 2 + tier ); break;
+			case POISON:  if (Random.Int( 10 ) < 3) Buff.affect( enemy, Poison.class ).set( 3 + tier ); break;
 			case ROOT:    if (!boss && Random.Int( 5 ) == 0 && !enemy.flying) Buff.prolong( enemy, Roots.class, 2f ); break;
 			case TERROR:  if (!boss && Random.Int( 20 ) < 3) Buff.prolong( enemy, Terror.class, 3f ).object = id(); break;
 			case PACK:

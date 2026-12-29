@@ -53,7 +53,6 @@ import com.shatteredpixel.shatteredpixeldungeon.items.armor.Armor;
 import com.shatteredpixel.shatteredpixeldungeon.items.armor.JourneySteps;
 import com.shatteredpixel.shatteredpixeldungeon.items.EquipableItem;
 import com.shatteredpixel.shatteredpixeldungeon.items.bags.Bag;
-import com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfEnergy;
 import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfRetribution;
 import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.exotic.ScrollOfPsionicBlast;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.Weapon;
@@ -82,6 +81,7 @@ import com.shatteredpixel.shatteredpixeldungeon.windows.WndInfoItem;
 import com.shatteredpixel.shatteredpixeldungeon.windows.WndOptions;
 import com.shatteredpixel.shatteredpixeldungeon.windows.WndQuest;
 import com.shatteredpixel.shatteredpixeldungeon.windows.WndUseItem;
+import com.watabou.noosa.Camera;
 import com.watabou.noosa.Game;
 import com.watabou.noosa.audio.Sample;
 import com.watabou.utils.Bundle;
@@ -231,6 +231,10 @@ public class DriedRose extends Artifact {
 				//모드: 몸을 빌리고 있을 때는 유령을 불러냄
 				held.detach();
 			} else if (ghost != null && ghost != Stasis.getStasisAlly()){
+				//pan to ghost if it isn't on screen
+				if (!ghost.sprite.isVisible()){
+					Camera.main.panFollow(ghost.sprite, 5f);
+				}
 				GameScene.selectCell(ghostDirector);
 			}
 			
@@ -579,6 +583,11 @@ public class DriedRose extends Artifact {
 		
 		@Override
 		public void onSelect(Integer cell) {
+			//pan back to the hero if we panned to the ghost
+			if (Camera.main.followTarget() == ghost.sprite) {
+				Camera.main.panFollow(Dungeon.hero.sprite, 5f);
+			}
+
 			if (cell == null) return;
 
 			//모드: 유물수집가 — 적을 고르면 공격할지 깃들지 물음
@@ -771,10 +780,6 @@ public class DriedRose extends Artifact {
 		public Weapon weapon(){
 			if (rose != null)   return rose.weapon;
 			else                return null;
-		}
-
-		public void clearWeapon(){
-			if (rose != null) rose.weapon = null;
 		}
 
 		public Armor armor(){

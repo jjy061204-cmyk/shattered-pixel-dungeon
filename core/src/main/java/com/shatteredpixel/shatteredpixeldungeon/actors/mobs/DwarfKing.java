@@ -110,6 +110,10 @@ public class DwarfKing extends Mob {
 
 	private float summonCooldown = 0;
 	private float abilityCooldown = 0;
+	public static final int SECOND_PHASE_SUMMONS = 12;
+	public static final int SECOND_SUMMONS_CHAL  = 18;
+
+	//판마다 다시 셈하도록 static으로 두지 않음
 	private final int MIN_COOLDOWN = com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.on() ? 14 : Dungeon.isChallenged(Challenges.STRONGER_BOSSES) ? 8 : 10;
 	private final int MAX_COOLDOWN = com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.on() ? 18 : Dungeon.isChallenged(Challenges.STRONGER_BOSSES) ? 10 : 14;
 
@@ -163,6 +167,7 @@ public class DwarfKing extends Mob {
 			throwItems();
 		}
 
+		//first phase, summons + abilities with minions
 		if (phase == 1) {
 
 			if (summonCooldown <= 0 && !crowded()
@@ -208,103 +213,126 @@ public class DwarfKing extends Mob {
 				abilityCooldown--;
 			}
 
-		} else if (phase == 2){
+		//fight is between heroes and summons in 2nd phase, so we return at the end of this block
+		} else if (phase == 2) {
 
-			if (com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.on()){
-				return invertedWave();
-			} else if (Dungeon.isChallenged(Challenges.STRONGER_BOSSES)){
-				//challenge logic
-				if (summonsMade < 6){
-					if (summonsMade == 0) {
-						sprite.centerEmitter().start(Speck.factory(Speck.SCREAM), 0.4f, 2);
-						Sample.INSTANCE.play(Assets.Sounds.CHALLENGE);
-						yell(Messages.get(this, "wave_1"));
-					}
-					summonSubject(3, DKGhoul.class);
-					summonSubject(3, DKGhoul.class);
-					spend(3 * TICK);
-					summonsMade += 2;
-					return true;
-				} else if (shielding() <= 300 && summonsMade < 12){
-					if (summonsMade == 6) {
-						sprite.centerEmitter().start(Speck.factory(Speck.SCREAM), 0.4f, 2);
-						Sample.INSTANCE.play(Assets.Sounds.CHALLENGE);
-						yell(Messages.get(this, "wave_2"));
-					}
-					summonSubject(3, DKGhoul.class);
-					summonSubject(3, DKGhoul.class);
-					if (summonsMade == 6) {
-						summonSubject(3, DKMonk.class);
-					} else {
-						summonSubject(3, DKWarlock.class);
-					}
-					summonsMade += 3;
-					spend(3*TICK);
-					return true;
-				} else if (shielding() <= 150 && summonsMade < 18) {
-					if (summonsMade == 12) {
-						sprite.centerEmitter().start(Speck.factory(Speck.SCREAM), 0.4f, 2);
-						Sample.INSTANCE.play(Assets.Sounds.CHALLENGE);
-						yell(Messages.get(this, "wave_3"));
-						summonSubject(3, DKWarlock.class);
-						summonSubject(3, DKMonk.class);
-						summonSubject(3, DKGhoul.class);
-						summonSubject(3, DKGhoul.class);
-						summonsMade += 4;
-						spend(3*TICK);
-					} else {
-						summonSubject(3, DKGolem.class);
-						summonSubject(3, DKGolem.class);
-						summonsMade += 2;
-						spend(TICK);
-					}
-					return true;
-				} else {
-					spend(TICK);
-					return true;
+			if (com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.on()) return invertedWave();
+
+			boolean isChallenged = Dungeon.isChallenged(Challenges.STRONGER_BOSSES);
+			int totalSummons = isChallenged ? SECOND_SUMMONS_CHAL : SECOND_PHASE_SUMMONS;
+
+			//first round of summons, just ghouls
+			if (summonsMade < totalSummons/3){
+				if (summonsMade == 0) {
+					sprite.centerEmitter().start(Speck.factory(Speck.SCREAM), 0.4f, 2);
+					Sample.INSTANCE.play(Assets.Sounds.CHALLENGE);
+					yell(Messages.get(this, "wave_1"));
 				}
-			} else {
-				//non-challenge logic
-				if (summonsMade < 4) {
-					if (summonsMade == 0) {
-						sprite.centerEmitter().start(Speck.factory(Speck.SCREAM), 0.4f, 2);
-						Sample.INSTANCE.play(Assets.Sounds.CHALLENGE);
-						yell(Messages.get(this, "wave_1"));
-					}
+				summonSubject(3, DKGhoul.class);
+				summonsMade++;
+				//chal version spawns 3x2 ghouls instead of 4x1
+				if (isChallenged){
 					summonSubject(3, DKGhoul.class);
-					spend(3 * TICK);
 					summonsMade++;
-					return true;
-				} else if (shielding() <= 200 && summonsMade < 8) {
-					if (summonsMade == 4) {
-						sprite.centerEmitter().start(Speck.factory(Speck.SCREAM), 0.4f, 2);
-						Sample.INSTANCE.play(Assets.Sounds.CHALLENGE);
-						yell(Messages.get(this, "wave_2"));
-					}
-					if (summonsMade == 7) {
+				}
+				spend(3 * TICK);
+
+			//second round, faster summons, but still mostly ghouls
+			} else if (shielding() <= 2*HT/3 && summonsMade < 2*totalSummons/3){
+				if (summonsMade == totalSummons/3) {
+					sprite.centerEmitter().start(Speck.factory(Speck.SCREAM), 0.4f, 2);
+					Sample.INSTANCE.play(Assets.Sounds.CHALLENGE);
+					yell(Messages.get(this, "wave_2"));
+				}
+
+				//non-chal summons 3 ghouls then a warlock or monk over 4 quick sets
+				if (!isChallenged){
+					if (summonsMade == (2*totalSummons/3) - 1) {
 						summonSubject(3, Random.Int(2) == 0 ? DKMonk.class : DKWarlock.class);
 					} else {
 						summonSubject(3, DKGhoul.class);
 					}
 					summonsMade++;
 					spend(TICK);
-					return true;
-				} else if (shielding() <= 100 && summonsMade < 12) {
+
+				//chal version is much more aggressive, two sets of 2x ghouls and a monk then warlock
+				//longer delay though
+				} else {
+					summonSubject(3, DKGhoul.class);
+					summonSubject(3, DKGhoul.class);
+					//first monk, then warlock
+					if (summonsMade == totalSummons/3) {
+						summonSubject(3, DKMonk.class);
+					} else {
+						summonSubject(3, DKWarlock.class);
+					}
+					summonsMade += 3;
+					spend(3*TICK);
+				}
+
+			//third and final round, strongest and fastest
+			} else if (shielding() <= HT/3 && summonsMade < totalSummons){
+				if (summonsMade == 2*totalSummons/3) {
 					sprite.centerEmitter().start(Speck.factory(Speck.SCREAM), 0.4f, 2);
 					Sample.INSTANCE.play(Assets.Sounds.CHALLENGE);
 					yell(Messages.get(this, "wave_3"));
-					summonSubject(4, DKWarlock.class);
-					summonSubject(4, DKMonk.class);
-					summonSubject(4, DKGhoul.class);
-					summonSubject(4, DKGhoul.class);
-					summonsMade = 12;
+				}
+
+				//initial summoning is same between versions, a little faster with chals
+				if (summonsMade == 2*totalSummons/3) {
+					int delay = isChallenged ? 3 : 4;
+					summonSubject(delay, DKWarlock.class);
+					summonSubject(delay, DKMonk.class);
+					summonSubject(delay, DKGhoul.class);
+					summonSubject(delay, DKGhoul.class);
+					summonsMade += 4;
+					spend(delay * TICK);
+
+				//challenge version also has a second set, summoning two golems!
+				} else if (isChallenged){
+					summonSubject(3, DKGolem.class);
+					summonSubject(3, DKGolem.class);
+					summonsMade += 2;
 					spend(TICK);
-					return true;
+				}
+
+			} else {
+
+				boolean minionAlive = buff(Summoning.class) != null;
+				if (!minionAlive) {
+					for (Char ch : getSubjects()) {
+						if (ch.buff(KingDamager.class) != null) {
+							minionAlive = true;
+							break;
+						}
+					}
+				}
+
+				//if no minions are alive and we aren't launching into another summon set
+				// then something went wrong and we need to adjust variables accordingly
+				if (!minionAlive){
+					int toDmg = 0;
+					if (summonsMade <= totalSummons/3){
+						toDmg = shielding() - 2*HT/3;
+						summonsMade = totalSummons/3;
+					} else if (summonsMade <= 2*totalSummons/3){
+						toDmg = shielding() - HT/3;
+						summonsMade = 2*totalSummons/3;
+					} else {
+						toDmg = shielding();
+						summonsMade = totalSummons;
+					}
+					damage(toDmg, new KingDamager());
+					//we'll act again right away
+
 				} else {
 					spend(TICK);
-					return true;
 				}
 			}
+
+			//never do normal actions during phase 2
+			return true;
+		//third phase, rapid summons
 		} else if (com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.on() && phase == 3){
 			if (buffs(Summoning.class).isEmpty() && !crowded() && summonSubject(4)) summonsMade++;
 		} else if (phase == 3 && buffs(Summoning.class).size() < 4){
@@ -323,8 +351,8 @@ public class DwarfKing extends Mob {
 
 	//옥좌 단계에서 나오는 하수인 수. 하나가 쓰러질 때마다 보호막이 이 몫만큼 깎임
 	private static int waveTotal(){
-		if (Dungeon.isChallenged(Challenges.STRONGER_BOSSES)) return com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.on() ? 12 : 18;
-		return com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.on() ? 8 : 12;
+		if (Dungeon.isChallenged(Challenges.STRONGER_BOSSES)) return com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.on() ? 12 : SECOND_SUMMONS_CHAL;
+		return com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.on() ? 8 : SECOND_PHASE_SUMMONS;
 	}
 
 	//세 차례로 나눠 나옴: 3·3·2마리 (강한 보스 도전 4·4·4). 앞 차례를 모두 쓰러뜨려야 다음 차례

@@ -33,44 +33,61 @@ public class RingOfTenacity extends Ring {
 		buffClass = Tenacity.class;
 	}
 
-	public String statsInfo() {
-		if (isIdentified()){
-			String info = Messages.get(this, "stats",
-					Messages.decimalFormat("#.##", 100f * (1f - Math.pow(0.85f, soloBuffedBonus()))), full( soloBuffedBonus() ));
-			if (isEquipped(Dungeon.hero) && soloBuffedBonus() != combinedBuffedBonus(Dungeon.hero)){
-				info += "\n\n" + Messages.get(this, "combined_stats",
-						Messages.decimalFormat("#.##", 100f * (1f - Math.pow(0.85f, combinedBuffedBonus(Dungeon.hero)))), full( combinedBuffedBonus(Dungeon.hero) ));
-			}
-			return info;
-		} else {
-			return Messages.get(this, "typical_stats", Messages.decimalFormat("#.##", 15f), full( 1 ));
-		}
+	//damage taken is reduced by up to 15% per level
+	private static final float MAX_DMG_FACTOR = 0.85f;
+	//모드(12-29 상향): 체력이 가득해도 효과의 4분의 1은 나고, 체력을 4분의 3 잃으면 최대가 됨
+	private static final float FLOOR = 0.25f;
+
+	public static float maxDamageMultiplier( int bonus ){
+		return (float)Math.pow(MAX_DMG_FACTOR, bonus);
 	}
 
-	public String upgradeStat1(int level){
-		if (cursed && cursedKnown) level = Math.min(-1, level-3);
-		return Messages.decimalFormat("#.##", 100f * (1f - Math.pow(0.85f, level+1))) + "%";
+	public static float maxDamageMultiplier( Char target ){
+		return maxDamageMultiplier(getBuffedBonus( target, Tenacity.class));
+	}
+
+	public static float effectiveDamageMultiplier( int bonus, float HPPercent ){
+		return (float)Math.pow(MAX_DMG_FACTOR, bonus * Math.min( 1f, FLOOR + Math.max( 0, HPPercent ) ));
+	}
+
+	public static float effectiveDamageMultiplier( Char target ){
+		float missingHPPercent = ((float)(target.HT - target.HP)/target.HT);
+		return effectiveDamageMultiplier(getBuffedBonus( target, Tenacity.class), missingHPPercent);
+	}
+
+	//모드: 체력이 가득할 때의 효과
+	private static String full( int lvl ){
+		return Messages.decimalFormat("#.##", 100f * (1f - effectiveDamageMultiplier( lvl, 0 )));
 	}
 
 	@Override
 	protected RingBuff buff( ) {
 		return new Tenacity();
 	}
-	
-	private static final float FLOOR = 0.25f;
 
-	private static String full( int lvl ){
-		return Messages.decimalFormat("#.##", 100f * (1f - Math.pow(0.85f, lvl * FLOOR)));
+	public class Tenacity extends RingBuff {}
+
+	@Override
+	public String statsInfo() {
+		if (isIdentified()){
+			String info = Messages.get(this, "stats",
+					Messages.decimalFormat("#.##", 100f * (1f - maxDamageMultiplier(soloBuffedBonus()))), full( soloBuffedBonus() ));
+
+			if (isEquipped(Dungeon.hero) && soloBuffedBonus() != combinedBuffedBonus(Dungeon.hero)){
+				info += "\n\n" + Messages.get(this, "combined_stats",
+						Messages.decimalFormat("#.##", 100f * (1f - maxDamageMultiplier(combinedBuffedBonus(Dungeon.hero)))), full( combinedBuffedBonus(Dungeon.hero) ));
+			}
+
+			return info;
+		} else {
+			return Messages.get(this, "typical_stats", Messages.decimalFormat("#.##", 100*(1f - maxDamageMultiplier(1))), full( 1 ));
+		}
 	}
 
-	public static float damageMultiplier( Char t ){
-		//(HT - HP)/HT = heroes current % missing health.
-		//모드(12-29 상향): 체력이 가득해도 효과의 4분의 1은 나고, 체력을 4분의 3 잃으면 최대가 됨
-		float power = Math.min( 1f, FLOOR + Math.max( 0, (float)(t.HT - t.HP)/t.HT ) );
-		return (float)Math.pow(0.85, getBuffedBonus( t, Tenacity.class) * power);
-	}
-
-	public class Tenacity extends RingBuff {
+	@Override
+	public String upgradeStat1(int level){
+		if (cursed && cursedKnown) level = Math.min(-1, level-3);
+		return Messages.decimalFormat("#.##", 100f * (1f - maxDamageMultiplier(level+1))) + "%";
 	}
 }
 

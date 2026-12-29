@@ -30,7 +30,6 @@ import android.os.Bundle;
 import android.view.ViewConfiguration;
 import android.window.OnBackInvokedCallback;
 import android.window.OnBackInvokedDispatcher;
-
 import com.badlogic.gdx.Files;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
@@ -67,8 +66,9 @@ public class AndroidLauncher extends AndroidApplication {
 			FreeType.initFreeType();
 		} catch (Exception e){
 			GdxNativesLoader.disableNativesLoading = true;
-			AndroidMissingNativesHandler.error = e;
-			Intent intent = new Intent(this, AndroidMissingNativesHandler.class);
+			Intent intent = new Intent(this, AndroidCrashHandler.class);
+			intent.putExtra(AndroidCrashHandler.EXCEPTION, e);
+			intent.putExtra(AndroidCrashHandler.TYPE, AndroidCrashHandler.TYPE_NATIVES);
 			startActivity(intent);
 			finish();
 			//let initialization continue for a moment so that we can set up things libGDX expects to be set up
@@ -90,10 +90,6 @@ public class AndroidLauncher extends AndroidApplication {
 				Game.versionCode = 0;
 			}
 
-			Gdx.app = this;
-
-			//we want to try and ID if we were installed by a 3rd party appstore.
-			// If so we vary update and news checking a bit.
 			String installer;
 			try {
 				if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R){
@@ -105,6 +101,11 @@ public class AndroidLauncher extends AndroidApplication {
 			} catch (Exception e) {
 				installer = "???";
 			}
+
+			Gdx.app = this;
+
+			//모드: 원작 4.0.4의 튕김 화면(원작 개발자에게 메일을 보내게 함)은 쓰지 않음.
+			// 튕긴 기록은 CrashLog가 조용히 파일로 남기고, 설정의 '실험 모드 버튼 표시'를 켜면 첫 화면에 보여 줌
 
 			//if we were installed by a known 3rd party appstore that auto-updates, disable update checking
 			if (UpdateImpl.supportsUpdates()

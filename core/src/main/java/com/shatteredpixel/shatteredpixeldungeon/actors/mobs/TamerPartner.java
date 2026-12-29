@@ -2503,7 +2503,7 @@ public class TamerPartner {
 		Bond b = bond( src );
 		int lvl = b == null ? 1 : b.level;
 		if (cls == Bleeding.class) Buff.affect( e, Bleeding.class ).set( 2 + lvl / 3f );
-		else if (cls == Poison.class) Buff.affect( e, Poison.class ).set( 3 + lvl / 3f );
+		else if (cls == Poison.class) Buff.affect( e, Poison.class ).set( 4 + lvl / 3f );
 		else if (cls == Ooze.class) Buff.affect( e, Ooze.class ).set( Ooze.DURATION );
 		else if (cls == Burning.class) Buff.affect( e, Burning.class ).reignite( e, 3f );
 		else if (cls == Charm.class){ Charm c = Buff.affect( e, Charm.class, dur ); c.object = src == null ? 0 : src.id(); }

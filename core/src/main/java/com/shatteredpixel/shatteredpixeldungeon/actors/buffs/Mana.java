@@ -22,7 +22,6 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageSpell;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.School;
 import com.shatteredpixel.shatteredpixeldungeon.effects.MageFX;
 import com.shatteredpixel.shatteredpixeldungeon.items.ArcaneTome;
-import com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfEnergy;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
 import com.shatteredpixel.shatteredpixeldungeon.ui.ActionIndicator;
@@ -148,7 +147,7 @@ public class Mana extends Buff implements ActionIndicator.Action {
 		bosses = Math.max( bosses, (Statistics.deepestFloor - 1) / 5 );
 		if (mana < max && Regeneration.regenOn()){
 			int before = current();
-			mana = Math.min( max, mana + max / FULL_TURNS * RingOfEnergy.wandChargeMultiplier( hero ) * MagusTalents.regenMult( hero ) );
+			mana = Math.min( max, mana + max / FULL_TURNS * com.shatteredpixel.shatteredpixeldungeon.items.wands.Wand.rechargeSpeedMultiplier( hero ) * MagusTalents.regenMult( hero ) );
 			if (current() != before) redraw();
 		}
 		mana = Math.min( mana, max );

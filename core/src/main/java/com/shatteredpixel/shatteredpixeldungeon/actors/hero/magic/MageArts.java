@@ -756,7 +756,7 @@ public class MageArts {
 						if (b != null) Buff.prolong( o, (Class<? extends FlavourBuff>) c, Math.max( 3f, b.cooldown() ) );
 					}
 					if (ch.buff( Burning.class ) != null) burn( o );
-					if (ch.buff( Poison.class ) != null) Buff.affect( o, Poison.class ).set( 5 );
+					if (ch.buff( Poison.class ) != null) Buff.affect( o, Poison.class ).set( 6 );
 					Bleeding blood = ch.buff( Bleeding.class );
 					if (blood != null) Buff.affect( o, Bleeding.class ).set( blood.level() );
 					if (seen( o.pos )) MageFX.play( FxSheet.D_HIT, o.sprite.center() );

@@ -51,6 +51,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroClass;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroSubClass;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.cleric.PowerOfMany;
+import com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.duelist.Challenge;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.huntress.SpiritHawk;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.spells.DivineSense;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.spells.Stasis;
@@ -576,11 +577,13 @@ public abstract class Level implements Bundlable {
 			mobsToSpawn = MobSpawner.getMobRotation(Dungeon.depth);
 		}
 
-		Mob m = Reflection.newInstance(mobsToSpawn.remove(0));
+		return Reflection.newInstance(mobsToSpawn.remove(0));
+	}
+
+	public void rollForChampion(Mob m){
 		ChampionEnemy.rollForChampion(m);
 		//모드: 아주 드물게 황금 몹
 		com.shatteredpixel.shatteredpixeldungeon.actors.buffs.GoldenEnemy.roll(m);
-		return m;
 	}
 
 	abstract protected void createMobs();
@@ -673,19 +676,18 @@ public abstract class Level implements Bundlable {
 		//시간 거품과 외골격의 가동이 함께 걸려 있을 수 있음
 		for (Swiftthistle.TimeBubble timeBubble : Dungeon.hero.buffs(Swiftthistle.TimeBubble.class)) timeBubble.disarmPresses();
 
-		//iron stomach and challenge arena do not persist between floors
+		//These buffs do not persist between floors
 		Talent.WarriorFoodImmunity foodImmune = Dungeon.hero.buff(Talent.WarriorFoodImmunity.class);
 		if (foodImmune != null) foodImmune.detach();
 		ScrollOfChallenge.ChallengeArena arena = Dungeon.hero.buff(ScrollOfChallenge.ChallengeArena.class);
 		if (arena != null) arena.detach();
-		//결투가의 결투 (원작 4.0.4에서 고친 것: 층을 옮기면 상대 없이 남았음)
-		com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.duelist.Challenge.DuelParticipant duel
-				= Dungeon.hero.buff(com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.duelist.Challenge.DuelParticipant.class);
+		Challenge.DuelParticipant duel = Dungeon.hero.buff(Challenge.DuelParticipant.class);
 		if (duel != null) duel.detach();
 		//awareness also doesn't, honestly it's weird that it's a buff
 		Awareness awareness = Dungeon.hero.buff(Awareness.class);
 		if (awareness != null) awareness.detach();
 
+		//stasis doesn't persist between floors if it is holding an immovable ally
 		Char ally = Stasis.getStasisAlly();
 		if (Char.hasProp(ally, Char.Property.IMMOVABLE)){
 			Dungeon.hero.buff(Stasis.StasisBuff.class).act();
@@ -831,6 +833,8 @@ public abstract class Level implements Bundlable {
 		PathFinder.buildDistanceMap(Dungeon.hero.pos, BArray.or(passable, avoid, null));
 
 		Mob mob = createMob();
+
+		rollForChampion(mob);
 		if (mob.state != mob.PASSIVE) {
 			mob.state = mob.WANDERING;
 		}
@@ -951,17 +955,15 @@ public abstract class Level implements Bundlable {
 			losBlocking[i + width()-1] = solid[i + width()-1] = true;
 		}
 
-		//an open space is large enough to fit large mobs. A space is open when it is not solid
-		// and there is an open corner with both adjacent cells opens
+		//an open space is large enough to fit large mobs. A space is open when
+		// it is open/passable and there is an open/passable corner with both adjacent cells open/passable.
 		for (int i=0; i < length(); i++) {
-			if (solid[i]){
-				openSpace[i] = false;
-			} else {
+			openSpace[i] = false;
+			if ((!solid[i] || passable[i])){
 				for (int j = 1; j < PathFinder.CIRCLE8.length; j += 2){
-					if (solid[i+PathFinder.CIRCLE8[j]]) {
-						openSpace[i] = false;
-					} else if (!solid[i+PathFinder.CIRCLE8[(j+1)%8]]
-							&& !solid[i+PathFinder.CIRCLE8[(j+2)%8]]){
+					if ((!solid[i+PathFinder.CIRCLE8[(j)%8]] || passable[i+PathFinder.CIRCLE8[(j)%8]])
+							&& (!solid[i+PathFinder.CIRCLE8[(j+1)%8]] || passable[i+PathFinder.CIRCLE8[(j+1)%8]])
+							&& (!solid[i+PathFinder.CIRCLE8[(j+2)%8]] || passable[i+PathFinder.CIRCLE8[(j+2)%8]])){
 						openSpace[i] = true;
 						break;
 					}
@@ -1233,11 +1235,16 @@ public abstract class Level implements Bundlable {
 			Web.affectChar( ch );
 		}
 
-		if (Blob.volumeAt(ch.pos, SacrificialFire.class) > 0 && ch.buff( SacrificialFire.Marked.class ) == null){
-			if (Dungeon.level.heroFOV[ch.pos]) {
-				CellEmitter.get(ch.pos).burst( SacrificialParticle.FACTORY, 5 );
+		if (ch.buff(SacrificialFire.Marked.class) == null && Dungeon.level.blobs.get( SacrificialFire.class ) != null) {
+			for (int i : PathFinder.NEIGHBOURS9) {
+				if (Blob.volumeAt(ch.pos+i, SacrificialFire.class) > 0){
+					if (Dungeon.level.heroFOV[ch.pos]) {
+						CellEmitter.get(ch.pos).burst( SacrificialParticle.FACTORY, 5 );
+					}
+					Buff.prolong( ch, SacrificialFire.Marked.class, SacrificialFire.Marked.DURATION );
+					break;
+				}
 			}
-			Buff.prolong( ch, SacrificialFire.Marked.class, SacrificialFire.Marked.DURATION );
 		}
 
 		if (!ch.flying){
@@ -1634,7 +1641,7 @@ public abstract class Level implements Bundlable {
 
 	public boolean invalidHeroPos( int tile ){
 		int flags = Terrain.flags[map[tile]];
-		//원작 4.0.4에서 고친 것: 예전에는 거꾸로 물어서 벽 속으로 돌아오는 일이 드물게 있었음
+		//not passable and not avoid
 		return (flags & Terrain.PASSABLE) == 0 && (flags & Terrain.AVOID) == 0;
 	}
 

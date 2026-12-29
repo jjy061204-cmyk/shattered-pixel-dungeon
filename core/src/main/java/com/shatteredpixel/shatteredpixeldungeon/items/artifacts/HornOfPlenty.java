@@ -49,7 +49,6 @@ import com.shatteredpixel.shatteredpixeldungeon.items.food.Food;
 import com.shatteredpixel.shatteredpixeldungeon.items.food.MeatPie;
 import com.shatteredpixel.shatteredpixeldungeon.items.food.Pasty;
 import com.shatteredpixel.shatteredpixeldungeon.items.food.PhantomMeat;
-import com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfEnergy;
 import com.shatteredpixel.shatteredpixeldungeon.journal.Catalog;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
@@ -236,6 +235,7 @@ public class HornOfPlenty extends Artifact {
 		satietyPerCharge = Math.round( satietyPerCharge * CollectorBonus.surge() );
 
 		Buff.affect(hero, Hunger.class).satisfy(satietyPerCharge * chargesToUse);
+		Talent.onFoodEaten(hero, satietyPerCharge * chargesToUse, this);
 
 		Statistics.foodEaten++;
 
@@ -258,8 +258,6 @@ public class HornOfPlenty extends Artifact {
 		} else {
 			hero.spend(Food.TIME_TO_EAT);
 		}
-
-		Talent.onFoodEaten(hero, satietyPerCharge * chargesToUse, this);
 
 		Badges.validateFoodEaten();
 

@@ -25,6 +25,7 @@ import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Chrome;
 import com.shatteredpixel.shatteredpixeldungeon.SPDSettings;
 import com.shatteredpixel.shatteredpixeldungeon.ShatteredPixelDungeon;
+import com.shatteredpixel.shatteredpixeldungeon.messages.ArabicUtils;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Languages;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
@@ -44,6 +45,7 @@ import com.watabou.input.ControllerHandler;
 import com.watabou.noosa.ColorBlock;
 import com.watabou.noosa.Game;
 import com.watabou.noosa.Image;
+import com.watabou.noosa.NoosaScript;
 import com.watabou.noosa.audio.Sample;
 import com.watabou.noosa.ui.Component;
 import com.watabou.utils.DeviceCompat;
@@ -273,10 +275,13 @@ public class WndSettings extends WndTabbed {
 			add(sep2);
 
 			optBrightness = new OptionSlider(Messages.get(this, "brightness"),
-					Messages.get(this, "dark"), Messages.get(this, "bright"), -1, 1) {
+					Messages.get(this, "dark"), Messages.get(this, "bright"), -2, 2) {
 				@Override
 				protected void onChange() {
 					SPDSettings.brightness(getSelectedValue());
+					// 0.8/0.91/1/1.11/1.25
+					NoosaScript.brightness(1f/(1f-getSelectedValue()/10f));
+					GameScene.updateFog();
 				}
 			};
 			optBrightness.setSelectedValue(SPDSettings.brightness());
@@ -783,6 +788,8 @@ public class WndSettings extends WndTabbed {
 		CheckBox chkBetas;
 		CheckBox chkWifi;
 		ColorBlock sep2;
+		ColorBlock sep3;
+		RedButton btnBackupRestore;
 		CheckBox chkDev;
 
 		@Override
@@ -843,9 +850,28 @@ public class WndSettings extends WndTabbed {
 				add(chkWifi);
 			}
 
+			//only shown on Android (iOS has sync, Desktop can access files)
+			if (DeviceCompat.isAndroid()) {
+
+				sep2 = new ColorBlock(1, 1, 0xFF000000);
+				add(sep2);
+
+				btnBackupRestore = new RedButton( Messages.get(this, "backup") ){
+					@Override
+					protected void onClick() {
+						if (ShatteredPixelDungeon.scene() instanceof GameScene) {
+							GameScene.show(new WndError(Messages.get(WndSettings.DataTab.this, "backup_main_menu")));
+						} else {
+							ShatteredPixelDungeon.scene().addToFront(new WndAndroidLocalBackupRestore());
+						}
+					}
+				};
+				add(btnBackupRestore);
+			}
+
 			//모드: 영웅 선택 화면의 실험 모드 버튼을 다시 보이게 함
-			sep2 = new ColorBlock(1, 1, 0xFF000000);
-			add(sep2);
+			sep3 = new ColorBlock(1, 1, 0xFF000000);
+			add(sep3);
 
 			chkDev = new CheckBox(Messages.get(this, "dev_tools")){
 				@Override
@@ -888,9 +914,20 @@ public class WndSettings extends WndTabbed {
 				pos = chkWifi.bottom();
 			}
 
-			sep2.size(width, 1);
-			sep2.y = pos + GAP;
-			chkDev.setRect(0, sep2.y + 1 + GAP, width, BTN_HEIGHT);
+			if (sep2 != null){
+				sep2.size(width, 1);
+				sep2.y = pos + GAP;
+				pos = sep2.y + 1;
+			}
+
+			if (btnBackupRestore != null){
+				btnBackupRestore.setRect(0, pos + GAP, width, BTN_HEIGHT);
+				pos = btnBackupRestore.bottom();
+			}
+
+			sep3.size(width, 1);
+			sep3.y = pos + GAP;
+			chkDev.setRect(0, sep3.y + 1 + GAP, width, BTN_HEIGHT);
 			pos = chkDev.bottom();
 
 			height = pos;
@@ -1082,6 +1119,12 @@ public class WndSettings extends WndTabbed {
 			//move the native language to the top.
 			langs.add(0, nativeLang);
 
+			for (Languages lang : Languages.values()){
+				if (!Languages.isLangSupported(lang)){
+					langs.remove(lang);
+				}
+			}
+
 			final Languages currLang = Messages.lang();
 
 			txtLangInfo = PixelScene.renderTextBlock(6);
@@ -1170,7 +1213,13 @@ public class WndSettings extends WndTabbed {
 							index = 4;
 							for (int i = 0; i < reviewers.length; i++){
 								entries[index] = reviewers[i];
-								if (i < reviewers.length-1) entries[index] += ", ";
+								if (i < reviewers.length-1) {
+									if (currLang != Languages.ARABIC){
+										entries[index] += ", ";
+									} else {
+										entries[index] = " ," + entries[index];
+									}
+								}
 								entries[index+1] = " ";
 								index += 2;
 							}
@@ -1188,14 +1237,26 @@ public class WndSettings extends WndTabbed {
 						//reviewers are also shown as translators
 						for (int i = 0; i < reviewers.length; i++){
 							entries[index] = reviewers[i];
-							if (i < reviewers.length-1 || translators.length > 0) entries[index] += ", ";
+							if (i < reviewers.length-1 || translators.length > 0) {
+								if (currLang != Languages.ARABIC){
+									entries[index] += ", ";
+								} else {
+									entries[index] = " ،" + entries[index];
+								}
+							}
 							entries[index+1] = " ";
 							index += 2;
 						}
 
 						for (int i = 0; i < translators.length; i++){
 							entries[index] = translators[i];
-							if (i < translators.length-1) entries[index] += ", ";
+							if (i < translators.length-1) {
+								if (currLang != Languages.ARABIC){
+									entries[index] += ", ";
+								} else {
+									entries[index] = " ," + entries[index];
+								}
+							}
 							entries[index+1] = " ";
 							index += 2;
 						}
@@ -1213,6 +1274,13 @@ public class WndSettings extends WndTabbed {
 
 						RenderedTextBlock text = PixelScene.renderTextBlock(7);
 						text.maxWidth(w);
+						if (currLang == Languages.ARABIC){
+							for (int i = 0; i < entries.length; i++){
+								entries[i] = ArabicUtils.convertTextBlockForDisplay(entries[i]);
+							}
+							text.rightToLeft = true;
+						}
+
 						text.tokens(entries);
 
 						text.setPos(0, title.bottom() + 4);

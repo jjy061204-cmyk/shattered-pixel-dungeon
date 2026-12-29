@@ -245,6 +245,11 @@ public class SanctuaryLevel extends RegularLevel {
 		return randomGolem();
 	}
 
+	//원작 4.0.4: 강화 개체를 고르는 곳이 따로 나뉨 — 성소의 골렘은 예전처럼 강화 개체(황금 몹)가 되지 않음
+	@Override
+	public void rollForChampion( Mob m ) {
+	}
+
 	public static Mob randomGolem(){
 		int r = Random.Int( 20 );
 		if (r < 9) return new StoneSoldier();

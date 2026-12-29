@@ -198,6 +198,11 @@ public class SanctuaryBossLevel extends RegularLevel implements BossGate.Hall {
 		return SanctuaryLevel.randomGolem();
 	}
 
+	//원작 4.0.4: 강화 개체를 고르는 곳이 따로 나뉨 — 성소의 골렘은 예전처럼 강화 개체(황금 몹)가 되지 않음
+	@Override
+	public void rollForChampion( Mob m ) {
+	}
+
 	@Override
 	protected void createMobs() {
 		super.createMobs();
