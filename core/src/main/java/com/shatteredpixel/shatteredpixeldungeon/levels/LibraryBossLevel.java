@@ -20,6 +20,7 @@ import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.Statistics;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ChampionStrike;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.AscensionChallenge;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
@@ -344,6 +345,14 @@ public class LibraryBossLevel extends Level implements FireBan, LibraryLevel.Dec
 		for (int c : now) lay( c );
 		ShelfFX.slide( trips );
 		Dungeon.observe();
+	}
+
+	//움직일 서가가 갈 쪽으로 덜컹거림 (예고가 끝날 때까지). plan이 없으면 모든 서가
+	public void brace( int[] plan, ChampionStrike until ){
+		ArrayList<int[]> all = new ArrayList<>();
+		if (plan == null) for (int i = 0; i < count(); i++) for (int c : cells( i )) all.add( new int[]{ c, 0 } );
+		else for (int p = 0; p + 3 < plan.length; p += 4) for (int c : cells( plan[p] )) all.add( new int[]{ c, plan[p + 1] } );
+		ShelfFX.brace( all, until );
 	}
 
 	//국면이 바뀔 때 새로 늘어설 모양

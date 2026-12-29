@@ -45,13 +45,13 @@ class More {
 		l.add( new AutoPlay.Sc( "p01_invrun", 1, null, false, "invrun" ) );
 		l.add( new AutoPlay.Sc( "n03_charge", 3, null, false, "charge" ) );
 		l.add( new AutoPlay.Sc( "n03_poker", 3, null, false, "poker" ) );
-		l.add( new AutoPlay.Sc( "n03_libgen", 3, null, false, "libgen" ) ); l.add( new AutoPlay.Sc( "n03_libshow", 3, null, false, "libshow" ) ); l.add( new AutoPlay.Sc( "n03_libmob", 3, null, false, "libmob" ) ); l.add( new AutoPlay.Sc( "n03_libgim", 3, null, false, "libgim" ) ); l.add( new AutoPlay.Sc( "n03_glyph", 3, null, false, "glyph" ) ); l.add( new AutoPlay.Sc( "n03_librays", 3, null, false, "librays" ) ); l.add( new AutoPlay.Sc( "n03_bossgate", 3, null, false, "bossgate" ) );
+		l.add( new AutoPlay.Sc( "n03_libgen", 3, null, false, "libgen" ) ); l.add( new AutoPlay.Sc( "n03_libshow", 3, null, false, "libshow" ) ); l.add( new AutoPlay.Sc( "n03_libmob", 3, null, false, "libmob" ) ); l.add( new AutoPlay.Sc( "n03_libgim", 3, null, false, "libgim" ) ); l.add( new AutoPlay.Sc( "n03_glyph", 3, null, false, "glyph" ) ); l.add( new AutoPlay.Sc( "n03_librays", 3, null, false, "librays" ) ); l.add( new AutoPlay.Sc( "n03_bossgate", 3, null, false, "bossgate" ) ); l.add( new AutoPlay.Sc( "n03_libpat", 3, null, false, "libpat" ) );
 		for (int i = 0; i < 4; i++){ l.add( new AutoPlay.Sc( "n03_libboss" + i, 3, null, false, "libboss" ) ); l.add( new AutoPlay.Sc( "n03_libboss" + i + "S", 3, null, true, "libboss" ) ); }
 	}
 
 	static boolean step( AutoPlay ap, AutoPlay.Sc s, Hero h ) throws Exception {
 		a = ap;
-		if (s.kind.equals( "charge" )) charge( h ); else if (s.kind.equals( "libgim" )) libgim( h ); else if (s.kind.equals( "glyph" )) glyph( h ); else if (s.kind.equals( "librays" )) librays( h ); else if (s.kind.equals( "bossgate" )) bossgate( h ); else if (s.kind.equals( "libgen" )) libgen( h ); else if (s.kind.equals( "libshow" )) libshow( h ); else if (s.kind.equals( "libmob" )) libmob( h ); else if (s.kind.equals( "libboss" )) libboss( h, s ); else if (s.kind.equals( "ench" )) ench( h ); else if (s.kind.equals( "contract" )) contract( h ); else if (s.kind.equals( "invrun" )) invrun( h ); else if (s.kind.equals( "poker" )) poker( h ); else return false;
+		if (s.kind.equals( "charge" )) charge( h ); else if (s.kind.equals( "libgim" )) libgim( h ); else if (s.kind.equals( "glyph" )) glyph( h ); else if (s.kind.equals( "librays" )) librays( h ); else if (s.kind.equals( "bossgate" )) bossgate( h ); else if (s.kind.equals( "libpat" )) libpat( h ); else if (s.kind.equals( "libgen" )) libgen( h ); else if (s.kind.equals( "libshow" )) libshow( h ); else if (s.kind.equals( "libmob" )) libmob( h ); else if (s.kind.equals( "libboss" )) libboss( h, s ); else if (s.kind.equals( "ench" )) ench( h ); else if (s.kind.equals( "contract" )) contract( h ); else if (s.kind.equals( "invrun" )) invrun( h ); else if (s.kind.equals( "poker" )) poker( h ); else return false;
 		return true;
 	}
 
@@ -418,6 +418,24 @@ r = new RingOfFocus(); r.identify(); r.level( lv ); h.belongings.ring = r; r.act
 			int to = -1; boolean[] ok = l.passable; for (int c = 0; c < l.length(); c++) if (ok[c] && !l.avoid[c] && Actor.findChar( c ) == null && l.distance( c, b.pos ) >= 2 && l.distance( c, b.pos ) <= 9 && (to == -1 || l.trueDistance( c, b.pos ) < l.trueDistance( to, b.pos ))) to = c; a.put( h, to % l.width(), to / l.width() ); l.occupyCell( h ); wait( 9000 ); return; }
 		if (q <= 8){ a.closeAll(); if (b.sprite != null && h.ready) h.rest( false ); wait( 1500 ); return; }
 		if (q == 9){ a.closeAll(); gHp = b.HP; for (int i = 0; i < 4; i++) b.damage( 30, h ); ck( b.HP < gHp || !b.isAlive(), b.name() + " 방 안에서: 체력 " + gHp + "→" + b.HP + " 잠김 " + l.locked ); a.shot( n + "_in", 1 ); l.locked = false; sub++; st = 1; return; }
+	}
+	// 도서관장의 기술마다 모양 찍기 (n03_libpat): 국면 셋 x 기술 다섯, 국면마다 100번씩 겨눠 구멍이 뚫리는 일과 걸어서 벗어날 수 있는지 셈
+	static final String[] PAT = { "shelves", "rays", "burst", "ink", "lattice" }; static int pI, pQ;
+	static boolean aimPat( HeadLibrarian b, String n ) throws Exception { java.lang.reflect.Method m; boolean two = n.equals( "burst" ) || n.equals( "lattice" ); m = two ? HeadLibrarian.class.getDeclaredMethod( n, boolean.class ) : HeadLibrarian.class.getDeclaredMethod( n ); m.setAccessible( true ); return (Boolean) (two ? m.invoke( b, true ) : m.invoke( b )); }
+	static void libpat( Hero h ) throws Exception {
+		st++; int k = 0; wait( 150 ); Level l0 = Dungeon.level; if (h.buff( Hunger.class ) != null) h.buff( Hunger.class ).satisfy( 100 );
+		if (st == ++k){ Gdx.graphics.setWindowedMode( 1500, 900 ); wait( 3500 ); h.lvl = 27; h.HT = h.HP = AutoPlay.GOD; Routes.halls = Routes.Halls.GREAT_LIBRARY; return; }
+		if (st == ++k){ a.riGo( 25, 9301 ); return; }
+		if (st == ++k){ a.put( h, 15, 18 ); l0.occupyCell( h ); wait( 2500 ); pI = pQ = 0; return; }
+		a.closeAll(); LibraryBossLevel l = (LibraryBossLevel) l0; HeadLibrarian b = keeper(); b.HP = b.HT; h.HP = AutoPlay.GOD; set( HeadLibrarian.class, b, "slip", 50 ); set( HeadLibrarian.class, b, "wait", 50 );
+		for (Mob m : l.mobs.toArray( new Mob[0] )) if (m instanceof LibraryMobs.Primal){ m.destroy(); if (m.sprite != null) m.sprite.killAndErase(); }
+		if (pI >= 15){ log( "LIBPAT 끝" ); a.finishAll(); return; } st--; int ph = pI % 3; String n = PAT[pI / 3];
+		if (pQ == 0){ set( HeadLibrarian.class, b, "combo", 0 ); if (ChampionStrike.pending( b )){ h.rest( false ); return; } set( HeadLibrarian.class, b, "phase", ph ); int hole = 0, did = 0, stuck = 0, none = 0; ArrayList<Integer> at = new ArrayList<>(); for (int c = 0; c < l.length(); c++) if (l.inArena( c ) && l.passable[c] && Actor.findChar( c ) == null && l.distance( c, b.pos ) >= 1 && l.distance( c, b.pos ) <= 6 && Dungeon.level.heroFOV[c]) at.add( c );
+			b.aggro( h ); set( Mob.class, b, "enemySeen", true ); java.lang.reflect.Method cd = HeadLibrarian.class.getDeclaredMethod( "canDodge", java.util.Collection.class, float.class ); cd.setAccessible( true ); Field cf = ChampionStrike.class.getDeclaredField( "cells" ); cf.setAccessible( true ); Field dec = Actor.class.getDeclaredField( "time" ); dec.setAccessible( true ); float tm = dec.getFloat( b ); int home = h.pos;
+			for (int i = 0; i < 200; i++){ int c = Random.element( at ); h.pos = c; if (!aimPat( b, n )){ none++; continue; } did++; ChampionStrike cs = b.buff( ChampionStrike.class ); int[] ce = (int[]) cf.get( cs ); HashSet<Integer> hot = new HashSet<>(); for (int q : ce) hot.add( q ); boolean slow = cs.cooldown() > 1.5f; if (!(Boolean) cd.invoke( null, hot, slow ? 1f : 0f )) stuck++; cs.detach(); dec.setFloat( b, tm ); }
+			com.shatteredpixel.shatteredpixeldungeon.effects.TargetedCell.clear(); h.pos = home; int pick = -1; for (int z = 0; z < 60 && pick == -1; z++){ int c = Random.element( at ), d = l.distance( c, b.pos ); if (d < (n.equals( "ink" ) ? 2 : 3) || d > 4) continue; a.put( h, c % 31, c / 31 ); if (aimPat( b, n )) pick = c; }
+			log( "PAT " + n + " " + (ph + 1) + "국면: 겨눔 " + did + " 안 씀 " + none + " 걸어서 못 벗어남 " + stuck ); if (pick == -1){ log( "PAT 자리 없음" ); pI++; return; } a.film( n + ph, 6 ); wait( 900 ); pQ = 1; h.rest( false ); return; }
+		if (pQ < 5){ pQ++; wait( 500 ); if (h.ready) h.rest( false ); return; } a.live = 0; pQ = 0; pI++;
 	}
 	static void Files( int d ){ Dungeon.generatedLevels.remove( (Integer) d ); }
 }

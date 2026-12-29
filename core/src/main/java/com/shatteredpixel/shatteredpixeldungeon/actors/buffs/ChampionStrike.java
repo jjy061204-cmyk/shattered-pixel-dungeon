@@ -156,6 +156,7 @@ public class ChampionStrike extends FlavourBuff {
 			if (ours) continue;   //바닥의 표시는 영웅이 피해야 할 것만
 			TargetedCell tc = GameScene.targetedCell( c, style.color, delay );
 			if (tc != null && (style.color & 0xFF) >= 0xC0) tc.tint();   //푸른 기운이 있는 빛깔 (나머지는 원작처럼 곱하기만)
+			if (tc != null && extra >= 1) tc.distant();   //두 턴 뒤에 터지는 것은 옅게 떠 있다가 마지막 턴에 짙어짐
 		}
 		if (!ours) Dungeon.hero.interrupt();
 		return s;
