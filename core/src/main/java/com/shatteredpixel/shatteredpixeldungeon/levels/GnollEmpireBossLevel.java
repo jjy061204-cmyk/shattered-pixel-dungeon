@@ -50,7 +50,7 @@ import com.watabou.utils.Random;
 
 import java.util.ArrayList;
 
-public class GnollEmpireBossLevel extends Level {
+public class GnollEmpireBossLevel extends Level implements BossGate.Hall {
 
 	{
 		color1 = 0x4b3324;
@@ -275,6 +275,12 @@ public class GnollEmpireBossLevel extends Level {
 			seal();
 		}
 		playLevelMusicLater();
+	}
+
+	//보스방에 들어서기 전에는 보스를 때릴 수 없음
+	@Override
+	public boolean waiting( Char boss ) {
+		return boss instanceof GnollWarlord && !fightStarted && !inArena( Dungeon.hero.pos );
 	}
 
 	@Override

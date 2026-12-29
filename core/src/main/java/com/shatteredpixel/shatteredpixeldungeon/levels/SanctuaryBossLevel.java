@@ -45,7 +45,7 @@ import java.util.ArrayList;
 //이차원의 성소 2층: 일반 층처럼 방을 이어 붙이되, 출구 방 대신 수호자의 투기장이 하나 붙어 있음.
 //투기장 끝 왕좌에 성소의 거대 골렘이 잠들어 있고, 영웅이 투기장에 들어서면 문이 돌로 막히며 싸움이 시작됨.
 //이기면 문이 다시 열리고 투기장 가운데 룬 원 위에 20층으로 돌아가는 게이트가 열림
-public class SanctuaryBossLevel extends RegularLevel {
+public class SanctuaryBossLevel extends RegularLevel implements BossGate.Hall {
 
 	public static final int BRANCH = 8;
 
@@ -251,6 +251,12 @@ public class SanctuaryBossLevel extends RegularLevel {
 	private boolean inArena( int cell ){
 		SanctuaryArenaRoom a = arena();
 		return a != null && a.interior( cellToPoint( cell ) );
+	}
+
+	//보스방에 들어서기 전에는 보스를 때릴 수 없음
+	@Override
+	public boolean waiting( Char boss ) {
+		return boss instanceof SanctuaryColossus && !fightStarted && !inArena( Dungeon.hero.pos );
 	}
 
 	@Override

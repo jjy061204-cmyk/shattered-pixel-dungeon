@@ -498,6 +498,7 @@ com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.RavenBlade
 com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.RiftJavelin
 com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.RuneBookmark
 com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.ThunderJavelin
+com.shatteredpixel.shatteredpixeldungeon.levels.BossGate
 com.shatteredpixel.shatteredpixeldungeon.levels.CitadelLevel
 com.shatteredpixel.shatteredpixeldungeon.levels.CitadelMaps
 com.shatteredpixel.shatteredpixeldungeon.levels.CitadelSquareLevel

@@ -1,1 +1,1 @@
-[{"n":"S_ray","c":"A n03_librays","m":12},{"n":"S_gate","c":"A n03_bossgate","m":10}]
+[{"n":"S_ray","c":"A n03_librays","m":12},{"n":"S_gate","c":"A n03_bossgate","m":10},{"n":"S_lb1","c":"A n03_libboss1","m":16},{"n":"S_lb2","c":"A n03_libboss2S","m":16},{"n":"b0","c":"boss:0/3","m":14},{"n":"b1","c":"boss:1/3","m":14},{"n":"b2","c":"boss:2/3","m":14},{"n":"play2","c":"play:2","m":12}]

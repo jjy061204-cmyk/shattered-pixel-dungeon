@@ -382,6 +382,7 @@ public abstract class Char extends Actor {
 
 				Sample.INSTANCE.play(Assets.Sounds.HIT_PARRY, 1f, Random.Float(0.96f, 1.05f));
 			}
+			if (this == Dungeon.hero) com.shatteredpixel.shatteredpixeldungeon.levels.BossGate.hint( enemy );   //모드
 
 			return false;
 
@@ -943,6 +944,7 @@ public abstract class Char extends Actor {
 
 		if(isInvulnerable(src.getClass())){
 			sprite.showStatus(CharSprite.POSITIVE, Messages.get(this, "invulnerable"));
+			com.shatteredpixel.shatteredpixeldungeon.levels.BossGate.hint( this );   //모드
 			return;
 		}
 
@@ -1372,6 +1374,9 @@ public abstract class Char extends Actor {
 			return false; //can't add buffs while frozen and game is loaded
 		}
 
+		//모드: 보스방에 들어서기 전의 보스에게는 해로운 효과도 걸리지 않음
+		if (buff.type == Buff.buffType.NEGATIVE && com.shatteredpixel.shatteredpixeldungeon.levels.BossGate.shut( this )) return false;
+
 		synchronized (this) { com.watabou.noosa.LockProbe.at( "Char", this ); com.watabou.noosa.LockProbe.at( "Char", this );
 			buffs.add( buff );
 		}
@@ -1550,7 +1555,8 @@ public abstract class Char extends Actor {
 	//similar to isImmune, but only factors in damage.
 	//Is used in AI decision-making
 	public boolean isInvulnerable( Class effect ){
-		return buff(Challenge.SpectatorFreeze.class) != null || buff(Invulnerability.class) != null;
+		return buff(Challenge.SpectatorFreeze.class) != null || buff(Invulnerability.class) != null
+				|| com.shatteredpixel.shatteredpixeldungeon.levels.BossGate.shut( this );   //모드: 보스방에 들어서기 전의 보스
 	}
 
 	protected HashSet<Property> properties = new HashSet<>();
@@ -1565,6 +1571,8 @@ public abstract class Char extends Actor {
 		if (buff(com.shatteredpixel.shatteredpixeldungeon.actors.mobs.TamerPartner.Bond.class) != null) {
 			props.remove(Property.IMMOVABLE);
 		}
+		//모드: 보스방에 들어서기 전의 보스는 사슬이나 충격파로 끌어내거나 밀어낼 수 없음
+		if (com.shatteredpixel.shatteredpixeldungeon.levels.BossGate.shut( this )) props.add(Property.IMMOVABLE);
 		return props;
 	}
 

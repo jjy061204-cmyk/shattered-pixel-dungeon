@@ -52,7 +52,7 @@ import com.watabou.utils.Random;
 
 import java.util.ArrayList;
 
-public class DragonBossLevel extends Level implements DragonNest {
+public class DragonBossLevel extends Level implements DragonNest, BossGate.Hall {
 
 	{
 		color1 = 0xe8dcc0;
@@ -504,6 +504,12 @@ public class DragonBossLevel extends Level implements DragonNest {
 
 	public boolean fightStarted(){
 		return fightStarted;
+	}
+
+	//보스방에 들어서기 전에는 보스를 때릴 수 없음
+	@Override
+	public boolean waiting( Char boss ) {
+		return (boss instanceof RedDragon || boss instanceof RedDragon.Part) && !fightStarted && !inArena( Dungeon.hero.pos );
 	}
 
 	@Override

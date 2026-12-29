@@ -1,3 +1,0 @@
-cov.exec
-log.txt
-n03_bossgate_GnollWarlord_0.png

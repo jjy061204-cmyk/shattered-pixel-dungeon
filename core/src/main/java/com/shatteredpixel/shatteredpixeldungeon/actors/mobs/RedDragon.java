@@ -362,6 +362,10 @@ public class RedDragon extends Mob {
 		lastHitKey = key;
 		lastHitTime = Actor.now();
 
+		if (com.shatteredpixel.shatteredpixeldungeon.levels.BossGate.shut( this )){   //보스방 밖에서는 통하지 않고 깨어나지도 않음
+			super.damage( dmg, src );
+			return;
+		}
 		if (!awake) awaken();
 		//두꺼운 비늘: 물리 피해 20% 감소, 원작의 불·냉기·번개 피해 30% 감소 (모드 속성 피해 30%는 resist 에서)
 		if (dmg > 0 && src != null){

@@ -55,7 +55,7 @@ import java.util.Arrays;
 import java.util.Collection;
 import java.util.HashSet;
 
-public class LibraryBossLevel extends Level implements FireBan, LibraryLevel.Decorated {
+public class LibraryBossLevel extends Level implements FireBan, LibraryLevel.Decorated, BossGate.Hall {
 
 	{
 		color1 = 0x4a5472;
@@ -436,6 +436,12 @@ public class LibraryBossLevel extends Level implements FireBan, LibraryLevel.Dec
 		fightStarted = true;
 		if (inArena( Dungeon.hero.pos )) seal();
 		musicLater();
+	}
+
+	//보스방에 들어서기 전에는 보스를 때릴 수 없음
+	@Override
+	public boolean waiting( Char boss ) {
+		return boss instanceof HeadLibrarian && !fightStarted && !inArena( Dungeon.hero.pos );
 	}
 
 	@Override

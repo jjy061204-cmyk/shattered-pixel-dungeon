@@ -48,6 +48,7 @@ import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.LibrarySprites;
+import com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonTilemap;
 import com.shatteredpixel.shatteredpixeldungeon.ui.BossHealthBar;
 import com.watabou.noosa.audio.Sample;
 import com.watabou.utils.Bundle;
@@ -96,7 +97,10 @@ public class HeadLibrarian extends Mob implements ChampionStrike.Struck {
 	private int combo = 0;                 //이어지는 박자
 	private int last = -1;
 	private int aimed = -1;                //지금 겨눈 기술
-	private int[] plan = new int[0];       //움직일 서가 (LibraryBossLevel.slide) 또는 광선이 닿는 끝 칸
+	private int[] plan = new int[0];       //움직일 서가 (LibraryBossLevel.slide) 또는 광선마다 뻗는 길이(1/10칸)
+	private int rayFrom = -1;              //광선이 뻗는 칸과 가운데 광선의 방향
+	private float rayTurn = 0;
+	private boolean breath = false;        //겨눈 기술이 막 터짐: 그 순간에는 평타를 치지 않음
 	private int offset = 0;                //문양의 줄 자리
 	private int summonRest = 0, slip = 0;
 
@@ -201,6 +205,13 @@ public class HeadLibrarian extends Mob implements ChampionStrike.Struck {
 			//붙은 적을 피해 책장 사이로 흩어짐
 			int d = Dungeon.level.distance( pos, enemy.pos );
 			if (enemyInFOV && d <= 1 && slip <= 0 && !rooted && Random.Int( 3 ) == 0 && drift()) return true;
+			//겨눈 기술이 터진 바로 그 순간에 평타까지 치면, 한 걸음 비켜 피한 적도 같은 때에 맞아 피할 수 없는 공격이 됨 (12-29, 사용자 제보)
+			if (breath){
+				breath = false;
+				sprite.turnTo( pos, enemy.pos );
+				spend( TICK );
+				return true;
+			}
 			if (enemyInFOV && !Dungeon.level.adjacent( pos, enemy.pos ) && d <= 3){
 				sprite.turnTo( pos, enemy.pos );
 				spend( TICK );
@@ -242,6 +253,7 @@ public class HeadLibrarian extends Mob implements ChampionStrike.Struck {
 		float k = strong() ? 1.15f : 1f;
 		ChampionStrike s = ChampionStrike.aim( this, style, cells, Math.round( min * k ), Math.round( max * k ), extra, wide );
 		aimed = m;
+		breath = false;
 		spend( ChampionStrike.delay( this ) + extra );
 		return s;
 	}
@@ -363,29 +375,45 @@ public class HeadLibrarian extends Mob implements ChampionStrike.Struck {
 
 	// ── 고대 마법 ──
 
+	private static final float RAY_LENGTH = 11, RAY_GAP = 26;
+
 	private boolean rays(){
 		int w = Dungeon.level.width();
-		double a = Math.atan2( enemy.pos / w - pos / w, enemy.pos % w - pos % w );
+		float turn = (float) Math.atan2( enemy.pos / w - pos / w, enemy.pos % w - pos % w );
 		int n = phase == 0 ? 3 : 5;
 		HashSet<Integer> cells = new HashSet<>();
-		int[] ends = new int[n];
-		for (int i = 0; i < n; i++){
-			double b = a + Math.toRadians( (i - (n - 1) / 2f) * 26 );
-			ends[i] = pos;
-			for (int k = 1; k <= 11; k++){
-				int x = pos % w + (int) Math.round( Math.cos( b ) * k ), y = pos / w + (int) Math.round( Math.sin( b ) * k );
-				if (x < 1 || y < 1 || x >= w - 1 || y >= Dungeon.level.height() - 1 || !floor( x + y * w )) break;
-				ends[i] = x + y * w;
-				cells.add( ends[i] );
-			}
-		}
+		int[] reach = new int[n];
+		for (int i = 0; i < n; i++) reach[i] = trace( rayAngle( turn, i, n ), cells );
 		cells.remove( pos );
 		if (!cells.contains( enemy.pos )) return false;   //책장이 막아 줌
-		plan = ends;
+		plan = reach;
+		rayFrom = pos;
+		rayTurn = turn;
 		call( "rays" );
 		cast( enemy.pos );
 		aim( RAYS, ChampionStrike.Style.RUNE, cells, 24, 36, 0, false ).sparse();
 		return true;
+	}
+
+	private static double rayAngle( float turn, int i, int n ){ return turn + Math.toRadians( (i - (n - 1) / 2f) * RAY_GAP ); }
+
+	//광선 한 줄기가 반 칸 넘게 지나가는 칸을 cells에 모음 (바닥의 표시와 그려지는 광선이 어긋나지 않게). 돌려줌: 닿는 길이(1/10칸)
+	private int trace( double angle, HashSet<Integer> cells ){
+		int w = Dungeon.level.width(), at = pos, run = 0;
+		for (int k = 1; k <= RAY_LENGTH * 10; k++){
+			int x = (int) Math.round( pos % w + Math.cos( angle ) * k / 10 ), y = (int) Math.round( pos / w + Math.sin( angle ) * k / 10 );
+			int c = x + y * w;
+			if (c != at){
+				at = c;
+				run = 0;
+			}
+			run++;
+			//책장은 모서리만 스치면 지나가고, 제대로 닿으면 막힘
+			if (x < 1 || y < 1 || x >= w - 1 || y >= Dungeon.level.height() - 1 || !floor( c )){
+				if (run >= 4) return k - run;
+			} else if (run >= 5) cells.add( c );
+		}
+		return Math.round( RAY_LENGTH * 10 );
 	}
 
 	private boolean burst( boolean first ){
@@ -494,6 +522,7 @@ public class HeadLibrarian extends Mob implements ChampionStrike.Struck {
 	@Override
 	public void onStrike( boolean hit, int from ) {
 		LibraryBossLevel l = hall();
+		breath = true;
 		switch (aimed){
 			case SHELF:
 				if (l != null) l.slide( plan );
@@ -506,10 +535,13 @@ public class HeadLibrarian extends Mob implements ChampionStrike.Struck {
 				for (int c : plan) if (Dungeon.level.heroFOV[c]) MageFX.play( com.shatteredpixel.shatteredpixeldungeon.effects.FxSheet.A_HIT, c );
 				break;
 			case RAYS:
-				if (sprite != null && sprite.parent != null && (sprite.visible || Dungeon.level.heroFOV[pos])){
-					PointF a = sprite.center();
-					for (int c : plan) if (c != pos){
-						Beam b = new Beam.DeathRay( a, MageFX.middle( c ) );
+				if (rayFrom >= 0 && sprite != null && sprite.parent != null && (sprite.visible || Dungeon.level.heroFOV[pos])){
+					PointF a = MageFX.middle( rayFrom );
+					for (int i = 0; i < plan.length; i++){
+						if (plan[i] < 5) continue;
+						double t = rayAngle( rayTurn, i, plan.length );
+						float far = Math.min( plan[i], RAY_LENGTH * 10 ) / 10f * DungeonTilemap.SIZE;
+						Beam b = new Beam.DeathRay( a, new PointF( a.x + (float) Math.cos( t ) * far, a.y + (float) Math.sin( t ) * far ) );
 						b.hardlight( 0.35f, 0.85f, 1f );
 						sprite.parent.add( b );
 					}
@@ -525,6 +557,10 @@ public class HeadLibrarian extends Mob implements ChampionStrike.Struck {
 
 	@Override
 	public void damage( int dmg, Object src ) {
+		if (com.shatteredpixel.shatteredpixeldungeon.levels.BossGate.shut( this )){   //보스방 밖에서는 통하지 않고 깨어나지도 않음
+			super.damage( dmg, src );
+			return;
+		}
 		if (!awake) awaken();
 		int helpers = servants().size();
 		if (dmg > 0 && helpers > 0) dmg = Math.max( 1, Math.round( dmg * (1 - 0.2f * Math.min( 3, helpers )) ) );
@@ -611,6 +647,8 @@ public class HeadLibrarian extends Mob implements ChampionStrike.Struck {
 		b.put( "last", last );
 		b.put( "aimed", aimed );
 		b.put( "plan", plan );
+		b.put( "ray_from", rayFrom );
+		b.put( "ray_turn", rayTurn );
 		b.put( "offset", offset );
 		b.put( "summon_rest", summonRest );
 		b.put( "slip", slip );
@@ -629,6 +667,8 @@ public class HeadLibrarian extends Mob implements ChampionStrike.Struck {
 		aimed = b.getInt( "aimed" );
 		plan = b.getIntArray( "plan" );
 		if (plan == null) plan = new int[0];
+		rayFrom = b.contains( "ray_from" ) ? b.getInt( "ray_from" ) : -1;
+		rayTurn = b.getFloat( "ray_turn" );
 		offset = b.getInt( "offset" );
 		summonRest = b.getInt( "summon_rest" );
 		slip = b.getInt( "slip" );

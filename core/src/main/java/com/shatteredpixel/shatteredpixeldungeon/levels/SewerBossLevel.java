@@ -21,6 +21,7 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.levels;
 
+import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Bones;
 import com.shatteredpixel.shatteredpixeldungeon.Statistics;
@@ -51,7 +52,7 @@ import com.watabou.utils.Random;
 
 import java.util.ArrayList;
 
-public class SewerBossLevel extends SewerLevel {
+public class SewerBossLevel extends SewerLevel implements BossGate.Hall {
 
 	{
 		color1 = 0x48763c;
@@ -174,6 +175,15 @@ public class SewerBossLevel extends SewerLevel {
 	}
 
 	
+	//보스방에 들어서기 전에는 보스를 때릴 수 없음
+	@Override
+	public boolean waiting( Char boss ) {
+		//구는 잠들어 있을 때만 (깨어나 영웅을 알아채면 층이 잠기며 싸움이 시작됨)
+		if (!(boss instanceof Goo) || locked || rooms == null) return false;
+		for (Room r : rooms) if (r instanceof GooBossRoom) return !r.inside( cellToPoint( Dungeon.hero.pos ) );
+		return false;
+	}
+
 	public void seal() {
 		if (!locked) {
 
