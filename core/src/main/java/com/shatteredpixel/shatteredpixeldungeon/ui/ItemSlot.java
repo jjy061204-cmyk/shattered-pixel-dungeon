@@ -250,6 +250,9 @@ public class ItemSlot extends Button {
 				&& ((MissileWeapon) item).durabilityLeft() <= 50f
 				&& ((MissileWeapon) item).durabilityLeft() <= ((MissileWeapon) item).durabilityPerUse()){
 			status.hardlight(WARNING);
+		} else if (item instanceof com.shatteredpixel.shatteredpixeldungeon.items.SkillSlot){
+			//모드: 마나나 기세
+			status.hardlight( ((com.shatteredpixel.shatteredpixeldungeon.items.SkillSlot) item).statusColor() );
 		} else {
 			status.resetColor();
 		}
@@ -358,6 +361,12 @@ public class ItemSlot extends Button {
 		level.alpha( alpha );
 		if (itemIcon != null) itemIcon.alpha( alpha );
 		for (Image ic : spiritIcons) ic.alpha( alpha );
+	}
+
+	//모드: 누를 수는 있지만 지금은 쓸 수 없는 마법·기술
+	public void faint(){
+		sprite.alpha( 0.4f );
+		status.alpha( 0.7f );
 	}
 
 	public void showExtraInfo( boolean show ){

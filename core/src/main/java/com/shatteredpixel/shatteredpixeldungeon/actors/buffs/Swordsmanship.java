@@ -124,6 +124,7 @@ public class Swordsmanship extends Buff implements ActionIndicator.Action {
 	private void refresh(){
 		ActionIndicator.refresh();
 		BuffIndicator.refreshHero();
+		com.shatteredpixel.shatteredpixeldungeon.items.SkillSlot.refresh();
 	}
 
 	@Override

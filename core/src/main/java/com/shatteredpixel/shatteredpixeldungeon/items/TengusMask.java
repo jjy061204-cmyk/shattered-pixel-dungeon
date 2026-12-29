@@ -132,6 +132,8 @@ public class TengusMask extends Item {
 
 	//모드: 전직하며 받는 버프와 아이템 (테스터 리모컨의 전직 변경도 여기를 거침)
 	public static void grant( Hero curUser, HeroSubClass way ){
+		//검술이 바뀌면 퀵슬롯에 넣어 둔 예전 검술의 기술은 빠짐
+		SkillSlot.sweep( curUser );
 		if (way == HeroSubClass.ASSASSIN && curUser.invisible > 0){
 			Buff.affect(curUser, Preparation.class);
 		}

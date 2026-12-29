@@ -169,6 +169,9 @@ public class Toolbar extends Component {
 									}
 
 									@Override
+									public int skillSlot(){ return idx; }
+
+									@Override
 									public void onSelect(Item item) {
 										if (item != null) {
 											QuickSlotButton.set(idx, item);

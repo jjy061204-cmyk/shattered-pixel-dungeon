@@ -29,6 +29,7 @@ import com.shatteredpixel.shatteredpixeldungeon.Statistics;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
+import com.shatteredpixel.shatteredpixeldungeon.items.SkillSlot;
 import com.shatteredpixel.shatteredpixeldungeon.items.Waterskin;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
@@ -97,7 +98,7 @@ public class QuickSlotButton extends Button {
 					}
 				} else {
 					Item item = select(slotNum);
-					if (Dungeon.hero.belongings.contains(item) && !GameScene.cancel()) {
+					if ((item instanceof SkillSlot || Dungeon.hero.belongings.contains(item)) && !GameScene.cancel()) {
 						GameScene.centerNextWndOnInvPane();
 						item.execute(Dungeon.hero);
 						if (item.quickTargets()) {
@@ -250,6 +251,10 @@ public class QuickSlotButton extends Button {
 			return item.quickAction() != null;
 		}
 
+		//모드: 마법·검술 기술도 고를 수 있음
+		@Override
+		public int skillSlot(){ return slotNum; }
+
 		@Override
 		public void onSelect(Item item) {
 			if (item != null) {
@@ -305,6 +310,9 @@ public class QuickSlotButton extends Button {
 	private void enableSlot() {
 		slot.enable(Dungeon.quickslot.isNonePlaceholder( slotNum )
 				&& (!Dungeon.hero.belongings.lostInventory() || Dungeon.quickslot.getItem(slotNum).keptThroughLostInventory()));
+		//모드: 지금 쓸 수 없는 마법·기술은 흐리게 (누르면 까닭이 뜸)
+		Item it = select( slotNum );
+		if (it instanceof SkillSlot && slot.active && Dungeon.hero != null && !((SkillSlot) it).usable( Dungeon.hero )) slot.faint();
 	}
 
 	public void slotMargins( int left, int top, int right, int bottom){

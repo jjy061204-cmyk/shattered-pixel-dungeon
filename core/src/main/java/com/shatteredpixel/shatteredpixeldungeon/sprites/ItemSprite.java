@@ -263,6 +263,16 @@ public class ItemSprite extends MovieClip {
 	}
 
 	public void frame( int image ){
+		if (image >= com.shatteredpixel.shatteredpixeldungeon.items.SkillSlot.SPELL_IMAGE){
+			//모드: 퀵슬롯에 넣은 마법(20x20)과 검술 기술(16x16)의 아이콘
+			boolean art = image >= com.shatteredpixel.shatteredpixeldungeon.items.SkillSlot.ART_IMAGE;
+			int n = image - (art ? com.shatteredpixel.shatteredpixeldungeon.items.SkillSlot.ART_IMAGE : com.shatteredpixel.shatteredpixeldungeon.items.SkillSlot.SPELL_IMAGE), size = art ? 16 : 20, cols = art ? 8 : 10;
+			texture = TextureCache.get( art ? Assets.Interfaces.HERO_ICONS : Assets.Interfaces.MAGE_SPELLS );
+			hdAnim = -1;
+			frame( n % cols * size, n / cols * size, size, size );
+			perspectiveRaise = 5 / 16f;
+			return;
+		}
 		if (ItemSpriteSheet.Craft.has( image )){
 			//모드: 막대 장인이 조립한 마법 막대와 그 부품
 			texture = TextureCache.get( Assets.Sprites.ITEMS_CRAFT );

@@ -64,7 +64,7 @@ public class Mix extends Fuzz {
 		for (Actor a : act) if (a instanceof Mob && !l.mobs.contains( a ) && ((Mob) a).isAlive()) suspect( cur, "층에 없는데 움직이는 몹 " + sname( a ), "" );
 		try { float d = h.attackDelay(); if (Float.isNaN( d ) || d < 0.04f || d > 12) suspect( cur, "공격에 걸리는 시간 이상", d + buffs( h ) ); } catch (Throwable t){ bug( "공격 시간 셈", "", t ); }
 		if (Dungeon.gold < 0 || Dungeon.energy < 0) suspect( cur, "금화·에너지 음수", Dungeon.gold + " " + Dungeon.energy ); if (l.locked && !Dungeon.bossLevel() && !(l instanceof VaultLevel) && Dungeon.branch < 9) suspect( cur, "보스 층도 아닌데 잠김 " + sname( l ), "" );
-		for (int i = 0; i < QuickSlot.SIZE; i++){ Item q = Dungeon.quickslot.getItem( i ); if (q != null && !Dungeon.quickslot.isPlaceholder( i ) && !h.belongings.contains( q )) suspect( cur, "퀵슬롯에 없는 물건 " + sname( q ), "" ); }
+		for (int i = 0; i < QuickSlot.SIZE; i++){ Item q = Dungeon.quickslot.getItem( i ); if (q != null && !(q instanceof SkillSlot) && !Dungeon.quickslot.isPlaceholder( i ) && !h.belongings.contains( q )) suspect( cur, "퀵슬롯에 없는 물건 " + sname( q ), "" ); }
 		boolean stop = !h.buffs( com.shatteredpixel.shatteredpixeldungeon.plants.Swiftthistle.TimeBubble.class ).isEmpty() || h.buff( TimekeepersHourglass.timeFreeze.class ) != null; if (Math.abs( Actor.now() - now0 ) > 0.01f || stop){ now0 = Actor.now(); act0 = acts; } else if (mode.equals( "mix" ) && acts - act0 > 160) suspect( cur, "시간이 흐르지 않음 " + sname( l ), Actor.now() + buffs( h ) );
 		odd = cur; }
 

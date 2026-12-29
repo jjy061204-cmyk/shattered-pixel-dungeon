@@ -30,7 +30,7 @@ public enum School {
 	MOON ( HeroSubClass.MOON_SCHOOL,   0xDCE2F8 ),
 	SUN  ( HeroSubClass.SUN_SCHOOL,    0xFFC83C ),
 	BATTLE( HeroSubClass.BATTLE_MAGE,  0xFF7CA4 ),
-	//대마법사 (12-29, 사용자 요청, MageGrand): 배틀메이지를 뺀 모든 학파의 마법을 쓰는 특수 전직. 언제나 맨 끝에 둘 것 (새 학파는 이 앞에)
+	//대마법사 (12-29, 사용자 요청, MageGrand): 배틀메이지를 뺀 모든 학파의 마법을 둘씩 쓰는 특수 전직. 언제나 맨 끝에 둘 것 (새 학파는 이 앞에)
 	GRAND( HeroSubClass.GRAND_MAGE,    0xFFE6B0 );
 
 	public final HeroSubClass sub;

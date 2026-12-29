@@ -17,6 +17,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.MagusTalents;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageCast;
+import com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageGrand;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageSpell;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.School;
 import com.shatteredpixel.shatteredpixeldungeon.effects.MageFX;
@@ -54,6 +55,7 @@ public class Mana extends Buff implements ActionIndicator.Action {
 
 	//처치한 보스의 수: 상급 마법을 여는 열쇠 (12-26). 지나온 층으로도 셈 — 예전 저장이거나 다른 길로 내려온 판
 	private int bosses = 0;
+	private int lastLvl = 0;     //레벨이 올라 새 마법을 익혔는지
 
 	public static int bosses( Hero hero ){
 		Mana m = of( hero );
@@ -91,15 +93,21 @@ public class Mana extends Buff implements ActionIndicator.Action {
 		mana = lastMax = max();
 	}
 
+	//화면의 버튼과 퀵슬롯에 넣은 마법
+	private static void redraw(){
+		ActionIndicator.refresh();
+		com.shatteredpixel.shatteredpixeldungeon.items.SkillSlot.refresh();
+	}
+
 	public void gain( float amount ){
 		mana = Math.max( 0, Math.min( max(), mana + amount ) );
-		ActionIndicator.refresh();
+		redraw();
 	}
 
 	public boolean spendMana( int amount ){
 		if (current() < amount) return false;
 		mana -= amount;
-		ActionIndicator.refresh();
+		redraw();
 		return true;
 	}
 
@@ -107,7 +115,7 @@ public class Mana extends Buff implements ActionIndicator.Action {
 	public int drain( int amount ){
 		int used = Math.min( current(), Math.max( 0, amount ) );
 		mana -= used;
-		ActionIndicator.refresh();
+		redraw();
 		return used;
 	}
 
@@ -132,12 +140,16 @@ public class Mana extends Buff implements ActionIndicator.Action {
 		//레벨이 오르거나 특성을 찍으면 늘어난 만큼 바로 참
 		if (lastMax > 0 && max > lastMax) mana += max - lastMax;
 		lastMax = max;
-		if (blinkCd > 0 && --blinkCd == 0) ActionIndicator.refresh();
+		levelUp( hero );
+		if (blinkCd > 0){
+			blinkCd--;
+			redraw();
+		}
 		bosses = Math.max( bosses, (Statistics.deepestFloor - 1) / 5 );
 		if (mana < max && Regeneration.regenOn()){
 			int before = current();
 			mana = Math.min( max, mana + max / FULL_TURNS * RingOfEnergy.wandChargeMultiplier( hero ) * MagusTalents.regenMult( hero ) );
-			if (current() != before) ActionIndicator.refresh();
+			if (current() != before) redraw();
 		}
 		mana = Math.min( mana, max );
 		//월광학파: 달의 위상은 언제나 떠 있음
@@ -147,7 +159,23 @@ public class Mana extends Buff implements ActionIndicator.Action {
 		return true;
 	}
 
+	//레벨이 올라 새로 익힌 마법을 알려 줌
+	private void levelUp( Hero hero ){
+		if (lastLvl > 0 && hero.lvl > lastLvl){
+			String names = "";
+			for (MageSpell s : MageSpell.values()) if (s.learned( hero ) && s.learnLevel() > lastLvl) names += (names.isEmpty() ? "" : ", ") + s.title();
+			if (!names.isEmpty()){
+				GLog.p( Messages.get( Mana.class, "learned", names ) );
+				redraw();
+			}
+		}
+		lastLvl = hero.lvl;
+	}
+
 	public MageSpell quick(){ return quick; }
+
+	//대마법사가 새겨 둔 마법: 학파마다 기본 하나·상급 하나 (MageSpell.order)
+	public final int[] low = MageGrand.LOW.clone(), high = MageGrand.HIGH.clone();
 
 	//대마법사의 마법 창에서 마지막으로 펼쳐 본 학파
 	private School tab = School.FIRE;
@@ -176,6 +204,7 @@ public class Mana extends Buff implements ActionIndicator.Action {
 	//테스터의 전직 변경: 다른 학파의 마법이 버튼에 남지 않게
 	public void dropOther(){
 		if (quick != null && !quick.owned( (Hero) target )) setQuick( MageSpell.MISSILE );
+		com.shatteredpixel.shatteredpixeldungeon.items.SkillSlot.sweep( (Hero) target );
 	}
 
 	public void setQuick( MageSpell s ){
@@ -234,8 +263,11 @@ public class Mana extends Buff implements ActionIndicator.Action {
 		bundle.put( LAST, lastMax );
 		bundle.put( BLINK, blinkCd );
 		bundle.put( BOSSES, bosses );
+		bundle.put( "last_lvl", lastLvl );
 		if (quick != null) bundle.put( QUICK, quick );
 		bundle.put( "tab", tab.name() );
+		bundle.put( "low", low );
+		bundle.put( "high", high );
 	}
 
 	@Override
@@ -245,7 +277,14 @@ public class Mana extends Buff implements ActionIndicator.Action {
 		lastMax = bundle.getInt( LAST );
 		blinkCd = bundle.getInt( BLINK );
 		bosses = bundle.getInt( BOSSES );
-		if (com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageGrand.named( bundle.getString( "tab" ) ) != null) tab = com.shatteredpixel.shatteredpixeldungeon.actors.hero.magic.MageGrand.named( bundle.getString( "tab" ) );
+		lastLvl = bundle.getInt( "last_lvl" );
+		if (MageGrand.named( bundle.getString( "tab" ) ) != null) tab = MageGrand.named( bundle.getString( "tab" ) );
+		if (bundle.contains( "low" )){
+			//학파가 나중에 늘어도 예전 저장의 짧은 표를 그대로 읽음
+			int[] l = bundle.getIntArray( "low" ), g = bundle.getIntArray( "high" );
+			System.arraycopy( l, 0, low, 0, Math.min( l.length, low.length ) );
+			System.arraycopy( g, 0, high, 0, Math.min( g.length, high.length ) );
+		}
 		quick = bundle.contains( QUICK ) ? MageSpell.load( bundle.getString( QUICK ) ) : null;
 	}
 }

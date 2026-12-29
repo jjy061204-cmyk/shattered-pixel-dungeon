@@ -140,7 +140,19 @@ public class WndBag extends WndTabbed {
 			}
 		}
 
+		//모드: 퀵슬롯에 넣을 것을 고르는 중이면 마법·검술 기술에서도 고를 수 있음 (12-29, 사용자 요청)
+		if (selector != null && selector.skillSlot() >= 0 && com.shatteredpixel.shatteredpixeldungeon.items.SkillSlot.available( Dungeon.hero )) add( new SkillTab() );
+
 		layoutTabs();
+	}
+
+	//기술 창으로 넘어가는 탭
+	private class SkillTab extends IconTab {
+		SkillTab(){
+			super( com.shatteredpixel.shatteredpixeldungeon.items.SkillSlot.tabIcon( Dungeon.hero ) );
+		}
+		@Override
+		protected String hoverText(){ return Messages.titleCase( Messages.get( com.shatteredpixel.shatteredpixeldungeon.items.SkillSlot.class, "tab" ) ); }
 	}
 
 	public ItemSelector getSelector() {
@@ -385,6 +397,10 @@ public class WndBag extends WndTabbed {
 	@Override
 	protected void onClick( Tab tab ) {
 		hide();
+		if (tab instanceof SkillTab){
+			com.shatteredpixel.shatteredpixeldungeon.items.SkillSlot.pick( Dungeon.hero, selector.skillSlot() );
+			return;
+		}
 		Window w = new WndBag(((BagTab) tab).bag, selector);
 		if (Game.scene() instanceof GameScene){
 			GameScene.show(w);
@@ -490,5 +506,7 @@ public class WndBag extends WndTabbed {
 		}
 		public abstract boolean itemSelectable( Item item );
 		public abstract void onSelect( Item item );
+		//모드: 퀵슬롯의 몇째 칸에 넣을 것을 고르는지 (퀵슬롯이 아니면 -1)
+		public int skillSlot(){ return -1; }
 	}
 }

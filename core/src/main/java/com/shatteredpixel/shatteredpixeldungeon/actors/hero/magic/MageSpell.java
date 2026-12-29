@@ -158,7 +158,15 @@ public enum MageSpell {
 	MANA_FLURRY ( School.BATTLE, 7, 34, Aim.ENEMY, 1, new float[]{ 3, 1f, 8, 1.7f } ),
 
 	//대마법사의 전용 마법 (12-29, MageGrand): 원소 구슬 다섯을 한꺼번에 터뜨림
-	COLLAPSE    ( School.GRAND, 0, 40, Aim.AREA, 8,  new float[]{ 14, 4.5f, 34, 8.5f } );
+	COLLAPSE    ( School.GRAND, 0, 40, Aim.AREA, 8,  new float[]{ 14, 4.5f, 34, 8.5f } ),
+
+	//새 무색 마법 (12-29 밤, 사용자 요청, MageFree). 무색 마법의 order는 익히는 레벨. 앞의 셋은 모든 마도사, 뒤의 셋은 대마법사만
+	PULSE       ( null, 5, 9,  Aim.SELF, 1,  new float[]{ 2, 0.8f, 7, 1.7f } ),
+	MAGE_HAND   ( null, 9, 8,  Aim.AREA, 8,  null ),
+	SENSE       ( null, 13, 14, Aim.SELF, 0, null ),
+	ARCANE_RAY  ( null, 0, 22, Aim.BOLT, 99, new float[]{ 7, 2.5f, 18, 4.3f } ),
+	QUICKEN     ( null, 0, 20, Aim.SELF, 0,  null ),
+	SPELL_WARD  ( null, 0, 16, Aim.SELF, 0,  null );
 
 	//조준: 날아가는 것 · 보이는 적 하나 · 빈 자리 · 부채꼴 · 자리(그 둘레) · 자신
 	public enum Aim { BOLT, ENEMY, EMPTY, CONE, AREA, SELF }
@@ -197,18 +205,23 @@ public enum MageSpell {
 
 	public String title(){ return Messages.get( MageSpell.class, name().toLowerCase() ); }
 
-	//배울 수 있는 마법인지 (학파가 맞는지)
+	//대마법사만 쓰는 마법인지
+	public boolean grandOnly(){ return this == COLLAPSE || this == ARCANE_RAY || this == QUICKEN || this == SPELL_WARD; }
+
+	//배울 수 있는 마법인지 (학파가 맞는지). 대마법사는 학파마다 새겨 둔 둘만 (MageGrand)
 	public boolean owned( Hero hero ){
-		return school == null || school.knownBy( hero );
+		if (grandOnly()) return MageGrand.is( hero );
+		return school == null || school.knownBy( hero ) && (!MageGrand.is( hero ) || MageGrand.engraved( hero, this ));
 	}
 
 	public boolean advanced(){ return school != null && order >= 4; }
-	public int learnLevel(){ return school == null || advanced() ? 0 : LEARN[order]; }
+	public int learnLevel(){ return school == null ? order : advanced() ? 0 : LEARN[order]; }
 	public int needBosses(){ return advanced() ? BOSSES[(order - 4) / 2] : 0; }
 
-	public boolean learned( Hero hero ){
-		return owned( hero ) && hero.lvl >= learnLevel() && (!advanced() || Mana.bosses( hero ) >= needBosses());
-	}
+	public boolean learned( Hero hero ){ return owned( hero ) && reached( hero ); }
+
+	//레벨과 처치한 보스가 모자라지 않은지
+	public boolean reached( Hero hero ){ return hero.lvl >= learnLevel() && (!advanced() || Mana.bosses( hero ) >= needBosses()); }
 
 	public int cost( Hero hero ){
 		return MagusTalents.cost( hero, this );
@@ -220,7 +233,7 @@ public enum MageSpell {
 	}
 
 	//벽까지 곧게 뻗어 줄 위의 적을 모두 꿰뚫는 마법
-	public boolean piercing(){ return this == WIND_BLADE || this == MOON_BLADE || aim == Aim.BOLT && advanced(); }
+	public boolean piercing(){ return this == WIND_BLADE || this == MOON_BLADE || this == ARCANE_RAY || aim == Aim.BOLT && advanced(); }
 
 	public boolean damaging(){ return dmg != null; }
 
@@ -262,13 +275,20 @@ public enum MageSpell {
 		if (this == SUN_EMBRACE)      return Messages.get( MageSpell.class, k, MageSun.embraceShield( lvl ) );
 		if (this == SECOND_SUN)       return Messages.get( MageSpell.class, k, min( lvl ), max( lvl ), MageSun.SecondSun.TURNS );
 		if (this == COLLAPSE)         return Messages.get( MageSpell.class, k, min( lvl ), max( lvl ), MageGrand.ORBS );
+		if (this == PULSE)            return Messages.get( MageSpell.class, k, min( lvl ), max( lvl ), MageFree.PUSH );
+		if (this == MAGE_HAND)        return Messages.get( MageSpell.class, k, range( hero ) );
+		if (this == SENSE)            return Messages.get( MageSpell.class, k, (int) MageFree.SENSE_TURNS, MageFree.SENSE_RANGE );
+		if (this == QUICKEN)          return Messages.get( MageSpell.class, k, MageFree.QUICK_SPELLS, MageFree.QUICK_TURNS );
+		if (this == SPELL_WARD)       return Messages.get( MageSpell.class, k, (int) MageFree.WARD_TURNS, Math.round( 100 * MageFree.WARD_BLOCK ) );
 		if (dmg == null)              return Messages.get( MageSpell.class, k );
 		return Messages.get( MageSpell.class, k, min( lvl ), max( lvl ) );
 	}
 
-	public static ArrayList<MageSpell> colorless(){
+	//이 영웅이 익힐 수 있는 무색 마법 (대마법사면 만상 붕괴까지)
+	public static ArrayList<MageSpell> colorless( Hero hero ){
 		ArrayList<MageSpell> l = new ArrayList<>();
-		for (MageSpell s : values()) if (s.school == null) l.add( s );
+		for (MageSpell s : values()) if ((s.school == null || s == COLLAPSE) && s.owned( hero )) l.add( s );
+		if (l.remove( COLLAPSE )) l.add( COLLAPSE );
 		return l;
 	}
 
