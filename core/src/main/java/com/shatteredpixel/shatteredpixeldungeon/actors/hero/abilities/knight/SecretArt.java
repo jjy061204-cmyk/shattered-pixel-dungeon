@@ -243,6 +243,7 @@ public class SecretArt extends ArmorAbility {
 		if (cut.isEmpty()) return warn( "no_foe" );
 		final int aim = target;
 		hero.busy();
+		hero.sprite.idle();   //앞 턴의 몸짓(마시기 따위)이 남아 있다가 끝나면 차례를 넘겨 버리므로 치워 둠
 		hero.sprite.turnTo( hero.pos, aim );
 		SwordStyleFX.moonless( hero, aim, cone.cells, cut );
 		//달이 사라지는 순간
@@ -275,7 +276,7 @@ public class SecretArt extends ArmorAbility {
 		final ArrayList<Char> all = foes( hero, hero.pos, JUDGE_RANGE );
 		if (all.isEmpty()) return warn( "no_foe" );
 		hero.busy();
-		hero.sprite.operate( hero.pos );
+		hero.sprite.gesture( hero.pos );
 		for (Char e : all){
 			if (Dungeon.level.adjacent( hero.pos, e.pos ) || Char.hasProp( e, Char.Property.IMMOVABLE )) continue;
 			int best = -1;
@@ -381,7 +382,7 @@ public class SecretArt extends ArmorAbility {
 		}
 		hero.busy();
 		hero.sprite.turnTo( hero.pos, target );
-		hero.sprite.operate( hero.pos );
+		hero.sprite.gesture( hero.pos );
 		Sample.INSTANCE.play( Assets.Sounds.CHARGEUP, 1f, 0.7f );
 		SaintFX.heaven( hero, lane );
 		hero.sprite.parent.add( new Delayer( SaintFX.HEAVEN ){

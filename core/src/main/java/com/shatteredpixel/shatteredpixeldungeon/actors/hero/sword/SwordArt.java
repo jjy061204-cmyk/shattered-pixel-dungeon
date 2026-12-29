@@ -311,6 +311,7 @@ public enum SwordArt {
 				final boolean open = foe.buff( Posture.Toppled.class ) != null;
 				//무기를 머리 위까지 들어 올린 뒤에 내리찍음
 				hero.busy();
+				hero.sprite.idle();   //앞 턴의 몸짓(마시기 따위)이 남아 있다가 끝나면 차례를 넘겨 버리므로 치워 둠
 				hero.sprite.turnTo( hero.pos, foe.pos );
 				SwordStyleFX.heave( hero, foe.sprite, open );
 				hero.sprite.parent.add( new Delayer( SwordStyleFX.HEAVE ){
@@ -534,7 +535,7 @@ public enum SwordArt {
 		final float delay = hero.attackDelay();
 		hero.busy();
 		AttackIndicator.target( foe );
-		hero.sprite.operate( foe.pos );
+		hero.sprite.gesture( foe.pos );
 		Sample.INSTANCE.play( Assets.Sounds.CHARGEUP, 0.6f, 1.6f );
 		SaintFX.mind( hero, foe.sprite );
 		hero.sprite.parent.add( new Delayer( SaintFX.MIND ){
@@ -595,7 +596,7 @@ public enum SwordArt {
 		final ArrayList<Char> all = seen( hero, MYRIAD_RANGE );
 		final float delay = hero.attackDelay();
 		hero.busy();
-		hero.sprite.operate( hero.pos );
+		hero.sprite.gesture( hero.pos );
 		Sample.INSTANCE.play( Assets.Sounds.CHARGEUP, 1f, 0.9f );
 		SaintFX.myriad( hero, all, MYRIAD_HITS );
 		for (int n = 0; n < MYRIAD_HITS; n++){
