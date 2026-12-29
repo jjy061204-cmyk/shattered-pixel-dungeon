@@ -23,6 +23,7 @@ import com.shatteredpixel.shatteredpixeldungeon.effects.particles.GoldSparkle;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfRemoveCurse;
 import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfUpgrade;
+import com.shatteredpixel.shatteredpixeldungeon.items.KindOfWeapon;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite;
@@ -51,11 +52,14 @@ public class Excalibur extends Greatsword {
 	//마법 저항: 원소의 반지와 같은 종류의 해로운 효과를 30% 줄임
 	public static final float MAGIC_RESIST = 0.7f;
 
+	//깨어난 엑스칼리버를 어느 손에든 들고 있는지 (왼손: 챔피언과 서부 쌍검술)
+	public static boolean wielded( Hero h ){ return awake( h.belongings.weapon() ) || awake( h.belongings.secondWep() ); }
+
+	private static boolean awake( KindOfWeapon w ){ return w instanceof Excalibur && !((Excalibur) w).sealed; }
+
 	public static float resist( Char target, Class effect ){
 		if (!(target instanceof Hero)) return 1f;
-		Hero h = (Hero) target;
-		boolean wielding = (h.belongings.weapon() instanceof Excalibur && !((Excalibur) h.belongings.weapon()).sealed);
-		if (!wielding) return 1f;
+		if (!wielded( (Hero) target )) return 1f;
 		for (Class c : RingOfElements.RESISTS){
 			if (c.isAssignableFrom( effect )) return MAGIC_RESIST;
 		}

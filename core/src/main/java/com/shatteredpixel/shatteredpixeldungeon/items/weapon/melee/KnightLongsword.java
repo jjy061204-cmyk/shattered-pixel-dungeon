@@ -68,7 +68,9 @@ public class KnightLongsword extends Longsword {
 	//모드: 에테르 점토가 이 모양일 때도 연속 공격을 쓰도록 따로 뺌 (swing: 검 휘두르는 그림)
 	public int comboHit( Char attacker, Char defender, int damage, boolean swing ) {
 		//같은 적을 직전 공격 뒤 2턴 안에 다시 맞히면 연속 단계가 오름
-		if (defender.id() == comboTarget && Actor.now() - comboTime <= 2.01f){
+		//(서부 쌍검술은 두 손을 번갈아 쓰므로 한 턴 더 기다림)
+		boolean twin = attacker instanceof Hero && Swordsmanship.of( (Hero) attacker ) != null && Swordsmanship.of( (Hero) attacker ).twin();
+		if (defender.id() == comboTarget && Actor.now() - comboTime <= (twin ? 3.01f : 2.01f)){
 			combo = Math.min( MAX_COMBO, combo + 1 );
 		} else {
 			combo = 0;

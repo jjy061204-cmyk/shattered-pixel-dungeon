@@ -29,6 +29,7 @@ import com.shatteredpixel.shatteredpixeldungeon.effects.FloatingText;
 import com.shatteredpixel.shatteredpixeldungeon.effects.SheetFX;
 import com.shatteredpixel.shatteredpixeldungeon.effects.SwordStyleFX;
 import com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfBlastWave;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.enchantments.Swift;
 import com.shatteredpixel.shatteredpixeldungeon.mechanics.Ballistica;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.CellSelector;
@@ -246,6 +247,9 @@ public enum SwordArt {
 
 	private interface Hit { void on( Char enemy ); }
 
+	//걸리는 시간은 베기 전에 정해 두므로, 찰나의 마법부여가 발동했으면 여기서 줄임
+	private static void done( Hero hero, float delay ){ hero.spendAndNext( Swift.hasten( hero, delay ) ); }
+
 	//times번 이어 벰. 걸리는 시간은 공격 한 번
 	private void swing( final Hero hero, final Swordsmanship s, final Char foe, final float mult, final boolean sure, final int times, final Hit then ){
 		final float delay = hero.attackDelay();
@@ -264,8 +268,8 @@ public enum SwordArt {
 				if (hit) KnightTalents.onArtHit( hero, foe );
 				if (hit && then != null) then.on( foe );
 				s.art = false;
-				if (left > 1 && foe.isAlive() && hero.isAlive()) one( hero, s, foe, mult, sure, times, left - 1, then, delay );
-				else hero.spendAndNext( delay );
+				if (left > 1 && Swordsmanship.canStrike( hero, foe )) one( hero, s, foe, mult, sure, times, left - 1, then, delay );
+				else done( hero, delay );
 			}
 		} );
 	}
@@ -340,10 +344,10 @@ public enum SwordArt {
 	}
 
 	// ── 서부 쌍검술
-	//반대쪽 손으로 이어서 한 번 (한 손만 들었으면 같은 무기로)
+	//반대쪽 손으로 이어서 한 번 (한 손만 들었으면 같은 무기로). 그 손이 닿지 않는 적은 치지 않음
 	private static boolean other( Hero hero, Swordsmanship s, Char e, float mult ){
 		hero.belongings.offhand = !hero.belongings.offhand;
-		boolean hit = hero.attack( e, mult, 0, Char.INFINITE_ACCURACY );
+		boolean hit = Swordsmanship.canStrike( hero, e ) && hero.attack( e, mult, 0, Char.INFINITE_ACCURACY );
 		if (hit) KnightTalents.onArtHit( hero, e );
 		s.syncHand();
 		return hit;
@@ -392,7 +396,7 @@ public enum SwordArt {
 			public void caught(){
 				s.syncHand();
 				hero.sprite.idle();
-				if (hero.isAlive()) hero.spendAndNext( delay );
+				if (hero.isAlive()) done( hero, delay );
 			}
 		} );
 	}
@@ -412,7 +416,7 @@ public enum SwordArt {
 					if (e.isAlive() && hero.isAlive()) other( hero, s, e, 1.2f );
 				}
 				s.art = false;
-				hero.spendAndNext( delay );
+				done( hero, delay );
 			}
 		} );
 	}

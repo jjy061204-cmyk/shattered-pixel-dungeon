@@ -1,1 +1,1 @@
-[{"n":"S_pat","c":"A n03_libpat","m":14},{"n":"S_ray","c":"A n03_librays","m":12},{"n":"S_lb1","c":"A n03_libboss1","m":16},{"n":"S_lb2","c":"A n03_libboss2S","m":16},{"n":"S_lb3","c":"A n03_libboss3","m":16},{"n":"b0","c":"boss:0/3","m":14}]
+[{"n":"S_pat","c":"A n03_libpat","m":14},{"n":"S_tw","c":"A n03_knighttwinmix","m":16},{"n":"S_tw0","c":"A n03_knighttwin","m":14},{"n":"play8a","c":"play:8:0","m":14},{"n":"play8b","c":"play:8:1","m":14},{"n":"mix8","c":"mix:8:0","m":14},{"n":"S_ch","c":"A p25_champ[0-1]","m":14}]
