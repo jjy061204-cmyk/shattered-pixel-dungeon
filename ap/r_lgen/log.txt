@@ -1,0 +1,34 @@
+[Controllers] added manager for application, 1 managers active
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] @@ 던전의 3층으로 돌아왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 초보 탐험가 (6레벨 도달)
+AP START n03_libgen 화면층=3 level=SewerLevel feel=NONE view=8/8 lvl=6 HT=45 +1
+AP LIB 원작 지옥 22층 40판 끊긴 판 14 못 가는 물건 59
+AP LIB 21 끊긴 판 9 못 가는 물건 21
+AP LIB 21층 40판: 책장 143 바닥 527 등 11 팻말 40 사다리 3 책 더미 10 자국 3 몹 7.1 넓이 2110 출구까지 31
+AP LIB 22 끊긴 판 7 못 가는 물건 21
+AP LIB 22층 40판: 책장 137 바닥 545 등 11 팻말 40 사다리 3 책 더미 11 자국 8 몹 8.1 넓이 2226 출구까지 31
+AP LIB 23 끊긴 판 10 못 가는 물건 49
+AP LIB 23층 40판: 책장 127 바닥 558 등 12 팻말 40 사다리 3 책 더미 9 자국 14 몹 9.6 넓이 2249 출구까지 31
+AP LIB 24 끊긴 판 21 못 가는 물건 95
+AP LIB 24층 40판: 책장 121 바닥 583 등 13 팻말 40 사다리 3 책 더미 9 자국 18 몹 10.6 넓이 2298 출구까지 32
+AP LIB 25 끊긴 판 0 못 가는 물건 0
+AP LIB 25층 5판: 책장 109 바닥 416 등 4 팻말 5 사다리 4 책 더미 0 자국 30 몹 1.0 넓이 899 출구까지 0
+AP CHECK 좋음 도서관 층 만들기 문제 갈래 0
+AP LIB 몹 {ArmoredStatue=1, Bee=23, CrystalMimic=2, GoldenMimic=3, Grimoire=444, HeadLibrarian=5, Librarian=390, Mimic=42, PhantomPiranha=3, Piranha=65, Scribe=235, Sentry=14, Statue=26, WalkingShelf=13, WormNest=160, 서가 앞 마도서=438, 서가 없는 마도서=6, 숨은 서가 22층=7, 숨은 서가 23층=19, 숨은 서가 24층=7}
+AP LIB 방 {AquariumRoom=21, ArmoryRoom=12, CryptRoom=26, CrystalChoiceRoom=15, CrystalPathRoom=24, CrystalVaultRoom=24, FissureRoom=16, GardenRoom=25, GrassyGraveRoom=27, HallwayEntranceRoom=67, HallwayExitRoom=69, HallwayRoom=227, LaboratoryRoom=5, LibraryHallEntranceRoom=21, LibraryHallExitRoom=30, LibraryHallRoom=227, LibraryRingEntranceRoom=16, LibraryRingExitRoom=19, LibraryRingRoom=196, LibraryRoom=50, MagicWellRoom=35, MazeConnectionRoom=71, MinefieldRoom=21, PerimeterRoom=795, PlantsRoom=23, PlatformRoom=17, PoolRoom=14, RingBridgeRoom=52, RingTunnelRoom=165, RunestoneRoom=21, SacrificeRoom=17, SecretArtilleryRoom=27, SecretChestChasmRoom=21, SecretGardenRoom=26, SecretHoardRoom=19, SecretHoneypotRoom=23, SecretLaboratoryRoom=14, SecretLarderRoom=26, SecretLibraryRoom=26, SecretMazeRoom=18, SecretRunestoneRoom=23, SecretSummoningRoom=27, SecretWellRoom=18, SegmentedLibraryRoom=94, SentryRoom=14, StatueRoom=27, StatuesEntranceRoom=56, StatuesExitRoom=42, StatuesRoom=101, StorageRoom=20, StripedRoom=22, StudyRoom=23, SuspiciousChestRoom=19, ToxicGasRoom=23, TrapsRoom=18, TreasuryRoom=26, WalkwayRoom=133, WeakFloorRoom=16, WormNestRoom=160}
+AP CHECK 좋음 지형 글
+AP LIB 갈림길 거대한 도서관: 고대 드워프들이 세상의 모든 지식을 모아 둔 도서관입니다. 갇혀 있던 고대의 신이 금서를 통해 속삭인 뒤로, 이곳의 책과 사서들은 모두 잠식되고 말았다고 합니다.  마력등이 켜져 있어 어둡지 않지만, 빼곡한 책장이 시야를 가립니다. 고대 드워프의 마법이 깃들어 있어 _책장과 주문서가 불에 타지 않습니다._
+AP CHECK 좋음 강화 개체 3000 가운데 불타는 0
+AP LIBGEN 끝
+AP DONE

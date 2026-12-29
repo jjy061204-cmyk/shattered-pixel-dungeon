@@ -1,0 +1,1222 @@
+AP FUZZ gen:0/1 씨앗 2005577635 6.0분
+[Controllers] added manager for application, 1 managers active
+AP 이름 없는 아이템(건너뜀) HolyLance$HolyLanceVFX
+AP 이름 없는 아이템(건너뜀) GnollGeomancer$Boulder
+AP 그림 없는 몹(건너뜀) DirectableAlly
+AP 이름 없는 아이템(건너뜀) WandOfRegrowth$Dewcatcher$Seed
+AP 이름 없는 아이템(건너뜀) WandOfRegrowth$Seedpod$Seed
+AP 종류 아이템 672 몹 331 버프 429
+AP BUG 층 규칙 | CavesBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
+   뜻 CavesBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
+   층 15/0 CavesBossLevel 도전 448 영웅 TAMER/NONE/null lv1 HP20/20 ready=false
+   앞 동작
+      층 8/9 ModernLevel 갈림 VAMPIRE_CASTLE/FROZEN_ABYSS
+      층 9/0 PrisonLevel 갈림 VAMPIRE_CASTLE/FROZEN_ABYSS
+      층 9/0 PrisonLevel 갈림 VAMPIRE_CASTLE/FROZEN_ABYSS
+      층 17/1 VaultLevel 갈림 VAMPIRE_CASTLE/FROZEN_ABYSS
+      층 22/0 LibraryLevel 갈림 MINES/GREAT_LIBRARY
+      층 13/0 CavesLevel 갈림 MINES/GREAT_LIBRARY
+      층 10/0 PrisonBossLevel 갈림 MINES/FROZEN_ABYSS
+      층 19/0 CityLevel 갈림 MINES/FROZEN_ABYSS
+      층 23/0 DragonRuinsLevel 갈림 CRYSTAL_VEIN/DRAGON_RUINS
+      층 20/0 CityBossLevel 갈림 VAMPIRE_CASTLE/DRAGON_RUINS
+      층 1/0 SewerLevel 갈림 MINES/DRAGON_RUINS
+      층 29/0 ShatteredDimensionLevel 갈림 GNOLL_EMPIRE/DRAGON_RUINS
+      층 14/0 GnollEmpireLevel 갈림 GNOLL_EMPIRE/DRAGON_RUINS
+      층 14/1 MiningLevel 갈림 GNOLL_EMPIRE/DRAGON_RUINS
+      층 29/0 ShatteredDimensionLevel 갈림 GNOLL_EMPIRE/DRAGON_RUINS
+      층 12/0 GnollEmpireLevel 갈림 GNOLL_EMPIRE/DRAGON_RUINS
+      층 27/0 ShatteredDimensionLevel 갈림 GNOLL_EMPIRE/DRAGON_RUINS
+      층 1/0 SewerLevel 갈림 CRYSTAL_VEIN/DRAGON_RUINS
+      층 21/0 DragonRuinsLevel 갈림 CRYSTAL_VEIN/DRAGON_RUINS
+      층 25/0 DragonBossLevel 갈림 MINES/DRAGON_RUINS
+      층 30/0 DimensionBossLevel 갈림 MINES/DEMON_HALLS
+      층 16/0 CityLevel 갈림 VAMPIRE_CASTLE/FROZEN_ABYSS
+      층 18/0 CityLevel 갈림 VAMPIRE_CASTLE/FROZEN_ABYSS
+      층 15/0 CavesBossLevel 갈림 MINES/FROZEN_ABYSS
+AP    그림 bug1 층 규칙 | CavesBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
+AP BUG 층 규칙 | 뒤집힌 CavesBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
+   뜻 뒤집힌 CavesBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
+   층 11/0 CavesBossLevel 도전 514 영웅 ROGUE/NONE/null lv1 HP20/20 ready=false
+   앞 동작
+      층 14/1 MiningLevel 갈림 GNOLL_EMPIRE/DRAGON_RUINS
+      층 29/0 ShatteredDimensionLevel 갈림 GNOLL_EMPIRE/DRAGON_RUINS
+      층 12/0 GnollEmpireLevel 갈림 GNOLL_EMPIRE/DRAGON_RUINS
+      층 27/0 ShatteredDimensionLevel 갈림 GNOLL_EMPIRE/DRAGON_RUINS
+      층 1/0 SewerLevel 갈림 CRYSTAL_VEIN/DRAGON_RUINS
+      층 21/0 DragonRuinsLevel 갈림 CRYSTAL_VEIN/DRAGON_RUINS
+      층 25/0 DragonBossLevel 갈림 MINES/DRAGON_RUINS
+      층 30/0 DimensionBossLevel 갈림 MINES/DEMON_HALLS
+      층 16/0 CityLevel 갈림 VAMPIRE_CASTLE/FROZEN_ABYSS
+      층 18/0 CityLevel 갈림 VAMPIRE_CASTLE/FROZEN_ABYSS
+      층 15/0 CavesBossLevel 갈림 MINES/FROZEN_ABYSS
+      층 24/0 DragonRuinsLevel 갈림 MINES/DRAGON_RUINS
+      층 4/0 SewerLevel 갈림 MINES/FROZEN_ABYSS
+      층 26/0 ShatteredDimensionLevel 갈림 MINES/FROZEN_ABYSS
+      층 11/0 CavesLevel 갈림 MINES/GREAT_LIBRARY
+      층 5/0 SewerBossLevel 갈림 GNOLL_EMPIRE/GREAT_LIBRARY
+      층 20/0 CityBossLevel 갈림 MINES/GREAT_LIBRARY
+      층 4/0 SewerLevel 갈림 MINES/GREAT_LIBRARY
+      층 21/0 FrozenAbyssLevel 갈림 MINES/FROZEN_ABYSS
+      층 14/0 CavesLevel 갈림 MINES/FROZEN_ABYSS
+      층 21/0 FrozenAbyssLevel 갈림 MINES/FROZEN_ABYSS
+      층 17/0 뒤집힌 PrisonLevel 갈림 null/null
+      층 21/0 뒤집힌 SewerBossLevel 갈림 VAMPIRE_CASTLE/null
+      층 11/0 뒤집힌 CavesBossLevel 갈림 MINES/null
+AP    그림 bug2 층 규칙 | 뒤집힌 CavesBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
+AP BUG 층 규칙 | 뒤집힌 InvertedStartLevel 길이 닿지 않는 출입구 REGULAR_ENTRANCE
+   뜻 뒤집힌 InvertedStartLevel 길이 닿지 않는 출입구 REGULAR_ENTRANCE
+   층 1/0 InvertedStartLevel 도전 514 영웅 ROGUE/NONE/null lv1 HP20/20 ready=false
+   앞 동작
+      층 7/0 뒤집힌 CityLevel 갈림 VAMPIRE_CASTLE/null
+      층 9/0 뒤집힌 CityLevel 갈림 VAMPIRE_CASTLE/null
+      층 1/11 뒤집힌 CitadelSquareLevel 갈림 VAMPIRE_CASTLE/DEMON_HALLS
+      층 10/0 뒤집힌 CityLevel 갈림 GNOLL_EMPIRE/GREAT_LIBRARY
+      층 7/0 뒤집힌 CityLevel 갈림 GNOLL_EMPIRE/GREAT_LIBRARY
+      층 4/0 뒤집힌 LibraryLevel 갈림 GNOLL_EMPIRE/GREAT_LIBRARY
+      층 8/9 뒤집힌 ModernLevel 갈림 MINES/GREAT_LIBRARY
+      층 23/0 뒤집힌 SewerLevel 갈림 MINES/DRAGON_RUINS
+      층 7/0 뒤집힌 CityLevel 갈림 MINES/DRAGON_RUINS
+      층 13/8 뒤집힌 SanctuaryBossLevel 갈림 MINES/DRAGON_RUINS
+      층 25/0 뒤집힌 SewerLevel 갈림 MINES/GREAT_LIBRARY
+      층 13/1 뒤집힌 MiningLevel 갈림 GNOLL_EMPIRE/GREAT_LIBRARY
+      층 17/0 뒤집힌 PrisonLevel 갈림 GNOLL_EMPIRE/FROZEN_ABYSS
+      층 3/0 뒤집힌 HallsLevel 갈림 GNOLL_EMPIRE/DEMON_HALLS
+      층 21/0 뒤집힌 SewerBossLevel 갈림 GNOLL_EMPIRE/FROZEN_ABYSS
+      층 9/0 뒤집힌 CityLevel 갈림 GNOLL_EMPIRE/GREAT_LIBRARY
+      층 20/0 뒤집힌 PrisonLevel 갈림 MINES/GREAT_LIBRARY
+      층 2/0 뒤집힌 LibraryLevel 갈림 MINES/GREAT_LIBRARY
+      층 14/0 뒤집힌 CrystalVeinLevel 갈림 CRYSTAL_VEIN/FROZEN_ABYSS
+      층 17/0 뒤집힌 PrisonLevel 갈림 CRYSTAL_VEIN/FROZEN_ABYSS
+      층 19/0 뒤집힌 PrisonLevel 갈림 CRYSTAL_VEIN/DRAGON_RUINS
+      층 18/1 뒤집힌 DeadEndLevel 갈림 CRYSTAL_VEIN/DRAGON_RUINS
+      층 17/1 뒤집힌 DeadEndLevel 갈림 VAMPIRE_CASTLE/DRAGON_RUINS
+      층 1/0 뒤집힌 InvertedStartLevel 갈림 VAMPIRE_CASTLE/FROZEN_ABYSS
+AP    그림 bug3 층 규칙 | 뒤집힌 InvertedStartLevel 길이 닿지 않는 출입구 REGULAR_ENTRANCE
+AP BUG 층 규칙 | 뒤집힌 VampireCastleBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
+   뜻 뒤집힌 VampireCastleBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
+   층 11/0 VampireCastleBossLevel 도전 514 영웅 ROGUE/NONE/null lv1 HP20/20 ready=false
+   앞 동작
+      층 9/0 뒤집힌 CityLevel 갈림 VAMPIRE_CASTLE/null
+      층 1/11 뒤집힌 CitadelSquareLevel 갈림 VAMPIRE_CASTLE/DEMON_HALLS
+      층 10/0 뒤집힌 CityLevel 갈림 GNOLL_EMPIRE/GREAT_LIBRARY
+      층 7/0 뒤집힌 CityLevel 갈림 GNOLL_EMPIRE/GREAT_LIBRARY
+      층 4/0 뒤집힌 LibraryLevel 갈림 GNOLL_EMPIRE/GREAT_LIBRARY
+      층 8/9 뒤집힌 ModernLevel 갈림 MINES/GREAT_LIBRARY
+      층 23/0 뒤집힌 SewerLevel 갈림 MINES/DRAGON_RUINS
+      층 7/0 뒤집힌 CityLevel 갈림 MINES/DRAGON_RUINS
+      층 13/8 뒤집힌 SanctuaryBossLevel 갈림 MINES/DRAGON_RUINS
+      층 25/0 뒤집힌 SewerLevel 갈림 MINES/GREAT_LIBRARY
+      층 13/1 뒤집힌 MiningLevel 갈림 GNOLL_EMPIRE/GREAT_LIBRARY
+      층 17/0 뒤집힌 PrisonLevel 갈림 GNOLL_EMPIRE/FROZEN_ABYSS
+      층 3/0 뒤집힌 HallsLevel 갈림 GNOLL_EMPIRE/DEMON_HALLS
+      층 21/0 뒤집힌 SewerBossLevel 갈림 GNOLL_EMPIRE/FROZEN_ABYSS
+      층 9/0 뒤집힌 CityLevel 갈림 GNOLL_EMPIRE/GREAT_LIBRARY
+      층 20/0 뒤집힌 PrisonLevel 갈림 MINES/GREAT_LIBRARY
+      층 2/0 뒤집힌 LibraryLevel 갈림 MINES/GREAT_LIBRARY
+      층 14/0 뒤집힌 CrystalVeinLevel 갈림 CRYSTAL_VEIN/FROZEN_ABYSS
+      층 17/0 뒤집힌 PrisonLevel 갈림 CRYSTAL_VEIN/FROZEN_ABYSS
+      층 19/0 뒤집힌 PrisonLevel 갈림 CRYSTAL_VEIN/DRAGON_RUINS
+      층 18/1 뒤집힌 DeadEndLevel 갈림 CRYSTAL_VEIN/DRAGON_RUINS
+      층 17/1 뒤집힌 DeadEndLevel 갈림 VAMPIRE_CASTLE/DRAGON_RUINS
+      층 1/0 뒤집힌 InvertedStartLevel 갈림 VAMPIRE_CASTLE/FROZEN_ABYSS
+      층 11/0 뒤집힌 VampireCastleBossLevel 갈림 VAMPIRE_CASTLE/FROZEN_ABYSS
+AP    그림 bug4 층 규칙 | 뒤집힌 VampireCastleBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
+AP BUG 층 규칙 | 뒤집힌 InvertedStartLevel 길이 닿지 않는 출입구 REGULAR_ENTRANCE
+   뜻 뒤집힌 InvertedStartLevel 길이 닿지 않는 출입구 REGULAR_ENTRANCE
+   층 1/0 InvertedStartLevel 도전 514 영웅 ROGUE/NONE/null lv1 HP20/20 ready=false
+   앞 동작
+      층 7/0 뒤집힌 CityLevel 갈림 GNOLL_EMPIRE/GREAT_LIBRARY
+      층 4/0 뒤집힌 LibraryLevel 갈림 GNOLL_EMPIRE/GREAT_LIBRARY
+      층 8/9 뒤집힌 ModernLevel 갈림 MINES/GREAT_LIBRARY
+      층 23/0 뒤집힌 SewerLevel 갈림 MINES/DRAGON_RUINS
+      층 7/0 뒤집힌 CityLevel 갈림 MINES/DRAGON_RUINS
+      층 13/8 뒤집힌 SanctuaryBossLevel 갈림 MINES/DRAGON_RUINS
+      층 25/0 뒤집힌 SewerLevel 갈림 MINES/GREAT_LIBRARY
+      층 13/1 뒤집힌 MiningLevel 갈림 GNOLL_EMPIRE/GREAT_LIBRARY
+      층 17/0 뒤집힌 PrisonLevel 갈림 GNOLL_EMPIRE/FROZEN_ABYSS
+      층 3/0 뒤집힌 HallsLevel 갈림 GNOLL_EMPIRE/DEMON_HALLS
+      층 21/0 뒤집힌 SewerBossLevel 갈림 GNOLL_EMPIRE/FROZEN_ABYSS
+      층 9/0 뒤집힌 CityLevel 갈림 GNOLL_EMPIRE/GREAT_LIBRARY
+      층 20/0 뒤집힌 PrisonLevel 갈림 MINES/GREAT_LIBRARY
+      층 2/0 뒤집힌 LibraryLevel 갈림 MINES/GREAT_LIBRARY
+      층 14/0 뒤집힌 CrystalVeinLevel 갈림 CRYSTAL_VEIN/FROZEN_ABYSS
+      층 17/0 뒤집힌 PrisonLevel 갈림 CRYSTAL_VEIN/FROZEN_ABYSS
+      층 19/0 뒤집힌 PrisonLevel 갈림 CRYSTAL_VEIN/DRAGON_RUINS
+      층 18/1 뒤집힌 DeadEndLevel 갈림 CRYSTAL_VEIN/DRAGON_RUINS
+      층 17/1 뒤집힌 DeadEndLevel 갈림 VAMPIRE_CASTLE/DRAGON_RUINS
+      층 1/0 뒤집힌 InvertedStartLevel 갈림 VAMPIRE_CASTLE/FROZEN_ABYSS
+      층 11/0 뒤집힌 VampireCastleBossLevel 갈림 VAMPIRE_CASTLE/FROZEN_ABYSS
+      층 25/0 뒤집힌 SewerLevel 갈림 VAMPIRE_CASTLE/DRAGON_RUINS
+      층 1/11 뒤집힌 CitadelSquareLevel 갈림 GNOLL_EMPIRE/FROZEN_ABYSS
+      층 1/0 뒤집힌 InvertedStartLevel 갈림 GNOLL_EMPIRE/FROZEN_ABYSS
+AP BUG 층 규칙 | HallsBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
+   뜻 HallsBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
+   층 25/0 HallsBossLevel 도전 1 영웅 TAMER/NONE/null lv1 HP20/20 ready=false
+   앞 동작
+      층 12/0 뒤집힌 VampireCastleLevel 갈림 VAMPIRE_CASTLE/DEMON_HALLS
+      층 10/0 뒤집힌 CityLevel 갈림 GNOLL_EMPIRE/DEMON_HALLS
+      층 26/0 ShatteredDimensionLevel 갈림 null/null
+      층 1/9 ModernLevel 갈림 null/null
+      층 27/0 ShatteredDimensionLevel 갈림 CRYSTAL_VEIN/null
+      층 17/0 CityLevel 갈림 CRYSTAL_VEIN/null
+      층 16/0 CityLevel 갈림 CRYSTAL_VEIN/DRAGON_RUINS
+      층 17/0 CityLevel 갈림 CRYSTAL_VEIN/GREAT_LIBRARY
+      층 3/0 SewerLevel 갈림 CRYSTAL_VEIN/GREAT_LIBRARY
+      층 1/9 ModernLevel 갈림 CRYSTAL_VEIN/GREAT_LIBRARY
+      층 1/9 ModernLevel 갈림 CRYSTAL_VEIN/DEMON_HALLS
+      층 13/0 CrystalVeinLevel 갈림 CRYSTAL_VEIN/DEMON_HALLS
+      층 1/9 ModernLevel 갈림 MINES/DEMON_HALLS
+      층 4/0 SewerLevel 갈림 MINES/DEMON_HALLS
+      층 8/9 ModernLevel 갈림 MINES/DEMON_HALLS
+      층 7/0 PrisonLevel 갈림 MINES/DRAGON_RUINS
+      층 26/0 ShatteredDimensionLevel 갈림 MINES/DRAGON_RUINS
+      층 3/0 SewerLevel 갈림 GNOLL_EMPIRE/DRAGON_RUINS
+      층 9/0 PrisonLevel 갈림 GNOLL_EMPIRE/DEMON_HALLS
+      층 4/0 SewerLevel 갈림 GNOLL_EMPIRE/DEMON_HALLS
+      층 3/0 SewerLevel 갈림 GNOLL_EMPIRE/DEMON_HALLS
+      층 9/0 PrisonLevel 갈림 GNOLL_EMPIRE/DEMON_HALLS
+      층 17/0 CityLevel 갈림 GNOLL_EMPIRE/DEMON_HALLS
+      층 25/0 HallsBossLevel 갈림 GNOLL_EMPIRE/DEMON_HALLS
+AP    그림 bug5 층 규칙 | HallsBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
+AP BUG 층 규칙 | HallsBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
+   뜻 HallsBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
+   층 25/0 HallsBossLevel 도전 1 영웅 TAMER/NONE/null lv1 HP20/20 ready=false
+   앞 동작
+      층 1/9 ModernLevel 갈림 null/null
+      층 27/0 ShatteredDimensionLevel 갈림 CRYSTAL_VEIN/null
+      층 17/0 CityLevel 갈림 CRYSTAL_VEIN/null
+      층 16/0 CityLevel 갈림 CRYSTAL_VEIN/DRAGON_RUINS
+      층 17/0 CityLevel 갈림 CRYSTAL_VEIN/GREAT_LIBRARY
+      층 3/0 SewerLevel 갈림 CRYSTAL_VEIN/GREAT_LIBRARY
+      층 1/9 ModernLevel 갈림 CRYSTAL_VEIN/GREAT_LIBRARY
+      층 1/9 ModernLevel 갈림 CRYSTAL_VEIN/DEMON_HALLS
+      층 13/0 CrystalVeinLevel 갈림 CRYSTAL_VEIN/DEMON_HALLS
+      층 1/9 ModernLevel 갈림 MINES/DEMON_HALLS
+      층 4/0 SewerLevel 갈림 MINES/DEMON_HALLS
+      층 8/9 ModernLevel 갈림 MINES/DEMON_HALLS
+      층 7/0 PrisonLevel 갈림 MINES/DRAGON_RUINS
+      층 26/0 ShatteredDimensionLevel 갈림 MINES/DRAGON_RUINS
+      층 3/0 SewerLevel 갈림 GNOLL_EMPIRE/DRAGON_RUINS
+      층 9/0 PrisonLevel 갈림 GNOLL_EMPIRE/DEMON_HALLS
+      층 4/0 SewerLevel 갈림 GNOLL_EMPIRE/DEMON_HALLS
+      층 3/0 SewerLevel 갈림 GNOLL_EMPIRE/DEMON_HALLS
+      층 9/0 PrisonLevel 갈림 GNOLL_EMPIRE/DEMON_HALLS
+      층 17/0 CityLevel 갈림 GNOLL_EMPIRE/DEMON_HALLS
+      층 25/0 HallsBossLevel 갈림 GNOLL_EMPIRE/DEMON_HALLS
+      층 14/1 MiningLevel 갈림 GNOLL_EMPIRE/FROZEN_ABYSS
+      층 23/0 FrozenAbyssLevel 갈림 GNOLL_EMPIRE/FROZEN_ABYSS
+      층 25/0 HallsBossLevel 갈림 CRYSTAL_VEIN/FROZEN_ABYSS
+AP BUG 층 규칙 | CavesBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
+   뜻 CavesBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
+   층 15/0 CavesBossLevel 도전 1 영웅 TAMER/NONE/null lv1 HP20/20 ready=false
+   앞 동작
+      층 27/0 ShatteredDimensionLevel 갈림 CRYSTAL_VEIN/null
+      층 17/0 CityLevel 갈림 CRYSTAL_VEIN/null
+      층 16/0 CityLevel 갈림 CRYSTAL_VEIN/DRAGON_RUINS
+      층 17/0 CityLevel 갈림 CRYSTAL_VEIN/GREAT_LIBRARY
+      층 3/0 SewerLevel 갈림 CRYSTAL_VEIN/GREAT_LIBRARY
+      층 1/9 ModernLevel 갈림 CRYSTAL_VEIN/GREAT_LIBRARY
+      층 1/9 ModernLevel 갈림 CRYSTAL_VEIN/DEMON_HALLS
+      층 13/0 CrystalVeinLevel 갈림 CRYSTAL_VEIN/DEMON_HALLS
+      층 1/9 ModernLevel 갈림 MINES/DEMON_HALLS
+      층 4/0 SewerLevel 갈림 MINES/DEMON_HALLS
+      층 8/9 ModernLevel 갈림 MINES/DEMON_HALLS
+      층 7/0 PrisonLevel 갈림 MINES/DRAGON_RUINS
+      층 26/0 ShatteredDimensionLevel 갈림 MINES/DRAGON_RUINS
+      층 3/0 SewerLevel 갈림 GNOLL_EMPIRE/DRAGON_RUINS
+      층 9/0 PrisonLevel 갈림 GNOLL_EMPIRE/DEMON_HALLS
+      층 4/0 SewerLevel 갈림 GNOLL_EMPIRE/DEMON_HALLS
+      층 3/0 SewerLevel 갈림 GNOLL_EMPIRE/DEMON_HALLS
+      층 9/0 PrisonLevel 갈림 GNOLL_EMPIRE/DEMON_HALLS
+      층 17/0 CityLevel 갈림 GNOLL_EMPIRE/DEMON_HALLS
+      층 25/0 HallsBossLevel 갈림 GNOLL_EMPIRE/DEMON_HALLS
+      층 14/1 MiningLevel 갈림 GNOLL_EMPIRE/FROZEN_ABYSS
+      층 23/0 FrozenAbyssLevel 갈림 GNOLL_EMPIRE/FROZEN_ABYSS
+      층 25/0 HallsBossLevel 갈림 CRYSTAL_VEIN/FROZEN_ABYSS
+      층 15/0 CavesBossLevel 갈림 CRYSTAL_VEIN/FROZEN_ABYSS
+AP BUG 층 규칙 | 뒤집힌 CavesBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
+   뜻 뒤집힌 CavesBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
+   층 11/0 CavesBossLevel 도전 512 영웅 TAMER/NONE/null lv1 HP20/20 ready=false
+   앞 동작
+      층 2/0 SewerLevel 갈림 CRYSTAL_VEIN/FROZEN_ABYSS
+      층 12/1 MiningLevel 갈림 VAMPIRE_CASTLE/DRAGON_RUINS
+      층 19/0 CityLevel 갈림 VAMPIRE_CASTLE/DEMON_HALLS
+      층 2/0 SewerLevel 갈림 VAMPIRE_CASTLE/DEMON_HALLS
+      층 4/0 SewerLevel 갈림 VAMPIRE_CASTLE/DEMON_HALLS
+      층 24/0 HallsLevel 갈림 VAMPIRE_CASTLE/DEMON_HALLS
+      층 15/0 VampireCastleBossLevel 갈림 VAMPIRE_CASTLE/DEMON_HALLS
+      층 15/0 CavesBossLevel 갈림 MINES/DEMON_HALLS
+      층 8/9 ModernLevel 갈림 MINES/DEMON_HALLS
+      층 12/1 MiningLevel 갈림 VAMPIRE_CASTLE/DEMON_HALLS
+      층 26/0 ShatteredDimensionLevel 갈림 VAMPIRE_CASTLE/GREAT_LIBRARY
+      층 27/0 ShatteredDimensionLevel 갈림 VAMPIRE_CASTLE/GREAT_LIBRARY
+      층 7/0 PrisonLevel 갈림 CRYSTAL_VEIN/GREAT_LIBRARY
+      층 3/0 SewerLevel 갈림 CRYSTAL_VEIN/FROZEN_ABYSS
+      층 8/9 ModernLevel 갈림 CRYSTAL_VEIN/FROZEN_ABYSS
+      층 1/9 ModernLevel 갈림 CRYSTAL_VEIN/FROZEN_ABYSS
+      층 12/0 뒤집힌 CavesLevel 갈림 null/null
+      층 13/0 뒤집힌 CavesLevel 갈림 null/null
+      층 24/0 뒤집힌 SewerLevel 갈림 null/null
+      층 3/9 뒤집힌 ModernLevel 갈림 null/GREAT_LIBRARY
+      층 9/0 뒤집힌 CityLevel 갈림 CRYSTAL_VEIN/GREAT_LIBRARY
+      층 20/0 뒤집힌 PrisonLevel 갈림 CRYSTAL_VEIN/GREAT_LIBRARY
+      층 1/10 뒤집힌 CitadelStreetLevel 갈림 CRYSTAL_VEIN/GREAT_LIBRARY
+      층 11/0 뒤집힌 CavesBossLevel 갈림 CRYSTAL_VEIN/DRAGON_RUINS
+AP BUG 층 규칙 | 뒤집힌 VampireCastleBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
+   뜻 뒤집힌 VampireCastleBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
+   층 11/0 VampireCastleBossLevel 도전 512 영웅 TAMER/NONE/null lv1 HP20/20 ready=false
+   앞 동작
+      층 8/0 뒤집힌 CityLevel 갈림 CRYSTAL_VEIN/DEMON_HALLS
+      층 3/0 뒤집힌 HallsLevel 갈림 CRYSTAL_VEIN/DEMON_HALLS
+      층 20/0 뒤집힌 PrisonLevel 갈림 CRYSTAL_VEIN/DEMON_HALLS
+      층 18/0 뒤집힌 PrisonLevel 갈림 CRYSTAL_VEIN/DEMON_HALLS
+      층 1/0 뒤집힌 InvertedStartLevel 갈림 CRYSTAL_VEIN/FROZEN_ABYSS
+      층 19/0 뒤집힌 PrisonLevel 갈림 CRYSTAL_VEIN/DEMON_HALLS
+      층 13/8 뒤집힌 SanctuaryBossLevel 갈림 GNOLL_EMPIRE/DEMON_HALLS
+      층 13/7 뒤집힌 SanctuaryLevel 갈림 GNOLL_EMPIRE/GREAT_LIBRARY
+      층 3/0 뒤집힌 FrozenAbyssLevel 갈림 GNOLL_EMPIRE/FROZEN_ABYSS
+      층 1/11 뒤집힌 CitadelSquareLevel 갈림 CRYSTAL_VEIN/FROZEN_ABYSS
+      층 10/0 뒤집힌 CityLevel 갈림 CRYSTAL_VEIN/FROZEN_ABYSS
+      층 19/0 뒤집힌 PrisonLevel 갈림 CRYSTAL_VEIN/FROZEN_ABYSS
+      층 19/0 뒤집힌 PrisonLevel 갈림 CRYSTAL_VEIN/GREAT_LIBRARY
+      층 14/1 뒤집힌 MiningLevel 갈림 MINES/GREAT_LIBRARY
+      층 8/0 뒤집힌 CityLevel 갈림 MINES/GREAT_LIBRARY
+      층 14/1 뒤집힌 MiningLevel 갈림 MINES/GREAT_LIBRARY
+      층 12/0 뒤집힌 CavesLevel 갈림 MINES/GREAT_LIBRARY
+      층 14/0 뒤집힌 CavesLevel 갈림 MINES/GREAT_LIBRARY
+      층 13/0 뒤집힌 VampireCastleLevel 갈림 VAMPIRE_CASTLE/FROZEN_ABYSS
+      층 21/0 뒤집힌 SewerBossLevel 갈림 GNOLL_EMPIRE/FROZEN_ABYSS
+      층 8/0 뒤집힌 CityLevel 갈림 VAMPIRE_CASTLE/FROZEN_ABYSS
+      층 20/0 뒤집힌 PrisonLevel 갈림 VAMPIRE_CASTLE/DRAGON_RUINS
+      층 24/0 뒤집힌 SewerLevel 갈림 VAMPIRE_CASTLE/DRAGON_RUINS
+      층 11/0 뒤집힌 VampireCastleBossLevel 갈림 VAMPIRE_CASTLE/DRAGON_RUINS
+AP BUG 층 규칙 | 뒤집힌 GnollEmpireBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
+   뜻 뒤집힌 GnollEmpireBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
+   층 11/0 GnollEmpireBossLevel 도전 528 영웅 GAMBLER/NONE/null lv1 HP20/20 ready=false
+   앞 동작
+      층 30/0 DimensionBossLevel 갈림 GNOLL_EMPIRE/GREAT_LIBRARY
+      층 1/9 ModernLevel 갈림 MINES/GREAT_LIBRARY
+      층 3/0 SewerLevel 갈림 MINES/GREAT_LIBRARY
+      층 12/0 CavesLevel 갈림 MINES/DEMON_HALLS
+      층 29/0 ShatteredDimensionLevel 갈림 GNOLL_EMPIRE/DEMON_HALLS
+      층 4/0 SewerLevel 갈림 GNOLL_EMPIRE/DEMON_HALLS
+      층 1/0 SewerLevel 갈림 GNOLL_EMPIRE/DEMON_HALLS
+      층 23/0 HallsLevel 갈림 MINES/DEMON_HALLS
+      층 13/7 SanctuaryLevel 갈림 MINES/GREAT_LIBRARY
+      층 11/0 CrystalVeinLevel 갈림 CRYSTAL_VEIN/GREAT_LIBRARY
+      층 18/1 VaultLevel 갈림 VAMPIRE_CASTLE/FROZEN_ABYSS
+      층 13/0 VampireCastleLevel 갈림 VAMPIRE_CASTLE/FROZEN_ABYSS
+      층 4/0 SewerLevel 갈림 MINES/FROZEN_ABYSS
+      층 18/0 CityLevel 갈림 MINES/GREAT_LIBRARY
+      층 6/0 PrisonLevel 갈림 MINES/GREAT_LIBRARY
+      층 1/0 SewerLevel 갈림 MINES/GREAT_LIBRARY
+      층 21/0 LibraryLevel 갈림 MINES/GREAT_LIBRARY
+      층 11/0 CavesLevel 갈림 MINES/GREAT_LIBRARY
+      층 13/7 SanctuaryLevel 갈림 MINES/GREAT_LIBRARY
+      층 12/0 CavesLevel 갈림 MINES/DEMON_HALLS
+      층 8/9 ModernLevel 갈림 MINES/DEMON_HALLS
+      층 1/0 SewerLevel 갈림 VAMPIRE_CASTLE/DRAGON_RUINS
+      층 29/0 ShatteredDimensionLevel 갈림 GNOLL_EMPIRE/GREAT_LIBRARY
+      층 11/0 뒤집힌 GnollEmpireBossLevel 갈림 GNOLL_EMPIRE/FROZEN_ABYSS
+AP    그림 bug6 층 규칙 | 뒤집힌 GnollEmpireBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
+AP BUG 층 규칙 | 뒤집힌 GnollEmpireBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
+   뜻 뒤집힌 GnollEmpireBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
+   층 11/0 GnollEmpireBossLevel 도전 528 영웅 GAMBLER/NONE/null lv1 HP20/20 ready=false
+   앞 동작
+      층 1/0 SewerLevel 갈림 GNOLL_EMPIRE/DEMON_HALLS
+      층 23/0 HallsLevel 갈림 MINES/DEMON_HALLS
+      층 13/7 SanctuaryLevel 갈림 MINES/GREAT_LIBRARY
+      층 11/0 CrystalVeinLevel 갈림 CRYSTAL_VEIN/GREAT_LIBRARY
+      층 18/1 VaultLevel 갈림 VAMPIRE_CASTLE/FROZEN_ABYSS
+      층 13/0 VampireCastleLevel 갈림 VAMPIRE_CASTLE/FROZEN_ABYSS
+      층 4/0 SewerLevel 갈림 MINES/FROZEN_ABYSS
+      층 18/0 CityLevel 갈림 MINES/GREAT_LIBRARY
+      층 6/0 PrisonLevel 갈림 MINES/GREAT_LIBRARY
+      층 1/0 SewerLevel 갈림 MINES/GREAT_LIBRARY
+      층 21/0 LibraryLevel 갈림 MINES/GREAT_LIBRARY
+      층 11/0 CavesLevel 갈림 MINES/GREAT_LIBRARY
+      층 13/7 SanctuaryLevel 갈림 MINES/GREAT_LIBRARY
+      층 12/0 CavesLevel 갈림 MINES/DEMON_HALLS
+      층 8/9 ModernLevel 갈림 MINES/DEMON_HALLS
+      층 1/0 SewerLevel 갈림 VAMPIRE_CASTLE/DRAGON_RUINS
+      층 29/0 ShatteredDimensionLevel 갈림 GNOLL_EMPIRE/GREAT_LIBRARY
+      층 11/0 뒤집힌 GnollEmpireBossLevel 갈림 GNOLL_EMPIRE/FROZEN_ABYSS
+      층 4/0 뒤집힌 FrozenAbyssLevel 갈림 GNOLL_EMPIRE/FROZEN_ABYSS
+      층 9/0 뒤집힌 CityLevel 갈림 GNOLL_EMPIRE/FROZEN_ABYSS
+      층 12/1 뒤집힌 MiningLevel 갈림 GNOLL_EMPIRE/FROZEN_ABYSS
+      층 20/0 뒤집힌 PrisonLevel 갈림 MINES/DEMON_HALLS
+      층 8/0 뒤집힌 CityLevel 갈림 GNOLL_EMPIRE/DRAGON_RUINS
+      층 11/0 뒤집힌 GnollEmpireBossLevel 갈림 GNOLL_EMPIRE/FROZEN_ABYSS
+AP BUG 층 규칙 | GnollEmpireBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
+   뜻 GnollEmpireBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
+   층 15/0 GnollEmpireBossLevel 도전 0 영웅 TAMER/NONE/null lv1 HP20/20 ready=false
+   앞 동작
+      층 18/1 VaultLevel 갈림 MINES/DRAGON_RUINS
+      층 22/0 DragonRuinsLevel 갈림 VAMPIRE_CASTLE/DRAGON_RUINS
+      층 28/0 ShatteredDimensionLevel 갈림 VAMPIRE_CASTLE/DRAGON_RUINS
+      층 4/0 SewerLevel 갈림 VAMPIRE_CASTLE/FROZEN_ABYSS
+      층 6/0 PrisonLevel 갈림 VAMPIRE_CASTLE/FROZEN_ABYSS
+      층 10/0 PrisonBossLevel 갈림 VAMPIRE_CASTLE/DEMON_HALLS
+      층 11/0 VampireCastleLevel 갈림 VAMPIRE_CASTLE/DEMON_HALLS
+      층 27/0 ShatteredDimensionLevel 갈림 VAMPIRE_CASTLE/DEMON_HALLS
+      층 24/0 FrozenAbyssLevel 갈림 CRYSTAL_VEIN/FROZEN_ABYSS
+      층 9/0 PrisonLevel 갈림 CRYSTAL_VEIN/FROZEN_ABYSS
+      층 3/0 SewerLevel 갈림 CRYSTAL_VEIN/FROZEN_ABYSS
+      층 2/0 SewerLevel 갈림 CRYSTAL_VEIN/FROZEN_ABYSS
+      층 16/0 CityLevel 갈림 CRYSTAL_VEIN/FROZEN_ABYSS
+      층 8/0 PrisonLevel 갈림 CRYSTAL_VEIN/FROZEN_ABYSS
+      층 8/9 ModernLevel 갈림 CRYSTAL_VEIN/FROZEN_ABYSS
+      층 18/1 VaultLevel 갈림 CRYSTAL_VEIN/FROZEN_ABYSS
+      층 24/0 FrozenAbyssLevel 갈림 MINES/FROZEN_ABYSS
+      층 21/0 FrozenAbyssLevel 갈림 MINES/FROZEN_ABYSS
+      층 23/0 FrozenAbyssLevel 갈림 MINES/FROZEN_ABYSS
+      층 21/0 DragonRuinsLevel 갈림 MINES/DRAGON_RUINS
+      층 3/0 SewerLevel 갈림 MINES/DRAGON_RUINS
+      층 22/0 DragonRuinsLevel 갈림 GNOLL_EMPIRE/DRAGON_RUINS
+      층 4/0 SewerLevel 갈림 VAMPIRE_CASTLE/DRAGON_RUINS
+      층 15/0 GnollEmpireBossLevel 갈림 GNOLL_EMPIRE/DRAGON_RUINS
+AP    그림 bug7 층 규칙 | GnollEmpireBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
+AP BUG 층 규칙 | GnollEmpireBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
+   뜻 GnollEmpireBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
+   층 15/0 GnollEmpireBossLevel 도전 32 영웅 WARRIOR(어나더)/NONE/null lv1 HP20/20 ready=false
+   앞 동작
+      층 8/9 뒤집힌 ModernLevel 갈림 VAMPIRE_CASTLE/DEMON_HALLS
+      층 13/8 뒤집힌 SanctuaryBossLevel 갈림 CRYSTAL_VEIN/DEMON_HALLS
+      층 18/1 뒤집힌 DeadEndLevel 갈림 CRYSTAL_VEIN/DEMON_HALLS
+      층 15/0 뒤집힌 VampireCastleLevel 갈림 VAMPIRE_CASTLE/DEMON_HALLS
+      층 24/0 뒤집힌 SewerLevel 갈림 VAMPIRE_CASTLE/DEMON_HALLS
+      층 20/0 뒤집힌 PrisonLevel 갈림 VAMPIRE_CASTLE/DEMON_HALLS
+      층 4/0 뒤집힌 HallsLevel 갈림 GNOLL_EMPIRE/DEMON_HALLS
+      층 1/0 뒤집힌 InvertedStartLevel 갈림 VAMPIRE_CASTLE/DEMON_HALLS
+      층 8/0 뒤집힌 CityLevel 갈림 VAMPIRE_CASTLE/DEMON_HALLS
+      층 1/0 SewerLevel 갈림 MINES/null
+      층 18/0 CityLevel 갈림 MINES/null
+      층 23/0 HallsLevel 갈림 MINES/null
+      층 26/0 ShatteredDimensionLevel 갈림 GNOLL_EMPIRE/null
+      층 28/0 ShatteredDimensionLevel 갈림 GNOLL_EMPIRE/null
+      층 10/0 PrisonBossLevel 갈림 GNOLL_EMPIRE/null
+      층 12/0 GnollEmpireLevel 갈림 GNOLL_EMPIRE/FROZEN_ABYSS
+      층 28/0 ShatteredDimensionLevel 갈림 MINES/FROZEN_ABYSS
+      층 2/0 SewerLevel 갈림 MINES/FROZEN_ABYSS
+      층 21/0 DragonRuinsLevel 갈림 MINES/DRAGON_RUINS
+      층 8/0 PrisonLevel 갈림 MINES/DRAGON_RUINS
+      층 13/0 CavesLevel 갈림 MINES/GREAT_LIBRARY
+      층 26/0 ShatteredDimensionLevel 갈림 CRYSTAL_VEIN/GREAT_LIBRARY
+      층 24/0 LibraryLevel 갈림 CRYSTAL_VEIN/GREAT_LIBRARY
+      층 15/0 GnollEmpireBossLevel 갈림 GNOLL_EMPIRE/GREAT_LIBRARY
+AP END 시간 판 836 동작 50108 저장 0 한 일 {층 CavesBossLevel=221, 층 CavesLevel=431, 층 CityBossLevel=397, 층 CityLevel=1604, 층 CrystalVeinLevel=383, 층 DimensionBossLevel=440, 층 DragonBossLevel=83, 층 DragonRuinsLevel=412, 층 FrozenAbyssLevel=391, 층 GnollEmpireBossLevel=109, 층 GnollEmpireLevel=430, 층 HallsBossLevel=216, 층 HallsLevel=428, 층 LibraryBossLevel=108, 층 LibraryLevel=405, 층 MiningLevel=960, 층 ModernLevel=1323, 층 PrisonBossLevel=443, 층 PrisonLevel=1717, 층 SanctuaryBossLevel=298, 층 SanctuaryLevel=334, 층 SewerBossLevel=446, 층 SewerLevel=1706, 층 ShatteredDimensionLevel=1670, 층 VampireCastleBossLevel=103, 층 VampireCastleLevel=405, 층 VaultLevel=677, 층 뒤집힌 CavesBossLevel=535, 층 뒤집힌 CavesLevel=1161, 층 뒤집힌 CitadelSquareLevel=670, 층 뒤집힌 CitadelStreetLevel=672, 층 뒤집힌 CityBossLevel=1072, 층 뒤집힌 CityLevel=4253, 층 뒤집힌 CrystalVeinLevel=1026, 층 뒤집힌 DeadEndLevel=1355, 층 뒤집힌 DragonRuinsLevel=1066, 층 뒤집힌 FrozenAbyssLevel=1010, 층 뒤집힌 GnollEmpireBossLevel=254, 층 뒤집힌 GnollEmpireLevel=1046, 층 뒤집힌 HallsLevel=1126, 층 뒤집힌 InvertedStartLevel=1091, 층 뒤집힌 LibraryLevel=1061, 층 뒤집힌 MiningLevel=2013, 층 뒤집힌 ModernLevel=1364, 층 뒤집힌 PrisonBossLevel=1065, 층 뒤집힌 PrisonLevel=4284, 층 뒤집힌 SanctuaryBossLevel=662, 층 뒤집힌 SanctuaryLevel=684, 층 뒤집힌 SewerBossLevel=1032, 층 뒤집힌 SewerLevel=4176, 층 뒤집힌 VampireCastleBossLevel=262, 층 뒤집힌 VampireCastleLevel=1028}
+   합 109 층 규칙 | GnollEmpireBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
+   합 254 층 규칙 | 뒤집힌 GnollEmpireBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
+   합 535 층 규칙 | 뒤집힌 CavesBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
+   합 216 층 규칙 | HallsBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
+   합 1091 층 규칙 | 뒤집힌 InvertedStartLevel 길이 닿지 않는 출입구 REGULAR_ENTRANCE
+   합 262 층 규칙 | 뒤집힌 VampireCastleBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
+   합 221 층 규칙 | CavesBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
+AP FUZZ gen:0/1 씨앗 2005577666 6.0분
+[Controllers] added manager for application, 1 managers active
+AP 이름 없는 아이템(건너뜀) HolyLance$HolyLanceVFX
+AP 이름 없는 아이템(건너뜀) GnollGeomancer$Boulder
+AP 그림 없는 몹(건너뜀) DirectableAlly
+AP 이름 없는 아이템(건너뜀) WandOfRegrowth$Dewcatcher$Seed
+AP 이름 없는 아이템(건너뜀) WandOfRegrowth$Seedpod$Seed
+AP 종류 아이템 672 몹 331 버프 429
+AP BUG 층 규칙 | 뒤집힌 InvertedStartLevel 길이 닿지 않는 출입구 REGULAR_ENTRANCE
+   뜻 뒤집힌 InvertedStartLevel 길이 닿지 않는 출입구 REGULAR_ENTRANCE
+   층 1/0 InvertedStartLevel 도전 572 영웅 GAMBLER(어나더)/NONE/null lv1 HP20/20 ready=false
+   앞 동작
+      층 17/0 뒤집힌 PrisonLevel 갈림 CRYSTAL_VEIN/DRAGON_RUINS
+      층 16/0 뒤집힌 PrisonBossLevel 갈림 CRYSTAL_VEIN/DRAGON_RUINS
+      층 17/0 뒤집힌 PrisonLevel 갈림 CRYSTAL_VEIN/DRAGON_RUINS
+      층 13/8 뒤집힌 SanctuaryBossLevel 갈림 GNOLL_EMPIRE/DRAGON_RUINS
+      층 15/0 뒤집힌 GnollEmpireLevel 갈림 GNOLL_EMPIRE/DEMON_HALLS
+      층 13/8 뒤집힌 SanctuaryBossLevel 갈림 GNOLL_EMPIRE/DEMON_HALLS
+      층 25/0 뒤집힌 SewerLevel 갈림 GNOLL_EMPIRE/DEMON_HALLS
+      층 2/0 뒤집힌 HallsLevel 갈림 GNOLL_EMPIRE/DEMON_HALLS
+      층 1/11 뒤집힌 CitadelSquareLevel 갈림 CRYSTAL_VEIN/DEMON_HALLS
+      층 13/1 뒤집힌 MiningLevel 갈림 CRYSTAL_VEIN/DEMON_HALLS
+      층 14/0 뒤집힌 CrystalVeinLevel 갈림 CRYSTAL_VEIN/DEMON_HALLS
+      층 23/0 뒤집힌 SewerLevel 갈림 CRYSTAL_VEIN/DEMON_HALLS
+      층 24/0 뒤집힌 SewerLevel 갈림 CRYSTAL_VEIN/DEMON_HALLS
+      층 16/0 뒤집힌 PrisonBossLevel 갈림 CRYSTAL_VEIN/DEMON_HALLS
+      층 23/0 뒤집힌 SewerLevel 갈림 CRYSTAL_VEIN/DRAGON_RUINS
+      층 12/0 뒤집힌 CrystalVeinLevel 갈림 CRYSTAL_VEIN/FROZEN_ABYSS
+      층 17/1 뒤집힌 DeadEndLevel 갈림 CRYSTAL_VEIN/DRAGON_RUINS
+      층 2/0 뒤집힌 DragonRuinsLevel 갈림 CRYSTAL_VEIN/DRAGON_RUINS
+      층 20/0 뒤집힌 PrisonLevel 갈림 CRYSTAL_VEIN/DEMON_HALLS
+      층 1/11 뒤집힌 CitadelSquareLevel 갈림 MINES/DEMON_HALLS
+      층 24/0 뒤집힌 SewerLevel 갈림 MINES/DEMON_HALLS
+      층 3/0 뒤집힌 HallsLevel 갈림 MINES/DEMON_HALLS
+      층 3/0 뒤집힌 HallsLevel 갈림 GNOLL_EMPIRE/DEMON_HALLS
+      층 1/0 뒤집힌 InvertedStartLevel 갈림 GNOLL_EMPIRE/FROZEN_ABYSS
+AP    그림 bug1 층 규칙 | 뒤집힌 InvertedStartLevel 길이 닿지 않는 출입구 REGULAR_ENTRANCE
+AP BUG 층 규칙 | 뒤집힌 InvertedStartLevel 길이 닿지 않는 출입구 REGULAR_ENTRANCE
+   뜻 뒤집힌 InvertedStartLevel 길이 닿지 않는 출입구 REGULAR_ENTRANCE
+   층 1/0 InvertedStartLevel 도전 572 영웅 GAMBLER(어나더)/NONE/null lv1 HP20/20 ready=false
+   앞 동작
+      층 25/0 뒤집힌 SewerLevel 갈림 GNOLL_EMPIRE/DEMON_HALLS
+      층 2/0 뒤집힌 HallsLevel 갈림 GNOLL_EMPIRE/DEMON_HALLS
+      층 1/11 뒤집힌 CitadelSquareLevel 갈림 CRYSTAL_VEIN/DEMON_HALLS
+      층 13/1 뒤집힌 MiningLevel 갈림 CRYSTAL_VEIN/DEMON_HALLS
+      층 14/0 뒤집힌 CrystalVeinLevel 갈림 CRYSTAL_VEIN/DEMON_HALLS
+      층 23/0 뒤집힌 SewerLevel 갈림 CRYSTAL_VEIN/DEMON_HALLS
+      층 24/0 뒤집힌 SewerLevel 갈림 CRYSTAL_VEIN/DEMON_HALLS
+      층 16/0 뒤집힌 PrisonBossLevel 갈림 CRYSTAL_VEIN/DEMON_HALLS
+      층 23/0 뒤집힌 SewerLevel 갈림 CRYSTAL_VEIN/DRAGON_RUINS
+      층 12/0 뒤집힌 CrystalVeinLevel 갈림 CRYSTAL_VEIN/FROZEN_ABYSS
+      층 17/1 뒤집힌 DeadEndLevel 갈림 CRYSTAL_VEIN/DRAGON_RUINS
+      층 2/0 뒤집힌 DragonRuinsLevel 갈림 CRYSTAL_VEIN/DRAGON_RUINS
+      층 20/0 뒤집힌 PrisonLevel 갈림 CRYSTAL_VEIN/DEMON_HALLS
+      층 1/11 뒤집힌 CitadelSquareLevel 갈림 MINES/DEMON_HALLS
+      층 24/0 뒤집힌 SewerLevel 갈림 MINES/DEMON_HALLS
+      층 3/0 뒤집힌 HallsLevel 갈림 MINES/DEMON_HALLS
+      층 3/0 뒤집힌 HallsLevel 갈림 GNOLL_EMPIRE/DEMON_HALLS
+      층 1/0 뒤집힌 InvertedStartLevel 갈림 GNOLL_EMPIRE/FROZEN_ABYSS
+      층 21/0 뒤집힌 SewerBossLevel 갈림 GNOLL_EMPIRE/FROZEN_ABYSS
+      층 22/0 뒤집힌 SewerLevel 갈림 CRYSTAL_VEIN/FROZEN_ABYSS
+      층 8/0 뒤집힌 CityLevel 갈림 CRYSTAL_VEIN/GREAT_LIBRARY
+      층 23/0 뒤집힌 SewerLevel 갈림 CRYSTAL_VEIN/GREAT_LIBRARY
+      층 12/1 뒤집힌 MiningLevel 갈림 CRYSTAL_VEIN/GREAT_LIBRARY
+      층 1/0 뒤집힌 InvertedStartLevel 갈림 CRYSTAL_VEIN/GREAT_LIBRARY
+AP BUG 층 규칙 | 뒤집힌 VampireCastleBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
+   뜻 뒤집힌 VampireCastleBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
+   층 11/0 VampireCastleBossLevel 도전 1023 영웅 GAMBLER/NONE/null lv1 HP20/20 ready=false
+   앞 동작
+      층 8/9 뒤집힌 ModernLevel 갈림 GNOLL_EMPIRE/GREAT_LIBRARY
+      층 16/0 뒤집힌 PrisonBossLevel 갈림 GNOLL_EMPIRE/GREAT_LIBRARY
+      층 15/0 뒤집힌 GnollEmpireLevel 갈림 GNOLL_EMPIRE/FROZEN_ABYSS
+      층 6/0 뒤집힌 CityBossLevel 갈림 VAMPIRE_CASTLE/GREAT_LIBRARY
+      층 7/0 뒤집힌 CityLevel 갈림 VAMPIRE_CASTLE/DRAGON_RUINS
+      층 21/0 뒤집힌 SewerBossLevel 갈림 VAMPIRE_CASTLE/FROZEN_ABYSS
+      층 16/0 뒤집힌 PrisonBossLevel 갈림 VAMPIRE_CASTLE/DRAGON_RUINS
+      층 1/10 뒤집힌 CitadelStreetLevel 갈림 VAMPIRE_CASTLE/DRAGON_RUINS
+      층 1/11 뒤집힌 CitadelSquareLevel 갈림 VAMPIRE_CASTLE/DRAGON_RUINS
+      층 14/0 뒤집힌 CrystalVeinLevel 갈림 CRYSTAL_VEIN/DEMON_HALLS
+      층 1/0 뒤집힌 InvertedStartLevel 갈림 CRYSTAL_VEIN/DEMON_HALLS
+      층 19/0 뒤집힌 PrisonLevel 갈림 GNOLL_EMPIRE/DEMON_HALLS
+      층 22/0 뒤집힌 SewerLevel 갈림 MINES/DEMON_HALLS
+      층 17/1 뒤집힌 DeadEndLevel 갈림 MINES/GREAT_LIBRARY
+      층 1/10 뒤집힌 CitadelStreetLevel 갈림 CRYSTAL_VEIN/GREAT_LIBRARY
+      층 12/0 뒤집힌 CrystalVeinLevel 갈림 CRYSTAL_VEIN/GREAT_LIBRARY
+      층 14/0 뒤집힌 CrystalVeinLevel 갈림 CRYSTAL_VEIN/DRAGON_RUINS
+      층 10/0 뒤집힌 CityLevel 갈림 CRYSTAL_VEIN/GREAT_LIBRARY
+      층 13/1 뒤집힌 MiningLevel 갈림 CRYSTAL_VEIN/GREAT_LIBRARY
+      층 8/0 뒤집힌 CityLevel 갈림 CRYSTAL_VEIN/GREAT_LIBRARY
+      층 16/0 뒤집힌 PrisonBossLevel 갈림 CRYSTAL_VEIN/GREAT_LIBRARY
+      층 7/0 뒤집힌 CityLevel 갈림 CRYSTAL_VEIN/GREAT_LIBRARY
+      층 16/0 뒤집힌 PrisonBossLevel 갈림 CRYSTAL_VEIN/GREAT_LIBRARY
+      층 11/0 뒤집힌 VampireCastleBossLevel 갈림 VAMPIRE_CASTLE/DEMON_HALLS
+AP    그림 bug2 층 규칙 | 뒤집힌 VampireCastleBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
+AP BUG 층 규칙 | CavesBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
+   뜻 CavesBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
+   층 15/0 CavesBossLevel 도전 4 영웅 GAMBLER/NONE/null lv1 HP20/20 ready=false
+   앞 동작
+      층 1/9 ModernLevel 갈림 GNOLL_EMPIRE/null
+      층 3/0 SewerLevel 갈림 GNOLL_EMPIRE/FROZEN_ABYSS
+      층 6/0 PrisonLevel 갈림 VAMPIRE_CASTLE/GREAT_LIBRARY
+      층 27/0 ShatteredDimensionLevel 갈림 VAMPIRE_CASTLE/DRAGON_RUINS
+      층 17/0 CityLevel 갈림 GNOLL_EMPIRE/GREAT_LIBRARY
+      층 6/0 PrisonLevel 갈림 GNOLL_EMPIRE/DEMON_HALLS
+      층 5/0 SewerBossLevel 갈림 GNOLL_EMPIRE/DEMON_HALLS
+      층 9/0 PrisonLevel 갈림 GNOLL_EMPIRE/GREAT_LIBRARY
+      층 28/0 ShatteredDimensionLevel 갈림 CRYSTAL_VEIN/DEMON_HALLS
+      층 8/0 PrisonLevel 갈림 CRYSTAL_VEIN/GREAT_LIBRARY
+      층 3/9 ModernLevel 갈림 VAMPIRE_CASTLE/GREAT_LIBRARY
+      층 12/1 MiningLevel 갈림 VAMPIRE_CASTLE/GREAT_LIBRARY
+      층 12/1 MiningLevel 갈림 VAMPIRE_CASTLE/GREAT_LIBRARY
+      층 4/0 SewerLevel 갈림 VAMPIRE_CASTLE/GREAT_LIBRARY
+      층 13/7 SanctuaryLevel 갈림 VAMPIRE_CASTLE/DRAGON_RUINS
+      층 7/0 PrisonLevel 갈림 VAMPIRE_CASTLE/DRAGON_RUINS
+      층 30/0 DimensionBossLevel 갈림 VAMPIRE_CASTLE/DRAGON_RUINS
+      층 11/0 VampireCastleLevel 갈림 VAMPIRE_CASTLE/DEMON_HALLS
+      층 13/1 MiningLevel 갈림 VAMPIRE_CASTLE/DEMON_HALLS
+      층 5/0 SewerBossLevel 갈림 CRYSTAL_VEIN/DEMON_HALLS
+      층 17/1 VaultLevel 갈림 CRYSTAL_VEIN/DEMON_HALLS
+      층 23/0 HallsLevel 갈림 VAMPIRE_CASTLE/DEMON_HALLS
+      층 12/1 MiningLevel 갈림 CRYSTAL_VEIN/DEMON_HALLS
+      층 15/0 CavesBossLevel 갈림 MINES/DEMON_HALLS
+AP    그림 bug3 층 규칙 | CavesBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
+AP BUG 층 규칙 | HallsBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
+   뜻 HallsBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
+   층 25/0 HallsBossLevel 도전 4 영웅 GAMBLER/NONE/null lv1 HP20/20 ready=false
+   앞 동작
+      층 17/0 CityLevel 갈림 GNOLL_EMPIRE/GREAT_LIBRARY
+      층 6/0 PrisonLevel 갈림 GNOLL_EMPIRE/DEMON_HALLS
+      층 5/0 SewerBossLevel 갈림 GNOLL_EMPIRE/DEMON_HALLS
+      층 9/0 PrisonLevel 갈림 GNOLL_EMPIRE/GREAT_LIBRARY
+      층 28/0 ShatteredDimensionLevel 갈림 CRYSTAL_VEIN/DEMON_HALLS
+      층 8/0 PrisonLevel 갈림 CRYSTAL_VEIN/GREAT_LIBRARY
+      층 3/9 ModernLevel 갈림 VAMPIRE_CASTLE/GREAT_LIBRARY
+      층 12/1 MiningLevel 갈림 VAMPIRE_CASTLE/GREAT_LIBRARY
+      층 12/1 MiningLevel 갈림 VAMPIRE_CASTLE/GREAT_LIBRARY
+      층 4/0 SewerLevel 갈림 VAMPIRE_CASTLE/GREAT_LIBRARY
+      층 13/7 SanctuaryLevel 갈림 VAMPIRE_CASTLE/DRAGON_RUINS
+      층 7/0 PrisonLevel 갈림 VAMPIRE_CASTLE/DRAGON_RUINS
+      층 30/0 DimensionBossLevel 갈림 VAMPIRE_CASTLE/DRAGON_RUINS
+      층 11/0 VampireCastleLevel 갈림 VAMPIRE_CASTLE/DEMON_HALLS
+      층 13/1 MiningLevel 갈림 VAMPIRE_CASTLE/DEMON_HALLS
+      층 5/0 SewerBossLevel 갈림 CRYSTAL_VEIN/DEMON_HALLS
+      층 17/1 VaultLevel 갈림 CRYSTAL_VEIN/DEMON_HALLS
+      층 23/0 HallsLevel 갈림 VAMPIRE_CASTLE/DEMON_HALLS
+      층 12/1 MiningLevel 갈림 CRYSTAL_VEIN/DEMON_HALLS
+      층 15/0 CavesBossLevel 갈림 MINES/DEMON_HALLS
+      층 7/0 PrisonLevel 갈림 CRYSTAL_VEIN/DEMON_HALLS
+      층 22/0 HallsLevel 갈림 CRYSTAL_VEIN/DEMON_HALLS
+      층 1/9 ModernLevel 갈림 CRYSTAL_VEIN/DEMON_HALLS
+      층 25/0 HallsBossLevel 갈림 MINES/DEMON_HALLS
+AP    그림 bug4 층 규칙 | HallsBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
+AP BUG 층 규칙 | HallsBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
+   뜻 HallsBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
+   층 25/0 HallsBossLevel 도전 4 영웅 GAMBLER/NONE/null lv1 HP20/20 ready=false
+   앞 동작
+      층 30/0 DimensionBossLevel 갈림 VAMPIRE_CASTLE/DRAGON_RUINS
+      층 11/0 VampireCastleLevel 갈림 VAMPIRE_CASTLE/DEMON_HALLS
+      층 13/1 MiningLevel 갈림 VAMPIRE_CASTLE/DEMON_HALLS
+      층 5/0 SewerBossLevel 갈림 CRYSTAL_VEIN/DEMON_HALLS
+      층 17/1 VaultLevel 갈림 CRYSTAL_VEIN/DEMON_HALLS
+      층 23/0 HallsLevel 갈림 VAMPIRE_CASTLE/DEMON_HALLS
+      층 12/1 MiningLevel 갈림 CRYSTAL_VEIN/DEMON_HALLS
+      층 15/0 CavesBossLevel 갈림 MINES/DEMON_HALLS
+      층 7/0 PrisonLevel 갈림 CRYSTAL_VEIN/DEMON_HALLS
+      층 22/0 HallsLevel 갈림 CRYSTAL_VEIN/DEMON_HALLS
+      층 1/9 ModernLevel 갈림 CRYSTAL_VEIN/DEMON_HALLS
+      층 25/0 HallsBossLevel 갈림 MINES/DEMON_HALLS
+      층 19/0 CityLevel 갈림 MINES/FROZEN_ABYSS
+      층 14/0 VampireCastleLevel 갈림 VAMPIRE_CASTLE/FROZEN_ABYSS
+      층 3/9 ModernLevel 갈림 VAMPIRE_CASTLE/GREAT_LIBRARY
+      층 5/0 SewerBossLevel 갈림 VAMPIRE_CASTLE/DRAGON_RUINS
+      층 1/9 ModernLevel 갈림 VAMPIRE_CASTLE/GREAT_LIBRARY
+      층 16/0 CityLevel 갈림 VAMPIRE_CASTLE/DEMON_HALLS
+      층 24/0 HallsLevel 갈림 VAMPIRE_CASTLE/DEMON_HALLS
+      층 4/0 SewerLevel 갈림 MINES/DEMON_HALLS
+      층 22/0 HallsLevel 갈림 MINES/DEMON_HALLS
+      층 3/0 SewerLevel 갈림 VAMPIRE_CASTLE/DEMON_HALLS
+      층 20/0 CityBossLevel 갈림 VAMPIRE_CASTLE/DEMON_HALLS
+      층 25/0 HallsBossLevel 갈림 VAMPIRE_CASTLE/FROZEN_ABYSS
+AP BUG 층 규칙 | CavesBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
+   뜻 CavesBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
+   층 15/0 CavesBossLevel 도전 4 영웅 GAMBLER/NONE/null lv1 HP20/20 ready=false
+   앞 동작
+      층 5/0 SewerBossLevel 갈림 CRYSTAL_VEIN/DEMON_HALLS
+      층 17/1 VaultLevel 갈림 CRYSTAL_VEIN/DEMON_HALLS
+      층 23/0 HallsLevel 갈림 VAMPIRE_CASTLE/DEMON_HALLS
+      층 12/1 MiningLevel 갈림 CRYSTAL_VEIN/DEMON_HALLS
+      층 15/0 CavesBossLevel 갈림 MINES/DEMON_HALLS
+      층 7/0 PrisonLevel 갈림 CRYSTAL_VEIN/DEMON_HALLS
+      층 22/0 HallsLevel 갈림 CRYSTAL_VEIN/DEMON_HALLS
+      층 1/9 ModernLevel 갈림 CRYSTAL_VEIN/DEMON_HALLS
+      층 25/0 HallsBossLevel 갈림 MINES/DEMON_HALLS
+      층 19/0 CityLevel 갈림 MINES/FROZEN_ABYSS
+      층 14/0 VampireCastleLevel 갈림 VAMPIRE_CASTLE/FROZEN_ABYSS
+      층 3/9 ModernLevel 갈림 VAMPIRE_CASTLE/GREAT_LIBRARY
+      층 5/0 SewerBossLevel 갈림 VAMPIRE_CASTLE/DRAGON_RUINS
+      층 1/9 ModernLevel 갈림 VAMPIRE_CASTLE/GREAT_LIBRARY
+      층 16/0 CityLevel 갈림 VAMPIRE_CASTLE/DEMON_HALLS
+      층 24/0 HallsLevel 갈림 VAMPIRE_CASTLE/DEMON_HALLS
+      층 4/0 SewerLevel 갈림 MINES/DEMON_HALLS
+      층 22/0 HallsLevel 갈림 MINES/DEMON_HALLS
+      층 3/0 SewerLevel 갈림 VAMPIRE_CASTLE/DEMON_HALLS
+      층 20/0 CityBossLevel 갈림 VAMPIRE_CASTLE/DEMON_HALLS
+      층 25/0 HallsBossLevel 갈림 VAMPIRE_CASTLE/FROZEN_ABYSS
+      층 6/0 PrisonLevel 갈림 VAMPIRE_CASTLE/FROZEN_ABYSS
+      층 5/0 SewerBossLevel 갈림 CRYSTAL_VEIN/FROZEN_ABYSS
+      층 15/0 CavesBossLevel 갈림 MINES/FROZEN_ABYSS
+AP BUG 층 규칙 | GnollEmpireBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
+   뜻 GnollEmpireBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
+   층 15/0 GnollEmpireBossLevel 도전 8 영웅 HUNTRESS/NONE/null lv1 HP20/20 ready=false
+   앞 동작
+      층 24/0 FrozenAbyssLevel 갈림 null/FROZEN_ABYSS
+      층 8/0 PrisonLevel 갈림 null/GREAT_LIBRARY
+      층 14/1 MiningLevel 갈림 null/GREAT_LIBRARY
+      층 27/0 ShatteredDimensionLevel 갈림 null/GREAT_LIBRARY
+      층 13/1 MiningLevel 갈림 null/FROZEN_ABYSS
+      층 19/0 CityLevel 갈림 null/DEMON_HALLS
+      층 29/0 ShatteredDimensionLevel 갈림 null/DEMON_HALLS
+      층 25/0 HallsBossLevel 갈림 null/DEMON_HALLS
+      층 22/0 HallsLevel 갈림 MINES/DEMON_HALLS
+      층 10/0 PrisonBossLevel 갈림 MINES/DEMON_HALLS
+      층 18/0 CityLevel 갈림 MINES/DEMON_HALLS
+      층 15/0 CavesBossLevel 갈림 MINES/GREAT_LIBRARY
+      층 20/0 CityBossLevel 갈림 MINES/DRAGON_RUINS
+      층 17/0 CityLevel 갈림 MINES/DRAGON_RUINS
+      층 1/0 SewerLevel 갈림 GNOLL_EMPIRE/DRAGON_RUINS
+      층 28/0 ShatteredDimensionLevel 갈림 GNOLL_EMPIRE/DRAGON_RUINS
+      층 24/0 DragonRuinsLevel 갈림 GNOLL_EMPIRE/DRAGON_RUINS
+      층 4/0 SewerLevel 갈림 CRYSTAL_VEIN/GREAT_LIBRARY
+      층 17/0 CityLevel 갈림 VAMPIRE_CASTLE/GREAT_LIBRARY
+      층 14/1 MiningLevel 갈림 VAMPIRE_CASTLE/GREAT_LIBRARY
+      층 7/0 PrisonLevel 갈림 VAMPIRE_CASTLE/FROZEN_ABYSS
+      층 24/0 HallsLevel 갈림 CRYSTAL_VEIN/DEMON_HALLS
+      층 13/0 GnollEmpireLevel 갈림 GNOLL_EMPIRE/DEMON_HALLS
+      층 15/0 GnollEmpireBossLevel 갈림 GNOLL_EMPIRE/DEMON_HALLS
+AP    그림 bug5 층 규칙 | GnollEmpireBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
+AP BUG 층 규칙 | GnollEmpireBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
+   뜻 GnollEmpireBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
+   층 15/0 GnollEmpireBossLevel 도전 8 영웅 HUNTRESS/NONE/null lv1 HP20/20 ready=false
+   앞 동작
+      층 3/0 SewerLevel 갈림 CRYSTAL_VEIN/DEMON_HALLS
+      층 19/0 CityLevel 갈림 GNOLL_EMPIRE/GREAT_LIBRARY
+      층 10/0 PrisonBossLevel 갈림 GNOLL_EMPIRE/GREAT_LIBRARY
+      층 27/0 ShatteredDimensionLevel 갈림 MINES/FROZEN_ABYSS
+      층 13/7 SanctuaryLevel 갈림 MINES/FROZEN_ABYSS
+      층 19/0 CityLevel 갈림 MINES/FROZEN_ABYSS
+      층 23/0 FrozenAbyssLevel 갈림 MINES/FROZEN_ABYSS
+      층 13/8 SanctuaryBossLevel 갈림 MINES/FROZEN_ABYSS
+      층 17/0 CityLevel 갈림 VAMPIRE_CASTLE/DRAGON_RUINS
+      층 22/0 DragonRuinsLevel 갈림 MINES/DRAGON_RUINS
+      층 21/0 HallsLevel 갈림 MINES/DEMON_HALLS
+      층 27/0 ShatteredDimensionLevel 갈림 VAMPIRE_CASTLE/DRAGON_RUINS
+      층 29/0 ShatteredDimensionLevel 갈림 VAMPIRE_CASTLE/DRAGON_RUINS
+      층 9/0 PrisonLevel 갈림 MINES/DEMON_HALLS
+      층 1/0 SewerLevel 갈림 MINES/DEMON_HALLS
+      층 11/0 CavesLevel 갈림 MINES/DEMON_HALLS
+      층 21/0 HallsLevel 갈림 MINES/DEMON_HALLS
+      층 13/8 SanctuaryBossLevel 갈림 MINES/DRAGON_RUINS
+      층 30/0 DimensionBossLevel 갈림 CRYSTAL_VEIN/DRAGON_RUINS
+      층 26/0 ShatteredDimensionLevel 갈림 CRYSTAL_VEIN/DRAGON_RUINS
+      층 20/0 CityBossLevel 갈림 GNOLL_EMPIRE/DRAGON_RUINS
+      층 1/9 ModernLevel 갈림 GNOLL_EMPIRE/GREAT_LIBRARY
+      층 11/0 GnollEmpireLevel 갈림 GNOLL_EMPIRE/GREAT_LIBRARY
+      층 15/0 GnollEmpireBossLevel 갈림 GNOLL_EMPIRE/GREAT_LIBRARY
+AP BUG 층 규칙 | 뒤집힌 VampireCastleBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
+   뜻 뒤집힌 VampireCastleBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
+   층 11/0 VampireCastleBossLevel 도전 1023 영웅 TAMER(어나더)/NONE/null lv1 HP20/20 ready=false
+   앞 동작
+      층 23/0 뒤집힌 SewerLevel 갈림 GNOLL_EMPIRE/GREAT_LIBRARY
+      층 18/1 뒤집힌 DeadEndLevel 갈림 GNOLL_EMPIRE/DEMON_HALLS
+      층 12/0 뒤집힌 GnollEmpireLevel 갈림 GNOLL_EMPIRE/GREAT_LIBRARY
+      층 8/0 뒤집힌 CityLevel 갈림 GNOLL_EMPIRE/DEMON_HALLS
+      층 18/0 뒤집힌 PrisonLevel 갈림 CRYSTAL_VEIN/DEMON_HALLS
+      층 1/11 뒤집힌 CitadelSquareLevel 갈림 CRYSTAL_VEIN/DEMON_HALLS
+      층 25/0 뒤집힌 SewerLevel 갈림 MINES/DEMON_HALLS
+      층 9/0 뒤집힌 CityLevel 갈림 MINES/DEMON_HALLS
+      층 18/0 뒤집힌 PrisonLevel 갈림 MINES/DEMON_HALLS
+      층 13/0 뒤집힌 CavesLevel 갈림 MINES/FROZEN_ABYSS
+      층 25/0 뒤집힌 SewerLevel 갈림 MINES/FROZEN_ABYSS
+      층 3/9 뒤집힌 ModernLevel 갈림 CRYSTAL_VEIN/FROZEN_ABYSS
+      층 16/0 뒤집힌 PrisonBossLevel 갈림 CRYSTAL_VEIN/FROZEN_ABYSS
+      층 1/10 뒤집힌 CitadelStreetLevel 갈림 CRYSTAL_VEIN/FROZEN_ABYSS
+      층 10/0 뒤집힌 CityLevel 갈림 CRYSTAL_VEIN/DEMON_HALLS
+      층 5/0 뒤집힌 HallsLevel 갈림 CRYSTAL_VEIN/DEMON_HALLS
+      층 13/0 뒤집힌 CrystalVeinLevel 갈림 CRYSTAL_VEIN/DRAGON_RUINS
+      층 24/0 뒤집힌 SewerLevel 갈림 CRYSTAL_VEIN/GREAT_LIBRARY
+      층 1/10 뒤집힌 CitadelStreetLevel 갈림 CRYSTAL_VEIN/GREAT_LIBRARY
+      층 22/0 뒤집힌 SewerLevel 갈림 CRYSTAL_VEIN/FROZEN_ABYSS
+      층 17/1 뒤집힌 DeadEndLevel 갈림 CRYSTAL_VEIN/FROZEN_ABYSS
+      층 3/0 뒤집힌 FrozenAbyssLevel 갈림 MINES/FROZEN_ABYSS
+      층 24/0 뒤집힌 SewerLevel 갈림 VAMPIRE_CASTLE/GREAT_LIBRARY
+      층 11/0 뒤집힌 VampireCastleBossLevel 갈림 VAMPIRE_CASTLE/FROZEN_ABYSS
+AP BUG 층 규칙 | 뒤집힌 CavesBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
+   뜻 뒤집힌 CavesBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
+   층 11/0 CavesBossLevel 도전 1023 영웅 TAMER(어나더)/NONE/null lv1 HP20/20 ready=false
+   앞 동작
+      층 16/0 뒤집힌 PrisonBossLevel 갈림 CRYSTAL_VEIN/FROZEN_ABYSS
+      층 1/10 뒤집힌 CitadelStreetLevel 갈림 CRYSTAL_VEIN/FROZEN_ABYSS
+      층 10/0 뒤집힌 CityLevel 갈림 CRYSTAL_VEIN/DEMON_HALLS
+      층 5/0 뒤집힌 HallsLevel 갈림 CRYSTAL_VEIN/DEMON_HALLS
+      층 13/0 뒤집힌 CrystalVeinLevel 갈림 CRYSTAL_VEIN/DRAGON_RUINS
+      층 24/0 뒤집힌 SewerLevel 갈림 CRYSTAL_VEIN/GREAT_LIBRARY
+      층 1/10 뒤집힌 CitadelStreetLevel 갈림 CRYSTAL_VEIN/GREAT_LIBRARY
+      층 22/0 뒤집힌 SewerLevel 갈림 CRYSTAL_VEIN/FROZEN_ABYSS
+      층 17/1 뒤집힌 DeadEndLevel 갈림 CRYSTAL_VEIN/FROZEN_ABYSS
+      층 3/0 뒤집힌 FrozenAbyssLevel 갈림 MINES/FROZEN_ABYSS
+      층 24/0 뒤집힌 SewerLevel 갈림 VAMPIRE_CASTLE/GREAT_LIBRARY
+      층 11/0 뒤집힌 VampireCastleBossLevel 갈림 VAMPIRE_CASTLE/FROZEN_ABYSS
+      층 8/0 뒤집힌 CityLevel 갈림 VAMPIRE_CASTLE/DRAGON_RUINS
+      층 4/0 뒤집힌 DragonRuinsLevel 갈림 MINES/DRAGON_RUINS
+      층 19/0 뒤집힌 PrisonLevel 갈림 VAMPIRE_CASTLE/DRAGON_RUINS
+      층 4/0 뒤집힌 FrozenAbyssLevel 갈림 GNOLL_EMPIRE/FROZEN_ABYSS
+      층 6/0 뒤집힌 CityBossLevel 갈림 GNOLL_EMPIRE/FROZEN_ABYSS
+      층 9/0 뒤집힌 CityLevel 갈림 GNOLL_EMPIRE/DRAGON_RUINS
+      층 3/0 뒤집힌 HallsLevel 갈림 GNOLL_EMPIRE/DEMON_HALLS
+      층 5/0 뒤집힌 HallsLevel 갈림 CRYSTAL_VEIN/DEMON_HALLS
+      층 21/0 뒤집힌 SewerBossLevel 갈림 MINES/DRAGON_RUINS
+      층 18/0 뒤집힌 PrisonLevel 갈림 MINES/FROZEN_ABYSS
+      층 25/0 뒤집힌 SewerLevel 갈림 GNOLL_EMPIRE/FROZEN_ABYSS
+      층 11/0 뒤집힌 CavesBossLevel 갈림 MINES/FROZEN_ABYSS
+AP    그림 bug6 층 규칙 | 뒤집힌 CavesBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
+AP BUG 층 규칙 | 뒤집힌 GnollEmpireBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
+   뜻 뒤집힌 GnollEmpireBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
+   층 11/0 GnollEmpireBossLevel 도전 1023 영웅 WARRIOR(어나더)/NONE/null lv1 HP20/20 ready=false
+   앞 동작
+      층 6/0 뒤집힌 CityBossLevel 갈림 GNOLL_EMPIRE/FROZEN_ABYSS
+      층 9/0 뒤집힌 CityLevel 갈림 GNOLL_EMPIRE/DRAGON_RUINS
+      층 3/0 뒤집힌 HallsLevel 갈림 GNOLL_EMPIRE/DEMON_HALLS
+      층 5/0 뒤집힌 HallsLevel 갈림 CRYSTAL_VEIN/DEMON_HALLS
+      층 21/0 뒤집힌 SewerBossLevel 갈림 MINES/DRAGON_RUINS
+      층 18/0 뒤집힌 PrisonLevel 갈림 MINES/FROZEN_ABYSS
+      층 25/0 뒤집힌 SewerLevel 갈림 GNOLL_EMPIRE/FROZEN_ABYSS
+      층 11/0 뒤집힌 CavesBossLevel 갈림 MINES/FROZEN_ABYSS
+      층 9/0 뒤집힌 CityLevel 갈림 CRYSTAL_VEIN/GREAT_LIBRARY
+      층 16/0 뒤집힌 PrisonBossLevel 갈림 CRYSTAL_VEIN/GREAT_LIBRARY
+      층 8/9 뒤집힌 ModernLevel 갈림 null/null
+      층 23/0 뒤집힌 SewerLevel 갈림 null/null
+      층 1/0 뒤집힌 InvertedStartLevel 갈림 MINES/GREAT_LIBRARY
+      층 14/0 뒤집힌 CavesLevel 갈림 MINES/FROZEN_ABYSS
+      층 24/0 뒤집힌 SewerLevel 갈림 MINES/FROZEN_ABYSS
+      층 18/0 뒤집힌 PrisonLevel 갈림 MINES/GREAT_LIBRARY
+      층 17/0 뒤집힌 PrisonLevel 갈림 VAMPIRE_CASTLE/DRAGON_RUINS
+      층 3/9 뒤집힌 ModernLevel 갈림 VAMPIRE_CASTLE/GREAT_LIBRARY
+      층 18/0 뒤집힌 PrisonLevel 갈림 CRYSTAL_VEIN/GREAT_LIBRARY
+      층 4/0 뒤집힌 DragonRuinsLevel 갈림 MINES/DRAGON_RUINS
+      층 24/0 뒤집힌 SewerLevel 갈림 MINES/DRAGON_RUINS
+      층 14/0 뒤집힌 CavesLevel 갈림 MINES/DRAGON_RUINS
+      층 13/7 뒤집힌 SanctuaryLevel 갈림 MINES/DRAGON_RUINS
+      층 11/0 뒤집힌 GnollEmpireBossLevel 갈림 GNOLL_EMPIRE/DRAGON_RUINS
+AP    그림 bug7 층 규칙 | 뒤집힌 GnollEmpireBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
+AP BUG 층 규칙 | 뒤집힌 CavesBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
+   뜻 뒤집힌 CavesBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
+   층 11/0 CavesBossLevel 도전 1023 영웅 WARRIOR(어나더)/NONE/null lv1 HP20/20 ready=false
+   앞 동작
+      층 17/0 뒤집힌 PrisonLevel 갈림 VAMPIRE_CASTLE/DRAGON_RUINS
+      층 3/9 뒤집힌 ModernLevel 갈림 VAMPIRE_CASTLE/GREAT_LIBRARY
+      층 18/0 뒤집힌 PrisonLevel 갈림 CRYSTAL_VEIN/GREAT_LIBRARY
+      층 4/0 뒤집힌 DragonRuinsLevel 갈림 MINES/DRAGON_RUINS
+      층 24/0 뒤집힌 SewerLevel 갈림 MINES/DRAGON_RUINS
+      층 14/0 뒤집힌 CavesLevel 갈림 MINES/DRAGON_RUINS
+      층 13/7 뒤집힌 SanctuaryLevel 갈림 MINES/DRAGON_RUINS
+      층 11/0 뒤집힌 GnollEmpireBossLevel 갈림 GNOLL_EMPIRE/DRAGON_RUINS
+      층 15/0 뒤집힌 GnollEmpireLevel 갈림 GNOLL_EMPIRE/DRAGON_RUINS
+      층 1/0 뒤집힌 InvertedStartLevel 갈림 GNOLL_EMPIRE/DRAGON_RUINS
+      층 12/0 뒤집힌 GnollEmpireLevel 갈림 GNOLL_EMPIRE/DRAGON_RUINS
+      층 13/0 뒤집힌 GnollEmpireLevel 갈림 GNOLL_EMPIRE/DRAGON_RUINS
+      층 15/0 뒤집힌 GnollEmpireLevel 갈림 GNOLL_EMPIRE/DRAGON_RUINS
+      층 14/1 뒤집힌 MiningLevel 갈림 GNOLL_EMPIRE/FROZEN_ABYSS
+      층 12/0 뒤집힌 GnollEmpireLevel 갈림 GNOLL_EMPIRE/FROZEN_ABYSS
+      층 19/0 뒤집힌 PrisonLevel 갈림 MINES/DRAGON_RUINS
+      층 18/0 뒤집힌 PrisonLevel 갈림 CRYSTAL_VEIN/DRAGON_RUINS
+      층 12/1 뒤집힌 MiningLevel 갈림 CRYSTAL_VEIN/DRAGON_RUINS
+      층 5/0 뒤집힌 HallsLevel 갈림 CRYSTAL_VEIN/DEMON_HALLS
+      층 6/0 뒤집힌 CityBossLevel 갈림 CRYSTAL_VEIN/FROZEN_ABYSS
+      층 2/0 뒤집힌 LibraryLevel 갈림 CRYSTAL_VEIN/GREAT_LIBRARY
+      층 5/0 뒤집힌 FrozenAbyssLevel 갈림 GNOLL_EMPIRE/FROZEN_ABYSS
+      층 14/1 뒤집힌 MiningLevel 갈림 CRYSTAL_VEIN/FROZEN_ABYSS
+      층 11/0 뒤집힌 CavesBossLevel 갈림 CRYSTAL_VEIN/DEMON_HALLS
+AP BUG 층 규칙 | 뒤집힌 GnollEmpireBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
+   뜻 뒤집힌 GnollEmpireBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
+   층 11/0 GnollEmpireBossLevel 도전 512 영웅 WARRIOR(어나더)/NONE/null lv1 HP20/20 ready=false
+   앞 동작
+      층 8/0 뒤집힌 CityLevel 갈림 null/GREAT_LIBRARY
+      층 18/1 뒤집힌 DeadEndLevel 갈림 null/GREAT_LIBRARY
+      층 25/0 뒤집힌 SewerLevel 갈림 CRYSTAL_VEIN/GREAT_LIBRARY
+      층 15/0 뒤집힌 CrystalVeinLevel 갈림 CRYSTAL_VEIN/DEMON_HALLS
+      층 2/0 뒤집힌 HallsLevel 갈림 CRYSTAL_VEIN/DEMON_HALLS
+      층 18/0 뒤집힌 PrisonLevel 갈림 VAMPIRE_CASTLE/DEMON_HALLS
+      층 25/0 뒤집힌 SewerLevel 갈림 MINES/DRAGON_RUINS
+      층 2/0 뒤집힌 LibraryLevel 갈림 VAMPIRE_CASTLE/GREAT_LIBRARY
+      층 9/0 뒤집힌 CityLevel 갈림 VAMPIRE_CASTLE/GREAT_LIBRARY
+      층 13/1 뒤집힌 MiningLevel 갈림 GNOLL_EMPIRE/GREAT_LIBRARY
+      층 1/0 뒤집힌 InvertedStartLevel 갈림 GNOLL_EMPIRE/GREAT_LIBRARY
+      층 13/7 뒤집힌 SanctuaryLevel 갈림 GNOLL_EMPIRE/GREAT_LIBRARY
+      층 2/0 뒤집힌 LibraryLevel 갈림 GNOLL_EMPIRE/GREAT_LIBRARY
+      층 12/1 뒤집힌 MiningLevel 갈림 VAMPIRE_CASTLE/GREAT_LIBRARY
+      층 9/0 뒤집힌 CityLevel 갈림 VAMPIRE_CASTLE/GREAT_LIBRARY
+      층 8/0 뒤집힌 CityLevel 갈림 MINES/GREAT_LIBRARY
+      층 12/0 뒤집힌 GnollEmpireLevel 갈림 GNOLL_EMPIRE/GREAT_LIBRARY
+      층 5/0 뒤집힌 LibraryLevel 갈림 GNOLL_EMPIRE/GREAT_LIBRARY
+      층 8/9 뒤집힌 ModernLevel 갈림 GNOLL_EMPIRE/GREAT_LIBRARY
+      층 2/0 뒤집힌 LibraryLevel 갈림 GNOLL_EMPIRE/GREAT_LIBRARY
+      층 24/0 뒤집힌 SewerLevel 갈림 GNOLL_EMPIRE/GREAT_LIBRARY
+      층 8/9 뒤집힌 ModernLevel 갈림 GNOLL_EMPIRE/GREAT_LIBRARY
+      층 17/1 뒤집힌 DeadEndLevel 갈림 GNOLL_EMPIRE/GREAT_LIBRARY
+      층 11/0 뒤집힌 GnollEmpireBossLevel 갈림 GNOLL_EMPIRE/DRAGON_RUINS
+AP END 시간 판 995 동작 59644 저장 0 한 일 {층 CavesBossLevel=235, 층 CavesLevel=499, 층 CityBossLevel=520, 층 CityLevel=1976, 층 CrystalVeinLevel=456, 층 DimensionBossLevel=446, 층 DragonBossLevel=104, 층 DragonRuinsLevel=449, 층 FrozenAbyssLevel=463, 층 GnollEmpireBossLevel=112, 층 GnollEmpireLevel=483, 층 HallsBossLevel=253, 층 HallsLevel=509, 층 LibraryBossLevel=109, 층 LibraryLevel=502, 층 MiningLevel=1104, 층 ModernLevel=1488, 층 PrisonBossLevel=474, 층 PrisonLevel=1854, 층 SanctuaryBossLevel=362, 층 SanctuaryLevel=373, 층 SewerBossLevel=457, 층 SewerLevel=1902, 층 ShatteredDimensionLevel=1850, 층 VampireCastleBossLevel=113, 층 VampireCastleLevel=453, 층 VaultLevel=754, 층 뒤집힌 CavesBossLevel=612, 층 뒤집힌 CavesLevel=1408, 층 뒤집힌 CitadelSquareLevel=831, 층 뒤집힌 CitadelStreetLevel=875, 층 뒤집힌 CityBossLevel=1325, 층 뒤집힌 CityLevel=5182, 층 뒤집힌 CrystalVeinLevel=1199, 층 뒤집힌 DeadEndLevel=1632, 층 뒤집힌 DragonRuinsLevel=1163, 층 뒤집힌 FrozenAbyssLevel=1290, 층 뒤집힌 GnollEmpireBossLevel=330, 층 뒤집힌 GnollEmpireLevel=1235, 층 뒤집힌 HallsLevel=1397, 층 뒤집힌 InvertedStartLevel=1286, 층 뒤집힌 LibraryLevel=1275, 층 뒤집힌 MiningLevel=2378, 층 뒤집힌 ModernLevel=1719, 층 뒤집힌 PrisonBossLevel=1283, 층 뒤집힌 PrisonLevel=5258, 층 뒤집힌 SanctuaryBossLevel=836, 층 뒤집힌 SanctuaryLevel=796, 층 뒤집힌 SewerBossLevel=1311, 층 뒤집힌 SewerLevel=5170, 층 뒤집힌 VampireCastleBossLevel=311, 층 뒤집힌 VampireCastleLevel=1242}
+   합 112 층 규칙 | GnollEmpireBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
+   합 330 층 규칙 | 뒤집힌 GnollEmpireBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
+   합 612 층 규칙 | 뒤집힌 CavesBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
+   합 253 층 규칙 | HallsBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
+   합 1286 층 규칙 | 뒤집힌 InvertedStartLevel 길이 닿지 않는 출입구 REGULAR_ENTRANCE
+   합 311 층 규칙 | 뒤집힌 VampireCastleBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
+   합 235 층 규칙 | CavesBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
+AP FUZZ gen:0/1 씨앗 2005577697 6.0분
+[Controllers] added manager for application, 1 managers active
+AP 이름 없는 아이템(건너뜀) HolyLance$HolyLanceVFX
+AP 이름 없는 아이템(건너뜀) GnollGeomancer$Boulder
+AP 그림 없는 몹(건너뜀) DirectableAlly
+AP 이름 없는 아이템(건너뜀) WandOfRegrowth$Dewcatcher$Seed
+AP 이름 없는 아이템(건너뜀) WandOfRegrowth$Seedpod$Seed
+AP 종류 아이템 672 몹 331 버프 429
+AP BUG 층 규칙 | 뒤집힌 CavesBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
+   뜻 뒤집힌 CavesBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
+   층 11/0 CavesBossLevel 도전 1023 영웅 ROGUE/NONE/null lv1 HP20/20 ready=false
+   앞 동작
+      층 11/0 뒤집힌 CavesBossLevel 갈림 null/DRAGON_RUINS
+AP    그림 bug1 층 규칙 | 뒤집힌 CavesBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
+AP BUG 층 규칙 | 뒤집힌 InvertedStartLevel 길이 닿지 않는 출입구 REGULAR_ENTRANCE
+   뜻 뒤집힌 InvertedStartLevel 길이 닿지 않는 출입구 REGULAR_ENTRANCE
+   층 1/0 InvertedStartLevel 도전 1023 영웅 ROGUE/NONE/null lv1 HP20/20 ready=false
+   앞 동작
+      층 9/0 뒤집힌 CityLevel 갈림 GNOLL_EMPIRE/DEMON_HALLS
+      층 16/0 뒤집힌 PrisonBossLevel 갈림 GNOLL_EMPIRE/DEMON_HALLS
+      층 17/0 뒤집힌 PrisonLevel 갈림 GNOLL_EMPIRE/DEMON_HALLS
+      층 22/0 뒤집힌 SewerLevel 갈림 CRYSTAL_VEIN/FROZEN_ABYSS
+      층 12/1 뒤집힌 MiningLevel 갈림 CRYSTAL_VEIN/FROZEN_ABYSS
+      층 25/0 뒤집힌 SewerLevel 갈림 GNOLL_EMPIRE/FROZEN_ABYSS
+      층 13/7 뒤집힌 SanctuaryLevel 갈림 MINES/DRAGON_RUINS
+      층 7/0 뒤집힌 CityLevel 갈림 MINES/DRAGON_RUINS
+      층 18/1 뒤집힌 DeadEndLevel 갈림 MINES/DRAGON_RUINS
+      층 18/1 뒤집힌 DeadEndLevel 갈림 MINES/DEMON_HALLS
+      층 13/1 뒤집힌 MiningLevel 갈림 CRYSTAL_VEIN/DEMON_HALLS
+      층 12/1 뒤집힌 MiningLevel 갈림 CRYSTAL_VEIN/DEMON_HALLS
+      층 7/0 뒤집힌 CityLevel 갈림 CRYSTAL_VEIN/DEMON_HALLS
+      층 20/0 뒤집힌 PrisonLevel 갈림 VAMPIRE_CASTLE/DRAGON_RUINS
+      층 13/8 뒤집힌 SanctuaryBossLevel 갈림 VAMPIRE_CASTLE/DRAGON_RUINS
+      층 19/0 뒤집힌 PrisonLevel 갈림 VAMPIRE_CASTLE/FROZEN_ABYSS
+      층 25/0 뒤집힌 SewerLevel 갈림 VAMPIRE_CASTLE/FROZEN_ABYSS
+      층 16/0 뒤집힌 PrisonBossLevel 갈림 VAMPIRE_CASTLE/GREAT_LIBRARY
+      층 24/0 뒤집힌 SewerLevel 갈림 VAMPIRE_CASTLE/GREAT_LIBRARY
+      층 14/0 뒤집힌 CrystalVeinLevel 갈림 CRYSTAL_VEIN/GREAT_LIBRARY
+      층 19/0 뒤집힌 PrisonLevel 갈림 CRYSTAL_VEIN/GREAT_LIBRARY
+      층 6/0 뒤집힌 CityBossLevel 갈림 CRYSTAL_VEIN/GREAT_LIBRARY
+      층 3/9 뒤집힌 ModernLevel 갈림 CRYSTAL_VEIN/FROZEN_ABYSS
+      층 1/0 뒤집힌 InvertedStartLevel 갈림 GNOLL_EMPIRE/FROZEN_ABYSS
+AP    그림 bug2 층 규칙 | 뒤집힌 InvertedStartLevel 길이 닿지 않는 출입구 REGULAR_ENTRANCE
+AP BUG 층 규칙 | 뒤집힌 CavesBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
+   뜻 뒤집힌 CavesBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
+   층 11/0 CavesBossLevel 도전 1023 영웅 ROGUE/NONE/null lv1 HP20/20 ready=false
+   앞 동작
+      층 25/0 뒤집힌 SewerLevel 갈림 GNOLL_EMPIRE/FROZEN_ABYSS
+      층 13/7 뒤집힌 SanctuaryLevel 갈림 MINES/DRAGON_RUINS
+      층 7/0 뒤집힌 CityLevel 갈림 MINES/DRAGON_RUINS
+      층 18/1 뒤집힌 DeadEndLevel 갈림 MINES/DRAGON_RUINS
+      층 18/1 뒤집힌 DeadEndLevel 갈림 MINES/DEMON_HALLS
+      층 13/1 뒤집힌 MiningLevel 갈림 CRYSTAL_VEIN/DEMON_HALLS
+      층 12/1 뒤집힌 MiningLevel 갈림 CRYSTAL_VEIN/DEMON_HALLS
+      층 7/0 뒤집힌 CityLevel 갈림 CRYSTAL_VEIN/DEMON_HALLS
+      층 20/0 뒤집힌 PrisonLevel 갈림 VAMPIRE_CASTLE/DRAGON_RUINS
+      층 13/8 뒤집힌 SanctuaryBossLevel 갈림 VAMPIRE_CASTLE/DRAGON_RUINS
+      층 19/0 뒤집힌 PrisonLevel 갈림 VAMPIRE_CASTLE/FROZEN_ABYSS
+      층 25/0 뒤집힌 SewerLevel 갈림 VAMPIRE_CASTLE/FROZEN_ABYSS
+      층 16/0 뒤집힌 PrisonBossLevel 갈림 VAMPIRE_CASTLE/GREAT_LIBRARY
+      층 24/0 뒤집힌 SewerLevel 갈림 VAMPIRE_CASTLE/GREAT_LIBRARY
+      층 14/0 뒤집힌 CrystalVeinLevel 갈림 CRYSTAL_VEIN/GREAT_LIBRARY
+      층 19/0 뒤집힌 PrisonLevel 갈림 CRYSTAL_VEIN/GREAT_LIBRARY
+      층 6/0 뒤집힌 CityBossLevel 갈림 CRYSTAL_VEIN/GREAT_LIBRARY
+      층 3/9 뒤집힌 ModernLevel 갈림 CRYSTAL_VEIN/FROZEN_ABYSS
+      층 1/0 뒤집힌 InvertedStartLevel 갈림 GNOLL_EMPIRE/FROZEN_ABYSS
+      층 10/0 뒤집힌 CityLevel 갈림 GNOLL_EMPIRE/GREAT_LIBRARY
+      층 19/0 뒤집힌 PrisonLevel 갈림 GNOLL_EMPIRE/DRAGON_RUINS
+      층 3/9 뒤집힌 ModernLevel 갈림 GNOLL_EMPIRE/DRAGON_RUINS
+      층 21/0 뒤집힌 SewerBossLevel 갈림 VAMPIRE_CASTLE/GREAT_LIBRARY
+      층 11/0 뒤집힌 CavesBossLevel 갈림 MINES/GREAT_LIBRARY
+AP BUG 층 규칙 | 뒤집힌 GnollEmpireBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
+   뜻 뒤집힌 GnollEmpireBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
+   층 11/0 GnollEmpireBossLevel 도전 1023 영웅 WARRIOR/NONE/null lv1 HP20/20 ready=false
+   앞 동작
+      층 14/1 뒤집힌 MiningLevel 갈림 CRYSTAL_VEIN/FROZEN_ABYSS
+      층 13/1 뒤집힌 MiningLevel 갈림 VAMPIRE_CASTLE/FROZEN_ABYSS
+      층 25/0 뒤집힌 SewerLevel 갈림 VAMPIRE_CASTLE/GREAT_LIBRARY
+      층 23/0 뒤집힌 SewerLevel 갈림 GNOLL_EMPIRE/FROZEN_ABYSS
+      층 25/0 뒤집힌 SewerLevel 갈림 MINES/FROZEN_ABYSS
+      층 22/0 뒤집힌 SewerLevel 갈림 MINES/FROZEN_ABYSS
+      층 13/1 뒤집힌 MiningLevel 갈림 GNOLL_EMPIRE/FROZEN_ABYSS
+      층 7/0 뒤집힌 CityLevel 갈림 GNOLL_EMPIRE/GREAT_LIBRARY
+      층 13/0 뒤집힌 GnollEmpireLevel 갈림 GNOLL_EMPIRE/GREAT_LIBRARY
+      층 11/0 뒤집힌 CavesBossLevel 갈림 null/null
+      층 1/11 뒤집힌 CitadelSquareLevel 갈림 null/DRAGON_RUINS
+      층 25/0 뒤집힌 SewerLevel 갈림 null/DRAGON_RUINS
+      층 22/0 뒤집힌 SewerLevel 갈림 null/DRAGON_RUINS
+      층 13/1 뒤집힌 MiningLevel 갈림 null/DRAGON_RUINS
+      층 17/0 뒤집힌 PrisonLevel 갈림 null/DRAGON_RUINS
+      층 8/0 뒤집힌 CityLevel 갈림 null/FROZEN_ABYSS
+      층 8/0 뒤집힌 CityLevel 갈림 null/FROZEN_ABYSS
+      층 11/0 뒤집힌 CavesBossLevel 갈림 null/DRAGON_RUINS
+      층 23/0 뒤집힌 SewerLevel 갈림 null/DRAGON_RUINS
+      층 18/0 뒤집힌 PrisonLevel 갈림 null/DRAGON_RUINS
+      층 13/1 뒤집힌 MiningLevel 갈림 GNOLL_EMPIRE/DRAGON_RUINS
+      층 6/0 뒤집힌 CityBossLevel 갈림 GNOLL_EMPIRE/DRAGON_RUINS
+      층 8/9 뒤집힌 ModernLevel 갈림 GNOLL_EMPIRE/DEMON_HALLS
+      층 11/0 뒤집힌 GnollEmpireBossLevel 갈림 GNOLL_EMPIRE/DEMON_HALLS
+AP    그림 bug3 층 규칙 | 뒤집힌 GnollEmpireBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
+AP BUG 층 규칙 | 뒤집힌 InvertedStartLevel 길이 닿지 않는 출입구 REGULAR_ENTRANCE
+   뜻 뒤집힌 InvertedStartLevel 길이 닿지 않는 출입구 REGULAR_ENTRANCE
+   층 1/0 InvertedStartLevel 도전 1023 영웅 WARRIOR/NONE/null lv1 HP20/20 ready=false
+   앞 동작
+      층 20/0 뒤집힌 PrisonLevel 갈림 MINES/DEMON_HALLS
+      층 22/0 뒤집힌 SewerLevel 갈림 MINES/DEMON_HALLS
+      층 3/0 뒤집힌 DragonRuinsLevel 갈림 MINES/DRAGON_RUINS
+      층 25/0 뒤집힌 SewerLevel 갈림 MINES/DRAGON_RUINS
+      층 5/0 뒤집힌 DragonRuinsLevel 갈림 MINES/DRAGON_RUINS
+      층 23/0 뒤집힌 SewerLevel 갈림 MINES/GREAT_LIBRARY
+      층 1/10 뒤집힌 CitadelStreetLevel 갈림 VAMPIRE_CASTLE/DRAGON_RUINS
+      층 15/0 뒤집힌 VampireCastleLevel 갈림 VAMPIRE_CASTLE/DRAGON_RUINS
+      층 14/0 뒤집힌 CrystalVeinLevel 갈림 CRYSTAL_VEIN/DRAGON_RUINS
+      층 25/0 뒤집힌 SewerLevel 갈림 CRYSTAL_VEIN/GREAT_LIBRARY
+      층 14/0 뒤집힌 CrystalVeinLevel 갈림 CRYSTAL_VEIN/GREAT_LIBRARY
+      층 22/0 뒤집힌 SewerLevel 갈림 CRYSTAL_VEIN/FROZEN_ABYSS
+      층 5/0 뒤집힌 FrozenAbyssLevel 갈림 MINES/FROZEN_ABYSS
+      층 25/0 뒤집힌 SewerLevel 갈림 MINES/DEMON_HALLS
+      층 13/0 뒤집힌 GnollEmpireLevel 갈림 GNOLL_EMPIRE/DEMON_HALLS
+      층 24/0 뒤집힌 SewerLevel 갈림 VAMPIRE_CASTLE/GREAT_LIBRARY
+      층 14/0 뒤집힌 VampireCastleLevel 갈림 VAMPIRE_CASTLE/GREAT_LIBRARY
+      층 7/0 뒤집힌 CityLevel 갈림 MINES/GREAT_LIBRARY
+      층 3/0 뒤집힌 DragonRuinsLevel 갈림 CRYSTAL_VEIN/DRAGON_RUINS
+      층 20/0 뒤집힌 PrisonLevel 갈림 VAMPIRE_CASTLE/DRAGON_RUINS
+      층 8/0 뒤집힌 CityLevel 갈림 VAMPIRE_CASTLE/DRAGON_RUINS
+      층 6/0 뒤집힌 CityBossLevel 갈림 VAMPIRE_CASTLE/DEMON_HALLS
+      층 22/0 뒤집힌 SewerLevel 갈림 CRYSTAL_VEIN/DRAGON_RUINS
+      층 1/0 뒤집힌 InvertedStartLevel 갈림 CRYSTAL_VEIN/GREAT_LIBRARY
+AP BUG 층 규칙 | HallsBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
+   뜻 HallsBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
+   층 25/0 HallsBossLevel 도전 0 영웅 TAMER(어나더)/NONE/null lv1 HP20/20 ready=false
+   앞 동작
+      층 24/0 뒤집힌 SewerLevel 갈림 VAMPIRE_CASTLE/GREAT_LIBRARY
+      층 14/0 뒤집힌 VampireCastleLevel 갈림 VAMPIRE_CASTLE/GREAT_LIBRARY
+      층 7/0 뒤집힌 CityLevel 갈림 MINES/GREAT_LIBRARY
+      층 3/0 뒤집힌 DragonRuinsLevel 갈림 CRYSTAL_VEIN/DRAGON_RUINS
+      층 20/0 뒤집힌 PrisonLevel 갈림 VAMPIRE_CASTLE/DRAGON_RUINS
+      층 8/0 뒤집힌 CityLevel 갈림 VAMPIRE_CASTLE/DRAGON_RUINS
+      층 6/0 뒤집힌 CityBossLevel 갈림 VAMPIRE_CASTLE/DEMON_HALLS
+      층 22/0 뒤집힌 SewerLevel 갈림 CRYSTAL_VEIN/DRAGON_RUINS
+      층 1/0 뒤집힌 InvertedStartLevel 갈림 CRYSTAL_VEIN/GREAT_LIBRARY
+      층 2/0 뒤집힌 LibraryLevel 갈림 CRYSTAL_VEIN/GREAT_LIBRARY
+      층 2/0 뒤집힌 FrozenAbyssLevel 갈림 CRYSTAL_VEIN/FROZEN_ABYSS
+      층 18/1 뒤집힌 DeadEndLevel 갈림 MINES/GREAT_LIBRARY
+      층 17/0 뒤집힌 PrisonLevel 갈림 MINES/GREAT_LIBRARY
+      층 23/0 뒤집힌 SewerLevel 갈림 MINES/GREAT_LIBRARY
+      층 7/0 뒤집힌 CityLevel 갈림 MINES/GREAT_LIBRARY
+      층 6/0 뒤집힌 CityBossLevel 갈림 MINES/GREAT_LIBRARY
+      층 8/0 뒤집힌 CityLevel 갈림 MINES/DRAGON_RUINS
+      층 12/0 뒤집힌 CavesLevel 갈림 MINES/DRAGON_RUINS
+      층 8/0 뒤집힌 CityLevel 갈림 MINES/GREAT_LIBRARY
+      층 22/0 HallsLevel 갈림 null/null
+      층 1/0 SewerLevel 갈림 VAMPIRE_CASTLE/null
+      층 4/0 SewerLevel 갈림 CRYSTAL_VEIN/null
+      층 2/0 SewerLevel 갈림 CRYSTAL_VEIN/DEMON_HALLS
+      층 25/0 HallsBossLevel 갈림 VAMPIRE_CASTLE/DEMON_HALLS
+AP    그림 bug4 층 규칙 | HallsBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
+AP BUG 층 규칙 | CavesBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
+   뜻 CavesBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
+   층 15/0 CavesBossLevel 도전 0 영웅 TAMER(어나더)/NONE/null lv1 HP20/20 ready=false
+   앞 동작
+      층 2/0 뒤집힌 FrozenAbyssLevel 갈림 CRYSTAL_VEIN/FROZEN_ABYSS
+      층 18/1 뒤집힌 DeadEndLevel 갈림 MINES/GREAT_LIBRARY
+      층 17/0 뒤집힌 PrisonLevel 갈림 MINES/GREAT_LIBRARY
+      층 23/0 뒤집힌 SewerLevel 갈림 MINES/GREAT_LIBRARY
+      층 7/0 뒤집힌 CityLevel 갈림 MINES/GREAT_LIBRARY
+      층 6/0 뒤집힌 CityBossLevel 갈림 MINES/GREAT_LIBRARY
+      층 8/0 뒤집힌 CityLevel 갈림 MINES/DRAGON_RUINS
+      층 12/0 뒤집힌 CavesLevel 갈림 MINES/DRAGON_RUINS
+      층 8/0 뒤집힌 CityLevel 갈림 MINES/GREAT_LIBRARY
+      층 22/0 HallsLevel 갈림 null/null
+      층 1/0 SewerLevel 갈림 VAMPIRE_CASTLE/null
+      층 4/0 SewerLevel 갈림 CRYSTAL_VEIN/null
+      층 2/0 SewerLevel 갈림 CRYSTAL_VEIN/DEMON_HALLS
+      층 25/0 HallsBossLevel 갈림 VAMPIRE_CASTLE/DEMON_HALLS
+      층 7/0 PrisonLevel 갈림 GNOLL_EMPIRE/DEMON_HALLS
+      층 13/0 GnollEmpireLevel 갈림 GNOLL_EMPIRE/FROZEN_ABYSS
+      층 18/0 CityLevel 갈림 GNOLL_EMPIRE/DEMON_HALLS
+      층 21/0 HallsLevel 갈림 GNOLL_EMPIRE/DEMON_HALLS
+      층 17/1 VaultLevel 갈림 GNOLL_EMPIRE/DEMON_HALLS
+      층 1/9 ModernLevel 갈림 GNOLL_EMPIRE/DEMON_HALLS
+      층 18/1 VaultLevel 갈림 GNOLL_EMPIRE/DEMON_HALLS
+      층 16/0 CityLevel 갈림 GNOLL_EMPIRE/DEMON_HALLS
+      층 21/0 HallsLevel 갈림 GNOLL_EMPIRE/DEMON_HALLS
+      층 15/0 CavesBossLevel 갈림 CRYSTAL_VEIN/DEMON_HALLS
+AP    그림 bug5 층 규칙 | CavesBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
+AP BUG 층 규칙 | CavesBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
+   뜻 CavesBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
+   층 15/0 CavesBossLevel 도전 0 영웅 TAMER(어나더)/NONE/null lv1 HP20/20 ready=false
+   앞 동작
+      층 5/0 SewerBossLevel 갈림 CRYSTAL_VEIN/GREAT_LIBRARY
+      층 24/0 LibraryLevel 갈림 GNOLL_EMPIRE/GREAT_LIBRARY
+      층 12/0 GnollEmpireLevel 갈림 GNOLL_EMPIRE/GREAT_LIBRARY
+      층 12/0 GnollEmpireLevel 갈림 GNOLL_EMPIRE/GREAT_LIBRARY
+      층 13/8 SanctuaryBossLevel 갈림 GNOLL_EMPIRE/GREAT_LIBRARY
+      층 8/0 PrisonLevel 갈림 GNOLL_EMPIRE/GREAT_LIBRARY
+      층 12/1 MiningLevel 갈림 GNOLL_EMPIRE/GREAT_LIBRARY
+      층 12/0 GnollEmpireLevel 갈림 GNOLL_EMPIRE/GREAT_LIBRARY
+      층 17/0 CityLevel 갈림 GNOLL_EMPIRE/GREAT_LIBRARY
+      층 4/0 SewerLevel 갈림 GNOLL_EMPIRE/GREAT_LIBRARY
+      층 13/7 SanctuaryLevel 갈림 GNOLL_EMPIRE/GREAT_LIBRARY
+      층 3/0 SewerLevel 갈림 GNOLL_EMPIRE/GREAT_LIBRARY
+      층 18/1 VaultLevel 갈림 GNOLL_EMPIRE/DRAGON_RUINS
+      층 13/8 SanctuaryBossLevel 갈림 VAMPIRE_CASTLE/DRAGON_RUINS
+      층 28/0 ShatteredDimensionLevel 갈림 VAMPIRE_CASTLE/FROZEN_ABYSS
+      층 21/0 HallsLevel 갈림 CRYSTAL_VEIN/DEMON_HALLS
+      층 3/0 SewerLevel 갈림 GNOLL_EMPIRE/DEMON_HALLS
+      층 24/0 FrozenAbyssLevel 갈림 GNOLL_EMPIRE/FROZEN_ABYSS
+      층 8/0 PrisonLevel 갈림 GNOLL_EMPIRE/FROZEN_ABYSS
+      층 3/0 SewerLevel 갈림 GNOLL_EMPIRE/GREAT_LIBRARY
+      층 3/0 SewerLevel 갈림 CRYSTAL_VEIN/GREAT_LIBRARY
+      층 13/0 CrystalVeinLevel 갈림 CRYSTAL_VEIN/GREAT_LIBRARY
+      층 1/0 SewerLevel 갈림 CRYSTAL_VEIN/GREAT_LIBRARY
+      층 15/0 CavesBossLevel 갈림 CRYSTAL_VEIN/GREAT_LIBRARY
+AP BUG 층 규칙 | 뒤집힌 VampireCastleBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
+   뜻 뒤집힌 VampireCastleBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
+   층 11/0 VampireCastleBossLevel 도전 1023 영웅 MAGE/NONE/null lv1 HP20/20 ready=false
+   앞 동작
+      층 18/1 뒤집힌 DeadEndLevel 갈림 MINES/DRAGON_RUINS
+      층 3/0 뒤집힌 DragonRuinsLevel 갈림 MINES/DRAGON_RUINS
+      층 9/0 뒤집힌 CityLevel 갈림 MINES/DRAGON_RUINS
+      층 24/0 뒤집힌 SewerLevel 갈림 MINES/DRAGON_RUINS
+      층 24/0 뒤집힌 SewerLevel 갈림 MINES/DRAGON_RUINS
+      층 16/0 뒤집힌 PrisonBossLevel 갈림 GNOLL_EMPIRE/FROZEN_ABYSS
+      층 18/0 뒤집힌 PrisonLevel 갈림 VAMPIRE_CASTLE/GREAT_LIBRARY
+      층 14/1 뒤집힌 MiningLevel 갈림 VAMPIRE_CASTLE/DRAGON_RUINS
+      층 4/0 뒤집힌 HallsLevel 갈림 GNOLL_EMPIRE/DEMON_HALLS
+      층 8/9 뒤집힌 ModernLevel 갈림 MINES/DEMON_HALLS
+      층 8/0 뒤집힌 CityLevel 갈림 VAMPIRE_CASTLE/DEMON_HALLS
+      층 17/0 뒤집힌 PrisonLevel 갈림 VAMPIRE_CASTLE/DEMON_HALLS
+      층 10/0 뒤집힌 CityLevel 갈림 GNOLL_EMPIRE/DEMON_HALLS
+      층 2/0 뒤집힌 LibraryLevel 갈림 GNOLL_EMPIRE/GREAT_LIBRARY
+      층 13/8 뒤집힌 SanctuaryBossLevel 갈림 MINES/GREAT_LIBRARY
+      층 9/0 뒤집힌 CityLevel 갈림 MINES/GREAT_LIBRARY
+      층 10/0 뒤집힌 CityLevel 갈림 GNOLL_EMPIRE/GREAT_LIBRARY
+      층 18/0 뒤집힌 PrisonLevel 갈림 GNOLL_EMPIRE/DEMON_HALLS
+      층 20/0 뒤집힌 PrisonLevel 갈림 VAMPIRE_CASTLE/null
+      층 12/0 뒤집힌 VampireCastleLevel 갈림 VAMPIRE_CASTLE/FROZEN_ABYSS
+      층 5/0 뒤집힌 FrozenAbyssLevel 갈림 VAMPIRE_CASTLE/FROZEN_ABYSS
+      층 12/0 뒤집힌 VampireCastleLevel 갈림 VAMPIRE_CASTLE/FROZEN_ABYSS
+      층 9/0 뒤집힌 CityLevel 갈림 VAMPIRE_CASTLE/FROZEN_ABYSS
+      층 11/0 뒤집힌 VampireCastleBossLevel 갈림 VAMPIRE_CASTLE/FROZEN_ABYSS
+AP    그림 bug6 층 규칙 | 뒤집힌 VampireCastleBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
+AP BUG 층 규칙 | 뒤집힌 VampireCastleBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
+   뜻 뒤집힌 VampireCastleBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
+   층 11/0 VampireCastleBossLevel 도전 1023 영웅 ROGUE/NONE/null lv1 HP20/20 ready=false
+   앞 동작
+      층 12/0 뒤집힌 VampireCastleLevel 갈림 VAMPIRE_CASTLE/FROZEN_ABYSS
+      층 15/0 뒤집힌 CrystalVeinLevel 갈림 CRYSTAL_VEIN/FROZEN_ABYSS
+      층 22/0 뒤집힌 SewerLevel 갈림 VAMPIRE_CASTLE/GREAT_LIBRARY
+      층 21/0 뒤집힌 SewerBossLevel 갈림 VAMPIRE_CASTLE/GREAT_LIBRARY
+      층 6/0 뒤집힌 CityBossLevel 갈림 GNOLL_EMPIRE/FROZEN_ABYSS
+      층 1/10 뒤집힌 CitadelStreetLevel 갈림 GNOLL_EMPIRE/DEMON_HALLS
+      층 24/0 뒤집힌 SewerLevel 갈림 GNOLL_EMPIRE/DEMON_HALLS
+      층 3/0 뒤집힌 HallsLevel 갈림 CRYSTAL_VEIN/DEMON_HALLS
+      층 15/0 뒤집힌 VampireCastleLevel 갈림 VAMPIRE_CASTLE/DEMON_HALLS
+      층 6/0 뒤집힌 CityBossLevel 갈림 VAMPIRE_CASTLE/DEMON_HALLS
+      층 20/0 뒤집힌 PrisonLevel 갈림 VAMPIRE_CASTLE/DEMON_HALLS
+      층 17/1 뒤집힌 DeadEndLevel 갈림 VAMPIRE_CASTLE/DEMON_HALLS
+      층 1/11 뒤집힌 CitadelSquareLevel 갈림 MINES/DRAGON_RUINS
+      층 17/0 뒤집힌 PrisonLevel 갈림 MINES/DRAGON_RUINS
+      층 22/0 뒤집힌 SewerLevel 갈림 VAMPIRE_CASTLE/DEMON_HALLS
+      층 21/0 뒤집힌 SewerBossLevel 갈림 CRYSTAL_VEIN/DEMON_HALLS
+      층 10/0 뒤집힌 CityLevel 갈림 CRYSTAL_VEIN/GREAT_LIBRARY
+      층 22/0 뒤집힌 SewerLevel 갈림 CRYSTAL_VEIN/DRAGON_RUINS
+      층 20/0 뒤집힌 PrisonLevel 갈림 GNOLL_EMPIRE/FROZEN_ABYSS
+      층 14/0 뒤집힌 GnollEmpireLevel 갈림 GNOLL_EMPIRE/FROZEN_ABYSS
+      층 23/0 뒤집힌 SewerLevel 갈림 VAMPIRE_CASTLE/FROZEN_ABYSS
+      층 10/0 뒤집힌 CityLevel 갈림 VAMPIRE_CASTLE/DRAGON_RUINS
+      층 13/7 뒤집힌 SanctuaryLevel 갈림 VAMPIRE_CASTLE/DEMON_HALLS
+      층 11/0 뒤집힌 VampireCastleBossLevel 갈림 VAMPIRE_CASTLE/DEMON_HALLS
+AP BUG 층 규칙 | GnollEmpireBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
+   뜻 GnollEmpireBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
+   층 15/0 GnollEmpireBossLevel 도전 16 영웅 MAGE(어나더)/NONE/null lv1 HP20/20 ready=false
+   앞 동작
+      층 21/0 뒤집힌 SewerBossLevel 갈림 MINES/DRAGON_RUINS
+      층 5/0 뒤집힌 LibraryLevel 갈림 MINES/GREAT_LIBRARY
+      층 25/0 뒤집힌 SewerLevel 갈림 MINES/GREAT_LIBRARY
+      층 4/0 뒤집힌 DragonRuinsLevel 갈림 CRYSTAL_VEIN/DRAGON_RUINS
+      층 26/0 ShatteredDimensionLevel 갈림 VAMPIRE_CASTLE/null
+      층 3/0 SewerLevel 갈림 MINES/DEMON_HALLS
+      층 13/7 SanctuaryLevel 갈림 MINES/DEMON_HALLS
+      층 18/0 CityLevel 갈림 MINES/DEMON_HALLS
+      층 18/0 CityLevel 갈림 GNOLL_EMPIRE/DEMON_HALLS
+      층 3/0 SewerLevel 갈림 GNOLL_EMPIRE/DEMON_HALLS
+      층 9/0 PrisonLevel 갈림 GNOLL_EMPIRE/GREAT_LIBRARY
+      층 1/0 SewerLevel 갈림 GNOLL_EMPIRE/GREAT_LIBRARY
+      층 17/1 VaultLevel 갈림 MINES/GREAT_LIBRARY
+      층 13/0 GnollEmpireLevel 갈림 GNOLL_EMPIRE/DRAGON_RUINS
+      층 21/0 LibraryLevel 갈림 GNOLL_EMPIRE/GREAT_LIBRARY
+      층 25/0 LibraryBossLevel 갈림 VAMPIRE_CASTLE/GREAT_LIBRARY
+      층 14/0 VampireCastleLevel 갈림 VAMPIRE_CASTLE/GREAT_LIBRARY
+      층 19/0 CityLevel 갈림 VAMPIRE_CASTLE/DRAGON_RUINS
+      층 27/0 ShatteredDimensionLevel 갈림 MINES/DRAGON_RUINS
+      층 13/7 SanctuaryLevel 갈림 MINES/DRAGON_RUINS
+      층 14/0 CavesLevel 갈림 MINES/DRAGON_RUINS
+      층 9/0 PrisonLevel 갈림 CRYSTAL_VEIN/DEMON_HALLS
+      층 5/0 SewerBossLevel 갈림 GNOLL_EMPIRE/GREAT_LIBRARY
+      층 15/0 GnollEmpireBossLevel 갈림 GNOLL_EMPIRE/DEMON_HALLS
+AP    그림 bug7 층 규칙 | GnollEmpireBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
+AP BUG 층 규칙 | 뒤집힌 GnollEmpireBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
+   뜻 뒤집힌 GnollEmpireBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
+   층 11/0 GnollEmpireBossLevel 도전 512 영웅 DUELIST/NONE/null lv1 HP20/20 ready=false
+   앞 동작
+      층 18/1 VaultLevel 갈림 VAMPIRE_CASTLE/DEMON_HALLS
+      층 16/0 CityLevel 갈림 VAMPIRE_CASTLE/DEMON_HALLS
+      층 21/0 HallsLevel 갈림 VAMPIRE_CASTLE/DEMON_HALLS
+      층 23/0 HallsLevel 갈림 VAMPIRE_CASTLE/DEMON_HALLS
+      층 7/0 PrisonLevel 갈림 VAMPIRE_CASTLE/DEMON_HALLS
+      층 14/0 VampireCastleLevel 갈림 VAMPIRE_CASTLE/DEMON_HALLS
+      층 21/0 DragonRuinsLevel 갈림 CRYSTAL_VEIN/DRAGON_RUINS
+      층 13/0 VampireCastleLevel 갈림 VAMPIRE_CASTLE/DRAGON_RUINS
+      층 3/0 SewerLevel 갈림 VAMPIRE_CASTLE/DEMON_HALLS
+      층 18/1 VaultLevel 갈림 VAMPIRE_CASTLE/DEMON_HALLS
+      층 23/0 DragonRuinsLevel 갈림 VAMPIRE_CASTLE/DRAGON_RUINS
+      층 18/1 VaultLevel 갈림 MINES/DEMON_HALLS
+      층 6/0 PrisonLevel 갈림 MINES/DEMON_HALLS
+      층 7/0 PrisonLevel 갈림 MINES/DEMON_HALLS
+      층 12/1 MiningLevel 갈림 MINES/DEMON_HALLS
+      층 3/9 ModernLevel 갈림 CRYSTAL_VEIN/DEMON_HALLS
+      층 30/0 DimensionBossLevel 갈림 CRYSTAL_VEIN/DEMON_HALLS
+      층 16/0 CityLevel 갈림 CRYSTAL_VEIN/DEMON_HALLS
+      층 20/0 CityBossLevel 갈림 GNOLL_EMPIRE/DEMON_HALLS
+      층 21/0 HallsLevel 갈림 GNOLL_EMPIRE/DEMON_HALLS
+      층 13/8 SanctuaryBossLevel 갈림 CRYSTAL_VEIN/GREAT_LIBRARY
+      층 9/0 뒤집힌 CityLevel 갈림 null/null
+      층 12/0 뒤집힌 CavesLevel 갈림 null/null
+      층 11/0 뒤집힌 GnollEmpireBossLevel 갈림 GNOLL_EMPIRE/GREAT_LIBRARY
+AP BUG 층 규칙 | HallsBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
+   뜻 HallsBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
+   층 25/0 HallsBossLevel 도전 256 영웅 HUNTRESS/NONE/null lv1 HP20/20 ready=false
+   앞 동작
+      층 2/0 뒤집힌 HallsLevel 갈림 GNOLL_EMPIRE/DEMON_HALLS
+      층 8/0 뒤집힌 CityLevel 갈림 VAMPIRE_CASTLE/DEMON_HALLS
+      층 13/7 뒤집힌 SanctuaryLevel 갈림 VAMPIRE_CASTLE/DEMON_HALLS
+      층 2/0 뒤집힌 DragonRuinsLevel 갈림 VAMPIRE_CASTLE/DRAGON_RUINS
+      층 18/0 뒤집힌 PrisonLevel 갈림 CRYSTAL_VEIN/DRAGON_RUINS
+      층 12/1 뒤집힌 MiningLevel 갈림 CRYSTAL_VEIN/DRAGON_RUINS
+      층 6/0 뒤집힌 CityBossLevel 갈림 CRYSTAL_VEIN/DEMON_HALLS
+      층 1/0 뒤집힌 InvertedStartLevel 갈림 GNOLL_EMPIRE/DEMON_HALLS
+      층 21/0 뒤집힌 SewerBossLevel 갈림 GNOLL_EMPIRE/DRAGON_RUINS
+      층 12/1 뒤집힌 MiningLevel 갈림 GNOLL_EMPIRE/DRAGON_RUINS
+      층 25/0 뒤집힌 SewerLevel 갈림 MINES/DRAGON_RUINS
+      층 1/11 뒤집힌 CitadelSquareLevel 갈림 MINES/FROZEN_ABYSS
+      층 18/0 뒤집힌 PrisonLevel 갈림 MINES/FROZEN_ABYSS
+      층 15/0 뒤집힌 CavesLevel 갈림 MINES/FROZEN_ABYSS
+      층 13/0 뒤집힌 CrystalVeinLevel 갈림 CRYSTAL_VEIN/DRAGON_RUINS
+      층 15/0 뒤집힌 CrystalVeinLevel 갈림 CRYSTAL_VEIN/DRAGON_RUINS
+      층 20/0 뒤집힌 PrisonLevel 갈림 CRYSTAL_VEIN/GREAT_LIBRARY
+      층 22/0 뒤집힌 SewerLevel 갈림 CRYSTAL_VEIN/GREAT_LIBRARY
+      층 19/0 뒤집힌 PrisonLevel 갈림 MINES/FROZEN_ABYSS
+      층 8/0 뒤집힌 CityLevel 갈림 MINES/FROZEN_ABYSS
+      층 18/0 뒤집힌 PrisonLevel 갈림 MINES/FROZEN_ABYSS
+      층 1/10 뒤집힌 CitadelStreetLevel 갈림 MINES/GREAT_LIBRARY
+      층 24/0 뒤집힌 SewerLevel 갈림 MINES/GREAT_LIBRARY
+      층 25/0 HallsBossLevel 갈림 null/null
+AP BUG 층 규칙 | GnollEmpireBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
+   뜻 GnollEmpireBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
+   층 15/0 GnollEmpireBossLevel 도전 256 영웅 HUNTRESS/NONE/null lv1 HP20/20 ready=false
+   앞 동작
+      층 7/0 PrisonLevel 갈림 VAMPIRE_CASTLE/DRAGON_RUINS
+      층 13/1 MiningLevel 갈림 VAMPIRE_CASTLE/DRAGON_RUINS
+      층 4/0 SewerLevel 갈림 VAMPIRE_CASTLE/FROZEN_ABYSS
+      층 11/0 VampireCastleLevel 갈림 VAMPIRE_CASTLE/DEMON_HALLS
+      층 20/0 CityBossLevel 갈림 VAMPIRE_CASTLE/DEMON_HALLS
+      층 17/0 CityLevel 갈림 VAMPIRE_CASTLE/DEMON_HALLS
+      층 17/0 CityLevel 갈림 VAMPIRE_CASTLE/DEMON_HALLS
+      층 22/0 HallsLevel 갈림 VAMPIRE_CASTLE/DEMON_HALLS
+      층 15/0 VampireCastleBossLevel 갈림 VAMPIRE_CASTLE/DRAGON_RUINS
+      층 13/7 SanctuaryLevel 갈림 VAMPIRE_CASTLE/DRAGON_RUINS
+      층 11/0 CrystalVeinLevel 갈림 CRYSTAL_VEIN/DRAGON_RUINS
+      층 12/1 MiningLevel 갈림 MINES/DRAGON_RUINS
+      층 21/0 DragonRuinsLevel 갈림 CRYSTAL_VEIN/DRAGON_RUINS
+      층 15/0 CavesBossLevel 갈림 CRYSTAL_VEIN/GREAT_LIBRARY
+      층 5/0 SewerBossLevel 갈림 CRYSTAL_VEIN/FROZEN_ABYSS
+      층 7/0 PrisonLevel 갈림 VAMPIRE_CASTLE/FROZEN_ABYSS
+      층 13/0 VampireCastleLevel 갈림 VAMPIRE_CASTLE/FROZEN_ABYSS
+      층 23/0 FrozenAbyssLevel 갈림 VAMPIRE_CASTLE/FROZEN_ABYSS
+      층 1/0 SewerLevel 갈림 VAMPIRE_CASTLE/FROZEN_ABYSS
+      층 7/0 PrisonLevel 갈림 VAMPIRE_CASTLE/DRAGON_RUINS
+      층 23/0 LibraryLevel 갈림 GNOLL_EMPIRE/GREAT_LIBRARY
+      층 13/8 SanctuaryBossLevel 갈림 CRYSTAL_VEIN/GREAT_LIBRARY
+      층 19/0 CityLevel 갈림 GNOLL_EMPIRE/GREAT_LIBRARY
+      층 15/0 GnollEmpireBossLevel 갈림 GNOLL_EMPIRE/GREAT_LIBRARY
+AP END 시간 판 986 동작 59148 저장 0 한 일 {층 CavesBossLevel=271, 층 CavesLevel=479, 층 CityBossLevel=446, 층 CityLevel=1765, 층 CrystalVeinLevel=454, 층 DimensionBossLevel=479, 층 DragonBossLevel=106, 층 DragonRuinsLevel=465, 층 FrozenAbyssLevel=401, 층 GnollEmpireBossLevel=123, 층 GnollEmpireLevel=439, 층 HallsBossLevel=244, 층 HallsLevel=507, 층 LibraryBossLevel=114, 층 LibraryLevel=448, 층 MiningLevel=1069, 층 ModernLevel=1412, 층 PrisonBossLevel=464, 층 PrisonLevel=1873, 층 SanctuaryBossLevel=371, 층 SanctuaryLevel=363, 층 SewerBossLevel=436, 층 SewerLevel=1884, 층 ShatteredDimensionLevel=1828, 층 VampireCastleBossLevel=100, 층 VampireCastleLevel=445, 층 VaultLevel=654, 층 뒤집힌 CavesBossLevel=701, 층 뒤집힌 CavesLevel=1395, 층 뒤집힌 CitadelSquareLevel=837, 층 뒤집힌 CitadelStreetLevel=807, 층 뒤집힌 CityBossLevel=1342, 층 뒤집힌 CityLevel=5254, 층 뒤집힌 CrystalVeinLevel=1285, 층 뒤집힌 DeadEndLevel=1670, 층 뒤집힌 DragonRuinsLevel=1199, 층 뒤집힌 FrozenAbyssLevel=1241, 층 뒤집힌 GnollEmpireBossLevel=326, 층 뒤집힌 GnollEmpireLevel=1238, 층 뒤집힌 HallsLevel=1390, 층 뒤집힌 InvertedStartLevel=1297, 층 뒤집힌 LibraryLevel=1285, 층 뒤집힌 MiningLevel=2511, 층 뒤집힌 ModernLevel=1656, 층 뒤집힌 PrisonBossLevel=1330, 층 뒤집힌 PrisonLevel=5047, 층 뒤집힌 SanctuaryBossLevel=827, 층 뒤집힌 SanctuaryLevel=796, 층 뒤집힌 SewerBossLevel=1285, 층 뒤집힌 SewerLevel=5201, 층 뒤집힌 VampireCastleBossLevel=334, 층 뒤집힌 VampireCastleLevel=1254}
+   합 123 층 규칙 | GnollEmpireBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
+   합 326 층 규칙 | 뒤집힌 GnollEmpireBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
+   합 701 층 규칙 | 뒤집힌 CavesBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
+   합 244 층 규칙 | HallsBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
+   합 1297 층 규칙 | 뒤집힌 InvertedStartLevel 길이 닿지 않는 출입구 REGULAR_ENTRANCE
+   합 334 층 규칙 | 뒤집힌 VampireCastleBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
+   합 271 층 규칙 | CavesBossLevel 길이 닿지 않는 출입구 REGULAR_EXIT
