@@ -1347,11 +1347,12 @@ public class GameScene extends PixelScene {
 				if (TargetedCell.cells.containsKey(pos)) {
 					cell = TargetedCell.cells.get(pos);
 					cell.reset(pos, Actor.now()+delay, color);
-				} else {
-					cell = (TargetedCell) scene.targetedCells.recycle(TargetedCell.class);
-					cell.reset(pos, Actor.now()+delay, color);
+					return cell;
 				}
 			}
+			//모드: 그룹에 더하는 일은 자물쇠 밖에서 (그리는 스레드와 서로 기다리지 않게)
+			cell = (TargetedCell) scene.targetedCells.recycle(TargetedCell.class);
+			cell.reset(pos, Actor.now()+delay, color);
 			return cell;
 		} else {
 			return null;

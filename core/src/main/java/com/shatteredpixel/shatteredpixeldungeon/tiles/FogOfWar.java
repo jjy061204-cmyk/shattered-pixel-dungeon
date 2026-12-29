@@ -32,29 +32,6 @@ import java.util.ArrayList;
 
 public class FogOfWar extends Image {
 
-	//first index is visibility type, second is brightness level
-	private static final int FOG_COLORS[][] = new int[][]{{
-			//visible
-			0x00000000, //default and reduced brightness
-			0x00000000, //+1  brightness
-			0x00000000, //+2  brightness
-	}, {
-			//visited
-			0x99000000,
-			0x77000000,
-			0x55000000
-	}, {
-			//mapped
-			0x99193366,
-			0x77193366,
-			0x55193366,
-	}, {
-			//invisible
-			0xFF000000,
-			0xFF000000,
-			0xFF000000
-	}};
-
 	private static final int VISIBLE    =   0x00000000;
 	private static final int INVISIBLE  =   0xFF000000;
 
@@ -225,7 +202,7 @@ public class FogOfWar extends Image {
 							
 						//모드: 왕도는 바깥이라 지붕(벽 안쪽)도 본 만큼 그대로 보임
 						} else if (outdoors && wall(cell + mapWidth)) {
-							fillCell(fog, j, i, FOG_COLORS[getCellFog(cell)][brightness]);
+							fillCell(fog, j, i, getCellFog(cell));
 
 						//internal wall tiles, need to check both the left and right side,
 						// to account for only one half of them being seen
