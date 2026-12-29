@@ -1,0 +1,3 @@
+cov.exec
+log.txt
+n03_goldB_choose_0.png
