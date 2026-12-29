@@ -1,0 +1,5 @@
+cov.exec
+log.txt
+p25_trick0_00seal_0.png
+p25_trick0_00seal_f_0.png
+p25_trick0_00seal_f_1.png

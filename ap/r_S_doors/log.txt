@@ -1,0 +1,77 @@
+[Controllers] added manager for application, 1 managers active
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] @@ 던전의 3층으로 돌아왔다.
+[GAME] ** 이 층의 지형은 매우 위험해보인다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 초보 탐험가 (6레벨 도달)
+AP START n03_doors 화면층=3 level=SewerLevel feel=TRAPS view=8/8 lvl=6 HT=45 +1
+[GAME] @@ 던전의 2층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 이 층의 지형은 매우 위험해보인다.
+AP CHECK 좋음 sewers SewerLevel environment/tiles_sewers.png 지역 0 앞문 4 덧그린 것 4 풀 11
+[GAME] @@ 던전의 7층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 이 층의 지형은 매우 위험해보인다.
+AP CHECK 좋음 prison PrisonLevel environment/tiles_prison.png 지역 1 앞문 5 덧그린 것 5 풀 33
+[GAME] @@ 던전의 12층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 당신은 적들이 어둠 속에서 움직이는 것을 들었다...
+AP CHECK 좋음 caves CavesLevel environment/tiles_caves.png 지역 2 앞문 2 덧그린 것 2 풀 30
+[GAME] @@ 던전의 12층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 이 층엔 많은 비밀이 숨겨져 있는 것 같다...
+AP CHECK 좋음 gnoll GnollEmpireLevel environment/tiles_gnoll_empire.png 지역 -1 앞문 2 덧그린 것 0 풀 39
+[GAME] @@ 던전의 12층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 당신의 발걸음이 던전에 울려 퍼졌다.
+AP CHECK 좋음 castle VampireCastleLevel environment/tiles_vampire_crypt.png 지역 -1 앞문 3 덧그린 것 0 풀 19
+[GAME] @@ 던전의 12층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 당신은 진한 풀 냄새를 맡았다.
+AP CHECK 좋음 vein CrystalVeinLevel environment/tiles_crystal_vein.png 지역 -1 앞문 6 덧그린 것 0 풀 53
+[GAME] @@ 던전의 17층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+AP CHECK 좋음 city CityLevel environment/tiles_city.png 지역 3 앞문 5 덧그린 것 5 풀 33
+[GAME] @@ 던전의 22층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 당신은 물이 흐르는 소리를 들었다.
+AP CHECK 좋음 halls HallsLevel environment/tiles_halls.png 지역 4 앞문 5 덧그린 것 5 풀 5
+[GAME] @@ 던전의 22층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 이 층엔 많은 비밀이 숨겨져 있는 것 같다...
+AP CHECK 좋음 dragon DragonRuinsLevel environment/tiles_dragon_nest.png 지역 -1 앞문 6 덧그린 것 0 풀 13
+[GAME] @@ 던전의 22층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 이 층엔 많은 비밀이 숨겨져 있는 것 같다...
+AP CHECK 좋음 library LibraryLevel environment/tiles_library.png 지역 -1 앞문 10 덧그린 것 0 풀 15
+[GAME] @@ 던전의 26층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 발밑의 바닥이 한순간 하수도의 바닥으로 바뀌었다가 돌아왔다. 곳곳에 보라색 균열이 나 있다.
+AP CHECK 좋음 rift26 ShatteredDimensionLevel environment/tiles_dim_sewers.png 지역 -1 앞문 3 덧그린 것 0 풀 28
+[GAME] @@ 던전의 27층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 이 층은 유난히 넓은 것 같다.
+[GAME] ** 찢어진 공간 너머로 감옥의 복도가 이어져 있다. 곳곳에 보라색 균열이 나 있다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+AP CHECK 좋음 rift27 ShatteredDimensionLevel environment/tiles_dim_prison.png 지역 -1 앞문 5 덧그린 것 0 풀 33
+[GAME] @@ 던전의 28층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 이 층의 지형은 매우 위험해보인다.
+[GAME] ** 동굴의 바위벽이 보라색 균열로 갈라져 있다. 균열 너머로 별빛이 흐르고 있다.
+AP CHECK 좋음 rift28 ShatteredDimensionLevel environment/tiles_dim_caves.png 지역 -1 앞문 6 덧그린 것 0 풀 25
+[GAME] @@ 던전의 29층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 이 층은 유난히 넓은 것 같다.
+[GAME] ** 드워프 대도시의 거리가 허공에 떠 있다. 균열 너머에서 무언가가 꿈틀거리고 있다.
+AP CHECK 좋음 rift29 ShatteredDimensionLevel environment/tiles_dim_city.png 지역 -1 앞문 8 덧그린 것 0 풀 56
+AP DOORS 끝
+AP DONE
