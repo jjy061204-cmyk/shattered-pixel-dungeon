@@ -1224,7 +1224,7 @@ public abstract class Char extends Actor {
 		NO_ARMOR_PHYSICAL_SOURCES.add(DriedRose.GhostHero.NoRoseDamage.class);
 	}
 	
-	public void destroy() {
+	public void destroy() { com.watabou.noosa.LockProbe.died( this, Actor.currentActor() );
 		HP = 0;
 		Actor.remove( this );
 

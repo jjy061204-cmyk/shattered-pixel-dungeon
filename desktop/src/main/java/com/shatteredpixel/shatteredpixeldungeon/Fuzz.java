@@ -178,7 +178,7 @@ public class Fuzz extends AutoPlay {
 		if (!h.isAlive()){ dead( now ); return; }
 		if (moving && h.ready){ moving = false; ready0 = now; compare(); arriveAt( h ); return; }
 		Window w = top(); if (w != null){ ready0 = now; window( w, now ); return; }
-		if (GameScene.lastUnstuck != null){ bug( "멈춤 풀림", GameScene.lastUnstuck.replaceAll( "-?[0-9.]+$", "" ) + " 층 " + sname( Dungeon.level ), null ); GameScene.lastUnstuck = null; }
+		if (GameScene.lastUnstuck != null){ bug( "멈춤 풀림", GameScene.lastUnstuck.replaceAll( "-?[0-9.]+$", "" ) + " 층 " + sname( Dungeon.level ), new Diff( com.watabou.noosa.LockProbe.death ) ); GameScene.lastUnstuck = null; }
 		wndHits = 0; lastWnd = null;
 		if (asking()){ if (h.ready) answer( h ); else if (now - ready0 > 9000) GameScene.cancelCellSelector(); return; }
 		if (!h.ready || h.curAction != null && now - ready0 < 6000){ if (chance( 2 )){ if (!busyNoted) note( "바쁜 중에 칸 누름" ); busyNoted = true; tapWorld( Math.max( 0, Math.min( Dungeon.level.length() - 1, h.pos + ri( 7 ) - 3 + (ri( 7 ) - 3) * Dungeon.level.width() ) ) ); } if (now - ready0 > 25000) stuckNow( h, now ); return; }
