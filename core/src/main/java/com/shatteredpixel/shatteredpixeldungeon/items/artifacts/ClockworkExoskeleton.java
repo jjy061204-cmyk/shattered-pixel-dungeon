@@ -67,8 +67,14 @@ public class ClockworkExoskeleton extends Artifact {
 
 	//충전 칸: 3칸에서 강화 3마다 +1 (최대 6칸)
 	private void updateCap(){
-		chargeCap = 3 + level() / 3 + (masterForged ? 1 : 0);   //마스터의 변형: +1칸
 		if (charge > cap()) charge = cap();
+	}
+
+	//마스터의 변형인지는 만든 뒤에 정해지므로 물을 때마다 셈 (뽑은 직후에는 늘어난 칸이 적용되지 않았음)
+	@Override
+	protected int cap(){
+		chargeCap = 3 + level() / 3 + (masterForged ? 1 : 0);   //마스터의 변형: +1칸
+		return super.cap();
 	}
 
 	@Override
