@@ -57,6 +57,15 @@ public class SheetFX extends Image {
 		return this;
 	}
 
+	//장을 바깥에서 고름 (저절로 넘어가지 않음). half: 반 바퀴 돌린 그림 (TwinDragons)
+	private boolean still = false;
+	public SheetFX pose( int f, boolean half ){
+		still = true;
+		flipHorizontal = flipVertical = half;
+		set( f );
+		return at( px, py );
+	}
+
 	private float px = 0, py = 0;
 
 	public SheetFX at( float px, float py ){
@@ -149,6 +158,7 @@ public class SheetFX extends Image {
 			PointF c = on.center();
 			at( c.x + dx, c.y + dy );
 		}
+		if (still) return;
 		time += Game.elapsed;
 		if (then != null && time >= thenAt) fire();
 		float t = (time - wait) * pace;

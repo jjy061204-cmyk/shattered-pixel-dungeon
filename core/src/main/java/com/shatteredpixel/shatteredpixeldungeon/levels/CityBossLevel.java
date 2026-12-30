@@ -411,6 +411,32 @@ public class CityBossLevel extends Level {
 		});
 	}
 
+	//모드: 역행을 고르면 도착하는 자리 — 임프 바로 앞 (DimensionChapter.beginAscent)
+	public int ascentCell(){
+		if (map[topDoor] == Terrain.LOCKED_DOOR){
+			//왕을 만나지 않고 지나온 판 (테스터 도구로 층을 건너뛰었을 때): 길과 상점을 열어 둠
+			Level.set( topDoor, Terrain.DOOR, this );
+			Level.set( bottomDoor, Terrain.DOOR, this );
+			if (!impShop.shopSpawned()) spawnShop();
+		}
+		int imp = pointToCell( impShop.center() );
+		for (Mob m : mobs) if (m instanceof com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.ImpShopkeeper) imp = m.pos;
+		int best = -1;
+		float near = Float.MAX_VALUE;
+		for (int c = 0; c < length(); c++){
+			if (!passable[c] || c == imp || heaps.get( c ) != null || traps.get( c ) != null) continue;
+			boolean taken = false;
+			for (Mob m : mobs) if (m.pos == c) taken = true;
+			//가까운 순, 같으면 임프의 앞쪽(아래)
+			float d = trueDistance( c, imp ) - (c == imp + width() ? 0.5f : 0);
+			if (!taken && d < near){
+				near = d;
+				best = c;
+			}
+		}
+		return best;
+	}
+
 	private void spawnShop(){
 		while (impShop.spacesNeeded() >= 7*(impShop.height()-2)){
 			impShop.bottom++;
