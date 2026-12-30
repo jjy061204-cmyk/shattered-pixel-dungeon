@@ -44,7 +44,7 @@
 
 ## 원작과 라이선스
 
-- 원작: **Shattered Pixel Dungeon** © Evan Debenham ([ShatteredPixel.com](https://shatteredpixel.com/shatteredpd/)), 그 바탕인 **Pixel Dungeon** © Oleg Dolya (Watabou). 그림·음악·효과음을 만든 분들은 게임 안 '정보' 화면에 그대로 적혀 있습니다.
+- 원작: **Shattered Pixel Dungeon** © Evan Debenham ([ShatteredPixel.com](https://shatteredpixel.com/shatteredpd/)), 그 바탕인 **Pixel Dungeon** © Oleg Dolya (Watabou). 그림·음악·효과음을 만든 분들은 게임 안 '소개' 화면에 그대로 적혀 있습니다.
 - 이 저장소는 2026년 11월부터 원작을 고친 판이며, 원작과 같은 [GNU GPL v3](LICENSE.txt)를 따릅니다. 게임의 전체 소스가 이곳에 있습니다.
 - 원작 개발자와는 관계가 없습니다. 이 모드의 버그를 원작 쪽에 문의하지 말아 주세요.
 - 모드에서 더한 코드와 그림에는 생성형 AI의 도움을 받은 것이 많습니다. 원작 Shattered Pixel Dungeon은 생성형 AI를 쓰지 않습니다.
