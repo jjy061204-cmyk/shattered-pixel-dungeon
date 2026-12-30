@@ -1,0 +1,1628 @@
+AP FUZZ relics:1/8 씨앗 2467071099 6.0분
+[Controllers] added manager for application, 1 managers active
+AP 이름 없는 아이템(건너뜀) HolyLance$HolyLanceVFX
+AP 이름 없는 아이템(건너뜀) GnollGeomancer$Boulder
+AP 그림 없는 몹(건너뜀) DirectableAlly
+AP 이름 없는 아이템(건너뜀) WandOfRegrowth$Dewcatcher$Seed
+AP 이름 없는 아이템(건너뜀) WandOfRegrowth$Seedpod$Seed
+AP 종류 아이템 679 몹 332 버프 457
+AP 판 1 COLLECTOR 어나더 도전 0
+[GAME] @@ You descend to floor 1 of the dungeon.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge unlocked: Novice Adventurer (Reach level 6).
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge unlocked: Adept Adventurer (Reach level 12).
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge unlocked: Expert Adventurer (Reach level 18).
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge unlocked: Master Adventurer (Reach level 24).
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge unlocked: Grandmaster Adventurer (Reach level 30).
+[GAME] ++ The mask disintegrates as its power flows into you!
+[GAME] ++ The crown glows brightly and then disintegrates as your armor transforms!
+[GAME] @@ Badge unlocked: Expert Enchanter (Acquire an item of level 9 or higher).
+[GAME] @@ You return to floor 3 of the dungeon.
+[GAME] ** The atmosphere hints that this floor hides many secrets.
+AP 모드 아이템 384 원작 295
+AP 짝 675 가운데 85, 0부터
+[GAME] You remove the gilding from your dried rose.
+[GAME] The liquid gold returns to your hand.
+[GAME] ++ Your dried rose begins to rampage!
+[GAME] @@ Badge unlocked: Novice Monster Hunter (Defeat 10 enemies in one game).
+[GAME] -- Your dried rose shatters, unable to withstand its own power!
+[GAME] @@ Badge unlocked: Novice Researcher (Fill in 40 catalog entries in your journal).
+[GAME] ++ Your cloak grows stronger!
+[GAME] ++ Your demonic contract begins to rampage!
+[GAME] ++ Your cloak grows stronger!
+[GAME] -- Your demonic contract shatters, unable to withstand its own power!
+[GAME] @@ You return to floor 3 of the dungeon.
+[GAME] ** The atmosphere hints that this floor hides many secrets.
+[GAME] That won't do anything.
+[GAME] You remove the gilding from your ethereal chains.
+[GAME] The liquid gold returns to your hand.
+[GAME] @@ You return to floor 3 of the dungeon.
+[GAME] ** The atmosphere hints that this floor hides many secrets.
+[GAME] ++ Your dried rose begins to rampage!
+[GAME] That won't do anything.
+[GAME] That won't do anything.
+[GAME] -- Your dried rose shatters, unable to withstand its own power!
+[GAME] ** You must target an enemy that is adjacent to you.
+[GAME] ** That enemy has nothing to steal.
+[GAME] ++ Your chalice of blood begins to rampage!
+[GAME] ++ Your armband is fully charged!
+[GAME] ** You are paralysed!
+[GAME] ** That enemy has nothing to steal.
+[GAME] ** Your chalice of blood cools inside the gold. It cannot be used for 16 turns.
+[GAME] ++ Your chalice of blood has cooled and can be used again.
+[GAME] ++ Your armband is fully charged!
+[GAME] ** You are charmed!
+[GAME] ++ Your timekeeper's hourglass begins to rampage!
+[GAME] @@ You return to floor 3 of the dungeon.
+[GAME] ** The atmosphere hints that this floor hides many secrets.
+[GAME] ** Your timekeeper's hourglass cools inside the gold. It cannot be used for 12 turns.
+[GAME] ** The thief stole  from you!
+[GAME] ++ Your timekeeper's hourglass has cooled and can be used again.
+[GAME] ** You are charmed!
+[GAME] That won't do anything.
+[GAME] That won't do anything.
+[GAME] ++ Your cloak of shadows begins to rampage!
+[GAME] ** Your cloak of shadows cools inside the gold. It cannot be used for 12 turns.
+[GAME] ++ Your cloak of shadows has cooled and can be used again.
+[GAME] ** The thief stole duct tape from you!
+[GAME] ++ Your talisman of foresight begins to rampage!
+[GAME] ** The thief stole energizing shortsword from you!
+[GAME] -- Your talisman of foresight shatters, unable to withstand its own power!
+[GAME] -- The thief gets away with your duct tape!
+[GAME] ** You are charmed!
+[GAME] The scattered grains stop in midair, and time stops with them.
+[GAME] ** You are charmed!
+[GAME] ++ Your timekeeper's hourglass begins to rampage!
+[GAME] ** You are charmed!
+[GAME] @@ You return to floor 3 of the dungeon.
+[GAME] ** The atmosphere hints that this floor hides many secrets.
+[GAME] -- Your timekeeper's hourglass shatters, unable to withstand its own power!
+[GAME] The ember has found the stairs!
+[GAME] ** The thief stole poison dart from you!
+[GAME] ** You are charmed!
+[GAME] ++ Your horn of plenty begins to rampage!
+[GAME] -- Your horn of plenty shatters, unable to withstand its own power!
+[GAME] ** You are charmed!
+[GAME] -- The thief gets away with your poison dart!
+[GAME] ** You are charmed!
+[GAME] @@ Badge unlocked: Adept Monster Hunter (Defeat 50 enemies in one game).
+[GAME] The ember has found an item!
+[GAME] ++ Your demonic contract begins to rampage!
+[GAME] @@ You return to floor 3 of the dungeon.
+[GAME] ** You have unspent talent points!
+[GAME] ** The atmosphere hints that this floor hides many secrets.
+[GAME] ** You are charmed!
+[GAME] -- Your demonic contract shatters, unable to withstand its own power!
+[GAME] ** You are charmed!
+[GAME] ** You are charmed!
+[GAME] ** The thief stole throwing knife from you!
+[GAME] Powerful magical energy erupts from the scroll!
+[GAME] ** You feel weakened!
+[GAME] ** You are blinded!
+[GAME] ** You can only dismantle an adjacent trap, plant, barricade, statue or bookshelf.
+[GAME] ++ Your alchemist's toolkit begins to rampage!
+[GAME] ** You cannot read from the book while blinded.
+[GAME] ** You are paralysed!
+[GAME] ** You cannot read from the book while blinded.
+[GAME] -- The thief gets away with your throwing knife!
+[GAME] -- Your alchemist's toolkit shatters, unable to withstand its own power!
+[GAME] You remove the gilding from your ethereal chains.
+[GAME] The liquid gold returns to your hand.
+[GAME] ++ Your ethereal chains begins to rampage!
+[GAME] -- Your ethereal chains shatters, unable to withstand its own power!
+[GAME] ++ Your liquid gold begins to rampage!
+[GAME] ** The thief stole duct tape from you!
+[GAME] ** Your liquid gold cools inside the gold. It cannot be used for 16 turns.
+[GAME] ++ Your liquid gold has cooled and can be used again.
+[GAME] @@ Badge unlocked: Novice Score Chaser (End a run with a score of 5000 or higher).
+[GAME] -- Dwarf monk killed you...
+AP 판 2 COLLECTOR 어나더 도전 0
+[GAME] @@ You descend to floor 1 of the dungeon.
+[GAME] ** You sense a deadly presence.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Novice Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Adept Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Expert Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Master Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Grandmaster Adventurer.
+[GAME] ++ The mask disintegrates as its power flows into you!
+[GAME] ++ The crown glows brightly and then disintegrates as your armor transforms!
+[GAME] @@ You return to floor 4 of the dungeon.
+[GAME] ** The smell of vegetation is thick in the air.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] @@ Badge endorsed: Novice Monster Hunter.
+[GAME] ++ Your demonic contract begins to rampage!
+[GAME] ** You are charmed!
+[GAME] @@ You return to floor 4 of the dungeon.
+[GAME] ** The smell of vegetation is thick in the air.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] You remove the gilding from your cloak of shadows.
+[GAME] The liquid gold returns to your hand.
+[GAME] -- Your demonic contract shatters, unable to withstand its own power!
+[GAME] ** You feel uneasy.
+[GAME] You eat from the horn.
+[GAME] ++ Your Talisman is fully charged!
+[GAME] ++ Your horn is full of food!
+[GAME] @@ You return to floor 4 of the dungeon.
+[GAME] ** The smell of vegetation is thick in the air.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] ++ Your horn of plenty begins to rampage!
+[GAME] ** The thief stole Silver Rivet Armor from you!
+[GAME] ** You are charmed!
+[GAME] @@ You return to floor 4 of the dungeon.
+[GAME] ** The smell of vegetation is thick in the air.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] ++ Your Talisman is fully charged!
+[GAME] ++ Your Talisman is fully charged!
+[GAME] ** You are charmed!
+[GAME] ** Your horn of plenty cools inside the gold. It cannot be used for 16 turns.
+[GAME] ++ Your horn of plenty has cooled and can be used again.
+[GAME] ** You are charmed!
+[GAME] ** You are charmed!
+[GAME] The horn consumes your food offering.
+[GAME] ++ Your dried rose begins to rampage!
+[GAME] You remove the gilding from your horn of plenty.
+[GAME] The liquid gold returns to your hand.
+[GAME] -- Your dried rose shatters, unable to withstand its own power!
+[GAME] ** You are charmed!
+[GAME] ** You can only dismantle an adjacent trap, plant, barricade, statue or bookshelf.
+[GAME] ** The thief stole fire extinguisher from you!
+[GAME] ++ Your skeleton key begins to rampage!
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] ** Your skeleton key cools inside the gold. It cannot be used for 18 turns.
+[GAME] -- The thief gets away with your fire extinguisher!
+[GAME] ++ Your skeleton key has cooled and can be used again.
+[GAME] ** You are charmed!
+[GAME] There isn't enough blood in the chalice. (46%)
+[GAME] ++ The chalice is brimming with your blood!
+[GAME] ++ Your Talisman is fully charged!
+[GAME] ++ Your chalice of blood begins to rampage!
+[GAME] ** You are charmed!
+[GAME] ** You are charmed by that enemy and can't attack them.
+[GAME] ** You are charmed!
+[GAME] ++ Your Talisman is fully charged!
+[GAME] ** You are charmed!
+[GAME] ** You are charmed!
+[GAME] ** You are charmed!
+[GAME] -- Your chalice of blood shatters, unable to withstand its own power!
+[GAME] ** You are charmed!
+[GAME] ** You are charmed!
+[GAME] ++ Your Talisman is fully charged!
+[GAME] ** You prick yourself, and your life essence drains into the chalice.
+[GAME] There isn't enough blood in the chalice. (41%)
+[GAME] ++ The chalice is brimming with your blood!
+[GAME] ++ Your chalice of blood begins to rampage!
+[GAME] ** Your chalice of blood cools inside the gold. It cannot be used for 40 turns.
+[GAME] ** You are charmed!
+[GAME] ++ Your chalice of blood has cooled and can be used again.
+[GAME] ** You are charmed!
+[GAME] ** You must target an enemy that is adjacent to you.
+[GAME] ++ Your liquid gold begins to rampage!
+[GAME] @@ Badge endorsed: Novice Score Chaser.
+[GAME] -- Dwarf monk killed you...
+AP 판 3 COLLECTOR 어나더 도전 288
+[GAME] @@ You descend to floor 1 of the dungeon.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Novice Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Adept Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Expert Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Master Adventurer.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge endorsed: Grandmaster Adventurer.
+[GAME] ++ The mask disintegrates as its power flows into you!
+[GAME] ++ The crown glows brightly and then disintegrates as your armor transforms!
+[GAME] @@ You return to floor 3 of the dungeon.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] ++ The gold covers your master thieves' armband!
+[GAME] ** That enemy has nothing to steal.
+[GAME] ** That enemy has nothing to steal.
+[GAME] ++ Your armband is fully charged!
+[GAME] @@ Badge endorsed: Novice Monster Hunter.
+[GAME] The scattered grains stop in midair, and time stops with them.
+[GAME] The world seems to shift around you in an instant.
+[GAME] ++ Your horn of plenty begins to rampage!
+[GAME] Everything around you suddenly freezes.
+[GAME] ** Your horn of plenty cools inside the gold. It cannot be used for 16 turns.
+[GAME] ++ Your horn of plenty has cooled and can be used again.
+[GAME] That won't do anything.
+[GAME] ++ Your ethereal chains begins to rampage!
+[GAME] ++ Your cloak grows stronger!
+[GAME] -- Your ethereal chains shatters, unable to withstand its own power!
+[GAME] ** The thief stole infernal brew from you!
+[GAME] ** You can only dismantle an adjacent trap, plant, barricade, statue or bookshelf.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] ++ Your timekeeper's hourglass begins to rampage!
+[GAME] ** You can only dismantle an adjacent trap, plant, barricade, statue or bookshelf.
+[GAME] -- The thief gets away with your infernal brew!
+[GAME] -- Your timekeeper's hourglass shatters, unable to withstand its own power!
+[GAME] You remove the gilding from your talisman of foresight.
+[GAME] The liquid gold returns to your hand.
+[GAME] ++ Your talisman of foresight begins to rampage!
+[GAME] -- Your talisman of foresight shatters, unable to withstand its own power!
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] ** You are charmed!
+[GAME] ++ Your alchemist's toolkit begins to rampage!
+[GAME] ** You are charmed!
+[GAME] ** Your alchemist's toolkit cools inside the gold. It cannot be used for 16 turns.
+[GAME] ** You are paralysed!
+[GAME] ** You are charmed!
+[GAME] ++ Your alchemist's toolkit has cooled and can be used again.
+[GAME] ** You are charmed!
+[GAME] You remove the gilding from your ethereal chains.
+[GAME] The liquid gold returns to your hand.
+[GAME] ** You are charmed!
+[GAME] That won't do anything.
+[GAME] ++ Your cloak of shadows begins to rampage!
+[GAME] That won't do anything.
+[GAME] @@ You return to floor 3 of the dungeon.
+[GAME] ** You have unspent talent points!
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] That won't do anything.
+[GAME] -- Your cloak of shadows shatters, unable to withstand its own power!
+[GAME] The ember has found an item!
+[GAME] ++ Your unstable spellbook begins to rampage!
+[GAME] ** The thief stole elastic force cube from you!
+[GAME] ** The thief stole pain relief patch from you!
+[GAME] -- Your unstable spellbook shatters, unable to withstand its own power!
+[GAME] -- The thief gets away with your pain relief patch!
+[GAME] -- The thief gets away with your elastic force cube!
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] ++ The gold covers your alchemist's toolkit!
+[GAME] ++ Your alchemist's toolkit begins to rampage!
+[GAME] @@ You return to floor 3 of the dungeon.
+[GAME] ** You have unspent talent points!
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] ** The thief stole wand of disintegration from you!
+[GAME] ** Your alchemist's toolkit cools inside the gold. It cannot be used for 40 turns.
+[GAME] ++ Your alchemist's toolkit has cooled and can be used again.
+[GAME] ++ Your alchemist's toolkit begins to rampage!
+[GAME] ** You are charmed!
+[GAME] ** You are charmed by that enemy and can't attack them.
+[GAME] ** You prick yourself, and your life essence drains into the chalice.
+[GAME] ++ The chalice is brimming with your blood!
+[GAME] ** You are charmed!
+[GAME] ** You are charmed by that enemy and can't attack them.
+[GAME] ** You are charmed by that enemy and can't attack them.
+[GAME] -- Your alchemist's toolkit shatters, unable to withstand its own power!
+[GAME] ** You are melting!
+[GAME] ** You are charmed!
+[GAME] @@ Badge endorsed: Adept Monster Hunter.
+[GAME] ** You are charmed!
+[GAME] ** There is no enemy worth swallowing there.
+[GAME] There is nothing to grab there.
+[GAME] ** You are charmed by that enemy and can't attack them.
+[GAME] ++ Your ethereal chains begins to rampage!
+[GAME] ** You are charmed!
+[GAME] ** You are charmed by that enemy and can't attack them.
+[GAME] ** It is still too lively. It must be at 38% health or less to be swallowed.
+[GAME] ** You are charmed by that enemy and can't attack them.
+[GAME] ** There is no enemy worth swallowing there.
+[GAME] ** You are charmed by that enemy and can't attack them.
+[GAME] @@ You return to floor 3 of the dungeon.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] -- Your ethereal chains shatters, unable to withstand its own power!
+[GAME] ** You are charmed!
+[GAME] ** You must target an enemy that is adjacent to you.
+[GAME] ** You must target an enemy that is adjacent to you.
+[GAME] ++ Your skeleton key begins to rampage!
+[GAME] ** You are charmed!
+[GAME] @@ You return to floor 3 of the dungeon.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] ** You must target an enemy that is adjacent to you.
+[GAME] ** Your skeleton key cools inside the gold. It cannot be used for 18 turns.
+[GAME] ++ Your skeleton key has cooled and can be used again.
+[GAME] ** You are charmed!
+[GAME] ++ Your cloak grows stronger!
+[GAME] ** You are charmed!
+[GAME] ** The thief stole pain relief patch from you!
+[GAME] ++ Your cloak of shadows begins to rampage!
+[GAME] You remove the gilding from your unstable spellbook.
+[GAME] The liquid gold returns to your hand.
+[GAME] ** You are paralysed!
+[GAME] -- Your cloak of shadows shatters, unable to withstand its own power!
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] ** You are charmed!
+[GAME] ** The thief stole liquid metal from you!
+[GAME] You remove the gilding from your master thieves' armband.
+[GAME] The liquid gold returns to your hand.
+[GAME] ++ Your skeleton key begins to rampage!
+[GAME] -- The thief gets away with your liquid metal!
+[GAME] -- Your skeleton key shatters, unable to withstand its own power!
+[GAME] ++ Your dried rose begins to rampage!
+[GAME] ++ Your skeleton key grows stronger!
+[GAME] You hear something die in the distance.
+[GAME] You hear something die in the distance.
+[GAME] -- Your dried rose shatters, unable to withstand its own power!
+[GAME] The scroll emits a brilliant flash of red light and the monsters flee!
+[GAME] ++ Your dried rose begins to rampage!
+[GAME] ** The thief stole liquid metal from you!
+[GAME] You remove the gilding from your unstable spellbook.
+[GAME] The liquid gold returns to your hand.
+[GAME] ** You are charmed!
+[GAME] ** You are charmed by that enemy and can't attack them.
+[GAME] ** You are charmed!
+[GAME] -- Your dried rose shatters, unable to withstand its own power!
+[GAME] -- The thief gets away with your liquid metal!
+[GAME] Everything around you suddenly freezes.
+[GAME] You deactivate the time freeze.
+[GAME] ++ Your cloak of shadows begins to rampage!
+[GAME] Everything around you suddenly freezes.
+[GAME] ** You are paralysed!
+[GAME] ** Your cloak of shadows cools inside the gold. It cannot be used for 12 turns.
+[GAME] ++ Your cloak of shadows has cooled and can be used again.
+[GAME] ++ Your Talisman is fully charged!
+[GAME] ++ Your Talisman is fully charged!
+[GAME] ++ Your cloak of shadows begins to rampage!
+[GAME] ++ Your Talisman is fully charged!
+[GAME] -- Your cloak of shadows shatters, unable to withstand its own power!
+[GAME] @@ You return to floor 3 of the dungeon.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] ** That enemy has nothing to steal.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] ++ Your alchemist's toolkit begins to rampage!
+[GAME] ++ Your armband is fully charged!
+[GAME] ** That enemy has nothing to steal.
+[GAME] ** That enemy has nothing to steal.
+[GAME] ++ Your armband is fully charged!
+[GAME] ** Your alchemist's toolkit cools inside the gold. It cannot be used for 16 turns.
+[GAME] ** You are paralysed!
+[GAME] ++ Your alchemist's toolkit has cooled and can be used again.
+[GAME] You remove the gilding from your dried rose.
+[GAME] The liquid gold returns to your hand.
+[GAME] ++ Your horn of plenty begins to rampage!
+[GAME] ** You are paralysed!
+[GAME] -- Your horn of plenty shatters, unable to withstand its own power!
+[GAME] @@ You return to floor 3 of the dungeon.
+[GAME] ** You have unspent talent points!
+[GAME] ** The smell of vegetation is thick in the air.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] @@ Badge unlocked: Expert Monster Hunter (Defeat 100 enemies in one game).
+[GAME] The ember has found the stairs!
+[GAME] ++ Your skeleton key begins to rampage!
+[GAME] You remove the gilding from your guide's lantern.
+[GAME] The liquid gold returns to your hand.
+[GAME] -- Your skeleton key shatters, unable to withstand its own power!
+[GAME] @@ You return to floor 3 of the dungeon.
+[GAME] ** The smell of vegetation is thick in the air.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] ++ Your skeleton key begins to rampage!
+[GAME] @@ You return to floor 4 of the dungeon.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] -- Your skeleton key shatters, unable to withstand its own power!
+[GAME] ++ Your ethereal chains begins to rampage!
+[GAME] ** Your ethereal chains cools inside the gold. It cannot be used for 40 turns.
+[GAME] @@ You return to floor 4 of the dungeon.
+[GAME] ** You have unspent talent points!
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] ++ Your ethereal chains has cooled and can be used again.
+[GAME] ** You can only dismantle an adjacent trap, plant, barricade, statue or bookshelf.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] ++ Your demonic contract begins to rampage!
+[GAME] @@ You return to floor 4 of the dungeon.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] ** You are paralysed!
+[GAME] You remove the gilding from your alchemist's toolkit.
+[GAME] The liquid gold returns to your hand.
+[GAME] You defeated gnoll scout.
+[GAME] -- Your demonic contract shatters, unable to withstand its own power!
+[GAME] ** That enemy has nothing to steal.
+[GAME] ** You must target an enemy that is adjacent to you.
+[GAME] ++ Your horn of plenty begins to rampage!
+[GAME] ** That enemy has nothing to steal.
+[GAME] ** Your horn of plenty cools inside the gold. It cannot be used for 16 turns.
+[GAME] ++ Your horn of plenty has cooled and can be used again.
+[GAME] @@ Badge unlocked: Adept Researcher (Fill in 80 catalog entries in your journal).
+[GAME] @@ You return to floor 1 of the dungeon.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] Your item has been identified: elastic force cube x2.
+[GAME] ** You are charmed!
+[GAME] @@ You return to floor 1 of the dungeon.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] ** You are charmed!
+[GAME] ** You are charmed!
+[GAME] ++ Your master thieves' armband begins to rampage!
+[GAME] ** You are charmed!
+[GAME] ** You are charmed!
+[GAME] The scroll utters a soothing melody. You feel very sleepy.
+[GAME] ** The pain helps you resist the urge to sleep.
+[GAME] ** You are charmed!
+[GAME] -- Your master thieves' armband shatters, unable to withstand its own power!
+[GAME] The ember has found the stairs!
+[GAME] ++ Your liquid gold begins to rampage!
+[GAME] @@ You return to floor 1 of the dungeon.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] ** Your liquid gold cools inside the gold. It cannot be used for 16 turns.
+[GAME] ++ Your liquid gold has cooled and can be used again.
+[GAME] You remove the gilding from your horn of plenty.
+[GAME] The liquid gold returns to your hand.
+[GAME] There isn't enough blood in the chalice. (58%)
+[GAME] ++ Your horn of plenty begins to rampage!
+[GAME] ++ The chalice is brimming with your blood!
+[GAME] ** That enemy has no blood to put on the scales.
+[GAME] -- Your horn of plenty shatters, unable to withstand its own power!
+[GAME] ++ Your unstable spellbook begins to rampage!
+[GAME] ** You are charmed!
+[GAME] ** You are paralysed!
+[GAME] ** You are charmed!
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] -- Your unstable spellbook shatters, unable to withstand its own power!
+[GAME] There isn't enough blood in the chalice. (13%)
+[GAME] ** The thief stole liquid metal from you!
+[GAME] ++ Your liquid gold begins to rampage!
+[GAME] ++ The chalice is brimming with your blood!
+[GAME] ** Your liquid gold cools inside the gold. It cannot be used for 16 turns.
+[GAME] -- The thief gets away with your liquid metal!
+[GAME] ++ Your liquid gold has cooled and can be used again.
+[GAME] ** You are charmed!
+[GAME] That won't do anything.
+[GAME] ** You must target an enemy that is adjacent to you.
+[GAME] ++ Your ethereal chains begins to rampage!
+[GAME] ** You are charmed!
+[GAME] ** You must target an enemy that is adjacent to you.
+[GAME] ** You are paralysed!
+[GAME] ** The thief stole liquid metal from you!
+[GAME] You remove the gilding from your master thieves' armband.
+[GAME] The liquid gold returns to your hand.
+[GAME] ** You are charmed!
+[GAME] ** You are charmed by that enemy and can't attack them.
+[GAME] You picked up: gold.
+[GAME] -- Your ethereal chains shatters, unable to withstand its own power!
+[GAME] -- The thief gets away with your liquid metal!
+[GAME] ** The thief stole throwing knife from you!
+[GAME] There isn't enough blood in the chalice. (20%)
+[GAME] There isn't enough blood in the chalice. (20%)
+[GAME] ** You are charmed!
+[GAME] ++ Your ethereal chains begins to rampage!
+[GAME] @@ You return to floor 1 of the dungeon.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] @@ You return to floor 1 of the dungeon.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] There isn't enough blood in the chalice. (80%)
+[GAME] ++ The chalice is brimming with your blood!
+[GAME] -- Your ethereal chains shatters, unable to withstand its own power!
+[GAME] -- The thief gets away with your throwing knife!
+[GAME] ** You prick yourself, and your life essence drains into the chalice.
+[GAME] You remove the gilding from your sandals of nature.
+[GAME] The liquid gold returns to your hand.
+[GAME] ** The thief stole throwing knife from you!
+[GAME] ++ The chalice is brimming with your blood!
+[GAME] ++ Your sandals of nature begins to rampage!
+[GAME] ** That enemy has no blood to put on the scales.
+[GAME] -- The thief gets away with your throwing knife!
+[GAME] -- Your sandals of nature shatters, unable to withstand its own power!
+[GAME] ++ The gold covers your unstable spellbook!
+[GAME] ++ Your unstable spellbook begins to rampage!
+[GAME] @@ You return to floor 1 of the dungeon.
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+[GAME] ** Your unstable spellbook cools inside the gold. It cannot be used for 16 turns.
+[GAME] ++ Your unstable spellbook has cooled and can be used again.
+[GAME] There is nothing to grab there.
+[GAME] You remove the gilding from your guide's lantern.
+[GAME] The liquid gold returns to your hand.
+[GAME] ++ Your guide's lantern begins to rampage!
+[GAME] ** The thief stole throwing knife from you!
+[GAME] You defeated gnoll scout.
+[GAME] -- Your guide's lantern shatters, unable to withstand its own power!
+[GAME] ++ Your skeleton key begins to rampage!
+[GAME] -- Your skeleton key shatters, unable to withstand its own power!
+[GAME] You eat from the horn.
+[GAME] ++ Your horn is full of food!
+[GAME] ++ Your skeleton key begins to rampage!
+[GAME] You eat from the horn.
+[GAME] ++ Your horn is full of food!
+[GAME] -- Your skeleton key shatters, unable to withstand its own power!
+[GAME] ** It is still too lively. It must be at 25% health or less to be swallowed.
+[GAME] ++ Your cloak grows stronger!
+[GAME] ++ Your cloak of shadows begins to rampage!
+[GAME] You eat from the horn.
+[GAME] -- Your cloak of shadows shatters, unable to withstand its own power!
+[GAME] ++ Your horn is full of food!
+[GAME] ++ Your guidebook has advice for you! Tap the flashing journal button on the top-right to read it.
+AP 짝 57/85
+AP END 시간 판 3 동작 1214 저장 6 한 일 {갑옷 RelicOverload=2, 갑옷 RelicUnleash=1, 개방=29, 꺼진 뒤 이어 하기=1, 꺼진 뒤 이어 하기 바쁜 중=13, 마법 면역=10, 솥=8, 식음=18, 쓰기 AlchemistsToolkit.BREW=8, 쓰기 AlchemistsToolkit.DISMANTLE=5, 쓰기 AlchemistsToolkit.ENERGIZE=1, 쓰기 AlchemistsToolkit.UNGILD=1, 쓰기 ChaliceOfBlood.PRICK=5, 쓰기 ChaliceOfBlood.SCALES=9, 쓰기 CloakOfShadows.STEALTH=15, 쓰기 CloakOfShadows.UNGILD=1, 쓰기 DriedRose.UNGILD=2, 쓰기 EtherealChains.CAST=14, 쓰기 EtherealChains.UNGILD=3, 쓰기 GuidingLantern.LIGHT=7, 쓰기 GuidingLantern.SNUFF=3, 쓰기 GuidingLantern.UNGILD=2, 쓰기 HornOfPlenty.EAT=2, 쓰기 HornOfPlenty.SNACK=2, 쓰기 HornOfPlenty.STORE=1, 쓰기 HornOfPlenty.SWALLOW=4, 쓰기 HornOfPlenty.UNGILD=2, 쓰기 LiquidGold.GILD=7, 쓰기 LiquidGold.POUR=6, 쓰기 MasterThievesArmband.STEAL=17, 쓰기 MasterThievesArmband.UNGILD=2, 쓰기 SandalsOfNature.UNGILD=1, 쓰기 SkeletonKey.INSERT=8, 쓰기 TalismanOfForesight.SCRY=9, 쓰기 TalismanOfForesight.UNGILD=1, 쓰기 TimekeepersHourglass.ACTIVATE=7, 쓰기 UnstableSpellbook.ADD=3, 쓰기 UnstableSpellbook.READ=9, 쓰기 UnstableSpellbook.UNGILD=2, 유물 짝=60, 이동=6, 이어 하기=6, 작게 맞춘 창 AlchemyScene$6$1 세로 2.75/3=9, 저장=6, 전직 CHANNELER=1, 전직 CURATOR=2, 죽음=2, 창 AlchemistsToolkit$2=1, 창 AlchemyScene$2$1=26, 창 AlchemyScene$6$1=69, 창 ChaliceOfBlood$3=5, 창 LiquidGold$1=5, 창 TimekeepersHourglass$1=6, 창 UnstableSpellbook$2=6, 창 WndBag=215, 창 WndEnergizeItem=5, 창 WndEnergizeItem$1$1=1, 창 WndInfoItem=46, 칸 고름=2, 파괴=38, 폭주 ARMBAND=1, 폭주 CHAINS=6, 폭주 CHALICE=3, 폭주 CLOAK=6, 폭주 CONTRACT=4, 폭주 GOLD=4, 폭주 HORN=6, 폭주 HOURGLASS=3, 폭주 KEY=7, 폭주 LANTERN=1, 폭주 ROSE=5, 폭주 SANDALS=1, 폭주 SPELLBOOK=3, 폭주 TALISMAN=2, 폭주 TOOLKIT=5, 홈 버튼=19, 홈 버튼 바쁜 중=44, 화면 돌리기 바쁜 중=3}
+AP FUZZ relics:1/8 씨앗 2467071130 6.0분
+[Controllers] added manager for application, 1 managers active
+AP 이름 없는 아이템(건너뜀) HolyLance$HolyLanceVFX
+AP 이름 없는 아이템(건너뜀) GnollGeomancer$Boulder
+AP 그림 없는 몹(건너뜀) DirectableAlly
+AP 이름 없는 아이템(건너뜀) WandOfRegrowth$Dewcatcher$Seed
+AP 이름 없는 아이템(건너뜀) WandOfRegrowth$Seedpod$Seed
+AP 종류 아이템 679 몹 332 버프 457
+[GAME] @@ You return to floor 1 of the dungeon.
+[GAME] ** You have unspent talent points!
+AP 모드 아이템 384 원작 295
+AP 짝 675 가운데 85, 55부터
+[GAME] ** It is still too lively. It must be at 38% health or less to be swallowed.
+[GAME] ++ Your skeleton key begins to rampage!
+[GAME] ** You are paralysed!
+[GAME] ** You are charmed!
+[GAME] ** There is no enemy worth swallowing there.
+[GAME] ** You are charmed!
+[GAME] -- Your skeleton key shatters, unable to withstand its own power!
+[GAME] ** You are charmed!
+[GAME] @@ You return to floor 1 of the dungeon.
+[GAME] ** You have unspent talent points!
+[GAME] ++ Your cloak of shadows begins to rampage!
+[GAME] The horn consumes your food offering.
+[GAME] -- Your cloak of shadows shatters, unable to withstand its own power!
+[GAME] ++ Your cloak of shadows begins to rampage!
+[GAME] You remove the gilding from your alchemist's toolkit.
+[GAME] The liquid gold returns to your hand.
+[GAME] ** You can only dismantle an adjacent trap, plant, barricade, statue or bookshelf.
+[GAME] -- Your cloak of shadows shatters, unable to withstand its own power!
+[GAME] ** The thief stole elastic force cube from you!
+[GAME] ++ Your Talisman is fully charged!
+[GAME] ++ Your rose is fully charged!
+[GAME] ++ Your Talisman is fully charged!
+[GAME] ++ Your talisman of foresight begins to rampage!
+[GAME] You remove the gilding from your dried rose.
+[GAME] The liquid gold returns to your hand.
+[GAME] -- Your talisman of foresight shatters, unable to withstand its own power!
+[GAME] ** There is no enemy worth swallowing there.
+[GAME] ++ Your guide's lantern begins to rampage!
+[GAME] You eat from the horn.
+[GAME] ++ Your horn is full of food!
+[GAME] ** There is no enemy worth swallowing there.
+[GAME] -- Your guide's lantern shatters, unable to withstand its own power!
+[GAME] There isn't enough blood in the chalice. (53%)
+[GAME] ** You can only dismantle an adjacent trap, plant, barricade, statue or bookshelf.
+[GAME] ++ Your chalice of blood begins to rampage!
+[GAME] ** You can only dismantle an adjacent trap, plant, barricade, statue or bookshelf.
+[GAME] -- Your chalice of blood shatters, unable to withstand its own power!
+[GAME] You remove the gilding from your skeleton key.
+[GAME] The liquid gold returns to your hand.
+[GAME] ++ Your skeleton key begins to rampage!
+[GAME] ** You are charmed!
+[GAME] ** The thief stole liquid metal from you!
+[GAME] ** You are paralysed!
+[GAME] ** You are charmed!
+[GAME] -- Your skeleton key shatters, unable to withstand its own power!
+[GAME] -- The thief gets away with your liquid metal!
+[GAME] ** You are charmed!
+[GAME] ** You are charmed!
+[GAME] ** You are charmed!
+[GAME] ** The thief stole elastic force cube from you!
+[GAME] The horn consumes your food offering.
+[GAME] ** You are charmed!
+[GAME] ** You are charmed by that enemy and can't attack them.
+[GAME] ++ Your timekeeper's hourglass begins to rampage!
+[GAME] ** There is no enemy worth swallowing there.
+[GAME] @@ You return to floor 1 of the dungeon.
+[GAME] ** Your timekeeper's hourglass cools inside the gold. It cannot be used for 12 turns.
+[GAME] ++ Your timekeeper's hourglass has cooled and can be used again.
+[GAME] ** You can only dismantle an adjacent trap, plant, barricade, statue or bookshelf.
+[GAME] ++ Your cloak of shadows begins to rampage!
+[GAME] ** You can only dismantle an adjacent trap, plant, barricade, statue or bookshelf.
+[GAME] @@ You return to floor 1 of the dungeon.
+[GAME] ** You can only dismantle an adjacent trap, plant, barricade, statue or bookshelf.
+[GAME] -- Your cloak of shadows shatters, unable to withstand its own power!
+[GAME] ** The thief stole liquid metal from you!
+[GAME] ++ The gold covers your demonic contract!
+[GAME] ++ Your demonic contract begins to rampage!
+[GAME] @@ You return to floor 3 of the dungeon.
+[GAME] ** The smell of vegetation is thick in the air.
+[GAME] @@ You return to floor 3 of the dungeon.
+[GAME] ** The smell of vegetation is thick in the air.
+[GAME] ** Your demonic contract cools inside the gold. It cannot be used for 16 turns.
+[GAME] ++ Your demonic contract has cooled and can be used again.
+[GAME] That won't do anything.
+[GAME] That won't do anything.
+[GAME] ++ The chalice is brimming with your blood!
+[GAME] ++ Your chalice of blood begins to rampage!
+[GAME] There is nothing to grab there.
+[GAME] -- Your chalice of blood shatters, unable to withstand its own power!
+[GAME] ** You are charmed!
+[GAME] ++ Your skeleton key begins to rampage!
+[GAME] ** You are charmed!
+[GAME] ** You are charmed!
+[GAME] ** You are paralysed!
+[GAME] ** You are charmed!
+[GAME] ** You are charmed by that enemy and can't attack them.
+[GAME] ** You are charmed!
+[GAME] ** Your skeleton key cools inside the gold. It cannot be used for 18 turns.
+[GAME] ** You are charmed!
+[GAME] ** You are charmed!
+[GAME] ++ Your skeleton key has cooled and can be used again.
+[GAME] ** You are charmed!
+[GAME] @@ Badge unlocked: Master Monster Hunter (Defeat 250 enemies in one game).
+[GAME] ++ The gold covers your timekeeper's hourglass!
+[GAME] You remove the gilding from your timekeeper's hourglass.
+[GAME] The liquid gold returns to your hand.
+[GAME] ++ The gold covers your timekeeper's hourglass!
+[GAME] You remove the gilding from your skeleton key.
+[GAME] The liquid gold returns to your hand.
+[GAME] ** You are charmed!
+[GAME] ++ Your skeleton key begins to rampage!
+[GAME] ** You are charmed!
+[GAME] ** You are charmed!
+[GAME] ** You are charmed!
+[GAME] -- Your skeleton key shatters, unable to withstand its own power!
+[GAME] ** You are charmed!
+[GAME] ** The thief stole liquid metal from you!
+[GAME] ** That enemy has nothing to steal.
+[GAME] ** That enemy has nothing to steal.
+[GAME] ++ Your sandals of nature begins to rampage!
+[GAME] ** That enemy has nothing to steal.
+[GAME] ++ Your armband is fully charged!
+[GAME] -- Your sandals of nature shatters, unable to withstand its own power!
+[GAME] -- The thief gets away with your liquid metal!
+[GAME] You eat from the horn.
+[GAME] ++ Your horn is full of food!
+[GAME] ++ Your horn of plenty begins to rampage!
+[GAME] ** The thief stole liquid metal from you!
+[GAME] ** Your horn of plenty cools inside the gold. It cannot be used for 16 turns.
+[GAME] ++ Your horn of plenty has cooled and can be used again.
+[GAME] You need to be standing on grass or a plant.
+[GAME] You need to be standing on grass or a plant.
+[GAME] ++ Your greaves of nature begins to rampage!
+[GAME] ** You are charmed!
+[GAME] ** The thief stole liquid metal from you!
+[GAME] ** You are charmed!
+[GAME] ** Your greaves of nature cools inside the gold. It cannot be used for 20 turns.
+[GAME] ++ Your greaves of nature has cooled and can be used again.
+[GAME] There is nothing to grab there.
+[GAME] ** The thief stole liquid metal from you!
+[GAME] ++ Your ethereal chains begins to rampage!
+[GAME] You remove the gilding from your skeleton key.
+[GAME] The liquid gold returns to your hand.
+[GAME] ** You are paralysed!
+[GAME] -- The thief gets away with your liquid metal!
+[GAME] -- Your ethereal chains shatters, unable to withstand its own power!
+[GAME] ** You can only dismantle an adjacent trap, plant, barricade, statue or bookshelf.
+[GAME] ++ Your horn of plenty begins to rampage!
+[GAME] -- Your horn of plenty shatters, unable to withstand its own power!
+[GAME] ** You are charmed!
+[GAME] ++ Your unstable spellbook begins to rampage!
+[GAME] ** You are paralysed!
+[GAME] ** You are charmed!
+[GAME] -- Your unstable spellbook shatters, unable to withstand its own power!
+[GAME] ** You are charmed!
+[GAME] You remove the gilding from your demonic contract.
+[GAME] The liquid gold returns to your hand.
+[GAME] A surge of energy courses through your body, invigorating your wands!
+[GAME] ** The thief stole liquid metal from you!
+[GAME] ++ Your unstable spellbook begins to rampage!
+[GAME] -- The thief gets away with your liquid metal!
+[GAME] -- Your unstable spellbook shatters, unable to withstand its own power!
+[GAME] ** The thief stole telekinetic grab from you!
+[GAME] ** You must target an enemy that is adjacent to you.
+[GAME] ** That enemy has nothing to steal.
+[GAME] ** You are charmed!
+[GAME] ++ Your armband is fully charged!
+[GAME] @@ You return to floor 3 of the dungeon.
+[GAME] ** The smell of vegetation is thick in the air.
+[GAME] ++ Your horn of plenty begins to rampage!
+[GAME] ** You are charmed!
+[GAME] ** You are charmed by that enemy and can't attack them.
+[GAME] ** You must target an enemy that is adjacent to you.
+[GAME] ** You are charmed by that enemy and can't attack them.
+[GAME] ** You must target an enemy that is adjacent to you.
+[GAME] ** You are charmed by that enemy and can't attack them.
+[GAME] ** You are charmed!
+[GAME] ** You are charmed!
+[GAME] -- The thief gets away with your telekinetic grab!
+[GAME] -- Your horn of plenty shatters, unable to withstand its own power!
+[GAME] ** You are charmed!
+[GAME] Everything around you suddenly freezes.
+[GAME] ++ Your chalice of blood begins to rampage!
+[GAME] ** You are charmed!
+[GAME] The world seems to shift around you in an instant.
+[GAME] -- Your chalice of blood shatters, unable to withstand its own power!
+[GAME] ** You are charmed!
+[GAME] ** You are charmed!
+[GAME] ** You are charmed!
+[GAME] ** You are charmed by that enemy and can't attack them.
+[GAME] ++ Your demonic contract begins to rampage!
+[GAME] ** You are paralysed!
+[GAME] ** You are charmed!
+[GAME] ** You are charmed!
+[GAME] -- Your demonic contract shatters, unable to withstand its own power!
+[GAME] ** You are charmed!
+[GAME] @@ You return to floor 4 of the dungeon.
+[GAME] ** The ground seems especially treacherous here.
+[GAME] ++ Your alchemist's toolkit begins to rampage!
+[GAME] You remove the gilding from your talisman of foresight.
+[GAME] The liquid gold returns to your hand.
+[GAME] ** You are charmed!
+[GAME] ++ Your Talisman is fully charged!
+[GAME] -- Your alchemist's toolkit shatters, unable to withstand its own power!
+[GAME] ** You are melting!
+[GAME] ** You are melting!
+[GAME] ** There's nothing to lock or unlock there.
+[GAME] ** You are charmed!
+[GAME] ++ Your unstable spellbook begins to rampage!
+[GAME] ** There's nothing to lock or unlock there.
+[GAME] @@ You return to floor 3 of the dungeon.
+[GAME] -- Your unstable spellbook shatters, unable to withstand its own power!
+[GAME] ** The thief stole liquid metal from you!
+[GAME] That won't do anything.
+[GAME] The ember has found the stairs!
+[GAME] ++ Your ethereal chains begins to rampage!
+[GAME] ** Your ethereal chains cools inside the gold. It cannot be used for 40 turns.
+[GAME] ++ Your ethereal chains has cooled and can be used again.
+[GAME] ++ The gold covers your sandals of nature!
+[GAME] ** You are charmed!
+[GAME] ** You are charmed!
+[GAME] ** The thief stole liquid metal from you!
+[GAME] ** You are charmed!
+[GAME] ** You are charmed!
+[GAME] ++ Your horn of plenty begins to rampage!
+[GAME] ** You are charmed!
+[GAME] You need to be standing on grass or a plant.
+[GAME] ** You are paralysed!
+[GAME] ** You are charmed!
+[GAME] You need to be standing on grass or a plant.
+[GAME] ** You are charmed!
+[GAME] ** You are charmed!
+[GAME] -- Your horn of plenty shatters, unable to withstand its own power!
+[GAME] You remove the gilding from your ethereal chains.
+[GAME] The liquid gold returns to your hand.
+[GAME] ++ Your talisman of foresight begins to rampage!
+[GAME] That won't do anything.
+[GAME] -- Your talisman of foresight shatters, unable to withstand its own power!
+[GAME] @@ You return to floor 3 of the dungeon.
+[GAME] ** You have unspent talent points!
+AP 짝 한 바퀴 85
+[GAME] You need to be standing on grass or a plant.
+[GAME] ** You are charmed!
+[GAME] ++ Your dried rose begins to rampage!
+[GAME] @@ You return to floor 3 of the dungeon.
+[GAME] ** You have unspent talent points!
+[GAME] @@ You return to floor 3 of the dungeon.
+[GAME] ** You have unspent talent points!
+[GAME] ** Your dried rose cools inside the gold. It cannot be used for 45 turns.
+[GAME] ++ Your dried rose has cooled and can be used again.
+[GAME] ++ Your demonic contract begins to rampage!
+[GAME] ** The thief stole liquid metal from you!
+[GAME] ++ Your cloak grows stronger!
+[GAME] You hear something die in the distance.
+[GAME] ** The ripper demon prepares to leap!
+[GAME] -- Your demonic contract shatters, unable to withstand its own power!
+[GAME] You remove the gilding from your ethereal chains.
+[GAME] The liquid gold returns to your hand.
+[GAME] That won't do anything.
+[GAME] ** The thief stole liquid metal from you!
+[GAME] ++ Your dried rose begins to rampage!
+[GAME] That won't do anything.
+[GAME] That won't do anything.
+[GAME] -- The thief gets away with your liquid metal!
+[GAME] -- Your dried rose shatters, unable to withstand its own power!
+[GAME] ** You must target an enemy that is adjacent to you.
+[GAME] ** You must target an enemy that is adjacent to you.
+[GAME] ++ Your chalice of blood begins to rampage!
+[GAME] ** You are paralysed!
+[GAME] ** That enemy has nothing to steal.
+[GAME] ** You are charmed!
+[GAME] ** Your chalice of blood cools inside the gold. It cannot be used for 16 turns.
+[GAME] ** You are charmed!
+[GAME] ++ Your chalice of blood has cooled and can be used again.
+[GAME] ++ Your armband is fully charged!
+[GAME] ** You are charmed!
+[GAME] ++ Your timekeeper's hourglass begins to rampage!
+[GAME] ** You are charmed!
+[GAME] ** Your timekeeper's hourglass cools inside the gold. It cannot be used for 12 turns.
+[GAME] ++ Your timekeeper's hourglass has cooled and can be used again.
+[GAME] That won't do anything.
+[GAME] That won't do anything.
+[GAME] ** You are charmed!
+[GAME] ++ Your cloak of shadows begins to rampage!
+[GAME] @@ You return to floor 3 of the dungeon.
+[GAME] ** You have unspent talent points!
+[GAME] That won't do anything.
+[GAME] ** You are charmed by that enemy and can't attack them.
+[GAME] ** Your cloak of shadows cools inside the gold. It cannot be used for 30 turns.
+[GAME] ++ Your cloak of shadows has cooled and can be used again.
+[GAME] ** You are charmed!
+[GAME] ++ Your talisman of foresight begins to rampage!
+[GAME] ** You are paralysed!
+[GAME] -- Your talisman of foresight shatters, unable to withstand its own power!
+[GAME] ++ Your timekeeper's hourglass begins to rampage!
+[GAME] @@ You return to floor 3 of the dungeon.
+[GAME] -- Your timekeeper's hourglass shatters, unable to withstand its own power!
+[GAME] ** The thief stole telekinetic grab from you!
+[GAME] ** You are charmed!
+[GAME] You eat from the horn.
+[GAME] ++ Your horn is full of food!
+[GAME] ++ Your horn of plenty begins to rampage!
+[GAME] @@ You return to floor 3 of the dungeon.
+[GAME] ** You have unspent talent points!
+[GAME] -- Your horn of plenty shatters, unable to withstand its own power!
+[GAME] ** You are charmed!
+[GAME] You remove the gilding from your guide's lantern.
+[GAME] The liquid gold returns to your hand.
+[GAME] ++ Your demonic contract begins to rampage!
+[GAME] ** You are charmed!
+[GAME] @@ You return to floor 3 of the dungeon.
+[GAME] ** You have unspent talent points!
+[GAME] ** The thief stole liquid metal from you!
+[GAME] ** You are charmed!
+[GAME] -- Your demonic contract shatters, unable to withstand its own power!
+[GAME] ** You are charmed!
+[GAME] ** You are charmed!
+[GAME] You are now aware of the level layout.
+[GAME] ++ Your alchemist's toolkit begins to rampage!
+[GAME] ** You are paralysed!
+[GAME] In a blink of an eye you were teleported to another location of the level.
+[GAME] -- Your alchemist's toolkit shatters, unable to withstand its own power!
+[GAME] ** You are paralysed!
+[GAME] ** You are charmed!
+[GAME] You remove the gilding from your ethereal chains.
+[GAME] The liquid gold returns to your hand.
+[GAME] ++ Your ethereal chains begins to rampage!
+[GAME] @@ You return to floor 3 of the dungeon.
+[GAME] ** You are charmed!
+[GAME] ** You are charmed!
+[GAME] -- Your ethereal chains shatters, unable to withstand its own power!
+[GAME] ** You are charmed!
+[GAME] ++ Your liquid gold begins to rampage!
+[GAME] ** The thief stole telekinetic grab from you!
+[GAME] ** You are charmed!
+[GAME] ** You are charmed!
+[GAME] -- The thief gets away with your telekinetic grab!
+[GAME] ** Your liquid gold cools inside the gold. It cannot be used for 16 turns.
+[GAME] ** You are charmed!
+[GAME] ++ Your liquid gold has cooled and can be used again.
+[GAME] ** You are charmed!
+[GAME] ++ Your demonic contract begins to rampage!
+[GAME] You defeated vampire bat.
+[GAME] -- Your demonic contract shatters, unable to withstand its own power!
+[GAME] ** You are charmed!
+[GAME] ++ Your Talisman is fully charged!
+[GAME] You eat from the horn.
+[GAME] ++ Your horn is full of food!
+[GAME] ++ Your horn of plenty begins to rampage!
+[GAME] ++ Your Talisman is fully charged!
+[GAME] ** Your horn of plenty cools inside the gold. It cannot be used for 16 turns.
+[GAME] ++ Your horn of plenty has cooled and can be used again.
+[GAME] You remove the gilding from your horn of plenty.
+[GAME] The liquid gold returns to your hand.
+[GAME] ** You are charmed!
+[GAME] ** You are charmed!
+[GAME] ++ Your dried rose begins to rampage!
+[GAME] ** You are charmed!
+[GAME] ** It is still too lively. It must be at 38% health or less to be swallowed.
+[GAME] -- Your dried rose shatters, unable to withstand its own power!
+[GAME] ** You are charmed!
+[GAME] ** You are charmed!
+[GAME] You remove the gilding from your skeleton key.
+[GAME] The liquid gold returns to your hand.
+[GAME] @@ You return to floor 3 of the dungeon.
+[GAME] ** You have unspent talent points!
+[GAME] ++ Your skeleton key begins to rampage!
+[GAME] -- Your skeleton key shatters, unable to withstand its own power!
+[GAME] ++ Your Talisman is fully charged!
+[GAME] ++ Your Talisman is fully charged!
+[GAME] ++ Your chalice of blood begins to rampage!
+[GAME] ++ Your Talisman is fully charged!
+[GAME] -- Your chalice of blood shatters, unable to withstand its own power!
+[GAME] You remove the gilding from your chalice of blood.
+[GAME] The liquid gold returns to your hand.
+[GAME] ** The thief stole liquid metal from you!
+[GAME] ++ Your chalice of blood begins to rampage!
+[GAME] ** You are paralysed!
+[GAME] ** The thief stole liquid metal from you!
+[GAME] -- The thief gets away with your liquid metal!
+[GAME] -- Your chalice of blood shatters, unable to withstand its own power!
+[GAME] ** You must target an enemy that is adjacent to you.
+[GAME] ** That enemy has nothing to steal.
+[GAME] ++ Your armband is fully charged!
+[GAME] ++ Your liquid gold begins to rampage!
+[GAME] ** You are charmed!
+[GAME] ** You are charmed!
+[GAME] ** You must target an enemy that is adjacent to you.
+[GAME] ** You are charmed!
+[GAME] ** Your liquid gold cools inside the gold. It cannot be used for 16 turns.
+[GAME] ** You are charmed!
+[GAME] ++ Your liquid gold has cooled and can be used again.
+[GAME] The world seems to shift around you in an instant.
+[GAME] Everything around you suddenly freezes.
+[GAME] ++ Your horn of plenty begins to rampage!
+[GAME] Everything around you suddenly freezes.
+[GAME] @@ You return to floor 3 of the dungeon.
+[GAME] You deactivate the time freeze.
+[GAME] ** Your horn of plenty cools inside the gold. It cannot be used for 16 turns.
+[GAME] ++ Your horn of plenty has cooled and can be used again.
+[GAME] ++ Your ethereal chains begins to rampage!
+[GAME] -- Your ethereal chains shatters, unable to withstand its own power!
+[GAME] ** You are charmed!
+[GAME] ** You can only dismantle an adjacent trap, plant, barricade, statue or bookshelf.
+[GAME] ++ Your timekeeper's hourglass begins to rampage!
+[GAME] ** You are charmed!
+[GAME] ** You are charmed!
+[GAME] ** You are charmed!
+[GAME] -- Your timekeeper's hourglass shatters, unable to withstand its own power!
+[GAME] ** You are charmed!
+[GAME] ++ Your cloak grows stronger!
+[GAME] ++ Your Talisman is fully charged!
+[GAME] ++ Your talisman of foresight begins to rampage!
+[GAME] ++ Your cloak grows stronger!
+[GAME] ++ The spear-wielding gnoll looks at you warily, but doesn't move to attack.
+[GAME] ** Your talisman of foresight cools inside the gold. It cannot be used for 20 turns.
+[GAME] ++ Your talisman of foresight has cooled and can be used again.
+[GAME] ** You can only dismantle an adjacent trap, plant, barricade, statue or bookshelf.
+[GAME] You remove the gilding from your alchemist's toolkit.
+[GAME] The liquid gold returns to your hand.
+[GAME] ++ Your alchemist's toolkit begins to rampage!
+[GAME] @@ You return to floor 3 of the dungeon.
+[GAME] ** You have unspent talent points!
+[GAME] -- Your alchemist's toolkit shatters, unable to withstand its own power!
+[GAME] @@ You return to floor 3 of the dungeon.
+[GAME] ** You have unspent talent points!
+[GAME] ** The thief stole liquid metal from you!
+[GAME] You remove the gilding from your ethereal chains.
+[GAME] The liquid gold returns to your hand.
+[GAME] ++ Your cloak of shadows begins to rampage!
+[GAME] -- The thief gets away with your liquid metal!
+[GAME] -- Your cloak of shadows shatters, unable to withstand its own power!
+[GAME] ** You are charmed!
+[GAME] ++ Your unstable spellbook begins to rampage!
+[GAME] -- Your unstable spellbook shatters, unable to withstand its own power!
+[GAME] ++ The gold covers your alchemist's toolkit!
+[GAME] You remove the gilding from your alchemist's toolkit.
+[GAME] The liquid gold returns to your hand.
+[GAME] ++ Your alchemist's toolkit begins to rampage!
+[GAME] -- Your alchemist's toolkit shatters, unable to withstand its own power!
+[GAME] ** You are paralysed!
+[GAME] ** You are melting!
+[GAME] ** You can only dismantle an adjacent trap, plant, barricade, statue or bookshelf.
+[GAME] ++ Your alchemist's toolkit begins to rampage!
+[GAME] ++ The chalice is brimming with your blood!
+[GAME] ** You prick yourself, and your life essence drains into the chalice.
+[GAME] -- Your alchemist's toolkit shatters, unable to withstand its own power!
+[GAME] That won't do anything.
+[GAME] You eat from the horn.
+[GAME] ++ Your horn is full of food!
+[GAME] ** You are charmed!
+[GAME] ++ Your ethereal chains begins to rampage!
+[GAME] ** You are charmed!
+[GAME] ** You are charmed!
+[GAME] ** You are charmed!
+[GAME] -- Your ethereal chains shatters, unable to withstand its own power!
+[GAME] ** You are charmed!
+[GAME] ** You are charmed!
+[GAME] ** You are charmed!
+[GAME] ** You are charmed!
+[GAME] ** You are charmed!
+[GAME] You hear something die in the distance.
+[GAME] ** The thief stole liquid metal from you!
+[GAME] ** That enemy has nothing to steal.
+[GAME] ++ Your skeleton key begins to rampage!
+[GAME] ** That enemy has nothing to steal.
+[GAME] ++ Your armband is fully charged!
+[GAME] ** Your skeleton key cools inside the gold. It cannot be used for 18 turns.
+[GAME] -- The thief gets away with your liquid metal!
+[GAME] ++ Your skeleton key has cooled and can be used again.
+[GAME] @@ You return to floor 3 of the dungeon.
+[GAME] ++ Your cloak of shadows begins to rampage!
+[GAME] You remove the gilding from your unstable spellbook.
+[GAME] The liquid gold returns to your hand.
+[GAME] -- Your cloak of shadows shatters, unable to withstand its own power!
+[GAME] You hear something die in the distance.
+[GAME] ++ Your skeleton key begins to rampage!
+[GAME] You remove the gilding from your master thieves' armband.
+[GAME] The liquid gold returns to your hand.
+[GAME] ** You must target an enemy that is adjacent to you.
+[GAME] -- Your skeleton key shatters, unable to withstand its own power!
+[GAME] ++ Your dried rose begins to rampage!
+[GAME] @@ You return to floor 3 of the dungeon.
+[GAME] ** You have unspent talent points!
+[GAME] -- Your dried rose shatters, unable to withstand its own power!
+[GAME] @@ You return to floor 3 of the dungeon.
+[GAME] ** You have unspent talent points!
+[GAME] @@ Badge unlocked: Grandmaster Monster Hunter (Defeat 500 enemies in one game).
+[GAME] In a blink of an eye you were teleported to another location of the level.
+[GAME] ++ Your dried rose begins to rampage!
+[GAME] @@ You return to floor 3 of the dungeon.
+[GAME] ** You have unspent talent points!
+AP 짝 119/85
+AP END 시간 판 1 동작 1368 저장 12 한 일 {개방=32, 꺼진 뒤 이어 하기=1, 꺼진 뒤 이어 하기 바쁜 중=7, 마법 면역=4, 솥=5, 식음=16, 쓰기 AlchemistsToolkit.BREW=5, 쓰기 AlchemistsToolkit.DISMANTLE=10, 쓰기 AlchemistsToolkit.ENERGIZE=2, 쓰기 AlchemistsToolkit.UNGILD=3, 쓰기 ChaliceOfBlood.PRICK=3, 쓰기 ChaliceOfBlood.SCALES=1, 쓰기 ChaliceOfBlood.UNGILD=1, 쓰기 CloakOfShadows.STEALTH=13, 쓰기 DemonContract.UNGILD=1, 쓰기 DriedRose.UNGILD=1, 쓰기 EtherealChains.CAST=14, 쓰기 EtherealChains.UNGILD=4, 쓰기 GuidingLantern.LIGHT=1, 쓰기 GuidingLantern.UNGILD=1, 쓰기 HornOfPlenty.EAT=5, 쓰기 HornOfPlenty.STORE=4, 쓰기 HornOfPlenty.SWALLOW=6, 쓰기 HornOfPlenty.UNGILD=1, 쓰기 LiquidGold.GILD=11, 쓰기 LiquidGold.POUR=4, 쓰기 MasterThievesArmband.STEAL=16, 쓰기 MasterThievesArmband.UNGILD=1, 쓰기 SandalsOfNature.FEED=4, 쓰기 SandalsOfNature.PATH=5, 쓰기 SkeletonKey.INSERT=12, 쓰기 SkeletonKey.UNGILD=4, 쓰기 TalismanOfForesight.SCRY=11, 쓰기 TalismanOfForesight.UNGILD=1, 쓰기 TimekeepersHourglass.ACTIVATE=6, 쓰기 TimekeepersHourglass.UNGILD=1, 쓰기 UnstableSpellbook.ADD=2, 쓰기 UnstableSpellbook.READ=6, 쓰기 UnstableSpellbook.UNGILD=1, 유물 짝=65, 이동=5, 이어 하기=11, 작게 맞춘 창 AlchemyScene$6$1 세로 2.75/3=44, 저장=11, 짝 한 바퀴=1, 창 AlchemistsToolkit$2=2, 창 AlchemyScene$2$1=7, 창 AlchemyScene$6$1=54, 창 ChaliceOfBlood$3=3, 창 LiquidGold$1=4, 창 TimekeepersHourglass$1=5, 창 UnstableSpellbook$2=4, 창 WndBag=200, 창 WndEnergizeItem=4, 창 WndInfoItem=42, 파괴=46, 폭주 CHAINS=5, 폭주 CHALICE=6, 폭주 CLOAK=6, 폭주 CONTRACT=5, 폭주 GOLD=2, 폭주 HORN=7, 폭주 HOURGLASS=4, 폭주 KEY=7, 폭주 LANTERN=1, 폭주 ROSE=5, 폭주 SANDALS=2, 폭주 SPELLBOOK=4, 폭주 TALISMAN=4, 폭주 TOOLKIT=5, 홈 버튼=18, 홈 버튼 바쁜 중=45, 화면 돌리기 바쁜 중=5}
+AP FUZZ relics:1/8 씨앗 2467071161 6.0분
+[Controllers] added manager for application, 1 managers active
+AP 이름 없는 아이템(건너뜀) HolyLance$HolyLanceVFX
+AP 이름 없는 아이템(건너뜀) GnollGeomancer$Boulder
+AP 그림 없는 몹(건너뜀) DirectableAlly
+AP 이름 없는 아이템(건너뜀) WandOfRegrowth$Dewcatcher$Seed
+AP 이름 없는 아이템(건너뜀) WandOfRegrowth$Seedpod$Seed
+AP 종류 아이템 679 몹 332 버프 457
+[GAME] @@ You return to floor 3 of the dungeon.
+[GAME] ** You have unspent talent points!
+AP 모드 아이템 384 원작 295
+AP 짝 675 가운데 85, 115부터
+[GAME] ** That enemy has nothing to steal.
+[GAME] ** You must target an enemy that is adjacent to you.
+[GAME] ++ Your skeleton key begins to rampage!
+[GAME] ** That enemy has nothing to steal.
+[GAME] ++ Your armband is fully charged!
+[GAME] ** You must target an enemy that is adjacent to you.
+[GAME] ** Your skeleton key cools inside the gold. It cannot be used for 45 turns.
+[GAME] ++ Your skeleton key has cooled and can be used again.
+[GAME] You remove the gilding from your unstable spellbook.
+[GAME] The liquid gold returns to your hand.
+[GAME] ++ Your cloak of shadows begins to rampage!
+[GAME] Powerful magical energy erupts from the scroll!
+[GAME] ** You feel weakened!
+[GAME] ** You are blinded!
+[GAME] -- Your cloak of shadows shatters, unable to withstand its own power!
+[GAME] ** That enemy has nothing to steal.
+[GAME] ++ Your armband is fully charged!
+[GAME] ++ Your skeleton key begins to rampage!
+[GAME] ** The thief stole liquid metal from you!
+[GAME] You remove the gilding from your master thieves' armband.
+[GAME] The liquid gold returns to your hand.
+[GAME] @@ You return to floor 3 of the dungeon.
+[GAME] ** That enemy has nothing to steal.
+[GAME] -- Your skeleton key shatters, unable to withstand its own power!
+[GAME] ++ Your armband is fully charged!
+[GAME] @@ You return to floor 3 of the dungeon.
+[GAME] ++ Your dried rose begins to rampage!
+[GAME] @@ You return to floor 3 of the dungeon.
+[GAME] ** You have unspent talent points!
+[GAME] -- Your dried rose shatters, unable to withstand its own power!
+[GAME] ** The thief stole liquid metal from you!
+[GAME] @@ You return to floor 4 of the dungeon.
+[GAME] ** You have unspent talent points!
+[GAME] ** The ground seems especially treacherous here.
+[GAME] ++ Your dried rose begins to rampage!
+[GAME] ** You are paralysed!
+[GAME] ** You are charmed!
+[GAME] -- Your dried rose shatters, unable to withstand its own power!
+[GAME] ** You are charmed!
+[GAME] Everything around you suddenly freezes.
+[GAME] You deactivate the time freeze.
+[GAME] ++ Your cloak of shadows begins to rampage!
+[GAME] The world seems to shift around you in an instant.
+[GAME] ** Your cloak of shadows cools inside the gold. It cannot be used for 12 turns.
+[GAME] ++ Your cloak of shadows has cooled and can be used again.
+[GAME] ** You are charmed!
+[GAME] ** You are charmed by that enemy and can't attack them.
+[GAME] ++ Your cloak of shadows begins to rampage!
+[GAME] @@ You return to floor 4 of the dungeon.
+[GAME] ** You have unspent talent points!
+[GAME] ** The ground seems especially treacherous here.
+[GAME] -- Your cloak of shadows shatters, unable to withstand its own power!
+[GAME] ++ Your Talisman is fully charged!
+[GAME] ** That enemy has nothing to steal.
+[GAME] ++ Your armband is fully charged!
+[GAME] ++ Your alchemist's toolkit begins to rampage!
+[GAME] ** You are charmed!
+[GAME] @@ You return to floor 4 of the dungeon.
+[GAME] ** You have unspent talent points!
+[GAME] ** The ground seems especially treacherous here.
+[GAME] ** You must target an enemy that is adjacent to you.
+[GAME] ** Your alchemist's toolkit cools inside the gold. It cannot be used for 40 turns.
+[GAME] ++ Your alchemist's toolkit has cooled and can be used again.
+[GAME] ** You are charmed!
+[GAME] You remove the gilding from your dried rose.
+[GAME] The liquid gold returns to your hand.
+[GAME] ++ Your horn of plenty begins to rampage!
+[GAME] -- Your horn of plenty shatters, unable to withstand its own power!
+[GAME] You remove the gilding from your guide's lantern.
+[GAME] The liquid gold returns to your hand.
+[GAME] @@ You return to floor 4 of the dungeon.
+[GAME] ** The ground seems especially treacherous here.
+[GAME] ** The thief stole liquid metal from you!
+[GAME] ++ Your skeleton key begins to rampage!
+[GAME] The ember has found the stairs!
+[GAME] -- The thief gets away with your liquid metal!
+[GAME] ** The thief stole liquid metal from you!
+[GAME] -- Your skeleton key shatters, unable to withstand its own power!
+[GAME] ++ Your cloak grows stronger!
+[GAME] ++ Your skeleton key begins to rampage!
+[GAME] ++ Your cloak grows stronger!
+[GAME] @@ You return to floor 4 of the dungeon.
+[GAME] ** The ground seems especially treacherous here.
+[GAME] -- Your skeleton key shatters, unable to withstand its own power!
+[GAME] ** You are charmed!
+[GAME] ++ Your ethereal chains begins to rampage!
+[GAME] ** You are charmed!
+[GAME] ** You are charmed!
+[GAME] @@ You return to floor 4 of the dungeon.
+[GAME] ** The ground seems especially treacherous here.
+[GAME] ** You are charmed!
+[GAME] ** Your ethereal chains cools inside the gold. It cannot be used for 16 turns.
+[GAME] ++ Your ethereal chains has cooled and can be used again.
+[GAME] ++ Your demonic contract begins to rampage!
+[GAME] @@ You return to floor 4 of the dungeon.
+[GAME] ** The ground seems especially treacherous here.
+[GAME] You remove the gilding from your alchemist's toolkit.
+[GAME] The liquid gold returns to your hand.
+[GAME] -- Your demonic contract shatters, unable to withstand its own power!
+[GAME] ** You must target an enemy that is adjacent to you.
+[GAME] ** That enemy has nothing to steal.
+[GAME] ++ Your armband is fully charged!
+[GAME] ++ Your horn of plenty begins to rampage!
+[GAME] ** That enemy has nothing to steal.
+[GAME] ** That enemy has nothing to steal.
+[GAME] ++ Your armband is fully charged!
+[GAME] ** Your horn of plenty cools inside the gold. It cannot be used for 16 turns.
+[GAME] ++ Your horn of plenty has cooled and can be used again.
+[GAME] ++ Your master thieves' armband begins to rampage!
+[GAME] @@ You return to floor 4 of the dungeon.
+[GAME] ** You have unspent talent points!
+[GAME] ** The ground seems especially treacherous here.
+[GAME] -- Your master thieves' armband shatters, unable to withstand its own power!
+[GAME] @@ You return to floor 4 of the dungeon.
+[GAME] ** You have unspent talent points!
+[GAME] ** The ground seems especially treacherous here.
+[GAME] ** You are charmed!
+[GAME] The ember has found an item!
+[GAME] ++ Your liquid gold begins to rampage!
+[GAME] ** The thief stole liquid metal from you!
+[GAME] ** Your liquid gold cools inside the gold. It cannot be used for 40 turns.
+[GAME] ++ Your liquid gold has cooled and can be used again.
+[GAME] ** You prick yourself, and your life essence drains into the chalice.
+[GAME] You eat from the horn.
+[GAME] ++ Your horn is full of food!
+[GAME] ++ Your horn of plenty begins to rampage!
+[GAME] ** You are paralysed!
+[GAME] ++ The chalice is brimming with your blood!
+[GAME] ** Your horn of plenty cools inside the gold. It cannot be used for 16 turns.
+[GAME] ++ Your horn of plenty has cooled and can be used again.
+[GAME] ** The scroll emits an enraging roar that echoes throughout the dungeon!
+[GAME] ++ Your unstable spellbook begins to rampage!
+[GAME] -- Your unstable spellbook shatters, unable to withstand its own power!
+[GAME] There isn't enough blood in the chalice. (2%)
+[GAME] There isn't enough blood in the chalice. (2%)
+[GAME] ++ Your liquid gold begins to rampage!
+[GAME] There isn't enough blood in the chalice. (93%)
+[GAME] ++ The chalice is brimming with your blood!
+[GAME] ** You need to choose an enemy within 6 tiles.
+[GAME] ** Your liquid gold cools inside the gold. It cannot be used for 16 turns.
+[GAME] ++ Your liquid gold has cooled and can be used again.
+[GAME] You remove the gilding from your master thieves' armband.
+[GAME] The liquid gold returns to your hand.
+[GAME] ** That enemy has nothing to steal.
+[GAME] ++ Your armband is fully charged!
+[GAME] ++ Your ethereal chains begins to rampage!
+[GAME] @@ You return to floor 4 of the dungeon.
+[GAME] ** The ground seems especially treacherous here.
+[GAME] ** That enemy has nothing to steal.
+[GAME] -- Your ethereal chains shatters, unable to withstand its own power!
+[GAME] There isn't enough blood in the chalice. (9%)
+[GAME] ** You prick yourself, and your life essence drains into the chalice.
+[GAME] ++ The chalice is brimming with your blood!
+[GAME] ** You are charmed!
+[GAME] ++ Your ethereal chains begins to rampage!
+[GAME] You remove the gilding from your chalice of blood.
+[GAME] The liquid gold returns to your hand.
+[GAME] @@ You return to floor 4 of the dungeon.
+[GAME] ** The ground seems especially treacherous here.
+[GAME] ** You are charmed!
+[GAME] -- Your ethereal chains shatters, unable to withstand its own power!
+[GAME] @@ You return to floor 4 of the dungeon.
+[GAME] ** The ground seems especially treacherous here.
+[GAME] ** The thief stole liquid metal from you!
+[GAME] There isn't enough blood in the chalice. (41%)
+[GAME] ** You prick yourself, and your life essence drains into the chalice.
+[GAME] ++ Your sandals of nature begins to rampage!
+[GAME] ** The thief stole liquid metal from you!
+[GAME] ++ The chalice is brimming with your blood!
+[GAME] ** You need to choose an enemy within 6 tiles.
+[GAME] ** Your sandals of nature cools inside the gold. It cannot be used for 20 turns.
+[GAME] ++ Your sandals of nature has cooled and can be used again.
+[GAME] ** You are charmed!
+[GAME] ++ The gold covers your unstable spellbook!
+[GAME] ++ Your unstable spellbook begins to rampage!
+[GAME] ** The thief stole liquid metal from you!
+[GAME] ** You are charmed!
+[GAME] ** You catch fire!
+[GAME] ** Your unstable spellbook cools inside the gold. It cannot be used for 40 turns.
+[GAME] ++ Your unstable spellbook has cooled and can be used again.
+[GAME] That won't do anything.
+[GAME] The ember has found an item!
+[GAME] ** You are charmed!
+[GAME] ++ Your guide's lantern begins to rampage!
+[GAME] ** You are charmed!
+[GAME] @@ You return to floor 4 of the dungeon.
+[GAME] ** You have unspent talent points!
+[GAME] ** The ground seems especially treacherous here.
+[GAME] ** Your guide's lantern cools inside the gold. It cannot be used for 45 turns.
+[GAME] ++ Your guide's lantern has cooled and can be used again.
+[GAME] ** You are charmed!
+[GAME] ** You are charmed!
+[GAME] ++ Your skeleton key begins to rampage!
+[GAME] -- Your skeleton key shatters, unable to withstand its own power!
+[GAME] ** The thief stole liquid metal from you!
+[GAME] You eat from the horn.
+[GAME] @@ Badge unlocked: Novice Gourmet (Eat food 10 times in one game).
+[GAME] You eat from the horn.
+[GAME] ++ Your skeleton key begins to rampage!
+[GAME] You eat from the horn.
+[GAME] -- The thief gets away with your liquid metal!
+[GAME] @@ You return to floor 4 of the dungeon.
+[GAME] ** The ground seems especially treacherous here.
+[GAME] -- Your skeleton key shatters, unable to withstand its own power!
+[GAME] ** You are charmed!
+[GAME] You eat from the horn.
+[GAME] ++ Your horn is full of food!
+[GAME] ** You are charmed!
+[GAME] ++ Your cloak of shadows begins to rampage!
+[GAME] @@ You return to floor 4 of the dungeon.
+[GAME] ** The ground seems especially treacherous here.
+[GAME] -- Your cloak of shadows shatters, unable to withstand its own power!
+[GAME] ** You can only dismantle an adjacent trap, plant, barricade, statue or bookshelf.
+[GAME] ** You can only dismantle an adjacent trap, plant, barricade, statue or bookshelf.
+[GAME] ++ Your cloak of shadows begins to rampage!
+[GAME] @@ You return to floor 4 of the dungeon.
+[GAME] ** The ground seems especially treacherous here.
+[GAME] -- Your cloak of shadows shatters, unable to withstand its own power!
+[GAME] ++ Your talisman of foresight begins to rampage!
+[GAME] You remove the gilding from your dried rose.
+[GAME] The liquid gold returns to your hand.
+[GAME] -- Your talisman of foresight shatters, unable to withstand its own power!
+[GAME] ** It is still too lively. It must be at 38% health or less to be swallowed.
+[GAME] ** It is still too lively. It must be at 38% health or less to be swallowed.
+[GAME] ++ Your guide's lantern begins to rampage!
+[GAME] You remove the gilding from your horn of plenty.
+[GAME] The liquid gold returns to your hand.
+[GAME] @@ You return to floor 4 of the dungeon.
+[GAME] ** You have unspent talent points!
+[GAME] ** The ground seems especially treacherous here.
+[GAME] ** There is no enemy worth swallowing there.
+[GAME] -- Your guide's lantern shatters, unable to withstand its own power!
+[GAME] There isn't enough blood in the chalice. (15%)
+[GAME] ++ Your chalice of blood begins to rampage!
+[GAME] ** You can only dismantle an adjacent trap, plant, barricade, statue or bookshelf.
+[GAME] -- Your chalice of blood shatters, unable to withstand its own power!
+[GAME] @@ You return to floor 4 of the dungeon.
+[GAME] ** The ground seems especially treacherous here.
+[GAME] ++ Your skeleton key begins to rampage!
+[GAME] ** The thief stole liquid metal from you!
+[GAME] ** Your skeleton key cools inside the gold. It cannot be used for 18 turns.
+[GAME] ++ Your skeleton key has cooled and can be used again.
+[GAME] The world seems to shift around you in an instant.
+[GAME] The scattered grains stop in midair, and time stops with them.
+[GAME] ++ Your timekeeper's hourglass begins to rampage!
+[GAME] ** There is no enemy worth swallowing there.
+[GAME] You eat from the horn.
+[GAME] ++ Your horn is full of food!
+[GAME] ** Your timekeeper's hourglass cools inside the gold. It cannot be used for 12 turns.
+[GAME] ++ Your timekeeper's hourglass has cooled and can be used again.
+[GAME] ** You are charmed!
+[GAME] ++ Your cloak of shadows begins to rampage!
+[GAME] @@ You return to floor 4 of the dungeon.
+[GAME] ** You have unspent talent points!
+[GAME] ** The ground seems especially treacherous here.
+[GAME] ** You can only dismantle an adjacent trap, plant, barricade, statue or bookshelf.
+[GAME] -- Your cloak of shadows shatters, unable to withstand its own power!
+[GAME] ++ The gold covers your demonic contract!
+[GAME] ++ Your demonic contract begins to rampage!
+[GAME] ** You are paralysed!
+[GAME] ** Your demonic contract cools inside the gold. It cannot be used for 16 turns.
+[GAME] ++ Your demonic contract has cooled and can be used again.
+[GAME] There isn't enough blood in the chalice. (30%)
+[GAME] That won't do anything.
+[GAME] ++ Your chalice of blood begins to rampage!
+[GAME] That won't do anything.
+[GAME] -- Your chalice of blood shatters, unable to withstand its own power!
+[GAME] ++ Your skeleton key begins to rampage!
+[GAME] ** Your skeleton key cools inside the gold. It cannot be used for 18 turns.
+[GAME] ++ Your skeleton key has cooled and can be used again.
+[GAME] The world seems to shift around you in an instant.
+[GAME] The scattered grains stop in midair, and time stops with them.
+[GAME] ++ Your liquid gold begins to rampage!
+[GAME] Everything around you suddenly freezes.
+[GAME] ** Your liquid gold cools inside the gold. It cannot be used for 40 turns.
+[GAME] ++ Your liquid gold has cooled and can be used again.
+[GAME] ++ Your skeleton key begins to rampage!
+[GAME] ** Your skeleton key cools inside the gold. It cannot be used for 45 turns.
+[GAME] ++ Your skeleton key has cooled and can be used again.
+[GAME] ** You must target an enemy that is adjacent to you.
+[GAME] ++ Your sandals of nature begins to rampage!
+[GAME] ** You must target an enemy that is adjacent to you.
+[GAME] -- Your sandals of nature shatters, unable to withstand its own power!
+[GAME] You need to be standing on grass or a plant.
+[GAME] You remove the gilding from your horn of plenty.
+[GAME] The liquid gold returns to your hand.
+[GAME] ++ Your horn of plenty begins to rampage!
+[GAME] ** You are charmed!
+[GAME] You need to be standing on grass or a plant.
+[GAME] ** You are charmed!
+[GAME] -- Your horn of plenty shatters, unable to withstand its own power!
+[GAME] ** You are charmed!
+[GAME] ** The thief stole liquid metal from you!
+[GAME] ** You are charmed!
+[GAME] ++ Your sandals of nature begins to rampage!
+[GAME] ** You are paralysed!
+[GAME] @@ You return to floor 4 of the dungeon.
+[GAME] ** The ground seems especially treacherous here.
+[GAME] ** Your sandals of nature cools inside the gold. It cannot be used for 20 turns.
+[GAME] ++ Your sandals of nature has cooled and can be used again.
+[GAME] You remove the gilding from your skeleton key.
+[GAME] The liquid gold returns to your hand.
+[GAME] ** You are charmed!
+[GAME] ++ Your ethereal chains begins to rampage!
+[GAME] ** You are charmed!
+[GAME] ** You are charmed!
+[GAME] -- Your ethereal chains shatters, unable to withstand its own power!
+[GAME] ** You are charmed!
+[GAME] ** You can only dismantle an adjacent trap, plant, barricade, statue or bookshelf.
+[GAME] ++ Your horn of plenty begins to rampage!
+[GAME] -- Your horn of plenty shatters, unable to withstand its own power!
+[GAME] @@ You return to floor 3 of the dungeon.
+[GAME] ** You sense a deadly presence.
+[GAME] ++ Your unstable spellbook begins to rampage!
+[GAME] -- Your unstable spellbook shatters, unable to withstand its own power!
+[GAME] You remove the gilding from your demonic contract.
+[GAME] The liquid gold returns to your hand.
+[GAME] The scroll forms mirror images of you.
+[GAME] ** The thief stole liquid metal from you!
+[GAME] ++ Your unstable spellbook begins to rampage!
+[GAME] -- The thief gets away with your liquid metal!
+[GAME] -- Your unstable spellbook shatters, unable to withstand its own power!
+[GAME] ** There is no enemy worth swallowing there.
+[GAME] ++ Your horn of plenty begins to rampage!
+[GAME] -- Your horn of plenty shatters, unable to withstand its own power!
+[GAME] ** You prick yourself, and your life essence drains into the chalice.
+[GAME] ++ Your chalice of blood begins to rampage!
+[GAME] ** You are paralysed!
+[GAME] -- Your chalice of blood shatters, unable to withstand its own power!
+[GAME] ** You can't remove a cursed item!
+[GAME] ++ Your demonic contract begins to rampage!
+[GAME] ** The thief stole liquid metal from you!
+[GAME] -- Your demonic contract shatters, unable to withstand its own power!
+[GAME] ** You are charmed!
+[GAME] ++ Your alchemist's toolkit begins to rampage!
+[GAME] ** You are paralysed!
+[GAME] ** The thief stole liquid metal from you!
+[GAME] ** You are charmed!
+[GAME] ** You are charmed by that enemy and can't attack them.
+[GAME] ** You are charmed by that enemy and can't attack them.
+[GAME] -- Your alchemist's toolkit shatters, unable to withstand its own power!
+[GAME] ** You are paralysed!
+[GAME] -- The thief gets away with your liquid metal!
+[GAME] Powerful magical energy erupts from the scroll!
+[GAME] ** You feel weakened!
+[GAME] ** You are blinded!
+[GAME] ++ Your unstable spellbook begins to rampage!
+[GAME] ** You are charmed!
+[GAME] ** You are charmed!
+[GAME] -- Your unstable spellbook shatters, unable to withstand its own power!
+[GAME] The ember has found the stairs!
+[GAME] You remove the gilding from your ethereal chains.
+[GAME] The liquid gold returns to your hand.
+[GAME] ++ Your ethereal chains begins to rampage!
+[GAME] @@ You return to floor 3 of the dungeon.
+[GAME] ** You have unspent talent points!
+[GAME] -- Your ethereal chains shatters, unable to withstand its own power!
+[GAME] ++ The gold covers your greaves of nature!
+[GAME] You need to be standing on grass or a plant.
+[GAME] ++ Your horn of plenty begins to rampage!
+[GAME] -- Your horn of plenty shatters, unable to withstand its own power!
+[GAME] ** You are charmed!
+[GAME] You remove the gilding from your ethereal chains.
+[GAME] The liquid gold returns to your hand.
+[GAME] That won't do anything.
+[GAME] ++ Your talisman of foresight begins to rampage!
+[GAME] That won't do anything.
+[GAME] ** The thief stole liquid metal from you!
+[GAME] ** You are charmed!
+[GAME] -- Your talisman of foresight shatters, unable to withstand its own power!
+[GAME] ** You are charmed!
+AP 짝 한 바퀴 85
+[GAME] You remove the gilding from your dried rose.
+[GAME] The liquid gold returns to your hand.
+[GAME] ++ Your dried rose begins to rampage!
+[GAME] @@ You return to floor 3 of the dungeon.
+[GAME] -- Your dried rose shatters, unable to withstand its own power!
+[GAME] ++ Your demonic contract begins to rampage!
+[GAME] @@ You return to floor 3 of the dungeon.
+[GAME] ** You have unspent talent points!
+[GAME] @@ You return to floor 3 of the dungeon.
+[GAME] ** You have unspent talent points!
+[GAME] -- Your demonic contract shatters, unable to withstand its own power!
+[GAME] ** The thief stole liquid metal from you!
+[GAME] ** You are charmed!
+[GAME] That won't do anything.
+[GAME] You remove the gilding from your ethereal chains.
+[GAME] The liquid gold returns to your hand.
+[GAME] ** You are charmed by that enemy and can't attack them.
+[GAME] ++ Your dried rose begins to rampage!
+[GAME] ** You are charmed!
+[GAME] That won't do anything.
+[GAME] ** You are charmed!
+[GAME] -- Your dried rose shatters, unable to withstand its own power!
+[GAME] @@ You return to floor 3 of the dungeon.
+[GAME] ** You are charmed!
+[GAME] ** The thief stole liquid metal from you!
+[GAME] ** You must target an enemy that is adjacent to you.
+[GAME] ** That enemy has nothing to steal.
+[GAME] ** The thief stole liquid metal from you!
+[GAME] ++ Your chalice of blood begins to rampage!
+[GAME] ** You are paralysed!
+[GAME] ** That enemy has nothing to steal.
+[GAME] ++ Your armband is fully charged!
+[GAME] ** Your chalice of blood cools inside the gold. It cannot be used for 16 turns.
+[GAME] ++ Your chalice of blood has cooled and can be used again.
+[GAME] -- The thief gets away with your liquid metal!
+[GAME] -- The thief gets away with your liquid metal!
+[GAME] ** The thief stole liquid metal from you!
+[GAME] ++ Your timekeeper's hourglass begins to rampage!
+[GAME] @@ You return to floor 3 of the dungeon.
+[GAME] ** You have unspent talent points!
+[GAME] -- The thief gets away with your liquid metal!
+[GAME] ** Your timekeeper's hourglass cools inside the gold. It cannot be used for 30 turns.
+[GAME] ++ Your timekeeper's hourglass has cooled and can be used again.
+[GAME] ++ Your cloak of shadows begins to rampage!
+[GAME] That won't do anything.
+[GAME] ** Your cloak of shadows cools inside the gold. It cannot be used for 12 turns.
+[GAME] ++ Your cloak of shadows has cooled and can be used again.
+[GAME] ++ Your Talisman is fully charged!
+[GAME] ++ Your talisman of foresight begins to rampage!
+[GAME] ** You are paralysed!
+AP 짝 176/85
+AP END 시간 판 1 동작 1308 저장 16 한 일 {개방=31, 꺼진 뒤 이어 하기 바쁜 중=12, 마법 면역=8, 솥=4, 식음=21, 쓰기 AlchemistsToolkit.BREW=4, 쓰기 AlchemistsToolkit.DISMANTLE=5, 쓰기 AlchemistsToolkit.ENERGIZE=1, 쓰기 AlchemistsToolkit.UNGILD=1, 쓰기 ChaliceOfBlood.PRICK=8, 쓰기 ChaliceOfBlood.SCALES=9, 쓰기 ChaliceOfBlood.UNGILD=1, 쓰기 CloakOfShadows.STEALTH=17, 쓰기 DemonContract.UNGILD=1, 쓰기 DriedRose.UNGILD=3, 쓰기 EtherealChains.CAST=9, 쓰기 EtherealChains.UNGILD=3, 쓰기 GuidingLantern.LIGHT=5, 쓰기 GuidingLantern.SNUFF=2, 쓰기 GuidingLantern.UNGILD=1, 쓰기 HornOfPlenty.EAT=5, 쓰기 HornOfPlenty.SNACK=1, 쓰기 HornOfPlenty.STORE=1, 쓰기 HornOfPlenty.SWALLOW=5, 쓰기 HornOfPlenty.UNGILD=2, 쓰기 LiquidGold.GILD=8, 쓰기 LiquidGold.POUR=2, 쓰기 MasterThievesArmband.STEAL=19, 쓰기 MasterThievesArmband.UNGILD=2, 쓰기 SandalsOfNature.FEED=6, 쓰기 SandalsOfNature.PATH=3, 쓰기 SkeletonKey.INSERT=4, 쓰기 SkeletonKey.UNGILD=1, 쓰기 TalismanOfForesight.SCRY=3, 쓰기 TimekeepersHourglass.ACTIVATE=8, 쓰기 UnstableSpellbook.ADD=3, 쓰기 UnstableSpellbook.READ=7, 쓰기 UnstableSpellbook.UNGILD=1, 유물 짝=62, 이동=3, 이어 하기=15, 작게 맞춘 창 AlchemyScene$6$1 세로 2.75/3=22, 저장=15, 짝 한 바퀴=1, 창 AlchemistsToolkit$2=1, 창 AlchemyScene$2$1=5, 창 AlchemyScene$6$1=29, 창 ChaliceOfBlood$3=8, 창 LiquidGold$1=2, 창 TimekeepersHourglass$1=7, 창 UnstableSpellbook$2=3, 창 WndBag=156, 창 WndInfoItem=21, 칸 고름=2, 파괴=39, 폭주 ARMBAND=1, 폭주 CHAINS=5, 폭주 CHALICE=4, 폭주 CLOAK=7, 폭주 CONTRACT=4, 폭주 GOLD=3, 폭주 HORN=7, 폭주 HOURGLASS=2, 폭주 KEY=9, 폭주 LANTERN=2, 폭주 ROSE=4, 폭주 SANDALS=3, 폭주 SPELLBOOK=5, 폭주 TALISMAN=3, 폭주 TOOLKIT=2, 홈 버튼=14, 홈 버튼 바쁜 중=55, 화면 돌리기=1, 화면 돌리기 바쁜 중=2}
