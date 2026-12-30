@@ -1,4 +1,0 @@
-cov.exec
-log.txt
-n03_moss_floor_0.png
-n03_moss_timeout_0.png
