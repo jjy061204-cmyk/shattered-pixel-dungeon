@@ -1,0 +1,44 @@
+API 35 15 Physical size: 1080x2340
+1) 지금 깔린 것(옛 키) → 최신 빌드(move) → 공유판(share)
+  설치 old.apk : 됨
+  켜짐 old: pid=2258 앞=    topResumedActivity=ActivityRecord{515dd0a u0 com.jjy.mirrorpixeldungeon/com.shatteredpixel.shatteredpixeldungeon.and
+  저장 표시: one / 파일 files: marker profileInstalled  shared_prefs: 
+  서명:       Signing KeySets: 20     apkSigningVersion=3     signatures=PackageSignatures{315ff9f version:3, signatures:[8fb196de], past signatures:[]} 
+  설치 move.apk : 됨
+  저장 표시: one / 파일 files: marker profileInstalled  shared_prefs: 
+  서명:       Signing KeySets: 21     apkSigningVersion=3     signatures=PackageSignatures{315ff9f version:3, signatures:[aad7e6fc], past signatures:[8fb196de flags: 5, aad7e6fc flags: 17]} 
+  켜짐 moved: pid=2606 앞=    topResumedActivity=ActivityRecord{1b8ca2e u0 com.jjy.mirrorpixeldungeon/com.shatteredpixel.shatteredpixeldungeon.and
+  설치 move2.apk : 됨
+  저장 표시: one / 파일 files: marker profileInstalled  shared_prefs: 
+  서명:       Signing KeySets: 21     apkSigningVersion=3     signatures=PackageSignatures{315ff9f version:3, signatures:[aad7e6fc], past signatures:[8fb196de flags: 5, aad7e6fc flags: 17]} 
+  설치 share.apk : 됨
+  저장 표시: one / 파일 files: marker profileInstalled  shared_prefs: 
+  서명:       Signing KeySets: 21     apkSigningVersion=3     signatures=PackageSignatures{315ff9f version:3, signatures:[aad7e6fc], past signatures:[]} 
+  설치 move.apk : 됨
+  저장 표시: one / 파일 files: marker profileInstalled  shared_prefs: 
+  서명:       Signing KeySets: 21     apkSigningVersion=3     signatures=PackageSignatures{315ff9f version:3, signatures:[aad7e6fc], past signatures:[8fb196de flags: 5, aad7e6fc flags: 17]} 
+2) 새 키로 넘어간 뒤 옛 키로 만든 가짜
+  설치 old.apk : 거부 — Performing Streamed Install adb: failed to install old.apk: Failure [INSTALL_FAILED_UPDATE_INCOMPATIBLE: Existing package com.jjy.mirrorpixeldungeon signatures do not match newer version; ignoring!] 
+  설치 evil.apk : 거부 — Performing Streamed Install adb: failed to install evil.apk: Failure [INSTALL_FAILED_UPDATE_INCOMPATIBLE: Existing package com.jjy.mirrorpixeldungeon signatures do not match newer version; ignoring!] 
+  설치 fake.apk : 거부 — Performing Streamed Install adb: failed to install fake.apk: Failure [INSTALL_FAILED_UPDATE_INCOMPATIBLE: Existing package com.jjy.mirrorpixeldungeon signatures do not match newer version; ignoring!] 
+  저장 표시: one / 파일 files: marker profileInstalled  shared_prefs: 
+  서명:       Signing KeySets: 21     apkSigningVersion=3     signatures=PackageSignatures{315ff9f version:3, signatures:[aad7e6fc], past signatures:[8fb196de flags: 5, aad7e6fc flags: 17]} 
+3) 처음부터 공유판을 받은 사람
+  설치 share.apk : 됨
+  켜짐 fresh: pid=2996 앞=    topResumedActivity=ActivityRecord{cfa98fa u0 com.jjy.mirrorpixeldungeon/com.shatteredpixel.shatteredpixeldungeon.and
+  저장 표시: two / 파일 files: marker profileInstalled  shared_prefs: 
+  서명:       Signing KeySets: 22     apkSigningVersion=3     signatures=PackageSignatures{10f2dbf version:3, signatures:[aad7e6fc], past signatures:[]} 
+  설치 share2.apk : 됨
+  저장 표시: two / 파일 files: marker profileInstalled  shared_prefs: 
+  서명:       Signing KeySets: 22     apkSigningVersion=3     signatures=PackageSignatures{10f2dbf version:3, signatures:[aad7e6fc], past signatures:[]} 
+  설치 old.apk : 거부 — Performing Streamed Install adb: failed to install old.apk: Failure [INSTALL_FAILED_UPDATE_INCOMPATIBLE: Existing package com.jjy.mirrorpixeldungeon signatures do not match newer version; ignoring!] 
+  설치 evil.apk : 거부 — Performing Streamed Install adb: failed to install evil.apk: Failure [INSTALL_FAILED_UPDATE_INCOMPATIBLE: Existing package com.jjy.mirrorpixeldungeon signatures do not match newer version; ignoring!] 
+  설치 fake.apk : 거부 — Performing Streamed Install adb: failed to install fake.apk: Failure [INSTALL_FAILED_UPDATE_INCOMPATIBLE: Existing package com.jjy.mirrorpixeldungeon signatures do not match newer version; ignoring!] 
+  저장 표시: two / 파일 files: marker profileInstalled  shared_prefs: 
+  서명:       Signing KeySets: 22     apkSigningVersion=3     signatures=PackageSignatures{10f2dbf version:3, signatures:[aad7e6fc], past signatures:[]} 
+  켜짐 play0: pid=3336 앞=    topResumedActivity=ActivityRecord{b32d484 u0 com.jjy.mirrorpixeldungeon/com.shatteredpixel.shatteredpixeldungeon.and
+    topResumedActivity=ActivityRecord{b32d484 u0 com.jjy.mirrorpixeldungeon/com.shatteredpixel.shatteredpixeldungeon.android.AndroidLauncher
+4) 옛 키 → 공유판을 바로
+  설치 old.apk : 됨
+  설치 share.apk : 거부 — Performing Streamed Install adb: failed to install share.apk: Failure [INSTALL_FAILED_UPDATE_INCOMPATIBLE: Existing package com.jjy.mirrorpixeldungeon signatures do not match newer version; ignoring!] 
+  설치 evil.apk : 됨

@@ -1,0 +1,4 @@
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G   53G   92G  37% /
+/dev/root       145G   53G   92G  37% /
+crw-rw-rw- 1 root kvm 10, 232 Dec 30 09:25 /dev/kvm
