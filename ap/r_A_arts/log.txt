@@ -1,0 +1,106 @@
+[Controllers] added manager for application, 1 managers active
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] @@ 던전의 3층으로 돌아왔다.
+[GAME] ** 당신은 물이 흐르는 소리를 들었다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 초보 탐험가 (6레벨 도달)
+AP START n03_knightarts 화면층=3 level=SewerLevel feel=WATER view=8/8 lvl=6 HT=45 +1
+AP HEAVY 평타 0 피해 0 0 0 0 시간 0.0 마비 0 
+AP HEAVY 평타 1 피해 27(1) 0 0 0 시간 1.3 마비 0  Posture
+AP HEAVY 평타 2 피해 61(2) 0 0 0 시간 1.3 마비 0  Posture
+AP HEAVY 평타 3 피해 39무너짐 0 0 0 시간 1.3 마비 1  Toppled2.8 Vulnerable2.8 Paralysis0.8
+AP CHECK 좋음 자세가 무너짐
+[GAME] @@ 배지 해금: 초보 몬스터 사냥꾼 (한 판에 적 10마리 처치)
+[GAME] @@ 배지 해금: 도적 해금! (한 판에 10번 기습 공격을 해서 도적 해금)
+AP HEAVY 특성 최대 300번: 대상 38.7 옆 19.6 공격 시간 1.25
+AP HEAVY 튕긴 뒤  Posture 11603(2) 5878 5878 0
+AP CHECK 좋음 튕기면 두 칸
+AP CHECK 좋음 지면 가르기 피해 39(1) 29(1) 0 0 시간 1.3 기세 4 자리  | 놀 병정(E) 8961/9000@1,0 무너지는 자세 불구 | 놀 병정(E) 9000/9000@1,1 | 놀 병정(E) 9000/9000@1,-1 | 놀 병정(E) 8971/9000@2,0 무너지는 자세 불구
+AP CHECK 좋음 휘몰아치기 피해 28(1) 0 37(1) 53(1) 시간 1.3 기세 3 자리  | 놀 병정(E) 8947/9000@3,-3 무너지는 자세 멍해짐 | 놀 병정(E) 8963/9000@3,3 무너지는 자세 멍해짐 | 놀 병정(E) 8972/9000@1,0 무너지는 자세 멍해짐 | 놀 병정(E) 9000/9000@2,0
+AP CHECK 좋음 파성격 피해 99무너짐 19(1) 17(1) 7(1) 시간 1.3 기세 1 자리  | 놀 병정(E) 8901/9000@1,0 취약 마비 | 놀 병정(E) 8981/9000@2,0 무너지는 자세 | 놀 병정(E) 8983/9000@1,1 무너지는 자세 | 놀 병정(E) 8993/9000@1,-1 무너지는 자세
+AP CHECK 좋음 지면 가르기 피해 44(1) 26(1) 0 0 시간 1.3 기세 4 자리  | 놀 병정(E) 8956/9000@1,0 무너지는 자세 약화 불구 | 놀 병정(E) 9000/9000@1,-1 | 놀 병정(E) 8974/9000@2,0 무너지는 자세 약화 불구 | 놀 병정(E) 9000/9000@1,1
+AP CHECK 좋음 휘몰아치기 피해 52(1) 0 50(1) 62(1) 시간 1.3 기세 3 자리  | 놀 병정(E) 8950/9000@3,3 무너지는 자세 약화 멍해짐 | 놀 병정(E) 9000/9000@2,0 | 놀 병정(E) 8948/9000@1,0 무너지는 자세 약화 멍해짐 | 놀 병정(E) 8938/9000@3,-3 무너지는 자세 약화 멍해짐
+AP CHECK 좋음 파성격 피해 84무너짐 40(2) 38(2) 49(2) 시간 1.3 기세 1 자리  | 놀 병정(E) 8916/9000@1,0 약화 취약 마비 | 놀 병정(E) 8951/9000@1,-1 무너지는 자세 약화 | 놀 병정(E) 8960/9000@2,0 무너지는 자세 약화 | 놀 병정(E) 8962/9000@1,1 무너지는 자세 약화
+[GAME] ++ 오의, 군기 돌격!
+AP CHECK 좋음 오의 군기 돌격 피해 38 28 57 71 시간 1.0 충전 WarriorArmor 50.2 기세 0 영웅 5,0 KnightGuard Swordsmanship UpgradedSetTracker Charger 차례 true
+[GAME] ++ 오의, 천 자루의 바늘!
+AP CHECK 문제 오의 천 자루의 바늘 피해 74 0 37 0 시간 1.0 충전 WarriorArmor 50.2 기세 0 영웅 0,0 KnightGuard Swordsmanship UpgradedSetTracker Charger 차례 true
+[GAME] ++ 오의, 무월참!
+AP CHECK 좋음 오의 무월참 피해 69 44 55 29 시간 1.0 충전 WarriorArmor 50.2 기세 0 영웅 0,0 KnightGuard Swordsmanship UpgradedSetTracker Charger Drawn2.0 차례 true
+[GAME] @@ 배지 해금: 능숙한 몬스터 사냥꾼 (한 판에 적 50마리 처치)
+[GAME] ++ 오의, 왕의 심판!
+AP CHECK 좋음 오의 왕의 심판 피해 24 54 29 70 시간 1.0 충전 WarriorArmor 50.2 기세 0 영웅 0,0 KnightGuard Swordsmanship UpgradedSetTracker Charger Drawn1.0 Barrier 차례 true
+[GAME] ++ 오의, 쌍룡 회천!
+AP CHECK 좋음 오의 쌍룡 회천 피해 41 0 0 50 시간 6.0 충전 WarriorArmor 51.200005 기세 0 영웅 0,0 KnightGuard Swordsmanship UpgradedSetTracker Charger Barrier 차례 true
+[GAME] ++ 오의, 산 무너뜨리기!
+AP CHECK 좋음 오의 산 무너뜨리기 피해 46무너짐 55무너짐 41무너짐 45(1) 시간 1.0 충전 WarriorArmor 50.2 기세 0 영웅 2,1 KnightGuard Swordsmanship UpgradedSetTracker Charger Barrier 차례 true
+[GAME] ++ 오의, 군기 돌격!
+AP CHECK 좋음 오의 군기 돌격 (특성 최대, 약한 적) 피해 30 30 30 30 시간 1.0 충전 WarriorArmor 50.2 기세 4 영웅 5,0 KnightGuard Swordsmanship UpgradedSetTracker Charger Barrier 차례 true
+[GAME] ++ 오의, 천 자루의 바늘!
+[GAME] 당신은 놀 병정을(를) 쓰러뜨렸다.
+AP CHECK 좋음 오의 천 자루의 바늘 (특성 최대, 약한 적) 피해 30 30 20 26 시간 1.0 충전 WarriorArmor 66.2 기세 4 영웅 0,0 KnightGuard Swordsmanship UpgradedSetTracker Charger Barrier 차례 true
+[GAME] ++ 오의, 무월참!
+AP CHECK 좋음 오의 무월참 (특성 최대, 약한 적) 피해 30 30 30 30 시간 1.0 충전 WarriorArmor 50.2 기세 4 영웅 0,0 KnightGuard Swordsmanship UpgradedSetTracker Charger Barrier Drawn2.0 차례 true
+[GAME] ++ 오의, 왕의 심판!
+AP CHECK 좋음 오의 왕의 심판 (특성 최대, 약한 적) 피해 30 30 30 30 시간 1.0 충전 WarriorArmor 50.2 기세 4 영웅 0,0 KnightGuard Swordsmanship UpgradedSetTracker Charger Barrier Drawn1.0 차례 true
+[GAME] ++ 오의, 쌍룡 회천!
+[GAME] 당신은 놀 병정을(를) 쓰러뜨렸다.
+[GAME] 당신은 놀 병정을(를) 쓰러뜨렸다.
+AP CHECK 좋음 오의 쌍룡 회천 (특성 최대, 약한 적) 피해 30 0 0 30 시간 6.0 충전 WarriorArmor 51.200005 기세 4 영웅 0,0 KnightGuard Swordsmanship UpgradedSetTracker Charger Barrier 차례 true
+[GAME] ++ 오의, 산 무너뜨리기!
+AP CHECK 좋음 오의 산 무너뜨리기 (특성 최대, 약한 적) 피해 30무너짐 30무너짐 30무너짐 30(1) 시간 1.0 충전 WarriorArmor 50.2 기세 4 영웅 2,1 KnightGuard Swordsmanship UpgradedSetTracker Charger Barrier 차례 true
+AP AURA 북부 제식 검술 1 피해 53 34 0 0 시간 1.0 자리 0,0 박자 0 방어막 0 KnightGuard Swordsmanship UpgradedSetTracker Charger Aura
+AP AURA 북부 제식 검술 2 피해 36 23 0 0 시간 1.0 자리 0,0 박자 0 방어막 0 KnightGuard Swordsmanship UpgradedSetTracker Charger Aura
+AP AURA 북부 제식 검술 3 피해 35 23 0 0 시간 1.0 자리 0,0 박자 0 방어막 0 KnightGuard Swordsmanship UpgradedSetTracker Charger Aura
+AP AURA 남부 쾌검술 1 피해 68 0 0 0 시간 0.9 자리 0,0 박자 0 방어막 0 KnightGuard Swordsmanship UpgradedSetTracker Charger Aura
+AP AURA 남부 쾌검술 2 피해 58 0 0 0 시간 0.9 자리 0,0 박자 0 방어막 0 KnightGuard Swordsmanship UpgradedSetTracker Charger Aura
+AP AURA 남부 쾌검술 3 피해 41 0 0 0 시간 0.8 자리 0,0 박자 0 방어막 0 KnightGuard Swordsmanship UpgradedSetTracker Charger Aura
+AP CHECK 좋음 동방 검기가 세 칸 앞에 닿음
+AP AURA 동방 발도술 1 피해 45 0 0 0 시간 1.0 자리 0,0 박자 0 방어막 0 KnightGuard Swordsmanship UpgradedSetTracker Charger Aura Drawn2.0
+AP CHECK 좋음 동방 검기가 세 칸 앞에 닿음
+AP AURA 동방 발도술 2 피해 25 0 0 0 시간 1.0 자리 0,0 박자 0 방어막 0 KnightGuard Swordsmanship UpgradedSetTracker Charger Aura Drawn2.0
+AP CHECK 좋음 동방 검기가 세 칸 앞에 닿음
+AP AURA 동방 발도술 3 피해 33 0 0 0 시간 1.0 자리 0,0 박자 0 방어막 0 KnightGuard Swordsmanship UpgradedSetTracker Charger Aura Drawn2.0
+[GAME] @@ 배지 해금: 베테랑 몬스터 사냥꾼 (한 판에 적 100마리 처치)
+AP AURA 왕실 근위 검술 1 피해 34 0 0 0 시간 1.0 자리 0,0 박자 0 방어막 9 KnightGuard Swordsmanship UpgradedSetTracker Charger Drawn0.0 Aura Barrier
+AP AURA 왕실 근위 검술 2 피해 24 0 0 0 시간 1.0 자리 0,0 박자 0 방어막 15 KnightGuard Swordsmanship UpgradedSetTracker Charger Aura Barrier
+AP AURA 왕실 근위 검술 3 피해 58 0 0 0 시간 1.0 자리 0,0 박자 0 방어막 29 KnightGuard Swordsmanship UpgradedSetTracker Charger Aura Barrier
+AP AURA 서부 쌍검술 1 피해 85 0 0 0 시간 1.0 자리 0,0 박자 2 방어막 0 KnightGuard Swordsmanship UpgradedSetTracker Charger Aura
+AP AURA 서부 쌍검술 2 피해 56 0 0 0 시간 1.0 자리 0,0 박자 2 방어막 0 KnightGuard Swordsmanship UpgradedSetTracker Charger Aura
+AP AURA 서부 쌍검술 3 피해 53 0 0 0 시간 1.0 자리 0,0 박자 2 방어막 0 KnightGuard Swordsmanship UpgradedSetTracker Charger Aura
+AP AURA 변경 중검술 1 피해 39(1) 20 20 20 시간 1.3 자리 0,0 박자 0 방어막 0 KnightGuard Swordsmanship UpgradedSetTracker Charger Aura
+AP AURA 변경 중검술 2 피해 70(2) 36 36 36 시간 1.3 자리 0,0 박자 0 방어막 0 KnightGuard Swordsmanship UpgradedSetTracker Charger Aura
+AP AURA 변경 중검술 3 피해 47무너짐 24 24 24 시간 1.3 자리 0,0 박자 0 방어막 0 KnightGuard Swordsmanship UpgradedSetTracker Charger Aura
+AP CHECK 좋음 공방일체: 평균 피해 25.4 → 32.9 기세 2 방어로 바꾸면 집중 true 100 피해 → 64 튕긴 뒤 체력 1136 3
+AP SAVE 전  KnightGuard Swordsmanship UpgradedSetTracker Charger Unity Aura Wheel 적  Posture
+[GAME] @@ 던전의 3층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 당신은 물이 흐르는 소리를 들었다.
+AP CHECK 좋음 저장 뒤  KnightGuard Swordsmanship UpgradedSetTracker Unity Aura Wheel Charger 적  Posture   
+AP CHECK 좋음 변경 중검술: 공격 자세를 취하고 있습니다. 근접 공격의 피해가 10% 증가합니다.  근접 공격이 25% 느린 대신 30%의 추가 피해를 입힙니다. 적중할 때마다 적의 자세가 한 단계씩 무너지며, 세 단계가 모두 무너진 적은 취약해지고 잠시 마비됩니다. 보스와 준보스는 멍해집니다.  기세: 4/6
+AP CHECK 좋음 공방일체: 공격과 방어가 하나로 이어져 있습니다. 지금은 공격 자세이므로 근접 공격의 피해가 20% 증가하고, 적중할 때마다 기세를 1 더 얻습니다.  공방일체 효과의 남은 턴: 13.
+AP CHECK 좋음 오러 블레이드: 무기가 오러를 두르고 있습니다. 근접 공격이 방어력을 무시하는 25%의 오러 피해를 추가로 입힙니다.  충격파가 대상 주위의 적에게 40%의 피해를 입힙니다.  오러 블레이드 효과의 남은 턴: 14.
+AP CHECK 좋음 쌍룡 회천: 두 무기가 몸 주위를 돌고 있습니다. 매 턴 2타일 안의 모든 적에게 60%의 피해를 입힙니다.  남은 턴: 4.
+AP COIN 창 arts 122x168 화면 338x750 넘침={}
+AP COIN 창 sub 120x153 화면 338x750 넘침={}
+AP CHECK 좋음 갑옷 능력 셋: 공방일체 오의 오러 블레이드
+AP COIN 창 ability0 140x146 화면 338x750 넘침={}
+AP COIN 창 ability1 220x185 화면 338x750 넘침={}
+AP COIN 창 ability2 220x159 화면 338x750 넘침={}
+AP COIN 창 about_abil 120x240 화면 338x750 넘침={}
+AP COIN 창 about_sub 120x240 화면 338x750 넘침={}
+AP COIN 창 talents 120x120 화면 338x750 넘침={}
+AP COIN 창 mask 130x200 화면 338x750 넘침={}
+AP COIN 창 crown 130x151 화면 338x750 넘침={}
+AP COIN 창 en 220x224 화면 338x750 넘침={}
+AP KNIGHTARTS 문제 1
+AP DONE
