@@ -1,0 +1,112 @@
+[Controllers] added manager for application, 1 managers active
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] @@ 던전의 3층으로 돌아왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 초보 탐험가 (6레벨 도달)
+AP START n03_climb 화면층=3 level=SewerLevel feel=NONE view=8/8 lvl=6 HT=45 +1
+[GAME] @@ 던전의 30층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 드워프 제왕의 방과 똑같이 생긴 방이다. 하지만 왕좌가 있어야 할 자리는 텅 비어 있고, 천장에서는 가느다란 줄들이 늘어져 있다.
+AP CLIMB 판 0 층 30 DimensionBossLevel
+[GAME] ++ 요그제바의 힘이 완전히 사라졌다! 이차원의 봉인이 풀렸다.
+[GAME] @@ 배지 해금: 승리! (옌더의 부적 획득)
+AP CHECK 좋음 가로에서도 단추가 화면 안 237.0/300
+AP CHECK 좋음 역행 단추 true 판 0
+[GAME] ++ 부적의 빛이 당신을 20층 임프의 상점으로 이끌었다. 이제 지상까지 직접 올라가야 한다!
+[GAME] @@ 던전의 20층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ++ 잠시 숨을 돌릴 수 있게 되었다. 상처가 낫고 있음을 느낀다.
+[GAME] -- 야심만만한 임프: "대체 뭔 짓을 한거야, 전사? 살 거 있으면 빨리 사, 나도 튀어야 하니까!" 
+AP CHECK 좋음 20층에 옴 20
+AP CHECK 좋음 임프 곁 1 파는 물건 23
+AP CHECK 좋음 시련 시작, 회복 중 20 UpgradedSetTracker AscensionChallenge Healing
+AP CHECK 좋음 올라가는 계단까지 길 true 거리 27
+[GAME] @@ 던전의 20층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+AP CHECK 좋음 이어 하기 뒤에도 20층
+[GAME] @@ 던전의 19층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] -- 부적이 멀리 떨어진 적들을 부른다.
+[GAME] 멀리서 무언가 죽는 소리를 들었다.
+AP CHECK 좋음 19층으로 올라감 19 UpgradedSetTracker AscensionChallenge Healing
+[GAME] @@ 던전의 24층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 당신의 발걸음이 던전에 울려 퍼졌다.
+AP CLIMB 판 1 층 24 HallsLevel
+AP CHECK 좋음 부적 동작 발동
+[GAME] @@ 배지 획득: 승리!
+AP CHECK 좋음 가로에서도 단추가 화면 안 202.0/300
+AP CHECK 좋음 역행 단추 true 판 1
+[GAME] ++ 부적의 빛이 당신을 20층 임프의 상점으로 이끌었다. 이제 지상까지 직접 올라가야 한다!
+[GAME] @@ 던전의 20층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ++ 잠시 숨을 돌릴 수 있게 되었다. 상처가 낫고 있음을 느낀다.
+AP CHECK 좋음 20층에 옴 20
+AP CHECK 좋음 임프 곁 1 파는 물건 23
+AP CHECK 좋음 시련 시작, 회복 중 20 UpgradedSetTracker Healing AscensionChallenge
+AP CHECK 좋음 올라가는 계단까지 길 true 거리 27
+[GAME] @@ 던전의 20층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+AP CHECK 좋음 이어 하기 뒤에도 20층
+[GAME] @@ 던전의 19층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] -- 부적이 멀리 떨어진 적들을 부른다.
+AP CHECK 좋음 19층으로 올라감 19 UpgradedSetTracker Healing AscensionChallenge
+[GAME] @@ 던전의 23층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 당신은 진한 풀 냄새를 맡았다.
+AP CLIMB 판 2 층 23 HallsLevel
+AP CHECK 좋음 부적 동작 발동
+[GAME] @@ 배지 획득: 승리!
+AP CHECK 좋음 가로에서도 단추가 화면 안 202.0/300
+AP CHECK 좋음 역행 단추 true 판 2
+[GAME] @@ 던전의 23층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 당신은 진한 풀 냄새를 맡았다.
+AP CHECK 좋음 머무름 23
+[GAME] @@ 던전의 20층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] @@ 던전의 22층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+AP CLIMB 판 3 층 22 HallsLevel
+AP CHECK 좋음 부적 동작 발동
+[GAME] @@ 배지 획득: 승리!
+AP CHECK 좋음 가로에서도 단추가 화면 안 202.0/300
+AP CHECK 좋음 역행 단추 true 판 3
+[GAME] ++ 부적의 빛이 당신을 20층 임프의 상점으로 이끌었다. 이제 지상까지 직접 올라가야 한다!
+[GAME] @@ 던전의 20층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ++ 잠시 숨을 돌릴 수 있게 되었다. 상처가 낫고 있음을 느낀다.
+AP CHECK 좋음 20층에 옴 20
+AP CHECK 좋음 임프 곁 없음 파는 물건 0
+AP CHECK 좋음 시련 시작, 회복 중 20 UpgradedSetTracker Healing AscensionChallenge
+AP CHECK 좋음 올라가는 계단까지 길 true 거리 27
+[GAME] @@ 던전의 20층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+AP CHECK 좋음 이어 하기 뒤에도 20층
+[GAME] @@ 던전의 19층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] -- 부적이 멀리 떨어진 적들을 부른다.
+AP CHECK 좋음 19층으로 올라감 19 UpgradedSetTracker Healing AscensionChallenge
+[GAME] @@ 던전의 18층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 당신의 발걸음이 던전에 울려 퍼졌다.
+AP CLIMB 판 4 층 18 CityLevel
+AP CHECK 좋음 부적 동작 발동
+[GAME] @@ 배지 획득: 승리!
+AP CHECK 좋음 가로에서도 단추가 화면 안 191.0/300
+AP CHECK 좋음 역행 단추 false 판 4
+[GAME] @@ 던전의 18층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 당신의 발걸음이 던전에 울려 퍼졌다.
+AP CHECK 좋음 머무름 18
+AP DONE
