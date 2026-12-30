@@ -1,0 +1,4 @@
+cov.exec
+log.txt
+n03_welcome_arrive_0.png
+n03_welcome_coin_0.png
