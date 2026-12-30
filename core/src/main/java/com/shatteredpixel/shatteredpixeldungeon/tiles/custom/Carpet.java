@@ -71,8 +71,42 @@ public class Carpet extends CustomTilemap {
 		tileOverrides.put(x + tileW*y, override);
 	}
 
+	//모드: 석상·받침대를 자체 타일에 그려 둔 층 (흡혈귀의 성·이차원의 성소). 도시의 융단과 석상 몸통이 덮여 그려지지 않도록
+	// 그 층 시트의 융단 칸을 쓰고, 석상·받침대·계단 자리는 비워 둠 (12-31 제보: 갑옷 석상의 몸통이 드워프 석상으로 보임)
+	private static String ownTiles(){
+		com.shatteredpixel.shatteredpixeldungeon.levels.Level l = Dungeon.level;
+		return com.shatteredpixel.shatteredpixeldungeon.levels.VampireCastle.isCastleLevel( l )
+				|| l instanceof com.shatteredpixel.shatteredpixeldungeon.levels.SanctuaryLevel ? l.tilesTex() : null;
+	}
+
+	@Override
+	protected int texSize() {
+		String own = ownTiles();
+		return own == null ? SIZE : com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonTilemap.tilePixels( own );
+	}
+
+	private boolean rug( int x, int y ){
+		if (x >= 0 && y >= 0 && x < tileW && y < tileH) return !tileOverrides.containsKey( x + tileW*y );
+		int c = tileX + x + (tileY + y) * Dungeon.level.width();
+		return c >= 0 && c < Dungeon.level.length() && Dungeon.level.map[c] == com.shatteredpixel.shatteredpixeldungeon.levels.Terrain.EMPTY_SP;
+	}
+
+	private Tilemap createOwn( String own ){
+		texture = own;
+		Tilemap v = super.create();
+		int[] data = new int[tileW*tileH];
+		for (int y = 0; y < tileH; y++) for (int x = 0; x < tileW; x++){
+			int bits = (rug( x, y-1 ) ? 0 : 1) + (rug( x+1, y ) ? 0 : 2) + (rug( x, y+1 ) ? 0 : 4) + (rug( x-1, y ) ? 0 : 8);
+			data[x + tileW*y] = !rug( x, y ) ? SKIP
+					: com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonTerrainTilemap.carpetVisual( own, bits );
+		}
+		v.map( data, tileW );
+		return v;
+	}
+
 	@Override
 	public Tilemap create() {
+		if (ownTiles() != null) return createOwn( ownTiles() );
 		//모드: 거대한 도서관의 융단은 청록과 황동
 		texture = com.shatteredpixel.shatteredpixeldungeon.Dungeon.level instanceof com.shatteredpixel.shatteredpixeldungeon.levels.FireBan ? Assets.Environment.CARPET_LIBRARY : Assets.Environment.CARPET;
 		Tilemap v = super.create();

@@ -153,6 +153,12 @@ public class DungeonTerrainTilemap extends DungeonTilemap {
 		if (pos + mapWidth >= size || map[pos + mapWidth] != Terrain.EMPTY_SP)          bits |= 4;
 		if (pos % mapWidth == 0 || map[pos - 1] != Terrain.EMPTY_SP)                    bits |= 8;
 		if (bits == 0) return -1;
+		return carpetVisual( Assets.Environment.TILES_VAMPIRE_CASTLE, bits );
+	}
+
+	//테두리 있는 융단은 흡혈귀의 성 시트에만 있음 (Carpet도 씀)
+	public static int carpetVisual( String tex, int bits ){
+		if (bits == 0 || !Assets.Environment.TILES_VAMPIRE_CASTLE.equals( tex )) return DungeonTileSheet.FLOOR_SP;
 		return bits <= 12 ? 131 + bits : 231 + bits;
 	}
 

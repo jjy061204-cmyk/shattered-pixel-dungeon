@@ -85,9 +85,14 @@ public abstract class CustomTilemap implements Bundlable {
 		return data;
 	}
 	
+	//모드: 그림의 칸 하나가 몇 픽셀인지 (흡혈귀의 성 시트는 24)
+	protected int texSize(){
+		return SIZE;
+	}
+
 	public Tilemap create(){
 		if (vis != null && vis.alive) vis.killAndErase();
-		vis = new Tilemap(texture, new TextureFilm( texture, SIZE, SIZE )){
+		vis = new Tilemap(texture, new TextureFilm( texture, texSize(), texSize() )){
 			@Override
 			public void update() {
 				super.update();
@@ -112,6 +117,7 @@ public abstract class CustomTilemap implements Bundlable {
 				}
 			}
 		};
+		if (texSize() != SIZE) vis.scale.set( SIZE / (float) texSize() );
 		vis.x = tileX*SIZE;
 		vis.y = tileY*SIZE;
 		return vis;
