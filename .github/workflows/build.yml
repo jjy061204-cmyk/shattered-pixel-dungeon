@@ -1,57 +1,57 @@
-name: Build APK
-on: [push, workflow_dispatch]
+name: sign test
+on: [push]
 permissions:
-  contents: write
+  contents: read
+  actions: read
 jobs:
-  build:
+  make:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: 17
-      - run: chmod +x gradlew
-      - run: ./gradlew android:assembleDebug
+      - run: |
+          set -e; mkdir a; U=https://github.com/$GITHUB_REPOSITORY/releases/download
+          curl -sfL -o a/move.apk $U/latest/MirrorPixelDungeon.apk; curl -sfL -o a/share.apk $U/share/MirrorPixelDungeon.apk; cp a/move.apk a/move2.apk; cp a/share.apk a/share2.apk
+          S=$(ls $ANDROID_HOME/build-tools/*/apksigner | sort -V | tail -1); $S sign --ks tools/signing/old.keystore --ks-pass pass:mirrorpd --out a/old.apk a/share.apk
+          mk(){ openssl ecparam -name prime256v1 -genkey -noout | openssl pkcs8 -topk8 -nocrypt -outform DER -out $1.pk8; openssl req -new -x509 -key $1.pk8 -keyform DER -sha256 -days 20000 -subj "/CN=$1" -out $1.pem; }
+          mk evil; V="$(base64 -w0 evil.pk8)"
+          MIRROR_KEY="$V" MIRROR_CERT=$PWD/evil.pem tools/signing/sign.sh a/share.apk a/evil.apk move >/dev/null
+          MIRROR_KEY="$V" MIRROR_CERT=$PWD/evil.pem tools/signing/sign.sh a/share.apk a/fake.apk share >/dev/null
+          rm -f a/*.idsig; ls -l a
       - uses: actions/upload-artifact@v4
-        with:
-          name: apk
-          path: android/build/outputs/apk/debug/*.apk
-      # 배포하는 APK에만 서명을 붙임 (비밀 값 MIRROR_KEY가 없거나 틀리면 여기서 멈추고 아무것도 올리지 않음)
-      - name: Sign
-        if: github.ref == 'refs/heads/master' || github.ref == 'refs/heads/share-release'
-        env:
-          MIRROR_KEY: ${{ secrets.MIRROR_KEY }}
+        with: { name: apks, path: a }
+  emu:
+    needs: make
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix: { api: [28, 31, 34, 35] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: apks }
+      - name: run
         run: |
-          MODE=move; if [ "$GITHUB_REF" = refs/heads/share-release ]; then MODE=share; fi
-          tools/signing/sign.sh android/build/outputs/apk/debug/*.apk MirrorPixelDungeon.apk $MODE
-      # master 빌드는 "latest" 릴리스에 apk 파일 그대로 올려, 압축 없이 바로 받을 수 있게 함
-      - name: Publish APK to the latest release
-        if: github.ref == 'refs/heads/master'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          git tag -f latest
-          git push -f origin latest
-          NOTES="$(git log -1 --pretty=%B | head -n 1)"
-          if gh release view latest >/dev/null 2>&1; then
-            gh release edit latest --notes "$NOTES"
-          else
-            gh release create latest --title "최신 빌드" --notes "$NOTES"
-          fi
-          gh release upload latest MirrorPixelDungeon.apk --clobber
-      # share-release 가지에 올리면 공유판("share" 릴리스)을 바꿈 — 안내 글은 docs/share_notes.md
-      - name: Publish the shared version
-        if: github.ref == 'refs/heads/share-release'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          git tag -f share
-          git push -f origin refs/tags/share
-          TITLE="Mirror Pixel Dungeon 공유판 ($(TZ=Asia/Seoul date +%Y-%m-%d))"
-          if gh release view share >/dev/null 2>&1; then
-            gh release upload share MirrorPixelDungeon.apk --clobber
-            gh release edit share --title "$TITLE" --notes-file docs/share_notes.md --latest
-          else
-            gh release create share MirrorPixelDungeon.apk --title "$TITLE" --notes-file docs/share_notes.md --latest
-          fi
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules; sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
+          B=$ANDROID_HOME/cmdline-tools/latest/bin; I="system-images;android-${{ matrix.api }};default;x86_64"
+          export ANDROID_AVD_HOME=$HOME/avds; mkdir -p out $ANDROID_AVD_HOME; sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/share/boost; df -h / /mnt | tee out/disk.txt; ls -l /dev/kvm | tee -a out/disk.txt
+          yes | $B/sdkmanager "emulator" "platform-tools" "$I" > /tmp/sdk.txt 2>&1 || true; tail -5 /tmp/sdk.txt | cut -c1-300
+          echo no | $B/avdmanager create avd -n t -k "$I" -d pixel_5 > out/avd.txt 2>&1 || cat out/avd.txt; sed -i 's/^disk.dataPartition.size.*/disk.dataPartition.size=4G/' $ANDROID_AVD_HOME/t.avd/config.ini || true
+          export PATH=$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools:$PATH
+          emulator -avd t -no-window -gpu swiftshader_indirect -no-audio -no-boot-anim -no-snapshot -memory 3072 > out/emu.txt 2>&1 &
+          timeout 200 adb wait-for-device || { tail -40 out/emu.txt; exit 1; }; for i in $(seq 1 120); do [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break; sleep 3; done; sleep 15
+          bash emu.sh ${{ matrix.api }}
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: "emu${{ matrix.api }}", path: out }
+  keep:
+    needs: emu
+    if: always()
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { pattern: "emu*", path: emu }
+      - run: |
+          git config user.name bot; git config user.email bot@users.noreply.github.com; git add -f emu; git commit -qm "결과 [skip ci]" || true; git push -q origin HEAD:check-sign
