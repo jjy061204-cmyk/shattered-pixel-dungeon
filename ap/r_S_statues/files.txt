@@ -1,0 +1,16 @@
+cov.exec
+log.txt
+n03_statues_d13_0_0.png
+n03_statues_d13_1_0.png
+n03_statues_d13_2_0.png
+n03_statues_d13_3_0.png
+n03_statues_d13_4_0.png
+n03_statues_d13_5_0.png
+n03_statues_d13_6_0.png
+n03_statues_d14_0_0.png
+n03_statues_d14_1_0.png
+n03_statues_d14_2_0.png
+n03_statues_d14_3_0.png
+n03_statues_d14_4_0.png
+n03_statues_d14_5_0.png
+n03_statues_d14_6_0.png
