@@ -1,0 +1,57 @@
+[Controllers] added manager for application, 1 managers active
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] @@ 던전의 3층으로 돌아왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 초보 탐험가 (6레벨 도달)
+AP START n03_knightfxD 화면층=3 level=SewerLevel feel=NONE view=8/8 lvl=6 HT=45 +1
+[GAME] @@ 배지 해금: 초보 몬스터 사냥꾼 (한 판에 적 10마리 처치)
+AP CHECK 좋음 무심의 일격 피해 77 0 0 0 시간 1.0 기세 1
+AP CHECK 좋음 무심의 일격 피해 52 0 0 0 시간 1.0 기세 1
+AP CHECK 좋음 무심의 일격 피해 40 0 0 0 시간 1.0 기세 1
+AP CHECK 좋음 무심의 일격 피해 50 0 0 0 시간 1.0 기세 1
+AP CHECK 좋음 무심의 일격 피해 20 0 0 0 시간 1.0 기세 1
+[GAME] ++ 오의, 무월참!
+AP CHECK 좋음 무월참 피해 36 43 33 62 시간 1.0
+[GAME] ++ 오의, 무월참!
+[GAME] @@ 배지 해금: 도적 해금! (한 판에 10번 기습 공격을 해서 도적 해금)
+AP CHECK 좋음 무월참 피해 34 48 21 38 시간 1.0
+[GAME] ++ 오의, 무월참!
+AP CHECK 좋음 무월참 피해 51 53 37 24 시간 1.0
+[GAME] ++ 오의, 무월참!
+AP CHECK 좋음 무월참 피해 54 31 41 44 시간 1.0
+[GAME] ++ 오의, 쌍룡 회천!
+AP CHECK 좋음 용이 나타남 1
+AP DRAGON 1 피해 8 16 7 0 용 1 KnightGuard Swordsmanship UpgradedSetTracker Charger Drawn1.0 Wheel
+AP DRAGON 2 피해 28 37 23 0 용 1 KnightGuard Swordsmanship UpgradedSetTracker Charger Drawn0.0 Wheel
+AP DRAGON 3 피해 34 47 23 0 용 1 KnightGuard Swordsmanship UpgradedSetTracker Charger Wheel
+AP DRAGON 4 피해 44 57 23 0 용 1 KnightGuard Swordsmanship UpgradedSetTracker Charger Wheel
+AP DRAGON 5 피해 53 67 23 0 용 0 KnightGuard Swordsmanship UpgradedSetTracker Charger
+AP DRAGON 6 피해 53 67 23 0 용 0 KnightGuard Swordsmanship UpgradedSetTracker Charger
+AP DRAGON 7 피해 53 67 23 0 용 0 KnightGuard Swordsmanship UpgradedSetTracker Charger
+AP CHECK 좋음 쌍룡 회천 피해 53 67 23 0 시간 8.0 남은 용 0
+[GAME] @@ 배지 해금: 능숙한 몬스터 사냥꾼 (한 판에 적 50마리 처치)
+[GAME] ++ 오의, 쌍룡 회천!
+AP CHECK 좋음 용이 나타남 1
+AP DRAGON 1 피해 29 16 25 0 용 1 KnightGuard Swordsmanship UpgradedSetTracker Charger Wheel
+AP DRAGON 2 피해 34 26 31 0 용 1 KnightGuard Swordsmanship UpgradedSetTracker Charger Wheel
+AP DRAGON 3 피해 50 45 55 0 용 1 KnightGuard Swordsmanship UpgradedSetTracker Charger Wheel
+[GAME] @@ 던전의 3층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+AP DRAGON 4 피해 50 45 55 0 용 0 KnightGuard Swordsmanship UpgradedSetTracker Wheel Charger
+AP DRAGON 5 피해 50 45 55 0 용 1 KnightGuard Swordsmanship UpgradedSetTracker Wheel Charger
+AP DRAGON 6 피해 50 45 55 0 용 0 KnightGuard Swordsmanship UpgradedSetTracker Charger
+AP DRAGON 7 피해 50 45 55 0 용 0 KnightGuard Swordsmanship UpgradedSetTracker Charger
+AP CHECK 좋음 쌍룡 회천 피해 50 45 55 0 시간 -13.0 남은 용 0
+AP FX 문제 0
+AP END n03_knightfxD turns=39 taken=0 maxHit=0 dodges=0 trapped=0 events={}
+AP DONE
