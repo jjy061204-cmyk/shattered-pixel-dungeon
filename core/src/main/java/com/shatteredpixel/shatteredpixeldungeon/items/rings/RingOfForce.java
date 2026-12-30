@@ -78,13 +78,17 @@ public class RingOfForce extends Ring {
 	@Override
 	public boolean doUnequip(Hero hero, boolean collect, boolean single) {
 		if (super.doUnequip(hero, collect, single)){
-			if (hero.buff(BrawlersStance.class) != null && hero.buff(Force.class) == null){
-				//clear brawler's stance if no ring of force is equipped
-				hero.buff(BrawlersStance.class).active = false;
-			}
+			dropStance(hero);
 			return true;
 		} else {
 			return false;
+		}
+	}
+
+	static void dropStance(Hero hero){
+		if (hero.buff(BrawlersStance.class) != null && hero.buff(Force.class) == null){
+			//clear brawler's stance if no ring of force is equipped
+			hero.buff(BrawlersStance.class).active = false;
 		}
 	}
 	
@@ -264,7 +268,12 @@ public class RingOfForce extends Ring {
 
 	@Override
 	public String info() {
-		String info = super.info();
+		return super.info() + duelistInfo();
+	}
+
+	//모드: 이끼 낀 반지도 함께 씀
+	String duelistInfo() {
+		String info = "";
 
 		if (Dungeon.hero != null && Dungeon.hero.heroClass == HeroClass.DUELIST
 			&& (anonymous || isIdentified() || isEquipped(Dungeon.hero))){

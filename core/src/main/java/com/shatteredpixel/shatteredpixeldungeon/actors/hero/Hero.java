@@ -1969,6 +1969,8 @@ public class Hero extends Char {
 			float ex = dmg * com.shatteredpixel.shatteredpixeldungeon.AnotherMode.SUMMONER_FRAIL;
 			dmg += (int) ex + (Random.Float() < ex - (int) ex ? 1 : 0);
 		}
+		//모드: 이끼 낀 반지 (받는 불 피해 증가)
+		dmg = com.shatteredpixel.shatteredpixeldungeon.items.rings.MossyRing.onHeroDamaged( this, dmg, src );
 		//모드: 역전의 영약 · 배수진의 영약
 		dmg = com.shatteredpixel.shatteredpixeldungeon.items.platinum.PlatinumTonic.onHeroDamaged( this, dmg );
 		//모드: 마도사 — 마나 아머(마법 한 번을 지움)·강철 살결·마력 치환

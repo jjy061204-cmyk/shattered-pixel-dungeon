@@ -74,6 +74,32 @@ public class Ring extends KindofMisc {
 	private static ItemStatusHandler<Ring> handler;
 	
 	private String gem;
+
+	//모드: 이 반지를 보석으로 품은 이끼 낀 반지 (있으면 세기와 장착 여부를 그 반지에 물음)
+	protected Ring host = null;
+
+	//모드: 효과의 종류 (이끼 낀 반지는 끼워진 보석의 반지, 아직 없으면 null)
+	public Class<? extends Ring> kind(){ return getClass(); }
+
+	//모드: 글과 수치를 보여 줄 반지
+	public Ring shown(){ return this; }
+
+	protected static String gemName( Class<? extends Ring> cls ){
+		return handler != null && handler.contains( cls ) ? handler.label( cls ) : "garnet";
+	}
+
+	protected static int gemIndex( Class<? extends Ring> cls ){
+		return gems.get( gemName( cls ) ) - ItemSpriteSheet.RING_GARNET;
+	}
+
+	private boolean kindKnown(){
+		return handler != null && kind() != null && handler.isKnown( kind() );
+	}
+
+	@Override
+	public boolean isEquipped( Hero hero ) {
+		return host != null ? host.isEquipped( hero ) : super.isEquipped( hero );
+	}
 	
 	//rings cannot be 'used' like other equipment, so they ID purely based on exp
 	private float levelsToID = 1;
@@ -92,7 +118,10 @@ public class Ring extends KindofMisc {
 	}
 
 	public static void saveSelectively( Bundle bundle, ArrayList<Item> items ) {
-		handler.saveSelectively( bundle, items );
+		//모드: 이끼 낀 반지는 끼워진 보석의 반지로 기억함
+		ArrayList<Item> kinds = new ArrayList<>( items );
+		for (Item i : items) if (i instanceof MossyRing) kinds.add( ((MossyRing) i).shown() );
+		handler.saveSelectively( bundle, kinds );
 	}
 	
 	@SuppressWarnings("unchecked")
@@ -157,13 +186,13 @@ public class Ring extends KindofMisc {
 	}
 	
 	public boolean isKnown() {
-		return anonymous || (handler != null && handler.isKnown( this ));
+		return anonymous || kindKnown();
 	}
 	
 	public void setKnown() {
 		if (!anonymous) {
 			if (!isKnown()) {
-				handler.know(this);
+				handler.know(kind());
 			}
 
 			if (Dungeon.hero.isAlive()) {
@@ -188,7 +217,7 @@ public class Ring extends KindofMisc {
 
 		//skip custom notes if anonymized and un-Ided
 		String desc;
-		if (anonymous && (handler == null || !handler.isKnown( this ))){
+		if (anonymous && !kindKnown()){
 			desc = desc();
 
 		} else {
@@ -392,6 +421,7 @@ public class Ring extends KindofMisc {
 
 	//just used for ring descriptions
 	public int soloBonus(){
+		if (host != null) return host.soloBonus();   //모드
 		if (cursed){
 			return Math.min( 0, Ring.this.level()-2 );
 		} else {
@@ -401,6 +431,7 @@ public class Ring extends KindofMisc {
 
 	//just used for ring descriptions
 	public int soloBuffedBonus(){
+		if (host != null) return host.soloBuffedBonus();   //모드
 		if (cursed){
 			return Math.min( 0, Ring.this.buffedLvl()-2 );
 		} else {
@@ -411,10 +442,10 @@ public class Ring extends KindofMisc {
 	//just used for ring descriptions
 	public int combinedBonus(Hero hero){
 		int bonus = 0;
-		if (hero.belongings.ring() != null && hero.belongings.ring().getClass() == getClass()){
+		if (hero.belongings.ring() != null && hero.belongings.ring().kind() == kind()){
 			bonus += hero.belongings.ring().soloBonus();
 		}
-		if (hero.belongings.misc() != null && hero.belongings.misc().getClass() == getClass()){
+		if (hero.belongings.misc() instanceof Ring && ((Ring)hero.belongings.misc()).kind() == kind()){
 			bonus += ((Ring)hero.belongings.misc()).soloBonus();
 		}
 		return bonus;
@@ -423,10 +454,10 @@ public class Ring extends KindofMisc {
 	//just used for ring descriptions
 	public int combinedBuffedBonus(Hero hero){
 		int bonus = 0;
-		if (hero.belongings.ring() != null && hero.belongings.ring().getClass() == getClass()){
+		if (hero.belongings.ring() != null && hero.belongings.ring().kind() == kind()){
 			bonus += hero.belongings.ring().soloBuffedBonus();
 		}
-		if (hero.belongings.misc() != null && hero.belongings.misc().getClass() == getClass()){
+		if (hero.belongings.misc() instanceof Ring && ((Ring)hero.belongings.misc()).kind() == kind()){
 			bonus += ((Ring)hero.belongings.misc()).soloBuffedBonus();
 		}
 		return bonus;

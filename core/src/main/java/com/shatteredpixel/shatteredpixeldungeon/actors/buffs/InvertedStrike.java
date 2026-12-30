@@ -149,7 +149,7 @@ public class InvertedStrike extends FlavourBuff {
 			Char ch = Actor.findChar( c );
 			if (ch == null || !ch.isAlive() || ch.alignment == Char.Alignment.ENEMY) continue;
 			int dmg = Random.NormalIntRange( min, max ) - (kind.magic() ? 0 : ch.drRoll());
-			if (dmg > 0) ch.damage( dmg, kind.magic() ? new com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Archmage.RawMagic() : kind == Kind.SPARK ? new Electricity() : this );
+			if (dmg > 0) ch.damage( dmg, kind == Kind.FIRE ? new com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Archmage.RawFire() : kind.magic() ? new com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Archmage.RawMagic() : kind == Kind.SPARK ? new Electricity() : this );
 			if (ch.isAlive()){
 				if (kind == Kind.GOO) Buff.affect( ch, Ooze.class ).set( Ooze.DURATION );
 				if (kind == Kind.FIRE) Buff.affect( ch, Burning.class ).reignite( ch, 4f );

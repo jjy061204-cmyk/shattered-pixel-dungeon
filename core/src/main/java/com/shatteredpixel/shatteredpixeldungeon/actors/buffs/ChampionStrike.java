@@ -281,7 +281,7 @@ public class ChampionStrike extends FlavourBuff {
 			if (!foe( ch )) continue;
 			met = true;
 			int dmg = Random.NormalIntRange( min, max ) - (style.magic() ? 0 : ch.drRoll());
-			if (dmg > 0) ch.damage( dmg, style.magic() ? new Archmage.RawMagic() : host );
+			if (dmg > 0) ch.damage( dmg, style == Style.FIRE ? new Archmage.RawFire() : style.magic() ? new Archmage.RawMagic() : host );
 			if (dmg > 0) drained += Math.round( dmg * drain );
 			if (ch.sprite != null && ch.sprite.visible){
 				if (style == Style.STEEL || style == Style.ROYAL || style == Style.SHADOW) new SheetFX( FxSheet.T_HIT ).at( ch.sprite.center() ).show();

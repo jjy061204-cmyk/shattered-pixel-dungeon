@@ -240,8 +240,8 @@ public class Trinity extends ArmorAbility {
 						+ " " + trinityItemUseText(spiritForm.getClass()), 6){
 					@Override
 					protected void onClick() {
-						if ((Dungeon.hero.belongings.ring() != null && Dungeon.hero.belongings.ring().getClass().equals(spiritForm.getClass()))
-								|| (Dungeon.hero.belongings.misc() != null && Dungeon.hero.belongings.misc().getClass().equals(spiritForm.getClass()))
+						if ((Dungeon.hero.belongings.ring() != null && Dungeon.hero.belongings.ring().kind() == spiritForm.getClass())
+								|| (Dungeon.hero.belongings.misc() != null && (Dungeon.hero.belongings.misc() instanceof Ring ? ((Ring) Dungeon.hero.belongings.misc()).kind() : Dungeon.hero.belongings.misc().getClass()) == spiritForm.getClass())
 								|| (Dungeon.hero.belongings.artifact() != null && Dungeon.hero.belongings.artifact().getClass().equals(spiritForm.getClass()))){
 							GLog.w(Messages.get(Trinity.class, "no_duplicate"));
 							hide();
@@ -351,6 +351,7 @@ public class Trinity extends ArmorAbility {
 				}
 			} else if (spell == SpiritForm.INSTANCE){
 				for (Class<?> cls : Catalog.RINGS.items()) {
+					if (cls == com.shatteredpixel.shatteredpixeldungeon.items.rings.MossyRing.class) continue;   //모드: 보석이 없으면 효과도 없음
 					if (Statistics.itemTypesDiscovered.contains(cls)) {
 						discoveredClasses.add(cls);
 					}

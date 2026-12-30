@@ -1,7 +1,7 @@
-# 동양풍 무기·합성 장비의 타격 이펙트 (12-25) → effects/arms_fx.png 48칸 7장 x 26줄, 원작 도트와 같은 굵기 1배 (코드 effects/ArmsFX.java)
+# 동양풍 무기·합성 장비의 타격 이펙트 (12-25) → effects/arms_fx.png 48칸 7장 x 29줄, 원작 도트와 같은 굵기 1배 (코드 effects/ArmsFX.java)
 #  평타마다 뜨지 않고 그 무기의 효과가 터졌을 때만 뜸(사용자 취향: 화려하고 난잡하지 않게). 그림을 돌리지 않고 0·45·90도를 따로 찍어 뒤집어 씀
 #  0~2 강철 참격(환도 발도·풍화륜·언월도 옆 베기) 3~5 호박빛 큰 참격(참마도) 6~8 귀신 참격(장도) 9~11 용의 참격(용살검·고룡대도) 12~14 부채 바람(철선)
-#  15 바람 고리(철선 능력) 16 회전 베기(언월도 능력) 17 룬 파동(룬 대검) 18 타격 별(죽도) 19 어둠의 뿌리(침식) 20 지진(지핵의 마법 막대) 21 빛·어둠 폭발(빛과 어둠의 마법 막대) 22 나락의 폭발(나락의 마법 막대, 3x3칸을 채움)      python3 fx.py [확인그림.png]
+#  15 바람 고리(철선 능력) 16 회전 베기(언월도 능력) 17 룬 파동(룬 대검) 18 타격 별(죽도) 19 어둠의 뿌리(침식) 20 지진(지핵의 마법 막대) 21 빛·어둠 폭발(빛과 어둠의 마법 막대) 22 나락의 폭발(나락의 마법 막대, 3x3칸을 채움) 23~25 범의 발톱(사인검) 26~28 명멸(명멸검)      python3 fx.py [확인그림.png]
 import os, sys
 import numpy as np
 from PIL import Image
@@ -11,7 +11,7 @@ A = F.A; hx = F.hx; N = 48; CNT = 7; ease, put, shard = F.ease, F.put, F.shard
 LAD = dict(steel=['6c7484', '8c96a6', 'aeb8c4', 'ccd4dc', 'e6ecf0', 'ffffff'], amber=['8a3c10', 'b85c18', 'dc8424', 'f0ac3c', 'fcd478', 'fff4d0'],
            ghost=['3a1c70', '5a30a4', '7c4ad0', '9c6cec', 'c4a0ff', 'f0e4ff'], dragon=['701414', 'a01c18', 'd0341c', 'f06424', 'fcac40', 'fff0b8'],
            wind=['4c8078', '68a094', '88bcac', 'a8d4c4', 'c8ecdc', 'f0fff8'], rune=['125c5c', '1a8482', '26aeac', '40e0d4', '90f4ea', 'e4fffa'],
-           root=['3a2450', '5c3a7a', '8a5ca8', 'b02860', 'f03c68', 'ffc0c8'], earth=['4c3416', '7a5426', 'a87838', 'e07820', 'ffb040', 'fff0b0'],
+           root=['3a2450', '5c3a7a', '8a5ca8', 'b02860', 'f03c68', 'ffc0c8'], dawn=['b87820', 'e0a030', 'f8c848', 'ffe27a', 'fff2b4', 'ffffff'], earth=['4c3416', '7a5426', 'a87838', 'e07820', 'ffb040', 'fff0b0'],
            light=['8e8e8e', 'a8a8a8', 'c2c2c2', 'dadada', 'eeeeee', 'ffffff'], tiger=['7a4a10', 'a87018', 'd89c28', 'f4c848', 'ffe894', 'fffbe0'], dark=['20103c', '3c1c70', '5c30a4', '8850dc', 'b888ff', 'ecdcff'])
 ALP = (.42, .52, .62, .72, .8, .88)
 def paint(v, lad, k=1.):
@@ -116,14 +116,21 @@ def tiger(t, d):
         v = put(v, (w > T) & (w < L) & (np.abs(q) < 1), (.55 + .45 * s) * (1 - .35 * np.abs(q)))
         if .3 < t: z = np.sin(np.pi * min(1, (t - .3) / .7)); x, y = u - c + 3.2, w - 15 + 3 * abs(i - 1); v = put(v, np.abs(x) / (4.2 * z + .1) + np.abs(y) / (1.2 * z + .1) < 1, 1.); v = put(v, np.abs(y) / (4.2 * z + .1) + np.abs(x) / (1.2 * z + .1) < 1, 1.)
     return paint(v, 'tiger', .55 + .5 * f)
-ROWS = [(fn, d) for fn in (steel, amber, ghost, dragon, wind) for d in (0, 45, 90)] + [(lambda t: ring(t, 'wind', 9, 21, 2.2, 200, 4), None), (lambda t: ring(t, 'steel', 13, 18, 4.2, 330, 2), None), (rune, None), (star, None), (roots, None), (quake, None), (polar, None), (abyss, None)] + [(tiger, d) for d in (0, 45, 90)]
+def flicker(t, d):
+    # 명멸: 빛의 참격이 번쩍 지나가고, 같은 자리를 어둠의 참격이 거꾸로 따라가며 꺼뜨림 (명멸검)
+    u, w = F.field(N, d); f = 1 - max(0, t - .25) / .45; f = max(0, f); v = np.zeros_like(u)
+    if f > 0: v = arc(v, u, w, -12, 16, 2.6 * f ** .7 + .1, -68 + 60 * max(0, t - .2), -68 + 136 * ease(t / .3, 1.6), .6 + .4 * f)
+    A1 = paint(v, 'dawn', .6 + .5 * f); g = max(0, t - .3) / .7; k = np.zeros_like(u)
+    if g > 0: k = arc(k, u, -w, -12, 16, 2.4 * (1 - g) ** .6 + .1, -68 + 90 * g ** 1.6, -68 + 136 * ease(g / .4, 1.6), .75 * (1 - g) ** .5)
+    B1 = paint(k, 'dark', .75 + .4 * (1 - g)); return np.where(A1[..., 3:] >= B1[..., 3:], A1, B1).astype(np.uint8)
+ROWS = [(fn, d) for fn in (steel, amber, ghost, dragon, wind) for d in (0, 45, 90)] + [(lambda t: ring(t, 'wind', 9, 21, 2.2, 200, 4), None), (lambda t: ring(t, 'steel', 13, 18, 4.2, 330, 2), None), (rune, None), (star, None), (roots, None), (quake, None), (polar, None), (abyss, None)] + [(fn, d) for fn in (tiger, flicker) for d in (0, 45, 90)]
 def main(pv=None):
     o = np.zeros((len(ROWS) * N, CNT * N, 4), np.uint8)
     for r, (fn, d) in enumerate(ROWS):
         for k in range(CNT): t = (k + .2) / CNT; o[r * N:r * N + N, k * N:k * N + N] = fn(t) if d is None else fn(t, d)
     im = Image.fromarray(o); im.save(A + 'effects/arms_fx.png'); print(im.size)
     if pv:
-        rows = [1, 4, 7, 10, 16, 17, 19, 23, 24, 25]; W = Image.new('RGBA', (2 * CNT * N + 8, 5 * N), (70, 62, 56, 255))
+        rows = [1, 4, 7, 10, 16, 17, 21, 26, 27, 28]; W = Image.new('RGBA', (2 * CNT * N + 8, 5 * N), (70, 62, 56, 255))
         for j, r in enumerate(rows): W.alpha_composite(im.crop((0, r * N, CNT * N, r * N + N)), (j % 2 * (CNT * N + 8), j // 2 * N))
         W.resize((W.width * 2, W.height * 2), 0).save(pv)
 if __name__ == '__main__': main(*sys.argv[1:2])

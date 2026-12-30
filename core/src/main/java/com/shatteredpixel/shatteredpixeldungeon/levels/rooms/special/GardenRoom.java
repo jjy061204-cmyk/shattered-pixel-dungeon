@@ -21,9 +21,11 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.levels.rooms.special;
 
+import com.shatteredpixel.shatteredpixeldungeon.Challenges;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Foliage;
 import com.shatteredpixel.shatteredpixeldungeon.items.keys.IronKey;
+import com.shatteredpixel.shatteredpixeldungeon.items.rings.MossyRing;
 import com.shatteredpixel.shatteredpixeldungeon.levels.Level;
 import com.shatteredpixel.shatteredpixeldungeon.levels.Terrain;
 import com.shatteredpixel.shatteredpixeldungeon.levels.painters.Painter;
@@ -43,7 +45,9 @@ public class GardenRoom extends SpecialRoom {
 		level.addItemToSpawn( new IronKey( Dungeon.depth ) );
 
 		int bushes = Random.Int(3);
-		if (bushes == 0) {
+		if (Dungeon.isChallenged( Challenges.NO_HERBALISM )) {
+			mossyRing( level, plantPos( level ) );
+		} else if (bushes == 0) {
 			level.plant(new Sungrass.Seed(), plantPos( level ));
 		} else if (bushes == 1) {
 			level.plant(new BlandfruitBush.Seed(), plantPos( level ));
@@ -62,6 +66,12 @@ public class GardenRoom extends SpecialRoom {
 			}
 		}
 		level.blobs.put( Foliage.class, light );
+	}
+	
+	//모드: 황무지 도전에서는 식물이 자라지 않으니, 그 자리에 이끼 낀 반지가 있음
+	public static void mossyRing( Level level, int cell ){
+		level.map[cell] = Terrain.GRASS;
+		level.drop( MossyRing.gift(), cell );
 	}
 	
 	private int plantPos( Level level ){

@@ -429,7 +429,7 @@ public class ModernClerk extends Shopkeeper {
 
 	//toCoin: 금화 -> 코인, 아니면 코인 -> 금화
 	private void showExchange( final boolean toCoin ){
-		final int have = toCoin ? Dungeon.gold : ModernCoin.count();
+		final int have = toCoin ? Dungeon.gold : ModernCoin.exchangeable();
 		final ArrayList<String> options = new ArrayList<>();
 		final ArrayList<Integer> amounts = new ArrayList<>();
 		for (int n : EXCHANGE_STEPS){
@@ -442,7 +442,7 @@ public class ModernClerk extends Shopkeeper {
 
 		CurrencyIndicator.showGold = true;
 		GameScene.show( new ClerkWnd( sprite(), txt( toCoin ? "to_coin" : "to_gold" ),
-				txt( toCoin ? "exchange_body_to_coin" : "exchange_body_to_gold", Dungeon.gold, ModernCoin.count() ),
+				txt( toCoin ? "exchange_body_to_coin" : "exchange_body_to_gold", Dungeon.gold, toCoin ? ModernCoin.count() : have ),
 				options.toArray( new String[0] ) ){
 			@Override
 			protected boolean enabled( int i ) {
@@ -473,7 +473,7 @@ public class ModernClerk extends Shopkeeper {
 			ModernCoin.give( n );
 			GLog.p( txt( "exchanged_to_coin", n, n ) );
 		} else {
-			if (!ModernCoin.spend( n )) { say( txt( "no_money" ) ); return; }
+			if (!ModernCoin.cashOut( n )) { say( txt( "no_money" ) ); return; }
 			Dungeon.gold += n;
 			GLog.p( txt( "exchanged_to_gold", n, n ) );
 		}

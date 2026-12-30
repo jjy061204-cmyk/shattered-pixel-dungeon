@@ -52,6 +52,8 @@ public class Archmage extends Tengu {
 
 	//주문 피해: 마도사의 마나 아머로 막을 수 있음
 	public static class RawMagic {}
+	//불 속성인 주문 피해 (이끼 낀 반지가 더 크게 받음)
+	public static class RawFire extends RawMagic {}
 
 	private int backlash = 0;       //남은 역류 턴
 	private int turnsToBig = 3;     //큰 마법까지 남은 시전

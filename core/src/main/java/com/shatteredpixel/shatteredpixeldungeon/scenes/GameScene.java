@@ -596,6 +596,7 @@ public class GameScene extends PixelScene {
 				//모드: 현대 세계 층 도착 안내
 				if (Dungeon.level instanceof ModernLevel){
 					GLog.h(Messages.get(ModernLevel.class, "arrive"));
+					com.shatteredpixel.shatteredpixeldungeon.items.modern.ModernCoin.welcome();
 				}
 				break;
 			case DESCEND:

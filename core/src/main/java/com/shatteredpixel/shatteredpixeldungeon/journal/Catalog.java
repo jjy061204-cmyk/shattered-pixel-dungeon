@@ -250,7 +250,8 @@ public enum Catalog {
 		MELEE_WEAPONS.addItems(Generator.Category.WEP_T5.classes);
 		//합성 장비 (연금술 솥, items/Synthesis)
 		MELEE_WEAPONS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.AncientRuneSword.class, com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.HauntedKatana.class,
-				com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.DragonSlayer.class, com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.GreatDragonBlade.class);
+				com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.DragonSlayer.class, com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.GreatDragonBlade.class,
+				com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.FlickerBlade.class);
 		MELEE_WEAPONS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.ErodedLongsword.class, com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.ErodedBattleAxe.class, com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.ErodedFlail.class, com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.ErodedRunicBlade.class, com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.ErodedAssassinsBlade.class, com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.ErodedCrossbow.class, com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.ErodedKatana.class, com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.ErodedCrescentBlade.class, com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.ErodedPyeongon.class);
 
 		ARMOR.addItems(Generator.Category.ARMOR.classes);
@@ -278,6 +279,7 @@ public enum Catalog {
 				com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfOvercharge.class, com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfThundercloud.class);   //합성
 
 		RINGS.addItems(Generator.Category.RING.classes);
+		RINGS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.rings.MossyRing.class);   //모드: 황무지 도전의 정원 방
 
 		ARTIFACTS.addItems(Generator.Category.ARTIFACT.classes);
 		ARTIFACTS.addItems(com.shatteredpixel.shatteredpixeldungeon.items.artifacts.DemonContract.class);   //모드: 뒤집힌 던전 전용

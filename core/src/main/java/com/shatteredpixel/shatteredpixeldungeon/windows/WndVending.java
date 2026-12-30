@@ -47,6 +47,7 @@ public class WndVending extends Window {
 	private final int cell;
 
 	private int credit = 0;
+	private int creditBonus = 0;   //넣은 코인 가운데 현대 세계 전용 코인
 
 	private Image[] lights = new Image[SLOTS];
 	private ModernDigits[] prices = new ModernDigits[SLOTS];
@@ -233,8 +234,10 @@ public class WndVending extends Window {
 			say( "no_coin" );
 			return;
 		}
+		int bonus = ModernCoin.bonusCount();
 		if (!ModernCoin.spend( n )) return;
 		credit += n;
+		creditBonus += bonus - ModernCoin.bonusCount();
 		Sample.INSTANCE.play( Assets.Sounds.GOLD, 0.8f, 1.3f );
 		ledFlash = null;
 		refresh();
@@ -260,6 +263,7 @@ public class WndVending extends Window {
 			return;
 		}
 		credit -= p;
+		creditBonus = Math.max( 0, creditBonus - p );
 		stock[i]--;
 		Sample.INSTANCE.play( Assets.Sounds.CLICK );
 		//기계가 움직이는 소리 뒤에 덜컹
@@ -303,7 +307,8 @@ public class WndVending extends Window {
 			if (sound) Sample.INSTANCE.play( Assets.Sounds.CLICK );
 			return;
 		}
-		ModernCoin.give( credit );
+		ModernCoin.give( credit, creditBonus );
+		creditBonus = 0;
 		if (sound) {
 			Sample.INSTANCE.play( Assets.Sounds.GOLD, 1f, 0.8f );
 			say( "returned", credit );

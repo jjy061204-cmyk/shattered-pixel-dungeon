@@ -1044,7 +1044,8 @@ public abstract class Mob extends Char {
 			return state == SLEEPING && (!attacking || enemy.canSurpriseAttack());
 		}
 		return enemy == Dungeon.hero
-				&& (enemy.invisible > 0 || !enemySeen || (fieldOfView != null && fieldOfView.length == Dungeon.level.length() && !fieldOfView[enemy.pos]))
+				&& (enemy.invisible > 0 || !enemySeen || (fieldOfView != null && fieldOfView.length == Dungeon.level.length() && !fieldOfView[enemy.pos])
+						|| com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.FlickerBlade.loses( this ))   //모드: 명멸검
 				&& (!attacking || enemy.canSurpriseAttack());
 	}
 

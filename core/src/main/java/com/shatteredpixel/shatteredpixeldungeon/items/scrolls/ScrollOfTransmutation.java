@@ -38,6 +38,7 @@ import com.shatteredpixel.shatteredpixeldungeon.items.potions.brews.Brew;
 import com.shatteredpixel.shatteredpixeldungeon.items.potions.elixirs.Elixir;
 import com.shatteredpixel.shatteredpixeldungeon.items.potions.exotic.ExoticPotion;
 import com.shatteredpixel.shatteredpixeldungeon.items.quest.Pickaxe;
+import com.shatteredpixel.shatteredpixeldungeon.items.rings.MossyRing;
 import com.shatteredpixel.shatteredpixeldungeon.items.rings.Ring;
 import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.exotic.ExoticScroll;
 import com.shatteredpixel.shatteredpixeldungeon.items.stones.Runestone;
@@ -295,7 +296,9 @@ public class ScrollOfTransmutation extends InventoryScroll {
 		Ring n;
 		do {
 			n = (Ring)Generator.randomUsingDefaults( Generator.Category.RING );
-		} while (Challenges.isItemBlocked(n) || n.getClass() == r.getClass());
+		} while (Challenges.isItemBlocked(n) || n.getClass() == r.kind());
+		//모드: 이끼 낀 반지는 보석만 바뀜
+		if (r instanceof MossyRing) n = MossyRing.of( n.getClass() );
 		
 		n.level(0);
 		
