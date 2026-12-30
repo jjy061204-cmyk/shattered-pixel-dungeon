@@ -36,6 +36,8 @@ public class ArmsFX extends Image {
 
 	//사인검: 범의 발톱 (참격처럼 줄 셋)
 	public static final int TIGER = 23;
+	//명멸검: 빛의 참격을 어둠의 참격이 꺼뜨림 (줄 셋)
+	public static final int FLICKER = 26;
 
 	private static final int SIZE = 48, FRAMES = 7;
 	private static final float FRAME_TIME = 0.045f;

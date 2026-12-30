@@ -114,7 +114,7 @@ public class StoneOfIntuition extends InventoryStone {
 				protected void onClick() {
 					super.onClick();
 					useAnimation();
-					if (item.getClass() == curGuess){
+					if ((item instanceof Ring ? ((Ring) item).kind() : item.getClass()) == curGuess){
 						if (item instanceof Ring){
 							((Ring) item).setKnown();
 							Item.updateQuickslot();

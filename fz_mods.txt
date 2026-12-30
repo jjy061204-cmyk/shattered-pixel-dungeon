@@ -414,6 +414,7 @@ com.shatteredpixel.shatteredpixeldungeon.items.quest.LibrarianTrace
 com.shatteredpixel.shatteredpixeldungeon.items.quest.LightDarkShard
 com.shatteredpixel.shatteredpixeldungeon.items.quest.RuneCrystal
 com.shatteredpixel.shatteredpixeldungeon.items.quest.YogRelic
+com.shatteredpixel.shatteredpixeldungeon.items.rings.MossyRing
 com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfAmbush
 com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfFocus
 com.shatteredpixel.shatteredpixeldungeon.items.summoner.ContractRing
@@ -477,6 +478,7 @@ com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.ErodedRunicBlade
 com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.EtherClay
 com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.EtherForms
 com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Excalibur
+com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.FlickerBlade
 com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.ForbiddenGrimoire
 com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.FourTigerSword
 com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.FurnaceAxe

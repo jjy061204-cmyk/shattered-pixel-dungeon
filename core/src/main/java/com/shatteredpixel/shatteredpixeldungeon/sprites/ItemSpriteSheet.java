@@ -1337,7 +1337,14 @@ public class ItemSpriteSheet {
 	public static final int ARCANE_TOME         =                    xy(14, 57); //마도서
 	public static final int SCHOOL_GRIMOIRE     =                    xy(15, 57); //대마법사의 마법서
 	public static final int COMPLETE_SEAL       =                    xy(16, 57); //완전한 인장
+	//모드: 명멸검·이끼 낀 반지 열넷 (보석 차례는 RING_GARNET부터와 같음, tools/art-src/mossy/mossy.py)
+	public static final int FLICKER_BLADE       =                    xy(13, 63);
+	public static final int[] MOSSY_RINGS = {
+			xy(9, 64), xy(10, 64), xy(11, 64), xy(12, 64), xy(13, 64), xy(14, 64), xy(15, 64), xy(16, 64),
+			xy(11, 29), xy(12, 29), xy(13, 29), xy(14, 29), xy(15, 29), xy(16, 29) };
 	static{
+		assignItemRect( FLICKER_BLADE, 14, 15 );
+		for (int i : MOSSY_RINGS) assignItemRect( i, 9, 10 );
 		assignItemRect( LIGHT_DARK_SHARD, 14, 16 );
 		assignItemRect( EARTH_CORE, 15, 16 );
 		assignItemRect( ABYSS_ROOT, 15, 16 );

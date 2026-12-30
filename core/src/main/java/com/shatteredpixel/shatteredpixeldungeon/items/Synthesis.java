@@ -55,6 +55,7 @@ import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.ErodedPyeongo
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.ErodedLongsword;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.ErodedRunicBlade;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Flail;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.FlickerBlade;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.GreatDragonBlade;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Greatsword;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.HauntedKatana;
@@ -86,6 +87,7 @@ public class Synthesis extends Recipe {
 			{ WandOfOvercharge.class, ChargedSpellbook.class, WandOfMagicMissile.class },
 			{ WandOfThundercloud.class, ChargedSpellbook.class, WandOfLightning.class },
 
+			{ FlickerBlade.class, LightDarkShard.class, AssassinsBlade.class },   //12-31, 사용자 요청
 			{ WandOfPrism.class, LightDarkShard.class, WandOfPrismaticLight.class },
 			{ WandOfDestruction.class, LightDarkShard.class, WandOfDisintegration.class },
 			{ WandOfLightAndDark.class, LightDarkShard.class, WandOfPrismaticLight.class, WandOfDisintegration.class },

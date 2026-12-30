@@ -48,6 +48,10 @@ public class SecretGardenRoom extends SecretRoom {
 		
 		entrance().set( Door.Type.HIDDEN );
 		
+		//모드: 황무지 도전
+		if (com.shatteredpixel.shatteredpixeldungeon.Dungeon.isChallenged( com.shatteredpixel.shatteredpixeldungeon.Challenges.NO_HERBALISM ))
+			com.shatteredpixel.shatteredpixeldungeon.levels.rooms.special.GardenRoom.mossyRing( level, plantPos( level ) );
+
 		level.plant(new Starflower.Seed(), plantPos(level));
 		level.plant(new WandOfRegrowth.Seedpod.Seed(), plantPos( level ));
 		level.plant(new WandOfRegrowth.Dewcatcher.Seed(), plantPos( level ));
