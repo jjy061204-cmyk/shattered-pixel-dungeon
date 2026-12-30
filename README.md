@@ -1,48 +1,54 @@
-# Shattered Pixel Dungeon
+# Mirror Pixel Dungeon (미러 픽셀 던전)
 
-[Shattered Pixel Dungeon](https://shatteredpixel.com/shatteredpd/) is an open-source traditional roguelike dungeon crawler with randomized levels and enemies, and hundreds of items to collect and use. It's based on the [source code of Pixel Dungeon](https://github.com/00-Evan/pixel-dungeon-gradle), by [Watabou](https://watabou.itch.io/).
+오픈소스 로그라이크 [Shattered Pixel Dungeon(녹픽던)](https://github.com/00-Evan/shattered-pixel-dungeon)을 바탕으로 만든 **비공식 팬 모드**입니다. 원작 v4.0.4에 새 영웅 열과 갈림길 지역, 보스, 장비를 더했습니다.
 
-Shattered Pixel Dungeon currently compiles for Android, iOS, and Desktop platforms. You can find official releases of the game on:
+### [📥 안드로이드 APK 받기](https://github.com/jjy061204-cmyk/shattered-pixel-dungeon/releases/download/share/MirrorPixelDungeon.apk)
 
-[![Get it on Google Play](https://shatteredpixel.com/assets/images/badges/gplay.png)](https://play.google.com/store/apps/details?id=com.shatteredpixel.shatteredpixeldungeon)
-[![Download on the App Store](https://shatteredpixel.com/assets/images/badges/appstore.png)](https://apps.apple.com/app/shattered-pixel-dungeon/id1563121109)
-[![Steam](https://shatteredpixel.com/assets/images/badges/steam.png)](https://store.steampowered.com/app/1769170/Shattered_Pixel_Dungeon/)<br>
-[![GOG.com](https://shatteredpixel.com/assets/images/badges/gog.png)](https://www.gog.com/game/shattered_pixel_dungeon)
-[![Itch.io](https://shatteredpixel.com/assets/images/badges/itch.png)](https://shattered-pixel.itch.io/shattered-pixel-dungeon)
-[![Github Releases](https://shatteredpixel.com/assets/images/badges/github.png)](https://github.com/00-Evan/shattered-pixel-dungeon/releases)
+설치 방법과 알아 둘 것은 [공유판 안내](https://github.com/jjy061204-cmyk/shattered-pixel-dungeon/releases/tag/share)에 있습니다. 안드로이드 5.0 이상에서 돌아가며, 원작과 다른 앱으로 설치되어 원작의 저장은 건드리지 않습니다.
 
-- If you like this game, please consider [supporting me on Patreon](https://www.patreon.com/ShatteredPixel)!
-- There is an official blog for this project at [ShatteredPixel.com](https://www.shatteredpixel.com/blog/).
-- The game also has a translation project hosted on [Transifex](https://explore.transifex.com/shattered-pixel/shattered-pixel-dungeon/).
+![기사단장, 마도사, 소환사, 마스터](docs/images/heroes.png)
 
-## Notes for Developers:
+## 무엇이 들어 있나요
 
-(Last Updated December 2026)
+**새 영웅 열**
 
-### Contributing
+| | |
+|---|---|
+| **기사단장** | 유파마다 다른 검술과 공격·방어 자세 |
+| **마도사** | 지팡이 대신 마나와 마도서, 열두 학파의 마법 |
+| **유물수집가** | 유물마다 숨은 고유 능력, 유물 도금과 폭주 |
+| **정령사** | 정령을 불러 쏘고 장비에 깃들게 함 |
+| **마법 기사** | 여러 무기 모양으로 빚는 에테르 점토 (만드는 중) |
+| **뱀파이어** | 생명력을 빼앗아 채우는 핏빛 성배 |
+| **테이머** | 쓰러뜨린 몬스터를 잡아 키우고 진화시킴 |
+| **소환사** | 1성부터 5성까지 소환수 84종 |
+| **도박사** | 카드와 동전, 뽑기 장비 |
+| **마스터** | 6성 전설 장비까지 노리는 또 다른 도박사 |
 
-Thank you for the interest, but **this repository does not accept pull requests!** The code here is provided in hopes that others may find it useful for their own projects, not to allow community contribution. 
+원작 영웅에게도 막대 장인, 투척수, 자객 같은 새 전직이 있습니다. 새 영웅 가운데 여덟은 영웅 선택 화면의 **어나더** 단추를 누르면 나옵니다.
 
-Issue reports of all kinds (bug reports, feature requests, etc.) are welcome.
+![쌍룡 회천, 만검귀종, 홍염](docs/images/battle.png)
 
-### Use of Generative AI
+**새 지역과 보스**
 
-Shattered Pixel Dungeon is made by humans (me, I'm the human), for humans. Generative AI in its current form is privately owned technology built on mass-theft, which is actively attempting to replace the very people it has stolen from. **This project does not use genAI/LLMs in ANY way.**
+- 10층과 20층 아래에서 다음 지역을 고르는 갈림길: 놀 제국, 흡혈귀의 성, 수정 광맥, 고룡의 둥지, 거대한 도서관
+- 25층 아래로 이어지는 26~30층 깨어진 이차원
+- 차원 이동 카드로 다녀오는 현대 도시
+- 25층에서 시작해 지상으로 올라가는 도전 '뒤집힌 던전'
 
-If you are considering using genAI when making your own Pixel Dungeon version, **DON'T**. If you do use AI, do not message me asking for help, advice, permission, etc. I don't want anything to do with you.
+**새 장비**
 
-### Documentation
+- 동양풍·조선 무기, 보스 소재로 만드는 합성 장비, 새 마법 막대와 유물, 마법부여와 상형문자
 
-If you'd like to work with the code, you can find the following guides in `/docs`:
-- [Quick Setup (desktop only)](docs/quick-setup.md)
-- [Getting Started](docs/getting-started.md)
-  - [Compiling for Desktop Platforms](docs/compiling-for-desktop.md)
-  - [Compiling for Android](docs/compiling-for-android.md)
-  - [Compiling for iOS](docs/compiling-for-ios.md)
-- [Recommended changes for making your own version](docs/recommended-changes.md)
-  - **This section has important details If you plan to distribute your PD version on storefronts like Google Play!**
-- There are also some doc pages to help make working with the code easier:
-  - [Working with Messages](docs/working-with-messages.md)
-  - [Working with Sprites](docs/working-with-sprites.md)
+![현대 도시와 거대한 도서관](docs/images/places.png)
 
-Please also feel free to message me if you'd like any help/advice working with the code, or have suggestions for other things you'd like to see explained here! I am actively trying to make Shattered's codebase easier for humans (not AI) to work with, and so I hope to continue expanding these docs where it makes sense to do so.
+## 원작과 라이선스
+
+- 원작: **Shattered Pixel Dungeon** © Evan Debenham ([ShatteredPixel.com](https://shatteredpixel.com/shatteredpd/)), 그 바탕인 **Pixel Dungeon** © Oleg Dolya (Watabou). 그림·음악·효과음을 만든 분들은 게임 안 '정보' 화면에 그대로 적혀 있습니다.
+- 이 저장소는 2026년 11월부터 원작을 고친 판이며, 원작과 같은 [GNU GPL v3](LICENSE.txt)를 따릅니다. 게임의 전체 소스가 이곳에 있습니다.
+- 원작 개발자와는 관계가 없습니다. 이 모드의 버그를 원작 쪽에 문의하지 말아 주세요.
+- 모드에서 더한 코드와 그림에는 생성형 AI의 도움을 받은 것이 많습니다. 원작 Shattered Pixel Dungeon은 생성형 AI를 쓰지 않습니다.
+
+---
+
+**English** — An unofficial fan mod of [Shattered Pixel Dungeon](https://github.com/00-Evan/shattered-pixel-dungeon) v4.0.4 with ten new heroes, branching regions, new bosses and gear (Korean and English). Licensed under GPLv3, not affiliated with the original developer; please don't report this mod's bugs to them. Much of the added code and art was made with the help of generative AI; the original game uses none. [Download the APK](https://github.com/jjy061204-cmyk/shattered-pixel-dungeon/releases/download/share/MirrorPixelDungeon.apk). Build guides are in [`/docs`](docs/getting-started.md).

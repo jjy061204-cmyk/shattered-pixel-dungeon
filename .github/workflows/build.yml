@@ -33,3 +33,19 @@ jobs:
             gh release create latest --title "최신 빌드" --notes "$NOTES"
           fi
           gh release upload latest MirrorPixelDungeon.apk --clobber
+      # share-release 가지에 올리면 공유판("share" 릴리스)을 바꿈 — 안내 글은 docs/share_notes.md
+      - name: Publish the shared version
+        if: github.ref == 'refs/heads/share-release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp android/build/outputs/apk/debug/*.apk MirrorPixelDungeon.apk
+          git tag -f share
+          git push -f origin refs/tags/share
+          TITLE="Mirror Pixel Dungeon 공유판 ($(TZ=Asia/Seoul date +%Y-%m-%d))"
+          if gh release view share >/dev/null 2>&1; then
+            gh release upload share MirrorPixelDungeon.apk --clobber
+            gh release edit share --title "$TITLE" --notes-file docs/share_notes.md --latest
+          else
+            gh release create share MirrorPixelDungeon.apk --title "$TITLE" --notes-file docs/share_notes.md --latest
+          fi
