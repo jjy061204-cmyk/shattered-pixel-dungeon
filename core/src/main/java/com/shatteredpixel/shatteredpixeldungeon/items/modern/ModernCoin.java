@@ -29,6 +29,11 @@ public class ModernCoin extends Item {
 	//현대 세계에 들어올 때마다 받는 전용 코인 (12-31, 사용자 요청). 먼저 쓰이고, 금화로 바꾸거나 던전에서 팔 수 없음
 	public static final int WELCOME = 1500;
 
+	//현대 세계의 물가: 상품의 값에 곱함 (12-31, 사용자 요청으로 낮춤 — 예전에는 던전 상점과 같은 5 x 지역이라 10층 15배, 25층 30배였음.
+	// 지금은 10층 6배, 15층 7배, 20층 8배, 25층 9배). 던전에서 되파는 값(1배)보다는 언제나 비쌈
+	public static int rate(){ return rate( Dungeon.depth / 5 + 1 ); }
+	public static int rate( int tier ){ return 3 + tier; }
+
 	private int bonus = 0;
 
 	public static void welcome(){

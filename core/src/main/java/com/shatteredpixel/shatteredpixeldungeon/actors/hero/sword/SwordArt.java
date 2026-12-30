@@ -230,6 +230,8 @@ public enum SwordArt {
 		s.spendMomentum( cost );
 		s.setLastArt( this );
 		Invisibility.dispel();
+		//앞에 쓴 능력(공방일체 따위)의 몸짓이 남아 있으면, 그 몸짓이 끝나며 기술이 터지기 전에 조작이 돌아옴
+		hero.sprite.idle();
 		switch (this){
 			case FRONT_CUT:   swing( hero, s, foe, 1.3f, true, 1, new Hit(){ public void on( Char e ){ if (e.isAlive()) Buff.prolong( e, Vulnerable.class, 3f ); } } ); break;
 			case SHOULDER:    swing( hero, s, foe, 0.6f, true, 1, new Hit(){ public void on( Char e ){ shove( hero, e ); } } ); break;

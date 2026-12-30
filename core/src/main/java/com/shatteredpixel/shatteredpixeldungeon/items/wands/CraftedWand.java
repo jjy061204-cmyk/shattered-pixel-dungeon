@@ -329,9 +329,10 @@ public class CraftedWand extends DamageWand {
 				Sample.INSTANCE.play( Assets.Sounds.CHARGEUP, 0.7f, 1.4f );
 				break;
 			case REGROWTH: {
-				targets = seeds( cell );
+				//첫 씨앗이 그 자리에서 터지면(콜백이 바로 불리면) targets가 비워지므로 먼저 베껴 둠
+				ArrayList<Char> sown = new ArrayList<>( targets = seeds( cell ) );
 				bolt( cell, callback );
-				for (int i = 1; i < targets.size(); i++) bolt( targets.get( i ).pos, null );
+				for (int i = 1; i < sown.size(); i++) bolt( sown.get( i ).pos, null );
 				break;
 			}
 			default:
