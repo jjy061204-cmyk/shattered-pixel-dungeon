@@ -1,6 +1,6 @@
 # Mirror Pixel Dungeon — 지금까지 추가한 것 (2026-12-30 기준, 우사기 토벌봉은 삭제)
 
-녹픽던(Shattered Pixel Dungeon) 포크 · 패키지 com.jjy.mirrorpixeldungeon · 2026-11-08 시작, 커밋 307개
+녹픽던(Shattered Pixel Dungeon) 포크 · 패키지 com.jjy.mirrorpixeldungeon · 2026-11-08 시작, 커밋 311개
 APK: https://github.com/jjy061204-cmyk/shattered-pixel-dungeon/releases/download/latest/MirrorPixelDungeon.apk
 
 ---
@@ -18,7 +18,7 @@ APK: https://github.com/jjy061204-cmyk/shattered-pixel-dungeon/releases/download
 
 | 영웅 | 시작 장비 | 전직 | 갑옷 능력 | 상태 |
 |---|---|---|---|---|
-| 유물수집가 | 단검 + 대도의 팔찌 + 액체 황금 | 공명술사 · 보관인 | 유물 개방 · 유물 폭주 (+ 도적의 셋) | 유물별 고유 능력 완성 |
+| 유물수집가 | 단검 + 대도의 팔찌 + 액체 황금 | 공명술사 · 보관인 | 유물 개방 · 유물 폭주 | 유물별 고유 능력 완성 |
 | 뱀파이어 | 장식용 검 + 핏빛 성배 | 진조 흡혈귀 · 피의 지배자 | 심장 꿰뚫기 · 진조의 왕관 · 혈검 개방 | 거의 완성 |
 | 정령사 | 징 박힌 장갑 + 숲의 완드 | 정령 부여사 · 정령 계약자 | 정령 투사 · 정령 에너지 활성화 · 정령왕 소환 | 거의 완성 |
 | 마법 기사 | 에테르 점토 | 에테르 기사 · 형상 기사 · 비검 기사 | 에테르 갑주 · 에테르 심화 (잠재력 활성화 예정) | 미완성 |
