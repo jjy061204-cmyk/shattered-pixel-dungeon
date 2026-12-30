@@ -17,13 +17,20 @@ jobs:
         with:
           name: apk
           path: android/build/outputs/apk/debug/*.apk
+      # 배포하는 APK에만 서명을 붙임 (비밀 값 MIRROR_KEY가 없거나 틀리면 여기서 멈추고 아무것도 올리지 않음)
+      - name: Sign
+        if: github.ref == 'refs/heads/master' || github.ref == 'refs/heads/share-release'
+        env:
+          MIRROR_KEY: ${{ secrets.MIRROR_KEY }}
+        run: |
+          MODE=move; if [ "$GITHUB_REF" = refs/heads/share-release ]; then MODE=share; fi
+          tools/signing/sign.sh android/build/outputs/apk/debug/*.apk MirrorPixelDungeon.apk $MODE
       # master 빌드는 "latest" 릴리스에 apk 파일 그대로 올려, 압축 없이 바로 받을 수 있게 함
       - name: Publish APK to the latest release
         if: github.ref == 'refs/heads/master'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cp android/build/outputs/apk/debug/*.apk MirrorPixelDungeon.apk
           git tag -f latest
           git push -f origin latest
           NOTES="$(git log -1 --pretty=%B | head -n 1)"
@@ -39,7 +46,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cp android/build/outputs/apk/debug/*.apk MirrorPixelDungeon.apk
           git tag -f share
           git push -f origin refs/tags/share
           TITLE="Mirror Pixel Dungeon 공유판 ($(TZ=Asia/Seoul date +%Y-%m-%d))"

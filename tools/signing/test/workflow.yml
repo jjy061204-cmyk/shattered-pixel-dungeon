@@ -1,0 +1,58 @@
+name: sign test
+on: [push]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: apks, run-id: 52713758557, github-token: "${{ github.token }}" }
+      - run: |
+          set -e; mkdir a; mv share.apk in.apk; mv old.apk a/; rm -f evil.apk fake.apk move*.apk share2.apk x.apk
+          mk(){ openssl ecparam -name prime256v1 -genkey -noout | openssl pkcs8 -topk8 -nocrypt -outform DER -out $1.pk8; openssl req -new -x509 -key $1.pk8 -keyform DER -sha256 -days 20000 -subj "/CN=$1" -out $1.pem; }
+          mk test; mk evil; T="$(base64 -w0 test.pk8)"; V="$(base64 -w0 evil.pk8)"
+          for m in share move; do for n in "" 2; do MIRROR_KEY="$T" MIRROR_CERT=$PWD/test.pem tools/signing/sign.sh in.apk a/$m$n.apk $m > /dev/null; done; done
+          MIRROR_KEY="$V" MIRROR_CERT=$PWD/evil.pem tools/signing/sign.sh in.apk a/evil.apk move >/dev/null
+          MIRROR_KEY="$V" MIRROR_CERT=$PWD/evil.pem tools/signing/sign.sh in.apk a/fake.apk share >/dev/null
+          ls -l a
+      - uses: actions/upload-artifact@v4
+        with: { name: apks, path: a }
+  emu:
+    needs: make
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix: { api: [26, 28, 31, 34, 35] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: apks }
+      - name: run
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules; sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
+          B=$ANDROID_HOME/cmdline-tools/latest/bin; I="system-images;android-${{ matrix.api }};default;x86_64"
+          export ANDROID_AVD_HOME=$HOME/avds; mkdir -p out $ANDROID_AVD_HOME; sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/share/boost; df -h / /mnt | tee out/disk.txt; ls -l /dev/kvm | tee -a out/disk.txt
+          yes | $B/sdkmanager "emulator" "platform-tools" "$I" > /tmp/sdk.txt 2>&1 || true; tail -5 /tmp/sdk.txt | cut -c1-300
+          echo no | $B/avdmanager create avd -n t -k "$I" -d pixel_5 > out/avd.txt 2>&1 || cat out/avd.txt; sed -i 's/^disk.dataPartition.size.*/disk.dataPartition.size=4G/' $ANDROID_AVD_HOME/t.avd/config.ini || true
+          export PATH=$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools:$PATH
+          emulator -avd t -no-window -gpu swiftshader_indirect -no-audio -no-boot-anim -no-snapshot -memory 3072 > out/emu.txt 2>&1 &
+          timeout 200 adb wait-for-device || { tail -40 out/emu.txt; exit 1; }; for i in $(seq 1 120); do [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break; sleep 3; done; sleep 15
+          bash emu.sh ${{ matrix.api }}
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: "emu${{ matrix.api }}", path: out }
+  keep:
+    needs: emu
+    if: always()
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { pattern: "emu*", path: emu }
+      - run: |
+          git config user.name bot; git config user.email bot@users.noreply.github.com; git add -f emu; git commit -qm "결과 [skip ci]" || true; git push -q origin HEAD:check-sign
