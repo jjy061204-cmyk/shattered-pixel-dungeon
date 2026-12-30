@@ -970,9 +970,9 @@ r = new RingOfFocus(); r.identify(); r.level( lv ); h.belongings.ring = r; r.act
 		if (st == ++k){ ck( topWnd() == null && marks( h ) == lt, "저주받은 장비는 받지 않음 " + topWnd() ); picker().onSelect( (Item) h.belongings.weapon ); return; }
 		if (st == ++k){ Window w = topWnd(); ck( w instanceof WndDevEnchant, "마법 고르는 창 " + w ); fit( "마법 고르기 세로" ); a.snap( "magic" ); a.closeAll(); picker().onSelect( h.belongings.armor ); return; }
 		if (st == ++k){ fit( "상형문자 고르기 세로" ); a.snap( "glyph" ); a.closeAll(); picker().onSelect( h.belongings.getItem( EtherClay.class ) ); return; }
-		if (st == ++k){ fit( "점토 세로" ); a.snap( "clay" ); a.closeAll(); Bookmark.use( h, (Item) h.belongings.weapon, new Grim() ); return; }
+		if (st == ++k){ fit( "점토 세로" ); a.snap( "clay" ); a.closeAll(); Bookmark.use( h, h.belongings.getItem( Bookmark.class ), (Item) h.belongings.weapon, new Grim() ); return; }
 		if (st == ++k){ ck( marks( h ) == lt - 1 && h.belongings.weapon.level() == 3 && ((Weapon) h.belongings.weapon).enchantment instanceof Grim, "붙임: 책갈피 " + marks( h ) + " +" + h.belongings.weapon.level() ); a.show( new WndUseItem( null, (Item) h.belongings.weapon ) ); return; }
-		if (st == ++k){ fit( "붙인 무기" ); a.snap( "weapon" ); a.closeAll(); Bookmark.use( h, h.belongings.armor, null ); return; }
+		if (st == ++k){ fit( "붙인 무기" ); a.snap( "weapon" ); a.closeAll(); Bookmark.use( h, h.belongings.getItem( Bookmark.class ), h.belongings.armor, null ); return; }
 		if (st == ++k){ ck( marks( h ) == lt - 2 && h.belongings.armor.level() == 3 && h.belongings.armor.glyph == null, "마법은 그대로 두고 붙임" ); a.show( new WndUseItem( null, h.belongings.armor ) ); return; }
 		if (st == ++k){ a.snap( "armor" ); a.closeAll(); a.show( new WndUpgrade( new com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfUpgrade(), (Item) h.belongings.weapon, false ) ); return; }
 		if (st == ++k){ fit( "강화 창" ); a.snap( "upgrade" ); a.closeAll(); a.show( new WndUseItem( null, new Bookmark() ) ); return; }
