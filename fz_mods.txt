@@ -253,6 +253,7 @@ com.shatteredpixel.shatteredpixeldungeon.items.armor.TrenchCoat
 com.shatteredpixel.shatteredpixeldungeon.items.armor.VampireArmor
 com.shatteredpixel.shatteredpixeldungeon.items.armor.glyphs.Adaptation
 com.shatteredpixel.shatteredpixeldungeon.items.armor.glyphs.Mending
+com.shatteredpixel.shatteredpixeldungeon.items.armor.glyphs.Recording
 com.shatteredpixel.shatteredpixeldungeon.items.armor.glyphs.Retribution
 com.shatteredpixel.shatteredpixeldungeon.items.armor.glyphs.Rime
 com.shatteredpixel.shatteredpixeldungeon.items.armor.glyphs.SpiritGlyph
@@ -443,6 +444,7 @@ com.shatteredpixel.shatteredpixeldungeon.items.weapon.enchantments.Contagious
 com.shatteredpixel.shatteredpixeldungeon.items.weapon.enchantments.Dreaming
 com.shatteredpixel.shatteredpixeldungeon.items.weapon.enchantments.Echoing
 com.shatteredpixel.shatteredpixeldungeon.items.weapon.enchantments.Energizing
+com.shatteredpixel.shatteredpixeldungeon.items.weapon.enchantments.Recording
 com.shatteredpixel.shatteredpixeldungeon.items.weapon.enchantments.Reverie
 com.shatteredpixel.shatteredpixeldungeon.items.weapon.enchantments.Slowing
 com.shatteredpixel.shatteredpixeldungeon.items.weapon.enchantments.SpiritEnchant
