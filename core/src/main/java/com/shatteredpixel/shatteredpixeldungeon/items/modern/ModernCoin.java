@@ -12,6 +12,9 @@ package com.shatteredpixel.shatteredpixeldungeon.items.modern;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
+import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
+import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
+import com.watabou.utils.Bundle;
 
 //현대 세계에서 쓰는 돈. 금은방에서 금화 1개를 코인 1개로 바꿔 줌 (반대로도 가능)
 //가방 안에 한 칸을 차지하며 개수만큼 쌓임
@@ -23,6 +26,28 @@ public class ModernCoin extends Item {
 		bones = false;
 	}
 
+	//현대 세계에 들어올 때마다 받는 전용 코인 (12-31, 사용자 요청). 먼저 쓰이고, 금화로 바꾸거나 던전에서 팔 수 없음
+	public static final int WELCOME = 1500;
+
+	private int bonus = 0;
+
+	public static void welcome(){
+		give( WELCOME, WELCOME );
+		GLog.p( Messages.get( ModernCoin.class, "welcome", WELCOME ) );
+	}
+
+	//가진 코인 가운데 전용 코인
+	public static int bonusCount(){
+		if (Dungeon.hero == null || Dungeon.hero.belongings == null) return 0;
+		ModernCoin c = Dungeon.hero.belongings.getItem( ModernCoin.class );
+		return c == null ? 0 : c.bonus;
+	}
+
+	//금화로 바꿀 수 있는 코인
+	public static int exchangeable(){
+		return count() - bonusCount();
+	}
+
 	//영웅이 가진 코인 수
 	public static int count(){
 		if (Dungeon.hero == null || Dungeon.hero.belongings == null) return 0;
@@ -32,6 +57,15 @@ public class ModernCoin extends Item {
 
 	//코인을 n개 냄. 모자라면 아무것도 하지 않고 false
 	public static boolean spend( int n ){
+		return spend( n, true );
+	}
+
+	//금화로 바꿈: 전용 코인은 남겨 둠
+	public static boolean cashOut( int n ){
+		return n <= exchangeable() && spend( n, false );
+	}
+
+	private static boolean spend( int n, boolean bonusFirst ){
 		if (n <= 0) return true;
 		if (Dungeon.hero == null) return false;
 		ModernCoin c = Dungeon.hero.belongings.getItem( ModernCoin.class );
@@ -40,6 +74,7 @@ public class ModernCoin extends Item {
 			c.detachAll( Dungeon.hero.belongings.backpack );
 		} else {
 			c.quantity( c.quantity() - n );
+			if (bonusFirst) c.bonus = Math.max( 0, c.bonus - n );
 		}
 		updateQuickslot();
 		return true;
@@ -47,13 +82,58 @@ public class ModernCoin extends Item {
 
 	//코인을 n개 받음. 가방이 가득 차면 발밑에 떨어뜨림
 	public static void give( int n ){
+		give( n, 0 );
+	}
+
+	public static void give( int n, int bonus ){
 		if (n <= 0 || Dungeon.hero == null) return;
 		ModernCoin c = new ModernCoin();
 		c.quantity( n );
+		c.bonus = Math.min( n, bonus );
 		if (!c.collect()) {
 			Dungeon.level.drop( c, Dungeon.hero.pos ).sprite.drop();
 		}
 		updateQuickslot();
+	}
+
+	@Override
+	public Item merge( Item other ) {
+		if (other instanceof ModernCoin && isSimilar( other )){
+			bonus += ((ModernCoin) other).bonus;
+			((ModernCoin) other).bonus = 0;
+		}
+		return super.merge( other );
+	}
+
+	//나눌 때는 보통 코인부터 떼어 냄
+	@Override
+	public Item split( int amount ) {
+		int plain = quantity - bonus;
+		Item s = super.split( amount );
+		if (s != null){
+			((ModernCoin) s).bonus = Math.max( 0, amount - plain );
+			bonus -= ((ModernCoin) s).bonus;
+		}
+		return s;
+	}
+
+	@Override
+	public String desc() {
+		return super.desc() + (bonus > 0 ? "\n\n" + Messages.get( this, "bonus", bonus ) : "");
+	}
+
+	private static final String BONUS = "bonus";
+
+	@Override
+	public void storeInBundle( Bundle bundle ) {
+		super.storeInBundle( bundle );
+		bundle.put( BONUS, bonus );
+	}
+
+	@Override
+	public void restoreFromBundle( Bundle bundle ) {
+		super.restoreFromBundle( bundle );
+		bonus = bundle.getInt( BONUS );
 	}
 
 	@Override
@@ -66,9 +146,9 @@ public class ModernCoin extends Item {
 		return true;
 	}
 
-	//던전 상인에게 팔면 1코인당 1골드
+	//던전 상인에게 팔면 1코인당 1골드. 전용 코인이 섞여 있으면 팔 수 없음 (금은방에서는 보통 코인만 바꿀 수 있음)
 	@Override
 	public int value() {
-		return quantity;
+		return bonus > 0 ? 0 : quantity;
 	}
 }

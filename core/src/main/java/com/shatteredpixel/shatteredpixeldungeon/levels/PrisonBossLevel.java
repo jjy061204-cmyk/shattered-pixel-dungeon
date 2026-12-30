@@ -463,14 +463,15 @@ public class PrisonBossLevel extends Level {
 
 	private void openRift(){
 		//감방 안 철창 치우기
-		Painter.fill(this, riftRoom, 1, Terrain.EMPTY);
+		//Level.set으로 바꿔야 지나갈 수 있는 칸인지도 함께 바뀜 (그림만 바꾸면 철창이 있던 칸의 물건을 집을 수 없었음, 12-31 제보)
 		for (int x = riftRoom.left+1; x < riftRoom.right-1; x++){
 			for (int y = riftRoom.top+1; y < riftRoom.bottom-1; y++){
-				GameScene.updateMap(x + y*width());
+				int cell = x + y*width();
+				set(cell, cell == riftCell() ? Terrain.EMPTY_SP : Terrain.EMPTY, this);
+				GameScene.updateMap(cell);
 			}
 		}
-		Painter.set(this, riftPoint, Terrain.EMPTY_SP);
-		GameScene.updateMap(riftCell());
+		Dungeon.observe();
 
 		RiftVisual low = new RiftVisual();
 		low.pos(riftPoint.x, riftPoint.y);
