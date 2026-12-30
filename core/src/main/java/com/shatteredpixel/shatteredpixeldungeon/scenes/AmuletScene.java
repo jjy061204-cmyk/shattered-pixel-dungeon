@@ -30,6 +30,7 @@ import com.shatteredpixel.shatteredpixeldungeon.effects.BadgeBanner;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Flare;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Speck;
 import com.shatteredpixel.shatteredpixeldungeon.items.Amulet;
+import com.shatteredpixel.shatteredpixeldungeon.levels.DimensionChapter;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
@@ -61,6 +62,8 @@ public class AmuletScene extends PixelScene {
 
 	StyledButton btnExit = null;
 	StyledButton btnStay = null;
+	//모드: 역행을 시작함 (20층 임프의 상점부터)
+	StyledButton btnAscend = null;
 	
 	@Override
 	public void create() {
@@ -83,6 +86,7 @@ public class AmuletScene extends PixelScene {
 				Badges.saveGlobal();
 				btnExit.enable(false);
 				btnStay.enable(false);
+				if (btnAscend != null) btnAscend.enable(false);
 
 				AmuletScene.this.add(new Delayer(0.1f){
 					@Override
@@ -115,11 +119,29 @@ public class AmuletScene extends PixelScene {
 				onBackPressed();
 				btnExit.enable(false);
 				btnStay.enable(false);
+				if (btnAscend != null) btnAscend.enable(false);
 			}
 		};
 		btnStay.icon(Icons.CLOSE.get());
 		btnStay.setSize( WIDTH, BTN_HEIGHT );
 		add( btnStay );
+
+		if (DimensionChapter.canLeap()){
+			btnAscend = new StyledButton(Chrome.Type.GREY_BUTTON_TR, Messages.get(this, "ascend") ) {
+				@Override
+				protected void onClick() {
+					if (!btnExit.isActive()) return;
+					btnExit.enable(false);
+					btnStay.enable(false);
+					btnAscend.enable(false);
+					DimensionChapter.leap();
+				}
+			};
+			btnAscend.icon(Icons.STAIRS.get());
+			btnAscend.setSize( WIDTH, BTN_HEIGHT );
+			add( btnAscend );
+		}
+		float more = btnAscend == null ? 0 : btnAscend.height() + SMALL_GAP;
 
 		RectF insets = getCommonInsets();
 		int w = (int) (Camera.main.width - insets.left + insets.right);
@@ -127,7 +149,7 @@ public class AmuletScene extends PixelScene {
 
 		float height;
 		if (noText) {
-			height = amulet.height + LARGE_GAP + btnExit.height() + SMALL_GAP + btnStay.height();
+			height = amulet.height + LARGE_GAP + btnExit.height() + SMALL_GAP + more + btnStay.height();
 			
 			amulet.x = insets.left + (w - amulet.width) / 2;
 			amulet.y = insets.top + (h - height) / 2;
@@ -137,7 +159,7 @@ public class AmuletScene extends PixelScene {
 			btnStay.setPos( btnExit.left(), btnExit.bottom() + SMALL_GAP );
 			
 		} else {
-			height = amulet.height + LARGE_GAP + text.height() + LARGE_GAP + btnExit.height() + SMALL_GAP + btnStay.height();
+			height = amulet.height + LARGE_GAP + text.height() + LARGE_GAP + btnExit.height() + SMALL_GAP + more + btnStay.height();
 
 			amulet.x = insets.left + (w - amulet.width) / 2;
 			amulet.y = insets.top + (h - height) / 2;
@@ -149,6 +171,11 @@ public class AmuletScene extends PixelScene {
 
 			btnExit.setPos( insets.left + (w - btnExit.width()) / 2, text.top() + text.height() + LARGE_GAP );
 			btnStay.setPos( btnExit.left(), btnExit.bottom() + SMALL_GAP );
+		}
+
+		if (btnAscend != null){
+			btnAscend.setPos( btnExit.left(), btnExit.bottom() + SMALL_GAP );
+			btnStay.setPos( btnExit.left(), btnAscend.bottom() + SMALL_GAP );
 		}
 
 		new Flare( 8, 48 ).color( 0xFFDDBB, true ).show( amulet, 0 ).angularSpeed = +30;

@@ -196,7 +196,7 @@ public class StoreGoods {
 		@Override
 		protected void apply( Hero hero ){
 			int k = Random.chances( CHANCE );
-			int won = PRIZE[k] * 20 * (tier == 0 ? now() : tier);
+			int won = PRIZE[k] * 4 * ModernCoin.rate( tier == 0 ? now() : tier );
 			if (won <= 0){
 				GLog.i( Messages.get( this, "lose_" + Random.Int( 3 ) ) );
 			} else {

@@ -744,6 +744,12 @@ public class InterlevelScene extends PixelScene {
 	}
 	
 	private void returnTo() throws IOException {
+		//모드: 아뮬렛 장면에서 역행을 고름 (장면이 열릴 때 한 저장에서 이어감)
+		boolean leap = com.shatteredpixel.shatteredpixeldungeon.levels.DimensionChapter.takeLeap();
+		if (leap){
+			restore();
+			Level.beforeTransition();
+		}
 		Mob.holdAllies( Dungeon.level );
 		Dungeon.saveAll();
 
@@ -758,6 +764,7 @@ public class InterlevelScene extends PixelScene {
 			level = Dungeon.newLevel();
 		}
 
+		if (leap) returnPos = com.shatteredpixel.shatteredpixeldungeon.levels.DimensionChapter.beginAscent( level );
 		Dungeon.switchLevel( level, returnPos );
 	}
 	

@@ -953,7 +953,7 @@ public class ModernLevel extends Level {
 	}
 
 	public static int vendingPrice( int cell, int i ){
-		return VENDING_BASE[vendingKind( cell )][i] * (Dungeon.depth / 5 + 1);
+		return Math.max( 1, Math.round( VENDING_BASE[vendingKind( cell )][i] * ModernCoin.rate() / 5f ) );
 	}
 
 	//자판기마다 칸별 재고 (처음 열 때 정해짐)

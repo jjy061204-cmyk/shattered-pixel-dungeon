@@ -128,6 +128,7 @@ public class ElementalStrike extends ArmorAbility {
 		effectTypes.put(Shocking.class,     MagicMissile.SPARK_CONE);
 		effectTypes.put(Venomous.class,     MagicMissile.POISON_CONE);
 		effectTypes.put(Echoing.class,      MagicMissile.MAGIC_MISS_CONE);
+		effectTypes.put(com.shatteredpixel.shatteredpixeldungeon.items.weapon.enchantments.Recording.class, MagicMissile.WARD_CONE);
 		effectTypes.put(Contagious.class,   MagicMissile.POISON_CONE);
 		effectTypes.put(Energizing.class,   MagicMissile.SPARK_CONE);
 		effectTypes.put(Slowing.class,      MagicMissile.WARD_CONE);
@@ -487,6 +488,10 @@ public class ElementalStrike extends ArmorAbility {
 					Buff.affect(ch, Echoing.Echo.class).add(Math.round(powerMulti*Hero.heroDamageIntRange(10, 20)));
 				}
 			}
+
+		//*** 모드: 책갈피의 기록 ***
+		} else if (ench instanceof com.shatteredpixel.shatteredpixeldungeon.items.weapon.enchantments.Recording){
+			if (primaryTarget != null && primaryTarget.isAlive()) Buff.affect(hero, com.shatteredpixel.shatteredpixeldungeon.items.weapon.enchantments.Recording.Tally.class).fill(primaryTarget);
 
 		//*** 모드: 전염 ***
 		} else if (ench instanceof Contagious){

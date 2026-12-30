@@ -41,9 +41,10 @@ public class WndDevEnchant extends Window {
 
 	private String text( String key ){ return bookmark ? Messages.get( Bookmark.class, key ) : Messages.get( DevEnchanter.class, key ); }
 
-	public WndDevEnchant( Item item ){ this( item, false ); }
+	public WndDevEnchant( Item item ){ this( item, false, false ); }
 
-	public WndDevEnchant( final Item item, boolean bookmark ){
+	//written: 이미 한 번 마법을 고른 책갈피 — 전용 마법 '기록'만
+	public WndDevEnchant( final Item item, boolean bookmark, boolean written ){
 		super();
 		this.bookmark = bookmark;
 
@@ -62,6 +63,8 @@ public class WndDevEnchant extends Window {
 
 		if (item instanceof EtherClay && bookmark) list.addTitle( Messages.get( Bookmark.class, "clay" ) );   //에테르 점토의 전용 마법은 바꿀 수 없음
 		else if (item instanceof EtherClay) group( list, item, "special", new Class<?>[]{ Reverie.class, Dreaming.class } );   //에테르 점토는 전용 마법 둘만
+		else if (written) group( list, item, "special", new Class<?>[]{ item instanceof Weapon ? com.shatteredpixel.shatteredpixeldungeon.items.weapon.enchantments.Recording.class
+				: com.shatteredpixel.shatteredpixeldungeon.items.armor.glyphs.Recording.class } );
 		else if (item instanceof Weapon){
 			group( list, item, "common", Weapon.Enchantment.common );
 			group( list, item, "uncommon", Weapon.Enchantment.uncommon );

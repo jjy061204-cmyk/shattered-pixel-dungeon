@@ -5,7 +5,8 @@
  *  - 아뮬렛은 25층에서 요그제바가 쓰러진 자리에 생김 (원작 26층 아뮬렛 층 대신)
  *  - 아뮬렛을 지녀야 26층(이차원)으로 내려갈 수 있음
  *  - 30층 요그제바 분체를 쓰러뜨리기 전에는 1층 지상 계단에 '이차원 봉인'이 걸려 나갈 수 없음
- *  - 분체를 쓰러뜨리면 원작처럼 아뮬렛을 들고 올라가는 역행(25층부터 역행 시련)으로 엔딩
+ *  - 분체를 쓰러뜨리면 원작처럼 아뮬렛을 들고 올라가는 역행으로 엔딩. 역행을 고르면 20층 임프의 상점에서 시작
+ *    (고르지 않고 걸어 올라가면 25층부터 역행 시련)
  *
  * 아뮬렛이 생기지 않거나 사라지는 일이 없도록 여러 겹으로 지킴:
  *  1) 요그제바가 쓰러지는 순간(die 맨 앞)에 놓고, 끝난 뒤에 한 번 더 확인
@@ -38,6 +39,7 @@ import com.shatteredpixel.shatteredpixeldungeon.items.Heap;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
+import com.shatteredpixel.shatteredpixeldungeon.scenes.InterlevelScene;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 import com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonTilemap;
@@ -350,6 +352,49 @@ public class DimensionChapter {
 			}
 			showWindow( "freed_title", "freed_text_no_amulet" );
 		}
+	}
+
+	// ───────────────────────── 역행 ─────────────────────────
+
+	//역행을 고르면 20층 임프의 상점으로 옮겨져 그곳부터 역행 시련이 시작됨 (12-31, 사용자 요청)
+	public static final int ASCENT_DEPTH = 20;
+	private static boolean leaping = false;
+	private static boolean landed = false;
+
+	public static boolean canLeap(){
+		return fragmentDefeated && Dungeon.hero != null && Dungeon.hero.isAlive() && Dungeon.branch == 0 && Dungeon.depth > ASCENT_DEPTH
+				&& !com.shatteredpixel.shatteredpixeldungeon.InvertedDungeon.on() && heroHasAmulet()
+				&& Dungeon.hero.buff( com.shatteredpixel.shatteredpixeldungeon.actors.buffs.AscensionChallenge.class ) == null;
+	}
+
+	//아뮬렛 장면에서 부름 (장면이 열릴 때 저장했으므로, 층을 옮길 때 그 저장을 다시 불러온 뒤 옮김)
+	public static void leap(){
+		leaping = true;
+		InterlevelScene.mode = InterlevelScene.Mode.RETURN;
+		InterlevelScene.returnDepth = ASCENT_DEPTH;
+		InterlevelScene.returnBranch = 0;
+		InterlevelScene.returnPos = -1;
+		Game.switchScene( InterlevelScene.class );
+	}
+
+	public static boolean takeLeap(){
+		boolean l = leaping;
+		leaping = false;
+		return l;
+	}
+
+	//20층을 불러온 뒤: 시련을 시작하고 도착할 칸을 돌려줌
+	public static int beginAscent( Level level ){
+		com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff.affect( Dungeon.hero, com.shatteredpixel.shatteredpixeldungeon.actors.buffs.AscensionChallenge.class );
+		//층에 들어서면서 20으로 바뀌고, 보스 층에 처음 올라온 것과 같이 배고픔과 체력이 회복됨
+		Statistics.highestAscent = ASCENT_DEPTH + 1;
+		landed = true;
+		return level instanceof CityBossLevel ? ((CityBossLevel) level).ascentCell() : -1;
+	}
+
+	public static void sayLanded(){
+		if (landed) GLog.p( Messages.get( DimensionChapter.class, "landed" ) );
+		landed = false;
 	}
 
 	//지금 행동이 다 끝난 뒤 아뮬렛 장면으로 (원작 아뮬렛을 주울 때와 같은 방식)

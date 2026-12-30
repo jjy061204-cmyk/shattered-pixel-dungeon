@@ -40,6 +40,7 @@ import java.util.ArrayList;
 
 /*
  * 붙인 장비는 강화 수치가 1 높은 것으로 치고(level()에 더함 — trueLevel()은 그대로), 저주와 전용 마법을 뺀 마법부여·상형문자 가운데 하나를 골라 씀.
+ * 마음대로 고르는 것은 처음 한 번뿐이고, 한 번 고른 책갈피(written)로는 전용 마법 '기록'(Recording)만 깃들게 할 수 있음 (12-31, 사용자 요청).
  * 원래 있던 마법은 Mark.was에 넣어 두었다가 책갈피를 떼면 돌아옴. 고른 마법은 강화해도 사라지지 않음.
  * 장비가 다른 것으로 바뀌는 곳(합성·변환·왕관)에서는 mark를 옮기고, 없어지는 곳(판매·재련·흡수·돌파)에서는 rescue로 돌려줌
  */
@@ -57,23 +58,29 @@ public class Bookmark extends Item {
 		defaultAction = AC_ATTACH;
 	}
 
+	//이미 한 번 마법을 고른 책갈피인지
+	public boolean written = false;
+
 	//장비에 붙어 있는 책갈피
 	public static class Mark implements Bundlable {
 
 		//고른 마법(없으면 마법은 그대로 둔 것)과, 그 대신 넣어 둔 원래 마법
 		public Class<?> chosen = null;
 		public Bundlable was = null;
+		public boolean written = false;
 
 		@Override
 		public void storeInBundle( Bundle b ){
 			if (chosen != null) b.put( "chosen", chosen );
 			if (was != null) b.put( "was", was );
+			b.put( "written", written );
 		}
 
 		@Override
 		public void restoreFromBundle( Bundle b ){
 			chosen = b.contains( "chosen" ) ? b.getClass( "chosen" ) : null;
 			was = b.contains( "was" ) ? b.get( "was" ) : null;
+			written = chosen != null || b.getBoolean( "written" );
 		}
 	}
 
@@ -97,6 +104,23 @@ public class Bookmark extends Item {
 	@Override public boolean isUpgradable(){ return false; }
 	@Override public boolean isIdentified(){ return true; }
 	@Override public int value(){ return 100 * quantity; }
+
+	//새 책갈피와 이미 쓴 책갈피는 한 칸에 겹치지 않음
+	@Override public boolean isSimilar( Item item ){ return super.isSimilar( item ) && ((Bookmark) item).written == written; }
+
+	@Override public String desc(){ return super.desc() + "\n\n" + Messages.get( this, written ? "desc_written" : "desc_new" ); }
+
+	@Override
+	public void storeInBundle( Bundle b ){
+		super.storeInBundle( b );
+		b.put( "written", written );
+	}
+
+	@Override
+	public void restoreFromBundle( Bundle b ){
+		super.restoreFromBundle( b );
+		written = b.getBoolean( "written" );
+	}
 
 	// ───── 장비 쪽에서 묻는 것 ─────
 
@@ -159,19 +183,20 @@ public class Bookmark extends Item {
 				GLog.w( Messages.get( Bookmark.class, "cursed" ) );
 				return;
 			}
-			GameScene.show( new WndDevEnchant( item, WndDevEnchant.BOOKMARK ){
+			final Bookmark mark = curItem instanceof Bookmark ? (Bookmark) curItem : null;
+			if (mark == null) return;
+			GameScene.show( new WndDevEnchant( item, WndDevEnchant.BOOKMARK, mark.written ){
 				@Override
-				protected void picked( Object magic ){ use( curUser, item, magic ); }
+				protected void picked( Object magic ){ use( curUser, mark, item, magic ); }
 			} );
 		}
 	};
 
 	//magic: 고른 마법부여·상형문자. null이면 장비의 마법은 그대로 둠
-	public static void use( Hero hero, Item gear, Object magic ){
-		Bookmark one = hero.belongings.getItem( Bookmark.class );
-		if (one == null || !hero.ready || !fits( gear )) return;
+	public static void use( Hero hero, Bookmark one, Item gear, Object magic ){
+		if (one == null || !hero.belongings.contains( one ) || !hero.ready || !fits( gear )) return;
 		one.detach( hero.belongings.backpack );
-		attach( gear, magic );
+		attach( gear, magic, one.written );
 		hero.sprite.operate( hero.pos );
 		if (magic != null) Enchanting.show( hero, gear );
 		Sample.INSTANCE.play( Assets.Sounds.READ );
@@ -179,8 +204,12 @@ public class Bookmark extends Item {
 		hero.spendAndNext( 1f );
 	}
 
-	public static void attach( Item gear, Object magic ){
+	public static void attach( Item gear, Object magic ){ attach( gear, magic, false ); }
+
+	//written: 그 책갈피가 이미 마법을 고른 적이 있는지. 마법을 그대로 두고 붙인 것은 고른 것으로 치지 않음
+	public static void attach( Item gear, Object magic, boolean written ){
 		Mark m = new Mark();
+		m.written = written || magic != null;
 		if (magic != null){
 			//깃든 정령은 완드로 돌아가므로 남겨 둘 것이 없음
 			Bundlable was = magic( gear );
@@ -217,8 +246,9 @@ public class Bookmark extends Item {
 
 	public static void removeBy( Hero hero, Item gear ){
 		if (of( gear ) == null || !hero.ready) return;
+		boolean written = of( gear ).written;
 		remove( gear );
-		give( hero );
+		give( hero, written );
 		hero.sprite.operate( hero.pos );
 		Sample.INSTANCE.play( Assets.Sounds.READ, 1f, 0.8f );
 		GLog.i( Messages.get( Bookmark.class, "removed", gear.trueName() ) );
@@ -229,13 +259,15 @@ public class Bookmark extends Item {
 	public static void rescue( Item gear ){
 		if (gear instanceof com.shatteredpixel.shatteredpixeldungeon.items.artifacts.Artifact) ((com.shatteredpixel.shatteredpixeldungeon.items.artifacts.Artifact) gear).rescueGold();   //도금한 유물의 액체 황금도 돌아옴
 		if (of( gear ) == null || Dungeon.hero == null) return;
+		boolean written = of( gear ).written;
 		remove( gear );
-		give( Dungeon.hero );
+		give( Dungeon.hero, written );
 		GLog.i( Messages.get( Bookmark.class, "returned" ) );
 	}
 
-	private static void give( Hero hero ){
+	private static void give( Hero hero, boolean written ){
 		Bookmark b = new Bookmark();
+		b.written = written;
 		if (!b.collect( hero.belongings.backpack )) Dungeon.level.drop( b, hero.pos ).sprite.drop();
 	}
 

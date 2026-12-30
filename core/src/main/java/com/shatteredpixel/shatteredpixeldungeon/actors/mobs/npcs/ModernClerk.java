@@ -281,7 +281,7 @@ public class ModernClerk extends Shopkeeper {
 			if (d < 0 && !ofCat( "drink" ).isEmpty()) d = ofCat( "drink" ).get( 0 );
 			return b < 0 || s < 0 || d < 0 ? 0 : setPrice( b, s, d );
 		}
-		int base = Shopkeeper.sellPrice( stock.get( index ) );
+		int base = com.shatteredpixel.shatteredpixeldungeon.actors.hero.GamblerTalents.shopPrice( stock.get( index ).value() * ModernCoin.rate() );
 		switch (deals.get( index )){
 			case DEAL_20_OFF: return Math.max(1, Math.round( base * 0.8f ));
 			case DEAL_30_OFF: return Math.max(1, Math.round( base * 0.7f ));
@@ -327,7 +327,7 @@ public class ModernClerk extends Shopkeeper {
 	}
 
 	private int serviceFee(){
-		return 40 * (Dungeon.depth / 5 + 1);
+		return 8 * ModernCoin.rate();
 	}
 
 	private boolean hasService(){

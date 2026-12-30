@@ -43,9 +43,14 @@ public class Adaptation extends Armor.Glyph {
 		// lvl 0 - 14%
 		// lvl 1 - 20%
 		// lvl 2 - 25%
-		float full = Math.min( 0.75f, (level + 2f) / (level + 14f) * procChanceMultiplier( defender ) );
-		return Math.round( damage * (1f - full * Buff.affect( defender, Habit.class ).meet( attacker )) );
+		float full = Math.min( 0.75f, full( level ) * procChanceMultiplier( defender ) );
+		return Math.round( damage * (1f - full * Buff.affect( defender, habit() ).meet( attacker )) );
 	}
+
+	//책갈피의 '기록'(Recording)이 바꿔 씀
+	protected float full( int level ){ return (level + 2f) / (level + 14f); }
+
+	protected Class<? extends Habit> habit(){ return Habit.class; }
 
 	@Override
 	public ItemSprite.Glowing glowing() {

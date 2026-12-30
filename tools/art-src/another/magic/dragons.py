@@ -1,54 +1,42 @@
-# 서부 쌍검술의 오의 '쌍룡 회천' (12-29, 사용자 요청: 다시 만들기) → effects/sword/wj_*(청룡)·wg_*(황룡)·w_fang(무는 순간). 코드는 effects/TwinDragons
-#  위에서 본 용. +x가 나아가는 쪽. 머리·몸 마디·발·꼬리를 따로 찍어 게임에서 길을 따라 이어 붙임 (0~90도 17줄, 나머지는 뒤집음)
-#  빛이 아니라 '몸'이라서 비치지 않게, 재질마다 두세 단의 평평한 빛깔 + 검정 40% 외곽선 한 겹 (원작 도트 방식)
+# 서부 쌍검술의 오의 '쌍룡 회천' (12-31 새 판, 사용자 요청: 반투명하고 깔끔하게) → effects/sword/wj_ring(청룡)·wg_ring(황룡)·w_fang(무는 순간). 코드는 effects/TwinDragons
+#  옆모습의 용 한 마리가 영웅의 둘레를 도는 모습을 통째로 찍음 — 토막을 이어 붙이지 않으므로 비쳐도 겹친 자국이 없음. 원작과 같은 1배 굵기
+#  빛깔은 부위마다 한 가지 (등 = 짙게, 배 = 옅게, 뿔·수염 = 밝게), 비침 0.42~0.8, 검은 외곽선 없음
+#  장 차례: 나타나는 12장(몸이 자라며 바깥으로) → 도는 반지름 셋(29·33.5·38) x 반 바퀴 20장. 나머지 반 바퀴는 위아래·좌우를 뒤집음 (물결도 반 바퀴마다 되풀이되게 맞춤)
 from eng import *
-PAL = dict(j=dict(dk='0f5866', md='1c8f98', lt='46c8be', hi='b8f8e6', mane='e8fffb', mane2='8fdce0', horn='f4ecd0', horn2='c4b48c', eye='ffd84a'),
-           g=dict(dk='94500c', md='d08a18', lt='f4c03a', hi='fff0a8', mane='e4502c', mane2='a42c1c', horn='fff6e0', horn2='d8b888', eye='36e0d0'))
-def paint(c, parts, line=.4):
-    """parts: (빛깔, 그리는 함수)를 차례로 칠하고, 둘레에 반투명한 검은 선 한 겹"""
-    o = np.zeros((c.h // 2, c.w // 2, 4), np.uint8); al = np.zeros(o.shape[:2], bool)
-    for col, f in parts: e = like(c); f(e); m = e.level() > .47; o[m] = hx(col) + (255,); al |= m
-    p = np.pad(al, 1); n = np.zeros_like(al)
-    for dx in (0, 1, 2):
-        for dy in (0, 1, 2): n |= p[dy:dy + al.shape[0], dx:dx + al.shape[1]]
-    o[n & ~al] = (0, 0, 0, int(255 * line)); return o
+W, Q, RISE, HALF, RADII, TILT = 104, 8, 12, 20, (29., 33.5, 38.), .92          # TwinDragons의 상수와 맞출 것
+PAL = dict(j=dict(fill='28b4bc', back='1688a0', belly='8cecdc', rim='c8fff0', mane='e4fffa'), g=dict(fill='f0a428', back='d0701c', belly='ffe088', rim='fff4c0', mane='fff8dc'))
+def dragon(P, th, R, grown=1.):
+    """th: 머리의 각도, R: 도는 반지름(도트), grown: 몸이 드러난 만큼"""
+    LEN = 69 * grown
+    def pt(s, u): a = th - s / R; r = R + u + 1.1 * math.sin(s * .13 - 2 * th) * min(1, max(0, s) / 16.); return W / 2 + r * math.cos(a), W / 2 + r * math.sin(a) * TILT      # s: 머리(0)에서 꼬리 쪽으로, u: 바깥쪽
+    def m(polys):
+        o = np.zeros((W * Q, W * Q), np.uint8); [cv2.fillPoly(o, [np.round(np.array([pt(*q) for q in p]) * Q * 16).astype(np.int32)], 255, cv2.LINE_8, 4) for p in polys]; return o.reshape(W, Q, W, Q).mean((1, 3)) / 255
+    wd = lambda s: 3.6 * min(1, .8 + .2 * s / 14) * (1 - max(0, (s - 30) / (LEN - 30 if LEN > 31 else 1))) ** .75 + .35 if s < LEN else 0
+    S = np.linspace(0, LEN, 70); band = lambda a, b: [[(s, wd(s) * a) for s in S] + [(s, wd(s) * b) for s in S[::-1]]]; H = lambda pts: [(-x, u) for x, u in pts]
+    skull = H([(-3, 3.2), (1, 4.6), (4, 5.), (6.5, 3.9), (9, 3.), (12, 3.4), (14.4, 2.6), (15, 1.2), (13.6, .4), (7, -.4), (4, -2), (-3, -3.2)]); jaw = H([(1, -2.6), (5, -1.6), (9, -2.4), (12.4, -2.3), (12, -3.6), (8, -4.2), (3, -4.4), (-1, -3.4)])
+    brow = H([(1, 4.4), (4, 4.8), (6.5, 3.7), (9, 2.8), (12, 3.2), (12, 2.), (7, 2.2), (2, 2.8)]); whisker = H([(13.4, 2.6), (15.5, 5.2), (12.5, 8.4), (7, 10.2), (12.2, 7.6), (14.2, 5.2), (12.6, 3.)])
+    horn = [H([(3.4, 4.2), (-1, 6.6), (-6, 8.), (-12, 8.2), (-6, 6.6), (-1, 4.8), (1, 3.8)]), H([(-3, 7.2), (-6.5, 10.4), (-4.4, 7.)])]
+    mane = [H([(1, 1.5), (-5, 5.2), (-11, 5.4), (-6, 2.6)]), H([(0, -.5), (-6, -.6), (-13, 1.4), (-6, 2.4)]), H([(1, -2.5), (-4, -5.4), (-10, -6.4), (-5, -2.4)])]
+    fins = [[(s, wd(s) * .7), (s + 1.6, wd(s) + .9), (s + 5.4, wd(s) + 2.7 * wd(s) / 3.4), (s + 4.4, wd(s) * .7)] for s in np.arange(10, LEN - 14, 8.)]
+    tail = [[(LEN - 7, .6), (LEN - 1, 3.6), (LEN + 7, 4.6), (LEN + 3, 1.6), (LEN + 10, .4), (LEN + 3, -1.2), (LEN + 6, -3.6), (LEN - 2, -2.6), (LEN - 7, -.6)]]
+    def leg(s, w): return [[(s - 2, -w * .5), (s + 2, -w * .5), (s + 2.6, -w - 2.4), (s - 1.2, -w - 4.6), (s - 4.6, -w - 4.4), (s - 4.2, -w - 3.4), (s - 1.6, -w - 3.2), (s - .4, -w - 2.2)], [(s - 1, -w - 4), (s - 3, -w - 6.4), (s + .6, -w - 4.4)]]
+    o = np.zeros((W, W, 4), np.float32)
+    def put(polys, col, al, cut=.5):
+        if polys: o[m(polys) >= cut] = hx(col) + (al * 255,)
+    put((leg(20, wd(20)) if LEN > 34 else []) + (leg(42, wd(42)) if LEN > 56 else []), P['fill'], .42); put(fins, P['back'], .42, .42); put(tail, P['mane'], .42)
+    put(band(1, -1), P['fill'], .44); put(band(1, .38), P['back'], .46); put(band(-.35, -1), P['belly'], .50); put(mane, P['mane'], .46, .45); put(horn, P['rim'], .80, .42)
+    put([skull, jaw], P['fill'], .58); put([brow], P['belly'], .70); put([jaw], P['belly'], .62); put([whisker], P['rim'], .75, .3); e = pt(-5.2, 2.6); o[int(e[1]), int(e[0])] = 255
+    return np.round(o).astype(np.uint8)
 def install(fx):
-    both = (1, -1)
-    def head(c, t, P):
-        s = math.sin(t * TAU)
-        def mane(e, k=1.): [e.poly([(-2, sg * (3 + 4 * j)), (-22 * k - 3 * (2 - j) - 2 * s * sg, sg * (4 + 8.5 * j + s)), (-6, sg * (8 + 4 * j))], 1) for sg in both for j in range(3)]; e.poly([(0, 5), (-30 * k, 2 * s), (0, -5)], 1)
-        def skull(e): e.poly([(29, 2.6), (25, 6), (17, 6.4), (11, 10.5), (2, 11.5), (-7, 8), (-7, -8), (2, -11.5), (11, -10.5), (17, -6.4), (25, -6), (29, -2.6)], 1)
-        def side(e): [e.poly([(25, sg * 6), (17, sg * 6.4), (11, sg * 10.5), (2, sg * 11.5), (-7, sg * 8), (-6, sg * 5), (3, sg * 7.5), (12, sg * 6.5), (20, sg * 3.4)], 1) for sg in both]
-        def ridge(e): e.poly([(24, 0), (14, 2.6), (2, 3.4), (-7, 0), (2, -3.4), (14, -2.6)], 1)
-        def horn(e): [(e.trail([(-1 - 27 * v, sg * (6 + 9 * v ** .8)) for v in np.linspace(0, 1, 9)], 2.6, 1.2, 1, 1), e.line([(-13, sg * 11), (-20, sg * 18)], 1.5, 1)) for sg in both]
-        def beard(e): [e.trail([(25 + 3 * v - 34 * v * v, sg * (5 + 19 * v ** .75 + 2.4 * math.sin(v * 5 - t * TAU))) for v in np.linspace(0, 1, 12)], 1.1, .8, 1, 1) for sg in both]
-        return paint(c, [(P['mane2'], lambda e: mane(e)), (P['mane'], lambda e: mane(e, .72)), (P['hi'], beard), (P['md'], skull), (P['dk'], side), (P['lt'], ridge), (P['horn2'], lambda e: (e.at(0, 0), horn(e))), (P['horn'], lambda e: [e.trail([(-2 - 20 * v, sg * (6 + 7 * v ** .8)) for v in np.linspace(0, 1, 7)], 1.2, .8, 1, 1) for sg in both]),
-                         ('181018', lambda e: [e.disc(10, sg * 6.6, 3., 1) for sg in both]), (P['eye'], lambda e: [e.disc(11, sg * 6.4, 1.7, 1) for sg in both]), (P['hi'], lambda e: [e.disc(25, sg * 2.8, 1.2, 1) for sg in both])])
-    def seg(c, P, R, claw=False):
-        """마디 하나: 앞뒤로 이어지는 토막이라 외곽선은 옆구리에만. 등에는 갈기 가시, 뒤쪽 끝에 비늘 금"""
-        def legs(e): [(e.line([(2, sg * R * .7), (-3, sg * (R + 6)), (5, sg * (R + 10))], 3., 1)) for sg in both]
-        def toes(e): [e.line([(5, sg * (R + 10)), (5 + 7 * math.cos(a), sg * (R + 10 + 7 * math.sin(a)))], 1., 1) for sg in both for a in (-.5, .25, 1.)]
-        L = 8.; tube = lambda k: (lambda e: e.poly([(L, R * k), (-L, R * k), (-L, -R * k), (L, -R * k)], 1))
-        o = paint(c, [(P['dk'], tube(1.)), (P['md'], tube(.74)), (P['lt'], tube(.34)), (P['dk'], lambda e: [e.line([(-1, sg * R * .30), (-5, sg * R * .95)], 1., 1) for sg in both] if R > 5 else None), (P['mane'], lambda e: e.poly([(3, 0), (-5, R * .36), (-3, 0), (-5, -R * .36)], 1) if R > 5 else None)])
-        u, w = c.grid(); q = c.ss * 2; w = w.reshape(c.h // 2, q, c.w // 2, q).mean((1, 3)); o[(np.abs(w) < R - .4) & (o[..., 3] < 200)] = 0
-        return over(paint(c, [(P['dk'], legs), (P['horn'], toes)]), o) if claw else o
-    def tail(c, t, P):
-        s = 2.4 * math.sin(t * TAU); w = lambda e, k: [e.poly([(8, sg * 2), (-10 * k, sg * 9 * k + s), (-24 * k, sg * 5 * k + s), (-8 * k, sg * 2)], 1) for sg in both] + [e.poly([(8, 2.4), (-30 * k, 1.4 * s), (8, -2.4)], 1)]
-        return paint(c, [(P['mane2'], lambda e: w(e, 1.)), (P['mane'], lambda e: w(e, .66)), (P['md'], lambda e: e.disc(7, 0, 3.4, 1))])
+    step = math.pi / HALF
     for q, P in PAL.items():
-        fx('w%s_head' % q, 96, 96, 4, .08, 'sea', 0., dirs=17)(lambda c, t, i, P=P: head(c, i / 4, P))
-        for nm, R, cl in (('body', 8.4, 0), ('claw', 8.4, 1), ('mid', 6.6, 0), ('thin', 4.6, 0)): fx('w%s_%s' % (q, nm), 64, 64, 1, 1., 'sea', 0., dirs=17)(lambda c, t, i, P=P, R=R, cl=cl: seg(c, P, R, cl))
-        fx('w%s_tail' % q, 72, 72, 4, .08, 'sea', 0., dirs=17)(lambda c, t, i, P=P: tail(c, i / 4, P))
-    # 위아래에서 맞물리는 네 송곳니: 위는 청룡, 아래는 황룡
-    @fx('w_fang', 92, 92, 12, .03, 'sea', .35)
+        def ring(c, t, i, P=P):
+            if i < RISE: k = ease((i + 1) / RISE, 1.6); return dragon(P, i * step, 9 + 20 * k, .12 + .88 * k)
+            i -= RISE; return dragon(P, i % HALF * step, RADII[i // HALF])
+        fx('w%s_ring' % q, W * 2, W * 2, RISE + HALF * len(RADII), .025, 'sea', .25, ss=1)(ring)
+    # 무는 순간: 두 용이 적을 휘감아 스치는 가는 초승달 둘 (청룡 위, 황룡 아래)
+    @fx('w_fang', 92, 92, 11, .03, 'sea', .3)
     def _(c, t, i):
-        g = ease(t / .30, 2.2); f = 1 - clamp((t - .42) / .58); y = 26 * (1 - g); o = None
-        for sg, lad in ((-1, 'sea'), (1, 'gold')):
-            e = like(c)
-            for x in (-1, 1):
-                X = (13 if sg < 0 else 7.5) * x; B, T_ = [], []                                             # 바깥으로 휜 송곳니
-                for k in range(9): u = k / 8; w_ = 4.6 * (1 - u) ** .7 * f ** .4 + .3; cx = X + x * 7 * math.sin(math.pi * (1 - u) * .62) - x * 2.5 * u; cy = sg * (y + 25 * (1 - u) - 5); B.append((cx - w_, cy)); T_.append((cx + w_, cy))
-                e.poly(B + T_[::-1], .62); e.poly([((p[0] * .72 + r[0] * .28), p[1]) for p, r in zip(B, T_)] + [((p[0] * .28 + r[0] * .72), p[1]) for p, r in zip(B, T_)][::-1], 1.)
-            a = e.out(lad, 1.7); a[..., 3] = (a[..., 3] * f ** .7).astype(np.uint8); o = a if o is None else over(o, a)
-        if t > .24: q = (t - .24) / .76; c.poly([(-42 * ease(q, 3), 0), (0, 4.2 * (1 - q)), (42 * ease(q, 3), 0), (0, -4.2 * (1 - q))], (1 - q) ** .4); burst(c, q, 10, 8, 42, 5, 1.5, .95, 33)
-        return over(o, c.out('sea', 1.4))
+        g = ease(t / .45, 1.8); q = clamp((t - .4) / .6); f = (1 - q) ** .6; o = None
+        for k, lad in ((0, 'sea'), (1, 'gold')): e = like(c); a = k * math.pi - 2.6; e.moon(30 - 7 * g, 6.2 * f, a + 2.3 * q ** 1.4, a + 2.9 * g, .8 * f); x = e.out(lad, 1.4); o = x if o is None else over(o, x)
+        return o
