@@ -42,10 +42,12 @@ public class Paralysis extends FlavourBuff {
 	
 	@Override
 	public boolean attachTo( Char target ) {
+		//모드: 붙자마자 풀리는 것과 겹쳐도 마비 셈이 남지 않게 먼저 셈
+		target.paralysed++;
 		if (super.attachTo( target )) {
-			target.paralysed++;
 			return true;
 		} else {
+			if (target.paralysed > 0) target.paralysed--;
 			return false;
 		}
 	}
