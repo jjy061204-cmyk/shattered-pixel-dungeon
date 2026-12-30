@@ -1,0 +1,14 @@
+cov.exec
+log.txt
+p16_tengu_in_0.png
+p16_tengu_pause_0.png
+p16_tengu_strike_SHURIKEN_0.png
+p16_tengu_strike_SHURIKEN_1.png
+p16_tengu_t_0.png
+p16_tengu_t_1.png
+p16_tengu_tengu_0.png
+p16_tengu_tengu_1.png
+p16_tengu_tengu_2.png
+p16_tengu_tengu_3.png
+p16_tengu_tengu_4.png
+p16_tengu_win_0.png
