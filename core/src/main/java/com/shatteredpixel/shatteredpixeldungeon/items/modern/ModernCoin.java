@@ -26,7 +26,7 @@ public class ModernCoin extends Item {
 		bones = false;
 	}
 
-	//현대 세계에 들어올 때마다 받는 전용 코인 (12-31, 사용자 요청). 먼저 쓰이고, 금화로 바꾸거나 던전에서 팔 수 없음
+	//현대 세계에 처음 들어올 때 한 번(한 판에 한 번) 받는 전용 코인 (12-31, 사용자 요청). 먼저 쓰이고, 금화로 바꾸거나 던전에서 팔 수 없음
 	public static final int WELCOME = 1500;
 
 	//현대 세계의 물가: 상품의 값에 곱함 (12-31, 사용자 요청으로 낮춤 — 예전에는 던전 상점과 같은 5 x 지역이라 10층 15배, 25층 30배였음.
@@ -36,7 +36,24 @@ public class ModernCoin extends Item {
 
 	private int bonus = 0;
 
+	//이번 판에서 이미 받았는지 (Dungeon에 저장)
+	public static boolean welcomed = false;
+
+	private static final String WELCOMED = "modern_welcomed";
+
+	public static void store( Bundle bundle ){ bundle.put( WELCOMED, welcomed ); }
+
+	//기록이 없는 예전 저장: 현대 세계에 다녀온 적이 있으면 받은 것으로 침
+	public static void restore( Bundle bundle ){
+		welcomed = bundle.getBoolean( WELCOMED );
+		if (!bundle.contains( WELCOMED )){
+			for (int i : Dungeon.generatedLevels) if (i / 1000 == com.shatteredpixel.shatteredpixeldungeon.levels.ModernLevel.BRANCH) welcomed = true;
+		}
+	}
+
 	public static void welcome(){
+		if (welcomed) return;
+		welcomed = true;
 		give( WELCOME, WELCOME );
 		GLog.p( Messages.get( ModernCoin.class, "welcome", WELCOME ) );
 	}

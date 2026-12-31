@@ -74,7 +74,7 @@ Shattered Pixel Dungeon(녹픽던) 포크로 만드는 모드. 사용자와는 �
 ## 12-31에 더한 것의 규칙
 - **명멸검(`items/weapon/melee/FlickerBlade`)**: 암살자의 칼 + 빛과 어둠의 파편. 적중하면 적에게 `Lost`(3턴)가 붙고, 그동안 명멸검의 다음 공격은 기습(`Mob.surprisedBy`가 `FlickerBlade.loses`를 물어봄). 이펙트는 ArmsFX.FLICKER(eastern/fx.py 26~28줄), 기습이 터질 때만
 - **이끼 낀 반지(`items/rings/MossyRing`)**: 아이템은 하나뿐이고 안에 보석 반지(`gem`)를 품음. **반지의 종류를 물을 때는 `getClass()`가 아니라 `Ring.kind()`**, 반지의 글·수치 이름은 `Ring.shown()`을 쓸 것. 새 반지를 만들면 저절로 보석이 되지만, 장착·동작을 덮어쓰는 반지(힘·완력처럼)는 MossyRing에도 맞출 것. 새 불 피해를 만들면 `MossyRing.isFire`에 더할 것(예고 공격의 불은 `Archmage.RawFire`). 황무지 도전의 정원 방·비밀 정원에 놓임(`GardenRoom.mossyRing`). 그림 `tools/art-src/mossy/mossy.py`, 확인은 봇 `n03_moss`
-- **현대 세계 전용 코인**: 들어올 때마다 1500(`ModernCoin.welcome`, GameScene의 RETURN). 먼저 쓰이고 금화로 못 바꿈 — 코인을 금화로 바꾸는 새 길은 `cashOut`, 돌려주는 길은 `give(n, 전용)`을 쓸 것. 확인은 봇 `n03_welcome`
+- **현대 세계 전용 코인**: 한 판에 처음 들어올 때 한 번만 1500(12-31 저녁, 사용자 요청 — 들어올 때마다 주게 되돌리지 말 것. `ModernCoin.welcome`, 받은 기록은 `welcomed`, GameScene의 RETURN). 먼저 쓰이고 금화로 못 바꿈 — 코인을 금화로 바꾸는 새 길은 `cashOut`, 돌려주는 길은 `give(n, 전용)`을 쓸 것. 확인은 봇 `n03_welcome`
 - **게임 도중에 지형을 바꿀 때는 `Painter.set`·`fill`이 아니라 `Level.set`**(또는 뒤에 `buildFlagMaps`): 그림만 바뀌고 지나갈 수 없는 칸으로 남음(텐구 뒤 균열 방의 물건을 못 집던 것)
 - **도시의 융단(`tiles/custom/Carpet`)을 까는 방**은 흡혈귀의 성·이차원의 성소에서도 나옴 → 자체 타일로 그리는 새 지역에 도시 방이 나오면 `Carpet.ownTiles`에 더할 것(안 그러면 석상 위에 드워프 석상이 덮임). 확인은 봇 `n03_statues`
 
