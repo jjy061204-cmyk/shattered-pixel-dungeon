@@ -1056,6 +1056,9 @@ public class Hero extends Char {
 			spendAndNext( TICK );
 			return false;
 		}
+
+		//모드: 이슬과 씨앗 자동 줍기
+		if (AutoPickup.act( this )) return false;
 		
 		boolean actResult;
 		if (curAction == null) {
@@ -1216,6 +1219,8 @@ public class Hero extends Char {
 		next();
 	}
 
+	public transient boolean steppedOn = false;   //모드: 이 칸에 막 들어섰거나 풀을 밟음 (AutoPickup)
+
 	private boolean canSelfTrample = false;
 	public boolean canSelfTrample(){
 		return canSelfTrample && !rooted && !flying &&
@@ -1237,6 +1242,7 @@ public class Hero extends Char {
 		} else if (pos == action.dst && canSelfTrample()){
 			canSelfTrample = false;
 			Dungeon.level.pressCell(pos);
+			steppedOn = true;
 			spendAndNext( 1 / speed() );
 			return false;
 		} else {
@@ -2778,6 +2784,7 @@ public class Hero extends Char {
 		boolean wasHighGrass = Dungeon.level.map[step] == Terrain.HIGH_GRASS;
 
 		super.move( step, travelling);
+		steppedOn = true;
 		
 		if (travelling) {   //모드: 거대한 도서관의 사서는 발소리로 영웅을 찾음
 			if (flying) com.shatteredpixel.shatteredpixeldungeon.actors.mobs.LibraryMobs.hush();

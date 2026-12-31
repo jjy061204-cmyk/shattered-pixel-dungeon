@@ -48,6 +48,7 @@ com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Swordsmanship
 com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ThrowerBelt
 com.shatteredpixel.shatteredpixeldungeon.actors.buffs.WandMist
 com.shatteredpixel.shatteredpixeldungeon.actors.elemental.ElementalDamage
+com.shatteredpixel.shatteredpixeldungeon.actors.hero.AutoPickup
 com.shatteredpixel.shatteredpixeldungeon.actors.hero.CollectorBonus
 com.shatteredpixel.shatteredpixeldungeon.actors.hero.DevSubclass
 com.shatteredpixel.shatteredpixeldungeon.actors.hero.GamblerTalents

@@ -142,7 +142,7 @@ public class LuckyChips extends Buff implements ActionIndicator.Action {
 	}
 
 	public static boolean isChampion( Mob m ){
-		return m.buff( ChampionEnemy.class ) != null || MobSpawner.RARE_ALTS.containsValue( m.getClass() );
+		return m.fellChampion || !m.buffs( ChampionEnemy.class ).isEmpty() || MobSpawner.RARE_ALTS.containsValue( m.getClass() );
 	}
 
 	//칩으로 세는 적인지: 누가·무엇으로 쓰러뜨렸든(주문서·완드·물약·함정·낙하·동료·지형) 영웅 레벨과 상관없이 셈.

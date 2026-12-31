@@ -88,8 +88,10 @@ public class GoldenEnemy extends ChampionEnemy {
 		if (on && target.sprite != null) target.sprite.emitter().burst( Speck.factory( Speck.STAR ), 3 );
 	}
 
+	//쓰러질 때(Mob.destroy)와 아군으로 돌아설 때(AllyBuff.affectAndLoot) 한 번씩 부름. 버프는 이미 걷혔을 수 있으므로 fellGolden으로 물음
 	public static void onDeath( Mob m ){
-		if (m.buff( GoldenEnemy.class ) == null) return;
+		if (!m.fellGolden) return;
+		m.fellGolden = false;
 		Hero hero = Dungeon.hero;
 		int depth = Math.max( 1, Dungeon.depth );
 

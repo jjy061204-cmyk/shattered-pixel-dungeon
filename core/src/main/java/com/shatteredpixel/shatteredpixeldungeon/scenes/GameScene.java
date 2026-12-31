@@ -924,26 +924,25 @@ public class GameScene extends PixelScene {
 
 	private static float waterOfs = 0;
 
-	@Override
-	public synchronized void update() {
-		lastOffset = null;
-
-		if (updateItemDisplays){
-			updateItemDisplays = false;
-			QuickSlotButton.refresh();
-			InventoryPane.refresh();
-			if (ActionIndicator.action instanceof MeleeWeapon.Charger) {
-				//Champion weapon swap uses items, needs refreshing whenever item displays are updated
-				ActionIndicator.refresh();
-			}
+	//모드: 던전 쪽(world)이나 화면 쪽(창·단추·기록·손짓)만 한 번 나아감
+	private void updateSide( boolean world ){
+		for (int i = 0; i < length; i++) {
+			Gizmo g = members.get( i );
+			if (g == null || !g.exists || !g.active) continue;
+			boolean side = g != cellSelector && (g.camera == null || g.camera == Camera.main);
+			if (side == world) g.update();
 		}
+	}
 
-		if (Dungeon.hero == null || scene == null) {
-			return;
-		}
+	//모드: 빠르게 할 때, 셈하고 있는 적들의 차례가 끝나기를 아주 잠깐 기다림 (안 그러면 한 프레임에 한 걸음을 넘지 못함)
+	private static void awaitActors(){
+		Thread t = actorThread;
+		long until = System.nanoTime() + 1500000L;
+		while (t != null && t.getState() == Thread.State.RUNNABLE && System.nanoTime() < until) java.util.concurrent.locks.LockSupport.parkNanos( 50000L );
+	}
 
-		super.update();
-
+	//던전의 시간이 흐르는 만큼: 물결, 멈춤 지킴이, 차례 넘기기
+	private void advance(){
 		if (notifyDelay > 0) notifyDelay -= Game.elapsed;
 
 		if (!Emitter.freezeEmitters) {
@@ -978,6 +977,49 @@ public class GameScene extends PixelScene {
 					actorThread.notify();
 				}
 			}
+		}
+	}
+
+	@Override
+	public synchronized void update() {
+		lastOffset = null;
+
+		if (updateItemDisplays){
+			updateItemDisplays = false;
+			QuickSlotButton.refresh();
+			InventoryPane.refresh();
+			if (ActionIndicator.action instanceof MeleeWeapon.Charger) {
+				//Champion weapon swap uses items, needs refreshing whenever item displays are updated
+				ActionIndicator.refresh();
+			}
+		}
+
+		if (Dungeon.hero == null || scene == null) {
+			return;
+		}
+
+		//모드: 게임 속도 (01-01). 시간을 한꺼번에 크게 넘기지 않고, 한 프레임 안에서 던전만 여러 번 나아가게 함 —
+		// 창·단추·손짓은 언제나 제 속도(길게 누르기가 저절로 되거나 단추가 번쩍이지 않게)
+		int speed = SPDSettings.gameSpeed();
+		if (speed <= 1) {
+			super.update();
+			advance();
+		} else {
+			float real = Game.elapsed;
+			updateSide( false );
+			//느린 휴대폰에서는 나누는 횟수를 줄여 더 느려지지 않게
+			int parts = real < 0.022f ? speed : Math.max( 1, (speed + 1) / 2 );
+			float part = Math.min( 0.2f, real * speed / parts );
+			Game.timeTotal -= real;
+			for (int i = 0; i < parts; i++){
+				Game.elapsed = part;
+				Game.timeTotal += part;
+				updateSide( true );
+				advance();
+				if (i < parts - 1) awaitActors();
+			}
+			//화면이 영웅을 따라가는 빠르기도 함께 (Game이 이 뒤에 Camera.updateAll을 부름)
+			Game.elapsed = Math.min( 0.2f, real * speed );
 		}
 
 		if (Dungeon.hero.ready && Dungeon.hero.paralysed == 0) {
