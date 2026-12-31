@@ -301,6 +301,7 @@ public class Dungeon {
 		com.shatteredpixel.shatteredpixeldungeon.levels.CitadelLevel.clearRecord();
 		com.shatteredpixel.shatteredpixeldungeon.levels.Routes.reset();
 		com.shatteredpixel.shatteredpixeldungeon.levels.DimensionChapter.reset();
+		com.shatteredpixel.shatteredpixeldungeon.items.modern.ModernCoin.welcomed = false;
 
 		hero = new Hero();
 		hero.live();
@@ -778,6 +779,7 @@ public class Dungeon {
 			SecretRoom.storeRoomsInBundle( bundle );
 			
 			Statistics.storeInBundle( bundle );
+			com.shatteredpixel.shatteredpixeldungeon.items.modern.ModernCoin.store( bundle );
 			Notes.storeInBundle( bundle );
 			Generator.storeInBundle( bundle );
 
@@ -937,6 +939,7 @@ public class Dungeon {
 		platinum = bundle.getInt( "platinum" );
 
 		Statistics.restoreFromBundle( bundle );
+		com.shatteredpixel.shatteredpixeldungeon.items.modern.ModernCoin.restore( bundle );
 		Generator.restoreFromBundle( bundle );
 
 		//모드: 이차원 챕터 상태 (예전 세이브 판단에 Statistics 를 쓰므로 그 뒤에 불러옴)

@@ -364,6 +364,11 @@ public abstract class Elemental extends Mob {
 				}
 
 
+			//모드: 붙어 있지만 불덩이의 길은 막힌 적 (겨눈 자리가 아직 없어 튕기던 것 — 원작의 버그)
+			} else if (targetingPos == -1) {
+
+				return super.doAttack( enemy );
+
 			} else {
 
 				if (sprite != null && (sprite.visible || Dungeon.level.heroFOV[targetingPos])) {
