@@ -1,0 +1,119 @@
+[Controllers] added manager for application, 1 managers active
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] @@ 던전의 3층으로 돌아왔다.
+[GAME] ** 당신의 발걸음이 던전에 울려 퍼졌다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 초보 탐험가 (6레벨 도달)
+AP START n03_knightoath 화면층=3 level=SewerLevel feel=CHASM view=8/8 lvl=6 HT=45 +1
+[GAME] @@ 배지 해금: 초급 연구자 (일지에 40개의 항목 작성)
+AP CHECK 좋음 서약 1번: 방어막 12/12 겹 1 기세 4 집중 true 시간 1.0
+AP CHECK 좋음 서약 2번: 방어막 24/24 겹 2 기세 4 집중 true 시간 1.0
+AP CHECK 좋음 서약 3번: 방어막 36/36 겹 3 기세 4 집중 true 시간 1.0
+AP CHECK 좋음 서약 4번: 방어막 36/36 겹 3 기세 4 집중 true 시간 1.0
+AP CHECK 좋음 튕기기: 서약 기세 0 횟수 1 / 집중 기세 2 횟수 2
+AP CHECK 좋음 이미 집중했으면 서약을 써도 기세를 얻음 2
+AP CHECK 좋음 한 겹 닳음: 24 인장 0/0
+AP CHECK 좋음 조금 닳은 것은 그대로 두 겹
+[GAME] @@ 던전의 3층으로 돌아왔다.
+[GAME] ** 사용하지 않은 특성 포인트가 있다!
+[GAME] ** 당신의 발걸음이 던전에 울려 퍼졌다.
+AP CHECK 좋음 이어 하기: 23 그림 com.shatteredpixel.shatteredpixeldungeon.effects.WardFX@5b2b8d86
+AP CHECK 좋음 저절로 사라짐 14턴
+[GAME] @@ 배지 해금: 초보 몬스터 사냥꾼 (한 판에 적 10마리 처치)
+AP CHECK 좋음 공격 자세의 서약: 횟수 1 방어막 12
+AP CHECK 좋음 철벽 방어 특성 0: 남은 턴 2.0 튕김 5 기세 0 집중 멈춤 true 위력 0.0 서약 방어막 0 빈틈없는 자세로 받는 공격을 모두 튕겨냅니다. 마법이나 함정처럼 피할 수 없는 공격은 막지 못합니다. 그동안에는 기세를 얻거나 집중할 수 없습니다.  철벽 효과의 남은 턴: 3.
+AP CHECK 좋음 철벽 공격 특성 0: 남은 턴 2.0 튕김 5 기세 0 집중 멈춤 true 위력 0.0 서약 방어막 0 빈틈없는 자세로 받는 공격을 모두 튕겨냅니다. 마법이나 함정처럼 피할 수 없는 공격은 막지 못합니다. 그동안에는 기세를 얻거나 집중할 수 없습니다.  철벽 효과의 남은 턴: 3.
+AP CHECK 좋음 철벽 방어 특성 3: 남은 턴 5.0 튕김 5 기세 0 집중 멈춤 true 위력 0.0 서약 방어막 36 빈틈없는 자세로 받는 공격을 모두 튕겨냅니다. 마법이나 함정처럼 피할 수 없는 공격은 막지 못합니다. 그동안에는 기세를 얻거나 집중할 수 없습니다.  철벽 효과의 남은 턴: 6.
+AP CHECK 좋음 철벽 공격 특성 3: 남은 턴 2.0 튕김 5 기세 0 집중 멈춤 true 위력 0.3 서약 방어막 3 빈틈없는 자세로 받는 공격을 모두 튕겨냅니다. 마법이나 함정처럼 피할 수 없는 공격은 막지 못합니다. 그동안에는 기세를 얻거나 집중할 수 없습니다.  철벽 효과의 남은 턴: 3.  근접 공격의 피해가 30% 증가합니다.
+AP TAL 야전 식사 +0 공격: 기세 0 인장 0/0
+AP TAL 야전 식사 +0 방어: 기세 0 인장 0/0
+AP TAL 야전 식사 +2 공격: 기세 4 인장 0/0
+AP TAL 야전 식사 +2 방어: 기세 0 인장 0/0
+AP TAL 인장의 맹세 +0 공격: 최대 0 피해 25.2 가득 차기까지 0턴
+AP TAL 인장의 맹세 +0 방어: 최대 0 피해 19.9 가득 차기까지 0턴
+AP TAL 인장의 맹세 +2 공격: 최대 0 피해 25.4 가득 차기까지 0턴
+AP TAL 인장의 맹세 +2 방어: 최대 0 피해 19.8 가득 차기까지 0턴
+AP TAL 기선 제압 +0 공격: 기세 1 집중까지 5
+AP TAL 기선 제압 +0 방어: 기세 1 집중까지 5
+AP TAL 기선 제압 +2 공격: 기세 3 집중까지 5
+AP TAL 기선 제압 +2 방어: 기세 1 집중까지 2
+AP TAL 굳건한 자세 +0 공격: 피해 25.3 받음(100) 100
+AP TAL 굳건한 자세 +0 방어: 피해 19.8 받음(100) 85
+AP TAL 굳건한 자세 +2 공격: 피해 27.9 받음(100) 100
+AP TAL 굳건한 자세 +2 방어: 피해 20.0 받음(100) 75
+AP TAL 응수 +0 공격: 다음 피해 25.6
+AP TAL 응수 +0 방어: 다음 피해 19.9
+AP TAL 응수 +2 공격: 다음 피해 33.9
+AP TAL 응수 +2 방어: 다음 피해 29.4
+AP TAL 빠른 전환 +0 공격: 네 번 바꾼 뒤 기세 0 집중 false
+AP TAL 빠른 전환 +0 방어: 네 번 바꾼 뒤 기세 0 집중 false
+AP TAL 빠른 전환 +2 공격: 네 번 바꾼 뒤 기세 2 집중 false
+AP TAL 빠른 전환 +2 방어: 네 번 바꾼 뒤 기세 2 집중 false
+AP TAL 전장의 호흡 +0 공격: 기세 0 인장 0
+AP TAL 전장의 호흡 +0 방어: 기세 0 인장 0
+AP TAL 전장의 호흡 +2 공격: 기세 2 인장 0
+AP TAL 전장의 호흡 +2 방어: 기세 0 인장 0
+AP TAL 중갑 숙련 +0 공격: 피해 25.2 방어력 3.0 갑옷 3
+AP TAL 중갑 숙련 +0 방어: 피해 19.8 방어력 3.0 갑옷 3
+AP FROZEN SHPD Actor Thread WAITING
+   java.base@17.0.21.1/java.lang.Object.wait(Native Method)
+   java.base@17.0.21.1/java.lang.Object.wait(Object.java:338)
+   app//com.shatteredpixel.shatteredpixeldungeon.actors.Actor.process(Actor.java:354)
+   app//com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene$2.run(GameScene.java:963)
+AP FROZEN SHPD Render Thread RUNNABLE
+   app//com.watabou.noosa.Group.add(Group.java:115)
+   app//com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene.effect(GameScene.java:1303)
+   app//com.shatteredpixel.shatteredpixeldungeon.effects.SwordStyleFX.blade(SwordStyleFX.java:170)
+   app//com.shatteredpixel.shatteredpixeldungeon.effects.SwordStyleFX.royal(SwordStyleFX.java:365)
+   app//com.shatteredpixel.shatteredpixeldungeon.effects.SwordStyleFX.attack(SwordStyleFX.java:210)
+   app//com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Swordsmanship.show(Swordsmanship.java:438)
+   app//com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Swordsmanship.onHeroHit(Swordsmanship.java:389)
+   app//com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero.attackProc(Hero.java:1843)
+   app//com.shatteredpixel.shatteredpixeldungeon.actors.Char.attack(Char.java:543)
+   app//com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero.attack(Hero.java:581)
+   app//com.shatteredpixel.shatteredpixeldungeon.More.avg(More.java:797)
+   app//com.shatteredpixel.shatteredpixeldungeon.More.oath(More.java:832)
+   app//com.shatteredpixel.shatteredpixeldungeon.More.step(More.java:62)
+   app//com.shatteredpixel.shatteredpixeldungeon.AutoPlay.step(AutoPlay.java:1784)
+   app//com.shatteredpixel.shatteredpixeldungeon.AutoPlay.tick(AutoPlay.java:266)
+   app//com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:175)
+   app//com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+   app//com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+   app//com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+   app//com.shatteredpixel.shatteredpixeldungeon.AutoPlay.main(AutoPlay.java:138)
+AP FROZEN SHPD Actor Thread WAITING
+   java.base@17.0.21.1/java.lang.Object.wait(Native Method)
+   java.base@17.0.21.1/java.lang.Object.wait(Object.java:338)
+   app//com.shatteredpixel.shatteredpixeldungeon.actors.Actor.process(Actor.java:354)
+   app//com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene$2.run(GameScene.java:963)
+AP FROZEN SHPD Render Thread RUNNABLE
+   java.base@17.0.21.1/java.lang.Thread.holdsLock(Native Method)
+   app//com.shatteredpixel.shatteredpixeldungeon.AutoPlay$4.held(AutoPlay.java:276)
+   app//com.watabou.noosa.LockProbe.at(LockProbe.java:17)
+   app//com.shatteredpixel.shatteredpixeldungeon.actors.Char.buff(Char.java:1350)
+   app//com.shatteredpixel.shatteredpixeldungeon.actors.buffs.RelicRage.on(RelicRage.java:173)
+   app//com.shatteredpixel.shatteredpixeldungeon.actors.buffs.RelicRage.sure(RelicRage.java:558)
+   app//com.shatteredpixel.shatteredpixeldungeon.actors.Char.rollHit(Char.java:734)
+   app//com.shatteredpixel.shatteredpixeldungeon.actors.Char.hit(Char.java:694)
+   app//com.shatteredpixel.shatteredpixeldungeon.actors.Char.attack(Char.java:394)
+   app//com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero.attack(Hero.java:581)
+   app//com.shatteredpixel.shatteredpixeldungeon.More.avg(More.java:797)
+   app//com.shatteredpixel.shatteredpixeldungeon.More.oath(More.java:832)
+   app//com.shatteredpixel.shatteredpixeldungeon.More.step(More.java:62)
+   app//com.shatteredpixel.shatteredpixeldungeon.AutoPlay.step(AutoPlay.java:1784)
+   app//com.shatteredpixel.shatteredpixeldungeon.AutoPlay.tick(AutoPlay.java:266)
+   app//com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:175)
+   app//com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+   app//com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+   app//com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+   app//com.shatteredpixel.shatteredpixeldungeon.AutoPlay.main(AutoPlay.java:138)
+AP TAL 중갑 숙련 +2 공격: 피해 26.9 방어력 3.0 갑옷 3

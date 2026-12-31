@@ -1,0 +1,10 @@
+cov.exec
+log.txt
+n03_knightslot_aim1_0.png
+n03_knightslot_aim3_0.png
+n03_knightslot_assign_0.png
+n03_knightslot_bagtab_0.png
+n03_knightslot_info_0.png
+n03_knightslot_pick_0.png
+n03_knightslot_slots_0.png
+n03_knightslot_slots_low_0.png
