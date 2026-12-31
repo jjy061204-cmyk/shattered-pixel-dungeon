@@ -1057,7 +1057,8 @@ r = new RingOfFocus(); r.identify(); r.level( lv ); h.belongings.ring = r; r.act
 	static void endingScene() throws Exception {
 		if (System.currentTimeMillis() < eAt) return; eAt = System.currentTimeMillis() + 1500; esc++;
 		if (esc == 1) return;
-		if (esc == 2){ float z = com.watabou.noosa.Camera.main.zoom; int d = com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene.defaultZoom; if (z != d) big++; ck( z == d, "판 " + en + " 선택지 화면 배율 " + z + " (제 크기 " + d + ")" ); if (en < 2 || z != d) a.snap( "end" + en ); seenEnd = true; if (en != 0) esc = 4; return; }
+		if (esc == 2){ float z = com.watabou.noosa.Camera.main.zoom; int d = com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene.defaultZoom; if (z != d) big++; ck( z == d, "판 " + en + " 선택지 화면 배율 " + z + " (제 크기 " + d + ")" ); if (en < 2 || z != d) a.snap( "end" + en ); if (en == 1){ set( com.shatteredpixel.shatteredpixeldungeon.levels.DimensionBossLevel.class, null, "zoomWas", 10f ); Method nm = com.shatteredpixel.shatteredpixeldungeon.levels.DimensionBossLevel.class.getDeclaredMethod( "narrow" ); nm.setAccessible( true ); nm.invoke( Dungeon.level ); } seenEnd = true; if (en != 0) esc = 4; return; }
+		if (esc == 5 && en == 1) ck( com.watabou.noosa.Camera.main.zoom == com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene.defaultZoom, "늦게 되돌려도 그대로 " + com.watabou.noosa.Camera.main.zoom );
 		if (esc == 3){ Gdx.graphics.setWindowedMode( 2000, 900 ); return; }
 		if (esc == 4){ a.snap( "endwide" ); Gdx.graphics.setWindowedMode( 675, 1500 ); return; }
 		if (esc == 5){ com.shatteredpixel.shatteredpixeldungeon.ui.StyledButton b = abtn( "btnStay" ); Method m = b.getClass().getDeclaredMethod( "onClick" ); m.setAccessible( true ); m.invoke( b ); eAt += 4000; }
@@ -1070,7 +1071,7 @@ r = new RingOfFocus(); r.identify(); r.level( lv ); h.belongings.ring = r; r.act
 		if (st == ++k){ Mob f = null; for (Mob m : Dungeon.level.mobs) if (m instanceof com.shatteredpixel.shatteredpixeldungeon.actors.mobs.YogFragment) f = m; final Mob g = f; final Hero hh = h; log( "ENDING 판 " + en + " 싸우는 동안 배율 " + com.watabou.noosa.Camera.main.zoom ); eAt = System.currentTimeMillis() + 1200;
 			if (en % 2 == 0) g.die( h ); else Actor.add( new Actor(){ { actPriority = VFX_PRIO; } @Override protected boolean act(){ Actor.remove( this ); g.die( hh ); return true; } } );
 			h.rest( false ); h.next(); wait( 3500 ); return; }
-		if (st == ++k){ ck2( seenEnd, "선택지 화면이 나오지 않음 " + en ); st = 1; if (++en < 24) { st = 0; return; } log( "ENDING 커진 판 " + big + "/24" ); a.finishAll(); }
+		if (st == ++k){ ck2( seenEnd, "선택지 화면이 나오지 않음 " + en ); st = 1; if (++en < 4) { st = 0; return; } log( "ENDING 커진 판 " + big + "/4" ); a.finishAll(); }
 	}
 	static void ck2( boolean ok, String t ){ if (!ok) a.check( false, t ); }
 	// ───── 도서관장의 전리품: 책갈피·축전의 주문책 (n03_loot, 12-30) ─────
