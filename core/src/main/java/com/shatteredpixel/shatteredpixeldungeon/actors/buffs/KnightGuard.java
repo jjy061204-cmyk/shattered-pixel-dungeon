@@ -55,7 +55,7 @@ public class KnightGuard extends ShieldBuff {
 	public boolean act(){
 		int max = maxShield();
 		if (shielding() < max){
-			if (Regeneration.regenOn()) partial += 1f / (30f * (float) Math.pow( 0.9f, max - shielding() - 1 ));
+			if (Regeneration.regenOn()) partial += (target instanceof Hero ? KnightTalents.sealHaste( (Hero) target ) : 1f) / (30f * (float) Math.pow( 0.9f, max - shielding() - 1 ));
 			while (partial >= 1){
 				partial--;
 				incShield();

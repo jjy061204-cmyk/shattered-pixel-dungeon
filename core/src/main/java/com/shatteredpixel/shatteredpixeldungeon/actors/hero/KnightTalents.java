@@ -17,15 +17,18 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.KnightGuard;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Posture;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Swordsmanship;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Vulnerable;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Weakness;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.knight.StanceUnity;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.sword.SwordStyle;
 import com.shatteredpixel.shatteredpixeldungeon.effects.FloatingText;
 import com.shatteredpixel.shatteredpixeldungeon.effects.SwordStyleFX;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.MissileWeapon;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
 import com.watabou.utils.PathFinder;
 import com.watabou.utils.Random;
 
+// 공용 특성과 근위 검술 특성은 자세마다 효과가 다름 (12-31, 사용자 요청: 공격 자세에서도 쓸 수 있게). 묻는 것은 언제나 on( hero, 공격인지 ) — 검성은 두 자세의 효과를 함께 누림
 // T1 야전 식사 · 인장의 맹세 · 기선 제압 · 굳건한 자세
 // T2 응수 · 빠른 전환 · 전장의 호흡 · 중갑 숙련 · 집중 유지
 // T3 불굴 · 지휘관의 위압 / 남부 연격의 극치·파고들기·바람 가르기 / 동방 깊은 납도·잔심·칼끝의 고요 / 근위 철벽의 서약·근위의 방패·엄중한 응징 / 서부 양손의 조율·공명하는 칼날·되돌아오는 칼날 / 변경 짓누르는 무게·넓은 칼날·산울림 / 검성 무극의 응수·겹겹의 검막·검의 극의
@@ -35,15 +38,28 @@ public class KnightTalents {
 		return h == null ? 0 : h.pointsInTalent( t );
 	}
 
+	//특성 점수: 그 자세를 취하고 있을 때만
+	private static int on( Hero h, Talent t, boolean attack ){
+		int p = pts( h, t );
+		Swordsmanship s = p <= 0 ? null : Swordsmanship.of( h );
+		return s != null && (attack ? s.attacking() : s.guarding()) ? p : 0;
+	}
+
+	private static void rouse( Hero hero, int amount ){
+		Swordsmanship s = Swordsmanship.of( hero );
+		if (s != null && amount > 0) s.gainMomentum( amount );
+	}
+
 	private static void refill( Hero hero, int amount ){
 		KnightGuard g = hero.buff( KnightGuard.class );
 		int n = g == null || amount <= 0 ? 0 : g.refill( amount );
 		if (n > 0 && hero.sprite != null) hero.sprite.showStatusWithIcon( CharSprite.POSITIVE, Integer.toString( n ), FloatingText.SHIELDING );
 	}
 
-	//야전 식사: 음식을 먹으면 인장의 방어막이 최대치의 절반/전부만큼 참
+	//야전 식사: 음식을 먹으면 — 공격: 기세 2/4 · 방어: 인장의 방어막이 최대치의 절반/전부만큼 참
 	public static void onFoodEaten( Hero hero ){
-		int p = pts( hero, Talent.FIELD_MEAL );
+		rouse( hero, 2 * on( hero, Talent.FIELD_MEAL, true ) );
+		int p = on( hero, Talent.FIELD_MEAL, false );
 		KnightGuard g = hero.buff( KnightGuard.class );
 		if (p > 0 && g != null) refill( hero, (int) Math.ceil( g.maxShield() * 0.5f * p ) );
 	}
@@ -54,51 +70,79 @@ public class KnightTalents {
 		return p <= 0 ? 0 : 1 + p;
 	}
 
-	//기선 제압: 체력이 가득 찬 적을 맞히면 기세 +1/2
-	public static int openingBlow( Hero hero, Char enemy ){
-		int p = pts( hero, Talent.OPENING_BLOW );
-		return p > 0 && enemy.HP >= enemy.HT ? p : 0;
+	//공격 자세: 방어막이 남아 있으면 근접 피해 +1/2 · 방어 자세: 방어막이 25/50% 빨리 참
+	public static float sealHaste( Hero hero ){ return 1f + 0.25f * on( hero, Talent.SEAL_OATH, false ); }
+
+	//근접 공격에 그대로 더하는 피해 (Hero.damageRoll): 인장의 맹세와 중갑 숙련의 공격 자세
+	public static int flatDamage( Hero hero ){
+		if (hero.belongings.attackingWeapon() instanceof MissileWeapon) return 0;
+		int n = 0;
+		KnightGuard g = hero.buff( KnightGuard.class );
+		if (g != null && g.shielding() > 0) n += on( hero, Talent.SEAL_OATH, true );
+		int p = on( hero, Talent.HEAVY_TRAINING, true );
+		if (p > 0 && hero.belongings.armor() != null) n += Random.NormalIntRange( 0, (hero.belongings.armor().tier * p + 1) / 2 );
+		return n;
 	}
 
-	//굳건한 자세: 방어 자세의 피해 감소 +5/10%p
+	//기선 제압: 체력이 가득 찬 적을 맞히면 — 공격: 기세 +1/2 · 방어: 집중까지 2/3턴 단축
+	public static int openingBlow( Hero hero, Char enemy ){ return enemy.HP >= enemy.HT ? on( hero, Talent.OPENING_BLOW, true ) : 0; }
+	public static int openingGuard( Hero hero, Char enemy ){
+		int p = enemy.HP >= enemy.HT ? on( hero, Talent.OPENING_BLOW, false ) : 0;
+		return p <= 0 ? 0 : 1 + p;
+	}
+
+	//굳건한 자세: 공격 자세의 피해 증가와 방어 자세의 피해 감소 +5/10%p
 	public static float firmStance( Hero hero ){ return 0.05f * pts( hero, Talent.FIRM_STANCE ); }
 
-	//응수: 튕겨 낸 뒤의 다음 근접 공격 피해 +20/40%
+	//응수: 방어 자세에서 튕겨 낸 뒤의 다음 근접 공격 피해 +20/40% · 공격 자세에서 적에게 맞은 뒤의 다음 근접 공격 피해 +15/30%
 	public static float riposte( Hero hero ){ return 0.2f * pts( hero, Talent.ANSWERING_BLADE ); }
+	public static float payback( Hero hero ){ return 0.15f * pts( hero, Talent.ANSWERING_BLADE ); }
 
-	//빠른 전환: 방어 자세로 바꾸는 즉시 집중 (다시 되기까지 20/12턴). 0이면 특성 없음
+	//빠른 전환: 방어 자세로 바꾸는 즉시 집중, 공격 자세로 바꾸는 즉시 기세 +2 (저마다 다시 되기까지 20/12턴). 0이면 특성 없음
+	public static final int QUICK_MOMENTUM = 2;
 	public static int quickStance( Hero hero ){
 		int p = pts( hero, Talent.QUICK_STANCE );
 		return p <= 0 ? 0 : 28 - 8 * p;
 	}
 
-	//전장의 호흡: 적을 처치하면 인장의 방어막 2/4
-	public static void onKill( Hero hero ){ refill( hero, 2 * pts( hero, Talent.BATTLE_BREATH ) ); }
+	//전장의 호흡: 적을 처치하면 — 공격: 기세 +1/2 (검술 기술과 오의로 처치한 것은 빼고 — 여럿을 쓸어버려 기세를 모두 되찾지 못하게) · 방어: 인장의 방어막 2/4
+	public static void onKill( Hero hero ){
+		Swordsmanship s = Swordsmanship.of( hero );
+		if (s != null && !s.art) rouse( hero, on( hero, Talent.BATTLE_BREATH, true ) );
+		refill( hero, 2 * on( hero, Talent.BATTLE_BREATH, false ) );
+	}
 
-	//중갑 숙련: 방어 자세에서 방어력이 0~(갑옷 티어 x1/x2)
+	//중갑 숙련: 방어 자세에서 방어력이 0~(갑옷 티어 x1/x2) · 공격 자세에서 근접 피해가 0~(갑옷 티어의 절반/티어) (flatDamage)
 	public static int armorBonus( Hero hero ){
-		int p = pts( hero, Talent.HEAVY_TRAINING );
-		Swordsmanship s = p <= 0 ? null : Swordsmanship.of( hero );
-		if (s == null || !s.guarding() || hero.belongings.armor() == null) return 0;
+		int p = on( hero, Talent.HEAVY_TRAINING, false );
+		if (p <= 0 || hero.belongings.armor() == null) return 0;
 		return Random.NormalIntRange( 0, hero.belongings.armor().tier * p );
 	}
 
-	//집중 유지: 집중이 차는 데 걸리는 턴 -1/2
+	//집중 유지: 방어 자세에서 집중이 차는 데 걸리는 턴 -1/2 · 공격 자세에서 기본 근접 공격이 4/3번 적중할 때마다 기세 +1 (0이면 특성 없음)
 	public static int focusHaste( Hero hero ){ return pts( hero, Talent.KEEN_FOCUS ); }
+	public static int keenHits( Hero hero ){
+		int p = on( hero, Talent.KEEN_FOCUS, true );
+		return p <= 0 ? 0 : 5 - p;
+	}
 
-	//불굴: 쓰러질 순간을 버티면 최대 체력의 15/25/35% 방어막
+	//불굴: 쓰러질 순간을 버티면 — 방어: 최대 체력의 15/25/35% 방어막 · 공격: 10/15/20% 방어막과 기세 +2/4/6
 	public static void onHeld( Hero hero ){
 		int p = pts( hero, Talent.INDOMITABLE );
 		if (p <= 0) return;
-		int n = Math.round( hero.HT * (0.05f + 0.1f * p) );
+		boolean guard = on( hero, Talent.INDOMITABLE, false ) > 0;
+		rouse( hero, 2 * on( hero, Talent.INDOMITABLE, true ) );
+		int n = Math.round( hero.HT * (guard ? 0.05f + 0.1f * p : 0.05f + 0.05f * p) );
 		Buff.affect( hero, Barrier.class ).incShield( n );
 		if (hero.sprite != null) hero.sprite.showStatusWithIcon( CharSprite.POSITIVE, Integer.toString( n ), FloatingText.SHIELDING );
 	}
 
-	//지휘관의 위압: 검술 기술에 맞은 적 약화 2/4/6턴
+	//지휘관의 위압: 검술 기술에 맞은 적 — 공격: 취약 2/3/4턴 · 방어: 약화 2/4/6턴
 	public static void onArtHit( Hero hero, Char enemy ){
-		int p = pts( hero, Talent.COMMANDING_PRESENCE );
-		if (p > 0 && enemy.isAlive()) Buff.prolong( enemy, Weakness.class, 2f * p );
+		if (!enemy.isAlive()) return;
+		int a = on( hero, Talent.COMMANDING_PRESENCE, true ), g = on( hero, Talent.COMMANDING_PRESENCE, false );
+		if (a > 0) Buff.prolong( enemy, Vulnerable.class, 1f + a );
+		if (g > 0) Buff.prolong( enemy, Weakness.class, 2f * g );
 	}
 
 	// ── 남부 쾌검술
@@ -127,15 +171,17 @@ public class KnightTalents {
 	}
 
 	// ── 왕실 근위 검술
-	//철벽의 서약: 철벽 지속 +1/2/3턴
-	public static int bulwarkTurns( Hero hero ){ return 3 + pts( hero, Talent.BULWARK_OATH ); }
-	//근위의 방패: 튕겨 낼 때마다 방어막 (레벨/10)씩 늘어 1레벨 2/4/6, 20레벨 4/8/12
-	public static int kingsShield( Hero hero ){
-		int p = pts( hero, Talent.ROYAL_SHIELD );
-		return p * (2 + hero.lvl / 10);
+	//철벽의 서약: 방어 자세에서 쓰면 철벽 지속 +1/2/3턴 · 공격 자세에서 쓰면 철벽 동안 근접 피해 +10/20/30%
+	public static int bulwarkTurns( Hero hero ){ return 3 + on( hero, Talent.BULWARK_OATH, false ); }
+	public static float bulwarkPower( Hero hero ){ return 0.1f * on( hero, Talent.BULWARK_OATH, true ); }
+	//근위의 방패: 방패의 서약의 방어막(OathShield, 세 겹까지)이 참 — 방어: 튕겨 낼 때마다 1/2/3 x (1 + 레벨/10) · 공격: 기본 근접 공격이 적중할 때마다 1/2/3
+	public static int kingsShield( Hero hero, boolean attack ){
+		int p = on( hero, Talent.ROYAL_SHIELD, attack );
+		return attack ? p : p * (1 + hero.lvl / 10);
 	}
-	//엄중한 응징: 되받아치기의 위력 +10/20/30%p
-	public static float ironOath( Hero hero ){ return 0.1f * pts( hero, Talent.STERN_JUDGMENT ); }
+	//엄중한 응징: 방어 자세의 되받아치기 +10/20/30%p · 공격 자세의 응징 피해 +10/20/30%
+	public static float ironOath( Hero hero ){ return 0.1f * on( hero, Talent.STERN_JUDGMENT, false ); }
+	public static float sternBlow( Hero hero ){ return 1f + 0.1f * on( hero, Talent.STERN_JUDGMENT, true ); }
 
 	// ── 변경 중검술
 	//짓누르는 무게: 자세가 무너진 적에게 주는 피해 +10/20/30%

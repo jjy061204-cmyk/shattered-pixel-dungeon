@@ -117,6 +117,18 @@ def install(fx):
         f = 1 - clamp((t - .7) / .3); g = ease(t / .4)                                       # 둘레에 늘어서는 방패 여덟
         for j in range(8): on = clamp(g * 10 - j * 1.1); a = -math.pi / 2 + j * TAU / 8; x, y = pol(50 + 16 * (1 - on), a); c.at(x, y, 0, .42 + .2 * (1 - on)); (on > .05) and crest(c, 27, on * f * (.8 + .2 * math.sin(t * 14 - j)))
         c.at(); c.ring(50 * g, .8, .6 * f); c.ring(64 * ease(t), 1.4 * (1 - t), .7 * (1 - t)); c.glow(0, 0, 60, .3 * f * g)
+    # 방패의 서약: 몸 둘레를 도는 작은 방패 (12-31) — 장마다 옆을 보는 좁은 방패에서 앞을 보는 방패로, 넘기는 것은 WardFX. 깨질 때는 r_chip
+    WARD = ('Yy|Yb|Yb|Yb|Yb|yb|.o', 'Yyo|Ybo|Ywo|Ybo|Ybo|yBo|.o.', 'YYYyo|YbwBo|Ywwwo|YbwBo|yBwBo|.yBo.|..o..', 'YYYYyo|YbbwBo|Ybwwwo|YbbwBo|ybbwBo|.ybBo.|..oo..', 'YYYYYyo|YbbwbBo|YbwwwBo|YbbwbBo|ybbwbBo|.ybwBo.|..yBo..|...o...')
+    WC = dict(Y=(255, 232, 140), y=(244, 190, 70), o=(176, 108, 30), b=(70, 104, 190), B=(46, 70, 142), w=(236, 240, 252))
+    @fx('r_ward', 32, 32, 5, .1, 'gold', 0.)
+    def _(c, t, i):                                                                          # 손도트: 푸른 바탕에 흰 십자, 금 테두리 (1배)
+        o = np.zeros((16, 16, 4), np.uint8); L = WARD[i].split('|'); x0, y0 = 8 - (len(L[0]) + 1) // 2, 8 - (len(L) + 1) // 2
+        for y, r in enumerate(L):
+            for x, ch in enumerate(r):
+                if ch in WC: o[y0 + y, x0 + x] = WC[ch] + (235,)
+        return o
+    @fx('r_chip', 48, 48, 7, .034, 'gold')
+    def _(c, t, i): f = 1 - t; burst(c, t, 6, 3, 17, 4.5, 2., .95, 61); (t < .3) and c.spark(0, 0, 11 * (1 - t / .3), 1)
     # ── 서부 쌍검: 짧고 두툼한 물결 같은 획, 날 끝에서 튀는 물방울 (12-26)
     def drops(c, t, n, R, a0, a1, seed):
         for j in range(n): u = (j + RA(j, seed)) / n; z = clamp(t * 1.7 - u * .5); a = a0 + (a1 - a0) * u; r = R + 15 * ease(z) * (.5 + RA(j, seed + 1)); (0 < z < 1) and c.disc(r * math.cos(a), r * math.sin(a) + 9 * z * z, (1.7 - .8 * RA(j, seed + 2)) * (1 - z) ** .5 + .3, .95 * (1 - z) ** .4)

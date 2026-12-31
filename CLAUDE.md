@@ -81,6 +81,9 @@ Shattered Pixel Dungeon(녹픽던) 포크로 만드는 모드. 사용자와는 �
 
 - **쌍룡 회천(12-31, 사용자 요청: 반투명하고 깔끔하게)**: 용 한 마리를 통째로 찍은 장(wj_ring·wg_ring, magic/dragons.py — 나타나는 12장 + 반지름 셋 x 반 바퀴 20장, 나머지 반 바퀴는 뒤집기)을 `TwinDragons`가 `SheetFX.pose`로 고름. 토막을 이어 붙이는 옛 방식(비치면 겹친 자국이 남음)이나 불투명한 용으로 되돌리지 말 것
 - **역행(12-31, 사용자 요청)**: 아뮬렛 장면의 '20층부터 역행한다' → `DimensionChapter.leap` → InterlevelScene.returnTo가 저장을 다시 불러온 뒤 `beginAscent` → `CityBossLevel.ascentCell`(임프 앞). 확인은 봇 `n03_climb`
+- **방패의 서약·왕실 근위·자세마다 다른 특성(12-31 밤, 사용자 요청)**: 서약의 방어막은 전용 버프 `actors/buffs/OathShield`(한 겹 = `layer`, 세 겹까지, 15턴) — `Barrier`로 되돌리지 말 것. 그림은 `effects/WardFX`(몸 둘레를 도는 작은 방패 = 남은 겹, r_ward·r_chip은 magic/swords.py), 아이콘 `another/oath_icon.py`(버프 134번)
+  - 끝없이 막는 고리를 끊은 것 셋: 서약으로 얻은 집중(`swearFocus`)으로 튕기면 기세 없음, 철벽 동안 기세와 집중이 멈춤(`walled`), 철벽은 기세 6. 집중을 주는 새 기술을 만들면 이 고리가 다시 생기지 않는지 봇 `n03_knightoath`의 SIM 줄로 볼 것
+  - 기사단장 공용 특성 열하나와 근위 특성 셋은 자세마다 효과가 다름 — 점수는 `KnightTalents.on( hero, 특성, 공격인지 )`로 물을 것(검성은 둘 다). 새 공용 특성도 두 자세의 효과를 함께 만들 것
 - **책갈피의 '기록'(12-31, 사용자 요청)**: 마음대로 고르는 것은 처음 한 번(`Bookmark.written`·`Mark.written`), 그 뒤로는 `enchantments/Recording`·`glyphs/Recording`(Adaptation을 물려받음)만. 둘은 책갈피 전용이라 마법부여 표에 넣지 말 것. 확인은 봇 `n03_loot`
 - **현대 세계 물가(12-31, 사용자 요청으로 낮춤)**: `ModernCoin.rate()` 한곳(3 + 지역). 가게·자판기·감정·복권이 모두 이것을 씀 — 던전 상점의 `Shopkeeper.sellPrice`를 쓰지 말 것. 봇 `n03_welcome`이 가게별 값을 적음
 

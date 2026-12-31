@@ -85,6 +85,8 @@ public class SecretArt extends ArmorAbility {
 		if (s == null || target == null || !hero.ready) return;
 		SwordStyle st = s.style();
 		if (picks( st ) && target == hero.pos) return;
+		//앞에 쓴 능력(오러 블레이드 따위)의 몸짓이 남아 있으면, 그 몸짓이 끝나며 오의가 끝나기 전에 조작이 돌아옴 (12-31)
+		hero.sprite.idle();
 		boolean done;
 		Strike k = new Strike( hero, s, armor );
 		switch (st){
