@@ -264,12 +264,13 @@ public class Ratmogrify extends ArmorAbility {
 			allied = true;
 			alignment = Alignment.ALLY;
 			timeLeft = Float.POSITIVE_INFINITY;
-			if (golden && original != null) Buff.affect( original, com.shatteredpixel.shatteredpixeldungeon.actors.buffs.GoldenEnemy.class );   //아래에서 전리품을 내놓음
-			golden = false;
 			if (original != null){
 				original.pos = pos;
 				//the specific ally buff doesn't matter here, we just want to process ally effects
 				AllyBuff.affectAndLoot(original, Dungeon.hero, ScrollOfSirensSong.Enthralled.class);
+				original.fellGolden = golden;
+				golden = false;
+				com.shatteredpixel.shatteredpixeldungeon.actors.buffs.GoldenEnemy.onDeath( original );
 			}
 		}
 

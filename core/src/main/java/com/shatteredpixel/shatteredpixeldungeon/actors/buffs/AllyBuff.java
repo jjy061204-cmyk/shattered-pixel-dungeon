@@ -57,14 +57,10 @@ public abstract class AllyBuff extends Buff {
 	//consider that chars with the ally alignment do not drop items or award exp on death
 	public static void affectAndLoot(Mob enemy, Hero hero, Class<?extends AllyBuff> buffCls){
 		boolean wasEnemy = enemy.alignment == Char.Alignment.ENEMY || enemy instanceof Mimic;
-		boolean golden = enemy.buff( GoldenEnemy.class ) != null;
 		Buff.affect(enemy, buffCls);
 
 		if (enemy.buff(buffCls) != null && wasEnemy){
 			enemy.rollToDropLoot();
-			//모드: 황금 개체를 아군으로 만들어도 전리품을 내놓음 (아군이 된 뒤에 쓰러지면 나오지 않으므로)
-			enemy.fellGolden = golden;
-			GoldenEnemy.onDeath( enemy );
 
 			Statistics.enemiesSlain++;
 			Badges.validateMonstersSlain();

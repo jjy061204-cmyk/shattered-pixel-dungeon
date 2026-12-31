@@ -258,7 +258,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 			if (idx >= 0 && Dungeon.depth == list.get( idx ).p && h.ready){ leaving = false; arrive(); }
 			return;
 		}
-		Game.timeScale = live > 0 ? slow : holding ? 1f : 4f;
+		Game.timeScale = live > 0 ? slow : holding || More.real ? 1f : 4f;
 		if (holding) sample();
 		if (System.currentTimeMillis() < waitUntil) return;
 		if (h.sprite == null || Actor.processing() && !h.ready) return;

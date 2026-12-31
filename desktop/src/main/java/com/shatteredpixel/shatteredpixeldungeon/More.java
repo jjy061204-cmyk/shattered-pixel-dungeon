@@ -856,7 +856,8 @@ r = new RingOfFocus(); r.identify(); r.level( lv ); h.belongings.ring = r; r.act
 	// ───── 황금 개체의 전리품 (n03_golden, 01-01): 여러 방법으로 멀리서 처치 ─────
 	static void sweep(){ for (Heap q : Dungeon.level.heaps.valueList().toArray( new Heap[0] )) q.destroy(); }
 	static Mob gold = null; static int slain0 = 0;
-	static Mob gild( int x, int y, int hp ){ Mob m = foe( x, y, hp ); m.maxLvl = 30; Buff.affect( m, GoldenEnemy.class ); return m; }
+	static Mob plain( int x, int y, int hp ){ Mob m = new Crab(); a.put( m, x, y, hp, false ); return m; }
+	static Mob gild( int x, int y, int hp ){ Mob m = plain( x, y, hp ); m.maxLvl = 30; Buff.affect( m, GoldenEnemy.class ); return m; }
 	//바닥의 금화 더미와 물건 수
 	static String loot(){ int g = 0, n = 0; String s = ""; for (Heap q : Dungeon.level.heaps.valueList()) for (Item i : q.items){ if (i instanceof Gold) g++; else { n++; s += " " + i.name() + (i.cursed ? "(저주)" : ""); } } return g + "/" + n + s; }
 	static boolean paid( String l, int k ){ return l.startsWith( k + "/" ) && Integer.parseInt( l.split( "/" )[1].split( " " )[0] ) >= k; }
@@ -880,14 +881,14 @@ r = new RingOfFocus(); r.identify(); r.level( lv ); h.belongings.ring = r; r.act
 			} return; }
 		if (st == ++k){ String l = loot(); ck( !gold.isAlive() && paid( l, 1 ) && Statistics.enemiesSlain == slain0 + 1, W[sub] + ": 살아 있음 " + gold.isAlive() + " 금화/물건 " + l ); if (++sub < W.length) st -= 2; else sub = 0; return; }
 		// 아군으로 돌리면 그때 한 번, 그 뒤 쓰러져도 다시 나오지 않음
-		if (st == ++k){ a.clear( h, -4, 0 ); sweep(); gold = gild( 1, 0, 50 ); AllyBuff.affectAndLoot( gold, h, Corruption.class ); String l = loot(); gold.die( null ); ck( paid( l, 1 ) && loot().equals( l ), "타락: " + l + " → 쓰러진 뒤 " + loot() ); return; }
+		if (st == ++k){ a.clear( h, -4, 0 ); sweep(); gold = gild( 1, 0, 50 ); AllyBuff.affectAndLoot( gold, h, Corruption.class ); String l = loot(); gold.die( null ); ck( gold.buff( Corruption.class ) == null && l.startsWith( "0/0" ) && paid( loot(), 1 ), "타락은 걸리지 않음: " + l + " → 쓰러진 뒤 " + loot() ); return; }
 		// 쥐로 변한 황금 개체: 쥐를 처치하면 한 번 · 풀려나면 다시 황금 개체, 전리품 없음
 		if (st == ++k){ for (int z = 0; z < 3; z++){ a.clear( h, -4, 0 ); sweep(); gold = gild( 1, 0, 50 ); int c = gold.pos; com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.Ratmogrify.TransmogRat r = new com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.Ratmogrify.TransmogRat(); r.setup( gold ); r.pos = c; Actor.remove( gold ); gold.sprite.killAndErase(); Dungeon.level.mobs.remove( gold ); GameScene.add( r );
 				if (z == 0){ r.die( h ); ck( paid( loot(), 1 ), "쥐로 변한 것 처치 " + loot() ); }
 				else if (z == 1){ Bundle bq = new Bundle(); bq.put( "r", r ); com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.Ratmogrify.TransmogRat q = (com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.Ratmogrify.TransmogRat) bq.get( "r" ); ck( (Boolean) get( com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.Ratmogrify.TransmogRat.class, q, "golden" ), "쥐 저장" ); set( com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.Ratmogrify.TransmogRat.class, r, "timeLeft", 0f ); call( com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.Ratmogrify.TransmogRat.class, r, "act" ); ck( gold.buff( GoldenEnemy.class ) != null && loot().startsWith( "0/0" ), "풀려남: 황금 " + (gold.buff( GoldenEnemy.class ) != null) + " " + loot() ); gold.HP = 1; gold.damage( 50, h ); ck( paid( loot(), 1 ), "풀려난 뒤 처치 " + loot() ); }
 				else { r.makeAlly(); ck( paid( loot(), 1 ), "쥐를 아군으로 " + loot() ); String l = loot(); r.die( null ); ck( loot().equals( l ), "그 뒤 " + loot() ); } } return; }
 		// 황금이 아닌 적은 아무것도 더 내놓지 않음 · 강화 개체는 칩에서 강화 개체로 셈
-		if (st == ++k){ a.clear( h, -4, 0 ); sweep(); Mob m = foe( 1, 0, 5 ); m.maxLvl = 30; m.die( h ); ck( loot().startsWith( "0/0" ), "보통 적 " + loot() ); Mob q = foe( 1, 0, 5 ); q.maxLvl = 30; Buff.affect( q, ChampionEnemy.Blazing.class ); ck( LuckyChips.isChampion( q ), "살아 있는 강화 개체" ); q.die( h ); ck( LuckyChips.isChampion( q ) && !LuckyChips.isChampion( m ), "쓰러진 강화 개체도 강화 개체로 셈" ); return; }
+		if (st == ++k){ a.clear( h, -4, 0 ); sweep(); Mob m = plain( 1, 0, 5 ); m.maxLvl = 30; set( Mob.class, m, "lootChance", 0f ); m.die( h ); ck( loot().startsWith( "0/0" ), "보통 적 " + loot() ); Mob q = plain( 1, 0, 5 ); q.maxLvl = 30; Buff.affect( q, ChampionEnemy.Blazing.class ); ck( LuckyChips.isChampion( q ), "살아 있는 강화 개체" ); q.die( h ); ck( LuckyChips.isChampion( q ) && !LuckyChips.isChampion( m ), "쓰러진 강화 개체도 강화 개체로 셈" ); return; }
 		// 보물 뽑기 800번: 빈 것·저주·강화 수치
 		if (st == ++k){ TreeMap<String, Integer> kinds = new TreeMap<>(); int bad = 0; String s = ""; for (int i = 0; i < 800; i++){ Dungeon.depth = 1 + i % 29; Item it = (Item) call( GoldenEnemy.class, null, "reward" ); String n = it == null ? "없음" : it.getClass().getName().contains( ".gacha." ) ? "5성" : it instanceof Weapon ? "무기" : it instanceof com.shatteredpixel.shatteredpixeldungeon.items.armor.Armor ? "갑옷" : it instanceof Artifact ? "유물" : it.getClass().getSimpleName(); kinds.put( n, kinds.containsKey( n ) ? kinds.get( n ) + 1 : 1 ); if (it == null || it.cursed || a.broken( it.name() + it.info() )){ bad++; if (bad < 6) s += " " + n + ":" + (it == null ? "" : it.getClass().getSimpleName()); } } Dungeon.depth = 3; ck( bad == 0, "보물 " + kinds + " 이상 " + bad + s ); return; }
 		if (st == ++k){ a.clear( h, -4, 0 ); sweep(); gold = gild( 1, 0, 5 ); return; }
@@ -896,7 +897,7 @@ r = new RingOfFocus(); r.identify(); r.level( lv ); h.belongings.ring = r; r.act
 	}
 	static Object call( Class c, Object o, String m ) throws Exception { Method q = c.getDeclaredMethod( m ); q.setAccessible( true ); return q.invoke( o ); }
 	// ───── 이슬·씨앗 자동 줍기와 게임 속도 (n03_speed, 01-01) ─────
-	static long wall = 0; static float g0 = 0; static int laps = 0; static double[] rate = new double[6]; static double[] side = new double[2]; static com.watabou.noosa.Gizmo ga, gb;
+	static boolean real = false; static long wall = 0; static float g0 = 0; static int laps = 0; static double[] rate = new double[6]; static double[] side = new double[2]; static com.watabou.noosa.Gizmo ga, gb;
 	static void line( Hero h, int n ){ a.clear( h, -4, 0 ); sweep(); for (int i = 0; i < n; i++) Dungeon.level.drop( i % 2 == 0 ? new Dewdrop() : new com.shatteredpixel.shatteredpixeldungeon.plants.Sungrass.Seed(), a.at( -3 + i, 0 ) ); }
 	static int seeds( Hero h ){ int n = 0; for (com.shatteredpixel.shatteredpixeldungeon.plants.Plant.Seed s : h.belongings.getAllItems( com.shatteredpixel.shatteredpixeldungeon.plants.Plant.Seed.class )) n += s.quantity(); return n; }
 	static void walk( Hero h, int x, int y ){ h.curAction = new HeroAction.Move( a.at( x, y ) ); h.next(); }
@@ -904,28 +905,28 @@ r = new RingOfFocus(); r.identify(); r.level( lv ); h.belongings.ring = r; r.act
 	static void empty( Hero h ) throws Exception { Waterskin w = h.belongings.getItem( Waterskin.class ); set( Waterskin.class, w, "volume", 0 ); for (com.shatteredpixel.shatteredpixeldungeon.plants.Plant.Seed s : h.belongings.getAllItems( com.shatteredpixel.shatteredpixeldungeon.plants.Plant.Seed.class )) s.detachAll( h.belongings.backpack ); }
 	static int vol( Hero h ) throws Exception { return (Integer) get( Waterskin.class, h.belongings.getItem( Waterskin.class ), "volume" ); }
 	static void speed( Hero h ) throws Exception {
-		st++; int k = 0; wait( 1500 ); if (h.buff( Hunger.class ) != null) h.buff( Hunger.class ).satisfy( 100 ); Game.timeScale = 1f;
+		st++; int k = 0; wait( 1500 ); if (h.buff( Hunger.class ) != null) h.buff( Hunger.class ).satisfy( 100 ); real = true;
 		if (st == ++k){ a.arena( h ); SPDSettings.gameSpeed( 1 ); if (h.belongings.getItem( Waterskin.class ) == null) new Waterskin().collect(); ck( !SPDSettings.autoPickup(), "처음에는 꺼져 있음" ); return; }
 		// 1. 꺼져 있으면 지나쳐 감 / 켜면 멈추지 않고 모두 주움 (주운 만큼 한 턴씩)
 		if (st == ++k){ SPDSettings.autoPickup( sub == 1 ); empty( h ); line( h, 6 ); g0 = now(); walk( h, 4, 0 ); wait( 3000 ); return; }
 		if (st == ++k){ boolean on = sub == 1; ck( h.pos == a.at( 4, 0 ) && left() == (on ? 0 : 6) && vol( h ) == (on ? 3 : 0) && seeds( h ) == (on ? 3 : 0) && Math.abs( now() - g0 - (on ? 14 : 8) ) < 0.1f, "자동 줍기 " + on + ": 남은 것 " + left() + " 이슬 " + vol( h ) + " 씨앗 " + seeds( h ) + " 걸린 턴 " + (now() - g0) + " 자리 " + a.xy( h.pos ) ); if (++sub < 2) st -= 2; else sub = 0; return; }
 		// 2. 적이 보이면 줍지 않음
-		if (st == ++k){ empty( h ); line( h, 6 ); Mob m = foe( 5, 4, 5000 ); m.state = m.PASSIVE; Dungeon.observe(); walk( h, 4, 0 ); wait( 3000 ); return; }
-		if (st == ++k){ ck( left() == 6 && seeds( h ) == 0, "적이 보일 때 남은 것 " + left() + " 자리 " + a.xy( h.pos ) + " 보이는 적 " + h.visibleEnemies() ); return; }
+		if (st == ++k){ empty( h ); line( h, 6 ); Mob m = foe( 1, 3, 5000 ); m.state = m.PASSIVE; Dungeon.observe(); walk( h, 4, 0 ); wait( 3000 ); return; }
+		if (st == ++k){ ck( left() == 6 && seeds( h ) == 0 && vol( h ) == 0, "적이 보일 때 남은 것 " + left() + " 자리 " + a.xy( h.pos ) + " 보이는 적 " + h.visibleEnemies() ); return; }
 		// 3. 일부러 내려놓은 씨앗은 그대로 / 물주머니가 가득하고 다친 데가 없으면 이슬은 그대로, 다쳤으면 마심
 		if (st == ++k){ a.clear( h, -4, 0 ); sweep(); empty( h ); h.HP = h.HT; com.shatteredpixel.shatteredpixeldungeon.plants.Plant.Seed s = new com.shatteredpixel.shatteredpixeldungeon.plants.Sungrass.Seed(); s.collect(); s.doDrop( h ); return; }
 		if (st == ++k){ h.rest( false ); return; }
 		if (st == ++k){ ck( left() == 1 && seeds( h ) == 0, "내려놓은 씨앗 " + left() ); set( Waterskin.class, h.belongings.getItem( Waterskin.class ), "volume", 20 ); line( h, 1 ); h.HP = h.HT; walk( h, -2, 0 ); return; }
-		if (st == ++k){ ck( left() == 1 && h.HP == h.HT, "가득 찼을 때 이슬 " + left() ); h.HP = h.HT / 2; line( h, 1 ); walk( h, -2, 0 ); return; }
+		if (st == ++k){ ck( left() == 1 && h.HP == h.HT, "가득 찼을 때 이슬 " + left() ); line( h, 1 ); h.HP = h.HT / 2; walk( h, -2, 0 ); return; }
 		if (st == ++k){ ck( left() == 0 && h.HP > h.HT / 2, "다쳤을 때 이슬 " + left() + " 체력 " + h.HP + "/" + h.HT ); return; }
 		// 4. 풀을 밟아 떨어진 것
-		if (st == ++k){ empty( h ); a.clear( h, -4, 0 ); sweep(); for (int x = -3; x <= 4; x++) Level.set( a.at( x, 0 ), Terrain.HIGH_GRASS ); GameScene.updateMap(); walk( h, sub % 2 == 0 ? 4 : -4, 0 ); wait( 2500 ); return; }
+		if (st == ++k){ empty( h ); a.clear( h, -4, 0 ); sweep(); for (int x = -3; x <= 4; x++) Level.set( a.at( x, 0 ), Terrain.HIGH_GRASS ); GameScene.updateMap(); walk( h, 4, 0 ); wait( 2500 ); return; }
 		if (st == ++k){ laps += vol( h ) + seeds( h ); boolean clean = true; for (Heap q : Dungeon.level.heaps.valueList()) for (Item i : q.items) if (i instanceof Dewdrop || i instanceof com.shatteredpixel.shatteredpixeldungeon.plants.Plant.Seed) clean = false; ck( clean && h.pos == a.at( 4, 0 ), "풀밭 " + sub + ": 주운 것 " + (vol( h ) + seeds( h )) + " 남은 것 " + left() ); if (++sub < 6) st -= 2; else { ck( laps > 0, "풀에서 모두 " + laps ); sub = 0; for (int x = -3; x <= 4; x++) Level.set( a.at( x, 0 ), Terrain.EMPTY ); GameScene.updateMap(); } return; }
 		// 5. 배속: 여덟 걸음을 열 번 오가는 데 걸린 실제 시간 · 화면 쪽은 제 속도
 		if (st == ++k){ a.clear( h, -4, 0 ); sweep(); SPDSettings.gameSpeed( SPDSettings.SPEEDS[sub] ); laps = 0; final double[] s = side; s[0] = s[1] = 0;
 			ga = new com.watabou.noosa.Gizmo(){ @Override public void update(){ s[0] += Game.elapsed; } }; gb = new com.watabou.noosa.Gizmo(){ @Override public void update(){ s[1] += Game.elapsed; } }; gb.camera = com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene.uiCamera; ((com.watabou.noosa.Group) Game.scene()).add( ga ); ((com.watabou.noosa.Group) Game.scene()).add( gb ); wall = System.nanoTime(); walk( h, 4, 0 ); wait( 10 ); return; }
 		if (st == ++k){ if (!h.ready || h.curAction != null){ st--; wait( 1 ); return; } if (++laps < 10){ walk( h, laps % 2 == 0 ? 4 : -4, 0 ); st--; wait( 1 ); return; }
-			rate[sub] = (System.nanoTime() - wall) / 1e9; double w = rate[sub]; int sp = SPDSettings.SPEEDS[sub]; ck( Math.abs( side[1] - w ) < 0.25 + 0.1 * w && Math.abs( side[0] / side[1] - sp ) < 0.1 * sp, sp + "배: 여든 걸음 " + r1( w * 10 ) / 10.0 + "초, 던전 시간 " + r1( side[0] ) + " 화면 시간 " + r1( side[1] ) + " → 실제로 " + r1( rate[0] / w ) + "배 빠름" ); ga.killAndErase(); gb.killAndErase(); if (++sub < 4) st -= 2; else sub = 0; return; }
+			rate[sub] = (System.nanoTime() - wall) / 1e9; double w = rate[sub]; int sp = SPDSettings.SPEEDS[sub]; ck( Math.abs( side[1] - w ) < 0.25 + 0.1 * w && Math.abs( side[0] / side[1] - sp ) < 0.1 * sp, sp + "배: 여든 걸음 " + r1( w * 10 ) / 10.0 + "초, 던전 시간 " + r1( side[0] ) + " 화면 시간 " + r1( side[1] ) + " → 실제로 " + r1( rate[0] / w ) + "배 빠름 (" + Gdx.graphics.getFramesPerSecond() + "프레임)" ); ga.killAndErase(); gb.killAndErase(); if (++sub < 4) st -= 2; else sub = 0; return; }
 		// 6. 5배에서 싸움: 적과 주고받는 차례가 어긋나지 않음
 		if (st == ++k){ a.clear( h, -4, 0 ); h.HP = h.HT = 9000; Mob m = foe( 2, 0, 9000 ); m.state = m.HUNTING; m.aggro( h ); g0 = now(); wall = System.nanoTime(); h.rest( false ); wait( 10 ); laps = 0; return; }
 		if (st == ++k){ if (h.ready && ++laps < 60) h.rest( false ); if (laps < 60){ st--; wait( 1 ); return; } ck( Math.abs( now() - g0 - 60 ) < 2, "60턴 기다림 " + (now() - g0) + "턴, " + r1( (System.nanoTime() - wall) / 1e9 ) + "초, 체력 " + h.HP ); return; }

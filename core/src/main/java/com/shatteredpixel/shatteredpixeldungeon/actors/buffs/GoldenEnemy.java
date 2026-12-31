@@ -88,7 +88,7 @@ public class GoldenEnemy extends ChampionEnemy {
 		if (on && target.sprite != null) target.sprite.emitter().burst( Speck.factory( Speck.STAR ), 3 );
 	}
 
-	//쓰러질 때(Mob.destroy)와 아군으로 돌아설 때(AllyBuff.affectAndLoot) 한 번씩 부름. 버프는 이미 걷혔을 수 있으므로 fellGolden으로 물음
+	//쓰러질 때(Mob.destroy)와 쥐로 변한 것이 아군이 될 때(Ratmogrify) 한 번 부름. 버프는 이미 걷혔으므로 fellGolden으로 물음
 	public static void onDeath( Mob m ){
 		if (!m.fellGolden) return;
 		m.fellGolden = false;
