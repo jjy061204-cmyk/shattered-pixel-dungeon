@@ -25,4 +25,4 @@
 - 새 영웅 가운데 여덟은 영웅 선택 화면의 '어나더' 단추를 누르면 나옵니다.
 - 아직 만드는 중이라 빠진 것이나 버그가 있을 수 있습니다. 버그를 찾으면 어떤 영웅으로 몇 층에서 무엇을 하다 생겼는지, 이 링크를 알려 준 사람에게 전해 주세요.
 
-[모드 소개 더 보기](https://github.com/jjy061204-cmyk/shattered-pixel-dungeon#readme) · 원작 © Evan Debenham, Watabou · GPLv3 · 원작 개발자와는 관계없는 팬 모드입니다.
+**[추가사항 전체 보기](https://github.com/jjy061204-cmyk/shattered-pixel-dungeon/blob/master/docs/additions.md)** · [모드 소개 더 보기](https://github.com/jjy061204-cmyk/shattered-pixel-dungeon#readme) · 원작 © Evan Debenham, Watabou · GPLv3 · 원작 개발자와는 관계없는 팬 모드입니다.

@@ -20,7 +20,7 @@ Shattered Pixel Dungeon(녹픽던) 포크로 만드는 모드. 사용자와는 �
 - master에 푸시하면 GitHub Actions(`.github/workflows/build.yml`)가 디버그 APK를 만들어 `latest` 릴리스에 올림:
   https://github.com/jjy061204-cmyk/shattered-pixel-dungeon/releases/download/latest/MirrorPixelDungeon.apk
 - **공유판(12-30, 사용자 요청)**: 사람들에게 주는 링크는 https://github.com/jjy061204-cmyk/shattered-pixel-dungeon/releases/tag/share — 사용자가 새 판을 공유하자고 할 때만 `git push origin HEAD:share-release`(안내 글 `docs/share_notes.md`, 저장소 첫 화면 `README.md`, 그림 `docs/images/`). master에 푸시해도 공유판은 바뀌지 않음. 영웅·도전이 모두 열린 개발용 빌드 그대로 공유함(사용자 결정)
-- **버전 이름(12-31, 사용자 요청)**: `build.gradle`의 `appVersionName`은 모드의 것(0.1.0부터, 공유판을 올릴 때마다 끝자리를 올리고 `docs/share_notes.md`의 "바뀐 것"도 고쳐 씀). `appVersionCode`는 덮어 설치와 저장에 쓰이므로 줄이지 말 것(원작을 올릴 때만 따라감). 화면에는 `Game.shownVersion()`(-INDEV를 뺌)을 쓰고, `Game.version`의 -INDEV는 `isDebug()`가 보므로 지우지 말 것
+- **버전 이름(12-31, 사용자 요청)**: `build.gradle`의 `appVersionName`은 모드의 것(0.1.0부터, 공유판을 올릴 때마다 끝자리를 올리고 `docs/share_notes.md`의 "바뀐 것"과 플레이어용 추가사항 문서 `docs/additions.md`(버전별 바뀐 점 + 전체 목록, 01-01 사용자 요청)도 고쳐 씀). `appVersionCode`는 덮어 설치와 저장에 쓰이므로 줄이지 말 것(원작을 올릴 때만 따라감). 화면에는 `Game.shownVersion()`(-INDEV를 뺌)을 쓰고, `Game.version`의 -INDEV는 `isDebug()`가 보므로 지우지 말 것
 - CI 확인: `gh run list -L 5`, `gh run view <id>`
 - PC에서 바로 실행해 확인: `./gradlew desktop:debug` (JDK 17 필요). 가능하면 고친 뒤 실행해서 확인한다.
 - **한국어 문구는 원작 녹픽던 말투로(12-25, 사용자 요청)**: 새 문구를 쓰기 전에 `tools/art-src/text_style.md`(문장 끝·표기·용어 규칙)를 읽을 것. 문구는 `*_ko.properties`가 원본이고, 예전 문구 스크립트(`msgs*.py`·`gen_*.py`의 한국어)는 옛 말투라 **다시 돌리면 되돌아감** — 고칠 때는 properties를 바로 고칠 것. 상인·5성 소환수 등의 대사와 고유 이름은 그대로 둠. 소환사 화면은 AnotherMode의 REWORD 표가 테이머 문구를 실행 중에 바꿔 보여 주니 테이머 문구를 고치면 함께 볼 것

@@ -42,6 +42,8 @@
 
 ![현대 도시와 거대한 도서관](docs/images/places.png)
 
+영웅마다의 전직, 지역과 보스, 장비, 버전별 바뀐 점은 **[추가사항 문서](docs/additions.md)**에 정리되어 있습니다.
+
 ## 원작과 라이선스
 
 - 원작: **Shattered Pixel Dungeon** © Evan Debenham ([ShatteredPixel.com](https://shatteredpixel.com/shatteredpd/)), 그 바탕인 **Pixel Dungeon** © Oleg Dolya (Watabou). 그림·음악·효과음을 만든 분들은 게임 안 '소개' 화면에 그대로 적혀 있습니다.
