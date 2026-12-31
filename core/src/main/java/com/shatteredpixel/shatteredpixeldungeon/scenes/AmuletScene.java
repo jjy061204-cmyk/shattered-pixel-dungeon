@@ -48,7 +48,10 @@ import com.watabou.utils.RectF;
 public class AmuletScene extends PixelScene {
 	
 	private static final int WIDTH			= 120;
-	private static final int BTN_HEIGHT		= 20;
+	//모드: 글과 단추를 다른 창과 같은 크기로 (원작은 글 8·단추 글 9·높이 20 — 글이 길고 단추가 셋이라 화면을 꽉 채웠음, 01-01 사용자 요청)
+	private static final int TEXT_SIZE		= 6;
+	private static final int BTN_TEXT		= 7;
+	private static final int BTN_HEIGHT		= 16;
 	private static final float SMALL_GAP	= 2;
 	private static final float LARGE_GAP	= 8;
 	
@@ -71,14 +74,14 @@ public class AmuletScene extends PixelScene {
 		
 		RenderedTextBlock text = null;
 		if (!noText) {
-			text = renderTextBlock( Messages.get(this, "text"), 8 );
+			text = renderTextBlock( Messages.get(this, "text"), TEXT_SIZE );
 			text.maxWidth( PixelScene.landscape() ? 2*WIDTH-4 : WIDTH);
 		}
 		
 		amulet = new Image( Assets.Sprites.AMULET );
 		add( amulet );
 
-		btnExit = new StyledButton(Chrome.Type.GREY_BUTTON_TR, Messages.get(this, "exit") ) {
+		btnExit = new StyledButton(Chrome.Type.GREY_BUTTON_TR, Messages.get(this, "exit"), BTN_TEXT ) {
 			@Override
 			protected void onClick() {
 				Dungeon.win( Amulet.class );
@@ -113,7 +116,7 @@ public class AmuletScene extends PixelScene {
 		btnExit.setSize( WIDTH, BTN_HEIGHT );
 		add( btnExit );
 		
-		btnStay = new StyledButton(Chrome.Type.GREY_BUTTON_TR, Messages.get(this, "stay") ) {
+		btnStay = new StyledButton(Chrome.Type.GREY_BUTTON_TR, Messages.get(this, "stay"), BTN_TEXT ) {
 			@Override
 			protected void onClick() {
 				onBackPressed();
@@ -127,7 +130,7 @@ public class AmuletScene extends PixelScene {
 		add( btnStay );
 
 		if (DimensionChapter.canLeap()){
-			btnAscend = new StyledButton(Chrome.Type.GREY_BUTTON_TR, Messages.get(this, "ascend") ) {
+			btnAscend = new StyledButton(Chrome.Type.GREY_BUTTON_TR, Messages.get(this, "ascend"), BTN_TEXT ) {
 				@Override
 				protected void onClick() {
 					if (!btnExit.isActive()) return;
@@ -141,41 +144,39 @@ public class AmuletScene extends PixelScene {
 			btnAscend.setSize( WIDTH, BTN_HEIGHT );
 			add( btnAscend );
 		}
-		float more = btnAscend == null ? 0 : btnAscend.height() + SMALL_GAP;
-
 		RectF insets = getCommonInsets();
 		int w = (int) (Camera.main.width - insets.left + insets.right);
 		int h = (int) (Camera.main.height - insets.top + insets.bottom);
 
-		float height;
-		if (noText) {
-			height = amulet.height + LARGE_GAP + btnExit.height() + SMALL_GAP + more + btnStay.height();
-			
-			amulet.x = insets.left + (w - amulet.width) / 2;
-			amulet.y = insets.top + (h - height) / 2;
-			align(amulet);
+		StyledButton[] btns = btnAscend == null ? new StyledButton[]{ btnExit, btnStay } : new StyledButton[]{ btnExit, btnAscend, btnStay };
+		float bw = 0;
+		for (StyledButton b : btns) bw = Math.max( bw, b.reqWidth() + 6 );
+		//가로 화면에서는 한 줄로, 들어가지 않으면 위아래로
+		boolean row = landscape() && btns.length * (bw + SMALL_GAP) <= w - 8;
+		if (!row) bw = Math.min( WIDTH, Math.max( bw, 100 ) );
+		float btnsHeight = row ? BTN_HEIGHT : btns.length * (BTN_HEIGHT + SMALL_GAP) - SMALL_GAP;
 
-			btnExit.setPos( insets.left + (w - btnExit.width()) / 2, amulet.y + amulet.height + LARGE_GAP );
-			btnStay.setPos( btnExit.left(), btnExit.bottom() + SMALL_GAP );
-			
-		} else {
-			height = amulet.height + LARGE_GAP + text.height() + LARGE_GAP + btnExit.height() + SMALL_GAP + more + btnStay.height();
+		float height = amulet.height + LARGE_GAP + btnsHeight;
+		if (text != null) height += text.height() + LARGE_GAP;
 
-			amulet.x = insets.left + (w - amulet.width) / 2;
-			amulet.y = insets.top + (h - height) / 2;
-			align(amulet);
+		amulet.x = insets.left + (w - amulet.width) / 2;
+		amulet.y = insets.top + (h - height) / 2;
+		align(amulet);
 
-			text.setPos(insets.left + (w - text.width()) / 2, amulet.y + amulet.height + LARGE_GAP);
+		float top = amulet.y + amulet.height + LARGE_GAP;
+		if (text != null){
+			text.setPos(insets.left + (w - text.width()) / 2, top);
 			align(text);
 			add(text);
-
-			btnExit.setPos( insets.left + (w - btnExit.width()) / 2, text.top() + text.height() + LARGE_GAP );
-			btnStay.setPos( btnExit.left(), btnExit.bottom() + SMALL_GAP );
+			top = text.bottom() + LARGE_GAP;
 		}
 
-		if (btnAscend != null){
-			btnAscend.setPos( btnExit.left(), btnExit.bottom() + SMALL_GAP );
-			btnStay.setPos( btnExit.left(), btnAscend.bottom() + SMALL_GAP );
+		float left = insets.left + (w - (row ? btns.length * (bw + SMALL_GAP) - SMALL_GAP : bw)) / 2;
+		for (StyledButton b : btns){
+			b.setRect( left, top, bw, BTN_HEIGHT );
+			align(b);
+			if (row) left += bw + SMALL_GAP;
+			else     top += BTN_HEIGHT + SMALL_GAP;
 		}
 
 		new Flare( 8, 48 ).color( 0xFFDDBB, true ).show( amulet, 0 ).angularSpeed = +30;

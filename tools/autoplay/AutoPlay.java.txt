@@ -249,6 +249,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		}
 		if (Game.scene() instanceof AlchemyScene && idx >= 0 && list.get( idx ).kind.matches( "synth|relic|wands" )){ if (System.currentTimeMillis() < waitUntil) return; lastReal = System.currentTimeMillis(); potStep(); return; }
 		if (Game.scene() instanceof com.shatteredpixel.shatteredpixeldungeon.scenes.AmuletScene && idx >= 0 && list.get( idx ).kind.equals( "climb" )){ More.climbScene(); return; }
+		if (Game.scene() instanceof com.shatteredpixel.shatteredpixeldungeon.scenes.AmuletScene && idx >= 0 && list.get( idx ).kind.equals( "ending" )){ More.endingScene(); return; }
 		if (!(Game.scene() instanceof GameScene)) return;
 		if (live > 0){ Game.timeScale = slow; if (System.currentTimeMillis() >= live){ live = System.currentTimeMillis() + 90; shot( liveTag, liveMax ); } }
 		Hero h = Dungeon.hero;

@@ -194,7 +194,8 @@ public class DimensionBossLevel extends Level {
 		Game.runOnRenderThread( new Callback() {
 			@Override
 			public void call() {
-				if (zoomWas > 0 && Camera.main != null && Camera.main.zoom < zoomWas) Camera.main.zoom( zoomWas );
+				//이미 아뮬렛 장면으로 넘어갔으면 건드리지 않음 (그 장면이 지도만큼 커짐)
+				if (zoomWas > 0 && Camera.main != null && Game.scene() instanceof GameScene && Camera.main.zoom < zoomWas) Camera.main.zoom( zoomWas );
 				zoomWas = 0;
 			}
 		} );

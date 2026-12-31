@@ -92,6 +92,8 @@ Shattered Pixel Dungeon(녹픽던) 포크로 만드는 모드. 사용자와는 �
 - **이슬·씨앗 자동 줍기(사용자 요청)**: `actors/hero/AutoPickup`(설정 `SPDSettings.autoPickup`, 처음에는 꺼짐). 밟은 칸(`Hero.steppedOn`)만, 직접 주울 때와 같이 한 턴, 적이 보이면 줍지 않음
 - **게임 속도 1·2·3·5배(사용자 요청)**: **이동은 빼고(01-01 아침, 사용자 요청 — 걷기까지 빨라지게 되돌리지 말 것)** — 영웅이 걷는 동안(`GameScene.walking`)에는 던전 전체가 1배, 그 밖에 적의 걸음은 `CharSprite.Walk`가 `GameScene.pace()`만큼 되돌림(걸음을 따로 그리는 새 스프라이트도 `PosTweener`가 아니라 `Walk`를 쓸 것). `GameScene.update`가 한 프레임에 던전 쪽(`updateSide( true )` + `advance`)만 여러 번 나아가게 함. 창·단추·손짓은 제 속도 — **화면 쪽 것은 `camera = uiCamera`를 꼭 줄 것**(안 주면 던전 것으로 여겨 함께 빨라짐). 확인은 봇 `n03_speed`, 퍼즈도 속도를 마구 바꿈
 
+- **승리 뒤의 선택지 화면(AmuletScene, 사용자: '이상하리만치 커')**: 글 6·단추 글 7로 줄이고 가로에서는 단추를 한 줄로 — 원작 크기(8·9)로 되돌리지 말 것. `Game.runOnRenderThread`로 늦게 `Camera.main`을 만지는 코드는 그때 장면이 아직 `GameScene`인지 꼭 볼 것(다음 장면이 커질 수 있음). 확인은 봇 `n03_ending`·`n03_climb`
+
 ## 그림 만드는 도구
 - `tools/art-src/` : 지금까지 도트를 찍은 파이썬 스크립트 모음 (Pillow 필요). 원본 참고 그림(GPT 이미지 등)은 들어 있지 않음.
   - `boss/eng.py` : 공용 도트 엔진 (모양·베벨 음영·외곽선·시트)
