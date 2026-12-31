@@ -829,6 +829,8 @@ public class Hero extends Char {
 		}
 		//모드: 유물수집가의 액체 황금
 		dmg += com.shatteredpixel.shatteredpixeldungeon.items.artifacts.LiquidGold.damage( this );
+		//모드: 기사단장의 인장의 맹세·중갑 숙련 (공격 자세)
+		dmg += KnightTalents.flatDamage( this );
 
 		PhysicalEmpower emp = buff(PhysicalEmpower.class);
 		if (emp != null){

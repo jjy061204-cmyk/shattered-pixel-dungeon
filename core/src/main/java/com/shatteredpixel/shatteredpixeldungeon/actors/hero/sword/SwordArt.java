@@ -15,6 +15,7 @@ import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Barrier;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.OathShield;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Bleeding;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Cripple;
@@ -69,7 +70,7 @@ public enum SwordArt {
 	//왕실 근위 검술
 	GUARD_OATH  ( SwordStyle.ROYAL, 2, Aim.NONE ),
 	RETRIBUTION ( SwordStyle.ROYAL, 3, Aim.FOE ),
-	BULWARK     ( SwordStyle.ROYAL, 5, Aim.NONE ),
+	BULWARK     ( SwordStyle.ROYAL, 6, Aim.NONE ),
 	//서부 쌍검술
 	SCISSOR_CUT ( SwordStyle.TWIN, 2, Aim.FOE ),
 	BLADE_THROW ( SwordStyle.TWIN, 3, Aim.THROW ),
@@ -109,7 +110,7 @@ public enum SwordArt {
 	public String desc( Hero hero ){
 		String k = name().toLowerCase( java.util.Locale.ENGLISH ) + "_desc";
 		if (this == STEP_IN || this == FLASH_CUT || this == BLADE_THROW) return Messages.get( SwordArt.class, k, range( hero ) );
-		if (this == GUARD_OATH) return Messages.get( SwordArt.class, k, oath( hero ) );
+		if (this == GUARD_OATH) return Messages.get( SwordArt.class, k, OathShield.layer( hero ), OathShield.LAYERS, (int) OathShield.DURATION );
 		if (style == SwordStyle.SAINT){
 			float p = 100 * KnightTalents.swordTruth( hero );
 			if (this == SWORD_VEIL) return Messages.get( SwordArt.class, k, Math.round( VEIL_CUT * p ), Swordsmanship.VEIL_TURNS, Swordsmanship.VEIL + KnightTalents.veilBonus( hero ) );
@@ -117,7 +118,10 @@ public enum SwordArt {
 			if (this == SKY_RIFT) return Messages.get( SwordArt.class, k, range( hero ), Math.round( RIFT * p ) );
 			return Messages.get( SwordArt.class, k, MYRIAD_RANGE, MYRIAD_HITS, Math.round( MYRIAD * p ), myriadShield( hero ) );
 		}
-		if (this == BULWARK) return Messages.get( SwordArt.class, k, KnightTalents.bulwarkTurns( hero ) );
+		if (this == BULWARK) {
+			float p = KnightTalents.bulwarkPower( hero );
+			return Messages.get( SwordArt.class, k, KnightTalents.bulwarkTurns( hero ) ) + (p > 0 ? " " + Messages.get( SwordArt.class, "bulwark_power", Math.round( 100 * p ) ) : "");
+		}
 		return Messages.get( SwordArt.class, k );
 	}
 
@@ -125,8 +129,6 @@ public enum SwordArt {
 
 	//만검귀종: 벤 적 하나마다 얻는 방어막
 	private static int myriadShield( Hero hero ){ return 3 + hero.lvl / 5; }
-
-	private static int oath( Hero hero ){ return 6 + hero.lvl / 2; }
 
 	public static ArrayList<SwordArt> of( SwordStyle style ){
 		ArrayList<SwordArt> l = new ArrayList<>();
@@ -279,10 +281,10 @@ public enum SwordArt {
 				} );
 				break;
 			case GUARD_OATH: {
-				int n = oath( hero );
-				Buff.affect( hero, Barrier.class ).incShield( n );
-				hero.sprite.showStatusWithIcon( CharSprite.POSITIVE, Integer.toString( n ), FloatingText.SHIELDING );
-				s.fillFocus();
+				//한 겹씩 세 겹까지. 방어 자세에서는 바로 집중하고, 공격 자세에서는 응징이 강해짐
+				OathShield.gain( hero, OathShield.layer( hero ) );
+				if (s.guarding()) s.swearFocus();
+				if (s.attacking()) s.addGrudge();
 				SwordStyleFX.oath( hero.sprite );
 				hero.sprite.operate( hero.pos );
 				Sample.INSTANCE.play( Assets.Sounds.HIT_PARRY, 1f, 0.8f );
@@ -338,9 +340,9 @@ public enum SwordArt {
 			case MIND_SWORD:    mind( hero, s, foe ); break;
 			case SKY_RIFT:      rift( hero, s, cell ); break;
 			case MYRIAD_BLADES: myriad( hero, s ); break;
-			case RETRIBUTION: swing( hero, s, foe, 1f + 0.3f * s.takeGrudge(), true, 1, null ); break;
+			case RETRIBUTION: swing( hero, s, foe, (1f + 0.3f * s.takeGrudge()) * KnightTalents.sternBlow( hero ), true, 1, null ); break;
 			case BULWARK:
-				Buff.affect( hero, Swordsmanship.Bulwark.class, KnightTalents.bulwarkTurns( hero ) );
+				Buff.affect( hero, Swordsmanship.Bulwark.class, KnightTalents.bulwarkTurns( hero ) ).power = KnightTalents.bulwarkPower( hero );
 				hero.sprite.operate( hero.pos );
 				SwordStyleFX.wall( hero.sprite );
 				Sample.INSTANCE.play( Assets.Sounds.HIT_PARRY, 1f, 0.6f );

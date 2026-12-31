@@ -234,6 +234,8 @@ public enum FxSheet {
 	R_CUT( "sword/r_cut", 46, 46, 9, 9, 0.032f, 1.0f, 23.0f, 23.0f, 17, false ),
 	R_OATH( "sword/r_oath", 52, 56, 18, 18, 0.038f, 1.0f, 26.0f, 28.0f, 1, false ),
 	R_WALL( "sword/r_wall", 68, 68, 20, 20, 0.038f, 1.0f, 34.0f, 34.0f, 1, false ),
+	R_WARD( "sword/r_ward", 16, 16, 5, 5, 0.1f, 0.0f, 8.0f, 8.0f, 1, false ),
+	R_CHIP( "sword/r_chip", 24, 24, 7, 7, 0.034f, 1.0f, 12.0f, 12.0f, 1, false ),
 	T_ARC( "sword/t_arc", 62, 62, 9, 9, 0.028f, 1.0f, 31.0f, 31.0f, 9, true ),
 	T_CUT( "sword/t_cut", 46, 46, 9, 9, 0.03f, 1.0f, 23.0f, 23.0f, 17, false ),
 	T_CROSS( "sword/t_cross", 58, 58, 12, 12, 0.03f, 1.0f, 29.0f, 29.0f, 17, false ),

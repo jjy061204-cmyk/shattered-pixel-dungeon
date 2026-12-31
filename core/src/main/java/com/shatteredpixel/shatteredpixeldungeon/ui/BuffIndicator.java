@@ -160,6 +160,7 @@ public class BuffIndicator extends Component {
 	public static final int RELIC_UNLEASH = 131;  //유물 개방
 	public static final int RELIC_RAGE  = 132;    //유물 폭주 (유물 빛깔로 물듦)
 	public static final int RELIC_COOLING = 133;  //식는 유물
+	public static final int OATH_SHIELD = 134;    //모드: 기사단장 방패의 서약 (12-31)
 
 	public static final int SIZE_SMALL  = 7;
 	public static final int SIZE_LARGE  = 16;

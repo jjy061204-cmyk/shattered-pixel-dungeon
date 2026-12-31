@@ -32,6 +32,7 @@ com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ManaArmor
 com.shatteredpixel.shatteredpixeldungeon.actors.buffs.MistShroud
 com.shatteredpixel.shatteredpixeldungeon.actors.buffs.MovieAfterglow
 com.shatteredpixel.shatteredpixeldungeon.actors.buffs.NightBlood
+com.shatteredpixel.shatteredpixeldungeon.actors.buffs.OathShield
 com.shatteredpixel.shatteredpixeldungeon.actors.buffs.OilSheen
 com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Posture
 com.shatteredpixel.shatteredpixeldungeon.actors.buffs.RelicCooling
@@ -202,6 +203,7 @@ com.shatteredpixel.shatteredpixeldungeon.effects.TimeCircle
 com.shatteredpixel.shatteredpixeldungeon.effects.TwinDragons
 com.shatteredpixel.shatteredpixeldungeon.effects.VampireFX
 com.shatteredpixel.shatteredpixeldungeon.effects.VioletRingFX
+com.shatteredpixel.shatteredpixeldungeon.effects.WardFX
 com.shatteredpixel.shatteredpixeldungeon.effects.particles.DragonFlameParticle
 com.shatteredpixel.shatteredpixeldungeon.effects.particles.GoldSparkle
 com.shatteredpixel.shatteredpixeldungeon.effects.particles.RegionSpiritParticle
