@@ -122,7 +122,7 @@ public class AutoPlay extends ShatteredPixelDungeon {
 		for (int p : new int[]{ 2, 3, 4, 5, 7, 8, 9, 10 }) list.add( new Sc( "p" + (p < 10 ? "0" : "") + p + "_early", p, null, false, "early" ) );
 		list.add( new Sc( "p25_ending", 25, null, false, "end" ) );
 		if (a.length > 0 && !a[0].isEmpty()) for (Iterator<Sc> it = list.iterator(); it.hasNext();) if (!it.next().name.matches( a[0] )) it.remove();
-		Game.version = "0.1.1-INDEV"; Game.versionCode = 937;
+		Game.version = "0.1.2-INDEV"; Game.versionCode = 937;
 		new java.io.File( "ap" ).mkdirs();
 		String base = new java.io.File( "ap/save" ).getAbsolutePath() + "/";
 		Lwjgl3ApplicationConfiguration cfg = new Lwjgl3ApplicationConfiguration();

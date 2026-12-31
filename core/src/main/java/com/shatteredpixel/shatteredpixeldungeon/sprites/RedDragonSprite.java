@@ -532,7 +532,7 @@ public class RedDragonSprite extends MobSprite {
 		play( run );
 		lastFrame = -1;
 		//디딜 때(시작·한가운데·끝) 거의 멈추고, 발을 들어 옮길 때 앞으로 쏠림
-		motion = new com.watabou.noosa.tweeners.PosTweener( this, worldToCamera( to ), STEP_TIME ){
+		motion = new Walk( this, worldToCamera( to ), STEP_TIME ){
 			@Override
 			protected void updateValues( float progress ) {
 				float a = (float)(4 * Math.PI);

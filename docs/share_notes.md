@@ -4,6 +4,10 @@
 
 ![새 영웅](https://raw.githubusercontent.com/jjy061204-cmyk/shattered-pixel-dungeon/master/docs/images/heroes.png)
 
+**0.1.2에서 바뀐 것**
+
+- 게임 속도를 올려도 걷는 속도는 그대로입니다. 공격, 마법, 적의 차례만 빨라집니다.
+
 **0.1.1에서 바뀐 것**
 
 - 황금 개체를 처치해도 금화와 보물이 나오지 않던 버그를 고쳤습니다. 강화 개체가 행운 칩에 세지지 않던 것도 함께 고쳤습니다.
