@@ -1,0 +1,5 @@
+cov.exec
+log.txt
+n03_ending_end0_0.png
+n03_ending_end1_0.png
+n03_ending_endwide_0.png
