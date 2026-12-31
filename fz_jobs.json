@@ -1,1 +1,1 @@
-[{"n":"S_golden","c":"A n03_golden$","m":10},{"n":"S_speed","c":"A n03_speed$","m":12},{"n":"p1","c":"play:1:4","m":8},{"n":"p8","c":"play:8:4","m":8},{"n":"p11","c":"play:11:4","m":8},{"n":"p13","c":"play:13:4","m":8},{"n":"boss1","c":"boss:1/2","m":10},{"n":"spells","c":"spells:0/4","m":8},{"n":"forms","c":"forms:0/3","m":8}]
+[{"n":"sp0","c":"spells:0/4","m":8},{"n":"sp1","c":"spells:1/4","m":8},{"n":"f0","c":"forms:0/3","m":8},{"n":"f1","c":"forms:1/3","m":8},{"n":"f2","c":"forms:2/3","m":8}]
