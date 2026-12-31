@@ -48,7 +48,8 @@ jobs:
         run: |
           git tag -f share
           git push -f origin refs/tags/share
-          TITLE="Mirror Pixel Dungeon 공유판 ($(TZ=Asia/Seoul date +%Y-%m-%d))"
+          VERSION=$(grep -oP "appVersionName = '\K[^']+" build.gradle)
+          TITLE="Mirror Pixel Dungeon v$VERSION 공유판 ($(TZ=Asia/Seoul date +%Y-%m-%d))"
           if gh release view share >/dev/null 2>&1; then
             gh release upload share MirrorPixelDungeon.apk --clobber
             gh release edit share --title "$TITLE" --notes-file docs/share_notes.md --latest

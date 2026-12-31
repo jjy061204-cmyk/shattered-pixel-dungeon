@@ -55,6 +55,11 @@ public class Game implements ApplicationListener {
 	
 	public static String version;
 	public static int versionCode;
+
+	//모드: 화면에 보여 줄 버전 이름 (개발용 빌드 표시인 -INDEV는 뺌. DeviceCompat.isDebug()가 보므로 version에는 그대로 둠)
+	public static String shownVersion(){
+		return "v" + version.replace( "-INDEV", "" );
+	}
 	
 	// Current scene
 	protected Scene scene;
