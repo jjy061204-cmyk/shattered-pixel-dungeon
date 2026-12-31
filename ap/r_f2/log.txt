@@ -1,0 +1,2318 @@
+AP FUZZ forms:2/3 씨앗 4654914438 6.0분
+[Controllers] added manager for application, 1 managers active
+AP 이름 없는 아이템(건너뜀) HolyLance$HolyLanceVFX
+AP 이름 없는 아이템(건너뜀) GnollGeomancer$Boulder
+AP 그림 없는 몹(건너뜀) DirectableAlly
+AP 이름 없는 아이템(건너뜀) WandOfRegrowth$Dewcatcher$Seed
+AP 이름 없는 아이템(건너뜀) WandOfRegrowth$Seedpod$Seed
+AP 종류 아이템 681 몹 332 버프 461
+AP 판 1 WARRIOR 어나더 도전 512
+[GAME] @@ You climb to floor 25 of the dungeon.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge unlocked: Novice Adventurer (Reach level 6).
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge unlocked: Adept Adventurer (Reach level 12).
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge unlocked: Expert Adventurer (Reach level 18).
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge unlocked: Master Adventurer (Reach level 24).
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge unlocked: Grandmaster Adventurer (Reach level 30).
+[GAME] ++ The mask disintegrates as its power flows into you!
+[GAME] ++ The crown glows brightly and then disintegrates as your armor transforms!
+[GAME] @@ Badge unlocked: Novice Enchanter (Acquire an item of level 3 or higher).
+[GAME] @@ Badge unlocked: Novice Researcher (Fill in 40 catalog entries in your journal).
+[GAME] @@ You return to floor 22 of the dungeon.
+AP 모드 아이템 386 원작 295
+AP 짝 252 가운데 84, 0부터
+[GAME] You defeated skeleton.
+[GAME] @@ Badge unlocked: Novice Monster Hunter (Defeat 10 enemies in one game).
+[GAME] You defeated crazy thief.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated sewer crab.
+[GAME] You defeated succubus.
+[GAME] You defeated skeleton.
+[GAME] You defeated skeleton.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated golem.
+[GAME] You defeated succubus.
+[GAME] You defeated succubus.
+[GAME] ++ Secret art: heaven-splitting blade!
+[GAME] You defeated gnoll scout.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated sewer crab.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated crazy thief.
+[GAME] You defeated golem.
+[GAME] ++ Secret art: king's judgment!
+[GAME] You defeated vampire bat.
+[GAME] You defeated crazy thief.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated dwarf monk.
+[GAME] @@ Badge unlocked: Adept Monster Hunter (Defeat 50 enemies in one game).
+[GAME] You defeated golem.
+[GAME] You defeated succubus.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated crazy thief.
+[GAME] You defeated skeleton.
+[GAME] You defeated golem.
+[GAME] You defeated sewer crab.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated succubus.
+[GAME] ** The thief stole blood knot from you!
+[GAME] You defeated golem.
+[GAME] You defeated skeleton.
+[GAME] You defeated crazy thief.
+[GAME] You defeated succubus.
+[GAME] You defeated crazy thief.
+[GAME] ** You must choose an empty tile within 4 tiles, in a clear straight line.
+[GAME] You defeated succubus.
+[GAME] You defeated crazy thief.
+[GAME] ++ Secret art: thousand needles!
+[GAME] You defeated crazy thief.
+[GAME] You defeated crazy thief.
+[GAME] You defeated golem.
+[GAME] You defeated gnoll brute.
+[GAME] ** The thief stole arcane resin from you!
+[GAME] You defeated crazy thief.
+[GAME] You defeated golem.
+[GAME] You defeated golem.
+[GAME] You defeated crazy thief.
+[GAME] You defeated succubus.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated gnoll brute.
+[GAME] ** You must choose an empty tile within 4 tiles, in a clear straight line.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated skeleton.
+[GAME] ++ Secret art: thousand needles!
+[GAME] You defeated crazy thief.
+[GAME] You defeated gnoll scout.
+[GAME] @@ Badge unlocked: Expert Monster Hunter (Defeat 100 enemies in one game).
+[GAME] You defeated skeleton.
+[GAME] You defeated skeleton.
+[GAME] You defeated skeleton.
+[GAME] You defeated golem.
+[GAME] You defeated succubus.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated vampire bat.
+[GAME] You defeated skeleton.
+[GAME] You defeated succubus.
+[GAME] You defeated vampire bat.
+[GAME] You defeated vampire bat.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated golem.
+[GAME] You defeated vampire bat.
+[GAME] You defeated crazy thief.
+[GAME] You defeated sewer crab.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated vampire bat.
+[GAME] You defeated vampire bat.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated crazy thief.
+[GAME] ++ Secret art: twin dragon wheel!
+[GAME] You defeated succubus.
+[GAME] You defeated golem.
+[GAME] You defeated skeleton.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated vampire bat.
+[GAME] ** You must choose an empty tile within 4 tiles, in a clear straight line.
+[GAME] You defeated crazy thief.
+[GAME] You defeated succubus.
+[GAME] You defeated skeleton.
+[GAME] You defeated skeleton.
+[GAME] You defeated gnoll scout.
+[GAME] ++ Secret art: twin dragon wheel!
+[GAME] You defeated succubus.
+[GAME] You defeated succubus.
+[GAME] You defeated crazy thief.
+[GAME] You defeated gnoll brute.
+[GAME] ++ Secret art: moonless cut!
+[GAME] You defeated sewer crab.
+[GAME] You defeated vampire bat.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated crazy thief.
+[GAME] You defeated crazy thief.
+[GAME] ** The thief stole clockwork exoskeleton ·LB3 from you!
+[GAME] ** You must choose an empty tile within 4 tiles, in a clear straight line.
+[GAME] You defeated succubus.
+[GAME] You defeated skeleton.
+[GAME] ++ Secret art: thousand needles!
+[GAME] You defeated crazy thief.
+[GAME] You defeated sewer crab.
+[GAME] You defeated skeleton.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated vampire bat.
+[GAME] You defeated golem.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated skeleton.
+[GAME] You defeated sewer crab.
+[GAME] You defeated vampire bat.
+[GAME] ** You are charmed!
+[GAME] You defeated dwarf monk.
+[GAME] ** You are charmed!
+[GAME] You defeated crazy thief.
+[GAME] You defeated golem.
+[GAME] You defeated sewer crab.
+[GAME] You defeated crazy thief.
+[GAME] You defeated crazy thief.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated crazy thief.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated golem.
+[GAME] You defeated skeleton.
+[GAME] You defeated skeleton.
+[GAME] ++ Secret art: heaven-splitting blade!
+[GAME] You defeated crazy thief.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated golem.
+[GAME] You defeated crazy thief.
+[GAME] You defeated skeleton.
+[GAME] @@ You return to floor 23 of the dungeon.
+[GAME] ** You have unspent talent points!
+[GAME] You defeated vampire bat.
+[GAME] You defeated succubus.
+[GAME] You defeated succubus.
+[GAME] ++ Secret art: king's judgment!
+[GAME] You defeated crazy thief.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated succubus.
+[GAME] You defeated succubus.
+[GAME] You defeated succubus.
+[GAME] You defeated skeleton.
+[GAME] You defeated vampire bat.
+[GAME] ++ Secret art: mountain fall!
+[GAME] You defeated vampire bat.
+[GAME] You defeated golem.
+[GAME] You defeated golem.
+[GAME] You defeated sewer crab.
+[GAME] You defeated skeleton.
+[GAME] You defeated skeleton.
+[GAME] ++ Secret art: thousand needles!
+[GAME] You defeated skeleton.
+[GAME] @@ Badge unlocked: Master Monster Hunter (Defeat 250 enemies in one game).
+[GAME] You defeated succubus.
+[GAME] You defeated crazy thief.
+[GAME] You defeated sewer crab.
+[GAME] You defeated sewer crab.
+[GAME] ++ Secret art: banner charge!
+[GAME] You defeated skeleton.
+[GAME] You defeated gnoll brute.
+[GAME] ** You must choose an empty tile within 4 tiles, in a clear straight line.
+[GAME] ** You must choose an empty tile within 4 tiles, in a clear straight line.
+[GAME] You defeated vampire bat.
+[GAME] You defeated crazy thief.
+[GAME] ++ Secret art: mountain fall!
+[GAME] You defeated vampire bat.
+[GAME] You defeated vampire bat.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated crazy thief.
+[GAME] You defeated skeleton.
+[GAME] You defeated skeleton.
+[GAME] You defeated crazy thief.
+[GAME] You defeated vampire bat.
+[GAME] You defeated vampire bat.
+[GAME] You defeated dwarf monk.
+[GAME] ++ Secret art: banner charge!
+[GAME] You defeated sewer crab.
+[GAME] You defeated skeleton.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated gnoll brute.
+[GAME] ** You need 2 momentum for this.
+[GAME] You defeated crazy thief.
+[GAME] You defeated sewer crab.
+[GAME] ++ Secret art: king's judgment!
+[GAME] You defeated golem.
+[GAME] You defeated golem.
+[GAME] You defeated succubus.
+[GAME] You defeated vampire bat.
+[GAME] ++ Secret art: king's judgment!
+[GAME] You defeated succubus.
+[GAME] You defeated skeleton.
+[GAME] You defeated sewer crab.
+[GAME] You defeated succubus.
+[GAME] You defeated gnoll scout.
+[GAME] ++ Secret art: twin dragon wheel!
+[GAME] You defeated gnoll brute.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated golem.
+[GAME] ++ Secret art: mountain fall!
+[GAME] You defeated skeleton.
+[GAME] You defeated skeleton.
+[GAME] You defeated gnoll scout.
+[GAME] ++ Secret art: thousand needles!
+[GAME] You defeated golem.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated sewer crab.
+[GAME] You defeated sewer crab.
+[GAME] You defeated vampire bat.
+[GAME] You defeated succubus.
+[GAME] You defeated gnoll brute.
+[GAME] ++ Secret art: heaven-splitting blade!
+[GAME] You defeated crazy thief.
+[GAME] You defeated crazy thief.
+[GAME] You defeated golem.
+[GAME] You defeated gnoll scout.
+[GAME] ** There is no room to land there.
+[GAME] You defeated crazy thief.
+[GAME] You defeated sewer crab.
+[GAME] You defeated vampire bat.
+[GAME] You defeated gnoll brute.
+[GAME] ++ Secret art: banner charge!
+[GAME] @@ Badge unlocked: Rogue Unlocked! (Unlock the Rogue by performing 10 surprise attacks in one game).
+[GAME] You defeated crazy thief.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated sewer crab.
+[GAME] You defeated crazy thief.
+[GAME] You defeated crazy thief.
+[GAME] ++ Secret art: twin dragon wheel!
+[GAME] ++ Secret art: twin dragon wheel!
+[GAME] You defeated dwarf monk.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated vampire bat.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated sewer crab.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated dwarf monk.
+[GAME] ** You must choose an empty tile within 4 tiles, in a clear straight line.
+[GAME] You defeated crazy thief.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated succubus.
+[GAME] You defeated vampire bat.
+[GAME] ++ Secret art: heaven-splitting blade!
+[GAME] You defeated dwarf monk.
+[GAME] You defeated succubus.
+[GAME] You defeated golem.
+[GAME] ++ Secret art: moonless cut!
+[GAME] You defeated gnoll scout.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated sewer crab.
+[GAME] @@ You return to floor 23 of the dungeon.
+[GAME] You defeated golem.
+[GAME] ++ Secret art: thousand needles!
+[GAME] You defeated skeleton.
+[GAME] You defeated sewer crab.
+[GAME] You defeated gnoll scout.
+AP 짝 한 바퀴 84
+[GAME] You defeated gnoll brute.
+[GAME] You defeated succubus.
+[GAME] You defeated succubus.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated skeleton.
+[GAME] You defeated sewer crab.
+[GAME] You defeated golem.
+[GAME] You defeated skeleton.
+[GAME] You defeated sewer crab.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated sewer crab.
+[GAME] You defeated crazy thief.
+[GAME] You defeated vampire bat.
+[GAME] ** There is no room to land there.
+[GAME] You defeated crazy thief.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated vampire bat.
+[GAME] You defeated golem.
+[GAME] You defeated golem.
+[GAME] You defeated dwarf monk.
+[GAME] ** There is no enemy in reach.
+[GAME] You defeated golem.
+[GAME] ++ Secret art: king's judgment!
+[GAME] You defeated gnoll scout.
+[GAME] You defeated skeleton.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated succubus.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated sewer crab.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated sewer crab.
+[GAME] You defeated sewer crab.
+[GAME] You defeated golem.
+[GAME] You defeated vampire bat.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated skeleton.
+[GAME] You defeated succubus.
+[GAME] You defeated vampire bat.
+[GAME] You defeated sewer crab.
+[GAME] @@ You return to floor 23 of the dungeon.
+[GAME] ** You have unspent talent points!
+[GAME] You defeated crazy thief.
+[GAME] ** You must choose an empty tile within 4 tiles, in a clear straight line.
+[GAME] ++ Secret art: thousand needles!
+[GAME] You defeated gnoll scout.
+[GAME] You defeated golem.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated skeleton.
+[GAME] You defeated crazy thief.
+[GAME] You defeated crazy thief.
+[GAME] You defeated vampire bat.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated sewer crab.
+[GAME] You defeated skeleton.
+[GAME] You defeated skeleton.
+[GAME] You defeated skeleton.
+[GAME] ** You must choose an empty tile within 4 tiles, in a clear straight line.
+[GAME] You defeated vampire bat.
+[GAME] You defeated golem.
+[GAME] You defeated vampire bat.
+[GAME] ++ Secret art: thousand needles!
+[GAME] You defeated vampire bat.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated skeleton.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated succubus.
+[GAME] You defeated crazy thief.
+[GAME] You defeated crazy thief.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated succubus.
+[GAME] You defeated sewer crab.
+[GAME] You defeated golem.
+[GAME] You defeated crazy thief.
+[GAME] You defeated skeleton.
+[GAME] @@ Badge unlocked: Grandmaster Monster Hunter (Defeat 500 enemies in one game).
+[GAME] You defeated skeleton.
+[GAME] You defeated succubus.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated golem.
+[GAME] You defeated sewer crab.
+[GAME] You defeated skeleton.
+[GAME] You defeated crazy thief.
+[GAME] You defeated skeleton.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated skeleton.
+[GAME] @@ You return to floor 23 of the dungeon.
+[GAME] ** You have unspent talent points!
+[GAME] You defeated gnoll scout.
+[GAME] ++ Secret art: twin dragon wheel!
+[GAME] You defeated golem.
+[GAME] You defeated vampire bat.
+[GAME] You defeated sewer crab.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated gnoll brute.
+[GAME] ** You are charmed!
+[GAME] You defeated sewer crab.
+[GAME] ** You must choose an empty tile within 4 tiles, in a clear straight line.
+[GAME] You defeated golem.
+[GAME] You defeated skeleton.
+[GAME] You defeated skeleton.
+[GAME] You defeated golem.
+[GAME] @@ You return to floor 23 of the dungeon.
+[GAME] ** You have unspent talent points!
+[GAME] You defeated dwarf monk.
+[GAME] ++ Secret art: twin dragon wheel!
+[GAME] You defeated succubus.
+[GAME] You defeated golem.
+[GAME] You defeated vampire bat.
+[GAME] You defeated dwarf monk.
+[GAME] ++ Secret art: moonless cut!
+[GAME] You defeated vampire bat.
+[GAME] You defeated sewer crab.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated sewer crab.
+[GAME] You defeated golem.
+[GAME] You defeated vampire bat.
+[GAME] You defeated dwarf monk.
+[GAME] ** You must choose an empty tile within 4 tiles, in a clear straight line.
+[GAME] You defeated crazy thief.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated succubus.
+[GAME] ++ Secret art: thousand needles!
+[GAME] You defeated gnoll scout.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated succubus.
+[GAME] You defeated succubus.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated succubus.
+[GAME] You defeated golem.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated skeleton.
+[GAME] You defeated vampire bat.
+[GAME] You defeated succubus.
+[GAME] You defeated sewer crab.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated sewer crab.
+[GAME] You defeated golem.
+[GAME] You defeated succubus.
+[GAME] You defeated skeleton.
+[GAME] You defeated skeleton.
+[GAME] You defeated crazy thief.
+[GAME] You defeated sewer crab.
+[GAME] You defeated crazy thief.
+[GAME] You defeated succubus.
+[GAME] You defeated vampire bat.
+[GAME] ++ Secret art: heaven-splitting blade!
+[GAME] You defeated vampire bat.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated skeleton.
+[GAME] ++ Secret art: king's judgment!
+[GAME] You defeated crazy thief.
+[GAME] You defeated crazy thief.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated skeleton.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated golem.
+[GAME] You defeated gnoll brute.
+[GAME] ++ Secret art: mountain fall!
+[GAME] You defeated succubus.
+[GAME] You defeated sewer crab.
+[GAME] You defeated golem.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated vampire bat.
+[GAME] You defeated skeleton.
+[GAME] ++ Secret art: thousand needles!
+[GAME] You defeated dwarf monk.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated gnoll scout.
+[GAME] ++ Secret art: banner charge!
+[GAME] You defeated dwarf monk.
+[GAME] You defeated succubus.
+[GAME] ** You must choose an empty tile within 4 tiles, in a clear straight line.
+[GAME] ** You must choose an empty tile within 4 tiles, in a clear straight line.
+[GAME] You defeated golem.
+[GAME] ** You are charmed!
+[GAME] ++ Secret art: mountain fall!
+[GAME] You defeated sewer crab.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated crazy thief.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated crazy thief.
+[GAME] You defeated crazy thief.
+[GAME] You defeated vampire bat.
+[GAME] You defeated sewer crab.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated vampire bat.
+[GAME] You defeated vampire bat.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated skeleton.
+AP BUG 검술 시간 | 끝나기 전에 조작이 돌아옴 NORTH SHOULDER
+   뜻 0.0 Regeneration Hunger KnightGuard Swordsmanship MissileWeapon$UpgradedSetTracker Crystal$CrystalRepair ClassArmor$Charger Kinetic$ConservedDamage StanceUnity$Unity
+   층 3/0 HallsLevel 도전 512 영웅 WARRIOR(어나더)/NONE/StanceUnity lv30 HP165/165 ready=true
+   앞 동작
+      ══ 검술 EAST 1 → 1
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 검술 HEAVY 5 → 4
+      바쁜 중에 칸 누름
+      ══ 검술 SOUTH 3 → 3
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      1배속
+      홈 버튼 (바쁜 중)
+      화면 돌리기
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 검술 EAST 5 → 5
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 검술 TWIN 3 → 2
+      ══ 검술 TWIN 0 → 1
+      바쁜 중에 칸 누름
+      ══ 검술 NORTH 1 → 4
+      홈 버튼 (바쁜 중)
+      화면 돌리기
+AP    그림 bug1 검술 시간 | 끝나기 전에 조작이 돌아옴 NORTH SHOULDER
+[GAME] ++ Secret art: banner charge!
+[GAME] You defeated golem.
+[GAME] You defeated succubus.
+[GAME] You defeated succubus.
+[GAME] You defeated skeleton.
+[GAME] ** You need 2 momentum for this.
+[GAME] You defeated crazy thief.
+[GAME] You defeated gnoll scout.
+[GAME] @@ You return to floor 23 of the dungeon.
+[GAME] ++ Secret art: king's judgment!
+[GAME] You defeated sewer crab.
+[GAME] You defeated golem.
+[GAME] You defeated crazy thief.
+[GAME] You defeated crazy thief.
+[GAME] ++ Secret art: king's judgment!
+[GAME] You defeated gnoll brute.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated succubus.
+[GAME] You defeated golem.
+[GAME] You defeated dwarf monk.
+[GAME] ++ Secret art: twin dragon wheel!
+[GAME] You defeated sewer crab.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated vampire bat.
+[GAME] ++ Secret art: mountain fall!
+[GAME] You defeated crazy thief.
+[GAME] You defeated golem.
+[GAME] You defeated gnoll brute.
+[GAME] ++ Secret art: thousand needles!
+[GAME] You defeated gnoll brute.
+[GAME] You defeated succubus.
+[GAME] You defeated sewer crab.
+[GAME] You defeated sewer crab.
+[GAME] You defeated skeleton.
+[GAME] You defeated succubus.
+[GAME] You defeated skeleton.
+[GAME] You defeated vampire bat.
+[GAME] You defeated sewer crab.
+[GAME] You defeated vampire bat.
+[GAME] You defeated sewer crab.
+[GAME] ++ Secret art: heaven-splitting blade!
+[GAME] You defeated crazy thief.
+[GAME] You defeated succubus.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated vampire bat.
+[GAME] You defeated gnoll brute.
+[GAME] ** There is no room to land there.
+[GAME] You defeated golem.
+[GAME] You defeated succubus.
+[GAME] You defeated sewer crab.
+[GAME] You defeated skeleton.
+[GAME] ** There is no room to land there.
+[GAME] You defeated golem.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated skeleton.
+[GAME] ++ Secret art: twin dragon wheel!
+[GAME] You defeated crazy thief.
+[GAME] ++ Secret art: twin dragon wheel!
+[GAME] You defeated gnoll brute.
+[GAME] You defeated skeleton.
+[GAME] You defeated succubus.
+[GAME] ** There is no room to step in.
+[GAME] You defeated skeleton.
+[GAME] You defeated crazy thief.
+[GAME] You defeated vampire bat.
+[GAME] ** You must choose an empty tile within 4 tiles, in a clear straight line.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated succubus.
+[GAME] You defeated gnoll scout.
+[GAME] ++ Secret art: heaven-splitting blade!
+[GAME] You defeated gnoll brute.
+[GAME] You defeated succubus.
+[GAME] ++ Secret art: moonless cut!
+[GAME] You defeated dwarf monk.
+[GAME] You defeated crazy thief.
+[GAME] You defeated vampire bat.
+[GAME] ++ Secret art: thousand needles!
+[GAME] You defeated sewer crab.
+[GAME] You defeated skeleton.
+AP 짝 한 바퀴 84
+[GAME] You defeated golem.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated succubus.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated sewer crab.
+[GAME] You defeated succubus.
+[GAME] You defeated succubus.
+[GAME] You defeated golem.
+[GAME] You defeated dwarf monk.
+[GAME] @@ You return to floor 23 of the dungeon.
+[GAME] You defeated golem.
+[GAME] You defeated succubus.
+[GAME] ++ Secret art: heaven-splitting blade!
+[GAME] You defeated gnoll brute.
+[GAME] You defeated golem.
+[GAME] You defeated golem.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated vampire bat.
+[GAME] You defeated sewer crab.
+[GAME] You defeated sewer crab.
+[GAME] You defeated skeleton.
+[GAME] You defeated crazy thief.
+[GAME] ++ Secret art: king's judgment!
+[GAME] You defeated vampire bat.
+[GAME] You defeated golem.
+[GAME] You defeated skeleton.
+[GAME] You defeated skeleton.
+[GAME] You defeated skeleton.
+[GAME] You defeated golem.
+[GAME] You defeated sewer crab.
+[GAME] You defeated vampire bat.
+[GAME] You defeated sewer crab.
+[GAME] You defeated succubus.
+[GAME] You defeated sewer crab.
+[GAME] You defeated sewer crab.
+[GAME] You defeated crazy thief.
+[GAME] You defeated vampire bat.
+[GAME] You defeated crazy thief.
+[GAME] You defeated crazy thief.
+[GAME] You defeated gnoll brute.
+[GAME] @@ You return to floor 23 of the dungeon.
+[GAME] ** You have unspent talent points!
+[GAME] You defeated crazy thief.
+[GAME] You defeated golem.
+[GAME] You defeated succubus.
+[GAME] You defeated golem.
+[GAME] ** You must choose an empty tile within 4 tiles, in a clear straight line.
+[GAME] You defeated succubus.
+[GAME] You defeated crazy thief.
+[GAME] You defeated golem.
+[GAME] ++ Secret art: thousand needles!
+[GAME] You defeated dwarf monk.
+[GAME] You defeated crazy thief.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated crazy thief.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated golem.
+[GAME] You defeated crazy thief.
+[GAME] You defeated crazy thief.
+[GAME] You defeated skeleton.
+[GAME] You defeated succubus.
+[GAME] You defeated skeleton.
+[GAME] You defeated skeleton.
+[GAME] You defeated golem.
+[GAME] You defeated dwarf monk.
+[GAME] ** You must choose an empty tile within 4 tiles, in a clear straight line.
+[GAME] You defeated crazy thief.
+[GAME] ++ Secret art: thousand needles!
+[GAME] You defeated gnoll brute.
+[GAME] You defeated vampire bat.
+[GAME] You defeated crazy thief.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated vampire bat.
+[GAME] You defeated vampire bat.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated skeleton.
+[GAME] You defeated golem.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated golem.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated vampire bat.
+[GAME] You hear something die in the distance.
+[GAME] You defeated golem.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated vampire bat.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated skeleton.
+[GAME] You defeated crazy thief.
+[GAME] You defeated crazy thief.
+[GAME] You defeated crazy thief.
+[GAME] You defeated sewer crab.
+[GAME] You defeated golem.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated succubus.
+[GAME] @@ You return to floor 23 of the dungeon.
+[GAME] ** You have unspent talent points!
+[GAME] ++ Secret art: twin dragon wheel!
+[GAME] You defeated succubus.
+[GAME] You defeated golem.
+[GAME] You defeated crazy thief.
+[GAME] You defeated sewer crab.
+[GAME] You defeated crazy thief.
+[GAME] You defeated sewer crab.
+[GAME] You defeated succubus.
+[GAME] ** You must choose an empty tile within 4 tiles, in a clear straight line.
+[GAME] You defeated succubus.
+[GAME] You defeated golem.
+[GAME] You defeated succubus.
+[GAME] You defeated sewer crab.
+[GAME] ++ Secret art: twin dragon wheel!
+[GAME] You defeated dwarf monk.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated sewer crab.
+[GAME] ++ Secret art: moonless cut!
+[GAME] You defeated crazy thief.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated skeleton.
+[GAME] You defeated succubus.
+[GAME] You defeated gnoll scout.
+[GAME] @@ Badge unlocked: Grim Reaper (Defeat an enemy with a Grim weapon).
+[GAME] You defeated sewer crab.
+[GAME] ** You must choose an empty tile within 4 tiles, in a clear straight line.
+[GAME] You defeated succubus.
+[GAME] You defeated skeleton.
+[GAME] You defeated vampire bat.
+[GAME] ++ Secret art: thousand needles!
+[GAME] You defeated golem.
+[GAME] You defeated skeleton.
+[GAME] You defeated succubus.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated skeleton.
+[GAME] You defeated succubus.
+[GAME] You defeated vampire bat.
+[GAME] You defeated vampire bat.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated sewer crab.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated succubus.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated sewer crab.
+[GAME] You defeated sewer crab.
+[GAME] You defeated vampire bat.
+[GAME] You defeated vampire bat.
+[GAME] You defeated vampire bat.
+[GAME] You defeated golem.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated skeleton.
+[GAME] You defeated vampire bat.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated skeleton.
+[GAME] ++ Secret art: heaven-splitting blade!
+[GAME] You defeated gnoll brute.
+[GAME] You defeated golem.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated vampire bat.
+[GAME] You defeated vampire bat.
+[GAME] ++ Secret art: king's judgment!
+[GAME] You defeated skeleton.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated sewer crab.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated vampire bat.
+[GAME] ++ Secret art: mountain fall!
+[GAME] You defeated vampire bat.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated sewer crab.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated succubus.
+[GAME] You defeated gnoll brute.
+[GAME] ++ Secret art: thousand needles!
+[GAME] You defeated golem.
+[GAME] You defeated vampire bat.
+[GAME] You defeated skeleton.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated succubus.
+[GAME] ++ Secret art: banner charge!
+[GAME] You defeated vampire bat.
+[GAME] ** There is no enemy in reach.
+[GAME] ** You are charmed!
+[GAME] ** You must choose an empty tile within 4 tiles, in a clear straight line.
+[GAME] ** You must choose an empty tile within 4 tiles, in a clear straight line.
+[GAME] You defeated golem.
+[GAME] You defeated skeleton.
+[GAME] @@ You return to floor 23 of the dungeon.
+[GAME] ++ Secret art: mountain fall!
+[GAME] You defeated golem.
+[GAME] You defeated sewer crab.
+[GAME] You defeated succubus.
+[GAME] You defeated succubus.
+[GAME] You defeated succubus.
+[GAME] You defeated skeleton.
+[GAME] You defeated golem.
+[GAME] You defeated succubus.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated vampire bat.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated gnoll brute.
+[GAME] ++ Secret art: banner charge!
+[GAME] You defeated vampire bat.
+[GAME] You defeated crazy thief.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated sewer crab.
+[GAME] You defeated succubus.
+[GAME] ** You need 2 momentum for this.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated vampire bat.
+[GAME] You defeated vampire bat.
+[GAME] ++ Secret art: king's judgment!
+[GAME] You defeated crazy thief.
+[GAME] You defeated golem.
+[GAME] ** No enemy is within reach of this secret art.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated crazy thief.
+[GAME] You defeated golem.
+[GAME] ++ Secret art: twin dragon wheel!
+[GAME] You defeated vampire bat.
+[GAME] You defeated crazy thief.
+[GAME] You defeated skeleton.
+[GAME] ++ Secret art: mountain fall!
+[GAME] You defeated golem.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated golem.
+[GAME] ++ Secret art: thousand needles!
+[GAME] You defeated crazy thief.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated vampire bat.
+[GAME] You defeated skeleton.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated succubus.
+[GAME] ++ Secret art: heaven-splitting blade!
+[GAME] You defeated crazy thief.
+[GAME] You defeated golem.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated vampire bat.
+[GAME] You defeated vampire bat.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated crazy thief.
+[GAME] ++ Secret art: banner charge!
+[GAME] ** There is no enemy in reach.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated golem.
+[GAME] You defeated golem.
+[GAME] You defeated gnoll brute.
+[GAME] ** There is no room to land there.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated skeleton.
+[GAME] You defeated crazy thief.
+[GAME] ++ Secret art: twin dragon wheel!
+[GAME] You defeated golem.
+[GAME] ++ Secret art: twin dragon wheel!
+[GAME] You defeated crazy thief.
+[GAME] You defeated sewer crab.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated crazy thief.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated gnoll scout.
+[GAME] ** You must choose an empty tile within 4 tiles, in a clear straight line.
+[GAME] You defeated sewer crab.
+[GAME] @@ You return to floor 23 of the dungeon.
+[GAME] You defeated gnoll scout.
+[GAME] ++ Secret art: heaven-splitting blade!
+[GAME] You defeated gnoll brute.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated golem.
+[GAME] ++ Secret art: moonless cut!
+[GAME] You defeated gnoll scout.
+[GAME] You defeated skeleton.
+[GAME] You defeated golem.
+[GAME] You defeated succubus.
+[GAME] ++ Secret art: thousand needles!
+[GAME] You defeated crazy thief.
+[GAME] You defeated succubus.
+AP 짝 한 바퀴 84
+[GAME] You defeated skeleton.
+[GAME] You defeated sewer crab.
+[GAME] You defeated golem.
+[GAME] You defeated succubus.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated golem.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated vampire bat.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated skeleton.
+[GAME] You defeated skeleton.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated crazy thief.
+[GAME] You defeated vampire bat.
+[GAME] You defeated skeleton.
+[GAME] ++ Secret art: heaven-splitting blade!
+[GAME] You defeated succubus.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated crazy thief.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated golem.
+[GAME] You defeated dwarf monk.
+[GAME] ++ Secret art: king's judgment!
+[GAME] You defeated succubus.
+[GAME] You defeated golem.
+[GAME] You defeated golem.
+[GAME] You defeated vampire bat.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated vampire bat.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated skeleton.
+[GAME] You defeated succubus.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated succubus.
+[GAME] You defeated golem.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated succubus.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated skeleton.
+[GAME] You defeated crazy thief.
+[GAME] You defeated crazy thief.
+[GAME] ** You must choose an empty tile within 4 tiles, in a clear straight line.
+[GAME] You defeated dwarf monk.
+[GAME] ++ Secret art: thousand needles!
+[GAME] You defeated golem.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated sewer crab.
+[GAME] You defeated golem.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated succubus.
+[GAME] You defeated sewer crab.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated skeleton.
+[GAME] You defeated golem.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated golem.
+[GAME] You defeated sewer crab.
+[GAME] ** You must choose an empty tile within 4 tiles, in a clear straight line.
+[GAME] You defeated vampire bat.
+[GAME] You defeated skeleton.
+[GAME] You defeated golem.
+[GAME] ++ Secret art: thousand needles!
+[GAME] You defeated gnoll scout.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated vampire bat.
+[GAME] @@ You return to floor 23 of the dungeon.
+[GAME] ** You have unspent talent points!
+[GAME] You defeated crazy thief.
+[GAME] You defeated vampire bat.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated sewer crab.
+[GAME] You defeated golem.
+[GAME] You defeated skeleton.
+[GAME] You defeated golem.
+[GAME] You defeated succubus.
+[GAME] You defeated vampire bat.
+[GAME] You defeated succubus.
+[GAME] You defeated golem.
+[GAME] You defeated skeleton.
+[GAME] You defeated skeleton.
+[GAME] You defeated sewer crab.
+[GAME] You defeated skeleton.
+[GAME] You defeated crazy thief.
+[GAME] You defeated golem.
+[GAME] You defeated golem.
+[GAME] You defeated crazy thief.
+[GAME] You defeated crazy thief.
+[GAME] You defeated sewer crab.
+[GAME] You defeated sewer crab.
+[GAME] You defeated sewer crab.
+[GAME] ++ Secret art: twin dragon wheel!
+[GAME] You defeated golem.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated skeleton.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated gnoll scout.
+[GAME] ** You must choose an empty tile within 4 tiles, in a clear straight line.
+[GAME] You defeated golem.
+[GAME] You defeated crazy thief.
+[GAME] You defeated skeleton.
+[GAME] You defeated vampire bat.
+[GAME] You defeated crazy thief.
+[GAME] You defeated sewer crab.
+[GAME] ++ Secret art: twin dragon wheel!
+[GAME] You defeated skeleton.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated skeleton.
+[GAME] ++ Secret art: moonless cut!
+[GAME] You defeated skeleton.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated skeleton.
+[GAME] You defeated golem.
+[GAME] ** You must choose an empty tile within 4 tiles, in a clear straight line.
+[GAME] You defeated vampire bat.
+[GAME] You defeated sewer crab.
+[GAME] You defeated golem.
+[GAME] ++ Secret art: thousand needles!
+[GAME] You defeated dwarf monk.
+[GAME] You defeated sewer crab.
+[GAME] ** There is no enemy in reach.
+[GAME] You defeated gnoll brute.
+[GAME] You picked up: seed of sungrass.
+[GAME] You defeated sewer crab.
+[GAME] You defeated vampire bat.
+[GAME] You defeated succubus.
+[GAME] You defeated succubus.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated vampire bat.
+[GAME] You defeated succubus.
+[GAME] You defeated vampire bat.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated skeleton.
+[GAME] You defeated crazy thief.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated crazy thief.
+[GAME] You defeated golem.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated skeleton.
+[GAME] @@ You return to floor 22 of the dungeon.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated golem.
+[GAME] @@ You return to floor 22 of the dungeon.
+[GAME] You defeated succubus.
+[GAME] You defeated succubus.
+[GAME] ++ Secret art: heaven-splitting blade!
+[GAME] You defeated sewer crab.
+[GAME] You defeated skeleton.
+[GAME] You defeated succubus.
+[GAME] You defeated vampire bat.
+[GAME] You defeated crazy thief.
+[GAME] You defeated vampire bat.
+[GAME] You defeated skeleton.
+[GAME] ++ Secret art: king's judgment!
+[GAME] You defeated vampire bat.
+[GAME] You defeated succubus.
+[GAME] You defeated vampire bat.
+[GAME] You defeated golem.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated vampire bat.
+[GAME] You defeated vampire bat.
+[GAME] ++ Secret art: mountain fall!
+[GAME] You defeated crazy thief.
+[GAME] You defeated golem.
+[GAME] You defeated sewer crab.
+[GAME] You defeated golem.
+[GAME] You defeated skeleton.
+[GAME] You defeated succubus.
+[GAME] You defeated golem.
+[GAME] ++ Secret art: thousand needles!
+[GAME] You defeated dwarf monk.
+[GAME] You defeated skeleton.
+[GAME] You defeated sewer crab.
+[GAME] ** There is no enemy in reach.
+[GAME] You defeated golem.
+[GAME] ** There is no room to land there.
+[GAME] You defeated succubus.
+[GAME] ** You must choose an empty tile within 4 tiles, in a clear straight line.
+[GAME] ** You must choose an empty tile within 4 tiles, in a clear straight line.
+[GAME] You defeated succubus.
+[GAME] You defeated sewer crab.
+[GAME] ++ Secret art: mountain fall!
+[GAME] You defeated skeleton.
+[GAME] You defeated succubus.
+[GAME] You defeated vampire bat.
+[GAME] You defeated skeleton.
+[GAME] You defeated skeleton.
+[GAME] You defeated sewer crab.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated golem.
+[GAME] You defeated sewer crab.
+[GAME] You defeated sewer crab.
+[GAME] You defeated vampire bat.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated crazy thief.
+[GAME] ++ Secret art: banner charge!
+[GAME] You defeated vampire bat.
+[GAME] ** You need 2 momentum for this.
+[GAME] You defeated vampire bat.
+[GAME] You defeated succubus.
+[GAME] ++ Secret art: king's judgment!
+[GAME] You defeated sewer crab.
+[GAME] You defeated succubus.
+[GAME] You defeated vampire bat.
+[GAME] ++ Secret art: king's judgment!
+[GAME] You defeated gnoll scout.
+[GAME] You defeated succubus.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated gnoll scout.
+[GAME] ++ Secret art: twin dragon wheel!
+[GAME] You defeated golem.
+[GAME] ++ Secret art: mountain fall!
+[GAME] You defeated dwarf monk.
+[GAME] You defeated skeleton.
+[GAME] You defeated skeleton.
+[GAME] ++ Secret art: thousand needles!
+[GAME] You defeated vampire bat.
+[GAME] You defeated vampire bat.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated succubus.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated vampire bat.
+[GAME] You defeated dwarf monk.
+[GAME] ++ Secret art: heaven-splitting blade!
+[GAME] You defeated sewer crab.
+[GAME] You defeated golem.
+[GAME] You defeated vampire bat.
+[GAME] You defeated crazy thief.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated succubus.
+[GAME] You defeated golem.
+[GAME] ++ Secret art: banner charge!
+[GAME] You defeated skeleton.
+[GAME] ** There is no enemy in reach.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated dwarf monk.
+[GAME] ** There is no room to land there.
+[GAME] You defeated vampire bat.
+AP 짝 328/84 쓰지 못한 것 {EAST FLASH_CUT=27, NORTH FRONT_CUT=1, NORTH SHOULDER=2, NORTH SecretArt=6, ROYAL GUARD_OATH=4, ROYAL SecretArt=1, SAINT SKY_RIFT=1, SAINT SecretArt=1, SOUTH TRIPLE_CUT=1, TWIN SCISSOR_CUT=1}
+AP END 시간 판 1 동작 2637 저장 0 한 일 {갑옷 AuraBlade=1, 검술=613, 검술 0턴=23, 검술 1턴=581, 검술 더 걸림=9, 꺼진 뒤 이어 하기 바쁜 중=8, 배속 1=38, 이동=7, 전직 ROYAL_GUARD=1, 짝 한 바퀴=3, 홈 버튼=14, 홈 버튼 바쁜 중=57, 화면 돌리기 바쁜 중=10}
+   합 1 검술 시간 | 끝나기 전에 조작이 돌아옴 NORTH SHOULDER
+AP FUZZ forms:2/3 씨앗 4654914469 6.0분
+[Controllers] added manager for application, 1 managers active
+AP 이름 없는 아이템(건너뜀) HolyLance$HolyLanceVFX
+AP 이름 없는 아이템(건너뜀) GnollGeomancer$Boulder
+AP 그림 없는 몹(건너뜀) DirectableAlly
+AP 이름 없는 아이템(건너뜀) WandOfRegrowth$Dewcatcher$Seed
+AP 이름 없는 아이템(건너뜀) WandOfRegrowth$Seedpod$Seed
+AP 종류 아이템 681 몹 332 버프 461
+[GAME] @@ You return to floor 22 of the dungeon.
+[GAME] ** You have unspent talent points!
+AP 모드 아이템 386 원작 295
+AP 짝 252 가운데 84, 325부터
+[GAME] You defeated skeleton.
+[GAME] You defeated skeleton.
+[GAME] ** There is no room to land there.
+[GAME] @@ You return to floor 22 of the dungeon.
+[GAME] ** You have unspent talent points!
+[GAME] You defeated succubus.
+[GAME] You defeated vampire bat.
+[GAME] You defeated sewer crab.
+[GAME] ++ Secret art: banner charge!
+[GAME] You defeated succubus.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated crazy thief.
+[GAME] @@ You return to floor 22 of the dungeon.
+[GAME] You defeated sewer crab.
+[GAME] ++ Secret art: twin dragon wheel!
+[GAME] You defeated crazy thief.
+[GAME] You defeated succubus.
+[GAME] ++ Secret art: twin dragon wheel!
+[GAME] You defeated gnoll scout.
+[GAME] You defeated skeleton.
+[GAME] You defeated succubus.
+[GAME] You defeated golem.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated gnoll scout.
+[GAME] ** You must choose an empty tile within 4 tiles, in a clear straight line.
+[GAME] You defeated skeleton.
+[GAME] You defeated succubus.
+[GAME] You defeated skeleton.
+[GAME] You defeated gnoll scout.
+[GAME] ++ Secret art: heaven-splitting blade!
+[GAME] You defeated gnoll brute.
+[GAME] You defeated crazy thief.
+[GAME] You defeated golem.
+[GAME] ++ Secret art: moonless cut!
+[GAME] You defeated skeleton.
+[GAME] You defeated skeleton.
+[GAME] You defeated golem.
+[GAME] You defeated golem.
+[GAME] You defeated crazy thief.
+[GAME] ++ Secret art: thousand needles!
+[GAME] You defeated dwarf monk.
+[GAME] You defeated gnoll scout.
+AP 짝 한 바퀴 84
+[GAME] You defeated crazy thief.
+[GAME] You defeated sewer crab.
+[GAME] You defeated sewer crab.
+[GAME] You defeated vampire bat.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated succubus.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated crazy thief.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated crazy thief.
+[GAME] You defeated gnoll brute.
+[GAME] ++ Secret art: heaven-splitting blade!
+[GAME] You defeated dwarf monk.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated skeleton.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated succubus.
+[GAME] You defeated sewer crab.
+[GAME] You defeated vampire bat.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated golem.
+[GAME] ++ Secret art: king's judgment!
+[GAME] You defeated succubus.
+[GAME] You defeated crazy thief.
+[GAME] You defeated vampire bat.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated golem.
+[GAME] You defeated vampire bat.
+[GAME] You defeated crazy thief.
+[GAME] You defeated golem.
+[GAME] You defeated golem.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated vampire bat.
+[GAME] You defeated golem.
+[GAME] You defeated skeleton.
+[GAME] You defeated dwarf monk.
+[GAME] @@ You return to floor 22 of the dungeon.
+[GAME] You defeated dwarf monk.
+[GAME] ** You are charmed!
+[GAME] You defeated sewer crab.
+[GAME] You defeated sewer crab.
+[GAME] @@ You return to floor 22 of the dungeon.
+[GAME] ** You have unspent talent points!
+[GAME] You defeated skeleton.
+[GAME] @@ You return to floor 22 of the dungeon.
+[GAME] ** You must choose an empty tile within 4 tiles, in a clear straight line.
+[GAME] You defeated vampire bat.
+[GAME] You defeated golem.
+[GAME] ++ Secret art: thousand needles!
+[GAME] You defeated dwarf monk.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated sewer crab.
+[GAME] You defeated golem.
+[GAME] You defeated succubus.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated succubus.
+[GAME] You defeated succubus.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated succubus.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated sewer crab.
+[GAME] ** You must choose an empty tile within 4 tiles, in a clear straight line.
+[GAME] You defeated vampire bat.
+[GAME] You defeated succubus.
+[GAME] ++ Secret art: thousand needles!
+[GAME] You defeated vampire bat.
+[GAME] You defeated sewer crab.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated golem.
+[GAME] You defeated succubus.
+[GAME] You defeated succubus.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated crazy thief.
+[GAME] You defeated skeleton.
+[GAME] You defeated golem.
+[GAME] You defeated vampire bat.
+[GAME] You defeated vampire bat.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated vampire bat.
+[GAME] You defeated succubus.
+[GAME] You defeated succubus.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated succubus.
+[GAME] You defeated vampire bat.
+[GAME] You defeated vampire bat.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated succubus.
+[GAME] You defeated crazy thief.
+[GAME] @@ You return to floor 22 of the dungeon.
+[GAME] ** You have unspent talent points!
+[GAME] ++ Secret art: twin dragon wheel!
+[GAME] You defeated vampire bat.
+[GAME] You defeated vampire bat.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated golem.
+[GAME] You defeated crazy thief.
+[GAME] ** You must choose an empty tile within 4 tiles, in a clear straight line.
+[GAME] You defeated gnoll scout.
+[GAME] ** You are charmed!
+[GAME] You defeated crazy thief.
+[GAME] You defeated vampire bat.
+[GAME] You defeated skeleton.
+[GAME] You defeated gnoll brute.
+[GAME] ++ Secret art: twin dragon wheel!
+[GAME] You defeated golem.
+[GAME] You defeated vampire bat.
+[GAME] You defeated succubus.
+[GAME] You defeated gnoll brute.
+[GAME] ++ Secret art: moonless cut!
+[GAME] You defeated gnoll scout.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated crazy thief.
+[GAME] You defeated skeleton.
+[GAME] You defeated vampire bat.
+[GAME] You defeated crazy thief.
+[GAME] You defeated skeleton.
+[GAME] You defeated vampire bat.
+[GAME] ** You must choose an empty tile within 4 tiles, in a clear straight line.
+[GAME] You defeated succubus.
+[GAME] You defeated golem.
+[GAME] ++ Secret art: thousand needles!
+[GAME] You defeated vampire bat.
+[GAME] You defeated crazy thief.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated crazy thief.
+[GAME] You defeated skeleton.
+[GAME] You defeated crazy thief.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated succubus.
+[GAME] You defeated sewer crab.
+[GAME] You defeated succubus.
+[GAME] You defeated golem.
+[GAME] You defeated vampire bat.
+[GAME] You defeated skeleton.
+[GAME] You defeated vampire bat.
+[GAME] You defeated crazy thief.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated sewer crab.
+[GAME] You defeated crazy thief.
+[GAME] You defeated golem.
+[GAME] You defeated vampire bat.
+[GAME] You defeated golem.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated vampire bat.
+[GAME] You defeated vampire bat.
+[GAME] You defeated crazy thief.
+[GAME] ++ Secret art: heaven-splitting blade!
+[GAME] You defeated gnoll brute.
+[GAME] You defeated skeleton.
+[GAME] You defeated vampire bat.
+[GAME] You defeated gnoll scout.
+[GAME] ++ Secret art: king's judgment!
+[GAME] You defeated skeleton.
+[GAME] You defeated skeleton.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated skeleton.
+[GAME] ** There is no enemy in reach.
+[GAME] You defeated gnoll brute.
+[GAME] ++ Secret art: mountain fall!
+[GAME] You defeated vampire bat.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated succubus.
+[GAME] You defeated crazy thief.
+[GAME] You defeated vampire bat.
+[GAME] You defeated dwarf monk.
+[GAME] ++ Secret art: thousand needles!
+[GAME] You defeated crazy thief.
+[GAME] You defeated vampire bat.
+[GAME] You defeated crazy thief.
+[GAME] You defeated crazy thief.
+[GAME] You defeated succubus.
+[GAME] ++ Secret art: banner charge!
+[GAME] You defeated succubus.
+[GAME] You defeated skeleton.
+[GAME] You defeated gnoll scout.
+[GAME] ** You must choose an empty tile within 4 tiles, in a clear straight line.
+[GAME] ** You must choose an empty tile within 4 tiles, in a clear straight line.
+[GAME] You defeated vampire bat.
+[GAME] @@ You return to floor 22 of the dungeon.
+[GAME] ** You have unspent talent points!
+[GAME] ++ Secret art: mountain fall!
+[GAME] You defeated succubus.
+[GAME] You defeated vampire bat.
+[GAME] You defeated golem.
+[GAME] You defeated vampire bat.
+[GAME] You defeated succubus.
+[GAME] You defeated vampire bat.
+[GAME] You defeated crazy thief.
+[GAME] You defeated vampire bat.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated succubus.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated sewer crab.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated sewer crab.
+[GAME] You defeated golem.
+[GAME] @@ You return to floor 22 of the dungeon.
+[GAME] ** You have unspent talent points!
+[GAME] ++ Secret art: banner charge!
+[GAME] You defeated dwarf monk.
+[GAME] You defeated golem.
+[GAME] ** You need 2 momentum for this.
+[GAME] You defeated crazy thief.
+[GAME] ++ Secret art: king's judgment!
+[GAME] You defeated skeleton.
+[GAME] You defeated vampire bat.
+[GAME] You defeated succubus.
+[GAME] You defeated vampire bat.
+[GAME] ++ Secret art: king's judgment!
+[GAME] You defeated golem.
+[GAME] You defeated crazy thief.
+[GAME] You defeated skeleton.
+[GAME] You defeated golem.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated golem.
+[GAME] You defeated vampire bat.
+[GAME] You defeated vampire bat.
+[GAME] ++ Secret art: twin dragon wheel!
+[GAME] You defeated dwarf monk.
+[GAME] You defeated sewer crab.
+[GAME] You defeated crazy thief.
+[GAME] ++ Secret art: mountain fall!
+[GAME] You defeated sewer crab.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated vampire bat.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated golem.
+[GAME] ++ Secret art: thousand needles!
+[GAME] You defeated succubus.
+[GAME] You defeated golem.
+[GAME] You defeated skeleton.
+[GAME] You defeated golem.
+[GAME] You defeated crazy thief.
+[GAME] You defeated crazy thief.
+[GAME] You defeated skeleton.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated dwarf monk.
+[GAME] ++ Secret art: heaven-splitting blade!
+[GAME] You defeated golem.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated sewer crab.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated crazy thief.
+[GAME] ++ Secret art: banner charge!
+[GAME] You defeated crazy thief.
+[GAME] ** There is no enemy in reach.
+[GAME] You defeated vampire bat.
+[GAME] You defeated crazy thief.
+[GAME] You defeated golem.
+[GAME] ++ Secret art: banner charge!
+[GAME] You defeated sewer crab.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated golem.
+[GAME] You defeated gnoll scout.
+[GAME] ++ Secret art: twin dragon wheel!
+[GAME] ++ Secret art: twin dragon wheel!
+[GAME] You defeated skeleton.
+[GAME] You defeated skeleton.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated golem.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated sewer crab.
+[GAME] ** You must choose an empty tile within 4 tiles, in a clear straight line.
+[GAME] You defeated crazy thief.
+[GAME] You defeated succubus.
+[GAME] You defeated sewer crab.
+[GAME] You defeated succubus.
+[GAME] You defeated gnoll scout.
+[GAME] ++ Secret art: heaven-splitting blade!
+[GAME] You defeated crazy thief.
+[GAME] You defeated gnoll scout.
+[GAME] ++ Secret art: moonless cut!
+[GAME] You defeated golem.
+[GAME] You defeated sewer crab.
+[GAME] You defeated golem.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated vampire bat.
+[GAME] You defeated skeleton.
+[GAME] ++ Secret art: thousand needles!
+[GAME] You defeated skeleton.
+[GAME] You defeated succubus.
+AP 짝 한 바퀴 84
+[GAME] You defeated succubus.
+[GAME] You defeated skeleton.
+[GAME] You defeated succubus.
+[GAME] You defeated skeleton.
+[GAME] You defeated crazy thief.
+[GAME] You defeated succubus.
+[GAME] You defeated vampire bat.
+AP BUG 검술 시간 | 끝나기 전에 조작이 돌아옴 SAINT MIND_SWORD
+   뜻 0.0 Regeneration Hunger KnightGuard Swordsmanship MissileWeapon$UpgradedSetTracker Crystal$CrystalRepair ClassArmor$Charger Kinetic$ConservedDamage
+   층 4/0 HallsLevel 도전 512 영웅 WARRIOR(어나더)/SWORD_SAINT/StanceUnity lv30 HP165/165 ready=true
+   앞 동작
+      ══ 검술 NORTH 4 → 1
+      ══ 검술 HEAVY 0 → 2
+      바쁜 중에 칸 누름
+      ══ 검술 NORTH 4 → 5
+      ══ 검술 TWIN 1 → 3
+      홈 버튼 (바쁜 중)
+      ══ 검술 TWIN 4 → 4
+      ══ 검술 SAINT 2 → 0
+      ══ 검술 EAST 1 → 0
+      홈 버튼 (바쁜 중)
+      화면 돌리기
+      바쁜 중에 칸 누름
+      ══ 검술 SAINT 1 → 4
+      ══ 검술 EAST 2 → 4
+      바쁜 중에 칸 누름
+      ══ 검술 SOUTH 2 → 4
+      ══ 검술 HEAVY 0 → 3
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      바쁜 중에 칸 누름
+      ══ 검술 HEAVY 2 → 0
+      ══ 검술 SAINT 0 → 1
+      홈 버튼
+      화면 돌리기
+AP    그림 bug1 검술 시간 | 끝나기 전에 조작이 돌아옴 SAINT MIND_SWORD
+[GAME] You defeated dwarf monk.
+[GAME] You defeated golem.
+[GAME] You defeated golem.
+[GAME] You defeated succubus.
+[GAME] You defeated succubus.
+[GAME] You defeated golem.
+[GAME] You defeated skeleton.
+[GAME] You defeated vampire bat.
+[GAME] You defeated skeleton.
+[GAME] ++ Secret art: heaven-splitting blade!
+[GAME] You defeated skeleton.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated vampire bat.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated golem.
+[GAME] You defeated vampire bat.
+[GAME] ++ Secret art: king's judgment!
+[GAME] You defeated crazy thief.
+[GAME] You defeated skeleton.
+[GAME] You defeated gnoll scout.
+[GAME] ** You are charmed!
+[GAME] You defeated dwarf monk.
+[GAME] You defeated succubus.
+[GAME] You defeated sewer crab.
+[GAME] You defeated succubus.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated crazy thief.
+[GAME] You defeated succubus.
+[GAME] You defeated vampire bat.
+[GAME] You defeated succubus.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated sewer crab.
+[GAME] You defeated crazy thief.
+[GAME] ** You must choose an empty tile within 4 tiles, in a clear straight line.
+[GAME] You defeated sewer crab.
+[GAME] You defeated sewer crab.
+[GAME] You defeated vampire bat.
+[GAME] ++ Secret art: thousand needles!
+[GAME] You defeated succubus.
+[GAME] You defeated skeleton.
+[GAME] You defeated crazy thief.
+[GAME] You defeated crazy thief.
+[GAME] @@ You return to floor 22 of the dungeon.
+[GAME] You defeated succubus.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated sewer crab.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated golem.
+[GAME] You defeated sewer crab.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated skeleton.
+[GAME] ** You must choose an empty tile within 4 tiles, in a clear straight line.
+[GAME] You defeated sewer crab.
+[GAME] You defeated succubus.
+[GAME] You defeated golem.
+[GAME] ++ Secret art: thousand needles!
+[GAME] You defeated dwarf monk.
+[GAME] You defeated vampire bat.
+[GAME] You defeated vampire bat.
+[GAME] You defeated vampire bat.
+[GAME] You defeated golem.
+[GAME] You defeated vampire bat.
+[GAME] You defeated skeleton.
+[GAME] You defeated golem.
+[GAME] You defeated succubus.
+[GAME] You defeated sewer crab.
+[GAME] You defeated succubus.
+[GAME] You defeated skeleton.
+[GAME] ** You are charmed!
+[GAME] ** You are charmed by that enemy and can't attack them.
+[GAME] You defeated golem.
+[GAME] You defeated skeleton.
+[GAME] You defeated succubus.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated golem.
+[GAME] You defeated succubus.
+[GAME] You defeated succubus.
+[GAME] You defeated succubus.
+[GAME] You defeated vampire bat.
+[GAME] You defeated crazy thief.
+[GAME] @@ You return to floor 22 of the dungeon.
+[GAME] You defeated vampire bat.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated golem.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated vampire bat.
+[GAME] You defeated crazy thief.
+[GAME] ++ Secret art: twin dragon wheel!
+[GAME] You defeated vampire bat.
+[GAME] You defeated succubus.
+[GAME] You defeated skeleton.
+[GAME] You defeated succubus.
+[GAME] ** You must choose an empty tile within 4 tiles, in a clear straight line.
+[GAME] You defeated succubus.
+[GAME] You defeated golem.
+[GAME] You defeated skeleton.
+[GAME] You defeated skeleton.
+[GAME] ++ Secret art: twin dragon wheel!
+[GAME] You defeated gnoll brute.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated skeleton.
+[GAME] You defeated gnoll scout.
+[GAME] ++ Secret art: moonless cut!
+[GAME] You defeated dwarf monk.
+[GAME] You defeated golem.
+[GAME] You defeated sewer crab.
+[GAME] @@ You return to floor 22 of the dungeon.
+[GAME] You defeated crazy thief.
+[GAME] You defeated crazy thief.
+[GAME] ** You must choose an empty tile within 4 tiles, in a clear straight line.
+[GAME] You defeated vampire bat.
+[GAME] You defeated succubus.
+[GAME] ++ Secret art: thousand needles!
+[GAME] You defeated golem.
+[GAME] You defeated golem.
+[GAME] You defeated skeleton.
+[GAME] You defeated crazy thief.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated skeleton.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated crazy thief.
+[GAME] You defeated golem.
+[GAME] You defeated skeleton.
+[GAME] You defeated crazy thief.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated crazy thief.
+[GAME] You defeated vampire bat.
+[GAME] You defeated golem.
+[GAME] You defeated gnoll brute.
+[GAME] @@ You return to floor 22 of the dungeon.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated golem.
+[GAME] ++ Secret art: heaven-splitting blade!
+[GAME] You defeated vampire bat.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated golem.
+[GAME] You defeated golem.
+[GAME] ++ Secret art: king's judgment!
+[GAME] You defeated dwarf monk.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated succubus.
+[GAME] You defeated golem.
+[GAME] You defeated vampire bat.
+[GAME] You defeated succubus.
+[GAME] ++ Secret art: mountain fall!
+[GAME] You defeated crazy thief.
+[GAME] You defeated vampire bat.
+[GAME] You defeated skeleton.
+[GAME] You defeated crazy thief.
+[GAME] You defeated golem.
+[GAME] You defeated gnoll scout.
+[GAME] ++ Secret art: thousand needles!
+[GAME] You defeated vampire bat.
+[GAME] You defeated skeleton.
+[GAME] You defeated sewer crab.
+[GAME] You defeated sewer crab.
+[GAME] ++ Secret art: banner charge!
+[GAME] You defeated sewer crab.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated succubus.
+[GAME] ** There is no enemy in reach.
+[GAME] ** You must choose an empty tile within 4 tiles, in a clear straight line.
+[GAME] ** You must choose an empty tile within 4 tiles, in a clear straight line.
+[GAME] You defeated crazy thief.
+[GAME] ++ Secret art: mountain fall!
+[GAME] You defeated sewer crab.
+[GAME] You defeated succubus.
+[GAME] You defeated golem.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated succubus.
+[GAME] You defeated golem.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated golem.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated crazy thief.
+[GAME] You defeated vampire bat.
+[GAME] You defeated sewer crab.
+[GAME] You defeated skeleton.
+[GAME] ++ Secret art: banner charge!
+[GAME] @@ You return to floor 22 of the dungeon.
+[GAME] ** You have unspent talent points!
+[GAME] ** You need 2 momentum for this.
+[GAME] You defeated succubus.
+[GAME] You defeated succubus.
+[GAME] You defeated crazy thief.
+[GAME] You defeated crazy thief.
+[GAME] ++ Secret art: king's judgment!
+[GAME] You defeated vampire bat.
+[GAME] You defeated succubus.
+[GAME] You defeated sewer crab.
+[GAME] ++ Secret art: king's judgment!
+[GAME] You defeated dwarf monk.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated succubus.
+[GAME] You defeated succubus.
+[GAME] ++ Secret art: twin dragon wheel!
+[GAME] You defeated sewer crab.
+[GAME] You defeated vampire bat.
+[GAME] ++ Secret art: mountain fall!
+[GAME] You defeated golem.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated gnoll brute.
+[GAME] ++ Secret art: thousand needles!
+[GAME] You defeated crazy thief.
+[GAME] You defeated skeleton.
+[GAME] You defeated vampire bat.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated crazy thief.
+[GAME] ** You are charmed!
+[GAME] You defeated skeleton.
+[GAME] You defeated skeleton.
+[GAME] ++ Secret art: heaven-splitting blade!
+[GAME] You defeated gnoll brute.
+[GAME] You defeated crazy thief.
+[GAME] You defeated crazy thief.
+[GAME] You defeated sewer crab.
+[GAME] You defeated crazy thief.
+[GAME] You defeated crazy thief.
+[GAME] You defeated sewer crab.
+[GAME] You defeated dwarf monk.
+[GAME] ++ Secret art: banner charge!
+[GAME] You defeated vampire bat.
+[GAME] You defeated succubus.
+[GAME] ** There is no enemy in reach.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated skeleton.
+[GAME] You defeated crazy thief.
+[GAME] You defeated gnoll scout.
+[GAME] ** There is no room to land there.
+[GAME] You defeated succubus.
+[GAME] You defeated golem.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated vampire bat.
+[GAME] ++ Secret art: twin dragon wheel!
+[GAME] You defeated golem.
+[GAME] You defeated succubus.
+[GAME] You defeated golem.
+[GAME] ++ Secret art: twin dragon wheel!
+[GAME] You defeated skeleton.
+[GAME] @@ You return to floor 23 of the dungeon.
+[GAME] ** You have unspent talent points!
+[GAME] ** The ground seems especially treacherous here.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated skeleton.
+[GAME] You defeated golem.
+[GAME] You defeated skeleton.
+[GAME] ** You must choose an empty tile within 4 tiles, in a clear straight line.
+[GAME] You defeated vampire bat.
+[GAME] You defeated crazy thief.
+[GAME] You defeated crazy thief.
+[GAME] You defeated crazy thief.
+[GAME] You defeated vampire bat.
+[GAME] ++ Secret art: heaven-splitting blade!
+[GAME] You defeated sewer crab.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated vampire bat.
+[GAME] ++ Secret art: moonless cut!
+[GAME] You defeated gnoll brute.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated vampire bat.
+[GAME] ++ Secret art: thousand needles!
+[GAME] You defeated vampire bat.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated sewer crab.
+AP 짝 한 바퀴 84
+[GAME] You defeated golem.
+[GAME] You defeated crazy thief.
+[GAME] You defeated vampire bat.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated skeleton.
+[GAME] You defeated vampire bat.
+[GAME] You defeated crazy thief.
+[GAME] You defeated crazy thief.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated crazy thief.
+[GAME] You defeated sewer crab.
+[GAME] You defeated sewer crab.
+[GAME] ++ Secret art: heaven-splitting blade!
+[GAME] You defeated gnoll brute.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated dwarf monk.
+[GAME] @@ You return to floor 23 of the dungeon.
+[GAME] ** The ground seems especially treacherous here.
+[GAME] You defeated succubus.
+[GAME] You defeated golem.
+[GAME] You defeated skeleton.
+[GAME] You defeated vampire bat.
+[GAME] You defeated golem.
+[GAME] ++ Secret art: king's judgment!
+[GAME] You defeated vampire bat.
+[GAME] @@ You return to floor 23 of the dungeon.
+[GAME] ** You have unspent talent points!
+[GAME] ** The ground seems especially treacherous here.
+[GAME] You defeated vampire bat.
+[GAME] You defeated crazy thief.
+[GAME] You defeated succubus.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated golem.
+[GAME] You defeated skeleton.
+[GAME] You defeated crazy thief.
+[GAME] You defeated golem.
+[GAME] You defeated sewer crab.
+[GAME] ** You are charmed!
+[GAME] You defeated succubus.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated skeleton.
+[GAME] You defeated sewer crab.
+[GAME] You defeated gnoll scout.
+[GAME] ** You must choose an empty tile within 4 tiles, in a clear straight line.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated succubus.
+[GAME] ++ Secret art: thousand needles!
+[GAME] You defeated gnoll brute.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated sewer crab.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated crazy thief.
+[GAME] You defeated vampire bat.
+[GAME] You defeated sewer crab.
+[GAME] You defeated golem.
+[GAME] You defeated golem.
+[GAME] You defeated succubus.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated crazy thief.
+[GAME] ** You must choose an empty tile within 4 tiles, in a clear straight line.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated sewer crab.
+[GAME] ++ Secret art: thousand needles!
+[GAME] You defeated skeleton.
+[GAME] You defeated sewer crab.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated vampire bat.
+[GAME] You defeated golem.
+[GAME] You defeated skeleton.
+[GAME] You defeated golem.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated skeleton.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated vampire bat.
+[GAME] You defeated vampire bat.
+[GAME] You defeated crazy thief.
+[GAME] You defeated sewer crab.
+[GAME] You defeated succubus.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated skeleton.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated golem.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated skeleton.
+[GAME] You defeated skeleton.
+[GAME] You defeated sewer crab.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated skeleton.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated golem.
+[GAME] You defeated vampire bat.
+[GAME] ++ Secret art: twin dragon wheel!
+[GAME] You defeated golem.
+[GAME] You defeated succubus.
+[GAME] You defeated skeleton.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated golem.
+[GAME] You defeated golem.
+[GAME] You defeated skeleton.
+[GAME] ** You must choose an empty tile within 4 tiles, in a clear straight line.
+[GAME] You defeated skeleton.
+[GAME] You defeated vampire bat.
+[GAME] You defeated dwarf monk.
+[GAME] ++ Secret art: twin dragon wheel!
+[GAME] You defeated succubus.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated skeleton.
+[GAME] ++ Secret art: moonless cut!
+[GAME] You defeated crazy thief.
+[GAME] You defeated skeleton.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated golem.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated sewer crab.
+[GAME] ** You must choose an empty tile within 4 tiles, in a clear straight line.
+[GAME] You defeated sewer crab.
+[GAME] You defeated sewer crab.
+[GAME] ++ Secret art: thousand needles!
+[GAME] You defeated vampire bat.
+[GAME] You defeated sewer crab.
+[GAME] You defeated sewer crab.
+[GAME] You defeated vampire bat.
+[GAME] You defeated golem.
+[GAME] You defeated vampire bat.
+[GAME] @@ You return to floor 23 of the dungeon.
+[GAME] ** You have unspent talent points!
+[GAME] ** The ground seems especially treacherous here.
+[GAME] You defeated succubus.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated sewer crab.
+[GAME] You defeated crazy thief.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated golem.
+[GAME] ** You are charmed!
+[GAME] You defeated crazy thief.
+[GAME] You defeated skeleton.
+[GAME] You defeated succubus.
+[GAME] @@ You return to floor 23 of the dungeon.
+[GAME] ** The ground seems especially treacherous here.
+[GAME] You defeated succubus.
+[GAME] You defeated succubus.
+[GAME] You defeated skeleton.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated golem.
+[GAME] You defeated succubus.
+[GAME] You defeated crazy thief.
+[GAME] You defeated dwarf monk.
+[GAME] @@ You return to floor 23 of the dungeon.
+[GAME] ** The ground seems especially treacherous here.
+[GAME] You defeated dwarf monk.
+[GAME] ++ Secret art: heaven-splitting blade!
+[GAME] You defeated sewer crab.
+[GAME] You defeated skeleton.
+[GAME] You defeated golem.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated sewer crab.
+[GAME] You defeated gnoll scout.
+[GAME] ++ Secret art: king's judgment!
+[GAME] You defeated skeleton.
+[GAME] You defeated vampire bat.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated succubus.
+[GAME] You defeated crazy thief.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated gnoll scout.
+[GAME] ++ Secret art: mountain fall!
+[GAME] You defeated vampire bat.
+[GAME] You defeated succubus.
+[GAME] You defeated crazy thief.
+[GAME] You defeated crazy thief.
+[GAME] You defeated golem.
+[GAME] You defeated golem.
+[GAME] You defeated skeleton.
+[GAME] You defeated succubus.
+[GAME] You defeated golem.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated golem.
+[GAME] ++ Secret art: thousand needles!
+[GAME] You defeated crazy thief.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated skeleton.
+[GAME] You defeated skeleton.
+[GAME] You defeated vampire bat.
+[GAME] ++ Secret art: banner charge!
+[GAME] You defeated succubus.
+[GAME] You defeated vampire bat.
+[GAME] ** There is no enemy in reach.
+[GAME] ** You must choose an empty tile within 4 tiles, in a clear straight line.
+[GAME] ** You must choose an empty tile within 4 tiles, in a clear straight line.
+[GAME] ++ Secret art: mountain fall!
+[GAME] You defeated gnoll scout.
+[GAME] You defeated crazy thief.
+[GAME] You defeated gnoll brute.
+[GAME] ** You are charmed!
+[GAME] You defeated golem.
+[GAME] You defeated succubus.
+[GAME] You defeated vampire bat.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated vampire bat.
+[GAME] You defeated sewer crab.
+[GAME] You defeated skeleton.
+[GAME] You defeated sewer crab.
+[GAME] You defeated golem.
+[GAME] You defeated crazy thief.
+[GAME] ++ Secret art: banner charge!
+[GAME] You defeated gnoll scout.
+[GAME] You defeated succubus.
+[GAME] You defeated crazy thief.
+[GAME] ** You need 2 momentum for this.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated gnoll brute.
+[GAME] ++ Secret art: king's judgment!
+[GAME] You defeated skeleton.
+[GAME] You defeated crazy thief.
+[GAME] You defeated succubus.
+[GAME] You defeated vampire bat.
+[GAME] ++ Secret art: king's judgment!
+[GAME] You defeated crazy thief.
+[GAME] You defeated skeleton.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated skeleton.
+[GAME] You defeated succubus.
+[GAME] You defeated succubus.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated vampire bat.
+[GAME] ++ Secret art: twin dragon wheel!
+[GAME] You defeated gnoll brute.
+[GAME] You defeated vampire bat.
+[GAME] You defeated gnoll scout.
+[GAME] ++ Secret art: mountain fall!
+[GAME] You defeated sewer crab.
+[GAME] You defeated succubus.
+[GAME] ++ Secret art: thousand needles!
+[GAME] You defeated succubus.
+[GAME] You defeated skeleton.
+[GAME] You defeated skeleton.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated skeleton.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated sewer crab.
+[GAME] ++ Secret art: heaven-splitting blade!
+[GAME] You defeated crazy thief.
+[GAME] You defeated gnoll brute.
+[GAME] @@ You return to floor 23 of the dungeon.
+[GAME] ** You have unspent talent points!
+[GAME] ** The ground seems especially treacherous here.
+[GAME] You defeated crazy thief.
+[GAME] You defeated crazy thief.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated golem.
+[GAME] You defeated skeleton.
+[GAME] ++ Secret art: banner charge!
+[GAME] You defeated gnoll scout.
+[GAME] You defeated vampire bat.
+[GAME] ** There is no enemy in reach.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated succubus.
+[GAME] You defeated succubus.
+[GAME] ++ Secret art: banner charge!
+[GAME] You defeated gnoll scout.
+[GAME] You defeated sewer crab.
+[GAME] You defeated sewer crab.
+[GAME] You defeated crazy thief.
+[GAME] You defeated skeleton.
+[GAME] You defeated gnoll scout.
+[GAME] ++ Secret art: twin dragon wheel!
+[GAME] You defeated succubus.
+[GAME] ++ Secret art: twin dragon wheel!
+[GAME] You defeated golem.
+[GAME] You defeated crazy thief.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated golem.
+[GAME] You defeated golem.
+[GAME] ** There is no room to step in.
+[GAME] You defeated vampire bat.
+[GAME] You defeated crazy thief.
+[GAME] ** You must choose an empty tile within 4 tiles, in a clear straight line.
+[GAME] You defeated vampire bat.
+[GAME] You defeated vampire bat.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated vampire bat.
+[GAME] ++ Secret art: heaven-splitting blade!
+[GAME] You defeated gnoll brute.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated gnoll brute.
+[GAME] ++ Secret art: moonless cut!
+[GAME] You defeated dwarf monk.
+[GAME] You defeated sewer crab.
+[GAME] You defeated vampire bat.
+[GAME] You defeated vampire bat.
+[GAME] You defeated gnoll brute.
+[GAME] ++ Secret art: thousand needles!
+[GAME] You defeated crazy thief.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated skeleton.
+AP 짝 한 바퀴 84
+[GAME] You defeated golem.
+[GAME] @@ You return to floor 23 of the dungeon.
+[GAME] ** You have unspent talent points!
+[GAME] ** The ground seems especially treacherous here.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated crazy thief.
+[GAME] You defeated sewer crab.
+[GAME] You defeated vampire bat.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated crazy thief.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated vampire bat.
+[GAME] You defeated golem.
+[GAME] You defeated crazy thief.
+[GAME] You defeated golem.
+[GAME] You defeated vampire bat.
+[GAME] You defeated vampire bat.
+[GAME] You defeated succubus.
+[GAME] ++ Secret art: heaven-splitting blade!
+[GAME] You defeated gnoll scout.
+[GAME] You defeated golem.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated succubus.
+[GAME] You defeated crazy thief.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated succubus.
+[GAME] You defeated golem.
+[GAME] ++ Secret art: king's judgment!
+[GAME] You defeated vampire bat.
+[GAME] You defeated sewer crab.
+[GAME] You defeated skeleton.
+[GAME] @@ You return to floor 23 of the dungeon.
+[GAME] ** You have unspent talent points!
+[GAME] ** The ground seems especially treacherous here.
+[GAME] You defeated skeleton.
+[GAME] You defeated vampire bat.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated crazy thief.
+[GAME] You defeated succubus.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated skeleton.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated gnoll scout.
+[GAME] ** You must choose an empty tile within 4 tiles, in a clear straight line.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated vampire bat.
+[GAME] You defeated succubus.
+[GAME] ++ Secret art: thousand needles!
+[GAME] You defeated succubus.
+[GAME] You defeated golem.
+[GAME] You defeated skeleton.
+[GAME] You defeated golem.
+[GAME] You defeated golem.
+[GAME] You defeated vampire bat.
+[GAME] You defeated crazy thief.
+[GAME] You defeated succubus.
+[GAME] You defeated vampire bat.
+[GAME] @@ You return to floor 24 of the dungeon.
+[GAME] ** You have unspent talent points!
+[GAME] ** You noticed something.
+[GAME] You defeated evil eye.
+[GAME] You defeated skeleton.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated skeleton.
+[GAME] You defeated vampire bat.
+[GAME] ** You must choose an empty tile within 4 tiles, in a clear straight line.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated vampire bat.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated succubus.
+[GAME] ++ Secret art: thousand needles!
+[GAME] You defeated golem.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated golem.
+[GAME] You defeated golem.
+[GAME] You defeated vampire bat.
+[GAME] You defeated skeleton.
+[GAME] You defeated vampire bat.
+[GAME] You defeated sewer crab.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated golem.
+[GAME] You defeated golem.
+[GAME] You defeated succubus.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated vampire bat.
+[GAME] You defeated vampire bat.
+[GAME] You defeated golem.
+[GAME] You defeated succubus.
+[GAME] @@ You return to floor 24 of the dungeon.
+[GAME] ** You have unspent talent points!
+[GAME] You defeated succubus.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated succubus.
+[GAME] You defeated succubus.
+[GAME] You defeated golem.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated succubus.
+[GAME] You defeated golem.
+[GAME] You defeated sewer crab.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated crazy thief.
+[GAME] You defeated succubus.
+[GAME] ++ Secret art: twin dragon wheel!
+[GAME] You defeated crazy thief.
+[GAME] You defeated skeleton.
+[GAME] You defeated dwarf monk.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated crazy thief.
+[GAME] You defeated vampire bat.
+[GAME] You defeated vampire bat.
+[GAME] ** You must choose an empty tile within 4 tiles, in a clear straight line.
+[GAME] You defeated skeleton.
+[GAME] You defeated succubus.
+[GAME] You defeated crazy thief.
+[GAME] You defeated skeleton.
+[GAME] You defeated crazy thief.
+[GAME] ++ Secret art: twin dragon wheel!
+[GAME] You defeated succubus.
+[GAME] You defeated succubus.
+[GAME] You defeated skeleton.
+[GAME] You defeated gnoll brute.
+[GAME] ++ Secret art: moonless cut!
+[GAME] You defeated golem.
+[GAME] You defeated crazy thief.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated succubus.
+[GAME] You defeated vampire bat.
+[GAME] ** You must choose an empty tile within 4 tiles, in a clear straight line.
+[GAME] You defeated dwarf monk.
+[GAME] ++ Secret art: thousand needles!
+[GAME] You defeated golem.
+[GAME] You defeated vampire bat.
+[GAME] You defeated vampire bat.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated golem.
+[GAME] You defeated golem.
+[GAME] You defeated crazy thief.
+[GAME] You defeated gnoll brute.
+[GAME] You defeated sewer crab.
+[GAME] You defeated vampire bat.
+AP 짝 631/84 쓰지 못한 것 {EAST FLASH_CUT=26, NORTH FRONT_CUT=2, NORTH SHOULDER=3, NORTH SecretArt=2, ROYAL GUARD_OATH=3, SAINT SKY_RIFT=1, TWIN SCISSOR_CUT=1}
+AP END 시간 판 1 동작 2456 저장 1 한 일 {검술=574, 검술 0턴=39, 검술 1턴=531, 검술 더 걸림=4, 꺼진 뒤 이어 하기 바쁜 중=17, 배속 1=37, 이동=6, 짝 한 바퀴=4, 홈 버튼=14, 홈 버튼 바쁜 중=63, 화면 돌리기=4, 화면 돌리기 바쁜 중=5}
+   합 1 검술 시간 | 끝나기 전에 조작이 돌아옴 SAINT MIND_SWORD
