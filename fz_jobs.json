@@ -1,1 +1,1 @@
-[{"n":"S_speed","c":"n03_speed","m":12},{"n":"p5","c":"play:5:31","m":10},{"n":"p10","c":"play:10:31","m":10},{"n":"p2","c":"play:2:31","m":10},{"n":"b1","c":"p25_dark01","m":10},{"n":"b2","c":"n03_libboss0","m":10},{"n":"g1","c":"n03_golden","m":8}]
+[{"n":"S_speed","c":"A ^n03_speed$","m":14},{"n":"boss","c":"A ^(p25_dark01|p25_dark05)$","m":14},{"n":"lib","c":"A ^n03_libboss0$","m":14},{"n":"kn","c":"A ^(n03_knightarts|n03_golden)$","m":14}]
