@@ -1064,7 +1064,7 @@ r = new RingOfFocus(); r.identify(); r.level( lv ); h.belongings.ring = r; r.act
 	}
 	static void ending( Hero h ) throws Exception {
 		st++; h = Dungeon.hero; int k = 0; wait( 1200 );
-		if (st == ++k){ if (en == 0) Gdx.graphics.setWindowedMode( 675, 1500 ); wait( 2500 ); a.riGo( 30, 4242 ); return; }
+		if (st == ++k){ if (en == 0){ SPDSettings.scale( 5 ); Gdx.graphics.setWindowedMode( 675, 1500 ); } wait( 2500 ); a.riGo( 30, 4242 ); return; }
 		if (st == ++k){ com.shatteredpixel.shatteredpixeldungeon.levels.DimensionBossLevel l = (com.shatteredpixel.shatteredpixeldungeon.levels.DimensionBossLevel) Dungeon.level; h.HP = h.HT = 9000; if (h.belongings.getItem( Amulet.class ) == null) new Amulet().collect(); com.shatteredpixel.shatteredpixeldungeon.levels.DimensionChapter.amuletPickedUp = true; com.shatteredpixel.shatteredpixeldungeon.levels.DimensionChapter.fragmentDefeated = false; set( com.shatteredpixel.shatteredpixeldungeon.levels.DimensionBossLevel.class, l, "bossDefeated", false );
 			com.watabou.noosa.Camera.main.zoom( com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene.maxZoom ); l.seal(); seenEnd = false; esc = 0; eAt = System.currentTimeMillis() + 1200; wait( 1500 ); return; }
 		if (st == ++k){ Mob f = null; for (Mob m : Dungeon.level.mobs) if (m instanceof com.shatteredpixel.shatteredpixeldungeon.actors.mobs.YogFragment) f = m; final Mob g = f; final Hero hh = h; log( "ENDING 판 " + en + " 싸우는 동안 배율 " + com.watabou.noosa.Camera.main.zoom ); eAt = System.currentTimeMillis() + 1200;
