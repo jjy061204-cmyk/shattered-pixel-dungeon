@@ -19,7 +19,7 @@ allprojects {
         //Full releases gets +2 on version code, needed for an F-Droid quirk
         appVersionCode = 937
         //모드: 버전 이름은 모드의 것(원작 바탕은 v4.0.4). 위의 번호(appVersionCode)는 덮어 설치와 저장에 쓰이므로 절대 줄이지 말 것
-        appVersionName = '0.1.0'
+        appVersionName = '0.1.1'
 
         appJavaCompatibility = JavaVersion.VERSION_11
 
