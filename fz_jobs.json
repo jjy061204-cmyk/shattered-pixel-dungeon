@@ -1,1 +1,1 @@
-[{"n":"S_speed","c":"A ^n03_speed$","m":14},{"n":"boss","c":"A ^(p25_dark01|p25_dark05)$","m":14},{"n":"lib","c":"A ^n03_libboss0$","m":14},{"n":"kn","c":"A ^(n03_knightarts|n03_golden)$","m":14}]
+[{"n":"S_end","c":"A ^n03_ending$","m":14}]
