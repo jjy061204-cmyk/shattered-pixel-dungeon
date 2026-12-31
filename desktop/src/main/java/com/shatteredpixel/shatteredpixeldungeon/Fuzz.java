@@ -50,7 +50,7 @@ public class Fuzz extends AutoPlay {
 		String[] p = job.split( ":" ); mode = p[0]; if (p.length > 1 && p[1].contains( "/" )){ part = Integer.parseInt( p[1].split( "/" )[0] ); parts = Integer.parseInt( p[1].split( "/" )[1] ); } else if (p.length > 1) who = Integer.parseInt( p[1] ); if (p.length > 2) part = Integer.parseInt( p[2] );
 		rnd = new java.util.Random( seed ); endMs = System.currentTimeMillis() + (long) (min * 60000);
 		System.out.println( "AP FUZZ " + job + " 씨앗 " + seed + " " + min + "분" );
-		Game.version = "0.1.0-INDEV"; Game.versionCode = 937;
+		Game.version = "0.1.2-INDEV"; Game.versionCode = 937;
 		new File( "ap" ).mkdirs();
 		String base = new File( "ap/save" ).getAbsolutePath() + "/";
 		Lwjgl3ApplicationConfiguration cfg = new Lwjgl3ApplicationConfiguration();
@@ -200,7 +200,7 @@ public class Fuzz extends AutoPlay {
 		StringBuilder t = new StringBuilder(); buttons( w, new ArrayList<com.shatteredpixel.shatteredpixeldungeon.ui.Button>(), t ); String x = t.toString(); did( "기록 창 " + sname( w ) ); if (broken( x )) bug( "문구", "창 " + sname( w ) + " " + x, null );
 		if (w instanceof com.shatteredpixel.shatteredpixeldungeon.windows.WndTabbed){ ArrayList<Object> tabs = (ArrayList<Object>) get( w, com.shatteredpixel.shatteredpixeldungeon.windows.WndTabbed.class, "tabs" ); int i = winN - 99; if (i < tabs.size()){ winN++; for (Method m : com.shatteredpixel.shatteredpixeldungeon.windows.WndTabbed.class.getDeclaredMethods()) if (m.getName().equals( "select" ) && m.getParameterTypes()[0] == int.class){ m.setAccessible( true ); m.invoke( w, i ); } return true; } if (shots < 14 && chance( 30 )){ shots++; shot( "rank" + shots, 1 ); } } w.hide(); return true; }
 	//홈 버튼(12-30): 아무 때나(기술이 나가는 도중에도) 앱을 내렸다 올림 — 저장하며 시계가 당겨지고, 셰이더·그림을 다시 올림. 가끔은 내려 둔 사이 폰이 앱을 꺼 버린 셈 치고 그 저장으로 이어 함
-	long homeAt = 0; void home( Hero h, long now ) throws Exception { homeAt = now + 1500 + ri( 7000 ); if (chance( 50 )){ int sp = mode.equals( "spells" ) ? 1 : SPDSettings.SPEEDS[ri( 4 )]; SPDSettings.gameSpeed( sp ); SPDSettings.autoPickup( !mode.equals( "spells" ) && chance( 60 ) ); note( sp + "배속" ); did( "배속 " + sp ); } boolean busy = !h.ready; note( "홈 버튼" + (busy ? " (바쁜 중)" : "") ); did( busy ? "홈 버튼 바쁜 중" : "홈 버튼" ); Game.instance.pause(); if (chance( 50 )){ com.watabou.gltextures.TextureCache.reload(); com.watabou.glwrap.Vertexbuffer.reload(); } Game.instance.resume();
+	long homeAt = 0; void home( Hero h, long now ) throws Exception { homeAt = now + 1500 + ri( 7000 ); if (chance( 50 )){ int sp = SPDSettings.SPEEDS[ri( 4 )]; SPDSettings.gameSpeed( sp ); SPDSettings.autoPickup( chance( 60 ) ); note( sp + "배속" ); did( "배속 " + sp ); } boolean busy = !h.ready; note( "홈 버튼" + (busy ? " (바쁜 중)" : "") ); did( busy ? "홈 버튼 바쁜 중" : "홈 버튼" ); Game.instance.pause(); if (chance( 50 )){ com.watabou.gltextures.TextureCache.reload(); com.watabou.glwrap.Vertexbuffer.reload(); } Game.instance.resume();
 		if (chance( 10 )){ wide = !wide; sizeAt = 0; size( now ); note( "화면 돌리기" ); did( "화면 돌리기" + (busy ? " 바쁜 중" : "") ); return; }
 		if (chance( busy ? 25 : 6 ) && now < endMs){ note( "꺼졌다가 이어 하기" + (busy ? " (바쁜 중에)" : "") ); did( "꺼진 뒤 이어 하기" + (busy ? " 바쁜 중" : "") ); before = null; moving = true; resume = true; ready0 = now; Game.switchScene( TitleScene.class ); } }
 	void save( String how ) throws Exception { note( "저장하고 이어 하기" ); did( "저장" ); Dungeon.saveAll(); before = state(); loadHow = how; moving = true; resume = true; Game.switchScene( TitleScene.class ); } boolean resume = false;

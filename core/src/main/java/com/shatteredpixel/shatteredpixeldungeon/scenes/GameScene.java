@@ -925,6 +925,18 @@ public class GameScene extends PixelScene {
 	private static float waterOfs = 0;
 
 	//모드: 던전 쪽(world)이나 화면 쪽(창·단추·기록·손짓)만 한 번 나아감
+	//모드: 지금 던전이 몇 배로 흐르는지. 걷는 동작은 이만큼 되돌려 언제나 제 속도로 보임 (CharSprite.Walk, 01-01 사용자 요청: 배속은 이동 제외)
+	private static float pace = 1f;
+	public static float pace(){ return pace; }
+
+	//영웅이 걷는 동안에는 던전 전체가 제 속도 (걸음과 걸음 사이의 짧은 틈도 걷는 것으로 침)
+	private float walkTail = 0;
+	private boolean walking( float real ){
+		if (Dungeon.hero.sprite != null && Dungeon.hero.sprite.isMoving) walkTail = 0.06f;
+		else if (walkTail > 0) walkTail -= real;
+		return walkTail > 0;
+	}
+
 	private void updateSide( boolean world ){
 		for (int i = 0; i < length; i++) {
 			Gizmo g = members.get( i );
@@ -1001,16 +1013,18 @@ public class GameScene extends PixelScene {
 		//모드: 게임 속도 (01-01). 시간을 한꺼번에 크게 넘기지 않고, 한 프레임 안에서 던전만 여러 번 나아가게 함 —
 		// 창·단추·손짓은 언제나 제 속도(길게 누르기가 저절로 되거나 단추가 번쩍이지 않게)
 		int speed = SPDSettings.gameSpeed();
-		if (speed <= 1) {
+		float real = Game.elapsed;
+		if (speed <= 1 || walking( real ) || real <= 0) {
+			pace = 1f;
 			super.update();
 			advance();
 		} else {
-			float real = Game.elapsed;
 			updateSide( false );
 			//느린 휴대폰에서는 나누는 횟수를 줄여 더 느려지지 않게
 			int parts = real < 0.022f ? speed : Math.max( 1, (speed + 1) / 2 );
 			float part = Math.min( 0.2f, real * speed / parts );
 			Game.timeTotal -= real;
+			pace = Math.max( 1f, part * parts / real );
 			for (int i = 0; i < parts; i++){
 				Game.elapsed = part;
 				Game.timeTotal += part;
@@ -1018,8 +1032,9 @@ public class GameScene extends PixelScene {
 				advance();
 				if (i < parts - 1) awaitActors();
 			}
-			//화면이 영웅을 따라가는 빠르기도 함께 (Game이 이 뒤에 Camera.updateAll을 부름)
-			Game.elapsed = Math.min( 0.2f, real * speed );
+			pace = 1f;
+			//화면이 움직이는 빠르기(Game이 이 뒤에 Camera.updateAll을 부름): 무언가 벌어지는 동안만 함께 빨라짐. 걷고 난 뒤에 화면이 홱 따라붙지 않게
+			Game.elapsed = Dungeon.hero.ready ? real : Math.min( 0.2f, real * speed );
 		}
 
 		if (Dungeon.hero.ready && Dungeon.hero.paralysed == 0) {

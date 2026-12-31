@@ -349,12 +349,35 @@ public class CharSprite extends MovieClip implements Tweener.Listener, MovieClip
 		play(idle);
 	}
 	
+	//모드: 걸음 — 게임 속도를 올려도 언제나 제 속도 (01-01, 사용자 요청). 돌진·도약·밀려남은 기술이라 함께 빨라짐
+	protected static class Walk extends PosTweener {
+		public Walk( CharSprite s, PointF to, float time ){ super( s, to, time ); }
+		@Override
+		public void update() { com.watabou.noosa.LockProbe.at( "Sprite", this );
+			float e = Game.elapsed;
+			Game.elapsed = e / GameScene.pace();
+			try { super.update(); } finally { Game.elapsed = e; }
+		}
+	}
+
+	//걷는 동안에는 발놀림도 제 속도
+	@Override
+	protected synchronized void updateAnimation() {
+		if (isMoving && curAnim == run && GameScene.pace() > 1f) {
+			float e = Game.elapsed;
+			Game.elapsed = e / GameScene.pace();
+			try { super.updateAnimation(); } finally { Game.elapsed = e; }
+		} else {
+			super.updateAnimation();
+		}
+	}
+
 	public void move( int from, int to ) {
 		turnTo( from , to );
 
 		play( run );
 		
-		motion = new PosTweener( this, worldToCamera( to ), moveInterval );
+		motion = new Walk( this, worldToCamera( to ), moveInterval );
 		motion.listener = this;
 		parent.add( motion );
 

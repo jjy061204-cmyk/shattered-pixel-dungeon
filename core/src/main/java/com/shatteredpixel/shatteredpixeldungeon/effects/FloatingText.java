@@ -177,7 +177,7 @@ public class FloatingText extends RenderedTextBlock {
 		
 		if (timeLeft >= 0) {
 			//모드: 빠르게 할 때도 읽을 수 있게 2배까지만 빨라짐
-			int speed = com.shatteredpixel.shatteredpixeldungeon.SPDSettings.gameSpeed();
+			float speed = com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene.pace();
 			float elapsed = speed <= 2 ? Game.elapsed : Game.elapsed * 2 / speed;
 			if ((timeLeft -= elapsed) <= 0) {
 				kill();
