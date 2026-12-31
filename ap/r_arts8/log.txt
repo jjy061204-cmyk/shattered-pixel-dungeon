@@ -1,0 +1,2646 @@
+AP FUZZ arts:8:0 씨앗 -165451613 6.0분
+[Controllers] added manager for application, 1 managers active
+AP 이름 없는 아이템(건너뜀) HolyLance$HolyLanceVFX
+AP 이름 없는 아이템(건너뜀) GnollGeomancer$Boulder
+AP 그림 없는 몹(건너뜀) DirectableAlly
+AP 이름 없는 아이템(건너뜀) WandOfRegrowth$Dewcatcher$Seed
+AP 이름 없는 아이템(건너뜀) WandOfRegrowth$Seedpod$Seed
+AP 종류 아이템 681 몹 332 버프 461
+AP 판 1 WARRIOR 도전 256
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 초보 탐험가 (6레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 능숙한 탐험가 (12레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 베테랑 탐험가 (18레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 마스터 탐험가 (24레벨 도달)
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 해금: 최고의 탐험가 (30레벨 도달)
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 당신의 방어구가 변화함에 따라, 왕관은 밝게 빛나다가 산산조각나 버렸다!
+[GAME] @@ 배지 해금: 초급 연구자 (일지에 40개의 항목 작성)
+[GAME] @@ 던전의 4층으로 돌아왔다.
+[GAME] ** 당신은 적들이 어둠 속에서 움직이는 것을 들었다...
+AP 모드 아이템 386 원작 295
+[GAME] @@ 당신은 유리와 돌로 이루어진 밝고 시끄러운 도시 한가운데에서 정신을 차렸다. 아무래도 이곳이 현대 세계인 것 같다. 길 건너편에 있는 _금은방_에서 금화를 이 세계의 돈으로 교환할 수 있을 것 같다.
+[GAME] ++ 현대 세계에서만 사용할 수 있는 코인 1500개를 받았다!
+[GAME] @@ 던전의 10층으로 돌아왔다.
+AP 도시 물건 632
+[GAME] 밀키트 가게 점원: "어떤 요리를 해 보시겠어요?"
+[GAME] ++ [영수증] 밀푀유나베 밀키트 2개 - 504코인 결제 완료
+[GAME] 밀키트 가게 점원: "감사합니다! 조리법은 뒷면에 있어요!"
+[GAME] ++ [영수증] 마라탕 밀키트 1개 - 252코인 결제 완료
+[GAME] 밀키트 가게 점원: "감사합니다! 조리법은 뒷면에 있어요!"
+[GAME] 꼬치 노점 청년: "뭐로 드릴까요?"
+[GAME] 치킨집 사장: "뭐로 튀겨 드릴까요?"
+[GAME] 옷가게 점원: "전 품목 시즌 오프예요."
+[GAME] 코인이 물속에서 반짝이며 가라앉았다. 무사히 돌아가게 해 주세요.
+[GAME] 철물점 사장: "필요한 거 있으면 말해요. 웬만한 건 다 있어요."
+[GAME] ++ [영수증] 호루라기 1개 - 120코인 결제 완료
+[GAME] 철물점 사장: "좋은 물건 가져가는 거예요."
+[GAME] 철물점 사장: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 과일가게 주인: "몇 개 담아 줄까요?"
+[GAME] 서점 주인: "편하게 보셔도 돼요. 비닐은 뜯지 마시고요."
+[GAME] 치킨집 사장: "냄새 좋죠? 구경만 하고 나가신 분은 아직 없어요."
+[GAME] ++ 무기를 들고 비장하게 찍었다. 영화 포스터 같다.
+[GAME] 코인을 던지자 퐁당 소리가 났다. 다음 층에서는 좋은 일이 있기를!
+[GAME] 과일가게 주인: "그 상자가 제일 달아요."
+[GAME] ++ [영수증] 사과 1개 - 60코인 결제 완료
+[GAME] 과일가게 주인: "물러지기 전에 먹어요!"
+[GAME] ++ [영수증] 키위 5개 - 330코인 결제 완료
+[GAME] 과일가게 주인: "물러지기 전에 먹어요!"
+[GAME] ++ [영수증] 복숭아 2개 - 168코인 결제 완료
+[GAME] 과일가게 주인: "고마워요! 하나는 바로 먹어 봐요."
+[GAME] ++ [영수증] 파인애플 2개 - 192코인 결제 완료
+[GAME] 과일가게 주인: "물러지기 전에 먹어요!"
+[GAME] 과일가게 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] ++ [영수증] 블루베리 1개 - 78코인 결제 완료
+[GAME] 과일가게 주인: "고마워요, 또 와요!"
+[GAME] ++ [영수증] 수박 1개 - 84코인 결제 완료
+[GAME] 과일가게 주인: "고마워요, 또 와요!"
+[GAME] 서점 주인: "찾는 책 있으시면 불러 주세요."
+[GAME] @@ 던전의 10층으로 돌아왔다.
+AP 도시 물건 632
+[GAME] 꼬치 노점 청년: "소떡소떡 하나 어때요?"
+[GAME] 옷가게 점원: "전 품목 시즌 오프예요."
+[GAME] ++ [영수증] 가죽 재킷 1개 - 288코인 결제 완료
+[GAME] 옷가게 점원: "잘 어울리실 거예요!"
+[GAME] ++ [영수증] 패딩 점퍼 2개 - 384코인 결제 완료
+[GAME] 옷가게 점원: "감사합니다! 피는 꼭 찬물에 빠세요. 아시죠?"
+[GAME] ++ [영수증] 가죽 재킷 1개 - 288코인 결제 완료
+[GAME] 옷가게 점원: "감사합니다! 피는 꼭 찬물에 빠세요. 아시죠?"
+[GAME] 밀키트 가게 점원: "냉장고 문은 꼭 닫아 주세요!"
+[GAME] 코인이 다른 동전들 사이에 내려앉았다. 다들 무슨 소원을 빌었을까?
+[GAME] 서점 주인: "편하게 보셔도 돼요. 비닐은 뜯지 마시고요."
+[GAME] ++ [영수증] 생존 안내서 2개 - 300코인 결제 완료
+[GAME] 서점 주인: "…좋은 선택이에요."
+[GAME] ++ [영수증] 만화책 1개 - 90코인 결제 완료
+[GAME] 서점 주인: "다 읽으시면 감상 들려주세요."
+[GAME] 밀키트 가게 점원: "어떤 요리를 해 보시겠어요?"
+[GAME] 약사: "용법과 용량을 꼭 지켜 주세요."
+[GAME] 철물점 사장: "공구는 안전하게 쓰셔야 해요."
+[GAME] ++ [영수증] 장도리 1개 - 360코인 결제 완료
+[GAME] 철물점 사장: "고장 나면 가져와요! …못 고칠 수도 있지만."
+[GAME] ++ [영수증] 소화기 2개 - 300코인 결제 완료
+[GAME] 철물점 사장: "고장 나면 가져와요! …못 고칠 수도 있지만."
+[GAME] 치킨집 사장: "그건 뜨거우니까 만지시면 안 돼요!"
+[GAME] ++ [영수증] 사이다 1개 - 60코인 결제 완료
+[GAME] 치킨집 사장: "감사합니다! 리뷰 이벤트도 하고 있어요!"
+[GAME] ++ [영수증] 콜라 1개 - 60코인 결제 완료
+[GAME] 치킨집 사장: "감사합니다! 뜨거우니까 조심하세요!"
+[GAME] 편의점 점원: "그 진열대는 오늘 아침에 채워 놨어요. 맨 뒤에 있는 게 제일 신선해요. 비밀이에요."
+[GAME] 코인이 다른 동전들 사이에 내려앉았다. 다들 무슨 소원을 빌었을까?
+[GAME] 과일가게 주인: "몇 개 담아 줄까요?"
+[GAME] ++ [영수증] 사과 2개 - 120코인 결제 완료
+[GAME] 과일가게 주인: "물러지기 전에 먹어요!"
+[GAME] 과일가게 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] ++ [영수증] 블루베리 2개 - 156코인 결제 완료
+[GAME] 과일가게 주인: "고마워요, 또 와요!"
+[GAME] 과일가게 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] ++ [영수증] 블루베리 1개 - 78코인 결제 완료
+[GAME] 과일가게 주인: "고마워요! 하나는 바로 먹어 봐요."
+[GAME] 과일가게 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 과일가게 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 과일가게 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] ++ [영수증] 귤 1개 - 54코인 결제 완료
+[GAME] 과일가게 주인: "물러지기 전에 먹어요!"
+[GAME] ++ [영수증] 바나나 4개 - 264코인 결제 완료
+[GAME] 과일가게 주인: "고마워요, 또 와요!"
+[GAME] 바리스타: "오늘 케이크 정말 잘 나왔어요."
+[GAME] ++ [영수증] 푸딩 1개 - 90코인 결제 완료
+[GAME] 바리스타: "천천히 드세요. 식으면 식은 대로 맛있어요."
+[GAME] 편의점 점원: "음료는 냉장고에서 고르시면 돼요!"
+[GAME] @@ 던전의 10층으로 돌아왔다.
+AP 도시 물건 632
+[GAME] 약사: "그쪽 선반은 상비약이에요."
+[GAME] 코인이 다른 동전들 사이에 내려앉았다. 다들 무슨 소원을 빌었을까?
+[GAME] 서점 주인: "찾는 책 있으시면 불러 주세요."
+[GAME] 서점 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 서점 주인: "찾는 책 있으시면 불러 주세요."
+[GAME] ++ [영수증] 도시 지도 1개 - 150코인 결제 완료
+[GAME] 서점 주인: "다 읽으시면 감상 들려주세요."
+[GAME] 편의점 점원: "찾으시는 거 있으세요?"
+[GAME] ++ [영수증] 건전지 1개 - 144코인 결제 완료
+[GAME] 편의점 점원: "감사합니다. 조심히 가세요. …정말로요. 요즘 바깥이 좀 이상하잖아요."
+[GAME] ++ [영수증] 콜라 1개 - 60코인 결제 완료
+[GAME] 편의점 점원: "감사합니다! 영수증은 버려 드릴까요?"
+[GAME] ++ [영수증] 꽈배기 과자 1개 - 60코인 결제 완료
+[GAME] 편의점 점원: "감사합니다! 뜨거운 물은 저쪽에서 받으시면 돼요."
+[GAME] ++ [환전] 100코인 → 100골드
+[GAME] 금은방 주인: "감사합니다. 금화는 금고에 잘 모셔 두겠습니다."
+[GAME] ++ [환전] 1000골드 → 1000코인
+[GAME] 금은방 주인: "감사합니다. 금화는 금고에 잘 모셔 두겠습니다."
+[GAME] ++ 사진이 뽑혀 나왔다. 소중히 접어 가방 깊숙이 넣었다.
+[GAME] 붕어빵 노점 아저씨: "붕어빵은 세 마리부터 제맛이에요. 몇 마리 드릴까요?"
+[GAME] ++ [영수증] 붕어빵 1개 - 48코인 결제 완료
+[GAME] 붕어빵 노점 아저씨: "봉투 하나 더 드릴까요?"
+[GAME] 매점 직원: "콤보로 드릴까요?"
+[GAME] ++ [영수증] 핫도그 2개 - 216코인 결제 완료
+[GAME] 매점 직원: "맛있게 드세요! 예고편이 끝나기 전에 다 드시는 분이 절반이에요."
+[GAME] ++ [영수증] 콜라 1개 - 60코인 결제 완료
+[GAME] 매점 직원: "맛있게 드세요! 예고편이 끝나기 전에 다 드시는 분이 절반이에요."
+[GAME] ++ [영수증] 팝콘 1개 - 96코인 결제 완료
+[GAME] 매점 직원: "뜨거우니까 조심하세요."
+[GAME] ++ [영수증] 나초 4개 - 360코인 결제 완료
+[GAME] 매점 직원: "맛있게 드세요! 예고편이 끝나기 전에 다 드시는 분이 절반이에요."
+[GAME] 과일가게 주인: "몇 개 담아 줄까요?"
+[GAME] 과일가게 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] ++ [영수증] 수박 1개 - 84코인 결제 완료
+[GAME] 과일가게 주인: "고마워요! 하나는 바로 먹어 봐요."
+[GAME] 과일가게 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 과일가게 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] ++ [영수증] 복숭아 2개 - 168코인 결제 완료
+[GAME] 과일가게 주인: "고마워요, 또 와요!"
+[GAME] 과일가게 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 서점 주인: "편하게 보셔도 돼요. 비닐은 뜯지 마시고요."
+[GAME] 편의점 점원: "그 진열대는 오늘 아침에 채워 놨어요. 맨 뒤에 있는 게 제일 신선해요. 비밀이에요."
+[GAME] ++ [영수증] 핫바 1개 - 60코인 결제 완료
+[GAME] 편의점 점원: "감사합니다! 영수증은 버려 드릴까요?"
+[GAME] 과일가게 주인: "살살 만져요, 멍들어요!"
+[GAME] 과일가게 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] ++ [영수증] 간장치킨 2개 - 360코인 결제 완료
+[GAME] 치킨집 사장: "감사합니다! 뜨거우니까 조심하세요!"
+[GAME] ++ [영수증] 닭강정 2개 - 154코인 결제 완료
+[GAME] 치킨집 사장: "맛있게 드세요! 다리는 싸우지 말고 나눠 드시고요."
+[GAME] @@ 배지 해금: 숙련된 연구자 (일지에 80개의 항목 작성)
+[GAME] 약사: "그쪽 선반은 상비약이에요."
+[GAME] 바리스타: "오늘 케이크 정말 잘 나왔어요."
+[GAME] 옷가게 점원: "전 품목 시즌 오프예요."
+[GAME] ++ [영수증] 트렌치코트 1개 - 288코인 결제 완료
+[GAME] 옷가게 점원: "감사합니다! 피는 꼭 찬물에 빠세요. 아시죠?"
+[GAME] 옷가게 점원: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 옷가게 점원: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] ++ [영수증] 후드티 1개 - 96코인 결제 완료
+[GAME] 옷가게 점원: "감사합니다! 피는 꼭 찬물에 빠세요. 아시죠?"
+[GAME] 옷가게 점원: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 옷가게 점원: "사이즈는 다 하나씩만 남았어요."
+[GAME] 패스트푸드점 직원: "주문은 계산대에서 도와드릴게요!"
+[GAME] 옷가게 점원: "전 품목 시즌 오프예요."
+[GAME] 옷가게 점원: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 옷가게 점원: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 옷가게 점원: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 코인이 물속에서 반짝이며 가라앉았다. 무사히 돌아가게 해 주세요.
+[GAME] 떡볶이 노점 아주머니: "어묵은 하나 사면 하나 더 줘요."
+[GAME] ++ [영수증] 군만두 5개 - 330코인 결제 완료
+[GAME] 떡볶이 노점 아주머니: "또 와요, 덤 줄게!"
+[GAME] 철물점 사장: "필요한 거 있으면 말해요. 웬만한 건 다 있어요."
+[GAME] 사탕가게 주인: "골라 담으셔도 돼요!"
+[GAME] ++ [영수증] 초콜릿 트러플 1개 - 102코인 결제 완료
+[GAME] 사탕가게 주인: "감사합니다! 양치는 꼭 하세요!"
+[GAME] ++ [영수증] 박하사탕 1개 - 72코인 결제 완료
+[GAME] 사탕가게 주인: "감사합니다! 양치는 꼭 하세요!"
+[GAME] 코인을 던지고 눈을 감았다. 왠지 마음이 가벼워졌다.
+[GAME] 철물점 사장: "공구는 안전하게 쓰셔야 해요."
+[GAME] ++ [영수증] 쇠지렛대 2개 - 480코인 결제 완료
+[GAME] 철물점 사장: "고장 나면 가져와요! …못 고칠 수도 있지만."
+[GAME] 철물점 사장: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 철물점 사장: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 철물점 사장: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 철물점 사장: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 코인이 다른 동전들 사이에 내려앉았다. 다들 무슨 소원을 빌었을까?
+[GAME] 편의점 점원: "그 진열대는 오늘 아침에 채워 놨어요. 맨 뒤에 있는 게 제일 신선해요. 비밀이에요."
+[GAME] 패스트푸드점 직원: "주문은 계산대에서 도와드릴게요!"
+[GAME] 코인이 물속에서 반짝이며 가라앉았다. 무사히 돌아가게 해 주세요.
+[GAME] 매점 직원: "팝콘 냄새 좋죠?"
+[GAME] ++ [영수증] 팝콘 1개 - 96코인 결제 완료
+[GAME] 매점 직원: "뜨거우니까 조심하세요."
+[GAME] 과일가게 주인: "몇 개 담아 줄까요?"
+[GAME] 과일가게 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 과일가게 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 과일가게 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 밀키트 가게 점원: "그건 혼자 드시기에 딱 좋은 양이에요."
+[GAME] 밀키트 가게 점원: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 철물점 사장: "공구는 안전하게 쓰셔야 해요."
+[GAME] ++ [영수증] 손전등 1개 - 120코인 결제 완료
+[GAME] 철물점 사장: "손 다치지 않게 조심해요!"
+[GAME] 철물점 사장: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 철물점 사장: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 철물점 사장: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 철물점 사장: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 철물점 사장: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 군고구마 노점 할아버지: "고구마 큰 걸로 골라 줄게."
+[GAME] 매점 직원: "콤보로 드릴까요?"
+[GAME] 철물점 사장: "공구는 안전하게 쓰셔야 해요."
+[GAME] 철물점 사장: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] ++ [영수증] 문제집 1개 - 180코인 결제 완료
+[GAME] 서점 주인: "다 읽으시면 감상 들려주세요."
+[GAME] 서점 주인: "찾는 책 있으시면 불러 주세요."
+[GAME] ++ [영수증] 문제집 1개 - 180코인 결제 완료
+[GAME] 서점 주인: "책갈피 하나 넣어 드릴게요."
+[GAME] ++ [영수증] 문제집 1개 - 180코인 결제 완료
+[GAME] 서점 주인: "…좋은 선택이에요."
+[GAME] ++ [영수증] 낱말 퍼즐 4개 - 288코인 결제 완료
+[GAME] 서점 주인: "…좋은 선택이에요."
+[GAME] 서점 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 서점 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 서점 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 서점 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 서점 주인: "찾는 책 있으시면 불러 주세요."
+[GAME] 서점 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 꼬치 노점 청년: "닭꼬치 지금 딱 맛있게 익었어요."
+[GAME] ++ [영수증] 토마토 베이컨 꼬치 1개 - 66코인 결제 완료
+[GAME] 꼬치 노점 청년: "또 오세요! 숯불은 늘 피워 둘게요."
+[GAME] 코인이 물속에서 반짝이며 가라앉았다. 무사히 돌아가게 해 주세요.
+[GAME] 패스트푸드점 직원: "주문은 계산대에서 도와드릴게요!"
+[GAME] 약사: "반창고는 오른쪽, 해독제는 그 아래 칸이에요."
+[GAME] ++ [영수증] 해독제 1개 - 108코인 결제 완료
+[GAME] 약사: "하루 세 번이 아니라, 필요할 때 한 번이에요."
+[GAME] 코인을 던지자 퐁당 소리가 났다. 다음 층에서는 좋은 일이 있기를!
+[GAME] 옷가게 점원: "사이즈는 다 하나씩만 남았어요."
+[GAME] 옷가게 점원: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 옷가게 점원: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 서점 주인: "찾는 책 있으시면 불러 주세요."
+[GAME] 서점 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 약사: "반창고는 오른쪽, 해독제는 그 아래 칸이에요."
+[GAME] ++ [영수증] 진통제 1개 - 120코인 결제 완료
+[GAME] 약사: "빨리 나으세요. 다시 안 오시는 게 제일 좋은 거예요."
+[GAME] 철물점 사장: "그거 튼튼해요. 제가 써 봤거든요."
+[GAME] 철물점 사장: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 철물점 사장: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 철물점 사장: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 철물점 사장: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 철물점 사장: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 철물점 사장: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 꼬치 노점 청년: "소떡소떡 하나 어때요?"
+[GAME] 편의점 점원: "그 진열대는 오늘 아침에 채워 놨어요. 맨 뒤에 있는 게 제일 신선해요. 비밀이에요."
+[GAME] 군고구마 노점 할아버지: "군밤은 봉투째 가져가."
+[GAME] ++ [영수증] 군고구마 5개 - 360코인 결제 완료
+[GAME] 군고구마 노점 할아버지: "고마워요, 또 와."
+[GAME] 붕어빵 노점 아저씨: "계란빵도 방금 구웠어요."
+[GAME] 밀키트 가게 점원: "그건 혼자 드시기에 딱 좋은 양이에요."
+[GAME] ++ [영수증] 스테이크 밀키트 1개 - 276코인 결제 완료
+[GAME] 밀키트 가게 점원: "감사합니다! 조금 태워도 맛있으니까 겁내지 마세요!"
+[GAME] ++ [영수증] 부대찌개 밀키트 1개 - 252코인 결제 완료
+[GAME] 밀키트 가게 점원: "감사합니다! 불 조심하시고요!"
+[GAME] 밀키트 가게 점원: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] ++ [영수증] 해물파전 밀키트 1개 - 240코인 결제 완료
+[GAME] 밀키트 가게 점원: "감사합니다! 불 조심하시고요!"
+[GAME] ++ [영수증] 해물파전 밀키트 1개 - 240코인 결제 완료
+[GAME] 밀키트 가게 점원: "감사합니다! 조금 태워도 맛있으니까 겁내지 마세요!"
+[GAME] 밀키트 가게 점원: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 밀키트 가게 점원: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 코인이 다른 동전들 사이에 내려앉았다. 다들 무슨 소원을 빌었을까?
+[GAME] 옷가게 점원: "전 품목 시즌 오프예요."
+[GAME] 옷가게 점원: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 옷가게 점원: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 옷가게 점원: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 옷가게 점원: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 철물점 사장: "필요한 거 있으면 말해요. 웬만한 건 다 있어요."
+[GAME] 철물점 사장: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 철물점 사장: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 사탕가게 주인: "그 병은 제가 매일 닦아요!"
+[GAME] ++ [영수증] 별사탕 1개 - 60코인 결제 완료
+[GAME] 사탕가게 주인: "감사합니다! 하나 더 넣었어요. 사장님한테는 비밀이에요!"
+[GAME] ++ [영수증] 마시멜로 1개 - 54코인 결제 완료
+[GAME] 사탕가게 주인: "감사합니다! 하나 더 넣었어요. 사장님한테는 비밀이에요!"
+[GAME] 치킨집 사장: "냄새 좋죠? 구경만 하고 나가신 분은 아직 없어요."
+[GAME] 밀키트 가게 점원: "그건 혼자 드시기에 딱 좋은 양이에요."
+[GAME] ++ [영수증] 스테이크 밀키트 1개 - 276코인 결제 완료
+[GAME] 밀키트 가게 점원: "감사합니다! 불 조심하시고요!"
+[GAME] 치킨집 사장: "뭐로 튀겨 드릴까요?"
+[GAME] ++ [영수증] 치즈 가루 치킨 1개 - 192코인 결제 완료
+[GAME] 치킨집 사장: "맛있게 드세요! 다리는 싸우지 말고 나눠 드시고요."
+[GAME] ++ [영수증] 치즈 가루 치킨 3개 - 576코인 결제 완료
+[GAME] 치킨집 사장: "감사합니다! 뜨거우니까 조심하세요!"
+[GAME] 사탕가게 주인: "그 병은 제가 매일 닦아요!"
+[GAME] 붕어빵 노점 아저씨: "계란빵도 방금 구웠어요."
+[GAME] ++ [영수증] 땅콩빵 1개 - 60코인 결제 완료
+[GAME] 붕어빵 노점 아저씨: "맛있게 드세요! 꼬리는 제일 바삭할 때 드시고요."
+[GAME] 떡볶이 노점 아주머니: "뭐 줄까? 다 맛있어!"
+[GAME] ++ [영수증] 순대 2개 - 168코인 결제 완료
+[GAME] 떡볶이 노점 아주머니: "식기 전에 먹어요. 떡은 사람을 기다려 주질 않아."
+[GAME] 떡볶이 노점 아주머니: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 군고구마 노점 할아버지: "뭐 줄까? 속이 제일 노란 놈으로 골라 줄게."
+[GAME] 과일가게 주인: "그 상자가 제일 달아요."
+[GAME] 패스트푸드점 직원: "감자튀김 지금 막 나왔어요!"
+[GAME] 편의점 점원: "음료는 냉장고에서 고르시면 돼요!"
+[GAME] ++ [영수증] 크림빵 1개 - 72코인 결제 완료
+[GAME] 편의점 점원: "감사합니다. 조심히 가세요. …정말로요. 요즘 바깥이 좀 이상하잖아요."
+[GAME] 옷가게 점원: "한번 대 보세요. 정말 잘 어울리세요!"
+[GAME] 편의점 점원: "그 진열대는 오늘 아침에 채워 놨어요. 맨 뒤에 있는 게 제일 신선해요. 비밀이에요."
+[GAME] ++ [영수증] 편의점 도시락 1개 - 150코인 결제 완료
+[GAME] 편의점 점원: "감사합니다. 조심히 가세요. …정말로요. 요즘 바깥이 좀 이상하잖아요."
+[GAME] ++ [영수증] 참치마요 삼각김밥 1개 - 72코인 결제 완료
+[GAME] 편의점 점원: "감사합니다. 조심히 가세요. …정말로요. 요즘 바깥이 좀 이상하잖아요."
+[GAME] ++ [영수증] 삼각김밥 1개 - 72코인 결제 완료
+[GAME] 편의점 점원: "감사합니다. 조심히 가세요. …정말로요. 요즘 바깥이 좀 이상하잖아요."
+[GAME] 과일가게 주인: "몇 개 담아 줄까요?"
+[GAME] 과일가게 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] ++ [영수증] 포도 1개 - 84코인 결제 완료
+[GAME] 과일가게 주인: "고마워요, 또 와요!"
+[GAME] 과일가게 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] ++ [환전] 500코인 → 500골드
+[GAME] 금은방 주인: "정확히 세어 드렸습니다. 확인해 보시지요."
+[GAME] ++ [환전] 1850코인 → 1850골드
+[GAME] 금은방 주인: "감사합니다. 금화는 금고에 잘 모셔 두겠습니다."
+[GAME] 붕어빵 노점 아저씨: "호떡은 종이컵에 담아 드릴게요."
+[GAME] @@ 던전의 10층으로 돌아왔다.
+AP 도시 물건 632
+[GAME] 사탕가게 주인: "그 병은 제가 매일 닦아요!"
+[GAME] ++ [영수증] 초코바 2개 - 120코인 결제 완료
+[GAME] 사탕가게 주인: "감사합니다! 양치는 꼭 하세요!"
+[GAME] 군고구마 노점 할아버지: "고구마 큰 걸로 골라 줄게."
+[GAME] ++ [영수증] 군밤 1개 - 48코인 결제 완료
+[GAME] 군고구마 노점 할아버지: "감기 조심해!"
+[GAME] ++ [환전] 100코인 → 100골드
+[GAME] 금은방 주인: "감사합니다. 금화는 금고에 잘 모셔 두겠습니다."
+[GAME] ++ [환전] 3932코인 → 3932골드
+[GAME] 금은방 주인: "감사합니다. 금화는 금고에 잘 모셔 두겠습니다."
+[GAME] ++ [환전] 25482골드 → 25482코인
+[GAME] 금은방 주인: "거래 감사합니다. 또 찾아 주십시오."
+[GAME] 들어 올렸다... 떨어졌다. 아깝다!
+[GAME] 밀키트 가게 점원: "냉장고 문은 꼭 닫아 주세요!"
+[GAME] ++ [환전] 1000코인 → 1000골드
+[GAME] 금은방 주인: "정확히 세어 드렸습니다. 확인해 보시지요."
+[LWJGL] GLFW_FORMAT_UNAVAILABLE error
+	Description : X11: Failed to convert selection to string
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwGetClipboardString(GLFW.java:4763)
+		org.lwjgl.glfw.GLFW.glfwGetClipboardString(GLFW.java:4790)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.getContents(Lwjgl3Clipboard.java:35)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.hasContents(Lwjgl3Clipboard.java:29)
+		com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput.<init>(WndTextInput.java:165)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton$1.<init>(ItemJournalButton.java:102)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.addNote(ItemJournalButton.java:102)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.customNote(ItemJournalButton.java:87)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.onClick(ItemJournalButton.java:53)
+		com.shatteredpixel.shatteredpixeldungeon.ui.Button$1.onClick(Button.java:75)
+		com.watabou.noosa.PointerArea.onSignal(PointerArea.java:82)
+		com.watabou.noosa.PointerArea.onSignal(PointerArea.java:27)
+		com.watabou.utils.Signal.dispatch(Signal.java:75)
+		com.watabou.input.PointerEvent.processPointerEvents(PointerEvent.java:173)
+		com.watabou.input.InputHandler.processAllEvents(InputHandler.java:66)
+		com.watabou.noosa.Game.update(Game.java:281)
+		com.watabou.noosa.Game.step(Game.java:246)
+		com.watabou.noosa.Game.render(Game.java:174)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:172)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.main(Fuzz.java:63)
+[LWJGL] GLFW_FORMAT_UNAVAILABLE error
+	Description : X11: Failed to convert selection to string
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwGetClipboardString(GLFW.java:4763)
+		org.lwjgl.glfw.GLFW.glfwGetClipboardString(GLFW.java:4790)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.getContents(Lwjgl3Clipboard.java:35)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.hasContents(Lwjgl3Clipboard.java:29)
+		com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput.<init>(WndTextInput.java:165)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton$1.<init>(ItemJournalButton.java:102)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.addNote(ItemJournalButton.java:102)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.customNote(ItemJournalButton.java:87)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.onClick(ItemJournalButton.java:53)
+		com.shatteredpixel.shatteredpixeldungeon.ui.Button$1.onClick(Button.java:75)
+		com.watabou.noosa.PointerArea.onSignal(PointerArea.java:82)
+		com.watabou.noosa.PointerArea.onSignal(PointerArea.java:27)
+		com.watabou.utils.Signal.dispatch(Signal.java:75)
+		com.watabou.input.PointerEvent.processPointerEvents(PointerEvent.java:173)
+		com.watabou.input.InputHandler.processAllEvents(InputHandler.java:66)
+		com.watabou.noosa.Game.update(Game.java:281)
+		com.watabou.noosa.Game.step(Game.java:246)
+		com.watabou.noosa.Game.render(Game.java:174)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:172)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.main(Fuzz.java:63)
+[LWJGL] GLFW_FORMAT_UNAVAILABLE error
+	Description : X11: Failed to convert selection to string
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwGetClipboardString(GLFW.java:4763)
+		org.lwjgl.glfw.GLFW.glfwGetClipboardString(GLFW.java:4790)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.getContents(Lwjgl3Clipboard.java:35)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.hasContents(Lwjgl3Clipboard.java:29)
+		com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput.<init>(WndTextInput.java:165)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton$1.<init>(ItemJournalButton.java:102)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.addNote(ItemJournalButton.java:102)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.customNote(ItemJournalButton.java:87)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.onClick(ItemJournalButton.java:53)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+		java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+		java.base/java.lang.reflect.Method.invoke(Method.java:569)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.press(AutoPlay.java:2096)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.window(Fuzz.java:292)
+		com.shatteredpixel.shatteredpixeldungeon.Mix.window(Mix.java:132)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.fuzz(Fuzz.java:181)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.tick(Fuzz.java:156)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:175)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.main(Fuzz.java:63)
+[GAME] 떡볶이 노점 아주머니: "뭐 줄까? 다 맛있어!"
+[GAME] ++ [영수증] 라볶이 1개 - 108코인 결제 완료
+[GAME] 떡볶이 노점 아주머니: "식기 전에 먹어요. 떡은 사람을 기다려 주질 않아."
+[GAME] 서점 주인: "그 책 요즘 잘 나가요."
+[GAME] 과일가게 주인: "몇 개 담아 줄까요?"
+[GAME] 과일가게 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 과일가게 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 과일가게 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 과일가게 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 패스트푸드점 직원: "키오스크가 어려우시면 저한테 말씀하세요!"
+[GAME] 서점 주인: "편하게 보셔도 돼요. 비닐은 뜯지 마시고요."
+[GAME] ++ [영수증] 도시 지도 1개 - 150코인 결제 완료
+[GAME] 서점 주인: "다 읽으시면 감상 들려주세요."
+[GAME] 붕어빵 노점 아저씨: "호떡은 종이컵에 담아 드릴게요."
+[GAME] 옷가게 점원: "전 품목 시즌 오프예요."
+[GAME] 떡볶이 노점 아주머니: "뭐 줄까? 다 맛있어!"
+[GAME] 코인을 던지고 눈을 감았다. 왠지 마음이 가벼워졌다.
+[GAME] 서점 주인: "그 책 요즘 잘 나가요."
+[GAME] 서점 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 코인을 던지자 퐁당 소리가 났다. 다음 층에서는 좋은 일이 있기를!
+[GAME] 철물점 사장: "공구는 안전하게 쓰셔야 해요."
+[GAME] 패스트푸드점 직원: "감자튀김 지금 막 나왔어요!"
+[GAME] ++ [영수증] 콜라 1개 - 60코인 결제 완료
+[GAME] 패스트푸드점 직원: "케첩 더 필요하시면 말씀하세요!"
+[GAME] ++ [영수증] 사이다 1개 - 60코인 결제 완료
+[GAME] 패스트푸드점 직원: "케첩 더 필요하시면 말씀하세요!"
+[GAME] ++ [영수증] 오렌지 주스 1개 - 72코인 결제 완료
+[GAME] 패스트푸드점 직원: "케첩 더 필요하시면 말씀하세요!"
+[GAME] ++ [영수증] 사이다 3개 - 180코인 결제 완료
+[GAME] 패스트푸드점 직원: "케첩 더 필요하시면 말씀하세요!"
+[GAME] 떡볶이 노점 아주머니: "어묵은 하나 사면 하나 더 줘요."
+[GAME] 군고구마 노점 할아버지: "뭐 줄까? 속이 제일 노란 놈으로 골라 줄게."
+[GAME] ++ [영수증] 구운 쥐포 1개 - 54코인 결제 완료
+[GAME] 군고구마 노점 할아버지: "감기 조심해!"
+[GAME] ++ [영수증] 군밤 1개 - 48코인 결제 완료
+[GAME] 군고구마 노점 할아버지: "뜨거우니 호호 불어 먹어."
+[GAME] ++ [영수증] 은행꼬치 2개 - 96코인 결제 완료
+[GAME] 군고구마 노점 할아버지: "고마워요, 또 와."
+[GAME] ++ [환전] 100코인 → 100골드
+[GAME] 금은방 주인: "거래 감사합니다. 또 찾아 주십시오."
+[GAME] 철물점 사장: "공구는 안전하게 쓰셔야 해요."
+[GAME] 꼬치 노점 청년: "소떡소떡 하나 어때요?"
+[GAME] 과일가게 주인: "살살 만져요, 멍들어요!"
+[GAME] 과일가게 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 과일가게 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 과일가게 주인: "그 상자가 제일 달아요."
+[GAME] 과일가게 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 과일가게 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] ++ [영수증] 체리 1개 - 78코인 결제 완료
+[GAME] 과일가게 주인: "물러지기 전에 먹어요!"
+[GAME] 편의점 점원: "찾으시는 거 있으세요?"
+[GAME] 편의점 점원: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] ++ 자판기에서 콜라을(를) 꺼냈다.
+[GAME] ++ 자판기에서 캔커피을(를) 꺼냈다.
+[GAME] 밀키트 가게 점원: "그건 혼자 드시기에 딱 좋은 양이에요."
+[GAME] ++ [영수증] 감바스 밀키트 1개 - 240코인 결제 완료
+[GAME] 밀키트 가게 점원: "감사합니다! 불 조심하시고요!"
+[GAME] 밀키트 가게 점원: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 밀키트 가게 점원: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] ++ [환전] 500골드 → 500코인
+[GAME] 금은방 주인: "정확히 세어 드렸습니다. 확인해 보시지요."
+[GAME] 코인이 다른 동전들 사이에 내려앉았다. 다들 무슨 소원을 빌었을까?
+[GAME] ++ [환전] 1000코인 → 1000골드
+[GAME] 금은방 주인: "정확히 세어 드렸습니다. 확인해 보시지요."
+[GAME] ++ [환전] 500골드 → 500코인
+[GAME] 금은방 주인: "감사합니다. 금화는 금고에 잘 모셔 두겠습니다."
+[LWJGL] GLFW_FORMAT_UNAVAILABLE error
+	Description : X11: Failed to convert selection to string
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwGetClipboardString(GLFW.java:4763)
+		org.lwjgl.glfw.GLFW.glfwGetClipboardString(GLFW.java:4790)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.getContents(Lwjgl3Clipboard.java:35)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.hasContents(Lwjgl3Clipboard.java:29)
+		com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput.<init>(WndTextInput.java:165)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton$1.<init>(ItemJournalButton.java:102)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.addNote(ItemJournalButton.java:102)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.customNote(ItemJournalButton.java:87)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.onClick(ItemJournalButton.java:53)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+		java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+		java.base/java.lang.reflect.Method.invoke(Method.java:569)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.press(AutoPlay.java:2096)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.window(Fuzz.java:292)
+		com.shatteredpixel.shatteredpixeldungeon.Mix.window(Mix.java:132)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.fuzz(Fuzz.java:181)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.tick(Fuzz.java:156)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:175)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.main(Fuzz.java:63)
+[LWJGL] GLFW_FORMAT_UNAVAILABLE error
+	Description : X11: Failed to convert selection to string
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwGetClipboardString(GLFW.java:4763)
+		org.lwjgl.glfw.GLFW.glfwGetClipboardString(GLFW.java:4790)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.getContents(Lwjgl3Clipboard.java:35)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.hasContents(Lwjgl3Clipboard.java:29)
+		com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput.<init>(WndTextInput.java:165)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton$1.<init>(ItemJournalButton.java:102)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.addNote(ItemJournalButton.java:102)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.customNote(ItemJournalButton.java:87)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.onClick(ItemJournalButton.java:53)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+		java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+		java.base/java.lang.reflect.Method.invoke(Method.java:569)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.press(AutoPlay.java:2096)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.window(Fuzz.java:292)
+		com.shatteredpixel.shatteredpixeldungeon.Mix.window(Mix.java:132)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.fuzz(Fuzz.java:181)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.tick(Fuzz.java:156)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:175)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.main(Fuzz.java:63)
+[LWJGL] GLFW_FORMAT_UNAVAILABLE error
+	Description : X11: Failed to convert selection to string
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwGetClipboardString(GLFW.java:4763)
+		org.lwjgl.glfw.GLFW.glfwGetClipboardString(GLFW.java:4790)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.getContents(Lwjgl3Clipboard.java:35)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.hasContents(Lwjgl3Clipboard.java:29)
+		com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput.<init>(WndTextInput.java:165)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton$1.<init>(ItemJournalButton.java:102)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.addNote(ItemJournalButton.java:102)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.customNote(ItemJournalButton.java:87)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.onClick(ItemJournalButton.java:53)
+		com.shatteredpixel.shatteredpixeldungeon.ui.Button$1.onClick(Button.java:75)
+		com.watabou.noosa.PointerArea.onSignal(PointerArea.java:82)
+		com.watabou.noosa.PointerArea.onSignal(PointerArea.java:27)
+		com.watabou.utils.Signal.dispatch(Signal.java:75)
+		com.watabou.input.PointerEvent.processPointerEvents(PointerEvent.java:173)
+		com.watabou.input.InputHandler.processAllEvents(InputHandler.java:66)
+		com.watabou.noosa.Game.update(Game.java:281)
+		com.watabou.noosa.Game.step(Game.java:246)
+		com.watabou.noosa.Game.render(Game.java:174)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:172)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.main(Fuzz.java:63)
+[LWJGL] GLFW_FORMAT_UNAVAILABLE error
+	Description : X11: Failed to convert selection to string
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwGetClipboardString(GLFW.java:4763)
+		org.lwjgl.glfw.GLFW.glfwGetClipboardString(GLFW.java:4790)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.getContents(Lwjgl3Clipboard.java:35)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.hasContents(Lwjgl3Clipboard.java:29)
+		com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput.<init>(WndTextInput.java:165)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton$1.<init>(ItemJournalButton.java:102)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.addNote(ItemJournalButton.java:102)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.customNote(ItemJournalButton.java:87)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.onClick(ItemJournalButton.java:53)
+		com.shatteredpixel.shatteredpixeldungeon.ui.Button$1.onClick(Button.java:75)
+		com.watabou.noosa.PointerArea.onSignal(PointerArea.java:82)
+		com.watabou.noosa.PointerArea.onSignal(PointerArea.java:27)
+		com.watabou.utils.Signal.dispatch(Signal.java:75)
+		com.watabou.input.PointerEvent.processPointerEvents(PointerEvent.java:173)
+		com.watabou.input.InputHandler.processAllEvents(InputHandler.java:66)
+		com.watabou.noosa.Game.update(Game.java:281)
+		com.watabou.noosa.Game.step(Game.java:246)
+		com.watabou.noosa.Game.render(Game.java:174)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:172)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.main(Fuzz.java:63)
+[LWJGL] GLFW_FORMAT_UNAVAILABLE error
+	Description : X11: Failed to convert selection to string
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwGetClipboardString(GLFW.java:4763)
+		org.lwjgl.glfw.GLFW.glfwGetClipboardString(GLFW.java:4790)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.getContents(Lwjgl3Clipboard.java:35)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.hasContents(Lwjgl3Clipboard.java:29)
+		com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput.<init>(WndTextInput.java:165)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton$1.<init>(ItemJournalButton.java:102)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.addNote(ItemJournalButton.java:102)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.customNote(ItemJournalButton.java:87)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.onClick(ItemJournalButton.java:53)
+		com.shatteredpixel.shatteredpixeldungeon.ui.Button$1.onClick(Button.java:75)
+		com.watabou.noosa.PointerArea.onSignal(PointerArea.java:82)
+		com.watabou.noosa.PointerArea.onSignal(PointerArea.java:27)
+		com.watabou.utils.Signal.dispatch(Signal.java:75)
+		com.watabou.input.PointerEvent.processPointerEvents(PointerEvent.java:173)
+		com.watabou.input.InputHandler.processAllEvents(InputHandler.java:66)
+		com.watabou.noosa.Game.update(Game.java:281)
+		com.watabou.noosa.Game.step(Game.java:246)
+		com.watabou.noosa.Game.render(Game.java:174)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:172)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.main(Fuzz.java:63)
+[LWJGL] GLFW_FORMAT_UNAVAILABLE error
+	Description : X11: Failed to convert selection to string
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwGetClipboardString(GLFW.java:4763)
+		org.lwjgl.glfw.GLFW.glfwGetClipboardString(GLFW.java:4790)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.getContents(Lwjgl3Clipboard.java:35)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.hasContents(Lwjgl3Clipboard.java:29)
+		com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput.<init>(WndTextInput.java:165)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton$1.<init>(ItemJournalButton.java:102)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.addNote(ItemJournalButton.java:102)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.customNote(ItemJournalButton.java:87)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.onClick(ItemJournalButton.java:53)
+		com.shatteredpixel.shatteredpixeldungeon.ui.Button$1.onClick(Button.java:75)
+		com.watabou.noosa.PointerArea.onSignal(PointerArea.java:82)
+		com.watabou.noosa.PointerArea.onSignal(PointerArea.java:27)
+		com.watabou.utils.Signal.dispatch(Signal.java:75)
+		com.watabou.input.PointerEvent.processPointerEvents(PointerEvent.java:173)
+		com.watabou.input.InputHandler.processAllEvents(InputHandler.java:66)
+		com.watabou.noosa.Game.update(Game.java:281)
+		com.watabou.noosa.Game.step(Game.java:246)
+		com.watabou.noosa.Game.render(Game.java:174)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:172)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.main(Fuzz.java:63)
+[LWJGL] GLFW_FORMAT_UNAVAILABLE error
+	Description : X11: Failed to convert selection to string
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwGetClipboardString(GLFW.java:4763)
+		org.lwjgl.glfw.GLFW.glfwGetClipboardString(GLFW.java:4790)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.getContents(Lwjgl3Clipboard.java:35)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.hasContents(Lwjgl3Clipboard.java:29)
+		com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput.<init>(WndTextInput.java:165)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton$1.<init>(ItemJournalButton.java:102)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.addNote(ItemJournalButton.java:102)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.customNote(ItemJournalButton.java:87)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.onClick(ItemJournalButton.java:53)
+		com.shatteredpixel.shatteredpixeldungeon.ui.Button$1.onClick(Button.java:75)
+		com.watabou.noosa.PointerArea.onSignal(PointerArea.java:82)
+		com.watabou.noosa.PointerArea.onSignal(PointerArea.java:27)
+		com.watabou.utils.Signal.dispatch(Signal.java:75)
+		com.watabou.input.PointerEvent.processPointerEvents(PointerEvent.java:173)
+		com.watabou.input.InputHandler.processAllEvents(InputHandler.java:66)
+		com.watabou.noosa.Game.update(Game.java:281)
+		com.watabou.noosa.Game.step(Game.java:246)
+		com.watabou.noosa.Game.render(Game.java:174)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:172)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.main(Fuzz.java:63)
+[LWJGL] GLFW_FORMAT_UNAVAILABLE error
+	Description : X11: Failed to convert selection to string
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwGetClipboardString(GLFW.java:4763)
+		org.lwjgl.glfw.GLFW.glfwGetClipboardString(GLFW.java:4790)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.getContents(Lwjgl3Clipboard.java:35)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.hasContents(Lwjgl3Clipboard.java:29)
+		com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput.<init>(WndTextInput.java:165)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton$1.<init>(ItemJournalButton.java:102)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.addNote(ItemJournalButton.java:102)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.customNote(ItemJournalButton.java:87)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.onClick(ItemJournalButton.java:53)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+		java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+		java.base/java.lang.reflect.Method.invoke(Method.java:569)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.press(AutoPlay.java:2096)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.window(Fuzz.java:292)
+		com.shatteredpixel.shatteredpixeldungeon.Mix.window(Mix.java:132)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.fuzz(Fuzz.java:181)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.tick(Fuzz.java:156)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:175)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.main(Fuzz.java:63)
+[GAME] @@ 배지 해금: 초보 보물 사냥꾼 (한 판에 250골드 획득)
+[LWJGL] GLFW_FORMAT_UNAVAILABLE error
+	Description : X11: Failed to convert selection to string
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwGetClipboardString(GLFW.java:4763)
+		org.lwjgl.glfw.GLFW.glfwGetClipboardString(GLFW.java:4790)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.getContents(Lwjgl3Clipboard.java:35)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.hasContents(Lwjgl3Clipboard.java:29)
+		com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput.<init>(WndTextInput.java:165)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton$1.<init>(ItemJournalButton.java:102)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.addNote(ItemJournalButton.java:102)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.customNote(ItemJournalButton.java:87)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.onClick(ItemJournalButton.java:53)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+		java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+		java.base/java.lang.reflect.Method.invoke(Method.java:569)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.press(AutoPlay.java:2096)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.window(Fuzz.java:292)
+		com.shatteredpixel.shatteredpixeldungeon.Mix.window(Mix.java:132)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.fuzz(Fuzz.java:181)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.tick(Fuzz.java:156)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:175)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.main(Fuzz.java:63)
+[LWJGL] GLFW_FORMAT_UNAVAILABLE error
+	Description : X11: Failed to convert selection to string
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwGetClipboardString(GLFW.java:4763)
+		org.lwjgl.glfw.GLFW.glfwGetClipboardString(GLFW.java:4790)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.getContents(Lwjgl3Clipboard.java:35)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.hasContents(Lwjgl3Clipboard.java:29)
+		com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput.<init>(WndTextInput.java:165)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton$1.<init>(ItemJournalButton.java:102)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.addNote(ItemJournalButton.java:102)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.customNote(ItemJournalButton.java:87)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.onClick(ItemJournalButton.java:53)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+		java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+		java.base/java.lang.reflect.Method.invoke(Method.java:569)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.press(AutoPlay.java:2096)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.window(Fuzz.java:292)
+		com.shatteredpixel.shatteredpixeldungeon.Mix.window(Mix.java:132)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.fuzz(Fuzz.java:181)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.tick(Fuzz.java:156)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:175)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.main(Fuzz.java:63)
+[LWJGL] GLFW_FORMAT_UNAVAILABLE error
+	Description : X11: Failed to convert selection to string
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwGetClipboardString(GLFW.java:4763)
+		org.lwjgl.glfw.GLFW.glfwGetClipboardString(GLFW.java:4790)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.getContents(Lwjgl3Clipboard.java:35)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.hasContents(Lwjgl3Clipboard.java:29)
+		com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput.<init>(WndTextInput.java:165)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton$1.<init>(ItemJournalButton.java:102)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.addNote(ItemJournalButton.java:102)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.customNote(ItemJournalButton.java:87)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.onClick(ItemJournalButton.java:53)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+		java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+		java.base/java.lang.reflect.Method.invoke(Method.java:569)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.press(AutoPlay.java:2096)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.window(Fuzz.java:292)
+		com.shatteredpixel.shatteredpixeldungeon.Mix.window(Mix.java:132)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.fuzz(Fuzz.java:181)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.tick(Fuzz.java:156)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:175)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.main(Fuzz.java:63)
+[GAME] 과일가게 주인: "몇 개 담아 줄까요?"
+[GAME] ++ [영수증] 포도 1개 - 84코인 결제 완료
+[GAME] 과일가게 주인: "고마워요, 또 와요!"
+[GAME] 바리스타: "오늘 케이크 정말 잘 나왔어요."
+[GAME] ++ [영수증] 컵 커피 1개 - 63코인 결제 완료
+[GAME] 바리스타: "주문하신 것 나왔습니다! 맛있게 드세요."
+[GAME] 떡볶이 노점 아주머니: "어묵은 하나 사면 하나 더 줘요."
+[GAME] 철물점 사장: "그거 튼튼해요. 제가 써 봤거든요."
+[GAME] 철물점 사장: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 철물점 사장: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 철물점 사장: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 철물점 사장: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 철물점 사장: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 꼬치 노점 청년: "소떡소떡 하나 어때요?"
+[GAME] ++ [영수증] 삼겹 대파꼬치 3개 - 252코인 결제 완료
+[GAME] 꼬치 노점 청년: "꼬치는 조심히 버려 주세요!"
+[GAME] 떡볶이 노점 아주머니: "어묵은 하나 사면 하나 더 줘요."
+[GAME] ++ [영수증] 오징어튀김 3개 - 216코인 결제 완료
+[GAME] 떡볶이 노점 아주머니: "식기 전에 먹어요. 떡은 사람을 기다려 주질 않아."
+[GAME] 떡볶이 노점 아주머니: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] ++ [영수증] 라볶이 2개 - 216코인 결제 완료
+[GAME] 떡볶이 노점 아주머니: "국물 흘리지 말고!"
+[GAME] 떡볶이 노점 아주머니: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 코인을 던지고 눈을 감았다. 왠지 마음이 가벼워졌다.
+[GAME] 밀키트 가게 점원: "냉장고 문은 꼭 닫아 주세요!"
+[GAME] 떡볶이 노점 아주머니: "떡볶이 1인분이면 충분하겠네."
+[GAME] 떡볶이 노점 아주머니: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] ++ [영수증] 김말이 튀김 1개 - 54코인 결제 완료
+[GAME] 떡볶이 노점 아주머니: "국물 흘리지 말고!"
+[GAME] ++ [영수증] 떡볶이 5개 - 360코인 결제 완료
+[GAME] 떡볶이 노점 아주머니: "국물 흘리지 말고!"
+[GAME] 떡볶이 노점 아주머니: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] ++ [영수증] 어묵꼬치 2개 - 36코인 결제 완료
+[GAME] 떡볶이 노점 아주머니: "식기 전에 먹어요. 떡은 사람을 기다려 주질 않아."
+[GAME] 떡볶이 노점 아주머니: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 떡볶이 노점 아주머니: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 붕어빵 노점 아저씨: "계란빵도 방금 구웠어요."
+[GAME] ++ [영수증] 붕어빵 1개 - 48코인 결제 완료
+[GAME] 붕어빵 노점 아저씨: "맛있게 드세요! 꼬리는 제일 바삭할 때 드시고요."
+[GAME] ++ [영수증] 호두과자 1개 - 60코인 결제 완료
+[GAME] 붕어빵 노점 아저씨: "감사합니다! 봉투는 열어 두세요. 닫으면 눅눅해져요."
+[GAME] ++ [영수증] 호떡 2개 - 120코인 결제 완료
+[GAME] 붕어빵 노점 아저씨: "봉투 하나 더 드릴까요?"
+[GAME] 매점 직원: "뭐 드릴까요? 큰 걸로 드릴까요, 아주 큰 걸로 드릴까요?"
+[GAME] 밀키트 가게 점원: "어떤 요리를 해 보시겠어요?"
+[GAME] 약사: "반창고는 오른쪽, 해독제는 그 아래 칸이에요."
+[GAME] ++ [영수증] 진통제 1개 - 120코인 결제 완료
+[GAME] 약사: "하루 세 번이 아니라, 필요할 때 한 번이에요."
+[GAME] 약사: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] ++ [영수증] 멀미약 1개 - 72코인 결제 완료
+[GAME] 약사: "빨리 나으세요. 다시 안 오시는 게 제일 좋은 거예요."
+[GAME] ++ [영수증] 멀미약 2개 - 144코인 결제 완료
+[GAME] 약사: "하루 세 번이 아니라, 필요할 때 한 번이에요."
+[GAME] 약사: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 약사: "반창고는 오른쪽, 해독제는 그 아래 칸이에요."
+[GAME] ++ [영수증] 멀미약 1개 - 72코인 결제 완료
+[GAME] 약사: "부작용 있으면 바로 다시 오세요."
+[GAME] 약사: "반창고는 오른쪽, 해독제는 그 아래 칸이에요."
+[GAME] 약사: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 약사: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 편의점 점원: "음료는 냉장고에서 고르시면 돼요!"
+[GAME] ++ [영수증] 사이다 1개 - 60코인 결제 완료
+[GAME] 편의점 점원: "감사합니다! 뜨거운 물은 저쪽에서 받으시면 돼요."
+[GAME] 바리스타: "천천히 골라 주세요. 주문은 제가 받을게요."
+[GAME] ++ [영수증] 버블티 4개 - 360코인 결제 완료
+[GAME] 바리스타: "감사합니다! 컵은 다 드시고 분리수거해 주세요."
+[GAME] 바리스타: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 바리스타: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] ++ [영수증] 딸기 파르페 1개 - 150코인 결제 완료
+[GAME] 바리스타: "감사합니다! 컵은 다 드시고 분리수거해 주세요."
+[GAME] ++ [영수증] 마카롱 4개 - 240코인 결제 완료
+[GAME] 바리스타: "감사합니다! 컵은 다 드시고 분리수거해 주세요."
+[GAME] 바리스타: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 군고구마 노점 할아버지: "뭐 줄까? 속이 제일 노란 놈으로 골라 줄게."
+[GAME] 코인을 던지자 퐁당 소리가 났다. 다음 층에서는 좋은 일이 있기를!
+[GAME] 옷가게 점원: "한번 대 보세요. 정말 잘 어울리세요!"
+[GAME] 코인이 물속에서 반짝이며 가라앉았다. 무사히 돌아가게 해 주세요.
+[GAME] 철물점 사장: "필요한 거 있으면 말해요. 웬만한 건 다 있어요."
+[GAME] 철물점 사장: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 철물점 사장: "필요한 거 있으면 말해요. 웬만한 건 다 있어요."
+[GAME] 철물점 사장: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] @@ 던전의 10층으로 돌아왔다.
+AP 도시 물건 632
+[GAME] 옷가게 점원: "한번 대 보세요. 정말 잘 어울리세요!"
+[GAME] 옷가게 점원: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 옷가게 점원: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 붕어빵 노점 아저씨: "계란빵도 방금 구웠어요."
+[GAME] 밀키트 가게 점원: "그건 혼자 드시기에 딱 좋은 양이에요."
+[GAME] ++ [영수증] 부대찌개 밀키트 1개 - 252코인 결제 완료
+[GAME] 밀키트 가게 점원: "감사합니다! 불 조심하시고요!"
+[GAME] 밀키트 가게 점원: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] ++ [영수증] 갈비찜 밀키트 1개 - 288코인 결제 완료
+[GAME] 밀키트 가게 점원: "감사합니다! 불 조심하시고요!"
+[GAME] 약사: "용법과 용량을 꼭 지켜 주세요."
+[GAME] 붕어빵 노점 아저씨: "계란빵도 방금 구웠어요."
+[GAME] ++ [영수증] 국화빵 2개 - 108코인 결제 완료
+[GAME] 붕어빵 노점 아저씨: "봉투 하나 더 드릴까요?"
+[GAME] ++ [영수증] 국화빵 1개 - 54코인 결제 완료
+[GAME] 붕어빵 노점 아저씨: "봉투 하나 더 드릴까요?"
+[GAME] ++ [영수증] 땅콩빵 1개 - 60코인 결제 완료
+[GAME] 붕어빵 노점 아저씨: "봉투 하나 더 드릴까요?"
+[GAME] ++ [영수증] 호두과자 1개 - 60코인 결제 완료
+[GAME] 붕어빵 노점 아저씨: "맛있게 드세요! 꼬리는 제일 바삭할 때 드시고요."
+[GAME] ++ [영수증] 국화빵 2개 - 108코인 결제 완료
+[GAME] 붕어빵 노점 아저씨: "감사합니다! 봉투는 열어 두세요. 닫으면 눅눅해져요."
+[GAME] 철물점 사장: "공구는 안전하게 쓰셔야 해요."
+[GAME] 과일가게 주인: "살살 만져요, 멍들어요!"
+[GAME] 꼬치 노점 청년: "뭐로 드릴까요?"
+[GAME] 치킨집 사장: "냄새 좋죠? 구경만 하고 나가신 분은 아직 없어요."
+[GAME] ++ [영수증] 치즈볼 5개 - 420코인 결제 완료
+[GAME] 치킨집 사장: "감사합니다! 뜨거우니까 조심하세요!"
+[GAME] 코인을 던지자 퐁당 소리가 났다. 다음 층에서는 좋은 일이 있기를!
+[GAME] 코인을 던지고 눈을 감았다. 왠지 마음이 가벼워졌다.
+[GAME] 서점 주인: "편하게 보셔도 돼요. 비닐은 뜯지 마시고요."
+[GAME] 매표소 직원: "좌석은 자유석이에요."
+[GAME] ++ [영수증] 영화 관람권 2개 - 360코인 결제 완료
+[GAME] 매표소 직원: "관람권 여기 있습니다. 하마터면 결말을 말씀드릴 뻔했네요."
+[GAME] 붕어빵 노점 아저씨: "붕어빵은 세 마리부터 제맛이에요. 몇 마리 드릴까요?"
+[GAME] 꼬치 노점 청년: "뭐로 드릴까요?"
+[GAME] ++ [영수증] 떡꼬치 1개 - 54코인 결제 완료
+[GAME] 꼬치 노점 청년: "또 오세요! 숯불은 늘 피워 둘게요."
+[GAME] ++ [영수증] 토마토 베이컨 꼬치 2개 - 132코인 결제 완료
+[GAME] 꼬치 노점 청년: "맛있게 드세요! 입가에 묻히고 먹는 게 정석이에요."
+[GAME] ++ [영수증] 양꼬치 1개 - 90코인 결제 완료
+[GAME] 꼬치 노점 청년: "꼬치는 조심히 버려 주세요!"
+[GAME] 꼬치 노점 청년: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 매점 직원: "뭐 드릴까요? 큰 걸로 드릴까요, 아주 큰 걸로 드릴까요?"
+[GAME] ++ [영수증] 캐러멜 팝콘 2개 - 240코인 결제 완료
+[GAME] 매점 직원: "뜨거우니까 조심하세요."
+[GAME] 편의점 점원: "찾으시는 거 있으세요?"
+[GAME] ++ [영수증] 방진 마스크 1개 - 96코인 결제 완료
+[GAME] 편의점 점원: "감사합니다! 뜨거운 물은 저쪽에서 받으시면 돼요."
+[GAME] ++ [영수증] 치즈 핫도그 1개 - 96코인 결제 완료
+[GAME] 편의점 점원: "감사합니다! 영수증은 버려 드릴까요?"
+[GAME] 코인이 물속에서 반짝이며 가라앉았다. 무사히 돌아가게 해 주세요.
+[GAME] 밀키트 가게 점원: "그건 혼자 드시기에 딱 좋은 양이에요."
+[GAME] 밀키트 가게 점원: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 편의점 점원: "찾으시는 거 있으세요?"
+[GAME] ++ [영수증] 소고기 육포 2개 - 204코인 결제 완료
+[GAME] 편의점 점원: "감사합니다. 조심히 가세요. …정말로요. 요즘 바깥이 좀 이상하잖아요."
+[GAME] ++ [영수증] 단팥빵 2개 - 132코인 결제 완료
+[GAME] 편의점 점원: "감사합니다! 뜨거운 물은 저쪽에서 받으시면 돼요."
+[GAME] 바리스타: "오늘 케이크 정말 잘 나왔어요."
+[GAME] ++ [영수증] 카페라떼 1개 - 90코인 결제 완료
+[GAME] 바리스타: "천천히 드세요. 식으면 식은 대로 맛있어요."
+[GAME] 사탕가게 주인: "다 맛있어서 고르기 힘드시죠?"
+[GAME] 사탕가게 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] ++ [영수증] 캐러멜 1개 - 60코인 결제 완료
+[GAME] 사탕가게 주인: "감사합니다! 양치는 꼭 하세요!"
+[GAME] ++ [영수증] 과일 탕후루 1개 - 78코인 결제 완료
+[GAME] 사탕가게 주인: "맛있게 드세요! 또 놀러 오세요!"
+[GAME] ++ [영수증] 과일 탕후루 1개 - 78코인 결제 완료
+[GAME] 사탕가게 주인: "맛있게 드세요! 또 놀러 오세요!"
+[GAME] ++ [영수증] 캐러멜 4개 - 240코인 결제 완료
+[GAME] 사탕가게 주인: "맛있게 드세요! 또 놀러 오세요!"
+[GAME] 매점 직원: "뭐 드릴까요? 큰 걸로 드릴까요, 아주 큰 걸로 드릴까요?"
+[GAME] ++ [영수증] 버터구이 오징어 1개 - 102코인 결제 완료
+[GAME] 매점 직원: "뜨거우니까 조심하세요."
+[GAME] 매점 직원: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 사탕가게 주인: "골라 담으셔도 돼요!"
+[GAME] ++ [영수증] 별사탕 1개 - 60코인 결제 완료
+[GAME] 사탕가게 주인: "감사합니다! 양치는 꼭 하세요!"
+[GAME] 서점 주인: "편하게 보셔도 돼요. 비닐은 뜯지 마시고요."
+[GAME] 서점 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 옷가게 점원: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 코인이 다른 동전들 사이에 내려앉았다. 다들 무슨 소원을 빌었을까?
+[GAME] 코인을 던지자 퐁당 소리가 났다. 다음 층에서는 좋은 일이 있기를!
+[GAME] 떡볶이 노점 아주머니: "떡볶이 1인분이면 충분하겠네."
+[GAME] 떡볶이 노점 아주머니: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 떡볶이 노점 아주머니: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 떡볶이 노점 아주머니: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 치킨집 사장: "냄새 좋죠? 구경만 하고 나가신 분은 아직 없어요."
+[GAME] 군고구마 노점 할아버지: "뭐 줄까? 속이 제일 노란 놈으로 골라 줄게."
+[GAME] ++ [영수증] 구운 쥐포 4개 - 216코인 결제 완료
+[GAME] 군고구마 노점 할아버지: "뜨거우니 호호 불어 먹어."
+[GAME] 꼬치 노점 청년: "뭐로 드릴까요?"
+[GAME] ++ [영수증] 새우꼬치 1개 - 84코인 결제 완료
+[GAME] 꼬치 노점 청년: "꼬치는 조심히 버려 주세요!"
+[GAME] ++ [영수증] 떡꼬치 5개 - 270코인 결제 완료
+[GAME] 꼬치 노점 청년: "꼬치는 조심히 버려 주세요!"
+[GAME] 옷가게 점원: "사이즈는 다 하나씩만 남았어요."
+[GAME] 밀키트 가게 점원: "어떤 요리를 해 보시겠어요?"
+[GAME] ++ [영수증] 크림 파스타 밀키트 2개 - 480코인 결제 완료
+[GAME] 밀키트 가게 점원: "감사합니다! 조리법은 뒷면에 있어요!"
+[GAME] 밀키트 가게 점원: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] ++ [영수증] 마라탕 밀키트 1개 - 252코인 결제 완료
+[GAME] 밀키트 가게 점원: "감사합니다! 조리법은 뒷면에 있어요!"
+[GAME] 밀키트 가게 점원: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 사탕가게 주인: "다 맛있어서 고르기 힘드시죠?"
+[GAME] 편의점 점원: "그 진열대는 오늘 아침에 채워 놨어요. 맨 뒤에 있는 게 제일 신선해요. 비밀이에요."
+[GAME] 바리스타: "키오스크가 어려우시면 말씀하세요!"
+[GAME] ++ [영수증] 크루아상 2개 - 168코인 결제 완료
+[GAME] 바리스타: "감사합니다! 컵은 다 드시고 분리수거해 주세요."
+[GAME] 매표소 직원: "오늘 영화 다 재밌어요."
+[GAME] 철물점 사장: "공구는 안전하게 쓰셔야 해요."
+[GAME] 군고구마 노점 할아버지: "군밤은 봉투째 가져가."
+[GAME] 코인을 던지고 눈을 감았다. 왠지 마음이 가벼워졌다.
+[GAME] ++ [환전] 1646골드 → 1646코인
+[GAME] 금은방 주인: "감사합니다. 금화는 금고에 잘 모셔 두겠습니다."
+[GAME] 붕어빵 노점 아저씨: "호떡은 종이컵에 담아 드릴게요."
+[GAME] 편의점 점원: "그 진열대는 오늘 아침에 채워 놨어요. 맨 뒤에 있는 게 제일 신선해요. 비밀이에요."
+[GAME] 사탕가게 주인: "다 맛있어서 고르기 힘드시죠?"
+[GAME] 밀키트 가게 점원: "그건 혼자 드시기에 딱 좋은 양이에요."
+[GAME] 밀키트 가게 점원: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 밀키트 가게 점원: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 밀키트 가게 점원: "냉장고 문은 꼭 닫아 주세요!"
+[GAME] 밀키트 가게 점원: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 밀키트 가게 점원: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 밀키트 가게 점원: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] ++ [영수증] 감바스 밀키트 1개 - 240코인 결제 완료
+[GAME] 밀키트 가게 점원: "감사합니다! 조리법은 뒷면에 있어요!"
+[GAME] 밀키트 가게 점원: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 밀키트 가게 점원: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] ++ [영수증] 비빔밥 밀키트 1개 - 240코인 결제 완료
+[GAME] 밀키트 가게 점원: "감사합니다! 조리법은 뒷면에 있어요!"
+[GAME] 패스트푸드점 직원: "키오스크가 어려우시면 저한테 말씀하세요!"
+[GAME] 옷가게 점원: "한번 대 보세요. 정말 잘 어울리세요!"
+[GAME] 옷가게 점원: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 철물점 사장: "공구는 안전하게 쓰셔야 해요."
+[GAME] 철물점 사장: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 철물점 사장: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 서점 주인: "그 책 요즘 잘 나가요."
+[GAME] 서점 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 밀키트 가게 점원: "어떤 요리를 해 보시겠어요?"
+[GAME] 밀키트 가게 점원: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 밀키트 가게 점원: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 밀키트 가게 점원: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 밀키트 가게 점원: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 사탕가게 주인: "다 맛있어서 고르기 힘드시죠?"
+[GAME] ++ [영수증] 마시멜로 1개 - 54코인 결제 완료
+[GAME] 사탕가게 주인: "맛있게 드세요! 또 놀러 오세요!"
+[GAME] ++ [영수증] 박하사탕 1개 - 72코인 결제 완료
+[GAME] 사탕가게 주인: "감사합니다! 하나 더 넣었어요. 사장님한테는 비밀이에요!"
+[GAME] 서점 주인: "찾는 책 있으시면 불러 주세요."
+[GAME] 서점 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] ++ [영수증] 백과사전 2개 - 300코인 결제 완료
+[GAME] 서점 주인: "다 읽으시면 감상 들려주세요."
+[GAME] 서점 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 서점 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] ++ [영수증] 만화책 3개 - 270코인 결제 완료
+[GAME] 서점 주인: "다 읽으시면 감상 들려주세요."
+[GAME] 떡볶이 노점 아주머니: "어묵은 하나 사면 하나 더 줘요."
+[GAME] ++ [영수증] 어묵꼬치 4개 - 72코인 결제 완료
+[GAME] 떡볶이 노점 아주머니: "식기 전에 먹어요. 떡은 사람을 기다려 주질 않아."
+[GAME] 떡볶이 노점 아주머니: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+AP 기술 한 바퀴 WARRIOR false BERSERKER 632
+AP 판 2 WARRIOR 도전 16
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 베테랑 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 마스터 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 최고의 탐험가
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 당신의 방어구가 변화함에 따라, 왕관은 밝게 빛나다가 산산조각나 버렸다!
+[GAME] @@ 배지 해금: 베테랑 인챈터 (강화 수치 9레벨 이상 도달)
+[GAME] @@ 던전의 4층으로 돌아왔다.
+[GAME] @@ 당신은 유리와 돌로 이루어진 밝고 시끄러운 도시 한가운데에서 정신을 차렸다. 아무래도 이곳이 현대 세계인 것 같다. 길 건너편에 있는 _금은방_에서 금화를 이 세계의 돈으로 교환할 수 있을 것 같다.
+[GAME] ++ 현대 세계에서만 사용할 수 있는 코인 1500개를 받았다!
+[GAME] @@ 던전의 10층으로 돌아왔다.
+AP 도시 물건 632
+[GAME] 코인을 던지자 퐁당 소리가 났다. 다음 층에서는 좋은 일이 있기를!
+[GAME] 사탕가게 주인: "그 병은 제가 매일 닦아요!"
+[GAME] ++ 자판기에서 보리차을(를) 꺼냈다.
+[GAME] 서점 주인: "편하게 보셔도 돼요. 비닐은 뜯지 마시고요."
+[GAME] ++ [영수증] 도시 지도 2개 - 300코인 결제 완료
+[GAME] 서점 주인: "…좋은 선택이에요."
+[GAME] ++ [영수증] 백과사전 1개 - 150코인 결제 완료
+[GAME] 서점 주인: "책갈피 하나 넣어 드릴게요."
+[GAME] 서점 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 서점 주인: "찾는 책 있으시면 불러 주세요."
+[GAME] 떡볶이 노점 아주머니: "어묵은 하나 사면 하나 더 줘요."
+[GAME] 군고구마 노점 할아버지: "군밤은 봉투째 가져가."
+[GAME] ++ [영수증] 가래떡 구이 1개 - 54코인 결제 완료
+[GAME] 군고구마 노점 할아버지: "고마워요, 또 와."
+[GAME] ++ [영수증] 군고구마 1개 - 72코인 결제 완료
+[GAME] 군고구마 노점 할아버지: "감기 조심해!"
+[GAME] ++ [영수증] 군고구마 1개 - 72코인 결제 완료
+[GAME] 군고구마 노점 할아버지: "뜨거우니 호호 불어 먹어."
+[GAME] 바리스타: "오늘 케이크 정말 잘 나왔어요."
+[GAME] 치킨집 사장: "냄새 좋죠? 구경만 하고 나가신 분은 아직 없어요."
+[GAME] ++ 자판기에서 이온음료을(를) 꺼냈다.
+[LWJGL] GLFW_FORMAT_UNAVAILABLE error
+	Description : X11: Failed to convert selection to string
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwGetClipboardString(GLFW.java:4763)
+		org.lwjgl.glfw.GLFW.glfwGetClipboardString(GLFW.java:4790)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.getContents(Lwjgl3Clipboard.java:35)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.hasContents(Lwjgl3Clipboard.java:29)
+		com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput.<init>(WndTextInput.java:165)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton$1.<init>(ItemJournalButton.java:102)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.addNote(ItemJournalButton.java:102)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.customNote(ItemJournalButton.java:87)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.onClick(ItemJournalButton.java:53)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+		java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+		java.base/java.lang.reflect.Method.invoke(Method.java:569)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.press(AutoPlay.java:2096)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.window(Fuzz.java:292)
+		com.shatteredpixel.shatteredpixeldungeon.Mix.window(Mix.java:132)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.fuzz(Fuzz.java:181)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.tick(Fuzz.java:156)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:175)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.main(Fuzz.java:63)
+[GAME] 매점 직원: "콤보로 드릴까요?"
+[GAME] ++ [영수증] 과일 탕후루 3개 - 234코인 결제 완료
+[GAME] 사탕가게 주인: "감사합니다! 양치는 꼭 하세요!"
+[GAME] 편의점 점원: "음료는 냉장고에서 고르시면 돼요!"
+[GAME] ++ [영수증] 컵어묵 1개 - 78코인 결제 완료
+[GAME] 편의점 점원: "감사합니다! 영수증은 버려 드릴까요?"
+[GAME] ++ [영수증] 김밥 1개 - 90코인 결제 완료
+[GAME] 편의점 점원: "감사합니다. 조심히 가세요. …정말로요. 요즘 바깥이 좀 이상하잖아요."
+[GAME] 꼬치 노점 청년: "닭꼬치 지금 딱 맛있게 익었어요."
+[GAME] ++ [영수증] 떡꼬치 5개 - 270코인 결제 완료
+[GAME] 꼬치 노점 청년: "꼬치는 조심히 버려 주세요!"
+[GAME] ++ [영수증] 삼겹 대파꼬치 5개 - 420코인 결제 완료
+[GAME] 꼬치 노점 청년: "또 오세요! 숯불은 늘 피워 둘게요."
+[GAME] 꼬치 노점 청년: "닭꼬치 지금 딱 맛있게 익었어요."
+[GAME] ++ [영수증] 새우꼬치 4개 - 336코인 결제 완료
+[GAME] 꼬치 노점 청년: "맛있게 드세요! 입가에 묻히고 먹는 게 정석이에요."
+[GAME] 꼬치 노점 청년: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] ++ [영수증] 토마토 베이컨 꼬치 1개 - 66코인 결제 완료
+[GAME] 꼬치 노점 청년: "또 오세요! 숯불은 늘 피워 둘게요."
+[GAME] 서점 주인: "그 책 요즘 잘 나가요."
+[GAME] 서점 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 패스트푸드점 직원: "주문은 계산대에서 도와드릴게요!"
+[GAME] ++ [영수증] 오렌지 주스 2개 - 144코인 결제 완료
+[GAME] 패스트푸드점 직원: "주문하신 메뉴 나왔습니다! 이번엔 3초 걸렸어요!"
+[GAME] 패스트푸드점 직원: "감자튀김 지금 막 나왔어요!"
+[GAME] 코인이 물속에서 반짝이며 가라앉았다. 무사히 돌아가게 해 주세요.
+[GAME] 코인이 물속에서 반짝이며 가라앉았다. 무사히 돌아가게 해 주세요.
+[GAME] 밀키트 가게 점원: "그건 혼자 드시기에 딱 좋은 양이에요."
+[GAME] ++ [영수증] 해물파전 밀키트 1개 - 240코인 결제 완료
+[GAME] 밀키트 가게 점원: "감사합니다! 조리법은 뒷면에 있어요!"
+[GAME] ++ [영수증] 밀푀유나베 밀키트 2개 - 504코인 결제 완료
+[GAME] 밀키트 가게 점원: "감사합니다! 조리법은 뒷면에 있어요!"
+[GAME] ++ [영수증] 해물파전 밀키트 1개 - 240코인 결제 완료
+[GAME] 밀키트 가게 점원: "감사합니다! 조리법은 뒷면에 있어요!"
+[GAME] 편의점 점원: "찾으시는 거 있으세요?"
+[GAME] 매표소 직원: "오늘 영화 다 재밌어요."
+[GAME] 꼬치 노점 청년: "닭꼬치 지금 딱 맛있게 익었어요."
+[GAME] 꼬치 노점 청년: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 서점 주인: "편하게 보셔도 돼요. 비닐은 뜯지 마시고요."
+[GAME] 붕어빵 노점 아저씨: "붕어빵은 세 마리부터 제맛이에요. 몇 마리 드릴까요?"
+[GAME] ++ [영수증] 호떡 4개 - 240코인 결제 완료
+[GAME] 붕어빵 노점 아저씨: "맛있게 드세요! 꼬리는 제일 바삭할 때 드시고요."
+[GAME] ++ [영수증] 국화빵 1개 - 54코인 결제 완료
+[GAME] 붕어빵 노점 아저씨: "맛있게 드세요! 꼬리는 제일 바삭할 때 드시고요."
+[GAME] ++ [영수증] 땅콩빵 3개 - 180코인 결제 완료
+[GAME] 붕어빵 노점 아저씨: "감사합니다! 봉투는 열어 두세요. 닫으면 눅눅해져요."
+[GAME] ++ [영수증] 씨앗호떡 3개 - 252코인 결제 완료
+[GAME] 붕어빵 노점 아저씨: "봉투 하나 더 드릴까요?"
+[GAME] ++ [영수증] 계란빵 1개 - 60코인 결제 완료
+[GAME] 붕어빵 노점 아저씨: "맛있게 드세요! 꼬리는 제일 바삭할 때 드시고요."
+[GAME] @@ 배지 해금: 전문 연구자 (일지에 160개의 항목 작성)
+[GAME] 붕어빵 노점 아저씨: "호떡은 종이컵에 담아 드릴게요."
+[GAME] 군고구마 노점 할아버지: "고구마 큰 걸로 골라 줄게."
+[GAME] 매점 직원: "콤보로 드릴까요?"
+[GAME] 꼬치 노점 청년: "뭐로 드릴까요?"
+[GAME] 꼬치 노점 청년: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 꼬치 노점 청년: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] ++ [영수증] 콜라 3개 - 180코인 결제 완료
+[GAME] 치킨집 사장: "감사합니다! 뜨거우니까 조심하세요!"
+[GAME] 군고구마 노점 할아버지: "군밤은 봉투째 가져가."
+AP END 시간 판 2 동작 2950 저장 0 한 일 {갑옷 HeroicLeap=1, 갑옷 Shockwave=1, 기술=739, 꺼진 뒤 이어 하기=4, 배속 1=10, 배속 2=8, 배속 3=11, 배속 5=8, 이동=4, 작게 맞춘 창 WndModernBuy 가로 2.75/3=3, 전직 BERSERKER=1, 전직 GLADIATOR=1, 창 ItemJournalButton$1=15, 창 ModernClerk$3=43, 창 ModernClerk$4=32, 창 ModernClerk$5=18, 창 WndBag=41, 창 WndBurgerSet=1, 창 WndInfoItem=28, 창 WndModernBuy=432, 창 WndModernShop=888, 창 WndTitledMessage=408, 창 WndTradeItem=37, 창 WndVending=35, 한 바퀴=1, 홈 버튼=72, 홈 버튼 바쁜 중=3, 화면 돌리기=12}
+AP FUZZ arts:8:0 씨앗 -165451582 6.0분
+[Controllers] added manager for application, 1 managers active
+AP 이름 없는 아이템(건너뜀) HolyLance$HolyLanceVFX
+AP 이름 없는 아이템(건너뜀) GnollGeomancer$Boulder
+AP 그림 없는 몹(건너뜀) DirectableAlly
+AP 이름 없는 아이템(건너뜀) WandOfRegrowth$Dewcatcher$Seed
+AP 이름 없는 아이템(건너뜀) WandOfRegrowth$Seedpod$Seed
+AP 종류 아이템 681 몹 332 버프 461
+[GAME] @@ 던전의 10층으로 돌아왔다.
+AP 모드 아이템 386 원작 295
+AP 도시 물건 632
+[GAME] 패스트푸드점 직원: "감자튀김 지금 막 나왔어요!"
+[GAME] ++ [환전] 1000골드 → 1000코인
+[GAME] 금은방 주인: "감사합니다. 금화는 금고에 잘 모셔 두겠습니다."
+[GAME] 사탕가게 주인: "다 맛있어서 고르기 힘드시죠?"
+[GAME] 사탕가게 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 패스트푸드점 직원: "주문은 계산대에서 도와드릴게요!"
+[GAME] 편의점 점원: "음료는 냉장고에서 고르시면 돼요!"
+[GAME] 철물점 사장: "그거 튼튼해요. 제가 써 봤거든요."
+[GAME] 매점 직원: "뭐 드릴까요? 큰 걸로 드릴까요, 아주 큰 걸로 드릴까요?"
+[GAME] ++ [영수증] 프레첼 1개 - 84코인 결제 완료
+[GAME] 매점 직원: "맛있게 드세요! 예고편이 끝나기 전에 다 드시는 분이 절반이에요."
+[GAME] ++ [영수증] 핫도그 3개 - 324코인 결제 완료
+[GAME] 매점 직원: "쏟지 않게 꽉 잡으세요!"
+[GAME] 군고구마 노점 할아버지: "군밤은 봉투째 가져가."
+[GAME] 코인이 다른 동전들 사이에 내려앉았다. 다들 무슨 소원을 빌었을까?
+[GAME] 약사: "그쪽 선반은 상비약이에요."
+[GAME] ++ [영수증] 파스 1개 - 84코인 결제 완료
+[GAME] 약사: "하루 세 번이 아니라, 필요할 때 한 번이에요."
+[GAME] 옷가게 점원: "전 품목 시즌 오프예요."
+[GAME] 밀키트 가게 점원: "냉장고 문은 꼭 닫아 주세요!"
+[GAME] ++ [영수증] 마라탕 밀키트 1개 - 252코인 결제 완료
+[GAME] 밀키트 가게 점원: "감사합니다! 조리법은 뒷면에 있어요!"
+[GAME] 밀키트 가게 점원: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] ++ [영수증] 비빔밥 밀키트 3개 - 720코인 결제 완료
+[GAME] 밀키트 가게 점원: "감사합니다! 조금 태워도 맛있으니까 겁내지 마세요!"
+[GAME] 패스트푸드점 직원: "주문은 계산대에서 도와드릴게요!"
+[GAME] 과일가게 주인: "몇 개 담아 줄까요?"
+[GAME] ++ [영수증] 망고 1개 - 96코인 결제 완료
+[GAME] 과일가게 주인: "물러지기 전에 먹어요!"
+[GAME] ++ [영수증] 복숭아 1개 - 84코인 결제 완료
+[GAME] 과일가게 주인: "고마워요, 또 와요!"
+[GAME] ++ [영수증] 블루베리 1개 - 78코인 결제 완료
+[GAME] 과일가게 주인: "물러지기 전에 먹어요!"
+[GAME] 붕어빵 노점 아저씨: "붕어빵은 세 마리부터 제맛이에요. 몇 마리 드릴까요?"
+[GAME] ++ [영수증] 호두과자 5개 - 300코인 결제 완료
+[GAME] 붕어빵 노점 아저씨: "감사합니다! 봉투는 열어 두세요. 닫으면 눅눅해져요."
+[GAME] ++ [영수증] 계란빵 1개 - 60코인 결제 완료
+[GAME] 붕어빵 노점 아저씨: "감사합니다! 봉투는 열어 두세요. 닫으면 눅눅해져요."
+[GAME] 붕어빵 노점 아저씨: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 바리스타: "키오스크가 어려우시면 말씀하세요!"
+[GAME] ++ [영수증] 마카롱 2개 - 120코인 결제 완료
+[GAME] 바리스타: "감사합니다! 컵은 다 드시고 분리수거해 주세요."
+[GAME] 서점 주인: "찾는 책 있으시면 불러 주세요."
+[GAME] ++ [영수증] 낱말 퍼즐 2개 - 144코인 결제 완료
+[GAME] 서점 주인: "책갈피 하나 넣어 드릴게요."
+[GAME] 편의점 점원: "찾으시는 거 있으세요?"
+[GAME] 옷가게 점원: "전 품목 시즌 오프예요."
+[GAME] 옷가게 점원: "한번 대 보세요. 정말 잘 어울리세요!"
+[GAME] ++ [영수증] 후드티 2개 - 192코인 결제 완료
+[GAME] 옷가게 점원: "교환은 일주일 안에, 영수증 꼭 챙기세요."
+[GAME] 패스트푸드점 직원: "주문은 계산대에서 도와드릴게요!"
+[GAME] 서점 주인: "편하게 보셔도 돼요. 비닐은 뜯지 마시고요."
+[GAME] 서점 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 붕어빵 노점 아저씨: "붕어빵은 세 마리부터 제맛이에요. 몇 마리 드릴까요?"
+[GAME] 붕어빵 노점 아저씨: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 붕어빵 노점 아저씨: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 붕어빵 노점 아저씨: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 옷가게 점원: "한번 대 보세요. 정말 잘 어울리세요!"
+[GAME] 옷가게 점원: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] ++ [영수증] 트레이닝복 2개 - 192코인 결제 완료
+[GAME] 옷가게 점원: "교환은 일주일 안에, 영수증 꼭 챙기세요."
+[GAME] 서점 주인: "편하게 보셔도 돼요. 비닐은 뜯지 마시고요."
+[GAME] 코인을 던지고 눈을 감았다. 왠지 마음이 가벼워졌다.
+[GAME] 꼬치 노점 청년: "뭐로 드릴까요?"
+[GAME] 치킨집 사장: "냄새 좋죠? 구경만 하고 나가신 분은 아직 없어요."
+[GAME] ++ [영수증] 치즈볼 6개 - 504코인 결제 완료
+[GAME] 치킨집 사장: "감사합니다! 뜨거우니까 조심하세요!"
+[GAME] ++ [영수증] 치킨무 5개 - 150코인 결제 완료
+[GAME] 치킨집 사장: "감사합니다! 리뷰 이벤트도 하고 있어요!"
+[GAME] @@ 던전의 10층으로 돌아왔다.
+AP 도시 물건 632
+[GAME] 과일가게 주인: "살살 만져요, 멍들어요!"
+[GAME] 서점 주인: "그 책 요즘 잘 나가요."
+[GAME] 떡볶이 노점 아주머니: "어묵은 하나 사면 하나 더 줘요."
+[GAME] 옷가게 점원: "전 품목 시즌 오프예요."
+[GAME] ++ [영수증] 패딩 점퍼 1개 - 192코인 결제 완료
+[GAME] 옷가게 점원: "잘 어울리실 거예요!"
+[GAME] 옷가게 점원: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 코인을 던지자 퐁당 소리가 났다. 다음 층에서는 좋은 일이 있기를!
+[GAME] 옷가게 점원: "한번 대 보세요. 정말 잘 어울리세요!"
+[GAME] 철물점 사장: "공구는 안전하게 쓰셔야 해요."
+[GAME] ++ [영수증] 호루라기 1개 - 120코인 결제 완료
+[GAME] 철물점 사장: "좋은 물건 가져가는 거예요."
+[GAME] ++ [영수증] 장도리 1개 - 360코인 결제 완료
+[GAME] 철물점 사장: "좋은 물건 가져가는 거예요."
+[GAME] 철물점 사장: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 매표소 직원: "관람권 드릴까요?"
+[GAME] 과일가게 주인: "그 상자가 제일 달아요."
+[GAME] ++ [영수증] 귤 1개 - 54코인 결제 완료
+[GAME] 과일가게 주인: "고마워요, 또 와요!"
+[GAME] ++ [영수증] 체리 1개 - 78코인 결제 완료
+[GAME] 과일가게 주인: "고마워요, 또 와요!"
+[GAME] ++ [영수증] 포도 1개 - 84코인 결제 완료
+[GAME] 과일가게 주인: "물러지기 전에 먹어요!"
+[GAME] 약사: "그쪽 선반은 상비약이에요."
+[GAME] ++ [영수증] 진통제 1개 - 120코인 결제 완료
+[GAME] 약사: "빨리 나으세요. 다시 안 오시는 게 제일 좋은 거예요."
+[GAME] 편의점 점원: "그 진열대는 오늘 아침에 채워 놨어요. 맨 뒤에 있는 게 제일 신선해요. 비밀이에요."
+[GAME] ++ [영수증] 치즈 가루 치킨 1개 - 192코인 결제 완료
+[GAME] 치킨집 사장: "맛있게 드세요! 다리는 싸우지 말고 나눠 드시고요."
+[GAME] ++ [영수증] 후라이드 치킨 2개 - 336코인 결제 완료
+[GAME] 치킨집 사장: "감사합니다! 리뷰 이벤트도 하고 있어요!"
+[GAME] ++ [영수증] 후라이드 치킨 2개 - 336코인 결제 완료
+[GAME] 치킨집 사장: "감사합니다! 뜨거우니까 조심하세요!"
+[GAME] 치킨집 사장: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 치킨집 사장: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] ++ [영수증] 코울슬로 1개 - 42코인 결제 완료
+[GAME] 치킨집 사장: "맛있게 드세요! 다리는 싸우지 말고 나눠 드시고요."
+[GAME] ++ [영수증] 양념치킨 3개 - 540코인 결제 완료
+[GAME] 치킨집 사장: "감사합니다! 리뷰 이벤트도 하고 있어요!"
+[GAME] 치킨집 사장: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 치킨집 사장: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 치킨집 사장: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] ++ [영수증] 콜라 1개 - 60코인 결제 완료
+[GAME] 치킨집 사장: "감사합니다! 리뷰 이벤트도 하고 있어요!"
+[GAME] ++ [영수증] 파닭 3개 - 558코인 결제 완료
+[GAME] 치킨집 사장: "맛있게 드세요! 다리는 싸우지 말고 나눠 드시고요."
+[GAME] 매표소 직원: "좌석은 자유석이에요."
+[GAME] 철물점 사장: "그거 튼튼해요. 제가 써 봤거든요."
+[GAME] 철물점 사장: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] ++ [영수증] 소화기 1개 - 150코인 결제 완료
+[GAME] 철물점 사장: "손 다치지 않게 조심해요!"
+[GAME] 철물점 사장: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 철물점 사장: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] ++ [영수증] 핫팩 1개 - 60코인 결제 완료
+[GAME] 철물점 사장: "고장 나면 가져와요! …못 고칠 수도 있지만."
+[GAME] 철물점 사장: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 철물점 사장: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] ++ [영수증] 핫팩 1개 - 60코인 결제 완료
+[GAME] 철물점 사장: "좋은 물건 가져가는 거예요."
+[GAME] 편의점 점원: "그 진열대는 오늘 아침에 채워 놨어요. 맨 뒤에 있는 게 제일 신선해요. 비밀이에요."
+[GAME] ++ [영수증] 컵빙수 1개 - 90코인 결제 완료
+[GAME] 편의점 점원: "감사합니다! 뜨거운 물은 저쪽에서 받으시면 돼요."
+[GAME] 패스트푸드점 직원: "감자튀김 지금 막 나왔어요!"
+[GAME] ++ [영수증] 애플파이 1개 - 78코인 결제 완료
+[GAME] 패스트푸드점 직원: "감사합니다! 포장지는 천천히 벗기세요. 소스가 기다리고 있어요!"
+[GAME] ++ [영수증] 아이스 아메리카노 1개 - 90코인 결제 완료
+[GAME] 패스트푸드점 직원: "케첩 더 필요하시면 말씀하세요!"
+[GAME] ++ [영수증] 사이다 1개 - 60코인 결제 완료
+[GAME] 패스트푸드점 직원: "감사합니다! 포장지는 천천히 벗기세요. 소스가 기다리고 있어요!"
+[GAME] 매점 직원: "콤보로 드릴까요?"
+[GAME] ++ [영수증] 슬러시 3개 - 234코인 결제 완료
+[GAME] 매점 직원: "맛있게 드세요! 예고편이 끝나기 전에 다 드시는 분이 절반이에요."
+[GAME] 과일가게 주인: "살살 만져요, 멍들어요!"
+[GAME] ++ [영수증] 바나나 4개 - 264코인 결제 완료
+[GAME] 과일가게 주인: "물러지기 전에 먹어요!"
+[GAME] ++ [영수증] 복숭아 3개 - 252코인 결제 완료
+[GAME] 과일가게 주인: "물러지기 전에 먹어요!"
+[GAME] ++ [영수증] 파인애플 2개 - 96코인 결제 완료
+[GAME] 과일가게 주인: "물러지기 전에 먹어요!"
+[GAME] 약사: "용법과 용량을 꼭 지켜 주세요."
+[GAME] 매표소 직원: "오늘 영화 다 재밌어요."
+[GAME] ++ [영수증] 영화 관람권 1개 - 180코인 결제 완료
+[GAME] 매표소 직원: "즐거운 관람 되세요!"
+[GAME] 과일가게 주인: "살살 만져요, 멍들어요!"
+[GAME] ++ [영수증] 바나나 1개 - 66코인 결제 완료
+[GAME] 과일가게 주인: "고마워요, 또 와요!"
+[GAME] ++ [영수증] 딸기 2개 - 132코인 결제 완료
+[GAME] 과일가게 주인: "고마워요, 또 와요!"
+[GAME] ++ 사진이 뽑혀 나왔다. 소중히 접어 가방 깊숙이 넣었다.
+[GAME] 철물점 사장: "공구는 안전하게 쓰셔야 해요."
+[GAME] 철물점 사장: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 서점 주인: "편하게 보셔도 돼요. 비닐은 뜯지 마시고요."
+[GAME] ++ [영수증] 백과사전 1개 - 150코인 결제 완료
+[GAME] 서점 주인: "책갈피 하나 넣어 드릴게요."
+[GAME] 매점 직원: "뭐 드릴까요? 큰 걸로 드릴까요, 아주 큰 걸로 드릴까요?"
+[GAME] 코인을 던지자 퐁당 소리가 났다. 다음 층에서는 좋은 일이 있기를!
+[GAME] 편의점 점원: "찾으시는 거 있으세요?"
+[GAME] 붕어빵 노점 아저씨: "호떡은 종이컵에 담아 드릴게요."
+[GAME] 들어 올렸다... 떨어졌다. 아깝다!
+[GAME] @@ 배지 해금: 베테랑 보물 사냥꾼 (한 판에 2500골드 획득)
+[LWJGL] GLFW_FORMAT_UNAVAILABLE error
+	Description : X11: Failed to convert selection to string
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwGetClipboardString(GLFW.java:4763)
+		org.lwjgl.glfw.GLFW.glfwGetClipboardString(GLFW.java:4790)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.getContents(Lwjgl3Clipboard.java:35)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.hasContents(Lwjgl3Clipboard.java:29)
+		com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput.<init>(WndTextInput.java:165)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton$1.<init>(ItemJournalButton.java:102)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.addNote(ItemJournalButton.java:102)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.customNote(ItemJournalButton.java:87)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.onClick(ItemJournalButton.java:53)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+		java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+		java.base/java.lang.reflect.Method.invoke(Method.java:569)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.press(AutoPlay.java:2096)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.window(Fuzz.java:292)
+		com.shatteredpixel.shatteredpixeldungeon.Mix.window(Mix.java:132)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.fuzz(Fuzz.java:181)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.tick(Fuzz.java:156)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:175)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.main(Fuzz.java:63)
+[LWJGL] GLFW_FORMAT_UNAVAILABLE error
+	Description : X11: Failed to convert selection to string
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwGetClipboardString(GLFW.java:4763)
+		org.lwjgl.glfw.GLFW.glfwGetClipboardString(GLFW.java:4790)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.getContents(Lwjgl3Clipboard.java:35)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.hasContents(Lwjgl3Clipboard.java:29)
+		com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput.<init>(WndTextInput.java:165)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton$1.<init>(ItemJournalButton.java:102)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.addNote(ItemJournalButton.java:102)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.customNote(ItemJournalButton.java:87)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.onClick(ItemJournalButton.java:53)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+		java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+		java.base/java.lang.reflect.Method.invoke(Method.java:569)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.press(AutoPlay.java:2096)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.window(Fuzz.java:292)
+		com.shatteredpixel.shatteredpixeldungeon.Mix.window(Mix.java:132)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.fuzz(Fuzz.java:181)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.tick(Fuzz.java:156)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:175)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.main(Fuzz.java:63)
+[LWJGL] GLFW_FORMAT_UNAVAILABLE error
+	Description : X11: Failed to convert selection to string
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwGetClipboardString(GLFW.java:4763)
+		org.lwjgl.glfw.GLFW.glfwGetClipboardString(GLFW.java:4790)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.getContents(Lwjgl3Clipboard.java:35)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.hasContents(Lwjgl3Clipboard.java:29)
+		com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput.<init>(WndTextInput.java:165)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton$1.<init>(ItemJournalButton.java:102)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.addNote(ItemJournalButton.java:102)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.customNote(ItemJournalButton.java:87)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.onClick(ItemJournalButton.java:53)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+		java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+		java.base/java.lang.reflect.Method.invoke(Method.java:569)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.press(AutoPlay.java:2096)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.window(Fuzz.java:292)
+		com.shatteredpixel.shatteredpixeldungeon.Mix.window(Mix.java:132)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.fuzz(Fuzz.java:181)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.tick(Fuzz.java:156)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:175)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.main(Fuzz.java:63)
+[LWJGL] GLFW_FORMAT_UNAVAILABLE error
+	Description : X11: Failed to convert selection to string
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwGetClipboardString(GLFW.java:4763)
+		org.lwjgl.glfw.GLFW.glfwGetClipboardString(GLFW.java:4790)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.getContents(Lwjgl3Clipboard.java:35)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.hasContents(Lwjgl3Clipboard.java:29)
+		com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput.<init>(WndTextInput.java:165)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton$1.<init>(ItemJournalButton.java:102)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.addNote(ItemJournalButton.java:102)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.customNote(ItemJournalButton.java:87)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.onClick(ItemJournalButton.java:53)
+		com.shatteredpixel.shatteredpixeldungeon.ui.Button$1.onClick(Button.java:75)
+		com.watabou.noosa.PointerArea.onSignal(PointerArea.java:82)
+		com.watabou.noosa.PointerArea.onSignal(PointerArea.java:27)
+		com.watabou.utils.Signal.dispatch(Signal.java:75)
+		com.watabou.input.PointerEvent.processPointerEvents(PointerEvent.java:173)
+		com.watabou.input.InputHandler.processAllEvents(InputHandler.java:66)
+		com.watabou.noosa.Game.update(Game.java:281)
+		com.watabou.noosa.Game.step(Game.java:246)
+		com.watabou.noosa.Game.render(Game.java:174)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:172)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.main(Fuzz.java:63)
+[LWJGL] GLFW_FORMAT_UNAVAILABLE error
+	Description : X11: Failed to convert selection to string
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwGetClipboardString(GLFW.java:4763)
+		org.lwjgl.glfw.GLFW.glfwGetClipboardString(GLFW.java:4790)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.getContents(Lwjgl3Clipboard.java:35)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.hasContents(Lwjgl3Clipboard.java:29)
+		com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput.<init>(WndTextInput.java:165)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton$1.<init>(ItemJournalButton.java:102)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.addNote(ItemJournalButton.java:102)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.customNote(ItemJournalButton.java:87)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.onClick(ItemJournalButton.java:53)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+		java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+		java.base/java.lang.reflect.Method.invoke(Method.java:569)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.press(AutoPlay.java:2096)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.window(Fuzz.java:292)
+		com.shatteredpixel.shatteredpixeldungeon.Mix.window(Mix.java:132)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.fuzz(Fuzz.java:181)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.tick(Fuzz.java:156)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:175)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.main(Fuzz.java:63)
+[LWJGL] GLFW_FORMAT_UNAVAILABLE error
+	Description : X11: Failed to convert selection to string
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwGetClipboardString(GLFW.java:4763)
+		org.lwjgl.glfw.GLFW.glfwGetClipboardString(GLFW.java:4790)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.getContents(Lwjgl3Clipboard.java:35)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.hasContents(Lwjgl3Clipboard.java:29)
+		com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput.<init>(WndTextInput.java:165)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton$1.<init>(ItemJournalButton.java:102)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.addNote(ItemJournalButton.java:102)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.customNote(ItemJournalButton.java:87)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.onClick(ItemJournalButton.java:53)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+		java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+		java.base/java.lang.reflect.Method.invoke(Method.java:569)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.press(AutoPlay.java:2096)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.window(Fuzz.java:292)
+		com.shatteredpixel.shatteredpixeldungeon.Mix.window(Mix.java:132)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.fuzz(Fuzz.java:181)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.tick(Fuzz.java:156)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:175)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.main(Fuzz.java:63)
+[GAME] 밀키트 가게 점원: "냉장고 문은 꼭 닫아 주세요!"
+[GAME] 철물점 사장: "필요한 거 있으면 말해요. 웬만한 건 다 있어요."
+[GAME] 편의점 점원: "음료는 냉장고에서 고르시면 돼요!"
+[GAME] 코인을 던지자 퐁당 소리가 났다. 다음 층에서는 좋은 일이 있기를!
+[GAME] 바리스타: "키오스크가 어려우시면 말씀하세요!"
+[GAME] 치킨집 사장: "냄새 좋죠? 구경만 하고 나가신 분은 아직 없어요."
+[GAME] 치킨집 사장: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] ++ [영수증] 마늘치킨 3개 - 558코인 결제 완료
+[GAME] 치킨집 사장: "감사합니다! 뜨거우니까 조심하세요!"
+[GAME] 편의점 점원: "찾으시는 거 있으세요?"
+[GAME] ++ [영수증] 꽈배기 과자 1개 - 60코인 결제 완료
+[GAME] 편의점 점원: "감사합니다! 영수증은 버려 드릴까요?"
+[GAME] ++ [영수증] 견과류 믹스 1개 - 78코인 결제 완료
+[GAME] 편의점 점원: "감사합니다! 뜨거운 물은 저쪽에서 받으시면 돼요."
+[GAME] 붕어빵 노점 아저씨: "붕어빵은 세 마리부터 제맛이에요. 몇 마리 드릴까요?"
+[GAME] 붕어빵 노점 아저씨: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 붕어빵 노점 아저씨: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 치킨집 사장: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 옷가게 점원: "사이즈는 다 하나씩만 남았어요."
+[GAME] 옷가게 점원: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 옷가게 점원: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 옷가게 점원: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 옷가게 점원: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 옷가게 점원: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 옷가게 점원: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 사탕가게 주인: "그 병은 제가 매일 닦아요!"
+[GAME] 패스트푸드점 직원: "주문은 계산대에서 도와드릴게요!"
+[GAME] ++ [영수증] 아이스 아메리카노 1개 - 90코인 결제 완료
+[GAME] 패스트푸드점 직원: "주문하신 메뉴 나왔습니다! 이번엔 3초 걸렸어요!"
+[GAME] 옷가게 점원: "전 품목 시즌 오프예요."
+[GAME] 꼬치 노점 청년: "소떡소떡 하나 어때요?"
+[GAME] 꼬치 노점 청년: "뭐로 드릴까요?"
+[GAME] 꼬치 노점 청년: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 꼬치 노점 청년: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 떡볶이 노점 아주머니: "떡볶이 1인분이면 충분하겠네."
+[GAME] 사탕가게 주인: "그 병은 제가 매일 닦아요!"
+[GAME] 사탕가게 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] ++ [영수증] 초코바 1개 - 60코인 결제 완료
+[GAME] 사탕가게 주인: "감사합니다! 양치는 꼭 하세요!"
+[GAME] ++ [영수증] 박하사탕 4개 - 288코인 결제 완료
+[GAME] 사탕가게 주인: "감사합니다! 하나 더 넣었어요. 사장님한테는 비밀이에요!"
+[GAME] ++ [영수증] 마카롱 2개 - 120코인 결제 완료
+[GAME] 사탕가게 주인: "감사합니다! 하나 더 넣었어요. 사장님한테는 비밀이에요!"
+[GAME] ++ [영수증] 곰젤리 1개 - 72코인 결제 완료
+[GAME] 사탕가게 주인: "맛있게 드세요! 또 놀러 오세요!"
+[GAME] 사탕가게 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 사탕가게 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 사탕가게 주인: "그 병은 제가 매일 닦아요!"
+[GAME] 사탕가게 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 옷가게 점원: "사이즈는 다 하나씩만 남았어요."
+[GAME] ++ [영수증] 트렌치코트 2개 - 576코인 결제 완료
+[GAME] 옷가게 점원: "감사합니다! 피는 꼭 찬물에 빠세요. 아시죠?"
+[LWJGL] GLFW_FORMAT_UNAVAILABLE error
+	Description : X11: Failed to convert selection to string
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwGetClipboardString(GLFW.java:4763)
+		org.lwjgl.glfw.GLFW.glfwGetClipboardString(GLFW.java:4790)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.getContents(Lwjgl3Clipboard.java:35)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.hasContents(Lwjgl3Clipboard.java:29)
+		com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput.<init>(WndTextInput.java:165)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton$1.<init>(ItemJournalButton.java:102)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.addNote(ItemJournalButton.java:102)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.customNote(ItemJournalButton.java:87)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.onClick(ItemJournalButton.java:53)
+		com.shatteredpixel.shatteredpixeldungeon.ui.Button$1.onClick(Button.java:75)
+		com.watabou.noosa.PointerArea.onSignal(PointerArea.java:82)
+		com.watabou.noosa.PointerArea.onSignal(PointerArea.java:27)
+		com.watabou.utils.Signal.dispatch(Signal.java:75)
+		com.watabou.input.PointerEvent.processPointerEvents(PointerEvent.java:173)
+		com.watabou.input.InputHandler.processAllEvents(InputHandler.java:66)
+		com.watabou.noosa.Game.update(Game.java:281)
+		com.watabou.noosa.Game.step(Game.java:246)
+		com.watabou.noosa.Game.render(Game.java:174)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:172)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.main(Fuzz.java:63)
+[LWJGL] GLFW_FORMAT_UNAVAILABLE error
+	Description : X11: Failed to convert selection to string
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwGetClipboardString(GLFW.java:4763)
+		org.lwjgl.glfw.GLFW.glfwGetClipboardString(GLFW.java:4790)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.getContents(Lwjgl3Clipboard.java:35)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.hasContents(Lwjgl3Clipboard.java:29)
+		com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput.<init>(WndTextInput.java:165)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton$1.<init>(ItemJournalButton.java:102)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.addNote(ItemJournalButton.java:102)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.customNote(ItemJournalButton.java:87)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.onClick(ItemJournalButton.java:53)
+		com.shatteredpixel.shatteredpixeldungeon.ui.Button$1.onClick(Button.java:75)
+		com.watabou.noosa.PointerArea.onSignal(PointerArea.java:82)
+		com.watabou.noosa.PointerArea.onSignal(PointerArea.java:27)
+		com.watabou.utils.Signal.dispatch(Signal.java:75)
+		com.watabou.input.PointerEvent.processPointerEvents(PointerEvent.java:173)
+		com.watabou.input.InputHandler.processAllEvents(InputHandler.java:66)
+		com.watabou.noosa.Game.update(Game.java:281)
+		com.watabou.noosa.Game.step(Game.java:246)
+		com.watabou.noosa.Game.render(Game.java:174)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:172)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.main(Fuzz.java:63)
+[LWJGL] GLFW_FORMAT_UNAVAILABLE error
+	Description : X11: Failed to convert selection to string
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwGetClipboardString(GLFW.java:4763)
+		org.lwjgl.glfw.GLFW.glfwGetClipboardString(GLFW.java:4790)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.getContents(Lwjgl3Clipboard.java:35)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.hasContents(Lwjgl3Clipboard.java:29)
+		com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput.<init>(WndTextInput.java:165)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton$1.<init>(ItemJournalButton.java:102)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.addNote(ItemJournalButton.java:102)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.customNote(ItemJournalButton.java:87)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.onClick(ItemJournalButton.java:53)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+		java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+		java.base/java.lang.reflect.Method.invoke(Method.java:569)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.press(AutoPlay.java:2096)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.window(Fuzz.java:292)
+		com.shatteredpixel.shatteredpixeldungeon.Mix.window(Mix.java:132)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.fuzz(Fuzz.java:181)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.tick(Fuzz.java:156)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:175)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.main(Fuzz.java:63)
+[LWJGL] GLFW_FORMAT_UNAVAILABLE error
+	Description : X11: Failed to convert selection to string
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwGetClipboardString(GLFW.java:4763)
+		org.lwjgl.glfw.GLFW.glfwGetClipboardString(GLFW.java:4790)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.getContents(Lwjgl3Clipboard.java:35)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.hasContents(Lwjgl3Clipboard.java:29)
+		com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput.<init>(WndTextInput.java:165)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton$1.<init>(ItemJournalButton.java:102)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.addNote(ItemJournalButton.java:102)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.customNote(ItemJournalButton.java:87)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.onClick(ItemJournalButton.java:53)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+		java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+		java.base/java.lang.reflect.Method.invoke(Method.java:569)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.press(AutoPlay.java:2096)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.window(Fuzz.java:292)
+		com.shatteredpixel.shatteredpixeldungeon.Mix.window(Mix.java:132)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.fuzz(Fuzz.java:181)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.tick(Fuzz.java:156)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:175)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.main(Fuzz.java:63)
+[GAME] 밀키트 가게 점원: "그건 혼자 드시기에 딱 좋은 양이에요."
+[GAME] 패스트푸드점 직원: "키오스크가 어려우시면 저한테 말씀하세요!"
+[GAME] ++ [영수증] 소프트콘 5개 - 300코인 결제 완료
+[GAME] 패스트푸드점 직원: "주문하신 메뉴 나왔습니다! 이번엔 3초 걸렸어요!"
+[GAME] 코인이 다른 동전들 사이에 내려앉았다. 다들 무슨 소원을 빌었을까?
+[GAME] 밀키트 가게 점원: "어떤 요리를 해 보시겠어요?"
+[GAME] ++ [영수증] 순두부찌개 밀키트 1개 - 228코인 결제 완료
+[GAME] 밀키트 가게 점원: "감사합니다! 불 조심하시고요!"
+[GAME] ++ [영수증] 부대찌개 밀키트 1개 - 252코인 결제 완료
+[GAME] 밀키트 가게 점원: "감사합니다! 불 조심하시고요!"
+[GAME] 밀키트 가게 점원: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 바리스타: "천천히 골라 주세요. 주문은 제가 받을게요."
+[GAME] 과일가게 주인: "그 상자가 제일 달아요."
+[GAME] 과일가게 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] ++ [영수증] 수박 3개 - 252코인 결제 완료
+[GAME] 과일가게 주인: "물러지기 전에 먹어요!"
+[GAME] ++ [영수증] 포도 1개 - 84코인 결제 완료
+[GAME] 과일가게 주인: "고마워요, 또 와요!"
+[GAME] 과일가게 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 약사: "용법과 용량을 꼭 지켜 주세요."
+[GAME] ++ [영수증] 해독제 1개 - 108코인 결제 완료
+[GAME] 약사: "하루 세 번이 아니라, 필요할 때 한 번이에요."
+[GAME] 밀키트 가게 점원: "어떤 요리를 해 보시겠어요?"
+[GAME] 밀키트 가게 점원: "그건 혼자 드시기에 딱 좋은 양이에요."
+[GAME] 밀키트 가게 점원: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] ++ [영수증] 스테이크 밀키트 1개 - 276코인 결제 완료
+[GAME] 밀키트 가게 점원: "감사합니다! 불 조심하시고요!"
+[GAME] 밀키트 가게 점원: "냉장고 문은 꼭 닫아 주세요!"
+[GAME] 꼬치 노점 청년: "닭꼬치 지금 딱 맛있게 익었어요."
+[GAME] 꼬치 노점 청년: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 떡볶이 노점 아주머니: "뭐 줄까? 다 맛있어!"
+[GAME] ++ [영수증] 김말이 튀김 1개 - 54코인 결제 완료
+[GAME] 떡볶이 노점 아주머니: "또 와요, 덤 줄게!"
+[GAME] ++ [영수증] 군만두 1개 - 66코인 결제 완료
+[GAME] 떡볶이 노점 아주머니: "또 와요, 덤 줄게!"
+[GAME] ++ [영수증] 오징어튀김 1개 - 72코인 결제 완료
+[GAME] 떡볶이 노점 아주머니: "또 와요, 덤 줄게!"
+[GAME] ++ [영수증] 어묵꼬치 2개 - 36코인 결제 완료
+[GAME] 떡볶이 노점 아주머니: "식기 전에 먹어요. 떡은 사람을 기다려 주질 않아."
+[GAME] 바리스타: "천천히 골라 주세요. 주문은 제가 받을게요."
+[GAME] ++ [영수증] 녹차 라떼 1개 - 96코인 결제 완료
+[GAME] 바리스타: "감사합니다! 컵은 다 드시고 분리수거해 주세요."
+[GAME] 밀키트 가게 점원: "어떤 요리를 해 보시겠어요?"
+[GAME] 밀키트 가게 점원: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 밀키트 가게 점원: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 밀키트 가게 점원: "냉장고 문은 꼭 닫아 주세요!"
+[GAME] 밀키트 가게 점원: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] ++ [영수증] 크림 파스타 밀키트 1개 - 240코인 결제 완료
+[GAME] 밀키트 가게 점원: "감사합니다! 불 조심하시고요!"
+[GAME] ++ [환전] 100골드 → 100코인
+[GAME] 금은방 주인: "정확히 세어 드렸습니다. 확인해 보시지요."
+[GAME] ++ [환전] 500코인 → 500골드
+[GAME] 금은방 주인: "감사합니다. 금화는 금고에 잘 모셔 두겠습니다."
+[GAME] 편의점 점원: "찾으시는 거 있으세요?"
+[GAME] 코인이 다른 동전들 사이에 내려앉았다. 다들 무슨 소원을 빌었을까?
+[GAME] 옷가게 점원: "한번 대 보세요. 정말 잘 어울리세요!"
+[GAME] 옷가게 점원: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 서점 주인: "편하게 보셔도 돼요. 비닐은 뜯지 마시고요."
+[GAME] ++ [환전] 500코인 → 500골드
+[GAME] 금은방 주인: "정확히 세어 드렸습니다. 확인해 보시지요."
+[GAME] ++ [환전] 4163코인 → 4163골드
+[GAME] 금은방 주인: "거래 감사합니다. 또 찾아 주십시오."
+[GAME] 치킨집 사장: "냄새 좋죠? 구경만 하고 나가신 분은 아직 없어요."
+[GAME] 치킨집 사장: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 치킨집 사장: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] ++ [영수증] 닭강정 1개 - 77코인 결제 완료
+[GAME] 치킨집 사장: "맛있게 드세요! 다리는 싸우지 말고 나눠 드시고요."
+[GAME] 편의점 점원: "그 진열대는 오늘 아침에 채워 놨어요. 맨 뒤에 있는 게 제일 신선해요. 비밀이에요."
+[GAME] ++ [영수증] 오렌지 주스 1개 - 72코인 결제 완료
+[GAME] 편의점 점원: "감사합니다! 뜨거운 물은 저쪽에서 받으시면 돼요."
+[GAME] ++ [영수증] 이온음료 1개 - 72코인 결제 완료
+[GAME] 편의점 점원: "감사합니다. 조심히 가세요. …정말로요. 요즘 바깥이 좀 이상하잖아요."
+[GAME] ++ [영수증] 캔커피 1개 - 60코인 결제 완료
+[GAME] 편의점 점원: "감사합니다! 뜨거운 물은 저쪽에서 받으시면 돼요."
+[GAME] ++ [영수증] 딸기 파르페 3개 - 450코인 결제 완료
+[GAME] 바리스타: "천천히 드세요. 식으면 식은 대로 맛있어요."
+[GAME] 사탕가게 주인: "다 맛있어서 고르기 힘드시죠?"
+[GAME] ++ [영수증] 초코바 1개 - 60코인 결제 완료
+[GAME] 사탕가게 주인: "감사합니다! 하나 더 넣었어요. 사장님한테는 비밀이에요!"
+[GAME] ++ [영수증] 초콜릿 트러플 3개 - 306코인 결제 완료
+[GAME] 사탕가게 주인: "맛있게 드세요! 또 놀러 오세요!"
+[GAME] 코인이 다른 동전들 사이에 내려앉았다. 다들 무슨 소원을 빌었을까?
+[GAME] 사탕가게 주인: "골라 담으셔도 돼요!"
+[GAME] 서점 주인: "편하게 보셔도 돼요. 비닐은 뜯지 마시고요."
+[GAME] 서점 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 서점 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 서점 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 서점 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] ++ [영수증] 생존 안내서 2개 - 300코인 결제 완료
+[GAME] 서점 주인: "…좋은 선택이에요."
+[GAME] ++ [영수증] 만화책 1개 - 90코인 결제 완료
+[GAME] 서점 주인: "…좋은 선택이에요."
+[GAME] ++ [영수증] 만화책 1개 - 90코인 결제 완료
+[GAME] 서점 주인: "책갈피 하나 넣어 드릴게요."
+[GAME] 밀키트 가게 점원: "그건 혼자 드시기에 딱 좋은 양이에요."
+[GAME] ++ [영수증] 감바스 밀키트 1개 - 240코인 결제 완료
+[GAME] 밀키트 가게 점원: "감사합니다! 불 조심하시고요!"
+[GAME] 떡볶이 노점 아주머니: "뭐 줄까? 다 맛있어!"
+[GAME] ++ [영수증] 떡볶이 5개 - 360코인 결제 완료
+[GAME] 떡볶이 노점 아주머니: "식기 전에 먹어요. 떡은 사람을 기다려 주질 않아."
+[GAME] ++ [영수증] 어묵꼬치 2개 - 36코인 결제 완료
+[GAME] 떡볶이 노점 아주머니: "식기 전에 먹어요. 떡은 사람을 기다려 주질 않아."
+[GAME] ++ [영수증] 어묵꼬치 6개 - 108코인 결제 완료
+[GAME] 떡볶이 노점 아주머니: "또 와요, 덤 줄게!"
+[GAME] 떡볶이 노점 아주머니: "떡볶이 1인분이면 충분하겠네."
+[GAME] 사탕가게 주인: "다 맛있어서 고르기 힘드시죠?"
+[GAME] @@ 던전의 10층으로 돌아왔다.
+AP 도시 물건 632
+[GAME] 서점 주인: "그 책 요즘 잘 나가요."
+[GAME] ++ [영수증] 만화책 2개 - 180코인 결제 완료
+[GAME] 서점 주인: "…좋은 선택이에요."
+[GAME] 옷가게 점원: "사이즈는 다 하나씩만 남았어요."
+[GAME] 옷가게 점원: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 약사: "그쪽 선반은 상비약이에요."
+[GAME] ++ [영수증] 해독제 1개 - 108코인 결제 완료
+[GAME] 약사: "부작용 있으면 바로 다시 오세요."
+[GAME] 서점 주인: "편하게 보셔도 돼요. 비닐은 뜯지 마시고요."
+[GAME] 서점 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 서점 주인: "편하게 보셔도 돼요. 비닐은 뜯지 마시고요."
+[GAME] 편의점 점원: "그 진열대는 오늘 아침에 채워 놨어요. 맨 뒤에 있는 게 제일 신선해요. 비밀이에요."
+[GAME] ++ [영수증] 스트링 치즈 1개 - 66코인 결제 완료
+[GAME] 편의점 점원: "감사합니다. 조심히 가세요. …정말로요. 요즘 바깥이 좀 이상하잖아요."
+[GAME] ++ [영수증] 두유 1개 - 66코인 결제 완료
+[GAME] 편의점 점원: "감사합니다! 영수증은 버려 드릴까요?"
+[GAME] ++ [영수증] 참치마요 삼각김밥 1개 - 72코인 결제 완료
+[GAME] 편의점 점원: "감사합니다. 조심히 가세요. …정말로요. 요즘 바깥이 좀 이상하잖아요."
+[GAME] 과일가게 주인: "살살 만져요, 멍들어요!"
+[GAME] 과일가게 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 과일가게 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] ++ [영수증] 포도 1개 - 84코인 결제 완료
+[GAME] 과일가게 주인: "물러지기 전에 먹어요!"
+[GAME] ++ [영수증] 블루베리 4개 - 312코인 결제 완료
+[GAME] 과일가게 주인: "고마워요! 하나는 바로 먹어 봐요."
+[GAME] 과일가게 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 과일가게 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 과일가게 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 약사: "그쪽 선반은 상비약이에요."
+[GAME] 매표소 직원: "좌석은 자유석이에요."
+[GAME] ++ [영수증] 아이스 아메리카노 2개 - 180코인 결제 완료
+[GAME] 바리스타: "주문하신 것 나왔습니다! 맛있게 드세요."
+[GAME] ++ [영수증] 딸기 케이크 1개 - 240코인 결제 완료
+[GAME] 바리스타: "주문하신 것 나왔습니다! 맛있게 드세요."
+[GAME] ++ [영수증] 녹차 라떼 1개 - 96코인 결제 완료
+[GAME] 바리스타: "감사합니다! 컵은 다 드시고 분리수거해 주세요."
+[GAME] 붕어빵 노점 아저씨: "붕어빵은 세 마리부터 제맛이에요. 몇 마리 드릴까요?"
+[GAME] 치킨집 사장: "그건 뜨거우니까 만지시면 안 돼요!"
+[GAME] 치킨집 사장: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 밀키트 가게 점원: "그건 혼자 드시기에 딱 좋은 양이에요."
+[GAME] 밀키트 가게 점원: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 편의점 점원: "음료는 냉장고에서 고르시면 돼요!"
+[GAME] 편의점 점원: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 철물점 사장: "공구는 안전하게 쓰셔야 해요."
+[GAME] 철물점 사장: "필요한 거 있으면 말해요. 웬만한 건 다 있어요."
+[GAME] 밀키트 가게 점원: "냉장고 문은 꼭 닫아 주세요!"
+[GAME] 편의점 점원: "그 진열대는 오늘 아침에 채워 놨어요. 맨 뒤에 있는 게 제일 신선해요. 비밀이에요."
+[GAME] ++ [영수증] 이온음료 3개 - 216코인 결제 완료
+[GAME] 편의점 점원: "감사합니다. 조심히 가세요. …정말로요. 요즘 바깥이 좀 이상하잖아요."
+[GAME] ++ [영수증] 스트링 치즈 1개 - 66코인 결제 완료
+[GAME] 편의점 점원: "감사합니다. 조심히 가세요. …정말로요. 요즘 바깥이 좀 이상하잖아요."
+[GAME] 옷가게 점원: "한번 대 보세요. 정말 잘 어울리세요!"
+[GAME] 옷가게 점원: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 옷가게 점원: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 사탕가게 주인: "그 병은 제가 매일 닦아요!"
+[GAME] 사탕가게 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 사탕가게 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 치킨집 사장: "뭐로 튀겨 드릴까요?"
+[GAME] 군고구마 노점 할아버지: "군밤은 봉투째 가져가."
+[GAME] 철물점 사장: "필요한 거 있으면 말해요. 웬만한 건 다 있어요."
+[GAME] ++ [영수증] 쇠지렛대 1개 - 240코인 결제 완료
+[GAME] 철물점 사장: "좋은 물건 가져가는 거예요."
+[GAME] 철물점 사장: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 치킨집 사장: "냄새 좋죠? 구경만 하고 나가신 분은 아직 없어요."
+[GAME] ++ [영수증] 코울슬로 5개 - 210코인 결제 완료
+[GAME] 치킨집 사장: "감사합니다! 리뷰 이벤트도 하고 있어요!"
+[GAME] 과일가게 주인: "그 상자가 제일 달아요."
+[GAME] 과일가게 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 과일가게 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] ++ [영수증] 키위 1개 - 66코인 결제 완료
+[GAME] 과일가게 주인: "물러지기 전에 먹어요!"
+[GAME] 과일가게 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 편의점 점원: "찾으시는 거 있으세요?"
+[GAME] ++ [영수증] 캔커피 1개 - 60코인 결제 완료
+[GAME] 편의점 점원: "감사합니다! 뜨거운 물은 저쪽에서 받으시면 돼요."
+[GAME] 편의점 점원: "음료는 냉장고에서 고르시면 돼요!"
+[GAME] ++ 뽑았다! 동그란 노란 인형이다. 매점 직원이 박수를 쳐 주었다. 인형은 로비 소파에 앉혀 두었다.
+[GAME] ++ [영수증] 새우버거 세트 1개 - 205코인 결제 완료
+[GAME] 패스트푸드점 직원: "케첩 더 필요하시면 말씀하세요!"
+[GAME] 편의점 점원: "그 진열대는 오늘 아침에 채워 놨어요. 맨 뒤에 있는 게 제일 신선해요. 비밀이에요."
+[GAME] 편의점 점원: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] ++ [영수증] 편의점 도시락 1개 - 150코인 결제 완료
+[GAME] 편의점 점원: "감사합니다! 영수증은 버려 드릴까요?"
+[GAME] ++ [영수증] 매운 볶음면 1개 - 120코인 결제 완료
+[GAME] 편의점 점원: "감사합니다! 뜨거운 물은 저쪽에서 받으시면 돼요."
+[GAME] ++ [영수증] 초코 아이스바 1개 - 66코인 결제 완료
+[GAME] 편의점 점원: "감사합니다! 뜨거운 물은 저쪽에서 받으시면 돼요."
+[GAME] 서점 주인: "편하게 보셔도 돼요. 비닐은 뜯지 마시고요."
+[GAME] 코인이 물속에서 반짝이며 가라앉았다. 무사히 돌아가게 해 주세요.
+[GAME] 매점 직원: "팝콘 냄새 좋죠?"
+[GAME] ++ [영수증] 핫도그 1개 - 108코인 결제 완료
+[GAME] 매점 직원: "쏟지 않게 꽉 잡으세요!"
+[GAME] 매점 직원: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] ++ [영수증] 팝콘 1개 - 96코인 결제 완료
+[GAME] 매점 직원: "뜨거우니까 조심하세요."
+[GAME] 바리스타: "오늘 케이크 정말 잘 나왔어요."
+[GAME] ++ [영수증] 카페라떼 1개 - 90코인 결제 완료
+[GAME] 바리스타: "천천히 드세요. 식으면 식은 대로 맛있어요."
+[LWJGL] GLFW_FORMAT_UNAVAILABLE error
+	Description : X11: Failed to convert selection to string
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwGetClipboardString(GLFW.java:4763)
+		org.lwjgl.glfw.GLFW.glfwGetClipboardString(GLFW.java:4790)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.getContents(Lwjgl3Clipboard.java:35)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.hasContents(Lwjgl3Clipboard.java:29)
+		com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput.<init>(WndTextInput.java:165)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton$1.<init>(ItemJournalButton.java:102)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.addNote(ItemJournalButton.java:102)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.customNote(ItemJournalButton.java:87)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.onClick(ItemJournalButton.java:53)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+		java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+		java.base/java.lang.reflect.Method.invoke(Method.java:569)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.press(AutoPlay.java:2096)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.window(Fuzz.java:292)
+		com.shatteredpixel.shatteredpixeldungeon.Mix.window(Mix.java:132)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.fuzz(Fuzz.java:181)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.tick(Fuzz.java:156)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:175)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.main(Fuzz.java:63)
+[LWJGL] GLFW_FORMAT_UNAVAILABLE error
+	Description : X11: Failed to convert selection to string
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwGetClipboardString(GLFW.java:4763)
+		org.lwjgl.glfw.GLFW.glfwGetClipboardString(GLFW.java:4790)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.getContents(Lwjgl3Clipboard.java:35)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.hasContents(Lwjgl3Clipboard.java:29)
+		com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput.<init>(WndTextInput.java:165)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton$1.<init>(ItemJournalButton.java:102)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.addNote(ItemJournalButton.java:102)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.customNote(ItemJournalButton.java:87)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.onClick(ItemJournalButton.java:53)
+		com.shatteredpixel.shatteredpixeldungeon.ui.Button$1.onClick(Button.java:75)
+		com.watabou.noosa.PointerArea.onSignal(PointerArea.java:82)
+		com.watabou.noosa.PointerArea.onSignal(PointerArea.java:27)
+		com.watabou.utils.Signal.dispatch(Signal.java:75)
+		com.watabou.input.PointerEvent.processPointerEvents(PointerEvent.java:173)
+		com.watabou.input.InputHandler.processAllEvents(InputHandler.java:66)
+		com.watabou.noosa.Game.update(Game.java:281)
+		com.watabou.noosa.Game.step(Game.java:246)
+		com.watabou.noosa.Game.render(Game.java:174)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:172)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.main(Fuzz.java:63)
+[LWJGL] GLFW_FORMAT_UNAVAILABLE error
+	Description : X11: Failed to convert selection to string
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwGetClipboardString(GLFW.java:4763)
+		org.lwjgl.glfw.GLFW.glfwGetClipboardString(GLFW.java:4790)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.getContents(Lwjgl3Clipboard.java:35)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.hasContents(Lwjgl3Clipboard.java:29)
+		com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput.<init>(WndTextInput.java:165)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton$1.<init>(ItemJournalButton.java:102)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.addNote(ItemJournalButton.java:102)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.customNote(ItemJournalButton.java:87)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.onClick(ItemJournalButton.java:53)
+		com.shatteredpixel.shatteredpixeldungeon.ui.Button$1.onClick(Button.java:75)
+		com.watabou.noosa.PointerArea.onSignal(PointerArea.java:82)
+		com.watabou.noosa.PointerArea.onSignal(PointerArea.java:27)
+		com.watabou.utils.Signal.dispatch(Signal.java:75)
+		com.watabou.input.PointerEvent.processPointerEvents(PointerEvent.java:173)
+		com.watabou.input.InputHandler.processAllEvents(InputHandler.java:66)
+		com.watabou.noosa.Game.update(Game.java:281)
+		com.watabou.noosa.Game.step(Game.java:246)
+		com.watabou.noosa.Game.render(Game.java:174)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:172)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.main(Fuzz.java:63)
+[LWJGL] GLFW_FORMAT_UNAVAILABLE error
+	Description : X11: Failed to convert selection to string
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwGetClipboardString(GLFW.java:4763)
+		org.lwjgl.glfw.GLFW.glfwGetClipboardString(GLFW.java:4790)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.getContents(Lwjgl3Clipboard.java:35)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.hasContents(Lwjgl3Clipboard.java:29)
+		com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput.<init>(WndTextInput.java:165)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton$1.<init>(ItemJournalButton.java:102)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.addNote(ItemJournalButton.java:102)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.customNote(ItemJournalButton.java:87)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.onClick(ItemJournalButton.java:53)
+		com.shatteredpixel.shatteredpixeldungeon.ui.Button$1.onClick(Button.java:75)
+		com.watabou.noosa.PointerArea.onSignal(PointerArea.java:82)
+		com.watabou.noosa.PointerArea.onSignal(PointerArea.java:27)
+		com.watabou.utils.Signal.dispatch(Signal.java:75)
+		com.watabou.input.PointerEvent.processPointerEvents(PointerEvent.java:173)
+		com.watabou.input.InputHandler.processAllEvents(InputHandler.java:66)
+		com.watabou.noosa.Game.update(Game.java:281)
+		com.watabou.noosa.Game.step(Game.java:246)
+		com.watabou.noosa.Game.render(Game.java:174)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:172)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.main(Fuzz.java:63)
+[LWJGL] GLFW_FORMAT_UNAVAILABLE error
+	Description : X11: Failed to convert selection to string
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwGetClipboardString(GLFW.java:4763)
+		org.lwjgl.glfw.GLFW.glfwGetClipboardString(GLFW.java:4790)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.getContents(Lwjgl3Clipboard.java:35)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.hasContents(Lwjgl3Clipboard.java:29)
+		com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput.<init>(WndTextInput.java:165)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton$1.<init>(ItemJournalButton.java:102)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.addNote(ItemJournalButton.java:102)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.customNote(ItemJournalButton.java:87)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.onClick(ItemJournalButton.java:53)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+		java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+		java.base/java.lang.reflect.Method.invoke(Method.java:569)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.press(AutoPlay.java:2096)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.window(Fuzz.java:292)
+		com.shatteredpixel.shatteredpixeldungeon.Mix.window(Mix.java:132)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.fuzz(Fuzz.java:181)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.tick(Fuzz.java:156)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:175)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.main(Fuzz.java:63)
+[LWJGL] GLFW_FORMAT_UNAVAILABLE error
+	Description : X11: Failed to convert selection to string
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwGetClipboardString(GLFW.java:4763)
+		org.lwjgl.glfw.GLFW.glfwGetClipboardString(GLFW.java:4790)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.getContents(Lwjgl3Clipboard.java:35)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.hasContents(Lwjgl3Clipboard.java:29)
+		com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput.<init>(WndTextInput.java:165)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton$1.<init>(ItemJournalButton.java:102)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.addNote(ItemJournalButton.java:102)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.customNote(ItemJournalButton.java:87)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.onClick(ItemJournalButton.java:53)
+		com.shatteredpixel.shatteredpixeldungeon.ui.Button$1.onClick(Button.java:75)
+		com.watabou.noosa.PointerArea.onSignal(PointerArea.java:82)
+		com.watabou.noosa.PointerArea.onSignal(PointerArea.java:27)
+		com.watabou.utils.Signal.dispatch(Signal.java:75)
+		com.watabou.input.PointerEvent.processPointerEvents(PointerEvent.java:173)
+		com.watabou.input.InputHandler.processAllEvents(InputHandler.java:66)
+		com.watabou.noosa.Game.update(Game.java:281)
+		com.watabou.noosa.Game.step(Game.java:246)
+		com.watabou.noosa.Game.render(Game.java:174)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:172)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.main(Fuzz.java:63)
+[LWJGL] GLFW_FORMAT_UNAVAILABLE error
+	Description : X11: Failed to convert selection to string
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwGetClipboardString(GLFW.java:4763)
+		org.lwjgl.glfw.GLFW.glfwGetClipboardString(GLFW.java:4790)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.getContents(Lwjgl3Clipboard.java:35)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.hasContents(Lwjgl3Clipboard.java:29)
+		com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput.<init>(WndTextInput.java:165)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton$1.<init>(ItemJournalButton.java:102)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.addNote(ItemJournalButton.java:102)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.customNote(ItemJournalButton.java:87)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.onClick(ItemJournalButton.java:53)
+		com.shatteredpixel.shatteredpixeldungeon.ui.Button$1.onClick(Button.java:75)
+		com.watabou.noosa.PointerArea.onSignal(PointerArea.java:82)
+		com.watabou.noosa.PointerArea.onSignal(PointerArea.java:27)
+		com.watabou.utils.Signal.dispatch(Signal.java:75)
+		com.watabou.input.PointerEvent.processPointerEvents(PointerEvent.java:173)
+		com.watabou.input.InputHandler.processAllEvents(InputHandler.java:66)
+		com.watabou.noosa.Game.update(Game.java:281)
+		com.watabou.noosa.Game.step(Game.java:246)
+		com.watabou.noosa.Game.render(Game.java:174)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:172)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.main(Fuzz.java:63)
+[GAME] @@ 배지 해금: 마스터 보물 사냥꾼 (한 판에 7500골드 획득)
+[LWJGL] GLFW_FORMAT_UNAVAILABLE error
+	Description : X11: Failed to convert selection to string
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwGetClipboardString(GLFW.java:4763)
+		org.lwjgl.glfw.GLFW.glfwGetClipboardString(GLFW.java:4790)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.getContents(Lwjgl3Clipboard.java:35)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.hasContents(Lwjgl3Clipboard.java:29)
+		com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput.<init>(WndTextInput.java:165)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton$1.<init>(ItemJournalButton.java:102)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.addNote(ItemJournalButton.java:102)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.customNote(ItemJournalButton.java:87)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.onClick(ItemJournalButton.java:53)
+		com.shatteredpixel.shatteredpixeldungeon.ui.Button$1.onClick(Button.java:75)
+		com.watabou.noosa.PointerArea.onSignal(PointerArea.java:82)
+		com.watabou.noosa.PointerArea.onSignal(PointerArea.java:27)
+		com.watabou.utils.Signal.dispatch(Signal.java:75)
+		com.watabou.input.PointerEvent.processPointerEvents(PointerEvent.java:173)
+		com.watabou.input.InputHandler.processAllEvents(InputHandler.java:66)
+		com.watabou.noosa.Game.update(Game.java:281)
+		com.watabou.noosa.Game.step(Game.java:246)
+		com.watabou.noosa.Game.render(Game.java:174)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:172)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.main(Fuzz.java:63)
+[LWJGL] GLFW_FORMAT_UNAVAILABLE error
+	Description : X11: Failed to convert selection to string
+	Stacktrace  :
+		org.lwjgl.glfw.GLFW.nglfwGetClipboardString(GLFW.java:4763)
+		org.lwjgl.glfw.GLFW.glfwGetClipboardString(GLFW.java:4790)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.getContents(Lwjgl3Clipboard.java:35)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Clipboard.hasContents(Lwjgl3Clipboard.java:29)
+		com.shatteredpixel.shatteredpixeldungeon.windows.WndTextInput.<init>(WndTextInput.java:165)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton$1.<init>(ItemJournalButton.java:102)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.addNote(ItemJournalButton.java:102)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.customNote(ItemJournalButton.java:87)
+		com.shatteredpixel.shatteredpixeldungeon.ui.ItemJournalButton.onClick(ItemJournalButton.java:53)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+		java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+		java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+		java.base/java.lang.reflect.Method.invoke(Method.java:569)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.press(AutoPlay.java:2096)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.window(Fuzz.java:292)
+		com.shatteredpixel.shatteredpixeldungeon.Mix.window(Mix.java:132)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.fuzz(Fuzz.java:181)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.tick(Fuzz.java:156)
+		com.shatteredpixel.shatteredpixeldungeon.AutoPlay.render(AutoPlay.java:175)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+		com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+		com.shatteredpixel.shatteredpixeldungeon.Fuzz.main(Fuzz.java:63)
+[GAME] 군고구마 노점 할아버지: "뭐 줄까? 속이 제일 노란 놈으로 골라 줄게."
+[GAME] ++ [영수증] 알감자 버터구이 2개 - 144코인 결제 완료
+[GAME] 군고구마 노점 할아버지: "감기 조심해!"
+[GAME] 매표소 직원: "관람권 드릴까요?"
+[GAME] 바리스타: "오늘 케이크 정말 잘 나왔어요."
+[GAME] 꼬치 노점 청년: "닭꼬치 지금 딱 맛있게 익었어요."
+[GAME] 꼬치 노점 청년: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 서점 주인: "편하게 보셔도 돼요. 비닐은 뜯지 마시고요."
+[GAME] ++ [영수증] 문제집 1개 - 180코인 결제 완료
+[GAME] 서점 주인: "다 읽으시면 감상 들려주세요."
+[GAME] 서점 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 서점 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 서점 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 약사: "그쪽 선반은 상비약이에요."
+[GAME] ++ [영수증] 안약 1개 - 84코인 결제 완료
+[GAME] 약사: "빨리 나으세요. 다시 안 오시는 게 제일 좋은 거예요."
+[GAME] 약사: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 철물점 사장: "공구는 안전하게 쓰셔야 해요."
+[GAME] 철물점 사장: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 철물점 사장: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 철물점 사장: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 코인이 물속에서 반짝이며 가라앉았다. 무사히 돌아가게 해 주세요.
+[GAME] 사탕가게 주인: "다 맛있어서 고르기 힘드시죠?"
+[GAME] 사탕가게 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 사탕가게 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 서점 주인: "편하게 보셔도 돼요. 비닐은 뜯지 마시고요."
+[GAME] 서점 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 서점 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 서점 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 서점 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] ++ [영수증] 생존 안내서 1개 - 150코인 결제 완료
+[GAME] 서점 주인: "책갈피 하나 넣어 드릴게요."
+[GAME] 서점 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 서점 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 꼬치 노점 청년: "뭐로 드릴까요?"
+[GAME] 꼬치 노점 청년: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 꼬치 노점 청년: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 꼬치 노점 청년: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 서점 주인: "편하게 보셔도 돼요. 비닐은 뜯지 마시고요."
+[GAME] 매표소 직원: "좌석은 자유석이에요."
+[GAME] 코인을 던지자 퐁당 소리가 났다. 다음 층에서는 좋은 일이 있기를!
+[GAME] 떡볶이 노점 아주머니: "떡볶이 1인분이면 충분하겠네."
+[GAME] 사탕가게 주인: "골라 담으셔도 돼요!"
+[GAME] 매점 직원: "뭐 드릴까요? 큰 걸로 드릴까요, 아주 큰 걸로 드릴까요?"
+[GAME] 매점 직원: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] ++ [영수증] 콜라 1개 - 60코인 결제 완료
+[GAME] 매점 직원: "뜨거우니까 조심하세요."
+[GAME] ++ [영수증] 사이다 5개 - 300코인 결제 완료
+[GAME] 매점 직원: "맛있게 드세요! 예고편이 끝나기 전에 다 드시는 분이 절반이에요."
+[GAME] 떡볶이 노점 아주머니: "뭐 줄까? 다 맛있어!"
+[GAME] 과일가게 주인: "그 상자가 제일 달아요."
+[GAME] 편의점 점원: "찾으시는 거 있으세요?"
+[GAME] ++ [영수증] 캔커피 1개 - 60코인 결제 완료
+[GAME] 편의점 점원: "감사합니다! 영수증은 버려 드릴까요?"
+[GAME] 편의점 점원: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] ++ [영수증] 사이다 1개 - 60코인 결제 완료
+[GAME] 편의점 점원: "감사합니다! 영수증은 버려 드릴까요?"
+[GAME] 편의점 점원: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 매표소 직원: "관람권 드릴까요?"
+[GAME] ++ [영수증] 영화 관람권 1개 - 180코인 결제 완료
+[GAME] 매표소 직원: "즐거운 관람 되세요!"
+[GAME] 붕어빵 노점 아저씨: "붕어빵은 세 마리부터 제맛이에요. 몇 마리 드릴까요?"
+[GAME] 붕어빵 노점 아저씨: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 붕어빵 노점 아저씨: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 붕어빵 노점 아저씨: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 붕어빵 노점 아저씨: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] ++ [영수증] 붕어빵 1개 - 48코인 결제 완료
+[GAME] 붕어빵 노점 아저씨: "봉투 하나 더 드릴까요?"
+[GAME] 서점 주인: "그 책 요즘 잘 나가요."
+[GAME] 과일가게 주인: "몇 개 담아 줄까요?"
+[GAME] ++ [영수증] 망고 2개 - 192코인 결제 완료
+[GAME] 과일가게 주인: "물러지기 전에 먹어요!"
+[GAME] 과일가게 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 과일가게 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 과일가게 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 과일가게 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 과일가게 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 과일가게 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] ++ [영수증] 사과 5개 - 300코인 결제 완료
+[GAME] 과일가게 주인: "고마워요, 또 와요!"
+[GAME] ++ [영수증] 귤 1개 - 54코인 결제 완료
+[GAME] 과일가게 주인: "고마워요! 하나는 바로 먹어 봐요."
+[GAME] 과일가게 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 과일가게 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] ++ [영수증] 파인애플 2개 - 96코인 결제 완료
+[GAME] 과일가게 주인: "물러지기 전에 먹어요!"
+[GAME] 과일가게 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 과일가게 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 과일가게 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 과일가게 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 과일가게 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 과일가게 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 과일가게 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 과일가게 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 과일가게 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 과일가게 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 과일가게 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 과일가게 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 과일가게 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 과일가게 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 과일가게 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 과일가게 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 과일가게 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 과일가게 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 과일가게 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 과일가게 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 과일가게 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 과일가게 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 서점 주인: "그 책 요즘 잘 나가요."
+[GAME] 서점 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 서점 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 서점 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 서점 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 서점 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 서점 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 서점 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 꼬치 노점 청년: "닭꼬치 지금 딱 맛있게 익었어요."
+[GAME] 꼬치 노점 청년: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] ++ [영수증] 닭꼬치 1개 - 72코인 결제 완료
+[GAME] 꼬치 노점 청년: "꼬치는 조심히 버려 주세요!"
+[GAME] 꼬치 노점 청년: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 꼬치 노점 청년: "소떡소떡 하나 어때요?"
+[GAME] ++ [영수증] 토마토 베이컨 꼬치 4개 - 264코인 결제 완료
+[GAME] 꼬치 노점 청년: "맛있게 드세요! 입가에 묻히고 먹는 게 정석이에요."
+[GAME] 꼬치 노점 청년: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 꼬치 노점 청년: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 꼬치 노점 청년: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] ++ [영수증] 양꼬치 1개 - 90코인 결제 완료
+[GAME] 꼬치 노점 청년: "꼬치는 조심히 버려 주세요!"
+[GAME] ++ [영수증] 닭꼬치 3개 - 216코인 결제 완료
+[GAME] 꼬치 노점 청년: "또 오세요! 숯불은 늘 피워 둘게요."
+[GAME] 꼬치 노점 청년: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 철물점 사장: "그거 튼튼해요. 제가 써 봤거든요."
+[GAME] ++ [영수증] 덕트 테이프 1개 - 90코인 결제 완료
+[GAME] 철물점 사장: "손 다치지 않게 조심해요!"
+[GAME] 철물점 사장: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 편의점 점원: "찾으시는 거 있으세요?"
+[GAME] 밀키트 가게 점원: "냉장고 문은 꼭 닫아 주세요!"
+[GAME] 밀키트 가게 점원: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 밀키트 가게 점원: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 패스트푸드점 직원: "주문은 계산대에서 도와드릴게요!"
+[GAME] 서점 주인: "편하게 보셔도 돼요. 비닐은 뜯지 마시고요."
+[GAME] 과일가게 주인: "몇 개 담아 줄까요?"
+[GAME] 과일가게 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 코인이 다른 동전들 사이에 내려앉았다. 다들 무슨 소원을 빌었을까?
+[GAME] 붕어빵 노점 아저씨: "계란빵도 방금 구웠어요."
+[GAME] 붕어빵 노점 아저씨: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 붕어빵 노점 아저씨: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 붕어빵 노점 아저씨: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 붕어빵 노점 아저씨: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] ++ [영수증] 슈크림 붕어빵 1개 - 66코인 결제 완료
+[GAME] 붕어빵 노점 아저씨: "봉투 하나 더 드릴까요?"
+[GAME] 붕어빵 노점 아저씨: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 편의점 점원: "찾으시는 거 있으세요?"
+[GAME] 철물점 사장: "필요한 거 있으면 말해요. 웬만한 건 다 있어요."
+[GAME] 사탕가게 주인: "그 병은 제가 매일 닦아요!"
+[GAME] 코인이 물속에서 반짝이며 가라앉았다. 무사히 돌아가게 해 주세요.
+[GAME] 사탕가게 주인: "그 병은 제가 매일 닦아요!"
+[GAME] ++ [영수증] 캐러멜 1개 - 60코인 결제 완료
+[GAME] 사탕가게 주인: "맛있게 드세요! 또 놀러 오세요!"
+[GAME] 옷가게 점원: "사이즈는 다 하나씩만 남았어요."
+[GAME] 옷가게 점원: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 서점 주인: "찾는 책 있으시면 불러 주세요."
+[GAME] 서점 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 옷가게 점원: "전 품목 시즌 오프예요."
+[GAME] 옷가게 점원: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 옷가게 점원: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 옷가게 점원: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 군고구마 노점 할아버지: "군밤은 봉투째 가져가."
+[GAME] 군고구마 노점 할아버지: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 과일가게 주인: "몇 개 담아 줄까요?"
+[GAME] 떡볶이 노점 아주머니: "뭐 줄까? 다 맛있어!"
+[GAME] 꼬치 노점 청년: "닭꼬치 지금 딱 맛있게 익었어요."
+[GAME] 꼬치 노점 청년: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] @@ 던전의 10층으로 돌아왔다.
+AP 도시 물건 632
+[GAME] 철물점 사장: "필요한 거 있으면 말해요. 웬만한 건 다 있어요."
+[GAME] ++ [환전] 500골드 → 500코인
+[GAME] 금은방 주인: "감사합니다. 금화는 금고에 잘 모셔 두겠습니다."
+[GAME] ++ [환전] 500골드 → 500코인
+[GAME] 금은방 주인: "정확히 세어 드렸습니다. 확인해 보시지요."
+[GAME] 치킨집 사장: "냄새 좋죠? 구경만 하고 나가신 분은 아직 없어요."
+[GAME] 치킨집 사장: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] ++ [영수증] 사이다 1개 - 60코인 결제 완료
+[GAME] 치킨집 사장: "감사합니다! 뜨거우니까 조심하세요!"
+[GAME] 치킨집 사장: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] ++ [영수증] 사이다 1개 - 60코인 결제 완료
+[GAME] 치킨집 사장: "감사합니다! 리뷰 이벤트도 하고 있어요!"
+[GAME] 군고구마 노점 할아버지: "고구마 큰 걸로 골라 줄게."
+[GAME] ++ [영수증] 가래떡 구이 1개 - 54코인 결제 완료
+[GAME] 군고구마 노점 할아버지: "고마워요, 또 와."
+[GAME] 군고구마 노점 할아버지: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] ++ [영수증] 군옥수수 5개 - 300코인 결제 완료
+[GAME] 군고구마 노점 할아버지: "고마워요, 또 와."
+[GAME] 군고구마 노점 할아버지: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] ++ [영수증] 군밤 1개 - 48코인 결제 완료
+[GAME] 군고구마 노점 할아버지: "고마워요, 또 와."
+[GAME] 사탕가게 주인: "골라 담으셔도 돼요!"
+[GAME] 바리스타: "키오스크가 어려우시면 말씀하세요!"
+[GAME] 서점 주인: "편하게 보셔도 돼요. 비닐은 뜯지 마시고요."
+[GAME] 서점 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 군고구마 노점 할아버지: "고구마 큰 걸로 골라 줄게."
+[GAME] 과일가게 주인: "그 상자가 제일 달아요."
+[GAME] 떡볶이 노점 아주머니: "뭐 줄까? 다 맛있어!"
+[GAME] ++ [영수증] 오징어튀김 1개 - 72코인 결제 완료
+[GAME] 떡볶이 노점 아주머니: "또 와요, 덤 줄게!"
+[GAME] ++ [영수증] 꼬마김밥 1개 - 60코인 결제 완료
+[GAME] 떡볶이 노점 아주머니: "또 와요, 덤 줄게!"
+[GAME] 떡볶이 노점 아주머니: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 떡볶이 노점 아주머니: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] ++ [영수증] 라볶이 1개 - 108코인 결제 완료
+[GAME] 떡볶이 노점 아주머니: "국물 흘리지 말고!"
+[GAME] 떡볶이 노점 아주머니: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 매점 직원: "팝콘 냄새 좋죠?"
+[GAME] 과일가게 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 과일가게 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 과일가게 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 과일가게 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 과일가게 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 과일가게 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 서점 주인: "편하게 보셔도 돼요. 비닐은 뜯지 마시고요."
+[GAME] 서점 주인: "그 책 요즘 잘 나가요."
+[GAME] 서점 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] ++ [영수증] 낱말 퍼즐 1개 - 72코인 결제 완료
+[GAME] 서점 주인: "다 읽으시면 감상 들려주세요."
+[GAME] 서점 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 서점 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 바리스타: "키오스크가 어려우시면 말씀하세요!"
+[GAME] 약사: "그쪽 선반은 상비약이에요."
+[GAME] ++ [영수증] 파스 1개 - 84코인 결제 완료
+[GAME] 약사: "하루 세 번이 아니라, 필요할 때 한 번이에요."
+[GAME] 밀키트 가게 점원: "그건 혼자 드시기에 딱 좋은 양이에요."
+[GAME] 밀키트 가게 점원: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 코인을 던지자 퐁당 소리가 났다. 다음 층에서는 좋은 일이 있기를!
+[GAME] 과일가게 주인: "몇 개 담아 줄까요?"
+[GAME] 사탕가게 주인: "그 병은 제가 매일 닦아요!"
+[GAME] ++ [영수증] 캐러멜 1개 - 60코인 결제 완료
+[GAME] 사탕가게 주인: "감사합니다! 양치는 꼭 하세요!"
+[GAME] 서점 주인: "그 책 요즘 잘 나가요."
+[GAME] 서점 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 서점 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 서점 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 서점 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 밀키트 가게 점원: "어떤 요리를 해 보시겠어요?"
+[GAME] 밀키트 가게 점원: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 밀키트 가게 점원: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] ++ [영수증] 갈비찜 밀키트 1개 - 288코인 결제 완료
+[GAME] 밀키트 가게 점원: "감사합니다! 조리법은 뒷면에 있어요!"
+[GAME] 사탕가게 주인: "그 병은 제가 매일 닦아요!"
+[GAME] 매표소 직원: "관람권 드릴까요?"
+[GAME] ++ [영수증] 영화 관람권 2개 - 360코인 결제 완료
+[GAME] 매표소 직원: "즐거운 관람 되세요!"
+[GAME] 옷가게 점원: "한번 대 보세요. 정말 잘 어울리세요!"
+AP 기술 한 바퀴 WARRIOR false GLADIATOR 632
+AP 판 2 WARRIOR 도전 160
+[GAME] @@ 던전의 1층으로 내려왔다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 초보 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 능숙한 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 베테랑 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 마스터 탐험가
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] ++ 레벨 업! +정확성, +회피, +5 최대 체력!
+[GAME] ++ +1 특성 포인트!
+[GAME] @@ 배지 획득: 최고의 탐험가
+[GAME] ++ 당신에게 힘을 모두 전수한 가면은 산산조각났다!
+[GAME] ++ 당신의 방어구가 변화함에 따라, 왕관은 밝게 빛나다가 산산조각나 버렸다!
+[GAME] @@ 배지 획득: 베테랑 인챈터
+[GAME] @@ 던전의 4층으로 돌아왔다.
+[GAME] ** 당신은 진한 풀 냄새를 맡았다.
+[GAME] ** 당신은 매우 강력한 존재가 있음을 느낀다.
+[GAME] @@ 당신은 유리와 돌로 이루어진 밝고 시끄러운 도시 한가운데에서 정신을 차렸다. 아무래도 이곳이 현대 세계인 것 같다. 길 건너편에 있는 _금은방_에서 금화를 이 세계의 돈으로 교환할 수 있을 것 같다.
+[GAME] ++ 현대 세계에서만 사용할 수 있는 코인 1500개를 받았다!
+[GAME] @@ 던전의 10층으로 돌아왔다.
+AP 도시 물건 632
+[GAME] 코인이 물속에서 반짝이며 가라앉았다. 무사히 돌아가게 해 주세요.
+[GAME] 사탕가게 주인: "골라 담으셔도 돼요!"
+[GAME] 철물점 사장: "필요한 거 있으면 말해요. 웬만한 건 다 있어요."
+[GAME] 떡볶이 노점 아주머니: "떡볶이 1인분이면 충분하겠네."
+[GAME] ++ [영수증] 군만두 1개 - 66코인 결제 완료
+[GAME] 떡볶이 노점 아주머니: "또 와요, 덤 줄게!"
+[GAME] ++ [영수증] 군만두 5개 - 330코인 결제 완료
+[GAME] 떡볶이 노점 아주머니: "또 와요, 덤 줄게!"
+[GAME] ++ [영수증] 꼬마김밥 1개 - 60코인 결제 완료
+[GAME] 떡볶이 노점 아주머니: "또 와요, 덤 줄게!"
+[GAME] 밀키트 가게 점원: "냉장고 문은 꼭 닫아 주세요!"
+[GAME] 서점 주인: "그 책 요즘 잘 나가요."
+[GAME] 매표소 직원: "오늘 영화 다 재밌어요."
+[GAME] 붕어빵 노점 아저씨: "호떡은 종이컵에 담아 드릴게요."
+[GAME] 패스트푸드점 직원: "감자튀김 지금 막 나왔어요!"
+[GAME] ++ [영수증] 새우버거 1개 - 126코인 결제 완료
+[GAME] 패스트푸드점 직원: "케첩 더 필요하시면 말씀하세요!"
+[GAME] 바리스타: "키오스크가 어려우시면 말씀하세요!"
+[GAME] ++ [영수증] 스콘 1개 - 78코인 결제 완료
+[GAME] 바리스타: "주문하신 것 나왔습니다! 맛있게 드세요."
+[GAME] ++ [영수증] 녹차 라떼 1개 - 96코인 결제 완료
+[GAME] 바리스타: "감사합니다! 컵은 다 드시고 분리수거해 주세요."
+[GAME] ++ [영수증] 컵 커피 1개 - 90코인 결제 완료
+[GAME] 바리스타: "감사합니다! 컵은 다 드시고 분리수거해 주세요."
+[GAME] 바리스타: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] ++ [영수증] 레모네이드 2개 - 168코인 결제 완료
+[GAME] 바리스타: "천천히 드세요. 식으면 식은 대로 맛있어요."
+[GAME] 서점 주인: "편하게 보셔도 돼요. 비닐은 뜯지 마시고요."
+[GAME] ++ [영수증] 생존 안내서 1개 - 150코인 결제 완료
+[GAME] 서점 주인: "책갈피 하나 넣어 드릴게요."
+[GAME] 서점 주인: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] ++ 머리띠 소품을 쓰고 찍었다. 던전에 돌아가면 아무도 믿지 않을 것이다.
+[GAME] 약사: "반창고는 오른쪽, 해독제는 그 아래 칸이에요."
+[GAME] ++ [영수증] 해독제 1개 - 108코인 결제 완료
+[GAME] 약사: "하루 세 번이 아니라, 필요할 때 한 번이에요."
+[GAME] 패스트푸드점 직원: "감자튀김 지금 막 나왔어요!"
+[GAME] ++ [영수증] 감자튀김 5개 - 360코인 결제 완료
+[GAME] 패스트푸드점 직원: "주문하신 메뉴 나왔습니다! 이번엔 3초 걸렸어요!"
+[GAME] 사탕가게 주인: "그 병은 제가 매일 닦아요!"
+[GAME] ++ [영수증] 초콜릿 트러플 1개 - 102코인 결제 완료
+[GAME] 사탕가게 주인: "감사합니다! 하나 더 넣었어요. 사장님한테는 비밀이에요!"
+[GAME] 패스트푸드점 직원: "주문은 계산대에서 도와드릴게요!"
+[GAME] ++ [영수증] 소프트콘 1개 - 60코인 결제 완료
+[GAME] 패스트푸드점 직원: "감사합니다! 포장지는 천천히 벗기세요. 소스가 기다리고 있어요!"
+[GAME] ++ [영수증] 애플파이 1개 - 78코인 결제 완료
+[GAME] 패스트푸드점 직원: "주문하신 메뉴 나왔습니다! 이번엔 3초 걸렸어요!"
+[GAME] 옷가게 점원: "한번 대 보세요. 정말 잘 어울리세요!"
+[GAME] 옷가게 점원: "전 품목 시즌 오프예요."
+[GAME] ++ [영수증] 패딩 점퍼 2개 - 384코인 결제 완료
+[GAME] 옷가게 점원: "잘 어울리실 거예요!"
+[GAME] ++ [영수증] 후드티 1개 - 96코인 결제 완료
+[GAME] 옷가게 점원: "교환은 일주일 안에, 영수증 꼭 챙기세요."
+[GAME] ++ [영수증] 가죽 재킷 2개 - 576코인 결제 완료
+[GAME] 옷가게 점원: "교환은 일주일 안에, 영수증 꼭 챙기세요."
+[GAME] ++ [영수증] 트렌치코트 1개 - 288코인 결제 완료
+[GAME] 옷가게 점원: "잘 어울리실 거예요!"
+[GAME] 과일가게 주인: "몇 개 담아 줄까요?"
+[GAME] ++ [영수증] 딸기 2개 - 66코인 결제 완료
+[GAME] 과일가게 주인: "고마워요, 또 와요!"
+[GAME] ++ [영수증] 포도 1개 - 84코인 결제 완료
+[GAME] 과일가게 주인: "물러지기 전에 먹어요!"
+[GAME] ++ [영수증] 키위 2개 - 132코인 결제 완료
+[GAME] 과일가게 주인: "물러지기 전에 먹어요!"
+[GAME] ++ [영수증] 딸기 6개 - 198코인 결제 완료
+[GAME] 과일가게 주인: "고마워요, 또 와요!"
+[GAME] 꼬치 노점 청년: "뭐로 드릴까요?"
+[GAME] ++ [영수증] 삼겹 대파꼬치 2개 - 168코인 결제 완료
+[GAME] 꼬치 노점 청년: "맛있게 드세요! 입가에 묻히고 먹는 게 정석이에요."
+[GAME] ++ [영수증] 핫바 2개 - 120코인 결제 완료
+[GAME] 편의점 점원: "감사합니다. 조심히 가세요. …정말로요. 요즘 바깥이 좀 이상하잖아요."
+[GAME] ++ [영수증] 편의점 도시락 1개 - 150코인 결제 완료
+[GAME] 편의점 점원: "감사합니다. 조심히 가세요. …정말로요. 요즘 바깥이 좀 이상하잖아요."
+[GAME] 꼬치 노점 청년: "닭꼬치 지금 딱 맛있게 익었어요."
+[GAME] 편의점 점원: "음료는 냉장고에서 고르시면 돼요!"
+[GAME] 편의점 점원: "음료는 냉장고에서 고르시면 돼요!"
+[GAME] 떡볶이 노점 아주머니: "어묵은 하나 사면 하나 더 줘요."
+[GAME] 떡볶이 노점 아주머니: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 떡볶이 노점 아주머니: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 철물점 사장: "그거 튼튼해요. 제가 써 봤거든요."
+[GAME] ++ [영수증] 장도리 1개 - 360코인 결제 완료
+[GAME] 철물점 사장: "손 다치지 않게 조심해요!"
+[GAME] 철물점 사장: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] ++ [영수증] 호루라기 1개 - 120코인 결제 완료
+[GAME] 철물점 사장: "손 다치지 않게 조심해요!"
+[GAME] 편의점 점원: "음료는 냉장고에서 고르시면 돼요!"
+[GAME] 붕어빵 노점 아저씨: "호떡은 종이컵에 담아 드릴게요."
+[GAME] @@ 던전의 10층으로 돌아왔다.
+AP 도시 물건 632
+[GAME] 꼬치 노점 청년: "닭꼬치 지금 딱 맛있게 익었어요."
+[GAME] 옷가게 점원: "전 품목 시즌 오프예요."
+[GAME] 편의점 점원: "그 진열대는 오늘 아침에 채워 놨어요. 맨 뒤에 있는 게 제일 신선해요. 비밀이에요."
+[GAME] 코인을 던지고 눈을 감았다. 왠지 마음이 가벼워졌다.
+[GAME] 코인이 다른 동전들 사이에 내려앉았다. 다들 무슨 소원을 빌었을까?
+[GAME] 옷가게 점원: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 서점 주인: "찾는 책 있으시면 불러 주세요."
+[GAME] 떡볶이 노점 아주머니: "뭐 줄까? 다 맛있어!"
+[GAME] ++ [영수증] 순대 1개 - 84코인 결제 완료
+[GAME] 떡볶이 노점 아주머니: "식기 전에 먹어요. 떡은 사람을 기다려 주질 않아."
+[GAME] 떡볶이 노점 아주머니: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 떡볶이 노점 아주머니: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] ++ [영수증] 순대 1개 - 84코인 결제 완료
+[GAME] 떡볶이 노점 아주머니: "또 와요, 덤 줄게!"
+[GAME] ++ [영수증] 김말이 튀김 1개 - 54코인 결제 완료
+[GAME] 떡볶이 노점 아주머니: "또 와요, 덤 줄게!"
+[GAME] ++ [영수증] 순대 1개 - 84코인 결제 완료
+[GAME] 떡볶이 노점 아주머니: "국물 흘리지 말고!"
+[GAME] 떡볶이 노점 아주머니: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 떡볶이 노점 아주머니: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 옷가게 점원: "사이즈는 다 하나씩만 남았어요."
+[GAME] 옷가게 점원: "그 상품은 다 팔렸어요. 다음에 또 들어와요!"
+[GAME] 패스트푸드점 직원: "주문은 계산대에서 도와드릴게요!"
+[GAME] 옷가게 점원: "한번 대 보세요. 정말 잘 어울리세요!"
+[GAME] 떡볶이 노점 아주머니: "떡볶이 1인분이면 충분하겠네."
+AP END 시간 판 2 동작 3065 저장 1 한 일 {갑옷 HeroicLeap=1, 기술=767, 꺼진 뒤 이어 하기=4, 배속 1=13, 배속 2=8, 배속 3=7, 배속 5=8, 이동=2, 전직 BERSERKER=1, 창 ItemJournalButton$1=19, 창 ModernClerk$3=44, 창 ModernClerk$4=23, 창 ModernClerk$5=11, 창 WndBag=65, 창 WndBurgerSet=8, 창 WndInfoItem=20, 창 WndModernBuy=445, 창 WndModernShop=992, 창 WndTitledMessage=406, 창 WndTradeItem=48, 창 WndVending=25, 한 바퀴=1, 홈 버튼=67, 홈 버튼 바쁜 중=2, 화면 돌리기=5}
