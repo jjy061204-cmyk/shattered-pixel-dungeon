@@ -198,6 +198,33 @@ public class SPDSettings extends GameSettings {
 		return getBoolean(KEY_SYSTEMFONT, Languages.requiresSmoothFont(language()));
 	}
 
+	//모드: 이슬과 씨앗 자동 줍기 · 게임 속도 (01-01, 사용자 요청). 둘 다 프레임·차례마다 물으므로 적어 둠
+	public static final String KEY_AUTO_PICKUP = "auto_pickup";
+	public static final String KEY_GAME_SPEED  = "game_speed";
+	public static final int[] SPEEDS = { 1, 2, 3, 5 };
+
+	private static Boolean autoPickup = null;
+	private static int gameSpeed = 0;
+
+	public static void autoPickup( boolean value ){
+		put( KEY_AUTO_PICKUP, autoPickup = value );
+	}
+
+	public static boolean autoPickup(){
+		Boolean on = autoPickup;
+		if (on == null) autoPickup = on = getBoolean( KEY_AUTO_PICKUP, false );
+		return on;
+	}
+
+	public static void gameSpeed( int value ){
+		put( KEY_GAME_SPEED, gameSpeed = value );
+	}
+
+	public static int gameSpeed(){
+		if (gameSpeed <= 0) gameSpeed = getInt( KEY_GAME_SPEED, 1, 1, 5 );
+		return gameSpeed;
+	}
+
 	public static void vibration(boolean value){
 		put(KEY_VIBRATION, value);
 	}

@@ -176,13 +176,16 @@ public class FloatingText extends RenderedTextBlock {
 		super.update();
 		
 		if (timeLeft >= 0) {
-			if ((timeLeft -= Game.elapsed) <= 0) {
+			//모드: 빠르게 할 때도 읽을 수 있게 2배까지만 빨라짐
+			int speed = com.shatteredpixel.shatteredpixeldungeon.SPDSettings.gameSpeed();
+			float elapsed = speed <= 2 ? Game.elapsed : Game.elapsed * 2 / speed;
+			if ((timeLeft -= elapsed) <= 0) {
 				kill();
 			} else {
 				float p = timeLeft / LIFESPAN;
 				alpha( p > 0.5f ? 1 : p * 2 );
 				
-				float yMove = (DISTANCE / LIFESPAN) * Game.elapsed;
+				float yMove = (DISTANCE / LIFESPAN) * elapsed;
 				y -= yMove;
 				for (RenderedText t : words){
 					t.y -= yMove;

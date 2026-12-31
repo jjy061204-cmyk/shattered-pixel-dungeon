@@ -199,10 +199,12 @@ public class Ratmogrify extends ArmorAbility {
 
 		private Mob original;
 		private boolean allied;
+		private boolean golden = false;   //모드: 황금 개체가 변한 쥐 (쓰러지면 전리품, 풀려나면 다시 황금 개체)
 
 		public void setup(Mob original) {
 			this.original = original;
 			original.clearTime();
+			golden = original.buff( com.shatteredpixel.shatteredpixeldungeon.actors.buffs.GoldenEnemy.class ) != null;
 
 			HP = original.HP;
 			HT = original.HT;
@@ -238,6 +240,8 @@ public class Ratmogrify extends ArmorAbility {
 				Mob original = getOriginal();
 				this.original = null;
 				GameScene.add(original);
+				if (golden) Buff.affect( original, com.shatteredpixel.shatteredpixeldungeon.actors.buffs.GoldenEnemy.class );
+				golden = false;
 
 				EXP = 0;
 				destroy();
@@ -264,6 +268,9 @@ public class Ratmogrify extends ArmorAbility {
 				original.pos = pos;
 				//the specific ally buff doesn't matter here, we just want to process ally effects
 				AllyBuff.affectAndLoot(original, Dungeon.hero, ScrollOfSirensSong.Enthralled.class);
+				original.fellGolden = golden;
+				golden = false;
+				com.shatteredpixel.shatteredpixeldungeon.actors.buffs.GoldenEnemy.onDeath( original );
 			}
 		}
 
@@ -297,6 +304,8 @@ public class Ratmogrify extends ArmorAbility {
 
 		@Override
 		public void destroy() {
+			fellGolden |= golden;
+			golden = false;
 			super.destroy();
 			if (alignment == Alignment.ENEMY && original != null) {
 				Bestiary.setSeen(original.getClass());
@@ -324,6 +333,7 @@ public class Ratmogrify extends ArmorAbility {
 			super.storeInBundle(bundle);
 			bundle.put(ORIGINAL, original);
 			bundle.put(ALLIED, allied);
+			bundle.put("golden", golden);
 		}
 
 		@Override
@@ -335,6 +345,7 @@ public class Ratmogrify extends ArmorAbility {
 			EXP = original.EXP;
 
 			allied = bundle.getBoolean(ALLIED);
+			golden = bundle.getBoolean("golden");
 			if (allied) alignment = Alignment.ALLY;
 		}
 	}

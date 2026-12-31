@@ -373,6 +373,11 @@ public class WndSettings extends WndTabbed {
 		ColorBlock sep2;
 		CheckBox chkFont;
 		CheckBox chkVibrate;
+		//모드: 자동 줍기와 게임 속도 (01-01)
+		ColorBlock sep3;
+		CheckBox chkPickup;
+		RenderedTextBlock speedDesc;
+		RedButton[] btnSpeed;
 
 		@Override
 		protected void createChildren() {
@@ -606,6 +611,36 @@ public class WndSettings extends WndTabbed {
 				chkVibrate.checked(SPDSettings.vibration());
 			}
 			add(chkVibrate);
+
+			sep3 = new ColorBlock(1, 1, 0xFF000000);
+			add(sep3);
+
+			chkPickup = new CheckBox(Messages.get(this, "auto_pickup")){
+				@Override
+				protected void onClick() {
+					super.onClick();
+					SPDSettings.autoPickup(checked());
+				}
+			};
+			chkPickup.checked(SPDSettings.autoPickup());
+			add(chkPickup);
+
+			speedDesc = PixelScene.renderTextBlock(Messages.get(this, "game_speed"), 9);
+			add(speedDesc);
+
+			btnSpeed = new RedButton[SPDSettings.SPEEDS.length];
+			for (int i = 0; i < btnSpeed.length; i++){
+				final int speed = SPDSettings.SPEEDS[i];
+				btnSpeed[i] = new RedButton(Messages.get(this, "speed", speed)){
+					@Override
+					protected void onClick() {
+						SPDSettings.gameSpeed(speed);
+						for (int j = 0; j < btnSpeed.length; j++) btnSpeed[j].textColor(SPDSettings.SPEEDS[j] == speed ? TITLE_COLOR : WHITE);
+					}
+				};
+				if (SPDSettings.gameSpeed() == speed) btnSpeed[i].textColor(TITLE_COLOR);
+				add(btnSpeed[i]);
+			}
 		}
 
 		@Override
@@ -653,6 +688,15 @@ public class WndSettings extends WndTabbed {
 				chkVibrate.setRect(0, chkFont.bottom() + GAP, width, BTN_HEIGHT);
 				height = chkVibrate.bottom();
 			}
+
+			sep3.size(width, 1);
+			sep3.y = height + GAP;
+			chkPickup.setRect(0, sep3.y + 1 + GAP, width, BTN_HEIGHT);
+			speedDesc.setPos((width - speedDesc.width())/2f, chkPickup.bottom() + 3*GAP);
+			PixelScene.align(speedDesc);
+			float bw = (width - (btnSpeed.length - 1)*GAP) / btnSpeed.length;
+			for (int i = 0; i < btnSpeed.length; i++) btnSpeed[i].setRect(i*(bw + GAP), speedDesc.bottom() + 2*GAP, bw, BTN_HEIGHT);
+			height = btnSpeed[0].bottom();
 		}
 
 	}
