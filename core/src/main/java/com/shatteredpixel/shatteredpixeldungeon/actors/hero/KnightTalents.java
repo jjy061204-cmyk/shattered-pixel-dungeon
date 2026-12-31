@@ -105,9 +105,10 @@ public class KnightTalents {
 		return p <= 0 ? 0 : 28 - 8 * p;
 	}
 
-	//전장의 호흡: 적을 처치하면 — 공격: 기세 +1/2 · 방어: 인장의 방어막 2/4
+	//전장의 호흡: 적을 처치하면 — 공격: 기세 +1/2 (검술 기술과 오의로 처치한 것은 빼고 — 여럿을 쓸어버려 기세를 모두 되찾지 못하게) · 방어: 인장의 방어막 2/4
 	public static void onKill( Hero hero ){
-		rouse( hero, on( hero, Talent.BATTLE_BREATH, true ) );
+		Swordsmanship s = Swordsmanship.of( hero );
+		if (s != null && !s.art) rouse( hero, on( hero, Talent.BATTLE_BREATH, true ) );
 		refill( hero, 2 * on( hero, Talent.BATTLE_BREATH, false ) );
 	}
 

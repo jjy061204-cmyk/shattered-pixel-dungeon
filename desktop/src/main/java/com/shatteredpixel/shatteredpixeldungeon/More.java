@@ -481,7 +481,7 @@ r = new RingOfFocus(); r.identify(); r.level( lv ); h.belongings.ring = r; r.act
 	static Mob[] kf = new Mob[4]; static int[] kh = new int[4]; static float kt; static int kp;
 	static void kfoes( Hero h, int[][] at, int hp ){ a.clear( h, 0, 0 ); for (int i = 0; i < 4; i++){ kf[i] = foe( at[i][0], at[i][1], hp ); kh[i] = kf[i].HP; } }
 	static String kd(){ String r = ""; for (int i = 0; i < 4; i++) r += " " + (kh[i] - kf[i].HP) + (kf[i].buff( Posture.Toppled.class ) != null ? "무너짐" : kf[i].buff( Posture.class ) != null ? "(" + kf[i].buff( Posture.class ).broken() + ")" : ""); return r; }
-	static void kstyle( Hero h, int i, int pts ) throws Exception { a.sch( h, KST[i] ); for (LinkedHashMap<Talent, Integer> t : h.talents) for (Talent k : t.keySet()) if (h.talents.indexOf( t ) < 3) t.put( k, Math.min( pts, k.maxPoints() ) ); h.belongings.weapon = arm( i == 5 ? Greatsword.class : i == 2 ? Hwando.class : Longsword.class, 3, null ); h.belongings.secondWep = i == 4 ? arm( Scimitar.class, 3, null ) : null; }
+	static void kstyle( Hero h, int i, int pts ) throws Exception { a.sch( h, KST[i] ); Buff.detach( h, Swordsmanship.Bulwark.class ); for (LinkedHashMap<Talent, Integer> t : h.talents) for (Talent k : t.keySet()) if (h.talents.indexOf( t ) < 3) t.put( k, Math.min( pts, k.maxPoints() ) ); h.belongings.weapon = arm( i == 5 ? Greatsword.class : i == 2 ? Hwando.class : Longsword.class, 3, null ); h.belongings.secondWep = i == 4 ? arm( Scimitar.class, 3, null ) : null; }
 	static String kpart = ""; static void kfilm( String part, String tag, int n ){ if (part.equals( kpart )) a.film( tag, n ); }
 	// 무심의 일격·무월참·쌍룡 회천의 이펙트 (n03_knightfx, 12-29)
 	static int dragons(){ int n = 0; for (com.watabou.noosa.Gizmo g : kids( kids( Game.scene() ) )) if (g instanceof com.shatteredpixel.shatteredpixeldungeon.effects.TwinDragons && g.exists && g.alive) n++; return n; }
@@ -794,11 +794,11 @@ r = new RingOfFocus(); r.identify(); r.level( lv ); h.belongings.ring = r; r.act
 		KnightGuard g = h.buff( KnightGuard.class ); if (g.shielding() > 0) g.decShield( g.shielding() ); h.HT = h.HP = 5000; bare( kf[0] ); kf[0].HP = kf[0].HT;
 	}
 	static int osh( Hero h ){ OathShield o = h.buff( OathShield.class ); return o == null ? 0 : o.shielding(); }
-	static double avg( Hero h, int n ){ double x = 0; for (int i = 0; i < n; i++){ int b = kf[0].HP; h.attack( kf[0], 1, 0, Char.INFINITE_ACCURACY ); x += b - kf[0].HP; } return x / n; }
+	static double avg( Hero h, int n ){ double x = 0; Swordsmanship.of( h ).art = true; for (int i = 0; i < n; i++){ int b = kf[0].HP; h.attack( kf[0], 1, 0, Char.INFINITE_ACCURACY ); x += b - kf[0].HP; } Swordsmanship.of( h ).art = false; return x / n; }
 	static void oath( Hero h ) throws Exception {
 		st++; int k = 0; wait( 1000 ); if (h.buff( Hunger.class ) != null) h.buff( Hunger.class ).satisfy( 100 ); Swordsmanship s = Swordsmanship.of( h ); final com.shatteredpixel.shatteredpixeldungeon.actors.hero.sword.SwordArt O = com.shatteredpixel.shatteredpixeldungeon.actors.hero.sword.SwordArt.GUARD_OATH; KnightGuard g = h.buff( KnightGuard.class );
 		if (st == ++k){ Gdx.graphics.setWindowedMode( 1200, 900 ); wait( 3500 ); a.arena( h ); return; }
-		if (st == ++k){ h.lvl = 24; h.STR = 20; h.updateHT( true ); h.belongings.armor.level( 0 ); kfoes( h, new int[][]{ { 1, 0 }, { 5, 3 }, { 5, 2 }, { 5, 1 } }, 9000000 ); fresh( h, s, true, 0 ); sub = 0; return; }
+		if (st == ++k){ h.lvl = 24; h.STR = 20; h.updateHT( true ); h.belongings.armor.level( 0 ); if (h.belongings.armor.checkSeal() == null) h.belongings.armor.affixSeal( new com.shatteredpixel.shatteredpixeldungeon.items.CompleteSeal() ); ck( g.maxShield() > 0, "인장 " + g.maxShield() ); kfoes( h, new int[][]{ { 1, 0 }, { 5, 3 }, { 5, 2 }, { 5, 1 } }, 9000000 ); fresh( h, s, true, 0 ); sub = 0; return; }
 		// 1. 방어 자세에서 네 번: 세 겹에서 멈춤
 		if (st == ++k){ s.gainMomentum( 6 ); set( Swordsmanship.class, s, "focus", false ); kt = now(); if (sub == 0) a.film( "oath", 14 ); O.use( h ); wait( 1300 ); return; }
 		if (st == ++k){ a.live = 0; int L = OathShield.layer( h ), want = Math.min( 3, sub + 1 ) * L; ck( h.ready && osh( h ) == want && h.buff( OathShield.class ).layers() == Math.min( 3, sub + 1 ) && s.momentum() == 4 && s.focused() && now() - kt == 1, "서약 " + (sub + 1) + "번: 방어막 " + osh( h ) + "/" + want + " 겹 " + h.buff( OathShield.class ).layers() + " 기세 " + s.momentum() + " 집중 " + s.focused() + " 시간 " + (now() - kt) ); a.shot( "layers" + sub, 1 ); if (++sub < 4) st -= 2; else sub = 0; return; }
@@ -819,17 +819,17 @@ r = new RingOfFocus(); r.identify(); r.level( lv ); h.belongings.ring = r; r.act
 		// 6. 특성을 자세마다 하나씩
 		if (st == ++k){
 			Talent[] T = { Talent.FIELD_MEAL, Talent.SEAL_OATH, Talent.OPENING_BLOW, Talent.FIRM_STANCE, Talent.ANSWERING_BLADE, Talent.QUICK_STANCE, Talent.BATTLE_BREATH, Talent.HEAVY_TRAINING, Talent.KEEN_FOCUS, Talent.INDOMITABLE, Talent.COMMANDING_PRESENCE, Talent.ROYAL_SHIELD, Talent.STERN_JUDGMENT };
-			for (Talent q : T) for (int p = 0; p <= q.maxPoints(); p += q.maxPoints()) for (int z = 0; z < 2; z++){
+			if (sub < T.length){ Talent q = T[sub++]; st--; for (int p = 0; p <= q.maxPoints(); p += q.maxPoints()) for (int z = 0; z < 2; z++){
 				boolean gd = z == 1; fresh( h, s, gd, 0 ); for (LinkedHashMap<Talent, Integer> t : h.talents) if (t.containsKey( q )) t.put( q, p ); String r = "";
 				switch (q){
 					case FIELD_MEAL: KnightTalents.onFoodEaten( h ); r = "기세 " + s.momentum() + " 인장 " + g.shielding() + "/" + g.maxShield(); break;
-					case SEAL_OATH: { g.refill( 99 ); int mx = g.maxShield(); double d = avg( h, 3000 ); g.decShield( g.shielding() ); set( KnightGuard.class, g, "partial", 0f ); int t = 0; while (g.shielding() < mx && t < 900){ g.act(); t++; } r = "최대 " + mx + " 피해 " + r1( d ) + " 가득 차기까지 " + t + "턴"; break; }
+					case SEAL_OATH: { g.refill( 99 ); int mx = g.maxShield(); double d = avg( h, 800 ); g.decShield( g.shielding() ); set( KnightGuard.class, g, "partial", 0f ); int t = 0; while (g.shielding() < mx && t < 900){ g.act(); t++; } r = "최대 " + mx + " 피해 " + r1( d ) + " 가득 차기까지 " + t + "턴"; break; }
 					case OPENING_BLOW: { h.attack( kf[0], 1, 0, Char.INFINITE_ACCURACY ); r = "기세 " + s.momentum() + " 집중까지 " + s.focusLeft(); break; }
-					case FIRM_STANCE: { double d = avg( h, 3000 ); int b = h.HP; for (int i = 0; i < 20; i++) h.damage( 100, new Rat() ); r = "피해 " + r1( d ) + " 받음(100) " + (b - h.HP) / 20; break; }
-					case ANSWERING_BLADE: { double d = 0; for (int i = 0; i < 1500; i++){ h.HP = h.HT; if (gd){ s.fillFocus(); kf[0].attack( h, 1, 0, 1 ); set( Swordsmanship.class, s, "riposteReady", p > 0 ); } else h.damage( 5, kf[0] ); int b = kf[0].HP; h.attack( kf[0], 1, 0, Char.INFINITE_ACCURACY ); d += b - kf[0].HP; h.attack( kf[0], 1, 0, Char.INFINITE_ACCURACY ); } r = "다음 피해 " + r1( d / 1500 ); break; }
+					case FIRM_STANCE: { double d = avg( h, 800 ); int b = h.HP; for (int i = 0; i < 20; i++) h.damage( 100, new Rat() ); r = "피해 " + r1( d ) + " 받음(100) " + (b - h.HP) / 20; break; }
+					case ANSWERING_BLADE: { double d = 0; for (int i = 0; i < 300; i++){ h.HP = h.HT; if (gd){ s.fillFocus(); kf[0].attack( h, 1, 0, 1 ); set( Swordsmanship.class, s, "riposteReady", p > 0 ); } else h.damage( 5, kf[0] ); int b = kf[0].HP; h.attack( kf[0], 1, 0, Char.INFINITE_ACCURACY ); d += b - kf[0].HP; h.attack( kf[0], 1, 0, Char.INFINITE_ACCURACY ); } r = "다음 피해 " + r1( d / 300 ); break; }
 					case QUICK_STANCE: s.swap(); s.swap(); s.swap(); s.swap(); r = "네 번 바꾼 뒤 기세 " + s.momentum() + " 집중 " + get( Swordsmanship.class, s, "focus" ); break;
 					case BATTLE_BREATH: Swordsmanship.onKill( h ); r = "기세 " + s.momentum() + " 인장 " + g.shielding(); break;
-					case HEAVY_TRAINING: { double d = avg( h, 4000 ), dr = 0; for (int i = 0; i < 4000; i++) dr += h.drRoll(); r = "피해 " + r1( d ) + " 방어력 " + r1( dr / 4000 ) + " 갑옷 " + h.belongings.armor.tier; break; }
+					case HEAVY_TRAINING: { double d = avg( h, 1500 ), dr = 0; for (int i = 0; i < 4000; i++) dr += h.drRoll(); r = "피해 " + r1( d ) + " 방어력 " + r1( dr / 4000 ) + " 갑옷 " + h.belongings.armor.tier; break; }
 					case KEEN_FOCUS: for (int i = 0; i < 6; i++){ s.spendMomentum( 1 ); h.attack( kf[0], 1, 0, Char.INFINITE_ACCURACY ); } stance( s, !gd ); stance( s, gd ); r = "여섯 번 친 뒤 기세 " + s.momentum() + " 집중 " + s.focusLeft() + "턴"; break;
 					case INDOMITABLE: KnightTalents.onHeld( h ); r = "방어막 " + h.shielding() + "/" + h.HT + " 기세 " + s.momentum(); break;
 					case COMMANDING_PRESENCE: KnightTalents.onArtHit( h, kf[0] ); r = bs( kf[0] ); break;
@@ -837,9 +837,9 @@ r = new RingOfFocus(); r.identify(); r.level( lv ); h.belongings.ring = r; r.act
 					case STERN_JUDGMENT: r = "되받아치기 +" + KnightTalents.ironOath( h ) + " 응징 x" + KnightTalents.sternBlow( h ); break;
 				}
 				log( "TAL " + q.title() + " +" + p + (gd ? " 방어: " : " 공격: ") + r );
-			} return; }
+			} } else sub = 0; return; }
 		// 7. 한 적과 1000턴: 방어 자세로 서약을 되풀이할 때 얼마나 막는지 (특성 0 · 최대, 서약 위주 · 철벽 위주)
-		if (st == ++k){ for (int z = 0; z < 4; z++){ fresh( h, s, true, z % 2 == 0 ? 0 : 3 ); int par = 0, wall = 0, swear = 0, w = 0, soak = 0, full = 0; for (int t = 0; t < 1000; t++){ h.HP = h.HT; Swordsmanship.Bulwark b = h.buff( Swordsmanship.Bulwark.class ); if (w > 0 && --w == 0 && b != null) b.detach(); boolean f = s.focused(); if (z >= 2 && s.momentum() >= 6){ s.spendMomentum( 6 ); w = KnightTalents.bulwarkTurns( h ); Buff.affect( h, Swordsmanship.Bulwark.class, 99f ); wall++; } else if (z < 2 && !f && s.momentum() >= 2){ s.spendMomentum( 2 ); OathShield.gain( h, OathShield.layer( h ) ); s.swearFocus(); swear++; } else h.attack( kf[0], 1, 0, 1 ); int sh = h.shielding(), hp = h.HP; if (Swordsmanship.parries( h )){ kf[0].attack( h, 1, 0, 1 ); par++; } else h.damage( 30, kf[0] ); soak += Math.max( 0, sh - h.shielding() ); full += hp - h.HP; s.act(); if (h.buff( OathShield.class ) != null) h.buff( OathShield.class ).act(); }
+		if (st == ++k){ { int z = sub++; if (sub < 4) st--; else sub = 0; fresh( h, s, true, z % 2 == 0 ? 0 : 3 ); int par = 0, wall = 0, swear = 0, w = 0, soak = 0, full = 0; for (int t = 0; t < 1000; t++){ h.HP = h.HT; Swordsmanship.Bulwark b = h.buff( Swordsmanship.Bulwark.class ); if (w > 0 && --w == 0 && b != null) b.detach(); boolean f = s.focused(); if (z >= 2 && s.momentum() >= 6){ s.spendMomentum( 6 ); w = KnightTalents.bulwarkTurns( h ); Buff.affect( h, Swordsmanship.Bulwark.class, 99f ); wall++; } else if (z < 2 && !f && s.momentum() >= 2){ s.spendMomentum( 2 ); OathShield.gain( h, OathShield.layer( h ) ); s.swearFocus(); swear++; } else h.attack( kf[0], 1, 0, 1 ); int sh = h.shielding(), hp = h.HP; if (Swordsmanship.parries( h )){ kf[0].attack( h, 1, 0, 1 ); par++; } else h.damage( 30, kf[0] ); soak += Math.max( 0, sh - h.shielding() ); full += hp - h.HP; s.act(); if (h.buff( OathShield.class ) != null) h.buff( OathShield.class ).act(); }
 				for (Buff b : h.buffs().toArray( new Buff[0] )) if (b instanceof Swordsmanship.Bulwark) b.detach(); log( "SIM " + (z < 2 ? "서약" : "철벽") + " 위주 특성 " + (z % 2 == 0 ? 0 : 3) + ": 1000턴에 튕김 " + par + " 서약 " + swear + " 철벽 " + wall + " 방어막이 받음 " + soak + " 체력으로 받음 " + full + " (막지 않으면 30000)" ); } return; }
 		// 8. 창과 글 (세로 휴대폰)
 		if (st == ++k){ Gdx.graphics.setWindowedMode( 675, 1500 ); wait( 4500 ); return; }
